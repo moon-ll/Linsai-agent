@@ -111,3 +111,49 @@ class OptimizeDimScoreTests(TestSuite):
             "innovation" in dims5, False,
             "无独立纯数字得分单元格时不误报创新性",
         )
+
+        # 6. v6.9.78：粗体得分单元格（bsv R1 references 报告实测格式）——
+        #    `| 严谨性（rigor） | 0.50 | **0.70** | ...` 原实现 fullmatch
+        #    匹配不上 `**0.70**`，误取权重列 0.50 当得分（0.78 被记成 0.5，
+        #    诱发"连续3轮下降"误暂停与 writer 连锁误扣）。
+        bold_table = """## 三、维度评分（按用户指令，两维度）
+
+| 维度 | 权重 | 得分 | 主要扣分点 |
+|---|---|---|---|
+| 严谨性（rigor） | 0.50 | **0.70** | C-1 张冠李戴（[2]↔[28] 归属错挂）；M-1 §E.11 自报数据与实际 2 处不一致 |
+| 完整性（completeness） | 0.50 | **0.85** | H-1 [27] 综述未在正文任何位置被引用（缺失引用的极端形态）；H-2 预印本占比 28.6% |
+
+**综合评分** = (严谨性 + 完整性) / 2 = (0.70 + 0.85) / 2 = **0.78**
+"""
+        dims6 = extract({"output": bold_table})
+        self.assert_eq(
+            round(dims6.get("rigor", -1), 2), 0.70,
+            "粗体得分 **0.70** 应被正确解析（不应误取权重列 0.50）",
+        )
+        self.assert_eq(
+            round(dims6.get("completeness", -1), 2), 0.85,
+            "粗体得分 **0.85** 应被正确解析",
+        )
+
+        # 7. v6.9.78：上轮|本轮 对比表——本轮列（最后一个数字单元格）优先
+        cmp_table = (
+            "| 维度 | 上轮 | 本轮 | 变化 |\n"
+            "| 创新性（innovation） | 0.50 | 0.78 | +0.28 |\n"
+            "| 严谨性（rigor） | 0.40 | **0.74** | +0.34 |"
+        )
+        dims7 = extract({"output": cmp_table})
+        self.assert_eq(
+            round(dims7.get("innovation", -1), 2), 0.78,
+            "对比表取本轮列 0.78（而非上轮 0.50）",
+        )
+        self.assert_eq(
+            round(dims7.get("rigor", -1), 2), 0.74,
+            "粗体本轮列 0.74 正确解析（而非上轮 0.40）",
+        )
+
+        # 8. v6.9.78 负向：评语中的粗体非纯数字不因剥离强调而误报
+        dims8 = extract({"output": "| 严谨性（rigor） | **0.8 档**：逻辑有断点 | 占 17.4% |"})
+        self.assert_eq(
+            "rigor" in dims8, False,
+            "评语含粗体文本（非纯数字单元格）不误报严谨性",
+        )

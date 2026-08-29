@@ -891,7 +891,9 @@ class OptimizeMixin:
                 f"完整性：0.90\n"
                 f"综合评分：0.82\n"
                 f"```\n"
-                f"（注：创新性和可行性填 N/A，综合评分为严谨性和完整性的均值）\n"
+                f"（注：创新性和可行性填 N/A，综合评分为严谨性和完整性的均值。\n"
+                f"评分块必须是纯文本行——数字不要 **加粗**、不要放入 Markdown 表格，\n"
+                f"否则程序解析会误读为权重列数值，历史实测 0.78 被记成 0.5）\n"
                 f"将检验报告写入：{report_path}\n"
             )
             # v6.9.42: 输入从 106KB 降至 ~45KB 后回归 900s 基准（旧 1200s
@@ -2264,10 +2266,22 @@ class OptimizeMixin:
                 # 档位/主要短板评语中可能含数字（如 "U/W ~ 0.5"、"已扣 ceiling 0.05"、
                 # "17.4%"），若直接取行内最后一个 0.x 会误读到评语中的数字。
                 # 得分列总是独立成格的纯数字，故取最后一个匹配 `0.xx` 的单元格。
+                # v6.9.78 修复：critic 实测会把得分写成 `**0.70**`（bsv R1
+                # references 报告 `| 严谨性（rigor） | 0.50 | **0.70** | ...`），
+                # 粗体单元格过不了 fullmatch，误取前一列权重 0.50 当得分——
+                # 0.78 被记成 0.5，诱发"连续3轮下降"误暂停与 writer 连锁误扣。
+                # 先剥离 markdown 强调（** __ ` *）再判纯数字。
                 cells = table_m.group(0).strip().split("|")
+
+                def _cell_score(cell: str):
+                    t = cell.strip()
+                    for _mark in ("**", "__", "`", "*"):
+                        t = t.replace(_mark, "")
+                    t = t.strip()
+                    return float(t) if re.fullmatch(r"0\.\d+", t) else None
+
                 pure_nums = [
-                    float(c.strip()) for c in cells
-                    if re.fullmatch(r"\s*0\.\d+\s*", c)
+                    n for n in (_cell_score(c) for c in cells) if n is not None
                 ]
                 if pure_nums:
                     score = pure_nums[-1]

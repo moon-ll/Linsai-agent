@@ -144,6 +144,41 @@ class QualityCeilingConvergenceTests(TestSuite):
             "次优平台" not in warned6,
             "窗口内有 <0.80 轮次（还在正常爬升通道）不应标记次优平台")
 
+        # ---------- 7. references 异口径不触发虚假下降（v6.9.78） ----------
+        # 背景：references 轮为 2 维专用口径（rigor/completeness 均值），
+        # 与章节 4 维加权分不可比。实测 bsv pass4：0.75→0.67→0.66→0.50[refs]
+        # 被误判"连续3轮质量下降"暂停流转（0.50 还是解析缺陷产物，真实 0.78）。
+        # 修复后 references 条目不参与连续性窗口。
+        _state([0.75, 0.67, 0.66, 0.50])
+        st7 = comp._get_proposal_state("p1")
+        st7["score_history"] = [
+            {"score": 0.75, "focus_section": "content"},
+            {"score": 0.67, "focus_section": "scheme"},
+            {"score": 0.66, "focus_section": "full_review"},
+            {"score": 0.50, "focus_section": "references"},
+        ]
+        st7["last_score"] = 0.50
+        comp._set_proposal_state("p1", st7)
+        res7 = comp._check_done("p1", threshold)
+        self.assert_eq(
+            res7["done"], False,
+            "references 异口径低分不应构成连续下降（bsv 实测误暂停场景）")
+
+        # 7.2 对照组：同为章节口径的真实连续下降仍应触发暂停
+        _state([0.75, 0.67, 0.66, 0.60])
+        st72 = comp._get_proposal_state("p1")
+        st72["score_history"] = [
+            {"score": 0.75, "focus_section": "content"},
+            {"score": 0.67, "focus_section": "scheme"},
+            {"score": 0.66, "focus_section": "full_review"},
+            {"score": 0.60, "focus_section": "rationale"},
+        ]
+        comp._set_proposal_state("p1", st72)
+        res72 = comp._check_done("p1", threshold)
+        self.assert_eq(
+            res72["done"], True,
+            "章节口径连续 3 轮下降仍应触发暂停（修复不放松真实检测）")
+
 
 if __name__ == "__main__":
     import time

@@ -1,5 +1,41 @@
 # 变更记录
 
+## v6.9.78 - 2026-08-29 申请书质量下降根因修复：critic 粗体得分误读为权重列 + references 异口径混判 + 回退按 round 号失效
+
+**用户报告"申请书质量下降"，全链路排查定位出三层叠加缺陷（数据实锤：
+8 课题全部曾从最佳 0.79-0.86 退化至 0.5-0.7，4 课题触发自动回退；
+bsv pass4 五连降 0.75→0.67→0.66→0.50 被误判"连续3轮质量下降"暂停）**：
+
+1. **解析缺陷（核心根因）**：critic 报告实测把维度得分写成粗体
+   `**0.70**`（bsv R1 references 报告 `| 严谨性（rigor） | 0.50 | **0.70** |`），
+   `_extract_dimension_scores` 的 `fullmatch(0\.\d+)` 匹配不上粗体单元格，
+   误取前一列权重 0.50 当得分——references 真实综合分 0.78 被记 0.50。
+   全量扫描 74 份历史 critic 报告，7 份（9.5%）受污染（bsv R1/R5/R10、
+   attosecond-streaking R1/R3/R4/R5，最重者 bsv R10 完整性 0.82 被记 0.20）。
+   修复：单元格先剥离 markdown 强调（`**` `__` `` ` `` `*`）再判纯数字。
+   该解析器为 optimize/executor 双路径共用（LifecycleCronController 继承），
+   一处修复两链路同时生效。
+2. **口径混判**：references 轮为 2 维专用口径（rigor/completeness 均值），
+   与章节 4 维加权分（含锚点绑定/AI 天花板 cap）不可比，但 `_check_done`
+   的收敛/下降/平台/无提升窗口与 `should_auto_rollback` 均混用同一分数
+   序列——口径切换本身即制造虚假下降。修复：references 条目不参与连续性
+   判定（与 v6.9.62 dims_partial 防线同构）。
+3. **回退失效**：`should_auto_rollback` 按 round 号判"最佳轮=最新轮"，
+   而微调度器一轮内 5 个 section job 共用同一 round 号（审核退回后 pass
+   重置全遍归 1），条件恒成立，回退在微调度器路径永不触发（bsv 连续
+   4 轮下滑至 0.5 无回退的直因）。修复：改按条目位置判定最佳。
+
+**配套**：references critic prompt 评分块格式契约加固（明确禁止加粗/
+表格包裹评分数字）；bsv 已按官方 transition API 退回 optimizing
+（原因写入 transition_history，遍次归档正常），人工队列刷新清空其
+108h 残留待办。历史 score_history 不重写（报告文件按遍覆盖，无法
+忠实重建，保留审计原貌）。
+
+**验证**：真实 bsv R1 报告端到端复现（修复前 rigor=0.50/completeness=0.50
+→ 修复后 0.70/0.85，references 计分 0.50→0.775）；新增回归 8 组用例
+（维度解析粗体表 4 组 / 收敛检测口径隔离 2 组 / 回退同轮号与口径过滤 2 组）；
+全量回归 1254/1254 通过（--scenario 16/16、--persona 38/38、py_compile 通过）。
+
 ## v6.9.77 - 2026-08-29 deep_read_pipeline 头读窗口同类修复（1200B→8192B）+ backfill 冗余读清理
 
 **00h 健康检查发现（v6.9.75 同类缺陷）**：v6.9.75 修复了 kb_distill gate2

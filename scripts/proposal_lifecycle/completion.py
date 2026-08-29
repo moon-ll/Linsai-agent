@@ -36,6 +36,13 @@ class CompletionMixin:
 
         last_score = prop_state.get("last_score", 0.0)
         score_history = prop_state.get("score_history", [])
+        # v6.9.78: references 轮是 2 维专用口径（rigor/completeness 均值，
+        # 不含锚点绑定与 AI 天花板 cap），与章节 4 维加权分不可比——混入
+        # 连续性窗口会制造虚假下降/平台/无提升信号（实测 bsv pass4：
+        # 0.75→0.67→0.66→0.50[refs] 被误判"连续3轮质量下降"暂停流转，
+        # 其中 0.50 还是解析缺陷所致，真实分为 0.78）。与 v6.9.62 的
+        # dims_partial 防线同构：异口径条目不参与连续性判定。
+        score_history = [h for h in score_history if h.get("focus_section") != "references"]
         section_passes = prop_state.get("section_passes", {})  # P1-3
         min_score = threshold.get("min_overall_score", DEFAULT_SCORE_THRESHOLD)
         rounds = prop_state.get("optimization_rounds", 0)

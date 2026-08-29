@@ -420,6 +420,40 @@ class AutoRollbackTests(TestSuite):
             "少于 3 轮不应回退",
         )
 
+        # ── 用例 6b（v6.9.78）：微调度器同 round 号并列时回退应可触发 ──
+        # 一轮内 5 个 section job 共用同一 round 号（审核退回后 pass 重置
+        # 全遍归 1）。修复前按 round 号判"最佳轮=最新轮"恒成立，回退永不
+        # 触发（bsv 实测连续 4 轮下滑至 0.5 无回退）。
+        same_round_history = [
+            {"round": 1, "focus_section": "rationale", "score": 0.75},
+            {"round": 1, "focus_section": "content", "score": 0.72},
+            {"round": 1, "focus_section": "scheme", "score": 0.66},
+            {"round": 1, "focus_section": "full_review", "score": 0.60},
+        ]
+        plan6b = should_auto_rollback({"score_history": same_round_history})
+        self.assert_eq(
+            plan6b is not None, True,
+            "同 round 号条目连续下滑应可触发回退（按条目位置判最佳）")
+        self.assert_eq(
+            plan6b["best_score"], 0.75, "同 round 号下最佳分仍应正确识别")
+
+        # ── 用例 6c（v6.9.78）：references 异口径条目不参与判定 ──
+        # references 为 2 维专用口径，其高分不应被选为"历史最佳"，
+        # 其低分也不应制造"连续下降"。
+        mixed_history = [
+            {"round": 1, "focus_section": "rationale", "score": 0.75},
+            {"round": 1, "focus_section": "references", "score": 0.95},
+            {"round": 1, "focus_section": "scheme", "score": 0.70},
+            {"round": 1, "focus_section": "full_review", "score": 0.62},
+        ]
+        plan6c = should_auto_rollback({"score_history": mixed_history})
+        self.assert_eq(
+            plan6c is not None, True,
+            "混入 references 高分（0.95）不应阻断章节口径回退判定")
+        self.assert_eq(
+            plan6c["best_score"], 0.75,
+            "历史最佳应在章节口径条目中选取（0.75），而非 references 0.95")
+
         # ── 用例 7：文件回退端到端（临时目录） ──
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

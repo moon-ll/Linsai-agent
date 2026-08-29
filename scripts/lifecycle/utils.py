@@ -176,14 +176,21 @@ def should_auto_rollback(
     """判断连续下降是否应自动回退最佳轮次草稿（v6.9.0 R3）。
 
     条件（全部满足才返回回退计划）：
+      0. 仅取章节口径条目（references 为 2 维专用口径，不参与，v6.9.78）
       1. score_history >= 3 且最近两轮连续下降（s[-1] < s[-2] <= s[-3]）
       2. 当前分距历史最佳超过 margin（排除天花板附近正常波动）
-      3. 最佳轮不是最新轮（最新就是最佳时无可回退）
+      3. 最佳条目不是最新条目（v6.9.78 起按条目位置判定而非 round 号——
+         微调度器一轮内 5 个 section job 共用同一 round 号，按 round 号
+         比较会使回退永不触发）
       4. auto_rollback_count < 1（每课题至多自动回退一次）
     返回 {"best_round", "best_score", "current"} 或 None。
     """
     try:
         history = prop_state.get("score_history") or []
+        # v6.9.78: references 轮为 2 维专用口径（rigor/completeness 均值），
+        # 与章节 4 维加权分不可比——混入会同时污染"连续下降"与"历史最佳"
+        # 判定（口径切换本身即产生伪下降/伪峰值）。回退以章节口径为准。
+        history = [e for e in history if e.get("focus_section") != "references"]
         if len(history) < 3:
             return None
         if int(prop_state.get("auto_rollback_count", 0)) >= 1:
@@ -191,13 +198,19 @@ def should_auto_rollback(
         scores = [float(e.get("score") or 0.0) for e in history]
         if not (scores[-1] < scores[-2] <= scores[-3]):
             return None
-        best_entry = max(history, key=lambda e: float(e.get("score") or 0.0))
-        best_score = float(best_entry.get("score") or 0.0)
+        # v6.9.78: 原实现用 round 号判"最佳轮=最新轮"（best_round ==
+        # history[-1].round 则不回退）——微调度器一轮内 5 个 section job
+        # 共用同一 round 号，且审核退回后 pass 重置使全遍条目 round 恒为 1，
+        # 该条件永远成立，回退在微调度器路径永不触发（bsv 实测连续 4 轮
+        # 下滑至 0.5 无回退）。改为按条目位置判定：最佳条目即最新条目时
+        # 才视为"无可回退"。
+        best_idx = max(range(len(history)), key=lambda i: scores[i])
+        best_score = scores[best_idx]
         if scores[-1] >= best_score - margin:
             return None
-        best_round = int(best_entry.get("round") or 0)
-        if best_round == int(history[-1].get("round") or 0):
+        if best_idx == len(history) - 1:
             return None
+        best_round = int(history[best_idx].get("round") or 0)
         return {
             "best_round": best_round,
             "best_score": best_score,
