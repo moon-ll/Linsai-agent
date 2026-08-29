@@ -2,9 +2,9 @@
 title: "固体高次谐波（固体HHG）"
 type: "concepts"
 created: "2026-08-15T06:06:04Z"
-updated: "2026-08-15T06:33:11Z"
+updated: "2026-08-29T10:53:33Z"
 tags: []
-related: ["RABBITT", "相位匹配", "高次谐波产生"]
+related: ["CEP门控", "RABBITT", "相位匹配", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,6 +17,7 @@ sources: ["{"title": "briefing-research_briefing_2026-06-08.md", "source_type": 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CEP门控]]
 - [[RABBITT]]
 - [[相位匹配]]
 - [[高次谐波产生]]

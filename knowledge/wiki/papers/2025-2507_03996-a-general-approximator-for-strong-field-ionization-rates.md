@@ -2,9 +2,9 @@
 title: "GASFIR：强场电离率的通用近似器——精读笔记"
 type: "papers"
 created: "2026-08-28T12:44:15Z"
-updated: "2026-08-28T12:44:15Z"
+updated: "2026-08-29T04:55:32Z"
 tags: ["强场电离", "亚光周期动力学", "阿秒物理", "电离率近似", "机器学习近似器", "ADK/PPT对比", "attosecond-streaking"]
-related: ["ADK-PPT-comparison", "attosecond-streaking-proposal", "general-approximator", "strong-field-ionization", "sub-cycle-dynamics"]
+related: ["2507.03996", "ADK-PPT-comparison", "attosecond-streaking-proposal", "general-approximator", "general-attosecond-streaking-20260822", "strong-field-ionization", "sub-cycle-dynamics"]
 source_raw: "2025-2507.03996-a-general-approximator-for-strong-field-ionization-rates.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -86,9 +86,11 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2507.03996]]
 - [[ADK-PPT-comparison]]
 - [[attosecond-streaking-proposal]]
 - [[general-approximator]]
+- [[general-attosecond-streaking-20260822]]
 - [[strong-field-ionization]]
 - [[sub-cycle-dynamics]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "电子关联实现相位相干的一阿秒脉冲列"
 type: "papers"
 created: "2026-08-28T11:40:16Z"
-updated: "2026-08-28T11:40:16Z"
+updated: "2026-08-29T04:55:39Z"
 tags: ["阿秒科学", "强场超快光学", "电子关联", "高次谐波"]
-related: ["光谱相位相干", "电子关联动力学", "阿秒脉冲合成", "高次谐波"]
+related: ["FROG", "RABBITT", "光谱相位相干", "电子关联动力学", "相位匹配", "阿秒脉冲合成", "高次谐波", "高次谐波产生"]
 source_raw: "2026-2608.18773-electron-correlation-enables-phase-coherent-one-at.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -171,8 +171,12 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[FROG]]
+- [[RABBITT]]
 - [[光谱相位相干]]
 - [[电子关联动力学]]
+- [[相位匹配]]
 - [[阿秒脉冲合成]]
 - [[高次谐波]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

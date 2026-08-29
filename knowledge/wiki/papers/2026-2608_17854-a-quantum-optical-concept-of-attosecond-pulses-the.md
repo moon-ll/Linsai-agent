@@ -2,9 +2,9 @@
 title: "Attoquants：阿秒脉冲的量子光学新范式——无需模式锁定的纠缠态方案"
 type: "papers"
 created: "2026-08-28T11:41:24Z"
-updated: "2026-08-28T11:41:24Z"
+updated: "2026-08-29T04:55:38Z"
 tags: ["阿秒科学", "高次谐波产生", "量子光学", "多模纠缠", "模式锁定"]
-related: ["HHG", "Wigner function", "attosecond pulse train", "entangled coherent states", "mode-locking", "multi-atom HHG"]
+related: ["HHG", "Wigner function", "attosecond pulse train", "entangled coherent states", "mode-locking", "multi-atom HHG", "相位匹配"]
 source_raw: "2026-2608.17854-a-quantum-optical-concept-of-attosecond-pulses-the.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -94,4 +94,5 @@ review_status: "pending"
 - [[entangled coherent states]]
 - [[mode-locking]]
 - [[multi-atom HHG]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

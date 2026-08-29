@@ -2,7 +2,7 @@
 title: "RABBITT"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-08-23T05:00:31Z"
+updated: "2026-08-29T06:00:40Z"
 tags: ["表征方法", "阿秒", "干涉", "#type/method", "#topic/HHG", "#status/mature"]
 related: ["FROG", "Lewenstein模型", "三步模型", "相位匹配", "高次谐波产生"]
 source_raw: ""
@@ -11,6 +11,8 @@ confidence: 0.9
 aliases: ["reconstruction-of-attosecond-beating", "重建阿秒拍频干涉"]
 updated_at: "2026-08-23T01:00:46Z"
 merged_from: ["wiki/concepts/RABBITT.md"]
+source_reliability: "reliable"
+sources: ["{"title": "briefing-research_briefing_2026-06-08.md", "source_type": "briefing"}"]
 ---
 
 # RABBITT
@@ -46,6 +48,12 @@ RABBITT（Reconstruction of Attosecond Beating By Interference of Two-photon Tra
 - [[FROG]]
 - [[Lewenstein模型]]
 - [[三步模型]]
+
+
+
+---
+
+Reconstruction of Attosecond Beating by Interference of Two-Photon Transitions，用于测量attosecond脉冲
 
 <!-- linsai-wikilinks -->
 ## 关联概念

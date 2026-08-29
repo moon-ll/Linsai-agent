@@ -2,9 +2,9 @@
 title: "U-Net代理模型用于阿秒X射线自由电子激光——机器学习辅助阿秒脉冲表征的拓展"
 type: "papers"
 created: "2026-08-28T11:54:04Z"
-updated: "2026-08-28T11:54:04Z"
+updated: "2026-08-29T04:55:35Z"
 tags: ["阿秒科学", "自由电子激光", "代理模型", "U-Net", "纵向相空间", "脉冲诊断", "自啁啾方案", "机器学习辅助XFEL"]
-related: ["XFEL纵向相空间诊断", "强场超快光学", "神经网络的物理可解释性", "阿秒条纹相机", "阿秒脉冲表征"]
+related: ["XFEL纵向相空间诊断", "general-attosecond-streaking-20260822", "强场超快光学", "神经网络的物理可解释性", "阿秒条纹相机", "阿秒脉冲表征"]
 source_raw: "2026-2601.10898-u-net-based-surrogate-modeling-for-attosecond-x-ray-free-ele.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -67,6 +67,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[XFEL纵向相空间诊断]]
+- [[general-attosecond-streaking-20260822]]
 - [[强场超快光学]]
 - [[神经网络的物理可解释性]]
 - [[阿秒条纹相机]]

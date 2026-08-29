@@ -2,9 +2,9 @@
 title: "Moiré-Enhanced Plasmonics in Non-Hermitian Twisted Bilayer Graphene"
 type: "papers"
 created: "2026-08-28T10:55:38Z"
-updated: "2026-08-28T10:55:38Z"
+updated: "2026-08-29T04:55:38Z"
 tags: ["莫尔超晶格", "非厄米物理", "石墨烯等离激元", "扭曲双层石墨烯", "强场超快", "deepxiv-论文库"]
-related: ["PT对称破缺", "强场驱动莫尔系统", "石墨烯等离激元增强", "莫尔平带", "非厄米光子学"]
+related: ["2606.21186", "PT对称破缺", "general-moire-strong-field-probe-20260726", "强场驱动莫尔系统", "石墨烯等离激元增强", "莫尔平带", "非厄米光子学"]
 source_raw: "2026-2606.21186-moiré-enhanced-plasmonics-in-non-hermitian-twisted-bilayer-g.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -63,7 +63,9 @@ Tsironis 组在非厄米超材料、PT 光子学方向是老牌，这篇大概�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.21186]]
 - [[PT对称破缺]]
+- [[general-moire-strong-field-probe-20260726]]
 - [[强场驱动莫尔系统]]
 - [[石墨烯等离激元增强]]
 - [[莫尔平带]]

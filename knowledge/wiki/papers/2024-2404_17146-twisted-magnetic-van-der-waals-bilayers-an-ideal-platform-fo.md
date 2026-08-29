@@ -2,9 +2,9 @@
 title: "扭转磁性范德华双层：交错磁性的理想平台"
 type: "papers"
 created: "2026-08-26T04:55:28Z"
-updated: "2026-08-26T04:59:40Z"
+updated: "2026-08-29T10:53:36Z"
 tags: ["papers", "altermagnetism", "twisted-bilayer", "vdW", "2D-magnetism", "Berry-curvature", "MnPS3", "strong-field-ultrafast"]
-related: ["Berry-curvature-optics", "HHG-in-magnetic-vdW", "MnPS3-Rashba", "altermagnetism", "magnetic-symmetry-breaking", "twisted-vdW-heterostructure", "拓扑绝缘体"]
+related: ["Berry-curvature-optics", "HHG-in-magnetic-vdW", "MnPS3-Rashba", "altermagnetism", "general-berry-mnps3-rashba-20260816", "magnetic-symmetry-breaking", "twisted-vdW-heterostructure", "拓扑绝缘体"]
 source_raw: "2024-2404.17146-twisted-magnetic-van-der-waals-bilayers-an-ideal-platform-fo.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -116,6 +116,7 @@ review_status: "pending"
 - [[HHG-in-magnetic-vdW]]
 - [[MnPS3-Rashba]]
 - [[altermagnetism]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[magnetic-symmetry-breaking]]
 - [[twisted-vdW-heterostructure]]
 - [[拓扑绝缘体]]

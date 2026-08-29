@@ -2,9 +2,9 @@
 title: "腔控制的高次谐波产生——非厄米Floquet理论的新视角"
 type: "papers"
 created: "2026-08-28T11:18:49Z"
-updated: "2026-08-28T11:18:49Z"
+updated: "2026-08-29T04:55:33Z"
 tags: ["papers", "高次谐波", "腔QED", "非厄米Floquet", "阿秒脉冲", "强场超快", "NSFC-强场超快"]
-related: ["Floquet理论", "强场物理", "腔量子电动力学", "阿秒脉冲串", "非厄米物理", "高次谐波产生"]
+related: ["2509.03705", "Floquet理论", "强场物理", "腔量子电动力学", "阿秒脉冲串", "非厄米物理", "高次谐波产生"]
 source_raw: "2025-2509.03705-cavity-controlled-high-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,6 +70,7 @@ Moiseyev 团队在 non-Hermitian Floquet 上面是祖师爷级别的存在，从
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2509.03705]]
 - [[Floquet理论]]
 - [[强场物理]]
 - [[腔量子电动力学]]

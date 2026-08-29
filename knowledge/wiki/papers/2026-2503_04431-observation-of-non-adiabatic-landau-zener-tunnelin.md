@@ -1,111 +1,95 @@
 ---
-title: "Observation of non-adiabatic Landau-Zener tunneling among Floquet states"
+title: "2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin"
 type: "papers"
-created: "2026-08-17T09:52:16Z"
-updated: "2026-08-23T01:01:18Z"
-tags: ["Floquet工程", "Landau-Zener隧穿", "光波电子学", "多光子光电子能谱", "强场超快光学", "固体HHG", "非绝热动力学"]
-related: ["Cu(111)", "Floquet states", "Landau-Zener transition", "general-order-parameter-ultrafast-readout-20260727", "high-harmonic generation in solids", "instantaneous Floquet theory", "lightwave electronics", "multi-photon photoemission", "non-perturbative light-matter coupling", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+created: "2026-08-29T16:04:02Z"
+growth_stage: "seedling"
 source_raw: "2026-2503.04431-observation-of-non-adiabatic-landau-zener-tunnelin.md"
-growth_stage: "growing"
-confidence: 0.7
-auto_grown: true
-review_status: "pending"
-updated_at: "2026-08-23T01:01:18Z"
-merged_from: ["wiki/papers/2503.04431.md"]
+digest_level: "fulltext"
+related: []
 ---
 
-# Observation of non-adiabatic Landau-Zener tunneling among Floquet states
+• # Observation of non-adiabatic Landau-Zener tunneling among Floquet states
 
-## 概述
+  ## 林赛的理解
 
-Yen 等人在 Cu(111) 表面态上做了一项将 Floquet 工程边界从「弱场微扰」推进到「非微扰、强场、非绝热」的工作。长期以来，Floquet 物理在固体中一直被视为周期驱动下的「稳态修饰」，默认处于两种理想化假设之一：微扰极限（小场强，态可由小参数展开）或绝热极限（场强变化足够慢，系统沿瞬时 Floquet 态演化）。在真实的强场光波电子学场景里，这两个假设往往同时失效——场强大到微扰论彻底崩溃，而光场瞬态包络不可避免地存在开启/关闭的非绝热区域。
+  这篇工作把强场超快光学里两个我非常关心的概念——Floquet 工程与 Landau-Zener（LZ）非绝热隧穿——直接接起来了。过去在 HHG、阿秒电子发射和光波电子学里，我们习惯把强场驱动下的能带 dressing 当成一个绝热过程：光场 slowly turn on，电子就待在 dressed Floquet 态上。但 Cu(111) 表面的 ITR-4PP 实验清楚显示，当场强超过 ~7 V/nm（模拟值）或实验上 ~3.7 V/nm 时，单纯的 Floquet 准能图像会崩塌，出现中心 π 相位反转的多重劈裂。作者用瞬时 Floquet 态（IFS）+ LZ 转移矩阵把这个现象解释为 dressed 态之间的非绝热隧穿。对我来说，这意味着光波电子学和固体 HHG 里常见的非微扰响应，可能大量存在这种“Floquet-LZ”混合机制；它也为理解量子几何、交变磁序、莫尔超晶格等体系在强场下的非绝热动力学提供了一个可直接借鉴的实验-理论框架。
 
-选择 Cu(111) 体系的优势在于：sp 金属表面态的色散和带结构理论与实验（ARPES/2PPE）都成熟，便于把信号解释的「理论负担」压到最低，使关注点集中在 Floquet 态本身的非绝热演化上。
+  ## 研究问题
 
-## 核心要点
+  论文要回答的核心问题是：在强场极限下，金属表面态的 Floquet dressing 何时失效？失效后出现的额外谱学结构（多重劈裂、中心峰 π 相位反转）能否被理解为 Floquet 态之间的非绝热 Landau-Zener 隧穿？更进一步，如何用干涉时间分辨多光子光电子能谱（ITR-mPP）在真实时间尺度上追踪这些 dressed 态的布居转移路径？
 
-1. **实验现象**：在 Cu(111) 表面态上，随着入射光场强度增大，体系从「微扰 Floquet 修饰」平滑过渡到「Floquet 态之间的非绝热 Landau-Zener 隧穿」区。场强继续增大时，绝热 Floquet 演化图像彻底失效。
+  ## 研究背景
 
-2. **关键转变**：识别出一个明确的场强阈值，跨越之后 Floquet 态不再是「被动的态」，而是会主动通过免交叉（avoided crossing）发生隧穿——这是 Landau-Zener 物理在 Floquet 态之间的直接体现。
+  强场超快光学和阿秒电子物理推动了固体非微扰光-物质相互作用的研究。在半导体和绝缘体中，价电子被光场提升、加速并与空穴再散射，产生高次谐波（HHG）。然而金属由于 Re(ε)<0，自由电子屏蔽与光场纠缠，导致表面场在阿秒时间尺度上非局域增强，表现为镜面反射。Cu(111) 的 Shockley 表面态（SS）和第一像势态（IP1）构成一个理想的两能级系统，已有大量超快光电子能谱研究基础。
 
-3. **结论的普适意义**：作者明确把这一非绝热 Floquet 隧穿 regime 与三个宏观现象挂钩：
-   - 光致态修饰（light-dressing）的真正起点
-   - 非微扰光波电子学
-   - 固体高次谐波产生（HHG）
+  Floquet 工程作为周期性光场 dressing 电子态的范式，已被用于调控能带结构、对称性和拓扑性质。此前在较低场强下，ITR-mPP 已观测到 SS-IP1 耦合导致的 Autler-Townes（AT）劈裂。本工作则把场强进一步推高，进入非微扰区，研究 dressed 态之间的非绝热动力学。
 
-   即**固体 HHG 在强场下很可能就是一系列非绝热 Landau-Zener 跳跃的级联结果**。
+  ## 研究方法
 
-## 机制：非绝热 Landau-Zener 隧穿
+  **实验**
+  - 样品：单晶 Cu(111)，通过溅射-退火在 <10⁻¹⁰ mbar 超高真空中制备。
+  - 技术：干涉时间分辨四光子光电子能谱（ITR-4PP），在匹兹堡大学超快光电子能谱实验室完成。
+  - 光源：非共线光学参量放大器（NOPA）产生 20 fs 红外脉冲，光纤激光振荡-放大系统 1 MHz 重复频率（Clark MXR Impulse）。
+  - 光子能量：ω_p = 1.54 eV，调到 Γ 点 SS→IP1 三光子共振，以增强四光子激发越过真空能级。
+  - 脉冲对：Mach-Zehnder 干涉仪产生相位锁定脉冲对，p 偏振，45° 入射。
+  - 场强：真空电场强度 F₀^exp 在 0.1–4 V/nm 范围可调，通过调节聚焦透镜与样品距离、保持平均功率不变实现。
+  - 时间延迟：以 50 as 精度扫描两脉冲延迟，并以 100 as 步长记录能量-动量谱。
+  - 信号分析：对 ITR-4PP 干涉图做移动窗傅里叶变换，提取 2ω_p 谐波分量的振幅与相位。
 
-Floquet 态之间通过免交叉（avoided crossing）发生隧穿，是 Landau-Zener 物理在 Floquet 态之间的直接体现。隧穿概率表达式包含与 Berry 相相关的几何相位项。
+  **理论**
+  - 时间依赖非平衡格林函数（td-NEGF）：一维实空间 Chulkov 型势 V̂_c(z) 描述 Cu(111) 表面，速度规范最小耦合 Ĥ(z,t) = ½[-i∂/∂z − A(t)]² + V̂_c(z)。
+  - 光电子最终态取时间反演低能电子衍射（LEED）态。
+  - 嵌入自能 Σ 与 Volkov 格林函数描述光电子连续态；光电子流由瞬态 Meir-Wingreen 公式给出。
+  - 瞬时 Floquet 态（IFS）：把 Floquet 准能量与模式跟随脉冲包络作为实时参数，定义 |ψ_α(F₀(t_r), ω(t_r), t)⟩。
+  - 在 avoided crossing 附近用 Landau-Zener 转移矩阵 T̂ 描述非绝热布居转移，其中 P = exp(−2πδ)，δ = Δ²/(4v)，并包含 Stokes 相位 φ^s。
 
-传统稳态 Floquet 理论在强场、非绝热条件下失效，原因在于：稳态 Floquet 理论基于固定的周期场，而真实脉冲具有瞬态包络，必须用每一时刻的瞬时场幅去构造瞬时 Floquet 哈密顿量，这样非绝热耦合才能自然出现。
+  ## 主要发现与核心结论
 
-## 实验方法
+  1. **弱场区（F₀^sim < 5 V/nm）**：4PP 谱遵循费米黄金定则下的 SS→IP1 共振激发，未出现显著 dressing。
 
-- **干涉式多光子光电子能谱（interferometric TR-2PPE）**：用一对相位锁定的脉冲干涉，直接读出 Floquet 态的瞬态布居以及相位信息。关键意义在于：只有相位敏感的测量才能区分「绝热跟随」与「非绝热隧穿」——后者会留下可识别的相位印记。
+  2. **中间场区（5 V/nm < F₀^sim < 7 V/nm）**：SS 与 IP1 发生微扰性 dressing，出现二重 AT 劈裂的 Floquet 态。实验在 F₀^exp ∼ 2.2 V/nm 时看到 2ω_p 分量的清晰二重劈裂，两侧峰与驱动场同相。
 
-- **瞬时 Floquet 态理论（instantaneous Floquet states）**：不是用稳态 Floquet 理论拟合，而是用每一时刻的瞬时场幅构造瞬时 Floquet 哈密顿量，使非绝热耦合自然出现。
+  3. **强场区（F₀^sim > 7 V/nm）**：4PP 谱出现无法单独用 Floquet 物理解释的多重劈裂。实验在 F₀^exp ∼ 3.7 V/nm 时，2ω_p 分量从二重劈裂转为三重结构，中心峰相对于两侧 AT 峰出现 π 相位反转。
 
-- **数值模拟**：与实验直接比对的 real-time 模拟，追踪实际的激发路径（excitation pathways），而非只给能谱。
+  4. **IFS + LZ 机制解释**：作者把动力学分解为 IFS1（SS）、IFS2（IP1）、IFS3（最终光电子态）三态流形。在 BZ5 区域，当 IFS2 与 IFS3 形成 avoided crossings（AC1、AC2）时，布居通过 LZ 隧穿“跳跃”到最终态。没有 LZ 隧穿时（star 情况，E_final ∼ 5.05 eV），IFS3 布居极小；存在 LZ 隧穿时（circle 情况，E_final ∼ 5.0 eV，延迟 0.1 周期），IFS3 在脉冲结束后保留有限布居，产生 4PP 信号。
 
-- **方法学特点**：干涉式 TR-2PPE 对光场相位稳定性要求极高，需要飞秒级相位锁定，对机械振动、光路稳定性的要求远高于普通 TR-2PPE。
+  5. **π 相位反转的来源**：LZ 诱导的非绝热通道使 ITR-4PP 在 E_final−延迟平面上呈三角形边界，中心区域出现 π 相位反转。模拟在 F₀^sim = 1.8 V/nm 与 3.5 V/nm 两个场强下复现了该行为，与实验一致。
 
-## 研究方向关联
+  6. **模拟与实验定量对应**：
+     - 实验 ITR-4PP 干涉图：F₀^exp ∼ 2.2 V/nm、3.2 V/nm、3.7 V/nm。
+     - NEGF 模拟对应场强：F₀^sim ∼ 2 V/nm、3 V/nm、4 V/nm。
+     - 能量参考：理论工作函数 4.5 eV，能量轴相对费米能。
+     - 振荡周期：驱动频率 ω_p 对应 2.7 fs。
 
-- **光波电子学方向**：attosecond-scale electron control 的核心瓶颈是缺乏对瞬态 Floquet 演化的直接测量。Yen 等人的干涉式 2PPE 技术原则上可移植，用来追踪 sub-cycle 电子动力学，从而把「光场相位 → 电子终态」的映射从半经典的 three-step model 升级到量子相干版本。
+  ## 潜在研究方向
 
-- **固体 HHG 方向**：若 HHG 微观机制确实涉及非绝热 Landau-Zener 隧穿，则 HHG 谱对 order parameter 的灵敏度需重新评估——隧穿概率本身对能带结构（特别是 gap 大小）的依赖是非线性的，而非简单依赖光电流或振幅。
+  1. **量子几何与非绝热隧穿的联系**：论文提到 LZ 机制与 Bloch 电子量子几何在 HHG 中的关键作用。把 Cu(111) 表面态模型推广到具有非平庸 Berry 曲率或量子度规的体系（如石墨烯、过渡金属硫族化合物、莫尔超晶格），可望建立 Floquet-LZ-HHG 的统一图像。
 
-- **量子几何 / 拓扑方向**：Landau-Zener 隧穿概率的表达式里有 Berry 相关的几何相位项。将 Cu(111) 替换为拓扑材料（如 Bi₂Se₃ 表面态或 twisted bilayer），非绝热 Floquet 隧穿本身可能成为探测量子几何（quantum metric / Berry curvature）的工具。
+  2. **更低维与关联体系**：Cu(111) 是近自由电子气型的两能级模型。在强关联材料或拓扑表面态中，多体屏蔽、电子-声子退相干和激发子效应可能显著改变 LZ 概率，需要引入退相干时间的有效模型或含时 DFT+NEGF 处理。
 
-- **方法学借鉴**：已有的 HHG 干涉实验具备相位锁定能力，理论上可扩展到干涉式 TR-2PPE 框架。
+  3. **相干控制与光波电子学应用**：IFS 框架说明通过精确调控脉冲包络、载波-包络相位和延迟，可以开关特定 avoided crossing 处的 LZ 隧穿。这为亚周期光波电子器件中的电流注入与态选择提供了新路径。
 
-## 开放问题
+  4. **实验技术延伸**：当前实验在 Γ 点进行，未来可拓展到动量分辨的完整布里渊区，结合角分辨 ITR-mPP 直接成像 Floquet-LZ 通道的动量依赖性和带间干涉。
 
-1. **非绝热阈值的可预测性**：从弱场到强场的过渡阈值由什么物理量决定？是光场频率与能带特征长度的乘积？电子-电子散射时间？还是 Floquet 态间的最小免交叉 gap？文章中似乎没有给出明确的标度律（scaling law），这是一个理论缺口。
+  5. **HHG 微观机制**：论文末尾指出固体 HHG 中复杂能带色散、拓扑和动态 Bloch 振荡与 LZ 相关。将该实验-理论方法用于 HHG 产额和偏振依赖测量，可厘清非微扰谐波发射中的非绝热通道贡献。
 
-2. **与 HHG 的定量对应**：声称「固体 HHG = 非绝热 LZ 隧穿级联」，但未给出直接实验关联——例如同一场强区间内的 HHG 谱与 2PPE 测得的 LZ 隧穿概率之间的定量对应。cross-validation 实验值得开展。
+  ## 与林赛研究的关联
 
-3. **多体效应**：Cu(111) 的表面态虽然相对干净，但电子-电子散射、电子-声子散射在强场下不可避免。瞬时 Floquet 理论是单粒子图像，多体修正是否会破坏 LZ 隧穿的清晰信号？特别是在 1 eV 以上的强场区，电子的二次激发和加热效应可能使 Floquet 描述本身失效。
+  这篇工作与本组“强场驱动”和“光波电子学”方向直接相关。Cu(111) 的 ITR-4PP 平台提供了一个可控的两能级强场系统，其 IFS/LZ 分析框架可以移植到：
 
-4. **体系拓展性**：从 sp 金属到 d 电子金属、到拓扑半金属、到莫尔系统，LZ 隧穿概率的几何相位贡献将越来越重要，实验难度也急剧上升。是否有可能在所给方法框架下，做出「量子几何 + 非绝热 Floquet」的统一表，是领域中可能的实质性进展。
+  - **HHG 与阿秒产生**：把 dressed 态之间的非绝热隧穿视为固体 HHG 的电子波包分裂来源之一，与我们的强场超快光学实验接口；
+  - **交变磁与量子几何**：LZ 转移概率 P = exp(−2πδ) 与能带交叉附近的量子度规、Berry 曲率耦合，可用来设计量子几何响应的强场探针；
+  - **莫尔体系与关联电子态**：在莫尔超晶格中，扁平带和强关联效应会放大非微扰响应，IFS/LZ 图像有助于理解光波驱动下的层间相干隧穿；
+  - **超快序参量读出**：通过 π 相位反转等干涉特征，可以把 Floquet-LZ 动力学作为材料瞬态电子结构变化的灵敏探针，服务于“强场驱动下的序参量超快读出”课题。
 
-5. **实验方法的可推广性**：干涉式 2PPE 要求飞秒级相位锁定，对机械振动、光路稳定性要求远高于普通 TR-2PPE。作者未详细给出误差预算和时间分辨率的限制，这会影响该方法在其他体系（如低温、强磁场下的拓扑材料）上的适用性。
+  简言之，这篇论文把“Floquet dressing 什么时候会坏掉”这个基础问题回答得很清楚，并给出了 LZ 隧穿这一替代语言；这正是我们设计下一代强场-量子材料实验时需要的底层机制参考。
 
-## 关联概念
+  ## 来源
 
-- [[Cu(111)]]
-- [[Floquet states]]
-- [[Landau-Zener transition]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[high-harmonic generation in solids]]
-- [[instantaneous Floquet theory]]
-- [[lightwave electronics]]
-- [[multi-photon photoemission]]
-- [[non-perturbative light-matter coupling]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[高次谐波产生]]
-
-## 来源
-
-- 原始材料：2026-2503.04431-observation-of-non-adiabatic-landau-zener-tunnelin.md
-- 蒸馏时间：2026-08-17T09:52:16Z
+  - 蒸馏自全文（deep-read）
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Cu(111)]]
-- [[Floquet states]]
-- [[Landau-Zener transition]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[high-harmonic generation in solids]]
-- [[instantaneous Floquet theory]]
-- [[lightwave electronics]]
-- [[multi-photon photoemission]]
-- [[non-perturbative light-matter coupling]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[高次谐波产生]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

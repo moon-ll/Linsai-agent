@@ -2,9 +2,9 @@
 title: "每日简报 research_briefing_2026-06-08"
 type: "reviews"
 created: "research_briefing_2026-06-08T00:00:00Z"
-updated: "2026-08-23T05:00:31Z"
+updated: "2026-08-29T10:53:47Z"
 tags: ["每日简报", "HHG", "文献调研"]
-related: ["2503.04335", "Lightwave-controlled relativistic plasma mirrors", "RABBITT", "固体高次谐波", "相位匹配", "高次谐波产生"]
+related: ["2503.04335", "CEP门控", "Lightwave-controlled relativistic plasma mirrors", "RABBITT", "固体高次谐波", "波形控制", "相位匹配", "相对论等离子体镜面", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.85
@@ -128,9 +128,12 @@ source: "hermes-每日简报"
 ## 关联概念
 
 - [[2503.04335]]
+- [[CEP门控]]
 - [[Lightwave-controlled relativistic plasma mirrors]]
 - [[RABBITT]]
 - [[固体高次谐波]]
+- [[波形控制]]
 - [[相位匹配]]
+- [[相对论等离子体镜面]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "中间共振态在氖阿秒光电离干涉中的角色"
 type: "papers"
 created: "2026-08-28T12:28:43Z"
-updated: "2026-08-28T12:28:43Z"
+updated: "2026-08-29T04:55:29Z"
 tags: ["阿秒计量学", "RABBITT", "光电离干涉", "共振效应", "通道耦合", "氩/氖"]
-related: ["RABBITT-phase-extraction", "attosecond-streaking", "deepxiv-论文库", "intermediate-resonances", "ionization-channel-coupling"]
+related: ["2410.04240", "RABBITT", "RABBITT-phase-extraction", "attosecond-streaking", "deepxiv-论文库", "general-attosecond-streaking-20260822", "intermediate-resonances", "ionization-channel-coupling"]
 source_raw: "2024-2410.04240-role-of-intermediate-resonances-in-attosecond-photoelectron.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,9 +51,12 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2410.04240]]
+- [[RABBITT]]
 - [[RABBITT-phase-extraction]]
 - [[attosecond-streaking]]
 - [[deepxiv-论文库]]
+- [[general-attosecond-streaking-20260822]]
 - [[intermediate-resonances]]
 - [[ionization-channel-coupling]]
 <!-- /linsai-wikilinks -->

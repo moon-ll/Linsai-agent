@@ -2,9 +2,9 @@
 title: "碘代烷烃的光发射计时学（Photoemission Chronoscopy of the Iodoalkanes）"
 type: "papers"
 created: "2026-08-28T11:49:35Z"
-updated: "2026-08-28T11:49:35Z"
+updated: "2026-08-29T04:55:32Z"
 tags: ["attosecond", "photoemission-chronoscopy", "molecular-photoionization", "iodoalkanes", "Wigner-delay", "spin-orbit-coupling", "deepxiv-论文库"]
-related: ["RABBIT", "attosecond-streaking", "molecular-alignment", "photoionization-time-delay", "spin-orbit-splitting", "strong-field-ultrafast"]
+related: ["RABBIT", "attosecond-streaking", "general-attosecond-streaking-20260822", "molecular-alignment", "photoionization-time-delay", "spin-orbit-splitting", "strong-field-ultrafast"]
 source_raw: "2025-2507.11497-photoemission-chronoscopy-of-the-iodoalkanes.md"
 growth_stage: "growing"
 confidence: 0.3
@@ -69,6 +69,7 @@ review_status: "pending"
 
 - [[RABBIT]]
 - [[attosecond-streaking]]
+- [[general-attosecond-streaking-20260822]]
 - [[molecular-alignment]]
 - [[photoionization-time-delay]]
 - [[spin-orbit-splitting]]

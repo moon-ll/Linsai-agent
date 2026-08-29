@@ -2,9 +2,9 @@
 title: "g-wave 交变磁体中手性 p 波与 d 波超导态的涌现"
 type: "papers"
 created: "2026-08-28T12:02:59Z"
-updated: "2026-08-28T12:02:59Z"
+updated: "2026-08-29T04:55:36Z"
 tags: ["交变磁体", "非常规超导", "手性配对", "g-wave对称", "强场超快", "理论预言"]
-related: ["交变磁体（altermagnet）", "光致超导", "手性超导", "自旋分辨ARPES", "非平衡Floquet工程"]
+related: ["2602.22736", "交变磁体（altermagnet）", "光致超导", "手性超导", "自旋分辨ARPES", "非平衡Floquet工程", "高次谐波产生"]
 source_raw: "2026-2602.22736-emergence-of-chiral-p-wave-and-d-wave-states-in-g-wave-alter.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -71,9 +71,11 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.22736]]
 - [[交变磁体（altermagnet）]]
 - [[光致超导]]
 - [[手性超导]]
 - [[自旋分辨ARPES]]
 - [[非平衡Floquet工程]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

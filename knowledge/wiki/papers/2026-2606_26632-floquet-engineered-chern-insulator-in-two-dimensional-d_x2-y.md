@@ -2,9 +2,9 @@
 title: "Floquet 工程诱导二维 d_{x²-y²} 波交变磁体中的陈绝缘体"
 type: "papers"
 created: "2026-08-28T12:49:08Z"
-updated: "2026-08-28T12:49:08Z"
+updated: "2026-08-29T10:53:43Z"
 tags: ["Floquet工程", "陈绝缘体", "交变磁体", "圆偏振光驱动", "强场超快光学", "贝里曲率"]
-related: ["Floquet拓扑相变", "d_{x²-y²}波序", "交变磁体(altermagnet)", "圆偏振光场调控", "陈绝缘体"]
+related: ["Floquet拓扑相变", "d_{x²-y²}波序", "general-berry-mnps3-rashba-20260816", "交变磁体(altermagnet)", "圆偏振光场调控", "陈绝缘体"]
 source_raw: "2026-2606.26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y2-wave-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -77,6 +77,7 @@ review_status: "pending"
 
 - [[Floquet拓扑相变]]
 - [[d_{x²-y²}波序]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体(altermagnet)]]
 - [[圆偏振光场调控]]
 - [[陈绝缘体]]

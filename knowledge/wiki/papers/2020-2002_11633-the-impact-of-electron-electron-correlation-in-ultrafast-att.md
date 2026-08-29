@@ -2,9 +2,9 @@
 title: "电子-电子关联对阿秒单电离动力学的影响（Fröbel et al., 2020）"
 type: "papers"
 created: "2026-08-28T12:41:37Z"
-updated: "2026-08-28T12:41:37Z"
+updated: "2026-08-29T04:55:26Z"
 tags: ["attosecond", "electron-correlation", "strong-field-ionization", "multi-electron", "streaking", "TDSE"]
-related: ["attosecond-streaking", "electron-correlation", "multi-electron-TDSE", "strong-field-approximation", "time-delay"]
+related: ["2002.11633", "COLTRIMS", "attosecond-streaking", "electron-correlation", "general-attosecond-streaking-20260822", "multi-electron-TDSE", "strong-field-approximation", "time-delay"]
 source_raw: "2020-2002.11633-the-impact-of-electron-electron-correlation-in-ultrafast-att.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -84,8 +84,11 @@ arXiv:2002.11633 | Fröbel et al., 2020
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2002.11633]]
+- [[COLTRIMS]]
 - [[attosecond-streaking]]
 - [[electron-correlation]]
+- [[general-attosecond-streaking-20260822]]
 - [[multi-electron-TDSE]]
 - [[strong-field-approximation]]
 - [[time-delay]]
