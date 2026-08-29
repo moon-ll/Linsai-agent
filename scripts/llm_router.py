@@ -314,7 +314,10 @@ class LLMProvider:
             raw = self._call_cli(system_prompt, messages, timeout)
             usage = None
         elif self.type == "api":
-            raw, usage = self._call_api(system_prompt, messages, timeout)
+            # v6.9.79: 传递 max_tokens——旧版 call() 收下该参数却不传，
+            # _call_api 内引用未定义名，API 类型 provider（minimax 等）
+            # 每次调用必抛 NameError，只能靠 CLI 降级链兜底
+            raw, usage = self._call_api(system_prompt, messages, timeout, max_tokens)
         else:
             raise ValueError(f"Unknown provider type: {self.type}")
         return _strip_think_tags(raw), usage
@@ -380,8 +383,14 @@ class LLMProvider:
 
     # ---- API 调用 ----
 
-    def _call_api(self, system_prompt: str, messages: List[Dict[str, str]], timeout: int) -> str:
-        """调用 OpenAI 兼容 API。"""
+    def _call_api(self, system_prompt: str, messages: List[Dict[str, str]], timeout: int,
+                  max_tokens: Optional[int] = None) -> str:
+        """调用 OpenAI 兼容 API。
+
+        v6.9.79: 签名补 max_tokens 参数——原实现 L398 引用该名但签名
+        未声明（call() 也未传递），API 类型 provider 必抛
+        NameError("name 'max_tokens' is not defined")。
+        """
         base_url = self.config.get("base_url", "").rstrip("/")
         api_key = self.config.get("api_key", "")
         model = self.config.get("model", "")

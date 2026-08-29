@@ -1,5 +1,49 @@
 # 变更记录
 
+## v6.9.79 - 2026-08-29 周末输出链三连缺陷修复：萃取缺键 KeyError + llm_router max_tokens NameError + sources 拼接 TypeError
+
+**2026-08-29 14:40 BJ output_extract_daily_knowledge 终态失败（运行
+22s 即崩，非超时），weekly_report 依赖链阻塞，本周周末输出报告无法
+生成；16:35 BJ 手动补跑再暴露两层隐藏缺陷——三个 Bug 叠加把知识
+出口链完全锁死，全部修复后 16:47-16:48 BJ 端到端恢复（extract done
+→ weekly_report done → weekend-output-report-2026-08-29.md 落盘）**：
+
+1. **KeyError('title')（表层）**：LLM 返回的萃取 JSON 中有条目缺
+   `title` 键（people 缺 `name` 同型），
+   `weekend_pipeline/output_jobs.py` 裸取 `item["title"]`，单条缺键
+   拖垮整批萃取。该 job `repair_attempts=3` 已耗尽、`attempts=1`
+   不满足解锁条件，当周恢复仅剩 24h 冷却后 auto_unlock 一条路。
+   修复：`_item_title` 守卫（缺键/非 dict/空串/纯空白 → 跳过并计数
+   `skipped_invalid`），覆盖 output_jobs 两函数 +
+   knowledge_output CLI 两路径。
+2. **llm_router NameError（中层，影响面最大）**：`LLMProvider.call()`
+   收下 `max_tokens` 参数却不传给 `_call_api`，而 `_call_api` 的
+   payload 构造引用 `max_tokens or 4096`（未定义名）——**API 类型
+   provider（minimax 主链 + minimax-fallback）每次调用必抛
+   NameError**，14:40 起全靠 claude/kimi CLI 降级兜底（14:41 日志
+   实证"从 minimax 降级/fallback"），kimi 又间歇拒绝高风险请求
+   （400），降级链一旦全断则所有 LLM 调用失败。修复：`_call_api`
+   签名补 `max_tokens` 并由 `call()` 传递；16:47:43 日志实证
+   `provider=minimax (主模型)` 直接成功（33.57s）。
+3. **sources 拼接 TypeError（深层）**：`_write_wiki_page` 的
+   `existing_fm.get("sources", []) + sources`——`_extract_frontmatter`
+   为朴素行解析（非 YAML），多行 list 形态的 sources 解析为空串、
+   单行标量解析为 str，**同一概念页第二次被萃取命中即抛
+   `TypeError: can only concatenate str (not "list") to str`**
+   （16:35 BJ 实证）。修复：读侧归一（非 list → [str] 或 []），
+   output_jobs 与 knowledge_output 同型双修。
+4. **运行时补救**：extract job 经 `reset_failed_job` 两次重置后由
+   系统自身 `--run-next` 入口补跑成功；output 阶段 5 job 全 done、
+   `stage_status.output=done`，本周产物零丢失。
+5. **回归**：新增 `test_weekend_extract_guard`（18 断言：cron 路径 +
+   CLI 路径 + 助手边界 + sources 归一，零 LLM/隔离目录零污染）与
+   `test_llm_router_max_tokens`（4 断言：NameError 消除），均已注册；
+   `--module` 全量 **1276/1276 全绿**（1254+22）；
+   `knowledge_output.py --self-check` 通过。
+6. **遗留提示**：hermes gateway 常驻进程在重启前仍持有旧版
+   llm_router 模块（16:46:58 仍有两条 NameError 日志），新进程已
+   全部走修复版；建议下次 gateway 重启窗口自然消解，无需处置。
+
 ## v6.9.78 - 2026-08-29 申请书质量下降根因修复：critic 粗体得分误读为权重列 + references 异口径混判 + 回退按 round 号失效
 
 **用户报告"申请书质量下降"，全链路排查定位出三层叠加缺陷（数据实锤：

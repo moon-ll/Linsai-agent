@@ -85,6 +85,18 @@ def _ensure_dirs() -> None:
     HEALTH_REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 
+def _item_title(item: Any, key: str = "title") -> str:
+    """v6.9.79: LLM 萃取条目标识守卫（缺键/非 dict/空串返回空串，调用方跳过）。
+
+    与 weekend_pipeline/output_jobs.py 同型修复：LLM 返回的条目缺
+    title/name 键时裸取 item["title"] 抛 KeyError，本 CLI 路径
+    （--daily / --archive）同样触发。守卫后跳过该条目并计数。
+    """
+    if not isinstance(item, dict):
+        return ""
+    return str(item.get(key) or "").strip()
+
+
 def _read_text(path: Path, max_chars: int = 8000) -> str:
     if not path.exists():
         return ""
@@ -139,7 +151,16 @@ def _write_wiki_page(kind: str, title: str, body: str, sources: List[Dict[str, A
     if existing:
         existing_fm, existing_body = _extract_frontmatter(existing)
         body = existing_body + "\n\n---\n\n" + body
-        sources = existing_fm.get("sources", []) + sources
+        # v6.9.79: sources 读侧归一（与 weekend_pipeline/output_jobs.py 同型）——
+        # 朴素 frontmatter 行解析下 list 形态解析为空串，裸拼 str + list 抛 TypeError
+        existing_sources = existing_fm.get("sources")
+        if isinstance(existing_sources, list):
+            pass
+        elif isinstance(existing_sources, str) and existing_sources.strip():
+            existing_sources = [existing_sources]
+        else:
+            existing_sources = []
+        sources = existing_sources + list(sources)
 
     rel_path = save_extracted_knowledge(title, kind, body, sources, reliability)
 
@@ -202,22 +223,39 @@ def extract_from_archived_proposal(proposal_id: str, prop_dir: Path, dry_run: bo
 
     results = {"concepts": [], "methods": [], "people": [], "papers": []}
     source_meta = {"title": proposal_id, "source_type": "archived_proposal"}
+    skipped_invalid = 0
 
     for c in extracted.get("concepts", []):
-        r = _write_wiki_page("concept", c["title"], c.get("summary", ""), [source_meta], RELIABILITY_RELIABLE)
+        title = _item_title(c)
+        if not title:
+            skipped_invalid += 1
+            continue
+        r = _write_wiki_page("concept", title, c.get("summary", ""), [source_meta], RELIABILITY_RELIABLE)
         results["concepts"].append(r)
     for m in extracted.get("methods", []):
-        r = _write_wiki_page("method", m["title"], m.get("summary", ""), [source_meta], RELIABILITY_RELIABLE)
+        title = _item_title(m)
+        if not title:
+            skipped_invalid += 1
+            continue
+        r = _write_wiki_page("method", title, m.get("summary", ""), [source_meta], RELIABILITY_RELIABLE)
         results["methods"].append(r)
     for p in extracted.get("people", []):
-        r = _write_wiki_page("person", p["name"], p.get("affiliation", ""), [source_meta], RELIABILITY_RELIABLE)
+        name = _item_title(p, "name")
+        if not name:
+            skipped_invalid += 1
+            continue
+        r = _write_wiki_page("person", name, p.get("affiliation", ""), [source_meta], RELIABILITY_RELIABLE)
         results["people"].append(r)
     for p in extracted.get("papers", []):
-        r = _write_wiki_page("paper", p["title"], p.get("authors", ""), [source_meta], RELIABILITY_RELIABLE)
+        title = _item_title(p)
+        if not title:
+            skipped_invalid += 1
+            continue
+        r = _write_wiki_page("paper", title, p.get("authors", ""), [source_meta], RELIABILITY_RELIABLE)
         results["papers"].append(r)
 
-    _log_info(f"归档课题 {proposal_id} 萃取完成: concepts={len(results['concepts'])}, methods={len(results['methods'])}")
-    return {"success": True, "results": results}
+    _log_info(f"归档课题 {proposal_id} 萃取完成: concepts={len(results['concepts'])}, methods={len(results['methods'])}, skipped_invalid={skipped_invalid}")
+    return {"success": True, "results": results, "skipped_invalid": skipped_invalid}
 
 
 def process_archived_proposals(dry_run: bool = False) -> Dict[str, Any]:
@@ -336,6 +374,7 @@ def process_daily_sources(dry_run: bool = False, days: int = 7) -> Dict[str, Any
         return {"success": False, "error": f"解析失败: {e}", "raw": text[:500]}
 
     results = {"concepts": [], "methods": [], "people": [], "papers": []}
+    skipped_invalid = 0
 
     def _source_meta_from_path(source_path: str) -> Dict[str, Any]:
         if "briefing" in source_path:
@@ -349,20 +388,36 @@ def process_daily_sources(dry_run: bool = False, days: int = 7) -> Dict[str, Any
         return {"title": Path(source_path).name, "source_type": "unknown"}
 
     for c in extracted.get("concepts", []):
+        title = _item_title(c)
+        if not title:
+            skipped_invalid += 1
+            continue
         src = _source_meta_from_path(c.get("source_path", ""))
-        r = _write_wiki_page("concept", c["title"], c.get("summary", ""), [src], RELIABILITY_RELIABLE)
+        r = _write_wiki_page("concept", title, c.get("summary", ""), [src], RELIABILITY_RELIABLE)
         results["concepts"].append(r)
     for m in extracted.get("methods", []):
+        title = _item_title(m)
+        if not title:
+            skipped_invalid += 1
+            continue
         src = _source_meta_from_path(m.get("source_path", ""))
-        r = _write_wiki_page("method", m["title"], m.get("summary", ""), [src], RELIABILITY_RELIABLE)
+        r = _write_wiki_page("method", title, m.get("summary", ""), [src], RELIABILITY_RELIABLE)
         results["methods"].append(r)
     for p in extracted.get("people", []):
+        name = _item_title(p, "name")
+        if not name:
+            skipped_invalid += 1
+            continue
         src = _source_meta_from_path(p.get("source_path", ""))
-        r = _write_wiki_page("person", p["name"], p.get("affiliation", ""), [src], RELIABILITY_RELIABLE)
+        r = _write_wiki_page("person", name, p.get("affiliation", ""), [src], RELIABILITY_RELIABLE)
         results["people"].append(r)
     for p in extracted.get("papers", []):
+        title = _item_title(p)
+        if not title:
+            skipped_invalid += 1
+            continue
         src = _source_meta_from_path(p.get("source_path", ""))
-        r = _write_wiki_page("paper", p["title"], p.get("authors", ""), [src], RELIABILITY_RELIABLE)
+        r = _write_wiki_page("paper", title, p.get("authors", ""), [src], RELIABILITY_RELIABLE)
         results["papers"].append(r)
 
     # 保存 unverified claims
@@ -374,8 +429,8 @@ def process_daily_sources(dry_run: bool = False, days: int = 7) -> Dict[str, Any
             existing["claims"].append(u)
         save_json(UNVERIFIED_CLAIMS_PATH, existing)
 
-    _log_info(f"日常知识萃取完成: concepts={len(results['concepts'])}, methods={len(results['methods'])}, unverified={len(unverified)}")
-    return {"success": True, "results": results, "unverified_count": len(unverified)}
+    _log_info(f"日常知识萃取完成: concepts={len(results['concepts'])}, methods={len(results['methods'])}, unverified={len(unverified)}, skipped_invalid={skipped_invalid}")
+    return {"success": True, "results": results, "unverified_count": len(unverified), "skipped_invalid": skipped_invalid}
 
 
 # ---------------------------------------------------------------------------
