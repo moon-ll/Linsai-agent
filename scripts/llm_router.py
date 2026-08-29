@@ -310,6 +310,23 @@ class LLMProvider:
             - usage_dict: API 返回的 usage 字段，如 {"prompt_tokens": 100, "completion_tokens": 50}
                          CLI 调用时为 None
         """
+        # v6.9.80: 输入 NUL 字节净化——raw 文献正文偶含 \x00（PDF 抽取
+        # 残留，2026-08-29 实测 6 篇）。CLI 路径 subprocess 参数遇 NUL 抛
+        # ValueError("embedded null byte")，API 降级期（429/限流）全降级链
+        # 仅剩 CLI 时 7 provider 全灭、蒸馏整批失败。统一在入口净化，
+        # API/CLI 双路径一致防御（JSON 载荷虽容忍 \u0000，服务端可能拒收）。
+        if "\x00" in system_prompt or any(
+            "\x00" in str(m.get("content") or "") for m in messages
+        ):
+            system_prompt = system_prompt.replace("\x00", "")
+            messages = [
+                {
+                    "role": m.get("role", "user"),
+                    "content": str(m.get("content") or "").replace("\x00", ""),
+                }
+                for m in messages
+            ]
+
         if self.type == "cli":
             raw = self._call_cli(system_prompt, messages, timeout)
             usage = None

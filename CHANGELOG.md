@@ -1,5 +1,35 @@
 # 变更记录
 
+## v6.9.80 - 2026-08-29 llm_router CLI 路径 NUL 字节净化 + 16h 遗留误诊纠正
+
+**20h 健康检查发现：v6.9.79 修复后 `name 'max_tokens' is not defined`
+并未如 16h 报告预期"自然消解"，17h-20h 每小时仍产生 200-500 条
+NameError。溯源定性为 16h 遗留提示误诊**：
+
+1. **误诊纠正（v6.9.79 第 6 条）**：持有旧版 llm_router 的并非
+   "hermes gateway 常驻进程"（gateway 跑 hermes-agent venv，不导入
+   本项目 llm_router），而是 `/tmp/rebuild_kb.sh`（今晨 09:26 BJ
+   手工启动的知识库存量重构总控）阶段 3 的 Python 子进程（PID 40206，
+   10:04 启动，stdin 注入脚本）。该进程全生命周期持有修复前模块，
+   API provider 全灭 NameError、每次调用降级 CLI（60-184s）。
+2. **NUL 字节缺陷（本轮修复）**：raw 论文正文偶含 `\x00`（PDF
+   抽取残留，当日实测 6 篇）。CLI 路径 `subprocess.run` 参数遇 NUL
+   抛 `ValueError("embedded null byte")`——API 降级期全降级链仅剩
+   CLI 时 7 provider 全灭、该篇蒸馏终态失败（重构批次 ✗115 中的
+   确认成因之一；kimi 另有内容审查 400 拒答）。修复：`call()` 入口
+   统一净化（system_prompt + messages content 剥离 `\x00`，快速
+   路径零改写），API/CLI 双路径一致防御。
+3. **重构脚本运行态（仅报告，未干预）**：阶段 3 进度 460/784
+   （✓345 ✗115），速率约 1 篇/分钟，预计今夜 ~01:30 跑完。失败的
+   115 篇无数据丢失（旧摘要级 wiki 页保留；无 wiki 页的留在
+   pending_distill 由明日 12:50 lc-kb-distill 以修复版代码重试，
+   新进程自动加载 v6.9.79/80 修复，API 路径恢复后 JSON 载荷本就
+   容忍 NUL）。脚本产物（760 raw has_fulltext 标记 + 534 wiki 页）
+   待跑完后由下一轮健康检查随附提交。
+4. **回归**：新增 `test_llm_router_nul_sanitize`（7 断言：CLI 参数
+   无 NUL / API 载荷无 \u0000 / 干净输入零改写，subprocess 与
+   urlopen 双打桩零真实调用），已注册；`--module` 全量全绿。
+
 ## v6.9.79 - 2026-08-29 周末输出链三连缺陷修复：萃取缺键 KeyError + llm_router max_tokens NameError + sources 拼接 TypeError
 
 **2026-08-29 14:40 BJ output_extract_daily_knowledge 终态失败（运行
