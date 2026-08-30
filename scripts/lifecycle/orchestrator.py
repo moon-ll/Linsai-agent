@@ -607,6 +607,20 @@ def _run_weekend_repair(
         if _log:
             _log.warning(f"扫描 weekend-pipeline.json 失败: {e}")
 
+    # v6.9.77: 兼容层状态对齐——stage job 由 pipeline 侧推进（补跑/worker）
+    # 而不经 weekend_orchestrator 入口时，weekend-jobs.json 会停留在
+    # 陈旧状态（08-30 实证：pipeline output 全 done，兼容层仍 pending）。
+    # 权威状态落盘后立即对齐，防复发。
+    reconcile_result: Dict[str, Any] = {}
+    try:
+        from weekend_orchestrator import reconcile_weekend_jobs
+        reconcile_result = reconcile_weekend_jobs(dry_run=dry_run)
+        if reconcile_result.get("changed") and _log:
+            _log.info(f"[repair] weekend-jobs 状态对齐: {reconcile_result['changed']}")
+    except Exception as e:
+        if _log:
+            _log.warning(f"[repair] weekend-jobs 状态对齐失败（不影响主流程）: {e}")
+
     # v6.9.19: 周末阶段超期补跑——入口 cron 错过时阶段整周空缺的补位
     try:
         stage_catchup = _weekend_stage_catchup(dry_run=dry_run)

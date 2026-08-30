@@ -199,12 +199,70 @@ def run_weekly_mode(dry_run: bool = False) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
+def reconcile_weekend_jobs(dry_run: bool = False) -> Dict[str, Any]:
+    """以 weekend-pipeline.json（权威）对齐 weekend-jobs.json（兼容层）。
+
+    v6.9.77 背景：周六 output 阶段的 stage job 由 pipeline 自身推进
+    （stage cron/worker/repair 补跑），不经本编排器的 run_output_task
+    时，weekend-jobs.json 的对应条目停留在陈旧状态（08-30 实证：
+    pipeline 三段全 done，兼容层 weekend_output 仍记 pending，
+    started_at 为空，误导读者与 repair 扫描）。本函数读取权威阶段
+    状态修正兼容层，幂等可重复执行。
+
+    Returns:
+        各阶段对齐结果
+    """
+    from weekend_pipeline import WeekendPipeline
+    pipeline = WeekendPipeline()
+    changes: Dict[str, Any] = {}
+    stage_map = {
+        "input": WEEKEND_JOB_INPUT,
+        "output": WEEKEND_JOB_OUTPUT,
+        "reflection": WEEKEND_JOB_REFLECTION,
+    }
+    with file_lock("weekend-jobs"):
+        data = _load_weekend_jobs()
+        for stage, job_key in stage_map.items():
+            stage_jobs = [
+                j for j in pipeline.list_jobs(stage=stage)
+                if j.get("stage") == stage
+            ]
+            if not stage_jobs:
+                continue
+            done_cnt = sum(1 for j in stage_jobs if j.get("status") == "done")
+            failed_cnt = sum(1 for j in stage_jobs if j.get("status") == "failed")
+            last_fin = max(
+                (j.get("finished_at", "") for j in stage_jobs
+                 if j.get("finished_at")), default="")
+            if done_cnt == len(stage_jobs):
+                target, err = JOB_STATUS_DONE, ""
+            elif failed_cnt > 0:
+                target, err = JOB_STATUS_FAILED, f"{failed_cnt} 个 job 失败"
+            elif done_cnt > 0:
+                target, err = "running", ""
+            else:
+                target, err = JOB_STATUS_PENDING, ""
+            cur = data.get("jobs", {}).get(job_key, {})
+            if cur.get("status") != target and not dry_run:
+                changes[job_key] = {"from": cur.get("status", "?"), "to": target}
+                cur["status"] = target
+                cur["last_error"] = err
+                if target == JOB_STATUS_DONE and last_fin:
+                    cur["finished_at"] = last_fin
+                data.setdefault("jobs", {})[job_key] = cur
+        if not dry_run and changes:
+            _save_weekend_jobs(data)
+    return {"changed": changes, "dry_run": dry_run}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="周末总控编排器")
     parser.add_argument("--input", action="store_true", help="运行输入任务")
     parser.add_argument("--output", action="store_true", help="运行输出任务")
     parser.add_argument("--reflection", action="store_true", help="运行反思任务")
     parser.add_argument("--weekly", action="store_true", help="按当前日期自动执行对应任务")
+    parser.add_argument("--reconcile", action="store_true",
+                        help="以 weekend-pipeline.json 对齐 weekend-jobs.json 状态（v6.9.77）")
     parser.add_argument("--dry-run", action="store_true", help="只预览不写入")
     args = parser.parse_args()
 
@@ -217,6 +275,8 @@ if __name__ == "__main__":
         result = run_reflection_task(dry_run=args.dry_run)
     elif args.weekly:
         result = run_weekly_mode(dry_run=args.dry_run)
+    elif args.reconcile:
+        result = reconcile_weekend_jobs(dry_run=args.dry_run)
     else:
         parser.print_help()
         sys.exit(1)

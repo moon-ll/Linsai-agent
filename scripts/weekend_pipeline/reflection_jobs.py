@@ -449,7 +449,23 @@ def _calculate_kb_health() -> Dict[str, Any]:
 
     raw_ids = {_extract_arxiv_id(f.name) for f in raw_dir.glob("*.md")} if raw_dir.exists() else set()
     wiki_ids = {_extract_arxiv_id(f.name) for f in wiki_dir.glob("*.md")} if wiki_dir.exists() else set()
-    covered = raw_ids & wiki_ids
+    # v6.9.77: 覆盖率改用 source_raw 口径（与 kb_distill/kb_health 告警同源）。
+    # 旧口径从文件名正则提 arxiv_id——wiki 蒸馏页文件名把 "2603.07490"
+    # 改写为 "2603_07490"（点→下划线路径安全处理），正则失配后 fallback
+    # 用整个文件名当 id，raw（arxiv id）与 wiki（文件名）几乎不相交，
+    # 08-30 实证：真实覆盖 774/784=98.7% 被误报为 336/780=43%，触发
+    # "批量补齐深度阅读笔记"的误导性建议。source_raw 按 raw 文件名精确
+    # 对应，蒸馏完成即覆盖。
+    covered_ids = raw_ids & wiki_ids
+    try:
+        from kb_distill import _wiki_source_raws
+        used = _wiki_source_raws()
+        raw_names = {f.name for f in raw_dir.glob("*.md")} if raw_dir.exists() else set()
+        covered_ids = raw_names & used
+        raw_ids = raw_names
+    except Exception:
+        pass
+    covered = covered_ids
     coverage_pct = len(covered) / max(len(raw_ids), 1) * 100
 
     # 新鲜度：近 6 个月更新的 wiki/papers 比例

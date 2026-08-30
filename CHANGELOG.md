@@ -1,5 +1,31 @@
 # 变更记录
 
+## v6.9.81 - 2026-08-30 周末状态双修 + 覆盖率口径纠偏：笔记覆盖 43%→100%（真实值）
+
+**修 1：周末状态瑕疵（两处）**
+- 周报自指（weekend_pipeline/output_jobs.py）：weekly_report job 生成报告
+  快照时自身必处 running，旧实现如实呈现"◐ 进行中"（08-29 实证产物已
+  落盘却误导读者以为卡死）。报告视角下该 job 一律按完成态呈现。
+- 兼容层状态漂移（weekend_orchestrator.py + lifecycle/orchestrator.py）：
+  stage job 由 pipeline 侧推进（repair 补跑/worker）而不经编排器入口时，
+  weekend-jobs.json 停留陈旧状态（08-30 实证：pipeline output 全 done、
+  兼容层仍 pending——上周六 FAILED → repair 重置 pending 后无人推进）。
+  新增 reconcile_weekend_jobs() 以权威 pipeline 状态对齐兼容层，挂入
+  repair 周末分支自动防复发，CLI --reconcile 可手动执行。已执行：
+  weekend_output pending→done（finished 与权威一致）。
+
+**修 2：KB 笔记覆盖率口径 bug（反思误报根因）**
+08-30 反思建议"覆盖率仅 43%（336/780）批量补齐深度阅读笔记"——实为
+统计口径 bug：旧算法从文件名正则提 arxiv_id，但 wiki 蒸馏页文件名把
+"2603.07490" 改写为 "2603_07490"（点→下划线路径安全），正则失配后
+fallback 用整名当 id，raw（arxiv id）与 wiki（文件名）几乎不相交。
+按 source_raw 口径（与 kb_distill/kb_health 告警同源）重算真实覆盖
+774/784=98.7%。修正 _calculate_kb_health 改用 source_raw 口径，并
+蒸馏补齐真实缺口 10 篇（kb_distill --batch 10 全部成功）。
+
+**验证**：待蒸馏归零，覆盖率 784/784=100%，KB 健康分 92.0；全量模块
+回归 1283/1283 通过。
+
 ## v6.9.80 - 2026-08-29 llm_router CLI 路径 NUL 字节净化 + 16h 遗留误诊纠正
 
 **20h 健康检查发现：v6.9.79 修复后 `name 'max_tokens' is not defined`

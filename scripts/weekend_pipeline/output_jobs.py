@@ -497,8 +497,19 @@ def run_output_generate_weekly_report(state: Dict[str, Any], job: Dict[str, Any]
 
     jobs = state.get("jobs", [])
 
-    # 统计各 job 状态
-    output_jobs = [j for j in jobs if j.get("stage") == "output"]
+    # 统计各 job 状态（报告视角）
+    # v6.9.77: 自指修正——本报告即 weekly_report job 的产物，生成快照时
+    # 该 job 自身必然处于 running，旧实现如实呈现"◐ 进行中"（08-29 实证：
+    # 产物已落盘却让读者误以为卡死，且拉低完成计数）。报告视角下该 job
+    # 一律按完成态呈现，落盘即完成。
+    output_jobs = []
+    for j in jobs:
+        if j.get("stage") != "output":
+            continue
+        jj = dict(j)
+        if jj.get("step") == "weekly_report":
+            jj["status"] = "done"
+        output_jobs.append(jj)
     done = sum(1 for j in output_jobs if j.get("status") == "done")
     failed = sum(1 for j in output_jobs if j.get("status") == "failed")
     pending = sum(1 for j in output_jobs if j.get("status") == "pending")
