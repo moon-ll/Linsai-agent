@@ -2,10 +2,13 @@
 title: "2026-2605_20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye"
 type: "papers"
 created: "2026-08-30T08:29:59Z"
-growth_stage: "seedling"
+updated: "2026-08-30T10:50:05Z"
+tags: []
+related: ["拓扑绝缘体"]
 source_raw: "2026-2605.20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Coherent THz Magnon-Phonon Three-Wave Mixing in FePS₃ — 研究笔记
@@ -66,5 +69,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

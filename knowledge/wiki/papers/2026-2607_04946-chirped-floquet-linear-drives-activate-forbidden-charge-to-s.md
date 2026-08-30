@@ -2,10 +2,13 @@
 title: "2026-2607_04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s"
 type: "papers"
 created: "2026-08-30T08:32:20Z"
-growth_stage: "seedling"
+updated: "2026-08-30T10:50:06Z"
+tags: []
+related: ["拓扑绝缘体"]
 source_raw: "2026-2607.04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Chirped Floquet 线性驱动在 Rashba 二维电子气中解禁禁戒的电荷-自旋转换
@@ -131,5 +134,5 @@ $$\mathbf{A}(t) = A\cos(\omega t)\,\hat{x} + \tilde{A}\cos[n\omega t + c\sin(\om
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2606_26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y"
 type: "papers"
 created: "2026-08-30T08:31:08Z"
-growth_stage: "seedling"
+updated: "2026-08-30T10:50:05Z"
+tags: []
+related: ["拓扑绝缘体"]
 source_raw: "2026-2606.26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Floquet-Engineered Chern Insulator in二维 d_{x^2-y^2}-波交变磁体中的圆偏振光非共振驱动
@@ -111,5 +114,5 @@ CPL 通过 [H^{(-1)}, H^{(+1)}]/Ω 协生分量打破静态交变磁的"时间�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
