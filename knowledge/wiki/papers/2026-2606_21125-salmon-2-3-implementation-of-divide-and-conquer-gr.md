@@ -2,10 +2,13 @@
 title: "2026-2606_21125-salmon-2-3-implementation-of-divide-and-conquer-gr"
 type: "papers"
 created: "2026-08-29T17:02:41Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2026-2606.21125-salmon-2-3-implementation-of-divide-and-conquer-gr.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # SALMON 2.3: 面向大规模实时 TDDFT 的分而治之基态初始化实现
@@ -76,5 +79,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

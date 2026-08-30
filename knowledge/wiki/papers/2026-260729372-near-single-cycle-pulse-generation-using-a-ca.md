@@ -2,10 +2,13 @@
 title: "2026-260729372-near-single-cycle-pulse-generation-using-a-ca"
 type: "papers"
 created: "2026-08-29T12:41:23Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["FROG", "高次谐波产生"]
 source_raw: "2026-260729372-near-single-cycle-pulse-generation-using-a-ca.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 近单周期脉冲生成：级联全固体多通池压缩系统
@@ -90,5 +93,6 @@ HHG 发现至今 30 余年，已能产生阿秒脉冲，但大多数光源产生
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

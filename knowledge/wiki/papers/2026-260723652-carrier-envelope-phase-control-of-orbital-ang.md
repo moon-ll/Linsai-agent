@@ -2,10 +2,13 @@
 title: "2026-260723652-carrier-envelope-phase-control-of-orbital-ang"
 type: "papers"
 created: "2026-08-29T12:46:27Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2026-260723652-carrier-envelope-phase-control-of-orbital-ang.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Carrier-Envelope Phase Control of Orbital Angular Momentum in Solid-State High-Harmonic Generation
@@ -156,5 +159,5 @@ CEP作为sub-cycle电子动力学的探针，可以用来研究强场下的量�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

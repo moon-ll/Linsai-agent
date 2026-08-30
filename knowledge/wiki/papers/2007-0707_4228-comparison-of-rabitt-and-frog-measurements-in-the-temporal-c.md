@@ -2,10 +2,13 @@
 title: "2007-0707_4228-comparison-of-rabitt-and-frog-measurements-in-the-temporal-c"
 type: "papers"
 created: "2026-08-29T15:41:53Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:51Z"
+tags: []
+related: ["FROG", "RABBITT", "相位匹配", "高次谐波产生"]
 source_raw: "2007-0707.4228-comparison-of-rabitt-and-frog-measurements-in-the-temporal-c.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # RABITT 与 FROG 在阿秒脉冲串时间表征中的直接对比
@@ -57,5 +60,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[RABBITT]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

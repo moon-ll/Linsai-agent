@@ -2,10 +2,13 @@
 title: "2024-2405_15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T13:06:38Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["2405.15022", "三步模型", "高次谐波产生"]
 source_raw: "2024-2405.15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 高次谐波产生量子光学本质的实验证据
@@ -244,5 +247,7 @@ $$\hat{H}_I(t) \supset \cos\left(\frac{\pi\tilde{A}_L}{K_c}\right) \cdot \tilde{
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2405.15022]]
+- [[三步模型]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

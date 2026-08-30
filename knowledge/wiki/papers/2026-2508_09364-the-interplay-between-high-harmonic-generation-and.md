@@ -2,10 +2,13 @@
 title: "2026-2508_09364-the-interplay-between-high-harmonic-generation-and"
 type: "papers"
 created: "2026-08-29T18:01:22Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["固体高次谐波", "高次谐波产生"]
 source_raw: "2026-2508.09364-the-interplay-between-high-harmonic-generation-and.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # ZnO中高次谐波产生与光致发光的相互作用：谐波发射的各向异性光谱特性与激子的作用
@@ -267,5 +270,6 @@ $$\frac{dn}{dt} = -(R_1 + Q_1)n - (R_2 + Q_2)n^2$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

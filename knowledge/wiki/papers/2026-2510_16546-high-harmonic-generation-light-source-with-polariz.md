@@ -2,10 +2,13 @@
 title: "2026-2510_16546-high-harmonic-generation-light-source-with-polariz"
 type: "papers"
 created: "2026-08-29T14:20:31Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["拓扑绝缘体"]
 source_raw: "2026-2510.16546-high-harmonic-generation-light-source-with-polariz.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # High harmonic generation light source with polarization selectivity and sub-100-μm beam size for time- and angle-resolved photoemission spectroscopy
@@ -126,5 +129,5 @@ TrARPES 是捕获量子材料超快动力学的主流技术，过去二十年仪
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

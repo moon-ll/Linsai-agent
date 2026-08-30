@@ -2,10 +2,13 @@
 title: "2026-2410_15404-continuous-relativistic-high-harmonic-generation-f"
 type: "papers"
 created: "2026-08-29T17:47:10Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["RABBITT", "高次谐波产生"]
 source_raw: "2026-2410.15404-continuous-relativistic-high-harmonic-generation-f.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 连续相对论高次谐波产生：kHz 液膜等离子体镜
@@ -148,5 +151,6 @@ CEP 锁定条件下连续采集 41,000 发（41 s @ 1 kHz），相机占空比 >
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

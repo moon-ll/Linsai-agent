@@ -2,10 +2,13 @@
 title: "2017-1710_02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att"
 type: "papers"
 created: "2026-08-29T16:44:59Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["1710.02208", "FROG", "相位匹配"]
 source_raw: "2017-1710.02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 水窗区阿秒条纹：新 regime 下阿秒脉冲表征的开创性工作
@@ -177,5 +180,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[1710.02208]]
+- [[FROG]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

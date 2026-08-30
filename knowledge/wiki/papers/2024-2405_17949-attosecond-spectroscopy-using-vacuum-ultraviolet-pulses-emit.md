@@ -2,10 +2,13 @@
 title: "2024-2405_17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit"
 type: "papers"
 created: "2026-08-29T11:36:13Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:55Z"
+tags: []
+related: ["RABBITT"]
 source_raw: "2024-2405.17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 激光驱动半导体产生的VUV阿秒脉冲用于 Cs 原子超快电离动力学的追踪
@@ -129,5 +132,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
 <!-- /linsai-wikilinks -->

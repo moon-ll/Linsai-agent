@@ -2,10 +2,13 @@
 title: "2014-1401_2878-time-delays-for-attosecond-streaking-in-photoionization-of-n"
 type: "papers"
 created: "2026-08-29T15:48:21Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:52Z"
+tags: []
+related: ["RABBITT"]
 source_raw: "2014-1401.2878-time-delays-for-attosecond-streaking-in-photoionization-of-n.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Time delays for attosecond streaking in photoionization of neon
@@ -172,5 +175,5 @@ $$t_{\text{EWS}} = \frac{\partial}{\partial E}[\sigma_\ell(E) + \delta_\ell(E)] 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
 <!-- /linsai-wikilinks -->

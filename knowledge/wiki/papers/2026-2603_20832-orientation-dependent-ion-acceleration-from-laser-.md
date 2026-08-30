@@ -2,10 +2,13 @@
 title: "2026-2603_20832-orientation-dependent-ion-acceleration-from-laser-"
 type: "papers"
 created: "2026-08-29T17:25:31Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["相位匹配"]
 source_raw: "2026-2603.20832-orientation-dependent-ion-acceleration-from-laser-.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 取向依赖的激光辐照矩形纳米环离子加速
@@ -90,5 +93,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2019-1910_13791-on-the-quantum-optical-nature-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T17:22:27Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["Corkum", "Krausz", "三步模型", "相位匹配"]
 source_raw: "2019-1910.13791-on-the-quantum-optical-nature-of-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # On the Quantum-Optical Nature of High Harmonic Generation
@@ -182,5 +185,8 @@ dε/dω = (1/8π²ε₀c³) [c₁(x)·ω⁴|⟨d(ω)⟩|² + c₂(x)/(qa)² · �
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Corkum]]
+- [[Krausz]]
+- [[三步模型]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

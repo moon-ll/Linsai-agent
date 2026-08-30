@@ -2,10 +2,13 @@
 title: "2026-2605_24991-hhk-a-hardware-oriented-cross-location-ppg-key-gen"
 type: "papers"
 created: "2026-08-29T16:49:56Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2026-2605.24991-hhk-a-hardware-oriented-cross-location-ppg-key-gen.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # HHK：面向硬件的跨位置 PPG 密钥生成架构
@@ -115,5 +118,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

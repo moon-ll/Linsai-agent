@@ -2,10 +2,13 @@
 title: "2026-260726505-generation-of-high-fluence-and-high-intensity"
 type: "papers"
 created: "2026-08-29T13:00:52Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["FROG"]
 source_raw: "2026-260726505-generation-of-high-fluence-and-high-intensity.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 高通量高强度硬X射线阿秒脉冲在European XFEL的产生
@@ -211,5 +214,5 @@ $$I_{sat} \approx \frac{\hbar\omega}{\sigma_{ph} \tau_c}$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2017-1707_05445-attosecond-angular-streaking-and-tunnelling-time-in-atomic-h"
 type: "papers"
 created: "2026-08-29T15:08:01Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["三步模型"]
 source_raw: "2017-1707.05445-attosecond-angular-streaking-and-tunnelling-time-in-atomic-h.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Attosecond angular streaking and tunnelling time in atomic hydrogen
@@ -61,5 +64,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[三步模型]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2608_20022-mutually-phase-stable-tunable-attosecond-soft-x-ra"
 type: "papers"
 created: "2026-08-29T12:32:09Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:02Z"
+tags: []
+related: ["Corkum", "FROG", "Krausz", "RABBITT"]
 source_raw: "2026-2608.20022-mutually-phase-stable-tunable-attosecond-soft-x-ra.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Mutually phase-stable tunable attosecond soft X-ray pulse pairs from a free-electron laser
@@ -110,5 +113,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Corkum]]
+- [[FROG]]
+- [[Krausz]]
+- [[RABBITT]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2018-1801_06691-tomography-of-asymmetric-molecular-orbitals-with-one-color-i"
 type: "papers"
 created: "2026-08-29T18:17:33Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["三步模型", "高次谐波产生"]
 source_raw: "2018-1801.06691-tomography-of-asymmetric-molecular-orbitals-with-one-color-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Tomography of asymmetric molecular orbitals with one-color inhomogeneous field
@@ -53,5 +56,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[三步模型]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

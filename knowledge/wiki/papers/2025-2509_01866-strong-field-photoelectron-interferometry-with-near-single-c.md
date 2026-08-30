@@ -2,10 +2,13 @@
 title: "2025-2509_01866-strong-field-photoelectron-interferometry-with-near-single-c"
 type: "papers"
 created: "2026-08-29T11:34:32Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["FROG", "VMI", "波形控制"]
 source_raw: "2025-2509.01866-strong-field-photoelectron-interferometry-with-near-single-c.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 用近单周期 Yb 激光实现强场光电子干涉
@@ -125,5 +128,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[VMI]]
+- [[波形控制]]
 <!-- /linsai-wikilinks -->

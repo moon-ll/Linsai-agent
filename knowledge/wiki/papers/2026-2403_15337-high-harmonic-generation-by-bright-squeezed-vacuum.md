@@ -2,10 +2,13 @@
 title: "2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-08-29T16:31:12Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["2403.15337", "High Harmonic Generation by Bright Squeezed Vacuum", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2403.15337-high-harmonic-generation-by-bright-squeezed-vacuum.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # High Harmonic Generation by Bright Squeezed Vacuum
@@ -89,5 +92,10 @@ HHG 是阿秒科学的基石，最初在气体中发现，随后拓展至液体�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2403.15337]]
+- [[High Harmonic Generation by Bright Squeezed Vacuum]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

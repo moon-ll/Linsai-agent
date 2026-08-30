@@ -2,10 +2,13 @@
 title: "2026-2512_03665-photonic-time-stretch-fieldoscopy-single-shot-elec"
 type: "papers"
 created: "2026-08-29T14:53:09Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth", "固体高次谐波", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2512.03665-photonic-time-stretch-fieldoscopy-single-shot-elec.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth
@@ -94,5 +97,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth]]
+- [[固体高次谐波]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2607_17109-microscopic-origin-of-dephasing-in-solids-from-fir"
 type: "papers"
 created: "2026-08-29T16:32:23Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["相位匹配"]
 source_raw: "2026-2607.17109-microscopic-origin-of-dephasing-in-solids-from-fir.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions
@@ -91,5 +94,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

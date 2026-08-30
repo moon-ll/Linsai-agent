@@ -2,10 +2,13 @@
 title: "2026-2605_26075-observation-of-the-optical-phonons-in-α-mnte-films"
 type: "papers"
 created: "2026-08-29T12:04:21Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2026-2605.26075-observation-of-the-optical-phonons-in-α-mnte-films.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # α-MnTe/GaAs(111)B 外延薄膜的光学声子观测
@@ -61,5 +64,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

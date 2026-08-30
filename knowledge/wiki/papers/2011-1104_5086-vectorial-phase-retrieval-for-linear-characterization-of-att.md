@@ -2,10 +2,13 @@
 title: "2011-1104_5086-vectorial-phase-retrieval-for-linear-characterization-of-att"
 type: "papers"
 created: "2026-08-29T15:35:20Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:52Z"
+tags: []
+related: ["FROG", "RABBITT"]
 source_raw: "2011-1104.5086-vectorial-phase-retrieval-for-linear-characterization-of-att.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Vectorial Phase Retrieval for Linear Characterization of Attosecond Pulses
@@ -87,5 +90,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[RABBITT]]
 <!-- /linsai-wikilinks -->

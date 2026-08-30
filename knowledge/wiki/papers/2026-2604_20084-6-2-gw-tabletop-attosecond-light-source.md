@@ -2,10 +2,13 @@
 title: "2026-2604_20084-6-2-gw-tabletop-attosecond-light-source"
 type: "papers"
 created: "2026-08-29T15:13:14Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["FROG", "波形控制", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2604.20084-6-2-gw-tabletop-attosecond-light-source.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 6.2-GW tabletop attosecond light source
@@ -101,5 +104,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[波形控制]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

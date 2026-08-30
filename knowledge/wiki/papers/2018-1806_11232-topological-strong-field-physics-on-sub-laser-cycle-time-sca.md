@@ -2,10 +2,13 @@
 title: "2018-1806_11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca"
 type: "papers"
 created: "2026-08-29T16:19:27Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["拓扑绝缘体", "高次谐波产生"]
 source_raw: "2018-1806.11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 拓扑强场物理：亚激光周期时间尺度的拓扑效应
@@ -111,5 +114,6 @@ $$TS_\rho(N\omega) = 2[|\rho_{cc,top}(N\omega)| - |\rho_{cc,triv}(N\omega)|] / [
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

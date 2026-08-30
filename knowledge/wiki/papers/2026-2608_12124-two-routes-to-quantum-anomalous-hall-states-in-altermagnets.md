@@ -2,10 +2,13 @@
 title: "2026-2608_12124-two-routes-to-quantum-anomalous-hall-states-in-altermagnets"
 type: "papers"
 created: "2026-08-29T13:44:44Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:02Z"
+tags: []
+related: ["拓扑绝缘体"]
 source_raw: "2026-2608.12124-two-routes-to-quantum-anomalous-hall-states-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Two routes to quantum anomalous Hall states in altermagnets
@@ -120,5 +123,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

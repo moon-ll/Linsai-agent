@@ -2,10 +2,13 @@
 title: "2026-2608_16027-sub-cycle-metrology-of-bright-quantum-light"
 type: "papers"
 created: "2026-08-29T13:48:14Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:02Z"
+tags: []
+related: ["Sub-cycle metrology of bright quantum light", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2608.16027-sub-cycle-metrology-of-bright-quantum-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Sub-cycle metrology of bright quantum light：基于固体 TIPTOE 的亮压缩真空亚周期电场测量与量子随机数生成
@@ -54,5 +57,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Sub-cycle metrology of bright quantum light]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

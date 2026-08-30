@@ -2,10 +2,13 @@
 title: "2021-2101_10547-high-harmonic-generation-in-the-water-window-from-mid-ir-las"
 type: "papers"
 created: "2026-08-29T16:34:38Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["Corkum"]
 source_raw: "2021-2101.10547-high-harmonic-generation-in-the-water-window-from-mid-ir-las.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # High-Harmonic Generation in the Water Window from mid-IR Laser Sources
@@ -109,5 +112,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Corkum]]
 <!-- /linsai-wikilinks -->

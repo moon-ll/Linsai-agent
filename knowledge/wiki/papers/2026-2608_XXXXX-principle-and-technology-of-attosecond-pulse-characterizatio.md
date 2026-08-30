@@ -2,10 +2,13 @@
 title: "2026-2608_XXXXX-principle-and-technology-of-attosecond-pulse-characterizatio"
 type: "papers"
 created: "2026-08-29T18:18:21Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:02Z"
+tags: []
+related: ["FROG", "阿秒条纹相机"]
 source_raw: "2026-2608.XXXXX-principle-and-technology-of-attosecond-pulse-characterizatio.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -50,5 +53,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

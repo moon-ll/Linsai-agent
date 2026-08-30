@@ -2,10 +2,13 @@
 title: "2026-2604_21121-double-circular-dichroism-high-harmonic-spectrosco"
 type: "papers"
 created: "2026-08-29T14:59:05Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["Double circular dichroism high harmonic spectroscopy: An ultrafast probe for topological photocurrents", "拓扑绝缘体"]
 source_raw: "2026-2604.21121-double-circular-dichroism-high-harmonic-spectrosco.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Double circular dichroism high harmonic spectroscopy: An ultrafast probe for topological photocurrents
@@ -137,5 +140,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Double circular dichroism high harmonic spectroscopy: An ultrafast probe for topological photocurrents]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

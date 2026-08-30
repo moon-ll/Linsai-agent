@@ -2,10 +2,13 @@
 title: "2026-2604_11984-high-harmonic-generation-in-systems-with-chiral-bl"
 type: "papers"
 created: "2026-08-29T17:00:32Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene", "高次谐波产生"]
 source_raw: "2026-2604.11984-high-harmonic-generation-in-systems-with-chiral-bl.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene
@@ -100,5 +103,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

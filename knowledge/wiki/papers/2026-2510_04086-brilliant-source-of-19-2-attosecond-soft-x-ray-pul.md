@@ -2,10 +2,13 @@
 title: "2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul"
 type: "papers"
 created: "2026-08-29T18:14:52Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["2510.04086", "FROG", "RABBITT", "相位匹配"]
 source_raw: "2026-2510.04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Brilliant source of 19.2 attosecond soft X-ray pulses below the atomic unit of time
@@ -77,5 +80,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2510.04086]]
+- [[FROG]]
+- [[RABBITT]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

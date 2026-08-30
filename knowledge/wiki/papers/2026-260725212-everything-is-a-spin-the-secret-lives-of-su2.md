@@ -2,10 +2,13 @@
 title: "2026-260725212-everything-is-a-spin-the-secret-lives-of-su2"
 type: "papers"
 created: "2026-08-29T13:20:41Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["拓扑绝缘体"]
 source_raw: "2026-260725212-everything-is-a-spin-the-secret-lives-of-su2.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Everything is a Spin: The Secret Lives of SU(2)
@@ -124,5 +127,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

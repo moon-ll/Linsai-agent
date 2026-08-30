@@ -2,10 +2,13 @@
 title: "2026-2607_18118-orbit-resolved-spin-holography-role-of-coulomb-foc"
 type: "papers"
 created: "2026-08-29T16:02:54Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["相位匹配", "高次谐波产生"]
 source_raw: "2026-2607.18118-orbit-resolved-spin-holography-role-of-coulomb-foc.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Orbit-resolved spin holography: role of Coulomb focusing in target-dependent polarization
@@ -141,5 +144,6 @@ CQSFA 复现了主导符号模式和数条主要TDSE条纹分支，而SFA缺乏�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

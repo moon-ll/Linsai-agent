@@ -2,10 +2,13 @@
 title: "2026-2606_02152-stacking-engineered-switchable-altermagnetism-in-t"
 type: "papers"
 created: "2026-08-29T17:14:57Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["拓扑绝缘体"]
 source_raw: "2026-2606.02152-stacking-engineered-switchable-altermagnetism-in-t.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Stacking-Engineered Switchable Altermagnetism in Topological FeSe bilayer systems
@@ -75,5 +78,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

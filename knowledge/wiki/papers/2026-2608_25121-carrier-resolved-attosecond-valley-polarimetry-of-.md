@@ -2,10 +2,13 @@
 title: "2026-2608_25121-carrier-resolved-attosecond-valley-polarimetry-of-"
 type: "papers"
 created: "2026-08-29T13:05:19Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:02Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2026-2608.25121-carrier-resolved-attosecond-valley-polarimetry-of-.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Carrier-Resolved Attosecond Valley Polarimetry of Monolayer MoS₂
@@ -183,5 +186,5 @@ $$i \partial_t \rho_k = [H^W_k + \mathbf{E}(t)\cdot\mathbf{A}^W_k, \rho_k] + i\m
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

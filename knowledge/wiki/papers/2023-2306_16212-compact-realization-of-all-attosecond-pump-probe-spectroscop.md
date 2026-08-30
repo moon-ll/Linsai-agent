@@ -2,10 +2,13 @@
 title: "2023-2306_16212-compact-realization-of-all-attosecond-pump-probe-spectroscop"
 type: "papers"
 created: "2026-08-29T16:54:06Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["VMI"]
 source_raw: "2023-2306.16212-compact-realization-of-all-attosecond-pump-probe-spectroscop.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Compact realization of all-attosecond pump-probe spectroscopy
@@ -165,5 +168,5 @@ $$N_{event} = c \times 2\pi n_0 N_{pump}\sigma_{pump} N_{probe}\sigma_{probe} / 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[VMI]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2506_XXXXX-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-08-29T18:20:01Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["FROG", "阿秒条纹相机"]
 source_raw: "2026-2506.XXXXX-autocorrelation-based-convolutional-neural-network-for-recon.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -55,5 +58,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

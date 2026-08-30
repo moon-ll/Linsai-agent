@@ -2,10 +2,13 @@
 title: "2026-2506_05621-coherent-phonon-motions-and-ordered-vacancy-compou"
 type: "papers"
 created: "2026-08-29T16:10:14Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["固体高次谐波", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2026-2506.05621-coherent-phonon-motions-and-ordered-vacancy-compou.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Coherent Phonon Motions and Ordered Vacancy Compound Mediated Quantum Path Interference in Cu-Poor CuInₓGa₍1₋ₓ₎Se₂ (CIGS) with Attosecond Transient Absorption
@@ -236,5 +239,7 @@ CIGS在串联太阳能电池和单结电池中都有重要应用前景。
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[瞬态吸收光谱]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2022-2206_12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon"
 type: "papers"
 created: "2026-08-29T12:09:28Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["FROG", "RABBITT", "相位匹配", "高次谐波产生"]
 source_raw: "2022-2206.12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 全光时空计量表征孤立阿秒脉冲
@@ -208,5 +211,8 @@ HHG产生过程中，电子在能带中的动力学编码了能带结构信息�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[RABBITT]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

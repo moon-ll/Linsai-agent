@@ -2,10 +2,13 @@
 title: "2022-2212_02157-field-driven-attosecond-photoinjection-dynamics-in-semicondu"
 type: "papers"
 created: "2026-08-29T11:44:17Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2022-2212.02157-field-driven-attosecond-photoinjection-dynamics-in-semicondu.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Field-driven attosecond photoinjection dynamics in semiconductors
@@ -244,5 +247,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

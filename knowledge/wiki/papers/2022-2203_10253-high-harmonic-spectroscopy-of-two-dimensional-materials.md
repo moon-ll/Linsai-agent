@@ -2,10 +2,13 @@
 title: "2022-2203_10253-high-harmonic-spectroscopy-of-two-dimensional-materials"
 type: "papers"
 created: "2026-08-29T14:51:46Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["Corkum", "三步模型", "高次谐波产生"]
 source_raw: "2022-2203.10253-high-harmonic-spectroscopy-of-two-dimensional-materials.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # High-harmonic Spectroscopy of Two-dimensional Materials（Mrudul M S, PhD Thesis, IIT Bombay 2021）
@@ -136,5 +139,7 @@ HHG 现象最早由 Ferray 等人在 1988 年于惰性气体中观察到，产�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Corkum]]
+- [[三步模型]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

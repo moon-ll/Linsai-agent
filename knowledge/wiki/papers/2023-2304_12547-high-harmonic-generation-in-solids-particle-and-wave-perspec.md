@@ -2,10 +2,13 @@
 title: "2023-2304_12547-high-harmonic-generation-in-solids-particle-and-wave-perspec"
 type: "papers"
 created: "2026-08-29T15:41:07Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["三步模型", "固体高次谐波"]
 source_raw: "2023-2304.12547-high-harmonic-generation-in-solids-particle-and-wave-perspec.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -52,5 +55,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[三步模型]]
+- [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

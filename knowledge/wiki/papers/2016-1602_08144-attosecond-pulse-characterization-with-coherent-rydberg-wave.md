@@ -2,10 +2,13 @@
 title: "2016-1602_08144-attosecond-pulse-characterization-with-coherent-rydberg-wave"
 type: "papers"
 created: "2026-08-29T16:13:13Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:52Z"
+tags: []
+related: ["FROG", "高次谐波产生"]
 source_raw: "2016-1602.08144-attosecond-pulse-characterization-with-coherent-rydberg-wave.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 用相干里德伯波包表征阿秒脉冲
@@ -93,5 +96,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

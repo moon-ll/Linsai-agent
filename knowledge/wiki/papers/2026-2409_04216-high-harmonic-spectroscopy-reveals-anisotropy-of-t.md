@@ -2,10 +2,13 @@
 title: "2026-2409_04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t"
 type: "papers"
 created: "2026-08-29T14:41:37Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["High harmonic spectroscopy reveals anisotropy of the Mott to Charge-Density-Wave phase transition in TiSe$_2$", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2026-2409.04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # High harmonic spectroscopy reveals anisotropy of the Mott to Charge-Density-Wave phase transition in TiSe$_2$
@@ -56,5 +59,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[High harmonic spectroscopy reveals anisotropy of the Mott to Charge-Density-Wave phase transition in TiSe$_2$]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

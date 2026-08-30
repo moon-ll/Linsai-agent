@@ -2,10 +2,13 @@
 title: "2026-2512_19412-sculpting-ultrafast-mid-infrared-light-for-solid-s"
 type: "papers"
 created: "2026-08-29T17:09:06Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["FROG", "固体高次谐波", "固体高次谐波产生", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2026-2512.19412-sculpting-ultrafast-mid-infrared-light-for-solid-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 整形超快中红外光用于固体高次谐波产生
@@ -219,5 +222,9 @@ E(ρ,φ) = E'₀ exp(−ρ²/w₀²) J_l₀(k_rρ) exp(il₀φ)
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[瞬态吸收光谱]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2605_31083-attosecond-compression-of-relativistic-electron-pu"
 type: "papers"
 created: "2026-08-29T18:02:21Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2026-2605.31083-attosecond-compression-of-relativistic-electron-pu.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 连续谐波波荡器共振实现相对论电子脉冲的阿秒压缩
@@ -75,5 +78,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2502_08811-continuous-rainbow-rabbitt-investigation-of-resonant-states"
 type: "papers"
 created: "2026-08-29T12:07:32Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:55Z"
+tags: []
+related: ["RABBITT"]
 source_raw: "2025-2502.08811-continuous-rainbow-rabbitt-investigation-of-resonant-states.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Continuous rainbow RABBITT investigation of resonant states in He and H₂
@@ -149,5 +152,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
 <!-- /linsai-wikilinks -->

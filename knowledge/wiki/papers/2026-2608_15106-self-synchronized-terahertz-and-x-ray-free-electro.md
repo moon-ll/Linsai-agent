@@ -2,10 +2,13 @@
 title: "2026-2608_15106-self-synchronized-terahertz-and-x-ray-free-electro"
 type: "papers"
 created: "2026-08-29T13:42:14Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:02Z"
+tags: []
+related: ["Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam"]
 source_raw: "2026-2608.15106-self-synchronized-terahertz-and-x-ray-free-electro.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam
@@ -93,5 +96,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-"
 type: "papers"
 created: "2026-08-29T15:52:53Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["三步模型", "相位匹配"]
 source_raw: "2024-2403.19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers
@@ -185,5 +188,6 @@ Young's 双缝衍射实验（5 µm 狭缝，间距 10 µm，探测距离 3.5 m�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[三步模型]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

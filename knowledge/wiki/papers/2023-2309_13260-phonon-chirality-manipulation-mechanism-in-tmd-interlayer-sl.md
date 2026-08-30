@@ -2,10 +2,13 @@
 title: "2023-2309_13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl"
 type: "papers"
 created: "2026-08-29T13:55:53Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2023-2309.13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Phonon chirality manipulation mechanism in TMD interlayer-sliding ferroelectrics
@@ -129,5 +132,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

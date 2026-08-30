@@ -2,10 +2,13 @@
 title: "2025-2511_04284-general-properties-of-the-rabbitt-at-parity-mixing-condition"
 type: "papers"
 created: "2026-08-29T10:59:14Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["2511.04284", "RABBITT", "VMI"]
 source_raw: "2025-2511.04284-general-properties-of-the-rabbitt-at-parity-mixing-condition.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 2-SB RABBITT中宇称混合的一般性质：角度分辨测量的对称性破缺
@@ -128,5 +131,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2511.04284]]
+- [[RABBITT]]
+- [[VMI]]
 <!-- /linsai-wikilinks -->

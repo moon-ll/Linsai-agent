@@ -2,10 +2,13 @@
 title: "2025-2512_01206-microscopic-origin-of-the-spin-splitting-in-altermagnets"
 type: "papers"
 created: "2026-08-29T11:39:19Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2025-2512.01206-microscopic-origin-of-the-spin-splitting-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交变磁体自旋劈裂微观起源的教学化微观框架
@@ -138,5 +141,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

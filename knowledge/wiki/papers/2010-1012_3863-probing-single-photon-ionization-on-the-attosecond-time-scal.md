@@ -2,10 +2,13 @@
 title: "2010-1012_3863-probing-single-photon-ionization-on-the-attosecond-time-scal"
 type: "papers"
 created: "2026-08-29T17:57:56Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:52Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2010-1012.3863-probing-single-photon-ionization-on-the-attosecond-time-scal.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Probing single-photon ionization on the attosecond time scale
@@ -74,5 +77,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

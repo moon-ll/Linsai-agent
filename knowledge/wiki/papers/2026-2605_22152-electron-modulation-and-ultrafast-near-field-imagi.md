@@ -2,10 +2,13 @@
 title: "2026-2605_22152-electron-modulation-and-ultrafast-near-field-imagi"
 type: "papers"
 created: "2026-08-29T17:03:36Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["相位匹配"]
 source_raw: "2026-2605.22152-electron-modulation-and-ultrafast-near-field-imagi.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Electron modulation and ultrafast near-field imaging with vectorial laser fields
@@ -77,5 +80,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

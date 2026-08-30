@@ -2,10 +2,13 @@
 title: "2026-260804269-magnetic-field-reorganization-of-electronic-s"
 type: "papers"
 created: "2026-08-29T14:46:53Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2026-260804269-magnetic-field-reorganization-of-electronic-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Magnetic Field Reorganization of Electronic States in Moire Bilayer Graphene
@@ -80,5 +83,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

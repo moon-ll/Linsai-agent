@@ -2,10 +2,13 @@
 title: "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T12:10:31Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:02Z"
+tags: []
+related: ["2608.18905"]
 source_raw: "2026-2608.18905-remarkable-enhancement-of-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Remarkable Enhancement of High Harmonic Generation from Superhard Material under High Pressure
@@ -104,5 +107,5 @@ $$i \partial_t \rho_{nm}^k(t) = [\varepsilon_m^k(t) - \varepsilon_n^k(t) - i(1-\
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2608.18905]]
 <!-- /linsai-wikilinks -->

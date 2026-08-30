@@ -2,10 +2,13 @@
 title: "2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-"
 type: "papers"
 created: "2026-08-29T15:46:48Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["Caustics and catastrophes in strong-field physics: Picard-Lefschetz theory as a universal approach to saddle-point methods in attosecond science", "Corkum", "三步模型", "波形控制", "相位匹配"]
 source_raw: "2026-2605.03794-caustics-and-catastrophes-in-strong-field-physics-.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Caustics and catastrophes in strong-field physics: Picard-Lefschetz theory as a universal approach to saddle-point methods in attosecond science
@@ -105,5 +108,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Caustics and catastrophes in strong-field physics: Picard-Lefschetz theory as a universal approach to saddle-point methods in attosecond science]]
+- [[Corkum]]
+- [[三步模型]]
+- [[波形控制]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

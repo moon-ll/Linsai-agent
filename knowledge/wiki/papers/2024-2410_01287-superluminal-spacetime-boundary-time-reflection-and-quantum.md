@@ -2,10 +2,13 @@
 title: "2024-2410_01287-superluminal-spacetime-boundary-time-reflection-and-quantum"
 type: "papers"
 created: "2026-08-29T11:57:51Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:55Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2024-2410.01287-superluminal-spacetime-boundary-time-reflection-and-quantum.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 超光速时空边界与相对论等离子体镜的量子光产生
@@ -95,5 +98,5 @@ $$\langle \mathcal{N}_k \rangle = \langle 0|e^{iH_{int}t}a_k^\dagger a_k e^{-iH_
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2510_14404-electric-field-induced-spin-valley-locking-in-twis"
 type: "papers"
 created: "2026-08-29T16:20:56Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2510.14404-electric-field-induced-spin-valley-locking-in-twis.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 电场诱导扭曲双层翘曲蜂窝材料中的自旋-能谷锁定
@@ -108,5 +111,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

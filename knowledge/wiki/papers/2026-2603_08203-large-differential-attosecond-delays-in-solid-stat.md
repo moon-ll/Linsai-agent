@@ -2,10 +2,13 @@
 title: "2026-2603_08203-large-differential-attosecond-delays-in-solid-stat"
 type: "papers"
 created: "2026-08-29T15:40:33Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["Large differential attosecond delays in solid state photoemission", "RABBITT", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2026-2603.08203-large-differential-attosecond-delays-in-solid-stat.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Large differential attosecond delays in solid state photoemission
@@ -65,5 +68,11 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Large differential attosecond delays in solid state photoemission]]
+- [[RABBITT]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[拓扑绝缘体]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

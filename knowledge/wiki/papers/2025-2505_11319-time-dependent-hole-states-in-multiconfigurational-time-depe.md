@@ -2,10 +2,13 @@
 title: "2025-2505_11319-time-dependent-hole-states-in-multiconfigurational-time-depe"
 type: "papers"
 created: "2026-08-29T11:14:59Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["2505.11319", "高次谐波产生"]
 source_raw: "2025-2505.11319-time-dependent-hole-states-in-multiconfigurational-time-depe.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 时域空穴态在多配分时依赖Hartree-Fock方法中的应用：水分子光电离研究
@@ -177,5 +180,6 @@ MCTDHF 理论作为求解多电子含时薛定谔方程（ME-TDSE）的第一性
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2505.11319]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

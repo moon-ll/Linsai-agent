@@ -2,10 +2,13 @@
 title: "2026-2412_06339-filamentation-assisted-isolated-attosecond-pulse-g"
 type: "papers"
 created: "2026-08-29T16:58:15Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["相位匹配", "阿秒条纹相机"]
 source_raw: "2026-2412.06339-filamentation-assisted-isolated-attosecond-pulse-g.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Filamentation-Assisted Isolated Attosecond Pulse Generation
@@ -112,5 +115,6 @@ $$P_{cr} = 1.8962 \frac{\lambda^2}{4 \pi n_0 n_2}$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

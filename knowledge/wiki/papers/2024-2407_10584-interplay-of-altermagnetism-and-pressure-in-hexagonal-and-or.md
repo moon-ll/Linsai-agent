@@ -2,10 +2,13 @@
 title: "2024-2407_10584-interplay-of-altermagnetism-and-pressure-in-hexagonal-and-or"
 type: "papers"
 created: "2026-08-29T11:40:55Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:55Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2024-2407.10584-interplay-of-altermagnetism-and-pressure-in-hexagonal-and-or.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 压力对六方与正交MnTe交变磁性及反常霍尔效应的调控
@@ -114,5 +117,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

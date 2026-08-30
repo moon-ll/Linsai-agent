@@ -2,10 +2,13 @@
 title: "2026-2406_06396-lightwave-controlled-relativistic-plasma-mirrors"
 type: "papers"
 created: "2026-08-29T16:25:26Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["Lightwave-controlled relativistic plasma mirrors", "三步模型", "高次谐波产生"]
 source_raw: "2026-2406.06396-lightwave-controlled-relativistic-plasma-mirrors.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Lightwave-controlled relativistic plasma mirrors
@@ -203,5 +206,7 @@ CEP 依赖性可通过三步过程理解：
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Lightwave-controlled relativistic plasma mirrors]]
+- [[三步模型]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

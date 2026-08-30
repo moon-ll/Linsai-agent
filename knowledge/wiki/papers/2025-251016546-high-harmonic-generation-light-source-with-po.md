@@ -2,10 +2,13 @@
 title: "2025-251016546-high-harmonic-generation-light-source-with-po"
 type: "papers"
 created: "2026-08-29T14:21:31Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["拓扑绝缘体", "相位匹配"]
 source_raw: "2025-251016546-high-harmonic-generation-light-source-with-po.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # High harmonic generation light source with polarization selectivity and sub-100-μm beam size for time- and angle-resolved photoemission spectroscopy
@@ -138,5 +141,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

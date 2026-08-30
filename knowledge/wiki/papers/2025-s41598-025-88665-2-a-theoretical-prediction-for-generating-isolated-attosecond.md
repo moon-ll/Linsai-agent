@@ -2,10 +2,13 @@
 title: "2025-s41598-025-88665-2-a-theoretical-prediction-for-generating-isolated-attosecond"
 type: "papers"
 created: "2026-08-29T18:26:40Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["相位匹配", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2025-s41598-025-88665-2-a-theoretical-prediction-for-generating-isolated-attosecond.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -52,5 +55,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2508_10261-attosecond-transient-absorption-study-of-coherent-"
 type: "papers"
 created: "2026-08-29T14:40:10Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["RABBITT", "相位匹配", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2026-2508.10261-attosecond-transient-absorption-study-of-coherent-.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Attosecond Transient Absorption Study of Coherent Hole Oscillation in Ar+
@@ -103,5 +106,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
+- [[相位匹配]]
+- [[瞬态吸收光谱]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

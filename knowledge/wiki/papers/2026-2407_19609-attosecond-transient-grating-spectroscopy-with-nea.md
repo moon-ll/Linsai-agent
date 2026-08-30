@@ -2,10 +2,13 @@
 title: "2026-2407_19609-attosecond-transient-grating-spectroscopy-with-nea"
 type: "papers"
 created: "2026-08-29T17:36:56Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe"]
 source_raw: "2026-2407.19609-attosecond-transient-grating-spectroscopy-with-nea.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Attosecond Transient Grating Spectroscopy with Near-Infrared Grating Pulses and an Extreme Ultraviolet Diffracted Probe
@@ -104,5 +107,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe]]
 <!-- /linsai-wikilinks -->

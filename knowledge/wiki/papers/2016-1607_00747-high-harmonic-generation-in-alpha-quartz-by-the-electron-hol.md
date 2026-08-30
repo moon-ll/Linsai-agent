@@ -2,10 +2,13 @@
 title: "2016-1607_00747-high-harmonic-generation-in-alpha-quartz-by-the-electron-hol"
 type: "papers"
 created: "2026-08-29T15:49:39Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:52Z"
+tags: []
+related: ["三步模型", "高次谐波产生"]
 source_raw: "2016-1607.00747-high-harmonic-generation-in-alpha-quartz-by-the-electron-hol.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # High-harmonic generation in α-quartz by the electron-hole recombination
@@ -77,5 +80,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[三步模型]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

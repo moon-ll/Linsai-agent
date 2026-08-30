@@ -2,10 +2,13 @@
 title: "2026-2608_02152-time-reversal-symmetry-broken-quantum-spin-hall-ef"
 type: "papers"
 created: "2026-08-29T12:39:14Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:02Z"
+tags: []
+related: ["拓扑绝缘体"]
 source_raw: "2026-2608.02152-time-reversal-symmetry-broken-quantum-spin-hall-ef.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Time reversal symmetry broken quantum spin hall effect in pseudospin-1 Dirac-Rashba system
@@ -99,5 +102,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

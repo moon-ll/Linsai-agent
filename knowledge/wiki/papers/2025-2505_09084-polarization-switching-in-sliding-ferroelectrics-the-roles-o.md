@@ -2,10 +2,13 @@
 title: "2025-2505_09084-polarization-switching-in-sliding-ferroelectrics-the-roles-o"
 type: "papers"
 created: "2026-08-29T11:47:35Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2025-2505.09084-polarization-switching-in-sliding-ferroelectrics-the-roles-o.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 滑移铁电中的极化翻转：涨落与畴壁的作用
@@ -74,5 +77,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

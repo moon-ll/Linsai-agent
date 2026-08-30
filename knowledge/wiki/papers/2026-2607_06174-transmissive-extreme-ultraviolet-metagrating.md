@@ -2,10 +2,13 @@
 title: "2026-2607_06174-transmissive-extreme-ultraviolet-metagrating"
 type: "papers"
 created: "2026-08-29T16:46:18Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2026-2607.06174-transmissive-extreme-ultraviolet-metagrating.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 透射式极紫外 metagrating：首个宽带 EUV 超构光栅
@@ -120,5 +123,5 @@ Metagrating 的 +1st/+2nd 级次强度比为 **110**，sawtooth 光栅为 **40**
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2605_31428-toroidal-pulse-enhanced-xuv-generation"
 type: "papers"
 created: "2026-08-29T16:40:55Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["Corkum", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2605.31428-toroidal-pulse-enhanced-xuv-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Toroidal Pulse增强XUV产生：非可分时空场驱动的相对论性电子加速
@@ -102,5 +105,7 @@ XUV辐射在阿秒科学中至关重要，但传统高次谐波产生（HHG）�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Corkum]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

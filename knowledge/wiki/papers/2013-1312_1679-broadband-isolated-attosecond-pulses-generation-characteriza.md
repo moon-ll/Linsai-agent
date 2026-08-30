@@ -2,10 +2,13 @@
 title: "2013-1312_1679-broadband-isolated-attosecond-pulses-generation-characteriza"
 type: "papers"
 created: "2026-08-29T17:49:51Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:52Z"
+tags: []
+related: ["FROG", "相位匹配"]
 source_raw: "2013-1312.1679-broadband-isolated-attosecond-pulses-generation-characteriza.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Broadband Isolated Attosecond Pulses: Generation, Characterization, and Applications
@@ -111,5 +114,6 @@ HHG 自然产生 XUV/SXR 波段超宽带 attosecond pulse trains，光谱从原�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

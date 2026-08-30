@@ -2,10 +2,13 @@
 title: "2026-2608_13686-strong-field-herman-kluk-propagator-method-for-high-harmonic"
 type: "papers"
 created: "2026-08-29T13:14:47Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:02Z"
+tags: []
+related: ["相位匹配"]
 source_raw: "2026-2608.13686-strong-field-herman-kluk-propagator-method-for-high-harmonic.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Strong-field Herman-Kluk propagator method for high-harmonic generation in molecules
@@ -129,5 +132,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

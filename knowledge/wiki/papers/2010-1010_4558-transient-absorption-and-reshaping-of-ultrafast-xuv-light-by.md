@@ -2,10 +2,13 @@
 title: "2010-1010_4558-transient-absorption-and-reshaping-of-ultrafast-xuv-light-by"
 type: "papers"
 created: "2026-08-29T15:33:10Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:52Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2010-1010.4558-transient-absorption-and-reshaping-of-ultrafast-xuv-light-by.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 瞬态吸收与超快 XUV 光在激光穿衣氦原子中的整形
@@ -130,5 +133,5 @@ XUV场采用三角脉冲近似（converges to Gaussian）：I_X(t) = I_{X,0} cos
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2020-2008_03619-generation-of-even-and-odd-high-harmonics-in-resonant-metasu"
 type: "papers"
 created: "2026-08-29T15:19:04Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2020-2008.03619-generation-of-even-and-odd-high-harmonics-in-resonant-metasu.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Generation of even and odd high harmonics in resonant metasurfaces using single and multiple ultra-intense laser pulses
@@ -83,5 +86,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

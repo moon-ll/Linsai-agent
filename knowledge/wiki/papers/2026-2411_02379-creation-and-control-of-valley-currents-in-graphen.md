@@ -2,10 +2,13 @@
 title: "2026-2411_02379-creation-and-control-of-valley-currents-in-graphen"
 type: "papers"
 created: "2026-08-29T15:53:59Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["Creation and control of valley currents in graphene by few cycle light pulses", "拓扑绝缘体"]
 source_raw: "2026-2411.02379-creation-and-control-of-valley-currents-in-graphen.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Creation and control of valley currents in graphene by few cycle light pulses
@@ -156,5 +159,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Creation and control of valley currents in graphene by few cycle light pulses]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

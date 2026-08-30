@@ -2,10 +2,13 @@
 title: "2026-2607_06395-attosecond-metrology-of-bright-quantum-light"
 type: "papers"
 created: "2026-08-29T14:48:28Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["Attosecond metrology of bright quantum light", "固体高次谐波"]
 source_raw: "2026-2607.06395-attosecond-metrology-of-bright-quantum-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 阿秒量子光计量：亮量子光的亚周期量子涨落直接测量
@@ -148,5 +151,6 @@ BSV 场的 streaking trace 显示：
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Attosecond metrology of bright quantum light]]
+- [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

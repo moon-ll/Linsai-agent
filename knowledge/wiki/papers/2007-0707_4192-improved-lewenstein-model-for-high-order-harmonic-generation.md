@@ -2,10 +2,13 @@
 title: "2007-0707_4192-improved-lewenstein-model-for-high-order-harmonic-generation"
 type: "papers"
 created: "2026-08-29T15:11:23Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:51Z"
+tags: []
+related: ["Corkum", "三步模型", "高次谐波产生"]
 source_raw: "2007-0707.4192-improved-lewenstein-model-for-high-order-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 基于散射波函数的 Lewenstein 模型改进：原子与分子高次谐波产生的定量计算
@@ -82,5 +85,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Corkum]]
+- [[三步模型]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

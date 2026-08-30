@@ -2,10 +2,13 @@
 title: "2026-2604_13429-extreme-terahertz-nonlinear-phononics-by-coherence"
 type: "papers"
 created: "2026-08-29T17:19:51Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order", "高次谐波产生"]
 source_raw: "2026-2604.13429-extreme-terahertz-nonlinear-phononics-by-coherence.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order
@@ -61,5 +64,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2608_11393-few-cycle-electro-optic-light-on-thin-film-lithium"
 type: "papers"
 created: "2026-08-29T13:24:38Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:02Z"
+tags: []
+related: ["Few-cycle electro-optic light on thin-film lithium niobate"]
 source_raw: "2026-2608.11393-few-cycle-electro-optic-light-on-thin-film-lithium.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Few-cycle electro-optic light on thin-film lithium niobate
@@ -54,5 +57,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Few-cycle electro-optic light on thin-film lithium niobate]]
 <!-- /linsai-wikilinks -->

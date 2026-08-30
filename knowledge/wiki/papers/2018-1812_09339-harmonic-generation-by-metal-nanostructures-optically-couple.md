@@ -2,10 +2,13 @@
 title: "2018-1812_09339-harmonic-generation-by-metal-nanostructures-optically-couple"
 type: "papers"
 created: "2026-08-29T15:22:39Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["固体高次谐波", "高次谐波产生"]
 source_raw: "2018-1812.09339-harmonic-generation-by-metal-nanostructures-optically-couple.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 金属纳米结构光学耦合二维过渡金属硫化物的谐波产生
@@ -98,5 +101,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

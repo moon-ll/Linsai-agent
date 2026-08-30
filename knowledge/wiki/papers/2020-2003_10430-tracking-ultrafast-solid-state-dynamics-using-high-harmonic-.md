@@ -2,10 +2,13 @@
 title: "2020-2003_10430-tracking-ultrafast-solid-state-dynamics-using-high-harmonic-"
 type: "papers"
 created: "2026-08-29T16:52:40Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["FROG", "高次谐波产生"]
 source_raw: "2020-2003.10430-tracking-ultrafast-solid-state-dynamics-using-high-harmonic-.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 追踪超快固态动力学的 高次谐波光谱方法
@@ -225,5 +228,6 @@ tr-HHG 产额恢复幅度随泵浦能量密度呈**非单调变化**：在 ~20 m
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

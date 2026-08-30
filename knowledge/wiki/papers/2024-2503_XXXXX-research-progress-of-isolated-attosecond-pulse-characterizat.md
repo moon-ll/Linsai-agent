@@ -2,10 +2,13 @@
 title: "2024-2503_XXXXX-research-progress-of-isolated-attosecond-pulse-characterizat"
 type: "papers"
 created: "2026-08-29T18:19:05Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:55Z"
+tags: []
+related: ["FROG", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2024-2503.XXXXX-research-progress-of-isolated-attosecond-pulse-characterizat.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -49,5 +52,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

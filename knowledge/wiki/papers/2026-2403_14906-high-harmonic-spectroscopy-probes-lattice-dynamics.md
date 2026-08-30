@@ -2,10 +2,13 @@
 title: "2026-2403_14906-high-harmonic-spectroscopy-probes-lattice-dynamics"
 type: "papers"
 created: "2026-08-29T17:59:38Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2026-2403.14906-high-harmonic-spectroscopy-probes-lattice-dynamics.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # High Harmonic Spectroscopy Probes Lattice Dynamics
@@ -200,5 +203,7 @@ Gabor时频分析揭示：
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2606_30038-coherent-control-of-quantum-and-classical-correlat"
 type: "papers"
 created: "2026-08-29T15:14:47Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["Coherent Control of Quantum and Classical Correlations in Photoionization"]
 source_raw: "2026-2606.30038-coherent-control-of-quantum-and-classical-correlat.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Coherent Control of Quantum and Classical Correlations in Photoionization
@@ -96,5 +99,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Coherent Control of Quantum and Classical Correlations in Photoionization]]
 <!-- /linsai-wikilinks -->

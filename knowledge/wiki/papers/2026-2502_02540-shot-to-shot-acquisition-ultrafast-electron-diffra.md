@@ -2,10 +2,13 @@
 title: "2026-2502_02540-shot-to-shot-acquisition-ultrafast-electron-diffra"
 type: "papers"
 created: "2026-08-29T15:38:20Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["Shot-to-shot acquisition ultrafast electron diffraction", "阿秒条纹相机"]
 source_raw: "2026-2502.02540-shot-to-shot-acquisition-ultrafast-electron-diffra.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Shot-to-shot acquisition ultrafast electron diffraction
@@ -81,5 +84,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Shot-to-shot acquisition ultrafast electron diffraction]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

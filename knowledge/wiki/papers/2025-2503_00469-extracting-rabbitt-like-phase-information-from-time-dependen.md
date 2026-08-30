@@ -2,10 +2,13 @@
 title: "2025-2503_00469-extracting-rabbitt-like-phase-information-from-time-dependen"
 type: "papers"
 created: "2026-08-29T12:00:27Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["RABBITT", "瞬态吸收光谱"]
 source_raw: "2025-2503.00469-extracting-rabbitt-like-phase-information-from-time-dependen.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 从时变瞬态吸收光谱中提取类 RABBITT 相位信息
@@ -74,5 +77,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
+- [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

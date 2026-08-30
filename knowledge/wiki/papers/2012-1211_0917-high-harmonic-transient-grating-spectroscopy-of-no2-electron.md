@@ -2,10 +2,13 @@
 title: "2012-1211_0917-high-harmonic-transient-grating-spectroscopy-of-no2-electron"
 type: "papers"
 created: "2026-08-29T15:16:30Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:52Z"
+tags: []
+related: ["三步模型", "高次谐波产生"]
 source_raw: "2012-1211.0917-high-harmonic-transient-grating-spectroscopy-of-no2-electron.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # High-harmonic Transient Grating Spectroscopy of NO₂ Electronic Relaxation
@@ -168,5 +171,6 @@ $$I_1(t) \propto \frac{1}{4} \left| \int [rW_1(\theta,t)(d_1(\theta)-d_g) + rW_2
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[三步模型]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

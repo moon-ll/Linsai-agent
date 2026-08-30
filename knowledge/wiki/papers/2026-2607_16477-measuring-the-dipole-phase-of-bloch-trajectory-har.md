@@ -2,10 +2,13 @@
 title: "2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har"
 type: "papers"
 created: "2026-08-29T17:10:45Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer", "三步模型", "固体高次谐波", "相位匹配"]
 source_raw: "2026-2607.16477-measuring-the-dipole-phase-of-bloch-trajectory-har.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 测量布洛赫轨迹谐波偶极相位的整体式干涉仪
@@ -82,5 +85,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer]]
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2601_17201-remote-dispersion-scan-transformer-network-retrieval-of-ultr"
 type: "papers"
 created: "2026-08-29T13:57:35Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["FROG", "相位匹配", "阿秒条纹相机"]
 source_raw: "2026-2601.17201-remote-dispersion-scan-transformer-network-retrieval-of-ultr.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Remote dispersion scan: transformer-network retrieval of ultrafast pulses after non-linear propagation
@@ -59,5 +62,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[相位匹配]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

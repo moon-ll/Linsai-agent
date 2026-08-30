@@ -2,10 +2,13 @@
 title: "2026-2503_14531-robust-strong-field-theory-model-for-ultrafast-ele"
 type: "papers"
 created: "2026-08-29T16:39:13Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["三步模型"]
 source_raw: "2026-2503.14531-robust-strong-field-theory-model-for-ultrafast-ele.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions
@@ -65,5 +68,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[三步模型]]
 <!-- /linsai-wikilinks -->

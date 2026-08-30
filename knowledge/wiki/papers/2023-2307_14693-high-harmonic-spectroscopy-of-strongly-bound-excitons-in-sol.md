@@ -2,10 +2,13 @@
 title: "2023-2307_14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol"
 type: "papers"
 created: "2026-08-29T18:04:31Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2023-2307.14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 强束缚激子的高次谐波光谱：基于TDHF实时模拟的泵浦-探测研究
@@ -84,5 +87,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2014-1401_4050-molecular-orbital-tomography-beyond-the-plane-wave-approxima"
 type: "papers"
 created: "2026-08-29T16:05:19Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:52Z"
+tags: []
+related: ["RABBITT", "高次谐波产生"]
 source_raw: "2014-1401.4050-molecular-orbital-tomography-beyond-the-plane-wave-approxima.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Molecular orbital tomography beyond the plane wave approximation
@@ -98,5 +101,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

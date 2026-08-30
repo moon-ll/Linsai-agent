@@ -2,10 +2,13 @@
 title: "2026-2403_02188-strain-induced-valley-transport-in-crbr-_3-wse-_2-"
 type: "papers"
 created: "2026-08-29T17:29:43Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2026-2403.02188-strain-induced-valley-transport-in-crbr-_3-wse-_2-.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Strain-induced valley transport in CrBr$_3$/WSe$_2$/CrBr$_3$ van der Waals heterostructure
@@ -76,5 +79,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

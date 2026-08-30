@@ -2,10 +2,13 @@
 title: "2025-2504_12064-one-stage-hollow-core-fiber-based-compression-of-ybkgw-laser"
 type: "papers"
 created: "2026-08-29T11:37:12Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["FROG", "波形控制", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2025-2504.12064-one-stage-hollow-core-fiber-based-compression-of-ybkgw-laser.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 单级空芯光纤将 Yb:KGW 激光压缩至单周期 regime
@@ -52,5 +55,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[波形控制]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

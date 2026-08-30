@@ -2,10 +2,13 @@
 title: "2026-2606_09127-symmetry-breaking-induced-spin-transport-and-magne"
 type: "papers"
 created: "2026-08-29T14:38:17Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2026-2606.09127-symmetry-breaking-induced-spin-transport-and-magne.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Symmetry-Breaking Induced Spin Transport and Magneto-Optical Regulation in 2D Altermagnet Ru2MoSe4
@@ -55,5 +58,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

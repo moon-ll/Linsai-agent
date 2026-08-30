@@ -2,10 +2,13 @@
 title: "2026-2601_12743-twisting-harmonics-transfer-of-orbital-angular-mom"
 type: "papers"
 created: "2026-08-29T15:25:16Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["FROG", "拓扑绝缘体"]
 source_raw: "2026-2601.12743-twisting-harmonics-transfer-of-orbital-angular-mom.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Twisting harmonics: Transfer of orbital angular momentum in solid-state high-harmonic generation
@@ -69,5 +72,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

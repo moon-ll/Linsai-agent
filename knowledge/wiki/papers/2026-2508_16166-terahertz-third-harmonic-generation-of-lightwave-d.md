@@ -2,10 +2,13 @@
 title: "2026-2508_16166-terahertz-third-harmonic-generation-of-lightwave-d"
 type: "papers"
 created: "2026-08-29T15:56:20Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2508.16166-terahertz-third-harmonic-generation-of-lightwave-d.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Terahertz third-harmonic generation of lightwave driven Weyl fermions far from equilibrium
@@ -109,5 +112,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

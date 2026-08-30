@@ -2,10 +2,13 @@
 title: "2026-260620372-attosecond-path-qubits-in-high-harmonic-gener"
 type: "papers"
 created: "2026-08-29T14:17:51Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence", "三步模型", "相位匹配"]
 source_raw: "2026-260620372-attosecond-path-qubits-in-high-harmonic-gener.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence
@@ -138,5 +141,7 @@ APQ 框架直接适用于林赛组的 HHG 实验平台。平台区谐波（13–
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence]]
+- [[三步模型]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

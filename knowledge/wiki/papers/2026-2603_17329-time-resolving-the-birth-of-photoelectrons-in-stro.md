@@ -2,10 +2,13 @@
 title: "2026-2603_17329-time-resolving-the-birth-of-photoelectrons-in-stro"
 type: "papers"
 created: "2026-08-29T15:12:20Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["2603.17329", "高次谐波产生"]
 source_raw: "2026-2603.17329-time-resolving-the-birth-of-photoelectrons-in-stro.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Time-resolving the birth of photoelectrons in strong-field ionization with an isolated attosecond pulse
@@ -143,5 +146,6 @@ IAP 参数：E₀ = 0.01 或 0.015 a.u.，ω₀ = 0.88 或 1.2 a.u.，τ_E = 15�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2603.17329]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

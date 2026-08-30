@@ -2,10 +2,13 @@
 title: "2020-2011_04973-light-induced-valleytronics-in-pristine-graphene"
 type: "papers"
 created: "2026-08-29T11:04:58Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2020-2011.04973-light-induced-valleytronics-in-pristine-graphene.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Light-Induced Valleytronics in Pristine Graphene
@@ -139,5 +142,5 @@ H₆信号的相位清晰地标识主导谷（K或K′），该相位可通过�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

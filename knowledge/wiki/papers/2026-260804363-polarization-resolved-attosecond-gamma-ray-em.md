@@ -2,10 +2,13 @@
 title: "2026-260804363-polarization-resolved-attosecond-gamma-ray-em"
 type: "papers"
 created: "2026-08-29T18:12:41Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["RABBITT", "高次谐波产生"]
 source_raw: "2026-260804363-polarization-resolved-attosecond-gamma-ray-em.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 锥靶少周期激光相互作用产生偏振解析阿秒伽马射线发射
@@ -159,5 +162,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

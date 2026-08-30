@@ -2,10 +2,13 @@
 title: "2023-2305_08345-exciton-enhanced-spontaneous-parametric-down-conversion-in-t"
 type: "papers"
 created: "2026-08-29T12:28:47Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["相位匹配"]
 source_raw: "2023-2305.08345-exciton-enhanced-spontaneous-parametric-down-conversion-in-t.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Exciton-Enhanced Spontaneous Parametric Down-Conversion in Two-Dimensional Crystals
@@ -67,5 +70,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

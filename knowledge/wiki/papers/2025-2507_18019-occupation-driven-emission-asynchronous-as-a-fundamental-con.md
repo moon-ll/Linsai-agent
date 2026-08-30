@@ -2,10 +2,13 @@
 title: "2025-2507_18019-occupation-driven-emission-asynchronous-as-a-fundamental-con"
 type: "papers"
 created: "2026-08-29T11:13:48Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["固体高次谐波"]
 source_raw: "2025-2507.18019-occupation-driven-emission-asynchronous-as-a-fundamental-con.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Occupation-Driven Emission Asynchrony as a Fundamental Constraint on Solid-State Attosecond Pulses
@@ -70,5 +73,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

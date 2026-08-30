@@ -2,10 +2,13 @@
 title: "2021-2103_16228-self-probing-of-molecules-with-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T16:23:51Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["Corkum", "Lewenstein模型", "三步模型", "截止定律", "相位匹配", "高次谐波产生"]
 source_raw: "2021-2103.16228-self-probing-of-molecules-with-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 自探测分子高次谐波产生：自洽电子探针的物理与机遇
@@ -240,5 +243,10 @@ $$d(t) = -i \int_0^t dt_i \int d^3p \, d_{rec}[p + A(t)] \exp[i S(p, t_i, t)] \t
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Corkum]]
+- [[Lewenstein模型]]
+- [[三步模型]]
+- [[截止定律]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

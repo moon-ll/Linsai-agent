@@ -2,10 +2,13 @@
 title: "2020-2002_10869-novel-beamline-for-attosecond-transient-reflection-spectrosc"
 type: "papers"
 created: "2026-08-29T11:57:02Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["FROG", "RABBITT"]
 source_raw: "2020-2002.10869-novel-beamline-for-attosecond-transient-reflection-spectrosc.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Novel beamline for attosecond transient reflection spectroscopy in a sequential two-foci geometry
@@ -88,5 +91,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[RABBITT]]
 <!-- /linsai-wikilinks -->

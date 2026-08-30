@@ -2,10 +2,13 @@
 title: "2026-260803955-a-table-top-few-femtosecond-broadband-extreme"
 type: "papers"
 created: "2026-08-29T12:30:16Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
 source_raw: "2026-260803955-a-table-top-few-femtosecond-broadband-extreme.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # A table-top few-femtosecond broadband extreme-ultraviolet absorption spectrometer with cryogenic cooling
@@ -172,5 +175,8 @@ c-UBXAS 成功同时采集了 **IN₄,₅** 与 **Ni M₂,₃** 两个吸收边�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

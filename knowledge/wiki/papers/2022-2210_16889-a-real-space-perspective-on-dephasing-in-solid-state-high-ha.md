@@ -2,10 +2,13 @@
 title: "2022-2210_16889-a-real-space-perspective-on-dephasing-in-solid-state-high-ha"
 type: "papers"
 created: "2026-08-29T11:42:05Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:54Z"
+tags: []
+related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2022-2210.16889-a-real-space-perspective-on-dephasing-in-solid-state-high-ha.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # A Real-Space Perspective on Dephasing in Solid-State High Harmonic Generation
@@ -112,5 +115,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[拓扑绝缘体]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

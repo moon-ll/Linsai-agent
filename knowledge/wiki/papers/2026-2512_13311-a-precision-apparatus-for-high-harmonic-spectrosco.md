@@ -2,10 +2,13 @@
 title: "2026-2512_13311-a-precision-apparatus-for-high-harmonic-spectrosco"
 type: "papers"
 created: "2026-08-29T16:36:49Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["2512.13311", "FROG", "固体高次谐波", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2512.13311-a-precision-apparatus-for-high-harmonic-spectrosco.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 固体高次谐波光谱精密仪器：一套亚度级角精度、场强校准的集成化测量平台
@@ -167,5 +170,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2512.13311]]
+- [[FROG]]
+- [[固体高次谐波]]
+- [[拓扑绝缘体]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

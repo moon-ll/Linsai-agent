@@ -2,10 +2,13 @@
 title: "2026-2604_23441-disentangling-the-effect-of-ionic-coupling-and-multiple-inte"
 type: "papers"
 created: "2026-08-29T11:03:39Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["RABBITT", "高次谐波产生"]
 source_raw: "2026-2604.23441-disentangling-the-effect-of-ionic-coupling-and-multiple-inte.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 解纠缠离子耦合与多干涉项对阿秒分子干涉测量的影响
@@ -197,5 +200,6 @@ CO₂分子中空穴动力学已在HHG过程中被观测到。本工作揭示的
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2506_20873-unconventional-high-harmonic-generation-in-resonant-membrane"
 type: "papers"
 created: "2026-08-29T11:32:23Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["相位匹配", "高次谐波产生"]
 source_raw: "2025-2506.20873-unconventional-high-harmonic-generation-in-resonant-membrane.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Unconventional high-harmonic generation in resonant membrane metasurfaces
@@ -72,5 +75,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin"
 type: "papers"
 created: "2026-08-29T16:04:02Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:58Z"
+tags: []
+related: ["Observation of non-adiabatic Landau-Zener tunneling among Floquet states"]
 source_raw: "2026-2503.04431-observation-of-non-adiabatic-landau-zener-tunnelin.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Observation of non-adiabatic Landau-Zener tunneling among Floquet states
@@ -91,5 +94,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Observation of non-adiabatic Landau-Zener tunneling among Floquet states]]
 <!-- /linsai-wikilinks -->

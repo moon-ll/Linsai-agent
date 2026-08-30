@@ -2,10 +2,13 @@
 title: "2025-2502_19010-phase-evolution-of-strong-field-ionization"
 type: "papers"
 created: "2026-08-29T11:38:03Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:55Z"
+tags: []
+related: ["2502.19010", "相位匹配", "瞬态吸收光谱"]
 source_raw: "2025-2502.19010-phase-evolution-of-strong-field-ionization.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 强场电离的相位演化：氙4d-5p离子跃迁的阿秒瞬态吸收研究
@@ -127,5 +130,7 @@ d(τ) = z_ION(τ)e^(iφ_ION) + z_E1(τ)e^(iφ_E1) + z_E2(τ)e^(iφ_E2)
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2502.19010]]
+- [[相位匹配]]
+- [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

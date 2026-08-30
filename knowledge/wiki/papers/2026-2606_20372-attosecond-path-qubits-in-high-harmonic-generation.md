@@ -2,10 +2,13 @@
 title: "2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T14:19:08Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence", "Corkum", "三步模型", "相位匹配"]
 source_raw: "2026-2606.20372-attosecond-path-qubits-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence
@@ -123,5 +126,8 @@ $$\rho_{\text{APQ}}(q\omega_0) = \begin{pmatrix} \rho_{ss}(q\omega_0) & \rho_{sl
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence]]
+- [[Corkum]]
+- [[三步模型]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2016-1612_08528-phase-matching-effects-in-high-harmonic-generation-at-the-na"
 type: "papers"
 created: "2026-08-29T14:57:55Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["相位匹配", "高次谐波产生"]
 source_raw: "2016-1612.08528-phase-matching-effects-in-high-harmonic-generation-at-the-na.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 相位匹配效应在纳米尺度高次谐波产生中的作用
@@ -225,5 +228,6 @@ HHG 的非微扰特性使电子波包获得与作用量成正比的量子相位�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

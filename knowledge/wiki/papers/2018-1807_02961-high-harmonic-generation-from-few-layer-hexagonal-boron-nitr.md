@@ -2,10 +2,13 @@
 title: "2018-1807_02961-high-harmonic-generation-from-few-layer-hexagonal-boron-nitr"
 type: "papers"
 created: "2026-08-29T17:48:22Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["三步模型", "截止定律", "高次谐波产生"]
 source_raw: "2018-1807.02961-high-harmonic-generation-from-few-layer-hexagonal-boron-nitr.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # High-harmonic generation from few layer hexagonal boron nitride: evolution from the monolayer to the bulk response
@@ -99,5 +102,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[三步模型]]
+- [[截止定律]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

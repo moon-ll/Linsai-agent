@@ -2,10 +2,13 @@
 title: "2026-260800153-all-optical-single-shot-temporal-characteriza"
 type: "papers"
 created: "2026-08-29T12:48:59Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["FROG"]
 source_raw: "2026-260800153-all-optical-single-shot-temporal-characteriza.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # All-Optical Single-Shot Temporal Characterization of SASE FEL Pulses Using Double-Blind Holography
@@ -95,5 +98,5 @@ X射线自由电子激光（XFEL）可产生从极紫外到硬X射线的超短�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
 <!-- /linsai-wikilinks -->

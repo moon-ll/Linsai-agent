@@ -2,10 +2,13 @@
 title: "2026-2607_10397-on-the-measurability-of-wigner-time-delays-at-shape-resonanc"
 type: "papers"
 created: "2026-08-29T11:27:44Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["阿秒条纹相机"]
 source_raw: "2026-2607.10397-on-the-measurability-of-wigner-time-delays-at-shape-resonanc.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # On the measurability of Wigner time delays at shape resonances in photodetachment of polyatomic anions
@@ -80,5 +83,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

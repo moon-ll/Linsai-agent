@@ -2,10 +2,13 @@
 title: "2024-2410_19655-the-advantages-of-polarization-control-in-rabbitt"
 type: "papers"
 created: "2026-08-29T12:25:28Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:55Z"
+tags: []
+related: ["RABBITT", "相位匹配"]
 source_raw: "2024-2410.19655-the-advantages-of-polarization-control-in-rabbitt.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 偏振控制对 RABBITT 的优势：系统性理论研究
@@ -167,5 +170,6 @@ $$E(t) = \Re \left\{ \sum_{N\Lambda\lambda} E^xuv_c \Lambda \epsilon_{\Lambda} e
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2604_15085-roadmap-on-attosecond-science"
 type: "papers"
 created: "2026-08-29T15:09:00Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["Krausz", "Roadmap on Attosecond Science", "固体高次谐波", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2604.15085-roadmap-on-attosecond-science.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 2026 阿秒科学路线图：全面综述与前瞻
@@ -191,5 +194,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Krausz]]
+- [[Roadmap on Attosecond Science]]
+- [[固体高次谐波]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

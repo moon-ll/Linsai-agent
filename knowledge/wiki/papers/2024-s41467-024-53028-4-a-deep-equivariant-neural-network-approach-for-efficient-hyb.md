@@ -2,10 +2,13 @@
 title: "2024-s41467-024-53028-4-a-deep-equivariant-neural-network-approach-for-efficient-hyb"
 type: "papers"
 created: "2026-08-29T18:23:42Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:55Z"
+tags: []
+related: ["固体高次谐波"]
 source_raw: "2024-s41467-024-53028-4-a-deep-equivariant-neural-network-approach-for-efficient-hyb.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -51,5 +54,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

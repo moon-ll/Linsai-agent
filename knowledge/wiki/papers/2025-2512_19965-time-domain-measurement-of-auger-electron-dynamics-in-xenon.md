@@ -2,10 +2,13 @@
 title: "2025-2512_19965-time-domain-measurement-of-auger-electron-dynamics-in-xenon"
 type: "papers"
 created: "2026-08-29T11:22:58Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["VMI"]
 source_raw: "2025-2512.19965-time-domain-measurement-of-auger-electron-dynamics-in-xenon.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Time-domain measurement of Auger electron dynamics in xenon atoms after giant resonant photoionization
@@ -109,5 +112,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[VMI]]
 <!-- /linsai-wikilinks -->

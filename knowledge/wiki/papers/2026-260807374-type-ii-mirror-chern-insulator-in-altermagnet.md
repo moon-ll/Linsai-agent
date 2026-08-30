@@ -2,10 +2,13 @@
 title: "2026-260807374-type-ii-mirror-chern-insulator-in-altermagnet"
 type: "papers"
 created: "2026-08-29T12:36:15Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:01Z"
+tags: []
+related: ["拓扑绝缘体"]
 source_raw: "2026-260807374-type-ii-mirror-chern-insulator-in-altermagnet.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Type-II Mirror Chern Insulator in Altermagnets
@@ -91,5 +94,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

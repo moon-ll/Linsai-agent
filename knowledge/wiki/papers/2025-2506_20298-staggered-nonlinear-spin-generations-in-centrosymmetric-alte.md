@@ -2,10 +2,13 @@
 title: "2025-2506_20298-staggered-nonlinear-spin-generations-in-centrosymmetric-alte"
 type: "papers"
 created: "2026-08-29T12:02:01Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2025-2506.20298-staggered-nonlinear-spin-generations-in-centrosymmetric-alte.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交错非线性自旋产生：中心对称交变磁体中的电控磁化新路径
@@ -87,5 +90,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

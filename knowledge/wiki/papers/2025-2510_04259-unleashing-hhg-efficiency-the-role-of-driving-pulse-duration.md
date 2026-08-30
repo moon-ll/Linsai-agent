@@ -2,10 +2,13 @@
 title: "2025-2510_04259-unleashing-hhg-efficiency-the-role-of-driving-pulse-duration"
 type: "papers"
 created: "2026-08-29T11:33:15Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:56Z"
+tags: []
+related: ["2510.04259", "相位匹配"]
 source_raw: "2025-2510.04259-unleashing-hhg-efficiency-the-role-of-driving-pulse-duration.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Unleashing HHG Efficiency: The Role of Driving Pulse Duration
@@ -102,5 +105,6 @@ HHG 是产生紧凑型 XUV 与软 X 射线光源的关键技术，在物理、�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2510.04259]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

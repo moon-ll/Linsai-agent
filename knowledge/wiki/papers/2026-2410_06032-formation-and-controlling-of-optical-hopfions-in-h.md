@@ -2,10 +2,13 @@
 title: "2026-2410_06032-formation-and-controlling-of-optical-hopfions-in-h"
 type: "papers"
 created: "2026-08-29T17:56:20Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["Formation and Controlling of Optical Hopfions in High Harmonic Generation", "高次谐波产生"]
 source_raw: "2026-2410.06032-formation-and-controlling-of-optical-hopfions-in-h.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Formation and Controlling of Optical Hopfions in High Harmonic Generation
@@ -67,5 +70,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Formation and Controlling of Optical Hopfions in High Harmonic Generation]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

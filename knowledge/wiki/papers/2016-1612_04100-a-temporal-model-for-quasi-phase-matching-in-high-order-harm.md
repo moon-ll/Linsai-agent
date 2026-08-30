@@ -2,10 +2,13 @@
 title: "2016-1612_04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm"
 type: "papers"
 created: "2026-08-29T16:15:09Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:53Z"
+tags: []
+related: ["相位匹配"]
 source_raw: "2016-1612.04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 时间域准相位匹配高次谐波生成模型
@@ -99,5 +102,5 @@ HHG 是强场非线性光学过程，可在 EUV/X 波长区产生相干辐射，
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

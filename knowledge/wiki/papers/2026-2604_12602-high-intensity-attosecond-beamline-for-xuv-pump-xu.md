@@ -2,10 +2,13 @@
 title: "2026-2604_12602-high-intensity-attosecond-beamline-for-xuv-pump-xu"
 type: "papers"
 created: "2026-08-29T17:12:43Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:59Z"
+tags: []
+related: ["VMI", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2604.12602-high-intensity-attosecond-beamline-for-xuv-pump-xu.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # High intensity attosecond beamline for XUV pump–XUV probe measurements with photon energies up to 150 eV
@@ -133,5 +136,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[VMI]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

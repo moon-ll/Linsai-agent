@@ -2,10 +2,13 @@
 title: "2026-2606_06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s"
 type: "papers"
 created: "2026-08-29T11:59:33Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:54:00Z"
+tags: []
+related: ["Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes", "固体高次谐波"]
 source_raw: "2026-2606.06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes
@@ -99,5 +102,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes]]
+- [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

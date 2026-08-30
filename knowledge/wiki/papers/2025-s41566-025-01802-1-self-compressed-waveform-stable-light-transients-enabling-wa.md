@@ -2,10 +2,13 @@
 title: "2025-s41566-025-01802-1-self-compressed-waveform-stable-light-transients-enabling-wa"
 type: "papers"
 created: "2026-08-29T18:22:09Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:57Z"
+tags: []
+related: ["瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2025-s41566-025-01802-1-self-compressed-waveform-stable-light-transients-enabling-wa.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -52,5 +55,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[瞬态吸收光谱]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

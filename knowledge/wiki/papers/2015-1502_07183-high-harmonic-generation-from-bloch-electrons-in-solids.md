@@ -2,10 +2,13 @@
 title: "2015-1502_07183-high-harmonic-generation-from-bloch-electrons-in-solids"
 type: "papers"
 created: "2026-08-29T16:22:00Z"
-growth_stage: "seedling"
+updated: "2026-08-30T04:53:52Z"
+tags: []
+related: ["固体高次谐波", "高次谐波产生"]
 source_raw: "2015-1502.07183-high-harmonic-generation-from-bloch-electrons-in-solids.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 固体布洛赫电子的高次谐波产生
@@ -89,5 +92,6 @@ HHG 现象最早于 1987 年在惰性气体中发现，已成为阿秒脉冲产�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
