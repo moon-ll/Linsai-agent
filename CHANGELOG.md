@@ -1,5 +1,38 @@
 # 变更记录
 
+## v6.9.82 - 2026-08-31 monitor 夜间静默拦截补全：静默窗口内飞书照发的门控缺口
+
+**缺陷（00h 健康检查发现，5 次运行时实证）**
+
+- `lifecycle_monitor.py` v6.9.68 引入夜间静默（22:00-08:00 只入缓存
+  不发送、次日工作时段补发），但实现只把 `quiet` 用于拦截
+  `notified` 计数，L992 `_send_feishu(title, content)` 的实际发送
+  未被拦截——静默窗口内只要某告警 key 通过 `_should_notify` 去重
+  （新异常或 24h 冷却到期），飞书照常送达，且发送成功后
+  `_mark_notified` 消耗冷却，次日也不会补发，"夜间不扰+次日补发"
+  双语义同时失效。
+- 实证（logs/linsai.log.2026-08-30 / linsai.log）：08-30 22:00:37、
+  23:00:47、08-31 00:00:56、03:00:26、07:00:04 共 5 次静默窗口内
+  "飞书通知发送成功"，均紧跟"只入缓存不发送通知"日志行。
+
+**修复**
+
+- 发送门控改为 `not quiet and _send_feishu(...)`：静默窗口内不发送
+  也不标记，次日首个非静默运行经 `_should_notify` 自然补发同批异常。
+
+**测试**
+
+- 新增 `scripts/tests/test_monitor_quiet_hours.py`（13 断言）：静默
+  不调用 _send_feishu / 不标记冷却 / _should_notify 保持 True /
+  次日非静默补发并标记 / 非静默基线不变 / dry_run 永不发送。
+- `test_monitor_lark_failure.py` setup 桩化 `_in_quiet_hours=False`：
+  该套件聚焦 lark 失败去重语义，不桩化会在真实夜间（22:00-08:00）
+  运行时随时钟漂移（v6.9.68 起 notified_count 断言已是时间炸弹，
+  本次修复会进一步波及"发送成功后标记"断言）。
+- 两套件注册进 self_test `mapping["module"]`（原 8 个未注册套件中
+  的 test_monitor_lark_failure 一并注册——两者守护同一通知路径）。
+  基线 1283 → 1303 全绿。
+
 ## v6.9.81 - 2026-08-30 周末状态双修 + 覆盖率口径纠偏：笔记覆盖 43%→100%（真实值）
 
 **修 1：周末状态瑕疵（两处）**

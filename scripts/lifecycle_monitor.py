@@ -989,7 +989,12 @@ def run_monitor(dry_run: bool = False) -> Dict[str, Any]:
             # v6.8.17 修复：只有飞书通知真正送达时才标记告警为已通知，
             # 否则 lark-cli 不可用时同一异常会在 4h 去重窗口内被"自我吞掉"，
             # 用户永远收不到真实告警。
-            if _send_feishu(title, content):
+            # v6.9.82 修复：夜间静默须同时拦截发送与标记——原实现只拦
+            # notified 计数，_send_feishu 照发（08-30/31 夜间 22/23/00/03/07
+            # 共 5 次实证），且发送成功后 _mark_notified 消耗 24h 冷却，
+            # 次日工作时段也不会补发，与 v6.9.68"只入缓存不发送"设计相悖。
+            # 不标记则次日首个非静默运行经 _should_notify 自然补发同批异常。
+            if not quiet and _send_feishu(title, content):
                 for key, msg in zip(alert_keys, alert_messages):
                     _mark_notified(key, msg)
 

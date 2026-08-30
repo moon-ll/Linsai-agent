@@ -58,6 +58,11 @@ class MonitorLarkFailureTests(TestSuite):
         # 真实 KB/熔断数据，真实 conn(0.45)<0.50 会额外产生告警，使
         # notified_count=1 的断言漂移为 2（flake）。本套件聚焦通知去重语义。
         self.monitor._check_health_signals = lambda: None
+        # v6.9.82: 固定为非静默时段——夜间静默（22:00-08:00）会拦截发送与
+        # notified 计数，若不桩化，本套件在真实夜间运行时 notified_count=1
+        # 与"发送成功后标记"断言会随时钟漂移。静默语义由
+        # test_monitor_quiet_hours.py 专职覆盖。
+        self.monitor._in_quiet_hours = lambda: False
 
     def teardown(self):
         if self.tmp_root and self.tmp_root.exists():
