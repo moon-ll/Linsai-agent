@@ -896,9 +896,10 @@ class OptimizeMixin:
                 f"否则程序解析会误读为权重列数值，历史实测 0.78 被记成 0.5）\n"
                 f"将检验报告写入：{report_path}\n"
             )
-            # v6.9.42: 输入从 106KB 降至 ~45KB 后回归 900s 基准（旧 1200s
-            # 是为超载输入的权宜之计，任务重排后不再需要）。
-            return self._run_hermes("critic", prompt, min(timeout, 1200))
+            # v6.9.42: 输入从 106KB 降至 ~45KB 后曾回归 900s 基准；v6.9.82
+            # 实测推翻（成功案例 840-1140s，900s 随机砍掉本可完成的 job），
+            # 上限对齐 critic_writer_timeout_s 的 LARGE 档 1500s。
+            return self._run_hermes("critic", prompt, min(timeout, 1500))
 
         elif is_full_review:
             focus_text = (

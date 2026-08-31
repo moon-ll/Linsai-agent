@@ -1826,6 +1826,17 @@ def execute_next_job(self, proposal_id: str) -> Dict[str, Any]:
     # 先补齐 checkpoint
     self.sync_checkpoint(proposal_id)
 
+    # v6.9.82: worker 入口派发前检查熔断器——open/probing 停摆期间
+    # worker cron 不应绕过止血继续派活（微调度器路径 v6.8.50 起已有
+    # 该检查，worker 路径此前缺失）。温和退出不报错，等冷却/试探自愈。
+    try:
+        from circuit_breaker import allow_dispatch as cb_allow
+        if not cb_allow():
+            return {"success": True, "reason": "熔断器 open/probing，跳过本轮",
+                    "executed": False, "skipped": "circuit_open"}
+    except Exception:
+        pass
+
     with file_lock(f"proposal-{proposal_id}"):
         job = self.pick_next_job(proposal_id)
         if not job:
@@ -1833,4 +1844,21 @@ def execute_next_job(self, proposal_id: str) -> Dict[str, Any]:
         result = self.execute_job(job)
         result["executed"] = True
         result["job_id"] = job["job_id"]
+        # v6.9.82: worker 入口补熔断回报——与微调度器路径相同四元组。
+        # 此前该路径执行后不回报 record_job_result，失败不计入分桶/
+        # 长链计数：若 worker cron 承接时段执行（微调度器停摆/锁忙时），
+        # critic 连续挂起将无法触发模型逃生，白烧整个时段。幂等无害：
+        # job 终态后另一入口 pick 不到同一 job，不会双计。
+        try:
+            from circuit_breaker import record_job_result as cb_record, LONG_OUTPUT_STEPS
+            _step = job.get("step", "")
+            cb_record(
+                result.get("success", False),
+                result.get("error", ""),
+                job_kind="long" if _step in LONG_OUTPUT_STEPS else "short",
+                step=_step,
+            )
+        except Exception as e:
+            if _log:
+                _log.warning(f"[worker] 熔断器回报异常（忽略）: {e}")
         return result

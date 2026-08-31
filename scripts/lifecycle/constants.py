@@ -94,14 +94,21 @@ DAILY_SYNC_CRON_NAME = "lc-daily-sync"
 # 1800s 给 hermes 足够的退出缓冲，同时避免卡住整个时段。
 STALE_RUNNING_SECONDS = 1800
 
-# critic/writer 超时分级（v6.8.52）
-# 背景：key-transient r4-scheme-critic 三连超时(900s)烧光 attempts 导致课题死锁
-# （stuck=true, next_job=null）。实测大模块输入上下文长（scheme 42KB、
-# rationale 46KB、full_review 跨全文），MiniMax 高峰期变慢时 900s 不够用；
-# 而 profile_health 对超时失败的建议本身就是"可考虑增加 timeout"。
-# 1200s 仍 < STALE_RUNNING_SECONDS(1800s)，stale 僵死判定窗口安全。
-CRITIC_WRITER_TIMEOUT_DEFAULT_S = 900
-CRITIC_WRITER_TIMEOUT_LARGE_S = 1200
+# critic/writer 超时分级（v6.8.52；v6.9.82 上调 900/1200 → 1200/1500）
+# v6.8.52 背景：key-transient r4-scheme-critic 三连超时(900s)烧光 attempts
+# 导致课题死锁（stuck=true, next_job=null）。实测大模块输入上下文长
+# （scheme 42KB、rationale 46KB、full_review 跨全文），MiniMax 高峰期
+# 变慢时 900s 不够用；profile_health 对超时失败的建议本身就是
+# "可考虑增加 timeout"。
+# v6.9.82 实证：critic 成功案例实测 840s–1140s（08-31 18:49 成功案例
+# 约 19 分钟），普通模块 900s 上限随机砍掉大量本可完成的 job（全天
+# critic 成功率 24%，15 次失败全部触顶超时而非解析问题）；凌晨备用
+# 模型上 critic 也 >900s（3 连败触发 escape->open 停摆 1h15m）。
+# 挂起风险由模型逃生兜底（分桶 2 次超时即切备用），白烧成本受控；
+# writer 平均 387s 不受影响，仅慢尾受益。
+# 1500s 仍 < STALE_RUNNING_SECONDS(1800s)，stale 僵死判定窗口安全。
+CRITIC_WRITER_TIMEOUT_DEFAULT_S = 1200
+CRITIC_WRITER_TIMEOUT_LARGE_S = 1500
 LARGE_TIMEOUT_SECTIONS = {"rationale", "scheme", "full_review"}
 
 

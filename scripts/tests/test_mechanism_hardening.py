@@ -347,18 +347,20 @@ class ExecutorPathTests(TestSuite):
             "executor 应存在综合分天花板",
         )
 
-        # 4.6 references 评审超时 cap 必须 ≥1200s（v6.9.31）
+        # 4.6 references 评审超时 cap 必须 ≥1200s（v6.9.31；v6.9.82 上调 1500s）
         #     背景：references 输入含 references.md + 三个正文章节（约 106KB），
         #     MiniMax 慢 API 下主 critic 单章都要 1155s——600s cap 导致
         #     order-parameter r7 references-critic 连续 3 次超时卡死。
+        #     v6.9.82：critic 成功案例实测 840-1140s，900s 基准随机砍掉
+        #     本可完成的 job，全线上调至 1200/1500 分档。
         opt_text = self._opt_text
         self.assert_true(
-            "min(timeout, 1200)" in opt_text,
-            "references 评审超时 cap 应为 1200s（v6.9.31 修复）",
+            "min(timeout, 1500)" in opt_text,
+            "references 评审超时 cap 应为 1500s（v6.9.82 上调）",
         )
         self.assert_true(
-            "min(timeout, 600)" not in opt_text,
-            "references 评审不应再被 600s cap 限制",
+            "min(timeout, 600)" not in opt_text and "min(timeout, 900)" not in opt_text,
+            "references 评审不应再被 600/900s cap 限制",
         )
 
         # 4.7 writer 后程序化复检闭环（v6.9.33）
@@ -1784,6 +1786,26 @@ class ModelEscapeTests(TestSuite):
             self.assert_true(
                 "step=_step" in ms_src,
                 "16.8 微调度器应向熔断器传递 step（分桶计数依赖）",
+            )
+            # 16.9（v6.9.82）worker 入口熔断闭环：派发前检查 + 执行后回报
+            ex_src = (Path(__file__).parent.parent / "lifecycle" /
+                      "executor.py").read_text(encoding="utf-8")
+            self.assert_true(
+                "def execute_next_job" in ex_src
+                and "circuit_open" in ex_src,
+                "16.9 worker 入口派发前应检查熔断器（open 停摆不绕过）",
+            )
+            self.assert_true(
+                "record_job_result as cb_record" in ex_src
+                and "record_job_result as cb_record" in ms_src,
+                "16.9 worker 入口应与微调度器一样回报熔断器（executor+micro_scheduler 各一处）",
+            )
+            lc_const = (Path(__file__).parent.parent / "lifecycle" /
+                        "constants.py").read_text(encoding="utf-8")
+            self.assert_true(
+                "CRITIC_WRITER_TIMEOUT_DEFAULT_S = 1200" in lc_const
+                and "CRITIC_WRITER_TIMEOUT_LARGE_S = 1500" in lc_const,
+                "16.9 critic/writer 超时应为 1200/1500 分档（08-31 实测上调）",
             )
         finally:
             cb.STATE_PATH = real_path
