@@ -1811,6 +1811,89 @@ class ModelEscapeTests(TestSuite):
             cb.STATE_PATH = real_path
 
 
+class StallAwareCommTests(TestSuite):
+    """17：v6.9.84 活性感知通信——区分"慢而在跑"与"零输出挂起"。
+
+    用户裁决（08-31）：不通过无限制提升超时时间解决问题。旧 communicate
+    (timeout) 对两种失败形态一刀切：zai 限流挂起干等 900s 上限纯浪费，
+    慢而在跑的真实任务被上限随机砍掉。活性感知让挂起在 stall 窗口内
+    快速失败（供熔断/逃生更快接管），慢任务持续产出不受影响。
+    """
+
+    def __init__(self):
+        super().__init__("活性感知通信测试（v6.9.84-17）")
+
+    def setup(self):
+        sys.path.insert(0, str(Path(__file__).parent.parent))
+        for mod in list(sys.modules):
+            if mod == "proposal_lifecycle.optimize":
+                del sys.modules[mod]
+        from proposal_lifecycle import optimize as opt_mod
+        self.opt = opt_mod
+
+    def teardown(self):
+        pass
+
+    def run_tests(self):
+        import subprocess
+        comm = self.opt._communicate_with_stall
+        PY = sys.executable
+
+        # 17.1 源码守卫：_run_hermes 已接入活性感知，error 标记 stall
+        src = (Path(__file__).parent.parent / "proposal_lifecycle" /
+               "optimize.py").read_text(encoding="utf-8")
+        self.assert_true(
+            "_communicate_with_stall(proc, timeout)" in src
+            and "超时(挂起" in src
+            and "proc.communicate(timeout" not in src,
+            "17.1 _run_hermes 应使用活性感知通信（旧 communicate 已移除）",
+        )
+        self.assert_true(
+            "HERMES_STALL_TIMEOUT_S = 360" in src,
+            "17.1 挂起窗口应为 360s（对齐 hermes 内部 stale 周期）",
+        )
+
+        # 17.2 正常完成
+        p = subprocess.Popen([PY, "-c", "print('ok')"], stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, start_new_session=True)
+        r = comm(p, timeout=10, stall_timeout=2)
+        self.assert_true(r["reason"] == "" and "ok" in r["stdout"],
+                         "17.2 正常完成应原样捕获输出")
+
+        # 17.3 零输出挂起 → stall 窗口内快速击杀（不等硬上限）
+        p = subprocess.Popen([PY, "-c", "import time; time.sleep(30)"],
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             start_new_session=True)
+        r = comm(p, timeout=20, stall_timeout=2)
+        self.assert_true(r["stall"] and r["reason"] == "stall"
+                         and r["elapsed_s"] < 8,
+                         "17.3 零输出挂起应在 stall 窗口内被击杀（非硬上限）")
+
+        # 17.4 持续输出但超硬上限 → timeout 击杀（不是 stall）
+        code = "import time\nfor i in range(60):\n    print(f'tick {i}', flush=True)\n    time.sleep(0.3)\n"
+        p = subprocess.Popen([PY, "-c", code], stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, start_new_session=True)
+        r = comm(p, timeout=4, stall_timeout=2)
+        self.assert_true(r["timeout"] and r["reason"] == "timeout"
+                         and "tick" in r["stdout"],
+                         "17.4 慢而在跑触硬上限应为 timeout（活性持续不算挂起）")
+
+        # 17.5 持续输出按时完成 → 完整捕获
+        code = "import time\nfor i in range(6):\n    print(f'v{i}', flush=True)\n    time.sleep(0.2)\n"
+        p = subprocess.Popen([PY, "-c", code], stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, start_new_session=True)
+        r = comm(p, timeout=10, stall_timeout=2)
+        self.assert_true(r["reason"] == "" and r["stdout"].count("v") >= 5,
+                         "17.5 持续输出按时完成应完整捕获")
+
+        # 17.6 stall error 文案计入熔断超时判定
+        from circuit_breaker import is_timeout_error
+        self.assert_true(
+            is_timeout_error("超时(挂起360s零输出)"),
+            "17.6 stall error 文案应被熔断器识别为超时类（计入分桶/逃生）",
+        )
+
+
 def main():
     from test_runner import print_report
 
@@ -1818,7 +1901,7 @@ def main():
     for cls in (AnchorOrderTests, WriterEscalationTests, SemanticDedupTests, ExecutorPathTests,
                 WeeklyResetAnchorTests, TaskSyncRollbackTests, KbDistillAutoTests, NamingGuardTests,
                 ReferencesPreflightTests, MetricsPreflightTests, AICeilingFairnessTests,
-                SectionHygieneTests, ModelEscapeTests):
+                SectionHygieneTests, ModelEscapeTests, StallAwareCommTests):
         s = cls()
         s.setup()
         s.run_tests()

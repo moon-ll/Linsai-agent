@@ -72,6 +72,130 @@ def _detect_api_error(output: str) -> str:
     return ""
 
 
+# v6.9.84: 活性感知击杀窗口——进程零输出超过此时长即判挂起击杀。
+# 取 360s：略宽于 hermes 内部 stale 周期（大上下文 300s，期间其自救
+# 重试会在 stderr 留下输出、不计为零输出）。08-27~31 实证：zai 对大
+# 上下文请求的限流形态是"接受后零字节挂起"，干等 900s 上限纯浪费；
+# 活性感知让挂起在 6 分钟内快速失败进入逃生切换，慢而在跑的任务
+# （08-31 实测 critic 成功案例 840-1140s）只要持续产出就不受影响。
+HERMES_STALL_TIMEOUT_S = 360
+
+
+def _communicate_with_stall(
+    proc: "subprocess.Popen",
+    timeout: float,
+    stall_timeout: float = HERMES_STALL_TIMEOUT_S,
+) -> Dict[str, Any]:
+    """活性感知版 communicate：区分"慢而在跑"与"零输出挂起"。
+
+    监测子进程 stdout/stderr 的输出活动：
+    - 持续有产出 → 一直等到硬上限 timeout（慢任务不被砍）
+    - 零输出超过 stall_timeout → 立即击杀（挂起快速失败，error 标记
+      stall，供上层熔断/逃生更快接管）
+    - 进程正常退出 → 吸干管道返回
+
+    进程组击杀语义与旧实现一致（v6.8.3-fix9：SIGTERM → 5s → SIGKILL）。
+
+    Returns:
+        {"stdout": str, "stderr": str, "reason": "", "timeout": bool,
+         "stall": bool, "stall_seconds": int, "elapsed_s": float}
+    """
+    import selectors
+    import signal
+    import time as _time
+
+    t0 = _time.time()
+    last_activity = t0
+    out_buf: list = []
+    err_buf: list = []
+    out_fd = proc.stdout.fileno() if proc.stdout else -1
+    err_fd = proc.stderr.fileno() if proc.stderr else -1
+    sel = selectors.DefaultSelector()
+    if out_fd >= 0:
+        sel.register(proc.stdout, selectors.EVENT_READ)
+    if err_fd >= 0:
+        sel.register(proc.stderr, selectors.EVENT_READ)
+
+    reason = ""
+    timed_out = False
+    stalled = False
+    stall_seconds = 0
+    try:
+        while True:
+            if proc.poll() is not None:
+                break
+            events = sel.select(timeout=1.0)
+            got_data = False
+            for key, _mask in events:
+                try:
+                    chunk = os.read(key.fd, 65536)
+                except (BlockingIOError, InterruptedError, OSError):
+                    continue
+                if chunk:
+                    if key.fd == out_fd:
+                        out_buf.append(chunk)
+                    else:
+                        err_buf.append(chunk)
+                    got_data = True
+            now = _time.time()
+            if got_data:
+                last_activity = now
+                continue
+            if now - last_activity >= stall_timeout:
+                stalled = True
+                stall_seconds = int(now - last_activity)
+                reason = "stall"
+                break
+            if now - t0 >= timeout:
+                timed_out = True
+                reason = "timeout"
+                break
+    finally:
+        sel.close()
+
+    # 击杀（若仍在运行）：进程组整体清理
+    if proc.poll() is None:
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+                proc.wait(timeout=3)
+        except (ProcessLookupError, PermissionError):
+            pass
+    else:
+        proc.wait()
+
+    # 吸干管道残留（击杀后管道中可能仍有已写入数据）
+    for fd, buf in ((out_fd, out_buf), (err_fd, err_buf)):
+        if fd < 0:
+            continue
+        try:
+            while True:
+                chunk = os.read(fd, 65536)
+                if not chunk:
+                    break
+                buf.append(chunk)
+        except (BlockingIOError, InterruptedError, OSError):
+            break
+    try:
+        proc.stdout.close()
+        proc.stderr.close()
+    except Exception:
+        pass
+
+    return {
+        "stdout": b"".join(out_buf).decode("utf-8", errors="replace"),
+        "stderr": b"".join(err_buf).decode("utf-8", errors="replace"),
+        "reason": reason,
+        "timeout": timed_out,
+        "stall": stalled,
+        "stall_seconds": stall_seconds,
+        "elapsed_s": round(_time.time() - t0, 2),
+    }
+
+
 class OptimizeMixin:
     # ------------------------------------------------------------------
     # 对抗优化循环
@@ -2026,29 +2150,38 @@ class OptimizeMixin:
         proc = None
         try:
             # start_new_session=True 使子进程成为新进程组的 leader
-            # timeout 后可以用 os.killpg 杀死整个进程组
+            # 超时/挂起后可以用 os.killpg 杀死整个进程组
             proc = subprocess.Popen(
                 cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                text=True, env=env, cwd=str(_pl.PROJECT_ROOT),
+                env=env, cwd=str(_pl.PROJECT_ROOT),
                 start_new_session=True,
             )
-            try:
-                stdout, stderr = proc.communicate(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                # 杀死整个进程组（hermes CLI + 所有子进程）
-                try:
-                    os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
-                    try:
-                        proc.wait(timeout=5)
-                    except subprocess.TimeoutExpired:
-                        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
-                        proc.wait(timeout=3)
-                except (ProcessLookupError, PermissionError):
-                    pass
-                elapsed = round(time.time() - t0, 2)
-                return {"success": False, "output": "", "error": f"超时({timeout}s)", "elapsed_s": elapsed}
-
-            elapsed = round(time.time() - t0, 2)
+            # v6.9.84: 活性感知通信替代 communicate(timeout)——
+            # 慢而在跑（持续产出）等到硬上限不被砍；零输出挂起
+            # （zai 限流形态）在 HERMES_STALL_TIMEOUT_S 内快速击杀，
+            # error 标记 stall 供熔断/逃生更快接管。超时上限不再承担
+            # "猜一个足够大的时间"的职责（08-31 用户裁决：治本而非
+            # 无限制提升超时）。
+            com = _communicate_with_stall(proc, timeout)
+            stdout, stderr = com["stdout"], com["stderr"]
+            if com["stall"]:
+                if _log:
+                    _log.warning(
+                        f"hermes 零输出挂起 {com['stall_seconds']}s，"
+                        f"快速击杀（总耗时 {com['elapsed_s']}s < 上限 {timeout}s）"
+                    )
+                return {
+                    "success": False, "output": "",
+                    "error": f"超时(挂起{com['stall_seconds']}s零输出)",
+                    "elapsed_s": com["elapsed_s"],
+                }
+            if com["timeout"]:
+                return {
+                    "success": False, "output": "",
+                    "error": f"超时({timeout}s)",
+                    "elapsed_s": com["elapsed_s"],
+                }
+            elapsed = com["elapsed_s"]
             if proc.returncode == 0:
                 output = stdout.strip()
                 if len(output) > 50000:
