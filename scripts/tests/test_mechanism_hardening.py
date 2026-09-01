@@ -1908,6 +1908,22 @@ class StallAwareCommTests(TestSuite):
             "17.7 默认禁用 stall：零输出进程应由硬上限击杀（timeout 非 stall）",
         )
 
+        # 17.8（v6.9.86）critic 输出契约模板化——治本 critic 生成超时
+        opt_src = (Path(__file__).parent.parent / "proposal_lifecycle" /
+                   "optimize.py").read_text(encoding="utf-8")
+        self.assert_true(
+            "报告输出契约" in opt_src and "≤4000 字" in opt_src,
+            "17.8 critic prompt 应含模板化输出契约（4000 字硬上限）",
+        )
+        self.assert_true(
+            "只选 2 个" in opt_src and "≤8 条" in opt_src,
+            "17.8 锚点对比限量 2 对、问题清单限量 8 条",
+        )
+        self.assert_true(
+            "报告全文不超过 6000 字" not in opt_src,
+            "17.8 旧的软字数约束（实测无效）应移除",
+        )
+
 
 def main():
     from test_runner import print_report
