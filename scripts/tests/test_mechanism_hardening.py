@@ -1839,7 +1839,10 @@ class StallAwareCommTests(TestSuite):
         comm = self.opt._communicate_with_stall
         PY = sys.executable
 
-        # 17.1 源码守卫：_run_hermes 已接入活性感知，error 标记 stall
+        # 17.1 源码守卫：_run_hermes 已接入活性感知；stall 击杀默认禁用
+        #     v6.9.85 教训：hermes CLI 工作期间完全静默（55s 实测零中间
+        #     输出），零输出≠挂起，360s 击杀误杀全部 >6min 正常任务
+        #     （08-31 晚 critic 12 连挂）。框架保留、默认关闭。
         src = (Path(__file__).parent.parent / "proposal_lifecycle" /
                "optimize.py").read_text(encoding="utf-8")
         self.assert_true(
@@ -1849,8 +1852,8 @@ class StallAwareCommTests(TestSuite):
             "17.1 _run_hermes 应使用活性感知通信（旧 communicate 已移除）",
         )
         self.assert_true(
-            "HERMES_STALL_TIMEOUT_S = 360" in src,
-            "17.1 挂起窗口应为 360s（对齐 hermes 内部 stale 周期）",
+            "HERMES_STALL_TIMEOUT_S = 0" in src,
+            "17.1 stall 击杀默认应为 0=禁用（hermes 静默工作，零输出≠挂起）",
         )
 
         # 17.2 正常完成
@@ -1891,6 +1894,18 @@ class StallAwareCommTests(TestSuite):
         self.assert_true(
             is_timeout_error("超时(挂起360s零输出)"),
             "17.6 stall error 文案应被熔断器识别为超时类（计入分桶/逃生）",
+        )
+
+        # 17.7（v6.9.85）默认禁用：不传 stall_timeout 时零输出进程
+        #      等到硬上限 timeout 击杀（不触发 stall）——hermes 静默
+        #      工作期不得被误杀
+        p = subprocess.Popen([PY, "-c", "import time; time.sleep(30)"],
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             start_new_session=True)
+        r = comm(p, timeout=3)  # 默认 stall_timeout=0
+        self.assert_true(
+            r["timeout"] and not r["stall"],
+            "17.7 默认禁用 stall：零输出进程应由硬上限击杀（timeout 非 stall）",
         )
 
 

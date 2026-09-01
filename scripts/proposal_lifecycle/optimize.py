@@ -72,13 +72,14 @@ def _detect_api_error(output: str) -> str:
     return ""
 
 
-# v6.9.84: 活性感知击杀窗口——进程零输出超过此时长即判挂起击杀。
-# 取 360s：略宽于 hermes 内部 stale 周期（大上下文 300s，期间其自救
-# 重试会在 stderr 留下输出、不计为零输出）。08-27~31 实证：zai 对大
-# 上下文请求的限流形态是"接受后零字节挂起"，干等 900s 上限纯浪费；
-# 活性感知让挂起在 6 分钟内快速失败进入逃生切换，慢而在跑的任务
-# （08-31 实测 critic 成功案例 840-1140s）只要持续产出就不受影响。
-HERMES_STALL_TIMEOUT_S = 360
+# v6.9.84→v6.9.85: 挂起击杀窗口。0 = 禁用（默认）。
+# 教训（09-01 实证）：hermes CLI -z 模式工作期间完全静默——55s 执行的
+# 真实调用全程零输出，仅在完成时一次性输出到 stdout；stderr 亦静默。
+# v6.9.84 的"持续产出=在干活"前提不成立，360s 零输出击杀误杀了所有
+# 超过 6 分钟的正常任务（08-31 晚~09-01 晨 critic 12 连挂，0 成功，
+# 含备用模型上的正常任务）。CLI 模式下不存在可靠的中间活性信号，
+# 暂时禁用 stall 击杀；框架保留，待 hermes 提供心跳/进度输出后再启用。
+HERMES_STALL_TIMEOUT_S = 0
 
 
 def _communicate_with_stall(
@@ -90,9 +91,12 @@ def _communicate_with_stall(
 
     监测子进程 stdout/stderr 的输出活动：
     - 持续有产出 → 一直等到硬上限 timeout（慢任务不被砍）
-    - 零输出超过 stall_timeout → 立即击杀（挂起快速失败，error 标记
-      stall，供上层熔断/逃生更快接管）
+    - 零输出超过 stall_timeout → 立即击杀（挂起快速失败）
     - 进程正常退出 → 吸干管道返回
+
+    v6.9.85: stall_timeout 默认 0 = 禁用（hermes CLI 工作期间静默，
+    管道零输出不代表挂起，详见 HERMES_STALL_TIMEOUT_S 注释）。仅当
+    显式传入正值时生效（测试/将来 hermes 提供心跳输出后启用）。
 
     进程组击杀语义与旧实现一致（v6.8.3-fix9：SIGTERM → 5s → SIGKILL）。
 
@@ -141,7 +145,7 @@ def _communicate_with_stall(
             if got_data:
                 last_activity = now
                 continue
-            if now - last_activity >= stall_timeout:
+            if stall_timeout > 0 and now - last_activity >= stall_timeout:
                 stalled = True
                 stall_seconds = int(now - last_activity)
                 reason = "stall"
