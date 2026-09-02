@@ -1924,6 +1924,23 @@ class StallAwareCommTests(TestSuite):
             "17.8 旧的软字数约束（实测无效）应移除",
         )
 
+        # 17.9（v6.9.89）写盘守卫三补：结构性骨架判据 + 经费边界扩展 + CITE 程序解析
+        sh_src = (Path(__file__).parent.parent / "proposal_lifecycle" /
+                  "section_hygiene.py").read_text(encoding="utf-8")
+        self.assert_true(
+            'startswith(SKELETON_HEAD)' in sh_src,
+            "17.9 full_review 守卫应有结构性判据（非骨架头即迁移）",
+        )
+        self.assert_true(
+            "def resolve_cite_hooks" in sh_src
+            and '("cite-hooks", resolve_cite_hooks)' in sh_src,
+            "17.9 CITE 挂钩应有程序化解析器并挂入守卫族",
+        )
+        self.assert_true(
+            "经费概算/劳务与人员费/知识产权分割协议" in opt_src,
+            "17.9 writer 边界红线应扩展覆盖经费/劳务/知识产权（qg §9 实证）",
+        )
+
 
 def main():
     from test_runner import print_report

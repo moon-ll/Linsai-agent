@@ -244,7 +244,15 @@ def migrate_full_review_record(prop_dir: Path, dry_run: bool = False) -> Optiona
     text = fr.read_text(encoding="utf-8")
     cn = _cn_chars(text)
     hit = any(re.findall(pat, text, re.I) for pat in WORKLOG_PATTERNS)
-    if cn <= FULL_REVIEW_MAX_CHARS and not hit:
+    # v6.9.89: 结构性判据（最强）——合法的 full_review.md 是程序生成的
+    # 骨架，必以固定头部开头。09-03 实证：writer 把整份"整体一致性自评
+    # 报告"（1807 中文字符 < 3000 上限、措辞绕开全部 WORKLOG_PATTERNS
+    # ——"评审轮次：R5"不匹配"第N轮"）写回 full_review.md，旧判据
+    # （字数+模式）双双漏过。任何不以骨架头开头的 full_review.md 一律
+    # 视为过程性材料污染，强制迁移并重写骨架。
+    SKELETON_HEAD = "# 全文逻辑骨架"
+    is_skeleton = text.lstrip().startswith(SKELETON_HEAD)
+    if cn <= FULL_REVIEW_MAX_CHARS and not hit and is_skeleton:
         return None  # 已是干净骨架，无需处理
 
     review_dir = prop_dir / "05_review"
@@ -380,15 +388,86 @@ STOPWORDS_EN = {
 }
 
 
+# ---------------------------------------------------------------------------
+# ⑤ CITE 挂钩程序化解析（v6.9.89）
+# ---------------------------------------------------------------------------
+
+def resolve_cite_hooks(prop_dir: Path, dry_run: bool = False) -> Optional[str]:
+    """把正文章节中的 [CITE:id] 挂钩替换为 references.md 对应的 [N] 编号。
+
+    背景（09-03 实证）：CITE→[N] 的替换此前完全依赖 writer LLM 行为，
+    无程序化兜底——moire 累计 49+30 处正文挂钩未解析、references 条目
+    尾注残留 35 处。编号替换是纯机械操作，程序执行比 LLM 可靠。
+
+    映射来源：references.md 中形如 `[N] 文献条目 … [CITE:id]` 的行
+    （条目编号 + 尾注挂钩）。无法映射的挂钩保留原样并在返回值中报告。
+
+    Returns:
+        解析报告（替换数/清理数/未映射数），无挂钩时返回 None。
+    """
+    sec_dir = prop_dir / "04_proposal" / "sections"
+    rp = sec_dir / "references.md"
+    if not rp.exists():
+        return None
+    ref_text = rp.read_text(encoding="utf-8")
+
+    # 1) 从 references 条目提取 CITE:id → N 映射
+    mapping: Dict[str, str] = {}
+    for m in re.finditer(r"^\s*\[(\d+)\]\s+.+?\[CITE:([A-Za-z0-9_\-]+)\]", ref_text, re.M):
+        mapping[m.group(2)] = m.group(1)
+    # 无映射表且正文无挂钩 → 无事可做
+    body_files = [sec_dir / f"{s}.md" for s in ("rationale", "content", "scheme")]
+    body_texts = {f: f.read_text(encoding="utf-8") for f in body_files if f.exists()}
+    total_hooks = sum(len(re.findall(r"\[CITE:([A-Za-z0-9_\-]+)\]", t)) for t in body_texts.values())
+    ref_hook_notes = len(re.findall(r"\[CITE:[A-Za-z0-9_\-]+\]", ref_text))
+    if total_hooks == 0 and ref_hook_notes == 0:
+        return None
+
+    if dry_run:
+        return (f"(dry-run) 正文挂钩 {total_hooks} 处、条目尾注 {ref_hook_notes} 处、"
+                f"可用映射 {len(mapping)} 条")
+
+    # 2) 正文替换 [CITE:id] → [N]（无映射的保留）
+    replaced = unmatched = 0
+    for f, text in body_texts.items():
+        def _sub(m: "re.Match") -> str:
+            nonlocal replaced, unmatched
+            cid = m.group(1)
+            if cid in mapping:
+                replaced += 1
+                return f"[{mapping[cid]}]"
+            unmatched += 1
+            return m.group(0)
+        new_text = re.sub(r"\[CITE:([A-Za-z0-9_\-]+)\]", _sub, text)
+        if new_text != text:
+            f.write_text(new_text, encoding="utf-8")
+
+    # 3) 清理 references 条目尾注中的挂钩标记（映射已建立，标记完成使命）
+    cleaned_notes = 0
+    def _strip_note(m: "re.Match") -> str:
+        nonlocal cleaned_notes
+        cleaned_notes += 1
+        return ""
+    new_ref = re.sub(r"\s*\[CITE:[A-Za-z0-9_\-]+\]", _strip_note, ref_text)
+    if cleaned_notes:
+        rp.write_text(new_ref, encoding="utf-8")
+
+    report = f"CITE 挂钩解析：正文替换 {replaced} 处、条目尾注清理 {cleaned_notes} 处"
+    if unmatched:
+        report += f"、未映射保留 {unmatched} 处（references 无对应条目）"
+    return report
+
+
 def guard_written_artifacts(prop_dir: Path) -> Dict[str, Any]:
     """写入门卫：writer 落盘后立即执行确定性修复（幂等）。
 
     在 executor 判定 writer job 成功之前调用：
     1. references.md 出现工作日志段落 → 剥离迁 05_review/（条目无损）；
-    2. full_review.md 出现核查记录/超骨架上限 → 迁 05_review/ 并重写骨架；
+    2. full_review.md 出现核查记录/超骨架上限/非骨架头 → 迁 05_review/ 并重写骨架；
     3. 阅读笔记同文献重复条目 → 保留最新（v6.9.61）；
     4. 定向检索产物滚动裁剪至最近 12 个（v6.9.61）；
-    5. 孤儿章节（非白名单 sections 文件）迁出存档（v6.9.61）。
+    5. 孤儿章节（非白名单 sections 文件）迁出存档（v6.9.61）；
+    6. CITE 挂钩程序化解析为 [N] 编号（v6.9.89）。
 
     污染/漂移从"跨轮存续、事后清理"变为"当轮清除、零存活"。
 
@@ -402,6 +481,7 @@ def guard_written_artifacts(prop_dir: Path) -> Dict[str, Any]:
         ("reading-notes", dedupe_reading_notes),
         ("targeted", prune_targeted_research),
         ("orphan-section", handle_orphan_sections),
+        ("cite-hooks", resolve_cite_hooks),
     )
     for name, fn in guards:
         try:
