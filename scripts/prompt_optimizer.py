@@ -94,6 +94,23 @@ CMD_AUTO_LOCK_PATH = MEMORY_DIR / ".prompt-optimizer-auto.lock"
 # v6.8.24: applied/failed 建议保留天数。超过此天数的非 pending 建议将被清理。
 SUGGESTION_RETENTION_DAYS = 7
 
+# v6.9.87: cmd_auto 全局守卫（设计/实现偏离修复）。
+#
+# 背景：v6.9.70 (commit 3df575cb) 明确说明"lc-prompt-optimize 暂停（只增不减/
+# 审计失真/writer SOUL 12.5KB 而分数净-27）"，但修复仅停留在清单层面——
+# scripts/lifecycle/cron_manifest.py 注释说明 lc-prompt-optimize 已移出期望
+# 拓扑，未触及 hermes cron 实际配置。2026-09-02 06:00Z 实际触发 9 条
+# suggestions auto-applied（writer×8 + critic×1），污染 SOUL.md。
+#
+# 修复策略：在脚本入口加守卫，auto 模式按设计意图退出，不修改 hermes
+# cron 配置（避免影响其它 gateway 行为；恢复时无需重新创建 cron）。
+# - 默认 True（按 v6.9.70 设计暂停）
+# - False：恢复正常 auto 行为（人工显式启用）
+# 恢复方法：env PROMPT_OPTIMIZER_ENABLED=1 或修改本常量 False。
+# 验证命令：python3 scripts/prompt_optimizer.py auto 应立即退出 + 写明日志。
+PROMPT_OPTIMIZER_ENABLED = os.environ.get("PROMPT_OPTIMIZER_ENABLED", "0") == "1"
+
+
 # ─────────────────────────────────────────────
 # v6.9.9: 范本守门 + 自动段回收
 # ─────────────────────────────────────────────
@@ -1308,9 +1325,35 @@ def cmd_auto() -> None:
     - 加 fcntl.flock 互斥锁，防止 cron 副本并发触发时多个进程同时跑
     - 应用数量受 MAX_AUTO_APPLY_PER_RUN 限制，防止单次 run 写入过多
       journal 条目（即使 cron 副本被清理前仍可能重复触发）
+
+    v6.9.87 设计/实现偏离修复：
+    - v6.9.70 commit 已说明"lc-prompt-optimize 暂停"但 hermes cron 仍 enabled。
+      本函数首部守卫 PROMPT_OPTIMIZER_ENABLED：默认暂停（按设计意图），
+      不修改 hermes cron 配置，恢复时设 env PROMPT_OPTIMIZER_ENABLED=1 即可。
     """
     import subprocess
     import fcntl
+
+    # v6.9.87: 全局守卫。环境变量 PROMPT_OPTIMIZER_ENABLED=1 显式启用，
+    # 否则按 v6.9.70 设计暂停。analyze/list/apply 三个子命令不受影响。
+    if not PROMPT_OPTIMIZER_ENABLED:
+        print("=== Prompt 自动优化（auto 模式）===")
+        print()
+        print("  ⊘ cmd_auto 已按 v6.9.70 设计暂停（PROMPT_OPTIMIZER_ENABLED=0）。")
+        print("    详见 scripts/lifecycle/cron_manifest.py L53-57 与 v6.9.70 commit 3df575cb。")
+        print("    恢复方法：export PROMPT_OPTIMIZER_ENABLED=1 后重跑。")
+        print("    analyze/list/apply 子命令可正常使用，仅 auto 通道暂停。")
+        # 写一条 linsai 日志便于审计
+        try:
+            from logger import get_logger
+            _gate_log = get_logger("prompt_optimizer_gate")
+            _gate_log.info(
+                "cmd_auto 守卫拦截：PROMPT_OPTIMIZER_ENABLED=0，"
+                "按 v6.9.70 设计暂停（hermes cron 仍 enabled，脚本侧二次保险）"
+            )
+        except Exception:
+            pass
+        return
 
     print("=== Prompt 自动优化（auto 模式）===")
     print()

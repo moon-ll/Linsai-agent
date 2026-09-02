@@ -442,6 +442,105 @@ class PromptOptimizerTests(TestSuite):
             "tracker 正确记录已备份次数",
         )
 
+    # ────────────────────────────────────────────────────────
+    # v6.9.87 cmd_auto 全局守卫测试（设计/实现偏离修复）
+    # ────────────────────────────────────────────────────────
+
+    def _test_cmd_auto_gated_by_default(self):
+        """v6.9.87: cmd_auto 默认应被 PROMPT_OPTIMIZER_ENABLED 守卫拦截。
+
+        不修改 SOUL.md，不调用 LLM，不写 journal——只是早期 return + 信息日志。
+        """
+        # 默认状态：环境变量未设，常量为 False
+        prev_env = os.environ.pop("PROMPT_OPTIMIZER_ENABLED", None)
+        # 强制重新加载模块以重置常量
+        if "prompt_optimizer" in sys.modules:
+            del sys.modules["prompt_optimizer"]
+        self.po_mod = importlib.import_module("prompt_optimizer")
+
+        self.assert_eq(
+            self.po_mod.PROMPT_OPTIMIZER_ENABLED, False,
+            "PROMPT_OPTIMIZER_ENABLED 默认 False（按 v6.9.70 设计暂停）"
+        )
+
+        # 记录 SOUL.md 初始内容
+        profile = "writer"
+        target = self.po_mod.HERMES_PROFILES_DIR / profile / "SOUL.md"
+        original_content = target.read_text(encoding="utf-8")
+
+        # 调用 cmd_auto，应立即返回且不修改 SOUL.md
+        import io
+        from contextlib import redirect_stdout
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.po_mod.cmd_auto()
+        output = buf.getvalue()
+
+        # 断言：输出含暂停说明
+        self.assert_in(
+            "按 v6.9.70 设计暂停", output,
+            "输出含暂停说明"
+        )
+        # 断言：SOUL.md 未被修改
+        self.assert_eq(
+            target.read_text(encoding="utf-8"), original_content,
+            "守卫拦截时 SOUL.md 未被修改"
+        )
+
+        # 恢复环境变量（如果之前有）
+        if prev_env is not None:
+            os.environ["PROMPT_OPTIMIZER_ENABLED"] = prev_env
+
+    def _test_cmd_auto_enabled_by_env(self):
+        """v6.9.87: PROMPT_OPTIMIZER_ENABLED=1 应放行（即使 hermes cron 仍 enabled）。"""
+        os.environ["PROMPT_OPTIMIZER_ENABLED"] = "1"
+        # 强制重新加载模块以重置常量
+        if "prompt_optimizer" in sys.modules:
+            del sys.modules["prompt_optimizer"]
+        self.po_mod = importlib.import_module("prompt_optimizer")
+
+        self.assert_eq(
+            self.po_mod.PROMPT_OPTIMIZER_ENABLED, True,
+            "PROMPT_OPTIMIZER_ENABLED=1 时启用"
+        )
+        # 清理 env 防止影响其它测试
+        del os.environ["PROMPT_OPTIMIZER_ENABLED"]
+
+    def _test_analyze_list_apply_unaffected(self):
+        """v6.9.87: 守卫仅作用于 cmd_auto，analyze/list/apply 不受影响。
+
+        验证这些子命令可正常调用（不抛 ImportError/AttributeError 等）。
+        """
+        os.environ.pop("PROMPT_OPTIMIZER_ENABLED", None)
+        if "prompt_optimizer" in sys.modules:
+            del sys.modules["prompt_optimizer"]
+        self.po_mod = importlib.import_module("prompt_optimizer")
+
+        # 三个子命令都是模块顶层函数，断言存在
+        self.assert_true(
+            callable(getattr(self.po_mod, "cmd_analyze", None)),
+            "cmd_analyze 子命令存在"
+        )
+        self.assert_true(
+            callable(getattr(self.po_mod, "cmd_list", None)),
+            "cmd_list 子命令存在"
+        )
+        self.assert_true(
+            callable(getattr(self.po_mod, "cmd_apply", None)),
+            "cmd_apply 子命令存在"
+        )
+
+    def _test_cron_manifest_no_lc_prompt_optimize(self):
+        """v6.9.87: cron_manifest 已移除 lc-prompt-optimize（设计意图的清单侧证据）。
+
+        避免 v6.9.70 历史回归——监控清单不应再要求此 cron 存在。
+        """
+        from lifecycle.cron_manifest import CRON_MANIFEST
+        self.assert_true(
+            "lc-prompt-optimize" not in CRON_MANIFEST,
+            "CRON_MANIFEST 不含 lc-prompt-optimize（清单侧暂停）"
+        )
+
     def run_tests(self):
         """执行所有测试用例。"""
         self._test_backup_permission_error()
@@ -460,6 +559,11 @@ class PromptOptimizerTests(TestSuite):
         self._test_collect_debug_journal_filters_by_window()
         self._test_apply_suggestion_no_backup_when_content_exists()
         self._test_apply_suggestion_backup_count_tracker()
+        # v6.9.87 cmd_auto 守卫测试（设计/实现偏离修复）
+        self._test_cmd_auto_gated_by_default()
+        self._test_cmd_auto_enabled_by_env()
+        self._test_analyze_list_apply_unaffected()
+        self._test_cron_manifest_no_lc_prompt_optimize()
 
 
 if __name__ == "__main__":

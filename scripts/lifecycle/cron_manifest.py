@@ -52,11 +52,19 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
     },
     # lc-prompt-optimize 已于 v6.9.68 暂停并移出期望拓扑（否则 monitor
     # 每小时对账报 missing）。暂停原因与整改项：只增不减（41/41 append）、
-    # 审计虚标 verified、writer SOUL 12.5KB 而分数净-27。恢复方法：
-    #   hermes --profile linsai cron create "0 14 * * *" --name lc-prompt-optimize \
-    #     --script lc_prompt_optimize.sh --no-agent --deliver local \
-    #     --workdir /Users/ll/Desktop/LinSai-CoPilot
-    # 并把条目加回本清单（schedule 常量 DEFAULT_PROMPT_OPTIMIZE_SCHEDULE 保留）。
+    # 审计虚标 verified、writer SOUL 12.5KB 而分数净-27。
+    #
+    # v6.9.87 二次保险：原修复仅停留在清单层面，hermes cron 实际仍 enabled
+    # 且 2026-09-02 06:00Z 触发 9 条 suggestions auto-applied 污染 SOUL.md。
+    # 现已在 scripts/prompt_optimizer.py cmd_auto 入口加 PROMPT_OPTIMIZER_ENABLED
+    # 守卫（默认 False = 暂停，env PROMPT_OPTIMIZER_ENABLED=1 显式启用），
+    # cron 配置保持不变避免影响其它 gateway 行为。恢复方法：
+    #   1) 一次性：export PROMPT_OPTIMIZER_ENABLED=1 后跑 auto
+    #   2) 永久恢复：把本条目加回 CRON_MANIFEST 并设 PROMPT_OPTIMIZER_ENABLED 常量
+    #     hermes --profile linsai cron create "0 14 * * *" --name lc-prompt-optimize \
+    #       --script lc_prompt_optimize.sh --no-agent --deliver local \
+    #       --workdir /Users/ll/Desktop/LinSai-CoPilot
+    # （schedule 常量 DEFAULT_PROMPT_OPTIMIZE_SCHEDULE 保留）。
     "lc-retrospective": {
         "schedule": DEFAULT_RETROSPECTIVE_SCHEDULE,
         "category": "framework",

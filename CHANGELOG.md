@@ -1,5 +1,44 @@
 # 变更记录
 
+## v6.9.87 - 2026-09-02 lc-prompt-optimize 二次保险：脚本侧守卫拦截 auto 通道
+
+**背景（09-02 健康检查 20h 发现）**：v6.9.70 (commit 3df575cb) 明确
+说明"lc-prompt-optimize 暂停（只增不减/审计虚标 verified/writer
+SOUL 12.5KB 而分数净-27）"，但修复仅停留在清单层面——
+scripts/lifecycle/cron_manifest.py 注释说明 lc-prompt-optimize 已移出
+期望拓扑，**未触及 hermes cron 实际配置**。2026-09-02T06:00:43Z（北京时间
+14:00）实际触发 9 条 suggestions auto-applied（writer/SOUL.md ×8 +
+critic/SOUL.md ×1），writer SOUL.md 167 行含 3 个 auto-opt 段，与
+v6.9.70 设计意图偏离。monitor 不告警（被移出清单的 cron 不属
+stale 范围）。
+
+**根因**：v6.9.70 只删清单项不动 cron 配置，"暂停"是清单语义而非
+运行时状态。
+
+**修复（最小化、定向）**：
+1. `scripts/prompt_optimizer.py` 顶部新增 `PROMPT_OPTIMIZER_ENABLED` 常量
+   （默认 `False`，由 env `PROMPT_OPTIMIZER_ENABLED=1` 显式启用）。
+2. `cmd_auto()` 函数首部守卫：`not PROMPT_OPTIMIZER_ENABLED` 立即返回
+   + 写明 INFO 日志 `prompt_optimizer_gate`，**0 LLM 调用、0 SOUL.md
+   写入**。
+3. `analyze / list / apply` 三个子命令不受守卫影响——只挡 `auto` 通道，
+   人工审查路径保留。
+4. hermes cron 实际配置保持不变（恢复时无需重新创建 cron）。
+5. `scripts/lifecycle/cron_manifest.py` L53-67 注释同步更新，含两种
+   恢复方法。
+6. `scripts/tests/test_prompt_optimizer.py` 新增 4 用例（共 8 断言）：
+   - `_test_cmd_auto_gated_by_default`：默认 False + SOUL.md 未被修改
+   - `_test_cmd_auto_enabled_by_env`：env=1 启用
+   - `_test_analyze_list_apply_unaffected`：子命令路径不受影响
+   - `_test_cron_manifest_no_lc_prompt_optimize`：清单侧不含此 cron
+
+**验证**：4h 窗口 + 整个回归 1325/1325 全绿（基线 1317/1317 + 新增 8 断言）。
+实测 `python3 scripts/prompt_optimizer.py auto` 立即输出暂停说明并
+exit 0；`PROMPT_OPTIMIZER_ENABLED=1 python3 scripts/prompt_optimizer.py auto`
+恢复正常流程。
+
+**预期**：14:00 cron 触发后守卫拦截 → 0 写入 SOUL.md → 与 v6.9.70 设计意图一致。
+
 ## v6.9.86 - 2026-09-01 critic 输出契约模板化：从生成量上治本评审超时（不抬超时）
 
 **背景（09-01 实证）**：v6.9.85 回退后 critic 在备用 MiniMax 上仍 1200s
