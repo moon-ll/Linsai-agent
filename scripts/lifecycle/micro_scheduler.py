@@ -1225,6 +1225,36 @@ def _focus_proposal_for_slot(
     else:
         # 同一时段内，保持当前聚焦
         pid = queue[last_proposal_index % len(queue)]
+        # v6.9.90: 窗口内轮完成即切换（不间断调度适配）
+        # v6.9.51 的"每完成一轮强制切换"原先只在 slot 边界分支执行；
+        # v6.9.87 改为不间断长窗（工作日 00:00-13:00 同一 slot）后，该
+        # 判定整个窗口不再触发——09-03 实证：qg 连续霸占焦点 9 小时
+        # 连跑 r3-r6 三轮而零切换，其余 7 课题零执行。窗口内每次 tick
+        # 都检查：轮次快照落后于实际 rounds（上一轮已完成）即让出。
+        if pid:
+            _ps = self._get_proposal_state(pid)
+            _cur = _ps.get("optimization_rounds", 0) if _ps else 0
+            _seen = state.get("_last_round_seen", {}).get(pid)
+            if _seen is not None and _cur > _seen:
+                if _log:
+                    _log.info(
+                        f"[{pid}] 窗口内完成第 {_cur} 轮，让出焦点"
+                        f"（不间断调度：每完成一轮即切换）"
+                    )
+                # 让出时快照对齐（与 slot 边界分支 L1117 语义一致），
+                # 防止下次切入时旧快照触发误切
+                state.setdefault("_last_round_seen", {})[pid] = _cur
+                _move_to_queue_end(state, pid)
+                queue = state.get("queue", [])
+                nxt = queue[0] if queue else None
+                if nxt and nxt != pid:
+                    for _i, _p in enumerate(queue):
+                        if _p == nxt:
+                            state["last_proposal_index"] = _i
+                            break
+                    state["last_proposal_id"] = nxt
+                    _save_focus_state(state)
+                    pid = nxt
         # v6.8.19: 确保 state 与当前聚焦课题同步
         # 注意：不更新 last_slot_index——它记录的是"上次切换时段时的 slot"，
         # 用于下次判断 slot_index != last_slot_index（时段是否切换）。
