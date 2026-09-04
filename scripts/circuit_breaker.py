@@ -28,8 +28,12 @@ v6.9.68 模型逃生层（closed 状态下的模型选择器）：
     给 hermes 调用注入 --provider/-m 强制备用模型；每隔
     ESCAPE_PROBE_INTERVAL_S 放行一次主模型试探，成功即解除；
     备用模型连续失败达 ESCAPE_FAILURE_LIMIT → open 真停摆。
-    api_error（明确 429 文本）路径保持原停摆语义不变——此时 hermes
-    内部 fallback 链已耗尽，注入备用无意义。
+    v6.9.91：明确 429（api_error）路径同样激活逃生而非停摆——hermes
+    把 429 分类为 billing（账户套餐问题）不触发其内部 fallback，但本
+    项目的 fallback 链跨账户（zai 限额 ≠ minimax 限额），恰恰应切换；
+    09-04 实证：zai 429 期间 minimax 存活（51 job 中 41 成功），旧逻辑
+    全局停摆把 minimax 产能也压死。唯一的停摆路径现在是"逃生中备用
+    也连续失败达 ESCAPE_FAILURE_LIMIT"（主备双挂）。
 
 状态文件：memory/circuit-state.json（fcntl 锁保护，原子写入）
 
@@ -341,15 +345,25 @@ def record_job_result(success: bool, error: str = "",
         elif is_api_error:
             st["consecutive_api_errors"] = st.get("consecutive_api_errors", 0) + 1
             if state == "probing":
-                st["state"] = "open"
-                st["opened_at"] = now_utc()
-                st["last_probe_result"] = "api_error"
-                _append_history(st, "probing->open", f"试探失败({error[:80]})，重新熔断")
+                # v6.9.91: 试探也遇明确 429（主/备用单侧限额）→ 不重新 open
+                # 停摆，而是激活逃生切备用继续干——只有双挂才允许停摆。
+                st["state"] = "closed"
+                st["opened_at"] = ""
+                st["last_probe_result"] = "api_error->escape"
+                _activate_escape(st, f"试探遇 API 错误({error[:60]})")
+                _append_history(st, "probing->escape",
+                                f"试探遇 API 错误({error[:80]})，激活模型逃生")
             elif state == "closed" and st["consecutive_api_errors"] >= API_FAILURE_THRESHOLD:
-                st["state"] = "open"
-                st["opened_at"] = now_utc()
-                _append_history(st, "closed->open",
-                                f"连续 {st['consecutive_api_errors']} 次 API 错误，暂停派发")
+                # v6.9.91: 明确 429 不再直接停摆——hermes 把 429 分类为
+                # billing（账户套餐问题）不触发其内部 fallback（对跨账户
+                # fallback 链是误判：zai 限额≠minimax 限额，恰恰应切换），
+                # 我们在此补上编排层切换：连续 api_error 激活逃生（切
+                # minimax），调度照常；只有逃生中备用也失败才 open 停摆。
+                _activate_escape(st, f"连续 {st['consecutive_api_errors']} 次 API 错误")
+                _append_history(st, "closed->escape",
+                                f"连续 {st['consecutive_api_errors']} 次 API 错误"
+                                f"（明确 429/配额），激活模型逃生"
+                                f"（备用 {ESCAPE_TARGET['provider']}/{ESCAPE_TARGET['model']}）")
         elif job_kind == "long" and is_timeout_error(error):
             # v6.9.66: 长输出 job 超时计入熔断（空输出+触顶=配额限流特征）。
             # 非超时的普通失败（解析错误等）仍不触发，交既有重试机制。
@@ -470,12 +484,19 @@ def _self_check() -> None:
         assert allow_dispatch() is True, "closed 应允许派发"
         print("✓ closed 状态允许派发")
 
-        # 路径2：连续 API 错误 → open
+        # 路径2（v6.9.91）：连续 API 错误 → 激活模型逃生（非停摆）
         for i in range(API_FAILURE_THRESHOLD):
             r = record_job_result(False, "api_error:HTTP 429")
-        assert r["state"] == "open", f"连续 {API_FAILURE_THRESHOLD} 次应熔断: {r}"
-        assert allow_dispatch() is False, "open 冷却期内应拒绝派发"
-        print(f"✓ 连续 {API_FAILURE_THRESHOLD} 次 api_error → open，派发被拒")
+        assert r["state"] == "closed" and r.get("escape_active"), \
+            f"连续 {API_FAILURE_THRESHOLD} 次 api_error 应激活逃生（closed+escape）: {r}"
+        assert allow_dispatch() is True, "逃生期间调度照常（有一模型可跑不停摆）"
+        st = _load()
+        # 逃生中备用（minimax）也连续失败 → 主备双挂 → open 真停摆
+        for _ in range(ESCAPE_FAILURE_LIMIT):
+            r = record_job_result(False, "api_error:Token Plan")
+        assert r["state"] == "open", f"逃生中备用也失败应 open 停摆: {r}"
+        assert allow_dispatch() is False, "主备双挂 open 应拒绝派发"
+        print(f"✓ 连续 {API_FAILURE_THRESHOLD} 次 api_error → 逃生切备用；双挂才 open 停摆")
 
         # 路径3：非 API 错误不计入熔断
         STATE_PATH = Path(td) / "s2.json"
@@ -484,10 +505,9 @@ def _self_check() -> None:
         assert r["consecutive_api_errors"] == 0, "非 API 错误不应计入"
         print("✓ 非 API 错误（超时/解析）不触发熔断")
 
-        # 路径4：冷却后 half-open 试探 + 成功恢复
+        # 路径4：经典三态（force_open）冷却后 half-open 试探 + 成功恢复
         STATE_PATH = Path(td) / "s3.json"
-        for _ in range(API_FAILURE_THRESHOLD):
-            record_job_result(False, "api_error:quota")
+        force_open("自检-手动熔断")
         st = _load()
         st["opened_at"] = (datetime.now(timezone.utc) - timedelta(seconds=OPEN_COOLDOWN_S + 60)).strftime("%Y-%m-%dT%H:%M:%SZ")
         _save(st)
@@ -497,17 +517,18 @@ def _self_check() -> None:
         assert r["state"] == "closed", "试探成功应恢复 closed"
         print("✓ 冷却→probing→试探成功→closed 全链路")
 
-        # 路径5：试探失败重新熔断
+        # 路径5（v6.9.91）：probing 中遇 api_error → 激活逃生（非重新 open）
         STATE_PATH = Path(td) / "s4.json"
-        for _ in range(API_FAILURE_THRESHOLD):
-            record_job_result(False, "api_error:quota")
+        force_open("自检-手动熔断")
         st = _load()
         st["opened_at"] = (datetime.now(timezone.utc) - timedelta(seconds=OPEN_COOLDOWN_S + 60)).strftime("%Y-%m-%dT%H:%M:%SZ")
         _save(st)
         assert allow_dispatch() is True
         r = record_job_result(False, "api_error:still-quota")
-        assert r["state"] == "open", "试探失败应回 open"
-        print("✓ 试探失败→重新熔断")
+        assert r["state"] == "closed" and r.get("escape_active"), \
+            f"试探遇 api_error 应激活逃生（closed+escape）: {r}"
+        assert allow_dispatch() is True, "逃生后调度照常"
+        print("✓ 试探遇 api_error → 激活逃生（不是重新停摆）")
 
         # 路径6（v6.9.66→v6.9.68）：长输出 job 连续超时 → 激活模型逃生（非停摆）
         STATE_PATH = Path(td) / "s5.json"

@@ -1,5 +1,24 @@
 # 变更记录
 
+## v6.9.91 - 2026-09-04 api_error 纳入模型逃生：只要有一个模型能跑就不停摆
+
+**根因（用户质询 09-04）**："我们的模型都是互为备选的，只要有一个还能跑就应该正常推进。"
+09-04 实证 51 job 中 41 成功（minimax 存活）却因 zai 的 9 次 429 触发全局熔断，
+把 minimax 产能一并压死。查 hermes 源码（conversation_loop.py:6813-6827）确认：
+hermes 把 429 文案分类为 `FailoverReason.billing`（账户套餐问题），而 billing 语义
+= "换模型也解决不了套餐额度"，**不触发其内部 fallback**。该设计对单供应商多模型场景
+正确，但本项目 fallback 链**跨账户**（zai 限额 ≠ minimax 限额），billing 恰恰应切换
+——hermes 无法改（第三方），在 CoPilot 编排层补上。
+
+**修复**（circuit_breaker.py）：明确 429（api_error）路径不再 open 停摆——
+- 连续 `API_FAILURE_THRESHOLD` 次 api_error → `_activate_escape` 切备用（minimax），调度照常；
+- probing 试探遇 api_error → 同样激活逃生（原先重新 open 等 1h 冷却）；
+- 唯一停摆路径收敛为"逃生中备用也连续失败达 `ESCAPE_FAILURE_LIMIT`"（主备双挂）。
+docstring 与自检/测试套件同步（路径 2/4/5/6 用例 2/4/6 改断言）。
+
+**验证**：熔断器自检 18 路径全过（新增"api_error→逃生→双挂→open"链路）；
+`--module` 全量 1328/1328 通过；生产状态复位为干净 closed，新逻辑即时生效。
+
 ## v6.9.90 - 2026-09-03 聚焦切换适配不间断调度（窗口内轮完成即切换）
 
 **用户发现的缺陷（09-03）**：v6.9.87 切换到不间断长窗调度后，"每完成

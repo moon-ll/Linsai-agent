@@ -48,21 +48,26 @@ class CircuitBreakerTests(TestSuite):
         r = cb.record_job_result(True)
         self.assert_eq(r["state"], "closed", "成功 job 保持 closed")
 
-        # ── 用例 2：连续 api_error 达阈值 → open 拒绝派发 ──
+        # ── 用例 2（v6.9.91）：连续 api_error → 激活逃生，双挂才 open ──
         for _ in range(cb.API_FAILURE_THRESHOLD):
             r = cb.record_job_result(False, "api_error:HTTP 429")
-        self.assert_eq(r["state"], "open", f"连续 {cb.API_FAILURE_THRESHOLD} 次 api_error 熔断")
-        self.assert_true(not cb.allow_dispatch(), "open 冷却期内拒绝派发")
+        self.assert_eq(r["state"], "closed", f"连续 {cb.API_FAILURE_THRESHOLD} 次 api_error 应逃生而非停摆")
+        self.assert_true(r.get("escape_active"), "api_error 达阈值应激活模型逃生")
+        self.assert_true(cb.allow_dispatch(), "逃生期间调度照常（有一模型可跑）")
+        # 逃生中备用（minimax）也连续失败 → 主备双挂 → open 真停摆
+        for _ in range(cb.ESCAPE_FAILURE_LIMIT):
+            r = cb.record_job_result(False, "api_error:Token Plan")
+        self.assert_eq(r["state"], "open", "逃生中备用也失败（双挂）才 open")
+        self.assert_true(not cb.allow_dispatch(), "主备双挂 open 拒绝派发")
 
         # ── 用例 3：非 API 错误不触发熔断 ──
-        cb.force_reset()  # 清除用例 2 残留的 open 状态
+        cb.force_reset()
         r = cb.record_job_result(False, "timeout after 300s")
         self.assert_eq(r["state"], "closed", "超时类失败不熔断")
         self.assert_eq(r["consecutive_api_errors"], 0, "非 API 错误不累计计数")
 
         # ── 用例 4：冷却期满 → probing 放行一次 ──
-        for _ in range(cb.API_FAILURE_THRESHOLD):
-            cb.record_job_result(False, "api_error:quota")
+        cb.force_open("测试-手动熔断")
         self._force_cooldown_expired()
         self.assert_true(cb.allow_dispatch(), "冷却期满放行试探 job")
         self.assert_true(not cb.allow_dispatch(), "probing 第二次请求被拒（单试探）")
@@ -72,13 +77,14 @@ class CircuitBreakerTests(TestSuite):
         self.assert_eq(r["state"], "closed", "试探成功恢复 closed")
         self.assert_eq(r["consecutive_api_errors"], 0, "恢复后计数清零")
 
-        # ── 用例 6：试探失败 → 重新 open ──
-        for _ in range(cb.API_FAILURE_THRESHOLD):
-            cb.record_job_result(False, "api_error:quota")
+        # ── 用例 6（v6.9.91）：试探遇 api_error → 激活逃生（非重新 open） ──
+        cb.force_open("测试-手动熔断")
         self._force_cooldown_expired()
         self.assert_true(cb.allow_dispatch(), "再次进入 probing")
         r = cb.record_job_result(False, "api_error:still-quota")
-        self.assert_eq(r["state"], "open", "试探失败重新熔断")
+        self.assert_eq(r["state"], "closed", "试探遇 api_error 应逃生而非重新 open")
+        self.assert_true(r.get("escape_active"), "试探失败激活逃生")
+        self.assert_true(cb.allow_dispatch(), "逃生后调度照常")
 
         # ── 用例 7：状态文件持久化与历史记录 ──
         st = cb.get_state()
