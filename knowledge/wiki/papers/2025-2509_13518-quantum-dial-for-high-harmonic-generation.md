@@ -2,9 +2,9 @@
 title: "2025-2509_13518-quantum-dial-for-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T02:45:38Z"
-updated: "2026-08-29T04:55:33Z"
+updated: "2026-09-03T04:53:24Z"
 tags: []
-related: ["Quantum Dial for High-Harmonic Generation", "固体高次谐波"]
+related: ["2509.13518", "Quantum Dial for High-Harmonic Generation", "固体高次谐波"]
 source_raw: "2025-2509.13518-quantum-dial-for-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -136,6 +136,7 @@ K/K' 点的环形 BSV 响应暗示了动量空间非局域响应与量子度规�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2509.13518]]
 - [[Quantum Dial for High-Harmonic Generation]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

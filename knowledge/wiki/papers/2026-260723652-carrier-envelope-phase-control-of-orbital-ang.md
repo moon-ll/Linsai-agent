@@ -2,9 +2,9 @@
 title: "2026-260723652-carrier-envelope-phase-control-of-orbital-ang"
 type: "papers"
 created: "2026-08-29T12:46:27Z"
-updated: "2026-08-30T04:54:01Z"
+updated: "2026-09-04T04:54:12Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["2607.23652", "高次谐波产生"]
 source_raw: "2026-260723652-carrier-envelope-phase-control-of-orbital-ang.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -159,5 +159,6 @@ CEP作为sub-cycle电子动力学的探针，可以用来研究强场下的量�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.23652]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

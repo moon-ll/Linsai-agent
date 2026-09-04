@@ -2,9 +2,9 @@
 title: "超越局域 Berry 几何：第一性原理有限动量电子位置理论"
 type: "papers"
 created: "2026-08-28T11:43:25Z"
-updated: "2026-08-29T10:53:44Z"
+updated: "2026-09-03T04:53:25Z"
 tags: ["强场超快光学", "高次谐波产生", "Berry几何", "量子几何", "第一性原理", "固体HHG", "非平衡态动力学"]
-related: ["固体高次谐波", "有限动量Berry几何", "有限动量电子位置理论", "材料动量尺度", "相干偶极子", "量子几何非线性响应"]
+related: ["2608.16020", "固体高次谐波", "有限动量Berry几何", "有限动量电子位置理论", "材料动量尺度", "相干偶极子", "量子几何非线性响应"]
 source_raw: "2026-2608.16020-beyond-local-berry-geometry-a-first-principles-fin.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -60,6 +60,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.16020]]
 - [[固体高次谐波]]
 - [[有限动量Berry几何]]
 - [[有限动量电子位置理论]]

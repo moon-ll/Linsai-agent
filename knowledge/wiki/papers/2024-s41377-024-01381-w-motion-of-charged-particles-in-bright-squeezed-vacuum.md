@@ -2,9 +2,9 @@
 title: "2024-s41377-024-01381-w-motion-of-charged-particles-in-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-08-29T18:20:29Z"
-updated: "2026-08-30T04:53:55Z"
+updated: "2026-09-03T04:53:24Z"
 tags: []
-related: ["相位匹配", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "相位匹配", "高次谐波产生"]
 source_raw: "2024-s41377-024-01381-w-motion-of-charged-particles-in-bright-squeezed-vacuum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -54,6 +54,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

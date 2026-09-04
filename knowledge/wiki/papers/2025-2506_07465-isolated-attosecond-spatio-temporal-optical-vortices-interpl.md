@@ -2,9 +2,9 @@
 title: "2025-2506_07465-isolated-attosecond-spatio-temporal-optical-vortices-interpl"
 type: "papers"
 created: "2026-08-29T08:13:55Z"
-updated: "2026-08-29T10:53:39Z"
+updated: "2026-09-04T04:54:12Z"
 tags: []
-related: ["FROG", "相位匹配", "高次谐波产生"]
+related: ["2506.07465", "FROG", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2506.07465-isolated-attosecond-spatio-temporal-optical-vortices-interpl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -171,6 +171,7 @@ STOV聚焦后在场透镜焦平面（z = f）退化为时空倾斜Hermite lobula
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.07465]]
 - [[FROG]]
 - [[相位匹配]]
 - [[高次谐波产生]]

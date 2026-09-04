@@ -2,9 +2,9 @@
 title: "Symmetry, microscopy and spectroscopy signatures of altermagnetism"
 type: "papers"
 created: "2026-09-02T04:52:45Z"
-updated: "2026-09-02T04:53:11Z"
+updated: "2026-09-04T04:54:12Z"
 tags: ["altermagnetism", "nonlinear-optics", "review", "symmetry", "spectroscopy"]
-related: ["d-wave/i-wave/g-wave磁有序", "general-berry-mnps3-rashba-20260816", "强场超快光学", "时间反演对称破缺", "非线性光学响应判据", "高次谐波产生"]
+related: ["2506.22860", "d-wave/i-wave/g-wave磁有序", "general-berry-mnps3-rashba-20260816", "强场超快光学", "时间反演对称破缺", "非线性光学响应判据", "高次谐波产生"]
 source_raw: "2025-2506.22860-symmetry-microscopy-and-spectroscopy-signatures-of-altermagn.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -66,6 +66,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.22860]]
 - [[d-wave/i-wave/g-wave磁有序]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快光学]]

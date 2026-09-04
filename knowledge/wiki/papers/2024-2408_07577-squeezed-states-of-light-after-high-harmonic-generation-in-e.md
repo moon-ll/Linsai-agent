@@ -2,9 +2,9 @@
 title: "激发态原子HHG后压缩态光的产生"
 type: "papers"
 created: "2026-08-28T10:40:50Z"
-updated: "2026-08-28T10:50:58Z"
+updated: "2026-09-03T04:53:24Z"
 tags: ["HHG", "量子光学", "压缩态", "激发态原子", "强场物理", "量子HHG"]
-related: ["2408.07577", "FROG", "共振增强HHG", "双模压缩", "强场近似", "量子几何反转", "阿秒量子光学"]
+related: ["2408.07577", "FROG", "general-quantum-geometry-inversion-20260726", "共振增强HHG", "双模压缩", "强场近似", "量子几何反转", "阿秒量子光学"]
 source_raw: "2024-2408.07577-squeezed-states-of-light-after-high-harmonic-generation-in-e.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -79,6 +79,7 @@ review_status: "pending"
 
 - [[2408.07577]]
 - [[FROG]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[共振增强HHG]]
 - [[双模压缩]]
 - [[强场近似]]

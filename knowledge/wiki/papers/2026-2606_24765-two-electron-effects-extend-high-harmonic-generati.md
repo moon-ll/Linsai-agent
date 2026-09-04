@@ -2,10 +2,13 @@
 title: "2026-2606_24765-two-electron-effects-extend-high-harmonic-generati"
 type: "papers"
 created: "2026-08-29T14:45:11Z"
-growth_stage: "seedling"
+updated: "2026-09-03T04:53:25Z"
+tags: []
+related: ["general-quantum-geometry-inversion-20260726"]
 source_raw: "2026-2606.24765-two-electron-effects-extend-high-harmonic-generati.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Two-Electron Effects Extend High-Harmonic Generation into the keV Regime
@@ -140,5 +143,5 @@ HHG过去三十年建立在单活电子（SAE）近似基础上，核心是1994�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-quantum-geometry-inversion-20260726]]
 <!-- /linsai-wikilinks -->

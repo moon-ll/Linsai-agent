@@ -2,9 +2,9 @@
 title: "2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time"
 type: "papers"
 created: "2026-08-29T10:24:51Z"
-updated: "2026-08-29T10:53:41Z"
+updated: "2026-09-04T04:54:12Z"
 tags: []
-related: ["FROG", "RABBITT"]
+related: ["2602.22137", "FROG", "RABBITT"]
 source_raw: "2026-2602.22137-spectral-phase-pulse-shaping-alters-photoionization-time.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,6 +117,7 @@ Fifth-order 脉冲（$\phi_5 = 5000$ a.u.）→ streaking shift = +1.24 a.u.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.22137]]
 - [[FROG]]
 - [[RABBITT]]
 <!-- /linsai-wikilinks -->
