@@ -2,10 +2,13 @@
 title: "2026-2606_31358-ultrafast-magnetization-induced-by-linearly-polari"
 type: "papers"
 created: "2026-08-29T17:20:55Z"
-growth_stage: "seedling"
+updated: "2026-09-05T04:54:20Z"
+tags: []
+related: ["Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors"]
 source_raw: "2026-2606.31358-ultrafast-magnetization-induced-by-linearly-polari.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors
@@ -80,5 +83,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors]]
 <!-- /linsai-wikilinks -->
