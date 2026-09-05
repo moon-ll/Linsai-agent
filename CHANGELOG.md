@@ -1,5 +1,32 @@
 # 变更记录
 
+## v6.9.92 - 2026-09-05 order-parameter 人工退回 + per-proposal 轮次上限覆盖
+
+**用户裁决（09-05）**：order-parameter（面上，pass 3/r8 晋级 pending_review）验收
+决策包预审 reject_lean——1/5 模块通过（仅 references 0.85），18 未解决（12 高危）。
+R8 critic 高危核心为引用真实性四连：`citation_fabrication`（12/44 错配+虚构卷期
+页码）、`phantom_reference`（承重层双源不可证实）、`citation_mismatch`（内联错配
++未来编号+scheme 残留）、`red_line`（损伤阈值口径两说）。按"退回 + 引用专项"处置。
+
+**退回执行**：`submit_feedback(verdict="major_revision")` 一次完成——流转
+pending_review→optimizing、**轮次自动归零（8→0）**、pass 3 归档开 pass 4、
+84 个旧 job 清理、`return-comparison-pass3.md` 对比报告生成。7 点反馈文本
+（引用真实性专项 4 条逐条指令 + 表达质量 3 high + 验收标准：citation 类
+critical 清零、references 校验与 critic 结论一致）经负反馈闭环注入 critic prompt。
+
+**代码变更**（completion.py，治本项）：新增 per-proposal `max_rounds_override`——
+人工退回后课题轮次已到上限，若不加宽，下一轮完成度检测立即再触发"达到最大轮数"
+逃生阀空转晋级（r8 退回 + 引用专项需 r9+ 空间）。`_check_done` 条件 3 逃生阀与
+`auto_optimize_and_advance` 循环上限同步读取该字段（正整数生效，缺省/非法值回落
+`DEFAULT_MAX_ROUNDS=8`）。order-param 已写 `max_rounds_override=12` 作深度防御
+（轮次已归零，覆盖保证未来 12 轮内不再撞顶空转）。
+
+**验证**：隔离验证 8/8（缺省回落 8 / override=12 时 rounds=8 不触发 /
+rounds=12 触发且文案带 12 / 三种非法值回落 / auto 循环同步尊重 override 与缺省）；
+`py_compile` 通过；相关回归 5 套件（quality_ceiling_convergence 14、
+cross_round_p0_memory 21、auto_acceptance 16、transition_reset_jobs 14、
+lifecycle_cron）全过；生产落盘复核 status=optimizing、rounds=0、override=12。
+
 ## v6.9.91 - 2026-09-04 api_error 纳入模型逃生：只要有一个模型能跑就不停摆
 
 **根因（用户质询 09-04）**："我们的模型都是互为备选的，只要有一个还能跑就应该正常推进。"

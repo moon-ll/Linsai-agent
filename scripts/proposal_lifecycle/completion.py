@@ -46,6 +46,16 @@ class CompletionMixin:
         section_passes = prop_state.get("section_passes", {})  # P1-3
         min_score = threshold.get("min_overall_score", DEFAULT_SCORE_THRESHOLD)
         rounds = prop_state.get("optimization_rounds", 0)
+        # v6.9.92: per-proposal 轮次上限覆盖。人工退回（reject+专项修复）
+        # 后课题轮次已等于/超过 DEFAULT_MAX_ROUNDS，若不加宽，下一轮完成度
+        # 检测立即再触发"达到最大轮数"逃生阀空转晋级（09-05 order-param
+        # 退回场景：r8 上限 + 引用专项需 r9+ 空间）。覆盖字段为
+        # max_rounds_override（正整数，缺省回落全局默认）。
+        try:
+            _ovr = int(prop_state.get("max_rounds_override") or 0)
+        except (TypeError, ValueError):
+            _ovr = 0
+        max_rounds = _ovr if _ovr > 0 else DEFAULT_MAX_ROUNDS
 
         # v6.8.3: 获取 monitor 独立评分作为校准参考
         monitor_history = prop_state.get("monitor_history", [])
@@ -206,18 +216,18 @@ class CompletionMixin:
                 }
 
         # 条件3：达到最大轮数（逃生阀）
-        if rounds >= DEFAULT_MAX_ROUNDS:
+        if rounds >= max_rounds:
             passed_str = f"（已通过{len(passed_sections)}/{len(self.REQUIRED_SECTIONS)}模块）"
             quality_warning = ""
             if last_score < min_score:
                 quality_warning = (
-                    f"⚠ 质量警告: 达到最大轮数{DEFAULT_MAX_ROUNDS}，分数{last_score:.2f}低于达标线{min_score:.2f}。"
+                    f"⚠ 质量警告: 达到最大轮数{max_rounds}，分数{last_score:.2f}低于达标线{min_score:.2f}。"
                     f"已通过{len(passed_sections)}/{len(self.REQUIRED_SECTIONS)}模块。"
                     f"monitor评分{monitor_score:.2f}。建议人工审核。"
                 )
             return {
                 "done": True,
-                "reason": f"达到最大轮数{DEFAULT_MAX_ROUNDS}{passed_str}",
+                "reason": f"达到最大轮数{max_rounds}{passed_str}",
                 "quality_warning": quality_warning if quality_warning else None,
             }
 
@@ -243,8 +253,14 @@ class CompletionMixin:
         threshold = self._get_quality_threshold(prop_state.get("project_type", "general"))
         rounds_done = 0
         last_result = {}
+        # v6.9.92: 同步尊重 per-proposal 轮次覆盖（见 check_completion 注记）
+        try:
+            _ovr_a = int(prop_state.get("max_rounds_override") or 0)
+        except (TypeError, ValueError):
+            _ovr_a = 0
+        _max_rounds_a = _ovr_a if _ovr_a > 0 else DEFAULT_MAX_ROUNDS
 
-        while rounds_done < DEFAULT_MAX_ROUNDS:
+        while rounds_done < _max_rounds_a:
             result = self.optimize_cycle(proposal_id)
             if not result.get("success"):
                 break
@@ -268,7 +284,7 @@ class CompletionMixin:
         # 达到最大轮数
         transition_result = self.transition(
             proposal_id, "pending_review",
-            reason=f"达到最大轮数{DEFAULT_MAX_ROUNDS}，当前分数{last_result.get('score_after', 0):.2f}"
+            reason=f"达到最大轮数{_max_rounds_a}，当前分数{last_result.get('score_after', 0):.2f}"
         )
         return {
             "success": True,
