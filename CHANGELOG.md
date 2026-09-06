@@ -1,5 +1,20 @@
 # 变更记录
 
+## v6.10.1 - 2026-09-06 深读解析健壮化：JSON 降级提取 + 超时 90→120s
+
+**背景**：新周末编排首日实测 r1/r2 深读各 5/10 篇失败（50%），根因定位——
+LLM 调用本身成功（glm 42-63s）但返回 JSON 外带前言/尾注或空响应，旧解析
+直接 json.loads 整段失败且不记录原始输出（"Expecting value: line 1 column 1"）。
+
+**修复**（input_jobs.py _llm_json）：降级提取链（markdown 围栏 → 首个 { 至
+末个 } 子串）；解析失败记录原始响应前 200 字符；deep_digest 单篇超时 90→120s
+（10 篇×120s=1200s，stale 阈值 3600s 内安全）。
+
+**验证**：复测此前失败源（2506.19286）43s 解析成功；定向回归
+weekend_input_rounds / input_summarize_shapes / weekend_pipeline 全过。
+
+## v6.10.0
+
 ## v6.10.0 - 2026-09-06 T3 方法学专题：methods_settle 轮内沉淀+按需回原文定点融合+方法页反哺 writer/critic
 
 **范围**：T3（方法学专题模块）。T1（ae38be66 输入链多轮化）、T2（16cd6173 维护链）

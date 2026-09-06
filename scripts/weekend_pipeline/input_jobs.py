@@ -67,8 +67,22 @@ def _llm_json(system: str, user: str, timeout: int = 120, prefer: str = "weekend
         json_str = m.group(1) if m else text
         return json.loads(json_str)
     except Exception as e:
+        # v6.10.1: 健壮降级提取——实测 r1/r2 深读各 5/10 篇败于
+        # "Expecting value: line 1 column 1"：LLM 在 JSON 外带前言/
+        # 尾注（"以下是分析结果：…"）或返回空。旧解析对这类输出直接
+        # 失败且不留原始响应，无法诊断。降级链：围栏 → 首尾大括号
+        # 子串 → 记录原始片段（前 200 字符）供定位。
+        try:
+            start = text.find("{")
+            end = text.rfind("}")
+            if start >= 0 and end > start:
+                return json.loads(text[start:end + 1])
+        except Exception:
+            pass
         if _log:
-            _log.warning(f"解析 LLM 输出失败: {e}")
+            _log.warning(
+                f"解析 LLM 输出失败: {e}；原始响应前200字符: {repr(text[:200])}"
+            )
         return None
 
 
@@ -336,7 +350,7 @@ def run_input_deep_digest(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
             f"{proposal_lines}\n\n"
             f"输出 JSON："
         )
-        data = _llm_json(system, user, timeout=90)
+        data = _llm_json(system, user, timeout=120)
         normalized = _coerce_digest_data(data, p) if data else None
         if normalized is not None:
             digests.append(normalized)
