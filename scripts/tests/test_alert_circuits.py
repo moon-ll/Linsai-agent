@@ -92,10 +92,9 @@ class CronTopologyTests(TestSuite):
 
     def _ok_crons(self):
         from lifecycle.cron_manifest import CRON_MANIFEST
-        base = [{"name": n, "schedule": (s.get("schedule") or "0 9 * * 1")}
+        # v6.9.98: lc-weekend-input 及锚点/夜间轮已进清单，从清单生成即覆盖
+        return [{"name": n, "schedule": (s.get("schedule") or "0 9 * * 1")}
                 for n, s in CRON_MANIFEST.items()]
-        base.append({"name": "lc-weekend-input", "schedule": "0 9 * * 6"})
-        return base
 
     def run_tests(self):
         from lifecycle.cron_manifest import CRON_MANIFEST, validate_cron_topology

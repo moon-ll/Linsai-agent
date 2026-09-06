@@ -30,8 +30,12 @@ from .constants import (
     DEFAULT_PROMPT_OPTIMIZE_SCHEDULE,
     DEFAULT_REPAIR_SCHEDULE,
     DEFAULT_RETROSPECTIVE_SCHEDULE,
+    DEFAULT_WEEKEND_INPUT_SCHEDULE,
     KB_DISTILL_CRON_NAME,
     KB_SYNC_CRON_NAME,
+    WEEKEND_INPUT_ANCHOR_CRONS,
+    WEEKEND_INPUT_CRON_NAME,
+    WEEKEND_INPUT_NIGHT_CRONS,
 )
 
 # ── 拓扑清单 ─────────────────────────────────────────────────────────
@@ -103,6 +107,34 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
     },
 }
 
+# v6.9.98 周末输入链多轮化（T1）：首轮 + 5 锚点轮 + 4 夜间轮全部登记，
+# 参与缺失/重复/漂移三类对账（monitor 每小时核验）。全部触发同一入口
+# lc_weekend_input.sh（weekend_orchestrator --input）；轮次接力由
+# weekend worker（*/20，run_next 路径）按冷却期完成，锚点/夜间 cron
+# 只是保底触发与夜间时段覆盖。安装由 framework.setup_weekend_crontab
+# 统一重建（teardown 删除 lc-weekend- 前缀后重建全套）。
+CRON_MANIFEST[WEEKEND_INPUT_CRON_NAME] = {
+    "schedule": DEFAULT_WEEKEND_INPUT_SCHEDULE,
+    "category": "weekend",
+    "purpose": "周末输入链首轮（周六 09:30）：collect→deep_digest→cluster→distill→match→compose",
+    "depends": [],
+}
+for _name, _sched in WEEKEND_INPUT_ANCHOR_CRONS:
+    CRON_MANIFEST[_name] = {
+        "schedule": _sched,
+        "category": "weekend",
+        "purpose": f"输入链锚点轮保底触发（{_sched}）：轮次接力由 weekend worker 完成",
+        "depends": [WEEKEND_INPUT_CRON_NAME],
+    }
+for _name, _sched in WEEKEND_INPUT_NIGHT_CRONS:
+    CRON_MANIFEST[_name] = {
+        "schedule": _sched,
+        "category": "weekend",
+        "purpose": f"输入链夜间轮（{_sched}）：凌晨时段覆盖，同 --input 入口幂等触发",
+        "depends": [WEEKEND_INPUT_CRON_NAME],
+    }
+del _name, _sched
+
 # 周末任务组（三个子任务 + weekend worker，按前缀校验存在性）
 WEEKEND_CRON_PREFIX = "lc-weekend-"
 
@@ -165,8 +197,10 @@ def _self_check() -> None:
 
     ok_crons = [{"name": n, "schedule": (s.get("schedule") or "0 9 * * 1")}
                 for n, s in CRON_MANIFEST.items()]
+    # v6.9.98: lc-weekend-input 已进清单（schedule 明确参与漂移对账），
+    # 此处仅补一个清单外周末名验证前缀组存在性检查仍然生效
     ok_crons += [
-        {"name": "lc-weekend-input", "schedule": "0 9 * * 6"},
+        {"name": "lc-weekend-output", "schedule": "0 14 * * 6"},
         {"name": "lc-worker-p1", "schedule": "*/20 * * * *"},
     ]
     assert validate_cron_topology(ok_crons) == [], \

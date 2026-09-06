@@ -15,6 +15,7 @@ from typing import Any, Dict, List
 from common import now_utc
 
 from .constants import (
+    INPUT_DEEP_DIGEST_JOB_ID,
     JOB_STATUS_PENDING,
     STAGE_INPUT,
     STAGE_OUTPUT,
@@ -24,7 +25,7 @@ from .constants import (
     STEP_CLUSTER_DISTILL,
     STEP_COLLECT,
     STEP_COMPOSE,
-    STEP_DEEP_READ,
+    STEP_DEEP_DIGEST,
     STEP_EXTRACT,
     STEP_HEALTH,
     STEP_KB_DEEP_HEALTH,
@@ -33,7 +34,6 @@ from .constants import (
     STEP_REPORT,
     STEP_RETRIEVE,
     STEP_SELECT,
-    STEP_SUMMARIZE,
     STEP_SYNC,
     STEP_TOPIC_MATCH,
     STEP_WEEKLY_REPORT,
@@ -77,23 +77,29 @@ def input_stage_jobs() -> List[Dict[str, Any]]:
     """输入阶段任务模板。
 
     v6.9.12 知识簇链路（取代旧 gap→select→retrieve→deep_read 四步）：
-    collect → summarize → cluster_assign（增量归簇，零 LLM）→
+    collect → deep_digest → cluster_assign（增量归簇，零 LLM）→
     cluster_distill（簇内提炼知识卡）→ topic_match（簇 vs 全阶段课题
     路由）→ compose（路由落地：new 注册 / merge 融合 / expansion
     信息源挂载）。
 
+    v6.9.98 多轮化：summarize 升级为 deep_digest（结构化深读，单轮
+    10 篇、全文输入），产物带轮次号 summaries-{date}-r{round}.json
+    （{round} 以 job 自身 round 字段格式化，由轮次接力维护）；整轮
+    六步走完后由 rounds.should_open_next_round 判定是否开新轮。
+
     旧 job（gap_analysis/direction_select/retrieve_supplementary/
-    deep_read）由 pipeline.sync_stage_jobs 的废弃清单清理 state 残留。
+    deep_read/summarize）由 pipeline.sync_stage_jobs 的废弃清单清理
+    state 残留。
     """
     _in = "memory/weekend-input"
     jobs = [
         _base_job("input_collect_sources", STAGE_INPUT, STEP_COLLECT, [],
                   artifact=f"{_in}/sources-{{date}}.json"),
-        _base_job("input_summarize_new_papers", STAGE_INPUT, STEP_SUMMARIZE,
+        _base_job(INPUT_DEEP_DIGEST_JOB_ID, STAGE_INPUT, STEP_DEEP_DIGEST,
                   ["input_collect_sources"],
-                  artifact=f"{_in}/summaries-{{date}}.json"),
+                  artifact=f"{_in}/summaries-{{date}}-r{{round}}.json"),
         _base_job("input_cluster_assign", STAGE_INPUT, STEP_CLUSTER_ASSIGN,
-                  ["input_summarize_new_papers"],
+                  [INPUT_DEEP_DIGEST_JOB_ID],
                   artifact=f"{_in}/clusters-week-{{date}}.json"),
         _base_job("input_cluster_distill", STAGE_INPUT, STEP_CLUSTER_DISTILL,
                   ["input_cluster_assign"],
@@ -109,11 +115,13 @@ def input_stage_jobs() -> List[Dict[str, Any]]:
 
 
 # v6.9.12: input 阶段废弃 job（知识簇链路取代），sync 时清理 state 残留
+# v6.9.98: input_summarize_new_papers 加入废弃清单（deep_digest 取代）
 DEPRECATED_INPUT_JOBS = {
     "input_gap_analysis",
     "input_direction_select",
     "input_retrieve_supplementary",
     "input_deep_read",
+    "input_summarize_new_papers",
 }
 
 

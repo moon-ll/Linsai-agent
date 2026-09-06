@@ -1,5 +1,72 @@
 # 变更记录
 
+## v6.9.98 - 2026-09-06 周末输入链多轮化（T1/3，T2 T3 另行提交）
+
+**范围**：仅 T1（deep_digest 深读 + 轮次接力 + 周末输入 cron 扩编）。T2/T3 不在本次提交。
+
+**deep_digest 取代 summarize（input_jobs.py / jobs.py）**：
+- `input_summarize_new_papers` 废弃（加入 `DEPRECATED_INPUT_JOBS`，sync 清残留），
+  新 job `input_deep_digest_papers`（step=`deep_digest`，handler 二元组注册）；
+- 输入改简报卡全文（去掉旧 `[:1200]` 截断），单轮批量 30→10 篇
+  （`DIGEST_BATCH_LIMIT`，收集层 papers 2000/briefings 6000 字符上限不动）；
+- prompt 升级结构化深读 JSON：core（2-3 句核心贡献）/ mechanism（物理机制要点）/
+  method_leads（方法线索：方法名 + 一句话新信息）/ proposal_links（在跑课题
+  关联点：方向词 + 关联说明）/ keywords（10-15 个，保留 2-4 领域级标签要求）；
+  `_coerce_digest_data` 收敛形状（数组防御沿用 v6.9.13、关键词归一化沿用
+  v6.9.14），summary 由 core 回填保持下游聚类/挂载零改动兼容；
+- 产物带轮次号 `summaries-{date}-r{round}.json`（round 从 1 起）；**首轮同时写
+  旧名 `summaries-{date}.json`**（外部工具/人工兼容快照——影响最小方案：链内
+  下游 cluster_assign/compose 改读 state 记录的 `input_round.last_summaries_path`
+  （跨天轮次不错位），不再按当日文件名猜测；
+- 故障防线保留：全失败 success=False 不标 done（v6.9.12）；无新料写空产物
+  （v6.9.7 不变式）。
+
+**轮次接力（weekend_pipeline/rounds.py 新模块 + pipeline.py）**：
+- 每轮六步全 done 后，weekend worker（*/20 tick，`run_next` 路径，持锁内判定）
+  满足四门槛即重置 input 阶段开新轮（round+1）：剩余源 ≥1（本轮 deep_digest
+  result 的 remaining_sources）+ 冷却 90 分钟（`INPUT_ROUND_COOLDOWN_SECONDS`，
+  距本轮最后 finished_at）+ 周末窗口未闭合（北京时间周日 23:59 后不开）+
+  非工作日；源尽或窗口闭合则 stage 保持终态 done；
+- 重置语义：job 全部 pending、**attempts 保留**、记录 `prev_round_finished_at`、
+  清上轮产物指针、各 job 打 round 标（`_verify_artifacts` 新增 `{round}` 占位符
+  支持，按 job.round 格式化）；
+- 跨周重置（自然周锚点）中 round 归 1；
+- 判定全为纯函数 + now 时钟注入（对齐 `_is_weekend` 注入式设计），dry-run
+  零落盘不执行接力；
+- cluster_distill 每轮簇上限 8→3（原"周限 8 簇"语义改为"每轮 ≤3 簇"，
+  多轮下周末总吞吐约 21 簇）。
+
+**cron 变更（lifecycle/constants.py + cron_manifest.py + framework.py，已安装）**：
+- 周六 input 首轮 09:00 → **09:30**（`DEFAULT_WEEKEND_INPUT_SCHEDULE`，两处常量同步）；
+- 新增锚点轮（保底触发，轮次接力由 worker 完成）：`lc-weekend-input-r2`（六 15:30）
+  / r3（六 19:30）/ r4（日 11:30）/ r5（日 15:30）/ r6（日 19:30）；
+- 新增夜间轮：`lc-weekend-input-n1`（六 00:30）/ n2（六 05:30）/ n3（日 00:30）/
+  n4（日 05:30）——凌晨时段覆盖，全部同 `lc_weekend_input.sh` 入口幂等触发；
+- 首轮 cron 名统一 `lc-weekend-input`（旧通用映射生成冗余的
+  `lc-weekend-weekend-input`，与清单登记名不一致致对账 missing；旧实例已随
+  teardown 重建清除，output/reflection 双前缀名不在本次范围保持不变）；
+- 全部 10 条新 cron 登记进 `CRON_MANIFEST`（缺失/重复/漂移对账），安装由
+  `setup_weekend_crontab` 统一重建；实测 `validate_cron_topology` 对账零问题。
+
+**测试**：
+- 新增 `tests/test_weekend_input_rounds.py`（66 断言）：deep_digest 产物轮次命名/
+  首轮旧名兼容/批量上限/全文输入/全失败防线；接力四门槛与周日 23:59/工作日
+  窗口；重置保留 attempts；run_next 端到端开轮挑中 collect；dry-run 不开轮；
+  跨周 round 归 1；distill 每轮 3 簇；`{round}` 产物校验；
+- `test_input_summarize_shapes.py` 迁移至 `_coerce_digest_data`（v6.9.13 形状
+  防线语义保留）并补入 `--module` 清单（此前该套件不在清单，12 断言从未计入
+  日常回归）；`test_weekend_input_rounds` 同步入清单；
+- 同步更新 5 个既有测试的构造数据/断言（job 改名、manifest 扩容）：
+  test_weekend_pipeline / test_weekend_pipeline_hardening / test_input_clustering /
+  test_cron_stale_weekend_grace / test_alert_circuits / test_monitor_cron_stale /
+  test_ghost_write_guard。
+
+**验证**：`py_compile` weekend_pipeline/*.py lifecycle/*.py 通过；cron_manifest 与
+weekend_pipeline.rounds `--self-check` 通过；定向回归（weekend_pipeline 45/45、
+hardening 35/35、cron_stale_weekend_grace 19/19、input_clustering 107/107、
+input_rounds 66/66、input_summarize_shapes 17/17）全过；`--module` 全量
+**1411/1411** 通过（基线 1328 + 新套件 66 + 形状收敛入册 17）。
+
 ## v6.9.97 - 2026-09-06 健康检查遗留偏差处置：state_sync 原子写 + kb_health 三维看板化
 
 **背景**：09-06 08h 健康检查报告遗留两项"仅报告待人工裁决"偏差（v6.9.96 规则），

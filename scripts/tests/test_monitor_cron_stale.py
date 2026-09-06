@@ -88,6 +88,14 @@ class MonitorCronStaleTests(TestSuite):
         micro_sched = "*/5 * * * 1-5" if today_wd < 5 else "*/5 * * * 6,0"
 
         def _full_set(overrides):
+            # v6.9.98: 周末输入链多轮化——首轮 + 锚点轮 + 夜间轮全部入册，
+            # 与 cron_manifest 清单一致（否则拓扑对账报 missing）
+            from lifecycle.constants import (
+                DEFAULT_WEEKEND_INPUT_SCHEDULE,
+                WEEKEND_INPUT_ANCHOR_CRONS,
+                WEEKEND_INPUT_CRON_NAME,
+                WEEKEND_INPUT_NIGHT_CRONS,
+            )
             base = {
                 "lc-micro-scheduler": micro_sched,
                 "lc-repair": "0 */12 * * *",
@@ -98,8 +106,10 @@ class MonitorCronStaleTests(TestSuite):
                 "lc-kb-sync": "40 12 * * *",
                 "lc-kb-distill": "50 12 * * *",  # v6.9.5 新增，纳入拓扑清单
                 "lc-daily-backup": "0 13 * * *",  # v6.9.54 新增，纳入拓扑清单
-                "lc-weekend-weekend-input": "0 9 * * 6",
+                WEEKEND_INPUT_CRON_NAME: DEFAULT_WEEKEND_INPUT_SCHEDULE,
             }
+            for _n, _s in list(WEEKEND_INPUT_ANCHOR_CRONS) + list(WEEKEND_INPUT_NIGHT_CRONS):
+                base[_n] = _s
             crons = []
             for name, sched in base.items():
                 lr = overrides.get(name, iso(now))

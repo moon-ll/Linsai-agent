@@ -325,11 +325,11 @@ class InputClusteringTests(TestSuite):
 
         ids = [j["job_id"] for j in p.list_jobs(stage="input")]
         expected = [
-            "input_collect_sources", "input_summarize_new_papers",
+            "input_collect_sources", "input_deep_digest_papers",
             "input_cluster_assign", "input_cluster_distill",
             "input_topic_match", "input_compose_ideas",
         ]
-        self.assert_eq(ids, expected, "input 链应为知识簇 6 job")
+        self.assert_eq(ids, expected, "input 链应为知识簇 6 job（v6.9.98 deep_digest）")
         self.assert_true("input_gap_analysis" not in ids, "废弃 job 应被清理")
 
         # handler 注册完整性：每个 (stage, step) 都有 handler
@@ -365,7 +365,7 @@ class InputClusteringTests(TestSuite):
 
         try:
             state = {"processed_sources": {}}
-            result = input_jobs.run_input_summarize(state=state, job={})
+            result = input_jobs.run_input_deep_digest(state=state, job={})
 
             self.assert_true(not result.get("success"), "LLM 全挂应返回 success=False")
             self.assert_true(
@@ -456,10 +456,11 @@ class InputClusteringTests(TestSuite):
             2, "同义不同形应去重为 2 个",
         )
 
-        # 摄取归一化：_coerce_summary_data 应清洗 LLM 输出的关键词
+        # 摄取归一化：_coerce_digest_data 应清洗 LLM 输出的关键词
+        #（v6.9.98: _coerce_summary_data 已由 deep_digest 版本取代）
         paper = {"source_id": "paper:n1", "title": "t", "path": "p", "tier": 1}
-        data = input_jobs._coerce_summary_data(
-            {"title": "t", "summary": "s",
+        data = input_jobs._coerce_digest_data(
+            {"title": "t", "core": "c",
              "keywords": ["高次谐波产生 (HHG)", "高次谐波产生", "强场物理", ""]},
             paper,
         )

@@ -26,7 +26,7 @@ from .constants import (
     STEP_CLUSTER_DISTILL,
     STEP_COLLECT,
     STEP_COMPOSE,
-    STEP_DEEP_READ,
+    STEP_DEEP_DIGEST,
     STEP_EXTRACT,
     STEP_HEALTH,
     STEP_KB_DEEP_HEALTH,
@@ -35,7 +35,6 @@ from .constants import (
     STEP_REPORT,
     STEP_RETRIEVE,
     STEP_SELECT,
-    STEP_SUMMARIZE,
     STEP_SYNC,
     STEP_TOPIC_MATCH,
     STEP_WEEKLY_REPORT,
@@ -95,7 +94,9 @@ class WeekendPipeline:
         self.handlers = {
             # input
             (STAGE_INPUT, STEP_COLLECT): input_jobs.run_input_collect,
-            (STAGE_INPUT, STEP_SUMMARIZE): input_jobs.run_input_summarize,
+            # v6.9.98: deep_digest 结构化深读取代 summarize 浅摘要
+            #（多轮化：每轮 10 篇，轮次接力见 rounds.py）
+            (STAGE_INPUT, STEP_DEEP_DIGEST): input_jobs.run_input_deep_digest,
             # v6.9.12: 知识簇链路取代 gap/select/retrieve/deep_read
             (STAGE_INPUT, STEP_CLUSTER_ASSIGN): input_jobs.run_input_cluster_assign,
             (STAGE_INPUT, STEP_CLUSTER_DISTILL): input_jobs.run_input_cluster_distill,
@@ -187,6 +188,14 @@ class WeekendPipeline:
                     del job["result"]
                 reset_count += 1
 
+        if reset_count > 0 and stage == STAGE_INPUT:
+            # v6.9.98: 跨周重置后输入链轮次归 1（新一周从首轮重新计数），
+            # 清除上周末的轮次产物指针（last_summaries_path 指向上周文件）
+            ir = self.state.setdefault("input_round", {})
+            ir["round"] = 1
+            ir["prev_round_finished_at"] = ""
+            ir["last_summaries_path"] = ""
+
         if reset_count > 0:
             # 注意：调用方 sync_stage_jobs 已持有 weekend-pipeline 锁，
             # 此处必须用 _save_unlocked（嵌套同名 flock 会自死锁）
@@ -226,7 +235,11 @@ class WeekendPipeline:
             jid = job.get("job_id", "")
             date_str = (job.get("finished_at", "") or now_utc())[:10]
             try:
-                artifact_path = PROJECT_ROOT / pattern.format(date=date_str)
+                # v6.9.98: 支持 {round} 占位符（deep_digest 产物带轮次号），
+                # 按 job 自身 round 字段格式化；不含 {round} 的模板多传
+                # kwarg 无害。round 缺省 1（旧 state / 首轮 job 无该字段）
+                artifact_path = PROJECT_ROOT / pattern.format(
+                    date=date_str, round=job.get("round", 1))
             except (KeyError, IndexError, ValueError):
                 continue
             if not artifact_path.exists():
@@ -370,6 +383,31 @@ class WeekendPipeline:
                 "trimmed_sources": trimmed,
             }
 
+    def _maybe_advance_input_round(self, now: Optional[Any] = None) -> Optional[int]:
+        """v6.9.98 输入链轮次接力：整轮完成后按需重置开新轮。
+
+        判定委托 rounds.should_open_next_round（纯函数，now 可注入供
+        回归测试固定时钟）；通过则 rounds.reset_input_for_new_round 把
+        input 阶段整体重置为 pending（round+1、attempts 保留、记录
+        prev_round_finished_at）。源尽 / 冷却未满 / 周日 23:59 后 /
+        非周末均不开轮（stage 保持终态 done）。
+
+        调用方（run_next）需已持有 weekend-pipeline 锁；本方法内部用
+        _save_unlocked 落盘（嵌套同名 flock 会自死锁）。
+
+        Returns:
+            新轮次号（未开轮返回 None）。
+        """
+        from .rounds import reset_input_for_new_round, should_open_next_round
+        ok, reason = should_open_next_round(self.state, now=now)
+        if not ok:
+            return None
+        new_round = reset_input_for_new_round(self.state)
+        if _log:
+            _log.info(f"[weekend-pipeline] 输入链轮次接力：开启第 {new_round} 轮（{reason}）")
+        self._save_unlocked()
+        return new_round
+
     def _finalize_stage_status(self, stage: str) -> None:
         """阶段终态汇总（run_stage/run_next 共用）。
 
@@ -399,13 +437,23 @@ class WeekendPipeline:
            自愈，input/reflection 连自愈都没有），现在预览不留痕。
 
         v6.9.10: job 执行后补阶段终态汇总（见 _finalize_stage_status）。
+        v6.9.98: 持锁后先做输入链轮次接力判定（weekend worker */20 tick
+        的主路径）——本轮六步全 done 且剩余源 ≥1 且冷却期满且周末窗口
+        未闭合时，重置 input 阶段开新轮（round+1）；dry-run 零落盘语义
+        保持，不执行接力。
         """
         try:
             with file_lock("weekend-pipeline", blocking=False):
                 self.state = load_pipeline_state(self.state_path)
+                opened_round = None
+                if not dry_run:
+                    opened_round = self._maybe_advance_input_round()
                 job = pick_next_job(self.state, stage=stage)
                 if not job:
-                    return {"success": True, "message": "没有可执行任务", "executed": 0}
+                    result = {"success": True, "message": "没有可执行任务", "executed": 0}
+                    if opened_round is not None:
+                        result["opened_input_round"] = opened_round
+                    return result
 
                 result = execute_job(self.state, job, self.handlers, dry_run=dry_run)
                 if not dry_run:
@@ -416,6 +464,7 @@ class WeekendPipeline:
                     "job_id": job["job_id"],
                     "result": result,
                     "executed": 1,
+                    **({"opened_input_round": opened_round} if opened_round is not None else {}),
                 }
         except TimeoutError:
             return {

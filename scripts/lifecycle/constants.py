@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import List, Tuple
 
 from paths import PROJECT_ROOT
 
@@ -18,9 +19,34 @@ DEFAULT_WORKER_INTERVAL = "47 * * * 1-5"  # v6.7.7: 周中运行，周末暂停
 DEFAULT_REPAIR_SCHEDULE = "0 */12 * * *"  # v6.9.68: 6h→12h 降频（28 次扫描/7d 中有效动作近零）
 
 # 周末任务 cron 表达式（周六输入/输出，周日反思）
-DEFAULT_WEEKEND_INPUT_SCHEDULE = "0 9 * * 6"
+# v6.9.98: 输入首轮 09:00→09:30（多轮化，见下方锚点/夜间轮注释）
+DEFAULT_WEEKEND_INPUT_SCHEDULE = "30 9 * * 6"
 DEFAULT_WEEKEND_OUTPUT_SCHEDULE = "0 14 * * 6"
 DEFAULT_WEEKEND_REFLECTION_SCHEDULE = "0 9 * * 0"
+
+# v6.9.98 周末输入链多轮化（T1）：
+# - 锚点轮（日间保底触发）：worker（*/20 tick，run_next 路径）按冷却期
+#   90 分钟自动接力开新轮，锚点 cron 只是保底——worker 正常时多数锚点
+#   触发为幂等 no-op（阶段已 done 或已在跑新轮）；
+# - 夜间轮（凌晨消化）：覆盖 00:00-08:00 无锚点时段，把周末窗口从
+#   "周六上午单轮 30 篇浅摘要"扩展为"整个周末多轮深读"；
+# - 全部触发同一入口 lc_weekend_input.sh（weekend_orchestrator --input）；
+# - 全部登记进 lifecycle.cron_manifest.CRON_MANIFEST（缺失/重复/漂移
+#   每小时对账），安装由 framework.setup_weekend_crontab 统一重建。
+WEEKEND_INPUT_CRON_NAME = "lc-weekend-input"
+WEEKEND_INPUT_ANCHOR_CRONS: List[Tuple[str, str]] = [
+    ("lc-weekend-input-r2", "30 15 * * 6"),  # 周六 15:30
+    ("lc-weekend-input-r3", "30 19 * * 6"),  # 周六 19:30
+    ("lc-weekend-input-r4", "30 11 * * 0"),  # 周日 11:30
+    ("lc-weekend-input-r5", "30 15 * * 0"),  # 周日 15:30
+    ("lc-weekend-input-r6", "30 19 * * 0"),  # 周日 19:30
+]
+WEEKEND_INPUT_NIGHT_CRONS: List[Tuple[str, str]] = [
+    ("lc-weekend-input-n1", "30 0 * * 6"),   # 周六 00:30
+    ("lc-weekend-input-n2", "30 5 * * 6"),   # 周六 05:30
+    ("lc-weekend-input-n3", "30 0 * * 0"),   # 周日 00:30
+    ("lc-weekend-input-n4", "30 5 * * 0"),   # 周日 05:30
+]
 
 # 周末任务状态（与 pipeline_jobs 类似，用于 repair 扫描）
 WEEKEND_JOB_INPUT = "weekend_input"

@@ -27,6 +27,9 @@ from .constants import (
     DEFAULT_WORKER_INTERVAL,
     HERMES_PROFILE,
     JOB_STATUS_PENDING,
+    WEEKEND_INPUT_ANCHOR_CRONS,
+    WEEKEND_INPUT_CRON_NAME,
+    WEEKEND_INPUT_NIGHT_CRONS,
     WEEKEND_JOB_INPUT,
     WEEKEND_JOB_OUTPUT,
     WEEKEND_JOB_REFLECTION,
@@ -315,7 +318,16 @@ def setup_weekend_crontab(
     output_schedule: str = DEFAULT_WEEKEND_OUTPUT_SCHEDULE,
     reflection_schedule: str = DEFAULT_WEEKEND_REFLECTION_SCHEDULE,
 ) -> Dict[str, Any]:
-    """安装周末任务 cron：输入（周六早）/ 输出（周六午）/ 反思（周日早）。"""
+    """安装周末任务 cron：输入（周六早）/ 输出（周六午）/ 反思（周日早）。
+
+    v6.9.98（T1 输入链多轮化）：额外创建 5 个锚点轮 cron（周六 15:30/
+    19:30、周日 11:30/15:30/19:30）与 4 个夜间轮 cron（周六/周日
+    00:30/05:30），全部复用 lc_weekend_input.sh 入口（weekend_orchestrator
+    --input）。轮次接力由 weekend worker（*/20 tick，run_next 路径）按
+    冷却期自动完成，锚点/夜间 cron 只是保底触发与夜间时段覆盖——多数
+    触发为幂等 no-op。全部条目已登记进 cron_manifest.CRON_MANIFEST，
+    monitor 每小时对账（缺失/重复/漂移）。
+    """
     self._write_generic_wrappers()
     # 先清理已存在的 weekend cron，避免重复安装
     self.teardown_weekend_crontab()
@@ -334,13 +346,16 @@ def setup_weekend_crontab(
     _save_weekend_jobs(weekend_jobs)
 
     created = []
-    for job_key, schedule in [
-        (WEEKEND_JOB_INPUT, input_schedule),
-        (WEEKEND_JOB_OUTPUT, output_schedule),
-        (WEEKEND_JOB_REFLECTION, reflection_schedule),
-    ]:
+    # v6.9.98: input 首轮 cron 名统一为 lc-weekend-input（旧通用映射会生成
+    # 冗余的 lc-weekend-weekend-input，与 cron_manifest 登记名不一致致对账
+    # missing）；output/reflection 保持旧通用映射名不变（不在本次范围）
+    cron_specs = [
+        (WEEKEND_JOB_INPUT, WEEKEND_INPUT_CRON_NAME, input_schedule),
+        (WEEKEND_JOB_OUTPUT, f"lc-weekend-{WEEKEND_JOB_OUTPUT.replace('_', '-')}", output_schedule),
+        (WEEKEND_JOB_REFLECTION, f"lc-weekend-{WEEKEND_JOB_REFLECTION.replace('_', '-')}", reflection_schedule),
+    ]
+    for job_key, cron_name, schedule in cron_specs:
         script_name = f"lc_{job_key}.sh"
-        cron_name = f"lc-weekend-{job_key.replace('_', '-')}"
         res = hb.cron_create_no_agent(
             script_name=script_name,
             name=cron_name,
@@ -349,6 +364,17 @@ def setup_weekend_crontab(
             profile=HERMES_PROFILE,
         )
         created.append({"job": job_key, "cron": cron_name, "result": res})
+
+    # v6.9.98: 输入链锚点轮 + 夜间轮（同 lc_weekend_input.sh 入口）
+    for cron_name, schedule in list(WEEKEND_INPUT_ANCHOR_CRONS) + list(WEEKEND_INPUT_NIGHT_CRONS):
+        res = hb.cron_create_no_agent(
+            script_name="lc_weekend_input.sh",
+            name=cron_name,
+            schedule=schedule,
+            workdir=str(PROJECT_ROOT),
+            profile=HERMES_PROFILE,
+        )
+        created.append({"job": "weekend_input_round", "cron": cron_name, "result": res})
 
     # 新增 weekend worker：每 20 分钟执行一个 pending job
     worker_res = hb.cron_create_no_agent(

@@ -21,7 +21,10 @@ STAGES = [STAGE_INPUT, STAGE_OUTPUT, STAGE_REFLECTION]
 
 # 步骤/任务类型（用于 job['step']）
 STEP_COLLECT = "collect"
+# v6.9.98: STEP_SUMMARIZE 已废弃——deep_digest（结构化深读）取代浅摘要，
+# 常量保留仅供历史 state 解读参考，新链路使用 STEP_DEEP_DIGEST
 STEP_SUMMARIZE = "summarize"
+STEP_DEEP_DIGEST = "deep_digest"  # v6.9.98: 结构化深读（单轮 10 篇，全文输入）
 STEP_ANALYZE = "analyze"
 STEP_SELECT = "select"
 STEP_RETRIEVE = "retrieve"
@@ -46,6 +49,18 @@ STEP_KB_MERGE = "kb_merge"              # 重复页合并执行器（周限 5 �
 # v6.9.7: processed_sources 滚动裁剪保留窗口（天），与 error_history 裁剪策略对齐
 PROCESSED_SOURCES_MAX_AGE_DAYS = 28
 
+# ── v6.9.98: 输入链多轮化（deep_digest + 轮次接力） ──────────────────────
+# deep_digest job id（jobs 模板与 rounds 接力判定的共同引用）
+INPUT_DEEP_DIGEST_JOB_ID = "input_deep_digest_papers"
+# 单轮深读批量上限（篇）：全文输入 + 结构化 JSON 输出，成本高于旧浅摘要
+# （30 篇 × 60s），故 30→10；吞吐由多轮接力补回（每轮冷却 90 分钟）
+DIGEST_BATCH_LIMIT = 10
+# 轮次接力冷却期（秒）：整轮六步走完后距 input 阶段最后完成时间的最小间隔
+INPUT_ROUND_COOLDOWN_SECONDS = 90 * 60
+# cluster_distill 每轮簇上限（v6.9.98 语义变更：原"周限 8 簇"改为"每轮 ≤3 簇"，
+# 多轮化下一个周末约 7 轮 × 3 = 21 簇，总吞吐提升且单轮 LLM 成本受控）
+CLUSTER_DISTILL_ROUND_CAP = 3
+
 # 周末任务状态文件
 PIPELINE_STATE_PATH = PROJECT_ROOT / "memory" / "weekend-pipeline.json"
 
@@ -67,7 +82,9 @@ STALE_RUNNING_SECONDS = 3600
 
 # 默认 cron 表达式
 DEFAULT_WORKER_SCHEDULE = "*/20 * * * 6,0"
-DEFAULT_WEEKEND_INPUT_SCHEDULE = "0 9 * * 6"
+# v6.9.98: 输入首轮 09:00→09:30——周六凌晨夜间轮（00:30/05:30）先消化积压，
+# 09:30 首轮锚点与周六 output（14:00）之间留出轮次接力冷却空间
+DEFAULT_WEEKEND_INPUT_SCHEDULE = "30 9 * * 6"
 DEFAULT_WEEKEND_OUTPUT_SCHEDULE = "0 14 * * 6"
 DEFAULT_WEEKEND_REFLECTION_SCHEDULE = "0 9 * * 0"
 

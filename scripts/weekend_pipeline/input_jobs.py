@@ -12,7 +12,13 @@ from common import load_json, now_utc, save_json, safe_filename
 from llm_gateway import is_llm_available, llm_complete
 from paths import PROJECT_ROOT
 
-from .constants import RELIABILITY_DERIVED, RELIABILITY_RELIABLE, WEEKEND_INPUT_DIR
+from .constants import (
+    CLUSTER_DISTILL_ROUND_CAP,
+    DIGEST_BATCH_LIMIT,
+    RELIABILITY_DERIVED,
+    RELIABILITY_RELIABLE,
+    WEEKEND_INPUT_DIR,
+)
 from .sources import (
     collect_all_sources,
     list_kb_paper_pages,
@@ -117,14 +123,53 @@ def run_input_collect(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool 
     return {"success": True, "source_counts": source_counts}
 
 
-def _coerce_summary_data(data: Any, paper: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """v6.9.13: 把 LLM 摘要输出收敛为带溯源字段的 dict；无法收敛返回 None。
+def _normalize_keywords(raw: Any, cap: int = 15) -> List[str]:
+    """关键词摄取归一化（v6.9.14 口径，v6.9.98 抽出复用）。
 
-    08-15 实测：system prompt 要求"JSON 数组"而 user 模板要求对象，
-    30/30 篇全部返回 [{"title","summary","keywords"}] 数组形状；旧代码
-    只回填 dict 形状，数组条目直接落盘且无 source_id/path/tier，
-    cluster_assign 取条目 .get() 时崩溃（'list' object has no
-    attribute 'get'），且来源已 mark processed 失去重跑资格。
+    去尾部括注（"高次谐波产生 (HHG)" → "高次谐波产生"）、去空、去重、
+    截断到 cap。同义不同形会让聚类集合成员永不相等。
+    """
+    from .clusters import norm_keyword
+    kws: List[str] = []
+    seen: set = set()
+    for kw in (raw or [])[:20]:
+        nk = norm_keyword(kw)
+        if nk and nk not in seen:
+            kws.append(nk)
+            seen.add(nk)
+        if len(kws) >= cap:
+            break
+    return kws
+
+
+def _coerce_named_notes(items: Any, keys: tuple, cap: int = 8) -> List[Dict[str, str]]:
+    """v6.9.98: 把 method_leads / proposal_links 收敛为 {key0, key1} dict 数组。
+
+    LLM 输出形状不可控：字符串项转 {key0: 原文, key1: ""}，dict 项取
+    keys[0] 为必填主键（缺失则丢弃），keys[1] 为说明。截断到 cap 控成本。
+    """
+    out: List[Dict[str, str]] = []
+    if not isinstance(items, list):
+        return out
+    for it in items:
+        if isinstance(it, dict):
+            name = str(it.get(keys[0]) or "").strip()
+            if not name:
+                continue
+            out.append({keys[0]: name, keys[1]: str(it.get(keys[1]) or "").strip()})
+        elif isinstance(it, str) and it.strip():
+            out.append({keys[0]: it.strip(), keys[1]: ""})
+        if len(out) >= cap:
+            break
+    return out
+
+
+def _coerce_digest_data(data: Any, paper: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """v6.9.98: 把 LLM 深读输出收敛为带溯源字段的 dict；无法收敛返回 None。
+
+    形状防御沿用 v6.9.13（模型可能返回数组形状）；关键词归一化沿用
+    v6.9.14。summary 字段由 core 回填——下游归簇（assign_summaries）
+    与信息源挂载（member_summaries）读 summary，保持零改动兼容。
     """
     if isinstance(data, list):
         data = next((x for x in data if isinstance(x, dict)), None)
@@ -134,91 +179,192 @@ def _coerce_summary_data(data: Any, paper: Dict[str, Any]) -> Optional[Dict[str,
     data["source_id"] = paper.get("source_id", "")
     data["path"] = paper.get("path", "")
     data["tier"] = paper.get("tier", 2)
-    # v6.9.14: 关键词摄取归一化——去尾部括注（"高次谐波产生 (HHG)" →
-    # "高次谐波产生"）、去空、去重、截断到 15。同义不同形会让聚类
-    # 集合成员永不相等（08-15 实测 4 个/181 个关键词带括注后缀）。
-    from .clusters import norm_keyword
-    kws: list = []
-    seen: set = set()
-    for kw in (data.get("keywords") or [])[:20]:
-        nk = norm_keyword(kw)
-        if nk and nk not in seen:
-            kws.append(nk)
-            seen.add(nk)
-        if len(kws) >= 15:
-            break
-    data["keywords"] = kws
+    core = str(data.get("core") or "").strip()
+    data["core"] = core
+    data["mechanism"] = str(data.get("mechanism") or "").strip()
+    if not str(data.get("summary") or "").strip():
+        data["summary"] = core
+    else:
+        data["summary"] = str(data.get("summary")).strip()
+    data["method_leads"] = _coerce_named_notes(data.get("method_leads"), ("name", "note"), cap=8)
+    data["proposal_links"] = _coerce_named_notes(data.get("proposal_links"), ("topic", "note"), cap=6)
+    data["keywords"] = _normalize_keywords(data.get("keywords"))
     return data
 
 
-def run_input_summarize(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
-    """对新增论文/简报做轻量摘要（聚类主源：tier ≤2）。
+# v6.9.14: 关键词要求 10-15 个且强制含 2-4 个领域级标签。
+# 08-15 实测：5 个论文特定关键词的集合太稀疏（30 篇中仅 2 对共享
+# ≥2 词，435 对最高 Jaccard 0.161），聚类的共享词表必须由领域级
+# 标签（如 固态高次谐波/强场物理/二维材料/阿秒动力学）提供。
+KW_SPEC = (
+    "。其中 keywords 为 10-15 个关键词：2-4 个领域级标签"
+    "（如：固态高次谐波、强场物理、非线性光学、二维材料、阿秒动力学、"
+    "拓扑材料、量子光学 等，标注本文所属大方向），其余为本文具体贡献关键词"
+)
 
-    v6.9.7: 无新增论文时也写出空产物文件——job 模板已声明
-    artifact=summaries-{date}.json，产物校验依赖"done 必有产物"
-    不变式；此前无新增论文提前 return 不落文件，会导致下一轮
-    sync 误判产物缺失而反复重置（空转循环）。
-    v6.9.12: 摘要条目携带 source_id/path/tier，供下游增量归簇
-    与信息源挂载回溯原始文献。
+
+def _proposal_lines_for_prompt(limit: int = 40) -> str:
+    """在跑课题清单（deep_digest 的 proposal_links 判断参考，仅 id+标题）。"""
+    try:
+        proposals = _load_all_stage_proposals()
+    except Exception:
+        proposals = []
+    if not proposals:
+        return "（当前无在跑课题）"
+    return "\n".join(
+        f"- {p.get('proposal_id', '')}: {str(p.get('title', ''))[:50]}"
+        for p in proposals[:limit]
+    )
+
+
+def _current_round(state: Dict[str, Any]) -> int:
+    """当前输入链轮次（state.input_round.round，缺省 1）。"""
+    from .rounds import current_round
+    return current_round(state)
+
+
+def _record_round_artifact(state: Dict[str, Any], round_num: int, path: Path) -> None:
+    """在 state 中记录本轮 summaries 产物路径（下游按此读取，防跨天错位）。"""
+    ir = state.setdefault("input_round", {})
+    ir["round"] = round_num
+    try:
+        ir["last_summaries_path"] = str(path.relative_to(PROJECT_ROOT))
+    except ValueError:
+        ir["last_summaries_path"] = str(path)
+
+
+def _load_round_summaries(state: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """读取最近一轮 deep_digest 产物摘要列表。
+
+    v6.9.98 多轮化：优先读 state.input_round.last_summaries_path（deep_digest
+    写产物时记录的真实路径，跨天轮次不错位）；回退当日轮次文件与旧名
+    文件（兼容 v6.9.98 之前的 state / 人工排查场景）。
     """
-    sources = collect_all_sources(state=state, days=7, paper_limit=20, capture_limit=10,
+    ir = state.get("input_round") or {}
+    candidates: List[Path] = []
+    rel = str(ir.get("last_summaries_path", "") or "")
+    if rel:
+        candidates.append(PROJECT_ROOT / rel)
+    date_str = now_utc()[:10]
+    round_num = ir.get("round", 1)
+    candidates.append(WEEKEND_INPUT_DIR / f"summaries-{date_str}-r{round_num}.json")
+    candidates.append(WEEKEND_INPUT_DIR / f"summaries-{date_str}.json")
+    for c in candidates:
+        if c.exists():
+            data = load_json(c, default={})
+            return [s for s in data.get("summaries", []) if isinstance(s, dict)]
+    return []
+
+
+def run_input_deep_digest(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
+    """对新增论文/简报做结构化深读（v6.9.98 取代 summarize 浅摘要）。
+
+    升级点（用户裁决定稿 T1）：
+    - 输入改为简报卡全文（去掉旧 [:1200] 截断），单轮批量 30→10 篇
+      （吞吐由轮次接力补回，见 weekend_pipeline/rounds.py）；
+    - prompt 升级为结构化深读 JSON：core（核心贡献 2-3 句）、
+      mechanism（物理机制要点）、method_leads（方法线索数组：理论
+      方法/实验技术名称 + 一句话新信息）、proposal_links（与在跑课题
+      的关联点：方向词 + 关联说明）、keywords（10-15 个，保留 2-4 个
+      领域级标签要求）；
+    - 产物带轮次号 summaries-{date}-r{round}.json（round 从 1 起）；
+      首轮同时写旧名 summaries-{date}.json（下游/人工工具兼容，
+      避免断裂的最小改动方案——链内下游已同步改为按 state 记录路径
+      读取，旧名仅为外部兼容快照）。
+
+    保留的故障防线：
+    - v6.9.7 空产物落盘不变式：无新料也写空产物（防产物校验反复重置）；
+    - v6.9.12 全失败防线：有新料但全部 LLM 失败 → success=False，
+      未 mark 的来源保持"未处理"，等待重试。
+    """
+    round_num = _current_round(state)
+    sources = collect_all_sources(state=state, days=7,
+                                  paper_limit=DIGEST_BATCH_LIMIT, capture_limit=10,
                                   persist_scope=not dry_run)
     papers = new_paper_sources(sources, state)
+    batch = papers[:DIGEST_BATCH_LIMIT]
+    date_str = now_utc()[:10]
+    round_path = WEEKEND_INPUT_DIR / f"summaries-{date_str}-r{round_num}.json"
+    legacy_path = WEEKEND_INPUT_DIR / f"summaries-{date_str}.json"
+
     if not papers:
         if not dry_run:
             _ensure_input_dir()
-            save_json(WEEKEND_INPUT_DIR / f"summaries-{now_utc()[:10]}.json", {"summaries": []})
-        return {"success": True, "summarized": 0, "message": "无新增论文/简报"}
+            save_json(round_path, {"summaries": [], "round": round_num,
+                                   "generated_at": now_utc()})
+            if round_num == 1:
+                save_json(legacy_path, {"summaries": []})
+            _record_round_artifact(state, round_num, round_path)
+        return {"success": True, "digested": 0, "remaining_sources": 0,
+                "round": round_num, "message": "无新增论文/简报"}
 
     if dry_run:
-        return {"success": True, "summarized": len(papers), "dry_run": True, "message": "dry-run 跳过 LLM 摘要"}
+        return {"success": True, "digested": len(batch),
+                "remaining_sources": max(0, len(papers) - len(batch)),
+                "round": round_num, "dry_run": True,
+                "message": "dry-run 跳过 LLM 深读"}
 
     if not is_llm_available():
         return {"success": False, "error": "LLM 不可用"}
 
-    summaries = []
-    system = "你是林赛，擅长对学术文献做一句话核心摘要。输出合法 JSON 对象。"
-    # v6.9.14: 关键词要求 5 个 → 10-15 个且强制含 2-4 个领域级标签。
-    # 08-15 实测：5 个论文特定关键词的集合太稀疏（30 篇中仅 2 对共享
-    # ≥2 词，435 对最高 Jaccard 0.161），聚类的共享词表必须由领域级
-    # 标签（如 固态高次谐波/强场物理/二维材料/阿秒动力学）提供。
-    kw_spec = (
-        "。其中 keywords 为 10-15 个关键词：2-4 个领域级标签"
-        "（如：固态高次谐波、强场物理、非线性光学、二维材料、阿秒动力学、"
-        "拓扑材料、量子光学 等，标注本文所属大方向），其余为本文具体贡献关键词"
+    proposal_lines = _proposal_lines_for_prompt()
+    system = (
+        "你是林赛（强场超快光学方向研究者），对单篇学术文献做结构化深读。"
+        "输出合法 JSON 对象，字段定义：\n"
+        '  "core": 核心贡献，2-3 句；\n'
+        '  "mechanism": 物理机制要点（关键物理图像/近似适用条件/参数依赖，一段）；\n'
+        '  "method_leads": 方法线索数组——本文涉及的理论方法或实验技术，'
+        '每项 {"name": 方法/技术名称, "note": 该方法在本文中带来的新信息（一句话）}，'
+        "无则给空数组 []；\n"
+        '  "proposal_links": 与在跑课题的关联点数组，每项 '
+        '{"topic": 课题方向词, "note": 关联说明（一句话）}，'
+        "确无关联给空数组 []，不要生造；\n"
+        '  "keywords": 关键词数组。'
+        f"{KW_SPEC}。"
     )
-    # v6.9.11: 单次容量 10 → 30。每篇 LLM timeout 60s，最坏 30×60=1800s，
-    # 在 weekend job stale 阈值（STALE_RUNNING_SECONDS=3600）内安全。
-    # 旧值 10 配合每周一跑，消化能力 ~10 条/周 < 稳态新料增速，且补课
-    # 积压（92 条）需 9 周才能清完。
+
+    digests = []
     failed_llm = 0
-    for p in papers[:30]:
+    for p in batch:
+        # v6.9.98: 全文输入（去掉旧 [:1200] 截断）——深读需要机制细节，
+        # 截断版只够支撑一句话摘要。收集层本身的读取上限
+        # （papers 2000 / briefings 6000 字符）不动。
         user = (
-            f"请用 1-2 句话总结以下文献的核心贡献：\n\n"
-            f"标题：{p.get('title', '')}\n内容：{p.get('text', '')[:1200]}\n\n"
-            f"输出 JSON：{{\"title\": \"...\", \"summary\": \"...\", \"keywords\": [\"...\"]}}{kw_spec}。"
+            f"文献标题：{p.get('title', '')}\n"
+            f"文献全文（简报卡）：\n{p.get('text', '')}\n\n"
+            f"在跑课题清单（仅用于判断 proposal_links，无关联给空数组）：\n"
+            f"{proposal_lines}\n\n"
+            f"输出 JSON："
         )
-        data = _llm_json(system, user, timeout=60)
-        normalized = _coerce_summary_data(data, p) if data else None
+        data = _llm_json(system, user, timeout=90)
+        normalized = _coerce_digest_data(data, p) if data else None
         if normalized is not None:
-            summaries.append(normalized)
+            digests.append(normalized)
             mark_source_processed(p["source_id"], p["text"], state)
         else:
             failed_llm += 1
 
+    remaining = max(0, len(papers) - len(digests))
+
     # v6.9.12 故障防线（对齐 v6.8.46 hermes 429 防线语义）：有新料但
-    # 全部摘要失败（LLM 限额/故障）时返回 success=False 而非空转标
-    # done——否则空 summaries 向下游传播，整链空跑，熔断只能事后报。
-    # 未 mark 的来源保持"未处理"状态，repair 重试或下周自然续跑。
-    if summaries or failed_llm == 0:
+    # 全部深读失败（LLM 限额/故障）时返回 success=False 而非空转标
+    # done——否则空 digests 向下游传播，整链空跑，熔断只能事后报。
+    if digests or failed_llm == 0:
         _ensure_input_dir()
-        if not dry_run:
-            save_json(WEEKEND_INPUT_DIR / f"summaries-{now_utc()[:10]}.json", {"summaries": summaries})
-        return {"success": True, "summarized": len(summaries)}
+        save_json(round_path, {"summaries": digests, "round": round_num,
+                               "generated_at": now_utc()})
+        if round_num == 1:
+            # 首轮兼容旧名（外部工具/人工查阅；链内下游已按 state 路径读）
+            save_json(legacy_path, {"summaries": digests})
+        _record_round_artifact(state, round_num, round_path)
+        return {"success": True, "digested": len(digests),
+                "remaining_sources": remaining, "round": round_num}
     return {
         "success": False,
-        "error": f"LLM 故障：{failed_llm} 篇新料全部摘要失败（未标记已处理，等待重试）",
-        "summarized": 0,
+        "error": f"LLM 故障：{failed_llm} 篇新料全部深读失败（未标记已处理，等待重试）",
+        "digested": 0,
+        "remaining_sources": len(papers),
+        "round": round_num,
     }
 
 
@@ -233,6 +379,8 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
     取代旧 gap_analysis 的"每周无状态重猜 5 个方向"——簇注册表跨周
     持久化，新知识优先融入已有类（防冗余核心），单篇不成簇。
     全程零 LLM（关键词 Jaccard，确定性可回归）。
+    v6.9.98: 摘要输入改读最近一轮 deep_digest 产物（state 记录路径，
+    多轮/跨天不错位），不再按当日文件名猜测。
     """
     from .clusters import (
         assign_summaries,
@@ -243,8 +391,7 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         save_clusters,
     )
 
-    summaries_path = WEEKEND_INPUT_DIR / f"summaries-{now_utc()[:10]}.json"
-    summaries = load_json(summaries_path, default={}).get("summaries", [])
+    summaries = _load_round_summaries(state)
 
     if dry_run:
         return {
@@ -314,7 +461,10 @@ def run_input_cluster_distill(state: Dict[str, Any], job: Dict[str, Any], dry_ru
         "\"open_questions\": [\"开放问题...\"]}。"
     )
     distilled_out = []
-    for c in targets[:8]:  # 周上限 8 簇（LLM 成本控制）
+    # v6.9.98: 每轮簇上限 8→3（原"周限 8 簇"语义改为"每轮 ≤3 簇"）——
+    # 多轮化下一个周末约 7 轮接力，总吞吐 21 簇/周高于旧 8 簇，且
+    # 单轮 LLM 成本受控（3 簇 × 120s << stale 阈值 3600s）
+    for c in targets[:CLUSTER_DISTILL_ROUND_CAP]:
         members = c.get("member_summaries", [])[:12]
         user = (
             f"簇主题：{c.get('title', '')}\n"
@@ -680,8 +830,8 @@ def run_input_compose(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool 
     routes = load_json(routes_path, default={}).get("routes", [])
 
     # 摘要索引：source_id → 摘要条目（member_summaries 缺 path 的旧簇回退用）
-    summaries_path = WEEKEND_INPUT_DIR / f"summaries-{now_utc()[:10]}.json"
-    summaries = load_json(summaries_path, default={}).get("summaries", [])
+    # v6.9.98: 改读最近一轮 deep_digest 产物（state 记录路径，多轮/跨天不错位）
+    summaries = _load_round_summaries(state)
     summary_index = {s.get("source_id", ""): s for s in summaries if isinstance(s, dict)}
 
     registry = load_clusters()

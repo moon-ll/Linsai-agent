@@ -224,7 +224,7 @@ class WeekendPipelineHardeningTests(TestSuite):
                 "P1a: 产物按 finished_at（周六）定位且存在 → 不应误重置",
             )
             self.assert_eq(
-                jobs.get("input_summarize_new_papers"), "pending",
+                jobs.get("input_summarize_new_papers") or jobs.get("input_deep_digest_papers"), "pending",
                 "产物缺失的 job 应重置",
             )
             self.assert_eq(

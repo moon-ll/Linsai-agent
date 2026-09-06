@@ -71,14 +71,17 @@ class CronStaleWeekendGraceTests(TestSuite):
     # ── 工具 ──
 
     def _base_crons(self) -> list:
-        """构造与 cron_manifest 拓扑一致的完整 cron 列表（不触发缺失/重复/漂移）。"""
+        """构造与 cron_manifest 拓扑一致的完整 cron 列表（不触发缺失/重复/漂移）。
+
+        v6.9.98: lc-weekend-input 及锚点/夜间轮已登记进 CRON_MANIFEST
+        （schedule 明确参与漂移对账），从清单生成即覆盖；此处不再手动
+        重复添加（会造成 duplicate 误报）。
+        """
         from lifecycle.cron_manifest import CRON_MANIFEST
-        crons = [
+        return [
             {"name": n, "schedule": (spec.get("schedule") or "0 9 * * 1")}
             for n, spec in CRON_MANIFEST.items()
         ]
-        crons += [{"name": "lc-weekend-input", "schedule": "0 9 * * 6"}]
-        return crons
 
     def _with_patch(self, crons: list):
         """替换 cron_list_profile 返回构造数据并执行 _check_cron_status。"""

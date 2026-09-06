@@ -143,8 +143,16 @@ class GhostWriteGuardTests(TestSuite):
             _cron("lc-kb-sync", "40 12 * * *", now_iso),
             _cron("lc-kb-distill", "50 12 * * *", now_iso),
             _cron("lc-daily-backup", "0 13 * * *", now_iso),
-            _cron("lc-weekend-weekend-input", "0 9 * * 6", now_iso),
+            # v6.9.98: 周末输入链多轮化 cron 组（首轮 + 锚点 + 夜间），
+            # 与 cron_manifest 清单一致，避免拓扑对账 missing 干扰本用例
+            _cron("lc-weekend-input", "30 9 * * 6", now_iso),
         ]
+        from lifecycle.constants import (
+            WEEKEND_INPUT_ANCHOR_CRONS,
+            WEEKEND_INPUT_NIGHT_CRONS,
+        )
+        for _n, _s in list(WEEKEND_INPUT_ANCHOR_CRONS) + list(WEEKEND_INPUT_NIGHT_CRONS):
+            sample_crons.append(_cron(_n, _s, now_iso))
 
         captured = {}
 

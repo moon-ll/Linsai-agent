@@ -84,8 +84,8 @@ class WeekendPipelineTests(TestSuite):
         p.sync_stage_jobs("input")
         jobs = p.list_jobs(stage="input")
         collect = next(j for j in jobs if j["job_id"] == "input_collect_sources")
-        summarize = next(j for j in jobs if j["job_id"] == "input_summarize_new_papers")
-        self.assert_in("input_collect_sources", summarize.get("depends_on", []), "summarize 依赖 collect")
+        digest = next(j for j in jobs if j["job_id"] == "input_deep_digest_papers")
+        self.assert_in("input_collect_sources", digest.get("depends_on", []), "deep_digest 依赖 collect")
         self.assert_eq(collect.get("depends_on"), [], "collect 无依赖")
 
     def _test_pick_next_job_respects_deps(self):
@@ -128,9 +128,9 @@ class WeekendPipelineTests(TestSuite):
         p.sync_stage_jobs("input")
         jobs = p.list_jobs(stage="input")
 
-        # 模拟：collect 已完成，summarize 失败，cluster_assign 等待 summarize
+        # 模拟：collect 已完成，deep_digest 失败，cluster_assign 等待 deep_digest
         jobs[0]["status"] = "done"  # input_collect_sources
-        jobs[1]["status"] = "failed"  # input_summarize_new_papers
+        jobs[1]["status"] = "failed"  # input_deep_digest_papers
         jobs[1]["attempts"] = 1
         jobs[1]["repair_attempts"] = 0
         p._save()
@@ -138,9 +138,9 @@ class WeekendPipelineTests(TestSuite):
         from weekend_pipeline.executor import pick_next_job
         job = pick_next_job(p.state, stage="input")
 
-        # pick_next_job 应发现 summarize 是 failed 且阻塞 cluster_assign → 重置为 pending
+        # pick_next_job 应发现 deep_digest 是 failed 且阻塞 cluster_assign → 重置为 pending
         self.assert_true(job is not None, "应返回一个 job")
-        self.assert_eq(job["job_id"], "input_summarize_new_papers", "应返回被修复的 failed 依赖")
+        self.assert_eq(job["job_id"], "input_deep_digest_papers", "应返回被修复的 failed 依赖")
         self.assert_eq(job["status"], "pending", "被修复的 job 应为 pending")
         self.assert_eq(job["repair_attempts"], 1, "repair_attempts 应 +1")
 
@@ -429,14 +429,18 @@ class WeekendPipelineTests(TestSuite):
             # v6.9.7: 产物校验三阶段通用化后，input 的 done job 也会按
             # finished_at 日期检查产物。补齐当日产物文件，保持本测试
             # "同周末不重置"的语义（产物齐全 → 不触发产物重置）。
+            # v6.9.98: deep_digest 产物带轮次号（job 无 round 字段时按
+            # 首轮 r1 校验），首轮兼容旧名。
             artifacts = [
-                "sources", "summaries", "clusters-week", "distilled-clusters",
+                "sources", "clusters-week", "distilled-clusters",
                 "routes", "ideas",
             ]
             input_dir = self.tmp_root / "memory" / "weekend-input"
             input_dir.mkdir(parents=True, exist_ok=True)
             for name in artifacts:
                 (input_dir / f"{name}-{date_str}.json").write_text("{}", encoding="utf-8")
+            (input_dir / f"summaries-{date_str}-r1.json").write_text("{}", encoding="utf-8")
+            (input_dir / f"summaries-{date_str}.json").write_text("{}", encoding="utf-8")
 
             for job in p.list_jobs(stage="input"):
                 job["status"] = "done"
