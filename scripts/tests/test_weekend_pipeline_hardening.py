@@ -406,5 +406,5 @@ if __name__ == "__main__":
     suite.run_tests()
     suite.teardown()
     import test_runner
-    test_runner.print_summary([suite])
-    sys.exit(0 if suite.failed == 0 else 1)
+    test_runner.print_report([suite])
+    sys.exit(0 if suite.summary()["failed"] == 0 else 1)

@@ -63,22 +63,42 @@ def _now() -> str:
 
 
 def _load_item_status() -> Dict[str, Any]:
-    """加载论文统一状态。"""
+    """加载论文统一状态。
+
+    v6.9.97 修复（09-06 04h 健康检查 §2.2 偏差处置）：损坏文件不再静默吞掉——
+    先把损坏副本备份为 item-status.json.corrupt-{ts} 再返回空 schema 并打印
+    ERROR。此前静默返回空 schema，下一次 update_item_status 会用空数据覆盖
+    原文件，全量论文统一状态不可恢复地丢失。
+    """
     if not ITEM_STATUS_PATH.exists():
         return {"version": "1.0", "updated_at": _now(), "items": {}}
     try:
         return json.loads(ITEM_STATUS_PATH.read_text(encoding="utf-8"))
-    except Exception:
+    except Exception as exc:
+        ts = _now().replace(":", "").replace("-", "")
+        backup = ITEM_STATUS_PATH.parent / f"{ITEM_STATUS_PATH.name}.corrupt-{ts}"
+        try:
+            backup.write_text(
+                ITEM_STATUS_PATH.read_text(encoding="utf-8", errors="replace"),
+                encoding="utf-8",
+            )
+            print(f"[state_sync] ✗ item-status.json 损坏（{exc}），已备份至 {backup.name}，以空状态重启")
+        except Exception:
+            print(f"[state_sync] ✗ item-status.json 损坏（{exc}）且备份失败，以空状态重启")
         return {"version": "1.0", "updated_at": _now(), "items": {}}
 
 
 def _save_item_status(data: Dict[str, Any]) -> None:
-    """保存论文统一状态。"""
-    ITEM_STATUS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    """保存论文统一状态。
+
+    v6.9.97：改走 common.save_json 原子写（tempfile + fsync + os.replace），
+    消除 write_text 半写窗口（SIGKILL/磁盘满 → partial JSON → 下次加载被
+    空数据覆盖）。调用方 update_item_status 已持 file_lock("item-status")，
+    此处不再额外加锁。
+    """
+    from common import save_json
     data["updated_at"] = _now()
-    ITEM_STATUS_PATH.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    save_json(ITEM_STATUS_PATH, data)
 
 
 def update_item_status(
@@ -212,10 +232,14 @@ def load_project_sync(project_dir: str) -> Dict[str, Any]:
 
 
 def save_project_sync(project_dir: str, data: Dict[str, Any]) -> None:
-    """保存项目同步状态。"""
+    """保存项目同步状态。
+
+    v6.9.97：改走 common.save_json 原子写（与 _save_item_status 同批修复，
+    次要状态但修复零成本）。
+    """
+    from common import save_json
     path = _get_project_sync_path(project_dir)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    save_json(path, data)
 
 
 def update_decision_status(

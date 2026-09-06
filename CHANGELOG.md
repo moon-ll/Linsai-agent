@@ -1,5 +1,35 @@
 # 变更记录
 
+## v6.9.97 - 2026-09-06 健康检查遗留偏差处置：state_sync 原子写 + kb_health 三维看板化
+
+**背景**：09-06 08h 健康检查报告遗留两项"仅报告待人工裁决"偏差（v6.9.96 规则），
+用户裁决处置。
+
+**修复 1（04h 报告 §2.2，state_sync.py）**：`_save_item_status` 非原子写 →
+改走 `common.save_json`（tempfile+fsync+os.replace），消除 SIGKILL/磁盘满
+半写窗口；`_load_item_status` 静默吞损坏 → 损坏副本备份 `.corrupt-{ts}` +
+ERROR 输出后再空重启，杜绝"空数据覆盖全量论文状态"的不可恢复丢失链；
+`save_project_sync` 顺手同批原子写。
+
+**修复 2（#11 KB 健康评分偏离）**：`_calculate_kb_health` 三维度
+（freshness/isolated/score）此前只留周日反思报告，看板 kb_metrics 仅
+sync_engine 写 coverage 一维（1/3 维）——`run_reflection_analyze_patterns`
+拿到 kb_health 后全量合并写入 system-kanban.json，前端 /api/console/flow
+可见（实测基线：coverage 88.4 / freshness 100.0 / isolated 22.2 / score 88.7）。
+
+**顺手修复**：test_weekend_kb_maintain / test_weekend_pipeline_hardening
+直接单跑入口滞后（v6.9.56 起 `print_summary`→`print_report`、`suite.failed`
+→`suite.summary()["failed"]`），单跑恢复 exit 0。
+
+**裁决维持（不动代码）**：#2 对抗评审维度轮换（69 轮未触发属评分流动性
+正常，逻辑在位非死代码）、#7 质量天花板收敛线（结构性死代码·设计内维持，
+晋级主路径为全模块对抗+dossier）。
+
+**验证**：py_compile 通过；state_sync --self-check 通过（35 篇真实状态读写）；
+全量回归 1328/1328。
+
+## v6.9.96 - 2026-09-06
+
 ## v6.9.96 - 2026-09-05 健康检查反惰性改造：pointer v2 防回退格式 + 定时任务模板五项优化
 
 **背景**：20h 轮惰性区域评估确认健康检查产出不可累积——#11 KB 健康评分在 08h 轮

@@ -394,6 +394,26 @@ def run_reflection_recommend(state: Dict[str, Any], job: Dict[str, Any], dry_run
     try:
         kb_health = _calculate_kb_health()
         report["kb_health"] = kb_health
+        # v6.9.97（#11 偏差修复）：三维度全量持久化到 system-kanban.json。
+        # 此前仅 sync_engine 写入 coverage 一维（1/3），freshness/isolated
+        # 只留在周日反思报告里，前端 /api/console/flow 读 kanban 看不到。
+        try:
+            import json
+            from datetime import datetime, timezone
+            from paths import PROJECT_ROOT as _ROOT
+            _kanban_path = _ROOT / "memory" / "system-kanban.json"
+            if _kanban_path.exists():
+                _kanban = json.loads(_kanban_path.read_text(encoding="utf-8"))
+                _kbm = _kanban.setdefault("kb_metrics", {})
+                _kbm["freshness_pct"] = kb_health.get("freshness_pct")
+                _kbm["isolated_pct"] = kb_health.get("isolated_pct")
+                _kbm["health_score"] = kb_health.get("score")
+                _kbm["health_updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                _kanban_path.write_text(
+                    json.dumps(_kanban, ensure_ascii=False, indent=2), encoding="utf-8"
+                )
+        except Exception:
+            pass  # 看板写入失败不阻断反思主链路
         if kb_health.get("coverage_pct", 100) < 60:
             actions.append({
                 "type": "kb_health",
