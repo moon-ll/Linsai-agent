@@ -32,6 +32,7 @@ from .constants import (
     STEP_KB_MERGE,
     STEP_KB_TAXONOMY_APPLY,
     STEP_LINK_DEEP_REVIEW,
+    STEP_METHODS_SETTLE,
     STEP_PROPOSAL_CALIBRATION,
     STEP_RECOMMEND,
     STEP_REPORT,
@@ -107,8 +108,13 @@ def input_stage_jobs() -> List[Dict[str, Any]]:
         _base_job("input_cluster_distill", STAGE_INPUT, STEP_CLUSTER_DISTILL,
                   ["input_cluster_assign"],
                   artifact=f"{_in}/distilled-clusters-{{date}}.json"),
-        _base_job("input_topic_match", STAGE_INPUT, STEP_TOPIC_MATCH,
+        # v6.10.0（T3）：方法学专题沉淀——deep_digest 的 method_leads 归组
+        # 融合进方法页（词表 + 按需回原文定位）；空 leads 也落空产物
+        _base_job("input_methods_settle", STAGE_INPUT, STEP_METHODS_SETTLE,
                   ["input_cluster_distill"],
+                  artifact=f"{_in}/methods-settle-{{date}}-r{{round}}.json"),
+        _base_job("input_topic_match", STAGE_INPUT, STEP_TOPIC_MATCH,
+                  ["input_methods_settle"],
                   artifact=f"{_in}/routes-{{date}}.json"),
         _base_job("input_compose_ideas", STAGE_INPUT, STEP_COMPOSE,
                   ["input_topic_match"],

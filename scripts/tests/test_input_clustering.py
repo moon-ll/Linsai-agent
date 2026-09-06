@@ -327,9 +327,10 @@ class InputClusteringTests(TestSuite):
         expected = [
             "input_collect_sources", "input_deep_digest_papers",
             "input_cluster_assign", "input_cluster_distill",
+            "input_methods_settle",
             "input_topic_match", "input_compose_ideas",
         ]
-        self.assert_eq(ids, expected, "input 链应为知识簇 6 job（v6.9.98 deep_digest）")
+        self.assert_eq(ids, expected, "input 链应为知识簇 7 job（v6.10.0 methods_settle）")
         self.assert_true("input_gap_analysis" not in ids, "废弃 job 应被清理")
 
         # handler 注册完整性：每个 (stage, step) 都有 handler

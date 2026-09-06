@@ -2,10 +2,11 @@
 """输入链轮次接力（v6.9.98）。
 
 周末输入链自 v6.9.98 起多轮化：每轮 collect → deep_digest →
-cluster_assign → cluster_distill → topic_match → compose 六步全部
-走完后，若仍有未消化源且冷却期满，weekend worker（*/20 tick，
-run_next 路径）把 input 阶段整体重置为 pending 开新轮（round+1），
-直至源尽（剩余 0）或周日 23:59（北京时间）窗口闭合。
+cluster_assign → cluster_distill → methods_settle（v6.10.0 T3 插入）
+→ topic_match → compose 七步全部走完后，若仍有未消化源且冷却期满，
+weekend worker（*/20 tick，run_next 路径）把 input 阶段整体重置为
+pending 开新轮（round+1），直至源尽（剩余 0）或周日 23:59（北京
+时间）窗口闭合。
 
 设计要点：
     - 判定函数全部为纯函数（读 state dict，不碰文件系统），支持
@@ -81,7 +82,7 @@ def input_round_finished_at(state: Dict[str, Any]) -> str:
 
 
 def is_input_round_complete(state: Dict[str, Any]) -> bool:
-    """本轮 input 阶段是否六步全部 done。"""
+    """本轮 input 阶段是否全部 step（v6.10.0 起七步）done。"""
     jobs = _input_jobs(state)
     return bool(jobs) and all(j.get("status") == JOB_STATUS_DONE for j in jobs)
 
@@ -134,7 +135,7 @@ def should_open_next_round(
         (是否开轮, 原因说明)。原因供日志与测试断言。
     """
     if not is_input_round_complete(state):
-        return False, "本轮六步未全部完成"
+        return False, "本轮七步未全部完成"
     rem = remaining_sources(state)
     if rem is None:
         return False, "无 remaining_sources 记录（保守不开轮）"
@@ -226,6 +227,7 @@ def _self_check() -> None:
             _job(INPUT_DEEP_DIGEST_JOB_ID),
             _job("input_cluster_assign"),
             _job("input_cluster_distill"),
+            _job("input_methods_settle"),  # v6.10.0（T3）第七步
             _job("input_topic_match"),
             _job("input_compose_ideas", finished="2026-09-05T05:30:00Z"),
         ],

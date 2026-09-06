@@ -73,11 +73,11 @@ class WeekendPipelineTests(TestSuite):
         p = self._make_pipeline()
         result = p.sync_stage_jobs("input")
         self.assert_true(result.get("success"), "sync input 成功", result)
-        self.assert_eq(len(result.get("jobs", [])), 6, "input 阶段 6 个 job（v6.9.12 知识簇链路）")
+        self.assert_eq(len(result.get("jobs", [])), 7, "input 阶段 7 个 job（v6.10.0 方法学沉淀插入）")
 
         result2 = p.sync_stage_jobs("input")
         self.assert_eq(result2.get("added"), 0, "重复 sync 不新增")
-        self.assert_eq(len(p.list_jobs(stage="input")), 6, "input job 数量保持 6")
+        self.assert_eq(len(p.list_jobs(stage="input")), 7, "input job 数量保持 7")
 
     def _test_dependency_order(self):
         p = self._make_pipeline()
@@ -396,7 +396,7 @@ class WeekendPipelineTests(TestSuite):
                 1 for j in p2.list_jobs(stage="input") if j.get("status") == "pending"
             )
             self.assert_eq(
-                pending_count, 6,
+                pending_count, 7,
                 "全局 updated_at 新鲜但 input 自身完成早于本周六锚点 → 应重置全部 job",
             )
         finally:
@@ -441,6 +441,8 @@ class WeekendPipelineTests(TestSuite):
                 (input_dir / f"{name}-{date_str}.json").write_text("{}", encoding="utf-8")
             (input_dir / f"summaries-{date_str}-r1.json").write_text("{}", encoding="utf-8")
             (input_dir / f"summaries-{date_str}.json").write_text("{}", encoding="utf-8")
+            # v6.10.0: methods_settle 产物（轮次号与 deep_digest 同格式）
+            (input_dir / f"methods-settle-{date_str}-r1.json").write_text("{}", encoding="utf-8")
 
             for job in p.list_jobs(stage="input"):
                 job["status"] = "done"
@@ -452,7 +454,7 @@ class WeekendPipelineTests(TestSuite):
             done_count = sum(
                 1 for j in p2.list_jobs(stage="input") if j.get("status") == "done"
             )
-            self.assert_eq(done_count, 6, "本周末内完成且产物齐全 → 不应重置")
+            self.assert_eq(done_count, 7, "本周末内完成且产物齐全 → 不应重置")
         finally:
             self.wp_mod.pipeline.datetime = real_dt
 

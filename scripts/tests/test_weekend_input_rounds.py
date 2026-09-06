@@ -491,7 +491,7 @@ class WeekendInputRoundsTests(TestSuite):
             self.assert_eq(ir.get("round"), 1, "跨周重置后 round 归 1")
             self.assert_eq(ir.get("last_summaries_path"), "", "清除上周末产物指针")
             pending = sum(1 for j in p2.list_jobs(stage="input") if j.get("status") == "pending")
-            self.assert_eq(pending, 6, "跨周重置全部 job 回 pending")
+            self.assert_eq(pending, 7, "跨周重置全部 job 回 pending（v6.10.0 七步）")
         finally:
             pipe_mod.datetime = real_dt
 

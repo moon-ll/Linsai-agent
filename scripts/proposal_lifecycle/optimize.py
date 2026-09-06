@@ -1080,6 +1080,10 @@ class OptimizeMixin:
                 f"请重点深入评审该章节，其他章节只做简要一致性检查。\n"
                 f"对该章节的评审应细致到段落级别。\n\n"
             )
+            # v6.10.0（T3）：scheme 聚焦轮提示方法页存在（不注入全文，
+            # 只给路径——critic 可按需比对申请书数值与方法页参数表）
+            if focus_section.get("key") == "scheme":
+                focus_text += _methods_critic_hint()
             section_file = prop_dir / "04_proposal" / "sections" / f"{focus_section['key']}.md"
             files_to_read = [str(section_file)]
             # v6.9.53: 聚焦章节字数预算——超限属结构性问题（writer 只追加
@@ -2031,9 +2035,20 @@ class OptimizeMixin:
             section_key = "full_review"
         else:
             section_key = ""
+
+        # v6.10.0（T3）：方法学专题参考注入——scheme 聚焦轮按课题
+        # 关键词匹配方法页（已验证方法+参数依据），支撑研究内容与
+        # 可行性论证；开关与页数/字数上限由 methods-inject.json 控制
+        _methods_block = ""
+        if section_key == "scheme":
+            _methods_block = _load_methods_reference_block(
+                self, proposal_id, prop_dir)
+
         _exemplar_block = _load_cross_proposal_exemplar(self, proposal_id, section_key)
         if _exemplar_block:
             prompt += _exemplar_block
+        if _methods_block:
+            prompt += _methods_block
 
         # v6.8.22: 注入未解决 P0 列表（断裂点2）——writer 必须优先消除历史遗留 P0
         _p0_memory = self._build_p0_memory_text(proposal_id, exclude_resolved=False)
@@ -2980,6 +2995,205 @@ def _cross_section_metrics_preflight(prop_dir: Path) -> str:
     else:
         lines.append("- 无数值集差异项")
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# v6.10.0（T3）: 方法学专题参考注入（方法页反哺 writer/critic）
+# ---------------------------------------------------------------------------
+
+# 方法页目录与专区标记（与 weekend_pipeline/methods_jobs.py 同源约定；
+# 此处不导入 weekend_pipeline——研究管线两个子包保持单向依赖
+# weekend_pipeline → proposal_lifecycle，反向导入会成环）
+_METHODS_WIKI_DIR_REL = "knowledge/wiki/methods"
+_METHODS_LEXICON_REL = "memory/config/methods-lexicon.json"
+_METHODS_INJECT_REL = "memory/config/methods-inject.json"
+_SETTLE_BLOCK_BEGIN = "<!-- methods-settle:v1 -->"
+_SETTLE_BLOCK_END = "<!-- /methods-settle:v1 -->"
+
+
+def _methods_inject_settings() -> Dict[str, Any]:
+    """读取注入开关配置（enabled/max_pages/max_chars；缺省默认开）。"""
+    path = _pl.PROJECT_ROOT / _METHODS_INJECT_REL
+    data = load_json(path, default={}) if path.exists() else {}
+    try:
+        return {
+            "enabled": bool(data.get("enabled", True)),
+            "max_pages": max(1, int(data.get("max_pages", 3) or 3)),
+            "max_chars": max(120, int(data.get("max_chars", 400) or 400)),
+        }
+    except (TypeError, ValueError):
+        return {"enabled": True, "max_pages": 3, "max_chars": 400}
+
+
+def _extract_methods_digest(page_text: str, max_chars: int) -> str:
+    """从方法页正文提取注入摘要：结构化专区（原理/参数表/代表作）优先，
+    无专区时回退正文前 max_chars（剥离 frontmatter）。总长受 max_chars 截断。"""
+    body = page_text
+    if _SETTLE_BLOCK_BEGIN in page_text and _SETTLE_BLOCK_END in page_text:
+        begin = page_text.index(_SETTLE_BLOCK_BEGIN) + len(_SETTLE_BLOCK_BEGIN)
+        end = page_text.index(_SETTLE_BLOCK_END)
+        body = page_text[begin:end]
+    elif page_text.lstrip().startswith("---"):
+        # 无专区的既有页：剥离 frontmatter，防止元数据块混入摘要
+        from kb_text import parse_frontmatter as _pfm
+        _, body = _pfm(page_text)
+    keep: List[str] = []
+    keep_section = False
+    for line in body.split("\n"):
+        stripped = line.strip()
+        if stripped.startswith("## "):
+            keep_section = any(
+                stripped.startswith(f"## {k}")
+                for k in ("原理", "参数表", "适用边界", "代表作")
+            )
+            if keep_section:
+                keep.append(line)
+            continue
+        if keep_section and stripped and not stripped.startswith("- ["):
+            keep.append(line)
+    digest = "\n".join(keep).strip()
+    if not digest:
+        digest = body.strip()
+    if len(digest) > max_chars:
+        digest = digest[:max_chars] + "…"
+    return digest
+
+
+def _match_methods_pages(proposal_text: str, max_pages: int) -> List[Dict[str, str]]:
+    """按课题关键词反向匹配方法页（词表 + 页面 frontmatter aliases）。
+
+    Returns:
+        [{"page": 文件名, "title": 标题, "digest": 摘要}]，命中词数
+        降序取前 max_pages。
+    """
+    import re as _re
+    if not proposal_text:
+        return []
+    text_n = _re.sub(r"[-–—]", " ", proposal_text.lower())
+
+    # 词表别名 → 页文件名（手工编辑 lexicon 即时生效）
+    lex_entries: List[Dict[str, Any]] = []
+    lex_path = _pl.PROJECT_ROOT / _METHODS_LEXICON_REL
+    if lex_path.exists():
+        lex_entries = [
+            e for e in (load_json(lex_path, default={}).get("entries") or [])
+            if isinstance(e, dict) and e.get("page")
+        ]
+
+    def _hit(term: str) -> bool:
+        term_n = _re.sub(r"[-–—]", " ", str(term).lower()).strip()
+        if not term_n:
+            return False
+        if _re.search(r"[a-z]", term_n):
+            if " " in term_n:
+                return term_n in text_n
+            return _re.search(rf"\b{_re.escape(term_n)}", text_n) is not None
+        return term_n in text_n
+
+    scored: Dict[str, Dict[str, Any]] = {}
+    for entry in lex_entries:
+        words = [entry.get("slug", "")] + list(entry.get("aliases", []) or []) \
+            + list(entry.get("zh", []) or [])
+        hits = sum(1 for w in words if w and _hit(w))
+        if hits > 0:
+            page = str(entry["page"])
+            item = scored.setdefault(page, {"page": page, "hits": 0})
+            item["hits"] += hits
+
+    methods_dir = _pl.PROJECT_ROOT / _METHODS_WIKI_DIR_REL
+    if not methods_dir.exists():
+        return []
+    from kb_text import parse_frontmatter as _pfm
+    results: List[Dict[str, str]] = []
+    for f in sorted(methods_dir.glob("*.md")):
+        item = scored.get(f.name)
+        if not item:
+            continue
+        try:
+            text = f.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        fm, _body = _pfm(text)
+        # frontmatter aliases 兜底匹配（词表未覆盖的既有页）
+        if item["hits"] == 0:
+            continue
+        results.append({
+            "page": f.name,
+            "title": str(fm.get("title", f.stem)),
+            "hits": item["hits"],
+            "digest": _extract_methods_digest(text, 10 ** 6),  # 截断由调用方做
+        })
+    results.sort(key=lambda r: r["hits"], reverse=True)
+    return results[:max_pages]
+
+
+def _load_methods_reference_block(
+    lifecycle_obj,
+    proposal_id: str,
+    prop_dir: Optional[Path] = None,
+) -> str:
+    """v6.10.0（T3）：方法页反哺 writer——按课题关键词匹配方法页，
+    构造【方法学专题参考】块（原理+关键参数+代表作，页数/字数受
+    methods-inject.json 控制，默认关 3 页 ×400 字）。
+
+    匹配文本：课题 title（lifecycle state）+ 00 号研究设想前 2000 字。
+    消费端：_run_writer_optimize 的 scheme 聚焦轮（研究内容与可行性
+    论证的方法与参数依据）。开关关闭/无命中页返回空串。
+    """
+    try:
+        settings = _methods_inject_settings()
+        if not settings["enabled"]:
+            return ""
+
+        prop_state = lifecycle_obj._get_proposal_state(proposal_id) or {}
+        match_text = str(prop_state.get("title", "") or "")
+        if prop_dir is not None:
+            for f in sorted(prop_dir.glob("00_*.md")):
+                try:
+                    match_text += "\n" + f.read_text(encoding="utf-8")[:2000]
+                except Exception:
+                    pass
+                break
+        if not match_text.strip():
+            return ""
+
+        pages = _match_methods_pages(match_text, settings["max_pages"])
+        if not pages:
+            return ""
+
+        lines = [
+            "\n\n【方法学专题参考（已验证方法知识页，v6.10.0）】",
+            "以下方法页来自知识库方法学专题（含参数表与文献出处），",
+            "研究内容与可行性论证可直接引用这些已验证方法与参数，",
+            "引用时标注来源文献：",
+            "",
+        ]
+        for p in pages:
+            digest = p["digest"]
+            if len(digest) > settings["max_chars"]:
+                digest = digest[: settings["max_chars"]] + "…"
+            lines.append(f"■ {p['title']}（{p['page']}）")
+            lines.append(digest)
+            lines.append("")
+        if _log:
+            _log.info(
+                f"[{proposal_id}] 方法学参考注入: {len(pages)} 页 "
+                f"({', '.join(p['page'] for p in pages)})"
+            )
+        return "\n".join(lines)
+    except Exception as e:
+        if _log:
+            _log.warning(f"方法学参考注入失败（{proposal_id}，跳过）: {e}")
+        return ""
+
+
+def _methods_critic_hint() -> str:
+    """v6.10.0（T3）：critic 的方法页核对提示（一行，不注入全文）。"""
+    return (
+        "\n【方法学参考核对】知识库维护有已验证方法页"
+        f"（{_METHODS_WIKI_DIR_REL}/，含参数表与出处），"
+        "申请书涉及方法参数/数值时可比对核验，不一致请在问题清单标注。\n"
+    )
 
 
 # ---------------------------------------------------------------------------

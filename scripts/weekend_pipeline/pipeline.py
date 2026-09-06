@@ -33,6 +33,7 @@ from .constants import (
     STEP_KB_MERGE,
     STEP_KB_TAXONOMY_APPLY,
     STEP_LINK_DEEP_REVIEW,
+    STEP_METHODS_SETTLE,
     STEP_PROPOSAL_CALIBRATION,
     STEP_RECOMMEND,
     STEP_REPORT,
@@ -59,6 +60,7 @@ from .state import (
 # job 执行器注册
 from . import input_jobs, output_jobs, reflection_jobs
 from . import maintenance_jobs  # v6.9.99（T2）：反思链尾维护链三连
+from . import methods_jobs  # v6.10.0（T3）：方法学专题沉淀
 
 try:
     from logger import get_logger
@@ -104,6 +106,8 @@ class WeekendPipeline:
             # v6.9.12: 知识簇链路取代 gap/select/retrieve/deep_read
             (STAGE_INPUT, STEP_CLUSTER_ASSIGN): input_jobs.run_input_cluster_assign,
             (STAGE_INPUT, STEP_CLUSTER_DISTILL): input_jobs.run_input_cluster_distill,
+            # v6.10.0（T3）：方法线索沉淀进方法页（词表归组 + 按需回原文）
+            (STAGE_INPUT, STEP_METHODS_SETTLE): methods_jobs.run_input_methods_settle,
             (STAGE_INPUT, STEP_TOPIC_MATCH): input_jobs.run_input_topic_match,
             (STAGE_INPUT, STEP_COMPOSE): input_jobs.run_input_compose,
             # output：extract 一步两义（归档课题萃取 / 日常知识萃取），
@@ -446,9 +450,9 @@ class WeekendPipeline:
 
         v6.9.10: job 执行后补阶段终态汇总（见 _finalize_stage_status）。
         v6.9.98: 持锁后先做输入链轮次接力判定（weekend worker */20 tick
-        的主路径）——本轮六步全 done 且剩余源 ≥1 且冷却期满且周末窗口
-        未闭合时，重置 input 阶段开新轮（round+1）；dry-run 零落盘语义
-        保持，不执行接力。
+        的主路径）——本轮七步（v6.10.0 起含 methods_settle）全 done 且
+        剩余源 ≥1 且冷却期满且周末窗口未闭合时，重置 input 阶段开新轮
+        （round+1）；dry-run 零落盘语义保持，不执行接力。
         """
         try:
             with file_lock("weekend-pipeline", blocking=False):

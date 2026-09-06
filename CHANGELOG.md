@@ -1,5 +1,111 @@
 # 变更记录
 
+## v6.10.0 - 2026-09-06 T3 方法学专题：methods_settle 轮内沉淀+按需回原文定点融合+方法页反哺 writer/critic
+
+**范围**：T3（方法学专题模块）。T1（ae38be66 输入链多轮化）、T2（16cd6173 维护链）
+已提交。功能合入构成 MINOR。
+
+**methods_settle job（weekend_pipeline/methods_jobs.py 新模块）**：
+- job `input_methods_settle`（step=`methods_settle`，job_id 同名），插入位置
+  cluster_distill 之后、topic_match 之前；topic_match 依赖相应改为
+  methods_settle（input 轮次结构六步→七步，rounds 判定与 docstring 同步，
+  旧 state 依赖由 sync_stage_jobs 的依赖刷新机制自动迁移）；
+- artifact `methods-settle-{date}-r{round}.json`（轮次号与 deep_digest 同格式，
+  {round} 按 job 自身 round 字段格式化参与产物校验）；空 leads 也落空产物
+  （"done 必有产物"不变式）；dry-run 零落盘（词表生成 persist=False 同口径）；
+- handler 逻辑（消费 T1 deep_digest 的 method_leads，文献消化以简报为主源、
+  方法学整合为附加产品）：
+  1) 读本轮 summaries（state.input_round.last_summaries_path，多轮/跨天不错位）
+     全部 method_leads；
+  2) 按方法词表（memory/config/methods-lexicon.json，文件优先可手工编辑；
+     初始 28 词条从 18 个现有方法页映射 + 常见强场超快方法词新页候选生成，
+     每词条 {slug, page, aliases:[], zh:[]}）归组到方法页；无匹配页时同类
+     宽松合并（SequenceMatcher ≥0.6，"海森堡不确定"与"…原理"同义不同形可聚）
+     ≥2 条且跨 ≥2 源新建页（英文 slug 优先提取名中最长英文段，纯中文名
+     hash 短码兜底；title 用中文 display 名）；散条 unmatched 仅计数不建页；
+  3) 按需回原文：source_id 提取 arxiv id（兼容 `paper:2007-0707.4192-slug`
+     长 stem 与 hermes 短 stem）→ `_text_cache/{点号换下划线}.txt` 定位
+     方法段落——方法名/别名/参数符号 + Methods|方法|实验装置 章节标题启发式
+     找命中行，取前后共 ~3KB 窗口（行对齐限 200 字符回溯，PDF txt 无换行
+     巨行不吞窗口；最多两窗）；无 txt（DOI 入库期刊等）仅用简报文本；
+  4) LLM 融合（复用 input_jobs._llm_json 通道，weekend_input 优先 GLM）：
+     输出结构化 JSON（principle/params/boundary/works），程序格式化进页面
+     结构化专区（`<!-- methods-settle:v1 -->` 标记包裹，置顶；专区外既有
+     正文原样保留不删改）；LLM 不可用或失败降级"附录式追加"（专区最小
+     结构 + 证据日志标 fallback，链路不失败）；数值必须来自证据文本；
+  5) frontmatter：updated_at、settled_count+1、growth_stage 按次数晋升
+     （seedling→growing≥2 次→mature≥4 次或正文 >1500 字；需求原文的
+     sprout 对齐 growth_engine 现有 growing 阶段名，避免第四阶段值分裂
+     晋升链；mature/自定义值不降级）、confidence 随一手原文证据 +0.1
+     （上限 0.9）、词条别名并入 frontmatter aliases；
+  6) 页面写入优先 kb_wiki 统一门面（防双 frontmatter + 图谱同步），
+     门面异常降级 kb_text frontmatter + tempfile+os.replace 原子写；
+     每轮融合页上限 8（控 LLM 成本），证据日志保留最近 30 条防膨胀；
+  7) 产物 json 记录每页融合条数/回原文次数/fallback 标记/晋升后
+     growth_stage 与 settled_count，overflow_groups 记录超限组数。
+
+**方法页反哺 optimizing 课题（proposal_lifecycle/optimize.py 消费端）**：
+- `_load_methods_reference_block`：writer 派活 scheme 聚焦轮时按当前课题
+  关键词（title + 00 号研究设想前 2000 字）词表反向匹配方法页（命中词数
+  降序），以【方法学专题参考】块注入 prompt（每课题最多 max_pages 页、
+  每页摘要 ≤max_chars 字：结构化专区优先，无专区回退正文并剥离
+  frontmatter），说明"研究内容与可行性论证可直接引用这些已验证方法与
+  参数，引用时标注来源文献"；
+- `_methods_critic_hint`：critic scheme 聚焦轮加一行提示（不注入全文，
+  只提示方法页存在与 knowledge/wiki/methods/ 路径，可依据参数表核对
+  申请书数值）；
+- 注入量控制与开关：memory/config/methods-inject.json
+  （{enabled:true, max_pages:3, max_chars:400}，默认开）；开关关/零命中
+  返回空串不注入；rationale/content 等其他章节轮不注入；
+- 不导入 weekend_pipeline（研究管线保持 weekend_pipeline →
+  proposal_lifecycle 单向依赖，词表 json 两端同源读取）。
+
+**词表与配置初始化**：
+- memory/config/methods-lexicon.json（28 词条；文件存在即以此为准，
+  种子不再覆盖——scope-terms.json 同语义）；
+- memory/config/methods-inject.json（注入开关，研究管线消费端同源读取）。
+
+**真实工作区验证**：
+- settle dry-run：今日 r1 产物 5 篇 21 条 method_leads → 归组 3 页
+  （floquet-engineering 词条组 2 条 / RABBITT 1 条 / 同类新页候选 1 组），
+  散条 16（Berry-Maxwell/RMT/Wilson 圈等单条不达门槛），零落盘；
+  arxiv 源（2602.22137）可回原文定位，DOI 源（s41567）正确降级仅简报；
+- 注入端：9 个 optimizing 课题实测——key-transient-quantum-phase 命中
+  3 页（瞬态吸收光谱/波形控制/阿秒条纹相机，语义高度相关、frontmatter
+  零泄漏），quantum-geometry-inversion 与 moire-strong-field-probe 零
+  命中不硬塞。
+
+**测试**：
+- 新增 scripts/tests/test_weekend_methods.py（82 断言）：七步链注册与
+  依赖、词表归组（同义合并建页/严格门槛）、假 txt 定位窗口（命中/边界
+  对齐/连续子串/无命中空串/arxiv 点号→下划线映射）、settle 端到端
+  （LLM 融合专区+frontmatter 晋升+confidence、二轮 growing 晋升与专区
+  替换不叠加、LLM 失败降级 fallback 标记、空 leads 空产物、dry-run
+  零落盘）、注入端（块构造/开关/截断/零命中/writer scheme 轮含块
+  rationale 轮不含/critic scheme 轮提示行）——隔离目录 + stub LLM/hermes；
+- self_test --module 登记新套件；结构断言随七步链同步
+  （test_weekend_pipeline 6→7、test_input_clustering expected 列表、
+  test_weekend_input_rounds 七步 done_state 与跨周 pending 7、
+  hardening 预览/锁粒度 job 数 6→7、产物齐全用例补 methods-settle 产物）；
+- 回归：--module 1575/1575（基线 1492+82+1 结构同步）、--scenario 16/16、
+  --persona 38/38；定向复跑 T1 input_rounds 66/66、T2 maintenance 81/81、
+  weekend_pipeline 45/45、hardening 35/35、input_clustering 108/108；
+- py_compile 全量通过；methods_jobs/rounds --self-check 通过。
+
+**遗留风险**：
+- 词表归组依赖方法名的可匹配性——LLM 生成的中文长名（"半经典动力学方程
+  （贝里曲率反常速度项）"）多数进 unmatched 等待同类凑对或人工补词条；
+  散条积累观察一两周后按高频补词表；
+- _text_cache 覆盖 852 篇，DOI 入库的期刊论文（Nature Physics 等）无
+  txt 只用简报线索，融合证据薄（confidence 不加成），待 PDF 补采；
+- 方法页专区与既有正文并存（专区置顶、旧正文保留）——growth_engine 的
+  内容字数口径含旧正文，>1500 字门槛对既有长页（RABBITT 等 mature）
+  无副作用（不降级），但 seedling 短页首轮即可能因正文增长过快晋升，
+  属可接受语义；
+- LLM 融合每轮上限 8 页 × 120s，stale 阈值 3600s 内安全；连续多轮同页
+  融合的 token 成本由 settled_count 晋升自然抑制（mature 后仍会融合，
+  如需静默 mature 页可在后续版本加跳过规则）。
+
 ## v6.9.99 - 2026-09-06 T2 周末维护链：课题校准+复盘移周日+分类执行+收尾汇总
 
 **范围**：T2（周末反思链尾三个新 job + 收尾汇总 + cron 变更）。T1 已提交（ae38be66），
