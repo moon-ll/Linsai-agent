@@ -819,11 +819,15 @@ def _format_report(
 # 主逻辑
 # ─────────────────────────────────────────────
 
-def run_retrospective(period_str: str = "7d") -> Path:
+def run_retrospective(period_str: str = "7d", output_path: Optional[Path] = None) -> Path:
     """执行复盘分析，生成报告文件。
 
     Args:
         period_str: 时间周期（'7d'/'1d'/'all'）
+        output_path: 输出路径（v6.9.99 新增，供周末维护链
+            reflection_link_deep_review job 复用本函数时把报告落到
+            memory/weekend-reflection/link-deep-review-{date}.md；
+            缺省保持旧行为 memory/retrospective-{date}.md）
 
     Returns:
         生成的报告文件路径
@@ -868,7 +872,8 @@ def run_retrospective(period_str: str = "7d") -> Path:
 
     # 写入文件
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    output_path = MEMORY_DIR / f"retrospective-{today}.md"
+    output_path = output_path or (MEMORY_DIR / f"retrospective-{today}.md")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(report_md, encoding="utf-8")
 
     print(f"✓ 复盘报告已生成：{output_path}")

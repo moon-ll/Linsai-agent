@@ -24,6 +24,20 @@ DEFAULT_WEEKEND_INPUT_SCHEDULE = "30 9 * * 6"
 DEFAULT_WEEKEND_OUTPUT_SCHEDULE = "0 14 * * 6"
 DEFAULT_WEEKEND_REFLECTION_SCHEDULE = "0 9 * * 0"
 
+# v6.9.99（T2）周末收尾汇总 cron：周日 22:00（反思链 + 蒸馏小批之后）。
+# 名称以 lc-weekend- 开头——与 input/output/reflection/worker 同组，
+# 由 setup_weekend_crontab 统一重建（teardown 删前缀后重建全套，
+# 避免"teardown 后 summary 永久消失"的安装闭环缺口）。
+WEEKEND_SUMMARY_CRON_NAME = "lc-weekend-summary"
+DEFAULT_WEEKEND_SUMMARY_SCHEDULE = "0 22 * * 0"
+
+# v6.9.99（T2）周日蒸馏小批：20:00 固定 --batch 8。
+# 与每日 12:50 主档（lc-kb-distill，--auto 自适应档）互不干扰——
+# 主档按积压量升/降档（5/10/20 篇），本档恒定小批在周末窗口额外消化，
+# 不参与 pending_distill_list 的档位计算口径。
+KB_DISTILL_SUNDAY_CRON_NAME = "lc-kb-distill-sunday"
+KB_DISTILL_SUNDAY_SCHEDULE = "0 20 * * 0"
+
 # v6.9.98 周末输入链多轮化（T1）：
 # - 锚点轮（日间保底触发）：worker（*/20 tick，run_next 路径）按冷却期
 #   90 分钟自动接力开新轮，锚点 cron 只是保底——worker 正常时多数锚点
@@ -90,7 +104,9 @@ MICRO_SCHEDULER_SCHEDULE = "*/5 * * * 1-5"  # 工作日每 5 分钟一次
 
 # prompt 自动优化与复盘 cron 表达式
 DEFAULT_PROMPT_OPTIMIZE_SCHEDULE = "0 14 * * *"  # 每天 14:00（工作日时段间隙）
-DEFAULT_RETROSPECTIVE_SCHEDULE = "0 15 * * 1"  # 每周一 15:00（周末反思产出后）
+# v6.9.99（T2）撤除 DEFAULT_RETROSPECTIVE_SCHEDULE 与 lc-retrospective
+# cron（周一 15:00）——复盘主函数由周日反思链内 reflection_link_deep_review
+# job 复用执行（见 weekend_pipeline/maintenance_jobs.py）。
 
 # 知识库每日同步 cron（v6.8.51）：sync_all（hermes 会话/简报/PDF 同步 + 重建索引 + 图谱）
 # 12:40 = 上午时段（08:30-12:30）结束后、下午空档，避开 worker 竞争 I/O

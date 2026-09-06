@@ -102,10 +102,13 @@ class MonitorCronStaleTests(TestSuite):
                 "lc-daily-orchestrate": "55 8 * * *",
                 "lc-hourly-monitor": "0 * * * *",
                 "lc-prompt-optimize": "0 14 * * *",
-                "lc-retrospective": "0 15 * * 1",
+                # v6.9.99（T2）: lc-retrospective 撤出清单（复盘移入周日反思链），
+                # 新增周末收尾汇总与周日蒸馏小批
                 "lc-kb-sync": "40 12 * * *",
                 "lc-kb-distill": "50 12 * * *",  # v6.9.5 新增，纳入拓扑清单
+                "lc-kb-distill-sunday": "0 20 * * 0",  # v6.9.99（T2）
                 "lc-daily-backup": "0 13 * * *",  # v6.9.54 新增，纳入拓扑清单
+                "lc-weekend-summary": "0 22 * * 0",  # v6.9.99（T2）
                 WEEKEND_INPUT_CRON_NAME: DEFAULT_WEEKEND_INPUT_SCHEDULE,
             }
             for _n, _s in list(WEEKEND_INPUT_ANCHOR_CRONS) + list(WEEKEND_INPUT_NIGHT_CRONS):

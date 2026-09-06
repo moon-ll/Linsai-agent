@@ -29,13 +29,16 @@ from .constants import (
     DEFAULT_ORCHESTRATE_SCHEDULE,
     DEFAULT_PROMPT_OPTIMIZE_SCHEDULE,
     DEFAULT_REPAIR_SCHEDULE,
-    DEFAULT_RETROSPECTIVE_SCHEDULE,
     DEFAULT_WEEKEND_INPUT_SCHEDULE,
+    DEFAULT_WEEKEND_SUMMARY_SCHEDULE,
     KB_DISTILL_CRON_NAME,
+    KB_DISTILL_SUNDAY_CRON_NAME,
+    KB_DISTILL_SUNDAY_SCHEDULE,
     KB_SYNC_CRON_NAME,
     WEEKEND_INPUT_ANCHOR_CRONS,
     WEEKEND_INPUT_CRON_NAME,
     WEEKEND_INPUT_NIGHT_CRONS,
+    WEEKEND_SUMMARY_CRON_NAME,
 )
 
 # ── 拓扑清单 ─────────────────────────────────────────────────────────
@@ -69,12 +72,10 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
     #       --script lc_prompt_optimize.sh --no-agent --deliver local \
     #       --workdir /Users/ll/Desktop/LinSai-CoPilot
     # （schedule 常量 DEFAULT_PROMPT_OPTIMIZE_SCHEDULE 保留）。
-    "lc-retrospective": {
-        "schedule": DEFAULT_RETROSPECTIVE_SCHEDULE,
-        "category": "framework",
-        "purpose": "每周一 15:00 链路复盘",
-        "depends": [],
-    },
+    # v6.9.99（T2）撤除 lc-retrospective（周一 15:00）——复盘主函数
+    # retrospective.run_retrospective 由周日反思链内 reflection_link_deep_review
+    # job 复用执行（报告落 memory/weekend-reflection/link-deep-review-{date}.md），
+    # 周一独立 cron 不再需要。残留实例由 monitor 对账外的手工/安装清理移除。
     "lc-daily-backup": {
         "schedule": "0 13 * * *",
         "category": "framework",
@@ -92,6 +93,15 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
         "category": "framework",
         "purpose": "每日 12:50 知识库蒸馏：raw→wiki 批量 5 篇（最旧优先）",
         "depends": [KB_SYNC_CRON_NAME],
+    },
+    # v6.9.99（T2）周日蒸馏小批：固定 --batch 8，独立于每日主档的
+    # --auto 自适应档（主档按积压 5/10/20 篇升降档，本档恒定小批
+    # 在周末窗口额外消化，不干扰主档口径）。
+    KB_DISTILL_SUNDAY_CRON_NAME: {
+        "schedule": KB_DISTILL_SUNDAY_SCHEDULE,
+        "category": "framework",
+        "purpose": "周日 20:00 蒸馏小批：kb_distill --batch 8（周末额外消化）",
+        "depends": [KB_DISTILL_CRON_NAME],
     },
     "lc-hourly-monitor": {
         "schedule": None,
@@ -134,6 +144,16 @@ for _name, _sched in WEEKEND_INPUT_NIGHT_CRONS:
         "depends": [WEEKEND_INPUT_CRON_NAME],
     }
 del _name, _sched
+
+# v6.9.99（T2）周末收尾汇总：周日 22:00，零 LLM 汇总本周末产出。
+# 与 input/output/reflection/worker 同属 lc-weekend- 前缀组，安装由
+# setup_weekend_crontab 统一重建（teardown 删前缀后重建全套）。
+CRON_MANIFEST[WEEKEND_SUMMARY_CRON_NAME] = {
+    "schedule": DEFAULT_WEEKEND_SUMMARY_SCHEDULE,
+    "category": "weekend",
+    "purpose": "周日 22:00 周末收尾汇总：消化轮次/簇/路由/校准 high/方法页变动",
+    "depends": [],
+}
 
 # 周末任务组（三个子任务 + weekend worker，按前缀校验存在性）
 WEEKEND_CRON_PREFIX = "lc-weekend-"
@@ -216,8 +236,9 @@ def _self_check() -> None:
 
     drift = [dict(c) for c in ok_crons]
     for c in drift:
-        if c["name"] == "lc-retrospective":
-            c["schedule"] = "0 3 * * 1"
+        # v6.9.99: lc-retrospective 已撤出清单，漂移用例改用每日备份 cron
+        if c["name"] == "lc-daily-backup":
+            c["schedule"] = "17 3 * * *"
     kinds = {i["kind"] for i in validate_cron_topology(drift)}
     assert "drift" in kinds, "调度漂移应被检出"
     print("✓ validate_cron_topology：缺失/重复/漂移三类问题均可检出")

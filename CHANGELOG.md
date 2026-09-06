@@ -1,5 +1,86 @@
 # 变更记录
 
+## v6.9.99 - 2026-09-06 T2 周末维护链：课题校准+复盘移周日+分类执行+收尾汇总
+
+**范围**：T2（周末反思链尾三个新 job + 收尾汇总 + cron 变更）。T1 已提交（ae38be66），
+T3（methods 相关、optimize 反哺）不在本次提交。
+
+**proposal_calibration job（weekend_pipeline/maintenance_jobs.py 新模块，零 LLM）**：
+- job `reflection_proposal_calibration`（step=`proposal_calibration`，依赖
+  `reflection_kb_merge_duplicates`，反思链尾平行分支不阻塞 recommend 主链）；
+- 对全部 optimizing 课题逐个程序化校准：
+  1) 引用对账：扫描 04_proposal/sections/ 四正文模块的 [N] 引用（支持
+     [5,6,16] 逗号组与 [3-5] 连字符区间，跨度 >20 的区间视为数值范围跳过），
+     统计次数/最大编号/唯一编号 vs references.md 条数；报超界（high）/
+     死条目（>3 条 high、≤3 条 medium）/编号缺口（low）；
+  2) 范本指标：立项依据中文字数（目标 5000-8000，越界 medium）、正文引用
+     总次数（目标 10-20，越界 low）、主语混用（"本课题/我们"同现 low）、
+     占位符扫描（[CITE: 等 12 种特征，high）；
+  3) 噪声豁免（T1 评审教训落地）：frontmatter / ```代码围栏``` / $$数学块$$ /
+     $行内数学$ 先剥离再扫引用——`$T\in[50,300]$` 不再误判为引用编号；
+     **frontmatter 剥离逐文件执行**（合并拼接后只有首文件命中 "^---" 锚点，
+     后续文件的元数据编号会泄漏，测试捕获后修复）；
+  4) 产物：每课题 `06_feedback/calibration-{date}.md`（问题清单含位置与修法，
+     尾部机器可读 marker 行供收尾汇总回退解析）+ job artifact 聚合报告
+     `memory/weekend-reflection/proposal-calibration-{date}.md`（无 optimizing
+     课题也落盘，"done 必有产物"不变式）；
+  5) 反馈注入：仅 high（超界/占位符/死条目>3）时追加写
+     `06_feedback/feedback-{N+1}-raw.md` 并在 file_lock("lifecycle") 内
+     递增 _lifecycle.json 的 human_feedback_count（先落文件后加计数，杜绝
+     "计数指向不存在文件"的空注入窗口）——下轮 critic/writer prompt 经
+     load_review_feedback_for_optimization 自动携带；无 high 只落报告不动
+     count（防反馈通胀）；
+- 真实工作区 dry-run 验证：9 个 optimizing 课题全扫，high 合计 3（3 个课题
+  各 1），其余 6 个零 high；bsv 课题 124 处引用零误报（数学区间豁免生效）。
+
+**link_deep_review job（复用 retrospective，报告移周末）**：
+- job `reflection_link_deep_review`（依赖 calibration）；import 调用
+  `retrospective.run_retrospective("7d", output_path=…)`（勿复制逻辑），
+  retrospective 新增可选 `output_path` 参数（缺省旧行为不变）；
+- 报告落 `memory/weekend-reflection/link-deep-review-{date}.md`（与既有反思
+  产物同目录），含五源复盘 7 章节 + 行动建议 + 低风险策略自动应用审计行；
+- dry-run 零落盘（run_retrospective 恒写盘并可能触发策略 apply，预览直接跳过）。
+
+**kb_taxonomy_apply job（零 LLM）**：
+- job `reflection_kb_taxonomy_apply`（依赖 deep_review）；调
+  `propose_categories()` → `apply_categories()`（内部先备份 categories.json
+  为 .json.bak.{date} 再原子写入，同名跳过幂等）→ `scan_all_categories()`
+  刷新 matched_paths → `coverage_after()` 验证；
+- 无候选时写空产物文件（明确标注"保持不变式，非执行失败"）；
+  v6.9.6"周日只提示不写入"哲学由 T2 显式推进为执行（纯规则筛选 + 备份 + 幂等）；
+- 真实工作区 dry-run：候选 12 个（deepxiv-论文库/交变磁体/贝里曲率/强场超快光学…）。
+
+**周末收尾汇总（scripts/weekend_summary.py 新脚本，零 LLM）**：
+- 数据源：weekend-pipeline.json（calibration job result 权威口径）+
+  weekend-input/ 轮次产物（summaries-{date}-r{N}.json，旧名快照不重复计数）+
+  clusters-week/routes 路由分布 + optimizing/*/06_feedback/calibration-{date}.md
+  marker 回退源 + knowledge/wiki/methods/ 周末窗口 mtime；
+- 产出 `memory/weekend-summary-{date}.md`：消化轮次/篇数、新成簇/蒸馏簇、
+  路由动作分布（new/merge/expansion/defer）、校准 high 数、反馈注入数、
+  方法页变动数、反思链产物索引；--dry-run 零落盘；--self-check 临时目录
+  全构造验证（10 项断言全过）；时间窗口与跨周锚点同口径（周六 00:00 本地）。
+
+**cron 变更（lifecycle/constants.py + cron_manifest.py + framework.py + controller.py，已安装）**：
+| 变更 | cron | 调度 | 说明 |
+|------|------|------|------|
+| 撤除 | lc-retrospective | ~~0 15 * * 1~~ | hermes 实例已删（残留 0）；CRON_MANIFEST 移除；framework 安装块与 wrapper 清理，安装路径主动删残留；DEFAULT_RETROSPECTIVE_SCHEDULE 常量移除 |
+| 新增 | lc-weekend-summary | 0 22 * * 0 | 周日 22:00 收尾汇总；登记 manifest；由 setup_weekend_crontab 统一重建（lc-weekend- 前缀组，teardown 后不丢失） |
+| 新增 | lc-kb-distill-sunday | 0 20 * * 0 | 周日 20:00 蒸馏小批 kb_distill --batch 8 + kb_linker --apply；独立于每日 12:50 主档（--auto 自适应档）互不干扰 |
+- 实机拓扑对账 validate_cron_topology 返回 []（缺失/重复/漂移零问题）。
+
+**测试**：
+- 新增 `scripts/tests/test_weekend_maintenance.py`（81 断言，隔离目录 + 时钟注入）：
+  job 模板/依赖/artifact/handler 注册、引用对账（数学区间+frontmatter+代码块豁免、
+  超界/死条目/占位符分级、主语混用计数）、注入闭环（high→feedback-{N+1}+count 递增、
+  无 high 不动 count、dry-run 零落盘）、deep_review 接线（stub 验证 output_path）、
+  taxonomy 空候选/有候选/dry-run、cron 清单变更、收尾汇总采集与回退源；
+- 适配既有测试：test_weekend_pipeline_hardening（reflection artifact 计数 6→9）、
+  test_alert_circuits（清单覆盖断言换新 cron）、test_monitor_cron_stale 与
+  test_ghost_write_guard（fixtures 补两个新 cron；ghost 的 micro-scheduler 调度改
+  按当天动态构造——固定 `1-5` 在周末被 v6.9.2 免检分支跳过属星期依赖既有隐患）；
+- `--self-check`：weekend_summary / cron_manifest / retrospective 全过；
+- `--module` 全量：**1492/1492 通过**（v6.9.98 基线 1411 + 本次 81）。
+
 ## v6.9.98 - 2026-09-06 周末输入链多轮化（T1/3，T2 T3 另行提交）
 
 **范围**：仅 T1（deep_digest 深读 + 轮次接力 + 周末输入 cron 扩编）。T2/T3 不在本次提交。

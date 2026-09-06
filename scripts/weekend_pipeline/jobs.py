@@ -30,6 +30,9 @@ from .constants import (
     STEP_HEALTH,
     STEP_KB_DEEP_HEALTH,
     STEP_KB_MERGE,
+    STEP_KB_TAXONOMY_APPLY,
+    STEP_LINK_DEEP_REVIEW,
+    STEP_PROPOSAL_CALIBRATION,
     STEP_RECOMMEND,
     STEP_REPORT,
     STEP_RETRIEVE,
@@ -196,6 +199,18 @@ def reflection_stage_jobs() -> List[Dict[str, Any]]:
     v6.9.6 新增知识库深度维护；v6.9.7 起 deep_health 与 merge 拆分为
     独立 step（handler 二元组注册要求同阶段同 step 唯一）。
     merge_duplicates 产物为知识库文件变化（无确定性路径），不声明 artifact。
+
+    v6.9.99 周末维护链（T2）：链尾新增三个 job（挂在 kb_merge 之后
+    的平行分支，不阻塞既有 recommend 主链）——
+    ① proposal_calibration：全部 optimizing 课题零 LLM 程序化校准
+       （引用对账 + 范本指标），high 问题写入 06_feedback 注入下轮
+       critic/writer prompt；产物声明为聚合报告（"done 必有产物"，
+       每课题另有 calibration-{date}.md 明细）。
+    ② link_deep_review：复用 retrospective.run_retrospective 的结构化
+       周报（含策略建议预生成），报告落反思目录 link-deep-review-{date}.md
+       （取代已撤除的周一 15:00 lc-retrospective cron）。
+    ③ kb_taxonomy_apply：kb_taxonomy 候选分类执行（先备份再 apply，
+       刷新 matched_paths；无候选写空产物文件保持不变式）。
     """
     _rf = "memory/weekend-reflection"
     return [
@@ -224,6 +239,19 @@ def reflection_stage_jobs() -> List[Dict[str, Any]]:
         _base_job("reflection_recommend_actions", STAGE_REFLECTION, STEP_RECOMMEND,
                   ["reflection_generate_report"],
                   artifact=f"{_rf}/weekend-actions-{{date}}.json"),
+        # v6.9.99（T2）维护链三连：calibration → deep_review → taxonomy_apply
+        _base_job("reflection_proposal_calibration", STAGE_REFLECTION,
+                  STEP_PROPOSAL_CALIBRATION,
+                  ["reflection_kb_merge_duplicates"],
+                  artifact=f"{_rf}/proposal-calibration-{{date}}.md"),
+        _base_job("reflection_link_deep_review", STAGE_REFLECTION,
+                  STEP_LINK_DEEP_REVIEW,
+                  ["reflection_proposal_calibration"],
+                  artifact=f"{_rf}/link-deep-review-{{date}}.md"),
+        _base_job("reflection_kb_taxonomy_apply", STAGE_REFLECTION,
+                  STEP_KB_TAXONOMY_APPLY,
+                  ["reflection_link_deep_review"],
+                  artifact=f"{_rf}/kb-taxonomy-apply-{{date}}.md"),
     ]
 
 

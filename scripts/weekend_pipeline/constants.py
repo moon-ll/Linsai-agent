@@ -45,6 +45,10 @@ STEP_RECOMMEND = "recommend"
 # 故 deep_health 与 merge 各占一个 step（旧 STEP_KB_MAINTAIN 单值已废弃）
 STEP_KB_DEEP_HEALTH = "kb_deep_health"  # 深度健康检查（重复检测/孤儿清理/分类候选）
 STEP_KB_MERGE = "kb_merge"              # 重复页合并执行器（周限 5 对）
+# v6.9.99 周末维护链（T2）：反思链尾三个新 step（handler 见 maintenance_jobs.py）
+STEP_PROPOSAL_CALIBRATION = "proposal_calibration"  # 优化中课题零 LLM 程序化校准
+STEP_LINK_DEEP_REVIEW = "link_deep_review"          # 全链路深度复盘（复用 retrospective）
+STEP_KB_TAXONOMY_APPLY = "kb_taxonomy_apply"        # 分类体系候选执行（含空候选产物）
 
 # v6.9.7: processed_sources 滚动裁剪保留窗口（天），与 error_history 裁剪策略对齐
 PROCESSED_SOURCES_MAX_AGE_DAYS = 28

@@ -178,10 +178,28 @@ cd {project}
 python3 scripts/prompt_optimizer.py auto
 """.format(project=project)
 
-        retrospective = """#!/bin/bash
+        # v6.9.99（T2）撤除 lc_retrospective.sh wrapper——复盘由周日反思链内
+        # reflection_link_deep_review job 复用 retrospective.run_retrospective 执行。
+
+        weekend_summary = """#!/bin/bash
 set -e
 cd {project}
-python3 scripts/retrospective.py --period 7d
+# v6.9.99（T2）周末收尾汇总（周日 22:00）：零 LLM 汇总本周末全链路产出
+# （消化轮次/篇数、簇数、路由分布、校准 high 数、方法页变动），
+# 写 memory/weekend-summary-{{date}}.md。
+python3 scripts/weekend_summary.py
+""".format(project=project)
+
+        kb_distill_sunday = """#!/bin/bash
+cd {project}
+# v6.9.99（T2）周日蒸馏小批（20:00）：固定 --batch 8，与每日 12:50 主档
+# （lc-kb-distill --auto 自适应档）互不干扰——主档按积压 5/10/20 篇升降档，
+# 本档恒定小批在周末窗口额外消化。不用 set -e：单篇失败不阻断
+# （kb_distill 内部保证单篇失败跳过不中断）。
+python3 scripts/kb_distill.py --batch 8
+# 小批蒸馏后补边（与每日主档链一致，幂等零 LLM），防新页成图谱孤岛
+python3 scripts/kb_linker.py --apply
+exit 0
 """.format(project=project)
 
         kb_sync = """#!/bin/bash
@@ -242,7 +260,11 @@ exit 0
             "weekend_reflection": _write_wrapper_script("lc_weekend_reflection.sh", weekend_reflection),
             "weekend_worker": _write_wrapper_script("lc_weekend_worker.sh", weekend_worker),
             "prompt_optimize": _write_wrapper_script("lc_prompt_optimize.sh", prompt_optimize),
-            "retrospective": _write_wrapper_script("lc_retrospective.sh", retrospective),
+            # v6.9.99（T2）：weekend_summary（setup_weekend_crontab 的
+            # cron_specs 按 lc_{job_key}.sh 约定引用）+ 周日蒸馏小批；
+            # retrospective wrapper 已随 lc-retrospective cron 撤除。
+            "weekend_summary": _write_wrapper_script("lc_weekend_summary.sh", weekend_summary),
+            "kb_distill_sunday": _write_wrapper_script("lc_kb_distill_sunday.sh", kb_distill_sunday),
             "kb_sync": _write_wrapper_script("lc_kb_sync.sh", kb_sync),
             "kb_distill": _write_wrapper_script("lc_kb_distill.sh", kb_distill),
             "daily_backup": _write_wrapper_script("lc_daily_backup.sh", daily_backup),

@@ -12,11 +12,12 @@ from .constants import (
     DEFAULT_ORCHESTRATE_SCHEDULE,
     DEFAULT_PROMPT_OPTIMIZE_SCHEDULE,
     DEFAULT_REPAIR_SCHEDULE,
-    DEFAULT_RETROSPECTIVE_SCHEDULE,
     DEFAULT_KB_SYNC_SCHEDULE,
     KB_SYNC_CRON_NAME,
     DEFAULT_KB_DISTILL_SCHEDULE,
     KB_DISTILL_CRON_NAME,
+    KB_DISTILL_SUNDAY_CRON_NAME,
+    KB_DISTILL_SUNDAY_SCHEDULE,
     DAILY_BACKUP_SCHEDULE,
     DAILY_BACKUP_CRON_NAME,
     DAILY_SYNC_SCHEDULE,
@@ -24,6 +25,7 @@ from .constants import (
     DEFAULT_WEEKEND_INPUT_SCHEDULE,
     DEFAULT_WEEKEND_OUTPUT_SCHEDULE,
     DEFAULT_WEEKEND_REFLECTION_SCHEDULE,
+    DEFAULT_WEEKEND_SUMMARY_SCHEDULE,
     DEFAULT_WORKER_INTERVAL,
     HERMES_PROFILE,
     JOB_STATUS_PENDING,
@@ -34,6 +36,7 @@ from .constants import (
     WEEKEND_JOB_OUTPUT,
     WEEKEND_JOB_REFLECTION,
     WEEKEND_JOBS,
+    WEEKEND_SUMMARY_CRON_NAME,
 )
 from weekend_pipeline.constants import (
     DEFAULT_WORKER_SCHEDULE as WEEKEND_DEFAULT_WORKER_SCHEDULE,
@@ -114,10 +117,13 @@ def cleanup_cron_duplicates(
     if framework_names is None:
         framework_names = [
             "lc-daily-orchestrate", "lc-repair",
-            "lc-prompt-optimize", "lc-retrospective",
+            "lc-prompt-optimize",
+            # v6.9.99（T2）：lc-retrospective 已撤除（复盘移入周日反思链），
+            # 此处不再纳入去重默认清单
             "lc-hourly-monitor",
             KB_SYNC_CRON_NAME,
             KB_DISTILL_CRON_NAME,
+            KB_DISTILL_SUNDAY_CRON_NAME,
             # v6.9.62（R2）：备份/日终同步纳入去重默认清单——
             # 安装器已补，重复实例检测需同步覆盖
             DAILY_BACKUP_CRON_NAME,
@@ -239,19 +245,16 @@ def setup_cron_framework(
     result["prompt_optimize"] = prompt_opt
     result["success"] = result["success"] and prompt_opt.get("success")
 
-    # 安装复盘 cron（每周一 15:00）—— 先清理同名旧实例
-    # v6.8.23: 改用 cleanup_cron_duplicates 统一处理（保留最新 1 个）
-    extra_cleanup = self.cleanup_cron_duplicates(framework_names=["lc-retrospective"])
-    for r in extra_cleanup:
-        if r["name"] not in removed:
-            removed.append(r["name"])
-    retro = _cron_create_idempotent(
-        script_name="lc_retrospective.sh",
-        name="lc-retrospective",
-        schedule=DEFAULT_RETROSPECTIVE_SCHEDULE,
-    )
-    result["retrospective"] = retro
-    result["success"] = result["success"] and retro.get("success")
+    # v6.9.99（T2）撤除 lc-retrospective 安装（周一 15:00）——复盘主函数
+    # 由周日反思链内 reflection_link_deep_review job 复用执行；此处不再
+    # 创建该 cron。安装路径上主动删除残留旧实例（幂等：不存在则无操作），
+    # 防止旧实例每周一继续触发与反思链重复的复盘。
+    for cron in hb.cron_list_profile(HERMES_PROFILE):
+        if cron.get("name") == "lc-retrospective":
+            hb.cron_delete(cron.get("id", ""), profile=HERMES_PROFILE)
+            removed.append("lc-retrospective")
+            if _log:
+                _log.info("[cron 撤除] 删除残留 lc-retrospective（复盘已移入周日反思链）")
 
     # 安装知识库每日同步 cron（v6.8.51）—— sync_all 含 hermes 会话/简报/PDF
     # 同步 + 索引重建 + 图谱重建。此前 kb_auto_sync 设计为 LaunchAgent 但从未安装，
@@ -282,6 +285,21 @@ def setup_cron_framework(
     )
     result["kb_distill"] = kb_distill
     result["success"] = result["success"] and kb_distill.get("success")
+
+    # v6.9.99（T2）周日蒸馏小批 cron——固定 --batch 8，与每日主档
+    # （--auto 自适应档）互不干扰：主档按积压量升降档（5/10/20 篇），
+    # 本档恒定小批在周末窗口额外消化，不参与主档档位计算口径。
+    extra_cleanup = self.cleanup_cron_duplicates(framework_names=[KB_DISTILL_SUNDAY_CRON_NAME])
+    for r in extra_cleanup:
+        if r["name"] not in removed:
+            removed.append(r["name"])
+    kb_distill_sunday = _cron_create_idempotent(
+        script_name="lc_kb_distill_sunday.sh",
+        name=KB_DISTILL_SUNDAY_CRON_NAME,
+        schedule=KB_DISTILL_SUNDAY_SCHEDULE,
+    )
+    result["kb_distill_sunday"] = kb_distill_sunday
+    result["success"] = result["success"] and kb_distill_sunday.get("success")
 
     # v6.9.62（R2 闭环）：每日备份与日终同步 cron 安装——此前仅在
     # cron_manifest 登记、靠手工实例存在（08-27 12h 健康检查 R2：teardown+
@@ -317,8 +335,9 @@ def setup_weekend_crontab(
     input_schedule: str = DEFAULT_WEEKEND_INPUT_SCHEDULE,
     output_schedule: str = DEFAULT_WEEKEND_OUTPUT_SCHEDULE,
     reflection_schedule: str = DEFAULT_WEEKEND_REFLECTION_SCHEDULE,
+    summary_schedule: str = DEFAULT_WEEKEND_SUMMARY_SCHEDULE,
 ) -> Dict[str, Any]:
-    """安装周末任务 cron：输入（周六早）/ 输出（周六午）/ 反思（周日早）。
+    """安装周末任务 cron：输入（周六早）/ 输出（周六午）/ 反思（周日早）/ 收尾汇总（周日晚）。
 
     v6.9.98（T1 输入链多轮化）：额外创建 5 个锚点轮 cron（周六 15:30/
     19:30、周日 11:30/15:30/19:30）与 4 个夜间轮 cron（周六/周日
@@ -327,6 +346,11 @@ def setup_weekend_crontab(
     冷却期自动完成，锚点/夜间 cron 只是保底触发与夜间时段覆盖——多数
     触发为幂等 no-op。全部条目已登记进 cron_manifest.CRON_MANIFEST，
     monitor 每小时对账（缺失/重复/漂移）。
+
+    v6.9.99（T2）：新增收尾汇总 cron lc-weekend-summary（周日 22:00，
+    weekend_summary.py 零 LLM）。名称带 lc-weekend- 前缀，由本函数统一
+    重建（teardown 删前缀后重建全套），避免独立安装路径在 teardown 后
+    永久丢失（v6.9.62 R2 的安装闭环教训）。
     """
     self._write_generic_wrappers()
     # 先清理已存在的 weekend cron，避免重复安装
@@ -353,6 +377,8 @@ def setup_weekend_crontab(
         (WEEKEND_JOB_INPUT, WEEKEND_INPUT_CRON_NAME, input_schedule),
         (WEEKEND_JOB_OUTPUT, f"lc-weekend-{WEEKEND_JOB_OUTPUT.replace('_', '-')}", output_schedule),
         (WEEKEND_JOB_REFLECTION, f"lc-weekend-{WEEKEND_JOB_REFLECTION.replace('_', '-')}", reflection_schedule),
+        # v6.9.99（T2）：收尾汇总（仅创建 cron，不占 weekend_jobs 状态键）
+        ("weekend_summary", WEEKEND_SUMMARY_CRON_NAME, summary_schedule),
     ]
     for job_key, cron_name, schedule in cron_specs:
         script_name = f"lc_{job_key}.sh"

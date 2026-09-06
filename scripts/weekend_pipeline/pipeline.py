@@ -31,6 +31,9 @@ from .constants import (
     STEP_HEALTH,
     STEP_KB_DEEP_HEALTH,
     STEP_KB_MERGE,
+    STEP_KB_TAXONOMY_APPLY,
+    STEP_LINK_DEEP_REVIEW,
+    STEP_PROPOSAL_CALIBRATION,
     STEP_RECOMMEND,
     STEP_REPORT,
     STEP_RETRIEVE,
@@ -55,6 +58,7 @@ from .state import (
 
 # job 执行器注册
 from . import input_jobs, output_jobs, reflection_jobs
+from . import maintenance_jobs  # v6.9.99（T2）：反思链尾维护链三连
 
 try:
     from logger import get_logger
@@ -117,6 +121,10 @@ class WeekendPipeline:
             (STAGE_REFLECTION, STEP_ANALYZE): reflection_jobs.run_reflection_analyze_patterns,
             (STAGE_REFLECTION, STEP_REPORT): reflection_jobs.run_reflection_report,
             (STAGE_REFLECTION, STEP_RECOMMEND): reflection_jobs.run_reflection_recommend,
+            # v6.9.99（T2）周末维护链：calibration → deep_review → taxonomy_apply
+            (STAGE_REFLECTION, STEP_PROPOSAL_CALIBRATION): maintenance_jobs.run_reflection_proposal_calibration,
+            (STAGE_REFLECTION, STEP_LINK_DEEP_REVIEW): maintenance_jobs.run_reflection_link_deep_review,
+            (STAGE_REFLECTION, STEP_KB_TAXONOMY_APPLY): maintenance_jobs.run_reflection_kb_taxonomy_apply,
         }
 
     def _reset_stage_for_new_week(self, stage: str) -> int:

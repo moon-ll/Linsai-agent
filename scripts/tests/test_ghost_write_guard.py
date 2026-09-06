@@ -123,6 +123,11 @@ class GhostWriteGuardTests(TestSuite):
         now = datetime.now(timezone.utc)
         eight_h_ago = iso(now - timedelta(hours=8))
         now_iso = iso(now)
+        # v6.9.99：星期域感知修复（对齐 test_monitor_cron_stale）——
+        # 固定 `*/5 * * * 1-5` 在周末被 _cron_runs_today 免检分支跳过，
+        # stale 断言周日必失败；按当天动态构造保证每天都命中 stale 检测。
+        micro_sched = ("*/5 * * * 1-5" if datetime.now().weekday() < 5
+                       else "*/5 * * * 6,0")
 
         def _cron(name, sched, last_run, **extra):
             d = {"name": name, "next_run": now_iso, "status": "active"}
@@ -133,16 +138,20 @@ class GhostWriteGuardTests(TestSuite):
             return d
 
         sample_crons = [
-            _cron("lc-micro-scheduler", "*/5 * * * 1-5", eight_h_ago),
+            _cron("lc-micro-scheduler", micro_sched, eight_h_ago),
             # 兜底：旧键名 last_run_at 也应被识别（lc-hourly-monitor 用旧键名）
             _cron("lc-hourly-monitor", "0 * * * *", None, last_run_at=now_iso),
             _cron("lc-repair", "0 */12 * * *", now_iso),
             _cron("lc-daily-orchestrate", "55 8 * * *", now_iso),
             _cron("lc-prompt-optimize", "0 14 * * *", now_iso),
-            _cron("lc-retrospective", "0 15 * * 1", now_iso),
+            # v6.9.99（T2）: lc-retrospective 撤出清单（复盘移入周日反思链），
+            # 新增周末收尾汇总与周日蒸馏小批（保持拓扑对账零 missing，
+            # 否则 _check_cron_status 返回 cron_missing 干扰本用例断言）
             _cron("lc-kb-sync", "40 12 * * *", now_iso),
             _cron("lc-kb-distill", "50 12 * * *", now_iso),
+            _cron("lc-kb-distill-sunday", "0 20 * * 0", now_iso),
             _cron("lc-daily-backup", "0 13 * * *", now_iso),
+            _cron("lc-weekend-summary", "0 22 * * 0", now_iso),
             # v6.9.98: 周末输入链多轮化 cron 组（首轮 + 锚点 + 夜间），
             # 与 cron_manifest 清单一致，避免拓扑对账 missing 干扰本用例
             _cron("lc-weekend-input", "30 9 * * 6", now_iso),
