@@ -1,5 +1,13 @@
 # 变更记录
 
+## v6.10.2 - 2026-09-09 评审团 20260909：attosecond M1 修订 24 处 + qgi 退回 pass5
+
+- attosecond（0.85 达标待验收）：R1 重复段删除 + R2 自指/称谓清理 19 处 + R4 长句拆分 4 处；程序化验收长句=0/自指=0/编号对账 30-30 干净；遗留 5 项转 feedback-2（human_feedback_count 1→2）
+- qgi（0.575 未达标）：修正引用红线——references[9] 题名失实（真名 "Quantum metric in step response", PRL 134,106403）+ scheme 创新点 7.1/7.2 两处引用语境同步修正；submit_feedback(major_revision) 退回 optimizing（rounds 归零，pass 4→5，8 条结构化意见注入下轮）
+- 引用核实方法论沉淀：WebSearch 对 arXiv 编号不可靠（26 条误报），应走 arxiv.org/doi.org/Crossref 直查；APS 2025+ DOI 为短码注册形式，构造式 DOI 不存在，勿机械改写（见 memory/agent-feedback-20260909.md）
+- 产出：research_proposals/_manual-review-20260909/（总报告+四维 panel+执行报告）
+- 验证：编号对账两课题 0 越界/0 死条目；grep 复核关键修复无回退
+
 ## v6.10.1 - 2026-09-06 深读解析健壮化：JSON 降级提取 + 超时 90→120s
 
 **背景**：新周末编排首日实测 r1/r2 深读各 5/10 篇失败（50%），根因定位——
