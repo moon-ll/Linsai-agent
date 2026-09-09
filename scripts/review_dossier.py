@@ -130,9 +130,23 @@ def compute_pre_review(
         "last_score": last_score,
         "quality_warning": prop_state.get("quality_warning"),
         "rounds": prop_state.get("optimization_rounds", 0),
+        # v6.10.3 F2: 晋级方式标注——escape_* 为逃生阀晋级（非真达标），
+        # all_sections_passed 为全模块对抗胜利晋级。决策包据此提示人工。
+        "promotion_kind": prop_state.get("promotion_kind", ""),
     }
 
+    _PROMOTION_KIND_CN = {
+        "escape_max_rounds": "逃生阀：达到最大轮数",
+        "escape_no_improvement": "逃生阀：连续无提升",
+        "quality_declining": "质量下降暂停",
+        "all_sections_passed": "全模块对抗胜利",
+    }
     reasons: List[str] = []
+    _pk = prop_state.get("promotion_kind") or ""
+    if _pk in _PROMOTION_KIND_CN:
+        # 逃生阀晋级时把晋级方式写进 reasons 首位（不改 verdict 规则，
+        # 仅为人工提供"这不是达标晋级"的显式信号）
+        reasons.insert(0, f"晋级方式：{_PROMOTION_KIND_CN[_pk]}")
     if high_issues:
         verdict = VERDICT_REJECT
         reasons.append(f"存在 {len(high_issues)} 个未解决高危问题")

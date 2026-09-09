@@ -20,6 +20,37 @@ class CompletionMixin:
     # v6.8.0: 5 个申请书模块（含整体审查）全部通过才算达标
     REQUIRED_SECTIONS = SECTION_KEYS
 
+    # v6.10.3 F1: 口径说明——references 步骤是 2 维专用口径（rigor/
+    # completeness），且每轮步骤序固定 references 收尾，导致顶层
+    # last_score 系统性等于 references 单模块分（实测 9 课题中 7 个
+    # 末条 focus=references）。逃生阀晋级的质量警告此前用 last_score
+    # 与达标线比较，references 高分（如 attosecond 0.85）会豁免警告，
+    # 造成"1/5 模块通过却以无警告达标观感进队"的误读。
+    @staticmethod
+    def _last_section_score(prop_state: Dict[str, Any]) -> float:
+        """取最近一条非 references（4 维章节口径）的历史分。"""
+        for h in reversed(prop_state.get("score_history") or []):
+            if h.get("focus_section") != "references":
+                try:
+                    return float(h.get("score", 0.0))
+                except (TypeError, ValueError):
+                    continue
+        return 0.0
+
+    def _effective_score(self, prop_state: Dict[str, Any], monitor_score: float) -> Dict[str, Any]:
+        """v6.10.3 F1: 计算整篇有效分（用于逃生阀质量警告口径）。
+
+        优先级：monitor 独立整篇分 > 最近 4 维章节分 > last_score 兜底。
+        返回 {score, caliber}，caliber 用于警告文本标注口径来源。
+        """
+        if monitor_score and monitor_score > 0:
+            return {"score": monitor_score, "caliber": "monitor独立评分"}
+        section_score = self._last_section_score(prop_state)
+        if section_score > 0:
+            return {"score": section_score, "caliber": "4维章节口径"}
+        last = float(prop_state.get("last_score", 0.0) or 0.0)
+        return {"score": last, "caliber": "last_score"}
+
     def _check_done(self, proposal_id: str, threshold: Dict[str, Any]) -> Dict[str, Any]:
         """判定 proposal 是否达到输出标准（P1-3: 所有模块对抗胜利才算达标）。
 
@@ -106,7 +137,11 @@ class CompletionMixin:
                     }
             except Exception:
                 pass  # 非关键路径，读取失败不阻断原有达标逻辑
-            return {"done": True, "reason": f"全部{len(self.REQUIRED_SECTIONS)}个模块对抗胜利（{','.join(passed_sections)}）"}
+            return {
+                "done": True,
+                "reason": f"全部{len(self.REQUIRED_SECTIONS)}个模块对抗胜利（{','.join(passed_sections)}）",
+                "promotion_kind": "all_sections_passed",
+            }
 
         # v6.8.16 改进1: 质量天花板检测（收敛检测）
         # 连续 3 轮分数 ≥0.85 且每轮提升 <2% → 自动晋级到 pending_review
@@ -135,15 +170,25 @@ class CompletionMixin:
                     # 且每轮提升 <2%
                     deltas = [recent_scores[i + 1] - recent_scores[i] for i in range(len(recent_scores) - 1)]
                     if all(d < CONVERGENCE_DELTA for d in deltas):
-                        return {
-                            "done": True,
-                            "reason": (
-                                f"质量收敛：连续{CONVERGENCE_ROUNDS}轮分数≥{CONVERGENCE_SCORE:.2f}"
-                                f"且每轮提升<{CONVERGENCE_DELTA:.0%}，"
-                                f"当前{last_score:.2f}，建议人工审核确认"
-                            ),
-                            "quality_warning": None,
-                        }
+                        # v6.10.3 F3: 收敛自动晋级降级为人工信号——本分支与
+                        # 程序化天花板体系冲突（AI 检测 ceiling<0.9 档把综合分
+                        # cap 在 0.85、锚点"差距明显"档 cap 在 0.84，全量 32
+                        # 轮实测 max 0.81，零触发，健康检查多轮定性为死代码）。
+                        # 即使未来天花板放开后变得可达，"自动晋级"也与
+                        # "人工验收为主"的定位相悖（用户裁决 2026-09-09：
+                        # 晋级条件偏松，收敛通道不应作为自动晋级口）。
+                        # 改为与 SUBOPTIMAL_FLOOR 同款：只挂 quality_warning，
+                        # 由人工评估是否晋级验收。落穿到后续逃生阀/未达标路径。
+                        try:
+                            prop_state["quality_warning"] = (
+                                f"○ 质量收敛：连续{CONVERGENCE_ROUNDS}轮分数≥"
+                                f"{CONVERGENCE_SCORE:.2f}且每轮提升<"
+                                f"{CONVERGENCE_DELTA:.0%}（当前{last_score:.2f}），"
+                                f"贴近天花板的高位平台，建议人工评估是否晋级验收"
+                            )
+                            self._set_proposal_state(proposal_id, prop_state)
+                        except Exception:
+                            pass  # 状态写入失败不阻断后续判定
 
         # v6.9.57: 次优平台检测——收敛线 0.85 在锚点达标前结构性不可达
         # （见上方注记），本检测把"贴近天花板的平台化"转为有效人工信号：
@@ -192,6 +237,7 @@ class CompletionMixin:
                         "done": True,
                         "reason": f"连续{DECLINE_ROUNDS}轮质量下降，暂停自动优化",
                         "quality_warning": quality_warning,
+                        "promotion_kind": "quality_declining",
                     }
 
         # 条件2：连续N轮无提升（逃生阀）
@@ -202,10 +248,15 @@ class CompletionMixin:
             if all(d <= 0 for d in deltas):
                 passed_str = f"（已通过{len(passed_sections)}/{len(self.REQUIRED_SECTIONS)}模块）"
                 # v6.8.3: 逃生阀触发时附加质量警告
+                # v6.10.3 F1: 警告比较改用整篇有效分（monitor 独立分优先，
+                # 其次最近 4 维章节分），不再用 last_score（其系统性等于
+                # references 2 维口径单模块分，会豁免警告造成达标误读）。
                 quality_warning = ""
-                if last_score < min_score:
+                _eff = self._effective_score(prop_state, monitor_score)
+                if _eff["score"] < min_score:
                     quality_warning = (
-                        f"⚠ 质量警告: 分数{last_score:.2f}低于达标线{min_score:.2f}。"
+                        f"⚠ 质量警告: 整篇有效分{_eff['score']:.2f}（{_eff['caliber']}）"
+                        f"低于达标线{min_score:.2f}。"
                         f"已通过{len(passed_sections)}/{len(self.REQUIRED_SECTIONS)}模块。"
                         f"monitor评分{monitor_score:.2f}。建议人工审核。"
                     )
@@ -213,15 +264,19 @@ class CompletionMixin:
                     "done": True,
                     "reason": f"连续{no_improve_limit}轮无显著提升{passed_str}",
                     "quality_warning": quality_warning if quality_warning else None,
+                    "promotion_kind": "escape_no_improvement",
                 }
 
         # 条件3：达到最大轮数（逃生阀）
         if rounds >= max_rounds:
             passed_str = f"（已通过{len(passed_sections)}/{len(self.REQUIRED_SECTIONS)}模块）"
             quality_warning = ""
-            if last_score < min_score:
+            # v6.10.3 F1: 同条件2——用整篇有效分比较（见上方注记）。
+            _eff = self._effective_score(prop_state, monitor_score)
+            if _eff["score"] < min_score:
                 quality_warning = (
-                    f"⚠ 质量警告: 达到最大轮数{max_rounds}，分数{last_score:.2f}低于达标线{min_score:.2f}。"
+                    f"⚠ 质量警告: 达到最大轮数{max_rounds}，整篇有效分"
+                    f"{_eff['score']:.2f}（{_eff['caliber']}）低于达标线{min_score:.2f}。"
                     f"已通过{len(passed_sections)}/{len(self.REQUIRED_SECTIONS)}模块。"
                     f"monitor评分{monitor_score:.2f}。建议人工审核。"
                 )
@@ -229,6 +284,7 @@ class CompletionMixin:
                 "done": True,
                 "reason": f"达到最大轮数{max_rounds}{passed_str}",
                 "quality_warning": quality_warning if quality_warning else None,
+                "promotion_kind": "escape_max_rounds",
             }
 
         # 未达标：报告进度

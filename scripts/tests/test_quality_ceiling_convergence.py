@@ -91,11 +91,18 @@ class QualityCeilingConvergenceTests(TestSuite):
                 "open_critical_issues": [],
             })
 
-        # ---------- 1. 稳定收敛：4×0.86 平台 → done=True ----------
+        # ---------- 1. 稳定收敛：4×0.86 平台 → 降级为人工信号（v6.10.3 F3） ----------
+        # 用户裁决 2026-09-09：晋级条件偏松，收敛通道不再作为自动晋级口。
+        # 修复前 done=True 自动晋级；修复后只挂 quality_warning（含"质量收敛"）
+        # 并显式落盘，落穿到后续路径（本序列无提升/下降/最大轮数均不满足
+        # → done=False，继续优化等待人工评估）。
         _state([0.83, 0.86, 0.86, 0.86, 0.86])
         res = comp._check_done("p1", threshold)
-        self.assert_eq(res["done"], True, "窗口内 4 轮全 ≥0.85 且提升 <2% → 收敛晋级")
-        self.assert_in("质量收敛", res["reason"], "收敛晋级 reason 标注质量收敛")
+        self.assert_eq(res["done"], False, "收敛平台不再自动晋级（人工验收为主）")
+        self.assert_in("p1", comp.set_calls, "收敛警告应显式落盘")
+        conv_warned = comp._get_proposal_state("p1").get("quality_warning") or ""
+        self.assert_in("质量收敛", conv_warned, "收敛应写 quality_warning 供人工评估")
+        self.assert_in("人工评估", conv_warned, "warning 应建议人工评估")
 
         # ---------- 2. 骤降防误晋级（v6.9.16 修复点） ----------
         # 前 3 轮 [0.86, 0.87, 0.88] ≥0.85 且相邻提升均 <2%，当前轮 0.18

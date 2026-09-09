@@ -1,5 +1,13 @@
 # 变更记录
 
+## v6.10.3 - 2026-09-09 晋级机制口径修复：逃生阀有效分判定 + 晋级方式打标 + 收敛自动晋级降级
+
+- F1 last_score 口径修复（P0）：references 为 2 维专用口径且每轮固定收尾，顶层 last_score 系统性等于其单模块分（实测 9 课题中 7 个末条=references），逃生阀质量警告此前用它比较会豁免（attosecond 1/5 模块以"无警告 0.85"达标观感进队）。新增 `_effective_score()`（monitor 独立分 > 最近 4 维章节分 > last_score 兜底），条件2/条件3 警告改用整篇有效分并标注口径；score_history 条目新增 caliber 字段（references_2d/section_4d）
+- F2 晋级方式打标：done 结果与 prop_state 新增 promotion_kind（all_sections_passed / escape_max_rounds / escape_no_improvement / quality_declining），executor 晋级时落盘，review_dossier 决策包输出并在 reasons 首位标注"晋级方式：逃生阀…"（不改 verdict 规则）
+- F3 收敛自动晋级降级为人工信号（用户裁决 09-09：晋级条件偏松）：连续 3 轮 ≥0.85 收敛分支不再 done=True，改为与次优平台同款 quality_warning 落盘（"建议人工评估是否晋级验收"）；该分支与天花板体系冲突（32 轮实测 max 0.81 零触发），防御性保留检测逻辑
+- F5 prompt_optimizer 停摆定性：非故障——v6.9.70 有意暂停（auto 只增不减/审计失真/writer SOUL 膨胀分数净-27），v6.9.87 加入口守卫默认关闭。analyze 链路健康（数据源+10 prompt 文件），本次产出 1 条 HIGH 建议（writer 禁止占位符残留）待人工确认；恢复 auto 需显式 PROMPT_OPTIMIZER_ENABLED=1，建议维持人工确认模式
+- 验证：py_compile 通过；test_quality_ceiling_convergence 16/16（收敛断言更新为降级语义）；全量 --module 回归 1577/1577 通过
+
 ## v6.10.2 - 2026-09-09 评审团 20260909：attosecond M1 修订 24 处 + qgi 退回 pass5
 
 - attosecond（0.85 达标待验收）：R1 重复段删除 + R2 自指/称谓清理 19 处 + R4 长句拆分 4 处；程序化验收长句=0/自指=0/编号对账 30-30 干净；遗留 5 项转 feedback-2（human_feedback_count 1→2）

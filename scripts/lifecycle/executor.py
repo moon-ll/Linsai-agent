@@ -1653,13 +1653,22 @@ def _run_monitor_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, 
         )
         # v6.8.3: 逃生阀触发的质量警告写入 proposal_state
         quality_warning = done_result.get("quality_warning")
-        if quality_warning:
-            prop_state = self._get_proposal_state(proposal_id)
-            if prop_state:
+        # v6.10.3 F2: 晋级方式打标——区分"真达标晋级"（all_sections_passed）
+        # 与"逃生阀晋级"（escape_max_rounds / escape_no_improvement /
+        # quality_declining）。待审队列据此分组，防止逃生阀课题以
+        # 达标观感混入（实测 attosecond：references 口径 0.85 豁免警告，
+        # 1/5 模块通过无标注进队）。
+        promotion_kind = done_result.get("promotion_kind") or "unknown"
+        prop_state = self._get_proposal_state(proposal_id)
+        if prop_state:
+            if quality_warning:
                 prop_state["quality_warning"] = quality_warning
-                self._set_proposal_state(proposal_id, prop_state)
-                if _log:
-                    _log.warning(f"[{proposal_id}] {quality_warning}")
+            prop_state["promotion_kind"] = promotion_kind
+            self._set_proposal_state(proposal_id, prop_state)
+            if quality_warning and _log:
+                _log.warning(f"[{proposal_id}] {quality_warning}")
+            if _log:
+                _log.info(f"[{proposal_id}] 晋级方式: {promotion_kind}")
         # v6.9.0 R1: 晋级待审自动生成验收决策包（best-effort，失败不影响晋级）
         try:
             from review_dossier import generate_review_dossier

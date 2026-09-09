@@ -535,6 +535,10 @@ class OptimizeMixin:
             "weakest_dim": weakest_dim,  # P0-2
             "focus_section": section_key,  # P1-1
             "section_passed": section_passed,  # P1-3
+            # v6.10.3 F1: 口径标记——references 为 2 维专用口径（rigor/
+            # completeness），章节为 4 维加权口径。下游（看板/dossier/
+            # 逃生阀警告）据此区分，防止异口径分被当整篇分读。
+            "caliber": "references_2d" if section_key == "references" else "section_4d",
             "issues_count": len(issues),
             "high_issues": sum(1 for i in issues if i.get("severity") == "high"),
             # v6.9.25: 程序化 AI 检测摘要随轮次入史——prompt_optimizer 聚合
