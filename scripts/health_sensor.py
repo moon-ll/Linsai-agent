@@ -49,6 +49,10 @@ RECENT_WINDOW_HOURS = 2        # 统计窗口
 SCORE_DROP_THRESHOLD = 0.30    # score_history 末两条分差告警线
 MONITOR_STALE_HOURS = 2.0      # 监控心跳时滞告警线（由 repair 侧消费）
 
+# v6.10.6: 纯本地步骤白名单——这些 step 不调用 LLM，秒级完成是正常行为，
+# 计入空转检测只会制造误报（lit_note 实测 ~1s：regex 抽取 + 本地关联）。
+LOCAL_FAST_STEPS = {"lit_note"}
+
 # ── 知识库阈值（v6.8.51）────────────────────────────────────────────────
 KB_INDEX_STALE_HOURS = 48.0    # 索引超过 48h 未重建 → lc-kb-sync 疑似未运行
 KB_GROWTH_STALL_DAYS = 7.0     # 生长日志超过 7 天无新条目 → 写入口径断流
@@ -76,6 +80,8 @@ def _scan_proposal_jobs(jobs: List[Dict[str, Any]], now: datetime) -> Dict[str, 
             continue
         status = j.get("status", "")
         if status == "done":
+            if str(j.get("step", "")) in LOCAL_FAST_STEPS:
+                continue
             started = _parse_ts(j.get("started_at", ""))
             if started and 0 <= (finished - started).total_seconds() < IDLE_JOB_SECONDS:
                 idle_jobs.append(j.get("job_id", "?"))

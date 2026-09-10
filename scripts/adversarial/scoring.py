@@ -4,8 +4,9 @@
 from __future__ import annotations
 
 import copy
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from common import load_json, now_utc, save_json
 
@@ -40,6 +41,9 @@ from .constants import (
     WRITER_QUALITY_GATE_LOW_PENALTY,
     WRITER_QUALITY_GATE_MID,
     WRITER_QUALITY_GATE_MID_PENALTY,
+    WRITER_RECOVERY_BONUS,
+    WRITER_RECOVERY_MAX_SCORE,
+    WRITER_RECOVERY_SEVERE_WINDOW_H,
 )
 from .utils import _clamp_score, _count_high_critical_issues, _safe_float
 
@@ -56,6 +60,16 @@ def load_agent_scores(scores_path: Path) -> Dict[str, Any]:
     for role in ROLES:
         default[role]["updated_at"] = now_utc()
     return load_json(scores_path, default=default)
+
+
+def _parse_violation_ts(value: Any) -> Optional[datetime]:
+    """解析违规记录的 ISO 时间戳（兼容 Z 后缀），失败返回 None。"""
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
 
 
 def save_agent_scores(scores_path: Path, scores: Dict[str, Any]) -> None:
@@ -330,6 +344,41 @@ def apply_monitor_result(
                 _log.info(
                     f"批评家恢复: old={old_critic}, 近5轮无严重违规，"
                     f"奖励 {RECOVERY_BONUS} 分（delta={critic_delta:.1f}）"
+                )
+
+    # v6.10.6: writer 恢复机制（与批评家恢复对称的挣得式恢复）——
+    # 分数低于负反馈告警阈值（50）且本轮实质改进（delta > 0）、近 48h
+    # 无严重违规时，追加恢复加成。仅正轮触发：表面修改（delta ≤ 0）
+    # 不给奖励，恢复必须挣得。
+    # 严重违规按时间窗而非"最后5条"判定：干净轮次不产生新违规条目，
+    # 索引窗口会让一次严重违规无限期滞留（要多犯错才能推出窗口，激励
+    # 倒挂）；48h 后行为已由后续轮次重新证明。
+    if old_writer < WRITER_RECOVERY_MAX_SCORE and writer_delta > 0:
+        try:
+            _cutoff = datetime.now(timezone.utc) - timedelta(
+                hours=WRITER_RECOVERY_SEVERE_WINDOW_H
+            )
+        except Exception:
+            _cutoff = None
+        has_severe_recent = False
+        for v in scores["writer"].get("prohibition_violations", []):
+            _ts = _parse_violation_ts(v.get("at", ""))
+            if _ts is None or _ts < _cutoff:
+                continue
+            if (
+                "severe" in str(v.get("type", "")).lower()
+                or "critical" in str(v.get("type", "")).lower()
+                or _safe_float(v.get("penalty"), 0.0) <= -8
+            ):
+                has_severe_recent = True
+                break
+        if not has_severe_recent:
+            writer_delta += WRITER_RECOVERY_BONUS
+            if _log:
+                _log.info(
+                    f"writer 恢复: old={old_writer}, 本轮正 delta 且近"
+                    f"{WRITER_RECOVERY_SEVERE_WINDOW_H}h 无严重违规，"
+                    f"奖励 {WRITER_RECOVERY_BONUS} 分（delta={writer_delta:.1f}）"
                 )
 
     new_writer = update_writer_score(old_writer, writer_delta)

@@ -1,5 +1,16 @@
 # 变更记录
 
+## v6.10.6 - 2026-09-10 api_idle_spin 根治：gap JSON 引号修复 + 跨章节串读修复 + writer 挣得式恢复
+
+- 问题 1（api_idle_spin 根因）：LLM 在 gap_identify 的中文 claim 中嵌套 ASCII 引号（如 `论证"光源—样品—谱学—理论—反演"五环`，应为全角），使整段 JSON 解析失败，前两级解析全挂后掉入空 gaps 兜底——真实缺口被静默丢弃，下游 lit_search/lit_read/lit_note 拿空关键词反复跑 API，触发空转告警（实测 09-10 bsv r2 scheme：2859 字有效输出仅因引号全灭，3 个 job 被标记 api_idle_spin）
+- 修复 1：executor 新增 `_repair_json_inner_quotes` 启发式状态机（字符串内的 `"` 若其后首个非空白字符非 `:,}]` 则转义），修复后含花括号深度扫描二级兜底；挽救成功记录日志（含缺口条数），失败才走空 gaps 兜底
+- 修复 2（跨章节串读）：gap 文件写入时 `data.setdefault("section", section_key)`，lit-gap 报告头部写入 `## 章节` 标记；lit_search/lit_read/lit_note 优先读本章节文件，旧文件无标记时回退最新（向后兼容）——此前 rationale 章节的 lit 链会串读 scheme 章节的 gap，检索方向错位
+- 修复 3（空转误报）：health_sensor 新增 `LOCAL_FAST_STEPS = {"lit_note"}`——纯本地步骤（regex 抽取 + 本地关联，实测 ~1s）秒级完成是正常行为，计入空转检测只会制造误报；done 扫描时跳过
+- 修复 4（writer 分数恢复）：对抗系统存在结构性负漂移——惩罚为固定值（质量门 -2/-5、违规 -5/-8）而奖励按比例（20×monitor 增量、3×问题修复），critic 有 RECOVERY_BONUS 对冲自身漂移，writer 无对称机制（实测全局分 100→42.9，近 10 轮累计 -32.8，且拖累多课题负反馈连坐）。新增挣得式恢复：全局分 <50 且本轮 delta>0（实质改进才给，与 critic 版"低位不恶化即奖励"语义区分——writer 典型病症正是表面修改持续扣分）、近 48h 无严重违规（severe/critical 或单条 ≤-8）时追加 +5 分，`WRITER_RECOVERY_MAX_SCORE=50` 自限防滥用
+- 运维：人工清除 order-parameter 负反馈告警（连坐课题，v6.10.5 回升感知的前置验证）并刷新人工队列；重置 bsv scheme 链 3 个空转 job 交 worker 重推
+- 新增 tests/test_gap_json_repair.py（9 用例：内嵌引号/转义保留/结构字符边界/自然语言兜底/花括号扫描等）、tests/test_writer_recovery_bonus.py（13 用例：加成触发/48h 窗内外/严重违规阻断/自限边界 50/无违规记录/对称场景等）
+- 验证：--module 全量 1612/1612 通过（新增 26 用例全绿）
+
 ## v6.10.5 - 2026-09-10 负反馈连坐修复：全局 agent 分回升感知解除
 
 - 问题：负反馈条件"writer/critic 全局分数低于 50"使用跨课题共享的全局分（agent-scores.json 单一实体），任一课题惨烈对抗拖破全局分会连锁触发健康课题告警并冻结流转（实测 09-09：qgi 把 writer 拖到 45.6，mos2/order-parameter/key-transient 被连坐，4/8 课题挂警；自动清除额度每课题仅 1 次且早已耗尽，只能等人工）

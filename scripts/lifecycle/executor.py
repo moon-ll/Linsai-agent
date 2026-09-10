@@ -49,6 +49,44 @@ try:
 except Exception:
     _log = None
 
+def _repair_json_inner_quotes(text: str) -> str:
+    """v6.10.6: 修复字符串内未转义 ASCII 引号导致的 JSON 非法。
+
+    启发式状态机：处于字符串内时遇到的 `"`，若其后首个非空白字符不是
+    JSON 结构字符（: , } ]）也不是文本末尾，则判定为内容引号，转义为
+    `\\"`。典型场景：LLM 在中文 claim 里写 `论证"光源—样品"五环`
+    （应为全角引号却用了 ASCII 引号），使整段 JSON 解析失败。
+    """
+    out: list = []
+    in_string = False
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if not in_string:
+            if ch == '"':
+                in_string = True
+            out.append(ch)
+        elif ch == "\\":
+            out.append(ch)
+            if i + 1 < n:
+                out.append(text[i + 1])
+                i += 1
+        elif ch == '"':
+            j = i + 1
+            while j < n and text[j] in " \t\r\n":
+                j += 1
+            if j >= n or text[j] in ":,}]":
+                in_string = False
+                out.append(ch)
+            else:
+                out.append('\\"')
+        else:
+            out.append(ch)
+        i += 1
+    return "".join(out)
+
+
 # v6.9.54: 写入门卫 + 质量门——结构不变量从 prompt 约定升级为确定性强制
 # v6.9.55: 质量核心重构——拦截判据从字数（症状）改为冗余/无关（病因），
 # 字数降级为上下文信号：实质性长文（无质量缺陷）放行。
@@ -424,6 +462,44 @@ def _run_gap_identify_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[
                     if data:
                         break
 
+        # v6.10.6: 引号修复兜底——LLM 中文 claim 常嵌套 ASCII 引号
+        # （如 论证"光源—样品—谱学—理论—反演"五环），使前两级解析全部
+        # 失败，真实缺口被静默丢弃（2026-09-10 bsv r2 scheme 实例：
+        # 2859 字有效输出掉入空 gaps 兜底，下游 lit 链空转）。
+        if not data or not isinstance(data, dict) or "gaps" not in data:
+            repaired = _repair_json_inner_quotes(text)
+            if repaired != text:
+                cand = None
+                try:
+                    cand = json.loads(repaired)
+                except json.JSONDecodeError:
+                    for start in range(len(repaired)):
+                        if repaired[start] != "{":
+                            continue
+                        depth = 0
+                        for end in range(start, len(repaired)):
+                            if repaired[end] == "{":
+                                depth += 1
+                            elif repaired[end] == "}":
+                                depth -= 1
+                                if depth == 0:
+                                    try:
+                                        parsed = json.loads(repaired[start:end + 1])
+                                        if isinstance(parsed, dict) and "gaps" in parsed:
+                                            cand = parsed
+                                    except json.JSONDecodeError:
+                                        pass
+                                    break
+                        if cand:
+                            break
+                if isinstance(cand, dict) and "gaps" in cand:
+                    data = cand
+                    if _log:
+                        _log.info(
+                            f"[{proposal_id}] gap_identify JSON 引号修复成功，"
+                            f"挽救 {len(cand.get('gaps', []))} 条缺口"
+                        )
+
         if not data or not isinstance(data, dict) or "gaps" not in data:
             # agent 返回了非 JSON（自然语言分析），但提取不到 gaps 字段
             # 这通常意味着没有文献缺口，使用空 gaps 兜底让流程继续
@@ -438,6 +514,7 @@ def _run_gap_identify_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[
             )
             return {"success": True, "gap_path": str(gap_path), "method": "empty_fallback", "gap_count": 0}
 
+        data.setdefault("section", section_key)
         gap_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
         # 步骤3：回写 researcher profile 记忆
@@ -493,6 +570,15 @@ def _run_lit_search_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[st
     if not gap_files:
         return {"success": False, "error": "未找到 gap analysis 文件"}
     gap_path = gap_files[0]
+    # v6.10.6: 优先本章节的 gap 文件（防跨章节串读）；旧文件无 section
+    # 字段时回退最新（保持向后兼容）。
+    for _gf in gap_files:
+        try:
+            if json.loads(_gf.read_text(encoding="utf-8")).get("section") == section_key:
+                gap_path = _gf
+                break
+        except Exception:
+            continue
 
     import json
     gap_data = json.loads(gap_path.read_text(encoding="utf-8"))
@@ -610,6 +696,7 @@ def _run_lit_search_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[st
     result_path = target_dir / f"lit-gap-{int(_t.time())}.md"
 
     lines = [f"# 定向文献检索报告\n", f"## 课题\n{proposal_id}\n"]
+    lines.append(f"## 章节\n{section_key}\n")
     lines.append(f"## 检索关键词\n- {keyword_str}\n")
     lines.append(f"## 检索结果\n")
     for p in papers:
@@ -671,12 +758,21 @@ def _run_lit_read_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str,
     if not prop_dir:
         return {"success": False, "error": "proposal 目录不存在"}
 
-    # 找到本轮最新的 lit-gap 报告
+    # 找到本轮最新的 lit-gap 报告（v6.10.6: 优先本章节，防跨章节串读）
+    section_key = job.get("section_key", "rationale")
     targeted_dir = prop_dir / "02_literature" / "targeted-research"
     lit_files = sorted(targeted_dir.glob("lit-gap-*.md"), reverse=True)
     if not lit_files:
         return {"success": False, "error": "未找到文献检索报告"}
     lit_path = lit_files[0]
+    for _lf in lit_files:
+        try:
+            _head = _lf.read_text(encoding="utf-8")[:400]
+            if f"## 章节\n{section_key}\n" in _head:
+                lit_path = _lf
+                break
+        except Exception:
+            continue
 
     import re
     text = lit_path.read_text(encoding="utf-8")
@@ -825,7 +921,17 @@ def _run_lit_note_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str,
             from literature_service import LiteratureService
             svc = LiteratureService()
 
-            text = lit_files[0].read_text(encoding="utf-8")
+            # v6.10.6: 优先本章节报告（防跨章节串读），无标记时回退最新
+            section_key = job.get("section_key", "rationale")
+            lit_path = lit_files[0]
+            for _lf in lit_files:
+                try:
+                    if f"## 章节\n{section_key}\n" in _lf.read_text(encoding="utf-8")[:400]:
+                        lit_path = _lf
+                        break
+                except Exception:
+                    continue
+            text = lit_path.read_text(encoding="utf-8")
             arxiv_ids = re.findall(r"(\d{4}\.\d{4,5})", text)
 
             imported = 0
