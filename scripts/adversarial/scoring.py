@@ -509,6 +509,11 @@ def record_monitor_history(
     proposal_state["negative_feedback_alert"] = alert
     if alert:
         proposal_state["negative_feedback_reasons"] = reasons
+    else:
+        # v6.10.5: alert 复位时同步清空 reasons——旧实现只在 alert=True
+        # 时写入、复位不清理，导致历史原因残留误导下游（monitor 自愈、
+        # human_queue、前端面板读到早已消失的原因）。
+        proposal_state["negative_feedback_reasons"] = []
 
     # 低分预警：课题分数低于阈值时标记
     check_low_score_alert(proposal_state)

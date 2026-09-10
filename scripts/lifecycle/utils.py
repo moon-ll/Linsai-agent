@@ -159,6 +159,73 @@ def should_auto_clear_negative_feedback(
         return False
 
 
+# v6.10.5: 全局类负反馈原因 → agent 映射。这些原因源于跨课题共享的
+# 全局 agent 分数（memory/agent-scores.json 单一实体），任何一个课题的
+# 惨烈对抗把全局分拖破 50 都会连锁触发其他课题的负反馈告警（实测
+# 2026-09-09：qgi 对抗把 writer 全局分拖到 45.6，mos2/order-parameter/
+# key-transient 等自身健康的课题被连坐挂警、冻结流转）。
+# 阈值 50 与 adversarial/scoring.py check_negative_feedback 的全局分
+# 线对齐（彼处为字面量）。
+NEG_FEEDBACK_GLOBAL_REASONS: Dict[str, str] = {
+    "writer 全局分数低于 50": "writer",
+    "critic 全局分数低于 50": "critic",
+}
+NEG_FEEDBACK_GLOBAL_FLOOR = 50
+
+
+def global_recovery_clear_plan(
+    prop_state: Dict[str, Any],
+    agent_scores: Dict[str, Any],
+    floor: int = NEG_FEEDBACK_GLOBAL_FLOOR,
+) -> Optional[Dict[str, Any]]:
+    """v6.10.5: 全局条件回升感知——连坐告警的解除计划。
+
+    场景：负反馈原因中含全局类条目（writer/critic 全局分 <50），而对应
+    agent 的全局分现已回升至 floor 及以上。此时该原因已事实消失，应从
+    告警中移除；若移除后无剩余原因（课题自身无问题），整条告警解除。
+
+    与 24h 冷却自愈（should_auto_clear_negative_feedback）互不影响：
+    本路径不占 negative_feedback_auto_clear_count 额度，也不降级
+    idea_review_required——被连坐不是课题自身的错，不应触发惩罚性
+    退回研究设想评审。
+
+    Returns:
+        None：无告警 / 无全局类原因 / 全局分未恢复（维持现状）
+        {"action": "clear"}：全局原因全部恢复且无剩余原因 → 解除告警
+        {"action": "trim", "remaining": [...]}：全局原因恢复但仍有
+            课题自身原因 → 保留告警，仅更新 reasons
+    """
+    try:
+        if not prop_state.get("negative_feedback_alert"):
+            return None
+        reasons = list(prop_state.get("negative_feedback_reasons") or [])
+        if not reasons:
+            return None
+        global_hits = [r for r in reasons if r in NEG_FEEDBACK_GLOBAL_REASONS]
+        if not global_hits:
+            return None
+        recovered = []
+        for r in global_hits:
+            role = NEG_FEEDBACK_GLOBAL_REASONS[r]
+            try:
+                current = float(
+                    (agent_scores.get(role) or {}).get("score", -1.0)
+                )
+            except (TypeError, ValueError):
+                # 读不到分数视为"未恢复"：维持告警现状，避免误解除。
+                current = -1.0
+            if current >= floor:
+                recovered.append(r)
+        if not recovered:
+            return None
+        remaining = [r for r in reasons if r not in recovered]
+        if remaining:
+            return {"action": "trim", "remaining": remaining}
+        return {"action": "clear"}
+    except Exception:
+        return None
+
+
 def find_proposal_dir(proposal_id: str, root: Optional[Path] = None) -> Optional[Path]:
     """在四个阶段目录中定位课题目录（v6.9.0 R3）。"""
     base = root or (PROJECT_ROOT / "research_proposals")

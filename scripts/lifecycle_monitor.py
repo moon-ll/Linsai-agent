@@ -782,21 +782,75 @@ def _auto_heal_negative_feedback() -> List[Dict[str, Any]]:
     24h 冷却期满自动清除一次（每课题上限 1 次），并做策略降级：
     设置 idea_review_required 退回研究设想评审（重想方向而非原地继续）。
     再触发则不再自动清除，进入人工队列（human_queue 只收自动清除用尽的）。
+
+    v6.10.5: 全局回升解除（先于 24h 冷却判定）——负反馈原因中含
+    "writer/critic 全局分数低于 50"（跨课题共享的全局分连坐类）且对应
+    agent 全局分已回升至 50 及以上时：原因已事实消失，自动移除；
+    若无剩余原因则整条告警解除。不占 auto_clear_count 额度、不降级
+    idea_review_required（被连坐非课题自身问题，不应惩罚性退回设想评审）。
     """
     healed: List[Dict[str, Any]] = []
     try:
         from proposal_lifecycle import ProposalLifecycle
-        from lifecycle.utils import should_auto_clear_negative_feedback
+        from lifecycle.utils import (
+            global_recovery_clear_plan,
+            should_auto_clear_negative_feedback,
+        )
 
         lc = ProposalLifecycle()
         state = lc._load_state()
         dirty = False
         now = datetime.now(timezone.utc)
+
+        # v6.10.5: 全局 agent 分数快照（回升判定的数据源）
+        agent_scores: Dict[str, Any] = {}
+        try:
+            agent_scores = load_json(
+                PROJECT_ROOT / "memory" / "agent-scores.json", default={}
+            ) or {}
+        except Exception:
+            agent_scores = {}
+
         for pid, ps in (state.get("proposals") or {}).items():
             if not isinstance(ps, dict) or ps.get("status") != "optimizing":
                 continue
             if not ps.get("negative_feedback_alert"):
                 continue
+            # --- v6.10.5: 全局回升解除（连坐告警专用路径） ---
+            plan = global_recovery_clear_plan(ps, agent_scores)
+            if plan is not None:
+                if plan.get("action") == "clear":
+                    lc.clear_negative_feedback(
+                        pid,
+                        reason="auto-heal：全局 agent 分数回升，连坐告警解除",
+                    )
+                    healed.append({
+                        "proposal_id": pid,
+                        "kind": "global_recovery_clear",
+                        "reasons": (ps.get("negative_feedback_reasons") or [])[:3],
+                    })
+                    if _log:
+                        _log.info(
+                            f"[{pid}] 负反馈告警解除（全局 agent 分回升，"
+                            f"连坐原因消失；不占自愈额度）"
+                        )
+                    continue
+                if plan.get("action") == "trim":
+                    fresh = lc._get_proposal_state(pid) or ps
+                    fresh["negative_feedback_reasons"] = plan.get("remaining") or []
+                    lc._set_proposal_state(pid, fresh)
+                    healed.append({
+                        "proposal_id": pid,
+                        "kind": "global_recovery_trim",
+                        "reasons": plan.get("remaining", [])[:3],
+                    })
+                    if _log:
+                        _log.info(
+                            f"[{pid}] 负反馈告警裁剪（全局原因恢复，"
+                            f"保留课题自身原因：{plan.get('remaining')}）"
+                        )
+                    # 告警继续挂（仍有自身原因），走下方补戳/冷却逻辑
+            # --- 原有 24h 冷却路径 ---
             # 遗留数据无时间戳：补戳后从现在起算冷却
             if not ps.get("negative_feedback_at"):
                 ps["negative_feedback_at"] = now_utc()

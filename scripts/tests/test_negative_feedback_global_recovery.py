@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""负反馈全局回升解除测试（v6.10.5）。
+
+背景：负反馈条件"writer/critic 全局分数低于 50"使用跨课题共享的全局
+agent 分数——任一课题的惨烈对抗把全局分拖破 50 会连锁触发其他健康课题
+的告警（2026-09-09 实测：qgi 把 writer 拖到 45.6，mos2/order-parameter/
+key-transient 被连坐冻结流转）。且自动清除额度（每课题 1 次 24h 冷却）
+早已耗尽的课题只能等人工。
+
+v6.10.5 修复：lifecycle/utils.global_recovery_clear_plan 提供回升感知
+解除计划；lifecycle_monitor._auto_heal_negative_feedback 在 24h 冷却
+路径前接入（不占额度、不降级 idea_review_required）。
+
+用法：
+    python3 scripts/tests/test_negative_feedback_global_recovery.py
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+
+from test_runner import TestSuite, create_isolated_env  # noqa: E402
+
+
+class NegativeFeedbackGlobalRecoveryTest(TestSuite):
+    """全局回升解除计划的判定矩阵 + scoring 复位清理。"""
+
+    def __init__(self):
+        super().__init__("负反馈全局回升解除测试")
+        self._plan = None
+        self._floor = None
+        self._scoring = None
+
+    def setup(self):
+        create_isolated_env()
+        from lifecycle.utils import (
+            NEG_FEEDBACK_GLOBAL_FLOOR,
+            global_recovery_clear_plan,
+        )
+        from adversarial import scoring as scoring_mod
+
+        self._plan = global_recovery_clear_plan
+        self._floor = NEG_FEEDBACK_GLOBAL_FLOOR
+        self._scoring = scoring_mod
+
+    def teardown(self):
+        pass
+
+    def _alert_state(self, reasons, **extra):
+        state = {
+            "status": "optimizing",
+            "negative_feedback_alert": True,
+            "negative_feedback_reasons": list(reasons),
+        }
+        state.update(extra)
+        return state
+
+    def run_tests(self):
+        plan = self._plan
+        floor = self._floor
+        scores_recovered = {"writer": {"score": 62.0}, "critic": {"score": 148.0}}
+        scores_low = {"writer": {"score": 45.6}, "critic": {"score": 148.0}}
+
+        # ---------- 1. 仅全局原因 + 分数回升 → clear ----------
+        st = self._alert_state(["writer 全局分数低于 50"])
+        res = plan(st, scores_recovered)
+        self.assert_eq(res.get("action"), "clear", "仅连坐原因且 writer 已回升 → 解除")
+
+        # ---------- 2. 全局 + 自身原因混合 + 回升 → trim ----------
+        st2 = self._alert_state([
+            "monitor 独立分数连续 3 轮下降",
+            "writer 全局分数低于 50",
+        ])
+        res2 = plan(st2, scores_recovered)
+        self.assert_eq(res2.get("action"), "trim", "混合原因回升 → 裁剪保留自身原因")
+        self.assert_eq(
+            res2.get("remaining"),
+            ["monitor 独立分数连续 3 轮下降"],
+            "trim 后仅剩课题自身原因",
+        )
+
+        # ---------- 3. 全局原因未回升 → 维持现状 ----------
+        st3 = self._alert_state(["writer 全局分数低于 50"])
+        res3 = plan(st3, scores_low)
+        self.assert_true(res3 is None, "writer 仍 <50 → 不解除（连坐未恢复）")
+
+        # ---------- 4. 无全局原因（纯课题自身）→ 不走回升路径 ----------
+        st4 = self._alert_state(["monitor 独立分数连续 3 轮下降"])
+        res4 = plan(st4, scores_recovered)
+        self.assert_true(res4 is None, "纯自身原因不适用回升解除")
+
+        # ---------- 5. 无告警 / 空 reasons → None ----------
+        res5 = plan({"negative_feedback_alert": False, "negative_feedback_reasons": ["writer 全局分数低于 50"]}, scores_recovered)
+        self.assert_true(res5 is None, "无告警不处理")
+        res5b = plan(self._alert_state([]), scores_recovered)
+        self.assert_true(res5b is None, "空 reasons 不处理")
+
+        # ---------- 6. critic 全局原因同样适用 ----------
+        st6 = self._alert_state(["critic 全局分数低于 50"])
+        res6 = plan(st6, scores_recovered)
+        self.assert_eq(res6.get("action"), "clear", "critic 回升同样解除")
+
+        # ---------- 7. 分数读不到（缺键）→ 视为未恢复 ----------
+        res7 = plan(self._alert_state(["writer 全局分数低于 50"]), {})
+        self.assert_true(res7 is None, "无分数数据 → 保守不解除")
+
+        # ---------- 8. 阈值边界：恰好 50 → 恢复 ----------
+        res8 = plan(
+            self._alert_state(["writer 全局分数低于 50"]),
+            {"writer": {"score": float(floor)}},
+        )
+        self.assert_eq(res8.get("action"), "clear", "恰好回到阈值即恢复")
+
+        # ---------- 9. scoring 复位清理残留 reasons（v6.10.5 G3） ----------
+        from common import now_utc
+
+        prop_state = {
+            "monitor_history": [],
+            "negative_feedback_alert": True,
+            "negative_feedback_reasons": ["writer 全局分数低于 50"],  # 历史残留
+            "negative_feedback_at": now_utc(),
+        }
+        # 空历史 + agent 分健康 → check_negative_feedback 返回 False
+        alert, reasons = self._scoring.check_negative_feedback(
+            prop_state, agent_scores=scores_recovered
+        )
+        self.assert_true(not alert, "健康状态不复位告警逻辑本身（前置条件）")
+        # record_monitor_round 走完整写入路径验证复位清理
+        deltas = {
+            "writer_delta": 1.0,
+            "critic_delta": 1.0,
+            "monitor_independent_score": 0.8,
+            "high_issues_after": 0,
+        }
+        monitor_result = {
+            "monitor_independent_score": 0.8,
+            "collusion_risk": "none",
+            "overall_assessment": "ok",
+        }
+        updated = self._scoring.record_monitor_history(
+            prop_state, 1, "content", 0.7, 0.8, monitor_result,
+            deltas, scores_recovered,
+        )
+        self.assert_true(
+            not updated.get("negative_feedback_alert"),
+            "健康轮次后 alert 应复位",
+        )
+        self.assert_eq(
+            updated.get("negative_feedback_reasons"),
+            [],
+            "alert 复位时 reasons 应清空（不再残留历史原因）",
+        )
+
+
+if __name__ == "__main__":
+    import time
+
+    suite = NegativeFeedbackGlobalRecoveryTest()
+    suite.setup()
+    t0 = time.time()
+    suite.run_tests()
+    suite.teardown()
+    suite.duration = time.time() - t0
+    from test_runner import print_report
+
+    print_report([suite])

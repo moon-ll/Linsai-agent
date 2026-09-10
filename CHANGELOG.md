@@ -1,5 +1,15 @@
 # 变更记录
 
+## v6.10.5 - 2026-09-10 负反馈连坐修复：全局 agent 分回升感知解除
+
+- 问题：负反馈条件"writer/critic 全局分数低于 50"使用跨课题共享的全局分（agent-scores.json 单一实体），任一课题惨烈对抗拖破全局分会连锁触发健康课题告警并冻结流转（实测 09-09：qgi 把 writer 拖到 45.6，mos2/order-parameter/key-transient 被连坐，4/8 课题挂警；自动清除额度每课题仅 1 次且早已耗尽，只能等人工）
+- 修复 1：lifecycle/utils 新增 global_recovery_clear_plan——告警原因含全局类条目且对应 agent 全局分回升 ≥50 时：无剩余原因则整条解除（clear），有课题自身原因则裁剪保留（trim）；读不到分数保守视为未恢复
+- 修复 2：lifecycle_monitor._auto_heal_negative_feedback 在 24h 冷却路径前接入回升解除——不占 negative_feedback_auto_clear_count 额度、不降级 idea_review_required（被连坐非课题自身问题，不应惩罚性退回设想评审）； healed 记录带 kind 区分
+- 修复 3：adversarial/scoring record_monitor_history 在 alert 复位时同步清空 negative_feedback_reasons——旧实现只在 alert=True 写入，复位后历史原因残留误导 monitor 自愈/human_queue/前端
+- 新增 tests/test_negative_feedback_global_recovery.py（13 用例：clear/trim/未恢复/纯自身/无告警/critic 对称/缺分数/边界 50/复位清理）
+- 验证：单跑 13/13；--module 全量 1577/1577 通过；无参数全量 1731/1734→1744/1747（3 个失败为 v6.9.56 已记载的跨套件模块污染预存问题，移除新测试后失败数不变，与本次改动无关）
+- 生效路径：monitor 每小时跑 _auto_heal，writer 分回升过 50 后 mos2/order-parameter 自动解除、key-transient 裁剪保留 monitor 原因；moire 为纯自身原因不受影响
+
 ## v6.10.4 - 2026-09-09 writer prompt 人工优化：引用纪律强化 + 三态响应 + 验证性自述红线
 
 - 背景：writer-critic 分差 97+（45.6 vs 148.6），writer 20 条违规集中三族——引用杜撰（虚构作者串/DOI 错构/死链遮盖）、表面修改（批注清理替代实质响应）、统计自述失真（自称 grep 实测不可复现）；prompt_optimizer auto 按 v6.9.70 设计暂停，走人工路径
