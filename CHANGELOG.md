@@ -1,5 +1,15 @@
 # 变更记录
 
+## v6.10.8 - 2026-09-12 覆盖率统计口径修复：看板 4.9% 假象 → 真实 81.8%
+
+- 问题：sync_engine 每日看板的 `coverage_pct` 用文件名 stem 精确匹配 raw/papers 与 wiki/papers，而蒸馏页命名把 arXiv ID 点号改为下划线（`2604.03983`→`2604_03983`），1485 篇 wiki 蒸馏页仅 56 篇恰好同名——真实覆盖 80.7% 被报为 4.9%，且"走低"（5.1%→4.9%）实为分母增长快于同名条目的假象，误导出"深读断流"诊断（09-12 复核推翻）
+- 根因溯源：同一个坑 v6.9.77 已在 reflection_jobs._calculate_kb_health 修过（当时真实 98.7% 被报为 43%，注释在案），但修复未同步到 sync_engine 的每日看板统计——两处覆盖率代码各自演化
+- 修复：新增 `compute_kb_coverage(raw_dir, wiki_dir, used_sources=None)`——统一 source_raw 口径（蒸馏页 frontmatter 的 source_raw 纯文件名 vs raw 文件名，与 reflection v6.9.77 / kb_distill / kb_health 告警三处同源），used_sources 可注入（可测），读取失败或为空回退旧 stem 匹配（防御性）；[3.6/5] 同步段改调此函数
+- 对账验证：修复后真实缺失 208 篇 ≈ 蒸馏积压清单（今晨 218，当日 cron 又消化 12，自洽）；归一化匹配独立口径 80.7% 交叉印证
+- 运维：看板 kb_metrics 立即刷新（coverage 4.9%→81.8%，missing 1085→208）
+- 新增 tests/test_kb_coverage_source_raw.py（11 用例：source_raw 计数/命名差异下旧口径零命中锚点/空目录不除零/回退分支/前缀注入防虚高）
+- 验证：单跑 11/11；--module 全量 1649/1649 通过
+
 ## v6.10.7 - 2026-09-12 簇 stale 清理保护：高相关待积累簇转人工裁决
 
 - 问题：`close_stale_clusters` 对超 4 周无更新的 open 簇一律自动 closed，"2 成员 + 高相关"簇（topic_match 判"成员 <3 继续积累"，差 1 篇过 new 门槛）的跨周积累会被静默作废（实测 09-12：4 个高相关簇卡 2/3 成员 26 天，距 stale 线仅 2 天；cluster_distill 知识卡因此连续零产出，新课题孵化管道实质空转）

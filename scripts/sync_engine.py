@@ -553,6 +553,55 @@ def _detect_research_trends() -> Dict[str, Any]:
     return {"rising": rising[:10], "stable": stable[:10]}
 
 
+def compute_kb_coverage(
+    raw_dir: Path,
+    wiki_dir: Path,
+    used_sources: "set | None" = None,
+) -> Dict[str, Any]:
+    """v6.10.8: 知识库笔记覆盖率——统一 source_raw 口径。
+
+    与 reflection_jobs._calculate_kb_health 的 v6.9.77 修复同源：蒸馏页
+    frontmatter 的 source_raw（纯文件名）与 raw 文件名精确对应。旧实现
+    用文件名 stem 精确匹配，而 wiki 蒸馏页命名把 arXiv ID 的点号改为
+    下划线（"2603.07490"→"2603_07490"），导致系统性低估（实测 09-12：
+    真实覆盖 922/1142=80.7% 被报为 56/1142=4.9%，且看板"走低"实为
+    分母增长快于 56 个恰好同名条目的假象）。该坑在 v6.9.77 已于
+    reflection 侧修过，但未同步到本处每日看板统计。
+
+    Args:
+        raw_dir / wiki_dir: 目录
+        used_sources: 已蒸馏的 raw 文件名集合（测试注入）；None 时
+            现场读取 kb_distill._wiki_source_raws()；读取失败或为空时
+            回退旧 stem 匹配（防御性，正常不触发）。
+
+    Returns:
+        {"total", "covered", "coverage_pct", "missing": [raw 文件名...]}
+    """
+    raw_names = {f.name for f in raw_dir.glob("*.md")} if raw_dir.exists() else set()
+    if used_sources is None:
+        try:
+            from kb_distill import _wiki_source_raws
+            used_sources = _wiki_source_raws()
+        except Exception:
+            used_sources = set()
+    if used_sources:
+        covered = raw_names & used_sources
+    else:
+        # 回退：wiki stem 匹配（老口径，仅 source_raw 链路不可用时）
+        raw_ids = {f.stem for f in raw_dir.glob("*.md")} if raw_dir.exists() else set()
+        wiki_ids = {f.stem for f in wiki_dir.glob("*.md")} if wiki_dir.exists() else set()
+        covered = {n for n in raw_names if Path(n).stem in (raw_ids & wiki_ids)}
+    missing = sorted(raw_names - covered)
+    total = len(raw_names)
+    pct = len(covered) / max(total, 1) * 100
+    return {
+        "total": total,
+        "covered": len(covered),
+        "coverage_pct": round(pct, 1),
+        "missing": missing,
+    }
+
+
 def sync_all() -> Dict[str, Any]:
     """全量同步：待同步重试 + 会话 + 文献产出 + 简报状态。
 
@@ -613,17 +662,18 @@ def sync_all() -> Dict[str, Any]:
 
     # [3.6/5] 知识库笔记覆盖检测（v6.8.16 改进3）
     # v6.8.27: 持久化到看板，供前端展示
+    # v6.10.8: 改用 compute_kb_coverage（source_raw 口径）——旧 stem 精确
+    # 匹配因 wiki 蒸馏页命名差异（点→下划线）把真实 80.7% 报成 4.9%
     print("  [3.6/5] 知识库笔记覆盖率检测...")
     try:
         raw_dir = PROJECT_ROOT / "knowledge" / "raw" / "papers"
         wiki_dir = PROJECT_ROOT / "knowledge" / "wiki" / "papers"
-        raw_ids = {f.stem for f in raw_dir.glob("*.md")}
-        wiki_ids = {f.stem for f in wiki_dir.glob("*.md")}
-        missing = raw_ids - wiki_ids
-        coverage = len(raw_ids & wiki_ids) / max(len(raw_ids), 1) * 100
-        print(f"    笔记覆盖: {len(raw_ids & wiki_ids)}/{len(raw_ids)} ({coverage:.0f}%)")
-        if missing:
-            print(f"    缺失笔记: {len(missing)} 篇（将在周末输出端批量处理）")
+        cov = compute_kb_coverage(raw_dir, wiki_dir)
+        coverage = cov["coverage_pct"]
+        missing_count = len(cov["missing"])
+        print(f"    笔记覆盖: {cov['covered']}/{cov['total']} ({coverage:.0f}%)")
+        if missing_count:
+            print(f"    缺失笔记: {missing_count} 篇（将在周末输出端批量处理）")
         # v6.8.27: 写入看板供前端展示
         try:
             import json
@@ -631,9 +681,9 @@ def sync_all() -> Dict[str, Any]:
             if kanban_path.exists():
                 kanban = json.loads(kanban_path.read_text(encoding="utf-8"))
                 kanban.setdefault("kb_metrics", {})
-                kanban["kb_metrics"]["coverage_pct"] = round(coverage, 1)
-                kanban["kb_metrics"]["total_papers"] = len(raw_ids)
-                kanban["kb_metrics"]["missing_notes"] = len(missing)
+                kanban["kb_metrics"]["coverage_pct"] = coverage
+                kanban["kb_metrics"]["total_papers"] = cov["total"]
+                kanban["kb_metrics"]["missing_notes"] = missing_count
                 kanban["kb_metrics"]["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 kanban_path.write_text(json.dumps(kanban, ensure_ascii=False, indent=2), encoding="utf-8")
         except Exception:
