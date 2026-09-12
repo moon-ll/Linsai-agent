@@ -1,5 +1,15 @@
 # 变更记录
 
+## v6.10.7 - 2026-09-12 簇 stale 清理保护：高相关待积累簇转人工裁决
+
+- 问题：`close_stale_clusters` 对超 4 周无更新的 open 簇一律自动 closed，"2 成员 + 高相关"簇（topic_match 判"成员 <3 继续积累"，差 1 篇过 new 门槛）的跨周积累会被静默作废（实测 09-12：4 个高相关簇卡 2/3 成员 26 天，距 stale 线仅 2 天；cluster_distill 知识卡因此连续零产出，新课题孵化管道实质空转）
+- 修复 1（信号回写）：`run_input_topic_match` defer 时回写 `route_signal` 到簇注册表——`_defer_signal` 用"成员 N < 3"正则精确判定 accumulate（off_topic 理由常含"继续积累"字样如"主题不对齐，应继续积累等待范式嫁接"，关键词判定会把不对齐簇误标，实测今晨 3 例）；信号随 routes 落盘并在 topic_match 末尾统一回写
+- 修复 2（保护分支）：`close_stale_clusters` 返回值改 dict `{closed, protected, protected_ids}`——accumulate 簇超期不关闭，标记 `pending_human_review` + `stale_notified_at`（幂等不覆盖时间戳），保持 open 可继续吸收；off_topic/无信号簇照旧关闭（不确定不保护，防僵尸簇逃逸）
+- 修复 3（人工可见）：①`cluster_assign` job 对 protected 簇落盘 `stale-protected-{date}.json` + WARNING 日志；②`human_queue` 新增第五类 `cluster_stale`（`_pending_cluster_reviews` 读 pending_human_review 的 open 簇，建议动作"定向补检索凑第 3 篇或关闭"），控制台队列展示 + monitor 催办
+- 运维：存量 7 个 open 簇按今晨路由结果一次性迁移信号（4 accumulate 高相关簇将获保护 / 3 off_topic 簇周一正常关闭——维格纳晶体、无线能量、量子点主题不对齐，积累无意义）
+- 适配：`test_input_clustering` stale 用例改 dict 返回值断言；新增 `tests/test_cluster_stale_protection.py`（25 用例：保护/关闭/未超期/幂等/linked 豁免/信号判定正反例/人工队列聚合）
+- 验证：单跑 25/25；--module 全量 1638/1638 通过；真实数据干跑确认周一 cluster_assign 运行时保护分支自动生效（当前 26 天 < 28 天阈值未触发）
+
 ## v6.10.6 - 2026-09-10 api_idle_spin 根治：gap JSON 引号修复 + 跨章节串读修复 + writer 挣得式恢复
 
 - 问题 1（api_idle_spin 根因）：LLM 在 gap_identify 的中文 claim 中嵌套 ASCII 引号（如 `论证"光源—样品—谱学—理论—反演"五环`，应为全角），使整段 JSON 解析失败，前两级解析全挂后掉入空 gaps 兜底——真实缺口被静默丢弃，下游 lit_search/lit_read/lit_note 拿空关键词反复跑 API，触发空转告警（实测 09-10 bsv r2 scheme：2859 字有效输出仅因引号全灭，3 个 job 被标记 api_idle_spin）

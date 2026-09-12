@@ -420,8 +420,30 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
     result = assign_summaries(summaries, registry)
     formed = form_new_clusters(registry)
     pruned = prune_orphans(registry)
-    closed = close_stale_clusters(registry)
+    stale = close_stale_clusters(registry)
     save_clusters(registry)
+
+    # v6.10.7: 高相关待积累簇被 stale 保护时，落盘人工裁决清单 + 日志
+    if stale.get("protected"):
+        _ensure_input_dir()
+        save_json(WEEKEND_INPUT_DIR / f"stale-protected-{now_utc()[:10]}.json", {
+            "generated_at": now_utc(),
+            "protected_clusters": [
+                {
+                    "cluster_id": c.get("cluster_id", ""),
+                    "title": c.get("title", ""),
+                    "members": len(c.get("member_source_ids", [])),
+                    "suggestion": "定向补检索凑第 3 篇触发 new 评估，或人工关闭",
+                }
+                for c in registry.get("clusters", [])
+                if c.get("pending_human_review") and c.get("status") == "open"
+            ],
+        })
+        if _log:
+            _log.warning(
+                f"[cluster_assign] {stale['protected']} 个高相关簇超 4 周未满员，"
+                f"已保护不自动关闭，转人工裁决（stale-protected-{now_utc()[:10]}.json）"
+            )
 
     _ensure_input_dir()
     save_json(WEEKEND_INPUT_DIR / f"clusters-week-{now_utc()[:10]}.json", {
@@ -439,7 +461,8 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         "orphaned": len(result["orphaned"]),
         "new_clusters": len(formed),
         "orphan_pruned": pruned,
-        "stale_closed": closed,
+        "stale_closed": stale["closed"],
+        "stale_protected": stale["protected"],
         "total_open_clusters": sum(
             1 for c in registry.get("clusters", []) if c.get("status") == "open"
         ),
@@ -615,6 +638,23 @@ def _new_gates(
     return True, "成员/知识卡/方向/重叠/配额五关全过"
 
 
+def _defer_signal(reason: str) -> str:
+    """v6.10.7: 从 defer 理由提取信号——区分"高相关待积累"与"主题不对齐"。
+
+    accumulate（继续积累）= 成员不足但方向相关（"成员 N < 3"），
+    是 stale 清理的保护对象。注意 off_topic 理由也常含"继续积累"
+    字样（实测 09-12："主题不对齐，应继续积累等待范式嫁接"、"判
+    defer 继续积累"），关键词判定会把 3 个不对齐簇误标 accumulate——
+    必须用成员数正则精确匹配。其余 defer（含配额尽/知识卡缺失/
+    方向不相关）一律 off_topic 保守处理，不确定的不保护，避免
+    僵尸簇借信号逃逸清理。
+    """
+    import re as _re
+    if _re.search(r"成员\s*\d+\s*<\s*3", reason or ""):
+        return "accumulate"
+    return "off_topic"
+
+
 def run_input_topic_match(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
     """课题判断：open 簇 vs 全阶段课题，产出路由决策（merge/new/expansion/defer）。
 
@@ -625,7 +665,7 @@ def run_input_topic_match(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
     现有课题重叠）+ 周配额；不达标的簇路由 defer（保持 open 继续
     积累，不丢失），取代旧版"低置信一律按新课题处理"的泛滥路径。
     """
-    from .clusters import load_clusters
+    from .clusters import load_clusters, save_clusters
     from .sources import load_scope_terms
 
     if dry_run:
@@ -702,12 +742,25 @@ def run_input_topic_match(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
             "action": action or "new",
             "target_id": target_id,
             "reason": reason,
+            "signal": _defer_signal(reason) if (action or "new") == "defer" else None,
             "members": len(c.get("member_source_ids", [])),
             "candidates": [
                 {"proposal_id": s["proposal"]["proposal_id"], "score": round(s["score"], 3)}
                 for s in scored
             ],
         })
+
+    # v6.10.7: defer 信号回写簇注册表——accumulate（高相关等第 3 篇）
+    # 是 stale 清理的保护依据（close_stale_clusters），不回写则保护分支
+    # 永远拿不到信号，窄方向簇会在 4 周 stale 线被饿死（积累作废）。
+    _signal_map = {r["cluster_id"]: r.get("signal") for r in routes if r.get("signal")}
+    if _signal_map:
+        for c in registry.get("clusters", []):
+            sig = _signal_map.get(c.get("cluster_id", ""))
+            if sig:
+                c["route_signal"] = sig
+                c["route_signal_at"] = now_utc()
+        save_clusters(registry)
 
     _ensure_input_dir()
     save_json(WEEKEND_INPUT_DIR / f"routes-{now_utc()[:10]}.json", {"routes": routes})

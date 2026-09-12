@@ -227,8 +227,10 @@ class InputClusteringTests(TestSuite):
             "status": "open", "linked_proposal_id": None,
             "created_at": "2026-06-01T00:00:00Z", "updated_at": "2026-06-01T00:00:00Z",
         }], "orphans": []}
-        closed = cl.close_stale_clusters(registry)
-        self.assert_eq(closed, 1, "陈旧簇应被关闭")
+        # v6.10.7: 返回值改 dict（closed/protected），无信号簇照旧关闭
+        res = cl.close_stale_clusters(registry)
+        self.assert_eq(res["closed"], 1, "陈旧簇应被关闭")
+        self.assert_eq(res["protected"], 0, "无信号簇不应保护")
         self.assert_eq(registry["clusters"][0]["status"], "closed", "状态应为 closed")
 
         # closed 簇不吸收新成员

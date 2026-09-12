@@ -164,6 +164,10 @@ def collect_human_queue(
     # （实测 3 周 0 采纳），接入队列获得控制台展示 + monitor 催办。
     items.extend(_pending_strategy_suggestions(now))
 
+    # v6.10.7 第五类：高相关待积累簇超 4 周未满员——stale 清理保护后
+    # 转人工裁决（补检索凑第 3 篇 / 关闭），避免窄方向积累被自动作废
+    items.extend(_pending_cluster_reviews(now))
+
     escalated = [i for i in items if i["escalate"]]
     return {
         "generated_at": now_utc(),
@@ -176,9 +180,45 @@ def collect_human_queue(
                 1 for i in items if i["type"] == "negative_feedback"
             ),
             "strategy": sum(1 for i in items if i["type"] == "strategy"),
+            "cluster_stale": sum(1 for i in items if i["type"] == "cluster_stale"),
             "escalated": len(escalated),
         },
     }
+
+
+def _pending_cluster_reviews(now: datetime) -> List[Dict[str, Any]]:
+    """v6.10.7: 聚合 stale 保护簇的人工裁决条目。
+
+    数据源为 weekend-input/clusters.json 中 pending_human_review=True
+    的 open 簇（由 close_stale_clusters 保护分支标记）。列表小（≤10 量级）
+    且零 LLM，直接读文件不做缓存。人工处置路径：①按簇关键词定向补检索
+    凑第 3 篇（簇 updated_at 刷新即自动退出保护）②确无价值则手工置
+    closed。cluster_stale 等待时长以 stale_notified_at 起算。
+    """
+    try:
+        registry = load_json(
+            Path(__file__).resolve().parent.parent
+            / "memory" / "weekend-input" / "clusters.json",
+            default={},
+        )
+    except Exception:
+        return []
+    items: List[Dict[str, Any]] = []
+    for c in registry.get("clusters", []) or []:
+        if not isinstance(c, dict):
+            continue
+        if c.get("pending_human_review") and c.get("status") == "open":
+            waiting = _hours_since(c.get("stale_notified_at"), now)
+            members = len(c.get("member_source_ids", []) or [])
+            items.append({
+                "type": "cluster_stale",
+                "cluster_id": c.get("cluster_id", ""),
+                "title": str(c.get("title", ""))[:60],
+                "members": members,
+                "waiting_hours": waiting,
+                "suggested_action": "人工裁决：定向补检索凑第 3 篇或关闭该簇",
+            })
+    return items
 
 
 _STRATEGY_CACHE = MEMORY_DIR / ".cache" / "human-queue-strategy-cache.json"

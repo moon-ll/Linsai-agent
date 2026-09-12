@@ -49,6 +49,9 @@ MIN_CLUSTER_MEMBERS = 3           # 成新簇最少成员数（v6.9.18: 2→3，
                                   # 凑数簇占 08-16 实测 143 簇的绝大多数）
 ORPHAN_MAX_AGE_DAYS = 42          # orphan 超龄丢弃（一直凑不成簇的散料）
 CLUSTER_STALE_WEEKS = 4           # open 簇 N 周无新成员且未链接 → closed
+# v6.10.7: 路由信号（topic_match defer 时回写，供 stale 清理判定）
+ROUTE_SIGNAL_ACCUMULATE = "accumulate"  # 高相关但成员 <3 继续积累（抢救对象）
+ROUTE_SIGNAL_OFF_TOPIC = "off_topic"    # 主题不对齐（积累无意义，可正常关闭）
 
 
 # ---------------------------------------------------------------------------
@@ -394,15 +397,35 @@ def prune_orphans(registry: Dict[str, Any], max_age_days: int = ORPHAN_MAX_AGE_D
     return before - len(registry["orphans"])
 
 
-def close_stale_clusters(registry: Dict[str, Any], stale_weeks: int = CLUSTER_STALE_WEEKS) -> int:
-    """open 簇 N 周无新成员且未链接课题 → closed（不再吸收，防僵尸簇）。"""
+def close_stale_clusters(registry: Dict[str, Any], stale_weeks: int = CLUSTER_STALE_WEEKS) -> Dict[str, Any]:
+    """open 簇 N 周无新成员且未链接课题 → closed（不再吸收，防僵尸簇）。
+
+    v6.10.7 保护分支：route_signal == accumulate 的超期簇不自动关闭——
+    这类簇被 topic_match 判为"高相关但成员 <3 继续积累"（差 1 篇过
+    new 门槛），自动 closed 会把跨周积累作废（实测 09-12：4 个高相关
+    簇卡 2/3 成员 26 天，距 4 周 stale 线仅 2 天）。改为标记
+    pending_human_review 进人工队列裁决（补检索凑第 3 篇 / 手工关闭），
+    簇保持 open 可继续吸收新成员。
+
+    Returns:
+        {"closed": 关闭数, "protected": 保护数, "protected_ids": [...]}
+    """
     cutoff = (datetime.now(timezone.utc) - timedelta(weeks=stale_weeks)).strftime("%Y-%m-%dT%H:%M:%SZ")
     closed = 0
+    protected: List[str] = []
     for c in registry.get("clusters", []):
-        if c.get("status") == CLUSTER_OPEN and c.get("updated_at", "") < cutoff:
-            c["status"] = CLUSTER_CLOSED
-            closed += 1
-    return closed
+        if c.get("status") != CLUSTER_OPEN or c.get("updated_at", "") >= cutoff:
+            continue
+        if c.get("route_signal") == ROUTE_SIGNAL_ACCUMULATE:
+            # 高相关待积累：保护 + 人工裁决标记（幂等：已有标记不重复记时）
+            if not c.get("pending_human_review"):
+                c["pending_human_review"] = True
+                c["stale_notified_at"] = now_utc()
+            protected.append(c.get("cluster_id", ""))
+            continue
+        c["status"] = CLUSTER_CLOSED
+        closed += 1
+    return {"closed": closed, "protected": len(protected), "protected_ids": protected}
 
 
 def mark_linked(registry: Dict[str, Any], cluster_id: str, proposal_id: str) -> bool:
