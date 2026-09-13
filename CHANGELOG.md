@@ -1,5 +1,14 @@
 # 变更记录
 
+## v6.10.13 - 2026-09-13 优化批次：周末停滞宽限 + kb_merge 实体过滤（含两轮误合并事故恢复）+ 引用降噪链路验证 + 保护簇补检索
+
+- P0-1 周末停滞告警宽限：停滞检测抽为 `_check_proposal_stall` + `_weekend_hours_between`——停滞时钟扣除窗口内周末小时（本地时区周六/周日，净工时口径），周一恢复后真实停滞仍触发。实测 09-13：8 条未解决告警中 5 条为周末设计性"停滞"批量误报
+- P0-2 kb_merge 同名不同实体误合并（事故级）：`_detect_duplicate_concepts` 纯 title 分组把模板标题下不同实体判为重复——**两轮事故**（09-06 与 09-13 反思 kb_merge）：moire 课题报告/版本页被并入 qgi（LLM 融合模式也被同名骗过）、6 个不同日期的讨论页被并成 stub。处置：①8+3 个受害文件从 git 历史恢复（02d65573 基线）②`detect_merge_pairs` 加 `_entity_key` 实体一致性过滤（文件名首段含数字=arXiv ID 同实体；纯字母首段拼第二段区分 general-moire vs general-quantum、讨论-20260619 vs 讨论-20260702）③修复后候选组归零验证（真重复 arXiv 组 09-06 已正确合并为 stub，模板组全部排除）
+- P1-3 引用降噪链路验证：`load_review_feedback_for_optimization` 确认评审团"引用降噪"策略文本已在注入链（qgi/key-transient 抽样注入 188-248 字符含策略）——周一 writer prompt 自动携带，无需改动
+- P1-5 保护簇定向补检索（4/4 成功）：少阿秒脉冲串/超快磁化/太赫兹谐波/时空涡旋各补 1 篇对口论文（Einstein-de Haas 超快磁化、Mott THG 等高相关）入库+挂簇，成员 2→3、保护状态自动解除、人工队列清零——下轮 topic_match 成员 ≥3 门槛已过，进入 new 评估（LLM 知识卡+方向相关+相似度三关）
+- 适配：test_stalled_clock_job_activity 用例 3 改净工时口径（140h 锚点，附"净工时"消息断言）
+- 验证：--module 全量 1679/1679 通过；受害文件恢复后 grep 无 merged_into/merged_from 残留
+
 ## v6.10.12 - 2026-09-13 周末输入/输出双向优化：borderline LLM 语义归簇 + 输出萃取链路加固
 
 - 背景（09-12/13 周末实测）：输入端三天 assigned=0——50 条摘要与 55 簇的纯 Jaccard（阈值 0.22）全失配，orphan 池膨胀至 471（42 天清理=知识流失），4 个保护簇等不到第 3 篇；输出端 daily 萃取 53 来源 0 概念 0 方法（output_jobs._llm_json 是弱版本地副本：无 prefer 标签→16384 放宽不生效、无围栏剥离降级、无截断报因，glm 空输出时段静默归零）

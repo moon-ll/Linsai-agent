@@ -316,43 +316,8 @@ def _check_proposals() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
         except Exception:
             pass
 
-        # v6.8.16 改进2: 停滞课题检测
-        # v6.8.27 修复: 旧版要求 done==0 才触发，但大多数停滞课题已有部分 done job
-        # 改为：只要 updated_at 超 48h 且当前还有 pending job（说明没跑完就卡了）
-        # v6.9.31 修复: 停滞时钟改用「job 级最后活动」（任一 job 的
-        # finished_at/started_at 最大值）——旧口径读 proposal 的 updated_at，
-        # 会被 repair 重置 / cron 失败记录 / stale 清理等非执行写入刷新，
-        # 掩盖真实停滞（08-21 bsv 实证：updated_at 距 26.1h、job 实际停滞
-        # 87.7h，48h 告警永不触发）。无 job 时间戳时回退 updated_at。
-        STALL_THRESHOLD_HOURS = 48
-        try:
-            job_activity = ""
-            for j in jobs:
-                t = j.get("finished_at") or j.get("started_at") or ""
-                if t > job_activity:
-                    job_activity = t
-            last_activity = job_activity or p.get("updated_at", "")
-            if last_activity:
-                last_dt = datetime.fromisoformat(last_activity.replace("Z", "+00:00"))
-                hours_since = (datetime.now(timezone.utc) - last_dt).total_seconds() // 3600
-                pending_count = total - done
-                if hours_since >= STALL_THRESHOLD_HOURS and pending_count > 0:
-                    anomalies.append({
-                        "type": "stalled",
-                        "proposal_id": pid,
-                        "hours": int(hours_since),
-                        "done": done,
-                        "total": total,
-                        "pending": pending_count,
-                        "message": (
-                            f"课题 {pid[:40]} 停滞 {int(hours_since)}h，"
-                            f"{done}/{total} job 完成，{pending_count} 个 pending 未执行。"
-                            f"建议检查 cron 是否正常或手动触发微调度器。"
-                        ),
-                    })
-        except Exception:
-            pass
-
+        # v6.10.13: 停滞检测抽为 _check_proposal_stall（周末宽限版）
+        _check_proposal_stall(pid, p, jobs, total, done, anomalies)
     # v6.8.27: 输入端熔断检测——从周末任务提升为每小时检查
     # 连续 2 周 weekend input 的 ideas_count=0 → input_pipeline_broken
     # v6.8.53: 数据源改读 weekend-pipeline.json 的 input job 结果。
@@ -394,6 +359,81 @@ def _check_proposals() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
         pass
 
     return stats, anomalies
+
+
+def _weekend_hours_between(last_dt, now) -> float:
+    """v6.10.13: 计算窗口内落在周末（周六/周日，本地时区）的小时数。
+
+    周末 worker 设计性暂停（v6.7.7+），课题 job 停在原地属预期——
+    停滞检测应扣除周末时段再比对阈值，否则每个周末都批量误报
+    （实测 09-13：8 条未解决告警中 5 条为周末设计性"停滞"）。
+    """
+    from datetime import timedelta
+    total = 0.0
+    cur = last_dt
+    guard = 0
+    while cur < now and guard < 400:
+        day_start = cur.replace(hour=0, minute=0, second=0, microsecond=0)
+        seg_end = min(day_start + timedelta(days=1), now)
+        try:
+            if cur.astimezone().weekday() >= 5:  # 周六=5 周日=6
+                total += (seg_end - cur).total_seconds() / 3600
+        except Exception:
+            break
+        cur = seg_end
+        guard += 1
+    return total
+
+
+def _check_proposal_stall(pid, p, jobs, total, done, anomalies):
+    """v6.8.16 改进2: 停滞课题检测。
+
+    v6.8.27 修复: 旧版要求 done==0 才触发，但大多数停滞课题已有部分 done job
+    改为：只要 updated_at 超 48h 且当前还有 pending job（说明没跑完就卡了）
+    v6.9.31 修复: 停滞时钟改用「job 级最后活动」（任一 job 的
+    finished_at/started_at 最大值）——旧口径读 proposal 的 updated_at，
+    会被 repair 重置 / cron 失败记录 / stale 清理等非执行写入刷新，
+    掩盖真实停滞（08-21 bsv 实证：updated_at 距 26.1h、job 实际停滞
+    87.7h，48h 告警永不触发）。无 job 时间戳时回退 updated_at。
+    v6.10.13: 周末宽限——停滞时钟扣除窗口内的周末小时（本地时区
+    周六/周日），周一恢复后真实停滞仍会触发（净工时口径）。
+    """
+    STALL_THRESHOLD_HOURS = 48
+    try:
+        job_activity = ""
+        for j in jobs:
+            t = j.get("finished_at") or j.get("started_at") or ""
+            if t > job_activity:
+                job_activity = t
+        last_activity = job_activity or p.get("updated_at", "")
+        if not last_activity:
+            return
+        last_dt = datetime.fromisoformat(last_activity.replace("Z", "+00:00"))
+        now = datetime.now(timezone.utc)
+        hours_since = (now - last_dt).total_seconds() // 3600
+        weekend_h = _weekend_hours_between(last_dt, now)
+        effective_h = max(0.0, hours_since - weekend_h)
+        pending_count = total - done
+        if effective_h >= STALL_THRESHOLD_HOURS and pending_count > 0:
+            anomalies.append({
+                "type": "stalled",
+                "proposal_id": pid,
+                "hours": int(hours_since),
+                "effective_hours": int(effective_h),
+                "weekend_exempt_hours": int(weekend_h),
+                "done": done,
+                "total": total,
+                "pending": pending_count,
+                "message": (
+                    f"课题 {pid[:40]} 停滞 {int(effective_h)}h（净工时，"
+                    f"周末豁免 {int(weekend_h)}h），"
+                    f"{done}/{total} job 完成，{pending_count} 个 pending 未执行。"
+                    f"建议检查 cron 是否正常或手动触发微调度器。"
+                ),
+            })
+    except Exception:
+        pass
+
 
 
 # 必须存在的 cron 前缀列表

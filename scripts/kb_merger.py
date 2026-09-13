@@ -51,10 +51,31 @@ _MERGE_LOG_DIR = PROJECT_ROOT / "memory" / "weekend-reflection"
 # ---------------------------------------------------------------------------
 
 
+def _entity_key(stem: str) -> str:
+    """v6.10.14: 提取文件名的实体标识键，用于排除"同名不同实体"误判。
+
+    真重复（同一 arXiv 论文双存）文件名共享 ID 首段：analyses/
+    2407.19609-attosecond-… vs papers/2407.19609。模板标题组则是不同
+    proposal_id/日期共享同名 title：reports/general-quantum-… vs
+    reports/general-moire-…、讨论-20260619-… vs 讨论-20260702-…。
+    规则：按 "-" 取首段；首段纯字母（无数字，如 general/讨论）时再拼
+    第二段——arXiv ID 首段含数字天然满足，模板组靠第二段区分。
+    """
+    parts = stem.split("-")
+    if len(parts) >= 2 and not any(c.isdigit() for c in parts[0]):
+        return f"{parts[0]}-{parts[1]}"
+    return parts[0]
+
+
 def detect_merge_pairs() -> List[Dict[str, Any]]:
-    """返回待合并组：[{title, paths}]（同名不同文件）。
+    """返回待合并组：[{title, paths}]（同名且同实体）。
 
     排除已是重定向 stub 的页面（frontmatter 含 merged_into）。
+    v6.10.14: 实体一致性过滤——同名组内文件名实体键不一致即"模板标题
+    下不同实体"（不同课题的 reports/versions 页、不同日期的讨论记录），
+    一律排除。实测两轮事故：09-06 与 09-13 kb_merge 把 moire 课题报告
+    并入 qgi、3+3 个不同日期讨论页并成 stub，纯 title 分组无法区分
+    "同一篇论文存两处"与"不同实体共用模板标题"。
     """
     from kb_health_weekend import _detect_duplicate_concepts
     from kb_wiki import get_wiki_page
@@ -64,6 +85,10 @@ def detect_merge_pairs() -> List[Dict[str, Any]]:
     for g in groups:
         live = [p for p in g["paths"] if not _is_stub(p, get_wiki_page)]
         if len(live) > 1:
+            from pathlib import Path as _P
+            keys = {_entity_key(_P(p).stem) for p in live}
+            if len(keys) > 1:
+                continue  # 同名不同实体（模板标题组），排除
             out.append({"title": g["title"], "paths": live})
     return out
 

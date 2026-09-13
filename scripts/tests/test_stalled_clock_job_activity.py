@@ -132,10 +132,12 @@ class StalledClockTests(TestSuite):
             "job 2h 前仍在完成（等待轮转聚焦）不应告警",
         )
 
-        # ── 用例 3：无 job 时间戳 → 回退 updated_at（50h）仍应告警 ──
+        # ── 用例 3：无 job 时间戳 → 回退 updated_at（净工时 >48h）应告警 ──
+        # v6.10.13: 140h 前距今扣除周末豁免后净工时 ~92h > 48h（周末无关
+        # 时间锚点，任何运行日均成立）
         self._install_fixture(
             proposal={"proposal_id": pid, "optimization_rounds": 0,
-                      "last_score": 0.5, "updated_at": _ts(50)},
+                      "last_score": 0.5, "updated_at": _ts(140)},
             jobs=[
                 {"job_id": f"{pid}-r1-critic", "status": "done",
                  "finished_at": "", "started_at": ""},
@@ -145,7 +147,12 @@ class StalledClockTests(TestSuite):
         )
         self.assert_eq(
             len(self._stalled_anomalies()), 1,
-            "无 job 时间戳时应回退 updated_at（50h > 48h 触发）",
+            "无 job 时间戳时应回退 updated_at（净工时 92h > 48h 触发）",
+        )
+        anomalies = self._stalled_anomalies()
+        self.assert_true(
+            anomalies and "净工时" in anomalies[0].get("message", ""),
+            "v6.10.13 告警消息应含净工时口径",
         )
 
         # ── 用例 4：job 停滞但无 pending → 不告警（轮次已收尾）──
