@@ -2,10 +2,13 @@
 title: "2026-2602_13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin"
 type: "papers"
 created: "2026-08-29T03:01:53Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:58Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2602.13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交变磁体中非相对论能带自旋劈裂的 ARPES 实验证据与对称性原理
@@ -143,5 +146,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

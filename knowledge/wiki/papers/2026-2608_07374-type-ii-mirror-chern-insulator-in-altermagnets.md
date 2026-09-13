@@ -2,10 +2,13 @@
 title: "2026-2608_07374-type-ii-mirror-chern-insulator-in-altermagnets"
 type: "papers"
 created: "2026-08-29T13:32:13Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:56:02Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2608.07374-type-ii-mirror-chern-insulator-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Type-II Mirror Chern Insulator in Altermagnets
@@ -73,5 +76,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

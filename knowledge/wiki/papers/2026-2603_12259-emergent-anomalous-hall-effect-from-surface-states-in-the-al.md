@@ -2,10 +2,13 @@
 title: "2026-2603_12259-emergent-anomalous-hall-effect-from-surface-states-in-the-al"
 type: "papers"
 created: "2026-08-29T11:46:20Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:59Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2603.12259-emergent-anomalous-hall-effect-from-surface-states-in-the-al.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交变磁体 MnTe 薄膜表面态涌现的反常霍尔效应
@@ -83,5 +86,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2021-2103_16228-self-probing-of-molecules-with-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T16:23:51Z"
-updated: "2026-08-30T04:53:54Z"
+updated: "2026-09-13T04:54:41Z"
 tags: []
-related: ["Corkum", "Lewenstein模型", "三步模型", "截止定律", "相位匹配", "高次谐波产生"]
+related: ["Corkum", "Lewenstein模型", "三步模型", "截止定律", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2103.16228-self-probing-of-molecules-with-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -249,4 +249,5 @@ $$d(t) = -i \int_0^t dt_i \int d^3p \, d_{rec}[p + A(t)] \exp[i S(p, t_i, t)] \t
 - [[截止定律]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

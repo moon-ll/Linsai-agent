@@ -2,10 +2,13 @@
 title: "2024-2412_12703-optical-detection-of-the-sliding-ferroelectric-switching-in"
 type: "papers"
 created: "2026-08-29T14:01:39Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:03Z"
+tags: []
+related: ["pump-probe"]
 source_raw: "2024-2412.12703-optical-detection-of-the-sliding-ferroelectric-switching-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Optical detection of the sliding ferroelectric switching in hBN with a WSe2 monolayer  
@@ -100,5 +103,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

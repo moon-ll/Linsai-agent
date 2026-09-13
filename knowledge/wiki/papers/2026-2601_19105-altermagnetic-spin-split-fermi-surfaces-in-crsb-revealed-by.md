@@ -2,9 +2,9 @@
 title: "2026-2601_19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by"
 type: "papers"
 created: "2026-08-29T04:28:44Z"
-updated: "2026-08-29T04:55:36Z"
+updated: "2026-09-12T04:55:58Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["arpes", "高次谐波产生"]
 source_raw: "2026-2601.19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,5 +99,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

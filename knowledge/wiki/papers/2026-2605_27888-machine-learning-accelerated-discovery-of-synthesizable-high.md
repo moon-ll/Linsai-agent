@@ -2,10 +2,13 @@
 title: "2026-2605_27888-machine-learning-accelerated-discovery-of-synthesizable-high"
 type: "papers"
 created: "2026-08-29T13:11:21Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:56:00Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2605.27888-machine-learning-accelerated-discovery-of-synthesizable-high.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Machine-learning-accelerated discovery of synthesizable high-temperature altermagnets with giant spin splitting
@@ -95,5 +98,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

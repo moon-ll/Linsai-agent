@@ -2,9 +2,9 @@
 title: "论文精读：No-Collapse Accurate Quantum Feedback Control via Conditional State Tomography（条件态层析实现无坍缩量子反馈控制）"
 type: "papers"
 created: "2026-08-15T22:29:10Z"
-updated: "2026-08-15T22:29:10Z"
+updated: "2026-09-10T04:56:32Z"
 tags: ["论文精读", "量子反馈控制", "条件态层析", "弱测量", "测量反作用", "测量噪声", "量子态估计"]
-related: ["弱测量与量子轨迹", "强场波包动力学", "相干控制", "瞬态量子相位", "量子层析", "闭环学习控制"]
+related: ["key-transient-quantum-phase-optical-20260726", "弱测量与量子轨迹", "强场波包动力学", "相干控制", "瞬态量子相位", "量子层析", "闭环学习控制"]
 source_raw: "2023-2301.07254-no-collapse-accurate-quantum-feedback-control-via-conditiona.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -42,6 +42,7 @@ Borah 和 Sarma 的思路是：不去做投影式的“强问询”，而是从�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[弱测量与量子轨迹]]
 - [[强场波包动力学]]
 - [[相干控制]]

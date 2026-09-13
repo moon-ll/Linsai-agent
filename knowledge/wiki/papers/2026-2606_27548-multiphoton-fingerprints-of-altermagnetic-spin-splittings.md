@@ -2,9 +2,9 @@
 title: "Multiphoton Fingerprints of Altermagnetic Spin Splittings"
 type: "papers"
 created: "2026-08-28T11:25:41Z"
-updated: "2026-08-29T10:53:43Z"
+updated: "2026-09-12T10:56:07Z"
 tags: ["altermagnetism", "multiphoton", "nonlinear-optics", "spin-splitting", "symmetry-selection", "ultrafast-probe"]
-related: ["2606.27548", "MnPS3", "Rashba-spin-orbit", "d-wave-spin-splitting", "general-berry-mnps3-rashba-20260816", "order-parameter-readout", "polarization-resolved-NLO", "two-photon-absorption"]
+related: ["2606.27548", "MnPS3", "Rashba-spin-orbit", "d-wave-spin-splitting", "general-berry-mnps3-rashba-20260816", "order-parameter-readout", "polarization-resolved-NLO", "pump-probe", "two-photon-absorption"]
 source_raw: "2026-2606.27548-multiphoton-fingerprints-of-altermagnetic-spin-splittings.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -69,5 +69,6 @@ review_status: "pending"
 - [[general-berry-mnps3-rashba-20260816]]
 - [[order-parameter-readout]]
 - [[polarization-resolved-NLO]]
+- [[pump-probe]]
 - [[two-photon-absorption]]
 <!-- /linsai-wikilinks -->

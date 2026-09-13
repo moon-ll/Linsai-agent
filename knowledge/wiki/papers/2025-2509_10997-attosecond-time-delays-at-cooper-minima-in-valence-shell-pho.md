@@ -2,9 +2,9 @@
 title: "2025-2509_10997-attosecond-time-delays-at-cooper-minima-in-valence-shell-pho"
 type: "papers"
 created: "2026-08-29T09:30:50Z"
-updated: "2026-08-29T10:53:40Z"
+updated: "2026-09-13T04:54:46Z"
 tags: []
-related: ["阿秒条纹相机", "高次谐波产生"]
+related: ["阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.10997-attosecond-time-delays-at-cooper-minima-in-valence-shell-pho.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,4 +115,5 @@ digest_level: "fulltext"
 
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

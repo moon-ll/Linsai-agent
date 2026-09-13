@@ -2,9 +2,9 @@
 title: "2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w"
 type: "papers"
 created: "2026-09-03T10:55:05Z"
-updated: "2026-09-03T10:55:13Z"
+updated: "2026-09-09T04:55:54Z"
 tags: []
-related: ["2503.21549", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
+related: ["2503.21549", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2503.21549-amplifying-solid-state-high-harmonic-generations-w.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,6 +62,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[2503.21549]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[相位匹配]]

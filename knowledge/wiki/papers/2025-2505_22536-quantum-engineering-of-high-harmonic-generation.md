@@ -2,9 +2,9 @@
 title: "2025-2505_22536-quantum-engineering-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T02:34:18Z"
-updated: "2026-09-03T04:53:24Z"
+updated: "2026-09-13T04:54:44Z"
 tags: []
-related: ["2505.22536", "Quantum engineering of high harmonic generation", "三步模型", "相位匹配", "高次谐波产生"]
+related: ["2505.22536", "Quantum engineering of high harmonic generation", "三步模型", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.22536-quantum-engineering-of-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -218,4 +218,5 @@ QSHHG 本质上是强场过程，与我们关注的强场驱动 HHG 直接接口
 - [[三步模型]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2024-2402_14321-non-relativistic-spin-splitting-in-compensated-magnets-that"
 type: "papers"
 created: "2026-08-29T04:51:14Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:52Z"
+tags: []
+related: ["arpes"]
 source_raw: "2024-2402.14321-non-relativistic-spin-splitting-in-compensated-magnets-that.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Non-relativistic spin splitting in compensated magnets that are not altermagnets
@@ -65,5 +68,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

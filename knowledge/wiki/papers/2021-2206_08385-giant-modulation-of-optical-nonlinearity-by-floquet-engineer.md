@@ -2,9 +2,9 @@
 title: "2021-2206_08385-giant-modulation-of-optical-nonlinearity-by-floquet-engineer"
 type: "papers"
 created: "2026-08-29T02:44:14Z"
-updated: "2026-08-29T04:55:26Z"
+updated: "2026-09-13T04:54:41Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2206.08385-giant-modulation-of-optical-nonlinearity-by-floquet-engineer.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,4 +85,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

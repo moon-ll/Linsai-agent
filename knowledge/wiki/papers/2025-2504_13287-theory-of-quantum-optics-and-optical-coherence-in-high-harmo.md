@@ -2,9 +2,9 @@
 title: "2025-2504_13287-theory-of-quantum-optics-and-optical-coherence-in-high-harmo"
 type: "papers"
 created: "2026-08-29T03:07:59Z"
-updated: "2026-08-29T04:55:31Z"
+updated: "2026-09-13T04:54:44Z"
 tags: []
-related: ["2504.13287", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["2504.13287", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.13287-theory-of-quantum-optics-and-optical-coherence-in-high-harmo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -209,4 +209,5 @@ $$g^{(2)}(0) < 1$$
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_02393-floquet-spin-group-framework-and-its-application-to-light-ta"
 type: "papers"
 created: "2026-08-29T05:23:56Z"
-updated: "2026-08-29T10:53:43Z"
+updated: "2026-09-12T10:56:07Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["arpes", "pump-probe", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2608.02393-floquet-spin-group-framework-and-its-application-to-light-ta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,6 +102,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
+- [[pump-probe]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

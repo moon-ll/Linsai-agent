@@ -2,9 +2,9 @@
 title: "2020-2011_11079-low-frequency-and-moiré-floquet-engineering-a-review"
 type: "papers"
 created: "2026-08-29T10:12:36Z"
-updated: "2026-08-29T10:53:35Z"
+updated: "2026-09-13T04:54:41Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["arpes", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2011.11079-low-frequency-and-moiré-floquet-engineering-a-review.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -147,6 +147,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

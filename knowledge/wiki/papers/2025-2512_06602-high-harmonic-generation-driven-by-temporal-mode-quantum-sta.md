@@ -2,9 +2,9 @@
 title: "High-harmonic generation driven by temporal-mode quantum states of light"
 type: "papers"
 created: "2026-08-28T11:30:45Z"
-updated: "2026-08-29T04:55:34Z"
+updated: "2026-09-09T04:55:54Z"
 tags: ["HHG", "量子光", "时间模式", "半经典极限", "Husimi分布", "强场超快"]
-related: ["2512.06602", "BSV驱动HHG", "半经典极限", "腔增强HHG", "量子优势强场过程"]
+related: ["2512.06602", "BSV驱动HHG", "general-bsv-driven-hhg-quantum-20260726", "半经典极限", "腔增强HHG", "量子优势强场过程"]
 source_raw: "2025-2512.06602-high-harmonic-generation-driven-by-temporal-mode-quantum-sta.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -76,6 +76,7 @@ review_status: "pending"
 
 - [[2512.06602]]
 - [[BSV驱动HHG]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[半经典极限]]
 - [[腔增强HHG]]
 - [[量子优势强场过程]]

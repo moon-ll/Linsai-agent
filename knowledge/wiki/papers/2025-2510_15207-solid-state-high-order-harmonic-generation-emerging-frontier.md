@@ -2,9 +2,9 @@
 title: "2025-2510_15207-solid-state-high-order-harmonic-generation-emerging-frontier"
 type: "papers"
 created: "2026-08-29T02:31:31Z"
-updated: "2026-08-29T04:55:33Z"
+updated: "2026-09-13T04:54:46Z"
 tags: []
-related: ["2510.15207", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "相位匹配", "高次谐波产生"]
+related: ["2510.15207", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.15207-solid-state-high-order-harmonic-generation-emerging-frontier.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -269,4 +269,5 @@ digest_level: "fulltext"
 - [[拓扑绝缘体]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

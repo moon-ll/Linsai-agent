@@ -2,10 +2,13 @@
 title: "2025-2502_16141-a-hybrid-neural-architecture-online-attosecond-x-ray-charact"
 type: "papers"
 created: "2026-08-29T07:15:14Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:04Z"
+tags: []
+related: ["pump-probe"]
 source_raw: "2025-2502.16141-a-hybrid-neural-architecture-online-attosecond-x-ray-charact.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 面向高重频 XFEL 的混合神经网络在线阿秒 X 射线表征
@@ -88,5 +91,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2604_22751-correlated-quantum-dephasometry-symmetry-resolved-noise-spec"
 type: "papers"
 created: "2026-08-29T10:34:25Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:59Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2604.22751-correlated-quantum-dephasometry-symmetry-resolved-noise-spec.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Correlated Quantum Dephasometry: Symmetry-Resolved Noise Spectroscopy of Two-Dimensional Superconductors and Altermagnets
@@ -50,5 +53,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

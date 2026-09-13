@@ -2,9 +2,9 @@
 title: "2025-2511_01094-exposing-altermagnetism-through-momentum-density-spectroscop"
 type: "papers"
 created: "2026-08-29T07:02:50Z"
-updated: "2026-08-29T10:53:40Z"
+updated: "2026-09-13T04:54:46Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["arpes", "pump-probe", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.01094-exposing-altermagnetism-through-momentum-density-spectroscop.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,5 +126,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
+- [[pump-probe]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

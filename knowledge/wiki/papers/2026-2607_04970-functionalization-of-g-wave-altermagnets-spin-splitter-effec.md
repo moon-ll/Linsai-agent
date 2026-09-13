@@ -2,9 +2,9 @@
 title: "2026-2607_04970-functionalization-of-g-wave-altermagnets-spin-splitter-effec"
 type: "papers"
 created: "2026-08-29T11:56:03Z"
-updated: "2026-08-30T04:54:01Z"
+updated: "2026-09-12T04:56:01Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["arpes", "拓扑绝缘体"]
 source_raw: "2026-2607.04970-functionalization-of-g-wave-altermagnets-spin-splitter-effec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -67,5 +67,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

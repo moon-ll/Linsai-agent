@@ -2,10 +2,13 @@
 title: "2025-2501_12641-giant-third-order-nonlinearity-induced-by-the-quantum-metric"
 type: "papers"
 created: "2026-08-29T04:06:43Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:54Z"
+tags: []
+related: ["arpes"]
 source_raw: "2025-2501.12641-giant-third-order-nonlinearity-induced-by-the-quantum-metric.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Giant Third-Order Nonlinearity Induced by the Quantum Metric Quadrupole in Few-Layer WTe2
@@ -99,5 +102,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2601_02481-an-altermagnetic-materials-library-in-intercalated-transitio"
 type: "papers"
 created: "2026-08-29T11:20:11Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:58Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2601.02481-an-altermagnetic-materials-library-in-intercalated-transitio.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 插层过渡金属硫族化合物中的交变磁材料库
@@ -65,5 +68,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

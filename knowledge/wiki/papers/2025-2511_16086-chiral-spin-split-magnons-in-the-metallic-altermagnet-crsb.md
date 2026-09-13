@@ -2,10 +2,13 @@
 title: "2025-2511_16086-chiral-spin-split-magnons-in-the-metallic-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T09:51:11Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:05Z"
+tags: []
+related: ["pump-probe"]
 source_raw: "2025-2511.16086-chiral-spin-split-magnons-in-the-metallic-altermagnet-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Chiral Spin-Split Magnons in the Metallic Altermagnet CrSb
@@ -120,5 +123,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

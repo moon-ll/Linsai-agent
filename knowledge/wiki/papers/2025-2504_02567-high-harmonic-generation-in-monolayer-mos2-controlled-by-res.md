@@ -2,9 +2,9 @@
 title: "2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res"
 type: "papers"
 created: "2026-08-29T09:36:25Z"
-updated: "2026-08-29T10:53:38Z"
+updated: "2026-09-13T04:54:44Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["2504.02567", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,5 +78,7 @@ HHG 已被用于探测能带结构、Berry 曲率、拓扑表面态、光诱导�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2504.02567]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2024-2409_12501-magnetostatic-effect-on-spin-dynamics-properties-in-antiferr"
 type: "papers"
 created: "2026-08-29T08:15:33Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:03Z"
+tags: []
+related: ["pump-probe"]
 source_raw: "2024-2409.12501-magnetostatic-effect-on-spin-dynamics-properties-in-antiferr.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # CrSBr 中磁静力学效应对自旋动力学的影响
@@ -78,5 +81,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

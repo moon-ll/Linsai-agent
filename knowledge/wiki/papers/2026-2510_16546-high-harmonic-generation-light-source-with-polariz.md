@@ -2,9 +2,9 @@
 title: "2026-2510_16546-high-harmonic-generation-light-source-with-polariz"
 type: "papers"
 created: "2026-08-29T14:20:31Z"
-updated: "2026-08-30T04:53:58Z"
+updated: "2026-09-12T04:55:58Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["2510.16546", "arpes", "拓扑绝缘体"]
 source_raw: "2026-2510.16546-high-harmonic-generation-light-source-with-polariz.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,5 +129,7 @@ TrARPES 是捕获量子材料超快动力学的主流技术，过去二十年仪
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.16546]]
+- [[arpes]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2022-2206_12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon"
 type: "papers"
 created: "2026-08-29T12:09:28Z"
-updated: "2026-08-30T04:53:54Z"
+updated: "2026-09-13T04:54:41Z"
 tags: []
-related: ["FROG", "RABBITT", "相位匹配", "高次谐波产生"]
+related: ["FROG", "RABBITT", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -215,4 +215,5 @@ HHG产生过程中，电子在能带中的动力学编码了能带结构信息�
 - [[RABBITT]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

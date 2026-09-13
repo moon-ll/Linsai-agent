@@ -2,10 +2,13 @@
 title: "2025-2506_07703-d-wave-flat-fermi-surface-in-altermagnets-enables-maximum-ch"
 type: "papers"
 created: "2026-08-29T12:50:36Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:55Z"
+tags: []
+related: ["arpes"]
 source_raw: "2025-2506.07703-d-wave-flat-fermi-surface-in-altermagnets-enables-maximum-ch.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # d-Wave Flat Fermi Surface in Altermagnets Enables Maximum Charge-to-Spin Conversion
@@ -53,5 +56,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

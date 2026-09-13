@@ -2,10 +2,13 @@
 title: "2026-2607_07334-spin-polarized-electron-transport-for-the-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:44:52Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:56:01Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2607.07334-spin-polarized-electron-transport-for-the-altermagnet-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Spin-polarized electron transport for the altermagnet CrSb
@@ -67,5 +70,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

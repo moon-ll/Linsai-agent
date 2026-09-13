@@ -2,9 +2,9 @@
 title: "2026-2604_07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the"
 type: "papers"
 created: "2026-08-29T03:54:32Z"
-updated: "2026-08-29T04:55:36Z"
+updated: "2026-09-13T04:54:48Z"
 tags: []
-related: ["Phonon-driven decoherence of high-harmonic generation in the solid-state", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["Phonon-driven decoherence of high-harmonic generation in the solid-state", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,4 +85,5 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

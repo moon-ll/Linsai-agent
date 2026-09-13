@@ -2,9 +2,9 @@
 title: "2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri"
 type: "papers"
 created: "2026-08-29T05:22:03Z"
-updated: "2026-08-29T10:53:36Z"
+updated: "2026-09-13T04:54:42Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["arpes", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2302.04127-high-harmonic-generation-with-a-twist-all-optical-characteri.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,5 +97,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2506_14215-isostructural-electronic-transition-in-mos2-probed-by-solid"
 type: "papers"
 created: "2026-08-29T08:48:17Z"
-updated: "2026-08-29T10:53:39Z"
+updated: "2026-09-12T04:55:55Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["arpes", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2025-2506.14215-isostructural-electronic-transition-in-mos2-probed-by-solid.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -67,6 +67,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]

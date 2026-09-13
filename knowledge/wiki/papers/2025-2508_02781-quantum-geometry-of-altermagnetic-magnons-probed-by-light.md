@@ -2,9 +2,9 @@
 title: "2025-2508_02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light"
 type: "papers"
 created: "2026-08-29T05:53:29Z"
-updated: "2026-08-29T10:53:40Z"
+updated: "2026-09-13T04:54:45Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,4 +81,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

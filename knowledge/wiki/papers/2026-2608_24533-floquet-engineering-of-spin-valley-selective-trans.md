@@ -2,10 +2,13 @@
 title: "2026-2608_24533-floquet-engineering-of-spin-valley-selective-trans"
 type: "papers"
 created: "2026-08-30T08:33:35Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:56:03Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2608.24533-floquet-engineering-of-spin-valley-selective-trans.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Floquet 工程调控 Jacutingaite 中的自旋-能谷选择性输运
@@ -168,5 +171,5 @@ Jacutingaite 的 Kane-Mele 形式 ηs_z λ_so 把自旋和能谷绑定，允许�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

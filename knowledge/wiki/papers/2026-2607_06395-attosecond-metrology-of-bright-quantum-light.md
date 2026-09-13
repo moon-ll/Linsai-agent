@@ -2,9 +2,9 @@
 title: "2026-2607_06395-attosecond-metrology-of-bright-quantum-light"
 type: "papers"
 created: "2026-08-29T14:48:28Z"
-updated: "2026-08-30T04:54:01Z"
+updated: "2026-09-11T04:53:46Z"
 tags: []
-related: ["Attosecond metrology of bright quantum light", "固体高次谐波"]
+related: ["2607.06395", "Attosecond metrology of bright quantum light", "固体高次谐波"]
 source_raw: "2026-2607.06395-attosecond-metrology-of-bright-quantum-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,6 +151,7 @@ BSV 场的 streaking trace 显示：
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.06395]]
 - [[Attosecond metrology of bright quantum light]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

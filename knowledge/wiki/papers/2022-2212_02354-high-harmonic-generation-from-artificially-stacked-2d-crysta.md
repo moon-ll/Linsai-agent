@@ -2,9 +2,9 @@
 title: "2022-2212_02354-high-harmonic-generation-from-artificially-stacked-2d-crysta"
 type: "papers"
 created: "2026-08-29T08:09:55Z"
-updated: "2026-08-29T10:53:35Z"
+updated: "2026-09-09T04:55:52Z"
 tags: []
-related: ["相位匹配"]
+related: ["general-moire-strong-field-probe-20260726", "相位匹配"]
 source_raw: "2022-2212.02354-high-harmonic-generation-from-artificially-stacked-2d-crysta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,5 +79,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-moire-strong-field-probe-20260726]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

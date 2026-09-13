@@ -2,9 +2,9 @@
 title: "2020-2005_01718-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g"
 type: "papers"
 created: "2026-08-29T09:07:53Z"
-updated: "2026-08-29T10:53:35Z"
+updated: "2026-09-13T04:54:41Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2005.01718-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,4 +103,5 @@ digest_level: "fulltext"
 
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

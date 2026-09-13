@@ -2,9 +2,9 @@
 title: "2025-2504_14758-unveiling-fine-structure-and-energy-driven-transition-of-pho"
 type: "papers"
 created: "2026-08-29T06:10:59Z"
-updated: "2026-08-29T10:53:38Z"
+updated: "2026-09-12T04:55:54Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["arpes", "固体高次谐波"]
 source_raw: "2025-2504.14758-unveiling-fine-structure-and-energy-driven-transition-of-pho.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -73,5 +73,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

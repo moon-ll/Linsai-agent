@@ -2,10 +2,13 @@
 title: "2026-2605_25128-harmonic-hierarchy-of-altermagnetic-spin-splitting-from-symm"
 type: "papers"
 created: "2026-08-29T08:29:54Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:56:00Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2605.25128-harmonic-hierarchy-of-altermagnetic-spin-splitting-from-symm.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Harmonic Hierarchy of Altermagnetic Spin Splitting from Symmetry-Adapted Wavefunctions
@@ -86,5 +89,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

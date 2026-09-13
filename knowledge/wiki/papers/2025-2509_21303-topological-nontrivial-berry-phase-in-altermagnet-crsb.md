@@ -2,9 +2,9 @@
 title: "2025-2509_21303-topological-nontrivial-berry-phase-in-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:40:18Z"
-updated: "2026-08-29T10:53:40Z"
+updated: "2026-09-12T04:55:56Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["arpes", "固体高次谐波"]
 source_raw: "2025-2509.21303-topological-nontrivial-berry-phase-in-altermagnet-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,5 +108,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2512_16892-machine-learning-assisted-high-throughput-prediction-of-moir"
 type: "papers"
 created: "2026-08-29T06:52:26Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:57Z"
+tags: []
+related: ["arpes"]
 source_raw: "2025-2512.16892-machine-learning-assisted-high-throughput-prediction-of-moir.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Machine learning assisted high throughput prediction of moiré materials
@@ -62,5 +65,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

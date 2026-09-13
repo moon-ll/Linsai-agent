@@ -2,9 +2,9 @@
 title: "2026-2012_09528-in-situ-sub-50-attosecond-active-stabilization-of-the-delay"
 type: "papers"
 created: "2026-08-29T04:38:05Z"
-updated: "2026-08-29T04:55:35Z"
+updated: "2026-09-12T10:56:06Z"
 tags: []
-related: ["2012.09528", "FROG", "三步模型", "固体高次谐波"]
+related: ["2012.09528", "FROG", "pump-probe", "三步模型", "固体高次谐波"]
 source_raw: "2026-2012.09528-in-situ-sub-50-attosecond-active-stabilization-of-the-delay.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,6 +186,7 @@ IR 和 XUV 同时聚焦到 TOF-MBES 的灵敏区域。在激光修饰的电离�
 
 - [[2012.09528]]
 - [[FROG]]
+- [[pump-probe]]
 - [[三步模型]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

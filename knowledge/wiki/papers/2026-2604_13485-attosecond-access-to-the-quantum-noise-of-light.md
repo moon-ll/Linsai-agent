@@ -2,9 +2,9 @@
 title: "Attosecond Access to the Quantum Noise of Light — 精读笔记"
 type: "papers"
 created: "2026-08-28T11:48:25Z"
-updated: "2026-08-29T04:55:36Z"
+updated: "2026-09-11T04:53:46Z"
 tags: ["强场超快", "阿秒计量", "压缩光", "量子光场表征", "亚周期分辨"]
-related: ["attosecond streaking", "bright squeezed vacuum", "general-attosecond-streaking-20260822", "squeezed light in strong-field physics", "sub-cycle quantum metrology"]
+related: ["2604.13485", "attosecond streaking", "bright squeezed vacuum", "general-attosecond-streaking-20260822", "squeezed light in strong-field physics", "sub-cycle quantum metrology"]
 source_raw: "2026-2604.13485-attosecond-access-to-the-quantum-noise-of-light.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -76,6 +76,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.13485]]
 - [[attosecond streaking]]
 - [[bright squeezed vacuum]]
 - [[general-attosecond-streaking-20260822]]

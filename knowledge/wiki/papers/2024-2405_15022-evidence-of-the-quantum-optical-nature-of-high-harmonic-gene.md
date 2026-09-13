@@ -2,9 +2,9 @@
 title: "2024-2405_15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T13:06:38Z"
-updated: "2026-08-30T04:53:54Z"
+updated: "2026-09-13T04:54:42Z"
 tags: []
-related: ["2405.15022", "三步模型", "高次谐波产生"]
+related: ["2405.15022", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2405.15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -250,4 +250,5 @@ $$\hat{H}_I(t) \supset \cos\left(\frac{\pi\tilde{A}_L}{K_c}\right) \cdot \tilde{
 - [[2405.15022]]
 - [[三步模型]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

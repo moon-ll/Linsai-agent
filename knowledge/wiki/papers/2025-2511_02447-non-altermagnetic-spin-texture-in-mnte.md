@@ -2,10 +2,13 @@
 title: "2025-2511_02447-non-altermagnetic-spin-texture-in-mnte"
 type: "papers"
 created: "2026-08-29T06:43:03Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:05Z"
+tags: []
+related: ["arpes", "pump-probe"]
 source_raw: "2025-2511.02447-non-altermagnetic-spin-texture-in-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Non-altermagnetic spin texture in MnTe
@@ -99,5 +102,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

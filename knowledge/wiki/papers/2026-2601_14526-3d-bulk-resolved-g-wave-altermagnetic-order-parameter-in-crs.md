@@ -2,10 +2,13 @@
 title: "2026-2601_14526-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs"
 type: "papers"
 created: "2026-08-29T02:32:46Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:58Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2601.14526-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 三维体分辨测定 CrSb 中 g-wave 交变磁序参量
@@ -52,5 +55,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

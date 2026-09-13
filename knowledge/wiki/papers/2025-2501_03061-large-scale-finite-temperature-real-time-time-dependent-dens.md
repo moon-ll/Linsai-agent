@@ -2,9 +2,9 @@
 title: "2025-2501_03061-large-scale-finite-temperature-real-time-time-dependent-dens"
 type: "papers"
 created: "2026-08-29T07:33:05Z"
-updated: "2026-08-29T10:53:38Z"
+updated: "2026-09-09T04:55:53Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["general-moire-strong-field-probe-20260726", "固体高次谐波"]
 source_raw: "2025-2501.03061-large-scale-finite-temperature-real-time-time-dependent-dens.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -72,5 +72,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

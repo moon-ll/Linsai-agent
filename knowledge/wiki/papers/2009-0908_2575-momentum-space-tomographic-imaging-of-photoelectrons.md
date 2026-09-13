@@ -2,9 +2,9 @@
 title: "2009-0908_2575-momentum-space-tomographic-imaging-of-photoelectrons"
 type: "papers"
 created: "2026-08-29T16:30:03Z"
-updated: "2026-08-30T04:53:52Z"
+updated: "2026-09-12T04:55:51Z"
 tags: []
-related: ["Corkum", "VMI"]
+related: ["Corkum", "VMI", "arpes"]
 source_raw: "2009-0908.2575-momentum-space-tomographic-imaging-of-photoelectrons.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -73,4 +73,5 @@ digest_level: "fulltext"
 
 - [[Corkum]]
 - [[VMI]]
+- [[arpes]]
 <!-- /linsai-wikilinks -->

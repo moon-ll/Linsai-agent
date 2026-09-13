@@ -2,9 +2,9 @@
 title: "2023-2309_16313-strong-field-bloch-electron-interferometry-for-band-structur"
 type: "papers"
 created: "2026-08-29T07:35:10Z"
-updated: "2026-08-29T10:53:36Z"
+updated: "2026-09-12T04:55:52Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["arpes", "拓扑绝缘体"]
 source_raw: "2023-2309.16313-strong-field-bloch-electron-interferometry-for-band-structur.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,5 +82,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

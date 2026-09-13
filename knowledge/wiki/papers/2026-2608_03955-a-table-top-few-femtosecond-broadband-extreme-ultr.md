@@ -2,9 +2,9 @@
 title: "桌面级低温宽带XUV吸收光谱仪（c-UBXAS）—— 几飞秒时间分辨与20 K低温"
 type: "papers"
 created: "2026-09-04T04:52:32Z"
-updated: "2026-09-04T04:54:13Z"
+updated: "2026-09-12T10:56:07Z"
 tags: ["XUV吸收光谱", "高次谐波", "固体HHG", "低温技术", "强关联体系", "飞秒时间分辨", "量子材料"]
-related: ["FROG", "XUV吸收光谱", "cryogenic UBXAS", "van der Waals多铁", "元素特异性探测", "强关联材料非平衡动力学", "相位匹配", "高次谐波产生"]
+related: ["FROG", "XUV吸收光谱", "cryogenic UBXAS", "pump-probe", "van der Waals多铁", "元素特异性探测", "强关联材料非平衡动力学", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2608.03955-a-table-top-few-femtosecond-broadband-extreme-ultr.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -102,6 +102,7 @@ sub-10 fs IRF的实验窗口非常关键——它能区分：
 - [[FROG]]
 - [[XUV吸收光谱]]
 - [[cryogenic UBXAS]]
+- [[pump-probe]]
 - [[van der Waals多铁]]
 - [[元素特异性探测]]
 - [[强关联材料非平衡动力学]]

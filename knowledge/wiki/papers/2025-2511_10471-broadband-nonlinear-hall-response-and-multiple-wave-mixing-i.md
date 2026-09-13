@@ -2,10 +2,13 @@
 title: "2025-2511_10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i"
 type: "papers"
 created: "2026-08-29T05:33:34Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:57Z"
+tags: []
+related: ["arpes"]
 source_raw: "2025-2511.10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Broadband nonlinear Hall response and multiple wave mixing in a room temperature altermagnet
@@ -86,5 +89,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

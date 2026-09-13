@@ -2,9 +2,9 @@
 title: "用强度测量与后选择实现光的量子态工程"
 type: "papers"
 created: "2026-08-28T11:28:00Z"
-updated: "2026-08-28T11:28:00Z"
+updated: "2026-09-09T04:55:53Z"
 tags: ["量子态工程", "猫态", "后选择", "强场物理", "量子光", "光强测量"]
-related: ["BSV-driven HHG", "光学猫态制备", "后选择测量", "强场量子光学"]
+related: ["BSV-driven HHG", "general-bsv-driven-hhg-quantum-20260726", "光学猫态制备", "后选择测量", "强场量子光学"]
 source_raw: "2024-2409.02016-quantum-state-engineering-of-light-using-intensity-measureme.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -58,6 +58,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[BSV-driven HHG]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[光学猫态制备]]
 - [[后选择测量]]
 - [[强场量子光学]]

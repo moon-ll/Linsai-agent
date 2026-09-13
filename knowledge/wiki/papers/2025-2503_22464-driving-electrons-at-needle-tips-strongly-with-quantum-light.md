@@ -2,9 +2,9 @@
 title: "2025-2503_22464-driving-electrons-at-needle-tips-strongly-with-quantum-light"
 type: "papers"
 created: "2026-08-29T04:21:44Z"
-updated: "2026-08-29T04:55:30Z"
+updated: "2026-09-09T04:55:53Z"
 tags: []
-related: ["三步模型"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "三步模型"]
 source_raw: "2025-2503.22464-driving-electrons-at-needle-tips-strongly-with-quantum-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,5 +83,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[三步模型]]
 <!-- /linsai-wikilinks -->

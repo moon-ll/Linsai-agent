@@ -2,9 +2,9 @@
 title: "交磁体中自旋劈裂的光学控制"
 type: "papers"
 created: "2026-08-28T10:31:32Z"
-updated: "2026-08-29T10:53:37Z"
+updated: "2026-09-12T04:55:53Z"
 tags: ["交磁体", "超快磁学", "光控自旋", "实时TDDFT", "强场超快"]
-related: ["2409.17718", "Berry曲率反常", "Rashba自旋轨道耦合", "altermagnet交磁体", "general-berry-mnps3-rashba-20260816", "全光学开关", "自旋劈裂调控"]
+related: ["2409.17718", "Berry曲率反常", "Rashba自旋轨道耦合", "altermagnet交磁体", "arpes", "general-berry-mnps3-rashba-20260816", "全光学开关", "自旋劈裂调控"]
 source_raw: "2024-2409.17718-optical-control-of-spin-splitting-in-an-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -62,6 +62,7 @@ Rajpurohit 等人用实时含时模拟（很可能是 rt-TDDFT 或类似的少�
 - [[Berry曲率反常]]
 - [[Rashba自旋轨道耦合]]
 - [[altermagnet交磁体]]
+- [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[全光学开关]]
 - [[自旋劈裂调控]]

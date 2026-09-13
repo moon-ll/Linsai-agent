@@ -2,9 +2,9 @@
 title: "2025-2505_09084-polarization-switching-in-sliding-ferroelectrics-the-roles-o"
 type: "papers"
 created: "2026-08-29T11:47:35Z"
-updated: "2026-08-30T04:53:56Z"
+updated: "2026-09-13T04:54:44Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.09084-polarization-switching-in-sliding-ferroelectrics-the-roles-o.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,4 +78,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

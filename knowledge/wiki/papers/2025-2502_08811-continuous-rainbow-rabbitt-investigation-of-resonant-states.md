@@ -2,9 +2,9 @@
 title: "2025-2502_08811-continuous-rainbow-rabbitt-investigation-of-resonant-states"
 type: "papers"
 created: "2026-08-29T12:07:32Z"
-updated: "2026-08-30T04:53:55Z"
+updated: "2026-09-12T04:55:54Z"
 tags: []
-related: ["RABBITT"]
+related: ["RABBITT", "arpes"]
 source_raw: "2025-2502.08811-continuous-rainbow-rabbitt-investigation-of-resonant-states.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -153,4 +153,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[RABBITT]]
+- [[arpes]]
 <!-- /linsai-wikilinks -->

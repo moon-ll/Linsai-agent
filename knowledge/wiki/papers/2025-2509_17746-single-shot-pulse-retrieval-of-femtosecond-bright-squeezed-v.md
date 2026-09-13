@@ -2,9 +2,9 @@
 title: "2025-2509_17746-single-shot-pulse-retrieval-of-femtosecond-bright-squeezed-v"
 type: "papers"
 created: "2026-08-29T04:39:22Z"
-updated: "2026-08-29T04:55:33Z"
+updated: "2026-09-12T10:56:05Z"
 tags: []
-related: ["FROG", "相位匹配"]
+related: ["FROG", "pump-probe", "相位匹配"]
 source_raw: "2025-2509.17746-single-shot-pulse-retrieval-of-femtosecond-bright-squeezed-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,5 +129,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[FROG]]
+- [[pump-probe]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

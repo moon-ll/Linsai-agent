@@ -2,9 +2,9 @@
 title: "2026-2604_10304-probing-lattice-fluctuations-using-solid-state-high-harmonic"
 type: "papers"
 created: "2026-08-29T03:33:23Z"
-updated: "2026-08-29T04:55:36Z"
+updated: "2026-09-13T04:54:48Z"
 tags: []
-related: ["Probing lattice fluctuations using solid-state high-harmonic spectroscopy", "三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["Probing lattice fluctuations using solid-state high-harmonic spectroscopy", "三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.10304-probing-lattice-fluctuations-using-solid-state-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -222,4 +222,5 @@ Re₆Se₈Cl₂ 的化学式为 Re₆Se₈Cl₂，是一种层状范德华半导
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

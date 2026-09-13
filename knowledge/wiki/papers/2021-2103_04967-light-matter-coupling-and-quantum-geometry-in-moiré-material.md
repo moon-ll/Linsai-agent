@@ -2,9 +2,9 @@
 title: "2021-2103_04967-light-matter-coupling-and-quantum-geometry-in-moiré-material"
 type: "papers"
 created: "2026-08-29T08:59:31Z"
-updated: "2026-08-29T10:53:35Z"
+updated: "2026-09-09T04:55:52Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["general-moire-strong-field-probe-20260726", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2021-2103.04967-light-matter-coupling-and-quantum-geometry-in-moiré-material.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,6 +150,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-moire-strong-field-probe-20260726]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

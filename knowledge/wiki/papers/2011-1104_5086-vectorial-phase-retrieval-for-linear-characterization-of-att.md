@@ -2,9 +2,9 @@
 title: "2011-1104_5086-vectorial-phase-retrieval-for-linear-characterization-of-att"
 type: "papers"
 created: "2026-08-29T15:35:20Z"
-updated: "2026-08-30T04:53:52Z"
+updated: "2026-09-12T04:55:51Z"
 tags: []
-related: ["FROG", "RABBITT"]
+related: ["FROG", "RABBITT", "arpes"]
 source_raw: "2011-1104.5086-vectorial-phase-retrieval-for-linear-characterization-of-att.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,4 +92,5 @@ digest_level: "fulltext"
 
 - [[FROG]]
 - [[RABBITT]]
+- [[arpes]]
 <!-- /linsai-wikilinks -->

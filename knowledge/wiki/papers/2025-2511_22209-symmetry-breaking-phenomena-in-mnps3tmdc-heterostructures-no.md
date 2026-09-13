@@ -2,9 +2,9 @@
 title: "2025-2511_22209-symmetry-breaking-phenomena-in-mnps3tmdc-heterostructures-no"
 type: "papers"
 created: "2026-08-29T02:36:16Z"
-updated: "2026-08-29T04:55:34Z"
+updated: "2026-09-12T10:56:05Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["arpes", "pump-probe", "固体高次谐波"]
 source_raw: "2025-2511.22209-symmetry-breaking-phenomena-in-mnps3tmdc-heterostructures-no.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,5 +146,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
+- [[pump-probe]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

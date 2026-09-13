@@ -2,10 +2,13 @@
 title: "2026-2606_02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro"
 type: "papers"
 created: "2026-08-29T07:00:18Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:56:00Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2606.02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 高分辨 ARPES 揭示重费米子 CeNiAsO 中局域 4f 电子对 p 波交磁能带劈裂的压制
@@ -69,5 +72,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2411_17493-ubiquitous-van-der-waals-altermagnetism-with-slidingmoire-fe"
 type: "papers"
 created: "2026-08-29T03:22:14Z"
-updated: "2026-08-29T04:55:29Z"
+updated: "2026-09-12T04:55:53Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["arpes", "高次谐波产生"]
 source_raw: "2024-2411.17493-ubiquitous-van-der-waals-altermagnetism-with-slidingmoire-fe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,5 +64,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2605_00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim"
 type: "papers"
 created: "2026-08-29T11:55:02Z"
-updated: "2026-08-30T04:54:00Z"
+updated: "2026-09-12T10:56:06Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["pump-probe", "固体高次谐波"]
 source_raw: "2026-2605.00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,5 +128,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[pump-probe]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

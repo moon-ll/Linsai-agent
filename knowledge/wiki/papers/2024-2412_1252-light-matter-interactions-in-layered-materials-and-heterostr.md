@@ -2,10 +2,13 @@
 title: "2024-2412_1252-light-matter-interactions-in-layered-materials-and-heterostr"
 type: "papers"
 created: "2026-08-29T08:53:17Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:53Z"
+tags: []
+related: ["arpes"]
 source_raw: "2024-2412.1252-light-matter-interactions-in-layered-materials-and-heterostr.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Light-matter interactions in layered materials and heterostructures: from moiré physics and magneto-optical effects to ultrafast dynamics and hybrid meta-photonics
@@ -71,5 +74,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

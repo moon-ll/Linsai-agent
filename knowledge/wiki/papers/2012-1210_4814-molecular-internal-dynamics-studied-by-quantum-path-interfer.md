@@ -2,9 +2,9 @@
 title: "2012-1210_4814-molecular-internal-dynamics-studied-by-quantum-path-interfer"
 type: "papers"
 created: "2026-08-29T17:11:42Z"
-updated: "2026-08-30T04:53:52Z"
+updated: "2026-09-12T10:56:02Z"
 tags: []
-related: ["三步模型", "相位匹配", "高次谐波产生"]
+related: ["pump-probe", "三步模型", "相位匹配", "高次谐波产生"]
 source_raw: "2012-1210.4814-molecular-internal-dynamics-studied-by-quantum-path-interfer.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,6 +99,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[pump-probe]]
 - [[三步模型]]
 - [[相位匹配]]
 - [[高次谐波产生]]

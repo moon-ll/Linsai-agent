@@ -2,9 +2,9 @@
 title: "2025-2502_11452-photoinduced-twist-and-untwist-of-moiré-superlattices-in-tmd"
 type: "papers"
 created: "2026-08-29T05:25:53Z"
-updated: "2026-08-29T10:53:38Z"
+updated: "2026-09-12T04:55:54Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["arpes", "固体高次谐波"]
 source_raw: "2025-2502.11452-photoinduced-twist-and-untwist-of-moiré-superlattices-in-tmd.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -61,5 +61,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

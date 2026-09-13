@@ -2,10 +2,13 @@
 title: "2020-2003_08341-ultrafast-formation-of-transient-2d-diamond-like-structure-i"
 type: "papers"
 created: "2026-08-29T11:53:39Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:51Z"
+tags: []
+related: ["arpes"]
 source_raw: "2020-2003.08341-ultrafast-formation-of-transient-2d-diamond-like-structure-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 扭转双层石墨烯中超快形成瞬态二维类金刚石结构
@@ -65,5 +68,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

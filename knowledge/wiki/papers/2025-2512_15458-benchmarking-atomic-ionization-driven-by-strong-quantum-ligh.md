@@ -2,9 +2,9 @@
 title: "2025-2512_15458-benchmarking-atomic-ionization-driven-by-strong-quantum-ligh"
 type: "papers"
 created: "2026-08-29T04:59:55Z"
-updated: "2026-08-29T10:53:41Z"
+updated: "2026-09-13T04:54:46Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.15458-benchmarking-atomic-ionization-driven-by-strong-quantum-ligh.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,4 +89,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2512_09585-table-top-all-attosecond-transient-absorption-spectroscopy"
 type: "papers"
 created: "2026-08-29T14:50:43Z"
-updated: "2026-08-30T04:53:57Z"
+updated: "2026-09-09T04:55:54Z"
 tags: []
-related: ["2512.09585", "瞬态吸收光谱"]
+related: ["2512.09585", "Table-top all-attosecond transient absorption spectroscopy", "瞬态吸收光谱"]
 source_raw: "2025-2512.09585-table-top-all-attosecond-transient-absorption-spectroscopy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -171,5 +171,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2512.09585]]
+- [[Table-top all-attosecond transient absorption spectroscopy]]
 - [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

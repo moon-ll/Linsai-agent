@@ -2,10 +2,13 @@
 title: "2018-1808_04690-algorithms-and-image-formation-in-orbital-tomography"
 type: "papers"
 created: "2026-08-29T16:42:15Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:02Z"
+tags: []
+related: ["arpes", "pump-probe"]
 source_raw: "2018-1808.04690-algorithms-and-image-formation-in-orbital-tomography.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 算法与成像机制：轨道层析重建 pentacene HOMO
@@ -173,5 +176,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

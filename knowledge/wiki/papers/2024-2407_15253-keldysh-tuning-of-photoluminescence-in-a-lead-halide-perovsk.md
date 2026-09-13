@@ -2,10 +2,13 @@
 title: "2024-2407_15253-keldysh-tuning-of-photoluminescence-in-a-lead-halide-perovsk"
 type: "papers"
 created: "2026-08-29T08:11:44Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:53Z"
+tags: []
+related: ["arpes"]
 source_raw: "2024-2407.15253-keldysh-tuning-of-photoluminescence-in-a-lead-halide-perovsk.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Keldysh tuning of photoluminescence in a lead halide perovskite crystal
@@ -84,5 +87,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

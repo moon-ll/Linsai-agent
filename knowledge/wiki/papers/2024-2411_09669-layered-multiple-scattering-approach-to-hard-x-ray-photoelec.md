@@ -2,10 +2,13 @@
 title: "2024-2411_09669-layered-multiple-scattering-approach-to-hard-x-ray-photoelec"
 type: "papers"
 created: "2026-08-29T05:55:50Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:53Z"
+tags: []
+related: ["arpes"]
 source_raw: "2024-2411.09669-layered-multiple-scattering-approach-to-hard-x-ray-photoelec.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Layered Multiple Scattering Approach to Hard X-ray Photoelectron Diffraction: Theory and Application
@@ -83,5 +86,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

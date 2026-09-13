@@ -2,9 +2,9 @@
 title: "2026-2608_20306-computational-methods-of-wave-propagation-for-semi"
 type: "papers"
 created: "2026-08-29T14:08:23Z"
-updated: "2026-08-30T04:54:02Z"
+updated: "2026-09-08T04:53:32Z"
 tags: []
-related: ["三步模型", "相位匹配"]
+related: ["Computational Methods of Wave Propagation for Semiclassical Models of High Harmonic Generation in Bulk Solids", "三步模型", "相位匹配"]
 source_raw: "2026-2608.20306-computational-methods-of-wave-propagation-for-semi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,6 +130,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Computational Methods of Wave Propagation for Semiclassical Models of High Harmonic Generation in Bulk Solids]]
 - [[三步模型]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

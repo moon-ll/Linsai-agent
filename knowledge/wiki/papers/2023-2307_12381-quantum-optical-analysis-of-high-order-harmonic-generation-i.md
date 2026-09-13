@@ -2,9 +2,9 @@
 title: "H₂⁺ 高次谐波生成的量子光学分析——论文精读"
 type: "papers"
 created: "2026-08-28T11:29:35Z"
-updated: "2026-08-28T11:29:35Z"
+updated: "2026-09-09T04:55:52Z"
 tags: ["高次谐波", "量子光学", "分子HHG", "量子信息", "双中心干涉", "纠缠光子"]
-related: ["BSV驱动HHG", "HHG量子化", "Schmidt数", "分子轨道层析", "协方差矩阵", "双中心干涉"]
+related: ["BSV驱动HHG", "HHG量子化", "Schmidt数", "general-bsv-driven-hhg-quantum-20260726", "分子轨道层析", "协方差矩阵", "双中心干涉"]
 source_raw: "2023-2307.12381-quantum-optical-analysis-of-high-order-harmonic-generation-i.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -96,6 +96,7 @@ review_status: "pending"
 - [[BSV驱动HHG]]
 - [[HHG量子化]]
 - [[Schmidt数]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[分子轨道层析]]
 - [[协方差矩阵]]
 - [[双中心干涉]]

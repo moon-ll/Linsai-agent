@@ -2,9 +2,9 @@
 title: "2026-2601_21273-efficient-high-harmonic-generation-in-van-der-waals-ferroele"
 type: "papers"
 created: "2026-08-29T09:53:45Z"
-updated: "2026-08-29T10:53:41Z"
+updated: "2026-09-13T04:54:48Z"
 tags: []
-related: ["2601.21273", "相位匹配", "高次谐波产生"]
+related: ["2601.21273", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.21273-efficient-high-harmonic-generation-in-van-der-waals-ferroele.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -75,4 +75,5 @@ digest_level: "fulltext"
 - [[2601.21273]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Discerning ground state and photoemission-induced spin textures in altermagnetic α-MnTe"
 type: "papers"
 created: "2026-09-02T04:52:06Z"
-updated: "2026-09-02T04:53:12Z"
+updated: "2026-09-12T10:56:06Z"
 tags: ["altermagnet", "α-MnTe", "自旋织构", "光电子能谱", "ARPES", "Berry曲率", "强场超快"]
-related: ["Berry curvature", "Rashba-like spin splitting", "alternagnetism", "general-berry-mnps3-rashba-20260816", "photoemission matrix element effects", "spin-resolved ARPES", "α-MnTe"]
+related: ["2603.16635", "Berry curvature", "Rashba-like spin splitting", "alternagnetism", "arpes", "general-berry-mnps3-rashba-20260816", "photoemission matrix element effects", "pump-probe", "spin-resolved ARPES", "α-MnTe"]
 source_raw: "2026-2603.16635-discerning-ground-state-and-photoemission-induced-spin-textu.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -56,11 +56,14 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.16635]]
 - [[Berry curvature]]
 - [[Rashba-like spin splitting]]
 - [[alternagnetism]]
+- [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[photoemission matrix element effects]]
+- [[pump-probe]]
 - [[spin-resolved ARPES]]
 - [[α-MnTe]]
 <!-- /linsai-wikilinks -->

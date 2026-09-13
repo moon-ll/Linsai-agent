@@ -2,9 +2,9 @@
 title: "2026-260804363-polarization-resolved-attosecond-gamma-ray-em"
 type: "papers"
 created: "2026-08-29T18:12:41Z"
-updated: "2026-08-30T04:54:01Z"
+updated: "2026-09-12T10:56:07Z"
 tags: []
-related: ["RABBITT", "高次谐波产生"]
+related: ["RABBITT", "pump-probe", "高次谐波产生"]
 source_raw: "2026-260804363-polarization-resolved-attosecond-gamma-ray-em.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,5 +163,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[RABBITT]]
+- [[pump-probe]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

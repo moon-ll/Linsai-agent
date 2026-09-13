@@ -2,9 +2,9 @@
 title: "2026-2412_19612-attosecond-all-optical-retrieval-of-valley-polariz"
 type: "papers"
 created: "2026-08-29T17:30:44Z"
-updated: "2026-08-30T04:53:58Z"
+updated: "2026-09-12T10:56:06Z"
 tags: []
-related: ["固体高次谐波", "瞬态吸收光谱"]
+related: ["arpes", "pump-probe", "固体高次谐波", "瞬态吸收光谱"]
 source_raw: "2026-2412.19612-attosecond-all-optical-retrieval-of-valley-polariz.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -107,6 +107,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
+- [[pump-probe]]
 - [[固体高次谐波]]
 - [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

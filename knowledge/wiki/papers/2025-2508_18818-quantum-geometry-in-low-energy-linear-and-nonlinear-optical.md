@@ -2,10 +2,13 @@
 title: "2025-2508_18818-quantum-geometry-in-low-energy-linear-and-nonlinear-optical"
 type: "papers"
 created: "2026-08-29T02:56:12Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:05Z"
+tags: []
+related: ["arpes", "pump-probe"]
 source_raw: "2025-2508.18818-quantum-geometry-in-low-energy-linear-and-nonlinear-optical.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Quantum geometry in low-energy linear and nonlinear optical responses of magnetic Rashba semiconductor (Ge,Mn)Te
@@ -98,5 +101,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

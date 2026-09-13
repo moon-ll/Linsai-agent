@@ -2,10 +2,13 @@
 title: "2025-2506_01527-electronic-structure-reorganization-in-mps3-via-d-shell-sele"
 type: "papers"
 created: "2026-08-29T04:52:41Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:55Z"
+tags: []
+related: ["arpes"]
 source_raw: "2025-2506.01527-electronic-structure-reorganization-in-mps3-via-d-shell-sele.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 碱金属掺杂对 MPS₃ 电子结构的重构：MnPS₃ 的 d 壳层刚性与 CoPS₃ 的金属化转变
@@ -81,5 +84,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "KV2Se2O：金属性室温 d 波交替磁体的发现（论文精读）"
 type: "papers"
 created: "2026-08-28T10:35:12Z"
-updated: "2026-08-29T10:53:37Z"
+updated: "2026-09-12T04:55:53Z"
 tags: ["交替磁体", "d波对称性", "室温磁性", "金属性磁体", "V基氧化物"]
-related: ["2408.00320", "Berry曲率效应", "general-berry-mnps3-rashba-20260816", "交替磁体序参量", "强场泵浦-探测", "时间分辨磁光克尔"]
+related: ["2408.00320", "Berry曲率效应", "arpes", "general-berry-mnps3-rashba-20260816", "交替磁体序参量", "强场泵浦-探测", "时间分辨磁光克尔"]
 source_raw: "2024-2408.00320-discovery-of-a-metallic-room-temperature-d-wave-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,6 +73,7 @@ review_status: "pending"
 
 - [[2408.00320]]
 - [[Berry曲率效应]]
+- [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交替磁体序参量]]
 - [[强场泵浦-探测]]

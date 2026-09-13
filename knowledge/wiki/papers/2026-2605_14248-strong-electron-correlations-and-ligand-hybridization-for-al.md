@@ -2,10 +2,13 @@
 title: "2026-2605_14248-strong-electron-correlations-and-ligand-hybridization-for-al"
 type: "papers"
 created: "2026-08-29T07:58:23Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:59Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2605.14248-strong-electron-correlations-and-ligand-hybridization-for-al.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交变磁性的电子起源：强关联与配体杂化的双重前提
@@ -54,5 +57,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

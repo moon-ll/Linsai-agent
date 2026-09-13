@@ -2,9 +2,9 @@
 title: "2024-2409_01033-simulating-strong-field-electron-hole-dynamics-in-solids-pro"
 type: "papers"
 created: "2026-08-29T04:43:37Z"
-updated: "2026-08-29T04:55:28Z"
+updated: "2026-09-13T04:54:43Z"
 tags: []
-related: ["2409.01033", "固体高次谐波", "固体高次谐波产生", "瞬态吸收光谱", "高次谐波产生"]
+related: ["2409.01033", "固体高次谐波", "固体高次谐波产生", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.01033-simulating-strong-field-electron-hole-dynamics-in-solids-pro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,4 +86,5 @@ digest_level: "fulltext"
 - [[固体高次谐波产生]]
 - [[瞬态吸收光谱]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

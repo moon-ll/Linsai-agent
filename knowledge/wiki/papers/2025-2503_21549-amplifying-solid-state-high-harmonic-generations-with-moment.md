@@ -2,9 +2,9 @@
 title: "2025-2503_21549-amplifying-solid-state-high-harmonic-generations-with-moment"
 type: "papers"
 created: "2026-08-29T04:08:00Z"
-updated: "2026-08-31T04:52:03Z"
+updated: "2026-09-13T04:54:44Z"
 tags: []
-related: ["2503.21549", "三步模型", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
+related: ["2503.21549", "三步模型", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.21549-amplifying-solid-state-high-harmonic-generations-with-moment.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,4 +140,5 @@ k-gap的概念源自时变光子学的最新进展。k-gap类似于能量间隙�
 - [[固体高次谐波产生]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

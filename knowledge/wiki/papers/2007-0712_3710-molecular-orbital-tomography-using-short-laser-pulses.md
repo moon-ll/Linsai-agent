@@ -2,9 +2,9 @@
 title: "2007-0712_3710-molecular-orbital-tomography-using-short-laser-pulses"
 type: "papers"
 created: "2026-08-29T14:30:24Z"
-updated: "2026-08-30T04:53:51Z"
+updated: "2026-09-13T04:54:40Z"
 tags: []
-related: ["Corkum", "三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["Corkum", "三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2007-0712.3710-molecular-orbital-tomography-using-short-laser-pulses.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,4 +108,5 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

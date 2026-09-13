@@ -2,9 +2,9 @@
 title: "2025-2505_24124-symmetry-breaking-magneto-optical-effects-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:32:12Z"
-updated: "2026-08-29T04:55:31Z"
+updated: "2026-09-12T04:55:55Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["arpes", "高次谐波产生"]
 source_raw: "2025-2505.24124-symmetry-breaking-magneto-optical-effects-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,5 +79,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_15811-topological-altermagnetic-insulators"
 type: "papers"
 created: "2026-08-29T12:26:52Z"
-updated: "2026-08-30T04:54:02Z"
+updated: "2026-09-12T04:56:02Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["arpes", "拓扑绝缘体"]
 source_raw: "2026-2608.15811-topological-altermagnetic-insulators.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,5 +104,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

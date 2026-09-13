@@ -2,10 +2,13 @@
 title: "2026-2602_19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant"
 type: "papers"
 created: "2026-08-29T02:51:52Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:58Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2602.19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Twist-induced altermagnetism in a metallic van der Waals antiferromagnet
@@ -130,5 +133,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

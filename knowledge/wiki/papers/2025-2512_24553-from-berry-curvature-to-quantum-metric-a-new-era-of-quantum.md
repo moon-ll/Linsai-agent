@@ -2,9 +2,9 @@
 title: "2025-2512_24553-from-berry-curvature-to-quantum-metric-a-new-era-of-quantum"
 type: "papers"
 created: "2026-09-05T10:51:12Z"
-updated: "2026-09-05T10:54:12Z"
+updated: "2026-09-12T04:55:57Z"
 tags: []
-related: ["2512.24553"]
+related: ["2512.24553", "arpes", "general-quantum-geometry-inversion-20260726"]
 source_raw: "2025-2512.24553-from-berry-curvature-to-quantum-metric-a-new-era-of-quantum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,4 +62,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[2512.24553]]
+- [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
 <!-- /linsai-wikilinks -->

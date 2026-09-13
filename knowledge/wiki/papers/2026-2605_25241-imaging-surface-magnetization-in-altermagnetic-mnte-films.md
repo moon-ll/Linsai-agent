@@ -2,10 +2,13 @@
 title: "2026-2605_25241-imaging-surface-magnetization-in-altermagnetic-mnte-films"
 type: "papers"
 created: "2026-08-29T08:50:13Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:56:00Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2605.25241-imaging-surface-magnetization-in-altermagnetic-mnte-films.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Imaging Surface Magnetization in Altermagnetic MnTe Films
@@ -84,5 +87,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

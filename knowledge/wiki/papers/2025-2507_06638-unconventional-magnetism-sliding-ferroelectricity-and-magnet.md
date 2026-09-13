@@ -2,9 +2,9 @@
 title: "2025-2507_06638-unconventional-magnetism-sliding-ferroelectricity-and-magnet"
 type: "papers"
 created: "2026-08-29T12:56:50Z"
-updated: "2026-08-30T04:53:56Z"
+updated: "2026-09-13T04:54:45Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["arpes", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.06638-unconventional-magnetism-sliding-ferroelectricity-and-magnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,5 +105,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

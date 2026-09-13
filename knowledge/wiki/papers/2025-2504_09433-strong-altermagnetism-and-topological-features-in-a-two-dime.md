@@ -2,10 +2,13 @@
 title: "2025-2504_09433-strong-altermagnetism-and-topological-features-in-a-two-dime"
 type: "papers"
 created: "2026-08-29T05:05:20Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:04Z"
+tags: []
+related: ["arpes", "pump-probe"]
 source_raw: "2025-2504.09433-strong-altermagnetism-and-topological-features-in-a-two-dime.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Strong altermagnetism and topological features in a two-dimensional van der Waals heterostructure via broken time reversal symmetry
@@ -126,5 +129,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

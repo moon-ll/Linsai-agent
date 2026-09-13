@@ -2,10 +2,13 @@
 title: "2025-2512_18397-momentum-resolved-spectral-functions-of-super-moiré-systems"
 type: "papers"
 created: "2026-08-29T03:05:56Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:57Z"
+tags: []
+related: ["arpes"]
 source_raw: "2025-2512.18397-momentum-resolved-spectral-functions-of-super-moiré-systems.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Momentum-resolved spectral functions of super-moiré systems using tensor networks
@@ -119,5 +122,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

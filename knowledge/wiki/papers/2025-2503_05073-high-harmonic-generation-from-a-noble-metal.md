@@ -2,9 +2,9 @@
 title: "2025-2503_05073-high-harmonic-generation-from-a-noble-metal"
 type: "papers"
 created: "2026-08-29T09:01:23Z"
-updated: "2026-08-29T10:53:38Z"
+updated: "2026-09-13T04:54:44Z"
 tags: []
-related: ["2503.05073", "Corkum", "高次谐波产生"]
+related: ["2503.05073", "Corkum", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.05073-high-harmonic-generation-from-a-noble-metal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,4 +94,5 @@ digest_level: "fulltext"
 - [[2503.05073]]
 - [[Corkum]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

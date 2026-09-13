@@ -2,10 +2,13 @@
 title: "2024-2404_05020-time-resolved-magneto-optical-effects-in-the-altermagnet-can"
 type: "papers"
 created: "2026-08-29T05:13:24Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:03Z"
+tags: []
+related: ["arpes", "pump-probe"]
 source_raw: "2024-2404.05020-time-resolved-magneto-optical-effects-in-the-altermagnet-can.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Time-resolved magneto-optical effects in the altermagnet candidate MnTe
@@ -98,5 +101,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

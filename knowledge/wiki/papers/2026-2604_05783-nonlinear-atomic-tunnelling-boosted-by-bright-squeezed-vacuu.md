@@ -2,9 +2,9 @@
 title: "2026-2604_05783-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu"
 type: "papers"
 created: "2026-08-29T02:29:10Z"
-updated: "2026-08-29T04:55:36Z"
+updated: "2026-09-13T04:54:48Z"
 tags: []
-related: ["COLTRIMS", "Nonlinear atomic tunnelling boosted by bright squeezed vacuum", "相位匹配", "高次谐波产生"]
+related: ["COLTRIMS", "Nonlinear atomic tunnelling boosted by bright squeezed vacuum", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.05783-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,4 +113,5 @@ digest_level: "fulltext"
 - [[Nonlinear atomic tunnelling boosted by bright squeezed vacuum]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2605_27543-atomic-scale-observation-of-symmetry-breaking-in-altermagnet"
 type: "papers"
 created: "2026-08-29T06:15:05Z"
-updated: "2026-08-29T10:53:42Z"
+updated: "2026-09-12T04:56:00Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["arpes", "高次谐波产生"]
 source_raw: "2026-2605.27543-atomic-scale-observation-of-symmetry-breaking-in-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,5 +64,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

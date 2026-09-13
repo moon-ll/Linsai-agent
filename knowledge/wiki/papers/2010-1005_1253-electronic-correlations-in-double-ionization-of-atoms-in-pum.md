@@ -2,9 +2,9 @@
 title: "2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum"
 type: "papers"
 created: "2026-08-29T16:16:16Z"
-updated: "2026-08-30T04:53:52Z"
+updated: "2026-09-12T10:56:01Z"
 tags: []
-related: ["COLTRIMS", "Krausz", "三步模型", "高次谐波产生"]
+related: ["COLTRIMS", "Krausz", "pump-probe", "三步模型", "高次谐波产生"]
 source_raw: "2010-1005.1253-electronic-correlations-in-double-ionization-of-atoms-in-pum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -204,6 +204,7 @@ digest_level: "fulltext"
 
 - [[COLTRIMS]]
 - [[Krausz]]
+- [[pump-probe]]
 - [[三步模型]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

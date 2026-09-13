@@ -2,9 +2,9 @@
 title: "2025-2512_24496-adiabatic-approach-for-high-harmonic-generation-in-solids-in"
 type: "papers"
 created: "2026-08-29T04:15:47Z"
-updated: "2026-08-29T04:55:35Z"
+updated: "2026-09-13T04:54:47Z"
 tags: []
-related: ["Corkum", "Krausz", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["Corkum", "Krausz", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.24496-adiabatic-approach-for-high-harmonic-generation-in-solids-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,4 +132,5 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

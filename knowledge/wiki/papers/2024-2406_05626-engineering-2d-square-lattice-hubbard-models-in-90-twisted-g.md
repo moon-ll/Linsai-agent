@@ -2,9 +2,9 @@
 title: "2024-2406_05626-engineering-2d-square-lattice-hubbard-models-in-90-twisted-g"
 type: "papers"
 created: "2026-08-29T09:33:23Z"
-updated: "2026-08-29T10:53:37Z"
+updated: "2026-09-13T04:54:43Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["arpes", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2406.05626-engineering-2d-square-lattice-hubbard-models-in-90-twisted-g.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,5 +122,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

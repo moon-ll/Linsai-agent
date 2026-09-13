@@ -2,9 +2,9 @@
 title: "2026-2608_20119-geometric-control-of-cat-states-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-05T10:54:04Z"
-updated: "2026-09-05T10:54:12Z"
+updated: "2026-09-12T04:56:02Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["2608.20119", "general-quantum-geometry-inversion-20260726", "高次谐波产生"]
 source_raw: "2026-2608.20119-geometric-control-of-cat-states-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,5 +63,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.20119]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

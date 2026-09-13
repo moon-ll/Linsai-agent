@@ -2,9 +2,9 @@
 title: "2025-2506_07213-attoshine-generation-of-continuous-wave-terawatt-scale-attos"
 type: "papers"
 created: "2026-08-29T05:37:50Z"
-updated: "2026-08-29T10:53:39Z"
+updated: "2026-09-13T04:54:45Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.07213-attoshine-generation-of-continuous-wave-terawatt-scale-attos.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -206,4 +206,5 @@ $$E_z(z) = -\frac{1}{2\pi\epsilon_0\gamma^2}\left(\ln\frac{b}{a} + \frac{1}{2}\r
 ## 关联概念
 
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

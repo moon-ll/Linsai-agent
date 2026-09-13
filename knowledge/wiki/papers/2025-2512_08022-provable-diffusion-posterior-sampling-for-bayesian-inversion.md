@@ -2,10 +2,13 @@
 title: "2025-2512_08022-provable-diffusion-posterior-sampling-for-bayesian-inversion"
 type: "papers"
 created: "2026-08-29T07:13:48Z"
-growth_stage: "seedling"
+updated: "2026-09-09T04:55:54Z"
+tags: []
+related: ["general-moire-strong-field-probe-20260726"]
 source_raw: "2025-2512.08022-provable-diffusion-posterior-sampling-for-bayesian-inversion.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Provable Diffusion Posterior Sampling for Bayesian Inversion
@@ -197,5 +200,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-moire-strong-field-probe-20260726]]
 <!-- /linsai-wikilinks -->

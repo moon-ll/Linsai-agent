@@ -2,9 +2,9 @@
 title: "2016-1607_00747-high-harmonic-generation-in-alpha-quartz-by-the-electron-hol"
 type: "papers"
 created: "2026-08-29T15:49:39Z"
-updated: "2026-08-30T04:53:52Z"
+updated: "2026-09-13T04:54:40Z"
 tags: []
-related: ["三步模型", "高次谐波产生"]
+related: ["三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1607.00747-high-harmonic-generation-in-alpha-quartz-by-the-electron-hol.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,4 +82,5 @@ digest_level: "fulltext"
 
 - [[三步模型]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2507_08072-electric-and-spin-current-vortices-in-altermagnets"
 type: "papers"
 created: "2026-08-29T05:19:29Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:55Z"
+tags: []
+related: ["arpes"]
 source_raw: "2025-2507.08072-electric-and-spin-current-vortices-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Electric and spin current vortices in altermagnets
@@ -85,5 +88,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

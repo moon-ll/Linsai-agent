@@ -2,9 +2,9 @@
 title: "2026-2607_04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s"
 type: "papers"
 created: "2026-08-30T08:32:20Z"
-updated: "2026-08-30T10:50:06Z"
+updated: "2026-09-12T10:56:07Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["pump-probe", "拓扑绝缘体"]
 source_raw: "2026-2607.04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -134,5 +134,6 @@ $$\mathbf{A}(t) = A\cos(\omega t)\,\hat{x} + \tilde{A}\cos[n\omega t + c\sin(\om
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[pump-probe]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "多模OPA光中量子优势资源的识别、优化与提取"
 type: "papers"
 created: "2026-08-28T11:28:19Z"
-updated: "2026-08-28T11:28:19Z"
+updated: "2026-09-09T04:55:55Z"
 tags: ["papers", "BSV", "多模OPA", "量子优势", "凸优化", "Hafnian主定理", "强场超快", "量子计量"]
-related: ["BSV驱动HHG", "光子统计", "压缩真空态", "量子计量学"]
+related: ["BSV驱动HHG", "general-bsv-driven-hhg-quantum-20260726", "光子统计", "压缩真空态", "量子计量学"]
 source_raw: "2026-2606.18605-the-quantum-advantage-resource-in-multimode-opa-light-identi.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -70,6 +70,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[BSV驱动HHG]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[光子统计]]
 - [[压缩真空态]]
 - [[量子计量学]]

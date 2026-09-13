@@ -2,10 +2,13 @@
 title: "2026-2607_00285-x-ray-coherent-attosecond-pulse-pair-spectroscopy"
 type: "papers"
 created: "2026-08-29T17:33:51Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:07Z"
+tags: []
+related: ["pump-probe"]
 source_raw: "2026-2607.00285-x-ray-coherent-attosecond-pulse-pair-spectroscopy.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # X-ray Coherent Attosecond Pulse Pair Spectroscopy (X-CAPPS)
@@ -89,5 +92,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

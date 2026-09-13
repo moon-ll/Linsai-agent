@@ -2,9 +2,9 @@
 title: "2025-2508_15076-attosecond-high-harmonic-interferometry-probes-orbital-and-b"
 type: "papers"
 created: "2026-08-29T03:19:09Z"
-updated: "2026-08-29T04:55:32Z"
+updated: "2026-09-13T04:54:45Z"
 tags: []
-related: ["2508.15076", "三步模型", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "相位匹配", "高次谐波产生"]
+related: ["2508.15076", "三步模型", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.15076-attosecond-high-harmonic-interferometry-probes-orbital-and-b.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -195,4 +195,5 @@ B积分分离方法（通过XUV干涉术同时测量并扣除非线性相位）�
 - [[拓扑绝缘体]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

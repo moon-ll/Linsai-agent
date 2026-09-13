@@ -134,6 +134,14 @@ class ClusterStaleProtectionTests(TestSuite):
             for it in got:
                 self.assert_eq(it["type"], "cluster_stale", "条目类型")
                 self.assert_true("suggested_action" in it, "条目应含建议动作")
+                # v6.10.10 回归：cluster_stale 条目必含 proposal_id 字段
+                # 供消费者以 id 维度遍历 items 不抛 KeyError
+                self.assert_true(
+                    "proposal_id" in it and it["proposal_id"],
+                    "v6.10.10：cluster_stale 条目必须含 proposal_id 字段",
+                )
+                self.assert_eq(it["proposal_id"], it["cluster_id"],
+                               "v6.10.10：proposal_id 应等于 cluster_id")
 
         # ── 8. route_signal 常量与 close 函数签名稳定 ───────────
         self.assert_eq(cl.ROUTE_SIGNAL_ACCUMULATE, "accumulate", "accumulate 常量")

@@ -2,10 +2,13 @@
 title: "2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi"
 type: "papers"
 created: "2026-08-29T12:17:52Z"
-growth_stage: "seedling"
+updated: "2026-09-09T04:55:56Z"
+tags: []
+related: ["Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization"]
 source_raw: "2026-2608.16226-efficient-nonequilibrium-electron-dynamics-from-fi.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization
@@ -84,5 +87,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization]]
 <!-- /linsai-wikilinks -->

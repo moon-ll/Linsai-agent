@@ -2,10 +2,13 @@
 title: "2024-2411_08160-ultrafast-electron-dynamics-in-altermagnetic-materials"
 type: "papers"
 created: "2026-08-29T04:36:38Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:53Z"
+tags: []
+related: ["arpes"]
 source_raw: "2024-2411.08160-ultrafast-electron-dynamics-in-altermagnetic-materials.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Ultrafast electron dynamics in altermagnetic materials
@@ -71,5 +74,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2505_22883-spectrally-resolved-higher-order-photon-statistics-of-sponta"
 type: "papers"
 created: "2026-08-29T05:10:48Z"
-updated: "2026-08-29T10:53:39Z"
+updated: "2026-09-12T10:56:04Z"
 tags: []
-related: ["相位匹配"]
+related: ["pump-probe", "相位匹配"]
 source_raw: "2025-2505.22883-spectrally-resolved-higher-order-photon-statistics-of-sponta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -72,5 +72,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[pump-probe]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

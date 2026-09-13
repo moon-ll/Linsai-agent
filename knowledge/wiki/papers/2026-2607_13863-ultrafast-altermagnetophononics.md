@@ -2,9 +2,9 @@
 title: "2026-2607_13863-ultrafast-altermagnetophononics"
 type: "papers"
 created: "2026-08-29T06:35:20Z"
-updated: "2026-08-29T10:53:43Z"
+updated: "2026-09-12T04:56:01Z"
 tags: []
-related: ["阿秒条纹相机"]
+related: ["arpes", "阿秒条纹相机"]
 source_raw: "2026-2607.13863-ultrafast-altermagnetophononics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,5 +113,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2511_01097-attosecond-quantum-optical-interferometry"
 type: "papers"
 created: "2026-08-29T03:28:29Z"
-updated: "2026-08-29T04:55:34Z"
+updated: "2026-09-13T04:54:46Z"
 tags: []
-related: ["2511.01097", "高次谐波产生"]
+related: ["2511.01097", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.01097-attosecond-quantum-optical-interferometry.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -156,4 +156,5 @@ $$|\Phi_{\text{drive}}(t_0)\rangle = |\alpha_\omega\rangle \otimes \hat{D}(\alph
 
 - [[2511.01097]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

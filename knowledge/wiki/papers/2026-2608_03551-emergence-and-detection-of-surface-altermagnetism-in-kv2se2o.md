@@ -2,10 +2,13 @@
 title: "2026-2608_03551-emergence-and-detection-of-surface-altermagnetism-in-kv2se2o"
 type: "papers"
 created: "2026-08-29T02:25:44Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:56:02Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2608.03551-emergence-and-detection-of-surface-altermagnetism-in-kv2se2o.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 表面交变磁性在 KV₂Se₂O 中的出现与探测
@@ -89,5 +92,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

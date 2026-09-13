@@ -2,10 +2,13 @@
 title: "2026-2606_16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst"
 type: "papers"
 created: "2026-08-29T07:36:46Z"
-growth_stage: "seedling"
+updated: "2026-09-09T04:55:55Z"
+tags: []
+related: ["general-moire-strong-field-probe-20260726"]
 source_raw: "2026-2606.16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Twistronic control of shift current in multilayer moiré system
@@ -95,5 +98,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-moire-strong-field-probe-20260726]]
 <!-- /linsai-wikilinks -->

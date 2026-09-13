@@ -2,9 +2,9 @@
 title: "2026-2605_03663-enhanced-valley-polarization-via-nonlinear-cascade"
 type: "papers"
 created: "2026-08-29T17:17:20Z"
-updated: "2026-09-05T10:54:12Z"
+updated: "2026-09-12T04:55:59Z"
 tags: []
-related: ["Enhanced Valley Polarization via Nonlinear Cascaded Quantum-Geometric Selection Rules", "谷极化增强"]
+related: ["Enhanced Valley Polarization via Nonlinear Cascaded Quantum-Geometric Selection Rules", "arpes", "谷极化增强"]
 source_raw: "2026-2605.03663-enhanced-valley-polarization-via-nonlinear-cascade.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,5 +129,6 @@ LAPE 对 CB+ℏω 位置的 trARPES 信号有贡献（添加不依赖 helicity �
 ## 关联概念
 
 - [[Enhanced Valley Polarization via Nonlinear Cascaded Quantum-Geometric Selection Rules]]
+- [[arpes]]
 - [[谷极化增强]]
 <!-- /linsai-wikilinks -->

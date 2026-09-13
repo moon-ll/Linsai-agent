@@ -2,10 +2,13 @@
 title: "2025-2509_12872-attosecond-resolved-probing-of-recolliding-electron-wave-pac"
 type: "papers"
 created: "2026-08-29T04:41:03Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:05Z"
+tags: []
+related: ["pump-probe"]
 source_raw: "2025-2509.12872-attosecond-resolved-probing-of-recolliding-electron-wave-pac.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 液体与 aqueous solutions 中 recolliding electron wave packets 的阿秒分辨探测
@@ -104,5 +107,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

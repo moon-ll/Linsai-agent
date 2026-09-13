@@ -2,9 +2,9 @@
 title: "2025-2508_00469-quantum-geometry-phenomena-in-condensed-matter-systems"
 type: "papers"
 created: "2026-08-29T09:58:57Z"
-updated: "2026-08-29T10:53:40Z"
+updated: "2026-09-12T04:55:56Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["arpes", "拓扑绝缘体"]
 source_raw: "2025-2508.00469-quantum-geometry-phenomena-in-condensed-matter-systems.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,5 +82,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

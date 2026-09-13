@@ -2,9 +2,9 @@
 title: "Floquet工程实现jacutingaite中自旋-谷选择性输运"
 type: "papers"
 created: "2026-08-28T12:47:05Z"
-updated: "2026-08-28T12:47:05Z"
+updated: "2026-09-12T04:56:02Z"
 tags: ["Floquet工程", "valleytronics", "jacutingaite", "Dirac材料", "谷过滤", "散射理论", "圆偏光驱动"]
-related: ["Floquet理论", "Landauer输运", "光场调控能带", "强场超快光学", "谷电子学", "非共振驱动"]
+related: ["Floquet理论", "Landauer输运", "arpes", "floquet-engineering", "光场调控能带", "强场超快光学", "谷电子学", "非共振驱动"]
 source_raw: "2026-260824533-floquet-engineering-of-spin-valley-selective.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -65,6 +65,8 @@ review_status: "pending"
 
 - [[Floquet理论]]
 - [[Landauer输运]]
+- [[arpes]]
+- [[floquet-engineering]]
 - [[光场调控能带]]
 - [[强场超快光学]]
 - [[谷电子学]]

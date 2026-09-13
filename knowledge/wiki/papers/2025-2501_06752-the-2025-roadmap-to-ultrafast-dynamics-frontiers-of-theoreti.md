@@ -2,9 +2,9 @@
 title: "2025-2501_06752-the-2025-roadmap-to-ultrafast-dynamics-frontiers-of-theoreti"
 type: "papers"
 created: "2026-08-29T17:28:43Z"
-updated: "2026-08-30T04:53:55Z"
+updated: "2026-09-12T04:55:54Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["arpes", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2501.06752-the-2025-roadmap-to-ultrafast-dynamics-frontiers-of-theoreti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,6 +137,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

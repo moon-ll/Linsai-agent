@@ -2,10 +2,13 @@
 title: "2026-2605_15541-quantum-geometry-driven-nonlinear-spin-currents-in-floquet-n"
 type: "papers"
 created: "2026-08-30T08:28:51Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:56:00Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2605.15541-quantum-geometry-driven-nonlinear-spin-currents-in-floquet-n.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Quantum Geometry-Driven Nonlinear Spin Currents in Floquet Non-Hermitian Altermagnets — Deep Research Note
@@ -105,5 +108,5 @@ $$\sigma^{i\mu\nu}_\alpha=\int_k f_k\bigl(\Gamma^{i\mu\nu}_{\rm geom}+\Gamma^{i\
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

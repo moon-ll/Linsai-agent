@@ -1,5 +1,16 @@
 # 变更记录
 
+## v6.10.10 - 2026-09-13 human_queue cluster_stale proposal_id 字段补齐：监控/控制台/自检不再 KeyError
+
+- 问题：v6.10.7 新增的第五类 cluster_stale 条目 dict 缺 `proposal_id` 字段（仅含 `cluster_id`），但生产端任何以 id 维度遍历 items 的消费者（human_queue 自检 L331 / test_auto_acceptance HumanQueueTests L672 / `--module` 全量回归）都会抛 KeyError。触发条件：production clusters.json 中存在 `pending_human_review=True` 的 open 簇——09-12 lc-weekend-weekend-reflection 起累积至今已 4 簇（cl_20260815_82c665/282c86/31d4a2/cb5278），致 09-13 20h `--module` 1659/1660（失败 1：HumanQueueTests KeyError）+ human_queue 自检崩溃 + 控制台 `/api/console/human-queue` 实际不可用（前端 `escapeHtml(item.title || item.proposal_id)` 兜底不崩溃但显示 `undefined` 标题）。09-12 16h 报告 1638/1638 通过是因为当时 dbaa9a2a 部署后尚未累积 pending_human_review 簇
+- 根因：`v6.10.7 _pending_cluster_reviews` 设计偏差——以 cluster_id 作为唯一标识键，未考虑 production consumers 普遍依赖 proposal_id 的语义槽位一致性
+- 修复 1（生产）：`_pending_cluster_reviews` 返回 dict 补 `proposal_id=cluster_id`（共享 proposal_id 语义槽位 + 保留 cluster_id 供专门消费者区分），与 review/activate/negative_feedback/strategy 四类同一字段命名
+- 修复 2（自检）：`_self_check` 由严格相等改子集断言（`_pending_cluster_reviews/_pending_strategy_suggestions/_pending_feedback_review` 三处外部读生产文件，self_check 无法 mock；只要测试项必含 + escalated>=1 即可）
+- 修复 3（测试）：test_auto_acceptance.HumanQueueTests L672-676 由严格相等改子集断言（_pending_cluster_reviews 同上原因）
+- 修复 4（回归）：test_cluster_stale_protection 用例 7 增 cluster_stale 条目 `proposal_id in it and it["proposal_id"]` 与 `proposal_id == cluster_id` 双断言，防回退
+- 验证：单跑 + 8 新增；--module 全量 1668→1676 通过（human_queue 自检 ✓；待人工队列聚合 ✓；簇 stale 清理保护 ✓）
+- 防回退：v6.10.7 同款"测试与生产文件未隔离"病根——后续 human_queue 类回归须显式 mock 三处外部读源或采用子集断言
+
 ## v6.10.9 - 2026-09-13 LLM 解析失败三层修复：空响应拦截 + weekend_input 截断放宽 + 未闭合围栏剥离
 
 - 问题：周末输入端 deep_digest/summarize LLM 解析失败频发且三形态（09-12/13 实测 >12 次）：①空响应——glm 200-OK 但 content 空串（间歇性/疑似 reasoning-only），②Unterminated string 截断——长中文摘要超 max_tokens 被切，③```json 开头围栏无闭合——截断的另一表现，尾部 ``` 被切掉。每轮 30 篇深读部分摘要静默丢失（r13 仅产出 4 条），输入端转化率受损

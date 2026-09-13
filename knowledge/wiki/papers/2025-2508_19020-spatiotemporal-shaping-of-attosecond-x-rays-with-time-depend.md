@@ -2,9 +2,9 @@
 title: "2025-2508_19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend"
 type: "papers"
 created: "2026-08-29T08:19:51Z"
-updated: "2026-08-29T10:53:40Z"
+updated: "2026-09-13T04:54:45Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,4 +109,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

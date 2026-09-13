@@ -2,9 +2,9 @@
 title: "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe"
 type: "papers"
 created: "2026-08-29T10:19:29Z"
-updated: "2026-08-29T10:53:44Z"
+updated: "2026-09-13T04:54:50Z"
 tags: []
-related: ["2608.18905", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "瞬态吸收光谱", "高次谐波产生"]
+related: ["2608.18905", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.18905-remarkable-enhancement-of-high-harmonic-generation-from-supe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,4 +143,5 @@ h-MoN6：压力从 0 增至 50 GPa（带隙从 0.37 展宽至 0.58 eV），临�
 - [[拓扑绝缘体]]
 - [[瞬态吸收光谱]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

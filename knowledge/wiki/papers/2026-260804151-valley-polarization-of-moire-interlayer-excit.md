@@ -2,10 +2,13 @@
 title: "2026-260804151-valley-polarization-of-moire-interlayer-excit"
 type: "papers"
 created: "2026-08-29T15:27:58Z"
-growth_stage: "seedling"
+updated: "2026-09-12T10:56:07Z"
+tags: []
+related: ["pump-probe"]
 source_raw: "2026-260804151-valley-polarization-of-moire-interlayer-excit.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Valley polarization of moiré interlayer exciton complexes driven by many-body interactions
@@ -73,5 +76,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

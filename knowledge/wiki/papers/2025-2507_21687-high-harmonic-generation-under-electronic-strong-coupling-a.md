@@ -2,9 +2,9 @@
 title: "腔内电子强耦合下的高次谐波产生：含时QED/量子化学联合研究"
 type: "papers"
 created: "2026-08-28T11:35:00Z"
-updated: "2026-08-29T04:55:32Z"
+updated: "2026-09-09T04:55:54Z"
 tags: ["papers", "polaritonic-HHG", "QED-chemistry", "Pauli-Fierz", "cavity-QED", "strong-field", "BSV-driven-HHG"]
-related: ["Pauli-Fierz 哈密顿量", "QED-TD-CI", "亮压缩真空驱动 HHG", "强场 HHG", "腔内极化子化学", "高次谐波产生"]
+related: ["2507.21687", "Pauli-Fierz 哈密顿量", "QED-TD-CI", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空驱动 HHG", "强场 HHG", "腔内极化子化学", "高次谐波产生"]
 source_raw: "2025-2507.21687-high-harmonic-generation-under-electronic-strong-coupling-a.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -99,8 +99,10 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2507.21687]]
 - [[Pauli-Fierz 哈密顿量]]
 - [[QED-TD-CI]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[亮压缩真空驱动 HHG]]
 - [[强场 HHG]]
 - [[腔内极化子化学]]

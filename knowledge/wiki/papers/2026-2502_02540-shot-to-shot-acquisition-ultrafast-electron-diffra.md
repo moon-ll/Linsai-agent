@@ -2,9 +2,9 @@
 title: "2026-2502_02540-shot-to-shot-acquisition-ultrafast-electron-diffra"
 type: "papers"
 created: "2026-08-29T15:38:20Z"
-updated: "2026-08-30T04:53:58Z"
+updated: "2026-09-12T10:56:06Z"
 tags: []
-related: ["Shot-to-shot acquisition ultrafast electron diffraction", "阿秒条纹相机"]
+related: ["Shot-to-shot acquisition ultrafast electron diffraction", "arpes", "pump-probe", "阿秒条纹相机"]
 source_raw: "2026-2502.02540-shot-to-shot-acquisition-ultrafast-electron-diffra.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,5 +85,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[Shot-to-shot acquisition ultrafast electron diffraction]]
+- [[arpes]]
+- [[pump-probe]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

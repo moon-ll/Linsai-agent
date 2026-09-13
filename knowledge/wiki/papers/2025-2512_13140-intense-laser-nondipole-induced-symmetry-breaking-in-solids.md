@@ -2,9 +2,9 @@
 title: "2025-2512_13140-intense-laser-nondipole-induced-symmetry-breaking-in-solids"
 type: "papers"
 created: "2026-08-29T05:38:56Z"
-updated: "2026-08-29T10:53:41Z"
+updated: "2026-09-13T04:54:46Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.13140-intense-laser-nondipole-induced-symmetry-breaking-in-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -71,4 +71,5 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

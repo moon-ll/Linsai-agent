@@ -2,9 +2,9 @@
 title: "2026-2605_29718-transition-metal-group-v-doping-induced-spin-and-v"
 type: "papers"
 created: "2026-08-29T15:01:55Z"
-updated: "2026-08-30T04:54:00Z"
+updated: "2026-09-13T04:54:49Z"
 tags: []
-related: ["相位匹配", "高次谐波产生"]
+related: ["相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.29718-transition-metal-group-v-doping-induced-spin-and-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -65,4 +65,5 @@ digest_level: "fulltext"
 
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

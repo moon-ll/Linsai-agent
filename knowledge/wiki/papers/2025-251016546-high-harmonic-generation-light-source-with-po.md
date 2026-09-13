@@ -2,9 +2,9 @@
 title: "2025-251016546-high-harmonic-generation-light-source-with-po"
 type: "papers"
 created: "2026-08-29T14:21:31Z"
-updated: "2026-08-30T04:53:56Z"
+updated: "2026-09-12T04:55:56Z"
 tags: []
-related: ["拓扑绝缘体", "相位匹配"]
+related: ["2510.16546", "arpes", "拓扑绝缘体", "相位匹配"]
 source_raw: "2025-251016546-high-harmonic-generation-light-source-with-po.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -141,6 +141,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.16546]]
+- [[arpes]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

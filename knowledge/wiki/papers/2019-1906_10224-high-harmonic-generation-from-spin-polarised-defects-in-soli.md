@@ -2,9 +2,9 @@
 title: "2019-1906_10224-high-harmonic-generation-from-spin-polarised-defects-in-soli"
 type: "papers"
 created: "2026-08-29T14:36:49Z"
-updated: "2026-08-30T04:53:53Z"
+updated: "2026-09-13T04:54:40Z"
 tags: []
-related: ["Corkum", "高次谐波产生"]
+related: ["Corkum", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2019-1906.10224-high-harmonic-generation-from-spin-polarised-defects-in-soli.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -147,4 +147,5 @@ V_N（single donor，带 +1 µ_B 磁矩）：
 
 - [[Corkum]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

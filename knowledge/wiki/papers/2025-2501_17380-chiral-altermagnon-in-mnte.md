@@ -2,10 +2,13 @@
 title: "2025-2501_17380-chiral-altermagnon-in-mnte"
 type: "papers"
 created: "2026-08-29T03:17:30Z"
-growth_stage: "seedling"
+updated: "2026-09-12T04:55:54Z"
+tags: []
+related: ["arpes"]
 source_raw: "2025-2501.17380-chiral-altermagnon-in-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Chiral Altermagnon in MnTe
@@ -77,5 +80,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

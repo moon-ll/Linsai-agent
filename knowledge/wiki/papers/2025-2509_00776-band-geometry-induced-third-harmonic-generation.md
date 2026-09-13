@@ -2,9 +2,9 @@
 title: "Band Geometry Induced Third-Harmonic Generation（能带几何诱导的三次谐波产生）"
 type: "papers"
 created: "2026-08-25T04:51:22Z"
-updated: "2026-08-25T04:51:22Z"
+updated: "2026-09-09T04:55:54Z"
 tags: ["论文精读", "量子度规", "能带几何", "三次谐波产生", "非线性光学", "固态HHG", "deepxiv-论文库"]
-related: ["Berry曲率", "χ^(3)非线性极化率", "明亮压缩真空(BSV)", "量子几何张量", "量子度规偶极", "高次谐波产生"]
+related: ["Berry曲率", "general-bsv-driven-hhg-quantum-20260726", "χ^(3)非线性极化率", "明亮压缩真空(BSV)", "量子几何张量", "量子度规偶极", "高次谐波产生"]
 source_raw: "2025-2509.00776-band-geometry-induced-third-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -33,6 +33,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Berry曲率]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[χ^(3)非线性极化率]]
 - [[明亮压缩真空(BSV)]]
 - [[量子几何张量]]

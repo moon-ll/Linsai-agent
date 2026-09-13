@@ -2,9 +2,9 @@
 title: "单周期非顺序电离过程中的量子纠缠"
 type: "papers"
 created: "2026-08-28T12:40:32Z"
-updated: "2026-08-29T04:55:27Z"
+updated: "2026-09-13T04:54:42Z"
 tags: ["非顺序双电离", "量子纠缠", "单周期脉冲", "重碰撞", "强场超快", "氦原子", "电子关联"]
-related: ["2403.09854", "COLTRIMS", "attosecond-streaking", "electron-electron-correlation", "few-cycle-pulse", "general-attosecond-streaking-20260822", "nonsequential-double-ionization", "recollision-physics", "高次谐波产生"]
+related: ["2403.09854", "COLTRIMS", "attosecond-streaking", "electron-electron-correlation", "few-cycle-pulse", "general-attosecond-streaking-20260822", "nonsequential-double-ionization", "recollision-physics", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2403.09854-quantum-entanglement-during-single-cycle-nonsequential-ioniz.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -76,4 +76,5 @@ review_status: "pending"
 - [[nonsequential-double-ionization]]
 - [[recollision-physics]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

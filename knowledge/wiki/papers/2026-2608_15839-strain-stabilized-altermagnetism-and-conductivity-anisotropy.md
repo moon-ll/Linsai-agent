@@ -2,9 +2,9 @@
 title: "2026-2608_15839-strain-stabilized-altermagnetism-and-conductivity-anisotropy"
 type: "papers"
 created: "2026-08-29T12:52:38Z"
-updated: "2026-08-30T04:54:02Z"
+updated: "2026-09-13T04:54:50Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["arpes", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.15839-strain-stabilized-altermagnetism-and-conductivity-anisotropy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,5 +86,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2605_24320-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in"
 type: "papers"
 created: "2026-08-29T04:34:53Z"
-updated: "2026-08-29T04:55:37Z"
+updated: "2026-09-12T04:56:00Z"
 tags: []
-related: ["2605.24320"]
+related: ["2605.24320", "arpes"]
 source_raw: "2026-2605.24320-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,4 +113,5 @@ MOVE信号源于对角光学电导率分量σ_xx − σ_yy的不等价性，该�
 ## 关联概念
 
 - [[2605.24320]]
+- [[arpes]]
 <!-- /linsai-wikilinks -->

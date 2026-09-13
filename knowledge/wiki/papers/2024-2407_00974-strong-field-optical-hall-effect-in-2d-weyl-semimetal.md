@@ -2,9 +2,9 @@
 title: "2024-2407_00974-strong-field-optical-hall-effect-in-2d-weyl-semimetal"
 type: "papers"
 created: "2026-08-29T10:31:58Z"
-updated: "2026-08-29T10:53:37Z"
+updated: "2026-09-09T04:55:53Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["general-moire-strong-field-probe-20260726", "高次谐波产生"]
 source_raw: "2024-2407.00974-strong-field-optical-hall-effect-in-2d-weyl-semimetal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,5 +101,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-moire-strong-field-probe-20260726]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

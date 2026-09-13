@@ -2,9 +2,9 @@
 title: "2022-2206_08385-publisher-correction-giant-modulation-of-optical-nonlinearit"
 type: "papers"
 created: "2026-08-29T10:18:03Z"
-updated: "2026-08-29T10:53:35Z"
+updated: "2026-09-13T04:54:41Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.08385-publisher-correction-giant-modulation-of-optical-nonlinearit.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,4 +80,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

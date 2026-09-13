@@ -2,9 +2,9 @@
 title: "自旋纹理在二维材料高次谐波产生中的特征指纹"
 type: "papers"
 created: "2026-08-28T11:22:51Z"
-updated: "2026-08-29T04:55:30Z"
+updated: "2026-09-13T04:54:44Z"
 tags: ["高次谐波产生", "自旋纹理", "二维材料", "贝里曲率", "交变磁体", "强场超快探测"]
-related: ["2501.04545", "HHG自旋指纹", "general-moire-strong-field-probe-20260726", "moiré强场探针", "交变磁体HHG", "序参量超快读出", "贝里曲率非线性光学", "高次谐波产生"]
+related: ["2501.04545", "HHG自旋指纹", "general-moire-strong-field-probe-20260726", "moiré强场探针", "交变磁体HHG", "序参量超快读出", "贝里曲率非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2501.04545-hallmarks-of-spin-textures-for-high-harmonic-generation-in-t.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -61,4 +61,5 @@ review_status: "pending"
 - [[序参量超快读出]]
 - [[贝里曲率非线性光学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

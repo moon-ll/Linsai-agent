@@ -2,9 +2,9 @@
 title: "2026-2604_06051-disentangling-high-harmonic-generation-from-surfac"
 type: "papers"
 created: "2026-08-29T16:07:48Z"
-updated: "2026-08-30T04:53:59Z"
+updated: "2026-09-08T10:53:42Z"
 tags: []
-related: ["Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator", "拓扑绝缘体"]
+related: ["2604.06051", "Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator", "拓扑绝缘体"]
 source_raw: "2026-2604.06051-disentangling-high-harmonic-generation-from-surfac.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,6 +137,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.06051]]
 - [[Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

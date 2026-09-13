@@ -2,9 +2,9 @@
 title: "2026-2603_15786-physics-informed-neural-networks-for-solving-saddl"
 type: "papers"
 created: "2026-09-03T04:50:36Z"
-updated: "2026-09-03T04:53:24Z"
+updated: "2026-09-13T04:54:48Z"
 tags: []
-related: ["三步模型"]
+related: ["三步模型", "物理信息神经网络（PINN）"]
 source_raw: "2026-2603.15786-physics-informed-neural-networks-for-solving-saddl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,4 +121,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[三步模型]]
+- [[物理信息神经网络（PINN）]]
 <!-- /linsai-wikilinks -->
