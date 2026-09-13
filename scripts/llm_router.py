@@ -155,6 +155,7 @@ TASK_PROVIDER_PREFS: Dict[str, Tuple[str, ...]] = {
 TASK_MAX_TOKENS = {
     "kb_distill_deep": 16384,
     "weekend_input": 16384,
+    "weekend_output": 16384,
 }
 
 

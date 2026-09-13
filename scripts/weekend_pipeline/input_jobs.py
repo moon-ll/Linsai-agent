@@ -398,6 +398,33 @@ def run_input_deep_digest(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
 # ---------------------------------------------------------------------------
 
 
+def _llm_assign_arbiter(item: Dict[str, Any], cluster: Dict[str, Any], score: float) -> bool:
+    """v6.10.12: borderline 归簇的 LLM 语义仲裁。
+
+    纯 Jaccard 对跨术语同主题文献系统性失配（如"量子度规反演"摘要 vs
+    "Berry 曲率谱学"簇，关键词重叠低但研究问题同源）。仲裁仅判断
+    语义归属，不做主题评价。失败/不可用返回 False（保守 orphan）。
+    """
+    summary_text = f"{item.get('title', '')} {item.get('summary', '')}"[:500]
+    cluster_text = f"{cluster.get('title', '')} {cluster.get('summary', '')}"[:300]
+    system = (
+        "你是文献分类助手。判断一篇文献摘要是否属于某个研究主题簇"
+        "（同一研究问题/物理机制/方法体系的更细或更粗表述均算同属）。"
+        '只输出 JSON：{"belong": true/false, "reason": "≤40字"}'
+    )
+    user = (
+        f"【文献摘要】{summary_text}\n\n"
+        f"【主题簇】{cluster_text}\n\n"
+        f"（词面相似度 {score:.2f} 偏低，请做概念级判断：该文献是否在研究"
+        f"同一类问题？仅在确信同属时返回 true，边缘情况返回 false。）"
+    )
+    try:
+        r = _llm_json(system, user, timeout=90)
+        return bool(isinstance(r, dict) and r.get("belong") is True)
+    except Exception:
+        return False
+
+
 def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
     """增量归簇：本周摘要沿已有 open 簇融入，孤篇挂 orphans 等凑簇。
 
@@ -428,7 +455,8 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         }
 
     registry = load_clusters()
-    result = assign_summaries(summaries, registry)
+    result = assign_summaries(summaries, registry, llm_arbiter=_llm_assign_arbiter)
+    llm_assigned = sum(1 for a in result["assigned"] if a.get("method") == "llm")
     formed = form_new_clusters(registry)
     pruned = prune_orphans(registry)
     stale = close_stale_clusters(registry)
@@ -469,6 +497,7 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
     return {
         "success": True,
         "assigned": len(result["assigned"]),
+        "assigned_via_llm": llm_assigned,
         "orphaned": len(result["orphaned"]),
         "new_clusters": len(formed),
         "orphan_pruned": pruned,

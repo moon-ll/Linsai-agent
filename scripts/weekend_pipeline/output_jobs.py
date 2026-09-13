@@ -58,17 +58,12 @@ def _read_text(path: Path, max_chars: int = 8000) -> str:
 
 
 def _llm_json(system: str, user: str, timeout: int = 120) -> Any:
-    if not is_llm_available():
-        return None
-    ok, text, meta = llm_complete(system, user, timeout=timeout)
-    if not ok:
-        return None
-    try:
-        m = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", text)
-        json_str = m.group(1) if m else text
-        return json.loads(json_str)
-    except Exception:
-        return None
+    """v6.10.12: 委托 input_jobs 的加固实现——旧版本地副本是弱版（无
+    prefer 标签 → weekend_output 的 16384 放宽不生效、无围栏剥离降级、
+    无截断报因），09-12 周六 06:01 glm 空输出时段 daily 萃取静默归零
+    （53 来源 0 概念 0 方法）即此副本所致。"""
+    from .input_jobs import _llm_json as _hardened
+    return _hardened(system, user, timeout=timeout, prefer="weekend_output")
 
 
 def _item_title(item: Any, key: str = "title") -> str:
@@ -337,7 +332,9 @@ def _extract_daily_knowledge(dry_run: bool = False) -> Dict[str, Any]:
     if not is_llm_available():
         return {"success": False, "error": "LLM 不可用"}
 
-    selected = sources[:6]
+    # v6.10.12: 6→8——53 来源只取 6 条覆盖面过窄；8 条仍在单次
+    # 5000 字符窗口内（每条截断 1200），成本可控
+    selected = sources[:8]
     combined = "\n\n---\n\n".join(
         f"【来源: {s['type']} | {s['path']}】\n{s['text'][:1200]}"
         for s in selected
@@ -361,6 +358,23 @@ def _extract_daily_knowledge(dry_run: bool = False) -> Dict[str, Any]:
 }}
 """
     extracted = _llm_json(system, user, timeout=150) or {}
+
+    # v6.10.12: 萃取全空时明确告警——旧实现 LLM 失败静默 or {} 导致
+    # "0 概念 0 方法"无迹可查（09-12 周六实例），与"来源确实无可萃取"
+    # 无法区分。空结果告警后照常返回（不阻塞 weekly_report 依赖链）。
+    _all_empty = not any(
+        extracted.get(k) for k in
+        ("concepts", "methods", "people", "papers", "unverified_claims")
+    )
+    if _all_empty:
+        try:
+            from logger import get_logger
+            get_logger("weekend_pipeline").warning(
+                f"[output_extract] {len(selected)} 条来源萃取结果全空"
+                f"（LLM 失败或无可萃取内容），来源数 {len(sources)}"
+            )
+        except Exception:
+            pass
 
     if dry_run:
         return {"success": True, "extracted": extracted, "dry_run": True}

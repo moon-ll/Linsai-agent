@@ -239,14 +239,27 @@ def assign_summaries(
     summaries: List[Dict[str, Any]],
     registry: Dict[str, Any],
     threshold: float = ASSIGN_SIM_THRESHOLD,
+    llm_arbiter=None,
+    borderline_low: float = 0.12,
 ) -> Dict[str, Any]:
     """把本周摘要增量归入已有 open 簇；未匹配的挂 orphans。
 
     防冗余核心：只与 open 簇匹配（linked/closed 簇已路由，重开无意义，
     但保留在注册表供 topic_match 查重）。单条摘要可归多个簇时选最高分。
 
+    v6.10.12: borderline LLM 仲裁层——纯 Jaccard 阈值 0.22 对跨术语语义
+    相关的新文献系统性失配（实测 09-12/13 三天 assigned=0、50 条摘要全
+    orphan、orphan 池膨胀至 471 且 42 天清理=知识流失）。对最佳候选分
+    落在 [borderline_low, threshold) 的摘要，交 llm_arbiter(summary,
+    cluster, score) 做语义判断：True 归入（method="llm"），False/不可用
+    保持 orphan（零成本兜底）。保护簇（accumulate 等第 3 篇）直接受益。
+
+    Args:
+        llm_arbiter: 可选回调 (item, cluster, score) -> bool；None 保持
+            纯 Jaccard 行为（回归兼容）。
+
     Returns:
-        {"assigned": [{cluster_id, source_id, score}...],
+        {"assigned": [{cluster_id, source_id, score, method?}...],
          "orphaned": [source_id...]}
     """
     assigned: List[Dict[str, Any]] = []
@@ -263,7 +276,25 @@ def assign_summaries(
             if score > best_score:
                 best_score, best_cluster = score, c
 
-        if best_cluster is not None and best_score >= threshold:
+        method = "jaccard"
+        if best_cluster is None or best_score < threshold:
+            # v6.10.12: borderline 区间交 LLM 语义仲裁
+            if (
+                llm_arbiter is not None
+                and best_cluster is not None
+                and best_score >= borderline_low
+            ):
+                try:
+                    if llm_arbiter(item, best_cluster, best_score):
+                        method = "llm"
+                    else:
+                        best_cluster = None
+                except Exception:
+                    best_cluster = None  # 仲裁异常保守 orphan
+            else:
+                best_cluster = None
+
+        if best_cluster is not None:
             # 沿已有类融入：追加成员、合并关键词、刷新时间戳
             # v6.9.18: member_summaries 补存 path——compose 的信息源
             # 挂载以簇内成员自述为准（跨周可用），不再依赖当天 summaries
@@ -279,7 +310,10 @@ def assign_summaries(
                 })
                 _merge_keywords(best_cluster, item)
                 best_cluster["updated_at"] = now_utc()
-            assigned.append({"cluster_id": best_cluster["cluster_id"], "source_id": sid, "score": round(best_score, 3)})
+            entry = {"cluster_id": best_cluster["cluster_id"], "source_id": sid, "score": round(best_score, 3)}
+            if method != "jaccard":
+                entry["method"] = method
+            assigned.append(entry)
         else:
             # 挂 orphans 等凑簇（单篇不成簇）
             orphans = registry.setdefault("orphans", [])

@@ -1,5 +1,14 @@
 # 变更记录
 
+## v6.10.12 - 2026-09-13 周末输入/输出双向优化：borderline LLM 语义归簇 + 输出萃取链路加固
+
+- 背景（09-12/13 周末实测）：输入端三天 assigned=0——50 条摘要与 55 簇的纯 Jaccard（阈值 0.22）全失配，orphan 池膨胀至 471（42 天清理=知识流失），4 个保护簇等不到第 3 篇；输出端 daily 萃取 53 来源 0 概念 0 方法（output_jobs._llm_json 是弱版本地副本：无 prefer 标签→16384 放宽不生效、无围栏剥离降级、无截断报因，glm 空输出时段静默归零）
+- 输入修复（borderline 语义仲裁）：assign_summaries 加 llm_arbiter 可选回调——最佳候选分 ∈ [0.12, 0.22) 的摘要交 LLM 做概念级归属判断（"量子度规反演"摘要 vs "Berry 曲率谱学"簇这类跨术语同源场景），True 归入（method="llm"）、False/异常/不可用保守 orphan（零成本兜底）；仲裁回调由 input_jobs._llm_assign_arbiter 注入（clusters.py 保持纯函数可测）；保护簇直接受益（borderline 相关的第 3 篇可入簇）；高相似/低相似两端不调 LLM（成本控制）
+- 输出修复：①output_jobs._llm_json 改委托 input_jobs 加固版（prefer="weekend_output"）②TASK_MAX_TOKENS 补 weekend_output: 16384 ③萃取来源 6→8 条 ④萃取全空时 WARNING（区分"LLM 失败"与"确实无可萃取"，不再静默 0）
+- 实弹验证：borderline 仲裁对 3 个简报类候选正确拒绝（保守性 ✓，简报不属研究簇）；下次 cluster_assign 运行即生效
+- 新增 tests/test_weekend_io_enhance.py（18 用例：Jaccard 路径不调 LLM/仲裁 True-False-异常三态/低相似不浪费调用/无 arbiter 回归兼容/_overlap 分母簇侧口径校准/委托 prefer 传递/来源 8 条）
+- 验证：单跑 18/18；--module 全量 1694/1694 通过
+
 ## v6.10.11 - 2026-09-13 auto 路由分支补传任务级 max_tokens（v6.10.9 修复未完全生效）
 
 - 问题：v6.10.9 的 TASK_MAX_TOKENS 放宽（weekend_input: 16384）只接到模式 A（强制指定）分支，模式 B（auto 自动路由，weekend 全部调用走此路径）漏传 max_tokens → 长摘要仍按默认 4096 截断。v6.10.9 部署后实测（09-13 09:03-20:41）：空响应形态已归零（27 次空 content 被拦截降级 ✓）但截断仍 11 次（"疑似截断" 6 + Unterminated 5，输出 800-1600 字符即断）
