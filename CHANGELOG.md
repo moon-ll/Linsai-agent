@@ -1,5 +1,13 @@
 # 变更记录
 
+## v6.10.11 - 2026-09-13 auto 路由分支补传任务级 max_tokens（v6.10.9 修复未完全生效）
+
+- 问题：v6.10.9 的 TASK_MAX_TOKENS 放宽（weekend_input: 16384）只接到模式 A（强制指定）分支，模式 B（auto 自动路由，weekend 全部调用走此路径）漏传 max_tokens → 长摘要仍按默认 4096 截断。v6.10.9 部署后实测（09-13 09:03-20:41）：空响应形态已归零（27 次空 content 被拦截降级 ✓）但截断仍 11 次（"疑似截断" 6 + Unterminated 5，输出 800-1600 字符即断）
+- 修复：模式 B 的 provider.call 补传 `max_tokens=TASK_MAX_TOKENS.get(prefer or "")`
+- 验证：源码断言 auto 分支含传递 ✓；实弹长文任务 glm 89.7s 输出 667 字符 core 完整 ✓；--module 全量 1676/1676
+- 教训：router 双分支（强制/auto）的参数传递需对称检查——同款"改一处漏一处"已第三次出现（v6.9.75 max_tokens 表、v6.9.77 coverage、本例分支漏传），建议后续在 call_llm 出口加统一参数日志
+
+
 ## v6.10.10 - 2026-09-13 human_queue cluster_stale proposal_id 字段补齐：监控/控制台/自检不再 KeyError
 
 - 问题：v6.10.7 新增的第五类 cluster_stale 条目 dict 缺 `proposal_id` 字段（仅含 `cluster_id`），但生产端任何以 id 维度遍历 items 的消费者（human_queue 自检 L331 / test_auto_acceptance HumanQueueTests L672 / `--module` 全量回归）都会抛 KeyError。触发条件：production clusters.json 中存在 `pending_human_review=True` 的 open 簇——09-12 lc-weekend-weekend-reflection 起累积至今已 4 簇（cl_20260815_82c665/282c86/31d4a2/cb5278），致 09-13 20h `--module` 1659/1660（失败 1：HumanQueueTests KeyError）+ human_queue 自检崩溃 + 控制台 `/api/console/human-queue` 实际不可用（前端 `escapeHtml(item.title || item.proposal_id)` 兜底不崩溃但显示 `undefined` 标题）。09-12 16h 报告 1638/1638 通过是因为当时 dbaa9a2a 部署后尚未累积 pending_human_review 簇

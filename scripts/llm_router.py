@@ -584,7 +584,14 @@ class LLMRouter:
             is_fallback = idx > 0
             for attempt in range(retry + 1):
                 try:
-                    result, usage = provider.call(system_prompt, messages, timeout)
+                    # v6.10.10: auto 分支补传任务级 max_tokens——v6.10.9 的
+                    # TASK_MAX_TOKENS 放宽只接到了模式 A（强制指定）分支，
+                    # 模式 B 漏传导致 weekend_input 的 16384 未生效，长摘要
+                    # 在默认 4096 下照旧截断（实测 09-13 17:13 仍 5 次
+                    # "疑似截断"，输出 800-1600 字符即断）。
+                    result, usage = provider.call(
+                        system_prompt, messages, timeout,
+                        max_tokens=TASK_MAX_TOKENS.get(prefer or ""))
                     provider.failure_count = 0
                     self._last_used = provider.name
                     if _log:
