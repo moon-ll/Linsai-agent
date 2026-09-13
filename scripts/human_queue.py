@@ -135,6 +135,21 @@ def collect_human_queue(
                 }
             )
 
+        elif status == "optimizing" and ps.get("panel_review_requested"):
+            # v6.10.14 第六类：平台期课题转评审团——0.70-0.85 主平台带
+            # 连续 4 轮无边际提升，自动循环止损暂停，等评审团深度修改
+            reason = ps.get("panel_review_reason", "主平台带")
+            items.append(
+                {
+                    "type": "panel_request",
+                    "proposal_id": pid,
+                    "title": ps.get("title", pid),
+                    "suggested_action": "运行评审团模式深度修改，完成后清除 panel_request 标志",
+                    "reason": reason[:120],
+                    "last_score": ps.get("last_score", 0),
+                }
+            )
+
         elif status == "optimizing" and ps.get("negative_feedback_alert"):
             # R2 降噪：自动清除尚未用尽且冷却中的告警不进人工队列
             auto_used = int(ps.get("negative_feedback_auto_clear_count", 0)) >= 1
@@ -181,6 +196,7 @@ def collect_human_queue(
             ),
             "strategy": sum(1 for i in items if i["type"] == "strategy"),
             "cluster_stale": sum(1 for i in items if i["type"] == "cluster_stale"),
+            "panel_request": sum(1 for i in items if i["type"] == "panel_request"),
             "escalated": len(escalated),
         },
     }

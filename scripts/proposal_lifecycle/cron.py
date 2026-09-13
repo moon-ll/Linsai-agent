@@ -350,6 +350,28 @@ class CronMixin:
 
         return {"success": True, "proposal_id": proposal_id, "cleared_at": cleared_entry["cleared_at"]}
 
+    def clear_panel_request(self, proposal_id: str, reason: str = "") -> Dict[str, Any]:
+        """v6.10.14: 清除平台期评审团请求标志，恢复课题自动轮转。
+
+        评审团完成深度修改后人工调用（或评审团执行脚本收尾调用）。
+        """
+        prop_state = self._get_proposal_state(proposal_id)
+        if not prop_state:
+            return {"success": False, "error": f"proposal 未注册: {proposal_id}"}
+        if not prop_state.get("panel_review_requested"):
+            return {"success": True, "message": "无评审团请求需清除", "proposal_id": proposal_id}
+        with file_lock(f"proposal-{proposal_id}"):
+            fresh = self._get_proposal_state(proposal_id)
+            fresh["panel_review_requested"] = False
+            fresh.pop("panel_review_reason", None)
+            fresh["panel_review_cleared_at"] = now_utc()
+            fresh["panel_review_clear_reason"] = reason[:200]
+            fresh["updated_at"] = now_utc()
+            self._set_proposal_state(proposal_id, fresh)
+        if _log:
+            _log.info(f"清除平台期评审团请求: {proposal_id} ({reason})")
+        return {"success": True, "proposal_id": proposal_id, "cleared_at": now_utc()}
+
     def run_daily_orchestrator(self) -> Dict[str, Any]:
         """每日编排器：一个入口执行全部 cron 任务，各环节独立、容错。
 

@@ -184,6 +184,8 @@ class TransitionsMixin:
                 "optimization_rounds": data.get("optimization_rounds", 0),
                 "last_score": data.get("last_score", 0.0),
                 "updated_at": data.get("updated_at", ""),
+                # v6.10.14: 平台期评审团标志——调度层据此跳过自动轮转
+                "panel_review_requested": data.get("panel_review_requested", False),
             })
         return proposals
 

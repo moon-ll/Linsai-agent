@@ -218,6 +218,38 @@ class CompletionMixin:
                         except Exception:
                             pass  # 状态写入失败不阻断达标判定
 
+        # v6.10.14: 平台期转评审团（分层策略）——0.70-0.85 主平台带是
+        # "逃生阀晋级→reject_lean→人工退回"无效循环的主体（实测 09-13
+        # 复盘：133 次评分仅 3 次模块通过、0 次质量晋级，3 次晋级全靠
+        # 最大轮数逃生阀且全被退回；平台带课题每课题末端空转 30-40h
+        # LLM 机时）。连续 4 轮评分在 [0.70, 0.85) 且每轮 |Δ|<2% 即判
+        # 平台期：置 panel_review_requested，调度跳过自动循环（机时让
+        # 给爬坡型课题），进人工队列等评审团深度修改；人工处理完由
+        # clear_panel_request 清除恢复自动循环。
+        PANEL_FLOOR = 0.70
+        PANEL_ROUNDS = 4
+        if (
+            len(score_history) >= PANEL_ROUNDS
+            and not prop_state.get("panel_review_requested")
+        ):
+            _pw = score_history[-PANEL_ROUNDS:]
+            if not any(h.get("dims_partial") for h in _pw):
+                _ps = [h["score"] for h in _pw]
+                if all(PANEL_FLOOR <= s < CONVERGENCE_SCORE for s in _ps):
+                    _pd = [_ps[i + 1] - _ps[i] for i in range(len(_ps) - 1)]
+                    if all(abs(d) < CONVERGENCE_DELTA for d in _pd):
+                        try:
+                            prop_state["panel_review_requested"] = True
+                            prop_state["panel_review_reason"] = (
+                                f"主平台带：连续{PANEL_ROUNDS}轮评分在"
+                                f"{PANEL_FLOOR:.2f}-{CONVERGENCE_SCORE:.2f} 且每轮"
+                                f"|Δ|<{CONVERGENCE_DELTA:.0%}（当前{last_score:.2f}），"
+                                f"自动循环边际收益趋零，转评审团深度修改"
+                            )
+                            self._set_proposal_state(proposal_id, prop_state)
+                        except Exception:
+                            pass
+
         # v6.8.16 改进1: 质量下降检测
         # 连续 3 轮分数下降 → 标记 quality_declining，附加质量警告
         DECLINE_ROUNDS = 3

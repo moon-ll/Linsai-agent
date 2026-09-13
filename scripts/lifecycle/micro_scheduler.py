@@ -1042,6 +1042,20 @@ def _focus_proposal_for_slot(
     if not optimizing:
         return None
 
+    # v6.10.14: 平台期课题转评审团——panel_review_requested 的课题不再
+    # 参与自动轮转（末端空转止损，机时让给爬坡型课题），人工清除标志后恢复
+    _before = len(optimizing)
+    optimizing = [
+        p for p in optimizing
+        if not (p.get("panel_review_requested") if isinstance(p, dict) else False)
+    ]
+    if _before != len(optimizing) and _log:
+        _log.info(
+            f"[scheduler] { _before - len(optimizing)} 个平台期课题已转评审团，本轮跳过自动轮转"
+        )
+    if not optimizing:
+        return None
+
     state = _load_focus_state()
     last_slot_index = state.get("last_slot_index", -1)
     last_proposal_index = state.get("last_proposal_index", 0)
