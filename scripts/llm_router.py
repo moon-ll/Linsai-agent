@@ -148,8 +148,13 @@ TASK_PROVIDER_PREFS: Dict[str, Tuple[str, ...]] = {
 
 # v6.9.75: 任务级输出预算——推理模型（reasoning tokens 计入 completion
 # 上限）写长文时 4096 不够，按 prefer 标签放宽
+# v6.10.9: 补 weekend_input——与 kb_distill_deep 同病：deep_digest 摘要
+# core/mechanism 长中文正文 + 推理 token 计入 4096 上限被截断（实测
+# 09-13 02:41 "Unterminated string"、06:24 ```json 围栏开头无闭合——
+# 尾部截断的两种表现），v6.9.75 只修了 kb_distill_deep 漏了本标签。
 TASK_MAX_TOKENS = {
     "kb_distill_deep": 16384,
+    "weekend_input": 16384,
 }
 
 
@@ -445,7 +450,19 @@ class LLMProvider:
             ctx.verify_mode = _ssl.CERT_NONE
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-                text = data["choices"][0]["message"]["content"]
+                msg = (data.get("choices") or [{}])[0].get("message") or {}
+                text = msg.get("content")
+                # v6.10.9: 空 content 显式失败——思考型模型可能把内容放
+                # reasoning_content 而 content 为空、或服务端间歇性空输出
+                # （实测 09-12/13 glm 连续 10+ 次 200-OK-空串，gateway 报
+                # 成功后调用方 JSON 解析必败且不触发 provider 降级）。此处
+                # 抛错进入 router 的 except 分支 → failure_count+1 → 自动
+                # 降级到下一 provider，空响应从"静默成功"变"可重试失败"。
+                if not (text or "").strip():
+                    finish = (data.get("choices") or [{}])[0].get("finish_reason", "")
+                    raise RuntimeError(
+                        f"API 返回空 content（finish_reason={finish or 'unknown'}，"
+                        f"疑似 reasoning-only/服务端空输出）")
                 usage = data.get("usage")
                 return text, usage
         except urllib.error.HTTPError as e:

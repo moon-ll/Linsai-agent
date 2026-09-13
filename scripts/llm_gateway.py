@@ -183,6 +183,16 @@ def llm_complete(
         result, usage, provider_name = router.call_llm(
             system_prompt, messages, timeout=timeout, prefer=prefer)
         elapsed = round(time.time() - t0, 2)
+        # v6.10.9: 空 content 双保险——router._call_api 已对空 content 抛错
+        # 触发 provider 降级，此处兜底拦截 CLI 类 provider 或旧版本漏网
+        # 的空结果（ok=True + 空文本会让所有调用方解析必败）。
+        if not (result or "").strip():
+            _log_warn(f"LLM 返回空内容（provider={provider_name}）视为失败")
+            return False, "", {
+                "provider": provider_name,
+                "error": "empty content",
+                "elapsed_s": elapsed,
+            }
         _log_info(f"LLM 调用成功 provider={provider_name} elapsed={elapsed}s")
         return True, result or "", {
             "provider": provider_name,

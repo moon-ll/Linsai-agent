@@ -1,5 +1,18 @@
 # 变更记录
 
+## v6.10.9 - 2026-09-13 LLM 解析失败三层修复：空响应拦截 + weekend_input 截断放宽 + 未闭合围栏剥离
+
+- 问题：周末输入端 deep_digest/summarize LLM 解析失败频发且三形态（09-12/13 实测 >12 次）：①空响应——glm 200-OK 但 content 空串（间歇性/疑似 reasoning-only），②Unterminated string 截断——长中文摘要超 max_tokens 被切，③```json 开头围栏无闭合——截断的另一表现，尾部 ``` 被切掉。每轮 30 篇深读部分摘要静默丢失（r13 仅产出 4 条），输入端转化率受损
+- 根因 1（空响应穿透三层）：`_call_api` 取 content 不校验空 → router 无异常返回 → gateway `result or ""` 报 ok=True → 调用方解析必败且**不触发 provider 降级**（空响应被当成功）
+- 根因 2（截断）：TASK_MAX_TOKENS 表（v6.9.75）只放宽了 kb_distill_deep: 16384，weekend_input 标签漏配 → 默认 4096 → 推理模型 reasoning+长正文超限——与 v6.9.77/v6.10.8 同款"修一处漏一处"模式（本表内注释当时已记载该病根）
+- 根因 3（围栏）：v6.10.1 降级链的围栏正则要求闭合 ```，截断响应只剩开头围栏时不匹配；大括号降级也因截断无闭合 } 失败
+- 修复 1（router）：`_call_api` 空 content 显式抛 RuntimeError（含 finish_reason 诊断信息）→ 进入 except 分支 → failure_count+1 → 自动降级到下一 provider，空响应从"静默成功"变"可重试失败"
+- 修复 2（router）：TASK_MAX_TOKENS 补 `weekend_input: 16384`（与 kb_distill_deep 同档，根治长摘要截断）
+- 修复 3（gateway）：`llm_complete` 空 content 兜底拦截返回 ok=False（CLI 类 provider/漏网路径双保险）
+- 修复 4（解析层）：`_llm_json` 前置剥离"开头围栏无闭合"形态（```json 前缀 sub 后再走原降级链）；有 { 无闭合 } 时明确报"响应疑似截断"（可观测性，区分空响应/截断/格式三类）
+- 新增 tests/test_llm_parse_hardening.py（12 用例：三形态解析/TASK_MAX_TOKENS/router 空 content 抛错/gateway 兜底/v6.10.1 前言尾注降级不回归）
+- 验证：单跑 12/12；--module 全量 1661/1661 通过
+
 ## v6.10.8 - 2026-09-12 覆盖率统计口径修复：看板 4.9% 假象 → 真实 81.8%
 
 - 问题：sync_engine 每日看板的 `coverage_pct` 用文件名 stem 精确匹配 raw/papers 与 wiki/papers，而蒸馏页命名把 arXiv ID 点号改为下划线（`2604.03983`→`2604_03983`），1485 篇 wiki 蒸馏页仅 56 篇恰好同名——真实覆盖 80.7% 被报为 4.9%，且"走低"（5.1%→4.9%）实为分母增长快于同名条目的假象，误导出"深读断流"诊断（09-12 复核推翻）
