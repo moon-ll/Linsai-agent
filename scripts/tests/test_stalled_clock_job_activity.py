@@ -95,24 +95,26 @@ class StalledClockTests(TestSuite):
     def run_tests(self):
         pid = "general-stall-fixture-20260821"
 
-        # ── 用例 1（核心回归）：job 停滞 87h、updated_at 仅 26h → 必须告警 ──
+        # ── 用例 1（核心回归）：job 停滞 110h、updated_at 仅 26h → 必须告警 ──
         # 旧口径读 updated_at（26h < 48h）漏报；新口径读 job 级最后活动。
+        # v6.10.13 净工时口径：扣除窗口内周末小时；87h 实际仅 47h 净工时
+        # 不触发，故锚点 110h（净工时 ≈70h）保证任一运行日均成立。
         self._install_fixture(
             proposal={"proposal_id": pid, "optimization_rounds": 0,
                       "last_score": 0.5, "updated_at": _ts(26)},
             jobs=[
                 {"job_id": f"{pid}-r1-critic", "status": "done",
-                 "finished_at": _ts(87), "started_at": _ts(88)},
+                 "finished_at": _ts(110), "started_at": _ts(111)},
                 {"job_id": f"{pid}-r1-writer", "status": "pending",
                  "finished_at": "", "started_at": ""},
             ],
         )
         hits = self._stalled_anomalies()
-        self.assert_eq(len(hits), 1, "job 停滞 87h（updated_at 被 26h 前的非执行写入刷新）应触发 stalled")
+        self.assert_eq(len(hits), 1, "job 停滞 110h（updated_at 被 26h 前的非执行写入刷新）应触发 stalled")
         if hits:
             self.assert_true(
                 hits[0].get("hours", 0) >= 80,
-                "停滞时长应以 job 级最后活动计算（约 87h）",
+                "停滞时长应以 job 级最后活动计算（约 110h）",
                 f"实际 hours={hits[0].get('hours')}，疑似仍按 updated_at 口径",
             )
 
@@ -161,7 +163,7 @@ class StalledClockTests(TestSuite):
                       "last_score": 0.5, "updated_at": _ts(26)},
             jobs=[
                 {"job_id": f"{pid}-r1-critic", "status": "done",
-                 "finished_at": _ts(87), "started_at": _ts(88)},
+                 "finished_at": _ts(110), "started_at": _ts(111)},
             ],
         )
         self.assert_eq(
