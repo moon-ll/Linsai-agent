@@ -1013,7 +1013,15 @@ def run_monitor(dry_run: bool = False) -> Dict[str, Any]:
     queue_result = _run_human_queue_step()
     if queue_result:
         human_queue_summary = queue_result.get("summary")
-        type_names = {"review": "验收", "activate": "激活", "negative_feedback": "负反馈"}
+        type_names = {
+            "review": "验收",
+            "activate": "激活",
+            "negative_feedback": "负反馈",
+            # v6.10.15: 补齐新队列类型的催办标签（原 fallback 显英文 type）
+            "cluster_stale": "簇裁决",
+            "panel_request": "评审团",
+            "strategy": "策略",
+        }
         for item in queue_result.get("items", []):
             if not item.get("escalate"):
                 continue

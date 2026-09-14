@@ -240,6 +240,10 @@ class CompletionMixin:
                     if all(abs(d) < CONVERGENCE_DELTA for d in _pd):
                         try:
                             prop_state["panel_review_requested"] = True
+                            # v6.10.15: 时间戳驱动催办——队列 waiting_hours
+                            # 与 72h escalate 依赖此字段，缺失则评审团请求
+                            # 永远静默挂着无人推动
+                            prop_state["panel_requested_at"] = now_utc()
                             prop_state["panel_review_reason"] = (
                                 f"主平台带：连续{PANEL_ROUNDS}轮评分在"
                                 f"{PANEL_FLOOR:.2f}-{CONVERGENCE_SCORE:.2f} 且每轮"

@@ -34,6 +34,7 @@ from .constants import (
     STEP_KB_TAXONOMY_APPLY,
     STEP_LINK_DEEP_REVIEW,
     STEP_METHODS_SETTLE,
+    STEP_PANEL_PLAN,
     STEP_PROPOSAL_CALIBRATION,
     STEP_RECOMMEND,
     STEP_REPORT,
@@ -129,6 +130,8 @@ class WeekendPipeline:
             (STAGE_REFLECTION, STEP_PROPOSAL_CALIBRATION): maintenance_jobs.run_reflection_proposal_calibration,
             (STAGE_REFLECTION, STEP_LINK_DEEP_REVIEW): maintenance_jobs.run_reflection_link_deep_review,
             (STAGE_REFLECTION, STEP_KB_TAXONOMY_APPLY): maintenance_jobs.run_reflection_kb_taxonomy_apply,
+            # v6.10.15: 评审团执行计划（panel_request 队列盘点，零 LLM）
+            (STAGE_REFLECTION, STEP_PANEL_PLAN): reflection_jobs.run_reflection_panel_plan,
         }
 
     def _reset_stage_for_new_week(self, stage: str) -> int:

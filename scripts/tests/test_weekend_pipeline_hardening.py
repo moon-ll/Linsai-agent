@@ -151,7 +151,8 @@ class WeekendPipelineHardeningTests(TestSuite):
         declared = [j["job_id"] for j in reflection if j.get("artifact")]
         # v6.9.99（T2）：反思链尾新增 calibration/deep_review/taxonomy_apply
         # 三个 job（均声明 artifact），6 → 9
-        self.assert_eq(len(declared), 9, "reflection 应有 9 个 job 声明 artifact（v6.9.99 维护链 +3）")
+        # v6.10.17: 9→10——新增 reflection_panel_plan（评审团执行计划）带 artifact
+        self.assert_eq(len(declared), 10, "reflection 应有 10 个 job 声明 artifact（v6.9.99 维护链 +3，v6.10.17 panel_plan +1）")
         merge = next(
             j for j in reflection if j["job_id"] == "reflection_kb_merge_duplicates"
         )

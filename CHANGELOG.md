@@ -1,5 +1,16 @@
 # 变更记录
 
+## v6.10.17 - 2026-09-14 评审团执行推动环节补齐：panel_request 催办链 + 反思端周计划
+
+- 检查结论：v6.10.14 分层策略已有"检测→调度止损→人工队列→clear 恢复"四环，但缺执行推动——队列条目无 waiting_hours（置标志时未记时间戳）→ 不参与 72h escalate 催办，评审团请求会永远静默挂着；且链路无周期性执行计划生成
+- 修复 1（时间戳）：completion 置 panel_review_requested 时同步记 panel_requested_at；human_queue 的 panel_request 条目补 waiting_hours（旧数据回退 updated_at）→ 自动进入 escalate 排序与 72h 催办链
+- 修复 2（催办标签）：lifecycle_monitor 的 type_names 补齐 panel_request=评审团 / cluster_stale=簇裁决 / strategy=策略（原 fallback 显英文）
+- 修复 3（周计划）：反思端新增第 11 个任务 reflection_panel_plan（零 LLM）——每周生成 panel-review-plan-{date}.md（待评审课题按分数降序 + 等待时长 + 执行指引：跑评审团→clear_panel_request→恢复轮转→仍无起色则 redirect）；注册于 constants/jobs/pipeline 三层
+- 链路终态闭环：平台检测 → 调度止损 → 人工队列 → 72h 催办 → 周计划盘点 → 人工运行评审团 → 清标志恢复自动循环
+- 适配：test_weekend_pipeline_hardening artifact 锚点 9→10；test_panel_review_request 增至 22 用例（waiting_hours/escalate/任务注册/催办标签）
+- 备注：与并行会话的 v6.10.15（停滞用例锚点）/v6.10.16（编排器 dry-run）无冲突，版本顺延
+- 验证：--module 全量 1720/1720 通过；panel_plan handler 实弹落盘计划文件
+
 ## v6.10.16 - 2026-09-14 周末编排器 dry-run 零落盘修复：预览不再污染真实状态
 
 - 问题（09-14 实证）：`weekend_orchestrator` 三个 `run_*_task` 声称透传 dry_run，但 `_update_job_status`（写 weekend-jobs.json 的 RUNNING/FAILED/DONE 终态与 attempts 计数）和 `pipeline.sync_stage_jobs`（含产物缺失级联重置、stage_status 推进，均落盘）不受 dry_run 保护——`--output --dry-run` 把 weekend_output 误标 failed（attempts 2→4），并因 `proposals-index.md` 产物缺失触发级联重置把 output/sync、weekly_report 落盘回 pending、stage_status 改 pending

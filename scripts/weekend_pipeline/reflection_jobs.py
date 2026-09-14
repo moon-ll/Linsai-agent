@@ -603,6 +603,63 @@ def run_reflection_kb_deep_health(state: Dict[str, Any], job: Dict[str, Any], dr
     return {"success": True, **result}
 
 
+def run_reflection_panel_plan(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
+    """v6.10.15: 评审团执行计划——panel_request 队列盘点（零 LLM）。
+
+    分层策略（v6.10.14）的平台期课题在此获得执行推动：每周反思端生成
+    待评审团课题清单（优先级=分数降序，等待时长，执行指引），落盘
+    panel-review-plan-{date}.md。链路闭环：平台检测 → 调度止损 →
+    人工队列 → 72h escalate 催办 → 周计划盘点 → 人工运行评审团 →
+    clear_panel_request 恢复自动循环。
+    """
+    _ensure_reflection_dir()
+    try:
+        from human_queue import collect_human_queue
+        hq = collect_human_queue()
+    except Exception as e:
+        hq = {"items": [], "error": str(e)}
+    panel_items = [i for i in hq.get("items", []) if i.get("type") == "panel_request"]
+    panel_items.sort(key=lambda i: -(i.get("last_score") or 0))
+
+    lines = [
+        f"# 评审团执行计划 — {now_utc()[:10]}",
+        "",
+        f"> 生成时间：{now_utc()} | 来源：reflection_panel_plan（零 LLM）",
+        "",
+    ]
+    if not panel_items:
+        lines.append("当前无平台期待评审课题（panel_request 队列为空）。")
+    else:
+        lines.append(f"待评审课题 {len(panel_items)} 个（按分数降序，建议优先处理高分课题——距通过线最近）：")
+        lines.append("")
+        lines.append("| 优先级 | 课题 | 分数 | 已等待 | 平台期原因 |")
+        lines.append("|---|---|---|---|---|")
+        for i, it in enumerate(panel_items, 1):
+            w = it.get("waiting_hours")
+            lines.append(
+                f"| {i} | {it.get('title', it.get('proposal_id', ''))[:36]} "
+                f"| {it.get('last_score', 0):.2f} "
+                f"| {f'{w:.0f}h' if w is not None else '—'} "
+                f"| {str(it.get('reason', ''))[:40]} |")
+        lines.append("")
+        lines.append("## 执行指引")
+        lines.append("")
+        lines.append("1. 对清单课题依次运行 proposal-review-panel 评审团模式（R1 科学/R2 语言/R3 引用/R4 风格 + M1 修改）")
+        lines.append("2. 完成后执行 `lc.clear_panel_request(proposal_id, reason='评审团完成')` 清除标志")
+        lines.append("3. 标志清除后课题自动回到轮转队列（爬坡循环恢复）")
+        lines.append("4. 若评审团后仍无起色，考虑课题 redirect（方向性止损）")
+
+    out = WEEKEND_REFLECTION_DIR / f"panel-review-plan-{now_utc()[:10]}.md"
+    if not dry_run:
+        out.write_text("\n".join(lines), encoding="utf-8")
+        if _log and panel_items:
+            _log.info(
+                f"[panel_plan] {len(panel_items)} 个平台期待评审团课题，"
+                f"计划已落盘 {out.name}"
+            )
+    return {"success": True, "panel_count": len(panel_items), "plan_path": str(out) if not dry_run else ""}
+
+
 def run_reflection_kb_merge_duplicates(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
     """重复 wiki 页合并执行器入口：调 kb_merger，周限 MAX_PAIRS_PER_WEEK 对。
 

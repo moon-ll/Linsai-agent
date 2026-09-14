@@ -33,6 +33,7 @@ from .constants import (
     STEP_KB_TAXONOMY_APPLY,
     STEP_LINK_DEEP_REVIEW,
     STEP_METHODS_SETTLE,
+    STEP_PANEL_PLAN,
     STEP_PROPOSAL_CALIBRATION,
     STEP_RECOMMEND,
     STEP_REPORT,
@@ -258,6 +259,12 @@ def reflection_stage_jobs() -> List[Dict[str, Any]]:
                   STEP_KB_TAXONOMY_APPLY,
                   ["reflection_link_deep_review"],
                   artifact=f"{_rf}/kb-taxonomy-apply-{{date}}.md"),
+        # v6.10.15: 评审团执行计划——平台期课题（panel_request）周盘点，
+        # 分层策略的执行推动环节（队列→催办→周计划→人工评审团）
+        _base_job("reflection_panel_plan", STAGE_REFLECTION,
+                  STEP_PANEL_PLAN,
+                  ["reflection_kb_taxonomy_apply"],
+                  artifact=f"{_rf}/panel-review-plan-{{date}}.md"),
     ]
 
 

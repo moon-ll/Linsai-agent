@@ -138,12 +138,17 @@ def collect_human_queue(
         elif status == "optimizing" and ps.get("panel_review_requested"):
             # v6.10.14 第六类：平台期课题转评审团——0.70-0.85 主平台带
             # 连续 4 轮无边际提升，自动循环止损暂停，等评审团深度修改
+            # v6.10.15: waiting_hours（panel_requested_at 起算，旧数据
+            # 回退 updated_at）→ 参与 72h escalate 催办链
             reason = ps.get("panel_review_reason", "主平台带")
+            waiting = _hours_since(
+                ps.get("panel_requested_at") or ps.get("updated_at"), now)
             items.append(
                 {
                     "type": "panel_request",
                     "proposal_id": pid,
                     "title": ps.get("title", pid),
+                    "waiting_hours": waiting,
                     "suggested_action": "运行评审团模式深度修改，完成后清除 panel_request 标志",
                     "reason": reason[:120],
                     "last_score": ps.get("last_score", 0),

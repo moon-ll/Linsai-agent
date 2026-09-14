@@ -92,9 +92,8 @@ class PanelReviewRequestTests(TestSuite):
             sum(1 for i in hq2["items"] if i["type"] == "panel_request"), 0,
             "非平台课题不应入 panel_request")
 
-        # ── 5. clear_panel_request 恢复（绑定真实函数到 fake 实例）──
+        # ── 5. clear_panel_request 恢复（继承 CronMixin 真实实现）──
         from proposal_lifecycle.cron import CronMixin
-        import types
 
         class _FakeLC(CronMixin):
             _store = {"p-x": {
@@ -116,6 +115,33 @@ class PanelReviewRequestTests(TestSuite):
         r2 = fake.clear_panel_request("p-x")
         self.assert_true(r2.get("success") and "无评审团请求需清除" in str(r2.get("message", "")),
                          "重复清除幂等")
+
+        # ── 6. v6.10.15: waiting_hours 驱动催办 ────────────────
+        from datetime import datetime, timezone, timedelta
+        old_ts = (datetime.now(timezone.utc) - timedelta(hours=80)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        proposals3 = {
+            "p-panel-old": {
+                "status": "optimizing", "title": "久等课题", "last_score": 0.74,
+                "panel_review_requested": True,
+                "panel_requested_at": old_ts,
+                "panel_review_reason": "主平台带",
+            },
+        }
+        hq3 = collect_human_queue(proposals=proposals3)
+        p3 = [i for i in hq3["items"] if i["type"] == "panel_request"][0]
+        self.assert_true(p3.get("waiting_hours") is not None and p3["waiting_hours"] >= 79,
+                         "waiting_hours 应按 panel_requested_at 起算")
+        self.assert_true(p3.get("escalate"), "超 72h 应 escalate 触发催办")
+
+        # ── 7. v6.10.15: 反思任务 panel_plan 注册 ──────────────
+        from weekend_pipeline.jobs import stage_job_templates
+        steps = [t.get("step") for t in stage_job_templates("reflection")]
+        self.assert_true("panel_plan" in steps, "反思任务应含 panel_plan")
+
+        # ── 8. v6.10.15: monitor 催办标签 ─────────────────────
+        mon_src = (_SCRIPTS_DIR / "lifecycle_monitor.py").read_text(encoding="utf-8")
+        self.assert_true('"panel_request": "评审团"' in mon_src,
+                         "monitor 催办标签应含评审团")
 
 
 def main() -> None:
