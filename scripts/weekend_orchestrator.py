@@ -104,75 +104,103 @@ def run_input_task(dry_run: bool = False) -> Dict[str, Any]:
     """运行周末输入任务。
 
     v6.7.7: 委托给 WeekendPipeline input 阶段，同时保持 weekend-jobs.json 状态兼容。
+    v6.10.16: dry-run 零落盘语义补全——预览模式不再写 weekend-jobs.json
+    （旧版 RUNNING/FAILED 终态照写），也不再触发 sync_stage_jobs 的
+    自愈重置（产物缺失级联重置会把磁盘 done job 落盘回 pending）。
     """
     from weekend_pipeline import WeekendPipeline
     pipeline = WeekendPipeline()
-    _update_job_status(WEEKEND_JOB_INPUT, JOB_STATUS_RUNNING)
+    if not dry_run:
+        _update_job_status(WEEKEND_JOB_INPUT, JOB_STATUS_RUNNING)
     try:
-        pipeline.sync_stage_jobs("input")
+        if not dry_run:
+            pipeline.sync_stage_jobs("input")
         result = pipeline.run_stage("input", dry_run=dry_run)
         if _stage_actually_done(pipeline, "input"):
-            _update_job_status(WEEKEND_JOB_INPUT, JOB_STATUS_DONE)
+            if not dry_run:
+                _update_job_status(WEEKEND_JOB_INPUT, JOB_STATUS_DONE)
         else:
             stage_status = pipeline.state.get("stage_status", {}).get("input", "unknown")
-            _update_job_status(WEEKEND_JOB_INPUT, JOB_STATUS_FAILED, f"阶段未全部完成: {stage_status}")
-            result["success"] = False
-            result["error"] = f"阶段未全部完成: {stage_status}"
+            if dry_run:
+                result["note"] = f"dry-run 未落盘：磁盘阶段状态为 {stage_status}，待执行 job 保持原状"
+            else:
+                _update_job_status(WEEKEND_JOB_INPUT, JOB_STATUS_FAILED, f"阶段未全部完成: {stage_status}")
+                result["success"] = False
+                result["error"] = f"阶段未全部完成: {stage_status}"
         return result
     except Exception as e:
-        _update_job_status(WEEKEND_JOB_INPUT, JOB_STATUS_FAILED, str(e))
+        if not dry_run:
+            _update_job_status(WEEKEND_JOB_INPUT, JOB_STATUS_FAILED, str(e))
         _log_warn(f"周末输入任务失败: {e}")
-        return {"success": False, "error": str(e)}
+        return {"success": False, "error": str(e), "dry_run": dry_run}
 
 
 def run_output_task(dry_run: bool = False) -> Dict[str, Any]:
     """运行周末输出任务。
 
     v6.7.7: 委托给 WeekendPipeline output 阶段，同时保持 weekend-jobs.json 状态兼容。
+    v6.10.16: dry-run 零落盘语义补全（同 run_input_task；09-14 实证：
+    --output --dry-run 曾把 weekend_output 误标 failed + attempts+1，
+    并触发产物缺失级联重置把 output/sync 落盘回 pending）。
     """
     from weekend_pipeline import WeekendPipeline
     pipeline = WeekendPipeline()
-    _update_job_status(WEEKEND_JOB_OUTPUT, JOB_STATUS_RUNNING)
+    if not dry_run:
+        _update_job_status(WEEKEND_JOB_OUTPUT, JOB_STATUS_RUNNING)
     try:
-        pipeline.sync_stage_jobs("output")
+        if not dry_run:
+            pipeline.sync_stage_jobs("output")
         result = pipeline.run_stage("output", dry_run=dry_run)
         if _stage_actually_done(pipeline, "output"):
-            _update_job_status(WEEKEND_JOB_OUTPUT, JOB_STATUS_DONE)
+            if not dry_run:
+                _update_job_status(WEEKEND_JOB_OUTPUT, JOB_STATUS_DONE)
         else:
             stage_status = pipeline.state.get("stage_status", {}).get("output", "unknown")
-            _update_job_status(WEEKEND_JOB_OUTPUT, JOB_STATUS_FAILED, f"阶段未全部完成: {stage_status}")
-            result["success"] = False
-            result["error"] = f"阶段未全部完成: {stage_status}"
+            if dry_run:
+                result["note"] = f"dry-run 未落盘：磁盘阶段状态为 {stage_status}，待执行 job 保持原状"
+            else:
+                _update_job_status(WEEKEND_JOB_OUTPUT, JOB_STATUS_FAILED, f"阶段未全部完成: {stage_status}")
+                result["success"] = False
+                result["error"] = f"阶段未全部完成: {stage_status}"
         return result
     except Exception as e:
-        _update_job_status(WEEKEND_JOB_OUTPUT, JOB_STATUS_FAILED, str(e))
+        if not dry_run:
+            _update_job_status(WEEKEND_JOB_OUTPUT, JOB_STATUS_FAILED, str(e))
         _log_warn(f"周末输出任务失败: {e}")
-        return {"success": False, "error": str(e)}
+        return {"success": False, "error": str(e), "dry_run": dry_run}
 
 
 def run_reflection_task(dry_run: bool = False) -> Dict[str, Any]:
     """运行周末反思任务。
 
     v6.7.7: 委托给 WeekendPipeline reflection 阶段，同时保持 weekend-jobs.json 状态兼容。
+    v6.10.16: dry-run 零落盘语义补全（同 run_input_task）。
     """
     from weekend_pipeline import WeekendPipeline
     pipeline = WeekendPipeline()
-    _update_job_status(WEEKEND_JOB_REFLECTION, JOB_STATUS_RUNNING)
+    if not dry_run:
+        _update_job_status(WEEKEND_JOB_REFLECTION, JOB_STATUS_RUNNING)
     try:
-        pipeline.sync_stage_jobs("reflection")
+        if not dry_run:
+            pipeline.sync_stage_jobs("reflection")
         result = pipeline.run_stage("reflection", dry_run=dry_run)
         if _stage_actually_done(pipeline, "reflection"):
-            _update_job_status(WEEKEND_JOB_REFLECTION, JOB_STATUS_DONE)
+            if not dry_run:
+                _update_job_status(WEEKEND_JOB_REFLECTION, JOB_STATUS_DONE)
         else:
             stage_status = pipeline.state.get("stage_status", {}).get("reflection", "unknown")
-            _update_job_status(WEEKEND_JOB_REFLECTION, JOB_STATUS_FAILED, f"阶段未全部完成: {stage_status}")
-            result["success"] = False
-            result["error"] = f"阶段未全部完成: {stage_status}"
+            if dry_run:
+                result["note"] = f"dry-run 未落盘：磁盘阶段状态为 {stage_status}，待执行 job 保持原状"
+            else:
+                _update_job_status(WEEKEND_JOB_REFLECTION, JOB_STATUS_FAILED, f"阶段未全部完成: {stage_status}")
+                result["success"] = False
+                result["error"] = f"阶段未全部完成: {stage_status}"
         return result
     except Exception as e:
-        _update_job_status(WEEKEND_JOB_REFLECTION, JOB_STATUS_FAILED, str(e))
+        if not dry_run:
+            _update_job_status(WEEKEND_JOB_REFLECTION, JOB_STATUS_FAILED, str(e))
         _log_warn(f"周末反思任务失败: {e}")
-        return {"success": False, "error": str(e)}
+        return {"success": False, "error": str(e), "dry_run": dry_run}
 
 
 def run_weekly_mode(dry_run: bool = False) -> Dict[str, Any]:

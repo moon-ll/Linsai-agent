@@ -1,5 +1,13 @@
 # 变更记录
 
+## v6.10.16 - 2026-09-14 周末编排器 dry-run 零落盘修复：预览不再污染真实状态
+
+- 问题（09-14 实证）：`weekend_orchestrator` 三个 `run_*_task` 声称透传 dry_run，但 `_update_job_status`（写 weekend-jobs.json 的 RUNNING/FAILED/DONE 终态与 attempts 计数）和 `pipeline.sync_stage_jobs`（含产物缺失级联重置、stage_status 推进，均落盘）不受 dry_run 保护——`--output --dry-run` 把 weekend_output 误标 failed（attempts 2→4），并因 `proposals-index.md` 产物缺失触发级联重置把 output/sync、weekly_report 落盘回 pending、stage_status 改 pending
+- 处置：污染状态已从 09-13 auto.zip 精准恢复（保留 09-13 13:00 后 input 链 r17 正常更新，output/sync、weekly_report 含 result 完整还原）
+- 修复：`run_input_task` / `run_output_task` / `run_reflection_task` 统一 dry_run 保护——预览跳过 `_update_job_status` 与 `sync_stage_jobs`；阶段未完成时 dry-run 返回 `note` 提示（不再误报 `success=False` + error，那是磁盘状态而非预览结论）；异常路径返回体标注 `dry_run` 字段
+- 新增 `tests/test_weekend_orchestrator_dryrun.py`（19 断言：全 done 阶段双状态文件零写入 / 未完成阶段不误标 failed / sync 触发类级计数 dry-run=0 且真实执行=1 / 真实执行 weekend-jobs.json 正常推进 done / 异常路径 dry-run 零写入而真实执行照写 failed+attempts，wrapper 注入不触 LLM）；注册进 `--module` 静态清单
+- 验证：单跑 19/19；test_weekend_pipeline_hardening 35/35；`--module` 全量 1716/1716（=1697 基线+19）；真实环境 `--output --dry-run` 前后 weekend-jobs.json 与 weekend-pipeline.json 字节级零变更
+
 ## v6.10.15 - 2026-09-14 停滞检测用例锚点修正：净工时口径下 87h 不触发
 
 - 问题：v6.10.13 引入净工时口径后（扣周末小时），`test_stalled_clock_job_activity` 用例 1 的 fixture 锚点（job finished_at=87h 前 + updated_at=26h 前）实际净工时仅 ≈47h < 48h 阈值，按 v6.10.13 逻辑正确返回 0（不告警），但用例期望 1（应触发）→ 本轮 4h 窗口跑测试 1695/1696 失败 1 个
