@@ -2,9 +2,9 @@
 title: "Electric field induced Berry curvature dipole and non-linear anomalous Hall effects in higher wave symmetric unconventional magnets"
 type: "papers"
 created: "2026-09-02T04:50:57Z"
-updated: "2026-09-02T04:53:11Z"
+updated: "2026-09-14T04:56:23Z"
 tags: ["贝里曲率偶极", "非线性反常霍尔效应", "非常规磁体", "高波对称", "强场光学相关"]
-related: ["MnPS3-Rashba方案", "general-berry-mnps3-rashba-20260816", "二阶非线性霍尔效应", "强场驱动几何响应", "贝里曲率偶极(BCD)"]
+related: ["2510.20237", "MnPS3-Rashba方案", "general-berry-mnps3-rashba-20260816", "二阶非线性霍尔效应", "强场驱动几何响应", "贝里曲率偶极(BCD)"]
 source_raw: "2025-2510.20237-electric-field-induced-berry-curvature-dipole-and-non-linear.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -66,6 +66,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.20237]]
 - [[MnPS3-Rashba方案]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[二阶非线性霍尔效应]]

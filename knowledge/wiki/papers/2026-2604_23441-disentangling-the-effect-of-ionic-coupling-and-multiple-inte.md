@@ -2,9 +2,9 @@
 title: "2026-2604_23441-disentangling-the-effect-of-ionic-coupling-and-multiple-inte"
 type: "papers"
 created: "2026-08-29T11:03:39Z"
-updated: "2026-08-30T04:53:59Z"
+updated: "2026-09-15T04:55:53Z"
 tags: []
-related: ["RABBITT", "高次谐波产生"]
+related: ["2604.23441", "RABBITT", "高次谐波产生"]
 source_raw: "2026-2604.23441-disentangling-the-effect-of-ionic-coupling-and-multiple-inte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -200,6 +200,7 @@ CO₂分子中空穴动力学已在HHG过程中被观测到。本工作揭示的
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.23441]]
 - [[RABBITT]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

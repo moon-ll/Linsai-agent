@@ -2,9 +2,9 @@
 title: "2026-2508_10261-attosecond-transient-absorption-study-of-coherent-"
 type: "papers"
 created: "2026-08-29T14:40:10Z"
-updated: "2026-09-13T04:54:47Z"
+updated: "2026-09-15T04:55:53Z"
 tags: []
-related: ["RABBITT", "相位匹配", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.10261", "RABBITT", "相位匹配", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2508.10261-attosecond-transient-absorption-study-of-coherent-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,6 +106,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.10261]]
 - [[RABBITT]]
 - [[相位匹配]]
 - [[瞬态吸收光谱]]

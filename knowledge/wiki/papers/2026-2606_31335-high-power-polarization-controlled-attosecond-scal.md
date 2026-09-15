@@ -2,10 +2,13 @@
 title: "2026-2606_31335-high-power-polarization-controlled-attosecond-scal"
 type: "papers"
 created: "2026-08-29T17:52:06Z"
-growth_stage: "seedling"
+updated: "2026-09-15T04:55:53Z"
+tags: []
+related: ["High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses"]
 source_raw: "2026-2606.31335-high-power-polarization-controlled-attosecond-scal.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses
@@ -67,5 +70,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses]]
 <!-- /linsai-wikilinks -->
