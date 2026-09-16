@@ -112,14 +112,14 @@ class NegativeFeedbackGlobalRecoveryTest(TestSuite):
         )
         self.assert_eq(res8.get("action"), "clear", "恰好回到阈值即恢复")
 
-        # ---------- 9. scoring 复位清理残留 reasons（v6.10.5 G3） ----------
+        # ---------- 9. scoring 复位清理残留 reasons + nfa_at（v6.10.5 G3 + v6.10.25） ----------
         from common import now_utc
 
         prop_state = {
             "monitor_history": [],
             "negative_feedback_alert": True,
             "negative_feedback_reasons": ["writer 全局分数低于 50"],  # 历史残留
-            "negative_feedback_at": now_utc(),
+            "negative_feedback_at": now_utc(),  # 历史残留时间戳
         }
         # 空历史 + agent 分健康 → check_negative_feedback 返回 False
         alert, reasons = self._scoring.check_negative_feedback(
@@ -150,6 +150,34 @@ class NegativeFeedbackGlobalRecoveryTest(TestSuite):
             updated.get("negative_feedback_reasons"),
             [],
             "alert 复位时 reasons 应清空（不再残留历史原因）",
+        )
+        self.assert_true(
+            "negative_feedback_at" not in updated,
+            "alert 复位时应同步清除 negative_feedback_at（v6.10.25 方向 A，避免冷却按旧时刻判定 / waiting 虚高）",
+        )
+
+        # ---------- 10. cron.clear_negative_feedback 同步清除 nfa_at（v6.10.25） ----------
+        from proposal_lifecycle import ProposalLifecycle
+
+        lc = ProposalLifecycle()
+        pid = "test-proposal-clear-nfa"
+        original_state = {
+            "status": "optimizing",
+            "negative_feedback_alert": True,
+            "negative_feedback_reasons": ["monitor 独立分数连续 3 轮下降"],
+            "negative_feedback_at": now_utc(),
+            "negative_feedback_auto_clear_count": 1,
+        }
+        # 清除前先注册（ProposalLifecycle 需要 state 可读写）
+        state = lc._load_state()
+        state.setdefault("proposals", {})[pid] = original_state
+        lc._save_state(state)
+        res = lc.clear_negative_feedback(pid, reason="test")
+        self.assert_true(res.get("success"), "人工清除应成功")
+        cleared = (lc._load_state()["proposals"] or {}).get(pid) or {}
+        self.assert_true(
+            "negative_feedback_at" not in cleared,
+            "人工清除告警时应同步清除 negative_feedback_at，供后续再次触发时从真实时刻重新起算冷却（v6.10.25 方向 A）",
         )
 
 

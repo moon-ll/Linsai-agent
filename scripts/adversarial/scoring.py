@@ -562,7 +562,13 @@ def record_monitor_history(
         # v6.10.5: alert 复位时同步清空 reasons——旧实现只在 alert=True
         # 时写入、复位不清理，导致历史原因残留误导下游（monitor 自愈、
         # human_queue、前端面板读到早已消失的原因）。
+        # v6.10.25: alert 复位时同步清除 negative_feedback_at——旧实现只清
+        # reasons 漏清时间戳，导致 nfa_at 残留历史首次触发时刻，24h 冷却
+        # 永远按旧时刻判定、human_queue waiting 虚高（实测 moire 667h 实为
+        # 27 天残留、berry 148h 实为 6 天残留）。复位清空后下次触发由
+        # executor/cron 重新补戳，冷却从真实触发时刻起算。
         proposal_state["negative_feedback_reasons"] = []
+        proposal_state.pop("negative_feedback_at", None)
 
     # 低分预警：课题分数低于阈值时标记
     check_low_score_alert(proposal_state)

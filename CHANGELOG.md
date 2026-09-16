@@ -1,5 +1,18 @@
 # 变更记录
 
+## v6.10.25 - 2026-09-17 负反馈告警时间戳同步清理（nfa_at 字段语义修复，方向 A）
+
+- 背景：健康检查 25+ 轮持续观察（TTL 阈值达成 🔴 待裁决）——负反馈告警复位/清除时只清 `negative_feedback_reasons`，漏清 `negative_feedback_at` 时间戳，导致 nfa_at 残留历史首次触发时刻（实测 moire nfa_at=08-20 残 27 天 → human_queue waiting 虚高 667h；berry nfa_at=09-10 残 6 天 → waiting 虚高 148h），24h 冷却永远按旧时刻判定、无法从真实触发时刻重新起算
+- 修复（方向 A 复位/清除同步清 nfa_at，冷却可重新起算）：
+  - `scripts/adversarial/scoring.py` `record_monitor_history`：alert 复位（check_negative_feedback 返回 False）时同步 `pop("negative_feedback_at")`（原 v6.10.5 只清 reasons）
+  - `scripts/proposal_lifecycle/cron.py` `clear_negative_feedback`：人工/自动清除告警时同步 `pop("negative_feedback_at")`
+  - trim 分支（全局回升裁剪保留自身原因时告警仍挂）不处理——nfa_at 为真实首次触发时刻，清空会重置冷却延迟自愈，语义上保留（方向 A 笼统含 trim 但执行语义上保留更正确）
+- 新增测试（`test_negative_feedback_global_recovery.py`）：
+  - 用例 9 扩展：scoring 复位后断言 `negative_feedback_at` 已 pop
+  - 用例 10 新增：`clear_negative_feedback` 清除告警后 持久化 state 中无 `negative_feedback_at`
+- 验证：负反馈全局回升测试 16/16 通过；`self_test.py --module` 1723/1723 全量通过（此前基线 1720/1720 + 新增 3 断言用例，零回退）
+- 更新 `VERSION` 文件 6.10.24 → 6.10.25
+
 ## v6.10.24 - 2026-09-16 MnPS₃ 评审团深度修改 M1：R1 对称性硬错修复 + R2 术语统一 + R3 引用核实 + HHG 产额论证
 
 - 课题：general-berry-mnps3-rashba-20260816（平台期转评审团模式，M1 第一轮深度修改；输入 _manual-review-20260916-mnps3/ 三份评审报告 R1 科学性 / R2 语言表达 / R3 引用审校）

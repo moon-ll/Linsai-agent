@@ -341,6 +341,10 @@ class CronMixin:
 
         prop_state["negative_feedback_alert"] = False
         prop_state["negative_feedback_reasons"] = []
+        # v6.10.25: 清除告警时同步清除触发时间戳——旧实现只清 alert/reasons
+        # 漏清 negative_feedback_at，导致 cleared 后 nfa_at 仍残留旧时刻，
+        # 若再次触发会按旧时刻判定 24h 冷却、human_queue waiting 虚高。
+        prop_state.pop("negative_feedback_at", None)
         prop_state["negative_feedback_cleared"] = cleared_history[-10:]
         prop_state["updated_at"] = now_utc()
         self._set_proposal_state(proposal_id, prop_state)
