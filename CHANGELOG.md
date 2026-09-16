@@ -1,5 +1,16 @@
 # 变更记录
 
+## v6.10.24 - 2026-09-16 MnPS₃ 评审团深度修改 M1：R1 对称性硬错修复 + R2 术语统一 + R3 引用核实 + HHG 产额论证
+
+- 课题：general-berry-mnps3-rashba-20260816（平台期转评审团模式，M1 第一轮深度修改；输入 _manual-review-20260916-mnps3/ 三份评审报告 R1 科学性 / R2 语言表达 / R3 引用审校）
+- R1 科学性 critical 全清：i-wave Hamiltonian 对称性改写（Δ_i(k)∝cos6θ，C₃/C₆ 旋转不变、镜面反射不变、C₄ 旋转变号，全篇删除 C4 口径）；三劈裂类型表重写（i-wave→六光子、d-wave→双光子、g-wave→四光子）；NiCl₂ 磁点群改正为三方 CdCl₂ 型（R-3m，点群 D3d）；VS₂ 统一为 VSe₂；τ_m 寿命统一 1–4 ns（对齐 Sahu [22] 实测）；THz 周期 333 as→333 fs
+- R1 high/medium 落地：产额可测性论证（§3.4 补 0.01–0.1 MV/cm 场强下 (F/F₀)^(2n) 标度分析、归一化比值反演量对绝对产额不敏感、谷手性背景 σ⁺/σ⁻ 差分扣除）；d′ 换算修正（90%→d′<2.56）；带隙放宽 1.5→1.5–2 eV（type-II 界面电荷转移对齐，跨带 2–5 光子）；静态磁场维度取舍声明（§1.5：i-wave 判定依赖螺旋度指纹、T_N≈78 K 磁场窗口窄）；光应力机制修正（电子极化/虚激发响应非实载流子）；Δ 定义同口径化；Ezawa [14] 口径收敛；Rashba 阈值降级平台一实测标定
+- R2 语言整改：波型术语统一 d-wave/g-wave/i-wave/p-wave/s-wave（16 处）；"磁序层"统一、"堆垛"→"堆叠"、"基线值"→"基准值"；同构排比差异化、口语化修正（背书→佐证、支点路线→单点路线）；jerk 电流括注、双主语修正
+- R3 引用核实：[35] 虚构署名修正为 Horstmann 等（arXiv:2508.16422）；幽灵编号 [36]–[40] 补录并程序化重排；[36] 事实挂靠方向修正；[25] 作者链修正；[22] 补录 DOI 与卷期
+- 修改文件：03_method/method-manual.md + 04_proposal/sections/ 五文件 + 05_review/（R8 产物归档与 _archive-targeted 迁移）+ 新建 _manual-review-20260916-mnps3/（三份评审报告 + manual-revision-20260916.md 逐项确认表）
+- 清除评审团旗标（panel_review_requested=False，panel_review_clear_reason=评审团 M1 深度修改完成，退回轮转队列等待 R9 critic 独立评分检验）
+- 遗留观察项：产额可测性最终定论依赖 R2 归一化产额谱数值；i-wave 载体成立与否依赖 R1 劈裂波型判定；[25] 预印本单锚点待增设第二独立校验源
+
 ## v6.10.22 - 2026-09-16 序参量评审团深度修改第二批：medium 清偿 + 四组文献检索核实 + 判据复述压缩
 
 - 课题：general-order-parameter-ultrafast-readout-20260727（M1 修改 agent 第二批，处置第一批遗留：R1 medium 11 条 + R3 medium 5 条 + R4 medium 4 条全部裁决执行，R2 medium 71 条逐条复核关闭 69/补充处置 2，驳回 0；逐项确认表 05_review/manual-revision-20260916.md 追加第二批章节）
