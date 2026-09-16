@@ -2,9 +2,9 @@
 title: "秩选择光学层析探测高波交变磁性"
 type: "papers"
 created: "2026-09-14T10:54:26Z"
-updated: "2026-09-14T10:57:23Z"
+updated: "2026-09-16T04:54:57Z"
 tags: ["交变磁体", "秩选择层析", "光子动量", "自旋分辨吸收", "d波/g波/i波", "强场超快"]
-related: ["Berry曲率探针", "pump-probe", "交变磁性(altermagnetism)", "双圆HHG", "结构光探测", "自旋分辨光学层析", "非共线光学", "高次谐波产生"]
+related: ["2609.02429", "Berry曲率探针", "pump-probe", "交变磁性(altermagnetism)", "双圆HHG", "结构光探测", "自旋分辨光学层析", "非共线光学", "高次谐波产生"]
 source_raw: "2026-2609.02429-rank-selective-optical-tomography-of-higher-wave-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -60,6 +60,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2609.02429]]
 - [[Berry曲率探针]]
 - [[pump-probe]]
 - [[交变磁性(altermagnetism)]]
