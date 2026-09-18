@@ -617,7 +617,15 @@ class SystemRoutesMixin:
 
             # 读取评分历史
             score_history = prop_state.get("score_history", [])
-            last_score = prop_state.get("last_score", 0.0)
+            # v6.10.27: 最新评分取最近一条章节 4 维口径分（排除 references
+            # 2 维收尾分），与看板/周报/优化报告同口径；引用审校分在评分
+            # 历史明细中单独标注口径。
+            _last_sec = None
+            for h in reversed(score_history):
+                if h.get("focus_section") != "references":
+                    _last_sec = h
+                    break
+            last_score = _last_sec.get("score", 0.0) if _last_sec else prop_state.get("last_score", 0.0)
             rounds = prop_state.get("optimization_rounds", 0)
 
             # 创建审核会话
@@ -631,15 +639,23 @@ class SystemRoutesMixin:
                 f"课题ID：{proposal_id}\n"
                 f"标题：{title}\n"
                 f"优化轮次：{rounds}\n"
-                f"最新评分：{last_score:.2f}\n\n"
+                f"最新评分：{last_score:.2f}"
+                f"{'（章节评审口径）' if _last_sec else '（last_score 兜底）'}\n\n"
                 f"【评分历史】\n"
             )
             if score_history:
                 for h in score_history[-3:]:
+                    # v6.10.26: 口径标注——references 为 2 维专用口径，章节为
+                    # 4 维口径，审核语境里异口径分不可混读
+                    _cal = h.get("caliber", "")
+                    _cal_tag = {
+                        "references_2d": "[引用审校口径]",
+                        "section_4d": "[章节评审口径]",
+                    }.get(_cal, "")
                     review_context += (
                         f"- 轮次 {h.get('round', '?')}：{h.get('score', 0):.2f} "
                         f"（聚焦：{h.get('focus_section', '-')}, "
-                        f"问题数：{h.get('issues_count', 0)}）\n"
+                        f"问题数：{h.get('issues_count', 0)}）{_cal_tag}\n"
                     )
             else:
                 review_context += "（无评分历史）\n"
@@ -1408,11 +1424,18 @@ class SystemRoutesMixin:
                 status = pdata.get("status", "drafts")
                 if status in stages:
                     stages[status]["count"] += 1
+                    # v6.10.27: 总览分取章节 4 维口径（排除 references 2 维
+                    # 收尾分），与看板/周报一致；引用审校分不作为整篇分展示
+                    _sec_score = None
+                    for h in reversed(pdata.get("score_history") or []):
+                        if h.get("focus_section") != "references":
+                            _sec_score = h.get("score")
+                            break
                     item = {
                         "proposal_id": pid,
                         "project_type": pdata.get("project_type", "general"),
                         "rounds": pdata.get("optimization_rounds", 0),
-                        "last_score": pdata.get("last_score"),
+                        "last_score": _sec_score if _sec_score is not None else pdata.get("last_score"),
                         "updated_at": pdata.get("updated_at", ""),
                     }
                     if status == "optimizing":

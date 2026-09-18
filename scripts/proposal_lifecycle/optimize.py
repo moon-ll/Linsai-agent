@@ -200,6 +200,24 @@ def _communicate_with_stall(
     }
 
 
+def _critic_report_path(prop_dir: Path, round_num: int, section_key: Optional[str] = None) -> Path:
+    """v6.10.26: 对抗评审报告路径解析——按 section 分文件，杜绝同轮覆盖。
+
+    旧约定所有 section 共用 `critic-round-{n}.md`，同一轮内 rationale/content/
+    scheme/full_review/references 五个 job 写同一路径，后写覆盖先写；评审团
+    （手动深度修改）落盘 `critic-round-{n}-{section}.md` 后缀报告后，裸文件
+    被 references 2 维报告占用，executor 读裸文件算出章节轮伪分（实测
+    attosecond r5 rationale=0.66=(0.60+0.72)/2，恰为 references 2 维均值）。
+
+    新约定：传 section_key 时返回 `critic-round-{n}-{section_key}.md`（与
+    评审团后缀格式一致，同轮多 section 不再互覆）；不传时返回裸路径
+    （兼容 full_review 旧约定与历史裸文件读取）。
+    """
+    if section_key:
+        return prop_dir / "05_review" / f"critic-round-{round_num}-{section_key}.md"
+    return prop_dir / "05_review" / f"critic-round-{round_num}.md"
+
+
 class OptimizeMixin:
     # ------------------------------------------------------------------
     # 对抗优化循环
@@ -381,6 +399,7 @@ class OptimizeMixin:
             lit_supplement=lit_supplement,  # P1-2
             missing_sections=missing_sections,
             ai_check_result=ai_check,  # v6.8.7: 传入程序化检测结果
+            round_num=current_round + 1,  # v6.10.26: 报告读盘按 section 分流
         )
         if _log:
             elapsed = writer_result.get("elapsed_s", 0)
@@ -391,7 +410,11 @@ class OptimizeMixin:
 
         # 3. 解析新分数（v6.6.3：优先从 critic 写入的 report_path 文件读取，
         #    hermes stdout 摘要通常只截取前几行，遗漏末尾的"## 评分"代码块）
-        report_path = prop_dir / "05_review" / f"critic-round-{current_round + 1}.md"
+        # v6.10.26: 读盘与 _run_critic 写盘同口径（section 感知）
+        report_path = _critic_report_path(
+            prop_dir, current_round + 1,
+            focus_section.get("key") if focus_section else "full_review",
+        )
 
         # v6.7.1: critic 通过 hermes agent loop 异步写盘，等待文件生成且稳定
         if not (report_path.exists() and report_path.stat().st_size > 100):
@@ -974,7 +997,11 @@ class OptimizeMixin:
         sections = ProposalSections(prop_dir / "04_proposal")
         sections.ensure_split()  # 兼容旧格式：自动拆分
         standards_path = str(self.standards_path.relative_to(_pl.PROJECT_ROOT))
-        report_path = prop_dir / "05_review" / f"critic-round-{round_num}.md"
+        # v6.10.26: section 感知写盘——同轮多 section 分文件，杜绝互覆
+        # （旧约定共用裸名 critic-round-{n}.md，章节轮被后写的 references
+        # 报告覆盖，读盘得到 2 维伪分，见 _critic_report_path docstring）
+        _sec_key = focus_section.get("key") if focus_section else "full_review"
+        report_path = _critic_report_path(prop_dir, round_num, _sec_key)
         report_path.parent.mkdir(parents=True, exist_ok=True)
 
         # v6.7.7: 构建要读取的文件列表
@@ -1720,6 +1747,7 @@ class OptimizeMixin:
         lit_supplement: str = "",
         missing_sections: Optional[List[str]] = None,
         ai_check_result: Optional[Dict[str, Any]] = None,
+        round_num: int = 0,  # v6.10.26: section 感知读 critic 报告所需轮次
     ) -> Dict[str, Any]:
         """派活给 writer profile 根据评审意见优化申请书。
 
@@ -1731,16 +1759,28 @@ class OptimizeMixin:
         sections.ensure_split()
         standards_path = str(self.standards_path.relative_to(_pl.PROJECT_ROOT))
         # 找最新的 critic 报告
+        # v6.10.26: section 感知——优先取本轮聚焦章节自己的报告
+        # （critic-round-{n}-{section}.md），杜绝误取同轮其他 section
+        # 的报告（旧逻辑按文件名倒序取"最新"，r5 起后缀报告与裸报告并存，
+        # 字母序倒序会把 references 报告当 rationale 报告喂给 writer）。
+        # round_num 由调用方传入（v6.10.26 新增参数），缺失时回退旧逻辑。
         review_dir = prop_dir / "05_review"
         critic_reports = sorted(review_dir.glob("critic-round-*.md"), reverse=True)
         latest_critic = str(critic_reports[0]) if critic_reports else ""
+        _focus_key = focus_section.get("key") if focus_section else (
+            "full_review" if is_full_review else ""
+        )
+        if _focus_key and round_num:
+            _sec_report = _critic_report_path(prop_dir, round_num, _focus_key)
+            if _sec_report.exists():
+                latest_critic = str(_sec_report)
         # v6.9.60: 大体量 critic 报告 digest——实测报告 16-37KB 无篇幅约束，
         # writer 每轮读全文是超时输入大头。超阈值（25KB）时程序化提取
         # 问题结构（severity 行/标题/评分）生成 ≤8KB digest 供读取，
         # 完整报告路径在 digest 头部注明（需要语境时可回查）。
         try:
             from proposal_lifecycle.section_hygiene import build_critic_digest
-            _digest = build_critic_digest(critic_reports[0]) if critic_reports else None
+            _digest = build_critic_digest(Path(latest_critic)) if latest_critic else None
             if _digest:
                 latest_critic = str(_digest)
         except Exception:

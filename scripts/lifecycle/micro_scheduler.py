@@ -45,6 +45,32 @@ from .constants import (
 )
 from .utils import _is_stale, _make_job_id
 
+def _section_mean_score(prop_state: Dict[str, Any], round_num: int) -> Optional[float]:
+    """v6.10.27: 轮次章节 4 维口径均值（排除 references 2 维收尾分）。
+
+    每轮步骤序固定 references 收尾，score_history 末条与 last_score 通常是
+    2 维专用口径（rigor/completeness），与章节 4 维加权分不可比（实测
+    attosecond r5 章节均值 0.77 vs references 收尾 0.665）。取均值前先按
+    caliber 过滤；caliber 缺失的历史条目标记后按 focus_section 兜底，
+    与周报 sec 系列、completion 逃生阀同口径。返回 None 表示该轮无章节分。
+    """
+    entries = [
+        h for h in (prop_state.get("score_history") or [])
+        if h.get("round") == round_num
+        and (h.get("caliber") == "section_4d"
+             or (not h.get("caliber") and h.get("focus_section") != "references"))
+    ]
+    vals = []
+    for h in entries:
+        try:
+            vals.append(float(h.get("score", 0.0)))
+        except (TypeError, ValueError):
+            continue
+    if not vals:
+        return None
+    return sum(vals) / len(vals)
+
+
 # 看板文件路径
 KANBAN_PATH = PROJECT_ROOT / "memory" / "system-kanban.json"
 
@@ -418,25 +444,46 @@ def _generate_round_report(self, proposal_id: str, round_num: int) -> Optional[s
     # 收集本轮评分历史
     score_history = prop_state.get("score_history", [])
     round_scores = [h for h in score_history if h.get("round") == round_num]
-    # v6.8.33: 总分与四维同源——本轮取 round_scores[-1]，上一轮取它在 score_history 中的
-    # 前一条（按列表顺序），避免此前「总分取 last_score、四维取另一条记录」导致同表总分与
-    # 四维永不对齐；也避免按裸 round 号（< round_num）跨 epoch（round 编号曾重启）误配。
-    latest = round_scores[-1] if round_scores else None
-    if latest is not None:
-        final_score = latest.get("score", 0.0)
-        dim_scores = latest.get("dim_scores", {})
+    # v6.10.27: 轮次总分取章节 4 维均值（排除 references 2 维收尾分），
+    # 与周报 sec 系列同口径。旧逻辑取 round_scores[-1]——每轮 references
+    # 收尾，末条 2 维分被当整篇分读（如 attosecond r5 章节均值 0.77 vs
+    # references 收尾 0.665），报告与看板同轮分数互对不上。
+    sec_mean = _section_mean_score(prop_state, round_num)
+    latest = None
+    if sec_mean is not None:
+        sec_entries = [
+            h for h in round_scores
+            if h.get("caliber") == "section_4d"
+            or (not h.get("caliber") and h.get("focus_section") != "references")
+        ]
+        latest = sec_entries[-1] if sec_entries else None
+        final_score = sec_mean
+        dim_scores = latest.get("dim_scores", {}) if latest else {}
     else:
-        final_score = prop_state.get("last_score", 0.0)
-        dim_scores = {}
+        latest = round_scores[-1] if round_scores else None
+        final_score = latest.get("score", 0.0) if latest else prop_state.get("last_score", 0.0)
+        dim_scores = latest.get("dim_scores", {}) if latest else {}
+    # references 2 维收尾分单独展示（与章节分不可比，不入总分）
+    ref_entry = None
+    for h in reversed(round_scores):
+        if h.get("focus_section") == "references" or h.get("caliber") == "references_2d":
+            ref_entry = h
+            break
+    ref_score = ref_entry.get("score", 0.0) if ref_entry else None
     prev_entry = None
     if latest is not None:
-        try:
-            _idx = score_history.index(latest)
-            if _idx > 0:
-                prev_entry = score_history[_idx - 1]
-        except ValueError:
-            pass
-    prev_score = prev_entry.get("score", 0.0) if prev_entry else 0.0
+        for h in reversed(score_history):
+            if h.get("round") == round_num:
+                continue
+            if h.get("caliber") == "section_4d" \
+                    or (not h.get("caliber") and h.get("focus_section") != "references"):
+                prev_entry = h
+                break
+    # 上一轮总分同样用其章节 4 维均值，保证前后可比
+    prev_mean = _section_mean_score(prop_state, round_num - 1)
+    prev_score = prev_mean if prev_mean is not None else (
+        prev_entry.get("score", 0.0) if prev_entry else 0.0
+    )
     prev_dim = prev_entry.get("dim_scores", {}) if prev_entry else {}
 
     # 收集本轮执行统计
@@ -481,8 +528,14 @@ def _generate_round_report(self, proposal_id: str, round_num: int) -> Optional[s
             delta_str = f"+{delta:.2f}" if delta > 0 else f"{delta:.2f}"
             report_lines.append(f"| {dim} | {prev:.2f} | {score:.2f} | {delta_str} |")
 
+    ref_line = ""
+    if ref_score is not None:
+        ref_line = (
+            f"| **引用审校（2维口径）** | — | **{ref_score:.2f}** | — |"
+        )
     report_lines.extend([
-        f"| **总分** | **{prev_score:.2f}** | **{final_score:.2f}** | **{final_score - prev_score:+.2f}** |",
+        f"| **总分（4维章节均值）** | **{prev_score:.2f}** | **{final_score:.2f}** | **{final_score - prev_score:+.2f}** |",
+        ref_line,
         f"",
         f"## 执行详情",
     ])
@@ -873,7 +926,17 @@ def _update_kanban(
         prop_state = self._get_proposal_state(pid)
         jobs = self._get_jobs(pid)
         round_num = prop_state.get("optimization_rounds", 0) + 1 if prop_state else 1
-        score = prop_state.get("last_score", 0.0) if prop_state else 0.0
+        # v6.10.27: 看板得分取章节 4 维均值（排除 references 2 维收尾分），
+        # 与周报/优化报告同口径。旧逻辑读 last_score——每轮 references
+        # 收尾时被 2 维分覆盖（如 attosecond r6 收尾 0.835 vs 章节均值
+        # 0.80），看板数字与真实整篇质量脱节。当前轮次尚无章节分时回退
+        # 最近完成轮次的章节均值，再兜底 last_score。
+        _sec = _section_mean_score(prop_state, round_num) if prop_state else None
+        if _sec is None and prop_state:
+            _sec = _section_mean_score(prop_state, round_num - 1)
+        score = _sec if _sec is not None else (
+            prop_state.get("last_score", 0.0) if prop_state else 0.0
+        )
         # v6.8.3-fix8: 只统计当前轮次的 job，避免跨轮累积导致看板数字膨胀
         round_jobs = [j for j in jobs if j.get("round") == round_num]
         failed = sum(1 for j in round_jobs if j.get("status") == JOB_STATUS_FAILED)

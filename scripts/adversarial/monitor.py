@@ -215,7 +215,13 @@ def run_monitor_step(
     standards_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """执行一轮 monitor，返回结构化结果。"""
-    critic_report_path = prop_dir / "05_review" / f"critic-round-{round_num}.md"
+    # v6.10.26: section 感知读盘——优先读后缀报告（与 critic 新写盘约定
+    # 一致），后缀缺失回退裸文件（历史报告兼容）。旧约定裸文件被同轮
+    # references 报告覆盖时，monitor 会拿错报告做 meta-review。
+    _suffixed = prop_dir / "05_review" / f"critic-round-{round_num}-{section_key}.md"
+    critic_report_path = _suffixed if _suffixed.exists() else (
+        prop_dir / "05_review" / f"critic-round-{round_num}.md"
+    )
     current_draft_path = prop_dir / "04_proposal" / "proposal-draft.md"
 
     # v6.9.61 输入瘦身（LLM prompt 侧）：

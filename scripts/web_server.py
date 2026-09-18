@@ -30,6 +30,7 @@ v3.5.6: 拆分为 Mixin 架构。本文件仅负责：
 """
 
 import argparse
+import socketserver
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -214,9 +215,25 @@ class RequestHandler(
 # ---------------------------------------------------------------------------
 # 服务器启动
 # ---------------------------------------------------------------------------
+class LocalHTTPServer(ThreadingHTTPServer):
+    """跳过 HTTPServer.server_bind 的反向 DNS 查询（v6.10.27）。
+
+    标准库 HTTPServer.server_bind 会调 socket.getfqdn(host) 取服务器
+    FQDN——本机/回环绑定场景纯属装饰（仅用于 Server 头与错误页），且
+    DNS 解析器异常时该查询可挂起 30s+（实测 127.0.0.1 反查 35s，
+    WebApiSuite 30s 启动超时被击穿）。直接使用地址字面量作 server_name。
+    """
+
+    def server_bind(self) -> None:
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name = host
+        self.server_port = port
+
+
 def run_server(host: str = "127.0.0.1", port: int = 8080) -> None:
     """启动 Web 服务器。"""
-    server = ThreadingHTTPServer((host, port), RequestHandler)
+    server = LocalHTTPServer((host, port), RequestHandler)
     print(f"✓ 林赛 Web 界面已启动")
     print(f"  地址: http://{host}:{port}")
     print(f"  按 Ctrl+C 停止")

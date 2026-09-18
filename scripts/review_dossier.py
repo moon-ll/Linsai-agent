@@ -120,7 +120,13 @@ def compute_pre_review(
     high_issues = [i for i in unresolved if str(i.get("severity", "")) == "high"]
     last_score = prop_state.get("last_monitor_score")
     if last_score is None and history:
-        last_score = history[-1].get("score")
+        # v6.10.27: 回退取最近一条章节 4 维口径分（排除 references 2 维
+        # 收尾分），避免把引用审校分当整篇分做预审门槛（旧逻辑取
+        # history[-1]，每轮 references 收尾时拿到 2 维分）。
+        for h in reversed(history):
+            if h.get("focus_section") != "references":
+                last_score = h.get("score")
+                break
 
     metrics = {
         "passed_modules": passed_count,

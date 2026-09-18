@@ -171,9 +171,24 @@ def _update_job(self, proposal_id: str, job: Dict[str, Any], status: str, error:
         existing["attempts"] = existing.get("attempts", 0) + 1
     self._save_jobs(proposal_id, jobs)
 
-def _read_critic_report(self, prop_dir: Path, round_num: int) -> Dict[str, Any]:
-    """读取指定轮次的 critic 报告并解析分数。"""
-    report_path = prop_dir / "05_review" / f"critic-round-{round_num}.md"
+def _read_critic_report(self, prop_dir: Path, round_num: int,
+                        section_key: Optional[str] = None) -> Dict[str, Any]:
+    """读取指定轮次的 critic 报告并解析分数。
+
+    v6.10.26: section 感知读盘——优先读 `critic-round-{n}-{section}.md`
+    （评审团/新写盘约定的后缀报告，与轮内其他 section 隔离），后缀文件
+    不存在时回退裸路径 `critic-round-{n}.md`（历史报告兼容；裸文件被
+    references 报告占用时，章节轮会误读 2 维伪分——旧缺陷，见
+    proposal_lifecycle.optimize._critic_report_path docstring）。
+    """
+    review_dir = prop_dir / "05_review"
+    report_path = None
+    if section_key:
+        cand = review_dir / f"critic-round-{round_num}-{section_key}.md"
+        if cand.exists():
+            report_path = cand
+    if report_path is None:
+        report_path = review_dir / f"critic-round-{round_num}.md"
     if not report_path.exists():
         return {"output": "", "score": 0.0, "dim_scores": {}, "issues": []}
     text = report_path.read_text(encoding="utf-8")
@@ -218,14 +233,14 @@ def _run_critic_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
     if not result.get("success"):
         return {"success": False, "error": result.get("error", "critic 失败")}
 
-    # 等待报告落盘
-    report_path = prop_dir / "05_review" / f"critic-round-{round_num}.md"
+    # 等待报告落盘（v6.10.26: section 感知路径——_run_critic 已按 section 分文件写盘）
+    report_path = prop_dir / "05_review" / f"critic-round-{round_num}-{section_key}.md"
     if not (report_path.exists() and report_path.stat().st_size > 100):
         self._wait_for_critic_report(report_path, timeout=30)
 
     # 解析报告，决定是否需要 researcher
     # v6.8.3-fix10: references 模块不插入 researcher 链（本身就是文献检验）
-    report = self._read_critic_report(prop_dir, round_num)
+    report = self._read_critic_report(prop_dir, round_num, section_key)
     if section_key != "references":
         if report["dim_scores"].get("rigor", 1.0) < 0.70 or self._has_lit_gap({"output": report["output"]}):
             self._insert_researcher_pipeline(proposal_id, round_num, section["key"])
@@ -314,7 +329,7 @@ def _run_gap_identify_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[
     from proposal_sections import PROPOSAL_SECTIONS
     section = next((s for s in PROPOSAL_SECTIONS if s["key"] == section_key), None)
     focus_section = section if section_key != "full_review" else None
-    report = self._read_critic_report(prop_dir, round_num)
+    report = self._read_critic_report(prop_dir, round_num, section_key)
     critic_output = report.get("output", "")[:3000]
 
     target_dir = prop_dir / "02_literature" / "gap-analysis"
@@ -961,7 +976,7 @@ def _run_researcher_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[st
     from proposal_sections import PROPOSAL_SECTIONS
     section = next((s for s in PROPOSAL_SECTIONS if s["key"] == section_key), None)
     focus_section = section if section_key != "full_review" else None
-    report = self._read_critic_report(prop_dir, round_num)
+    report = self._read_critic_report(prop_dir, round_num, section_key)
     critic_result = {"output": report["output"], "success": True}
     lit = self._run_researcher_targeted(
         proposal_id, prop_dir, critic_result, focus_section, timeout=1200
@@ -985,7 +1000,7 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
     threshold = self._get_quality_threshold(project_type)
 
     # 读取本轮 critic 报告
-    report = self._read_critic_report(prop_dir, round_num)
+    report = self._read_critic_report(prop_dir, round_num, section_key)
     dim_scores = report["dim_scores"]
     weakest_dim = self._get_weakest_dimension(dim_scores)
 
@@ -1061,6 +1076,7 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
         is_full_review=is_full_review,
         lit_supplement=lit_supplement,
         ai_check_result=ai_check,  # v6.8.7: writer 必须修复检测到的 AI 模式问题
+        round_num=round_num,  # v6.10.26: 报告读盘按 section 分流
     )
     if not writer_result.get("success"):
         return {"success": False, "error": writer_result.get("error", "writer 失败")}
@@ -1160,7 +1176,7 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
                 _log.warning(f"[{proposal_id}] {expression_not_improved_reason}")
 
     # 重新读取报告计算分数（writer 不应修改 critic 报告）
-    report = self._read_critic_report(prop_dir, round_num)
+    report = self._read_critic_report(prop_dir, round_num, section_key)
     score_after = report["score"]
     dim_scores = report["dim_scores"]
     weakest_dim = self._get_weakest_dimension(dim_scores)
@@ -1216,7 +1232,9 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
 
     # v6.8.8: 评审报告完整性验证——anti_superficial_review.programmatic_validation
     report_invalid_reason = ""
-    report_path = prop_dir / "05_review" / f"critic-round-{round_num}.md"
+    report_path = prop_dir / "05_review" / f"critic-round-{round_num}-{section_key}.md"
+    if not report_path.exists():
+        report_path = prop_dir / "05_review" / f"critic-round-{round_num}.md"
     if report_path.exists() and report_path.stat().st_size > 100:
         try:
             report_content = report_path.read_text(encoding="utf-8")
@@ -1285,6 +1303,12 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
         "quality_over_budget": (
             quality_gate_result.get("over_budget") if quality_gate_result else None
         ),
+        # v6.10.26: 口径标记入史（对齐 optimize.py v6.10.3）——references
+        # 为 2 维专用口径（rigor/completeness），章节为 4 维加权口径。
+        # 下游（周报/看板/dossier/逃生阀）据此分型绘制，防止异口径分
+        # 被当整篇分读（实测 attosecond r5 rationale 被 references 裸文件
+        # 污染成 2 维均值 0.66）。
+        "caliber": "references_2d" if section_key == "references" else "section_4d",
         # v6.9.62: 维度完整性入史——残缺轮可观测，天花板/晋级检测过滤
         "dims_partial": dims_partial,
         "dims_present": dims_present,
@@ -1656,7 +1680,7 @@ def _run_monitor_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, 
 
     # v6.9.62: 残缺维度轮跳过 agent 奖惩（对齐 v6.8.48 解析失败不误扣
     # 模式）——critic 维度缺失时分数是残缺口径，据此加减 agent 分会误奖误罚。
-    _critic_dims = (self._read_critic_report(prop_dir, round_num).get("dim_scores") or {})
+    _critic_dims = (self._read_critic_report(prop_dir, round_num, section_key).get("dim_scores") or {})
     _dims_partial = (
         section_key in ("rationale", "content", "scheme")
         and bool(set(self.DIMENSION_FLOOR) - set(_critic_dims))

@@ -1,5 +1,17 @@
 # 变更记录
 
+## v6.10.27 - 2026-09-18 评分口径统一：references 2 维收尾分不再被当整篇分读（全链路 caliber 分型）
+
+- 背景：得分波动排查（09-18 周报）定位三根因——① references 轮（2 维：rigor/completeness）与章节轮（4 维加权）口径不同，每轮步骤序固定 references 收尾，导致 `last_score`/`round_scores[-1]` 系统性等于 2 维收尾分；② 不同 section 评审报告共用裸名 `critic-round-{n}.md`，后写覆盖先写，章节轮误读 references 2 维报告（实测 attosecond r5 rationale=0.66 恰为 references 2 维均值，真实章节分 0.80）；③ 维度提取不完整（dims_partial）无口径标注。修复后 key-transient/moire 看板读数由 0.59/0.56 修正为章节均值 0.775/0.802（0.59/0.56 实为 references 2 维收尾分）
+- 根因修复（v6.10.26）：`proposal_lifecycle/optimize.py` 新增 `_critic_report_path` 按 section 分文件（`critic-round-{n}-{section}.md`，兼容裸名旧约定回退）；`_run_critic`/`_run_writer_optimize` 写盘与 `executor._read_critic_report` 读盘同口径（section 感知），同轮多 section 不再互覆
+- 口径标记入史：optimize.py 与 executor.py 的 score_history 写入统一加 `caliber` 字段（`references_2d`/`section_4d`），全库 211 条历史回填（refs_2d 40 / section_4d 169 / legacy 2）；attosecond r5 rationale 伪分 0.66→0.80 修正
+- 看板/报告/总览口径统一（`lifecycle/micro_scheduler.py`）：新增 `_section_mean_score` 辅助函数（按 caliber 过滤取章节 4 维均值）；`_generate_round_report` 轮次总分由 `round_scores[-1]`（references 收尾 2 维分）改为章节 4 维均值、references 分单独成行展示；`_update_kanban` 看板得分同口径（当前轮无章节分时回退最近完成轮次均值，再兜底 last_score）
+- 审核/预审/API 口径统一：`web_routes_system.py` 审核会话"最新评分"与 stages 总览 `last_score` 取最近一条章节 4 维口径分（排除 references）；`review_dossier.py` 预审回退逻辑同口径（旧逻辑取 history[-1]，references 收尾时拿到 2 维分做门槛判定）
+- Web 服务器启动修复（v6.10.27）：`web_server.py` 新增 `LocalHTTPServer` 重写 `server_bind` 跳过 `socket.getfqdn` 反向 DNS 查询（实测 127.0.0.1 反查挂起 35s，击穿 WebApiSuite 30s 启动超时），启动时间 35s+→0.32s
+- 周报口径修正（outputs/weekly-review-20260918/）：图1 条形图改用章节均值口径并重排（order-parameter 0.810 居首）；图2 趋势图按 caliber 分型绘制（章节 4 维均值实线 / references 2 维虚线，消除混口径伪波动）；表格"最新得分"列改章节均值口径、references 分单独标注；叙述段落（两档分化、order-parameter 0.86 过线等误导性结论）全部修正
+- 验证：`self_test.py --module` 全量通过；test_kanban_round_stats 22/22、test_micro_scheduler_rotation 28/28、test_heartbeat_kanban_merge、test_auto_acceptance 67/67 通过；`_section_mean_score` 对全库 9 课题逐轮均值与周报 sec 系列完全一致
+- 更新 `VERSION` 文件 6.10.25 → 6.10.27
+
 ## v6.10.25 - 2026-09-17 负反馈告警时间戳同步清理（nfa_at 字段语义修复，方向 A）
 
 - 背景：健康检查 25+ 轮持续观察（TTL 阈值达成 🔴 待裁决）——负反馈告警复位/清除时只清 `negative_feedback_reasons`，漏清 `negative_feedback_at` 时间戳，导致 nfa_at 残留历史首次触发时刻（实测 moire nfa_at=08-20 残 27 天 → human_queue waiting 虚高 667h；berry nfa_at=09-10 残 6 天 → waiting 虚高 148h），24h 冷却永远按旧时刻判定、无法从真实触发时刻重新起算
