@@ -1131,6 +1131,44 @@ class InputClusteringTests(TestSuite):
         finally:
             src.SCOPE_TERMS_PATH = orig_path
 
+    def _test_routes_cross_midnight_path(self):
+        """跨 UTC 午夜：compose 按 state 记录路径读 routes，不按当日日期猜。
+
+        09-19 实测根因：topic_match 在 UTC 23:41 写 routes-2026-09-19.json，
+        compose 在 UTC 00:00（次日）执行，按 now_utc()[:10] 猜文件名读
+        routes-2026-09-20.json → 不存在 → 空路由 → ideas actions=0（CrSb
+        expansion 路由滞留未消费）。v6.10.30 修复：topic_match 记录
+        last_routes_path 到 state，compose 优先按 state 路径读取。
+        """
+        from weekend_pipeline import input_jobs
+        from weekend_pipeline.constants import WEEKEND_INPUT_DIR
+
+        # 模拟 topic_match 已写 routes 并记录 state（跨午夜前一日）
+        _write_json(WEEKEND_INPUT_DIR / "routes-2026-09-19.json",
+                    {"routes": [{"cluster_id": "cl_x", "action": "expansion",
+                                 "target_id": "p1", "cluster_title": "t",
+                                 "reason": "r", "members": 3, "candidates": []}]})
+        state = {"input_round": {"last_routes_path": "memory/weekend-input/routes-2026-09-19.json"}}
+
+        orig_now = input_jobs.now_utc
+        try:
+            # compose 在次日 00:00（UTC 09-20）执行
+            input_jobs.now_utc = lambda: "2026-09-20T00:00:54Z"
+            path = input_jobs._routes_path_for_compose(state)
+            self.assert_eq(path.name, "routes-2026-09-19.json",
+                           "应优先读 state 记录的昨日 routes（不按当日日期猜）")
+            self.assert_true(path.exists(), "state 记录路径应存在")
+            routes = input_jobs.load_json(path, default={}).get("routes", [])
+            self.assert_eq(len(routes), 1, "应读到 topic_match 写出的路由")
+            self.assert_eq(routes[0]["cluster_id"], "cl_x", "路由内容应保留")
+
+            # 回退分支：state 无记录时按当日日期（旧行为，兼容旧 state）
+            fallback = input_jobs._routes_path_for_compose({"input_round": {}})
+            self.assert_eq(fallback.name, "routes-2026-09-20.json",
+                           "无 state 记录时回退当日文件名")
+        finally:
+            input_jobs.now_utc = orig_now
+
     def run_tests(self):
         self._test_distilled_papers_excluded()
         self._test_source_tiers_assigned()
@@ -1168,3 +1206,4 @@ class InputClusteringTests(TestSuite):
         self._test_register_from_idea_writes_dossier()
         self._test_ops_cluster_routes_defer()
         self._test_new_gate_requires_core_theme()
+        self._test_routes_cross_midnight_path()

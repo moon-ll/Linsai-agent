@@ -848,7 +848,19 @@ def run_input_topic_match(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
         save_clusters(registry)
 
     _ensure_input_dir()
-    save_json(WEEKEND_INPUT_DIR / f"routes-{now_utc()[:10]}.json", {"routes": routes})
+    routes_path = WEEKEND_INPUT_DIR / f"routes-{now_utc()[:10]}.json"
+    save_json(routes_path, {"routes": routes})
+    # v6.10.30: 记录产物路径到 state——compose 与 topic_match 可能跨 UTC
+    # 午夜执行（20 分钟 worker 间隔），compose 按当日日期读 routes 会读
+    # 到不存在的文件（09-19 实测：topic_match 23:41 写 routes-09-19，
+    # compose 00:00 读 routes-09-20 落空，CrSb expansion 路由滞留未消费、
+    # ideas actions=0）。与 v6.9.98 deep_digest 的 last_summaries_path
+    # 同款修复：下游按 state 记录路径读取，跨天不错位。
+    ir = state.setdefault("input_round", {})
+    try:
+        ir["last_routes_path"] = str(routes_path.relative_to(PROJECT_ROOT))
+    except ValueError:
+        ir["last_routes_path"] = str(routes_path)
     from collections import Counter
     return {
         "success": True,
@@ -957,6 +969,22 @@ def _group_merge_routes(
     return leader
 
 
+def _routes_path_for_compose(state: Dict[str, Any]) -> Path:
+    """compose 读取 routes 的路径选择（v6.10.30）。
+
+    优先读 topic_match 写入 state 的 last_routes_path，回退当日文件名——
+    topic_match 与 compose 跨 UTC 午夜执行时按各自当日日期拼接文件名
+    会错位（compose 读不到刚写出的 routes，空路由落空：09-19 实测
+    ideas actions=0）。与 v6.9.98 deep_digest 的 last_summaries_path
+    同款修复。
+    """
+    ir = state.get("input_round") or {}
+    rel = str(ir.get("last_routes_path", "") or "")
+    if rel:
+        return PROJECT_ROOT / rel
+    return WEEKEND_INPUT_DIR / f"routes-{now_utc()[:10]}.json"
+
+
 def run_input_compose(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
     """路由落地：簇融入课题/注册新课题/挂载补充信息源（进下周工作流）。
 
@@ -978,7 +1006,9 @@ def run_input_compose(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool 
     from proposal_lifecycle import ProposalLifecycle
     from .clusters import load_clusters, mark_linked, save_clusters
 
-    routes_path = WEEKEND_INPUT_DIR / f"routes-{now_utc()[:10]}.json"
+    # v6.10.30: 优先读 topic_match 记录的 routes 路径（state 记录），
+    # 回退当日文件名——跨 UTC 午夜执行时按各自当日日期拼接会错位。
+    routes_path = _routes_path_for_compose(state)
     routes = load_json(routes_path, default={}).get("routes", [])
 
     # 摘要索引：source_id → 摘要条目（member_summaries 缺 path 的旧簇回退用）

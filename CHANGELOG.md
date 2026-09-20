@@ -1,5 +1,13 @@
 # 变更记录
 
+## v6.10.30 - 2026-09-20 输入端跨 UTC 午夜路由错位修复：compose 按 state 路径读 routes
+
+- 背景：用户报"输入端连续 2 次周末运行零研究设想（ideas-09-19/09-20 actions=0）"。排查 `routes-2026-09-19.json`（1 条 CrSb expansion 路由，07:41 写入）与 `ideas-2026-09-19.json`（04:20）时间线发现错位：R27 topic_match 在 UTC 09-19 23:41 写 `routes-2026-09-19.json`，compose 在 UTC 09-20 00:00:54 执行（20 分钟 worker 间隔跨过午夜），按 `now_utc()[:10]` 猜文件名读不存在的 `routes-2026-09-20.json` → 空路由 → ideas actions=0，CrSb expansion 路由滞留未消费、簇未标 linked
+- 根因：compose 与 topic_match 用各自执行时刻的 UTC 日期拼接 routes 文件名，跨午夜时两 job 日期不一致——与 v6.9.98 为 summaries 修的跨天错位（`last_summaries_path`）同类问题，routes 漏了同样处理
+- 修复（`weekend_pipeline/input_jobs.py`）：① `run_input_topic_match` 写 routes 后把实际路径记录到 `state.input_round.last_routes_path`（相对 PROJECT_ROOT）；② 新增纯函数 `_routes_path_for_compose`——compose 优先按 state 记录路径读取，无记录回退当日文件名（兼容旧 state）；③ `weekend_pipeline/rounds.py` 的 `reset_input_for_new_round` 同步清空 `last_routes_path`（与 last_summaries_path 对称），自检补断言
+- 测试：`test_input_clustering.py` 新增跨午夜用例（state 记录路径优先读取 + 无记录回退当日），聚类套件 134/134；`self_test.py --module` 1752/1752 全量通过（v6.10.29 基线 1747 + 新增 5 断言）
+- 更新 `VERSION` 文件 6.10.29 → 6.10.30
+
 ## v6.10.29 - 2026-09-20 孤儿回收链路：领袖聚团 + 回收二次匹配 + 强场散料清理豁免
 
 - 背景：v6.10.28 三通道相似度修复归簇失配后，孤儿池仍膨胀至 567 条——348 条处于 28-42 天濒临清理窗口、其中 267 条命中强场/超快核心范式（HHG 光源、阿秒路径量子比特、Floquet 光控、超快 Berry 门等），下周末即触发 42 天清理=知识流失。定位两处结构性缺口：① 聚团算法"首种子贪心"对弥散簇失配（链式相关 A~B~C 而 A≁C 永远聚不起来）；② 旧孤儿从不参与增量归簇（assign 只处理当轮摘要），跨轮孤儿与已有/新簇之间没有匹配通道；③ 42 天清理一刀切，核心范式散料被当垃圾删

@@ -168,8 +168,8 @@ def reset_input_for_new_round(state: Dict[str, Any]) -> int:
       - input 阶段全部 job → pending，清 started_at/finished_at/
         last_error/result，attempts 保留（失败史不因开新轮抹除）；
       - 各 job 打 round 标（deep_digest 产物校验 {round} 的格式化来源）；
-      - 清 last_summaries_path（防下游误读上一轮产物，新轮由
-        deep_digest 重新记录）；
+      - 清 last_summaries_path / last_routes_path（防下游误读上一轮产物，
+        新轮由 deep_digest / topic_match 重新记录）；
       - stage_status.input → pending。
 
     Returns:
@@ -180,6 +180,7 @@ def reset_input_for_new_round(state: Dict[str, Any]) -> int:
     ir["round"] = new_round
     ir["prev_round_finished_at"] = input_round_finished_at(state)
     ir["last_summaries_path"] = ""
+    ir["last_routes_path"] = ""
 
     for job in _input_jobs(state):
         job["status"] = JOB_STATUS_PENDING
@@ -253,8 +254,9 @@ def _self_check() -> None:
     assert new_round == 2, "重置后轮次应为 2"
     assert all(j["status"] == "pending" for j in done_state["jobs"]), "job 应全部重置 pending"
     assert done_state["input_round"]["prev_round_finished_at"] == "2026-09-05T05:30:00Z", "应记录上轮完成时间"
+    assert done_state["input_round"].get("last_routes_path", "") == "", "last_routes_path 应清空（防跨轮误读）"
     assert done_state["stage_status"]["input"] == "pending", "stage_status 应回 pending"
-    print("✓ 重置动作（round+1 / job pending / prev_round_finished_at）")
+    print("✓ 重置动作（round+1 / job pending / prev_round_finished_at / last_routes_path 清空）")
     print("✓ rounds 自检通过")
 
 
