@@ -2,9 +2,9 @@
 title: "Floquet驱动里德堡原子气中莫尔时间晶体的实验观测"
 type: "papers"
 created: "2026-09-14T04:52:59Z"
-updated: "2026-09-14T04:56:24Z"
+updated: "2026-09-18T05:03:48Z"
 tags: ["papers", "rydberg", "time-crystal", "moiré", "floquet", "strong-field-ultrafast"]
-related: ["2607.27999", "Floquet驱动", "亚谐波响应", "拍频动力学", "莫尔时间晶体", "里德堡原子"]
+related: ["2607.27999", "Floquet驱动", "general-moire-strong-field-probe-20260726", "亚谐波响应", "拍频动力学", "莫尔时间晶体", "里德堡原子"]
 source_raw: "2026-2607.27999-observation-of-moiré-time-crystal-in-floquet-driven-rydberg.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -56,6 +56,7 @@ review_status: "pending"
 
 - [[2607.27999]]
 - [[Floquet驱动]]
+- [[general-moire-strong-field-probe-20260726]]
 - [[亚谐波响应]]
 - [[拍频动力学]]
 - [[莫尔时间晶体]]

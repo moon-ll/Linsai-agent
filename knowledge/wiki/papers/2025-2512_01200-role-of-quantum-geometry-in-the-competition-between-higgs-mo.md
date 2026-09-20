@@ -2,10 +2,13 @@
 title: "2025-2512_01200-role-of-quantum-geometry-in-the-competition-between-higgs-mo"
 type: "papers"
 created: "2026-08-30T08:26:39Z"
-growth_stage: "seedling"
+updated: "2026-09-16T10:54:50Z"
+tags: []
+related: ["2512.01200"]
 source_raw: "2025-2512.01200-role-of-quantum-geometry-in-the-competition-between-higgs-mo.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 量子几何调控超导体三倍频产生中 Higgs 模式与准粒子激发竞争（arXiv:2512.01200 深度笔记）
@@ -130,5 +133,5 @@ $$K^{Higgs}_{ijkl}(\omega)=-V_{ij}(\omega)G_H^0(\omega)V_{kl}(\omega),\quad V_{i
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2512.01200]]
 <!-- /linsai-wikilinks -->

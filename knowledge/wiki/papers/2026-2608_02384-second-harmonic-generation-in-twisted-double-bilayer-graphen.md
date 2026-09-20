@@ -2,9 +2,9 @@
 title: "TDBG中莫尔平带双共振增强二次谐波：AB-AB与AB-BA的π相移指纹"
 type: "papers"
 created: "2026-09-13T12:04:55Z"
-updated: "2026-09-13T12:05:30Z"
+updated: "2026-09-18T05:03:49Z"
 tags: ["莫尔超晶格", "二次谐波产生", "双共振增强", "平带非线性光学", "扭转双层双层石墨烯"]
-related: ["2608.02384", "AB-AB stacking", "AB-BA stacking", "double-resonance", "moiré flat bands", "second-harmonic generation", "强场超快探测", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.02384", "AB-AB stacking", "AB-BA stacking", "double-resonance", "general-moire-strong-field-probe-20260726", "moiré flat bands", "second-harmonic generation", "强场超快探测", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.02384-second-harmonic-generation-in-twisted-double-bilayer-graphen.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -62,6 +62,7 @@ review_status: "pending"
 - [[AB-AB stacking]]
 - [[AB-BA stacking]]
 - [[double-resonance]]
+- [[general-moire-strong-field-probe-20260726]]
 - [[moiré flat bands]]
 - [[second-harmonic generation]]
 - [[强场超快探测]]

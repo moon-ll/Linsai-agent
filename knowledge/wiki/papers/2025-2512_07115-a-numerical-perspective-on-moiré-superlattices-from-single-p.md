@@ -2,9 +2,9 @@
 title: "莫尔超晶格的数值视角：从单粒子到多体"
 type: "papers"
 created: "2026-09-13T12:03:12Z"
-updated: "2026-09-13T12:05:29Z"
+updated: "2026-09-18T05:03:47Z"
 tags: ["莫尔超晶格", "多体计算", "Hartree-Fock", "精确对角化", "数值方法", "强场探针"]
-related: ["2512.07115", "Hartree-Fock", "多体微扰论", "强场超快光学", "扭转双层/多层", "精确对角化", "莫尔超晶格", "连续模型"]
+related: ["2512.07115", "Hartree-Fock", "general-moire-strong-field-probe-20260726", "多体微扰论", "强场超快光学", "扭转双层/多层", "精确对角化", "莫尔超晶格", "连续模型"]
 source_raw: "2025-2512.07115-a-numerical-perspective-on-moiré-superlattices-from-single-p.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -75,6 +75,7 @@ review_status: "pending"
 
 - [[2512.07115]]
 - [[Hartree-Fock]]
+- [[general-moire-strong-field-probe-20260726]]
 - [[多体微扰论]]
 - [[强场超快光学]]
 - [[扭转双层/多层]]

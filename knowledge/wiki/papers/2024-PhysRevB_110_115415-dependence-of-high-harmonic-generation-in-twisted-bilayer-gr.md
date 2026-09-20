@@ -2,9 +2,9 @@
 title: "双层扭转石墨烯高次谐波产生的椭圆率依赖"
 type: "papers"
 created: "2026-09-13T10:54:37Z"
-updated: "2026-09-13T10:55:06Z"
+updated: "2026-09-18T05:03:46Z"
 tags: ["HHG", "扭转双层石墨烯", "椭圆率依赖", "强场超快", "moiré超晶格", "全光学表征"]
-related: ["moiré强场探测", "层间耦合对称性", "扭转双层石墨烯", "椭圆二向色性", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-moire-strong-field-probe-20260726", "moiré强场探测", "层间耦合对称性", "扭转双层石墨烯", "椭圆二向色性", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-PhysRevB.110.115415-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -53,6 +53,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-moire-strong-field-probe-20260726]]
 - [[moiré强场探测]]
 - [[层间耦合对称性]]
 - [[扭转双层石墨烯]]

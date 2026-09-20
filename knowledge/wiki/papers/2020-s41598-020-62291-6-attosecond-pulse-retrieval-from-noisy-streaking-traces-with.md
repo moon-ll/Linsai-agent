@@ -2,9 +2,9 @@
 title: "2020-s41598-020-62291-6-attosecond-pulse-retrieval-from-noisy-streaking-traces-with"
 type: "papers"
 created: "2026-08-29T18:20:51Z"
-updated: "2026-08-30T04:53:53Z"
+updated: "2026-09-18T05:03:44Z"
 tags: []
-related: ["FROG", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
 source_raw: "2020-s41598-020-62291-6-attosecond-pulse-retrieval-from-noisy-streaking-traces-with.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -56,5 +56,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[FROG]]
+- [[general-attosecond-streaking-20260822]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

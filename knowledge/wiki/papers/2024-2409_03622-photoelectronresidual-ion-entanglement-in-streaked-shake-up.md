@@ -2,9 +2,9 @@
 title: "Photoelectron–residual-ion entanglement in streaked shake-up ionization of helium"
 type: "papers"
 created: "2026-09-10T10:53:29Z"
-updated: "2026-09-10T10:56:22Z"
+updated: "2026-09-18T05:03:45Z"
 tags: ["attosecond-streaking", "shake-up", "multi-electron-correlation", "helium", "entanglement", "XUV-IR"]
-related: ["2409.03622", "COLTRIMS", "attosecond-streaking", "channel-resolved-spectroscopy", "electron-correlation", "shake-up-ionization", "streak-delay"]
+related: ["2409.03622", "COLTRIMS", "attosecond-streaking", "channel-resolved-spectroscopy", "electron-correlation", "general-attosecond-streaking-20260822", "shake-up-ionization", "streak-delay"]
 source_raw: "2024-2409.03622-photoelectronresidual-ion-entanglement-in-streaked-shake-up.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -77,6 +77,7 @@ review_status: "pending"
 - [[attosecond-streaking]]
 - [[channel-resolved-spectroscopy]]
 - [[electron-correlation]]
+- [[general-attosecond-streaking-20260822]]
 - [[shake-up-ionization]]
 - [[streak-delay]]
 <!-- /linsai-wikilinks -->

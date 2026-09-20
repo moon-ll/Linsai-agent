@@ -509,14 +509,24 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
     }
 
 
-def run_input_cluster_distill(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
-    """簇内提炼：对本周有新成员的 open 簇生成结构化知识卡（LLM）。
+# v6.10.28: 知识卡质量门槛（提炼闭环）——LLM 提炼结果过短/无开放问题
+# 视为不合格，标记 pending_redistill 下轮重试，不污染 distilled_by=llm。
+DISTILL_MIN_SUMMARY_CHARS = 50
+DISTILL_MIN_QUESTIONS = 1
 
-    知识卡 = 簇级摘要（150-300 字）+ 开放问题，是 topic_match 判断
-    簇与课题关系的主要依据。LLM 不可用时簇沿用成员摘要拼接（降级
-    不阻塞链路）。
+
+def run_input_cluster_distill(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
+    """簇内提炼：对待提炼 open 簇生成结构化知识卡（LLM）。
+
+    知识卡 = 簇级摘要（150-300 字）+ 开放问题 + 研究缺口，是
+    topic_match 判断簇与课题关系的主要依据。LLM 不可用时簇沿用成员
+    摘要拼接（降级不阻塞链路）。
+    v6.10.28: 提炼闭环——① 待提炼范围扩大为"本周有新成员 或 上次
+    提炼不合格"（pending_redistill），fallback/不合格簇下轮自动重试；
+    ② 质量校验：summary < 50 字或无 open_questions 判不合格重提炼；
+    ③ 知识卡新增 research_gap（研究缺口）字段辅助 new 决策。
     """
-    from .clusters import load_clusters, open_clusters_with_fresh_members, save_clusters
+    from .clusters import load_clusters, open_clusters_needing_distill, save_clusters
 
     if dry_run:
         return {"success": True, "distilled": 0, "dry_run": True, "message": "dry-run 跳过簇提炼"}
@@ -526,7 +536,7 @@ def run_input_cluster_distill(state: Dict[str, Any], job: Dict[str, Any], dry_ru
     week_start = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     registry = load_clusters()
-    targets = open_clusters_with_fresh_members(registry, week_start)
+    targets = open_clusters_needing_distill(registry, week_start)
     if not targets:
         _ensure_input_dir()
         save_json(WEEKEND_INPUT_DIR / f"distilled-clusters-{now_utc()[:10]}.json", {"clusters": []})
@@ -535,7 +545,8 @@ def run_input_cluster_distill(state: Dict[str, Any], job: Dict[str, Any], dry_ru
     system = (
         "你是林赛，擅长综合多篇文献摘要提炼主题级知识卡。"
         "输出合法 JSON 对象：{\"title\": \"主题名\", \"summary\": \"150-300字综合摘要\", "
-        "\"open_questions\": [\"开放问题...\"]}。"
+        "\"open_questions\": [\"开放问题...\"], "
+        "\"research_gap\": \"该方向相对已有研究的关键缺口（≤100字）\"}。"
     )
     distilled_out = []
     # v6.9.98: 每轮簇上限 8→3（原"周限 8 簇"语义改为"每轮 ≤3 簇"）——
@@ -550,31 +561,46 @@ def run_input_cluster_distill(state: Dict[str, Any], job: Dict[str, Any], dry_ru
             f"输出 JSON："
         )
         card = _llm_json(system, user, timeout=120)
-        if isinstance(card, dict) and card.get("summary"):
-            c["summary"] = card.get("summary", "")
+        summary = (card or {}).get("summary", "") if isinstance(card, dict) else ""
+        questions = (card or {}).get("open_questions", []) if isinstance(card, dict) else []
+        if (
+            isinstance(card, dict)
+            and isinstance(summary, str)
+            and len(summary.strip()) >= DISTILL_MIN_SUMMARY_CHARS
+            and isinstance(questions, list)
+            and len(questions) >= DISTILL_MIN_QUESTIONS
+        ):
+            c["summary"] = summary.strip()
             c["title"] = card.get("title", "") or c.get("title", "")
-            c["open_questions"] = card.get("open_questions", []) or []
+            c["open_questions"] = [str(q) for q in questions[:6]] or []
+            c["research_gap"] = str(card.get("research_gap", "") or "")[:200]
             # v6.9.18: 知识卡来源标记——topic_match 的 new 门槛仅认
             # LLM 提炼卡（降级拼接的弱卡不足以支撑开新课题）
             c["distilled_by"] = "llm"
-        elif not c.get("summary"):
-            # 降级：成员摘要拼接（无 LLM 时保持链路可继续）
-            joined = "；".join(m.get("summary", "") for m in members[:6])
-            c["summary"] = joined[:500]
-            c.setdefault("distilled_by", "fallback")
+            c.pop("pending_redistill", None)
+        else:
+            # 不合格/失败：已有知识卡保留原样；无卡则降级拼接保链路
+            c["pending_redistill"] = True
+            if not c.get("summary"):
+                joined = "；".join(m.get("summary", "") for m in members[:6])
+                c["summary"] = joined[:500]
+                c.setdefault("distilled_by", "fallback")
         c["distilled_at"] = now_utc()
         distilled_out.append({
             "cluster_id": c["cluster_id"],
             "title": c["title"],
             "members": len(c.get("member_source_ids", [])),
             "distilled_by": c.get("distilled_by", ""),
+            "pending_redistill": c.get("pending_redistill", False),
         })
 
     save_clusters(registry)
     _ensure_input_dir()
     save_json(WEEKEND_INPUT_DIR / f"distilled-clusters-{now_utc()[:10]}.json", {"clusters": distilled_out})
 
-    return {"success": True, "distilled": len(distilled_out)}
+    return {"success": True, "distilled": len(distilled_out), "pending_redistill": sum(
+        1 for c in targets[:CLUSTER_DISTILL_ROUND_CAP] if c.get("pending_redistill")
+    )}
 
 
 def _load_all_stage_proposals() -> List[Dict[str, Any]]:

@@ -2,9 +2,9 @@
 title: "量子点中高次谐波产生的实空间紧束缚模拟"
 type: "papers"
 created: "2026-08-28T12:19:26Z"
-updated: "2026-08-29T04:55:34Z"
+updated: "2026-09-16T10:54:50Z"
 tags: ["高次谐波", "量子点", "紧束缚模型", "实空间方法", "强场物理", "纳米尺度HHG"]
-related: ["Lewenstein模型", "Wannier函数", "尺度效应", "强场超快光学", "紧束缚TDDFT", "纳米结构高次谐波", "高次谐波产生"]
+related: ["2512.01399", "Lewenstein模型", "Wannier函数", "尺度效应", "强场超快光学", "紧束缚TDDFT", "纳米结构高次谐波", "高次谐波产生"]
 source_raw: "2025-2512.01399-modeling-high-order-harmonic-generation-in-quantum-dots-usin.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -49,6 +49,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.01399]]
 - [[Lewenstein模型]]
 - [[Wannier函数]]
 - [[尺度效应]]

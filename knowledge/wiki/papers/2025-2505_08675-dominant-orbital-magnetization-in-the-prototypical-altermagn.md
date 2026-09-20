@@ -2,9 +2,9 @@
 title: "MnTe 中主导的轨道磁化：原型交替磁体的 DFT 研究"
 type: "papers"
 created: "2026-09-15T10:51:23Z"
-updated: "2026-09-15T10:55:41Z"
+updated: "2026-09-18T05:03:46Z"
 tags: ["交替磁体", "轨道磁化", "MnTe", "DFT", "强场超快", "轨道-自旋耦合"]
-related: ["HHG in magnets", "altermagnetism", "arpes", "orbital magnetization", "pump-probe", "ultrafast magnetism", "weak ferromagnetism"]
+related: ["2505.08675", "HHG in magnets", "altermagnetism", "arpes", "orbital magnetization", "pump-probe", "ultrafast magnetism", "weak ferromagnetism"]
 source_raw: "2025-2505.08675-dominant-orbital-magnetization-in-the-prototypical-altermagn.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -61,6 +61,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2505.08675]]
 - [[HHG in magnets]]
 - [[altermagnetism]]
 - [[arpes]]

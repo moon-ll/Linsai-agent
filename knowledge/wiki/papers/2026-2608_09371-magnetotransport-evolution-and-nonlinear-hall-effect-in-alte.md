@@ -2,9 +2,9 @@
 title: "MnTe 交变磁体中的磁输运演化与非线性霍尔效应"
 type: "papers"
 created: "2026-08-28T11:23:52Z"
-updated: "2026-08-28T11:23:52Z"
+updated: "2026-09-18T05:03:49Z"
 tags: ["交变磁体", "非线性霍尔效应", "磁输运", "MnTe", "强场超快", "反常霍尔"]
-related: ["交变磁序 altermagnetism", "反常霍尔效应", "强场太赫兹", "磁光泵浦-探测", "非线性霍尔效应"]
+related: ["2608.09371", "交变磁序 altermagnetism", "反常霍尔效应", "强场太赫兹", "磁光泵浦-探测", "非线性霍尔效应"]
 source_raw: "2026-2608.09371-magnetotransport-evolution-and-nonlinear-hall-effect-in-alte.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -76,6 +76,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.09371]]
 - [[交变磁序 altermagnetism]]
 - [[反常霍尔效应]]
 - [[强场太赫兹]]

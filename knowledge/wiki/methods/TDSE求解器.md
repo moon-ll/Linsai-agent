@@ -2,36 +2,52 @@
 title: "TDSE求解器"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-13T06:22:05Z"
+updated: "2026-09-19T16:40:38Z"
 tags: ["计算方法", "TDSE", "数值模拟", "#type/method", "#topic/HHG", "#status/mature", "#status/growing"]
-related: ["2012.10328", "Lewenstein模型", "三步模型", "高次谐波产生"]
+related: ["2012.10328", "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2312.14174", "Lewenstein模型", "RABBITT", "三步模型", "高次谐波产生"]
 source_raw: ""
-growth_stage: "growing"
-confidence: 0.8
+growth_stage: "mature"
+confidence: 0.9
 aliases: ["TDSE-solver", "time-dependent-schrodinger", "含时薛定谔求解"]
-updated_at: "2026-09-13T06:22:05Z"
-settled_count: 2
+updated_at: "2026-09-19T16:40:38Z"
+settled_count: 5
 ---
 
 <!-- methods-settle:v1 -->
 
 ## 原理
 
-TDSE求解器通过数值求解含时薛定谔方程给出强场体系（如高次谐波产生）的第一性原理响应：既可作为物理引擎为深度学习正/逆网络生成带物理标签的训练集（与SFA类方法并列），也可与强场近似量子轨迹分析联用，验证电子波包干涉图样的解释并提取势垒下电离的量子轨迹参数。
+TDSE求解器通过数值求解含时薛定谔方程给出强场体系的第一性原理响应：既可作为物理引擎为深度学习正/逆网络生成带物理标签的训练集（与SFA类方法并列），也可与强场近似量子轨迹分析联用验证电子波包干涉图样并提取势垒下电离的量子轨迹参数；在含库仑势的数值模拟中作为数值精确基准给出阿秒条纹谱与'真实'时间延迟以标定系统误差；还可对可见-VUV波段的非瞬时单原子响应（共振与电离动力学）进行正向建模，作为定量场重构的关键校正环节；结合二阶微扰、外复标度B样条基计算共振区两光子电离矩阵元，提供Fano幅形+相位的复振幅从头基准；并可扩展至随机量子光场驱动场景——通过相干态分解（按Husimi分布Q(α)采样强度系综、系综平均脉冲能量匹配实验值）加系综平均的SFA/TDSE（及量子光修正的q-QTMC轨迹模型）建模亮压缩真空（BSV）驱动的强场电离，解释涨落平均后蜘蛛状光电子全息干涉条纹为何存活，给出强度门控与相位锁定的理论图像，揭示对量子噪声天然鲁棒的干涉通道。
+
+## 参数表
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| BSV驱动系综模拟平均峰值强度（q-QTMC，图3a/b/c三条件） | 0.53、0.80、1.33 ×10^14 W/cm² | paper:2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum |
+| BSV二阶关联函数g(2)（四个实验条件，随脉冲能量增大递减） | 2.18、1.97、1.83、1.78 | paper:2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum |
+| BSV平均脉冲能量（系综平均匹配的实验值，三条件） | 3.3、5.0、8.3 µJ | paper:2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum |
 
 ## 适用边界
 
-作为训练标签源时，训练集对分子取向、激光强度等参数空间的覆盖直接决定所训模型的精度与适用边界，且逐点全维数值求解成本高、参数空间覆盖受限；此外，势垒下电离等轨迹层面参数的提取与干涉图样解释的验证需借助SFA量子轨迹分析联用，而非TDSE单独给出。
+逐点全维数值求解成本高，作为训练标签源时对分子取向、激光强度等参数空间的覆盖直接决定所训模型的精度与适用边界；势垒下电离等轨迹层面参数的提取与干涉图样验证需借助SFA量子轨迹分析联用而非TDSE单独给出；其'真实'延迟数值精确基准地位以模拟中完整计入库仑势为前提；共振区两光子矩阵元的从头基准依赖外复标度B样条基等专门基组构造且限于二阶微扰适用区；量子光场驱动建模需按Husimi分布采样大量强度实现逐样本求解再做系综平均，计算成本随系综规模成倍增加，且相干态分解+系综平均近似的有效性依赖BSV以第一Schmidt模式（单峰谱）主导、强场非线性过程主要由该模式决定的条件，同时强度涨落会经ac-Stark移位径向模糊ATI环位置。
 
 ## 代表作
 
 - paper:2020-2012.10328-deep-learning-and-high-harmonic-generation
 - paper:2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function
+- paper:2023-2312.14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m
+- paper:2026-doi-10-1088-2515-7647-ae4957-self-referenced-sampling-of-attosecond-visible-vacuum-ultrav
+- paper:2026-doi-10-1088-1361-6455-ae68cc-continuous-rainbow-rabbitt-investigation-of-resonant-states
+- paper:2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum
 
 ## 证据日志
 
 - 2026-09-12｜r11｜仅简报｜[paper:2020-2012.10328-deep-learning-and-high-harmonic-generation] 第一性原理计算生成训练集（SFA/TDSE类物理引擎）：为正逆网络提供物理标签，训练集对取向、激光强度等参数空间的覆盖决定模型精度与适用边界。
 - 2026-09-13｜r15｜仅简报｜[paper:2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function] TDSE模拟与强场近似量子轨迹分析：用于验证干涉图样解释并提取势垒下电离的量子轨迹参数。
+- 2026-09-18｜r18｜仅简报｜[paper:2023-2312.14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m] 含库仑势的 TDSE 数值模拟：作为数值精确基准给出条纹谱与“真实”延迟，用于标定各类系统误差的绝对大小。
+- 2026-09-18｜r19｜仅简报｜[paper:2026-doi-10-1088-2515-7647-ae4957-self-referenced-sampling-of-attosecond-visible-vacuum-ultrav] TDSE单原子响应建模与校正：对可见-VUV波段的非瞬时原子响应（共振与电离动力学）进行正向建模，是定量场重构的关键环节。
+- 2026-09-18｜r19｜仅简报｜[paper:2026-doi-10-1088-1361-6455-ae68cc-continuous-rainbow-rabbitt-investigation-of-resonant-states] 二阶微扰/TDSE 两光子电离矩阵元计算（外复标度 B 样条基）：提供共振区复振幅（Fano 幅形+相位）的从头基准，用于检验连续重建的保真度与角度依赖
+- 2026-09-19｜r25｜回原文｜[paper:2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum] 随机量子场驱动的强场建模（相干态分解+系综平均的SFA/TDSE）：解释涨落平均后干涉条纹为何存活，给出强度门控与相位锁定的理论图像。
 
 <!-- /methods-settle:v1 -->
 
@@ -62,7 +78,10 @@ TDSE（含时薛定谔方程）数值求解是 HHG 理论的"ground truth"。Lew
 ## 关联概念
 
 - [[2012.10328]]
+- [[2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function]]
+- [[2312.14174]]
 - [[Lewenstein模型]]
+- [[RABBITT]]
 - [[三步模型]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2502_XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re"
 type: "papers"
 created: "2026-08-29T18:25:07Z"
-updated: "2026-08-30T04:53:56Z"
+updated: "2026-09-18T05:03:46Z"
 tags: []
-related: ["FROG", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
 source_raw: "2025-2502.XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -55,5 +55,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[FROG]]
+- [[general-attosecond-streaking-20260822]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

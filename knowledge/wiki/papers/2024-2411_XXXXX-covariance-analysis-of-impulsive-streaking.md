@@ -2,9 +2,9 @@
 title: "2024-2411_XXXXX-covariance-analysis-of-impulsive-streaking"
 type: "papers"
 created: "2026-08-29T18:21:46Z"
-updated: "2026-09-12T10:56:03Z"
+updated: "2026-09-18T05:03:45Z"
 tags: []
-related: ["pump-probe", "阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "pump-probe", "阿秒条纹相机"]
 source_raw: "2024-2411.XXXXX-covariance-analysis-of-impulsive-streaking.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -53,6 +53,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-attosecond-streaking-20260822]]
 - [[pump-probe]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

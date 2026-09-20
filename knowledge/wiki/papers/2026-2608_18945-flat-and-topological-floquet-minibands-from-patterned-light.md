@@ -2,9 +2,9 @@
 title: "Flat and Topological Floquet Minibands from Patterned Light in Untwisted Bilayer Graphene — 精读笔记"
 type: "papers"
 created: "2026-09-14T04:52:30Z"
-updated: "2026-09-14T04:56:24Z"
+updated: "2026-09-18T05:03:49Z"
 tags: ["Floquet工程", "平带", "拓扑微带", "双层石墨烯", "图案化光场", "强场超快", "moiré-非扭转"]
-related: ["2608.18945", "Floquet平带", "arpes", "moiré强场探测", "pump-probe", "光场图案化", "拓扑光子诱导带结构", "非扭转双层石墨烯", "高次谐波产生"]
+related: ["2608.18945", "Floquet平带", "arpes", "general-moire-strong-field-probe-20260726", "moiré强场探测", "pump-probe", "光场图案化", "拓扑光子诱导带结构", "非扭转双层石墨烯", "高次谐波产生"]
 source_raw: "2026-2608.18945-flat-and-topological-floquet-minibands-from-patterned-light.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -70,6 +70,7 @@ review_status: "pending"
 - [[2608.18945]]
 - [[Floquet平带]]
 - [[arpes]]
+- [[general-moire-strong-field-probe-20260726]]
 - [[moiré强场探测]]
 - [[pump-probe]]
 - [[光场图案化]]

@@ -2,9 +2,9 @@
 title: "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha"
 type: "papers"
 created: "2026-08-29T08:54:19Z"
-updated: "2026-09-13T04:54:42Z"
+updated: "2026-09-17T04:59:49Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2310.17007", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2310.17007-unambiguous-discrimination-of-high-harmonic-generation-mecha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,6 +90,7 @@ $$\Omega \leq F_0 \Delta R$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2310.17007]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]

@@ -45,6 +45,14 @@ CLUSTER_DEFERRED = "deferred"  # v6.9.18：路由暂缓（不满足 new 门槛�
 # 归簇参数（实测标定，见 _kw_similarity 注释）
 ASSIGN_SIM_THRESHOLD = 0.22       # 新摘要 vs 已有簇：超过即归入
 FORM_CLUSTER_SIM_THRESHOLD = 0.30  # orphans 互相之间：超过可聚团
+# v6.10.28: 防换皮查重独立阈值——原与聚团共用 0.30 过严：部分重叠但
+# 研究问题不同的合法新方向（如"超快光谱孤儿团 vs 已有 HHG 簇"共享
+# 泛词但核心词不同）被挡在簇外，09-19 实测 orphans 积压 567 条、
+# assigned=0 即源于此。聚团吸收仍 0.30，仅"与已有簇高度重合"（≥0.45）
+# 才拒开新簇。
+FORM_CLUSTER_DEDUP_THRESHOLD = 0.45
+# v6.10.28: 相似度摘要正文通道截断（三通道之一，见 summary_similarity）
+SUMMARY_TEXT_LIMIT = 500
 MIN_CLUSTER_MEMBERS = 3           # 成新簇最少成员数（v6.9.18: 2→3，两篇
                                   # 凑数簇占 08-16 实测 143 簇的绝大多数）
 ORPHAN_MAX_AGE_DAYS = 42          # orphan 超龄丢弃（一直凑不成簇的散料）
@@ -144,26 +152,53 @@ def _overlap(a: set, b: set) -> float:
     return len(a & b) / min(len(a), len(b))
 
 
-def summary_similarity(item: Dict[str, Any], cluster: Dict[str, Any]) -> float:
-    """摘要条目 vs 簇的相似度：关键词 overlap 0.7 + 标题 Jaccard 0.3。
+def cluster_summary_text(cluster: Dict[str, Any], limit: int = 800) -> str:
+    """簇侧文本：簇摘要 + 成员摘要拼接（相似度摘要通道用）。
 
-    关键词权重高：LLM 摘要产出的 keywords 是主题的最强信号；
-    标题 token 作补充（关键词漏提时兜底）。
+    v6.10.28: 纯 keywords+title 对"关键词抽取不全但研究同源"的文献
+    系统性失配（09-19 实测 10 条新料 assigned=0 全落 orphans）。簇的
+    主题信号不只在其关键词，成员摘要正文是关键词缺失时的兜底。
+    """
+    parts = [cluster.get("summary", "") or ""]
+    for m in (cluster.get("member_summaries") or [])[:6]:
+        s = (m.get("summary") or "").strip()
+        if s:
+            parts.append(s)
+    return " ".join(parts)[:limit]
+
+
+def summary_similarity(item: Dict[str, Any], cluster: Dict[str, Any]) -> float:
+    """摘要条目 vs 簇的相似度：关键词 overlap 0.5 + 标题 Jaccard 0.25 + 摘要正文 0.25。
+
+    v6.10.28: 新增摘要正文通道（原 0.7/0.3 双通道）。关键词仍是主题
+    最强信号，正文 2-gram 作关键词漏提时的兜底；标题权重下调以让位。
     """
     kw_a = kw_set(item.get("keywords"))
     kw_b = kw_set(cluster.get("keywords"))
     ti_a = _tokenize(item.get("title", ""))
     ti_b = _tokenize(cluster.get("title", ""))
-    return 0.7 * _overlap(kw_a, kw_b) + 0.3 * _jaccard(ti_a, ti_b)
+    su_a = _tokenize((item.get("summary") or "")[:SUMMARY_TEXT_LIMIT])
+    su_b = _tokenize(cluster_summary_text(cluster))
+    return (
+        0.5 * _overlap(kw_a, kw_b)
+        + 0.25 * _jaccard(ti_a, ti_b)
+        + 0.25 * _jaccard(su_a, su_b)
+    )
 
 
 def item_similarity(a: Dict[str, Any], b: Dict[str, Any]) -> float:
-    """两条摘要之间的相似度（orphan 聚团用）。"""
+    """两条摘要之间的相似度（orphan 聚团用），三通道口径与归簇一致。"""
     kw_a = kw_set(a.get("keywords"))
     kw_b = kw_set(b.get("keywords"))
     ti_a = _tokenize(a.get("title", ""))
     ti_b = _tokenize(b.get("title", ""))
-    return 0.7 * _overlap(kw_a, kw_b) + 0.3 * _jaccard(ti_a, ti_b)
+    su_a = _tokenize((a.get("summary") or "")[:SUMMARY_TEXT_LIMIT])
+    su_b = _tokenize((b.get("summary") or "")[:SUMMARY_TEXT_LIMIT])
+    return (
+        0.5 * _overlap(kw_a, kw_b)
+        + 0.25 * _jaccard(ti_a, ti_b)
+        + 0.25 * _jaccard(su_a, su_b)
+    )
 
 
 def cluster_similarity(a: Dict[str, Any], b: Dict[str, Any]) -> float:
@@ -370,14 +405,17 @@ def form_new_clusters(
             remaining.extend(group[1:])
             continue
 
-        # 与全部已有簇查重（防换皮重开；关键词 overlap 口径与归簇一致）
+        # 与全部已有簇查重（防换皮重开；关键词 overlap 口径与归簇一致）。
+        # v6.10.28: 阈值独立为 FORM_CLUSTER_DEDUP_THRESHOLD（0.45）——原与
+        # 聚团共用 0.30，部分重叠但研究问题不同的团被误杀（超快光谱孤儿
+        # 团与 HHG 簇共享泛词即被挡），阈值提高后仅"主题高度重合"拒开。
         candidate_title = "、".join(_top_group_keywords(group))
         candidate_kw = kw_set([k for g in group for k in (g.get("keywords") or [])])
         too_close = False
         for c in all_clusters + formed:
             kw_sim = _overlap(candidate_kw, kw_set(c.get("keywords")))
             ti_sim = _jaccard(_tokenize(candidate_title), _tokenize(c.get("title", "")))
-            if 0.7 * kw_sim + 0.3 * ti_sim >= threshold:
+            if 0.7 * kw_sim + 0.3 * ti_sim >= FORM_CLUSTER_DEDUP_THRESHOLD:
                 too_close = True
                 break
         if too_close:
@@ -478,4 +516,20 @@ def open_clusters_with_fresh_members(registry: Dict[str, Any], week_start_iso: s
     return [
         c for c in registry.get("clusters", [])
         if c.get("status") == CLUSTER_OPEN and c.get("updated_at", "") >= week_start_iso
+    ]
+
+
+def open_clusters_needing_distill(registry: Dict[str, Any], week_start_iso: str) -> List[Dict[str, Any]]:
+    """待提炼 open 簇：本周有新成员 或 上次提炼不合格待重试（pending_redistill）。
+
+    v6.10.28: 提炼闭环——原 fallback 降级（distilled_by != llm）后知识卡
+    永久定格，new 门槛（要求 LLM 知识卡）永不通过，簇只能等新成员
+    才再进提炼队列。pending_redistill 标记让"LLM 提炼失败/质量不合格"
+    的簇不受周窗口限制、下轮自动重试，直至提炼成功或簇被路由/关闭。
+    """
+    fresh = {c.get("cluster_id") for c in open_clusters_with_fresh_members(registry, week_start_iso)}
+    return [
+        c for c in registry.get("clusters", [])
+        if c.get("status") == CLUSTER_OPEN
+        and (c.get("cluster_id") in fresh or c.get("pending_redistill"))
     ]

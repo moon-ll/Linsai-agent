@@ -2,9 +2,9 @@
 title: "GPU加速的极小辅助基组TDDFT方法用于大有机分子"
 type: "papers"
 created: "2026-09-13T12:04:23Z"
-updated: "2026-09-13T12:05:30Z"
+updated: "2026-09-18T05:03:48Z"
 tags: ["TDDFT", "GPU加速", "辅助基组", "计算化学", "GPU4PySCF", "大体系电子结构"]
-related: ["2603.29257", "PySCF生态", "TDDFT实时演化", "强场超快光学", "电子动力学模拟", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2603.29257", "PySCF生态", "TDDFT实时演化", "general-moire-strong-field-probe-20260726", "强场超快光学", "电子动力学模拟", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2603.29257-gpu-accelerated-minimal-auxiliary-basis-approach-tddft-for-l.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -64,6 +64,7 @@ review_status: "pending"
 - [[2603.29257]]
 - [[PySCF生态]]
 - [[TDDFT实时演化]]
+- [[general-moire-strong-field-probe-20260726]]
 - [[强场超快光学]]
 - [[电子动力学模拟]]
 - [[高次谐波产生]]

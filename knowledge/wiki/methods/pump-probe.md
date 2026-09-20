@@ -2,14 +2,14 @@
 title: "pump-probe"
 type: "methods"
 created: "2026-09-12T06:40:22Z"
-updated: "2026-09-13T06:20:56Z"
+updated: "2026-09-19T23:22:06Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf", "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop", "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover", "2607.18421", "2609.17500"]
 source_raw: ""
-growth_stage: "growing"
-confidence: 0.5
-updated_at: "2026-09-13T06:20:56Z"
-settled_count: 2
+growth_stage: "mature"
+confidence: 0.6
+updated_at: "2026-09-19T23:22:06Z"
+settled_count: 6
 aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", "time-resolved reflectivity", "泵浦探测", "抽运探测", "泵浦-探测"]
 ---
 
@@ -17,18 +17,36 @@ aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", 
 
 ## 原理
 
-泵浦脉冲将样品激发到非平衡态，经可控延迟后由探测脉冲读取瞬态信号——飞秒波段读取瞬态光谱/显微衬度以追踪光激发后手性畴布居随延迟时间的演化，阿秒波段则以双色XUV间的可变延迟扫描电子/离子产额直接读取阿秒尺度超快动力学——并借助免逐点重对准的宽范围延迟线逐点/连续扫描延迟轴以分辨超快动力学。
+泵浦脉冲将样品激发到非平衡态，经可控延迟后由探测脉冲读取瞬态信号——飞秒波段读取瞬态光谱/显微衬度以追踪光激发后手性畴布居随延迟时间的演化，或以平衡探测的瞬态偏振旋转对序参量成像（如共线泵浦-探测构型下同时时空分辨MnTe奈尔矢量取向与相干磁振子振荡，并可通过光致各向异性调制使高温下磁振子频率随泵浦注量升高），也可采用时间分辨磁光Kerr谱（TR-MOKE）在同一MnTe交替磁体系于亚皮秒-纳秒尺度读取奈尔序的瞬态退磁与恢复动力学，还可在驱动开启后的飞秒-皮秒窗口内直接读取非平衡拓扑性质（如Floquet陈绝缘体中的Berry曲率），并可推广至器件级超快调制测量——以瞬态聚焦效率为读出通道提取非线性超透镜的超快调制（ps量级响应时间与约30%调制深度），阿秒波段则以双色XUV间的可变延迟扫描电子/离子产额直接读取阿秒尺度超快动力学——并借助免逐点重对准的宽范围延迟线逐点/连续扫描延迟轴以分辨跨越阿秒至纳秒多个量级的超快动力学。
+
+## 参数表
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦波长 | 700 nm | paper:2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte |
+| 探测波长 | 520 nm | paper:2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte |
+| 聚焦物镜数值孔径 | N.A. = 0.25（正入射共线泵浦-探测） | paper:2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte |
+| 低温相干磁振子振荡频率范围（10–20 K） | ≈10–30 GHz（空间分布） | paper:2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte |
+| 动力学行为温区转变温度 | T ≈ 120 K | paper:2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte |
+| MnTe奈尔温度 | TN ∼ 310 K | paper:2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte |
+| TR-MOKE追踪交替磁Néel序退磁/恢复动力学的时域窗口（MnTe） | 亚皮秒–纳秒 | paper:2026-PhysRevLett.136.256702-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in |
+| 非线性超透镜聚焦效率调制响应时间 | ~ps量级 | paper:2026-2608.24633-ultrafast-tuning-of-the-focusing-efficiency-of-a-nonlinear-a |
+| 非线性超透镜聚焦效率调制深度 | ~30% | paper:2026-2608.24633-ultrafast-tuning-of-the-focusing-efficiency-of-a-nonlinear-a |
 
 ## 适用边界
 
-时间分辨本领受限于泵浦/探测脉宽与时间抖动，在阿秒/XUV波段还须依赖亚飞秒级延迟轴标定与XUV色散（啁啾）管理才能获得fs级时延定量不确定度；且要求样品具有可重复的光激发动力学和可测的瞬态信号（光学各向异性/显微衬度或电子/离子产额），对不可逆或单次性过程及无瞬态响应的体系不适用。
+时间分辨本领受限于泵浦/探测脉宽与时间抖动，在阿秒/XUV波段还须依赖亚飞秒级延迟轴标定与XUV色散（啁啾）管理才能获得fs级时延定量不确定度；序参量成像、非平衡拓扑读取与器件级调制测量均要求样品/器件具有与目标量耦合的可测瞬态信号（偏振旋转/Kerr旋转/显微衬度/电子离子产额/聚焦效率等）且光激发动力学可重复——不同读出通道的时域覆盖不同：磁光Kerr读出可覆盖亚皮秒-纳秒的退磁/恢复动力学，非线性超透镜聚焦效率调制读出覆盖~ps量级响应，而Berry曲率等非平衡拓扑性质仅在驱动开启后的飞秒-皮秒瞬态窗口内可读，超出该瞬态时标则不保证可直接测量；如MnTe中奈尔矢量振荡仅在低温钉扎于平衡取向、高温则位移到非平衡取向且频率随注量上升（与常规加热软化相反），解读频率移动须区分光致各向异性与热效应——对不可逆/单次过程及无瞬态响应体系不适用。
 
 ## 代表作
 
 - paper:2026-2603.22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t
 - paper:2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop
-- paper:2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf
+- paper:2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delayline-for-easy-ultraf
 - paper:2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover
+- paper:2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte
+- paper:2026-2609.17500-visualizing-berry-curvature-in-a-floquet-chern-insulator
+- paper:2026-PhysRevLett.136.256702-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in
+- paper:2026-2608.24633-ultrafast-tuning-of-the-focusing-efficiency-of-a-nonlinear-a
 
 ## 证据日志
 
@@ -36,11 +54,19 @@ aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", 
 - 2026-09-13｜r15｜仅简报｜[paper:2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop] 阿秒泵浦-探测光谱学：以双色 XUV 间的可变延迟扫描电子/离子产额，直接读取阿秒尺度超快动力学
 - 2026-09-13｜r15｜仅简报｜[paper:2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf] 宽范围延迟扫描泵浦-探测计量：演示该延迟线可直接用于超快泵浦-探测计时测量，省去逐点重对准。
 - 2026-09-13｜r15｜仅简报｜[paper:2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover] 阿秒泵浦-探测延迟扫描与啁啾管理：亚飞秒延迟轴标定与XUV色散控制是获得fs级时延定量不确定度的关键技术环节。
+- 2026-09-18｜r20｜回原文｜[paper:2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte] 时间分辨泵浦-探测成像（序参量成像）：在时空上同时分辨奈尔矢量取向与相干磁振子振荡，实现交磁序非平衡动力学的直接可视化。
+- 2026-09-19｜r21｜仅简报｜[paper:2026-2609.17500-visualizing-berry-curvature-in-a-floquet-chern-insulator] 泵浦-探测超快测量架构：Berry曲率在驱动开启的飞秒-皮秒窗口内被读取，说明非平衡拓扑性质可在 transient 时标上直接测量。
+- 2026-09-19｜r22｜仅简报｜[paper:2026-PhysRevLett.136.256702-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in] 时间分辨泵浦-探测磁光Kerr谱（TR-MOKE）：在亚皮秒-纳秒尺度追踪MnTe交替磁Néel序的瞬态退磁与恢复动力学
+- 2026-09-19｜r27｜仅简报｜[paper:2026-2608.24633-ultrafast-tuning-of-the-focusing-efficiency-of-a-nonlinear-a] 泵浦-探测超快调制测量：用于提取~ps量级聚焦效率调制的响应时间与调制深度（~30%）。
 
 <!-- /methods-settle:v1 -->
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf]]
+- [[2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop]]
+- [[2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover]]
+- [[2607.18421]]
+- [[2609.17500]]
 <!-- /linsai-wikilinks -->

@@ -638,8 +638,9 @@ class InputClusteringTests(TestSuite):
     def _test_cn_2gram_title_similarity(self):
         """中文标题 2-gram 相似度生效（旧整句切分口径对中文恒近 0）。
 
-        item_similarity 的标题分量权重 0.3，无关键词时总分上限 0.3；
-        同主题中文标题共享 6 个 2-gram（jaccard≈0.35 → 总分≈0.10），
+        item_similarity 的标题分量权重 0.25（v6.10.28 三通道：关键词
+        0.5 + 标题 0.25 + 摘要正文 0.25），无关键词/摘要时总分上限 0.25；
+        同主题中文标题共享 6 个 2-gram（jaccard≈0.35 → 标题分≈0.088），
         无关标题 2-gram 零交集（总分 0）。
         """
         from weekend_pipeline import clusters as cl
@@ -649,7 +650,7 @@ class InputClusteringTests(TestSuite):
         c = {"title": "无线通信波束成形优化", "keywords": []}
         sim_ab = cl.item_similarity(a, b)
         sim_ac = cl.item_similarity(a, c)
-        self.assert_true(sim_ab > 0.09, f"同主题中文标题相似度应显著: {sim_ab:.3f}")
+        self.assert_true(sim_ab > 0.08, f"同主题中文标题相似度应显著: {sim_ab:.3f}")
         self.assert_true(sim_ac < 0.01, f"无关中文标题相似度应近 0: {sim_ac:.3f}")
 
     def _test_scope_and_ops_filters(self):
@@ -744,6 +745,126 @@ class InputClusteringTests(TestSuite):
         self.assert_true(result.get("success"), str(result))
         data = cl.load_clusters()
         self.assert_eq(data["clusters"][0].get("distilled_by"), "fallback", "降级拼接应标 fallback")
+
+    # ------------------------------------------------------------------
+    # v6.10.28: 三通道相似度 + 查重阈值独立 + 提炼闭环
+    # ------------------------------------------------------------------
+
+    def _test_summary_text_channel_rescues_mismatch(self):
+        """摘要正文通道：关键词/标题无交集但正文同源 → 得分显著（旧双通道为 0）。
+
+        09-19 实测 10 条新料 assigned=0 全落 orphans——关键词抽取不全时
+        纯 kw+title 失配。正文 2-gram 是兜底信号。
+        """
+        from weekend_pipeline import clusters as cl
+
+        a = {"title": "HHG spectroscopy of solids", "keywords": ["hhg"],
+             "summary": "高次谐波探测固体能带结构 强场超快动力学研究"}
+        b = {"title": "solid state ultrafast dynamics", "keywords": ["solid"],
+             "summary": "固体中超快动力学 高次谐波谱学 能带结构演化"}
+        sim = cl.item_similarity(a, b)
+        self.assert_true(sim > 0.05, f"正文同源应显著高于 0: {sim:.3f}")
+
+        # 归簇方向同样受益：正文同源给分数显著增量（旧双通道该场景为 0，
+        # 新通道把分数抬进 borderline 区间供 LLM 仲裁救回）
+        cluster = {
+            "cluster_id": "cl_z", "title": "solid HHG", "keywords": ["solid", "hhg"],
+            "summary": "固体高次谐波 能带结构 超快动力学",
+            "member_source_ids": ["p1"], "member_summaries": [
+                {"source_id": "p1", "title": "x", "summary": "固体高次谐波 能带结构 超快动力学", "keywords": []},
+            ],
+            "status": "open", "linked_proposal_id": None,
+            "created_at": "2026-08-01T00:00:00Z", "updated_at": "2026-09-19T00:00:00Z",
+        }
+        item = {"source_id": "paper:n", "title": "new ultrafast probe",
+                "summary": "超快光谱探测固体能带结构动力学", "keywords": ["超快光谱"]}
+        score = cl.summary_similarity(item, cluster)
+        old_score = (
+            0.7 * cl._overlap(cl.kw_set(item.get("keywords")), cl.kw_set(cluster.get("keywords")))
+            + 0.3 * cl._jaccard(cl._tokenize(item.get("title", "")), cl._tokenize(cluster.get("title", "")))
+        )
+        self.assert_true(score > old_score,
+                         f"正文通道应抬升得分: {score:.3f} vs 旧口径 {old_score:.3f}")
+        self.assert_true(score > 0.05, f"正文同源应显著高于 0: {score:.3f}")
+
+    def _test_dedup_threshold_allows_partial_overlap(self):
+        """防换皮查重独立阈值 0.45：共享泛词但主题不同的团可开新簇（旧 0.30 拒）。
+
+        构造：团与已有簇共享 {固体, 动力学} 两个泛词（kw_sim=0.5 → 0.35），
+        标题零交集（ti_sim=0）——总分 0.35 落在 [0.30, 0.45) 区间，旧阈值
+        误杀（09-19 超快光谱孤儿团被已有 HHG 簇挡下的同类场景）。
+        """
+        from weekend_pipeline import clusters as cl
+
+        registry = {"clusters": [{
+            "cluster_id": "cl_old", "title": "high harmonic generation in solids",
+            "keywords": ["固体", "动力学", "高次谐波", "强场"],
+            "summary": "", "member_source_ids": [], "member_summaries": [],
+            "status": "linked", "linked_proposal_id": "p1",
+            "created_at": "2026-07-01T00:00:00Z", "updated_at": "2026-07-01T00:00:00Z",
+        }], "orphans": []}
+        cl.assign_summaries([
+            {"source_id": "paper:a", "title": "topological phase transition dynamics",
+             "summary": "固体拓扑相变 量子物态 动力学研究", "keywords": ["固体", "动力学", "拓扑", "相变"]},
+            {"source_id": "paper:b", "title": "quantum topological transition",
+             "summary": "量子拓扑相变 固体电子结构", "keywords": ["固体", "拓扑", "相变", "量子"]},
+            {"source_id": "paper:c", "title": "topological band structure",
+             "summary": "拓扑能带 固体动力学 电子结构", "keywords": ["固体", "动力学", "拓扑", "能带"]},
+        ], registry)
+        formed = cl.form_new_clusters(registry)
+        self.assert_eq(len(formed), 1,
+                       "共享泛词但主题不同的团应开新簇（查重阈值 0.45）")
+        self.assert_eq(len(registry["orphans"]), 0, "团员应全部成簇")
+
+    def _test_distill_quality_gate_and_redistill(self):
+        """提炼闭环：不合格卡 → pending_redistill 重试；合格卡清标记 + research_gap。"""
+        from weekend_pipeline import input_jobs
+        from weekend_pipeline import clusters as cl
+
+        cl.CLUSTERS_PATH = self.tmp_root / "memory" / "weekend-input" / "clusters.json"
+        registry = {"clusters": [{
+            "cluster_id": "cl_y", "title": "test cluster", "keywords": ["hhg"],
+            "summary": "", "member_source_ids": ["paper:y1", "paper:y2", "paper:y3"],
+            "member_summaries": [
+                {"source_id": "paper:y1", "title": "t1", "summary": "s1 固体高次谐波", "keywords": []},
+                {"source_id": "paper:y2", "title": "t2", "summary": "s2 固体高次谐波", "keywords": []},
+                {"source_id": "paper:y3", "title": "t3", "summary": "s3 固体高次谐波", "keywords": []},
+            ],
+            "status": "open", "linked_proposal_id": None,
+            "created_at": "2026-08-01T00:00:00Z", "updated_at": input_jobs.now_utc(),
+        }], "orphans": []}
+        cl.save_clusters(registry)
+
+        # ① 不合格卡（summary 过短）→ 不标 llm、挂 pending_redistill
+        input_jobs.is_llm_available = lambda: True
+        input_jobs._llm_json = lambda system, user, timeout=120: {
+            "title": "T", "summary": "太短", "open_questions": ["q1"]}
+        result = input_jobs.run_input_cluster_distill(state={}, job={})
+        self.assert_true(result.get("success"), str(result))
+        data = cl.load_clusters()
+        self.assert_eq(data["clusters"][0].get("distilled_by"), "fallback",
+                       "不合格卡不应标 llm")
+        self.assert_true(data["clusters"][0].get("pending_redistill"),
+                         "不合格卡应挂 pending_redistill 待重试")
+
+        # ② 无新成员的 pending_redistill 簇仍被纳入待提炼（闭环关键）
+        data["clusters"][0]["updated_at"] = "2026-09-01T00:00:00Z"  # 超 7 天窗口
+        cl.save_clusters(data)
+        week_start = "2026-09-12T00:00:00Z"
+        targets = cl.open_clusters_needing_distill(cl.load_clusters(), week_start)
+        self.assert_eq(len(targets), 1, "pending_redistill 簇不受周窗口限制")
+
+        # ③ 合格卡 → 清标记 + research_gap 保存
+        input_jobs._llm_json = lambda system, user, timeout=120: {
+            "title": "T", "summary": "综合摘要" * 30,
+            "open_questions": ["q1", "q2"], "research_gap": "缺口描述"}
+        result = input_jobs.run_input_cluster_distill(state={}, job={})
+        self.assert_true(result.get("success"), str(result))
+        data = cl.load_clusters()
+        c = data["clusters"][0]
+        self.assert_eq(c.get("distilled_by"), "llm", "合格卡应标 llm")
+        self.assert_true(not c.get("pending_redistill"), "合格卡应清除重试标记")
+        self.assert_eq(c.get("research_gap"), "缺口描述", "research_gap 应保存")
 
     def _test_supplementary_cross_week_members(self):
         """信息源挂载用簇内 member_summaries（跨周成员可挂载）。"""
@@ -961,6 +1082,10 @@ class InputClusteringTests(TestSuite):
         self._test_scope_and_ops_filters()
         self._test_new_quota_caps_weekly_registrations()
         self._test_distill_marks_distilled_by()
+        # v6.10.28 聚类提炼优化回归
+        self._test_summary_text_channel_rescues_mismatch()
+        self._test_dedup_threshold_allows_partial_overlap()
+        self._test_distill_quality_gate_and_redistill()
         self._test_supplementary_cross_week_members()
         self._test_merge_follower_grouping()
         self._test_enrich_heading_carries_cluster_tag()

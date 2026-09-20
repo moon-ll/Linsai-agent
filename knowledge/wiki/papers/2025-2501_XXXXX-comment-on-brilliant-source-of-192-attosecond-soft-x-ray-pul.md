@@ -2,9 +2,9 @@
 title: "2025-2501_XXXXX-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul"
 type: "papers"
 created: "2026-08-29T18:23:03Z"
-updated: "2026-08-30T04:53:55Z"
+updated: "2026-09-18T05:03:46Z"
 tags: []
-related: ["FROG", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
 source_raw: "2025-2501.XXXXX-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -59,5 +59,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[FROG]]
+- [[general-attosecond-streaking-20260822]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -1,5 +1,14 @@
 # 变更记录
 
+## v6.10.28 - 2026-09-20 聚类提炼工作流优化：三通道相似度 + 防换皮查重阈值独立 + 提炼闭环
+
+- 背景：输入端连续 2 次周末零研究设想（ideas-09-19/09-20 actions=0）排查定位聚类链路三处瓶颈——① 归簇失配：09-19 R27 十条新料（超快光谱/二维材料/非线性光学）`assigned=0` 全落 orphans，相似度仅用 keywords+title，关键词抽取不全即失配；② 孤儿积压：orphans 膨胀至 567 条（320 条超 28 天逼近 42 天清理线=知识流失），防换皮查重与聚团共用 0.30 阈值过严，部分重叠但研究问题不同的合法新方向被已有簇挡下永远无法成簇；③ 提炼闭环缺失：LLM 提炼失败降级 fallback 后 `distilled_by` 永久非 llm，new 门槛（要求 LLM 知识卡）永不通过
+- 归簇算法升级（`weekend_pipeline/clusters.py`）：`summary_similarity`/`item_similarity` 由双通道（kw 0.7 + title 0.3）改为三通道（kw 0.5 + title 0.25 + 摘要正文 0.25，新增 `cluster_summary_text` 簇侧成员摘要拼接与 `SUMMARY_TEXT_LIMIT` 截断），正文 2-gram 作关键词漏提时的兜底信号，把失配分数抬进 borderline 区间供 LLM 仲裁救回
+- 防换皮查重阈值独立：`form_new_clusters` 新增 `FORM_CLUSTER_DEDUP_THRESHOLD=0.45`（原与聚团共用 0.30），仅"与已有簇主题高度重合"拒开新簇，共享泛词但方向合法的团可成簇，缓解孤儿积压
+- 提炼闭环（`weekend_pipeline/input_jobs.py`）：新增 `open_clusters_needing_distill`（本周有新成员 或 `pending_redistill` 的 open 簇，不受周窗口限制）；知识卡质量门槛 `DISTILL_MIN_SUMMARY_CHARS=50` + `DISTILL_MIN_QUESTIONS=1`——不合格/失败卡标记 `pending_redistill=True` 下轮自动重试，不再一次 fallback 永久定格；知识卡新增 `research_gap`（研究缺口）字段辅助 new 决策；distill 产物增加 `pending_redistill` 计数
+- 测试：`test_input_clustering.py` 新增 3 用例（摘要正文通道抬升得分、查重 0.45 放行部分重叠团、提炼质量门槛与重试闭环），并更新中文标题 2-gram 断言阈值（标题分量 0.3→0.25）；`self_test.py --module` 1736/1736 全量通过（基线 1723 + 新增 13 断言）
+- 更新 `VERSION` 文件 6.10.27 → 6.10.28
+
 ## v6.10.27 - 2026-09-18 评分口径统一：references 2 维收尾分不再被当整篇分读（全链路 caliber 分型）
 
 - 背景：得分波动排查（09-18 周报）定位三根因——① references 轮（2 维：rigor/completeness）与章节轮（4 维加权）口径不同，每轮步骤序固定 references 收尾，导致 `last_score`/`round_scores[-1]` 系统性等于 2 维收尾分；② 不同 section 评审报告共用裸名 `critic-round-{n}.md`，后写覆盖先写，章节轮误读 references 2 维报告（实测 attosecond r5 rationale=0.66 恰为 references 2 维均值，真实章节分 0.80）；③ 维度提取不完整（dims_partial）无口径标注。修复后 key-transient/moire 看板读数由 0.59/0.56 修正为章节均值 0.775/0.802（0.59/0.56 实为 references 2 维收尾分）

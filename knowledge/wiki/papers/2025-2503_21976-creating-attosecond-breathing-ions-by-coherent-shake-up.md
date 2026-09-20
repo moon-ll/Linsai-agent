@@ -2,9 +2,9 @@
 title: "相干shake-up产生阿秒呼吸离子波包"
 type: "papers"
 created: "2026-09-10T10:54:35Z"
-updated: "2026-09-10T10:56:22Z"
+updated: "2026-09-18T05:03:46Z"
 tags: ["阿秒科学", "shake-up态", "离子波包", "从头计算", "多电子相干", "宽带阿秒脉冲"]
-related: ["2503.21976", "streaking", "强场电离", "电子关联", "相干波包动力学", "阿秒脉冲"]
+related: ["2503.21976", "general-attosecond-streaking-20260822", "streaking", "强场电离", "电子关联", "相干波包动力学", "阿秒脉冲"]
 source_raw: "2025-2503.21976-creating-attosecond-breathing-ions-by-coherent-shake-up.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,6 +53,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[2503.21976]]
+- [[general-attosecond-streaking-20260822]]
 - [[streaking]]
 - [[强场电离]]
 - [[电子关联]]

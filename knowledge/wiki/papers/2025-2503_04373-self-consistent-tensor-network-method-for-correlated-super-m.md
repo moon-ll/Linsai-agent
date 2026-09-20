@@ -2,9 +2,9 @@
 title: "Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites"
 type: "papers"
 created: "2026-09-13T12:02:06Z"
-updated: "2026-09-13T12:05:29Z"
+updated: "2026-09-18T05:03:46Z"
 tags: ["强场超快", "莫尔超晶格", "张量网络", "多体计算", "关联电子"]
-related: ["2503.04373", "张量网络态", "自洽多体方法", "莫尔超晶格强场探测", "超莫尔物质"]
+related: ["2503.04373", "general-moire-strong-field-probe-20260726", "张量网络态", "自洽多体方法", "莫尔超晶格强场探测", "超莫尔物质"]
 source_raw: "2025-2503.04373-self-consistent-tensor-network-method-for-correlated-super-m.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -73,6 +73,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[2503.04373]]
+- [[general-moire-strong-field-probe-20260726]]
 - [[张量网络态]]
 - [[自洽多体方法]]
 - [[莫尔超晶格强场探测]]

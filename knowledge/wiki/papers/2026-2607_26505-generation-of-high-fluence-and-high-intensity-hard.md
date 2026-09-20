@@ -2,10 +2,13 @@
 title: "2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard"
 type: "papers"
 created: "2026-09-05T04:52:17Z"
-growth_stage: "seedling"
+updated: "2026-09-16T10:54:51Z"
+tags: []
+related: ["2607.26505"]
 source_raw: "2026-2607.26505-generation-of-high-fluence-and-high-intensity-hard.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -64,5 +67,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2607.26505]]
 <!-- /linsai-wikilinks -->

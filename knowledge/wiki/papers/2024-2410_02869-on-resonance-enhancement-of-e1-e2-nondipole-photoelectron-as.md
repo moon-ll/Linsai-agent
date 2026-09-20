@@ -2,9 +2,9 @@
 title: "Ne 2p 光电离中 E1-E2 非偶极不对称性的共振增强"
 type: "papers"
 created: "2026-09-10T10:55:09Z"
-updated: "2026-09-10T10:56:22Z"
+updated: "2026-09-18T05:03:45Z"
 tags: ["nondipole", "E1-E2-interference", "photoelectron-asymmetry", "Ne-2p", "resonance-enhancement", "atomic-photoionization", "attosecond-relevant"]
-related: ["2410.02869", "COLTRIMS", "E1-E2混合跃迁", "VMI", "attosecond-streaking", "nondipole-photoionization", "photoelectron-momentum-distribution"]
+related: ["2410.02869", "COLTRIMS", "E1-E2混合跃迁", "VMI", "attosecond-streaking", "general-attosecond-streaking-20260822", "nondipole-photoionization", "photoelectron-momentum-distribution"]
 source_raw: "2024-2410.02869-on-resonance-enhancement-of-e1-e2-nondipole-photoelectron-as.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -71,6 +71,7 @@ review_status: "pending"
 - [[E1-E2混合跃迁]]
 - [[VMI]]
 - [[attosecond-streaking]]
+- [[general-attosecond-streaking-20260822]]
 - [[nondipole-photoionization]]
 - [[photoelectron-momentum-distribution]]
 <!-- /linsai-wikilinks -->

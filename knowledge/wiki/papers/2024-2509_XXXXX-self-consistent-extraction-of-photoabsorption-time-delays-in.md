@@ -2,9 +2,9 @@
 title: "2024-2509_XXXXX-self-consistent-extraction-of-photoabsorption-time-delays-in"
 type: "papers"
 created: "2026-08-29T18:25:55Z"
-updated: "2026-08-30T04:53:55Z"
+updated: "2026-09-18T05:03:46Z"
 tags: []
-related: ["RABBITT", "阿秒条纹相机"]
+related: ["RABBITT", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
 source_raw: "2024-2509.XXXXX-self-consistent-extraction-of-photoabsorption-time-delays-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,5 +60,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

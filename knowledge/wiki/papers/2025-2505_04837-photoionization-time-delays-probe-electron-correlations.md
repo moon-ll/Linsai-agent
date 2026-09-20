@@ -2,9 +2,9 @@
 title: "光致电离时间延迟探测电子相关——Ar 3s Cooper 最小附近的阿秒干涉研究"
 type: "papers"
 created: "2026-09-10T10:54:10Z"
-updated: "2026-09-10T10:56:22Z"
+updated: "2026-09-18T05:03:46Z"
 tags: ["阿秒科学", "光致电离时间延迟", "Cooper最小", "电子相关", "强场超快", "attosecond-streaking"]
-related: ["2505.04837", "Ar 3s光致电离", "Cooper最小", "Wigner延迟", "interchannel coupling", "通道间耦合", "阿秒干涉测量"]
+related: ["2505.04837", "Ar 3s光致电离", "Cooper最小", "Wigner延迟", "general-attosecond-streaking-20260822", "interchannel coupling", "通道间耦合", "阿秒干涉测量"]
 source_raw: "2025-2505.04837-photoionization-time-delays-probe-electron-correlations.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -58,6 +58,7 @@ review_status: "pending"
 - [[Ar 3s光致电离]]
 - [[Cooper最小]]
 - [[Wigner延迟]]
+- [[general-attosecond-streaking-20260822]]
 - [[interchannel coupling]]
 - [[通道间耦合]]
 - [[阿秒干涉测量]]
