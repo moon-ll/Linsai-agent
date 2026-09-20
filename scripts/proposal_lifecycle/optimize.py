@@ -218,6 +218,31 @@ def _critic_report_path(prop_dir: Path, round_num: int, section_key: Optional[st
     return prop_dir / "05_review" / f"critic-round-{round_num}.md"
 
 
+# v6.10.31: 多源检索配置——researcher 定向检索的源与年份口径（纯函数供回归）
+_MULTI_SOURCE_SOURCES = ("arxiv", "openalex", "semantic_scholar")
+_REFERENCES_FRESH_YEARS = 3
+
+
+def _multi_source_search_config(
+    focus_section: Optional[Dict[str, str]],
+) -> tuple:
+    """按聚焦章节返回 (sources, year_from)。
+
+    - references 轮：year_from = 当前年 - 3——呼应 critic 检查项
+      "总数 20-40 篇 + 是否包含近 3 年文献"，补文献优先补新的，
+      时效性缺口直接消解在检索源头上。
+    - 其余章节/整篇轮：year_from = None——立项依据/机制溯源常需
+      经典高引文献（如 Berry 1984），一刀切限年会误杀奠基性引用。
+    - 源：三源并发（search_academic v6.10.31 并发化后墙钟不增加，
+      semantic_scholar 匿名 429 由单源容错兜底，失败不拖垮聚合）。
+    """
+    if focus_section and focus_section.get("key") == "references":
+        from datetime import datetime, timezone as _tz
+        year_from = datetime.now(_tz.utc).year - _REFERENCES_FRESH_YEARS
+        return _MULTI_SOURCE_SOURCES, year_from
+    return _MULTI_SOURCE_SOURCES, None
+
+
 class OptimizeMixin:
     # ------------------------------------------------------------------
     # 对抗优化循环
@@ -1571,14 +1596,25 @@ class OptimizeMixin:
         # v6.8.44: 多源学术检索补充——在 hermes 联网检索基础上，
         # 叠加 OpenAlex（期刊论文）+ arXiv 检索结果，弥补单一 hermes 途径盲区。
         # 任一来源失败（限流/超时）不影响已有结果。
+        # v6.10.31: 检索环节对齐整合能力——① 源扩展加 semantic_scholar
+        # （search_academic 已并发化，墙钟不增加，失败自动容错）；② references
+        # 聚焦轮启用 year_from 近 3 年过滤（呼应 critic 检查项"是否包含
+        # 近 3 年文献"，补文献优先补新的）；③ 多源候选落 BibTeX 副产物，
+        # writer 修订 references.md 时直接取标准格式条目（不再手编格式）。
         multi_source_papers = []
+        bib_path: Optional[Path] = None
+        # 默认值：try 块提前失败时报告标题不崩（v6.10.31）
+        search_sources: tuple = ("arxiv", "openalex")
+        year_from: Optional[int] = None
         try:
             import external_fetcher as ef
             # 将 gap 关键词组合为检索查询（取前 2 个关键词，避免超长查询触发 OpenAlex 限制）
             combined_query = " ".join(gap_keywords[:2]) if gap_keywords else "high harmonic generation"
+            search_sources, year_from = _multi_source_search_config(focus_section)
             oa_papers = ef.search_academic(
                 combined_query, max_results=5,
-                sources=("arxiv", "openalex"),
+                sources=search_sources,
+                year_from=year_from,
             )
             # 去重：与已有 hermes 检索结果对比（按 arxiv_id / doi / title）
             existing_keys = set()
@@ -1594,10 +1630,19 @@ class OptimizeMixin:
                 if key not in existing_keys:
                     existing_keys.add(key)
                     multi_source_papers.append(p)
+            # BibTeX 副产物：候选文献标准引用格式（v6.10.31）
+            if multi_source_papers:
+                bib_path = target_dir / f"candidates-{int(_t.time())}.bib"
+                try:
+                    bib_path.write_text(
+                        ef.format_bibtex(multi_source_papers), encoding="utf-8")
+                except Exception:
+                    bib_path = None
             if _log and multi_source_papers:
                 _log.info(
                     f"[{proposal_id}] 多源检索补充 {len(multi_source_papers)} 篇"
-                    f"（OpenAlex+arXiv，去重后）"
+                    f"（{'+'.join(search_sources)}，去重后"
+                    f"{f'，限 {year_from} 年后' if year_from else ''}）"
                 )
         except Exception as e:
             if _log:
@@ -1624,8 +1669,12 @@ class OptimizeMixin:
             lines.append(f"- {arxiv_id} | {title} | {authors} | {year} | {score} | {tldr} | 来源：{source_tag}")
 
         # v6.8.44: 多源学术检索结果（期刊论文 + 预印本）
+        # v6.10.31: 标题按实际源动态生成 + 附 BibTeX 副产物路径
         if multi_source_papers:
-            lines.append(f"\n## 多源学术检索补充（OpenAlex + arXiv）\n")
+            src_label = "+".join(search_sources)
+            lines.append(f"\n## 多源学术检索补充（{src_label}）\n")
+            if bib_path:
+                lines.append(f"标准引用格式（可直接用于 references.md 修订）：{bib_path}\n")
             for p in multi_source_papers:
                 aid = p.get("arxiv_id", "")
                 doi = (p.get("doi") or "").replace("https://doi.org/", "")

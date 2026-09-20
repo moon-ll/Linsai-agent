@@ -1,5 +1,15 @@
 # 变更记录
 
+## v6.10.32 - 2026-09-21 优化链路检索环节对齐整合能力：references 时效过滤 + 三源并发 + BibTeX 副产物
+
+- 背景：v6.10.31 把 academic-literature-search 技能的检索能力整合进 `external_fetcher`（并发/year_from/BibTeX-RIS），但全自动优化链路的检索消费方（`proposal_lifecycle/optimize.py` 的 `_run_literature_searcher`，researcher 定向检索）仍停在旧口径（双源顺序、无年份过滤、无引用格式输出），用户指示相应更新
+- 源扩展：多源补充检索 `sources` 由 `("arxiv","openalex")` 扩为 `("arxiv","openalex","semantic_scholar")`——`search_academic` 已并发化，加源不增墙钟，S2 匿名 429 由单源容错兜底（实测自检 S2 无 key 常空返回，空结果即静默降级）
+- 时效对齐：新增纯函数 `_multi_source_search_config(focus_section)`——references 聚焦轮返回 `year_from = 当前年-3`（呼应 references critic 检查项"总数 20-40 篇 + 是否包含近 3 年文献"，时效性缺口直接消解在检索源头）；其余章节/整篇轮不限年（立项依据与机制溯源常需经典高引文献如 Berry 1984，一刀切限年会误杀奠基性引用）
+- BibTeX 副产物：多源候选去重后落 `02_literature/targeted-research/candidates-{ts}.bib`（`format_bibtex` 标准格式），检索报告"多源学术检索补充"章节附副产物路径——writer 修订 references.md 时直接取标准条目，不再手编引文格式（引文格式错误是 critic 严谨性维度的高频扣分项）
+- 报告增强：多源章节标题按实际源动态生成；检索日志带源清单与年份口径
+- 测试：`test_skill_integration.py` 新增 `_test_multi_source_search_config`（6 断言：references 轮限近 3 年/其余章节不限年/源清单一致性），setup 补 proposal_lifecycle 模块隔离；`self_test.py --module` 1805/1805 全量通过（v6.10.31 基线 1799 + 新增 6）
+- 更新 `VERSION` 文件 6.10.31 → 6.10.32
+
 ## v6.10.31 - 2026-09-21 桌面技能整合：research-proposal 六模块模板 + academic-literature-search 检索能力
 
 - 背景：用户提供桌面两个 OpenClaw 技能包（`~/Desktop/research-proposal/` 六模块研究设想模板、`~/Desktop/academic-literature-search/` 多源文献检索 v2.0.0），指示按"模板注入 idea_generator prompt、检索能力并入 external_fetcher"方案整合进本项目。两者定位互补：前者提升设想生成质量（强制说清增量贡献，防"换皮课题"），后者提升检索吞吐与引用格式输出

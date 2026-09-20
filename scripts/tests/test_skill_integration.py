@@ -34,7 +34,8 @@ class SkillIntegrationTests(TestSuite):
         self.tmp_root = create_isolated_env()
 
         for mod_name in list(sys.modules.keys()):
-            if mod_name in ("idea_generator", "external_fetcher", "paths"):
+            if mod_name in ("idea_generator", "external_fetcher", "paths") \
+                    or mod_name.startswith("proposal_lifecycle"):
                 del sys.modules[mod_name]
 
         import paths
@@ -43,6 +44,7 @@ class SkillIntegrationTests(TestSuite):
 
         patch_module_root("idea_generator", self.tmp_root)
         patch_module_root("external_fetcher", self.tmp_root)
+        patch_module_root("proposal_lifecycle", self.tmp_root)
 
     def teardown(self):
         if self.tmp_root and self.tmp_root.exists():
@@ -244,6 +246,30 @@ class SkillIntegrationTests(TestSuite):
             (ef.fetch_openalex, ef.fetch_arxiv,
              ef.fetch_semantic_scholar, ef.fetch_pubmed) = orig
 
+    def _test_multi_source_search_config(self):
+        """优化链路检索配置：references 轮限近 3 年，其余章节不限年。"""
+        from proposal_lifecycle.optimize import (
+            _multi_source_search_config, _MULTI_SOURCE_SOURCES,
+        )
+        from datetime import datetime, timezone
+
+        self.assert_in("semantic_scholar", _MULTI_SOURCE_SOURCES, "源扩展含 S2")
+
+        # references 轮：三源 + 近 3 年过滤
+        srcs, yf = _multi_source_search_config({"key": "references", "title": "参考文献"})
+        self.assert_eq(srcs, _MULTI_SOURCE_SOURCES, "references 轮源清单")
+        self.assert_eq(yf, datetime.now(timezone.utc).year - 3,
+                       "references 轮 year_from = 当前年 - 3")
+
+        # 其他章节：不限年（经典文献可入）
+        srcs2, yf2 = _multi_source_search_config({"key": "rationale", "title": "立项依据"})
+        self.assert_true(yf2 is None, "rationale 轮不限年（机制溯源需经典文献）")
+
+        # 无聚焦（整篇轮）：不限年
+        srcs3, yf3 = _multi_source_search_config(None)
+        self.assert_true(yf3 is None, "整篇轮不限年")
+        self.assert_eq(srcs3, _MULTI_SOURCE_SOURCES, "整篇轮源清单一致")
+
     def run_tests(self):
         self._test_idea_prompt_contains_six_modules()
         self._test_coerce_route_string_to_list()
@@ -252,6 +278,7 @@ class SkillIntegrationTests(TestSuite):
         self._test_paper_year_fallback()
         self._test_format_bibtex_ris()
         self._test_search_academic_offline()
+        self._test_multi_source_search_config()
 
 
 if __name__ == "__main__":
