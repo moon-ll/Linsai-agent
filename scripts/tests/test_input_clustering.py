@@ -866,6 +866,79 @@ class InputClusteringTests(TestSuite):
         self.assert_true(not c.get("pending_redistill"), "合格卡应清除重试标记")
         self.assert_eq(c.get("research_gap"), "缺口描述", "research_gap 应保存")
 
+    def _test_leader_clustering_rescues_chain(self):
+        """领袖优先聚团：链式簇（A~B~C 而 A≁C）成团（旧首种子法失配）。
+
+        09-19 实测：首种子贪心对弥散簇失配——种子吸不满 3 篇即退场，
+        链式相关（两两相似但不全连通）的强场孤儿永远聚不起来。度数
+        最高的中间节点当领袖 + 组内生长可整链成团。
+        """
+        from weekend_pipeline import clusters as cl
+
+        registry = {"clusters": [], "orphans": [
+            {"source_id": "paper:a", "title": "HHG in solids",
+             "summary": "固体高次谐波 强场驱动", "keywords": ["hhg", "固体", "强场"]},
+            {"source_id": "paper:b", "title": "solid HHG spectroscopy",
+             "summary": "固体高次谐波 超快光谱", "keywords": ["hhg", "固体", "超快光谱"]},
+            {"source_id": "paper:c", "title": "HHG ultrafast measurement",
+             "summary": "超快光谱测量 高次谐波", "keywords": ["hhg", "超快光谱", "测量"]},
+        ]}
+        formed = cl.form_new_clusters(registry)
+        self.assert_eq(len(formed), 1, "链式三篇应聚成 1 簇")
+        self.assert_eq(len(formed[0]["member_source_ids"]), 3, "链上成员应全入簇")
+        self.assert_eq(len(registry["orphans"]), 0, "孤儿池应清空")
+
+    def _test_recycle_orphans_into_cluster(self):
+        """孤儿回收：与 open 簇主题匹配的旧孤儿沿簇融入（机制验证）。
+
+        旧孤儿从未参与增量归簇（assign 只处理当轮摘要），跨轮孤儿与
+        已有簇之间没有匹配通道——回收 pass 补上，42 天清理线前救回。
+        """
+        from weekend_pipeline import clusters as cl
+
+        registry = {"clusters": [{
+            "cluster_id": "cl_hhg", "title": "固态高次谐波、强场、超快光谱",
+            "keywords": ["固态高次谐波", "强场", "超快光谱", "HHG", "固体"],
+            "summary": "固体高次谐波 强场驱动 超快光谱测量 能带结构",
+            "member_source_ids": ["p1", "p2", "p3"], "member_summaries": [
+                {"source_id": "p1", "title": "x", "summary": "固体高次谐波 强场驱动", "keywords": []},
+            ],
+            "status": "open", "linked_proposal_id": None,
+            "created_at": "2026-08-01T00:00:00Z", "updated_at": "2026-09-19T00:00:00Z",
+        }], "orphans": [
+            {"source_id": "paper:old1", "title": "solid HHG spectroscopy",
+             "summary": "固体高次谐波 超快光谱 偏振控制",
+             "keywords": ["固态高次谐波", "HHG", "超快光谱", "偏振"]},
+            {"source_id": "paper:old2", "title": "quantum error correction",
+             "summary": "量子纠错码 容错计算", "keywords": ["量子纠错", "容错"]},
+        ]}
+        recycled = cl.recycle_orphans(registry)
+        self.assert_eq(recycled, 1, "主题匹配旧孤儿应回收")
+        self.assert_in("paper:old1", registry["clusters"][0]["member_source_ids"],
+                       "回收成员应入簇")
+        self.assert_eq(len(registry["orphans"]), 1, "不匹配孤儿保留")
+        self.assert_eq(registry["orphans"][0]["source_id"], "paper:old2", "不匹配者留池")
+
+    def _test_prune_keeps_core_theme_orphans(self):
+        """42 天清理豁免：强场相关孤儿保留标记，无关散料照删。"""
+        from weekend_pipeline import clusters as cl
+        from weekend_pipeline import input_jobs
+
+        old = "2026-07-01T00:00:00Z"  # 超 42 天（今天 09-20）
+        registry = {"clusters": [], "orphans": [
+            {"source_id": "paper:h", "title": "HHG in solids",
+             "summary": "固体高次谐波 强场驱动", "keywords": ["hhg"], "first_seen": old},
+            {"source_id": "paper:j", "title": "quantum error correction",
+             "summary": "量子纠错码 容错计算", "keywords": ["量子纠错"], "first_seen": old},
+        ]}
+        pruned = cl.prune_orphans(registry, keep_fn=input_jobs._is_core_theme_orphan)
+        self.assert_eq(pruned, 1, "仅无关散料被清理")
+        self.assert_eq(len(registry["orphans"]), 1, "强场孤儿保留")
+        self.assert_true(registry["orphans"][0].get("theme_protected"),
+                         "应标记 theme_protected")
+        self.assert_eq(registry["orphans"][0]["source_id"], "paper:h", "保留强场孤儿")
+
+
     def _test_supplementary_cross_week_members(self):
         """信息源挂载用簇内 member_summaries（跨周成员可挂载）。"""
         from weekend_pipeline import input_jobs
@@ -1086,6 +1159,9 @@ class InputClusteringTests(TestSuite):
         self._test_summary_text_channel_rescues_mismatch()
         self._test_dedup_threshold_allows_partial_overlap()
         self._test_distill_quality_gate_and_redistill()
+        self._test_leader_clustering_rescues_chain()
+        self._test_recycle_orphans_into_cluster()
+        self._test_prune_keeps_core_theme_orphans()
         self._test_supplementary_cross_week_members()
         self._test_merge_follower_grouping()
         self._test_enrich_heading_carries_cluster_tag()

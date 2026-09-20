@@ -330,21 +330,7 @@ def assign_summaries(
                 best_cluster = None
 
         if best_cluster is not None:
-            # 沿已有类融入：追加成员、合并关键词、刷新时间戳
-            # v6.9.18: member_summaries 补存 path——compose 的信息源
-            # 挂载以簇内成员自述为准（跨周可用），不再依赖当天 summaries
-            members = best_cluster.setdefault("member_source_ids", [])
-            if sid not in members:
-                members.append(sid)
-                best_cluster.setdefault("member_summaries", []).append({
-                    "source_id": sid,
-                    "title": item.get("title", ""),
-                    "summary": item.get("summary", ""),
-                    "keywords": item.get("keywords", []) or [],
-                    "path": item.get("path", ""),
-                })
-                _merge_keywords(best_cluster, item)
-                best_cluster["updated_at"] = now_utc()
+            _absorb_member(best_cluster, item)
             entry = {"cluster_id": best_cluster["cluster_id"], "source_id": sid, "score": round(best_score, 3)}
             if method != "jaccard":
                 entry["method"] = method
@@ -366,19 +352,51 @@ def assign_summaries(
     return {"assigned": assigned, "orphaned": orphaned}
 
 
+def _absorb_member(cluster: Dict[str, Any], item: Dict[str, Any]) -> None:
+    """成员吸收（assign_summaries / recycle_orphans 共用）。
+
+    沿已有类融入：追加成员、合并关键词、刷新时间戳。
+    v6.9.18: member_summaries 补存 path——compose 的信息源挂载以
+    簇内成员自述为准（跨周可用），不再依赖当天 summaries。
+    """
+    members = cluster.setdefault("member_source_ids", [])
+    sid = item.get("source_id", "")
+    if sid and sid not in members:
+        members.append(sid)
+        cluster.setdefault("member_summaries", []).append({
+            "source_id": sid,
+            "title": item.get("title", ""),
+            "summary": item.get("summary", ""),
+            "keywords": item.get("keywords", []) or [],
+            "path": item.get("path", ""),
+        })
+        _merge_keywords(cluster, item)
+        cluster["updated_at"] = now_utc()
+
+
+# v6.10.29: 领袖优先聚团规模防护——孤儿池超此规模退回首种子模式，
+# 防度数计算的 O(n²) 相似度成本失控（567 孤儿 ≈ 90s，可接受）
+MAX_LEADER_SEARCH = 800
+
+
 def form_new_clusters(
     registry: Dict[str, Any],
     threshold: float = FORM_CLUSTER_SIM_THRESHOLD,
     min_members: int = MIN_CLUSTER_MEMBERS,
 ) -> List[Dict[str, Any]]:
-    """从 orphans 中聚团成新簇（贪心种子法）。
+    """从 orphans 中聚团成新簇（领袖优先 + 组内生长）。
 
-    规则：取首个 orphan 为种子，吸走所有与种子相似 ≥threshold 的
-    orphan 成团；团规模 ≥min_members 才开新簇，其余留 orphans。
-    新簇需与全部已有簇（含 linked/closed）查重——与已有簇过近的
-    团不开新簇，成员退回 orphans（防止换皮重开）。
-    v6.9.18: 簇标题用团内高频关键词拼接（旧实现拿种子论文标题当
-    主题名，既不是主题也无法跨语言）；簇 ID uuid 防碰撞。
+    v6.10.29: 原"首种子贪心"对弥散簇失配——团内成员两两相似但首条
+    orphan 只与部分成员相似时，首种子吸不满 3 篇就退场，链式簇
+    （A~B~C 而 A≁C）永远聚不起来（实测 567 孤儿仅聚 2 簇，386 条
+    强场相关散料滞留 42 天清理线前）。改进：
+    ① 领袖优先：每轮取度数（与其余 orphan 相似 ≥threshold 的数量）
+       最高者当种子，顺序无关；② 组内生长：吸收与组内**任一**成员
+       相似 ≥threshold 的 orphan 直至收敛，链式簇也能成团；
+    ③ 规模防护：孤儿池 > MAX_LEADER_SEARCH 时退回首种子模式防失控。
+    其余规则不变：团规模 ≥min_members 才开新簇；新簇需与全部已有
+    簇（含 linked/closed）查重，过近不开（防换皮重开，成员退回）。
+    v6.9.18: 簇标题用团内高频关键词拼接；簇 ID uuid 防碰撞。
     """
     orphans: List[Dict[str, Any]] = registry.get("orphans", [])
     all_clusters = registry.get("clusters", [])
@@ -387,22 +405,45 @@ def form_new_clusters(
     deferred: List[Dict[str, Any]] = []  # 已当过种子或查重退回的，本轮不再当种子
     existing_ids = {c.get("cluster_id") for c in all_clusters}
 
-    while remaining:
-        seed = remaining.pop(0)
-        group = [seed]
-        rest: List[Dict[str, Any]] = []
-        for o in remaining:
-            if item_similarity(seed, o) >= threshold:
-                group.append(o)
-            else:
-                rest.append(o)
-        remaining = rest  # 未被吸走的可继续当后续种子
+    while len(remaining) >= min_members:
+        if len(remaining) > MAX_LEADER_SEARCH:
+            # 规模防护：首种子模式（原行为，O(n)）
+            seed = remaining.pop(0)
+            group = [seed] + [o for o in remaining if item_similarity(seed, o) >= threshold]
+            remaining = [o for o in remaining if item_similarity(seed, o) < threshold]
+        else:
+            # 领袖优先：度数最高者当种子（并列取先出现，确定性）
+            best_i, best_d = -1, -1
+            for i in range(len(remaining)):
+                d = sum(
+                    1 for j in range(len(remaining))
+                    if i != j and item_similarity(remaining[i], remaining[j]) >= threshold
+                )
+                if d > best_d:
+                    best_d, best_i = d, i
+            if best_d < min_members - 1:
+                # 最连通领袖都凑不满 3 篇 → 池内不存在可聚团，收尾
+                deferred.extend(remaining)
+                remaining = []
+                break
+            seed = remaining.pop(best_i)
+            # 组内生长：吸收与组内任一成员相似 ≥threshold 的 orphan 直至收敛
+            group = [seed]
+            changed = True
+            while changed:
+                changed = False
+                rest: List[Dict[str, Any]] = []
+                for o in remaining:
+                    if any(item_similarity(o, m) >= threshold for m in group):
+                        group.append(o)
+                        changed = True
+                    else:
+                        rest.append(o)
+                remaining = rest
 
         if len(group) < min_members:
-            # 单篇不成簇：种子本轮已试过 → deferred；其余成员放回
-            # remaining 等待与别的种子聚团（否则成员会静默丢失）
-            deferred.append(seed)
-            remaining.extend(group[1:])
+            # 单篇不成簇：本轮已试过 → deferred（不静默丢失）
+            deferred.extend(group)
             continue
 
         # 与全部已有簇查重（防换皮重开；关键词 overlap 口径与归簇一致）。
@@ -458,15 +499,77 @@ def form_new_clusters(
 # ---------------------------------------------------------------------------
 
 
-def prune_orphans(registry: Dict[str, Any], max_age_days: int = ORPHAN_MAX_AGE_DAYS) -> int:
-    """丢弃超龄 orphan（一直凑不成簇的散料，避免无限堆积）。"""
+def prune_orphans(
+    registry: Dict[str, Any],
+    max_age_days: int = ORPHAN_MAX_AGE_DAYS,
+    keep_fn=None,
+) -> int:
+    """丢弃超龄 orphan（一直凑不成簇的散料，避免无限堆积）。
+
+    v6.10.29: 强场相关孤儿豁免——keep_fn(o) 为真的超龄 orphan 保留
+    并标记 theme_protected。背景：孤儿池 348 条处于 28-42 天濒临清理
+    窗口，其中 267 条命中强场/超快核心范式（HHG 光源、阿秒计量、
+    Berry 相光学）——纯聚类失配的散料不是垃圾，是未来成簇/课题的
+    候选素材（form_new_clusters 与 recycle_orphans 每周末对整个池
+    重跑，超龄保留不阻断继续参与聚类）。仅核心范式豁免，其余超龄
+    照常清理（防无限堆积的初衷不变）。
+    """
     cutoff = (datetime.now(timezone.utc) - timedelta(days=max_age_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     before = len(registry.get("orphans", []))
-    registry["orphans"] = [
-        o for o in registry.get("orphans", [])
-        if o.get("first_seen", "") >= cutoff
-    ]
-    return before - len(registry["orphans"])
+    kept: List[Dict[str, Any]] = []
+    for o in registry.get("orphans", []):
+        if o.get("first_seen", "") >= cutoff:
+            kept.append(o)
+            continue
+        if keep_fn is not None and keep_fn(o):
+            o["theme_protected"] = True
+            kept.append(o)
+    registry["orphans"] = kept
+    return before - len(kept)
+
+
+def recycle_orphans(registry: Dict[str, Any], threshold: float = ASSIGN_SIM_THRESHOLD) -> int:
+    """孤儿回收（v6.10.29）：聚团后剩余孤儿与全部 open 簇二次匹配。
+
+    背景：旧孤儿从未参与增量归簇——assign_summaries 只处理当轮摘要，
+    form_new_clusters 只在孤儿互相之间配对，跨轮孤儿与已有簇（含本轮
+    新簇）之间没有匹配通道。09-19 实测 R27 十条新料归簇失败全落
+    orphans、orphans 膨胀至 567 且 320 条逼近 42 天清理线，其中 386 条
+    命中强场/超快核心范式（HHG 光源、阿秒计量、Berry 相光学）——纯
+    聚类算法失配导致的散料，不是知识本身无价值。
+
+    本 pass 在 form_new_clusters 之后执行：新簇已入注册表，剩余孤儿
+    与全部 open 簇按 ASSIGN_SIM_THRESHOLD（0.22）取最高分回收，零 LLM、
+    确定性（与 assign_summaries 同口径，不引入新的仲裁成本）。被回收
+    孤儿从池中移除（免于本轮 42 天清理），吸收沿用 _absorb_member
+    （成员/关键词/时间戳同步），簇的提炼闭环会随蒸馏轮补知识卡。
+
+    Args:
+        registry: 簇注册表（form_new_clusters 已更新 orphans 与 clusters）
+        threshold: 回收相似度门槛（默认与归簇一致 0.22）
+
+    Returns:
+        回收的孤儿数量
+    """
+    open_clusters = [c for c in registry.get("clusters", []) if c.get("status") == CLUSTER_OPEN]
+    if not open_clusters:
+        return 0
+    remaining: List[Dict[str, Any]] = registry.get("orphans", [])
+    kept: List[Dict[str, Any]] = []
+    recycled = 0
+    for o in remaining:
+        best_c, best_s = None, 0.0
+        for c in open_clusters:
+            s = summary_similarity(o, c)
+            if s > best_s:
+                best_s, best_c = s, c
+        if best_c is not None and best_s >= threshold:
+            _absorb_member(best_c, o)
+            recycled += 1
+        else:
+            kept.append(o)
+    registry["orphans"] = kept
+    return recycled
 
 
 def close_stale_clusters(registry: Dict[str, Any], stale_weeks: int = CLUSTER_STALE_WEEKS) -> Dict[str, Any]:

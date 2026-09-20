@@ -425,6 +425,14 @@ def _llm_assign_arbiter(item: Dict[str, Any], cluster: Dict[str, Any], score: fl
         return False
 
 
+def _is_core_theme_orphan(o: Dict[str, Any]) -> bool:
+    """孤儿是否命中强场/超快核心范式（v6.10.29 清理豁免判据）。"""
+    from .sources import core_theme_hit
+
+    text = (o.get("title", "") + " " + o.get("summary", ""))[:3000]
+    return core_theme_hit(text) is not None
+
+
 def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
     """增量归簇：本周摘要沿已有 open 簇融入，孤篇挂 orphans 等凑簇。
 
@@ -440,6 +448,7 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         form_new_clusters,
         load_clusters,
         prune_orphans,
+        recycle_orphans,
         save_clusters,
     )
 
@@ -458,7 +467,14 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
     result = assign_summaries(summaries, registry, llm_arbiter=_llm_assign_arbiter)
     llm_assigned = sum(1 for a in result["assigned"] if a.get("method") == "llm")
     formed = form_new_clusters(registry)
-    pruned = prune_orphans(registry)
+    # v6.10.29: 孤儿回收——聚团后剩余孤儿与（含新簇的）全部 open 簇
+    # 二次匹配，旧孤儿获得沿已有类融入的机会（否则 42 天清理=知识流失）
+    recycled = recycle_orphans(registry)
+    # v6.10.29: 强场相关孤儿豁免 42 天清理（keep_fn 真 → theme_protected）
+    pruned = prune_orphans(registry, keep_fn=_is_core_theme_orphan)
+    theme_protected = sum(
+        1 for o in registry.get("orphans", []) if o.get("theme_protected")
+    )
     stale = close_stale_clusters(registry)
     save_clusters(registry)
 
@@ -492,6 +508,7 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
             {"cluster_id": c["cluster_id"], "title": c["title"], "members": len(c["member_source_ids"])}
             for c in formed
         ],
+        "orphan_recycled": recycled,
     })
 
     return {
@@ -500,7 +517,9 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         "assigned_via_llm": llm_assigned,
         "orphaned": len(result["orphaned"]),
         "new_clusters": len(formed),
+        "orphan_recycled": recycled,
         "orphan_pruned": pruned,
+        "orphan_theme_protected": theme_protected,
         "stale_closed": stale["closed"],
         "stale_protected": stale["protected"],
         "total_open_clusters": sum(
