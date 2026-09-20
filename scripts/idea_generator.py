@@ -258,7 +258,13 @@ def identify_gaps(materials: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def _build_idea_prompt(materials: Dict[str, Any], gaps: List[Dict[str, Any]]) -> str:
-    """构建生成研究设想的 prompt。"""
+    """构建生成研究设想的 prompt。
+
+    v6.10.31: 注入 research-proposal 技能六模块模板——新增 route
+    （技术路线分步）/ validation（验证方案）/ comparison（与参考工作
+    的区别）三个字段，content 强制方法具体化（禁止模糊表述），
+    comparison 强制增量贡献/边界界定/依赖关系，防"换皮课题"。
+    """
     briefing_text = "\n\n".join(b["text"][:800] for b in materials.get("briefings", [])[:2])
     paper_text = "\n\n".join(
         f"- {p.get('title', '')}: {p.get('abstract', '')[:200]}"
@@ -279,20 +285,71 @@ def _build_idea_prompt(materials: Dict[str, Any], gaps: List[Dict[str, Any]]) ->
 
 要求每个设想包含以下字段，输出为 JSON 数组：
 - title: 课题标题（具体、准确）
-- background: 研究背景和动机（100-200 字）
+- background: 研究背景和动机（100-200 字，需点明核心科学问题）
 - gap: 现存研究空白或瓶颈（100 字以内）
-- content: 拟开展研究内容（2-4 条）
-- approach: 拟采用技术路线（简明）
+- content: 拟开展研究内容（2-4 条，每条必须具体到方法/材料/体系，
+  如"基于时间分辨HHG光谱测量..."；禁止"利用超快测量技术"这类模糊表述）
+- route: 技术路线分步（2-4 条，每条一步，含具体方法名与最后一步验证）
+- validation: 验证方案（如何验证预期结果正确性 + 可能的替代解释及排除方法）
+- approach: 拟采用技术路线（一句话概述，与 route 一致）
 - innovations: 创新点（2-3 条）
+- comparison: 与参考工作的区别（核心模块，JSON 对象）：
+{{
+    "core_refs": ["具体文献标题（必须来自上述输入材料，作者/期刊真实可查）"],
+    "table": [{{"dimension": "体系/物理量/调控手段/理论深度",
+               "existing": "已有工作做法", "ours": "本设想做法"}}],
+    "increment": ["增量贡献 2-3 条（相对已有工作新在哪里）"],
+    "boundary": ["不涉及什么/研究限制（避免过度承诺）"],
+    "depends": ["实现依赖哪些已有工作"]
+}}
 - sources: 来源文献/简报列表（每条含 title 和 source_type: briefing/paper/capture/wiki）
 - keywords: 用于与现有课题对比的关键词列表（中英文术语）
 
 注意：
 1. 只生成基于上述材料可支撑的研究设想，不要杜撰。
-2. 每个设想的 sources 必须具体对应到输入材料中的文献或简报。
-3. 如果近期材料不足以支撑新课题，返回空数组 []。
+2. 每个设想的 sources 必须具体对应到输入材料中的文献或简报，
+   comparison.core_refs 同样只能引用输入材料中出现过的文献。
+3. 增量贡献必须清晰：如果与已有工作区别只在换材料/换体系而科学问题
+   相同，就不算新课题，宁可不生成。
+4. 如果近期材料不足以支撑新课题，返回空数组 []。
 """
     return user_prompt
+
+
+def _coerce_idea_fields(idea: Dict[str, Any]) -> Dict[str, Any]:
+    """v6.10.31: 清洗六模块模板新增字段（route/validation/comparison）。
+
+    LLM 输出形状不可信：route 可能是整段字符串（拆分为条目）、
+    comparison 可能缺子键或形状错误。清洗后缺失字段置空值，下游
+    （dossier 生成/人读 brief）按"字段存在但可能为空"处理。
+    """
+    route = idea.get("route")
+    if isinstance(route, str):
+        route = [s.strip() for s in re.split(r"[\n；;]|步骤[一二三四1-4]：", route) if len(s.strip()) >= 6]
+    elif not isinstance(route, list):
+        route = []
+    idea["route"] = [str(r)[:300] for r in route if r][:6]
+
+    validation = idea.get("validation")
+    idea["validation"] = str(validation)[:800] if isinstance(validation, str) else ""
+
+    comp = idea.get("comparison")
+    if not isinstance(comp, dict):
+        comp = {}
+    table = [
+        {"dimension": str(t.get("dimension", ""))[:60],
+         "existing": str(t.get("existing", ""))[:300],
+         "ours": str(t.get("ours", ""))[:300]}
+        for t in (comp.get("table") or []) if isinstance(t, dict) and t.get("dimension")
+    ][:6]
+    idea["comparison"] = {
+        "core_refs": [str(r)[:200] for r in (comp.get("core_refs") or []) if r][:6],
+        "table": table,
+        "increment": [str(i)[:300] for i in (comp.get("increment") or []) if i][:5],
+        "boundary": [str(b)[:200] for b in (comp.get("boundary") or []) if b][:5],
+        "depends": [str(d)[:200] for d in (comp.get("depends") or []) if d][:5],
+    }
+    return idea
 
 
 def generate_research_ideas(materials: Dict[str, Any], gaps: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -304,6 +361,9 @@ def generate_research_ideas(materials: Dict[str, Any], gaps: List[Dict[str, Any]
     system_prompt = (
         "你是林赛（Lin Sai），一位擅长从文献和讨论中提炼研究方向的物理学家。"
         "你的任务是基于可靠来源生成结构化研究设想，不杜撰、不夸大。"
+        "每个设想必须说清：具体方法（禁止模糊表述）、分步技术路线、验证方案、"
+        "以及与参考工作的区别（增量贡献/边界界定/依赖关系）——"
+        "只换材料不换科学问题的不算新课题。"
     )
     user_prompt = _build_idea_prompt(materials, gaps)
 
@@ -335,6 +395,7 @@ def generate_research_ideas(materials: Dict[str, Any], gaps: List[Dict[str, Any]
         idea["generated_at"] = now_utc()
         idea["reliability"] = RELIABILITY_DERIVED
         idea["sources"] = idea.get("sources", [])
+        idea = _coerce_idea_fields(idea)
         cleaned.append(idea)
 
     return cleaned
@@ -590,6 +651,39 @@ def generate_idea_dossier(
             f"- 研究范式：{feasibility['mode']}",
             f"- {feasibility['note']}",
             "",
+        ]
+        # v6.10.31: 六模块模板增量展示——技术路线/验证方案/与参考工作的区别
+        route = idea.get("route") or []
+        if route:
+            lines += ["## 技术路线", ""]
+            lines += [f"{i+1}. {r}" for i, r in enumerate(route[:6])]
+            lines.append("")
+        validation = idea.get("validation") or ""
+        if validation:
+            lines += ["## 验证方案", "", validation[:500], ""]
+        comp = idea.get("comparison") or {}
+        if comp.get("table") or comp.get("increment"):
+            lines += ["## 与参考工作的区别", ""]
+            if comp.get("core_refs"):
+                lines.append("核心对比文献：")
+                lines += [f"- {r}" for r in comp["core_refs"][:6]]
+                lines.append("")
+            if comp.get("table"):
+                lines += ["| 维度 | 已有工作 | 本设想 |", "|------|---------|--------|"]
+                lines += [
+                    f"| {t['dimension']} | {t['existing']} | {t['ours']} |"
+                    for t in comp["table"]
+                ]
+                lines.append("")
+            if comp.get("increment"):
+                lines.append("增量贡献：")
+                lines += [f"- {i}" for i in comp["increment"][:5]]
+                lines.append("")
+            if comp.get("boundary"):
+                lines.append("边界界定：")
+                lines += [f"- {b}" for b in comp["boundary"][:5]]
+                lines.append("")
+        lines += [
             "## 背景（节选）",
             "",
             (idea.get("background", "") or "")[:600] or "（无背景文本）",
@@ -698,6 +792,8 @@ def expand_manual_idea(title: str, sketch: str, dry_run: bool = False) -> Dict[s
     system_prompt = (
         "你是林赛（Lin Sai），一位擅长把初步思路扩展为完整研究设想的物理学家。"
         "请基于用户给出的标题和粗略想法，补全研究设想的各个字段。"
+        "要求方法具体到名称（禁止'利用先进光学技术'类模糊表述）、技术路线分步、"
+        "给出验证方案，并明确与领域内已有工作的区别（增量贡献/边界界定/依赖关系）。"
     )
     user_prompt = f"""用户初步思路：
 标题：{title}
@@ -706,18 +802,30 @@ def expand_manual_idea(title: str, sketch: str, dry_run: bool = False) -> Dict[s
 请将其扩展为结构化研究设想，输出 JSON：
 {{
   "title": "...",
-  "background": "...",
+  "background": "...（点明核心科学问题）",
   "gap": "...",
-  "content": ["...", "..."],
-  "approach": "...",
-  "innovations": ["...", "..."],
+  "content": ["...（具体到方法/材料/体系）"],
+  "route": ["步骤一：...（具体方法）", "步骤二：...", "步骤三：...（验证）"],
+  "validation": "...（验证判据 + 替代解释排除）",
+  "approach": "...（一句话概述）",
+  "innovations": ["..."],
+  "comparison": {{
+    "core_refs": ["领域内代表性工作（真实存在，不确定则留空数组）"],
+    "table": [{{"dimension": "体系/物理量/调控手段", "existing": "已有做法", "ours": "本设想做法"}}],
+    "increment": ["增量贡献"],
+    "boundary": ["不涉及/限制"],
+    "depends": ["依赖的已有工作"]
+  }},
   "sources": [{{"title": "", "source_type": "user_input"}}],
   "keywords": ["..."]
 }}
 
 注意：
-1. 基于用户思路合理推演，但不要杜撰具体文献。
+1. 基于用户思路合理推演，但不要杜撰具体文献——comparison.core_refs
+   只列你确信真实存在的代表作，不确定就给空数组。
 2. sources 中第一条必须是 {{"title": "{title}", "source_type": "user_input"}}。
+3. 增量贡献必须相对已有工作说清"新在哪里"，只换材料不换科学问题
+   的要在 boundary 中如实说明。
 """
 
     ok, text, meta = llm_complete(system_prompt, user_prompt, timeout=120)
@@ -733,6 +841,7 @@ def expand_manual_idea(title: str, sketch: str, dry_run: bool = False) -> Dict[s
 
     idea["generated_at"] = now_utc()
     idea["reliability"] = RELIABILITY_DERIVED
+    idea = _coerce_idea_fields(idea)
 
     # 对比现有课题
     proposals = _load_existing_proposals()

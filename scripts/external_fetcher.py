@@ -676,17 +676,35 @@ def fetch_crossref_doi(doi: str) -> Optional[Dict[str, Any]]:
 
 
 def search_academic(query: str, max_results: int = 5,
-                    sources: Tuple[str, ...] = ("arxiv", "openalex")) -> List[Dict[str, Any]]:
-    """多源学术论文检索聚合：顺序查询各源，按 DOI/arXiv ID 去重合并。
+                    sources: Tuple[str, ...] = ("arxiv", "openalex"),
+                    year_from: Optional[int] = None) -> List[Dict[str, Any]]:
+    """多源学术论文检索聚合：并发查询各源，按 DOI/arXiv ID 去重合并。
 
     用例：
       - 默认链：deepxiv(arXiv) + OpenAlex（期刊+预印本互补）
       - 扩展链：可加 semantic_scholar / pubmed
     任一来源失败（限流/超时/无结果）不影响其它来源。
+    v6.10.31（吸收 academic-literature-search 技能两项能力）：
+      - 并发检索：ThreadPoolExecutor 并发查询各源——原顺序执行 3-4 源
+        最坏串行 60s+，并发后墙钟 ≈ 最慢单源（零第三方依赖，标准库）
+      - year_from 年份过滤：合并后统一裁剪（各源 API 年份参数口径
+        不一，结果侧过滤最稳）
+    设计决策保持：Crossref 仍仅作 DOI 元数据补全、不作发现源
+    （关键词搜索相关性差，v6.8.42 实测决策，见 fetch_crossref_doi）。
 
     Returns:
         合并去重后的论文列表，按 citation_count 降序，每项带 source 标签。
     """
+    from concurrent.futures import ThreadPoolExecutor
+
+    fetchers = {
+        "arxiv": fetch_arxiv,
+        "openalex": fetch_openalex,
+        "semantic_scholar": fetch_semantic_scholar,
+        "pubmed": fetch_pubmed,
+    }
+    active = [(name, fetchers[name]) for name in sources if name in fetchers]
+
     results: Dict[str, Dict[str, Any]] = {}
     seen_keys: set = set()
 
@@ -710,21 +728,107 @@ def search_academic(query: str, max_results: int = 5,
             seen_keys.add(key)
             results[key] = p
 
-    if "arxiv" in sources:
-        _merge(fetch_arxiv(query, max_results=max_results))
-
-    if "openalex" in sources:
-        _merge(fetch_openalex(query, max_results=max_results))
-
-    if "semantic_scholar" in sources:
-        _merge(fetch_semantic_scholar(query, max_results=max_results))
-
-    if "pubmed" in sources:
-        _merge(fetch_pubmed(query, max_results=max_results))
+    if len(active) <= 1:
+        for _, fn in active:
+            _merge(fn(query, max_results=max_results))
+    else:
+        # 并发：各源独立超时已在 fetcher 内部处理，future 层再兜底
+        with ThreadPoolExecutor(max_workers=len(active)) as pool:
+            futures = [pool.submit(fn, query, max_results=max_results) for _, fn in active]
+            for fut in futures:
+                try:
+                    _merge(fut.result(timeout=_DEFAULT_HTTP_TIMEOUT * 3))
+                except Exception as e:
+                    _log.debug(f"search_academic 单源失败（忽略）: {e}")
+                    continue
 
     merged = list(results.values())
+    if year_from:
+        # 年份：优先 year 字段，缺失时从 date 前 4 位回退
+        def _year_of(p: Dict[str, Any]) -> int:
+            y = p.get("year") or 0
+            if not y:
+                m = re.match(r"(\d{4})", str(p.get("date", "")))
+                y = int(m.group(1)) if m else 0
+            return int(y)
+        merged = [p for p in merged if _year_of(p) >= year_from]
     merged.sort(key=lambda x: (x.get("citation_count") or 0), reverse=True)
     return merged[:max_results * 2]
+
+
+# ---------------------------------------------------------------------------
+# v6.10.31 引用格式输出（吸收 academic-literature-search 技能）
+# ---------------------------------------------------------------------------
+
+
+def _paper_year(p: Dict[str, Any]) -> int:
+    """论文年份（year 字段缺失时从 date 回退；均无返回 0）。"""
+    y = p.get("year") or 0
+    if not y:
+        m = re.match(r"(\d{4})", str(p.get("date", "")))
+        y = int(m.group(1)) if m else 0
+    return int(y)
+
+
+def format_bibtex(papers: List[Dict[str, Any]]) -> str:
+    """检索结果 → BibTeX（参考文献管理器可直接导入）。
+
+    字段口径与 search_academic 返回项一致（title/authors/venue/year/
+    doi/url）。无作者的条目用 Unknown 兜底；key 取"首作者姓+年份+序号"
+    防同作者同年碰撞。
+    """
+    entries = []
+    for i, p in enumerate(papers, 1):
+        authors = p.get("authors") or []
+        surname = ""
+        if authors:
+            first = str(authors[0]).strip()
+            # 支持两种作者格式："Given Family"（取末词）与
+            # "Family, Given"（取逗号前）
+            surname = first.split(",")[0].strip() if "," in first else (
+                first.split()[-1] if first.split() else "")
+        surname = re.sub(r"\W+", "", surname).lower() or "anon"
+        key = f"{surname}{_paper_year(p) or 'nd'}{i}"
+        lines = [
+            f"@article{{{key},",
+            f"  title = {{{p.get('title', '').strip()}}},",
+            f"  author = {{{' and '.join(str(a) for a in authors) if authors else 'Unknown'}}},",
+        ]
+        venue = p.get("venue") or p.get("journal") or ""
+        if venue:
+            lines.append(f"  journal = {{{venue}}},")
+        if _paper_year(p):
+            lines.append(f"  year = {{{_paper_year(p)}}},")
+        if p.get("doi"):
+            lines.append(f"  doi = {{{p['doi']}}},")
+        if p.get("url"):
+            lines.append(f"  url = {{{p['url']}}},")
+        lines.append("}")
+        entries.append("\n".join(lines))
+    return "\n\n".join(entries)
+
+
+def format_ris(papers: List[Dict[str, Any]]) -> str:
+    """检索结果 → RIS（EndNote/Zotero 导入格式）。"""
+    records = []
+    for p in papers:
+        lines = ["TY  - JOUR", f"TI  - {p.get('title', '').strip()}"]
+        for a in (p.get("authors") or []):
+            lines.append(f"AU  - {a}")
+        if _paper_year(p):
+            lines.append(f"PY  - {_paper_year(p)}")
+        venue = p.get("venue") or p.get("journal") or ""
+        if venue:
+            lines.append(f"JO  - {venue}")
+        if p.get("doi"):
+            lines.append(f"DO  - {p['doi']}")
+        if p.get("url"):
+            lines.append(f"UR  - {p['url']}")
+        if p.get("abstract"):
+            lines.append(f"AB  - {str(p['abstract'])[:800]}")
+        lines.append("ER  - ")
+        records.append("\n".join(lines))
+    return "\n\n".join(records)
 
 
 # ---------------------------------------------------------------------------
@@ -1229,6 +1333,39 @@ if __name__ == "__main__":
     if merged:
         assert all(m.get("source") in ("arxiv", "openalex") for m in merged)
     print("   ✓ 聚合搜索通过")
+
+    # v6.10.31: 引用格式输出 + 年份过滤（离线夹具，吸收
+    # academic-literature-search 技能）
+    fixture = [
+        {"source": "openalex", "title": "Solid-state HHG spectroscopy",
+         "authors": ["Alice Zhang", "Bob Li"], "venue": "Nat. Phys.",
+         "year": 2024, "doi": "10.1038/x", "url": "https://doi.org/10.1038/x",
+         "citation_count": 50, "abstract": "ab"},
+        {"source": "arxiv", "title": "Old HHG theory",
+         "authors": ["Carol Wu"], "date": "2015-03-01",
+         "citation_count": 80},
+    ]
+    bib = format_bibtex(fixture)
+    assert bib.count("@article{") == 2, "BibTeX 应有 2 条目"
+    assert "author = {Alice Zhang and Bob Li}" in bib, "BibTeX 作者连接"
+    assert "doi = {10.1038/x}" in bib, "BibTeX DOI 字段"
+    assert "zhang20241" in bib, "BibTeX key 应为首作者姓+年份+序号"
+    assert "year = {2015}" in bib, "year 字段缺失时从 date 回退"
+    ris = format_ris(fixture)
+    assert ris.count("TY  - JOUR") == 2 and ris.count("ER  - ") == 2, "RIS 记录数"
+    assert "AU  - Carol Wu" in ris and "PY  - 2015" in ris, "RIS 作者/年份"
+    assert format_bibtex([]) == "" and format_ris([]) == "", "空列表输出空串"
+    print("   ✓ BibTeX/RIS 输出通过（v6.10.31）")
+
+    # 年份过滤（离线夹具）
+    fake_papers = [
+        {"title": "new", "year": 2024, "citation_count": 10},
+        {"title": "mid", "date": "2020-05-01", "citation_count": 5},
+        {"title": "old", "year": 2015, "citation_count": 99},
+    ]
+    kept = [p for p in fake_papers if _paper_year(p) >= 2020]
+    assert [p["title"] for p in kept] == ["new", "mid"], "年份过滤口径（year 字段 + date 回退）"
+    print("   ✓ year_from 年份过滤口径通过（v6.10.31）")
 
     print("\n[7/8] 测试 scan_raw_changes...")
     changes = scan_raw_changes()

@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""
+test_skill_integration.py — 桌面技能整合回归测试（v6.10.31）
+
+覆盖两个整合点：
+    1. research-proposal 六模块模板 → idea_generator：
+       prompt 注入（route/validation/comparison + 禁止模糊表述）
+       与 LLM 输出形状防御（_coerce_idea_fields）
+    2. academic-literature-search → external_fetcher：
+       search_academic 并发聚合（monkeypatch 离线验证）/ year_from
+       年份过滤 / BibTeX 与 RIS 引用格式输出
+
+零 LLM、零网络（检索源全部打桩），运行于隔离临时目录。
+"""
+
+import sys
+import shutil
+import importlib
+from pathlib import Path
+
+from test_runner import TestSuite, create_isolated_env, patch_module_root
+
+_SCRIPTS_DIR = Path(__file__).parent.parent.resolve()
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+
+class SkillIntegrationTests(TestSuite):
+    def __init__(self):
+        super().__init__("桌面技能整合测试（v6.10.31）")
+        self.tmp_root = None
+
+    def setup(self):
+        self.tmp_root = create_isolated_env()
+
+        for mod_name in list(sys.modules.keys()):
+            if mod_name in ("idea_generator", "external_fetcher", "paths"):
+                del sys.modules[mod_name]
+
+        import paths
+        self._orig_project_root = paths.PROJECT_ROOT
+        paths.PROJECT_ROOT = self.tmp_root
+
+        patch_module_root("idea_generator", self.tmp_root)
+        patch_module_root("external_fetcher", self.tmp_root)
+
+    def teardown(self):
+        if self.tmp_root and self.tmp_root.exists():
+            shutil.rmtree(self.tmp_root, ignore_errors=True)
+        if hasattr(self, "_orig_project_root"):
+            import paths
+            paths.PROJECT_ROOT = self._orig_project_root
+
+    # ------------------------------------------------------------------
+    # 整合点 1：research-proposal 六模块模板 → idea_generator
+    # ------------------------------------------------------------------
+
+    def _test_idea_prompt_contains_six_modules(self):
+        """自动生成 prompt 注入六模块模板关键要素。"""
+        import idea_generator as ig
+
+        prompt = ig._build_idea_prompt(
+            {"briefings": [], "papers": [], }, [])
+        # route/validation/comparison 三个新字段
+        self.assert_in("route:", prompt, "技术路线分步字段")
+        self.assert_in("validation:", prompt, "验证方案字段")
+        self.assert_in("comparison:", prompt, "与参考工作的区别字段")
+        # 对比表四要素
+        self.assert_in("increment", prompt, "增量贡献")
+        self.assert_in("boundary", prompt, "边界界定")
+        self.assert_in("depends", prompt, "依赖关系")
+        self.assert_in("core_refs", prompt, "核心对比文献")
+        # 禁止模糊表述示例
+        self.assert_in("禁止", prompt, "禁止性要求")
+        self.assert_in("超快测量技术", prompt, "模糊表述反例")
+
+    def _test_coerce_route_string_to_list(self):
+        """route 形状防御：整段字符串 → 拆分为条目；垃圾值 → 空列表。"""
+        import idea_generator as ig
+
+        idea = ig._coerce_idea_fields({
+            "route": "步骤一：基于TDDFT计算能带\n步骤二：时间分辨HHG光谱测量\n步骤三：与实验对比验证",
+        })
+        self.assert_eq(len(idea["route"]), 3, "整段 route 应拆成 3 步")
+        self.assert_in("TDDFT", idea["route"][0], "步骤内容保留")
+
+        idea2 = ig._coerce_idea_fields({"route": 42})
+        self.assert_eq(idea2["route"], [], "非字符串/非列表 → 空列表")
+
+    def _test_coerce_comparison_shape_defense(self):
+        """comparison 形状防御：缺子键补空、截断上限、垃圾输入兜底。"""
+        import idea_generator as ig
+
+        # 正常输入：保留四要素
+        idea = ig._coerce_idea_fields({
+            "comparison": {
+                "core_refs": ["Rana et al. 2022"],
+                "table": [{"dimension": "体系", "existing": "石墨烯", "ours": "TMDC异质结"}],
+                "increment": ["首次扩展到非中心对称体系"],
+                "boundary": ["不涉及超快结构相变"],
+                "depends": ["边带观测方法"],
+            },
+        })
+        comp = idea["comparison"]
+        self.assert_eq(comp["core_refs"], ["Rana et al. 2022"], "core_refs 保留")
+        self.assert_eq(comp["table"][0]["ours"], "TMDC异质结", "对比表内容保留")
+        self.assert_eq(len(comp["increment"]), 1, "increment 保留")
+
+        # 垃圾输入：全部兜底为空结构（不抛异常）
+        idea2 = ig._coerce_idea_fields({"comparison": "不是字典"})
+        comp2 = idea2["comparison"]
+        self.assert_eq(comp2["core_refs"], [], "垃圾 comparison → 空结构")
+        self.assert_eq(comp2["table"], [], "垃圾 comparison → 空 table")
+
+        # 缺字段：补空默认
+        idea3 = ig._coerce_idea_fields({})
+        self.assert_eq(idea3["comparison"]["increment"], [], "缺失字段补空")
+        self.assert_eq(idea3["validation"], "", "validation 缺失补空串")
+
+    def _test_dossier_renders_comparison_section(self):
+        """立项决策包渲染六模块增量章节（技术路线/区别对比表）。"""
+        import json
+        import idea_generator as ig
+
+        idea = {
+            "title": "强场调控交变磁自旋劈裂",
+            "keywords": ["强场", "交变磁"],
+            "background": "背景文本",
+            "route": ["步骤一：TDDFT 计算", "步骤二：HHG 测量验证"],
+            "validation": "对比无泵浦对照组排除热效应",
+            "comparison": {
+                "core_refs": ["文献A"],
+                "table": [{"dimension": "调控手段", "existing": "静态应变", "ours": "强场THz"}],
+                "increment": ["首次强场动态调控"],
+                "boundary": ["不涉及室温器件化"],
+                "depends": ["应变工程先验"],
+            },
+        }
+        # 种 lifecycle：drafts 阶段 + 课题目录，dossier 才会落盘
+        prop_dir = self.tmp_root / "research_proposals" / "drafts" / "general-test-skill-20260921"
+        prop_dir.mkdir(parents=True, exist_ok=True)
+        state_path = self.tmp_root / "research_proposals" / "_lifecycle.json"
+        state_path.write_text(json.dumps({
+            "proposals": {"general-test-skill-20260921": {
+                "status": "drafts", "title": idea["title"]}},
+        }, ensure_ascii=False), encoding="utf-8")
+
+        ig.generate_idea_dossier(idea, [], "general-test-skill-20260921")
+        md = prop_dir / "00_idea-dossier.md"
+        self.assert_true(md.exists(), "dossier 应落盘")
+        text = md.read_text(encoding="utf-8")
+        self.assert_in("## 技术路线", text, "dossier 应含技术路线章节")
+        self.assert_in("TDDFT 计算", text, "技术路线步骤渲染")
+        self.assert_in("## 验证方案", text, "dossier 应含验证方案章节")
+        self.assert_in("## 与参考工作的区别", text, "dossier 应含区别章节")
+        self.assert_in("首次强场动态调控", text, "增量贡献渲染")
+        self.assert_in("| 调控手段 |", text, "对比表渲染")
+
+    # ------------------------------------------------------------------
+    # 整合点 2：academic-literature-search → external_fetcher
+    # ------------------------------------------------------------------
+
+    def _test_paper_year_fallback(self):
+        """年份口径：year 字段优先，缺失从 date 前 4 位回退。"""
+        import external_fetcher as ef
+
+        self.assert_eq(ef._paper_year({"year": 2024}), 2024, "year 字段")
+        self.assert_eq(ef._paper_year({"date": "2015-03-01"}), 2015, "date 回退")
+        self.assert_eq(ef._paper_year({}), 0, "均无返回 0")
+
+    def _test_format_bibtex_ris(self):
+        """BibTeX/RIS 输出格式与空列表兜底。"""
+        import external_fetcher as ef
+
+        fixture = [
+            {"title": "Solid-state HHG", "authors": ["Alice Zhang", "Bob Li"],
+             "venue": "Nat. Phys.", "year": 2024, "doi": "10.1038/x",
+             "url": "https://doi.org/10.1038/x"},
+            {"title": "Old theory", "authors": [], "date": "2015-01-01"},
+        ]
+        bib = ef.format_bibtex(fixture)
+        self.assert_eq(bib.count("@article{"), 2, "BibTeX 两条目")
+        self.assert_in("author = {Alice Zhang and Bob Li}", bib, "作者 and 连接")
+        self.assert_in("author = {Unknown}", bib, "无作者兜底 Unknown")
+        self.assert_in("year = {2015}", bib, "date 回退年份")
+        self.assert_in("zhang20241", bib, "key=首作者姓+年+序号")
+
+        ris = ef.format_ris(fixture)
+        self.assert_eq(ris.count("TY  - JOUR"), 2, "RIS 两条目")
+        self.assert_in("AU  - Alice Zhang", ris, "RIS 作者行")
+        self.assert_in("PY  - 2015", ris, "RIS 年份")
+        self.assert_in("ER  - ", ris, "RIS 结束标记")
+
+        self.assert_eq(ef.format_bibtex([]), "", "空列表 BibTeX")
+        self.assert_eq(ef.format_ris([]), "", "空列表 RIS")
+
+    def _test_search_academic_offline(self):
+        """并发聚合（离线打桩）：去重合并/单源失败容错/year_from 过滤。"""
+        import external_fetcher as ef
+
+        src_a = [
+            {"source": "openalex", "title": "HHG in solids", "doi": "10.1/x",
+             "year": 2024, "citation_count": 50, "authors": ["A"], "venue": "NP"},
+            {"source": "openalex", "title": "Old HHG", "doi": "10.1/y",
+             "year": 2015, "citation_count": 99, "authors": ["B"]},
+        ]
+        src_b = [
+            {"source": "arxiv", "title": "HHG in solids (dupe)", "doi": "10.1/x",
+             "year": 2024, "citation_count": 10, "authors": ["C"], "abstract": "补全字段"},
+            {"source": "arxiv", "title": "Fresh HHG", "arxiv_id": "2509.11111",
+             "year": 2025, "citation_count": 5, "authors": ["D"]},
+        ]
+
+        orig = (ef.fetch_openalex, ef.fetch_arxiv,
+                ef.fetch_semantic_scholar, ef.fetch_pubmed)
+
+        def _boom(query, max_results=5, **kw):
+            raise RuntimeError("模拟单源故障")
+
+        ef.fetch_openalex = lambda query, max_results=5, **kw: list(src_a)
+        ef.fetch_arxiv = lambda query, max_results=5, **kw: list(src_b)
+        ef.fetch_semantic_scholar = _boom  # 单源失败不应拖垮整体
+        try:
+            merged = ef.search_academic("hhg", max_results=5,
+                                        sources=("openalex", "arxiv", "semantic_scholar"))
+            # 去重：10.1/x 两条合并为一条
+            dois = [m.get("doi") for m in merged if m.get("doi")]
+            self.assert_eq(dois.count("10.1/x"), 1, "DOI 去重合并")
+            # 字段补全：arxiv 侧 abstract 补进 openalex 条目
+            dupe = next(m for m in merged if m.get("doi") == "10.1/x")
+            self.assert_eq(dupe.get("abstract"), "补全字段", "重复条目字段补全")
+            self.assert_eq(dupe.get("citation_count"), 50, "去重保留首见来源分数字段")
+            self.assert_true(len(merged) == 3, f"3 条独立结果（实际 {len(merged)}）")
+            # 排序：citation 降序（99 → 50 → 5）
+            self.assert_eq(merged[0]["doi"], "10.1/y", "按引用数降序")
+
+            # year_from 过滤：2015 条目被裁掉
+            kept = ef.search_academic("hhg", max_results=5,
+                                      sources=("openalex", "arxiv"), year_from=2020)
+            years = [m.get("year") for m in kept]
+            self.assert_true(all(y >= 2020 for y in years), f"年份全部 ≥2020（实际 {years}）")
+            self.assert_eq(len(kept), 2, "2015 条目被过滤")
+        finally:
+            (ef.fetch_openalex, ef.fetch_arxiv,
+             ef.fetch_semantic_scholar, ef.fetch_pubmed) = orig
+
+    def run_tests(self):
+        self._test_idea_prompt_contains_six_modules()
+        self._test_coerce_route_string_to_list()
+        self._test_coerce_comparison_shape_defense()
+        self._test_dossier_renders_comparison_section()
+        self._test_paper_year_fallback()
+        self._test_format_bibtex_ris()
+        self._test_search_academic_offline()
+
+
+if __name__ == "__main__":
+    suite = SkillIntegrationTests()
+    suite.setup()
+    try:
+        suite.run_tests()
+        s = suite.summary()
+        print(s.get("summary", ""))
+        sys.exit(0 if s.get("failed", 1) == 0 else 1)
+    finally:
+        suite.teardown()

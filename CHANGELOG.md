@@ -1,5 +1,14 @@
 # 变更记录
 
+## v6.10.31 - 2026-09-21 桌面技能整合：research-proposal 六模块模板 + academic-literature-search 检索能力
+
+- 背景：用户提供桌面两个 OpenClaw 技能包（`~/Desktop/research-proposal/` 六模块研究设想模板、`~/Desktop/academic-literature-search/` 多源文献检索 v2.0.0），指示按"模板注入 idea_generator prompt、检索能力并入 external_fetcher"方案整合进本项目。两者定位互补：前者提升设想生成质量（强制说清增量贡献，防"换皮课题"），后者提升检索吞吐与引用格式输出
+- 整合点 1 · 六模块模板（`idea_generator.py`）：`_build_idea_prompt`（自动生成）与 `expand_manual_idea`（手动扩展）注入新字段要求——`route`（技术路线分步）、`validation`（验证方案，含替代解释排除）、`comparison`（与参考工作的区别：core_refs 核心对比文献 + table 对比表 + increment 增量贡献 + boundary 边界界定 + depends 依赖关系）；content 强制方法具体化（"禁止'利用超快测量技术'类模糊表述，必须'基于时间分辨HHG光谱，测量…'"）；system prompt 增加"只换材料不换科学问题的不算新课题"红线。新增 `_coerce_idea_fields` 形状防御（route 整段字符串拆条目、comparison 垃圾输入兜底空结构、截断上限防 prompt 爆炸）；`generate_idea_dossier` 渲染技术路线/验证方案/与参考工作的区别三个新章节（对比表 Markdown 表格）
+- 整合点 2 · 检索能力（`external_fetcher.py`）：`search_academic` 由顺序查询改为 `ThreadPoolExecutor` 并发（标准库零依赖，3-4 源墙钟时间从串行叠加降为最慢单源）+ `year_from` 年份过滤（year 字段缺失从 date 前 4 位回退）；新增 `format_bibtex`/`format_ris` 引用格式输出（BibTeX key=首作者姓+年+序号，支持"Given Family"与"Family, Given"两种作者格式，无作者兜底 Unknown）；自检补 12 断言（离线夹具）
+- 设计决策保持：Crossref 仍仅作 DOI 元数据补全、不作关键词发现源（相关性差，v6.8.42 实测决策，见 `fetch_crossref_doi` 注释）；技能包的 aiohttp/pandas 第三方依赖不引入（本项目零依赖约束）
+- 测试：新建 `tests/test_skill_integration.py`（7 用例 47 断言：prompt 六模块要素注入、route/comparison 形状防御、dossier 新章节渲染、BibTeX/RIS 输出、search_academic 离线打桩验证去重合并/单源失败容错/year_from 过滤/引用数降序），注册进 `self_test.py --module` 清单；`self_test.py --module` 1799/1799 全量通过（v6.10.30 基线 1752 + 新增 47）；`external_fetcher.py` 自检全项通过（网络路径实测聚合 3 篇）
+- 更新 `VERSION` 文件 6.10.30 → 6.10.31
+
 ## v6.10.30 - 2026-09-20 输入端跨 UTC 午夜路由错位修复：compose 按 state 路径读 routes
 
 - 背景：用户报"输入端连续 2 次周末运行零研究设想（ideas-09-19/09-20 actions=0）"。排查 `routes-2026-09-19.json`（1 条 CrSb expansion 路由，07:41 写入）与 `ideas-2026-09-19.json`（04:20）时间线发现错位：R27 topic_match 在 UTC 09-19 23:41 写 `routes-2026-09-19.json`，compose 在 UTC 09-20 00:00:54 执行（20 分钟 worker 间隔跨过午夜），按 `now_utc()[:10]` 猜文件名读不存在的 `routes-2026-09-20.json` → 空路由 → ideas actions=0，CrSb expansion 路由滞留未消费、簇未标 linked
