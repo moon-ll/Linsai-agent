@@ -20,7 +20,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from test_runner import TestSuite, create_isolated_env  # noqa: E402
+from test_runner import (  # noqa: E402
+    TestSuite, create_isolated_env, patch_module_root,
+)
 
 
 class NegativeFeedbackGlobalRecoveryTest(TestSuite):
@@ -31,9 +33,29 @@ class NegativeFeedbackGlobalRecoveryTest(TestSuite):
         self._plan = None
         self._floor = None
         self._scoring = None
+        self.tmp_root = None
+        self._orig_project_root = None
 
     def setup(self):
-        create_isolated_env()
+        # v6.10.33: 补齐隔离——旧 setup 只调 create_isolated_env() 未接收返回值
+        # 且未重定向 proposal_lifecycle 根路径，第 10 节的
+        # ProposalLifecycle()._load_state()/_save_state() 直写真实生产
+        # research_proposals/_lifecycle.json（test-proposal-clear-nfa 残留
+        # 生产 optimizing 队列，09-21 实测被微调度器聚焦派发 2 个 job）。
+        self.tmp_root = create_isolated_env()
+        for mod_name in list(sys.modules.keys()):
+            if mod_name.startswith("proposal_lifecycle") or mod_name in ("paths",):
+                del sys.modules[mod_name]
+
+        import paths
+        self._orig_project_root = paths.PROJECT_ROOT
+        paths.PROJECT_ROOT = self.tmp_root
+
+        import proposal_lifecycle.constants as plc
+        plc.PROJECT_ROOT = self.tmp_root
+        plc.PROPOSALS_ROOT = self.tmp_root / "research_proposals"
+        patch_module_root("proposal_lifecycle", self.tmp_root)
+
         from lifecycle.utils import (
             NEG_FEEDBACK_GLOBAL_FLOOR,
             global_recovery_clear_plan,
@@ -45,7 +67,13 @@ class NegativeFeedbackGlobalRecoveryTest(TestSuite):
         self._scoring = scoring_mod
 
     def teardown(self):
-        pass
+        # 恢复真实根路径（防后续套件沿用隔离值）
+        if self._orig_project_root is not None:
+            import paths
+            paths.PROJECT_ROOT = self._orig_project_root
+        if self.tmp_root and self.tmp_root.exists():
+            import shutil
+            shutil.rmtree(self.tmp_root, ignore_errors=True)
 
     def _alert_state(self, reasons, **extra):
         state = {

@@ -1,5 +1,14 @@
 # 变更记录
 
+## v6.10.33 - 2026-09-21 测试写穿生产 lifecycle 修复：test-proposal-clear-nfa 残留清理 + 套件隔离补齐
+
+- 背景：09-21 00:00/00:05 微调度器两次聚焦 `test-proposal-clear-nfa` 并派发 job——该课题是 `test_negative_feedback_global_recovery.py` 第 10 节写入生产 `research_proposals/_lifecycle.json` 的测试残留（status=optimizing，无 title/created_at，26 个 job），09-16 首次写入起持续污染轮转队列（挤占真实课题窗口 + 浪费 LLM 配额），09-18 与 09-21 多次被派发。根因：套件 `setup()` 调 `create_isolated_env()` 未接收返回值、未重定向 `proposal_lifecycle` 根路径，第 10 节 `ProposalLifecycle()._load_state()/_save_state()` 直写真实 state——v6.9.54 的跨套件模块卫生防护不覆盖这种"套件自身直写"路径
+- 测试修复（`test_negative_feedback_global_recovery.py`）：setup 补齐标准隔离（tmp_root 接收 + `paths.PROJECT_ROOT` 重定向 + `proposal_lifecycle.constants.PROPOSALS_ROOT` 重定向 + `patch_module_root`），teardown 恢复真实根路径并清理临时目录（防后续套件沿用隔离值）；验证：单跑 16/16 通过，跑套件前后真实 `_lifecycle.json` 的测试课题条目逐字节一致（写入全部落在隔离目录）
+- 生产数据清理：加 `file_lock("proposal-lifecycle")` 删除 `test-proposal-clear-nfa`（备份 `_lifecycle.json.bak-test-pollution-20260921`），无文件目录残留（微调度器执行过的 job 均因"proposal 目录不存在"失败，未产生产物），剩余 9 个真实 optimizing 课题
+- 顺带确认（本次巡检）：链路周一 00:00 窗口正常开启（focus-slots 00:00-13:00/18:00-23:59），微调度器每 5 分钟运行，09-20 stuck 的两个课题 job 已被 repair 重置 pending（attempts=0），00:10 起聚焦 `general-mos2-20260905`（R5 rationale critic 正在执行，hermes 进程活跃）
+- 测试：`self_test.py --module` 1805/1805 全量通过
+- 更新 `VERSION` 文件 6.10.32 → 6.10.33
+
 ## v6.10.32 - 2026-09-21 优化链路检索环节对齐整合能力：references 时效过滤 + 三源并发 + BibTeX 副产物
 
 - 背景：v6.10.31 把 academic-literature-search 技能的检索能力整合进 `external_fetcher`（并发/year_from/BibTeX-RIS），但全自动优化链路的检索消费方（`proposal_lifecycle/optimize.py` 的 `_run_literature_searcher`，researcher 定向检索）仍停在旧口径（双源顺序、无年份过滤、无引用格式输出），用户指示相应更新
