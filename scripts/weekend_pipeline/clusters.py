@@ -270,6 +270,30 @@ def _merge_keywords(cluster: Dict[str, Any], item: Dict[str, Any], cap: int = 12
     cluster["keywords"] = existing[:cap]
 
 
+# v6.10.38: 吸收上限——linked 簇影子吸收防无限膨胀
+MAX_ABSORB_MEMBERS = 30
+
+
+def absorbable_clusters(registry: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """可吸收簇：open 簇 + 未超上限的 linked 簇（closed 排除）。
+
+    v6.10.38：linked 簇恢复吸收（"影子吸收"）——簇生命周期是"成簇→
+    当周路由→linked→死"，open 簇常态清零（09 月连续 4 周 assigned=0
+    实测），同主题新文献被开簇查重挡回孤儿池等 42 天清理=知识流失。
+    linked 簇新成员不触发重新路由，只作增量信息源。
+    """
+    out: List[Dict[str, Any]] = []
+    for c in registry.get("clusters", []):
+        if c.get("status") == CLUSTER_OPEN:
+            out.append(c)
+        elif (
+            c.get("status") == CLUSTER_LINKED
+            and len(c.get("member_source_ids") or []) < MAX_ABSORB_MEMBERS
+        ):
+            out.append(c)
+    return out
+
+
 def assign_summaries(
     summaries: List[Dict[str, Any]],
     registry: Dict[str, Any],
@@ -277,10 +301,15 @@ def assign_summaries(
     llm_arbiter=None,
     borderline_low: float = 0.12,
 ) -> Dict[str, Any]:
-    """把本周摘要增量归入已有 open 簇；未匹配的挂 orphans。
+    """把本周摘要增量归入可吸收簇（open + linked）；未匹配的挂 orphans。
 
-    防冗余核心：只与 open 簇匹配（linked/closed 簇已路由，重开无意义，
-    但保留在注册表供 topic_match 查重）。单条摘要可归多个簇时选最高分。
+    防冗余核心：closed 簇不吸收（已陈旧关闭）。v6.10.38 重大修正——
+    linked 簇恢复吸收（"影子吸收"）：旧口径只与 open 簇匹配，而簇的
+    生命周期是"成簇→当周路由→linked→死"，open 簇常态清零（09 月连续
+    4 周 assigned=0 实测），同主题新文献被开簇查重（防换皮）挡回孤儿
+    池等 42 天清理=系统性知识流失。linked 簇吸收的新成员不触发重新
+    路由，只作增量信息源（cluster_assign 侧挂载 supplementary）。
+    成员上限 MAX_ABSORB_MEMBERS 防无限膨胀。单条摘要可归多个簇时选最高分。
 
     v6.10.12: borderline LLM 仲裁层——纯 Jaccard 阈值 0.22 对跨术语语义
     相关的新文献系统性失配（实测 09-12/13 三天 assigned=0、50 条摘要全
@@ -294,19 +323,19 @@ def assign_summaries(
             纯 Jaccard 行为（回归兼容）。
 
     Returns:
-        {"assigned": [{cluster_id, source_id, score, method?}...],
+        {"assigned": [{cluster_id, source_id, score, method?, cluster_status?}...],
          "orphaned": [source_id...]}
     """
     assigned: List[Dict[str, Any]] = []
     orphaned: List[str] = []
-    open_clusters = [c for c in registry.get("clusters", []) if c.get("status") == CLUSTER_OPEN]
+    candidates = absorbable_clusters(registry)
 
     for item in summaries:
         sid = item.get("source_id", "")
         if not sid:
             continue
         best_cluster, best_score = None, 0.0
-        for c in open_clusters:
+        for c in candidates:
             score = summary_similarity(item, c)
             if score > best_score:
                 best_score, best_cluster = score, c
@@ -334,6 +363,8 @@ def assign_summaries(
             entry = {"cluster_id": best_cluster["cluster_id"], "source_id": sid, "score": round(best_score, 3)}
             if method != "jaccard":
                 entry["method"] = method
+            if best_cluster.get("status") == CLUSTER_LINKED:
+                entry["cluster_status"] = "linked"
             assigned.append(entry)
         else:
             # 挂 orphans 等凑簇（单篇不成簇）
@@ -529,7 +560,7 @@ def prune_orphans(
 
 
 def recycle_orphans(registry: Dict[str, Any], threshold: float = ASSIGN_SIM_THRESHOLD) -> int:
-    """孤儿回收（v6.10.29）：聚团后剩余孤儿与全部 open 簇二次匹配。
+    """孤儿回收（v6.10.29）：聚团后剩余孤儿与可吸收簇二次匹配。
 
     背景：旧孤儿从未参与增量归簇——assign_summaries 只处理当轮摘要，
     form_new_clusters 只在孤儿互相之间配对，跨轮孤儿与已有簇（含本轮
@@ -539,10 +570,11 @@ def recycle_orphans(registry: Dict[str, Any], threshold: float = ASSIGN_SIM_THRE
     聚类算法失配导致的散料，不是知识本身无价值。
 
     本 pass 在 form_new_clusters 之后执行：新簇已入注册表，剩余孤儿
-    与全部 open 簇按 ASSIGN_SIM_THRESHOLD（0.22）取最高分回收，零 LLM、
-    确定性（与 assign_summaries 同口径，不引入新的仲裁成本）。被回收
-    孤儿从池中移除（免于本轮 42 天清理），吸收沿用 _absorb_member
-    （成员/关键词/时间戳同步），簇的提炼闭环会随蒸馏轮补知识卡。
+    与可吸收簇（v6.10.38 扩展为 open + linked，与 assign_summaries
+    同口径）按 ASSIGN_SIM_THRESHOLD（0.22）取最高分回收，零 LLM、
+    确定性。被回收孤儿从池中移除（免于本轮 42 天清理），吸收沿用
+    _absorb_member（成员/关键词/时间戳同步），簇的提炼闭环会随蒸馏
+    轮补知识卡。
 
     Args:
         registry: 簇注册表（form_new_clusters 已更新 orphans 与 clusters）
@@ -551,15 +583,15 @@ def recycle_orphans(registry: Dict[str, Any], threshold: float = ASSIGN_SIM_THRE
     Returns:
         回收的孤儿数量
     """
-    open_clusters = [c for c in registry.get("clusters", []) if c.get("status") == CLUSTER_OPEN]
-    if not open_clusters:
+    candidates = absorbable_clusters(registry)
+    if not candidates:
         return 0
     remaining: List[Dict[str, Any]] = registry.get("orphans", [])
     kept: List[Dict[str, Any]] = []
     recycled = 0
     for o in remaining:
         best_c, best_s = None, 0.0
-        for c in open_clusters:
+        for c in candidates:
             s = summary_similarity(o, c)
             if s > best_s:
                 best_s, best_c = s, c

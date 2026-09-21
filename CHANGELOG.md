@@ -1,5 +1,14 @@
 # 变更记录
 
+## v6.10.38 - 2026-09-21 簇持续积累结构性修复：linked 簇影子吸收（连续 4 周 assigned=0 根治）
+
+- 背景：用户问"已有簇的持续积累效果如何"。实测数据揭示结构性空转——**连续 4 周（09-05/09-12/09-19/09-20）assigned 全部为 0**，注册表 62 簇中 open=0（59 linked + 3 closed），孤儿池 583 条（334 条处于 29-42 天濒清理窗口）。根因是簇生命周期结构性循环：成簇 → 当周被 topic_match 路由 → linked → 不再吸收 → open 清零；assign_summaries 只往 open 簇融入、recycle_orphans 只回收进 open 簇、form_new_clusters 的开簇查重又与全部簇（含 linked）比对——同主题新文献"无簇可归 + 开新簇被防换皮查重挡回"双路皆堵，只能滞留孤儿池等 42 天清理 = 系统性知识流失。上周末 R18-R31 共 14 轮约百篇深读文献全部落孤儿
+- 修复（`weekend_pipeline/clusters.py`）：新增 `absorbable_clusters(registry)`——可吸收簇 = open 簇 + 未超 `MAX_ABSORB_MEMBERS=30` 上限的 linked 簇（closed 仍排除）；`assign_summaries` 与 `recycle_orphans` 的候选集从 open 扩展为可吸收簇（"影子吸收"：linked 簇吸收的新成员不触发重新路由，assigned 条目带 `cluster_status=linked` 标记）
+- 课题挂载通道（`weekend_pipeline/input_jobs.py::run_input_cluster_assign`）：linked 簇影子吸收的新成员直接调用 `_write_supplementary_sources` 挂载为目标课题补充信息源（expansion 语义：文献进入课题 references 校验与 writer 视野，不重新路由不注入知识卡——簇已路由过）；job 结果与 `clusters-week-*.json` 新增 `linked_absorbed`/`linked_mounted` 计数
+- 测试：`test_input_clustering.py` 新增 `_test_linked_cluster_shadow_absorb`（7 断言：linked 吸收带标记/closed 排除/成员上限/孤儿回收扩展），2 个旧用例改为孤儿直接预置（聚焦 form_new_clusters 开簇查重语义——影子吸收已由新用例覆盖，原"assign→orphan→查重挡回"路径已变）；聚类套件 151/151；`self_test.py --module` 1833/1833 全量通过（v6.10.37 基线 1827 + 新增 6）
+- 预期效果（下周末实测验证）：open 清零状态下新料沿 59 个 linked 簇融入并直挂课题；孤儿池的 334 条濒清理存量将由 recycle 二次匹配批量回收（同口径 0.22）；`linked_absorbed` 周计数应从 0 变为数十量级
+- 更新 `VERSION` 文件 6.10.37 → 6.10.38
+
 ## v6.10.37 - 2026-09-21 用户裁决落地 + new 门槛主线三防线（6 退 1 接受根因修复）
 
 - 用户裁决执行：接受 `general-ssh-weyl-20260920`（固态 HHG 探测拓扑物态，drafts→optimizing 激活）；退回其余 6 课题（h-wn6/lifshitz-td-wte2/mott/mc3d/new-idea-20260919/new-idea-20260919-02，drafts→archived，理由"用户裁决 09-21：相关度差"），知识库提案索引自动同步

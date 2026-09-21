@@ -466,6 +466,24 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
     registry = load_clusters()
     result = assign_summaries(summaries, registry, llm_arbiter=_llm_assign_arbiter)
     llm_assigned = sum(1 for a in result["assigned"] if a.get("method") == "llm")
+    # v6.10.38: linked 簇影子吸收的新成员直接挂载为课题补充信息源
+    # （expansion 语义，不重新路由不注入知识卡——簇已路由过，新成员
+    # 只是增量文献，挂载后进入课题 references 校验与 writer 视野）
+    linked_absorbed = [
+        a for a in result["assigned"] if a.get("cluster_status") == "linked"
+    ]
+    linked_mounted = 0
+    for a in linked_absorbed:
+        c = next((x for x in registry.get("clusters", [])
+                  if x.get("cluster_id") == a.get("cluster_id")), None)
+        target = (c or {}).get("linked_proposal_id") or ""
+        if c and target:
+            try:
+                if _write_supplementary_sources(target, c, {}):
+                    linked_mounted += 1
+            except Exception as e:
+                if _log:
+                    _log.warning(f"[cluster_assign] linked 簇挂载失败（{a.get('cluster_id')}）: {e}")
     formed = form_new_clusters(registry)
     # v6.10.29: 孤儿回收——聚团后剩余孤儿与（含新簇的）全部 open 簇
     # 二次匹配，旧孤儿获得沿已有类融入的机会（否则 42 天清理=知识流失）
@@ -509,6 +527,8 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
             for c in formed
         ],
         "orphan_recycled": recycled,
+        "linked_absorbed": len(linked_absorbed),
+        "linked_mounted": linked_mounted,
     })
 
     return {
@@ -518,6 +538,8 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         "orphaned": len(result["orphaned"]),
         "new_clusters": len(formed),
         "orphan_recycled": recycled,
+        "linked_absorbed": len(linked_absorbed),
+        "linked_mounted": linked_mounted,
         "orphan_pruned": pruned,
         "orphan_theme_protected": theme_protected,
         "stale_closed": stale["closed"],

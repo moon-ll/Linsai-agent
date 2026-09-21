@@ -198,7 +198,12 @@ class InputClusteringTests(TestSuite):
         )
 
     def _test_new_cluster_dedup_against_existing(self):
-        """新团与已有簇过近 → 不开新簇（防换皮重开）。"""
+        """新团与已有簇过近 → 不开新簇（防换皮重开）。
+
+        v6.10.38 注：孤儿直接预置（不经 assign_summaries）——linked 簇
+        现在会影子吸收同主题新料（见 _test_linked_cluster_shadow_absorb），
+        本用例聚焦 form_new_clusters 的开簇查重语义。
+        """
         from weekend_pipeline import clusters as cl
 
         registry = {"clusters": [{
@@ -207,12 +212,11 @@ class InputClusteringTests(TestSuite):
             "summary": "", "member_source_ids": [], "member_summaries": [],
             "status": "linked", "linked_proposal_id": "p1",
             "created_at": "2026-07-01T00:00:00Z", "updated_at": "2026-07-01T00:00:00Z",
-        }], "orphans": []}
-        cl.assign_summaries([
+        }], "orphans": [
             self._mk_summary("paper:a", "HHG solid cutoff extension", ["HHG", "solid", "cutoff", "extension"]),
             self._mk_summary("paper:b", "harmonic solid phase", ["HHG", "solid", "harmonic", "phase"]),
             self._mk_summary("paper:c", "solid harmonic dynamics", ["HHG", "solid", "harmonic", "dynamics"]),
-        ], registry)
+        ]}
         formed = cl.form_new_clusters(registry)
         self.assert_eq(len(formed), 0, "与已有簇过近的团不应开新簇")
         self.assert_eq(len(registry["orphans"]), 3, "团员应退回 orphans")
@@ -797,6 +801,9 @@ class InputClusteringTests(TestSuite):
         构造：团与已有簇共享 {固体, 动力学} 两个泛词（kw_sim=0.5 → 0.35），
         标题零交集（ti_sim=0）——总分 0.35 落在 [0.30, 0.45) 区间，旧阈值
         误杀（09-19 超快光谱孤儿团被已有 HHG 簇挡下的同类场景）。
+        v6.10.38 注：孤儿直接预置（不经 assign_summaries）——linked 簇
+        现在会影子吸收部分重叠的新料，本用例聚焦 form_new_clusters 的
+        开簇查重阈值语义。
         """
         from weekend_pipeline import clusters as cl
 
@@ -806,15 +813,14 @@ class InputClusteringTests(TestSuite):
             "summary": "", "member_source_ids": [], "member_summaries": [],
             "status": "linked", "linked_proposal_id": "p1",
             "created_at": "2026-07-01T00:00:00Z", "updated_at": "2026-07-01T00:00:00Z",
-        }], "orphans": []}
-        cl.assign_summaries([
+        }], "orphans": [
             {"source_id": "paper:a", "title": "topological phase transition dynamics",
              "summary": "固体拓扑相变 量子物态 动力学研究", "keywords": ["固体", "动力学", "拓扑", "相变"]},
             {"source_id": "paper:b", "title": "quantum topological transition",
              "summary": "量子拓扑相变 固体电子结构", "keywords": ["固体", "拓扑", "相变", "量子"]},
             {"source_id": "paper:c", "title": "topological band structure",
              "summary": "拓扑能带 固体动力学 电子结构", "keywords": ["固体", "动力学", "拓扑", "能带"]},
-        ], registry)
+        ]}
         formed = cl.form_new_clusters(registry)
         self.assert_eq(len(formed), 1,
                        "共享泛词但主题不同的团应开新簇（查重阈值 0.45）")
@@ -1236,6 +1242,68 @@ class InputClusteringTests(TestSuite):
         ok4, reason4 = input_jobs._new_gates(good, props, scope, 2)
         self.assert_true(ok4, f"合格主线簇应过八关: {reason4}")
 
+    def _test_linked_cluster_shadow_absorb(self):
+        """v6.10.38 linked 簇影子吸收：open 清零后新料沿 linked 簇融入。
+
+        背景：簇生命周期"成簇→当周路由→linked→死"，open 簇常态清零
+        （09 月连续 4 周 assigned=0），同主题新文献被开簇查重挡回孤儿池
+        等 42 天清理=知识流失。修复：linked 簇恢复吸收（上限 30 成员，
+        closed 仍排除），新成员直挂课题 supplementary。
+        """
+        from weekend_pipeline import clusters as cl
+
+        mk = lambda sid, title, kw: {
+            "source_id": sid, "title": title, "summary": "固体高次谐波 强场驱动 超快光谱",
+            "keywords": kw,
+        }
+        registry = {"clusters": [
+            {   # linked 簇（已路由 mos2）
+                "cluster_id": "cl_linked", "title": "固体高次谐波、强场、超快光谱",
+                "keywords": ["固体高次谐波", "强场", "超快光谱", "hhg", "固体"],
+                "summary": "固体高次谐波 强场驱动 超快光谱测量 能带结构",
+                "member_source_ids": ["p1", "p2", "p3"],
+                "member_summaries": [
+                    {"source_id": "p1", "title": "x", "summary": "固体高次谐波 强场驱动", "keywords": []}],
+                "status": "linked", "linked_proposal_id": "general-mos2-20260905",
+                "created_at": "2026-08-01T00:00:00Z", "updated_at": "2026-09-19T00:00:00Z",
+            },
+            {   # closed 簇：不吸收
+                "cluster_id": "cl_closed", "title": "旧主题",
+                "keywords": ["固体高次谐波", "强场"], "summary": "旧",
+                "member_source_ids": ["q1"], "member_summaries": [],
+                "status": "closed", "linked_proposal_id": None,
+                "created_at": "2026-07-01T00:00:00Z", "updated_at": "2026-07-01T00:00:00Z",
+            },
+        ], "orphans": []}
+
+        # 新料与 linked 簇同主题 → 影子吸收（cluster_status=linked 标记）
+        r = cl.assign_summaries([mk("paper:new1", "solid HHG spectroscopy",
+                                    ["固体高次谐波", "超快光谱", "hhg"])], registry)
+        self.assert_eq(len(r["assigned"]), 1, "新料应归入 linked 簇")
+        self.assert_eq(r["assigned"][0].get("cluster_status"), "linked", "linked 归入应带标记")
+        self.assert_in("paper:new1", registry["clusters"][0]["member_source_ids"],
+                       "linked 簇成员应增加")
+
+        # closed 簇不吸收
+        r2 = cl.assign_summaries([mk("paper:c1", "closed topic unrelated xyz",
+                                     ["unrelated"])], registry)
+        self.assert_eq(len(r2["orphaned"]), 1, "无关料仍落孤儿池")
+
+        # 成员上限：linked 簇吸满 30 后不再吸收
+        full = dict(registry["clusters"][0])
+        full["member_source_ids"] = [f"m{i}" for i in range(cl.MAX_ABSORB_MEMBERS)]
+        reg3 = {"clusters": [full], "orphans": []}
+        absorbable = cl.absorbable_clusters(reg3)
+        self.assert_eq(len(absorbable), 0, "超上限 linked 簇不可吸收")
+
+        # 孤儿回收同样扩展到 linked 簇
+        reg4 = {"clusters": [registry["clusters"][0]], "orphans": [
+            {"source_id": "paper:old9", "title": "solid HHG polarization",
+             "summary": "固体高次谐波 偏振控制 超快光谱",
+             "keywords": ["固体高次谐波", "hhg", "超快光谱"]}]}
+        recycled = cl.recycle_orphans(reg4)
+        self.assert_eq(recycled, 1, "孤儿应可回收进 linked 簇")
+
     def run_tests(self):
         self._test_distilled_papers_excluded()
         self._test_source_tiers_assigned()
@@ -1275,3 +1343,4 @@ class InputClusteringTests(TestSuite):
         self._test_new_gate_requires_core_theme()
         self._test_routes_cross_midnight_path()
         self._test_new_gates_mainline_guards()
+        self._test_linked_cluster_shadow_absorb()
