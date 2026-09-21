@@ -30,6 +30,7 @@ class RegistrationMixin:
         name: str = "",
         date_str: Optional[str] = None,
         validate: bool = True,
+        title: str = "",
     ) -> Dict[str, Any]:
         """注册新 proposal 到初稿区。
 
@@ -44,6 +45,9 @@ class RegistrationMixin:
             name: 课题名称缩写（proposal_id 为空时使用，如 hhg/quantum-geometry）
             date_str: 启动日期 YYYYMMDD（默认今天）
             validate: 是否校验命名规则
+            title: 课题可读标题（v6.10.36——drafts 阶段尚无申请书，
+                _extract_proposal_title 提取不到，brief 与待人工队列
+                只能显示 ID；注册时存入 state，brief 生成时回退使用）
 
         Returns:
             {success, proposal_id, status, path}
@@ -106,6 +110,8 @@ class RegistrationMixin:
             "project_type": project_type,
             "source": source,
             "source_detail": source_detail,
+            # v6.10.36: 可读标题——drafts 阶段 brief/待人工队列显示用
+            "title": title or "",
             "created_at": now_utc(),
             "updated_at": now_utc(),
             "optimization_rounds": 0,
@@ -201,6 +207,7 @@ class RegistrationMixin:
             project_type=project_type,
             source="auto_idea",
             source_detail=f"来自研究设想生成: {title}",
+            title=title,
         )
         if not reg.get("success"):
             return reg

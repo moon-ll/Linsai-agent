@@ -1,5 +1,14 @@
 # 变更记录
 
+## v6.10.36 - 2026-09-21 新课题标题可读性修复：注册 title 落 state + brief 占位回退 + 存量 7 课题回填
+
+- 背景：用户问"最近有新增课题吗"，巡检发现上周末输入端注册了 7 个新课题（09-18 批 4 个：双束反向传播少阿秒脉冲串/孤立阿秒时空涡旋/稀土镍酸盐莫特相变 THz 三次谐波/线偏振超快磁化；09-20 批 3 个：结构压缩调控 HHG 截止能量/SSH-Weyl 拓扑物态 HHG 探测/WTe2 层间滑移 HHG），全部在 drafts 待人工激活（09-18 批已在待人工队列等 67h，接近 72h 催办线）——但 brief 的课题名称全部是"（待生成）"，待人工队列只显示 proposal_id，用户无法判断课题内容
+- 根因：`register()` 的 state_data 不存 title；drafts 阶段无申请书，`update_proposal_brief` 的 `_extract_proposal_title` 只能从旧 brief 提到"（待生成）"占位串（非空，挡住回退）
+- 修复（`proposal_lifecycle/registration.py` + `metadata.py`）：① `register()` 新增 `title` 参数写入 state；② `register_from_idea` 传递 `idea.title`；③ `update_proposal_brief` 在提取值为空或等于"（待生成）"占位时回退 `state.title`
+- 存量回填：从各课题立项决策包首行（"# 立项决策包 · {title}"）提取标题写入 state（加 `file_lock`，备份 `_lifecycle.json.bak-title-backfill-20260921`），重建 7 个 brief——课题名称全部可读
+- 测试：`test_skill_integration.py` 新增 `_test_register_title_fallback`（register 显式传 title / register_from_idea 路径 / brief 渲染非占位，6 断言）；`self_test.py --module` 1820/1820 全量通过（v6.10.35 基线 1815 + 新增 5）
+- 更新 `VERSION` 文件 6.10.35 → 6.10.36
+
 ## v6.10.35 - 2026-09-21 检索更新落位修复：多源补充移植到真实 job 路径（lit_search 实际 handler）
 
 - 背景：用户问"更新的检索方式有没有按预期起效"。实测验证未生效——今日 BSV R5 / moire R4 共 7 次 lit_search 产出的检索报告均无"多源学术检索补充"章节、无 candidates-*.bib 副产物、无补充日志。排查根因：job 链 lit_search step 的真实 handler 是 `lifecycle/executor.py::_run_lit_search_step`（hermes researcher agent loop 优先 + LiteratureService 降级），而 v6.10.32 把三源并发/year_from/BibTeX 加在了 `proposal_lifecycle/optimize.py::_run_literature_searcher`——该函数只被旧版单 job 兼容路径（`_run_researcher_step`，"向后兼容"注释）调用，改动落在了死路径上。教训：改代码前未核实函数在 job 链中的真实调用关系

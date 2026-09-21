@@ -330,6 +330,45 @@ class SkillIntegrationTests(TestSuite):
             input_jobs._llm_json = orig_llm
             input_jobs.is_llm_available = orig_avail
 
+    def _test_register_title_fallback(self):
+        """注册课题 title 落 state + brief 占位回退（v6.10.36）。
+
+        09-20 批 7 个新课题 brief 全部"（待生成）"——drafts 阶段无申请
+        书，_extract_proposal_title 只能从旧 brief 提到占位串。
+        """
+        from proposal_lifecycle import ProposalLifecycle
+
+        lc = ProposalLifecycle()
+        reg = lc.register(
+            proposal_id="general-title-test-20260921",
+            project_type="general", source="auto_idea",
+            title="结构压缩调控固态高次谐波的截止能量增强",
+        )
+        self.assert_true(reg.get("success"), "注册应成功", str(reg))
+
+        # state 存了可读标题
+        st = lc._get_proposal_state("general-title-test-20260921")
+        self.assert_eq(st.get("title"), "结构压缩调控固态高次谐波的截止能量增强",
+                       "title 应落 state")
+
+        # brief 课题名称来自 state 回退（非"（待生成）"）
+        brief = (self.tmp_root / "research_proposals" / "drafts"
+                 / "general-title-test-20260921" / "00_proposal-brief.md").read_text(encoding="utf-8")
+        self.assert_in("结构压缩调控固态高次谐波的截止能量增强", brief,
+                       "brief 应显示可读标题")
+
+        # register_from_idea 路径也传 title
+        reg2 = lc.register_from_idea({
+            "title": "强场调控交变磁自旋劈裂与高次谐波读出",
+            "keywords": ["strong-field", "altermagnet", "hhg"],
+            "background": "bg", "gap": "g", "content": [], "approach": "a",
+            "innovations": ["i"], "sources": [], "reliability": "derived",
+        }, project_type="general")
+        self.assert_true(reg2.get("success"), "register_from_idea 应成功", str(reg2))
+        st2 = lc._get_proposal_state(reg2.get("proposal_id", ""))
+        self.assert_eq(st2.get("title"), "强场调控交变磁自旋劈裂与高次谐波读出",
+                       "register_from_idea 的 title 应落 state")
+
     def run_tests(self):
         self._test_idea_prompt_contains_six_modules()
         self._test_coerce_route_string_to_list()
@@ -340,6 +379,7 @@ class SkillIntegrationTests(TestSuite):
         self._test_search_academic_offline()
         self._test_multi_source_search_config()
         self._test_enrich_idea_six_modules()
+        self._test_register_title_fallback()
 
 
 if __name__ == "__main__":

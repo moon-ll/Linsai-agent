@@ -39,6 +39,12 @@ class MetadataMixin:
 
         # 提取课题标题和核心内容
         title = self._extract_proposal_title(prop_dir)
+        # v6.10.36: drafts 阶段尚无申请书，旧 brief 的"（待生成）"占位
+        # 会被 _extract_proposal_title 当有效标题提取——占位与空值都回退
+        # 注册时存入 state 的可读标题（register(title=...)），否则 brief
+        # 与待人工队列只能显示 ID（09-20 批 7 个新课题实测全部占位）
+        if not title or title == "（待生成）":
+            title = str(prop_state.get("title") or "")
         core_questions = self._extract_core_questions(prop_dir)
         innovations = self._extract_innovations(prop_dir)
 
