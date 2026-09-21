@@ -325,7 +325,10 @@ def _coerce_idea_fields(idea: Dict[str, Any]) -> Dict[str, Any]:
     """
     route = idea.get("route")
     if isinstance(route, str):
-        route = [s.strip() for s in re.split(r"[\n；;]|步骤[一二三四1-4]：", route) if len(s.strip()) >= 6]
+        # v6.10.34: 最小长度 6→4——"对比验证""数值模拟"等 4 字合法步骤
+        # 曾被误滤（实测"步骤三：对比验证"整步丢失）。4 仍可滤掉拆分
+        # 碎屑与空串。
+        route = [s.strip() for s in re.split(r"[\n；;]|步骤[一二三四1-4]：", route) if len(s.strip()) >= 4]
     elif not isinstance(route, list):
         route = []
     idea["route"] = [str(r)[:300] for r in route if r][:6]

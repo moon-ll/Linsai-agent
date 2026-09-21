@@ -985,6 +985,58 @@ def _routes_path_for_compose(state: Dict[str, Any]) -> Path:
     return WEEKEND_INPUT_DIR / f"routes-{now_utc()[:10]}.json"
 
 
+def _enrich_idea_six_modules(idea: Dict[str, Any], cluster: Dict[str, Any]) -> Dict[str, Any]:
+    """v6.10.34: compose new 路由的六模块补全（research-proposal 模板注入）。
+
+    背景：v6.10.31 把六模块模板注入 idea_generator 的自动/手动 prompt，
+    但当前全自动链路的设想主路径是知识簇链路（topic_match → compose
+    new → register_from_idea），不经过 _build_idea_prompt——自动注册的
+    新课题只有 title/background/gap 等基础字段，立项决策包（dossier）
+    的新章节（技术路线/验证方案/与参考工作的区别）永远为空。本函数在
+    compose new 落地前按模板补全三个增量字段：
+      - route：技术路线分步（含最后一步验证）
+      - validation：验证判据 + 替代解释排除
+      - comparison：与参考工作的区别（core_refs/table/increment/
+        boundary/depends）——增量贡献必须说清，防"换皮课题"
+    约束：LLM 不可用/失败 → 返回原 idea（降级不阻塞链路）；只补增量
+    字段不重写既有 title/background（防漂移）；清洗复用
+    idea_generator._coerce_idea_fields（研究管线内复用，导入失败降级）。
+    """
+    if not is_llm_available():
+        return idea
+    payload = _llm_json(
+        "你是林赛，为即将注册的新研究课题补全结构化字段。"
+        "只输出 JSON 对象，不要重写已有字段；增量贡献必须相对参考工作"
+        "说清'新在哪里'，只换材料不换科学问题不算贡献。",
+        "课题标题：" + idea.get("title", "")
+        + "\n知识卡综合：" + (cluster.get("summary", "") or "")[:500]
+        + "\n研究缺口：" + (cluster.get("research_gap", "") or "")[:200]
+        + "\n开放问题：" + "；".join(cluster.get("open_questions", []) or [])[:300]
+        + "\n成员文献：" + "、".join(
+            m.get("title", "") for m in (cluster.get("member_summaries") or [])[:8])
+        + '\n\n输出 JSON（仅三个字段）：{"route": ["步骤一：...（具体方法）", '
+        '"步骤二：...", "步骤三：...（验证）"], "validation": "验证判据+替代解释排除", '
+        '"comparison": {"core_refs": ["真实存在的核心文献（成员列表里的，'
+        '不确定给空数组）"], "table": [{"dimension": "体系/物理量/调控手段", '
+        '"existing": "已有做法", "ours": "本课题做法"}], '
+        '"increment": ["增量贡献"], "boundary": ["不涉及/限制"], '
+        '"depends": ["依赖的已有工作"]}}',
+        timeout=120,
+    )
+    if not isinstance(payload, dict):
+        return idea
+    # 只取三字段（防 LLM 越权重写 title 等）
+    for k in ("route", "validation", "comparison"):
+        if k in payload:
+            idea[k] = payload[k]
+    try:
+        from idea_generator import _coerce_idea_fields
+        idea = _coerce_idea_fields(idea)
+    except Exception:
+        pass
+    return idea
+
+
 def run_input_compose(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
     """路由落地：簇融入课题/注册新课题/挂载补充信息源（进下周工作流）。
 
@@ -1082,6 +1134,9 @@ def run_input_compose(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool 
         if dry_run:
             result = {"action": action, "target_id": target_id, "dry_run": True}
         elif action == "new":
+            # v6.10.34: new 落地前六模块补全——注册进人工立项队列的课题
+            # 带技术路线/验证方案/与参考工作的区别，dossier 新章节有内容
+            idea = _enrich_idea_six_modules(idea, cluster)
             result = lc.register_from_idea(idea, project_type="general")
         elif action == "merge" and target_id:
             result = lc.enrich_from_idea(target_id, idea)

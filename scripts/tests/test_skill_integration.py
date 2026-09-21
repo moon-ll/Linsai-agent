@@ -35,7 +35,8 @@ class SkillIntegrationTests(TestSuite):
 
         for mod_name in list(sys.modules.keys()):
             if mod_name in ("idea_generator", "external_fetcher", "paths") \
-                    or mod_name.startswith("proposal_lifecycle"):
+                    or mod_name.startswith("proposal_lifecycle") \
+                    or mod_name.startswith("weekend_pipeline"):
                 del sys.modules[mod_name]
 
         import paths
@@ -45,6 +46,7 @@ class SkillIntegrationTests(TestSuite):
         patch_module_root("idea_generator", self.tmp_root)
         patch_module_root("external_fetcher", self.tmp_root)
         patch_module_root("proposal_lifecycle", self.tmp_root)
+        patch_module_root("weekend_pipeline", self.tmp_root)
 
     def teardown(self):
         if self.tmp_root and self.tmp_root.exists():
@@ -81,10 +83,11 @@ class SkillIntegrationTests(TestSuite):
         import idea_generator as ig
 
         idea = ig._coerce_idea_fields({
-            "route": "步骤一：基于TDDFT计算能带\n步骤二：时间分辨HHG光谱测量\n步骤三：与实验对比验证",
+            "route": "步骤一：基于TDDFT计算能带\n步骤二：时间分辨HHG光谱测量\n步骤三：对比验证",
         })
         self.assert_eq(len(idea["route"]), 3, "整段 route 应拆成 3 步")
         self.assert_in("TDDFT", idea["route"][0], "步骤内容保留")
+        self.assert_eq(idea["route"][2], "对比验证", "4 字短步骤不应被误滤（v6.10.34）")
 
         idea2 = ig._coerce_idea_fields({"route": 42})
         self.assert_eq(idea2["route"], [], "非字符串/非列表 → 空列表")
@@ -270,6 +273,57 @@ class SkillIntegrationTests(TestSuite):
         self.assert_true(yf3 is None, "整篇轮不限年")
         self.assert_eq(srcs3, _MULTI_SOURCE_SOURCES, "整篇轮源清单一致")
 
+    def _test_enrich_idea_six_modules(self):
+        """compose new 路由六模块补全：LLM 正常/失败/垃圾输出三态。"""
+        from weekend_pipeline import input_jobs
+
+        base_idea = {"title": "强场调控交变磁自旋劈裂", "background": "背景",
+                     "keywords": ["强场"]}
+        cluster = {"title": "同上", "summary": "知识卡综合文本" * 10,
+                   "research_gap": "缺动态调控",
+                   "open_questions": ["Q1"],
+                   "member_summaries": [{"title": "文献A"}, {"title": "文献B"}]}
+
+        orig_llm = input_jobs._llm_json
+        orig_avail = input_jobs.is_llm_available
+
+        # ① LLM 正常：三字段注入 + 清洗生效
+        input_jobs.is_llm_available = lambda: True
+        input_jobs._llm_json = lambda *a, **kw: {
+            "route": "步骤一：TDDFT 计算\n步骤二：HHG 测量\n步骤三：对比验证",
+            "validation": "对照组排除热效应",
+            "comparison": {"core_refs": ["文献A"], "increment": ["首次动态调控"],
+                           "table": [{"dimension": "调控", "existing": "静态",
+                                      "ours": "强场THz"}]},
+        }
+        try:
+            enriched = input_jobs._enrich_idea_six_modules(dict(base_idea), cluster)
+            self.assert_eq(len(enriched["route"]), 3, "route 字符串应拆成 3 步")
+            self.assert_in("TDDFT", enriched["route"][0], "route 步骤内容保留")
+            self.assert_eq(enriched["validation"], "对照组排除热效应", "validation 注入")
+            self.assert_eq(enriched["comparison"]["core_refs"], ["文献A"],
+                           "comparison 注入并清洗")
+            self.assert_eq(enriched["title"], base_idea["title"],
+                           "已有 title 不被重写（防漂移）")
+
+            # ② LLM 失败（None）：原 idea 返回不阻塞
+            input_jobs._llm_json = lambda *a, **kw: None
+            degraded = input_jobs._enrich_idea_six_modules(dict(base_idea), cluster)
+            self.assert_eq(degraded, base_idea, "LLM 失败应原样返回（降级不阻塞）")
+
+            # ③ LLM 垃圾输出（非 dict）：原样返回
+            input_jobs._llm_json = lambda *a, **kw: ["数组形状"]
+            garbage = input_jobs._enrich_idea_six_modules(dict(base_idea), cluster)
+            self.assert_eq(garbage, base_idea, "非 dict 输出应原样返回")
+
+            # ④ LLM 不可用：直接原样返回
+            input_jobs.is_llm_available = lambda: False
+            unavailable = input_jobs._enrich_idea_six_modules(dict(base_idea), cluster)
+            self.assert_eq(unavailable, base_idea, "LLM 不可用应原样返回")
+        finally:
+            input_jobs._llm_json = orig_llm
+            input_jobs.is_llm_available = orig_avail
+
     def run_tests(self):
         self._test_idea_prompt_contains_six_modules()
         self._test_coerce_route_string_to_list()
@@ -279,6 +333,7 @@ class SkillIntegrationTests(TestSuite):
         self._test_format_bibtex_ris()
         self._test_search_academic_offline()
         self._test_multi_source_search_config()
+        self._test_enrich_idea_six_modules()
 
 
 if __name__ == "__main__":
@@ -287,7 +342,10 @@ if __name__ == "__main__":
     try:
         suite.run_tests()
         s = suite.summary()
-        print(s.get("summary", ""))
+        for r in s.get("results", []):
+            if not r.passed:
+                print(f"✗ {r.name} | {r.msg}")
+        print(f"通过 {s['passed']}/{s['total']}")
         sys.exit(0 if s.get("failed", 1) == 0 else 1)
     finally:
         suite.teardown()

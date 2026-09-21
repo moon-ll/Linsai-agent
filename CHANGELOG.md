@@ -1,5 +1,13 @@
 # 变更记录
 
+## v6.10.34 - 2026-09-21 整合调用巡检收尾：compose new 路由接入六模块补全 + route 短步骤误滤修复
+
+- 背景：用户要求检查当前链路是否已包含对两个桌面技能的调用。巡检结论——检索能力（academic-literature-search）已完整接入（优化链路 `optimize.py:1614` researcher 定向检索三源并发+年份过滤+BibTeX 副产物；`learning_engine.py:732` 自主学习自动享受并发）；六模块模板（research-proposal）存在缺口：v6.10.31 只注入了 idea_generator 的 prompt，但 `--auto` 早已不在 cron 链路（v6.9.12 知识簇链路取代），全自动设想主路径是 topic_match → compose new → register_from_idea，构建的 idea 只有基础字段——dossier 新章节（技术路线/验证方案/与参考工作的区别）永远为空，模板只在 Web 手动入口（`web_routes_system.py` → `expand_manual_idea`）生效
+- compose new 六模块补全（`weekend_pipeline/input_jobs.py`）：新增 `_enrich_idea_six_modules(idea, cluster)`——new 路由落地前按模板补全 route/validation/comparison 三字段（输入：簇标题/知识卡/research_gap/开放问题/成员文献；prompt 约束"增量贡献必须说清新在哪里，只换材料不换科学问题不算贡献"）；只取三字段防 LLM 越权重写 title（防漂移）；LLM 不可用/失败/垃圾输出一律原样返回降级不阻塞；清洗复用 `idea_generator._coerce_idea_fields`；JSON 解析复用 `_llm_json`（v6.10.9 三层健壮解析）。成本：每个 new 课题 1 次 LLM 调用（周配额 ≤2 可控），merge/expansion 不补全（注入现有课题无需）
+- route 短步骤误滤修复（`idea_generator.py`）：`_coerce_idea_fields` 拆分过滤最小长度 6→4——"对比验证""数值模拟"等 4 字合法步骤被整步丢弃（新测试用例实测"步骤三：对比验证"丢失）。同时修复 `test_skill_integration.py` 的 `__main__` 块读取不存在的 summary key 掩盖失败（单跑假绿，全量回归才暴露）
+- 测试：`test_skill_integration.py` 新增 `_test_enrich_idea_six_modules`（LLM 正常补全+清洗/失败降级/垃圾输出/不可用四态，7 断言）+ 4 字短步骤回归断言，setup 补 weekend_pipeline 模块隔离；套件 62/62；`self_test.py --module` 1814/1814 全量通过（v6.10.33 基线 1805 + 新增 9）
+- 更新 `VERSION` 文件 6.10.33 → 6.10.34
+
 ## v6.10.33 - 2026-09-21 测试写穿生产 lifecycle 修复：test-proposal-clear-nfa 残留清理 + 套件隔离补齐
 
 - 背景：09-21 00:00/00:05 微调度器两次聚焦 `test-proposal-clear-nfa` 并派发 job——该课题是 `test_negative_feedback_global_recovery.py` 第 10 节写入生产 `research_proposals/_lifecycle.json` 的测试残留（status=optimizing，无 title/created_at，26 个 job），09-16 首次写入起持续污染轮转队列（挤占真实课题窗口 + 浪费 LLM 配额），09-18 与 09-21 多次被派发。根因：套件 `setup()` 调 `create_isolated_env()` 未接收返回值、未重定向 `proposal_lifecycle` 根路径，第 10 节 `ProposalLifecycle()._load_state()/_save_state()` 直写真实 state——v6.9.54 的跨套件模块卫生防护不覆盖这种"套件自身直写"路径
