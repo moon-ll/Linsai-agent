@@ -680,20 +680,50 @@ def _is_ops_cluster(cluster: Dict[str, Any]) -> bool:
     return hits >= 2
 
 
+# v6.10.37: 主线体系词表——研究主线是"凝聚态/材料体系的强场超快光学探测"。
+# 范式词表（CORE_THEME_TERMS）只约束"手段"（强场/HHG/超快/阿秒），不约束
+# "研究对象"——09-21 用户裁决退回 6 课题中，"少阿秒电子脉冲串""孤立阿秒
+# 时空光学涡旋"两簇字面命中范式词（阿秒/强场）但研究对象是自由电子束/
+# 气体介质光源，完全在主线外。体系词与范式词双命中才是主线课题
+# （10 个 optimizing 课题全部满足：固体 HHG/拓扑物态/莫尔/磁性/铁电…）。
+MATERIAL_SYSTEM_TERMS = [
+    # 中文
+    "固体", "固态", "晶体", "二维", "材料", "绝缘体", "半导体", "金属",
+    "半金属", "磁性", "磁化", "磁序", "反铁磁", "铁磁", "铁电", "交变磁",
+    "拓扑", "莫尔", "转角", "扭转", "层间", "滑移", "堆叠", "能带", "能谷",
+    "激子", "声子", "莫特", "异质结", "超晶格", "量子几何",
+    # 英文
+    "solid", "crystal", "material", "insulator", "semiconductor",
+    "semimetal", "moire", "twisted bilayer", "bilayer", "ferroelectric",
+    "altermagnet", "antiferromag", "topological", "valley", "exciton",
+    "magnon", "wigner crystal", "heterostructure", "mott", "weyl",
+    "dirac", "superlattice", "quantum geometry", "2d material",
+    "two-dimensional",
+]
+
+
 def _new_gates(
     cluster: Dict[str, Any],
     proposals: List[Dict[str, Any]],
     scope_terms: List[str],
     quota_left: int,
 ) -> tuple:
-    """new 动作四重门槛（v6.9.18）。
+    """new 动作门槛（v6.9.18 四重 → v6.10.37 七重）。
 
     Returns:
         (ok, reason)。ok=False 时簇路由为 defer（保持 open 继续积累）。
     """
-    members = len(cluster.get("member_source_ids", []))
+    # 关 1：成员独立性（v6.10.37 从"source_ids 计数"升级）——同标题双
+    # 版本（arXiv 预印本 + 期刊发表版）不算两篇独立文献。09-21 退回的
+    # 6 簇中 5 个的"3 篇成员"去重后仅 2 篇独立（凑数虚增满足门槛）。
+    titles = set()
+    for m in cluster.get("member_summaries") or []:
+        t = re.sub(r"\s+", " ", str(m.get("title", "")).strip().lower())[:80]
+        if t:
+            titles.add(t)
+    members = len(titles) or len(cluster.get("member_source_ids", []))
     if members < NEW_MIN_MEMBERS:
-        return False, f"成员 {members} < {NEW_MIN_MEMBERS}，继续积累"
+        return False, f"独立成员 {members} < {NEW_MIN_MEMBERS}，继续积累"
     if cluster.get("distilled_by") != "llm":
         return False, "知识卡非 LLM 提炼（缺失或降级拼接）"
     if quota_left <= 0:
@@ -712,6 +742,17 @@ def _new_gates(
     # 滑移器件化课题即从此漏洞注册。
     if core_theme_hit(cluster_text) is None:
         return False, "仅语境词命中，未命中强场操控/超快测量核心范式"
+    # v6.10.37 关 6：主线体系关——研究对象须为凝聚态/材料体系。
+    # 范式词只约束手段不约束对象，自由电子束/气体介质光源/激光技术
+    # 类簇字面命中"阿秒/强场"但主线外（09-21 用户裁决 6 退 1 接受，
+    # 2 个主线外簇均栽在此关）。
+    if scope_hit(cluster_text, MATERIAL_SYSTEM_TERMS) is None:
+        return False, "研究对象非凝聚态/材料体系（光源/束流/激光技术类，主线外）"
+    # v6.10.37 关 7：知识卡完整关——research_gap 为空说明知识卡缺字段
+    # 或降级拼接（09-21 退回 6 簇中 4 个 gap 为空；被接受的 ssh-weyl
+    # 簇 gap 完整且具体）。研究缺口说不清的簇不足以支撑开题。
+    if not str(cluster.get("research_gap") or "").strip():
+        return False, "知识卡缺 research_gap（研究缺口不明，不足以支撑开题）"
     # 与现有课题的重叠检查（hold 线对齐 idea_generator 口径）
     try:
         from idea_generator import IDEA_HOLD_SIMILARITY
@@ -720,7 +761,7 @@ def _new_gates(
     for p in proposals:
         if _jaccard_similarity(cluster_text, p["title"] + " " + p["text"]) >= IDEA_HOLD_SIMILARITY:
             return False, f"与现有课题 {p['proposal_id']} 高度重叠"
-    return True, "成员/知识卡/方向/重叠/配额五关全过"
+    return True, "成员/知识卡/方向/范式/体系/缺口/重叠/配额八关全过"
 
 
 def _defer_signal(reason: str) -> str:

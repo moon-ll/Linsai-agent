@@ -281,8 +281,10 @@ class InputClusteringTests(TestSuite):
              "linked_proposal_id": None, "created_at": "2026-08-01T00:00:00Z",
              "updated_at": "2026-08-10T00:00:00Z"},
             # v6.9.18: 达标簇——3 成员 + LLM 知识卡 + 方向相关 + 不重叠 → new
-            {"cluster_id": "cl_d", "title": "squeezed light driven HHG photon statistics",
-             "keywords": ["squeezed", "hhg", "photon", "statistics"], "summary": "squeezed HHG quantum optics",
+            # v6.10.37: 达标口径升级——补体系词（solid）与 research_gap
+            {"cluster_id": "cl_d", "title": "squeezed light driven HHG photon statistics in solids",
+             "keywords": ["squeezed", "hhg", "photon", "statistics", "solid"], "summary": "squeezed HHG quantum optics in solid materials",
+             "research_gap": "固体体系中压缩光驱动 HHG 的光子统计特征缺乏理论预言",
              "member_source_ids": ["paper:d1", "paper:d2", "paper:d3"], "member_summaries": [],
              "distilled_by": "llm", "status": "open", "linked_proposal_id": None,
              "created_at": "2026-08-01T00:00:00Z", "updated_at": "2026-08-10T00:00:00Z"},
@@ -684,10 +686,12 @@ class InputClusteringTests(TestSuite):
         })
         clusters = []
         # 三个主题均含 hhg（命中 setup 写入的方向词表），主题词互不重叠
-        for i, theme in enumerate(["squeezed hhg photon", "berry hhg curvature", "floquet hhg engineering"]):
+        # v6.10.37: 补体系词（solid/crystal/material）与 research_gap（新门槛）
+        for i, theme in enumerate(["squeezed hhg photon solid", "berry hhg curvature crystal", "floquet hhg engineering material"]):
             clusters.append({
                 "cluster_id": f"cl_q{i}", "title": f"{theme} physics",
                 "keywords": theme.split() + [f"extra{i}"], "summary": f"{theme} summary",
+                "research_gap": f"gap-{i} 研究缺口描述",
                 "member_source_ids": [f"paper:q{i}-{k}" for k in range(3)],
                 "member_summaries": [], "distilled_by": "llm", "status": "open",
                 "linked_proposal_id": None,
@@ -1114,8 +1118,9 @@ class InputClusteringTests(TestSuite):
         sf_cluster = dict(static_cluster)
         sf_cluster["title"] = "强场太赫兹驱动滑移模式切换交变磁自旋劈裂与高次谐波读出"
         sf_cluster["keywords"] = static_cluster["keywords"] + ["强场", "thz", "pump-probe", "高次谐波"]
+        sf_cluster["research_gap"] = "强场动态调控交变磁自旋劈裂缺乏超快光谱探测方案"
         ok2, reason2 = input_jobs._new_gates(sf_cluster, [], ["交变磁", "自旋", "能谷", "强场", "高次谐波"], 2)
-        self.assert_true(ok2, f"嫁接强场超快维度后应过五关: {reason2}")
+        self.assert_true(ok2, f"嫁接强场超快维度后应过八关: {reason2}")
 
         # load_scope_terms 不再从课题标题自动补词（同义反复漂移引擎移除）
         orig_path = src.SCOPE_TERMS_PATH
@@ -1169,6 +1174,68 @@ class InputClusteringTests(TestSuite):
         finally:
             input_jobs.now_utc = orig_now
 
+    def _test_new_gates_mainline_guards(self):
+        """v6.10.37 主线三防线：体系词关/研究缺口关/成员独立性关。
+
+        09-21 用户裁决（6 退 1 接受）根因复现：
+        - 阿秒电子束串/气体阿秒涡旋簇：范式词命中但研究对象是束流/光源
+          → 体系词关拦截
+        - 4 个退回簇 research_gap 为空 → 缺口关拦截
+        - 5 个退回簇"3 成员"含同题双版本（arXiv+期刊）→ 独立成员仅 2
+          → 成员关拦截
+        """
+        from weekend_pipeline import input_jobs
+
+        scope = ["hhg", "高次谐波", "强场", "阿秒", "attosecond", "固体", "solid"]
+        props = []
+
+        # ① 体系词关：少阿秒电子脉冲串（09-21 真实退回簇复现）
+        beam_cluster = {
+            "title": "基于双束反向传播激光的周期可调少阿秒电子脉冲串产生",
+            "keywords": ["少阿秒电子脉冲串", "反向传播激光", "有质动力", "强场物理", "激光粒子加速"],
+            "summary": "强场激光驱动自由电子波函数相干控制产生少阿秒脉冲串",
+            "research_gap": "少阿秒电子脉冲串的周期调谐机制缺乏系统研究",
+            "member_source_ids": ["a", "b", "c"], "member_summaries": [
+                {"title": "Few-Attosecond electron pulse trains A"}, {"title": "B"}, {"title": "C"}],
+            "distilled_by": "llm",
+        }
+        ok, reason = input_jobs._new_gates(beam_cluster, props, scope, 2)
+        self.assert_true(not ok, "自由电子束簇（范式词命中但无体系词）应拒")
+        self.assert_in("凝聚态", reason, f"拒因应指向体系关: {reason}")
+
+        # ② 研究缺口关：体系词/范式词全命中但 gap 为空
+        no_gap = dict(beam_cluster)
+        no_gap["title"] = "强场驱动固体拓扑材料高次谐波探测"
+        no_gap["keywords"] = ["强场", "固体", "拓扑", "高次谐波", "材料"]
+        no_gap["summary"] = "强场 HHG 探测固体拓扑物态"
+        no_gap["research_gap"] = ""
+        ok2, reason2 = input_jobs._new_gates(no_gap, props, scope, 2)
+        self.assert_true(not ok2, "research_gap 为空应拒")
+        self.assert_in("research_gap", reason2, f"拒因应指向缺口关: {reason2}")
+
+        # ③ 成员独立性关：3 成员含同题双版本（arXiv 版 + 期刊版同题，
+        # 去重后仅 2 篇独立——09-21 退回簇实测形态）
+        dup_cluster = dict(no_gap)
+        dup_cluster["research_gap"] = "固体 HHG 的 X 机制缺乏实验验证"
+        dup_cluster["member_summaries"] = [
+            {"title": "Remarkable Enhancement of High Harmonic Generation from Superhard Materials"},
+            {"title": "Remarkable Enhancement of High Harmonic Generation from Superhard Materials"},
+            {"title": "Terahertz Harmonic Generation across the Mott Transition"},
+        ]
+        ok3, reason3 = input_jobs._new_gates(dup_cluster, props, scope, 2)
+        self.assert_true(not ok3, "同题双版本凑数（独立成员 2）应拒")
+        self.assert_in("独立成员 2", reason3, f"拒因应指向成员关: {reason3}")
+
+        # ④ 合格主线簇（体系+缺口+3 独立成员）放行
+        good = dict(dup_cluster)
+        good["member_summaries"] = [
+            {"title": "Paper Alpha on Solid HHG Topology"},
+            {"title": "Paper Beta on Weyl Semimetal Harmonics"},
+            {"title": "Paper Gamma on SSH Edge States"},
+        ]
+        ok4, reason4 = input_jobs._new_gates(good, props, scope, 2)
+        self.assert_true(ok4, f"合格主线簇应过八关: {reason4}")
+
     def run_tests(self):
         self._test_distilled_papers_excluded()
         self._test_source_tiers_assigned()
@@ -1207,3 +1274,4 @@ class InputClusteringTests(TestSuite):
         self._test_ops_cluster_routes_defer()
         self._test_new_gate_requires_core_theme()
         self._test_routes_cross_midnight_path()
+        self._test_new_gates_mainline_guards()
