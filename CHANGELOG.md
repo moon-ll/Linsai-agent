@@ -1,5 +1,14 @@
 # 变更记录
 
+## v6.10.35 - 2026-09-21 检索更新落位修复：多源补充移植到真实 job 路径（lit_search 实际 handler）
+
+- 背景：用户问"更新的检索方式有没有按预期起效"。实测验证未生效——今日 BSV R5 / moire R4 共 7 次 lit_search 产出的检索报告均无"多源学术检索补充"章节、无 candidates-*.bib 副产物、无补充日志。排查根因：job 链 lit_search step 的真实 handler 是 `lifecycle/executor.py::_run_lit_search_step`（hermes researcher agent loop 优先 + LiteratureService 降级），而 v6.10.32 把三源并发/year_from/BibTeX 加在了 `proposal_lifecycle/optimize.py::_run_literature_searcher`——该函数只被旧版单 job 兼容路径（`_run_researcher_step`，"向后兼容"注释）调用，改动落在了死路径上。教训：改代码前未核实函数在 job 链中的真实调用关系
+- 移植（`lifecycle/executor.py::_run_lit_search_step`）：agent loop 检索结果之后、写报告之前插入多源补充块——① `search_academic` 三源并发叠加（与 agent loop 结果按 arxiv_id/doi/title 去重，失败静默降级不阻塞）；② candidates-{ts}.bib 副产物 + 报告新增"多源学术检索补充"章节（附 .bib 路径）；③ 日志带源清单与年份口径
+- 时效过滤口径修正（`_multi_source_search_config`）：references 分支扩展为 references/full_review 都限近 3 年——job 链中 references 轮本身无 lit_search job（仅 critic+writer 两步），full_review 轮的检索才是 references 时效补充的实际载体；经典文献由不限年的 hermes agent loop 检索层提供，多源层专注补新。executor 调用侧按 `section_key` 构造传参（full_review 轮 focus_section 为 None 的坑）
+- `optimize.py` 旧路径的同款代码保留（无害，向后兼容路径触发时仍有增益），`_run_literature_searcher` 注释标注
+- 测试：`test_skill_integration.py` 补 full_review 限年断言；`self_test.py --module` 1815/1815 全量通过（v6.10.34 基线 1814 + 新增 1）
+- 更新 `VERSION` 文件 6.10.34 → 6.10.35
+
 ## v6.10.34 - 2026-09-21 整合调用巡检收尾：compose new 路由接入六模块补全 + route 短步骤误滤修复
 
 - 背景：用户要求检查当前链路是否已包含对两个桌面技能的调用。巡检结论——检索能力（academic-literature-search）已完整接入（优化链路 `optimize.py:1614` researcher 定向检索三源并发+年份过滤+BibTeX 副产物；`learning_engine.py:732` 自主学习自动享受并发）；六模块模板（research-proposal）存在缺口：v6.10.31 只注入了 idea_generator 的 prompt，但 `--auto` 早已不在 cron 链路（v6.9.12 知识簇链路取代），全自动设想主路径是 topic_match → compose new → register_from_idea，构建的 idea 只有基础字段——dossier 新章节（技术路线/验证方案/与参考工作的区别）永远为空，模板只在 Web 手动入口（`web_routes_system.py` → `expand_manual_idea`）生效

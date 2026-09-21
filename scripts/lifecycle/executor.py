@@ -710,6 +710,64 @@ def _run_lit_search_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[st
     import time as _t
     result_path = target_dir / f"lit-gap-{int(_t.time())}.md"
 
+    # v6.10.35: 多源学术检索补充（真实 job 路径移植）——v6.10.32 曾把三源
+    # 并发/year_from/BibTeX 加在 optimize._run_literature_searcher，但该函数
+    # 只被旧版单 job 兼容路径（_run_researcher_step）调用，job 链的 lit_search
+    # 实际走本函数（hermes agent loop 优先），更新落在了死路径上（09-21
+    # 实测报告无多源章节/无 .bib 副产物/无补充日志）。此处对齐：
+    #   ① search_academic 三源并发叠加（arxiv+openalex+semantic_scholar，
+    #      失败静默降级不阻塞）；
+    #   ② references/full_review 轮 year_from=当前年-3（references 轮本身
+    #      无 lit_search job，full_review 检索是 references 时效补充的实际
+    #      载体；经典文献由不限年的 agent loop 检索提供，多源层专注补新）；
+    #   ③ 候选文献落 candidates-{ts}.bib，writer 修订 references.md 直接
+    #      取标准条目。
+    multi_source_papers = []
+    bib_path = None
+    search_sources = ("arxiv", "openalex")
+    year_from = None
+    try:
+        import external_fetcher as ef
+        from proposal_lifecycle.optimize import _multi_source_search_config
+        combined_query = " ".join(gap_keywords[:2]) if gap_keywords else "high harmonic generation"
+        # focus_section 在 full_review 轮为 None，按 section_key 构造以触发
+        # 时效过滤分支（references/full_review 限近 3 年）
+        search_sources, year_from = _multi_source_search_config(
+            {"key": section_key} if section_key else None)
+        oa_papers = ef.search_academic(
+            combined_query, max_results=5,
+            sources=search_sources, year_from=year_from,
+        )
+        existing_keys = set()
+        for p in papers:
+            aid = p.get("arxiv_id", "")
+            if aid:
+                existing_keys.add(f"arxiv:{aid}")
+        for p in oa_papers:
+            aid = p.get("arxiv_id", "")
+            doi = (p.get("doi") or "").replace("https://doi.org/", "")
+            title_key = str(p.get("title", "")).strip().lower()[:80]
+            key = f"arxiv:{aid}" if aid else (f"doi:{doi}" if doi else f"title:{title_key}")
+            if key not in existing_keys:
+                existing_keys.add(key)
+                multi_source_papers.append(p)
+        if multi_source_papers:
+            bib_path = target_dir / f"candidates-{int(_t.time())}.bib"
+            try:
+                bib_path.write_text(
+                    ef.format_bibtex(multi_source_papers), encoding="utf-8")
+            except Exception:
+                bib_path = None
+        if _log and multi_source_papers:
+            _log.info(
+                f"[{proposal_id}] 多源检索补充 {len(multi_source_papers)} 篇"
+                f"（{'+'.join(search_sources)}，去重后"
+                f"{f'，限 {year_from} 年后' if year_from else ''}）"
+            )
+    except Exception as e:
+        if _log:
+            _log.warning(f"[{proposal_id}] 多源学术检索失败（降级跳过）: {e}")
+
     lines = [f"# 定向文献检索报告\n", f"## 课题\n{proposal_id}\n"]
     lines.append(f"## 章节\n{section_key}\n")
     lines.append(f"## 检索关键词\n- {keyword_str}\n")
@@ -723,6 +781,24 @@ def _run_lit_search_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[st
         tldr = p.get("tldr", "")
         source_tag = "本地知识库" if not p.get("is_new", True) else "联网检索"
         lines.append(f"- {arxiv_id} | {title} | {authors} | {year} | {score} | {tldr} | 来源：{source_tag}")
+
+    # v6.10.35: 多源补充章节（三源并发聚合结果 + BibTeX 副产物路径）
+    if multi_source_papers:
+        lines.append(f"\n## 多源学术检索补充（{'+'.join(search_sources)}）\n")
+        if bib_path:
+            lines.append(f"标准引用格式（可直接用于 references.md 修订）：{bib_path}\n")
+        for p in multi_source_papers:
+            aid = p.get("arxiv_id", "")
+            doi = (p.get("doi") or "").replace("https://doi.org/", "")
+            authors_list = p.get("authors", [])
+            authors_str = ", ".join(authors_list[:3]) if isinstance(authors_list, list) else str(authors_list)
+            ident = f"arXiv:{aid}" if aid else (f"DOI:{doi}" if doi else "无ID")
+            abstract = (p.get("abstract") or "")[:150]
+            lines.append(
+                f"- {ident} | {p.get('title', '')} | {authors_str} | {p.get('year', '')} | "
+                f"{p.get('venue', '')} | 引用:{p.get('citation_count', 0)} | "
+                f"来源：{p.get('source', 'academic')} | {abstract}"
+            )
 
     result_path.write_text("\n".join(lines), encoding="utf-8")
 

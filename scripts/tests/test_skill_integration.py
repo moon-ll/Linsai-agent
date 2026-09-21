@@ -268,6 +268,12 @@ class SkillIntegrationTests(TestSuite):
         srcs2, yf2 = _multi_source_search_config({"key": "rationale", "title": "立项依据"})
         self.assert_true(yf2 is None, "rationale 轮不限年（机制溯源需经典文献）")
 
+        # full_review 轮：限近 3 年（references 轮无 lit_search job，
+        # full_review 检索是 references 时效补充的实际载体）
+        _, yf_fr = _multi_source_search_config({"key": "full_review", "title": "整篇"})
+        self.assert_eq(yf_fr, datetime.now(timezone.utc).year - 3,
+                       "full_review 轮同样限近 3 年（v6.10.35）")
+
         # 无聚焦（整篇轮）：不限年
         srcs3, yf3 = _multi_source_search_config(None)
         self.assert_true(yf3 is None, "整篇轮不限年")

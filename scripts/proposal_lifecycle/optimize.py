@@ -228,15 +228,18 @@ def _multi_source_search_config(
 ) -> tuple:
     """按聚焦章节返回 (sources, year_from)。
 
-    - references 轮：year_from = 当前年 - 3——呼应 critic 检查项
-      "总数 20-40 篇 + 是否包含近 3 年文献"，补文献优先补新的，
-      时效性缺口直接消解在检索源头上。
+    - references / full_review 轮：year_from = 当前年 - 3——呼应
+      references critic 检查项"总数 20-40 篇 + 是否包含近 3 年文献"，
+      时效性缺口直接消解在检索源头上。注：job 链中 references 轮本身
+      无 lit_search job（仅 critic+writer），full_review 轮的检索才是
+      references 时效补充的实际载体，故两者都限年；经典文献由不限年
+      的 hermes agent loop 检索层提供，多源层专注补新。
     - 其余章节/整篇轮：year_from = None——立项依据/机制溯源常需
       经典高引文献（如 Berry 1984），一刀切限年会误杀奠基性引用。
     - 源：三源并发（search_academic v6.10.31 并发化后墙钟不增加，
       semantic_scholar 匿名 429 由单源容错兜底，失败不拖垮聚合）。
     """
-    if focus_section and focus_section.get("key") == "references":
+    if focus_section and focus_section.get("key") in ("references", "full_review"):
         from datetime import datetime, timezone as _tz
         year_from = datetime.now(_tz.utc).year - _REFERENCES_FRESH_YEARS
         return _MULTI_SOURCE_SOURCES, year_from
@@ -1557,6 +1560,11 @@ class OptimizeMixin:
         """v6.7.11: 根据 gap analysis 执行定向文献检索（知识库优先 + 精确联网补充）。
 
         改造：通过 LiteratureService 统一检索/入库/状态查询。
+        ⚠ v6.10.35 注：本函数不在 job 链主路径上——分步 job 链的 lit_search
+        实际由 lifecycle/executor.py::_run_lit_search_step 执行（hermes agent
+        loop 优先），本函数只被旧版单 job 兼容路径（_run_researcher_step）
+        调用。多源补充/BibTeX 已同步维护于两处，修改检索逻辑时请核对
+        executor 侧。
 
         Args:
             gap_path: _run_gap_identifier 生成的 JSON 文件路径
