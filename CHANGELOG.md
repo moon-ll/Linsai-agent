@@ -1,5 +1,15 @@
 # 变更记录
 
+## v6.10.40 - 2026-09-23 健康检查根因修复：kb_graph 污染闭环（MOC.md 脏 frontmatter + _update_moc/_inject_wikilinks 自我强化）
+
+- 根因追查：v6.10.39 只清了 graph.json 数据 + kb_graph 防御，但"污染来源未明"。深挖确认**污染闭环**：`knowledge/wiki/projects/NSFC-强场超快/MOC.md` 的 `project`/`tags`/`related` 三字段被三层 json.dumps + build_frontmatter 字符串化写成 `[\\\\\\\\"...\\\\"]` 双重转义字符串（含 100+ 反斜杠）。`kb_proposal_reorg._update_moc`（lc-kb-sync cron 每日触发）读回污染串（字符串）→ `build_frontmatter` 对 str 再包引号 → 反斜杠翻倍逐轮自我强化；`_inject_wikilinks` 用字符串 related 生成 `- [[["2503.08052]]` 畸形链接。下游读 MOC 污染 project → `kb_wiki.update_graph_node` 写污染 title 进 graph.json → `_count_graph_orphans` 拼超长路径 Errno 63
+- 修复 1（`scripts/kb_proposal_reorg.py::_update_moc`）：**重建干净 frontmatter 数组字段**——`project=["NSFC-强场超快"]`、`tags=["MOC",...]`、`related=_extract_moc_related(all_proposals)`（从 lifecycle 派生课题标签，去重保序），彻底切断污染闭环而不是复用旧污染值
+- 修复 2（`_strip_polluted_wikilinks`）：剥离 body 中被污染的 `<!-- linsai-wikilinks -->` 畸形链接区块，由后续 kb 流程重建
+- 修复 3（`_coerce_frontmatter_value` + `parse_frontmatter`）：解析 frontmatter 时对数组字段尝试折叠反斜杠并 json.loads 还原，防御性质兜底（失败原样返回不抛异常）
+- 数据清理：应用 `--apply` 修复 MOC.md——frontmatter 三字段恢复干净数组、body 畸形 wikilinks 剥离；保留手工概念/方法/团队/论文/外部链接 sections
+- 验证：`kb_proposal_reorg.py` dry-run + --apply 均成功；修复后 MOC.md frontmatter `project: ["NSFC-强场超快"]` 干净数组；`get_kb_health()` graph_nodes=2247 / graph_orphans=0 / kb_health OK；`self_test.py --module` 1835/1835 全量通过
+- 更新 `VERSION` 文件 6.10.39 → 6.10.40
+
 ## v6.10.39 - 2026-09-23 健康检查发现：kb_graph 污染 title 写入图谱导致 kb_health 测试失败 + 防御性检查
 
 - 背景：09-23 20h 健康检查发现 `self_test.py --module` 实测 1832/1833（vs CHANGELOG 基线 1833/1833 全过）— `_test_kb_health` 抛 `OSError: [Errno 63] File name too long`。定位根因：`knowledge/graph.json` 内有 2 条污染节点（type=projects，path 含 100+ 个反斜杠的转义串 `wiki/projects/[\\\\\\\\...NSFC-强场超快\\\\\\\\...]`），调用 `_count_graph_orphans` 时 `(KNOWLEDGE_DIR / path).exists()` 把整段 path 拼接到路径下，超出 macOS 文件名 255 字节上限。污染来源未明（疑似某次 raw 文献 / YAML 解析错误经 `update_graph_node` 写入图谱）

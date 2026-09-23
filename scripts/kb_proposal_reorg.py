@@ -112,8 +112,44 @@ def parse_frontmatter(text: str) -> Tuple[Dict[str, Any], str]:
                     key, _, val = line.partition(":")
                     key = key.strip()
                     val = val.strip().strip('"').strip("'")
-                    fm[key] = val
+                    fm[key] = _coerce_frontmatter_value(val)
+    # v6.10.40 防污染兜底：任何前 steps 必做一次值还原，
+    # 防 build_frontmatter 把数组字段双重转义写成字符串。
+    for k in ("project", "tags", "related"):
+        if k in fm:
+            fm[k] = _coerce_frontmatter_value(fm[k])
     return fm, body
+
+
+# v6.10.40 污染还原：历史脏数据（MOC.md 等）的数组字段曾被两层 json.dumps
+# 写成 `[\\\\"...\\\\"]` 字符串。此函数识别并折叠反斜杠后 json.loads 还原为 list。
+# 还原失败则原样返回（保留可手工修复），不向上抛异常。
+def _coerce_frontmatter_value(val: Any) -> Any:
+    if not isinstance(val, str):
+        return val
+    s = val.strip()
+    # 折叠连续反斜杠为单个；连续 N 个反斜杠在双层 json.dumps 污染中成对出现，
+    # 折叠后保留奇数个（偶数全消），得到内层 JSON 文本。
+    BS = chr(92)                 # 单个反斜杠字符
+    BS2 = chr(92) * 2            # 两个连续反斜杠字符
+    prev = None
+    while prev != s:
+        prev = s
+        s = s.replace(BS2, BS)   # "\\"(2个) -> "\"(1个)，逐级收敛
+    # 内层若是合法 JSON 数组则还原为 list（可安全覆盖字符串/脏串）
+    candidate = s
+    if candidate.startswith("[") and candidate.endswith("]"):
+        try:
+            return json.loads(candidate)
+        except Exception:
+            pass
+        # 外层再剥一层引号（脏数据异常：`["a"` 或 `["a", "b"` 带残留引号）
+        try:
+            inner = candidate.strip('"')
+            return json.loads(inner)
+        except Exception:
+            pass
+    return val
 
 
 def _extract_title(text: str) -> str:
@@ -137,6 +173,38 @@ def _extract_label(proposal_id: str, brief_text: str) -> str:
     if len(parts) > 1:
         return parts[1] if not parts[0].startswith(("general", "key", "major")) else "-".join(parts[1:-1])
     return proposal_id
+
+
+def _extract_moc_related(all_proposals: List[Tuple[str, str, Path]]) -> List[str]:
+    """聚合 MOC 的 related 概念：所有课题的可读标签（去重保序）。
+
+    v6.10.40：MOC.md 的 related 曾被污染成嵌套转义字符串，改为从 lifecycle
+    proposals 派生的可读标签集合重建，保证是干净数组且不再自我强化。
+    """
+    related = []
+    seen = set()
+    for pid, _stage, prop_dir in all_proposals:
+        label = _extract_label(pid, read_file(prop_dir / "00_proposal-brief.md"))
+        if label and label not in seen:
+            seen.add(label)
+            related.append(label)
+    return related
+
+
+def _strip_polluted_wikilinks(body: str) -> str:
+    """剥离被污染的 linsai-wikilinks 区块。
+
+    v6.10.40：MOC.md 的 `<linsai-wikilinks>` 区块曾被污染成 `[[["a"]]]]` 畸形行
+    （related 字符串被 _inject_wikilinks 嵌套转义）。重建 MOC 时剥离此区块，
+    由后续 kb 流程（_inject_wikilinks / 搜索重建）重新生成干净链接。
+    """
+    import re as _re
+    pattern = _re.compile(
+        r"\s*<!--\s*linsai-wikilinks\s*-->\s*.*?<!--\s*/linsai-wikilinks\s*-->\s*",
+        _re.DOTALL,
+    )
+    cleaned = pattern.sub("\n", body)
+    return cleaned if cleaned != body else body
 
 
 def _find_proposal_dir(proposal_id: str) -> Tuple[Optional[Path], str]:
@@ -712,6 +780,13 @@ class KBProposalReorg:
         lifecycle = load_json(PROPOSALS_ROOT / "_lifecycle.json") or {}
         proposals_data = lifecycle.get("proposals", {})
 
+        # v6.10.40 污染根治：MOC.md 的 project/tags/related 曾被三层 json.dumps
+        # 写成 `[\\\\"...\\\\"]` 字符串且逐轮自我强化。此文件是 lifecycle 派生文件，
+        # 直接重建干净的 frontmatter 数组字段，彻底切断污染闭环，而非复用可能被污染的旧值。
+        fm["project"] = ["NSFC-强场超快"]
+        fm["tags"] = ["MOC", "NSFC", "索引", "强场超快", "#type/MOC", "#status/mature"]
+        fm["related"] = _extract_moc_related(all_proposals)
+
         lines = [build_frontmatter(fm), ""]
         lines.append("# NSFC 强场超快课题知识地图")
         lines.append("")
@@ -745,6 +820,9 @@ class KBProposalReorg:
         # 提取手工维护的 ## 章节（精确匹配标题行，避免引言行误触发）
         _MANUAL_SECTIONS = ("## 课题相关概念", "## 相关方法", "## 相关团队", "## 课题论文", "## 外部链接",
                             "## 🔬 课题相关概念", "## 🛠️ 相关方法", "## 👤 相关团队", "## 📄 课题论文", "## 🔗 外部链接")
+        # v6.10.40：剥离被污染的自动 wikilinks 区块（`- [[["2503.08052]]`
+        # 这类嵌套转义畸形行），阻断旧污染进入重建后的内容。
+        body = _strip_polluted_wikilinks(body)
         preserved_sections = []
         capture = False
         for line in body.split("\n"):
