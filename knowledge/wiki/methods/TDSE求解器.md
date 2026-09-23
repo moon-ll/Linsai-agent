@@ -2,9 +2,9 @@
 title: "TDSE求解器"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-19T16:40:38Z"
+updated: "2026-09-20T04:56:46Z"
 tags: ["计算方法", "TDSE", "数值模拟", "#type/method", "#topic/HHG", "#status/mature", "#status/growing"]
-related: ["2012.10328", "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2312.14174", "Lewenstein模型", "RABBITT", "三步模型", "高次谐波产生"]
+related: ["2012.10328", "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2312.14174", "2604.06703", "Lewenstein模型", "RABBITT", "三步模型", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -80,6 +80,7 @@ TDSE（含时薛定谔方程）数值求解是 HHG 理论的"ground truth"。Lew
 - [[2012.10328]]
 - [[2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function]]
 - [[2312.14174]]
+- [[2604.06703]]
 - [[Lewenstein模型]]
 - [[RABBITT]]
 - [[三步模型]]

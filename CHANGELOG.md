@@ -1,5 +1,18 @@
 # 变更记录
 
+## v6.10.41 - 2026-09-23 token 冗余设计六项修复（工作日 agent loop 调用 230-270 次/天 → 预期 ~1/3）
+
+- 背景：用户反馈"token 消耗特别严重"。审计确认工作日 agent loop 调用从 8 月底 80-170 次/天涨到 230-270 次/天（09-23 当天 272 次/137 job），根因是 v6.9.87 不间断轮转（19h 连续派发）× 7-8 个优化中课题 × 每轮 34 个 LLM 会话模板。逐调用点审查确认六处冗余设计，按浪费量排序修复（已排除嫌疑：lit_read 跨轮重读实测 0%、MEMORY.md 注入有 2200 字符截断兜底、多源检索 HTTP 层零 LLM token）
+- 修复①（最大头，`lifecycle/controller.py::_build_full_round_jobs`）：**已通过章节跳过**——旧实现每轮无条件构建 25 job（3 章节 × critic+gap+search+read+note+writer + full_review/references/monitor/derived），`section_passes` 只用于完成判定从不用于跳过，后期轮次已达标章节照样重跑完整对抗链。现常规轮跳过 passed 章节（依赖链自动重接：后续 critic 依赖最近未跳过章节的 writer，全跳过时回落 idea_review/空依赖），每 3 轮（round_num % 3 == 0）强制复检轮全量构建防跨章影响长期失检；跳过章节 section_passes 保持 True，completion 语义不变。晚段轮次省 30-60% 会话
+- 修复②（`lifecycle/executor.py::_run_lit_read_step`）：**5 篇合并单会话**——旧实现逐篇各开一次 hermes oneshot 会话（5 篇 = 5 个完整 agent 会话，约占轮内会话量 45%）。现一次会话带 5 篇按 `## <arXiv ID>` 分节输出（每维度 2-3 句、总输出 ≤6500 字），regex 解析分节，有效门槛 120 字符；截断/缺失篇目降级 `LiteratureService.read` 单篇兜底（与旧降级路径同源）；timeout 240→600。wiki 笔记写入副作用保持（仅会话产出的有效篇目）
+- 修复③（`_run_lit_search_step`）：**空缺口短路**——gap_identify 产出 0 缺口/0 关键词时（09-23 实测 quantum-geometry R8 scheme 轮），旧链路照样派发：agent loop 白跑回答"关键词为空"（浪费 1 会话），多源回退用默认词 "high harmonic generation" 捞回 2010/2011 泛域老文，lit_read 再烧 5 会话深读低价值文献——单次空缺口 ≈6 会话纯浪费（当天 2 次）。现短路返回 `method=short_circuit` 并落盘带章节标记的空 lit-gap 文件（lit_read 按 v6.10.6 章节匹配读到它 → 无 arxiv_id → 跳过），零 LLM 消耗
+- 修复④（同函数）：**排除清单截断**——旧实现把全部本地论文 ID（实测 1408 个 ≈16.5K 字符/4-8K token）注入每次 lit_search prompt，随 KB 增长线性膨胀，且与解析后程序化去重（is_new 标记 + 多源 existing_keys）职责重叠。现仅提示总量 + 采样 80 个 ID 示例并说明完整去重由系统程序化执行
+- 修复⑤（`proposal_lifecycle/optimize.py::_run_writer_optimize`）：**writer 指令栈按章节裁剪**——"文件纯净性红线"块从 v6.8-v6.10 十几层版本累积的无条件注入改为：通用规则（正文纯净/白名单/内容边界）始终注入，references 工作日志迁移规则仅 references 轮注入，full_review 骨架规则仅 full_review 轮注入（`_purity_rules` + `_eff_section`），rationale/content 轮不再背负无关指令
+- 修复⑥（`_run_update_method_manual_step`）：**手册膨胀治理**——手册每轮重写已涨到 60-186KB（quantum-geometry 186KB ≈ 单会话 5 万 token 读写量，v6.9.60 纪律指令未能阻止）。三层防御：超软上限 60KB 注入压缩任务（目标 ≤40KB）；正常轮指令"只读目录与相关小节，无关章节不重读"；步骤后检测本轮膨胀 >10% 记 warning 供观测
+- 附带修复（`_run_writer_step` 的 `lit_supplement`）：从盲取最新 lit 文件改为章节感知匹配 + 空报告过滤（v6.10.41 短路落盘的空报告/其他章节报告不再误导 writer 找不存在的文献）
+- 测试：新增 `tests/test_token_redundancy_fix.py`（31 断言：空缺口短路零会话+空报告章节标记、排除清单 ≤80 采样+prompt <6000 字符、常规轮跳过 passed 章节+依赖重接+复检轮 25 job 全量、lit_read 合并单会话+截断降级补齐+wiki 写入副作用）；`test_mechanism_hardening.py` 纯净性守卫按章节裁剪语义更新（"full_review.md 同样适用"无条件注入 → `_eff_section == "full_review"` 条件注入）；`self_test.py --module` 1835/1835 全量通过（v6.10.40 基线 1804 + 新增 31）
+- 更新 `VERSION` 文件 6.10.40 → 6.10.41
+
 ## v6.10.40 - 2026-09-23 健康检查根因修复：kb_graph 污染闭环（MOC.md 脏 frontmatter + _update_moc/_inject_wikilinks 自我强化）
 
 - 根因追查：v6.10.39 只清了 graph.json 数据 + kb_graph 防御，但"污染来源未明"。深挖确认**污染闭环**：`knowledge/wiki/projects/NSFC-强场超快/MOC.md` 的 `project`/`tags`/`related` 三字段被三层 json.dumps + build_frontmatter 字符串化写成 `[\\\\\\\\"...\\\\"]` 双重转义字符串（含 100+ 反斜杠）。`kb_proposal_reorg._update_moc`（lc-kb-sync cron 每日触发）读回污染串（字符串）→ `build_frontmatter` 对 str 再包引号 → 反斜杠翻倍逐轮自我强化；`_inject_wikilinks` 用字符串 related 生成 `- [[["2503.08052]]` 畸形链接。下游读 MOC 污染 project → `kb_wiki.update_graph_node` 写污染 title 进 graph.json → `_count_graph_orphans` 拼超长路径 Errno 63

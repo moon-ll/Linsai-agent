@@ -2,13 +2,13 @@
 title: "Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）"
 type: "papers"
 created: "2026-09-11T04:50:58Z"
-updated: "2026-09-11T04:50:58Z"
+updated: "2026-09-21T04:53:13Z"
 tags: ["Berry曲率", "非绝热动力学", "Hall效应", "Wilson loop", "Floquet-Bloch", "拓扑输运", "强场超快"]
-related: ["Berry曲率热点", "Floquet-Bloch Wilson loop有效性", "Wilson loop非绝热修正", "绝热极限破缺", "非绝热Hall电流"]
+related: ["2506.02238", "Berry曲率热点", "Floquet-Bloch Wilson loop有效性", "Wilson loop非绝热修正", "绝热极限破缺", "非绝热Hall电流"]
 source_raw: "2025-2506.02238-non-adiabatic-hall-effect-at-berry-curvature-hot-spot-relate.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.55
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -64,6 +64,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.02238]]
 - [[Berry曲率热点]]
 - [[Floquet-Bloch Wilson loop有效性]]
 - [[Wilson loop非绝热修正]]

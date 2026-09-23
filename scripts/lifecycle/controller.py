@@ -292,6 +292,16 @@ exit 0
 
         模块顺序：rationale → content → scheme → full_review → references → monitor → derived
         其中 rationale/content/scheme 各包含 critic + 4 个 researcher 子任务 + writer。
+
+        v6.10.41: 已通过章节跳过——section_passes 为 True 的正文章节不再
+        无条件重跑完整对抗链（旧实现每轮固定 25 job / ~34 个 LLM 会话，
+        后期轮次多数章节早已达标，纯重复消耗）。规则：
+        - 常规轮：跳过已通过章节，依赖链自动重接（后续章节 critic 依赖
+          最近一个未跳过章节的 writer；全跳过时回落 idea_review/无依赖）；
+        - 强制复检轮（round_num % 3 == 0）：全量构建——防止 full_review/
+          references 修订造成的跨章影响长期不被复检，也周期性校准分数；
+        - 跳过的章节 section_passes 保持 True 不动，完成判定（completion）
+          语义不变。
         """
         from proposal_sections import PROPOSAL_SECTIONS
 
@@ -334,8 +344,23 @@ exit 0
                 self._set_proposal_state(proposal_id, prop_state)
 
         # 3 个主模块：每个 critic + 4 researcher + writer
+        # v6.10.41: 已通过章节跳过（详见 docstring）——常规轮跳过
+        # section_passes=True 的章节，强制复检轮（round_num % 3 == 0）
+        # 全量构建。prev_writer_id 不更新即完成依赖重接。
+        _section_passes = (prop_state or {}).get("section_passes", {}) or {}
+        _force_recheck = (round_num % 3 == 0)
+        _skipped_sections: List[str] = []
         for section in PROPOSAL_SECTIONS[:3]:
             section_key = section["key"]
+            if not _force_recheck and _section_passes.get(section_key):
+                _skipped_sections.append(section_key)
+                if _log:
+                    _next_recheck = (round_num // 3 + 1) * 3
+                    _log.info(
+                        f"[{proposal_id}] r{round_num} 跳过已通过章节 {section_key}"
+                        f"（下次强制复检轮 r{_next_recheck}）"
+                    )
+                continue
             critic_id = _make_job_id(proposal_id, round_num, section_key, STEP_CRITIC)
             gap_id = _make_job_id(proposal_id, round_num, section_key, STEP_GAP_IDENTIFY)
             search_id = _make_job_id(proposal_id, round_num, section_key, STEP_LIT_SEARCH)
@@ -358,11 +383,22 @@ exit 0
 
             prev_writer_id = writer_id
 
+        if _skipped_sections and _log:
+            _log.info(
+                f"[{proposal_id}] r{round_num} 跳过已通过章节: "
+                f"{','.join(_skipped_sections)}（节省 {6 * len(_skipped_sections)} job）"
+            )
+
         # full_review: critic → writer
+        # v6.10.41: 全部正文章节被跳过时，full_review critic 依赖回落到
+        # idea_review（若有）或无依赖（round 1 无 idea_review 的边角场景）。
         full_key = "full_review"
         full_critic_id = _make_job_id(proposal_id, round_num, full_key, STEP_CRITIC)
         full_writer_id = _make_job_id(proposal_id, round_num, full_key, STEP_WRITER)
-        jobs.append(_job(full_key, STEP_CRITIC, [prev_writer_id]))
+        _full_critic_deps = [prev_writer_id] if prev_writer_id else (
+            [idea_review_id] if idea_review_id else []
+        )
+        jobs.append(_job(full_key, STEP_CRITIC, _full_critic_deps))
         jobs.append(_job(full_key, STEP_WRITER, [full_critic_id]))
 
         # references: critic → writer

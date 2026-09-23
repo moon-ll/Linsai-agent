@@ -2,9 +2,9 @@
 title: "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals"
 type: "papers"
 created: "2026-09-16T10:51:22Z"
-updated: "2026-09-16T10:54:51Z"
+updated: "2026-09-23T04:57:05Z"
 tags: ["拓扑半金属", "高次谐波产生", "双圆极化泵浦-探测", "手性动力学", "光波电子学", "亚周期动力学"]
-related: ["Weyl 半金属", "arpes", "pump-probe", "structured light", "双圆极化场（bicircular field）", "强场驱动 HHG", "手性量子动力学", "电子-空穴退相干", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2609.06119", "Weyl 半金属", "arpes", "pump-probe", "structured light", "双圆极化场（bicircular field）", "强场驱动 HHG", "手性量子动力学", "电子-空穴退相干", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.06119-helicity-engineered-nonlinear-optical-responses-in.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -56,6 +56,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2609.06119]]
 - [[Weyl 半金属]]
 - [[arpes]]
 - [[pump-probe]]

@@ -604,6 +604,38 @@ def _run_lit_search_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[st
     gap_keywords = list(dict.fromkeys(all_keywords))[:10]
     keyword_str = "、".join(gap_keywords)
 
+    # v6.10.41: 空缺口短路——gap_identify 产出 0 缺口/0 关键词时（09-23
+    # 实测 quantum-geometry R8 scheme 轮 gap-analysis gaps=0），旧链路照样
+    # 派发：agent loop 白跑一趟回答"关键词为空"（浪费 1 会话），多源回退
+    # 又用默认词 "high harmonic generation" 捞回 2010/2011 年泛域老文，
+    # lit_read 再烧 5 个会话深读低价值文献——单次空缺口约 6 会话纯浪费。
+    # 短路动作：写一份带章节标记的空 lit-gap 文件（lit_read 按 v6.10.6
+    # 章节匹配读到它 → 无 arxiv_id → 跳过），不消耗任何 LLM 会话。
+    if not gap_keywords:
+        from hermes_memory import _write_memory
+        target_dir = prop_dir / "02_literature" / "targeted-research"
+        target_dir.mkdir(parents=True, exist_ok=True)
+        import time as _t
+        result_path = target_dir / f"lit-gap-{int(_t.time())}.md"
+        result_path.write_text(
+            f"# 定向文献检索报告\n\n## 课题\n{proposal_id}\n\n"
+            f"## 章节\n{section_key}\n\n"
+            f"## 检索关键词\n- （本轮无文献缺口，未检索）\n\n"
+            f"## 检索结果\n（critic 未识别文献缺口，本轮跳过定向检索）\n",
+            encoding="utf-8",
+        )
+        _write_memory("researcher",
+            f"[{now_utc()}] lit_search 短路（gap=0）— 课题：{proposal_id}，"
+            f"轮次：{round_num}，章节：{section_name}：critic 未识别缺口，"
+            f"未消耗检索会话"
+        )
+        if _log:
+            _log.info(f"[{proposal_id}] lit_search 短路: gap=0 无关键词，跳过检索会话")
+        return {
+            "success": True, "result_path": str(result_path),
+            "method": "short_circuit", "paper_count": 0,
+        }
+
     # 步骤1：尝试 hermes researcher agent loop 联网检索
     from hermes_memory import _run_hermes_agent, _write_memory
     agent_success = False
@@ -617,12 +649,20 @@ def _run_lit_search_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[st
     _all_known = _local_ids | _exclude_ids
     _exclude_count = len(_all_known)
 
-    # 构建 exclude_prompt 注入 agent prompt（复用简报去重策略）
+    # v6.10.41: 排除清单截断——旧实现把全部本地论文 ID（09-23 实测 1408 个
+    # ≈16.5K 字符/4-8K token）注入每次 lit_search prompt，随 KB 增长线性
+    # 膨胀；而解析后本就有程序化去重（is_new 标记 + 多源 existing_keys），
+    # LLM 侧全量过滤与之职责重叠，属纯 token 开销。改为：仅提示总量 +
+    # 采样 80 个 ID 示例，完整去重由系统程序化执行。
+    _EXCLUDE_SAMPLE_CAP = 80
     _exclude_prompt = ""
     if _all_known:
+        _sample = sorted(str(x) for x in _all_known)[:_EXCLUDE_SAMPLE_CAP]
         _exclude_prompt = (
-            f"\n\n【请跳过以下已处理论文（共 {_exclude_count} 篇）】\n"
-            + "\n".join(sorted(str(x) for x in _all_known))
+            f"\n\n【请优先检索未处理过的新论文（本地已收录 {_exclude_count} 篇，"
+            f"以下为其中部分 ID 示例；完整去重由系统在结果入库时程序化执行，"
+            f"无需逐条比对）】\n"
+            + "\n".join(_sample)
         )
 
     # v6.8.14 WP4: KB-first 三层预检索——注入本地知识库上下文作为背景
@@ -878,82 +918,105 @@ def _run_lit_read_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str,
     read_count = 0
     agent_success = False
 
-    # 步骤1：尝试 hermes researcher agent loop 深度阅读（每篇论文单独派活）
+    # 步骤1：hermes researcher agent loop 深度阅读
+    # v6.10.41: 5 篇合并单会话——旧实现逐篇各开一次 oneshot 会话（5 篇 =
+    # 5 个完整 agent 会话：系统提示 + 多轮 web_search，约占轮内 LLM 会话
+    # 量的 45%）。合并后一次带 5 篇，按 "## <arXiv ID>" 分节输出；输出
+    # 截断/缺失的篇目降级 LiteratureService.read 单篇兜底（与旧降级路径
+    # 同源）。timeout 240→600（单会话串行读 5 篇）。
     from hermes_memory import _run_hermes_agent, _write_memory
 
-    for aid in arxiv_ids[:5]:  # 每轮最多深度阅读 5 篇，避免超时
-        agent_prompt = (
-            f"你是一位专业研究助手（Researcher）。请深度阅读以下论文"
-            f"（课题：{proposal_id}），并整理为结构化笔记。\n\n"
-            f"【arXiv ID】{aid}\n\n"
-            f"请执行：\n"
-            f"1. 使用 web_search 获取论文的完整信息（标题、作者、摘要等）\n"
-            f"2. 输出必须包含以下五个维度，每个维度不少于 3 句实质内容：\n"
-            f"   ## 研究问题（Research Question）\n"
-            f"   论文的核心研究问题、目标或中心论点（the research question, aim, or central argument）。\n\n"
-            f"   ## 研究背景（Background）\n"
-            f"   该问题的学术背景、前人工作、领域现状及研究动机（the background of the question）。\n\n"
-            f"   ## 研究方法（Methods）\n"
-            f"   数据来源、实验方法、理论框架或技术路线（data and method）。\n\n"
-            f"   ## 主要发现与核心结论（Main Results）\n"
-            f"   关键结果、定量发现、核心结论与图表数据（main results and findings）。\n\n"
-            f"   ## 潜在研究方向（Future Directions）\n"
-            f"   研究局限性、注意事项及未解决的开放问题（limitations, caveats, and open questions）。\n"
-        )
+    _aids = arxiv_ids[:5]
+    _MIN_NOTE_CHARS = 120  # 单篇有效笔记门槛（低于视为截断/缺失）
+
+    def _fallback_read(aid: str) -> bool:
+        """单篇降级直读（LiteratureService），成功计入 notes 并返回 True。"""
         try:
-            agent_result = _run_hermes_agent("researcher", agent_prompt, timeout=240)
-            if agent_result.get("success"):
-                agent_success = True
-                output = agent_result.get("output", "")
-                notes.append(f"## {aid}\n\n{output}\n")
-                read_count += 1
-                # v6.8.18 fix: 成功路径下也要建立 wiki/papers/{aid}.md 页面，
-                # 否则后续 lit_note.link_to_proposal() 会因 wiki 页面不存在而返回 False，
-                # 导致 used_by_proposals 反向链接断裂。仅在页面尚不存在时写入，避免覆盖既有深度笔记。
-                try:
-                    from literature_service import LiteratureService
-                    svc = LiteratureService()
-                    existing = svc._get_wiki_paper_note(aid)
-                    if not existing:
-                        svc._save_wiki_paper_note(aid, output, proposal_id)
-                        svc._update_read_status(aid, "deep-read", proposal_id)
-                except Exception as wiki_e:
-                    if _log:
-                        _log.warning(
-                            f"[{proposal_id}] lit_read 成功但 wiki 写入失败 {aid}: {wiki_e}"
-                        )
-                if _log:
-                    _log.info(f"[{proposal_id}] lit_read agent loop 成功: {aid}")
-            else:
-                # agent loop 失败，对该论文降级为 LiteratureService
-                if _log:
-                    _log.warning(
-                        f"[{proposal_id}] lit_read agent loop 失败 {aid}，降级直读: "
-                        f"{agent_result.get('error', '')}"
-                    )
-                try:
-                    from literature_service import LiteratureService
-                    svc = LiteratureService()
-                    result = svc.read(aid, proposal_id=proposal_id)
-                    if result.get("content"):
-                        notes.append(f"## {aid}\n\n{result['content']}\n")
-                        read_count += 1
-                except Exception as e2:
-                    if _log:
-                        _log.warning(f"[{proposal_id}] lit_read 降级直读失败 {aid}: {e2}")
+            from literature_service import LiteratureService
+            svc = LiteratureService()
+            result = svc.read(aid, proposal_id=proposal_id)
+            if result.get("content"):
+                notes.append(f"## {aid}\n\n{result['content']}\n")
+                return True
         except Exception as e:
             if _log:
-                _log.warning(f"[{proposal_id}] lit_read agent loop 异常 {aid}: {e}")
-            # 异常时降级
-            try:
-                from literature_service import LiteratureService
-                svc = LiteratureService()
-                result = svc.read(aid, proposal_id=proposal_id)
-                if result.get("content"):
-                    notes.append(f"## {aid}\n\n{result['content']}\n")
+                _log.warning(f"[{proposal_id}] lit_read 降级直读失败 {aid}: {e}")
+        return False
+
+    agent_prompt = (
+        f"你是一位专业研究助手（Researcher）。请逐一深度阅读以下 "
+        f"{len(_aids)} 篇论文（课题：{proposal_id}），并为每篇整理结构化笔记。\n\n"
+        f"【arXiv ID 清单】\n" + "\n".join(f"- {aid}" for aid in _aids) + "\n\n"
+        f"请执行：\n"
+        f"1. 使用 web_search 逐一获取每篇论文的完整信息（标题、作者、摘要等）\n"
+        f"2. 对每篇论文输出一个独立笔记段落，必须以 '## <arXiv ID>' 行开头"
+        f"（如 '## {_aids[0]}'），共 {len(_aids)} 段，顺序与清单一致\n"
+        f"3. 每段包含以下五个维度，每个维度 2-3 句实质内容：\n"
+        f"   ### 研究问题（Research Question）：论文的核心研究问题、目标或中心论点\n\n"
+        f"   ### 研究背景（Background）：学术背景、前人工作、领域现状及研究动机\n\n"
+        f"   ### 研究方法（Methods）：数据来源、实验方法、理论框架或技术路线\n\n"
+        f"   ### 主要发现与核心结论（Main Results）：关键结果、定量发现、核心结论\n\n"
+        f"   ### 潜在研究方向（Future Directions）：研究局限性、注意事项及未解决的开放问题\n\n"
+        f"注意：总输出控制在 6500 字以内；只输出清单内论文的笔记，不要输出其他内容。\n"
+    )
+
+    try:
+        agent_result = _run_hermes_agent("researcher", agent_prompt, timeout=600)
+        if agent_result.get("success"):
+            output = agent_result.get("output", "")
+            # 解析 "## <aid>" 分节
+            parts = re.split(r"\n?##\s+(\d{4}\.\d{4,5})", output)
+            per_aid: Dict[str, str] = {}
+            for i in range(1, len(parts) - 1, 2):
+                per_aid[parts[i]] = parts[i + 1].strip()
+            for aid in _aids:
+                body = per_aid.get(aid, "")
+                if len(body) >= _MIN_NOTE_CHARS:
+                    agent_success = True
+                    notes.append(f"## {aid}\n\n{body}\n")
                     read_count += 1
-            except Exception:
-                pass
+                    # v6.8.18 fix: 建立 wiki/papers/{aid}.md 页面（lit_note
+                    # .link_to_proposal() 依赖），仅页面不存在时写入。
+                    try:
+                        from literature_service import LiteratureService
+                        svc = LiteratureService()
+                        existing = svc._get_wiki_paper_note(aid)
+                        if not existing:
+                            svc._save_wiki_paper_note(aid, body, proposal_id)
+                            svc._update_read_status(aid, "deep-read", proposal_id)
+                    except Exception as wiki_e:
+                        if _log:
+                            _log.warning(
+                                f"[{proposal_id}] lit_read 成功但 wiki 写入失败 {aid}: {wiki_e}"
+                            )
+                else:
+                    if _log:
+                        _log.info(
+                            f"[{proposal_id}] lit_read 合并会话缺 {aid} 笔记"
+                            f"（{len(body)} 字符），降级单篇直读"
+                        )
+                    if _fallback_read(aid):
+                        read_count += 1
+            if _log:
+                _log.info(
+                    f"[{proposal_id}] lit_read 合并会话完成: "
+                    f"{len(per_aid)}/{len(_aids)} 篇有笔记"
+                )
+        else:
+            if _log:
+                _log.warning(
+                    f"[{proposal_id}] lit_read 合并 agent loop 失败，批量降级直读: "
+                    f"{agent_result.get('error', '')}"
+                )
+            for aid in _aids:
+                if _fallback_read(aid):
+                    read_count += 1
+    except Exception as e:
+        if _log:
+            _log.warning(f"[{proposal_id}] lit_read 合并 agent loop 异常: {e}")
+        for aid in _aids:
+            if _fallback_read(aid):
+                read_count += 1
 
     # 如果 agent loop 完全没有成功，对所有论文执行一次批量降级
     if not agent_success and read_count == 0:
@@ -1107,15 +1170,31 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
             pass
 
     # 构造 lit_supplement：使用本 proposal 下 targeted-research 目录最新文件
+    # v6.10.41: 章节感知 + 空报告过滤——旧实现盲取最新 lit 文件：可能指向
+    # 其他章节的检索报告（跨章节串读），或指向 v6.10.41 短路落盘的空报告
+    # （gap=0 无新文献），两种情况都误导 writer 去找不存在的文献。
     lit_supplement = ""
     targeted_dir = prop_dir / "02_literature" / "targeted-research"
     if targeted_dir.exists():
         lit_files = sorted(targeted_dir.glob("lit-gap-*.md"), reverse=True)
-        if lit_files:
-            lit_supplement = (
-                f"\n【文献补充（researcher 定向检索）】\n"
-                f"请参考 {lit_files[0]} 中的新文献，在修订时引用。\n"
-            )
+        _lit_file = lit_files[0] if lit_files else None
+        for _lf in lit_files:
+            try:
+                if f"## 章节\n{section_key}\n" in _lf.read_text(encoding="utf-8")[:400]:
+                    _lit_file = _lf
+                    break
+            except Exception:
+                continue
+        if _lit_file is not None:
+            try:
+                _lit_head = _lit_file.read_text(encoding="utf-8")[:400]
+            except Exception:
+                _lit_head = ""
+            if "无文献缺口" not in _lit_head and "跳过定向检索" not in _lit_head:
+                lit_supplement = (
+                    f"\n【文献补充（researcher 定向检索）】\n"
+                    f"请参考 {_lit_file} 中的新文献，在修订时引用。\n"
+                )
 
     # v6.9.30: 程序化 AI 写作模式检测——writer 步骤重新运行（与 critic 步骤
     # 结果一致，确定性），注入 writer prompt 并用于后续评分 cap
@@ -1657,6 +1736,22 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
     else:
         method_source = proposal_path.read_text(encoding="utf-8")[:8000]
 
+    # v6.10.41: 手册膨胀治理——手册被本步骤每轮读写，实测已涨到 60-186KB
+    # （quantum-geometry 186KB ≈ 单会话 5 万 token 的读写量，v6.9.60 的
+    # 纪律指令没能阻止增长）。三层防御：① 超软上限（60KB）时注入压缩
+    # 任务（目标 ≤40KB）；② 正常情况也只读目录与相关小节；③ 步骤后
+    # 检测本轮膨胀 >10% 记 warning，供 monitor/repair 观测。
+    _manual_size = manual_path.stat().st_size if manual_path.exists() else 0
+    _MANUAL_SOFT_CAP = 60000
+    _size_hint = ""
+    if _manual_size > _MANUAL_SOFT_CAP:
+        _size_hint = (
+            f"■ 压缩任务（当前手册 {_manual_size} 字符，超过 {_MANUAL_SOFT_CAP} 上限）：\n"
+            f"- 本轮以压缩合并为主：将语义重复/过时的条目合并精简，目标全册\n"
+            f"  ≤40000 字符；新增内容仅限本轮方案新引入的方法细节。\n"
+            f"- 定位重复只需读文件头部目录区与最近章节，不必逐字通读全册。\n\n"
+        )
+
     prompt = (
         f"请根据以下申请书的研究方案部分，更新方法学手册（{manual_path}）。\n\n"
         f"要求：\n"
@@ -1664,9 +1759,12 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
         f"2. 说明潜在风险和替代方案\n"
         f"3. 方法学手册是方法层面的补充文档，不要重复申请书的思路性叙述\n"
         f"4. 直接写入文件 {manual_path}\n\n"
+        f"{_size_hint}"
         f"■ 手册质量纪律（v6.9.60，本文件是方法学手册的唯一真相源）：\n"
         f"- 更新前先读现有手册，改写/合并既有条目，禁止在文末追加与已有\n"
         f"  条目重复的新段落（历史膨胀实测 47KB，含成片重复）。\n"
+        f"- 读手册时优先读目录与本次方案相关的小节，与本轮方案无关的\n"
+        f"  章节不必重读也不必改写。\n"
         f"- 同一方法细节只保留一处：参数表/判据/装置清单合并去重。\n"
         f"- 不写入轮次说明、更新日志等过程性记录（如需注明修订，用一行\n"
         f"  日期戳于文件头，不另起段落）。\n\n"
@@ -1677,6 +1775,18 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
     result = self._run_hermes("writer", prompt, timeout=600)
     if not result.get("success"):
         return {"success": False, "error": result.get("error", "更新方法学手册失败")}
+    # v6.10.41: 事后膨胀检测（>10% 记 warning）
+    try:
+        _after_size = manual_path.stat().st_size if manual_path.exists() else 0
+        if _manual_size and _after_size > _manual_size * 1.10:
+            if _log:
+                _log.warning(
+                    f"[{proposal_id}] method-manual 本轮膨胀 "
+                    f"{_after_size - _manual_size} 字符"
+                    f"（{_manual_size}→{_after_size}），超出 10% 阈值"
+                )
+    except Exception:
+        pass
     return {"success": True, "manual_path": str(manual_path)}
 
 

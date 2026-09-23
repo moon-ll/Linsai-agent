@@ -2,9 +2,9 @@
 title: "arpes"
 type: "methods"
 created: "2026-09-11T16:41:26Z"
-updated: "2026-09-19T04:56:12Z"
+updated: "2026-09-20T04:56:46Z"
 tags: ["方法学", "#type/method"]
-related: ["2405.12679", "2507.14890", "2510.03759"]
+related: ["2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors", "2405.12679", "2507.14890", "2510.03759"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.5
@@ -49,6 +49,7 @@ ARPES本质仍是表面敏感、仅探测占据态的（准）平衡态积分探
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors]]
 - [[2405.12679]]
 - [[2507.14890]]
 - [[2510.03759]]

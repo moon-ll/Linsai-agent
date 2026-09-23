@@ -1180,9 +1180,13 @@ class SectionHygieneTests(TestSuite):
             "内容质量纪律" in opt_src and "writer_quality_text" in opt_src,
             "writer 应含质量纪律与缺陷指令注入（v6.9.55 质量口径）",
         )
+        # v6.10.41: 纯净性红线按章节裁剪——full_review 骨架规则从无条件
+        # 注入改为 full_review 轮条件注入（_purity_rules + _eff_section），
+        # 守卫同步改为验证条件分支与新标记串仍存在。
         self.assert_true(
-            "full_review.md 同样适用" in opt_src,
-            "纯净性红线应扩展覆盖 full_review.md",
+            "_eff_section == \"full_review\"" in opt_src
+            and "full_review.md 只写全文逻辑骨架" in opt_src,
+            "纯净性红线应在 full_review 轮条件注入（v6.10.41 章节裁剪）",
         )
 
         # 11.5 standards 守卫：预算条目已写入

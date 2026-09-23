@@ -2,9 +2,9 @@
 title: "2026-2608_25121-carrier-resolved-attosecond-valley-polarimetry-of-"
 type: "papers"
 created: "2026-08-29T13:05:19Z"
-updated: "2026-08-30T04:54:02Z"
+updated: "2026-09-21T04:53:15Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["2608.25121", "高次谐波产生"]
 source_raw: "2026-2608.25121-carrier-resolved-attosecond-valley-polarimetry-of-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,5 +186,6 @@ $$i \partial_t \rho_k = [H^W_k + \mathbf{E}(t)\cdot\mathbf{A}^W_k, \rho_k] + i\m
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.25121]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

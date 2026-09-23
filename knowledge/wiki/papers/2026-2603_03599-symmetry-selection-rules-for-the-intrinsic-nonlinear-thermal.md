@@ -2,9 +2,9 @@
 title: "交变磁体中本征非线性热霍尔效应的对称性选择定则：量子度规与C2旋转对称性的角色"
 type: "papers"
 created: "2026-09-02T04:51:19Z"
-updated: "2026-09-12T10:56:06Z"
+updated: "2026-09-22T04:55:10Z"
 tags: ["交变磁体", "量子度规", "非线性热霍尔", "对称性选择定则", "Berry几何", "二阶响应"]
-related: ["Berry曲率", "C2旋转对称性破缺", "general-berry-mnps3-rashba-20260816", "pump-probe", "二阶非线性光学", "交变磁体", "量子度规张量", "非线性霍尔效应"]
+related: ["2603.03599", "Berry曲率", "C2旋转对称性破缺", "general-berry-mnps3-rashba-20260816", "pump-probe", "二阶非线性光学", "交变磁体", "量子度规张量", "非线性霍尔效应"]
 source_raw: "2026-2603.03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -60,6 +60,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.03599]]
 - [[Berry曲率]]
 - [[C2旋转对称性破缺]]
 - [[general-berry-mnps3-rashba-20260816]]

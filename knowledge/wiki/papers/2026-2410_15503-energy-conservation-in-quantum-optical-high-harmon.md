@@ -2,9 +2,9 @@
 title: "2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon"
 type: "papers"
 created: "2026-08-29T17:50:50Z"
-updated: "2026-08-30T04:53:57Z"
+updated: "2026-09-22T04:55:09Z"
 tags: []
-related: ["Corkum", "Lewenstein模型"]
+related: ["2410.15503", "Corkum", "Lewenstein模型"]
 source_raw: "2026-2410.15503-energy-conservation-in-quantum-optical-high-harmon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,6 +94,7 @@ $$Π(Nω)|ψ⟩ = ∑_{n_q=0}^{⌊N/q⌋} c_{N-qn_q, n_q} |N-qn_q⟩ ⊗ |n_q⟩
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2410.15503]]
 - [[Corkum]]
 - [[Lewenstein模型]]
 <!-- /linsai-wikilinks -->
