@@ -1,5 +1,13 @@
 # 变更记录
 
+## v6.10.39 - 2026-09-23 健康检查发现：kb_graph 污染 title 写入图谱导致 kb_health 测试失败 + 防御性检查
+
+- 背景：09-23 20h 健康检查发现 `self_test.py --module` 实测 1832/1833（vs CHANGELOG 基线 1833/1833 全过）— `_test_kb_health` 抛 `OSError: [Errno 63] File name too long`。定位根因：`knowledge/graph.json` 内有 2 条污染节点（type=projects，path 含 100+ 个反斜杠的转义串 `wiki/projects/[\\\\\\\\...NSFC-强场超快\\\\\\\\...]`），调用 `_count_graph_orphans` 时 `(KNOWLEDGE_DIR / path).exists()` 把整段 path 拼接到路径下，超出 macOS 文件名 255 字节上限。污染来源未明（疑似某次 raw 文献 / YAML 解析错误经 `update_graph_node` 写入图谱）
+- 修复 1（数据层）：手动清理 graph.json 2 条污染节点 + 2 条相关边（备份 `knowledge/graph.json.bak-kbhealth-20260923`），原子写回；清理后 `_count_graph_orphans` 实测 0 孤儿（vs 修复前 Errno 63），`graph_nodes` 2249 → 2247
+- 修复 2（代码层 `scripts/kb_graph.py::update_graph_node`）：增加防御性检查——title 含连续 ≥3 个反斜杠视为污染数据，拒绝写入（返回前不抛异常，保持现有调用兼容）；同步检查非字符串 / 空字符串
+- 测试：`test_core.py` 新增 `_test_kb_graph_defensive`（正常 title 通过 + 连续 50×3 反斜杠污染 title 被拒绝，2 断言）；`self_test.py --module` 1835/1835 全量通过（v6.10.38 基线 1833 + 新增 2）
+- 更新 `VERSION` 文件 6.10.38 → 6.10.39
+
 ## v6.10.38 - 2026-09-21 簇持续积累结构性修复：linked 簇影子吸收（连续 4 周 assigned=0 根治）
 
 - 背景：用户问"已有簇的持续积累效果如何"。实测数据揭示结构性空转——**连续 4 周（09-05/09-12/09-19/09-20）assigned 全部为 0**，注册表 62 簇中 open=0（59 linked + 3 closed），孤儿池 583 条（334 条处于 29-42 天濒清理窗口）。根因是簇生命周期结构性循环：成簇 → 当周被 topic_match 路由 → linked → 不再吸收 → open 清零；assign_summaries 只往 open 簇融入、recycle_orphans 只回收进 open 簇、form_new_clusters 的开簇查重又与全部簇（含 linked）比对——同主题新文献"无簇可归 + 开新簇被防换皮查重挡回"双路皆堵，只能滞留孤儿池等 42 天清理 = 系统性知识流失。上周末 R18-R31 共 14 轮约百篇深读文献全部落孤儿

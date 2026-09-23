@@ -620,6 +620,7 @@ class KbSubmoduleTests(TestSuite):
             self._test_kb_text()
             self._test_kb_graph()
             self._test_kb_health()
+            self._test_kb_graph_defensive()
         except Exception as e:
             self.results.append(
                 TestResult("_kb_submodule", False, 0.0, f"{type(e).__name__}: {e}")
@@ -711,6 +712,23 @@ class KbSubmoduleTests(TestSuite):
         # 8. 综合健康度
         health = self.kbh.get_kb_health()
         self.assert_eq(health.get("graph_nodes"), 3, "kb_health 综合节点数")
+
+    # ------------------------------------------------------------------
+    # kb_graph 防御性检查（v6.10.39）：拒绝污染 title 写入图谱
+    # ------------------------------------------------------------------
+    def _test_kb_graph_defensive(self):
+        # 9. 正常 title 仍可写入（基线）
+        good_title = "正常标题v61039"
+        self.kbg.update_graph_node(good_title, "concepts", "wiki/concepts/test-正常.md", "seedling")
+        graph = self.kbg._load_graph()
+        self.assert_true(good_title in graph["nodes"], "kb_graph 正常 title 写入通过")
+        # 清理
+        self.kbg._remove_graph_node(good_title)
+        # 10. 连续 3 个反斜杠的污染 title 应被拒绝
+        bad_title = "[" + "\\\\\\\\\\\\" * 50 + "污染节点" + "\\\\\\\\\\\\" * 50 + "]"
+        self.kbg.update_graph_node(bad_title, "projects", "wiki/projects/污染.md", "mature")
+        graph = self.kbg._load_graph()
+        self.assert_true(bad_title not in graph["nodes"], "kb_graph 连续反斜杠污染 title 被拒绝")
 
 
 # ---------------------------------------------------------------------------

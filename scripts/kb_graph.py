@@ -186,7 +186,15 @@ def _remove_graph_node(title: str) -> None:
 
 def update_graph_node(title: str, wiki_type: str, path: str,
                       growth_stage: str = "seedling") -> None:
-    """更新或创建知识图谱节点。"""
+    """更新或创建知识图谱节点。
+
+    防御性检查（v6.10.39）：title 含连续 ≥3 个反斜杠视为污染数据，拒绝写入。
+    历史背景：曾有调用方传入含反斜杠的 title（疑似 YAML 解析错误或反序列化串污染），
+    导致 graph.json 出现长 path（如 `[\\\\\\\\...NSFC-...\\\\\\\\...]`），调用
+    `_count_graph_orphans` 时抛 OSError [Errno 63] File name too long。
+    """
+    if not isinstance(title, str) or "\\\\\\" in title or not title.strip():
+        return
     with _graph_file_lock():
         graph = _load_graph()
         graph["nodes"][title] = {
