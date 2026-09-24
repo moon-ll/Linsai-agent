@@ -1,5 +1,15 @@
 # 变更记录
 
+## v6.10.42 - 2026-09-24 数据域滚动治理：housekeeping 守护（分割+滚动释放，用户审计诉求落地）
+
+- 背景：用户提出"持续膨胀文档需要适当分割+滚动释放（如日志）"。全库审计确认已有机制覆盖 linsai.log（TimedRotatingFileHandler 30 天轮转）、method-manual（v6.10.41 软上限 60KB+压缩任务）、kanban execution_history（200 条）、error_history（10 条）、processed_sources（28 天滚动）——但五类文件持续膨胀无治理：weekend-input 周快照 32.7MB（sources-*.json 每周 2-4.5MB 累积无清理）、hermes researcher MEMORY.md 196KB/859 条（纯追加，430+ 条 job 日志噪音）、proposal-draft-rN.md 轮次备份无上限（44 个积压）、knowledge/*.bak* 手工备份累积、reading-notes.md 27-51KB 持续追加
+- 新增 `scripts/housekeeping.py`（零依赖标准库，dry-run/apply/status/self-check 四模式，治理原则：可再生数据超限删除，资产类只归档分割不删内容）：① weekend-input 周快照 >8 周 gzip 压缩、压缩档 >24 周删除（活注册表 clusters.json 等白名单永不触碰）② profile MEMORY.md >120KB 或 >900 条滚动，保留"尾部累计 ≥40KB 且 ≥200 条"，旧条目移入 MEMORY-archive-{date}.md（首版按条数切实测 859→500 条仅 196KB→192KB 无效，改为按字节切后 196KB→78KB）③ proposal-draft-rN.md 保留最近 3 版（git 历史兜底）④ knowledge 同前缀 bak 保留最近 2 个 ⑤ reading-notes >60KB 按 `## ` 条目边界分割，旧段入 reading-notes-archive-{date}.md
+- 修复（测试实测捕获）：周快照首版 glob(SNAPSHOT_PATTERNS) 匹配不到 `.json.gz` 压缩档（后缀不符），压缩档永远进不了超龄删除分支——改为 iterdir + fnmatch（去 .gz 后缀统一匹配）
+- 挂接：`kb_auto_sync.run_sync()` 尾部每日调用（12:40 cron lc-kb-sync），fail-open 不阻塞同步；无需新增 cron（不触碰 v6.8.54 cron 拓扑清单）
+- 首次执行（--apply）：MEMORY.md 196KB→78KB（659 条归档至 MEMORY-archive-20260924.md，§ 分隔格式与最新条目完好）；draft 轮次备份删除 44 个释放 3.7MB；knowledge bak 删除 3 个释放 259KB；research_proposals 39.0MB→35.3MB。周快照压缩窗口下周陆续开启（当前最老 54 天 < 56 天阈值）
+- 测试：新增 `tests/test_housekeeping.py`（30 断言：快照压缩/超龄删/活文件豁免、MEMORY 按字节滚动+归档不丢内容+未超限不动、draft 保留 3 版、bak 同前缀留 2、笔记按 ## 边界分割）；`self_test.py --module` 固定清单补入 `test_token_redundancy_fix` + `test_housekeeping`（此前新套件仅全量自动发现模式覆盖，--module 健康检查不含）；`self_test.py --module` **1896/1896** 全量通过（v6.10.41 后 1835 + token 冗余 31 + housekeeping 30）
+- 更新 `VERSION` 文件 6.10.41 → 6.10.42
+
 ## v6.10.41 - 2026-09-23 token 冗余设计六项修复（工作日 agent loop 调用 230-270 次/天 → 预期 ~1/3）
 
 - 背景：用户反馈"token 消耗特别严重"。审计确认工作日 agent loop 调用从 8 月底 80-170 次/天涨到 230-270 次/天（09-23 当天 272 次/137 job），根因是 v6.9.87 不间断轮转（19h 连续派发）× 7-8 个优化中课题 × 每轮 34 个 LLM 会话模板。逐调用点审查确认六处冗余设计，按浪费量排序修复（已排除嫌疑：lit_read 跨轮重读实测 0%、MEMORY.md 注入有 2200 字符截断兜底、多源检索 HTTP 层零 LLM token）

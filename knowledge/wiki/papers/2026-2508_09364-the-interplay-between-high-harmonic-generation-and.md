@@ -2,9 +2,9 @@
 title: "2026-2508_09364-the-interplay-between-high-harmonic-generation-and"
 type: "papers"
 created: "2026-08-29T18:01:22Z"
-updated: "2026-08-30T04:53:58Z"
+updated: "2026-09-24T04:54:20Z"
 tags: []
-related: ["固体高次谐波", "高次谐波产生"]
+related: ["2508.09364", "固体高次谐波", "高次谐波产生"]
 source_raw: "2026-2508.09364-the-interplay-between-high-harmonic-generation-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -270,6 +270,7 @@ $$\frac{dn}{dt} = -(R_1 + Q_1)n - (R_2 + Q_2)n^2$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.09364]]
 - [[固体高次谐波]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

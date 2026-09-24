@@ -2,9 +2,9 @@
 title: "2023-2311_11257-generation-of-squeezed-high-order-harmonics"
 type: "papers"
 created: "2026-08-29T02:30:05Z"
-updated: "2026-08-29T04:55:27Z"
+updated: "2026-09-24T04:54:18Z"
 tags: []
-related: ["三步模型"]
+related: ["2311.11257", "三步模型"]
 source_raw: "2023-2311.11257-generation-of-squeezed-high-order-harmonics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,5 +97,6 @@ HHG自1987年McPherson和Ferray开创以来，已在气体、液体、固体和�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2311.11257]]
 - [[三步模型]]
 <!-- /linsai-wikilinks -->

@@ -74,6 +74,23 @@ def run_sync() -> dict:
         state["auto_sync_history"] = state["auto_sync_history"][-30:]  # 保留 30 次
         _save_sync_state(state)
 
+        # v6.10.42: 数据域滚动治理挂接——周快照压缩/MEMORY 滚动/draft 备份
+        # 裁剪/bak 清理/笔记分割（housekeeping 自身 fail-open，不阻塞同步）
+        try:
+            from housekeeping import run_all as _hk_run_all
+            hk = _hk_run_all(dry_run=False)
+            hk_actions = sum([
+                hk["weekend_snapshots"]["compressed"] + hk["weekend_snapshots"]["deleted"],
+                hk["profile_memory"]["rolled"],
+                hk["draft_backups"]["deleted"],
+                hk["knowledge_baks"]["deleted"],
+                hk["reading_notes"]["split"],
+            ])
+            if hk_actions:
+                print(f"[{_now_local()}] ◐ 滚动治理: {hk_actions} 项动作")
+        except Exception as e:
+            print(f"[{_now_local()}] ⚠ 滚动治理跳过: {e}")
+
         return result
 
     except Exception as e:
