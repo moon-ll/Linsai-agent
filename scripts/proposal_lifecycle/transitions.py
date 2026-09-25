@@ -30,6 +30,10 @@ class TransitionsMixin:
     ) -> Dict[str, Any]:
         """流转 proposal 到指定阶段。
 
+        语义约定（v6.10.50，用户裁决）：archived 是**人工审查通过的荣誉
+        状态**——只收验收通过的课题；立项阶段被否的设想走 rejected_ideas
+        台账（_lifecycle.json）+ _rejected-ideas/ 目录，不得进 archived。
+
         Args:
             proposal_id: 课题 ID
             to_stage: 目标阶段（drafts/optimizing/pending_review/archived）
