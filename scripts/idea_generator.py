@@ -264,6 +264,12 @@ def _build_idea_prompt(materials: Dict[str, Any], gaps: List[Dict[str, Any]]) ->
     （技术路线分步）/ validation（验证方案）/ comparison（与参考工作
     的区别）三个字段，content 强制方法具体化（禁止模糊表述），
     comparison 强制增量贡献/边界界定/依赖关系，防"换皮课题"。
+    v7.0.0: 六模块方法论（背景动机/核心科学问题/route/validation/
+    comparison/feasibility 的字段质量定义）收敛至 .hermes/skills/
+    research-proposal/SKILL.md 三节，经 skill_loader 按节裁剪注入
+    （fail-open：skill 缺失返回空串不阻塞）；prompt 只保留 JSON
+    输出契约（字段名 + comparison 子结构，_coerce_idea_fields 的
+    解析口径）与 defer 门槛等编排逻辑。
     """
     briefing_text = "\n\n".join(b["text"][:800] for b in materials.get("briefings", [])[:2])
     paper_text = "\n\n".join(
@@ -271,6 +277,15 @@ def _build_idea_prompt(materials: Dict[str, Any], gaps: List[Dict[str, Any]]) ->
         for p in materials.get("papers", [])[:5]
     )
     gap_text = "\n".join(f"- {g['text']}" for g in gaps[:5])
+
+    # v7.0.0: 六模块方法论经 skill_loader 注入（fail-open 返回空串）
+    try:
+        from skill_loader import inject_block
+        _rp_skill = inject_block(
+            "research-proposal", ["三、课题设想六模块"], note="六模块齐备，缺一不可"
+        )
+    except Exception:
+        _rp_skill = ""
 
     user_prompt = f"""请基于以下近期文献和讨论，生成 1-3 个高质量研究设想。
 
@@ -283,14 +298,15 @@ def _build_idea_prompt(materials: Dict[str, Any], gaps: List[Dict[str, Any]]) ->
 【识别到的研究缺口】
 {gap_text}
 
-要求每个设想包含以下字段，输出为 JSON 数组：
+{_rp_skill}
+要求每个设想包含以下字段，输出为 JSON 数组（字段名与结构为输出契约，
+各字段内容质量按上述 skill 六模块标准执行）：
 - title: 课题标题（具体、准确）
-- background: 研究背景和动机（100-200 字，需点明核心科学问题）
-- gap: 现存研究空白或瓶颈（100 字以内）
-- content: 拟开展研究内容（2-4 条，每条必须具体到方法/材料/体系，
-  如"基于时间分辨HHG光谱测量..."；禁止"利用超快测量技术"这类模糊表述）
-- route: 技术路线分步（2-4 条，每条一步，含具体方法名与最后一步验证）
-- validation: 验证方案（如何验证预期结果正确性 + 可能的替代解释及排除方法）
+- background: 研究背景和动机
+- gap: 现存研究空白或瓶颈
+- content: 拟开展研究内容（2-4 条）
+- route: 技术路线分步（2-4 条）
+- validation: 验证方案
 - approach: 拟采用技术路线（一句话概述，与 route 一致）
 - innovations: 创新点（2-3 条）
 - comparison: 与参考工作的区别（核心模块，JSON 对象）：
@@ -361,12 +377,14 @@ def generate_research_ideas(materials: Dict[str, Any], gaps: List[Dict[str, Any]
         _log_warn("LLM 不可用，跳过研究设想生成")
         return []
 
+    # v7.0.0: 六模块方法论浓缩句收敛至 skill（_build_idea_prompt 内经
+    # skill_loader 注入），system prompt 只保留角色设定与真实性约束；
+    # "只换材料不换科学问题的不算新课题"为 defer 门槛判定语义，保留。
     system_prompt = (
         "你是林赛（Lin Sai），一位擅长从文献和讨论中提炼研究方向的物理学家。"
         "你的任务是基于可靠来源生成结构化研究设想，不杜撰、不夸大。"
-        "每个设想必须说清：具体方法（禁止模糊表述）、分步技术路线、验证方案、"
-        "以及与参考工作的区别（增量贡献/边界界定/依赖关系）——"
-        "只换材料不换科学问题的不算新课题。"
+        "每个设想按 research-proposal skill 六模块标准组织"
+        "（已注入用户消息），只换材料不换科学问题的不算新课题。"
     )
     user_prompt = _build_idea_prompt(materials, gaps)
 

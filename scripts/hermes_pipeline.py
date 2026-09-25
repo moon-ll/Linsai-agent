@@ -76,6 +76,7 @@ __all__ = [
     "STAGE_PROFILE_MAP",
     "STAGE_ARTIFACTS",
     "STAGE_PROMPTS",
+    "STAGE_SKILLS",
 ]
 
 # ---------------------------------------------------------------------------
@@ -200,6 +201,47 @@ STAGE_PROMPTS: Dict[int, str] = {
         "## 优化策略\n...\n"
     ),
 }
+
+
+# ---------------------------------------------------------------------------
+# v7.0.0: 各阶段 prompt 末尾追加 skill 方法学指引
+# ---------------------------------------------------------------------------
+# skill 架构迭代（用户裁决 2026-09-25）：方法学真相源放 .hermes/skills/
+# <name>/SKILL.md。六阶段派活 prompt 不内联方法学正文（token 友好），
+# 只在末尾追加一行 skill 路径引用，由 agent 会话按需深读（hermes 项目
+# 本地 trusted 目录，agent 会话自动进 skills index）。
+# skill_loader 导入失败时整行跳过（fail-open，不阻塞派活）。
+try:
+    from skill_loader import skill_path
+
+    def _skill_ref_line(names: List[str]) -> str:
+        """构造 skill 引用行（多个 skill 路径以 " + " 连接）。"""
+        return "方法学指引（按需读取）：" + " + ".join(
+            str(skill_path(n)) for n in names) + "\n"
+except Exception:
+    def _skill_ref_line(names: List[str]) -> str:
+        return ""
+
+
+# 阶段 → 方法学 skill 映射：
+#   方向校准官（pipeline-runner）/ 科学问题架构师（analyst）→ research-proposal
+#   文献调研员（researcher）→ literature-reading
+#   缺口分析师（analyst）→ research-proposal
+#   撰写专家（writer）→ nsfc-writing + research-proposal
+#   评审专家（reviewer）→ nsfc-writing + quality-review
+STAGE_SKILLS: Dict[int, List[str]] = {
+    0: ["research-proposal"],
+    1: ["literature-reading"],
+    2: ["research-proposal"],
+    3: ["research-proposal"],
+    4: ["nsfc-writing", "research-proposal"],
+    5: ["nsfc-writing", "quality-review"],
+}
+
+for _sid, _skill_names in STAGE_SKILLS.items():
+    _ref = _skill_ref_line(_skill_names)
+    if _ref:
+        STAGE_PROMPTS[_sid] = STAGE_PROMPTS[_sid] + _ref
 
 
 # ---------------------------------------------------------------------------

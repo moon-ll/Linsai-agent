@@ -10,6 +10,14 @@ test_skill_integration.py — 桌面技能整合回归测试（v6.10.31）
        search_academic 并发聚合（monkeypatch 离线验证）/ year_from
        年份过滤 / BibTeX 与 RIS 引用格式输出
 
+v7.0.0 适配（skill 架构迭代，用户裁决 2026-09-25）：六模块方法论
+（字段质量定义/禁止模糊表述反例）已收敛至 .hermes/skills/
+research-proposal/SKILL.md 三节，idea_generator 经 skill_loader
+inject_block 注入。整合点 1 的 prompt 断言相应拆分：JSON 输出契约
+（字段名 + comparison 子结构）仍断言 prompt 内容；方法论注入改为
+源码级 inject_block 调用断言（隔离环境 PROJECT_ROOT 被打桩，
+skill 注入块 fail-open 可能为空串，不能对 prompt 内容断言方法论）。
+
 零 LLM、零网络（检索源全部打桩），运行于隔离临时目录。
 """
 
@@ -60,23 +68,34 @@ class SkillIntegrationTests(TestSuite):
     # ------------------------------------------------------------------
 
     def _test_idea_prompt_contains_six_modules(self):
-        """自动生成 prompt 注入六模块模板关键要素。"""
+        """自动生成 prompt 注入六模块模板关键要素（v7.0.0 适配）。
+
+        JSON 输出契约（字段名 + comparison 子结构）断言 prompt 内容；
+        方法论（字段质量定义/禁止模糊表述反例）已收敛至
+        .hermes/skills/research-proposal/SKILL.md，改为源码级
+        inject_block 调用断言（见文件头部 v7.0.0 适配说明）。
+        """
         import idea_generator as ig
 
         prompt = ig._build_idea_prompt(
             {"briefings": [], "papers": [], }, [])
-        # route/validation/comparison 三个新字段
+        # route/validation/comparison 三个新字段（JSON 输出契约）
         self.assert_in("route:", prompt, "技术路线分步字段")
         self.assert_in("validation:", prompt, "验证方案字段")
         self.assert_in("comparison:", prompt, "与参考工作的区别字段")
-        # 对比表四要素
+        # 对比表四要素（comparison 子结构，_coerce_idea_fields 解析契约）
         self.assert_in("increment", prompt, "增量贡献")
         self.assert_in("boundary", prompt, "边界界定")
         self.assert_in("depends", prompt, "依赖关系")
         self.assert_in("core_refs", prompt, "核心对比文献")
-        # 禁止模糊表述示例
-        self.assert_in("禁止", prompt, "禁止性要求")
-        self.assert_in("超快测量技术", prompt, "模糊表述反例")
+        # v7.0.0: 六模块方法论经 skill_loader 注入（源码级防误删守卫）
+        ig_src = (_SCRIPTS_DIR / "idea_generator.py").read_text(encoding="utf-8")
+        self.assert_in("inject_block", ig_src,
+                       "六模块方法论应经 skill_loader.inject_block 注入")
+        self.assert_in('"research-proposal"', ig_src,
+                       "注入 skill 应为 research-proposal")
+        self.assert_in("三、课题设想六模块", ig_src,
+                       "应注入课题设想六模块节")
 
     def _test_coerce_route_string_to_list(self):
         """route 形状防御：整段字符串 → 拆分为条目；垃圾值 → 空列表。"""

@@ -1,5 +1,50 @@
 # 变更记录
 
+## v7.0.0 - 2026-09-25 skill 架构迭代：项目从 prompt 驱动迁移为 skill 驱动
+
+用户裁决（2026-09-25）：将基于 prompt 运转/优化 prompt 的思路更新为以
+skill 为核心（项目内 skill，所有 agent 可用）；人工处理只作兜底，根因
+修复沉淀进 skill；核心目标是产出高质量课题。直接触发：研究方案叙事
+重构后仍不具可操作性——缺"实验学家常识层"（装置/序列/数据形式/时间
+预算），此类质量标准必须进入自动链路而非依赖人工评审兜底。
+
+**架构（三层分工，见 docs/SKILL-ARCHITECTURE.md）**：
+- skill 层（单一真相源）：.hermes/skills/<name>/SKILL.md——hermes 项目
+  本地 trusted 目录（优先级最高），agent 会话自动进 skills index，零改造
+- 数据层：nsfc-standards.json 保留量化参数，skill 引用不搬家
+- 代码层：流程编排 + 输出契约 + 运行时数据注入
+
+**新增 5 个管线 skill**（.hermes/skills/）：
+- research-proposal：**操作性五问**（拿什么做/测什么/怎么测/多久/怎么从
+  数据到结论）+ 方案六要素模板 + 课题设想六模块 + 质量递进链——直接
+  响应"方案不具可操作性"反馈，含正反对照样例
+- nsfc-writing v2（十节）：收编 optimize.py 三处硬编码真相源
+  （critic narrative_rules 29 条 / writer narrative_requirement /
+  purity 红线 + 质量纪律）
+- literature-reading：三链路同构的结构化阅读法（五维笔记/五要素/深读五字段）
+- method-manual：手册维护纪律（唯一真相源/禁追加/判据口径表/参数溯源）
+- quality-review：四维锚点评审 + 串通检测 + idea_review 四维门槛
+
+**统一加载器 scripts/skill_loader.py**：节提取/静态绑定/fail-open/缓存/
+注入预算 4KB，含 _self_check。
+
+**代码接入（~120 行硬编码知识收敛为 skill 注入）**：
+- optimize.py：_load_nsfc_writing_skill_text 重构为 skill_loader 通道
+  （writer/critic/purity 三路）；narrative_rules 缩减为评分锚点契约；
+  narrative_requirement 缩减为范本指引；_purity_rules+质量纪律 → skill 六/七节
+- executor.py：lit_read 五维笔记/idea_review 四维/method_manual 纪律三处接 skill
+- hermes_pipeline.py：STAGE_PROMPTS 六阶段追加 skill 引用行（STAGE_SKILLS 映射）
+- idea_generator.py：六模块模板 → research-proposal skill 三节
+- 旧 skills/nsfc-writing/SKILL.md 改为迁移指针（防会话链路过时内容）
+
+**测试**：test_nsfc_writing_skill.py 升级 v2（十节结构/三路裁剪/fail-open/
+挂接防误删/收敛验证/预算）；test_skill_integration + test_mechanism_hardening
+适配（字符串断言 → skill 注入调用断言）；全量回归 1897/1897 通过。
+
+遗留（下轮）：weekend_pipeline _llm_json 通道的知识注入改造；nsfc-
+standards.json 文字规范条目继续迁出；P2 方案按操作性五问补实体内容
+（装置/序列/时算）待执行。
+
 ## v6.10.54 - 2026-09-25 知识库四维体检治理（数据面）：双世代重复 514 组清零 + 概念家族归并 + 别名归一链路 + title 污染修复
 
 **接 v6.10.52（代码面，同日）：用户授权"按优先级动手修"体检报告。本批为

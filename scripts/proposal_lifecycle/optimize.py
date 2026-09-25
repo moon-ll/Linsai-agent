@@ -200,67 +200,53 @@ def _communicate_with_stall(
     }
 
 
-NSFC_WRITING_SKILL_PATH = Path(__file__).resolve().parent.parent.parent / "skills" / "nsfc-writing" / "SKILL.md"
-_nsfc_skill_cache: Optional[str] = None
-
-
 def _load_nsfc_writing_skill_text(role: str = "writer") -> str:
-    """v6.10.52: 加载 nsfc-writing 写作纪律 skill，按角色裁剪注入 prompt。
+    """v7.0.0: 加载 nsfc-writing 写作纪律 skill（统一 skill_loader 通道）。
 
-    背景（用户裁决 2026-09-25）：8 轮 writer-critic 对抗循环中，critic 只按
-    "防御完备性"扣分，writer 逐轮累积边界条件/降级预案/交叉引用锚点，最终
-    "防御性装甲淹没叙事主线"（new-idea 课题实测：交叉引用 31 处、审计词
-    61 处、R1/R2/R3 代号 59 处，用户验收反馈"读完不知要做什么"）。根因
-    修复走 skill 化而非 prompt 硬编码（用户裁决）：风格纪律单一真相源放
-    skills/nsfc-writing/SKILL.md，本函数注入核心红线，完整 skill（对照
-    样例/自检清单）给路径由 agent 按需读取，控制 token 预算。
+    v6.10.52 首发 / v7.0.0 重构：skill 真相源迁移到 .hermes/skills/
+    nsfc-writing/SKILL.md（hermes 项目本地 trusted 目录，agent 会话自动
+    进 skills index），并收编此前 optimize.py 硬编码的三处真相源
+    （critic narrative_rules / writer narrative_requirement / purity 纪律）。
+    本函数经 skill_loader 按角色裁剪注入核心红线，完整 skill 给路径由
+    agent 按需深读。
 
-    role="writer"：注入叙事主线纪律（二节）+ 禁用词映射（三节）+ 自检提示
-    role="critic"：注入风格检查项（七节）+ 禁用词映射（三节）
-    文件缺失时返回空串（fail-open，不阻塞管线）。
+    role="writer"：叙事主线纪律（二）+ 禁用词映射（三）+ 叙述规范（四）
+                  + AI 模式修复（八）+ 自检提示
+    role="critic"：叙述规范（四）+ AI 修复（八）+ critic 检查项（十）
+                  + 禁用词映射（三）
+    role="purity"：文件纯净性与内容边界（六）+ 内容质量纪律（七）
+    fail-open：skill 缺失返回空串，不阻塞管线。
     """
-    global _nsfc_skill_cache
-    if _nsfc_skill_cache is None:
-        try:
-            _nsfc_skill_cache = NSFC_WRITING_SKILL_PATH.read_text(encoding="utf-8")
-        except Exception:
-            _nsfc_skill_cache = ""
-    if not _nsfc_skill_cache:
+    try:
+        from skill_loader import inject_block, skill_path
+    except Exception:
         return ""
-
-    import re as _re
-
-    def _extract_prefix(prefix: str) -> str:
-        m = _re.search(
-            rf"### {prefix}[^\n]*\n(.*?)(?=\n### |\Z)",
-            _nsfc_skill_cache,
-            _re.S,
-        )
-        return (m.group(1).strip() if m else "")
-
-    mapping = _extract_prefix("三、禁用词与替换映射")
     if role == "critic":
-        checks = _extract_prefix("七、critic 检查项")
-        if not (checks or mapping):
-            return ""
-        return (
-            "\n【写作纪律 skill 检查项（nsfc-writing，风格维度扣分依据）】\n"
-            f"{checks}\n\n【审计语言黑名单（命中即计 1 处，要求整改）】\n{mapping}\n"
-            f"完整 skill（含正反对照样例）：{NSFC_WRITING_SKILL_PATH}\n"
-            "注意：科学正确性优先级高于风格检查；本清单只约束表达方式，"
-            "不用于要求删除必要的科学内容（判据/边界条件的科学实质保留，"
-            "表达方式按 skill 重构）。\n"
+        return inject_block(
+            "nsfc-writing",
+            ["四、叙述式写作规范", "八、AI 写作模式修复", "十、critic 检查项",
+             "三、禁用词与替换映射"],
+            note="评审扣分依据；科学正确性优先级高于风格检查，本清单只约束表达方式",
+            extra=(
+                "凡是发现上述问题，必须标记 severity 和 issue_type，并给出"
+                "具体改写建议。"
+            ),
         )
-    discipline = _extract_prefix("二、叙事主线纪律")
-    if not (discipline or mapping):
-        return ""
-    return (
-        "\n【写作纪律 skill（nsfc-writing，写作时强制执行）】\n"
-        f"{discipline}\n\n【禁用词替换映射（审计语言→申请书语言，逐词执行）】\n{mapping}\n"
-        f"完整 skill（含正反对照样例与自检清单，写完必须逐项自查）："
-        f"{NSFC_WRITING_SKILL_PATH}\n"
-        "■ 修订现有章节时同样适用：逐段检查防御性内容密度与交叉引用预算，"
-        "超标段落按 skill 二节降权重写，不新增防御性表述。\n"
+    if role == "purity":
+        return inject_block(
+            "nsfc-writing",
+            ["六、文件纯净性与内容边界", "七、内容质量纪律"],
+            note="程序守卫强制，违反即返工",
+        )
+    return inject_block(
+        "nsfc-writing",
+        ["二、叙事主线纪律", "三、禁用词与替换映射", "四、叙述式写作规范",
+         "八、AI 写作模式修复"],
+        note="写作时强制执行，写完按 skill 九节自检清单逐项自查",
+        extra=(
+            "■ 修订现有章节时同样适用：逐段检查防御性内容密度与交叉引用"
+            "预算，超标段落按二节降权重写，不新增防御性表述。"
+        ),
     )
 
 
@@ -1237,47 +1223,18 @@ class OptimizeMixin:
                 f"并将每个缺失模块标记为 [critical] issue，要求 writer 必须补齐。\n"
             )
 
-        # v6.8.6: 强化叙述式写作风格检查 + 去AI味检测 + 指标红线 + 内容边界
+        # v7.0.0: 写作风格知识（叙述式违规/AI味/指标红线/内容越界/审计语言）
+        # 已收敛至 .hermes/skills/nsfc-writing/SKILL.md，经
+        # _load_nsfc_writing_skill_text('critic') 在 prompt 拼接处注入。
+        # 此处只保留评分锚点回归契约（引用 JSON key 的编排指令）。
         narrative_rules = (
-            "\n【写作风格红线（重点检查，对照范本 references/nsfc-templates/）】\n"
-            "申请书必须是连贯的叙述/论述式研究故事，不是知识整理或文献罗列。\n"
-            "评审时请以范本的语体风格和论证密度为标杆，重点检查并严惩以下问题：\n\n"
-            "■ 叙述式违规：\n"
-            "- 是否以科学问题为主线展开，而不是罗列文献、数据或概念\n"
-            "- 是否存在 'A做了X，B做了Y，C做了Z' 式的文献堆砌\n"
-            "- 是否存在大量条目式、bullet-list 式表达替代论证\n"
-            "- 段落之间是否有过渡，是否形成逻辑递进\n"
-            "- 研究内容是否围绕核心问题组织，而非平行堆砌\n"
-            "- 研究方案是否说明'为什么选这个方法'，而非只罗列步骤\n"
-            "- 立项依据是否采用五层递进结构（大背景→领域脉络→核心问题→国内现状→本项目定位）\n"
-            "- 研究目标是否每条至少含1个可检验量化指标\n"
-            "- 特色与创新是否遵循四步闭环（现有局限→方案→量化优势→定位收束）\n\n"
-            "■ AI写作味（issue_type 使用 'anti_ai'）：\n"
-            "- 死板关联词高频出现：在此基础上、此外、同时、与此同时、因此、然而、基于此\n"
-            "- 模板句式：'为…提供…基础/支撑/途径' 超过15次 → [high] issue\n"
-            "- 模板主语滥用：'本项目拟/本项目将' 作为句首滥用法\n"
-            "- 冗余修饰堆砌：显著、重要、系统、良好、成熟、完整、关键、精准\n"
-            "- 空洞概括句：'具有决定性意义''迈向新的高度'\n"
-            "- 超长句：单句>120字标记为 [high] issue；80-120 字技术性长句（多分号分句）属范本正常现象"
-            "（范本中超 80 字句占 12%-28%），仅在同段密集出现（每段超过 2 句）时标记 [medium]\n\n"
-            "■ 指标红线 P0（issue_type 使用 'red_line'，severity 标为 [critical]）：\n"
-            "- 同一指标在不同章节数值或口径不一致\n"
-            "- 同时宣称两个存在原理约束的量且违反物理约束\n"
-            "- 理论框架未注明适用条件与失效边界\n"
-            "- '首次''尚未见报道'等缺乏文献支撑\n"
-            "- 指标无'方案→指标'的实现路径\n\n"
-            "■ 内容越界（issue_type 使用 'boundary'）：\n"
-            "- 研究方案中出现'为什么研究/为什么可行'口吻（应归研究内容或可行性）\n"
-            "- 可行性分析复述研究方案技术细节（应聚焦'为什么能做成'）\n"
-            "- 跨章节大量重复内容\n\n"
-            "■ 锚点回归（强制要求）：\n"
+            "\n【评分锚点回归（强制要求）】\n"
             "- 评分时必须读取 general_principles.scoring_rubric，逐条对照档位描述打分\n"
             "- 评分时必须读取 reference_materials.benchmark_anchors，将申请书文字与范本锚点段落对比\n"
             "- 每条评审意见必须标注违反的 rubric 条款编号或标准条款名称\n"
             "- 若申请书存在 anti_ai_patterns 中列举的模式，表达质量直接扣至 0.6-0.7 区间\n"
             "- 若存在 indicator_red_lines 违规，严谨性直接扣至 0.6-0.7 区间\n"
-            "- 不得凭感觉打分，必须给出档位依据\n\n"
-            "凡是发现上述问题，必须标记 severity 和 issue_type，并给出具体改写建议。\n"
+            "- 不得凭感觉打分，必须给出档位依据\n"
             "问题按 P1（必改）/P2（强烈建议）/P3（建议）分级。\n"
         )
 
@@ -2036,32 +1993,15 @@ class OptimizeMixin:
         except Exception:
             writer_quality_text = ""
 
+        # v7.0.0: writer 侧写作风格知识（叙述式规则/去AI味/指标红线）已收敛
+        # 至 .hermes/skills/nsfc-writing/SKILL.md 二/三/四/八节，经
+        # _load_nsfc_writing_skill_text('writer') 在 prompt 拼接处注入。
+        # 此处只保留范本阅读指引与修复优先级编排指令。
         narrative_requirement = (
             "\n【写作风格要求（必须遵守，对照范本 references/nsfc-templates/）】\n"
             "申请书必须是连贯的叙述/论述式研究故事，不是知识整理或文献罗列。\n"
-            "撰写/修改前请先阅读范本文件，以范本的语体风格和论证密度为标杆。\n\n"
-            "■ 叙述式写作核心规则：\n"
-            "- 以科学问题为主线，所有内容服务于论证'为什么要做、为什么是你做、怎么做'\n"
-            "- 使用连贯段落和过渡句，段落之间形成逻辑递进\n"
-            "- 每一处文献引用都应嵌入论证链条，禁止 'A做了X，B做了Y' 式简单罗列\n"
-            "- 禁止使用大量条目式、bullet-list 式表达替代论述\n"
-            "- 立项依据采用五层递进：大背景→领域发展脉络→核心问题与挑战→国内研究现状→本项目定位\n"
-            "- 研究内容突出内在逻辑和递进关系；研究目标每条至少含1个可检验量化指标\n"
-            "- 研究方案讲清楚'为什么选这个方法、如何解决关键科学问题'\n"
-            "- 特色与创新每点遵循四步闭环：现有局限→本项目方案→量化优势→创新定位收束\n"
-            "- 方法学手册才是细节（公式/参数表/步骤）的归属地，申请书重思路重论证\n\n"
-            "■ 去AI味（评审减分项，必须清除）：\n"
-            "- 死板关联词：在此基础上、此外、同时、与此同时、因此、然而、基于此 → 用内容驱动衔接替代\n"
-            "- 模板句式：'为…提供…基础/支撑/途径' → 改为具体动词（保障、确立、对接、满足、形成）\n"
-            "- 模板主语滥用：'本项目拟/本项目将' → 删除模板主语，直接以动词或内容词开头\n"
-            "- 冗余修饰：显著、重要、系统、良好、成熟、完整、关键、精准 → 逐处删除或换具体表述\n"
-            "- 超长句：单句>120字必须拆分；80-120 字技术性长句（多分号分句）属范本正常现象，每段不超过 2 句\n"
-            "- 空洞概括句：'具有决定性意义''迈向新的高度' → 删除\n\n"
-            "■ 指标红线（P0，违反即致命）：\n"
-            "- 同一指标在不同章节的数值与口径必须一致\n"
-            "- '首次''尚未见报道'等须有文献支撑，未完成研究用'拟/有望首次'\n"
-            "- 理论框架须注明适用条件与失效边界\n"
-            "- 研究方案须写明'方案→指标'的实现路径\n\n"
+            "撰写/修改前请先阅读范本文件，以范本的语体风格和论证密度为标杆。\n"
+            "方法学手册才是细节（公式/参数表/步骤）的归属地，申请书重思路重论证。\n"
             "如果评审报告已指出 narrative/anti-AI 问题，必须优先重写为连贯叙述。\n"
         )
 
@@ -2121,17 +2061,20 @@ class OptimizeMixin:
         _eff_section = (focus_section or {}).get("key", "") or (
             "full_review" if is_full_review else ""
         )
-        _purity_rules = (
-            "\n"
-            "■ 文件纯净性红线（v6.9.46，违反即返工）：\n"
-            "- 章节文件只写正文内容，严禁写入任何工作过程记录——核校日志、"
-            "闭环证据索引、修复声明、'本节由 writer 在 round-N 评审后核校'"
-            "类段落一律不进章节文件；过程性说明写入 05_review/ 下对应报告文件。\n"
-            "- 章节文件白名单（v6.9.61，程序守卫强制）：sections/ 下只允许"
-            " rationale / content / scheme / full_review / references 五个模块，"
-            "严禁自创章节文件——非白名单文件不进申请书组装与评审，属内容"
-            " 静默丢失。\n"
-        )
+        # v7.0.0: 文件纯净性红线与内容边界已收敛至 nsfc-writing skill
+        # 六节（含 references/full_review 专属子条），内容质量纪律收敛至
+        # 七节。代码只保留章节裁剪提示（专属条目对应轮高亮）。
+        _purity_rules = _load_nsfc_writing_skill_text('purity')
+        if _eff_section == "references":
+            _purity_rules += (
+                "\n■ 本轮为 references 轮：skill 六节第 3 条（references 专属）"
+                "为本轮重点，历史遗留的映射表/核实声明务必迁出。\n"
+            )
+        if _eff_section == "full_review":
+            _purity_rules += (
+                "\n■ 本轮为 full_review 轮：skill 六节第 4 条（full_review "
+                "专属）为本轮重点，骨架 ≤3000 字。\n"
+            )
         if _eff_section == "references":
             _purity_rules += (
                 "- references.md 只写正文内容：文献条目、条目内挂钩注释、章节"
@@ -2198,17 +2141,6 @@ class OptimizeMixin:
             f"      （双写曾是手册分裂膨胀的根源）。\n\n"
             f"{_purity_rules}"
             f"{_load_nsfc_writing_skill_text('writer')}"
-            f"■ 内容质量纪律（v6.9.55，程序复检强制，字数本身不是判据）：\n"
-            f"- 冗余是质量缺陷：同一论证不在多章节复述（跨章节重复句直接拦截），\n"
-            f"  章节内重复论证合并为一次完整表述；引用其他章节结论用指代\n"
-            f"  （'如 §一所述'），不复述论证过程。\n"
-            f"- 无关内容是质量缺陷：与课题核心科学问题无关联的段落删除，\n"
-            f"  不以'背景知识'名义保留与论证链无关的堆砌——若下方附有\n"
-            f"  '相关性复核线索'，请逐段语义裁决（程序初筛存在误报，\n"
-            f"  核心论证段落保留不动）。\n"
-            f"- 修复问题优先'改写现有句子'而非'新增句子'；细节下沉方法学手册。\n"
-            f"- 论证密集的长文是合格品——只要冗余/无关零命中，不因字数扣分；\n"
-            f"  反之，充满重复的短文同样不合格。质量以密度论，不以字数论。\n"
             f"{writer_quality_text}"
             f"{writer_budget_text}"
         )

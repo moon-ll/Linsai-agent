@@ -21,6 +21,16 @@ auto-opt 规则后 fingerprint 7 天窗口过期会重复追加同义规则。
 
 注意：不调用 LLM，运行于隔离临时目录。
 
+v7.0.0 适配（skill 架构迭代，用户裁决 2026-09-25）：optimize.py 的
+writer/critic 领域知识正文（纯净性红线"严禁写入任何工作过程记录"、
+质量纪律"不以字数论"、章节白名单红线"严禁自创章节文件"）与
+executor.py 的"手册质量纪律"均已收敛至 .hermes/skills/
+nsfc-writing / method-manual 的 SKILL.md，管线侧统一经
+skill_loader.inject_block / _load_nsfc_writing_skill_text 注入
+（fail-open）。因此 9.5 / 12.8 / 14.5 / 13.3 四处"测字符串"断言
+改为：optimize/executor 源码存在 skill 注入调用 + skill 正文含
+原红线关键句。行为断言（质量门/预算门等）不动。
+
 用法示例：
     python3 scripts/tests/test_mechanism_hardening.py
 """
@@ -32,6 +42,16 @@ import importlib
 from pathlib import Path
 
 from test_runner import TestSuite, create_isolated_env, patch_module_root, REAL_ROOT
+
+
+def _read_nsfc_skill_md() -> str:
+    """v7.0.0: 读取 nsfc-writing skill 正文（红线断言用；缺失返回空串）。"""
+    try:
+        return (Path(__file__).resolve().parent.parent.parent
+                / ".hermes" / "skills" / "nsfc-writing" / "SKILL.md"
+                ).read_text(encoding="utf-8")
+    except Exception:
+        return ""
 
 
 def _load_optimize_module(tmp_root: Path):
@@ -907,13 +927,16 @@ class MetricsPreflightTests(TestSuite):
         )
 
         # 9.5 纯净性红线：禁止工作日志进章节文件
+        # v7.0.0 适配：禁写正文收敛至 nsfc-writing skill 六节（文件纯净性
+        # 与内容边界），optimize 经 _load_nsfc_writing_skill_text 注入
         self.assert_true(
             "文件纯净性红线" in src,
             "writer prompt 应含文件纯净性红线",
         )
         self.assert_true(
-            "严禁写入任何工作过程记录" in src,
-            "应明确禁止核校日志进章节文件",
+            "严禁写入任何工作过程记录" in _read_nsfc_skill_md()
+            and "_load_nsfc_writing_skill_text" in src,
+            "应明确禁止核校日志进章节文件（v7.0.0 经 skill 注入）",
         )
         self.assert_true(
             "迁移至 05_review" in src,
@@ -1386,9 +1409,13 @@ class SectionHygieneTests(TestSuite):
             "quality_directives_text" in opt_src,
             "writer/critic 应注入质量缺陷指令（具体冗余位置）",
         )
+        # v7.0.0 适配："不以字数论"正文收敛至 nsfc-writing skill 七节
+        # （内容质量纪律），optimize 侧保留节名挂接 + skill 注入调用
         self.assert_true(
-            "内容质量纪律" in opt_src and "不以字数论" in opt_src,
-            "writer 纪律段应以质量为核心表述",
+            "内容质量纪律" in opt_src
+            and "不以字数论" in _read_nsfc_skill_md()
+            and "_load_nsfc_writing_skill_text" in opt_src,
+            "writer 纪律段应以质量为核心表述（v7.0.0 经 skill 注入）",
         )
         self.assert_true(
             "非门限" in sh.budget_report_text(sec4, focus_key="content")
@@ -1468,9 +1495,11 @@ class SectionHygieneTests(TestSuite):
             "writer prompt 应声明手册由专职步骤维护（消除双写）",
         )
         exec_src2 = (Path(__file__).parent.parent / "lifecycle" / "executor.py").read_text(encoding="utf-8")
+        # v7.0.0 适配：手册质量纪律正文收敛至 .hermes/skills/method-manual/
+        # SKILL.md 一节，断言从 prompt 字符串改为 skill 注入调用存在
         self.assert_true(
-            "手册质量纪律" in exec_src2,
-            "update_method_manual 步骤应含手册质量纪律（去重/禁追加）",
+            "inject_block" in exec_src2 and '"method-manual"' in exec_src2,
+            "update_method_manual 步骤应经 skill 注入手册质量纪律（去重/禁追加）",
         )
 
         # 13.4 晋级完整性门源码守卫
@@ -1566,10 +1595,13 @@ class SectionHygieneTests(TestSuite):
             "diff_summary_path=diff_path" in mon_src,
             "run_monitor_step 应把 diff 摘要传入 prompt",
         )
-        # 14.5 writer prompt 孤儿章节红线
+        # 14.5 writer prompt 孤儿章节红线（v7.0.0 适配：白名单正文收敛至
+        # nsfc-writing skill 六节，经 _load_nsfc_writing_skill_text 注入）
         self.assert_true(
-            "章节文件白名单" in opt_src and "严禁自创章节文件" in opt_src,
-            "writer prompt 应含章节白名单红线",
+            "章节文件白名单" in _read_nsfc_skill_md()
+            and "严禁自创章节文件" in _read_nsfc_skill_md()
+            and "_load_nsfc_writing_skill_text" in opt_src,
+            "writer prompt 应含章节白名单红线（v7.0.0 经 skill 注入）",
         )
         # 14.6 守卫注册：五个守卫全部挂载进 guard_written_artifacts
         sh_src = (Path(__file__).parent.parent / "proposal_lifecycle" / "section_hygiene.py").read_text(encoding="utf-8")

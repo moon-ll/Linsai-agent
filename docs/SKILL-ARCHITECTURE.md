@@ -1,0 +1,69 @@
+# Skill 架构迭代规划（v7.0.0）
+
+> 2026-09-25 用户裁决：项目从"prompt 驱动"迁移为"skill 驱动"运转。核心目标：产出高质量课题。
+> 人工处理（用户指令/评审团）只作兜底，能力沉淀进 skill 让自动链路自主达到质量。
+
+## 一、现状诊断（侦察结论）
+
+1. **prompt 知识散落**：~1950 行 prompt 相关代码，其中 ~45% 是知识型内容（领域方法论/写作规范/评审标准），硬编码在 optimize.py/executor.py/hermes_pipeline.py 的 f-string 里
+2. **三处真相源重叠**：写作纪律同时存在于 optimize.py 内嵌 narrative_rules、skills/nsfc-writing/SKILL.md、nsfc-standards.json 的 writing_style_rules
+3. **两套 skill 系统平行**：CoPilot skills/（关键词匹配，仅服务会话链路）与 hermes 原生 skill 系统（~/.hermes/profiles/*/skills/，100+ 内置技能，agent 启动自动注入 index）
+4. **欠账**：idea_generator 自称注入"research-proposal 技能"但 skills/ 无此目录
+5. **方案可操作性缺口**（用户直接反馈）：叙事重构后研究方案依然"读完不知怎么做"——缺少实验学家常识层（装置/序列/数据形式/时间预算）
+
+## 二、目标架构（三层分工）
+
+```
+skill 层（单一真相源）      .hermes/skills/<name>/SKILL.md
+  领域方法论 + 写作规范 + 评审标准 + 可操作性标准
+      ↑ hermes agent 启动自动加载（trusted 目录，零改造）
+      ↑ CoPilot 统一加载器按节裁剪注入（核心红线强制生效）
+数据层                     memory/nsfc-standards.json
+  量化参数（字数/引用区间/评分权重）——skill 引用，不搬家
+代码层                     optimize.py / executor.py / ...
+  流程编排 + 输出契约（JSON schema/评分块）+ 运行时数据注入
+```
+
+**落点**：`LinSai-CoPilot/.hermes/skills/`——hermes 项目本地 trusted 目录（优先级最高），agent 会话自动进 skills index；CoPilot 程序侧同读此目录。旧 `skills/` 会话 skill 不动（向后兼容）。
+
+## 三、skill 清单（本轮 5 个）
+
+| skill | 承接内容 | 来源 |
+|---|---|---|
+| `nsfc-writing` | 写作纪律全量：叙事主线 + 审计语言映射 + 纯净性红线 + 内容边界 + 质量纪律 + 自检/检查项 | 收敛 optimize.py narrative_rules/narrative_requirement/_purity_rules/质量纪律 + 现有 skills/nsfc-writing |
+| `research-proposal` | 课题设想六模块模板 + **方案可操作性标准（操作性五问+六要素模板）** + 管线六阶段方法论 | idea_generator 六模块 + hermes_pipeline STAGE_PROMPTS + 新增可操作性标准 |
+| `literature-reading` | 结构化阅读法（五维笔记/五要素/深读五字段三处同构收敛） | executor lit_read + kb_distill + weekend deep_digest |
+| `method-manual` | 方法学手册质量纪律（唯一真相源/禁追加/去重/口径表） | executor update_method_manual |
+| `quality-review` | 评审标准知识：critic 四维锚点法 + monitor 串通检测 + idea_review 四维 | optimize critic 块 + monitor.py + idea_review |
+
+## 四、代码改造
+
+1. 新建 `scripts/skill_loader.py`：统一加载器——读 `.hermes/skills/`，按节（## 标题）提取裁剪，静态绑定表（管线步骤→skill），fail-open + 缓存
+2. `optimize.py`：删除 narrative_rules/narrative_requirement/_purity_rules/质量纪律硬编码（~170 行），改 skill_loader 加载；评分契约/输出模板/运行时注入留代码
+3. `executor.py`：lit_read/idea_review/update_method_manual 三步骤接 skill
+4. `hermes_pipeline.py`：STAGE_PROMPTS 改为 research-proposal skill 引用 + 轻量编排壳
+5. `idea_generator.py`：六模块模板改读 research-proposal skill
+
+## 五、边界（防范围膨胀）
+
+- 输出契约（JSON schema/评分块格式）留代码——程序解析接口
+- 运行时数据（AI 检测逐词清单/P0 记忆/预算报告）留代码注入通道
+- weekend_pipeline 的 `_llm_json` 通道（无文件读取能力）：本轮只收敛知识内容进 skill，注入通道下轮改造
+- 旧 `skills/` 会话技能与 skill_manager 机制不动
+- nsfc-standards.json 只保留量化参数，文字规范逐步迁走（本轮迁写作规范条目）
+
+## 六、验收标准
+
+- [ ] 5 个 SKILL.md 落位 `.hermes/skills/`，hermes agent 会话可自动发现
+- [ ] optimize/executor/hermes_pipeline/idea_generator 的知识型 prompt 改为 skill 加载，行为等价（回归测试全绿）
+- [ ] 三处写作纪律真相源收敛为一处（skill 引用 standards 量化参数）
+- [ ] research-proposal skill 含可操作性标准，writer 写方案时强制过"操作性五问"
+- [ ] 全量回归测试通过 + 新增 skill 加载测试
+- [ ] CHANGELOG + VERSION v7.0.0 + git 提交
+
+## 七、执行顺序
+
+1. 建 `.hermes/skills/` 目录 + 5 个 SKILL.md（内容核心，含新增可操作性标准）
+2. `scripts/skill_loader.py` 统一加载器
+3. optimize.py 改造（最重）→ executor.py → hermes_pipeline.py + idea_generator.py
+4. 测试（skill 加载测试 + 全量回归）→ 文档 → 提交

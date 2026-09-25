@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -85,6 +86,141 @@ def _repair_json_inner_quotes(text: str) -> str:
             out.append(ch)
         i += 1
     return "".join(out)
+
+
+def _extract_gaps_json(text: str) -> Optional[Dict[str, Any]]:
+    """v6.10.55: 从 LLM 输出中提取 {"gaps": [...]} 载荷（纯函数，可单测）。
+
+    解析链：去 markdown 围栏 → 直接 json.loads → 花括号配平提取 →
+    引号修复兜底（_repair_json_inner_quotes）。任何一步成功即返回
+    含 "gaps" 键的 dict；全部失败返回 None。
+    """
+    if not text or not text.strip():
+        return None
+    t = text.strip()
+    if t.startswith("```"):
+        lines = t.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].startswith("```"):
+            lines = lines[:-1]
+        t = "\n".join(lines).strip()
+
+    def _balanced_parse(s: str) -> Optional[Dict[str, Any]]:
+        for start in range(len(s)):
+            if s[start] != "{":
+                continue
+            depth = 0
+            for end in range(start, len(s)):
+                if s[end] == "{":
+                    depth += 1
+                elif s[end] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        # v6.10.55: 仅在深度归零（完整对象闭合）时尝试解析；
+                        # 失败则继续扫描后续起点（旧实现 break 早停于首个
+                        # 内层 `}`，嵌套 JSON 的配平提取形同虚设）
+                        try:
+                            parsed = json.loads(s[start:end + 1])
+                            if isinstance(parsed, dict) and "gaps" in parsed:
+                                return parsed
+                        except json.JSONDecodeError:
+                            pass
+                        break
+        return None
+
+    # 1) 直接解析
+    try:
+        data = json.loads(t)
+        if isinstance(data, dict) and "gaps" in data:
+            return data
+    except json.JSONDecodeError:
+        pass
+    # 2) 花括号配平提取（JSON 嵌在自然语言中的场景）
+    found = _balanced_parse(t)
+    if found:
+        return found
+    # 3) 引号修复兜底（中文 claim 内嵌 ASCII 引号场景，v6.10.6）
+    repaired = _repair_json_inner_quotes(t)
+    if repaired != t:
+        try:
+            data = json.loads(repaired)
+            if isinstance(data, dict) and "gaps" in data:
+                return data
+        except json.JSONDecodeError:
+            pass
+        found = _balanced_parse(repaired)
+        if found:
+            return found
+    return None
+
+
+# v6.10.55: lit_read 深读上限（分诊后仍保留的重读数）
+_LIT_READ_CAP = 3
+
+
+def _valid_brief_text(text: str) -> bool:
+    """v6.10.55: update_vision 直调产物的结构校验（纯函数，可单测）。
+
+    brief 契约（原 prompt 要求）：markdown、含 # 标题（或 frontmatter）、
+    实质内容 ≥200 字符；不满足则视为无效，回退 writer agent loop。
+    """
+    t = (text or "").strip()
+    if len(t) < 200:
+        return False
+    return t.startswith(("#", "---")) or "\n# " in t
+
+
+def _parse_lit_report_papers(text: str) -> List[Dict[str, str]]:
+    """v6.10.55: 解析 lit-gap 报告「## 检索结果」段的论文条目（纯函数）。
+
+    条目格式（lit_search 落盘口径）：
+        - {arxiv_id} | {title} | {authors} | {year} | {score} | {tldr} | 来源：{x}
+    仅解析主检索段（多源补充段格式不同，不参与分诊）；格式漂移返回空列表，
+    由调用方回退原序逻辑。
+    """
+    papers: List[Dict[str, str]] = []
+    m = re.search(r"## 检索结果\n(.*?)(?:\n## |\Z)", text or "", re.S)
+    if not m:
+        return papers
+    for line in m.group(1).splitlines():
+        line = line.strip()
+        mid = re.match(r"-\s*(\d{4}\.\d{4,5})\s*\|", line)
+        if not mid:
+            continue
+        parts = [x.strip() for x in line[2:].split("|")]
+        papers.append({
+            "arxiv_id": mid.group(1),
+            "title": parts[1] if len(parts) > 1 else "",
+            "tldr": parts[5] if len(parts) > 5 else "",
+        })
+    return papers
+
+
+def _rank_lit_read_ids(
+    papers: List[Dict[str, str]], keywords_text: str, cap: int = _LIT_READ_CAP
+) -> List[str]:
+    """v6.10.55: 分诊排序——按检索关键词在 标题+tldr 中的命中数降序（纯函数）。
+
+    命中数相同的保持报告原序（Python 排序稳定）；全部 0 命中时排序退化
+    为原序（分诊上限仍然生效）。返回去重后的 arxiv_id 列表（≤cap）。
+    """
+    kws = [k.strip().lower() for k in re.split(r"[、,;，；]", keywords_text or "")
+           if k.strip()]
+
+    def _score(p: Dict[str, str]) -> int:
+        hay = f"{p.get('title', '')} {p.get('tldr', '')}".lower()
+        return sum(1 for k in kws if k and k in hay)
+
+    ranked = sorted(papers, key=lambda p: -_score(p))
+    out: List[str] = []
+    for p in ranked:
+        aid = p.get("arxiv_id", "")
+        if aid and aid not in out:
+            out.append(aid)
+        if len(out) >= cap:
+            break
+    return out
 
 
 # v6.9.54: 写入门卫 + 质量门——结构不变量从 prompt 约定升级为确定性强制
@@ -379,40 +515,16 @@ def _run_gap_identify_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[
         f"}}\n"
     )
 
-    # 步骤1：尝试 hermes researcher agent loop
-    from hermes_memory import _run_hermes_agent, _write_memory
-    agent_result = _run_hermes_agent("researcher", agent_prompt, timeout=300)
-    agent_success = agent_result.get("success", False)
+    # ── v6.10.55 单发化：直调快路径 ──
+    # 任务形态是"读内嵌评审报告 → 吐一段 JSON"，单发结构化调用即可，
+    # 无需 agent loop（系统提示 + 工具轮的 token 放大，M3 reasoning
+    # token 随 turn 数膨胀）。直调输出必须能解析出 gaps JSON 才算成功，
+    # 否则降级 agent loop（保留原方案A作为兜底，链路行为不变）。
     raw_text = ""
-
-    if agent_success:
-        raw_text = agent_result.get("output", "")
-        # 记录原始输出便于 debug
-        if _log:
-            _log.info(
-                f"[{proposal_id}] gap_identify agent loop 原始输出（{len(raw_text)}字）: "
-                f"{raw_text[:500]}"
-            )
-        if _log:
-            _log.info(
-                f"[{proposal_id}] gap_identify agent loop 成功 "
-                f"elapsed={agent_result.get('elapsed_s', 0)}s"
-            )
-    else:
-        # 步骤2：降级为直接 LLM 调用（兜底）
-        if _log:
-            _log.warning(
-                f"[{proposal_id}] gap_identify agent loop 失败，降级直调: "
-                f"{agent_result.get('error', '')}"
-            )
-        if llm_router is None:
-            # 记录失败的记忆
-            _write_memory("researcher",
-                f"[{now_utc()}] gap_identify 失败（课题：{proposal_id}，轮次：{round_num}，"
-                f"章节：{section_name}）— llm_router 未加载"
-            )
-            return {"success": False, "error": "llm_router 未加载，agent loop 也失败"}
-
+    method_tag = ""
+    direct_attempted = False
+    if llm_router is not None:
+        direct_attempted = True
         try:
             call_result = llm_router.call_llm(
                 "你是一位严谨的学术研究助手，只输出合法 JSON。",
@@ -420,21 +532,45 @@ def _run_gap_identify_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[
                 timeout=120,
             )
             raw = call_result[0] if isinstance(call_result, tuple) else call_result
-            # v6.8.3: 记录降级事件到 proposal_state
-            self._mark_degradation(proposal_id, "gap_identify", "agent_loop_failed→llm_direct")
-            raw_text = raw.strip()
+            cand = (raw or "").strip()
+            if cand and _extract_gaps_json(cand) is not None:
+                raw_text = cand
+                method_tag = "direct"
+            elif _log:
+                _log.info(f"[{proposal_id}] gap_identify 直调输出非 JSON gaps，转 agent loop")
         except Exception as e:
-            err = str(e)[:300]
-            # 记录失败记忆
+            if _log:
+                _log.warning(f"[{proposal_id}] gap_identify 直调失败: {str(e)[:120]}")
+
+    agent_success = False
+    if not raw_text:
+        # 步骤2（兜底）：hermes researcher agent loop
+        from hermes_memory import _run_hermes_agent, _write_memory
+        agent_result = _run_hermes_agent("researcher", agent_prompt, timeout=300)
+        agent_success = agent_result.get("success", False)
+        if direct_attempted:
+            # v6.8.3: 记录降级事件到 proposal_state（口径对齐原
+            # agent_loop_failed→llm_direct，方向反转为 direct_failed→agent_loop）
+            self._mark_degradation(proposal_id, "gap_identify", "direct_failed→agent_loop")
+        if agent_success:
+            raw_text = agent_result.get("output", "")
+            method_tag = "agent_loop_fallback"
+            if _log:
+                _log.info(
+                    f"[{proposal_id}] gap_identify agent loop 成功 "
+                    f"elapsed={agent_result.get('elapsed_s', 0)}s"
+                )
+        else:
+            err = str(agent_result.get("error", "agent loop 失败"))[:300]
             _write_memory("researcher",
                 f"[{now_utc()}] gap_identify 失败（课题：{proposal_id}，轮次：{round_num}，"
-                f"章节：{section_name}）— 直调也失败: {err}"
+                f"章节：{section_name}）— 直调与 agent loop 均失败: {err}"
             )
             if _log:
-                _log.warning(f"[{proposal_id}] 文献缺口识别（直调降级）失败: {err}")
+                _log.warning(f"[{proposal_id}] gap_identify 直调与 agent loop 均失败: {err}")
             return {"success": False, "error": err}
 
-    # 解析输出
+    # 解析输出（raw_text 已通过 _extract_gaps_json 校验时必然成功）
     try:
         text = raw_text.strip()
         if not text:
@@ -445,75 +581,7 @@ def _run_gap_identify_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[
             gap_path.write_text(json.dumps(default_data, ensure_ascii=False, indent=2), encoding="utf-8")
             return {"success": True, "gap_path": str(gap_path), "method": "empty_fallback", "gap_count": 0}
 
-        if text.startswith("```"):
-            lines = text.splitlines()
-            if lines[0].startswith("```"):
-                lines = lines[1:]
-            if lines and lines[-1].startswith("```"):
-                lines = lines[:-1]
-            text = "\n".join(lines).strip()
-
-        # 尝试从文本中提取 JSON（可能嵌在自然语言中）
-        data = None
-        # 直接解析
-        try:
-            data = json.loads(text)
-        except json.JSONDecodeError:
-            # 尝试找到 JSON 对象
-            for start in range(len(text)):
-                if text[start] == '{':
-                    depth = 0
-                    for end in range(start, len(text)):
-                        if text[end] == '{':
-                            depth += 1
-                        elif text[end] == '}':
-                            depth -= 1
-                            if depth == 0:
-                                try:
-                                    data = json.loads(text[start:end + 1])
-                                    break
-                                except json.JSONDecodeError:
-                                    pass
-                    if data:
-                        break
-
-        # v6.10.6: 引号修复兜底——LLM 中文 claim 常嵌套 ASCII 引号
-        # （如 论证"光源—样品—谱学—理论—反演"五环），使前两级解析全部
-        # 失败，真实缺口被静默丢弃（2026-09-10 bsv r2 scheme 实例：
-        # 2859 字有效输出掉入空 gaps 兜底，下游 lit 链空转）。
-        if not data or not isinstance(data, dict) or "gaps" not in data:
-            repaired = _repair_json_inner_quotes(text)
-            if repaired != text:
-                cand = None
-                try:
-                    cand = json.loads(repaired)
-                except json.JSONDecodeError:
-                    for start in range(len(repaired)):
-                        if repaired[start] != "{":
-                            continue
-                        depth = 0
-                        for end in range(start, len(repaired)):
-                            if repaired[end] == "{":
-                                depth += 1
-                            elif repaired[end] == "}":
-                                depth -= 1
-                                if depth == 0:
-                                    try:
-                                        parsed = json.loads(repaired[start:end + 1])
-                                        if isinstance(parsed, dict) and "gaps" in parsed:
-                                            cand = parsed
-                                    except json.JSONDecodeError:
-                                        pass
-                                    break
-                        if cand:
-                            break
-                if isinstance(cand, dict) and "gaps" in cand:
-                    data = cand
-                    if _log:
-                        _log.info(
-                            f"[{proposal_id}] gap_identify JSON 引号修复成功，"
-                            f"挽救 {len(cand.get('gaps', []))} 条缺口"
-                        )
+        data = _extract_gaps_json(text)
 
         if not data or not isinstance(data, dict) or "gaps" not in data:
             # agent 返回了非 JSON（自然语言分析），但提取不到 gaps 字段
@@ -540,7 +608,7 @@ def _run_gap_identify_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[
             keywords.extend(g.get("search_keywords", []))
         keyword_summary = "、".join(list(dict.fromkeys(keywords))[:5])
 
-        method_tag = "agent_loop" if agent_success else "direct_fallback"
+        method_tag = method_tag or "empty_fallback"
         _write_memory("researcher",
             f"[{now_utc()}] gap_identify 完成（{method_tag}）— 课题：{proposal_id}，"
             f"轮次：{round_num}，章节：{section_name}，识别缺口 {gap_count} 个"
@@ -907,7 +975,24 @@ def _run_lit_read_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str,
 
     import re
     text = lit_path.read_text(encoding="utf-8")
-    arxiv_ids = re.findall(r"(\d{4}\.\d{4,5})", text)
+    # v6.10.55 分诊：解析报告条目（id|标题|tldr），按检索关键词命中排序，
+    # 深读上限 5→3（纯程序化，零 LLM）。M3 深读是链内最贵的执行操作，
+    # 盲读 5 篇的尾部通常与缺口弱相关；报告格式漂移时回退原序全量正则
+    # （保持旧上限 5，不因解析失败降低覆盖）。
+    papers = _parse_lit_report_papers(text)
+    if papers:
+        _kw_line = ""
+        _km = re.search(r"## 检索关键词\n-\s*(.+)", text)
+        if _km:
+            _kw_line = _km.group(1)
+        arxiv_ids = _rank_lit_read_ids(papers, _kw_line, cap=_LIT_READ_CAP)
+        if _log:
+            _log.info(
+                f"[{proposal_id}] lit_read 分诊: 报告 {len(papers)} 篇 → "
+                f"深读 {len(arxiv_ids)} 篇（cap={_LIT_READ_CAP}）"
+            )
+    else:
+        arxiv_ids = re.findall(r"(\d{4}\.\d{4,5})", text)
 
     if not arxiv_ids:
         if _log:
@@ -943,6 +1028,19 @@ def _run_lit_read_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str,
                 _log.warning(f"[{proposal_id}] lit_read 降级直读失败 {aid}: {e}")
         return False
 
+    # v7.0.0: 五维笔记方法论（研究问题/背景/方法/主要发现/潜在方向五段
+    # 定义）已收敛至 .hermes/skills/literature-reading/SKILL.md 一节，
+    # 经 skill_loader 按节裁剪注入；prompt 只保留编排契约（"## <arXiv
+    # ID>" 分节、顺序、6500 字上限、清单格式）。fail-open：skill 缺失
+    # 返回空串，不阻塞深读与 _MIN_NOTE_CHARS 降级链路。
+    try:
+        from skill_loader import inject_block
+        _lit_skill = inject_block(
+            "literature-reading", ["一、五维笔记"], note="深读标准"
+        )
+    except Exception:
+        _lit_skill = ""
+
     agent_prompt = (
         f"你是一位专业研究助手（Researcher）。请逐一深度阅读以下 "
         f"{len(_aids)} 篇论文（课题：{proposal_id}），并为每篇整理结构化笔记。\n\n"
@@ -951,12 +1049,9 @@ def _run_lit_read_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str,
         f"1. 使用 web_search 逐一获取每篇论文的完整信息（标题、作者、摘要等）\n"
         f"2. 对每篇论文输出一个独立笔记段落，必须以 '## <arXiv ID>' 行开头"
         f"（如 '## {_aids[0]}'），共 {len(_aids)} 段，顺序与清单一致\n"
-        f"3. 每段包含以下五个维度，每个维度 2-3 句实质内容：\n"
-        f"   ### 研究问题（Research Question）：论文的核心研究问题、目标或中心论点\n\n"
-        f"   ### 研究背景（Background）：学术背景、前人工作、领域现状及研究动机\n\n"
-        f"   ### 研究方法（Methods）：数据来源、实验方法、理论框架或技术路线\n\n"
-        f"   ### 主要发现与核心结论（Main Results）：关键结果、定量发现、核心结论\n\n"
-        f"   ### 潜在研究方向（Future Directions）：研究局限性、注意事项及未解决的开放问题\n\n"
+        f"3. 每段按下方 skill 深读标准，以 '### <维度>' 子标题整理五个维度、"
+        f"每个维度 2-3 句实质内容。\n\n"
+        f"{_lit_skill}\n"
         f"注意：总输出控制在 6500 字以内；只输出清单内论文的笔记，不要输出其他内容。\n"
     )
 
@@ -1526,6 +1621,20 @@ def _run_idea_review_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[s
     round_num = job.get("round", 0)
     attempts = prop_state.get("idea_review_attempts", 0)
 
+    # v7.0.0: 四维评审方法论（清晰度/可检验性/切分合理性/一致性的维度
+    # 定义）已收敛至 .hermes/skills/quality-review/SKILL.md 三节，经
+    # skill_loader 按节裁剪注入；prompt 只保留编排契约（评分块输出格式
+    # 与报告写入路径——_parse_idea_review_score 的解析口径不动）。
+    # fail-open：skill 缺失返回空串，不阻塞评审循环。
+    try:
+        from skill_loader import inject_block
+        _qr_skill = inject_block(
+            "quality-review", ["三、研究设想评审"],
+            note="四维评审标准，总分≥0.70通过",
+        )
+    except Exception:
+        _qr_skill = ""
+
     # ── 评审循环 ──
     for attempt in range(1, MAX_IDEA_REVIEW_ATTEMPTS + 1):
         idea_content = idea_path.read_text(encoding="utf-8")
@@ -1535,17 +1644,9 @@ def _run_idea_review_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[s
             f"请对以下 NSFC 课题研究设想做独立质量评审。\n\n"
             f"【研究设想文件】\n{idea_path}\n"
             f"请读取该文件并做评审。\n\n"
-            f"评审维度（每维 0-1 分）：\n"
-            f"1. 科学问题清晰度（clarity）：核心科学问题是否明确、聚焦，"
-            f"能否用一两句话概括，是否避免了泛化或模糊表述\n"
-            f"2. 创新点可检验性（testability）：每个创新点是否有对应的"
-            f"可检验指标或实验信号，能否被证伪\n"
-            f"3. 内容-方案逻辑切分（coherence）：研究内容（做什么）与"
-            f"研究方案（怎么做）是否有清晰边界，是否存在文件级重复、"
-            f"模块空置或逻辑交叉\n"
-            f"4. 方向一致性（consistency）：各子方向是否服务于同一核心"
-            f"科学问题，是否存在拼凑感\n\n"
-            f"请给出每个维度的分数和具体问题，并在报告末尾包含评分块：\n"
+            f"{_qr_skill}\n"
+            f"请按上述四维评审标准逐维打分（每维 0-1 分）并指出具体问题，"
+            f"在报告末尾包含评分块：\n"
             f"```\n"
             f"## 评分\n"
             f"科学问题清晰度：0.75\n"
@@ -1697,6 +1798,40 @@ def _run_update_vision_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict
     brief_path = prop_dir / "00_proposal-brief.md"
     draft = proposal_path.read_text(encoding="utf-8")[:8000]
 
+    # ── v6.10.55 单发化：直调快路径 ──
+    # brief 是小文件短输出（研究概要），单发调用 + 程序写盘 + 结构校验
+    # 即可，无需 agent loop。校验不过（非 markdown/过短）回退原路径。
+    # method_manual 不同：它是"读大文件改写"的 agent 形态任务，单发会
+    # 把 40-60KB 全册压进一次 completion（M3 reasoning token 吃配额的
+    # 长输出陷阱），故保留 agent loop 不动。
+    direct_prompt = (
+        f"请根据以下申请书内容，撰写课题设想/研究概要（将写入 {brief_path.name}）。\n\n"
+        f"要求：\n"
+        f"1. 用凝练的叙述风格概括研究问题、科学意义、核心创新、预期贡献\n"
+        f"2. 不要罗列细节，突出研究思路主线\n"
+        f"3. 输出为 markdown，包含 # 标题 和 > 项目类型等元信息\n"
+        f"4. 只输出 markdown 正文，不要写入文件，不要任何额外说明\n\n"
+        f"【申请书内容】\n{draft}\n"
+    )
+    if llm_router is not None:
+        try:
+            call_result = llm_router.call_llm(
+                "你是一位 NSFC 申请书撰写助手，只输出 Markdown 正文。",
+                [{"role": "user", "content": direct_prompt}],
+                timeout=300,
+            )
+            text = (call_result[0] if isinstance(call_result, tuple) else call_result or "").strip()
+            if _valid_brief_text(text):
+                brief_path.write_text(text + "\n", encoding="utf-8")
+                if _log:
+                    _log.info(f"[{proposal_id}] update_vision 直调快路径成功（{len(text)} 字符）")
+                return {"success": True, "brief_path": str(brief_path), "method": "direct"}
+            if _log:
+                _log.info(f"[{proposal_id}] update_vision 直调产物校验不过，回退 agent loop")
+        except Exception as e:
+            if _log:
+                _log.warning(f"[{proposal_id}] update_vision 直调失败: {str(e)[:120]}")
+
     prompt = (
         f"请根据以下申请书内容，更新课题设想/研究概要（{brief_path}）。\n\n"
         f"要求：\n"
@@ -1712,7 +1847,7 @@ def _run_update_vision_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict
     result = self._run_hermes("writer", prompt, timeout=600)
     if not result.get("success"):
         return {"success": False, "error": result.get("error", "更新研究设想失败")}
-    return {"success": True, "brief_path": str(brief_path)}
+    return {"success": True, "brief_path": str(brief_path), "method": "agent_loop"}
 
 
 def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, Any]:
@@ -1752,6 +1887,18 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
             f"- 定位重复只需读文件头部目录区与最近章节，不必逐字通读全册。\n\n"
         )
 
+    # v7.0.0: 手册质量纪律（唯一真相源/修订优先于追加/去重/无过程记录）
+    # 已收敛至 .hermes/skills/method-manual/SKILL.md 一节，经 skill_loader
+    # 注入；prompt 只保留编排契约（60KB 压缩任务 _size_hint、写入路径、
+    # 事后膨胀检测逻辑均不动）。fail-open：skill 缺失返回空串不阻塞。
+    try:
+        from skill_loader import inject_block
+        _mm_skill = inject_block(
+            "method-manual", ["一、更新纪律"], note="手册维护强制纪律"
+        )
+    except Exception:
+        _mm_skill = ""
+
     prompt = (
         f"请根据以下申请书的研究方案部分，更新方法学手册（{manual_path}）。\n\n"
         f"要求：\n"
@@ -1760,14 +1907,7 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
         f"3. 方法学手册是方法层面的补充文档，不要重复申请书的思路性叙述\n"
         f"4. 直接写入文件 {manual_path}\n\n"
         f"{_size_hint}"
-        f"■ 手册质量纪律（v6.9.60，本文件是方法学手册的唯一真相源）：\n"
-        f"- 更新前先读现有手册，改写/合并既有条目，禁止在文末追加与已有\n"
-        f"  条目重复的新段落（历史膨胀实测 47KB，含成片重复）。\n"
-        f"- 读手册时优先读目录与本次方案相关的小节，与本轮方案无关的\n"
-        f"  章节不必重读也不必改写。\n"
-        f"- 同一方法细节只保留一处：参数表/判据/装置清单合并去重。\n"
-        f"- 不写入轮次说明、更新日志等过程性记录（如需注明修订，用一行\n"
-        f"  日期戳于文件头，不另起段落）。\n\n"
+        f"{_mm_skill}\n"
         f"【研究方案内容】\n{method_source}\n"
     )
     # v6.8.39: 超时 300s→600s，与 v6.8.37 references/critic 修复策略一致。
