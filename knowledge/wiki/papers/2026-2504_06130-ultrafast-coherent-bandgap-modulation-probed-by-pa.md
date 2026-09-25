@@ -2,9 +2,9 @@
 title: "2026-2504_06130-ultrafast-coherent-bandgap-modulation-probed-by-pa"
 type: "papers"
 created: "2026-08-29T16:18:10Z"
-updated: "2026-08-30T04:53:58Z"
+updated: "2026-09-25T04:53:14Z"
 tags: []
-related: ["相位匹配"]
+related: ["Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics", "相位匹配"]
 source_raw: "2026-2504.06130-ultrafast-coherent-bandgap-modulation-probed-by-pa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -74,5 +74,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

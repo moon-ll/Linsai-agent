@@ -2,9 +2,9 @@
 title: "2026-2509_19113-attosecond-light-skyrmion-pulses-via-high-harmonic"
 type: "papers"
 created: "2026-08-29T17:45:48Z"
-updated: "2026-09-13T04:54:47Z"
+updated: "2026-09-25T04:53:14Z"
 tags: []
-related: ["相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Attosecond Light Skyrmion Pulses via High Harmonic Generation", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2509.19113-attosecond-light-skyrmion-pulses-via-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,6 +151,7 @@ $$N_S = \frac{1}{4\pi} \iint_C \mathbf{s} \cdot [\partial_x \mathbf{s} \times \p
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Attosecond Light Skyrmion Pulses via High Harmonic Generation]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

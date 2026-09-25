@@ -2,9 +2,9 @@
 title: "2026-2403_14906-high-harmonic-spectroscopy-probes-lattice-dynamics"
 type: "papers"
 created: "2026-08-29T17:59:38Z"
-updated: "2026-09-13T04:54:47Z"
+updated: "2026-09-25T04:53:14Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["High Harmonic Spectroscopy Probes Lattice Dynamics", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2403.14906-high-harmonic-spectroscopy-probes-lattice-dynamics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -203,6 +203,7 @@ Gabor时频分析揭示：
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[High Harmonic Spectroscopy Probes Lattice Dynamics]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
