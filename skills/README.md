@@ -36,3 +36,4 @@
 | `project-planning` | 项目、计划、分解、里程碑、roadmap | 项目拆解与规划 |
 | `agora-meeting` | 讨论、开会、Agora、历史人物、对话 | 多人物会议主持 |
 | `self-test` | 内测、测试、回归测试、self-test、影子用户、健康检查 | 内测系统：全量/分维度回归测试 |
+| `nsfc-writing` | 申请书、立项依据、研究内容、研究方案、writer、critic | NSFC 申请书写作纪律：叙事主线/审计语言黑名单/范本对标（管线 writer/critic prompt 由 optimize.py 强制注入） |

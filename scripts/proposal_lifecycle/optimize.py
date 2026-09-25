@@ -200,6 +200,70 @@ def _communicate_with_stall(
     }
 
 
+NSFC_WRITING_SKILL_PATH = Path(__file__).resolve().parent.parent.parent / "skills" / "nsfc-writing" / "SKILL.md"
+_nsfc_skill_cache: Optional[str] = None
+
+
+def _load_nsfc_writing_skill_text(role: str = "writer") -> str:
+    """v6.10.52: 加载 nsfc-writing 写作纪律 skill，按角色裁剪注入 prompt。
+
+    背景（用户裁决 2026-09-25）：8 轮 writer-critic 对抗循环中，critic 只按
+    "防御完备性"扣分，writer 逐轮累积边界条件/降级预案/交叉引用锚点，最终
+    "防御性装甲淹没叙事主线"（new-idea 课题实测：交叉引用 31 处、审计词
+    61 处、R1/R2/R3 代号 59 处，用户验收反馈"读完不知要做什么"）。根因
+    修复走 skill 化而非 prompt 硬编码（用户裁决）：风格纪律单一真相源放
+    skills/nsfc-writing/SKILL.md，本函数注入核心红线，完整 skill（对照
+    样例/自检清单）给路径由 agent 按需读取，控制 token 预算。
+
+    role="writer"：注入叙事主线纪律（二节）+ 禁用词映射（三节）+ 自检提示
+    role="critic"：注入风格检查项（七节）+ 禁用词映射（三节）
+    文件缺失时返回空串（fail-open，不阻塞管线）。
+    """
+    global _nsfc_skill_cache
+    if _nsfc_skill_cache is None:
+        try:
+            _nsfc_skill_cache = NSFC_WRITING_SKILL_PATH.read_text(encoding="utf-8")
+        except Exception:
+            _nsfc_skill_cache = ""
+    if not _nsfc_skill_cache:
+        return ""
+
+    import re as _re
+
+    def _extract_prefix(prefix: str) -> str:
+        m = _re.search(
+            rf"### {prefix}[^\n]*\n(.*?)(?=\n### |\Z)",
+            _nsfc_skill_cache,
+            _re.S,
+        )
+        return (m.group(1).strip() if m else "")
+
+    mapping = _extract_prefix("三、禁用词与替换映射")
+    if role == "critic":
+        checks = _extract_prefix("七、critic 检查项")
+        if not (checks or mapping):
+            return ""
+        return (
+            "\n【写作纪律 skill 检查项（nsfc-writing，风格维度扣分依据）】\n"
+            f"{checks}\n\n【审计语言黑名单（命中即计 1 处，要求整改）】\n{mapping}\n"
+            f"完整 skill（含正反对照样例）：{NSFC_WRITING_SKILL_PATH}\n"
+            "注意：科学正确性优先级高于风格检查；本清单只约束表达方式，"
+            "不用于要求删除必要的科学内容（判据/边界条件的科学实质保留，"
+            "表达方式按 skill 重构）。\n"
+        )
+    discipline = _extract_prefix("二、叙事主线纪律")
+    if not (discipline or mapping):
+        return ""
+    return (
+        "\n【写作纪律 skill（nsfc-writing，写作时强制执行）】\n"
+        f"{discipline}\n\n【禁用词替换映射（审计语言→申请书语言，逐词执行）】\n{mapping}\n"
+        f"完整 skill（含正反对照样例与自检清单，写完必须逐项自查）："
+        f"{NSFC_WRITING_SKILL_PATH}\n"
+        "■ 修订现有章节时同样适用：逐段检查防御性内容密度与交叉引用预算，"
+        "超标段落按 skill 二节降权重写，不新增防御性表述。\n"
+    )
+
+
 def _critic_report_path(prop_dir: Path, round_num: int, section_key: Optional[str] = None) -> Path:
     """v6.10.26: 对抗评审报告路径解析——按 section 分文件，杜绝同轮覆盖。
 
@@ -1252,6 +1316,7 @@ class OptimizeMixin:
             f"{ai_check_text}\n"
             f"{enforcement_checklist_text}\n"
             f"{narrative_rules}\n"
+            f"{_load_nsfc_writing_skill_text('critic')}\n"
             f"请执行：\n"
             f"0. 模块完整性检查：确认申请书是否包含标准模块。\n"
             f"1. 读取指定的申请书文件和质量标准配置文件\n"
@@ -2132,6 +2197,7 @@ class OptimizeMixin:
             f"      update_method_manual 步骤统一维护，writer 不得直接写该文件\n"
             f"      （双写曾是手册分裂膨胀的根源）。\n\n"
             f"{_purity_rules}"
+            f"{_load_nsfc_writing_skill_text('writer')}"
             f"■ 内容质量纪律（v6.9.55，程序复检强制，字数本身不是判据）：\n"
             f"- 冗余是质量缺陷：同一论证不在多章节复述（跨章节重复句直接拦截），\n"
             f"  章节内重复论证合并为一次完整表述；引用其他章节结论用指代\n"
