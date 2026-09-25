@@ -157,6 +157,8 @@ TASK_MAX_TOKENS = {
     "weekend_input": 16384,
     "weekend_output": 16384,
 }
+# 评审团（v6.10.46）：hermes MiniMax 每周配额 429 时的降级链，kimi 优先
+TASK_PROVIDER_PREFS["panel"] = ("kimi", "claude", "glm")
 
 
 def _apply_task_preference(
