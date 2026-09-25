@@ -1,4 +1,5 @@
 > 本文件由 AGENTS.md 的目录结构一节拆分而来，供快速查阅。
+> 最后更新：2026-09-25（v6.10.44）
 > 维护原则：只保留**顶层结构 + 数据域 + 关键目录**，避免逐文件枚举（脚本细节见 `scripts/README.md`，会随文件变动同步更新）。
 
 ## 目录结构
@@ -9,7 +10,7 @@ LinSai-CoPilot/
 ├── AGENTS.md                  # 本文件。AI 代理必读指南（规则唯一真相源）
 ├── README.md                  # 人类可读的项目说明
 ├── CHANGELOG.md               # 变更记录
-├── VERSION                    # 版本号唯一真相源（当前 6.9.28）
+├── VERSION                    # 版本号唯一真相源（当前 6.10.44）
 ├── .env                       # 本地 API 密钥（gitignore，不提交）
 ├── .gitignore                 # Git 忽略规则：用户数据、自动生成文件、敏感配置
 │
@@ -55,7 +56,15 @@ LinSai-CoPilot/
 │   ├── archive/               # 历史文档归档（已实现/已废弃的旧版计划与报告）
 │   └── prompts/               # LLM prompt 模板
 │
-├── scripts/                   # 工具脚本（Python 3，零依赖；逐脚本清单见 scripts/README.md）
+├── scripts/
+│   ├── (核心与管线模块……详见 scripts/README.md)
+│   ├── manual_ops/            # 手动运维工具（v6.9.70 隔离：daily_health_check/kb_repair_papers 等）
+│   ├── deepxiv_knowledge/     # PDF 全文抽取（pypdf 本地抽取 + arXiv 下载器）
+│   ├── deep_read_pipeline.py  # 深度阅读管线（指定清单 + score_agent≥8 → PDF+全文+has_fulltext）
+│   ├── hermes_dispatch.py     # hermes 派活函数（tasks 路由依赖，v6.9.71 抽离）
+│   ├── housekeeping.py        # 数据域滚动治理（v6.10.42，挂 kb-sync 链）
+│   ├── tests/                 # 回归测试（self_test 自动发现，module 层 1896 断言）
+│   └── lifecycle/ proposal_lifecycle/ weekend_pipeline/   # 三大子包（无死文件）
 │   ├── common.py / paths.py / logger.py   # 共享基础设施
 │   ├── copilot_engine.py / session_manager.py / memory_manager.py / task_manager.py  # CoPilot 核心
 │   ├── knowledge_base.py + kb_*.py        # 知识库引擎（门面 + 20 子模块）
@@ -79,6 +88,12 @@ LinSai-CoPilot/
 ├── backups/                   # 自动备份
 └── notes/                     # 工作笔记区
 ```
+
+## 知识库分层（v6.9.75）
+
+- knowledge/wiki/papers/ 按蒸馏层级标注 digest_level：fulltext（五要素全文精读，含 PDF 原文对应 knowledge/raw/pdfs/）/ abstract（摘要级）
+- 入池三道门：DeepXiv score≥0.5 → agent 主题相关性打分（<4 拒绝）→ 深度阅读分流（指定/≥8 全文级）
+- 归档区：docs/archive/refactored-20260828/（v6.9.70/71 精炼：4 个遗迹模块 + research/projects 前后端）
 
 ## 数据域隔离
 
