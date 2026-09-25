@@ -124,19 +124,26 @@ def get_kb_health() -> Dict[str, Any]:
 
 
 def _compute_graph_connectivity() -> float:
-    """计算图谱连通性：最大连通分量节点数 / 总节点数。"""
+    """计算图谱连通性：最大连通分量节点数 / 总节点数。
+
+    v6.10.52 修复：原 BFS 把边中不存在的端点（幽灵节点，related 引用了
+    未建页的概念名）也计入分量分子，但分母只数声明的 nodes——实测返回
+    1.68（>1，数学上不可能，2026-09-25 体检实锤 47.2% 边端点不在节点表）。
+    修复后邻居入队前校验在节点表内，指标回到 [0,1] 真实口径。
+    """
     graph = _load_graph()
     nodes = graph.get("nodes", {})
     edges = graph.get("edges", [])
     if not nodes:
         return 0.0
 
-    # 构建邻接表
+    # 构建邻接表（v6.10.52：只保留两端点都在节点表内的边，幽灵边不参与连通性）
+    node_set = set(nodes.keys())
     adj: Dict[str, set] = defaultdict(set)
     for edge in edges:
         f = edge.get("from", "")
         t = edge.get("to", "")
-        if f and t:
+        if f and t and f in node_set and t in node_set:
             adj[f].add(t)
             adj[t].add(f)
 

@@ -2,15 +2,17 @@
 title: "复 Berry 相位的测量与控制——一项量子体系实验演示"
 type: "papers"
 created: "2026-09-12T10:51:22Z"
-updated: "2026-09-12T10:56:06Z"
+updated: "2026-09-25T15:43:39Z"
 tags: ["Berry相位", "量子相干操控", "强场超快", "量子相位"]
-related: ["2605.16559", "Berry相位", "key-transient-quantum-phase-optical-20260726", "相干控制", "瞬态量子相位光学"]
+related: ["Berry相位", "key-transient-quantum-phase-optical-20260726", "相干控制", "瞬态量子相位光学"]
 source_raw: "2026-2605.16559-measurement-and-control-of-the-complex-berry-phase-in-a-quan.md"
 growth_stage: "growing"
 confidence: 0.5
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:43:39Z"
+merged_from: ["wiki/papers/2605.16559.md"]
 ---
 
 # 复 Berry 相位的测量与控制——一项量子体系实验演示
@@ -49,10 +51,22 @@ Barge 等人的工作把"测"和"控"放在同一篇文章里，这本身就是�
 - 原始材料：2026-2605.16559-measurement-and-control-of-the-complex-berry-phase-in-a-quan.md
 - 蒸馏时间：2026-09-12T10:51:22Z
 
+
+## 合并自「2605.16559」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### key-transient-quantum-phase-optical-20260726
+
+API call failed after 3 retries: Hermes can't reach the model provider. You may be offline. Check your internet connection and try again.
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2605.16559]]
 - [[Berry相位]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[相干控制]]

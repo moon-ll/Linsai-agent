@@ -2,58 +2,30 @@
 title: "Terahertz harmonic generation across the Mott insulator-metal transition"
 type: "papers"
 created: "2026-09-12T10:53:09Z"
-updated: "2026-09-13T04:54:43Z"
+updated: "2026-09-25T15:44:24Z"
 tags: ["THz-HHG", "Mott-transition", "RNiO3", "强场超快", "量子材料", "高次谐波"]
-related: ["2410.01424", "BSV驱动HHG", "Mott绝缘体-金属转变", "固体高次谐波", "自旋-电荷耦合", "轨道-电荷耦合", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2025-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti", "BSV驱动HHG", "Mott绝缘体-金属转变", "固体高次谐波", "自旋-电荷耦合", "轨道-电荷耦合", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2410.01424-terahertz-harmonic-generation-across-the-mott-insulator-meta.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+merged_into: "wiki/papers/2025-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti.md"
+merged_at: "2026-09-25T15:42:15Z"
+updated_at: "2026-09-25T15:42:15Z"
 ---
 
-# Terahertz Harmonic Generation Across the Mott Insulator–Metal Transition
+# Terahertz harmonic generation across the Mott insulator-metal transition（已合并）
 
-## 林赛的理解
+本页已合并至 **2025-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti**（`wiki/papers/2025-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti.md`）。
 
-这篇工作在 THz 驱动 HHG 领域做出了我认为是"必须跟进"的实验示范：把高次谐波产生（HHG）从常见的近红外/中红外驱动波长，推进到长波 THz 驱动，并系统扫过 RNiO₃ 的 Mott 转变点，揭示了**反铁磁绝缘相中 THz 三次谐波（3ω）信号相比金属相增强约一个量级**。作为一个常年关注强场超快光学的人，我的第一直觉是：这恰恰说明在强关联体系中，相位而非简单的能带结构主导非线性响应——绝缘相有"序"，序把相干性锁住，HHG 效率自然上升。
-
-方法学上，他们用单色强 THz 场驱动，扫温度跨越 Mott 转变，再结合理论（合作者中有 P. Werner，做动力学平均场 DMFT 的知名组），把 3ω 增强归因于**强自旋-电荷与轨道-电荷耦合**。这个解释把我特别关心的"集体激发对 HHG 的贡献"从猜想推进到了可观测的温度依赖证据——序参量（反铁磁关联）随 T 演化，HHG 跟着演化，这种"序↔谐波"的对应关系是干净物理。
-
-## 核心要点
-
-- **体系与驱动**：稀土镍酸盐 RNiO₃（典型 Mott 体系），使用单色强场 THz 脉冲驱动非线性响应。
-- **关键发现**：三次谐波（3ω）在反铁磁绝缘相显著增强，相对金属相约 **10×** 量级提升。
-- **跨越相变**：信号在 Mott 绝缘体–金属转变（MIT）两侧呈现明显对比，表明 HHG 对电子关联与磁序高度敏感。
-- **机制归因**：作者认为主要机制是**自旋-电荷耦合**与**轨道-电荷耦合**，而不仅是单电子带结构的反演对称性破缺。
-- **理论支撑**：P. Werner 组参与，暗示使用 DMFT 或其衍生方法处理强关联电子动力学。
-- **THz-HHG 范式**：把"固体 HHG"从光学/近红外波段推广到 THz 驱动，谐波阶数低但场强可达 MV/cm 量级，进入非微扰区。
-
-## 实验/研究关联
-
-- **直接相关**：我正在推进的 **BSV-driven HHG**（Berry 曲率/能带拓扑相关 HHG）方向，本工作给出的"序参量调制谐波"提供了**温度维度的对照实验**——我们可以借鉴其"相变两侧的谐波对比"作为诊断协议，去解耦 Berry 曲率贡献 vs 集体激发贡献。
-- **方法学迁移**：RNiO₃ 的做法——单色 THz 驱动 + 温度扫描 + 谐波谱对照——非常适合我组现有的强场 THz 源，可以平移到 **charge density wave**、**Weyl/Dirac 半金属** 等体系，做"序参量关闭/打开"实验。
-- **理论对接**：Werner 组的强关联动力学与我组已有的含时 DMFT 工具链对接是可行的入口；他们的"耦合通道"分解（spin-charge vs orbital-charge）值得复用到我们的多带 Hubbard 模拟里。
-- **提案关联**：本笔记对应 `general-bsv-driven-hhg-quantum-20260726` 提案的"强关联/有序态 HHG"模块，建议在提案文本中引用作为"序参量增强谐波"的实验先例。
-
-## 开放问题
-
-- **3ω 增强是否普适？** RNiO₃ 的 10× 增强是否在其它 Mott 体系（如 V₂O₃、κ-ET 盐）也成立？不同 d 电子占据的轨道选择性耦合是否会导致不同行为？
-- **谐波阶数与相变的关系**：摘要只提三次谐波，更高阶（5ω、7ω）是否在绝缘相更显著？阶数依赖能否分辨自旋通道与轨道通道贡献？
-- **时间分辨动力学**：MIT 附近涨落增强，谐波信号的**时间分辨扫描**（泵浦–THz 探测变体）能否抓到临界慢化？
-- **理论定量一致性**：DMFT 是否能定量复现 10× 增强？特别是含温、含磁序的多带 Hubbard 模型在强 THz 场下的非平衡响应，我关心其数值代价与可解释性。
-- **与光学 HHG 的对照**：THz 驱动下光子能量低（meV），与近红外 HHG（eV 量级）的机制差异——是相干长度尺度不同，还是驱动频率进入窄带共振区？
-- **样品/界面效应**：RNiO₃ 薄膜与体材料的边界、应力工程对 MIT 的调控，是否会同步调制 HHG？这对器件化有意义。
-
-## 来源
-- 原始材料：2024-2410.01424-terahertz-harmonic-generation-across-the-mott-insulator-meta.md
-- 蒸馏时间：2026-09-12T10:53:09Z
+请前往主页面查看完整内容。
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2410.01424]]
+- [[2025-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti]]
 - [[BSV驱动HHG]]
 - [[Mott绝缘体-金属转变]]
 - [[固体高次谐波]]

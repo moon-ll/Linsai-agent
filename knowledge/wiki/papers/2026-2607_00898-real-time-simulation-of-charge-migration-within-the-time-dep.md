@@ -2,15 +2,17 @@
 title: "Real-time simulation of charge migration within the time-dependent Kohn-Sham DFT"
 type: "papers"
 created: "2026-09-12T04:55:28Z"
-updated: "2026-09-12T04:56:01Z"
+updated: "2026-09-25T15:43:50Z"
 tags: ["TDDFT", "电荷迁移", "阿秒动力学", "实时模拟", "强场超快"]
-related: ["2607.00898", "含时Kohn-Sham DFT", "强场电离", "瞬态量子相光学", "阿秒电荷迁移"]
+related: ["key-transient-quantum-phase-optical-20260726", "含时Kohn-Sham DFT", "强场电离", "瞬态量子相光学", "阿秒电荷迁移"]
 source_raw: "2026-2607.00898-real-time-simulation-of-charge-migration-within-the-time-dep.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:43:50Z"
+merged_from: ["wiki/papers/2607.00898.md"]
 ---
 
 # Real-time simulation of charge migration within the time-dependent Kohn-Sham DFT
@@ -48,10 +50,23 @@ review_status: "pending"
 - 原始材料：2026-2607.00898-real-time-simulation-of-charge-migration-within-the-time-dep.md
 - 蒸馏时间：2026-09-12T04:55:28Z
 
+
+## 合并自「2607.00898」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### key-transient-quantum-phase-optical-20260726
+
+API call failed after 3 retries: Hermes can't reach the model provider. You may be offline. Check your internet connection and try again.
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2607.00898]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[含时Kohn-Sham DFT]]
 - [[强场电离]]
 - [[瞬态量子相光学]]

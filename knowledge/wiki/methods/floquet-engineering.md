@@ -2,9 +2,9 @@
 title: "floquet-engineering"
 type: "methods"
 created: "2026-09-06T07:31:00Z"
-updated: "2026-09-25T04:53:26Z"
+updated: "2026-09-25T15:45:28Z"
 tags: ["方法学", "#type/method"]
-related: ["2503.21698", "2506.02238", "2510.02452", "2602.20862", "2607.02717", "2607.19483", "2607.19897", "2608.11192", "2609.17500"]
+related: ["2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2503.21698", "2510.02452", "2602.20862", "2607.02717", "2607.19483", "2607.19897", "2609.17500", "Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.5
@@ -62,13 +62,13 @@ Floquet工程以周期性（多取非共振/高频）光场缀饰布洛赫能带
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica]]
 - [[2503.21698]]
-- [[2506.02238]]
 - [[2510.02452]]
 - [[2602.20862]]
 - [[2607.02717]]
 - [[2607.19483]]
 - [[2607.19897]]
-- [[2608.11192]]
 - [[2609.17500]]
+- [[Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）]]
 <!-- /linsai-wikilinks -->

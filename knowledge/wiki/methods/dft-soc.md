@@ -2,9 +2,9 @@
 title: "第一性原理DFT计算（非共线磁性+SOC）"
 type: "methods"
 created: "2026-09-19T07:00:47Z"
-updated: "2026-09-20T04:56:46Z"
+updated: "2026-09-25T15:44:09Z"
 tags: ["方法学", "#type/method"]
-related: ["2501.16741"]
+related: ["2025-2501_16741-quantum-geometric-origin-of-strain-tunable-giant-second-harm"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -52,5 +52,5 @@ settled_count: 2
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2501.16741]]
+- [[2025-2501_16741-quantum-geometric-origin-of-strain-tunable-giant-second-harm]]
 <!-- /linsai-wikilinks -->

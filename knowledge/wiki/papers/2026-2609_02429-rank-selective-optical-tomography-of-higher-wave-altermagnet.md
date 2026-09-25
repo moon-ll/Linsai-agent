@@ -2,15 +2,17 @@
 title: "秩选择光学层析探测高波交变磁性"
 type: "papers"
 created: "2026-09-14T10:54:26Z"
-updated: "2026-09-16T04:54:57Z"
+updated: "2026-09-25T15:45:25Z"
 tags: ["交变磁体", "秩选择层析", "光子动量", "自旋分辨吸收", "d波/g波/i波", "强场超快"]
-related: ["2609.02429", "Berry曲率探针", "pump-probe", "交变磁性(altermagnetism)", "双圆HHG", "结构光探测", "自旋分辨光学层析", "非共线光学", "高次谐波产生"]
+related: ["Berry曲率探针", "pump-probe", "交变磁性(altermagnetism)", "双圆HHG", "结构光探测", "自旋分辨光学层析", "非共线光学", "高次谐波产生"]
 source_raw: "2026-2609.02429-rank-selective-optical-tomography-of-higher-wave-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.45
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:45:25Z"
+merged_from: ["wiki/papers/2609.02429.md"]
 ---
 
 # 秩选择光学层析探测高波交变磁性
@@ -57,10 +59,37 @@ review_status: "pending"
 - 原始材料：2026-2609.02429-rank-selective-optical-tomography-of-higher-wave-altermagnet.md
 - 蒸馏时间：2026-09-14T10:54:26Z
 
+
+## 合并自「2609.02429」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+Memory 工具暂时不可用——本笔记将以其他方式保存。我已记录足够信息，无需再操作 memory。
+
+---
+
+## 研究助手笔记（最终交付）
+
+论文 **arXiv:2609.02429** "Rank-Selective Optical Tomography of Higher-Wave Altermagnetism" 的五维结构化笔记已在上方完整呈现。
+
+**关键要点速览**:
+- **核心创新**: 让有限光子动量 q 充当交变磁空间秩的"探针"——单光子自旋分辨吸收中 d/g/i-wave 分别对应 q⁰/q²/q⁴
+- **最强数据**: MnTe 第一性原理 A 区 |𝒩·s|>0.4 内 m=3 谐波功率 **>99.9%**，含 SOC 仍稳定
+- **保护机制**: 晶体允许的 d-wave 别名 (q¹) 经 Fourier 投影后与 g-wave 通道正交，不污染
+- **核心局限**: 有限 q 光学系数本身尚未计算；i-wave 实验角扩散 σ_θ=10° 仅保留 12% 振幅
+- **与课题关系**: 课题组 HHG 反演（多光子、q→0）与本文单光子 q≠0 路径互补，可联合构建"多尺度动量层析"
+
+完整笔记含 5 个维度的详细分析，每维度 3+ 句实质内容，覆盖研究问题、四段式方法（Ward 一致微观计算 + 晶体别名 + MnTe DFT + 实验可行性）、定量发现（含 99.9%/12%/1° 等关键数字），以及 7 项开放问题与潜在未来方向。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2609.02429]]
 - [[Berry曲率探针]]
 - [[pump-probe]]
 - [[交变磁性(altermagnetism)]]

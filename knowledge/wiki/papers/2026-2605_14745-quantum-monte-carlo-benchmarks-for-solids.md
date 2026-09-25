@@ -2,15 +2,17 @@
 title: "Quantum Monte Carlo Benchmarks for Solids（QMC 对固体 XC 泛函的基准评估）"
 type: "papers"
 created: "2026-09-25T04:52:34Z"
-updated: "2026-09-25T04:53:15Z"
+updated: "2026-09-25T15:43:37Z"
 tags: ["papers", "QMC", "XC泛函", "TDDFT基准", "Berry曲率", "拓扑材料", "强场固体"]
-related: ["2605.14745", "TDDFT泛函选择", "固体强场电离", "固体高次谐波", "瞬时量子相变光学探测", "高次谐波产生", "高次谐波产生中的Berry曲率"]
+related: ["TDDFT泛函选择", "key-transient-quantum-phase-optical-20260726", "固体强场电离", "固体高次谐波", "瞬时量子相变光学探测", "高次谐波产生", "高次谐波产生中的Berry曲率"]
 source_raw: "2026-2605.14745-quantum-monte-carlo-benchmarks-for-solids.md"
 growth_stage: "growing"
 confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:43:37Z"
+merged_from: ["wiki/papers/2605.14745.md"]
 ---
 
 # Quantum Monte Carlo Benchmarks for Solids（固体 QMC 基准评估）
@@ -50,11 +52,24 @@ review_status: "pending"
 - 原始材料：2026-2605.14745-quantum-monte-carlo-benchmarks-for-solids.md
 - 蒸馏时间：2026-09-25T04:52:34Z
 
+
+## 合并自「2605.14745」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### key-transient-quantum-phase-optical-20260726
+
+论文标题是 "Functional and Density-Driven Errors in Density Functional Theory: Quantum Monte Carlo Benchmarks for Solids"。让我获取更完整的论文内容以提取方法学、具体结果和表格数据。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2605.14745]]
 - [[TDDFT泛函选择]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[固体强场电离]]
 - [[固体高次谐波]]
 - [[瞬时量子相变光学探测]]

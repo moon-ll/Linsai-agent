@@ -2,7 +2,7 @@
 title: "Chern junctions in Moiré-Patterned Graphene/PbI2"
 type: "papers"
 created: "2026-08-29T07:58:29Z"
-updated: "2026-08-29T10:53:40Z"
+updated: "2026-09-25T15:42:50Z"
 tags: ["deepxiv-论文库"]
 related: ["拓扑绝缘体"]
 source_raw: "2025-2508.04935-chern-junctions-in-moiré-patterned-graphenepbi2.md"
@@ -26,6 +26,8 @@ abstract: ""
 status_history: ["{"status": "pool", "at": "2026-08-19T21:25:22Z", "by": "literature_service"}"]
 arxiv_id: "2508.04935"
 digest_level: "fulltext"
+updated_at: "2026-09-25T15:42:50Z"
+merged_from: ["wiki/papers/2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2.md"]
 ---
 
 # Chern junctions in Moiré-Patterned Graphene/PbI2
@@ -115,6 +117,15 @@ PbI₂ 是一种层状宽带隙半导体（带隙 2.1–2.6 eV），因含重原
 ## 来源
 
 - 蒸馏自全文（deep-read）：arXiv:2508.04935v2 [cond-mat.mes-hall], *Chern junctions in Moiré-Patterned Graphene/PbI₂*.
+
+
+## 合并自「2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2」
+
+• 已按五要素结构完成深度蒸馏，并保存为：
+
+  `knowledge/wiki/papers/2025-2508_04935-chern-junctions-in-moire-patterned-graphenepbi2.md`
+
+  文中所有关键定量数据（磁场、载流子密度、电导平台、莫尔波长、SOC 能量、干涉面积与频率、器件几何参数等）均已原样保留，结构与项目 wiki 格式一致。
 
 <!-- linsai-wikilinks -->
 ## 关联概念

@@ -2,15 +2,17 @@
 title: "Large band-splitting in g-wave type altermagnet CrSb"
 type: "papers"
 created: "2026-09-15T04:55:01Z"
-updated: "2026-09-15T04:55:51Z"
+updated: "2026-09-25T15:42:04Z"
 tags: ["altermagnet", "CrSb", "g-wave", "ARPES", "band-splitting", "强场超快"]
-related: ["2405.12687", "altermagnetism", "arpes", "pump-probe", "spin-momentum locking", "strong-field THz pump-probe", "ultrafast spin dynamics"]
+related: ["altermagnetism", "arpes", "pump-probe", "spin-momentum locking", "strong-field THz pump-probe", "ultrafast spin dynamics"]
 source_raw: "2024-2405.12687-large-band-splitting-in-g-wave-type-altermagnet-crsb.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:42:04Z"
+merged_from: ["wiki/papers/2405.12687.md"]
 ---
 
 # Large band-splitting in g-wave type altermagnet CrSb
@@ -47,10 +49,102 @@ review_status: "pending"
 - 原始材料：2024-2405.12687-large-band-splitting-in-g-wave-type-altermagnet-crsb.md
 - 蒸馏时间：2026-09-15T04:55:01Z
 
+
+## 合并自「2405.12687」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-new-idea-20260822
+
+我已经获取了论文的完整内容。现在整理结构化笔记。
+
+---
+
+# 论文深度笔记
+
+**论文标题**: Large band-splitting in g-wave type altermagnet CrSb
+**arXiv ID**: 2405.12687 (v2, 2024-11-15)
+**作者团队**: Jianyang Ding, Zhicheng Jiang, Xiuhua Chen 等（中国科学技术大学/上海光源/上海科技大学/中科院联合团队）
+**课题归属**: general-new-idea-20260822
+**来源**: https://arxiv.org/abs/2405.12687
+
+---
+
+## 研究问题（Research Question）
+
+本文的核心研究问题是：CrSb 作为一种被理论预言的"g-wave 型交变磁体"（altermagnet, AM），其三维动量空间中自旋劈裂的精确对称性类型与真实幅值究竟如何？这是该领域的关键开放问题——尽管 2022 年 Šmejkal 等人已从理论上提出交变磁体是区别于铁磁与反铁磁的"第三类磁性态"，但实验上对具备"大劈裂 + 高奈尔温度"的 AM 材料的精细谱学验证长期缺失。
+
+更具体而言，论文要回答三个层层递进的问题：(1) CrSb 的体相电子结构是否确实呈现 g-wave 对称性的自旋-动量锁定（spin-momentum locking）？(2) 沿哪些高对称面（nodal planes）出现 Kramers 简并保留、又沿哪些方向出现显著劈裂？(3) 在费米能级 EF 附近的最大自旋劈裂究竟有多大，是否能超过已被实验确认的 MnTe (0.2-0.5 eV) 等所有 AM 材料？
+
+论文的中心论点是：CrSb 是迄今最理想、最适合自旋电子学应用的 AM 材料，因为其自旋劈裂既在对称性上属于 g-wave 类型（具有工程友好性），又在幅值上达到"AM 材料之最"（0.93 eV），同时具备高于 700 K 的奈尔温度。
+
+---
+
+## 研究背景（Background）
+
+**交变磁性的发现与分类**：传统磁学框架把磁体分为铁磁（FM, 自旋平行, 时间反演对称破缺, 有净磁化）和反铁磁（AFM, 自旋反平行, 净磁化为零, 通常也无自旋劈裂）。2022 年 Šmejkal, Sinova 和 Jungwirth 在 PRX 12, 031042 和 040501 中提出存在"第三类磁性态"——交变磁（altermagnetism）：它具有 AFM 的零净磁化与时间反演对称性破缺双重特征，并因自旋子格通过特定实空间旋转而非平移或反演相联系，从而在动量空间产生强烈的非相对论自旋劈裂。这种劈裂按对称性可分为 d-wave、g-wave、i-wave 三类，对应不同的自旋-动量角动量结构。
+
+**AM 自旋电子学动机**：AM 兼具 FM 的强自旋极化（产生大自旋流）和 AFM 的零磁化（抗杂散场、超快动力学）的优势，被寄望用于自旋阀、磁隧道结（MTJ）、超导-自旋电子学等器件。2022 年起，多种候选材料被理论预言，但实验确认的寥寥可数。
+
+**已确认 AM 体系现状**：(1) MnTe 是 g-wave AM 的代表，Lee et al. (PRL 132, 036702, 2024) 与 Krempaský et al. (Nature 626, 517, 2024) 已通过 ARPES 确认 Kramers 简并在 Γ-A 方向提升，但其劈裂相对较小 (~0.5 eV)。(2) MnTe2 是非共线 AM，呈"格纹"自旋纹理 (Zhu et al. Nature 626, 523, 2024)。(3) RuO2 中已观测到自旋极化电流 (Bose et al. Nature Electronics 5, 267, 2022) 与反常霍尔效应。(4) 输运上还发现 Mn5Si3 同时具有 AHE 与 ANE 效应。
+
+**研究动机**：上述被确认 AM 材料的共同局限是：自旋劈裂幅度相对较小（普遍 ≤0.5 eV），且三维动量空间的精细结构（g/d/i-wave 区分）难以厘清——这是"实现高性能 AM 自旋电子学器件的核心瓶颈"。CrSb 理论预测劈裂可达 1.2 eV 且 T_N > 700 K，但缺乏单晶 ARPES 验证。本文正是要填补这一关键空白。
+
+---
+
+## 研究方法（Methods）
+
+**单晶生长与基础表征**：使用 NiAs 型结构（空间群 P6_3/mmc）的 A 型共线反铁磁 CrSb 单晶。Cr 原子被六个 Sb 原子包围，奈尔矢量沿 c 轴。Cr 与 Sb 形成两个自旋子格，通过 [C2∥C6zt]（六重旋转+平移）与 [C2∥Mz]（镜像）操作相联系。这两个操作保护的节面（nodal surfaces）决定了 Kramers 简并保留的高对称面。
+
+**角分辨光电子能谱（ARPES）实验**：在上海同步辐射装置（SSRF）Beamline 03U 进行高分辨同步辐射 ARPES 测量，光子能量范围 60–240 eV。在 (0001) 与 (10-10) 两种解理面上分别采集数据。核心能级谱确认 Cr 端为主的解理面。
+
+**三维动量映射**：通过光子能量依赖性测量，确定内势 V0 = 12 eV，建立光子能量与 kz 的一一对应；类似方法建立 (10-10) 面下 ky 的对应关系。这样可以系统地定位 3D 布里渊区（3D BZ）中的高对称面（Γ-K-M、Γ-A-M-L、Γ-K-A-H）以及非高对称面（如 kz = π/2c 的 Γ'-K'-M' 面）。
+
+**DFT 第一性原理计算**：使用 VASP 软件包进行密度泛函理论计算（PAW 赝势、GGA-PBE 泛函），包含与不包含自旋轨道耦合（SOC）两种情况下的能带结构对比，确认劈裂的非相对论起源。
+
+**数据定量分析方法**：在 (0001) 面沿 12 个极角方向（步长 7.5°）测量最大劈裂 Δsplitting，构建极坐标花瓣图；在 (10-10) 面通过二阶导数谱和 EDC 测量最大 Δsplitting。
+
+---
+
+## 主要发现与核心结论（Main Results）
+
+**发现一：CrSb 的 3D 电子结构具有 g-wave 型自旋劈裂**。理论计算显示：在不加 SOC 时，沿高对称路径 Γ-M-L-K-A-L-H-A 的体能带保持自旋简并；而在 kz = π/2c 的 Γ'-M' 方向和 ky = √3π/3a 的 -D-P-D 方向，α/β（Γ'-M' 平面）与 γ/ζ（-D-P-D 平面）能带显著劈裂，自旋分量 <Sz> 呈反对称分布——这是 AM 的指纹。投影到 (0001) 面形成典型的"六瓣花瓣"图案，与 MnTe 同属 g-wave 型，但因 CrSb 自旋沿 c 轴（而非面内），不存在多畴问题，是更"干净"的研究平台。
+
+**发现二：高对称面 Kramers 简并由 spin group 保护**。(0001) 面 Γ-K-M 平面在 118 eV 光子下与 (10-10) 面 Γ-K-A-H 平面在 99 eV 光子下的费米面图均显示自旋简并，分别由 [C2∥Mz] 和 [C2∥C6zt] 保护。这是 AM 区别于传统反铁磁的关键判据之一。
+
+**发现三：自旋劈裂幅值创 AM 材料记录**。在 (0001) 面的 Γ'-M' 方向，ky = 0.46 Å^-1 处测得最大劈裂 Δsplitting ≈ 0.68 eV（α 与 β 两条平行带在 EF 附近最分离，在 EB~1.2 eV 处汇合）；在 (10-10) 面的 -D-P-D 方向，kz = 0.25 Å^-1 处测得 Δsplitting ≈ 0.93 eV（γ 与 ζ 带），是"所有已确认 AM 材料中最大"，比 Reimers et al. 在 CrSb 外延薄膜中报告的 0.6 eV 还要大（差异归因于外延应力）。
+
+**发现四：kz 方向的周期性调制**。沿 Γ-M 方向不同 kz 处的 Δsplitting 提取显示其从 0 调制到最大值再回到 0 的周期性演化，与理论 g-wave 沿 kz 的预期完全一致。
+
+**核心结论**：CrSb 兼具最大自旋劈裂（0.93 eV）、g-wave 对称性、TN > 700 K、AHE 缺失（奈尔矢量稳定）四大优势，是 AM 自旋电子学（自旋阀、MTJ）的最优候选原型材料。CrSb 的非相对论自旋劈裂带穿过 EF，预计产生高自旋流比。
+
+---
+
+## 潜在研究方向（Future Directions）
+
+**器件化应用路径**。论文明确指出：CrSb 的解理面依赖性（(0001) vs (10-10)）和动量依赖性自旋劈裂可被设计为未来自旋阀和磁隧道结的核心自由度。但器件级的实际演示（自旋注入效率、磁阻比、写入速度等）尚未在本文实现，亟需后续器件制备工作。
+
+**AHE 的可控开启**。CrSb 当前因奈尔矢量稳定沿 c 轴而缺失 AHE（与 MnTe 不同）。论文指出通过对奈尔矢量方向的结构性调制（如应力、晶向控制、异质结界面）有望"打开" AHE，从而把 CrSb 推向拓扑 AM 自旋电子学（如量子反常霍尔态）。这与 Lu et al. (arXiv:2407.13497) 在 CrSb 中观测到的"表面费米弧"以及 Li et al. (arXiv:2405.14777) 提出的"拓扑 Weyl AM"形成有趣结合点，但本文未深入探讨 CrSb 拓扑性的细致图谱。
+
+**交变磁性的时间域动力学**。本文仅给出稳态（基态）的电子结构证据，但 AM 自旋极化的超快动力学（在 fs-ps 时间尺度上的自旋-晶格耦合与相干振荡）尚未触及。强场超快光学（fs-THz 驱动 + 时间分辨 ARPES）是直接的延伸方向，但与本课题"高次谐波 + 序参量"框架的衔接仍需解决自旋-电荷-光子三体耦合的有效描述。
+
+**g-wave AM 体系内禀对称性的进一步利用**。论文仅指出 CrSb 与 MnTe 同为 g-wave，但 g-wave 在非线性光学响应（HHG 中的偶次谐波选择定则）以及量子几何（Berry 曲率、量子度规）的可观测性方面，仍缺乏细致推导。这意味着 HHG + AM 读出（这是本课题另一子方向 general-order-parameter-ultrafast-readout-20260727 的核心）所需的"前向模型"在 CrSb 上尚未建立。
+
+**理论与实验定量差距**。理论预言最大劈裂为 1.2 eV（Šmejkal 2022, Gao 2023, Zhou 2024），本文实验观测为 0.93 eV（(10-10) 面）和 0.68 eV（(0001) 面）。这一 0.3 eV 量级的差距来源（电子关联修正？自洽场收敛？表面态屏蔽？）未在文中明确量化。Yang et al. (arXiv:2405.12575) 给出了 CrSb 三维 mapping 的 1.0 eV 量级估计，与本文存在 7% 的相对偏差，亟待联合第一性原理工具（DFT+U、GW、BSE）系统化厘清。
+
+**未来实验方向**。spin-resolved ARPES（虽 Yang et al. 在后续 Nature Communications 2025 中部分实现）、圆偏振激发下的二阶谐波检测、压力/掺杂下的劈裂可调性（g-wave → d-wave 相变）等均是有意义的未解决问题。
+
+---
+
+**研究记录已生成**
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2405.12687]]
 - [[altermagnetism]]
 - [[arpes]]
 - [[pump-probe]]

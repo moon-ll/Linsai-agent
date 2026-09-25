@@ -2,66 +2,28 @@
 title: "2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w"
 type: "papers"
 created: "2026-09-03T10:55:05Z"
-updated: "2026-09-09T04:55:54Z"
+updated: "2026-09-25T15:44:29Z"
 tags: []
-related: ["2503.21549", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
+related: ["2025-2503_21549-amplifying-solid-state-high-harmonic-generations-with-moment", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2503.21549-amplifying-solid-state-high-harmonic-generations-w.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+merged_into: "wiki/papers/2025-2503_21549-amplifying-solid-state-high-harmonic-generations-with-moment.md"
+merged_at: "2026-09-25T15:42:31Z"
+updated_at: "2026-09-25T15:42:31Z"
 ---
 
-• ---
-  title: "动量 k-gap 放大固体高次谐波：能带工程新机制（arXiv 2503.21549 精读）"
-  type: papers
-  created: "2026-09-03T10:54:22Z"
-  updated: "2026-09-03T10:54:22Z"
-  tags: ["固体HHG", "能带工程", "布洛赫振荡", "EUV光源", "k-gap放大"]
-  related: ["固体高次谐波产生", "布洛赫振荡", "能带结构工程", "带内辐射", "半导体超晶格"]
-  source_raw: "2026-2503.21549-amplifying-solid-state-high-harmonic-generations-w.md"
-  growth_stage: "growing"
-  confidence: 0.7
-  auto_grown: true
-  review_status: "pending"
-  ---
+# 2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w（已合并）
 
-  # 动量 k-gap 放大固体高次谐波：能带工程新机制（arXiv 2503.21549 精读）
+本页已合并至 **2025-2503_21549-amplifying-solid-state-high-harmonic-generations-with-moment**（`wiki/papers/2025-2503_21549-amplifying-solid-state-high-harmonic-generations-with-moment.md`）。
 
-  ## 林赛的理解
-
-  我长期做固体 HHG，最头疼的问题之一就是带内通道的辐射强度天然偏弱——电子在布洛赫振荡中被加速，但一个周期内辐射往往被回相位过程抵消，很难像气体里那样靠"逐周期相干累积 + 相位匹配"思路去放大。这篇文章给出的思路让我眼前一亮：不在实空间里做文章，而是在**动量空间里人为挖一个"禁带"（momentum k-gap）**，让电子在布洛赫振荡经过 k-gap 时经历布居数的**指数增长**，而净载流子密度不变。这本质上是把增益介质的概念搬进了 k 空间——PT 对称的交替增益/损耗剖面（用四能级体系阵列实现）保证整体没有净粒子注入，但单个电子的辐射振幅被放大。文中把这种结构命名为"Brillouin 腔"、"Bloch-Zener 振荡器"和"k-gap 放大器"，我觉得命名虽然花哨，但物理图像是对的：k-gap 就是一个 k 空间的反射镜/腔镜，电子波包在其中往复震荡，相干地放大 EUV 波段的带内辐射。对我们组正在推进的固体 HHG 与 EUV 光源方向，这提供了一条"不堆泵浦功率、改改能带就能增益"的新路线，值得认真跟进。
-
-  ## 核心要点
-
-  - **机制核心**：通过能带工程在动量空间构造 k-gap（禁动量区），电子做布洛赫振荡穿越 k-gap 时布居数指数增长，带内辐射被相干放大，且不改变净载流子密度。
-  - **实现载体**：简单双原子晶格 + 平衡交替的增益/损耗剖面（PT 对称型），增益由四能级体系阵列提供。
-  - **数值结果**：模拟显示 EUV 波段的 HHG 获得相干增强，可导向可扩展、高效、紧凑的 EUV 光源。
-  - **概念外推**：同一套能带工程框架可定义 k 空间光学器件——Brillouin 腔、Bloch-Zener 振荡器、k-gap 放大器——既适用于半导体超晶格，也适用于人工材料。
-  - **论文还给出了**：频谱图（spectrogram）分析与放大固体 HHG 所需的材料实现条件讨论。
-
-  ## 实验/研究关联
-
-  - 与我们"固体HHG / NSFC-强场超快"主线直接相关：这是带内通道增强的新范式，可作为申请书"特色创新"论证中"能带工程调控 HHG 效率"路线的最新文献支撑。
-  - 对 `projects/general-bsv-driven-hhg-quantum-20260726` 的启示：该课题关注 BSV 驱动下 HHG 的量子过程，k-gap 放大机制本质上是动量空间的量子态操控，两者在"k 空间动力学工程"上有交汇点，值得比对 k-gap 是否可与 BSV 泵浦方案叠加。
-  - 可检验的科学问题：k-gap 对谐波级次选择性的影响——放大是否随谐波级次单调，还是存在级次窗口；这直接决定其作为 EUV 光源方案的实用性。
-  - 材料实现部分可对照我们现有 solid HHG 候选体系（如 MgO、ZnO、超晶格样品），评估增益/损耗剖面工程化的现实难度。
-
-  ## 开放问题
-
-  - 增益由四能级体系阵列提供，在真实凝聚态材料中如何等效实现"交替增益/损耗"？是依赖泵浦布居反转还是非厄米外耦合（如光腔/波导耦合）？论文材料实现讨论的具体结论需要读全文确认。
-  - PT 对称结构在无序和耗散真实环境中，k-gap 放大对非理想性的容忍度如何？阈值增益多大、是否超出当前实验能力？
-  - "净载流子密度不变"这一表述与半导体 HHG 中载流子注入/复合动力学的兼容性——与 Keldysh 隧穿注入共存时放大机制是否仍然干净？
-  - 数值模拟是否包含电子-声子散射与退相时间？若无，EUV 波段相干增强在室温实验条件下是否可存活？
-  - deepxiv 评分仅 0.5，agent 尚未评注：需人工全文精读后再决定是否升级为关键文献并纳入提案参考文献链。
-
-  ## 来源
-  - 原始材料：2026-2503.21549-amplifying-solid-state-high-harmonic-generations-w.md
-  - 蒸馏时间：2026-09-03T10:54:22Z
+请前往主页面查看完整内容。
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2503.21549]]
+- [[2025-2503_21549-amplifying-solid-state-high-harmonic-generations-with-moment]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]

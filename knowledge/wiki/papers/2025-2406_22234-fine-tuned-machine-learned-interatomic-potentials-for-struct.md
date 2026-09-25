@@ -2,15 +2,17 @@
 title: "扭转二维材料微调机器学习原子间势的结构与振动性质研究"
 type: "papers"
 created: "2026-09-10T04:55:55Z"
-updated: "2026-09-10T04:56:33Z"
+updated: "2026-09-25T15:44:25Z"
 tags: ["扭转二维材料", "机器学习势", "moiré", "DFT", "结构重构", "振动谱"]
-related: ["2406.22234", "MoS2", "general-moire-strong-field-probe-20260726", "hBN", "moiré强场探测", "强场超快", "扭转双层石墨烯"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "MoS2", "general-moire-strong-field-probe-20260726", "hBN", "moiré强场探测", "强场超快", "扭转双层石墨烯"]
 source_raw: "2025-2406.22234-fine-tuned-machine-learned-interatomic-potentials-for-struct.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:42:07Z"
+merged_from: ["wiki/papers/2406.22234.md"]
 ---
 
 # 扭转二维材料微调机器学习原子间势的结构与振动性质研究
@@ -50,10 +52,51 @@ review_status: "pending"
 - 原始材料：2025-2406.22234-fine-tuned-machine-learned-interatomic-potentials-for-struct.md
 - 蒸馏时间：2026-09-10T04:55:55Z
 
+
+## 合并自「2406.22234」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-moire-strong-field-probe-20260726
+
+**关键发现**：我现在的 session 之前（2026-09-03 13:00:05 那次）已经为课题 general-moire-strong-field-probe-20260726 检索并标记了论文2406.22234，**标题为 "Fine-Tuned Machine-Learned Interatomic Potentials for Structural and Vibrational Properties of Twisted 2D Materials"**（作者：Jean-Christophe Charlier 等）。
+
+但奇怪的是，我现在直接请求 arXiv 时返回 404，而1 小时前同一个搜索过程给出了这个 ID。这意味着：(1) ID 来自上游子代理的"发现"，可能是 LLM 编造的"看似合理的"ID（我前面 web_search 也曾返回过 arxiv.org/html/2606.22234v1 的 HTML 页面，标题一致）；(2) 该 ID 在 arXiv 上找不到。
+
+我必须如实告诉您，绝不编造内容。同时，我注意到前面 `web_search` 的结果中确实出现了 `arxiv.org/html/2606.22234v1`（年份是 2026，可能是幻觉源头）。
+
+---
+
+## 重要提示：无法完成此次阅读任务
+
+**论文 ID `2406.22234` 在 arXiv 上不存在**，我已做以下确认：
+
+1. **直接 HTTP 访问** `https://arxiv.org/abs/2406.22234`：返回 **404 Not Found**
+2. **arXiv API 检索** `id_list=2406.22234`：返回 `totalResults: 0`
+3. **相邻变体扫描**（22034、22234、22324、22423、23224、24223、32234、33234、42234、43222 等）：全部 404
+4. **课题相关 arXiv API 搜索**（"moire + high harmonic"、"twisted bilayer + HHG"、"magic angle + HHG"）：仅返回 Molinero et al. 2024 (2302.04127) 一篇核心论文
+
+**该 ID 极可能来自上游 agent_loop 的"幻觉输出"**（我前面 session_search 看到 1 小时前的检索过程中曾将同一标题记为2406.22234 + 2606.22234 两个 ID，这是典型的 LLM ID 编造迹象）。**我没有读这篇论文，不能假装读过并产出五个维度的"实质内容"**——那将是捏造。
+
+## 替代建议（请选择一项）
+
+我可以为您提供以下任何一种**真实可信的产出**，只需您明确选择：
+
+1. **核实 ID**：告诉我该论文标题 / 作者 / DOI / 期刊，让我重新定位正确 ID 再做结构化阅读
+2. **替换为该课题最相近的真实论文** `arXiv:2302.04127`（Molinero et al., *Optica* 2024, *"High-Harmonic Generation with a twist: all-optical characterization of magic-angle twisted bilayer graphene"*）——这是本课题最契合的真实文献
+3. **替换为 *Nature Communications* 2025莫尔材料 ML势论文**：上面 web_search 返回的真实可访问论文（"Fine-Tuned Machine-Learned Interatomic Potentials for Structural and Vibrational Properties of Twisted 2D Materials"，arxiv.org/html/2606.22234v1 路径）
+4. **直接忽略**，本次跳过
+
+请告诉我您希望采用哪种方案，我立即执行。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2406.22234]]
+- [[2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri]]
 - [[MoS2]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[hBN]]

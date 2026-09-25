@@ -28,6 +28,7 @@ kb_health_weekend 自 v3.x 就能检测"同名/近义概念"（_detect_duplicate
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -156,14 +157,36 @@ def build_stub_body(other_title: str, primary_title: str, primary_path: str) -> 
     ) % (other_title, primary_title, primary_path)
 
 
-def merge_pair(primary_path: str, other_path: str, dry_run: bool = False) -> Dict[str, Any]:
+def _ensure_wired() -> None:
+    """确保 kb_wiki 门面依赖已注入（v6.10.52）。
+
+    kb_wiki 的 _ensure_dirs/log_growth 是占位 None，由 knowledge_base
+    模块加载时注入（knowledge_base.py 模块级 _kb_wiki_mod._ensure_dirs=…
+    ）。kb_merger 被独立运行（CLI / 反思 job 直接 import）时若无人先
+    import knowledge_base，save_wiki_page 会在 _ensure_dirs() 处以
+    'NoneType' object is not callable 崩溃——实测 503 对全数失败的
+    根因。kb_wiki 是 sys.modules 单例，import knowledge_base 的注入
+    副作用对已持有引用的调用方同样生效。
+    """
+    import kb_wiki
+    if kb_wiki._ensure_dirs is None:
+        import knowledge_base  # noqa: F401  # 加载即完成注入
+
+
+def merge_pair(primary_path: str, other_path: str, dry_run: bool = False,
+               use_llm: bool = True) -> Dict[str, Any]:
     """合并一对页面：other 并入 primary。
+
+    Args:
+        use_llm: False 时跳过 LLM 融合，直接确定性附录并置（论文双世代
+                 去重等大批量场景用，零成本零幻觉）。
 
     Returns:
         {"success", "primary", "merged", "mode": "llm"|"fallback", "edges"}
     """
     from kb_wiki import get_wiki_page, save_wiki_page
 
+    _ensure_wired()
     pri = get_wiki_page(primary_path)
     oth = get_wiki_page(other_path)
     if not pri or not oth:
@@ -177,7 +200,7 @@ def merge_pair(primary_path: str, other_path: str, dry_run: bool = False) -> Dic
     mode = "fallback"
     merged_body = _fallback_body(pri.get("body", ""), oth.get("body", ""), oth_title)
     ok, text, _meta = False, "", None
-    if not dry_run:
+    if use_llm and not dry_run:
         try:
             from llm_gateway import llm_complete
             ok, text, _meta = llm_complete(
@@ -190,7 +213,7 @@ def merge_pair(primary_path: str, other_path: str, dry_run: bool = False) -> Dic
         if ok and text and len(text.strip()) > 50:
             merged_body = text.strip()
             mode = "llm"
-    else:
+    elif dry_run:
         mode = "preview"
 
     # 2) 边与标签迁移
@@ -264,6 +287,202 @@ def run_merge(max_pairs: int = MAX_PAIRS_PER_WEEK, dry_run: bool = False) -> Dic
 
 
 # ---------------------------------------------------------------------------
+# v6.10.52 论文页双世代去重（确定性，零 LLM）
+#
+# 2026-09-25 体检实锤：wiki/papers 同一 arXiv 论文两套页面并存——
+# 旧代 slug 命名 `2010-1006_1827-attosecond-….md`（2026-08，title 为论文
+# 真名，质量高）与新代裸 id `1006.1827.md`（2026-09，title=arxiv_id，
+# 30% 带空"深度解析"占位小节），561 组重复占 papers 目录 54%。既有
+# detect_merge_pairs 按 title 分组对这类重复完全失明（两代 title 不同），
+# 且 _entity_key 按文件名首段取键（裸 id 代取到 `1006.1827`、slug 代取到
+# 年份 `2010`），同名也会被判"不同实体"排除。本模块按 arxiv_id 文件名
+# 分组，slug 代为主页面（与 kb_distill 产出命名一致，是未来规范），
+# 裸 id 代正文以附录并入后转 stub——确定性执行，不走 LLM。
+# ---------------------------------------------------------------------------
+
+_BARE_ID_PAT = re.compile(r"^(\d{4}\.\d{4,5})(?:v\d+)?$")
+_SLUG_ID_PAT = re.compile(r"^\d{4}-(\d{4})[._](\d{4,5})(?:v\d+)?-")
+
+
+def extract_arxiv_id(stem: str) -> str:
+    """从 wiki/papers 文件名 stem 提取 arXiv id，非 arXiv 命名返回空串。
+
+    兼容两代命名：裸 id `1006.1827` 与 slug 代 `2010-1006_1827-slug…`
+    （id 中的 `.` 在 slug 代写作 `_`，也兼容少数未替换的 `.` 变体）。
+    """
+    m = _BARE_ID_PAT.match(stem)
+    if m:
+        return m.group(1)
+    m = _SLUG_ID_PAT.match(stem)
+    if m:
+        return f"{m.group(1)}.{m.group(2)}"
+    return ""
+
+
+def detect_paper_generation_groups(pages: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
+    """按 arxiv_id 分组检测双世代重复论文页。
+
+    Args:
+        pages: 可注入的页面列表（每项 {"path", "merged_into"}），默认扫描
+               wiki/papers/ 实际文件。注入模式供自检/测试零 IO 使用。
+
+    Returns:
+        [{"arxiv_id", "paths": [live 页 path…]}]，仅含 ≥2 个存活页的组。
+    """
+    if pages is None:
+        from kb_wiki import list_wiki_pages
+        pages = [
+            {"path": p["path"], "merged_into": p.get("merged_into", "")}
+            for p in list_wiki_pages("papers")
+        ]
+    groups: Dict[str, List[str]] = {}
+    for page in pages:
+        if page.get("merged_into"):
+            continue  # 已是 stub
+        path = page.get("path", "")
+        stem = Path(path).stem
+        arxiv_id = extract_arxiv_id(stem)
+        if arxiv_id:
+            groups.setdefault(arxiv_id, []).append(path)
+    return [
+        {"arxiv_id": k, "paths": v} for k, v in sorted(groups.items()) if len(v) > 1
+    ]
+
+
+def _pick_paper_primary(paths: List[str], getter) -> str:
+    """论文组选主：slug 代（文件名含 `-`）优先，多个 slug 代比正文长度。"""
+    slug_paths = [p for p in paths if "-" in Path(p).stem]
+    candidates = slug_paths or list(paths)
+    return pick_primary(candidates, getter)
+
+
+def merge_paper_generations(
+    dry_run: bool = False,
+    max_groups: Optional[int] = None,
+    use_llm: bool = False,
+) -> Dict[str, Any]:
+    """执行双世代论文页去重：slug 代吸收裸 id 代（默认确定性附录并置）。
+
+    合并后收集 {旧 title: 新 title} 映射并调用 rewrite_references 全库
+    改写 related/正文 wikilink，保证引用不断链。
+
+    Returns:
+        {"groups_detected", "merged", "failed", "refs_rewritten",
+         "title_map", "detail", "errors", "dry_run"}
+    """
+    from kb_wiki import get_wiki_page
+
+    groups = detect_paper_generation_groups()
+    done, failed, title_map = [], [], {}
+    budget = max_groups if max_groups is not None else len(groups)
+    for g in groups:
+        if budget <= 0:
+            break
+        primary = _pick_paper_primary(g["paths"], get_wiki_page)
+        for p in g["paths"]:
+            if p == primary or budget <= 0:
+                continue
+            try:
+                r = merge_pair(primary, p, dry_run=dry_run, use_llm=use_llm)
+                if r.get("success"):
+                    done.append({"primary": primary, "merged": p, "mode": r.get("mode")})
+                    budget -= 1
+                    pri_page = get_wiki_page(primary)
+                    oth_page = get_wiki_page(p)
+                    if pri_page and oth_page:
+                        pri_title = (pri_page.get("frontmatter") or {}).get(
+                            "title", Path(primary).stem)
+                        oth_title = (oth_page.get("frontmatter") or {}).get(
+                            "title", Path(p).stem)
+                        if oth_title != pri_title:
+                            title_map[oth_title] = pri_title
+                else:
+                    failed.append({"pair": [primary, p], "error": r.get("error")})
+            except Exception as e:
+                failed.append({"pair": [primary, p], "error": str(e)})
+
+    refs_result = {"pages_changed": 0}
+    if title_map and not dry_run:
+        refs_result = rewrite_references(title_map)
+
+    return {
+        "groups_detected": len(groups),
+        "merged": len(done),
+        "failed": len(failed),
+        "refs_rewritten": refs_result.get("pages_changed", 0),
+        "title_map": title_map,
+        "detail": done,
+        "errors": failed,
+        "dry_run": dry_run,
+    }
+
+
+# ---------------------------------------------------------------------------
+# v6.10.52 全库引用改写：{旧 title: 新 title} → related 字段 + 正文 wikilink
+# ---------------------------------------------------------------------------
+
+def rewrite_references(mapping: Dict[str, str], dry_run: bool = False) -> Dict[str, Any]:
+    """按映射全库改写 wiki 页引用（frontmatter related + 正文 [[wikilink]]）。
+
+    - related 数组项精确匹配旧 title 才替换（不做子串替换，防误伤）。
+    - 正文仅替换 [[旧]] / [[旧|别名]] 形式的 wikilink。
+    - 只回写有变化的页面，走 kb_wiki 门面 save_wiki_page 保持格式统一。
+    """
+    if not mapping:
+        return {"pages_changed": 0, "hits": 0, "paths_changed": []}
+
+    import re
+    from kb_wiki import get_wiki_page, list_wiki_pages, save_wiki_page
+
+    _ensure_wired()
+    pages_changed, hits, paths_changed = 0, 0, []
+    for page in list_wiki_pages():
+        path = page.get("path", "")
+        full = get_wiki_page(path)
+        if not full:
+            continue
+        fm = full.get("frontmatter") or {}
+        body = full.get("body", "")
+
+        related = fm.get("related", [])
+        new_related = []
+        changed = False
+        for r in related:
+            if r in mapping and mapping[r] != r:
+                new_related.append(mapping[r])
+                changed = True
+                hits += 1
+            else:
+                new_related.append(r)
+
+        new_body = body
+        for old, new in mapping.items():
+            pat = re.compile(r"\[\[" + re.escape(old) + r"(\||\]\])")
+
+            def _repl(m, _new=new):
+                return "[[" + _new + m.group(1)
+
+            new_body, n = pat.subn(_repl, new_body)
+            if n:
+                changed = True
+                hits += n
+
+        if not changed:
+            continue
+        if dry_run:
+            pages_changed += 1
+            paths_changed.append(path)
+            continue
+        fm["related"] = new_related
+        save_wiki_page(path, new_body, fm)
+        pages_changed += 1
+        paths_changed.append(path)
+
+    return {"pages_changed": pages_changed, "hits": hits,
+            "paths_changed": paths_changed, "dry_run": dry_run}
+
+
+# ---------------------------------------------------------------------------
 # 自检（零 LLM、零写入）
 # ---------------------------------------------------------------------------
 
@@ -305,6 +524,36 @@ def _self_check() -> bool:
     else:
         print("✗ 降级正文异常"); ok = False
 
+    # 5) v6.10.52：arxiv id 文件名解析（双世代识别核心）
+    cases = [
+        ("1006.1827", "1006.1827"),
+        ("1006.1827v2", "1006.1827"),
+        ("2010-1006_1827-attosecond-streaking-enables", "1006.1827"),
+        ("2025-s41566-025-01700-6-attosecond-virtual", ""),  # doi 源无 arxiv id
+        ("RABBITT", ""),
+    ]
+    for stem, want in cases:
+        got = extract_arxiv_id(stem)
+        if got != want:
+            print("✗ arxiv id 解析异常: %s → %s（期望 %s）" % (stem, got, want)); ok = False
+    if ok:
+        print("✓ arxiv id 文件名解析：裸 id / slug 代 / doi 排除")
+
+    # 6) v6.10.52：注入式分组检测（零 IO）
+    fake_pages = [
+        {"path": "wiki/papers/1006.1827.md", "merged_into": ""},
+        {"path": "wiki/papers/2010-1006_1827-attosecond-x.md", "merged_into": ""},
+        {"path": "wiki/papers/1905.10109.md", "merged_into": ""},
+        {"path": "wiki/papers/2020-1905_10109-properties-of-bsv.md", "merged_into": ""},
+        {"path": "wiki/papers/old.md", "merged_into": "wiki/papers/other.md"},  # stub 跳过
+    ]
+    groups = detect_paper_generation_groups(fake_pages)
+    ids = sorted(g["arxiv_id"] for g in groups)
+    if ids == ["1006.1827", "1905.10109"] and all(len(g["paths"]) == 2 for g in groups):
+        print("✓ 双世代分组检测：按 id 聚组，stub 排除")
+    else:
+        print("✗ 双世代分组异常: %s" % ids); ok = False
+
     print("自检结果: %s" % ("通过" if ok else "失败"))
     return ok
 
@@ -314,10 +563,48 @@ def main() -> None:
     ap.add_argument("--max-pairs", type=int, default=MAX_PAIRS_PER_WEEK, help="本次最多合并对数")
     ap.add_argument("--dry-run", action="store_true", help="预览不写入")
     ap.add_argument("--self-check", action="store_true", help="模块自检")
+    ap.add_argument("--dedup-papers", action="store_true",
+                    help="论文页双世代去重（确定性附录并置，零 LLM）")
+    ap.add_argument("--max-groups", type=int, default=None,
+                    help="双世代去重本次最多处理组数")
+    ap.add_argument("--rewrite-refs", metavar="MAPPING_JSON",
+                    help="按 {旧title: 新title} JSON 文件全库改写引用")
     args = ap.parse_args()
 
     if args.self_check:
         sys.exit(0 if _self_check() else 1)
+    if args.dedup_papers:
+        result = merge_paper_generations(
+            dry_run=args.dry_run, max_groups=args.max_groups)
+        if not args.dry_run:
+            # 审计留痕：完整明细落盘（CLI 摘要截断 20 对，修复对账以此为准）
+            import json
+            log_path = _MERGE_LOG_DIR / ("dedup-papers-%s.json" % now_utc()[:10])
+            _MERGE_LOG_DIR.mkdir(parents=True, exist_ok=True)
+            slim = dict(result)
+            slim.pop("title_map", None)
+            log_path.write_text(
+                json.dumps(slim, ensure_ascii=False, indent=2), encoding="utf-8")
+            print("明细留痕: %s" % log_path)
+        print("双世代重复组: %d" % result["groups_detected"])
+        print("本次合并: %d 对，失败 %d 对，引用改写 %d 页%s"
+              % (result["merged"], result["failed"], result["refs_rewritten"],
+                 "（dry-run）" if args.dry_run else ""))
+        for d in result["detail"][:20]:
+            print("  ✓ %s ← %s [%s]" % (d["primary"], d["merged"], d["mode"]))
+        if len(result["detail"]) > 20:
+            print("  … 其余 %d 对省略" % (len(result["detail"]) - 20))
+        for e in result["errors"][:10]:
+            print("  ✗ %s | %s" % (e["pair"], e["error"]))
+        return
+    if args.rewrite_refs:
+        import json
+        mapping = json.loads(Path(args.rewrite_refs).read_text(encoding="utf-8"))
+        result = rewrite_references(mapping, dry_run=args.dry_run)
+        print("引用改写: %d 页，%d 处命中%s"
+              % (result["pages_changed"], result["hits"],
+                 "（dry-run）" if args.dry_run else ""))
+        return
     result = run_merge(max_pairs=args.max_pairs, dry_run=args.dry_run)
     print("检出重复组: %d" % result["groups_detected"])
     print("本次合并: %d 对%s" % (result["merged"], "（dry-run）" if args.dry_run else ""))

@@ -2,15 +2,17 @@
 title: "Orbital Magneto-Nonlinear Anomalous Hall Effect in Kagome Magnet Fe3Sn2"
 type: "papers"
 created: "2026-09-13T04:52:14Z"
-updated: "2026-09-13T04:54:42Z"
+updated: "2026-09-25T15:41:59Z"
 tags: ["kagome磁体", "非线性Hall效应", "量子度规", "轨道磁性", "Fe3Sn2"]
-related: ["2403.04192", "general-quantum-geometry-inversion-20260726", "kagome lattice flat bands", "nonlinear anomalous Hall effect", "orbital magnetism vs spin magnetism", "pump-probe", "quantum geometry / quantum metric", "ultrafast magneto-optical probe"]
+related: ["general-quantum-geometry-inversion-20260726", "kagome lattice flat bands", "nonlinear anomalous Hall effect", "orbital magnetism vs spin magnetism", "pump-probe", "quantum geometry / quantum metric", "ultrafast magneto-optical probe"]
 source_raw: "2024-2403.04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma.md"
 growth_stage: "growing"
 confidence: 0.4
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:41:59Z"
+merged_from: ["wiki/papers/2403.04192.md"]
 ---
 
 # Orbital Magneto-Nonlinear Anomalous Hall Effect in Kagome Magnet Fe3Sn2
@@ -61,10 +63,71 @@ review_status: "pending"
 - arXiv: 2403.04192 (Wang L., Zhu J., Chen H., Wang H., Xiao C., Yang S. A., Wu X. et al., 2024)
 - 蒸馏时间：2026-09-13T04:52:14Z
 
+
+## 合并自「2403.04192」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-quantum-geometry-inversion-20260726
+
+我已经收集到充分信息，可以整理结构化笔记了。
+
+---
+
+# 论文深度笔记：Orbital Magneto-Nonlinear Anomalous Hall Effect in Kagome Magnet Fe₃Sn₂
+
+**arXiv ID**: 2403.04192
+**课题归属**: general-quantum-geometry-inversion-20260726（量子几何与反演/输运）
+
+## 研究问题（Research Question）
+
+论文的核心研究问题是：**在 kagome 铁磁半金属 Fe₃Sn₂ 中，磁场通过 Berry 曲率修正所诱导的磁-非线性反常霍尔效应（mNLHE, magneto-Nonlinear Hall Effect）是否具有显著可观测的轨道起源，并且该效应能否成为探测反常轨道极化率（AOP, Anomalous Orbital Polarizability）的实验探针**。作者明确提出要回答"两条互补的内禀非线性霍尔路径"——电致 NLHE（eNLHE，对应量子度规）与磁致 NLHE（mNLHE，对应 Christoffel 符号/仿射几何）——中的后者，并首次在实验中分离出轨道贡献占主导的 mNLHE。
+
+## 研究背景（Background）
+
+研究的学术背景建立在 Berry物理与拓扑材料研究的成熟脉络之上：量子材料的物性不仅由能带色散决定，还由量子波函数的"几何"——Berry曲率与量子度规——共同决定。**电致 NLHE**（探测 Berry曲率偶极子）近年来已有较系统的理论与实验进展（典型材料为 PT 对称体系以排除场无关 Berry 曲率的贡献）。然而 **磁致 NLHE**（mNLHE，标度为 ~EH，与洛伦兹力导致的普通霍尔效应在电磁依赖上形式相同）在实验上极难分离，过去文献极为稀缺。本文的动机正是 V₅S₈ 异维超晶格中"面内反常霍尔效应"（IAHE）的发现——它能在特定面内构型下显著压制普通霍尔效应，从而为识别 mNLHE 提供独特窗口。Kagome 铁磁体 Fe₃Sn₂（高居里温度 657 K，层状 R-3m 结构，含磁性 Weyl 节点）正是把这一想法落到实处的理想平台。
+
+## 研究方法（Methods）
+
+**材料制备**：通过两步法生长 Fe₃Sn₂ 单晶——先固相反应在 770°C 制备多晶，再用化学气相输运法（碘作输运剂，650→720°C 温度梯度）获得薄六角板单晶（200–1000 μm 横向尺寸，15–60 μm 厚度），用 XRD 与 EDS 验证结构与组分。
+
+**输运测量**：四探针法配合锁相放大器，把样品放在精度优于 0.02° 的马达旋转台上并配合片上霍尔传感器精确确定转角；通过标准反对称化/对称化程序提取电阻率与霍尔电阻率；分别在 yz、zx、xy 面内系统旋转磁场（5 T 量级），并做 10–300 K 温度依赖测量。
+
+**第一性原理计算**：基于半经典理论与 Wannier 插值（Marzari-Vanderbilt、Souza 等）计算 AOP 张量 $F_{ab}^{O}$ 与非线性电导率 $\chi_{abc}$，定义为 $j_a^{IAHE} = \chi_{abc}\,\mu_0 E_b H_c$；并定量比较内禀（轨道与自旋）与外在（Lorentz 力）贡献。计算由新加坡国家超算中心与 TACC 提供支持。
+
+## 主要发现与核心结论（Main Results）
+
+1. **首次实验确认轨道 mNLHE**：在 H∥ŷ（in-plane）构型下观测到反常霍尔电流对 E 与 H 均呈线性关系；yz 面内旋转 H 时 $\rho_{yx}$ 在 +θ 与 −θ 明显不对称，证实存在非常规霍尔分量，且其符号受 M_x 镜面对称保护（H∥x 时严格为零）。
+
+2. **分离出两个本征分量**：通过线性拟合，$\rho_{IAHE} = \rho_{IAHE}^0 + \rho_{IAHE}^H$——$\rho_{IAHE}^0$ 是磁化跳变贡献的"普通"反常霍尔项，$\rho_{IAHE}^H$ 是与 H 线性耦合的 mNLHE 项；后者在 10 K、3 T 下即可达到与 $\rho_{IAHE}^0$ 同量级，远超 Fe₃Sn₂ 仅有几 Tesla 的外场下的自旋塞曼贡献，说明轨道机制主导。
+
+3. **定量理论与实验吻合**：第一性原理计算得到 $\chi_{yxy}^{AOP}$ 在 20 K（50 K）下为 −8.7（−3.5） Ω⁻¹·cm⁻¹·T⁻¹，与实验 −4.1（−1.8） Ω⁻¹·cm⁻¹·T⁻¹ 在符号、趋势、量级上均一致；AOP 贡献比自旋贡献大 2–3 个数量级，至少比其它贡献大 1 个数量级。
+
+4. **AOP 的拓扑起源**：在 Fe₃Sn₂ 费米面 ±10 meV 能量窗内识别出 4 对 Weyl 点，它们充当 AOP 的"热点"；小能隙区域（band crossing附近）显著放大 $F_{yy}^O$，即轨道 mNLHE 是 Weyl 节点附近量子几何增强的直接后果。
+
+5. **温度依赖反常**：$\sigma_{IAHE}^H/\mu_0 H$ 随温度升高被强烈压制并在 120 K 以上消失，而 $\sigma_{IAHE}^0$ 仍可延续到 300 K；这一温度行为被定性归因于费米面温度展宽对小能隙处对向贡献的抵消效应。
+
+## 潜在研究方向（Future Directions）
+
+1. **mNLHE 与 eNLHE 的"完整量子几何"映射**：当前工作确立了 mNLHE 探测 AOP（Christoffel 符号/仿射几何），但把 mNLHE 与 eNLHE（量子度规）系统结合，仍有待在统一材料平台（如 Fe₃Sn₂）中开展——这将直接验证"Brillouin 区为 Riemann 流形"的理论图景。
+
+2. **轨道 mNLHE 的"巨型可调性"探索**：作者明确指出"巨轨道可调性"预期应在更多量子材料（特别是拓扑半金属）中寻找，因此对其它含 Weyl/Dirac 节线/节点的拓扑半金属（如 Co₃Sn₂S₂、Mn₃Sn 等 kagome 体系）的系统扫描是直接后续。
+
+3. **本课题（量子几何-高次谐波反演）的关键启示**：mNLHE 表明量子度规与 AOP 等"几何量"可通过 DC输运被实验读取；但这些量在强场/强光下的 HHG 反演中如何通过超快光场被同等或互补地读出（例如利用双色场、椭圆偏振、CEP 扫描等参数化驱动），仍是开放问题。这篇工作为"用 DC 输运验证 HHG 反演结果"提供了基准——若 HHG 反演能给出 AOP 的谱函数，则应与此处输运给出的 AOP 在拓扑半金属中定量一致。
+
+4. **实验局限与注意事项**：①温度高于 80 K 后结构与磁构型不确定性增大，作者将比较范围限制在 <80 K；② mNLHE 与洛伦兹力导致的普通霍尔效应形式相同（EH标度），分离在很大程度上依赖面内几何构型（普通霍尔被抑制），因此该方法的适用性受限于能实现此类构型的材料体系；③ 计算与实验数量级仍存在 ~2× 偏差，提示第一性原理对 Weyl 节点附近精细结构的描述仍有改进空间。
+
+---
+
+**来源**: [arXiv:2403.04192](https://arxiv.org/abs/2403.04192) — *Orbital Magneto-Nonlinear Anomalous Hall Effect in Kagome Magnet Fe₃Sn₂*（已纳入本课题 quantum-geometry-inversion 的"量子几何实验探针"基线文献）
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2403.04192]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[kagome lattice flat bands]]
 - [[nonlinear anomalous Hall effect]]

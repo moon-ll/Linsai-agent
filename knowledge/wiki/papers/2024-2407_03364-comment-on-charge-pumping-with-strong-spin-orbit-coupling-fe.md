@@ -2,9 +2,9 @@
 title: "2024-2407_03364-comment-on-charge-pumping-with-strong-spin-orbit-coupling-fe"
 type: "papers"
 created: "2026-08-29T09:06:05Z"
-updated: "2026-09-13T04:54:43Z"
+updated: "2026-09-25T15:44:24Z"
 tags: []
-related: ["2304.02619", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["磁驱动高次谐波产生的标度律与自旋-轨道耦合体系", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.03364-comment-on-charge-pumping-with-strong-spin-orbit-coupling-fe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,7 +66,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2304.02619]]
+- [[磁驱动高次谐波产生的标度律与自旋-轨道耦合体系]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

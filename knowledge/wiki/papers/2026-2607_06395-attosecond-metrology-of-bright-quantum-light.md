@@ -2,13 +2,15 @@
 title: "2026-2607_06395-attosecond-metrology-of-bright-quantum-light"
 type: "papers"
 created: "2026-08-29T14:48:28Z"
-updated: "2026-09-11T04:53:46Z"
+updated: "2026-09-25T15:43:51Z"
 tags: []
-related: ["2607.06395", "Attosecond metrology of bright quantum light", "固体高次谐波"]
+related: ["Attosecond metrology of bright quantum light", "固体高次谐波"]
 source_raw: "2026-2607.06395-attosecond-metrology-of-bright-quantum-light.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-25T15:43:51Z"
+merged_from: ["wiki/papers/2607.06395.md"]
 ---
 
 # 阿秒量子光计量：亮量子光的亚周期量子涨落直接测量
@@ -148,10 +150,31 @@ BSV 场的 streaking trace 显示：
 ## 来源
 - 蒸馏自全文（deep-read）：Stammer, P., Rivera-Dean, J., & Pisanty, E. (2026). *Attosecond metrology of bright quantum light*. arXiv:2607.06395
 
+
+## 合并自「2607.06395」
+
+# 2607.06395
+
+**arXiv**: [](https://arxiv.org/abs/) | **方向**: 未分类
+
+---
+
+## 研究问题（Research Question）
+
+（需补充——论文摘要未收录）
+
+
+## 研究背景（Background）
+
+### general-bsv-driven-hhg-quantum-20260726
+- 核心结论：将阿秒条纹测量推广至 BSV，表明亚周期观测可提取压缩相位并认证低于散粒噪声的量子涨落。
+- 与课题关联：为 QF–QEF 方法提供“经典计量方法量子化”的直接锚点，也提示必须以不确定度与可辨识性而非产额增强判断探针能力。
+- 已引用位置：outcome.md §6.1、§6.2、§6.6[3]；methodology-manual.md §7.1、§7.4
+- 阅读日期：2026-07-30
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2607.06395]]
 - [[Attosecond metrology of bright quantum light]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,15 @@
 title: "2025-2508_17594-tomographic-reconstruction-of-free-electron-quantum-states"
 type: "papers"
 created: "2026-08-29T09:16:15Z"
-growth_stage: "seedling"
+updated: "2026-09-25T15:42:53Z"
+tags: []
+related: ["general-order-parameter-ultrafast-readout-20260727", "固体高次谐波"]
 source_raw: "2025-2508.17594-tomographic-reconstruction-of-free-electron-quantum-states.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
+updated_at: "2026-09-25T15:42:53Z"
+merged_from: ["wiki/papers/2508.17594.md"]
 ---
 
 • # 自由电子量子态的层析重建
@@ -76,8 +81,47 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「2508.17594」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+找到了这篇论文的基本信息。但需要**说明**：arXiv 2508.17594 的主题是**自由电子量子态的断层成像**（Tomographic reconstruction of free-electron quantum states），与课题 `general-order-parameter-ultrafast-readout-20260727`（高次谐波用于序参量超快读出）**不匹配**。
+
+以下是这篇论文的信息（作为补充记录）：
+
+---
+
+**arXiv ID:** 2508.17594
+**标题:** Tomographic reconstruction of free-electron quantum states
+**作者:** Hao Jeng, Claus Ropers
+**领域:** Quantum Physics (quant-ph)
+**提交日期:** 2025年8月25日
+**DOI:** https://doi.org/10.48550/arXiv.2508.17594
+
+**摘要：**
+本文给出了几种重建快电子量子态的算法，使用最大似然估计（maximum likelihood estimation）、贝叶斯反演（Bayesian inversion）和深度学习（deep learning）方法。将这些算法应用于先前记录的阿秒电子脉冲序列数据，以恢复密度矩阵并分析其物理性质。基于重建的量子态，获得约245阿秒的脉冲持续时间，并预测这些电子产生的辐射和激发具有36%的相干度。
+
+---
+
+**⚠️ 与课题不匹配的说明：**
+
+这篇论文（2508.17594）属于**量子电子显微镜/自由电子量子态断层成像**领域，而非**固体高次谐波（HHG）超快序参量读出**方向。课题 `general-order-parameter-ultrafast-readout-20260727` 对应的论文应该涉及：
+- 交变磁体（altermagnet）HHG
+- CrSb、MnTe等材料的超快磁序读出
+- HHG光谱学反演方法
+
+如果您有正确的 arXiv ID，请提供，我会重新检索。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

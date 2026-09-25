@@ -2,13 +2,15 @@
 title: "2024-2412_1252-light-matter-interactions-in-layered-materials-and-heterostr"
 type: "papers"
 created: "2026-08-29T08:53:17Z"
-updated: "2026-09-12T04:55:53Z"
+updated: "2026-09-25T15:44:24Z"
 tags: []
-related: ["arpes"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "arpes", "general-moire-strong-field-probe-20260726"]
 source_raw: "2024-2412.1252-light-matter-interactions-in-layered-materials-and-heterostr.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-25T15:42:22Z"
+merged_from: ["wiki/papers/2412.1252.md"]
 ---
 
 • # Light-matter interactions in layered materials and heterostructures: from moiré physics and magneto-optical effects to ultrafast dynamics and hybrid meta-photonics
@@ -71,8 +73,33 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「2412.1252」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-moire-strong-field-probe-20260726
+
+抱歉，通过多次搜索无法定位到 **arXiv:2412.1252** 这篇论文的具体信息。搜索返回了大量相关的 twisted bilayer graphene、high harmonic generation、moiré superlattice 主题论文，但均未命中该 ID。
+
+**可能原因：**
+1. 该 arXiv ID 不存在或编号有误（December 2024 期间 CS/CV 列表中 nearby 的论文是 2412.1252x 系列，但 2412.1252 本身可能属于其他学科如 cond-mat）
+2. 编号格式问题（如应为 2412.1252v1 或其他版本号）
+
+**建议：**
+- 请确认论文 ID 是否正确，或提供论文标题/作者名以供交叉验证
+- 如果这是您本地的论文文件，可直接提供 PDF 路径或摘要文本，我可以基于内容进行分析
+
+**如需我基于该课题（general-moire-strong-field-probe）的已有知识整理结构化笔记**，我可以综合我已知的该领域核心文献（如 arXiv:2302.04127 "High-Harmonic Generation with a twist" 等）进行整理，请告知是否需要。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri]]
 - [[arpes]]
+- [[general-moire-strong-field-probe-20260726]]
 <!-- /linsai-wikilinks -->

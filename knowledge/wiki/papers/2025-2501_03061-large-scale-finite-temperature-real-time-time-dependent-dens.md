@@ -2,13 +2,15 @@
 title: "2025-2501_03061-large-scale-finite-temperature-real-time-time-dependent-dens"
 type: "papers"
 created: "2026-08-29T07:33:05Z"
-updated: "2026-09-09T04:55:53Z"
+updated: "2026-09-25T15:42:23Z"
 tags: []
 related: ["general-moire-strong-field-probe-20260726", "固体高次谐波"]
 source_raw: "2025-2501.03061-large-scale-finite-temperature-real-time-time-dependent-dens.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-25T15:42:23Z"
+merged_from: ["wiki/papers/2501.03061.md"]
 ---
 
 • # Large Scale Finite-Temperature Real-time Time Dependent Density Functional Theory Calculation with Hybrid Functional on ARM and GPU Systems
@@ -68,6 +70,27 @@ digest_level: "fulltext"
 
   ## 来源
   - 蒸馏自全文（deep-read）
+
+
+## 合并自「2501.03061」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-moire-strong-field-probe-20260726
+
+arXiv ID 2501.03061 的检索结果与课题 "general-moire-strong-field-probe-20260726"（莫尔超晶格强场探测）存在严重不匹配：
+
+**实际论文**：*Large Scale Finite-Temperature Real-time Time Dependent Density Functional Theory Calculation with Hybrid Functional on ARM and GPU Systems*（Rongrong Liu et al., 2025），是关于 **TDDFT 高性能计算优化** 的文章，与莫尔超晶格 / 固体高次谐波 / 强场超快光学 **无关**。
+
+这说明 lit_search 工具在之前针对 moiré 课题的文献检索中，错误地将一篇计算物理文章混入结果。2501.03061 **不应作为该课题的引用文献**。
+
+---
+
+如果你手头有正确匹配的论文 ID，或者需要我针对"莫尔超晶格强场探测"方向重新检索最新论文，请告知。
 
 <!-- linsai-wikilinks -->
 ## 关联概念

@@ -2,9 +2,9 @@
 title: "Fisher信息/Cramér-Rao下界分析"
 type: "methods"
 created: "2026-09-11T23:20:19Z"
-updated: "2026-09-12T04:55:48Z"
+updated: "2026-09-25T15:44:09Z"
 tags: ["方法学", "#type/method"]
-related: ["2512.23538", "2606.28586"]
+related: ["2025-2512_23538-fisher-information-as-an-operational-metric-for-structured-o", "2026-2606_28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -37,6 +37,6 @@ Fisher信息（含量子Fisher信息）刻画光场/测量对参数微扰的敏�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2512.23538]]
-- [[2606.28586]]
+- [[2025-2512_23538-fisher-information-as-an-operational-metric-for-structured-o]]
+- [[2026-2606_28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di]]
 <!-- /linsai-wikilinks -->

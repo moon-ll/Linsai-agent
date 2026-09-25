@@ -123,6 +123,8 @@ def list_wiki_pages(wiki_type: Optional[str] = None) -> List[Dict[str, Any]]:
                     "tags": fm.get("tags", []),
                     "project": fm.get("project", ""),
                     "related": fm.get("related", []),
+                    # v6.10.52: 暴露合并态——图谱重建据此跳过重定向 stub 节点
+                    "merged_into": fm.get("merged_into", ""),
                 })
             except Exception:
                 continue

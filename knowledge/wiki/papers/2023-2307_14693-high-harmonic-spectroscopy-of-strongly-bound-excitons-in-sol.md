@@ -2,13 +2,15 @@
 title: "2023-2307_14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol"
 type: "papers"
 created: "2026-08-29T18:04:31Z"
-updated: "2026-09-13T04:54:42Z"
+updated: "2026-09-25T15:41:54Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2307.14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-25T15:41:54Z"
+merged_from: ["wiki/papers/2307.14693.md"]
 ---
 
 • # 强束缚激子的高次谐波光谱：基于TDHF实时模拟的泵浦-探测研究
@@ -84,9 +86,32 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「High-harmonic spectroscopy of strongly bound excitons in solids」
+
+# 2307.14693
+
+**arXiv**: [](https://arxiv.org/abs/) | **方向**: 未分类
+
+---
+
+## 研究问题（Research Question）
+
+（需补充——论文摘要未收录）
+
+
+## 研究背景（Background）
+
+### general-bsv-driven-hhg-quantum-20260726
+- 核心结论：ab initio TDHF 模拟显示强束缚激子在 1D 固体 HHG 谱中留下独特签名（population-dependent features, level shifts）；激子 population、recombination dynamics、level shift 均能从 HHG 数据反演。
+- 与课题关联：为 C6 条件性 Mott/强关联拓展提供"关联体系→HHG 谱→反演"的方法学先例；§6.2 (4) 适用域约束引文。
+- 已引用位置：outcome.md §6.2 (4)、§6.8 [13]
+- 阅读日期：2026-07-31
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

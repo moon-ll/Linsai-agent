@@ -2,9 +2,9 @@
 title: "pump-probe"
 type: "methods"
 created: "2026-09-12T06:40:22Z"
-updated: "2026-09-20T10:57:08Z"
+updated: "2026-09-25T15:44:10Z"
 tags: ["方法学", "#type/method"]
-related: ["2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf", "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop", "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover", "2509.11722", "2607.18421", "2609.17500"]
+related: ["2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf", "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop", "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover", "2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte", "2509.11722", "2609.17500"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -70,7 +70,7 @@ aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", 
 - [[2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf]]
 - [[2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop]]
 - [[2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover]]
+- [[2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte]]
 - [[2509.11722]]
-- [[2607.18421]]
 - [[2609.17500]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "tight-binding-model"
 type: "methods"
 created: "2026-09-06T14:41:04Z"
-updated: "2026-09-21T04:53:08Z"
+updated: "2026-09-25T15:45:28Z"
 tags: ["方法学", "#type/method"]
-related: ["2310.17007", "2412.13329", "2506.05230", "2506.13493", "2606.23806", "2608.11192", "floquet-engineering"]
+related: ["2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr", "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2506.05230", "2606.23806", "TiSe₂高次谐波揭示电荷密度波各向异性序参量", "floquet-engineering"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -48,11 +48,11 @@ aliases: ["tight-binding", "tight binding", "TB model", "TBM", "紧束缚"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2310.17007]]
-- [[2412.13329]]
+- [[2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha]]
+- [[2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr]]
+- [[2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica]]
 - [[2506.05230]]
-- [[2506.13493]]
 - [[2606.23806]]
-- [[2608.11192]]
+- [[TiSe₂高次谐波揭示电荷密度波各向异性序参量]]
 - [[floquet-engineering]]
 <!-- /linsai-wikilinks -->

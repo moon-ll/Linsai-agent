@@ -2,15 +2,17 @@
 title: "Temperature-Dependent Nonlinear Optics from First-Principles: SHG in Few-Layers MoS2"
 type: "papers"
 created: "2026-09-17T04:53:37Z"
-updated: "2026-09-17T04:59:52Z"
+updated: "2026-09-25T15:45:27Z"
 tags: ["first-principles", "SHG", "MoS2", "temperature-dependent", "phonon-coupling", "2D-materials", "nonlinear-optics"]
-related: ["2609.07796", "pump-probe", "二次谐波产生温度标定", "声子辅助非线性光学", "少层过渡金属硫族化合物", "有限温度第一性原理"]
+related: ["general-mos2-20260905", "pump-probe", "二次谐波产生温度标定", "声子辅助非线性光学", "少层过渡金属硫族化合物", "有限温度第一性原理"]
 source_raw: "2026-2609.07796-temperature-dependent-nonlinear-optics-from-first-principles.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:45:27Z"
+merged_from: ["wiki/papers/2609.07796.md"]
 ---
 
 # Temperature-Dependent Nonlinear Optics from First-Principles: SHG in Few-Layers MoS2
@@ -59,10 +61,23 @@ review_status: "pending"
 - 原始材料：2026-2609.07796-temperature-dependent-nonlinear-optics-from-first-principles.md
 - 蒸馏时间：2026-09-17T04:53:37Z
 
+
+## 合并自「2609.07796」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-mos2-20260905
+
+memory 已满。我已经将核心笔记以结构化 Markdown 输出给你了（包含 5 个维度，每维度都超过 3 句实质内容）。如果你想让我把笔记保存为本地文件或同步到知识库，告诉我路径即可。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2609.07796]]
+- [[general-mos2-20260905]]
 - [[pump-probe]]
 - [[二次谐波产生温度标定]]
 - [[声子辅助非线性光学]]

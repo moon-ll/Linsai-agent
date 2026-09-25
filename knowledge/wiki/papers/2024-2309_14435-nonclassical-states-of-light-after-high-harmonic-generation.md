@@ -2,15 +2,17 @@
 title: "Nonclassical states of light after high-harmonic generation in semiconductors: a Bloch-based perspective"
 type: "papers"
 created: "2026-09-16T04:54:13Z"
-updated: "2026-09-16T04:54:54Z"
+updated: "2026-09-25T15:41:55Z"
 tags: ["HHG", "semiconductor-Bloch", "nonclassical-light", "Wigner-negativity", "mode-entanglement", "ZnO", "strong-field"]
-related: ["2309.14435", "attosecond-science", "nonclassical-light-heralding", "quantum-electrodynamics-HHG", "quantum-geometry-inversion", "semiconductor-Bloch-equations", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["attosecond-science", "general-bsv-driven-hhg-quantum-20260726", "nonclassical-light-heralding", "quantum-electrodynamics-HHG", "quantum-geometry-inversion", "semiconductor-Bloch-equations", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2309.14435-nonclassical-states-of-light-after-high-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:41:55Z"
+merged_from: ["wiki/papers/2309.14435.md"]
 ---
 
 # Nonclassical states of light after high-harmonic generation in semiconductors: a Bloch-based perspective
@@ -54,11 +56,33 @@ review_status: "pending"
 - 原始材料：2024-2309.14435-nonclassical-states-of-light-after-high-harmonic-generation.md
 - 蒸馏时间：2026-09-16T04:54:13Z
 
+
+## 合并自「2309.14435」
+
+# 2309.14435
+
+**arXiv**: [](https://arxiv.org/abs/) | **方向**: 未分类
+
+---
+
+## 研究问题（Research Question）
+
+（需补充——无深度分析数据）
+
+
+## 研究背景（Background）
+
+### general-bsv-driven-hhg-quantum-20260726
+- 核心结论：Bloch 形式化下的阿秒光激发磁致透明现象；为量子光 SBE 提供 Bloch 拓展的方法学锚点。
+- 与课题关联：为 §2.3 SBE-Q 的量子光推广提供 Bloch 形式化方法学；§6.6 (4) 多体 SBE/Bloch 形式化方法学参照。
+- 已引用位置：outcome.md §6.6 (4)、§6.7 (1) C5、§6.8 [19]、methodology-manual.md §2.1
+- 阅读日期：2026-07-31
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2309.14435]]
 - [[attosecond-science]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[nonclassical-light-heralding]]
 - [[quantum-electrodynamics-HHG]]
 - [[quantum-geometry-inversion]]

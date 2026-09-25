@@ -2,9 +2,9 @@
 title: "sbe-bloch-equations"
 type: "methods"
 created: "2026-09-20T03:03:21Z"
-updated: "2026-09-20T13:41:37Z"
+updated: "2026-09-25T15:44:10Z"
 tags: ["方法学", "#type/method"]
-related: ["2310.17007", "2504.01640", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2504.01640", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -42,7 +42,7 @@ aliases: ["SBE", "semiconductor Bloch equations", "Bloch equation", "optical Blo
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2310.17007]]
+- [[2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha]]
 - [[2504.01640]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]

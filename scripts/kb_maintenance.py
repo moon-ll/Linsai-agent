@@ -157,6 +157,16 @@ def cmd_rebuild_graph(kb) -> None:
     growth_stage / related / project 字段，重建 graph.json 的节点与边。
     解决 import_candidate / import_deep_analysis 直接 write_text 绕过
     save_wiki_page 导致的图谱断层问题。
+
+    v6.10.52 幽灵边治理（2026-09-25 体检：47.2% 边端点不在节点表，
+    3848 条幽灵边指向 1981 个不存在的概念名，高频死目标 Berry曲率×42、
+    强 field 超快×51 等全部因无归一成为悬空）：
+      1. 两遍式重建——先收集完整节点集，再建边；related/project 边仅当
+         端点存在于节点表才入图谱，悬空引用计数后丢弃（页面 frontmatter
+         原文不动，未来建页后自然恢复）。
+      2. 别名归一——红链目标若能经 knowledge/aliases.json（别名→规范名）
+         解析到存在的节点，改写为规范名入边。只改写原本就悬空的引用，
+         已解析的链接一律不动（防别名表互指误伤）。
     """
     print("⏳ 重建知识图谱…")
 
@@ -165,11 +175,17 @@ def cmd_rebuild_graph(kb) -> None:
         print("⚠ 没有 wiki 页面，跳过")
         return
 
+    # ---- 第一遍：收集全部节点（完整节点集是端点校验的前提） ----
     nodes: dict = {}
-    edges: list = []
-    edge_set: set = set()  # (from, to, relation) 去重
-
+    page_meta: list = []  # [(title, related, project)]
+    stub_count = 0
     for page in pages:
+        # v6.10.52: 跳过重定向 stub（merged_into）——stub 是指向主页的跳转页，
+        # 不应占用图谱节点（同名 stub 与主页面会互相覆盖节点），
+        # 其残留 related 引用由合并流程统一改写到主页面。
+        if page.get("merged_into"):
+            stub_count += 1
+            continue
         title = page.get("title", "")
         if not title:
             # 从文件名推导标题
@@ -186,35 +202,88 @@ def cmd_rebuild_graph(kb) -> None:
             "growth_stage": growth_stage,
         }
 
-        # 从 related 字段创建边
         related = page.get("related", [])
         if isinstance(related, str):
             related = [related]
-        if isinstance(related, list):
-            for target in related:
-                if target and target != title:
-                    key = (title, target, "related")
-                    if key not in edge_set:
-                        edge_set.add(key)
-                        edges.append({"from": title, "to": target, "relation": "related"})
-
-        # 从 project 字段创建边
+        if not isinstance(related, list):
+            related = []
         project = page.get("project", "")
         if isinstance(project, str) and project:
             project = [project]
-        if isinstance(project, list):
-            for proj in project:
-                if proj and proj != title:
-                    key = (title, proj, "project")
-                    if key not in edge_set:
-                        edge_set.add(key)
-                        edges.append({"from": title, "to": proj, "relation": "project"})
+        if not isinstance(project, list):
+            project = []
+        page_meta.append((title, related, project))
+
+    # ---- 别名表：别名 → 规范名（仅当规范名有节点时可用于归一） ----
+    alias_map: dict = {}
+    try:
+        aliases_path = KNOWLEDGE_DIR / "aliases.json"
+        if aliases_path.exists():
+            alias_data = json.loads(aliases_path.read_text(encoding="utf-8"))
+            for canonical, alias_list in alias_data.items():
+                if canonical in nodes and isinstance(alias_list, list):
+                    for alias in alias_list:
+                        if isinstance(alias, str) and alias and alias != canonical:
+                            alias_map[alias] = canonical
+    except Exception:
+        alias_map = {}
+
+    # ---- 第二遍：建边（端点校验 + 红链别名归一） ----
+    edges: list = []
+    edge_set: set = set()  # (from, to, relation) 去重
+    dangling = 0
+    alias_resolved = 0
+
+    def _resolve_target(target: str) -> Optional[str]:
+        """返回归一后的端点：在节点表内返回（可能经别名归一），悬空返回 None。"""
+        nonlocal dangling, alias_resolved
+        if target in nodes:
+            return target
+        canonical = alias_map.get(target)
+        if canonical and canonical in nodes:
+            alias_resolved += 1
+            return canonical
+        dangling += 1
+        return None
+
+    for title, related, project in page_meta:
+        for target in related:
+            if not target or target == title:
+                continue
+            resolved = _resolve_target(target)
+            if resolved is None:
+                continue
+            key = (title, resolved, "related")
+            if key not in edge_set:
+                edge_set.add(key)
+                edges.append({"from": title, "to": resolved, "relation": "related"})
+
+        for proj in project:
+            if not proj or proj == title:
+                continue
+            resolved = _resolve_target(proj)
+            if resolved is None:
+                continue
+            key = (title, resolved, "project")
+            if key not in edge_set:
+                edge_set.add(key)
+                edges.append({"from": title, "to": resolved, "relation": "project"})
 
     # 一次性保存
-    graph = {"nodes": nodes, "edges": edges}
+    graph = {
+        "nodes": nodes,
+        "edges": edges,
+        "meta": {
+            "dangling_refs_dropped": dangling,
+            "alias_resolved": alias_resolved,
+            "rebuilt_at": _now_utc(),
+        },
+    }
     kb._save_graph(graph)
 
-    print(f"✓ 知识图谱重建完成: {len(nodes)} 节点, {len(edges)} 边")
+    print(f"✓ 知识图谱重建完成: {len(nodes)} 节点, {len(edges)} 边"
+          f"（跳过 stub {stub_count} 页, 别名归一 {alias_resolved} 条, "
+          f"悬空丢弃 {dangling} 条）")
 
 
 def cmd_weekly(kb) -> None:

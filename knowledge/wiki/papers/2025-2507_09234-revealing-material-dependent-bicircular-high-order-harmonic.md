@@ -2,13 +2,15 @@
 title: "2025-2507_09234-revealing-material-dependent-bicircular-high-order-harmonic"
 type: "papers"
 created: "2026-08-29T11:00:59Z"
-updated: "2026-09-07T10:53:38Z"
+updated: "2026-09-25T15:42:46Z"
 tags: []
-related: ["1", "1-4", "1-8", "1-8,18-21,30-34", "12-16", "13", "13,24,25,28,29", "17", "18", "18,19", "18-21", "19", "20-22", "24", "25", "2507.09234", "26", "26,27", "27", "28", "29", "30-34", "46", "5-11", "7", "7,17", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["1", "1-4", "1-8", "1-8,18-21,30-34", "12-16", "13", "13,24,25,28,29", "17", "18", "18,19", "18-21", "19", "20-22", "24", "25", "26", "26,27", "27", "28", "29", "30-34", "46", "5-11", "7", "7,17", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2025-2507.09234-revealing-material-dependent-bicircular-high-order-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-25T15:42:46Z"
+merged_from: ["wiki/papers/2507.09234.md"]
 ---
 
 # 实空间轨迹方法揭示2D半导体双圆偏振高次谐波的材料依赖性
@@ -117,6 +119,35 @@ CRB驱动的MoS₂ HHG光谱中，每隔三个谐波阶次（3n阶）被强烈�
 - 蒸馏自全文（deep-read）
 - Fan Q-G, Lai K, Liu W-H, Wang Z, Wang L-W, Luo J-W. *Revealing Material-Dependent Bicircular High-Order Harmonic Generation in 2D Semiconductors via Real-Space Trajectories*. arXiv: 2507.09234 (2025)
 
+
+## 合并自「2507.09234」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-new-idea-20260822
+
+笔记已写入 `/Users/ll/Desktop/hermes_workspace/knowledge_base/notes/2507.09234_structured_note.md`。
+
+核心要点速览：
+
+**研究问题**：气体 CRB-HHG 的 "magic ratio" (E₂ω:Eω ≈ 1.5:1) 在2D 半导体中是否依然成立？作者选了 MoS₂ 和 hBN 两个原型材料做系统对比。
+
+**主要发现**（出乎意料的强材料依赖）：
+- **MoS₂**：双峰结构 — 在 1.5:1 和 2ω-only 各有一个极大
+- **hBN**：产额随 2ω 主导单调上升，无下降
+- **机制归结为 Bloch 速度与反常 Hall（Berry）速度的相互博弈**：MoS₂ 带能近各向同性 + 大 Berry 曲率 → 尖角"打结"轨迹；hBN 带能强各向异性 + 弱 Berry 曲率 → 圆滑单周期轨迹
+
+**方法创新**：提出**轻量实空间轨迹模型**，仅需带色散和 Berry 曲率图即可预测 HHG 产额，定量复现 rt-TDDFT 结果——可直接用于筛选 EUV 候选2D 材料。
+
+**开放问题**：两条产额-场比曲线都还没有直接实验验证；模型当前是单带近似，未含 interband 修正和去相干效应。
+
+文件绝对路径：
+`/Users/ll/Desktop/hermes_workspace/knowledge_base/notes/2507.09234_structured_note.md`
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -135,7 +166,6 @@ CRB驱动的MoS₂ HHG光谱中，每隔三个谐波阶次（3n阶）被强烈�
 - [[20-22]]
 - [[24]]
 - [[25]]
-- [[2507.09234]]
 - [[26]]
 - [[26,27]]
 - [[27]]

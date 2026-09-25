@@ -2,15 +2,17 @@
 title: "Berry Curvature Dipole Induced Chiral Terahertz Gain and Lasing"
 type: "papers"
 created: "2026-09-21T04:51:23Z"
-updated: "2026-09-21T04:53:13Z"
+updated: "2026-09-25T15:42:54Z"
 tags: ["terahertz", "berry-curvature", "topological-materials", "nonreciprocal-optics", "chiral-gain", "lasing"]
-related: ["2508.18677", "Berry curvature dipole", "chiral terahertz emission", "nonreciprocal THz optics", "strong-field ultrafast control", "topological photocurrent"]
+related: ["Berry curvature dipole", "chiral terahertz emission", "key-transient-quantum-phase-optical-20260726", "nonreciprocal THz optics", "strong-field ultrafast control", "topological photocurrent"]
 source_raw: "2025-2508.18677-berry-curvature-dipole-induced-chiral-terahertz-gain-and-las.md"
 growth_stage: "seedling"
 confidence: 0.3
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:42:54Z"
+merged_from: ["wiki/papers/2508.18677.md"]
 ---
 
 # Berry Curvature Dipole Induced Chiral Terahertz Gain and Lasing
@@ -29,12 +31,25 @@ review_status: "pending"
 
 - **题目事实**：论文标题确认研究对象是"Berr
 
+
+## 合并自「2508.18677」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### key-transient-quantum-phase-optical-20260726
+
+笔记已完成。**重要提示：** 该论文实际主题为 BCD 诱导的碲 THz 手性激光，与课题"瞬态量子相光学读出"主线（阿秒 HHG 反演）仅共享 Berry 曲率概念家族，相关性较弱。如需课题主线上的阿秒/瞬态相位读出最新论文，建议核实 arXiv ID 是否准确。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2508.18677]]
 - [[Berry curvature dipole]]
 - [[chiral terahertz emission]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[nonreciprocal THz optics]]
 - [[strong-field ultrafast control]]
 - [[topological photocurrent]]

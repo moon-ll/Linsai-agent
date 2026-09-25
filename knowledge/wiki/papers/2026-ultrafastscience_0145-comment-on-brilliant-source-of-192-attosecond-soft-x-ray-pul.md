@@ -2,9 +2,9 @@
 title: "精读笔记：关于 Ardana-Lamas 19.2 as 软 X 射线脉冲数据的正式评论"
 type: "papers"
 created: "2026-09-23T10:52:55Z"
-updated: "2026-09-23T10:54:38Z"
+updated: "2026-09-25T15:44:36Z"
 tags: ["阿秒科学", "软X射线脉冲", "脉冲表征", "VTGPA", "啁啾分析", "Krypton电离", "Auger电子", "强场超快"]
-related: ["2510.17949", "RABBITT", "亚原子时间尺度阿秒源", "啁啾补偿", "多壳层电离动力学", "阿秒条纹测量", "阿秒脉冲重建算法", "高次谐波产生", "高次谐波产生HHG"]
+related: ["2025-2510_17949-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul", "RABBITT", "亚原子时间尺度阿秒源", "啁啾补偿", "多壳层电离动力学", "阿秒条纹测量", "阿秒脉冲重建算法", "高次谐波产生", "高次谐波产生HHG"]
 source_raw: "2026-ultrafastscience.0145-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -65,7 +65,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2510.17949]]
+- [[2025-2510_17949-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul]]
 - [[RABBITT]]
 - [[亚原子时间尺度阿秒源]]
 - [[啁啾补偿]]

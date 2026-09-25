@@ -2,15 +2,17 @@
 title: "Correlation-Driven Charge Migration Triggered by Infrared Multi-Photon Ionization"
 type: "papers"
 created: "2026-09-12T10:50:42Z"
-updated: "2026-09-12T10:56:03Z"
+updated: "2026-09-25T15:42:16Z"
 tags: ["强场超快", "电荷迁移", "多光子电离", "关联电子动力学", "量子拍动"]
-related: ["2410.04978", "attosecond transient absorption", "charge migration", "electron correlation", "key-transient-quantum-phase-optical-20260726", "multi-photon ionization", "transient quantum phase"]
+related: ["attosecond transient absorption", "charge migration", "electron correlation", "key-transient-quantum-phase-optical-20260726", "multi-photon ionization", "transient quantum phase"]
 source_raw: "2024-2410.04978-correlation-driven-charge-migration-triggered-by-infrared-mu.md"
 growth_stage: "growing"
 confidence: 0.5
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:42:16Z"
+merged_from: ["wiki/papers/2410.04978.md"]
 ---
 
 # Correlation-Driven Charge Migration Triggered by Infrared Multi-Photon Ionization
@@ -57,10 +59,22 @@ review_status: "pending"
 - 关联提案：key-transient-quantum-phase-optical-20260726
 - 蒸馏时间：2026-09-12T10:50:42Z
 
+
+## 合并自「2410.04978」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### key-transient-quantum-phase-optical-20260726
+
+API call failed after 3 retries: Hermes can't reach the model provider. You may be offline. Check your internet connection and try again.
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2410.04978]]
 - [[attosecond transient absorption]]
 - [[charge migration]]
 - [[electron correlation]]

@@ -2,9 +2,9 @@
 title: "2026-260726505-generation-of-high-fluence-and-high-intensity"
 type: "papers"
 created: "2026-08-29T13:00:52Z"
-updated: "2026-09-16T10:54:51Z"
+updated: "2026-09-25T15:44:34Z"
 tags: []
-related: ["2607.26505", "FROG"]
+related: ["2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard", "FROG"]
 source_raw: "2026-260726505-generation-of-high-fluence-and-high-intensity.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -214,6 +214,6 @@ $$I_{sat} \approx \frac{\hbar\omega}{\sigma_{ph} \tau_c}$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2607.26505]]
+- [[2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard]]
 - [[FROG]]
 <!-- /linsai-wikilinks -->

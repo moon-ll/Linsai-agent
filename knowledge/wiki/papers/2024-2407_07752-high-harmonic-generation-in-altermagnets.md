@@ -2,13 +2,15 @@
 title: "2024-2407_07752-high-harmonic-generation-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:51:36Z"
-updated: "2026-09-13T04:54:43Z"
+updated: "2026-09-25T15:42:07Z"
 tags: []
 related: ["三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.07752-high-harmonic-generation-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-25T15:42:07Z"
+merged_from: ["wiki/papers/2407.07752.md"]
 ---
 
 • # High harmonic generation in altermagnets
@@ -145,6 +147,28 @@ digest_level: "fulltext"
   ## 来源
 
   - 蒸馏自全文（deep-read）
+
+
+## 合并自「2407.07752」
+
+# 2407.07752
+
+**arXiv**: [](https://arxiv.org/abs/) | **方向**: 未分类
+
+---
+
+## 研究问题（Research Question）
+
+（需补充——无深度分析数据）
+
+
+## 研究背景（Background）
+
+### general-order-parameter-ultrafast-readout-20260727
+- 核心结论：给出交错磁体低阶谐波磁场依赖及高阶平台的理论预言；截至检索时未确认正式 PRB 发表。
+- 与课题关联：将错误的 PRB 卷期改为明确预印本状态，支撑交错磁体实验方案的信号判据。
+- 已引用位置：references.md §4 [24]
+- 阅读日期：2026-07-31
 
 <!-- linsai-wikilinks -->
 ## 关联概念

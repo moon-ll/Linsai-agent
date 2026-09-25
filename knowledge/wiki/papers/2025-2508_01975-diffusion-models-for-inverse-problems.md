@@ -2,15 +2,17 @@
 title: "Diffusion models for inverse problems（Daras et al., 2025）精读笔记"
 type: "papers"
 created: "2026-09-09T10:55:07Z"
-updated: "2026-09-10T04:56:33Z"
-tags: ["inverse-problems", "diffusion-models", "imaging-priors", "review", "deepxiv-论文库"]
-related: ["2508.01975", "FROG", "key-transient-quantum-phase-optical-20260726", "measurement-conditional-generation", "phase-retrieval", "pulse-characterization", "score-based-prior"]
+updated: "2026-09-25T15:42:50Z"
+tags: ["inverse-problems", "diffusion-models", "imaging-priors", "review", "deepxiv-论文库", "Fourier-Neural-Operator", "TFLN", "SHG", "inverse-design", "超快光学", "神经算子"]
+related: ["FROG", "key-transient-quantum-phase-optical-20260726", "measurement-conditional-generation", "phase-retrieval", "pulse-characterization", "score-based-prior", "二次谐波产生", "基于梯度的逆设计", "强场超快", "相位匹配", "瞬态量子相位光学", "薄膜铌酸锂"]
 source_raw: "2025-2508.01975-diffusion-models-for-inverse-problems.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:42:50Z"
+merged_from: ["wiki/papers/2025-2508_01975-fourier-neural-operators-for-fast-simulation-and-inverse-des.md", "wiki/papers/2508.01975.md"]
 ---
 
 # Diffusion models for inverse problems（Daras et al., 2025）精读笔记
@@ -72,14 +74,166 @@ review_status: "pending"
 - 蒸馏时间：2026-09-09T10:55:07Z
 - 元数据缺口：abstract 字段为空，PDF 未获取（has_pdf=false），具体方法/实验/数值结果待补充精读
 
+
+## 合并自「Fourier Neural Operators for Fast Simulation and Inverse Design of SHG in TFLN Waveguide」
+
+# Fourier Neural Operators for Fast Simulation and Inverse Design of SHG in TFLN Waveguide
+
+## 林赛的理解
+
+这篇 Liu 等人 2025 年的工作（arXiv:2508.01975）我第一眼扫到时直觉反应是：又一篇把神经算子（FNO）搬到非线性光子学里做"代理模型 + 逆设计"的论文——但摘要里给到 **550,000× 的仿真加速** 这个量级，对我来说是一个需要严肃对待的数字。SHG 在 TFLN 波导里本身是已经相对成熟的体系（周期极化、相位匹配工程大家玩得很熟），所以"快"不是核心卖点，真正有意思的是 **快到可以嵌入梯度反传做逆设计** 这件事——它把"波导几何/极化周期优化"从 sweep + FDTD 时代拖进了 end-to-end 优化的时代。
+
+站在强场超快 PI 的视角，我关心的不是 SHG 本身的效率数字，而是这套范式能不能平移到我们更在意的 **瞬态、相位敏感、强场驱动的非线性过程**：HHG 微观响应、瞬态相位匹配、电场波形合成。摘要级信息还没告诉我训练分布外推到非稳态、宽谱、亚周期动力学时的稳定性，这个我必须读到正文才能判断。
+
+## 核心要点
+
+- **方法框架**：用 Fourier Neural Operator（FNO）作为 Maxwell/耦合波方程组的代理求解器，作用于 TFLN 波导中的 Second-Harmonic Generation 过程；下游直接对接 **基于梯度的逆设计**，目标量为转换效率。
+- **核心数字（来自摘要级元数据）**：相比传统数值仿真获得 **~550,000× 的加速**——这是该工作最具冲击力的单点声明，需要在正文中验证是 inference 加速还是包含训练成本、是否在单一几何/单一泵浦下测得。
+- **应用平台**：Thin-Film Lithium Niobate（TFLN）波导——紧凑、低损耗、且与电光调制兼容，这是过去几年集成非线性最热的材料体系之一。
+- **设计目标**：conversion efficiency 的最大化，意味着逆设计变量大概率是波导几何（宽度、厚度、周期极化 poling pattern 等）的参数化表征。
+- **范式定位**：典型的 "operator-learning surrogate + differentiable inverse design" 组合拳，近两年在光子逆设计领域（FNO、DeepONet、U-Net 增强的 FDTD 等）已经形成明确流派。
+
+## 实验/研究关联
+
+- **与"瞬态量子相位光学"提案（key-transient-quantum-phase-optical-20260726）的接口**：该提案关注的是相位敏感的动力学过程，而 FNO 的优势恰恰在 **多次前向求解 + 反传** 场景。如果 Liu 等人的 FNO 能把稳态 SHG 的求解稳定到 550k× 量级，那么一个自然的延伸问题是：**能否用类似的算子学习框架学习强场 HHG 的 dipole acceleration → 远场谱映射**？我们组目前用 TDSE + SFA 做扫描，一次代价仍以小时计，这是 FNO 最该插入的地方。
+- **与强场超快方法的类比**：TFLN 中的 SHG 走的是 quasi-CW 耦合波方程；而我们关心的强场过程是**超快（亚周期）、强场（~10¹⁴ W/cm²）、瞬态（ASE/IAP）** 三重叠加。FNO 在稳态周期极化波导上的成功，不能直接推广到含时、强场、多模耦合的体系——这是后续工作最大的开放空间。
+- **平台层面**：TFLN 不是我们强场组的主战场，但它的 **EO 调制 + 低损耗 + 可集成** 特性对我们搭建"闭环优化强场驱动源"的实验台是有借鉴价值的（用于脉冲整形/载波包络相位控制的电光层）。
+- **方法论复用**：即便不直接复用物理框架，"先训 FNO 代理 → 再做 gradient-based 反向优化"这一工作流完全可移植到我们正在做的 **少周期脉冲波形反演（pTYPO 类问题）** 中。
+
+## 开放问题
+
+1. **加速比的可复现范围**：550,000× 是单点测得还是平均值？是 forward inference 单一 query 的延迟对比，还是 end-to-end（含训练）的总吞吐对比？外推到不同波导几何、不同泵浦功率/波长时是否仍然成立？
+2. **泛化边界**：FNO 学到的是"参数空间→场分布"的算子，但 SHG 在强泵浦下进入 back-conversion、级联、甚至损伤阈附近时，物理进入非微扰区，operator 的训练分布外行为如何？
+3. **从稳态 SHG 到瞬态强场过程的可迁移性**：耦合波方程 vs. TDSE/Maxwell+hydrodynamics，物理结构差别巨大。FNO 在前者上的成功，是否能/该如何被复用到 HHG 微观响应建模？这需要我们自己去 pilot。
+4. **逆设计的可制造性**：摘要提到 gradient-based inverse design 给出的最优几何是否考虑了 fabrication constraint（如最小线宽、侧壁粗糙度、poling 周期下限）？这些约束的引入方式决定了这个工具能不能真的进工艺线。
+5. **与物理先验的耦合**：摘要未提及是否在 FNO 里嵌入了相位匹配、能量守恒等硬约束；若纯数据驱动，外推到训练分布外的可靠性需要被评估——这是我们如果要采用这类方法必须自己回答的问题。
+
+## 来源
+- 原始材料：2025-2508.01975-fourier-neural-operators-for-fast-simulation-and-inverse-des.md
+- 蒸馏时间：2026-09-09T04:53:55Z
+
+
+## 合并自「2508.01975」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### key-transient-quantum-phase-optical-20260726
+
+---
+
+## 论文笔记：Diffusion Models for Inverse Problems
+
+**arXiv ID**: 2508.01975  
+**作者**: Hyungjin Chung, Jeongsol Kim, Jong Chul Ye  
+**提交时间**: 2025年8月4日  
+**类别**: Machine Learning (cs.LG / stat.ML)
+
+---
+
+## 研究问题（Research Question）
+
+本论文是一篇**系统性综述**，旨在全面梳理扩散模型（Diffusion Models）在图像反演问题（Inverse Problems）中的应用方法。论文的核心研究问题包含三个层次：①蒸馏连接各类算法的**共同数学主线**；②系统对比不同方法在各类反演任务中的**假设条件与性能权衡**；③通过厘清扩散模型反演求解器（Diffusion-based Inverse Problem Solvers, DIS）的全景图，**揭示开放的理论与实践挑战**。具体而言，论文关注如何利用扩散模型作为生成先验（generative prior）来求解欠定反演问题，包括线性/非线性正演算子、盲反演、高维数据以及数据稀缺场景。
+
+---
+
+## 研究背景（Background）
+
+**反演问题的基本框架**：设 $x \in \mathbb{R}^n$ 为待恢复信号，$y \in \mathbb{R}^m$ 为带噪测量，$y = \mathcal{A}(x) + n$ 为正演模型。由于问题的病态性（ill-posedness），存在无穷多可行解，完美恢复不可能。反演目标的三个主流选项为：后验采样（posterior sampling）、最小均方误差估计（MMSE）和最大后验估计（MAP）。Blau & Michaeli (2018) 指出感知质量（perception）与失真（distortion）之间存在根本 tradeoff，无法同时最优。
+
+**生成先验的兴起**：传统方法依赖手工正则化项；而现代生成AI时代，通过深度生成模型从数据中学习先验分布成为主导范式。扩散模型（Ho et al., 2020; Song et al., 2021）已取代GAN成为图像/视频生成的主流模型。其核心思想是：直接建模分布 $p(x)$ 因归一化常数而困难，转而学习 score function $\nabla_x \log p(x)$，即对数密度的梯度。扩散模型在多个噪声水平 $t \in [0, T]$ 上学习模糊化的 score function $\nabla_{x_t} \log p(x_t)$，$t=0$ 对应原始数据分布，$t=T$ 趋于标准高斯分布。通过 reverse SDE/ODE 从随机高斯噪声采样即可生成图像。
+
+**后验采样的核心公式**：reverse 过程涉及先验的 score function，若使用后验的 score function 即可从后验分布采样：
+$$\nabla_{x_t} \log p(x_t|y) = \nabla_{x_t} \log p(x_t) + \nabla_{x_t} \log p(y|x_t)$$
+然而 $p(y|x_t)$ 本身是 intractable 的，需要近似处理——这正是所有 DIS 方法的出发点。
+
+**已有综述的局限**：Daras et al. (2024) 提供了全面的分类学，但本论文的不同之处在于：识别了新的方法类别、时间线延伸至2025年中、并覆盖了高维数据等扩展场景。
+
+---
+
+## 研究方法（Methods）
+
+**第一性原理框架**：作者从两个互补视角建立扩散模型的基础：
+
+- **Score 视角**（Sec. 2.1）：通过 Itô SDE 定义前向扩散过程 $dx_t = f(x_t, t)dt + g(t)dw_t$，推导出 reverse-time SDE 和概率流 ODE（PF-ODE）。利用去噪得分匹配（DSM）训练网络近似 score function，DSM 本质上等价于训练去噪自编码器（DAE），且与 Tweedie 定理紧密关联（Tweedie 定理给出高斯核后验均值的闭式表达式）。
+
+- **变分视角**（Sec. 2.2）：将扩散模型重新诠释为分层潜变量模型 DDPM，通过证据下界（ELBO）优化。离散的 VP 扩散在连续极限下对应另一个 SDE。最小化 KL 散度可推导出 $\epsilon$-matching 目标，与 DSM 目标本质等价。
+
+**方法分类体系**：论文将 DIS 方法明确分为两大类：
+
+1. **显式近似方法**（Explicit Approximation Methods，Sec. 3）：对数似然的显式近似，核心是对 $p(y|x_t)$ 或其梯度的近似处理。代表方法包括：
+   - **DPS 族**（Diffusion Posterior Sampling）：使用 Jensen 近似将期望内推，用 MMSE 估计 $\hat{x}_0$ 近似 $E[x_0|y_t]$，完全通用，可处理非线性反演问题。变体包括 GDM、Moment Matching、Peng et al. (2024) 的最优后验协方差、DDS 的流形加速等。
+   - **DDRM 族**：利用 SVD 分解正演算子，在奇异值域中操作。SNIPS 和 DDRM 在奇异值空间中设计梯度加权方案，引入 DDIM 采样和混合超参数 $\eta$。
+
+2. **其他方法**（Sec. 4）：
+   - **变分推断**（Variational Inference）：通过变分分布近似后验，RED-Diff 将 KL 散度分解为数据一致性项 + score distillation 正则项；Feng et al. (2023) 使用 Normalizing Flow 增强多模态表达能力；APS 提出摊销后验采样；RSLD 引入粒子变分推断和互斥正则化；DAVI 训练网络实现单步采样。
+   - **解耦数据一致性**（Decoupled Data Consistency）：DAPS 在 PF-ODE 采样后额外运行 Langevin 动力学；DCDP 使用近端优化步骤；SITCOM 定义三重一致性约束。
+   - **序贯蒙特卡洛**（Sequential Monte Carlo）：SMCDiff、MCGDiff、FPS 等将扩散采样映射为粒子滤波框架，增加粒子数可使采样器收敛至真实后验。
+
+**扩展场景**（Sec. 5-6）：论文还覆盖了盲反演问题（BlindDPS、 GibbsDDRM、Fast Diffusion EM）、3D 反演问题（DiffusionMBIR、TPDM）、数据稀缺场景（DDIP、Patch-based priors、GSURE-based 扩散模型、Ambient Diffusion 系列）、以及文本驱动方案（P2L、DDG 等）。
+
+---
+
+## 主要发现与核心结论（Main Results）
+
+论文的核心贡献不在于提出新算法，而在于**系统梳理与分类**。关键结论包括：
+
+**数学统一性**：尽管 DIS 方法名称各异，Song & Ermon (2019) 和 Kadkhodaie & Simonceli (2021) 的早期工作已隐含了"交替去噪步骤与数据一致性投影步骤"的核心思想，DPS 类方法本质上是对 $E_{x_0 \sim p(x_0|x_t)}[\nabla_{x_t} \log p(y|x_0)]$ 的 Jensen 上界近似，其近似边界在高斯测量场景下是可控制的。
+
+**感知-失真权衡的算法体现**：Jalal et al. (2021) 证明后验采样在失真意义上几乎最优；但 DPS 等方法在感知质量上更优——这源于不同算法对后验分布的不同近似方式。
+
+**各类方法的适用边界**：
+- DDRM 族依赖正演算子的 SVD 分解，适用于线性正演但效率高；
+- DPS 族完全通用（非线性亦可），但每步需计算 $\nabla_{x_t} \log p(y|x_t)$，内存与计算成本高；
+- DDS 证明了在特定流形条件下可绕过高计算成本；
+- 变分方法在 distributional matching 上优于 DPS 族，但单模高斯变分族无法捕捉复杂多模后验；
+- SMC 方法理论上随粒子数增加可收敛至真实后验，但计算成本相应线性增长。
+
+**高维与数据稀缺的关键发现**：
+- 3D 反演可通过因式分解先验 $p(x) = p(x_{slice})p(x_{other})$ 转化为 2D 扩散模型问题；
+- GSURE-based 扩散模型和 Ambient Diffusion 系列证明了仅从测量数据本身（无干净标签）训练扩散模型的可行性；
+- 测试时自适应（如 DDIP）可将在源数据集上预训练的扩散模型适配到分布外测量。
+
+---
+
+## 潜在研究方向（Future Directions）
+
+论文在 Sec. 7 及各章节末尾指出了多个开放问题：
+
+**理论层面**：
+- DIS 方法的**理论收敛性分析**仍不完善——SMC 粒子方法有理论保证，但 DPS/DDRM 等启发式方法的收敛速率和边界缺乏严格分析；
+- **感知-失真权衡**在不同算法中的量化对应关系尚未建立；
+- 变分方法中多模态后验的表示能力与计算效率之间的最优平衡点未知。
+
+**实践层面**：
+- **盲反演问题**：现有方法（BlindDPS、 GibbsDDRM）依赖特定的先验假设（如高斯/拉普拉斯核先验），对复杂真实退化模型（如真实图像恢复中的 JPEG 压缩、模糊、降采样混合降解）尚无通用方案；Man et al. (2025) 提出的回归估计器是方向之一，但泛化能力待验证；
+- **高维数据（3D/4D）**：因式分解先验仍依赖手工光滑性假设（如 total variation），数据驱动的跨维度先验建模是开放问题；
+- **数据稀缺与分布失配**：黑洞成像、冷冻电镜等场景完全没有干净训练数据，Ambient Diffusion 系列虽证明可行但性能仍有提升空间；分布失配（in-distribution vs. out-of-distribution）下的鲁棒性是核心挑战；
+- **计算效率**：DPS 类方法的内存与计算成本仍是瓶颈；DDS 的流形加速虽有趣但依赖强假设；如何在精度与效率间取得最优仍是开放问题；
+- **多模态文本引导**：Sec. 6 覆盖了基于文本的解决方案，但文本条件与测量数据的协同优化机制（如 P2L 的双变量优化）尚未充分探索，跨模态一致性保证缺失。
+
+**与其他生成范式的融合**：流匹配（Flow Matching）、整流流（Rectified Flow）等新范式与扩散模型的统一框架（本文已脚注说明在参考分布为高斯时等价）如何影响 DIS 的设计选择尚待厘清；FlowChef、FlowDPS 等扩展是新兴方向。
+
+---
+
+**来源**: [arXiv:2508.01975](https://arxiv.org/abs/2508.01975)，[HTML全文](https://arxiv.org/html/2508.01975v1)
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2508.01975]]
 - [[FROG]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[measurement-conditional-generation]]
 - [[phase-retrieval]]
 - [[pulse-characterization]]
 - [[score-based-prior]]
+- [[二次谐波产生]]
+- [[基于梯度的逆设计]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[瞬态量子相位光学]]
+- [[薄膜铌酸锂]]
 <!-- /linsai-wikilinks -->
