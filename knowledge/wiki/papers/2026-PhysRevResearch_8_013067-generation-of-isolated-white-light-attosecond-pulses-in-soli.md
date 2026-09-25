@@ -2,9 +2,9 @@
 title: "Generation of isolated white-light attosecond pulses in solids"
 type: "papers"
 created: "2026-09-13T10:52:33Z"
-updated: "2026-09-13T10:55:08Z"
-tags: ["solid-state-HHG", "attosecond", "white-light-supercontinuum", "self-chirp-compensation", "2D-materials", "PhysRevResearch"]
-related: ["FROG", "MoS2强场动力学", "general-mos2-20260905", "固体HHG", "孤立阿秒脉冲", "晶体自啁啾补偿", "高次谐波产生"]
+updated: "2026-09-25T15:57:59Z"
+tags: ["固体HHG", "阿秒科学", "white-light-supercontinuum", "self-chirp-compensation", "2D-materials", "PhysRevResearch"]
+related: ["FROG", "MoS2强场动力学", "general-berry-mnps3-rashba-20260816", "固体HHG", "孤立阿秒脉冲", "晶体自啁啾补偿", "高次谐波产生"]
 source_raw: "2026-PhysRevResearch.8.013067-generation-of-isolated-white-light-attosecond-pulses-in-soli.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -53,7 +53,7 @@ review_status: "pending"
 
 - [[FROG]]
 - [[MoS2强场动力学]]
-- [[general-mos2-20260905]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[固体HHG]]
 - [[孤立阿秒脉冲]]
 - [[晶体自啁啾补偿]]

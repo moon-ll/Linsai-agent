@@ -2,9 +2,9 @@
 title: "3-2304_14704-high-harmonic-interferometer-for-probing-sub-laser-cycle-ele"
 type: "papers"
 created: "2026-08-29T06:01:14Z"
-updated: "2026-09-13T04:54:57Z"
+updated: "2026-09-25T15:52:31Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["高次谐波产生"]
 source_raw: "3-2304.14704-high-harmonic-interferometer-for-probing-sub-laser-cycle-ele.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -227,5 +227,4 @@ Gabor 变换重建 HH 时间轮廓，实验与模拟良好一致，揭示了 WSe
 ## 关联概念
 
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

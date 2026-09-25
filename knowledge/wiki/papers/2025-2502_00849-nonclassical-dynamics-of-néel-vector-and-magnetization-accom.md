@@ -2,10 +2,15 @@
 title: "2025-2502_00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom"
 type: "papers"
 created: "2026-08-29T05:03:52Z"
-growth_stage: "seedling"
-source_raw: "2025-2502.00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom.md"
-digest_level: "fulltext"
+updated: "2026-09-25T15:42:25Z"
+tags: []
 related: []
+source_raw: "2025-2502.00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom.md"
+growth_stage: "seedling"
+confidence: 0.5
+digest_level: "fulltext"
+updated_at: "2026-09-25T15:42:25Z"
+merged_from: ["wiki/papers/2502.00849.md"]
 ---
 
 • # NiO 反铁磁绝缘体在超快光驱动下的 Néel 矢量与磁化非经典动力学及其伴随的 THz 与高次谐波辐射
@@ -84,6 +89,28 @@ related: []
   ## 来源
 
   - 蒸馏自全文（deep-read）
+
+
+## 合并自「2502.00849」
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+### 研究问题（Research Question）
+飞秒激光脉冲驱动的强关联反铁磁绝缘体 NiO 中，Néel 矢量与（非平衡）磁化服从何种动力学规律，其电磁辐射（THz 与高次谐波）的微观机制是什么。核心论点：该动力学是“非经典的”——无法用 Landau-Lifshitz（LL）型方程描述——矢量只改变长度而不旋转。
+
+### 研究背景（Background）
+NiO（Mott/电荷转移混合型绝缘体，隙约 4 eV）的超快泵浦-探测实验涵盖隙上（Gillmeister 2020）与隙下（Qiu 2021）激发；NiO/重金属双层在 THz 自旋电子学实验中发射 THz，但现有解释借用铁磁/金属双层图景（超快自旋电流 + inverse spin Hall），因 NiO 总磁化为零，其微观机制一直不明。X 射线实验还显示隙下泵浦可产生持续 ps 的带隙缩减与中隙态，电荷与自旋动力学必须一并处理；TDDFT 不适用于此类强关联绝缘体。
+
+### 研究方法（Methods）
+采用双轨道 Hubbard-Hund-Heisenberg（2HHH）模型置于梯子几何（抑制自旋电荷分离、激活耗散机制），加入 Rashba 型邻近 SOC 模拟 NiO/重金属界面；参数取自 DFT+U/DFT+DMFT。基态用 Lanczos 求得，时间演化用数值精确方法（H 软件包的 ED/含时 DMRG）；fsLP 以 Peierls 相位耦合（800 nm 隙下与 3.1 eV 隙上两种中心频率）。电荷辐射由键电流代入 Jefimenko 公式的远场项计算，另计磁偶极辐射；同时追踪 Néel 矢量与磁化。
+
+### 主要发现与核心结论（Main Results）
+隙下驱动下 Néel 矢量与磁化沿固定轴只变长度、完全不旋转，明确超出 LL 类理论；纯 NiO 中非平衡磁化为零，而引入邻近 SOC 后出现微弱类铁磁磁化并发射 THz——电荷电流与磁化两种辐射源均只在 SOC 存在时显著，与实验一致，从而无需“假设的自旋电流”即可解释 NiO/HM 的 THz 发射。隙上驱动使 Néel 矢量缩短至多 15%（AF 序受抑）；HHG 选择定则保持奇次（电流）/偶次（磁化），并出现超出标准 Floquet 理论的非整数谐波。
+
+### 潜在研究方向（Future Directions）
+计算限于单层梯子几何且未显式包含重金属层（计算代价所致），向真实三维 NiO/金属界面的推广待验证。非整数谐波的物理来源（如多 Floquet 态的相关性布居）理解尚在起步，作者明确留给后续研究。非经典“变长度”动力学与现有超快磁学拟合框架（LL 及其扩展）的相容性、以及泵浦通量/频率参数空间的系统扫描是开放问题。
 
 <!-- linsai-wikilinks -->
 ## 关联概念

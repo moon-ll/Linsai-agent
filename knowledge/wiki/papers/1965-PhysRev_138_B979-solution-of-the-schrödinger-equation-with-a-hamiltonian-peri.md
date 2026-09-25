@@ -2,9 +2,9 @@
 title: "Shirley 1965：含时周期哈密顿薛定谔方程的求解"
 type: "papers"
 created: "2026-09-17T10:52:26Z"
-updated: "2026-09-17T10:54:49Z"
+updated: "2026-09-25T15:51:59Z"
 tags: ["Floquet理论", "含时周期哈密顿", "准能量", "强场物理基础"]
-related: ["Floquet工程", "Floquet态", "周期驱动量子系统", "拓扑绝缘体", "阈上电离", "高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Floquet工程", "Floquet态", "周期驱动量子系统", "拓扑绝缘体", "阈上电离", "高次谐波", "高次谐波产生"]
 source_raw: "1965-PhysRev.138.B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -76,5 +76,4 @@ review_status: "pending"
 - [[阈上电离]]
 - [[高次谐波]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

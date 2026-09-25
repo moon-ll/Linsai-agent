@@ -2,9 +2,9 @@
 title: "Altermagnetism: an unconventional spin-ordered phase of matter — 精读笔记"
 type: "papers"
 created: "2026-09-03T04:51:54Z"
-updated: "2026-09-25T15:42:20Z"
-tags: ["altermagnetism", "spin-group-symmetry", "momentum-spin-splitting", "d-wave/g-wave/i-wave", "ultrafast-optics-候选", "NSFC-强场超快"]
-related: ["Berry curvature", "MnPS3", "Rashba体系", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快磁光探测", "时间反演对称性破缺", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:53:56Z"
+tags: ["交变磁体", "spin-group-symmetry", "momentum-spin-splitting", "d-wave/g-wave/i-wave", "ultrafast-optics-候选", "NSFC-强场超快"]
+related: ["Berry curvature", "MnPS3", "Rashba体系", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快磁光探测", "时间反演对称性破缺", "高次谐波产生"]
 source_raw: "2025-2411.00717-altermagnetism-an-unconventional-spin-ordered-phase-of-matte.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -67,10 +67,6 @@ merged_from: ["wiki/papers/2411.00717.md"]
 
 ## 合并自「2411.00717」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-berry-mnps3-rashba-20260816
@@ -131,5 +127,4 @@ merged_from: ["wiki/papers/2411.00717.md"]
 - [[强场超快磁光探测]]
 - [[时间反演对称性破缺]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

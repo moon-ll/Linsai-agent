@@ -2,9 +2,9 @@
 title: "2025-2508_15631-high-harmonic-spectroscopy-from-lower-order-to-higher-order"
 type: "papers"
 created: "2026-08-29T08:05:11Z"
-updated: "2026-09-25T15:42:53Z"
+updated: "2026-09-25T15:52:11Z"
 tags: []
-related: ["High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators", "arpes", "pump-probe", "固体高次谐波", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators", "arpes", "pump-probe", "固体高次谐波", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2508.15631-high-harmonic-spectroscopy-from-lower-order-to-higher-order.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -305,5 +305,4 @@ Gap:此前关于 HHG 是否能普适地编码拓扑信息存在激烈争论—�
 - [[固体高次谐波]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_24984-high-harmonic-fingerprints-of-sharp-spin-twists-in-a-chiral"
 type: "papers"
 created: "2026-08-29T10:50:59Z"
-updated: "2026-09-25T15:44:05Z"
+updated: "2026-09-25T15:52:22Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2608.24984-high-harmonic-fingerprints-of-sharp-spin-twists-in-a-chiral.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -170,10 +170,6 @@ Skyrmion crystal 结合了 CSL 的 hopping 调制通道和标量手性态的 Ber
 
 ## 合并自「2608.24984」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-quantum-geometry-inversion-20260726
@@ -264,5 +260,4 @@ Skyrmion crystal 结合了 CSL 的 hopping 调制通道和标量手性态的 Ber
 - [[固体高次谐波产生]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

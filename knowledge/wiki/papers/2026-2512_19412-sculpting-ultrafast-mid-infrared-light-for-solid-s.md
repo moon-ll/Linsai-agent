@@ -2,9 +2,9 @@
 title: "2026-2512_19412-sculpting-ultrafast-mid-infrared-light-for-solid-s"
 type: "papers"
 created: "2026-08-29T17:09:06Z"
-updated: "2026-09-25T15:43:13Z"
+updated: "2026-09-25T15:52:16Z"
 tags: []
-related: ["FROG", "固体高次谐波", "固体高次谐波产生", "相位匹配", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "固体高次谐波", "固体高次谐波产生", "相位匹配", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2026-2512.19412-sculpting-ultrafast-mid-infrared-light-for-solid-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -224,10 +224,6 @@ E(ρ,φ) = E'₀ exp(−ρ²/w₀²) J_l₀(k_rρ) exp(il₀φ)
 
 ## 合并自「2512.19412」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-order-parameter-ultrafast-readout-20260727
@@ -288,5 +284,4 @@ I have enough content. Let me compile the structured notes.
 - [[相位匹配]]
 - [[瞬态吸收光谱]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

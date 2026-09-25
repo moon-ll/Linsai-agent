@@ -2,9 +2,9 @@
 title: "Classification and design of two-dimensional altermagnets"
 type: "papers"
 created: "2026-09-16T10:52:36Z"
-updated: "2026-09-16T10:54:51Z"
-tags: ["altermagnet", "2D-materials", "spin-group-theory", "symmetry-classification", "ultrafast-magnetism", "deepxiv-论文库"]
-related: ["d-wave/i-wave/g-wave自旋对称性", "general-order-parameter-ultrafast-readout", "强场超快光学", "非平衡磁有序探测", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:54:02Z"
+tags: ["交变磁体", "2D-materials", "spin-group-theory", "symmetry-classification", "ultrafast-magnetism", "deepxiv-论文库"]
+related: ["d-wave/i-wave/g-wave自旋对称性", "general-order-parameter-ultrafast-readout", "强场超快光学", "非平衡磁有序探测", "高次谐波产生"]
 source_raw: "2026-2601.10183-classification-and-design-of-two-dimensional-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -57,5 +57,4 @@ review_status: "pending"
 - [[强场超快光学]]
 - [[非平衡磁有序探测]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

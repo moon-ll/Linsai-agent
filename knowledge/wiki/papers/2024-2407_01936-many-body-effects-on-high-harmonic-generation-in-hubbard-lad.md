@@ -2,9 +2,9 @@
 title: "Hubbard 梯中多体效应对高次谐波产生的影响（精读笔记）"
 type: "papers"
 created: "2026-09-08T10:52:34Z"
-updated: "2026-09-25T15:42:07Z"
+updated: "2026-09-25T15:52:04Z"
 tags: ["高次谐波产生", "Hubbard模型", "Mott绝缘体", "多体动力学", "自旋-电荷耦合", "强场超快"]
-related: ["Mott绝缘体光响应", "general-quantum-geometry-inversion-20260726", "三步模型", "关联电子体系HHG", "双子-空穴对失相干", "强场高次谐波", "梯子格点模型", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Mott绝缘体光响应", "general-quantum-geometry-inversion-20260726", "三步模型", "关联电子体系HHG", "双子-空穴对失相干", "强场高次谐波", "梯子格点模型", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2024-2407.01936-many-body-effects-on-high-harmonic-generation-in-hubbard-lad.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -59,10 +59,6 @@ merged_from: ["wiki/papers/2407.01936.md"]
 
 
 ## 合并自「2407.01936」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -128,5 +124,4 @@ merged_from: ["wiki/papers/2407.01936.md"]
 - [[梯子格点模型]]
 - [[瞬态吸收光谱]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

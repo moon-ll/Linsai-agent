@@ -2,8 +2,8 @@
 title: "p波磁体的对称性分析"
 type: "methods"
 created: "2026-09-13T10:00:21Z"
-updated: "2026-09-25T15:44:10Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:13Z"
+tags: ["方法学", "type/method"]
 related: ["2025-2504_17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma", "2026-2608_26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o"]
 source_raw: ""
 growth_stage: "seedling"

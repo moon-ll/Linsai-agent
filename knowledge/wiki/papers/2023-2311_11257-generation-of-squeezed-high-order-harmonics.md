@@ -2,9 +2,9 @@
 title: "2023-2311_11257-generation-of-squeezed-high-order-harmonics"
 type: "papers"
 created: "2026-08-29T02:30:05Z"
-updated: "2026-09-25T15:41:56Z"
+updated: "2026-09-25T15:52:03Z"
 tags: []
-related: ["三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "高次谐波产生"]
 source_raw: "2023-2311.11257-generation-of-squeezed-high-order-harmonics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,10 +99,6 @@ HHG自1987年McPherson和Ferray开创以来，已在气体、液体、固体和�
 
 ## 合并自「2311.11257」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-quantum-geometry-inversion-20260726
@@ -188,5 +184,4 @@ HHG 是强场物理与阿秒科学的核心现象，自 1987 年首次观测以�
 
 - [[三步模型]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

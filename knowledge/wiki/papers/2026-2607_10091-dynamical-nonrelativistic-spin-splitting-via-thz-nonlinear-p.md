@@ -64,10 +64,6 @@ merged_from: ["wiki/papers/2607.10091.md"]
 
 ## 合并自「2607.10091」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-berry-mnps3-rashba-20260816

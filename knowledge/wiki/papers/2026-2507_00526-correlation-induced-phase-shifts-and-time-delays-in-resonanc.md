@@ -2,9 +2,9 @@
 title: "2026-2507_00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc"
 type: "papers"
 created: "2026-09-25T15:40:18Z"
-updated: "2026-09-25T15:42:44Z"
+updated: "2026-09-25T15:52:15Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "三步模型", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["key-transient-quantum-phase-optical-20260726", "三步模型", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2507.00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,10 +62,6 @@ merged_from: ["wiki/papers/2507.00526.md"]
 
 
 ## 合并自「2507.00526」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -146,5 +142,4 @@ merged_from: ["wiki/papers/2507.00526.md"]
 - [[三步模型]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

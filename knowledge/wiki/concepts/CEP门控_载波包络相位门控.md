@@ -2,7 +2,7 @@
 title: "CEP门控（载波包络相位门控）"
 type: "concepts"
 created: "2026-09-19T06:00:50Z"
-updated: "2026-09-19T10:56:32Z"
+updated: "2026-09-25T15:49:18Z"
 tags: []
 related: ["相对论等离子体镜面"]
 source_raw: ""
@@ -10,9 +10,16 @@ growth_stage: "seedling"
 confidence: 0.5
 source_reliability: "reliable"
 sources: ["{"title": "briefing-research_briefing_2026-06-08.md", "source_type": "briefing"}"]
+merged_into: "wiki/concepts/CEP门控.md"
+merged_at: "2026-09-25T15:49:18Z"
+updated_at: "2026-09-25T15:49:18Z"
 ---
 
-利用CEP稳定的sub-1.5-cycle少周期光波脉冲，实现对相对论等离子体镜面上XUV连续谱产生和相对论电子束的attosecond精准控制，kHz重频下稳定输出（CEP稳定性~380 mrad rms可持续约1小时）。
+# CEP门控（载波包络相位门控）（已合并）
+
+本页已合并至 **CEP门控**（`wiki/concepts/CEP门控.md`）。
+
+请前往主页面查看完整内容。
 
 <!-- linsai-wikilinks -->
 ## 关联概念

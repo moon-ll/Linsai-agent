@@ -234,10 +234,6 @@ $$\mathbf{A}(t) = f(t)cE_0/\omega \sin(\omega t)\hat{\mathbf{e}}$$
 
 ## 合并自「2207.06711」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-moire-strong-field-probe-20260726

@@ -2,9 +2,9 @@
 title: "2026-2601_21273-efficient-high-harmonic-generation-in-van-der-waals-ferroele"
 type: "papers"
 created: "2026-08-29T09:53:45Z"
-updated: "2026-09-25T15:43:16Z"
+updated: "2026-09-25T15:52:16Z"
 tags: []
-related: ["arpes", "general-bsv-driven-hhg-quantum-20260726", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "general-bsv-driven-hhg-quantum-20260726", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2601.21273-efficient-high-harmonic-generation-in-van-der-waals-ferroele.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -74,10 +74,6 @@ merged_from: ["wiki/papers/2601.21273.md"]
 
 ## 合并自「2601.21273」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-bsv-driven-hhg-quantum-20260726
@@ -129,5 +125,4 @@ merged_from: ["wiki/papers/2601.21273.md"]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

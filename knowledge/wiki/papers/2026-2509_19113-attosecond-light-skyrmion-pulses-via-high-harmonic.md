@@ -2,9 +2,9 @@
 title: "2026-2509_19113-attosecond-light-skyrmion-pulses-via-high-harmonic"
 type: "papers"
 created: "2026-08-29T17:45:48Z"
-updated: "2026-09-25T15:44:30Z"
+updated: "2026-09-25T15:57:47Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
-related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2602.16454", "相位匹配", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "Edge states and quantum optical high-harmonic generation from topological insulators", "相位匹配", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "高次谐波产生"]
 source_raw: "2026-2509.19113-attosecond-light-skyrmion-pulses-via-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -199,9 +199,8 @@ Gap: 光学 skyrmion (把场的空间域映射到偏振 Poincare 球的拓扑构
 ## 关联概念
 
 - [[2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon]]
-- [[2602.16454]]
+- [[Edge states and quantum optical high-harmonic generation from topological insulators]]
 - [[相位匹配]]
 - [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

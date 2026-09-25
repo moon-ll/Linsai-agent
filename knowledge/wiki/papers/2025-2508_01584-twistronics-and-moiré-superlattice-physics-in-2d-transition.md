@@ -2,9 +2,9 @@
 title: "Twistronics and moiré 超晶格物理在 2D 过渡金属硫族化合物中的综述"
 type: "papers"
 created: "2026-09-24T10:54:40Z"
-updated: "2026-09-24T10:55:03Z"
+updated: "2026-09-25T15:52:10Z"
 tags: ["twistronics", "moiré-superlattice", "2D-TMD", "综述", "deepxiv-论文库", "谷电子学", "强场超快-关联"]
-related: ["TMD异质结", "moiré平带", "±K谷极化", "对称性破缺", "强场高次谐波", "阿秒动力学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TMD异质结", "moiré平带", "±K谷极化", "对称性破缺", "强场高次谐波", "阿秒动力学", "高次谐波产生"]
 source_raw: "2025-2508.01584-twistronics-and-moiré-superlattice-physics-in-2d-transition.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -89,5 +89,4 @@ review_status: "pending"
 - [[强场高次谐波]]
 - [[阿秒动力学]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

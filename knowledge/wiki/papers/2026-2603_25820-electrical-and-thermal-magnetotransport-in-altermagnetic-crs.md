@@ -2,8 +2,8 @@
 title: "Electrical and thermal magnetotransport in altermagnetic CrSb"
 type: "papers"
 created: "2026-09-24T04:53:05Z"
-updated: "2026-09-25T15:43:25Z"
-tags: ["altermagnet", "CrSb", "强场输运", "g-wave", "中子衍射", "磁热输运"]
+updated: "2026-09-25T15:54:04Z"
+tags: ["交变磁体", "CrSb", "强场输运", "g-wave", "中子衍射", "磁热输运"]
 related: ["g-wave对称性", "pump-probe", "交替磁体", "脉冲强磁场", "补偿磁结构", "超快序参量读取"]
 source_raw: "2026-2603.25820-electrical-and-thermal-magnetotransport-in-altermagnetic-crs.md"
 growth_stage: "growing"
@@ -52,10 +52,6 @@ merged_from: ["wiki/papers/2603.25820.md"]
 
 
 ## 合并自「2603.25820」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

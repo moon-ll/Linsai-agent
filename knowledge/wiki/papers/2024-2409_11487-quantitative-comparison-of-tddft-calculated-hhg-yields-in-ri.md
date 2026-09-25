@@ -2,9 +2,9 @@
 title: "2024-2409_11487-quantitative-comparison-of-tddft-calculated-hhg-yields-in-ri"
 type: "papers"
 created: "2026-09-25T10:55:35Z"
-updated: "2026-09-25T15:42:12Z"
+updated: "2026-09-25T15:52:05Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "三步模型", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["key-transient-quantum-phase-optical-20260726", "三步模型", "相位匹配", "高次谐波产生"]
 source_raw: "2024-2409.11487-quantitative-comparison-of-tddft-calculated-hhg-yields-in-ri.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,10 +60,6 @@ merged_from: ["wiki/papers/2409.11487.md"]
 
 
 ## 合并自「2409.11487」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -125,5 +121,4 @@ I have all the information needed. Now let me compile the structured research no
 - [[三步模型]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,8 +2,8 @@
 title: "精读笔记：电动虹膜主动调控发散高次谐波的XUV光子通量与谱分辨率——平面刻线反射光栅谱仪"
 type: "papers"
 created: "2026-08-15T20:01:58Z"
-updated: "2026-08-15T20:01:58Z"
-tags: ["论文精读", "HHG", "XUV光谱学", "平面光栅谱仪", "transient-absorption", "固体HHG"]
+updated: "2026-09-25T15:54:06Z"
+tags: ["论文精读", "高次谐波", "XUV光谱学", "平面光栅谱仪", "transient-absorption", "固体HHG"]
 related: ["Fe/Ti M边吸收", "SNR-分辨率权衡", "Si3N4膜窗样品", "XUV transient absorption", "高次谐波发散角调控"]
 source_raw: "2026-260807441-active-control-of-extreme-ultraviolet-photon.md"
 growth_stage: "growing"

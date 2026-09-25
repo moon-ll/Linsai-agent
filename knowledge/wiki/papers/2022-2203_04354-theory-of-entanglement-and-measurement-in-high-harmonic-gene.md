@@ -2,9 +2,9 @@
 title: "2022-2203_04354-theory-of-entanglement-and-measurement-in-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T08:02:22Z"
-updated: "2026-09-13T04:54:41Z"
+updated: "2026-09-25T15:52:01Z"
 tags: []
-related: ["相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["相位匹配", "高次谐波产生"]
 source_raw: "2022-2203.04354-theory-of-entanglement-and-measurement-in-high-harmonic-gene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -138,5 +138,4 @@ $$|\Psi_\Omega\rangle = \sum_{q=2}^{N}\chi_q|0\rangle\otimes(q-2)|1_q\rangle\oti
 
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

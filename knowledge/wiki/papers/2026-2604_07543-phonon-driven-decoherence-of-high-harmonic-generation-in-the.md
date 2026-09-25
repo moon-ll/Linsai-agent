@@ -2,9 +2,9 @@
 title: "2026-2604_07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the"
 type: "papers"
 created: "2026-08-29T03:54:32Z"
-updated: "2026-09-25T15:43:28Z"
-tags: ["深度解析", "HHG"]
-related: ["固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:54:04Z"
+tags: ["深度解析", "高次谐波"]
+related: ["固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2604.07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,5 +135,4 @@ merged_from: ["wiki/papers/2604.07543.md"]
 - [[固体高次谐波产生]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

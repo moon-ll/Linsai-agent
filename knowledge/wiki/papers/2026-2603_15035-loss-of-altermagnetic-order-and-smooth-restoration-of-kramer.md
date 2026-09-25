@@ -2,8 +2,8 @@
 title: "Loss of altermagnetic order and smooth restoration of Kramers' spin degeneracy with increasing temperature in CrSb and MnTe"
 type: "papers"
 created: "2026-09-17T04:51:51Z"
-updated: "2026-09-25T15:43:23Z"
-tags: ["altermagnet", "CrSb", "MnTe", "无序局域矩", "序参量", "热涨落", "Kramers简并", "强场超快关联"]
+updated: "2026-09-25T15:54:04Z"
+tags: ["交变磁体", "CrSb", "MnTe", "无序局域矩", "序参量", "热涨落", "Kramers简并", "强场超快关联"]
 related: ["arpes", "non-equilibrium磁性动力学", "pump-probe", "交变磁性", "序参量超快读出", "无序局域矩图像", "金属vs半导体磁体"]
 source_raw: "2026-2603.15035-loss-of-altermagnetic-order-and-smooth-restoration-of-kramer.md"
 growth_stage: "growing"
@@ -68,10 +68,6 @@ merged_from: ["wiki/papers/2603.15035.md"]
 
 
 ## 合并自「2603.15035」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

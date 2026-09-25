@@ -2,8 +2,8 @@
 title: "Multiphoton Fingerprints of Altermagnetic Spin Splittings"
 type: "papers"
 created: "2026-08-28T11:25:41Z"
-updated: "2026-09-25T15:43:48Z"
-tags: ["altermagnetism", "multiphoton", "nonlinear-optics", "spin-splitting", "symmetry-selection", "ultrafast-probe"]
+updated: "2026-09-25T15:54:06Z"
+tags: ["交变磁体", "multiphoton", "nonlinear-optics", "spin-splitting", "symmetry-selection", "ultrafast-probe"]
 related: ["MnPS3", "Rashba-spin-orbit", "d-wave-spin-splitting", "general-berry-mnps3-rashba-20260816", "order-parameter-readout", "polarization-resolved-NLO", "pump-probe", "two-photon-absorption"]
 source_raw: "2026-2606.27548-multiphoton-fingerprints-of-altermagnetic-spin-splittings.md"
 growth_stage: "growing"
@@ -63,10 +63,6 @@ merged_from: ["wiki/papers/2606.27548.md"]
 
 
 ## 合并自「2606.27548」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

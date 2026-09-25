@@ -2,8 +2,8 @@
 title: "第一性原理DFT计算（含vdW修正的滑移势垒与能带计算）"
 type: "methods"
 created: "2026-09-19T14:00:42Z"
-updated: "2026-09-19T14:00:42Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:11Z"
+tags: ["方法学", "type/method"]
 related: []
 source_raw: ""
 growth_stage: "seedling"

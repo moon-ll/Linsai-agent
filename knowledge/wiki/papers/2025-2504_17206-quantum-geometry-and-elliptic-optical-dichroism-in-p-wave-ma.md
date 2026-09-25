@@ -2,9 +2,9 @@
 title: "2025-2504_17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma"
 type: "papers"
 created: "2026-09-18T05:01:19Z"
-updated: "2026-09-25T15:42:35Z"
+updated: "2026-09-25T15:52:08Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["高次谐波产生"]
 source_raw: "2025-2504.17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -65,10 +65,6 @@ merged_from: ["wiki/papers/2504.17206.md"]
 
 
 ## 合并自「2504.17206」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -136,5 +132,4 @@ I have full information. Now compiling the structured note. Note: this paper is 
 ## 关联概念
 
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

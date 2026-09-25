@@ -2,9 +2,9 @@
 title: "2024-2405_01571-high-harmonic-generation-in-zinc-oxide-subjected-to-intense"
 type: "papers"
 created: "2026-08-29T06:55:48Z"
-updated: "2026-09-25T15:42:03Z"
+updated: "2026-09-25T15:52:04Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2024-2405.01571-high-harmonic-generation-in-zinc-oxide-subjected-to-intense.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,10 +66,6 @@ merged_from: ["wiki/papers/2405.01571.md"]
 
 
 ## 合并自「2405.01571」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -142,5 +138,4 @@ merged_from: ["wiki/papers/2405.01571.md"]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

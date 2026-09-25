@@ -2,8 +2,8 @@
 title: "Band splitting in altermagnet CrSb"
 type: "papers"
 created: "2026-09-15T10:50:41Z"
-updated: "2026-09-25T15:43:18Z"
-tags: ["altermagnet", "CrSb", "spin-splitting", "SOC", "magnetic-group-symmetry", "strong-field-关联"]
+updated: "2026-09-25T15:54:03Z"
+tags: ["交变磁体", "CrSb", "spin-splitting", "SOC", "magnetic-group-symmetry", "strong-field-关联"]
 related: ["CrSb", "arpes", "交变磁体", "强场超快光学", "磁群对称性", "自旋劈裂"]
 source_raw: "2026-2602.15131-band-splitting-in-altermagnet-crsb.md"
 growth_stage: "growing"
@@ -49,10 +49,6 @@ merged_from: ["wiki/papers/2602.15131.md"]
 
 
 ## 合并自「2602.15131」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

@@ -128,10 +128,6 @@ $$H = H^{(t)}_{0, \theta_c/2} + H^{(b)}_{0, -\theta_c/2} + t_z \sum_{\alpha\in t
 
 ## 合并自「2603.20849」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-moire-strong-field-probe-20260726

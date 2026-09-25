@@ -2,9 +2,9 @@
 title: "2025-2512_15458-benchmarking-atomic-ionization-driven-by-strong-quantum-ligh"
 type: "papers"
 created: "2026-08-29T04:59:55Z"
-updated: "2026-09-25T15:43:12Z"
+updated: "2026-09-25T15:52:13Z"
 tags: []
-related: ["general-bsv-driven-hhg-quantum-20260726", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "高次谐波产生"]
 source_raw: "2025-2512.15458-benchmarking-atomic-ionization-driven-by-strong-quantum-ligh.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,10 +90,6 @@ merged_from: ["wiki/papers/2512.15458.md"]
 
 ## 合并自「2512.15458」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-bsv-driven-hhg-quantum-20260726
@@ -148,5 +144,4 @@ merged_from: ["wiki/papers/2512.15458.md"]
 
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

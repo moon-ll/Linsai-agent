@@ -2,9 +2,9 @@
 title: "扭曲双层石墨烯中高次谐波产生对激光脉冲椭率的依赖"
 type: "papers"
 created: "2026-09-10T04:53:56Z"
-updated: "2026-09-25T15:44:24Z"
-tags: ["papers", "HHG", "扭曲双层石墨烯", "椭率依赖", "椭率二向色性", "moiré强场探测"]
-related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "arpes", "general-moire-strong-field-probe-20260726", "moiré强场探针", "堆垛构型", "扭曲双层石墨烯", "椭率二向色性", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:53:53Z"
+tags: ["papers", "高次谐波", "扭曲双层石墨烯", "椭率依赖", "椭率二向色性", "moiré强场探测"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "arpes", "general-moire-strong-field-probe-20260726", "moiré强场探针", "堆垛构型", "扭曲双层石墨烯", "椭率二向色性", "高次谐波产生"]
 source_raw: "2024-2410.11541-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,10 +55,6 @@ merged_from: ["wiki/papers/2410.11541.md"]
 
 
 ## 合并自「2410.11541」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -144,5 +140,4 @@ Memory is full — I'll skip persisting this and just report. Now let me give th
 - [[扭曲双层石墨烯]]
 - [[椭率二向色性]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

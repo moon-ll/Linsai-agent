@@ -83,10 +83,6 @@ Bucksbaum/Cryan 团队把这套谱学推到 LCLS-II 的 isolated attosecond puls
 
 ## 合并自「2411.01729」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822

@@ -2,9 +2,9 @@
 title: "Single Spatio-Temporal Mode Bright Twin-Beam Source Across the Near- and Mid-Infrared"
 type: "papers"
 created: "2026-09-07T04:51:07Z"
-updated: "2026-09-25T15:43:38Z"
+updated: "2026-09-25T15:52:14Z"
 tags: ["双光束源", "中红外量子光源", "时空模式纯度", "Schmidt分解", "g2(0)"]
-related: ["bright twin-beam", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "mid-IR squeezed light", "pump-probe", "spatio-temporal mode purity", "固体高次谐波", "固体高次谐波产生", "强场超快光学", "相位匹配", "量子增强诊断", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["bright twin-beam", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "mid-IR squeezed light", "pump-probe", "spatio-temporal mode purity", "固体高次谐波", "固体高次谐波产生", "强场超快光学", "相位匹配", "量子增强诊断", "高次谐波产生"]
 source_raw: "2025-2605.15385-single-spatio-temporal-mode-bright-twin-beam-source-across-t.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -72,10 +72,6 @@ merged_from: ["wiki/papers/2605.15385.md"]
 
 
 ## 合并自「2605.15385」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -174,5 +170,4 @@ merged_from: ["wiki/papers/2605.15385.md"]
 - [[相位匹配]]
 - [[量子增强诊断]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

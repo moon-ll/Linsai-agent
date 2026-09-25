@@ -2,9 +2,9 @@
 title: "Resolution of Topology and Geometry from Momentum-Resolved Spectroscopies"
 type: "papers"
 created: "2026-09-06T10:50:18Z"
-updated: "2026-09-25T15:43:14Z"
-tags: ["quantum-geometry", "Berry-curvature", "quantum-metric", "ARPES", "inelastic-neutron-scattering", "topological-bands", "form-factor-matrix"]
-related: ["arpes", "band topology", "general-quantum-geometry-inversion-20260726", "model-independent measurement", "momentum-resolved spectroscopy", "ultrafast strong-field probing", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:54:02Z"
+tags: ["quantum-geometry", "Berry曲率", "quantum-metric", "ARPES", "inelastic-neutron-scattering", "topological-bands", "form-factor-matrix"]
+related: ["arpes", "band topology", "general-quantum-geometry-inversion-20260726", "model-independent measurement", "momentum-resolved spectroscopy", "ultrafast strong-field probing", "三步模型", "高次谐波产生"]
 source_raw: "2026-2601.10677-resolution-of-topology-and-geometry-from-momentum-resolved-s.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -80,10 +80,6 @@ merged_from: ["wiki/papers/2601.10677.md"]
 
 
 ## 合并自「2601.10677」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -170,5 +166,4 @@ merged_from: ["wiki/papers/2601.10677.md"]
 - [[ultrafast strong-field probing]]
 - [[三步模型]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

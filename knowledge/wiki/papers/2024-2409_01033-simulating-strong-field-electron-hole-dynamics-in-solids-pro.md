@@ -2,9 +2,9 @@
 title: "2024-2409_01033-simulating-strong-field-electron-hole-dynamics-in-solids-pro"
 type: "papers"
 created: "2026-08-29T04:43:37Z"
-updated: "2026-09-25T15:44:24Z"
+updated: "2026-09-25T15:52:05Z"
 tags: []
-related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2024-2409.01033-simulating-strong-field-electron-hole-dynamics-in-solids-pro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,10 +82,6 @@ merged_from: ["wiki/papers/2409.01033.md"]
 
 
 ## 合并自「2409.01033」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -173,5 +169,4 @@ merged_from: ["wiki/papers/2409.01033.md"]
 - [[固体高次谐波产生]]
 - [[瞬态吸收光谱]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

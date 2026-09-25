@@ -2,9 +2,9 @@
 title: "QED in High Harmonic Generation: Multi-Trajectory Ehrenfest and Exact Quantum Analysis"
 type: "papers"
 created: "2026-09-07T10:52:52Z"
-updated: "2026-09-25T15:42:13Z"
+updated: "2026-09-25T15:52:05Z"
 tags: ["强场超快", "高次谐波(HHG)", "量子电动力学(QED)", "多轨迹Ehrenfest", "从头算模拟", "NSFC-强场超快"]
-related: ["QED-HHG耦合", "attosecond科学", "general-quantum-geometry-inversion-20260726", "三步模型", "多轨迹半经典方法", "强场近似(SFA)", "精确量子求解", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["QED-HHG耦合", "attosecond科学", "general-quantum-geometry-inversion-20260726", "三步模型", "多轨迹半经典方法", "强场近似(SFA)", "精确量子求解", "高次谐波产生"]
 source_raw: "2024-2409.13614-quantum-electrodynamics-in-high-harmonic-generation-multi-tr.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -68,10 +68,6 @@ merged_from: ["wiki/papers/2409.13614.md"]
 
 
 ## 合并自「2409.13614」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -151,5 +147,4 @@ n=9和n=11谐波恰好与电子系统的某个跃迁共振，作者发现这两�
 - [[强场近似(SFA)]]
 - [[精确量子求解]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

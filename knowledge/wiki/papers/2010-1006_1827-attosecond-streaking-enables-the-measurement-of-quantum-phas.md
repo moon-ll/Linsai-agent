@@ -140,10 +140,6 @@ merged_from: ["wiki/papers/1006.1827.md"]
 
 ## 合并自「1006.1827」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822

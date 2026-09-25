@@ -2,13 +2,13 @@
 title: "磁性/晶体对称性对反铁磁体自旋霍尔电导的影响 — RuO₂/CrSb/MnTe 系统比较"
 type: "papers"
 created: "2026-09-15T10:51:44Z"
-updated: "2026-09-15T10:51:44Z"
-tags: ["papers", "反铁磁体", "altermagnet", "自旋霍尔电导", "对称性分析", "NSFC-强场超快"]
+updated: "2026-09-25T15:53:58Z"
+tags: ["papers", "反铁磁体", "交变磁体", "自旋霍尔电导", "对称性分析", "NSFC-强场超快"]
 related: ["unconventional spin Hall conductivity", "光致自旋流", "时间反演对称性破缺", "磁空间群", "超快磁光探测"]
 source_raw: "2025-2508.07639-magnetic-and-crystal-symmetry-effects-on-spin-hall-conductiv.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.55
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---

@@ -2,9 +2,9 @@
 title: "Observation of Giant Band Splitting in Altermagnetic MnTe"
 type: "papers"
 created: "2026-09-22T04:53:14Z"
-updated: "2026-09-25T15:41:54Z"
-tags: ["altermagnet", "MnTe", "ARPES", "band-splitting", "g-wave", "ultrafast-candidate", "spintronics"]
-related: ["altermagnetism", "angle-resolved photoemission", "arpes", "g-wave spin splitting", "non-equilibrium spin dynamics", "strong-field ultrafast optics", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:53:51Z"
+tags: ["交变磁体", "MnTe", "ARPES", "band-splitting", "g-wave", "ultrafast-candidate", "spintronics"]
+related: ["altermagnetism", "angle-resolved photoemission", "arpes", "g-wave spin splitting", "non-equilibrium spin dynamics", "strong-field ultrafast optics", "高次谐波产生"]
 source_raw: "2024-2308.10117-observation-of-giant-band-splitting-in-altermagnetic-mnte.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -52,10 +52,6 @@ merged_from: ["wiki/papers/2308.10117.md"]
 
 
 ## 合并自「2308.10117」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -119,5 +115,4 @@ merged_from: ["wiki/papers/2308.10117.md"]
 - [[non-equilibrium spin dynamics]]
 - [[strong-field ultrafast optics]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

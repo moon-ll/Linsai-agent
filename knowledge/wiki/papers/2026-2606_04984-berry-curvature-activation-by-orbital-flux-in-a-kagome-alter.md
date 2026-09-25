@@ -2,9 +2,9 @@
 title: "Kagome 交变磁体中轨道磁通激活的贝里曲率"
 type: "papers"
 created: "2026-09-02T04:50:32Z"
-updated: "2026-09-13T04:54:49Z"
+updated: "2026-09-25T15:52:19Z"
 tags: ["交变磁体", "贝里曲率", "kagome晶格", "轨道磁通", "反幺正对称性", "自旋劈裂"]
-related: ["MnPS3-Rashba提案", "general-berry-mnps3-rashba-20260816", "动量依赖自旋劈裂", "反常霍尔效应", "反幺正对称性破缺", "强场超快光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["MnPS3-Rashba提案", "general-berry-mnps3-rashba-20260816", "动量依赖自旋劈裂", "反常霍尔效应", "反幺正对称性破缺", "强场超快光学", "高次谐波产生"]
 source_raw: "2026-2606.04984-berry-curvature-activation-by-orbital-flux-in-a-kagome-alter.md"
 growth_stage: "seedling"
 confidence: 0.55
@@ -63,5 +63,4 @@ review_status: "pending"
 - [[反幺正对称性破缺]]
 - [[强场超快光学]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

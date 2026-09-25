@@ -2,8 +2,8 @@
 title: "A Purely Magnetic Route to High-Harmonic Spin Pumping"
 type: "papers"
 created: "2026-08-28T10:32:40Z"
-updated: "2026-09-25T15:43:16Z"
-tags: ["papers", "high-harmonic-generation", "spin-pumping", "ultrafast-magnetism", "strong-field-optics", "nonlinear-spin-response"]
+updated: "2026-09-25T15:54:02Z"
+tags: ["papers", "高次谐波", "spin-pumping", "ultrafast-magnetism", "strong-field-optics", "nonlinear-spin-response"]
 related: ["一般序参量超快读出", "强场驱动磁化动力学", "自旋泵浦", "超快磁光", "高次谐波产生"]
 source_raw: "2026-2601.20777-a-purely-magnetic-route-to-high-harmonic-spin-pumping.md"
 growth_stage: "growing"
@@ -96,10 +96,6 @@ Ly 等人提出的"purely magnetic route"如果真能做到，意思是：**让�
 
 
 ## 合并自「2601.20777」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

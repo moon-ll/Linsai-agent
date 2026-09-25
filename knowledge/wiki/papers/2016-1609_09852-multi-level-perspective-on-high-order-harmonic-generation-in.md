@@ -2,9 +2,9 @@
 title: "2016-1609_09852-multi-level-perspective-on-high-order-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T18:10:34Z"
-updated: "2026-09-13T04:54:40Z"
+updated: "2026-09-25T15:52:00Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2016-1609.09852-multi-level-perspective-on-high-order-harmonic-generation-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -155,5 +155,4 @@ $$\tilde{\varepsilon}_n(t) = \varepsilon_n(k(t)) - \frac{1}{2}A^2(t), \quad k(t)
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

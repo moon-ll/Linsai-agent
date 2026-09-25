@@ -2,13 +2,13 @@
 title: "Berry曲率与shift vector效应对偏压双层石墨烯高阶波混频的调控"
 type: "papers"
 created: "2026-09-24T04:53:59Z"
-updated: "2026-09-24T04:53:24Z"
-tags: ["Berry曲率", "shift vector", "双层石墨烯", "高次谐波", "HHG", "两色场", "强场超快", "拓扑"]
+updated: "2026-09-25T15:53:53Z"
+tags: ["Berry曲率", "shift vector", "双层石墨烯", "高次谐波", "两色场", "强场超快", "拓扑"]
 related: ["Berry曲率", "NSFC-强场超快", "shift current", "两色场驱动HHG", "双层石墨烯HHG", "高次谐波产生"]
 source_raw: "2024-2409.06269-berry-curvature-and-shift-vector-effects-at-high-order-wave.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.6
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---

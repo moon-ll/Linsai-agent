@@ -2,9 +2,9 @@
 title: "2026-2607_11300-twist-tunable-resonances-in-photonic-bilayer-for-second-harm"
 type: "papers"
 created: "2026-08-29T05:42:16Z"
-updated: "2026-09-13T04:54:50Z"
+updated: "2026-09-25T15:52:20Z"
 tags: []
-related: ["Twist tunable resonances in photonic bilayer for second harmonic generation", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Twist tunable resonances in photonic bilayer for second harmonic generation", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2607.11300-twist-tunable-resonances-in-photonic-bilayer-for-second-harm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,5 +88,4 @@ digest_level: "fulltext"
 - [[Twist tunable resonances in photonic bilayer for second harmonic generation]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

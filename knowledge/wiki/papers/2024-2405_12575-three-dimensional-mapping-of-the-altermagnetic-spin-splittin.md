@@ -2,8 +2,8 @@
 title: "CrSb中交变磁自旋劈裂的三维映射"
 type: "papers"
 created: "2026-09-16T04:51:05Z"
-updated: "2026-09-25T15:42:04Z"
-tags: ["altermagnetism", "CrSb", "ARPES", "spin-resolved ARPES", "g-wave", "tight-binding", "NSFC-强场超快"]
+updated: "2026-09-25T15:53:52Z"
+tags: ["交变磁体", "CrSb", "ARPES", "spin-resolved ARPES", "g-wave", "tight-binding", "NSFC-强场超快"]
 related: ["arpes", "交变磁", "强场驱动", "自旋劈裂", "角分辨光电子能谱", "超快自旋动力学"]
 source_raw: "2024-2405.12575-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"
 growth_stage: "growing"
@@ -57,10 +57,6 @@ merged_from: ["wiki/papers/2405.12575.md"]
 
 
 ## 合并自「2405.12575」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

@@ -2,9 +2,9 @@
 title: "Unified Strong-Field Dynamics Simulations from Atoms to Heterostructures"
 type: "papers"
 created: "2026-09-14T04:51:55Z"
-updated: "2026-09-18T05:03:49Z"
+updated: "2026-09-25T15:52:21Z"
 tags: ["强场超快", "TDSE", "高次谐波", "异质结构", "量子动力学", "开源工具"]
-related: ["BenDaniel-Duke算子", "general-moire-strong-field-probe-20260726", "异质结HHG", "强场量子动力学", "莫尔强场探测", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["BenDaniel-Duke算子", "general-moire-strong-field-probe-20260726", "异质结HHG", "强场量子动力学", "莫尔强场探测", "高次谐波产生"]
 source_raw: "2026-2608.18472-unified-strong-field-dynamics-simulations-from-atoms-to-hete.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -61,5 +61,4 @@ review_status: "pending"
 - [[强场量子动力学]]
 - [[莫尔强场探测]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

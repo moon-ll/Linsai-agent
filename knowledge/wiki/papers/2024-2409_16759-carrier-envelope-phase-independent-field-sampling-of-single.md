@@ -2,9 +2,9 @@
 title: "2024-2409_16759-carrier-envelope-phase-independent-field-sampling-of-single"
 type: "papers"
 created: "2026-08-29T07:29:51Z"
-updated: "2026-09-13T04:54:43Z"
+updated: "2026-09-25T15:52:05Z"
 tags: []
-related: ["Corkum", "Krausz", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "Krausz", "高次谐波产生"]
 source_raw: "2024-2409.16759-carrier-envelope-phase-independent-field-sampling-of-single.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -170,5 +170,4 @@ HAS方法具有成为**紧凑型光场计量设备**的潜力，可直接用于�
 - [[Corkum]]
 - [[Krausz]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

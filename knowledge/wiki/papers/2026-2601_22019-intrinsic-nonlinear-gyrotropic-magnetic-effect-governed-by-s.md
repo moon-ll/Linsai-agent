@@ -2,13 +2,13 @@
 title: "Intrinsic Nonlinear Gyrotropic Magnetic Effect Governed by Spin-Rotation Quantum Geometry — 论文精读笔记"
 type: "papers"
 created: "2026-09-21T04:52:33Z"
-updated: "2026-09-21T04:52:33Z"
-tags: ["quantum-geometry", "nonlinear-response", "gyrotropic-magnetic-effect", "spin-rotation-coupling", "quantum-metric", "berry-curvature", "ultrafast-magneto-optics"]
+updated: "2026-09-25T15:54:02Z"
+tags: ["quantum-geometry", "nonlinear-response", "gyrotropic-magnetic-effect", "spin-rotation-coupling", "quantum-metric", "Berry曲率", "ultrafast-magneto-optics"]
 related: ["Berry curvature", "Gyrotropy", "Nonlinear Hall effect", "Quantum kinetic theory", "Quantum metric", "Spin-rotation coupling", "Zeeman quantum geometry"]
 source_raw: "2026-2601.22019-intrinsic-nonlinear-gyrotropic-magnetic-effect-governed-by-s.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.6
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---

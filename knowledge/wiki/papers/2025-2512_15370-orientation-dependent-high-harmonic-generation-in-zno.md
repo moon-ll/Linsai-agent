@@ -2,9 +2,9 @@
 title: "2025-2512_15370-orientation-dependent-high-harmonic-generation-in-zno"
 type: "papers"
 created: "2026-08-29T07:44:39Z"
-updated: "2026-09-13T04:54:46Z"
+updated: "2026-09-25T15:52:13Z"
 tags: []
-related: ["阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["阿秒条纹相机", "高次谐波产生"]
 source_raw: "2025-2512.15370-orientation-dependent-high-harmonic-generation-in-zno.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -176,5 +176,4 @@ HHG 最初在气体中实现，固体 HHG 于 2011 年由 Ghimire 等人在 ZnO 
 
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,8 +2,8 @@
 title: "量子几何张量的子丛几何推广"
 type: "papers"
 created: "2026-09-23T10:53:17Z"
-updated: "2026-09-25T15:42:31Z"
-tags: ["quantum-geometric-tensor", "vector-bundle", "curved-spacetime", "Dirac-field", "semiclassical", "Berry-curvature", "NSFC-强场超快"]
+updated: "2026-09-25T15:54:01Z"
+tags: ["quantum-geometric-tensor", "vector-bundle", "curved-spacetime", "Dirac-field", "semiclassical", "Berry曲率", "NSFC-强场超快"]
 related: ["Berry联络与曲率", "general-quantum-geometry-inversion-20260726", "半经典动力学", "子丛几何", "弯曲时空Dirac场", "量子几何张量", "量子度规", "高次谐波产生"]
 source_raw: "2026-2503.17163-quantum-geometric-tensors-from-sub-bundle-geometry.md"
 growth_stage: "growing"
@@ -60,10 +60,6 @@ merged_from: ["wiki/papers/2503.17163.md"]
 
 
 ## 合并自「2503.17163」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

@@ -2,8 +2,8 @@
 title: "MnTe交变磁体中局域磁场的反常温度依赖"
 type: "papers"
 created: "2026-09-22T04:50:40Z"
-updated: "2026-09-22T04:55:09Z"
-tags: ["altermagnet", "MnTe", "μSR", "magnetic-structure", "AHE", "ultrafast-probe-candidate"]
+updated: "2026-09-25T15:53:58Z"
+tags: ["交变磁体", "MnTe", "μSR", "magnetic-structure", "AHE", "ultrafast-probe-candidate"]
 related: ["altermagnetism", "anomalous-Hall-effect", "magnetic-easy-axis-reorientation", "muon-spin-rotation", "pump-probe", "ultrafast-magnetometry"]
 source_raw: "2025-2507.14710-anomalous-temperature-dependence-of-local-magnetic-fields-in.md"
 growth_stage: "growing"

@@ -2,8 +2,8 @@
 title: "现代极化理论/Berry相位极化计算"
 type: "methods"
 created: "2026-09-19T14:00:57Z"
-updated: "2026-09-20T04:56:46Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:11Z"
+tags: ["方法学", "type/method"]
 related: ["2604.19661"]
 source_raw: ""
 growth_stage: "seedling"

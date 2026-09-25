@@ -2,8 +2,8 @@
 title: "Altermagnets中的自旋-轨道磁性"
 type: "papers"
 created: "2026-09-15T10:55:20Z"
-updated: "2026-09-15T10:55:42Z"
-tags: ["altermagnet", "自旋-轨道耦合", "霍尔效应", "强场超快", "关联电子"]
+updated: "2026-09-25T15:54:06Z"
+tags: ["交变磁体", "自旋-轨道耦合", "霍尔效应", "强场超快", "关联电子"]
 related: ["SOC张量展开", "coaxial Hall effect", "d-wave altermagnetism", "pump-probe", "定向自旋群论"]
 source_raw: "2026-2607.06730-spin-orbit-magnetism-in-altermagnets.md"
 growth_stage: "growing"

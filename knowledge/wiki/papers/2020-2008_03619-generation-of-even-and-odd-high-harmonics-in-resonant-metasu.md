@@ -2,9 +2,9 @@
 title: "2020-2008_03619-generation-of-even-and-odd-high-harmonics-in-resonant-metasu"
 type: "papers"
 created: "2026-08-29T15:19:04Z"
-updated: "2026-09-13T04:54:41Z"
+updated: "2026-09-25T15:52:01Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["高次谐波产生"]
 source_raw: "2020-2008.03619-generation-of-even-and-odd-high-harmonics-in-resonant-metasu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,5 +87,4 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

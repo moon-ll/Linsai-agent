@@ -2,8 +2,8 @@
 title: "bayesian-inference"
 type: "methods"
 created: "2026-09-12T23:20:39Z"
-updated: "2026-09-12T23:20:39Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:11Z"
+tags: ["方法学", "type/method"]
 related: []
 source_raw: ""
 growth_stage: "seedling"

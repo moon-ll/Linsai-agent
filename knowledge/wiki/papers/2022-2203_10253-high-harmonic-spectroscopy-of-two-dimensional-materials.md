@@ -2,9 +2,9 @@
 title: "2022-2203_10253-high-harmonic-spectroscopy-of-two-dimensional-materials"
 type: "papers"
 created: "2026-08-29T14:51:46Z"
-updated: "2026-09-13T04:54:41Z"
+updated: "2026-09-25T15:52:01Z"
 tags: []
-related: ["Corkum", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "三步模型", "高次谐波产生"]
 source_raw: "2022-2203.10253-high-harmonic-spectroscopy-of-two-dimensional-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,5 +142,4 @@ HHG 现象最早由 Ferray 等人在 1988 年于惰性气体中观察到，产�
 - [[Corkum]]
 - [[三步模型]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

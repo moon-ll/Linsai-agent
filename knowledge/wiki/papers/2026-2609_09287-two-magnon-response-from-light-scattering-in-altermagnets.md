@@ -2,8 +2,8 @@
 title: "Two-magnon response from light scattering in altermagnets"
 type: "papers"
 created: "2026-09-24T04:52:14Z"
-updated: "2026-09-25T15:45:28Z"
-tags: ["altermagnet", "two-magnon", "Raman-scattering", "spin-excitation", "spectroscopic-fingerprint"]
+updated: "2026-09-25T15:54:07Z"
+tags: ["交变磁体", "two-magnon", "Raman-scattering", "spin-excitation", "spectroscopic-fingerprint"]
 related: ["alternagnetism", "arpes", "general-order-parameter-ultrafast-readout", "magnon-light-coupling", "ultrafast-spin-probe", "高次谐波产生"]
 source_raw: "2026-2609.09287-two-magnon-response-from-light-scattering-in-altermagnets.md"
 growth_stage: "growing"
@@ -46,10 +46,6 @@ merged_from: ["wiki/papers/2609.09287.md"]
 
 
 ## 合并自「2609.09287」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

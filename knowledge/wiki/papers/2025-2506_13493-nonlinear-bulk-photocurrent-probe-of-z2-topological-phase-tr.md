@@ -2,9 +2,9 @@
 title: "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr"
 type: "papers"
 created: "2026-09-19T10:54:21Z"
-updated: "2026-09-25T15:42:42Z"
+updated: "2026-09-25T15:52:09Z"
 tags: []
-related: ["arpes", "general-quantum-geometry-inversion-20260726", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "general-quantum-geometry-inversion-20260726", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2506.13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -61,10 +61,6 @@ merged_from: ["wiki/papers/2506.13493.md"]
 
 
 ## 合并自「2506.13493」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -151,5 +147,4 @@ merged_from: ["wiki/papers/2506.13493.md"]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

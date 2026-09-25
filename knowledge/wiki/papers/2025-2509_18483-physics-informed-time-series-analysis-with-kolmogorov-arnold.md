@@ -2,9 +2,9 @@
 title: "KAN-Ehrenfest 方法用于 HHG 时间序列的物理约束分析"
 type: "papers"
 created: "2026-08-28T11:10:16Z"
-updated: "2026-09-25T15:42:58Z"
-tags: ["强场超快", "HHG", "物理约束神经网络", "KAN", "Ehrenfest动力学", "时间序列分析", "参数反演"]
-related: ["TDSE", "general-moire-strong-field-probe-20260726", "参数提取", "强场近似", "物理信息神经网络", "物理信息神经网络（PINN）", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:53:59Z"
+tags: ["强场超快", "高次谐波", "物理约束神经网络", "KAN", "Ehrenfest动力学", "时间序列分析", "参数反演"]
+related: ["TDSE", "general-moire-strong-field-probe-20260726", "参数提取", "强场近似", "物理信息神经网络", "物理信息神经网络（PINN）", "阿秒科学", "高次谐波产生"]
 source_raw: "2025-2509.18483-physics-informed-time-series-analysis-with-kolmogorov-arnold.md"
 growth_stage: "growing"
 confidence: 0.78
@@ -75,10 +75,6 @@ merged_from: ["wiki/papers/2509.18483.md"]
 
 
 ## 合并自「2509.18483」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -158,5 +154,4 @@ Now I have comprehensive information from the paper. Let me compile the structur
 - [[物理信息神经网络（PINN）]]
 - [[阿秒科学]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s"
 type: "papers"
 created: "2026-08-29T03:49:05Z"
-updated: "2026-09-25T15:42:59Z"
+updated: "2026-09-25T15:52:12Z"
 tags: []
-related: ["Corkum", "三步模型", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "三步模型", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2509.20876-quantum-path-control-in-high-order-harmonic-generation-via-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -116,10 +116,6 @@ merged_from: ["wiki/papers/2509.20876.md"]
 
 ## 合并自「2509.20876」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-order-parameter-ultrafast-readout-20260727
@@ -201,5 +197,4 @@ HHG是产生阿秒脉冲的桌面级台式源，理论上由三步模型（Corku
 - [[三步模型]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

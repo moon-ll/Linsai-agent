@@ -2,9 +2,9 @@
 title: "2026-2608_01096-time-dependent-berry-curvature-and-quantum-metric-of-floquet"
 type: "papers"
 created: "2026-08-29T03:39:54Z"
-updated: "2026-09-13T04:54:50Z"
+updated: "2026-09-25T15:52:20Z"
 tags: []
-related: ["general-berry-mnps3-rashba-20260816", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-berry-mnps3-rashba-20260816", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2608.01096-time-dependent-berry-curvature-and-quantum-metric-of-floquet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -125,5 +125,4 @@ digest_level: "fulltext"
 - [[general-berry-mnps3-rashba-20260816]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,8 +2,8 @@
 title: "COLTRIMS"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-19T16:39:29Z"
-tags: ["表征方法", "动量谱", "冷靶反冲", "#type/method", "#topic/HHG", "#status/mature", "#status/growing"]
+updated: "2026-09-25T15:54:10Z"
+tags: ["表征方法", "动量谱", "冷靶反冲", "type/method", "topic/HHG", "status/mature", "status/growing"]
 related: ["VMI"]
 source_raw: ""
 growth_stage: "growing"

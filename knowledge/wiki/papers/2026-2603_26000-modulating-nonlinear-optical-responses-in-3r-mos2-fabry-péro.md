@@ -2,15 +2,17 @@
 title: "Modulating nonlinear optical responses in 3R-MoS2 Fabry-Pérot microcavities"
 type: "papers"
 created: "2026-09-17T04:54:12Z"
-updated: "2026-09-17T04:59:51Z"
+updated: "2026-09-25T15:43:25Z"
 tags: ["3R-MoS2", "Fabry-Pérot microcavity", "nonlinear optics", "2D materials", "strong-field ultrafast"]
-related: ["2603.26000", "Fabry-Pérot干涉", "MoS2非线性响应", "天然光学微腔", "强场超快光学", "高次谐波产生"]
+related: ["Fabry-Pérot干涉", "MoS2非线性响应", "天然光学微腔", "强场超快光学", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2603.26000-modulating-nonlinear-optical-responses-in-3r-mos2-fabry-péro.md"
 growth_stage: "growing"
 confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-09-25T15:43:25Z"
+merged_from: ["wiki/papers/2603.26000.md"]
 ---
 
 # Modulating nonlinear optical responses in 3R-MoS2 Fabry-Pérot microcavities
@@ -53,13 +55,80 @@ review_status: "pending"
 - 原始材料：2026-2603.26000-modulating-nonlinear-optical-responses-in-3r-mos2-fabry-péro.md
 - 蒸馏时间：2026-09-17T04:54:12Z
 
+
+## 合并自「2603.26000」
+
+## 阅读笔记
+
+### general-mos2-20260905
+
+现在我已掌握完整论文信息。让我整理结构化笔记：
+
+---
+
+# 论文深度笔记：arXiv 2603.26000
+
+**论文标题：** Modulating nonlinear optical responses in 3R-MoS₂ Fabry–Pérot microcavities  
+**作者：** Renkang Song, Ziye Chen, Junbo Xu, Zerui Wang, Zitao Wu, Shenao Zhao, Wenhao Su, Ziheng Pan, Junho Choi, Vasily Kravtsov, Di Huang, Zhanshan Wang, Tao Jiang（通讯单位：同济大学精密光学工程研究所/物理科学与工程学院；共同一作：Song, Chen, Xu）  
+**学科分类：** physics.optics；cond-mat.mes-hall  
+**提交日期：** 2026-03-27  
+**核心方法关键词：** 3R-MoS₂, Fabry–Pérot microcavity, SHG, THG, transfer matrix method (TMM), electromagnetic Green's function, broadband reflectance calibration
+
+---
+
+## 研究问题（Research Question）
+
+1. 在无需任何人工纳米结构（如周期性极化、扭曲角相位匹配、纳米天线等）的条件下，单一未图案化的厚层 3R-MoS₂ 块体本身能否因高折射率（n≈4）形成天然 Fabry–Pérot（FP）微腔，并对其内部的二次谐波（SHG）和三次谐波（THG）非线性发射产生波长量级的强调制？
+2. SHG 与 THG 这两种非线性过程中，FP 共振效应在何种物理条件下对谐波场本身也有效？何时会被材料的本征吸收完全抑制，导致非线性调制行为出现质的差异？
+3. 能否建立一个自洽的线性-非线性理论框架，同时量化"几何腔效应"（FP 干涉）与"材料本征属性"（吸收、色散、χ⁽²⁾/χ⁽³⁾ 色散）对非线性信号的贡献，并将该框架用于剥离厚层样品的精确非破坏厚度标定？
+
+## 研究背景（Background）
+
+1. 过渡金属硫族化合物（TMDC）是非线性光子的优秀平台，已知具有极高非线性极化率，但绝大多数研究集中在 2H 相（单层或偶数层）——它们仅在奇数层才打破反演对称性，限制了厚层应用。本工作选择 3R 相 MoS₂，其反演对称性破缺在任何层数下都成立，可向厚层延续的非线性响应[Shi et al., Adv. Mater. 29, 1701486, 2017]。
+2. 此前提升 3R-MoS₂ 转换效率主要依赖人工工程：周期性极化准相位匹配[Nat. Photon. 19, 291, 2025]、范德华堆叠的扭曲角相位匹配[PRL 131, 233801, 2023]、超表面与纳米天线[Nat. Photon. 19, 1376, 2025; Commun. Phys. 8, 271, 2025]。这些方法均需要复杂微纳工艺，且掩盖材料本征光学行为。
+3. 3R-MoS₂ 还有一个常被低估的关键属性：近红外 n≈4 的极高折射率，与空气和 SiO₂ 衬底形成巨大介电反差，使厚层未图案化薄片本身即成为高效 FP 微腔[ACS Photonics 9, 2398, 2022; Nat. Commun. 12, 854, 2021]。然而既有研究多将 FP 视为干扰而非利用[Abtahi et al., Adv. Opt. Mater. 14, e03498, 2025; Wan et al., Nano Lett. 2026]，如何在同一框架内严格解耦几何腔增强与材料本征非线性贡献，成为开放问题。
+4. 此外，传统 AFM 在厚层表征中存在形貌不确定性[Lee et al., PRB 66, 115409, 2002; Garcia et al., PRB 60, 4961, 1999; Tang et al., ICMA 2011]，使得精确厚度-非线性定量关联缺乏可靠几何基线。
+
+## 研究方法（Methods）
+
+1. **样品制备：** 从 HQ Graphene 商业晶体机械剥离 3R-MoS₂ 至熔融石英（SiO₂）衬底（衬底经真空等离子清洗 SUNJUNE PLASMA VPR3），厚度经 AFM（Brucker nanoIR3s）初标。所有测量在室温环境条件下进行。
+2. **线性光学标定（FP 厚度标定）：** 自建共聚焦显微镜 + 卤素灯光源，可见波段（600–965 nm）用 20× Nikon 物镜（NA=0.45）+ HRS-300SS-NI 光谱仪 + PyLoN CCD；近红外（985–1570 nm）用 40× 反射物镜（LMM40X-P01, NA=0.5）+ PyLoN-IR CCD。双色探测器切换区在 965–985 nm 出现数据间隙。
+3. **非线性光学测量：** APE Levante IR 飞秒脉冲激光（1400–1600 nm 可调）经 5× Mitutoyo 物镜（NA=0.14）激发，背向 SHG/THG 信号经带通滤波后由同一光谱仪-PyLoN CCD 采集。
+4. **理论建模：** 线性 FP 干涉用 **传递矩阵法（TMM）**[Rumpf, PIER B 35, 241, 2011]严格处理空气/3R-MoS₂/SiO₂ 多界面反射与材料色散；非线性 SHG/THG 在 TMM 给出的基频场分布 E_ω 基础上，使用**严格电磁格林函数方法**计算背向非线性反射谱。
+5. **定量验证：** SHG 强度功率律斜率 2.01±0.01（纯二阶），THG 斜率 2.98±0.01（纯三阶），确认非线性阶数。理论–实验谱在 6 个代表性厚度（126.4, 344.2, 617.0, 1089.8, 1422.3, 1821.4 nm）逐条对照。
+
+## 主要发现与核心结论（Main Results）
+
+1. **FP 微腔自标定精度突破：** 利用 600–1570 nm 宽带反射谱作为内建光学标定协议，避免 AFM 在厚层中的形貌不确定性，可在百纳米至微米尺度提取精确几何厚度。TMM 模型完美重现了实验谱——包括自由光谱范围（FSR）随厚度增大而减小的现象，以及色散诱导的共振条纹弯曲。
+2. **SHG 强度比高达 99 倍：** 在 1089.8 nm 厚的样品中，SHG 信号在 1440 nm 与 1480 nm 之间出现极强峰谷，最大与最小强度之比 **Ratio = 99**（约两个数量级），证实 FP 腔对 SHG 具有巨大的调制深度与频率选择性。SHG 谱从薄层（126.4, 139.4 nm）的简单轮廓演化至厚层（≥617 nm）的多峰复杂结构，理论 2D 演化图清晰呈现基频 FP 共振主峰与谐波 FP 共振次峰的"交织共振拓扑"。
+3. **THG 行为截然不同：** 在同一组样品（126.4, 617.0, 1089.8, 1821.4 nm）上，THG 谱仅显示单一共振峰，缺乏 SHG 那种复杂多分支结构。THG 2D 演化图与 SHG 周期性一致（说明二者均由基频 FP 共振主导），但额外谐波共振分支消失。
+4. **物理机制解耦：** 该差异起源于本征吸收。基频 1400–1600 nm 激发下：
+   - SHG 光子 700–800 nm **位于 3R-MoS₂ 带隙以下** → 吸收弱 → SHG FP 共振得以存活 → 出现"基频+谐波双 FP"复杂调制；
+   - THG 光子 466–533 nm **远高于带隙** → 强烈本征吸收 → 三次谐波 FP 共振被阻尼 → 仅余基频 FP 主导的"吸收受限"单峰调制。
+5. **预测-实验闭环：** 论文预测若以 1030 nm 激发，SHG（~515 nm）将进入强吸收区，其谱形应与 THG 类似呈"流线型单峰"。该预测已在补充材料 Sec. 5 中得到额外实验证实，将同一机制扩展到任意谐波阶数。
+6. **核心结论：** 在 vdW 微腔中，非线性发射由**三个独立因素**共同决定——（i）材料本征吸收、（ii）基频 FP 共振、（iii）谐波 FP 共振。三者的相对权重由谐波光子相对带隙的位置决定：亚带隙时 (ii)+(iii) 协同；超带隙时 (i) 压制 (iii)，仅留 (ii) 主导。
+
+## 潜在研究方向（Future Directions）
+
+1. **多带非线性源与集成器件设计：** 本工作的"无图案、单片、多带"特性为设计高紧凑、可片上集成的多波段非线性光源（如可切换 SHG/THG/SFG/DFG 模块）提供了基础设计范式；但具体的器件结构（如波导耦合、阵列化、片上泵浦方案）尚未在本工作中给出。
+2. **其他 3R 相 TMDC 的普适性：** 仅研究 3R-MoS₂ 一个材料体系。3R-WS₂、3R-MoSSe、WSe₂ 等是否表现出相同的"吸收阈值切换"行为，以及其折射率/带隙差异会如何改变调制深度，尚未验证。
+3. **非线性极化率色散的精确参数化：** 理论与实验谱线形存在轻微包络差异，作者将其归因于 χ⁽²⁾(λ) 与 χ⁽³⁾(λ) 色散未充分参数化。亟需更高精度的 ab initio 或第一性原理计算提供波长依赖的非线性极化率张量。
+4. **强场/超快方向延伸：** 当前工作在弱场连续/低脉冲能量下进行。FP 调制在强场（驱动进入非微扰区）或亚周期时（attosecond 时间尺度）下是否仍然有效？FP 共振能否被用作强场高次谐波（HHG）波形的相位控制工具？仍属空白。
+5. **多模耦合与高阶模式：** 论文集中讨论纵向 FP 模式，未涉及横向波导模式、sliding 堆叠引入的人工准相位匹配、以及腔-极化子（cavity-polariton）耦合——后者已有 TMDC 强耦合研究[Nat. Mater. 22, 970, 2023; Light Sci. Appl. 13, 203, 2024]，与 3R-FP 微腔的协同仍是开放问题。
+6. **温度依赖与动态调控：** 所有测量均在室温、静态条件下进行。温度、相变、外加电场（对 3R 的铁电性）或应力对 FP 共振峰位及非线性效率的动态调控，是迈向实际器件的必要环节。
+
+---
+
+**笔记保存路径：** `/tmp/mos2_fp.pdf`（已下载，含完整正文 24 页）  
+**引用规范：** arXiv:2603.26000 [physics.optics]，Song, Chen, Xu 等，同济大学（2026）
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2603.26000]]
 - [[Fabry-Pérot干涉]]
 - [[MoS2非线性响应]]
 - [[天然光学微腔]]
 - [[强场超快光学]]
+- [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

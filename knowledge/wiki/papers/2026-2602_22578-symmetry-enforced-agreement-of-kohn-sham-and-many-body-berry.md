@@ -2,9 +2,9 @@
 title: "SSH-Hubbard 链中 Kohn-Sham 与多体 Berry 相的对称性强制一致"
 type: "papers"
 created: "2026-09-25T04:51:55Z"
-updated: "2026-09-25T15:43:19Z"
+updated: "2026-09-25T15:52:16Z"
 tags: ["拓扑材料", "Berry 相", "Kohn-Sham DFT", "SSH-Hubbard", "DMRG", "基准验证", "强场理论"]
-related: ["Berry 曲率", "固体高次谐波", "固体高次谐波产生", "密度泛函精度", "拓扑超快动力学", "高次谐波产生", "高次谐波产生中的拓扑信号", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "固体高次谐波", "固体高次谐波产生", "密度泛函精度", "拓扑超快动力学", "高次谐波产生", "高次谐波产生中的拓扑信号"]
 source_raw: "2026-2602.22578-symmetry-enforced-agreement-of-kohn-sham-and-many-body-berry.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -53,10 +53,6 @@ merged_from: ["wiki/papers/2602.22578.md"]
 
 
 ## 合并自「2602.22578」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -114,5 +110,4 @@ merged_from: ["wiki/papers/2602.22578.md"]
 - [[拓扑超快动力学]]
 - [[高次谐波产生]]
 - [[高次谐波产生中的拓扑信号]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

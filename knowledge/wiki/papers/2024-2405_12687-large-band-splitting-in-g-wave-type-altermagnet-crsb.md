@@ -2,8 +2,8 @@
 title: "Large band-splitting in g-wave type altermagnet CrSb"
 type: "papers"
 created: "2026-09-15T04:55:01Z"
-updated: "2026-09-25T15:42:04Z"
-tags: ["altermagnet", "CrSb", "g-wave", "ARPES", "band-splitting", "强场超快"]
+updated: "2026-09-25T15:53:52Z"
+tags: ["交变磁体", "CrSb", "g-wave", "ARPES", "band-splitting", "强场超快"]
 related: ["altermagnetism", "arpes", "pump-probe", "spin-momentum locking", "strong-field THz pump-probe", "ultrafast spin dynamics"]
 source_raw: "2024-2405.12687-large-band-splitting-in-g-wave-type-altermagnet-crsb.md"
 growth_stage: "growing"
@@ -51,10 +51,6 @@ merged_from: ["wiki/papers/2405.12687.md"]
 
 
 ## 合并自「2405.12687」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

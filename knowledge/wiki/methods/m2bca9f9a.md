@@ -2,8 +2,8 @@
 title: "层间滑移势能面与极化路径计算"
 type: "methods"
 created: "2026-09-19T07:01:13Z"
-updated: "2026-09-19T07:01:13Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:12Z"
+tags: ["方法学", "type/method"]
 related: []
 source_raw: ""
 growth_stage: "seedling"

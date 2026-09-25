@@ -2,9 +2,9 @@
 title: "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha"
 type: "papers"
 created: "2026-08-29T08:54:19Z"
-updated: "2026-09-25T15:41:56Z"
+updated: "2026-09-25T15:52:03Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2023-2310.17007-unambiguous-discrimination-of-high-harmonic-generation-mecha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,10 +91,6 @@ $$\Omega \leq F_0 \Delta R$$
 
 
 ## 合并自「2310.17007」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -189,5 +185,4 @@ I have the full paper content. Now let me compile the structured notes covering 
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

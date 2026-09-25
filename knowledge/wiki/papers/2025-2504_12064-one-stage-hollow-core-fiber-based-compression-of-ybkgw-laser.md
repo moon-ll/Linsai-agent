@@ -2,9 +2,9 @@
 title: "2025-2504_12064-one-stage-hollow-core-fiber-based-compression-of-ybkgw-laser"
 type: "papers"
 created: "2026-08-29T11:37:12Z"
-updated: "2026-09-13T04:54:44Z"
+updated: "2026-09-25T15:52:08Z"
 tags: []
-related: ["FROG", "波形控制", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "波形控制", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2025-2504.12064-one-stage-hollow-core-fiber-based-compression-of-ybkgw-laser.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -59,5 +59,4 @@ digest_level: "fulltext"
 - [[波形控制]]
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,8 +2,8 @@
 title: "Krausz"
 type: "people"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-08-14T11:15:52Z"
-tags: ["人物", "阿秒科学", "慕尼黑", "诺贝尔", "#type/person", "#status/mature", "#status/growing"]
+updated: "2026-09-25T15:54:22Z"
+tags: ["人物", "阿秒科学", "慕尼黑", "诺贝尔", "type/person", "status/mature", "status/growing"]
 related: ["RABBITT", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"

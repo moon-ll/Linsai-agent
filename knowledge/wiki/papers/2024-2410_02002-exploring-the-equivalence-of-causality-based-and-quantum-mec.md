@@ -2,9 +2,9 @@
 title: "探索非线性光学谐波产生中因果律与量子力学求和规则的等价性"
 type: "papers"
 created: "2026-09-09T04:50:19Z"
-updated: "2026-09-25T15:42:15Z"
+updated: "2026-09-25T15:52:06Z"
 tags: ["求和规则", "二次谐波产生", "因果律", "量子力学", "非线性光学", "强场超快"]
-related: ["general-quantum-geometry-inversion-20260726", "二次谐波产生", "因果律求和规则", "量子力学求和规则", "非线性极化率", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-quantum-geometry-inversion-20260726", "二次谐波产生", "因果律求和规则", "量子力学求和规则", "非线性极化率", "高次谐波产生"]
 source_raw: "2024-2410.02002-exploring-the-equivalence-of-causality-based-and-quantum-mec.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -64,10 +64,6 @@ merged_from: ["wiki/papers/2410.02002.md"]
 
 
 ## 合并自「2410.02002」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -148,5 +144,4 @@ merged_from: ["wiki/papers/2410.02002.md"]
 - [[量子力学求和规则]]
 - [[非线性极化率]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

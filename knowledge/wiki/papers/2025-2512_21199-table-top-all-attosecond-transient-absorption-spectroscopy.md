@@ -2,9 +2,9 @@
 title: "Table-top all-attosecond transient absorption spectroscopy"
 type: "papers"
 created: "2026-09-09T04:50:58Z"
-updated: "2026-09-13T04:54:47Z"
-tags: ["attosecond", "transient-absorption-spectroscopy", "table-top", "sub-cycle", "strong-field", "ultrafast"]
-related: ["pump-probe", "亚周期电子动力学", "台面式阿秒光源", "多量子路径相干", "瞬态吸收光谱", "阿秒瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:54:00Z"
+tags: ["阿秒科学", "transient-absorption-spectroscopy", "table-top", "sub-cycle", "强场超快"]
+related: ["pump-probe", "亚周期电子动力学", "台面式阿秒光源", "多量子路径相干", "瞬态吸收光谱", "阿秒瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2025-2512.21199-table-top-all-attosecond-transient-absorption-spectroscopy.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -61,5 +61,4 @@ Volkov 和 Svirplys 等人的这篇工作（arXiv:2512.21199）引起了我的�
 - [[瞬态吸收光谱]]
 - [[阿秒瞬态吸收光谱]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

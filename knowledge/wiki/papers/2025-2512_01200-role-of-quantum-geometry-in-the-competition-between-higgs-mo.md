@@ -135,10 +135,6 @@ $$K^{Higgs}_{ijkl}(\omega)=-V_{ij}(\omega)G_H^0(\omega)V_{kl}(\omega),\quad V_{i
 
 ## 合并自「2512.01200」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-berry-mnps3-rashba-20260816

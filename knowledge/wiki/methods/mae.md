@@ -2,8 +2,8 @@
 title: "自旋-轨道耦合的磁各向异性能（MAE）计算"
 type: "methods"
 created: "2026-09-19T10:21:30Z"
-updated: "2026-09-19T10:56:32Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:13Z"
+tags: ["方法学", "type/method"]
 related: ["2103.04474"]
 source_raw: ""
 growth_stage: "seedling"

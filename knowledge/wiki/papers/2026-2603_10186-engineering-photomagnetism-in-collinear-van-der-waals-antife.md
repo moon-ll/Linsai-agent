@@ -2,8 +2,8 @@
 title: "Engineering photomagnetism in collinear van der Waals antiferromagnets"
 type: "papers"
 created: "2026-09-21T10:50:44Z"
-updated: "2026-09-25T15:43:23Z"
-tags: ["antiferromagnet", "ultrafast", "MnPS3", "photomagnetism", "coherent magnon", "van-der-Waals", "doping"]
+updated: "2026-09-25T15:54:04Z"
+tags: ["antiferromagnet", "强场超快", "MnPS3", "photomagnetism", "coherent magnon", "van-der-Waals", "doping"]
 related: ["3d transition-metal multiplet", "MnPS3", "Néel order", "Rashba-type ultrafast control", "coherent magnon driving", "orbital angular momentum"]
 source_raw: "2026-2603.10186-engineering-photomagnetism-in-collinear-van-der-waals-antife.md"
 growth_stage: "growing"
@@ -66,10 +66,6 @@ merged_from: ["wiki/papers/2603.10186.md"]
 
 
 ## 合并自「2603.10186」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

@@ -2,8 +2,8 @@
 title: "相位反演中条件数的下界：谐波框最优性与对HHG相位检索的意义"
 type: "papers"
 created: "2026-09-23T10:53:58Z"
-updated: "2026-09-23T10:54:36Z"
-tags: ["phase-retrieval", "condition-number", "harmonic-frame", "HHG", "intensity-measurement", "strong-field-ultrafast"]
+updated: "2026-09-25T15:53:57Z"
+tags: ["phase-retrieval", "condition-number", "harmonic-frame", "高次谐波", "intensity-measurement", "strong-field-ultrafast"]
 related: ["attosecond-pulse-characterization", "frame-theory", "强场超快光学", "强度反演相位问题", "高次谐波产生", "高次谐波相位检索"]
 source_raw: "2025-2506.22053-the-condition-number-in-phase-retrieval-from-intensity-measu.md"
 growth_stage: "growing"

@@ -2,9 +2,9 @@
 title: "非线性平面磁输运作为拓扑表面态量子几何的探针"
 type: "papers"
 created: "2026-09-25T04:51:05Z"
-updated: "2026-09-25T15:42:11Z"
+updated: "2026-09-25T15:52:05Z"
 tags: ["拓扑绝缘体", "量子度量", "Berry曲率", "非线性磁输运", "Bi2Se3", "强场超快", "量子几何"]
-related: ["Berry曲率", "Dirac表面态", "arpes", "general-quantum-geometry-inversion-20260726", "拓扑绝缘体", "拓扑表面态", "瞬态量子相", "量子度量张量", "非线性输运", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "Dirac表面态", "arpes", "general-quantum-geometry-inversion-20260726", "拓扑绝缘体", "拓扑表面态", "瞬态量子相", "量子度量张量", "非线性输运", "高次谐波产生"]
 source_raw: "2024-2408.09543-nonlinear-planar-magnetotransport-as-a-probe-of-the-quantum.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -65,10 +65,6 @@ merged_from: ["wiki/papers/2408.09543.md"]
 
 
 ## 合并自「2408.09543」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -150,5 +146,4 @@ merged_from: ["wiki/papers/2408.09543.md"]
 - [[量子度量张量]]
 - [[非线性输运]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

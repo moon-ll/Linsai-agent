@@ -2,9 +2,9 @@
 title: "2026-2604_15085-roadmap-on-attosecond-science"
 type: "papers"
 created: "2026-08-29T15:09:00Z"
-updated: "2026-09-13T04:54:48Z"
+updated: "2026-09-25T15:52:18Z"
 tags: []
-related: ["2604.15085", "Krausz", "Roadmap on Attosecond Science", "固体高次谐波", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.15085", "Krausz", "Roadmap on Attosecond Science", "固体高次谐波", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2604.15085-roadmap-on-attosecond-science.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -200,5 +200,4 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

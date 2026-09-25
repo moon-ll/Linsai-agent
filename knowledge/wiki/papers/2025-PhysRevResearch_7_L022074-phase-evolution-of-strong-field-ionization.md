@@ -2,8 +2,8 @@
 title: "强场电离中的相位演化——Bækhøj et al. (2025) ATAS 精读"
 type: "papers"
 created: "2026-09-22T10:50:31Z"
-updated: "2026-09-22T10:54:40Z"
-tags: ["attosecond-science", "ATAS", "strong-field-ionization", "phase-retrieval", "Xe-4d"]
+updated: "2026-09-25T15:54:00Z"
+tags: ["阿秒科学", "ATAS", "strong-field-ionization", "phase-retrieval", "Xe-4d"]
 related: ["attosecond-streaking", "attosecond-transient-absorption", "complex-plane-analysis", "strong-field-dressed-states", "瞬态吸收光谱"]
 source_raw: "2025-PhysRevResearch.7.L022074-phase-evolution-of-strong-field-ionization.md"
 growth_stage: "growing"

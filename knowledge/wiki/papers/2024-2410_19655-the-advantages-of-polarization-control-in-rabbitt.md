@@ -172,10 +172,6 @@ $$E(t) = \Re \left\{ \sum_{N\Lambda\lambda} E^xuv_c \Lambda \epsilon_{\Lambda} e
 
 ## 合并自「2410.19655」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822

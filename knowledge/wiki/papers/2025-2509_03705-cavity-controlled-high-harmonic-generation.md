@@ -2,9 +2,9 @@
 title: "腔控制的高次谐波产生——非厄米Floquet理论的新视角"
 type: "papers"
 created: "2026-08-28T11:18:49Z"
-updated: "2026-09-25T15:42:55Z"
+updated: "2026-09-25T15:52:11Z"
 tags: ["papers", "高次谐波", "腔QED", "非厄米Floquet", "阿秒脉冲", "强场超快", "NSFC-强场超快"]
-related: ["Corkum", "Floquet理论", "general-order-parameter-ultrafast-readout-20260727", "强场物理", "腔量子电动力学", "阿秒脉冲串", "非厄米物理", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "Floquet理论", "general-order-parameter-ultrafast-readout-20260727", "强场物理", "腔量子电动力学", "阿秒脉冲串", "非厄米物理", "高次谐波产生"]
 source_raw: "2025-2509.03705-cavity-controlled-high-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -71,10 +71,6 @@ Moiseyev 团队在 non-Hermitian Floquet 上面是祖师爷级别的存在，从
 
 
 ## 合并自「2509.03705」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -164,5 +160,4 @@ HHG 是 2023 年诺贝尔物理学奖表彰的核心工作（Corkum, L'Huillier,
 - [[阿秒脉冲串]]
 - [[非厄米物理]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

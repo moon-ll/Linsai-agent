@@ -2,9 +2,9 @@
 title: "2010-1006_3942-bright-coherent-ultrafast-soft-x-ray-harmonics-spanning-the-"
 type: "papers"
 created: "2026-08-29T17:41:13Z"
-updated: "2026-09-13T04:54:40Z"
+updated: "2026-09-25T15:51:59Z"
 tags: []
-related: ["RABBITT", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["RABBITT", "相位匹配", "高次谐波产生"]
 source_raw: "2010-1006.3942-bright-coherent-ultrafast-soft-x-ray-harmonics-spanning-the-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,5 +114,4 @@ digest_level: "fulltext"
 - [[RABBITT]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

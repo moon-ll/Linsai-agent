@@ -2,8 +2,8 @@
 title: "HHG 光谱学综合评述与未来展望"
 type: "reviews"
 created: "2026-05-19T00:00:00Z"
-updated: "2026-09-25T15:44:22Z"
-tags: ["HHG", "综述", "总论", "#type/report", "#topic/HHG", "#status/mature"]
+updated: "2026-09-25T15:54:17Z"
+tags: ["高次谐波", "综述", "总论", "type/report", "topic/HHG", "status/mature"]
 related: ["2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-", "Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "RABBITT", "三步模型", "水窗口", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"

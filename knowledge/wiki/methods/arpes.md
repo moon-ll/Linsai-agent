@@ -2,8 +2,8 @@
 title: "arpes"
 type: "methods"
 created: "2026-09-11T16:41:26Z"
-updated: "2026-09-25T15:44:09Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:11Z"
+tags: ["方法学", "type/method"]
 related: ["2025-2510_03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb", "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors", "2405.12679", "2507.14890"]
 source_raw: ""
 growth_stage: "mature"

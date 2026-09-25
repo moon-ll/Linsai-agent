@@ -2,9 +2,9 @@
 title: "Bright 25-attosecond light pulses reach the one atomic unit of time"
 type: "papers"
 created: "2026-09-22T04:54:36Z"
-updated: "2026-09-25T15:42:52Z"
+updated: "2026-09-25T15:52:11Z"
 tags: ["阿秒脉冲", "强场超快", "高次谐波", "Yb激光", "后压缩", "条纹相机", "碳K边", "原子单位时间"]
-related: ["attosecond streaking", "后压缩技术", "孤立阿秒脉冲表征", "氦原子阿秒计量", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["attosecond streaking", "后压缩技术", "孤立阿秒脉冲表征", "氦原子阿秒计量", "高次谐波产生"]
 source_raw: "2025-2508.14774-bright-25-attosecond-light-pulses-reach-the-one-atomic-unit.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,10 +59,6 @@ merged_from: ["wiki/papers/2508.14774.md"]
 
 ## 合并自「2508.14774」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822
@@ -108,5 +104,4 @@ merged_from: ["wiki/papers/2508.14774.md"]
 - [[孤立阿秒脉冲表征]]
 - [[氦原子阿秒计量]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

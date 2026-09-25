@@ -2,8 +2,8 @@
 title: "VPINN / hp-VPINN（变分形式 PINN）"
 type: "methods"
 created: "2026-09-12T19:42:09Z"
-updated: "2026-09-12T19:42:09Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:13Z"
+tags: ["方法学", "type/method"]
 related: []
 source_raw: ""
 growth_stage: "seedling"

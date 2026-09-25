@@ -2,9 +2,9 @@
 title: "TiSe₂高次谐波揭示电荷密度波各向异性序参量"
 type: "papers"
 created: "2026-09-10T10:51:05Z"
-updated: "2026-09-25T15:42:22Z"
+updated: "2026-09-25T15:52:06Z"
 tags: ["高次谐波", "电荷密度波", "TiSe2", "序参量探测", "强场超快", "固体HHG", "各向异性"]
-related: ["CDW序参量", "pump-probe", "含时薛定谔方程", "固体高次谐波", "固体高次谐波产生", "平均场CDW模型", "序参量超快读出", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["CDW序参量", "pump-probe", "含时薛定谔方程", "固体高次谐波", "固体高次谐波产生", "平均场CDW模型", "序参量超快读出", "高次谐波产生"]
 source_raw: "2024-2412.13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -61,10 +61,6 @@ merged_from: ["wiki/papers/2412.13329.md"]
 
 
 ## 合并自「2412.13329」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -151,5 +147,4 @@ I have comprehensive information about this paper. Now let me compile the struct
 - [[平均场CDW模型]]
 - [[序参量超快读出]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

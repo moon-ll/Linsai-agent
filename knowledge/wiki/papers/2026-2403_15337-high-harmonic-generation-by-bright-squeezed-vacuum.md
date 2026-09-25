@@ -2,9 +2,9 @@
 title: "2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-08-29T16:31:12Z"
-updated: "2026-09-25T15:44:29Z"
+updated: "2026-09-25T15:52:15Z"
 tags: []
-related: ["2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation", "Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式", "High Harmonic Generation by Bright Squeezed Vacuum", "固体高次谐波", "固体高次谐波产生", "相位匹配", "论文精读：Attosecond quantum spectroscopy with entangled photon pairs", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation", "Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式", "High Harmonic Generation by Bright Squeezed Vacuum", "固体高次谐波", "固体高次谐波产生", "相位匹配", "论文精读：Attosecond quantum spectroscopy with entangled photon pairs", "高次谐波产生"]
 source_raw: "2026-2403.15337-high-harmonic-generation-by-bright-squeezed-vacuum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -267,5 +267,4 @@ HHG 是阿秒科学的基石，最初在气体中发现，随后拓展至液体�
 - [[相位匹配]]
 - [[论文精读：Attosecond quantum spectroscopy with entangled photon pairs]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2604_10304-probing-lattice-fluctuations-using-solid-state-high-harmonic"
 type: "papers"
 created: "2026-08-29T03:33:23Z"
-updated: "2026-09-25T15:43:29Z"
+updated: "2026-09-25T15:52:17Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2026-2604.10304-probing-lattice-fluctuations-using-solid-state-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -262,5 +262,4 @@ Hits both of your solid-HHG pillars. Conceptually the largest impact: 'T2 is no 
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

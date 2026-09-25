@@ -2,9 +2,9 @@
 title: "2026-2510_14404-electric-field-induced-spin-valley-locking-in-twis"
 type: "papers"
 created: "2026-08-29T16:20:56Z"
-updated: "2026-09-13T04:54:47Z"
+updated: "2026-09-25T15:52:16Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2510.14404-electric-field-induced-spin-valley-locking-in-twis.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,5 +113,4 @@ digest_level: "fulltext"
 
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

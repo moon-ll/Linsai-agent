@@ -2,9 +2,9 @@
 title: "2025-2508_19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend"
 type: "papers"
 created: "2026-08-29T08:19:51Z"
-updated: "2026-09-25T15:42:54Z"
+updated: "2026-09-25T15:52:11Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-attosecond-streaking-20260822", "高次谐波产生"]
 source_raw: "2025-2508.19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,10 +110,6 @@ merged_from: ["wiki/papers/2508.19020.md"]
 
 ## 合并自「2508.19020」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822
@@ -217,5 +213,4 @@ X射线自由电子激光器（XFEL）作为新一代加速器光源，可在Å�
 
 - [[general-attosecond-streaking-20260822]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

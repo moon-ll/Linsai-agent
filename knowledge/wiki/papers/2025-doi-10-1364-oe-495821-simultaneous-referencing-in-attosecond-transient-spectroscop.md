@@ -2,8 +2,8 @@
 title: "Simultaneous referencing in attosecond transient spectroscopy via predictive neural networks"
 type: "papers"
 created: "2026-09-09T10:52:23Z"
-updated: "2026-09-10T04:56:34Z"
-tags: ["attosecond", "transient-spectroscopy", "neural-network", "noise-reduction", "referencing", "ATS"]
+updated: "2026-09-25T15:54:00Z"
+tags: ["阿秒科学", "transient-spectroscopy", "neural-network", "noise-reduction", "referencing", "ATS"]
 related: ["attosecond transient spectroscopy", "key-transient-quantum-phase-optical-20260726", "predictive neural networks", "simultaneous referencing", "strong-field ultrafast optics"]
 source_raw: "2025-doi-10-1364-oe-495821-simultaneous-referencing-in-attosecond-transient-spectroscop.md"
 growth_stage: "growing"

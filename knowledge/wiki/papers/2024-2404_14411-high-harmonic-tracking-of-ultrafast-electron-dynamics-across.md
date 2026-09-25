@@ -2,9 +2,9 @@
 title: "2024-2404_14411-high-harmonic-tracking-of-ultrafast-electron-dynamics-across"
 type: "papers"
 created: "2026-08-29T05:44:01Z"
-updated: "2026-09-25T15:42:03Z"
+updated: "2026-09-25T15:52:04Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "固体高次谐波", "高次谐波产生"]
 source_raw: "2024-2404.14411-high-harmonic-tracking-of-ultrafast-electron-dynamics-across.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -207,10 +207,6 @@ $$\sigma(\omega > 0) = \frac{1}{\omega} \text{Im}\left[\frac{1}{aL}\sum_n \frac{
 
 ## 合并自「2404.14411」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-quantum-geometry-inversion-20260726
@@ -263,5 +259,4 @@ Dziurawiec, M. et al. "High Harmonic Tracking of Ultrafast Electron Dynamics acr
 - [[三步模型]]
 - [[固体高次谐波]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

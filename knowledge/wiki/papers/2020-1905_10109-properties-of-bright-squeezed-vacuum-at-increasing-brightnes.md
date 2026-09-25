@@ -2,9 +2,9 @@
 title: "Bright Squeezed Vacuum at Increasing Brightness — 精读笔记"
 type: "papers"
 created: "2026-09-08T10:51:26Z"
-updated: "2026-09-25T15:41:48Z"
+updated: "2026-09-25T15:52:00Z"
 tags: ["BSV", "高增益PDC", "Schmidt模", "角分布", "强场超快关联", "量子光学"]
-related: ["Schmidt decomposition", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "high-gain regime", "parametric down-conversion", "quantum geometry inversion", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Schmidt decomposition", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "high-gain regime", "parametric down-conversion", "quantum geometry inversion", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
 source_raw: "2020-1905.10109-properties-of-bright-squeezed-vacuum-at-increasing-brightnes.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -64,10 +64,6 @@ merged_from: ["wiki/papers/1905.10109.md"]
 
 
 ## 合并自「1905.10109」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -139,5 +135,4 @@ BSV是一种非经典宏观光态，可通过高增益参量下转换（PDC）�
 - [[固体高次谐波产生]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

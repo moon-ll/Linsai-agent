@@ -2,9 +2,9 @@
 title: "碘代烷烃的光发射计时学（Photoemission Chronoscopy of the Iodoalkanes）"
 type: "papers"
 created: "2026-08-28T11:49:35Z"
-updated: "2026-09-25T15:42:47Z"
-tags: ["attosecond", "photoemission-chronoscopy", "molecular-photoionization", "iodoalkanes", "Wigner-delay", "spin-orbit-coupling", "deepxiv-论文库"]
-related: ["RABBIT", "attosecond-streaking", "general-attosecond-streaking-20260822", "molecular-alignment", "photoionization-time-delay", "spin-orbit-splitting", "strong-field-ultrafast", "波形控制", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:53:58Z"
+tags: ["阿秒科学", "photoemission-chronoscopy", "molecular-photoionization", "iodoalkanes", "Wigner-delay", "spin-orbit-coupling", "deepxiv-论文库"]
+related: ["RABBIT", "attosecond-streaking", "general-attosecond-streaking-20260822", "molecular-alignment", "photoionization-time-delay", "spin-orbit-splitting", "strong-field-ultrafast", "波形控制", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2025-2507.11497-photoemission-chronoscopy-of-the-iodoalkanes.md"
 growth_stage: "growing"
 confidence: 0.3
@@ -68,10 +68,6 @@ merged_from: ["wiki/papers/2507.11497.md"]
 
 
 ## 合并自「2507.11497」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -213,5 +209,4 @@ merged_from: ["wiki/papers/2507.11497.md"]
 - [[波形控制]]
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

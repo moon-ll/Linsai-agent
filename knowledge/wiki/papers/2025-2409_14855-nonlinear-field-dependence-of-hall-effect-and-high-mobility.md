@@ -2,8 +2,8 @@
 title: "CrSb交变磁体中的霍尔效应非线性场依赖与高迁移率多载流子输运"
 type: "papers"
 created: "2026-09-24T04:52:30Z"
-updated: "2026-09-24T04:54:19Z"
-tags: ["altermagnet", "CrSb", "Hall effect", "magnetoresistance", "multi-carrier transport", "ultrafast-readout", "Kohler-rule"]
+updated: "2026-09-25T15:53:56Z"
+tags: ["交变磁体", "CrSb", "Hall effect", "magnetoresistance", "multi-carrier transport", "ultrafast-readout", "Kohler-rule"]
 related: ["altermagnet order parameter", "arpes", "multi-band transport", "nonlinear Hall", "pump-probe", "time-resolved Hall", "ultrafast magneto-optical Kerr"]
 source_raw: "2025-2409.14855-nonlinear-field-dependence-of-hall-effect-and-high-mobility.md"
 growth_stage: "growing"

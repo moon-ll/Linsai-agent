@@ -2,8 +2,8 @@
 title: "交磁多铁性与交磁电效应（Altermagnetic Multiferroics and Altermagnetoelectric Effect）精读笔记"
 type: "papers"
 created: "2026-08-27T04:50:08Z"
-updated: "2026-08-29T10:53:38Z"
-tags: ["altermagnetism", "multiferroics", "magnetoelectric-effect", "强场超快", "太赫兹操控", "Néel矢量电场翻转"]
+updated: "2026-09-25T15:53:53Z"
+tags: ["交变磁体", "multiferroics", "magnetoelectric-effect", "强场超快", "太赫兹操控", "Néel矢量电场翻转"]
 related: ["Berry曲率", "MnPS3", "Rashba", "general-berry-mnps3-rashba-20260816", "强场THz脉冲", "自旋劈裂能带", "非线性磁电耦合"]
 source_raw: "2024-2411.19928-altermagnetic-multiferroics-and-altermagnetoelectric-effect.md"
 growth_stage: "growing"

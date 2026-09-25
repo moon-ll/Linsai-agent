@@ -2,9 +2,9 @@
 title: "2025-2511_13114-orthogonal-attosecond-control-of-solid-state-harmonics-by-op"
 type: "papers"
 created: "2026-08-29T08:41:56Z"
-updated: "2026-09-13T04:54:46Z"
+updated: "2026-09-25T15:52:13Z"
 tags: []
-related: ["2511.13114", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.13114", "高次谐波产生"]
 source_raw: "2025-2511.13114-orthogonal-attosecond-control-of-solid-state-harmonics-by-op.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,5 +128,4 @@ digest_level: "fulltext"
 
 - [[2511.13114]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

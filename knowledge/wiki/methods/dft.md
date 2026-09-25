@@ -2,8 +2,8 @@
 title: "高通量 DFT 计算流程"
 type: "methods"
 created: "2026-09-18T23:22:12Z"
-updated: "2026-09-20T04:56:46Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:11Z"
+tags: ["方法学", "type/method"]
 related: ["2411.10790", "2507.14890", "2603.25317"]
 source_raw: ""
 growth_stage: "mature"

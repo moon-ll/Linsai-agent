@@ -2,8 +2,8 @@
 title: "Towards Complete All-Optical Intensity Modulation of HHG from Solids — van Essen & Kraus 组笔记"
 type: "papers"
 created: "2026-08-28T10:26:04Z"
-updated: "2026-08-28T10:50:57Z"
-tags: ["high-harmonic-generation", "solid-state-HHG", "all-optical-control", "强场超快", "attosecond", "Kraus组"]
+updated: "2026-09-25T15:53:52Z"
+tags: ["高次谐波", "固体HHG", "all-optical-control", "强场超快", "阿秒科学", "Kraus组"]
 related: ["全光强度调制", "半导体超分辨成像", "双色场调控", "固体高次谐波", "固体高次谐波产生", "序参量超快读出", "高次谐波产生"]
 source_raw: "2024-2402.15375-toward-complete-all-optical-intensity-modulation-of-high-har.md"
 growth_stage: "growing"

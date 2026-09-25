@@ -114,10 +114,6 @@ MOVE信号源于对角光学电导率分量σ_xx − σ_yy的不等价性，该�
 
 ## 合并自「2605.24320」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-order-parameter-ultrafast-readout-20260727

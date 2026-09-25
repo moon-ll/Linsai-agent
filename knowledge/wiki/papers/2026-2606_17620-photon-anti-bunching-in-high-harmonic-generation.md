@@ -166,10 +166,6 @@ merged_from: ["wiki/papers/2606.17620.md"]
 
 ## 合并自「2606.17620」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-bsv-driven-hhg-quantum-20260726

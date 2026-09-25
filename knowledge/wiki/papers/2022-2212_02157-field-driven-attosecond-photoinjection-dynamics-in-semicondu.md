@@ -2,9 +2,9 @@
 title: "2022-2212_02157-field-driven-attosecond-photoinjection-dynamics-in-semicondu"
 type: "papers"
 created: "2026-08-29T11:44:17Z"
-updated: "2026-09-13T04:54:41Z"
+updated: "2026-09-25T15:52:02Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2022-2212.02157-field-driven-attosecond-photoinjection-dynamics-in-semicondu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -250,5 +250,4 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

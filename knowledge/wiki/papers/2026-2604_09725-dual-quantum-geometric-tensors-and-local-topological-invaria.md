@@ -61,10 +61,6 @@ merged_from: ["wiki/papers/2604.09725.md"]
 
 ## 合并自「2604.09725」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-quantum-geometry-inversion-20260726

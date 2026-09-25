@@ -2,8 +2,8 @@
 title: "Altermagnetism Classification"
 type: "papers"
 created: "2026-09-14T10:56:14Z"
-updated: "2026-09-25T15:42:14Z"
-tags: ["altermagnetism", "magnetic-point-group", "spin-rotation-symmetry", "higher-order-anisotropy", "symmetry-classification"]
+updated: "2026-09-25T15:53:53Z"
+tags: ["交变磁体", "magnetic-point-group", "spin-rotation-symmetry", "higher-order-anisotropy", "symmetry-classification"]
 related: ["Berry curvature", "altermagnet", "arpes", "higher-order anisotropy", "magnetic point group", "spin rotation operation", "ultrafast spin dynamics", "高次谐波产生"]
 source_raw: "2024-2409.20456-altermagnetism-classification.md"
 growth_stage: "growing"
@@ -47,10 +47,6 @@ merged_from: ["wiki/papers/2409.20456.md"]
 
 
 ## 合并自「2409.20456」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

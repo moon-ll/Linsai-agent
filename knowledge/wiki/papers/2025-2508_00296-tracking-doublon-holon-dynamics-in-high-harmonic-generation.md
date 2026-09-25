@@ -144,10 +144,6 @@ merged_from: ["wiki/papers/2025-2508_00296-high-harmonic-generation-reflecting-t
 
 ## 合并自「2508.00296」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-quantum-geometry-inversion-20260726

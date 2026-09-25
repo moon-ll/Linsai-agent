@@ -2,8 +2,8 @@
 title: "Time Delays as Attosecond Probe of Interelectronic Coherence and Entanglement"
 type: "papers"
 created: "2026-09-23T04:54:52Z"
-updated: "2026-09-23T04:57:03Z"
-tags: ["attosecond", "time-delay", "interelectronic-coherence", "entanglement", "strong-field", "helium", "TDSE", "EUV", "chronoscopy"]
+updated: "2026-09-25T15:53:55Z"
+tags: ["阿秒科学", "time-delay", "interelectronic-coherence", "entanglement", "强场超快", "helium", "TDSE", "EUV", "chronoscopy"]
 related: ["RABBITT", "attosecond-streaking", "coherent-control", "electron-correlation", "multi-electron-dynamics", "pump-probe", "strong-field-ultrafast-optics"]
 source_raw: "2024-PhysRevLett.133.163201-time-delays-as-attosecond-probe-of-interelectronic-coherence.md"
 growth_stage: "growing"

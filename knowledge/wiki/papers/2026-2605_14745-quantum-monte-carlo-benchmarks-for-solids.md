@@ -55,10 +55,6 @@ merged_from: ["wiki/papers/2605.14745.md"]
 
 ## 合并自「2605.14745」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### key-transient-quantum-phase-optical-20260726

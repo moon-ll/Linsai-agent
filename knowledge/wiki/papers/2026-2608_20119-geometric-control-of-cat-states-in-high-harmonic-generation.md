@@ -2,9 +2,9 @@
 title: "2026-2608_20119-geometric-control-of-cat-states-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-05T10:54:04Z"
-updated: "2026-09-25T15:44:04Z"
+updated: "2026-09-25T15:52:21Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "三步模型", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-quantum-geometry-inversion-20260726", "三步模型", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2608.20119-geometric-control-of-cat-states-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,10 +64,6 @@ merged_from: ["wiki/papers/2608.20119.md"]
 
 
 ## 合并自「2608.20119」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -153,5 +149,4 @@ HHG 是激光强度 10¹³–10¹⁵ W/cm² 下的核心强场过程，传统用
 - [[三步模型]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

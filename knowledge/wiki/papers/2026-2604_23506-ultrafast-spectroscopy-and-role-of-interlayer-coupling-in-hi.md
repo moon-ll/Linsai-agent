@@ -2,9 +2,9 @@
 title: "2026-2604_23506-ultrafast-spectroscopy-and-role-of-interlayer-coupling-in-hi"
 type: "papers"
 created: "2026-08-29T10:23:49Z"
-updated: "2026-09-25T15:43:34Z"
+updated: "2026-09-25T15:52:18Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2026-2604.23506-ultrafast-spectroscopy-and-role-of-interlayer-coupling-in-hi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -207,5 +207,4 @@ $$I^{(n)} \approx h_0^{(n)} + h_1^{(n)}t_z + h_2^{(n)}t_z^2 + h_3^{(n)}t_z^3 + h
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

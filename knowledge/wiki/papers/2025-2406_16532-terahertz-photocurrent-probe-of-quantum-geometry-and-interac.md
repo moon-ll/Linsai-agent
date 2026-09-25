@@ -63,10 +63,6 @@ merged_from: ["wiki/papers/2406.16532.md"]
 
 ## 合并自「2406.16532」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-moire-strong-field-probe-20260726

@@ -2,8 +2,8 @@
 title: "腔内电子强耦合下的高次谐波产生：含时QED/量子化学联合研究"
 type: "papers"
 created: "2026-08-28T11:35:00Z"
-updated: "2026-09-25T15:42:48Z"
-tags: ["papers", "polaritonic-HHG", "QED-chemistry", "Pauli-Fierz", "cavity-QED", "strong-field", "BSV-driven-HHG"]
+updated: "2026-09-25T15:53:58Z"
+tags: ["papers", "polaritonic-HHG", "QED-chemistry", "Pauli-Fierz", "cavity-QED", "强场超快", "BSV-driven-HHG"]
 related: ["Corkum", "Pauli-Fierz 哈密顿量", "QED-TD-CI", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空驱动 HHG", "强场 HHG", "腔内极化子化学", "高次谐波产生"]
 source_raw: "2025-2507.21687-high-harmonic-generation-under-electronic-strong-coupling-a.md"
 growth_stage: "growing"
@@ -100,10 +100,6 @@ merged_from: ["wiki/papers/2507.21687.md"]
 
 
 ## 合并自「2507.21687」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

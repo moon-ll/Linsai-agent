@@ -2,8 +2,8 @@
 title: "交变磁体中可切换手性磁振子的观测（MnTe中的极化中子散射实验）"
 type: "papers"
 created: "2026-09-15T04:54:44Z"
-updated: "2026-09-25T15:43:37Z"
-tags: ["altermagnet", "chiral magnon", "MnTe", "polarized inelastic neutron scattering", "magnon current", "ultrafast spintronics"]
+updated: "2026-09-25T15:54:05Z"
+tags: ["交变磁体", "chiral magnon", "MnTe", "polarized inelastic neutron scattering", "magnon current", "ultrafast spintronics"]
 related: ["pump-probe", "交变磁体", "反Néel矢量", "手性磁振子", "无杂散场自旋电子学", "超快磁振子动力学"]
 source_raw: "2026-2605.14124-observation-of-switchable-chiral-magnons-in-an-altermagnet.md"
 growth_stage: "growing"
@@ -51,10 +51,6 @@ merged_from: ["wiki/papers/2605.14124.md"]
 
 
 ## 合并自「2605.14124」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

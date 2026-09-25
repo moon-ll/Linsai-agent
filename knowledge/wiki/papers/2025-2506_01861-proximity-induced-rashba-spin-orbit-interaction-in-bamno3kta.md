@@ -2,8 +2,8 @@
 title: "BaMnO3|KTaO3 异质结中的邻近效应诱导 Rashba 自旋轨道耦合：面向反铁磁自旋电子学"
 type: "papers"
 created: "2026-09-21T04:52:51Z"
-updated: "2026-09-21T04:53:13Z"
-tags: ["papers", "rashba-soc", "proximity-effect", "antiferromagnet", "ktao3", "first-principles", "strong-field-ultrafast", "berry-curvature"]
+updated: "2026-09-25T15:53:57Z"
+tags: ["papers", "rashba-soc", "proximity-effect", "antiferromagnet", "ktao3", "first-principles", "strong-field-ultrafast", "Berry曲率"]
 related: ["KTaO3 界面", "MnPS3-Rashba-项目", "arpes", "反铁磁自旋电子学", "强场 Floquet 工程 SOC", "时间分辨 ARPES", "邻近诱导 SOC"]
 source_raw: "2025-2506.01861-proximity-induced-rashba-spin-orbit-interaction-in-bamno3kta.md"
 growth_stage: "growing"

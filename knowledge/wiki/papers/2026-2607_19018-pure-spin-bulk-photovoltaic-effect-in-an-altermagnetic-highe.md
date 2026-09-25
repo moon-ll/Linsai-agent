@@ -2,9 +2,9 @@
 title: "交变磁高阶拓扑绝缘体中的纯自旋体光伏效应——论文精读笔记"
 type: "papers"
 created: "2026-08-28T12:06:09Z"
-updated: "2026-09-13T04:54:50Z"
+updated: "2026-09-25T15:52:20Z"
 tags: ["交变磁", "高阶拓扑绝缘体", "体光伏效应", "纯自旋流", "非线性光学", "二阶响应"]
-related: ["altermagnetism", "arpes", "bulk photovoltaic effect", "higher-order topology", "nonlinear Hall effect", "pump-probe", "spin current generation", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["altermagnetism", "arpes", "bulk photovoltaic effect", "higher-order topology", "nonlinear Hall effect", "pump-probe", "spin current generation", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2607.19018-pure-spin-bulk-photovoltaic-effect-in-an-altermagnetic-highe.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -62,5 +62,4 @@ review_status: "pending"
 - [[spin current generation]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

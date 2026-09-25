@@ -2,9 +2,9 @@
 title: "2025-2505_03572-attosecond-resolved-photoionization-dynamics-and-interferenc"
 type: "papers"
 created: "2026-08-29T06:29:16Z"
-updated: "2026-09-25T15:42:36Z"
+updated: "2026-09-25T15:52:08Z"
 tags: []
-related: ["RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生"]
 source_raw: "2025-2505.03572-attosecond-resolved-photoionization-dynamics-and-interferenc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,10 +124,6 @@ $$\Delta\tau_{f/b} \approx M \sin(\delta_{22} - \delta_{32}) \frac{|\beta_{32}A_
 
 ## 合并自「2505.03572」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822
@@ -199,5 +195,4 @@ $$\Delta\tau_{f/b} \approx M \sin(\delta_{22} - \delta_{32}) \frac{|\beta_{32}A_
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

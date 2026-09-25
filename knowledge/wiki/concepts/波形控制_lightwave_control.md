@@ -2,7 +2,7 @@
 title: "波形控制（lightwave control）"
 type: "concepts"
 created: "2026-09-19T06:00:50Z"
-updated: "2026-09-19T06:00:50Z"
+updated: "2026-09-25T15:51:57Z"
 tags: []
 related: []
 source_raw: ""
@@ -10,9 +10,16 @@ growth_stage: "seedling"
 confidence: 0.5
 source_reliability: "reliable"
 sources: ["{"title": "briefing-research_briefing_2026-06-08.md", "source_type": "briefing"}"]
+merged_into: "wiki/methods/波形控制.md"
+merged_at: "2026-09-25T15:51:57Z"
+updated_at: "2026-09-25T15:51:57Z"
 ---
 
-简报关联概念之一，指通过精密控制激光波形（含CEP）驱动强场过程，实现对阿秒尺度动力学的操控。
+# 波形控制（lightwave control）（已合并）
+
+本页已合并至 **波形控制**（`wiki/methods/波形控制.md`）。
+
+请前往主页面查看完整内容。
 
 <!-- linsai-wikilinks -->
 ## 关联概念

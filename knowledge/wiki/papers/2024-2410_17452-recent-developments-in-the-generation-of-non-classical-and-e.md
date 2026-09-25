@@ -2,9 +2,9 @@
 title: "强激光-物质相互作用产生非经典与纠缠光态：BSV驱动HHG的最新进展"
 type: "papers"
 created: "2026-08-28T11:33:31Z"
-updated: "2026-09-25T15:42:19Z"
+updated: "2026-09-25T15:52:06Z"
 tags: ["BSV驱动HHG", "非经典光", "量子光强场物理", "压缩态", "猫态", "高次谐波", "量子光梳"]
-related: ["Corkum", "bright-squeezed-vacuum", "entangled-photon-states", "general-bsv-driven-hhg-quantum-20260726", "high-harmonic-generation", "non-classical-light-generation", "quantum-optical-strong-field-physics", "三步模型", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "bright-squeezed-vacuum", "entangled-photon-states", "general-bsv-driven-hhg-quantum-20260726", "high-harmonic-generation", "non-classical-light-generation", "quantum-optical-strong-field-physics", "三步模型", "相位匹配", "高次谐波产生"]
 source_raw: "2024-2410.17452-recent-developments-in-the-generation-of-non-classical-and-e.md"
 growth_stage: "growing"
 confidence: 0.78
@@ -79,10 +79,6 @@ Tzallas组、Lewenstein组和Ciappina组这几年是这个领域最活跃的几�
 
 
 ## 合并自「2410.17452」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -161,5 +157,4 @@ Tzallas组、Lewenstein组和Ciappina组这几年是这个领域最活跃的几�
 - [[三步模型]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

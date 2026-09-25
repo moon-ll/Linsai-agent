@@ -2,8 +2,8 @@
 title: "MnTe 非对称共线反铁磁体的对称性与最小哈密顿量"
 type: "papers"
 created: "2026-09-17T04:50:52Z"
-updated: "2026-09-17T04:59:50Z"
-tags: ["反铁磁体", "非对称性", "自旋轨道耦合", "紧束缚模型", "第一性原理", "群表示论", "MnTe", "altermagnetism"]
+updated: "2026-09-25T15:54:01Z"
+tags: ["反铁磁体", "非对称性", "自旋轨道耦合", "紧束缚模型", "第一性原理", "群表示论", "MnTe", "交变磁体"]
 related: ["arpes", "反铁磁超快开关", "强场超快磁矩操控", "狄拉克点调控", "非平衡自旋动力学"]
 source_raw: "2025-s41535-025-00784-1-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear.md"
 growth_stage: "growing"

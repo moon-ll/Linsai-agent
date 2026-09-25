@@ -2,8 +2,8 @@
 title: "2026-2508_07213-light-wave-engineering-for-selective-polarization-"
 type: "papers"
 created: "2026-08-29T14:49:46Z"
-updated: "2026-09-25T15:42:51Z"
-tags: ["深度解析", "HHG", "能谷电子学"]
+updated: "2026-09-25T15:54:02Z"
+tags: ["深度解析", "高次谐波", "能谷电子学"]
 related: ["arpes", "固体高次谐波", "高次谐波产生"]
 source_raw: "2026-2508.07213-light-wave-engineering-for-selective-polarization-.md"
 growth_stage: "seedling"

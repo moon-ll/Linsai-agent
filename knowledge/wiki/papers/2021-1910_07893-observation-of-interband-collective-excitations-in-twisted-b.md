@@ -114,10 +114,6 @@ merged_from: ["wiki/papers/1910.07893.md", "wiki/papers/2021-1910_07893-collecti
 
 ## 合并自「1910.07893」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-moire-strong-field-probe-20260726

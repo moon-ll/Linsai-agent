@@ -103,10 +103,6 @@ merged_from: ["wiki/papers/1812.09339.md"]
 
 ## 合并自「1812.09339」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-bsv-driven-hhg-quantum-20260726

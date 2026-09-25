@@ -2,14 +2,14 @@
 title: "All-In-All-Out Pyrochlore Iridates as Noncollinear Spin-Orbit Coupled Counterparts of Altermagnets"
 type: "papers"
 created: "2026-09-15T10:53:49Z"
-updated: "2026-09-15T10:53:49Z"
-tags: ["强场超快", "烧绿石铱酸盐", "自旋轨道耦合", "altermagnet", "非共线磁序", "AIAO"]
+updated: "2026-09-25T15:54:05Z"
+tags: ["强场超快", "烧绿石铱酸盐", "自旋轨道耦合", "交变磁体", "非共线磁序", "AIAO"]
 related: ["Kramers双重态", "Weyl半金属", "交变磁体", "全进全出磁序", "赝自旋j=1/2"]
 source_raw: "2026-2606.20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi.md"
-digest_level: "abstract"
-arxiv_id: "2606.20296"
 growth_stage: "growing"
 confidence: 0.5
+digest_level: "abstract"
+arxiv_id: "2606.20296"
 auto_grown: true
 review_status: "pending"
 project_context: "NSFC-强场超快"

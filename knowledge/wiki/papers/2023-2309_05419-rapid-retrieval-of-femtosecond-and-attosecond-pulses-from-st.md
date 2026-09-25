@@ -2,9 +2,9 @@
 title: "2023-2309_05419-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st"
 type: "papers"
 created: "2026-08-29T04:01:14Z"
-updated: "2026-09-25T15:41:55Z"
+updated: "2026-09-25T15:52:03Z"
 tags: []
-related: ["FROG", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2023-2309.05419-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -71,10 +71,6 @@ merged_from: ["wiki/papers/2309.05419.md"]
 
 
 ## 合并自「2309.05419」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -145,5 +141,4 @@ merged_from: ["wiki/papers/2309.05419.md"]
 - [[瞬态吸收光谱]]
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

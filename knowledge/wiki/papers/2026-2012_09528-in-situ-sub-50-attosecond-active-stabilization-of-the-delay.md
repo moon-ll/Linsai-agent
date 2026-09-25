@@ -2,9 +2,9 @@
 title: "2026-2012_09528-in-situ-sub-50-attosecond-active-stabilization-of-the-delay"
 type: "papers"
 created: "2026-08-29T04:38:05Z"
-updated: "2026-09-25T15:41:50Z"
+updated: "2026-09-25T15:52:14Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "pump-probe", "三步模型", "固体高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "general-attosecond-streaking-20260822", "pump-probe", "三步模型", "固体高次谐波", "高次谐波产生"]
 source_raw: "2026-2012.09528-in-situ-sub-50-attosecond-active-stabilization-of-the-delay.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,10 +186,6 @@ IR 和 XUV 同时聚焦到 TOF-MBES 的灵敏区域。在激光修饰的电离�
 
 ## 合并自「2012.09528」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822
@@ -265,5 +261,4 @@ IR 和 XUV 同时聚焦到 TOF-MBES 的灵敏区域。在激光修饰的电离�
 - [[三步模型]]
 - [[固体高次谐波]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

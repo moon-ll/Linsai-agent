@@ -2,8 +2,8 @@
 title: "Engineered Graphene HHG for Polarization Tailoring — Paper Note"
 type: "papers"
 created: "2026-09-13T12:00:21Z"
-updated: "2026-09-25T15:41:57Z"
-tags: ["HHG", "graphene", "strain-engineering", "polarization-control", "strong-field", "2D-materials", "moire-probe"]
+updated: "2026-09-25T15:53:52Z"
+tags: ["高次谐波", "graphene", "strain-engineering", "polarization-control", "强场超快", "2D-materials", "moire-probe"]
 related: ["general-moire-strong-field-probe-20260726", "high-harmonic generation in solids", "polarization-tailored HHG", "strain engineering in 2D materials", "strong-field moiré probe", "twisted bilayer graphene", "固体高次谐波", "高次谐波产生"]
 source_raw: "2024-2402.02372-high-harmonic-generation-from-engineered-graphene-for-polari.md"
 growth_stage: "growing"
@@ -56,10 +56,6 @@ merged_from: ["wiki/papers/2402.02372.md"]
 
 
 ## 合并自「2402.02372」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

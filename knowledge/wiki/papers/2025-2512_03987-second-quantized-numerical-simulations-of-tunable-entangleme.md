@@ -2,9 +2,9 @@
 title: "2025-2512_03987-second-quantized-numerical-simulations-of-tunable-entangleme"
 type: "papers"
 created: "2026-09-18T04:52:07Z"
-updated: "2026-09-25T15:43:10Z"
+updated: "2026-09-25T15:52:13Z"
 tags: []
-related: ["Corkum", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "三步模型", "高次谐波产生"]
 source_raw: "2025-2512.03987-second-quantized-numerical-simulations-of-tunable-entangleme.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,10 +66,6 @@ merged_from: ["wiki/papers/2512.03987.md"]
 
 ## 合并自「2512.03987」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-bsv-driven-hhg-quantum-20260726
@@ -122,5 +118,4 @@ HHG 自 1987/1988 年在气体中被实验观测以来，已经在分子、液�
 - [[Corkum]]
 - [[三步模型]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

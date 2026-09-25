@@ -2,8 +2,8 @@
 title: "Heterodyne analysis of high-order partial waves in attosecond photoionization of helium"
 type: "papers"
 created: "2026-09-22T10:50:49Z"
-updated: "2026-09-22T10:54:40Z"
-tags: ["attosecond", "RABBITT", "partial-wave-analysis", "strong-field", "photoionization", "helium"]
+updated: "2026-09-25T15:54:01Z"
+tags: ["阿秒科学", "RABBITT", "partial-wave-analysis", "强场超快", "photoionization", "helium"]
 related: ["RABBITT", "RABBITT-HOP", "angle-resolved-phase-shift", "few-photon-ionization", "photoelectron-angular-distribution"]
 source_raw: "2025-s41467-024-55247-1-heterodyne-analysis-of-high-order-partial-waves-in-attosecon.md"
 growth_stage: "growing"

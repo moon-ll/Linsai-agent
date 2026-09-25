@@ -2,9 +2,9 @@
 title: "2010-1010_4558-transient-absorption-and-reshaping-of-ultrafast-xuv-light-by"
 type: "papers"
 created: "2026-08-29T15:33:10Z"
-updated: "2026-09-13T04:54:40Z"
+updated: "2026-09-25T15:51:59Z"
 tags: []
-related: ["pump-probe", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["pump-probe", "高次谐波产生"]
 source_raw: "2010-1010.4558-transient-absorption-and-reshaping-of-ultrafast-xuv-light-by.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,5 +135,4 @@ XUV场采用三角脉冲近似（converges to Gaussian）：I_X(t) = I_{X,0} cos
 
 - [[pump-probe]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

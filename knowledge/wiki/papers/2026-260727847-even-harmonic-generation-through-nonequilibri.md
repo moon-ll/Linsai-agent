@@ -2,8 +2,8 @@
 title: "偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）"
 type: "papers"
 created: "2026-08-15T19:44:36Z"
-updated: "2026-08-15T19:44:36Z"
-tags: ["HHG", "偶次谐波", "非平衡稳态", "SSH模型", "Lindblad主方程", "开放量子系统", "输运电流", "对称性破缺", "论文精读"]
+updated: "2026-09-25T15:54:06Z"
+tags: ["高次谐波", "偶次谐波", "非平衡稳态", "SSH模型", "Lindblad主方程", "开放量子系统", "输运电流", "对称性破缺", "论文精读"]
 related: ["HHG选择定则", "光波电子学", "固体高次谐波", "耗散动力学", "量子输运"]
 source_raw: "2026-260727847-even-harmonic-generation-through-nonequilibri.md"
 growth_stage: "growing"

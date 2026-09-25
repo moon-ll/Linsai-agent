@@ -2,9 +2,9 @@
 title: "2025-2509_10997-attosecond-time-delays-at-cooper-minima-in-valence-shell-pho"
 type: "papers"
 created: "2026-08-29T09:30:50Z"
-updated: "2026-09-25T15:42:56Z"
+updated: "2026-09-25T15:52:11Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-attosecond-streaking-20260822", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2025-2509.10997-attosecond-time-delays-at-cooper-minima-in-valence-shell-pho.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,10 +115,6 @@ merged_from: ["wiki/papers/2509.10997.md"]
 
 ## 合并自「2509.10997」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822
@@ -164,5 +160,4 @@ Cooper 极小是 20 世纪中叶发现的光电离截面近阈值深谷现象（
 - [[general-attosecond-streaking-20260822]]
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

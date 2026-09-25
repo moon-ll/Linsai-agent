@@ -2,9 +2,9 @@
 title: "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe"
 type: "papers"
 created: "2026-08-29T10:19:29Z"
-updated: "2026-09-25T15:44:36Z"
+updated: "2026-09-25T15:52:21Z"
 tags: []
-related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2026-2608.18905-remarkable-enhancement-of-high-harmonic-generation-from-supe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -29,5 +29,4 @@ updated_at: "2026-09-25T15:44:03Z"
 - [[拓扑绝缘体]]
 - [[瞬态吸收光谱]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

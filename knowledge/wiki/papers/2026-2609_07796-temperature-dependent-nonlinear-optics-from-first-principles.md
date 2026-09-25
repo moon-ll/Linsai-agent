@@ -2,9 +2,9 @@
 title: "Temperature-Dependent Nonlinear Optics from First-Principles: SHG in Few-Layers MoS2"
 type: "papers"
 created: "2026-09-17T04:53:37Z"
-updated: "2026-09-25T15:45:27Z"
+updated: "2026-09-25T15:57:58Z"
 tags: ["first-principles", "SHG", "MoS2", "temperature-dependent", "phonon-coupling", "2D-materials", "nonlinear-optics"]
-related: ["general-mos2-20260905", "pump-probe", "二次谐波产生温度标定", "声子辅助非线性光学", "少层过渡金属硫族化合物", "有限温度第一性原理"]
+related: ["general-berry-mnps3-rashba-20260816", "pump-probe", "二次谐波产生温度标定", "声子辅助非线性光学", "少层过渡金属硫族化合物", "有限温度第一性原理"]
 source_raw: "2026-2609.07796-temperature-dependent-nonlinear-optics-from-first-principles.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -64,10 +64,6 @@ merged_from: ["wiki/papers/2609.07796.md"]
 
 ## 合并自「2609.07796」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-mos2-20260905
@@ -77,7 +73,7 @@ memory 已满。我已经将核心笔记以结构化 Markdown 输出给你了（
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[general-mos2-20260905]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
 - [[二次谐波产生温度标定]]
 - [[声子辅助非线性光学]]

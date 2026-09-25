@@ -2,9 +2,9 @@
 title: "Quantum Optics of Harmonic Generation in the Strongly Driven Jaynes-Cummings-type System"
 type: "papers"
 created: "2026-09-17T10:51:17Z"
-updated: "2026-09-25T15:45:26Z"
+updated: "2026-09-25T15:52:22Z"
 tags: ["腔QED", "Jaynes-Cummings模型", "高次谐波", "强场物理", "阿秒科学", "非经典光", "量子关联", "多光子共振", "Eberly纪念"]
-related: ["key-transient-quantum-phase-optical-20260726", "transient-quantum-phase", "强场超快光学", "腔QED-强场交叉", "量子关联高次谐波", "非经典谐波辐射", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["key-transient-quantum-phase-optical-20260726", "transient-quantum-phase", "强场超快光学", "腔QED-强场交叉", "量子关联高次谐波", "非经典谐波辐射", "高次谐波产生"]
 source_raw: "2026-2609.06480-quantum-optics-of-harmonic-generation-in-the-strongly-driven.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -94,10 +94,6 @@ merged_from: ["wiki/papers/2609.06480.md"]
 
 ## 合并自「2609.06480」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### key-transient-quantum-phase-optical-20260726
@@ -160,5 +156,4 @@ I now have the full paper content. Let me compile the structured research notes.
 - [[量子关联高次谐波]]
 - [[非经典谐波辐射]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

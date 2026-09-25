@@ -2,9 +2,9 @@
 title: "条件变分自编码器生成恒星光谱——Leung & Bovy (2025) 精读笔记"
 type: "papers"
 created: "2026-09-09T10:53:34Z"
-updated: "2026-09-13T04:54:45Z"
+updated: "2026-09-25T15:52:11Z"
 tags: ["CVAE", "生成模型", "正向建模", "光谱生成", "深度学习代理模型", "NSFC-强场超快"]
-related: ["代理模型", "变分自编码器", "正向建模加速", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱生成"]
+related: ["代理模型", "变分自编码器", "正向建模加速", "瞬态吸收光谱", "高次谐波产生", "高次谐波光谱生成"]
 source_raw: "2025-2508.17059-the-use-of-conditional-variational-autoencoders-in-generatin.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -69,6 +69,5 @@ review_status: "pending"
 - [[正向建模加速]]
 - [[瞬态吸收光谱]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 - [[高次谐波光谱生成]]
 <!-- /linsai-wikilinks -->

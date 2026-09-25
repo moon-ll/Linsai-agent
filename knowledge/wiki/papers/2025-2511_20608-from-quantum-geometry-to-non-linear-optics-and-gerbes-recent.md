@@ -2,9 +2,9 @@
 title: "从量子几何到非线性光学与gerbes：拓扑能带理论的新进展"
 type: "papers"
 created: "2026-09-09T04:50:39Z"
-updated: "2026-09-25T15:43:08Z"
+updated: "2026-09-25T15:52:13Z"
 tags: ["量子几何", "拓扑能带", "非线性光学", "贝里曲率", "量子度规", "gerbes", "强场超快"]
-related: ["arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "拓扑绝缘体", "拓扑能带理论", "贝里曲率", "量子几何张量", "量子度规", "非线性光学响应", "高次谐波产生", "高次谐波产生（HHG）", "高阶几何"]
+related: ["arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "拓扑绝缘体", "拓扑能带理论", "贝里曲率", "量子几何张量", "量子度规", "非线性光学响应", "高次谐波产生", "高阶几何"]
 source_raw: "2025-2511.20608-from-quantum-geometry-to-non-linear-optics-and-gerbes-recent.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,10 +53,6 @@ merged_from: ["wiki/papers/2511.20608.md"]
 
 
 ## 合并自「2511.20608」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -165,6 +161,5 @@ $\mathcal{DD}$ 不变量能否在无序或强关联存在的情况下保持定�
 - [[量子度规]]
 - [[非线性光学响应]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 - [[高阶几何]]
 <!-- /linsai-wikilinks -->

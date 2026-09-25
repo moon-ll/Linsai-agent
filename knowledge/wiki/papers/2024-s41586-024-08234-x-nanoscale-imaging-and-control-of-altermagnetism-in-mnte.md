@@ -2,8 +2,8 @@
 title: "MnTe 中交变磁性的纳米尺度成像与调控——Nanoscale imaging and control of altermagnetism in MnTe"
 type: "papers"
 created: "2026-09-15T04:52:32Z"
-updated: "2026-09-15T04:55:52Z"
-tags: ["altermagnetism", "MnTe", "PEEM", "XMCD", "XMLD", "g-wave自旋极化", "时间反演对称性破缺", "纳米磁畴", "强场超快关联"]
+updated: "2026-09-25T15:53:55Z"
+tags: ["交变磁体", "MnTe", "PEEM", "XMCD", "XMLD", "g-wave自旋极化", "时间反演对称性破缺", "纳米磁畴", "强场超快关联"]
 related: ["X射线磁圆/线二色性", "arpes", "pump-probe", "二次谐波显微(SHG)", "交变磁性(altermagnetism)", "光发射电子显微镜(PEEM)", "时间反演对称性破缺", "超快磁光显微"]
 source_raw: "2024-s41586-024-08234-x-nanoscale-imaging-and-control-of-altermagnetism-in-mnte.md"
 growth_stage: "growing"

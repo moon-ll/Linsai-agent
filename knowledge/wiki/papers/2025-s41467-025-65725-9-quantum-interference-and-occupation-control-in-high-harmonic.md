@@ -2,9 +2,9 @@
 title: "单层WS2高次谐波产生中的量子干涉与占据控制"
 type: "papers"
 created: "2026-09-13T10:50:42Z"
-updated: "2026-09-13T10:55:07Z"
-tags: ["papers", "HHG", "TMD", "WS2", "quantum-interference", "band-occupation", "Brillouin-zone-control", "强场超快"]
-related: ["MoS2-HHG", "arpes", "general-mos2-20260905", "固体HHG相干控制", "能带占据工程", "过渡金属硫族化合物", "量子干涉调控", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:57:45Z"
+tags: ["papers", "高次谐波", "TMD", "WS2", "quantum-interference", "band-occupation", "Brillouin-zone-control", "强场超快"]
+related: ["MoS2-HHG", "arpes", "general-berry-mnps3-rashba-20260816", "固体HHG相干控制", "能带占据工程", "过渡金属硫族化合物", "量子干涉调控", "高次谐波产生"]
 source_raw: "2025-s41467-025-65725-9-quantum-interference-and-occupation-control-in-high-harmonic.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -63,11 +63,10 @@ review_status: "pending"
 
 - [[MoS2-HHG]]
 - [[arpes]]
-- [[general-mos2-20260905]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[固体HHG相干控制]]
 - [[能带占据工程]]
 - [[过渡金属硫族化合物]]
 - [[量子干涉调控]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

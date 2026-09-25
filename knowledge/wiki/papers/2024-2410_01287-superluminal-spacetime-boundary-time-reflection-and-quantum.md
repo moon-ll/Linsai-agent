@@ -2,9 +2,9 @@
 title: "2024-2410_01287-superluminal-spacetime-boundary-time-reflection-and-quantum"
 type: "papers"
 created: "2026-08-29T11:57:51Z"
-updated: "2026-09-13T04:54:43Z"
+updated: "2026-09-25T15:52:05Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["高次谐波产生"]
 source_raw: "2024-2410.01287-superluminal-spacetime-boundary-time-reflection-and-quantum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,5 +99,4 @@ $$\langle \mathcal{N}_k \rangle = \langle 0|e^{iH_{int}t}a_k^\dagger a_k e^{-iH_
 ## 关联概念
 
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

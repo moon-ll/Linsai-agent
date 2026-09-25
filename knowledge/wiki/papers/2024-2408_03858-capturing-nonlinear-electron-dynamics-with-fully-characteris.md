@@ -2,8 +2,8 @@
 title: "Capturing Nonlinear Electron Dynamics with Fully Characterised Attosecond X-ray Pulses"
 type: "papers"
 created: "2026-09-22T10:51:38Z"
-updated: "2026-09-25T15:42:09Z"
-tags: ["attosecond", "XFEL", "angular-streaking", "pulse-characterization", "core-ionization", "nonlinear-electron-dynamics"]
+updated: "2026-09-25T15:53:53Z"
+tags: ["阿秒科学", "XFEL", "angular-streaking", "pulse-characterization", "core-ionization", "nonlinear-electron-dynamics"]
 related: ["European XFEL SQS", "K-shell ionization", "X-ray pulse characterization", "attosecond streaking", "double core hole", "general-attosecond-streaking-20260822"]
 source_raw: "2024-2408.03858-capturing-nonlinear-electron-dynamics-with-fully-characteris.md"
 growth_stage: "growing"
@@ -51,10 +51,6 @@ merged_from: ["wiki/papers/2408.03858.md"]
 
 
 ## 合并自「2408.03858」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

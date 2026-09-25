@@ -2,8 +2,8 @@
 title: "HHG的超越半经典发射体动力学：强场量子光学Heisenberg图景方法"
 type: "papers"
 created: "2026-09-12T10:53:25Z"
-updated: "2026-09-12T10:56:06Z"
-tags: ["HHG", "量子光学", "Heisenberg图景", "强场物理", "光子统计", "压缩态", "BSV驱动HHG"]
+updated: "2026-09-25T15:53:59Z"
+tags: ["高次谐波", "量子光学", "Heisenberg图景", "强场物理", "光子统计", "压缩态", "BSV驱动HHG"]
 related: ["BSV-driven HHG", "光子统计演化", "多发射体耦合", "强场HHG量子理论", "相位匹配", "超越半经典模型"]
 source_raw: "2025-2512.14174-high-order-harmonic-generation-with-beyond-semiclassical-emi.md"
 growth_stage: "growing"

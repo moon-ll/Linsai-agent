@@ -2,9 +2,9 @@
 title: "电子-电子关联对阿秒单电离动力学的影响（Fröbel et al., 2020）"
 type: "papers"
 created: "2026-08-28T12:41:37Z"
-updated: "2026-09-25T15:44:23Z"
-tags: ["attosecond", "electron-correlation", "strong-field-ionization", "multi-electron", "streaking", "TDSE"]
-related: ["2017-1710_02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att", "COLTRIMS", "FROG", "attosecond-streaking", "electron-correlation", "general-attosecond-streaking-20260822", "multi-electron-TDSE", "pump-probe", "strong-field-approximation", "time-delay", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:53:51Z"
+tags: ["阿秒科学", "electron-correlation", "strong-field-ionization", "multi-electron", "streaking", "TDSE"]
+related: ["2017-1710_02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att", "COLTRIMS", "FROG", "attosecond-streaking", "electron-correlation", "general-attosecond-streaking-20260822", "multi-electron-TDSE", "pump-probe", "strong-field-approximation", "time-delay", "相位匹配", "高次谐波产生"]
 source_raw: "2020-2002.11633-the-impact-of-electron-electron-correlation-in-ultrafast-att.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -86,10 +86,6 @@ arXiv:2002.11633 | Fröbel et al., 2020
 
 ## 合并自「2002.11633」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822
@@ -157,5 +153,4 @@ arXiv:2002.11633 | Fröbel et al., 2020
 - [[time-delay]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

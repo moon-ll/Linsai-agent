@@ -2,8 +2,8 @@
 title: "Altermagnets and beyond: Nodal magnetically-ordered phases"
 type: "papers"
 created: "2026-09-14T10:56:50Z"
-updated: "2026-09-25T15:42:12Z"
-tags: ["altermagnet", "spin-group-theory", "nodal-semimetal", "magnetic-symmetry", "non-collinear-order"]
+updated: "2026-09-25T15:53:53Z"
+tags: ["交变磁体", "spin-group-theory", "nodal-semimetal", "magnetic-symmetry", "non-collinear-order"]
 related: ["altermagnetism", "arpes", "nodal band structure", "spin group classification", "strong-field THz spectroscopy", "ultrafast spin dynamics", "高次谐波产生"]
 source_raw: "2024-2409.10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases.md"
 growth_stage: "growing"
@@ -53,10 +53,6 @@ merged_from: ["wiki/papers/2409.10034.md"]
 
 
 ## 合并自「2409.10034」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 

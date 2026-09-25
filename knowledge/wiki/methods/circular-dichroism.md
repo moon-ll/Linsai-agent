@@ -2,9 +2,9 @@
 title: "circular-dichroism"
 type: "methods"
 created: "2026-09-12T06:40:34Z"
-updated: "2026-09-20T10:57:08Z"
-tags: ["方法学", "#type/method"]
-related: ["2607.08829", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:54:11Z"
+tags: ["方法学", "type/method"]
+related: ["2607.08829", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.5
@@ -42,5 +42,4 @@ aliases: ["circular dichroism", "CD spectroscopy", "圆二色", "圆二色谱", 
 
 - [[2607.08829]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

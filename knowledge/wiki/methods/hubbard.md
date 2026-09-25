@@ -2,8 +2,8 @@
 title: "双位点DFT+U（阳离子+阴离子Hubbard修正）"
 type: "methods"
 created: "2026-09-18T23:21:54Z"
-updated: "2026-09-19T04:56:12Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:12Z"
+tags: ["方法学", "type/method"]
 related: ["2411.10790", "2411.19357"]
 source_raw: ""
 growth_stage: "seedling"

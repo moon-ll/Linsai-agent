@@ -67,10 +67,6 @@ Ambient Diffusion 系列工作的核心承诺是：**即便训练数据本身被
 
 ## 合并自「2506.10038」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### key-transient-quantum-phase-optical-20260726

@@ -2,8 +2,8 @@
 title: "2026-2407_19609-attosecond-transient-grating-spectroscopy-with-nea"
 type: "papers"
 created: "2026-08-29T17:36:56Z"
-updated: "2026-09-25T15:42:08Z"
-tags: ["深度解析", "HHG", "阿秒科学"]
+updated: "2026-09-25T15:54:01Z"
+tags: ["深度解析", "高次谐波", "阿秒科学"]
 related: ["固体高次谐波", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2026-2407.19609-attosecond-transient-grating-spectroscopy-with-nea.md"
 growth_stage: "seedling"

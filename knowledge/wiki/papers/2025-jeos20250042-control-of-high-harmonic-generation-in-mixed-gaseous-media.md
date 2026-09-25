@@ -2,9 +2,9 @@
 title: "2025-jeos20250042-control-of-high-harmonic-generation-in-mixed-gaseous-media"
 type: "papers"
 created: "2026-09-19T04:51:21Z"
-updated: "2026-09-19T04:56:17Z"
+updated: "2026-09-25T15:52:14Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-quantum-geometry-inversion-20260726", "相位匹配", "高次谐波产生"]
 source_raw: "2025-jeos20250042-control-of-high-harmonic-generation-in-mixed-gaseous-media.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -67,5 +67,4 @@ digest_level: "abstract"
 - [[general-quantum-geometry-inversion-20260726]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

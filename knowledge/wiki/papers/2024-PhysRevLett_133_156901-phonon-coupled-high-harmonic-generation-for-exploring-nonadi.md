@@ -2,9 +2,9 @@
 title: "声子耦合高次谐波生成探测非绝热电子-声子相互作用"
 type: "papers"
 created: "2026-09-13T10:50:11Z"
-updated: "2026-09-13T10:55:07Z"
+updated: "2026-09-25T15:57:35Z"
 tags: ["高次谐波", "声子耦合", "非绝热动力学", "MoS2", "强场超快", "NSFC-强场超快"]
-related: ["arpes", "general-mos2-20260905", "monolayer MoS2 HHG", "nonadiabatic electron-phonon coupling", "phonon-coupled HHG", "强场超快光学"]
+related: ["arpes", "general-berry-mnps3-rashba-20260816", "monolayer MoS2 HHG", "nonadiabatic electron-phonon coupling", "phonon-coupled HHG", "强场超快光学"]
 source_raw: "2024-PhysRevLett.133.156901-phonon-coupled-high-harmonic-generation-for-exploring-nonadi.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -54,7 +54,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[arpes]]
-- [[general-mos2-20260905]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[monolayer MoS2 HHG]]
 - [[nonadiabatic electron-phonon coupling]]
 - [[phonon-coupled HHG]]

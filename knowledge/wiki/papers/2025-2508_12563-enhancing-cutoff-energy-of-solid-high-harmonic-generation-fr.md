@@ -2,9 +2,9 @@
 title: "2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr"
 type: "papers"
 created: "2026-08-29T05:42:55Z"
-updated: "2026-09-25T15:42:52Z"
+updated: "2026-09-25T15:52:11Z"
 tags: []
-related: ["general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2025-2508.12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,10 +115,6 @@ HHG是阿秒科学的基石，可产生孤立阿秒脉冲（IAP）用于探测�
 
 ## 合并自「2508.12563」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-bsv-driven-hhg-quantum-20260726
@@ -170,5 +166,4 @@ HHG是阿秒科学的基石，可产生孤立阿秒脉冲（IAP）用于探测�
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

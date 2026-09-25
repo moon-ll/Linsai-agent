@@ -664,11 +664,25 @@ def run_reflection_kb_merge_duplicates(state: Dict[str, Any], job: Dict[str, Any
     """重复 wiki 页合并执行器入口：调 kb_merger，周限 MAX_PAIRS_PER_WEEK 对。
 
     LLM 失败的单对自动跳过（merger 内部保证），不影响其余对。
+    v6.10.52: 前置确定性论文双世代去重（merge_paper_generations，零 LLM、
+    引用自动改写）——蒸馏管线持续产出裸 id 新页与既有 slug 页并存，
+    一次性手术清完（514 组）后若不挂链，重复会重新积累（实测当日
+    即新增 7 组）。概念对合并（LLM 融合）仍走原 run_merge 周限量。
     """
     _ensure_reflection_dir()
     try:
-        from kb_merger import run_merge
+        from kb_merger import merge_paper_generations, run_merge
+        dedup = merge_paper_generations(dry_run=dry_run)
         merged = run_merge(max_pairs=5, dry_run=dry_run)
-        return {"success": True, "merge": merged}
+        return {
+            "success": True,
+            "merge": merged,
+            "paper_dedup": {
+                "groups": dedup.get("groups_detected", 0),
+                "merged": dedup.get("merged", 0),
+                "failed": dedup.get("failed", 0),
+                "refs_rewritten": dedup.get("refs_rewritten", 0),
+            },
+        }
     except Exception as e:
         return {"success": False, "error": str(e)}

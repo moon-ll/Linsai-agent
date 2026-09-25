@@ -2,8 +2,8 @@
 title: "Observation of a giant band splitting in altermagnetic MnTe — 论文精读笔记"
 type: "papers"
 created: "2026-09-15T04:51:39Z"
-updated: "2026-09-15T04:55:52Z"
-tags: ["altermagnetism", "MnTe", "ARPES", "band-splitting", "spin-group-symmetry", "non-relativistic", "相关材料", "强场超快光学-潜在靶材"]
+updated: "2026-09-25T15:53:54Z"
+tags: ["交变磁体", "MnTe", "ARPES", "band-splitting", "spin-group-symmetry", "non-relativistic", "相关材料", "强场超快光学-潜在靶材"]
 related: ["arpes", "hex-MnTe", "交变磁性 (altermagnetism)", "强场驱动的自旋/能带动力学", "自旋群对称性破缺", "角分辨光电子能谱 (ARPES)", "非相对论自旋分裂"]
 source_raw: "2024-PhysRevB.109.115102-observation-of-a-giant-band-splitting-in-altermagnetic-mnte.md"
 growth_stage: "growing"

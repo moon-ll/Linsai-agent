@@ -2,9 +2,9 @@
 title: "DBR 腔增强 2D 材料高次谐波产生"
 type: "papers"
 created: "2026-09-13T10:52:58Z"
-updated: "2026-09-13T10:55:07Z"
-tags: ["HHG", "2D材料", "分布式布拉格反射镜", "attosecond", "腔增强", "强场超快"]
-related: ["MoS2", "general-mos2-20260905", "二维材料", "分布式布拉格反射腔", "相位匹配", "阿秒光子学", "高次谐波产生"]
+updated: "2026-09-25T15:57:44Z"
+tags: ["高次谐波", "2D材料", "分布式布拉格反射镜", "阿秒科学", "腔增强", "强场超快"]
+related: ["MoS2", "general-berry-mnps3-rashba-20260816", "二维材料", "分布式布拉格反射腔", "相位匹配", "阿秒光子学", "高次谐波产生"]
 source_raw: "2025-doi-10-1063-5-0266306-enhancement-of-high-harmonic-generation-from-2d-materials-by.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -56,7 +56,7 @@ HUST 的陆培祥组又把微腔-物质耦合的思路搬到了 2D 材料的 HHG
 ## 关联概念
 
 - [[MoS2]]
-- [[general-mos2-20260905]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[二维材料]]
 - [[分布式布拉格反射腔]]
 - [[相位匹配]]

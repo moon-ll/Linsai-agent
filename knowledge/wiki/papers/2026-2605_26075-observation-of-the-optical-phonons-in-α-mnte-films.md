@@ -2,9 +2,9 @@
 title: "2026-2605_26075-observation-of-the-optical-phonons-in-α-mnte-films"
 type: "papers"
 created: "2026-08-29T12:04:21Z"
-updated: "2026-09-13T04:54:49Z"
+updated: "2026-09-25T15:52:18Z"
 tags: []
-related: ["arpes", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "高次谐波产生"]
 source_raw: "2026-2605.26075-observation-of-the-optical-phonons-in-α-mnte-films.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,5 +66,4 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

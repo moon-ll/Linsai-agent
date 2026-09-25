@@ -2,8 +2,8 @@
 title: "Lifshitz–Kosevich 分析与有效质量提取"
 type: "methods"
 created: "2026-09-18T23:21:39Z"
-updated: "2026-09-25T15:44:09Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:12Z"
+tags: ["方法学", "type/method"]
 related: ["2025-2509_21303-topological-nontrivial-berry-phase-in-altermagnet-crsb", "2026-2601_19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by"]
 source_raw: ""
 growth_stage: "mature"

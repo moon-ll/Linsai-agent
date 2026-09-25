@@ -2,9 +2,9 @@
 title: "BSV驱动高次谐波产生中的传播效应——传播框架、相干长度极限与超Poisson光子统计保持"
 type: "papers"
 created: "2026-09-13T04:50:47Z"
-updated: "2026-09-13T04:54:50Z"
-tags: ["high-harmonic-generation", "bright-squeezed-vacuum", "quantum-light-sources", "propagation-effects", "strong-field-physics", "photon-statistics", "coherence-length"]
-related: ["BSV-HHG", "Lewenstein模型", "general-quantum-geometry-inversion-20260726", "全量子传播框架", "电离损耗", "相位匹配", "超Poisson光子统计", "量子几何反演", "量子增强光谱", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-09-25T15:54:08Z"
+tags: ["高次谐波", "bright-squeezed-vacuum", "quantum-light-sources", "propagation-effects", "strong-field-physics", "photon-statistics", "coherence-length"]
+related: ["BSV-HHG", "Lewenstein模型", "general-quantum-geometry-inversion-20260726", "全量子传播框架", "电离损耗", "相位匹配", "超Poisson光子统计", "量子几何反演", "量子增强光谱", "高次谐波产生"]
 source_raw: "2026-s41467-026-75173-8-propagation-effects-in-high-harmonic-generation-media-driven.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -80,5 +80,4 @@ review_status: "pending"
 - [[量子几何反演]]
 - [[量子增强光谱]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2510_12344-two-dimensional-altermagnetism-in-epitaxial-crsb-ultrathin-f"
 type: "papers"
 created: "2026-08-29T08:46:51Z"
-updated: "2026-09-25T15:43:01Z"
+updated: "2026-09-25T15:52:12Z"
 tags: []
-related: ["arpes", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "高次谐波产生"]
 source_raw: "2025-2510.12344-two-dimensional-altermagnetism-in-epitaxial-crsb-ultrathin-f.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,10 +77,6 @@ merged_from: ["wiki/papers/2510.12344.md"]
 
 ## 合并自「2510.12344」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-order-parameter-ultrafast-readout-20260727
@@ -138,5 +134,4 @@ merged_from: ["wiki/papers/2510.12344.md"]
 
 - [[arpes]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

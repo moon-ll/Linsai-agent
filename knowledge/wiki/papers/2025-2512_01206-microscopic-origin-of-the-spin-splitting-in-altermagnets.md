@@ -2,9 +2,9 @@
 title: "2025-2512_01206-microscopic-origin-of-the-spin-splitting-in-altermagnets"
 type: "papers"
 created: "2026-08-29T11:39:19Z"
-updated: "2026-09-13T04:54:46Z"
+updated: "2026-09-25T15:52:13Z"
 tags: []
-related: ["arpes", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "高次谐波产生"]
 source_raw: "2025-2512.01206-microscopic-origin-of-the-spin-splitting-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,5 +143,4 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

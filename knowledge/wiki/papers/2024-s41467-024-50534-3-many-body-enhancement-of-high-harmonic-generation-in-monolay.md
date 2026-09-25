@@ -2,9 +2,9 @@
 title: "Many-body enhancement of high-harmonic generation in monolayer MoS2"
 type: "papers"
 created: "2026-09-13T04:53:42Z"
-updated: "2026-09-13T04:54:43Z"
-tags: ["papers", "HHG", "2D-materials", "MoS2", "TD-aGW", "many-body", "Berry-curvature", "exciton", "strong-field"]
-related: ["Berry curvature", "GW approximation", "ab initio strong-field simulation", "arpes", "excitonic effects", "general-mos2-20260905", "high-harmonic generation", "monolayer TMDC", "non-equilibrium Green's function", "高次谐波产生"]
+updated: "2026-09-25T15:57:35Z"
+tags: ["papers", "高次谐波", "2D-materials", "MoS2", "TD-aGW", "many-body", "Berry曲率", "exciton", "强场超快"]
+related: ["Berry curvature", "GW approximation", "ab initio strong-field simulation", "arpes", "excitonic effects", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "monolayer TMDC", "non-equilibrium Green's function", "高次谐波产生"]
 source_raw: "2024-s41467-024-50534-3-many-body-enhancement-of-high-harmonic-generation-in-monolay.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -79,7 +79,7 @@ Lee, Yue, Gaarde, Chan & Qiu (2024), Nature Communications, s41467-024-50534-3.
 - [[ab initio strong-field simulation]]
 - [[arpes]]
 - [[excitonic effects]]
-- [[general-mos2-20260905]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[high-harmonic generation]]
 - [[monolayer TMDC]]
 - [[non-equilibrium Green's function]]

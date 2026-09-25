@@ -2,9 +2,9 @@
 title: "2025-2507_18019-occupation-driven-emission-asynchronous-as-a-fundamental-con"
 type: "papers"
 created: "2026-08-29T11:13:48Z"
-updated: "2026-09-25T15:42:47Z"
+updated: "2026-09-25T15:52:10Z"
 tags: []
-related: ["arpes", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2025-2507.18019-occupation-driven-emission-asynchronous-as-a-fundamental-con.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -74,10 +74,6 @@ merged_from: ["wiki/papers/2507.18019.md"]
 
 
 ## 合并自「2507.18019」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -163,5 +159,4 @@ merged_from: ["wiki/papers/2507.18019.md"]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

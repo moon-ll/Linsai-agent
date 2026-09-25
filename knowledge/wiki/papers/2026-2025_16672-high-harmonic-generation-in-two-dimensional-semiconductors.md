@@ -2,9 +2,9 @@
 title: "High-harmonic generation in two-dimensional semiconductors"
 type: "papers"
 created: "2026-09-17T04:55:52Z"
-updated: "2026-09-25T15:44:28Z"
+updated: "2026-09-25T15:57:45Z"
 tags: ["高次谐波产生", "二维半导体", "TMDC", "综述", "深紫外", "谐波增强"]
-related: ["2025-2506_14215-isostructural-electronic-transition-in-mos2-probed-by-solid", "DBR谐振腔增强", "HHG", "MoS2", "arpes", "general-mos2-20260905", "三步模型", "光致掺杂", "固体高次谐波", "多体效应", "强场超快光学", "相位匹配", "高次谐波产生"]
+related: ["2025-2506_14215-isostructural-electronic-transition-in-mos2-probed-by-solid", "DBR谐振腔增强", "HHG", "MoS2", "arpes", "general-berry-mnps3-rashba-20260816", "三步模型", "光致掺杂", "固体高次谐波", "多体效应", "强场超快光学", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2025.16672-high-harmonic-generation-in-two-dimensional-semiconductors.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -57,10 +57,6 @@ merged_from: ["wiki/papers/2025.16672.md"]
 
 
 ## 合并自「2025.16672」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -119,7 +115,7 @@ I have comprehensive information. Now I'll provide the structured notes for this
 - [[HHG]]
 - [[MoS2]]
 - [[arpes]]
-- [[general-mos2-20260905]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[三步模型]]
 - [[光致掺杂]]
 - [[固体高次谐波]]

@@ -2,8 +2,8 @@
 title: "A unified perspective of high-harmonic generation in gases and solids"
 type: "papers"
 created: "2026-09-07T10:50:56Z"
-updated: "2026-09-25T15:44:27Z"
-tags: ["HHG", "强场超快", "气体HHG", "固体HHG", "统一框架", "带内-带间机制"]
+updated: "2026-09-25T15:53:59Z"
+tags: ["高次谐波", "强场超快", "气体HHG", "固体HHG", "统一框架", "带内-带间机制"]
 related: ["2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res", "Lewenstein模型", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "带内电流", "带间极化", "强场近似", "相位匹配", "量子光学表述", "高次谐波产生"]
 source_raw: "2025-2508.14212-a-unified-perspective-of-high-harmonic-generation-in-gases-a.md"
 growth_stage: "growing"

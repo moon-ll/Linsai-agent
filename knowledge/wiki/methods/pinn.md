@@ -2,8 +2,8 @@
 title: "物理信息神经网络（PINN）"
 type: "methods"
 created: "2026-09-12T14:00:31Z"
-updated: "2026-09-19T04:56:12Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:13Z"
+tags: ["方法学", "type/method"]
 related: ["2025-agupubs2025JH000758-a-comparative-study-of-physics-informed-and-data-driven-neur"]
 source_raw: ""
 growth_stage: "mature"

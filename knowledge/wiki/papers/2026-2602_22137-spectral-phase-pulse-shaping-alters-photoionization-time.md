@@ -119,10 +119,6 @@ Fifth-order 脉冲（$\phi_5 = 5000$ a.u.）→ streaking shift = +1.24 a.u.
 
 ## 合并自「2602.22137」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822

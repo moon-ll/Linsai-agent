@@ -156,10 +156,6 @@ $$S_{2q}(\tau) = S_0 + A\cos[2\omega_0\tau + \phi]$$
 
 ## 合并自「2504.08448」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-attosecond-streaking-20260822

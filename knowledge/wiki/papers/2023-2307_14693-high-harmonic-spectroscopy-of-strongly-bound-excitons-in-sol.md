@@ -2,9 +2,9 @@
 title: "2023-2307_14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol"
 type: "papers"
 created: "2026-08-29T18:04:31Z"
-updated: "2026-09-25T15:41:54Z"
+updated: "2026-09-25T15:52:02Z"
 tags: []
-related: ["general-bsv-driven-hhg-quantum-20260726", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "高次谐波产生"]
 source_raw: "2023-2307.14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,5 +113,4 @@ merged_from: ["wiki/papers/2307.14693.md"]
 
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

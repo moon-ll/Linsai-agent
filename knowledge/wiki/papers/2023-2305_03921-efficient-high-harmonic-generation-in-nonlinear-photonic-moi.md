@@ -2,9 +2,9 @@
 title: "2023-2305_03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi"
 type: "papers"
 created: "2026-08-29T11:51:19Z"
-updated: "2026-09-13T04:54:42Z"
+updated: "2026-09-25T15:52:02Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-moire-strong-field-probe-20260726", "相位匹配", "高次谐波产生"]
 source_raw: "2023-2305.03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,5 +102,4 @@ digest_level: "fulltext"
 - [[general-moire-strong-field-probe-20260726]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

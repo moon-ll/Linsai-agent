@@ -2,9 +2,9 @@
 title: "2026-260723652-carrier-envelope-phase-control-of-orbital-ang"
 type: "papers"
 created: "2026-08-29T12:46:27Z"
-updated: "2026-09-25T15:44:34Z"
+updated: "2026-09-25T15:52:19Z"
 tags: []
-related: ["CEP调控固体高次谐波的轨道角动量", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["CEP调控固体高次谐波的轨道角动量", "高次谐波产生"]
 source_raw: "2026-260723652-carrier-envelope-phase-control-of-orbital-ang.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -161,5 +161,4 @@ CEP作为sub-cycle电子动力学的探针，可以用来研究强场下的量�
 
 - [[CEP调控固体高次谐波的轨道角动量]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

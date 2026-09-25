@@ -2,9 +2,9 @@
 title: "2025-2510_04259-unleashing-hhg-efficiency-the-role-of-driving-pulse-duration"
 type: "papers"
 created: "2026-08-29T11:33:15Z"
-updated: "2026-09-25T15:43:01Z"
+updated: "2026-09-25T15:52:12Z"
 tags: []
-related: ["相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["相位匹配", "高次谐波产生"]
 source_raw: "2025-2510.04259-unleashing-hhg-efficiency-the-role-of-driving-pulse-duration.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -107,10 +107,6 @@ HHG 是产生紧凑型 XUV 与软 X 射线光源的关键技术，在物理、�
 
 ## 合并自「2510.04259」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-new-idea-20260822
@@ -155,5 +151,4 @@ HHG 是紧凑型高亮度 XUV/软 X-ray 相干光源的核心技术，其亮度�
 
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

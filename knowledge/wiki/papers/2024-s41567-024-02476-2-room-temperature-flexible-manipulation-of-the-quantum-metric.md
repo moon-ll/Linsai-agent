@@ -2,9 +2,9 @@
 title: "Mn3Sn/Pt中室温量子度规结构柔性调控——拓扑手性反铁磁异质结中的二阶Hall效应"
 type: "papers"
 created: "2026-09-12T10:55:30Z"
-updated: "2026-09-13T04:54:43Z"
+updated: "2026-09-25T15:52:07Z"
 tags: ["量子几何", "量子度规", "拓扑反铁磁", "Mn3Sn", "二阶Hall效应", "自旋纹理", "室温量子调控", "强场超快关联"]
-related: ["general-quantum-geometry-inversion-20260726", "interfacial spin texture", "nonlinear Hall effect", "quantum metric", "time-reversal-odd transport", "topological chiral antiferromagnet", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-quantum-geometry-inversion-20260726", "interfacial spin texture", "nonlinear Hall effect", "quantum metric", "time-reversal-odd transport", "topological chiral antiferromagnet", "高次谐波产生"]
 source_raw: "2024-s41567-024-02476-2-room-temperature-flexible-manipulation-of-the-quantum-metric.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -67,5 +67,4 @@ review_status: "pending"
 - [[time-reversal-odd transport]]
 - [[topological chiral antiferromagnet]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-08-29T03:04:17Z"
-updated: "2026-09-25T15:44:31Z"
+updated: "2026-09-25T15:52:17Z"
 tags: []
-related: ["2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids", "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s", "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter", "2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "COLTRIMS", "FROG", "激发态原子HHG后压缩态光的产生", "相位匹配", "论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids", "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s", "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter", "2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "COLTRIMS", "FROG", "激发态原子HHG后压缩态光的产生", "相位匹配", "论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）", "高次谐波产生"]
 source_raw: "2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,10 +109,6 @@ merged_from: ["wiki/papers/2604.06703.md"]
 
 
 ## 合并自「2604.06703」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -268,5 +264,4 @@ I now have comprehensive information. Let me compile the structured notes.
 - [[相位匹配]]
 - [[论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

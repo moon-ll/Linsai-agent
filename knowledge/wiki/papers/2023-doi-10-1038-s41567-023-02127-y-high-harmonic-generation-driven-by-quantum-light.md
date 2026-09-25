@@ -2,9 +2,9 @@
 title: "量子光驱动的高次谐波产生"
 type: "papers"
 created: "2026-09-07T04:51:53Z"
-updated: "2026-09-13T04:54:42Z"
+updated: "2026-09-25T15:52:03Z"
 tags: ["高次谐波", "量子光", "强场物理", "超快光学", "理论框架"]
-related: ["HHG微观机制", "general-quantum-geometry-inversion-20260726", "pump-probe", "光场量子态工程", "强场量子电动力学", "量子光场与物质相互作用", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["HHG微观机制", "general-quantum-geometry-inversion-20260726", "pump-probe", "光场量子态工程", "强场量子电动力学", "量子光场与物质相互作用", "高次谐波产生"]
 source_raw: "2023-doi-10-1038-s41567-023-02127-y-high-harmonic-generation-driven-by-quantum-light.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -65,5 +65,4 @@ review_status: "pending"
 - [[强场量子电动力学]]
 - [[量子光场与物质相互作用]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "双色泵浦与激光啁啾对MoS2纳米片（掺Ni量子点与碳纳米管）共振谐波的影响"
 type: "papers"
 created: "2026-09-17T04:56:07Z"
-updated: "2026-09-17T04:59:50Z"
-tags: ["papers", "high-harmonic-generation", "MoS2", "two-color-pump", "laser-chirp", "resonant-harmonic", "quantum-dots", "碳纳米管", "强场超快"]
-related: ["MoS2等离子体谐波", "Ni量子点掺杂", "general-mos2-20260905", "共振增强谐波", "双色场驱动HHG", "啾调控", "高次谐波产生"]
+updated: "2026-09-25T15:57:44Z"
+tags: ["papers", "高次谐波", "MoS2", "two-color-pump", "laser-chirp", "resonant-harmonic", "quantum-dots", "碳纳米管", "强场超快"]
+related: ["MoS2等离子体谐波", "Ni量子点掺杂", "general-berry-mnps3-rashba-20260816", "共振增强谐波", "双色场驱动HHG", "啾调控", "高次谐波产生"]
 source_raw: "2025-s11082-025-08339-1-influence-of-two-color-pump-and-laser-chirp-on-resonant-harm.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -58,7 +58,7 @@ review_status: "pending"
 
 - [[MoS2等离子体谐波]]
 - [[Ni量子点掺杂]]
-- [[general-mos2-20260905]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[共振增强谐波]]
 - [[双色场驱动HHG]]
 - [[啾调控]]

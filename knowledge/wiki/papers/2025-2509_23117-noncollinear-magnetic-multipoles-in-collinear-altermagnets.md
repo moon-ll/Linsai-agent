@@ -2,13 +2,13 @@
 title: "共线交变磁体中的非共线磁多极子"
 type: "papers"
 created: "2026-09-16T04:50:22Z"
-updated: "2026-09-16T04:50:22Z"
-tags: ["altermagnet", "magnetic-multipoles", "group-theory", "DFT", "MnF2", "CrSb", "high-order-multipoles", "ultrafast-probe-candidate"]
+updated: "2026-09-25T15:53:59Z"
+tags: ["交变磁体", "magnetic-multipoles", "group-theory", "DFT", "MnF2", "CrSb", "high-order-multipoles", "ultrafast-probe-candidate"]
 related: ["HHG-in-magnets", "altermagnetism", "dotriacontapole", "magnetic-octupole", "symmetry-breaking-dynamics", "time-resolved-magneto-optics"]
 source_raw: "2025-2509.23117-noncollinear-magnetic-multipoles-in-collinear-altermagnets.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---

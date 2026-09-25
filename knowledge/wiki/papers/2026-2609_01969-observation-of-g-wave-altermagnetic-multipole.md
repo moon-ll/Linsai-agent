@@ -62,10 +62,6 @@ merged_from: ["wiki/papers/2609.01969.md"]
 
 ## 合并自「2609.01969」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-order-parameter-ultrafast-readout-20260727

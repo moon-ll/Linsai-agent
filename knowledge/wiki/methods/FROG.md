@@ -2,8 +2,8 @@
 title: "FROG"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-19T04:56:11Z"
-tags: ["表征方法", "阿秒", "频率分辨", "#type/method", "#topic/HHG", "#status/mature"]
+updated: "2026-09-25T15:54:10Z"
+tags: ["表征方法", "阿秒", "频率分辨", "type/method", "topic/HHG", "status/mature"]
 related: ["2312.14174", "2410.10189", "RABBITT"]
 source_raw: ""
 growth_stage: "mature"

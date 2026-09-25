@@ -2,9 +2,9 @@
 title: "2021-2408_09364-high-order-harmonic-generation-from-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-18T04:50:58Z"
-updated: "2026-09-25T15:44:23Z"
+updated: "2026-09-25T15:52:01Z"
 tags: []
-related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "general-moire-strong-field-probe-20260726", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "general-moire-strong-field-probe-20260726", "高次谐波产生"]
 source_raw: "2021-2408.09364-high-order-harmonic-generation-from-twisted-bilayer-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,10 +62,6 @@ merged_from: ["wiki/papers/2408.09364.md"]
 
 ## 合并自「2408.09364」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-moire-strong-field-probe-20260726
@@ -106,5 +102,4 @@ memory 已满。先用一条更紧凑的批量替换，将这一关键教训写�
 - [[2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

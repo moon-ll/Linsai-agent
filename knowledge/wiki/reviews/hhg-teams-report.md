@@ -2,8 +2,8 @@
 title: "HHG 光谱学关键研究团队"
 type: "reviews"
 created: "2026-05-19T00:00:00Z"
-updated: "2026-09-12T04:55:48Z"
-tags: ["HHG", "综述", "人物", "#type/report", "#topic/HHG", "#status/mature"]
+updated: "2026-09-25T15:54:17Z"
+tags: ["高次谐波", "综述", "人物", "type/report", "topic/HHG", "status/mature"]
 related: ["Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "COLTRIMS", "Corkum", "Krausz", "LHuillier", "RABBITT", "Roadmap on Attosecond Science", "VMI", "三步模型", "截止定律", "相位匹配", "瞬态吸收光谱"]
 source_raw: ""
 growth_stage: "mature"

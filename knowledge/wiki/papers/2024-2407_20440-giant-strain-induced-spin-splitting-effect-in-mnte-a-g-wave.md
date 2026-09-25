@@ -2,9 +2,9 @@
 title: "MnTe 中巨应变诱导自旋劈裂效应——g 波交变磁半导体的关键读出机制"
 type: "papers"
 created: "2026-09-17T04:51:10Z"
-updated: "2026-09-25T15:42:08Z"
+updated: "2026-09-25T15:52:05Z"
 tags: ["交变磁体", "MnTe", "自旋劈裂", "应变调控", "g波对称性", "强场超快读出", "PRL"]
-related: ["arpes", "g-wave altermagnet", "order-parameter ultrafast readout", "价带顶 A 点 SOC 哈密顿量", "弹性应变工程", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "g-wave altermagnet", "order-parameter ultrafast readout", "价带顶 A 点 SOC 哈密顿量", "弹性应变工程", "高次谐波产生"]
 source_raw: "2024-2407.20440-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -66,10 +66,6 @@ merged_from: ["wiki/papers/2407.20440.md"]
 
 
 ## 合并自「2407.20440」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -146,5 +142,4 @@ I have enough content to write the structured notes. Let me compile them now.
 - [[价带顶 A 点 SOC 哈密顿量]]
 - [[弹性应变工程]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

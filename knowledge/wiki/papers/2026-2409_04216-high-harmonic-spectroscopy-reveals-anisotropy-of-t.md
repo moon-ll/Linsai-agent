@@ -2,9 +2,9 @@
 title: "2026-2409_04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t"
 type: "papers"
 created: "2026-08-29T14:41:37Z"
-updated: "2026-09-25T15:44:29Z"
+updated: "2026-09-25T15:52:15Z"
 tags: []
-related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "High harmonic spectroscopy reveals anisotropy of the Mott to Charge-Density-Wave phase transition in TiSe$_2$", "arpes", "固体高次谐波", "固体高次谐波产生", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "High harmonic spectroscopy reveals anisotropy of the Mott to Charge-Density-Wave phase transition in TiSe$_2$", "arpes", "固体高次谐波", "固体高次谐波产生", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "高次谐波产生"]
 source_raw: "2026-2409.04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,5 +131,4 @@ Gap: 1T-TiSe2 的 Mott-CDW 相变此前主要用晶体学手段(衍射/光电子
 - [[固体高次谐波产生]]
 - [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,8 +2,8 @@
 title: "MoS2纳米片与CdSe量子点杂化结构的高次谐波产生：扰动与非扰动非线性光学的桥接"
 type: "papers"
 created: "2026-09-17T04:55:14Z"
-updated: "2026-09-17T04:59:51Z"
-tags: ["HHG", "MoS2", "量子点", "电荷转移", "固态高次谐波", "非线性光学"]
+updated: "2026-09-25T15:54:04Z"
+tags: ["高次谐波", "MoS2", "量子点", "电荷转移", "固态高次谐波", "非线性光学"]
 related: ["Lewenstein模型", "χ(3)", "二维材料高次谐波", "强场超快光学", "界面电荷转移动力学", "非扰动非线性", "高次谐波产生"]
 source_raw: "2026-2605.03134-high-order-harmonics-generation-in-mos2-nanosheets-in-the-pr.md"
 growth_stage: "growing"

@@ -2,9 +2,9 @@
 title: "2025-2510_15207-solid-state-high-order-harmonic-generation-emerging-frontier"
 type: "papers"
 created: "2026-08-29T02:31:31Z"
-updated: "2026-09-25T15:43:01Z"
+updated: "2026-09-25T15:52:12Z"
 tags: []
-related: ["arpes", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2510.15207-solid-state-high-order-harmonic-generation-emerging-frontier.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -314,5 +314,4 @@ Gap：固体 HHG 在 2010 年代以「证明原理」为主（ZnO、MgO 等体�
 - [[拓扑绝缘体]]
 - [[相位匹配]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

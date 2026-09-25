@@ -1,67 +1,27 @@
 ---
-title: "HHG反映中红外场下Mott跃迁的亚周期演化"
+title: "2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution"
 type: "papers"
-created: "2026-09-13T04:51:50Z"
-updated: "2026-09-13T04:54:45Z"
-tags: ["高次谐波", "Mott相变", "中红外强场", "亚周期动力学", "强场超快"]
-related: ["2508.00296", "Mott绝缘体-金属转变", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "中红外强场驱动相变", "亚周期电子结构演化", "相位匹配", "高次谐波产生"]
+created: "2026-09-25T15:39:37Z"
+updated: "2026-09-25T15:42:49Z"
+tags: []
+related: []
 source_raw: "2025-2508.00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution.md"
-growth_stage: "growing"
-confidence: 0.7
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-auto_grown: true
-review_status: "pending"
+merged_into: "wiki/papers/2025-2508_00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
+merged_at: "2026-09-25T15:42:49Z"
+updated_at: "2026-09-25T15:42:49Z"
 ---
 
-# HHG反映中红外场下Mott跃迁的亚周期演化
+# 2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution（已合并）
 
-## 林赛的理解
+本页已合并至 **Mott绝缘体高次谐波中的Doublon-Holon动力学追踪**（`wiki/papers/2025-2508_00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md`）。
 
-作为长期做强场超快光学的PI，我注意到这篇Ikeda等人的工作抓住了一个我一直在思考但尚未完全攻克的命题：**HHG光谱本身能否作为亚周期电子结构演化的"内禀探针"**，而不是仅仅作为高能光子源或阿秒脉冲产生器。
-
-他们用一维反铁磁Mott绝缘体Sr₂CuO₃做样品，选中红外波段驱动，把场强推到6 MV/cm以上让系统在单个光周期内经历Mott熔化。这里我特别欣赏的物理直觉是：**Mott跃迁不是一个静态的"通-断"过程，而是带内/带间跃迁、关联能隙塌缩、电子相干性丧失等子过程在亚周期尺度上的竞争**。传统的时间分辨泵浦-探测（如tr-ARPES、optical pump-probe）受限于时间分辨率（通常≥50 fs），很难分辨这种周期内的电子结构"呼吸"。
-
-而HHG的"红移"信号正好绕开了这一瓶颈：谐波频率直接编码了电子被强场加速时的瞬态能带结构，所以红移量可以作为**每个光周期内Mott熔化程度的指纹**。这和我们组里近年关注的"用HHG光谱反演瞬态能带"思路一脉相承，但对象从半导体能带动力学换成了关联电子体系的Mott相变。
-
-另一个让我兴奋的点是材料选择——Sr₂CuO₃是经典的1D Hubbard/Mott体系，理论处理相对成熟，与DMFT、t-J模型、exact diagonalization等数值方法可以对接，这为实验-理论对照提供了难得的机会。
-
-## 核心要点
-
-- **材料体系**：一维Mott绝缘体Sr₂CuO₃（铜氧化物链状结构），是研究关联电子强场响应的经典模型体系。
-- **驱动条件**：中红外（MIR）波段激光场，场强阈值约6 MV/cm时可诱导Mott绝缘体→金属转变。
-- **核心观测**：高次谐波（HHG）频率出现**红移**，且该红移反映了**每个光周期内**Mott熔化所伴随的电子结构重构。
-- **关键物理**：在亚周期（sub-cycle）尺度上将HHG光谱特征与Mott跃迁的瞬态电子结构变化直接关联，为强场驱动关联相变提供了内禀的时间分辨探针。
-- **方法亮点**：利用HHG光谱对瞬态电子结构的敏感性，把HHG从"阿秒源"角色拓展为"亚周期电子结构探针"。
-
-## 实验/研究关联
-
-- 与我组"量子几何反演"方向（general-quantum-geometry-inversion-20260726提案）的直接关联：从HHG光谱反推瞬态能带结构/电子关联强度的方法论，在该工作中被用到Mott体系上，值得把他们的红移提取方法迁移到我们的半导体/拓扑材料样本中。
-- 与NSFC-强场超快项目的关联：我们目前主要做气体/固体HHG的相位匹配与阿秒产生，这篇工作提示了一个新方向——**强场驱动的关联电子相变可以用HHG光谱"原位"读出**，可能成为强场超快方向的新增长点。
-- 与现有文献的位置：相较于Smirnova/Vampa等关于HHG全息重建能带的工作，本文将研究对象推进到强关联Mott绝缘体，是一个自然的拓展。
-- 实验上可借鉴的技术：用MIR强场（≥6 MV/cm）在凝聚态体系中驱动可逆相变，并依赖HHG频谱变化做读出，提示我们对实验装置中场强校准、谐波收集效率、样品损伤阈值等都需要重新评估。
-
-## 开放问题
-
-1. **红移的微观机制**：红移是来自能隙塌缩（关联能隙U的瞬态变化）、带间跃迁矩阵元的改变，还是电子相干性丧失导致的多次散射相位积累？仅从摘要信息无法判断，需要精读正文和补充材料。
-2. **亚周期vs多周期累积**：摘要说"每周期内Mott熔化"，但Mott熔化是否每个周期都完全复位？还是存在累积效应（如热效应、相干声子耦合）？这关系到"亚周期"声明的强度。
-3. **与理论模拟的对接**：是否与Murakami等人的含时DMFT/t-J模型数值模拟做了定量对照？摘要给出Ikeda和Murakami共同署名，强烈暗示有理论合作，但具体方法需要在正文中确认。
-4. **可推广性**：Sr₂CuO₃是1D体系，结论能否推广到2D/3D的Mott体系（如VO₂、NiS₂-ₓSeₓ等）？强场阈值是否会随维度/关联强度系统性变化？
-5. **与其他探针的交叉验证**：是否同时使用了tr-ARPES、时间分辨X射线吸收或光学Kerr等手段做交叉验证？这对建立"HHG作为关联相变探针"的可靠性至关重要。
-
-## 来源
-- 原始材料：2025-2508.00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution.md
-- 蒸馏时间：2026-09-13T04:51:50Z
+请前往主页面查看完整内容。
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2508.00296]]
-- [[Mott绝缘体-金属转变]]
-- [[arpes]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[pump-probe]]
-- [[中红外强场驱动相变]]
-- [[亚周期电子结构演化]]
-- [[相位匹配]]
-- [[高次谐波产生]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

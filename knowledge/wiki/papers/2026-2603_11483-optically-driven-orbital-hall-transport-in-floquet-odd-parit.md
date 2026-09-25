@@ -2,8 +2,8 @@
 title: "光致轨道霍尔输运在Floquet奇宇称共线交替磁体中的高陈数效应"
 type: "papers"
 created: "2026-09-11T10:50:15Z"
-updated: "2026-09-12T04:55:59Z"
-tags: ["altermagnet", "orbital-Hall", "Floquet", "Chern-number", "circularly-polarized-light", "ultrafast-optics", "deepxiv-论文库"]
+updated: "2026-09-25T15:54:04Z"
+tags: ["交变磁体", "orbital-Hall", "Floquet", "Chern-number", "circularly-polarized-light", "ultrafast-optics", "deepxiv-论文库"]
 related: ["CPL驱动相变", "Floquet工程", "arpes", "交替磁体", "轨道霍尔效应", "量子反常霍尔"]
 source_raw: "2026-2603.11483-optically-driven-orbital-hall-transport-in-floquet-odd-parit.md"
 growth_stage: "seedling"

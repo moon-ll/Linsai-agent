@@ -2,9 +2,9 @@
 title: "PINNACLE：一个面向经典与量子 PINN 的开源计算框架"
 type: "papers"
 created: "2026-09-06T10:53:03Z"
-updated: "2026-09-25T15:43:32Z"
+updated: "2026-09-25T15:52:18Z"
 tags: ["papers", "PINN", "quantum-classical-hybrid", "open-source-framework", "multi-GPU", "强场超快", "inverse-problem"]
-related: ["general-quantum-geometry-inversion-20260726", "反问题求解", "强场电离反演", "物理信息神经网络", "量子-经典混合架构", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-quantum-geometry-inversion-20260726", "反问题求解", "强场电离反演", "物理信息神经网络", "量子-经典混合架构", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2604.15645-pinnacle-an-open-source-computational-framework-for-classica.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -78,10 +78,6 @@ merged_from: ["wiki/papers/2604.15645.md"]
 
 
 ## 合并自「2604.15645」
-
-## 深度解析
-
-（来自简报深度分析）
 
 ## 阅读笔记
 
@@ -194,5 +190,4 @@ merged_from: ["wiki/papers/2604.15645.md"]
 - [[量子-经典混合架构]]
 - [[阿秒科学]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

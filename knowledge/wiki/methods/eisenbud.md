@@ -2,8 +2,8 @@
 title: "Wigner-Smith（Eisenbud-Wigner-Smith）时延"
 type: "methods"
 created: "2026-09-18T16:44:34Z"
-updated: "2026-09-19T04:56:12Z"
-tags: ["方法学", "#type/method"]
+updated: "2026-09-25T15:54:12Z"
+tags: ["方法学", "type/method"]
 related: ["2312.14174", "2403.13650"]
 source_raw: ""
 growth_stage: "seedling"

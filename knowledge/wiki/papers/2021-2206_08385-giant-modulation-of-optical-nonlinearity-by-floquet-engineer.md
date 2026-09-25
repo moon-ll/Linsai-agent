@@ -2,9 +2,9 @@
 title: "2021-2206_08385-giant-modulation-of-optical-nonlinearity-by-floquet-engineer"
 type: "papers"
 created: "2026-08-29T02:44:14Z"
-updated: "2026-09-25T15:41:51Z"
+updated: "2026-09-25T15:52:01Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-moire-strong-field-probe-20260726", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2021-2206.08385-giant-modulation-of-optical-nonlinearity-by-floquet-engineer.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -154,10 +154,6 @@ merged_from: ["wiki/papers/2022-2206_08385-publisher-correction-giant-modulation
 
 ## 合并自「2206.08385」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### general-moire-strong-field-probe-20260726
@@ -251,5 +247,4 @@ Now I have sufficient information. Let me compile the structured notes for this 
 - [[general-moire-strong-field-probe-20260726]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

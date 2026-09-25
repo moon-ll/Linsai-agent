@@ -149,10 +149,6 @@ $$\Phi_l = \frac{a}{2} \sum_{n=1}^{n_{max}} c_n J_l\left(\frac{naF_0}{\omega_L}\
 
 ## 合并自「2404.06237」
 
-## 深度解析
-
-（来自简报深度分析）
-
 ## 阅读笔记
 
 ### key-transient-quantum-phase-optical-20260726

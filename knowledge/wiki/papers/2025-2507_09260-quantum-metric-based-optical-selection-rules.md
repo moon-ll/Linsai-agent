@@ -2,9 +2,9 @@
 title: "量子度规光学选择定则（Quantum metric-based optical selection rules）"
 type: "papers"
 created: "2026-09-02T10:50:32Z"
-updated: "2026-09-13T04:54:45Z"
+updated: "2026-09-25T15:52:10Z"
 tags: ["量子度规", "光学选择定则", "能谷对比", "贝里曲率", "强场光学", "deepxiv"]
-related: ["Berry curvature", "arpes", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "oscillator strength", "pump-probe", "quantum metric", "valley-selective excitation", "固体高次谐波", "固体高次谐波产生", "能谷电子学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry curvature", "arpes", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "oscillator strength", "pump-probe", "quantum metric", "valley-selective excitation", "固体高次谐波", "固体高次谐波产生", "能谷电子学", "高次谐波产生"]
 source_raw: "2025-2507.09260-quantum-metric-based-optical-selection-rules.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,5 +70,4 @@ review_status: "pending"
 - [[固体高次谐波产生]]
 - [[能谷电子学]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

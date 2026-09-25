@@ -2,9 +2,9 @@
 title: "2020-2003_10430-tracking-ultrafast-solid-state-dynamics-using-high-harmonic-"
 type: "papers"
 created: "2026-08-29T16:52:40Z"
-updated: "2026-09-13T04:54:40Z"
+updated: "2026-09-25T15:52:01Z"
 tags: []
-related: ["FROG", "pump-probe", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "pump-probe", "高次谐波产生"]
 source_raw: "2020-2003.10430-tracking-ultrafast-solid-state-dynamics-using-high-harmonic-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -231,5 +231,4 @@ tr-HHG 产额恢复幅度随泵浦能量密度呈**非单调变化**：在 ~20 m
 - [[FROG]]
 - [[pump-probe]]
 - [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

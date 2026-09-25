@@ -88,3 +88,7 @@ healthcheck-*.html
 
 # === 项目整理临时备份（确认无误后可删除）===
 /_cleanup_backup/
+
+# 知识库治理隔离区（体检清出的 bak/策展区，人工确认后处置）
+knowledge/_quarantine-*/
+knowledge/_trash-*/
