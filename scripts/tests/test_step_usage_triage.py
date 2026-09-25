@@ -33,10 +33,13 @@ class StepUsageTriageTests(TestSuite):
         import step_usage
         self._su = step_usage
         self._orig_dir = step_usage.USAGE_DIR
+        self._orig_guard = step_usage._in_test_context
         step_usage.USAGE_DIR = Path(self._tmp.name) / "usage"
+        step_usage._in_test_context = lambda: False  # 绕过守卫测记录逻辑本身
 
     def teardown(self):
         self._su.USAGE_DIR = self._orig_dir
+        self._su._in_test_context = self._orig_guard
         self._tmp.cleanup()
 
     def run_tests(self):
@@ -72,6 +75,20 @@ class StepUsageTriageTests(TestSuite):
         self.assert_eq(len(writer_rows), 1, "writer 聚合行存在")
         self.assert_eq(writer_rows[0]["estimated_calls"], 1, "估算计数")
         self.assert_eq(writer_rows[0]["prompt_tokens"], 2000, "聚合 token")
+
+        # ── 1b. 测试上下文守卫 ──
+        self.assert_true(su._in_test_context() is False, "守卫默认放行（已 patch）")
+        import step_usage as _su_mod
+        self.assert_true(_su_mod._in_test_context.__code__ is not None,
+                         "守卫函数可调用")
+        # 模拟真实入口命中守卫：record_call 应拒绝写入
+        _su_mod._in_test_context = lambda: True
+        before = list(su.USAGE_DIR.glob("step-usage-*.jsonl"))
+        self.assert_true(not su.record_call("llm_router", "minimax"),
+                         "守卫生效时拒绝记账")
+        self.assert_eq(list(su.USAGE_DIR.glob("step-usage-*.jsonl")), before,
+                       "守卫生效时不产生新分片")
+        _su_mod._in_test_context = lambda: False  # 恢复，供后续用例
 
         # ── 2. _extract_gaps_json ──
         from lifecycle.executor import _extract_gaps_json

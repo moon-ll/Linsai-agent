@@ -75,6 +75,21 @@ def _shard_path(ts: str) -> Path:
     return USAGE_DIR / f"{SHARD_PREFIX}{month}.jsonl"
 
 
+def _in_test_context() -> bool:
+    """v6.10.55: 测试上下文守卫——账本只记录真实管线/会话调用。
+
+    判据：入口脚本名为 test_*/self_test（self_test --module 与
+    python3 scripts/tests/test_x.py 两种入口覆盖）。历史测试套件
+    （hermes 进程组/机制加固等）会走到被挂接的 _run_hermes_agent 与
+    llm_router，不设守卫会把 "boom" 之类测试产物写进真实分片。
+    """
+    try:
+        argv0 = Path(sys.argv[0] if sys.argv else "").name
+        return argv0.startswith(("test_", "self_test"))
+    except Exception:
+        return False
+
+
 def record_call(
     kind: str,
     name: str,
@@ -97,6 +112,8 @@ def record_call(
         usage: API 返回的 {prompt_tokens, completion_tokens}（可缺失）
         error: 失败原因摘要（success=false 时）
     """
+    if _in_test_context():
+        return False
     rec: Dict[str, Any] = {
         "ts": now_utc(),
         "kind": kind,
