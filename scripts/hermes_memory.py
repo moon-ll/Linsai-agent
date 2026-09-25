@@ -27,6 +27,7 @@
 from __future__ import annotations
 
 import os
+import re
 import signal
 import subprocess
 import tempfile
@@ -44,6 +45,29 @@ try:
 except Exception:
     _log = None
 
+# v6.10.52: profile 主模型缓存（供 step_usage 账本归因）
+_PROFILE_MODEL_CACHE: Dict[str, str] = {}
+
+
+def _profile_primary_model(profile: str) -> str:
+    """读取 profile 主模型（config.yaml 的 model.default），带进程内缓存。
+
+    用于 step_usage 账本的模型归因；解析失败返回空串（不影响调用）。
+    """
+    if profile in _PROFILE_MODEL_CACHE:
+        return _PROFILE_MODEL_CACHE[profile]
+    model = ""
+    try:
+        cfg = _PROFILES_DIR / profile / "config.yaml"
+        text = cfg.read_text(encoding="utf-8", errors="ignore")[:4096] if cfg.exists() else ""
+        m = re.search(r"^model:\s*\n\s+default:\s*([^\s#]+)", text, re.M)
+        if m:
+            model = m.group(1)
+    except Exception:
+        model = ""
+    _PROFILE_MODEL_CACHE[profile] = model
+    return model
+
 
 def _profile_memory_path(profile: str) -> Optional[Path]:
     """获取指定 profile 的 MEMORY.md 路径。"""
@@ -56,6 +80,35 @@ def _profile_memory_path(profile: str) -> Optional[Path]:
 
 
 def _run_hermes_agent(
+    profile: str,
+    prompt: str,
+    timeout: int = 300,
+) -> Dict[str, Any]:
+    """调用 hermes agent loop（v6.10.52 起带计量），委托 _impl 并入账。
+
+    记录 profile / 主模型 / 提示与输出字符数 / 时长 / 成败到
+    memory/usage/step-usage-*.jsonl；记账失败静默，不影响调用本身。
+    """
+    import time as _time
+    _t0 = _time.time()
+    result = _run_hermes_agent_impl(profile, prompt, timeout=timeout)
+    try:
+        import step_usage
+        step_usage.record_call(
+            "hermes_agent", profile,
+            model=_profile_primary_model(profile),
+            elapsed_s=_time.time() - _t0,
+            success=bool(result.get("success")),
+            prompt_chars=len(prompt or ""),
+            output_chars=len(result.get("output") or ""),
+            error=str(result.get("error") or "")[:200],
+        )
+    except Exception:
+        pass
+    return result
+
+
+def _run_hermes_agent_impl(
     profile: str,
     prompt: str,
     timeout: int = 300,

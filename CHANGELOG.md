@@ -1,5 +1,36 @@
 # 变更记录
 
+## v6.10.55 - 2026-09-26 链路任务形态优化第一批：机械步骤单发化 + lit_read 分诊 + 全链调用计量
+
+- **计量账本 `step_usage.py`（新）**：管线 LLM 调用统一入账，补齐计量盲区
+  （usage_tracker 仅覆盖聊天会话，管线侧此前零记录）。JSONL 月分片
+  （memory/usage/step-usage-YYYY-MM.jsonl，file_lock 多进程安全，180 天滚动
+  清理）；两条通道挂接——`llm_router.call_llm`（包装层计时，含 provider 级
+  失败行：429/超时/错误均落账，为配额熔断做数据面）与
+  `hermes_memory._run_hermes_agent`（profile + 主模型归因，主模型从
+  config.yaml 解析缓存）。token 口径：API usage 优先，缺失按 chars/2 粗估
+  并标 `tokens_estimated`。CLI：`--summary [--days N]` / `--tail N` /
+  `--self-check`。
+- **gap_identify 单发化**：直调快路径前置（输出必须可解析出 gaps JSON 才
+  算成功）→ agent loop 兜底（原方案 A 保留，行为不变）；降级标记反转为
+  `direct_failed→agent_loop`。解析链收敛为纯函数 `_extract_gaps_json`
+  （围栏剥离/花括号配平/引号修复）；顺带修复配平提取的旧早停 bug
+  （break 位于首个内层 `}`，嵌套 JSON 场景形同虚设）。
+- **update_vision 单发化**：直调 + 程序写盘 + 结构校验（`_valid_brief_text`：
+  markdown 标题/frontmatter + ≥200 字符），校验不过回退 writer agent loop；
+  `update_method_manual` 保留 agent 形态——读大文件改写属 agent 任务，
+  单发会把 40-60KB 压进一次 completion（M3 reasoning token 吃配额的长输出
+  陷阱）。lit_note 经核实本就是零 LLM（纯程序化关联），无需改造。
+- **lit_read 分诊（零 LLM）**：解析 lit-gap 报告条目（id|标题|tldr），按
+  检索关键词命中数排序，深读上限 5→3（`_LIT_READ_CAP`）；报告格式漂移时
+  回退原序全量正则（保留旧上限，不因解析失败降低覆盖）。
+- **回归**：新增 `test_step_usage_triage` 42 条（账本读写/汇总聚合/gaps
+  提取六态/分诊排序/brief 校验/模型归因/包装结构），纳入 `--module` 清单；
+  全量 `--module` 1939/1939 通过。
+- **入库说明**：executor.py 的单发化/分诊改动因与 v7.0.0 skill 工作流
+  共享工作区，已随提交 7b284add 入库（该提交信息未单列）；本提交补入
+  计量账本、挂接层、回归测试与文档。
+
 ## v7.0.0 - 2026-09-25 skill 架构迭代：项目从 prompt 驱动迁移为 skill 驱动
 
 用户裁决（2026-09-25）：将基于 prompt 运转/优化 prompt 的思路更新为以

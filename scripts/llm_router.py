@@ -161,6 +161,32 @@ TASK_MAX_TOKENS = {
 TASK_PROVIDER_PREFS["panel"] = ("kimi", "claude", "glm")
 
 
+def _record_llm_call(
+    name: str,
+    *,
+    provider: str = "",
+    model: str = "",
+    prefer: str = "",
+    elapsed_s: float = 0.0,
+    success: bool = True,
+    prompt_chars: int = 0,
+    output_chars: int = 0,
+    usage: Optional[Dict[str, Any]] = None,
+    error: str = "",
+) -> None:
+    """v6.10.52: 调用计量——把每次路由结果（含 provider 级失败）写入
+    step_usage 账本。延迟导入避免循环依赖；记账失败静默（不影响主链路）。
+    """
+    try:
+        import step_usage
+        step_usage.record_call(
+            "llm_router", name, provider=provider, model=model, prefer=prefer,
+            elapsed_s=elapsed_s, success=success, prompt_chars=prompt_chars,
+            output_chars=output_chars, usage=usage, error=error)
+    except Exception:
+        pass
+
+
 def _apply_task_preference(
     ordered: List["LLMProvider"], prefer: Optional[str]
 ) -> List["LLMProvider"]:
@@ -500,6 +526,44 @@ class LLMRouter:
         timeout: Optional[int] = None,
         prefer: Optional[str] = None,
     ):
+        """调用 LLM（v6.10.52 起带计量），委托 _call_llm_impl。
+
+        计时并写入 step_usage 账本（provider/model/usage/成败），失败时
+        同样入账后原样抛出。返回契约与 impl 一致：`(text, usage, provider)`。
+        """
+        import time as _time
+        _t0 = _time.time()
+        _prompt_chars = len(system_prompt or "") + sum(
+            len(m.get("content") or "") for m in (messages or []))
+        try:
+            result, usage, provider_name = self._call_llm_impl(
+                system_prompt, messages, timeout=timeout, prefer=prefer)
+        except Exception as e:
+            _record_llm_call(
+                "(all-failed)", prefer=prefer or "",
+                elapsed_s=_time.time() - _t0, success=False,
+                prompt_chars=_prompt_chars, error=str(e)[:200])
+            raise
+        _model = ""
+        for _p in self.providers:
+            if _p.name == provider_name:
+                _model = _p.config.get("model", "") if _p.type == "api" else _p.name
+                break
+        _record_llm_call(
+            provider_name, provider=provider_name, model=_model,
+            prefer=prefer or "", elapsed_s=_time.time() - _t0, success=True,
+            prompt_chars=_prompt_chars,
+            output_chars=len(result) if isinstance(result, str) else 0,
+            usage=usage if isinstance(usage, dict) else None)
+        return result, usage, provider_name
+
+    def _call_llm_impl(
+        self,
+        system_prompt: str,
+        messages: List[Dict[str, str]],
+        timeout: Optional[int] = None,
+        prefer: Optional[str] = None,
+    ):
         """调用 LLM。若 force_provider 已设置则直接使用；否则按策略自动选择。
 
         Args:
@@ -619,17 +683,23 @@ class LLMRouter:
                         last_error = f"✗ {provider.name} HTTP {e.code}"
                         if _log:
                             _log.error(f"Provider {provider.name} HTTP {e.code}")
+                    _record_llm_call(provider.name, prefer=prefer or "",
+                                     success=False, error=last_error)
                 except subprocess.TimeoutExpired:
                     provider.failure_count += 1
                     last_error = f"⚠ {provider.name} 超时，尝试下一个…"
                     if _log:
                         _log.warning(f"Provider {provider.name} 超时")
                     print(last_error, file=sys.stderr)
+                    _record_llm_call(provider.name, prefer=prefer or "",
+                                     success=False, error=last_error)
                 except Exception as e:
                     provider.failure_count += 1
                     last_error = f"✗ {provider.name}: {e}"
                     if _log:
                         _log.error(f"Provider {provider.name} 错误: {e}")
+                    _record_llm_call(provider.name, prefer=prefer or "",
+                                     success=False, error=last_error)
 
         if _log:
             _log.error(f"所有 Provider 均失败。最后错误: {last_error}")
