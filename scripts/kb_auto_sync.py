@@ -91,6 +91,18 @@ def run_sync() -> dict:
         except Exception as e:
             print(f"[{_now_local()}] ⚠ 滚动治理跳过: {e}")
 
+        # v6.10.43: 深度阅读管线挂接——处理用户指定清单 + score_agent≥8
+        # 自动深读（PDF 抓取+全文抽取+has_fulltext 标记），激活此前休眠的
+        # has_fulltext→五要素蒸馏层（fail-open，不阻塞同步）
+        try:
+            from deep_read_pipeline import process_deep_reads
+            dr = process_deep_reads(limit=10)
+            if dr.get("processed"):
+                print(f"[{_now_local()}] ◐ 深度阅读: 处理 {dr['processed']} | "
+                      f"成功 {dr['ok']} | 队列余 {dr['deep_total']}")
+        except Exception as e:
+            print(f"[{_now_local()}] ⚠ 深度阅读管线跳过: {e}")
+
         return result
 
     except Exception as e:

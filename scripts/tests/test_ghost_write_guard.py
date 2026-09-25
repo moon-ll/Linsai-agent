@@ -149,6 +149,8 @@ class GhostWriteGuardTests(TestSuite):
             # 否则 _check_cron_status 返回 cron_missing 干扰本用例断言）
             _cron("lc-kb-sync", "40 12 * * *", now_iso),
             _cron("lc-kb-distill", "50 12 * * *", now_iso),
+            _cron("lc-kb-distill-pm", "50 18 * * *", now_iso),
+            _cron("lc-daily-sync", "0 23 * * *", now_iso),
             _cron("lc-kb-distill-sunday", "0 20 * * 0", now_iso),
             _cron("lc-daily-backup", "0 13 * * *", now_iso),
             _cron("lc-weekend-summary", "0 22 * * 0", now_iso),

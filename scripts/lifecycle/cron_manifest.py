@@ -44,6 +44,12 @@ from .constants import (
 # ── 拓扑清单 ─────────────────────────────────────────────────────────
 # schedule=None 表示"仅校验存在性"（调度由安装方决定或按参数化生成），
 # 其余条目校验调度表达式与清单一致（漂移即告警）。
+# 对账范围说明（v6.10.43）：本清单只收录 lifecycle 域 cron。
+# 以下不参与对账（非遗漏）：
+#   - "林赛简报"5 条（检索入池/候选推送/健康检查/高分自动深读/每日汇总）
+#     —— hermes 简报域，自有 schema 与落盘；
+#   - lc-prompt-optimize —— 已暂停（见下方注释）；
+#   - lc-weekend-worker —— worker 前缀动态生成，不参与数量对账。
 CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
     "lc-daily-orchestrate": {
         "schedule": DEFAULT_ORCHESTRATE_SCHEDULE,
@@ -97,6 +103,22 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
     # v6.9.99（T2）周日蒸馏小批：固定 --batch 8，独立于每日主档的
     # --auto 自适应档（主档按积压 5/10/20 篇升降档，本档恒定小批
     # 在周末窗口额外消化，不干扰主档口径）。
+    # v6.9.72 加：18:50 第二档（--auto，与 12:50 主档 FIFO 取不重复）。
+    # v6.10.x 曾撤出 manifest 导致对账盲区，v6.10.43 补录。
+    "lc-kb-distill-pm": {
+        "schedule": "50 18 * * *",
+        "category": "framework",
+        "purpose": "每日 18:50 知识库蒸馏第二档（--auto + kb_linker 补边）",
+        "depends": [],
+    },
+    # v6.9.70 删除后于 09-02 被重建（sync_engine __main__ 已改为真 sync_all，
+    # 不再是当年的 self_check 冒充），v6.10.43 补录消除对账盲区前科。
+    "lc-daily-sync": {
+        "schedule": "0 23 * * *",
+        "category": "framework",
+        "purpose": "每日 23:00 日终同步 hermes 产出→知识库（sync_all）",
+        "depends": [],
+    },
     KB_DISTILL_SUNDAY_CRON_NAME: {
         "schedule": KB_DISTILL_SUNDAY_SCHEDULE,
         "category": "framework",

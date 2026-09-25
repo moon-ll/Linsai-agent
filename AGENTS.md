@@ -2,7 +2,7 @@
 
 > 本文件供 AI 编码代理阅读。假设读者对本项目一无所知。
 > 项目语言：中文（所有文档、注释、脚本输出均为中文）
-> 最后更新：2026-08-16
+> 最后更新：2026-09-25
 > 提示：完整目录结构见 `docs/PROJECT-STRUCTURE.md`，完整架构说明见 `docs/ARCHITECTURE.md`。
 
 ---
@@ -13,7 +13,7 @@
 
 **核心比喻**：钢铁侠的贾维斯（J.A.R.V.I.S）。不是群聊里的旁观者，而是随时待命、深度参与、主动感知的个人合作者。
 
-**当前架构定位（v6.8+）**：
+**当前架构定位（v6.10+）**：
 - CoPilot 是**操作台/监控层**：提供 Web 界面、会话管理、知识库、任务追踪、提案生命周期可视化和人工决策入口。
 - hermes 是**执行端**：通过 7 个专业 profile 运行 agent loop，负责文献调研、缺口分析、申请书撰写、对抗优化等重脑力工作。
 - 两者通过 `state_sync.py`（论文统一状态）、`memory_bridge.py`（记忆同步）、`hermes_pipeline.py`（管线派活）协同。
@@ -133,11 +133,11 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：大量脚本支持 `--self-check`，运行 `python3 scripts/{module}.py --self-check`。
 3. **E2E 集成测试**：`python3 scripts/test_e2e_learning_full.py`（需真实 Claude CLI 环境，非日常回归项）。
 
-**当前基线（v6.9.56）**：
-- `--module`：1146/1146 通过（v6.9.54 起测试框架加固：崩溃套件不再被静默吞掉、teardown 必然执行、进程零泄漏；历史累积的功能覆盖：v6.9.1 新增心跳互查绑定与看板合并写回归；v6.9.2 新增 cron 陈旧检测星期域感知与首跑宽限回归并修正旧用例日期盲区；v6.9.3 新增范例注入可观测性回归；含生命周期 cron、对抗评审、提案 KB 同步、周末任务流水线、章节评审/整体评审、微调度器、轮次完成 break、derived job 优先级、prompt 优化器、看板轮次统计、stale job 回收、monitor 看板时间戳、维度提取修复、质量门槛、MOC 去重修复、标签提取修复、质量天花板收敛/下降检测、维度轮换、输入端熔断（v6.8.53 数据源修复）、审核反馈闭环、KB 健康评分、P0 跨轮持久化、prompt 优化器循环断裂、agent 分数奖惩闭环、nsfc 标准补全、范例注入修复、维度轮换修复、cross-proposal 数据源修复、研究设想质量门槛 idea_review、停滞课题检测修复、退回 idea_review 重触发修复、monitor 降级路径修复、writer 审核反馈注入、同步优化限制、KB 指标持久化、输入端熔断工作日检测、debug journal 压缩、输入端熔断数据源修复、cron 去重默认清单、周末跨周重置按阶段自身时间、告警防线可触发（v6.8.54 KB 四类告警端到端）、cron 拓扑对账（缺失/重复/漂移）、双上限终态自动解锁、error_history 裁剪、智能辅助验收（v6.9.0 验收决策包预审/一键采纳/diff 摘要、负反馈 24h 自愈、最佳轮次自动回退、立项决策包三档建议、策略分级自动应用、待人工队列聚合降噪催办））
+**当前基线（v6.10.43）**：
+- `--module`：1896/1896 通过（v6.9.54 起测试框架加固：崩溃套件不再被静默吞掉、teardown 必然执行、进程零泄漏；历史累积的功能覆盖：v6.9.1 新增心跳互查绑定与看板合并写回归；v6.9.2 新增 cron 陈旧检测星期域感知与首跑宽限回归并修正旧用例日期盲区；v6.9.3 新增范例注入可观测性回归；含生命周期 cron、对抗评审、提案 KB 同步、周末任务流水线、章节评审/整体评审、微调度器、轮次完成 break、derived job 优先级、prompt 优化器、看板轮次统计、stale job 回收、monitor 看板时间戳、维度提取修复、质量门槛、MOC 去重修复、标签提取修复、质量天花板收敛/下降检测、维度轮换、输入端熔断（v6.8.53 数据源修复）、审核反馈闭环、KB 健康评分、P0 跨轮持久化、prompt 优化器循环断裂、agent 分数奖惩闭环、nsfc 标准补全、范例注入修复、维度轮换修复、cross-proposal 数据源修复、研究设想质量门槛 idea_review、停滞课题检测修复、退回 idea_review 重触发修复、monitor 降级路径修复、writer 审核反馈注入、同步优化限制、KB 指标持久化、输入端熔断工作日检测、debug journal 压缩、输入端熔断数据源修复、cron 去重默认清单、周末跨周重置按阶段自身时间、告警防线可触发（v6.8.54 KB 四类告警端到端）、cron 拓扑对账（缺失/重复/漂移）、双上限终态自动解锁、error_history 裁剪、智能辅助验收（v6.9.0 验收决策包预审/一键采纳/diff 摘要、负反馈 24h 自愈、最佳轮次自动回退、立项决策包三档建议、策略分级自动应用、待人工队列聚合降噪催办））
 - `--scenario`：16/16 通过
 - `--persona`：38/38 通过
-- `--web-ci`：1398/1398 通过（全量自动发现测试套件；Web API 虚拟用户测试覆盖所有主要 API 命名空间；v6.9.56 起套件发现含 __module__ 去重、套件间模块卫生；test_proposal_kb_sync 因跨套件模块污染风险全量跳过、单跑验证 11/11，test_optimize_v6817 跳过端到端方法、单跑 11/11——详见 CHANGELOG v6.9.56 已知限制）
+- `--web-ci`：见各版本 CHANGELOG（当前 1400+）（全量自动发现测试套件；Web API 虚拟用户测试覆盖所有主要 API 命名空间；v6.9.56 起套件发现含 __module__ 去重、套件间模块卫生；test_proposal_kb_sync 因跨套件模块污染风险全量跳过、单跑验证 11/11，test_optimize_v6817 跳过端到端方法、单跑 11/11——详见 CHANGELOG v6.9.56 已知限制）
 
 **测试设计原则**：零污染（临时隔离目录运行）、零成本（不调用 LLM API）、自动发现（新增 `scripts/tests/test_*.py` 自动纳入回归）。
 
@@ -236,7 +236,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 
 保障全链路稳定运转的四条辅助链路：
 
-- **健康检查**：`lifecycle_monitor.py`（每小时 cron `lc-hourly-monitor`）检测 cron 缺失/重复/漂移、卡住课题、连续失败、零进展、API 限流，异常去重后飞书通知，cron 异常自动修复；cron 拓扑以 `lifecycle/cron_manifest.py` 为单一真相源（10 个固定 cron 清单 + `validate_cron_topology()` 对账），monitor 启动时清理过期告警缓存条目；`profile_health.py` 计算 7 个 hermes profile 的健康度（单次失败标 degraded，连续 2 次失败才标 blocked）；`failure_analyzer.py` 从日志聚类 8 种失败模式。
+- **健康检查**：`lifecycle_monitor.py`（每小时 cron `lc-hourly-monitor`）检测 cron 缺失/重复/漂移、卡住课题、连续失败、零进展、API 限流，异常去重后飞书通知，cron 异常自动修复；cron 拓扑以 `lifecycle/cron_manifest.py` 为单一真相源（19 个固定 cron 清单 + `validate_cron_topology()` 对账），monitor 启动时清理过期告警缓存条目；`profile_health.py` 计算 7 个 hermes profile 的健康度（单次失败标 degraded，连续 2 次失败才标 blocked）；`failure_analyzer.py` 从日志聚类 8 种失败模式。
 - **看板系统**：`memory/system-kanban.json` 由微调度器（主写）和 `lifecycle_monitor`（合并写）协同维护，包含当前时段/聚焦课题/job 进度/执行历史/任务同步统计，前端通过 `/api/console/flow` 展示。
 - **定期修复**：`lc-repair` cron 每 6 小时执行 `orchestrator.run_repair()`，（v6.9.19 周末模式含阶段超期补跑：入口 cron 窗口已过且本周末零活动的阶段自动补 sync 交 worker 推进），重置 stuck running（阈值 1800s）、重试 failed job（最多 3 次）、补齐缺失 worker、清理旧轮次 job（删除前归档至 `research_proposals/_lifecycle_archive.json`，上限 5000 条）；双上限终态 job（attempts≥3 且 repair_attempts≥3）finished 超 24h 后自动解锁重跑一次（`should_auto_unlock`，每 job 限 1 次，`auto_unlock_count` 计数）；error_history 保存时裁剪至 10 条（`trim_error_history`）；微调度器在每次执行前无条件清理 stale job。
 - **自成长**：`strategy_optimizer.py` 基于 7 天历史给出调度参数建议（仅建议）；`prompt_optimizer.py`（每日 14:00 cron `lc-prompt-optimize`）从 debug journal/agent scores/failure patterns 生成 prompt 修改建议并自动应用（备份原文件）；`retrospective.py`（每周一 15:00 cron `lc-retrospective`）综合 5 个数据源生成结构化复盘报告。
@@ -244,7 +244,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 - **研究设想质量门槛（v6.8.26）**：⑩ idea_review 前置评审（round 1 的 job 链最前端，researcher 对 `00_research_idea.md` 做独立评审，分数 ≥0.70 才允许进入优化；未达标 writer 修复后重审，最多 3 轮）⑪ 结构性缺陷退回（monitor 检测 content/scheme 文件级重复或模块空置 → 设置 `idea_review_required` 标志 → 下一轮自动退回研究设想评审）。
 - **多源学术检索（v6.8.42-v6.8.45）**：`external_fetcher.py` 新增 OpenAlex/Semantic Scholar/PubMed/Crossref 检索源与 `search_academic()` 聚合（DOI/arXiv ID/标题三级去重，任一源失败自动降级）；无 key 匿名模式日均 20-50 次检索足够（OpenAlex 无 key 约 100 次/天 + 24h 缓存）。`literature_service` 支持无 arXiv ID 的期刊论文以 DOI 入库（`{year}-doi-{slug}-{title}.md`）；references 校验步骤在 hermes 检索后叠加多源补充，hermes 无结果时多源自动接管。
 - **API 故障防线（v6.8.46-v6.8.48）**：`_run_hermes` 对 returncode=0 的输出做 API 错误特征检测（429/配额耗尽/余额不足等 10 种），命中即 success=False，防止 MiniMax Token Plan 耗尽期错误文本被解析成伪分数（实测案例：0.81→0.18 污染）；monitor 解析失败（0.0 非真实分）跳过奖惩不误扣；`_extract_dimension_scores` 对 <300 字符短输出不产生分数。
-- **知识库每日治理（v6.8.51 + v6.9.5 + v6.9.6）**：`lc-kb-sync` cron（每日 12:40）执行 `kb_auto_sync.py`（多端同步 + 索引/图谱无条件重建）与 `growth_engine.py --apply`（生长阶段晋升）；`lc-kb-distill` cron（每日 12:50）执行 `kb_distill.py --auto` 批量 raw→wiki 蒸馏（最旧优先，自适应档位：积压 >300 → 20 篇/天追赶档、>150 → 10 篇/天消化档、≤150 → 5 篇/天维持档，`pending_distill_list` 清单口径与告警同源、排除 `raw/pdfs/_text_cache/`，产物强制注入纯文件名 `source_raw`，单篇失败跳过不中断批次）——此前 `distill_raw_to_wiki`/`save_distilled_wiki` 接口存在但无流水线生产者，351 项积压零消化，本 cron 补上编排缺失；蒸馏尾部追加 `kb_linker.py --apply`（关键词匹配补 related 边，零 LLM，幂等），治理 graph_connectivity（实测 0.45→0.70）。周日反思阶段（v6.9.6）新增 `reflection_kb_deep_health`（kb_health_weekend 重复概念检测 + derived>30d 降级 + 图谱孤儿清理 + kb_taxonomy 候选提示）与 `reflection_kb_merge_duplicates`（`kb_merger.py` 重复页合并执行器：LLM 融合正文失败降级附录并置、related/tags 边迁移、被并页转重定向 stub，周限 5 对）；`kb_taxonomy.py` 按 tags 频率聚类重建分类体系（clean_tag 清洗 + min_freq=5 + 上限 12，apply 后自动刷新 matched_paths，实测 coverage 0.23→0.70）。写入统一走 `kb_wiki` 门面（防双 frontmatter 污染）；索引格式 v2（扁平 chunk + 整型倒排 + 2-gram，157MB→20MB，两段式检索 + 进程内缓存）；简报同步兼容 `research_briefing_*`/`daily_memory_*` 双命名；`health_sensor` 新增 KB 四类告警（索引停更/生长断流/蒸馏积压/图谱失连）。详见 `docs/ARCHITECTURE.md` 知识库数据流转章节。
+- **知识库每日治理（v6.8.51 + v6.9.5 + v6.9.6）**：`lc-kb-sync` cron（每日 12:40）执行 `kb_auto_sync.py`（多端同步 + 索引/图谱无条件重建）与 `growth_engine.py --apply`（生长阶段晋升）；`lc-kb-distill` cron（每日 12:50 主档 + 周日 20:00 补档）执行 `kb_distill.py --auto` 批量 raw→wiki 蒸馏（最旧优先，自适应档位；v6.9.75 起分层蒸馏：has_fulltext 全文级五要素精读 digest_level=fulltext / 无全文摘要级 digest_level=abstract，deep_read_pipeline 负责 PDF 抓取与全文标记，`pending_distill_list` 清单口径与告警同源、排除 `raw/pdfs/_text_cache/`，产物强制注入纯文件名 `source_raw`，单篇失败跳过不中断批次）——此前 `distill_raw_to_wiki`/`save_distilled_wiki` 接口存在但无流水线生产者，351 项积压零消化，本 cron 补上编排缺失；蒸馏尾部追加 `kb_linker.py --apply`（关键词匹配补 related 边，零 LLM，幂等），治理 graph_connectivity（实测 0.45→0.70）。周日反思阶段（v6.9.6）新增 `reflection_kb_deep_health`（kb_health_weekend 重复概念检测 + derived>30d 降级 + 图谱孤儿清理 + kb_taxonomy 候选提示）与 `reflection_kb_merge_duplicates`（`kb_merger.py` 重复页合并执行器：LLM 融合正文失败降级附录并置、related/tags 边迁移、被并页转重定向 stub，周限 5 对）；`kb_taxonomy.py` 按 tags 频率聚类重建分类体系（clean_tag 清洗 + min_freq=5 + 上限 12，apply 后自动刷新 matched_paths，实测 coverage 0.23→0.70）。写入统一走 `kb_wiki` 门面（防双 frontmatter 污染）；索引格式 v2（扁平 chunk + 整型倒排 + 2-gram，157MB→20MB，两段式检索 + 进程内缓存）；简报同步兼容 `research_briefing_*`/`daily_memory_*` 双命名；`health_sensor` 新增 KB 四类告警（索引停更/生长断流/蒸馏积压/图谱失连）。详见 `docs/ARCHITECTURE.md` 知识库数据流转章节。
 - **智能辅助验收与异常自愈（v6.9.0）**：人机分工实测为"执行/修复/治理全自动，仅 3 法定节点（立项激活、验收、策略 apply）+ 2 异常恢复需人"。本层让验收智能辅助、异常自动恢复、等人事项集中可视：① 验收决策包 `review_dossier.py`（pending_review 晋级时自动生成规则预审三档 approve_lean/attention/reject_lean + diff 摘要，审核会话自动注入节选，`POST /api/lifecycle/{id}/review-adopt` 守卫链通过后一键采纳归档，审计 `adopted_via="one_click"`；门槛 REJECT_SCORE_GATE=0.75 与自动晋级线 0.9 分离）② 负反馈 24h 冷却自愈（`should_auto_clear_negative_feedback`，每课题至多 1 次，清除同时降级 `idea_review_required=True`；冷却中不入人工队列降噪）③ 质量退化自动回退（两连降且距最佳 >0.03 → `perform_auto_rollback` 恢复最佳轮次草稿，原稿存 `-pre-rollback.md`，每课题至多 1 次）④ 立项决策包（`idea_generator.recommend_activation` 三档 hold/merge/activate + 可行性启发式，注册时写 `00_idea-dossier.md`）⑤ 策略分级自动应用（白名单 stagger_seconds/score_threshold，单向规则（threshold 只升不降）+ 7 天去重 + 单次上限 2 项 + `confirmed_by="auto:low-risk"`，周复盘后自动应用）⑥ 待人工队列 `human_queue.py`（聚合验收/立项/负反馈三类等人事项，超 72h 催办告警按天数桶去重，持久化 `memory/human-queue.json`，控制台右栏面板 + `GET /api/console/human-queue`）。
 
 ---

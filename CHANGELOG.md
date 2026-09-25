@@ -1,5 +1,46 @@
 # 变更记录
 
+# 变更记录
+
+## v6.10.44 - 2026-09-25 深度检查：备份隔天回归修复 + 对账盲区补录 + 文档基线刷新
+
+对近一个月（v6.9.75→v6.10.42，120 提交）的全面深度检查（功能实测/文档
+一致性/工作流健康/架构冗余四层），修复 5 项：
+
+**P0 备份隔天自持回归（v6.9.70 幂等修复的边界漏洞）**：13:00 cron 在
+13:01 完成后，次日 13:00 age=23h58m<24h 必跳过 → 永远隔天一份（实证
+09-11 起缺 12/14/16/18/20/21/23 共 7 天）。改为按自然日判定：今日 UTC
+已有全量备份才跳过。修复后手动验证立即产出当日备份。
+
+**对账盲区补录**：lc-kb-distill-pm（18:50 第二档，曾撤出 manifest）与
+lc-daily-sync（09-02 重建版——sync_engine __main__ 已改真 sync_all，非
+当年 self_check 冒充）补入 CRON_MANIFEST（19→21 项），对账 0 问题；
+manifest 顶部加对账范围注释（林赛简报 5 条/prompt-optimize/worker 为
+有意排除，防误判）。
+
+**深度阅读管线激活**：deep_read_pipeline --process 此前无任何自动调用方
+（has_fulltext→五要素蒸馏层休眠），挂入 kb_auto_sync 尾部（每日 12:40
+随 kb-sync 链执行，fail-open limit=10）。
+
+**文档基线刷新**：AGENTS.md 测试基线 1146→1896（实测）、cron 清单
+10→19 描述、蒸馏时段补周日档与 digest_level 分层说明、最后更新日期。
+PROJECT-STRUCTURE/ARCHITECTURE 停留在 v6.9.29（标注遗留）。
+
+**测试基线同步**：monitor_cron_stale/ghost_write 两套件的模拟 cron 清单
+补 lc-kb-distill-pm 与 lc-daily-sync。
+
+**检查确认无问题项**：gate2 双门筛选实际效果良好（池 254 篇已打分 251，
+拒绝 33 篇=13%，9-10 分核心档 101 篇）；知识库重构终态（wiki 2050 =
+fulltext 596 + abstract 1454，PDF 库 750）；30 个 cron 全部 last_status=ok；
+两套深读系统（CoPilot ≥8 全文库 / hermes ≥9 简报池日 2 篇）为分层设计
+非重叠；housekeeping（v6.10.42）与 backup/kb_maintenance 边界清晰；归档
+模块无引用回流；执行历史最近 50 条零失败。
+
+**遗留观察**：磁盘 knowledge 4.5G/backups 27G/.git 3.3G（一个月 ×5/×17/
+×7，housekeeping 已上线观察效果）；human_queue 5 项待验收（1 项超 72h
+已催办）；PROJECT-STRUCTURE/ARCHITECTURE 两文档待系统性重写（工程量大，
+建议专项做）。
+
 ## v6.10.42 - 2026-09-24 数据域滚动治理：housekeeping 守护（分割+滚动释放，用户审计诉求落地）
 
 - 背景：用户提出"持续膨胀文档需要适当分割+滚动释放（如日志）"。全库审计确认已有机制覆盖 linsai.log（TimedRotatingFileHandler 30 天轮转）、method-manual（v6.10.41 软上限 60KB+压缩任务）、kanban execution_history（200 条）、error_history（10 条）、processed_sources（28 天滚动）——但五类文件持续膨胀无治理：weekend-input 周快照 32.7MB（sources-*.json 每周 2-4.5MB 累积无清理）、hermes researcher MEMORY.md 196KB/859 条（纯追加，430+ 条 job 日志噪音）、proposal-draft-rN.md 轮次备份无上限（44 个积压）、knowledge/*.bak* 手工备份累积、reading-notes.md 27-51KB 持续追加

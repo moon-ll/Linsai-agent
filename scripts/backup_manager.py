@@ -198,13 +198,17 @@ def auto_backup() -> Optional[Path]:
     """
     try:
         # v6.9.68: 幂等判断只认全量备份（partial 专项包不参与）
+        # v6.10.43: 修隔天自持回归——13:00 cron 在 13:01 完成后，次日 13:00
+        # age=23h58m < 24h 必跳过，从此永远隔天一份。改为按"自然日"判定：
+        # 今日（UTC）已有全量备份则跳过，否则必做。
         full_backups = [p for p in list_backups() if "partial" not in p.name]
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         if full_backups:
             newest = full_backups[0]
-            mtime = datetime.fromtimestamp(newest.stat().st_mtime, tz=timezone.utc)
-            age_hours = (datetime.now(timezone.utc) - mtime).total_seconds() / 3600
-            if age_hours < AUTO_BACKUP_INTERVAL_HOURS:
-                return None  # 近期已有全量备份，跳过
+            newest_day = datetime.fromtimestamp(
+                newest.stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%d")
+            if newest_day == today:
+                return None  # 今日已有全量备份，跳过
         return create_backup(label="auto")
     except Exception:
         return None
