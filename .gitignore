@@ -92,3 +92,4 @@ healthcheck-*.html
 # 知识库治理隔离区（体检清出的 bak/策展区，人工确认后处置）
 knowledge/_quarantine-*/
 knowledge/_trash-*/
+knowledge/raw/pdfs/

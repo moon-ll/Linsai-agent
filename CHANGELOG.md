@@ -1,5 +1,19 @@
 # 变更记录
 
+## v7.0.2 - 2026-09-26 PDF 全文资产移出 git（用户裁决：文献 PDF 本地已有）
+
+- `git rm -r --cached knowledge/raw/pdfs/`（2075 项：1050 PDF + 1024
+  _text_cache 文本 + 1 md）——本地文件全部保留，仅解除版本跟踪；
+  `.gitignore` 新增 `knowledge/raw/pdfs/`，深度阅读管线后续落盘的 PDF
+  不再进入 git，仓库停止随 PDF 增长（历史提交 PDF 累计贡献 .git 约
+  3.3GB 的主要部分）。
+- 数据安全核验：`backup_manager` 的 `BACKUP_TARGETS` 含 `knowledge`
+  全目录且无 pdf 排除项（昨日 auto 备份 3.9G 实证含 PDF），移出 git
+  后备份覆盖不变，无双轨资产丢失风险。
+- AGENTS.md Git 管理策略补录该裁决与历史 blob 瘦身注意事项（历史重写
+  属危险操作，须全量备份 + 用户明示授权，本次不做）。
+- 随附：bsv 课题当日 supplementary-sources 产物。
+
 ## v7.0.1 - 2026-09-26 架构评估与文档基线刷新：AGENTS/ARCHITECTURE 对齐 skill 驱动架构 + 版本线纪律确立
 
 **用户指令"查看最近更新，对整个架构进行评估与完善，提交所有变更"。**

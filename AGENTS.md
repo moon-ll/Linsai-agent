@@ -282,6 +282,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 ### Git 管理策略
 
 - 用户数据（`sessions/`、`memory/`、`tasks/`、`references/`）已被 `.gitignore` 排除，不会意外提交。
+- **PDF 全文资产不入 git（v7.0.2 用户裁决）**：`knowledge/raw/pdfs/`（PDF 原文 + `_text_cache/` 抽取文本）已移出 git 跟踪（本地保留，备份由 `backup_manager` 每日 knowledge 全量 zip 覆盖）。git 仓库不再随深度阅读 PDF 增长；历史提交中的旧 PDF blob 仍在 `.git` 中（约 3.3GB），如需瘦身须历史重写（危险操作，须先全量备份并经用户明示授权）。
 - 每次功能迭代一个 commit，消息格式：`vX.Y.Z - 简短描述`。
 - 重要变更同步更新 `CHANGELOG.md`。
 
