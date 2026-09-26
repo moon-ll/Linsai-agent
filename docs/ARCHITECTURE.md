@@ -1,5 +1,5 @@
 > 本文件由 AGENTS.md 的架构说明一节拆分而来，供快速查阅。
-> 最后更新：2026-09-25（v6.10.44，覆盖至 v6.10.42 的架构变化；v6.9.29 后新增：知识库质量线 §3.1、不间断轮转、数据域滚动治理、research/projects 域下线）
+> 最后更新：2026-09-26（v7.0.1，覆盖至 v7.0.0 skill 架构 + v6.10.55 计量账本；本次新增：skill 资产层（§1/§4）、评审团 panel_review（§5）、知识库图谱治理（§3.1/§5），修正 §7/§8 章节乱序）
 
 ## 架构说明
 
@@ -73,6 +73,8 @@ Web 服务器使用 Mixin 架构聚合 **11 个路由模块**；`pipeline` 使�
 ```
 
 - hermes 侧另有高分自动深读（>=9、日 2 篇，简报池 schema），与 CoPilot 侧 >=8 全文库管线构成 9-10 核心档 / 8 强相关档的分层。
+- 全库质量分层（v6.10.53）：`literature_screener.py` 零 LLM 五维组合评分（相关性/重要性/可参考性/时效/笔记厚度）分 A/B/C/D 档；D 档三轮豁免甄别（老经典/被引用/厚笔记）后隔离，A 档被引用页分批升级。
+- 图谱与去重治理（v6.10.52/54）：图谱重建端点校验 + 别名归一 + stub 跳过（详见 §5 知识库数据流转）；论文页双世代确定性去重挂周日反思 job。
 - 备份：lc-daily-backup 每日 13:00（按 UTC 自然日幂等，partial 专项包不参与判断），轮转保留 7 份。
 - 数据滚动治理：housekeeping.py（v6.10.42，挂 kb-sync 链尾部）——周快照 gzip 滚动、MEMORY 目录滚动、draft 备份裁剪、bak 清理、超长笔记分割。
 
@@ -106,6 +108,7 @@ researcher ← analyst ← writer ↔ critic → reviewer
 - `proposal_lifecycle/` 包（薄 shim `proposal_lifecycle.py` 保留 CLI 与导入）：四阶段（drafts → optimizing → pending_review → archived）+ writer-critic 对抗优化循环。
 - `adversarial/` 包（薄 shim `adversarial_governance.py` 保留导入）（v6.7.6）：对抗评审奖惩与监察引擎，管理 agent 分数、禁止清单、monitor meta-review、负反馈检测。
 - `weekend_pipeline/` 包（薄入口 `weekend_pipeline.py`）（v6.7.7）：周末输入/输出/反思小任务流水线，由 `lc-weekend-worker` 每 20 分钟执行一个 pending job。
+- `skill_loader.py` + `.hermes/skills/`（v7.0.0）：**skill 资产层**——5 个 SKILL.md（nsfc-writing / research-proposal / literature-reading / method-manual / quality-review）是领域方法论/写作规范/评审标准的单一真相源，三层分工：skill 层（知识，hermes agent 会话经项目本地 trusted 目录自动加载，CoPilot 侧按节裁剪注入）/ 数据层（`memory/nsfc-standards.json` 量化参数）/ 代码层（流程编排 + 输出契约 + 运行时注入）。加载器 fail-open + 缓存，静态绑定表 管线步骤→skill。详见 `docs/SKILL-ARCHITECTURE.md`。
 
 ### 5. 提案生命周期
 
@@ -133,6 +136,7 @@ drafts（初稿）→ optimizing（优化中）→ pending_review（待校验）
   - 禁止清单（writer：占位符/模板僵化/表面修改；critic：消极评审/僵化评分/评分与内容矛盾）由规则层兜底，monitor 结合上下文判定。
   - 奖惩计算综合规则层 delta、monitor 建议、串通惩罚、校准奖励/惩罚。
   - 负反馈检测：monitor 独立分数连续下降 / 本地双降 / 连续串通 / 全局分数低于 50 触发告警，暂停自动流转，等待人工清除。
+- **评审团深度修改模式（v6.10.46-51）**：平台期课题（0.70-0.85 主平台带，v6.10.14 入队规则）或人工触发进入 `panel_review.py`——三角色独立评审（researcher/critic/reviewer 互不锚定）→ writer 一次性深度修改 → critic 只验清单收尾，通过则清 panel 标志恢复自动循环；产物缓存防 429 重试重复消耗；hermes 429 时 llm_gateway 降级链（panel→kimi/claude/glm）。归档语义（v6.10.50 用户裁决）：archived 仅收人工审查通过课题，被否设想移 `rejected_ideas` 台账。
 - **生命周期与知识库聚合（v6.7.6）**：
   - `scripts/proposal_kb_sync.py` 将各生命周期阶段 proposal 的核心信息（标题、状态、分数、核心问题、创新点、关键产物）同步到 `knowledge/wiki/projects/NSFC-强场超快/proposals/`，并自动生成索引，实现链路数据与全链路知识库聚合。
   - 已归档（approved）的 proposal 仍会通过 `proposal_lifecycle._archive_proposal` 生成独立归档元信息。
@@ -150,6 +154,7 @@ drafts（初稿）→ optimizing（优化中）→ pending_review（待校验）
   - **索引格式 v2**（`kb_index.py`）：中文 2-gram 分词（弃 3/4-gram）、扁平 chunk 数组 + 整型倒排 postings、df==1 的中文词条剔除、紧凑 JSON 序列化；157MB → ~20MB，全量重建 ~2s，检索带进程内签名缓存（mtime+size 校验）。`lit_search` 入库后即时重建索引（新文献零检索盲区）。
   - **简报链（链②）**：`sync_engine.sync_research_briefings` 同时兼容 `research_briefing_*`（旧）与 `daily_memory_*`（hermes 2026-06-08 后新命名），同日双源以 research_briefing 优先，写入走门面。
   - **健康感知**：`kb_health.get_kb_health()`（`kb_health.py --real` 查看真实指标）+ `health_sensor` 四类 KB 告警（索引停更 >48h / 生长日志断流 >7d / 蒸馏积压 >300 / 图谱连通性 <0.50），经 `lifecycle_monitor` 持久化到系统看板并飞书通知。
+  - **图谱治理（v6.10.52/54）**：`kb_maintenance.cmd_rebuild_graph` 两遍式重建——端点校验（悬空 related 引用丢弃并计数入 meta）、aliases.json 别名归一（只改写原本悬空的引用，防互指误伤）、merged_into stub 不占节点；治理前 47.2% 边端点不存在、连通性指标失真到 1.68，治理后幽灵边 0、真实连通性 0.84。`kb_merger` 论文页双世代确定性去重（arxiv_id 文件名分组 / slug 代为主 / 附录并置零 LLM / 全库引用改写 `rewrite_references`），挂入周日 `reflection_kb_merge_duplicates` job 前置执行，持续消化蒸馏新产出与既有页的并存重复；概念家族归并走 LLM 融合（人工审定映射 `manual_ops/kb_merge_concept_families.py`），周限 5 对。
 
 ### 6. 林赛总控层（v6.7+）
 
@@ -172,7 +177,7 @@ drafts（初稿）→ optimizing（优化中）→ pending_review（待校验）
 - **模式而非规则**：失败分析用模式聚类，给出 `suggested_prompt_change`，由用户/AI 决定如何应用。
 - **链路可成长**：`monitor_pipeline` 自动给低质量产物生成 `growth_actions`，提示人工重跑或自动优化。
 
-### 8. 辅助链路（v6.8.3+）
+### 7. 辅助链路（v6.8.3+）
 
 保障全链路稳定运转的四条辅助链路，与主线生命周期协同：
 
@@ -204,7 +209,7 @@ drafts（初稿）→ optimizing（优化中）→ pending_review（待校验）
 - `retrospective.py`（每周一 15:00 cron `lc-retrospective`）：综合 5 个数据源（lifecycle 执行历史 / agent scores / failure patterns / debug journal / 看板统计）生成结构化复盘报告。
 - `strategy_optimizer.py`：基于 7 天历史数据给出 stagger / max_rounds / score_threshold / timeout 等调度参数建议（仅建议，人工确认后写入 `tuning-log.json`）。
 
-### 7. 林赛控制台与设置中心（v6.7.7）
+### 8. 林赛控制台与设置中心（v6.7.7）
 
 在总控层之上新增**面向用户的统一操作界面**，把「看状态」和「调配置」合并到一个入口：
 

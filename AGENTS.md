@@ -2,7 +2,7 @@
 
 > 本文件供 AI 编码代理阅读。假设读者对本项目一无所知。
 > 项目语言：中文（所有文档、注释、脚本输出均为中文）
-> 最后更新：2026-09-25
+> 最后更新：2026-09-26
 > 提示：完整目录结构见 `docs/PROJECT-STRUCTURE.md`，完整架构说明见 `docs/ARCHITECTURE.md`。
 
 ---
@@ -13,7 +13,8 @@
 
 **核心比喻**：钢铁侠的贾维斯（J.A.R.V.I.S）。不是群聊里的旁观者，而是随时待命、深度参与、主动感知的个人合作者。
 
-**当前架构定位（v6.10+）**：
+**当前架构定位（v7.0+，skill 驱动）**：
+- **skill 层是能力单一真相源（v7.0.0 用户裁决）**：领域方法论/写作规范/评审标准沉淀在 `.hermes/skills/<name>/SKILL.md`（5 个：nsfc-writing / research-proposal / literature-reading / method-manual / quality-review），hermes agent 会话自动加载（项目本地 trusted 目录），CoPilot 侧经 `skill_loader.py` 按节裁剪注入 prompt。代码层只留流程编排 + 输出契约 + 运行时数据注入；量化参数留 `memory/nsfc-standards.json`。详见 `docs/SKILL-ARCHITECTURE.md`。
 - CoPilot 是**操作台/监控层**：提供 Web 界面、会话管理、知识库、任务追踪、提案生命周期可视化和人工决策入口。
 - hermes 是**执行端**：通过 7 个专业 profile 运行 agent loop，负责文献调研、缺口分析、申请书撰写、对抗优化等重脑力工作。
 - 两者通过 `state_sync.py`（论文统一状态）、`memory_bridge.py`（记忆同步）、`hermes_pipeline.py`（管线派活）协同。
@@ -95,6 +96,7 @@ python3 scripts/kb_distill.py --dry-run                  # raw→wiki 蒸馏预�
 python3 scripts/kb_distill.py --batch 5                  # 蒸馏最旧 5 篇（cron 每日 12:50）
 python3 scripts/kb_linker.py --apply                     # 图谱补边（蒸馏尾部自动跑）
 python3 scripts/kb_merger.py --dry-run                   # 重复页合并预览（周日限 5 对）
+python3 scripts/kb_merger.py --dedup-papers --dry-run    # 论文页双世代去重预览（确定性零 LLM，周日 job 自动执行）
 python3 scripts/kb_taxonomy.py                          # 分类候选预览
 python3 scripts/memory_reflow.py --reflow                 # 认知回流
 python3 scripts/sync_engine.py                            # 同步 hermes 产出
@@ -133,8 +135,8 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：大量脚本支持 `--self-check`，运行 `python3 scripts/{module}.py --self-check`。
 3. **E2E 集成测试**：`python3 scripts/test_e2e_learning_full.py`（需真实 Claude CLI 环境，非日常回归项）。
 
-**当前基线（v6.10.43）**：
-- `--module`：1939/1939 通过（v6.9.54 起测试框架加固：崩溃套件不再被静默吞掉、teardown 必然执行、进程零泄漏；历史累积的功能覆盖：v6.9.1 新增心跳互查绑定与看板合并写回归；v6.9.2 新增 cron 陈旧检测星期域感知与首跑宽限回归并修正旧用例日期盲区；v6.9.3 新增范例注入可观测性回归；含生命周期 cron、对抗评审、提案 KB 同步、周末任务流水线、章节评审/整体评审、微调度器、轮次完成 break、derived job 优先级、prompt 优化器、看板轮次统计、stale job 回收、monitor 看板时间戳、维度提取修复、质量门槛、MOC 去重修复、标签提取修复、质量天花板收敛/下降检测、维度轮换、输入端熔断（v6.8.53 数据源修复）、审核反馈闭环、KB 健康评分、P0 跨轮持久化、prompt 优化器循环断裂、agent 分数奖惩闭环、nsfc 标准补全、范例注入修复、维度轮换修复、cross-proposal 数据源修复、研究设想质量门槛 idea_review、停滞课题检测修复、退回 idea_review 重触发修复、monitor 降级路径修复、writer 审核反馈注入、同步优化限制、KB 指标持久化、输入端熔断工作日检测、debug journal 压缩、输入端熔断数据源修复、cron 去重默认清单、周末跨周重置按阶段自身时间、告警防线可触发（v6.8.54 KB 四类告警端到端）、cron 拓扑对账（缺失/重复/漂移）、双上限终态自动解锁、error_history 裁剪、智能辅助验收（v6.9.0 验收决策包预审/一键采纳/diff 摘要、负反馈 24h 自愈、最佳轮次自动回退、立项决策包三档建议、策略分级自动应用、待人工队列聚合降噪催办））
+**当前基线（v7.0.1）**：
+- `--module`：1943/1943 通过（v6.9.54 起测试框架加固：崩溃套件不再被静默吞掉、teardown 必然执行、进程零泄漏；v6.10.55 起账本测试污染守卫（step_usage 在测试入口拒绝记账，历史 110 行假 mock 数据已清洗）；v7.0.0 起 skill 架构测试（test_nsfc_writing_skill / test_skill_integration / test_step_usage_triage 42 用例）纳入；历史累积的功能覆盖：v6.9.1 心跳互查绑定与看板合并写；v6.9.2 cron 陈旧检测星期域感知；v6.9.3 范例注入可观测性；含生命周期 cron、对抗评审、提案 KB 同步、周末任务流水线、章节/整体评审、微调度器、轮次完成 break、derived job 优先级、prompt 优化器、看板轮次统计、stale job 回收、维度提取修复、质量门槛、MOC 去重、标签提取修复、质量天花板收敛/下降检测、维度轮换、输入端熔断、审核反馈闭环、KB 健康评分、P0 跨轮持久化、agent 分数奖惩闭环、nsfc 标准补全、cross-proposal 数据源修复、idea_review 质量门槛、停滞课题检测、智能辅助验收（v6.9.0 六件套）、评审团 panel_review（v6.10.46-51）、文献质量筛选 literature_screener（v6.10.53）、KB 双世代去重与图谱治理（v6.10.52/54，test_kb_merger_dedup））
 - `--scenario`：16/16 通过
 - `--persona`：38/38 通过
 - `--web-ci`：见各版本 CHANGELOG（当前 1400+）（全量自动发现测试套件；Web API 虚拟用户测试覆盖所有主要 API 命名空间；v6.9.56 起套件发现含 __module__ 去重、套件间模块卫生；test_proposal_kb_sync 因跨套件模块污染风险全量跳过、单跑验证 11/11，test_optimize_v6817 跳过端到端方法、单跑 11/11——详见 CHANGELOG v6.9.56 已知限制）
@@ -200,7 +202,7 @@ python3 -m py_compile scripts/*.py
 
 ### 模块分类与导入边界
 
-模块分为 **CoPilot 核心**、**研究管线**、**共享基础设施**、**知识库引擎**、**Web 路由 Mixin** 五类。核心模块与研究管线模块互相隔离，仅共享基础设施可双向导入；研究管线禁止直接导入会话、记忆、LLM 路由等核心模块，LLM 统一走 `llm_gateway`。详见 `docs/ARCHITECTURE.md` §1。
+模块分为 **CoPilot 核心**、**研究管线**、**共享基础设施**、**知识库引擎**、**Web 路由 Mixin** 五类；另有 **skill 资产层**（`.hermes/skills/` 5 个 SKILL.md，v7.0.0 起由 `skill_loader.py` 统一加载，非 Python 模块故不入导入边界体系）。核心模块与研究管线模块互相隔离，仅共享基础设施可双向导入；研究管线禁止直接导入会话、记忆、LLM 路由等核心模块，LLM 统一走 `llm_gateway`。详见 `docs/ARCHITECTURE.md` §1。
 
 ### 数据域隔离
 
@@ -216,7 +218,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 
 ### hermes 协作架构
 
-由 `linsai`、`pipeline-runner`、`researcher`、`analyst`、`writer`、`critic`、`reviewer` 7 个 profile 组成。关键协作文件包括 `state_sync.py`（论文状态总线）、`memory_bridge.py`（记忆同步）、`hermes_pipeline.py`（六阶段派活）、`proposal_lifecycle/` 包（四阶段生命周期，薄 shim `proposal_lifecycle.py` 保留 CLI）、`adversarial/` 包（对抗奖惩，薄 shim `adversarial_governance.py` 保留导入）、`weekend_pipeline/` 包（周末输入/输出/反思小任务流水线）。详见 `docs/ARCHITECTURE.md` §4。
+由 `linsai`、`pipeline-runner`、`researcher`、`analyst`、`writer`、`critic`、`reviewer` 7 个 profile 组成。关键协作文件包括 `state_sync.py`（论文状态总线）、`memory_bridge.py`（记忆同步）、`hermes_pipeline.py`（六阶段派活）、`proposal_lifecycle/` 包（四阶段生命周期，薄 shim `proposal_lifecycle.py` 保留 CLI）、`adversarial/` 包（对抗奖惩，薄 shim `adversarial_governance.py` 保留导入）、`weekend_pipeline/` 包（周末输入/输出/反思小任务流水线）、`skill_loader.py`（v7.0.0 统一 skill 加载器：读 `.hermes/skills/` 按节裁剪，静态绑定表 管线步骤→skill，fail-open + 缓存，被 optimize/executor/hermes_pipeline/idea_generator 四处消费）。详见 `docs/ARCHITECTURE.md` §4 与 `docs/SKILL-ARCHITECTURE.md`。
 
 **周末流水线执行语义（v6.9.18 输入链路治理）**：input 阶段 6 job——collect（方向词表过滤跨领域论文 + 运维简报识别，`scope-terms.json` 可手工编辑）→ summarize（tier≤2 主源，单次 30 篇）→ cluster_assign（增量归簇，零 LLM，中文 2-gram + 关键词 overlap，簇 ID uuid 防碰撞，3 篇起簇，`clusters.py` 注册表持久化 `memory/weekend-input/clusters.json`）→ cluster_distill（簇内提炼知识卡，周限 8 簇，标记 distilled_by=llm/fallback）→ topic_match（簇 vs 全阶段课题路由：Jaccard 预筛 + LLM 仲裁；new 动作四重门槛——成员 ≥3 + LLM 知识卡 + 方向相关 + 与现有课题相似度 <0.50，周配额 2，不达标路由 defer 继续积累）→ compose（路由落地：new 注册 + 立项决策包进 human_queue activate 人工队列 / merge 融合（同目标簇连通分组，主簇注入知识卡、其余只挂信息源）+ 信息源挂载用簇内 member_summaries 跨周可用 / expansion 挂载 `02_literature/supplementary-sources-{date}.json`）。聚类防冗余：单篇不成簇、3 篇起簇、新簇与已有簇（含 linked/closed）查重、orphan 42 天超龄清理、open 簇 4 周无更新自动 closed。源甄别：已蒸馏论文（wiki/papers 有同 arxiv_id 页）排除，tier 分层 paper=1/briefing=2/capture=3/note=3。job 模板可声明 `artifact` 产物路径（`{date}` 按 job 自身 finished_at 格式化），`_verify_artifacts` 三阶段通用地校验"done 必有产物"，缺失级联重置自愈；handler 注册 key 为 `(stage, step)` 二元组；`run_stage` 按 per-job 粒度持锁（stage cron 与 20 分钟 worker 在 job 间隙协作推进），`run_next` 非阻塞抢锁、锁忙温和退出（skipped=lock_busy）、执行后补阶段终态汇总；dry-run 零落盘（预览不留假 done，scope 词表生成同样不落盘）；`processed_sources` 随 sync 滚动裁剪（保留 28 天）；废弃 job 由 `DEPRECATED_INPUT_JOBS` 清单在 sync 时清理 state 残留。
 
@@ -230,7 +232,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 
 ### 林赛控制台与设置中心（v6.7.7）
 
-面向用户的统一操作界面：`web_routes_system.py` 提供 `/api/console/*`（流水线/Agent/告警），`web_routes_settings.py` 提供 `/api/settings/*`（7 类配置读写与变更预览）。前端对应 `web/js/console.js` 与 `web/js/settings_center.js`，支持一键触发 repair/orchestrate/optimize/clear-alert。详见 `docs/ARCHITECTURE.md` §7。
+面向用户的统一操作界面：`web_routes_system.py` 提供 `/api/console/*`（流水线/Agent/告警），`web_routes_settings.py` 提供 `/api/settings/*`（7 类配置读写与变更预览）。前端对应 `web/js/console.js` 与 `web/js/settings_center.js`，支持一键触发 repair/orchestrate/optimize/clear-alert。详见 `docs/ARCHITECTURE.md` §8。
 
 ### 辅助链路（v6.8.3+）
 
@@ -246,6 +248,10 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 - **API 故障防线（v6.8.46-v6.8.48）**：`_run_hermes` 对 returncode=0 的输出做 API 错误特征检测（429/配额耗尽/余额不足等 10 种），命中即 success=False，防止 MiniMax Token Plan 耗尽期错误文本被解析成伪分数（实测案例：0.81→0.18 污染）；monitor 解析失败（0.0 非真实分）跳过奖惩不误扣；`_extract_dimension_scores` 对 <300 字符短输出不产生分数。
 - **知识库每日治理（v6.8.51 + v6.9.5 + v6.9.6）**：`lc-kb-sync` cron（每日 12:40）执行 `kb_auto_sync.py`（多端同步 + 索引/图谱无条件重建）与 `growth_engine.py --apply`（生长阶段晋升）；`lc-kb-distill` cron（每日 12:50 主档 + 周日 20:00 补档）执行 `kb_distill.py --auto` 批量 raw→wiki 蒸馏（最旧优先，自适应档位；v6.9.75 起分层蒸馏：has_fulltext 全文级五要素精读 digest_level=fulltext / 无全文摘要级 digest_level=abstract，deep_read_pipeline 负责 PDF 抓取与全文标记，`pending_distill_list` 清单口径与告警同源、排除 `raw/pdfs/_text_cache/`，产物强制注入纯文件名 `source_raw`，单篇失败跳过不中断批次）——此前 `distill_raw_to_wiki`/`save_distilled_wiki` 接口存在但无流水线生产者，351 项积压零消化，本 cron 补上编排缺失；蒸馏尾部追加 `kb_linker.py --apply`（关键词匹配补 related 边，零 LLM，幂等），治理 graph_connectivity（实测 0.45→0.70）。周日反思阶段（v6.9.6）新增 `reflection_kb_deep_health`（kb_health_weekend 重复概念检测 + derived>30d 降级 + 图谱孤儿清理 + kb_taxonomy 候选提示）与 `reflection_kb_merge_duplicates`（`kb_merger.py` 重复页合并执行器：LLM 融合正文失败降级附录并置、related/tags 边迁移、被并页转重定向 stub，周限 5 对）；`kb_taxonomy.py` 按 tags 频率聚类重建分类体系（clean_tag 清洗 + min_freq=5 + 上限 12，apply 后自动刷新 matched_paths，实测 coverage 0.23→0.70）。写入统一走 `kb_wiki` 门面（防双 frontmatter 污染）；索引格式 v2（扁平 chunk + 整型倒排 + 2-gram，157MB→20MB，两段式检索 + 进程内缓存）；简报同步兼容 `research_briefing_*`/`daily_memory_*` 双命名；`health_sensor` 新增 KB 四类告警（索引停更/生长断流/蒸馏积压/图谱失连）。详见 `docs/ARCHITECTURE.md` 知识库数据流转章节。
 - **智能辅助验收与异常自愈（v6.9.0）**：人机分工实测为"执行/修复/治理全自动，仅 3 法定节点（立项激活、验收、策略 apply）+ 2 异常恢复需人"。本层让验收智能辅助、异常自动恢复、等人事项集中可视：① 验收决策包 `review_dossier.py`（pending_review 晋级时自动生成规则预审三档 approve_lean/attention/reject_lean + diff 摘要，审核会话自动注入节选，`POST /api/lifecycle/{id}/review-adopt` 守卫链通过后一键采纳归档，审计 `adopted_via="one_click"`；门槛 REJECT_SCORE_GATE=0.75 与自动晋级线 0.9 分离）② 负反馈 24h 冷却自愈（`should_auto_clear_negative_feedback`，每课题至多 1 次，清除同时降级 `idea_review_required=True`；冷却中不入人工队列降噪）③ 质量退化自动回退（两连降且距最佳 >0.03 → `perform_auto_rollback` 恢复最佳轮次草稿，原稿存 `-pre-rollback.md`，每课题至多 1 次）④ 立项决策包（`idea_generator.recommend_activation` 三档 hold/merge/activate + 可行性启发式，注册时写 `00_idea-dossier.md`）⑤ 策略分级自动应用（白名单 stagger_seconds/score_threshold，单向规则（threshold 只升不降）+ 7 天去重 + 单次上限 2 项 + `confirmed_by="auto:low-risk"`，周复盘后自动应用）⑥ 待人工队列 `human_queue.py`（聚合验收/立项/负反馈三类等人事项，超 72h 催办告警按天数桶去重，持久化 `memory/human-queue.json`，控制台右栏面板 + `GET /api/console/human-queue`）。
+- **评审团深度修改模式（v6.10.46-51）**：`panel_review.py` 三角色独立评审（researcher/critic/reviewer 互不锚定）→ writer 一次性深度修改 → critic 只验清单收尾，通过则清 panel 标志恢复自动循环；产物缓存（429 中断重试不重复消耗）；hermes 429 时 llm_gateway 降级链（panel→kimi/claude/glm）。v6.10.14 起平台期课题（0.70-0.85 主平台带）自动进评审团队列。v6.10.50 归档语义修正（用户裁决）：archived 仅收人工审查通过课题，被否设想移 `rejected_ideas` 台账 + `_rejected-ideas/` 目录。
+- **文献质量筛选器（v6.10.53）**：`literature_screener.py` 零 LLM 成本五维组合评分（相关性/重要性/可参考性/时效/笔记厚度）分 A/B/C/D 四档；D 档经三轮收严甄别（老经典豁免/被引用豁免/厚笔记豁免）后隔离；A 档中被引用页按 combo 降序分批升级。
+- **全链调用计量账本（v6.10.55）**：`step_usage` 记录每次 LLM/hermes 调用（llm_router 含 provider 级 429 落账 + hermes agent profile 主模型归因），JSONL 月分片 `memory/usage/step-usage-YYYY-MM.jsonl`，CLI `--summary`/`--tail`；测试入口（test_*/self_test）拒绝记账防污染。
+- **知识库图谱治理（v6.10.52/54）**：图谱全量重建两遍式端点校验（悬空 related 引用丢弃并计数、aliases.json 别名归一、merged_into stub 不占节点）——治理前 47.2% 边端点不存在、连通性指标失真到 1.68；`kb_merger` 论文页双世代确定性去重（arxiv_id 文件名分组，slug 代为主，附录并置零 LLM，全库引用改写），挂入周日反思 job 前置执行，持续消化蒸馏新产出与既有 slug 页的并存重复。
 
 ---
 
@@ -266,11 +272,12 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 
 ### 版本号规范
 
-- **版本号来源**：`VERSION` 文件为唯一真相源（当前 `6.9.8`）。
+- **版本号来源**：`VERSION` 文件为唯一真相源（当前 `7.0.1`）。
 - **格式**：`MAJOR.MINOR.PATCH`
-  - `MAJOR`：不兼容的数据结构变更（需迁移脚本）
+  - `MAJOR`：不兼容的数据结构变更（需迁移脚本）或架构级迁移（v7.0.0：prompt 驱动 → skill 驱动）
   - `MINOR`：新增功能（向后兼容）
   - `PATCH`：缺陷修复、文档更新、性能优化
+- **版本线纪律（v7.0.1 确立）**：MAJOR 发布后沿新主线递增，**不得回退旧 minor 线**——2026-09-26 曾出现 v7.0.0 之后又提交 v6.10.55 的倒退（CHANGELOG 顺序正常但版本号违背单调性）。提交前以 CHANGELOG 最新条目为对账基准，新版本号必须严格大于全部历史条目。
 
 ### Git 管理策略
 
@@ -355,7 +362,7 @@ python3 scripts/migrate.py
 
 ---
 
-*版本：6.9.19*
-*日期：2026-08-15*
+*版本：7.0.1*
+*日期：2026-09-26*
 *创建者：AI 编码代理*
 *上游资产来源：virtu-LinSai v2.7*

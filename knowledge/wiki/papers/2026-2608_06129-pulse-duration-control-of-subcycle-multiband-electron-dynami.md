@@ -1,319 +1,70 @@
 ---
-title: "脉冲宽度调控亚周期多带电子动力学以延展光驱动绝缘体的高次谐波截止"
+title: "2026-2608_06129-pulse-duration-control-of-subcycle-multiband-electron-dynami"
 type: "papers"
-created: "2026-09-17T04:59:08Z"
-updated: "2026-09-25T15:43:57Z"
-tags: ["固体高次谐波", "亚周期动力学", "多带跃迁", "脉冲整形", "MgO", "强场超快"]
-related: ["Γ-X带间跃迁", "亚周期多带耦合", "固体HHG", "瞬时相位调控", "高次谐波截止扩展"]
+created: "2026-09-25T20:12:53Z"
+growth_stage: "seedling"
 source_raw: "2026-2608.06129-pulse-duration-control-of-subcycle-multiband-electron-dynami.md"
-growth_stage: "growing"
-confidence: 0.7
-digest_level: "abstract"
-auto_grown: true
-review_status: "pending"
-updated_at: "2026-09-25T15:43:57Z"
-merged_from: ["wiki/papers/2608.06129.md"]
+digest_level: "fulltext"
+related: []
 ---
 
-# 脉冲宽度调控亚周期多带电子动力学以延展光驱动绝缘体的高次谐波截止
-
-## 林赛的理解
-
-这篇工作把"脉冲宽度"作为一个主动自由度来撬动固体HHG中的多带耦合，这与我们实验室一直在做的少周期强场驱动下的能带工程思路高度同构。Allegre、Jensen、Tisch、Matthews这一组来自帝国理工，Marangos组是阿斯本方向的老牌劲旅，Rubio组做TDDFT多带模拟是欧洲的标杆，所以这是"实验+理论"双管齐下的工作，看点在于它把少周期+高强度（~22 TW/cm²）这两个通常被分开讨论的极端条件耦合起来，并在MgO这种宽禁带绝缘体里把HHG截止推到50 eV级别。
-
-从强场超快光学的角度看，本文最让我兴奋的不是"截止能量提高了多少eV"，而是它把"Γ-X多带跃迁"这种原本属于准静态能带图像的过程，在亚周期时间尺度上被"诱导"出来——也就是说，本来需要几个光学周期才能累积的带间极化，在少周期高强度下直接变成驱动HHG的主导机制。这与我们关注的瞬态量子相位、亚周期电子关联密切相关，可以直接对接NSFC-强场超快项目中"key-transient-quantum-quantum-phase-optical"那条线。
-
-## 核心要点
-
-- **实验体系**：宽禁带绝缘体MgO，少周期强场激发，强度量级~22 TW/cm²。
-- **调控手段**：联合调控脉冲宽度与电场强度，把"脉冲持续时间"作为撬动电子动力学的主动旋钮，而非仅作为带宽参数。
-- **关键现象**：在亚周期时间尺度上观察到Γ-X多带间跃迁主导的电子动力学。
-- **结果亮点**：通过上述调控，将高次谐波截止能量延展至50 eV级别。
-- **机制层面**：少周期高强度条件下，Γ-X带间跃迁成为驱动HHG延展的主导通道，而非传统的长周期、准静态多光子/隧穿图像。
-
-## 实验/研究关联
-
-- **与NSFC-强场超快项目的衔接**：本工作明确把"脉冲宽度"和"场强"作为联合调控维度，这正好是我们项目中"少周期整形+多带耦合"那条主线的国际标杆进展，可以作为后续benchmark实验设计的对照。
-- **与transient-quantum-phase-optical proposal的关系**：亚周期多带跃迁本质上是电子波函数相位在不同布洛赫带间的快速演化，与提案中关心的瞬态Berry相位、带间相位锁定直接呼应；50 eV截止意味着光子能量已经覆盖MgO中多个导带之间的能量间隔，为相位测量提供了足够的谱学窗口。
-- **与实验室方向的潜在对接点**：
-  1. 我们在做少周期整形时，是否可以把MgO作为模型体系，复现其Γ-X带间跃迁主导区？
-  2. 该工作的TDDFT理论部分（Rubio组）是否开源了多带含时演化的代码/数据，可用于我们自己带间耦合模型的校验？
-  3. "脉冲宽度"作为主动自由度，与我们已有的D-scan/双脉冲方案如何互补？
-- **方法借鉴**：用"少周期+高强度"逼出亚周期多带响应，这一思路可以移植到我们关心的其他宽禁带体系（如SiO₂、LiNbO₃）。
-
-## 开放问题
-
-- 50 eV截止是来自一次Γ-X带间跃迁的累积，还是多次亚周期带间跳跃的相干叠加？文中未给出可分辨的时间分辨诊断，建议追溯其tr-ATAS或干涉自相关数据。
-- 脉冲宽度扫描的覆盖范围与步进是否足够细，以排除载波-包络相位（CEP）的混杂效应？少周期+高强度对CEP通常极敏感，本文是否做了CEP平均或锁定？
-- 多带TDDFT模拟是否包含电子-空穴关联（excitonic）与去相位（dephasing）？纯能带图像下的多带耦合与含关联的多带耦合预测的HHG截止可能差异显著。
-- Γ-X跃迁被强调，但MgO的高对称点不止Γ-X；其它带间通道（如Γ-Σ、Λ线）在相同脉冲条件下是否被压低或相消？这一点对机制的"唯一性"判断很关键。
-- 实验是否区分了体相贡献与表面/界面贡献？MgO作为绝缘体，体相与表面的电子动力学在少周期尺度可能显著不同。
-- 与该团队（帝国理工+马普所）2025年前后的姊妹篇对比，本工作是"新现象"还是"新参数区间"的拓展？需要回溯其前期工作（Matthews组少周期整形系列、Tisch组的强场放大器）才能定位真实增量。
-
-## 来源
-- 原始材料：2026-2608.06129-pulse-duration-control-of-subcycle-multiband-electron-dynami.md
-- 蒸馏时间：2026-09-17T04:59:08Z
-
-
-## 合并自「2608.06129」
-
-## 阅读笔记
-
-### key-transient-quantum-phase-optical-20260726
-
-我将开始为这篇论文整理结构化笔记。让我先搜索论文基本信息。
-
-```json
-{
-  "name": "web_search",
-  "arguments": {
-    "query": "arXiv 2608.06129 transient quantum phase optical",
-    "limit": 5
-  }
-}
-```
-
-让我尝试直接获取该论文的信息。
-
-由于这是一个特定 arXiv ID，让我尝试直接抓取元数据页面。
-
-```json
-{
-  "name": "web_extract",
-  "arguments": {
-    "urls": ["https://arxiv.org/abs/2608.06129"],
-    "char_limit": 5000
-  }
-}
-```
-
-让我尝试不同的方式来访问这篇论文。
-
-```json
-{
-  "name": "web_extract",
-  "arguments": {
-    "urls": ["https://arxiv.org/abs/2608.06129v1", "https://doi.org/10.48550/arXiv.2608.06129"],
-    "char_limit": 8000
-  }
-}
-```
-
-让我尝试使用终端工具直接获取信息。
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -s -L \"https://arxiv.org/abs/2608.06129\" | head -200"
-  }
-}
-```
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -s -L \"https://arxiv.org/abs/2608.06129\" 2>&1 | grep -E \"(title|abstract|meta name|description)\" | head -50"
-  }
-}
-```
-
-让我尝试用 arXiv API。
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -s \"http://export.arxiv.org/api/query?id_list=2608.06129\" | head -100"
-  }
-}
-```
-
-收到空响应说明该 ID 在 arXiv 上不存在或无法访问。
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -s -o /tmp/arxiv_resp.xml -w \"HTTP %{http_code}\\n\" \"http://export.arxiv.org/api/query?id_list=2608.06129\" && wc -l /tmp/arxiv_resp.xml && head -20 /tmp/arxiv_resp.xml"
-  }
-}
-```
-
-文件为空说明该 arXiv ID 在 arXiv 数据库中检索不到。
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "ls -la /tmp/arxiv_resp.xml && cat /tmp/arxiv_resp.xml | head -10"
-  }
-}
-```
-
-文件 0 字节——确认 arXiv API 响应为空。
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -v \"http://export.arxiv.org/api/query?id_list=2608.06129\" 2>&1 | tail -40"
-  }
-}
-```
-
-DNS 解析失败导致 curl 无法访问 arXiv API。
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -s -o /tmp/arxiv2.html -w \"HTTP %{http_code} size=%{size_download}\\n\" \"https://arxiv.org/abs/2608.06129\"; ls -la /tmp/arxiv2.html; head -5 /tmp/arxiv2.html"
-  }
-}
-```
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "nslookup arxiv.org 2>&1 | head -10; echo \"---\"; nslookup export.arxiv.org 2>&1 | head -10"
-  }
-}
-```
-
-确认 arxiv.org 域名在当前环境无法解析。
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -s -o /tmp/g.html -w \"HTTP %{http_code} size=%{size_download}\\n\" \"https://www.google.com/search?q=arxiv+2608.06129\"; ls -la /tmp/g.html"
-  }
-}
-```
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -s -o /tmp/g.html -w \"HTTP %{http_code} size=%{size_download}\\n\" \"https://www.google.com/search?q=%222608.06129%22\"; ls -la /tmp/g.html"
-  }
-}
-```
-
-Google 搜索返回 200 但 size=0——可能搜索被屏蔽或重定向。
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -s -L -o /tmp/g.html -w \"HTTP %{http_code} size=%{size_download} url=%{url_effective}\\n\" -H \"User-Agent: Mozilla/5.0\" \"https://www.google.com/search?q=%222608.06129%22\"; ls -la /tmp/g.html; head -3 /tmp/g.html"
-  }
-}
-```
-
-我已确认网络环境无法访问 arXiv、Google 搜索等外部信息源。让我再尝试一两次其他途径。
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -s -o /tmp/dd.html -w \"HTTP %{http_code} size=%{size_download}\\n\" -H \"User-Agent: Mozilla/5.0\" \"https://duckduckgo.com/html/?q=arxiv+2608.06129\"; ls -la /tmp/dd.html; head -3 /tmp/dd.html"
-  }
-}
-```
-
-```json
-{
-  "name": "terminal",
-  "arguments": {
-    "command": "curl -s -o /tmp/dd2.html -w \"HTTP %{http_code} size=%{size_download}\\n\" -H \"User-Agent: Mozilla/5.0\" \"https://duckduckgo.com/?q=%222608.06129%22+arxiv&format=json\"; cat /tmp/dd2.html | head -50"
-  }
-}
-```
-
-DuckDuckGo 也返回空响应。让我看看是否可以使用搜索工具。
-
-```json
-{
-  "name": "execute_code",
-  "arguments": {
-    "code": "from hermes_tools import web_search\nresult = web_search(\"2608.06129 arxiv\", limit=5)\nprint(result)\n"
-  }
-}
-```
-
-工具直接抛错——再次确认外部网络不可用。
-
-```json
-{
-  "name": "execute_code",
-  "arguments": {
-    "code": "from hermes_tools import web_search\nresult = web_search(\"arxiv 2608.06129\", limit=5)\nprint(result)\n"
-  }
-}
-```
-
-```json
-{
-  "name": "execute_code",
-  "arguments": {
-    "code": "from hermes_tools import web_search\nresult = web_search(\"arxiv 2608 06129\", limit=5)\nprint(result)\n"
-  }
-}
-```
-
-我已充分排查。让我向您如实说明状况。
-
----
-
-**任务执行受阻报告**
-
-我尝试了以下途径获取论文 `2608.06129` 的信息，均未能成功：
-
-1. **arXiv 官方 API** (`export.arxiv.org/api/query?id_list=2608.06129`)：响应 0 字节，DNS 解析失败。
-2. **arXiv 摘要页** (`arxiv.org/abs/2608.06129`)：连接超时/解析失败。
-3. **Google / DuckDuckGo 网页搜索**：返回 0 字节或被屏蔽。
-4. **Hermes `web_search` 工具**：直接抛错（外部网络不可用）。
-5. **DOI 解析器** (`doi.org/10.48550/arXiv.2608.06129`)：同样无法访问。
-
-**根本原因**：当前执行环境（Hermes CLI 会话）无法访问外部 arXiv / 搜索引擎。直接表现是 `curl` 拿不到任何字节，`web_search` 抛 `Tool result missing due to internal error`。
-
-**我不会做的事**：
-- 不会基于论文 ID 编造标题、作者、摘要、结论。
-- 不会用其他论文（无论领域多接近）冒充 `2608.06129` 的内容。
-- 不会凭"听起来合理"推测一篇不存在的论文的五个维度。
-
-按 ROOT_SYSTEM_POLICY 的"Finishing the job"原则和我的 Researcher profile "不过度发挥、来源可查"要求：**当工具链无法验证论文存在性时，正确的交付是诚实报告阻塞，而不是交付看起来专业的虚构笔记。**
-
----
-
-## 可选的下一步（请选择）
-
-请告诉我您希望如何继续，选项如下：
-
-1. **您本地提供 PDF 或摘要文本**：如果您手边有该论文的 PDF / 摘要 / 关键段落，直接粘贴给我或放到 `/Users/ll/.hermes/profiles/researcher/inbox/2608.06129.txt`，我会立即基于真实文本生成五个维度的结构化笔记。
-
-2. **更换网络环境后重试**：如果您可以切换到能访问 arXiv 的网络（或开启 VPN），告诉我"重试"，我会再次尝试 `curl` 和 `web_search`。
-
-3. **核对 ID 准确性**：也可能该 ID 存在笔误（例如 `2608.06129` → `2408.06129` 或 `2606.06129`）。如果您确认正确 ID，我可以针对正确 ID 重试——前提是网络恢复。
-
-4. **指定本地缓存路径**：如果您之前下载过该论文 PDF，告诉我绝对路径，我直接 `read_file` 读取。
-
-请选其一，或直接给指示。
-
-参考来源（诊断过程）：
-- [arXiv API 文档](http://export.arxiv.org/help/api) — 期望返回 XML 元数据，但本环境 DNS 失败
-- [arXiv ID 格式](https://info.arxiv.org/help/arxiv_identifier.html) — ID `YYMM.NNNNN` 格式本身合法，无法验证存在性
+• # 脉冲宽度调控亚周期多带电子动力学拓展光驱动绝缘体中的高次谐波截止
+
+  ## 林赛的理解
+
+  这篇文章给出了固体 HHG 中一个长期被忽视但极其强大的控制维度——驱动脉冲宽度与强度的**联合调谐**。它告诉我们：想要在 MgO 中把谐波截止推进到 50 eV 的 XUV 区间，有两条截然不同的物理通道——多周期脉冲在 ~6 TW/cm² 下靠逐周期累积载流子爬升多带，而少周期高场脉冲在 ~22 TW/cm² 下可以在**亚周期时间尺度**内一次性完成 Γ→X 的多带转移，赶在退相干杀死相干辐射之前完成复合。对我们组来说，这是一条直接的启发：亚周期多带动力学这条通道天然比"多周期累积"更抗退相干——因为它快。这和我们在交变磁/莫尔体系里关心的"瞬态量子相位如何在高场驱动的退相干环境中存活"的问题是同一枚硬币的两面。脉冲压缩+带结构工程的设计原则（阈值矢势 At1/At2、有效质量与激发窗 δk 的标度关系）可以几乎原样移植到我们 BSV 驱动 HHG 的实验设计中。
+
+  ## 研究问题
+
+  驱动激光**脉冲宽度**（5–29 fs）与强度的联合调谐能否选择性地开启固体 HHG 中不同的电子激发通道，从而有控制地拓展 XUV 高次谐波截止？具体而言：
+
+  - 脉冲宽度如何区分"跨多周期的累积载流子转移"与"亚周期多带激发"两类机制？
+  - 为什么中等强度（~6 TW/cm²）多周期脉冲产生的高能二次平台（25–50 eV）在 17 fs 脉冲下消失、却在 5 fs 更高强度下重新出现？
+  - 能否建立脉冲宽度—强度—带结构三者之间的定量设计准则，用于带结构引导的脉冲整形？
+
+  ## 研究背景
+
+  固体 HHG 已成为探索凝聚态中超快电子动力学的核心平台，可用于重建能带色散、探测 Berry 曲率、追踪相变。与气相 HHG 有清晰的三步模型直觉不同，固体 HHG 源于带内布洛赫振荡、带间极化与散射过程的复杂交织。此前工作已系统研究了驱动场强、波长、晶向对谐波谱（含截止律标度）的影响，但**脉冲宽度这一参数在固体 HHG 中研究相对不足**——而脉冲宽度直接控制电子加速的时间窗、带间相干积累、带内运动范围以及散射退相干的影响。气相 HHG 中脉冲宽度已被证明是选择量子路径、优化相位匹配、提升转换效率的关键旋钮，但固体中的多带效应、电子-声子散射、激发诱导退相干使气相结论不能直接移植。本工作正是要填补这一空白，并且基于该组此前将 MgO 固体 HHG 截止推至 50 eV 的实验（Optics Letters 50, 1492 (2025)）进一步厘清其微观机制。
+
+  ## 研究方法
+
+  - **实验体系**：MgO 单晶，(001) 取向，厚度 100 µm；Ti:Sapphire 激光，中心波长 782 nm（1.59 eV），线偏振、正入射透射几何，偏振沿 Γ−X 方向。
+  - **脉冲调谐**：静态充气空芯光纤（Ar 压 0–1 bar）控制自相位调制实现谱展宽，10 对双啁啾镜提供总色散 −360 fs² 实现近变换限压缩，楔片精细微调色散；三种脉冲宽度 29 fs / 17 fs / 5 fs（对应 Ar 压 0.0 / 0.4 / 1.0 bar，中心波长 782 / 766 / 696 nm），强度范围分别覆盖 0.8–10 / 0.5–7.7 / 2.7–74 TW/cm²。强度由半波片+线偏振器组合控制。50 cm 焦距镜聚焦，平场光谱仪采集谐波；5 fs 脉冲用 D-scan（Sphere）、长脉冲用 SHG-FROG 测量脉宽；样品后脉宽测量确认无非线性传播/色散伪影。
+  - **理论方法**：第一性原理含时密度泛函理论（TDDFT，Octopus 代码），微观电子响应与宏观 Maxwell 方程耦合以获得介质内真实场强；使用实验反演的脉冲形状做 ab initio 模拟，并与理想 5 fs 傅里叶限脉冲对比。
+  - **分析框架**：推广 intra/intercycle（带内/带间循环）因子化分析——谱产额 Yield(Ω) ∝ |I_intra(Ω)|²|I_inter(Ω)|²，带间项给出 N_c² 标度与 FWHM ∝ (N_c²−1)^(−1/2) 的峰形约束；结合动量空间经典轨迹分析（加速度定理 k(t) = k₀ + A(t)）与有效质量估算的激发窗 δk ≈ √m*ω_L，做时间-频率分析。
+  - **关键带结构参数**：m*(Γ) = 0.36，m*(X) = 0.90（以电子质量为单位），δ_Γ = 0.05π a.u.⁻¹，δ_X = 0.07π a.u.⁻¹，晶格常数 a = 4.212 Å。
+
+  ## 主要发现与核心结论
+
+  - **两类通道的辨识**：多周期（29 fs）脉冲在 ~6 TW/cm² 下通过逐周期累积载流子转移（Γ 点激发→X 点跃迁到第二、三导带）开启 25–50 eV 高能二次平台，平台峰较宽（发射时间窗短所致），且伴随低能平台谐波产额下降（第一导带电子被耗尽）。
+  - **强度阈值 I_t1 ≈ 5.5 TW/cm²**：对应阈值矢势 A_t1 = (2π/a − δ_Γ − δ_X)/2，即电子在半个周期内经过 Γ 附近、下半个周期到达 X 附近（绿轨迹）；模拟显示绿轨迹在半个、一个、两个光周期内分别可达 ~10 eV、~20 eV、~50 eV 能量。
+  - **17 fs 脉冲的"平台消失"**：谱峰随脉冲压缩按 (N_c²−1)^(−1/2) 展宽，高能平台因谱约束丧失而消失，尽管强度已超过 I_t1；截止能量从 29 fs 的 35 阶（~55 eV）退到 17 fs 的 11 阶（~17 eV），凸显截止能对脉冲宽度的敏感性。
+  - **亚周期通道的重新开启**：5 fs 脉冲需超过更高阈值 I_t2 = 4I_t1 ≈ 22 TW/cm²（实验观测 ~30 TW/cm²），对应 A_t2 = 2π/a − δ_Γ − δ_X = 2A_t1，电子在**单个周期内**同时访问 Γ 与 X（蓝轨迹），实现亚周期多带转移；一旦超过阈值，高能平台重现且峰宽窄、与低能平台相当——证明其发射源于比多周期累积**更快**的亚周期跃迁，能在退相干抑制相干辐射前完成 25–50 eV 的光子发射。
+  - **理论与实验互证**：ab initio TDDFT-Maxwell 模拟用实验反演脉冲形状复现了随脉宽压缩谐波展宽的趋势；未完全复现的特征是两个平台相对强度标度（归因于收敛要求苛刻及缺失电子-电子散射退相干）以及载波包络相位平均效应。与理想 5 fs 傅里叶限脉冲对比表明进一步优化压缩带宽可在全平台保持谱清晰度。
+  - **波长依赖性**：A_t1 经 δ_Γ、δ_X 带有 √ω_L 依赖，但主导的 2π/a 项把实验波长范围内 I_t1 的变化限制在 ~12%。
+  - **晶向对比**：沿 Γ−K 方向的对比测量显示更大的动量空间距离与更小的有效质量提高了强度阈值、阻碍了谐波产额（详见补充材料 Sec. V）。
+  - **总体结论**：脉冲宽度是固体 HHG 的核心控制参量，可在退相干限制之前开启亚周期多带激发通道，为阿秒光谱与光子技术用紧凑型固态 XUV 光源铺平道路。
+
+  ## 潜在研究方向
+
+  - **退相干机制的定量角色**：ab initio 模拟缺失电子-电子散射退相干，两个平台相对强度未被复现；亚周期通道"抗退相干"的优势目前只是定性论证（由窄峰宽推断），需要含退相干的理论（如 TDHF、含散射的半经典模型）定量验证。
+  - **CEP 效应**：作者明确声明未研究载波包络相位，它可能进一步调制亚周期动力学；5 fs 脉冲下 CEP 对平台重现与截止的影响是开放的。
+  - **材料推广性**：机制分析基于 MgO 的fcc 结构与 Γ−X 几何；对其他带结构（间接带隙、平带/莫尔体系、交变磁体）中 A_t1/A_t2 阈值的系统标度关系尚缺。
+  - **转换效率与光源工程**：亚周期通道打开了 50 eV 区，但产额标度、相位匹配与样品损伤阈值的工程优化（更长晶体？波导几何？）未展开。
+  - **瞬态相位信息**：高能平台的亚周期发射携带带间相位与多带相干信息，如何用作超快光谱学读出（类似 multiband HHG spectroscopy）值得深挖。
+
+  ## 与林赛研究的关联
+
+  - **HHG / 阿秒 / 强场驱动**：本文的 Γ→X 多带激发图像与亚周期动力学分析直接服务于我们"强场驱动固体 HHG 中瞬态量子相位读出"的主线——I_t2 ≈ 22 TW/cm² 的亚周期通道正是"在退相干前完成相干辐射"的范例，与我们 key-transient-quantum-phase-optical 课题的核心关切（瞬态量子相位如何在强场下存活并被光学读出）高度同构。
+  - **量子几何**：δk ≈ √m*ω_L 激发窗与有效质量标度本质上是带结构局部曲率（与量子几何量相关）进入强场激发选择性的通道；在莫尔体系中平带（大有效质量、小 δk）将显著改变阈值条件，这是可计算的预言。
+  - **交变磁 / 莫尔方向**：莫尔超晶格中可工程化的平带与多 miniband 结构天然是"多带 HHG"的理想载体——本文证明脉冲宽度可以选择激发路径，意味着在莫尔/BSV 体系中可以通过脉冲整形选择特定 miniband 通道，为"量子几何控制 HHG"提供实验路线图。
+  - **实验接口**：空芯光纤压缩 + D-scan/FROG 诊断 + 平场谱仪的这套装置链路，与我们规划中的少周期驱动 HHG 实验平台完全兼容；阈值矢势设计公式（A_t1、A_t2）可直接用于我们样品（含莫尔/BSV 体系）的脉冲参数预估。
+
+  ## 来源
+  - 蒸馏自全文（deep-read）
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Γ-X带间跃迁]]
-- [[亚周期多带耦合]]
-- [[固体HHG]]
-- [[瞬时相位调控]]
-- [[高次谐波截止扩展]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->
