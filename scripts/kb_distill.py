@@ -166,6 +166,7 @@ def _ensure_source_raw(llm_output: str, raw_rel: str, wiki_type: str,
 DEEP_DISTILL_PROMPT = """请基于以下论文【全文】撰写一篇深度研究笔记（林赛，强场超快光学 PI 视角）。
 
 【硬性要求】核心要点必须完整覆盖五要素（标准见 prompt 开头 skill 注入块），每要素一节、各有实质内容；全文数值原样保留（含单位）。
+方法密度高的论文（方法创新为核心贡献，或实验/计算细节详尽），"研究方法"节按方法卡格式详述：装置配置、测量序列、关键参数表（数值+单位+出处）、计算设置——这些是课题方案写作的可实施素材；方法密度低则该节从简，不虚构参数。
 
 【结构】输出 markdown（frontmatter 系统补写，直接以 # 标题开始）：
 # 标题
@@ -197,12 +198,17 @@ def _build_deep_distill_prompt(raw_md: str, fulltext: str) -> str:
     v7.0.4: 五要素蒸馏标准与通用纪律（数值忠实/挂靠准确）从
     literature-reading skill 二/四节注入（单一真相源），fail-open。
     """
-    # skill 标准注入（fail-open：skill 缺失时退回 prompt 内联要求）
+    # skill 标准注入（fail-open：skill 缺失时退回 prompt 内联要求）。
+    # v7.0.5 加注五节（方法学整理）——蒸馏的"研究方法"节按方法卡
+    # 格式提取装置/序列/参数，为课题方案写作沉淀可实施素材（用户
+    # 指示：文献阅读增加专门的方法学整理，方案缺可实施细节的根因
+    # 在生产端——方法素材从未系统性进入知识库）。
     _skill_block = ""
     try:
         from skill_loader import inject_block
         _skill_block = inject_block(
-            "literature-reading", ["二、五要素蒸馏", "四、通用纪律"],
+            "literature-reading",
+            ["二、五要素蒸馏", "五、方法学整理", "四、通用纪律"],
             note="蒸馏硬性标准")
     except Exception:
         pass

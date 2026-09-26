@@ -32,7 +32,7 @@ skill 层（单一真相源）      .hermes/skills/<name>/SKILL.md
 |---|---|---|
 | `nsfc-writing` | 写作纪律全量：叙事主线 + 审计语言映射 + 纯净性红线 + 内容边界 + 质量纪律 + 自检/检查项 | 收敛 optimize.py narrative_rules/narrative_requirement/_purity_rules/质量纪律 + 现有 skills/nsfc-writing |
 | `research-proposal` | 课题设想六模块模板 + **方案可操作性标准（操作性五问+六要素模板）** + 管线六阶段方法论 | idea_generator 六模块 + hermes_pipeline STAGE_PROMPTS + 新增可操作性标准 |
-| `literature-reading` | 结构化阅读法（五维笔记/五要素/深读五字段三处同构收敛） | executor lit_read + kb_distill + weekend deep_digest |
+| `literature-reading` | 结构化阅读法（五维笔记/五要素/深读五字段三处同构收敛；v7.0.5 增五节方法学整理——方法卡四要素为方案写作沉淀可实施素材） | executor lit_read + kb_distill + weekend deep_digest + methods_settle（素材流） |
 | `method-manual` | 方法学手册质量纪律（唯一真相源/禁追加/去重/口径表） | executor update_method_manual |
 | `quality-review` | 评审标准知识：critic 四维锚点法 + monitor 串通检测 + idea_review 四维 | optimize critic 块 + monitor.py + idea_review |
 

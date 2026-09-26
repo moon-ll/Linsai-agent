@@ -2,9 +2,9 @@
 title: "统一Hamiltonian框架的rt-TDDFT"
 type: "methods"
 created: "2026-08-22T06:00:35Z"
-updated: "2026-09-26T07:04:43Z"
+updated: "2026-09-26T10:57:11Z"
 tags: []
-related: ["2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr", "2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma", "2508.12563", "2604.25483"]
+related: ["2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr", "2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma", "2505.19894", "2508.12563", "2604.25483"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.8
@@ -75,6 +75,7 @@ aliases: ["rt-TDDFT", "real-time TDDFT", "TDDFT", "time-dependent density functi
 
 - [[2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr]]
 - [[2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma]]
+- [[2505.19894]]
 - [[2508.12563]]
 - [[2604.25483]]
 <!-- /linsai-wikilinks -->

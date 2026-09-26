@@ -2,9 +2,9 @@
 title: "High Harmonic Spectroscopy Probes Lattice Dynamics"
 type: "papers"
 created: "2026-09-26T06:01:25Z"
-updated: "2026-09-26T06:01:25Z"
+updated: "2026-09-26T10:57:21Z"
 tags: []
-related: []
+related: ["Woerner（ETH）"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Luu（HKU）、Woerner（ETH）
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Woerner（ETH）]]
 <!-- /linsai-wikilinks -->

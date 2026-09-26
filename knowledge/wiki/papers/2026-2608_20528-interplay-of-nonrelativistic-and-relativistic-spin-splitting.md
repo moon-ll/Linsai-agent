@@ -1,118 +1,84 @@
 ---
 title: "2026-2608_20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting"
 type: "papers"
-created: "2026-09-03T10:51:45Z"
-updated: "2026-09-26T05:00:33Z"
-tags: []
-related: ["2608.20528", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
-source_raw: "2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md"
+created: "2026-09-26T13:47:45Z"
 growth_stage: "seedling"
-confidence: 0.5
-digest_level: "abstract"
-updated_at: "2026-09-25T15:44:04Z"
-merged_from: ["wiki/papers/2608.20528.md"]
+source_raw: "2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md"
+digest_level: "fulltext"
+related: []
 ---
 
-• ---
-  title: "交变磁体中非相对论与相对论自旋劈裂的相互作用（论文精读）"
-  type: papers
-  created: "2026-09-03T10:51:00Z"
-  updated: "2026-09-03T10:51:00Z"
-  tags: ["交变磁体", "Rashba自旋劈裂", "自旋电子学", "自旋-轨道耦合"]
-  related: ["Rashba效应", "交变磁性", "自旋劈裂", "空间反演对称破缺"]
-  source_raw: "2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md"
-  growth_stage: "growing"
-  confidence: 0.5
-  auto_grown: true
-  review_status: "pending"
-  ---
-
-  # Interplay of nonrelativistic and relativistic spin splittings in altermagnets
+• # 交变磁体中非相对论与相对论自旋劈裂的相互作用（Interplay of nonrelativistic and relativistic spin splittings in altermagnets）
 
   ## 林赛的理解
 
-  读到这篇时我的第一反应是：交变磁体（altermagnet）这个方向正在快速地把"磁性"和"自旋-轨道耦合"两条线拧到一起。传统上我们把自旋劈裂分成两类——非相对论的（来源于磁性序本身，比如交变磁体的动量依赖自旋劈裂）和相对论的（Rashba 型，来源于空间反演对称破缺 + SOI）。这篇 Daegeun Jo、Oppeneer 和 Yarmohammadi 的工作瞄准的是两者共存的材料：反演对称破缺的交变磁体。在这种体系里，两类劈裂不是简单相加，而是会相互干涉、竞争，从而产生单独的交变磁体或单独的 Rashba 体系里都不存在的物理。这个"干涉"的视角我是认同的——我们在 MnPS₃ / 二维磁性体系的 Berry 相位与自旋动力学项目里一直在追问类似的问题：磁序提供的有效场和外场/SOI 提供的有效场如何协同或抵消。
+  这篇工作解决了一个我一直关心的问题：交变磁体（altermagnet）的非相对论自旋劈裂（NRSS）是动量空间的效应，它如何与相对论性的 SOC 效应"串线"？作者的答案很干净——**NRSS 把弱 SOC  dressing 的能带本身已经自旋极化了，于是 Rashba 自旋劈裂不再受 SOC 强度限制，而是由 NRSS 的能量标度决定**。这相当于给 Rashba 效应提供了一个"非相对论放大器"。
 
-  需要注意：我目前手里只有标题和一行概述，abstract 为空、无 PDF，以下理解基于标题与材料描述，具体数值与结论需要拿到正文后再校准。confidence 我只给 0.5。
+  对我们最直接的用处有二：其一，NRSS 能量标度常在 0.1–1 eV，比典型 SOC（几十 meV）大一到两个量级，Rashba AM 的 Fermi 面被强烈非对称化，这意味着 **charge-to-spin conversion（Edelstein 效应）可以显著增强且 Néel 矢量可调**——这是一个可电控、可超快（THz 乃至光场）调控的自旋源。其二，他们给出的 tight-binding 三轨道 d-wave 模型 + 非中心对称 ISB 的构造方式，完全可以平移到我们的 Floquet/光场框架里——事实上作者自己就有双色 Floquet 驱动 RKKY、Floquet AMR/AHE 的姊妹工作（arXiv:2602.20862、2606.21281、2606.31867），说明这条路线的 Floquet 化是现成可接的。
 
-  ## 核心要点
+  ## 研究问题
 
-  - **研究对象**：空间反演对称破缺的交变磁体，其中同时存在非相对论自旋劈裂（交变磁序的本征动量依赖劈裂）与相对论 Rashba 型自旋劈裂。
-  - **核心命题**：两类自旋劈裂的相互作用（interplay）——交变磁体语境下 Rashba 物理会呈现出与常规非磁 Rashba 体系不同的行为。
-  - **附带产出**：面向这类"独特 Rashba 物理"的材料筛选思路/候选清单。
+  - 破缺空间反演对称的交变磁体中，非相对论自旋劈裂（NRSS）如何重塑相对论性的 Rashba 效应（spin Rashba effect, SRE）？
+  - NRSS 与 SOC、反演对称破缺（ISB）三种能量标度（E_NRSS、E_SOC、E_ISB）的竞争如何决定 Rashba 自旋劈裂的大小、自旋纹理的形态，以及电荷-自旋转换效率？
+  - 这一机制是否能在真实材料（如非中心对称 g-wave 交变磁体 GdAlSi）中实现？
 
-  ## 实验/研究关联
+  核心论点：Rashba 自旋劈裂通常受限于 SOC 强度，但在交变磁体中它被 NRSS 能量标度所支配，因此可以远超本征相对论标度，产生巨大的、Néel 矢量可调的 charge-to-spin 转换。
 
-  - 已被 `general-berry-mnps3-rashba-20260816` 课题引用，与我正在做的 MnPS₃ Rashba/Berry 相位方向直接相关——该课题关心磁序诱导的自旋劈裂如何与 Rashba 型 SOI 耦合，本文恰好提供了两者共存的理论框架。
-  - 对我组的意义在于：如果两类劈裂可相干干涉，那么在超快光场驱动下（THz 泵浦、强场 HHG 探针）应能观察到可调控的自旋动力学响应——这是把本文材料体系接进我们强场超快管线的一个潜在切入点。但这只是基于标题的推测，需读正文验证。
-  - 理论工具上 Oppeneer 组惯用第一性原理 + 磁输运/自旋响应计算，方法层面值得我们 Berry 相位计算借鉴，具体以正文为准。
+  ## 研究背景
 
-  ## 开放问题
+  - 交变磁体是实空间磁矩补偿、动量空间却存在非相对论自旋劈裂的非常规磁体（Hayami 2019、Yuan 2020、Šmejkal 2022 等奠基工作）。NRSS 已在 RuO₂、MnTe 中得到 ARPES 实验证实（如 Krempaský et al., Nature 626, 517 (2024)）。
+  - 已有研究探索了交变磁体中 SOC 诱导的各向异性霍尔效应、磁光效应、XMCD 等，但 **NRSS 如何影响相对论现象基本未被探索**。
+  - Rashba 效应（Bychkov-Rashba 1984）是自旋轨道电子学的核心：ISB + SOC 解除自旋简并，产生动量依赖自旋纹理。但 Rashba 劈裂量级一直被 SOC 强度卡住（Sunko et al., Nature 549, 492 (2017) 是例外思路）。
+  - 机制的关键中间步骤是 **轨道 Rashba 效应（ORE）**：ISB 先通过自旋无关的轨道杂化产生轨道角动量（OAM）纹理并打开 E_ISB 能隙，SOC 再把 OAM 纹理"转印"为自旋纹理（Park et al. 2011 等）。
+  - 本文的洞见：在 AM 中，由于 PT 对称性已破缺、能带本来就有 NRSS 自旋极化，ISB 在每个自旋通道内独立诱导 ORE，使轨道 Rashba 能带继承 NRSS——弱 SOC 只需"转印"，劈裂大小由 NRSS 决定。
 
-  - 两类劈裂干涉的具体形式是什么——是简单的能量尺度竞争，还是会导致自旋纹理拓扑结构的变化（如能带节点、自旋极化面的扭转）？需读正文。
-  - 材料筛选的判据是什么（对称性群要求？劈裂幅度阈值？），以及候选材料中是否有适合超快光学实验的（空气稳定、可制备薄膜、泵浦-探测可达）。
-  - 在强场超快驱动下，非相对论（磁序）部分与 Rashba 部分的响应时间尺度是否可分离，从而实现选择性调控——这是我组可以贡献实验验证的问题。
+  ## 研究方法
+
+  - **Tight-binding 模型**：二维 d-wave 交变磁体，正方格子 A/B 两个自旋相反子格，每子格三个轨道 d_xy、d_yz、d_zx。哈密顿量 H_AM(k) = ĥ(k)τ̂_x + (Δ/2)(ℓ̂_y²−ℓ̂_x²)τ̂_z − J τ̂_z n̂·σ̂ + λ ℓ̂·σ̂，其中：
+    - π 键最近邻跳跃 t = 0.5 eV；晶格常数 a = 5 Å
+    - 晶体场劈裂 Δ（d_yz 与 d_zx 之间）控制 NRSS 大小，主算例 Δ = 2 eV，扫描 0–2 eV
+    - 交换参数 J = 0.5 eV，Néel 矢量取 n̂ = ẑ（磁点群 4′/mm′m；ISB 后降为 4′m′m，宏观磁化严格为零）
+    - SOC 强度 λ = 0.02 eV（弱 SOC 代表值）
+  - **ISB 引入**：沿 ẑ 的局域电场产生反对称 interorbital 跳跃 γ = −0.05 eV，H_ISB(k) 在 Γ 点附近退化为标准 ORE 形式 α_OR ℓ̂·(ẑ×k)，轨道 Rashba 常数 α_OR = √2 a γ。
+  - **自旋纹理与 Fermi 面分析**：计算自旋期望值的 k 空间分布，Fermi 面能量取 −1.0 eV。
+  - **Spin Rashba-Edelstein 效应（SREE）数值计算**：对 E = E_x x̂ 计算 intra- 与 interband 电流诱导自旋极化 δS（Eq. 3a/3b，broadening Γ = 0.1 eV），并做子格分辨（δS_A、δS_B）与 Néel 矢量角度依赖分析（δS± 的 χ₀/χ₁/χ₂ 分解）。
+  - **第一性原理**：对非中心对称 g-wave 交变磁体 GdAlSi 做探索性计算（FLEUR 代码），验证真实材料中机制成立。
+
+  ## 主要发现与核心结论
+
+  - **三个能量标度竞争决定 Rashba 物理**：
+    - 常规反铁磁（Δ = 0，无 NRSS）：Rashba 劈裂 ∼ 2λ = 0.04 eV，由 SOC 决定；对 λ = 0.02 eV、γ = −0.05 eV，自旋 Rashba 耦合常数 α_SR ∼ |√2 a γλ/t| ≈ 14 meV·Å。
+    - 中等 NRSS（E_SOC < E_NRSS ≲ E_ISB，如 Δ = 0.2 eV）：ORE 在每个自旋通道独立发生，轨道 Rashba 能带继承 NRSS 自旋极化，劈裂由 E_NRSS 支配，显著放大。
+    - 强 NRSS（E_NRSS ≫ E_ISB，如 Δ = 2.0 eV）：自旋劈裂最大化，上界达 **∼ E_ISB/2**；代价是面内 Rashba 自旋纹理变弱（自旋更沿 Néel 矢量 ẑ 极化）。
+  - **Fermi 面**：无 NRSS 时相反螺旋度的 Fermi 面近乎重合（贡献相互抵消）；引入 NRSS 后 Fermi 面强烈非对称，SREE 显著增强。E_ISB 由 γ 设定，通常远大于相对论劈裂。
+  - **SREE 定量结果**（γ = −0.05 eV，λ = 0.02 eV，Γ = 0.1 eV）：
+    - Δ = 0（常规 AFM）：intra 贡献 δS_y^A = δS_y^B（各向同性），inter 贡献的 δS_x 在两个子格 staggered，净响应为零。
+    - Δ = 0.2 eV（AM）：δS_y 和 δS_x 都大幅放大，且既非纯 uniform 也非纯 staggered——多维自旋响应，可驱动丰富的电流诱导磁动力学。
+    - ε_F = −1.0 eV 处扫描 (Δ ≥ 0, γ ≤ 0)：Δ = 0 时 δS_y 不随 |γ| 显著增强；Δ 一旦有限，即使 Δ、γ 很小两个分量都明显增大。注意：在动量无关交换劈裂的铁磁模型中观察不到这种增强，凸显 AM 自旋劈裂的独特作用。
+  - **类铁磁 Edelstein 响应**：Rashba 能带沿 n̂ 强自旋极化，电场诱导 δS ∝ n̂×(ẑ×E)——与 Rashba 铁磁体自旋轨道力矩的角度依赖形式完全等价（Eq. 4 中 χ₁ 项），但**不需要净磁化**（对称性禁止 AHE 却允许此效应）。这与保 PT 的非中心对称 AFM 中 intra staggered/inter 非 staggered 的子格模式正好相反。
+  - **材料验证**：第一性原理证实非中心对称 g-wave AM **GdAlSi** 实现该机制，说明不限于 d-wave 模型、可推广到不同自旋劈裂对称性。其他候选：铁电/极性 AM（BaCuF₄、Ca₃Mn₂O₇）、应变 RuO₂ 薄膜的极性交变相、栅压/衬底/非对称界面诱导 ISB 的 AM 薄膜与异质结。
+  - 实验杠杆：γ 可通过栅压或应变主动调控；NRSS 常达 0.1–1 eV 标度，弱 SOC 下即可获得强 charge-to-spin 转换。
+
+  ## 潜在研究方向
+
+  - 机制目前建立在静态能带图像上；**Floquet/光场驱动下的版本是自然的下一步**——作者团队已有双色 Floquet 驱动 RKKY、Floquet AMR/AHE、Floquet 巨垂直 Edelstein 极化的系列预印本（arXiv:2602.20862、2606.21281、2606.31867），但本文的 NRSS-增强 Rashba 机制与周期驱动（尤其是 THz 场直接驱动 Néel 矢量进动/翻转）的耦合尚未系统研究。
+  - **Néel 矢量动力学**：多维（uniform + staggered）自旋响应意味着复杂的多磁矩耦合，但真正的时间依赖翻转模拟（而非静态 Edelstein 响应）未做。
+  - n̂ 取面内时体系允许弱铁磁（磁点群 m′mm′），此时效应与铁磁分量的纠缠值得澄清；本文为保持零磁化论证只做了 n̂ = ẑ。
+  - GdAlSi 的第一性计算是"exploratory"（探索性），定量实验可观测量（如 Edelstein 系数绝对值、温度/无序/有限寿命效应）未给出。
+  - 与手性 AM（chiral AM 中只有纵向 δS ∥ E）和非共线 AFM 的 Edelstein 效应的机制区分已论述，但实验判别方案未提。
+
+  ## 与林赛研究的关联
+
+  - **交变磁 + Rashba + 量子几何**：NRSS 重塑的 Rashba 能带意味着交变磁体的 Berry 曲率/量子几何在破缺反演对称后被强烈重构。我们 general-berry-mnps3-rashba 课题关注的正是 Rashba 与磁序/量子几何的耦合——本文给出"NRSS 作为 Rashba 放大器"的微观机制（ORE 转印 + E_NRSS/E_ISB/E_SOC 三标度竞争），可直接作为我们 MnPS₃ 体系分析能带劈裂与 Berry 曲率分布的模板。注意 MnPS₃ 是 van der Waals 反铁磁，是否具备 AM 型 NRSS 需要先做对称性判定。
+  - **强场/阿秒超快接口**：E_NRSS 达 0.1–1 eV 对应 ~1–10 fs 动力学标度，与光场驱动兼容。栅压可调 γ（E_ISB）意味着电场可调的自旋-电荷转换效率——这正是超快自旋电子学/光控磁的接口。双色 Floquet 路线（作者姊妹工作）与我们强场驱动 Floquet 工程的经验直接对接。
+  - **HHG 视角**：NRSS-增强的 Rashba 劈裂产生强非对称、强自旋极化的 Fermi 面与非平庸自旋纹理，固体 HHG 的自旋/圆偏通道对这些能带结构特征敏感；交变磁体动量空间的 d/g-wave 自旋劈裂也可能在 HHG 谱中留下可辨的对称性指纹——这是交变磁体非线性光学响应的一个开放方向，值得评估是否能作为 AM 序的光学读出手段。
+  - **实验可行性**：候选材料清单（GdAlSi、极性 RuO₂ 薄膜、铁电 AM）均为薄膜/可栅控体系，与超快光学样品制备兼容。
 
   ## 来源
-  - 原始材料：2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md
-  - 蒸馏时间：2026-09-03T10:51:00Z
-  - 备注：原文 abstract 为空、无 PDF，本笔记仅基于标题与一行材料描述提炼，细节待正文补全。
-
-
-## 合并自「2608.20528」
-
-## 阅读笔记
-
-### general-berry-mnps3-rashba-20260816
-
-全文已获取完整（正文 + 补充材料 + End Matter）。整理结构化笔记如下。
-
----
-
-## 论文结构化笔记
-
-**标题**：Interplay of nonrelativistic and relativistic spin splittings in altermagnets（交变磁体中非相对论与相对论自旋劈裂的相互作用）
-**作者**：Daegeun Jo, Peter M. Oppeneer（乌普萨拉大学）, Mohsen Yarmohammadi（乔治城大学）
-**来源**：[arXiv:2608.20528](https://arxiv.org/abs/2608.20528) [cond-mat.mtrl-sci]，2026-08-20 提交，DOI: 10.48550/arXiv.2608.20528
-
----
-
-## 研究问题（Research Question）
-
-论文核心问题是：交变磁体（altermagnet, AM）中由非相对论机制产生的动量空间自旋劈裂（NRSS，可达 0.1–1 eV 量级），如何反过来重塑依赖于自旋轨道耦合（SOC）的相对论性 Rashba 效应。中心论点是：在破坏空间反演对称性（ISB）的 AM 中，Rashba 自旋劈裂的大小不再由 SOC 强度（通常 ~meV 量级）决定，而是由 NRSS 的能量尺度掌控，从而可用轻元素体系实现巨大的 Rashba 劈裂与高效电荷-自旋转换。作者进一步追问：这种由 NRSS 增强的 Rashba 能带是否能在真实材料中产生反常大的自旋 Edelstein 效应（SREE），并携带可通过 Néel 矢量调控的自旋极化。
-
-## 研究背景（Background）
-
-交变磁体是一类在实空间具有补偿磁矩（净磁化为零）、但在动量空间呈现非相对论自旋劈裂的新颖磁性相（Šmejkal et al. 2022; Krempaský Nature 2024; Lee PRL 2024 等），其 d/g 波自旋劈裂已在 RuO₂、MnTe、GdAlSi 等 ARPES 实验中被证实。此前 SOC 诱导的 AM 相对论现象研究集中在反常霍尔效应、磁光效应与 X 射线磁圆二色（XMCD），而自旋 Rashba 效应（SRE）虽已扩展至 AM（约 15 篇引文，如 RKKY、超导、自旋流理论），微观且普适的图像仍缺乏。传统 Rashba 体系中劈裂上限被 SOC 强度锁定（Bychkov-Rashba 1984；Manchon RMP 2019）， maximize 劈裂通常依赖重金属元素。本文的动机正是利用 AM 特有的 NRSS 这一“非相对论大能量尺度”突破该瓶颈，并通过轨道 Rashba 效应（ORE）建立 NRSS 与自旋织构之间的微观桥梁。
-
-## 研究方法（Methods）
-
-方法分三个层次：
-1. **多轨道紧束缚模型**：二维 d 波 AM，方格子格 A/B 两套反自旋子格，每格 3 个轨道（d_xy, d_yz, d_zx），哈密顿量 Ĥ_AM = ĥ(k)τ̂_x + (Δ/2)(ℓ̂_y²−ℓ̂_x²)τ̂_z − Jτ̂_z n̂·σ̂ + λℓ̂·σ̂，其中 π 型跃迁 t=0.5 eV、交换 J=0.5 eV、晶体场 Δ 调控 NRSS（0–2 eV）、SOC λ=0.02 eV；ISB 通过反对称轨道间跃迁 γ（−0.05 eV）引入，动量空间给出轨道 Rashba 形式 α_OR = √2·aγ。
-2. **自旋 Edelstein 效应计算**：基于线性响应公式（3a/3b）分别计算带内与带间贡献 δS，展宽 Γ=0.1 eV，并分解到子格 A/B 得均匀与交错分量；另构造仅交换项不同的铁磁对照模型（补充材料 S2）以隔离 NRSS 的独特作用。
-3. **第一性原理验证**：对非中心对称 g 波 AM GdAlSi（空间群 I4₁md → 磁空间群 I4₁′m′d，磁点群 4′m′m，与模型一致）用 FLEUR（全势 LAPW）+ PBE-GGA + Gd 4f 的 U=7.0 eV + 二级变分 SOC（8×8×8 k 网格），经 Wannier90 插值在 400³ k 网格上计算 SREE，展宽 Γ=0.01 eV 由实验迁移率 μ≈700 cm²/V·s、m*≈0.1mₑ 推出的 τ≈0.04 ps 确定。
-
-## 主要发现与核心结论（Main Results）
-
-1. **三能标图像与增强机制**（Fig. 1, 3）：当 E_SOC < E_NRSS ≲ E_ISB 时，ISB 在两个自旋通道内独立诱导轨道 Rashba 杂化，弱 SOC 仅将 OAM 织构转为自旋织构，但自旋劈裂大小由 E_NRSS 支配（对比 Δ=0 时劈裂 ~2λ，Δ=2 eV 时被 γ 设定的轨道劈裂封顶，上限 ~E_ISB/2）；面内 Rashba 织构随 NRSS 增大而减弱、沿 Néel 矢量的自旋极化增强。代表参数下 α_SR ≈ 14 meV·Å。
-2. **Fermi 面不对称与 SREE 增强**（Fig. 4）：NRSS 使相反螺旋度的两条 Fermi 面强烈不对称，抵消被破坏，δS_y 与 δS_x 同时大幅放大，且同时含均匀与交错分量（多方向自旋响应）；对照铁磁模型中 Δ 不产生任何增强——证明增强专属于动量依赖的交变磁性劈裂。Néel 矢量角度依赖满足 δS± = E_x[χ0±ŷ + χ1± n̂×ŷ + χ2± n̂×(n̂×ŷ)]，形式上等价于 Rashba 铁磁体的自旋轨道力矩场但无需净磁化。
-3. **GdAlSi 定量验证**（Fig. 5）：DFT 能带显示面外 NRSS 自旋极化与面内 Rashba 织构共存，Fermi 面自旋切向锁定；在 Fermi 能级处 δS_y/E_x = 0.35 ℏÅ/V、δS_x/E_x = 0.11 ℏÅ/V，通过载流子调控可分别提升至 ~2.5 与 ~0.5 ℏÅ/V——可与 CuMnAs/Mn₂Au（0.05–0.1）和 Mn₃Sn（0.1–0.2）相比或更大，且与 SrTiO₃ 界面（计入 τ 差异 25 倍后）相当。候选材料还包括铁电/极性 AM（BaCuF₄、Ca₃Mn₂O₇）、应变 RuO₂ 薄膜及栅控 AM 异质结。
-
-## 潜在研究方向（Future Directions）
-
-**局限**：（i）全部结论来自紧束缚模型与 DFT 计算，SREE 数值依赖展宽 Γ（带内贡献 ∝ τ，GdAlSi 用 τ≈0.04 ps，与 SrTiO₃ 文献 τ=1 ps 直接比较有系统差）；（ii）GdAlSi 本征是 Weyl 半金属，Rashba 金属带需依赖掺杂/载流子密度调节才能兑现增强；（iii）磁各向异性、有限温度、无序散射等实验因素未纳入。**开放问题**：（i）机理对 d 波与 g 波之外的 AM 对称性（i 波、p 波等）如何泛化尚待检验；（ii）γ 可由栅压或应变主动调控，器件化路径（电写 Néel 矢量、自旋轨道力矩翻转）需要实验验证；（iii）与 ARPES 自旋分辨能带、圆二色及非线性光学探测的对接——特别是 NRSS–Rashba 相互作用对 Berry 曲率与非线性光学响应（如高次谐波）的反馈，本文完全未触及，是面向“Berry 曲率读出”课题的自然延伸。
-
----
-
-**与课题的关联提示**：该文为“自旋劈裂对称性 × 相对论效应”相互作用的能量标度分析提供了范式（E_SOC / E_NRSS / E_ISB 三标度竞争），可直接迁移到 NRSS+Rashba 背景下 Berry 曲率/量子度规的非线性光学读出问题中（如 MnPS3 体系中 Rashba 背景对 HHG 指纹的干扰与利用）。
+  - 蒸馏自全文（deep-read）
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2608.20528]]
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

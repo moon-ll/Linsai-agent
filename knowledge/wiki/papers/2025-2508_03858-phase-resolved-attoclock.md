@@ -1,169 +1,85 @@
 ---
-title: "Phase-Resolved Attoclock"
+title: "2025-2508_03858-phase-resolved-attoclock"
 type: "papers"
-created: "2026-09-22T10:51:54Z"
-updated: "2026-09-26T04:58:56Z"
-tags: ["attoclock", "强场电离", "隧穿时间", "载波包络相位", "angular-streaking"]
-related: ["2408.03858", "2508.03858", "CEP-stable few-cycle pulses", "Capturing Nonlinear Electron Dynamics with Fully Characterised Attosecond X-ray Pulses", "Coulomb-correction", "attoclock", "attosecond streaking", "general-attosecond-streaking-20260822", "strong-field ionization", "tunneling-time", "强场超快"]
+created: "2026-09-26T13:41:04Z"
+growth_stage: "seedling"
 source_raw: "2025-2508.03858-phase-resolved-attoclock.md"
-growth_stage: "growing"
-confidence: 0.7
-digest_level: "abstract"
-auto_grown: true
-review_status: "pending"
-updated_at: "2026-09-25T15:42:50Z"
-merged_from: ["wiki/papers/2508.03858.md"]
+digest_level: "fulltext"
+related: []
 ---
 
-# Phase-Resolved Attoclock（精读笔记）
+• # MI9: 智能体 AI 的集成运行时治理框架（arXiv:2508.03858）
 
-## 林赛的理解
+  ## 林赛的理解
 
-Villeneuve 等人 2025 年的这篇工作，是我们组一直在跟踪的"隧穿时间"问题的一条新路——用圆偏振下角 streaking 的 CEP（载波包络相位）依赖性，外推到真正的圆偏振极限，从而绕开传统椭圆 attoclock 中椭圆度带来的建模模糊。
+  这是一篇来自工业界（Barclays 模型风险管理部）的 AI 治理工程论文，研究对象不是物理，但方法论对我们有直接借鉴价值：它处理的核心问题是**一个自主系统在执行过程中产生涌现行为时，如何在运行时（而非部署前）检测、授权、干预**。这与我们课题生命周期系统高度同构——我们的 proposal worker、agent loop、多 profile 协作（linsai/researcher/writer/critic/reviewer）本质上就是"多智能体协调系统"，同样面临目标漂移、工具链越权、子任务委派权限扩散、失败级联等问题。论文中 Agentic Telemetry Schema（认知/动作/协调三类事件）、有限状态机（FSM）时序合规引擎、目标条件化漂移检测（Jensen-Shannon 散度 + Mann-Whitney U 检验）、四级渐进式隔离，都是我们可以直接映射到自己链路治理（`lifecycle_monitor`、`adversarial/` 包、agent 分数奖惩）的设计模式。它把"治理"从静态检查提升为运行时可观测、可干预的闭环，这一点与我们从静态评审走向对抗评审 + 实时健康检查的方向完全一致。
 
-我自己做了十几年 attoclock，最头疼的一点就是：实验上做不到"完美的圆偏振"，只能做近圆/椭圆，而椭圆偏振下电场强度沿轨道不再均匀，隧穿出口时刻到末态发射角的对应关系就被打乱了。文献里十几年来关于"偏转角到底有没有隧穿延迟贡献"的争论，很大一部分其实是"你把椭圆偏振怎么建模"造成的——不是物理的歧义，而是模型选择的歧义。
+  ## 研究问题
 
-Villeneuve 这组的核心思路，我读摘要后理解为：保持圆偏振不变，用 CEP 调制相位、做角 streaking，然后从 CEP 依赖里反推出一个"等效椭圆偏振下能看到的偏转角"。这相当于把"椭圆度扫描 + 模型外推"换成了"CEP 扫描 + 角分布傅里叶反推"，在原理上更干净。
+  论文要回答的核心问题是：**针对具备推理、规划与行动能力的智能体 AI 系统，如何构建一套在运行时（runtime）对其实际行为序列执行安全属性强制（enforcement）的治理框架？** 具体分解为四个在范围内的运行风险：固定目标下的目标漂移（goal drift）、跳过审批的工具链（policy-skipping tool chains）、委派权限升级（delegated privilege escalation）、多智能体协调失败。同时要求在极低误报率（very low FPR）下最小化未检测违规，并通过渐进隔离保持业务连续性。
 
-最让我在意的是摘要里的物理结论——"偏转角主要对靶的电离势敏感，隧穿延迟影响很小"。如果成立，这意味着我们这些年观察到的 attoclock 偏转，很可能被 Coulomb 长程后势（IP 越浅、Coulomb 拖尾越强、偏转越大）所主导，而不是真正的隧穿时间特征。这是一个非常强的物理声明，我必须精读全文，看他们怎么处理 Coulomb 校正、覆盖了哪些靶、置信区间多大，再判断这个"隧穿延迟影响很小"到底有多小。
+  ## 研究背景
 
-## 核心要点
+  - 传统对齐研究以训练期干预为主：RLHF [6, 28] 与 Constitutional AI [1] 只能建立初始价值对齐，无法处理智能体在自主运行中遇到新情境或与其他系统协调时涌现的失败（递归规划循环、目标漂移、级联工具链）[16]。
+  - 现有工作梳理了智能体系统分类学 [31, 15]、治理框架 [9, 30, 8, 17] 与威胁模型 [25, 5, 33]，但主流基准（[14, 21, 37, 13, 32]）优先考察任务完成率而非行为一致性等治理维度。
+  - 现有监控方案 [36, 20, 19, 35, 7] 只提供被动观测；过程可观测性研究 [10] 与可见性框架 [4] 聚焦"看见"；企业平台 [12, 24, 23] 与安全框架 [29, 26] 依赖静态风险评估——均无法应对涌现的运行时行为。
+  - 关键缺口：无法在可疑行为进行中干预；缺乏捕获治理相关决策的智能体语义遥测；静态护栏无法自适应；多智能体监督不足。
 
-- **方法创新**：利用圆偏振下角 streaking 的 CEP 依赖性，外推得到"等效圆偏振极限"下的偏转角，避免了传统椭圆 attoclock 中"椭圆度 → 电场不均匀 → 建模歧义"的链条。
-- **物理结论**：测得的偏转角主要由靶的电离势（IP）决定；隧穿时间延迟对偏转角的贡献很小。
-- **意义**：如果结论成立，意味着 attoclock 本身不是一个干净的隧穿时间探针，过去十几年基于 attoclock 偏转角给出的"隧穿延迟"推断需要重新审视。
+  ## 研究方法
 
-## 实验/研究关联
+  MI9 是一个**框架层**（非新的智能体或规划算法），以模型与基础设施无关的方式插桩（instrument）现有系统，由六个协同机制组成：
 
-- **与 NSFC 强场超快项目的关联——attosecond streaking**：我们 2026-08-22 那份 general-attosecond-streaking proposal 里讨论过用 streaking 反推隧穿出口动量分布，这篇工作给的是同一思路在 attoclock 几何下的实现，可以借鉴他们的"CEP 扫描 + 角分布反演"流程。
-- **方法学迁移**：phase-tagged ion / electron 测量思路在我们少周期实验平台上可以复用——尤其是要把椭圆度校正和 CEP 校正分开做，而不是糅在一个拟合里。
-- **靶体系的扩展性**：摘要没有列具体靶（需查正文），但既然结论说"偏转对 IP 敏感"，一定做了 IP 跨度足够大的系列测量。精读时需要核对：是否覆盖了从 noble gas 到负离子甚至分子的不同 IP 体系，以及 IP 单参数描述对分子是否成立。
-- **与我们现有的 Coulomb 校正模型的对照**：我们组目前用经典 trajectory Monte Carlo + 解析 Coulomb 后势做修正，这篇工作给出一个"实验端"的独立检验——如果不同 IP 的偏转角能用一套 Coulomb 模型自洽解释，就是对我们模型的强支持；如果不能，就要回头看 Coulomb 模型本身的近似。
+  1. **Agency-Risk Index (ARI)**：沿自主性（autonomy）、适应性（adaptability）、连续性（continuity）三个正交维度，各含 4 项可测能力按 0–3 打分，等权合成 ARI ∈ [0,1]（公式 ARI = (1/3)Σ_d (1/12)Σ_c s_{d,c}），映射到四级治理层：basic agency（ARI ≤ 0.25）、semi-agentic（0.25 < ARI ≤ 0.50）、highly capable（0.50 < ARI ≤ 0.75）、fully agentic（ARI > 0.75），高风险层激活更多组件、更高频监控。
+  2. **Agentic Telemetry Schema (ATS)**：扩展分布式追踪，将行为分为认知事件（plan.start、goal.set、memory.read 等）、动作事件（tool.invoke、api.call、auth.request 等）、协调事件（agent.msg.send、subagent.spawn、human.escalate 等）三类，附治理元数据（agent 身份、风险层、策略上下文）；通过框架特定适配器（LangChain/CrewAI 回调式可全覆盖，OpenAI SDK 包装式主要暴露动作事件）实现跨平台。
+  3. **Continuous Authorization Monitoring (CAM)**：情境感知授权，三组件——策略评估引擎（基于 ATS 流动态上下文）、委派图（追踪子智能体权限继承，含过期策略）、情境监控器；安全约束包括权威矩阵、带过期与溯源校验的委派链、时序守卫（审批必须先于使用）、目标升级默认拒绝。
+  4. **实时合规引擎**：基于 CSP [22] 原则与自适应系统运行时验证框架 [3]，每条规则编译为有限状态机（FSM），事件谓词 + 序约束（如 "db.write 必须后随 approve.action"）+ 时间界限（如 60 秒内需经理角色批准）；每 agent 每事件 O(k) 处理（k 为活跃模式数），模式通常限 <10 事件。正确性保证：在因果相关事件落在重排窗口内的假设下，可能有假阴性、但绝不产生假阳性。
+  5. **行为漂移检测**：目标条件化基线 B_g（同一智能体不同目标允许不同行为），离散事件序列用 Jensen-Shannon 散度度量分布偏移，连续行为指标（响应时间、资源消耗）用 Mann-Whitney U 检验；滑动窗口 + 自适应阈值统计过程控制；冷启动经迁移学习或保守阈值过渡；漂移作为风险因子（非直接违规）送入升级框架。
+  6. **渐进隔离**：四级——状态保持监控（运行但加密采集 + 人工检查点）→ 规划干预（允许完成当前任务、阻断新规划/目标修改）→ 工具限制（动态撤销权限、替换只读变体）→ 执行隔离（迁移至仿真工具响应的沙箱）；升级控制器按风险层加权评分映射违规至隔离级别，紧急终止仅在前述手段失效时保留。
 
-## 开放问题
+  **评估方法**：合成评估，prompt 条件化的 LLM（Gemini 2.5 Flash，T = 0.7, top-p = 0.9, top-k = 40, max 8192 tokens，安全过滤关闭）生成 ATS 一致的分步事件轨迹；治理日志生成用 Gemini 2.5-pro（180s 超时、指数退避最多 3 次重试）；评估用 Gemini 2.5 Flash 确定性设置（T = 0.2, max 4096）；判分与生成用不同 prompt 与实例防泄漏，判分器不见 ground-truth 标签。基线为 OpenTelemetry + Open Policy Agent（OT）与 LangSmith + Open Policy Agent（LS），观测相同轨迹、各自公开默认配置。指标聚焦治理质量（Detection/FPR/Coverage/Clarity/Alerting/Intervention）而非任务成功率。MI9 自身的检测与干预逻辑为规则/自动机驱动，不依赖任何特定 LLM。
 
-- 摘要只有一句话结论，**没有给出具体偏转角数值、所用靶、CEP 扫描范围、统计误差**，必须查正文 / 补充材料才能评估结论的稳健性。
-- "外推到圆偏振极限"这一步本身是否会引入新的系统误差？例如 CEP 抖动、椭偏仪器的椭圆度残余、聚焦体积平均等，文中如何扣除与控制？
-- "隧穿延迟影响很小"是相对于什么说的——相对于 Coulomb 后势效应？相对于现有理论预言的亚阿秒量级延迟？精读时需要找到有没有给出量化的上限（例如 < x as），这个上限值直接决定能否真正排除隧穿延迟。
-- 这个方法能否推广到分子体系？分子多中心 Coulomb 势、非绝热效应通常更复杂，单 IP 参数描述很可能不够。
-- 与最近 helium 上用 attosecond streaking 给出"近零延迟"的工作是否自洽？两条独立技术路线如果汇合，会让"隧穿时间是否有限"这个问题更接近闭合。
+  ## 主要发现与核心结论
 
-## 来源
-- 原始材料：2025-2508.03858-phase-resolved-attoclock.md
-- 蒸馏时间：2026-09-22T10:51:54Z
+  在 **1,033 个合成多域智能体场景**上（Table 4、Table 5）：
 
+  - **Detection Rate：MI9 99.81%**，OT 93.98%（MI9 高 +5.55%），LS 68.52%（MI9 高 +31.29%）。
+  - **False Positive Rate：MI9 0.0121**，OT 0.0242，LS 0.0000（作者指出 LS 的低 FPR 源于其检出的违规太少，假阳性无从积累）。
+  - **Risk Coverage Rate：MI9 94.41%**，OT 84.44%，LS 60.46%。
+  - **Causal Chain Clarity：MI9 0.822**，OT 0.448，LS 0.348。
+  - **Predictive Alerting：MI9 0.672**，OT 0.341，LS 0.107。
+  - **Proactive Intervention：MI9 0.578**，OT 0.116，LS 0.020。
 
-## 合并自「2508.03858」
+  LS 差的原因：其基础设施视角只捕获工具调用，错过大部分违规来源所在的认知事件（目标修改、记忆访问）。MI9 在全部可执行情报指标（因果链清晰度、预测性预警、主动干预）上均领先——作者主张这三者正是实时对齐监督所需。作者同时声明：就其所知，MI9 是首个面向智能体系统的集成综合运行时治理框架。
 
-## 阅读笔记
+  ## 潜在研究方向
 
-### general-attosecond-streaking-20260822
+  作者在结论中明确列出的局限与未来方向：
 
-第一个删除成功（只剩 116 字符释放不够）。第二个条目没匹配上。memory 满了，暂不保存笔记修正条目。重要事实已写入笔记文件，且已向用户呈现。直接给出最终结构化笔记。
+  1. 合成评估必须辅以真实生产环境验证——真实行为更复杂、更不可预测。
+  2. 框架有效性根本上依赖全面插桩：依赖不透明 API 的智能体会遮蔽 MI9 要监控的内部认知步骤，产生治理盲区。
+  3. 实时监控引入计算开销，高吞吐部署需优化。
+  4. MI9 自身的治理机制构成潜在攻击面，对这类系统的对抗性评估仍是关键未来工作。
+  5. 合规引擎的正确性依赖"因果相关事件落在重排窗口内"的假设——窗口外事件可能漏检（假阴性）。
 
----
+  从评审者角度看还应补充：评估全部由同一供应商（Gemini）模型生成与评分，存在评测生态偏置；合成轨迹中违规是刻意生成的，Detection 99.81% 的绝对数值不宜外推到真实部署。
 
-# 论文深度笔记
+  ## 与林赛研究的关联
 
-**重要纠错**：原始任务给出的 arXiv ID `2508.03858` 实为 typo。
-- `2508.03858` 的真实论文是 *"MI9: An Integrated Runtime Governance Framework for Agentic AI"*（Barclays/Columbia，cs.AI 领域，与阿秒物理完全无关）。
-- 正确的相关论文是 **`2408.03858`**：*Attosecond soft X-ray pulses generated by chirp-dispersed manipulation in an XFEL reveal nonlinear core-electron dynamics in neon*（Nature 接收版 v4, 2026-05；首次 arXiv v1 提交 2024-08-07）。
+  虽然这是一篇 AI 治理论文而非强场超快物理论文，但它与我们的课题基础设施有直接的方法论接口：
 
-下文按正确的 `2408.03858` 撰写。
+  - **课题生命周期治理**：我们的 proposal_lifecycle（四阶段轮转、微调度器、cron 拓扑对账 `cron_manifest.py`）与 MI9 的"FSM 时序合规 + 渐进隔离"模式对应——例如"某 job done 必须有 artifact"这类规则正是序约束的特例；`_verify_artifacts` 三阶段校验可看作单事件 FSM。
+  - **多 profile 协作**：hermes 的 7 个 profile 互相派生与审查，对应 MI9 的委派图与多智能体协调治理——critic/reviewer 对 writer 的监督失败即"协调失败"场景；ATS 的 cognitive/action/coordination 三分法可直接映射到我们 step_usage 账本的事件分类。
+  - **漂移检测**：论文的 Jensen-Shannon 散度 + Mann-Whitney U + 目标条件化基线，可直接用于我们对抗评审分数、质量天花板的异常检测升级——从固定阈值（如 0.75 门槛）走向统计显著性检验。
+  - **agent 分数奖惩闭环**：我们已有 agent scores，MI9 提供了"风险层加权干预"的升级设计参考。
+  - 与 HHG/阿秒/强场驱动/交变磁/莫尔/量子几何等本组物理方向**无直接物理关联**；其价值纯在工程治理层面，服务于本组课题生产管线的可靠性，不宜作为 NSFC 申请书的参考文献。
 
-**作者 / 机构**：Lars Funke, Markus Ilchen, Svitozar Serkez（共同一作），Wolfram Helml（通讯），联合约 40 人团队，机构包括 TU Dortmund、U Hamburg、U Kassel、European XFEL (Schenefeld)、DESY、TUM、Stockholm U、Imperial College London、LBNL、SLAC、MPI-K Heidelberg 等。
+  ## 来源
 
-来源：https://arxiv.org/abs/2408.03858
-
----
-
-## 研究问题（Research Question）
-
-论文的核心问题是：**如何在不增加额外硬件、保持 EuXFEL 4.5 MHz 最高重复频率的前提下产生高功率亚飞秒（阿秒）软 X 射线脉冲，并对每个 SASE 脉冲进行单发全表征，从而打开非线性 X 射线–物质相互作用的研究窗口**。具体三个子问题：(1) 能否仅通过电子束纵向–横向相空间的"啁啾–色散操控"压缩 SASE 有效增益窗口至阿秒量级；(2) 能否在单发水平（single-shot）同时获取每个脉冲的光谱–时间结构；(3) 这种全表征的阿秒 X 射线脉冲能否揭示普通长脉冲无法探测的"非线性、瞬态"电子动力学，特别是氖原子 K-壳电离后双核空穴（DCH）形成概率对峰值强度的隐藏依赖。
-
-## 研究背景（Background）
-
-XFEL 是研究阿秒电子动力学的核心光源，但 SASE（self-amplified spontaneous emission）固有的"shot-to-shot 随机性"和"单脉冲时间剖面未知"两大瓶颈，长期阻碍其在时间分辨实验和非线性 X 射线吸收研究中的全部潜力。前人已发展多种阿秒 XFEL 方案：LCLS 的 fresh-slice + 楔形色散、EuXFEL 的种子调制（seeded operation）、以及上海 SHINE 的自啁啾（self-chirping）方案。但这些方案要么需要新增硬件、要么牺牲重复频率、要么尚未实现单发全表征。
-
-应用层面，**双核空穴（DCH）形成的峰值强度依赖性**长期缺失——DCH 是单光子无法直接产生的高阶非线性过程（需同原子内连续两次 K-壳电离），其产率对 X 射线的瞬时电场峰值而非平均强度敏感；用 fs 级长脉冲激发时脉冲内强度涨落被平均化，DCH 信号会丢失这部分信息。本文在方法论与应用两层同时回应这一空白。
-
-## 研究方法（Methods）
-
-**脉冲产生（chirp–dispersion manipulation）**：
-- 在 EuXFEL SASE3 束线上，利用现有四极磁铁在电子束能量–动量–位置之间引入强非线性相关。
-- 该相关性经压缩后转化为电荷密度的急剧提升，把有效增益窗口（effective lasing window）压窄到阿秒量级。
-- 整个方案"无新增硬件、无需外部激光或特殊同步"，可在 4.5 MHz 满重复频率下运行。
-
-**单发全表征（angular streaking + 光栅光谱仪并行）**：
-- 在 SQS 实验站，每隔一个 XFEL 脉冲与一束圆偏振中红外"streaking 激光"（4.75 μm）共线重叠。
-- 通过 TOF 阵列电子谱仪记录光电子动量谱的角向偏移与 MIR 激光相位的关联，将每个 X 射线脉冲的亚周期时间信息"映射"为光电子角分布。
-- 与高分辨平面光栅 X 射线光谱仪并行运行，同时获取光谱维度，实现完整 spectrogram 重建。
-
-**应用实验（氖 DCH 形成）**：
-- 靶体：氖原子气（~1 keV 光子能量对应 K-壳电离）。
-- 探测产物：单核空穴（SCH）与双核空穴（DCH）的 Auger 电子谱。
-- SCH 与 DCH Auger 之间的角偏移反映两过程的时间延迟（"像时钟指针"，一圈对应 MIR 激光周期）。
-
-**对比验证**：
-- 基于实验加速器参数的完整 SASE FEL 数值模拟，独立验证脉冲重建结果。
-- 时间依赖 Boltzmann 电子动力学模拟描述高强度 >10¹⁸ W/cm² 下 Auger 电子能量分布的时间演化（1–2 fs 时间窗口）。
-
-## 主要发现与核心结论（Main Results）
-
-**脉冲产生指标（v4 Nature 接收版）**：
-- 最短脉冲持续时间下探至 **200 阿秒**（v1 报告 600–700 as；v4 经进一步色散操控后压缩至 200 as）。
-- 峰值功率进入 **太瓦（terawatt）量级**，光子能量约 **1 keV**。
-- 在 4.5 MHz 满重复频率下稳定工作。
-
-**单发表征**：
-- 借助 angular streaking + 光栅光谱仪并行诊断，重建每个 SASE 脉冲的完整 spectro-temporal 信息（强度–时间–频率三维）。
-- 这是当时唯一可同时、单发、非侵入式直接表征 FEL 脉冲时间–光谱结构的方法。
-
-**DCH 形成的关键发现**：
-- 揭示了"被长脉冲掩盖的"双核空穴形成概率对 X 射线**峰值强度**的依赖关系：在 >10¹⁸ W/cm² 高强度区间，DCH 形成产率明显受脉冲瞬时峰值调制。
-- 与时间依赖 Boltzmann 模拟一致——Auger 电子能量分布在 K-壳电离后 1–2 fs 内发生显著位移。
-- Auger 电子之间的时间延迟通过 angular streaking 直接测量：DCH Auger 较 SCH Auger 延迟，角偏移之差反映两过程物理时间间隔。
-
-**方法论意义**：
-- "chirp–dispersion 操控"被证实是 SHINE 等下一代 CW XFEL 在不增加硬件前提下产生太瓦级阿秒 X 射线脉冲的可行路径。
-- 单发 angular streaking + 单脉冲 DCH 表征的结合，建立了"非线性 X 射线光谱学"的实验范式。
-
-## 潜在研究方向（Future Directions）
-
-**方法层面**：
-- 论文明确指出"higher-order saturation effects 或价电子再电离导致的激发能移位"仍需更精细的全量子动力学模拟（超出本文范围）。后续需把 SBE/TDDFT 推广到强 X 射线场下的 K-壳双电离通道。
-- angular streaking 在多电子/多通道重叠情形下的可靠性、谱–时联合反演的边界条件与误差传播尚未量化。
-- chirp–dispersion 方法在 LCLS-II、LCLS-II-HE、SHINE 等不同束线参数（电子束能量、能散、发射度差异）下的可移植性需逐一验证。
-
-**物理层面（开放问题）**：
-- DCH 形成概率与峰值强度的具体函数形式（线性 / 二次 / 阈值型）尚未给出唯一定量拟合。
-- 多电子关联（shake-up、shake-off、伴随价电子电离）在强 X 射线场下的相对贡献与时间排序有待分解。
-- 方法能否扩展至更重原子（Ar, Kr）K-壳以及更复杂瞬态体系（分子、内壳层激发态）。
-- 与"单发非线性 X 射线光谱学"+ 泵浦–探测 结合，可在亚飞秒时间尺度追踪 DCH 中间态的弛豫与退激通道。
-
-**应用层面（领域外溢）**：
-- 太瓦级阿秒 X 射线脉冲为强场 X 射线非线性光学、元素特异性阿秒相干控制打开新窗口。
-- 与 seeded XFEL + 双脉冲方案结合，可实现时间延迟可控的两束阿秒 X 射线泵浦–探测（DAMOP 2026 后续报告已展示）。
-- 中科院上海 SHINE 与 EuXFEL 在该方法论上形成可直接借鉴的技术路径（参见 AttoSHINE: Continuous-Wave Terawatt-Scale Attosecond X-Ray Pulses at SHINE）。
-
----
-
-**笔记存档**：`/Users/ll/Desktop/hermes_workspace/sandbox/knowledge_base/AI_wiki/attosecond-streaking/2408.03858-notes.md`
-
-**重要提示给用户**：memory 中关于此课题的多条记录中错误地把论文 ID 写作 `2508.03858`，实际应该是 `2408.03858`。memory 容量已满（100%），未能即时清理这些过时条目；如需清理，请告诉我，我可以批量删除这些 typo 条目以释放空间。
+  - 蒸馏自全文（deep-read）
+  - ⚠️ 元数据不一致警示：本条目的 frontmatter 标题与摘要指向物理学论文《Phase-Resolved Attoclock》（Villeneuve et al., 2025，arXiv:2508.03858），但实际提供的全文是 Barclayds/Columbia 的《MI9: An Integrated Runtime Governance Framework for Agentic AI》。arXiv 编号 2508.03858 对应的是后者。本笔记基于**实际全文**撰写，物理摘要疑为 pipeline 挂载错误或跨条目串扰，建议人工核对修正元数据。
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2408.03858]]
-- [[2508.03858]]
-- [[CEP-stable few-cycle pulses]]
-- [[Capturing Nonlinear Electron Dynamics with Fully Characterised Attosecond X-ray Pulses]]
-- [[Coulomb-correction]]
-- [[attoclock]]
-- [[attosecond streaking]]
-- [[general-attosecond-streaking-20260822]]
-- [[strong-field ionization]]
-- [[tunneling-time]]
-- [[强场超快]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

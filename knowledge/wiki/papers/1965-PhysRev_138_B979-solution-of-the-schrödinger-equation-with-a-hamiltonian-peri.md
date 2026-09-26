@@ -1,82 +1,60 @@
 ---
-title: "Shirley 1965：含时周期哈密顿薛定谔方程的求解"
+title: "1965-PhysRev_138_B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri"
 type: "papers"
-created: "2026-09-17T10:52:26Z"
-updated: "2026-09-26T04:57:51Z"
-tags: ["Floquet理论", "含时周期哈密顿", "准能量", "强场物理基础"]
-related: ["Floquet工程", "Floquet态", "key-transient-quantum-phase-optical-20260726", "周期驱动量子系统", "强场超快", "拓扑绝缘体", "阈上电离", "高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
+created: "2026-09-26T13:39:37Z"
+growth_stage: "seedling"
 source_raw: "1965-PhysRev.138.B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri.md"
-growth_stage: "growing"
-confidence: 0.6
 digest_level: "abstract"
-auto_grown: true
-review_status: "pending"
+related: []
 ---
 
-# Shirley 1965：含时周期哈密顿薛定谔方程的求解
+• ---
+  title: "Shirley 1965：含时周期哈密顿量的薛定谔方程求解（Floquet 形式体系奠基作）"
+  type: papers
+  created: "2026-09-26T13:39:04Z"
+  updated: "2026-09-26T13:39:04Z"
+  tags: ["Floquet理论", "含时哈密顿量", "强场物理", "理论基础", "周期驱动系统"]
+  related: ["强场HHG理论", "Floquet工程", "含时薛定谔方程", "周期驱动量子系统"]
+  source_raw: "1965-PhysRev.138.B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri.md"
+  growth_stage: "growing"
+  confidence: 0.7
+  auto_grown: true
+  review_status: "pending"
+  ---
 
-## 林赛的理解
+  # Shirley 1965：含时周期哈密顿量的薛定谔方程求解
 
-作为强场超快光学方向的 PI，这篇 1965 年的工作在我心里的分量很重——它是我们处理"激光场驱动原子分子"这一类问题时绕不开的元文献。我把它归入"组里新同学第一周必读"那一档：不是因为要复现它的结果，而是因为几乎所有后续的周期驱动理论（Floquet 散射、Floquet-Bloch 能带、AC Stark 移动的微扰/非微扰表述）都可以追溯到 Shirley 在这篇 Phys. Rev. 138 B979 里给出的形式体系。
+  ## 林赛的理解
 
-原始材料里这篇论文的摘要字段是空的，DOI 也缺失，目前只能确认标题、作者、年份与一行概述："Floquet 形式体系的原始论文，建立处理含时周期哈密顿量的标准方法，被引 3800 余次，是 Floquet 理论的基础参考文献"。下面我把"已被广泛承认的论文性质"和"原始材料明确给出的事实"分开叙述，避免把通用背景误写为论文本身的结论。
+  这是 Floquet 形式体系的奠基论文，我把它当作强场超快光学的理论起点之一来读。我们做阿秒科学、强场电离和 HHG，系统 Hamiltonian 在强激光场下天然是时间周期的——这意味着薛定谔方程原则上可以借助 Floquet 定理化为准定态问题处理。Shirley 1965 是把这一思路系统化、做成标准方法的那篇文献，被引 3800 余次，说明它不是"一篇老文章"，而是几代强场理论工作的公共语言。
 
-## 核心要点
+  我需要坦承：手头只有摘要级元数据，正文细节（他具体如何构造 Floquet 哈密顿量、怎么处理规范选择、有没有讨论高频极限）我尚未核实。所以这篇笔记先立框架，精读全文后再回填技术细节。
 
-**原始材料明确给出的事实**
-- 标题：Solution of the Schrödinger Equation with a Hamiltonian Periodic in Time
-- 作者：Jon H. Shirley，年份 1965，期刊 Phys. Rev. 138, B979
-- 概述标签：Floquet 形式体系的原始论文；建立处理含时周期哈密顿量的标准方法
-- 引用量：3800+（按原始材料给出的统计）
-- 在我组项目库中的角色：被提案 `key-transient-quantum-phase-optical-20260726` 标记为关键文献（与瞬态相位光学方向关联）；归属项目 NSFC-强场超快
+  ## 核心要点
 
-**Floquet 形式体系的标准内涵（基于论文标题与领域共识，非材料原文复述）**
-- 针对 Hamiltonian $H(t+T)=H(t)$ 周期含时的薛定谔方程，构造含时间的 Floquet 态 $|\psi_n(t)\rangle = e^{-i\varepsilon_n t/\hbar}|u_n(t)\rangle$，把"含时+周期"问题化为静态本征值问题
-- 引入准能量（quasi-energy） $\varepsilon_n$ 的概念，对应于周期驱动下的"能量"类似物
-- 在傅里叶谐波空间中写出 Floquet 哈密顿矩阵，从而把 TDSE 转化为无限维代数方程
-- 由此天然地连接了周期驱动下的共振条件、多光子过程、AC Stark 移动等强场物理图像
+  - **问题设定**：Hamiltonian 具有时间周期性 H(t+T)=H(t)，求解相应的含时薛定谔方程。
+  - **核心思想**：利用 Floquet 定理，将含时问题映射为准定态（quasi-energy）本征值问题——含时系统的"定态"被 Floquet 模式取代，准能量定义在模 ℏω 的 Brillouin 区结构上。
+  - **方法地位**：这是处理周期驱动量子系统的标准形式体系，后续 Floquet 工程、强场微扰论、 dressed-state 图像等均建立在其上。
+  - **影响力**：被引 3800 余次，是 Floquet 理论方向的基础参考文献。
 
-## 实验/研究关联
+  ## 实验/研究关联
 
-与我组强场超快方向的具体交叉点：
+  - **强场 HHG 与 ATI**：周期激光场中的原子，其 Floquet 态给出光电子谱的通道结构（吸收/放出 n 个光子的边带），是理解强场电离谱型的理论骨架。本论文已被 `key-transient-quantum-phase-optical-20260726` 课题引用，说明它直接支撑我们关于瞬态量子相位与光学读出方向的立项论证。
+  - **瞬态量子相位**：我们关注的"泵浦后量子相位演化"若驱动场周期化近似成立，Floquet 准能级劈裂可作为相位读出的参照系。
+  - **与 BSI/隧穿图像的关系**：Keldysh 隧穿图像与 Floquet 图像在强场极限下互为补充——前者直观、后者谱学结构清晰。
 
-1. **强场电离与阈上电离（ATI）**：连续波或准连续激光近似下，电子在周期场中的准能量移动决定了 ATI 峰位与 AC Stark 移动，是 Shirley 框架直接预测的现象。我在组里讨论 ATI 光电子能谱时，几乎都会回到这个图像。
+  ## 批判性思考
 
-2. **高次谐波产生（HHG）的 Floquet 视角**：Floquet 通道关闭、Floquet 复合势等概念用于解释 HHG 中的极小值结构与多通道干涉；与 Lewenstein 模型互补，一个偏时间-频谱，一个偏准能-通道。
+  - **摘要在原始材料中为空**：本笔记基于元数据与领域常识写成，凡涉及具体公式推导、适用范围边界（如非微扰场强下 Floquet 展开的收敛性）均未核实，精读全文前不宜作为引证依据。
+  - **Floquet 方法的隐含代价**：准能量本征值问题在截断光子数后维度膨胀，强场区数值成本不低；现代 workhorse（直接数值积分 TDSE）在多数实际计算中已替代解析 Floquet 处理，但概念框架仍不可替代。
+  - **开放点**：该文是否讨论了与高频展开（后来的 van Vleck / Magnus 高频极限）的衔接？这决定它对我们"多周期脉冲下有效哈密顿量"类课题的直接可用度。
 
-3. **Floquet 能带工程**：将周期驱动从原子尺度推广到固体/光学晶格，Shirley 形式体系的现代版本是 Floquet 拓扑绝缘体、动态局域化、时间晶体等方向的理论底座。这是我组近年来密切关注的方向，特别是与 mid-IR 强场泵浦-探测实验的耦合。
-
-4. **瞬态相位光学提案**：原始材料中把本文献挂到了 `key-transient-quantum-phase-optical-20260726` 提案下——Floquet 理论对周期性极化/周期性驱动的瞬态响应是天然语言，特别是瞬态相位（transient phase）的描述需要在 Floquet 与非 Floquet 图像之间切换。
-
-## 批判性思考
-
-- **原始材料的局限**：当前这条记录的 abstract 字段为空，DOI 也缺失。如果要在引用或教学场景使用，建议先补全元数据并核对 Phys. Rev. 138 B979 的原文页面，再确认具体公式与示例的出处。我目前只能基于标题+概述+领域共识来叙述，未引用具体公式或数值结果。
-- **数学形式 vs 数值实现**：Shirley 1965 给出的谐波展开是严格但形式化的；实际的强场计算常常需要高阶截断、Krylov 子空间加速或直接 TDSE 积分。本文献的"权威性"更多体现在概念层（准能量、Floquet 态），而非数值实现层——这一点我在指导学生时需要反复强调。
-- **现代地位**：距今 60 年，被引 3800+ 仍属活跃引用，说明其形式体系经受住了从微波驱动原子 → 激光驱动原子 → 周期驱动凝聚态 → Floquet 拓扑 四个阶段的应用拓展。这是少有的"形式结构比物理结论更长寿"的论文。
-- **强场低频区的适用性**：在长波长（mid-IR、THz）强场极限下，谐波数与 Floquet 矩阵维度迅速膨胀，原始 Floquet 形式的实际可用性下降，需要结合 R-matrix、Krylov、或时变基矢等技术。这是对原始方法在现代强场场景下的一个真实挑战。
-
-## 开放问题
-
-- 是否要为这条记录补全 abstract、DOI 与 PDF（`has_pdf: false`），以便后续精读与精确引用？
-- Shirley 1965 中具体给出了哪些可对照复现的示例模型（二能级？谐振子？）。在补全材料之前，先标"未精读"。
-- Floquet 形式体系在我组当前主推的"瞬态相位光学"提案中究竟承担什么角色——是核心数学工具，还是仅作为背景引用？需要回到提案文本里核对。
-- 中红外强场实验数据是否暴露出标准 Floquet 谐波展开收敛性不足的问题？这关系到我们后续要不要投入精力开发混合 Floquet-TDSE 数值方法。
-
-## 来源
-- 原始材料：1965-PhysRev.138.B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri.md
-- 蒸馏时间：2026-09-17T10:52:26Z
+  ## 来源
+  - 原始材料：1965-PhysRev.138.B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri.md
+  - 蒸馏时间：2026-09-26T13:39:04Z
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Floquet工程]]
-- [[Floquet态]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[周期驱动量子系统]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[阈上电离]]
-- [[高次谐波]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

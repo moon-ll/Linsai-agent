@@ -423,6 +423,34 @@ class SkillIntegrationTests(TestSuite):
             "PIPELINE_STAGE_SKILLS" in loader_src,
             "skill_loader 应含 PIPELINE_STAGE_SKILLS 绑定表",
         )
+        # v7.0.5 方法学整理链接线守卫
+        kb_src2 = (scripts / "kb_distill.py").read_text(encoding="utf-8")
+        self.assert_true(
+            '"五、方法学整理"' in kb_src2,
+            "kb_distill 应注入 literature-reading 五节（方法卡标准）",
+        )
+        self.assert_true(
+            "方法卡格式详述" in kb_src2,
+            "蒸馏 prompt 应要求方法密度高的论文按方法卡格式提取",
+        )
+        ex_src = (scripts / "lifecycle" / "executor.py").read_text(encoding="utf-8")
+        self.assert_true(
+            "外部方法吸收" in ex_src and "wiki/methods" in ex_src,
+            "update_method_manual 应吸收 KB 方法页（方案可实施细节来源）",
+        )
+        lr_skill = (scripts.parent / ".hermes" / "skills" / "literature-reading"
+                    / "SKILL.md").read_text(encoding="utf-8")
+        self.assert_true(
+            "方法卡四要素" in lr_skill and "五、方法学整理" in lr_skill,
+            "literature-reading 应含五节方法学整理（方法卡标准）",
+        )
+        mm_skill = (scripts.parent / ".hermes" / "skills" / "method-manual"
+                    / "SKILL.md").read_text(encoding="utf-8")
+        self.assert_true(
+            "外部方法吸收" in mm_skill,
+            "method-manual 一节应含外部方法吸收纪律（第 6 条）",
+        )
+
         # 真相源收敛守卫：standards JSON 文字规范已收缩为指针
         import json as _json
         std = _json.loads((scripts.parent / "memory" / "nsfc-standards.json").read_text(encoding="utf-8"))

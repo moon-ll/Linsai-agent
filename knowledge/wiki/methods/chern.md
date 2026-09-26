@@ -2,9 +2,9 @@
 title: "Chern数与贝里曲率计算"
 type: "methods"
 created: "2026-09-26T07:03:47Z"
-updated: "2026-09-26T07:03:47Z"
+updated: "2026-09-26T10:57:10Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["2504.00122"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -50,5 +50,5 @@ Chern数由贝里曲率在布里渊区上的积分给出，用于读出光驱动
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2504.00122]]
 <!-- /linsai-wikilinks -->
