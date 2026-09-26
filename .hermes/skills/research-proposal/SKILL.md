@@ -1,18 +1,37 @@
 ---
 name: research-proposal
-description: "NSFC research proposal methodology: research idea generation (six-module template), proposal section standards, and the Operational Five-Questions framework that makes research schemes executable. Use when writing or revising 研究内容/研究方案/课题设想, generating new research ideas, or judging whether a scheme is concrete enough to execute."
-version: 1.0.0
+description: "Research manual methodology: the project's proposal output is a research manual for the researcher to start working from (not an NSFC application for reviewers). Covers idea generation (six-module), Operational Five-Questions, manual-grade content standards. Use when writing or revising 研究内容/研究方案/课题设想, generating ideas, or judging whether a document is concrete enough to execute."
+version: 2.0.0
 author: LinSai-CoPilot
 license: MIT
 platforms: [macos, linux]
 metadata:
   hermes:
-    tags: [NSFC, proposal, research-scheme, operability, 研究方案, 课题设想]
+    tags: [research-manual, proposal, research-scheme, operability, 研究手册, 研究方案, 课题设想]
 ---
 
 # 研究课题方法学（research-proposal）
 
-课题设想生成、申请书研究内容/方案撰写与"可操作性"判定的方法学。量化标准（字数/引用区间/评分权重）见 `memory/nsfc-standards.json`，本 skill 定义方法论。
+课题设想生成、课题文档撰写与"可操作性"判定的方法学。
+
+## 〇、产出定位：研究手册，不是申请书（v7.0.2 用户裁决 2026-09-26）
+
+**本项目产出的课题文档是给研究人员（用户自己）看的研究手册——读完能直接据此开始课题研究。** 它与 NSFC 申请书有本质区别：
+
+| 维度 | NSFC 申请书（范本） | 本项目课题文档（研究手册） |
+|------|---------------------|---------------------------|
+| 读者 | 评审人（陌生人，要说服） | 研究人员（自己，要能开工） |
+| 深度标准 | 讲清思路即可（框架+关键判据） | **可执行**（操作细节、参数、序列齐备） |
+| 内容重点 | 论证"为什么值得做、为什么能做成" | 指引"具体做什么、怎么做" |
+| 细节归属 | 细节下沉附录/方法手册 | **细节直接进正文**（本文档就是手册） |
+| 结构取向 | 连贯叙述说服链 | **结构清晰优先**（小节自解释、可定位、可查阅） |
+
+由此派生三条写作裁决：
+1. **范本只是语体参考**（叙述式行文、论证密度、引用嵌入的写法），**不是内容深度锚**——不得以"范本也就写到这个深度"为由压缩操作细节。
+2. **具体性与结构清晰优先于说服性**：参数表、操作步骤、判据数值、时间预算直接进正文；一个物理量该给数值就给数值，该给公式就给公式。
+3. **不写申请书的说服性包装**：不写研究基础/个人信息/工作条件（既有边界），也不为"让评审信服"设的铺垫性论证——手册的"论证"是物理依据（为什么这个参数、为什么这个判据），不是意义渲染。
+
+量化参数（字数/引用区间）见 `memory/nsfc-standards.json`——注意其中部分区间按申请书范本校准，手册定位下字数上限可适度放宽（密度不降的前提下），引用密度不设说服性目标。
 
 ## 一、操作性五问（研究方案的核心判据）
 
@@ -51,13 +70,13 @@ metadata:
 
 新设想与现有课题的方向相关度低于阈值时宁可 defer 积累，不硬立项。
 
-## 四、申请书五模块职责边界
+## 四、课题文档五模块职责边界（手册定位）
 
-- **立项依据（rationale）**：领域意义 → 沿革由远及近 → 核心挑战收窄 → 国内现状 → 本项目定位，末尾自然引出科学问题
-- **研究内容（content）**：总述段（问题+路线+机制+产出）→ 2–3 个分方向（每方向自解释标题）→ 研究目标（每条含量化指标，叙述句）→ 关键科学问题。只说"做什么、做到什么程度"，不展开装置细节
-- **研究方案（scheme）**：操作性五问的主战场——六要素模板逐实验展开；可行性分析按"方案→原理→结论"链式论证；风险与应对集中末节
+- **立项依据（rationale）**：领域意义 → 沿革由远及近 → 核心挑战收窄 → 国内现状 → 本项目定位，末尾自然引出科学问题。手册语境下的取舍：国内现状段从简（不服务说服），物理入口与关键文献论证保留（服务理解课题）
+- **研究内容（content）**：总述段（问题+路线+机制+产出）→ 2–3 个分方向（每方向自解释标题）→ 研究目标（每条含量化指标）→ 关键科学问题。手册语境：分方向可含核心方法与判据的概述（研究者先在这里看清骨架），装置与序列细节留 scheme
+- **研究方案（scheme）**：操作性五问的主战场——六要素模板逐实验展开；手册语境下参数表、采集序列、时间预算直接进正文；风险与应对集中末节
 - **全文骨架（full_review）**：≤3000 字逻辑骨架与跨章指标表，不写正文性内容
-- **参考文献（references）**：30–40 条，嵌入式引用支撑关键论断
+- **参考文献（references）**：30–40 条，嵌入式引用支撑关键论断（手册语境：引用是溯源工具不是说服工具，关键参数的文献出处必须可回查）
 
 ## 五、质量递进链（课题生命周期方法论）
 

@@ -12,14 +12,18 @@ metadata:
 
 # 质量评审标准（quality-review）
 
-critic 对抗评审、monitor 独立复评、研究设想评审（idea_review）的评审方法学。写作风格维度扣分依据见 nsfc-writing skill 第十节；量化评分档位见 memory/nsfc-standards.json 的 scoring_rubric。
+critic 对抗评审、monitor 独立复评、研究设想评审（idea_review）的评审方法学。
+
+**评审定位（v7.0.2 用户裁决 2026-09-26）**：产出的课题文档是给研究人员的研究手册（见 research-proposal skill 〇节），不是给评审人的申请书——评审的首要问题是"研究人员能否据此直接开工"（可执行性），其次是科学正确性，再次才是语体风格。**具体性不足（操作性五问缺答、参数/序列/时间预算缺失）是比语体瑕疵更重的扣分项**；不得以"范本也就写到这个深度"为由放过操作细节缺失。
+
+写作风格维度扣分依据见 nsfc-writing skill 第十节；量化评分档位见 memory/nsfc-standards.json 的 scoring_rubric（注意：部分档位按申请书范本校准，手册定位下"可行性"维度按可执行性从严掌握）。
 
 ## 一、四维锚点评审法（critic）
 
 1. 创新性（innovation）：科学问题是否新颖、方法是否有突破——锚点：与最近邻工作的逐项增量对比
-2. 可行性（feasibility）：技术路线能否落地、是否有支撑——锚点：研究方案的操作性五问逐问核查（见 research-proposal skill）
+2. 可行性/可执行性（feasibility）：技术路线能否落地、是否有支撑——锚点：研究方案的操作性五问**逐问核查**（见 research-proposal skill），任何一问缺答按 high 以上计；时间预算与机时匹配不答不算通过
 3. 严谨性（rigor）：逻辑链条、文献支撑、指标定义一致性、模块完整
-4. 表达质量（expression）：连贯叙述、无 AI 味、对标范本——受程序化天花板约束
+4. 表达质量（expression）：连贯叙述、无 AI 味、语体对标范本（范本是语体参考非深度锚）——受程序化天花板约束
 每个维度引用 scoring_rubric 对应档位描述作为依据，不得凭感觉打分。锚点对比三步法：引申请书原文一句 → 引范本锚点一句 → 写差距一行。
 
 ## 二、串通与通胀检测（monitor 独立复评）
