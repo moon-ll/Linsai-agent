@@ -2,9 +2,9 @@
 title: "2024-2410_19655-the-advantages-of-polarization-control-in-rabbitt"
 type: "papers"
 created: "2026-08-29T12:25:28Z"
-updated: "2026-09-25T15:42:19Z"
+updated: "2026-09-26T04:58:22Z"
 tags: []
-related: ["RABBITT", "general-attosecond-streaking-20260822", "相位匹配"]
+related: ["2410.19655", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配"]
 source_raw: "2024-2410.19655-the-advantages-of-polarization-control-in-rabbitt.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -273,6 +273,7 @@ RABBITT 是阿秒科学中通过 XUV+IR 双光子干涉重建阿秒脉冲链时�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2410.19655]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
 - [[相位匹配]]

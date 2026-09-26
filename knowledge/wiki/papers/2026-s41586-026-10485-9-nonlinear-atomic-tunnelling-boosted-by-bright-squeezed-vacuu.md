@@ -2,9 +2,9 @@
 title: "2026-s41586-026-10485-9-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu"
 type: "papers"
 created: "2026-09-19T10:55:53Z"
-updated: "2026-09-19T10:56:37Z"
+updated: "2026-09-26T05:00:42Z"
 tags: []
-related: ["相位匹配"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配"]
 source_raw: "2026-s41586-026-10485-9-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -58,5 +58,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

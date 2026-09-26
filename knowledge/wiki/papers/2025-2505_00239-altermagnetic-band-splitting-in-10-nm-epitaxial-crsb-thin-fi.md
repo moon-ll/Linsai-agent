@@ -2,9 +2,9 @@
 title: "2025-2505_00239-altermagnetic-band-splitting-in-10-nm-epitaxial-crsb-thin-fi"
 type: "papers"
 created: "2026-08-29T04:49:34Z"
-updated: "2026-09-25T15:42:35Z"
+updated: "2026-09-26T04:58:42Z"
 tags: []
-related: ["arpes", "拓扑绝缘体"]
+related: ["2505.00239", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2505.00239-altermagnetic-band-splitting-in-10-nm-epitaxial-crsb-thin-fi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,6 +135,10 @@ merged_from: ["wiki/papers/2505.00239.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2505.00239]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

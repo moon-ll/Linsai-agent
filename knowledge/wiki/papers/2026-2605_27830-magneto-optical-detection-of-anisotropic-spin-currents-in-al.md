@@ -2,9 +2,9 @@
 title: "2026-2605_27830-magneto-optical-detection-of-anisotropic-spin-currents-in-al"
 type: "papers"
 created: "2026-08-29T06:50:26Z"
-updated: "2026-09-25T15:52:19Z"
+updated: "2026-09-26T04:59:59Z"
 tags: []
-related: ["Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2", "arpes", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["2605.27830", "Berry曲率", "Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2", "arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.27830-magneto-optical-detection-of-anisotropic-spin-currents-in-al.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,9 +146,15 @@ merged_from: ["wiki/papers/2605.27830.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.27830]]
+- [[Berry曲率]]
 - [[Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2]]
 - [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

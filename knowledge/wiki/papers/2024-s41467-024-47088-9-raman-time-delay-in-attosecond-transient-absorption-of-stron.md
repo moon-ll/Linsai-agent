@@ -2,13 +2,13 @@
 title: "Raman time-delay in attosecond transient absorption of strong-field created krypton vacancy"
 type: "papers"
 created: "2026-09-22T04:54:02Z"
-updated: "2026-09-22T04:54:02Z"
+updated: "2026-09-26T04:58:30Z"
 tags: ["ATAS", "强场电离", "阿秒瞬态吸收", "Raman相干", "自旋轨道劈裂", "Kr离子"]
-related: ["Raman-type coupling", "attosecond transient absorption", "spin-orbit doublet dynamics", "strong-field ionization coherence"]
+related: ["Raman-type coupling", "attosecond transient absorption", "spin-orbit doublet dynamics", "strong-field ionization coherence", "强场超快"]
 source_raw: "2024-s41467-024-47088-9-raman-time-delay-in-attosecond-transient-absorption-of-stron.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -52,4 +52,5 @@ review_status: "pending"
 - [[attosecond transient absorption]]
 - [[spin-orbit doublet dynamics]]
 - [[strong-field ionization coherence]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

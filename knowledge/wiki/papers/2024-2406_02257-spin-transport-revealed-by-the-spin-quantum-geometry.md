@@ -2,9 +2,9 @@
 title: "Spin transport revealed by the spin quantum geometry"
 type: "papers"
 created: "2026-09-13T04:53:24Z"
-updated: "2026-09-25T15:42:05Z"
+updated: "2026-09-26T04:58:13Z"
 tags: ["自旋量子几何", "自旋输运", "磁性自旋Hall效应", "Mn3Sn", "量子度规", "反铁磁体", "强场超快关联"]
-related: ["Mn3Sn量子几何方案", "general-quantum-geometry-inversion-20260726", "pump-probe", "固体高次谐波", "强场自旋动力学", "拓扑绝缘体", "磁性自旋Hall效应", "自旋量子几何张量"]
+related: ["2406.02257", "Berry曲率", "Mn3Sn量子几何方案", "general-quantum-geometry-inversion-20260726", "pump-probe", "固体高次谐波", "强场自旋动力学", "强场超快", "拓扑绝缘体", "磁性自旋Hall效应", "自旋量子几何张量", "量子几何反演"]
 source_raw: "2024-2406.02257-spin-transport-revealed-by-the-spin-quantum-geometry.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -185,12 +185,16 @@ https://arxiv.org/pdf/2406.02257
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2406.02257]]
+- [[Berry曲率]]
 - [[Mn3Sn量子几何方案]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[pump-probe]]
 - [[固体高次谐波]]
 - [[强场自旋动力学]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[磁性自旋Hall效应]]
 - [[自旋量子几何张量]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

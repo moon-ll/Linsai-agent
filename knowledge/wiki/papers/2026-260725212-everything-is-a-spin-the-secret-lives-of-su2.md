@@ -2,9 +2,9 @@
 title: "2026-260725212-everything-is-a-spin-the-secret-lives-of-su2"
 type: "papers"
 created: "2026-08-29T13:20:41Z"
-updated: "2026-08-30T04:54:01Z"
+updated: "2026-09-26T05:00:11Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2026-260725212-everything-is-a-spin-the-secret-lives-of-su2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,5 +127,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

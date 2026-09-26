@@ -2,9 +2,9 @@
 title: "2022-2211_03188-high-harmonic-generation-driven-by-quantum-light"
 type: "papers"
 created: "2026-08-29T03:02:39Z"
-updated: "2026-09-25T15:41:52Z"
+updated: "2026-09-26T04:58:01Z"
 tags: []
-related: ["Corkum", "三步模型", "截止定律", "相位匹配", "高次谐波产生"]
+related: ["2211.03188", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "截止定律", "相位匹配", "高次谐波产生"]
 source_raw: "2022-2211.03188-high-harmonic-generation-driven-by-quantum-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -176,7 +176,9 @@ HHG是强激光与物质相互作用中的极端非线性过程，可产生高�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2211.03188]]
 - [[Corkum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[三步模型]]
 - [[截止定律]]
 - [[相位匹配]]

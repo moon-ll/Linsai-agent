@@ -2,9 +2,9 @@
 title: "协方差分析在脉冲式条纹扫描谱学中的应用"
 type: "papers"
 created: "2026-08-28T12:44:46Z"
-updated: "2026-09-25T15:42:20Z"
+updated: "2026-09-26T04:58:23Z"
 tags: ["attosecond-streaking", "X-ray-FEL", "covariance-analysis", "LCLS", "强场超快"]
-related: ["X-ray-pump-IR-probe", "attosecond-molecular-dynamics", "general-attosecond-streaking-20260822", "isolated-attosecond-pulse", "shot-to-shot-statistics"]
+related: ["2411.01729", "X-ray-pump-IR-probe", "attosecond-molecular-dynamics", "general-attosecond-streaking-20260822", "isolated-attosecond-pulse", "shot-to-shot-statistics", "强场超快"]
 source_raw: "2024-2411.01729-covariance-analysis-of-impulsive-streaking.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -178,9 +178,11 @@ GIP模型为一阶近似（线性响应），当k/Δp增大时，高阶项贡献
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2411.01729]]
 - [[X-ray-pump-IR-probe]]
 - [[attosecond-molecular-dynamics]]
 - [[general-attosecond-streaking-20260822]]
 - [[isolated-attosecond-pulse]]
 - [[shot-to-shot-statistics]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

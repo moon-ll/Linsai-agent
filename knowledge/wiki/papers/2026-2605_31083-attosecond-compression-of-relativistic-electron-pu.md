@@ -2,9 +2,9 @@
 title: "2026-2605_31083-attosecond-compression-of-relativistic-electron-pu"
 type: "papers"
 created: "2026-08-29T18:02:21Z"
-updated: "2026-09-25T15:52:19Z"
+updated: "2026-09-26T05:00:00Z"
 tags: []
-related: ["pump-probe", "高次谐波产生"]
+related: ["Attosecond Compression of Relativistic Electron Pulses via Continuous Harmonic Undulator Resonance", "pump-probe", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.31083-attosecond-compression-of-relativistic-electron-pu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -123,6 +123,8 @@ Gap: attosecond MeV-UED requires simultaneously sub-femtosecond electron pulses 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Attosecond Compression of Relativistic Electron Pulses via Continuous Harmonic Undulator Resonance]]
 - [[pump-probe]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

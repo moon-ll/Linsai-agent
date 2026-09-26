@@ -2,10 +2,13 @@
 title: "2025-2509_09909-tbpt6al3-a-rare-earth-based-g-wave-altermagnet-with-a-honeyc"
 type: "papers"
 created: "2026-09-18T04:59:58Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:01Z"
+tags: []
+related: ["MnPS3", "交变磁体"]
 source_raw: "2025-2509.09909-tbpt6al3-a-rare-earth-based-g-wave-altermagnet-with-a-honeyc.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -61,5 +64,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

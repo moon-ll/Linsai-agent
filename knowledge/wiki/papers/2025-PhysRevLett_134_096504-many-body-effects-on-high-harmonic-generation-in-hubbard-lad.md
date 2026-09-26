@@ -2,9 +2,9 @@
 title: "2025-PhysRevLett_134_096504-many-body-effects-on-high-harmonic-generation-in-hubbard-lad"
 type: "papers"
 created: "2026-09-18T10:51:05Z"
-updated: "2026-09-18T11:05:24Z"
+updated: "2026-09-26T04:59:19Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "三步模型", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "三步模型", "强场超快", "高次谐波产生"]
 source_raw: "2025-PhysRevLett.134.096504-many-body-effects-on-high-harmonic-generation-in-hubbard-lad.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,5 +66,6 @@ digest_level: "abstract"
 
 - [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

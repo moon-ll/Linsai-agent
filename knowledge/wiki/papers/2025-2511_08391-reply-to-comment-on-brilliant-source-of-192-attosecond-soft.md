@@ -2,9 +2,9 @@
 title: "2025-2511_08391-reply-to-comment-on-brilliant-source-of-192-attosecond-soft"
 type: "papers"
 created: "2026-08-29T03:41:20Z"
-updated: "2026-09-25T15:44:28Z"
+updated: "2026-09-26T04:59:10Z"
 tags: []
-related: ["2025-2510_17949-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul", "2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul", "Bright 25-attosecond light pulses reach the one atomic unit of time", "FROG", "RABBITT", "相位匹配"]
+related: ["2025-2510_17949-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul", "2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul", "2508.14774", "2510.04086", "2510.17949", "2511.08391", "Bright 25-attosecond light pulses reach the one atomic unit of time", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "相位匹配"]
 source_raw: "2025-2511.08391-reply-to-comment-on-brilliant-source-of-192-attosecond-soft.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,8 +146,14 @@ merged_from: ["wiki/papers/2511.08391.md"]
 
 - [[2025-2510_17949-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul]]
 - [[2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul]]
+- [[2508.14774]]
+- [[2510.04086]]
+- [[2510.17949]]
+- [[2511.08391]]
 - [[Bright 25-attosecond light pulses reach the one atomic unit of time]]
 - [[FROG]]
 - [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

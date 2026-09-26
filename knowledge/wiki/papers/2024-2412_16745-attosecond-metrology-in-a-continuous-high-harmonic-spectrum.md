@@ -2,10 +2,13 @@
 title: "2024-2412_16745-attosecond-metrology-in-a-continuous-high-harmonic-spectrum"
 type: "papers"
 created: "2026-08-29T02:54:27Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:26Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2024-2412.16745-attosecond-metrology-in-a-continuous-high-harmonic-spectrum.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # ViM-Disparity：以双向状态空间模型桥接视差估计的速度、精度与内存开销
@@ -142,5 +145,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

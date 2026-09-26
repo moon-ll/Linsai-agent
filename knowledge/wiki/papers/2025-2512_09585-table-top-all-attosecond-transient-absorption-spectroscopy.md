@@ -2,9 +2,9 @@
 title: "2025-2512_09585-table-top-all-attosecond-transient-absorption-spectroscopy"
 type: "papers"
 created: "2026-08-29T14:50:43Z"
-updated: "2026-09-25T15:43:11Z"
+updated: "2026-09-26T04:59:15Z"
 tags: []
-related: ["Table-top all-attosecond transient absorption spectroscopy", "general-moire-strong-field-probe-20260726", "pump-probe", "瞬态吸收光谱"]
+related: ["2512.09585", "Table-top all-attosecond transient absorption spectroscopy", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "瞬态吸收光谱"]
 source_raw: "2025-2512.09585-table-top-all-attosecond-transient-absorption-spectroscopy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -236,8 +236,10 @@ attosecond science自2000年代初诞生以来，绝大多数泵浦-探测实验
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.09585]]
 - [[Table-top all-attosecond transient absorption spectroscopy]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
+- [[强场超快]]
 - [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

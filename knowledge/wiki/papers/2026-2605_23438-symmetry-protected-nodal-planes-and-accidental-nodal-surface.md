@@ -2,9 +2,9 @@
 title: "2026-2605_23438-symmetry-protected-nodal-planes-and-accidental-nodal-surface"
 type: "papers"
 created: "2026-08-29T12:13:35Z"
-updated: "2026-09-12T04:56:00Z"
+updated: "2026-09-26T04:59:57Z"
 tags: []
-related: ["arpes"]
+related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2605.23438-symmetry-protected-nodal-planes-and-accidental-nodal-surface.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,4 +77,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

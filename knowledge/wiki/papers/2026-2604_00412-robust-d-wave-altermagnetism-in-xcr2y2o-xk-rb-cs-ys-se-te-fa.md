@@ -2,10 +2,13 @@
 title: "2026-2604_00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa"
 type: "papers"
 created: "2026-09-18T04:55:30Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:45Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2604.00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -58,5 +61,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

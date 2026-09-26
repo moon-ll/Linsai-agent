@@ -2,9 +2,9 @@
 title: "2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2"
 type: "papers"
 created: "2026-08-29T08:01:18Z"
-updated: "2026-09-25T15:42:51Z"
+updated: "2026-09-26T04:58:56Z"
 tags: []
-related: []
+related: ["Chern junctions in Moiré-Patterned Graphene/PbI2"]
 source_raw: "2025-2508.04935-chern-junctions-in-moiré-patterned-graphenepbi2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -23,5 +23,5 @@ updated_at: "2026-09-25T15:42:51Z"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Chern junctions in Moiré-Patterned Graphene/PbI2]]
 <!-- /linsai-wikilinks -->

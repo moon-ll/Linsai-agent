@@ -2,9 +2,9 @@
 title: "2026-2604_14947-magneto-optical-imaging-of-macroscopic-altermagnetic-domains"
 type: "papers"
 created: "2026-08-29T10:20:51Z"
-updated: "2026-09-25T15:43:32Z"
+updated: "2026-09-26T04:59:49Z"
 tags: []
-related: []
+related: ["2604.14947", "general-new-idea-20260822", "交变磁体", "强场超快"]
 source_raw: "2026-2604.14947-magneto-optical-imaging-of-macroscopic-altermagnetic-domains.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,5 +121,8 @@ merged_from: ["wiki/papers/2604.14947.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2604.14947]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

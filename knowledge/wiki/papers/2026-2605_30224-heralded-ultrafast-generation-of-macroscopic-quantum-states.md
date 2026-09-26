@@ -2,9 +2,9 @@
 title: "论文精读：BSV 单次正交分量测量 heralded 阿秒制备宏观物质量子态（Dicke 态）"
 type: "papers"
 created: "2026-08-16T13:41:32Z"
-updated: "2026-09-09T04:55:55Z"
+updated: "2026-09-26T04:59:59Z"
 tags: ["BSV", "Dicke态", "宏观量子态", "heralded态制备", "阿秒物理", "单次零拍探测", "测量背作用"]
-related: ["BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "测量诱导量子态制备", "超辐射", "量子光强场相互作用"]
+related: ["BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "测量诱导量子态制备", "超辐射", "量子光强场相互作用"]
 source_raw: "2026-2605.30224-heralded-ultrafast-generation-of-macroscopic-quantum-states.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -57,6 +57,7 @@ review_status: "pending"
 - [[BSV驱动HHG]]
 - [[NSFC-强场超快]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强场超快]]
 - [[测量诱导量子态制备]]
 - [[超辐射]]
 - [[量子光强场相互作用]]

@@ -2,9 +2,9 @@
 title: "2026-2608_20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting"
 type: "papers"
 created: "2026-09-03T10:51:45Z"
-updated: "2026-09-25T15:44:04Z"
+updated: "2026-09-26T05:00:33Z"
 tags: []
-related: ["arpes", "general-berry-mnps3-rashba-20260816"]
+related: ["2608.20528", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,6 +109,10 @@ merged_from: ["wiki/papers/2608.20528.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.20528]]
+- [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

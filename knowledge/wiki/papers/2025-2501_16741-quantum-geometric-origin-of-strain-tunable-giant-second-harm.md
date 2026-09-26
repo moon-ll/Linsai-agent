@@ -2,9 +2,9 @@
 title: "2025-2501_16741-quantum-geometric-origin-of-strain-tunable-giant-second-harm"
 type: "papers"
 created: "2026-08-30T04:52:09Z"
-updated: "2026-09-25T15:42:24Z"
+updated: "2026-09-26T04:58:33Z"
 tags: []
-related: ["general-berry-mnps3-rashba-20260816"]
+related: ["2501.16741", "MnPS3", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822"]
 source_raw: "2025-2501.16741-quantum-geometric-origin-of-strain-tunable-giant-second-harm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,5 +144,8 @@ merged_from: ["wiki/papers/2501.16741.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2501.16741]]
+- [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[general-new-idea-20260822]]
 <!-- /linsai-wikilinks -->

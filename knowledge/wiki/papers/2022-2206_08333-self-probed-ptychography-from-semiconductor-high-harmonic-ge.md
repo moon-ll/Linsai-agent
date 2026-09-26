@@ -2,9 +2,9 @@
 title: "Self-probed ptychography from semiconductor high-harmonic generation — 论文精读笔记"
 type: "papers"
 created: "2026-09-12T04:52:18Z"
-updated: "2026-09-25T15:52:02Z"
+updated: "2026-09-26T04:58:00Z"
 tags: ["高次谐波", "半导体HHG", "叠层成像", "ptychography", "瞬态相位恢复", "全光探测", "强场超快"]
-related: ["key-transient-quantum-phase-optical-20260726", "ptychography 相位恢复", "半导体高次谐波产生", "强场固态HHG", "瞬态相位成像", "自探针技术", "高次谐波产生"]
+related: ["key-transient-quantum-phase-optical-20260726", "ptychography 相位恢复", "半导体高次谐波产生", "强场固态HHG", "强场超快", "瞬态相位成像", "自探针技术", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.08333-self-probed-ptychography-from-semiconductor-high-harmonic-ge.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -60,7 +60,9 @@ review_status: "pending"
 - [[ptychography 相位恢复]]
 - [[半导体高次谐波产生]]
 - [[强场固态HHG]]
+- [[强场超快]]
 - [[瞬态相位成像]]
 - [[自探针技术]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

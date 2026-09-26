@@ -1,6 +1,36 @@
 # 变更记录
 
-## v7.0.2 - 2026-09-26 产出定位修订：课题文档 = 研究手册，不是申请书
+## v7.0.4 - 2026-09-26 skill 架构一致性审计修复（绑定表归位/真相源收敛/消费方扩充/冗余清理）
+
+全链路架构一致性审计发现 4 类问题并全部修复（详见 docs/SKILL-ARCHITECTURE.md §八）：
+
+- **不一致协调**：① 阶段→skill 静态绑定表从 hermes_pipeline.STAGE_SKILLS
+  迁至 skill_loader.PIPELINE_STAGE_SKILLS（架构声明"skill_loader.py 静态
+  绑定表"成立）；② 版本号勘误——上一提交误用 v7.0.2 与 PDF 移出 git 的
+  v7.0.2 重号，本条目将该版本改记 v7.0.3（提交 message 无法改，以
+  CHANGELOG 为对账基准）；③ literature-reading 二节五要素措辞与
+  kb_distill 实际契约对齐（收编时名称走样：核心论点/机制/参数/边界/关联
+  → 研究问题/背景/方法/发现/开放方向）。
+- **冗余优化**：① nsfc-standards.json writing_style_rules 的 core/must/
+  forbidden 文字条目删除改 _source 指针（唯一真相源 = nsfc-writing skill
+  二/四/八节；anti_ai_patterns 量化阈值保留），optimize 三处指读行改向；
+  ② optimize.py 叙述式首句/references·full_review 旧全量规则/内容边界
+  红线三处内联删除（skill 六节为唯一来源，"申请书必须是连贯叙述"从
+  三写归一）；③ 休眠 docs/prompts/（4 个无代码引用 txt）归档
+  docs/archive/prompts/。
+- **缺口补充**：① monitor.py 接 quality-review 二/四节（串通检测+评审
+  纪律，此前 skill 有节无消费方、monitor 硬编码同主题）；② panel_review
+  按角色注入（reviewer→四维锚点+纪律，critic→nsfc-writing 十节）；
+  ③ kb_distill 接 literature-reading 二/四节（五要素标准单一真相源，
+  prompt 只留输出契约）；④ /api/skills 附管线 5 skill 只读观测条目。
+- **测试修复**：test_nsfc_writing_skill"四步闭环"断言与 v7.0.2 后 skill
+  实际措辞错位（实测 40/41 失败，历史全绿声明已失真）——断言改
+  "特色创新四步"；新增 monitor/panel/kb_distill 接线源码级守卫。
+
+## v7.0.3 - 2026-09-26 产出定位修订：课题文档 = 研究手册，不是申请书
+
+（勘误：原提交 message 误标 v7.0.2，与同日 PDF 移出 git 的 v7.0.2 重号，
+按版本线纪律改记 v7.0.3——CHANGELOG 为对账基准）
 
 用户裁决：本项目产出的课题与范本申请书有本质区别——范本是给评审人看的
 （讲清思路即可），本项目产出是给研究人员（用户自己）看的研究手册，

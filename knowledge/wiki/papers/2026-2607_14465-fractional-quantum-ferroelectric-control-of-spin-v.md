@@ -2,10 +2,13 @@
 title: "2026-2607_14465-fractional-quantum-ferroelectric-control-of-spin-v"
 type: "papers"
 created: "2026-08-29T16:48:56Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:17Z"
+tags: []
+related: ["Berry曲率", "强场超快"]
 source_raw: "2026-2607.14465-fractional-quantum-ferroelectric-control-of-spin-v.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Fractional quantum ferroelectric control of spin-valley locking and valley Hall effects in altermagnetic monolayer Cr₂S₂
@@ -60,5 +63,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2024-2405_12575-three-dimensional-mapping-of-the-altermagnetic-spin-splittin"
 type: "papers"
 created: "2026-09-25T21:31:34Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:12Z"
+tags: []
+related: ["arpes", "交变磁体"]
 source_raw: "2024-2405.12575-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # CrSb 交变磁自旋劈裂的三维动量空间成像
@@ -70,5 +73,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

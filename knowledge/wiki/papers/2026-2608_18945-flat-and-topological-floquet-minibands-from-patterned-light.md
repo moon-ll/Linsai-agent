@@ -2,10 +2,13 @@
 title: "2026-2608_18945-flat-and-topological-floquet-minibands-from-patterned-light"
 type: "papers"
 created: "2026-09-25T20:58:05Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:32Z"
+tags: []
+related: ["arpes"]
 source_raw: "2026-2608.18945-flat-and-topological-floquet-minibands-from-patterned-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 用光学图案化光场在非扭转双层石墨烯中实现平带与拓扑 Floquet 微带
@@ -79,5 +82,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

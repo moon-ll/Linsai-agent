@@ -2,9 +2,9 @@
 title: "2025-2512_19965-time-domain-measurement-of-auger-electron-dynamics-in-xenon"
 type: "papers"
 created: "2026-08-29T11:22:58Z"
-updated: "2026-09-25T15:43:13Z"
+updated: "2026-09-26T04:59:17Z"
 tags: []
-related: ["FROG", "VMI"]
+related: ["2512.19965", "FROG", "VMI", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2025-2512.19965-time-domain-measurement-of-auger-electron-dynamics-in-xenon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -171,6 +171,9 @@ I have enough information to write a comprehensive structured note. Let me organ
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.19965]]
 - [[FROG]]
 - [[VMI]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

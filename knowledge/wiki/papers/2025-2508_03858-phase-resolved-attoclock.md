@@ -2,9 +2,9 @@
 title: "Phase-Resolved Attoclock"
 type: "papers"
 created: "2026-09-22T10:51:54Z"
-updated: "2026-09-25T15:44:26Z"
+updated: "2026-09-26T04:58:56Z"
 tags: ["attoclock", "强场电离", "隧穿时间", "载波包络相位", "angular-streaking"]
-related: ["CEP-stable few-cycle pulses", "Capturing Nonlinear Electron Dynamics with Fully Characterised Attosecond X-ray Pulses", "Coulomb-correction", "attoclock", "attosecond streaking", "general-attosecond-streaking-20260822", "strong-field ionization", "tunneling-time"]
+related: ["2408.03858", "2508.03858", "CEP-stable few-cycle pulses", "Capturing Nonlinear Electron Dynamics with Fully Characterised Attosecond X-ray Pulses", "Coulomb-correction", "attoclock", "attosecond streaking", "general-attosecond-streaking-20260822", "strong-field ionization", "tunneling-time", "强场超快"]
 source_raw: "2025-2508.03858-phase-resolved-attoclock.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -155,6 +155,8 @@ XFEL 是研究阿秒电子动力学的核心光源，但 SASE（self-amplified s
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2408.03858]]
+- [[2508.03858]]
 - [[CEP-stable few-cycle pulses]]
 - [[Capturing Nonlinear Electron Dynamics with Fully Characterised Attosecond X-ray Pulses]]
 - [[Coulomb-correction]]
@@ -163,4 +165,5 @@ XFEL 是研究阿秒电子动力学的核心光源，但 SASE（self-amplified s
 - [[general-attosecond-streaking-20260822]]
 - [[strong-field ionization]]
 - [[tunneling-time]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-doi-10-1103-physrevresearch-6-033079-generation-of-squeezed-high-order-harmonics"
 type: "papers"
 created: "2026-09-18T11:01:01Z"
-updated: "2026-09-18T11:05:22Z"
+updated: "2026-09-26T04:58:29Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "相位匹配", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生"]
 source_raw: "2024-doi-10-1103-physrevresearch-6-033079-generation-of-squeezed-high-order-harmonics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -73,6 +73,8 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[相位匹配]]
+- [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

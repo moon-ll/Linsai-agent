@@ -2,9 +2,9 @@
 title: "光学边界对最大Berry曲率的拓扑签名——二维时间反演对称绝缘体应用"
 type: "papers"
 created: "2026-09-21T04:50:32Z"
-updated: "2026-09-25T15:42:25Z"
+updated: "2026-09-26T04:58:34Z"
 tags: ["Berry曲率", "量子度规", "时间反演对称绝缘体", "光学电导率", "拓扑绝缘体", "强场超快", "deepxiv"]
-related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "光学导电性", "拓扑光子学", "拓扑绝缘体", "瞬态量子相", "量子度规", "非线性光学响应"]
+related: ["2501.17671", "Berry曲率", "key-transient-quantum-phase-optical-20260726", "pump-probe", "光学导电性", "强场超快", "拓扑光子学", "拓扑绝缘体", "瞬态量子相", "量子度规", "非线性光学响应"]
 source_raw: "2025-2501.17671-topological-signatures-of-the-optical-bound-on-maximal-berry.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -183,9 +183,12 @@ $$\mathcal{W}(\omega) \leq \frac{n\pi}{\Delta_{\mathrm{opt}}} \cdot M^{-1}$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2501.17671]]
+- [[Berry曲率]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[pump-probe]]
 - [[光学导电性]]
+- [[强场超快]]
 - [[拓扑光子学]]
 - [[拓扑绝缘体]]
 - [[瞬态量子相]]

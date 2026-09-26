@@ -2,9 +2,9 @@
 title: "Skala：基于深度学习的高精度可扩展交换-关联泛函"
 type: "papers"
 created: "2026-09-21T04:50:51Z"
-updated: "2026-09-25T15:42:42Z"
+updated: "2026-09-26T04:58:48Z"
 tags: ["DFT", "交换-关联泛函", "深度学习", "电子结构", "TDDFT", "材料模拟"]
-related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "实时TDDFT", "密度泛函理论", "强场电离", "材料电子结构", "高次谐波产生"]
+related: ["2506.14665", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "实时TDDFT", "密度泛函理论", "强场电离", "强场超快", "材料电子结构", "高次谐波产生"]
 source_raw: "2025-2506.14665-accurate-and-scalable-exchange-correlation-with-deep-learnin.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -111,11 +111,13 @@ DFT 是现代计算化学与材料科学的"主力工具"，但其核心 XC 泛�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.14665]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[固体高次谐波]]
 - [[实时TDDFT]]
 - [[密度泛函理论]]
 - [[强场电离]]
+- [[强场超快]]
 - [[材料电子结构]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

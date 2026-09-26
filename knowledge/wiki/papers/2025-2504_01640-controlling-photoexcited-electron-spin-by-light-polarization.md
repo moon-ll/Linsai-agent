@@ -2,10 +2,13 @@
 title: "2025-2504_01640-controlling-photoexcited-electron-spin-by-light-polarization"
 type: "papers"
 created: "2026-09-25T18:26:58Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:40Z"
+tags: []
+related: ["Krausz", "arpes", "交变磁体"]
 source_raw: "2025-2504.01640-controlling-photoexcited-electron-spin-by-light-polarization.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 光偏振控制超快泵浦交变磁体中光激发电子自旋：深度研究笔记
@@ -71,5 +74,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Krausz]]
+- [[arpes]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2511_03301-contactless-modulation-of-intralayer-and-interlayer-excitons"
 type: "papers"
 created: "2026-09-25T21:28:00Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:09Z"
+tags: []
+related: ["general-mos2-20260905", "pump-probe", "强场超快"]
 source_raw: "2025-2511.03301-contactless-modulation-of-intralayer-and-interlayer-excitons.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 声表面波非接触调制 MoS₂/WSe₂ 异质结中层内与层间激子
@@ -103,5 +106,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-mos2-20260905]]
+- [[pump-probe]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

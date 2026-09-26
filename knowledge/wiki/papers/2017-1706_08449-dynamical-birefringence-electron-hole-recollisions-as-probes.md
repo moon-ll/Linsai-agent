@@ -2,9 +2,9 @@
 title: "2017-1706_08449-dynamical-birefringence-electron-hole-recollisions-as-probes"
 type: "papers"
 created: "2026-08-29T10:28:45Z"
-updated: "2026-08-29T10:53:34Z"
+updated: "2026-09-26T04:57:55Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2017-1706.08449-dynamical-birefringence-electron-hole-recollisions-as-probes.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,5 +85,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

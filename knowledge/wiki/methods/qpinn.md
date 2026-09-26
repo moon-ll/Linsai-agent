@@ -2,9 +2,9 @@
 title: "量子物理信息神经网络（QPINN）"
 type: "methods"
 created: "2026-09-25T23:22:24Z"
-updated: "2026-09-25T23:22:24Z"
+updated: "2026-09-26T05:03:17Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["2604.03346", "2604.15645", "物理信息神经网络（PINN）"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.6
@@ -37,5 +37,7 @@ QPINN 是 PINN 的量子类比：以参数化量子线路（PQC）的期望测�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2604.03346]]
+- [[2604.15645]]
+- [[物理信息神经网络（PINN）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2604_23569-quantum-echo-enabled-high-harmonic-generation-using-ultrafas"
 type: "papers"
 created: "2026-08-29T10:36:54Z"
-updated: "2026-09-25T15:43:34Z"
+updated: "2026-09-26T04:59:52Z"
 tags: []
-related: ["Quantum echo-enabled high harmonic generation using ultrafast electrons", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "相位匹配", "高次谐波产生"]
+related: ["2604.23569", "Quantum echo-enabled high harmonic generation using ultrafast electrons", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2604.23569-quantum-echo-enabled-high-harmonic-generation-using-ultrafas.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -214,9 +214,11 @@ QEEHG的理论框架建立在**多光子PINEM散射**（multiphoton PINEM scatte
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.23569]]
 - [[Quantum echo-enabled high harmonic generation using ultrafast electrons]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

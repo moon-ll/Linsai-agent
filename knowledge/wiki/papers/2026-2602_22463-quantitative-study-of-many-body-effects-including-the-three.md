@@ -2,9 +2,9 @@
 title: "单层MoS2二次谐波产生中多体效应（含三粒子水平）的定量研究"
 type: "papers"
 created: "2026-09-17T04:53:17Z"
-updated: "2026-09-25T15:43:19Z"
+updated: "2026-09-26T04:59:38Z"
 tags: ["二次谐波产生", "单层MoS2", "多体效应", "三粒子关联", "二维材料", "非线性光学"]
-related: ["Bethe-Salpeter方程", "trion", "强场超快光学", "激子-激子相互作用", "高次谐波产生"]
+related: ["2602.22463", "Bethe-Salpeter方程", "general-mos2-20260905", "trion", "强场超快", "强场超快光学", "激子-激子相互作用", "高次谐波产生"]
 source_raw: "2026-2602.22463-quantitative-study-of-many-body-effects-including-the-three.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -120,8 +120,11 @@ MoS₂作为代表性二维TMD，因维度降低带来的弱介电屏蔽使线�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.22463]]
 - [[Bethe-Salpeter方程]]
+- [[general-mos2-20260905]]
 - [[trion]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[激子-激子相互作用]]
 - [[高次谐波产生]]

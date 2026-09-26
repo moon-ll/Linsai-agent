@@ -2,10 +2,13 @@
 title: "2024-2412_01989-terahertz-stimulated-parametric-downconversion-of-a-magnon-m"
 type: "papers"
 created: "2026-08-29T10:39:32Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:25Z"
+tags: []
+related: ["MnPS3"]
 source_raw: "2024-2412.01989-terahertz-stimulated-parametric-downconversion-of-a-magnon-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Terahertz stimulated parametric downconversion of a magnon mode in an antiferromagnet  
@@ -80,5 +83,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
 <!-- /linsai-wikilinks -->

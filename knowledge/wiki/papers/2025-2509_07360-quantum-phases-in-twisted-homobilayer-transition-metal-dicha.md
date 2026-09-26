@@ -2,9 +2,9 @@
 title: "Quantum Phases in Twisted Homobilayer Transition Metal Dichalcogenides"
 type: "papers"
 created: "2026-09-25T04:50:47Z"
-updated: "2026-09-25T15:42:56Z"
+updated: "2026-09-26T04:59:00Z"
 tags: ["扭转电子学", "同质双层TMD", "拓扑相变", "IQSH", "莫尔超晶格", "强场超快", "deepxiv-论文库"]
-related: ["arpes", "time-resolved ARPES", "层间激子", "强场驱动相变", "拓扑绝缘体", "莫尔平带", "高次谐波产生"]
+related: ["2509.07360", "arpes", "general-mos2-20260905", "time-resolved ARPES", "层间激子", "强场超快", "强场驱动相变", "拓扑绝缘体", "莫尔平带", "高次谐波产生"]
 source_raw: "2025-2509.07360-quantum-phases-in-twisted-homobilayer-transition-metal-dicha.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -130,9 +130,12 @@ merged_from: ["wiki/papers/2509.07360.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2509.07360]]
 - [[arpes]]
+- [[general-mos2-20260905]]
 - [[time-resolved ARPES]]
 - [[层间激子]]
+- [[强场超快]]
 - [[强场驱动相变]]
 - [[拓扑绝缘体]]
 - [[莫尔平带]]

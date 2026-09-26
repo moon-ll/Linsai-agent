@@ -2,9 +2,9 @@
 title: "Slide and Twist: Manipulating Polarization in Multilayer Hexagonal Boron-Nitride"
 type: "papers"
 created: "2026-09-21T10:53:49Z"
-updated: "2026-09-25T15:42:33Z"
+updated: "2026-09-26T04:58:40Z"
 tags: ["sliding-ferroelectric", "hBN", "hGaN", "DFT", "stacking-polarization", "ultrafast-control"]
-related: ["Berry-phase polarization", "NSFC-强场超快", "general-berry-mnps3-rashba-20260816", "sliding ferroelectricity"]
+related: ["2504.04004", "Berry-phase polarization", "MnPS3", "NSFC-强场超快", "general-berry-mnps3-rashba-20260816", "sliding ferroelectricity", "强场超快"]
 source_raw: "2025-2504.04004-slide-and-twist-manipulating-polarization-in-multilayer-hexa.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -119,8 +119,11 @@ Memory is full. The user prefers concise output, and the project tracking entry 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2504.04004]]
 - [[Berry-phase polarization]]
+- [[MnPS3]]
 - [[NSFC-强场超快]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[sliding ferroelectricity]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

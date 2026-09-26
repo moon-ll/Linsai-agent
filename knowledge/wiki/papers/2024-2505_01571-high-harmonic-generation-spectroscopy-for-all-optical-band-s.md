@@ -2,9 +2,9 @@
 title: "HHG光谱学用于高压量子态的全光学能带结构探测"
 type: "papers"
 created: "2026-09-13T10:51:33Z"
-updated: "2026-09-25T15:57:34Z"
+updated: "2026-09-26T04:58:27Z"
 tags: ["高次谐波", "TDDFT", "高压物理", "H3S", "超导", "能带结构", "电声耦合"]
-related: ["arpes", "general-berry-mnps3-rashba-20260816", "全光学探测", "含时密度泛函", "电声耦合", "高压超导", "高次谐波产生", "高次谐波光谱学"]
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-mos2-20260905", "全光学探测", "含时密度泛函", "强场超快", "电声耦合", "高压超导", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
 source_raw: "2024-2505.01571-high-harmonic-generation-spectroscopy-for-all-optical-band-s.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -54,12 +54,16 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[general-mos2-20260905]]
 - [[全光学探测]]
 - [[含时密度泛函]]
+- [[强场超快]]
 - [[电声耦合]]
 - [[高压超导]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 - [[高次谐波光谱学]]
 <!-- /linsai-wikilinks -->

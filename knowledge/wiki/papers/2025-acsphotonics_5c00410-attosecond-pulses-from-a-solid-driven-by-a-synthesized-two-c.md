@@ -2,9 +2,9 @@
 title: "固体双色合成场驱动的兆赫兹阿秒脉冲产生"
 type: "papers"
 created: "2026-09-13T10:54:03Z"
-updated: "2026-09-13T10:55:07Z"
+updated: "2026-09-26T04:59:19Z"
 tags: ["阿秒脉冲", "固体HHG", "双色合成场", "MHz重复频率", "宽带隙介质", "强场超快"]
-related: ["FROG", "MHz激光系统", "key-transient-quantum-phase-optical-20260726", "双色场合成", "固体高次谐波", "宽带隙介质", "阿秒光源"]
+related: ["FROG", "MHz激光系统", "key-transient-quantum-phase-optical-20260726", "双色场合成", "固体高次谐波", "宽带隙介质", "强场超快", "阿秒光源"]
 source_raw: "2025-acsphotonics.5c00410-attosecond-pulses-from-a-solid-driven-by-a-synthesized-two-c.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,5 +55,6 @@ review_status: "pending"
 - [[双色场合成]]
 - [[固体高次谐波]]
 - [[宽带隙介质]]
+- [[强场超快]]
 - [[阿秒光源]]
 <!-- /linsai-wikilinks -->

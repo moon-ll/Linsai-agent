@@ -2,9 +2,9 @@
 title: "Floquet-Monodromy光谱学：从实验数据解析量子几何张量中的斯托克斯现象"
 type: "papers"
 created: "2026-09-06T04:51:03Z"
-updated: "2026-09-25T15:52:14Z"
+updated: "2026-09-26T04:59:17Z"
 tags: ["quantum-geometric-tensor", "stokes-phenomena", "floquet-monodromy", "strong-field-ultrafast", "topology", "deepxiv-论文库"]
-related: ["Floquet理论", "强场激光驱动", "斯托克斯现象", "简并点拓扑", "量子几何张量", "高次谐波产生"]
+related: ["Floquet理论", "强场激光驱动", "强场超快", "斯托克斯现象", "简并点拓扑", "量子几何张量", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.20253-quantum-geometric-tensor-in-the-wild-resolving-stokes-phenom.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -54,8 +54,10 @@ review_status: "pending"
 
 - [[Floquet理论]]
 - [[强场激光驱动]]
+- [[强场超快]]
 - [[斯托克斯现象]]
 - [[简并点拓扑]]
 - [[量子几何张量]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

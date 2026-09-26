@@ -2,9 +2,9 @@
 title: "2026-2605_20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye"
 type: "papers"
 created: "2026-08-30T08:29:59Z"
-updated: "2026-09-25T15:43:39Z"
+updated: "2026-09-26T04:59:56Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["2605.20067", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2605.20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,5 +117,9 @@ merged_from: ["wiki/papers/2605.20067.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.20067]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

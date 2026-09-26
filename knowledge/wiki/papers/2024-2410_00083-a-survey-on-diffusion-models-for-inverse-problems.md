@@ -2,9 +2,9 @@
 title: "扩散模型求解逆问题综述（Daras et al., 2024）"
 type: "papers"
 created: "2026-09-09T10:55:30Z"
-updated: "2026-09-25T15:42:15Z"
+updated: "2026-09-26T04:58:20Z"
 tags: ["扩散模型", "逆问题", "综述", "无训练先验", "相位恢复", "强场超快光学"]
-related: ["FROG", "diffusion-model", "inverse-problem", "key-transient-quantum-phase-optical-20260726", "phase-retrieval", "pretrained-prior", "ultrafast-optics", "瞬态吸收光谱"]
+related: ["2410.00083", "FROG", "diffusion-model", "inverse-problem", "key-transient-quantum-phase-optical-20260726", "phase-retrieval", "pretrained-prior", "ultrafast-optics", "强场超快", "瞬态吸收光谱"]
 source_raw: "2024-2410.00083-a-survey-on-diffusion-models-for-inverse-problems.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -94,6 +94,7 @@ merged_from: ["wiki/papers/2410.00083.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2410.00083]]
 - [[FROG]]
 - [[diffusion-model]]
 - [[inverse-problem]]
@@ -101,5 +102,6 @@ merged_from: ["wiki/papers/2410.00083.md"]
 - [[phase-retrieval]]
 - [[pretrained-prior]]
 - [[ultrafast-optics]]
+- [[强场超快]]
 - [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2512_05127-bayesian-optimization-and-convolutional-neural-networks-for"
 type: "papers"
 created: "2026-08-29T10:16:50Z"
-updated: "2026-08-29T10:53:41Z"
+updated: "2026-09-26T04:59:14Z"
 tags: []
-related: ["三步模型"]
+related: ["三步模型", "强场超快"]
 source_raw: "2025-2512.05127-bayesian-optimization-and-convolutional-neural-networks-for.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,4 +109,5 @@ MAE = 0.1208 表示预测 Zernike 系数与真值平均相差约 0.12（归一�
 ## 关联概念
 
 - [[三步模型]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

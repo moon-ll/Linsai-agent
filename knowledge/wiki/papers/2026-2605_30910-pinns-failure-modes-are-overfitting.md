@@ -2,9 +2,9 @@
 title: "2026-2605_30910-pinns-failure-modes-are-overfitting"
 type: "papers"
 created: "2026-09-19T10:51:25Z"
-updated: "2026-09-25T15:43:42Z"
+updated: "2026-09-26T05:00:00Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726"]
+related: ["2605.30910", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2026-2605.30910-pinns-failure-modes-are-overfitting.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -155,5 +155,8 @@ PINNs 自 Raissi 等人 2019 年提出以来，已成为用神经网络求解偏
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.30910]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2601_08671-attosecond-quantum-optics"
 type: "papers"
 created: "2026-08-29T02:49:57Z"
-updated: "2026-08-29T04:55:35Z"
+updated: "2026-09-26T04:59:32Z"
 tags: []
-related: ["相位匹配", "阿秒条纹相机", "高次谐波产生"]
+related: ["Attosecond quantum optics", "交变磁体", "相位匹配", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2026-2601.08671-attosecond-quantum-optics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -70,6 +70,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Attosecond quantum optics]]
+- [[交变磁体]]
 - [[相位匹配]]
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]

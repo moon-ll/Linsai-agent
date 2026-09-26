@@ -2,9 +2,9 @@
 title: "2025-2512_18397-momentum-resolved-spectral-functions-of-super-moiré-systems"
 type: "papers"
 created: "2026-08-29T03:05:56Z"
-updated: "2026-09-25T15:43:13Z"
+updated: "2026-09-26T04:59:17Z"
 tags: []
-related: ["arpes", "general-moire-strong-field-probe-20260726"]
+related: ["2512.18397", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2512.18397-momentum-resolved-spectral-functions-of-super-moiré-systems.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -201,6 +201,9 @@ Moiré 超晶格自石墨烯"魔角"发现以来，已成为研究强关联电�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.18397]]
 - [[arpes]]
+- [[dmft]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

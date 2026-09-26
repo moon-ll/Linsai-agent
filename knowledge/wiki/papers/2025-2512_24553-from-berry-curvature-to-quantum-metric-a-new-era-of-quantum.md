@@ -2,10 +2,13 @@
 title: "2025-2512_24553-from-berry-curvature-to-quantum-metric-a-new-era-of-quantum"
 type: "papers"
 created: "2026-09-25T20:29:48Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:18Z"
+tags: []
+related: ["arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2025-2512.24553-from-berry-curvature-to-quantum-metric-a-new-era-of-quantum.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # From Berry curvature to quantum metric: 量子几何测量学的兴起——Bloch 电子 QGT 的实验重构
@@ -88,5 +91,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

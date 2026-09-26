@@ -2,9 +2,9 @@
 title: "Coherent phonon control beyond amplitude saturation in a sliding ferroelectric"
 type: "papers"
 created: "2026-09-21T10:51:01Z"
-updated: "2026-09-21T10:54:31Z"
+updated: "2026-09-26T04:59:18Z"
 tags: ["coherent-phonon", "time-resolved-SHG", "sliding-ferroelectric", "vdW-heterostructure", "ultrafast-coherent-control", "anharmonic-phonon"]
-related: ["Berry-curvature-phonon-coupling", "MnPS3", "coherent-control", "pulse-shaping", "pump-probe", "sliding-ferroelectricity"]
+related: ["Berry-curvature-phonon-coupling", "MnPS3", "coherent-control", "pulse-shaping", "pump-probe", "sliding-ferroelectricity", "强场超快"]
 source_raw: "2025-2608.16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -32,4 +32,5 @@ review_status: "pending"
 - [[pulse-shaping]]
 - [[pump-probe]]
 - [[sliding-ferroelectricity]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

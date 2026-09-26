@@ -2,9 +2,9 @@
 title: "2025-2511_10140-emergent-electronic-insulating-states-in-a-one-dimensional-m"
 type: "papers"
 created: "2026-08-29T04:47:09Z"
-updated: "2026-09-25T15:52:12Z"
+updated: "2026-09-26T04:59:10Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "高次谐波产生"]
+related: ["2511.10140", "Berry曲率", "general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.10140-emergent-electronic-insulating-states-in-a-one-dimensional-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -173,6 +173,10 @@ merged_from: ["wiki/papers/2511.10140.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.10140]]
+- [[Berry曲率]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

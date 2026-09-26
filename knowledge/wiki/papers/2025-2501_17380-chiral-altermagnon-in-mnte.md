@@ -2,9 +2,9 @@
 title: "2025-2501_17380-chiral-altermagnon-in-mnte"
 type: "papers"
 created: "2026-08-29T03:17:30Z"
-updated: "2026-09-25T15:42:24Z"
+updated: "2026-09-26T04:58:34Z"
 tags: []
-related: ["arpes"]
+related: ["2501.17380", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2025-2501.17380-chiral-altermagnon-in-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,5 +104,9 @@ merged_from: ["wiki/papers/2501.17380.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2501.17380]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

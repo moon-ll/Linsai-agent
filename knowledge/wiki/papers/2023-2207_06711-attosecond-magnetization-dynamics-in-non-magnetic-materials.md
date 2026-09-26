@@ -2,9 +2,9 @@
 title: "2023-2207_06711-attosecond-magnetization-dynamics-in-non-magnetic-materials"
 type: "papers"
 created: "2026-08-29T03:55:42Z"
-updated: "2026-09-25T15:41:52Z"
+updated: "2026-09-26T04:58:02Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "高次谐波产生"]
+related: ["2207.06711", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2023-2207.06711-attosecond-magnetization-dynamics-in-non-magnetic-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -293,9 +293,11 @@ $$\mathbf{A}(t) = f(t)cE_0/\omega \sin(\omega t)\hat{\mathbf{e}}$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2207.06711]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

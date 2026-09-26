@@ -2,9 +2,9 @@
 title: "2025-2502_16141-a-hybrid-neural-architecture-online-attosecond-x-ray-charact"
 type: "papers"
 created: "2026-08-29T07:15:14Z"
-updated: "2026-09-25T15:42:27Z"
+updated: "2026-09-26T04:58:36Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "pump-probe"]
+related: ["2502.16141", "FROG", "general-attosecond-streaking-20260822", "pump-probe"]
 source_raw: "2025-2502.16141-a-hybrid-neural-architecture-online-attosecond-x-ray-charact.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -199,6 +199,7 @@ DCIFR = Deterministic Classification and extraction of Intertwined Features at h
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2502.16141]]
 - [[FROG]]
 - [[general-attosecond-streaking-20260822]]
 - [[pump-probe]]

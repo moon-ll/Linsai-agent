@@ -2,10 +2,13 @@
 title: "2026-2608_04151-valley-polarization-of-moiré-interlayer-exciton-co"
 type: "papers"
 created: "2026-08-29T13:35:37Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:26Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2608.04151-valley-polarization-of-moiré-interlayer-exciton-co.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Valley polarization of moiré interlayer exciton complexes driven by many-body interactions
@@ -121,5 +124,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_00488-correlated-insulator-moiré-bolometer"
 type: "papers"
 created: "2026-08-30T08:32:53Z"
-updated: "2026-09-25T15:43:56Z"
+updated: "2026-09-26T05:00:23Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["2608.00488", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2608.00488-correlated-insulator-moiré-bolometer.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,5 +142,7 @@ merged_from: ["wiki/papers/2608.00488.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.00488]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

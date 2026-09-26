@@ -2,9 +2,9 @@
 title: "2025-2503_05073-high-harmonic-generation-from-a-noble-metal"
 type: "papers"
 created: "2026-08-29T09:01:23Z"
-updated: "2026-09-25T15:52:08Z"
+updated: "2026-09-26T04:58:37Z"
 tags: []
-related: ["Corkum", "高次谐波产生"]
+related: ["2503.05073", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.05073-high-harmonic-generation-from-a-noble-metal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -166,6 +166,10 @@ HHG 的历史脉络构成本文的学术坐标：1977 年谐波最先在**金属
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.05073]]
 - [[Corkum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

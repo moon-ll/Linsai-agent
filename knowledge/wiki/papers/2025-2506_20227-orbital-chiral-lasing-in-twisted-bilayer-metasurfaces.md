@@ -2,9 +2,9 @@
 title: "2025-2506_20227-orbital-chiral-lasing-in-twisted-bilayer-metasurfaces"
 type: "papers"
 created: "2026-08-29T08:35:38Z"
-updated: "2026-08-29T10:53:39Z"
+updated: "2026-09-26T04:58:49Z"
 tags: []
-related: ["相位匹配"]
+related: ["强场超快", "相位匹配"]
 source_raw: "2025-2506.20227-orbital-chiral-lasing-in-twisted-bilayer-metasurfaces.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,5 +94,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

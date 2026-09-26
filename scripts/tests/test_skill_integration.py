@@ -388,7 +388,52 @@ class SkillIntegrationTests(TestSuite):
         self.assert_eq(st2.get("title"), "强场调控交变磁自旋劈裂与高次谐波读出",
                        "register_from_idea 的 title 应落 state")
 
+    def _test_v704_wiring_guards(self):
+        """v7.0.4 接线守卫：monitor/panel/kb_distill 的 skill 注入防误删。
+
+        源码级断言（仿 test_mechanism_hardening 守卫模式）——隔离环境
+        PROJECT_ROOT 被打桩，运行时注入块可能为空，故守卫源码引用而非
+        运行时效果。绑定表归位守卫：hermes_pipeline 不再自带 STAGE_SKILLS。
+        """
+        from pathlib import Path as _P
+        scripts = _P(__file__).parent.parent
+
+        monitor_src = (scripts / "adversarial" / "monitor.py").read_text(encoding="utf-8")
+        self.assert_true(
+            'inject_block' in monitor_src and '"quality-review"' in monitor_src,
+            "monitor.py 应注入 quality-review skill（串通检测/评审纪律）",
+        )
+        panel_src = (scripts / "panel_review.py").read_text(encoding="utf-8")
+        self.assert_true(
+            'inject_block' in panel_src and '_role_skill_block' in panel_src,
+            "panel_review.py 应按角色注入 skill（_role_skill_block）",
+        )
+        kb_src = (scripts / "kb_distill.py").read_text(encoding="utf-8")
+        self.assert_true(
+            'inject_block' in kb_src and '"literature-reading"' in kb_src,
+            "kb_distill.py 应注入 literature-reading skill（五要素标准）",
+        )
+        hp_src = (scripts / "hermes_pipeline.py").read_text(encoding="utf-8")
+        self.assert_true(
+            "STAGE_SKILLS: " not in hp_src and "get_stage_skills" in hp_src,
+            "hermes_pipeline 应经 get_stage_skills 消费绑定表（不再自带表）",
+        )
+        loader_src = (scripts / "skill_loader.py").read_text(encoding="utf-8")
+        self.assert_true(
+            "PIPELINE_STAGE_SKILLS" in loader_src,
+            "skill_loader 应含 PIPELINE_STAGE_SKILLS 绑定表",
+        )
+        # 真相源收敛守卫：standards JSON 文字规范已收缩为指针
+        import json as _json
+        std = _json.loads((scripts.parent / "memory" / "nsfc-standards.json").read_text(encoding="utf-8"))
+        ws = std.get("general_principles", {}).get("writing_style_rules", {})
+        self.assert_true(
+            "core" not in ws and "_source" in ws and "anti_ai_patterns" in ws,
+            "writing_style_rules 应为指针 + anti_ai_patterns（文字规范单一真相源=skill）",
+        )
+
     def run_tests(self):
+        self._test_v704_wiring_guards()
         self._test_idea_prompt_contains_six_modules()
         self._test_coerce_route_string_to_list()
         self._test_coerce_comparison_shape_defense()

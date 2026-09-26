@@ -2,13 +2,13 @@
 title: "Moiré工程化的MoS2/WSe2异质双层室温光物质相互作用"
 type: "papers"
 created: "2026-09-24T10:50:37Z"
-updated: "2026-09-24T10:50:37Z"
+updated: "2026-09-26T04:58:30Z"
 tags: ["moiré", "异质双层", "层间激子", "室温激子学", "扭转角", "硅腔激光", "过渡金属硫族化合物"]
-related: ["moiré势阱", "室温激子局域化", "层间激子动力学", "强场超快光谱", "扭转电子学"]
+related: ["moiré势阱", "室温激子局域化", "层间激子动力学", "强场超快", "强场超快光谱", "扭转电子学"]
 source_raw: "2024-s41467-024-53083-x-moiré-engineered-light-matter-interactions-in-mos2wse2-heter.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.6
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -75,6 +75,7 @@ review_status: "pending"
 - [[moiré势阱]]
 - [[室温激子局域化]]
 - [[层间激子动力学]]
+- [[强场超快]]
 - [[强场超快光谱]]
 - [[扭转电子学]]
 <!-- /linsai-wikilinks -->

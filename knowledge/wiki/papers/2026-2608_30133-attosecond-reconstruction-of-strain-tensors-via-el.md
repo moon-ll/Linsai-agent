@@ -2,9 +2,9 @@
 title: "2026-2608_30133-attosecond-reconstruction-of-strain-tensors-via-el"
 type: "papers"
 created: "2026-09-04T10:51:27Z"
-updated: "2026-09-25T15:44:06Z"
+updated: "2026-09-26T05:00:36Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
-related: ["瞬态吸收光谱"]
+related: ["Attosecond Reconstruction of Strain Tensors via Electronic Fingerprints", "强场超快", "瞬态吸收光谱"]
 source_raw: "2026-2608.30133-attosecond-reconstruction-of-strain-tensors-via-el.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,5 +109,7 @@ Gap: 常规应变测量（XRD、Raman）走结构响应通道（晶格畸变、�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Attosecond Reconstruction of Strain Tensors via Electronic Fingerprints]]
+- [[强场超快]]
 - [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

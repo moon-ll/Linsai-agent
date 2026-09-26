@@ -2,9 +2,9 @@
 title: "2026-2604_27864-second-harmonic-generation-and-third-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T04:26:40Z"
-updated: "2026-09-25T15:43:35Z"
+updated: "2026-09-26T04:59:53Z"
 tags: []
-related: ["Second harmonic generation and third harmonic generation in topological insulator-based van der Waals metamaterials", "拓扑绝缘体", "高次谐波产生"]
+related: ["2604.27864", "Second harmonic generation and third harmonic generation in topological insulator-based van der Waals metamaterials", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2604.27864-second-harmonic-generation-and-third-harmonic-generation-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -156,7 +156,9 @@ merged_from: ["wiki/papers/2604.27864.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.27864]]
 - [[Second harmonic generation and third harmonic generation in topological insulator-based van der Waals metamaterials]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

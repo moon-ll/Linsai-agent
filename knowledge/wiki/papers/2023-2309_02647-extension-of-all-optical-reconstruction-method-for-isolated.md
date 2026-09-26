@@ -2,13 +2,13 @@
 title: "扩展全光重构方法以表征孤立阿秒脉冲（HHG 路径）"
 type: "papers"
 created: "2026-09-12T04:52:40Z"
-updated: "2026-09-12T04:52:40Z"
+updated: "2026-09-26T04:58:04Z"
 tags: ["阿秒科学", "高次谐波HHG", "脉冲重构", "全光测量", "孤立阿秒脉冲", "强场超快"]
-related: ["HHG驱动场表征", "PROOF", "RABBIT", "d-scan", "全光相位重构", "孤立阿秒脉冲产生"]
+related: ["HHG驱动场表征", "PROOF", "RABBIT", "d-scan", "全光相位重构", "孤立阿秒脉冲产生", "强场超快"]
 source_raw: "2023-2309.02647-extension-of-all-optical-reconstruction-method-for-isolated.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.5
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -62,4 +62,5 @@ review_status: "pending"
 - [[d-scan]]
 - [[全光相位重构]]
 - [[孤立阿秒脉冲产生]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

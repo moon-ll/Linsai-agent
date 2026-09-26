@@ -2,9 +2,9 @@
 title: "PINN 稳定化：避免动力学系统不稳定不动点的正则化方案"
 type: "papers"
 created: "2026-09-08T04:51:46Z"
-updated: "2026-09-12T04:55:56Z"
+updated: "2026-09-26T04:59:01Z"
 tags: ["PINN", "正则化", "动力学系统", "强场超快", "深度学习物理"]
-related: ["TDSE 求解", "general-quantum-geometry-inversion-20260726", "不稳定不动点", "正则化损失", "物理信息神经网络", "相位匹配"]
+related: ["TDSE 求解", "general-quantum-geometry-inversion-20260726", "不稳定不动点", "强场超快", "正则化损失", "物理信息神经网络", "相位匹配", "量子几何反演"]
 source_raw: "2025-2509.11768-stabilizing-pinns-a-regularization-scheme-for-pinn-training.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -59,7 +59,9 @@ Babic 和 Rohrhofer 等人的核心想法是：在标准 PINN 损失之外，额
 - [[TDSE 求解]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[不稳定不动点]]
+- [[强场超快]]
 - [[正则化损失]]
 - [[物理信息神经网络]]
 - [[相位匹配]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

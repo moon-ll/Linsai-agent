@@ -2,10 +2,13 @@
 title: "2025-2504_11778-spectroscopic-evidence-for-possible-quantum-spin-liquid-beha"
 type: "papers"
 created: "2026-09-25T19:43:23Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:41Z"
+tags: []
+related: ["Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator", "arpes", "强场超快"]
 source_raw: "2025-2504.11778-spectroscopic-evidence-for-possible-quantum-spin-liquid-beha.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator：基于 MBE 单层 1T-TaS2 的 ARPES 研究笔记
@@ -69,5 +72,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator]]
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

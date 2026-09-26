@@ -2,9 +2,9 @@
 title: "2025-2505_09237-berry-curvature-driven-circular-high-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T05:47:59Z"
-updated: "2026-08-29T10:53:39Z"
+updated: "2026-09-26T04:58:44Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2505.09237-berry-curvature-driven-circular-high-harmonic-generation-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,6 +95,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

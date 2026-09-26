@@ -2,9 +2,9 @@
 title: "2026-2605_03958-fisher-informational-time-a-causal-geometric-framework-for-e"
 type: "papers"
 created: "2026-09-20T04:53:31Z"
-updated: "2026-09-25T15:43:36Z"
+updated: "2026-09-26T04:59:54Z"
 tags: []
-related: ["2505.05323", "general-quantum-geometry-inversion-20260726", "高次谐波产生"]
+related: ["2505.05323", "2605.03958", "Berry曲率", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2605.03958-fisher-informational-time-a-causal-geometric-framework-for-e.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -167,6 +167,10 @@ No prior context. Let me write the structured research note now based on the pap
 ## 关联概念
 
 - [[2505.05323]]
+- [[2605.03958]]
+- [[Berry曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2506_07384-enhancing-measurement-precision-of-non-degenerate-two-photon"
 type: "papers"
 created: "2026-08-29T07:08:31Z"
-updated: "2026-09-25T15:42:40Z"
+updated: "2026-09-26T04:58:47Z"
 tags: []
-related: ["general-bsv-driven-hhg-quantum-20260726"]
+related: ["2506.07384", "general-bsv-driven-hhg-quantum-20260726", "强场超快"]
 source_raw: "2025-2506.07384-enhancing-measurement-precision-of-non-degenerate-two-photon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,5 +177,7 @@ TPA 自 Göppert-Mayer 1931 年提出、1961 年 Kaiser-Garrett 实验证实以�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.07384]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

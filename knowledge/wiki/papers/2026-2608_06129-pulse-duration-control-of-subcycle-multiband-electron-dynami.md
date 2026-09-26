@@ -2,10 +2,13 @@
 title: "2026-2608_06129-pulse-duration-control-of-subcycle-multiband-electron-dynami"
 type: "papers"
 created: "2026-09-25T20:12:53Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:26Z"
+tags: []
+related: ["FROG", "三步模型", "交变磁体", "相位匹配"]
 source_raw: "2026-2608.06129-pulse-duration-control-of-subcycle-multiband-electron-dynami.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 脉冲宽度调控亚周期多带电子动力学拓展光驱动绝缘体中的高次谐波截止
@@ -66,5 +69,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[三步模型]]
+- [[交变磁体]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

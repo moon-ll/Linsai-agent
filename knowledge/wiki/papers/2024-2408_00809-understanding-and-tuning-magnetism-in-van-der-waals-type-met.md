@@ -2,9 +2,9 @@
 title: "2024-2408_00809-understanding-and-tuning-magnetism-in-van-der-waals-type-met"
 type: "papers"
 created: "2026-08-29T02:23:59Z"
-updated: "2026-08-29T04:55:28Z"
+updated: "2026-09-26T04:58:16Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["强场超快", "高次谐波产生"]
 source_raw: "2024-2408.00809-understanding-and-tuning-magnetism-in-van-der-waals-type-met.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,5 +81,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

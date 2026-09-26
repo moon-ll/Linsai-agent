@@ -2,9 +2,9 @@
 title: "2026-260804151-valley-polarization-of-moire-interlayer-excit"
 type: "papers"
 created: "2026-08-29T15:27:58Z"
-updated: "2026-09-12T10:56:07Z"
+updated: "2026-09-26T05:00:22Z"
 tags: []
-related: ["pump-probe"]
+related: ["pump-probe", "强场超快"]
 source_raw: "2026-260804151-valley-polarization-of-moire-interlayer-excit.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,4 +77,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[pump-probe]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

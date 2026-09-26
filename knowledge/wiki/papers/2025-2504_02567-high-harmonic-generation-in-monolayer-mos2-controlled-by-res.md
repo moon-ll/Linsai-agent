@@ -2,9 +2,9 @@
 title: "2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res"
 type: "papers"
 created: "2026-08-29T09:36:25Z"
-updated: "2026-09-25T15:52:08Z"
+updated: "2026-09-26T04:58:40Z"
 tags: []
-related: ["High harmonic generation in monolayer MoS2 controlled by resonant and near-resonant pulses on ultrashort time scales", "arpes", "pump-probe", "高次谐波产生"]
+related: ["2504.02567", "High harmonic generation in monolayer MoS2 controlled by resonant and near-resonant pulses on ultrashort time scales", "arpes", "pump-probe", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -157,8 +157,10 @@ Gap: 此前固体HHG调制工作（ZnO、MoS₂）多聚焦于近红外驱动+�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2504.02567]]
 - [[High harmonic generation in monolayer MoS2 controlled by resonant and near-resonant pulses on ultrashort time scales]]
 - [[arpes]]
 - [[pump-probe]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

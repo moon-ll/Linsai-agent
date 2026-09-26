@@ -2,9 +2,9 @@
 title: "2025-2509_12253-physics-informed-neural-networks-vs-physics-models-for-non-i"
 type: "papers"
 created: "2026-09-18T11:03:09Z"
-updated: "2026-09-18T11:05:23Z"
+updated: "2026-09-26T04:59:01Z"
 tags: []
-related: ["物理信息神经网络（PINN）"]
+related: ["强场超快", "物理信息神经网络（PINN）"]
 source_raw: "2025-2509.12253-physics-informed-neural-networks-vs-physics-models-for-non-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -59,5 +59,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[物理信息神经网络（PINN）]]
 <!-- /linsai-wikilinks -->

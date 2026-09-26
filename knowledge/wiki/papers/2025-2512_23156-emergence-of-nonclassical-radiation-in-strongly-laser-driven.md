@@ -2,10 +2,13 @@
 title: "2025-2512_23156-emergence-of-nonclassical-radiation-in-strongly-laser-driven"
 type: "papers"
 created: "2026-09-19T10:55:24Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:17Z"
+tags: []
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2025-2512.23156-emergence-of-nonclassical-radiation-in-strongly-laser-driven.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -48,5 +51,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

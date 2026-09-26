@@ -2,10 +2,13 @@
 title: "2024-2401_12584-keldysh-crossover-in-one-dimensional-mott-insulators"
 type: "papers"
 created: "2026-09-25T21:41:42Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:07Z"
+tags: []
+related: ["dmft", "强场超快", "高次谐波产生"]
 source_raw: "2024-2401.12584-keldysh-crossover-in-one-dimensional-mott-insulators.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Keldysh crossover in one-dimensional Mott insulators
@@ -114,5 +117,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[dmft]]
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

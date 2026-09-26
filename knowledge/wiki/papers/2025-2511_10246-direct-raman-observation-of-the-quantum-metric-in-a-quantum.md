@@ -2,9 +2,9 @@
 title: "Direct Raman observation of the quantum metric in a quantum magnet（论文精读笔记）"
 type: "papers"
 created: "2026-09-06T12:04:28Z"
-updated: "2026-09-12T04:55:57Z"
+updated: "2026-09-26T04:59:10Z"
 tags: ["quantum-metric", "raman-spectroscopy", "quantum-magnet", "quantum-geometry", "拓扑/几何统一", "强场超快-关联", "Prokopiev-2025"]
-related: ["general-quantum-geometry-inversion-20260726", "圆偏振拉曼", "强场超快光学", "贝里曲率", "量子几何反演", "量子度量张量"]
+related: ["general-quantum-geometry-inversion-20260726", "圆偏振拉曼", "强场超快", "强场超快光学", "贝里曲率", "量子几何反演", "量子度量张量"]
 source_raw: "2025-2511.10246-direct-raman-observation-of-the-quantum-metric-in-a-quantum.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -77,6 +77,7 @@ review_status: "pending"
 
 - [[general-quantum-geometry-inversion-20260726]]
 - [[圆偏振拉曼]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[贝里曲率]]
 - [[量子几何反演]]

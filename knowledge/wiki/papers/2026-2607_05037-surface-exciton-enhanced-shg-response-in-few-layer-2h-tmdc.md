@@ -2,9 +2,9 @@
 title: "Surface-exciton enhanced SHG response in few-layer 2H-TMDC"
 type: "papers"
 created: "2026-09-17T04:56:34Z"
-updated: "2026-09-25T15:44:34Z"
+updated: "2026-09-26T05:00:13Z"
 tags: ["2H-TMDC", "MoS2", "SHG", "exciton", "few-layer", "nonlinear-optics"]
-related: ["2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res", "2111.10986", "2H相TMDC", "pump-probe", "二次谐波产生", "层数依赖", "强场超快", "激子效应"]
+related: ["2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res", "2111.10986", "2504.02567", "2607.05037", "2H相TMDC", "general-mos2-20260905", "pump-probe", "二次谐波产生", "层数依赖", "强场超快", "激子效应"]
 source_raw: "2026-2607.05037-surface-exciton-enhanced-shg-response-in-few-layer-2h-tmdc.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -119,7 +119,10 @@ Note: This paper is about **SHG (second-harmonic generation)**, not high-harmoni
 
 - [[2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res]]
 - [[2111.10986]]
+- [[2504.02567]]
+- [[2607.05037]]
 - [[2H相TMDC]]
+- [[general-mos2-20260905]]
 - [[pump-probe]]
 - [[二次谐波产生]]
 - [[层数依赖]]

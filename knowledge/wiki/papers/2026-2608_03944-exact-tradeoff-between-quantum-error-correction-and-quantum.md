@@ -2,9 +2,9 @@
 title: "量子纠错与量子达尔文主义的精确权衡：一个信息论 No-Go 定理"
 type: "papers"
 created: "2026-08-15T22:34:00Z"
-updated: "2026-09-10T04:56:35Z"
+updated: "2026-09-26T05:00:25Z"
 tags: ["quantum-darwinism", "quantum-error-correction", "decoherence", "no-go-theorem", "information-theory", "system-environment-interaction", "deepxiv-论文库"]
-related: ["key-transient-quantum-phase-optical-20260726", "knill-laflamme条件", "互信息冗余编码", "瞬态量子相位测量", "系统-环境信息流", "退相干与指针态", "量子纠错", "量子达尔文主义"]
+related: ["key-transient-quantum-phase-optical-20260726", "knill-laflamme条件", "互信息冗余编码", "强场超快", "瞬态量子相位测量", "系统-环境信息流", "退相干与指针态", "量子纠错", "量子达尔文主义"]
 source_raw: "2026-2608.03944-exact-tradeoff-between-quantum-error-correction-and-quantum.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -59,6 +59,7 @@ review_status: "pending"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[knill-laflamme条件]]
 - [[互信息冗余编码]]
+- [[强场超快]]
 - [[瞬态量子相位测量]]
 - [[系统-环境信息流]]
 - [[退相干与指针态]]

@@ -2,9 +2,9 @@
 title: "手性声子与交变磁体中自旋劈裂能带的耦合——CrSb 与 MnTe 的第一性原理研究"
 type: "papers"
 created: "2026-08-28T11:21:52Z"
-updated: "2026-09-25T15:43:50Z"
+updated: "2026-09-26T05:00:13Z"
 tags: ["交变磁体", "手性声子", "自旋劈裂", "CrSb", "MnTe", "第一性原理", "f波对称性", "超快声子动力学"]
-related: ["arpes", "f波各向异性自旋劈裂", "交变磁体 altermagnetism", "圆偏振光泵浦-探测", "强场太赫兹/中红外驱动相干声子", "手性声子 chiral phonon", "自旋-声子耦合"]
+related: ["2607.04802", "arpes", "f波各向异性自旋劈裂", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁体 altermagnetism", "圆偏振光泵浦-探测", "强场太赫兹/中红外驱动相干声子", "强场超快", "手性声子 chiral phonon", "自旋-声子耦合"]
 source_raw: "2026-2607.04802-chiral-phonons-coupled-to-spin-split-bands-in-altermagnetic.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -174,11 +174,15 @@ merged_from: ["wiki/papers/2607.04802.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.04802]]
 - [[arpes]]
 - [[f波各向异性自旋劈裂]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
 - [[交变磁体 altermagnetism]]
 - [[圆偏振光泵浦-探测]]
 - [[强场太赫兹/中红外驱动相干声子]]
+- [[强场超快]]
 - [[手性声子 chiral phonon]]
 - [[自旋-声子耦合]]
 <!-- /linsai-wikilinks -->

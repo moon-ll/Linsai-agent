@@ -2,10 +2,13 @@
 title: "2026-2603_19737-magnon-driven-anomalous-hall-effect-in-altermagnets"
 type: "papers"
 created: "2026-09-25T21:27:07Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:43Z"
+tags: []
+related: ["Magnon-Driven Anomalous Hall Effect in Altermagnets", "交变磁体", "强场超快"]
 source_raw: "2026-2603.19737-magnon-driven-anomalous-hall-effect-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交变磁体中磁振子驱动的反常霍尔效应（Magnon-Driven Anomalous Hall Effect in Altermagnets）
@@ -78,5 +81,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Magnon-Driven Anomalous Hall Effect in Altermagnets]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

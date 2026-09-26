@@ -2,9 +2,9 @@
 title: "自旋纹理在二维材料高次谐波产生中的特征指纹"
 type: "papers"
 created: "2026-08-28T11:22:51Z"
-updated: "2026-09-25T15:52:08Z"
+updated: "2026-09-26T04:58:33Z"
 tags: ["高次谐波产生", "自旋纹理", "二维材料", "贝里曲率", "交变磁体", "强场超快探测"]
-related: ["HHG自旋指纹", "general-moire-strong-field-probe-20260726", "moiré强场探针", "交变磁体HHG", "序参量超快读出", "拓扑绝缘体", "贝里曲率非线性光学", "高次谐波产生"]
+related: ["2501.04545", "Berry曲率", "HHG自旋指纹", "general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "moiré强场探针", "交变磁体", "交变磁体HHG", "序参量超快读出", "拓扑绝缘体", "贝里曲率非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2501.04545-hallmarks-of-spin-textures-for-high-harmonic-generation-in-t.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -129,12 +129,17 @@ merged_from: ["wiki/papers/2501.04545.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2501.04545]]
+- [[Berry曲率]]
 - [[HHG自旋指纹]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[moiré强场探针]]
+- [[交变磁体]]
 - [[交变磁体HHG]]
 - [[序参量超快读出]]
 - [[拓扑绝缘体]]
 - [[贝里曲率非线性光学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

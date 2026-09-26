@@ -2,13 +2,13 @@
 title: "Plaid-Like Spin Splitting and Chirality of Magnon Bands in Antiferromagnetic MnTe2"
 type: "papers"
 created: "2026-09-22T04:51:52Z"
-updated: "2026-09-22T04:51:52Z"
+updated: "2026-09-26T05:00:12Z"
 tags: ["magnon", "chirality", "Raman", "antiferromagnet", "MnTe2", "spin-splitting"]
-related: ["反铁磁自旋波", "圆极化分辨谱学", "强场超快磁光", "手性磁振子"]
+related: ["general-new-idea-20260822", "反铁磁自旋波", "圆极化分辨谱学", "强场超快", "强场超快磁光", "手性磁振子"]
 source_raw: "2026-2607.02114-plaid-like-spin-splitting-and-chirality-of-magnon-bands-in-a.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.5
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -55,8 +55,10 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-new-idea-20260822]]
 - [[反铁磁自旋波]]
 - [[圆极化分辨谱学]]
+- [[强场超快]]
 - [[强场超快磁光]]
 - [[手性磁振子]]
 <!-- /linsai-wikilinks -->

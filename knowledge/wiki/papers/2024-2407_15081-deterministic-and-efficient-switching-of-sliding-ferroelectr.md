@@ -2,9 +2,9 @@
 title: "2024-2407_15081-deterministic-and-efficient-switching-of-sliding-ferroelectr"
 type: "papers"
 created: "2026-08-29T14:03:57Z"
-updated: "2026-09-25T15:42:08Z"
+updated: "2026-09-26T04:58:15Z"
 tags: []
-related: []
+related: ["2407.15081", "MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2024-2407.15081-deterministic-and-efficient-switching-of-sliding-ferroelectr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,5 +131,7 @@ Memory is full. I'll skip the memory write and proceed directly with the structu
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2407.15081]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2602_13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin"
 type: "papers"
 created: "2026-08-29T03:01:53Z"
-updated: "2026-09-25T15:43:17Z"
+updated: "2026-09-26T04:59:36Z"
 tags: []
-related: ["arpes"]
+related: ["2602.13590", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2602.13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -196,5 +196,11 @@ merged_from: ["wiki/papers/2602.13590.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.13590]]
+- [[MnPS3]]
 - [[arpes]]
+- [[dmft]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

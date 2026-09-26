@@ -2,9 +2,9 @@
 title: "Ambient Diffusion Omni: 用坏数据训练好模型"
 type: "papers"
 created: "2026-09-10T04:51:20Z"
-updated: "2026-09-25T15:42:41Z"
+updated: "2026-09-26T04:58:47Z"
 tags: ["扩散模型", "逆问题", "数据质量", "生成模型", "去噪"]
-related: ["key-transient-quantum-phase-optical-20260726", "实验数据增强", "强场阿秒物理", "扩散先验", "逆问题求解"]
+related: ["2506.10038", "key-transient-quantum-phase-optical-20260726", "实验数据增强", "强场超快", "强场阿秒物理", "扩散先验", "逆问题求解"]
 source_raw: "2025-2506.10038-ambient-diffusion-omni-training-good-models-with-bad-data.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -146,8 +146,10 @@ Ambient Diffusion 系列工作的核心承诺是：**即便训练数据本身被
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.10038]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[实验数据增强]]
+- [[强场超快]]
 - [[强场阿秒物理]]
 - [[扩散先验]]
 - [[逆问题求解]]

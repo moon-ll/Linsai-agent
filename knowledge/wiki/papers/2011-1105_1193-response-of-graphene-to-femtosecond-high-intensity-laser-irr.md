@@ -2,9 +2,9 @@
 title: "2011-1105_1193-response-of-graphene-to-femtosecond-high-intensity-laser-irr"
 type: "papers"
 created: "2026-08-29T02:38:27Z"
-updated: "2026-09-25T15:41:47Z"
+updated: "2026-09-26T04:57:53Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "高次谐波产生"]
+related: ["1105.1193", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2011-1105.1193-response-of-graphene-to-femtosecond-high-intensity-laser-irr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,6 +122,9 @@ merged_from: ["wiki/papers/1105.1193.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1105.1193]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

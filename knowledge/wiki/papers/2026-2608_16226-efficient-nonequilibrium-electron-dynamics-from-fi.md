@@ -2,9 +2,9 @@
 title: "2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi"
 type: "papers"
 created: "2026-08-29T12:17:52Z"
-updated: "2026-09-25T15:44:02Z"
+updated: "2026-09-26T05:00:31Z"
 tags: []
-related: ["Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization", "三步模型"]
+related: ["2608.16226", "Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization", "三步模型"]
 source_raw: "2026-2608.16226-efficient-nonequilibrium-electron-dynamics-from-fi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,6 +135,7 @@ Gap: 固体 HHG 的绝大多数 ab-initio 模拟停留在独立粒子近似（IP
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.16226]]
 - [[Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization]]
 - [[三步模型]]
 <!-- /linsai-wikilinks -->

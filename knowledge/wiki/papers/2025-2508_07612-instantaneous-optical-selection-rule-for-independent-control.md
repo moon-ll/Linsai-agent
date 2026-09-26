@@ -2,9 +2,9 @@
 title: "瞬时光学选择定则与能谷电流的独立操控"
 type: "papers"
 created: "2026-09-11T10:52:51Z"
-updated: "2026-09-11T10:55:09Z"
+updated: "2026-09-26T04:58:57Z"
 tags: ["能谷电流", "光学选择定则", "强场超快", "瞬时场操控", "光场波形工程"]
-related: ["光场波形整形", "固体高次谐波", "圆偏振选择定则", "少周期脉冲", "瞬时电场选通", "能谷电子学"]
+related: ["光场波形整形", "固体高次谐波", "圆偏振选择定则", "少周期脉冲", "强场超快", "瞬时电场选通", "能谷电子学"]
 source_raw: "2025-2508.07612-instantaneous-optical-selection-rule-for-independent-control.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -57,6 +57,7 @@ review_status: "pending"
 - [[固体高次谐波]]
 - [[圆偏振选择定则]]
 - [[少周期脉冲]]
+- [[强场超快]]
 - [[瞬时电场选通]]
 - [[能谷电子学]]
 <!-- /linsai-wikilinks -->

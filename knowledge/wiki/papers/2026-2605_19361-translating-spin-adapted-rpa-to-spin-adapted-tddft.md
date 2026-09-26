@@ -2,9 +2,9 @@
 title: "Translating Spin-Adapted RPA to Spin-Adapted TDDFT"
 type: "papers"
 created: "2026-09-25T04:52:49Z"
-updated: "2026-09-25T04:53:15Z"
+updated: "2026-09-26T04:59:56Z"
 tags: ["自旋适配TDDFT", "开放壳层激发态", "张量运动方程", "Wigner-Eckart定理", "自旋污染", "强场超快", "deepxiv-论文库"]
-related: ["pump-probe", "含时密度泛函理论", "开壳层含时方法", "强场分子动力学", "瞬态量子相位", "随机相位近似RPA"]
+related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "含时密度泛函理论", "开壳层含时方法", "强场分子动力学", "强场超快", "瞬态量子相位", "随机相位近似RPA"]
 source_raw: "2026-2605.19361-translating-spin-adapted-rpa-to-spin-adapted-tddft.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -53,10 +53,12 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[pump-probe]]
 - [[含时密度泛函理论]]
 - [[开壳层含时方法]]
 - [[强场分子动力学]]
+- [[强场超快]]
 - [[瞬态量子相位]]
 - [[随机相位近似RPA]]
 <!-- /linsai-wikilinks -->

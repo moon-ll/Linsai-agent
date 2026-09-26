@@ -2,9 +2,9 @@
 title: "2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte"
 type: "papers"
 created: "2026-08-29T06:28:25Z"
-updated: "2026-09-25T15:43:53Z"
+updated: "2026-09-26T05:00:18Z"
 tags: []
-related: ["arpes", "pump-probe"]
+related: ["2607.18421", "arpes", "general-new-idea-20260822", "pump-probe", "强场超快"]
 source_raw: "2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,6 +186,9 @@ Altermagnetism（交替磁性）是 2022 年后由 Šmejkal 等人确立的新�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.18421]]
 - [[arpes]]
+- [[general-new-idea-20260822]]
 - [[pump-probe]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids"
 type: "papers"
 created: "2026-08-29T17:06:55Z"
-updated: "2026-09-25T15:42:29Z"
+updated: "2026-09-26T04:58:38Z"
 tags: []
-related: ["固体高次谐波", "相位匹配"]
+related: ["2503.08052", "固体高次谐波", "强场超快", "相位匹配"]
 source_raw: "2025-2503.08052-phase-matching-of-high-harmonic-generation-in-twisted-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,6 +146,8 @@ HHG是一种强非线性光学过程，当强光场与物质相互作用时辐�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.08052]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

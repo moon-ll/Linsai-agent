@@ -2,10 +2,13 @@
 title: "2025-2507_14890-probing-the-band-structure-of-the-strongly-correlated-antife"
 type: "papers"
 created: "2026-09-25T21:47:38Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:53Z"
+tags: []
+related: ["MnPS3", "Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition", "arpes", "dmft", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2025-2507.14890-probing-the-band-structure-of-the-strongly-correlated-antife.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition
@@ -98,5 +101,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition]]
+- [[arpes]]
+- [[dmft]]
+- [[general-berry-mnps3-rashba-20260816]]
 <!-- /linsai-wikilinks -->

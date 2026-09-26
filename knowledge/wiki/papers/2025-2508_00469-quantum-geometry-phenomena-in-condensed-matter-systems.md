@@ -2,9 +2,9 @@
 title: "2025-2508_00469-quantum-geometry-phenomena-in-condensed-matter-systems"
 type: "papers"
 created: "2026-08-29T09:58:57Z"
-updated: "2026-09-25T15:42:49Z"
+updated: "2026-09-26T04:58:55Z"
 tags: []
-related: ["arpes", "拓扑绝缘体"]
+related: ["2508.00469", "Berry曲率", "arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2508.00469-quantum-geometry-phenomena-in-condensed-matter-systems.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -228,6 +228,10 @@ merged_from: ["wiki/papers/2508.00469.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.00469]]
+- [[Berry曲率]]
 - [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

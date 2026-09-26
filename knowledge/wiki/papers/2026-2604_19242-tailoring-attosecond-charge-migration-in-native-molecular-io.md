@@ -2,9 +2,9 @@
 title: "Tailoring Attosecond Charge Migration in Native Molecular Ions"
 type: "papers"
 created: "2026-09-12T04:54:59Z"
-updated: "2026-09-25T15:43:32Z"
+updated: "2026-09-26T04:59:50Z"
 tags: ["阿秒科学", "电荷迁移", "分子离子", "强场超快", "相干控制"]
-related: ["key-transient-quantum-phase-optical-20260726", "天然分子离子", "瞬态量子相位光学", "脉冲整形", "阿秒电荷迁移"]
+related: ["2604.19242", "key-transient-quantum-phase-optical-20260726", "天然分子离子", "强场超快", "瞬态量子相位光学", "脉冲整形", "阿秒电荷迁移"]
 source_raw: "2026-2604.19242-tailoring-attosecond-charge-migration-in-native-molecular-io.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -64,8 +64,10 @@ API call failed after 3 retries: Hermes can't reach the model provider. You may 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.19242]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[天然分子离子]]
+- [[强场超快]]
 - [[瞬态量子相位光学]]
 - [[脉冲整形]]
 - [[阿秒电荷迁移]]

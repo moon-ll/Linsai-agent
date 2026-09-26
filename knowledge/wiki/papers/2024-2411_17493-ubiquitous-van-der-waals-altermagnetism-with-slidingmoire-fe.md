@@ -2,9 +2,9 @@
 title: "2024-2411_17493-ubiquitous-van-der-waals-altermagnetism-with-slidingmoire-fe"
 type: "papers"
 created: "2026-08-29T03:22:14Z"
-updated: "2026-09-25T15:42:21Z"
+updated: "2026-09-26T04:58:24Z"
 tags: []
-related: ["arpes", "general-berry-mnps3-rashba-20260816", "高次谐波产生"]
+related: ["2411.17493", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2024-2411.17493-ubiquitous-van-der-waals-altermagnetism-with-slidingmoire-fe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,7 +109,11 @@ Semantic Scholar 持续限流（非关键信息，跳过）。全文 13 页已�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2411.17493]]
+- [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

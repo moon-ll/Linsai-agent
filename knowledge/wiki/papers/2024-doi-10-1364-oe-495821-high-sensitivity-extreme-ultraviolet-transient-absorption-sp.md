@@ -2,9 +2,9 @@
 title: "High-sensitivity extreme-ultraviolet transient absorption spectroscopy enabled by machine learning"
 type: "papers"
 created: "2026-09-09T10:50:53Z"
-updated: "2026-09-10T04:56:33Z"
+updated: "2026-09-26T04:58:29Z"
 tags: ["XUV瞬态吸收", "机器学习去噪", "强场超快", "阿秒光谱"]
-related: ["ML降噪", "key-transient-quantum-phase-optical-20260726", "源涨落抑制", "瞬态吸收光谱", "高次谐波产生"]
+related: ["ML降噪", "key-transient-quantum-phase-optical-20260726", "强场超快", "源涨落抑制", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2024-doi-10-1364-oe-495821-high-sensitivity-extreme-ultraviolet-transient-absorption-sp.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,6 +59,7 @@ review_status: "pending"
 
 - [[ML降噪]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 - [[源涨落抑制]]
 - [[瞬态吸收光谱]]
 - [[高次谐波产生]]

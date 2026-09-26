@@ -2,9 +2,9 @@
 title: "2025-2505_11319-time-dependent-hole-states-in-multiconfigurational-time-depe"
 type: "papers"
 created: "2026-08-29T11:14:59Z"
-updated: "2026-09-25T15:42:37Z"
+updated: "2026-09-26T04:58:44Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "pump-probe", "高次谐波产生"]
+related: ["2505.11319", "FROG", "general-attosecond-streaking-20260822", "pump-probe", "强场超快", "高次谐波产生"]
 source_raw: "2025-2505.11319-time-dependent-hole-states-in-multiconfigurational-time-depe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -227,8 +227,10 @@ MCTDHF 是研究激光驱动多电子原子/分子超快电子动力学的 ab in
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2505.11319]]
 - [[FROG]]
 - [[general-attosecond-streaking-20260822]]
 - [[pump-probe]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

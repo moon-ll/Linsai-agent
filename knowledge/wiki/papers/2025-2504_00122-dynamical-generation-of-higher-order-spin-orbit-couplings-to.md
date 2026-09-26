@@ -2,10 +2,13 @@
 title: "2025-2504_00122-dynamical-generation-of-higher-order-spin-orbit-couplings-to"
 type: "papers"
 created: "2026-09-25T21:08:42Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:40Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2504.00122-dynamical-generation-of-higher-order-spin-orbit-couplings-to.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交变磁铁中椭圆偏振光动态诱导高阶自旋-轨道耦合、拓扑与持续自旋纹理
@@ -84,5 +87,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

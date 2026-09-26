@@ -39,19 +39,52 @@ _SKILL_ROUTES = [
 # ---------------------------------------------------------------------------
 # Mixin
 # ---------------------------------------------------------------------------
+def _pipeline_skills() -> list:
+    """v7.0.4: 管线技能（.hermes/skills/）只读展示条目。
+
+    管线 skill 是 CoPilot/hermes 管线的方法学真相源（skill_loader 消费），
+    不参与会话技能的激活/匹配，故只在列表观测层透出，配置操作仍限
+    会话技能。fail-open：目录缺失返回空。
+    """
+    try:
+        from skill_loader import SKILLS_ROOT, load_skill
+        out = []
+        for d in sorted(SKILLS_ROOT.iterdir()) if SKILLS_ROOT.exists() else []:
+            if not d.is_dir():
+                continue
+            text = load_skill(d.name)
+            # frontmatter 的 description 行作为摘要
+            desc = ""
+            for line in text.split("\n")[:20]:
+                if line.startswith("description:"):
+                    desc = line.split(":", 1)[1].strip().strip('"\'')
+                    break
+            out.append({
+                "name": d.name,
+                "type": "pipeline",
+                "source": "hermes_trusted",
+                "path": str(d / "SKILL.md"),
+                "triggers": "",
+                "summary": desc[:120],
+            })
+        return out
+    except Exception:
+        return []
+
+
 class SkillRoutesMixin:
     """技能路由 Mixin。"""
 
     def _skill_list(self, parsed, body=None):
-        """技能列表"""
-        self._send_json({"skills": skm.list_skills()})
+        """技能列表（会话技能 + 管线技能观测条目）"""
+        self._send_json({"skills": skm.list_skills() + _pipeline_skills()})
 
     def _skill_active(self, parsed, body=None):
-        """活跃技能（含模糊查询）"""
+        """活跃技能（含模糊查询；all 含管线技能观测条目）"""
         query = parse_qs(parsed.query).get("q", [""])[0]
         self._send_json({
             "active": skm.get_active_skill_names(query),
-            "all": skm.list_skills(),
+            "all": skm.list_skills() + _pipeline_skills(),
         })
 
     def _skill_config_get(self, parsed, body=None):

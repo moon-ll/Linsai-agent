@@ -2,9 +2,9 @@
 title: "2025-2511_16086-chiral-spin-split-magnons-in-the-metallic-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T09:51:11Z"
-updated: "2026-09-25T15:43:08Z"
+updated: "2026-09-26T04:59:12Z"
 tags: []
-related: ["pump-probe"]
+related: ["2511.16086", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "强场超快"]
 source_raw: "2025-2511.16086-chiral-spin-split-magnons-in-the-metallic-altermagnet-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -188,5 +188,9 @@ merged_from: ["wiki/papers/2511.16086.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.16086]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2403_02188-strain-induced-valley-transport-in-crbr-_3-wse-_2-"
 type: "papers"
 created: "2026-08-29T17:29:43Z"
-updated: "2026-09-25T15:52:15Z"
+updated: "2026-09-26T04:59:23Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2403.02188-strain-induced-valley-transport-in-crbr-_3-wse-_2-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,5 +79,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

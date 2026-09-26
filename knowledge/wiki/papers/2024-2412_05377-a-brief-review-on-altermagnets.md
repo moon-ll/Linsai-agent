@@ -2,9 +2,9 @@
 title: "交变磁体综述笔记——从非相对论自旋劈裂到反常霍尔效应"
 type: "papers"
 created: "2026-09-14T10:51:57Z"
-updated: "2026-09-25T15:44:24Z"
+updated: "2026-09-26T04:58:25Z"
 tags: ["交变磁体", "自旋劈裂", "反常霍尔效应", "强场超快", "凝聚态综述"]
-related: ["2024-2402_14321-non-relativistic-spin-splitting-in-compensated-magnets-that", "Altermagnetism: an unconventional spin-ordered phase of matter — 精读笔记", "Altermagnets and beyond: Nodal magnetically-ordered phases", "arpes", "d波/g波/i波自旋对称", "pump-probe", "反常霍尔输运", "超快磁光探测", "非相对论自旋劈裂"]
+related: ["2024-2402_14321-non-relativistic-spin-splitting-in-compensated-magnets-that", "2402.14321", "2409.10034", "2411.00717", "2412.05377", "Altermagnetism: an unconventional spin-ordered phase of matter — 精读笔记", "Altermagnets and beyond: Nodal magnetically-ordered phases", "MnPS3", "arpes", "d波/g波/i波自旋对称", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "反常霍尔输运", "强场超快", "超快磁光探测", "非相对论自旋劈裂"]
 source_raw: "2024-2412.05377-a-brief-review-on-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -174,12 +174,20 @@ Cheong & Huang（npj Quantum Materials 9, 13, 2024）将交变磁体进一步分
 ## 关联概念
 
 - [[2024-2402_14321-non-relativistic-spin-splitting-in-compensated-magnets-that]]
+- [[2402.14321]]
+- [[2409.10034]]
+- [[2411.00717]]
+- [[2412.05377]]
 - [[Altermagnetism: an unconventional spin-ordered phase of matter — 精读笔记]]
 - [[Altermagnets and beyond: Nodal magnetically-ordered phases]]
+- [[MnPS3]]
 - [[arpes]]
 - [[d波/g波/i波自旋对称]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[交变磁体]]
 - [[反常霍尔输运]]
+- [[强场超快]]
 - [[超快磁光探测]]
 - [[非相对论自旋劈裂]]
 <!-- /linsai-wikilinks -->

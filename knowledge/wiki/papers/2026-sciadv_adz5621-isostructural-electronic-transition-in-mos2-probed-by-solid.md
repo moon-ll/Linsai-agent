@@ -2,10 +2,13 @@
 title: "2026-sciadv_adz5621-isostructural-electronic-transition-in-mos2-probed-by-solid"
 type: "papers"
 created: "2026-09-25T20:51:37Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:43Z"
+tags: []
+related: ["general-mos2-20260905", "强场超快", "相位匹配"]
 source_raw: "2026-sciadv.adz5621-isostructural-electronic-transition-in-mos2-probed-by-solid.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -59,5 +62,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-mos2-20260905]]
+- [[强场超快]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

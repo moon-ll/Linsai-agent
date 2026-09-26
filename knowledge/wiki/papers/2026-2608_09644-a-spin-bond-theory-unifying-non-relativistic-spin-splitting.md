@@ -2,9 +2,9 @@
 title: "自旋键理论统一非相对论自旋劈裂与涌现自旋轨道织构"
 type: "papers"
 created: "2026-08-28T12:23:52Z"
-updated: "2026-09-25T15:43:58Z"
+updated: "2026-09-26T05:00:28Z"
 tags: ["自旋劈裂", "交变磁体", "p波磁体", "自旋织构", "SP-ARPES", "强场超快"]
-related: ["HHG磁致二色性", "altermagnet", "arpes", "p-wave magnet", "pump-probe", "spin-bond operator", "time-resolved ARPES", "高次谐波产生"]
+related: ["2608.09644", "HHG磁致二色性", "altermagnet", "arpes", "general-new-idea-20260822", "p-wave magnet", "pump-probe", "spin-bond operator", "time-resolved ARPES", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2026-2608.09644-a-spin-bond-theory-unifying-non-relativistic-spin-splitting.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -120,12 +120,16 @@ merged_from: ["wiki/papers/2608.09644.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.09644]]
 - [[HHG磁致二色性]]
 - [[altermagnet]]
 - [[arpes]]
+- [[general-new-idea-20260822]]
 - [[p-wave magnet]]
 - [[pump-probe]]
 - [[spin-bond operator]]
 - [[time-resolved ARPES]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

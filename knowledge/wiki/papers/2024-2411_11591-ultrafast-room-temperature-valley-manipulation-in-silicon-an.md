@@ -2,9 +2,9 @@
 title: "Ultrafast room-temperature valley manipulation in silicon and diamond"
 type: "papers"
 created: "2026-09-11T10:53:55Z"
-updated: "2026-09-12T04:55:53Z"
+updated: "2026-09-26T04:58:23Z"
 tags: ["强场超快", "能谷操控", "硅", "金刚石", "室温", "中心对称体系", "NSFC-强场超快"]
-related: ["arpes", "centrosymmetric semiconductor", "key-transient-quantum-phase-optical-20260726", "strong-field optical control", "ultrafast valleytronics", "valley polarization", "瞬时量子相位光学"]
+related: ["arpes", "centrosymmetric semiconductor", "key-transient-quantum-phase-optical-20260726", "strong-field optical control", "ultrafast valleytronics", "valley polarization", "强场超快", "瞬时量子相位光学"]
 source_raw: "2024-2411.11591-ultrafast-room-temperature-valley-manipulation-in-silicon-an.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -95,5 +95,6 @@ review_status: "pending"
 - [[strong-field optical control]]
 - [[ultrafast valleytronics]]
 - [[valley polarization]]
+- [[强场超快]]
 - [[瞬时量子相位光学]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2606_31684-strain-tunable-harmonic-responses-in-valley-polari"
 type: "papers"
 created: "2026-08-29T17:54:04Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:10Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2606.31684-strain-tunable-harmonic-responses-in-valley-polari.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 应变可调谐能谷极化双层石墨烯中的谐波响应
@@ -132,5 +135,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

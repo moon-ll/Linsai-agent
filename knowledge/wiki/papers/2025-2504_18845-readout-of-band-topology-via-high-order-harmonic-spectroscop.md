@@ -2,9 +2,9 @@
 title: "2025-2504_18845-readout-of-band-topology-via-high-order-harmonic-spectroscop"
 type: "papers"
 created: "2026-08-29T03:27:27Z"
-updated: "2026-09-25T15:42:35Z"
+updated: "2026-09-26T04:58:42Z"
 tags: []
-related: ["general-berry-mnps3-rashba-20260816"]
+related: ["2504.18845", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2504.18845-readout-of-band-topology-via-high-order-harmonic-spectroscop.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,5 +100,8 @@ merged_from: ["wiki/papers/2504.18845.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2504.18845]]
+- [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

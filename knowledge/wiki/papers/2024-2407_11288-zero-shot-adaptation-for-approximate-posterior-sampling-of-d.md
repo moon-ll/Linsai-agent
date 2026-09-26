@@ -2,9 +2,9 @@
 title: "ZAPS：扩散模型反问题后验采样的零样本自适应"
 type: "papers"
 created: "2026-09-10T04:50:51Z"
-updated: "2026-09-25T15:42:07Z"
+updated: "2026-09-26T04:58:15Z"
 tags: ["扩散模型", "反问题", "零样本适应", "后验采样", "超快光学关联", "深度学习先验"]
-related: ["key-transient-quantum-phase-optical-20260726", "含噪反问题", "强场超快光学反问题", "扩散后验采样 DPS", "瞬态量子相位检索", "零样本超参整定"]
+related: ["2407.11288", "key-transient-quantum-phase-optical-20260726", "含噪反问题", "强场超快", "强场超快光学反问题", "扩散后验采样 DPS", "瞬态量子相位检索", "零样本超参整定"]
 source_raw: "2024-2407.11288-zero-shot-adaptation-for-approximate-posterior-sampling-of-d.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -117,8 +117,10 @@ ZAPS在多项定量指标（LPIPS、SSIM、PSNR）上达到最优或次优性能
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2407.11288]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[含噪反问题]]
+- [[强场超快]]
 - [[强场超快光学反问题]]
 - [[扩散后验采样 DPS]]
 - [[瞬态量子相位检索]]

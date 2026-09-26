@@ -2,9 +2,9 @@
 title: "相对论性等离子体镜面 (Relativistic plasma mirror)"
 type: "concepts"
 created: "2026-08-22T06:00:35Z"
-updated: "2026-09-25T15:50:43Z"
+updated: "2026-09-26T05:03:12Z"
 tags: []
-related: ["CEP门控"]
+related: ["CEP门控", "相对论等离子体镜面"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -25,4 +25,5 @@ updated_at: "2026-09-25T15:50:43Z"
 ## 关联概念
 
 - [[CEP门控]]
+- [[相对论等离子体镜面]]
 <!-- /linsai-wikilinks -->

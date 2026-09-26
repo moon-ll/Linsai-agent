@@ -2,9 +2,9 @@
 title: "2026-2606_17620-photon-anti-bunching-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T05:54:15Z"
-updated: "2026-09-25T15:43:45Z"
+updated: "2026-09-26T05:00:05Z"
 tags: []
-related: ["2504.13287", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "高次谐波产生"]
+related: ["2504.13287", "2606.17620", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "强场超快", "高次谐波产生"]
 source_raw: "2026-2606.17620-photon-anti-bunching-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -216,7 +216,9 @@ merged_from: ["wiki/papers/2606.17620.md"]
 ## 关联概念
 
 - [[2504.13287]]
+- [[2606.17620]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[三步模型]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

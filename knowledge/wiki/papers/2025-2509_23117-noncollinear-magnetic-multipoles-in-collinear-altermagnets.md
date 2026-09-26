@@ -2,9 +2,9 @@
 title: "共线交变磁体中的非共线磁多极子"
 type: "papers"
 created: "2026-09-16T04:50:22Z"
-updated: "2026-09-25T15:53:59Z"
+updated: "2026-09-26T04:59:04Z"
 tags: ["交变磁体", "magnetic-multipoles", "group-theory", "DFT", "MnF2", "CrSb", "high-order-multipoles", "ultrafast-probe-candidate"]
-related: ["HHG-in-magnets", "altermagnetism", "dotriacontapole", "magnetic-octupole", "symmetry-breaking-dynamics", "time-resolved-magneto-optics"]
+related: ["HHG-in-magnets", "altermagnetism", "dotriacontapole", "general-new-idea-20260822", "magnetic-octupole", "symmetry-breaking-dynamics", "time-resolved-magneto-optics", "交变磁体", "强场超快"]
 source_raw: "2025-2509.23117-noncollinear-magnetic-multipoles-in-collinear-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,7 +59,10 @@ review_status: "pending"
 - [[HHG-in-magnets]]
 - [[altermagnetism]]
 - [[dotriacontapole]]
+- [[general-new-idea-20260822]]
 - [[magnetic-octupole]]
 - [[symmetry-breaking-dynamics]]
 - [[time-resolved-magneto-optics]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

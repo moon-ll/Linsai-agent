@@ -2,10 +2,13 @@
 title: "2026-2603_15035-loss-of-altermagnetic-order-and-smooth-restoration-of-kramer"
 type: "papers"
 created: "2026-09-25T21:39:56Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:42Z"
+tags: []
+related: ["2511.16086", "arpes", "dmft", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2026-2603.15035-loss-of-altermagnetic-order-and-smooth-restoration-of-kramer.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # CrSb 与 MnTe 中交变磁序随温度损失及 Kramers 自旋简并平滑恢复的 DLM 第一性原理研究
@@ -80,5 +83,10 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2511.16086]]
+- [[arpes]]
+- [[dmft]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

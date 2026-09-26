@@ -2,9 +2,9 @@
 title: "2026-2608_20022-mutually-phase-stable-tunable-attosecond-soft-x-ra"
 type: "papers"
 created: "2026-08-29T12:32:09Z"
-updated: "2026-08-30T04:54:02Z"
+updated: "2026-09-26T05:00:32Z"
 tags: []
-related: ["Corkum", "FROG", "Krausz", "RABBITT"]
+related: ["Corkum", "FROG", "Krausz", "RABBITT", "强场超快"]
 source_raw: "2026-2608.20022-mutually-phase-stable-tunable-attosecond-soft-x-ra.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,4 +117,5 @@ digest_level: "fulltext"
 - [[FROG]]
 - [[Krausz]]
 - [[RABBITT]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

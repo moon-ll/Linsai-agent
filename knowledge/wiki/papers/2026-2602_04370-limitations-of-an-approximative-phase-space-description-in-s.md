@@ -2,9 +2,9 @@
 title: "强场量子光学中近似相空间描述的局限性"
 type: "papers"
 created: "2026-09-16T04:53:13Z"
-updated: "2026-09-25T15:54:03Z"
+updated: "2026-09-26T04:59:35Z"
 tags: ["papers", "强场超快", "quantum-optics", "phase-space-method", "高次谐波", "BSV", "squeezed-light", "Aarhus-Lange-group"]
-related: ["approximate-positive-P-representation", "bright-squeezed-vacuum", "dipole-correlation", "general-quantum-geometry-inversion-20260726", "quadrature-squeezing", "quantum-light-driven-HHG", "sub-Poissonian-statistics", "高次谐波产生"]
+related: ["2602.04370", "approximate-positive-P-representation", "bright-squeezed-vacuum", "dipole-correlation", "general-quantum-geometry-inversion-20260726", "quadrature-squeezing", "quantum-light-driven-HHG", "sub-Poissonian-statistics", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2602.04370-limitations-of-an-approximative-phase-space-description-in-s.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -131,6 +131,7 @@ merged_from: ["wiki/papers/2602.04370.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.04370]]
 - [[approximate-positive-P-representation]]
 - [[bright-squeezed-vacuum]]
 - [[dipole-correlation]]
@@ -138,5 +139,7 @@ merged_from: ["wiki/papers/2602.04370.md"]
 - [[quadrature-squeezing]]
 - [[quantum-light-driven-HHG]]
 - [[sub-Poissonian-statistics]]
+- [[量子几何反演]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

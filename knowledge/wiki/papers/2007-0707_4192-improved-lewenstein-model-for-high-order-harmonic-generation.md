@@ -2,9 +2,9 @@
 title: "2007-0707_4192-improved-lewenstein-model-for-high-order-harmonic-generation"
 type: "papers"
 created: "2026-08-29T15:11:23Z"
-updated: "2026-09-25T15:51:59Z"
+updated: "2026-09-26T04:57:52Z"
 tags: []
-related: ["Corkum", "三步模型", "高次谐波产生"]
+related: ["Corkum", "三步模型", "交变磁体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2007-0707.4192-improved-lewenstein-model-for-high-order-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,5 +87,7 @@ digest_level: "fulltext"
 
 - [[Corkum]]
 - [[三步模型]]
+- [[交变磁体]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

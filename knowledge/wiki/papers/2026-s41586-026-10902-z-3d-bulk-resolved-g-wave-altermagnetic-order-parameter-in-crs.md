@@ -2,10 +2,13 @@
 title: "2026-s41586-026-10902-z-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs"
 type: "papers"
 created: "2026-09-25T18:41:03Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:42Z"
+tags: []
+related: ["交变磁体", "强场超快"]
 source_raw: "2026-s41586-026-10902-z-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -55,5 +58,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

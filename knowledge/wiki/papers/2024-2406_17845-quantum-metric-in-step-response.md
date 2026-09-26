@@ -2,10 +2,13 @@
 title: "2024-2406_17845-quantum-metric-in-step-response"
 type: "papers"
 created: "2026-09-25T20:26:42Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:13Z"
+tags: []
+related: ["拓扑绝缘体", "量子几何反演"]
 source_raw: "2024-2406.17845-quantum-metric-in-step-response.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Quantum Metric in Step Response —— 约束平衡弛豫直接测量量子度规的实验框架
@@ -74,5 +77,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑绝缘体]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

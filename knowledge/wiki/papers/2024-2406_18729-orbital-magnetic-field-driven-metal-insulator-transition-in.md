@@ -2,9 +2,9 @@
 title: "轨道磁场驱动的强关联电子体系金属-绝缘体转变"
 type: "papers"
 created: "2026-09-12T10:54:05Z"
-updated: "2026-09-12T10:56:03Z"
+updated: "2026-09-26T04:58:14Z"
 tags: ["强关联电子", "Mott转变", "轨道磁场", "DMFT", "Hubbard-Hofstadter", "磁miniband", "光致相变"]
-related: ["Floquet工程", "arpes", "光致金属-绝缘体转变", "圆偏振光诱导合成磁场", "强场超快磁光学"]
+related: ["Floquet工程", "arpes", "dmft", "general-bsv-driven-hhg-quantum-20260726", "光致金属-绝缘体转变", "圆偏振光诱导合成磁场", "强场超快", "强场超快磁光学"]
 source_raw: "2024-2406.18729-orbital-magnetic-field-driven-metal-insulator-transition-in.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -52,7 +52,10 @@ review_status: "pending"
 
 - [[Floquet工程]]
 - [[arpes]]
+- [[dmft]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[光致金属-绝缘体转变]]
 - [[圆偏振光诱导合成磁场]]
+- [[强场超快]]
 - [[强场超快磁光学]]
 <!-- /linsai-wikilinks -->

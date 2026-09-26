@@ -2,9 +2,9 @@
 title: "2026-2605_27888-machine-learning-accelerated-discovery-of-synthesizable-high"
 type: "papers"
 created: "2026-08-29T13:11:21Z"
-updated: "2026-09-12T04:56:00Z"
+updated: "2026-09-26T04:59:59Z"
 tags: []
-related: ["arpes"]
+related: ["Berry曲率", "arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2605.27888-machine-learning-accelerated-discovery-of-synthesizable-high.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,5 +98,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

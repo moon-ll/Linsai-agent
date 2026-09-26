@@ -2,9 +2,9 @@
 title: "2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T14:19:08Z"
-updated: "2026-09-25T15:44:33Z"
+updated: "2026-09-26T05:00:06Z"
 tags: []
-related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence", "Corkum", "三步模型", "相位匹配"]
+related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2606.20372", "Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence", "Corkum", "三步模型", "相位匹配"]
 source_raw: "2026-2606.20372-attosecond-path-qubits-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -172,6 +172,8 @@ HHG 三步模型中短/长电子轨迹的相干叠加是谐波产生的根基，
 ## 关联概念
 
 - [[2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum]]
+- [[2403.15337]]
+- [[2606.20372]]
 - [[Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence]]
 - [[Corkum]]
 - [[三步模型]]

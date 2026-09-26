@@ -2,13 +2,13 @@
 title: "固态紧束缚激子的高次谐波光谱学"
 type: "papers"
 created: "2026-09-24T10:52:46Z"
-updated: "2026-09-24T10:52:46Z"
+updated: "2026-09-26T04:58:27Z"
 tags: ["高次谐波", "固态强场", "激子动力学", "ab initio", "光谱反演", "强场超快"]
-related: ["ab initio 模拟", "一维固体模型", "强束缚激子", "激子布居反演", "高次谐波光谱学"]
+related: ["ab initio 模拟", "general-mos2-20260905", "一维固体模型", "强场超快", "强束缚激子", "激子布居反演", "高次谐波光谱学"]
 source_raw: "2024-PhysRevA.109.063104-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -64,7 +64,9 @@ review_status: "pending"
 ## 关联概念
 
 - [[ab initio 模拟]]
+- [[general-mos2-20260905]]
 - [[一维固体模型]]
+- [[强场超快]]
 - [[强束缚激子]]
 - [[激子布居反演]]
 - [[高次谐波光谱学]]

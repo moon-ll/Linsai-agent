@@ -2,10 +2,13 @@
 title: "2025-2512_11344-altermagnetic-bulk-and-topological-surface-magnetizations-fo"
 type: "papers"
 created: "2026-09-20T10:52:17Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:15Z"
+tags: []
+related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2025-2512.11344-altermagnetic-bulk-and-topological-surface-magnetizations-fo.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -60,5 +63,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

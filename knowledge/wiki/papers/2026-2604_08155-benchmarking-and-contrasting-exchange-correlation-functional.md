@@ -2,9 +2,9 @@
 title: "Benchmarking XC泛函对静态相关响应的大规模基准测试：uKS vs 混合1-RDMFT"
 type: "papers"
 created: "2026-09-25T04:51:39Z"
-updated: "2026-09-25T15:43:28Z"
+updated: "2026-09-26T04:59:47Z"
 tags: ["DFT", "交换相关泛函", "Berry相位", "Berry曲率", "拓扑材料", "Bi2Se3", "静态相关", "RDMFT", "强场计算方法学"]
-related: ["Berry曲率误差标定", "Kohn-Sham带隙精度", "key-transient-quantum-phase-optical-20260726", "transient quantum phase optics", "拓扑绝缘体", "拓扑绝缘体光场响应"]
+related: ["2604.08155", "Berry曲率", "Berry曲率误差标定", "Kohn-Sham带隙精度", "dmft", "key-transient-quantum-phase-optical-20260726", "transient quantum phase optics", "强场超快", "拓扑绝缘体", "拓扑绝缘体光场响应"]
 source_raw: "2026-2604.08155-benchmarking-and-contrasting-exchange-correlation-functional.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -116,10 +116,14 @@ arXiv ID **2604.08155 与课题「key-transient-quantum-phase-optical-20260726�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.08155]]
+- [[Berry曲率]]
 - [[Berry曲率误差标定]]
 - [[Kohn-Sham带隙精度]]
+- [[dmft]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[transient quantum phase optics]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[拓扑绝缘体光场响应]]
 <!-- /linsai-wikilinks -->

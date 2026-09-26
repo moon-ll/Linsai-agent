@@ -2,9 +2,9 @@
 title: "2026-2606_13395-andreev-reflection-to-probe-momentum-dependent-spin-polariza"
 type: "papers"
 created: "2026-08-29T06:53:34Z"
-updated: "2026-09-25T15:43:44Z"
+updated: "2026-09-26T05:00:04Z"
 tags: []
-related: ["arpes"]
+related: ["2606.13395", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快"]
 source_raw: "2026-2606.13395-andreev-reflection-to-probe-momentum-dependent-spin-polariza.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,5 +106,9 @@ merged_from: ["wiki/papers/2606.13395.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.13395]]
 - [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "HHG 光谱学研究进展调研报告——方法维度"
 type: "reviews"
 created: "2026-06-23T02:42:19Z"
-updated: "2026-09-25T15:54:17Z"
+updated: "2026-09-26T05:03:08Z"
 tags: ["高次谐波", "综述", "方法", "表征", "type/report", "topic/HHG", "status/mature"]
-related: ["COLTRIMS", "Corkum", "FROG", "Krausz", "RABBITT", "TDSE求解器", "VMI", "arpes", "pump-probe", "三步模型", "协方差映射", "截止定律", "拓扑绝缘体", "相位匹配", "瞬态吸收光谱", "高次谐波产生"]
+related: ["COLTRIMS", "Corkum", "FROG", "Krausz", "RABBITT", "TDSE求解器", "VMI", "arpes", "pump-probe", "三步模型", "协方差映射", "强场超快", "截止定律", "拓扑绝缘体", "相位匹配", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -743,6 +743,7 @@ Lewenstein 模型成功解释了 HHG 的平台结构、截止定律、空间对�
 - [[pump-probe]]
 - [[三步模型]]
 - [[协方差映射]]
+- [[强场超快]]
 - [[截止定律]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]

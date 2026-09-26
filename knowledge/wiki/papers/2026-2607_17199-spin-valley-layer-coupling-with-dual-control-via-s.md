@@ -2,10 +2,13 @@
 title: "2026-2607_17199-spin-valley-layer-coupling-with-dual-control-via-s"
 type: "papers"
 created: "2026-08-29T14:56:11Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:18Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2607.17199-spin-valley-layer-coupling-with-dual-control-via-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Spin-valley-layer coupling with dual control via stacking and electric field in antiferromagnetic bilayer Janus YIBr
@@ -53,5 +56,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

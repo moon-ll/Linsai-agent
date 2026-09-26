@@ -2,13 +2,13 @@
 title: "THz驱动的亚周期电子发射动力学的直接重构"
 type: "papers"
 created: "2026-09-17T04:57:00Z"
-updated: "2026-09-17T04:57:00Z"
+updated: "2026-09-26T04:58:51Z"
 tags: ["THz场电离", "亚周期动力学", "纳米针尖电子源", "CEP控制", "电子脉冲表征", "Bucksbaum-Niikura合作组"]
-related: ["强场电离", "无泵浦探测反演", "载波包络相位控制", "近场增强针尖", "阿秒电子动力学"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "无泵浦探测反演", "载波包络相位控制", "近场增强针尖", "阿秒电子动力学"]
 source_raw: "2025-2507.02397-direct-reconstruction-of-terahertz-driven-subcycle-electron.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.55
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -59,7 +59,9 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[强场电离]]
+- [[强场超快]]
 - [[无泵浦探测反演]]
 - [[载波包络相位控制]]
 - [[近场增强针尖]]

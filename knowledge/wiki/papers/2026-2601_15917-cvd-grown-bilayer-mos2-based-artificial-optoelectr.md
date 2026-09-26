@@ -2,10 +2,13 @@
 title: "2026-2601_15917-cvd-grown-bilayer-mos2-based-artificial-optoelectr"
 type: "papers"
 created: "2026-08-29T16:01:32Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:33Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2601.15917-cvd-grown-bilayer-mos2-based-artificial-optoelectr.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # CVD 生长双层 MoS₂ 光电人工突触：算术计算与图像识别应用
@@ -97,5 +100,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

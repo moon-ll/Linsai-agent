@@ -2,13 +2,13 @@
 title: "g-wave/i-wave 交变磁体中的三阶与五阶非线性自旋流及 f-wave 中的完美非互易自旋流"
 type: "papers"
 created: "2026-09-16T10:52:55Z"
-updated: "2026-09-16T10:52:55Z"
+updated: "2026-09-26T04:58:24Z"
 tags: ["交变磁体", "非线性自旋流", "对称性分析", "非互易输运", "Ezawa"]
-related: ["交变磁性", "强场光学驱动", "超快自旋流产生", "非线性霍尔效应"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性", "强场光学驱动", "强场超快", "超快自旋流产生", "非线性霍尔效应"]
 source_raw: "2024-2411.16036-third-order-and-fifth-order-nonlinear-spin-current-generatio.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.6
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -51,8 +51,11 @@ Ezawa 的这篇文章延续了他对各类对称性受限磁体中非线性输�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
 - [[交变磁性]]
 - [[强场光学驱动]]
+- [[强场超快]]
 - [[超快自旋流产生]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

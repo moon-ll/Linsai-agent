@@ -2,9 +2,9 @@
 title: "2024-2406_03567-initial-electron-thermalization-in-metals-measured-by-attose"
 type: "papers"
 created: "2026-08-29T03:06:56Z"
-updated: "2026-09-25T15:42:06Z"
+updated: "2026-09-26T04:58:13Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "瞬态吸收光谱"]
+related: ["2406.03567", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "瞬态吸收光谱"]
 source_raw: "2024-2406.03567-initial-electron-thermalization-in-metals-measured-by-attose.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,6 +186,9 @@ Trend: τ_Mg > τ_Pt > τ_Fe > τ_Co，测量值与计算值量级一致，趋�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2406.03567]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-doi-10-1073-pnas-2405837122-instantaneous-response-and-quantum-geometry-of-insulators"
 type: "papers"
 created: "2026-09-19T04:53:44Z"
-updated: "2026-09-19T04:56:17Z"
+updated: "2026-09-26T04:59:20Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2025-doi-10-1073-pnas-2405837122-instantaneous-response-and-quantum-geometry-of-insulators.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -61,4 +61,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

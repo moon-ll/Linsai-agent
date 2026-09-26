@@ -2,9 +2,9 @@
 title: "2026-2603_17329-time-resolving-the-birth-of-photoelectrons-in-stro"
 type: "papers"
 created: "2026-08-29T15:12:20Z"
-updated: "2026-09-25T15:52:17Z"
+updated: "2026-09-26T04:59:43Z"
 tags: []
-related: ["RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生"]
+related: ["2603.17329", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2603.17329-time-resolving-the-birth-of-photoelectrons-in-stro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -196,7 +196,9 @@ IAP 参数：E₀ = 0.01 或 0.015 a.u.，ω₀ = 0.88 或 1.2 a.u.，τ_E = 15�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.17329]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

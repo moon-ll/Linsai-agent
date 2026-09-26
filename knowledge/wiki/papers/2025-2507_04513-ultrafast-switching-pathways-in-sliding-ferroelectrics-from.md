@@ -2,9 +2,9 @@
 title: "滑移铁电体的超快开关路径：从第一性原理到拍赫兹逻辑（arXiv:2507.04513 精读笔记）"
 type: "papers"
 created: "2026-08-27T05:02:12Z"
-updated: "2026-08-29T10:53:39Z"
+updated: "2026-09-26T04:58:51Z"
 tags: ["sliding-ferroelectrics", "NEB", "ultrafast-switching", "coherent-phonon", "strong-field-optics", "2D-materials", "petahertz-logic"]
-related: ["MnPS3-Berry-Rashba提案", "general-berry-mnps3-rashba-20260816", "层间剪切模", "强场超快光学", "波形控制", "波形整形光场", "相干声子驱动"]
+related: ["MnPS3", "MnPS3-Berry-Rashba提案", "general-berry-mnps3-rashba-20260816", "层间剪切模", "强场超快", "强场超快光学", "波形控制", "波形整形光场", "相干声子驱动"]
 source_raw: "2025-2507.04513-ultrafast-switching-pathways-in-sliding-ferroelectrics-from.md"
 growth_stage: "seedling"
 confidence: 0.7
@@ -59,9 +59,11 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[MnPS3]]
 - [[MnPS3-Berry-Rashba提案]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[层间剪切模]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[波形控制]]
 - [[波形整形光场]]

@@ -2,9 +2,9 @@
 title: "2026-2606_16942-adiabatic-realization-of-anomalous-floquet-topological-syste"
 type: "papers"
 created: "2026-08-29T05:07:53Z"
-updated: "2026-09-25T15:43:45Z"
+updated: "2026-09-26T05:00:05Z"
 tags: []
-related: ["Adiabatic realization of anomalous Floquet topological systems", "key-transient-quantum-phase-optical-20260726"]
+related: ["2606.16942", "Adiabatic realization of anomalous Floquet topological systems", "Berry曲率", "key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2026-2606.16942-adiabatic-realization-of-anomalous-floquet-topological-syste.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -227,6 +227,9 @@ Thouless提出的拓扑电荷泵（1D绝热循环驱动产生量子化输运）�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.16942]]
 - [[Adiabatic realization of anomalous Floquet topological systems]]
+- [[Berry曲率]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

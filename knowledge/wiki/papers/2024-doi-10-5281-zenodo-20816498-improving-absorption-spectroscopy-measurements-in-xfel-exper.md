@@ -2,9 +2,9 @@
 title: "Improving absorption spectroscopy measurements in XFEL experiments using machine learning"
 type: "papers"
 created: "2026-09-09T10:52:50Z"
-updated: "2026-09-12T10:56:04Z"
+updated: "2026-09-26T04:58:29Z"
 tags: ["XFEL", "吸收光谱", "XAS", "机器学习", "单发", "ANN", "光谱诊断", "强场超快"]
-related: ["XFEL光谱诊断", "key-transient-quantum-phase-optical-20260726", "pump-probe", "入射光谱归一化", "单发X射线吸收光谱", "瞬态量子相位光学"]
+related: ["XFEL光谱诊断", "key-transient-quantum-phase-optical-20260726", "pump-probe", "入射光谱归一化", "单发X射线吸收光谱", "强场超快", "瞬态量子相位光学"]
 source_raw: "2024-doi-10-5281-zenodo-20816498-improving-absorption-spectroscopy-measurements-in-xfel-exper.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -62,5 +62,6 @@ Wang et al. (2024) 的思路是：用一个人工神经网络（ANN），从 XFE
 - [[pump-probe]]
 - [[入射光谱归一化]]
 - [[单发X射线吸收光谱]]
+- [[强场超快]]
 - [[瞬态量子相位光学]]
 <!-- /linsai-wikilinks -->

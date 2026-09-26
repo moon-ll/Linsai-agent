@@ -2,10 +2,13 @@
 title: "2026-2602_24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d"
 type: "papers"
 created: "2026-09-25T20:49:11Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:39Z"
+tags: []
+related: ["arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2026-2602.24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # CrSb 交变磁费米面的 Shubnikov–de Haas 振荡研究（68 T 脉冲磁场 + 第一性原理）
@@ -114,5 +117,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[dmft]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

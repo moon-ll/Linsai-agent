@@ -2,9 +2,9 @@
 title: "2026-2608_07305-fractional-spin-ferroelectric-and-sliding-spin-current-in-ma"
 type: "papers"
 created: "2026-08-29T13:52:36Z"
-updated: "2026-08-30T04:54:02Z"
+updated: "2026-09-26T05:00:26Z"
 tags: []
-related: ["固体高次谐波", "拓扑绝缘体"]
+related: ["固体高次谐波", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2608.07305-fractional-spin-ferroelectric-and-sliding-spin-current-in-ma.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,5 +106,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2607_25212-everything-is-a-spin-the-secret-lives-of-su-2"
 type: "papers"
 created: "2026-08-29T13:29:55Z"
-updated: "2026-09-12T04:56:01Z"
+updated: "2026-09-26T05:00:19Z"
 tags: []
-related: ["arpes", "拓扑绝缘体"]
+related: ["arpes", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2607.25212-everything-is-a-spin-the-secret-lives-of-su-2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,5 +88,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

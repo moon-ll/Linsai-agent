@@ -2,9 +2,9 @@
 title: "2021-1910_07893-observation-of-interband-collective-excitations-in-twisted-b"
 type: "papers"
 created: "2026-08-29T04:00:18Z"
-updated: "2026-09-25T15:41:49Z"
+updated: "2026-09-26T04:57:59Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["1910.07893", "2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快"]
 source_raw: "2021-1910.07893-observation-of-interband-collective-excitations-in-twisted-b.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -258,5 +258,9 @@ merged_from: ["wiki/papers/1910.07893.md", "wiki/papers/2021-1910_07893-collecti
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1910.07893]]
+- [[2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

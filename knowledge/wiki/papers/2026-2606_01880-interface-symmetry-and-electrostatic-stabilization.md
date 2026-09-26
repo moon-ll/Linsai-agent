@@ -2,9 +2,9 @@
 title: "2026-2606_01880-interface-symmetry-and-electrostatic-stabilization"
 type: "papers"
 created: "2026-08-29T17:55:38Z"
-updated: "2026-09-25T15:43:43Z"
+updated: "2026-09-26T05:00:01Z"
 tags: []
-related: []
+related: ["Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics", "强场超快"]
 source_raw: "2026-2606.01880-interface-symmetry-and-electrostatic-stabilization.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,5 +151,6 @@ Janus MoSSe/WSSe异质双层为林赛固体HHG研究提供了极具前景的新�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

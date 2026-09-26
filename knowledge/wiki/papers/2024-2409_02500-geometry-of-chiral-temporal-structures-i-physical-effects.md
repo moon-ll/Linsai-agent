@@ -2,9 +2,9 @@
 title: "Geometry of chiral temporal structures I: Physical effects — 时序手性几何在非平衡手性电子动力学中的Berry曲率可观测量"
 type: "papers"
 created: "2026-09-11T04:50:22Z"
-updated: "2026-09-11T04:53:45Z"
+updated: "2026-09-26T04:58:18Z"
 tags: ["手性电子动力学", "Berry曲率", "时序几何", "非平衡强场", "enantio-sensitive", "Ordonez-Smirnova"]
-related: ["chiral-sensitive测量", "key-transient-quantum-phase-optical-20260726", "强场超快光学", "瞬态量子相位", "非平衡Berry几何"]
+related: ["chiral-sensitive测量", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "瞬态量子相位", "非平衡Berry几何"]
 source_raw: "2024-2409.02500-geometry-of-chiral-temporal-structures-i-physical-effects.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -60,6 +60,7 @@ review_status: "pending"
 
 - [[chiral-sensitive测量]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[瞬态量子相位]]
 - [[非平衡Berry几何]]

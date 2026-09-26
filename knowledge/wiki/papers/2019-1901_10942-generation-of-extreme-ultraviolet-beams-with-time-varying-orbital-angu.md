@@ -2,9 +2,9 @@
 title: "2019-1901_10942-generation-of-extreme-ultraviolet-beams-with-time-varying-orbital-angu"
 type: "papers"
 created: "2026-09-20T12:01:09Z"
-updated: "2026-09-25T15:52:00Z"
+updated: "2026-09-26T04:57:56Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2019-1901.10942-generation-of-extreme-ultraviolet-beams-with-time-varying-orbital-angu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -54,5 +54,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

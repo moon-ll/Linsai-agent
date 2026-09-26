@@ -2,10 +2,13 @@
 title: "2025-2503_04943-revealing-quantum-geometry-in-nonlinear-quantum-materials"
 type: "papers"
 created: "2026-09-25T18:59:45Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:37Z"
+tags: []
+related: ["Revealing Quantum Geometry in Nonlinear Quantum Materials", "交变磁体"]
 source_raw: "2025-2503.04943-revealing-quantum-geometry-in-nonlinear-quantum-materials.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Revealing Quantum Geometry in Nonlinear Quantum Materials — 深度研究笔记
@@ -75,5 +78,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Revealing Quantum Geometry in Nonlinear Quantum Materials]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

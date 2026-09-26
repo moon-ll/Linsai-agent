@@ -2,9 +2,9 @@
 title: "2026-260807374-type-ii-mirror-chern-insulator-in-altermagnet"
 type: "papers"
 created: "2026-08-29T12:36:15Z"
-updated: "2026-09-12T04:56:02Z"
+updated: "2026-09-26T05:00:22Z"
 tags: []
-related: ["arpes", "拓扑绝缘体"]
+related: ["arpes", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-260807374-type-ii-mirror-chern-insulator-in-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,5 +95,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

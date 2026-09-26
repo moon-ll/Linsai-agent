@@ -1,4 +1,4 @@
-# Skill 架构迭代规划（v7.0.0）
+# Skill 架构（v7.0.0 落地 / v7.0.4 as-built 刷新）
 
 > 2026-09-25 用户裁决：项目从"prompt 驱动"迁移为"skill 驱动"运转。核心目标：产出高质量课题。
 > 人工处理（用户指令/评审团）只作兜底，能力沉淀进 skill 让自动链路自主达到质量。
@@ -52,14 +52,40 @@ skill 层（单一真相源）      .hermes/skills/<name>/SKILL.md
 - 旧 `skills/` 会话技能与 skill_manager 机制不动
 - nsfc-standards.json 只保留量化参数，文字规范逐步迁走（本轮迁写作规范条目）
 
-## 六、验收标准
+## 六、验收标准（v7.0.4 as-built 复核）
 
-- [ ] 5 个 SKILL.md 落位 `.hermes/skills/`，hermes agent 会话可自动发现
-- [ ] optimize/executor/hermes_pipeline/idea_generator 的知识型 prompt 改为 skill 加载，行为等价（回归测试全绿）
-- [ ] 三处写作纪律真相源收敛为一处（skill 引用 standards 量化参数）
-- [ ] research-proposal skill 含可操作性标准，writer 写方案时强制过"操作性五问"
-- [ ] 全量回归测试通过 + 新增 skill 加载测试
-- [ ] CHANGELOG + VERSION v7.0.0 + git 提交
+- [x] 5 个 SKILL.md 落位 `.hermes/skills/`，hermes agent 会话可自动发现
+- [x] optimize/executor/hermes_pipeline/idea_generator 的知识型 prompt 改为 skill 加载，行为等价（回归测试全绿）
+- [x] 三处写作纪律真相源收敛为一处——**v7.0.4 完成**：nsfc-standards.json
+  `writing_style_rules` 收缩为指针 + anti_ai_patterns 量化阈值（文字规范
+  唯一真相源 = nsfc-writing skill 二/四/八节）；optimize 内联重复块删除
+- [x] research-proposal skill 含可操作性标准，writer 写方案时强制过"操作性五问"
+- [x] 全量回归测试通过 + 新增 skill 加载测试
+- [x] CHANGELOG + VERSION v7.0.0 + git 提交
+
+## 八、v7.0.4 一致性审计修复（as-built 补记）
+
+架构一致性审计（2026-09-26）发现并修复：
+
+1. **绑定表归位**：阶段→skill 静态绑定表从 `hermes_pipeline.STAGE_SKILLS`
+   迁至 `skill_loader.PIPELINE_STAGE_SKILLS`（本文档 §四.1 的架构声明
+   成立）；hermes_pipeline 经 `get_stage_skills()` 消费。
+2. **消费方扩充**（skill 有节无消费方修复）：
+   - `adversarial/monitor.py` → quality-review 二/四节（串通检测+评审纪律）
+   - `panel_review.py` → reviewer 角色注 quality-review 一/四节、critic
+     角色注 nsfc-writing 十节（评审团与常规链路共用真相源）
+   - `kb_distill.py` → literature-reading 二/四节（五要素蒸馏标准；skill
+     二节措辞已与 kb_distill 实际契约对齐——审计发现收编时五要素名称走样）
+3. **真相源收敛**：nsfc-standards.json `writing_style_rules` 文字条目
+   （core/must/forbidden）删除，改 `_source` 指针指向 skill；anti_ai_patterns
+   量化阈值保留（程序化指读）。optimize 三处指读行同步改向。
+4. **冗余清理**：optimize.py 叙述式首句/references·full_review 旧全量
+   规则/内容边界红线三处内联删除（skill 六节为唯一来源）；休眠的
+   docs/prompts/（4 个无代码引用 txt）归档至 docs/archive/prompts/。
+5. **观测补口**：/api/skills 列表附管线 5 skill 只读条目（type=pipeline）。
+6. **已知边界（保留）**：weekend_pipeline `_llm_json` 通道的六模块指令
+   仍内联（§五既有豁免，下轮改造）；method-manual 二/三节（判据口径/
+   参数溯源）无代码注入，靠 agent 会话自读（可接受）。
 
 ## 七、执行顺序
 

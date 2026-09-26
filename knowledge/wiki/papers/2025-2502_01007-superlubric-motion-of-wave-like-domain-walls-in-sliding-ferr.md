@@ -2,9 +2,9 @@
 title: "Sliding Ferroelectrics 中波状畴壁的超润滑运动"
 type: "papers"
 created: "2026-09-21T10:53:11Z"
-updated: "2026-09-25T15:42:25Z"
+updated: "2026-09-26T04:58:34Z"
 tags: ["sliding-ferroelectric", "h-BN", "domain-wall", "superlubricity", "2D-materials", "ultrafast-switching"]
-related: ["Born effective charge", "sliding ferroelectricity", "symmetry-breaking interface", "wave-like domain walls"]
+related: ["2502.01007", "Born effective charge", "MnPS3", "general-berry-mnps3-rashba-20260816", "sliding ferroelectricity", "symmetry-breaking interface", "wave-like domain walls", "强场超快"]
 source_raw: "2025-2502.01007-superlubric-motion-of-wave-like-domain-walls-in-sliding-ferr.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -100,8 +100,12 @@ merged_from: ["wiki/papers/2502.01007.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2502.01007]]
 - [[Born effective charge]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[sliding ferroelectricity]]
 - [[symmetry-breaking interface]]
 - [[wave-like domain walls]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

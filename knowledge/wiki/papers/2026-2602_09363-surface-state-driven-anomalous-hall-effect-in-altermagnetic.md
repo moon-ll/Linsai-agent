@@ -2,9 +2,9 @@
 title: "Surface-State-Driven Anomalous Hall Effect in Altermagnetic MnTe Films"
 type: "papers"
 created: "2026-09-22T04:51:21Z"
-updated: "2026-09-25T15:54:03Z"
+updated: "2026-09-26T04:59:35Z"
 tags: ["交变磁体", "MnTe", "anomalous-Hall-effect", "surface-states", "condensed-matter", "强场超快-候选"]
-related: ["MnTe", "alternagnetism", "anomalous Hall effect", "surface states", "ultrafast spin dynamics"]
+related: ["MnTe", "alternagnetism", "anomalous Hall effect", "surface states", "ultrafast spin dynamics", "强场超快"]
 source_raw: "2026-2602.09363-surface-state-driven-anomalous-hall-effect-in-altermagnetic.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -65,4 +65,5 @@ review_status: "pending"
 - [[anomalous Hall effect]]
 - [[surface states]]
 - [[ultrafast spin dynamics]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

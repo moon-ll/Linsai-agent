@@ -1261,8 +1261,7 @@ class OptimizeMixin:
             f"  - programmatic_checks（程序化检测规则和表达质量天花板）\n"
             f"  - overall_review_requirements（整体评审要求，含防跑偏规则）\n"
             f"  - project_types.{project_type} 的评审标准与权重\n"
-            f"  - general_principles.writing_style_rules（叙述式写作规则）\n  - general_principles.scope_exclusion（范围排除：研究基础/工作条件/团队/经费不撰写不评审）\n"
-            f"  - general_principles.writing_style_rules.anti_ai_patterns（去AI味清单）\n"
+            f"  - general_principles.writing_style_rules.anti_ai_patterns（去AI味量化阈值，文字规范见 prompt 内 skill 注入块）\n  - general_principles.scope_exclusion（范围排除：研究基础/工作条件/团队/经费不撰写不评审）\n"
             f"  - general_principles.indicator_red_lines（P0指标红线）\n"
             f"  - general_principles.scoring_rubric（评分档位标准，必须逐条对照打分）\n"
             f"  - reference_materials.style_benchmark（范本写作标杆摘要）\n"
@@ -1996,11 +1995,12 @@ class OptimizeMixin:
         # v7.0.0: writer 侧写作风格知识（叙述式规则/去AI味/指标红线）已收敛
         # 至 .hermes/skills/nsfc-writing/SKILL.md 二/三/四/八节，经
         # _load_nsfc_writing_skill_text('writer') 在 prompt 拼接处注入。
-        # 此处只保留范本阅读指引与修复优先级编排指令。
+        # v7.0.4: 首句叙述式总纲与 skill 四节重复，删除（单一真相源）；
+        # 范本定位按 v7.0.2 用户裁决对齐——范本是语体参考，不锚定内容深度。
         narrative_requirement = (
-            "\n【写作风格要求（必须遵守，对照范本 references/nsfc-templates/）】\n"
-            "申请书必须是连贯的叙述/论述式研究故事，不是知识整理或文献罗列。\n"
-            "撰写/修改前请先阅读范本文件，以范本的语体风格和论证密度为标杆。\n"
+            "\n【写作风格要求（对照范本 references/nsfc-templates/，详见 prompt 内 skill 注入块）】\n"
+            "撰写/修改前请先阅读范本文件，以范本为语体参考（深度不锚定范本，"
+            "操作细节不因范本未写而省略）。\n"
             "方法学手册才是细节（公式/参数表/步骤）的归属地，申请书重思路重论证。\n"
             "如果评审报告已指出 narrative/anti-AI 问题，必须优先重写为连贯叙述。\n"
         )
@@ -2064,6 +2064,9 @@ class OptimizeMixin:
         # v7.0.0: 文件纯净性红线与内容边界已收敛至 nsfc-writing skill
         # 六节（含 references/full_review 专属子条），内容质量纪律收敛至
         # 七节。代码只保留章节裁剪提示（专属条目对应轮高亮）。
+        # v7.0.4: 删除与 skill 六节逐条重复的旧全量内联（references/
+        # full_review 迁移规则、内容边界红线——审计发现注释声称已收敛
+        # 但代码仍内联全文，三写冗余）。
         _purity_rules = _load_nsfc_writing_skill_text('purity')
         if _eff_section == "references":
             _purity_rules += (
@@ -2075,27 +2078,6 @@ class OptimizeMixin:
                 "\n■ 本轮为 full_review 轮：skill 六节第 4 条（full_review "
                 "专属）为本轮重点，骨架 ≤3000 字。\n"
             )
-        if _eff_section == "references":
-            _purity_rules += (
-                "- references.md 只写正文内容：文献条目、条目内挂钩注释、章节"
-                "正文。此前轮次写入的 §D 映射表/§E 核实声明/§F 闭环日志如仍在，"
-                "请在本轮修订时迁移至 05_review/ 并从章节文件删除。\n"
-            )
-        if _eff_section == "full_review":
-            _purity_rules += (
-                "- full_review.md 只写全文逻辑骨架（≤3000 字），严禁把逐项"
-                "对照表、处置记录、轮次说明写入该文件（v6.9.53）。\n"
-            )
-        _purity_rules += (
-            "- 内容边界（v6.9.62，用户裁决；v6.9.89 扩展）：申请书聚焦研究"
-            "思路与研究内容，严禁撰写研究基础/实验平台条件/设备参数/合作"
-            "声明/经费概算/劳务与人员费/知识产权分割协议等内容——系统"
-            "不掌握申请人的真实平台、合作与预算信息，此类内容写入必是虚构，"
-            "必须由申请人本人按实际情况补充。已有此类内容会被孤儿章节"
-            "守卫迁出存档（09-03 实证：qg scheme §9 经费概算整节已程序化"
-            "剥离存档）。\n"
-            "\n"
-        )
 
         prompt = (
             f"请根据对抗评审意见优化申请书。\n\n"
@@ -2106,7 +2088,7 @@ class OptimizeMixin:
             f"【质量标准】请读取 {standards_path}，重点关注：\n"
             f"  - section_standards（每个 section 的详细撰写要求，必须逐条对标）\n"
             f"  - programmatic_checks（程序化检测规则，了解哪些模式会被扣分）\n"
-            f"  - writing_style_rules + anti_ai_patterns（写作风格与去AI味）\n"
+            f"  - writing_style_rules.anti_ai_patterns（去AI味量化阈值；文字规范见 prompt 内 skill 注入块）\n"
             f"  - indicator_red_lines（指标红线）\n"
             f"  - content_boundaries（内容边界）\n"
             f"  - general_principles.scoring_rubric（评分档位标准，写作时对标目标档位≥0.9）\n"

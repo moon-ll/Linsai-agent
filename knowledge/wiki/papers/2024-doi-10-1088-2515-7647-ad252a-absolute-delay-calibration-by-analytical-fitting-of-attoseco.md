@@ -2,9 +2,9 @@
 title: "阿秒条纹测量的解析拟合绝对时延校准"
 type: "papers"
 created: "2026-09-17T10:53:44Z"
-updated: "2026-09-17T10:54:50Z"
+updated: "2026-09-26T04:58:29Z"
 tags: ["阿秒科学", "条纹测量", "时延校准", "泵浦-探测", "强场超快"]
-related: ["COLTRIMS", "absolute-delay-calibration", "attosecond-streaking", "pump-probe", "pump-probe-timining", "rACE"]
+related: ["COLTRIMS", "absolute-delay-calibration", "attosecond-streaking", "key-transient-quantum-phase-optical-20260726", "pump-probe", "pump-probe-timining", "rACE", "强场超快"]
 source_raw: "2024-doi-10-1088-2515-7647-ad252a-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -63,7 +63,9 @@ review_status: "pending"
 - [[COLTRIMS]]
 - [[absolute-delay-calibration]]
 - [[attosecond-streaking]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[pump-probe]]
 - [[pump-probe-timining]]
 - [[rACE]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

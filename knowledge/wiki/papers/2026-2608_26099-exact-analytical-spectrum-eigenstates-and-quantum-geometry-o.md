@@ -2,9 +2,9 @@
 title: "2026-2608_26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o"
 type: "papers"
 created: "2026-09-18T05:03:35Z"
-updated: "2026-09-25T15:44:06Z"
+updated: "2026-09-26T05:00:34Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726"]
+related: ["2608.26099", "Berry曲率", "general-quantum-geometry-inversion-20260726", "量子几何反演"]
 source_raw: "2026-2608.26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,5 +117,8 @@ Memory is full — I'll skip the memory write since the structured notes are the
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.26099]]
+- [[Berry曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

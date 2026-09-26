@@ -2,9 +2,9 @@
 title: "2025-2504_18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte"
 type: "papers"
 created: "2026-09-18T04:59:27Z"
-updated: "2026-09-18T05:03:46Z"
+updated: "2026-09-26T04:58:42Z"
 tags: []
-related: ["arpes"]
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2504.18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,5 +64,9 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[MnPS3]]
 - [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

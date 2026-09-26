@@ -2,10 +2,13 @@
 title: "2025-2506_19286-effect-of-berry-connection-on-attosecond-transient-absorptio"
 type: "papers"
 created: "2026-09-25T20:56:27Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:49Z"
+tags: []
+related: ["key-transient-quantum-phase-optical-20260726", "交变磁体", "瞬态吸收光谱"]
 source_raw: "2025-2506.19286-effect-of-berry-connection-on-attosecond-transient-absorptio.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Berry 联络对有质量石墨烯阿秒瞬态吸收光谱的影响
@@ -77,5 +80,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[交变磁体]]
+- [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

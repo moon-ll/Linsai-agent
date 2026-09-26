@@ -2,10 +2,13 @@
 title: "2026-s41566-026-01936-w-attosecond-tuning-of-coherent-electron-dynamics-in-doped-sem"
 type: "papers"
 created: "2026-09-25T18:32:51Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:42Z"
+tags: []
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2026-s41566-026-01936-w-attosecond-tuning-of-coherent-electron-dynamics-in-doped-sem.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -60,5 +63,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

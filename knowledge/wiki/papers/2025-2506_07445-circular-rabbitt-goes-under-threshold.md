@@ -2,9 +2,9 @@
 title: "2025-2506_07445-circular-rabbitt-goes-under-threshold"
 type: "papers"
 created: "2026-08-29T10:44:40Z"
-updated: "2026-08-29T10:53:39Z"
+updated: "2026-09-26T04:58:47Z"
 tags: []
-related: ["RABBITT", "高次谐波产生"]
+related: ["Berry曲率", "RABBITT", "高次谐波产生"]
 source_raw: "2025-2506.07445-circular-rabbitt-goes-under-threshold.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,6 +163,7 @@ cuRABBITT+彩虹分析实现在扩展光电子能量范围（~0-15 eV）内的�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[RABBITT]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

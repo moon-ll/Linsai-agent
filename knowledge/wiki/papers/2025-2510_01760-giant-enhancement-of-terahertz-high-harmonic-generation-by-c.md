@@ -2,9 +2,9 @@
 title: "2025-2510_01760-giant-enhancement-of-terahertz-high-harmonic-generation-by-c"
 type: "papers"
 created: "2026-08-29T06:13:48Z"
-updated: "2026-09-25T15:52:12Z"
+updated: "2026-09-26T04:59:05Z"
 tags: []
-related: ["三步模型", "拓扑绝缘体", "高次谐波产生"]
+related: ["2510.01760", "general-ssh-weyl-20260920", "三步模型", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.01760-giant-enhancement-of-terahertz-high-harmonic-generation-by-c.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,7 +140,11 @@ merged_from: ["wiki/papers/2510.01760.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.01760]]
+- [[general-ssh-weyl-20260920]]
 - [[三步模型]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2504_12298-projectively-implemented-altermagnetism-in-an-exactly-solvab"
 type: "papers"
 created: "2026-08-30T04:52:46Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:41Z"
+tags: []
+related: ["交变磁体"]
 source_raw: "2025-2504.12298-projectively-implemented-altermagnetism-in-an-exactly-solvab.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 可严格求解量子自旋液体中投影实现的交变磁性：分数化"大自旋劈裂对称补偿磁体"新机理
@@ -39,5 +42,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

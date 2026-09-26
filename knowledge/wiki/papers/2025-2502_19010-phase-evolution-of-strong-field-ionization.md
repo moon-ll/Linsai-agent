@@ -2,9 +2,9 @@
 title: "2025-2502_19010-phase-evolution-of-strong-field-ionization"
 type: "papers"
 created: "2026-08-29T11:38:03Z"
-updated: "2026-09-25T15:42:28Z"
+updated: "2026-09-26T04:58:36Z"
 tags: []
-related: ["RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱"]
+related: ["2502.19010", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱"]
 source_raw: "2025-2502.19010-phase-evolution-of-strong-field-ionization.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -175,6 +175,7 @@ d(τ) = z_ION(τ)e^(iφ_ION) + z_E1(τ)e^(iφ_E1) + z_E2(τ)e^(iφ_E2)
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2502.19010]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
 - [[相位匹配]]

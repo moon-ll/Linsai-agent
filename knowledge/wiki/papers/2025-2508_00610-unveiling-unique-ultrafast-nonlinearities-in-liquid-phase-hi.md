@@ -2,9 +2,9 @@
 title: "2025-2508_00610-unveiling-unique-ultrafast-nonlinearities-in-liquid-phase-hi"
 type: "papers"
 created: "2026-09-18T05:00:36Z"
-updated: "2026-09-18T05:03:47Z"
+updated: "2026-09-26T04:58:55Z"
 tags: []
-related: ["相位匹配", "高次谐波产生"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2508.00610-unveiling-unique-ultrafast-nonlinearities-in-liquid-phase-hi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -61,6 +61,9 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

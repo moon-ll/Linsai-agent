@@ -2,9 +2,9 @@
 title: "2026-2607_29372-near-single-cycle-pulse-generation-using-a-cascade"
 type: "papers"
 created: "2026-08-29T12:55:00Z"
-updated: "2026-09-25T15:52:20Z"
+updated: "2026-09-26T05:00:21Z"
 tags: []
-related: ["FROG", "高次谐波产生"]
+related: ["FROG", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.29372-near-single-cycle-pulse-generation-using-a-cascade.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,4 +102,5 @@ digest_level: "fulltext"
 
 - [[FROG]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

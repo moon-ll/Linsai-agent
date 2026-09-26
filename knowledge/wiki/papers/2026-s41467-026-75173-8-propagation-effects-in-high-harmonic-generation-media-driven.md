@@ -2,10 +2,13 @@
 title: "2026-s41467-026-75173-8-propagation-effects-in-high-harmonic-generation-media-driven"
 type: "papers"
 created: "2026-09-25T18:38:48Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:41Z"
+tags: []
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-s41467-026-75173-8-propagation-effects-in-high-harmonic-generation-media-driven.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -61,5 +64,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

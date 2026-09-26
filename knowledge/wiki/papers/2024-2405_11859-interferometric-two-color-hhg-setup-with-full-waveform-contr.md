@@ -2,9 +2,9 @@
 title: "2024-2405_11859-interferometric-two-color-hhg-setup-with-full-waveform-contr"
 type: "papers"
 created: "2026-09-19T04:54:54Z"
-updated: "2026-09-25T15:42:04Z"
+updated: "2026-09-26T04:58:12Z"
 tags: []
-related: ["Corkum", "general-quantum-geometry-inversion-20260726", "三步模型", "波形控制", "相位匹配", "高次谐波产生"]
+related: ["2405.11859", "Corkum", "general-quantum-geometry-inversion-20260726", "三步模型", "强场超快", "波形控制", "相位匹配", "量子几何反演", "高次谐波产生"]
 source_raw: "2024-2405.11859-interferometric-two-color-hhg-setup-with-full-waveform-contr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,10 +114,13 @@ merged_from: ["wiki/papers/2405.11859.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2405.11859]]
 - [[Corkum]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
+- [[强场超快]]
 - [[波形控制]]
 - [[相位匹配]]
+- [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

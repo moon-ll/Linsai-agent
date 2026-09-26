@@ -2,13 +2,13 @@
 title: "Exciton Polariton-Polariton Interactions in Transition-Metal Dichalcogenides"
 type: "papers"
 created: "2026-09-25T04:50:26Z"
-updated: "2026-09-25T04:50:26Z"
+updated: "2026-09-26T04:59:44Z"
 tags: ["TMDC", "MoS2", "极化激元", "多体理论", "强关联", "deepxiv-论文库"]
-related: ["Coulomb交换", "偶极-偶极相互作用", "同质双层", "多体Hartree-Fock", "激子-极化激元耦合", "电场可调谐"]
+related: ["Coulomb交换", "general-mos2-20260905", "偶极-偶极相互作用", "同质双层", "多体Hartree-Fock", "强场超快", "激子-极化激元耦合", "电场可调谐"]
 source_raw: "2026-2603.28409-exciton-polariton-polariton-interactions-in-transition-metal.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.65
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -58,9 +58,11 @@ review_status: "pending"
 ## 关联概念
 
 - [[Coulomb交换]]
+- [[general-mos2-20260905]]
 - [[偶极-偶极相互作用]]
 - [[同质双层]]
 - [[多体Hartree-Fock]]
+- [[强场超快]]
 - [[激子-极化激元耦合]]
 - [[电场可调谐]]
 <!-- /linsai-wikilinks -->

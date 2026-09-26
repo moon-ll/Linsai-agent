@@ -2,9 +2,9 @@
 title: "2026-2602_09738-high-harmonic-spin-and-charge-pumping-in-altermagnets"
 type: "papers"
 created: "2026-08-29T02:39:43Z"
-updated: "2026-09-25T15:43:17Z"
+updated: "2026-09-26T04:59:35Z"
 tags: []
-related: []
+related: ["2602.09738", "Berry曲率", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2602.09738-high-harmonic-spin-and-charge-pumping-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -156,5 +156,12 @@ DC自旋流分量随交变磁体参数 γ_J 增加而显著增强（在低J区�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2602.09738]]
+- [[Berry曲率]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[三步模型]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

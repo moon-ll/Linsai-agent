@@ -2,10 +2,13 @@
 title: "2025-2508_01584-twistronics-and-moiré-superlattice-physics-in-2d-transition"
 type: "papers"
 created: "2026-09-25T20:42:30Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:55Z"
+tags: []
+related: ["general-mos2-20260905", "强场超快"]
 source_raw: "2025-2508.01584-twistronics-and-moiré-superlattice-physics-in-2d-transition.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Twistronics 与二维过渡金属硫族化合物莫尔超晶格物理（Zhai, Yu, Yao 2025 综述）
@@ -77,5 +80,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-mos2-20260905]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

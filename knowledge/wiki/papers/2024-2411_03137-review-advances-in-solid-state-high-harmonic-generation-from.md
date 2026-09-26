@@ -2,9 +2,9 @@
 title: "2024-2411_03137-review-advances-in-solid-state-high-harmonic-generation-from"
 type: "papers"
 created: "2026-08-29T08:28:07Z"
-updated: "2026-08-29T10:53:37Z"
+updated: "2026-09-26T04:58:23Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
 source_raw: "2024-2411.03137-review-advances-in-solid-state-high-harmonic-generation-from.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -32,5 +32,6 @@ digest_level: "fulltext"
 
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

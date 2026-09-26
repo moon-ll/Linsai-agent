@@ -2,9 +2,9 @@
 title: "Ultra-stable and versatile high-energy resolution setup for attosecond photoelectron spectroscopy"
 type: "papers"
 created: "2026-09-17T10:52:11Z"
-updated: "2026-09-25T15:41:52Z"
+updated: "2026-09-26T04:58:02Z"
 tags: ["阿秒科学", "泵浦-探测", "主动稳定", "光电子能谱", "强场超快"]
-related: ["FROG", "Mach-Zehnder active stabilization", "RABBITT", "VMI", "attosecond photoelectron spectroscopy", "key-transient-quantum-phase-optical-20260726", "pump-probe", "pump-probe delay stability", "阿秒瞬态吸收", "高次谐波", "高次谐波产生"]
+related: ["2301.08919", "FROG", "Mach-Zehnder active stabilization", "RABBITT", "VMI", "attosecond photoelectron spectroscopy", "key-transient-quantum-phase-optical-20260726", "pump-probe", "pump-probe delay stability", "强场超快", "阿秒瞬态吸收", "高次谐波", "高次谐波产生"]
 source_raw: "2023-2301.08919-ultra-stable-and-versatile-high-energy-resolution-setup-for.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -162,6 +162,7 @@ merged_from: ["wiki/papers/2301.08919.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2301.08919]]
 - [[FROG]]
 - [[Mach-Zehnder active stabilization]]
 - [[RABBITT]]
@@ -170,6 +171,7 @@ merged_from: ["wiki/papers/2301.08919.md"]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[pump-probe]]
 - [[pump-probe delay stability]]
+- [[强场超快]]
 - [[阿秒瞬态吸收]]
 - [[高次谐波]]
 - [[高次谐波产生]]

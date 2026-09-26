@@ -2,9 +2,9 @@
 title: "V合金化MoTe2的应变/电场可调谷极化：面向谷电子学应用的第一性原理研究"
 type: "papers"
 created: "2026-09-22T10:54:19Z"
-updated: "2026-09-22T10:54:41Z"
+updated: "2026-09-26T05:00:01Z"
 tags: ["谷电子学", "TMD", "MoTe2", "磁性合金", "DFT", "强场调控", "HHG候选体系"]
-related: ["arpes", "二维材料HHG", "光场调控", "时间反演对称破缺", "能谷极化", "自旋-轨道耦合"]
+related: ["arpes", "二维材料HHG", "光场调控", "强场超快", "时间反演对称破缺", "能谷极化", "自旋-轨道耦合"]
 source_raw: "2026-260619954-strain-and-electric-field-tunable-valley-pola.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -77,6 +77,7 @@ review_status: "pending"
 - [[arpes]]
 - [[二维材料HHG]]
 - [[光场调控]]
+- [[强场超快]]
 - [[时间反演对称破缺]]
 - [[能谷极化]]
 - [[自旋-轨道耦合]]

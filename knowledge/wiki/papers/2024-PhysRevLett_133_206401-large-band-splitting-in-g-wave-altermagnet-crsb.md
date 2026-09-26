@@ -2,9 +2,9 @@
 title: "Large Band Splitting in g-Wave Altermagnet CrSb"
 type: "papers"
 created: "2026-09-16T10:53:18Z"
-updated: "2026-09-25T15:53:55Z"
+updated: "2026-09-26T04:58:28Z"
 tags: ["交变磁体", "g-wave", "CrSb", "spin-splitting", "ARPES", "DFT", "狄拉克点", "强场超快", "ultrafast-readout"]
-related: ["altermagnetism", "arpes", "g-wave对称性", "k空间狄拉克点", "spin-splitting", "strong-field-driven-spin-dynamics", "time-resolved-ARPES", "奈尔温度"]
+related: ["altermagnetism", "arpes", "g-wave对称性", "general-order-parameter-ultrafast-readout-20260727", "k空间狄拉克点", "spin-splitting", "strong-field-driven-spin-dynamics", "time-resolved-ARPES", "交变磁体", "奈尔温度", "强场超快"]
 source_raw: "2024-PhysRevLett.133.206401-large-band-splitting-in-g-wave-altermagnet-crsb.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -62,9 +62,12 @@ review_status: "pending"
 - [[altermagnetism]]
 - [[arpes]]
 - [[g-wave对称性]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[k空间狄拉克点]]
 - [[spin-splitting]]
 - [[strong-field-driven-spin-dynamics]]
 - [[time-resolved-ARPES]]
+- [[交变磁体]]
 - [[奈尔温度]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

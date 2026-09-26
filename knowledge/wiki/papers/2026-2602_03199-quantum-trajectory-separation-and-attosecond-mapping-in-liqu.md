@@ -2,9 +2,9 @@
 title: "液态高次谐波中的量子轨迹分离与阿秒映射"
 type: "papers"
 created: "2026-09-06T12:05:36Z"
-updated: "2026-09-12T04:55:58Z"
+updated: "2026-09-26T04:59:34Z"
 tags: ["高次谐波", "液态HHG", "量子轨迹", "阿秒光谱", "强场超快"]
-related: ["general-quantum-geometry-inversion-20260726", "液体电子动力学", "液态高次谐波产生", "相位匹配", "短长轨迹分离", "阿秒泵浦-探测", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "液体电子动力学", "液态高次谐波产生", "相位匹配", "短长轨迹分离", "量子几何反演", "阿秒泵浦-探测", "高次谐波产生"]
 source_raw: "2026-2602.03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -57,10 +57,12 @@ review_status: "pending"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[液体电子动力学]]
 - [[液态高次谐波产生]]
 - [[相位匹配]]
 - [[短长轨迹分离]]
+- [[量子几何反演]]
 - [[阿秒泵浦-探测]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

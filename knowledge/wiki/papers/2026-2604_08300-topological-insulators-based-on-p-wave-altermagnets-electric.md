@@ -2,9 +2,9 @@
 title: "2026-2604_08300-topological-insulators-based-on-p-wave-altermagnets-electric"
 type: "papers"
 created: "2026-09-18T04:56:05Z"
-updated: "2026-09-18T05:03:48Z"
+updated: "2026-09-26T04:59:47Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2604.08300-topological-insulators-based-on-p-wave-altermagnets-electric.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,5 +60,9 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

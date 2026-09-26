@@ -2,9 +2,9 @@
 title: "2023-2309_01021-higher-harmonic-generation-in-the-driven-mott-hubbard-model"
 type: "papers"
 created: "2026-08-29T05:11:51Z"
-updated: "2026-09-25T15:52:03Z"
+updated: "2026-09-26T04:58:04Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "拓扑绝缘体", "高次谐波产生"]
+related: ["2309.01021", "dmft", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.01021-higher-harmonic-generation-in-the-driven-mott-hubbard-model.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -218,7 +218,12 @@ $$J(t) \approx 1.4\,\sqrt{\frac{U}{2T}\left(\frac{nqE_0\ell}{U}\right)^n \frac{1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2309.01021]]
+- [[dmft]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

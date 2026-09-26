@@ -2,9 +2,9 @@
 title: "Tensor-network方法用于实空间超莫尔激子"
 type: "papers"
 created: "2026-09-13T12:02:36Z"
-updated: "2026-09-25T15:43:21Z"
+updated: "2026-09-26T04:59:40Z"
 tags: ["张量网络", "Bethe-Salpeter", "莫尔激子", "强场超快", "多体方法", "实空间方法"]
-related: ["Hilbert空间截断", "general-moire-strong-field-probe-20260726", "tensor-network-强场关联", "激子谱函数", "超莫尔超晶格"]
+related: ["2603.02011", "Hilbert空间截断", "general-moire-strong-field-probe-20260726", "tensor-network-强场关联", "强场超快", "激子谱函数", "超莫尔超晶格"]
 source_raw: "2026-2603.02011-tensor-network-methodology-for-real-space-super-moiré-excito.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -180,9 +180,11 @@ $$H = -\sum t_\alpha (c^\dagger_{i,\alpha} c_{i+1,\alpha} + h.c.) + \sum U_i n_{
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.02011]]
 - [[Hilbert空间截断]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[tensor-network-强场关联]]
+- [[强场超快]]
 - [[激子谱函数]]
 - [[超莫尔超晶格]]
 <!-- /linsai-wikilinks -->

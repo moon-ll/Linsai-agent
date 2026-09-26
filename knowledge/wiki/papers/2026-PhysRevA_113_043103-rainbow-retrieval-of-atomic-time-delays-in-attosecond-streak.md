@@ -2,13 +2,13 @@
 title: "Rainbow retrieval of atomic time delays in attosecond streaking"
 type: "papers"
 created: "2026-09-22T04:54:51Z"
-updated: "2026-09-22T04:54:51Z"
+updated: "2026-09-26T05:00:40Z"
 tags: ["attosecond-streaking", "atomic-time-delay", "photoionization-phase", "Cooper-minimum", "shape-resonance", "rainbow-retrieval", "XUV-IR"]
-related: ["Wigner delay", "attosecond transient absorption", "multi-channel retrieval", "streaking spectrogram", "strong-field recapture"]
+related: ["Wigner delay", "attosecond transient absorption", "multi-channel retrieval", "streaking spectrogram", "strong-field recapture", "强场超快"]
 source_raw: "2026-PhysRevA.113.043103-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -62,4 +62,5 @@ review_status: "pending"
 - [[multi-channel retrieval]]
 - [[streaking spectrogram]]
 - [[strong-field recapture]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,13 +2,13 @@
 title: "Rational Control of Magnonic and Electronic Band Splittings — MnF2 中声子-磁振子耦合的理性调控"
 type: "papers"
 created: "2026-09-21T10:51:42Z"
-updated: "2026-09-21T10:51:42Z"
+updated: "2026-09-26T04:58:25Z"
 tags: ["MnF2", "声子-磁振子耦合", "反铁磁", "相干声子", "THz 驱动", "band-splitting", "强场超快"]
-related: ["Berry 曲率", "MnPS3", "Rashba 效应", "反铁磁自旋动力学", "相干声子驱动", "非热力学磁态调控"]
+related: ["Berry 曲率", "MnPS3", "Rashba 效应", "general-berry-mnps3-rashba-20260816", "反铁磁自旋动力学", "强场超快", "相干声子驱动", "非热力学磁态调控"]
 source_raw: "2024-2412.04934-rational-control-of-magnonic-and-electronic-band-splittings.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.6
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -60,7 +60,9 @@ review_status: "pending"
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[Rashba 效应]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[反铁磁自旋动力学]]
+- [[强场超快]]
 - [[相干声子驱动]]
 - [[非热力学磁态调控]]
 <!-- /linsai-wikilinks -->

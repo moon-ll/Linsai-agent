@@ -2,10 +2,13 @@
 title: "2026-2604_26871-ballistic-exciton-flow-driven-by-intertwined-exciton-electro"
 type: "papers"
 created: "2026-09-25T20:08:18Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:52Z"
+tags: []
+related: ["Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice", "强场超快"]
 source_raw: "2026-2604.26871-ballistic-exciton-flow-driven-by-intertwined-exciton-electro.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice
@@ -87,5 +90,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

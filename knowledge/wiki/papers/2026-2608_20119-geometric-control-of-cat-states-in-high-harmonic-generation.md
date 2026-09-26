@@ -2,10 +2,13 @@
 title: "2026-2608_20119-geometric-control-of-cat-states-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-25T20:11:34Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:33Z"
+tags: []
+related: ["general-quantum-geometry-inversion-20260726", "key-transient-quantum-phase-optical-20260726", "三步模型", "强场超快", "相位匹配"]
 source_raw: "2026-2608.20119-geometric-control-of-cat-states-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Geometric Control of Cat States in High Harmonic Generation
@@ -83,5 +86,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-quantum-geometry-inversion-20260726]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[三步模型]]
+- [[强场超快]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2605_14248-strong-electron-correlations-and-ligand-hybridization-for-al"
 type: "papers"
 created: "2026-08-29T07:58:23Z"
-updated: "2026-09-12T04:55:59Z"
+updated: "2026-09-26T04:59:55Z"
 tags: []
-related: ["arpes"]
+related: ["arpes", "dmft", "交变磁体", "强场超快"]
 source_raw: "2026-2605.14248-strong-electron-correlations-and-ligand-hybridization-for-al.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -58,4 +58,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[dmft]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

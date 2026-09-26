@@ -2,9 +2,9 @@
 title: "2025-2509_12483-benchmarking-physics-informed-neural-networks-and-boundary-e"
 type: "papers"
 created: "2026-09-19T04:50:44Z"
-updated: "2026-09-19T04:56:17Z"
+updated: "2026-09-26T04:59:01Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "物理信息神经网络（PINN）"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "物理信息神经网络（PINN）", "量子几何反演"]
 source_raw: "2025-2509.12483-benchmarking-physics-informed-neural-networks-and-boundary-e.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -67,5 +67,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[物理信息神经网络（PINN）]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

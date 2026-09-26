@@ -2,9 +2,9 @@
 title: "2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo"
 type: "papers"
 created: "2026-08-29T04:18:00Z"
-updated: "2026-09-25T15:44:33Z"
+updated: "2026-09-26T04:59:59Z"
 tags: []
-related: ["Symmetry breaking by quantum light in solid-state high-harmonic generation", "固体中通过光子路径实现可编程高次谐波发射", "相位匹配"]
+related: ["2605.23534", "2605.28236", "Symmetry breaking by quantum light in solid-state high-harmonic generation", "交变磁体", "固体中通过光子路径实现可编程高次谐波发射", "强场超快", "相位匹配"]
 source_raw: "2026-2605.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -134,7 +134,11 @@ Gap：固体HHG的对称性选择定则此前完全基于经典相干驱动场�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.23534]]
+- [[2605.28236]]
 - [[Symmetry breaking by quantum light in solid-state high-harmonic generation]]
+- [[交变磁体]]
 - [[固体中通过光子路径实现可编程高次谐波发射]]
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

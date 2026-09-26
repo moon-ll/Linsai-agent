@@ -2,9 +2,9 @@
 title: "Symmetry, microscopy and spectroscopy signatures of altermagnetism"
 type: "papers"
 created: "2026-09-02T04:52:45Z"
-updated: "2026-09-25T15:53:58Z"
+updated: "2026-09-26T04:58:50Z"
 tags: ["交变磁体", "nonlinear-optics", "review", "symmetry", "spectroscopy"]
-related: ["2024-2408_05187-all-optical-excitation-of-spin-polarization-in-d-wave-alterm", "Symmetry", "arpes", "d-wave/i-wave/g-wave磁有序", "general-berry-mnps3-rashba-20260816", "microscopy and spectroscopy signatures of altermagnetism", "pump-probe", "强场超快光学", "时间反演对称破缺", "非线性光学响应判据", "高次谐波产生"]
+related: ["2024-2408_05187-all-optical-excitation-of-spin-polarization-in-d-wave-alterm", "2408.05187", "2506.22860", "MnPS3", "Symmetry", "arpes", "d-wave/i-wave/g-wave磁有序", "general-berry-mnps3-rashba-20260816", "microscopy and spectroscopy signatures of altermagnetism", "pump-probe", "交变磁体", "强场超快", "强场超快光学", "时间反演对称破缺", "非线性光学响应判据", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.22860-symmetry-microscopy-and-spectroscopy-signatures-of-altermagn.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -168,14 +168,20 @@ merged_from: ["wiki/papers/2506.22860.md"]
 ## 关联概念
 
 - [[2024-2408_05187-all-optical-excitation-of-spin-polarization-in-d-wave-alterm]]
+- [[2408.05187]]
+- [[2506.22860]]
+- [[MnPS3]]
 - [[Symmetry]]
 - [[arpes]]
 - [[d-wave/i-wave/g-wave磁有序]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[microscopy and spectroscopy signatures of altermagnetism]]
 - [[pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[时间反演对称破缺]]
 - [[非线性光学响应判据]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

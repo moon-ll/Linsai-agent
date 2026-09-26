@@ -2,9 +2,9 @@
 title: "2026-2608_02263-second-harmonic-imaging-of-magnetic-domains-in-thin-film-hem"
 type: "papers"
 created: "2026-08-29T05:29:24Z"
-updated: "2026-09-25T15:43:56Z"
+updated: "2026-09-26T05:00:24Z"
 tags: []
-related: ["Second-Harmonic Imaging of Magnetic Domains in Thin Film Hematite", "general-order-parameter-ultrafast-readout-20260727", "拓扑绝缘体"]
+related: ["2608.02263", "Second-Harmonic Imaging of Magnetic Domains in Thin Film Hematite", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2608.02263-second-harmonic-imaging-of-magnetic-domains-in-thin-film-hem.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,7 +135,10 @@ merged_from: ["wiki/papers/2608.02263.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.02263]]
 - [[Second-Harmonic Imaging of Magnetic Domains in Thin Film Hematite]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

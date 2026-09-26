@@ -2,9 +2,9 @@
 title: "2024-2309_XXXXX-fast-phase-retrieval-for-broadband-attosecond-pulse-characte"
 type: "papers"
 created: "2026-08-29T18:24:41Z"
-updated: "2026-09-18T05:03:45Z"
+updated: "2026-09-26T04:58:07Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2309.XXXXX-fast-phase-retrieval-for-broadband-attosecond-pulse-characte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,5 +63,6 @@ digest_level: "abstract"
 
 - [[FROG]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

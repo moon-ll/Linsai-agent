@@ -2,13 +2,13 @@
 title: "Sliding-Induced Out-of-Plane Ferroelectricity of 2D MnPS3"
 type: "papers"
 created: "2026-09-14T04:55:51Z"
-updated: "2026-09-14T04:55:51Z"
+updated: "2026-09-26T04:58:49Z"
 tags: ["2D材料", "滑移铁电", "MnPS3", "FeFET", "反铁磁", "NSFC-强场超快"]
-related: ["Berry-MnPS3-Rashba提案", "MnPS3能带工程", "滑移铁电性", "范德华铁电体", "面外极化"]
+related: ["Berry-MnPS3-Rashba提案", "MnPS3", "MnPS3能带工程", "强场超快", "滑移铁电性", "范德华铁电体", "面外极化"]
 source_raw: "2025-2506.17917-sliding-induced-out-of-plane-ferroelectricity-of-2d-mnps3.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -53,7 +53,9 @@ review_status: "pending"
 ## 关联概念
 
 - [[Berry-MnPS3-Rashba提案]]
+- [[MnPS3]]
 - [[MnPS3能带工程]]
+- [[强场超快]]
 - [[滑移铁电性]]
 - [[范德华铁电体]]
 - [[面外极化]]

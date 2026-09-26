@@ -2,9 +2,9 @@
 title: "Active Control of Extreme Ultraviolet Photon Flux and Resolution with a Plane Ruled Reflection Grating Spectrometer that Measures Diverging High-Harmonics"
 type: "papers"
 created: "2026-09-04T04:51:30Z"
-updated: "2026-09-25T15:52:21Z"
+updated: "2026-09-26T05:00:26Z"
 tags: ["固体HHG", "XUV光谱", "高次谐波产生"]
-related: ["XUV吸收光谱", "信噪比-分辨率权衡", "发散高次谐波", "固体高次谐波", "平面刻划反射光栅", "高次谐波产生"]
+related: ["XUV吸收光谱", "信噪比-分辨率权衡", "发散高次谐波", "固体高次谐波", "平面刻划反射光栅", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.07441-active-control-of-extreme-ultraviolet-photon-flux-.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -111,5 +111,7 @@ review_status: "pending"
 - [[发散高次谐波]]
 - [[固体高次谐波]]
 - [[平面刻划反射光栅]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2602_19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant"
 type: "papers"
 created: "2026-08-29T02:51:52Z"
-updated: "2026-09-25T15:43:18Z"
+updated: "2026-09-26T04:59:37Z"
 tags: []
-related: ["arpes", "general-berry-mnps3-rashba-20260816"]
+related: ["2602.19734", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2602.19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -184,6 +184,10 @@ merged_from: ["wiki/papers/2602.19734.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.19734]]
+- [[MnPS3]]
 - [[arpes]]
+- [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

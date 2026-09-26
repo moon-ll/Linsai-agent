@@ -2,9 +2,9 @@
 title: "Angle-resolved streaked shake-up ionization of He: 多通道耦合与光电子-离子剩余相互作用"
 type: "papers"
 created: "2026-09-23T04:54:13Z"
-updated: "2026-09-23T04:57:04Z"
+updated: "2026-09-26T04:59:19Z"
 tags: ["强场电离", "shake-up", "角分辨条纹谱", "attosecond-streaking", "多通道耦合", "TDSE", "氦原子"]
-related: ["COLTRIMS", "VMI", "angle-resolved streaking", "interchannel coupling", "shake-up ionization", "strong-field ultrafast optics", "two-color streaking"]
+related: ["COLTRIMS", "VMI", "angle-resolved streaking", "general-attosecond-streaking-20260822", "interchannel coupling", "shake-up ionization", "strong-field ultrafast optics", "two-color streaking"]
 source_raw: "2025-PhysRevA.111.013119-photoelectron-residual-ion-interaction-in-angle-resolved-str.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -61,6 +61,7 @@ review_status: "pending"
 - [[COLTRIMS]]
 - [[VMI]]
 - [[angle-resolved streaking]]
+- [[general-attosecond-streaking-20260822]]
 - [[interchannel coupling]]
 - [[shake-up ionization]]
 - [[strong-field ultrafast optics]]

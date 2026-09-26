@@ -2,10 +2,13 @@
 title: "2024-2411_10790-effect-of-hubbard-u-corrections-on-the-electronic-and-magnet"
 type: "papers"
 created: "2026-09-25T19:37:09Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:23Z"
+tags: []
+related: ["MnPS3", "dmft", "交变磁体", "强场超快"]
 source_raw: "2024-2411.10790-effect-of-hubbard-u-corrections-on-the-electronic-and-magnet.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Hubbard U 修正对二维材料电子与磁性性质的影响：一项高通量研究
@@ -102,5 +105,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[dmft]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

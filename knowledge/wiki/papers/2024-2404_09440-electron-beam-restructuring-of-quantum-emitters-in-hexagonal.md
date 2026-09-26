@@ -2,9 +2,9 @@
 title: "2024-2404_09440-electron-beam-restructuring-of-quantum-emitters-in-hexagonal"
 type: "papers"
 created: "2026-08-29T09:20:46Z"
-updated: "2026-09-25T15:42:02Z"
+updated: "2026-09-26T04:58:11Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "固体高次谐波"]
+related: ["2404.09440", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2024-2404.09440-electron-beam-restructuring-of-quantum-emitters-in-hexagonal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -196,6 +196,8 @@ hBN是一种范德瓦尔斯宽带隙介电材料（带隙~6 eV），因其具有
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2404.09440]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

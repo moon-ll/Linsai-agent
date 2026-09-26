@@ -2,9 +2,9 @@
 title: "2026-2605_03026-tunable-odd-parity-spin-splittings-in-altermagnets"
 type: "papers"
 created: "2026-08-29T06:58:01Z"
-updated: "2026-09-25T15:44:32Z"
+updated: "2026-09-26T04:59:54Z"
 tags: []
-related: ["arpes", "反铁磁体中的Floquet自旋劈裂与自旋产生"]
+related: ["2507.22884", "2605.03026", "arpes", "general-new-idea-20260822", "交变磁体", "反铁磁体中的Floquet自旋劈裂与自旋产生", "强场超快"]
 source_raw: "2026-2605.03026-tunable-odd-parity-spin-splittings-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,6 +149,11 @@ merged_from: ["wiki/papers/2605.03026.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2507.22884]]
+- [[2605.03026]]
 - [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
 - [[反铁磁体中的Floquet自旋劈裂与自旋产生]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

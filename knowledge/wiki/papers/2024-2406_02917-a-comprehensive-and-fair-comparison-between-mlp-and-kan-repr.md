@@ -2,13 +2,13 @@
 title: "MLP与KAN在微分方程求解上的全面对比——对林赛课题的方法论启示"
 type: "papers"
 created: "2026-09-08T10:52:17Z"
-updated: "2026-09-08T10:52:17Z"
+updated: "2026-09-26T04:58:13Z"
 tags: ["KAN", "MLP", "PINN", "DeepONet", "微分方程求解", "算子网络", "深度学习方法论"]
-related: ["TDSE数值方法", "强场超快模拟", "物理信息神经网络", "算子学习"]
+related: ["TDSE数值方法", "强场超快", "强场超快模拟", "物理信息神经网络", "算子学习"]
 source_raw: "2024-2406.02917-a-comprehensive-and-fair-comparison-between-mlp-and-kan-repr.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.5
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -55,6 +55,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[TDSE数值方法]]
+- [[强场超快]]
 - [[强场超快模拟]]
 - [[物理信息神经网络]]
 - [[算子学习]]

@@ -2,9 +2,9 @@
 title: "2022-s41467-022-32780-5-attosecond-dynamics-of-multi-channel-single-photon-ionizatio"
 type: "papers"
 created: "2026-08-29T18:18:41Z"
-updated: "2026-09-18T05:03:45Z"
+updated: "2026-09-26T04:58:02Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2022-s41467-022-32780-5-attosecond-dynamics-of-multi-channel-single-photon-ionizatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,5 +60,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

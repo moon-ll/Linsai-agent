@@ -2,9 +2,9 @@
 title: "2026-2607_10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p"
 type: "papers"
 created: "2026-09-03T10:52:41Z"
-updated: "2026-09-25T15:43:52Z"
+updated: "2026-09-26T05:00:15Z"
 tags: []
-related: ["arpes", "general-berry-mnps3-rashba-20260816"]
+related: ["2607.10091", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2607.10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,6 +106,10 @@ merged_from: ["wiki/papers/2607.10091.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.10091]]
+- [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

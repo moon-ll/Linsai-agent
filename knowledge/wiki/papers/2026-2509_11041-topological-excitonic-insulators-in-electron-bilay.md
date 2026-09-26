@@ -2,10 +2,13 @@
 title: "2026-2509_11041-topological-excitonic-insulators-in-electron-bilay"
 type: "papers"
 created: "2026-08-29T16:29:08Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:30Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2509.11041-topological-excitonic-insulators-in-electron-bilay.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 扭曲 hBN 调制 TMD 电子双层中的拓扑激子绝缘体
@@ -69,5 +72,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

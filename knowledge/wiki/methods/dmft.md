@@ -2,9 +2,9 @@
 title: "dmft"
 type: "methods"
 created: "2026-09-25T19:44:29Z"
-updated: "2026-09-25T19:44:29Z"
+updated: "2026-09-26T05:03:14Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["2410.01424"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.6
@@ -45,5 +45,5 @@ DMFT 将晶格强关联电子模型映射为自洽量子杂质问题（局域自
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2410.01424]]
 <!-- /linsai-wikilinks -->

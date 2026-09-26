@@ -2,9 +2,9 @@
 title: "2025-2509_21303-topological-nontrivial-berry-phase-in-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:40:18Z"
-updated: "2026-09-25T15:42:59Z"
+updated: "2026-09-26T04:59:03Z"
 tags: []
-related: ["arpes", "固体高次谐波"]
+related: ["2509.21303", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.21303-topological-nontrivial-berry-phase-in-altermagnet-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -191,6 +191,13 @@ CrSb 具有六方 NiAs 型结构（空间群 P63/mmc），是典型的 g 波交�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2509.21303]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
 - [[固体高次谐波]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

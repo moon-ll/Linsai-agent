@@ -2,10 +2,13 @@
 title: "2026-2601_10183-classification-and-design-of-two-dimensional-altermagnets"
 type: "papers"
 created: "2026-09-25T19:23:40Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:32Z"
+tags: []
+related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2026-2601.10183-classification-and-design-of-two-dimensional-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 二维交变磁体的对称性分类与材料设计：一篇面向实验落地的系统综述
@@ -92,5 +95,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2209_06676-dipole-laser-coupling-delay-in-two-color-rabbitt-photoioniza"
 type: "papers"
 created: "2026-08-29T10:25:48Z"
-updated: "2026-09-25T15:41:52Z"
+updated: "2026-09-26T04:58:06Z"
 tags: []
-related: ["RABBITT"]
+related: ["2209.06676", "RABBITT", "general-attosecond-streaking-20260822"]
 source_raw: "2024-2209.06676-dipole-laser-coupling-delay-in-two-color-rabbitt-photoioniza.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,5 +129,7 @@ RABBITT 技术自 Paul et al. 2001 用于阿秒脉冲表征以来，已发展为
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2209.06676]]
 - [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
 <!-- /linsai-wikilinks -->

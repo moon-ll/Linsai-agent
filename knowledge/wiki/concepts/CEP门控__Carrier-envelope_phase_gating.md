@@ -2,9 +2,9 @@
 title: "CEP门控 (Carrier-envelope phase gating)"
 type: "concepts"
 created: "2026-08-22T06:00:35Z"
-updated: "2026-09-25T15:49:10Z"
+updated: "2026-09-26T05:03:09Z"
 tags: []
-related: []
+related: ["CEP门控"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -24,5 +24,5 @@ updated_at: "2026-09-25T15:49:10Z"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[CEP门控]]
 <!-- /linsai-wikilinks -->

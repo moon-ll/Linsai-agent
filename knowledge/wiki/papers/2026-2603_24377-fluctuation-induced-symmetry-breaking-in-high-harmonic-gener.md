@@ -2,9 +2,9 @@
 title: "双圆量子光场HHG中的涨落致对称破缺与被禁谐波的压缩特征"
 type: "papers"
 created: "2026-08-17T09:59:25Z"
-updated: "2026-09-16T04:54:56Z"
+updated: "2026-09-26T04:59:44Z"
 tags: ["强场超快", "高次谐波", "量子光场", "双圆方案", "选择定则", "压缩光", "NSFC-强场超快"]
-related: ["2603.24377", "bicircular HHG", "general-bsv-driven-hhg-quantum-20260726", "key-transient-quantum-phase-optical-20260726", "quantum optical HHG", "squeezed harmonic generation", "transient quantum phase optical readout", "vacuum fluctuation induced selection rule breaking"]
+related: ["2603.24377", "bicircular HHG", "general-bsv-driven-hhg-quantum-20260726", "key-transient-quantum-phase-optical-20260726", "quantum optical HHG", "squeezed harmonic generation", "transient quantum phase optical readout", "vacuum fluctuation induced selection rule breaking", "强场超快"]
 source_raw: "2026-2603.24377-fluctuation-induced-symmetry-breaking-in-high-harmonic-gener.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,4 +75,5 @@ review_status: "pending"
 - [[squeezed harmonic generation]]
 - [[transient quantum phase optical readout]]
 - [[vacuum fluctuation induced selection rule breaking]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "水窗区阿秒瞬态吸收/条纹测量：Cousin et al. Phys. Rev. X 7, 041030 (2017)"
 type: "papers"
 created: "2026-09-23T10:50:55Z"
-updated: "2026-09-23T10:54:35Z"
+updated: "2026-09-26T04:57:55Z"
 tags: ["attosecond-streaking", "water-window", "FROG-CRAB", "soft-X-ray", "multi-channel-retrieval", "强场超快", "NSFC-强场超快"]
-related: ["FROG", "FROG-CRAB", "attosecond pulse characterization", "krypton streaking target", "多通道电离反演可靠性", "水窗阿秒光源"]
+related: ["FROG", "FROG-CRAB", "attosecond pulse characterization", "general-attosecond-streaking-20260822", "krypton streaking target", "多通道电离反演可靠性", "强场超快", "水窗阿秒光源"]
 source_raw: "2017-PhysRevX.7.041030-attosecond-streaking-in-the-water-window-a-new-regime-of-att.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -57,7 +57,9 @@ review_status: "pending"
 - [[FROG]]
 - [[FROG-CRAB]]
 - [[attosecond pulse characterization]]
+- [[general-attosecond-streaking-20260822]]
 - [[krypton streaking target]]
 - [[多通道电离反演可靠性]]
+- [[强场超快]]
 - [[水窗阿秒光源]]
 <!-- /linsai-wikilinks -->

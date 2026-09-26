@@ -2,10 +2,13 @@
 title: "2025-2505_10630-how-many-measurements-are-enough-bayesian-recovery-in-invers"
 type: "papers"
 created: "2026-09-25T10:52:21Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:44Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2505.10630-how-many-measurements-are-enough-bayesian-recovery-in-invers.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -57,5 +60,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

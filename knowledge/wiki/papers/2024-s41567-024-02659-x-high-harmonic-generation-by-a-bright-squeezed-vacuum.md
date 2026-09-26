@@ -2,9 +2,9 @@
 title: "2024-s41567-024-02659-x-high-harmonic-generation-by-a-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-08-29T18:17:57Z"
-updated: "2026-08-30T04:53:55Z"
+updated: "2026-09-26T04:58:31Z"
 tags: []
-related: ["固体高次谐波", "相位匹配", "高次谐波产生"]
+related: ["固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-s41567-024-02659-x-high-harmonic-generation-by-a-bright-squeezed-vacuum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,6 +60,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

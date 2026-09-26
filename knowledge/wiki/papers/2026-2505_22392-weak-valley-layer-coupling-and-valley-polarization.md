@@ -2,10 +2,13 @@
 title: "2026-2505_22392-weak-valley-layer-coupling-and-valley-polarization"
 type: "papers"
 created: "2026-08-29T15:43:42Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:28Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2505.22392-weak-valley-layer-coupling-and-valley-polarization.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Weak valley-layer coupling and valley polarization in centrosymmetric FeCl₂ monolayer
@@ -59,5 +62,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

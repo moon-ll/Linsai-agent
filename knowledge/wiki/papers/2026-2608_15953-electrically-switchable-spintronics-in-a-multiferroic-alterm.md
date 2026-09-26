@@ -2,9 +2,9 @@
 title: "2026-2608_15953-electrically-switchable-spintronics-in-a-multiferroic-alterm"
 type: "papers"
 created: "2026-08-29T12:16:35Z"
-updated: "2026-09-25T15:52:21Z"
+updated: "2026-09-26T05:00:30Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "高次谐波产生"]
+related: ["2608.15953", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.15953-electrically-switchable-spintronics-in-a-multiferroic-alterm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -249,6 +249,10 @@ $$H = H_t + H_J + H_V + H_{pol}$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.15953]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

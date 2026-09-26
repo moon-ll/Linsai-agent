@@ -2,9 +2,9 @@
 title: "2024-2404_02091-field-induced-spin-polarization-in-lightly-cr-substituted-la"
 type: "papers"
 created: "2026-08-29T02:18:55Z"
-updated: "2026-09-25T15:42:01Z"
+updated: "2026-09-26T04:58:10Z"
 tags: []
-related: []
+related: ["2404.02091", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2024-2404.02091-field-induced-spin-polarization-in-lightly-cr-substituted-la.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,5 +82,8 @@ Cr 溶解度极低（≤9%）的物理原因（尺寸失配/电荷不平衡/相�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2404.02091]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

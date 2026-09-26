@@ -2,9 +2,9 @@
 title: "2025-2503_02469-theory-of-photocurrent-and-high-harmonic-generation-with-chi"
 type: "papers"
 created: "2026-08-29T05:09:27Z"
-updated: "2026-09-25T15:52:08Z"
+updated: "2026-09-26T04:58:37Z"
 tags: []
-related: ["arpes", "拓扑绝缘体", "高次谐波产生"]
+related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.02469-theory-of-photocurrent-and-high-harmonic-generation-with-chi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,6 +86,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

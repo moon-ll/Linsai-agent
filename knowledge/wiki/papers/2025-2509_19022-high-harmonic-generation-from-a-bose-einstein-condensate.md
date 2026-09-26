@@ -2,9 +2,9 @@
 title: "2025-2509_19022-high-harmonic-generation-from-a-bose-einstein-condensate"
 type: "papers"
 created: "2026-08-29T11:17:29Z"
-updated: "2026-09-25T15:52:11Z"
+updated: "2026-09-26T04:59:03Z"
 tags: []
-related: ["三步模型", "高次谐波产生"]
+related: ["三步模型", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.19022-high-harmonic-generation-from-a-bose-einstein-condensate.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -183,5 +183,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[三步模型]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

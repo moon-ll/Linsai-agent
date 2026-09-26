@@ -2,9 +2,9 @@
 title: "Quantum Monte Carlo Benchmarks for Solids（QMC 对固体 XC 泛函的基准评估）"
 type: "papers"
 created: "2026-09-25T04:52:34Z"
-updated: "2026-09-25T15:43:37Z"
+updated: "2026-09-26T04:59:55Z"
 tags: ["papers", "QMC", "XC泛函", "TDDFT基准", "Berry曲率", "拓扑材料", "强场固体"]
-related: ["TDDFT泛函选择", "key-transient-quantum-phase-optical-20260726", "固体强场电离", "固体高次谐波", "瞬时量子相变光学探测", "高次谐波产生", "高次谐波产生中的Berry曲率"]
+related: ["2605.14745", "Berry曲率", "TDDFT泛函选择", "key-transient-quantum-phase-optical-20260726", "固体强场电离", "固体高次谐波", "强场超快", "瞬时量子相变光学探测", "高次谐波产生", "高次谐波产生中的Berry曲率"]
 source_raw: "2026-2605.14745-quantum-monte-carlo-benchmarks-for-solids.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -64,10 +64,13 @@ merged_from: ["wiki/papers/2605.14745.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.14745]]
+- [[Berry曲率]]
 - [[TDDFT泛函选择]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[固体强场电离]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[瞬时量子相变光学探测]]
 - [[高次谐波产生]]
 - [[高次谐波产生中的Berry曲率]]

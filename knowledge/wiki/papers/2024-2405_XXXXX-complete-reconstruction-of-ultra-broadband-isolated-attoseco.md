@@ -2,9 +2,9 @@
 title: "2024-2405_XXXXX-complete-reconstruction-of-ultra-broadband-isolated-attoseco"
 type: "papers"
 created: "2026-08-29T18:26:16Z"
-updated: "2026-09-18T05:03:45Z"
+updated: "2026-09-26T04:58:13Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2405.XXXXX-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -56,5 +56,6 @@ digest_level: "abstract"
 
 - [[FROG]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

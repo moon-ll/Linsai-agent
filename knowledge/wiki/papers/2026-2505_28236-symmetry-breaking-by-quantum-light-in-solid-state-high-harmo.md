@@ -2,13 +2,13 @@
 title: "Symmetry breaking by quantum light in solid-state high-harmonic generation"
 type: "papers"
 created: "2026-09-24T10:54:01Z"
-updated: "2026-09-24T10:54:01Z"
+updated: "2026-09-26T04:59:28Z"
 tags: ["强场超快", "固体高次谐波", "量子光", "对称性破缺", "MoS2", "石墨烯"]
-related: ["固体HHG", "圆极化选择定则", "晶体对称性", "量子光场驱动", "量子涨落"]
+related: ["general-mos2-20260905", "固体HHG", "圆极化选择定则", "强场超快", "晶体对称性", "量子光场驱动", "量子涨落"]
 source_raw: "2026-2505.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.55
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -69,8 +69,10 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[固体HHG]]
 - [[圆极化选择定则]]
+- [[强场超快]]
 - [[晶体对称性]]
 - [[量子光场驱动]]
 - [[量子涨落]]

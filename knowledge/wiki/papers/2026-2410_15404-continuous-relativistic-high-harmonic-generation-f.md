@@ -2,9 +2,9 @@
 title: "2026-2410_15404-continuous-relativistic-high-harmonic-generation-f"
 type: "papers"
 created: "2026-08-29T17:47:10Z"
-updated: "2026-09-25T15:52:15Z"
+updated: "2026-09-26T04:59:25Z"
 tags: []
-related: ["FROG", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生"]
+related: ["2410.15404", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2410.15404-continuous-relativistic-high-harmonic-generation-f.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -195,8 +195,10 @@ HHG 从等离子体镜（plasma mirror）是产生高强度孤立阿秒脉冲（
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2410.15404]]
 - [[FROG]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

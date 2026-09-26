@@ -2,9 +2,9 @@
 title: "2026-2606_17535-flat-band-stoner-instability-and-peierls-phase-ori"
 type: "papers"
 created: "2026-08-29T18:13:43Z"
-updated: "2026-09-25T15:52:19Z"
+updated: "2026-09-26T05:00:05Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["dmft", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.17535-flat-band-stoner-instability-and-peierls-phase-ori.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,5 +97,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[dmft]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

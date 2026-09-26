@@ -2,10 +2,13 @@
 title: "2024-2410_21854-purely-electrical-detection-of-the-spin-splitting-vector-in"
 type: "papers"
 created: "2026-08-30T04:50:37Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:22Z"
+tags: []
+related: ["交变磁体"]
 source_raw: "2024-2410.21854-purely-electrical-detection-of-the-spin-splitting-vector-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 纯电学读出 p 波磁体自旋劈裂矢量：基于线性与非线性电导率
@@ -175,5 +178,5 @@ $$\sigma_{y;x}^{Drude} = -\frac{e^2\tau}{\hbar^2}\pi J_x\left[\frac{3\mu+\bar{m}
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

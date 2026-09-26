@@ -2,10 +2,13 @@
 title: "2026-2609_06480-quantum-optics-of-harmonic-generation-in-the-strongly-driven"
 type: "papers"
 created: "2026-09-25T20:41:27Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:38Z"
+tags: []
+related: ["2512.03987", "key-transient-quantum-phase-optical-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.06480-quantum-optics-of-harmonic-generation-in-the-strongly-driven.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 强驱动 Jaynes-Cummings 系统中的谐波产生量子光学
@@ -70,5 +73,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2512.03987]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

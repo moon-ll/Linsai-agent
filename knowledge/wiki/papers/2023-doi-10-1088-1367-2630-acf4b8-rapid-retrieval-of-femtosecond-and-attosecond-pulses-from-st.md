@@ -2,9 +2,9 @@
 title: "Rapid retrieval of femtosecond and attosecond pulses from streaking traces using convolutional neural networks（基于卷积神经网络的飞秒与阿秒条纹轨迹快速反演）"
 type: "papers"
 created: "2026-09-23T10:50:36Z"
-updated: "2026-09-23T10:54:35Z"
+updated: "2026-09-26T04:58:05Z"
 tags: ["阿秒条纹反演", "卷积神经网络", "脉冲重建", "强场超快", "深度学习辅助诊断"]
-related: ["CEP tagging", "FROG", "attosecond streaking", "convolutional neural network", "few-cycle pulse characterization", "pulse retrieval"]
+related: ["CEP tagging", "FROG", "attosecond streaking", "convolutional neural network", "few-cycle pulse characterization", "pulse retrieval", "强场超快"]
 source_raw: "2023-doi-10-1088-1367-2630-acf4b8-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -64,4 +64,5 @@ review_status: "pending"
 - [[convolutional neural network]]
 - [[few-cycle pulse characterization]]
 - [[pulse retrieval]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

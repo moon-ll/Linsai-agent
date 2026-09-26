@@ -2,9 +2,9 @@
 title: "2026-2606_16676-optical-vortex-probe-of-loop-current-chirality-in-moiré-mate"
 type: "papers"
 created: "2026-08-29T07:23:18Z"
-updated: "2026-09-25T15:43:45Z"
+updated: "2026-09-26T05:00:05Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "阿秒条纹相机"]
+related: ["2606.16676", "general-moire-strong-field-probe-20260726", "强场超快", "阿秒条纹相机"]
 source_raw: "2026-2606.16676-optical-vortex-probe-of-loop-current-chirality-in-moiré-mate.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,6 +151,8 @@ merged_from: ["wiki/papers/2606.16676.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.16676]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -76,8 +76,11 @@ __all__ = [
     "STAGE_PROFILE_MAP",
     "STAGE_ARTIFACTS",
     "STAGE_PROMPTS",
-    "STAGE_SKILLS",
 ]
+
+# v7.0.4: STAGE_SKILLS 已迁至 skill_loader.PIPELINE_STAGE_SKILLS（绑定表
+# 单一真相源归位）；如需旧名引用，请 from skill_loader import
+# PIPELINE_STAGE_SKILLS。
 
 # ---------------------------------------------------------------------------
 # 日志
@@ -211,8 +214,10 @@ STAGE_PROMPTS: Dict[int, str] = {
 # 只在末尾追加一行 skill 路径引用，由 agent 会话按需深读（hermes 项目
 # 本地 trusted 目录，agent 会话自动进 skills index）。
 # skill_loader 导入失败时整行跳过（fail-open，不阻塞派活）。
+# v7.0.4: 阶段→skill 绑定表归位 skill_loader.PIPELINE_STAGE_SKILLS
+# （架构声明"skill_loader.py 静态绑定表"成立），此处仅消费。
 try:
-    from skill_loader import skill_path
+    from skill_loader import skill_path, get_stage_skills
 
     def _skill_ref_line(names: List[str]) -> str:
         """构造 skill 引用行（多个 skill 路径以 " + " 连接）。"""
@@ -222,24 +227,11 @@ except Exception:
     def _skill_ref_line(names: List[str]) -> str:
         return ""
 
+    def get_stage_skills(stage_id: int) -> List[str]:
+        return []
 
-# 阶段 → 方法学 skill 映射：
-#   方向校准官（pipeline-runner）/ 科学问题架构师（analyst）→ research-proposal
-#   文献调研员（researcher）→ literature-reading
-#   缺口分析师（analyst）→ research-proposal
-#   撰写专家（writer）→ nsfc-writing + research-proposal
-#   评审专家（reviewer）→ nsfc-writing + quality-review
-STAGE_SKILLS: Dict[int, List[str]] = {
-    0: ["research-proposal"],
-    1: ["literature-reading"],
-    2: ["research-proposal"],
-    3: ["research-proposal"],
-    4: ["nsfc-writing", "research-proposal"],
-    5: ["nsfc-writing", "quality-review"],
-}
-
-for _sid, _skill_names in STAGE_SKILLS.items():
-    _ref = _skill_ref_line(_skill_names)
+for _sid in range(6):
+    _ref = _skill_ref_line(get_stage_skills(_sid))
     if _ref:
         STAGE_PROMPTS[_sid] = STAGE_PROMPTS[_sid] + _ref
 

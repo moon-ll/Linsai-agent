@@ -2,9 +2,9 @@
 title: "2026-2604_27750-field-driven-helicity-in-solid-state-high-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T03:13:05Z"
-updated: "2026-09-25T15:43:35Z"
+updated: "2026-09-26T04:59:53Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
+related: ["2604.27750", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2604.27750-field-driven-helicity-in-solid-state-high-harmonic-generatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -244,8 +244,10 @@ merged_from: ["wiki/papers/2604.27750.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.27750]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

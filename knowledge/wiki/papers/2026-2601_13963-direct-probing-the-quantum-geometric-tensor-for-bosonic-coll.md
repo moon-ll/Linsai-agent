@@ -2,9 +2,9 @@
 title: "Direct probing the quantum geometric tensor for bosonic collective excitations"
 type: "papers"
 created: "2026-09-06T12:04:00Z"
-updated: "2026-09-12T04:55:58Z"
+updated: "2026-09-26T04:59:33Z"
 tags: ["量子几何张量", "玻色子集体激发", "动力学结构因子", "deepxiv-论文库"]
-related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "动力学结构因子", "强场超快探测", "玻色子集体激发", "量子几何张量 QGT"]
+related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "动力学结构因子", "强场超快", "强场超快探测", "玻色子集体激发", "量子几何张量 QGT"]
 source_raw: "2026-2601.13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,6 +73,7 @@ review_status: "pending"
 - [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[动力学结构因子]]
+- [[强场超快]]
 - [[强场超快探测]]
 - [[玻色子集体激发]]
 - [[量子几何张量 QGT]]

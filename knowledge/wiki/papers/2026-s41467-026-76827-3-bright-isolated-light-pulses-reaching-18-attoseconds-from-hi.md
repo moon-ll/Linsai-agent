@@ -2,9 +2,9 @@
 title: "Bright isolated light pulses reaching 18 attoseconds from HHG driven by post-compressed Yb lasers"
 type: "papers"
 created: "2026-09-23T04:55:41Z"
-updated: "2026-09-25T15:54:08Z"
+updated: "2026-09-26T05:00:42Z"
 tags: ["阿秒科学", "高次谐波", "Yb-laser", "post-compression", "isolated-pulse", "streaking"]
-related: ["RABBITT", "attosecond-streaking", "后压缩技术", "孤立阿秒脉冲标定", "强场超快", "高次谐波", "高次谐波产生"]
+related: ["RABBITT", "attosecond-streaking", "general-attosecond-streaking-20260822", "后压缩技术", "孤立阿秒脉冲标定", "强场超快", "高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-s41467-026-76827-3-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -70,9 +70,11 @@ Yb 激光驱动的阿秒源相对于传统 Ti:Sapphire（800 nm, 1 kHz, mJ, <30 
 
 - [[RABBITT]]
 - [[attosecond-streaking]]
+- [[general-attosecond-streaking-20260822]]
 - [[后压缩技术]]
 - [[孤立阿秒脉冲标定]]
 - [[强场超快]]
 - [[高次谐波]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

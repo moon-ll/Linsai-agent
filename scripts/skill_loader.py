@@ -38,6 +38,27 @@ MAX_BLOCK_CHARS = 4096
 
 _cache: Dict[str, str] = {}
 
+# v7.0.4: 管线六阶段 → skill 静态绑定表（单一真相源归位于本加载器）。
+# 此前表定义散在 hermes_pipeline.STAGE_SKILLS，与 AGENTS/ARCHITECTURE
+# "skill_loader.py 静态绑定表（管线步骤→skill）"的架构声明不符（审计
+# 2026-09-26 发现）。hermes_pipeline 经 get_stage_skills() 消费。
+# 说明：这是"阶段→skill"的粗粒度绑定（hermes 派活 prompt 只附 skill
+# 路径引用）；optimize/executor/idea_generator 等按步骤/角色的细粒度
+# 按节注入绑定在各消费点内联（见 SKILL-ARCHITECTURE §四.2）。
+PIPELINE_STAGE_SKILLS: Dict[int, List[str]] = {
+    0: ["research-proposal"],           # 方向校准（pipeline-runner）
+    1: ["literature-reading"],          # 文献调研（researcher）
+    2: ["research-proposal"],           # 缺口分析（analyst）
+    3: ["research-proposal"],           # 科学问题（analyst）
+    4: ["nsfc-writing", "research-proposal"],  # 申请书撰写（writer）
+    5: ["nsfc-writing", "quality-review"],     # 质量自检（reviewer）
+}
+
+
+def get_stage_skills(stage_id: int) -> List[str]:
+    """返回管线某阶段绑定的 skill 名列表（缺失返回空，fail-open）。"""
+    return list(PIPELINE_STAGE_SKILLS.get(stage_id, []))
+
 
 def skill_path(name: str) -> Path:
     """返回 skill 文件路径。"""

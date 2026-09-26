@@ -2,9 +2,9 @@
 title: "AL-PKAN：用混合 Kolmogorov-Arnold 网络与增广拉格朗日函数求解 PDE 的物理信息神经网络"
 type: "papers"
 created: "2026-09-06T12:00:29Z"
-updated: "2026-09-12T04:55:57Z"
+updated: "2026-09-26T04:59:22Z"
 tags: ["physics-informed-neural-network", "Kolmogorov-Arnold-network", "PDE-solver", "augmented-Lagrangian", "computational-physics"]
-related: ["KAN", "Maxwell方程数值模拟", "PINN", "TDSE求解", "general-quantum-geometry-inversion-20260726", "强场超快光学仿真"]
+related: ["KAN", "Maxwell方程数值模拟", "PINN", "TDSE求解", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学仿真"]
 source_raw: "2025-s41598-025-92900-1-physics-informed-neural-networks-with-hybrid-kolmogorov-arno.md"
 growth_stage: "seedling"
 confidence: 0.7
@@ -64,5 +64,6 @@ review_status: "pending"
 - [[PINN]]
 - [[TDSE求解]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[强场超快光学仿真]]
 <!-- /linsai-wikilinks -->

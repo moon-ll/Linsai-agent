@@ -2,9 +2,9 @@
 title: "2026-2607_10397-on-the-measurability-of-wigner-time-delays-at-shape-resonanc"
 type: "papers"
 created: "2026-08-29T11:27:44Z"
-updated: "2026-09-25T15:43:52Z"
+updated: "2026-09-26T05:00:15Z"
 tags: []
-related: ["arpes", "pump-probe", "阿秒条纹相机"]
+related: ["2607.10397", "arpes", "pump-probe", "阿秒条纹相机"]
 source_raw: "2026-2607.10397-on-the-measurability-of-wigner-time-delays-at-shape-resonanc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -161,6 +161,7 @@ Two-sided relevance. (1) Methodological reference: in your solid-attosecond/atto
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.10397]]
 - [[arpes]]
 - [[pump-probe]]
 - [[阿秒条纹相机]]

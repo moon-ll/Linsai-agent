@@ -158,6 +158,28 @@ def _run_hermes(role: str, prompt: str, timeout: int = PANEL_TIMEOUT) -> Optiona
 # 三阶段执行
 # ─────────────────────────────────────────────
 
+def _role_skill_block(role: str) -> str:
+    """v7.0.4: 按角色注入 skill 标准（评审团与常规链路共用真相源）。
+
+    reviewer → quality-review 一节（四维锚点）+ 四节（评审纪律）；
+    critic → nsfc-writing 十节（critic 检查项，风格维度扣分依据）；
+    researcher 不注入（科学内容核查无对应 skill 节）。fail-open。
+    """
+    try:
+        from skill_loader import inject_block
+        if role == "reviewer":
+            return inject_block(
+                "quality-review", ["一、四维锚点评审法", "四、评审纪律"],
+                note="评审标准")
+        if role == "critic":
+            return inject_block(
+                "nsfc-writing", ["十、critic 检查项"],
+                note="风格红线扣分依据")
+    except Exception:
+        pass
+    return ""
+
+
 def _role_review_prompt(role: str, proposal_id: str, prop_dir: Path,
                         issue_block: str) -> str:
     sections = ["rationale", "content", "scheme", "full_review", "references"]
@@ -172,6 +194,7 @@ def _role_review_prompt(role: str, proposal_id: str, prop_dir: Path,
     return (
         f"你是评审团成员，对申请书做**定点核查**（不是全量重评审）。\n\n"
         f"【你的角色】{role_brief}\n\n"
+        f"{_role_skill_block(role)}\n"
         f"【课题】{proposal_id}\n"
         f"【章节文件】\n{sec_files}\n\n"
         f"【历史遗留问题清单（核查靶子，逐条核对当前文本是否仍存在）】\n{issue_block}\n\n"

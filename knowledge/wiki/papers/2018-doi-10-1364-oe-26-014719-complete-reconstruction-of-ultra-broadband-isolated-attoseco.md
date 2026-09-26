@@ -2,9 +2,9 @@
 title: "超宽带孤立阿秒脉冲的完整重建（含光电子角分布的部分平均）"
 type: "papers"
 created: "2026-09-23T10:50:09Z"
-updated: "2026-09-23T10:54:35Z"
+updated: "2026-09-26T04:57:56Z"
 tags: ["阿秒脉冲重建", "VTGPA", "光电子角分布", "超宽带软X射线", "attosecond-streaking", "Wörner组"]
-related: ["PAD-aware reconstruction", "VMI", "VTGPA", "attosecond-streaking", "多线photoelectron-bands", "孤立阿秒脉冲表征", "相位匹配"]
+related: ["PAD-aware reconstruction", "VMI", "VTGPA", "attosecond-streaking", "general-attosecond-streaking-20260822", "多线photoelectron-bands", "孤立阿秒脉冲表征", "强场超快", "相位匹配"]
 source_raw: "2018-doi-10-1364-oe-26-014719-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -56,7 +56,9 @@ review_status: "pending"
 - [[VMI]]
 - [[VTGPA]]
 - [[attosecond-streaking]]
+- [[general-attosecond-streaking-20260822]]
 - [[多线photoelectron-bands]]
 - [[孤立阿秒脉冲表征]]
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

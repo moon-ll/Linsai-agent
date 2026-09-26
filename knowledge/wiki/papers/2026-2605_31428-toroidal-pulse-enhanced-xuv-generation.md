@@ -2,9 +2,9 @@
 title: "2026-2605_31428-toroidal-pulse-enhanced-xuv-generation"
 type: "papers"
 created: "2026-08-29T16:40:55Z"
-updated: "2026-09-25T15:52:19Z"
+updated: "2026-09-26T05:00:00Z"
 tags: []
-related: ["Corkum", "相位匹配", "高次谐波产生"]
+related: ["Corkum", "交变磁体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.31428-toroidal-pulse-enhanced-xuv-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,6 +106,8 @@ XUV辐射在阿秒科学中至关重要，但传统高次谐波产生（HHG）�
 ## 关联概念
 
 - [[Corkum]]
+- [[交变磁体]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

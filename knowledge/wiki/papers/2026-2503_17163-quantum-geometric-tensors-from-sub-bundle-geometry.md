@@ -2,10 +2,13 @@
 title: "2026-2503_17163-quantum-geometric-tensors-from-sub-bundle-geometry"
 type: "papers"
 created: "2026-09-25T21:24:36Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:27Z"
+tags: []
+related: ["固体高次谐波", "强场超快", "量子几何反演"]
 source_raw: "2026-2503.17163-quantum-geometric-tensors-from-sub-bundle-geometry.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Quantum geometric tensors from sub-bundle geometry（子丛几何中的量子几何张量）
@@ -90,5 +93,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

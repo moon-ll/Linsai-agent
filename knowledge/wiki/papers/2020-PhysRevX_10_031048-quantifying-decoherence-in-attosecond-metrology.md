@@ -2,9 +2,9 @@
 title: "Quantifying Decoherence in Attosecond Metrology — 论文精读笔记"
 type: "papers"
 created: "2026-09-23T10:51:57Z"
-updated: "2026-09-23T10:54:35Z"
+updated: "2026-09-26T04:57:58Z"
 tags: ["阿秒计量学", "量子态层析", "退相干", "多通道电离", "PhysRevX-2020", "强场超快"]
-related: ["RABBITT", "pump-probe", "多通道电离退相干", "强场电离", "电子波包(EWP)", "量子态层析", "阿秒条纹计量"]
+related: ["RABBITT", "general-attosecond-streaking-20260822", "pump-probe", "多通道电离退相干", "强场电离", "强场超快", "电子波包(EWP)", "量子态层析", "阿秒条纹计量"]
 source_raw: "2020-PhysRevX.10.031048-quantifying-decoherence-in-attosecond-metrology.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -79,9 +79,11 @@ review_status: "pending"
 ## 关联概念
 
 - [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
 - [[pump-probe]]
 - [[多通道电离退相干]]
 - [[强场电离]]
+- [[强场超快]]
 - [[电子波包(EWP)]]
 - [[量子态层析]]
 - [[阿秒条纹计量]]

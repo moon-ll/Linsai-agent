@@ -2,9 +2,9 @@
 title: "2026-2608_20306-computational-methods-of-wave-propagation-for-semi"
 type: "papers"
 created: "2026-08-29T14:08:23Z"
-updated: "2026-09-25T15:44:36Z"
+updated: "2026-09-26T05:00:33Z"
 tags: ["deepxiv-论文库", "深度解析", "固体HHG传播效应 / Maxwell-SBE耦合模拟"]
-related: ["2026-2512_13311-a-precision-apparatus-for-high-harmonic-spectrosco", "FROG", "Krausz", "三步模型", "偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）", "相位匹配"]
+related: ["2026-2512_13311-a-precision-apparatus-for-high-harmonic-spectrosco", "2512.13311", "2607.27847", "Computational Methods of Wave Propagation for Semiclassical Models of High Harmonic Generation in Bulk Solids", "FROG", "Krausz", "三步模型", "偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）", "相位匹配"]
 source_raw: "2026-2608.20306-computational-methods-of-wave-propagation-for-semi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -178,6 +178,9 @@ Gap: 固体 HHG 的微观理论（SBE/TDDFT/三步模型）与实验对比时普
 ## 关联概念
 
 - [[2026-2512_13311-a-precision-apparatus-for-high-harmonic-spectrosco]]
+- [[2512.13311]]
+- [[2607.27847]]
+- [[Computational Methods of Wave Propagation for Semiclassical Models of High Harmonic Generation in Bulk Solids]]
 - [[FROG]]
 - [[Krausz]]
 - [[三步模型]]

@@ -2,9 +2,9 @@
 title: "Lagrange 乘子法约束贝叶斯优化及其在 LDMOS 晶体管设计中的应用"
 type: "papers"
 created: "2026-09-06T10:50:44Z"
-updated: "2026-09-06T10:54:07Z"
+updated: "2026-09-26T04:58:04Z"
 tags: ["贝叶斯优化", "约束优化", "Lagrange乘子法", "跨学科方法论", "器件设计"]
-related: ["LDMOS", "Lagrange松弛", "强场超快光学实验调参", "相位匹配", "约束贝叶斯优化"]
+related: ["LDMOS", "Lagrange松弛", "强场超快", "强场超快光学实验调参", "相位匹配", "约束贝叶斯优化"]
 source_raw: "2023-2308.09612-constrained-bayesian-optimization-using-a-lagrange-multiplie.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -55,6 +55,7 @@ review_status: "pending"
 
 - [[LDMOS]]
 - [[Lagrange松弛]]
+- [[强场超快]]
 - [[强场超快光学实验调参]]
 - [[相位匹配]]
 - [[约束贝叶斯优化]]

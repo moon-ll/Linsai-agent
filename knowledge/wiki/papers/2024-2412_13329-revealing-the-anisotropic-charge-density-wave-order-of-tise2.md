@@ -2,10 +2,13 @@
 title: "2024-2412_13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2"
 type: "papers"
 created: "2026-09-25T19:45:07Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:26Z"
+tags: []
+related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体", "高次谐波产生"]
 source_raw: "2024-2412.13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 通过高次谐波产生揭示 TiSe2 的各向异性电荷密度波序
@@ -68,5 +71,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

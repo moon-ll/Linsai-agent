@@ -2,9 +2,9 @@
 title: "带隙Dirac材料中高次谐波的相干抑制与退相干诱导重入"
 type: "papers"
 created: "2026-09-09T04:52:27Z"
-updated: "2026-09-10T04:56:33Z"
+updated: "2026-09-26T04:58:38Z"
 tags: ["强场超快", "固体高次谐波", "Dirac材料", "退相干", "带间-带内干涉"]
-related: ["2503.11432", "interband-intraband干涉", "key-transient-quantum-phase-optical-20260726", "半导体Bloch方程", "固体HHG", "固体高次谐波", "拓扑绝缘体", "瞬态量子相干"]
+related: ["2503.11432", "interband-intraband干涉", "key-transient-quantum-phase-optical-20260726", "半导体Bloch方程", "固体HHG", "固体高次谐波", "强场超快", "拓扑绝缘体", "瞬态量子相干"]
 source_raw: "2025-2503.11432-coherent-suppression-and-dephasing-induced-reentrance-of-hig.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -84,6 +84,7 @@ review_status: "pending"
 - [[半导体Bloch方程]]
 - [[固体HHG]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[瞬态量子相干]]
 <!-- /linsai-wikilinks -->

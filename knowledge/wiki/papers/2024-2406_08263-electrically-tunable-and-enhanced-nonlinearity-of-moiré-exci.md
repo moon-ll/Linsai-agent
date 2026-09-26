@@ -2,10 +2,13 @@
 title: "2024-2406_08263-electrically-tunable-and-enhanced-nonlinearity-of-moiré-exci"
 type: "papers"
 created: "2026-08-29T10:52:21Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:13Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2024-2406.08263-electrically-tunable-and-enhanced-nonlinearity-of-moiré-exci.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 莫尔激子-极化激元非线性增强与电学可调的微观理论
@@ -160,5 +163,5 @@ $$H_{xp} = \omega_c c^\dagger_0 c_0 + \sum_{\bar\alpha}(E^{\bar\alpha}_\sigma + 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

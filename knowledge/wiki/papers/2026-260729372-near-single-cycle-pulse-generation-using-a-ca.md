@@ -2,9 +2,9 @@
 title: "2026-260729372-near-single-cycle-pulse-generation-using-a-ca"
 type: "papers"
 created: "2026-08-29T12:41:23Z"
-updated: "2026-09-25T15:52:20Z"
+updated: "2026-09-26T05:00:11Z"
 tags: []
-related: ["FROG", "高次谐波产生"]
+related: ["FROG", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-260729372-near-single-cycle-pulse-generation-using-a-ca.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,4 +95,5 @@ HHG 发现至今 30 余年，已能产生阿秒脉冲，但大多数光源产生
 
 - [[FROG]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

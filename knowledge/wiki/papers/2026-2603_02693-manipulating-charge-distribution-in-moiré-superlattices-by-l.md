@@ -2,9 +2,9 @@
 title: "2026-2603_02693-manipulating-charge-distribution-in-moiré-superlattices-by-l"
 type: "papers"
 created: "2026-08-29T04:48:20Z"
-updated: "2026-09-25T15:43:21Z"
+updated: "2026-09-26T04:59:40Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["2603.02693", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2603.02693-manipulating-charge-distribution-in-moiré-superlattices-by-l.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -160,5 +160,7 @@ merged_from: ["wiki/papers/2603.02693.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.02693]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

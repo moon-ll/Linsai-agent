@@ -2,9 +2,9 @@
 title: "2026-2606_31358-ultrafast-magnetization-induced-by-linearly-polari"
 type: "papers"
 created: "2026-08-29T17:20:55Z"
-updated: "2026-09-25T15:43:49Z"
+updated: "2026-09-26T05:00:09Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: []
+related: ["MnPS3", "Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors", "交变磁体"]
 source_raw: "2026-2606.31358-ultrafast-magnetization-induced-by-linearly-polari.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,5 +130,7 @@ Gap: 线偏振飞秒脉冲在非磁性半导体中诱导超快磁化此前被认
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

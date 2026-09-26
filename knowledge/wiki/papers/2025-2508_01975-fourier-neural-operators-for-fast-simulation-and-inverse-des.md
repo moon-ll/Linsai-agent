@@ -2,10 +2,13 @@
 title: "2025-2508_01975-fourier-neural-operators-for-fast-simulation-and-inverse-des"
 type: "papers"
 created: "2026-09-25T21:09:36Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:55Z"
+tags: []
+related: ["2508.01975", "key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2025-2508.01975-fourier-neural-operators-for-fast-simulation-and-inverse-des.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Diffusion Models for Inverse Problems：从后验采样到盲问题与文本调控的系统综述
@@ -69,5 +72,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2508.01975]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

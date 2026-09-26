@@ -2,9 +2,9 @@
 title: "Valleytronics in 2D Materials Roadmap (arXiv:2603.01427)"
 type: "papers"
 created: "2026-09-23T04:50:11Z"
-updated: "2026-09-23T04:57:04Z"
+updated: "2026-09-26T04:59:39Z"
 tags: ["能谷电子学", "2D材料", "光波谷电子学", "Roadmap", "强场超快", "Berry曲率"]
-related: ["Berry curvature", "Valleytronics in 2D Materials Roadmap", "lightwave valleytronics", "valley Hall effect", "平带谷电子学", "强场太赫兹", "自旋-谷量子比特", "谷极化超快控制"]
+related: ["Berry curvature", "Valleytronics in 2D Materials Roadmap", "lightwave valleytronics", "valley Hall effect", "平带谷电子学", "强场太赫兹", "强场超快", "自旋-谷量子比特", "谷极化超快控制"]
 source_raw: "2026-260301427-valleytronics-in-2d-materials-roadmap.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -68,6 +68,7 @@ review_status: "pending"
 - [[valley Hall effect]]
 - [[平带谷电子学]]
 - [[强场太赫兹]]
+- [[强场超快]]
 - [[自旋-谷量子比特]]
 - [[谷极化超快控制]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2609_01844-symmetry-selective-nonrelativistic-spin-splitting-in-antifer"
 type: "papers"
 created: "2026-09-25T19:34:04Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:37Z"
+tags: []
+related: ["2510.00605", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2609.01844-symmetry-selective-nonrelativistic-spin-splitting-in-antifer.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 相干声子驱动反铁磁体中的对称选择性非相对论自旋劈裂（MnPS₃ 第一性原理研究）
@@ -63,5 +66,10 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2510.00605]]
+- [[MnPS3]]
+- [[arpes]]
+- [[dmft]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

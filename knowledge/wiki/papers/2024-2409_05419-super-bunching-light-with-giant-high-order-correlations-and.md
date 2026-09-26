@@ -2,9 +2,9 @@
 title: "2024-2409_05419-super-bunching-light-with-giant-high-order-correlations-and"
 type: "papers"
 created: "2026-08-29T11:48:59Z"
-updated: "2026-08-30T04:53:55Z"
+updated: "2026-09-26T04:58:18Z"
 tags: []
-related: ["相位匹配"]
+related: ["强场超快", "相位匹配"]
 source_raw: "2024-2409.05419-super-bunching-light-with-giant-high-order-correlations-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,5 +86,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

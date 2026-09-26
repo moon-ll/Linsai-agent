@@ -2,9 +2,9 @@
 title: "CoF₃：一种 g 波交变磁体"
 type: "papers"
 created: "2026-09-14T10:54:08Z"
-updated: "2026-09-14T10:57:21Z"
+updated: "2026-09-26T04:58:18Z"
 tags: ["交变磁体", "g波对称性", "DFT+U", "自旋群论", "CoF3", "强场超快"]
-related: ["Berry曲率", "MnPS3光致磁化", "arpes", "g波自旋分裂", "交变磁体（Altermagnet）", "反常霍尔效应", "自旋群对称性"]
+related: ["Berry曲率", "MnPS3", "MnPS3光致磁化", "arpes", "g波自旋分裂", "交变磁体", "交变磁体（Altermagnet）", "反常霍尔效应", "强场超快", "自旋群对称性"]
 source_raw: "2024-2409.12526-cof3-a-g-wave-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -56,10 +56,13 @@ review_status: "pending"
 ## 关联概念
 
 - [[Berry曲率]]
+- [[MnPS3]]
 - [[MnPS3光致磁化]]
 - [[arpes]]
 - [[g波自旋分裂]]
+- [[交变磁体]]
 - [[交变磁体（Altermagnet）]]
 - [[反常霍尔效应]]
+- [[强场超快]]
 - [[自旋群对称性]]
 <!-- /linsai-wikilinks -->

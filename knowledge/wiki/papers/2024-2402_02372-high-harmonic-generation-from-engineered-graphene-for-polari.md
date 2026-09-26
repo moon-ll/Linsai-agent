@@ -2,9 +2,9 @@
 title: "Engineered Graphene HHG for Polarization Tailoring — Paper Note"
 type: "papers"
 created: "2026-09-13T12:00:21Z"
-updated: "2026-09-25T15:53:52Z"
+updated: "2026-09-26T04:58:07Z"
 tags: ["高次谐波", "graphene", "strain-engineering", "polarization-control", "强场超快", "2D-materials", "moire-probe"]
-related: ["general-moire-strong-field-probe-20260726", "high-harmonic generation in solids", "polarization-tailored HHG", "strain engineering in 2D materials", "strong-field moiré probe", "twisted bilayer graphene", "固体高次谐波", "高次谐波产生"]
+related: ["2402.02372", "general-moire-strong-field-probe-20260726", "high-harmonic generation in solids", "polarization-tailored HHG", "strain engineering in 2D materials", "strong-field moiré probe", "twisted bilayer graphene", "固体高次谐波", "强场超快", "高次谐波产生"]
 source_raw: "2024-2402.02372-high-harmonic-generation-from-engineered-graphene-for-polari.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -103,6 +103,7 @@ I have comprehensive content. Note that this paper is on strained graphene (engi
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2402.02372]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[high-harmonic generation in solids]]
 - [[polarization-tailored HHG]]
@@ -110,5 +111,6 @@ I have comprehensive content. Note that this paper is on strained graphene (engi
 - [[strong-field moiré probe]]
 - [[twisted bilayer graphene]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

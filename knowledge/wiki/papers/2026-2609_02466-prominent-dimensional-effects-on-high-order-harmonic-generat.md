@@ -2,10 +2,13 @@
 title: "2026-2609_02466-prominent-dimensional-effects-on-high-order-harmonic-generat"
 type: "papers"
 created: "2026-09-25T20:14:32Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:37Z"
+tags: []
+related: ["arpes", "dmft", "三步模型", "交变磁体", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.02466-prominent-dimensional-effects-on-high-order-harmonic-generat.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 维度效应对强关联电子体系高次谐波产生的显著影响
@@ -96,5 +99,11 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[dmft]]
+- [[三步模型]]
+- [[交变磁体]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2606_04219-breaking-the-width-scaling-limit-in-high-performan"
 type: "papers"
 created: "2026-08-29T14:14:28Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:02Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2606.04219-breaking-the-width-scaling-limit-in-high-performan.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Breaking the width-scaling limit in high-performance atomically thin 2D nanoribbon transistors
@@ -52,5 +55,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

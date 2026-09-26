@@ -2,9 +2,9 @@
 title: "考虑机械弛豫的扭转双层石墨烯多体电子性质建模与计算"
 type: "papers"
 created: "2026-08-28T11:01:17Z"
-updated: "2026-09-25T15:52:08Z"
+updated: "2026-09-26T04:58:40Z"
 tags: ["扭转双层石墨烯", "多体物理", "Hartree-Fock", "机械弛豫", "平带关联", "moiré强场探测"]
-related: ["flat band关联电子", "general-moire-strong-field-probe-20260726", "moiré系统", "pump-probe", "强场超快光学", "晶格弛豫效应", "高次谐波产生"]
+related: ["2504.03479", "flat band关联电子", "general-moire-strong-field-probe-20260726", "moiré系统", "pump-probe", "强场超快", "强场超快光学", "晶格弛豫效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.03479-modeling-and-computing-many-body-electronic-properties-of-tw.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -154,11 +154,14 @@ TBG 的研究起源于 2018 年麻省理工学院团队在魔角（~1.1°）附�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2504.03479]]
 - [[flat band关联电子]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[moiré系统]]
 - [[pump-probe]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[晶格弛豫效应]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

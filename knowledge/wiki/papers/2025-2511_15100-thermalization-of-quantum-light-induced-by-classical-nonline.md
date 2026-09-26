@@ -2,9 +2,9 @@
 title: "经典非线性波动力学诱导量子光热化"
 type: "papers"
 created: "2026-08-26T04:50:48Z"
-updated: "2026-09-09T04:55:54Z"
+updated: "2026-09-26T04:59:11Z"
 tags: ["量子光学", "非线性动力学", "热化", "强场物理", "BSV-HHG", "量子光场"]
-related: ["general-bsv-driven-hhg-quantum-20260726", "参量下转换", "玻色-爱因斯坦分布", "相位匹配", "经典-量子对应", "量子光热化", "高次谐波量子光学"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "参量下转换", "强场超快", "玻色-爱因斯坦分布", "相位匹配", "经典-量子对应", "量子光热化", "高次谐波量子光学"]
 source_raw: "2025-2511.15100-thermalization-of-quantum-light-induced-by-classical-nonline.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -63,6 +63,7 @@ review_status: "pending"
 
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[参量下转换]]
+- [[强场超快]]
 - [[玻色-爱因斯坦分布]]
 - [[相位匹配]]
 - [[经典-量子对应]]

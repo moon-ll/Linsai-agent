@@ -2,10 +2,13 @@
 title: "2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution"
 type: "papers"
 created: "2026-09-25T18:30:21Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:55Z"
+tags: []
+related: ["dmft", "三步模型", "量子几何反演"]
 source_raw: "2025-2508.00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 中红外电场下 Mott 转变亚周期演化的高次谐波印记：1D 铜氧物 Sr₂CuO₃ 中 Mott 绝缘态超快熔化的 HHG 研究
@@ -78,5 +81,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[dmft]]
+- [[三步模型]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

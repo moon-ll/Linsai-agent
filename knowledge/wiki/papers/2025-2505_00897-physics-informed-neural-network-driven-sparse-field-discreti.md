@@ -2,9 +2,9 @@
 title: "Physics-Informed Neural Network-Driven Sparse Field Discretization Method for Near-Field Acoustic Holography"
 type: "papers"
 created: "2026-09-08T04:53:01Z"
-updated: "2026-09-25T15:42:35Z"
+updated: "2026-09-26T04:58:43Z"
 tags: ["PINN", "逆问题", "稀疏反演", "正则化", "近场全息"]
-related: ["FROG", "Tikhonov正则化", "general-quantum-geometry-inversion-20260726", "物理信息神经网络", "物理信息神经网络（PINN）", "稀疏场重建", "逆问题正则化"]
+related: ["2505.00897", "FROG", "Tikhonov正则化", "general-quantum-geometry-inversion-20260726", "强场超快", "物理信息神经网络", "物理信息神经网络（PINN）", "稀疏场重建", "逆问题正则化", "量子几何反演"]
 source_raw: "2025-2505.00897-physics-informed-neural-network-driven-sparse-field-discreti.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -146,11 +146,14 @@ PINN-SFD 在所有数据集上的 NMSE 和 NCC 均一致性地优于 C-ESM，尤
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2505.00897]]
 - [[FROG]]
 - [[Tikhonov正则化]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[物理信息神经网络]]
 - [[物理信息神经网络（PINN）]]
 - [[稀疏场重建]]
 - [[逆问题正则化]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

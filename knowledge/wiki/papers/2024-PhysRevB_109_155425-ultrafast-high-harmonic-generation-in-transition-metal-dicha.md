@@ -2,9 +2,9 @@
 title: "Ultrafast high harmonic generation in transition metal dichalcogenide quantum dots"
 type: "papers"
 created: "2026-09-13T10:53:32Z"
-updated: "2026-09-25T15:57:35Z"
+updated: "2026-09-26T04:58:28Z"
 tags: ["高次谐波", "TMDC", "quantum-dot", "强场超快", "MoS2", "非线性响应", "纳米尺度"]
-related: ["MoS2-quantum-dot", "NSFC-强场超快", "finite-system-nonlinear-response", "general-berry-mnps3-rashba-20260816", "transition-metal-dichalcogenide-HHG", "三步模型", "高次谐波产生"]
+related: ["MnPS3", "MoS2-quantum-dot", "NSFC-强场超快", "finite-system-nonlinear-response", "general-berry-mnps3-rashba-20260816", "general-mos2-20260905", "transition-metal-dichalcogenide-HHG", "三步模型", "强场超快", "高次谐波产生"]
 source_raw: "2024-PhysRevB.109.155425-ultrafast-high-harmonic-generation-in-transition-metal-dicha.md"
 growth_stage: "growing"
 confidence: 0.3
@@ -66,11 +66,14 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[MnPS3]]
 - [[MoS2-quantum-dot]]
 - [[NSFC-强场超快]]
 - [[finite-system-nonlinear-response]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[general-mos2-20260905]]
 - [[transition-metal-dichalcogenide-HHG]]
 - [[三步模型]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

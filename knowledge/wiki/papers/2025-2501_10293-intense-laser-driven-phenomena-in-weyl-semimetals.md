@@ -2,10 +2,13 @@
 title: "2025-2501_10293-intense-laser-driven-phenomena-in-weyl-semimetals"
 type: "papers"
 created: "2026-09-25T21:15:05Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:33Z"
+tags: []
+related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2025-2501.10293-intense-laser-driven-phenomena-in-weyl-semimetals.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 强激光驱动下的外尔半金属现象：反常高次谐波、手性光电流与拓扑非线性霍尔效应（博士论文综述）
@@ -87,5 +90,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

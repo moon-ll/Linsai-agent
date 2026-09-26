@@ -2,9 +2,9 @@
 title: "非绝热效应在高次谐波产生中的作用——一个全解析方法"
 type: "papers"
 created: "2026-09-21T04:51:08Z"
-updated: "2026-09-25T15:53:57Z"
+updated: "2026-09-26T04:58:49Z"
 tags: ["高次谐波", "非绝热效应", "Keldysh参数", "全解析方法", "库仑修正", "强场超快"]
-related: ["Corkum", "Keldysh近似", "Lewenstein模型", "key-transient-quantum-phase-optical-20260726", "三步模型", "库仑修正HHG", "强场近似(SFA)", "瞬态量子相位光学", "高次谐波产生"]
+related: ["2506.20257", "Corkum", "Keldysh近似", "Lewenstein模型", "key-transient-quantum-phase-optical-20260726", "三步模型", "库仑修正HHG", "强场超快", "强场近似(SFA)", "瞬态量子相位光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.20257-nonadiabatic-effect-in-high-order-harmonic-generation-reveal.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -103,13 +103,16 @@ HHG 自 1980 年代末在 noble gas 中首次实验观测（McPherson 等人在 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.20257]]
 - [[Corkum]]
 - [[Keldysh近似]]
 - [[Lewenstein模型]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[三步模型]]
 - [[库仑修正HHG]]
+- [[强场超快]]
 - [[强场近似(SFA)]]
 - [[瞬态量子相位光学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

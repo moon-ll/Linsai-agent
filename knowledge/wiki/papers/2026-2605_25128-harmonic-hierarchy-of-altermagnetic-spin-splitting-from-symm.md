@@ -2,9 +2,9 @@
 title: "2026-2605_25128-harmonic-hierarchy-of-altermagnetic-spin-splitting-from-symm"
 type: "papers"
 created: "2026-08-29T08:29:54Z"
-updated: "2026-09-25T15:43:41Z"
+updated: "2026-09-26T04:59:58Z"
 tags: []
-related: ["arpes", "固体高次谐波"]
+related: ["2605.25128", "arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快"]
 source_raw: "2026-2605.25128-harmonic-hierarchy-of-altermagnetic-spin-splitting-from-symm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,6 +137,10 @@ merged_from: ["wiki/papers/2605.25128.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.25128]]
 - [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
 - [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "临界耦合零阶共振用于超薄非线性光子学"
 type: "papers"
 created: "2026-09-24T10:51:17Z"
-updated: "2026-09-24T10:55:04Z"
+updated: "2026-09-26T05:00:12Z"
 tags: ["MoS2", "SHG", "临界耦合", "零阶共振", "超薄非线性光子学", "强场增强"]
-related: ["二维材料腔QED", "二阶非线性", "亚波长光子学", "强场超快光学", "高次谐波产生"]
+related: ["general-mos2-20260905", "二维材料腔QED", "二阶非线性", "亚波长光子学", "强场超快", "强场超快光学", "高次谐波产生"]
 source_raw: "2026-2607.04671-critically-coupled-zeroth-order-resonance-for-ultrathin-nonl.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -54,9 +54,11 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[二维材料腔QED]]
 - [[二阶非线性]]
 - [[亚波长光子学]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

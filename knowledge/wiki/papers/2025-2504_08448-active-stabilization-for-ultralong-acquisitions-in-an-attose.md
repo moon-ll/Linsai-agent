@@ -2,9 +2,9 @@
 title: "2025-2504_08448-active-stabilization-for-ultralong-acquisitions-in-an-attose"
 type: "papers"
 created: "2026-08-29T05:57:46Z"
-updated: "2026-09-25T15:42:34Z"
+updated: "2026-09-26T04:58:41Z"
 tags: []
-related: ["COLTRIMS", "RABBITT", "pump-probe", "高次谐波产生"]
+related: ["2504.08448", "COLTRIMS", "RABBITT", "general-attosecond-streaking-20260822", "pump-probe", "强场超快", "高次谐波产生"]
 source_raw: "2025-2504.08448-active-stabilization-for-ultralong-acquisitions-in-an-attose.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -208,8 +208,11 @@ $$S_{2q}(\tau) = S_0 + A\cos[2\omega_0\tau + \phi]$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2504.08448]]
 - [[COLTRIMS]]
 - [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
 - [[pump-probe]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

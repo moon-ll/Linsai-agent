@@ -2,9 +2,9 @@
 title: "2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to"
 type: "papers"
 created: "2026-08-29T05:17:49Z"
-updated: "2026-09-25T15:41:49Z"
+updated: "2026-09-26T04:57:59Z"
 tags: []
-related: []
+related: ["2021-1910_07893-observation-of-interband-collective-excitations-in-twisted-b"]
 source_raw: "2021-1910.07893-collective-excitations-in-twisted-bilayer-graphene-close-to.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -23,5 +23,5 @@ updated_at: "2026-09-25T15:41:49Z"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2021-1910_07893-observation-of-interband-collective-excitations-in-twisted-b]]
 <!-- /linsai-wikilinks -->

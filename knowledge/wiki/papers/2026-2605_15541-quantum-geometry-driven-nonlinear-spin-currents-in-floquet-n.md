@@ -2,9 +2,9 @@
 title: "2026-2605_15541-quantum-geometry-driven-nonlinear-spin-currents-in-floquet-n"
 type: "papers"
 created: "2026-08-30T08:28:51Z"
-updated: "2026-09-25T15:43:38Z"
+updated: "2026-09-26T04:59:56Z"
 tags: []
-related: ["arpes", "general-berry-mnps3-rashba-20260816"]
+related: ["2605.15541", "Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2605.15541-quantum-geometry-driven-nonlinear-spin-currents-in-floquet-n.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -154,6 +154,11 @@ $$\sigma^{i\mu\nu}_\alpha=\int_k f_k\bigl(\Gamma^{i\mu\nu}_{\rm geom}+\Gamma^{i\
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.15541]]
+- [[Berry曲率]]
+- [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

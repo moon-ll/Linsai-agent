@@ -2,9 +2,9 @@
 title: "2026-2605_25241-imaging-surface-magnetization-in-altermagnetic-mnte-films"
 type: "papers"
 created: "2026-08-29T08:50:13Z"
-updated: "2026-09-12T04:56:00Z"
+updated: "2026-09-26T04:59:58Z"
 tags: []
-related: ["arpes"]
+related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2605.25241-imaging-surface-magnetization-in-altermagnetic-mnte-films.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,4 +88,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

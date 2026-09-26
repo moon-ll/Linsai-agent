@@ -2,10 +2,13 @@
 title: "2026-2607_12754-twist-engineering-for-reconfigurable-optical-and-optoelectro"
 type: "papers"
 created: "2026-09-25T21:10:58Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:16Z"
+tags: []
+related: ["Twist Engineering for Reconfigurable Optical and Optoelectronic Devices", "强场超快"]
 source_raw: "2026-2607.12754-twist-engineering-for-reconfigurable-optical-and-optoelectro.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Twist Engineering for Reconfigurable Optical and Optoelectronic Devices
@@ -98,5 +101,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Twist Engineering for Reconfigurable Optical and Optoelectronic Devices]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

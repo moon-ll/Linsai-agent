@@ -2,10 +2,13 @@
 title: "2026-2607_19483-optical-magnetic-switching-in-odd-parity-magnets-with-spin-o"
 type: "papers"
 created: "2026-09-25T20:50:56Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:19Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "拓扑绝缘体"]
 source_raw: "2026-2607.19483-optical-magnetic-switching-in-odd-parity-magnets-with-spin-o.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Odd-Parity 磁体中光诱导磁态切换与拓扑控制：Floquet 调控 p/f 波磁体自旋极化与 Chern 数符号
@@ -82,5 +85,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

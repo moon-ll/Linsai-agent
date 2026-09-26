@@ -2,10 +2,13 @@
 title: "2026-2604_10915-twist-controlled-symmetry-breaking-in-surface-phonon-polarit"
 type: "papers"
 created: "2026-08-29T09:41:17Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:48Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2604.10915-twist-controlled-symmetry-breaking-in-surface-phonon-polarit.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Twist-Controlled Symmetry Breaking in Surface Phonon Polariton Moiré Metasurfaces
@@ -107,5 +110,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

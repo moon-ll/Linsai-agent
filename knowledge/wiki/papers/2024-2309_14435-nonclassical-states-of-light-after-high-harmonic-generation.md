@@ -2,9 +2,9 @@
 title: "Nonclassical states of light after high-harmonic generation in semiconductors: a Bloch-based perspective"
 type: "papers"
 created: "2026-09-16T04:54:13Z"
-updated: "2026-09-25T15:53:51Z"
+updated: "2026-09-26T04:58:06Z"
 tags: ["高次谐波", "semiconductor-Bloch", "nonclassical-light", "Wigner-negativity", "mode-entanglement", "ZnO", "强场超快"]
-related: ["attosecond-science", "general-bsv-driven-hhg-quantum-20260726", "nonclassical-light-heralding", "quantum-electrodynamics-HHG", "quantum-geometry-inversion", "semiconductor-Bloch-equations", "高次谐波产生"]
+related: ["2309.14435", "attosecond-science", "general-bsv-driven-hhg-quantum-20260726", "nonclassical-light-heralding", "quantum-electrodynamics-HHG", "quantum-geometry-inversion", "semiconductor-Bloch-equations", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2309.14435-nonclassical-states-of-light-after-high-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -81,11 +81,14 @@ merged_from: ["wiki/papers/2309.14435.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2309.14435]]
 - [[attosecond-science]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[nonclassical-light-heralding]]
 - [[quantum-electrodynamics-HHG]]
 - [[quantum-geometry-inversion]]
 - [[semiconductor-Bloch-equations]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

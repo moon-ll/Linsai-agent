@@ -2,10 +2,13 @@
 title: "2025-2510_23784-metallic-electro-optic-effect-in-twisted-double-bilayer-grap"
 type: "papers"
 created: "2026-08-29T07:39:53Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:08Z"
+tags: []
+related: ["交变磁体", "强场超快"]
 source_raw: "2025-2510.23784-metallic-electro-optic-effect-in-twisted-double-bilayer-grap.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Metallic Electro-Optic Effect in Twisted Double-Bilayer Graphene
@@ -67,5 +70,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

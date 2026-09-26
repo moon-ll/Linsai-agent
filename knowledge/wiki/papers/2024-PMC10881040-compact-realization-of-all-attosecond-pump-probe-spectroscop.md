@@ -2,9 +2,9 @@
 title: "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop"
 type: "papers"
 created: "2026-09-18T10:58:50Z"
-updated: "2026-09-18T11:05:22Z"
+updated: "2026-09-26T04:58:27Z"
 tags: []
-related: ["pump-probe"]
+related: ["pump-probe", "强场超快"]
 source_raw: "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,4 +62,5 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[pump-probe]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

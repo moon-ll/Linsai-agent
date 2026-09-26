@@ -2,10 +2,13 @@
 title: "2025-2507_15853-optimized-fabrication-procedure-for-high-quality-graphene-ba"
 type: "papers"
 created: "2026-08-29T11:18:36Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:53Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2507.15853-optimized-fabrication-procedure-for-high-quality-graphene-ba.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Optimized Fabrication Procedure for High-Quality Graphene-based Moiré Superlattice Devices：石墨烯莫尔超晶格器件高均匀性扭转角制备优化方案
@@ -59,5 +62,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

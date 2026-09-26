@@ -2,9 +2,9 @@
 title: "Twisted Bilayer Graphene 的拓扑相图与量子度量——强场超快视角的笔记"
 type: "papers"
 created: "2026-09-21T04:51:58Z"
-updated: "2026-09-25T15:42:46Z"
+updated: "2026-09-26T04:59:29Z"
 tags: ["moire", "twisted-bilayer-graphene", "topology", "Chern-insulator", "quantum-metric", "remote-band-hybridization", "strong-field-probe"]
-related: ["Chern数C=±2", "TBG平带拓扑", "arpes", "general-moire-strong-field-probe-20260726", "moiré强场探测", "固体高次谐波", "远程能带杂化", "量子度量/量子几何"]
+related: ["2507.05341", "Berry曲率", "Chern数C=±2", "TBG平带拓扑", "arpes", "general-moire-strong-field-probe-20260726", "moiré强场探测", "固体高次谐波", "强场超快", "远程能带杂化", "量子度量/量子几何"]
 source_raw: "2026-2507.05341-topological-phase-diagram-of-twisted-bilayer-graphene-as-a-f.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -129,12 +129,15 @@ merged_from: ["wiki/papers/2507.05341.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2507.05341]]
+- [[Berry曲率]]
 - [[Chern数C=±2]]
 - [[TBG平带拓扑]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[moiré强场探测]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[远程能带杂化]]
 - [[量子度量/量子几何]]
 <!-- /linsai-wikilinks -->

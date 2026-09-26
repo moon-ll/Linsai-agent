@@ -2,10 +2,13 @@
 title: "2026-2510_18009-terahertz-switch-using-an-array-of-subwavelength-m"
 type: "papers"
 created: "2026-08-29T17:57:11Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:31Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2510.18009-terahertz-switch-using-an-array-of-subwavelength-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Terahertz Switch Using an Array of Subwavelength Metallic Holes-coupled-disks
@@ -51,5 +54,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

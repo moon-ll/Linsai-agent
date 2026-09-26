@@ -2,9 +2,9 @@
 title: "2024-2407_07752-high-harmonic-generation-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:51:36Z"
-updated: "2026-09-25T15:52:04Z"
+updated: "2026-09-26T04:58:15Z"
 tags: []
-related: ["三步模型", "高次谐波产生"]
+related: ["2407.07752", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.07752-high-harmonic-generation-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -173,6 +173,11 @@ merged_from: ["wiki/papers/2407.07752.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2407.07752]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[三步模型]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

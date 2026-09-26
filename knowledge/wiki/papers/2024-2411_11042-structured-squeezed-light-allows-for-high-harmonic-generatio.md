@@ -2,9 +2,9 @@
 title: "2024-2411_11042-structured-squeezed-light-allows-for-high-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T03:15:12Z"
-updated: "2026-08-29T04:55:29Z"
+updated: "2026-09-26T04:58:23Z"
 tags: []
-related: ["RABBITT", "三步模型"]
+related: ["RABBITT", "三步模型", "强场超快"]
 source_raw: "2024-2411.11042-structured-squeezed-light-allows-for-high-harmonic-generatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -200,4 +200,5 @@ $$|r, \alpha\rangle_\mu = \hat{D}_\mu(\alpha)\hat{S}_\mu(r)|0\rangle$$
 
 - [[RABBITT]]
 - [[三步模型]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

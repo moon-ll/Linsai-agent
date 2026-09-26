@@ -2,9 +2,9 @@
 title: "CrSb中交变磁性自旋分裂的三维动量映射"
 type: "papers"
 created: "2026-09-15T04:53:55Z"
-updated: "2026-09-15T04:55:52Z"
+updated: "2026-09-26T04:59:21Z"
 tags: ["交变磁性", "ARPES", "CrSb", "自旋分裂", "g-wave"]
-related: ["arpes", "交变磁性序", "强场超快磁光动力学", "紧束缚模型"]
+related: ["arpes", "交变磁性序", "强场超快", "强场超快磁光动力学", "紧束缚模型"]
 source_raw: "2025-s41467-025-56647-7-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,6 +59,7 @@ review_status: "pending"
 
 - [[arpes]]
 - [[交变磁性序]]
+- [[强场超快]]
 - [[强场超快磁光动力学]]
 - [[紧束缚模型]]
 <!-- /linsai-wikilinks -->

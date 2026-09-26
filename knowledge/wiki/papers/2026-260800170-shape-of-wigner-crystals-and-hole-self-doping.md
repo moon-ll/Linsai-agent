@@ -2,10 +2,13 @@
 title: "2026-260800170-shape-of-wigner-crystals-and-hole-self-doping"
 type: "papers"
 created: "2026-08-29T12:21:04Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:21Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-260800170-shape-of-wigner-crystals-and-hole-self-doping.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Shape of Wigner Crystals and Hole Self-Doping in a Mexican-Hat Dispersion
@@ -98,5 +101,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

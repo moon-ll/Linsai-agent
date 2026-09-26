@@ -2,10 +2,13 @@
 title: "2026-2607_02717-correlation-induced-topological-reconstruction-in-a-periodic"
 type: "papers"
 created: "2026-09-25T21:06:57Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:12Z"
+tags: []
+related: ["general-moire-strong-field-probe-20260726", "拓扑绝缘体"]
 source_raw: "2026-2607.02717-correlation-induced-topological-reconstruction-in-a-periodic.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 关联驱动的 Kagome 莫特绝缘体中的关联诱导拓扑重构
@@ -84,5 +87,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-moire-strong-field-probe-20260726]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

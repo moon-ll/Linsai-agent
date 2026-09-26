@@ -2,9 +2,9 @@
 title: "Floquet工程化在高次谐波生成中的揭示"
 type: "papers"
 created: "2026-09-10T10:55:46Z"
-updated: "2026-09-10T10:56:22Z"
+updated: "2026-09-26T04:58:51Z"
 tags: ["Floquet工程", "高次谐波", "强场超快", "光致能带杂化", "MgO", "非绝热耦合"]
-related: ["2507.03791", "Floquet-Bloch态", "floquet-engineering", "key-transient-quantum-phase-optical-20260726", "transient quantum phase", "光致能带杂化", "强场HHG", "非绝热动力学"]
+related: ["2507.03791", "Floquet-Bloch态", "floquet-engineering", "key-transient-quantum-phase-optical-20260726", "transient quantum phase", "光致能带杂化", "强场HHG", "强场超快", "非绝热动力学"]
 source_raw: "2025-2507.03791-floquet-engineering-unveiled-by-high-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -61,5 +61,6 @@ review_status: "pending"
 - [[transient quantum phase]]
 - [[光致能带杂化]]
 - [[强场HHG]]
+- [[强场超快]]
 - [[非绝热动力学]]
 <!-- /linsai-wikilinks -->

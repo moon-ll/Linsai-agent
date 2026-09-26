@@ -2,10 +2,13 @@
 title: "2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be"
 type: "papers"
 created: "2026-09-25T21:07:51Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:24Z"
+tags: []
+related: ["arpes", "强场超快"]
 source_raw: "2024-2411.18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # CoNb4Se8 中 g-wave 交变磁的费米面上/下相对论与非相对论自旋劈裂
@@ -68,5 +71,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

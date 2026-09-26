@@ -2,9 +2,9 @@
 title: "光致拓扑相变与d波交变磁体中的反常热输运——论文精读"
 type: "papers"
 created: "2026-08-28T10:42:48Z"
-updated: "2026-09-25T15:43:33Z"
+updated: "2026-09-26T04:59:51Z"
 tags: ["交变磁体", "光致拓扑相变", "反常热输运", "Floquet工程", "d波对称性", "强场超快光学"]
-related: ["Floquet理论", "arpes", "key-transient-quantum-phase-optical-20260726", "交变磁性(altermagnetism)", "光致拓扑相变(light-induced topological phase transition)", "反常热输运(anomalous thermal transport)", "拓扑绝缘体", "瞬态拓扑态"]
+related: ["2604.20164", "Floquet理论", "arpes", "dmft", "key-transient-quantum-phase-optical-20260726", "交变磁体", "交变磁性(altermagnetism)", "光致拓扑相变(light-induced topological phase transition)", "反常热输运(anomalous thermal transport)", "强场超快", "拓扑绝缘体", "瞬态拓扑态"]
 source_raw: "2026-2604.20164-light-induced-topological-phase-transitions-and-anomalous-th.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -194,12 +194,16 @@ $$H_{\sigma}^{\text{eff}}(k) = \frac{1}{T_0}\int_0^{T_0} H_\sigma(k, t) dt$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.20164]]
 - [[Floquet理论]]
 - [[arpes]]
+- [[dmft]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[交变磁体]]
 - [[交变磁性(altermagnetism)]]
 - [[光致拓扑相变(light-induced topological phase transition)]]
 - [[反常热输运(anomalous thermal transport)]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[瞬态拓扑态]]
 <!-- /linsai-wikilinks -->

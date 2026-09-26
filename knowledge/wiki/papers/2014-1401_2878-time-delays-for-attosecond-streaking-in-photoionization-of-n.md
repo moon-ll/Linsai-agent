@@ -2,9 +2,9 @@
 title: "2014-1401_2878-time-delays-for-attosecond-streaking-in-photoionization-of-n"
 type: "papers"
 created: "2026-08-29T15:48:21Z"
-updated: "2026-08-30T04:53:52Z"
+updated: "2026-09-26T04:57:54Z"
 tags: []
-related: ["RABBITT"]
+related: ["RABBITT", "强场超快"]
 source_raw: "2014-1401.2878-time-delays-for-attosecond-streaking-in-photoionization-of-n.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -176,4 +176,5 @@ $$t_{\text{EWS}} = \frac{\partial}{\partial E}[\sigma_\ell(E) + \delta_\ell(E)] 
 ## 关联概念
 
 - [[RABBITT]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

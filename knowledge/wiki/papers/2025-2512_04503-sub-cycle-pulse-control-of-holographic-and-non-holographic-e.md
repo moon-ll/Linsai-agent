@@ -2,9 +2,9 @@
 title: "Sub-cycle pulse control of holographic and non-holographic electron interferences（精读笔记）"
 type: "papers"
 created: "2026-09-17T04:58:32Z"
-updated: "2026-09-17T04:59:50Z"
+updated: "2026-09-26T04:59:14Z"
 tags: ["强场电离", "光电子全息", "亚周期脉冲", "CEP控制", "阿秒科学", "He原子", "FSH", "BSH", "TDS", "相干控制"]
-related: ["COLTRIMS", "VMI", "attosecond-pulse-shaping", "backward-scattering-holography", "carrier-envelope-phase-control", "forward-scattering-holography", "strong-field-photoelectron-holography", "sub-cycle-coherent-control", "two-dimensional-ATI"]
+related: ["COLTRIMS", "VMI", "attosecond-pulse-shaping", "backward-scattering-holography", "carrier-envelope-phase-control", "forward-scattering-holography", "strong-field-photoelectron-holography", "sub-cycle-coherent-control", "two-dimensional-ATI", "强场超快"]
 source_raw: "2025-2512.04503-sub-cycle-pulse-control-of-holographic-and-non-holographic-e.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -79,4 +79,5 @@ review_status: "pending"
 - [[strong-field-photoelectron-holography]]
 - [[sub-cycle-coherent-control]]
 - [[two-dimensional-ATI]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

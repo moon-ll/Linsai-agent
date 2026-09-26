@@ -2,9 +2,9 @@
 title: "采样分布作为学习逆问题中的正则化"
 type: "papers"
 created: "2026-09-08T04:51:26Z"
-updated: "2026-09-12T04:55:55Z"
+updated: "2026-09-26T04:58:46Z"
 tags: ["逆问题", "深度学习", "贝叶斯正则化", "隐式正则化", "采样分布"]
-related: ["general-quantum-geometry-inversion-20260726", "学习逆问题", "强场超快中的反演任务", "贝叶斯反演", "隐式正则化机制"]
+related: ["general-quantum-geometry-inversion-20260726", "学习逆问题", "强场超快", "强场超快中的反演任务", "贝叶斯反演", "量子几何反演", "隐式正则化机制"]
 source_raw: "2025-2505.25177-sampling-distributions-as-regularization-in-learned-inverse.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -62,7 +62,9 @@ review_status: "pending"
 
 - [[general-quantum-geometry-inversion-20260726]]
 - [[学习逆问题]]
+- [[强场超快]]
 - [[强场超快中的反演任务]]
 - [[贝叶斯反演]]
+- [[量子几何反演]]
 - [[隐式正则化机制]]
 <!-- /linsai-wikilinks -->

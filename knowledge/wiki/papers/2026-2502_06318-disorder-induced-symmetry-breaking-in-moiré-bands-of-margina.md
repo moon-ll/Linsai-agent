@@ -2,9 +2,9 @@
 title: "无序诱导的对称破缺：边际扭转双层MoS2的moiré带研究"
 type: "papers"
 created: "2026-09-25T04:50:10Z"
-updated: "2026-09-25T04:53:14Z"
+updated: "2026-09-26T04:59:26Z"
 tags: ["moiré-physics", "bilayer-MoS2", "symmetry-breaking", "disorder", "STS", "deepxiv-论文库", "NSFC-强场超快"]
-related: ["arpes", "disorder-dynamics", "marginally-twisted-homostructure", "moiré-flat-band", "strong-field-ultrafast-probe", "高次谐波产生"]
+related: ["arpes", "disorder-dynamics", "general-mos2-20260905", "marginally-twisted-homostructure", "moiré-flat-band", "strong-field-ultrafast-probe", "强场超快", "高次谐波产生"]
 source_raw: "2026-2502.06318-disorder-induced-symmetry-breaking-in-moiré-bands-of-margina.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -54,8 +54,10 @@ review_status: "pending"
 
 - [[arpes]]
 - [[disorder-dynamics]]
+- [[general-mos2-20260905]]
 - [[marginally-twisted-homostructure]]
 - [[moiré-flat-band]]
 - [[strong-field-ultrafast-probe]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

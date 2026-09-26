@@ -2,9 +2,9 @@
 title: "2024-2409_15601-autocorrelation-measurement-of-attosecond-pulses-based-on-tw"
 type: "papers"
 created: "2026-08-29T09:10:02Z"
-updated: "2026-09-25T15:42:13Z"
+updated: "2026-09-26T04:58:19Z"
 tags: []
-related: ["FROG", "RABBITT", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
+related: ["2409.15601", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2409.15601-autocorrelation-measurement-of-attosecond-pulses-based-on-tw.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -197,8 +197,10 @@ TPDI 概率随双脉冲时间延迟变化呈**干涉自相关（IAC）曲线**�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2409.15601]]
 - [[FROG]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

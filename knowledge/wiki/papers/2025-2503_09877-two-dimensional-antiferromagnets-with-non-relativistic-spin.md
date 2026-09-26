@@ -2,10 +2,13 @@
 title: "2025-2503_09877-two-dimensional-antiferromagnets-with-non-relativistic-spin"
 type: "papers"
 created: "2026-09-25T20:22:08Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:38Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2503.09877-two-dimensional-antiferromagnets-with-non-relativistic-spin.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Two-dimensional antiferromagnets with non-relativistic spin splitting switchable by electric polarization
@@ -105,5 +108,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

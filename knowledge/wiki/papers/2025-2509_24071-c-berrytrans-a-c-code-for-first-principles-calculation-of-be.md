@@ -2,10 +2,13 @@
 title: "2025-2509_24071-c-berrytrans-a-c-code-for-first-principles-calculation-of-be"
 type: "papers"
 created: "2026-09-20T12:02:35Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:04Z"
+tags: []
+related: ["Berry曲率", "强场超快"]
 source_raw: "2025-2509.24071-c-berrytrans-a-c-code-for-first-principles-calculation-of-be.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -64,5 +67,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

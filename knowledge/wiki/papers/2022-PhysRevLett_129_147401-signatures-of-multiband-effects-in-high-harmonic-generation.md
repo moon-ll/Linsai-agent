@@ -2,9 +2,9 @@
 title: "单层MoS2中高次谐波产生的多带效应特征"
 type: "papers"
 created: "2026-09-24T10:53:07Z"
-updated: "2026-09-24T10:55:02Z"
+updated: "2026-09-26T04:58:02Z"
 tags: ["高次谐波产生", "多带效应", "MoS2", "TD-DM理论", "复合偶极子", "扭转角依赖", "强场超快"]
-related: ["三带TD-DM", "复合偶极子矢量性", "多带高次谐波", "扭转角依赖谐波各向异性", "高次谐波产生"]
+related: ["general-mos2-20260905", "三带TD-DM", "复合偶极子矢量性", "多带高次谐波", "强场超快", "扭转角依赖谐波各向异性", "高次谐波产生"]
 source_raw: "2022-PhysRevLett.129.147401-signatures-of-multiband-effects-in-high-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,9 +55,11 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[三带TD-DM]]
 - [[复合偶极子矢量性]]
 - [[多带高次谐波]]
+- [[强场超快]]
 - [[扭转角依赖谐波各向异性]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

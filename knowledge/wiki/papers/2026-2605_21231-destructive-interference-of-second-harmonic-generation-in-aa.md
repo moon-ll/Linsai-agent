@@ -2,9 +2,9 @@
 title: "AA堆叠 MoTe2/WSe2 中二次谐波产生的破坏性干涉"
 type: "papers"
 created: "2026-09-17T04:52:42Z"
-updated: "2026-09-25T15:57:51Z"
+updated: "2026-09-26T04:59:57Z"
 tags: ["TMD异质结", "SHG", "激子干涉", "庞加莱球", "AA堆叠", "MoTe2/WSe2"]
-related: ["TMD范德华异质结", "general-berry-mnps3-rashba-20260816", "pump-probe", "二次谐波干涉", "偏振奇点", "强场超快", "扭转角调控", "激子相位"]
+related: ["2605.21231", "MnPS3", "TMD范德华异质结", "general-berry-mnps3-rashba-20260816", "general-mos2-20260905", "pump-probe", "二次谐波干涉", "偏振奇点", "强场超快", "扭转角调控", "激子相位"]
 source_raw: "2026-2605.21231-destructive-interference-of-second-harmonic-generation-in-aa.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -105,8 +105,11 @@ I have sufficient material. Now I'll write the structured research note.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.21231]]
+- [[MnPS3]]
 - [[TMD范德华异质结]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[general-mos2-20260905]]
 - [[pump-probe]]
 - [[二次谐波干涉]]
 - [[偏振奇点]]

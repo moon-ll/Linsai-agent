@@ -2,10 +2,13 @@
 title: "2025-2508_01975-diffusion-models-for-inverse-problems"
 type: "papers"
 created: "2026-09-25T18:36:26Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:55Z"
+tags: []
+related: ["arpes", "强场超快"]
 source_raw: "2025-2508.01975-diffusion-models-for-inverse-problems.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Diffusion Models for Inverse Problems：以扩散模型为先验求解成像逆问题的方法谱系综述
@@ -73,5 +76,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

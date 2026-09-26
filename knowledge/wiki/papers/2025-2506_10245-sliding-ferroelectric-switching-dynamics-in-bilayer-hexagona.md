@@ -2,9 +2,9 @@
 title: "2025-2506_10245-sliding-ferroelectric-switching-dynamics-in-bilayer-hexagona"
 type: "papers"
 created: "2026-08-29T04:55:38Z"
-updated: "2026-09-25T15:44:26Z"
+updated: "2026-09-26T04:58:48Z"
 tags: []
-related: ["2025-2504_18845-readout-of-band-topology-via-high-order-harmonic-spectroscop", "general-berry-mnps3-rashba-20260816", "论文精读：铁电双层中的超快层间滑移动力学（arXiv:2503.21782）", "高次谐波产生"]
+related: ["2025-2504_18845-readout-of-band-topology-via-high-order-harmonic-spectroscop", "2503.21782", "2504.18845", "2506.10245", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "论文精读：铁电双层中的超快层间滑移动力学（arXiv:2503.21782）", "高次谐波产生"]
 source_raw: "2025-2506.10245-sliding-ferroelectric-switching-dynamics-in-bilayer-hexagona.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,7 +139,13 @@ merged_from: ["wiki/papers/2506.10245.md"]
 ## 关联概念
 
 - [[2025-2504_18845-readout-of-band-topology-via-high-order-harmonic-spectroscop]]
+- [[2503.21782]]
+- [[2504.18845]]
+- [[2506.10245]]
+- [[Berry曲率]]
+- [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 - [[论文精读：铁电双层中的超快层间滑移动力学（arXiv:2503.21782）]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

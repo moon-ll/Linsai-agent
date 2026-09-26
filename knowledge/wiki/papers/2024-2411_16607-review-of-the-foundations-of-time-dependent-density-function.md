@@ -2,13 +2,13 @@
 title: "TDDFT 基础综述（Ruggenthaler & Bauer, 2024）精读笔记"
 type: "papers"
 created: "2026-09-17T04:57:33Z"
-updated: "2026-09-17T04:57:33Z"
+updated: "2026-09-26T04:58:24Z"
 tags: ["TDDFT", "Runge-Gross定理", "阿秒动力学", "强场理论", "密度泛函"]
-related: ["含时密度泛函理论", "多电子非绝热响应", "强场电离", "阿秒科学"]
+related: ["key-transient-quantum-phase-optical-20260726", "含时密度泛函理论", "多电子非绝热响应", "强场电离", "强场超快", "阿秒科学"]
 source_raw: "2024-2411.16607-review-of-the-foundations-of-time-dependent-density-function.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.65
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -57,8 +57,10 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[含时密度泛函理论]]
 - [[多电子非绝热响应]]
 - [[强场电离]]
+- [[强场超快]]
 - [[阿秒科学]]
 <!-- /linsai-wikilinks -->

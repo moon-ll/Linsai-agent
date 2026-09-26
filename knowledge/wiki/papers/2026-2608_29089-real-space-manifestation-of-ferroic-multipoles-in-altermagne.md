@@ -2,13 +2,13 @@
 title: "反铁磁体中铁性多极子的实空间显现"
 type: "papers"
 created: "2026-09-15T10:54:23Z"
-updated: "2026-09-15T10:54:23Z"
+updated: "2026-09-26T05:00:35Z"
 tags: ["反铁磁", "磁多极子", "极化中子衍射", "强场超快", "自旋电子学"]
-related: ["altermagnetism", "反铁磁MnF2", "磁多极展开", "超快磁光探测"]
+related: ["altermagnetism", "反铁磁MnF2", "强场超快", "磁多极展开", "超快磁光探测"]
 source_raw: "2026-2608.29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.5
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -57,6 +57,7 @@ review_status: "pending"
 
 - [[altermagnetism]]
 - [[反铁磁MnF2]]
+- [[强场超快]]
 - [[磁多极展开]]
 - [[超快磁光探测]]
 <!-- /linsai-wikilinks -->

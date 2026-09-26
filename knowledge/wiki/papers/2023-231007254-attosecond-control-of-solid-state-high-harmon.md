@@ -2,9 +2,9 @@
 title: "Attosecond control of solid-state high harmonic generation using ω-3ω fields"
 type: "papers"
 created: "2026-09-12T10:52:52Z"
-updated: "2026-09-12T10:56:02Z"
+updated: "2026-09-26T04:58:05Z"
 tags: ["固体HHG", "ω-3ω波形控制", "阿秒计量学", "双色场", "晶体硅", "RABBITT", "深紫外-deepxiv"]
-related: ["RABBITT", "双色场亚周期控制", "固体高次谐波", "波形控制", "电子隧穿定时", "谐波发射延迟", "载流子布居动力学"]
+related: ["RABBITT", "双色场亚周期控制", "固体高次谐波", "强场超快", "波形控制", "电子隧穿定时", "谐波发射延迟", "载流子布居动力学"]
 source_raw: "2023-231007254-attosecond-control-of-solid-state-high-harmon.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -63,6 +63,7 @@ review_status: "pending"
 - [[RABBITT]]
 - [[双色场亚周期控制]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[波形控制]]
 - [[电子隧穿定时]]
 - [[谐波发射延迟]]

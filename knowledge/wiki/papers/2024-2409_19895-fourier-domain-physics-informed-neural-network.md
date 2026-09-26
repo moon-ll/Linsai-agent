@@ -2,9 +2,9 @@
 title: "2024-2409_19895-fourier-domain-physics-informed-neural-network"
 type: "papers"
 created: "2026-08-29T05:28:07Z"
-updated: "2026-09-13T04:54:43Z"
+updated: "2026-09-26T04:58:20Z"
 tags: []
-related: ["FROG", "Fourier Domain Physics Informed Neural Network", "RABBITT", "物理信息神经网络（PINN）", "阿秒条纹相机"]
+related: ["FROG", "Fourier Domain Physics Informed Neural Network", "RABBITT", "强场超快", "物理信息神经网络（PINN）", "阿秒条纹相机"]
 source_raw: "2024-2409.19895-fourier-domain-physics-informed-neural-network.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,6 +97,7 @@ digest_level: "fulltext"
 - [[FROG]]
 - [[Fourier Domain Physics Informed Neural Network]]
 - [[RABBITT]]
+- [[强场超快]]
 - [[物理信息神经网络（PINN）]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

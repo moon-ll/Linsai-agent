@@ -2,9 +2,9 @@
 title: "2018-1812_09339-harmonic-generation-by-metal-nanostructures-optically-couple"
 type: "papers"
 created: "2026-08-29T15:22:39Z"
-updated: "2026-09-25T15:41:48Z"
+updated: "2026-09-26T04:57:56Z"
 tags: []
-related: ["固体高次谐波", "高次谐波产生"]
+related: ["1812.09339", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "高次谐波产生"]
 source_raw: "2018-1812.09339-harmonic-generation-by-metal-nanostructures-optically-couple.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,6 +186,8 @@ merged_from: ["wiki/papers/1812.09339.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1812.09339]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[固体高次谐波]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

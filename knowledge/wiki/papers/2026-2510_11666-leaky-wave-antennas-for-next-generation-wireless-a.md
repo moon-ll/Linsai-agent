@@ -2,9 +2,9 @@
 title: "2026-2510_11666-leaky-wave-antennas-for-next-generation-wireless-a"
 type: "papers"
 created: "2026-08-29T14:13:05Z"
-updated: "2026-08-30T04:53:58Z"
+updated: "2026-09-26T04:59:30Z"
 tags: []
-related: ["相位匹配", "高次谐波产生"]
+related: ["强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2510.11666-leaky-wave-antennas-for-next-generation-wireless-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -70,6 +70,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

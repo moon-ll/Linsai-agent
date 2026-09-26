@@ -2,9 +2,9 @@
 title: "2020-2005_09449-high-laser-harmonics-induced-by-the-berry-curvature-in-time"
 type: "papers"
 created: "2026-08-29T02:17:32Z"
-updated: "2026-09-25T15:41:50Z"
+updated: "2026-09-26T04:57:58Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["2005.09449", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2020-2005.09449-high-laser-harmonics-induced-by-the-berry-curvature-in-time.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -145,6 +145,10 @@ merged_from: ["wiki/papers/2005.09449.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2005.09449]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "常规共线反铁磁体中的光致奇宇称磁性"
 type: "papers"
 created: "2026-09-11T10:51:13Z"
-updated: "2026-09-12T04:55:55Z"
+updated: "2026-09-26T04:58:54Z"
 tags: ["Floquet工程", "圆极化光", "反铁磁", "奇宇称自旋劈裂", "p波/f波", "超快光磁"]
-related: ["Berry curvature", "Floquet engineering", "MnPS3", "Rashba效应", "arpes", "odd-parity magnetism"]
+related: ["Berry curvature", "Floquet engineering", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "odd-parity magnetism", "强场超快"]
 source_raw: "2025-2507.20705-light-induced-odd-parity-magnetism-in-conventional-collinear.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -57,5 +57,7 @@ review_status: "pending"
 - [[MnPS3]]
 - [[Rashba效应]]
 - [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[odd-parity magnetism]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

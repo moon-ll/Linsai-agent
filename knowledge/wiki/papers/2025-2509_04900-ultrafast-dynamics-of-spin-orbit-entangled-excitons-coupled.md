@@ -2,10 +2,13 @@
 title: "2025-2509_04900-ultrafast-dynamics-of-spin-orbit-entangled-excitons-coupled"
 type: "papers"
 created: "2026-09-25T20:17:26Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:00Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2025-2509.04900-ultrafast-dynamics-of-spin-orbit-entangled-excitons-coupled.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # NiPS₃ 中自旋-轨道纠缠激子与磁有序耦合的超快动力学
@@ -91,5 +94,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "反铁磁体中的Floquet自旋劈裂与自旋产生"
 type: "papers"
 created: "2026-09-11T04:52:57Z"
-updated: "2026-09-25T15:42:48Z"
+updated: "2026-09-26T04:58:54Z"
 tags: ["Floquet工程", "反铁磁自旋电子学", "纯自旋流", "MnPX3", "强场超快光学", "光致自旋"]
-related: ["Berry曲率", "Floquet理论", "MnPS3", "MnPSe3", "Rashba效应", "arpes", "反铁磁体", "稳态纯自旋流"]
+related: ["2507.22884", "Berry曲率", "Floquet理论", "MnPS3", "MnPSe3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822", "交变磁体", "反铁磁体", "强场超快", "稳态纯自旋流"]
 source_raw: "2025-2507.22884-floquet-spin-splitting-and-spin-generation-in-antiferromagne.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -110,12 +110,17 @@ merged_from: ["wiki/papers/2507.22884.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2507.22884]]
 - [[Berry曲率]]
 - [[Floquet理论]]
 - [[MnPS3]]
 - [[MnPSe3]]
 - [[Rashba效应]]
 - [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
 - [[反铁磁体]]
+- [[强场超快]]
 - [[稳态纯自旋流]]
 <!-- /linsai-wikilinks -->

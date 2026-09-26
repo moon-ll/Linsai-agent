@@ -2,10 +2,13 @@
 title: "2026-2608_17594-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-08-29T07:25:16Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:31Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2608.17594-autocorrelation-based-convolutional-neural-network-for-recon.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 概率迹表达式的新语法与语义：部分可观察场景下的运行时验证框架
@@ -99,5 +102,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

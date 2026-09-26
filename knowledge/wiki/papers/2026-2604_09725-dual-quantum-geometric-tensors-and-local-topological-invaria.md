@@ -2,9 +2,9 @@
 title: "2026-2604_09725-dual-quantum-geometric-tensors-and-local-topological-invaria"
 type: "papers"
 created: "2026-09-18T05:03:00Z"
-updated: "2026-09-25T15:43:29Z"
+updated: "2026-09-26T04:59:48Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "拓扑绝缘体"]
+related: ["2604.09725", "general-quantum-geometry-inversion-20260726", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2604.09725-dual-quantum-geometric-tensors-and-local-topological-invaria.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,6 +122,8 @@ merged_from: ["wiki/papers/2604.09725.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.09725]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

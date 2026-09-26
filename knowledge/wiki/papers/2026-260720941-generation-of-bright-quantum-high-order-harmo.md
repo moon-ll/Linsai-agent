@@ -2,9 +2,9 @@
 title: "量子高次谐波的产生：相干光与明亮压缩真空联合驱动下的宏观传播效应"
 type: "papers"
 created: "2026-08-31T04:50:30Z"
-updated: "2026-08-31T04:52:04Z"
+updated: "2026-09-26T05:00:10Z"
 tags: ["量子HHG", "压缩真空光", "阿秒科学", "宏观传播", "相位匹配"]
-related: ["BSV驱动HHG", "action phase微扰", "强场超快光学", "相位匹配", "阿秒量子光谱学"]
+related: ["BSV驱动HHG", "action phase微扰", "强场超快", "强场超快光学", "相位匹配", "阿秒量子光谱学"]
 source_raw: "2026-260720941-generation-of-bright-quantum-high-order-harmo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -62,6 +62,7 @@ review_status: "pending"
 
 - [[BSV驱动HHG]]
 - [[action phase微扰]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[相位匹配]]
 - [[阿秒量子光谱学]]

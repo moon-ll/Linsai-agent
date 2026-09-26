@@ -2,9 +2,9 @@
 title: "WVA + Deep Learning 抑制阿秒泵浦-探测干涉中的剩余时间抖动"
 type: "papers"
 created: "2026-09-17T10:51:02Z"
-updated: "2026-09-25T15:43:07Z"
+updated: "2026-09-26T04:59:10Z"
 tags: ["阿秒计量学", "泵浦-探测", "弱值放大", "深度学习", "时间抖动", "强场超快"]
-related: ["CNN分类", "CNN回归", "attosecond interferometry", "key-transient-quantum-phase-optical-20260726", "phase-shift keying", "pump-probe", "weak value amplification", "瞬态吸收光谱"]
+related: ["2511.12050", "CNN分类", "CNN回归", "MnPS3", "attosecond interferometry", "key-transient-quantum-phase-optical-20260726", "phase-shift keying", "pump-probe", "weak value amplification", "强场超快", "瞬态吸收光谱"]
 source_raw: "2025-2511.12050-overcoming-residual-timing-jitter-in-pump-probe-interferomet.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -139,12 +139,15 @@ I have all the substantive content I need (introduction, methods, results, discu
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.12050]]
 - [[CNN分类]]
 - [[CNN回归]]
+- [[MnPS3]]
 - [[attosecond interferometry]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[phase-shift keying]]
 - [[pump-probe]]
 - [[weak value amplification]]
+- [[强场超快]]
 - [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

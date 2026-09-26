@@ -2,10 +2,13 @@
 title: "2025-2505_19894-laser-dressed-partial-density-of-states"
 type: "papers"
 created: "2026-09-25T20:55:13Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:45Z"
+tags: []
+related: ["arpes", "固体高次谐波", "高次谐波产生"]
 source_raw: "2025-2505.19894-laser-dressed-partial-density-of-states.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Laser-dressed partial density of states:激光修饰部分态密度——亚周期分辨的轨道选择性瞬态成键分析工具
@@ -84,5 +87,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[固体高次谐波]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

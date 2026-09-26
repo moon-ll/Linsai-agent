@@ -2,9 +2,9 @@
 title: "弱测量在强场物理中的应用：阿秒动力学与量子光驱动过程的新视角"
 type: "papers"
 created: "2026-08-28T11:34:07Z"
-updated: "2026-09-25T15:44:27Z"
+updated: "2026-09-26T04:58:57Z"
 tags: ["弱测量", "强场物理", "阿秒科学", "量子光驱动HHG", "相位测量", "Stammer组", "Lewenstein组"]
-related: ["BSV态驱动HHG", "RABBITT", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "后选择测量", "弱值放大", "相干控制", "论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses", "阿秒电子动力学", "高次谐波产生"]
+related: ["2502.09427", "2508.09048", "BSV态驱动HHG", "RABBITT", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "后选择测量", "弱值放大", "相干控制", "论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses", "阿秒电子动力学", "高次谐波产生"]
 source_raw: "2025-2508.09048-weak-measurement-in-strong-laser-field-physics.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -138,6 +138,8 @@ merged_from: ["wiki/papers/2508.09048.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2502.09427]]
+- [[2508.09048]]
 - [[BSV态驱动HHG]]
 - [[RABBITT]]
 - [[general-bsv-driven-hhg-quantum-20260726]]

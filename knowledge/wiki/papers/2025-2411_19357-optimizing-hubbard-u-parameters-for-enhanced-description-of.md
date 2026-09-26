@@ -2,10 +2,13 @@
 title: "2025-2411_19357-optimizing-hubbard-u-parameters-for-enhanced-description-of"
 type: "papers"
 created: "2026-09-25T19:40:33Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:32Z"
+tags: []
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2411.19357-optimizing-hubbard-u-parameters-for-enhanced-description-of.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # CrI₃ 单层与双层体系 Hubbard U 参数优化以精确描述电子与磁性性质（Lauer et al., 2025）
@@ -87,5 +90,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

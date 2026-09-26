@@ -2,10 +2,13 @@
 title: "2024-s42005-024-01593-x-momentum-dependent-intraband-high-harmonic-generation-in-a-p"
 type: "papers"
 created: "2026-08-29T18:24:12Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:31Z"
+tags: []
+related: ["Berry曲率", "强场超快"]
 source_raw: "2024-s42005-024-01593-x-momentum-dependent-intraband-high-harmonic-generation-in-a-p.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -56,5 +59,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

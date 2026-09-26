@@ -2,10 +2,13 @@
 title: "2025-2502_17958-stacking-strain-engineering-induced-altermagnetism-multipiez"
 type: "papers"
 created: "2026-09-18T04:58:47Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:36Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2502.17958-stacking-strain-engineering-induced-altermagnetism-multipiez.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -57,5 +60,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

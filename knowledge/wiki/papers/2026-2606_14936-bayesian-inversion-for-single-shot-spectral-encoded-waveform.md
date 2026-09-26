@@ -2,9 +2,9 @@
 title: "2026-2606_14936-bayesian-inversion-for-single-shot-spectral-encoded-waveform"
 type: "papers"
 created: "2026-09-25T10:51:39Z"
-updated: "2026-09-25T10:56:22Z"
+updated: "2026-09-26T05:00:04Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["固体高次谐波", "强场超快"]
 source_raw: "2026-2606.14936-bayesian-inversion-for-single-shot-spectral-encoded-waveform.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -65,4 +65,5 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

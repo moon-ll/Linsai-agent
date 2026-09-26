@@ -2,9 +2,9 @@
 title: "光致非扭转石墨烯-hBN莫尔超晶格中谷陈数与平带的可逆调控"
 type: "papers"
 created: "2026-09-14T04:50:52Z"
-updated: "2026-09-14T04:56:23Z"
+updated: "2026-09-26T04:59:29Z"
 tags: ["莫尔超晶格", "谷陈数", "平带", "光致拓扑相变", "石墨烯-hBN", "Floquet工程", "强场超快", "深Xiv"]
-related: ["Floquet拓扑工程", "arpes", "光场诱导拓扑相变", "强场驱动量子相变", "莫尔平带调控", "谷电子学"]
+related: ["Floquet拓扑工程", "arpes", "光场诱导拓扑相变", "强场超快", "强场驱动量子相变", "莫尔平带调控", "谷电子学"]
 source_raw: "2026-2508.04620-light-induced-transitions-of-valley-chern-numbers-and-flat-b.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -61,6 +61,7 @@ review_status: "pending"
 - [[Floquet拓扑工程]]
 - [[arpes]]
 - [[光场诱导拓扑相变]]
+- [[强场超快]]
 - [[强场驱动量子相变]]
 - [[莫尔平带调控]]
 - [[谷电子学]]

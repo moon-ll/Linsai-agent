@@ -2,9 +2,9 @@
 title: "2026-2608_15811-topological-altermagnetic-insulators"
 type: "papers"
 created: "2026-08-29T12:26:52Z"
-updated: "2026-09-25T15:44:00Z"
+updated: "2026-09-26T05:00:30Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "拓扑绝缘体"]
+related: ["2608.15811", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2608.15811-topological-altermagnetic-insulators.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -185,7 +185,10 @@ TAI相可进一步推广至三维，文献[14]已指出可存在Weyl nodal loop�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.15811]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

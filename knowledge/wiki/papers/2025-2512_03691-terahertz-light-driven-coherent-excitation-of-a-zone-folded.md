@@ -2,13 +2,13 @@
 title: "THz 驱动 α'-NaV₂O₅ 自旋梯体系中 zone-folded 拉曼声子的相干激发"
 type: "papers"
 created: "2026-09-21T10:52:28Z"
-updated: "2026-09-21T10:52:28Z"
+updated: "2026-09-26T04:59:14Z"
 tags: ["THz-光谱", "相干声子", "强场超快", "自旋梯体系", "IR-Raman-耦合", "α-NaV2O5"]
-related: ["太赫兹时域光谱", "强场驱动晶格", "相干声子激发", "自旋Peierls体系", "非线性IR-Raman耦合"]
+related: ["太赫兹时域光谱", "强场超快", "强场驱动晶格", "相干声子激发", "自旋Peierls体系", "非线性IR-Raman耦合"]
 source_raw: "2025-2512.03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.55
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -55,6 +55,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[太赫兹时域光谱]]
+- [[强场超快]]
 - [[强场驱动晶格]]
 - [[相干声子激发]]
 - [[自旋Peierls体系]]

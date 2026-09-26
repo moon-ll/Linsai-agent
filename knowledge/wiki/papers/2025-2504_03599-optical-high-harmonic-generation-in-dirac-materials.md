@@ -2,9 +2,9 @@
 title: "2025-2504_03599-optical-high-harmonic-generation-in-dirac-materials"
 type: "papers"
 created: "2026-08-29T12:40:26Z"
-updated: "2026-08-30T04:53:56Z"
+updated: "2026-09-26T04:58:40Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2504.03599-optical-high-harmonic-generation-in-dirac-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,6 +106,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

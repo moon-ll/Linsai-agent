@@ -2,9 +2,9 @@
 title: "CEP门控光波脉冲控制相对论等离子体镜"
 type: "concepts"
 created: "2026-08-15T06:06:04Z"
-updated: "2026-09-25T15:49:42Z"
+updated: "2026-09-26T05:03:09Z"
 tags: []
-related: ["相对论等离子体镜面"]
+related: ["CEP门控", "CEP门控光波脉冲", "相对论等离子体镜面"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -24,5 +24,7 @@ updated_at: "2026-09-25T15:49:42Z"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CEP门控]]
+- [[CEP门控光波脉冲]]
 - [[相对论等离子体镜面]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "RABBITT"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-25T15:54:11Z"
+updated: "2026-09-26T05:03:13Z"
 tags: ["表征方法", "阿秒", "干涉", "type/method", "topic/HHG", "status/mature"]
-related: ["2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time", "2403.13650", "2503.09459", "FROG", "Lewenstein模型", "三步模型", "光致电离时间延迟探测电子相关——Ar 3s Cooper 最小附近的阿秒干涉研究", "相位匹配", "高次谐波产生"]
+related: ["2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time", "2403.13650", "2503.09459", "2505.04837", "2602.22137", "FROG", "Lewenstein模型", "三步模型", "光致电离时间延迟探测电子相关——Ar 3s Cooper 最小附近的阿秒干涉研究", "相位匹配", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -98,6 +98,8 @@ Reconstruction of Attosecond Beating by Interference of Two-Photon Transitions�
 - [[2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time]]
 - [[2403.13650]]
 - [[2503.09459]]
+- [[2505.04837]]
+- [[2602.22137]]
 - [[FROG]]
 - [[Lewenstein模型]]
 - [[三步模型]]

@@ -2,10 +2,13 @@
 title: "2025-2505_04837-photoionization-time-delays-probe-electron-correlations"
 type: "papers"
 created: "2026-09-25T18:13:10Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:43Z"
+tags: []
+related: ["general-attosecond-streaking-20260822", "交变磁体", "强场超快"]
 source_raw: "2025-2505.04837-photoionization-time-delays-probe-electron-correlations.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 光电离时间延迟探测电子关联：氩 3s 通道 Amusia-Cooper 最小之谜的实验-理论联合破解
@@ -76,5 +79,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-attosecond-streaking-20260822]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

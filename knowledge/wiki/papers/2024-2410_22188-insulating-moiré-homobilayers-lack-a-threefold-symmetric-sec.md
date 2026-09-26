@@ -2,9 +2,9 @@
 title: "绝缘莫尔同质双层缺乏三度对称二次谐波产生"
 type: "papers"
 created: "2026-09-10T04:53:36Z"
-updated: "2026-09-12T10:56:03Z"
+updated: "2026-09-26T04:58:22Z"
 tags: ["莫尔超晶格", "二次谐波产生", "第一性原理", "对称性破缺", "扭转双层", "强场探测"]
-related: ["SHG对称性选择定则", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "堆重构", "扭转同质双层", "莫尔强场探测"]
+related: ["SHG对称性选择定则", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "堆重构", "强场超快", "扭转同质双层", "莫尔强场探测"]
 source_raw: "2024-2410.22188-insulating-moiré-homobilayers-lack-a-threefold-symmetric-sec.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -59,6 +59,7 @@ review_status: "pending"
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
 - [[堆重构]]
+- [[强场超快]]
 - [[扭转同质双层]]
 - [[莫尔强场探测]]
 <!-- /linsai-wikilinks -->

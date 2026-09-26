@@ -2,9 +2,9 @@
 title: "2026-2603_01315-intermodal-entanglement-in-a-quantum-optical-model-of-hhg-du"
 type: "papers"
 created: "2026-09-18T10:51:50Z"
-updated: "2026-09-25T15:43:21Z"
+updated: "2026-09-26T04:59:40Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "相位匹配", "高次谐波产生"]
+related: ["2603.01315", "general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2603.01315-intermodal-entanglement-in-a-quantum-optical-model-of-hhg-du.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -136,7 +136,10 @@ HHG 不仅用于产生阿秒脉冲，也被视为产生具有复杂量子特性�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.01315]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[相位匹配]]
+- [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

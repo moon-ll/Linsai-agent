@@ -2,9 +2,9 @@
 title: "2026-2607_18118-orbit-resolved-spin-holography-role-of-coulomb-foc"
 type: "papers"
 created: "2026-08-29T16:02:54Z"
-updated: "2026-08-30T04:54:01Z"
+updated: "2026-09-26T05:00:18Z"
 tags: []
-related: ["相位匹配", "高次谐波产生"]
+related: ["交变磁体", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2607.18118-orbit-resolved-spin-holography-role-of-coulomb-foc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,6 +144,7 @@ CQSFA 复现了主导符号模式和数条主要TDSE条纹分支，而SFA缺乏�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[交变磁体]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

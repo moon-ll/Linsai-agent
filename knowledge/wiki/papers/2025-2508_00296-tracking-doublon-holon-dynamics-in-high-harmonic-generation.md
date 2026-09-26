@@ -2,10 +2,13 @@
 title: "2025-2508_00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-25T19:27:26Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:55Z"
+tags: []
+related: ["dmft", "交变磁体"]
 source_raw: "2025-2508.00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Tracking doublon-holon dynamics in high-harmonic generation from Mott insulators
@@ -74,5 +77,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[dmft]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

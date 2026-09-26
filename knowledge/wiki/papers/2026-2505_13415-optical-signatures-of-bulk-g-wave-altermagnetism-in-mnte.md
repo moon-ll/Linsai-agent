@@ -2,10 +2,13 @@
 title: "2026-2505_13415-optical-signatures-of-bulk-g-wave-altermagnetism-in-mnte"
 type: "papers"
 created: "2026-09-25T19:28:24Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:27Z"
+tags: []
+related: ["2505.13415", "arpes", "pump-probe", "强场超快"]
 source_raw: "2026-2505.13415-optical-signatures-of-bulk-g-wave-altermagnetism-in-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 体 g 波交错磁体 α-MnTe 超快光学诱导自旋极化的对称性特征（全文深度笔记）
@@ -79,5 +82,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2505.13415]]
+- [[arpes]]
+- [[pump-probe]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

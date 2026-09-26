@@ -2,9 +2,9 @@
 title: "Modulating nonlinear optical responses in 3R-MoS2 Fabry-Pérot microcavities"
 type: "papers"
 created: "2026-09-17T04:54:12Z"
-updated: "2026-09-25T15:43:25Z"
+updated: "2026-09-26T04:59:44Z"
 tags: ["3R-MoS2", "Fabry-Pérot microcavity", "nonlinear optics", "2D materials", "strong-field ultrafast"]
-related: ["Fabry-Pérot干涉", "MoS2非线性响应", "天然光学微腔", "强场超快光学", "相位匹配", "高次谐波产生"]
+related: ["2603.26000", "Fabry-Pérot干涉", "MoS2非线性响应", "general-mos2-20260905", "天然光学微腔", "强场超快", "强场超快光学", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2603.26000-modulating-nonlinear-optical-responses-in-3r-mos2-fabry-péro.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -125,9 +125,12 @@ merged_from: ["wiki/papers/2603.26000.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.26000]]
 - [[Fabry-Pérot干涉]]
 - [[MoS2非线性响应]]
+- [[general-mos2-20260905]]
 - [[天然光学微腔]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[相位匹配]]
 - [[高次谐波产生]]

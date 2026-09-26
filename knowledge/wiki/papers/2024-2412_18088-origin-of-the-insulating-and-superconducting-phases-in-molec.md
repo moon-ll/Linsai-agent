@@ -2,9 +2,9 @@
 title: "κ-(BEDT-TTF)₂Cu₂(CN)₃ 中绝缘相与超导相起源的 DFT+GOU 研究"
 type: "papers"
 created: "2026-09-14T04:54:41Z"
-updated: "2026-09-25T15:44:25Z"
+updated: "2026-09-26T04:58:26Z"
 tags: ["分子固体", "强关联电子", "DFT+GOU", "HOMO-LUMO带隙", "压力诱导相变", "光导"]
-related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "光导谱", "分子晶体能带工程", "压力调谐相变", "强场超快光学"]
+related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2412.18088", "dmft", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "光导谱", "分子晶体能带工程", "压力调谐相变", "强场超快", "强场超快光学"]
 source_raw: "2024-2412.18088-origin-of-the-insulating-and-superconducting-phases-in-molec.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -101,10 +101,14 @@ merged_from: ["wiki/papers/2412.18088.md"]
 ## 关联概念
 
 - [[2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum]]
+- [[2403.15337]]
+- [[2412.18088]]
+- [[dmft]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[pump-probe]]
 - [[光导谱]]
 - [[分子晶体能带工程]]
 - [[压力调谐相变]]
+- [[强场超快]]
 - [[强场超快光学]]
 <!-- /linsai-wikilinks -->

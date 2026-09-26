@@ -2,13 +2,13 @@
 title: "Optical Signatures of Band Flatness and Anisotropic Quantum Geometry in Magic-Angle Twisted Bilayer Graphene"
 type: "papers"
 created: "2026-09-24T10:51:35Z"
-updated: "2026-09-24T10:51:35Z"
+updated: "2026-09-26T04:58:59Z"
 tags: ["MATBG", "光学电导率", "量子几何", "Berry曲率", "平带", "待精读"]
-related: ["光学电导率", "强场超快光学", "量子几何张量", "高次谐波", "魔角石墨烯"]
+related: ["general-mos2-20260905", "光学电导率", "强场超快", "强场超快光学", "量子几何张量", "高次谐波", "魔角石墨烯"]
 source_raw: "2025-2508.18152-optical-signatures-of-band-flatness-and-anisotropic-quantum.md"
-digest_level: "abstract"
 growth_stage: "seedling"
 confidence: 0.3
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -68,7 +68,9 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[光学电导率]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[量子几何张量]]
 - [[高次谐波]]

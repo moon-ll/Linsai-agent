@@ -2,9 +2,9 @@
 title: "2025-2505_22761-a-comprehensive-analysis-of-pinns-variants-applications-and"
 type: "papers"
 created: "2026-09-18T11:05:12Z"
-updated: "2026-09-18T11:05:23Z"
+updated: "2026-09-26T04:58:45Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2025-2505.22761-a-comprehensive-analysis-of-pinns-variants-applications-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,4 +60,5 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

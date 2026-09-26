@@ -2,9 +2,9 @@
 title: "Rashba-Alternagnet体系中自旋电流：从平衡态到非线性响应"
 type: "papers"
 created: "2026-09-11T04:52:28Z"
-updated: "2026-09-25T15:53:57Z"
+updated: "2026-09-26T04:58:48Z"
 tags: ["Rashba", "alternmagnet", "spin-current", "Berry曲率", "spin-Hall", "nonlinear-response", "强场超快"]
-related: ["Berry曲率反常速度", "Rashba自旋轨道耦合", "alternmagnet参数tj", "强场超快光学", "非线性自旋霍尔效应"]
+related: ["Berry曲率", "Berry曲率反常速度", "MnPS3", "Rashba自旋轨道耦合", "alternmagnet参数tj", "general-berry-mnps3-rashba-20260816", "强场超快", "强场超快光学", "非线性自旋霍尔效应"]
 source_raw: "2025-2506.13890-spin-currents-in-rashba-altermagnets-from-equilibrium-to-non.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -56,9 +56,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[Berry曲率反常速度]]
+- [[MnPS3]]
 - [[Rashba自旋轨道耦合]]
 - [[alternmagnet参数tj]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[非线性自旋霍尔效应]]
 <!-- /linsai-wikilinks -->

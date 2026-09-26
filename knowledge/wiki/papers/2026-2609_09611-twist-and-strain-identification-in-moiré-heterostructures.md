@@ -2,10 +2,13 @@
 title: "2026-2609_09611-twist-and-strain-identification-in-moiré-heterostructures"
 type: "papers"
 created: "2026-09-25T18:23:59Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:40Z"
+tags: []
+related: ["Twist and strain identification in moiré heterostructures", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2609.09611-twist-and-strain-identification-in-moiré-heterostructures.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 莫尔异质结构中扭转与应变的识别（Twist and strain identification in moiré heterostructures）
@@ -125,5 +128,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Twist and strain identification in moiré heterostructures]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2408_13576-středa-formula-for-floquet-systems-topological-invariants-an"
 type: "papers"
 created: "2026-09-25T21:19:35Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:31Z"
+tags: []
+related: ["key-transient-quantum-phase-optical-20260726", "交变磁体"]
 source_raw: "2025-2408.13576-středa-formula-for-floquet-systems-topological-invariants-an.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Středa 公式在 Floquet 系统中的推广：来自 Cesàro 求和的拓扑不变量与量子化反常
@@ -79,5 +82,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2607_17997-stripe-order-altermagnetism-nematic-spin-splitting-beyond-th"
 type: "papers"
 created: "2026-09-25T19:53:18Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:18Z"
+tags: []
+related: ["arpes", "强场超快"]
 source_raw: "2026-2607.17997-stripe-order-altermagnetism-nematic-spin-splitting-beyond-th.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Stripe-Order Altermagnetism：超越 l 波分类的镜像约束向列自旋劈裂
@@ -99,5 +102,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

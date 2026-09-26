@@ -2,9 +2,9 @@
 title: "固体中量子几何张量的测量（Kang et al., Nat. Phys. 2024）"
 type: "papers"
 created: "2026-09-08T10:50:42Z"
-updated: "2026-09-25T15:52:07Z"
+updated: "2026-09-26T04:58:31Z"
 tags: ["量子几何张量", "Berry曲率", "量子度规", "自旋-角分辨光电子能谱", "强场超快关联"]
-related: ["Berry曲率", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "强场驱动拓扑响应", "拓扑能带理论", "自旋-角分辨光电子能谱 spin-ARPES", "量子几何张量 QGT", "量子度规", "非线性光学响应", "高次谐波产生"]
+related: ["Berry曲率", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "强场超快", "强场驱动拓扑响应", "拓扑能带理论", "自旋-角分辨光电子能谱 spin-ARPES", "量子几何反演", "量子几何张量 QGT", "量子度规", "非线性光学响应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-s41567-024-02678-8-measurements-of-the-quantum-geometric-tensor-in-solids.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -76,11 +76,14 @@ review_status: "pending"
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[pump-probe]]
+- [[强场超快]]
 - [[强场驱动拓扑响应]]
 - [[拓扑能带理论]]
 - [[自旋-角分辨光电子能谱 spin-ARPES]]
+- [[量子几何反演]]
 - [[量子几何张量 QGT]]
 - [[量子度规]]
 - [[非线性光学响应]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

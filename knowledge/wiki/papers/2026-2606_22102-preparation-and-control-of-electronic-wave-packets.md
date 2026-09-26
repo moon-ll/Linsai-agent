@@ -2,10 +2,13 @@
 title: "2026-2606_22102-preparation-and-control-of-electronic-wave-packets"
 type: "papers"
 created: "2026-08-29T16:33:27Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:07Z"
+tags: []
+related: ["交变磁体"]
 source_raw: "2026-2606.22102-preparation-and-control-of-electronic-wave-packets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Preparation and control of electronic wave packets in neutral molecules via attosecond x-ray processes
@@ -66,5 +69,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

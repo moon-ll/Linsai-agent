@@ -2,9 +2,9 @@
 title: "激发态原子HHG后压缩态光的产生"
 type: "papers"
 created: "2026-08-28T10:40:50Z"
-updated: "2026-09-25T15:53:53Z"
+updated: "2026-09-26T04:58:16Z"
 tags: ["高次谐波", "量子光学", "压缩态", "激发态原子", "强场物理", "量子HHG"]
-related: ["FROG", "general-quantum-geometry-inversion-20260726", "共振增强HHG", "双模压缩", "强场近似", "量子几何反转", "阿秒量子光学", "高次谐波产生"]
+related: ["2408.07577", "FROG", "general-quantum-geometry-inversion-20260726", "共振增强HHG", "双模压缩", "强场超快", "强场近似", "量子几何反转", "阿秒量子光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2408.07577-squeezed-states-of-light-after-high-harmonic-generation-in-e.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -188,12 +188,15 @@ merged_from: ["wiki/papers/2408.07577.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2408.07577]]
 - [[FROG]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[共振增强HHG]]
 - [[双模压缩]]
+- [[强场超快]]
 - [[强场近似]]
 - [[量子几何反转]]
 - [[阿秒量子光学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

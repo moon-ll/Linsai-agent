@@ -2,9 +2,9 @@
 title: "2025-2505_22883-spectrally-resolved-higher-order-photon-statistics-of-sponta"
 type: "papers"
 created: "2026-08-29T05:10:48Z"
-updated: "2026-09-25T15:42:39Z"
+updated: "2026-09-26T04:58:45Z"
 tags: []
-related: ["general-bsv-driven-hhg-quantum-20260726", "pump-probe", "相位匹配"]
+related: ["2505.22883", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "相位匹配"]
 source_raw: "2025-2505.22883-spectrally-resolved-higher-order-photon-statistics-of-sponta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,6 +128,7 @@ merged_from: ["wiki/papers/2505.22883.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2505.22883]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[pump-probe]]
 - [[相位匹配]]

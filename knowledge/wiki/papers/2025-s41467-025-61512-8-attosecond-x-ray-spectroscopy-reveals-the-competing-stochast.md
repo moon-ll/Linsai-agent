@@ -2,9 +2,9 @@
 title: "2025-s41467-025-61512-8-attosecond-x-ray-spectroscopy-reveals-the-competing-stochast"
 type: "papers"
 created: "2026-09-18T10:55:01Z"
-updated: "2026-09-18T11:05:24Z"
+updated: "2026-09-26T04:59:21Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2025-s41467-025-61512-8-attosecond-x-ray-spectroscopy-reveals-the-competing-stochast.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,4 +60,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

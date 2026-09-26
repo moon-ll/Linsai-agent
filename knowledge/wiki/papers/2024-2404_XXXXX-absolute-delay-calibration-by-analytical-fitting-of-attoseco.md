@@ -2,9 +2,9 @@
 title: "2024-2404_XXXXX-absolute-delay-calibration-by-analytical-fitting-of-attoseco"
 type: "papers"
 created: "2026-08-29T18:21:15Z"
-updated: "2026-08-30T04:53:54Z"
+updated: "2026-09-26T04:58:11Z"
 tags: []
-related: ["FROG", "RABBITT", "阿秒条纹相机"]
+related: ["FROG", "RABBITT", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2404.XXXXX-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,5 +63,6 @@ digest_level: "abstract"
 
 - [[FROG]]
 - [[RABBITT]]
+- [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

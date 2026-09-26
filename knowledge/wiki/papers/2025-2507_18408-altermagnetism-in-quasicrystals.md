@@ -2,9 +2,9 @@
 title: "准晶中的交变磁序（Altermagnetism in quasicrystals）"
 type: "papers"
 created: "2026-09-14T10:53:00Z"
-updated: "2026-09-14T10:57:22Z"
+updated: "2026-09-26T04:58:54Z"
 tags: ["交变磁序", "准晶", "对称分析", "g波/i波磁各向异性", "强场超快磁动力学"]
-related: ["altermagnet", "arpes", "non-collinear order parameter", "pump-probe", "quasicrystal", "symmetry-protected nodes", "ultrafast spin dynamics"]
+related: ["MnPS3", "altermagnet", "arpes", "non-collinear order parameter", "pump-probe", "quasicrystal", "symmetry-protected nodes", "ultrafast spin dynamics", "强场超快"]
 source_raw: "2025-2507.18408-altermagnetism-in-quasicrystals.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -53,6 +53,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[MnPS3]]
 - [[altermagnet]]
 - [[arpes]]
 - [[non-collinear order parameter]]
@@ -60,4 +61,5 @@ review_status: "pending"
 - [[quasicrystal]]
 - [[symmetry-protected nodes]]
 - [[ultrafast spin dynamics]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

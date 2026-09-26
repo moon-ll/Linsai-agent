@@ -2,9 +2,9 @@
 title: "2026-2606_03497-ferroelectric-tunable-quantum-nonlinearity-of-chiral-bloch-e"
 type: "papers"
 created: "2026-08-29T10:43:26Z"
-updated: "2026-08-29T10:53:43Z"
+updated: "2026-09-26T05:00:02Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["强场超快", "高次谐波产生"]
 source_raw: "2026-2606.03497-ferroelectric-tunable-quantum-nonlinearity-of-chiral-bloch-e.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,5 +63,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

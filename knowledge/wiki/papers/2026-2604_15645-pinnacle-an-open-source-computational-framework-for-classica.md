@@ -2,10 +2,13 @@
 title: "2026-2604_15645-pinnacle-an-open-source-computational-framework-for-classica"
 type: "papers"
 created: "2026-09-25T21:29:27Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:50Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2604.15645-pinnacle-an-open-source-computational-framework-for-classica.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # PINNACLE / QPINNACLE：面向经典与量子 PINN 的开源计算框架（多 GPU、混合量子-经典架构）
@@ -77,5 +80,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

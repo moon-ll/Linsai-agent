@@ -2,10 +2,13 @@
 title: "2024-2410_04995-scaling-analysis-of-quantum-geometry-in-second-order-nonline"
 type: "papers"
 created: "2026-09-25T20:25:05Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:21Z"
+tags: []
+related: ["2410.04995", "general-quantum-geometry-inversion-20260726", "量子几何反演"]
 source_raw: "2024-2410.04995-scaling-analysis-of-quantum-geometry-in-second-order-nonline.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 二阶非线性输运中量子几何的标度分析：量子几何与无序散射机制的定量解耦框架
@@ -76,5 +79,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2410.04995]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

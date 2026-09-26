@@ -2,10 +2,13 @@
 title: "2025-2503_04335-quantum-interference-and-occupation-control-in-high-harmonic"
 type: "papers"
 created: "2026-09-25T20:37:17Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:37Z"
+tags: []
+related: ["general-mos2-20260905", "强场超快"]
 source_raw: "2025-2503.04335-quantum-interference-and-occupation-control-in-high-harmonic.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Quantum interference and occupation control in high harmonic generation from monolayer WS₂
@@ -74,5 +77,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-mos2-20260905]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

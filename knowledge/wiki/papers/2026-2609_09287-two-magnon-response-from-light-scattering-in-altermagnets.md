@@ -2,10 +2,13 @@
 title: "2026-2609_09287-two-magnon-response-from-light-scattering-in-altermagnets"
 type: "papers"
 created: "2026-09-25T20:31:38Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:39Z"
+tags: []
+related: ["arpes", "pump-probe", "交变磁体"]
 source_raw: "2026-2609.09287-two-magnon-response-from-light-scattering-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Two-magnon response from light scattering in altermagnets
@@ -74,5 +77,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[pump-probe]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

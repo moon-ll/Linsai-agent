@@ -2,9 +2,9 @@
 title: "2024-2404_05474-photon-bunching-in-high-harmonic-emission-controlled-by-quan"
 type: "papers"
 created: "2026-08-29T06:26:13Z"
-updated: "2026-09-25T15:52:04Z"
+updated: "2026-09-26T04:58:10Z"
 tags: []
-related: ["2404.05474", "Corkum", "高次谐波产生"]
+related: ["2404.05474", "Corkum", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2404.05474-photon-bunching-in-high-harmonic-emission-controlled-by-quan.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -231,4 +231,5 @@ $$\Delta X_{Y}^2 = 1 + 2M_{sb}^2(|f \cosh r - g e^{i\phi} \sinh r|^2 \pm \Re[fg]
 - [[2404.05474]]
 - [[Corkum]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

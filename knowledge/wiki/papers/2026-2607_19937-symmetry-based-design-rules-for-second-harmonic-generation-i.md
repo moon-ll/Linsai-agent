@@ -2,9 +2,9 @@
 title: "Symmetry-Based Design Rules for Second-Harmonic Generation in Stacked and Twisted MoS2 Bilayers"
 type: "papers"
 created: "2026-09-17T04:54:59Z"
-updated: "2026-09-17T04:59:52Z"
+updated: "2026-09-26T05:00:19Z"
 tags: ["SHG", "MoS2", "twisted-bilayer", "symmetry-analysis", "nonlinear-optics", "2D-materials"]
-related: ["2607.19937", "χxxx张量分量", "二次谐波产生", "强场超快光学", "扭转角测量", "点群对称性", "高次谐波产生"]
+related: ["2607.19937", "χxxx张量分量", "二次谐波产生", "强场超快", "强场超快光学", "扭转角测量", "点群对称性", "高次谐波产生"]
 source_raw: "2026-2607.19937-symmetry-based-design-rules-for-second-harmonic-generation-i.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,6 +51,7 @@ review_status: "pending"
 - [[2607.19937]]
 - [[χxxx张量分量]]
 - [[二次谐波产生]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[扭转角测量]]
 - [[点群对称性]]

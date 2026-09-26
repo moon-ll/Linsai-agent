@@ -2,9 +2,9 @@
 title: "2026-2608_24533-floquet-engineering-of-spin-valley-selective-trans"
 type: "papers"
 created: "2026-08-30T08:33:35Z"
-updated: "2026-09-12T04:56:03Z"
+updated: "2026-09-26T05:00:34Z"
 tags: []
-related: ["arpes"]
+related: ["arpes", "强场超快"]
 source_raw: "2026-2608.24533-floquet-engineering-of-spin-valley-selective-trans.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -172,4 +172,5 @@ Jacutingaite 的 Kane-Mele 形式 ηs_z λ_so 把自旋和能谷绑定，允许�
 ## 关联概念
 
 - [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

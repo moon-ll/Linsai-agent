@@ -2,9 +2,9 @@
 title: "2026-2607_14459-interlayer-sliding-direction-as-a-symmetry-selecto"
 type: "papers"
 created: "2026-08-29T17:43:48Z"
-updated: "2026-09-09T04:55:55Z"
+updated: "2026-09-26T05:00:16Z"
 tags: []
-related: ["Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726"]
+related: ["Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2026-2607.14459-interlayer-sliding-direction-as-a-symmetry-selecto.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,4 +121,6 @@ digest_level: "fulltext"
 - [[Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

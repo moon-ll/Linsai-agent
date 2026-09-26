@@ -2,9 +2,9 @@
 title: "2022-2206_14299-resonant-two-photon-ionization-of-helium-atoms-studied-by-at"
 type: "papers"
 created: "2026-08-29T09:35:08Z"
-updated: "2026-09-25T15:41:51Z"
+updated: "2026-09-26T04:58:01Z"
 tags: []
-related: ["VMI", "general-attosecond-streaking-20260822"]
+related: ["2206.14299", "VMI", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2022-2206.14299-resonant-two-photon-ionization-of-helium-atoms-studied-by-at.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -198,6 +198,8 @@ $\beta_2$ 和 $\beta_4$ 参数在共振态附近显著变化，表明 s 和 d �
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2206.14299]]
 - [[VMI]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

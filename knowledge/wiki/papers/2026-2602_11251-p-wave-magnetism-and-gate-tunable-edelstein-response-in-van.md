@@ -2,9 +2,9 @@
 title: "2026-2602_11251-p-wave-magnetism-and-gate-tunable-edelstein-response-in-van"
 type: "papers"
 created: "2026-09-18T04:57:26Z"
-updated: "2026-09-18T05:03:47Z"
+updated: "2026-09-26T04:59:36Z"
 tags: []
-related: ["pump-probe"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快"]
 source_raw: "2026-2602.11251-p-wave-magnetism-and-gate-tunable-edelstein-response-in-van.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -58,5 +58,8 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

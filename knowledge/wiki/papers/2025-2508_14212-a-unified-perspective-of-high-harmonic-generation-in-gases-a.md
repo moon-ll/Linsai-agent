@@ -2,10 +2,13 @@
 title: "2025-2508_14212-a-unified-perspective-of-high-harmonic-generation-in-gases-a"
 type: "papers"
 created: "2026-09-25T19:25:07Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:57Z"
+tags: []
+related: ["A unified perspective of high-harmonic generation in gases and solids", "general-quantum-geometry-inversion-20260726", "相位匹配"]
 source_raw: "2025-2508.14212-a-unified-perspective-of-high-harmonic-generation-in-gases-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # A unified perspective of high-harmonic generation in gases and solids：气体与固体 HHG 的量子光学统一视角
@@ -72,5 +75,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[A unified perspective of high-harmonic generation in gases and solids]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

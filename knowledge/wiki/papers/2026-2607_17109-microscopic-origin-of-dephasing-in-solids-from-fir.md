@@ -2,9 +2,9 @@
 title: "2026-2607_17109-microscopic-origin-of-dephasing-in-solids-from-fir"
 type: "papers"
 created: "2026-08-29T16:32:23Z"
-updated: "2026-09-25T15:44:34Z"
+updated: "2026-09-26T05:00:18Z"
 tags: ["deepxiv-论文库", "深度解析", "第一性原理计算 / 固体 HHG 理论 / 电子-声子退相干微观机制"]
-related: ["CEP调控固体高次谐波的轨道角动量", "相位匹配"]
+related: ["2607.23652", "CEP调控固体高次谐波的轨道角动量", "Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions", "固体高次谐波", "强场超快", "相位匹配"]
 source_raw: "2026-2607.17109-microscopic-origin-of-dephasing-in-solids-from-fir.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,6 +144,10 @@ merged_from: ["wiki/papers/2607.17109.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.23652]]
 - [[CEP调控固体高次谐波的轨道角动量]]
+- [[Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions]]
+- [[固体高次谐波]]
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2511_02447-non-altermagnetic-spin-texture-in-mnte"
 type: "papers"
 created: "2026-08-29T06:43:03Z"
-updated: "2026-09-25T15:43:05Z"
+updated: "2026-09-26T04:59:09Z"
 tags: []
-related: ["arpes", "pump-probe"]
+related: ["2511.02447", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "强场超快"]
 source_raw: "2025-2511.02447-non-altermagnetic-spin-texture-in-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -198,6 +198,10 @@ merged_from: ["wiki/papers/2511.02447.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.02447]]
 - [[arpes]]
+- [[general-new-idea-20260822]]
 - [[pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

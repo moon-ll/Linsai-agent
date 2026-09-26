@@ -2,9 +2,9 @@
 title: "2026-260803955-a-table-top-few-femtosecond-broadband-extreme"
 type: "papers"
 created: "2026-08-29T12:30:16Z"
-updated: "2026-09-25T15:52:20Z"
+updated: "2026-09-26T05:00:22Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
+related: ["固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-260803955-a-table-top-few-femtosecond-broadband-extreme.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -179,4 +179,5 @@ c-UBXAS 成功同时采集了 **IN₄,₅** 与 **Ni M₂,₃** 两个吸收边�
 - [[固体高次谐波产生]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

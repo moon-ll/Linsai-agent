@@ -2,10 +2,13 @@
 title: "2026-doi-10-1088-1674-1056-ae3474-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-09-25T21:13:15Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:41Z"
+tags: []
+related: ["FROG", "key-transient-quantum-phase-optical-20260726", "强场超快", "阿秒条纹相机"]
 source_raw: "2026-doi-10-1088-1674-1056-ae3474-autocorrelation-based-convolutional-neural-network-for-recon.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -56,5 +59,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2510_03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb"
 type: "papers"
 created: "2026-09-25T21:01:29Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:05Z"
+tags: []
+related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
 source_raw: "2025-2510.03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # The magnon spectra of g-type altermagnet bulk CrSb：g 波交变磁体 CrSb 的交变磁振子谱与手性寿命
@@ -71,5 +74,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）"
 type: "papers"
 created: "2026-08-15T23:14:39Z"
-updated: "2026-09-25T15:52:20Z"
+updated: "2026-09-26T05:00:20Z"
 tags: ["固体HHG", "偶次谐波", "对称性破缺", "开放量子系统", "Lindblad主方程", "非平衡稳态"]
-related: ["HHG选择定则", "SSH模型", "相位匹配", "超快非线性光谱", "输运电流探测", "驱动-耗散系统", "高次谐波产生"]
+related: ["2607.27847", "HHG选择定则", "SSH模型", "general-bsv-driven-hhg-quantum-20260726", "相位匹配", "超快非线性光谱", "输运电流探测", "驱动-耗散系统", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.27847-even-harmonic-generation-through-nonequilibrium-st.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -105,11 +105,14 @@ I have all the content needed. Now I'll compile the structured notes.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.27847]]
 - [[HHG选择定则]]
 - [[SSH模型]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[相位匹配]]
 - [[超快非线性光谱]]
 - [[输运电流探测]]
 - [[驱动-耗散系统]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

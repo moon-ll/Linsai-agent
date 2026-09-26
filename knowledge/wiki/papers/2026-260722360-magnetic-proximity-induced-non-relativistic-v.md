@@ -2,10 +2,13 @@
 title: "2026-260722360-magnetic-proximity-induced-non-relativistic-v"
 type: "papers"
 created: "2026-08-29T13:03:46Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:10Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-260722360-magnetic-proximity-induced-non-relativistic-v.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Magnetic proximity-induced non-relativistic valley polarization
@@ -75,5 +78,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

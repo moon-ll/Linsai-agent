@@ -2,9 +2,9 @@
 title: "石墨烯中通过鞍点实现谷极化"
 type: "papers"
 created: "2026-09-11T10:53:14Z"
-updated: "2026-09-12T04:55:56Z"
+updated: "2026-09-26T04:59:06Z"
 tags: ["谷电子学", "石墨烯", "范霍夫奇点", "鞍点", "强场超快", "光场调控"]
-related: ["arpes", "van Hove奇点", "瞬态量子相", "石墨烯能带工程", "谷极化"]
+related: ["arpes", "van Hove奇点", "强场超快", "瞬态量子相", "石墨烯能带工程", "谷极化"]
 source_raw: "2025-2510.08066-valley-polarization-of-graphene-via-the-saddle-point.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -60,6 +60,7 @@ review_status: "pending"
 
 - [[arpes]]
 - [[van Hove奇点]]
+- [[强场超快]]
 - [[瞬态量子相]]
 - [[石墨烯能带工程]]
 - [[谷极化]]

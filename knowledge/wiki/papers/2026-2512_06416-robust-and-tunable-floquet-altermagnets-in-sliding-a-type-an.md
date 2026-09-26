@@ -2,9 +2,9 @@
 title: "滑动A型反铁磁双层中鲁棒可调的Floquet交错磁体"
 type: "papers"
 created: "2026-09-11T04:53:19Z"
-updated: "2026-09-12T04:55:58Z"
+updated: "2026-09-26T04:59:31Z"
 tags: ["Floquet工程", "交错磁体", "圆极化光驱动", "A型反铁磁双层", "光致磁相变", "反演对称破缺"]
-related: ["Berry曲率泵浦", "Floquet-Bloch态", "MnPS3-Rashba体系", "arpes", "奇宇称交错磁", "强场圆偏泵浦-探测"]
+related: ["Berry曲率", "Berry曲率泵浦", "Floquet-Bloch态", "MnPS3", "MnPS3-Rashba体系", "arpes", "general-berry-mnps3-rashba-20260816", "奇宇称交错磁", "强场圆偏泵浦-探测", "强场超快"]
 source_raw: "2026-2512.06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -73,10 +73,14 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[Berry曲率泵浦]]
 - [[Floquet-Bloch态]]
+- [[MnPS3]]
 - [[MnPS3-Rashba体系]]
 - [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[奇宇称交错磁]]
 - [[强场圆偏泵浦-探测]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

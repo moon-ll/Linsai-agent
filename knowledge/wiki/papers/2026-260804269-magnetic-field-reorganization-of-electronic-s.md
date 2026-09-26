@@ -2,9 +2,9 @@
 title: "2026-260804269-magnetic-field-reorganization-of-electronic-s"
 type: "papers"
 created: "2026-08-29T14:46:53Z"
-updated: "2026-08-30T04:54:01Z"
+updated: "2026-09-26T05:00:22Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["强场超快", "高次谐波产生"]
 source_raw: "2026-260804269-magnetic-field-reorganization-of-electronic-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,5 +83,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

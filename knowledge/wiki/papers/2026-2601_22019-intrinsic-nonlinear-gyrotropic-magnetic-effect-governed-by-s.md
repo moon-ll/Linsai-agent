@@ -2,9 +2,9 @@
 title: "Intrinsic Nonlinear Gyrotropic Magnetic Effect Governed by Spin-Rotation Quantum Geometry — 论文精读笔记"
 type: "papers"
 created: "2026-09-21T04:52:33Z"
-updated: "2026-09-25T15:54:02Z"
+updated: "2026-09-26T04:59:34Z"
 tags: ["quantum-geometry", "nonlinear-response", "gyrotropic-magnetic-effect", "spin-rotation-coupling", "quantum-metric", "Berry曲率", "ultrafast-magneto-optics"]
-related: ["Berry curvature", "Gyrotropy", "Nonlinear Hall effect", "Quantum kinetic theory", "Quantum metric", "Spin-rotation coupling", "Zeeman quantum geometry"]
+related: ["Berry curvature", "Gyrotropy", "MnPS3", "Nonlinear Hall effect", "Quantum kinetic theory", "Quantum metric", "Spin-rotation coupling", "Zeeman quantum geometry", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2601.22019-intrinsic-nonlinear-gyrotropic-magnetic-effect-governed-by-s.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -66,9 +66,12 @@ review_status: "pending"
 
 - [[Berry curvature]]
 - [[Gyrotropy]]
+- [[MnPS3]]
 - [[Nonlinear Hall effect]]
 - [[Quantum kinetic theory]]
 - [[Quantum metric]]
 - [[Spin-rotation coupling]]
 - [[Zeeman quantum geometry]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

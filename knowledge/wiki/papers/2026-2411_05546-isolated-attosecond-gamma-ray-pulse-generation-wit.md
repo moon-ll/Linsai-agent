@@ -2,9 +2,9 @@
 title: "2026-2411_05546-isolated-attosecond-gamma-ray-pulse-generation-wit"
 type: "papers"
 created: "2026-08-29T17:04:34Z"
-updated: "2026-09-25T15:52:15Z"
+updated: "2026-09-26T04:59:25Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2411.05546-isolated-attosecond-gamma-ray-pulse-generation-wit.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -71,4 +71,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

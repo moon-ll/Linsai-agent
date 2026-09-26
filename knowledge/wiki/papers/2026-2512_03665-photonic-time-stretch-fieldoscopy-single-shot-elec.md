@@ -2,9 +2,9 @@
 title: "2026-2512_03665-photonic-time-stretch-fieldoscopy-single-shot-elec"
 type: "papers"
 created: "2026-08-29T14:53:09Z"
-updated: "2026-09-25T15:43:10Z"
+updated: "2026-09-26T04:59:31Z"
 tags: []
-related: ["pump-probe", "固体高次谐波", "相位匹配", "高次谐波产生"]
+related: ["Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth", "pump-probe", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2512.03665-photonic-time-stretch-fieldoscopy-single-shot-elec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -183,8 +183,10 @@ merged_from: ["wiki/papers/2512.03665.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth]]
 - [[pump-probe]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

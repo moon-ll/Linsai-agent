@@ -2,10 +2,13 @@
 title: "2024-2405_03557-description-of-two-dimensional-altermagnetism-categorization"
 type: "papers"
 created: "2026-09-25T20:20:41Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:12Z"
+tags: []
+related: ["MnPS3", "arpes", "交变磁体", "强场超快"]
 source_raw: "2024-2405.03557-description-of-two-dimensional-altermagnetism-categorization.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 二维交变磁性的自旋群理论描述：基于自旋层群的分类体系
@@ -79,5 +82,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

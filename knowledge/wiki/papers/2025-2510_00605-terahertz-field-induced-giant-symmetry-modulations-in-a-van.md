@@ -2,9 +2,9 @@
 title: "2025-2510_00605-terahertz-field-induced-giant-symmetry-modulations-in-a-van"
 type: "papers"
 created: "2026-08-29T02:27:42Z"
-updated: "2026-09-25T15:43:00Z"
+updated: "2026-09-26T04:59:04Z"
 tags: []
-related: ["arpes", "高次谐波产生"]
+related: ["2510.00605", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "高次谐波产生"]
 source_raw: "2025-2510.00605-terahertz-field-induced-giant-symmetry-modulations-in-a-van.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,6 +117,10 @@ merged_from: ["wiki/papers/2510.00605.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.00605]]
+- [[MnPS3]]
 - [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "人工堆叠二维晶体中的高次谐波产生"
 type: "papers"
 created: "2026-09-13T10:53:16Z"
-updated: "2026-09-13T10:55:06Z"
+updated: "2026-09-26T04:58:06Z"
 tags: ["高次谐波", "二维材料", "TMDC", "WS2", "强场超快", "层间耦合", "堆叠工程"]
-related: ["arpes", "层间相干性", "强场驱动电子动力学", "相位匹配", "范德瓦尔斯异质结", "高次谐波产生", "高次谐波光谱学"]
+related: ["arpes", "层间相干性", "强场超快", "强场驱动电子动力学", "相位匹配", "范德瓦尔斯异质结", "高次谐波产生", "高次谐波光谱学"]
 source_raw: "2023-nanoph-2022-0595-high-harmonic-generation-from-artificially-stacked-2d-crysta.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -61,6 +61,7 @@ review_status: "pending"
 
 - [[arpes]]
 - [[层间相干性]]
+- [[强场超快]]
 - [[强场驱动电子动力学]]
 - [[相位匹配]]
 - [[范德瓦尔斯异质结]]

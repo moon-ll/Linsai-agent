@@ -2,9 +2,9 @@
 title: "2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas"
 type: "papers"
 created: "2026-09-18T10:52:48Z"
-updated: "2026-09-18T11:05:22Z"
+updated: "2026-09-26T04:58:29Z"
 tags: []
-related: ["FROG", "general-quantum-geometry-inversion-20260726", "pump-probe", "相位匹配", "高次谐波产生"]
+related: ["FROG", "general-quantum-geometry-inversion-20260726", "pump-probe", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,6 +66,7 @@ digest_level: "abstract"
 - [[FROG]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[pump-probe]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

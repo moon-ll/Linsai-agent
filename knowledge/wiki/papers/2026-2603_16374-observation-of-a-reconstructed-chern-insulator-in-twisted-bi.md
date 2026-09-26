@@ -2,9 +2,9 @@
 title: "2026-2603_16374-observation-of-a-reconstructed-chern-insulator-in-twisted-bi"
 type: "papers"
 created: "2026-08-29T03:57:02Z"
-updated: "2026-08-29T04:55:36Z"
+updated: "2026-09-26T04:59:42Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2026-2603.16374-observation-of-a-reconstructed-chern-insulator-in-twisted-bi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,5 +76,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

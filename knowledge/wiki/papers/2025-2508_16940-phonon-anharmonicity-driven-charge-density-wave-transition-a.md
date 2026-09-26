@@ -2,10 +2,13 @@
 title: "2025-2508_16940-phonon-anharmonicity-driven-charge-density-wave-transition-a"
 type: "papers"
 created: "2026-09-19T10:51:59Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:58Z"
+tags: []
+related: ["general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2025-2508.16940-phonon-anharmonicity-driven-charge-density-wave-transition-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -55,5 +58,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

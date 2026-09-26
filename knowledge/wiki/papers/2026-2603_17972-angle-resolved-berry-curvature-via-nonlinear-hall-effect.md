@@ -2,10 +2,13 @@
 title: "2026-2603_17972-angle-resolved-berry-curvature-via-nonlinear-hall-effect"
 type: "papers"
 created: "2026-09-25T19:48:09Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:43Z"
+tags: []
+related: ["arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2603.17972-angle-resolved-berry-curvature-via-nonlinear-hall-effect.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Angle-Resolved Berry Curvature via Nonlinear Hall Effect（弹道电子非线性霍尔效应的角度分辨贝里曲率重建）
@@ -98,5 +101,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

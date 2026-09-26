@@ -2,10 +2,13 @@
 title: "2026-2608_09145-effective-rank-regularization-for-ultrafast-multi-dimensiona"
 type: "papers"
 created: "2026-08-29T06:18:15Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:27Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2608.09145-effective-rank-regularization-for-ultrafast-multi-dimensiona.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Right Answer, Wrong Heat: Explanation-Aware Evaluation and Thermal-Grounded Feedback for MLLMs on Infrared Images
@@ -96,5 +99,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

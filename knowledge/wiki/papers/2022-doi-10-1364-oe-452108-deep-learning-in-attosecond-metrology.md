@@ -2,9 +2,9 @@
 title: "Deep learning in attosecond metrology"
 type: "papers"
 created: "2026-09-09T10:51:46Z"
-updated: "2026-09-09T10:56:02Z"
+updated: "2026-09-26T04:58:02Z"
 tags: ["attosecond-metrology", "deep-learning", "streaking", "near-infrared-pulse-characterization", "strong-field-ultrafast"]
-related: ["attosecond-streaking", "few-cycle-IR-characterization", "neural-network-reconstruction", "phase-retrieval", "photoelectron-streaking", "高次谐波产生"]
+related: ["attosecond-streaking", "few-cycle-IR-characterization", "neural-network-reconstruction", "phase-retrieval", "photoelectron-streaking", "强场超快", "高次谐波产生"]
 source_raw: "2022-doi-10-1364-oe-452108-deep-learning-in-attosecond-metrology.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -69,5 +69,6 @@ review_status: "pending"
 - [[neural-network-reconstruction]]
 - [[phase-retrieval]]
 - [[photoelectron-streaking]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

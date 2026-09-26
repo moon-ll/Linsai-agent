@@ -2,9 +2,9 @@
 title: "Nonlinear phononic slidetronics"
 type: "papers"
 created: "2026-09-11T10:52:27Z"
-updated: "2026-09-25T15:43:03Z"
+updated: "2026-09-26T04:59:07Z"
 tags: ["非线性声子学", "滑动铁电", "h-BN双层", "第一性原理", "强场驱动", "声子滑动电子学"]
-related: ["h-BN双层铁电", "光致相变", "强场超快光学", "滑动铁电性", "非线性声子学"]
+related: ["2510.22036", "MnPS3", "general-berry-mnps3-rashba-20260816", "h-BN双层铁电", "光致相变", "强场超快", "强场超快光学", "滑动铁电性", "非线性声子学"]
 source_raw: "2025-2510.22036-nonlinear-phononic-slidetronics.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -54,8 +54,12 @@ API call failed after 3 retries: HTTP 429: 已达到 Token Plan 用量上限：�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.22036]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[h-BN双层铁电]]
 - [[光致相变]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[滑动铁电性]]
 - [[非线性声子学]]

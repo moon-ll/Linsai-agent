@@ -2,9 +2,9 @@
 title: "Correlation enhanced resistance hysteresis near half filling in MoS2/WSe2 heterobilayer"
 type: "papers"
 created: "2026-09-21T04:52:15Z"
-updated: "2026-09-25T15:44:33Z"
+updated: "2026-09-26T05:00:03Z"
 tags: ["moiré-superlattice", "heterobilayer", "MoS2-WSe2", "correlation-driven", "ferroelectric-hysteresis", "half-filling-insulator", "strong-field-probe"]
-related: ["2025-2506_14215-isostructural-electronic-transition-in-mos2-probed-by-solid", "Modulating nonlinear optical responses in 3R-MoS2 Fabry-Pérot microcavities", "correlation-insulator", "general-moire-strong-field-probe-20260726", "mott-physics", "pump-probe", "sliding-ferroelectricity", "ultrafast-strong-field-probe", "强场下MoS2与NbSe2超快电子-空穴相互作用对比"]
+related: ["2025-2506_14215-isostructural-electronic-transition-in-mos2-probed-by-solid", "2506.14215", "2603.26000", "2604.13901", "2606.09244", "Modulating nonlinear optical responses in 3R-MoS2 Fabry-Pérot microcavities", "correlation-insulator", "general-moire-strong-field-probe-20260726", "mott-physics", "pump-probe", "sliding-ferroelectricity", "ultrafast-strong-field-probe", "强场下MoS2与NbSe2超快电子-空穴相互作用对比", "强场超快"]
 source_raw: "2026-2606.09244-correlation-enhanced-resistance-hysteresis-near-half-filling.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -152,6 +152,10 @@ merged_from: ["wiki/papers/2606.09244.md"]
 ## 关联概念
 
 - [[2025-2506_14215-isostructural-electronic-transition-in-mos2-probed-by-solid]]
+- [[2506.14215]]
+- [[2603.26000]]
+- [[2604.13901]]
+- [[2606.09244]]
 - [[Modulating nonlinear optical responses in 3R-MoS2 Fabry-Pérot microcavities]]
 - [[correlation-insulator]]
 - [[general-moire-strong-field-probe-20260726]]
@@ -160,4 +164,5 @@ merged_from: ["wiki/papers/2606.09244.md"]
 - [[sliding-ferroelectricity]]
 - [[ultrafast-strong-field-probe]]
 - [[强场下MoS2与NbSe2超快电子-空穴相互作用对比]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

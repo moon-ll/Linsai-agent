@@ -2,10 +2,13 @@
 title: "2022-2205_04585-controlling-magnetic-exchange-and-anisotropy-by-non-magnetic"
 type: "papers"
 created: "2026-08-29T02:42:30Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:00Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2022-2205.04585-controlling-magnetic-exchange-and-anisotropy-by-non-magnetic.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Controlling magnetic exchange and anisotropy by non-magnetic ligand substitution in layered MPX3 (M = Ni, Mn; X = S, Se)
@@ -83,5 +86,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

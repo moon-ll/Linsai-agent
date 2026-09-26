@@ -160,15 +160,12 @@ def _ensure_source_raw(llm_output: str, raw_rel: str, wiki_type: str,
 
 
 
-# 五要素深度蒸馏 prompt（v6.9.75）：用户校准的知识库质量标准
+# 五要素深度蒸馏 prompt（v6.9.75 用户校准；v7.0.4 五要素标准收敛至
+# literature-reading skill 二节单一真相源，经 _build_deep_distill_prompt
+# 注入；此处只保留输出结构契约——代码层只留编排+输出契约的 v7.0 分工）
 DEEP_DISTILL_PROMPT = """请基于以下论文【全文】撰写一篇深度研究笔记（林赛，强场超快光学 PI 视角）。
 
-【硬性要求】核心要点必须完整覆盖以下五要素，每要素一节、各有实质内容：
-1. 研究问题（Research Question）：论文要回答的核心问题、目标或中心论点
-2. 研究背景（Background）：学术脉络、前人工作、研究动机
-3. 研究方法（Data & Method）：数据来源、实验/理论/计算方法、材料体系、关键技术
-4. 主要发现与核心结论（Main Results & Findings）：关键结果与定量发现——【全文中出现的数值必须原样保留（含单位），不得凭记忆改写或省略】
-5. 潜在研究方向（Limitations & Open Questions）：局限性、注意事项、未解决的问题
+【硬性要求】核心要点必须完整覆盖五要素（标准见 prompt 开头 skill 注入块），每要素一节、各有实质内容；全文数值原样保留（含单位）。
 
 【结构】输出 markdown（frontmatter 系统补写，直接以 # 标题开始）：
 # 标题
@@ -195,12 +192,26 @@ DEEP_DISTILL_PROMPT = """请基于以下论文【全文】撰写一篇深度研�
 
 
 def _build_deep_distill_prompt(raw_md: str, fulltext: str) -> str:
-    """构造五要素深度蒸馏 prompt：raw 元数据 + 全文（截断）。"""
+    """构造五要素深度蒸馏 prompt：raw 元数据 + 全文（截断）。
+
+    v7.0.4: 五要素蒸馏标准与通用纪律（数值忠实/挂靠准确）从
+    literature-reading skill 二/四节注入（单一真相源），fail-open。
+    """
+    # skill 标准注入（fail-open：skill 缺失时退回 prompt 内联要求）
+    _skill_block = ""
+    try:
+        from skill_loader import inject_block
+        _skill_block = inject_block(
+            "literature-reading", ["二、五要素蒸馏", "四、通用纪律"],
+            note="蒸馏硬性标准")
+    except Exception:
+        pass
     # raw md 的 frontmatter 元数据（标题/作者/年份）供参照
     meta_part = raw_md[:800]
     ft = fulltext[:40000]  # 全文截断（约 1 万 token），覆盖绝大多数论文正文
     return (
-        DEEP_DISTILL_PROMPT
+        _skill_block
+        + "\n" + DEEP_DISTILL_PROMPT
         + "\n\n【论文元数据（frontmatter）】\n" + meta_part
         + "\n\n【论文全文】\n" + ft
         + ("\n\n[全文超长已截断]" if len(fulltext) > 40000 else "")

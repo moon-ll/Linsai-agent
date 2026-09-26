@@ -2,10 +2,13 @@
 title: "2025-2506_03251-control-of-intervalley-scattering-in-bi2te3-via-temperature"
 type: "papers"
 created: "2026-09-25T21:43:01Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:46Z"
+tags: []
+related: ["arpes", "交变磁体", "拓扑绝缘体"]
 source_raw: "2025-2506.03251-control-of-intervalley-scattering-in-bi2te3-via-temperature.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 温度依赖能带重整化调控 Bi₂Te₃ 中的谷间散射
@@ -88,5 +91,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2024-2408_16926-crystal-symmetries-and-harmonic-generation-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:42:56Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:17Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2024-2408.16926-crystal-symmetries-and-harmonic-generation-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Epistatic pathways in evolvable mechanical networks
@@ -72,5 +75,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

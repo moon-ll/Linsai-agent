@@ -2,9 +2,9 @@
 title: "2025-2512_17046-attosecond-control-of-squeezed-light"
 type: "papers"
 created: "2026-08-29T03:58:32Z"
-updated: "2026-09-25T15:52:13Z"
+updated: "2026-09-26T04:59:16Z"
 tags: []
-related: ["相位匹配", "高次谐波产生"]
+related: ["Attosecond quantum optics", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.17046-attosecond-control-of-squeezed-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -174,6 +174,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Attosecond quantum optics]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "The Augmented Lagrangian Methods: Overview and Recent Advances"
 type: "papers"
 created: "2026-09-08T04:52:19Z"
-updated: "2026-09-12T04:55:56Z"
+updated: "2026-09-26T04:59:06Z"
 tags: ["papers", "优化方法", "增广拉格朗日", "约束优化", "逆问题", "凸/非凸优化"]
-related: ["FROG", "general-quantum-geometry-inversion-20260726", "强场超快光学", "相位匹配", "脉冲反演与相位恢复", "逆问题求解", "量子几何反演", "高次谐波产生"]
+related: ["FROG", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "相位匹配", "脉冲反演与相位恢复", "逆问题求解", "量子几何反演", "高次谐波产生"]
 source_raw: "2025-2510.16827-the-augmented-lagrangian-methods-overview-and-recent-advance.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -73,6 +73,7 @@ review_status: "pending"
 
 - [[FROG]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[相位匹配]]
 - [[脉冲反演与相位恢复]]

@@ -2,10 +2,13 @@
 title: "2025-2506_05230-tensor-network-method-for-real-space-topology-in-quasicrysta"
 type: "papers"
 created: "2026-09-25T19:14:53Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:46Z"
+tags: []
+related: ["2503.04373"]
 source_raw: "2025-2506.05230-tensor-network-method-for-real-space-topology-in-quasicrysta.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 张量网络方法计算二维准晶与超晶格莫尔体系中的实空间拓扑不变量
@@ -69,5 +72,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2503.04373]]
 <!-- /linsai-wikilinks -->

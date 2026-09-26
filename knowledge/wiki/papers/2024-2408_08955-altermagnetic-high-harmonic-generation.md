@@ -2,9 +2,9 @@
 title: "交变磁性高次谐波产生（Altermagnetic High Harmonic Generation）精读笔记"
 type: "papers"
 created: "2026-08-15T20:44:23Z"
-updated: "2026-08-21T04:52:13Z"
+updated: "2026-09-26T04:58:17Z"
 tags: ["交变磁性", "高次谐波产生", "固体HHG", "超快自旋电子学", "非线性光学", "序参量超快读出"]
-related: ["2408.08955", "Altermagnetic high harmonic generation", "altermagnetism", "general-order-parameter-ultrafast-readout-20260727", "反铁磁超快动力学", "固体高次谐波", "对称性选择定则", "广义序参量读出方案", "自旋分辨光谱", "高次谐波产生"]
+related: ["2408.08955", "Altermagnetic high harmonic generation", "altermagnetism", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反铁磁超快动力学", "固体高次谐波", "对称性选择定则", "广义序参量读出方案", "强场超快", "自旋分辨光谱", "高次谐波产生"]
 source_raw: "2024-2408.08955-altermagnetic-high-harmonic-generation.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -61,10 +61,12 @@ review_status: "pending"
 - [[Altermagnetic high harmonic generation]]
 - [[altermagnetism]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
 - [[反铁磁超快动力学]]
 - [[固体高次谐波]]
 - [[对称性选择定则]]
 - [[广义序参量读出方案]]
+- [[强场超快]]
 - [[自旋分辨光谱]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

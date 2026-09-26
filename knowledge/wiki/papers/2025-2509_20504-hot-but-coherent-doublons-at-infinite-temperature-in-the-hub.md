@@ -2,10 +2,13 @@
 title: "2025-2509_20504-hot-but-coherent-doublons-at-infinite-temperature-in-the-hub"
 type: "papers"
 created: "2026-09-20T10:51:00Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:03Z"
+tags: []
+related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2025-2509.20504-hot-but-coherent-doublons-at-infinite-temperature-in-the-hub.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -55,5 +58,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

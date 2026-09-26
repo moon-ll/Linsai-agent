@@ -2,9 +2,9 @@
 title: "2026-2606_26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y"
 type: "papers"
 created: "2026-08-30T08:31:08Z"
-updated: "2026-08-30T10:50:05Z"
+updated: "2026-09-26T05:00:08Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2606.26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,5 +114,7 @@ CPL 通过 [H^{(-1)}, H^{(+1)}]/Ω 协生分量打破静态交变磁的"时间�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

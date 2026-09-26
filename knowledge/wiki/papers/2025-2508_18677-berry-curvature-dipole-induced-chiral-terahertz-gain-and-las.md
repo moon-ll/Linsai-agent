@@ -2,9 +2,9 @@
 title: "Berry Curvature Dipole Induced Chiral Terahertz Gain and Lasing"
 type: "papers"
 created: "2026-09-21T04:51:23Z"
-updated: "2026-09-25T15:53:59Z"
+updated: "2026-09-26T04:58:59Z"
 tags: ["terahertz", "Berry曲率", "topological-materials", "nonreciprocal-optics", "chiral-gain", "lasing"]
-related: ["Berry curvature dipole", "chiral terahertz emission", "key-transient-quantum-phase-optical-20260726", "nonreciprocal THz optics", "strong-field ultrafast control", "topological photocurrent"]
+related: ["2508.18677", "Berry curvature dipole", "chiral terahertz emission", "key-transient-quantum-phase-optical-20260726", "nonreciprocal THz optics", "strong-field ultrafast control", "topological photocurrent", "强场超快"]
 source_raw: "2025-2508.18677-berry-curvature-dipole-induced-chiral-terahertz-gain-and-las.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -43,10 +43,12 @@ merged_from: ["wiki/papers/2508.18677.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.18677]]
 - [[Berry curvature dipole]]
 - [[chiral terahertz emission]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[nonreciprocal THz optics]]
 - [[strong-field ultrafast control]]
 - [[topological photocurrent]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

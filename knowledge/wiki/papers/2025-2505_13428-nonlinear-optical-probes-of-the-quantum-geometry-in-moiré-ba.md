@@ -2,10 +2,13 @@
 title: "2025-2505_13428-nonlinear-optical-probes-of-the-quantum-geometry-in-moiré-ba"
 type: "papers"
 created: "2026-08-29T08:33:22Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:44Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2505.13428-nonlinear-optical-probes-of-the-quantum-geometry-in-moiré-ba.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # The Meta-rotation Poset for Student-Project Allocation
@@ -82,5 +85,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

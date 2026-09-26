@@ -2,9 +2,9 @@
 title: "Neural Fields for NV-Center Inverse Sensing"
 type: "papers"
 created: "2026-09-07T10:51:35Z"
-updated: "2026-09-12T04:55:55Z"
+updated: "2026-09-26T04:58:44Z"
 tags: ["neural-fields", "NV-center", "inverse-sensing", "physics-informed-learning", "magnetic-noise"]
-related: ["NV色心磁强计", "general-quantum-geometry-inversion-20260726", "强场超快泵浦-探测", "物理信息神经网络", "量子传感逆问题"]
+related: ["NV色心磁强计", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快泵浦-探测", "物理信息神经网络", "量子传感逆问题"]
 source_raw: "2025-2505.13988-neural-fields-for-nv-center-inverse-sensing.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -64,6 +64,7 @@ review_status: "pending"
 
 - [[NV色心磁强计]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[强场超快泵浦-探测]]
 - [[物理信息神经网络]]
 - [[量子传感逆问题]]

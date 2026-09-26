@@ -2,9 +2,9 @@
 title: "2022-s41467-021-26772-0-strong-field-coherent-control-of-isolated-attosecond-pulse-g"
 type: "papers"
 created: "2026-09-18T10:56:38Z"
-updated: "2026-09-18T11:05:22Z"
+updated: "2026-09-26T04:58:02Z"
 tags: []
-related: ["CEP门控", "高次谐波产生"]
+related: ["CEP门控", "强场超快", "高次谐波产生"]
 source_raw: "2022-s41467-021-26772-0-strong-field-coherent-control-of-isolated-attosecond-pulse-g.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -70,5 +70,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[CEP门控]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

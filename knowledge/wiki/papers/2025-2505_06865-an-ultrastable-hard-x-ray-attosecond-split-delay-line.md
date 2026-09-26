@@ -2,9 +2,9 @@
 title: "2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line"
 type: "papers"
 created: "2026-09-19T04:55:30Z"
-updated: "2026-09-25T15:42:37Z"
+updated: "2026-09-26T04:58:43Z"
 tags: []
-related: ["Krausz", "general-quantum-geometry-inversion-20260726"]
+related: ["2505.06865", "Krausz", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2025-2505.06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,6 +109,9 @@ merged_from: ["wiki/papers/2505.06865.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2505.06865]]
 - [[Krausz]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

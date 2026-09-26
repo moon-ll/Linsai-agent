@@ -2,9 +2,9 @@
 title: "量子几何诱导的交变磁体非线性输运"
 type: "papers"
 created: "2026-09-14T04:55:10Z"
-updated: "2026-09-14T04:56:22Z"
+updated: "2026-09-26T04:58:07Z"
 tags: ["交变磁体", "量子几何", "非线性霍尔", "Berry曲率", "强场超快"]
-related: ["Berry曲率", "pump-probe", "交变磁体(altermagnet)", "量子度规", "非线性霍尔效应"]
+related: ["Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "交变磁体(altermagnet)", "强场超快", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-2310.11489-quantum-geometry-induced-nonlinear-transport-in-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -59,8 +59,12 @@ review_status: "pending"
 ## 关联概念
 
 - [[Berry曲率]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[交变磁体]]
 - [[交变磁体(altermagnet)]]
+- [[强场超快]]
 - [[量子度规]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

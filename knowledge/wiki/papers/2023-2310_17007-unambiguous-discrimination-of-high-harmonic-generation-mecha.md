@@ -2,9 +2,9 @@
 title: "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha"
 type: "papers"
 created: "2026-08-29T08:54:19Z"
-updated: "2026-09-25T15:52:03Z"
+updated: "2026-09-26T04:58:05Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["2310.17007", "Berry曲率", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2310.17007-unambiguous-discrimination-of-high-harmonic-generation-mecha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -181,8 +181,11 @@ I have the full paper content. Now let me compile the structured notes covering 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2310.17007]]
+- [[Berry曲率]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

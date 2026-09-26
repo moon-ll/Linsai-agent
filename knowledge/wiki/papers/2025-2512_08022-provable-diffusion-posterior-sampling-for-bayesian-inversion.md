@@ -2,9 +2,9 @@
 title: "2025-2512_08022-provable-diffusion-posterior-sampling-for-bayesian-inversion"
 type: "papers"
 created: "2026-08-29T07:13:48Z"
-updated: "2026-09-09T04:55:54Z"
+updated: "2026-09-26T04:59:15Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["general-moire-strong-field-probe-20260726", "交变磁体", "强场超快"]
 source_raw: "2025-2512.08022-provable-diffusion-posterior-sampling-for-bayesian-inversion.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -201,4 +201,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[general-moire-strong-field-probe-20260726]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

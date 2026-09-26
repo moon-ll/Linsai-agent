@@ -2,9 +2,9 @@
 title: "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）"
 type: "papers"
 created: "2026-08-15T19:01:20Z"
-updated: "2026-09-25T15:44:29Z"
+updated: "2026-09-26T04:59:24Z"
 tags: ["HHG光谱学", "贝里相位", "固态强场物理", "隧穿动力学", "非厄米系统", "双色场调控", "阿秒计量"]
-related: ["Berry curvature", "Revealing the Berry phase under the tunneling barrier", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "non-Hermitian topology", "quantum metric", "solid-state HHG", "two-color field control", "三步模型", "拓扑绝缘体", "波形控制", "规范不变性", "超越局域 Berry 几何：第一性原理有限动量电子位置理论", "隧穿时间"]
+related: ["2408.03105", "2606.02238", "2608.16020", "Berry curvature", "Revealing the Berry phase under the tunneling barrier", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "general-bsv-driven-hhg-quantum-20260726", "non-Hermitian topology", "quantum metric", "solid-state HHG", "two-color field control", "三步模型", "强场超快", "拓扑绝缘体", "有限动量电子位置理论", "波形控制", "规范不变性", "超越局域 Berry 几何：第一性原理有限动量电子位置理论", "隧穿时间"]
 source_raw: "2026-2408.03105-revealing-the-berry-phase-under-the-tunneling-barr.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -129,15 +129,21 @@ Gap: Berry 相位通常在闭合回路实参数空间中定义(实数值), 开�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2408.03105]]
+- [[2606.02238]]
+- [[2608.16020]]
 - [[Berry curvature]]
 - [[Revealing the Berry phase under the tunneling barrier]]
 - [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[non-Hermitian topology]]
 - [[quantum metric]]
 - [[solid-state HHG]]
 - [[two-color field control]]
 - [[三步模型]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
+- [[有限动量电子位置理论]]
 - [[波形控制]]
 - [[规范不变性]]
 - [[超越局域 Berry 几何：第一性原理有限动量电子位置理论]]

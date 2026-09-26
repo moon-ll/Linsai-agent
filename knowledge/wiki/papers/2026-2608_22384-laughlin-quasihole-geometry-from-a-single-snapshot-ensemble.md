@@ -2,9 +2,9 @@
 title: "Laughlin 准空穴几何从单次快照系综重建"
 type: "papers"
 created: "2026-09-06T04:50:19Z"
-updated: "2026-09-06T04:53:14Z"
+updated: "2026-09-26T05:00:33Z"
 tags: ["deepxiv-论文库", "量子几何", "量子度量张量", "贝里曲率", "快照系综", "Laughlin态", "量子信息论"]
-related: ["general-quantum-geometry-inversion-20260726", "强场超快探测", "拓扑态", "拓扑绝缘体", "量子几何反演"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "强场超快探测", "拓扑态", "拓扑绝缘体", "量子几何反演"]
 source_raw: "2026-2608.22384-laughlin-quasihole-geometry-from-a-single-snapshot-ensemble.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -55,6 +55,7 @@ Laughlin 准空穴本身是一个经典测试床，但它在方法论层面的�
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[强场超快探测]]
 - [[拓扑态]]
 - [[拓扑绝缘体]]

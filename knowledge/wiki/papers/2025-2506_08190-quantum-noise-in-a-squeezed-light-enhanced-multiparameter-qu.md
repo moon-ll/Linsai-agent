@@ -2,10 +2,13 @@
 title: "2025-2506_08190-quantum-noise-in-a-squeezed-light-enhanced-multiparameter-qu"
 type: "papers"
 created: "2026-09-25T20:47:31Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:47Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2506.08190-quantum-noise-in-a-squeezed-light-enhanced-multiparameter-qu.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 量子噪声在压缩光增强的多参数量子传感器中的行为（Sierant et al. 2025, arXiv:2506.08190）
@@ -87,5 +90,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

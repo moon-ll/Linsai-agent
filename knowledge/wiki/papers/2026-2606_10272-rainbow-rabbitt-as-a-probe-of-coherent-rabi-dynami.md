@@ -2,9 +2,9 @@
 title: "Rainbow RABBITT 作为相干 Rabi 动力学探针——论文精读"
 type: "papers"
 created: "2026-08-15T23:42:26Z"
-updated: "2026-09-25T15:43:44Z"
+updated: "2026-09-26T05:00:03Z"
 tags: ["RABBITT", "阿秒科学", "Rabi振荡", "内边带相位", "共振缀饰", "波包干涉", "论文精读"]
-related: ["COLTRIMS", "Fano共振", "RABBITT", "VMI", "rainbow-RABBITT", "光诱导结构", "缀饰态动力学", "锂原子2s→2p跃迁", "阿秒时间延迟", "阿秒脉冲串"]
+related: ["2606.10272", "COLTRIMS", "Fano共振", "RABBITT", "VMI", "rainbow-RABBITT", "光诱导结构", "缀饰态动力学", "锂原子2s→2p跃迁", "阿秒时间延迟", "阿秒脉冲串"]
 source_raw: "2026-2606.10272-rainbow-rabbitt-as-a-probe-of-coherent-rabi-dynami.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -86,6 +86,7 @@ Gap: RABBITT测的是边带积分相位, 其解释 (C = 谐波群延迟差 + Wig
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.10272]]
 - [[COLTRIMS]]
 - [[Fano共振]]
 - [[RABBITT]]

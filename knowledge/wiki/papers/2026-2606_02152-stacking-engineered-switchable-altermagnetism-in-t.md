@@ -2,9 +2,9 @@
 title: "2026-2606_02152-stacking-engineered-switchable-altermagnetism-in-t"
 type: "papers"
 created: "2026-08-29T17:14:57Z"
-updated: "2026-09-12T04:56:00Z"
+updated: "2026-09-26T05:00:01Z"
 tags: []
-related: ["arpes", "拓扑绝缘体"]
+related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2606.02152-stacking-engineered-switchable-altermagnetism-in-t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,5 +79,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

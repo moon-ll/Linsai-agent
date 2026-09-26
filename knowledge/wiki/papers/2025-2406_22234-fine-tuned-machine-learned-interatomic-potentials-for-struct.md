@@ -2,9 +2,9 @@
 title: "扭转二维材料微调机器学习原子间势的结构与振动性质研究"
 type: "papers"
 created: "2026-09-10T04:55:55Z"
-updated: "2026-09-25T15:44:25Z"
+updated: "2026-09-26T04:58:31Z"
 tags: ["扭转二维材料", "机器学习势", "moiré", "DFT", "结构重构", "振动谱"]
-related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "MoS2", "general-moire-strong-field-probe-20260726", "hBN", "moiré强场探测", "强场超快", "扭转双层石墨烯"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2302.04127", "2406.22234", "MoS2", "general-moire-strong-field-probe-20260726", "hBN", "moiré强场探测", "强场超快", "扭转双层石墨烯"]
 source_raw: "2025-2406.22234-fine-tuned-machine-learned-interatomic-potentials-for-struct.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -93,6 +93,8 @@ merged_from: ["wiki/papers/2406.22234.md"]
 ## 关联概念
 
 - [[2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri]]
+- [[2302.04127]]
+- [[2406.22234]]
 - [[MoS2]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[hBN]]

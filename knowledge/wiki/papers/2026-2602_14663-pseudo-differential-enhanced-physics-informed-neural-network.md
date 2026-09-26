@@ -2,9 +2,9 @@
 title: "伪微分增强的物理信息神经网络（Pseudo-differential-enhanced PINNs）"
 type: "papers"
 created: "2026-09-07T10:50:12Z"
-updated: "2026-09-12T04:55:58Z"
+updated: "2026-09-26T04:59:36Z"
 tags: ["PINN", "谱偏差", "伪微分算子", "傅里叶空间", "深度学习-PDE"]
-related: ["Fourier neural operator", "general-quantum-geometry-inversion-20260726", "physics-informed neural network", "spectral bias", "强场超快光学逆问题", "高次谐波产生"]
+related: ["Fourier neural operator", "general-quantum-geometry-inversion-20260726", "physics-informed neural network", "spectral bias", "强场超快", "强场超快光学逆问题", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2602.14663-pseudo-differential-enhanced-physics-informed-neural-network.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -62,6 +62,8 @@ review_status: "pending"
 - [[general-quantum-geometry-inversion-20260726]]
 - [[physics-informed neural network]]
 - [[spectral bias]]
+- [[强场超快]]
 - [[强场超快光学逆问题]]
+- [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

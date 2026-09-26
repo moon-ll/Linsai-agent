@@ -2,9 +2,9 @@
 title: "High-purity valley-polarized currents induced by bichromatic optical fields in two-dimensional materials"
 type: "papers"
 created: "2026-09-11T10:54:41Z"
-updated: "2026-09-12T10:56:03Z"
+updated: "2026-09-26T04:58:17Z"
 tags: ["双色场", "谷电子学", "二维材料", "强场超快", "谷极化电流"]
-related: ["Berry曲率", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "亚周期瞬态电流", "双频光场相干控制", "反常霍尔效应"]
+related: ["Berry曲率", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "亚周期瞬态电流", "双频光场相干控制", "反常霍尔效应", "强场超快"]
 source_raw: "2024-2408.10806-high-purity-valley-polarized-currents-induced-by-bichromatic.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -71,4 +71,5 @@ review_status: "pending"
 - [[亚周期瞬态电流]]
 - [[双频光场相干控制]]
 - [[反常霍尔效应]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

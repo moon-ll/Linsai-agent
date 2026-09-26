@@ -2,9 +2,9 @@
 title: "2022-2105_05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a"
 type: "papers"
 created: "2026-09-20T04:54:52Z"
-updated: "2026-09-25T15:41:51Z"
+updated: "2026-09-26T04:58:00Z"
 tags: []
-related: ["arpes", "固体高次谐波"]
+related: ["2105.05820", "arpes", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "强场超快"]
 source_raw: "2022-2105.05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,6 +104,9 @@ I have enough content to produce the structured notes. Let me also note that thi
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2105.05820]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2605_28316-large-scale-array-of-squeezed-light-and-synchronization-usin"
 type: "papers"
 created: "2026-08-29T13:54:07Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:59Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2605.28316-large-scale-array-of-squeezed-light-and-synchronization-usin.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 单原子气室中大规模压缩光阵列的产生与同步
@@ -81,5 +84,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

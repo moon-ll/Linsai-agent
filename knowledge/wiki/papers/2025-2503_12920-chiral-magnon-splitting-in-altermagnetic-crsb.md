@@ -2,9 +2,9 @@
 title: "Chiral magnon splitting in altermagnetic CrSb"
 type: "papers"
 created: "2026-09-16T04:51:50Z"
-updated: "2026-09-25T15:42:30Z"
+updated: "2026-09-26T04:58:38Z"
 tags: ["交变磁体", "手性磁振子", "磁振子劈裂", "CrSb", "线性自旋波理论", "强场超快光学"]
-related: ["CrSb", "交变磁体", "圆偏振光泵浦", "强场超快磁振子动力学", "手性磁振子"]
+related: ["2503.12920", "CrSb", "arpes", "general-new-idea-20260822", "交变磁体", "圆偏振光泵浦", "强场超快", "强场超快磁振子动力学", "手性磁振子"]
 source_raw: "2025-2503.12920-chiral-magnon-splitting-in-altermagnetic-crsb.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -105,9 +105,13 @@ merged_from: ["wiki/papers/2503.12920.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.12920]]
 - [[CrSb]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[圆偏振光泵浦]]
+- [[强场超快]]
 - [[强场超快磁振子动力学]]
 - [[手性磁振子]]
 <!-- /linsai-wikilinks -->

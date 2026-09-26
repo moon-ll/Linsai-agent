@@ -56,7 +56,9 @@ class NsfcWritingSkillTests(TestSuite):
         self.assert_true("每千字不超过 1 处" in text, "交叉引用预算规则缺失")
         self.assert_true("最多 1 个条件分支句" in text, "条件分支密度规则缺失")
         # 收编验证：原 optimize.py 硬编码块的关键内容已进 skill
-        for kw in ["五层递进", "四步闭环", "章节文件白名单", "孤儿章节守卫",
+        # v7.0.4：断言措辞对齐 skill 实际文本（"特色创新四步"；旧断言
+        # "四步闭环"在 v7.0.2 skill 修订后失配，实测 40/41）
+        for kw in ["五层递进", "特色创新四步", "章节文件白名单", "孤儿章节守卫",
                    "白名单术语", "密度论"]:
             self.assert_true(kw in text, f"收编内容缺失：{kw}")
 

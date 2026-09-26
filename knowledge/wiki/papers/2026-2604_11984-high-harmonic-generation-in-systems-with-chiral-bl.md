@@ -2,9 +2,9 @@
 title: "2026-2604_11984-high-harmonic-generation-in-systems-with-chiral-bl"
 type: "papers"
 created: "2026-08-29T17:00:32Z"
-updated: "2026-09-25T15:43:30Z"
+updated: "2026-09-26T04:59:48Z"
 tags: []
-related: ["High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene", "arpes", "高次谐波产生"]
+related: ["2604.11984", "High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene", "arpes", "交变磁体", "高次谐波产生"]
 source_raw: "2026-2604.11984-high-harmonic-generation-in-systems-with-chiral-bl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -147,7 +147,9 @@ Gap: 固体 HHG 与 band geometry 的关联已成共识，但之前工作集中�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.11984]]
 - [[High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene]]
 - [[arpes]]
+- [[交变磁体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

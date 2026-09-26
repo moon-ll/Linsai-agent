@@ -2,9 +2,9 @@
 title: "2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter"
 type: "papers"
 created: "2026-09-03T10:53:31Z"
-updated: "2026-09-25T15:42:59Z"
+updated: "2026-09-26T04:59:04Z"
 tags: []
-related: ["arpes", "general-berry-mnps3-rashba-20260816", "固体高次谐波"]
+related: ["2509.21481", "Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "固体高次谐波", "强场超快"]
 source_raw: "2025-2509.21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,7 +102,12 @@ AHE 通常出现在铁磁体中，需要在无外场条件下破缺时间反演�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2509.21481]]
+- [[Berry曲率]]
+- [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
 - [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

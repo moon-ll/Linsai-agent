@@ -2,10 +2,13 @@
 title: "2026-2601_12098-real-symmetric-hamiltonian-enables-near-linear-scaling-for-f"
 type: "papers"
 created: "2026-09-25T21:36:03Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:32Z"
+tags: []
+related: ["general-moire-strong-field-probe-20260726"]
 source_raw: "2026-2601.12098-real-symmetric-hamiltonian-enables-near-linear-scaling-for-f.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 实对称哈密顿量实现百万原子电子结构计算的近线性标度
@@ -89,5 +92,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-moire-strong-field-probe-20260726]]
 <!-- /linsai-wikilinks -->

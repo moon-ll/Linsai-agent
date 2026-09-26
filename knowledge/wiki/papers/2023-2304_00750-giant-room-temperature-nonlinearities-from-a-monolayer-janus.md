@@ -2,9 +2,9 @@
 title: "2023-2304_00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus"
 type: "papers"
 created: "2026-08-29T09:37:40Z"
-updated: "2026-08-29T10:53:35Z"
+updated: "2026-09-26T04:58:03Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["Berry曲率", "强场超快", "高次谐波产生"]
 source_raw: "2023-2304.00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -75,5 +75,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2604_15960-identification-and-structural-characterization-of-"
 type: "papers"
 created: "2026-08-29T18:05:13Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:50Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2604.15960-identification-and-structural-characterization-of-.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Identification and Structural Characterization of Twisted Atomically Thin Bilayer Materials by Deep Learning
@@ -75,5 +78,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

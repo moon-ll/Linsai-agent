@@ -2,9 +2,9 @@
 title: "SSH-Hubbard 链中 Kohn-Sham 与多体 Berry 相的对称性强制一致"
 type: "papers"
 created: "2026-09-25T04:51:55Z"
-updated: "2026-09-25T15:52:16Z"
+updated: "2026-09-26T04:59:38Z"
 tags: ["拓扑材料", "Berry 相", "Kohn-Sham DFT", "SSH-Hubbard", "DMRG", "基准验证", "强场理论"]
-related: ["Berry 曲率", "固体高次谐波", "固体高次谐波产生", "密度泛函精度", "拓扑超快动力学", "高次谐波产生", "高次谐波产生中的拓扑信号"]
+related: ["2602.22578", "Berry 曲率", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "固体高次谐波产生", "密度泛函精度", "强场超快", "拓扑超快动力学", "高次谐波产生", "高次谐波产生中的拓扑信号", "高次谐波产生（HHG）"]
 source_raw: "2026-2602.22578-symmetry-enforced-agreement-of-kohn-sham-and-many-body-berry.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -103,11 +103,15 @@ merged_from: ["wiki/papers/2602.22578.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.22578]]
 - [[Berry 曲率]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[密度泛函精度]]
+- [[强场超快]]
 - [[拓扑超快动力学]]
 - [[高次谐波产生]]
 - [[高次谐波产生中的拓扑信号]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

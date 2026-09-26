@@ -2,9 +2,9 @@
 title: "Optical control over topological Chern number in moiré materials"
 type: "papers"
 created: "2026-09-09T04:51:31Z"
-updated: "2026-09-10T04:56:34Z"
+updated: "2026-09-26T04:58:59Z"
 tags: ["moiré材料", "拓扑光子学", "Chern数", "全光开关", "强场超快", "t-MoTe2", "瞬态量子相"]
-related: ["Berry曲率光场调控", "key-transient-quantum-phase-optical-20260726", "全光磁化翻转", "瞬态量子相变", "莫尔拓扑态"]
+related: ["Berry曲率", "Berry曲率光场调控", "key-transient-quantum-phase-optical-20260726", "全光磁化翻转", "强场超快", "瞬态量子相变", "莫尔拓扑态"]
 source_raw: "2025-2508.19063-optical-control-over-topological-chern-number-in-moiré-mater.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -76,9 +76,11 @@ t-MoTe₂ 莫尔体系这几年一直是拓扑/关联物理的明星材料。Li�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[Berry曲率光场调控]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[全光磁化翻转]]
+- [[强场超快]]
 - [[瞬态量子相变]]
 - [[莫尔拓扑态]]
 <!-- /linsai-wikilinks -->

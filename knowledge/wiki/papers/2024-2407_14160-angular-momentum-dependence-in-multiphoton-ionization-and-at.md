@@ -2,10 +2,13 @@
 title: "2024-2407_14160-angular-momentum-dependence-in-multiphoton-ionization-and-at"
 type: "papers"
 created: "2026-08-29T04:58:40Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:15Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2024-2407.14160-angular-momentum-dependence-in-multiphoton-ionization-and-at.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # 角动量依赖的多光子电离理论与RABITT时间延迟
@@ -154,5 +157,5 @@ $$\tau_R \approx \tau_W + \tau_{cc}$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

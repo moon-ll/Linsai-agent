@@ -2,9 +2,9 @@
 title: "2024-2411_09669-layered-multiple-scattering-approach-to-hard-x-ray-photoelec"
 type: "papers"
 created: "2026-08-29T05:55:50Z"
-updated: "2026-09-25T15:42:21Z"
+updated: "2026-09-26T04:58:23Z"
 tags: []
-related: ["arpes", "general-attosecond-streaking-20260822"]
+related: ["2411.09669", "arpes", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2024-2411.09669-layered-multiple-scattering-approach-to-hard-x-ray-photoelec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -180,6 +180,8 @@ lmax=4即可达到定性收敛（传统团簇方法需要lmax~100），计算时
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2411.09669]]
 - [[arpes]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

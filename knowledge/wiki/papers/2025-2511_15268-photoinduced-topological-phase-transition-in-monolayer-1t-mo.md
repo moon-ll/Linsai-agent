@@ -2,9 +2,9 @@
 title: "单层1T'-MoS2中光诱导拓扑相变"
 type: "papers"
 created: "2026-09-24T10:54:18Z"
-updated: "2026-09-24T10:55:03Z"
+updated: "2026-09-26T04:59:11Z"
 tags: ["Floquet工程", "拓扑相变", "1T'-MoS2", "圆极化光驱动", "Berry曲率", "Chern数", "光诱导相变"]
-related: ["Floquet-Bloch带", "arpes", "van Vleck展开", "低能有效哈密顿量", "谷电子学", "超快光场调控拓扑态"]
+related: ["Berry曲率", "Floquet-Bloch带", "arpes", "general-mos2-20260905", "van Vleck展开", "低能有效哈密顿量", "强场超快", "谷电子学", "超快光场调控拓扑态"]
 source_raw: "2025-2511.15268-photoinduced-topological-phase-transition-in-monolayer-1t-mo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,10 +55,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[Floquet-Bloch带]]
 - [[arpes]]
+- [[general-mos2-20260905]]
 - [[van Vleck展开]]
 - [[低能有效哈密顿量]]
+- [[强场超快]]
 - [[谷电子学]]
 - [[超快光场调控拓扑态]]
 <!-- /linsai-wikilinks -->

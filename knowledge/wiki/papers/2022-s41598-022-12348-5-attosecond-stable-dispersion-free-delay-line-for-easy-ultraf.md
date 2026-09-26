@@ -2,9 +2,9 @@
 title: "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf"
 type: "papers"
 created: "2026-09-18T10:57:20Z"
-updated: "2026-09-18T11:05:22Z"
+updated: "2026-09-26T04:58:02Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,4 +62,5 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

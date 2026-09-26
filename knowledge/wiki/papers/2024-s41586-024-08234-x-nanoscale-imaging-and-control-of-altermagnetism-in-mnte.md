@@ -2,10 +2,13 @@
 title: "2024-s41586-024-08234-x-nanoscale-imaging-and-control-of-altermagnetism-in-mnte"
 type: "papers"
 created: "2026-09-25T21:02:32Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:31Z"
+tags: []
+related: ["general-new-idea-20260822", "固体高次谐波", "强场超快"]
 source_raw: "2024-s41586-024-08234-x-nanoscale-imaging-and-control-of-altermagnetism-in-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -58,5 +61,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-new-idea-20260822]]
+- [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

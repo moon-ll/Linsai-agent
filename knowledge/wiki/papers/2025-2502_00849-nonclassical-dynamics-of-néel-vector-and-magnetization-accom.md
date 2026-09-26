@@ -2,9 +2,9 @@
 title: "2025-2502_00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom"
 type: "papers"
 created: "2026-08-29T05:03:52Z"
-updated: "2026-09-25T15:42:25Z"
+updated: "2026-09-26T04:58:34Z"
 tags: []
-related: []
+related: ["2502.00849", "dmft", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2025-2502.00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,5 +115,8 @@ NiO（Mott/电荷转移混合型绝缘体，隙约 4 eV）的超快泵浦-探测
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2502.00849]]
+- [[dmft]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

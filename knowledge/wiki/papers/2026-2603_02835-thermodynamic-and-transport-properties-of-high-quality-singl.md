@@ -2,9 +2,9 @@
 title: "2026-2603_02835-thermodynamic-and-transport-properties-of-high-quality-singl"
 type: "papers"
 created: "2026-08-29T09:18:31Z"
-updated: "2026-09-25T15:43:21Z"
+updated: "2026-09-26T04:59:40Z"
 tags: []
-related: []
+related: ["2603.02835", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2026-2603.02835-thermodynamic-and-transport-properties-of-high-quality-singl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,5 +144,8 @@ CrSb 是一种高性能交变磁体（altermagnet），理论预测其具有巨�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2603.02835]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

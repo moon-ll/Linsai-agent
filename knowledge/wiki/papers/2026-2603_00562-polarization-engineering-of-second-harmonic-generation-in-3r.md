@@ -2,9 +2,9 @@
 title: "Polarization Engineering of Second-Harmonic Generation in 3R-MoS2 Waveguides"
 type: "papers"
 created: "2026-09-24T04:53:42Z"
-updated: "2026-09-25T15:43:20Z"
+updated: "2026-09-26T04:59:39Z"
 tags: ["SHG", "3R-MoS2", "波导非线性", "偏振工程", "二次谐波产生"]
-related: ["二阶非线性", "强场超快光学", "晶体对称性工程", "相位匹配", "过渡金属硫族化合物", "非线性波导", "高次谐波产生"]
+related: ["2603.00562", "general-mos2-20260905", "二阶非线性", "强场超快", "强场超快光学", "晶体对称性工程", "相位匹配", "过渡金属硫族化合物", "非线性波导", "高次谐波产生"]
 source_raw: "2026-2603.00562-polarization-engineering-of-second-harmonic-generation-in-3r.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -125,7 +125,10 @@ I have comprehensive information now. Let me compile the structured research not
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.00562]]
+- [[general-mos2-20260905]]
 - [[二阶非线性]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[晶体对称性工程]]
 - [[相位匹配]]

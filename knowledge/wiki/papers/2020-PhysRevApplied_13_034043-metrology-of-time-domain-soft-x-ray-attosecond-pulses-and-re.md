@@ -2,13 +2,13 @@
 title: "软X射线阿秒脉冲时域计量学及三项近期实验的脉冲宽度再评估"
 type: "papers"
 created: "2026-09-23T04:56:01Z"
-updated: "2026-09-23T04:56:01Z"
+updated: "2026-09-26T04:57:58Z"
 tags: ["阿秒科学", "软X射线", "脉冲计量", "相位检索", "阿秒条纹"]
-related: ["attosecond streaking", "broadband phase retrieval", "soft X-ray pulse characterization"]
+related: ["attosecond streaking", "broadband phase retrieval", "general-attosecond-streaking-20260822", "soft X-ray pulse characterization", "强场超快"]
 source_raw: "2020-PhysRevApplied.13.034043-metrology-of-time-domain-soft-x-ray-attosecond-pulses-and-re.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -50,5 +50,7 @@ review_status: "pending"
 
 - [[attosecond streaking]]
 - [[broadband phase retrieval]]
+- [[general-attosecond-streaking-20260822]]
 - [[soft X-ray pulse characterization]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

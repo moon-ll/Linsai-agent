@@ -2,10 +2,13 @@
 title: "2026-2606_10604-propagation-and-localization-of-spin-excitations-at-altermag"
 type: "papers"
 created: "2026-08-29T02:15:43Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:04Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2606.10604-propagation-and-localization-of-spin-excitations-at-altermag.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交变磁畴壁上自旋激发的传播与局域化：自旋劈裂元激发动力学理论
@@ -103,5 +106,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

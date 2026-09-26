@@ -2,9 +2,9 @@
 title: "Drumhead Surface States of Rhombohedral Graphite with Near Ideal Quantum Geometry Condition"
 type: "papers"
 created: "2026-09-25T04:51:20Z"
-updated: "2026-09-25T04:53:15Z"
+updated: "2026-09-26T05:00:21Z"
 tags: ["鼓膜表面态", "菱形石墨", "量子几何", "Berry曲率", "量子度规"]
-related: ["arpes", "强场超快光学", "拓扑表面态", "瞬态度量学", "第一性原理"]
+related: ["arpes", "强场超快", "强场超快光学", "拓扑表面态", "瞬态度量学", "第一性原理"]
 source_raw: "2026-2607.28491-drumhead-surface-states-of-rhombohedral-graphite-with-near-i.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,6 +55,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[arpes]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[拓扑表面态]]
 - [[瞬态度量学]]

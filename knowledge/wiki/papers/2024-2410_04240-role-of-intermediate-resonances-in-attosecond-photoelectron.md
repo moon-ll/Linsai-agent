@@ -2,9 +2,9 @@
 title: "中间共振态在氖阿秒光电离干涉中的角色"
 type: "papers"
 created: "2026-08-28T12:28:43Z"
-updated: "2026-09-25T15:42:16Z"
+updated: "2026-09-26T04:58:20Z"
 tags: ["阿秒计量学", "RABBITT", "光电离干涉", "共振效应", "通道耦合", "氩/氖"]
-related: ["FROG", "RABBITT", "RABBITT-phase-extraction", "attosecond-streaking", "deepxiv-论文库", "general-attosecond-streaking-20260822", "intermediate-resonances", "ionization-channel-coupling"]
+related: ["2410.04240", "FROG", "RABBITT", "RABBITT-phase-extraction", "attosecond-streaking", "deepxiv-论文库", "general-attosecond-streaking-20260822", "intermediate-resonances", "ionization-channel-coupling"]
 source_raw: "2024-2410.04240-role-of-intermediate-resonances-in-attosecond-photoelectron.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -109,6 +109,7 @@ RABBIT 技术自 2001 年（Paul et al., Science 292, 1689）演示以来，是�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2410.04240]]
 - [[FROG]]
 - [[RABBITT]]
 - [[RABBITT-phase-extraction]]

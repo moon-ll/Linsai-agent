@@ -2,9 +2,9 @@
 title: "2024-2403_06531-ultrafast-switching-of-sliding-ferroelectricity-and-dynamica"
 type: "papers"
 created: "2026-08-29T04:42:58Z"
-updated: "2026-09-25T15:41:59Z"
+updated: "2026-09-26T04:58:09Z"
 tags: []
-related: []
+related: ["2403.06531", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2024-2403.06531-ultrafast-switching-of-sliding-ferroelectricity-and-dynamica.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,5 +117,9 @@ merged_from: ["wiki/papers/2403.06531.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2403.06531]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

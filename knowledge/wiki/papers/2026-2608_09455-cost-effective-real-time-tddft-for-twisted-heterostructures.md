@@ -2,9 +2,9 @@
 title: "2026-2608_09455-cost-effective-real-time-tddft-for-twisted-heterostructures"
 type: "papers"
 created: "2026-08-29T11:24:03Z"
-updated: "2026-08-30T04:54:02Z"
+updated: "2026-09-26T05:00:28Z"
 tags: []
-related: ["相位匹配", "高次谐波产生"]
+related: ["强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2608.09455-cost-effective-real-time-tddft-for-twisted-heterostructures.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -72,6 +72,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

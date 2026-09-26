@@ -2,9 +2,9 @@
 title: "Topological Weyl Altermagnetism in CrSb — 论文精读笔记"
 type: "papers"
 created: "2026-09-15T04:55:23Z"
-updated: "2026-09-25T15:53:52Z"
+updated: "2026-09-26T04:58:12Z"
 tags: ["交变磁体", "Weyl半金属", "拓扑磁性", "ARPES", "DFT", "强场超快可能相关"]
-related: ["Weyl半金属", "arpes", "交变磁体", "固体高次谐波", "自旋极化费米弧", "超快自旋动力学", "非SOC拓扑序"]
+related: ["2405.14777", "Weyl半金属", "arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快", "自旋极化费米弧", "超快自旋动力学", "非SOC拓扑序"]
 source_raw: "2024-2405.14777-topological-weyl-altermagnetism-in-crsb.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -128,10 +128,13 @@ DFT 在 $-1$ eV 到 $+1$ eV 范围内共识别 **13 组 Weyl 点**，它们都�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2405.14777]]
 - [[Weyl半金属]]
 - [[arpes]]
+- [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[自旋极化费米弧]]
 - [[超快自旋动力学]]
 - [[非SOC拓扑序]]

@@ -2,9 +2,9 @@
 title: "2026-2603_27477-a-dual-sideband-attosecond-interferometry-setup"
 type: "papers"
 created: "2026-08-29T06:45:47Z"
-updated: "2026-09-25T15:43:25Z"
+updated: "2026-09-26T04:59:44Z"
 tags: []
-related: ["COLTRIMS", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "相位匹配"]
+related: ["2603.27477", "COLTRIMS", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "交变磁体", "相位匹配"]
 source_raw: "2026-2603.27477-a-dual-sideband-attosecond-interferometry-setup.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -196,10 +196,12 @@ S^{(±)}_{q-1,q+1}(τ) = a_{q-1,q+1} ± b_{q-1,q+1} × cos[3ω_NIR(τ + τ_ph) +
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.27477]]
 - [[COLTRIMS]]
 - [[FROG]]
 - [[RABBITT]]
 - [[VMI]]
 - [[general-attosecond-streaking-20260822]]
+- [[交变磁体]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

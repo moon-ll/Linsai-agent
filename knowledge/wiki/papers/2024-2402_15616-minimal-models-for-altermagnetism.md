@@ -2,10 +2,13 @@
 title: "2024-2402_15616-minimal-models-for-altermagnetism"
 type: "papers"
 created: "2026-09-25T18:05:45Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:08Z"
+tags: []
+related: ["Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "强场超快"]
 source_raw: "2024-2402.15616-minimal-models-for-altermagnetism.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Minimal Models for Altermagnetism — 深度研究笔记
@@ -87,5 +90,10 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

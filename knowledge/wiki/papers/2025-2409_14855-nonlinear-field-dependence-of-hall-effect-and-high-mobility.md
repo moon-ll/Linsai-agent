@@ -2,9 +2,9 @@
 title: "CrSb交变磁体中的霍尔效应非线性场依赖与高迁移率多载流子输运"
 type: "papers"
 created: "2026-09-24T04:52:30Z"
-updated: "2026-09-25T15:53:56Z"
+updated: "2026-09-26T04:58:32Z"
 tags: ["交变磁体", "CrSb", "Hall effect", "magnetoresistance", "multi-carrier transport", "ultrafast-readout", "Kohler-rule"]
-related: ["altermagnet order parameter", "arpes", "multi-band transport", "nonlinear Hall", "pump-probe", "time-resolved Hall", "ultrafast magneto-optical Kerr"]
+related: ["altermagnet order parameter", "arpes", "general-order-parameter-ultrafast-readout-20260727", "multi-band transport", "nonlinear Hall", "pump-probe", "time-resolved Hall", "ultrafast magneto-optical Kerr", "交变磁体", "强场超快"]
 source_raw: "2025-2409.14855-nonlinear-field-dependence-of-hall-effect-and-high-mobility.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -58,9 +58,12 @@ CrSb 作为近年被确认为交变磁体（altermagnet）候选体系之一，�
 
 - [[altermagnet order parameter]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[multi-band transport]]
 - [[nonlinear Hall]]
 - [[pump-probe]]
 - [[time-resolved Hall]]
 - [[ultrafast magneto-optical Kerr]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

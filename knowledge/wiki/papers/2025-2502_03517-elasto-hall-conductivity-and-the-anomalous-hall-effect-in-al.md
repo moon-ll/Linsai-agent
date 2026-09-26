@@ -2,10 +2,13 @@
 title: "2025-2502_03517-elasto-hall-conductivity-and-the-anomalous-hall-effect-in-al"
 type: "papers"
 created: "2026-09-18T04:54:50Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:35Z"
+tags: []
+related: ["Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2502.03517-elasto-hall-conductivity-and-the-anomalous-hall-effect-in-al.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -54,5 +57,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

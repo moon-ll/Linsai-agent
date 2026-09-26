@@ -2,13 +2,13 @@
 title: "Vector Magnonics: Altermagnets 中电注入矢量磁振子自旋流"
 type: "papers"
 created: "2026-09-16T04:50:48Z"
-updated: "2026-09-16T04:50:48Z"
+updated: "2026-09-26T04:59:53Z"
 tags: ["磁振子学", "交变磁体", "自旋流输运", "矢量磁振子", "NSFC-强场超快"]
-related: ["反铁磁自旋动力学", "强场超快光学", "电学自旋注入", "超快磁振子相干控制"]
+related: ["交变磁体", "反铁磁自旋动力学", "强场超快", "强场超快光学", "电学自旋注入", "超快磁振子相干控制"]
 source_raw: "2026-2605.01225-vector-magnonics-electrical-injection-and-control-of-spin-fl.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.6
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -57,7 +57,9 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[交变磁体]]
 - [[反铁磁自旋动力学]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[电学自旋注入]]
 - [[超快磁振子相干控制]]

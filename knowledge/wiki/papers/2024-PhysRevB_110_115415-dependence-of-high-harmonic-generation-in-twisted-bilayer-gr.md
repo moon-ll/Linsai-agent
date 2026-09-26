@@ -2,10 +2,13 @@
 title: "2024-PhysRevB_110_115415-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr"
 type: "papers"
 created: "2026-09-25T18:52:13Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:28Z"
+tags: []
+related: ["general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生"]
 source_raw: "2024-PhysRevB.110.115415-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -58,5 +61,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

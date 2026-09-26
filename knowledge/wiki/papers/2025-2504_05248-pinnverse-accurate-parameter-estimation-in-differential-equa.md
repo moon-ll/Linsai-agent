@@ -2,13 +2,13 @@
 title: "PINNverse：从噪声数据中通过约束物理信息神经网络精确估计微分方程参数"
 type: "papers"
 created: "2026-09-23T10:54:15Z"
-updated: "2026-09-23T10:54:15Z"
+updated: "2026-09-26T04:58:41Z"
 tags: ["PINN", "逆问题", "参数估计", "约束优化", "强场超快", "HHG反演", "量子几何反演"]
-related: ["HHG光谱反演", "physics-informed neural networks", "序参量提取", "约束优化vs惩罚正则化", "贝叶斯量子度量反演"]
+related: ["HHG光谱反演", "general-quantum-geometry-inversion-20260726", "physics-informed neural networks", "序参量提取", "强场超快", "约束优化vs惩罚正则化", "贝叶斯量子度量反演"]
 source_raw: "2025-2504.05248-pinnverse-accurate-parameter-estimation-in-differential-equa.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -59,8 +59,10 @@ review_status: "pending"
 ## 关联概念
 
 - [[HHG光谱反演]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[physics-informed neural networks]]
 - [[序参量提取]]
+- [[强场超快]]
 - [[约束优化vs惩罚正则化]]
 - [[贝叶斯量子度量反演]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Deep learning for isolated attosecond pulse reconstruction with all-optical method (Meng et al., JOSA B 2023)"
 type: "papers"
 created: "2026-09-09T10:53:15Z"
-updated: "2026-09-10T04:56:32Z"
+updated: "2026-09-26T04:58:06Z"
 tags: ["deep-learning", "attosecond-metrology", "pulse-reconstruction", "all-optical-method", "noise-robustness", "JOSA-B", "strong-field-ultrafast"]
-related: ["NSFC-强场超快", "RABBITT", "all-optical-characterization", "deep-learning-reconstruction", "isolated-attosecond-pulse", "key-transient-quantum-phase-optical-20260726", "transient-quantum-phase-optical"]
+related: ["NSFC-强场超快", "RABBITT", "all-optical-characterization", "deep-learning-reconstruction", "isolated-attosecond-pulse", "key-transient-quantum-phase-optical-20260726", "transient-quantum-phase-optical", "强场超快"]
 source_raw: "2023-doi-10-1364-josab-40-10-2536-deep-learning-for-isolated-attosecond-pulse-reconstruction-w.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -65,4 +65,5 @@ review_status: "pending"
 - [[isolated-attosecond-pulse]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[transient-quantum-phase-optical]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

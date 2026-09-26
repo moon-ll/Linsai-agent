@@ -165,6 +165,17 @@ def build_monitor_prompt(
     if standards_path is None:
         standards_path = adversarial_governance.STANDARDS_PATH
     standards_rel = str(standards_path.relative_to(adversarial_governance.PROJECT_ROOT))
+    # v7.0.4: 串通检测/评审纪律知识注入——quality-review skill 二节是
+    # monitor 独立复评的单一真相源（此前 prompt 内硬编码同主题内容，
+    # skill 有节无消费方）。fail-open，skill 缺失不阻塞。
+    _skill_block = ""
+    try:
+        from skill_loader import inject_block
+        _skill_block = inject_block(
+            "quality-review", ["二、串通与通胀检测", "四、评审纪律"],
+            note="独立复评标准")
+    except Exception:
+        pass
     return (
         f"你是全局监察员（monitor），请对本轮 writer-critic 对抗进行独立、公正的 meta-review。\n\n"
         f"【项目类型】{project_type}\n"
@@ -175,6 +186,7 @@ def build_monitor_prompt(
         f"{prev_hint}\n\n"
         f"已知 critic 给出的本轮评分：综合 {score_after:.2f}，维度：{dim_str}\n"
         f"writer 修改前综合评分：{score_before:.2f}\n\n"
+        f"{_skill_block}\n"
         f"请执行：\n"
         f"1. 独立阅读当前申请书，按 NSFC 标准给出本轮聚焦章节的综合评分（0-1）和 4 维度分数。\n"
         f"2. 判断 writer 修改是否实质性回应了 critic 的问题，是否存在表面修改、杜撰、错误引用、僵化模板、占位符等。\n"

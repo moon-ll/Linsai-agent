@@ -2,9 +2,9 @@
 title: "2026-2607_03717-nonlinear-hall-effect-in-floquet-driven-monolayer-1t-mos2"
 type: "papers"
 created: "2026-08-29T06:09:08Z"
-updated: "2026-08-29T10:53:43Z"
+updated: "2026-09-26T05:00:12Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2026-2607.03717-nonlinear-hall-effect-in-floquet-driven-monolayer-1t-mos2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,5 +108,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

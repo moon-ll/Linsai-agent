@@ -2,10 +2,13 @@
 title: "2025-2503_04276-soft-x-ray-imaging-with-coherence-tomography-in-the-water-wi"
 type: "papers"
 created: "2026-08-29T13:33:52Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:37Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2503.04276-soft-x-ray-imaging-with-coherence-tomography-in-the-water-wi.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 # Soft X-ray imaging with coherence tomography in the water window spectral range using high-harmonic generation
@@ -139,5 +142,5 @@ HHG 已成为出色的 EUV（极紫外）纳米尺度成像光源，具备高空
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

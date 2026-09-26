@@ -2,9 +2,9 @@
 title: "2026-2508_16166-terahertz-third-harmonic-generation-of-lightwave-d"
 type: "papers"
 created: "2026-08-29T15:56:20Z"
-updated: "2026-09-25T15:42:53Z"
+updated: "2026-09-26T04:59:30Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["2508.16166", "Berry曲率", "交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2508.16166-terahertz-third-harmonic-generation-of-lightwave-d.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -159,6 +159,10 @@ Gap: Weyl 半金属的非线性光学响应研究集中在 mid-IR/near-IR (0.1-1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.16166]]
+- [[Berry曲率]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2606_06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s"
 type: "papers"
 created: "2026-08-29T11:59:33Z"
-updated: "2026-09-12T04:56:00Z"
+updated: "2026-09-26T05:00:03Z"
 tags: []
-related: ["Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波"]
+related: ["Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2026-2606.06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,4 +106,5 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

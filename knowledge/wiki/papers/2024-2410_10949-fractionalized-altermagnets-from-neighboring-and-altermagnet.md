@@ -2,9 +2,9 @@
 title: "2024-2410_10949-fractionalized-altermagnets-from-neighboring-and-altermagnet"
 type: "papers"
 created: "2026-08-29T04:24:22Z"
-updated: "2026-09-25T15:42:18Z"
+updated: "2026-09-26T04:58:22Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "高次谐波产生"]
+related: ["2410.10949", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2024-2410.10949-fractionalized-altermagnets-from-neighboring-and-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -242,7 +242,10 @@ SB理论和SU(2)规范理论从两条独立路径得到了完全一致的**不�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2410.10949]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

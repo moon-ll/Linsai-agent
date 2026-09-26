@@ -2,9 +2,9 @@
 title: "2024-040319-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T18:22:37Z"
-updated: "2026-09-03T04:53:23Z"
+updated: "2026-09-26T04:58:06Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "相位匹配", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-040319-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,6 +62,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

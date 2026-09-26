@@ -2,10 +2,13 @@
 title: "2024-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-meta"
 type: "papers"
 created: "2026-09-25T21:33:46Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:20Z"
+tags: []
+related: ["dmft", "交变磁体", "强场超快"]
 source_raw: "2024-2410.01424-terahertz-harmonic-generation-across-the-mott-insulator-meta.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Terahertz harmonic generation across the Mott insulator-metal transition
@@ -86,5 +89,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[dmft]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

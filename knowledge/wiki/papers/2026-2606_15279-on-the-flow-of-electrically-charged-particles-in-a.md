@@ -2,10 +2,13 @@
 title: "2026-2606_15279-on-the-flow-of-electrically-charged-particles-in-a"
 type: "papers"
 created: "2026-08-29T16:28:12Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:04Z"
+tags: []
+related: ["交变磁体"]
 source_raw: "2026-2606.15279-on-the-flow-of-electrically-charged-particles-in-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 弹性固体中电荷载流子流动的连续介质理论
@@ -84,5 +87,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

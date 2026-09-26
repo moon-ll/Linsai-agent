@@ -2,9 +2,9 @@
 title: "2025-2511_00979-intrinsic-moiré-higher-order-topology-beyond-effective-moiré"
 type: "papers"
 created: "2026-08-29T04:13:44Z"
-updated: "2026-09-25T15:52:12Z"
+updated: "2026-09-26T04:59:08Z"
 tags: []
-related: ["arpes", "general-moire-strong-field-probe-20260726", "拓扑绝缘体", "高次谐波产生"]
+related: ["2511.00979", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.00979-intrinsic-moiré-higher-order-topology-beyond-effective-moiré.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -192,8 +192,11 @@ merged_from: ["wiki/papers/2511.00979.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.00979]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

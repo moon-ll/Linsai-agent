@@ -2,9 +2,9 @@
 title: "波形控制（lightwave control）"
 type: "concepts"
 created: "2026-09-19T06:00:50Z"
-updated: "2026-09-25T15:51:57Z"
+updated: "2026-09-26T05:03:12Z"
 tags: []
-related: []
+related: ["波形控制"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -24,5 +24,5 @@ updated_at: "2026-09-25T15:51:57Z"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[波形控制]]
 <!-- /linsai-wikilinks -->

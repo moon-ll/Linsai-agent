@@ -2,9 +2,9 @@
 title: "2026-2412_18385-achieving-low-contact-resistance-through-copper-in"
 type: "papers"
 created: "2026-08-29T16:59:19Z"
-updated: "2026-09-25T15:52:15Z"
+updated: "2026-09-26T04:59:26Z"
 tags: []
-related: ["阿秒条纹相机", "高次谐波产生"]
+related: ["强场超快", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2412.18385-achieving-low-contact-resistance-through-copper-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,6 +78,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

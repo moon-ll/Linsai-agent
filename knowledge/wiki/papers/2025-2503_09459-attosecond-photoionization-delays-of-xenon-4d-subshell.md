@@ -2,10 +2,13 @@
 title: "2025-2503_09459-attosecond-photoionization-delays-of-xenon-4d-subshell"
 type: "papers"
 created: "2026-09-25T18:20:50Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:38Z"
+tags: []
+related: ["Attosecond Photoionization Delays of Xenon 4d Subshell", "阿秒条纹相机"]
 source_raw: "2025-2503.09459-attosecond-photoionization-delays-of-xenon-4d-subshell.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 系统误差检测的纠缠与纯度探测（量子层析视角）
@@ -83,5 +86,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Attosecond Photoionization Delays of Xenon 4d Subshell]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

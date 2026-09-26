@@ -2,9 +2,9 @@
 title: "2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s"
 type: "papers"
 created: "2026-09-18T10:59:34Z"
-updated: "2026-09-18T11:05:24Z"
+updated: "2026-09-26T04:59:20Z"
 tags: []
-related: ["FROG", "general-quantum-geometry-inversion-20260726", "相位匹配"]
+related: ["FROG", "general-quantum-geometry-inversion-20260726", "相位匹配", "量子几何反演"]
 source_raw: "2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,4 +63,5 @@ digest_level: "abstract"
 - [[FROG]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[相位匹配]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

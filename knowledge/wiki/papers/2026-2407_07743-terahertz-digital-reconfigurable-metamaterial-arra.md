@@ -2,10 +2,13 @@
 title: "2026-2407_07743-terahertz-digital-reconfigurable-metamaterial-arra"
 type: "papers"
 created: "2026-08-29T15:30:47Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:24Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2407.07743-terahertz-digital-reconfigurable-metamaterial-arra.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 太赫兹数字可重构超构材料阵列用于动态波束成形
@@ -77,5 +80,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2510_04259-unleashing-hhg-efficiency-the-role-of-driving-pulse-duration"
 type: "papers"
 created: "2026-08-29T11:33:15Z"
-updated: "2026-09-25T15:52:12Z"
+updated: "2026-09-26T04:59:05Z"
 tags: []
-related: ["相位匹配", "高次谐波产生"]
+related: ["2510.04259", "general-new-idea-20260822", "交变磁体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.04259-unleashing-hhg-efficiency-the-role-of-driving-pulse-duration.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,6 +149,10 @@ HHG 是紧凑型高亮度 XUV/软 X-ray 相干光源的核心技术，其亮度�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.04259]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

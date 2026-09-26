@@ -2,9 +2,9 @@
 title: "2026-2605_21284-ligand-mediated-origin-of-altermagnetic-spin-splitting"
 type: "papers"
 created: "2026-08-29T05:51:59Z"
-updated: "2026-09-25T15:52:18Z"
+updated: "2026-09-26T04:59:57Z"
 tags: []
-related: ["arpes", "高次谐波产生"]
+related: ["Berry曲率", "arpes", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.21284-ligand-mediated-origin-of-altermagnetic-spin-splitting.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,6 +86,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[arpes]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

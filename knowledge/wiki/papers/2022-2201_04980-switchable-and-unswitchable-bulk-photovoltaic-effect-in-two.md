@@ -2,10 +2,13 @@
 title: "2022-2201_04980-switchable-and-unswitchable-bulk-photovoltaic-effect-in-two"
 type: "papers"
 created: "2026-08-29T12:12:07Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:00Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2022-2201.04980-switchable-and-unswitchable-bulk-photovoltaic-effect-in-two.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Switchable and unswitchable bulk photovoltaic effect in two-dimensional interlayer-sliding ferroelectrics
@@ -93,5 +96,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard"
 type: "papers"
 created: "2026-09-05T04:52:17Z"
-updated: "2026-09-25T15:44:35Z"
+updated: "2026-09-26T05:00:20Z"
 tags: []
-related: ["2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line"]
+related: ["2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line", "2505.06865", "2607.26505", "强场超快"]
 source_raw: "2026-2607.26505-generation-of-high-fluence-and-high-intensity-hard.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -116,4 +116,7 @@ Gap: 硬 X 射线区阿秒脉冲此前脉冲能量停留在几十 µJ 以下, �
 ## 关联概念
 
 - [[2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line]]
+- [[2505.06865]]
+- [[2607.26505]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

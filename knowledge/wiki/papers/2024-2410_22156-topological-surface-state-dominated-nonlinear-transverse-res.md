@@ -2,9 +2,9 @@
 title: "2024-2410_22156-topological-surface-state-dominated-nonlinear-transverse-res"
 type: "papers"
 created: "2026-09-19T10:53:48Z"
-updated: "2026-09-25T15:42:19Z"
+updated: "2026-09-26T04:58:22Z"
 tags: []
-related: ["arpes", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "拓扑绝缘体"]
+related: ["2410.22156", "arpes", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "拓扑绝缘体", "量子几何反演"]
 source_raw: "2024-2410.22156-topological-surface-state-dominated-nonlinear-transverse-res.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,8 +99,11 @@ I have all the information needed. Now let me compose the structured notes in Ch
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2410.22156]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

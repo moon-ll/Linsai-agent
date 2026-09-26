@@ -2,10 +2,13 @@
 title: "2026-2606_27896-symmetry-selective-strain-control-of-spin-momentum"
 type: "papers"
 created: "2026-08-29T14:27:12Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:09Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2606.27896-symmetry-selective-strain-control-of-spin-momentum.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 五边形二维交错磁体中应变选择性调控自旋–动量锁定与自旋输运
@@ -129,5 +132,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Chern junctions in Moiré-Patterned Graphene/PbI2"
 type: "papers"
 created: "2026-08-29T07:58:29Z"
-updated: "2026-09-25T15:42:50Z"
+updated: "2026-09-26T04:58:56Z"
 tags: ["deepxiv-论文库"]
-related: ["拓扑绝缘体"]
+related: ["2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2508.04935-chern-junctions-in-moiré-patterned-graphenepbi2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,5 +130,7 @@ PbI₂ 是一种层状宽带隙半导体（带隙 2.1–2.6 eV），因含重原
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

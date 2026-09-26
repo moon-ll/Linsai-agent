@@ -2,9 +2,9 @@
 title: "固体高次谐波中的电荷密度涟漪被核量子效应调制"
 type: "papers"
 created: "2026-09-13T10:51:47Z"
-updated: "2026-09-25T15:57:59Z"
+updated: "2026-09-26T05:00:40Z"
 tags: ["papers", "强场超快", "固体HHG", "核量子效应", "RPMD", "阿秒动力学", "MoS2"]
-related: ["MoS2-HHG", "RPMD", "general-berry-mnps3-rashba-20260816", "固体高次谐波", "核量子效应", "电荷密度涟漪", "阿秒动力学"]
+related: ["MnPS3", "MoS2-HHG", "RPMD", "general-berry-mnps3-rashba-20260816", "general-mos2-20260905", "固体高次谐波", "核量子效应", "电荷密度涟漪", "阿秒动力学"]
 source_raw: "2026-PhysRevLett.136.136901-charge-density-ripples-modulated-by-nuclear-quantum-effects.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -56,9 +56,11 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[MnPS3]]
 - [[MoS2-HHG]]
 - [[RPMD]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[核量子效应]]
 - [[电荷密度涟漪]]

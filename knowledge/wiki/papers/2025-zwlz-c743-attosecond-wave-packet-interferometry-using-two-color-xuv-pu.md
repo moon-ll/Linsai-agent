@@ -2,9 +2,9 @@
 title: "双色XUV脉冲的阿秒波包干涉测量"
 type: "papers"
 created: "2026-09-23T10:52:15Z"
-updated: "2026-09-23T10:54:36Z"
+updated: "2026-09-26T04:59:23Z"
 tags: ["阿秒科学", "双色XUV", "波包干涉", "VMI成像", "谐波相位恢复", "连续态分波"]
-related: ["RABBITT", "VMI", "分波分析", "双色场强场电离", "相位匹配", "阿秒条纹测量", "高次谐波"]
+related: ["RABBITT", "VMI", "general-attosecond-streaking-20260822", "分波分析", "双色场强场电离", "强场超快", "相位匹配", "阿秒条纹测量", "高次谐波"]
 source_raw: "2025-zwlz-c743-attosecond-wave-packet-interferometry-using-two-color-xuv-pu.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -52,8 +52,10 @@ Niikura 一直在做阿秒尺度上的电子波包操控，Villeneuve 则是 Ott
 
 - [[RABBITT]]
 - [[VMI]]
+- [[general-attosecond-streaking-20260822]]
 - [[分波分析]]
 - [[双色场强场电离]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[阿秒条纹测量]]
 - [[高次谐波]]

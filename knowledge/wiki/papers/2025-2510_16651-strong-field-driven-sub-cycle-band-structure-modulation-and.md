@@ -2,9 +2,9 @@
 title: "强场驱动的子周期能带结构调制与退相干控制（Strong-field Driven Sub-cycle Band Structure Modulation and Dephasing Control）"
 type: "papers"
 created: "2026-08-15T20:35:52Z"
-updated: "2026-09-09T04:55:54Z"
+updated: "2026-09-26T04:59:06Z"
 tags: ["强场超快光学", "固体HHG", "退相干时间", "子周期动力学", "MgO", "能带调制", "深阅读候选"]
-related: ["BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "动力学Stark效应", "半导体布洛赫方程SBE", "阿秒瞬态吸收"]
+related: ["BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "动力学Stark效应", "半导体布洛赫方程SBE", "强场超快", "阿秒瞬态吸收"]
 source_raw: "2025-2510.16651-strong-field-driven-sub-cycle-band-structure-modulation-and.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -69,5 +69,6 @@ review_status: "pending"
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[动力学Stark效应]]
 - [[半导体布洛赫方程SBE]]
+- [[强场超快]]
 - [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

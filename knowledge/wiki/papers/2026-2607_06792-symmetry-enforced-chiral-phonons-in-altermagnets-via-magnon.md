@@ -2,13 +2,13 @@
 title: "对称性强制的手性声子：交变磁体中的磁振子-声子耦合"
 type: "papers"
 created: "2026-09-14T10:55:26Z"
-updated: "2026-09-14T10:55:26Z"
+updated: "2026-09-26T05:00:14Z"
 tags: ["手性声子", "交变磁体", "磁振子-声子耦合", "Berry曲率", "强场超快光学", "CrSb"]
-related: ["Berry曲率热输运", "CrSb", "g波对称性", "交变磁性", "手性声子", "磁振子-声子耦合"]
+related: ["Berry曲率", "Berry曲率热输运", "CrSb", "MnPS3", "g波对称性", "交变磁体", "交变磁性", "强场超快", "手性声子", "磁振子-声子耦合"]
 source_raw: "2026-2607.06792-symmetry-enforced-chiral-phonons-in-altermagnets-via-magnon.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -58,10 +58,14 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[Berry曲率热输运]]
 - [[CrSb]]
+- [[MnPS3]]
 - [[g波对称性]]
+- [[交变磁体]]
 - [[交变磁性]]
+- [[强场超快]]
 - [[手性声子]]
 - [[磁振子-声子耦合]]
 <!-- /linsai-wikilinks -->

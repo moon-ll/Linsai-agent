@@ -2,9 +2,9 @@
 title: "2024-2404_14505-reformulation-of-time-dependent-density-functional-theory-fo"
 type: "papers"
 created: "2026-09-25T10:56:09Z"
-updated: "2026-09-25T15:42:03Z"
+updated: "2026-09-26T04:58:11Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "高次谐波产生"]
+related: ["2404.14505", "Berry曲率", "key-transient-quantum-phase-optical-20260726", "强场超快", "高次谐波产生"]
 source_raw: "2024-2404.14505-reformulation-of-time-dependent-density-functional-theory-fo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,6 +150,9 @@ TDDFT 因其在精度与效率间的平衡而成为预测分子光谱与线性�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2404.14505]]
+- [[Berry曲率]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

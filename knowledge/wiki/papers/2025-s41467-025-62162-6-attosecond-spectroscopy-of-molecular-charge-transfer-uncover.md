@@ -2,9 +2,9 @@
 title: "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover"
 type: "papers"
 created: "2026-09-18T10:55:41Z"
-updated: "2026-09-18T11:05:24Z"
+updated: "2026-09-26T04:59:21Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "瞬态吸收光谱"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "瞬态吸收光谱", "量子几何反演"]
 source_raw: "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -59,5 +59,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[瞬态吸收光谱]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

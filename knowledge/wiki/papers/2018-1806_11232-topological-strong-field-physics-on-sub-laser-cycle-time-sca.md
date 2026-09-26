@@ -2,9 +2,9 @@
 title: "2018-1806_11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca"
 type: "papers"
 created: "2026-08-29T16:19:27Z"
-updated: "2026-08-30T04:53:53Z"
+updated: "2026-09-26T04:57:56Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["Berry曲率", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2018-1806.11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,6 +114,8 @@ $$TS_\rho(N\omega) = 2[|\rho_{cc,top}(N\omega)| - |\rho_{cc,triv}(N\omega)|] / [
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

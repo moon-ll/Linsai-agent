@@ -2,9 +2,9 @@
 title: "2026-2503_10797-atomic-altermagnetism"
 type: "papers"
 created: "2026-09-20T04:55:59Z"
-updated: "2026-09-25T15:42:30Z"
+updated: "2026-09-26T04:59:27Z"
 tags: []
-related: ["arpes", "general-moire-strong-field-probe-20260726"]
+related: ["2503.10797", "arpes", "general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
 source_raw: "2026-2503.10797-atomic-altermagnetism.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -120,6 +120,9 @@ merged_from: ["wiki/papers/2503.10797.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.10797]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

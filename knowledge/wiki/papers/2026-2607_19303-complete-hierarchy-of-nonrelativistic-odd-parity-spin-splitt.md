@@ -2,10 +2,13 @@
 title: "2026-2607_19303-complete-hierarchy-of-nonrelativistic-odd-parity-spin-splitt"
 type: "papers"
 created: "2026-09-25T20:53:19Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:19Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2607.19303-complete-hierarchy-of-nonrelativistic-odd-parity-spin-splitt.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 共线磁体非相对论奇宇称自旋劈裂的完整分波谱系
@@ -77,5 +80,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

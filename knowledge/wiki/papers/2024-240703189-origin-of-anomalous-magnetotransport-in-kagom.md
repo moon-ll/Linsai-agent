@@ -2,10 +2,13 @@
 title: "2024-240703189-origin-of-anomalous-magnetotransport-in-kagom"
 type: "papers"
 created: "2026-09-18T04:51:37Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:14Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2024-240703189-origin-of-anomalous-magnetotransport-in-kagom.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -58,5 +61,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "多轨道关联电子体系中的自发交变磁性（Spontaneous altermagnetism in multi-orbital correlated electron systems）"
 type: "papers"
 created: "2026-09-15T10:53:12Z"
-updated: "2026-09-25T15:54:03Z"
+updated: "2026-09-26T04:59:39Z"
 tags: ["交变磁体", "multi-orbital", "Hund-coupling", "LaVO3", "strong-correlation", "ultrafast-magnetism", "AFM+AFO"]
-related: ["Floquet engineering", "Hund coupling", "LaVO3", "altermagnetism", "multi-orbital Hubbard model", "pump-probe", "time-resolved magneto-optics"]
+related: ["Floquet engineering", "Hund coupling", "LaVO3", "altermagnetism", "dmft", "multi-orbital Hubbard model", "pump-probe", "time-resolved magneto-optics", "强场超快"]
 source_raw: "2026-2602.23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -66,7 +66,9 @@ review_status: "pending"
 - [[Hund coupling]]
 - [[LaVO3]]
 - [[altermagnetism]]
+- [[dmft]]
 - [[multi-orbital Hubbard model]]
 - [[pump-probe]]
 - [[time-resolved magneto-optics]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

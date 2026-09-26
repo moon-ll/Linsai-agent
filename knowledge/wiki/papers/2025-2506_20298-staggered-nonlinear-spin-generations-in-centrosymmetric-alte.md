@@ -2,9 +2,9 @@
 title: "2025-2506_20298-staggered-nonlinear-spin-generations-in-centrosymmetric-alte"
 type: "papers"
 created: "2026-08-29T12:02:01Z"
-updated: "2026-09-25T15:52:09Z"
+updated: "2026-09-26T04:58:49Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.20298-staggered-nonlinear-spin-generations-in-centrosymmetric-alte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,5 +90,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

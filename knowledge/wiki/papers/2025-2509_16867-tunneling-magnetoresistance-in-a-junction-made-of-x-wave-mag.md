@@ -2,10 +2,13 @@
 title: "2025-2509_16867-tunneling-magnetoresistance-in-a-junction-made-of-x-wave-mag"
 type: "papers"
 created: "2026-09-18T04:58:07Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:02Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2509.16867-tunneling-magnetoresistance-in-a-junction-made-of-x-wave-mag.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -61,5 +64,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

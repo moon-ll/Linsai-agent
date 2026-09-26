@@ -2,10 +2,13 @@
 title: "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica"
 type: "papers"
 created: "2026-09-25T17:47:39Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:28Z"
+tags: []
+related: ["pump-probe", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2608.11192-floquet-engineering-of-topological-phases-and-magneto-optica.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Floquet 工程调控二维 d 波交变磁体中的拓扑相与磁光响应
@@ -86,5 +89,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

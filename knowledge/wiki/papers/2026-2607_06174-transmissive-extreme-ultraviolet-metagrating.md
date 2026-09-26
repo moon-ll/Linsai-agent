@@ -2,9 +2,9 @@
 title: "2026-2607_06174-transmissive-extreme-ultraviolet-metagrating"
 type: "papers"
 created: "2026-08-29T16:46:18Z"
-updated: "2026-09-25T15:52:20Z"
+updated: "2026-09-26T05:00:14Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.06174-transmissive-extreme-ultraviolet-metagrating.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,4 +124,5 @@ Metagrating 的 +1st/+2nd 级次强度比为 **110**，sawtooth 光栅为 **40**
 ## 关联概念
 
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

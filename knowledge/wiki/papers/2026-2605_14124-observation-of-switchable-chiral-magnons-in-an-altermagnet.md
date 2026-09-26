@@ -2,9 +2,9 @@
 title: "交变磁体中可切换手性磁振子的观测（MnTe中的极化中子散射实验）"
 type: "papers"
 created: "2026-09-15T04:54:44Z"
-updated: "2026-09-25T15:54:05Z"
+updated: "2026-09-26T04:59:55Z"
 tags: ["交变磁体", "chiral magnon", "MnTe", "polarized inelastic neutron scattering", "magnon current", "ultrafast spintronics"]
-related: ["pump-probe", "交变磁体", "反Néel矢量", "手性磁振子", "无杂散场自旋电子学", "超快磁振子动力学"]
+related: ["2605.14124", "general-new-idea-20260822", "pump-probe", "交变磁体", "反Néel矢量", "强场超快", "手性磁振子", "无杂散场自旋电子学", "超快磁振子动力学"]
 source_raw: "2026-2605.14124-observation-of-switchable-chiral-magnons-in-an-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -129,9 +129,12 @@ Altermagnet（Šmejkal et al. 2022 提出）通过独特的 spin symmetry 自发
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.14124]]
+- [[general-new-idea-20260822]]
 - [[pump-probe]]
 - [[交变磁体]]
 - [[反Néel矢量]]
+- [[强场超快]]
 - [[手性磁振子]]
 - [[无杂散场自旋电子学]]
 - [[超快磁振子动力学]]

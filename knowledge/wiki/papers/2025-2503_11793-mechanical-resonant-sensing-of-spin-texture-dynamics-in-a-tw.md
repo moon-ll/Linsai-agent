@@ -2,13 +2,13 @@
 title: "Mechanical resonant sensing of spin texture dynamics in a two-dimensional antiferromagnet（论文精读笔记）"
 type: "papers"
 created: "2026-09-11T10:51:49Z"
-updated: "2026-09-11T10:51:49Z"
+updated: "2026-09-26T04:58:38Z"
 tags: ["纳米机电谐振", "反铁磁畴壁", "MnPS3", "自旋纹理", "强场超快关联"]
-related: ["Berry-MnPS3-Rashba项目", "扭转/层间耦合", "超快磁光探测", "非平衡磁相变"]
+related: ["Berry-MnPS3-Rashba项目", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "扭转/层间耦合", "超快磁光探测", "非平衡磁相变"]
 source_raw: "2025-2503.11793-mechanical-resonant-sensing-of-spin-texture-dynamics-in-a-tw.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.65
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -59,6 +59,9 @@ review_status: "pending"
 ## 关联概念
 
 - [[Berry-MnPS3-Rashba项目]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 - [[扭转/层间耦合]]
 - [[超快磁光探测]]
 - [[非平衡磁相变]]

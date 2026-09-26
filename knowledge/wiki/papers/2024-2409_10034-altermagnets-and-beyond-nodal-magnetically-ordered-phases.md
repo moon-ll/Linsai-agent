@@ -2,10 +2,13 @@
 title: "2024-2409_10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases"
 type: "papers"
 created: "2026-09-25T18:43:06Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:18Z"
+tags: []
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2024-2409.10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Altermagnets and beyond：节点型磁有序相的系统综述（自旋群分类、电子结构特征与非共线拓展）
@@ -92,5 +95,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

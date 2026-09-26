@@ -2,9 +2,9 @@
 title: "2026-2605_26075-observation-of-the-optical-phonons-in-α-mnte-films"
 type: "papers"
 created: "2026-08-29T12:04:21Z"
-updated: "2026-09-25T15:52:18Z"
+updated: "2026-09-26T04:59:58Z"
 tags: []
-related: ["arpes", "高次谐波产生"]
+related: ["arpes", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.26075-observation-of-the-optical-phonons-in-α-mnte-films.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -65,5 +65,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

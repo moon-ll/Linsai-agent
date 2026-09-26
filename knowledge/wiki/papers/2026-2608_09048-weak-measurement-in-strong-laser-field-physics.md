@@ -2,9 +2,9 @@
 title: "弱测量视角下的强场激光物理：阿秒干涉术的量子测量诠释"
 type: "papers"
 created: "2026-09-09T04:52:08Z"
-updated: "2026-09-10T04:56:35Z"
+updated: "2026-09-26T05:00:27Z"
 tags: ["弱测量", "强场物理", "阿秒干涉术", "相位提取", "量子测量理论"]
-related: ["RABBITT", "key-transient-quantum-phase-optical-20260726", "强场电离", "瞬态相位重构", "量子相位光学", "阿秒科学"]
+related: ["RABBITT", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "瞬态相位重构", "量子相位光学", "阿秒科学"]
 source_raw: "2026-2608.09048-weak-measurement-in-strong-laser-field-physics.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -65,6 +65,7 @@ review_status: "pending"
 - [[RABBITT]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场电离]]
+- [[强场超快]]
 - [[瞬态相位重构]]
 - [[量子相位光学]]
 - [[阿秒科学]]

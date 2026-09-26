@@ -1206,10 +1206,14 @@ class SectionHygieneTests(TestSuite):
         # v6.10.41: 纯净性红线按章节裁剪——full_review 骨架规则从无条件
         # 注入改为 full_review 轮条件注入（_purity_rules + _eff_section），
         # 守卫同步改为验证条件分支与新标记串仍存在。
+        # v7.0.4：骨架规则正文已收敛至 nsfc-writing skill 六节（单一
+        # 真相源），optimize 只留条件分支 + 轮次高亮，守卫改为双端验证
+        _skill_text = (Path(__file__).parent.parent.parent / ".hermes"
+                       / "skills" / "nsfc-writing" / "SKILL.md").read_text(encoding="utf-8")
         self.assert_true(
             "_eff_section == \"full_review\"" in opt_src
-            and "full_review.md 只写全文逻辑骨架" in opt_src,
-            "纯净性红线应在 full_review 轮条件注入（v6.10.41 章节裁剪）",
+            and "full_review.md 只写全文逻辑骨架" in _skill_text,
+            "纯净性红线应在 full_review 轮条件注入（正文真相源=skill 六节）",
         )
 
         # 11.5 standards 守卫：预算条目已写入
@@ -1676,10 +1680,12 @@ class SectionHygieneTests(TestSuite):
             "_pe._LEARNING_OPPS_CACHE = _tmp_dir" in leak_src,
             "R4：leak_guard 应 patch 缓存路径为临时文件（零接触真实数据）",
         )
-        # 15.7 内容边界（用户裁决）
+        # 15.7 内容边界（用户裁决；v7.0.4 正文收敛至 skill 六节第 5 条）
+        _skill_text2 = (Path(__file__).parent.parent.parent / ".hermes"
+                        / "skills" / "nsfc-writing" / "SKILL.md").read_text(encoding="utf-8")
         self.assert_true(
-            "严禁撰写研究基础" in opt_src and "必须由申请人本人" in opt_src,
-            "内容边界红线应声明：平台/合作类内容系统不生成",
+            "严禁撰写研究基础" in _skill_text2 and "必须由申请人本人" in _skill_text2,
+            "内容边界红线应声明：平台/合作类内容系统不生成（真相源=skill 六节）",
         )
 
 
@@ -1972,9 +1978,12 @@ class StallAwareCommTests(TestSuite):
             and '("cite-hooks", resolve_cite_hooks)' in sh_src,
             "17.9 CITE 挂钩应有程序化解析器并挂入守卫族",
         )
+        # v7.0.4：边界红线正文收敛至 skill 六节，守卫改读真相源
+        _skill_text17 = (Path(__file__).parent.parent.parent / ".hermes"
+                         / "skills" / "nsfc-writing" / "SKILL.md").read_text(encoding="utf-8")
         self.assert_true(
-            "经费概算/劳务与人员费/知识产权分割协议" in opt_src,
-            "17.9 writer 边界红线应扩展覆盖经费/劳务/知识产权（qg §9 实证）",
+            "经费概算/劳务与人员费/知识产权分割协议" in _skill_text17,
+            "17.9 writer 边界红线应扩展覆盖经费/劳务/知识产权（qg §9 实证；真相源=skill 六节）",
         )
 
 

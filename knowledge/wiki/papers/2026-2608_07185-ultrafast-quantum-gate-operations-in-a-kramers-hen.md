@@ -2,10 +2,13 @@
 title: "2026-2608_07185-ultrafast-quantum-gate-operations-in-a-kramers-hen"
 type: "papers"
 created: "2026-09-04T10:52:56Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:26Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2608.07185-ultrafast-quantum-gate-operations-in-a-kramers-hen.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -69,5 +72,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "每日简报 research_briefing_2026-06-08"
 type: "reviews"
 created: "research_briefing_2026-06-08T00:00:00Z"
-updated: "2026-09-25T15:54:16Z"
+updated: "2026-09-26T05:03:08Z"
 tags: ["每日简报", "高次谐波", "文献调研"]
-related: ["2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-", "2025-2503_04335-quantum-interference-and-occupation-control-in-high-harmonic", "2026-2403_14906-high-harmonic-spectroscopy-probes-lattice-dynamics", "2026-2508_10261-attosecond-transient-absorption-study-of-coherent-", "CEP门控", "Lightwave-controlled relativistic plasma mirrors", "RABBITT", "固体高次谐波", "少周期MIR脉冲实现孤立阿秒脉冲", "波形控制", "相位匹配", "相对论等离子体镜面", "高次谐波产生"]
+related: ["2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-", "2025-2503_04335-quantum-interference-and-occupation-control-in-high-harmonic", "2026-2403_14906-high-harmonic-spectroscopy-probes-lattice-dynamics", "2026-2508_10261-attosecond-transient-absorption-study-of-coherent-", "2403.19535", "2503.04335", "2508.10261", "CEP门控", "High Harmonic Spectroscopy Probes Lattice Dynamics", "Lightwave-controlled relativistic plasma mirrors", "RABBITT", "固体高次谐波", "少周期MIR脉冲实现孤立阿秒脉冲", "波形控制", "相位匹配", "相对论等离子体镜面", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.85
@@ -131,7 +131,11 @@ source: "hermes-每日简报"
 - [[2025-2503_04335-quantum-interference-and-occupation-control-in-high-harmonic]]
 - [[2026-2403_14906-high-harmonic-spectroscopy-probes-lattice-dynamics]]
 - [[2026-2508_10261-attosecond-transient-absorption-study-of-coherent-]]
+- [[2403.19535]]
+- [[2503.04335]]
+- [[2508.10261]]
 - [[CEP门控]]
+- [[High Harmonic Spectroscopy Probes Lattice Dynamics]]
 - [[Lightwave-controlled relativistic plasma mirrors]]
 - [[RABBITT]]
 - [[固体高次谐波]]

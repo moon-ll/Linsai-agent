@@ -2,9 +2,9 @@
 title: "2026-2602_10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h"
 type: "papers"
 created: "2026-09-19T10:55:02Z"
-updated: "2026-09-19T10:56:36Z"
+updated: "2026-09-26T04:59:35Z"
 tags: []
-related: ["波形控制", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "波形控制", "高次谐波产生"]
 source_raw: "2026-2602.10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,6 +63,8 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[波形控制]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

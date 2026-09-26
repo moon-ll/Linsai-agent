@@ -2,9 +2,9 @@
 title: "各向同性 k³ Rashba 模型中的非线性霍尔效应：面内磁场对 Berry 曲率偶极子的工程化调控"
 type: "papers"
 created: "2026-09-21T04:50:09Z"
-updated: "2026-09-25T15:42:02Z"
+updated: "2026-09-26T04:58:11Z"
 tags: ["非线性霍尔效应", "Berry 曲率偶极子", "k 立方 Rashba", "面内磁场", "DFT 基准"]
-related: ["Berry 曲率", "Floquet 调控", "Rashba 自旋轨道耦合", "key-transient-quantum-phase-optical-20260726", "强场超快光学", "非线性霍尔效应"]
+related: ["2404.07352", "Berry 曲率", "Berry曲率", "Floquet 调控", "Rashba 自旋轨道耦合", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "非线性霍尔效应"]
 source_raw: "2024-2404.07352-nonlinear-hall-effect-in-isotropic-k-cubed-rashba-model-berr.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -102,10 +102,13 @@ merged_from: ["wiki/papers/2404.07352.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2404.07352]]
 - [[Berry 曲率]]
+- [[Berry曲率]]
 - [[Floquet 调控]]
 - [[Rashba 自旋轨道耦合]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

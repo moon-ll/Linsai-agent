@@ -2,9 +2,9 @@
 title: "固体中量子度量张量的测量（CoSn 中的 ARPES 演示）"
 type: "papers"
 created: "2026-09-06T04:52:10Z"
-updated: "2026-09-25T15:53:54Z"
+updated: "2026-09-26T04:58:26Z"
 tags: ["quantum-geometric-tensor", "Berry曲率", "ARPES", "CoSn", "strong-field-ultrafast", "topological-solids"]
-related: ["arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "固体高次谐波", "强场超快光学", "拓扑材料", "拓扑绝缘体", "角分辨光电子能谱", "贝里曲率", "量子度量张量 QGT"]
+related: ["2412.17809", "Berry曲率", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "固体高次谐波", "强场超快", "强场超快光学", "拓扑材料", "拓扑绝缘体", "角分辨光电子能谱", "贝里曲率", "量子度量张量 QGT"]
 source_raw: "2024-2412.17809-measurements-of-the-quantum-geometric-tensor-in-solids.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -138,10 +138,13 @@ merged_from: ["wiki/papers/2412.17809.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2412.17809]]
+- [[Berry曲率]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[pump-probe]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[拓扑材料]]
 - [[拓扑绝缘体]]

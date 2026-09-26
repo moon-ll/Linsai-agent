@@ -2,9 +2,9 @@
 title: "秩选择光学层析探测高波交变磁性"
 type: "papers"
 created: "2026-09-14T10:54:26Z"
-updated: "2026-09-25T15:45:25Z"
+updated: "2026-09-26T05:00:37Z"
 tags: ["交变磁体", "秩选择层析", "光子动量", "自旋分辨吸收", "d波/g波/i波", "强场超快"]
-related: ["Berry曲率探针", "pump-probe", "交变磁性(altermagnetism)", "双圆HHG", "结构光探测", "自旋分辨光学层析", "非共线光学", "高次谐波产生"]
+related: ["2609.02429", "Berry曲率", "Berry曲率探针", "MnPS3", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "交变磁性(altermagnetism)", "双圆HHG", "强场超快", "结构光探测", "自旋分辨光学层析", "非共线光学", "高次谐波产生"]
 source_raw: "2026-2609.02429-rank-selective-optical-tomography-of-higher-wave-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -86,10 +86,17 @@ Memory 工具暂时不可用——本笔记将以其他方式保存。我已记�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2609.02429]]
+- [[Berry曲率]]
 - [[Berry曲率探针]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[pump-probe]]
+- [[交变磁体]]
 - [[交变磁性(altermagnetism)]]
 - [[双圆HHG]]
+- [[强场超快]]
 - [[结构光探测]]
 - [[自旋分辨光学层析]]
 - [[非共线光学]]

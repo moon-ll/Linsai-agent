@@ -2,9 +2,9 @@
 title: "2025-2506_22856-experimental-cross-sections-for-k-shell-ionization-by-electr"
 type: "papers"
 created: "2026-08-29T05:35:12Z"
-updated: "2026-09-25T15:42:43Z"
+updated: "2026-09-26T04:58:50Z"
 tags: []
-related: ["general-attosecond-streaking-20260822"]
+related: ["2506.22856", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2025-2506.22856-experimental-cross-sections-for-k-shell-ionization-by-electr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -244,5 +244,7 @@ K壳层电离截面σ_K是原子物理、等离子体物理和辐射物理中的
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.22856]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

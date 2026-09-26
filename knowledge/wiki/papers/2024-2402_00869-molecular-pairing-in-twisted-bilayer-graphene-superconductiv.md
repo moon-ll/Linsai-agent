@@ -2,9 +2,9 @@
 title: "2024-2402_00869-molecular-pairing-in-twisted-bilayer-graphene-superconductiv"
 type: "papers"
 created: "2026-08-29T09:13:49Z"
-updated: "2026-09-25T15:41:57Z"
+updated: "2026-09-26T04:58:07Z"
 tags: []
-related: ["arpes", "general-moire-strong-field-probe-20260726"]
+related: ["2402.00869", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2024-2402.00869-molecular-pairing-in-twisted-bilayer-graphene-superconductiv.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -221,6 +221,9 @@ merged_from: ["wiki/papers/2402.00869.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2402.00869]]
 - [[arpes]]
+- [[dmft]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

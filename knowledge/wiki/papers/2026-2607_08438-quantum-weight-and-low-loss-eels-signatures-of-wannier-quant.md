@@ -2,9 +2,9 @@
 title: "黑磷中Wannier量子几何的量子权重与低损耗EELS信号"
 type: "papers"
 created: "2026-09-06T12:03:21Z"
-updated: "2026-09-12T04:56:01Z"
+updated: "2026-09-26T05:00:15Z"
 tags: ["quantum-geometry", "EELS", "black-phosphorus", "Wannier", "first-principles", "量子度量"]
-related: ["Wannier量子度量张量", "arpes", "general-quantum-geometry-inversion-20260726", "低损耗EELS", "量子几何反演", "黑磷能带"]
+related: ["Wannier量子度量张量", "arpes", "general-quantum-geometry-inversion-20260726", "低损耗EELS", "强场超快", "量子几何反演", "黑磷能带"]
 source_raw: "2026-2607.08438-quantum-weight-and-low-loss-eels-signatures-of-wannier-quant.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -68,6 +68,7 @@ Berritta等人这篇文章引起我注意，主要是因为它把**Wannier量子
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[低损耗EELS]]
+- [[强场超快]]
 - [[量子几何反演]]
 - [[黑磷能带]]
 <!-- /linsai-wikilinks -->

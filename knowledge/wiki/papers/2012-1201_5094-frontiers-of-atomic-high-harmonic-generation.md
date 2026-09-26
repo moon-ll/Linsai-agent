@@ -2,9 +2,9 @@
 title: "2012-1201_5094-frontiers-of-atomic-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T16:40:11Z"
-updated: "2026-08-30T04:53:52Z"
+updated: "2026-09-26T04:57:53Z"
 tags: []
-related: ["Corkum", "Krausz", "三步模型", "相位匹配", "高次谐波产生"]
+related: ["Corkum", "Krausz", "三步模型", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2012-1201.5094-frontiers-of-atomic-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -196,6 +196,7 @@ $$x = v_\perp \cdot \frac{2\pi}{\omega_L} = 30 \text{ a.u.}$$
 - [[Corkum]]
 - [[Krausz]]
 - [[三步模型]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

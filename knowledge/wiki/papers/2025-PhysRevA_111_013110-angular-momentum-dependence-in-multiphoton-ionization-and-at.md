@@ -2,13 +2,13 @@
 title: "多光子电离中的角动量依赖与阿秒时间延迟"
 type: "papers"
 created: "2026-09-22T10:51:06Z"
-updated: "2026-09-22T10:51:06Z"
+updated: "2026-09-26T04:59:18Z"
 tags: ["RABITT", "阿秒计量", "多光子电离", "角动量依赖", "时间延迟", "强场超快"]
-related: ["RABITT", "angular momentum coupling", "attosecond-streaking", "continuum-continuum delay", "multiphoton delay", "single-photon delay"]
+related: ["RABITT", "angular momentum coupling", "attosecond-streaking", "continuum-continuum delay", "general-attosecond-streaking-20260822", "multiphoton delay", "single-photon delay"]
 source_raw: "2025-PhysRevA.111.013110-angular-momentum-dependence-in-multiphoton-ionization-and-at.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.55
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -73,6 +73,7 @@ review_status: "pending"
 - [[angular momentum coupling]]
 - [[attosecond-streaking]]
 - [[continuum-continuum delay]]
+- [[general-attosecond-streaking-20260822]]
 - [[multiphoton delay]]
 - [[single-photon delay]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "相对论等离子体镜面（relativistic plasma mirror）"
 type: "concepts"
 created: "2026-09-19T06:00:50Z"
-updated: "2026-09-25T15:50:34Z"
+updated: "2026-09-26T05:03:12Z"
 tags: []
-related: []
+related: ["相对论等离子体镜面"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -24,5 +24,5 @@ updated_at: "2026-09-25T15:50:34Z"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[相对论等离子体镜面]]
 <!-- /linsai-wikilinks -->

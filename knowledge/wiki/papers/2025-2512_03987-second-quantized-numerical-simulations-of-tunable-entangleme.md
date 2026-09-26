@@ -2,10 +2,13 @@
 title: "2025-2512_03987-second-quantized-numerical-simulations-of-tunable-entangleme"
 type: "papers"
 created: "2026-09-25T20:15:56Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:14Z"
+tags: []
+related: ["general-bsv-driven-hhg-quantum-20260726", "强场超快"]
 source_raw: "2025-2512.03987-second-quantized-numerical-simulations-of-tunable-entangleme.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Second-quantized numerical simulations of tunable entanglement in quantum high harmonic generation
@@ -78,5 +81,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

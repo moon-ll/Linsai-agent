@@ -2,9 +2,9 @@
 title: "W-PhysFNO: 高保真高次谐波代理建模——傅里叶神经算子结合高频加权损失"
 type: "papers"
 created: "2026-09-06T10:52:09Z"
-updated: "2026-09-25T15:54:08Z"
+updated: "2026-09-26T05:00:41Z"
 tags: ["高次谐波", "surrogate-modeling", "Fourier-neural-operator", "FNO", "deep-learning", "强场超快", "代理模型"]
-related: ["Fourier neural operator", "代理建模", "科学机器学习", "高次谐波生成", "高频加权损失"]
+related: ["Fourier neural operator", "代理建模", "强场超快", "科学机器学习", "高次谐波生成", "高频加权损失"]
 source_raw: "2026-oe.595796-high-fidelity-surrogate-modeling-of-high-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -70,6 +70,7 @@ review_status: "pending"
 
 - [[Fourier neural operator]]
 - [[代理建模]]
+- [[强场超快]]
 - [[科学机器学习]]
 - [[高次谐波生成]]
 - [[高频加权损失]]

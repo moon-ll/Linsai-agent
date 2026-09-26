@@ -2,9 +2,9 @@
 title: "2023-2311_13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim"
 type: "papers"
 created: "2026-08-29T04:56:57Z"
-updated: "2026-09-25T15:52:03Z"
+updated: "2026-09-26T04:58:05Z"
 tags: []
-related: ["FROG", "arpes", "拓扑绝缘体", "高次谐波产生"]
+related: ["Berry曲率", "FROG", "arpes", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,8 +122,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[FROG]]
 - [[arpes]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

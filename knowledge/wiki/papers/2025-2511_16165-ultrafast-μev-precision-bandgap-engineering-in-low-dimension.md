@@ -2,9 +2,9 @@
 title: "2025-2511_16165-ultrafast-μev-precision-bandgap-engineering-in-low-dimension"
 type: "papers"
 created: "2026-08-29T09:57:03Z"
-updated: "2026-09-12T10:56:05Z"
+updated: "2026-09-26T04:59:12Z"
 tags: []
-related: ["pump-probe", "拓扑绝缘体", "相位匹配", "高次谐波产生"]
+related: ["Berry曲率", "pump-probe", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2511.16165-ultrafast-μev-precision-bandgap-engineering-in-low-dimension.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,7 +82,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[pump-probe]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]
 - [[高次谐波产生]]

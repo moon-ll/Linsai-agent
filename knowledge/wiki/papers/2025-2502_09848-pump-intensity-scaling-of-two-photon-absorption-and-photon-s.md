@@ -2,10 +2,13 @@
 title: "2025-2502_09848-pump-intensity-scaling-of-two-photon-absorption-and-photon-s"
 type: "papers"
 created: "2026-08-29T08:37:17Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:35Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2502.09848-pump-intensity-scaling-of-two-photon-absorption-and-photon-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Pump-intensity-scaling of Two-Photon-Absorption and Photon Statistics of Entangled-Photon Fields
@@ -111,5 +114,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

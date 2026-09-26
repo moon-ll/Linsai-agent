@@ -2,9 +2,9 @@
 title: "2024-2308_10799-valley-polarized-excitonic-mott-insulator-in-ws2wse2-moire-s"
 type: "papers"
 created: "2026-08-29T03:09:57Z"
-updated: "2026-09-25T15:41:54Z"
+updated: "2026-09-26T04:58:06Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "谷极化增强", "高次谐波产生"]
+related: ["2308.10799", "general-moire-strong-field-probe-20260726", "强场超快", "谷极化增强", "高次谐波产生"]
 source_raw: "2024-2308.10799-valley-polarized-excitonic-mott-insulator-in-ws2wse2-moire-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -168,7 +168,9 @@ merged_from: ["wiki/papers/2308.10799.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2308.10799]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 - [[谷极化增强]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

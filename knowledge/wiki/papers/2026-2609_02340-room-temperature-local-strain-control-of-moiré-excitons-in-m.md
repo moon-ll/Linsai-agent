@@ -2,10 +2,13 @@
 title: "2026-2609_02340-room-temperature-local-strain-control-of-moiré-excitons-in-m"
 type: "papers"
 created: "2026-09-25T17:53:47Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:37Z"
+tags: []
+related: ["general-mos2-20260905"]
 source_raw: "2026-2609.02340-room-temperature-local-strain-control-of-moiré-excitons-in-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 室温下局域应变对 MoS₂/WSe₂ 异质双层中莫尔激子的调控
@@ -72,5 +75,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-mos2-20260905]]
 <!-- /linsai-wikilinks -->

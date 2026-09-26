@@ -2,9 +2,9 @@
 title: "2026-2608_19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a"
 type: "papers"
 created: "2026-09-05T10:53:32Z"
-updated: "2026-09-12T04:56:02Z"
+updated: "2026-09-26T05:00:32Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2608.19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -61,5 +61,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

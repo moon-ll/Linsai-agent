@@ -2,9 +2,9 @@
 title: "2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri"
 type: "papers"
 created: "2026-08-29T05:22:03Z"
-updated: "2026-09-25T15:52:03Z"
+updated: "2026-09-26T04:58:06Z"
 tags: []
-related: ["arpes", "general-moire-strong-field-probe-20260726", "高次谐波产生"]
+related: ["2302.04127", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2302.04127-high-harmonic-generation-with-a-twist-all-optical-characteri.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -174,7 +174,10 @@ MATBG自2018年Cao等人首次发现以来迅速成为凝聚态物理的热点�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2302.04127]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

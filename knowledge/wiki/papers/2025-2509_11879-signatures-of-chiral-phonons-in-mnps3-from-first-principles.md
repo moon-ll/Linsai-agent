@@ -2,10 +2,13 @@
 title: "2025-2509_11879-signatures-of-chiral-phonons-in-mnps3-from-first-principles"
 type: "papers"
 created: "2026-09-25T19:20:44Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:01Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2509.11879-signatures-of-chiral-phonons-in-mnps3-from-first-principles.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 手性声子特征的第一性原理研究：MnPS3
@@ -80,5 +83,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul"
 type: "papers"
 created: "2026-08-29T18:14:52Z"
-updated: "2026-09-25T15:44:30Z"
+updated: "2026-09-26T04:59:30Z"
 tags: []
-related: ["Bright 25-attosecond light pulses reach the one atomic unit of time", "FROG", "RABBITT", "相位匹配"]
+related: ["2508.14774", "2510.04086", "Bright 25-attosecond light pulses reach the one atomic unit of time", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "交变磁体", "相位匹配"]
 source_raw: "2026-2510.04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,8 +131,12 @@ merged_from: ["wiki/papers/2510.04086.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.14774]]
+- [[2510.04086]]
 - [[Bright 25-attosecond light pulses reach the one atomic unit of time]]
 - [[FROG]]
 - [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[交变磁体]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Fine-Tuned Machine-Learned Interatomic Potentials for Twisted 2D Materials (TBG/hBN/MoS2)"
 type: "papers"
 created: "2026-09-10T04:52:30Z"
-updated: "2026-09-10T04:56:34Z"
+updated: "2026-09-26T04:59:18Z"
 tags: ["moire", "twisted-2D", "machine-learning-potential", "TBG", "hBN", "MoS2", "strong-field-correlated"]
-related: ["foundational-MLP-finetuning", "general-moire-strong-field-probe-20260726", "magic-angle-superlattice", "moire-strong-field-probe"]
+related: ["foundational-MLP-finetuning", "general-moire-strong-field-probe-20260726", "magic-angle-superlattice", "moire-strong-field-probe", "强场超快"]
 source_raw: "2025-2606.22234-fine-tuned-machine-learned-interatomic-potentials-for-twiste.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -71,4 +71,5 @@ review_status: "pending"
 - [[general-moire-strong-field-probe-20260726]]
 - [[magic-angle-superlattice]]
 - [[moire-strong-field-probe]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

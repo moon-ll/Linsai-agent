@@ -2,9 +2,9 @@
 title: "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T12:10:31Z"
-updated: "2026-09-25T15:52:21Z"
+updated: "2026-09-26T05:00:32Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "瞬态吸收光谱", "陆瑞芬", "高次谐波产生"]
+related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe", "2608.18905", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "瞬态吸收光谱", "陆瑞芬", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.18905-remarkable-enhancement-of-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -280,10 +280,14 @@ Gap: 固体 HHG 的截止能量受材料光学损伤阈值限制 — 更高光�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe]]
+- [[2608.18905]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[瞬态吸收光谱]]
 - [[陆瑞芬]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

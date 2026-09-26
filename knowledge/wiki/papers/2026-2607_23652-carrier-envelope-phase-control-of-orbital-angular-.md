@@ -2,9 +2,9 @@
 title: "CEP调控固体高次谐波的轨道角动量"
 type: "papers"
 created: "2026-09-10T10:50:43Z"
-updated: "2026-09-25T15:43:54Z"
+updated: "2026-09-26T05:00:19Z"
 tags: ["固体HHG", "CEP控制", "OAM", "轨道角动量", "少周期脉冲", "波形合成"]
-related: ["attosecond光源", "亚周期电子动力学", "固体高次谐波", "强场超快", "波形控制", "结构化光场"]
+related: ["2607.23652", "attosecond光源", "general-order-parameter-ultrafast-readout-20260727", "亚周期电子动力学", "固体高次谐波", "强场超快", "波形控制", "结构化光场"]
 source_raw: "2026-2607.23652-carrier-envelope-phase-control-of-orbital-angular-.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -133,7 +133,9 @@ I have comprehensive information about this paper. Now I'll organize the structu
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.23652]]
 - [[attosecond光源]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[亚周期电子动力学]]
 - [[固体高次谐波]]
 - [[强场超快]]

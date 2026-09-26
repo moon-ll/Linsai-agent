@@ -2,10 +2,13 @@
 title: "2025-2510_21511-examining-the-spin-structure-of-altermagnetic-candidate-mnte"
 type: "papers"
 created: "2026-09-25T17:45:59Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:07Z"
+tags: []
+related: ["arpes", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.21511-examining-the-spin-structure-of-altermagnetic-candidate-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Examining the Spin Structure of Altermagnetic Candidate MnTe Grown with Near Ideal Stoichiometry（近理想化学计量比 α-MnTe 薄膜的自旋结构研究）
@@ -62,5 +65,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2603_25820-electrical-and-thermal-magnetotransport-in-altermagnetic-crs"
 type: "papers"
 created: "2026-09-25T20:01:11Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:44Z"
+tags: []
+related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2603.25820-electrical-and-thermal-magnetotransport-in-altermagnetic-crs.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交变磁体 CrSb 的电热磁输运（65 T 强场 + 中子衍射）
@@ -72,5 +75,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

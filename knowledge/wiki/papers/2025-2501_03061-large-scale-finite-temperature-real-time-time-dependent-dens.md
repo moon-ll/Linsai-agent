@@ -2,9 +2,9 @@
 title: "2025-2501_03061-large-scale-finite-temperature-real-time-time-dependent-dens"
 type: "papers"
 created: "2026-08-29T07:33:05Z"
-updated: "2026-09-25T15:42:23Z"
+updated: "2026-09-26T04:58:32Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "固体高次谐波"]
+related: ["2501.03061", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2025-2501.03061-large-scale-finite-temperature-real-time-time-dependent-dens.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,6 +91,8 @@ arXiv ID 2501.03061 的检索结果与课题 "general-moire-strong-field-probe-2
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2501.03061]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

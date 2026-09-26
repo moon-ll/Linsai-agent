@@ -2,9 +2,9 @@
 title: "2026-2603_08203-large-differential-attosecond-delays-in-solid-stat"
 type: "papers"
 created: "2026-08-29T15:40:33Z"
-updated: "2026-09-25T15:43:22Z"
+updated: "2026-09-26T04:59:41Z"
 tags: []
-related: ["Large differential attosecond delays in solid state photoemission", "RABBITT", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "阿秒条纹相机", "高次谐波产生"]
+related: ["2603.08203", "Large differential attosecond delays in solid state photoemission", "RABBITT", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2026-2603.08203-large-differential-attosecond-delays-in-solid-stat.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -154,6 +154,7 @@ Three concrete physical interfaces to Lin Sai's program. (1) Final-state continu
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.08203]]
 - [[Large differential attosecond delays in solid state photoemission]]
 - [[RABBITT]]
 - [[固体高次谐波]]

@@ -2,10 +2,13 @@
 title: "2025-2504_17970-correlated-insulating-states-in-slow-dirac-fermions-on-a-hon"
 type: "papers"
 created: "2026-08-29T08:31:35Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:42Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2504.17970-correlated-insulating-states-in-slow-dirac-fermions-on-a-hon.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 蜂窝形莫尔超晶格上慢狄拉克费米子的关联绝缘态
@@ -103,5 +106,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

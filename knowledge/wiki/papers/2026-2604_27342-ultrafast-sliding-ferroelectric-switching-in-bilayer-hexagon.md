@@ -2,9 +2,9 @@
 title: "2026-2604_27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon"
 type: "papers"
 created: "2026-08-29T03:47:45Z"
-updated: "2026-09-25T15:43:35Z"
+updated: "2026-09-26T04:59:52Z"
 tags: []
-related: ["general-berry-mnps3-rashba-20260816"]
+related: ["2604.27342", "MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2026-2604.27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,5 +135,7 @@ merged_from: ["wiki/papers/2604.27342.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.27342]]
+- [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 <!-- /linsai-wikilinks -->

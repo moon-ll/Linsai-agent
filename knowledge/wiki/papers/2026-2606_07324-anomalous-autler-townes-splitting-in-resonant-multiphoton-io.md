@@ -2,9 +2,9 @@
 title: "2026-2606_07324-anomalous-autler-townes-splitting-in-resonant-multiphoton-io"
 type: "papers"
 created: "2026-08-29T04:57:49Z"
-updated: "2026-08-29T10:53:43Z"
+updated: "2026-09-26T05:00:03Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["交变磁体", "高次谐波产生"]
 source_raw: "2026-2606.07324-anomalous-autler-townes-splitting-in-resonant-multiphoton-io.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,5 +114,6 @@ $$Y_R^{(p)} \propto g^{(p)}\langle n \rangle^p$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[交变磁体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

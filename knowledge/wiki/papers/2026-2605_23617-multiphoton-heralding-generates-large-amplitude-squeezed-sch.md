@@ -2,9 +2,9 @@
 title: "多光子预报产生大振幅压缩薛定谔猫态：OPA 方案与林赛的视角"
 type: "papers"
 created: "2026-09-16T04:53:53Z"
-updated: "2026-09-25T15:43:40Z"
+updated: "2026-09-26T04:59:58Z"
 tags: ["论文精读", "量子光学", "压缩态", "猫态", "OPA", "光子扣除"]
-related: ["general-quantum-geometry-inversion-20260726", "光参量放大", "压缩真空", "奇偶选择Fock态", "强场超快光学", "拓扑绝缘体", "相位匹配", "薛定谔猫态", "高阶光子扣除"]
+related: ["2605.23617", "general-quantum-geometry-inversion-20260726", "光参量放大", "压缩真空", "奇偶选择Fock态", "强场超快", "强场超快光学", "拓扑绝缘体", "相位匹配", "薛定谔猫态", "量子几何反演", "高阶光子扣除"]
 source_raw: "2026-2605.23617-multiphoton-heralding-generates-large-amplitude-squeezed-sch.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -148,13 +148,16 @@ Yao 等人（辽宁大学）这篇工作把"压缩真空 → 大振幅压缩猫�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.23617]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[光参量放大]]
 - [[压缩真空]]
 - [[奇偶选择Fock态]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]
 - [[薛定谔猫态]]
+- [[量子几何反演]]
 - [[高阶光子扣除]]
 <!-- /linsai-wikilinks -->

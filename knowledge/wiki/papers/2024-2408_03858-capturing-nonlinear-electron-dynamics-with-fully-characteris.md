@@ -2,10 +2,13 @@
 title: "2024-2408_03858-capturing-nonlinear-electron-dynamics-with-fully-characteris"
 type: "papers"
 created: "2026-09-25T19:13:31Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:16Z"
+tags: []
+related: ["general-attosecond-streaking-20260822"]
 source_raw: "2024-2408.03858-capturing-nonlinear-electron-dynamics-with-fully-characteris.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 用完全表征的阿秒 X 射线脉冲捕获非线性电子动力学（chirp–dispersion 法在欧洲 XFEL 产生 TW 级阿秒软 X 射线脉冲并揭示氖中双芯空穴非线性动力学）
@@ -89,5 +92,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-attosecond-streaking-20260822]]
 <!-- /linsai-wikilinks -->

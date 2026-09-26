@@ -2,9 +2,9 @@
 title: "MBi₂Te₄ 双层中滑动铁电驱动的拓扑相变工程"
 type: "papers"
 created: "2026-09-21T10:53:27Z"
-updated: "2026-09-25T15:52:09Z"
+updated: "2026-09-26T04:58:47Z"
 tags: ["滑动铁电", "拓扑相变", "Z2拓扑绝缘体", "第一性原理", "范德华双层", "强场超快关联"]
-related: ["MBi2Te4 family", "Z2 topological insulator", "arpes", "band inversion", "high-harmonic generation from topological matter", "pump-probe", "sliding ferroelectricity", "拓扑绝缘体", "高次谐波产生"]
+related: ["2506.09317", "Berry曲率", "MBi2Te4 family", "MnPS3", "Z2 topological insulator", "arpes", "band inversion", "general-berry-mnps3-rashba-20260816", "high-harmonic generation from topological matter", "pump-probe", "sliding ferroelectricity", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.09317-engineering-topological-phase-transitions-via-sliding-ferroe.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -110,13 +110,19 @@ merged_from: ["wiki/papers/2506.09317.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.09317]]
+- [[Berry曲率]]
 - [[MBi2Te4 family]]
+- [[MnPS3]]
 - [[Z2 topological insulator]]
 - [[arpes]]
 - [[band inversion]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[high-harmonic generation from topological matter]]
 - [[pump-probe]]
 - [[sliding ferroelectricity]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

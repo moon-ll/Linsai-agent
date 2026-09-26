@@ -2,10 +2,13 @@
 title: "2025-2502_03088-altermagnetic-spin-splitting-and-symmetry-enforced-partial-s"
 type: "papers"
 created: "2026-09-25T19:51:04Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:34Z"
+tags: []
+related: ["arpes", "交变磁体", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2025-2502.03088-altermagnetic-spin-splitting-and-symmetry-enforced-partial-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Altermagnetic spin splitting and symmetry-enforced partial spin degeneracy in hexagonal MnTe
@@ -78,5 +81,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

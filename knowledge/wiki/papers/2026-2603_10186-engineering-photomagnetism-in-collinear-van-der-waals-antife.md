@@ -2,10 +2,13 @@
 title: "2026-2603_10186-engineering-photomagnetism-in-collinear-van-der-waals-antife"
 type: "papers"
 created: "2026-09-25T18:48:57Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:41Z"
+tags: []
+related: ["MnPS3", "强场超快"]
 source_raw: "2026-2603.10186-engineering-photomagnetism-in-collinear-van-der-waals-antife.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 光致磁性工程化：共线范德华反铁磁体中的过渡金属离子掺杂调控
@@ -68,5 +71,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

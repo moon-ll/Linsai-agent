@@ -2,10 +2,13 @@
 title: "2026-2608_29064-duality-between-twist-angle-disorder-and-non-hermitian-disor"
 type: "papers"
 created: "2026-09-25T20:43:50Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:35Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2608.29064-duality-between-twist-angle-disorder-and-non-hermitian-disor.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Twist-Angle 无序与非厄米无序的对偶性：莫尔体系中一种新形式无序的理论刻画
@@ -72,5 +75,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

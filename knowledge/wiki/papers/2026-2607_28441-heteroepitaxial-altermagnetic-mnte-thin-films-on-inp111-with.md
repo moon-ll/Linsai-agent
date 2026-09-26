@@ -2,10 +2,13 @@
 title: "2026-2607_28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with"
 type: "papers"
 created: "2026-09-25T21:30:46Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:20Z"
+tags: []
+related: ["交变磁体", "强场超快"]
 source_raw: "2026-2607.28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交变磁候选材料 MnTe 薄膜中的磁极化输运证据：MBE 外延 InP(111) 与磁滞蝴蝶磁阻
@@ -82,5 +85,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

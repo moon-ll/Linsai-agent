@@ -2,9 +2,9 @@
 title: "2026-2608_16105-topologically-configurable-nonlinear-vortex-generation-at-va"
 type: "papers"
 created: "2026-08-29T06:47:44Z"
-updated: "2026-09-25T15:44:01Z"
+updated: "2026-09-26T05:00:31Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "相位匹配"]
+related: ["2608.16105", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配"]
 source_raw: "2026-2608.16105-topologically-configurable-nonlinear-vortex-generation-at-va.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -195,6 +195,8 @@ merged_from: ["wiki/papers/2608.16105.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.16105]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

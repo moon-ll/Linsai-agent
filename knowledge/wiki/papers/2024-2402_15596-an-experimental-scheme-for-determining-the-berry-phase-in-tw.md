@@ -2,9 +2,9 @@
 title: "少周期激光测定二维量子材料Berry相位的实验方案"
 type: "papers"
 created: "2026-09-12T10:51:44Z"
-updated: "2026-09-25T15:41:58Z"
+updated: "2026-09-26T04:58:08Z"
 tags: ["Berry相位", "少周期激光", "二维量子材料", "超快测量", "强场超快光学"]
-related: ["arpes", "key-transient-quantum-phase-optical-20260726", "光场调控", "少周期脉冲诊断", "拓扑能带探测", "瞬态量子相", "高次谐波产生"]
+related: ["2402.15596", "arpes", "key-transient-quantum-phase-optical-20260726", "光场调控", "少周期脉冲诊断", "强场超快", "拓扑能带探测", "瞬态量子相", "高次谐波产生"]
 source_raw: "2024-2402.15596-an-experimental-scheme-for-determining-the-berry-phase-in-tw.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -82,10 +82,12 @@ API call failed after 3 retries: Hermes can't reach the model provider. You may 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2402.15596]]
 - [[arpes]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[光场调控]]
 - [[少周期脉冲诊断]]
+- [[强场超快]]
 - [[拓扑能带探测]]
 - [[瞬态量子相]]
 - [[高次谐波产生]]

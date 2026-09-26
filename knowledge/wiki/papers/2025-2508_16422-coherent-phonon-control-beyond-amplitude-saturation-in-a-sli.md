@@ -2,10 +2,13 @@
 title: "2025-2508_16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli"
 type: "papers"
 created: "2026-09-25T21:12:38Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:58Z"
+tags: []
+related: ["Coherent phonon control beyond amplitude saturation in a sliding ferroelectric", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2508.16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Coherent phonon control beyond amplitude saturation in a sliding ferroelectric
@@ -80,5 +83,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Coherent phonon control beyond amplitude saturation in a sliding ferroelectric]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

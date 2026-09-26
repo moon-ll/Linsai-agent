@@ -2,9 +2,9 @@
 title: "2026-2605_29718-transition-metal-group-v-doping-induced-spin-and-v"
 type: "papers"
 created: "2026-08-29T15:01:55Z"
-updated: "2026-09-25T15:52:19Z"
+updated: "2026-09-26T04:59:59Z"
 tags: []
-related: ["相位匹配", "高次谐波产生"]
+related: ["Transition metal (group V) doping induced spin and valley polarization in MoS2 monolayer", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.29718-transition-metal-group-v-doping-induced-spin-and-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,6 +151,9 @@ V-MoS₂为林赛研究组提供了关键的『功能性MoS₂』平台：其121
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Transition metal (group V) doping induced spin and valley polarization in MoS2 monolayer]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

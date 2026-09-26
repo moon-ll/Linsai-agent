@@ -2,10 +2,13 @@
 title: "2024-2409_03622-photoelectronresidual-ion-entanglement-in-streaked-shake-up"
 type: "papers"
 created: "2026-09-25T21:51:29Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:18Z"
+tags: []
+related: ["general-attosecond-streaking-20260822", "交变磁体"]
 source_raw: "2024-2409.03622-photoelectronresidual-ion-entanglement-in-streaked-shake-up.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 光电子–残余离子纠缠在氦原子条纹 shake-up 电离中的体现
@@ -94,5 +97,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-attosecond-streaking-20260822]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

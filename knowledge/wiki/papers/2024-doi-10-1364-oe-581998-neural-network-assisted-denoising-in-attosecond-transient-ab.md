@@ -2,9 +2,9 @@
 title: "Neural network-assisted denoising in attosecond transient absorption spectroscopy"
 type: "papers"
 created: "2026-09-09T10:50:11Z"
-updated: "2026-09-10T04:56:33Z"
+updated: "2026-09-26T04:58:29Z"
 tags: ["阿秒瞬态吸收", "神经网络去噪", "深度学习", "强场超快", "信噪比优化"]
-related: ["attosecond transient absorption spectroscopy", "deep learning denoising", "key-transient-quantum-phase-optical-20260726", "shot-noise limit", "strong-field ultrafast optics", "瞬态吸收光谱"]
+related: ["attosecond transient absorption spectroscopy", "deep learning denoising", "key-transient-quantum-phase-optical-20260726", "shot-noise limit", "strong-field ultrafast optics", "强场超快", "瞬态吸收光谱"]
 source_raw: "2024-doi-10-1364-oe-581998-neural-network-assisted-denoising-in-attosecond-transient-ab.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -63,5 +63,6 @@ review_status: "pending"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[shot-noise limit]]
 - [[strong-field ultrafast optics]]
+- [[强场超快]]
 - [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

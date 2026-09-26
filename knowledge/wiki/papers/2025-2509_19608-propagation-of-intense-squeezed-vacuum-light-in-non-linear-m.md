@@ -2,10 +2,13 @@
 title: "2025-2509_19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m"
 type: "papers"
 created: "2026-09-25T21:03:54Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:03Z"
+tags: []
+related: ["高次谐波产生"]
 source_raw: "2025-2509.19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 传播中的强压缩真空光：非线性介质中的退相干与谐波产额
@@ -74,5 +77,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2512_17797-kerr-induced-non-gaussianity-of-ultrafast-bright-squeezed-va"
 type: "papers"
 created: "2026-08-29T05:01:05Z"
-updated: "2026-09-25T15:43:12Z"
+updated: "2026-09-26T04:59:17Z"
 tags: []
-related: ["general-bsv-driven-hhg-quantum-20260726", "高次谐波产生"]
+related: ["2512.17797", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生"]
 source_raw: "2025-2512.17797-kerr-induced-non-gaussianity-of-ultrafast-bright-squeezed-va.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,6 +115,8 @@ DOI/编号：arXiv:2512.17797v1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.17797]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

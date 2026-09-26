@@ -2,9 +2,9 @@
 title: "2025-2511_21094-directional-loss-of-contrast-by-dephasing-in-temporal-double"
 type: "papers"
 created: "2026-08-29T11:16:30Z"
-updated: "2026-08-30T04:53:57Z"
+updated: "2026-09-26T04:59:12Z"
 tags: []
-related: ["FROG", "固体高次谐波", "阿秒条纹相机"]
+related: ["FROG", "交变磁体", "固体高次谐波", "强场超快", "阿秒条纹相机"]
 source_raw: "2025-2511.21094-directional-loss-of-contrast-by-dephasing-in-temporal-double.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,6 +101,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[FROG]]
+- [[交变磁体]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

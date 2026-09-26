@@ -2,9 +2,9 @@
 title: "固体高次谐波(Solid-state HHG)"
 type: "concepts"
 created: "2026-08-29T06:00:39Z"
-updated: "2026-09-25T15:50:02Z"
+updated: "2026-09-26T05:03:11Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["固体高次谐波", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -24,5 +24,6 @@ updated_at: "2026-09-25T15:50:02Z"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[固体高次谐波]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

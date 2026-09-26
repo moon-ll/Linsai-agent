@@ -2,10 +2,13 @@
 title: "2024-s41467-024-50534-3-many-body-enhancement-of-high-harmonic-generation-in-monolay"
 type: "papers"
 created: "2026-09-25T18:53:03Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:30Z"
+tags: []
+related: ["Berry曲率", "general-mos2-20260905", "固体高次谐波", "强场超快"]
 source_raw: "2024-s41467-024-50534-3-many-body-enhancement-of-high-harmonic-generation-in-monolay.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -63,5 +66,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
+- [[general-mos2-20260905]]
+- [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

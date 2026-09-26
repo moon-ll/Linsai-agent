@@ -2,9 +2,9 @@
 title: "2024-2404_06237-intra-and-intercycle-analysis-of-intraband-high-order-harmon"
 type: "papers"
 created: "2026-08-29T09:24:58Z"
-updated: "2026-09-25T15:42:02Z"
+updated: "2026-09-26T04:58:10Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "三步模型", "拓扑绝缘体", "高次谐波产生"]
+related: ["2404.06237", "key-transient-quantum-phase-optical-20260726", "三步模型", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2024-2404.06237-intra-and-intercycle-analysis-of-intraband-high-order-harmon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -239,8 +239,10 @@ $$\gamma_n = n a F_0 / \omega_L$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2404.06237]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[三步模型]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter"
 type: "papers"
 created: "2026-09-25T20:38:38Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:12Z"
+tags: []
+related: ["Attosecond-resolved quantum fluctuations of light and matter", "交变磁体"]
 source_raw: "2025-2511.18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Attosecond-resolved quantum fluctuations of light and matter：阿秒分辨的光与物质量子涨落
@@ -77,5 +80,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Attosecond-resolved quantum fluctuations of light and matter]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "GASFIR：强场电离率的通用近似器——精读笔记"
 type: "papers"
 created: "2026-08-28T12:44:15Z"
-updated: "2026-09-25T15:42:45Z"
+updated: "2026-09-26T04:58:51Z"
 tags: ["强场电离", "亚光周期动力学", "阿秒物理", "电离率近似", "机器学习近似器", "ADK/PPT对比", "attosecond-streaking"]
-related: ["ADK-PPT-comparison", "arpes", "attosecond-streaking-proposal", "general-approximator", "general-attosecond-streaking-20260822", "strong-field-ionization", "sub-cycle-dynamics", "三步模型"]
+related: ["2507.03996", "ADK-PPT-comparison", "arpes", "attosecond-streaking-proposal", "general-approximator", "general-attosecond-streaking-20260822", "strong-field-ionization", "sub-cycle-dynamics", "三步模型", "强场超快"]
 source_raw: "2025-2507.03996-a-general-approximator-for-strong-field-ionization-rates.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -164,6 +164,7 @@ GASFIR直击固体HHG三步模型的电离步：三步模型的第一步（电�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2507.03996]]
 - [[ADK-PPT-comparison]]
 - [[arpes]]
 - [[attosecond-streaking-proposal]]
@@ -172,4 +173,5 @@ GASFIR直击固体HHG三步模型的电离步：三步模型的第一步（电�
 - [[strong-field-ionization]]
 - [[sub-cycle-dynamics]]
 - [[三步模型]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

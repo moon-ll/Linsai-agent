@@ -2,9 +2,9 @@
 title: "2026-2607_04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s"
 type: "papers"
 created: "2026-08-30T08:32:20Z"
-updated: "2026-09-25T15:44:34Z"
+updated: "2026-09-26T05:00:13Z"
 tags: []
-related: ["2602.20862", "Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记", "arpes", "pump-probe", "拓扑绝缘体"]
+related: ["2602.20862", "2606.21281", "2607.04946", "Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "拓扑绝缘体"]
 source_raw: "2026-2607.04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -173,8 +173,13 @@ Edelstein 效应（Edelstein 1990；自旋电流效应 Ganichev 2002）是现代
 ## 关联概念
 
 - [[2602.20862]]
+- [[2606.21281]]
+- [[2607.04946]]
 - [[Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记]]
+- [[MnPS3]]
 - [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[交变磁体]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

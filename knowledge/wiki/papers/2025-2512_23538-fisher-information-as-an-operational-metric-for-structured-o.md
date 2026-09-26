@@ -2,9 +2,9 @@
 title: "2025-2512_23538-fisher-information-as-an-operational-metric-for-structured-o"
 type: "papers"
 created: "2026-09-20T04:52:25Z"
-updated: "2026-09-25T15:43:13Z"
+updated: "2026-09-26T04:59:18Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726"]
+related: ["2512.23538", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2025-2512.23538-fisher-information-as-an-operational-metric-for-structured-o.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -138,5 +138,8 @@ merged_from: ["wiki/papers/2512.23538.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.23538]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

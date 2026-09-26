@@ -2,10 +2,13 @@
 title: "2024-2410_09677-optical-manifestations-of-quantum-geometry-in-electron-phono"
 type: "papers"
 created: "2026-09-19T10:56:23Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:21Z"
+tags: []
+related: ["Berry曲率", "general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2024-2410.09677-optical-manifestations-of-quantum-geometry-in-electron-phono.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -57,5 +60,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

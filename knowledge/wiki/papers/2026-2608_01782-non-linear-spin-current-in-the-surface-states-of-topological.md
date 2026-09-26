@@ -2,9 +2,9 @@
 title: "拓扑绝缘体表面态中的非线性自旋电流"
 type: "papers"
 created: "2026-09-25T04:52:11Z"
-updated: "2026-09-25T15:43:56Z"
+updated: "2026-09-26T05:00:23Z"
 tags: ["拓扑绝缘体", "非线性响应", "Berry曲率", "自旋电流", "光生电流", "Bi2Te3"]
-related: ["Berry连接极化率", "C3v对称性", "key-transient-quantum-phase-optical-20260726", "pump-probe", "光注入电流", "拓扑绝缘体", "非平衡自旋电子学", "高次谐波拓扑谱学"]
+related: ["2608.01782", "Berry曲率", "Berry连接极化率", "C3v对称性", "Quantum geometry in condensed matter", "key-transient-quantum-phase-optical-20260726", "pump-probe", "光注入电流", "强场超快", "拓扑绝缘体", "量子几何反演", "非平衡自旋电子学", "高次谐波拓扑谱学"]
 source_raw: "2026-2608.01782-non-linear-spin-current-in-the-surface-states-of-topological.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -120,12 +120,17 @@ merged_from: ["wiki/papers/2608.01782.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.01782]]
+- [[Berry曲率]]
 - [[Berry连接极化率]]
 - [[C3v对称性]]
+- [[Quantum geometry in condensed matter]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[pump-probe]]
 - [[光注入电流]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
+- [[量子几何反演]]
 - [[非平衡自旋电子学]]
 - [[高次谐波拓扑谱学]]
 <!-- /linsai-wikilinks -->

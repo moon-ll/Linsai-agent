@@ -2,9 +2,9 @@
 title: "2024-2409_12501-magnetostatic-effect-on-spin-dynamics-properties-in-antiferr"
 type: "papers"
 created: "2026-08-29T08:15:33Z"
-updated: "2026-09-25T15:42:12Z"
+updated: "2026-09-26T04:58:18Z"
 tags: []
-related: ["general-berry-mnps3-rashba-20260816", "pump-probe"]
+related: ["2409.12501", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快"]
 source_raw: "2024-2409.12501-magnetostatic-effect-on-spin-dynamics-properties-in-antiferr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -176,6 +176,9 @@ merged_from: ["wiki/papers/2409.12501.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2409.12501]]
+- [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

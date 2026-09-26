@@ -2,9 +2,9 @@
 title: "2026-2601_17201-remote-dispersion-scan-transformer-network-retrieval-of-ultr"
 type: "papers"
 created: "2026-08-29T13:57:35Z"
-updated: "2026-09-25T15:43:15Z"
+updated: "2026-09-26T04:59:33Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "相位匹配", "阿秒条纹相机"]
+related: ["2601.17201", "FROG", "general-attosecond-streaking-20260822", "强场超快", "相位匹配", "阿秒条纹相机"]
 source_raw: "2026-2601.17201-remote-dispersion-scan-transformer-network-retrieval-of-ultr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -112,8 +112,10 @@ merged_from: ["wiki/papers/2601.17201.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2601.17201]]
 - [[FROG]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "量子度规非线性Hall效应走向室温：Mn3Sn中的量子输运突破"
 type: "papers"
 created: "2026-09-13T04:50:19Z"
-updated: "2026-09-13T04:54:44Z"
+updated: "2026-09-26T04:58:30Z"
 tags: ["量子几何", "非线性Hall效应", "量子度规", "Mn3Sn", "反铁磁Weyl半金属", "室温量子输运", "磁性调控"]
-related: ["Berry曲率", "general-quantum-geometry-inversion-20260726", "反铁磁拓扑材料", "强场超快光学", "量子度规张量", "非线性霍尔效应", "高次谐波"]
+related: ["Berry曲率", "general-quantum-geometry-inversion-20260726", "反铁磁拓扑材料", "强场超快", "强场超快光学", "量子度规张量", "非线性霍尔效应", "高次谐波"]
 source_raw: "2024-s41567-024-02527-8-electronic-transport-goes-quantum-at-room-temperature.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -57,6 +57,7 @@ review_status: "pending"
 - [[Berry曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[反铁磁拓扑材料]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[量子度规张量]]
 - [[非线性霍尔效应]]

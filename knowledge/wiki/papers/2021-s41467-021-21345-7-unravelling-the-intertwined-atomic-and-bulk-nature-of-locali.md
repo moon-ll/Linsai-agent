@@ -2,13 +2,13 @@
 title: "Unravelling the intertwined atomic and bulk nature of localised excitons by attosecond spectroscopy"
 type: "papers"
 created: "2026-09-17T10:53:01Z"
-updated: "2026-09-17T10:53:01Z"
+updated: "2026-09-26T04:58:00Z"
 tags: ["阿秒光谱", "瞬态反射率", "核心激子", "MgF2", "光学Stark效应", "带内动力学", "强场超快"]
-related: ["attosecond-transient-absorption", "core-exciton", "intraband-motion", "isolated-attosecond-pulse", "optical-Stark-effect"]
+related: ["attosecond-transient-absorption", "core-exciton", "intraband-motion", "isolated-attosecond-pulse", "key-transient-quantum-phase-optical-20260726", "optical-Stark-effect"]
 source_raw: "2021-s41467-021-21345-7-unravelling-the-intertwined-atomic-and-bulk-nature-of-locali.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -70,5 +70,6 @@ review_status: "pending"
 - [[core-exciton]]
 - [[intraband-motion]]
 - [[isolated-attosecond-pulse]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[optical-Stark-effect]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2508_02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light"
 type: "papers"
 created: "2026-08-29T05:53:29Z"
-updated: "2026-09-25T15:52:10Z"
+updated: "2026-09-26T04:58:56Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["2508.02781", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,5 +124,10 @@ merged_from: ["wiki/papers/2508.02781.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.02781]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "二阶响应函数的谱密度与求和规则"
 type: "papers"
 created: "2026-09-08T10:53:19Z"
-updated: "2026-09-25T15:42:03Z"
+updated: "2026-09-26T04:58:11Z"
 tags: ["papers", "求和规则", "二阶响应", "非线性光学", "二次谐波", "谱密度"]
-related: ["f-sum-rule", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "二阶响应函数", "量子几何", "非线性光谱学"]
+related: ["2404.16144", "f-sum-rule", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "二阶响应函数", "强场超快", "量子几何", "量子几何反演", "非线性光谱学"]
 source_raw: "2024-2404.16144-spectral-density-and-sum-rules-for-second-order-response-fun.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -124,10 +124,13 @@ merged_from: ["wiki/papers/2404.16144.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2404.16144]]
 - [[f-sum-rule]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[二次谐波产生]]
 - [[二阶响应函数]]
+- [[强场超快]]
 - [[量子几何]]
+- [[量子几何反演]]
 - [[非线性光谱学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2412_19158-nonlinear-piezomagnetic-effects-in-g-wave-altermagnets"
 type: "papers"
 created: "2026-08-30T04:51:13Z"
-updated: "2026-09-25T15:42:23Z"
+updated: "2026-09-26T04:58:26Z"
 tags: []
-related: []
+related: ["2412.19158", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2024-2412.19158-nonlinear-piezomagnetic-effects-in-g-wave-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -187,5 +187,8 @@ Fig. 4 显示 p4mm 在 `sin 2θ = 0`、p4gm 在 `sin 4θ = 0` 处磁化为零，
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2412.19158]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2510_14899-electric-field-controlled-second-order-anomalous-hall-effect"
 type: "papers"
 created: "2026-09-03T10:54:16Z"
-updated: "2026-09-25T15:43:01Z"
+updated: "2026-09-26T04:59:06Z"
 tags: []
-related: ["general-berry-mnps3-rashba-20260816"]
+related: ["2510.14899", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2510.14899-electric-field-controlled-second-order-anomalous-hall-effect.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,5 +99,9 @@ merged_from: ["wiki/papers/2510.14899.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.14899]]
+- [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

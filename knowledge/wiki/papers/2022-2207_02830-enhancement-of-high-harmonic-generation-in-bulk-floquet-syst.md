@@ -2,9 +2,9 @@
 title: "体材料Floquet系统中高次谐波产生的增强"
 type: "papers"
 created: "2026-09-12T04:53:59Z"
-updated: "2026-09-25T15:53:51Z"
+updated: "2026-09-26T04:58:01Z"
 tags: ["高次谐波", "Floquet工程", "体材料", "周期驱动", "强场超快"]
-related: ["Floquet态", "key-transient-quantum-phase-optical-20260726", "周期驱动场", "瞬时量子相变", "能带工程", "高次谐波产生"]
+related: ["Floquet态", "key-transient-quantum-phase-optical-20260726", "周期驱动场", "强场超快", "瞬时量子相变", "能带工程", "高次谐波产生"]
 source_raw: "2022-2207.02830-enhancement-of-high-harmonic-generation-in-bulk-floquet-syst.md"
 growth_stage: "growing"
 confidence: 0.35
@@ -58,6 +58,7 @@ review_status: "pending"
 - [[Floquet态]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[周期驱动场]]
+- [[强场超快]]
 - [[瞬时量子相变]]
 - [[能带工程]]
 - [[高次谐波产生]]

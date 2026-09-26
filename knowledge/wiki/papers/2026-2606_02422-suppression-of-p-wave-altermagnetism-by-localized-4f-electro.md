@@ -2,9 +2,9 @@
 title: "2026-2606_02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro"
 type: "papers"
 created: "2026-08-29T07:00:18Z"
-updated: "2026-09-12T04:56:00Z"
+updated: "2026-09-26T05:00:02Z"
 tags: []
-related: ["arpes"]
+related: ["arpes", "dmft", "强场超快"]
 source_raw: "2026-2606.02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -73,4 +73,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[dmft]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

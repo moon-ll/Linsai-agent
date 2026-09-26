@@ -2,9 +2,9 @@
 title: "2025-2505_07230-quantum-trajectory-retrieval-from-solid-state-high-harmonic"
 type: "papers"
 created: "2026-08-29T06:04:16Z"
-updated: "2026-08-29T10:53:39Z"
+updated: "2026-09-26T04:58:43Z"
 tags: []
-related: ["瞬态吸收光谱"]
+related: ["强场超快", "瞬态吸收光谱"]
 source_raw: "2025-2505.07230-quantum-trajectory-retrieval-from-solid-state-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,5 +100,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

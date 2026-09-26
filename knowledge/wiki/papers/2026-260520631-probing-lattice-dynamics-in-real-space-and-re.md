@@ -2,9 +2,9 @@
 title: "Probing Lattice Dynamics in Real-Space and Real-Time — 固体HHG中的声子边带与模式全参数表征"
 type: "papers"
 created: "2026-09-23T04:50:28Z"
-updated: "2026-09-23T04:57:05Z"
+updated: "2026-09-26T04:59:53Z"
 tags: ["固体HHG", "高次谐波光谱学", "相干声子", "石墨烯", "声子边带", "晶格动力学", "电声耦合", "声子手性"]
-related: ["Probing Lattice Dynamics in Real-Space and Real-Time", "固体HHG谱解释", "声子手性", "手性谐波光谱", "晶格动力学", "电声耦合反演", "相干声子", "石墨烯", "高次谐波光谱学"]
+related: ["Probing Lattice Dynamics in Real-Space and Real-Time", "固体HHG谱解释", "声子手性", "强场超快", "手性谐波光谱", "晶格动力学", "电声耦合反演", "相干声子", "石墨烯", "高次谐波光谱学"]
 source_raw: "2026-260520631-probing-lattice-dynamics-in-real-space-and-re.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,6 +68,7 @@ review_status: "pending"
 - [[Probing Lattice Dynamics in Real-Space and Real-Time]]
 - [[固体HHG谱解释]]
 - [[声子手性]]
+- [[强场超快]]
 - [[手性谐波光谱]]
 - [[晶格动力学]]
 - [[电声耦合反演]]

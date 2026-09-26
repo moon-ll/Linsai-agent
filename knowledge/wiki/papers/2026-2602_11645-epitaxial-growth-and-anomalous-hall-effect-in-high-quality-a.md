@@ -2,10 +2,13 @@
 title: "2026-2602_11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a"
 type: "papers"
 created: "2026-09-25T18:17:24Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:36Z"
+tags: []
+related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2026-2602.11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 外延生长与反常霍尔效应：高质量交变磁 α-MnTe 薄膜（MBE/InP(111)）
@@ -79,5 +82,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

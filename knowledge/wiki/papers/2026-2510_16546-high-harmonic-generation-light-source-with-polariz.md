@@ -2,9 +2,9 @@
 title: "2026-2510_16546-high-harmonic-generation-light-source-with-polariz"
 type: "papers"
 created: "2026-08-29T14:20:31Z"
-updated: "2026-09-25T15:43:02Z"
+updated: "2026-09-26T04:59:31Z"
 tags: []
-related: ["arpes", "拓扑绝缘体"]
+related: ["2510.16546", "arpes", "拓扑绝缘体", "量子几何反演"]
 source_raw: "2026-2510.16546-high-harmonic-generation-light-source-with-polariz.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -165,6 +165,8 @@ TrARPES 的 HHG 探针两个关键参数长期未被系统优化：束斑尺寸�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.16546]]
 - [[arpes]]
 - [[拓扑绝缘体]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

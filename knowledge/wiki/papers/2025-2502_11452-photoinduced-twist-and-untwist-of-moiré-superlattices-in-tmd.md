@@ -2,9 +2,9 @@
 title: "2025-2502_11452-photoinduced-twist-and-untwist-of-moiré-superlattices-in-tmd"
 type: "papers"
 created: "2026-08-29T05:25:53Z"
-updated: "2026-09-25T15:42:26Z"
+updated: "2026-09-26T04:58:36Z"
 tags: []
-related: ["arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波"]
+related: ["2502.11452", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2025-2502.11452-photoinduced-twist-and-untwist-of-moiré-superlattices-in-tmd.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,7 +85,9 @@ merged_from: ["wiki/papers/2502.11452.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2502.11452]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

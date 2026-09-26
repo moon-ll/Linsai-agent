@@ -2,9 +2,9 @@
 title: "Floquet量子多参数估计与周期驱动诱导拓扑相变"
 type: "papers"
 created: "2026-08-28T10:42:27Z"
-updated: "2026-09-25T15:43:37Z"
+updated: "2026-09-26T04:59:55Z"
 tags: ["Floquet工程", "量子计量学", "拓扑相变", "多参数估计", "周期驱动", "强场超快"]
-related: ["Floquet边态高次谐波", "key-transient-quantum-phase-optical-20260726", "光场驱动的拓扑物态", "强场量子计量", "拓扑绝缘体", "瞬态拓扑相变"]
+related: ["2605.04463", "Floquet边态高次谐波", "key-transient-quantum-phase-optical-20260726", "光场驱动的拓扑物态", "强场超快", "强场量子计量", "拓扑绝缘体", "瞬态拓扑相变"]
 source_raw: "2026-2605.04463-floquet-quantum-multiparameter-estimation-with-periodic-driv.md"
 growth_stage: "growing"
 confidence: 0.72
@@ -266,9 +266,11 @@ Hamiltonian（式30）：H(t) = B₀[cos(ωt)σ_x + sin(ωt)σ_y] − B₁σ_x
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.04463]]
 - [[Floquet边态高次谐波]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[光场驱动的拓扑物态]]
+- [[强场超快]]
 - [[强场量子计量]]
 - [[拓扑绝缘体]]
 - [[瞬态拓扑相变]]

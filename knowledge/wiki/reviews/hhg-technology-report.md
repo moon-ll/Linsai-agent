@@ -2,9 +2,9 @@
 title: "HHG 光源与仪器技术进展"
 type: "reviews"
 created: "2026-05-19T00:00:00Z"
-updated: "2026-09-25T15:54:17Z"
+updated: "2026-09-26T05:03:09Z"
 tags: ["高次谐波", "综述", "技术", "type/report", "topic/HHG", "status/mature"]
-related: ["2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-", "Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "arpes", "水窗口", "相位匹配"]
+related: ["2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-", "2403.19535", "Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "arpes", "水窗口", "相位匹配"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -95,6 +95,7 @@ Chen et al.（2010，arXiv:1006.3942）：
 ## 关联概念
 
 - [[2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-]]
+- [[2403.19535]]
 - [[Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers]]
 - [[arpes]]
 - [[水窗口]]

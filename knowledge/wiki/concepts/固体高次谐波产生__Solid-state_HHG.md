@@ -2,9 +2,9 @@
 title: "固体高次谐波产生 (Solid-state HHG)"
 type: "concepts"
 created: "2026-08-22T06:00:35Z"
-updated: "2026-09-25T15:50:29Z"
+updated: "2026-09-26T05:03:11Z"
 tags: []
-related: ["CEP门控", "相位匹配"]
+related: ["CEP门控", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -25,5 +25,8 @@ updated_at: "2026-09-25T15:50:29Z"
 ## 关联概念
 
 - [[CEP门控]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
 - [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

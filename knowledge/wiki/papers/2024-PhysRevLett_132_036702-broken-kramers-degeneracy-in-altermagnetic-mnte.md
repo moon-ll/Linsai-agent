@@ -2,9 +2,9 @@
 title: "Broken Kramers Degeneracy in Altermagnetic MnTe"
 type: "papers"
 created: "2026-09-15T04:52:00Z"
-updated: "2026-09-25T15:53:55Z"
+updated: "2026-09-26T04:58:28Z"
 tags: ["交变磁体", "MnTe", "ARPES", "spin-splitting", "强场超快", "time-resolved"]
-related: ["Kramers degeneracy", "MBE-MnTe", "altermagnetism", "arpes", "pump-probe", "spin-resolved band structure", "高次谐波产生"]
+related: ["Kramers degeneracy", "MBE-MnTe", "altermagnetism", "arpes", "pump-probe", "spin-resolved band structure", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-PhysRevLett.132.036702-broken-kramers-degeneracy-in-altermagnetic-mnte.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -64,5 +64,8 @@ review_status: "pending"
 - [[arpes]]
 - [[pump-probe]]
 - [[spin-resolved band structure]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

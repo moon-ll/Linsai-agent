@@ -2,10 +2,13 @@
 title: "2025-2509_10745-a-snapshot-of-time-dependent-density-functional-theory"
 type: "papers"
 created: "2026-09-25T10:51:00Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:01Z"
+tags: []
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2025-2509.10745-a-snapshot-of-time-dependent-density-functional-theory.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -64,5 +67,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

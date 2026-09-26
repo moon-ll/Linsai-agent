@@ -2,10 +2,13 @@
 title: "2024-2308_10117-observation-of-giant-band-splitting-in-altermagnetic-mnte"
 type: "papers"
 created: "2026-09-25T21:37:01Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:06Z"
+tags: []
+related: ["arpes", "dmft", "general-new-idea-20260822", "pump-probe", "交变磁体", "强场超快"]
 source_raw: "2024-2308.10117-observation-of-giant-band-splitting-in-altermagnetic-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Observation of Giant Band Splitting in Altermagnetic MnTe — 深度研究笔记
@@ -103,5 +106,10 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[dmft]]
+- [[general-new-idea-20260822]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

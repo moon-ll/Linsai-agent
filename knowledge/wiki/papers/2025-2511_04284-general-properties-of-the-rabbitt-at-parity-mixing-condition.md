@@ -2,9 +2,9 @@
 title: "2025-2511_04284-general-properties-of-the-rabbitt-at-parity-mixing-condition"
 type: "papers"
 created: "2026-08-29T10:59:14Z"
-updated: "2026-09-25T15:43:05Z"
+updated: "2026-09-26T04:59:09Z"
 tags: []
-related: ["FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822"]
+related: ["2511.04284", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822"]
 source_raw: "2025-2511.04284-general-properties-of-the-rabbitt-at-parity-mixing-condition.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -180,6 +180,7 @@ merged_from: ["wiki/papers/2511.04284.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.04284]]
 - [[FROG]]
 - [[RABBITT]]
 - [[VMI]]

@@ -2,9 +2,9 @@
 title: "2024-2410_07341-control-of-chirality-and-directionality-of-nonlinear-metasur"
 type: "papers"
 created: "2026-08-29T11:28:45Z"
-updated: "2026-08-30T04:53:55Z"
+updated: "2026-09-26T04:58:21Z"
 tags: []
-related: ["相位匹配"]
+related: ["Berry曲率", "强场超快", "相位匹配"]
 source_raw: "2024-2410.07341-control-of-chirality-and-directionality-of-nonlinear-metasur.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,5 +68,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

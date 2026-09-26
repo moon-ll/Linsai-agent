@@ -2,9 +2,9 @@
 title: "Kubo公式/线性响应输运计算"
 type: "methods"
 created: "2026-09-25T23:22:46Z"
-updated: "2026-09-25T23:22:46Z"
+updated: "2026-09-26T05:03:15Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["Berry曲率"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.6
@@ -37,5 +37,5 @@ Kubo公式在线性响应框架下由关联函数计算输运系数，其中反�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2604_05783-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu"
 type: "papers"
 created: "2026-08-29T02:29:10Z"
-updated: "2026-09-25T15:52:17Z"
+updated: "2026-09-26T04:59:46Z"
 tags: []
-related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "COLTRIMS", "Nonlinear atomic tunnelling boosted by bright squeezed vacuum", "相位匹配", "高次谐波产生"]
+related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2604.05783", "COLTRIMS", "Nonlinear atomic tunnelling boosted by bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.05783-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -153,8 +153,13 @@ Excellent context. Now I have everything needed for a comprehensive deep read. L
 ## 关联概念
 
 - [[2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum]]
+- [[2403.15337]]
+- [[2604.05783]]
 - [[COLTRIMS]]
 - [[Nonlinear atomic tunnelling boosted by bright squeezed vacuum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

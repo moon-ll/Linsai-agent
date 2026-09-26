@@ -2,9 +2,9 @@
 title: "Physics-informed machine learning"
 type: "papers"
 created: "2026-09-07T04:51:31Z"
-updated: "2026-09-07T04:52:38Z"
+updated: "2026-09-26T04:58:00Z"
 tags: ["physics-informed-ML", "PINN", "综述", "机器学习", "多物理建模"]
-related: ["代理模型", "偏微分方程求解", "强场超快光学", "数据驱动建模", "瞬态吸收光谱"]
+related: ["代理模型", "偏微分方程求解", "强场超快", "强场超快光学", "数据驱动建模", "瞬态吸收光谱"]
 source_raw: "2021-doi-10-1038-s42254-021-00314-5-physics-informed-machine-learning.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -65,6 +65,7 @@ review_status: "pending"
 
 - [[代理模型]]
 - [[偏微分方程求解]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[数据驱动建模]]
 - [[瞬态吸收光谱]]

@@ -2,10 +2,13 @@
 title: "2025-2507_03675-wavefunction-textures-in-twisted-bilayer-graphene-from-first"
 type: "papers"
 created: "2026-08-29T09:02:58Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:51Z"
+tags: []
+related: ["dmft", "强场超快"]
 source_raw: "2025-2507.03675-wavefunction-textures-in-twisted-bilayer-graphene-from-first.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 转角双层石墨烯波函数纹理的第一性原理研究
@@ -98,5 +101,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[dmft]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

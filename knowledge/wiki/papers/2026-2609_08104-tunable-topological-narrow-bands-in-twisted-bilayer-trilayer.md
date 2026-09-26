@@ -2,9 +2,9 @@
 title: "可调谐拓扑窄带：扭曲双层-三层石墨烯中的高陈数平带"
 type: "papers"
 created: "2026-09-21T04:51:35Z"
-updated: "2026-09-25T15:45:27Z"
+updated: "2026-09-26T05:00:39Z"
 tags: ["moiré-体系", "拓扑平带", "陈数", "分数陈绝缘体", "强场探测候选", "扭曲多层石墨烯"]
-related: ["arpes", "general-moire-strong-field-probe-20260726", "moiré强场探针方案", "分数陈绝缘体", "扭曲双层-三层异质结", "高阶拓扑平带"]
+related: ["2609.08104", "arpes", "general-moire-strong-field-probe-20260726", "moiré强场探针方案", "分数陈绝缘体", "强场超快", "扭曲双层-三层异质结", "高阶拓扑平带"]
 source_raw: "2026-2609.08104-tunable-topological-narrow-bands-in-twisted-bilayer-trilayer.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -112,10 +112,12 @@ merged_from: ["wiki/papers/2609.08104.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2609.08104]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[moiré强场探针方案]]
 - [[分数陈绝缘体]]
+- [[强场超快]]
 - [[扭曲双层-三层异质结]]
 - [[高阶拓扑平带]]
 <!-- /linsai-wikilinks -->

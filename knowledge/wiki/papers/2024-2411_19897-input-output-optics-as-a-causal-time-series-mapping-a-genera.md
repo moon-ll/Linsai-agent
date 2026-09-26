@@ -2,9 +2,9 @@
 title: "Input-Output Optics as a Causal Time Series Mapping: A Generative ML Solution — 精读笔记"
 type: "papers"
 created: "2026-09-09T10:54:19Z"
-updated: "2026-09-10T04:56:33Z"
+updated: "2026-09-26T04:58:24Z"
 tags: ["papers", "machine-learning", "quantum-dynamics", "causal-inference", "time-series", "VAE", "TCN", "ultrafast-optics"]
-related: ["key-transient-quantum-phase-optical-20260726", "因果时间序列映射", "强场超快光学", "生成式机器学习", "瞬态量子相变", "输入-输出光学"]
+related: ["key-transient-quantum-phase-optical-20260726", "因果时间序列映射", "强场超快", "强场超快光学", "生成式机器学习", "瞬态量子相变", "输入-输出光学"]
 source_raw: "2024-2411.19897-input-output-optics-as-a-causal-time-series-mapping-a-genera.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -83,6 +83,7 @@ review_status: "pending"
 
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[因果时间序列映射]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[生成式机器学习]]
 - [[瞬态量子相变]]

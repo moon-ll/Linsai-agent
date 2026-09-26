@@ -2,9 +2,9 @@
 title: "2014-1412_1300-high-order-harmonic-spectroscopy-for-molecular-imaging-of-po"
 type: "papers"
 created: "2026-08-29T17:35:31Z"
-updated: "2026-09-25T15:52:00Z"
+updated: "2026-09-26T04:57:54Z"
 tags: []
-related: ["Corkum", "三步模型", "截止定律", "高次谐波产生"]
+related: ["Corkum", "三步模型", "强场超快", "截止定律", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2014-1412.1300-high-order-harmonic-spectroscopy-for-molecular-imaging-of-po.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,6 +130,8 @@ digest_level: "fulltext"
 
 - [[Corkum]]
 - [[三步模型]]
+- [[强场超快]]
 - [[截止定律]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

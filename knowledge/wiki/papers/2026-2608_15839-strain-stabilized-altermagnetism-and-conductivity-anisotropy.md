@@ -2,9 +2,9 @@
 title: "2026-2608_15839-strain-stabilized-altermagnetism-and-conductivity-anisotropy"
 type: "papers"
 created: "2026-08-29T12:52:38Z"
-updated: "2026-09-25T15:52:21Z"
+updated: "2026-09-26T05:00:30Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "高次谐波产生"]
+related: ["2608.15839", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.15839-strain-stabilized-altermagnetism-and-conductivity-anisotropy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,7 +163,12 @@ merged_from: ["wiki/papers/2608.15839.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.15839]]
 - [[arpes]]
+- [[dmft]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

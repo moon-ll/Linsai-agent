@@ -2,10 +2,13 @@
 title: "2026-2608_09244-multiscale-electronic-structure-of-moiré-superlattices-compu"
 type: "papers"
 created: "2026-08-29T09:43:18Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:27Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2608.09244-multiscale-electronic-structure-of-moiré-superlattices-compu.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # In-Loop Model Adaptation with Coupled Latent-Noise Guidance for High-Fidelity Subject-Driven Text-to-Image Generation
@@ -131,5 +134,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2606_24971-empirical-bayes-unfolding-of-γ-ray-spectra"
 type: "papers"
 created: "2026-09-25T10:53:05Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:08Z"
+tags: []
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2026-2606.24971-empirical-bayes-unfolding-of-γ-ray-spectra.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -63,5 +66,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

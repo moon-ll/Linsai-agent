@@ -2,9 +2,9 @@
 title: "2025-2509_08254-nonlinear-opto-magnetic-signature-of-d-wave-altermagnets"
 type: "papers"
 created: "2026-08-29T02:22:07Z"
-updated: "2026-09-25T15:42:56Z"
+updated: "2026-09-26T04:59:00Z"
 tags: []
-related: ["arpes"]
+related: ["2509.08254", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2025-2509.08254-nonlinear-opto-magnetic-signature-of-d-wave-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,5 +99,9 @@ merged_from: ["wiki/papers/2509.08254.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2509.08254]]
+- [[MnPS3]]
 - [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

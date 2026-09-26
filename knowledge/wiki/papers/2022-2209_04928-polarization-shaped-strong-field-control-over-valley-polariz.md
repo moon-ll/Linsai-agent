@@ -2,9 +2,9 @@
 title: "Polarization-Shaped Strong Field Control over Valley Polarization with Mid-IR Light — 论文精读笔记"
 type: "papers"
 created: "2026-09-12T04:50:49Z"
-updated: "2026-09-12T04:55:52Z"
+updated: "2026-09-26T04:58:01Z"
 tags: ["强场光学", "阿秒科学", "谷电子学", "过渡金属硫族化合物", "偏振整形", "中红外", "相干控制"]
-related: ["TMDC band structure control", "arpes", "attosecond valley dynamics", "key-transient-quantum-phase-optical-20260726", "mid-IR strong-field driving", "polarization-shaped driving", "valley polarization", "强场相干控制"]
+related: ["TMDC band structure control", "arpes", "attosecond valley dynamics", "key-transient-quantum-phase-optical-20260726", "mid-IR strong-field driving", "polarization-shaped driving", "valley polarization", "强场相干控制", "强场超快"]
 source_raw: "2022-2209.04928-polarization-shaped-strong-field-control-over-valley-polariz.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -95,4 +95,5 @@ review_status: "pending"
 - [[polarization-shaped driving]]
 - [[valley polarization]]
 - [[强场相干控制]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

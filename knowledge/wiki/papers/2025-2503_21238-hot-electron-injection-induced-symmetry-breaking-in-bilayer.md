@@ -2,13 +2,13 @@
 title: "Hot-electron-injection-induced symmetry breaking in bilayer MoS2 probed by second-harmonic generation"
 type: "papers"
 created: "2026-09-24T10:52:27Z"
-updated: "2026-09-24T10:52:27Z"
+updated: "2026-09-26T04:58:39Z"
 tags: ["SHG", "二次谐波产生", "双层MoS2", "热电子注入", "等离激元", "χ(2)非线性张量", "对称性破缺", "强场超快"]
-related: ["双层过渡金属硫族化合物", "场依赖非线性极化率", "对称性破缺探测", "等离激元热载流子"]
+related: ["general-mos2-20260905", "双层过渡金属硫族化合物", "场依赖非线性极化率", "对称性破缺探测", "强场超快", "等离激元热载流子"]
 source_raw: "2025-2503.21238-hot-electron-injection-induced-symmetry-breaking-in-bilayer.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -53,8 +53,10 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[双层过渡金属硫族化合物]]
 - [[场依赖非线性极化率]]
 - [[对称性破缺探测]]
+- [[强场超快]]
 - [[等离激元热载流子]]
 <!-- /linsai-wikilinks -->

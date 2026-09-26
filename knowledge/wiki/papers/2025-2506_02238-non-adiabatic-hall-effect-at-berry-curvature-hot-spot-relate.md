@@ -2,9 +2,9 @@
 title: "Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）"
 type: "papers"
 created: "2026-09-11T04:50:58Z"
-updated: "2026-09-25T15:44:26Z"
+updated: "2026-09-26T04:58:46Z"
 tags: ["Berry曲率", "非绝热动力学", "Hall效应", "Wilson loop", "Floquet-Bloch", "拓扑输运", "强场超快"]
-related: ["Berry曲率热点", "Floquet-Bloch Wilson loop有效性", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "Wilson loop非绝热修正", "绝热极限破缺", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "非绝热Hall电流"]
+related: ["2408.03105", "2506.02238", "2606.02238", "Berry曲率", "Berry曲率热点", "Floquet-Bloch Wilson loop有效性", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "Wilson loop非绝热修正", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "绝热极限破缺", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "非绝热Hall电流"]
 source_raw: "2025-2506.02238-non-adiabatic-hall-effect-at-berry-curvature-hot-spot-relate.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -138,10 +138,16 @@ Berry 相位自 1984 年由 Berry 提出后，已成为凝聚态物理的核心�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2408.03105]]
+- [[2506.02238]]
+- [[2606.02238]]
+- [[Berry曲率]]
 - [[Berry曲率热点]]
 - [[Floquet-Bloch Wilson loop有效性]]
 - [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
 - [[Wilson loop非绝热修正]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强场超快]]
 - [[绝热极限破缺]]
 - [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
 - [[非绝热Hall电流]]

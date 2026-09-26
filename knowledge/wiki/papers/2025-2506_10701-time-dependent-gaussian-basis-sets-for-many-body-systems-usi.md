@@ -2,9 +2,9 @@
 title: "2025-2506_10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi"
 type: "papers"
 created: "2026-09-25T10:50:28Z"
-updated: "2026-09-25T10:56:21Z"
+updated: "2026-09-26T04:58:48Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "高次谐波产生"]
 source_raw: "2025-2506.10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -65,5 +65,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

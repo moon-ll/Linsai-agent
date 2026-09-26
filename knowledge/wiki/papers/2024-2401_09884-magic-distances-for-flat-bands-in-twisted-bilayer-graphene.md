@@ -2,9 +2,9 @@
 title: "Magic distances for flat bands in twisted bilayer graphene"
 type: "papers"
 created: "2026-09-10T04:54:28Z"
-updated: "2026-09-25T15:53:52Z"
+updated: "2026-09-26T04:58:07Z"
 tags: ["twisted-bilayer-graphene", "magic-angle", "flat-bands", "TDDFT", "moiré", "强场超快", "equivalent-mapping", "moire", "strong-field-ultrafast", "deepxiv-论文库"]
-related: ["TDDFT-in-strong-field", "TDDFT复杂度", "arpes", "flat-band-dynamics", "general-moire-strong-field-probe-20260726", "magic-angle-TBG", "moire-strong-field-probe", "moiré平带强场响应", "pump-probe", "等效映射理论", "高次谐波产生"]
+related: ["2401.09884", "Magic distances in twisted bilayer graphene", "TDDFT-in-strong-field", "TDDFT复杂度", "arpes", "dmft", "flat-band-dynamics", "general-moire-strong-field-probe-20260726", "magic-angle-TBG", "moire-strong-field-probe", "moiré平带强场响应", "pump-probe", "强场超快", "等效映射理论", "高次谐波产生"]
 source_raw: "2024-2401.09884-magic-distances-for-flat-bands-in-twisted-bilayer-graphene.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -163,15 +163,19 @@ merged_from: ["wiki/papers/2024-2401_09884-magic-distances-in-twisted-bilayer-gr
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2401.09884]]
+- [[Magic distances in twisted bilayer graphene]]
 - [[TDDFT-in-strong-field]]
 - [[TDDFT复杂度]]
 - [[arpes]]
+- [[dmft]]
 - [[flat-band-dynamics]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[magic-angle-TBG]]
 - [[moire-strong-field-probe]]
 - [[moiré平带强场响应]]
 - [[pump-probe]]
+- [[强场超快]]
 - [[等效映射理论]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

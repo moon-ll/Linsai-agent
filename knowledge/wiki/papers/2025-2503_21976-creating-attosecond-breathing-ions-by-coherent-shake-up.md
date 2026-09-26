@@ -2,10 +2,13 @@
 title: "2025-2503_21976-creating-attosecond-breathing-ions-by-coherent-shake-up"
 type: "papers"
 created: "2026-09-25T21:45:38Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:39Z"
+tags: []
+related: ["固体高次谐波", "强场超快"]
 source_raw: "2025-2503.21976-creating-attosecond-breathing-ions-by-coherent-shake-up.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 阿秒脉冲相干 shake-up 产生"呼吸"离子：从头计算研究
@@ -74,5 +77,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

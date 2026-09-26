@@ -2,10 +2,13 @@
 title: "2025-2507_22584-quantum-siphoning-of-finely-spaced-interlayer-excitons-in-re"
 type: "papers"
 created: "2026-08-29T06:21:41Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:54Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2507.22584-quantum-siphoning-of-finely-spaced-interlayer-excitons-in-re.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 重构 MoSe₂/WSe₂ 异质结中细间距层间激子的量子虹吸效应
@@ -130,5 +133,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

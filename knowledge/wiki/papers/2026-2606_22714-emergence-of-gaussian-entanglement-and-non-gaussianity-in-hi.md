@@ -2,9 +2,9 @@
 title: "Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式"
 type: "papers"
 created: "2026-08-17T09:54:22Z"
-updated: "2026-09-25T15:54:06Z"
+updated: "2026-09-26T05:00:07Z"
 tags: ["BSV", "高次谐波", "高斯纠缠", "非高斯性", "XUV量子光源", "量子隐形传态", "强场超快", "量子光学", "亮压缩真空", "非经典光", "XUV光源", "双色场驱动"]
-related: ["Emergence of Gaussian entanglement and non-Gaussianity in high-harmonic generation driven by bright squeezed light", "FROG", "XUV相干性", "三步模型", "亮压缩真空", "光场量子态工程", "光波电子学", "协方差矩阵", "压缩态工程", "多模纠缠", "相位匹配", "量子强场物理", "量子纠缠", "非高斯态", "高斯态", "高次谐波产生"]
+related: ["2606.22714", "Emergence of Gaussian entanglement and non-Gaussianity in high-harmonic generation driven by bright squeezed light", "FROG", "XUV相干性", "三步模型", "亮压缩真空", "光场量子态工程", "光波电子学", "协方差矩阵", "压缩态工程", "多模纠缠", "相位匹配", "论文精读：亮压缩真空驱动高次谐波中的高斯纠缠与非高斯性涌现", "量子强场物理", "量子纠缠", "非高斯态", "高斯态", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.22714-emergence-of-gaussian-entanglement-and-non-gaussianity-in-hi.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -169,6 +169,7 @@ merged_from: ["wiki/papers/2026-2606_22714-emergence-of-gaussian-entanglement-an
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.22714]]
 - [[Emergence of Gaussian entanglement and non-Gaussianity in high-harmonic generation driven by bright squeezed light]]
 - [[FROG]]
 - [[XUV相干性]]
@@ -180,9 +181,11 @@ merged_from: ["wiki/papers/2026-2606_22714-emergence-of-gaussian-entanglement-an
 - [[压缩态工程]]
 - [[多模纠缠]]
 - [[相位匹配]]
+- [[论文精读：亮压缩真空驱动高次谐波中的高斯纠缠与非高斯性涌现]]
 - [[量子强场物理]]
 - [[量子纠缠]]
 - [[非高斯态]]
 - [[高斯态]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

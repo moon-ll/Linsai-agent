@@ -2,10 +2,13 @@
 title: "2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros"
 type: "papers"
 created: "2026-09-25T18:12:21Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:40Z"
+tags: []
+related: ["Transient High-Harmonic Generation from Solids: From Spectroscopy and Control to Programmable Emission", "general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "三步模型", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.20085-transient-high-harmonic-generation-from-solids-from-spectros.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Transient High-Harmonic Generation from Solids: From Spectroscopy and Control to Programmable Emission
@@ -84,5 +87,12 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Transient High-Harmonic Generation from Solids: From Spectroscopy and Control to Programmable Emission]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[三步模型]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

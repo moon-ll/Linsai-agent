@@ -2,9 +2,9 @@
 title: "Optical control of electrons in a Floquet topological insulator"
 type: "papers"
 created: "2026-09-11T04:51:55Z"
-updated: "2026-09-12T04:56:03Z"
+updated: "2026-09-26T05:00:42Z"
 tags: ["Floquet拓扑", "圆偏振驱动", "石墨烯", "全光反常Hall效应", "谷极化", "强场超快", "瞬时量子相"]
-related: ["Floquet拓扑绝缘体", "arpes", "key-transient-quantum-phase-optical-20260726", "反常Hall效应", "圆偏振飞秒驱动", "拓扑绝缘体", "瞬时拓扑相", "谷电子学"]
+related: ["Floquet拓扑绝缘体", "arpes", "key-transient-quantum-phase-optical-20260726", "反常Hall效应", "圆偏振飞秒驱动", "强场超快", "拓扑绝缘体", "瞬时拓扑相", "谷电子学"]
 source_raw: "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,6 +73,7 @@ review_status: "pending"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[反常Hall效应]]
 - [[圆偏振飞秒驱动]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 - [[瞬时拓扑相]]
 - [[谷电子学]]

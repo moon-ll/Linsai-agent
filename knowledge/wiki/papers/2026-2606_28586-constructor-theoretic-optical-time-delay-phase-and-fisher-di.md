@@ -2,9 +2,9 @@
 title: "2026-2606_28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di"
 type: "papers"
 created: "2026-09-20T04:53:01Z"
-updated: "2026-09-25T15:43:49Z"
+updated: "2026-09-26T05:00:09Z"
 tags: []
-related: ["FROG", "general-quantum-geometry-inversion-20260726", "阿秒条纹相机"]
+related: ["2606.28586", "FROG", "general-quantum-geometry-inversion-20260726", "强场超快", "阿秒条纹相机"]
 source_raw: "2026-2606.28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -116,7 +116,9 @@ I have comprehensive material. Now I'll produce the structured research notes in
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.28586]]
 - [[FROG]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

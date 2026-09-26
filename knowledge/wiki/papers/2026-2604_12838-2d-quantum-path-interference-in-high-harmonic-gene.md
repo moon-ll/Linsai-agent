@@ -2,9 +2,9 @@
 title: "高度双色场驱动的二维量子路径干涉（2D-QPI）HHG —— arXiv:2604.12838 精读"
 type: "papers"
 created: "2026-08-15T19:20:54Z"
-updated: "2026-09-25T15:54:04Z"
+updated: "2026-09-26T04:59:48Z"
 tags: ["高次谐波", "双色场", "量子路径干涉", "阿秒电子动力学", "强场物理", "论文精读"]
-related: ["动力学对称性", "强场近似(SFA)", "正交偏振双色场", "相位匹配", "量子轨道/鞍点理论", "高次谐波产生"]
+related: ["2604.12838", "general-quantum-geometry-inversion-20260726", "动力学对称性", "强场近似(SFA)", "正交偏振双色场", "相位匹配", "量子几何反演", "量子轨道/鞍点理论", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.12838-2d-quantum-path-interference-in-high-harmonic-gene.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -114,10 +114,14 @@ HHG 产生阿秒 XUV 脉冲，其亚周期时域结构由驱动激光场决定�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.12838]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[动力学对称性]]
 - [[强场近似(SFA)]]
 - [[正交偏振双色场]]
 - [[相位匹配]]
+- [[量子几何反演]]
 - [[量子轨道/鞍点理论]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Floquet odd-parity collinear magnets"
 type: "papers"
 created: "2026-09-11T10:50:35Z"
-updated: "2026-09-12T04:55:56Z"
+updated: "2026-09-26T04:58:56Z"
 tags: ["Floquet工程", "odd-parity磁性", "圆偏振光驱动", "反铁磁", "自旋劈裂", "强场超快"]
-related: ["Floquet工程", "MnPS3-Rashba体系", "arpes", "odd-parity超导类比", "反铁磁超快磁学", "圆偏振光诱导自旋劈裂"]
+related: ["Floquet工程", "MnPS3", "MnPS3-Rashba体系", "arpes", "general-berry-mnps3-rashba-20260816", "odd-parity超导类比", "反铁磁超快磁学", "圆偏振光诱导自旋劈裂", "强场超快"]
 source_raw: "2025-2508.02542-floquet-odd-parity-collinear-magnets.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -63,9 +63,12 @@ review_status: "pending"
 ## 关联概念
 
 - [[Floquet工程]]
+- [[MnPS3]]
 - [[MnPS3-Rashba体系]]
 - [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[odd-parity超导类比]]
 - [[反铁磁超快磁学]]
 - [[圆偏振光诱导自旋劈裂]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

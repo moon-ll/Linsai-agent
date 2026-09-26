@@ -2,9 +2,9 @@
 title: "2024-2504_09861-high-harmonic-spectroscopy-of-layer-pseudospin-and-berry-cur"
 type: "papers"
 created: "2026-08-29T07:10:07Z"
-updated: "2026-08-29T10:53:38Z"
+updated: "2026-09-26T04:58:27Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["强场超快", "高次谐波产生"]
 source_raw: "2024-2504.09861-high-harmonic-spectroscopy-of-layer-pseudospin-and-berry-cur.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,5 +91,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

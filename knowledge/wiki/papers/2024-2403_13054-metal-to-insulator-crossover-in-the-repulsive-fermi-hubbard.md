@@ -2,9 +2,9 @@
 title: "2024-2403_13054-metal-to-insulator-crossover-in-the-repulsive-fermi-hubbard"
 type: "papers"
 created: "2026-09-20T10:51:39Z"
-updated: "2026-09-20T10:57:04Z"
+updated: "2026-09-26T04:58:10Z"
 tags: []
-related: ["pump-probe"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "pump-probe"]
 source_raw: "2024-2403.13054-metal-to-insulator-crossover-in-the-repulsive-fermi-hubbard.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,5 +64,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[pump-probe]]
 <!-- /linsai-wikilinks -->

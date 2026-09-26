@@ -2,9 +2,9 @@
 title: "Wilson loops, symmetries, and selective bulk-boundary correspondence in higher-order topological insulators"
 type: "papers"
 created: "2026-09-11T04:51:38Z"
-updated: "2026-09-12T10:56:05Z"
+updated: "2026-09-26T04:59:12Z"
 tags: ["高阶拓扑绝缘体", "Wilson loop", "Floquet系统", "bulk-boundary对应", "对称性滤波", "瞬态拓扑相"]
-related: ["Floquet topological phase", "arpes", "mirror-filtered Wilson loop invariant", "periodic Wilson line", "pump-probe", "transient topological phase", "强场驱动拓扑相变", "拓扑绝缘体"]
+related: ["Floquet topological phase", "arpes", "mirror-filtered Wilson loop invariant", "periodic Wilson line", "pump-probe", "transient topological phase", "强场超快", "强场驱动拓扑相变", "拓扑绝缘体"]
 source_raw: "2025-2511.23471-wilson-loops-symmetries-and-selective-bulk-boundary-correspo.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -56,6 +56,7 @@ review_status: "pending"
 - [[periodic Wilson line]]
 - [[pump-probe]]
 - [[transient topological phase]]
+- [[强场超快]]
 - [[强场驱动拓扑相变]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

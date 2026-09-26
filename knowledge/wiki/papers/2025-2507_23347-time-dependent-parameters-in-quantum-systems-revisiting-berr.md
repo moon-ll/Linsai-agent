@@ -2,9 +2,9 @@
 title: "含时参数量子系统：重新审视Berry相位、曲率与规范联络"
 type: "papers"
 created: "2026-09-11T04:50:41Z"
-updated: "2026-09-11T04:53:45Z"
+updated: "2026-09-26T04:58:55Z"
 tags: ["Berry相位", "几何相位", "绝热演化", "规范场论", "强场超快", "瞬态量子相"]
-related: ["Berry-Maxwell方程", "Berry曲率", "Berry相位", "key-transient-quantum-phase-optical-20260726", "强场电离", "非绝热几何相位", "高次谐波产生"]
+related: ["Berry-Maxwell方程", "Berry曲率", "Berry相位", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "非绝热几何相位", "高次谐波产生"]
 source_raw: "2025-2507.23347-time-dependent-parameters-in-quantum-systems-revisiting-berr.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -60,6 +60,7 @@ review_status: "pending"
 - [[Berry相位]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场电离]]
+- [[强场超快]]
 - [[非绝热几何相位]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Semiconductor Bloch equations in Wannier gauge with well-behaved dephasing"
 type: "papers"
 created: "2026-09-06T12:06:19Z"
-updated: "2026-09-06T12:07:15Z"
+updated: "2026-09-26T04:58:57Z"
 tags: ["半导体Bloch方程", "Wannier表象", "退相干", "强场超快", "能带交叉", "deepxiv-论文库"]
-related: ["2508.07869", "Wannier规范", "general-quantum-geometry-inversion-20260726", "半导体Bloch方程", "载流子分布", "退相干算符"]
+related: ["2508.07869", "Wannier规范", "general-quantum-geometry-inversion-20260726", "半导体Bloch方程", "强场超快", "载流子分布", "退相干算符", "量子几何反演"]
 source_raw: "2025-2508.07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -66,6 +66,8 @@ review_status: "pending"
 - [[Wannier规范]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[半导体Bloch方程]]
+- [[强场超快]]
 - [[载流子分布]]
 - [[退相干算符]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

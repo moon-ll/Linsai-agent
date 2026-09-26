@@ -2,9 +2,9 @@
 title: "2026-2508_09364-the-interplay-between-high-harmonic-generation-and"
 type: "papers"
 created: "2026-08-29T18:01:22Z"
-updated: "2026-09-25T15:42:51Z"
+updated: "2026-09-26T04:59:29Z"
 tags: []
-related: ["固体高次谐波", "高次谐波产生"]
+related: ["2508.09364", "交变磁体", "固体高次谐波", "强场超快", "高次谐波产生"]
 source_raw: "2026-2508.09364-the-interplay-between-high-harmonic-generation-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -313,6 +313,9 @@ Gap: 固体 HHG 实验中普遍伴随的 ~390 nm 发射常被当作 bandgap fluo
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.09364]]
+- [[交变磁体]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har"
 type: "papers"
 created: "2026-08-29T17:10:45Z"
-updated: "2026-09-25T15:43:52Z"
+updated: "2026-09-26T05:00:17Z"
 tags: []
-related: ["Krausz", "Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer", "pump-probe", "三步模型", "固体高次谐波", "相位匹配"]
+related: ["2607.16477", "Berry曲率", "Krausz", "Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "三步模型", "固体高次谐波", "相位匹配"]
 source_raw: "2026-2607.16477-measuring-the-dipole-phase-of-bloch-trajectory-har.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,8 +150,11 @@ Gap: 固体 HHG 中偶极相位(dipole phase)的强度依赖性是连接微观�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.16477]]
+- [[Berry曲率]]
 - [[Krausz]]
 - [[Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[pump-probe]]
 - [[三步模型]]
 - [[固体高次谐波]]

@@ -2,9 +2,9 @@
 title: "2024-2401_12514-understanding-the-nature-of-the-magnetic-coupling-in-transit"
 type: "papers"
 created: "2026-09-20T12:04:37Z"
-updated: "2026-09-20T12:06:14Z"
+updated: "2026-09-26T04:58:07Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "拓扑绝缘体"]
 source_raw: "2024-2401.12514-understanding-the-nature-of-the-magnetic-coupling-in-transit.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,5 +64,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

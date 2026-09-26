@@ -2,10 +2,13 @@
 title: "2025-2503_20161-giant-second-harmonic-generation-from-3r-mos2-metasurfaces"
 type: "papers"
 created: "2026-09-25T21:48:18Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:39Z"
+tags: []
+related: ["Giant Second Harmonic Generation from 3R-MoS2 Metasurfaces", "general-mos2-20260905", "强场超快"]
 source_raw: "2025-2503.20161-giant-second-harmonic-generation-from-3r-mos2-metasurfaces.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Giant Second Harmonic Generation from 3R-MoS2 Metasurfaces
@@ -63,5 +66,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Giant Second Harmonic Generation from 3R-MoS2 Metasurfaces]]
+- [[general-mos2-20260905]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

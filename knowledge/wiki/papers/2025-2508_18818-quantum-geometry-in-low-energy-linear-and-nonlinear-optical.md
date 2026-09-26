@@ -2,9 +2,9 @@
 title: "2025-2508_18818-quantum-geometry-in-low-energy-linear-and-nonlinear-optical"
 type: "papers"
 created: "2026-08-29T02:56:12Z"
-updated: "2026-09-25T15:42:54Z"
+updated: "2026-09-26T04:58:59Z"
 tags: []
-related: ["arpes", "general-berry-mnps3-rashba-20260816", "pump-probe"]
+related: ["2508.18818", "Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体"]
 source_raw: "2025-2508.18818-quantum-geometry-in-low-energy-linear-and-nonlinear-optical.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -161,7 +161,11 @@ merged_from: ["wiki/papers/2508.18818.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.18818]]
+- [[Berry曲率]]
+- [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

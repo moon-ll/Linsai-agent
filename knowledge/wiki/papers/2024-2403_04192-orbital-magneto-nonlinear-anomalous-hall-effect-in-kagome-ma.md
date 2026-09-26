@@ -2,10 +2,13 @@
 title: "2024-2403_04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma"
 type: "papers"
 created: "2026-09-25T21:05:17Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:58:09Z"
+tags: []
+related: ["general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2024-2403.04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Orbital Magneto-Nonlinear Anomalous Hall Effect in Kagome Magnet Fe3Sn2
@@ -69,5 +72,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

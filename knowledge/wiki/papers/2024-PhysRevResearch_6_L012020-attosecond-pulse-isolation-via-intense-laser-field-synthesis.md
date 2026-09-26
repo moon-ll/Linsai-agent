@@ -2,9 +2,9 @@
 title: "2024-PhysRevResearch_6_L012020-attosecond-pulse-isolation-via-intense-laser-field-synthesis"
 type: "papers"
 created: "2026-09-18T10:58:00Z"
-updated: "2026-09-18T11:05:22Z"
+updated: "2026-09-26T04:58:28Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "相位匹配", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-PhysRevResearch.6.L012020-attosecond-pulse-isolation-via-intense-laser-field-synthesis.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -65,6 +65,7 @@ digest_level: "abstract"
 
 - [[general-quantum-geometry-inversion-20260726]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

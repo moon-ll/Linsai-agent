@@ -2,9 +2,9 @@
 title: "Attosecond absorption and reflection spectroscopy of solids（固体阿秒吸收与反射光谱）"
 type: "papers"
 created: "2026-09-17T10:54:16Z"
-updated: "2026-09-17T10:54:50Z"
+updated: "2026-09-26T04:58:29Z"
 tags: ["阿秒光谱", "瞬态吸收", "固体强场", "综述", "载流子动力学", "深紫外-极紫外"]
-related: ["attosecond transient absorption spectroscopy", "exciton dissociation on sub-cycle timescale", "lattice response in dielectrics", "solid-state carrier dynamics", "transient quantum phase optics", "高次谐波产生"]
+related: ["attosecond transient absorption spectroscopy", "exciton dissociation on sub-cycle timescale", "lattice response in dielectrics", "solid-state carrier dynamics", "transient quantum phase optics", "强场超快", "高次谐波产生"]
 source_raw: "2024-doi-10-1063-5-0176656-attosecond-absorption-and-reflection-spectroscopy-of-solids.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -62,5 +62,6 @@ review_status: "pending"
 - [[lattice response in dielectrics]]
 - [[solid-state carrier dynamics]]
 - [[transient quantum phase optics]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

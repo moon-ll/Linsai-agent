@@ -2,9 +2,9 @@
 title: "2025-2509_08370-terahertz-nonlinear-response-in-cuprate-superconductors-and"
 type: "papers"
 created: "2026-09-18T05:01:54Z"
-updated: "2026-09-18T05:03:47Z"
+updated: "2026-09-26T04:59:00Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2025-2509.08370-terahertz-nonlinear-response-in-cuprate-superconductors-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -67,4 +67,5 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Direct observation of altermagnetic band splitting in CrSb thin films"
 type: "papers"
 created: "2026-09-15T04:53:37Z"
-updated: "2026-09-15T04:55:52Z"
+updated: "2026-09-26T04:58:30Z"
 tags: ["altern-magnetism", "ARPES", "soft-X-ray", "CrSb", "thin-film", "spintronics"]
-related: ["altern-magnetism", "arpes", "spin-selective band structure", "strong-field coherent control", "time-resolved ARPES"]
+related: ["altern-magnetism", "arpes", "spin-selective band structure", "strong-field coherent control", "time-resolved ARPES", "强场超快"]
 source_raw: "2024-s41467-024-46476-5-direct-observation-of-altermagnetic-band-splitting-in-crsb-t.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -60,4 +60,5 @@ review_status: "pending"
 - [[spin-selective band structure]]
 - [[strong-field coherent control]]
 - [[time-resolved ARPES]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

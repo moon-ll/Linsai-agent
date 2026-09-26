@@ -2,9 +2,9 @@
 title: "2026-2606_21125-salmon-2-3-implementation-of-divide-and-conquer-gr"
 type: "papers"
 created: "2026-08-29T17:02:41Z"
-updated: "2026-08-30T04:54:00Z"
+updated: "2026-09-26T05:00:06Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["强场超快", "高次谐波产生"]
 source_raw: "2026-2606.21125-salmon-2-3-implementation-of-divide-and-conquer-gr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,5 +79,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

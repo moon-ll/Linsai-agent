@@ -2,9 +2,9 @@
 title: "2025-2505_01188-multi-moire-networks-in-engineered-lateral-hetero-bilayers-p"
 type: "papers"
 created: "2026-08-29T07:48:52Z"
-updated: "2026-09-12T04:55:54Z"
+updated: "2026-09-26T04:58:43Z"
 tags: []
-related: ["Multi Moire Networks in Engineered Lateral Hetero-Bilayers: Programmable Phononic Reconfiguration and Second Harmonic Generation", "arpes", "相位匹配"]
+related: ["Multi Moire Networks in Engineered Lateral Hetero-Bilayers: Programmable Phononic Reconfiguration and Second Harmonic Generation", "arpes", "强场超快", "相位匹配"]
 source_raw: "2025-2505.01188-multi-moire-networks-in-engineered-lateral-hetero-bilayers-p.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,5 +66,6 @@ digest_level: "fulltext"
 
 - [[Multi Moire Networks in Engineered Lateral Hetero-Bilayers: Programmable Phononic Reconfiguration and Second Harmonic Generation]]
 - [[arpes]]
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

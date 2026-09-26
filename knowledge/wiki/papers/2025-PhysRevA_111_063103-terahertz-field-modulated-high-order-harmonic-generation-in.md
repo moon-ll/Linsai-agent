@@ -2,9 +2,9 @@
 title: "THz场调制单层MoS2高次谐波生成——论文精读笔记"
 type: "papers"
 created: "2026-09-24T10:53:23Z"
-updated: "2026-09-24T10:55:03Z"
+updated: "2026-09-26T04:59:19Z"
 tags: ["高次谐波", "太赫兹场调制", "单层MoS2", "亚周期干涉", "偶极相位", "强场超快", "固体HHG"]
-related: ["THz时域光谱", "二维材料HHG", "亚周期干涉模型", "偶极相位调控", "相位匹配", "高次谐波生成(HHG)"]
+related: ["THz时域光谱", "二维材料HHG", "亚周期干涉模型", "偶极相位调控", "强场超快", "相位匹配", "高次谐波生成(HHG)"]
 source_raw: "2025-PhysRevA.111.063103-terahertz-field-modulated-high-order-harmonic-generation-in.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -63,6 +63,7 @@ review_status: "pending"
 - [[二维材料HHG]]
 - [[亚周期干涉模型]]
 - [[偶极相位调控]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波生成(HHG)]]
 <!-- /linsai-wikilinks -->

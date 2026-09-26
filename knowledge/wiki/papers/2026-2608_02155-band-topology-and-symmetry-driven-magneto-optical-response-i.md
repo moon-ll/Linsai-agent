@@ -2,9 +2,9 @@
 title: "论文精读：二维d波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应（Bagheri, Autieri, Brzezicki, 2026）"
 type: "papers"
 created: "2026-08-27T04:51:54Z"
-updated: "2026-09-25T15:54:06Z"
+updated: "2026-09-26T05:00:24Z"
 tags: ["交磁体", "交变磁体", "磁光响应", "交错自旋轨道耦合", "能带拓扑", "二维材料", "d波自旋劈裂", "对称性分析", "论文精读"]
-related: ["Berry曲率", "MnPS3", "Rashba效应", "克尔效应", "反常霍尔效应", "反铁磁超快动力学", "法拉第旋转"]
+related: ["Berry曲率", "MnPS3", "Rashba效应", "克尔效应", "反常霍尔效应", "反铁磁超快动力学", "强场超快", "法拉第旋转"]
 source_raw: "2026-2608.02155-band-topology-and-symmetry-driven-magneto-optical-response-i.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -38,5 +38,6 @@ review_status: "pending"
 - [[克尔效应]]
 - [[反常霍尔效应]]
 - [[反铁磁超快动力学]]
+- [[强场超快]]
 - [[法拉第旋转]]
 <!-- /linsai-wikilinks -->

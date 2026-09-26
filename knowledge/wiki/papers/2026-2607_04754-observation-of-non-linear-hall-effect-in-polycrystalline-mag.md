@@ -2,13 +2,13 @@
 title: "Observation of Non-linear Hall Effect in Polycrystalline Magnetic Multilayers"
 type: "papers"
 created: "2026-09-21T10:50:01Z"
-updated: "2026-09-21T10:50:01Z"
+updated: "2026-09-26T05:00:12Z"
 tags: ["nonlinear-hall", "berry-curvature-dipole", "magnetic-multilayer", "polycrystalline", "sputtered-thin-film", "second-harmonic-transport"]
-related: ["MnPS3", "Rashba-effect", "berry-curvature-dipole", "magnetic-multilayer", "nonlinear-hall-effect", "ultrafast-spin-current"]
+related: ["MnPS3", "Rashba-effect", "berry-curvature-dipole", "general-berry-mnps3-rashba-20260816", "magnetic-multilayer", "nonlinear-hall-effect", "ultrafast-spin-current", "强场超快"]
 source_raw: "2026-2607.04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -73,7 +73,9 @@ review_status: "pending"
 - [[MnPS3]]
 - [[Rashba-effect]]
 - [[berry-curvature-dipole]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[magnetic-multilayer]]
 - [[nonlinear-hall-effect]]
 - [[ultrafast-spin-current]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-s41535-025-00784-1-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear"
 type: "papers"
 created: "2026-09-25T21:02:03Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:22Z"
+tags: []
+related: ["arpes", "强场超快"]
 source_raw: "2025-s41535-025-00784-1-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -63,5 +66,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

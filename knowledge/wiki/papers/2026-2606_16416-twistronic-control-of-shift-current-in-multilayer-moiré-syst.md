@@ -2,9 +2,9 @@
 title: "2026-2606_16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst"
 type: "papers"
 created: "2026-08-29T07:36:46Z"
-updated: "2026-09-25T15:43:45Z"
+updated: "2026-09-26T05:00:05Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["2606.16416", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2606.16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,5 +142,7 @@ merged_from: ["wiki/papers/2606.16416.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.16416]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

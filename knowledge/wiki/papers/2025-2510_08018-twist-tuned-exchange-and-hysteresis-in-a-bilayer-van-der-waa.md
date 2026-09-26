@@ -2,10 +2,13 @@
 title: "2025-2510_08018-twist-tuned-exchange-and-hysteresis-in-a-bilayer-van-der-waa"
 type: "papers"
 created: "2026-09-25T19:58:06Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:05Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2510.08018-twist-tuned-exchange-and-hysteresis-in-a-bilayer-van-der-waa.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Twist-tuned exchange and hysteresis in a bilayer van der Waals magnet——扭曲双层 CrSBr 中的可调层间交换与磁滞（林赛视角深度笔记）
@@ -81,5 +84,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

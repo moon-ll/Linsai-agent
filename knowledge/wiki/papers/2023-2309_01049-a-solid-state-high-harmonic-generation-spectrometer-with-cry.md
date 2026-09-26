@@ -2,9 +2,9 @@
 title: "2023-2309_01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry"
 type: "papers"
 created: "2026-08-29T08:43:39Z"
-updated: "2026-09-12T10:56:02Z"
+updated: "2026-09-26T04:58:04Z"
 tags: []
-related: ["pump-probe", "三步模型", "固体高次谐波", "拓扑绝缘体"]
+related: ["pump-probe", "三步模型", "固体高次谐波", "强场超快", "拓扑绝缘体"]
 source_raw: "2023-2309.01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -190,5 +190,6 @@ $$E_g(T) = E_g(0\ \text{K}) - \frac{\alpha T^2}{T + \beta}$$
 - [[pump-probe]]
 - [[三步模型]]
 - [[固体高次谐波]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

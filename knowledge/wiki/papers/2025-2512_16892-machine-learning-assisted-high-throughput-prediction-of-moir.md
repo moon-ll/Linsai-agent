@@ -2,9 +2,9 @@
 title: "2025-2512_16892-machine-learning-assisted-high-throughput-prediction-of-moir"
 type: "papers"
 created: "2026-08-29T06:52:26Z"
-updated: "2026-09-25T15:43:12Z"
+updated: "2026-09-26T04:59:16Z"
 tags: []
-related: ["arpes", "general-moire-strong-field-probe-20260726"]
+related: ["2512.16892", "arpes", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2512.16892-machine-learning-assisted-high-throughput-prediction-of-moir.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,6 +121,8 @@ merged_from: ["wiki/papers/2512.16892.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.16892]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

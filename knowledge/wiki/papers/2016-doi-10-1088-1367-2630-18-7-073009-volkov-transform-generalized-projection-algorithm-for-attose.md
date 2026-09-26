@@ -2,9 +2,9 @@
 title: "VTGPA：含偶极跃迁矩阵元的阿秒脉冲表征广义投影算法"
 type: "papers"
 created: "2026-09-23T04:56:44Z"
-updated: "2026-09-23T04:57:02Z"
+updated: "2026-09-26T04:57:55Z"
 tags: ["阿秒脉冲表征", "FROG-CRAB", "VTGPA", "Volkov变换", "偶极跃迁矩阵元", "中心动量近似", "强场电离"]
-related: ["FROG", "FROG-CRAB retrieval", "attosecond streaking", "photoelectron momentum distribution", "strong-field ionization"]
+related: ["FROG", "FROG-CRAB retrieval", "attosecond streaking", "general-attosecond-streaking-20260822", "photoelectron momentum distribution", "strong-field ionization"]
 source_raw: "2016-doi-10-1088-1367-2630-18-7-073009-volkov-transform-generalized-projection-algorithm-for-attose.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -55,6 +55,7 @@ Keathley 等人在 2016 年这篇 *NJP* 文章里要解决的是一个我在日�
 - [[FROG]]
 - [[FROG-CRAB retrieval]]
 - [[attosecond streaking]]
+- [[general-attosecond-streaking-20260822]]
 - [[photoelectron momentum distribution]]
 - [[strong-field ionization]]
 <!-- /linsai-wikilinks -->

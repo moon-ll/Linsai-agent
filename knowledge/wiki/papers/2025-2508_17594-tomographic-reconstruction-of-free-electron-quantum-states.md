@@ -2,9 +2,9 @@
 title: "2025-2508_17594-tomographic-reconstruction-of-free-electron-quantum-states"
 type: "papers"
 created: "2026-08-29T09:16:15Z"
-updated: "2026-09-25T15:42:53Z"
+updated: "2026-09-26T04:58:59Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "固体高次谐波"]
+related: ["2508.17594", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波"]
 source_raw: "2025-2508.17594-tomographic-reconstruction-of-free-electron-quantum-states.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -118,6 +118,8 @@ merged_from: ["wiki/papers/2508.17594.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.17594]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

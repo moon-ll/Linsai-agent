@@ -2,9 +2,9 @@
 title: "2D材料中的非线性光学：从经典到量子（Gu & Zhou 2024 综述）"
 type: "papers"
 created: "2026-09-14T04:51:31Z"
-updated: "2026-09-18T05:03:45Z"
+updated: "2026-09-26T04:58:24Z"
 tags: ["2D材料", "非线性光学", "综述", "莫尔物理", "量子光学", "强场超快"]
-related: ["HHG in 2D", "general-moire-strong-field-probe-20260726", "二次谐波产生", "对称性工程", "少光子非线性", "莫尔超晶格"]
+related: ["HHG in 2D", "general-moire-strong-field-probe-20260726", "二次谐波产生", "对称性工程", "少光子非线性", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2411.12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -70,5 +70,6 @@ review_status: "pending"
 - [[二次谐波产生]]
 - [[对称性工程]]
 - [[少光子非线性]]
+- [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

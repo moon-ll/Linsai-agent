@@ -2,9 +2,9 @@
 title: "2026-2603_20849-breakdown-of-topological-inheritance-and-twist-induced-quant"
 type: "papers"
 created: "2026-08-30T08:28:15Z"
-updated: "2026-09-25T15:43:25Z"
+updated: "2026-09-26T04:59:43Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["2603.20849", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2603.20849-breakdown-of-topological-inheritance-and-twist-induced-quant.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -187,5 +187,7 @@ $$H = H^{(t)}_{0, \theta_c/2} + H^{(b)}_{0, -\theta_c/2} + t_z \sum_{\alpha\in t
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.20849]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2403_03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe"
 type: "papers"
 created: "2026-08-29T08:23:30Z"
-updated: "2026-09-25T15:41:59Z"
+updated: "2026-09-26T04:58:09Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "相位匹配", "高次谐波产生"]
+related: ["2403.03620", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-2403.03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,7 +146,9 @@ $$M(x', \tau) = \sum_{i=1}^{N_\lambda} (p_i \ast r_i^*) e^{-i2\pi c\tau/\lambda_
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2403.03620]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

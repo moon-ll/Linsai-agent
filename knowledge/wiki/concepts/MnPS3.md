@@ -2,12 +2,13 @@
 title: "MnPS3"
 type: "concepts"
 created: "2026-09-25T15:51:19Z"
-updated: "2026-09-25T15:51:19Z"
+updated: "2026-09-26T05:03:10Z"
 tags: ["MnPS3", "二维磁性", "MPX3"]
-related: ["Berry曲率"]
+related: ["Berry曲率", "交变磁体"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
+aliases: ["MnPS 3", "MnPS₃", "磷酸锰"]
 ---
 
 # MnPS₃（三硫磷化锰）
@@ -22,4 +23,5 @@ berry-mnps3-rashba 课题的靶向材料（Rashba 型自旋劈裂与 Berry 曲�
 ## 关联概念
 
 - [[Berry曲率]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2609_01969-observation-of-g-wave-altermagnetic-multipole"
 type: "papers"
 created: "2026-09-25T18:42:03Z"
-growth_stage: "seedling"
+updated: "2026-09-26T05:00:37Z"
+tags: []
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2026-2609.01969-observation-of-g-wave-altermagnetic-multipole.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Observation of g-wave altermagnetic multipole —— CrSb 中 g 波交变磁多极子的实空间直接成像
@@ -73,5 +76,10 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

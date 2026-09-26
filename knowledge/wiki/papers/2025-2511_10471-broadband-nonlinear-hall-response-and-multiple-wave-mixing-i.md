@@ -2,9 +2,9 @@
 title: "2025-2511_10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i"
 type: "papers"
 created: "2026-08-29T05:33:34Z"
-updated: "2026-09-25T15:43:06Z"
+updated: "2026-09-26T04:59:10Z"
 tags: []
-related: ["arpes"]
+related: ["2511.10471", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2025-2511.10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -225,5 +225,9 @@ arXiv:2511.10471 | https://arxiv.org/abs/2511.10471
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.10471]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

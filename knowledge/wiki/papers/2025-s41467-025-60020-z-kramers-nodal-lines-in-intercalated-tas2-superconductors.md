@@ -2,9 +2,9 @@
 title: "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors"
 type: "papers"
 created: "2026-09-20T04:51:12Z"
-updated: "2026-09-20T04:56:48Z"
+updated: "2026-09-26T04:59:21Z"
 tags: []
-related: ["arpes"]
+related: ["Berry曲率", "arpes", "强场超快"]
 source_raw: "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,5 +66,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

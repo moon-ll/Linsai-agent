@@ -2,9 +2,9 @@
 title: "Artificial Intelligence in Spectroscopy: Advancing Chemistry from Prediction to Generation and Beyond"
 type: "papers"
 created: "2026-09-09T04:54:40Z"
-updated: "2026-09-10T04:56:33Z"
+updated: "2026-09-26T04:58:35Z"
 tags: ["AI/ML", "光谱学", "强场超快", "反向设计", "分子生成"]
-related: ["AI驱动光谱分析", "key-transient-quantum-phase-optical-20260726", "反向光谱推断", "强场超快光谱学", "瞬态量子相位光学"]
+related: ["AI驱动光谱分析", "key-transient-quantum-phase-optical-20260726", "反向光谱推断", "强场超快", "强场超快光谱学", "瞬态量子相位光学"]
 source_raw: "2025-2502.09897-artificial-intelligence-in-spectroscopy-advancing-chemistry.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -64,6 +64,7 @@ review_status: "pending"
 - [[AI驱动光谱分析]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[反向光谱推断]]
+- [[强场超快]]
 - [[强场超快光谱学]]
 - [[瞬态量子相位光学]]
 <!-- /linsai-wikilinks -->

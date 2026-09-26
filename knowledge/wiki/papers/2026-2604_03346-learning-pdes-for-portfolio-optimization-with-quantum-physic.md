@@ -2,10 +2,13 @@
 title: "2026-2604_03346-learning-pdes-for-portfolio-optimization-with-quantum-physic"
 type: "papers"
 created: "2026-09-25T21:18:05Z"
-growth_stage: "seedling"
+updated: "2026-09-26T04:59:45Z"
+tags: []
+related: ["general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2026-2604.03346-learning-pdes-for-portfolio-optimization-with-quantum-physic.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Learning PDEs for Portfolio Optimization with Quantum Physics-Informed Neural Networks：量子张量分解 PINN 求解 Merton HJB 方程
@@ -75,5 +78,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->
