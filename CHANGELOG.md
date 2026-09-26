@@ -1,5 +1,21 @@
 # 变更记录
 
+## v7.0.1 - 2026-09-26 三大产出资产定位确立 + skill 架构文档全量更新
+
+用户裁决（2026-09-26）：项目产出为三大可复用用户资产——技能库（可服务
+其它类似项目开发）/ 知识库（经过验证的知识积累）/ 课题库（核心产出）；
+可复用的流程/操作优先封装成 skill，基于 skill 进行全链路优化。
+
+- AGENTS.md：项目概述新增"项目三大产出"节（三资产表 + 三库关系 +
+  skill 扩展原则）
+- skills/README.md：重写为技能库总览（两类技能：管线 .hermes/skills/ +
+  会话 skills/；SKILL.md 双格式规范；激活机制；新增技能准入清单）
+- docs/ARCHITECTURE.md：新增 §1.1 skill 层（三层分工/skill_loader/
+  trusted 目录/5 技能/真相源收敛）
+- docs/PROJECT-STRUCTURE.md：目录树补 .hermes/、skills/ 改会话技能库、
+  新增三大产出资产节
+- README.md：新增"项目产出"节（用户向三资产表 + 三库关系）
+
 ## v7.0.2 - 2026-09-26 PDF 全文资产移出 git（用户裁决：文献 PDF 本地已有）
 
 - `git rm -r --cached knowledge/raw/pdfs/`（2075 项：1050 PDF + 1024

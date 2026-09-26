@@ -1,5 +1,5 @@
 > 本文件由 AGENTS.md 的架构说明一节拆分而来，供快速查阅。
-> 最后更新：2026-09-26（v7.0.1，覆盖至 v7.0.0 skill 架构 + v6.10.55 计量账本；本次新增：skill 资产层（§1/§4）、评审团 panel_review（§5）、知识库图谱治理（§3.1/§5），修正 §7/§8 章节乱序）
+> 最后更新：2026-09-26（v7.0.1，覆盖至 v7.0.0 skill 架构 + v6.10.55 计量账本；本次新增：skill 资产层（§1.1/§4）、评审团 panel_review（§5）、知识库图谱治理（§3.1/§5），修正 §7/§8 章节乱序）
 
 ## 架构说明
 
@@ -14,6 +14,32 @@
 | **Web 路由 Mixin** | `web_routes_*.py` | 仅被 `web_server.py` 聚合器导入。 |
 
 **研究管线模块禁止导入**：`session_manager`、`copilot_engine`、`context_builder`、`memory_manager`、`proactive_engine`、`llm_router`（须通过 `llm_gateway`）、`learning_engine`、`skill_manager`、`slash_commands`、`tool_engine`、`sync_engine`、`briefing_sync`、`agora_bridge`、`hermes_bridge`。
+
+### 1.1 skill 层（v7.0.0）
+
+2026-09-25 用户裁决：项目由"prompt 驱动"迁移为"skill 驱动"——可复用的领域方法论/写作规范/评审标准沉淀进 skill 作为单一真相源，人工处理只作兜底。三层分工：
+
+| 层 | 载体 | 内容 |
+|----|------|------|
+| **skill 层（单一真相源）** | `.hermes/skills/<name>/SKILL.md` | 领域方法论 + 写作规范 + 评审标准 + 可操作性标准 |
+| **数据层** | `memory/nsfc-standards.json` | 量化参数（字数/引用区间/评分权重）——skill 引用，不搬家 |
+| **代码层** | `optimize.py` / `executor.py` / `hermes_pipeline.py` / `idea_generator.py` | 流程编排 + 输出契约（JSON schema/评分块）+ 运行时数据注入 |
+
+**加载组件（`scripts/skill_loader.py`）**：统一加载器——读 `.hermes/skills/`，按 `##` 节标题提取裁剪，静态绑定表（管线步骤→skill），fail-open + 缓存；`inject_block(name, [节名])` 注入核心节并附完整路径供 agent 按需深读。被 optimize / executor / hermes_pipeline / idea_generator 四处消费。
+
+**hermes trusted 目录自动发现**：`.hermes/skills/` 是 hermes 项目本地 trusted 目录（优先级最高），agent 会话启动时自动进 skills index，零改造；CoPilot 程序侧经 skill_loader 同读此目录。skill 资产为 Markdown 文件，不入 §1 导入边界体系。
+
+**5 个管线技能**：
+
+| 技能 | 用途 |
+|------|------|
+| `nsfc-writing` | 申请书写作纪律：叙事主线/审计语言映射/纯净性红线/AI 模式修复/自检检查项 |
+| `research-proposal` | 课题方法学：操作性五问/方案六要素/设想六模块/质量递进链 |
+| `literature-reading` | 结构化阅读法（五维笔记/五要素蒸馏/深读五字段）+ 数值忠实纪律 |
+| `method-manual` | 方法学手册维护纪律（唯一真相源/禁追加/判据口径表） |
+| `quality-review` | 评审标准：四维锚点法/串通检测/设想四维门槛 |
+
+**真相源收敛**：写作纪律此前同时散落于 optimize.py 内嵌规则、旧 `skills/nsfc-writing/SKILL.md` 与 `nsfc-standards.json` 三处，v7.0.0 收敛为 skill 单一真相源（量化参数仍留 standards JSON 供引用）。旧 `skills/` 会话技能（关键词匹配，服务 1v1 对话）保持不动。规划全文见 `docs/SKILL-ARCHITECTURE.md`，技能清单见 `skills/README.md`。
 
 ### 2. 数据域隔离
 

@@ -1,5 +1,5 @@
 > 本文件由 AGENTS.md 的目录结构一节拆分而来，供快速查阅。
-> 最后更新：2026-09-25（v6.10.44）
+> 最后更新：2026-09-26（v7.0.1，补 .hermes/ 管线技能库与三大产出资产定位）
 > 维护原则：只保留**顶层结构 + 数据域 + 关键目录**，避免逐文件枚举（脚本细节见 `scripts/README.md`，会随文件变动同步更新）。
 
 ## 目录结构
@@ -10,7 +10,7 @@ LinSai-CoPilot/
 ├── AGENTS.md                  # 本文件。AI 代理必读指南（规则唯一真相源）
 ├── README.md                  # 人类可读的项目说明
 ├── CHANGELOG.md               # 变更记录
-├── VERSION                    # 版本号唯一真相源（当前 6.10.44）
+├── VERSION                    # 版本号唯一真相源（当前 7.0.1）
 ├── .env                       # 本地 API 密钥（gitignore，不提交）
 ├── .gitignore                 # Git 忽略规则：用户数据、自动生成文件、敏感配置
 │
@@ -41,7 +41,15 @@ LinSai-CoPilot/
 │   ├── graph.json             # 知识图谱
 │   └── growth-log.json        # 知识生长日志
 │
-├── skills/                    # 技能目录（每个技能一个子目录 + SKILL.md）
+├── .hermes/                   # hermes 项目本地 trusted 目录（agent 会话自动发现）
+│   └── skills/                # 管线技能库（v7.0.0 单一真相源，CoPilot 经 skill_loader.py 按节裁剪注入）
+│       ├── nsfc-writing/SKILL.md        # 申请书写作纪律
+│       ├── research-proposal/SKILL.md   # 课题方法学（操作性五问/方案六要素/设想六模块）
+│       ├── literature-reading/SKILL.md  # 结构化阅读法（五维笔记/五要素蒸馏/深读五字段）
+│       ├── method-manual/SKILL.md       # 方法学手册维护纪律
+│       └── quality-review/SKILL.md      # 评审标准（四维锚点法/串通检测）
+│
+├── skills/                    # 会话技能库（管线技能已迁至 .hermes/skills/，见 skills/README.md）
 │
 ├── research_proposals/        # 研究管线数据域（独立，与 CoPilot 核心隔离）
 │   ├── _lifecycle.json        # 提案生命周期总状态
@@ -88,6 +96,16 @@ LinSai-CoPilot/
 ├── backups/                   # 自动备份
 └── notes/                     # 工作笔记区
 ```
+
+## 三大产出资产（2026-09-26 用户裁决）
+
+| 资产 | 位置 | 定位 |
+|------|------|------|
+| **课题库** | `research_proposals/` | 本项目的核心产出 |
+| **技能库** | `.hermes/skills/`（管线技能）+ `skills/`（会话技能） | 可复用能力资产，可服务于其它类似项目 |
+| **知识库** | `knowledge/` | 经过验证的知识积累，可复用用户资产 |
+
+扩展原则：可复用的流程/操作/方法论优先封装成 skill，基于 skill 进行全链路优化；人工处理只作兜底。
 
 ## 知识库分层（v6.9.75）
 
