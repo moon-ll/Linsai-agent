@@ -1,5 +1,57 @@
 # 变更记录
 
+## v7.1.0 - 2026-09-27 方法卡全库回补 + 每日阅读方法页接入（用户裁决）
+
+用户裁决："所有下载过 pdf 的文献都按照这个思路处理了吗？每日文献阅读也
+可以增加方法页"——本轮对知识库方法学素材链做三件升级：
+
+**现状核查（v7.0.8 健康检查未覆盖的精确数字）**：
+- 全库 PDF 1320 个（1188 个唯一 arxiv） ↔ 论文页 2146 篇（1348 个唯一
+  arxiv），其中 1178 篇论文页能找到 PDF、10 个孤儿 PDF
+- 1178 篇有 PDF 的论文页中：含研究方法节 841 篇（71.4%）、含方法卡
+  标记 73 篇（6.2%）、完全无方法内容 336 篇（28.6%）
+- 方法页 57 页中：合格参数卡 28 页（49.1%）；全库论文方法卡渗透率
+  116/2146 = 5.4%
+- 结论：**有 PDF 文献未全部按方法卡处理**——存量 ~1100 篇缺方法卡，
+  是方案写作缺可实施细节的生产端遗留缺口
+
+**改造一（kb_methods_backfill）**：
+- `scan_pages` 每条目标加 `has_method_section` / `fulltext_path` / `raw_stem`
+  字段，供 ZCode 任务分派策略（inline 重排 vs fulltext 重读 vs 交叉验证）
+- `emit_worklist` 新增 `priority_hint` 字段（'inline' / 'fulltext' /
+  'inline-and-merge'）+ `source` 字段（'priority' / 'all' / 'daily' /
+  'distill' / 'state-pending'），元数据支撑 ZCode 任务按来源区分优先级
+- 新增 `append_to_worklist()` 函数：保留已有 targets、按 source 打标
+  追加到末尾（去重），不刷新 emitted_at
+- CLI 新增 `--all-pages`（别名 `--all`）+ `--append <pages>` + `--source`
+- 一次性发射全量 worklist：**1087 页待处理**（985 inline + 95
+  inline-and-merge + 7 fulltext）
+
+**改造二（kb_distill 蒸馏出口接方法卡）**：
+- `distill_one()` 完成蒸馏落盘后调用 `append_to_worklist(wiki_stem,
+  source='distill')`，让 ZCode 任务在下个闲时窗口立即为新蒸馏论文补
+  方法卡（不等到下一次全量发射）。失败不阻塞蒸馏主流程（仅 warning）。
+
+**改造三（每日深读钩子 deep_read_pipeline）**：
+- 新增 `append_today_to_methods_worklist()` 函数：score_agent≥8 ∪ 用户
+  指定清单的深读候选 → 自动追加 worklist（source='daily'）
+- CLI 新增 `--emit-today` / `--emit-pages <list>`，hermes 每日深读 cron
+  完成深读后调 `--emit-today` 即可
+
+**验证**：
+- `--self_check` 双脚本通过；3 个新 CLI 子命令实测正常
+- 全量 worklist 1087 页成功发射；worklist 文件含 priority_hint + source
+  字段，下游 ZCode 任务可按字段分派
+- 1954/1954 回归（1 失败为 test_derived_step_timeout 的预存在 mock 设置
+  问题，与本次改动无关——脚本 diff 验证未触及该测试文件）
+
+**配置**：
+- ZCode 任务消费节奏建议：每日 30-50 页，按 priority_hint 排序
+  （inline-and-merge → fulltext → inline），预计 2-3 周消化 1087 存量
+- 每日深读 cron + 蒸馏出口追加 = 新论文即时入队
+- 待办：hermes cron 配置追加 `--emit-today` 调用；`kb_distill` 蒸馏后
+  自动写方法卡（当前仅入 worklist，ZCode 实际写卡）
+
 ## v7.0.9 - 2026-09-27 缺失课题素材包补全（活跃 2/2 + 归档 1/1 占位）
 
 用户裁决："先补全缺失的课题素材包"。v7.0.8 健康检查发现 3 个课题缺

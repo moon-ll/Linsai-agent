@@ -171,7 +171,12 @@ def _fulltext_for(raw_path: Optional[Path]) -> Optional[Path]:
 
 
 def scan_pages(limit: int = 0, only_priority: bool = True) -> Dict[str, List[Dict[str, Any]]]:
-    """全量扫描分级：{grade: [{page, reason, bytes, has_fulltext}]}。"""
+    """全量扫描分级：{grade: [{page, reason, bytes, has_fulltext, has_method_section, raw_stem}]}。
+
+    v7.1.0 扩展（用户裁决 2026-09-27）：每条目标加 has_method_section /
+    has_fulltext_path / raw_stem 三字段，供 ZCode 任务分派策略（页内重排
+    vs 全文重读）；has_method_section=True 用页内素材，False 需拉全文。
+    """
     prio = _priority_pages() if only_priority else set()
     grades: Dict[str, List[Dict[str, Any]]] = {"A": [], "B": [], "C": [], "done": []}
     pages = sorted(PAPERS_DIR.glob("*.md"))
@@ -193,14 +198,28 @@ def scan_pages(limit: int = 0, only_priority: bool = True) -> Dict[str, List[Dic
         has_methods = _page_has_methods(text)
         raw = _raw_stem_for(f.stem)
         fulltext = _fulltext_for(raw)
+        raw_stem = raw.stem if raw else ""
         if has_methods:
-            grades["A"].append({"page": f.stem, "bytes": size,
-                                "fulltext": bool(fulltext)})
+            grades["A"].append({
+                "page": f.stem, "bytes": size,
+                "fulltext": bool(fulltext),
+                "fulltext_path": str(fulltext.relative_to(PROJECT_ROOT)) if fulltext else "",
+                "has_method_section": True,
+                "raw_stem": raw_stem,
+            })
         elif fulltext is not None:
-            grades["B"].append({"page": f.stem, "bytes": size,
-                                "fulltext": str(fulltext.relative_to(PROJECT_ROOT))})
+            grades["B"].append({
+                "page": f.stem, "bytes": size,
+                "fulltext": str(fulltext.relative_to(PROJECT_ROOT)),
+                "has_method_section": False,
+                "raw_stem": raw_stem,
+            })
         else:
-            grades["C"].append({"page": f.stem, "bytes": size})
+            grades["C"].append({
+                "page": f.stem, "bytes": size,
+                "has_method_section": False,
+                "raw_stem": raw_stem,
+            })
     return grades
 
 
@@ -262,48 +281,152 @@ def _save_state(st: Dict[str, Any]) -> None:
         save_json(STATE_PATH, st)
 
 
-def emit_worklist(batch: int, only_priority: bool = True) -> Dict[str, Any]:
+def emit_worklist(batch: int, only_priority: bool = True,
+                  extra_pages: Optional[List[str]] = None) -> Dict[str, Any]:
     """发射待处理工作清单（零 LLM，供 ZCode 自动化任务消费）。
 
     目标 = 台账非终态页 ∪ 扫描新发现页（含历史"溢出打标"卡死页——
     v7.0.7 修正后标记页无卡片会重新入选）。
+
+    v7.1.0 扩展（用户裁决 2026-09-27）：
+        - 接受 extra_pages（每日深读 / kb_distill 蒸馏出口追加的 paper stem
+          列表），按"高优先 B 级（fulltext 可用）"前置到清单头部，确保新蒸馏
+          论文立即被 ZCode 写方法卡
+        - 每条目标加 priority_hint 字段：'inline' = 页内重排（has_method_section
+          已存在）/ 'fulltext' = 需读全文 / 'inline-and-merge' = 已有方法节 +
+          有全文，两者交叉验证
+        - 加 source 字段：'priority' / 'daily' / 'distill' / 'state-pending'，
+          供 ZCode 任务按来源区分优先级
     """
     st = _load_state()
     grades = scan_pages(only_priority=only_priority)
     targets: List[Dict[str, Any]] = []
     seen = set()
+
+    # 1) 每日/蒸馏追加：先于扫描目标，强制进入清单（即使已 done 也再触发一次）
+    extra_set = set(extra_pages or [])
+    for page in extra_set:
+        # 查找 page 的 grade 元数据
+        meta = None
+        for g in grades.values():
+            for item in g:
+                if item["page"] == page:
+                    meta = item
+                    break
+            if meta:
+                break
+        if not meta:
+            # 该页不在扫描结果里（已 done 或未匹配），仍追加占位
+            meta = {"page": page, "grade": "B", "fulltext": False,
+                    "fulltext_path": "", "has_method_section": False, "raw_stem": ""}
+        seen.add(page)
+        targets.append({
+            "page": page,
+            "grade": meta["grade"],
+            "fulltext": meta.get("fulltext", False),
+            "fulltext_path": meta.get("fulltext_path", ""),
+            "has_method_section": meta.get("has_method_section", False),
+            "raw_stem": meta.get("raw_stem", ""),
+            "priority_hint": "inline-and-merge" if (meta.get("has_method_section") and meta.get("fulltext")) else (
+                "fulltext" if meta.get("fulltext") else "inline"
+            ),
+            "source": "daily" if extra_pages else "distill",
+            "prior_status": st["pages"].get(page, {}).get("status", "new"),
+        })
+
+    # 2) 扫描 A/B 级
     for grade in ("A", "B"):
         for item in grades[grade]:
             page = item["page"]
+            if page in seen:
+                continue
             seen.add(page)
             if st["pages"].get(page, {}).get("status") in _TERMINAL:
                 continue
             targets.append({
                 "page": page,
                 "grade": grade,
-                "fulltext": item.get("fulltext", ""),
+                "fulltext": item.get("fulltext", False),
+                "fulltext_path": item.get("fulltext_path", ""),
+                "has_method_section": item.get("has_method_section", False),
+                "raw_stem": item.get("raw_stem", ""),
+                "priority_hint": "inline-and-merge" if (item.get("has_method_section") and item.get("fulltext")) else (
+                    "fulltext" if item.get("fulltext") else "inline"
+                ),
+                "source": "priority" if only_priority else "all",
                 "prior_status": st["pages"].get(page, {}).get("status", "new"),
             })
             if len(targets) >= batch:
                 break
         if len(targets) >= batch:
             break
-    # 台账里挂着的 pending/failed（不在本次扫描目标里的）也带上
+
+    # 3) 台账里挂着的 pending/failed（不在本次扫描目标里的）也带上
     for page, rec in st["pages"].items():
         if len(targets) >= batch:
             break
         if page in seen or rec.get("status") in _TERMINAL:
             continue
         targets.append({"page": page, "grade": rec.get("grade", "A"),
-                        "fulltext": "", "prior_status": rec.get("status")})
+                        "fulltext": False, "fulltext_path": "",
+                        "has_method_section": False, "raw_stem": "",
+                        "priority_hint": "inline", "source": "state-pending",
+                        "prior_status": rec.get("status")})
+
     save_json(WORKLIST_PATH, {"emitted_at": now_utc(), "count": len(targets),
                               "targets": targets})
     print(f"  ✓ 工作清单: {len(targets)} 页 → {WORKLIST_PATH.relative_to(PROJECT_ROOT)}")
     for t in targets[:6]:
-        print(f"    [{t['grade']}|{t['prior_status']}] {t['page'][:60]}")
+        print(f"    [{t['grade']}|{t.get('priority_hint','?')}|{t.get('source','?')}] {t['page'][:55]}")
     if len(targets) > 6:
         print(f"    …共 {len(targets)} 页")
-    return {"count": len(targets)}
+    return {"count": len(targets), "extra_added": len(extra_set)}
+
+
+def append_to_worklist(extra_pages: List[str], source: str = "daily") -> Dict[str, Any]:
+    """追加页面到现有 worklist（不覆盖、不重排）。
+
+    入口：
+        - 每日深读钩子（briefing cron 完成深读后调用）
+        - kb_distill 蒸馏完成钩子（蒸馏落盘后调用）
+
+    语义：保留已有 targets，按 source 打标追加到末尾（去重），下批 ZCode
+    任务继续按出现顺序消费。追加不刷新 emitted_at（保留上次全量发射时间戳
+    供下游区分）。
+    """
+    if not extra_pages:
+        return {"count": 0, "appended": 0}
+    existing = load_json(WORKLIST_PATH, default={
+        "emitted_at": "", "count": 0, "targets": []})
+    seen = {t["page"] for t in existing.get("targets", [])}
+    # 查每页 grade 元数据
+    grades = scan_pages(only_priority=False)
+    flat = {item["page"]: {"grade": g, **item}
+            for g, items in grades.items() for item in items}
+    appended = 0
+    for page in extra_pages:
+        if page in seen:
+            continue
+        meta = flat.get(page, {})
+        existing.setdefault("targets", []).append({
+            "page": page,
+            "grade": meta.get("grade", "B"),
+            "fulltext": meta.get("fulltext", False),
+            "fulltext_path": meta.get("fulltext_path", ""),
+            "has_method_section": meta.get("has_method_section", False),
+            "raw_stem": meta.get("raw_stem", ""),
+            "priority_hint": "inline-and-merge" if (meta.get("has_method_section") and meta.get("fulltext")) else (
+                "fulltext" if meta.get("fulltext") else "inline"
+            ),
+            "source": source,
+            "prior_status": "appended",
+        })
+        appended += 1
+        seen.add(page)
+    existing["count"] = len(existing.get("targets", []))
+    save_json(WORKLIST_PATH, existing)
+    print(f"  ✓ 追加 {appended} 页（source={source}）→ 总计 {existing['count']} 页")
+    return {"count": existing["count"], "appended": appended}
 
 
 def show_status() -> None:
@@ -355,6 +478,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--worklist", type=int, default=0, metavar="N",
                         help="发射 N 页待处理工作清单（ZCode 任务消费）")
     parser.add_argument("--all", action="store_true", help="不限优先集（全库）")
+    parser.add_argument("--all-pages", action="store_true",
+                        help="【别名】同 --all（v7.1.0 显式命名）")
+    parser.add_argument("--append", type=str, default="",
+                        help="追加 paper stem 列表（逗号分隔）到现有 worklist，"
+                             "配合 --source 标识来源（daily/distill）")
+    parser.add_argument("--source", type=str, default="daily",
+                        choices=["daily", "distill", "manual"],
+                        help="追加入口的来源标识（v7.1.0）")
     parser.add_argument("--status", action="store_true", help="台账进度")
     parser.add_argument("--self-check", action="store_true", help="运行自检")
     args = parser.parse_args(argv)
@@ -364,12 +495,15 @@ def main(argv: Optional[List[str]] = None) -> int:
         show_status()
         return 0
     if args.scan:
-        grades = scan_pages(only_priority=not args.all)
+        grades = scan_pages(only_priority=not (args.all or args.all_pages))
         for g in ("done", "A", "B", "C"):
             print(f"{g}: {len(grades[g])}")
         return 0
+    if args.append:
+        pages = [p.strip() for p in args.append.split(",") if p.strip()]
+        return append_to_worklist(pages, source=args.source).get("appended", 0)
     if args.worklist:
-        emit_worklist(args.worklist, only_priority=not args.all)
+        emit_worklist(args.worklist, only_priority=not (args.all or args.all_pages))
         return 0
     parser.print_help()
     return 1

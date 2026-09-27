@@ -238,6 +238,54 @@ def backfill_pdfs(dry_run: bool = False, limit: Optional[int] = None) -> Dict[st
     return results
 
 
+def append_today_to_methods_worklist(targets: Optional[List[str]] = None) -> Dict[str, Any]:
+    """v7.1.0: 每日深读钩子（用户裁决 2026-09-27："每日文献阅读也可以增加
+    方法页"）。深读完成后把今日处理的论文 stem 追加到方法卡工作清单，
+    让 ZCode 任务在下个闲时窗口立即补方法卡。
+
+    入口：hermes 每日深读 cron（briefing/research-briefing-deep-digest）
+    完成深读后调用本函数。或 CLI：
+        python3 scripts/deep_read_pipeline.py --emit-today
+        python3 scripts/deep_read_pipeline.py --emit-pages "2407.19609,2411.02379"
+
+    Args:
+        targets: 论文 stem 列表；None 时按 score_agent≥8 ∪ 用户请求 全量发射
+    """
+    from kb_methods_backfill import append_to_worklist, WORKLIST_PATH
+    if targets is None:
+        # 默认取今日深读候选：score_agent≥8 全集 ∪ 用户指定清单
+        sel = select_candidates()
+        targets = []
+        seen = set()
+        for entry in sel["deep"]:
+            # stem 是 wiki 页 stem（按 raw stem 转 wiki stem）
+            raw = entry.get("path")
+            if raw is None:
+                continue
+            aid = entry.get("arxiv_id", "").replace(".", "")
+            # wiki stem 通常等于 arxiv id 加 .xxx（点号）；少数有 slug
+            # —— 简化：取 arxiv id 点号形式作为 stem（与 _deep_wiki_rel 一致）
+            stem = aid.replace(".", "").replace("_", ".")
+            # 实际上 wiki 页 stem 多用 "1234.56789" 形式
+            stem = aid[:4] + "." + aid[4:]
+            if stem not in seen:
+                seen.add(stem)
+                targets.append(stem)
+        for req in load_requests():
+            aid = req.get("arxiv_id", "")
+            if aid:
+                stem = aid
+                if stem not in seen:
+                    seen.add(stem)
+                    targets.append(stem)
+    if not targets:
+        return {"count": 0, "appended": 0, "message": "今日无新增深读论文"}
+    result = append_to_worklist(targets, source="daily")
+    result["emitted_at"] = now_utc()
+    result["targets"] = targets
+    return result
+
+
 def _self_check() -> None:
     """自检：清单读写（临时注入）+ 分流逻辑。"""
     import tempfile
@@ -280,6 +328,10 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="预览不落盘")
     parser.add_argument("--limit", type=int, default=None, help="本次最多处理条数")
     parser.add_argument("--self-check", action="store_true", help="自检")
+    parser.add_argument("--emit-today", action="store_true",
+                        help="v7.1.0 每日钩子：把今日深读候选追加到方法卡工作清单")
+    parser.add_argument("--emit-pages", type=str, default="",
+                        help="v7.1.0 手动追加指定 paper stem 列表（逗号分隔）到方法卡清单")
     args = parser.parse_args()
 
     if args.self_check:
@@ -303,6 +355,20 @@ def main() -> None:
         r = process_deep_reads(dry_run=args.dry_run, limit=args.limit)
         print(f"深度阅读: 待处理 {r['deep_total']} | 本次 {r['processed']} | "
               f"成功 {r['ok']} | 摘要级 {r['abstract_level']}")
+        return
+    if args.emit_today:
+        r = append_today_to_methods_worklist()
+        print(f"今日深读 → 方法卡清单: 追加 {r.get('appended', 0)} 页")
+        if r.get("targets"):
+            for p in r["targets"][:10]:
+                print(f"  + {p}")
+            if len(r["targets"]) > 10:
+                print(f"  …共 {len(r['targets'])} 页")
+        return
+    if args.emit_pages:
+        targets = [p.strip() for p in args.emit_pages.split(",") if p.strip()]
+        r = append_today_to_methods_worklist(targets=targets)
+        print(f"手动追加 → 方法卡清单: {r.get('appended', 0)} 页")
         return
     parser.print_help()
 

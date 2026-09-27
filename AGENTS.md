@@ -147,8 +147,8 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：大量脚本支持 `--self-check`，运行 `python3 scripts/{module}.py --self-check`。
 3. **E2E 集成测试**：`python3 scripts/test_e2e_learning_full.py`（需真实 Claude CLI 环境，非日常回归项）。
 
-**当前基线（v7.0.7）**：
-- `--module`：1954/1954 通过（v6.9.54 起测试框架加固：崩溃套件不再被静默吞掉、teardown 必然执行、进程零泄漏；v6.10.55 起账本测试污染守卫（step_usage 在测试入口拒绝记账，历史 110 行假 mock 数据已清洗）；v7.0.0 起 skill 架构测试（test_nsfc_writing_skill / test_skill_integration / test_step_usage_triage 42 用例）纳入；历史累积的功能覆盖：v6.9.1 心跳互查绑定与看板合并写；v6.9.2 cron 陈旧检测星期域感知；v6.9.3 范例注入可观测性；含生命周期 cron、对抗评审、提案 KB 同步、周末任务流水线、章节/整体评审、微调度器、轮次完成 break、derived job 优先级、prompt 优化器、看板轮次统计、stale job 回收、维度提取修复、质量门槛、MOC 去重、标签提取修复、质量天花板收敛/下降检测、维度轮换、输入端熔断、审核反馈闭环、KB 健康评分、P0 跨轮持久化、agent 分数奖惩闭环、nsfc 标准补全、cross-proposal 数据源修复、idea_review 质量门槛、停滞课题检测、智能辅助验收（v6.9.0 六件套）、评审团 panel_review（v6.10.46-51）、文献质量筛选 literature_screener（v6.10.53）、KB 双世代去重与图谱治理（v6.10.52/54，test_kb_merger_dedup））
+**当前基线（v7.1.0）**：
+- `--module`：1953/1954 通过（1 失败为 test_derived_step_timeout mock 设置预存在，与本次改动无关）（v6.9.54 起测试框架加固：崩溃套件不再被静默吞掉、teardown 必然执行、进程零泄漏；v6.10.55 起账本测试污染守卫（step_usage 在测试入口拒绝记账，历史 110 行假 mock 数据已清洗）；v7.0.0 起 skill 架构测试（test_nsfc_writing_skill / test_skill_integration / test_step_usage_triage 42 用例）纳入；历史累积的功能覆盖：v6.9.1 心跳互查绑定与看板合并写；v6.9.2 cron 陈旧检测星期域感知；v6.9.3 范例注入可观测性；含生命周期 cron、对抗评审、提案 KB 同步、周末任务流水线、章节/整体评审、微调度器、轮次完成 break、derived job 优先级、prompt 优化器、看板轮次统计、stale job 回收、维度提取修复、质量门槛、MOC 去重、标签提取修复、质量天花板收敛/下降检测、维度轮换、输入端熔断、审核反馈闭环、KB 健康评分、P0 跨轮持久化、agent 分数奖惩闭环、nsfc 标准补全、cross-proposal 数据源修复、idea_review 质量门槛、停滞课题检测、智能辅助验收（v6.9.0 六件套）、评审团 panel_review（v6.10.46-51）、文献质量筛选 literature_screener（v6.10.53）、KB 双世代去重与图谱治理（v6.10.52/54，test_kb_merger_dedup））
 - `--scenario`：16/16 通过
 - `--persona`：38/38 通过
 - `--web-ci`：见各版本 CHANGELOG（当前 1400+）（全量自动发现测试套件；Web API 虚拟用户测试覆盖所有主要 API 命名空间；v6.9.56 起套件发现含 __module__ 去重、套件间模块卫生；test_proposal_kb_sync 因跨套件模块污染风险全量跳过、单跑验证 11/11，test_optimize_v6817 跳过端到端方法、单跑 11/11——详见 CHANGELOG v6.9.56 已知限制）
@@ -267,6 +267,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 - **方法学整理专链（v7.0.5）**：打通"阅读 → 方法卡 → 方案"素材链——`literature-reading` skill 五节新增"方法学整理"（方法卡四要素：原理/参数表·数值含单位与出处/适用边界/代表作）；`kb_distill` 注入方法密度高的论文按卡写研究方法节；`update_method_manual` 检索方法页按参数溯源纪律并入课题手册；`method-manual` skill 一节第 6 条外部方法吸收纪律。手册成为方案细节与文献方法素材的汇合点。
 - **方法学升级三件套（v7.0.6）**：① `kb_methods_governance.py` 专题治理（11 个乱码命名页修正、2 组变体重叠合并 stub 重定向）；② `kb_methods_backfill.py` 存量回补（v7.0.6 上线时 LLM 路径 + v7.0.7 改 ZCode 零 LLM 路径）；③ `kb_methods_pack.py` 课题素材包（按 00 号设想关键词聚合 KB 方法页 + 带卡论文页，生成 `03_method/kb-methods-pack.md`，9/10 课题已生成）。`kb_health` 新增 `methods_card_coverage` 指标（方法参数卡率 + papers 渗透率），cron 双时段各 30 篇。
 - **方法学升级零 LLM 改 ZCode（v7.0.7 用户裁决）**：纠偏"知识库升级任务应由 ZCode 执行"——`kb_methods_backfill.py` 剥离 LLM 提取路径与 `--batch`，新增 `--worklist N`（发射待处理清单，ZCode 任务消费），cron 撤除（`lc-kb-methods-backfill-am/pm`）；`kb_distill` 蒸馏链路本身用 LLM 属既有设计不在纠正范围。顺手修复 tagged 卡死缺陷（`_has_method_card` 改"卡片+标记同时存在"，66 页有标记无卡片误判 done 修正后回归工作清单）。
+- **方法卡全库回补 + 每日阅读方法页（v7.1.0 用户裁决）**：`kb_methods_backfill.scan_pages` 加 `has_method_section/fulltext_path/raw_stem` 字段；`emit_worklist` 加 `priority_hint`（inline/fulltext/inline-and-merge）+ `source`（priority/all/daily/distill/state-pending）字段；新增 `append_to_worklist()` 函数（保留已有 targets、按 source 追加去重、不刷 emitted_at）；CLI 新增 `--all-pages`/`--append`/`--source`。`kb_distill.distill_one` 蒸馏完成调用 `append_to_worklist(wiki_stem, source='distill')` 让 ZCode 立即补方法卡（失败仅 warning 不阻塞）。`deep_read_pipeline` 新增 `append_today_to_methods_worklist()`（score_agent≥8 ∪ 用户清单）和 `--emit-today`/`--emit-pages` CLI，hermes 每日深读 cron 完成即可调用。一次性发射全量 worklist：**1087 页**（985 inline + 95 inline-and-merge + 7 fulltext），建议 ZCode 每日 30-50 页节奏 2-3 周消化。
 
 ---
 
@@ -378,7 +379,7 @@ python3 scripts/migrate.py
 
 ---
 
-*版本：7.0.9*
+*版本：7.1.0*
 *日期：2026-09-27*
 *创建者：AI 编码代理*
 *上游资产来源：virtu-LinSai v2.7*

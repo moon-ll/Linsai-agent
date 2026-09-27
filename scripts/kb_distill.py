@@ -313,6 +313,16 @@ def distill_one(raw_path: Path, dry_run: bool = False) -> Dict[str, Any]:
     final = re.sub(r'(source_raw:\s*"[^"]*")',
                    rf'\1\ndigest_level: "{digest_level}"', final, count=1)
     save_distilled_wiki(wiki_rel, final, raw_rel)
+    # v7.1.0: 蒸馏出口追加方法卡抽取工作清单（用户裁决 2026-09-27：
+    # "每日文献阅读也可以增加方法页"——蒸馏完成即追加，让 ZCode 任务在下个
+    # 闲时窗口立即为新蒸馏论文补方法卡，不等下一次全量发射）
+    wiki_stem = Path(wiki_rel).stem
+    try:
+        from kb_methods_backfill import append_to_worklist
+        append_to_worklist([wiki_stem], source="distill")
+    except Exception as exc:
+        if _log:
+            _log.warning("[kb_distill] 方法卡清单追加失败 %s: %s", wiki_stem, exc)
     return {"success": True, "raw": raw_rel, "wiki": wiki_rel,
             "digest_level": digest_level}
 
