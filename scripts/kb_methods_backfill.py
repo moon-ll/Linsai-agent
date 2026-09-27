@@ -228,6 +228,14 @@ def scan_pages(limit: int = 0, only_priority: bool = True) -> Dict[str, List[Dic
 # ---------------------------------------------------------------------------
 
 def _format_method_card(card: Dict[str, Any]) -> str:
+    """格式化方法卡（v7.0.5 四要素 + v7.1.3 林赛理解节）。
+
+    要素：
+    - 方法名 / 原理 / 参数表 / 适用边界 / 代表作（v7.0.5 五要素素材链）
+    - 林赛理解（v7.1.3 用户裁决 2026-09-27 增）—— 与 concept 页的"林赛理解"对齐，
+      让方法页不只罗列参数，也承载方法学认知（如"我最早把X当Y理解，但
+      A 论文纠正了 Z 假设"）。理解节是"经过验证的知识积累"的核心区分点。
+    """
     params = card.get("params") or []
     lines = [
         "",
@@ -238,6 +246,13 @@ def _format_method_card(card: Dict[str, Any]) -> str:
         f"**原理**：{card.get('principle', '')}",
         "",
     ]
+    # v7.1.3：林赛理解节（方法学素材链的"经过验证"层）
+    understanding = card.get("understanding", "")
+    if understanding:
+        lines.append("**林赛理解**：")
+        lines.append("")
+        lines.append(understanding)
+        lines.append("")
     if params:
         lines.append("**参数表**：")
         lines.append("")

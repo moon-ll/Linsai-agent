@@ -66,3 +66,20 @@ digest_level: "abstract"
 - [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：VTGPA 多谱带+PAD 部分平均推广（超宽带孤立阿秒脉冲完整重建）【摘要级薄卡】
+
+**原理**：将 Volterra 型广义投影算法（VTGPA）从单光电子谱带推广到多条互相重叠的电离通道情形，并把光电离角分布（PAD）的部分平均显式纳入测量模型（而非事后修正），实现超宽带软 X 射线孤立阿秒脉冲的振幅+相位完整重建。适用于 streaking 谱带重叠、传统单带反演失效的场景。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 适用场景 | 多谱带重叠（multi-line overlapping photoelectron bands）+ PAD 部分平均；超宽带 SXR 孤立脉冲 | 标题/摘要（全文未入库，定量参数待补） |
+| 重建输出 | 完整重建（振幅+相位），非仅脉宽 | 标题/摘要 |
+
+**适用边界**：摘要级薄卡：原文摘要与正文未入库（has_pdf: false），气体靶种类、SXR 带宽、噪声/分辨率鲁棒性、PAD 卷积的解析/数值实现、与 ptychography（LITEF 类）优劣对比均待补读原文核实；IR streaking 场光谱/空间不均匀性是否纳入模型未提及。
+**代表作**：Gaumnitz et al., Opt. Express 26, 014719 (2018)；关联课题 general-attosecond-streaking-20260822
+*方法卡回补 2026-09-27*

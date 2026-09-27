@@ -157,6 +157,39 @@ def save_wiki_page(rel_path: str, content: str, meta: Optional[Dict[str, Any]] =
         text = path.read_text(encoding="utf-8")
         existing_fm, existing_body = parse_frontmatter(text)
 
+    # v7.1.3 质量门控（用户裁决 2026-09-27）：仅针对"新建页 + 自动产出
+    # wiki_type in {concepts, methods}"加门控，禁止一句话定义 + 缺关联 + 缺
+    # tags 的低质量页污染索引。已有页更新 / append / meta-only / 其他
+    # wiki_type（projects/papers/topics/reviews）放行（projects/papers 有
+    # 各自不同的质量门槛由上游保证）。
+    if (not _existed_before
+            and content and content.strip()
+            and (meta or {}).get("type", existing_fm.get("type", "concepts")) in ("concepts", "methods")
+            and not (meta or {}).get("quality_gate_skip", False)):
+        import re as _re
+        body_chars = len(content.strip())
+        headers = _re.findall(r"^##\s+\S+", content, _re.M)
+        content_headers = [h for h in headers
+                           if "关联概念" not in h and "相关概念" not in h]
+        body_no_links = "_暂无关联概念_" in content
+        # 注意：meta 尚未合并到 existing_fm，需直接读 meta 入参
+        tags_empty = not (meta or {}).get("tags") or len((meta or {}).get("tags", [])) == 0
+        fail_reasons = []
+        if body_chars < 200:
+            fail_reasons.append(f"正文 {body_chars} 字符 < 200")
+        if len(content_headers) < 2:
+            fail_reasons.append(f"实质二级标题 {len(content_headers)} 个 < 2")
+        if body_no_links:
+            fail_reasons.append("无有效关联链接")
+        if tags_empty:
+            fail_reasons.append("tags 为空")
+        if fail_reasons:
+            raise ValueError(
+                f"知识库质量门控失败（{rel_path}）：{'；'.join(fail_reasons)}。"
+                f"  门槛：body ≥ 200 字 + ≥ 2 个实质二级标题 + ≥ 1 个 [[link]] + tags 非空。"
+                f"  若确认豁免，加 meta['quality_gate_skip']=True 重试。"
+            )
+
     # v6.8.51 防御①：调用方误将"整页文本"（自带 frontmatter）当 content 传入
     # 历史后果：外层 frontmatter（默认值 title=文件名/type=concepts）+ 内层真实
     # frontmatter 叠加成双块，消费方只读到外层错误元数据。此处剥离内层并合并。

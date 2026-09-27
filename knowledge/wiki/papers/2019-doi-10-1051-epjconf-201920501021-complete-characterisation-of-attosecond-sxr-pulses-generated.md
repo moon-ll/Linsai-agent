@@ -71,3 +71,21 @@ digest_level: "abstract"
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：ML-VTGPA 多谱线重建：MIR 驱动软 X 射线阿秒脉冲完全表征（43 as 氙）【摘要级薄卡】
+
+**原理**：ML-VTGPA（multi-line Volterra 型广义投影算法）将 streaking 反演扩展到三个真实实验要素：多谱线 SXR 阿秒脉冲、光电子角分布（PAD）信息、啁啾中红外驱动场——同时重建脉冲振幅与相位（完全表征，非仅脉宽）。应用于氙气，重建出 43 as 脉冲，佐证 MIR 驱动路线（截止能量高、单原子响应固有啁啾小）在脉宽上的优势。PAD 纳入反演可约束相位解、减少简并；驱动场啁啾显式建模避免了变换极限假设引入的系统误差。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 重建结果 | 氙气 43 as 孤立 SXR 脉冲（MIR 驱动 HHG） | 摘要/笔记 |
+| 算法要素 | multi-line 谱带 + PAD + 啁啾 MIR 驱动场（三者同时纳入 Volterra 广义投影迭代） | 摘要/笔记 |
+| 发表信息 | Huppert, Jordan, Gaumnitz, Wörner, EPJ Web Conf. (2019), DOI: 10.1051/epjconf/201920501021 | 笔记 |
+
+**适用边界**：摘要级薄卡：MIR 波长/驱动能量/谱仪配置未入库；43 as 的误差棒与重建唯一性（相位-振幅简并排除）未判；与 FROG-CRAB/PROOF/ptychographic 迭代的收敛性与噪声鲁棒性对比未做；各谱线相对相位是否被重建（决定能否用于单周期多峰 burst 表征）、MIR 啁啾是独立测量输入还是拟合自由度，均待全文核实；会议论文可能有期刊扩展版待追踪。
+**代表作**：Huppert et al., EPJ Web Conf. 2019；同组 2018 OE 014719（VTGPA 多谱带推广）；关联课题 general-attosecond-streaking-20260822
+*方法卡回补 2026-09-27*

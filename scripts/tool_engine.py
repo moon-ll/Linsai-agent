@@ -309,6 +309,31 @@ review_status: "pending"
         }
         # 沿用 LLM 输出的正文（去除重复 frontmatter），由 save_wiki_page 重新组装
         body_text = _raw_body if _raw_body else research_result
+        # v7.1.3 质量门控（用户裁决 2026-09-27）：拒绝"一句话定义 + 无关联 + 无 tags"
+        # 的低质量 concept/method 页污染索引。门槛：body ≥ 200 字 + 至少 2 个
+        # 二级标题（除关联概念）+ 至少 1 个关联链接 + tags 非空。
+        body_chars = len(body_text.strip())
+        headers = re.findall(r"^##\s+\S+", body_text, re.M)
+        # 排除"关联概念"等纯模板标题
+        content_headers = [h for h in headers if "关联概念" not in h and "相关概念" not in h]
+        body_no_links = "_暂无关联概念_" in body_text
+        tags_empty = not meta.get("tags") or len(meta.get("tags", [])) == 0
+        quality_fail = []
+        if body_chars < 200:
+            quality_fail.append(f"正文 {body_chars} 字符 < 200")
+        if len(content_headers) < 2:
+            quality_fail.append(f"实质二级标题 {len(content_headers)} 个 < 2")
+        if body_no_links:
+            quality_fail.append("无有效关联链接（仅'暂无'占位）")
+        if tags_empty:
+            quality_fail.append("tags 为空")
+        if quality_fail:
+            return (
+                f"✗ 质量门控失败（{safe_name}）：{'；'.join(quality_fail)}。"
+                f"  请补充正文展开（≥200 字 + ≥2 个二级标题 + ≥1 个 [[link]] + tags）。\n"
+                f"  提示：调研结果需含「定义/原理/应用/局限/与林赛工作关联」五节中的至少三节，"
+                f"并引用至少一篇论文/方法作为关联。"
+            )
         save_wiki_page(wiki_rel, body_text, meta=meta)
 
         # 重建索引（与原等价）
