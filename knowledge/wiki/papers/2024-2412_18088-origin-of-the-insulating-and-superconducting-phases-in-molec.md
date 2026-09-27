@@ -109,3 +109,30 @@ related: []
 _暂无关联概念_
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：DFT+GOU（广义轨道投影库仑修正密度泛函理论）
+
+**原理**：在 DFT 基础上把在位 Hubbard U 势投影到广义轨道子空间（此处为 BEDT-TTF 二聚体的成键/反键分子轨道），矫正局域/半局域泛函对分子轨道能级的低估。核心图像是固体带隙由二聚体 HOMO-LUMO 能隙 Δ 与聚间跳跃 t 共同决定：Δ 足够大则开隙（绝缘），过小则被色散抹平（金属）。先用杂化泛函标定孤立带电二聚体的真实 Δ，再按比例折算出固体 MO 子空间的 U 值，实现低成本等效杂化泛函精度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 施加于二聚体 MO 态的 U 值（DFT+GOU） | U = 0.225 eV | Methods 节：取 U ≈ 0.24 × U_ACBN0^固体（0.94 eV），即 0.24 × 0.94 ≈ 0.225 eV |
+| 孤立 2(BEDT-TTF)₂⁺¹ 双二聚体 ACBN0 有效 U | U_GOU^ACBN0 = 2.1 eV（对应 Δ = 2.0 eV） | Methods 节，Octopus + ACBN0 自洽计算 |
+| 杂化泛函标定的杂化-U 比例 | U ≈ 0.3 U_ACBN0 | Methods 节：PW6B95 给出 Δ = 0.66 eV，对应 U ≈ 0.3 U_ACBN0 |
+| GOU 修正子空间范围 | HOMO 以下 8 个态 + LUMO 以上 4 个态施加在位库仑修正 | Methods 节 |
+| 平面波截断能 | 80 Ry | Methods 节，Quantum Espresso 固体计算 |
+| k 点网格 | 4 × 4 × 4 | Methods 节，分子固体计算 |
+| 孤立分子模拟晶胞 | a = 30.0 Å 大立方晶胞（三维周期性边界） | Methods 节 |
+| 几何弛豫收敛判据 | 每原子 |F| < 10⁻⁵ Ry/bohr，应力 |P| < 0.005 GPa | Methods 节，PBE+D3 静水压下晶格与离子弛豫 |
+| DFT+GOU 计算带隙（常压） | E_gap = 56 meV（Discussion 节记 53 meV），实验 62 meV | Results / Discussion 节 |
+| 压致金属-绝缘体转变临界压力（计算） | P_c^GOU ∼ 0.3 GPa，实验 P_c^exp ∼ 0.37 GPa | Results 节 |
+| 新紧束缚模型参数（绝缘解，DFT+GOU） | t = 52 meV, t′ = 39 meV, Δ = 239 meV（DFT 金属解 t = 50 meV, Δ = 0；0.4 GPa 下 t = 56 meV, t′ = 45 meV, Δ = 192 meV） | 原文紧束缚模型拟合 |
+| BCS 估算参数 | ℏω_D = 0.2 eV，V = 9.5 × 10⁻³ DOS⁻¹ | Methods 节：Debye 频率取 BEDT-TTF 的 C-C 伸缩振动（引 Buzzi et al. 2020），V 拟合实验穹顶，N_F 取 DFT+GOU 值 |
+
+**适用边界**：U 值标定依赖杂化泛函经验比例折算（U ≈ 0.3/0.24 × U_ACBN0）而非严格线性响应自洽；BCS 估算忽略压力依赖的电声耦合、Debye 频率和 U 值，穹顶复现仅为半定量；GOU 子空间选取（8+4 态）影响精度（仅 SI 讨论）；常规 DFT+U 直接作用于 C-p/S-p 原子轨道在 U ∈ [0,10] eV 内均无法开隙（Δ ∼ 0.11 eV 不变），对本体系无效。
+**代表作**：Shin et al., PRL 126, 196406 (2021)（DFT+GOU 在 1T-TaS₂ Mott 绝缘电荷密度波态的首发）；Tancogne-Dejean et al., PRB 96, 245133 (2017)（自洽 DFT+U 的实空间含时实现，TDDFT+U）
+*方法卡回补 2026-09-27*

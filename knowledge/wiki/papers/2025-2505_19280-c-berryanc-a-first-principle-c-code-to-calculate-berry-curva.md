@@ -104,3 +104,34 @@ related: []
 _暂无关联概念_
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：C-BerryANC：基于第一性原理直接计算反常 Nernst 电导（FP-LAPW + Kubo 公式暴力积分 Berry 曲率）
+
+**原理**：绕开 Wannier 插值，从 FP-LAPW 全电子计算的本征值与动量矩阵元出发，用 Kubo 型公式逐带计算 Berry 曲率 Ωⁿ_ij(k)，再对全 BZ 做费米面附近的能量-熵核积分得到反常 Nernst 电导 α_ij（Xiao 公式）。核心工程思路是将重活（Ω 计算，一次性）与轻活（T、μ 扫描后处理）解耦：band-resolved Ω 以二进制存储后，任意温度/化学势窗口的后处理几乎免费。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 引擎与基组 | WIEN2k 全电子 FP-LAPW，自洽计入 SOC，磁化沿 z 轴 | 原文方法部分（Table III 及正文） |
+| 自洽收敛判据 | 10⁻⁴ Rydberg/单胞 | 原文 Table III |
+| 自洽 k 网格（IBZ） | 10×10×10（Pd、Fe₃Al、Co₂FeAl 三个体系均如此） | 原文 Table III |
+| 交换关联泛函 | Pd：PBE；Fe₃Al、Co₂FeAl：PBESol | 原文 Table III |
+| ANC 积分 k 网格 | 400×400×400（全 BZ，shifted 网格避开高对称点） | 原文方法部分 |
+| 化学势扫描窗口 | E_F ± 200 meV，40 等分（emin=-200，emax=200，estep=10 meV） | 原文方法部分 |
+| 温度扫描 | T = 25–300 K（Tmin=25，Tmax=300，Tstep=25 K），μ = E_F | 原文方法部分 |
+| 化学势取值 | Pd 0.5153375149 Ry / Fe₃Al 0.6017577882 Ry / Co₂FeAl 0.6276267143 Ry | 原文 Table IV/V |
+| 计算资源 | 64 GB RAM，NUM_THREADS=28，num_kp_at_once=5000 | 原文方法部分 |
+| Pd 晶格 | Fm-3m，a=b=c=3.89 Å，α=β=γ=90°，Pd 在 (0,0,0) | 原文 Table III |
+| Fe₃Al 晶格 | Fm-3m，a=b=5.77 Å；Fe(I)=(0,0,0.50)，Fe(II)=(0.75,0.25,0.75)，Al=(0,0,0) | 原文 Table III |
+| Co₂FeAl 晶格 | Fm-3m，a=b=c=5.70 Å；Co=(0.25,0.25,0.25)，Fe=(0.50,0.50,0.50)，Al=(0,0,0) | 原文 Table III |
+| k 网格收敛阈值（Fe₃Al α_xy） | ≥350×350×350 才收敛（50³：-1.58 → 350³/400³ 均为 -1.83 A K⁻¹ m⁻¹） | 原文收敛性测试（Table/正文） |
+| 基准验证值（300 K，μ=E_F） | Pd α_xy = -0.86；Fe₃Al α_xy = -1.83；Co₂FeAl α_xy ≈ +0.11 A K⁻¹ m⁻¹ | 原文结果（与 Guo 等 -0.72、Koepernik 等 3.0、Noky 高通量 0.06 A K⁻¹ m⁻¹ 对照） |
+| 温度依赖（μ=E_F，25 K → 300 K） | Pd：-0.06 → -0.86；Fe₃Al：-0.05 → -1.83；Co₂FeAl：0.01 → +0.11 A K⁻¹ m⁻¹（|α_xy| 随 T 升高增大） | 原文 Table VI |
+| 输出分量 | α_xz、α_yz、α_xy | 原文方法部分 |
+
+**适用边界**：目前仅对接 WIEN2k（Elk/QE 需自行移植）；SOC 必须计入否则积分为零；ANC 对 μ 在 meV–几十 meV 尺度即变号变幅，化学势标定误差直接转化为定量误差；计算值与实验值可能因样品缺陷/杂质/多晶散射大幅偏离；当前框架为共线自旋极化设定，未验证强关联（DFT+U/DMFT）与非共线磁结构体系。
+**代表作**：Pandey & Pandey, 2025（arXiv:2505.19280，本文）；理论框架 Xiao, Chang & Niu, Rev. Mod. Phys. 82, 1959 (2010)
+*方法卡回补 2026-09-27*

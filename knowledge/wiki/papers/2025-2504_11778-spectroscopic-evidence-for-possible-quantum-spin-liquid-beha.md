@@ -134,3 +134,31 @@ merged_from: ["wiki/papers/2504.11778.md"]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：变温ARPES+LEM能隙分析+slave-rotor低能谱模拟（二维Mott/QSL判据链）
+
+**原理**：用同步辐射ARPES直接测量单层1T-TaS₂的能带结构与温度/掺杂演化，以Γ点EDC前沿中点（LEM）跟踪Mott能隙，用半唯象BCS平均场方程拟合Δ²(T)提取CCDW-Mott转变温度；再以slave-rotor平均场（U(1) QSL带spinon费米面）模型计算spinon-holon卷积谱函数，与ARPES连续谱直接比对，作为电子分数化/自旋-电荷分离的谱学判据。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| ARPES光子能量 | 21–90 eV（p偏振 45 eV 主档，芯能级扫描 90 eV） | 研究方法第2条，深度笔记 Methods 2 |
+| 基准测量温度 | 10 K | 研究方法-谱学，笔记 Methods 温度扫描起点 |
+| 温度扫描范围 | 10–330 K | 研究方法第3条，笔记 Methods 3 |
+| 平带α结合能 | 约 -0.26 eV（Γ点） | 主要发现1 |
+| 平带α带宽 | 约 10 meV（体材料的约1/10） | 主要发现1；DFT预测顶带带宽 <30 meV |
+| 谱学Mott能隙 | 0.26 eV（10 K）；摘要值约 200 meV | 主要发现1/7 |
+| Γ点EDC半高全宽 | 约 0.2–0.3 eV（随光子能量而异，为1H/1T带1.3 eV处的2–3倍） | 主要发现3 |
+| CCDW-Mott转变温度 | T_C = 353 ± 12 K（BCS型平均场方程拟合Δ²(T)），体材料约180 K的两倍 | 主要发现2 |
+| 低能模型Mott隙 | 200 meV | 研究方法-理论，主要发现4 |
+| spinon hopping | 30 meV（匹配ARPES连续谱FWHM拟合，与He & Lee PRB 2023一致） | 主要发现4 |
+| holon hopping | 3 meV | 主要发现4 |
+| Fe掺杂致隙减小 | 约15 meV（载流子密度 2.5 × 10^14 /cm² 时） | 主要发现5 |
+| 化学势参考内标 | S 3p 带，约 -1.3 eV | 研究方法第4条，主要发现6 |
+
+**适用边界**：低能模型中spinon/holon hopping为手动拟合谱宽得出而非微观推导，α–α′带边顺序对参数敏感；ARPES面平均会抹平Fe位点分辨的共振峰，QSL证据为谱学一致性论证而非基态直接判据。
+**代表作**：Haiyang Chen, Fo-Hong Wang et al. (Xiao Yan Xu, Peng Chen), 2025, arXiv:2504.11778
+*方法卡回补 2026-09-27*

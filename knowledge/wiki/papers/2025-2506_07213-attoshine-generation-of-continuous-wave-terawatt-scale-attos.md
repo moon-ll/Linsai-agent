@@ -210,3 +210,38 @@ $$E_z(z) = -\frac{1}{2\pi\epsilon_0\gamma^2}\left(\ln\frac{b}{a} + \frac{1}{2}\r
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自相位调制（Self-chirping）产生阿秒XFEL脉冲方案
+
+**原理**：在射频结构中引入高阶曲率，经束团压缩段后在束团头部（或尾部）形成高电流尖峰；纵向空间电荷（LSC）效应在束团中感生自生成能量啁啾，再由大正R56的dogleg/arc将能量啁啾转化为强压缩，最终在undulator中经自放大自发辐射（SASE）产生太瓦级、百阿秒尺度的X射线脉冲；饱和后还会出现超辐射（superradiant）行为进一步收缩脉冲宽度、提升峰值功率。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 束团电荷 | 100 pC | SHINE装置参数 |
+| 束团重复率 | 1 MHz（CW） | SHINE装置参数 |
+| 注入/最终能量 | 100 MeV → 8 GeV（四段直线加速器L1-L4） | SHINE装置参数 |
+| 压缩后峰值电流 | head spike ~14 kA；tail spike ~16 kA | 压缩后束流参数 |
+| slice能量扩展 | head spike ~8 MeV；tail spike ~10 MeV | 压缩后束流参数 |
+| 电流尖峰FWHM持续时间 | head spike 2.57 fs；tail spike 1.87 fs | 压缩后束流参数 |
+| slice发射度（水平/垂直） | head spike 0.30 / 0.35 mm·mrad；tail spike 0.36 / 0.30 mm·mrad | 压缩后束流参数 |
+| FEL1光子能量 | 6 keV（硬X射线）；软X射线方案 1 keV | Table 1 及软X射线方案 |
+| Undulator周期 / 段长度 | 26 mm / 4 m | Table 1 |
+| head spike：L1/LH/L2射频相位 | −4.6 / −142.2 / −33.4 deg | Table 1 |
+| tail spike：L1/LH/L2射频相位 | −12.1 / −152.0 / −28.9 deg | Table 1 |
+| BC1 R56 / 能量 | −58.9 mm / 290 MeV（head）、280 MeV（tail） | Table 1 |
+| BC2 R56 / 能量 | −35.4 mm / 2.1 GeV（head）、2.2 GeV（tail） | Table 1 |
+| L4能量 | 8.7 GeV（head）；8.8 GeV（tail） | Table 1 |
+| LTU1 R56 | 0.38 mm（head）；0.61 mm（tail） | Table 1 |
+| 四极子优化可调R56范围 | R56 = 2.1 mm（保持零水平/垂直分散消色散条件） | 自相位调制方案普适性分析 |
+| 射频相位抖动（rms） | L1/L2 0.01°；LH 0.02° | 稳定性分析参数 |
+| 直线加速器幅值抖动 | < 0.01% | 稳定性分析参数 |
+| 6 keV head spike输出 | 平均FWHM 308 as ± 133 as，平均峰值功率 791 GW ± 381 GW；最佳单shot 94 as / 1037 GW（第14个undulator出口） | 关键数值结果 |
+| 6 keV tail spike输出 | 平均FWHM 255 as ± 100 as，平均峰值功率 522 GW ± 376 GW；最佳单shot 67 as / 1451 GW | 关键数值结果 |
+
+**适用边界**：依赖大正R56 dogleg/arc压缩与LSC感生啁啾，CSR会导致压缩后高流区纵向相空间畸变和能量扩展增大；电流尖峰过短时滑移使XFEL脉冲饱和前超越电子而限制峰值功率；tail spike方案对射频抖动更敏感；目前仅为start-to-end模拟验证，无实验数据。
+**代表作**：Bingyang Yan et al., 2025（arXiv:2506.07213）
+*方法卡回补 2026-09-27*

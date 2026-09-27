@@ -172,3 +172,38 @@ $$N_{event} = c \times 2\pi n_0 N_{pump}\sigma_{pump} N_{probe}\sigma_{probe} / 
 - [[pump-probe]]
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：紧凑全阿秒泵浦-探测光谱（all-attosecond pump-probe spectroscopy, APAPS）
+
+**原理**：用商用 1 kHz Ti:sapphire 激光经 hollow-core fiber 后压缩至 3.8 fs 驱动 HHG，产生 isolated XUV 脉冲；通过离焦（out-of-focus）气体喷嘴几何 + 过驱动 regime 下的电离诱导自相位调制（SPM）blueshift 获得 10 nJ 级 XUV 输出；再用两片窄带球面多层镜将 XUV 分成双色（~20 eV pump / 33.5 eV probe）经 delay stage 重合于样品，由 VMI 离子成像实现真正的 XUV-XUV attosecond 时间分辨泵浦探测。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光器 | commercial Ti:sapphire (Spitfire Ace), 1 kHz, 800 nm 中心波长, 初始脉宽 36 fs | 研究方法·激光系统与脉冲压缩 |
+| hollow-core fiber 后压缩 | fiber 长 1 m、芯径 400 µm、充 He 3.5 bar，3 mJ 入射，经 6 片 chirped mirrors (PC70) 压缩至 3.8 fs / 1 mJ | 研究方法·激光系统与脉冲压缩 |
+| HHG 聚焦镜焦距 | f = 75 cm（球面镜） | 研究方法·紧凑 HHG 装置 |
+| 气体喷嘴位置 | 距 driving laser focus ~3.5 cm upstream（束腰前方数 Rayleigh 长度） | 研究方法·紧凑 HHG 装置 |
+| 驱动激光峰值强度（焦点处） | 5×10¹⁵ W/cm² | 研究方法·紧凑 HHG 装置 |
+| NIR 峰值强度（喷嘴处） | 1×10¹⁵ W/cm² | 研究方法·紧凑 HHG 装置 |
+| HHG 气体 | Kr（双色 APAPS）/ Xe（单色 APAPS），backing pressure 4 bar | 研究方法·紧凑 HHG 装置 |
+| NIR 滤除 | Al filter 厚 100 nm | 研究方法·紧凑 HHG 装置 |
+| 双色分光镜 | 球面多层镜 f = 5 cm；Mirror A 高反 <25 eV（pump, ~20 eV），Mirror B 反射峰 33.5 eV（probe） | 研究方法·双色 XUV Pump-Probe 方案 |
+| XUV 束腰半径 | 水平 ~1.2 µm × 垂直 ~2.4 µm（紧聚焦） | 研究方法·双色 XUV Pump-Probe 方案 |
+| XUV 脉冲能量（光源处） | 10 nJ | 主要发现·XUV 脉冲能量与强度 |
+| XUV 脉冲能量（相互作用处） | Mirror A 0.12 nJ / Mirror B 0.15 nJ | 主要发现·XUV 脉冲能量与强度 |
+| XUV 峰值强度 | pump 8×10¹² W/cm² / probe 1×10¹³ W/cm² | 主要发现·XUV 脉冲能量与强度 |
+| 相互作用区原子密度 | ~10¹³ cm⁻³ | 研究方法·离子检测 |
+| 探测器 | velocity-map imaging spectrometer (VMIS)，spatial imaging 模式；MCP/phosphor screen + CCD | 研究方法·离子检测 |
+| 单 attosecond burst 宽度 | 240 as | 主要发现·双色 APAPS 实验 |
+| pre-/post-pulse 相对强度 | (16 ± 2)% | 主要发现·双色 APAPS 实验 |
+| Ar²⁺ 产量 risetime（20%→80%） | 630 as | 主要发现·双色 APAPS 实验 |
+| 信号产率与噪声 | ~1 Ar²⁺ ion/shot（4000 shots×2 scans 累积 ~8000 ions），shot noise ~1–2% | 主要发现·双色 APAPS 实验 |
+| 双光子电离事件数估算式 | N_event = c·2π n₀ N_pump σ_pump N_probe σ_probe / λ_pump；n₀=10¹³ cm⁻³, N_pump=3.75×10⁷, N_probe=2.8×10⁷, σ_pump(Ar@20 eV)=32.5 Mb, σ_probe(Ar⁺@33.5 eV)=10 Mb；共线预测 2–3 Ar²⁺/shot | 主要发现·信号估算 |
+
+**适用边界**：面向气相原子/分子样品的离子检测方案，受 shot noise（1–2%）限制且 satellite pulses 相对强度 (16±2)% 需 CEP 稳定才能抑制；固体样品需同时解决少数几发内损伤防护与高灵敏度探测小 transient 信号的问题。
+**代表作**：Kretschmar et al. 2023, Science Advances (arXiv:2306.16212)
+*方法卡回补 2026-09-27*
