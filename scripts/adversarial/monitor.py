@@ -191,11 +191,18 @@ def build_monitor_prompt(
         f"1. 独立阅读当前申请书，按 NSFC 标准给出本轮聚焦章节的综合评分（0-1）和 4 维度分数。\n"
         f"2. 判断 writer 修改是否实质性回应了 critic 的问题，是否存在表面修改、杜撰、错误引用、僵化模板、占位符等。\n"
         f"3. 判断 critic 评审是否准确、是否有遗漏重大问题、评分是否与报告内容一致。\n"
-        f"4. 评估是否存在 writer-critic 串通（双方放水、分数虚高但质量未提升）。\n\n"
+        f"4. 评估是否存在 writer-critic 串通（双方放水、分数虚高但质量未提升）。\n"
+        f"5. v7.2.0 可执行性独立评估（用户目标口径）：假设一名研究人员拿到当前申请书，"
+        f"能否直接据此开始研究？评估：方法学逻辑链是否完备闭环、技术路线是否具体可操作"
+        f"（装置/序列/参数口径自洽）、数字口径是否前后一致、研究内容与创新点是否支撑可落地。"
+        f"给出 executability_score（0-1，0.75+ 表示可直接执行）与 executability_issues"
+        f"（阻塞项清单，无则空数组）。\n\n"
         f"输出必须是 JSON：\n"
         f"{{\n"
         f'  "monitor_independent_score": 0.72,\n'
         f'  "monitor_dim_scores": {{"innovation":0.8,"feasibility":0.7,"rigor":0.7,"completeness":0.7}},\n'
+        f'  "executability_score": 0.68,\n'
+        f'  "executability_issues": ["技术路线缺装置参数口径", "..."],\n'
         f'  "writer_assessment": "...",\n'
         f'  "critic_assessment": "...",\n'
         f'  "writer_prohibitions": [],\n'
@@ -334,6 +341,12 @@ def run_monitor_step(
         # 下游奖惩（apply_monitor_result）据此跳过扣分，防止解析失败被当作真实 0 分顶格误扣
         "monitor_score_valid": monitor_score_valid,
         "monitor_dim_scores": monitor_dim_scores,
+        # v7.2.0: 可执行性独立信号（用户目标口径）——研究人员拿到能否直接
+        # 开始研究。不并入 4 维对比口径，独立记录供 dossier/看板消费
+        "executability_score": _safe_float(parsed.get("executability_score"), 0.0),
+        "executability_issues": [
+            str(i)[:200] for i in (parsed.get("executability_issues") or [])[:10]
+        ],
         "writer_assessment": parsed.get("writer_assessment", ""),
         "critic_assessment": parsed.get("critic_assessment", ""),
         "writer_prohibitions": writer_prohibitions,

@@ -538,6 +538,9 @@ def record_monitor_history(
         "proposal_score_before": score_before,
         "proposal_score_after": score_after,
         "monitor_independent_score": deltas.get("monitor_independent_score", monitor_result.get("monitor_independent_score", score_after)),
+        # v7.2.0: 可执行性独立信号落库（0 = 未评估/解析失败）
+        "executability_score": monitor_result.get("executability_score", 0.0),
+        "executability_issues": monitor_result.get("executability_issues", []),
         "writer_delta": deltas["writer_delta"],
         "critic_delta": deltas["critic_delta"],
         "local_writer_score": local_writer_score,

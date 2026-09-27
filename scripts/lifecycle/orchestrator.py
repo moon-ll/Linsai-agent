@@ -306,6 +306,22 @@ def run_orchestrator(self) -> Dict[str, Any]:
         if _log:
             _log.warning(f"[orchestrate] 暂停旧 worker 失败: {e}")
 
+    # v7.2.0: 评审团否决窗口扫描——评审团通过晋级 pending_review 的课题，
+    # 窗口期满未否决自动归档（fail-open，不阻断编排）
+    auto_adopt_result = None
+    try:
+        from panel_review import check_auto_adopt_windows
+        auto_adopt_result = check_auto_adopt_windows(self)
+        _archived = auto_adopt_result.get("archived") or []
+        if _archived and _log:
+            _log.info(
+                f"[orchestrate] 评审团否决窗口期满自动归档 {len(_archived)} 个: "
+                f"{', '.join(_archived[:5])}"
+            )
+    except Exception as e:
+        if _log:
+            _log.warning(f"[orchestrate] 否决窗口扫描失败（不阻断）: {e}")
+
     health_after = self.run_health_check()
 
     summary = {

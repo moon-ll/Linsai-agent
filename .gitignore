@@ -75,6 +75,9 @@ knowledge/captures/
 .uploads/
 .trae-html-share-packages/
 
+# === 临时校验产物（v7.2.0 清理）===
+.tmp_*.json
+
 # === 健康检查临时产物（v6.8.29: 从根目录移入 logs/healthchecks/）===
 healthcheck-*.md
 healthcheck-*.html

@@ -2059,6 +2059,8 @@ def _run_monitor_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, 
     prop_state["last_monitor_at"] = now_utc()
     prop_state["last_monitor_score"] = monitor_result.get("monitor_independent_score", score_after)
     prop_state["last_monitor_assessment"] = monitor_result.get("overall_assessment", "")[:300]
+    # v7.2.0: 可执行性独立信号顶层快照（0 = 未评估），看板/dossier 直接读
+    prop_state["last_executability_score"] = monitor_result.get("executability_score", 0.0)
     self._set_proposal_state(proposal_id, prop_state)
 
     # v6.9.0 R3: 连续两轮下降且距最佳超过幅度 → 自动回退最佳轮次草稿

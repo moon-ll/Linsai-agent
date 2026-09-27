@@ -999,6 +999,53 @@ def _check_r1_start_failures() -> List[Dict[str, Any]]:
     return anomalies
 
 
+def _check_new_panel_requests() -> List[Dict[str, Any]]:
+    """v7.2.0: 新评审团请求即时通知——r3/平台带触发 panel_review_requested 后
+    立即提醒（不等 72h escalate 催办），避免课题静默挂队 3 天无人知晓。
+
+    触发条件：optimizing + panel_review_requested + panel_requested_at
+    距今 <= 2h。monitor 24h dedup 保证同一课题只提醒一次。
+    """
+    anomalies: List[Dict[str, Any]] = []
+    try:
+        from proposal_lifecycle import ProposalLifecycle
+        pl = ProposalLifecycle()
+        from datetime import timezone
+        now_dt = datetime.now(timezone.utc)
+        for p in pl.list_by_status("optimizing"):
+            pid = p["proposal_id"]
+            ps = pl._get_proposal_state(pid) or {}
+            if not ps.get("panel_review_requested"):
+                continue
+            requested_at = ps.get("panel_requested_at", "")
+            if not requested_at:
+                continue
+            try:
+                req_dt = datetime.fromisoformat(requested_at.replace("Z", "+00:00"))
+            except Exception:
+                continue
+            elapsed_h = (now_dt - req_dt).total_seconds() / 3600.0
+            if elapsed_h > 2.0:
+                continue  # 非新请求，交给 72h escalate 链路
+            reason = (ps.get("panel_review_reason") or "")[:80]
+            rounds = ps.get("optimization_rounds", 0)
+            score = ps.get("last_score", 0.0)
+            anomalies.append({
+                "type": "panel_request_new",
+                "proposal_id": pid,
+                "job_id": f"r{rounds}",
+                "message": (
+                    f"评审团请求：{pid[:40]} r{rounds}（{score:.2f}）"
+                    f"已转评审团队列——{reason}。请在 CoPilot 会话发起亲审"
+                    f"（panel_review --status 查看）"
+                ),
+            })
+    except Exception as e:
+        if _log:
+            _log.debug(f"[panel-request] 扫描异常: {e}")
+    return anomalies
+
+
 def run_monitor(dry_run: bool = False) -> Dict[str, Any]:
     """执行一次监控周期。
 
@@ -1066,6 +1113,11 @@ def run_monitor(dry_run: bool = False) -> Dict[str, Any]:
     # 缓存（6h dedup），转 anomaly 走标准飞书链路
     r1_anomalies = _check_r1_start_failures()
     anomalies.extend(r1_anomalies)
+
+    # v7.2.0: 新评审团请求即时通知（r3/平台带触发后 2h 内提醒一次，
+    # 不等 72h escalate）
+    panel_new = _check_new_panel_requests()
+    anomalies.extend(panel_new)
     for h in healed_items:
         anomalies.append(
             {

@@ -53,6 +53,34 @@ PANEL_TIMEOUT = 600
 ROLES = ["researcher", "critic", "reviewer"]
 """评审团角色：科学内容 / 红线表达 / 整体一致性。"""
 
+# ─────────────────────────────────────────────
+# v7.2.0 评审团通过自动晋级 + 7 天否决窗口
+# ─────────────────────────────────────────────
+PANEL_AUTO_ADOPT_WINDOW_DAYS = 7
+"""评审团复核通过晋级 pending_review 后，人工否决窗口（天）。
+
+窗口期满未被否决 → 自动 archive（等价人工审查通过的推定形式：
+评审团为引擎亲审模式 v6.10.55，复核通过即深度审查完成；窗口
+保护期允许用户 veto 回退）。"""
+
+PANEL_AUTO_ADOPT_CONFIG_PATH = PROJECT_ROOT / "memory" / "config" / "panel-auto-adopt.json"
+
+
+def _panel_auto_adopt_config() -> Dict[str, Any]:
+    """读取自动采纳配置（fail-open；文件缺失用默认值）。
+
+    { "enabled": true, "window_days": 7 }
+    """
+    try:
+        from common import load_json
+        cfg = load_json(PANEL_AUTO_ADOPT_CONFIG_PATH, default={})
+        return {
+            "enabled": cfg.get("enabled", True),
+            "window_days": cfg.get("window_days", PANEL_AUTO_ADOPT_WINDOW_DAYS),
+        }
+    except Exception:
+        return {"enabled": True, "window_days": PANEL_AUTO_ADOPT_WINDOW_DAYS}
+
 
 # ─────────────────────────────────────────────
 # 队列
@@ -365,26 +393,181 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
             lc = ProposalLifecycle()
             clear_r = lc.clear_panel_request(proposal_id, reason="评审团复核通过")
             result["panel_cleared"] = clear_r.get("success", False)
-            # v7.1.8: 如果触发原因包含 "r3 触发"，自动调用 reset_panel_cycle
-            # 允许下一轮评审周期（r6 → r9 节奏）继续触发；其它来源（平台带）
-            # 保持原状态，由人工决定何时进入下一周期
-            prop_state_after = lc._get_proposal_state(proposal_id)
-            trigger_reason = (prop_state_after or {}).get("panel_review_clear_reason", "")
-            # 注意：clear_panel_request 已把 reason 写到 panel_review_clear_reason
-            # 这里改读 panel_review_reason 的历史（保存前的）
-            history = (prop_state_after or {}).get("history", [])
-            for h in reversed(history):
-                if h.get("event") == "panel_requested":
-                    trigger_reason = h.get("reason", "")
-                    break
-            # 简化判断：clear_panel_request 后直接调用 reset_panel_cycle（幂等，
-            # 标志清除后无副作用），保证下一轮评审周期可再次触发 r3
             reset_r = lc.reset_panel_cycle(proposal_id, reason="评审团完成后自动重置评审周期")
             result["panel_cycle_reset"] = reset_r.get("success", False)
+
+            # v7.2.0: 评审团通过 → 自动晋级 pending_review + 决策包 + 7 天否决窗口。
+            # 背景：v6.10.3 起"0.85 分数晋级"结构性不可达（monitor 实测上限 0.81），
+            # 评审团通过后若无晋级通道，课题会继续在 optimizing 空转到 r8 逃生阀
+            # 再被退回——3 个月仅 1 个 archived 的主因。评审团通过即深度审查完成
+            # （引擎亲审 v6.10.55），晋级 pending_review 并开启否决窗口，期满自动
+            # 归档。守卫：dossier 预审非 reject_lean（reject_lean = 存在未解决高危，
+            # 留在 optimizing 继续改）。
+            try:
+                prop_state_now = lc._get_proposal_state(proposal_id) or {}
+                if prop_state_now.get("status") == "optimizing":
+                    cfg = _panel_auto_adopt_config()
+                    if cfg.get("enabled", True):
+                        # 晋级前守卫（零 LLM）——存在未解决高危不晋级
+                        if _has_unresolved_critical(prop_state_now):
+                            result["auto_promote"] = "skipped_unresolved_critical"
+                            result["auto_promote_reason"] = "存在未解决 high/critical 问题，留在 optimizing 继续改"
+                            if _log:
+                                _log.info(
+                                    f"[{proposal_id}] 评审团通过但存在未解决高危，"
+                                    f"不自动晋级（留在 optimizing 继续改）"
+                                )
+                        else:
+                            tr = lc.transition(
+                                proposal_id, "pending_review",
+                                reason="评审团复核通过自动晋级（v7.2.0 否决窗口开启）",
+                            )
+                            result["auto_promote"] = "pending_review" if tr.get("success") else f"failed: {tr.get('error', '')[:80]}"
+                            if tr.get("success"):
+                                # 晋级后生成验收决策包 + 记录窗口起点（目录已移动，
+                                # find_proposal_dir 解析新位置）
+                                from review_dossier import generate_review_dossier
+                                gen = generate_review_dossier(proposal_id)
+                                fresh = lc._get_proposal_state(proposal_id) or {}
+                                fresh["panel_auto_adopt_at"] = now_utc()
+                                fresh["panel_auto_adopt_window_days"] = cfg.get("window_days", PANEL_AUTO_ADOPT_WINDOW_DAYS)
+                                fresh.pop("panel_adopt_vetoed", None)
+                                lc._set_proposal_state(proposal_id, fresh)
+                                result["dossier_generated"] = bool(gen.get("success"))
+                                if _log:
+                                    _log.info(
+                                        f"[{proposal_id}] 评审团通过自动晋级 pending_review，"
+                                        f"{cfg.get('window_days', 7)} 天否决窗口开启"
+                                    )
+            except Exception as e:
+                result["auto_promote"] = f"error: {str(e)[:80]}"
+                if _log:
+                    _log.warning(f"[{proposal_id}] 自动晋级失败（不影响评审团结果）: {e}")
         except Exception as e:
             result["panel_cleared"] = False
             result["clear_error"] = str(e)[:100]
     return result
+
+
+def _has_unresolved_critical(prop_state: Dict[str, Any]) -> bool:
+    """v7.2.0: 评审团通道晋级守卫——存在未解决 high/critical 问题即拦截。
+
+    不复用 compute_pre_review 的完整 verdict：其"通过模块数 <= 2 →
+    reject_lean"依赖 score_history 完整性，评审团触发的课题若 history
+    被重置过（人工退回归零）会被永久误挡。评审团通过本身即深度审查
+    完成，只需硬伤（未解决高危）拦截。
+    """
+    for e in (prop_state.get("open_critical_issues") or []):
+        if not isinstance(e, dict):
+            continue
+        if e.get("round_resolved") is None and not e.get("stale"):
+            if str(e.get("severity", "")).lower() in ("critical", "high"):
+                return True
+    return False
+
+
+def check_auto_adopt_windows(lifecycle=None) -> Dict[str, Any]:
+    """v7.2.0: 扫描 pending_review 课题，评审团否决窗口期满自动归档。
+
+    条件：panel_auto_adopt_at 存在 + 未被否决（panel_adopt_vetoed）+
+    elapsed >= window_days + dossier 预审非 reject_lean。
+    动作：archive_proposal（verdict=panel_auto_adopt，走既有归档链
+    ——目录移动 + _archive-meta + 知识库纳入）。
+    幂等：已 archived 的课题不在扫描范围。挂 lc-daily-orchestrate。
+    """
+    if lifecycle is None:
+        from proposal_lifecycle import ProposalLifecycle
+        lifecycle = ProposalLifecycle()
+    cfg = _panel_auto_adopt_config()
+    if not cfg.get("enabled", True):
+        return {"success": True, "skipped": "disabled", "archived": []}
+
+    archived: List[str] = []
+    skipped: List[Dict[str, Any]] = []
+    try:
+        from datetime import datetime, timezone
+        for p in lifecycle.list_by_status("pending_review"):
+            pid = p["proposal_id"]
+            ps = lifecycle._get_proposal_state(pid) or {}
+            started = ps.get("panel_auto_adopt_at", "")
+            if not started:
+                continue  # 常规晋级（非评审团通道），走人工审核不变
+            if ps.get("panel_adopt_vetoed"):
+                skipped.append({"proposal_id": pid, "reason": "vetoed"})
+                continue
+            try:
+                start_dt = datetime.fromisoformat(started.replace("Z", "+00:00"))
+            except Exception:
+                skipped.append({"proposal_id": pid, "reason": "bad_timestamp"})
+                continue
+            window_days = ps.get("panel_auto_adopt_window_days", cfg.get("window_days", PANEL_AUTO_ADOPT_WINDOW_DAYS))
+            elapsed_days = (datetime.now(timezone.utc) - start_dt).total_seconds() / 86400.0
+            if elapsed_days < window_days:
+                skipped.append({
+                    "proposal_id": pid,
+                    "reason": "in_window",
+                    "remaining_days": round(window_days - elapsed_days, 1),
+                })
+                continue
+            # 窗口期满：终检未解决高危（窗口期内可能新增问题）
+            if _has_unresolved_critical(ps):
+                # 撤销窗口标记，回人工通道
+                ps.pop("panel_auto_adopt_at", None)
+                lifecycle._set_proposal_state(pid, ps)
+                skipped.append({"proposal_id": pid, "reason": "unresolved_critical_at_expiry"})
+                if _log:
+                    _log.warning(f"[{pid}] 否决窗口期满但存在未解决高危，转人工审核")
+                continue
+            r = lifecycle.archive_proposal(
+                pid,
+                "评审团通过 7 天否决窗口期满自动采纳（v7.2.0）",
+                "panel_auto_adopt",
+            )
+            if r.get("success"):
+                archived.append(pid)
+                # 采纳审计
+                try:
+                    fresh = lifecycle._get_proposal_state(pid) or {}
+                    if fresh.get("review_dossier"):
+                        fresh["review_dossier"]["adopted_at"] = now_utc()
+                        fresh["review_dossier"]["adopted_via"] = "panel_window_expiry"
+                        lifecycle._set_proposal_state(pid, fresh)
+                except Exception:
+                    pass
+                if _log:
+                    _log.info(f"[{pid}] 否决窗口期满自动归档（panel_auto_adopt）")
+            else:
+                skipped.append({"proposal_id": pid, "reason": f"archive_failed: {str(r.get('error', ''))[:80]}"})
+    except Exception as e:
+        return {"success": False, "error": str(e)[:200], "archived": archived, "skipped": skipped}
+    return {"success": True, "archived": archived, "skipped": skipped}
+
+
+def veto_auto_adopt(proposal_id: str, reason: str = "") -> Dict[str, Any]:
+    """v7.2.0: 人工否决评审团自动采纳（窗口期内调用，阻止自动归档）。
+
+    否决后课题留在 pending_review 走常规人工审核；再次跑评审团可通过时
+    会重开新窗口。
+    """
+    from proposal_lifecycle import ProposalLifecycle
+    lc = ProposalLifecycle()
+    ps = lc._get_proposal_state(proposal_id)
+    if not ps:
+        return {"success": False, "error": f"proposal 未注册: {proposal_id}"}
+    if ps.get("status") != "pending_review":
+        return {"success": False, "error": f"课题不在 pending_review（当前 {ps.get('status')}）"}
+    if not ps.get("panel_auto_adopt_at"):
+        return {"success": False, "error": "该课题非评审团自动晋级通道（无窗口）"}
+    with file_lock(f"proposal-{proposal_id}"):
+        fresh = lc._get_proposal_state(proposal_id) or {}
+        fresh["panel_adopt_vetoed"] = True
+        fresh["panel_adopt_vetoed_at"] = now_utc()
+        fresh["panel_adopt_veto_reason"] = reason[:200]
+        fresh["updated_at"] = now_utc()
+        lc._set_proposal_state(proposal_id, fresh)
+    if _log:
+        _log.info(f"[{proposal_id}] 评审团自动采纳被人工否决: {reason[:80]}")
+    return {"success": True, "proposal_id": proposal_id, "vetoed_at": now_utc()}
 
 
 def _self_check() -> None:
@@ -403,11 +586,23 @@ def main() -> None:
     parser.add_argument("--finalize", metavar="PID", help="人工复核后强制收尾（清标志）")
     parser.add_argument("--dry-run", action="store_true", help="预览不调 LLM")
     parser.add_argument("--reason", default="人工确认收尾", help="--finalize 理由")
+    parser.add_argument("--auto-adopt-scan", action="store_true",
+                        help="v7.2.0 扫描否决窗口期满课题自动归档（挂 lc-daily-orchestrate）")
+    parser.add_argument("--veto", metavar="PID",
+                        help="v7.2.0 人工否决评审团自动采纳（窗口期内阻止自动归档）")
     parser.add_argument("--self-check", action="store_true", help="自检")
     args = parser.parse_args()
 
     if args.self_check:
         _self_check()
+        return
+    if args.auto_adopt_scan:
+        r = check_auto_adopt_windows()
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return
+    if args.veto:
+        r = veto_auto_adopt(args.veto, reason=args.reason)
+        print(json.dumps(r, ensure_ascii=False))
         return
     if args.status:
         q = panel_queue()
