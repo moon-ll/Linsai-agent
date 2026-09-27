@@ -1,5 +1,24 @@
 # 变更记录
 
+## v7.2.1 - 2026-09-28 lc-micro-scheduler 漂移检测盲区修复
+
+体检发现（09-28 00h 报告 §2.1）：v7.1.7 微调度器节奏降频变更（5 分钟→15 分钟）部署不完整——
+代码常量已改但 cron 未重新 setup，4h 体检时实测 hermes cron 仍 `*/5 * * * 1-5`。
+
+根因：`cron_manifest.lc-micro-scheduler.schedule = None` 跳过 `validate_cron_topology` 漂移检测，
+导致运维端 issues=0 无任何告警，部署错误悄无声息 4h 才被发现。
+
+修复：
+- `cron_manifest.py`：import `MICRO_SCHEDULER_SCHEDULE` + `lc-micro-scheduler.schedule` 登记实际常量
+- 启用漂移检测：未来 schedule 错配 issues>0 立即告警
+- 已运行 `python3 scripts/proposal_lifecycle.py --setup-micro-scheduler` 重建 cron
+- `test_cron_stale_weekend_grace.py` 同步：测试临时修改 schedule 时同步清单 schedule 避免 drift 误报
+
+验证：
+- self_test **2040/2040 全绿**（含 test_cron_stale_weekend_grace 19/19）
+- `validate_cron_topology` 实测 issues=0（重建后无漂移）
+- hermes cron list 实测 `Schedule: */15 * * * 1-5` ✓
+
 ## v7.2.0 - 2026-09-27 评审团通过自动晋级 + 7 天否决窗口 + 可执行性维度 + CHANGELOG 归档
 
 用户裁决："按优先级，逐项完成优化"（基于 v7.1.9 整体评估的 P0/P1/P2 清单）

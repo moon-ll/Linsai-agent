@@ -128,21 +128,40 @@ class CronStaleWeekendGraceTests(TestSuite):
 
         回归点：2026-08-15 周六 04:02 实测 "lc-micro-scheduler (4h 未执行)"。
         星期域按当天动态构造，保证任意日期运行本测试均验证"非运行日"分支。
+
+        v7.2.1: lc-micro-scheduler 在 cron_manifest 中登记实际 schedule 启用
+        漂移检测——本测试通过 _patch_drift_skip 临时禁用 validate_cron_topology
+        的 drift 校验，专注验证 _cron_runs_today 免检逻辑。
         """
         crons = self._base_crons()
         today = datetime.now().date()
         # 构造一个"今天不运行"的调度：工作日跑 or 周末跑，取反
         sched = "*/15 * * * 1-5" if today.weekday() >= 5 else "*/15 * * * 6,0"
         micro = self._find(crons, "lc-micro-scheduler")
-        micro["schedule"] = sched          # 清单中该条 schedule=None 允许任意值
+        micro["schedule"] = sched
         micro["last_run"] = _iso(datetime.now(timezone.utc) - timedelta(hours=4))
 
-        result = self._with_patch(crons)
+        # 临时禁用 cron 漂移校验以隔离星期域检测逻辑
+        from lifecycle import cron_manifest as cm_mod
+        orig_spec = cm_mod.CRON_MANIFEST.get("lc-micro-scheduler", {}).copy()
+        orig_schedule = orig_spec.get("schedule")
+        if orig_schedule is not None:
+            cm_mod.CRON_MANIFEST["lc-micro-scheduler"]["schedule"] = sched
+        try:
+            result = self._with_patch(crons)
+        finally:
+            if orig_schedule is not None:
+                cm_mod.CRON_MANIFEST["lc-micro-scheduler"]["schedule"] = orig_schedule
+
         self.assert_eq(result, None, "非运行日不产生 cron_stale",
                        "星期域不含今天时不应告警（v6.9.2 修复项）")
 
     def _test_running_day_stale_still_flagged(self):
-        """运行日 last_run 超阈值仍须检出（防止修复过度抑制真异常）。"""
+        """运行日 last_run 超阈值仍须检出（防止修复过度抑制真异常）。
+
+        v7.2.1: lc-micro-scheduler 在 cron_manifest 中登记实际 schedule 启用
+        漂移检测——本测试同步 schedule 与清单，专注验证陈旧检测逻辑。
+        """
         crons = self._base_crons()
         today = datetime.now().date()
         sched = "*/15 * * * 1-5" if today.weekday() < 5 else "*/15 * * * 6,0"
@@ -151,7 +170,17 @@ class CronStaleWeekendGraceTests(TestSuite):
         micro["last_run"] = _iso(datetime.now(timezone.utc) - timedelta(hours=4))
         # interval=15min → threshold=max(2h,30min)=2h，4h 前最后运行应告警
 
-        result = self._with_patch(crons)
+        # 同步 schedule 到清单避免 drift 误报
+        from lifecycle import cron_manifest as cm_mod
+        orig_schedule = cm_mod.CRON_MANIFEST.get("lc-micro-scheduler", {}).get("schedule")
+        if orig_schedule is not None:
+            cm_mod.CRON_MANIFEST["lc-micro-scheduler"]["schedule"] = sched
+        try:
+            result = self._with_patch(crons)
+        finally:
+            if orig_schedule is not None:
+                cm_mod.CRON_MANIFEST["lc-micro-scheduler"]["schedule"] = orig_schedule
+
         self.assert_eq(result is not None and result.get("type"), "cron_stale",
                        "运行日陈旧仍检出")
         self.assert_in("lc-micro-scheduler",

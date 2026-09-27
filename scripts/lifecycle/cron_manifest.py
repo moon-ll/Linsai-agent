@@ -35,6 +35,7 @@ from .constants import (
     KB_DISTILL_SUNDAY_CRON_NAME,
     KB_DISTILL_SUNDAY_SCHEDULE,
     KB_SYNC_CRON_NAME,
+    MICRO_SCHEDULER_SCHEDULE,  # v7.2.1: 启用 lc-micro-scheduler 漂移检测
     WEEKEND_INPUT_ANCHOR_CRONS,
     WEEKEND_INPUT_CRON_NAME,
     WEEKEND_INPUT_NIGHT_CRONS,
@@ -139,7 +140,10 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
         "depends": [],
     },
     "lc-micro-scheduler": {
-        "schedule": None,
+        # v7.2.1: 登记实际 schedule 启用 validate_cron_topology 漂移检测
+        # 历史 schedule=None 跳过漂移检测 → v7.1.7 节奏降频（5→15 分钟）
+        # 部署未生效 4h 才被体检发现
+        "schedule": MICRO_SCHEDULER_SCHEDULE,
         "category": "scheduler",
         "purpose": "微调度器：时段内派发 job、清理 stale、维护看板",
         "depends": ["lc-daily-orchestrate"],
