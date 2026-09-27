@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_02038-floquet-topological-state-induced-by-light-driven-band-inver"
 type: "papers"
 created: "2026-09-25T18:38:20Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Floquet topological state induced by light-driven band inversion in SnTe", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2026-2608.02038-floquet-topological-state-induced-by-light-driven-band-inver.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2608.02038.md"]
+
 ---
 
 • # 量子 Gibbs 采样器收敛监控准则：基于弱测量记录的零成本停止规则

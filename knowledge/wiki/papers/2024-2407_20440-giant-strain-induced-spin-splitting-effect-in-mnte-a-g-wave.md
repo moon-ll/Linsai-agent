@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2407_20440-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave"
 type: "papers"
 created: "2026-09-26T12:30:33Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2024-2407.20440-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Giant Strain-Induced Spin Splitting Effect in MnTe, a g-Wave Altermagnetic Semiconductor

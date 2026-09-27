@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2412_16745-attosecond-metrology-in-a-continuous-high-harmonic-spectrum"
 type: "papers"
 created: "2026-08-29T02:54:27Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2024-2412.16745-attosecond-metrology-in-a-continuous-high-harmonic-spectrum.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # ViM-Disparity：以双向状态空间模型桥接视差估计的速度、精度与内存开销

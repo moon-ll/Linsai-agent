@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_04671-critically-coupled-zeroth-order-resonance-for-ultrathin-nonl"
 type: "papers"
 created: "2026-09-26T20:47:20Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["相位匹配"]
 source_raw: "2026-2607.04671-critically-coupled-zeroth-order-resonance-for-ultrathin-nonl.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Critically coupled zeroth-order resonance for ultrathin nonlinear photonics——3R-MoS₂ 临界耦合零阶共振腔实现 1.19×10⁵ 倍 SHG 增强

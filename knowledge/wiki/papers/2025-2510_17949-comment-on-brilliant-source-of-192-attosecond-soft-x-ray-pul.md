@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_17949-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul"
 type: "papers"
 created: "2026-08-29T04:22:59Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul", "2510.04086", "2510.17949", "FROG", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2025-2510.17949-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:02Z"
 merged_from: ["wiki/papers/2510.17949.md"]
+
 ---
 
 • # Comment on 'Brilliant source of 19.2 attosecond soft X-ray pulses below the atomic unit of time'

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2307_06997-dynamic-twisting-and-imaging-of-moiré-crystals"
 type: "papers"
 created: "2026-09-25T19:26:35Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Dynamic twisting and imaging of moiré crystals", "general-moire-strong-field-probe-20260726"]
 source_raw: "2025-2307.06997-dynamic-twisting-and-imaging-of-moiré-crystals.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2307.06997.md"]
+
 ---
 
 • # 动态扭转与成像莫尔晶体：AFM 驱动金属转子实现单器件原位角度调控

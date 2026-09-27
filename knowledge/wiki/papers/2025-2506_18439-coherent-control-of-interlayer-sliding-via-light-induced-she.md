@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_18439-coherent-control-of-interlayer-sliding-via-light-induced-she"
 type: "papers"
 created: "2026-08-29T08:12:55Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2506.18439-coherent-control-of-interlayer-sliding-via-light-induced-she.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

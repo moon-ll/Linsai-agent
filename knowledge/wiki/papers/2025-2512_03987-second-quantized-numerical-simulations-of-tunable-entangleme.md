@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_03987-second-quantized-numerical-simulations-of-tunable-entangleme"
 type: "papers"
 created: "2026-09-26T12:13:52Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.03987-second-quantized-numerical-simulations-of-tunable-entangleme.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 量子高次谐波纠缠的可调谐二量子化数值模拟

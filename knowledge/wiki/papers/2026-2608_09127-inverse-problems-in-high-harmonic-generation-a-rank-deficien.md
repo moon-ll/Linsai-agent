@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_09127-inverse-problems-in-high-harmonic-generation-a-rank-deficien"
 type: "papers"
 created: "2026-08-29T04:54:02Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.09127-inverse-problems-in-high-harmonic-generation-a-rank-deficien.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # High Fidelity Capture, Reconstruction, and Transfer of Human Demonstrations for Robot-Assisted Bathing

@@ -1,4 +1,5 @@
 ---
+
 title: "2022-2203_04354-theory-of-entanglement-and-measurement-in-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T08:02:22Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2203.04354-theory-of-entanglement-and-measurement-in-high-harmonic-gene.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 高次谐波产生中的纠缠与测量理论

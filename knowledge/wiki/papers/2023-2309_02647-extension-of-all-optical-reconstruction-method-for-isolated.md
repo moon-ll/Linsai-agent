@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2309_02647-extension-of-all-optical-reconstruction-method-for-isolated"
 type: "papers"
 created: "2026-09-27T03:21:26Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["FROG", "强场超快"]
 source_raw: "2023-2309.02647-extension-of-all-optical-reconstruction-method-for-isolated.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 全光重构阿秒脉冲方法的三重扩展：形变 IAP 谱相位、IR 载波包络相位与单驱动高次谐波相位

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_11360-artificial-atom-arrays-in-moiré-superlattices-for-quantum-op"
 type: "papers"
 created: "2026-08-29T08:51:19Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2604.11360-artificial-atom-arrays-in-moiré-superlattices-for-quantum-op.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Artificial-atom arrays in moiré superlattices for quantum optics

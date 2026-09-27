@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_12353-gate-tunable-spin-valley-transport-via-carrier-vel"
 type: "papers"
 created: "2026-08-29T16:57:07Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$", "强场超快"]
 source_raw: "2026-2606.12353-gate-tunable-spin-valley-transport-via-carrier-vel.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$

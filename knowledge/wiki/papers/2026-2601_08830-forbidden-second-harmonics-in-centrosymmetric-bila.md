@@ -1,11 +1,14 @@
 ---
+
 title: "2026-2601_08830-forbidden-second-harmonics-in-centrosymmetric-bila"
 type: "papers"
 created: "2026-08-29T14:32:50Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2026-2601.08830-forbidden-second-harmonics-in-centrosymmetric-bila.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Forbidden second harmonics in centrosymmetric bilayer crystals

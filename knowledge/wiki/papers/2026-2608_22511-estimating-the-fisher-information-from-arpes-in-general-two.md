@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_22511-estimating-the-fisher-information-from-arpes-in-general-two"
 type: "papers"
 created: "2026-09-26T12:31:40Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2026-2608.22511-estimating-the-fisher-information-from-arpes-in-general-two.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Estimating the Fisher Information from ARPES in general two-band models

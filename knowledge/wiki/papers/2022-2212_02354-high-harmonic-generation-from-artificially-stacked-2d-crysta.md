@@ -1,4 +1,5 @@
 ---
+
 title: "2022-2212_02354-high-harmonic-generation-from-artificially-stacked-2d-crysta"
 type: "papers"
 created: "2026-08-29T08:09:55Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2212.02354", "Berry曲率", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配"]
 source_raw: "2022-2212.02354-high-harmonic-generation-from-artificially-stacked-2d-crysta.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:52Z"
 merged_from: ["wiki/papers/2212.02354.md"]
+
 ---
 
 • # High-harmonic generation from artificially stacked 2D crystals

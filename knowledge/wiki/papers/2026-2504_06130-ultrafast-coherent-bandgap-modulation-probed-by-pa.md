@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2504_06130-ultrafast-coherent-bandgap-modulation-probed-by-pa"
 type: "papers"
 created: "2026-08-29T16:18:10Z"
@@ -7,10 +8,12 @@ tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
 related: ["2606.02238", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics", "相位匹配"]
 source_raw: "2026-2504.06130-ultrafast-coherent-bandgap-modulation-probed-by-pa.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:34Z"
 merged_from: ["wiki/papers/2504.06130.md"]
+
 ---
 
 • # Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics

@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2405_16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic"
 type: "papers"
 created: "2026-08-29T08:17:19Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2024-2405.16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Impact of crystal symmetries and Weyl nodes on high-harmonic generation in Weyl semimetal TaAs

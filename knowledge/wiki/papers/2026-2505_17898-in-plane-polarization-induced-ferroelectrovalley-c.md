@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2505_17898-in-plane-polarization-induced-ferroelectrovalley-c"
 type: "papers"
 created: "2026-08-29T17:05:35Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "瞬态吸收光谱"]
 source_raw: "2026-2505.17898-in-plane-polarization-induced-ferroelectrovalley-c.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # In-plane polarization induced ferroelectrovalley coupling in a two-dimensional rare-earth halide

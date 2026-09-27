@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_07115-a-numerical-perspective-on-moiré-superlattices-from-single-p"
 type: "papers"
 created: "2026-09-26T20:52:38Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["dmft", "强场超快"]
 source_raw: "2025-2512.07115-a-numerical-perspective-on-moiré-superlattices-from-single-p.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • 我先尝试获取论文剩余章节（截断处之后），再撰写笔记。

@@ -1,4 +1,5 @@
 ---
+
 title: "Floquet拓扑分类的开创性工作——Kitagawa et al. 2010"
 type: "papers"
 created: "2026-09-17T10:54:31Z"
@@ -7,12 +8,14 @@ tags: ["Floquet拓扑", "周期驱动量子系统", "Chern数", "非平衡拓扑
 related: ["1010.6126", "Floquet理论", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "拓扑不变量", "拓扑绝缘体", "高次谐波产生", "高次谐波产生中的拓扑效应"]
 source_raw: "2010-1010.6126-topological-characterization-of-periodically-driven-quantum.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:41:47Z"
 merged_from: ["wiki/papers/1010.6126.md"]
+
 ---
 
 # Floquet拓扑分类的开创性工作——Kitagawa et al. 2010

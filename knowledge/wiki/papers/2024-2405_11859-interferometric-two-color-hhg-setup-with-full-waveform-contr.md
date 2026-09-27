@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2405_11859-interferometric-two-color-hhg-setup-with-full-waveform-contr"
 type: "papers"
 created: "2026-09-27T02:18:50Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2405.11859", "三步模型", "固体高次谐波", "强场超快", "波形控制", "高次谐波产生"]
 source_raw: "2024-2405.11859-interferometric-two-color-hhg-setup-with-full-waveform-contr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 双色HHG干涉装置：基于SLM实现全波形控制的高灵活双色高次谐波产生装置

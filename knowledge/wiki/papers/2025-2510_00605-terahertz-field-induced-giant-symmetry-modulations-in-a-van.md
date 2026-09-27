@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_00605-terahertz-field-induced-giant-symmetry-modulations-in-a-van"
 type: "papers"
 created: "2026-08-29T02:27:42Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2510.00605", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "高次谐波产生"]
 source_raw: "2025-2510.00605-terahertz-field-induced-giant-symmetry-modulations-in-a-van.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:00Z"
 merged_from: ["wiki/papers/2510.00605.md"]
+
 ---
 
 • # Terahertz field-induced giant symmetry modulations in a van der Waals antiferromagnet

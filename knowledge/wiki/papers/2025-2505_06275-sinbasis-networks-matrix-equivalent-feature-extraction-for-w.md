@@ -1,4 +1,5 @@
 ---
+
 title: "SinBasis Networks：面向类波光学光谱图的矩阵等价特征提取——论文精读笔记"
 type: "papers"
 created: "2026-08-15T22:00:35Z"
@@ -7,11 +8,13 @@ tags: ["阿秒条纹", "神经网络", "光谱图特征提取", "相位恢复", 
 related: ["2505.06275", "FROG", "FROG-CRAB", "RABBITT", "VTGPA", "general-attosecond-streaking-20260822", "key-transient-quantum-phase-optical-20260726", "强场超快", "相位恢复算法", "瞬态量子相位光学", "阿秒条纹谱重建"]
 source_raw: "2025-2505.06275-sinbasis-networks-matrix-equivalent-feature-extraction-for-w.md"
 growth_stage: "mature"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:36Z"
 merged_from: ["wiki/papers/2505.06275.md"]
+
 ---
 
 # SinBasis Networks: Matrix-Equivalent Feature Extraction for Wave-Like Optical Spectrograms

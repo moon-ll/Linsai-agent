@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2508_11228-light-induced-quantum-anomalous-hall-effect-in-cubic-rashba"
 type: "papers"
 created: "2026-08-29T05:41:05Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快", "拓扑绝缘体", "阿秒条纹相机"]
 source_raw: "2025-2508.11228-light-induced-quantum-anomalous-hall-effect-in-cubic-rashba.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Light Induced Quantum Anomalous Hall Effect in Cubic Rashba Spin-Orbit Coupled Systems

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2508_00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-25T19:27:26Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution", "dmft", "三步模型", "交变磁体", "量子几何反演"]
 source_raw: "2025-2508.00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:51Z"
 merged_from: ["wiki/papers/2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution.md"]
+
 ---
 
 • # Tracking doublon-holon dynamics in high-harmonic generation from Mott insulators

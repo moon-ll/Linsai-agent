@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_20608-from-quantum-geometry-to-non-linear-optics-and-gerbes-recent"
 type: "papers"
 created: "2026-09-26T12:25:17Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "拓扑绝缘体"]
 source_raw: "2025-2511.20608-from-quantum-geometry-to-non-linear-optics-and-gerbes-recent.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 量子几何到非线性光学与 gerbe：拓扑能带理论的最新进展（Bzdušek 2025/2026）

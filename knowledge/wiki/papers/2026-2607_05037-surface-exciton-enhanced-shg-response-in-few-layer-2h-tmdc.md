@@ -1,11 +1,14 @@
 ---
+
 title: "2026-2607_05037-surface-exciton-enhanced-shg-response-in-few-layer-2h-tmdc"
 type: "papers"
 created: "2026-09-26T23:16:09Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2026-2607.05037-surface-exciton-enhanced-shg-response-in-few-layer-2h-tmdc.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 表面激子增强的少层 2H-TMDC 二次谐波响应

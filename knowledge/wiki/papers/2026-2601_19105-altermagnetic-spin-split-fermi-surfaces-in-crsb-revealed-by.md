@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2601_19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by"
 type: "papers"
 created: "2026-08-29T04:28:44Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2601.19105", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2026-2601.19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:16Z"
 merged_from: ["wiki/papers/2601.19105.md"]
+
 ---
 
 • # Altermagnetic spin-split Fermi surfaces in CrSb revealed by quantum oscillation measurements

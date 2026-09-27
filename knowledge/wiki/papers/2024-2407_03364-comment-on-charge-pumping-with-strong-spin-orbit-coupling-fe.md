@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2407_03364-comment-on-charge-pumping-with-strong-spin-orbit-coupling-fe"
 type: "papers"
 created: "2026-08-29T09:06:05Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2304.02619", "强场超快", "磁驱动高次谐波产生的标度律与自旋-轨道耦合体系", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.03364-comment-on-charge-pumping-with-strong-spin-orbit-coupling-fe.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Comment on "Charge pumping with strong spin-orbit coupling: Fermi surface breathing, Berry curvature, and higher harmonic generation"

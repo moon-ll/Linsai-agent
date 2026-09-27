@@ -1,4 +1,5 @@
 ---
+
 title: "ABACUS中数值原子轨道RT-TDDFT的统一异构实现"
 type: "papers"
 created: "2026-08-16T14:15:36Z"
@@ -7,9 +8,11 @@ tags: ["RT-TDDFT", "ABACUS", "GPU加速", "数值原子轨道", "第一性原理
 related: ["ABACUS", "GPU加速", "TDDFT", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "固体高次谐波产生", "实时含时密度泛函理论", "强场动力学", "强场超快", "数值原子轨道基组", "高次谐波产生"]
 source_raw: "2026-2603.21835-a-unified-heterogeneous-implementation-of-numerical-atomic-o.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # ABACUS中数值原子轨道RT-TDDFT的统一异构实现

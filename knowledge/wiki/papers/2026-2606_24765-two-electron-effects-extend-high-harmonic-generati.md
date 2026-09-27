@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_24765-two-electron-effects-extend-high-harmonic-generati"
 type: "papers"
 created: "2026-08-29T14:45:11Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2606.24765", "Two-Electron Effects Extend High-Harmonic Generation into the keV Regime", "general-quantum-geometry-inversion-20260726", "三步模型", "强场超快", "相位匹配"]
 source_raw: "2026-2606.24765-two-electron-effects-extend-high-harmonic-generati.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:48Z"
 merged_from: ["wiki/papers/2606.24765.md"]
+
 ---
 
 # Two-Electron Effects Extend High-Harmonic Generation into the keV Regime

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_25214-moiré-enabled-optical-vortex-with-tunable-topological-charge"
 type: "papers"
 created: "2026-09-26T14:58:07Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2510.25214-moiré-enabled-optical-vortex-with-tunable-topological-charge.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:52Z"
 merged_from: ["wiki/papers/2510.25214.md"]
+
 ---
 
 • # 扭转双层莫尔光子晶体中拓扑荷可调的光学涡旋阵列

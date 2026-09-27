@@ -1,4 +1,5 @@
 ---
+
 title: "2010-1006_1827-attosecond-streaking-enables-the-measurement-of-quantum-phas"
 type: "papers"
 created: "2026-08-29T10:15:59Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["1006.1827", "FROG", "Krausz", "general-attosecond-streaking-20260822", "强场超快", "高次谐波产生"]
 source_raw: "2010-1006.1827-attosecond-streaking-enables-the-measurement-of-quantum-phas.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:15Z"
 merged_from: ["wiki/papers/1006.1827.md"]
+
 ---
 
 # 阿秒条纹测量技术实现量子相位测量

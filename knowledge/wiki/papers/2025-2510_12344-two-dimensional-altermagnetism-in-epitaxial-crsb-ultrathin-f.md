@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_12344-two-dimensional-altermagnetism-in-epitaxial-crsb-ultrathin-f"
 type: "papers"
 created: "2026-08-29T08:46:51Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2510.12344", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.12344-two-dimensional-altermagnetism-in-epitaxial-crsb-ultrathin-f.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:01Z"
 merged_from: ["wiki/papers/2510.12344.md"]
+
 ---
 
 • # Two-Dimensional Altermagnetism in Epitaxial CrSb Ultrathin Films

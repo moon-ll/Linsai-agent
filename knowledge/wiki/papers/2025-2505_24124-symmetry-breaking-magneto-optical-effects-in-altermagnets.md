@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2505_24124-symmetry-breaking-magneto-optical-effects-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:32:12Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2505.24124", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2025-2505.24124-symmetry-breaking-magneto-optical-effects-in-altermagnets.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:39Z"
 merged_from: ["wiki/papers/2505.24124.md"]
+
 ---
 
 • # 预测应变介导的交变磁体磁光响应可作为识别交变磁体的通用实验策略

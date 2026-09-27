@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_13901-contrasting-ultrafast-light-driven-electron-hole-interaction"
 type: "papers"
 created: "2026-09-25T18:54:01Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.13901-contrasting-ultrafast-light-driven-electron-hole-interaction.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 对比单层 MoS₂ 与金属 NbSe₂ 中超快光驱动电子-空穴相互作用动力学

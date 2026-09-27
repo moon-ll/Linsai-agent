@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2501_17140-interlayer-hopping-between-surface-mott-insulator-and-bulk-b"
 type: "papers"
 created: "2026-09-25T17:58:34Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "dmft", "强场超快"]
 source_raw: "2025-2501.17140-interlayer-hopping-between-surface-mott-insulator-and-bulk-b.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 1T-TaS2 层间 Mott 绝缘体与带绝缘体跃迁（2501.17140）深度研究笔记

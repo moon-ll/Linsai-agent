@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_09399-simulation-of-the-space-charge-limited-current-den"
 type: "papers"
 created: "2026-08-29T16:35:37Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2602.09399-simulation-of-the-space-charge-limited-current-den.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 时间变分脉冲注入下空间电荷限制电流密度的 PIC 模拟

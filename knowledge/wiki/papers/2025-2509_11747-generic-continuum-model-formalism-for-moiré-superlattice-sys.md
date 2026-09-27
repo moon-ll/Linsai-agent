@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_11747-generic-continuum-model-formalism-for-moiré-superlattice-sys"
 type: "papers"
 created: "2026-09-25T20:28:34Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Generic continuum model formalism for moiré superlattice systems", "dmft", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2509.11747-generic-continuum-model-formalism-for-moiré-superlattice-sys.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:51Z"
 merged_from: ["wiki/papers/2509.11747.md"]
+
 ---
 
 • # 通用 moiré 超晶格连续模型形式化方法（Generic continuum model formalism for moiré superlattice systems）

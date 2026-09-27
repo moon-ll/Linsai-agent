@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2507_03791-floquet-engineering-unveiled-by-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T12:38:41Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "floquet-engineering", "拓扑绝缘体"]
 source_raw: "2025-2507.03791-floquet-engineering-unveiled-by-high-harmonic-generation.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Floquet-engineering unveiled by high-harmonic generation（Zhao et al., arXiv:2507.03791, 2026）

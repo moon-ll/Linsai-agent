@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2502_16353-full-film-dry-transfer-of-mbe-grown-van-der-waals-materials"
 type: "papers"
 created: "2026-09-27T03:16:42Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["general-mos2-20260905", "pump-probe", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2502.16353-full-film-dry-transfer-of-mbe-grown-van-der-waals-materials.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:48Z"
 merged_from: ["wiki/papers/2502.16353.md"]
+
 ---
 
 • # MBE 生长范德华材料的全膜干法转移（PCL 聚合物辅助转移法）

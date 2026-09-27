@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2404_07352-nonlinear-hall-effect-in-isotropic-k-cubed-rashba-model-berr"
 type: "papers"
 created: "2026-09-26T22:51:44Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2024-2404.07352-nonlinear-hall-effect-in-isotropic-k-cubed-rashba-model-berr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 非线性霍尔效应的 Berry 曲率偶极工程：面内磁场调控的各向同性 k³ Rashba 模型

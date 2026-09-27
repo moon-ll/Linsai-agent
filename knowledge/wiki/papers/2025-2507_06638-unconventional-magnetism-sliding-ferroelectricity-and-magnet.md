@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2507_06638-unconventional-magnetism-sliding-ferroelectricity-and-magnet"
 type: "papers"
 created: "2026-08-29T12:56:50Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快", "自旋空间群对称性分析", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.06638-unconventional-magnetism-sliding-ferroelectricity-and-magnet.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 维度驱动的交变磁 crossover、滑移铁电性与可调磁光克尔效应：H′-Co₂CF₂ 多铁双层的第一性原理研究

@@ -1,4 +1,5 @@
 ---
+
 title: "2020-2006_09376-visualization-of-two-dimensional-transition-dipole-moment-te"
 type: "papers"
 created: "2026-08-29T10:41:48Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["三步模型"]
 source_raw: "2020-2006.09376-visualization-of-two-dimensional-transition-dipole-moment-te.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 利用高次谐波可视化动量空间中二维跃迁偶极矩纹理
@@ -251,3 +254,24 @@ $$\mathbf{D}_{cv}^*(\mathbf{k}_r) \propto \mathbf{j}_{er}(\omega) / (\alpha(\the
 
 - [[三步模型]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：带隙共振 interband HHG 可视化动量空间跃迁偶极矩纹理（黑磷：产额+偏振取向依赖重建 TDM）
+
+**原理**：把驱动光调谐至带隙共振（MIR 光子能量覆盖 BP 带隙 0.3 eV），选择性激发带边附近的电子-空穴对：共振条件下谐波发射由带间极化主导，辐射场正比于复合偶极 D_cv(k_r)（k_r 满足 εg(k_r)=ℏω 且 (k_r−k_i)∥F₀，简单能带下 k_r 集合构成单条闭合等能线），因此测量 HHG 产额与偏振的晶体取向（θ）依赖即可重建等能线上的 TDM 纹理：D*_cv(k_r) ∝ j_er(ω)/(α·(D_cv(k_i)·F₀))。黑磷为理想平台：直接带隙 0.3 eV（Z 点）、D₂h 点群、准一维有效质量各向异性、无简并、带间极化主导。关键实验事实：H3 产额近 cos²θ（带边 TDM 均匀），H5/H7/H9 在 θ约40° 达最大且随阶次增强；θ=40° 时高阶谐波偏振几乎垂直于驱动——证明远离带边 TDM 几乎垂直于 k，BP 准一维图像不适用于高阶非线性过程。tight-binding（Takao 方法、4 子格 3s/3p 轨道、16×16 久期方程）定性吻合；实验 TDM 的 ZZ 分量比计算大约 3 倍（乘 3 修正后完全吻合）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料与样品 | bulk BP：直接带隙 0.3 eV（Z 点）、D₂h 点群；Scotch-tape 剥离约 30 nm 薄层于熔融石英（薄于波长、忽略传播效应）；氮气手套箱制备保存 | 研究方法·材料体系/样品制备 |
+| MIR 驱动 | 4.8 µm（0.26 eV，覆盖 0.3 eV 带隙共振）；60 fs；0.05–0.37 TW/cm²；焦斑 60 µm FWHM；OPA+AgGaSe₂ 差频产生（Ti:sa 35 fs/7 mJ/800 nm/1 kHz 泵浦） | 研究方法·实验技术 |
+| 探测 | H3–H13（InGaAs 线阵测 H3，Si CCD 测高阶）；wire-grid polarizer 偏振解析；晶体取向由线性二向色性确定 | 研究方法·实验技术 |
+| TDM 提取 | D*_cv(k_r) ∝ j_er(ω)/[α(θ,F₀,ω,Ω)·(D_cv(k_i)·F₀)]；重建等能线：H3(0.8 eV)/H5(1.3 eV)/H7(1.8 eV)/H9(2.3 eV) | 研究方法·理论模型/主要发现·TDM 纹理重建 |
+| 取向依赖 | H3 产额近 cos²θ（θ=90° ZZ 方向强烈抑制，与 |D_cv(k_i)·F₀|²∝cos²θ 一致）；H5-H9 在 θ约40° 最大且随阶次增强；θ=40° 时 H5+ 偏振几乎垂直于驱动（此前未观察） | 主要发现·晶体取向依赖/偏振状态 |
+| 理论对比 | tight-binding 最近邻 A(C)-B(D) 键合定性一致；实验 TDM ZZ 分量比计算大约 3 倍，修正后产额与偏振完全吻合 | 主要发现·与 Tight-binding 计算的比较 |
+
+**适用边界**：基于简单二能带/单等能线近似（多能带简并体系 TDM-HHG 关系复杂化）；依赖 interband-resonant 主导假设（intraband 可忽略限于 BP）；中心对称材料（无偶次谐波）；更高能量区 TDM 因信噪比无法重建；H7/H9 偏振数据未充分分析；实验-理论 3 倍差异根源（波函数细节/远程键合/激子效应）未定；薄至 30 nm 假设 bulk 响应、忽略传播；未做时间分辨。
+**代表作**：Uchida, Pareek, Nagai, Dani, Tanaka, arXiv:2006.09376（Nat. Phys. 级）；Ghimire 2011（固体 HHG 脉络）；Takao tight-binding（BP 能带）
+*方法卡回补 2026-09-27*

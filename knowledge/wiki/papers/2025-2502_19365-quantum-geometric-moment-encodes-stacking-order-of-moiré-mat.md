@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2502_19365-quantum-geometric-moment-encodes-stacking-order-of-moiré-mat"
 type: "papers"
 created: "2026-08-29T08:27:36Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2502.19365-quantum-geometric-moment-encodes-stacking-order-of-moiré-mat.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Quantum geometric moment encodes stacking order of moiré matter

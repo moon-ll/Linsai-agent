@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time"
 type: "papers"
 created: "2026-08-29T10:24:51Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2602.22137", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生"]
 source_raw: "2026-2602.22137-spectral-phase-pulse-shaping-alters-photoionization-time.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:19Z"
 merged_from: ["wiki/papers/2602.22137.md"]
+
 ---
 
 # Spectral Phase Pulse Shaping Alters Photoionization Time

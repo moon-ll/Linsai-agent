@@ -1,4 +1,5 @@
 ---
+
 title: "2022-2208_10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p"
 type: "papers"
 created: "2026-08-29T10:52:06Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "固体高次谐波", "拓扑绝缘体"]
 source_raw: "2022-2208.10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Transition from multiphoton to tunneling ionization in the process of high harmonic generation in solids

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2409_14855-nonlinear-field-dependence-of-hall-effect-and-high-mobility"
 type: "papers"
 created: "2026-09-26T22:31:53Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes"]
 source_raw: "2025-2409.14855-nonlinear-field-dependence-of-hall-effect-and-high-mobility.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # CrSb 交变磁单晶的霍尔非线性场依赖与高迁移率多载流子输运（深度阅读笔记）

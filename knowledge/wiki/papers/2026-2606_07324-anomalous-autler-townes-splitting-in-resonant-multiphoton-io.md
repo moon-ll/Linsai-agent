@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_07324-anomalous-autler-townes-splitting-in-resonant-multiphoton-io"
 type: "papers"
 created: "2026-08-29T04:57:49Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "高次谐波产生"]
 source_raw: "2026-2606.07324-anomalous-autler-townes-splitting-in-resonant-multiphoton-io.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 异常Autler-Townes分裂：亮压缩真空驱动的共振多光子电离

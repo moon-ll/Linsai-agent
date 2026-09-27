@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_14665-accurate-and-scalable-exchange-correlation-with-deep-learnin"
 type: "papers"
 created: "2026-09-26T23:36:54Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2506.14665", "强场超快"]
 source_raw: "2025-2506.14665-accurate-and-scalable-exchange-correlation-with-deep-learnin.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Skala：基于深度学习的精确可扩展交换关联泛函（arXiv:2506.14665）

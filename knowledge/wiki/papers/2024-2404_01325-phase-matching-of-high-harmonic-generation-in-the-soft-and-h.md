@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2404_01325-phase-matching-of-high-harmonic-generation-in-the-soft-and-h"
 type: "papers"
 created: "2026-08-29T14:28:54Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["三步模型", "相位匹配"]
 source_raw: "2024-2404.01325-phase-matching-of-high-harmonic-generation-in-the-soft-and-h.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Phase Matching of High Harmonic Generation in the Soft and Hard X-ray Regions of the Spectrum

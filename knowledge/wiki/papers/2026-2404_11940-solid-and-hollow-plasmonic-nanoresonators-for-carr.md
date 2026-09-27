@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2404_11940-solid-and-hollow-plasmonic-nanoresonators-for-carr"
 type: "papers"
 created: "2026-08-29T15:20:14Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["固体高次谐波"]
 source_raw: "2026-2404.11940-solid-and-hollow-plasmonic-nanoresonators-for-carr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Solid and hollow plasmonic nanoresonators for carrier envelope phase read-out

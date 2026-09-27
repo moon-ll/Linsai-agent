@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2412_08881-ultrafast-quantum-light-uncertainty-dynamics-in-real-time"
 type: "papers"
 created: "2026-08-29T05:50:27Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["波形控制", "相位匹配"]
 source_raw: "2024-2412.08881-ultrafast-quantum-light-uncertainty-dynamics-in-real-time.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 实时超快量子光不确定性动力学：四波混频压缩光的阿秒操控与量子通信应用

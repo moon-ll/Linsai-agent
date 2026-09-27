@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_31083-attosecond-compression-of-relativistic-electron-pu"
 type: "papers"
 created: "2026-08-29T18:02:21Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Attosecond Compression of Relativistic Electron Pulses via Continuous Harmonic Undulator Resonance", "pump-probe", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.31083-attosecond-compression-of-relativistic-electron-pu.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:42Z"
 merged_from: ["wiki/papers/2605.31083.md"]
+
 ---
 
 • # 连续谐波波荡器共振实现相对论电子脉冲的阿秒压缩

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_15786-physics-informed-neural-networks-for-solving-saddl"
 type: "papers"
 created: "2026-09-03T04:50:36Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2603.15786", "2605.03794", "三步模型", "物理信息神经网络（PINN）"]
 source_raw: "2026-2603.15786-physics-informed-neural-networks-for-solving-saddl.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:23Z"
 merged_from: ["wiki/papers/2603.15786.md"]
+
 ---
 
 # Physics-informed Neural Networks 求解强场 ATI 鞍点方程：方法、验证与限制

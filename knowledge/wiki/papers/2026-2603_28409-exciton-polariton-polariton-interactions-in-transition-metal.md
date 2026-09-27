@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_28409-exciton-polariton-polariton-interactions-in-transition-metal"
 type: "papers"
 created: "2026-09-26T12:28:04Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "高次谐波产生"]
 source_raw: "2026-2603.28409-exciton-polariton-polariton-interactions-in-transition-metal.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Exciton Polariton-Polariton Interactions in Transition-Metal Dichalcogenides（MoS₂ 单/双层微腔极化激元相互作用的微观多体理论）

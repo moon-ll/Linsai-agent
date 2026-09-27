@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2409_13614-quantum-electrodynamics-in-high-harmonic-generation-multi-tr"
 type: "papers"
 created: "2026-09-26T14:35:47Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Corkum", "Krausz", "三步模型", "量子几何反演"]
 source_raw: "2024-2409.13614-quantum-electrodynamics-in-high-harmonic-generation-multi-tr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # QED-HHG 统一框架：多轨迹 Ehrenfest 与精确量子分析对比

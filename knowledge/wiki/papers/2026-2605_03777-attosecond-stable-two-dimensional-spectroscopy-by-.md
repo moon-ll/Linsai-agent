@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_03777-attosecond-stable-two-dimensional-spectroscopy-by-"
 type: "papers"
 created: "2026-08-29T16:06:45Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Attosecond-Stable Two-Dimensional Spectroscopy by a Sagnac-Based Modulating System and a sub-4-fs Continuum Source", "FROG", "强场超快", "相位匹配"]
 source_raw: "2026-2605.03777-attosecond-stable-two-dimensional-spectroscopy-by-.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Attosecond-Stable Two-Dimensional Spectroscopy by a Sagnac-Based Modulating System and a sub-4-fs Continuum Source

@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2402_12899-high-harmonic-generation-in-semi-dirac-and-weyl-semimetals-w"
 type: "papers"
 created: "2026-09-26T14:05:38Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Berry曲率", "High-harmonic generation in semi-Dirac and Weyl semimetals with broken time-reversal symmetry: Exploring merging of Weyl nodes", "general-ssh-weyl-20260920", "交变磁体", "强场超快"]
 source_raw: "2024-2402.12899-high-harmonic-generation-in-semi-dirac-and-weyl-semimetals-w.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:43Z"
 merged_from: ["wiki/papers/2402.12899.md"]
+
 ---
 
 • # High-harmonic generation in semi-Dirac and Weyl semimetals with broken time-reversal symmetry: Exploring merging of Weyl nodes

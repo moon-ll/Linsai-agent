@@ -1,4 +1,5 @@
 ---
+
 title: "2017-1706_08449-dynamical-birefringence-electron-hole-recollisions-as-probes"
 type: "papers"
 created: "2026-08-29T10:28:45Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2017-1706.08449-dynamical-birefringence-electron-hole-recollisions-as-probes.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 动态双折射：电子-空穴再碰撞作为 Berry 曲率探针

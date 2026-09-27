@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2311_18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys"
 type: "papers"
 created: "2026-08-29T11:01:54Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # High Harmonic Spin-Orbit Angular Momentum Generation in Crystalline Solids Preserving Multiscale Dynamical Symmetry

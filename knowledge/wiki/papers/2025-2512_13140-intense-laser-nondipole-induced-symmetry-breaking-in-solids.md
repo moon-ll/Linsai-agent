@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_13140-intense-laser-nondipole-induced-symmetry-breaking-in-solids"
 type: "papers"
 created: "2026-08-29T05:38:56Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2512.13140", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.13140-intense-laser-nondipole-induced-symmetry-breaking-in-solids.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:11Z"
 merged_from: ["wiki/papers/2512.13140.md"]
+
 ---
 
 • # 强激光非偶极子项诱导的固体对称性破缺

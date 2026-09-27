@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2402_04995-observation-of-giant-spin-splitting-and-d-wave-spin-texture"
 type: "papers"
 created: "2026-08-29T05:02:11Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2024-2402.04995-observation-of-giant-spin-splitting-and-d-wave-spin-texture.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # RuO₂ 中巨自旋劈裂与 d 波自旋织构的室温观测

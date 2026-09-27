@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2406_06396-lightwave-controlled-relativistic-plasma-mirrors"
 type: "papers"
 created: "2026-08-29T16:25:26Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Lightwave-controlled relativistic plasma mirrors", "pump-probe", "三步模型", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2406.06396-lightwave-controlled-relativistic-plasma-mirrors.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Lightwave-controlled relativistic plasma mirrors

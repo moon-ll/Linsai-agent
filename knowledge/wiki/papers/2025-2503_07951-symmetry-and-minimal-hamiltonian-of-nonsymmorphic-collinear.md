@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_07951-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear"
 type: "papers"
 created: "2026-09-25T20:10:02Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "general-new-idea-20260822", "强场超快"]
 source_raw: "2025-2503.07951-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Symmetry and Minimal Hamiltonian of Nonsymmorphic Collinear Antiferromagnet MnTe

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect"
 type: "papers"
 created: "2026-09-26T11:29:35Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2026-2602.23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 自发交变磁性：多轨道关联电子系统中的新机制与手性磁振子

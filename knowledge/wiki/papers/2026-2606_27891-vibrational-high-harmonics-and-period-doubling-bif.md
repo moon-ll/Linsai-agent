@@ -1,4 +1,5 @@
 ---
+
 title: "论文精读：振动高次谐波与倍周期分岔的时间分辨电子衍射探测（arXiv:2606.27891）"
 type: "papers"
 created: "2026-08-15T21:10:59Z"
@@ -7,9 +8,11 @@ tags: ["UTEM", "电子衍射", "非线性动力学", "纳米机械振子", "倍�
 related: ["Duffing振子", "HHG光谱学", "event-based探测", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探测", "三步模型", "泵浦-探测", "量子几何反演"]
 source_raw: "2026-2606.27891-vibrational-high-harmonics-and-period-doubling-bif.md"
 growth_stage: "mature"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 论文精读：振动高次谐波与倍周期分岔的时间分辨电子衍射探测

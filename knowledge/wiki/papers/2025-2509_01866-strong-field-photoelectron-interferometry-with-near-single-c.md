@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_01866-strong-field-photoelectron-interferometry-with-near-single-c"
 type: "papers"
 created: "2026-08-29T11:34:32Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2509.01866", "FROG", "Strong-Field Photoelectron Interferometry with Near-Single-Cycle Yb Lasers", "VMI", "general-attosecond-streaking-20260822", "波形控制"]
 source_raw: "2025-2509.01866-strong-field-photoelectron-interferometry-with-near-single-c.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:55Z"
 merged_from: ["wiki/papers/2509.01866.md"]
+
 ---
 
 • # 用近单周期 Yb 激光实现强场光电子干涉

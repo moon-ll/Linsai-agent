@@ -1,4 +1,5 @@
 ---
+
 title: "2015-1502_07183-high-harmonic-generation-from-bloch-electrons-in-solids"
 type: "papers"
 created: "2026-08-29T16:22:00Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["固体高次谐波", "高次谐波产生"]
 source_raw: "2015-1502.07183-high-harmonic-generation-from-bloch-electrons-in-solids.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 固体布洛赫电子的高次谐波产生

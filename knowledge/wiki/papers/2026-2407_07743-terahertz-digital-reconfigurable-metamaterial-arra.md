@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2407_07743-terahertz-digital-reconfigurable-metamaterial-arra"
 type: "papers"
 created: "2026-08-29T15:30:47Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2407.07743-terahertz-digital-reconfigurable-metamaterial-arra.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 太赫兹数字可重构超构材料阵列用于动态波束成形

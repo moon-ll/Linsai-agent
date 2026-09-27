@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_15358-long-lived-dynamics-of-the-charge-density-wave-in-tise2-obse"
 type: "papers"
 created: "2026-09-26T22:27:16Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2509.15358-long-lived-dynamics-of-the-charge-density-wave-in-tise2-obse.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # TiSe₂ 中电荷密度波长寿命动力学的时间分辨中子衍射研究

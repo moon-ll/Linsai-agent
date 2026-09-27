@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_11432-coherent-suppression-and-dephasing-induced-reentrance-of-hig"
 type: "papers"
 created: "2026-09-26T11:55:52Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["三步模型", "拓扑绝缘体"]
 source_raw: "2025-2503.11432-coherent-suppression-and-dephasing-induced-reentrance-of-hig.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Coherent suppression and dephasing-induced reentrance of high harmonics in gapped Dirac materials

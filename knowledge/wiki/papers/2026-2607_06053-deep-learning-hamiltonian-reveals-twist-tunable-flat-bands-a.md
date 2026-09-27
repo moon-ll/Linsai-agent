@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_06053-deep-learning-hamiltonian-reveals-twist-tunable-flat-bands-a"
 type: "papers"
 created: "2026-08-29T09:52:49Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2607.06053-deep-learning-hamiltonian-reveals-twist-tunable-flat-bands-a.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Deep-learning Hamiltonian reveals twist-tunable flat bands and nonlinear photocurrents in SrTiO3 moiré bilayers

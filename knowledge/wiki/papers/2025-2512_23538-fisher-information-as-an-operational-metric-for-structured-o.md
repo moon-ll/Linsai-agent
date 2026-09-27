@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_23538-fisher-information-as-an-operational-metric-for-structured-o"
 type: "papers"
 created: "2026-09-26T23:07:14Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2512.23538", "相位匹配"]
 source_raw: "2025-2512.23538-fisher-information-as-an-operational-metric-for-structured-o.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Fisher Information as an Operational Metric for Structured Optical Beams

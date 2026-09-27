@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2505_10630-how-many-measurements-are-enough-bayesian-recovery-in-invers"
 type: "papers"
 created: "2026-09-26T23:00:17Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2505.10630-how-many-measurements-are-enough-bayesian-recovery-in-invers.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # How many measurements are enough? Bayesian recovery in inverse problems with general distributions（贝叶斯逆问题样本复杂度：一般分布下的恢复保证）

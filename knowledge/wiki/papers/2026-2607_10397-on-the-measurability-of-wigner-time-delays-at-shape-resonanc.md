@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_10397-on-the-measurability-of-wigner-time-delays-at-shape-resonanc"
 type: "papers"
 created: "2026-08-29T11:27:44Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2607.10397", "arpes", "pump-probe", "阿秒条纹相机"]
 source_raw: "2026-2607.10397-on-the-measurability-of-wigner-time-delays-at-shape-resonanc.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:52Z"
 merged_from: ["wiki/papers/2607.10397.md"]
+
 ---
 
 • # On the measurability of Wigner time delays at shape resonances in photodetachment of polyatomic anions

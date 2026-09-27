@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_30504-dark-exciton-signatures-in-the-infrared-transient-absorption"
 type: "papers"
 created: "2026-09-26T21:06:04Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Dark exciton signatures in the infrared transient absorption of MoS2 monolayer", "arpes", "general-mos2-20260905", "pump-probe"]
 source_raw: "2026-2608.30504-dark-exciton-signatures-in-the-infrared-transient-absorption.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2608.30504.md"]
+
 ---
 
 • # Dark exciton signatures in the infrared transient absorption of MoS2 monolayer —— GW+BSE 第一性原理 exc-tr-abs 计算

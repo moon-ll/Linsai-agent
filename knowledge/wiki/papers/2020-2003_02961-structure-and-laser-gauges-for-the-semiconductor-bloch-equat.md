@@ -1,4 +1,5 @@
 ---
+
 title: "2020-2003_02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat"
 type: "papers"
 created: "2026-08-29T11:10:01Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2020-2003.02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Structure- and laser-gauges for the semiconductor Bloch equations in high-harmonic generation in solids
@@ -91,3 +94,23 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SBE 固体 HHG 的结构规范与激光规范系统构造（PT/TPT gauge + 长度/速度规范效率图谱）
+
+**原理**：解决 SBE 模拟中 Bloch 态规范随机性导致跃迁偶极在 BZ 边界不光滑不周期的问题：① 结构规范——先构造平行输运规范（PT gauge，相邻 k 点 overlap 严格正实数），再处理 BZ 边界积累的 Berry 相位构造扭曲平行输运规范（TPT gauge，满足 |φ_{k+b_d}^n⟩=|φ_k^n⟩），适用于 BZ 内非简并的拓扑平庸体系；② 激光规范对比——长度规范（LG）必须配 PT/TPT 规范且同时保留 Berry 联络与跃迁偶极相位 TDP，否则给出非物理谱（Γ-K 垂直方向纯偶次变纯奇次、圆偏振完全失真、虚假 6ω₀ 峰暗示错误六重对称）；速度规范（VG）对结构规范不敏感，在不要 dephasing/电流分解、只关注带隙以上谐波时效率更高（h-BN 下 f_VG/f_LG≈0.16），但带隙以下需 30 能带仍未收敛。退相位 T₂=2 fs 是微扰区谐波可见性的决定因素。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 规范效率比 | 1D ZnO：f_VG/f_LG ≈ 0.44（无 dephasing）、f_VG,deph/f_LG ≈ 1.4；2D h-BN：f_VG,deph/f_LG ≈ 0.16、f_VG/f_LG ≈ 11（无 dephasing 时 VG 反而更贵） | 主要发现2 |
+| 1D ZnO 模型 | Mathieu 势 V(x)=−V₀[1+cos(2πx/a₀)]，V₀=0.37，a₀=8；Nk=600、Nb=5、NG=10、nδt=5（δt=0.2）；T₂=2 fs 恢复清晰谐波峰 | 研究方法4/主要发现3 |
+| 2D h-BN 模型 | 赝势 Fourier 截断 |G|²(a/2π)²=0,4/3,3,16/3 → V^S_G=0,0.39634,0.05409,0.28664、V^AS_G=0,0.29425,0,0.13586；a=4.7；最小带隙 7.78 eV（K 点）；Nk=200²、Nb=2、NG=10² | 研究方法4-5 |
+| h-BN 激光 | A₀=0.35、ω₀=0.0285（λ=1600 nm）、τ=29.4 fs；带内电流在所有阶远小于带间电流；圆偏振 20 阶以上出现 (22ω₀,23ω₀)/(25ω₀,26ω₀) 反向螺旋谐波对（三重旋转对称指纹） | 主要发现5 |
+| VG 收敛 | 带隙以上 10 能带收敛；带隙以下需 30 能带且仍未与 LG 完全一致 | 主要发现5/潜在方向3 |
+
+**适用边界**：规范构造仅适用 BZ 内完全非简并的拓扑平庸流形（简并/非零 Chern 数需非阿贝尔 Berry 联络或 Wannier 规范）；h-BN 中带间电流绝对主导，结论不能推广到带内-带间相当的体系；VG 的带隙以下收敛问题（与 DC 发散相关）未澄清是数值还是物理；VG 加 dephasing 需频繁 LG-VG 变换计算量陡增；圆偏振下各种近似（常数偶极/忽略 TDP）均严重失真——文献中此类圆偏振模拟需重新审视；纯理论无实验对比。
+**代表作**：arXiv:2003.02961；SBE 框架（Haug-Koch）；关联交变磁体 HHG 模拟方向（页面 related：交变磁体）
+*方法卡回补 2026-09-27*

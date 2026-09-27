@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2406_14133-beam-shaping-by-nonlinear-moiré-metasurfaces"
 type: "papers"
 created: "2026-08-29T11:06:23Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["相位匹配"]
 source_raw: "2024-2406.14133-beam-shaping-by-nonlinear-moiré-metasurfaces.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 非线性莫尔超表面的二次谐波束整形：动量转移与非线性光学耦合

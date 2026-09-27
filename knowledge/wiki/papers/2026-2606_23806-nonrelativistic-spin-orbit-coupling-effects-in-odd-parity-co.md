@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co"
 type: "papers"
 created: "2026-09-25T18:03:02Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2026-2606.23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 奇宇称共面磁体中的非相对论性自旋轨道耦合效应

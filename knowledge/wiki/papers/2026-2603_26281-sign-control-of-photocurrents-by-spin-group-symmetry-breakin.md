@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_26281-sign-control-of-photocurrents-by-spin-group-symmetry-breakin"
 type: "papers"
 created: "2026-08-29T08:55:34Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2026-2603.26281-sign-control-of-photocurrents-by-spin-group-symmetry-breakin.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Sign control of photocurrents by spin-group-symmetry breaking in altermagnetic insulators

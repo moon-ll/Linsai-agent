@@ -1,11 +1,14 @@
 ---
+
 title: "2026-2606_09244-correlation-enhanced-resistance-hysteresis-near-half-filling"
 type: "papers"
 created: "2026-09-27T00:48:25Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2026-2606.09244-correlation-enhanced-resistance-hysteresis-near-half-filling.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 关联增强的半填充电阻滞后：MoS₂/WSe₂ 莫尔超晶格器件

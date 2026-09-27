@@ -1,4 +1,5 @@
 ---
+
 title: "滑移铁电体的超快开关路径：从第一性原理到拍赫兹逻辑（arXiv:2507.04513 精读笔记）"
 type: "papers"
 created: "2026-08-27T05:02:12Z"
@@ -7,10 +8,12 @@ tags: ["sliding-ferroelectrics", "NEB", "ultrafast-switching", "coherent-phonon"
 related: ["MnPS3", "MnPS3-Berry-Rashba提案", "general-berry-mnps3-rashba-20260816", "层间剪切模", "强场超快", "强场超快光学", "波形控制", "波形整形光场", "相干声子驱动"]
 source_raw: "2025-2507.04513-ultrafast-switching-pathways-in-sliding-ferroelectrics-from.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.7
 growth_status: "growing"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 滑移铁电体的超快开关路径：从第一性原理到拍赫兹逻辑（arXiv:2507.04513 精读笔记）

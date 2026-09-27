@@ -1,4 +1,5 @@
 ---
+
 title: "桌面级低温宽带XUV吸收光谱仪（c-UBXAS）—— 几飞秒时间分辨与20 K低温"
 type: "papers"
 created: "2026-09-04T04:52:32Z"
@@ -7,10 +8,12 @@ tags: ["XUV吸收光谱", "高次谐波", "固体HHG", "低温技术", "强关�
 related: ["FROG", "XUV吸收光谱", "cryogenic UBXAS", "pump-probe", "van der Waals多铁", "元素特异性探测", "强关联材料非平衡动力学", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2608.03955-a-table-top-few-femtosecond-broadband-extreme-ultr.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 桌面级低温宽带XUV吸收光谱仪（c-UBXAS）

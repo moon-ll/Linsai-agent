@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2507_15972-tunneling-driven-by-quantum-light-described-via-field-bohmia"
 type: "papers"
 created: "2026-08-29T05:30:13Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "三步模型"]
 source_raw: "2025-2507.15972-tunneling-driven-by-quantum-light-described-via-field-bohmia.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 用Bohmian场轨迹描述BSV驱动隧穿

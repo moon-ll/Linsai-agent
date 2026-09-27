@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2405_12679-observation-of-spin-splitting-in-room-temperature-metallic-a"
 type: "papers"
 created: "2026-09-26T21:37:15Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Observation of Spin splitting in Room-Temperature Metallic Antiferromagnet CrSb", "arpes", "dmft", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快"]
 source_raw: "2024-2405.12679-observation-of-spin-splitting-in-room-temperature-metallic-a.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:44Z"
 merged_from: ["wiki/papers/2405.12679.md"]
+
 ---
 
 • # 室温金属反铁磁体 CrSb 中的自旋分裂观测（ARPES）

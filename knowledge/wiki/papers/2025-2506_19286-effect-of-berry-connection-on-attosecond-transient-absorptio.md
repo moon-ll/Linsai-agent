@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_19286-effect-of-berry-connection-on-attosecond-transient-absorptio"
 type: "papers"
 created: "2026-09-25T20:56:27Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "交变磁体", "瞬态吸收光谱"]
 source_raw: "2025-2506.19286-effect-of-berry-connection-on-attosecond-transient-absorptio.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Berry 联络对有质量石墨烯阿秒瞬态吸收光谱的影响

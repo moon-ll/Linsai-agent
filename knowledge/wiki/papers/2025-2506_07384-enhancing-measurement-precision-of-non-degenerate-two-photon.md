@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_07384-enhancing-measurement-precision-of-non-degenerate-two-photon"
 type: "papers"
 created: "2026-08-29T07:08:31Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2506.07384", "general-bsv-driven-hhg-quantum-20260726", "强场超快"]
 source_raw: "2025-2506.07384-enhancing-measurement-precision-of-non-degenerate-two-photon.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:40Z"
 merged_from: ["wiki/papers/2506.07384.md"]
+
 ---
 
 • # Enhancing Measurement Precision of Non-Degenerate Two-Photon Absorption

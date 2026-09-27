@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_17035-weak-value-amplification-for-longitudinal-phase-measurements"
 type: "papers"
 created: "2026-09-25T18:58:55Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2602.17035-weak-value-amplification-for-longitudinal-phase-measurements.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 弱值放大纵向相位测量的散粒噪声极限逼近——基于 Allan 方差表征

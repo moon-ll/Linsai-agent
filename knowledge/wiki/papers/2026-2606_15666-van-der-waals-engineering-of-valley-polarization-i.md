@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_15666-van-der-waals-engineering-of-valley-polarization-i"
 type: "papers"
 created: "2026-08-29T18:09:14Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["dmft", "交变磁体"]
 source_raw: "2026-2606.15666-van-der-waals-engineering-of-valley-polarization-i.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Van der Waals Engineering of Valley Polarization in WSe₂ via Kagome V₂O₃ Monolayer Heterostructure through Magnetic Proximity Effect

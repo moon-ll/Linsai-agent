@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2502_01007-superlubric-motion-of-wave-like-domain-walls-in-sliding-ferr"
 type: "papers"
 created: "2026-09-26T12:18:06Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2502.01007-superlubric-motion-of-wave-like-domain-walls-in-sliding-ferr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 超润滑波状畴壁：滑动铁电的畴壁驱动切换机制

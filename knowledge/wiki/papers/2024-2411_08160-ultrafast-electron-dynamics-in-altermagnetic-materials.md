@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2411_08160-ultrafast-electron-dynamics-in-altermagnetic-materials"
 type: "papers"
 created: "2026-08-29T04:36:38Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2411.08160", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2024-2411.08160-ultrafast-electron-dynamics-in-altermagnetic-materials.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:20Z"
 merged_from: ["wiki/papers/2411.08160.md"]
+
 ---
 
 • # Ultrafast electron dynamics in altermagnetic materials

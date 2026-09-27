@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_13395-andreev-reflection-to-probe-momentum-dependent-spin-polariza"
 type: "papers"
 created: "2026-08-29T06:53:34Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2606.13395", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快"]
 source_raw: "2026-2606.13395-andreev-reflection-to-probe-momentum-dependent-spin-polariza.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:44Z"
 merged_from: ["wiki/papers/2606.13395.md"]
+
 ---
 
 • # 用超导点接触Andreev反射探测g波交变磁体CrSb的动量依赖自旋极化

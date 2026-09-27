@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2406_02257-spin-transport-revealed-by-the-spin-quantum-geometry"
 type: "papers"
 created: "2026-09-27T00:11:05Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2406.02257", "强场超快", "拓扑绝缘体"]
 source_raw: "2024-2406.02257-spin-transport-revealed-by-the-spin-quantum-geometry.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Spin transport revealed by the spin quantum geometry（自旋量子几何揭示的自旋输运）

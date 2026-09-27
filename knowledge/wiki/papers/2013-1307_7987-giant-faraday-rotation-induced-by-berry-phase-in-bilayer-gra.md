@@ -1,4 +1,5 @@
 ---
+
 title: "2013-1307_7987-giant-faraday-rotation-induced-by-berry-phase-in-bilayer-gra"
 type: "papers"
 created: "2026-08-29T10:22:07Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2013-1307.7987-giant-faraday-rotation-induced-by-berry-phase-in-bilayer-gra.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Giant Faraday rotation induced by Berry phase in bilayer graphene under strong terahertz fields

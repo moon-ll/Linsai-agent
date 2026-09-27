@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2412_08204-diffraction-patterns-in-attosecond-photoionization-time-dela"
 type: "papers"
 created: "2026-08-29T05:31:08Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2412.08204", "RABBITT", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2024-2412.08204-diffraction-patterns-in-attosecond-photoionization-time-dela.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:21Z"
 merged_from: ["wiki/papers/2412.08204.md"]
+
 ---
 
 # 分子光电子时间延迟中的衍射图案

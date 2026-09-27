@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_15009-ridge-spin-layer-coupling-and-emergent-ridgetronic"
 type: "papers"
 created: "2026-08-29T16:14:16Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2026-2607.15009-ridge-spin-layer-coupling-and-emergent-ridgetronic.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Ridge-Spin-Layer Coupling and Emergent Ridgetronics in 2D Altermagnets

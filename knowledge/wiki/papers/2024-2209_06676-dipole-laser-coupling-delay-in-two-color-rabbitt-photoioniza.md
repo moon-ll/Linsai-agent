@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2209_06676-dipole-laser-coupling-delay-in-two-color-rabbitt-photoioniza"
 type: "papers"
 created: "2026-08-29T10:25:48Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2209.06676", "RABBITT", "general-attosecond-streaking-20260822"]
 source_raw: "2024-2209.06676-dipole-laser-coupling-delay-in-two-color-rabbitt-photoioniza.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:52Z"
 merged_from: ["wiki/papers/2209.06676.md"]
+
 ---
 
 # 偶极-激光耦合延迟在极性分子双色（RABBITT）光解中的额外贡献

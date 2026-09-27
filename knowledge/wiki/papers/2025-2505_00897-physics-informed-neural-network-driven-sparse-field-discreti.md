@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2505_00897-physics-informed-neural-network-driven-sparse-field-discreti"
 type: "papers"
 created: "2026-09-26T23:12:38Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2505.00897", "强场超快", "量子几何反演"]
 source_raw: "2025-2505.00897-physics-informed-neural-network-driven-sparse-field-discreti.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # PINN 驱动的稀疏场离散化近场声学全息方法（PINN-SFD）

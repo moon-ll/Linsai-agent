@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_08022-provable-diffusion-posterior-sampling-for-bayesian-inversion"
 type: "papers"
 created: "2026-08-29T07:13:48Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["general-moire-strong-field-probe-20260726", "交变磁体", "强场超快"]
 source_raw: "2025-2512.08022-provable-diffusion-posterior-sampling-for-bayesian-inversion.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Provable Diffusion Posterior Sampling for Bayesian Inversion

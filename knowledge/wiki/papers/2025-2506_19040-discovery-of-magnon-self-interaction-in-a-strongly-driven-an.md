@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_19040-discovery-of-magnon-self-interaction-in-a-strongly-driven-an"
 type: "papers"
 created: "2026-08-30T04:53:45Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2506.19040-discovery-of-magnon-self-interaction-in-a-strongly-driven-an.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # YFeO₃ 中强场驱动磁振子自相互作用的发现——从微扰到非微扰磁振子非线性的过渡

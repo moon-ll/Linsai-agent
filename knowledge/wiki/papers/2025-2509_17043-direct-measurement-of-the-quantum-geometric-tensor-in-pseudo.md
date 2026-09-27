@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_17043-direct-measurement-of-the-quantum-geometric-tensor-in-pseudo"
 type: "papers"
 created: "2026-09-26T11:06:28Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["量子几何反演"]
 source_raw: "2025-2509.17043-direct-measurement-of-the-quantum-geometric-tensor-in-pseudo.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Direct measurement of the quantum geometric tensor in pseudo-Hermitian systems

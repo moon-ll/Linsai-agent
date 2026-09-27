@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2407_00974-strong-field-optical-hall-effect-in-2d-weyl-semimetal"
 type: "papers"
 created: "2026-08-29T10:31:58Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.00974-strong-field-optical-hall-effect-in-2d-weyl-semimetal.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 强场光学霍尔效应：双层 WTe₂ 中的非线性反常霍尔响应与高次谐波产生

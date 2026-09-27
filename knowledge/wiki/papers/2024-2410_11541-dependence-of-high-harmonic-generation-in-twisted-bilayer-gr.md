@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2410_11541-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr"
 type: "papers"
 created: "2026-09-25T21:53:28Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2410.11541", "dmft", "交变磁体"]
 source_raw: "2024-2410.11541-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Grassmann 时间演化矩阵乘积算符（GTEMPO）：费米子开放量子系统路径积分的张量网络精确求解方法

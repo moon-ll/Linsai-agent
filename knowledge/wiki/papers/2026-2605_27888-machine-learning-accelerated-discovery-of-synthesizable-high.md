@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_27888-machine-learning-accelerated-discovery-of-synthesizable-high"
 type: "papers"
 created: "2026-08-29T13:11:21Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2605.27888-machine-learning-accelerated-discovery-of-synthesizable-high.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Machine-learning-accelerated discovery of synthesizable high-temperature altermagnets with giant spin splitting

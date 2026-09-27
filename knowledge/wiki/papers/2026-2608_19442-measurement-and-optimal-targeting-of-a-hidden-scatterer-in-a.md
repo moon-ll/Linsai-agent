@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a"
 type: "papers"
 created: "2026-09-26T15:18:56Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "量子几何反演"]
 source_raw: "2026-2608.19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Measurement and Optimal Targeting of a Hidden Scatterer in a Complex Environment Utilizing Fisher Information

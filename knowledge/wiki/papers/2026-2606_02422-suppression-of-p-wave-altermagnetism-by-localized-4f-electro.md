@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro"
 type: "papers"
 created: "2026-08-29T07:00:18Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "dmft", "强场超快"]
 source_raw: "2026-2606.02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 高分辨 ARPES 揭示重费米子 CeNiAsO 中局域 4f 电子对 p 波交磁能带劈裂的压制

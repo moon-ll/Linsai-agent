@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_05356-fermiology-and-the-candidate-chiral-superconductor"
 type: "papers"
 created: "2026-08-29T15:45:36Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2606.05356-fermiology-and-the-candidate-chiral-superconductor.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Fermiology and the Candidate Chiral Superconductor in Rhombohedral Tetralayer Graphene

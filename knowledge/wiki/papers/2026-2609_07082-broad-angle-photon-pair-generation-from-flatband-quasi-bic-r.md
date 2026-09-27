@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2609_07082-broad-angle-photon-pair-generation-from-flatband-quasi-bic-r"
 type: "papers"
 created: "2026-09-26T23:43:36Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Broad-angle photon-pair generation from flatband quasi-BIC resonant 3R-MoS2 metasurfaces", "general-mos2-20260905", "交变磁体", "相位匹配"]
 source_raw: "2026-2609.07082-broad-angle-photon-pair-generation-from-flatband-quasi-bic-r.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2609.07082.md"]
+
 ---
 
 • # 3R-MoS₂ 平带准 BIC 共振超表面的宽角光子对产生（SPDC）

@@ -1,4 +1,5 @@
 ---
+
 title: "伪角动量守恒与能谷极化表面晶格共振——Khorasani et al. (2026)"
 type: "papers"
 created: "2026-08-28T11:43:11Z"
@@ -7,9 +8,11 @@ tags: ["能谷电子学", "表面晶格共振", "伪角动量", "纳米光子学
 related: ["pump-probe", "对称性选择耦合", "强场超快", "手性近场", "能谷霍尔效应", "角动量守恒"]
 source_raw: "2026-2608.18005-conservation-of-pseudoangular-momentum-in-the-radi.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 伪角动量守恒与能谷极化表面晶格共振

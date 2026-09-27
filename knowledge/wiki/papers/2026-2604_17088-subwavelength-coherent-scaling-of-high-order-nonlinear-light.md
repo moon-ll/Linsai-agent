@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_17088-subwavelength-coherent-scaling-of-high-order-nonlinear-light"
 type: "papers"
 created: "2026-08-29T10:27:30Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2604.17088", "相位匹配"]
 source_raw: "2026-2604.17088-subwavelength-coherent-scaling-of-high-order-nonlinear-light.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:32Z"
 merged_from: ["wiki/papers/2604.17088.md"]
+
 ---
 
 • # 块体单层 MoS₂ 薄膜中亚波长高阶非线性光产生的相干放大

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_09459-attosecond-photoionization-delays-of-xenon-4d-subshell"
 type: "papers"
 created: "2026-09-25T18:20:50Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Attosecond Photoionization Delays of Xenon 4d Subshell", "FROG", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
 source_raw: "2025-2503.09459-attosecond-photoionization-delays-of-xenon-4d-subshell.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:48Z"
 merged_from: ["wiki/papers/2503.09459.md"]
+
 ---
 
 • # 系统误差检测的纠缠与纯度探测（量子层析视角）

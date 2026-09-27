@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2409_03568-floquet-engineering-of-high-harmonic-generation-in-topologic"
 type: "papers"
 created: "2026-08-29T04:11:39Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2024-2409.03568-floquet-engineering-of-high-harmonic-generation-in-topologic.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # iCHEETAH：面向隐私保护图像处理的像素级全同态加密

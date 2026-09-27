@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_17594-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-08-29T07:25:16Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.17594-autocorrelation-based-convolutional-neural-network-for-recon.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 概率迹表达式的新语法与语义：部分可观察场景下的运行时验证框架

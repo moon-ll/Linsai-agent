@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_30133-attosecond-reconstruction-of-strain-tensors-via-el"
 type: "papers"
 created: "2026-09-04T10:51:27Z"
@@ -7,10 +8,12 @@ tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
 related: ["Attosecond Reconstruction of Strain Tensors via Electronic Fingerprints", "强场超快", "瞬态吸收光谱"]
 source_raw: "2026-2608.30133-attosecond-reconstruction-of-strain-tensors-via-el.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-25T15:44:06Z"
 merged_from: ["wiki/papers/2608.30133.md"]
+
 ---
 
 • ---

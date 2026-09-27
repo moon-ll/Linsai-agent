@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_10186-engineering-photomagnetism-in-collinear-van-der-waals-antife"
 type: "papers"
 created: "2026-09-26T11:37:53Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2603.10186-engineering-photomagnetism-in-collinear-van-der-waals-antife.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Engineering photomagnetism in collinear van der Waals antiferromagnets — 深度研究笔记

@@ -1,4 +1,5 @@
 ---
+
 title: "2021-2103_04967-light-matter-coupling-and-quantum-geometry-in-moiré-material"
 type: "papers"
 created: "2026-08-29T08:59:31Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2021-2103.04967-light-matter-coupling-and-quantum-geometry-in-moiré-material.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Light-matter coupling and quantum geometry in moiré materials
@@ -155,3 +158,23 @@ digest_level: "fulltext"
 - [[拓扑绝缘体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：莫尔材料光-物质耦合的量子几何理论（Berry 连接控制带间偶极 + 量子度规控制带内抗磁：平带极限下的 LMC 与 Floquet 工程）
+
+**原理**：从多轨道紧束缚+Peierls 替换出发，对矢量势 A 展开一阶（paramagnetic L^A）与二阶（diamagnetic L^{AA}），在布洛能带基下给出一般多带 LMC 表达式：线性带内 LMC=带速（严格平带为零）；线性带间 LMC=[ε_n−ε_m]⟨m|∂_μ n⟩（能隙×Berry 连接，控制平带-色散带偶极跃迁）；二次带内 LMC=曲率项−Σ[ε_n−ε_n']⟨∂n|n'⟩⟨n'|∂n⟩（第二项与量子度规 g_μν 结构相同——平带中曲率项为零但量子度规仍给出非零抗磁耦合）；平带为最低/最高能带时有下界 |L^{A,AA}|≥Ẽg·g。解析示范（锯齿链严格平带：L^A_2=0、L^{AA}_2=−E_g·g）+ 魔角 TBG 全单胞数值（11908 格点 Slater-Koster）：魔角处线性带内耦合因带速淬灭而消失，但平带到上下各两个色散带的带间耦合显著增强成为主导通道——回答了'为什么魔角 TBG 在强 mid-IR 场下仍有显著光响应'。Floquet 工程（圆偏振 Ω=3 eV、Nc=512 能带截断+高频展开至 Ω⁻¹）：线性项 L^A 产生 Dirac 点 off-diagonal 拓扑能隙 Δ_K，二次项 L^{AA} 贡献 Γ 点 diagonal 带宽重整 Δ_Γ；仅保留四平带的低能有效模型会遗漏关键带间几何耦合。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MATBG 模型 | Slater-Koster 全单胞紧束缚：a₀=2.46 Å、c₀=3.35 Å、t₀=−2.7 eV、t₁=0.297 eV、β=7.2、ΘM=1.05°；莫尔超胞 N=11908 格点 | 研究方法·模型 II |
+| 锯齿链解析模型 | ε₁(k)=−√2·t[cos(ka)+1]（严格平带 ε₂=√2·t）；E_g(k)=√2·t[cos(ka)+2]；量子度规 g(k)=sin²(ka/2)/[2(cos(ka)+2)²]；平带内 L^{AA}_2(k)=−E_g(k)·g(k) | 研究方法·模型 I/主要发现2 |
+| LMC 普遍表达式 | L^A_{n,μ}=∂_με_n（带内）；L^A_{mn,μ}=[ε_n−ε_m]⟨m|∂_μn⟩（带间）；L^{AA}_{n,μν}=∂_μ∂_ν ε_n−Σ_{n'≠n}[ε_n−ε_n']（⟨∂_μn|n'⟩⟨n'|∂_νn⟩+h.c.）；下界 |L|≥Ẽg·g^{1/N} | 主要发现1 |
+| Floquet 设置 | 圆偏振 A(t)=A₀(sinΩt,cosΩt,0)；Ω=3 eV；Nc=512 能带截断；高频展开 l≤2（至 Ω⁻¹阶）；Δ_K（拓扑能隙）与 Δ_Γ（带宽重整）分解 | 研究方法·Floquet 工程计算/主要发现4 |
+| 魔角 LMC 行为 | 线性带内耦合在 ΘM=1.05° 因带速淬灭极弱（Γ 点对所有角度为零）；平带→色散带带间耦合近魔角显著增强；二次带内耦合魔角处有限且随扭转角单调增加 | 主要发现3 |
+
+**适用边界**：单粒子紧束缚（平带增强的电子-电子相互作用/屏蔽/关联未含——可能显著修正量子度规与 Floquet 能隙）；无耗散（加热/弛豫/退相干/非均匀展宽未纳入，需 Floquet+Kadanoff-Baym 或 Bloch 方程）；带间 LMC 与二次 LMC 本身规范依赖（需转化为吸收/HHG 谱/反常霍尔等规范不变量）；高频展开限制（Ω 与平带能标可比时失效）；经典光（Floquet）——腔 QED 强耦合/真空涨落调控为延伸；HHG 计算管道未建立（LMC→非线性电流的直接计算为建议）。
+**代表作**：arXiv:2103.04967；关联课题 general-moire-strong-field-probe-20260726（'莫尔体系强场非线性光学理论背景'关键文献）；Fubini-Study 度量脉络
+*方法卡回补 2026-09-27*

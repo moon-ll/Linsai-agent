@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2409_15601-autocorrelation-measurement-of-attosecond-pulses-based-on-tw"
 type: "papers"
 created: "2026-08-29T09:10:02Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2409.15601", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2409.15601-autocorrelation-measurement-of-attosecond-pulses-based-on-tw.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:13Z"
 merged_from: ["wiki/papers/2409.15601.md"]
+
 ---
 
 # 基于双光子双电离的阿秒脉冲自相关测量

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_26706-nonlinear-breit-wheeler-process-driven-by-intense-squeezed-l"
 type: "papers"
 created: "2026-08-29T10:01:40Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["相位匹配"]
 source_raw: "2026-2605.26706-nonlinear-breit-wheeler-process-driven-by-intense-squeezed-l.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 强压缩光驱动的非线性 Breit-Wheeler 过程

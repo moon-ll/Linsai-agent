@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2507_00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc"
 type: "papers"
 created: "2026-09-25T20:27:36Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["三步模型", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2507.00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 关联诱导的相位移动与时间延迟：Cr+ 共振增强高次谐波产生中的电子关联效应

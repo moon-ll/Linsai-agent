@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_02384-second-harmonic-generation-in-twisted-double-bilayer-graphen"
 type: "papers"
 created: "2026-09-25T19:01:16Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["general-moire-strong-field-probe-20260726", "交变磁体"]
 source_raw: "2026-2608.02384-second-harmonic-generation-in-twisted-double-bilayer-graphen.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # TDBG 中莫尔平带双共振增强二次谐波：AB-AB 与 AB-BA 构型的 π 相移指纹

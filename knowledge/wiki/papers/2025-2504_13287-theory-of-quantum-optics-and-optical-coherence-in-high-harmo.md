@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_13287-theory-of-quantum-optics-and-optical-coherence-in-high-harmo"
 type: "papers"
 created: "2026-08-29T03:07:59Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2504.13287", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.13287-theory-of-quantum-optics-and-optical-coherence-in-high-harmo.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 量子光学与高次谐波产生的光学相干性理论

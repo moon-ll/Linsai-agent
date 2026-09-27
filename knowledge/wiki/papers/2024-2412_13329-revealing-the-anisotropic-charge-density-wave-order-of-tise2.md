@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2412_13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2"
 type: "papers"
 created: "2026-09-26T13:24:23Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2024-2412.13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Revealing the anisotropic charge-density-wave order of TiSe2 through high harmonic generation

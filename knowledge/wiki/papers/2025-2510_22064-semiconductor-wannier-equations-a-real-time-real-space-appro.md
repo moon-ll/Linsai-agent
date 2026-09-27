@@ -1,4 +1,5 @@
 ---
+
 title: "Semiconductor Wannier Equations: 实时实空间的晶体非线性光学响应方法"
 type: "papers"
 created: "2026-08-28T10:49:23Z"
@@ -7,9 +8,11 @@ tags: ["半导体Wannier方程", "非线性光学", "实时实空间方法", "�
 related: ["2510.22064", "TDDFT方法对比", "Wannier函数基组", "general-moire-strong-field-probe-20260726", "moiré强场探测", "半导体布洛赫方程", "强场超快", "强场近似", "高次谐波产生"]
 source_raw: "2025-2510.22064-semiconductor-wannier-equations-a-real-time-real-space-appro.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Semiconductor Wannier Equations: 实时实空间的晶体非线性光学响应方法

@@ -1,4 +1,5 @@
 ---
+
 title: "2018-1806_11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca"
 type: "papers"
 created: "2026-08-29T16:19:27Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2018-1806.11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 拓扑强场物理：亚激光周期时间尺度的拓扑效应

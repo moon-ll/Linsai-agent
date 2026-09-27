@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_12920-chiral-magnon-splitting-in-altermagnetic-crsb"
 type: "papers"
 created: "2026-09-26T12:15:16Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2025-2503.12920-chiral-magnon-splitting-in-altermagnetic-crsb.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # CrSb 交变磁体中的手性磁振子劈裂（第一性原理）

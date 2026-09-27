@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2504_09861-high-harmonic-spectroscopy-of-layer-pseudospin-and-berry-cur"
 type: "papers"
 created: "2026-08-29T07:10:07Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "高次谐波产生"]
 source_raw: "2024-2504.09861-high-harmonic-spectroscopy-of-layer-pseudospin-and-berry-cur.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # EthosGPT：将人类价值多样性映射到可持续发展目标

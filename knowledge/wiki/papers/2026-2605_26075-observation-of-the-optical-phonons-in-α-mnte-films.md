@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_26075-observation-of-the-optical-phonons-in-α-mnte-films"
 type: "papers"
 created: "2026-08-29T12:04:21Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.26075-observation-of-the-optical-phonons-in-α-mnte-films.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # α-MnTe/GaAs(111)B 外延薄膜的光学声子观测

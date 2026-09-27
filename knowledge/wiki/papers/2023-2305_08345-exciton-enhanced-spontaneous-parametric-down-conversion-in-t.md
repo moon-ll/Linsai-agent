@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2305_08345-exciton-enhanced-spontaneous-parametric-down-conversion-in-t"
 type: "papers"
 created: "2026-08-29T12:28:47Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快", "相位匹配"]
 source_raw: "2023-2305.08345-exciton-enhanced-spontaneous-parametric-down-conversion-in-t.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Exciton-Enhanced Spontaneous Parametric Down-Conversion in Two-Dimensional Crystals

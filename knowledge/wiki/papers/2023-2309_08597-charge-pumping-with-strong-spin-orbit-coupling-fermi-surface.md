@@ -1,4 +1,5 @@
 ---
+
 title: "强自旋轨道耦合下的电荷泵浦：费米面呼吸、贝里曲率与高次谐波生成（Manchon & Pezo 2023 精读）"
 type: "papers"
 created: "2026-08-28T10:15:44Z"
@@ -7,11 +8,13 @@ tags: ["高次谐波", "贝里曲率", "Rashba自旋轨道耦合", "电荷泵浦
 related: ["2309.08597", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "反常速度", "固体HHG", "固体高次谐波", "太赫兹整流", "强场超快", "拓扑绝缘体", "自旋泵浦", "费米面呼吸", "非线性霍尔效应"]
 source_raw: "2023-2309.08597-charge-pumping-with-strong-spin-orbit-coupling-fermi-surface.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:41:55Z"
 merged_from: ["wiki/papers/2309.08597.md"]
+
 ---
 
 # 强自旋轨道耦合下的电荷泵浦：费米面呼吸、贝里曲率与高次谐波生成（Manchon & Pezo 2023 精读）

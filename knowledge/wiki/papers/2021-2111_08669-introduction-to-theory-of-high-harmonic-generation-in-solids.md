@@ -1,4 +1,5 @@
 ---
+
 title: "论文精读：Introduction to theory of high-harmonic generation in solids: tutorial（固体 HHG 理论入门教程）"
 type: "papers"
 created: "2026-08-15T17:44:59Z"
@@ -7,9 +8,11 @@ tags: ["固体HHG", "强场物理", "Berry相位", "规范选择", "半经典再
 related: ["三步模型", "加速度定理", "反常电流", "布洛赫振荡", "相位匹配", "结构规范", "阿秒光源"]
 source_raw: "2021-2111.08669-introduction-to-theory-of-high-harmonic-generation-in-solids.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 论文精读：Introduction to theory of high-harmonic generation in solids: tutorial（Yue & Gaarde, JOSA B 2021）

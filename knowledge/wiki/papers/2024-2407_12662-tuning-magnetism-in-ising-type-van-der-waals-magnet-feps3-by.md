@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2407_12662-tuning-magnetism-in-ising-type-van-der-waals-magnet-feps3-by"
 type: "papers"
 created: "2026-08-29T02:10:05Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "强场超快"]
 source_raw: "2024-2407.12662-tuning-magnetism-in-ising-type-van-der-waals-magnet-feps3-by.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 锂插层调控 Ising 型 vdW 磁体 FePS3 的磁性

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2609_17500-visualizing-berry-curvature-in-a-floquet-chern-insulator"
 type: "papers"
 created: "2026-09-27T00:04:41Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Berry曲率", "MnPS3", "Visualizing Berry curvature in a Floquet-Chern insulator", "arpes", "circular-dichroism", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2609.17500-visualizing-berry-curvature-in-a-floquet-chern-insulator.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:01:00Z"
 merged_from: ["wiki/papers/2609.17500.md"]
+
 ---
 
 • # Visualizing Berry curvature in a Floquet-Chern insulator — Floquet-Chern 绝缘体中 Berry 曲率的动量分辨成像

@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2412_18088-origin-of-the-insulating-and-superconducting-phases-in-molec"
 type: "papers"
 created: "2026-09-26T22:50:09Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["dmft", "强场超快"]
 source_raw: "2024-2412.18088-origin-of-the-insulating-and-superconducting-phases-in-molec.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Origin of the insulating and superconducting phases in molecular solid κ-(BEDT-TTF)₂Cu₂(CN)₃

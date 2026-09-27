@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2410_22593-highly-tunable-moiré-superlattice-potentials-in-twisted-hexa"
 type: "papers"
 created: "2026-08-29T11:22:08Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2024-2410.22593-highly-tunable-moiré-superlattice-potentials-in-twisted-hexa.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Highly tunable moiré superlattice potentials in twisted hexagonal boron nitrides

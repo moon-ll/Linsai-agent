@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2409_02500-geometry-of-chiral-temporal-structures-i-physical-effects"
 type: "papers"
 created: "2026-09-26T22:15:03Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["pump-probe", "强场超快"]
 source_raw: "2024-2409.02500-geometry-of-chiral-temporal-structures-i-physical-effects.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 手性时序结构的几何 I：物理效应（Geometry of chiral temporal structures I: Physical effects）

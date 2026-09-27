@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2412_1252-light-matter-interactions-in-layered-materials-and-heterostr"
 type: "papers"
 created: "2026-08-29T08:53:17Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2302.04127", "2412.1252", "arpes", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2024-2412.1252-light-matter-interactions-in-layered-materials-and-heterostr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:22Z"
 merged_from: ["wiki/papers/2412.1252.md"]
+
 ---
 
 • # Light-matter interactions in layered materials and heterostructures: from moiré physics and magneto-optical effects to ultrafast dynamics and hybrid meta-photonics

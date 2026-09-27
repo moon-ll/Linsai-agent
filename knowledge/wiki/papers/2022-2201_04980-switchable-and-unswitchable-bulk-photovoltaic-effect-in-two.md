@@ -1,4 +1,5 @@
 ---
+
 title: "2022-2201_04980-switchable-and-unswitchable-bulk-photovoltaic-effect-in-two"
 type: "papers"
 created: "2026-08-29T12:12:07Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2022-2201.04980-switchable-and-unswitchable-bulk-photovoltaic-effect-in-two.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Switchable and unswitchable bulk photovoltaic effect in two-dimensional interlayer-sliding ferroelectrics

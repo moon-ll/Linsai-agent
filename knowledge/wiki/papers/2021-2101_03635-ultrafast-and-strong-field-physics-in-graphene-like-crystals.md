@@ -1,4 +1,5 @@
 ---
+
 title: "2021-2101_03635-ultrafast-and-strong-field-physics-in-graphene-like-crystals"
 type: "papers"
 created: "2026-08-29T07:17:40Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2101.03635-ultrafast-and-strong-field-physics-in-graphene-like-crystals.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 石墨烯类晶体中超快强场物理：Bloch能带拓扑与高次谐波产生
@@ -112,3 +115,24 @@ $$H_0 = \begin{pmatrix} E_B & g(\mathbf{q}) \\ g^*(\mathbf{q}) & E_N \end{pmatri
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：石墨烯类晶体 Bloch 拓扑-HHG 规范不变理论（Liouville-von Neumann 密度矩阵：多平台截止/偶次谐波/谷极化/光谱相位跳变）
+
+**原理**：以 Liouville-von Neumann 方程传播约化密度矩阵元 ρᵢⱼ（超越半经典 Boltzmann，自洽含退相干），在 hBN 紧束缚 π 带模型（E_{c,v}=E₀±√(m²+|g(q)|²)）上把 Berry 三件套（连接 A_nm=i⟨φ_n|∇_q|φ_m⟩、曲率 Ω=∇×A、相位 γ=∮A·dk=π(1−cosθ)）自洽融入强场响应。核心预言：① 纵/横双向多平台-截止结构（至 60 阶 46.5 eV）；② 垂直方向偶次谐波起源于反常速度诱导的量子霍尔电流（Berry 相位直接后果——关闭 Berry 连接项后平台/截止区产额显著下降，47 阶以上差异尤甚）；③ 载波波 Rabi flop（CWRF）发生于电子经过 Dirac 点附近（跃迁偶极强、波包调制快）；④ 退相干 T=4 fs 使产额降低约一个数量级；⑤ 圆偏振手性脉冲诱导拓扑保护谷极化（一谷高 CB 布居、另一谷近零，抗拒缺陷散射）——带隙把 Berry 相位从 ±π 移开，使谷极化普遍发生于所有 massive 二维 Dirac 材料；⑥ HHG 光谱相位 F(ω) 在截止能量处跳变——拓扑相变诊断指纹（Chern/Z₂/晶体拓扑绝缘体/Weyl 半金属）；⑦ 阿秒啁啾符号与大小可由波长/振幅/CEP 控制，可产生短于 200 as 的单周期脉冲。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型 | hBN π 带紧束缚：g(q)=γ[exp(i a q_x/√3)+2exp(−iaq_x/2√3)cos(aq_y/2)]；E_{c,v}=E₀±√(m²+|g(q)|²)，m=(E_B−E_N)/2；等价适用于拓扑晶体绝缘体/TMD/带隙石墨烯 | 研究方法·哈密顿量 |
+| 激光 | 30 fs 线偏振；λ=1.6 µm（ω=0.775 eV/ℏ）；CEP φ=0；F₀=0.6 V/Å；含时波矢 k(t)=q−(e/ℏ)A(t) | 研究方法·激光参数 |
+| 数值 | 密度矩阵传播（弛豫率 γ=1/T，T 以 fs 计）；HHG 谱 S(ω)=|I(ω)|²=Δt²/T·|ΣJ_n e^{−iωnΔt}|²；STFT（Gabor）时频分析窗口 τ=0.25 fs | 研究方法·关键方程/数值方法 |
+| 谱结构 | 发射至 60 阶（46.5 eV）多平台-截止；无弛豫第三平台清晰、T=4 fs 退相干后模糊噪声化；退相干使产额（截至 47ω）降低约一个数量级而谱形基本一致 | 主要发现1-5 |
+| 拓扑量 | Berry 相位 γ=π(1−cosθ)（hBN 中为模块化与带隙相关相位）；偶次谐波=反常霍尔电流指纹；圆偏振谷极化拓扑保护 | 主要发现2/6/8 |
+| 阿秒脉冲 | 阿秒啁啾符号/大小由激光参数控制；可产生 <200 as 单周期脉冲 | 主要发现7 |
+
+**适用边界**：两带模型（多带拓扑结构需扩展）；hBN 原型外推到其它材料为数学普适性论证（带隙移 Berry 相位）而非定量计算；相互作用/激子未含；谷极化与偶次谐波均为理论预言（实验验证列为方向）；退相干用单一弛豫率近似；Floquet 工程与莫尔扩展为展望；CWRF 的定量参数区间未系统给出。
+**代表作**：Koochaki Kelardeh（MPI-PKS）arXiv:2101.03635；Xiao-Chang-Niu RMP 2010（拓扑能带理论脉络）；关联 Berry 曲率/交变磁 HHG 方向
+*方法卡回补 2026-09-27*

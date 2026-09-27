@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_14729-high-throughput-quantification-of-altermagnetic-band-splitti"
 type: "papers"
 created: "2026-09-25T19:59:24Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2025-2509.14729-high-throughput-quantification-of-altermagnetic-band-splitti.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 高通量定量筛选交变磁自旋劈裂材料

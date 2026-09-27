@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2504_07682-hallmarks-of-terahertz-magnon-currents-in-an-antiferromagnet"
 type: "papers"
 created: "2026-08-29T10:07:01Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2504.07682-hallmarks-of-terahertz-magnon-currents-in-an-antiferromagnet.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Hallmarks of terahertz magnon currents in an antiferromagnetic insulator

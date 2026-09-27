@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_04943-revealing-quantum-geometry-in-nonlinear-quantum-materials"
 type: "papers"
 created: "2026-09-25T18:59:45Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Revealing Quantum Geometry in Nonlinear Quantum Materials", "key-transient-quantum-phase-optical-20260726", "交变磁体", "拓扑绝缘体"]
 source_raw: "2025-2503.04943-revealing-quantum-geometry-in-nonlinear-quantum-materials.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:48Z"
 merged_from: ["wiki/papers/2503.04943.md"]
+
 ---
 
 • # Revealing Quantum Geometry in Nonlinear Quantum Materials — 深度研究笔记

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin"
 type: "papers"
 created: "2026-08-29T03:01:53Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2602.13590", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2602.13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:17Z"
 merged_from: ["wiki/papers/2602.13590.md"]
+
 ---
 
 • # 交变磁体中非相对论能带自旋劈裂的 ARPES 实验证据与对称性原理

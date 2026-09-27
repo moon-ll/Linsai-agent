@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2609_09287-two-magnon-response-from-light-scattering-in-altermagnets"
 type: "papers"
 created: "2026-09-26T21:28:08Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2609.09287-two-magnon-response-from-light-scattering-in-altermagnets.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 双磁振子光散射响应中的交变磁性光谱指纹

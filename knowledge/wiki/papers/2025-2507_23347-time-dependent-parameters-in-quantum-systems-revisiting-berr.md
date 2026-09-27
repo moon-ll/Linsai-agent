@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2507_23347-time-dependent-parameters-in-quantum-systems-revisiting-berr"
 type: "papers"
 created: "2026-09-26T22:25:31Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2507.23347-time-dependent-parameters-in-quantum-systems-revisiting-berr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Time-Dependent Parameters in Quantum Systems: Revisiting Berry Phase, Curvature, and Gauge Connections

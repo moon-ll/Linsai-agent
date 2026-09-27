@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_21976-creating-attosecond-breathing-ions-by-coherent-shake-up"
 type: "papers"
 created: "2026-09-26T21:18:15Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2503.21976", "COLTRIMS", "Krausz", "强场超快"]
 source_raw: "2025-2503.21976-creating-attosecond-breathing-ions-by-coherent-shake-up.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Creating attosecond breathing ions by coherent shake-up

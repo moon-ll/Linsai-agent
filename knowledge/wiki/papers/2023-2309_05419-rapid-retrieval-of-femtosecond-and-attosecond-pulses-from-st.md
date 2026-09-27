@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2309_05419-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st"
 type: "papers"
 created: "2026-08-29T04:01:14Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2309.05419", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.05419-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:55Z"
 merged_from: ["wiki/papers/2309.05419.md"]
+
 ---
 
 • # Phase-matching gating for isolated attosecond pulse generation

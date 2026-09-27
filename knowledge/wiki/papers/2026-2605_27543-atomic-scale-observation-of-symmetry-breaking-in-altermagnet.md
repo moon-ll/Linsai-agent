@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_27543-atomic-scale-observation-of-symmetry-breaking-in-altermagnet"
 type: "papers"
 created: "2026-08-29T06:15:05Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "强场超快", "高次谐波产生"]
 source_raw: "2026-2605.27543-atomic-scale-observation-of-symmetry-breaking-in-altermagnet.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Atomic-Scale Observation of Symmetry Breaking in Altermagnetic MnTe

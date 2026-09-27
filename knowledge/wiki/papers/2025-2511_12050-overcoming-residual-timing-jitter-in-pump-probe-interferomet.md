@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_12050-overcoming-residual-timing-jitter-in-pump-probe-interferomet"
 type: "papers"
 created: "2026-09-26T21:31:37Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2025-2511.12050-overcoming-residual-timing-jitter-in-pump-probe-interferomet.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 弱值放大 + 深度学习克服泵浦-探测干涉残余定时抖动（Huang & Hu 2025）

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_27015-field-driven-attosecond-deflection-of-electron-bea"
 type: "papers"
 created: "2026-08-29T13:26:58Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "pump-probe", "强场超快"]
 source_raw: "2026-2608.27015-field-driven-attosecond-deflection-of-electron-bea.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Field-driven attosecond deflection of electron beams at the position of planar foils

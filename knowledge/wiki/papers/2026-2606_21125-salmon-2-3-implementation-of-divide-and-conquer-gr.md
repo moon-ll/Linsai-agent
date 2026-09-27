@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_21125-salmon-2-3-implementation-of-divide-and-conquer-gr"
 type: "papers"
 created: "2026-08-29T17:02:41Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "高次谐波产生"]
 source_raw: "2026-2606.21125-salmon-2-3-implementation-of-divide-and-conquer-gr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # SALMON 2.3: 面向大规模实时 TDDFT 的分而治之基态初始化实现

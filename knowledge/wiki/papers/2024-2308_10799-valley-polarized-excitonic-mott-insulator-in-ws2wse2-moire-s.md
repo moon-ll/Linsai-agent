@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2308_10799-valley-polarized-excitonic-mott-insulator-in-ws2wse2-moire-s"
 type: "papers"
 created: "2026-08-29T03:09:57Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2308.10799", "general-moire-strong-field-probe-20260726", "强场超快", "谷极化增强", "高次谐波产生"]
 source_raw: "2024-2308.10799-valley-polarized-excitonic-mott-insulator-in-ws2wse2-moire-s.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:54Z"
 merged_from: ["wiki/papers/2308.10799.md"]
+
 ---
 
 • # Valley-polarized excitonic Mott insulator in WS2/WSe2 moiré superlattice

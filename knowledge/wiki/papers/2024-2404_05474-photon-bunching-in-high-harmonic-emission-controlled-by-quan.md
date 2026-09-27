@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2404_05474-photon-bunching-in-high-harmonic-emission-controlled-by-quan"
 type: "papers"
 created: "2026-08-29T06:26:13Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2404.05474", "Corkum", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2404.05474-photon-bunching-in-high-harmonic-emission-controlled-by-quan.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Photon bunching in high-harmonic emission controlled by quantum light

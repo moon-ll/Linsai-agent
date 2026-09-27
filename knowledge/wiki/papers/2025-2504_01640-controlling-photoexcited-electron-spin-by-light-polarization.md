@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_01640-controlling-photoexcited-electron-spin-by-light-polarization"
 type: "papers"
 created: "2026-09-25T18:26:58Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Controlling photoexcited electron spin by light polarization in ultrafast-pumped altermagnets", "Krausz", "arpes", "general-new-idea-20260822", "交变磁体"]
 source_raw: "2025-2504.01640-controlling-photoexcited-electron-spin-by-light-polarization.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:49Z"
 merged_from: ["wiki/papers/2504.01640.md"]
+
 ---
 
 • # 光偏振控制超快泵浦交变磁体中光激发电子自旋：深度研究笔记

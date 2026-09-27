@@ -270,6 +270,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 - **方法卡全库回补 + 每日阅读方法页（v7.1.0 用户裁决）**：`kb_methods_backfill.scan_pages` 加 `has_method_section/fulltext_path/raw_stem` 字段；`emit_worklist` 加 `priority_hint`（inline/fulltext/inline-and-merge）+ `source`（priority/all/daily/distill/state-pending）字段；新增 `append_to_worklist()` 函数（保留已有 targets、按 source 追加去重、不刷 emitted_at）；CLI 新增 `--all-pages`/`--append`/`--source`。`kb_distill.distill_one` 蒸馏完成调用 `append_to_worklist(wiki_stem, source='distill')` 让 ZCode 立即补方法卡（失败仅 warning 不阻塞）。`deep_read_pipeline` 新增 `append_today_to_methods_worklist()`（score_agent≥8 ∪ 用户清单）和 `--emit-today`/`--emit-pages` CLI，hermes 每日深读 cron 完成即可调用。一次性发射全量 worklist：**1087 页**（985 inline + 95 inline-and-merge + 7 fulltext），建议 ZCode 每日 30-50 页节奏 2-3 周消化。
 - **知识库综合整理（v7.1.2 用户裁决）**：① `kb_methods_backfill._append_method_card` 防御 bug（孤 marker 残留，旧版仅按 METHOD_CARD_HEADING+BACKFILL_MARKER 完整对匹配，新版放宽到 `\n<|\n## |\Z` 覆盖 marker 前是"## 来源/wikilinks"情形，加 tempfile 自检）；② 低质量方法卡治理（22 → 0：手工撰写 10 张涵盖 TaAs/Lewenstein/Fermi polaron/MoS₂ 隧穿/3D TI HHG 等，清理 10 张纯空壳，启发式误判回滚 4 张）；③ 双世代去重 `kb_merger.py --dedup-papers` 实际合并 27 对（slug 代为主，附录并置零 LLM）。当前状态：含方法卡 165（7.6%）、真低质量 0、台账 166 条（156 ok + 10 no_method）。
 - **知识库失衡治理（v7.1.3 用户裁决）**：① 低质量页清理——concept 15 张零反向引用页直接删除，3 张高频引用页（RABBITT 446 次等）保留待 ZCode 任务重写；method 12 张低质量页删除；② 流水线质量门控 `kb_wiki.save_wiki_page()` 加 v7.1.3 门控（body ≥ 200 字 + ≥ 2 个实质二级标题 + ≥ 1 个 [[link]] + tags 非空，仅针对新建 concepts/methods；豁免 meta['quality_gate_skip']=True）；`tool_engine.py` 同步加门控；③ 概念池扩充——手工撰写 30 张高质量 concept（贝里联络/Chern数/拓扑边缘态/Wannier函数/GW近似等覆盖核心物理学）；④ `_format_method_card` 加"林赛理解"节，与 concept 页对齐。当前状态：concept 36→66（+30）、method 62→50（-12）、测试 1954/1954 全绿。
+- **编译质量 P0 修复（v7.1.4 用户裁决）**：① `has_fulltext` 字段回填（0.1% → 82.9%，按 arxiv_id 匹配 raw/pdfs/<filename>.pdf）；② `source_raw` 字段回填（65.3% → 94.2% 字段非空，0.4% → 99.4% 路径匹配）；③ 零要素页分类清理——825 张分四类：527 张 merged_into 重定向（保留，v7.1.0 双世代产物）+ 291 张深读笔记（保留，"林赛理解/核心要点"结构）+ 1 张 MOC（保留）+ **6 张真空 / 早期产物清理**（备份到 trash）。当前：论文页 2158、五要素齐全 61.0%（宽松判定）+ 深读笔记 13.5% + merged_into 24.4%。
 
 ---
 
@@ -381,7 +382,7 @@ python3 scripts/migrate.py
 
 ---
 
-*版本：7.1.3*
+*版本：7.1.4*
 *日期：2026-09-27*
 *创建者：AI 编码代理*
 *上游资产来源：virtu-LinSai v2.7*

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting"
 type: "papers"
 created: "2026-09-26T13:47:45Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2606.21281", "MnPS3", "arpes", "交变磁体"]
 source_raw: "2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 交变磁体中非相对论与相对论自旋劈裂的相互作用（Interplay of nonrelativistic and relativistic spin splittings in altermagnets）

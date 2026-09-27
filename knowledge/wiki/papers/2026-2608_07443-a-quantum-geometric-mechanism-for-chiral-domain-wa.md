@@ -1,4 +1,5 @@
 ---
+
 title: "量子几何机制驱动手性畴壁亚稳态：应用于扭转过渡金属硫族化合物"
 type: "papers"
 created: "2026-08-17T10:00:26Z"
@@ -7,9 +8,11 @@ tags: ["能谷电子学", "扭转MoTe2", "量子几何", "拓扑磁学", "强场
 related: ["Chern数", "arpes", "pump-probe", "强场超快", "手性畴壁亚稳态", "扭转双层TMD", "摩尔磁体", "泵浦-探测磁光探测", "第二陈形式", "谷极化相"]
 source_raw: "2026-2608.07443-a-quantum-geometric-mechanism-for-chiral-domain-wa.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 量子几何机制驱动手性畴壁亚稳态：应用于扭转过渡金属硫族化合物

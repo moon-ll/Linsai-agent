@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2505_17335-observation-of-a-mott-quantum-spin-hall-insulator-in-twisted"
 type: "papers"
 created: "2026-08-29T04:03:03Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2505.17335-observation-of-a-mott-quantum-spin-hall-insulator-in-twisted.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Secure Parsing and Serializing with Separation Logic Applied to CBOR, CDDL, and COSE

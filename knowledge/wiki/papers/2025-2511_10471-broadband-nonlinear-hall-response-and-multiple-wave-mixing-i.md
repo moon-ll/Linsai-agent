@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i"
 type: "papers"
 created: "2026-08-29T05:33:34Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2511.10471", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2025-2511.10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:06Z"
 merged_from: ["wiki/papers/2511.10471.md"]
+
 ---
 
 • # Broadband nonlinear Hall response and multiple wave mixing in a room temperature altermagnet

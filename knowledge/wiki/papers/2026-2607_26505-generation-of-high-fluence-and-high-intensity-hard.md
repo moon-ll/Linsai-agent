@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard"
 type: "papers"
 created: "2026-09-05T04:52:17Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line", "2505.06865", "2607.26505", "强场超快"]
 source_raw: "2026-2607.26505-generation-of-high-fluence-and-high-intensity-hard.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-25T15:43:54Z"
 merged_from: ["wiki/papers/2607.26505.md"]
+
 ---
 
 • ---

@@ -1,11 +1,14 @@
 ---
+
 title: "2024-2410_22188-insulating-moiré-homobilayers-lack-a-threefold-symmetric-sec"
 type: "papers"
 created: "2026-09-27T02:17:01Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2024-2410.22188-insulating-moiré-homobilayers-lack-a-threefold-symmetric-sec.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Insulating moiré homobilayers lack a threefold symmetric second harmonic generation

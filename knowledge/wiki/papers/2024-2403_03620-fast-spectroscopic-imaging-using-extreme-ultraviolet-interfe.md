@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2403_03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe"
 type: "papers"
 created: "2026-08-29T08:23:30Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2403.03620", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-2403.03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:59Z"
 merged_from: ["wiki/papers/2403.03620.md"]
+
 ---
 
 # Fast spectroscopic imaging using extreme ultraviolet interferometry

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_09317-engineering-topological-phase-transitions-via-sliding-ferroe"
 type: "papers"
 created: "2026-09-26T14:17:30Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2506.09317-engineering-topological-phase-transitions-via-sliding-ferroe.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 滑动铁电工程化 MBi₂Te₄（M = Ge, Sn, Pb）双层中的拓扑相变

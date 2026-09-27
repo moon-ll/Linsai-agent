@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_00488-correlated-insulator-moiré-bolometer"
 type: "papers"
 created: "2026-08-30T08:32:53Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2608.00488", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2608.00488-correlated-insulator-moiré-bolometer.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:56Z"
 merged_from: ["wiki/papers/2608.00488.md"]
+
 ---
 
 # 魔角石墨烯关联绝缘相的远红外/THz 测辐射热计机制

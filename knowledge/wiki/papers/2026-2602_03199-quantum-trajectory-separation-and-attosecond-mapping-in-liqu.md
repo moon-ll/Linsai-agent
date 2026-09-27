@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu"
 type: "papers"
 created: "2026-09-26T15:24:25Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Corkum", "强场超快", "量子几何反演"]
 source_raw: "2026-2602.03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Quantum Trajectory Separation and Attosecond Mapping in Liquid High-Harmonic Generation

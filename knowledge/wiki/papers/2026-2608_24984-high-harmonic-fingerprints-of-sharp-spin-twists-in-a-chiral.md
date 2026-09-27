@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_24984-high-harmonic-fingerprints-of-sharp-spin-twists-in-a-chiral"
 type: "papers"
 created: "2026-08-29T10:50:59Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2608.24984", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.24984-high-harmonic-fingerprints-of-sharp-spin-twists-in-a-chiral.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:05Z"
 merged_from: ["wiki/papers/2608.24984.md"]
+
 ---
 
 # High-harmonic fingerprints of sharp spin twists in a chiral soliton lattice

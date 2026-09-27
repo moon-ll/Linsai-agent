@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2406_16532-terahertz-photocurrent-probe-of-quantum-geometry-and-interac"
 type: "papers"
 created: "2026-08-29T03:37:21Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2406.16532", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2406.16532-terahertz-photocurrent-probe-of-quantum-geometry-and-interac.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:06Z"
 merged_from: ["wiki/papers/2406.16532.md"]
+
 ---
 
 • # Terahertz photocurrent probe of quantum geometry and interactions in magic-angle twisted bilayer graphene

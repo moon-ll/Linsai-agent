@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res"
 type: "papers"
 created: "2026-08-29T09:36:25Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2504.02567", "High harmonic generation in monolayer MoS2 controlled by resonant and near-resonant pulses on ultrashort time scales", "arpes", "pump-probe", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:33Z"
 merged_from: ["wiki/papers/2504.02567.md"]
+
 ---
 
 # High harmonic generation in monolayer MoS₂ controlled by resonant and near-resonant pulses on ultrashort time scales

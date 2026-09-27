@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2411_02379-creation-and-control-of-valley-currents-in-graphen"
 type: "papers"
 created: "2026-08-29T15:53:59Z"
@@ -7,10 +8,12 @@ tags: ["深度解析", "高次谐波", "能谷电子学"]
 related: ["Creation and control of valley currents in graphene by few cycle light pulses", "arpes", "交变磁体", "固体高次谐波", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2411.02379-creation-and-control-of-valley-currents-in-graphen.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:20Z"
 merged_from: ["wiki/papers/2411.02379.md"]
+
 ---
 
 • # Creation and control of valley currents in graphene by few cycle light pulses

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_05127-bayesian-optimization-and-convolutional-neural-networks-for"
 type: "papers"
 created: "2026-08-29T10:16:50Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["三步模型", "强场超快"]
 source_raw: "2025-2512.05127-bayesian-optimization-and-convolutional-neural-networks-for.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Bayesian Optimization and Convolutional Neural Networks for Zernike-Based Wavefront Correction in High Harmonic Generation

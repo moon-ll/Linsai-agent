@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_04899-review-of-the-tight-binding-method-applicable-to-the-propert"
 type: "papers"
 created: "2026-08-29T03:30:37Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2511.04899", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2511.04899-review-of-the-tight-binding-method-applicable-to-the-propert.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:05Z"
 merged_from: ["wiki/papers/2511.04899.md"]
+
 ---
 
 • # Review of the tight-binding method applicable to the properties of moiré superlattices

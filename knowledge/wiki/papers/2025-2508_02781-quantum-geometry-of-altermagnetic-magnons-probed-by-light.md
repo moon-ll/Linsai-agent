@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2508_02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light"
 type: "papers"
 created: "2026-08-29T05:53:29Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2508.02781", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:50Z"
 merged_from: ["wiki/papers/2508.02781.md"]
+
 ---
 
 • # Quantum Geometry of Altermagnetic Magnons Probed by Light

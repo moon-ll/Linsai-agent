@@ -1,4 +1,5 @@
 ---
+
 title: "CrSBr 中光致超快磁化动力学：局域磁矩与电荷流中的偶次/奇次高次谐波（TDDFT 理论）"
 type: "papers"
 created: "2026-08-28T11:16:31Z"
@@ -7,9 +8,11 @@ tags: ["高次谐波", "TDDFT", "CrSBr", "范德华反铁磁体", "磁化动力�
 related: ["TDDFT", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "反铁磁体", "强场超快", "磁化超快动力学", "自旋电流", "范德华磁体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.15199-light-induced-ultrafast-magnetization-dynamics-in-van-der-wa.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # CrSBr 中光致超快磁化动力学：局域磁矩与电荷流中的偶次/奇次高次谐波（TDDFT 理论）

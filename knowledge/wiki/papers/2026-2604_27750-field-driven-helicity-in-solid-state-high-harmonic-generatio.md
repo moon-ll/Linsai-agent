@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_27750-field-driven-helicity-in-solid-state-high-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T03:13:05Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2604.27750", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2604.27750-field-driven-helicity-in-solid-state-high-harmonic-generatio.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:35Z"
 merged_from: ["wiki/papers/2604.27750.md"]
+
 ---
 
 • # 固体高次谐波产生中场驱动的螺旋度：偏振调制光束将谐波手性从“材料指纹”转化为“场控可观测量”

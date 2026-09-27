@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_04284-general-properties-of-the-rabbitt-at-parity-mixing-condition"
 type: "papers"
 created: "2026-08-29T10:59:14Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2511.04284", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822"]
 source_raw: "2025-2511.04284-general-properties-of-the-rabbitt-at-parity-mixing-condition.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:05Z"
 merged_from: ["wiki/papers/2511.04284.md"]
+
 ---
 
 # 2-SB RABBITT中宇称混合的一般性质：角度分辨测量的对称性破缺

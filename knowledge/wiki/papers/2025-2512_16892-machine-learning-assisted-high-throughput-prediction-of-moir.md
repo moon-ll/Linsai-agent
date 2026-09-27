@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_16892-machine-learning-assisted-high-throughput-prediction-of-moir"
 type: "papers"
 created: "2026-08-29T06:52:26Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2512.16892", "arpes", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2512.16892-machine-learning-assisted-high-throughput-prediction-of-moir.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:12Z"
 merged_from: ["wiki/papers/2512.16892.md"]
+
 ---
 
 • # Machine learning assisted high throughput prediction of moiré materials

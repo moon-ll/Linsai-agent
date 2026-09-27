@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2508_16166-terahertz-third-harmonic-generation-of-lightwave-d"
 type: "papers"
 created: "2026-08-29T15:56:20Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2508.16166", "Berry曲率", "交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2508.16166-terahertz-third-harmonic-generation-of-lightwave-d.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:53Z"
 merged_from: ["wiki/papers/2508.16166.md"]
+
 ---
 
 • # Terahertz third-harmonic generation of lightwave driven Weyl fermions far from equilibrium

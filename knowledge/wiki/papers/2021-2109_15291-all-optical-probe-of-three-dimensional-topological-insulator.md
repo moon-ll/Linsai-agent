@@ -1,4 +1,5 @@
 ---
+
 title: "2021-2109_15291-all-optical-probe-of-three-dimensional-topological-insulator"
 type: "papers"
 created: "2026-09-26T23:32:33Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["All-optical probe of three-dimensional topological insulators based on high-harmonic generation by circularly-polarized laser fields", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2109.15291-all-optical-probe-of-three-dimensional-topological-insulator.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2109.15291.md"]
+
 ---
 
 • # 基于圆偏振激光高次谐波探测三维拓扑绝缘体（Bi₂Se₃）：偏振椭圆率反常增强作为拓扑的全光学探针

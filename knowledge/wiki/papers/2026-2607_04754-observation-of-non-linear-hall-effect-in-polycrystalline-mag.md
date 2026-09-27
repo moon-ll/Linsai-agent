@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag"
 type: "papers"
 created: "2026-09-26T23:59:36Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2026-2607.04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 非线性霍尔效应在多晶磁性多层膜中的观测（Ta/Pt/[Ir/Fe/Co/Pt]₅/Pt）

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2607_22532-supermoiré-trapped-quadrupolar-exciton"
 type: "papers"
 created: "2026-09-25T17:49:23Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2607.22532-supermoiré-trapped-quadrupolar-exciton.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Supermoiré 捕获的四极激子：异质三层中超moiré势阱稳定电可调亮/暗四极激子态

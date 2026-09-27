@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_16027-sub-cycle-metrology-of-bright-quantum-light"
 type: "papers"
 created: "2026-08-29T13:48:14Z"
@@ -7,10 +8,12 @@ tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
 related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2410.15503", "Corkum", "Sub-cycle metrology of bright quantum light", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2608.16027-sub-cycle-metrology-of-bright-quantum-light.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:01Z"
 merged_from: ["wiki/papers/2608.16027.md"]
+
 ---
 
 • # Sub-cycle metrology of bright quantum light：基于固体 TIPTOE 的亮压缩真空亚周期电场测量与量子随机数生成

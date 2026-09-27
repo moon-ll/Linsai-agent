@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2601_08671-attosecond-quantum-optics"
 type: "papers"
 created: "2026-08-29T02:49:57Z"
@@ -7,10 +8,12 @@ tags: ["deepxiv-论文库", "深度解析", "Attosecond quantum optics / petaher
 related: ["Attosecond quantum optics", "交变磁体", "相位匹配", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2026-2601.08671-attosecond-quantum-optics.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:54Z"
 merged_from: ["wiki/papers/2601.08671.md"]
+
 ---
 
 • # Attosecond quantum optics

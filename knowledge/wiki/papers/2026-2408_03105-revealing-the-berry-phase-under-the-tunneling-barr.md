@@ -1,4 +1,5 @@
 ---
+
 title: "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）"
 type: "papers"
 created: "2026-08-15T19:01:20Z"
@@ -7,11 +8,13 @@ tags: ["HHG光谱学", "贝里相位", "固态强场物理", "隧穿动力学", 
 related: ["2408.03105", "2606.02238", "2608.16020", "Berry curvature", "Revealing the Berry phase under the tunneling barrier", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "general-bsv-driven-hhg-quantum-20260726", "non-Hermitian topology", "quantum metric", "solid-state HHG", "two-color field control", "三步模型", "强场超快", "拓扑绝缘体", "有限动量电子位置理论", "波形控制", "规范不变性", "超越局域 Berry 几何：第一性原理有限动量电子位置理论", "隧穿时间"]
 source_raw: "2026-2408.03105-revealing-the-berry-phase-under-the-tunneling-barr.md"
 growth_stage: "mature"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:09Z"
 merged_from: ["wiki/papers/2408.03105.md"]
+
 ---
 
 # 论文精读：Revealing the Berry phase under the tunneling barrier

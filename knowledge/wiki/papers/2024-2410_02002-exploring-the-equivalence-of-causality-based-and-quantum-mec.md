@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2410_02002-exploring-the-equivalence-of-causality-based-and-quantum-mec"
 type: "papers"
 created: "2026-09-26T13:58:31Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2024-2410.02002-exploring-the-equivalence-of-causality-based-and-quantum-mec.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Exploring the equivalence of causality-based and quantum mechanics-based sum rules for harmonic generation in nonlinear optical materials

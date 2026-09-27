@@ -1,11 +1,14 @@
 ---
+
 title: "2026-2507_05341-topological-phase-diagram-of-twisted-bilayer-graphene-as-a-f"
 type: "papers"
 created: "2026-09-26T21:26:02Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2026-2507.05341-topological-phase-diagram-of-twisted-bilayer-graphene-as-a-f.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 转角双层石墨烯拓扑相图：转角函数关系下的能带杂化、Chern 数相变与量子几何

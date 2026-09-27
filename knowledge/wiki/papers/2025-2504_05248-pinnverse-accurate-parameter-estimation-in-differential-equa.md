@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_05248-pinnverse-accurate-parameter-estimation-in-differential-equa"
 type: "papers"
 created: "2026-09-26T13:09:11Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "量子几何反演"]
 source_raw: "2025-2504.05248-pinnverse-accurate-parameter-estimation-in-differential-equa.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # PINNverse：将 PINN 反问题改写为约束优化实现噪声数据下的高精度参数估计

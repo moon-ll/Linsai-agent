@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2507_09234-revealing-material-dependent-bicircular-high-order-harmonic"
 type: "papers"
 created: "2026-08-29T11:00:59Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["1", "1-4", "1-8", "1-8,18-21,30-34", "12-16", "13", "13,24,25,28,29", "17", "18", "18,19", "18-21", "19", "20-22", "24", "25", "2507.09234", "26", "26,27", "27", "28", "29", "30-34", "46", "5-11", "7", "7,17", "general-new-idea-20260822", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2025-2507.09234-revealing-material-dependent-bicircular-high-order-harmonic.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:46Z"
 merged_from: ["wiki/papers/2507.09234.md"]
+
 ---
 
 # 实空间轨迹方法揭示2D半导体双圆偏振高次谐波的材料依赖性

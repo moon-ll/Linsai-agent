@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_05073-high-harmonic-generation-from-a-noble-metal"
 type: "papers"
 created: "2026-08-29T09:01:23Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2503.05073", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.05073-high-harmonic-generation-from-a-noble-metal.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:29Z"
 merged_from: ["wiki/papers/2503.05073.md"]
+
 ---
 
 # High Harmonic Generation from a Noble Metal（银金属的高次谐波产生）

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_24533-floquet-engineering-of-spin-valley-selective-trans"
 type: "papers"
 created: "2026-08-30T08:33:35Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2026-2608.24533-floquet-engineering-of-spin-valley-selective-trans.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Floquet 工程调控 Jacutingaite 中的自旋-能谷选择性输运

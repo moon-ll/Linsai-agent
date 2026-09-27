@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_14623-chemical-engineering-of-altermagnetism-in-two-dimensional-me"
 type: "papers"
 created: "2026-08-29T02:21:07Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes"]
 source_raw: "2025-2512.14623-chemical-engineering-of-altermagnetism-in-two-dimensional-me.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Chemical Engineering of Altermagnetism in Two-Dimensional Metal-Organic Frameworks：二维金属有机框架中交变磁性的化学工程

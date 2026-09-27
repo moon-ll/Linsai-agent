@@ -1,4 +1,5 @@
 ---
+
 title: "2021-2206_08385-giant-modulation-of-optical-nonlinearity-by-floquet-engineer"
 type: "papers"
 created: "2026-08-29T02:44:14Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2022-2206_08385-publisher-correction-giant-modulation-of-optical-nonlinearit", "2206.08385", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2206.08385-giant-modulation-of-optical-nonlinearity-by-floquet-engineer.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:51Z"
 merged_from: ["wiki/papers/2022-2206_08385-publisher-correction-giant-modulation-of-optical-nonlinearit.md", "wiki/papers/2206.08385.md"]
+
 ---
 
 • # Giant modulation of optical nonlinearity by Floquet engineering

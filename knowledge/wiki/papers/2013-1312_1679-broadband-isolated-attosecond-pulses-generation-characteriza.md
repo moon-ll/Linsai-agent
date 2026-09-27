@@ -1,4 +1,5 @@
 ---
+
 title: "2013-1312_1679-broadband-isolated-attosecond-pulses-generation-characteriza"
 type: "papers"
 created: "2026-08-29T17:49:51Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["FROG", "相位匹配"]
 source_raw: "2013-1312.1679-broadband-isolated-attosecond-pulses-generation-characteriza.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Broadband Isolated Attosecond Pulses: Generation, Characterization, and Applications

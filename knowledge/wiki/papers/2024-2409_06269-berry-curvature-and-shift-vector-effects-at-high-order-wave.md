@@ -1,11 +1,14 @@
 ---
+
 title: "2024-2409_06269-berry-curvature-and-shift-vector-effects-at-high-order-wave"
 type: "papers"
 created: "2026-09-26T21:02:09Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2024-2409.06269-berry-curvature-and-shift-vector-effects-at-high-order-wave.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 偏压双层石墨烯高阶混频中的 Berry 曲率与 shift vector 效应

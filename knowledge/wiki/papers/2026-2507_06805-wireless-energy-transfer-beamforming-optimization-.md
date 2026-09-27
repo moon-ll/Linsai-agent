@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2507_06805-wireless-energy-transfer-beamforming-optimization-"
 type: "papers"
 created: "2026-09-26T04:53:19Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2507.06805-wireless-energy-transfer-beamforming-optimization-.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Wireless Energy Transfer Beamforming Optimization for Intelligent Transmitting Surface（ITS 辅助功率信标的波束成形优化）

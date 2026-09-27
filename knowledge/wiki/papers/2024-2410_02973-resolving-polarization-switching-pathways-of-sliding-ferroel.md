@@ -1,11 +1,14 @@
 ---
+
 title: "2024-2410_02973-resolving-polarization-switching-pathways-of-sliding-ferroel"
 type: "papers"
 created: "2026-08-29T12:03:15Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2024-2410.02973-resolving-polarization-switching-pathways-of-sliding-ferroel.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 光学技术解析三层3R-MoS₂多界面滑移铁电的堆叠简并度与极化翻转路径

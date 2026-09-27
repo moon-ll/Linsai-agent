@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_27477-a-dual-sideband-attosecond-interferometry-setup"
 type: "papers"
 created: "2026-08-29T06:45:47Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2603.27477", "COLTRIMS", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "交变磁体", "相位匹配"]
 source_raw: "2026-2603.27477-a-dual-sideband-attosecond-interferometry-setup.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:25Z"
 merged_from: ["wiki/papers/2603.27477.md"]
+
 ---
 
 # 双边带阿秒干涉实验装置：CEP稳定的RABBITT技术

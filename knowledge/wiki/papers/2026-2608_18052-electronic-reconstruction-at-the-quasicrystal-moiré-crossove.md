@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_18052-electronic-reconstruction-at-the-quasicrystal-moiré-crossove"
 type: "papers"
 created: "2026-08-29T05:36:24Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2608.18052", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2608.18052-electronic-reconstruction-at-the-quasicrystal-moiré-crossove.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:02Z"
 merged_from: ["wiki/papers/2608.18052.md"]
+
 ---
 
 • # Electronic Reconstruction at the Quasicrystal-Moiré Crossover in Twisted Bilayer Graphene

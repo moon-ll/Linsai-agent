@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_29718-transition-metal-group-v-doping-induced-spin-and-v"
 type: "papers"
 created: "2026-08-29T15:01:55Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Transition metal (group V) doping induced spin and valley polarization in MoS2 monolayer", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.29718-transition-metal-group-v-doping-induced-spin-and-v.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:41Z"
 merged_from: ["wiki/papers/2605.29718.md"]
+
 ---
 
 • # Transition metal (group V) doping induced spin and valley polarization in MoS$_2$ monolayer

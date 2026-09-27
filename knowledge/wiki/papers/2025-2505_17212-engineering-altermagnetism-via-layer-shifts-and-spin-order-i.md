@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2505_17212-engineering-altermagnetism-via-layer-shifts-and-spin-order-i"
 type: "papers"
 created: "2026-09-25T18:57:17Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes"]
 source_raw: "2025-2505.17212-engineering-altermagnetism-via-layer-shifts-and-spin-order-i.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 双层 MnPS₃ 中层移与自旋序工程化交变磁性：层堆垛对称性调控 Type II 反铁磁与 Type III 交变相

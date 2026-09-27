@@ -1,4 +1,5 @@
 ---
+
 title: "2012-1210_4814-molecular-internal-dynamics-studied-by-quantum-path-interfer"
 type: "papers"
 created: "2026-08-29T17:11:42Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["pump-probe", "三步模型", "交变磁体", "相位匹配", "高次谐波产生"]
 source_raw: "2012-1210.4814-molecular-internal-dynamics-studied-by-quantum-path-interfer.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 分子量子路径干涉：自参考阿秒谱学探测核与电子动力学

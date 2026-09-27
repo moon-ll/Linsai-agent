@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2609_02429-rank-selective-optical-tomography-of-higher-wave-altermagnet"
 type: "papers"
 created: "2026-09-27T02:49:17Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2609.02429", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2026-2609.02429-rank-selective-optical-tomography-of-higher-wave-altermagnet.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 秩选择光学层析：高波交变磁体空间秩的光学辨识（Rank-Selective Optical Tomography of Higher-Wave Altermagnetism）

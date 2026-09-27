@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe"
 type: "papers"
 created: "2026-08-29T10:19:29Z"
@@ -7,11 +8,13 @@ tags: []
 related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2026-2608.18905-remarkable-enhancement-of-high-harmonic-generation-from-supe.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 merged_into: "wiki/papers/2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation.md"
 merged_at: "2026-09-25T15:44:03Z"
 updated_at: "2026-09-25T15:44:03Z"
+
 ---
 
 # 2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe（已合并）

@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2311_12505-laser-induced-demagnetization-in-van-der-waals-xy-and-ising"
 type: "papers"
 created: "2026-09-26T14:12:06Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快"]
 source_raw: "2023-2311.12505-laser-induced-demagnetization-in-van-der-waals-xy-and-ising.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2311.12505.md"]
+
 ---
 
 • # Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3（Kuntu et al., 2023）

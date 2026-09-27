@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_12259-emergent-anomalous-hall-effect-from-surface-states-in-the-al"
 type: "papers"
 created: "2026-08-29T11:46:20Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2603.12259", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2026-2603.12259-emergent-anomalous-hall-effect-from-surface-states-in-the-al.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:23Z"
 merged_from: ["wiki/papers/2603.12259.md"]
+
 ---
 
 • # 交变磁体 MnTe 薄膜表面态涌现的反常霍尔效应

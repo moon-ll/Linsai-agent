@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_22102-preparation-and-control-of-electronic-wave-packets"
 type: "papers"
 created: "2026-08-29T16:33:27Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2026-2606.22102-preparation-and-control-of-electronic-wave-packets.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Preparation and control of electronic wave packets in neutral molecules via attosecond x-ray processes

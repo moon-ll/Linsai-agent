@@ -1,4 +1,5 @@
 ---
+
 title: "Energy-scalable single-burst attosecond emission at kiloelectronvolt photon energies"
 type: "papers"
 created: "2026-09-16T10:50:54Z"
@@ -7,12 +8,14 @@ tags: ["阿秒科学", "高次谐波", "软X射线", "CEP控制", "L-edge吸收�
 related: ["2609.06119", "CEP稳定", "FROG", "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals", "Krausz", "pump-probe", "三步模型", "中红外驱动", "孤立阿秒脉冲", "强场超快", "强场超快光学", "相位匹配", "过渡金属L-edge", "高次谐波产生"]
 source_raw: "2026-2609.06454-energy-scalable-single-burst-attosecond-emission-a.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:45:26Z"
 merged_from: ["wiki/papers/2609.06454.md"]
+
 ---
 
 # Energy-scalable single-burst attosecond emission at kiloelectronvolt photon energies

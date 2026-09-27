@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2406_00590-mos2-based-optical-bistability-in-silver-bragg-ref"
 type: "papers"
 created: "2026-08-29T17:15:27Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2406.00590-mos2-based-optical-bistability-in-silver-bragg-ref.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

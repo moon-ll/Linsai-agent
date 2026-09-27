@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2306_16212-compact-realization-of-all-attosecond-pump-probe-spectroscop"
 type: "papers"
 created: "2026-08-29T16:54:06Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["VMI", "pump-probe"]
 source_raw: "2023-2306.16212-compact-realization-of-all-attosecond-pump-probe-spectroscop.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Compact realization of all-attosecond pump-probe spectroscopy

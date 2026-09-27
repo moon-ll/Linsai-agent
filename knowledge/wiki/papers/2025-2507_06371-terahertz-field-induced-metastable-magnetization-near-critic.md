@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2507_06371-terahertz-field-induced-metastable-magnetization-near-critic"
 type: "papers"
 created: "2026-09-25T21:26:09Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["MnPS3", "Terahertz field-induced metastable magnetization near criticality in FePS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2507.06371-terahertz-field-induced-metastable-magnetization-near-critic.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:50Z"
 merged_from: ["wiki/papers/2507.06371.md"]
+
 ---
 
 • # 太赫兹场诱导 FePS₃ 临界区亚稳磁化

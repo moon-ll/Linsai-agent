@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2508_09364-the-interplay-between-high-harmonic-generation-and"
 type: "papers"
 created: "2026-08-29T18:01:22Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2508.09364", "交变磁体", "固体高次谐波", "强场超快", "高次谐波产生"]
 source_raw: "2026-2508.09364-the-interplay-between-high-harmonic-generation-and.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:51Z"
 merged_from: ["wiki/papers/2508.09364.md"]
+
 ---
 
 # ZnO中高次谐波产生与光致发光的相互作用：谐波发射的各向异性光谱特性与激子的作用

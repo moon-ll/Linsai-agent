@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2609_07796-temperature-dependent-nonlinear-optics-from-first-principles"
 type: "papers"
 created: "2026-09-27T03:43:43Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2609.07796", "强场超快", "相位匹配"]
 source_raw: "2026-2609.07796-temperature-dependent-nonlinear-optics-from-first-principles.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 温度依赖非线性光学第一性原理：少层 MoS₂ 的二次谐波产生

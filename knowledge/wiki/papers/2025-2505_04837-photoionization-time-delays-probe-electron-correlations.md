@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2505_04837-photoionization-time-delays-probe-electron-correlations"
 type: "papers"
 created: "2026-09-26T11:45:32Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2505.04837-photoionization-time-delays-probe-electron-correlations.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Photoionization time delays probe electron correlations（光致电离时间延迟探测电子关联）

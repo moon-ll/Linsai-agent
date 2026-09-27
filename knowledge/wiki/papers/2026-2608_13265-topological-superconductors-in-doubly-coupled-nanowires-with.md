@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_13265-topological-superconductors-in-doubly-coupled-nanowires-with"
 type: "papers"
 created: "2026-08-29T12:34:30Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.13265-topological-superconductors-in-doubly-coupled-nanowires-with.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Topological Superconductors in Doubly-Coupled Nanowires with Altermagnetism

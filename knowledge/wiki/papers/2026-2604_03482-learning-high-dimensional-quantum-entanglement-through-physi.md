@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_03482-learning-high-dimensional-quantum-entanglement-through-physi"
 type: "papers"
 created: "2026-08-29T07:52:05Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.03482-learning-high-dimensional-quantum-entanglement-through-physi.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Learning high-dimensional quantum entanglement through physics-guided neural networks

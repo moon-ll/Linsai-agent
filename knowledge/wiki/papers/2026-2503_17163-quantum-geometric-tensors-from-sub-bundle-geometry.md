@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2503_17163-quantum-geometric-tensors-from-sub-bundle-geometry"
 type: "papers"
 created: "2026-09-26T20:57:59Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2503.17163", "强场超快", "量子几何反演"]
 source_raw: "2026-2503.17163-quantum-geometric-tensors-from-sub-bundle-geometry.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Quantum geometric tensors from sub-bundle geometry（Oancea, Mieling, Palumbo 2026）

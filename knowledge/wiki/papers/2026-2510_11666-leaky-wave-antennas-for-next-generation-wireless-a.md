@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2510_11666-leaky-wave-antennas-for-next-generation-wireless-a"
 type: "papers"
 created: "2026-08-29T14:13:05Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2510.11666-leaky-wave-antennas-for-next-generation-wireless-a.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Leaky Wave Antennas for Next Generation Wireless Applications in sub-THz Frequencies: Current Status and Research Challenges

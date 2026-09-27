@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye"
 type: "papers"
 created: "2026-08-30T08:29:59Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2605.20067", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2605.20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:39Z"
 merged_from: ["wiki/papers/2605.20067.md"]
+
 ---
 
 # Coherent THz Magnon-Phonon Three-Wave Mixing in FePS₃ — 研究笔记

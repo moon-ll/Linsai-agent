@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2503_21238-hot-electron-injection-induced-symmetry-breaking-in-bilayer"
 type: "papers"
 created: "2026-09-26T22:02:58Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2503.21238-hot-electron-injection-induced-symmetry-breaking-in-bilayer.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Hot-electron-injection-induced symmetry breaking in bilayer MoS2 probed by second-harmonic generation

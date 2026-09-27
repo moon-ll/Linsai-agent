@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2301_13742-ultrafast-umklapp-assisted-electron-phonon-cooling-in-magic"
 type: "papers"
 created: "2026-08-29T11:31:13Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2023-2301.13742-ultrafast-umklapp-assisted-electron-phonon-cooling-in-magic.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Ultrafast Umklapp-assisted electron-phonon cooling in magic-angle twisted bilayer graphene

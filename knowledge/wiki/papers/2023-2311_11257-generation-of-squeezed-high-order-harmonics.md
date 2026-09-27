@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2311_11257-generation-of-squeezed-high-order-harmonics"
 type: "papers"
 created: "2026-08-29T02:30:05Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2311.11257", "general-quantum-geometry-inversion-20260726", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.11257-generation-of-squeezed-high-order-harmonics.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:56Z"
 merged_from: ["wiki/papers/2311.11257.md"]
+
 ---
 
 # 生成挤压高次谐波

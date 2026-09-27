@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_21231-destructive-interference-of-second-harmonic-generation-in-aa"
 type: "papers"
 created: "2026-09-26T15:09:32Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2605.21231"]
 source_raw: "2026-2605.21231-destructive-interference-of-second-harmonic-generation-in-aa.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Destructive interference of second harmonic generation in AA stacked MoTe2/WSe2

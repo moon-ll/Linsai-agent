@@ -1,4 +1,5 @@
 ---
+
 title: "A no-go theorem for privacy in distributed sensing using Gaussian states"
 type: "papers"
 created: "2026-08-15T22:40:01Z"
@@ -7,9 +8,11 @@ tags: ["quantum-sensing", "gaussian-states", "no-go-theorem", "distributed-sensi
 related: ["key-transient-quantum-phase-optical-20260726", "压缩态", "多参数估计", "强场超快", "纠缠资源态", "连续变量量子计量", "量子网络隐私", "非高斯资源"]
 source_raw: "2026-2606.23796-a-no-go-theorem-for-privacy-in-distributed-sensing-using-gau.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # A no-go theorem for privacy in distributed sensing using Gaussian states

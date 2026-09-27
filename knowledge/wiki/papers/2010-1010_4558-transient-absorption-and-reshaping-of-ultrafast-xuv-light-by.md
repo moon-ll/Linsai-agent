@@ -1,4 +1,5 @@
 ---
+
 title: "2010-1010_4558-transient-absorption-and-reshaping-of-ultrafast-xuv-light-by"
 type: "papers"
 created: "2026-08-29T15:33:10Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["pump-probe", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2010-1010.4558-transient-absorption-and-reshaping-of-ultrafast-xuv-light-by.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 瞬态吸收与超快 XUV 光在激光穿衣氦原子中的整形

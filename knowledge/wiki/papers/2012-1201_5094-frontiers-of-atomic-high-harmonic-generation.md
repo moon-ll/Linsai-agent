@@ -1,4 +1,5 @@
 ---
+
 title: "2012-1201_5094-frontiers-of-atomic-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T16:40:11Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Corkum", "Krausz", "三步模型", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2012-1201.5094-frontiers-of-atomic-high-harmonic-generation.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 原子高次谐波产生的前沿进展

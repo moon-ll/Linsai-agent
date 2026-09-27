@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2512_03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded"
 type: "papers"
 created: "2026-09-26T22:05:01Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2512.03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # THz 驱动 α'-NaV2O5 自旋梯子体系区折叠拉曼活性声子的相干激发（非线性声子学通道）

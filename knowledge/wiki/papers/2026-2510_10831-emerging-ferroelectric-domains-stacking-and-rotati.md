@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2510_10831-emerging-ferroelectric-domains-stacking-and-rotati"
 type: "papers"
 created: "2026-08-29T16:43:46Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2510.10831-emerging-ferroelectric-domains-stacking-and-rotati.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Emerging Ferroelectric Domains: Stacking and Rotational Landscape of MoS₂ Moiré Bilayers

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_02886-highly-tunable-band-structure-in-ferroelectric-r-stacked-bil"
 type: "papers"
 created: "2026-09-27T00:46:56Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Highly tunable band structure in ferroelectric R-stacked bilayer WSe2", "general-mos2-20260905", "强场超快"]
 source_raw: "2025-2509.02886-highly-tunable-band-structure-in-ferroelectric-r-stacked-bil.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:51Z"
 merged_from: ["wiki/papers/2509.02886.md"]
+
 ---
 
 • # Highly tunable band structure in ferroelectric R-stacked bilayer WSe₂

@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2408_10335-twist-programmable-superconductivity-in-spin-orbit-coupled-b"
 type: "papers"
 created: "2026-08-29T07:46:45Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2024-2408.10335-twist-programmable-superconductivity-in-spin-orbit-coupled-b.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 自旋轨道耦合双层石墨烯中扭曲可编程超导性

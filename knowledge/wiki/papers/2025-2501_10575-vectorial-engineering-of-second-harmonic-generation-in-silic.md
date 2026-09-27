@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2501_10575-vectorial-engineering-of-second-harmonic-generation-in-silic"
 type: "papers"
 created: "2026-09-26T20:59:51Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Vectorial engineering of second-harmonic generation in silicon-based waveguides integrated with 2D materials", "general-mos2-20260905", "相位匹配"]
 source_raw: "2025-2501.10575-vectorial-engineering-of-second-harmonic-generation-in-silic.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:47Z"
 merged_from: ["wiki/papers/2501.10575.md"]
+
 ---
 
 • # Vectorial engineering of second-harmonic generation in silicon-based waveguides integrated with 2D materials：矢量-张量全场建模指导 MoS₂/SiN 波导二次谐波产生的增强设计

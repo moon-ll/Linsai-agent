@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2404_20388-quantum-optical-signatures-of-band-topology-in-solid-state-h"
 type: "papers"
 created: "2026-08-29T06:05:06Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Quantum Optical Signatures of Band Topology in Solid-State High Harmonics", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快", "高次谐波产生"]
 source_raw: "2024-2404.20388-quantum-optical-signatures-of-band-topology-in-solid-state-h.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

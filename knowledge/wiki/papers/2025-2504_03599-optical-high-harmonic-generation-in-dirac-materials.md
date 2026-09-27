@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_03599-optical-high-harmonic-generation-in-dirac-materials"
 type: "papers"
 created: "2026-08-29T12:40:26Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2504.03599-optical-high-harmonic-generation-in-dirac-materials.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Optical high harmonic generation in Dirac materials

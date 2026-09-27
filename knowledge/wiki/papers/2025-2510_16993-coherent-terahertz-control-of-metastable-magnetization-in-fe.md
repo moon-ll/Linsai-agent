@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_16993-coherent-terahertz-control-of-metastable-magnetization-in-fe"
 type: "papers"
 created: "2026-09-25T20:36:03Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Coherent terahertz control of metastable magnetization in FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2510.16993-coherent-terahertz-control-of-metastable-magnetization-in-fe.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:52Z"
 merged_from: ["wiki/papers/2510.16993.md"]
+
 ---
 
 • # Coherent terahertz control of metastable magnetization in FePS3——太赫兹相干调控范德华反铁磁体的亚稳磁化

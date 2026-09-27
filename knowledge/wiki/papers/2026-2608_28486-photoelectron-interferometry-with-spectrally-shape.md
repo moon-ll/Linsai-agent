@@ -1,4 +1,5 @@
 ---
+
 title: "光谱整形多色红外脉冲的光电子干涉计量"
 type: "papers"
 created: "2026-08-31T04:51:46Z"
@@ -7,10 +8,12 @@ tags: ["阿秒科学", "光电子干涉", "RABBITT", "光谱整形", "多色探�
 related: ["Golomb尺频率梳", "RABBITT", "强场超快", "探针场光谱-时域工程", "激光辅助光电子干涉", "量子拍频", "阿秒脉冲列表征"]
 source_raw: "2026-2608.28486-photoelectron-interferometry-with-spectrally-shape.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 光谱整形多色红外脉冲的光电子干涉计量

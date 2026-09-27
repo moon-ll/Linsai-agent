@@ -1,11 +1,14 @@
 ---
+
 title: "2024-2406_13109-photon-statistics-from-non-hermitian-floquet-theory-high-har"
 type: "papers"
 created: "2026-08-29T06:36:51Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2024-2406.13109-photon-statistics-from-non-hermitian-floquet-theory-high-har.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Photon Statistics from Non-Hermitian Floquet Theory: High Harmonic Generation and Above-Threshold Ionization Spectra Detected via IR Detectors

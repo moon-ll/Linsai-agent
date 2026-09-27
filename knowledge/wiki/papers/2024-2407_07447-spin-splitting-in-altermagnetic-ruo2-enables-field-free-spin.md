@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2407_07447-spin-splitting-in-altermagnetic-ruo2-enables-field-free-spin"
 type: "papers"
 created: "2026-08-29T09:55:08Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2024-2407.07447-spin-splitting-in-altermagnetic-ruo2-enables-field-free-spin.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

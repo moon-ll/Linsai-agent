@@ -1,4 +1,5 @@
 ---
+
 title: "3-2304_14704-high-harmonic-interferometer-for-probing-sub-laser-cycle-ele"
 type: "papers"
 created: "2026-08-29T06:01:14Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "3-2304.14704-high-harmonic-interferometer-for-probing-sub-laser-cycle-ele.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 高次谐波干涉仪：探测固体中亚激光周期电子动力学

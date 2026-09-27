@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2512_19412-sculpting-ultrafast-mid-infrared-light-for-solid-s"
 type: "papers"
 created: "2026-08-29T17:09:06Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2512.19412", "Berry曲率", "FROG", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2512.19412-sculpting-ultrafast-mid-infrared-light-for-solid-s.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:13Z"
 merged_from: ["wiki/papers/2512.19412.md"]
+
 ---
 
 # 整形超快中红外光用于固体高次谐波产生

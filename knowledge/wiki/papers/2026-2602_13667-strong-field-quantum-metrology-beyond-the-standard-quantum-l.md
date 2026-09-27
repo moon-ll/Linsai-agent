@@ -1,4 +1,5 @@
 ---
+
 title: "强场量子计量超越标准量子极限"
 type: "papers"
 created: "2026-08-26T04:52:41Z"
@@ -7,11 +8,13 @@ tags: ["强场物理", "量子计量学", "量子光", "标准量子极限", "�
 related: ["2602.13667", "BSV驱动HHG", "COLTRIMS", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "压缩态光场", "强场电离计量", "强场超快", "强度相关量子计量", "高次谐波产生"]
 source_raw: "2026-2602.13667-strong-field-quantum-metrology-beyond-the-standard-quantum-l.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:17Z"
 merged_from: ["wiki/papers/2602.13667.md"]
+
 ---
 
 # 强场量子计量超越标准量子极限

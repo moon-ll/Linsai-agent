@@ -1,4 +1,5 @@
 ---
+
 title: "2011-1102_1461-time-resolved-photoemission-by-attosecond-streaking-extracti"
 type: "papers"
 created: "2026-08-29T16:17:09Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["pump-probe"]
 source_raw: "2011-1102.1461-time-resolved-photoemission-by-attosecond-streaking-extracti.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 阿秒条纹技术提取光发射时间信息：Eisenbud-Wigner-Smith时间延迟矩阵的直接观测

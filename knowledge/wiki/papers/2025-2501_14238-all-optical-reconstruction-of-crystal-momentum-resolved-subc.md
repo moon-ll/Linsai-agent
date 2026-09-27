@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2501_14238-all-optical-reconstruction-of-crystal-momentum-resolved-subc"
 type: "papers"
 created: "2026-08-29T03:53:24Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2501.14238-all-optical-reconstruction-of-crystal-momentum-resolved-subc.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Point-LN：面向高效点云分类的轻量非参数位置编码框架

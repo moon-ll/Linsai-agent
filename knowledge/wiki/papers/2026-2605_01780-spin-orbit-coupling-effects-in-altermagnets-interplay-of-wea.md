@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_01780-spin-orbit-coupling-effects-in-altermagnets-interplay-of-wea"
 type: "papers"
 created: "2026-09-25T21:34:34Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2605.01780-spin-orbit-coupling-effects-in-altermagnets-interplay-of-wea.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 交变磁体中自旋-轨道耦合效应：弱自旋与轨道铁磁性同电子态相对论劈裂的交织

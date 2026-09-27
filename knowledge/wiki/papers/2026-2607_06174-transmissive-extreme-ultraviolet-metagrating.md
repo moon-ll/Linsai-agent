@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_06174-transmissive-extreme-ultraviolet-metagrating"
 type: "papers"
 created: "2026-08-29T16:46:18Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.06174-transmissive-extreme-ultraviolet-metagrating.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 透射式极紫外 metagrating：首个宽带 EUV 超构光栅

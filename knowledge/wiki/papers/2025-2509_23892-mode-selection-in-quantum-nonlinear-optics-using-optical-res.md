@@ -1,4 +1,5 @@
 ---
+
 title: "论文精读：Mode Selection in Quantum Nonlinear Optics Using Optical Resonators（光学谐振腔实现的量子非线性光学模式选择）"
 type: "papers"
 created: "2026-08-22T04:53:36Z"
@@ -7,9 +8,11 @@ tags: ["quantum-nonlinear-optics", "optical-resonators", "mode-selection", "mult
 related: ["BSV驱动HHG", "亚阈值OPO", "光学频率梳/XUV频率梳", "多模压缩态与Schmidt模式分解", "强场超快", "相位匹配", "腔增强高次谐波"]
 source_raw: "2025-2509.23892-mode-selection-in-quantum-nonlinear-optics-using-optical-res.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.35
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 论文精读：Mode Selection in Quantum Nonlinear Optics Using Optical Resonators（光学谐振腔实现的量子非线性光学模式选择）

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap"
 type: "papers"
 created: "2026-09-27T01:06:47Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2510.09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:50Z"
 merged_from: ["wiki/papers/2510.09548.md"]
+
 ---
 
 • # Mapping the moiré potential in multi-layer rhombohedral graphene

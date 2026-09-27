@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_09622-evolution-of-terahertz-third-harmonic-response-acr"
 type: "papers"
 created: "2026-08-29T16:50:52Z"
@@ -7,10 +8,12 @@ tags: ["deepxiv-论文库", "深度解析", "THz HHG / correlated materials (rar
 related: ["Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram", "arpes", "pump-probe", "强场超快"]
 source_raw: "2026-2606.09622-evolution-of-terahertz-third-harmonic-response-acr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:43Z"
 merged_from: ["wiki/papers/2606.09622.md"]
+
 ---
 
 • # 稀土镍酸盐相图中太赫兹三次谐波响应的演化

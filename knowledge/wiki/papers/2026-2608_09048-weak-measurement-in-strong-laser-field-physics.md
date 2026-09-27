@@ -1,11 +1,14 @@
 ---
+
 title: "2026-2608_09048-weak-measurement-in-strong-laser-field-physics"
 type: "papers"
 created: "2026-09-26T12:48:31Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2026-2608.09048-weak-measurement-in-strong-laser-field-physics.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 基于 GeoAI 的建筑物轮廓分割后质量验证：空间特征工程方法

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_04421-multimodal-terahertz-spectroscopy-of-the-pairing-symmetry-an"
 type: "papers"
 created: "2026-08-29T14:06:20Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes"]
 source_raw: "2026-2604.04421-multimodal-terahertz-spectroscopy-of-the-pairing-symmetry-an.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Multimodal Terahertz Spectroscopy of the Pairing Symmetry and Normal-State Pseudogap in (La,Pr)3Ni2O7 Films

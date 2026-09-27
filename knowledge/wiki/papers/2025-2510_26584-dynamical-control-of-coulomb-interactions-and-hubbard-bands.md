@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_26584-dynamical-control-of-coulomb-interactions-and-hubbard-bands"
 type: "papers"
 created: "2026-09-26T15:13:40Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "pump-probe"]
 source_raw: "2025-2510.26584-dynamical-control-of-coulomb-interactions-and-hubbard-bands.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:52Z"
 merged_from: ["wiki/papers/2510.26584.md"]
+
 ---
 
 • # Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2

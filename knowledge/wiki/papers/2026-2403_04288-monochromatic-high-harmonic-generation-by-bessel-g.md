@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2403_04288-monochromatic-high-harmonic-generation-by-bessel-g"
 type: "papers"
 created: "2026-08-29T15:03:39Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2403.04288-monochromatic-high-harmonic-generation-by-bessel-g.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Monochromatic high-harmonic generation by Bessel-Gauss beam in periodically modulated media

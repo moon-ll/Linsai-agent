@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2507_14710-anomalous-temperature-dependence-of-local-magnetic-fields-in"
 type: "papers"
 created: "2026-09-26T12:23:14Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2025-2507.14710-anomalous-temperature-dependence-of-local-magnetic-fields-in.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # MnTe 中热驱动的 Néel 矢量再取向：µSR 揭示交变磁自旋重取向相变

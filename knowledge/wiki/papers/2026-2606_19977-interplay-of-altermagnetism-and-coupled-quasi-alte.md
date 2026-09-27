@@ -1,4 +1,5 @@
 ---
+
 title: "滑移二维正方晶格中交变磁性与耦合准交变磁性态的互作（arXiv:2606.19977）"
 type: "papers"
 created: "2026-08-15T21:07:05Z"
@@ -7,9 +8,11 @@ tags: ["交变磁体", "准交变磁性", "NRSS", "层间滑移", "能谷电子�
 related: ["Janus Mn2WS2Se2", "Mn2WS4", "arpes", "general-quantum-geometry-inversion-20260726", "moiré堆叠工程", "type-IV自旋劈裂", "强场超快", "磁性高次谐波", "自旋织构", "量子几何反演", "量子几何反演提案"]
 source_raw: "2026-2606.19977-interplay-of-altermagnetism-and-coupled-quasi-alte.md"
 growth_stage: "mature"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 滑移二维正方晶格中交变磁性与耦合准交变磁性态的互作（arXiv:2606.19977）

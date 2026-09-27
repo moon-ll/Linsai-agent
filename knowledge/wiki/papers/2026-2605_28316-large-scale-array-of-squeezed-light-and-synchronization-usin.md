@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_28316-large-scale-array-of-squeezed-light-and-synchronization-usin"
 type: "papers"
 created: "2026-08-29T13:54:07Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2605.28316-large-scale-array-of-squeezed-light-and-synchronization-usin.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 单原子气室中大规模压缩光阵列的产生与同步

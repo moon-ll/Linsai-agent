@@ -1,4 +1,5 @@
 ---
+
 title: "2021-2101_10547-high-harmonic-generation-in-the-water-window-from-mid-ir-las"
 type: "papers"
 created: "2026-08-29T16:34:38Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Corkum", "强场超快"]
 source_raw: "2021-2101.10547-high-harmonic-generation-in-the-water-window-from-mid-ir-las.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # High-Harmonic Generation in the Water Window from mid-IR Laser Sources
@@ -115,3 +118,24 @@ digest_level: "fulltext"
 - [[Corkum]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：RMT 全电子从头算水窗 HHG（Ne 原子 mid-IR 2000–3000 nm：多电子关联/模型细节/窗口函数对转换效率的敏感度标定）
+
+**原理**：R-Matrix with Time-dependence（RMT）全电子方法把水窗 HHG 计算推进到 3000 nm：位形空间分内区（20 a.u.，Burke-Taylor 轨道+RMATRX-II 靶态，通道含 2s²2p⁵εℓ 与 2s2p⁶εℓ，Lmax=240 收敛）与外区（最长 65000 a.u. 有限差分），长度规范传播；与 SAE（Tong-Lin 模型势、ℓ=300、m=0/±1 加权 4/16 倍）及三步模型（Ec=Ip+3.17Up）三方对比。核心结论：① 截止位置定性一致（RMT 与三步模型最大偏差约 5 eV），但转换效率绝对值对模型细节极敏感——同条件下四种 RMT 耦合级别的 plateau 效率 Cp 相差约 5 倍（2st-13cf 5.50×10⁻³ 到 1st-1cf 2.65×10⁻²）；② 长度/速度规范+偶极矩三种形式交叉验证一致；③ m=±1 贡献相对 m=0 可忽略；④ Blackman 窗虽改善谱观感却改变 plateau 绝对强度一个量级以上——定量转换效率计算必须弃用；⑤ 3000 nm、1.5×10¹⁴ W/cm² 下截止约 420 eV，首次把 HHG 推进水窗内部。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光 | 6 周期线偏振 mid-IR（2000–3000 nm）；峰值强度 1.0–2.0×10¹⁴ W/cm²；3 周期 sin² ramp-on/off；cosine pulse 选 CEP 使 ∫A(t)dt=0 | 研究方法·激光参数 |
+| SAE 设置 | Tong-Lin 模型势；径向网格步长 0.01–0.05；时间步长 0.005 a.u.；长度规范；ℓ=300；谱密度 S(ω)=(2/3πc³)ω⁴|z̃(ω)|²；2p 六电子 m=0/m=±1 权重 4/16 倍（m=0 主导） | 研究方法·SAE 模型 |
+| RMT 设置 | 内区 20 a.u.（Burke-Taylor 轨道、60 个 13 阶 B 样条/最高能量 64 个）；外区最长 65000 a.u.、步长 0.08；时间步长 0.005（最高截止 0.003）；Lmax=240 收敛（160 仍有可见差异）；四种耦合级别：1st-1cf/1st-7cf/2st-13cf/2st-23cf；每次计算约 500 核 8–10 小时 | 研究方法·RMT 方法/计算平台 |
+| 效率敏感度表 | 2000 nm/2.0×10¹⁴：Cp 从 1st-1cf 2.65×10⁻² 到 2st-13cf 5.50×10⁻³（约 5 倍差）；SAE(m=0) Ct=3.50×10⁻³；2st-23cf 在 1.5/1.0×10¹⁴ 下 Ct=1.86/1.77×10⁻² | 主要发现4（模型对比表） |
+| 波长标度 | 1.0×10¹⁴ 下波长 2600→3000 nm 截止约 220→290 eV（符合 Up∝λ² 二次律）；2.0×10¹⁴ 下 Ct 下降近 2 倍（近似 λ⁻⁵）但 Cp 在 3000 nm 仍为 2600 nm 的约 70%（plateau 效率下降更缓） | 主要发现5/7 |
+| 水窗准入 | 3000 nm、1.5×10¹⁴ W/cm²：RMT 截止约 420 eV（首次进入水窗内部）；2000 nm 下截止随强度 1.0→2.0×10¹⁴ 线性增加约 140→260 eV | 主要发现5-6 |
+
+**适用边界**：单一 CEP（未做 CEP 平均——实验更贴近但算力不足）；Ne 原子单靶（分子/团簇/固体扩展未做）；RMT-BSR 接口（非正交项相关靶轨道）为计划；无实验对照（呼吁在 3000 nm/1.0–1.5×10¹⁴ 下测绝对效率校准）；四种耦合级别间 Cp 相差 5 倍意味着模型不确定度预算未建立；长度规范收敛需更多角动量（成本高）；Blackman 窗教训需建立统一后处理规范。
+**代表作**：Finger et al., arXiv:2101.10547（RMT consortium）；Corkum 三步模型（Ec=Ip+3.17Up）；Brown et al. RMT 代码/1800 nm 前作
+*方法卡回补 2026-09-27*

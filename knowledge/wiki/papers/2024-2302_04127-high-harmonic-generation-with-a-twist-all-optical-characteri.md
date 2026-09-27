@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri"
 type: "papers"
 created: "2026-08-29T05:22:03Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2302.04127", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2302.04127-high-harmonic-generation-with-a-twist-all-optical-characteri.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:53Z"
 merged_from: ["wiki/papers/2302.04127.md"]
+
 ---
 
 • # 转角高次谐波：魔角转角双层石墨烯的全光学表征

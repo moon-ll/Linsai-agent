@@ -1,4 +1,5 @@
 ---
+
 title: "腔控制的高次谐波产生——非厄米Floquet理论的新视角"
 type: "papers"
 created: "2026-08-28T11:18:49Z"
@@ -7,11 +8,13 @@ tags: ["papers", "高次谐波", "腔QED", "非厄米Floquet", "阿秒脉冲", "
 related: ["2509.03705", "Corkum", "Floquet理论", "general-order-parameter-ultrafast-readout-20260727", "强场物理", "强场超快", "腔量子电动力学", "阿秒脉冲串", "非厄米物理", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.03705-cavity-controlled-high-harmonic-generation.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:55Z"
 merged_from: ["wiki/papers/2509.03705.md"]
+
 ---
 
 # 腔控制的高次谐波产生——非厄米Floquet理论的新视角

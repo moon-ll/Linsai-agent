@@ -1,4 +1,5 @@
 ---
+
 title: "磁场诱导 WSe₂ 量子点中的限域：论文精读笔记"
 type: "papers"
 created: "2026-08-15T21:13:00Z"
@@ -7,9 +8,11 @@ tags: ["论文精读", "能谷电子学", "WSe2", "TMD", "量子点", "磁限域
 related: ["固态高次谐波", "自旋-能谷耦合", "赝磁场", "超快瞬态吸收谱", "过渡金属硫族化合物", "量子输运"]
 source_raw: "2026-2607.01192-confinement-in-a-magnetically-induced-wse-_2-quant.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 磁场诱导 WSe₂ 量子点中的限域（arXiv:2607.01192）

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2507_01906-attosecond-control-and-measurement-of-chiral-photoionisation"
 type: "papers"
 created: "2026-08-29T06:41:03Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2507.01906", "COLTRIMS", "FROG", "Krausz", "general-attosecond-streaking-20260822", "高次谐波产生"]
 source_raw: "2025-2507.01906-attosecond-control-and-measurement-of-chiral-photoionisation.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:45Z"
 merged_from: ["wiki/papers/2507.01906.md"]
+
 ---
 
 # Attosecond Control and Measurement of Chiral Photoionisation Dynamics

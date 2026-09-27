@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_06395-attosecond-metrology-of-bright-quantum-light"
 type: "papers"
 created: "2026-08-29T14:48:28Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2607.06395", "Attosecond metrology of bright quantum light", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波"]
 source_raw: "2026-2607.06395-attosecond-metrology-of-bright-quantum-light.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:51Z"
 merged_from: ["wiki/papers/2607.06395.md"]
+
 ---
 
 # 阿秒量子光计量：亮量子光的亚周期量子涨落直接测量

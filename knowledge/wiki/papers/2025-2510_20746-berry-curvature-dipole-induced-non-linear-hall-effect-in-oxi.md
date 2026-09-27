@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2510_20746-berry-curvature-dipole-induced-non-linear-hall-effect-in-oxi"
 type: "papers"
 created: "2026-09-26T23:05:52Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2510.20746-berry-curvature-dipole-induced-non-linear-hall-effect-in-oxi.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Berry 曲率偶极子诱导的氧化物异质结构非线性霍尔效应：LaAlO₃/SrTiO₃ (111) 类体系的第一性原理预测

@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2307_14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol"
 type: "papers"
 created: "2026-08-29T18:04:31Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["High-harmonic spectroscopy of strongly bound excitons in solids", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2307.14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:54Z"
 merged_from: ["wiki/papers/2307.14693.md"]
+
 ---
 
 • # 强束缚激子的高次谐波光谱：基于TDHF实时模拟的泵浦-探测研究

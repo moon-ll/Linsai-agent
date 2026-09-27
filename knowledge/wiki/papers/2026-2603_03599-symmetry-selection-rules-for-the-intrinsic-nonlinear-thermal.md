@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal"
 type: "papers"
 created: "2026-09-27T00:29:23Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2603.03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 交变磁中非线性热霍尔效应的对称性选择定则：量子度规与 C₂ 旋转对称性的作用

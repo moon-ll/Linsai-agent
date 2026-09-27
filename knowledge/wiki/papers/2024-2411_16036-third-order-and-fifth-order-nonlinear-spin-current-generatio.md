@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2411_16036-third-order-and-fifth-order-nonlinear-spin-current-generatio"
 type: "papers"
 created: "2026-09-26T22:56:21Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2024-2411.16036-third-order-and-fifth-order-nonlinear-spin-current-generatio.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Third-order and fifth-order nonlinear spin-current generation in g-wave and i-wave altermagnets, and perfectly nonreciprocal spin-current in f-wave magnets

@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2506_20257-nonadiabatic-effect-in-high-order-harmonic-generation-reveal"
 type: "papers"
 created: "2026-09-26T12:21:31Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2506.20257-nonadiabatic-effect-in-high-order-harmonic-generation-reveal.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Nonadiabatic effect in high-order harmonic generation revealed by a fully analytical method

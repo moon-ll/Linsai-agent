@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_13518-quantum-dial-for-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T02:45:38Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2509.13518", "Quantum Dial for High-Harmonic Generation", "固体高次谐波"]
 source_raw: "2025-2509.13518-quantum-dial-for-high-harmonic-generation.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Quantum Dial for High-Harmonic Generation

@@ -1,4 +1,5 @@
 ---
+
 title: "Robust Spin Splitting and Strain-Controlled Optical Response in Monolayer CrC2N4 — 论文精读"
 type: "papers"
 created: "2026-08-15T19:15:01Z"
@@ -7,9 +8,11 @@ tags: ["能谷电子学", "二维材料", "应变工程", "自旋轨道耦合", 
 related: ["GW-BSE", "强场超快", "时间分辨Kerr/Faraday旋转", "激子效应", "相干声子驱动应变", "谷动力学", "高次谐波产生"]
 source_raw: "2026-2606.17329-robust-spin-splitting-and-strain-controlled-optica.md"
 growth_stage: "mature"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Robust Spin Splitting and Strain-Controlled Optical Response in Monolayer CrC2N4 — 论文精读

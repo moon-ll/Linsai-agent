@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2407_11288-zero-shot-adaptation-for-approximate-posterior-sampling-of-d"
 type: "papers"
 created: "2026-09-26T20:55:03Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2024-2407.11288-zero-shot-adaptation-for-approximate-posterior-sampling-of-d.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Zero-Shot Adaptation for Approximate Posterior Sampling of Diffusion Models in Inverse Problems（ZAPS）

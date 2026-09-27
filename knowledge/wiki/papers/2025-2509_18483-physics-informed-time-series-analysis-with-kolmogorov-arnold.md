@@ -1,4 +1,5 @@
 ---
+
 title: "KAN-Ehrenfest 方法用于 HHG 时间序列的物理约束分析"
 type: "papers"
 created: "2026-08-28T11:10:16Z"
@@ -7,11 +8,13 @@ tags: ["强场超快", "高次谐波", "物理约束神经网络", "KAN", "Ehren
 related: ["2509.18483", "TDSE", "general-moire-strong-field-probe-20260726", "参数提取", "强场超快", "强场近似", "物理信息神经网络", "物理信息神经网络（PINN）", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.18483-physics-informed-time-series-analysis-with-kolmogorov-arnold.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.78
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:58Z"
 merged_from: ["wiki/papers/2509.18483.md"]
+
 ---
 
 # KAN-Ehrenfest 方法用于 HHG 时间序列的物理约束分析

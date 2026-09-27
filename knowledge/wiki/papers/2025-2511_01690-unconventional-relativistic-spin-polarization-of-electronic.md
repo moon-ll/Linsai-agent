@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_01690-unconventional-relativistic-spin-polarization-of-electronic"
 type: "papers"
 created: "2026-09-25T19:22:02Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2511.01690-unconventional-relativistic-spin-polarization-of-electronic.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 交变磁 MnTe 中非常规相对论自旋极化的单畴 SARPES 观测

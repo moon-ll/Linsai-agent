@@ -1,11 +1,14 @@
 ---
+
 title: "2026-2605_16559-measurement-and-control-of-the-complex-berry-phase-in-a-quan"
 type: "papers"
 created: "2026-09-27T03:34:44Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2026-2605.16559-measurement-and-control-of-the-complex-berry-phase-in-a-quan.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Measurement and Control of the Complex Berry Phase in a Quantum System —— 复 Berry 相位的实验测量与非幺正几何操控

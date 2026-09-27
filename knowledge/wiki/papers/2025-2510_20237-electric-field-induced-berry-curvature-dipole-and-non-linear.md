@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_20237-electric-field-induced-berry-curvature-dipole-and-non-linear"
 type: "papers"
 created: "2026-09-27T00:38:52Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2510.20237", "MnPS3", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2025-2510.20237-electric-field-induced-berry-curvature-dipole-and-non-linear.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 电场诱导的 Berry 曲率偶极与高波对称非常规磁体中的非线性反常霍尔效应

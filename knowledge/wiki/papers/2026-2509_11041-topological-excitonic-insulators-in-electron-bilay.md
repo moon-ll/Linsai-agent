@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2509_11041-topological-excitonic-insulators-in-electron-bilay"
 type: "papers"
 created: "2026-08-29T16:29:08Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2509.11041-topological-excitonic-insulators-in-electron-bilay.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 扭曲 hBN 调制 TMD 电子双层中的拓扑激子绝缘体

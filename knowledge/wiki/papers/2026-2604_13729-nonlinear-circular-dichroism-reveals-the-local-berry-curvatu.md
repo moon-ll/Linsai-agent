@@ -1,4 +1,5 @@
 ---
+
 title: "论文精读：Nonlinear Circular Dichroism Reveals the Local Berry Curvature（非线性圆二色揭示局域贝里曲率）"
 type: "papers"
 created: "2026-08-28T05:18:48Z"
@@ -7,11 +8,13 @@ tags: ["高次谐波", "贝里曲率", "非线性圆二色", "固体HHG", "超�
 related: ["2604.13729", "MnPS3", "Rashba自旋轨道耦合", "arpes", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "固体高次谐波", "固体高次谐波谱学", "圆二色性", "贝里曲率"]
 source_raw: "2026-2604.13729-nonlinear-circular-dichroism-reveals-the-local-berry-curvatu.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:31Z"
 merged_from: ["wiki/papers/2604.13729.md"]
+
 ---
 
 # Nonlinear Circular Dichroism Reveals the Local Berry Curvature（Tornow et al., 2026, arXiv:2604.13729）

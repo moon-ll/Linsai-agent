@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2502_11967-floquet-topological-state-induced-by-light-driven-band-inver"
 type: "papers"
 created: "2026-09-25T20:46:43Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2502.11967-floquet-topological-state-induced-by-light-driven-band-inver.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Floquet 拓扑态：SnTe 中光致带反转诱导的瞬态拓扑绝缘体

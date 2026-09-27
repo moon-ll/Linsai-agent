@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t"
 type: "papers"
 created: "2026-09-26T23:45:14Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["高次谐波产生"]
 source_raw: "2026-2603.22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Chemical and optical control of chiral-domain dynamics in 1T-TaS2（化学与光学调控 1T-TaS₂ 手性畴动力学）

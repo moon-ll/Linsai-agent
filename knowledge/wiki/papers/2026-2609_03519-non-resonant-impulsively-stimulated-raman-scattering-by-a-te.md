@@ -1,11 +1,14 @@
 ---
+
 title: "2026-2609_03519-non-resonant-impulsively-stimulated-raman-scattering-by-a-te"
 type: "papers"
 created: "2026-09-25T20:34:48Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2026-2609.03519-non-resonant-impulsively-stimulated-raman-scattering-by-a-te.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 太赫兹场非共振脉冲受激拉曼散射：1T-TaS2 案例研究

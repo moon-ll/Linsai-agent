@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_25263-metastable-magnetic-domains-and-the-anomalous-b_-p"
 type: "papers"
 created: "2026-08-29T13:28:21Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.25263-metastable-magnetic-domains-and-the-anomalous-b_-p.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Metastable magnetic domains and the anomalous $B_\parallel=0$ resistance peak in twisted double bilayer graphene

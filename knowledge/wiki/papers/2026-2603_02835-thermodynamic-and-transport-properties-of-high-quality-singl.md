@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_02835-thermodynamic-and-transport-properties-of-high-quality-singl"
 type: "papers"
 created: "2026-08-29T09:18:31Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2603.02835", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2026-2603.02835-thermodynamic-and-transport-properties-of-high-quality-singl.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:21Z"
 merged_from: ["wiki/papers/2603.02835.md"]
+
 ---
 
 • # Thermodynamic and transport properties of high-quality single crystals of the altermagnet CrSb

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_08066-valley-polarization-of-graphene-via-the-saddle-point"
 type: "papers"
 created: "2026-09-27T00:02:44Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2510.08066-valley-polarization-of-graphene-via-the-saddle-point.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 石墨烯鞍点谷极化：双频线偏振光脉冲驱动方案

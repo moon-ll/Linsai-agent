@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2412_12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m"
 type: "papers"
 created: "2026-09-27T01:51:40Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727"]
 source_raw: "2024-2412.12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:48Z"
 merged_from: ["wiki/papers/2412.12882.md"]
+
 ---
 
 • # CrSb 中 Néel 矢量依赖的反常输运：第一性原理研究

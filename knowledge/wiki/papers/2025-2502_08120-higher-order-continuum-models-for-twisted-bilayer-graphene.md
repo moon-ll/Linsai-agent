@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2502_08120-higher-order-continuum-models-for-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-08-29T04:32:05Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2502.08120", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2502.08120-higher-order-continuum-models-for-twisted-bilayer-graphene.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:26Z"
 merged_from: ["wiki/papers/2502.08120.md"]
+
 ---
 
 • # Higher-order continuum models for twisted bilayer graphene

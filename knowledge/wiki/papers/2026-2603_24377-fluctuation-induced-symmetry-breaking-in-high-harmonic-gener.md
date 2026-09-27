@@ -1,4 +1,5 @@
 ---
+
 title: "双圆量子光场HHG中的涨落致对称破缺与被禁谐波的压缩特征"
 type: "papers"
 created: "2026-08-17T09:59:25Z"
@@ -7,9 +8,11 @@ tags: ["强场超快", "高次谐波", "量子光场", "双圆方案", "选择�
 related: ["2603.24377", "bicircular HHG", "general-bsv-driven-hhg-quantum-20260726", "key-transient-quantum-phase-optical-20260726", "quantum optical HHG", "squeezed harmonic generation", "transient quantum phase optical readout", "vacuum fluctuation induced selection rule breaking", "强场超快"]
 source_raw: "2026-2603.24377-fluctuation-induced-symmetry-breaking-in-high-harmonic-gener.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 双圆量子光场HHG中的涨落致对称破缺与被禁谐波的压缩特征

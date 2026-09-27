@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_24320-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in"
 type: "papers"
 created: "2026-08-29T04:34:53Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2605.24320", "Berry曲率", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
 source_raw: "2026-2605.24320-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:41Z"
 merged_from: ["wiki/papers/2605.24320.md"]
+
 ---
 
 # 交变磁MnTe的超快磁光指纹：Kerr效应与Voigt效应的共存

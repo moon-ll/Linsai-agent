@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_07445-circular-rabbitt-goes-under-threshold"
 type: "papers"
 created: "2026-08-29T10:44:40Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "RABBITT", "高次谐波产生"]
 source_raw: "2025-2506.07445-circular-rabbitt-goes-under-threshold.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Circular RABBITT goes under threshold: 圆偏振阈下RABBITT与离散激发探测

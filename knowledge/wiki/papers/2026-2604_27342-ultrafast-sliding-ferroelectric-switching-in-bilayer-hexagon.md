@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon"
 type: "papers"
 created: "2026-08-29T03:47:45Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2604.27342", "MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2026-2604.27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:35Z"
 merged_from: ["wiki/papers/2604.27342.md"]
+
 ---
 
 • # Ultrafast Sliding Ferroelectric Switching in Bilayer Hexagonal Boron Nitride Revealed by Deep Learning Molecular Dynamics

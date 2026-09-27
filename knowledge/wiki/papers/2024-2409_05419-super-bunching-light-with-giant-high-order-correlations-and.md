@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2409_05419-super-bunching-light-with-giant-high-order-correlations-and"
 type: "papers"
 created: "2026-08-29T11:48:59Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "相位匹配"]
 source_raw: "2024-2409.05419-super-bunching-light-with-giant-high-order-correlations-and.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Super-bunching light with giant high-order correlations and extreme multi-photon events

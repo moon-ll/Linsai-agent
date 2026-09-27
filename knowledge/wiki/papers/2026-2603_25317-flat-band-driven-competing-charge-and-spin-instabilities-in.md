@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_25317-flat-band-driven-competing-charge-and-spin-instabilities-in"
 type: "papers"
 created: "2026-09-25T17:59:35Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2026-2603.25317-flat-band-driven-competing-charge-and-spin-instabilities-in.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Flat band 驱动的交变磁 CrSb 中电荷与自旋失稳的竞争

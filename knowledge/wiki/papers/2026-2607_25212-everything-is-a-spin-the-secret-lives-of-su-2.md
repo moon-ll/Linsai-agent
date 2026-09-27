@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_25212-everything-is-a-spin-the-secret-lives-of-su-2"
 type: "papers"
 created: "2026-08-29T13:29:55Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2607.25212-everything-is-a-spin-the-secret-lives-of-su-2.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Everything is a “Spin”: The Secret Lives of SU(2)

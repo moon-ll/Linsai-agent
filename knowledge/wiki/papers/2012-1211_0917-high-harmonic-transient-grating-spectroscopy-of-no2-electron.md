@@ -1,4 +1,5 @@
 ---
+
 title: "2012-1211_0917-high-harmonic-transient-grating-spectroscopy-of-no2-electron"
 type: "papers"
 created: "2026-08-29T15:16:30Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["pump-probe", "三步模型", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2012-1211.0917-high-harmonic-transient-grating-spectroscopy-of-no2-electron.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # High-harmonic Transient Grating Spectroscopy of NO₂ Electronic Relaxation

@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2309_16313-strong-field-bloch-electron-interferometry-for-band-structur"
 type: "papers"
 created: "2026-08-29T07:35:10Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2309.16313", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "拓扑绝缘体"]
 source_raw: "2023-2309.16313-strong-field-bloch-electron-interferometry-for-band-structur.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:55Z"
 merged_from: ["wiki/papers/2309.16313.md"]
+
 ---
 
 • # 强场 Bloch 电子干涉测量用于能带结构反演 / *Strong-Field Bloch Electron Interferometry for Band Structure Retrieval*

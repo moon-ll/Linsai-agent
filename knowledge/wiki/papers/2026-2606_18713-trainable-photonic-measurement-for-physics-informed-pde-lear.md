@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_18713-trainable-photonic-measurement-for-physics-informed-pde-lear"
 type: "papers"
 created: "2026-09-26T13:44:18Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2026-2606.18713-trainable-photonic-measurement-for-physics-informed-pde-lear.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Trainable Photonic Measurement for Physics-Informed PDE Learning（Photonic Quantum Neural Fields for PINN）

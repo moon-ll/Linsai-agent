@@ -1,4 +1,5 @@
 ---
+
 title: "Attosecond Transient Polarimetry (eDATAS)"
 type: "papers"
 created: "2026-08-28T11:59:43Z"
@@ -7,11 +8,13 @@ tags: ["阿秒科学", "瞬态吸收光谱", "偏振测量", "椭偏二色性", 
 related: ["2608.20821", "Attosecond Transient Polarimetry", "Krausz", "XUV polarization metrology", "attosecond transient absorption spectroscopy", "elliptical dichroism", "helium autoionization", "瞬态吸收光谱"]
 source_raw: "2026-2608.20821-attosecond-transient-polarimetry.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:44:05Z"
 merged_from: ["wiki/papers/2608.20821.md"]
+
 ---
 
 # Attosecond Transient Polarimetry (eDATAS) — 论文精读笔记

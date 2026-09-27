@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2502_02540-shot-to-shot-acquisition-ultrafast-electron-diffra"
 type: "papers"
 created: "2026-08-29T15:38:20Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Shot-to-shot acquisition ultrafast electron diffraction", "arpes", "pump-probe", "强场超快", "阿秒条纹相机"]
 source_raw: "2026-2502.02540-shot-to-shot-acquisition-ultrafast-electron-diffra.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Shot-to-shot acquisition ultrafast electron diffraction

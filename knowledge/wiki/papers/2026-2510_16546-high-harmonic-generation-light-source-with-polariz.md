@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2510_16546-high-harmonic-generation-light-source-with-polariz"
 type: "papers"
 created: "2026-08-29T14:20:31Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2510.16546", "arpes", "拓扑绝缘体", "量子几何反演"]
 source_raw: "2026-2510.16546-high-harmonic-generation-light-source-with-polariz.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:02Z"
 merged_from: ["wiki/papers/2510.16546.md"]
+
 ---
 
 # High harmonic generation light source with polarization selectivity and sub-100-μm beam size for time- and angle-resolved photoemission spectroscopy

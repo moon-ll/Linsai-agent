@@ -1,4 +1,5 @@
 ---
+
 title: "2018-1805_10453-polarization-state-resolved-high-harmonic-spectroscopy-of-so"
 type: "papers"
 created: "2026-08-29T16:48:10Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["dmft", "三步模型", "固体高次谐波"]
 source_raw: "2018-1805.10453-polarization-state-resolved-high-harmonic-spectroscopy-of-so.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Polarization-State-Resolved High-Harmonic Spectroscopy of Solids

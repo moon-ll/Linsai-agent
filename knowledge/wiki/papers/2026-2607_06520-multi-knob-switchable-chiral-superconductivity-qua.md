@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_06520-multi-knob-switchable-chiral-superconductivity-qua"
 type: "papers"
 created: "2026-08-29T16:12:22Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2607.06520-multi-knob-switchable-chiral-superconductivity-qua.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Multi-Knob Switchable Chiral Superconductivity Quartet in Rhombohedral Graphene

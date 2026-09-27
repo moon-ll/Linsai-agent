@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2506_10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi"
 type: "papers"
 created: "2026-09-27T00:54:19Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2506.10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Rothe 方法 + 解冻复高斯基组：TDHF/TDDFT 强场传播的无网格轨道表示

@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2410_01287-superluminal-spacetime-boundary-time-reflection-and-quantum"
 type: "papers"
 created: "2026-08-29T11:57:51Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2410.01287-superluminal-spacetime-boundary-time-reflection-and-quantum.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 超光速时空边界与相对论等离子体镜的量子光产生

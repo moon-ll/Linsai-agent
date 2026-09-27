@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_01094-exposing-altermagnetism-through-momentum-density-spectroscop"
 type: "papers"
 created: "2026-08-29T07:02:50Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "pump-probe", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.01094-exposing-altermagnetism-through-momentum-density-spectroscop.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Exposing Altermagnetism through Momentum Density Spectroscopy

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2505_22883-spectrally-resolved-higher-order-photon-statistics-of-sponta"
 type: "papers"
 created: "2026-08-29T05:10:48Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2505.22883", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "相位匹配"]
 source_raw: "2025-2505.22883-spectrally-resolved-higher-order-photon-statistics-of-sponta.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:39Z"
 merged_from: ["wiki/papers/2505.22883.md"]
+
 ---
 
 • # Spectrally Resolved Higher Order Photon Statistics of Spontaneous Parametric Down Conversion

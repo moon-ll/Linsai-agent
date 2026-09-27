@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2411_05546-isolated-attosecond-gamma-ray-pulse-generation-wit"
 type: "papers"
 created: "2026-08-29T17:04:34Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2411.05546-isolated-attosecond-gamma-ray-pulse-generation-wit.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 利用强时空光学涡旋激光产生具有横向轨道角动量的孤立阿秒伽马射线脉冲

@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2409_11487-quantitative-comparison-of-tddft-calculated-hhg-yields-in-ri"
 type: "papers"
 created: "2026-09-26T23:31:01Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["三步模型", "强场超快", "相位匹配"]
 source_raw: "2024-2409.11487-quantitative-comparison-of-tddft-calculated-hhg-yields-in-ri.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # TDDFT 定量对比环状有机分子的高次谐波产额：轨道分辨 ADK 校正方法

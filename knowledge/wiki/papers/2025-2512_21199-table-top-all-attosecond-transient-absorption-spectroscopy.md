@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_21199-table-top-all-attosecond-transient-absorption-spectroscopy"
 type: "papers"
 created: "2026-09-26T12:33:12Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "相位匹配"]
 source_raw: "2025-2512.21199-table-top-all-attosecond-transient-absorption-spectroscopy.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 全光闭环 I/O：行波布里渊微波-光转换器实现超导比特的全光控制与频率复用读出

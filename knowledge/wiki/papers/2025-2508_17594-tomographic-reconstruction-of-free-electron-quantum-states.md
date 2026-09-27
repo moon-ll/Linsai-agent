@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2508_17594-tomographic-reconstruction-of-free-electron-quantum-states"
 type: "papers"
 created: "2026-08-29T09:16:15Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2508.17594", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波"]
 source_raw: "2025-2508.17594-tomographic-reconstruction-of-free-electron-quantum-states.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:53Z"
 merged_from: ["wiki/papers/2508.17594.md"]
+
 ---
 
 • # 自由电子量子态的层析重建

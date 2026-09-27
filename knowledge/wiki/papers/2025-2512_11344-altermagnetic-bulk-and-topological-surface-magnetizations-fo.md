@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_11344-altermagnetic-bulk-and-topological-surface-magnetizations-fo"
 type: "papers"
 created: "2026-09-26T22:00:14Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2025-2512.11344-altermagnetic-bulk-and-topological-surface-magnetizations-fo.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # CrSb 单晶的交变磁性体磁化与拓扑表面磁化共存实验研究

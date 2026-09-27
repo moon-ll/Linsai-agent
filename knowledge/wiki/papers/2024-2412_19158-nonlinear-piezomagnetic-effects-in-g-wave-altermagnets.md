@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2412_19158-nonlinear-piezomagnetic-effects-in-g-wave-altermagnets"
 type: "papers"
 created: "2026-08-30T04:51:13Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2412.19158", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2024-2412.19158-nonlinear-piezomagnetic-effects-in-g-wave-altermagnets.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:23Z"
 merged_from: ["wiki/papers/2412.19158.md"]
+
 ---
 
 # Nonlinear Piezomagnetic Effects in g-wave Altermagnets

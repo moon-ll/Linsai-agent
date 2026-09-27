@@ -1,4 +1,5 @@
 ---
+
 title: "论文精读｜Colloquium：强场光-物质相互作用的量子光学"
 type: "papers"
 created: "2026-08-25T05:06:11Z"
@@ -7,11 +8,13 @@ tags: ["强场物理", "量子光学", "高次谐波HHG", "亮压缩真空BSV", 
 related: ["2510.19045", "BSV驱动HHG", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "压缩态", "强场超快", "截止定律", "相位匹配", "谐波场非经典态", "量子探测", "阿秒脉冲"]
 source_raw: "2025-2510.19045-colloquium-quantum-optics-of-intense-light-matter-interactio.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:02Z"
 merged_from: ["wiki/papers/2510.19045.md"]
+
 ---
 
 # 论文精读｜Colloquium：强场光-物质相互作用的量子光学

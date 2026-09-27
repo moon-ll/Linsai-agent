@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_21549-amplifying-solid-state-high-harmonic-generations-with-moment"
 type: "papers"
 created: "2026-08-29T04:08:00Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w", "2503.21549", "general-bsv-driven-hhg-quantum-20260726", "general-new-idea-20260822", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.21549-amplifying-solid-state-high-harmonic-generations-with-moment.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:31Z"
 merged_from: ["wiki/papers/2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w.md", "wiki/papers/2503.21549.md"]
+
 ---
 
 # 利用动量k-gap能带工程放大固体高次谐波产生

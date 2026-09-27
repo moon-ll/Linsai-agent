@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_21303-topological-nontrivial-berry-phase-in-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:40:18Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2509.21303", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.21303-topological-nontrivial-berry-phase-in-altermagnet-crsb.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:59Z"
 merged_from: ["wiki/papers/2509.21303.md"]
+
 ---
 
 • # Topological nontrivial berry phase in altermagnet CrSb

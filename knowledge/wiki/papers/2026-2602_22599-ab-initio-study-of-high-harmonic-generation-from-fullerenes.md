@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_22599-ab-initio-study-of-high-harmonic-generation-from-fullerenes"
 type: "papers"
 created: "2026-09-26T11:47:00Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["三步模型", "高次谐波产生"]
 source_raw: "2026-2602.22599-ab-initio-study-of-high-harmonic-generation-from-fullerenes.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 富勒烯高次谐波产生的从头算研究：多轨道效应、电子关联与尺寸依赖

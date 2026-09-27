@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2409_12526-cof3-a-g-wave-altermagnet"
 type: "papers"
 created: "2026-09-26T23:35:52Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2024-2409.12526-cof3-a-g-wave-altermagnet.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # CoF3：一种 g 波交变磁体（g-wave Altermagnet）

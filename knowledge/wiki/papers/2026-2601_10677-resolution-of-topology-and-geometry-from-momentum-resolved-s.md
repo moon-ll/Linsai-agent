@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2601_10677-resolution-of-topology-and-geometry-from-momentum-resolved-s"
 type: "papers"
 created: "2026-09-25T20:04:16Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2601.10677", "arpes"]
 source_raw: "2026-2601.10677-resolution-of-topology-and-geometry-from-momentum-resolved-s.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Resolution of Topology and Geometry from Momentum-Resolved Spectroscopies：从谱强度直接读出能带拓扑与量子几何

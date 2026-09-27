@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_25725-quantum-metric-quadrupoles-in-elemental-bismuth-thin-films"
 type: "papers"
 created: "2026-08-29T08:22:39Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2607.25725", "Berry曲率", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2607.25725-quantum-metric-quadrupoles-in-elemental-bismuth-thin-films.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:54Z"
 merged_from: ["wiki/papers/2607.25725.md"]
+
 ---
 
 • # Quantum metric quadrupoles in elemental bismuth thin films

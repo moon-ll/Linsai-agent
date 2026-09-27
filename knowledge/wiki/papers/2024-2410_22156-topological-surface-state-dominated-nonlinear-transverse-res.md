@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2410_22156-topological-surface-state-dominated-nonlinear-transverse-res"
 type: "papers"
 created: "2026-09-27T02:53:59Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2410.22156", "arpes", "交变磁体", "强场超快", "拓扑绝缘体", "量子几何反演"]
 source_raw: "2024-2410.22156-topological-surface-state-dominated-nonlinear-transverse-res.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Bi₂Te₃ 拓扑表面态主导的室温非线性横向响应与微波整流

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_03134-high-order-harmonics-generation-in-mos2-nanosheets-in-the-pr"
 type: "papers"
 created: "2026-09-26T21:45:07Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2605.03134-high-order-harmonics-generation-in-mos2-nanosheets-in-the-pr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Bayesian 推断的置信度建模：从不确定性源到稀疏估计（SoU 框架）

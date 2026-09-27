@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_23569-quantum-echo-enabled-high-harmonic-generation-using-ultrafas"
 type: "papers"
 created: "2026-08-29T10:36:54Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2604.23569", "Quantum echo-enabled high harmonic generation using ultrafast electrons", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2604.23569-quantum-echo-enabled-high-harmonic-generation-using-ultrafas.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:34Z"
 merged_from: ["wiki/papers/2604.23569.md"]
+
 ---
 
 # 量子回波使能的超快电子高次谐波产生

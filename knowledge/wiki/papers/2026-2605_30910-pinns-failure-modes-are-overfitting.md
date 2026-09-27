@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_30910-pinns-failure-modes-are-overfitting"
 type: "papers"
 created: "2026-09-26T23:46:35Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["量子几何反演"]
 source_raw: "2026-2605.30910-pinns-failure-modes-are-overfitting.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # PINNs 失败模式本质为过拟合：残差直接可视化与双重反向传播正则化

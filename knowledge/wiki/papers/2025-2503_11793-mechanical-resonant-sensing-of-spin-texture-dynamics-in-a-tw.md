@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_11793-mechanical-resonant-sensing-of-spin-texture-dynamics-in-a-tw"
 type: "papers"
 created: "2026-09-26T14:48:51Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "强场超快"]
 source_raw: "2025-2503.11793-mechanical-resonant-sensing-of-spin-texture-dynamics-in-a-tw.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Mechanical resonant sensing of spin texture dynamics in a two-dimensional antiferromagnet（MnPS₃ 纳米机电谐振器探测反铁磁畴壁集体动力学）

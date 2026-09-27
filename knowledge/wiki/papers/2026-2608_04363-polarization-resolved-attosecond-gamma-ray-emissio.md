@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_04363-polarization-resolved-attosecond-gamma-ray-emissio"
 type: "papers"
 created: "2026-09-04T10:53:51Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.04363-polarization-resolved-attosecond-gamma-ray-emissio.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

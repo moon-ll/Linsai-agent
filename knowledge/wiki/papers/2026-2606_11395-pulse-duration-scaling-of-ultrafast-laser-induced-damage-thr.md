@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_11395-pulse-duration-scaling-of-ultrafast-laser-induced-damage-thr"
 type: "papers"
 created: "2026-08-29T11:29:59Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2606.11395-pulse-duration-scaling-of-ultrafast-laser-induced-damage-thr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Pulse-Duration Scaling of Ultrafast Laser-Induced Damage Threshold in Hybrid Gratings

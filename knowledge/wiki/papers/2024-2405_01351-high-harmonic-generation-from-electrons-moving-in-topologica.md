@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica"
 type: "papers"
 created: "2026-08-29T06:23:49Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["High harmonic generation from electrons moving in topological spin textures", "强场超快"]
 source_raw: "2024-2405.01351-high-harmonic-generation-from-electrons-moving-in-topologica.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # High harmonic generation from electrons moving in topological spin textures

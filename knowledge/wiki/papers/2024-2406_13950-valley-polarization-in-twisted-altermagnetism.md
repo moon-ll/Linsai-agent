@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2406_13950-valley-polarization-in-twisted-altermagnetism"
 type: "papers"
 created: "2026-08-29T07:50:16Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2024-2406.13950-valley-polarization-in-twisted-altermagnetism.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Valley polarization in twisted altermagnetism

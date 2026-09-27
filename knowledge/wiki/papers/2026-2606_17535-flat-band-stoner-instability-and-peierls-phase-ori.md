@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_17535-flat-band-stoner-instability-and-peierls-phase-ori"
 type: "papers"
 created: "2026-08-29T18:13:43Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["dmft", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.17535-flat-band-stoner-instability-and-peierls-phase-ori.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Flat-Band Stoner Instability and Peierls-Phase Origin of the Transdimensional Anomalous Hall Effect in Rhombohedral Graphite

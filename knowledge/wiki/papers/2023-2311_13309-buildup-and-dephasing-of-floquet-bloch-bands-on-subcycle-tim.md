@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2311_13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim"
 type: "papers"
 created: "2026-08-29T04:56:57Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "FROG", "arpes", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 亚周期时间尺度上Floquet-Bloch能带的建立与退相干

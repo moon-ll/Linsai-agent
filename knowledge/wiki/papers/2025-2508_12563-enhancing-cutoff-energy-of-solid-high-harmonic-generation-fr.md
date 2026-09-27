@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr"
 type: "papers"
 created: "2026-08-29T05:42:55Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2508.12563", "Berry曲率", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:52Z"
 merged_from: ["wiki/papers/2508.12563.md"]
+
 ---
 
 # 增强固体高次谐波产生截止能的键长视角

@@ -1,11 +1,14 @@
 ---
+
 title: "2024-2411_11591-ultrafast-room-temperature-valley-manipulation-in-silicon-an"
 type: "papers"
 created: "2026-09-27T00:09:04Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2024-2411.11591-ultrafast-room-temperature-valley-manipulation-in-silicon-an.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 硅与金刚石中室温超快能谷操控

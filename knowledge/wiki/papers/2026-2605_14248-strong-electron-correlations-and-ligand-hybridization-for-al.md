@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_14248-strong-electron-correlations-and-ligand-hybridization-for-al"
 type: "papers"
 created: "2026-08-29T07:58:23Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "dmft", "交变磁体", "强场超快"]
 source_raw: "2026-2605.14248-strong-electron-correlations-and-ligand-hybridization-for-al.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 交变磁性的电子起源：强关联与配体杂化的双重前提

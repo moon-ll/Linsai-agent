@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2606_22234-fine-tuned-machine-learned-interatomic-potentials-for-twiste"
 type: "papers"
 created: "2026-09-26T14:52:00Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2606.22234-fine-tuned-machine-learned-interatomic-potentials-for-twiste.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Fine-Tuned Machine-Learned Interatomic Potentials for Twisted 2D Materials (TBG/hBN/MoS2)：结构化与振动性质研究笔记

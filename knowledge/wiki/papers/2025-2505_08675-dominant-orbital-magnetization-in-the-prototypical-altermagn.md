@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2505_08675-dominant-orbital-magnetization-in-the-prototypical-altermagn"
 type: "papers"
 created: "2026-09-25T21:11:43Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.08675-dominant-orbital-magnetization-in-the-prototypical-altermagn.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # MnTe中的主导轨道磁化：原型交替磁体弱铁磁性的微观起源

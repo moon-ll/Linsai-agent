@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2512_04503-sub-cycle-pulse-control-of-holographic-and-non-holographic-e"
 type: "papers"
 created: "2026-09-26T13:30:31Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2512.04503-sub-cycle-pulse-control-of-holographic-and-non-holographic-e.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 亚周期脉冲调控全息与非全息电子干涉

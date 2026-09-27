@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2410_00083-a-survey-on-diffusion-models-for-inverse-problems"
 type: "papers"
 created: "2026-09-26T13:01:03Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2410.00083"]
 source_raw: "2024-2410.00083-a-survey-on-diffusion-models-for-inverse-problems.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # A Survey on Diffusion Models for Inverse Problems — 扩散模型求解逆问题综述

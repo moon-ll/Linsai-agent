@@ -1,4 +1,5 @@
 ---
+
 title: "2013-1302_4495-time-delay-in-valence-shell-photoionization-of-noble-gas-ato"
 type: "papers"
 created: "2026-08-29T15:58:58Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2013-1302.4495-time-delay-in-valence-shell-photoionization-of-noble-gas-ato.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Time delay in valence shell photoionization of noble gas atoms

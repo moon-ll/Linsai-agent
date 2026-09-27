@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2412_18385-achieving-low-contact-resistance-through-copper-in"
 type: "papers"
 created: "2026-08-29T16:59:19Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2412.18385-achieving-low-contact-resistance-through-copper-in.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 铜插层双层 MoS₂ 实现低接触电阻

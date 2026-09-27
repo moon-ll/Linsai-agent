@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2501_16118-superlubric-sliding-ferroelectricity"
 type: "papers"
 created: "2026-08-29T09:39:37Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2501.16118-superlubric-sliding-ferroelectricity.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Superlubric sliding ferroelectricity

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2503_14531-robust-strong-field-theory-model-for-ultrafast-ele"
 type: "papers"
 created: "2026-08-29T16:39:13Z"
@@ -7,10 +8,12 @@ tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
 related: ["2408.03105", "2507.02673", "Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions", "三步模型", "波形控制"]
 source_raw: "2026-2503.14531-robust-strong-field-theory-model-for-ultrafast-ele.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:48Z"
 merged_from: ["wiki/papers/2503.14531.md"]
+
 ---
 
 • # Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions

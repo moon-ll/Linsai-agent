@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2406_10443-attosecond-pulse-synthesis-from-high-order-harmonic-generati"
 type: "papers"
 created: "2026-08-29T04:32:58Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["相位匹配", "高次谐波产生"]
 source_raw: "2024-2406.10443-attosecond-pulse-synthesis-from-high-order-harmonic-generati.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 压缩光驱动下高次谐波产生的阿秒脉冲合成

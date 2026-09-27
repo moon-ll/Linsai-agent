@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2507_02397-direct-reconstruction-of-terahertz-driven-subcycle-electron"
 type: "papers"
 created: "2026-09-26T14:25:32Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2507.02673", "三步模型", "强场超快", "阿秒条纹相机"]
 source_raw: "2025-2507.02397-direct-reconstruction-of-terahertz-driven-subcycle-electron.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Direct Reconstruction of Terahertz-driven Subcycle Electron Emission Dynamics

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2505_13988-neural-fields-for-nv-center-inverse-sensing"
 type: "papers"
 created: "2026-09-26T22:09:25Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "量子几何反演"]
 source_raw: "2025-2505.13988-neural-fields-for-nv-center-inverse-sensing.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # RFT 的幻觉税：强化微调对拒答能力的侵蚀与合成不可解数学数据（SUM）的缓解

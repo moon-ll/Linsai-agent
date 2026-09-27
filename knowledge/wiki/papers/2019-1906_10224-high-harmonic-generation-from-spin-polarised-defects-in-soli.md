@@ -1,4 +1,5 @@
 ---
+
 title: "2019-1906_10224-high-harmonic-generation-from-spin-polarised-defects-in-soli"
 type: "papers"
 created: "2026-08-29T14:36:49Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Corkum", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2019-1906.10224-high-harmonic-generation-from-spin-polarised-defects-in-soli.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # High-Harmonic Generation from Spin-Polarised Defects in Solids

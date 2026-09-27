@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_14124-observation-of-switchable-chiral-magnons-in-an-altermagnet"
 type: "papers"
 created: "2026-09-26T12:59:21Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2605.14124-observation-of-switchable-chiral-magnons-in-an-altermagnet.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Observation of Switchable Chiral Magnons in an Altermagnet（交变磁体中可切换手性磁振子的观测）

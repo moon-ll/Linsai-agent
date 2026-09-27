@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2601_12743-twisting-harmonics-transfer-of-orbital-angular-mom"
 type: "papers"
 created: "2026-08-29T15:25:16Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2601.12743", "FROG", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.12743-twisting-harmonics-transfer-of-orbital-angular-mom.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:15Z"
 merged_from: ["wiki/papers/2601.12743.md"]
+
 ---
 
 • # Twisting harmonics: Transfer of orbital angular momentum in solid-state high-harmonic generation

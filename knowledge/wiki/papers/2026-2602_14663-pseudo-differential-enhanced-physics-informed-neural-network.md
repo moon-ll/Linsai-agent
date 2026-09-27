@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_14663-pseudo-differential-enhanced-physics-informed-neural-network"
 type: "papers"
 created: "2026-09-26T15:07:54Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "量子几何反演"]
 source_raw: "2026-2602.14663-pseudo-differential-enhanced-physics-informed-neural-network.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Pseudo-differential-enhanced physics-informed neural networks（伪微分增强 PINN）

@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2302_12104-ultrafast-laser-induced-spin-lattice-dynamics-in-the-van-der"
 type: "papers"
 created: "2026-09-26T22:40:07Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["MnPS3", "Ultrafast laser-induced spin-lattice dynamics in the van der Waals antiferromagnet CoPS3", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2023-2302.12104-ultrafast-laser-induced-spin-lattice-dynamics-in-the-van-der.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2302.12104.md"]
+
 ---
 
 • # CoPS3 中超快激光诱导的自旋-晶格动力学（Khusyainov et al., 2023）

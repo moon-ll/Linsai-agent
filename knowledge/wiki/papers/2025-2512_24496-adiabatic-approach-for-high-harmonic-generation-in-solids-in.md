@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2512_24496-adiabatic-approach-for-high-harmonic-generation-in-solids-in"
 type: "papers"
 created: "2026-08-29T04:15:47Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Corkum", "Krausz", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.24496-adiabatic-approach-for-high-harmonic-generation-in-solids-in.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 固体强场低频脉冲诱导高次谐波产生的绝热方法

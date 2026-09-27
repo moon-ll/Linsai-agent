@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2508_01975-diffusion-models-for-inverse-problems"
 type: "papers"
 created: "2026-09-25T18:36:26Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2025-2508_01975-fourier-neural-operators-for-fast-simulation-and-inverse-des", "2508.01975", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2025-2508.01975-diffusion-models-for-inverse-problems.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:51Z"
 merged_from: ["wiki/papers/2025-2508_01975-fourier-neural-operators-for-fast-simulation-and-inverse-des.md"]
+
 ---
 
 • # Diffusion Models for Inverse Problems：以扩散模型为先验求解成像逆问题的方法谱系综述

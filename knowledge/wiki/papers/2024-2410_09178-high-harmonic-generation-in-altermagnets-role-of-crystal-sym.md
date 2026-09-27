@@ -1,4 +1,5 @@
 ---
+
 title: "交变磁体中的高次谐波产生：晶体对称性与自旋有序的作用（精读笔记）"
 type: "papers"
 created: "2026-08-15T20:46:14Z"
@@ -7,11 +8,13 @@ tags: ["高次谐波产生", "交变磁性", "晶体对称性", "自旋极化", 
 related: ["2410.09178", "RuO2交变磁性争议", "交变磁体", "反铁磁HHG圆二色", "固态HHG椭偏依赖", "序参量超快读出", "强场超快", "波形控制", "相位匹配", "磁空间群选择定则", "高次谐波产生"]
 source_raw: "2024-2410.09178-high-harmonic-generation-in-altermagnets-role-of-crystal-sym.md"
 growth_stage: "mature"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:17Z"
 merged_from: ["wiki/papers/2410.09178.md"]
+
 ---
 
 # 交变磁体中的高次谐波产生：晶体对称性与自旋有序的作用（精读笔记）

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_03663-enhanced-valley-polarization-via-nonlinear-cascade"
 type: "papers"
 created: "2026-08-29T17:17:20Z"
@@ -7,10 +8,12 @@ tags: ["deepxiv-论文库", "深度解析", "能谷电子学（valleytronics）/
 related: ["Enhanced Valley Polarization via Nonlinear Cascaded Quantum-Geometric Selection Rules", "arpes", "pump-probe", "强场超快", "谷极化增强"]
 source_raw: "2026-2605.03663-enhanced-valley-polarization-via-nonlinear-cascade.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:36Z"
 merged_from: ["wiki/papers/2605.03663.md"]
+
 ---
 
 # 非线性级联量子几何选择规则增强谷极化

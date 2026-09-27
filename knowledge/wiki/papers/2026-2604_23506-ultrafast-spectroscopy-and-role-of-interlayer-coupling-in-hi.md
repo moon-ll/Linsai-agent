@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_23506-ultrafast-spectroscopy-and-role-of-interlayer-coupling-in-hi"
 type: "papers"
 created: "2026-08-29T10:23:49Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2604.23506", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.23506-ultrafast-spectroscopy-and-role-of-interlayer-coupling-in-hi.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:34Z"
 merged_from: ["wiki/papers/2604.23506.md"]
+
 ---
 
 # 层状固体高次谐波产生中的超快光谱与层间耦合作用

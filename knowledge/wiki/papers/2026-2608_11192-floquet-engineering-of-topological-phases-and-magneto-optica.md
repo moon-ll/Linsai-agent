@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica"
 type: "papers"
 created: "2026-09-25T17:47:39Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["pump-probe", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2608.11192-floquet-engineering-of-topological-phases-and-magneto-optica.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Floquet 工程调控二维 d 波交变磁体中的拓扑相与磁光响应

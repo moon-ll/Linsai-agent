@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2503_10797-atomic-altermagnetism"
 type: "papers"
 created: "2026-09-26T22:37:44Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2026-2503.10797-atomic-altermagnetism.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 原子级交变磁性（Atomic Altermagnetism）：偶极矩缺席的铁性高阶自旋密度序

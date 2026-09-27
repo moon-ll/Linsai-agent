@@ -1,4 +1,5 @@
 ---
+
 title: "GASFIR：强场电离率的通用近似器——精读笔记"
 type: "papers"
 created: "2026-08-28T12:44:15Z"
@@ -7,11 +8,13 @@ tags: ["强场电离", "亚光周期动力学", "阿秒物理", "电离率近似
 related: ["2507.03996", "ADK-PPT-comparison", "arpes", "attosecond-streaking-proposal", "general-approximator", "general-attosecond-streaking-20260822", "strong-field-ionization", "sub-cycle-dynamics", "三步模型", "强场超快"]
 source_raw: "2025-2507.03996-a-general-approximator-for-strong-field-ionization-rates.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:45Z"
 merged_from: ["wiki/papers/2507.03996.md"]
+
 ---
 
 # GASFIR：强场电离率的通用近似器——精读笔记

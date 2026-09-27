@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_16635-discerning-ground-state-and-photoemission-induced-spin-textu"
 type: "papers"
 created: "2026-09-27T02:24:30Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2603.16635", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2603.16635-discerning-ground-state-and-photoemission-induced-spin-textu.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 区分交变磁体 α-MnTe 基态与光电子能谱诱发的自旋织构

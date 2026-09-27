@@ -1,4 +1,5 @@
 ---
+
 title: "2019-1910_04711-floquet-engineered-topological-flat-bands-in-irradiated-twis"
 type: "papers"
 created: "2026-08-29T11:08:19Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2019-1910.04711-floquet-engineered-topological-flat-bands-in-irradiated-twis.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Floquet-Engineered Topological Flat Bands in Irradiated Twisted Bilayer Graphene

@@ -1,4 +1,5 @@
 ---
+
 title: "Twisted Bilayer WSe₂ 中的多重量子自旋霍尔态与拓扑电流分流器"
 type: "papers"
 created: "2026-08-28T11:10:35Z"
@@ -7,9 +8,11 @@ tags: ["papers", "moiré", "topology", "quantum-spin-Hall", "WSe2", "HHG-probe",
 related: ["HHG探测量子拓扑相", "dmft", "general-moire-strong-field-probe-20260726", "moiré平带拓扑态", "强场超快", "强场超快驱动拓扑相变", "拓扑绝缘体", "贝里曲率HHG读出"]
 source_raw: "2025-2508.05092-multiple-quantum-spin-hall-states-and-topological-current-di.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Twisted Bilayer WSe₂ 中的多重量子自旋霍尔态与拓扑电流分流器

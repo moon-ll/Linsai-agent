@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_04869-reduced-density-matrix-description-of-high-harmonic-generati"
 type: "papers"
 created: "2026-08-29T09:31:50Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2509.04869", "Corkum", "RABBITT", "general-new-idea-20260822", "三步模型"]
 source_raw: "2025-2509.04869-reduced-density-matrix-description-of-high-harmonic-generati.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:55Z"
 merged_from: ["wiki/papers/2509.04869.md"]
+
 ---
 
 # Reduced density matrix description of high-harmonic generation in multi-electron atoms: exploring sub-cycle correlation effects

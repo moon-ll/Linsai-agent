@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_05316-light-induced-even-wave-spin-splittings-in-nonmagnetic-centr"
 type: "papers"
 created: "2026-08-29T14:10:06Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2605.05316-light-induced-even-wave-spin-splittings-in-nonmagnetic-centr.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Light-Induced Even-Wave Spin Splittings in Nonmagnetic Centrosymmetric Systems with Spin-Orbit Coupling

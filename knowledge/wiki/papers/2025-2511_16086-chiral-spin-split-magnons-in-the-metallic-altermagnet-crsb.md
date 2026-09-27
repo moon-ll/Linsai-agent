@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_16086-chiral-spin-split-magnons-in-the-metallic-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T09:51:11Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2511.16086", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "强场超快"]
 source_raw: "2025-2511.16086-chiral-spin-split-magnons-in-the-metallic-altermagnet-crsb.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:08Z"
 merged_from: ["wiki/papers/2511.16086.md"]
+
 ---
 
 • # Chiral Spin-Split Magnons in the Metallic Altermagnet CrSb

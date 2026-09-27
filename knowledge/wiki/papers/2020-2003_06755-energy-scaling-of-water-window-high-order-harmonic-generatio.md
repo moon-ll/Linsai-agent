@@ -1,4 +1,5 @@
 ---
+
 title: "2020-2003_06755-energy-scaling-of-water-window-high-order-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T17:24:37Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "Corkum", "交变磁体", "相位匹配"]
 source_raw: "2020-2003.06755-energy-scaling-of-water-window-high-order-harmonic-generatio.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 水窗高次谐波能量放大：面向单发软X射线光谱与活细胞成像
@@ -277,3 +280,26 @@ HHG过程采用**强场近似（SFA）**模型结合三维Maxwell波动方程求
 - [[交变磁体]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：松散聚焦+低气压 MIR 水窗 HHG 能量放大（DC-OPA 驱动，纳焦级软 X 射线）
+
+**原理**：以波长可调 DC-OPA（1.2–4 µm、TW 级）1.55 µm/45 fs/最高 80 mJ 驱动，采用松散聚焦几何（f=2 m CaF₂ 透镜）+ 双层结构气体池（内层铜管供气、外层 5000 L/min 涡旋泵差分抽气）+ 低气压中性气体靶（电离率仅 ~0.2–0.25%），将水窗软 X 射线 HHG 脉冲能量提升至纳焦级——比同期报道高约两个数量级、气压低约一个量级。物理要点：相位匹配对等离子体色散极敏感，电离率 >0.25% 即失效（180–260 eV 区谱斜率变陡即电离受限相位匹配截止）；Ne 气中 Lcoh=13×Labs 满足吸收受限，Lcoh≥9.3 Labs（约 20 mm）产额饱和。SFA+三维 Maxwell 波动方程仿真（含折射/吸收/非线性偏振、出口平面相干叠加）支持方案设计。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动激光 | 1.55 µm、45 fs（FWHM）、最高 80 mJ、TW 级峰值功率（DC-OPA，1-J Ti:sapphire CPA 泵浦） | 研究方法·驱动激光系统 |
+| 几何与强度 | f = 2 m CaF₂；焦点峰值强度 Ar 1.2×10¹⁴ / Ne 3.9×10¹⁴ / He 5×10¹⁴ W/cm²；脉冲能量 Ar 10–15 mJ、Ne 20–30 mJ、He 30–50 mJ | 研究方法/实验参数总结表 |
+| 优化气压 | Ar ~30 torr（0.039 atm）、Ne ~220 torr（0.29 atm）、He ~1.2 atm（脉冲气体池，开启约 3 ms）；气体池长 2–40 mm 可调 | 实验参数总结表 |
+| 脉冲能量 | Ne（150–300 eV）：总能量约 10 nJ、总转换效率 2.3×10⁻⁷、250 eV 处 1%BW 0.32 nJ；He（水窗 284–380 eV）：总能量 3.53±0.12 nJ、效率 (7.20±0.24)×10⁻⁸、光子通量 (7.12±0.30)×10⁸/s、310 eV 处 1%BW 0.22±0.01 nJ | 主要发现4 |
+| 相位匹配判据 | Lcoh = 13×Labs（20 mm Ne、205 torr）；电离率 >0.25% 相位匹配失效；Lcoh ≥ 9.3 Labs 产额饱和 | 主要发现1-2 |
+| 光束质量 | 束散 FWHM：Ar（60–80 eV）0.45 mrad、Ne（200–220 eV）0.42 mrad、He（260–280 eV）1.4 mrad | 主要发现3 |
+| NEXAFS 演示 | 1 µm Mylar 6000 shots（10 min）看清碳 K 边精细结构（285 eV C=C π*），分辨率 <0.5 eV；Parylene-C 观测 285/288/292/298/302 eV 多重精细结构 | 主要发现6 |
+| 单发可行性 | 当前仅用 2% HHG 能量（98% 损于光谱仪狭缝）；环形反射镜全收集可缩短测量约 100 倍；0.25 µm Parylene-C 已可单发（约 2 min）；3.53 nJ 聚焦 10 µm 光斑满足活细胞单发成像（需 1.9×10⁵ photons/µm²/pulse），预期分辨率 <100 nm | 主要发现7-8 |
+
+**适用边界**：Rayleigh 长度（约 30 mm）限制介质长度：He 在 310 eV 吸收长度约 20 mm，吸收受限要求 >60 mm，当前仅一半——能量还有约 2 倍空间；光束外环波前质量差限制转换效率（截束实验证实）；最高光子能量仅刚入水窗（约 310 eV），400–540 eV 待拓展；光谱带宽 30 eV 较大（窄带应用需优化）；脉冲气体池时序/密度稳定性影响长期测量；atto-chirp 精确表征与补偿未做；量子几何效应（3–4 µm 驱动）未涉及。
+**代表作**：Fu, Nishimura, Shao, Suda, Midorikawa, Lan, Takahashi（RIKEN 等）arXiv:2003.06755；Johnson 2018（over-driven 71 pJ 前纪录）；Togashi 2011（FEL 种子注入增益 650 倍）
+*方法卡回补 2026-09-27*

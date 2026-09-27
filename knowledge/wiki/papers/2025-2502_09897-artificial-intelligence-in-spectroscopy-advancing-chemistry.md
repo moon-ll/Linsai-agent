@@ -1,11 +1,14 @@
 ---
+
 title: "2025-2502_09897-artificial-intelligence-in-spectroscopy-advancing-chemistry"
 type: "papers"
 created: "2026-09-26T14:26:44Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2025-2502.09897-artificial-intelligence-in-spectroscopy-advancing-chemistry.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # AI in Spectroscopy: 从预测到生成——光谱机器学习（SpectraML）统一综述

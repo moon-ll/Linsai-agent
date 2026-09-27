@@ -1,4 +1,5 @@
 ---
+
 title: "光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）"
 type: "papers"
 created: "2026-08-15T20:10:17Z"
@@ -7,11 +8,13 @@ tags: ["阿秒物理", "光学近场", "CEP", "皮赫兹电子学", "NILES", "�
 related: ["2507.02673", "CEP 稳定与标记", "Corkum", "FROG", "attosecond streaking", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "三步模型与背散射", "固体高次谐波", "有质动力加速", "超快电子源", "隧穿出射初条件"]
 source_raw: "2026-2507.02673-attosecond-physics-in-optical-near-fields.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:45Z"
 merged_from: ["wiki/papers/2507.02673.md"]
+
 ---
 
 # 光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）

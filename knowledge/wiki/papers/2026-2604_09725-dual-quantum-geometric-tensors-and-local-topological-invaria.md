@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_09725-dual-quantum-geometric-tensors-and-local-topological-invaria"
 type: "papers"
 created: "2026-09-26T22:53:47Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2026-2604.09725-dual-quantum-geometric-tensors-and-local-topological-invaria.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 对偶量子几何张量与局域拓扑不变量：Zeeman 量子几何的非厄米分解与局域 Dirac 节点拓扑的曲率-通量表示

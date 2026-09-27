@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_29342-layer-selective-hydrogenation-and-proton-transport-in-twiste"
 type: "papers"
 created: "2026-09-27T00:31:19Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Layer-selective hydrogenation and proton transport in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2603.29342-layer-selective-hydrogenation-and-proton-transport-in-twiste.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:56Z"
 merged_from: ["wiki/papers/2603.29342.md"]
+
 ---
 
 • # 扭转双层石墨烯中的层选择性氢化与质子传输

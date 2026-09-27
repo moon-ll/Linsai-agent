@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_17917-sliding-induced-out-of-plane-ferroelectricity-of-2d-mnps3"
 type: "papers"
 created: "2026-09-26T13:02:29Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "强场超快"]
 source_raw: "2025-2506.17917-sliding-induced-out-of-plane-ferroelectricity-of-2d-mnps3.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 内容不符警告：全文与元数据不一致

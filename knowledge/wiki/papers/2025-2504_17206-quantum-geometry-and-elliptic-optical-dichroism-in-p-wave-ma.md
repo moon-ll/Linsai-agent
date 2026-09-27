@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma"
 type: "papers"
 created: "2026-09-25T19:29:20Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2025-2504.17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 量子几何与 p 波磁体中的椭圆光学二色性

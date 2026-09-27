@@ -1,11 +1,14 @@
 ---
+
 title: "2016-1604_03732-sub-cycle-control-of-terahertz-high-harmonic-generation-by-d"
 type: "papers"
 created: "2026-08-29T11:52:41Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2016-1604.03732-sub-cycle-control-of-terahertz-high-harmonic-generation-by-d.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Sub-cycle control of terahertz high-harmonic generation by dynamical Bloch oscillations

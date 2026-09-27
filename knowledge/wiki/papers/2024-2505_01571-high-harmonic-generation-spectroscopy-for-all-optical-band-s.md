@@ -1,11 +1,14 @@
 ---
+
 title: "2024-2505_01571-high-harmonic-generation-spectroscopy-for-all-optical-band-s"
 type: "papers"
 created: "2026-09-26T15:15:12Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2024-2505.01571-high-harmonic-generation-spectroscopy-for-all-optical-band-s.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # PainFormer: 基于多任务学习的视觉基础模型用于自动疼痛评估

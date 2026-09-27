@@ -1,4 +1,5 @@
 ---
+
 title: "量子点中高次谐波产生的实空间紧束缚模拟"
 type: "papers"
 created: "2026-08-28T12:19:26Z"
@@ -7,11 +8,13 @@ tags: ["高次谐波", "量子点", "紧束缚模型", "实空间方法", "强�
 related: ["2512.01399", "Berry曲率", "Lewenstein模型", "MnPS3", "Wannier函数", "arpes", "general-berry-mnps3-rashba-20260816", "尺度效应", "强场超快", "强场超快光学", "紧束缚TDDFT", "纳米结构高次谐波", "高次谐波产生"]
 source_raw: "2025-2512.01399-modeling-high-order-harmonic-generation-in-quantum-dots-usin.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:09Z"
 merged_from: ["wiki/papers/2512.01399.md"]
+
 ---
 
 # 量子点中高次谐波产生的实空间紧束缚模拟

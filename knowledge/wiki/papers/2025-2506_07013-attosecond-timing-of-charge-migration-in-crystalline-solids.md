@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_07013-attosecond-timing-of-charge-migration-in-crystalline-solids"
 type: "papers"
 created: "2026-08-29T07:43:16Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2025-2506.07013-attosecond-timing-of-charge-migration-in-crystalline-solids.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # UNO：面向平台无关部署的统一自监督单目里程计

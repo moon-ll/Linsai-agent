@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2303_06508-tunable-quantum-emitters-in-layered-twisted-bilayer-ws2"
 type: "papers"
 created: "2026-09-27T03:33:25Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["general-mos2-20260905", "相位匹配"]
 source_raw: "2023-2303.06508-tunable-quantum-emitters-in-layered-twisted-bilayer-ws2.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:45Z"
 merged_from: ["wiki/papers/2303.06508.md"]
+
 ---
 
 • # 扭转双层 WS2 界面手性非线性：三维非线性光学超材料的新范式（全文深读笔记）

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_31263-valley-polarized-orbital-and-spin-magnetism-induce"
 type: "papers"
 created: "2026-08-29T16:09:00Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors", "高次谐波产生"]
 source_raw: "2026-2605.31263-valley-polarized-orbital-and-spin-magnetism-induce.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:42Z"
 merged_from: ["wiki/papers/2605.31263.md"]
+
 ---
 
 • # Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors

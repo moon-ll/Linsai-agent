@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_08370-terahertz-nonlinear-response-in-cuprate-superconductors-and"
 type: "papers"
 created: "2026-09-26T23:50:07Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2509.08370-terahertz-nonlinear-response-in-cuprate-superconductors-and.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Terahertz 三次谐波非线性响应与掺杂 Mott 绝缘体中的 Higgs 模：相弦理论对 cuprate 赝能隙区 THG 的统一解释

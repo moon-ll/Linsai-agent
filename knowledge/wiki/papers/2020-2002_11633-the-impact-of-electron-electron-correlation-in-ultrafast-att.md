@@ -1,4 +1,5 @@
 ---
+
 title: "电子-电子关联对阿秒单电离动力学的影响（Fröbel et al., 2020）"
 type: "papers"
 created: "2026-08-28T12:41:37Z"
@@ -7,11 +8,13 @@ tags: ["阿秒科学", "electron-correlation", "strong-field-ionization", "multi
 related: ["1710.02208", "2002.11633", "2017-1710_02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att", "COLTRIMS", "FROG", "attosecond-streaking", "electron-correlation", "general-attosecond-streaking-20260822", "multi-electron-TDSE", "pump-probe", "strong-field-approximation", "time-delay", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2002.11633-the-impact-of-electron-electron-correlation-in-ultrafast-att.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:41:49Z"
 merged_from: ["wiki/papers/2002.11633.md"]
+
 ---
 
 # 电子-电子关联对阿秒单电离动力学的影响（Fröbel et al., 2020）
@@ -157,3 +160,20 @@ arXiv:2002.11633 | Fröbel et al., 2020
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：电子-电子关联对阿秒单电离动力学的影响【证据受限薄卡：无摘要无全文】
+
+**原理**：中心命题：阿秒时间尺度上电子-电子关联对单电离动力学有可观影响，不能被冻结核势或有效单电子势吸收——关联不仅修正电离产额，还改变电离电子的随时间演化产率波形（发射时间分布），直接影响 streaking 提取的时间延迟是真实电子动力学还是关联引起的中心势重整化。方法论路线（按页面方法亮点，属领域共识外推）：多电子 TDSE 数值求解（可能 TDCI/MCTDHF 类）对比 full 多电子传播、单电子近似、不同关联截断三档，剥离关联贡献；同时跟踪单电离产额时间谱与光电子动量分布，把关联相位畸变与振幅效应分开。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 影响量级估计 | 开壳层/含 3d/4d 体系关联对阿秒条纹偏移的贡献可能达 10–100 as 量级（与 Wigner-like/atomic delays 同阶）——页面标注为推测 | 核心要点4（页面自注：推测） |
+| 典型场参数 | sub-cycle 到 few-cycle 可见/中红外脉冲，10¹⁴–10¹⁵ W/cm²（页面按 streaking/REMI 对应外推） | 方法亮点（推测） |
+
+**适用边界**：页面明确自注：摘要为空（abstract 空）、未见 PDF 全文（has_pdf: false），主体判断为标题+领域知识外推，不可作为最终引用依据；可算体系最多 Be/Ne/Ar 量级 2–4 活跃电子，重体系只能 TDDFT/模型势；缺与真实 streaking 几何的端到端 benchmark；电离时刻定义在多电子体系下不唯一（概念开放问题）；SFA 阵营与多电子 TDSE 阵营的语言桥接未解决。注意：本页合并自「2002.11633」的阅读笔记实为另一篇论文（arXiv:1710.02208 水窗阿秒条纹，Cousin/Biegert）的内容，相关参数（FROG-CRAB+PCGPA、23.1/24.1 as、δE=0.34 eV、δτ=5.9 as、attochirp 约 2550 as²）属该论文，不录入本卡。
+**代表作**：Fröbel et al., arXiv:2002.11633 (2020)；关联课题 general-attosecond-streaking-20260822（页面 used_by_proposals 标记）
+*方法卡回补 2026-09-27*

@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_08448-active-stabilization-for-ultralong-acquisitions-in-an-attose"
 type: "papers"
 created: "2026-08-29T05:57:46Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2504.08448", "COLTRIMS", "RABBITT", "general-attosecond-streaking-20260822", "pump-probe", "强场超快", "高次谐波产生"]
 source_raw: "2025-2504.08448-active-stabilization-for-ultralong-acquisitions-in-an-attose.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:34Z"
 merged_from: ["wiki/papers/2504.08448.md"]
+
 ---
 
 # Active stabilization for ultralong acquisitions in an attosecond pump–probe beamline

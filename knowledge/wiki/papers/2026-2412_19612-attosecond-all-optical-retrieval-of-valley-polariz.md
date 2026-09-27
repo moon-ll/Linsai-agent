@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2412_19612-attosecond-all-optical-retrieval-of-valley-polariz"
 type: "papers"
 created: "2026-08-29T17:30:44Z"
@@ -7,10 +8,12 @@ tags: ["deepxiv-论文库", "深度解析", "能谷电子学 / 阿秒瞬态吸�
 related: ["2408.03105", "Attosecond All-Optical Retrieval of Valley Polarization via Circular Dichroism in Transient Absorption", "Berry曲率", "Krausz", "arpes", "pump-probe", "固体高次谐波", "强场超快", "瞬态吸收光谱", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）"]
 source_raw: "2026-2412.19612-attosecond-all-optical-retrieval-of-valley-polariz.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:23Z"
 merged_from: ["wiki/papers/2412.19612.md"]
+
 ---
 
 • # 利用阿秒圆二色性瞬态吸收全光学读取能谷极化的动力学

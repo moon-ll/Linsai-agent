@@ -1,4 +1,5 @@
 ---
+
 title: "2014-1411_0838-electron-and-recoil-ion-momentum-imaging-with-a-magneto-opti"
 type: "papers"
 created: "2026-08-29T15:55:05Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["COLTRIMS", "VMI", "强场超快"]
 source_raw: "2014-1411.0838-electron-and-recoil-ion-momentum-imaging-with-a-magneto-opti.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Electron and recoil ion momentum imaging with a magneto-optically trapped target

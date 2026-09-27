@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2512_13311-a-precision-apparatus-for-high-harmonic-spectrosco"
 type: "papers"
 created: "2026-08-29T16:36:49Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2512.13311", "FROG", "Krausz", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2512.13311-a-precision-apparatus-for-high-harmonic-spectrosco.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:11Z"
 merged_from: ["wiki/papers/2512.13311.md"]
+
 ---
 
 # 固体高次谐波光谱精密仪器：一套亚度级角精度、场强校准的集成化测量平台

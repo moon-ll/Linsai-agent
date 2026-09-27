@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2505_07189-unified-theory-of-the-photovoltaic-hall-effect-by-field-and"
 type: "papers"
 created: "2026-09-26T14:59:47Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Berry曲率", "Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures", "key-transient-quantum-phase-optical-20260726", "交变磁体"]
 source_raw: "2025-2505.07189-unified-theory-of-the-photovoltaic-hall-effect-by-field-and.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:49Z"
 merged_from: ["wiki/papers/2505.07189.md"]
+
 ---
 
 • # 场致与光致 Berry 曲率的光伏霍尔效应统一理论（Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures）

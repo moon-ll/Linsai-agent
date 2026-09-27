@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_22136-even-harmonic-generation-from-topological-edge-states-in-gen"
 type: "papers"
 created: "2026-09-25T21:16:27Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["general-bsv-driven-hhg-quantum-20260726", "三步模型", "交变磁体", "拓扑绝缘体"]
 source_raw: "2026-2608.22136-even-harmonic-generation-from-topological-edge-states-in-gen.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 扩展 SSH 模型与 Rice-Mele 模型中拓扑边缘态的偶次谐波产生

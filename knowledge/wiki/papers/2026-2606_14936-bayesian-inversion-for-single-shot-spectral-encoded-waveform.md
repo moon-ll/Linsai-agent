@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_14936-bayesian-inversion-for-single-shot-spectral-encoded-waveform"
 type: "papers"
 created: "2026-09-26T21:43:57Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["pump-probe", "强场超快"]
 source_raw: "2026-2606.14936-bayesian-inversion-for-single-shot-spectral-encoded-waveform.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Bayesian 概率反演实现单次光谱编码波形重建（single-shot spectral-encoded waveform reconstruction）

@@ -1,4 +1,5 @@
 ---
+
 title: "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals"
 type: "papers"
 created: "2026-09-16T10:51:22Z"
@@ -7,12 +8,14 @@ tags: ["拓扑半金属", "高次谐波产生", "双圆极化泵浦-探测", "�
 related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2608.16226", "2609.06119", "Weyl 半金属", "arpes", "pump-probe", "structured light", "双圆极化场（bicircular field）", "强场超快", "强场驱动 HHG", "手性量子动力学", "电子-空穴退相干", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.06119-helicity-engineered-nonlinear-optical-responses-in.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:45:26Z"
 merged_from: ["wiki/papers/2609.06119.md"]
+
 ---
 
 # Helicity-engineered nonlinear optical responses in photo-excited topological semimetals

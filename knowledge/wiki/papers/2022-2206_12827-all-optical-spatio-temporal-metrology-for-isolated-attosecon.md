@@ -1,4 +1,5 @@
 ---
+
 title: "2022-2206_12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon"
 type: "papers"
 created: "2026-08-29T12:09:28Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "FROG", "RABBITT", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 全光时空计量表征孤立阿秒脉冲

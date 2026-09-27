@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2412_01989-terahertz-stimulated-parametric-downconversion-of-a-magnon-m"
 type: "papers"
 created: "2026-08-29T10:39:32Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3"]
 source_raw: "2024-2412.01989-terahertz-stimulated-parametric-downconversion-of-a-magnon-m.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Terahertz stimulated parametric downconversion of a magnon mode in an antiferromagnet  

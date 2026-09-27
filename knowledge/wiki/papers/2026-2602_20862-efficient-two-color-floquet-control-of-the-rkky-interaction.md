@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_20862-efficient-two-color-floquet-control-of-the-rkky-interaction"
 type: "papers"
 created: "2026-09-27T02:03:33Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2503.21698", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2026-2602.20862-efficient-two-color-floquet-control-of-the-rkky-interaction.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:51Z"
 merged_from: ["wiki/papers/2602.20862.md"]
+
 ---
 
 • # 双色光 Floquet 高效调控交变磁体中的 RKKY 相互作用

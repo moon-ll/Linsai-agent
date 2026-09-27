@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2508_07639-magnetic-and-crystal-symmetry-effects-on-spin-hall-conductiv"
 type: "papers"
 created: "2026-09-25T19:17:57Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2025-2508.07639-magnetic-and-crystal-symmetry-effects-on-spin-hall-conductiv.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 交变磁体中磁与晶体对称性对自旋霍尔电导率的影响

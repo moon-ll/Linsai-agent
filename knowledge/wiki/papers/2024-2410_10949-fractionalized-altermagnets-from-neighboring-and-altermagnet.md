@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2410_10949-fractionalized-altermagnets-from-neighboring-and-altermagnet"
 type: "papers"
 created: "2026-08-29T04:24:22Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2410.10949", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2024-2410.10949-fractionalized-altermagnets-from-neighboring-and-altermagnet.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:18Z"
 merged_from: ["wiki/papers/2410.10949.md"]
+
 ---
 
 • # Fractionalized Altermagnets: from neighboring and altermagnetic spin-liquids to spin-symmetric band splitting

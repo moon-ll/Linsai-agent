@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_29064-duality-between-twist-angle-disorder-and-non-hermitian-disor"
 type: "papers"
 created: "2026-09-25T20:43:50Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2512.02615", "Duality Between Twist-Angle Disorder and Non-Hermitian Disorder", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2608.29064-duality-between-twist-angle-disorder-and-non-hermitian-disor.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2608.29064.md"]
+
 ---
 
 • # Twist-Angle 无序与非厄米无序的对偶性：莫尔体系中一种新形式无序的理论刻画

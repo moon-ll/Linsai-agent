@@ -1,4 +1,5 @@
 ---
+
 title: "2022-2206_14299-resonant-two-photon-ionization-of-helium-atoms-studied-by-at"
 type: "papers"
 created: "2026-08-29T09:35:08Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2206.14299", "VMI", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2022-2206.14299-resonant-two-photon-ionization-of-helium-atoms-studied-by-at.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:51Z"
 merged_from: ["wiki/papers/2206.14299.md"]
+
 ---
 
 # 共振双光子电离氦原子的阿秒干涉研究

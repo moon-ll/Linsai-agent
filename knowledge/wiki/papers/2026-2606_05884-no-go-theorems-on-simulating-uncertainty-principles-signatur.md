@@ -1,4 +1,5 @@
 ---
+
 title: "No-go定理与不确定原理特征的模拟——论文精读笔记"
 type: "papers"
 created: "2026-08-15T22:40:46Z"
@@ -7,9 +8,11 @@ tags: ["no-go定理", "不确定原理", "量子模拟", "经典模拟边界", "
 related: ["傅里叶变换极限", "强场超快", "时间-能量不确定性", "瞬态量子相位光学", "量子模拟认证", "量子资源理论"]
 source_raw: "2026-2606.05884-no-go-theorems-on-simulating-uncertainty-principles-signatur.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # No-go Theorems on Simulating Uncertainty Principle's Signatures —— 精读笔记

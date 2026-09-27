@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_07185-ultrafast-quantum-gate-operations-in-a-kramers-hen"
 type: "papers"
 created: "2026-09-04T10:52:56Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.07185-ultrafast-quantum-gate-operations-in-a-kramers-hen.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

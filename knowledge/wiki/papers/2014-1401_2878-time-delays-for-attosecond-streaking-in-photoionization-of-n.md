@@ -1,4 +1,5 @@
 ---
+
 title: "2014-1401_2878-time-delays-for-attosecond-streaking-in-photoionization-of-n"
 type: "papers"
 created: "2026-08-29T15:48:21Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["RABBITT", "强场超快"]
 source_raw: "2014-1401.2878-time-delays-for-attosecond-streaking-in-photoionization-of-n.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Time delays for attosecond streaking in photoionization of neon

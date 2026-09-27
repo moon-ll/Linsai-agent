@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_10304-probing-lattice-fluctuations-using-solid-state-high-harmonic"
 type: "papers"
 created: "2026-08-29T03:33:23Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Probing lattice fluctuations using solid-state high-harmonic spectroscopy", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.10304-probing-lattice-fluctuations-using-solid-state-high-harmonic.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:29Z"
 merged_from: ["wiki/papers/2604.10304.md"]
+
 ---
 
 # 利用固体高次谐波光谱探测晶格涨落

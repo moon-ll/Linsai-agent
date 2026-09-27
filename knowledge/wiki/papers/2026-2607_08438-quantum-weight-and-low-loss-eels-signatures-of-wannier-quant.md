@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_08438-quantum-weight-and-low-loss-eels-signatures-of-wannier-quant"
 type: "papers"
 created: "2026-09-26T11:21:11Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "强场超快", "量子几何反演"]
 source_raw: "2026-2607.08438-quantum-weight-and-low-loss-eels-signatures-of-wannier-quant.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 黑磷中 Wannier 量子几何的量子权重与低损耗 EELS 特征

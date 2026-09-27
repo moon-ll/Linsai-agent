@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_01760-giant-enhancement-of-terahertz-high-harmonic-generation-by-c"
 type: "papers"
 created: "2026-08-29T06:13:48Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2510.01760", "general-ssh-weyl-20260920", "三步模型", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.01760-giant-enhancement-of-terahertz-high-harmonic-generation-by-c.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:00Z"
 merged_from: ["wiki/papers/2510.01760.md"]
+
 ---
 
 • # 腔工程使三维狄拉克半金属强场太赫兹高次谐波产生增强并逼近饱和区间

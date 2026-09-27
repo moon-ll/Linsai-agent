@@ -1,11 +1,14 @@
 ---
+
 title: "2023-2306_14480-nonlinear-optics-using-intense-optical-coherent-state-superp"
 type: "papers"
 created: "2026-08-29T08:40:45Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2023-2306.14480-nonlinear-optics-using-intense-optical-coherent-state-superp.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 # 非线性光学中利用强光学相干态叠加

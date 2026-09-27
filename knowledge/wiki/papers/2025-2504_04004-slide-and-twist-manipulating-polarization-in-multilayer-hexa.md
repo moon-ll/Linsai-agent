@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_04004-slide-and-twist-manipulating-polarization-in-multilayer-hexa"
 type: "papers"
 created: "2026-09-26T22:19:51Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2025-2504.04004-slide-and-twist-manipulating-polarization-in-multilayer-hexa.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Slide and Twist: Manipulating Polarization in Multilayer Hexagonal Boron-Nitride — 深度研究笔记

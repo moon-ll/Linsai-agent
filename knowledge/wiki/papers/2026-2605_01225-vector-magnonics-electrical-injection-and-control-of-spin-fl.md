@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_01225-vector-magnonics-electrical-injection-and-control-of-spin-fl"
 type: "papers"
 created: "2026-09-26T14:56:06Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体"]
 source_raw: "2026-2605.01225-vector-magnonics-electrical-injection-and-control-of-spin-fl.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Vector Magnonics：交变磁体中磁振子自旋流的电学注入与矢量操控

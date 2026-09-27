@@ -1,4 +1,5 @@
 ---
+
 title: "固体中通过光子路径实现可编程高次谐波发射"
 type: "papers"
 created: "2026-08-28T10:45:30Z"
@@ -7,11 +8,13 @@ tags: ["高次谐波", "固体HHG", "光子路径", "强场超快", "可编程�
 related: ["2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo", "2605.23534", "2605.28236", "general-moire-strong-field-probe-20260726", "三步模型", "光子路径理论", "固体高次谐波", "强场超快", "相位匹配", "能带结构调控", "莫尔强场探测", "阿秒固体"]
 source_raw: "2026-2605.23534-programmable-high-harmonic-emission-in-solids-through-photon.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.4
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:40Z"
 merged_from: ["wiki/papers/2605.23534.md"]
+
 ---
 
 # 固体中通过光子路径实现可编程高次谐波发射

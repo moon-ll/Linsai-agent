@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_23253-attosecond-shaping-of-high-current-pulsed-electron"
 type: "papers"
 created: "2026-08-29T15:29:23Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2605.03794", "2606.31573", "Attosecond shaping of high-current pulsed electron beams", "Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline", "交变磁体", "强场超快", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
 source_raw: "2026-2605.23253-attosecond-shaping-of-high-current-pulsed-electron.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:39Z"
 merged_from: ["wiki/papers/2605.23253.md"]
+
 ---
 
 • # 阿秒整形高电流脉冲电子束：自建37 keV电子束线中的亚光周期束团产生

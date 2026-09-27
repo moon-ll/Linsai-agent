@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_02815-emergent-quantum-phenomena-in-two-dimensional-1t-tas2"
 type: "papers"
 created: "2026-09-25T19:50:13Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Emergent quantum phenomena in two-dimensional 1T-TaS2", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快"]
 source_raw: "2026-2603.02815-emergent-quantum-phenomena-in-two-dimensional-1t-tas2.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:55Z"
 merged_from: ["wiki/papers/2603.02815.md"]
+
 ---
 
 • # Emergent quantum phenomena in two-dimensional 1T-TaS2 —— 二维极限下的 CDW-Mott 物理与量子自旋液体（综述）

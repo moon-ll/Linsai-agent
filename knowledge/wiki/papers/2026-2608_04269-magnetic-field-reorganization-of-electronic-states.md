@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_04269-magnetic-field-reorganization-of-electronic-states"
 type: "papers"
 created: "2026-08-29T13:23:05Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.04269-magnetic-field-reorganization-of-electronic-states.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Magnetic Field Reorganization of Electronic States in Moiré Bilayer Graphene

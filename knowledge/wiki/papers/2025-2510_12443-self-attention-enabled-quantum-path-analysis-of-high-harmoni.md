@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_12443-self-attention-enabled-quantum-path-analysis-of-high-harmoni"
 type: "papers"
 created: "2026-08-29T03:49:59Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2510.12443"]
 source_raw: "2025-2510.12443-self-attention-enabled-quantum-path-analysis-of-high-harmoni.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Self-Attention Enabled Quantum Path Analysis of High-Harmonic Generation in Solids

@@ -1,4 +1,5 @@
 ---
+
 title: "非整数高次谐波产生——扩展关联体系中的 Fermi-Hubbard 视角"
 type: "papers"
 created: "2026-08-28T10:37:51Z"
@@ -7,11 +8,13 @@ tags: ["高次谐波", "非整数谐波", "Fermi-Hubbard模型", "强关联体�
 related: ["2403.08327", "Floquet理论", "Mott绝缘体", "general-quantum-geometry-inversion-20260726", "关联电子HHG", "动态对称性破缺", "强场超快", "能带重构", "贝里联络", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波选律"]
 source_raw: "2024-2403.08327-noninteger-high-harmonic-generation-from-extended-correlated.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.72
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:41:59Z"
 merged_from: ["wiki/papers/2403.08327.md"]
+
 ---
 
 # 非整数高次谐波产生——扩展关联体系中的 Fermi-Hubbard 视角

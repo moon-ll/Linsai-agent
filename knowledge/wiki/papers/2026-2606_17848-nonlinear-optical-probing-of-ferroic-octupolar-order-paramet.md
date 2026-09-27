@@ -1,4 +1,5 @@
 ---
+
 title: "共线交变磁体中铁性八极序参量的非线性光学探测"
 type: "papers"
 created: "2026-08-28T12:04:56Z"
@@ -7,9 +8,11 @@ tags: ["交变磁体", "八极序", "非线性光学", "二次谐波产生", "�
 related: ["2606.17848", "二次谐波产生(SHG)", "交变磁体", "交变磁体(altermagnet)", "八极矩序参量", "强场超快", "电极化非线性响应", "隐藏磁序的光学读出"]
 source_raw: "2026-2606.17848-nonlinear-optical-probing-of-ferroic-octupolar-order-paramet.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 共线交变磁体中铁性八极序序参量的非线性光学探测

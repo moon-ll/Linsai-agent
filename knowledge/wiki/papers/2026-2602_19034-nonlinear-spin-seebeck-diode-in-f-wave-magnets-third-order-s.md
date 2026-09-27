@@ -1,4 +1,5 @@
 ---
+
 title: "f-wave 磁体中的非线性自旋 Seebeck 二极管、g-wave 磁体中的三阶自旋 Nernst 效应与 i-wave altermagnets 中的自旋 Nernst 效应"
 type: "papers"
 created: "2026-08-28T12:10:39Z"
@@ -7,9 +8,11 @@ tags: ["非线性自旋输运", "自旋 Seebeck 效应", "自旋 Nernst 效应",
 related: ["f-wave 磁性", "g-wave 磁性", "i-wave altermagnet", "三阶自旋 Nernst 效应", "强场超快", "自旋输运对称性", "超快热输运", "非线性自旋二极管", "高场磁光探测"]
 source_raw: "2026-2602.19034-nonlinear-spin-seebeck-diode-in-f-wave-magnets-third-order-s.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.45
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # f-wave、g-wave 与 i-wave 磁序中的非线性自旋输运

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_19619-realizing-giant-valley-polarization-effect-based-on-monolaye"
 type: "papers"
 created: "2026-08-29T07:27:42Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2026-2603.19619-realizing-giant-valley-polarization-effect-based-on-monolaye.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Realizing giant valley polarization effect based on monolayer altermagnets

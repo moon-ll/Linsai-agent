@@ -1,11 +1,14 @@
 ---
+
 title: "2026-2508_17240-tunable-valley-polarization-and-anomalous-hall-eff"
 type: "papers"
 created: "2026-08-29T18:07:52Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2026-2508.17240-tunable-valley-polarization-and-anomalous-hall-eff.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Tunable Valley Polarization and Anomalous Hall Effect in Ferrovalley NbX₂ and TaX₂ (X = S, Se, Te): A First-Principles Study

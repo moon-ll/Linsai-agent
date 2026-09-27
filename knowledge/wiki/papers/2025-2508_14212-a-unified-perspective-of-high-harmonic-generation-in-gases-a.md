@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2508_14212-a-unified-perspective-of-high-harmonic-generation-in-gases-a"
 type: "papers"
 created: "2026-09-26T14:41:32Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2508.14212", "FROG", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2508.14212-a-unified-perspective-of-high-harmonic-generation-in-gases-a.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 气体与固体高次谐波产生的统一视角

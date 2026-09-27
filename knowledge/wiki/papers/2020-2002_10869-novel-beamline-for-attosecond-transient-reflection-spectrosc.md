@@ -1,4 +1,5 @@
 ---
+
 title: "2020-2002_10869-novel-beamline-for-attosecond-transient-reflection-spectrosc"
 type: "papers"
 created: "2026-08-29T11:57:02Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["FROG", "RABBITT"]
 source_raw: "2020-2002.10869-novel-beamline-for-attosecond-transient-reflection-spectrosc.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Novel beamline for attosecond transient reflection spectroscopy in a sequential two-foci geometry
@@ -94,3 +97,25 @@ digest_level: "fulltext"
 - [[FROG]]
 - [[RABBITT]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双焦点顺序几何阿秒瞬态反射束线（ATRS：TOF 标定与 XUV 反射计同光路集成）
+
+**原理**：单阿秒脉冲（电离门+CEP 稳定直接产生）与 IR 泵浦在两个空间分离焦点顺序作用：第一焦点放气体 TOF 谱仪做 streaking/双 RABBITT 原位标定，第二焦点是 XUV 反射计测块材样品反射率——同一次采集中同时获取光电子谱与 ΔR/R，绕开 ATAS 的 ~10 nm 薄样品限制。延迟绝对校准靠同步双 RABBITT：两焦点同时放 Ne 靶，从 sideband 相位差提取传播相位 Φprop（SB22–SB32 范围内几乎不随光子能量变化，ΔΦ2q 最大变化仅 25 as），将固定传播延迟 240±13 as 作为第二相互作用区的延迟零点。主动稳定干涉仪（He-Ne 背底+webcam 条纹+数字 PID）把相位漂移压到 σ=24 as（60 分钟内）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动激光 | 10 kHz、800 nm、25 fs、2 mJ，中空光纤压缩至 <6 fs、约 1 mJ（带宽 500–1200 nm）；70% 臂 HHG（Ar）/30% 臂探测 IR | 研究方法·实验装置模块A |
+| SAP 表征 | streaking in Ne + FROG-CRAB（ePIE 算法 2000 次迭代×20 次独立重建平均）；SAP 脉宽 211±3 as FWHM，残留二次相位 −0.2981 as²；IR 矢量势 FWHM 4.7±0.3 fs | 研究方法·关键表征方法/主要发现1 |
+| 传播相位标定 | 双 RABBITT：Φprop = 1.15±0.06 rad，τprop = 240±13 as（SB22–SB32） | 主要发现3 |
+| 主动稳定 | 稳频 He-Ne ~633 nm 背底 + 数字 PID；残差 σ = 24 as（60 min 测量期） | 研究方法·模块A/主要发现2 |
+| 光学元件 | T1 环面镜 Rmer=14335 mm/Rsag=69.8 mm（87°入射）；T2 Rmer=11500 mm/Rsag=59 mm 焦距 800 mm；eTOF 分辨率约 10 meV；XUV 光栅 600 g/mm（14–62 eV，18 meV/像素@30 eV）与 1200 g/mm（27.5–124 eV，11 meV/像素） | 研究方法·实验装置模块B/C |
+| Ge 瞬态反射演示 | IR 泵浦 1.27×10¹³ W/cm²，入射角 66°（Ge 幻角）；XUV 27–32 eV（M4,5 边附近）；29–30 eV 快速上升约 3 ps 衰减；30.1/30.7 eV 慢上升 ps 量级 | 主要发现5 |
+| 反射率标定 | 金镜参考：Rs = (Is/IAu)·RAu；SiO₂ 在 55°/60°/65°/70° 四入射角与文献值吻合 | 研究方法·关键表征方法/主要发现4 |
+
+**适用边界**：仪器论文（方案与标定为主，物理结论限于 Ge M4,5 边定性动力学）；ATRS 仅演示单一材料单次实验；当前 600 g/mm 光栅色散限制了能量分辨率；IR 脉宽 <4 fs 可再提升时间分辨率但未实现；29–30 eV 快速振荡（泵浦-探测重叠区）未深入讨论；扩展到强关联/二维材料、偏振分辨、SAP-CEP 分辨校准均为展望；交变磁/莫尔方向未涉及。
+**代表作**：Lucarelli, Moio et al.（Politecnico di Milano & IFN-CNR）arXiv:2002.10869；Kaplan PRB 97 2018（ATRS 前作）；Locher RSI 85 013113（双焦点概念）；Schlaepfer OE 25 3646（传播相位标定）
+*方法卡回补 2026-09-27*

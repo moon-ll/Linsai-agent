@@ -1,11 +1,14 @@
 ---
+
 title: "2023-2308_09612-constrained-bayesian-optimization-using-a-lagrange-multiplie"
 type: "papers"
 created: "2026-09-27T02:46:21Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2023-2308.09612-constrained-bayesian-optimization-using-a-lagrange-multiplie.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # Constrained Bayesian Optimization Using a Lagrange Multiplier Applied to Power Transistor Design（约束贝叶斯优化的拉格朗日乘子法及其在 LDMOS 器件设计中的应用）

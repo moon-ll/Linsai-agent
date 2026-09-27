@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_19897-thz-driven-floquet-spin-valve-modulator"
 type: "papers"
 created: "2026-09-26T11:57:18Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["MnPS3", "THz-Driven Floquet Spin Valve-Modulator", "general-berry-mnps3-rashba-20260816", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2607.19897-thz-driven-floquet-spin-valve-modulator.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2607.19897.md"]
+
 ---
 
 • # THz-Driven Floquet Spin Valve-Modulator：THz 驱动 Rashba 量子环中的 Floquet 自旋阀调制器

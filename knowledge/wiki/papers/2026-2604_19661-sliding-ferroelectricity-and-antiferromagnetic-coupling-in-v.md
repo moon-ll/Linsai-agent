@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2604_19661-sliding-ferroelectricity-and-antiferromagnetic-coupling-in-v"
 type: "papers"
 created: "2026-09-25T17:52:08Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2604.19661-sliding-ferroelectricity-and-antiferromagnetic-coupling-in-v.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 本征 i 波交变磁性：石墨烯反点超晶格中的无金属交变磁体设计

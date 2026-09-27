@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_09127-symmetry-breaking-induced-spin-transport-and-magne"
 type: "papers"
 created: "2026-08-29T14:38:17Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.09127-symmetry-breaking-induced-spin-transport-and-magne.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Symmetry-Breaking Induced Spin Transport and Magneto-Optical Regulation in 2D Altermagnet Ru2MoSe4

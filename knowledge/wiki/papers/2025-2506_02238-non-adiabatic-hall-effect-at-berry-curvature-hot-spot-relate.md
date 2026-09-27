@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_02238-non-adiabatic-hall-effect-at-berry-curvature-hot-spot-relate"
 type: "papers"
 created: "2026-09-26T15:01:48Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2506.02238", "强场超快"]
 source_raw: "2025-2506.02238-non-adiabatic-hall-effect-at-berry-curvature-hot-spot-relate.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # On the Discontinuous Breaking of Replica Symmetry and Shattering in Mean-Field Spin Glasses — 深度研究笔记

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_13113-hierarchical-quasiparticle-dynamics-in-antiferromagnets-reve"
 type: "papers"
 created: "2026-09-25T21:38:27Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Hierarchical quasiparticle dynamics in antiferromagnets revealed by time- and momentum-resolved X-ray scattering", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2602.13113-hierarchical-quasiparticle-dynamics-in-antiferromagnets-reve.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:54Z"
 merged_from: ["wiki/papers/2602.13113.md"]
+
 ---
 
 • # Hierarchical quasiparticle dynamics in antiferromagnets revealed by time- and momentum-resolved X-ray scattering（时间-动量分辨 X 射线散射揭示反铁磁体的层级化准粒子动力学）

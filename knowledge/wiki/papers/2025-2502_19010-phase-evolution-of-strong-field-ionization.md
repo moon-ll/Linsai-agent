@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2502_19010-phase-evolution-of-strong-field-ionization"
 type: "papers"
 created: "2026-08-29T11:38:03Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2502.19010", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱"]
 source_raw: "2025-2502.19010-phase-evolution-of-strong-field-ionization.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:28Z"
 merged_from: ["wiki/papers/2502.19010.md"]
+
 ---
 
 # 强场电离的相位演化：氙4d-5p离子跃迁的阿秒瞬态吸收研究

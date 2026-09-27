@@ -1,4 +1,5 @@
 ---
+
 title: "超越局域 Berry 几何：第一性原理有限动量电子位置理论"
 type: "papers"
 created: "2026-08-28T11:43:25Z"
@@ -7,11 +8,13 @@ tags: ["强场超快光学", "高次谐波产生", "Berry几何", "量子几何"
 related: ["2607.20941", "2608.16020", "arpes", "pump-probe", "固体高次谐波", "强场超快", "拓扑绝缘体", "有限动量Berry几何", "有限动量电子位置理论", "材料动量尺度", "相位匹配", "相干偶极子", "量子几何非线性响应"]
 source_raw: "2026-2608.16020-beyond-local-berry-geometry-a-first-principles-fin.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:44:01Z"
 merged_from: ["wiki/papers/2608.16020.md"]
+
 ---
 
 # 超越局域 Berry 几何：第一性原理有限动量电子位置理论

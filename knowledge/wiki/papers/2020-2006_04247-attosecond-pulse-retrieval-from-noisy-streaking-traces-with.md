@@ -1,4 +1,5 @@
 ---
+
 title: "2020-2006_04247-attosecond-pulse-retrieval-from-noisy-streaking-traces-with"
 type: "papers"
 created: "2026-08-29T06:19:46Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2006.04247", "FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2020-2006.04247-attosecond-pulse-retrieval-from-noisy-streaking-traces-with.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:50Z"
 merged_from: ["wiki/papers/2006.04247.md"]
+
 ---
 
 • # Vasconcelos 猜想：余法模与完整交的刻画

@@ -1,11 +1,14 @@
 ---
+
 title: "2024-2410_04978-correlation-driven-charge-migration-triggered-by-infrared-mu"
 type: "papers"
 created: "2026-09-27T03:45:37Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2024-2410.04978-correlation-driven-charge-migration-triggered-by-infrared-mu.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 关联驱动的电荷迁移：红外多光子电离选择性触发方案与 RT-TDDFT 描述能力验证

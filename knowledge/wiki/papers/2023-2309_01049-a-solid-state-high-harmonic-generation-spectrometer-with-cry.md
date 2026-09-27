@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2309_01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry"
 type: "papers"
 created: "2026-08-29T08:43:39Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["pump-probe", "三步模型", "固体高次谐波", "强场超快", "拓扑绝缘体"]
 source_raw: "2023-2309.01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 低温固体高次谐波光谱仪：支撑强场超快测量新工具

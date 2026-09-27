@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2401_12514-understanding-the-nature-of-the-magnetic-coupling-in-transit"
 type: "papers"
 created: "2026-09-26T23:09:11Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2024-2401.12514-understanding-the-nature-of-the-magnetic-coupling-in-transit.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 过渡金属掺杂 Bi₂Se₃ 中磁交换耦合机制的理论再审视（DFT+MFT）

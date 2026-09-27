@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_14758-unveiling-fine-structure-and-energy-driven-transition-of-pho"
 type: "papers"
 created: "2026-08-29T06:10:59Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2504.14758", "arpes", "general-attosecond-streaking-20260822", "固体高次谐波", "高次谐波产生"]
 source_raw: "2025-2504.14758-unveiling-fine-structure-and-energy-driven-transition-of-pho.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:34Z"
 merged_from: ["wiki/papers/2504.14758.md"]
+
 ---
 
 • # Unveiling Fine Structure and Energy-driven Transition of Photoelectron Kikuchi Diffraction

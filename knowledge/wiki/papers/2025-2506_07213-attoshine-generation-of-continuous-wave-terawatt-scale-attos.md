@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_07213-attoshine-generation-of-continuous-wave-terawatt-scale-attos"
 type: "papers"
 created: "2026-08-29T05:37:50Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.07213-attoshine-generation-of-continuous-wave-terawatt-scale-attos.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # AttoSHINE：SHINE连续波太瓦级阿秒X射线脉冲产生

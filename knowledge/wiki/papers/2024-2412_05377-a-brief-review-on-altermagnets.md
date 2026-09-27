@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2412_05377-a-brief-review-on-altermagnets"
 type: "papers"
 created: "2026-09-26T23:03:11Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2409.10034", "arpes", "交变磁体", "强场超快"]
 source_raw: "2024-2412.05377-a-brief-review-on-altermagnets.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 交变磁体（Altermagnets）简述综述

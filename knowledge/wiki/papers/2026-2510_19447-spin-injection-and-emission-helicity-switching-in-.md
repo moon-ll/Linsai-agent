@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2510_19447-spin-injection-and-emission-helicity-switching-in-"
 type: "papers"
 created: "2026-08-29T17:32:47Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["高次谐波产生"]
 source_raw: "2026-2510.19447-spin-injection-and-emission-helicity-switching-in-.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure

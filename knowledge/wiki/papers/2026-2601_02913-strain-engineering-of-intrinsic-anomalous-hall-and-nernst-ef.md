@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2601_02913-strain-engineering-of-intrinsic-anomalous-hall-and-nernst-ef"
 type: "papers"
 created: "2026-08-29T05:59:30Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter", "2509.21481", "2601.02913", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快"]
 source_raw: "2026-2601.02913-strain-engineering-of-intrinsic-anomalous-hall-and-nernst-ef.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:14Z"
 merged_from: ["wiki/papers/2601.02913.md"]
+
 ---
 
 • # Strain Engineering of Intrinsic Anomalous Hall and Nernst Effects in Altermagnetic MnTe at Realistic Doping Levels

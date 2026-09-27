@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2410_05170-magnetic-and-electric-field-induced-anomalous-hall-currents"
 type: "papers"
 created: "2026-08-29T09:49:10Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2024-2410.05170-magnetic-and-electric-field-induced-anomalous-hall-currents.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 光学激发朗道跃迁诱导的磁场-电场反常霍尔电流

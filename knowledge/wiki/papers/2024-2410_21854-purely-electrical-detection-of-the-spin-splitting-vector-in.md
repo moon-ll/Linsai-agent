@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2410_21854-purely-electrical-detection-of-the-spin-splitting-vector-in"
 type: "papers"
 created: "2026-08-30T04:50:37Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2024-2410.21854-purely-electrical-detection-of-the-spin-splitting-vector-in.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 纯电学读出 p 波磁体自旋劈裂矢量：基于线性与非线性电导率

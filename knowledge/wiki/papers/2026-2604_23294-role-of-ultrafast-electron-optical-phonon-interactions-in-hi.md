@@ -1,4 +1,5 @@
 ---
+
 title: "超快电子-光学声子相互作用在石墨烯高次谐波产生中的作用（论文精读）"
 type: "papers"
 created: "2026-08-16T14:17:20Z"
@@ -7,11 +8,13 @@ tags: ["高次谐波产生", "石墨烯", "电子-声子耦合", "固体HHG", "�
 related: ["2604.23294", "NSFC-强场超快", "半导体布洛赫方程", "强场超快", "相干声子动力学", "瞬态量子相位光学", "退相干与相干性", "高次谐波产生"]
 source_raw: "2026-2604.23294-role-of-ultrafast-electron-optical-phonon-interactions-in-hi.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:34Z"
 merged_from: ["wiki/papers/2604.23294.md"]
+
 ---
 
 # 超快电子-光学声子相互作用在石墨烯高次谐波产生中的作用（论文精读）

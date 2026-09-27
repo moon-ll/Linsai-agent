@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2601_20695-quantum-control-of-hubbard-excitons"
 type: "papers"
 created: "2026-09-25T21:49:47Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "拓扑绝缘体"]
 source_raw: "2026-2601.20695-quantum-control-of-hubbard-excitons.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Quantum control of Hubbard excitons：Floquet 工程实现强关联 Hubbard 激子的量子相干控制

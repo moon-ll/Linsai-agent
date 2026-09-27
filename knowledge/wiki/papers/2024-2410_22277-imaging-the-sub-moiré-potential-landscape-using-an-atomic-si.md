@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2410_22277-imaging-the-sub-moiré-potential-landscape-using-an-atomic-si"
 type: "papers"
 created: "2026-09-27T02:40:14Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2024-2410.22277-imaging-the-sub-moiré-potential-landscape-using-an-atomic-si.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:48Z"
 merged_from: ["wiki/papers/2410.22277.md"]
+
 ---
 
 • # 用原子单电子晶体管成像亚莫尔超晶格势场

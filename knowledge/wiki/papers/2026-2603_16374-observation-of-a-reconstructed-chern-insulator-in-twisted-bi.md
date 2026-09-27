@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_16374-observation-of-a-reconstructed-chern-insulator-in-twisted-bi"
 type: "papers"
 created: "2026-08-29T03:57:02Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2026-2603.16374-observation-of-a-reconstructed-chern-insulator-in-twisted-bi.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 扭曲双层 MoTe₂ 中大角度重构陈绝缘体的实验观测

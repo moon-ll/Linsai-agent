@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_18077-highly-nonlinear-moiré-exciton-and-trion-polaritons"
 type: "papers"
 created: "2026-08-29T07:56:37Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "阿秒条纹相机"]
 source_raw: "2026-2606.18077-highly-nonlinear-moiré-exciton-and-trion-polaritons.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Highly nonlinear Moiré exciton and trion polaritons

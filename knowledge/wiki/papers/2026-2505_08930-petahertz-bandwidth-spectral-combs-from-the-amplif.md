@@ -1,11 +1,14 @@
 ---
+
 title: "2026-2505_08930-petahertz-bandwidth-spectral-combs-from-the-amplif"
 type: "papers"
 created: "2026-08-29T15:51:22Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2026-2505.08930-petahertz-bandwidth-spectral-combs-from-the-amplif.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 # 碰撞等离子体X射线激光的放大自发辐射产生拍赫兹带宽光谱梳

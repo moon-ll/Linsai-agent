@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_20504-hot-but-coherent-doublons-at-infinite-temperature-in-the-hub"
 type: "papers"
 created: "2026-09-27T00:14:14Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2509.20504-hot-but-coherent-doublons-at-infinite-temperature-in-the-hub.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Hot but Coherent: 无穷温度 Hubbard 链上的相干 Doublon

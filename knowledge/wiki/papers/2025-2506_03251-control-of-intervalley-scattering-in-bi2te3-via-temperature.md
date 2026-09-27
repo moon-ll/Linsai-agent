@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_03251-control-of-intervalley-scattering-in-bi2te3-via-temperature"
 type: "papers"
 created: "2026-09-26T12:08:26Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "拓扑绝缘体"]
 source_raw: "2025-2506.03251-control-of-intervalley-scattering-in-bi2te3-via-temperature.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 温度依赖能带重整化调控 Bi₂Te₃ 中的谷间散射（TR-ARPES 研究）

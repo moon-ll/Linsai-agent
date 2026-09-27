@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_13114-orthogonal-attosecond-control-of-solid-state-harmonics-by-op"
 type: "papers"
 created: "2026-08-29T08:41:56Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2511.13114", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.13114-orthogonal-attosecond-control-of-solid-state-harmonics-by-op.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 正交阿秒控制固态谐波：光学波形与量子几何工程

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant"
 type: "papers"
 created: "2026-08-29T02:51:52Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2602.19734", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2602.19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:18Z"
 merged_from: ["wiki/papers/2602.19734.md"]
+
 ---
 
 • # Twist-induced altermagnetism in a metallic van der Waals antiferromagnet

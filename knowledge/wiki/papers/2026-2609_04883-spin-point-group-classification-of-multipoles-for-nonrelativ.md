@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2609_04883-spin-point-group-classification-of-multipoles-for-nonrelativ"
 type: "papers"
 created: "2026-09-25T18:10:12Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "交变磁体", "强场超快"]
 source_raw: "2026-2609.04883-spin-point-group-classification-of-multipoles-for-nonrelativ.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 自旋点群下的多极矩完整分类：非相对论共线磁体的对称性语言（Ogawa & Hayami, arXiv:2609.04883）

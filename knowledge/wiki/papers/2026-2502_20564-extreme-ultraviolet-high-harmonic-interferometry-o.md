@@ -1,4 +1,5 @@
 ---
+
 title: "XUV 高次谐波干涉测量固体中激发诱导的带隙动力学 — 论文精读笔记"
 type: "papers"
 created: "2026-08-15T19:32:01Z"
@@ -7,11 +8,13 @@ tags: ["固体HHG", "XUV干涉测量", "瞬态带隙", "谐波相位", "阿秒�
 related: ["2408.03105", "2602.16454", "2608.16020", "Edge states and quantum optical high-harmonic generation from topological insulators", "Extreme Ultraviolet High-Harmonic Interferometry of Excitation-Induced Bandgap Dynamics in Solids", "RABBITT", "arpes", "petahertz 载流子动力学", "光波形控制", "固体高次谐波", "固体高次谐波产生", "有限动量电子位置理论", "波形控制", "泵浦探测光谱", "瞬态能带重构", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "超越局域 Berry 几何：第一性原理有限动量电子位置理论", "阿秒相位测量", "高次谐波产生"]
 source_raw: "2026-2502.20564-extreme-ultraviolet-high-harmonic-interferometry-o.md"
 growth_stage: "mature"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:28Z"
 merged_from: ["wiki/papers/2502.20564.md"]
+
 ---
 
 # Extreme Ultraviolet High-Harmonic Interferometry of Excitation-Induced Bandgap Dynamics in Solids（arXiv 2502.20564）

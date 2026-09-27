@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_05230-tensor-network-method-for-real-space-topology-in-quasicrysta"
 type: "papers"
 created: "2026-09-25T19:14:53Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2503.04373", "Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites", "Tensor network method for real-space topology in quasicrystal Chern mosaics", "general-moire-strong-field-probe-20260726"]
 source_raw: "2025-2506.05230-tensor-network-method-for-real-space-topology-in-quasicrysta.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:50Z"
 merged_from: ["wiki/papers/2506.05230.md"]
+
 ---
 
 • # 张量网络方法计算二维准晶与超晶格莫尔体系中的实空间拓扑不变量

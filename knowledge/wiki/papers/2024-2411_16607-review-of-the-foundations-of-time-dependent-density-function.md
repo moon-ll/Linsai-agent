@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2411_16607-review-of-the-foundations-of-time-dependent-density-function"
 type: "papers"
 created: "2026-09-26T14:42:46Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2024-2411.16607-review-of-the-foundations-of-time-dependent-density-function.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Review of the foundations of time-dependent density-functional theory（TDDFT 理论基础批判性综述）

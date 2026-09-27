@@ -1,11 +1,14 @@
 ---
+
 title: "2026-2604_08300-topological-insulators-based-on-p-wave-altermagnets-electric"
 type: "papers"
 created: "2026-09-26T14:31:21Z"
 growth_stage: "seedling"
+has_fulltext: true
 source_raw: "2026-2604.08300-topological-insulators-based-on-p-wave-altermagnets-electric.md"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 纯电学驱动等离激元隧道结的手性发光：单粒子级自旋-轨道角动量锁定的纳米光源

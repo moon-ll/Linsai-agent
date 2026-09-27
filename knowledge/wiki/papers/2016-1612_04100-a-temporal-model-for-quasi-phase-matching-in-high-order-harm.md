@@ -1,4 +1,5 @@
 ---
+
 title: "2016-1612_04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm"
 type: "papers"
 created: "2026-08-29T16:15:09Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["相位匹配"]
 source_raw: "2016-1612.04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 时间域准相位匹配高次谐波生成模型

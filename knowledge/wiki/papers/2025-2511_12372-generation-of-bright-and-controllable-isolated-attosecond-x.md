@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_12372-generation-of-bright-and-controllable-isolated-attosecond-x"
 type: "papers"
 created: "2026-09-27T03:00:56Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Krausz", "arpes", "general-mos2-20260905", "三步模型", "强场超快", "相位匹配"]
 source_raw: "2025-2511.12372-generation-of-bright-and-controllable-isolated-attosecond-x.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:51Z"
 merged_from: ["wiki/papers/2511.12372.md"]
+
 ---
 
 • # 同步中红外+超短紫外双色驱动产生明亮可控孤立阿秒X射线脉冲

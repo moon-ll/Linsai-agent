@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_14745-quantum-monte-carlo-benchmarks-for-solids"
 type: "papers"
 created: "2026-09-27T03:46:46Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2026-2605.14745-quantum-monte-carlo-benchmarks-for-solids.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Functional and Density-Driven Errors in Density Functional Theory: Quantum Monte Carlo Benchmarks for Solids（QMC 固体基准：泛函误差与密度驱动误差的系统分解）

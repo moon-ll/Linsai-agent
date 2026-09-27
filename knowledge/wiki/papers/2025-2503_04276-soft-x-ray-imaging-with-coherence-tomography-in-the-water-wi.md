@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_04276-soft-x-ray-imaging-with-coherence-tomography-in-the-water-wi"
 type: "papers"
 created: "2026-08-29T13:33:52Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2025-2503.04276-soft-x-ray-imaging-with-coherence-tomography-in-the-water-wi.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Soft X-ray imaging with coherence tomography in the water window spectral range using high-harmonic generation

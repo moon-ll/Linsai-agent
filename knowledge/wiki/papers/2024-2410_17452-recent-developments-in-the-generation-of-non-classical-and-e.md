@@ -1,4 +1,5 @@
 ---
+
 title: "强激光-物质相互作用产生非经典与纠缠光态：BSV驱动HHG的最新进展"
 type: "papers"
 created: "2026-08-28T11:33:31Z"
@@ -7,11 +8,13 @@ tags: ["BSV驱动HHG", "非经典光", "量子光强场物理", "压缩态", "�
 related: ["2410.17452", "Corkum", "bright-squeezed-vacuum", "entangled-photon-states", "general-bsv-driven-hhg-quantum-20260726", "high-harmonic-generation", "non-classical-light-generation", "quantum-optical-strong-field-physics", "三步模型", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2410.17452-recent-developments-in-the-generation-of-non-classical-and-e.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.78
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:19Z"
 merged_from: ["wiki/papers/2410.17452.md"]
+
 ---
 
 # 强激光-物质相互作用产生非经典与纠缠光态：BSV驱动HHG的最新进展

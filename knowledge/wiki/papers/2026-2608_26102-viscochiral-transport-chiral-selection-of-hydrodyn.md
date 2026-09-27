@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_26102-viscochiral-transport-chiral-selection-of-hydrodyn"
 type: "papers"
 created: "2026-08-30T08:34:15Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.26102-viscochiral-transport-chiral-selection-of-hydrodyn.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 黏手性输运：Berry 曲率对流体动力学涡旋的手性选择

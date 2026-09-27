@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim"
 type: "papers"
 created: "2026-08-29T11:55:02Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["pump-probe", "交变磁体", "固体高次谐波", "强场超快"]
 source_raw: "2026-2605.00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 通过自旋三维操控实验揭示交变磁体 XMCD 信号的起源

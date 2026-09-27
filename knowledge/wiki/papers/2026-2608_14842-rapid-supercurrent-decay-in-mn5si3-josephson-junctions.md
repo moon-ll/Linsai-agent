@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_14842-rapid-supercurrent-decay-in-mn5si3-josephson-junctions"
 type: "papers"
 created: "2026-08-29T12:23:12Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.14842-rapid-supercurrent-decay-in-mn5si3-josephson-junctions.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Rapid supercurrent decay in Mn5Si3 Josephson junctions

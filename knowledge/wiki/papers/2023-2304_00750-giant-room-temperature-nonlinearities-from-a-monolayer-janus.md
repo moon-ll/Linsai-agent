@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2304_00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus"
 type: "papers"
 created: "2026-08-29T09:37:40Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["Berry曲率", "强场超快", "高次谐波产生"]
 source_raw: "2023-2304.00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 单层Janus拓扑半导体中室温巨非线性效应

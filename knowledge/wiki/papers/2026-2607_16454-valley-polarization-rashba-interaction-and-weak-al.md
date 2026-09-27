@@ -1,4 +1,5 @@
 ---
+
 title: "MnPS₃|WS₂ 反演破缺范德华异质结中的能谷极化、Rashba 相互作用与弱变磁性：论文精读"
 type: "papers"
 created: "2026-08-15T21:25:40Z"
@@ -7,9 +8,11 @@ tags: ["papers", "能谷电子学", "变磁性", "范德华异质结", "Rashba�
 related: ["Berry曲率", "Floquet工程", "MnPS3", "WS2", "general-quantum-geometry-inversion-20260726", "反铁磁超快调控", "强场超快", "瞬态能谷动力学", "量子几何", "高次谐波产生"]
 source_raw: "2026-2607.16454-valley-polarization-rashba-interaction-and-weak-al.md"
 growth_stage: "mature"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # MnPS₃|WS₂ 反演破缺范德华异质结中的能谷极化、Rashba 相互作用与弱变磁性：论文精读

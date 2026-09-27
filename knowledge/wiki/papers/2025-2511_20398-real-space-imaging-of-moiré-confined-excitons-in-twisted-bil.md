@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_20398-real-space-imaging-of-moiré-confined-excitons-in-twisted-bil"
 type: "papers"
 created: "2026-09-25T19:19:18Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["交变磁体"]
 source_raw: "2025-2511.20398-real-space-imaging-of-moiré-confined-excitons-in-twisted-bil.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 实空间成像莫尔限域激子：扭转双层 MoS₂ 的光电流 AFM 研究

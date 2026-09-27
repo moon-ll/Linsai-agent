@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_19022-high-harmonic-generation-from-a-bose-einstein-condensate"
 type: "papers"
 created: "2026-08-29T11:17:29Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["三步模型", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.19022-high-harmonic-generation-from-a-bose-einstein-condensate.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # High harmonic generation from a Bose-Einstein condensate

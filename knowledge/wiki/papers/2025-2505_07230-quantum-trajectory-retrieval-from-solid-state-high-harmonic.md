@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2505_07230-quantum-trajectory-retrieval-from-solid-state-high-harmonic"
 type: "papers"
 created: "2026-08-29T06:04:16Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "瞬态吸收光谱"]
 source_raw: "2025-2505.07230-quantum-trajectory-retrieval-from-solid-state-high-harmonic.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Unraveling Exciton Trap Dynamics and Nonradiative Loss Pathways in Quantum Dots via Atomistic Simulations

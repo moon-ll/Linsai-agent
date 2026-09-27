@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_08764-ultrafast-pulse-retrieval-from-partial-frog-traces-using-imp"
 type: "papers"
 created: "2026-08-29T03:45:13Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2511.08764", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "瞬态吸收光谱", "阿秒条纹相机"]
 source_raw: "2025-2511.08764-ultrafast-pulse-retrieval-from-partial-frog-traces-using-imp.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:06Z"
 merged_from: ["wiki/papers/2511.08764.md"]
+
 ---
 
 • # Ultrafast Pulse Retrieval from Partial FROG Traces Using Implicit Diffusion Models

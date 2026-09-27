@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2404_14411-high-harmonic-tracking-of-ultrafast-electron-dynamics-across"
 type: "papers"
 created: "2026-08-29T05:44:01Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2404.14411", "Berry曲率", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2404.14411-high-harmonic-tracking-of-ultrafast-electron-dynamics-across.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:03Z"
 merged_from: ["wiki/papers/2404.14411.md"]
+
 ---
 
 # High Harmonic Tracking of Ultrafast Electron Dynamics across the Mott to Charge Density Wave Transition

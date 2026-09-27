@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2511_10246-direct-raman-observation-of-the-quantum-metric-in-a-quantum"
 type: "papers"
 created: "2026-09-26T12:39:42Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["pump-probe", "强场超快"]
 source_raw: "2025-2511.10246-direct-raman-observation-of-the-quantum-metric-in-a-quantum.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Direct Raman observation of the quantum metric in a quantum magnet

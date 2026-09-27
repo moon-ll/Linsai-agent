@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter"
 type: "papers"
 created: "2026-09-26T23:17:04Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2509.21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Strain-tunability of the multipolar Berry curvature in altermagnet MnTe

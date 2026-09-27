@@ -1,4 +1,5 @@
 ---
+
 title: "磁性调控单层 WSe₂ 中的 Goos-Hänchen 位移与群延迟时间：论文精读笔记"
 type: "papers"
 created: "2026-08-15T21:33:36Z"
@@ -7,9 +8,11 @@ tags: ["能谷电子学", "Goos-Hänchen位移", "群延迟时间", "WSe₂", "�
 related: ["2D材料超快动力学", "RABBITT", "Wigner时间延迟", "arpes", "general-quantum-geometry-inversion-20260726", "光致规范场", "贝里曲率", "量子几何反演"]
 source_raw: "2026-2607.08315-magnetic-control-of-goos-hänchen-shifts-and-group-.md"
 growth_stage: "mature"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Magnetic control of Goos-Hänchen shifts and group delay time in monolayer WSe₂（arXiv:2607.08315）

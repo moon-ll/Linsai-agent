@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_05254-higher-harmonics-in-mott-hubbard-insulators-as-sensors"
 type: "papers"
 created: "2026-09-25T21:00:12Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["general-quantum-geometry-inversion-20260726", "量子几何反演"]
 source_raw: "2026-2603.05254-higher-harmonics-in-mott-hubbard-insulators-as-sensors.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Mott-Hubbard 绝缘体中的高次谐波作为探测手段（HHG 作为强关联材料传感器）

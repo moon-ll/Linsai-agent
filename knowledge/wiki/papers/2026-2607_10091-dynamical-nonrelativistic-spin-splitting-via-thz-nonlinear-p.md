@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p"
 type: "papers"
 created: "2026-09-26T20:44:31Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2607.10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Dynamical Nonrelativistic Spin Splitting via THz Nonlinear Phononics：THz 非线性声子学对共线反铁磁体非相对论自旋劈裂的超快动态调控

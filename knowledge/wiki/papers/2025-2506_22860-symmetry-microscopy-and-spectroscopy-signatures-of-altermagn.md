@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2506_22860-symmetry-microscopy-and-spectroscopy-signatures-of-altermagn"
 type: "papers"
 created: "2026-09-27T01:09:02Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2506.22860", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2506.22860-symmetry-microscopy-and-spectroscopy-signatures-of-altermagn.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Symmetry, microscopy and spectroscopy signatures of altermagnetism（交变磁性的对称性、显微学与光谱学签名）——深度研究笔记

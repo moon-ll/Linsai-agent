@@ -1,4 +1,5 @@
 ---
+
 title: "2010-1010_2800-delay-in-atomic-photoionization"
 type: "papers"
 created: "2026-08-29T18:03:35Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["阿秒条纹相机"]
 source_raw: "2010-1010.2800-delay-in-atomic-photoionization.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 原子光电离中的时间延迟：Ne 2s/2p 与稀有气体价层电离的 TDSE/RPAE 分析

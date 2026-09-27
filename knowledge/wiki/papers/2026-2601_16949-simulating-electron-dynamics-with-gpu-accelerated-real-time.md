@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2601_16949-simulating-electron-dynamics-with-gpu-accelerated-real-time"
 type: "papers"
 created: "2026-09-26T12:47:01Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.16949-simulating-electron-dynamics-with-gpu-accelerated-real-time.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:54Z"
 merged_from: ["wiki/papers/2601.16949.md"]
+
 ---
 
 • # GPU 加速的实时间 Tamm-Dancoff 近似（RT-TDA）：强场中电子动力学模拟的新工具

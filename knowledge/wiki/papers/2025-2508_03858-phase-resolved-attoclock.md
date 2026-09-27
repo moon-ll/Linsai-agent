@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2508_03858-phase-resolved-attoclock"
 type: "papers"
 created: "2026-09-26T22:36:08Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2508.03858", "强场超快"]
 source_raw: "2025-2508.03858-phase-resolved-attoclock.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # MI9: 面向 Agentic AI 的运行时治理框架（全文蒸馏）

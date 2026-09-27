@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2508_19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend"
 type: "papers"
 created: "2026-08-29T08:19:51Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2508.19020", "general-attosecond-streaking-20260822", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:54Z"
 merged_from: ["wiki/papers/2508.19020.md"]
+
 ---
 
 • # 利用时变轨道角动量对阿秒 X 射线进行时空整形

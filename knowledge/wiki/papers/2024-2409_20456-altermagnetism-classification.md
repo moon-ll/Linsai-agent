@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2409_20456-altermagnetism-classification"
 type: "papers"
 created: "2026-09-26T15:03:33Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["2409.20456", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "固体高次谐波", "强场超快"]
 source_raw: "2024-2409.20456-altermagnetism-classification.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Altermagnetism Classification（交变磁体的分类）

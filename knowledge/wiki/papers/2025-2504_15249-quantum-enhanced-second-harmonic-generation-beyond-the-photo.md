@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_15249-quantum-enhanced-second-harmonic-generation-beyond-the-photo"
 type: "papers"
 created: "2026-08-29T09:23:23Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["general-bsv-driven-hhg-quantum-20260726", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2504.15249-quantum-enhanced-second-harmonic-generation-beyond-the-photo.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Quantum-enhanced second harmonic generation beyond the photon pairs regime

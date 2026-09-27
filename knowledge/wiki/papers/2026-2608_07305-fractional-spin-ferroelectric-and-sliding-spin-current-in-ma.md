@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_07305-fractional-spin-ferroelectric-and-sliding-spin-current-in-ma"
 type: "papers"
 created: "2026-08-29T13:52:36Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["固体高次谐波", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2608.07305-fractional-spin-ferroelectric-and-sliding-spin-current-in-ma.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Fractional Spin Ferroelectric and Sliding Spin Current in Magnetic Sliding Ferroelectrics

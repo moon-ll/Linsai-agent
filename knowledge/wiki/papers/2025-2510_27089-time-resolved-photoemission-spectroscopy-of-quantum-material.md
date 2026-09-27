@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_27089-time-resolved-photoemission-spectroscopy-of-quantum-material"
 type: "papers"
 created: "2026-08-29T05:14:42Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2510.27089", "Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics", "arpes", "general-new-idea-20260822", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2510.27089-time-resolved-photoemission-spectroscopy-of-quantum-material.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:03Z"
 merged_from: ["wiki/papers/2510.27089.md"]
+
 ---
 
 # 时间分辨光电子能谱在量子材料研究中的应用：基于高次谐波产生的技术进展

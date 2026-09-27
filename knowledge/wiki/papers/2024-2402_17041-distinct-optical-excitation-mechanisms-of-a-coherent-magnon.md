@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2402_17041-distinct-optical-excitation-mechanisms-of-a-coherent-magnon"
 type: "papers"
 created: "2026-09-26T23:10:06Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet", "MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2024-2402.17041-distinct-optical-excitation-mechanisms-of-a-coherent-magnon.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:43Z"
 merged_from: ["wiki/papers/2402.17041.md"]
+
 ---
 
 • # NiPS₃ 相干磁振子的两种不同光激发机制：太赫兹发射光谱学证据

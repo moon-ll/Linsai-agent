@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2605_13707-van-der-waals-ferroelectric-waveguides-produce-giant-optical"
 type: "papers"
 created: "2026-08-29T07:54:36Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["固体高次谐波", "强场超快", "高次谐波产生"]
 source_raw: "2026-2605.13707-van-der-waals-ferroelectric-waveguides-produce-giant-optical.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Van der Waals ferroelectric waveguides produce giant optical spin-splitting on sub-micrometer scales

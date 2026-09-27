@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_09378-parameter-dimension-aware-reconstruction-of-hhg-spectra-via"
 type: "papers"
 created: "2026-08-29T10:57:57Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.09378-parameter-dimension-aware-reconstruction-of-hhg-spectra-via.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Scaling laws of Stablecoin Transactions: Evidence from USDT and USDC on the Ethereum blockchain

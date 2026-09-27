@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2601_20272-lattice-mismatch-moire-laser-with-strong-flatband-coupling"
 type: "papers"
 created: "2026-08-29T09:44:48Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2026-2601.20272-lattice-mismatch-moire-laser-with-strong-flatband-coupling.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Lattice-mismatch Moiré laser with strong flatband coupling

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2603_17972-angle-resolved-berry-curvature-via-nonlinear-hall-effect"
 type: "papers"
 created: "2026-09-26T11:52:20Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2603.17972-angle-resolved-berry-curvature-via-nonlinear-hall-effect.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Angle-Resolved Berry Curvature via Nonlinear Hall Effect — 深度研究笔记

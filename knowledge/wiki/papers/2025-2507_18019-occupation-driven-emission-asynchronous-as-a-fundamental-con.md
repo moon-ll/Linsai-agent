@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2507_18019-occupation-driven-emission-asynchronous-as-a-fundamental-con"
 type: "papers"
 created: "2026-08-29T11:13:48Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2507.18019", "Berry曲率", "arpes", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.18019-occupation-driven-emission-asynchronous-as-a-fundamental-con.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:47Z"
 merged_from: ["wiki/papers/2507.18019.md"]
+
 ---
 
 • # Occupation-Driven Emission Asynchrony as a Fundamental Constraint on Solid-State Attosecond Pulses

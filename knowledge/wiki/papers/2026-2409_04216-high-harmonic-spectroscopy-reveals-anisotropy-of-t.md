@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2409_04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t"
 type: "papers"
 created: "2026-08-29T14:41:37Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2409.04216", "2410.15503", "High harmonic spectroscopy reveals anisotropy of the Mott to Charge-Density-Wave phase transition in TiSe$_2$", "arpes", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2409.04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:12Z"
 merged_from: ["wiki/papers/2409.04216.md"]
+
 ---
 
 • # High harmonic spectroscopy reveals anisotropy of the Mott to Charge-Density-Wave phase transition in TiSe$_2$

@@ -1,4 +1,5 @@
 ---
+
 title: "论文精读：飞秒近红外二维异质结构的烧蚀阈值（h-BN 封装石墨烯与 TMD 单层）"
 type: "papers"
 created: "2026-08-16T14:04:47Z"
@@ -7,9 +8,11 @@ tags: ["论文精读", "烧蚀阈值", "二维异质结构", "h-BN封装", "飞�
 related: ["general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探针", "二维材料超快动力学", "强场样品损伤窗口", "量子几何反演", "阿秒器件加工", "高次谐波产生"]
 source_raw: "2026-2608.09312-femtosecond-near-infrared-ablation-thresholds-of-2d-heterost.md"
 growth_stage: "growing"
+has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 飞秒近红外二维异质结构烧蚀阈值：h-BN 封装石墨烯与 TMD 单层（Chen et al., 2026, arXiv:2608.09312）

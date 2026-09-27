@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2606_03497-ferroelectric-tunable-quantum-nonlinearity-of-chiral-bloch-e"
 type: "papers"
 created: "2026-08-29T10:43:26Z"
@@ -7,8 +8,10 @@ tags: []
 related: ["强场超快", "高次谐波产生"]
 source_raw: "2026-2606.03497-ferroelectric-tunable-quantum-nonlinearity-of-chiral-bloch-e.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # 滑移铁电-莫尔量子非线性的双向调控平台

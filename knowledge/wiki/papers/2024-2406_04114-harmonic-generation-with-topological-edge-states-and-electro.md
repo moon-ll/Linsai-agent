@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2406_04114-harmonic-generation-with-topological-edge-states-and-electro"
 type: "papers"
 created: "2026-09-27T03:08:04Z"
@@ -7,10 +8,12 @@ tags: []
 related: ["1902.04120", "dmft", "general-ssh-weyl-20260920", "pump-probe"]
 source_raw: "2024-2406.04114-harmonic-generation-with-topological-edge-states-and-electro.md"
 growth_stage: "seedling"
+has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:46Z"
 merged_from: ["wiki/papers/2406.04114.md"]
+
 ---
 
 • # SSH-Hubbard 链中拓扑边态与电子-电子相互作用下的谐波产生
