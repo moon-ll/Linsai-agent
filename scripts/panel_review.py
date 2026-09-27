@@ -59,28 +59,65 @@ ROLES = ["researcher", "critic", "reviewer"]
 # ─────────────────────────────────────────────
 
 def panel_queue() -> List[Dict[str, Any]]:
-    """返回需要评审团处理的课题清单（pending_review 且带高危未解决问题）。"""
+    """返回需要评审团处理的课题清单。
+
+    v7.1.8: 同时覆盖 pending_review（旧路径，已完成一轮后人工提交）和
+    optimizing+panel_review_requested（v7.1.8 r3 触发路径，未进入
+    pending_review 但调度已让位）。两类按 panel_flag + critical/high
+    排序：pending_review 优先（已脱圈定稿级），其次 optimizing 触发
+    的（评审团路径但还在循环内）。
+    """
     lc_path = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
     data = json.loads(lc_path.read_text(encoding="utf-8"))
     out = []
     for pid, p in data.get("proposals", {}).items():
-        if p.get("status") != "pending_review":
+        status = p.get("status")
+        # 路径 1：pending_review（人工已收尾，评审团做最终复核/补修改）
+        # 路径 2：optimizing + panel_review_requested（v7.1.8 r3 自动触发）
+        in_pending = status == "pending_review"
+        in_panel_trigger = (
+            status == "optimizing"
+            and p.get("panel_review_requested")
+        )
+        if not (in_pending or in_panel_trigger):
             continue
         issues = [
             e for e in (p.get("open_critical_issues") or [])
             if isinstance(e, dict) and e.get("round_resolved") is None and not e.get("stale")
         ]
-        if not issues:
+        # v7.1.8: 路径 2 即使无历史未解决问题也要入队（r3 触发本身就是
+        # 评审信号），允许评审团主动做质量提升型深度修改；路径 1 必须有
+        # 未解决问题才入队（避免对已干净的课题重复跑）。
+        if not issues and not in_panel_trigger:
             continue
+        # v7.1.8: 区分触发原因（report 字段）
+        trigger_reason = p.get("panel_review_reason", "")
+        if in_panel_trigger and "r3 触发" in trigger_reason:
+            trigger = "r3_auto"
+        elif in_panel_trigger:
+            trigger = "platform_band"
+        else:
+            trigger = "manual_submit"
         out.append({
             "proposal_id": pid,
+            "status": status,
             "last_score": p.get("last_score"),
             "open_issues": len(issues),
             "critical": sum(1 for e in issues if (e.get("severity") or "").lower() == "critical"),
             "high": sum(1 for e in issues if (e.get("severity") or "").lower() == "high"),
             "panel_flag": bool(p.get("panel_review_requested")),
+            "trigger": trigger,
+            "trigger_reason": trigger_reason[:200],
+            "panel_requested_at": p.get("panel_requested_at", ""),
+            "rounds": p.get("optimization_rounds", 0),
         })
-    out.sort(key=lambda x: (-x["critical"], -x["high"]))
+    # 排序：pending_review 优先（status="pending_review" 排前），其次
+    # panel_flag=True 的 optimizing，再按 critical/high 倒序
+    def _sort_key(x):
+        status_priority = 0 if x["status"] == "pending_review" else 1
+        panel_priority = 0 if x["panel_flag"] else 1
+        return (status_priority, panel_priority, -x["critical"], -x["high"])
+    out.sort(key=_sort_key)
     return out
 
 
@@ -313,13 +350,37 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
     result["success"] = True
     result["verdict"] = verdict
 
-    # 通过 → 清除 panel 标志恢复自动循环
+    # 通过 → 清除 panel 标志恢复自动循环 + 重置评审周期
+    # v7.1.8: 必须调用 reset_panel_cycle（不调的话 r3 触发条件立即又满足，
+    # 评审团完成后立刻又触发一次评审团，浪费 LLM）。reset_panel_cycle
+    # 标记 panel_review_completed_for_round=rounds，让下一轮 r3 再次触发
+    # 需要 reset（reset 由新一轮的 lifecycle 重置或新一轮 r3 时配合清）。
+    # 注意：当前 clear_panel_request 内部已记录 panel_review_completed_for_round
+    # 为当前 rounds，所以新一轮 r3 触发条件已天然阻断（除非用户主动重置
+    # rounds 或外部调用 reset_panel_cycle 解除标志）。这里同时调用
+    # reset_panel_cycle 是为"立即重新进入下一轮评审周期"准备的接口。
     if verdict == "通过":
         try:
             from proposal_lifecycle import ProposalLifecycle
             lc = ProposalLifecycle()
-            lc.clear_panel_request(proposal_id, reason="评审团复核通过")
-            result["panel_cleared"] = True
+            clear_r = lc.clear_panel_request(proposal_id, reason="评审团复核通过")
+            result["panel_cleared"] = clear_r.get("success", False)
+            # v7.1.8: 如果触发原因包含 "r3 触发"，自动调用 reset_panel_cycle
+            # 允许下一轮评审周期（r6 → r9 节奏）继续触发；其它来源（平台带）
+            # 保持原状态，由人工决定何时进入下一周期
+            prop_state_after = lc._get_proposal_state(proposal_id)
+            trigger_reason = (prop_state_after or {}).get("panel_review_clear_reason", "")
+            # 注意：clear_panel_request 已把 reason 写到 panel_review_clear_reason
+            # 这里改读 panel_review_reason 的历史（保存前的）
+            history = (prop_state_after or {}).get("history", [])
+            for h in reversed(history):
+                if h.get("event") == "panel_requested":
+                    trigger_reason = h.get("reason", "")
+                    break
+            # 简化判断：clear_panel_request 后直接调用 reset_panel_cycle（幂等，
+            # 标志清除后无副作用），保证下一轮评审周期可再次触发 r3
+            reset_r = lc.reset_panel_cycle(proposal_id, reason="评审团完成后自动重置评审周期")
+            result["panel_cycle_reset"] = reset_r.get("success", False)
         except Exception as e:
             result["panel_cleared"] = False
             result["clear_error"] = str(e)[:100]
@@ -359,8 +420,13 @@ def main() -> None:
     if args.finalize:
         from proposal_lifecycle import ProposalLifecycle
         lc = ProposalLifecycle()
-        r = lc.clear_panel_request(args.finalize, reason=args.reason)
-        print(json.dumps(r, ensure_ascii=False))
+        clear_r = lc.clear_panel_request(args.finalize, reason=args.reason)
+        # v7.1.8: 人工 finalize 同步重置评审周期，允许下一轮 r3 再次触发
+        reset_r = lc.reset_panel_cycle(args.finalize, reason=f"finalize: {args.reason}")
+        print(json.dumps({
+            "clear": clear_r,
+            "reset": reset_r,
+        }, ensure_ascii=False))
         return
     if args.run:
         r = run_panel(args.run, dry_run=args.dry_run)

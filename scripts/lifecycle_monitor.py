@@ -73,6 +73,10 @@ ALERT_CACHE_PATH = PROJECT_ROOT / "memory" / "monitor-alert-cache.json"
 # 系统看板路径
 KANBAN_PATH = PROJECT_ROOT / "memory" / "system-kanban.json"
 
+# v7.1.8: r1 启动失败告警缓存路径——micro_scheduler 每个 tick 写入，
+# lifecycle_monitor 每小时读取并经飞书链路发送。
+R1_START_ALERT_PATH = PROJECT_ROOT / "memory" / "r1-start-alerts.json"
+
 # 告警去重窗口（秒）。v6.9.68: 4h→24h——实测同批卡死 job 每 4h 复读一次，
 # 7 天 90 条通知 90% 是重复（真实需人工的仅 2 类）；24h 冷却 + 夜间静默
 # 把通知压缩为"每日至多一轮、只在工作时段"
@@ -937,6 +941,64 @@ def _run_human_queue_step() -> Optional[Dict[str, Any]]:
         return None
 
 
+def _check_r1_start_failures() -> List[Dict[str, Any]]:
+    """v7.1.8: 读取 micro_scheduler 写入的 r1-start-alerts 缓存并转换为
+    monitor 异常条目。micro_scheduler 每 tick 已做去重（6h dedup），
+    monitor 端走标准的 24h dedup + 夜间静默 + 飞书链路。
+
+    返回 anomaly 列表（每个待发送告警一条），告警内容包含课题 ID、
+    elapsed_hours、jobs_pending，便于人工判断启动失败根因。
+    """
+    anomalies: List[Dict[str, Any]] = []
+    if not R1_START_ALERT_PATH.exists():
+        return anomalies
+    try:
+        cache = load_json(R1_START_ALERT_PATH, default={"alerts": {}})
+    except Exception as e:
+        if _log:
+            _log.debug(f"[r1-start] 读告警缓存失败: {e}")
+        return anomalies
+
+    alerts = cache.get("alerts", {})
+    if not alerts:
+        return anomalies
+
+    # 只把"最新发送时间 ≤ dedup 窗口"的告警再推一次（让 lifecycle_monitor
+    # 的 _should_notify 控制节奏）。micro_scheduler 6h dedup + monitor 24h
+    # dedup 双重去重，正常情况同课题每天最多 1 次告警。
+    from datetime import timezone
+    now_dt = datetime.now(timezone.utc)
+    DEDUP_HOURS = 6  # 与 micro_scheduler R1_START_ALERT_DEDUP_HOURS 对齐
+    for pid, info in alerts.items():
+        last_sent = info.get("last_sent", "")
+        if last_sent:
+            try:
+                last_dt = datetime.fromisoformat(last_sent.replace("Z", "+00:00"))
+                if (now_dt - last_dt).total_seconds() > DEDUP_HOURS * 3600:
+                    # 超过 dedup 窗口的不再推送（micro_scheduler 会在下次
+                    # tick 重新写入 fresh last_sent）
+                    continue
+            except Exception:
+                pass
+
+        elapsed = info.get("elapsed_hours", 0)
+        jobs_pending = info.get("jobs_pending", 0)
+        jobs_total = info.get("jobs_total", 0)
+        last_score = info.get("last_score", 0.0)
+        anomalies.append({
+            "type": "r1_start_failure",
+            "proposal_id": pid,
+            "job_id": "r1_startup",
+            "message": (
+                f"r1 启动失败：{pid[:40]} 进入 optimizing 已 {elapsed:.1f}h，"
+                f"jobs {jobs_pending}/{jobs_total} 全部 pending，"
+                f"0 推进（last_score={last_score:.2f}）"
+            ),
+        })
+
+    return anomalies
+
+
 def run_monitor(dry_run: bool = False) -> Dict[str, Any]:
     """执行一次监控周期。
 
@@ -999,6 +1061,11 @@ def run_monitor(dry_run: bool = False) -> Dict[str, Any]:
 
     # 3.6 v6.9.0 R2: 负反馈告警冷却自愈（自愈信息以告警形式留痕）
     healed_items = _auto_heal_negative_feedback()
+
+    # v7.1.8: r1 启动失败告警——读取 micro_scheduler 写入的 r1-start-alerts
+    # 缓存（6h dedup），转 anomaly 走标准飞书链路
+    r1_anomalies = _check_r1_start_failures()
+    anomalies.extend(r1_anomalies)
     for h in healed_items:
         anomalies.append(
             {

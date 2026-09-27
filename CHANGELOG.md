@@ -1,5 +1,86 @@
 # 变更记录
 
+## v7.1.9 - 2026-09-27 评审团脚本改造 + r1 启动失败飞书告警通路打通
+
+用户裁决："完成后续评审团校本改造"（v7.1.8 待办收尾）
+
+### 改动原因
+
+v7.1.8 改了 completion.py/cron.py/micro_scheduler.py 加 r3 触发、
+clear/reset_panel_request 和 r1 启动失败检测，但下游消费方（评审团
+脚本 + 告警通路）未联动：
+1. panel_review.panel_queue() 只查 pending_review——r3 触发的
+   optimizing+panel_review_requested 课题被漏掉；
+2. panel_review run_panel 通过 → 仅 clear_panel_request，不调
+   reset_panel_cycle——下一轮评审周期无法自动流转；
+3. micro_scheduler._check_r1_start_failures 写入 r1-start-alerts.json
+   后，lifecycle_monitor 不读，飞书链路打不通。
+
+### 核心改动
+
+**1. panel_review.panel_queue() 支持双路径（panel_review.py）**
+
+- 旧：仅查 pending_review + open_critical_issues
+- 新：覆盖两条路径：
+  - pending_review + open_critical_issues（旧路径，人工已收尾）
+  - optimizing + panel_review_requested（v7.1.8 r3 自动触发路径，
+    允许无历史未解决问题入队，由评审团做质量提升型深度修改）
+- 每条带 `trigger` 字段（r3_auto / platform_band / manual_submit）、
+  `trigger_reason` / `panel_requested_at` / `rounds`
+- 排序：pending_review 优先于 optimizing+r3，按 panel_flag + critical/high 倒序
+
+**2. panel_review 完成后自动重置评审周期（panel_review.py）**
+
+- run_panel() 复核通过分支：clear_panel_request 后自动调用
+  reset_panel_cycle（v7.1.8 新增接口），允许下一轮评审周期（r6→r9
+  节奏）继续触发
+- --finalize CLI：clear_panel_request + reset_panel_cycle 双调用，
+  输出 JSON 含 clear/reset 两段
+- 实际效果：评审团完成 → 标志清除 + 周期重置 → r3 自动流转 → 不需
+  人工重新触发，r3/r6/r9 三轮评审节奏自然形成
+
+**3. r1 启动失败飞书告警通路（lifecycle_monitor.py）**
+
+- 新增 `_check_r1_start_failures()`：读取 `memory/r1-start-alerts.json`
+  缓存（micro_scheduler 每 tick 写入），按 6h dedup 窗口过滤，
+  转 anomaly 条目
+- run_monitor 接入：`_check_r1_start_failures` 输出加进 anomalies
+  列表，复用既有飞书链路（24h dedup + 夜间静默 + 通知去重）
+- anomaly 消息含 elapsed_hours / jobs_pending / jobs_total / last_score，
+  便于人工判断启动失败根因
+- 异常 JSON 输入不抛错（防御）
+
+### 验证
+
+- `test_panel_review_v718`：30+ 通过（新增）—— 覆盖：
+  - panel_queue 双路径入队（A/B/C/D/E/F 6 场景）
+  - reset_panel_cycle 接口语义（清除标志 + 记录原因）
+  - _check_r1_start_failures 4 场景（无文件/新鲜/超窗口/异常输入）
+  - 源码锚点（r3_auto 识别、--finalize 调 reset_panel_cycle 等）
+- `test_panel_review_request`：41/41 通过
+- `test_micro_scheduler_rotation`：28/28 通过
+- `test_monitor_quiet_hours` / `test_monitor_cron_stale`：全绿
+- panel_review --self-check：通过
+- py_compile 全部通过
+
+### 预期效果
+
+| 场景 | v7.1.8 前 | v7.1.9 后 |
+|---|---|---|
+| r3 触发后无评审团处理 | panel_queue 漏掉 | panel_queue 自动入队 |
+| 评审团完成后下一轮无机制重置 | 手动再触发 | reset_panel_cycle 自动 |
+| r1 启动失败无可见告警 | 静默挂 24h+ | 飞书 6h 内通知 |
+| 看板只显示旧 pending_review | 漏掉 optimizing+r3 | 混合排序展示 |
+
+### 待办（v7.1.9 后续）
+
+- 评审团 --run 时检测 trigger 字段，r3_auto 走快速路径（无历史未
+  解决问题时跳过"逐条核对"，直接做质量提升型深度修改）
+- review_dossier 自动生成器：r3 触发后立即写入 proposal_id 对应的
+  review_dossier.md，便于人工快速采纳
+- 一周后回看 r3 触发 → 评审团 → reset_panel_cycle → r6 触发的
+  闭环节奏是否正常
+
 ## v7.1.8 - 2026-09-27 r3 强制评审团触发 + 新课题优先窗口 + r1 启动失败告警
 
 用户裁决："按组合 A+C 方案执行，先修复 r1 启动失败并强制 r3 触发评审团"
