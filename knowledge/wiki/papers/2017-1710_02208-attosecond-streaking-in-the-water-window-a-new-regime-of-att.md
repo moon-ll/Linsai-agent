@@ -247,3 +247,31 @@ merged_from: ["wiki/papers/1710.02208.md"]
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：水窗区阿秒条纹表征（Attosecond Streaking + FROGCRAB 重建）
+
+**原理**：用中红外 sub-2-cycle CEP 稳定激光驱动 Ne 气体 HHG 产生水窗区孤立 SXR 阿秒脉冲，同一激光的低频分量作条纹场与 SXR 脉冲同步作用于探测气体（Kr），飞行时间谱仪记录不同延迟下的光电子能谱二维条纹图，再由 FROGCRAB 算法反演重建阿秒脉冲的时域宽度与 attochirp。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动波长 | 1850 nm | 光源系统表（OPA idler, 45 fs） |
+| 驱动脉冲 | 0.4 mJ, 12 fs, CEP stable, sub-2-cycle | 光源系统表（hollow-core fiber + bulk compression 后） |
+| HHG 强度 | 4.3×10^14 W/cm² | HHG 与条纹测量表 |
+| HHG 靶 | 3 bar Ne, <1 mm 相互作用区, 焦点 54 µm | HHG 与条纹测量表 |
+| SXR 通量 | 5.6×10^5 photons/s（284-350 eV on target） | HHG 与条纹测量表 |
+| 条纹场强度 | 3.2×10^11 W/cm² | HHG 与条纹测量表 |
+| ToF 谱仪 | Stefan Kaasdorf ETF10, 461 mm drift tube, E/ΔE=50 | HHG 与条纹测量表 |
+| 采集时间 | 10 hours（300 counts/s） | HHG 与条纹测量表 |
+| FROGCRAB 采样参数 | δE=0.34 eV, δτ=5.9 as, N=2048, Δτ=12 fs, ΔE=700 eV | 表征算法节 |
+| 条纹位移 | ~50 eV | 主要发现 5 |
+| 重建脉冲宽度上限 | 322 as | 主要发现 2（FROGCRAB 重建） |
+| 超宽带重建所需条纹场强度 | 10^12 W/cm²（100 eV 带宽下两算法成功重建；10^11 W/cm² 时失效） | 模拟与算法验证核心发现 |
+| attochirp 统计分辨阈值 | 2500 as² 几乎无法分辨，5000 as² 可明确辨别 | 信噪比分析 |
+
+**适用边界**：带宽 >60 eV 且条纹场 10^11 W/cm² 时 FROGCRAB/LSGPA 均失效，需条纹位移与带宽量级相当（~10^12 W/cm²）；CMA 在超宽带下逼近极限；>200 eV 的 attochirp 补偿用传统材料方案（Zr/Al/Ne）不可行。
+**代表作**：Cousin et al., 2017, Physical Review X 7, 041030 (arXiv:1710.02208)
+*方法卡回补 2026-09-27*

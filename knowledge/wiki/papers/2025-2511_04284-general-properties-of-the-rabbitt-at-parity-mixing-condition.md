@@ -186,3 +186,4 @@ merged_from: ["wiki/papers/2511.04284.md"]
 - [[VMI]]
 - [[general-attosecond-streaking-20260822]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

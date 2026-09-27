@@ -222,3 +222,4 @@ Gap: 强场半经典计算的核心瓶颈是 SFA（强场近似）/ KFR 鞍点�
 - [[三步模型]]
 - [[物理信息神经网络（PINN）]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

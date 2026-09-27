@@ -132,3 +132,4 @@ merged_from: ["wiki/papers/2510.17949.md"]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

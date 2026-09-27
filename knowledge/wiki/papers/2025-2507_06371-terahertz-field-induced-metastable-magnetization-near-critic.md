@@ -2,13 +2,15 @@
 title: "2025-2507_06371-terahertz-field-induced-metastable-magnetization-near-critic"
 type: "papers"
 created: "2026-09-25T21:26:09Z"
-updated: "2026-09-26T04:58:52Z"
+updated: "2026-09-27T01:00:50Z"
 tags: []
-related: ["MnPS3", "交变磁体", "强场超快"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2507.06371-terahertz-field-induced-metastable-magnetization-near-critic.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T01:00:50Z"
+merged_from: ["wiki/papers/2507.06371.md"]
 ---
 
 • # 太赫兹场诱导 FePS₃ 临界区亚稳磁化
@@ -92,10 +94,90 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Terahertz field-induced metastable magnetization near criticality in FePS3」
+
+## 阅读笔记
+
+### general-berry-mnps3-rashba-20260816
+
+我已经收集了论文的核心信息。这篇是 Nature 636 (2024) 609-614 的已发表论文（DOI: 10.1038/s41586-024-08226-x），即 MIT 团队 Batyr Ilyas, Tianchuang Luo, Alexander von Hoegen 等人的工作。下面整理为结构化笔记。
+
+---
+
+# 论文深度阅读笔记
+
+**arXiv ID:** 2507.06371
+**期刊:** Nature 636, 609-614 (2024) | DOI: 10.1038/s41586-024-08226-x
+**标题:** Terahertz field-induced metastable magnetization near criticality in FePS3
+**作者:** Batyr Ilyas, Tianchuang Luo, Alexander von Hoegen, Emil Viñas Boström, Zhuquan Zhang, Jaena Park, Junghyun Kim, Je-Geun Park, Keith A. Nelson, Angel Rubio, Nuh Gedik (MIT / MPSD / Flatiron / Seoul National University)
+**类别:** cond-mat.mtrl-sci（交叉 physics.optics）
+**长度:** 33 页, 4 figures
+
+---
+
+## 研究问题（Research Question）
+
+论文的核心问题是：**能否在层状范德华反铁磁体 FePS₃ 中，通过太赫兹（THz）光场的非热驱动，将原本反铁磁（AFM）的基态诱导到一个具有有限磁化强度的亚稳态，并使其寿命远超常规的超快时间尺度（达到毫秒量级）？**
+
+更具体的科学问题包括：(1) 单一特定声子模式的相干位移能否有效调制磁交换耦合，从而在奈尔温度（T_N）附近产生具有有限磁化强度的非平衡基态？(2) 反铁磁序的临界涨落（即接近 T_N 时序参量的增强涨落）是否能够放大并稳定这一光致亚稳磁化态？作者的中心论点是：在反铁磁相变临界点附近，光致亚稳相既具有增强的磁化幅值，又具有异常长的寿命（>2.5 ms），这是临界涨落放大非线性响应的直接体现。
+
+## 研究背景（Background）
+
+研究背景建立在"光致相（photo-induced phase）"这一凝聚态前沿领域之上：在超导、铁电、磁性、电荷密度波等体系中已观察到光致新相，但大多数光致相在光关闭后会在超快时间尺度（皮秒到纳秒）内弛豫回平衡态，这严重限制了实际应用。本文的科学动机正是突破这一寿命瓶颈。
+
+材料背景聚焦于 MPS₃（M = Fe, Ni, Mn）家族——一类蜂窝格子范德华反铁磁体，其反铁磁序可稳定到原子层极限。选择 FePS₃ 的两个关键物理依据：(1) Fe²⁺ 离子由于未淬灭的轨道矩，存在显著的单离子各向异性（来自自旋-轨道耦合）；(2) FePS₃ 具有特别强的自旋-晶格相互作用，表现为低能磁振子与声子模式的强杂化（magnon-phonon hybridization），这已被 magneto-Raman 实验证实。
+
+前人工作中已用 THz 驱动观察到 FePS₃ 中 4.8 THz 红外活性声子，并通过应变工程诱导出反铁磁-铁磁转变。但本文与这些"高于带隙（above-gap）光激发"工作有本质不同——THz 光子能量（<25 meV）远小于带隙（~1.6 eV），多光子吸收被抑制 2-3 个数量级，因此是真正的非热驱动路径。
+
+## 研究方法（Methods）
+
+本文采用**实验 + 多尺度理论计算**的协同路线：
+
+**实验方面：** 用强场单周期 THz 脉冲泵浦 FePS₃ 样品（THz 焦点尺寸 180±10 μm FWHM），然后用 magneto-optical（磁光）探针测量时间分辨磁化响应。THz 场的磁场分量直接驱动磁振子模式（线性依赖关系表明是直接磁激发而非热效应），并通过监测磁圆二色性变化提取磁化强度 Δη(t) 的时间演化。通过对比"时间零点前"与"时间零点后"的信号比值拟合出 τ_decay。
+
+**理论方面：** 采用三层次理论框架：(1) 第一性原理计算（DFT+U）描述 3.27 THz 特定声子模式（Ω₂）的位移模式及其对 Fe-Fe 交换耦合 J 的调制；(2) 经典蒙特卡洛模拟（基于 Heisenberg 自旋哈密顿量 H_m-ph = gLMQ₂）求解有限温度下的平衡磁化；(3) 随机 Ginzburg-Landau 方程（stochastic GL）和确定性 GL 解析解共同描述接近 T_N 时序参量的临界涨落行为。从粗粒化理论（coarse-grained theory）中证明只有 Ω₂ = 3.27 THz 声子模式能通过 L·Q₂ 形式的耦合产生有限磁化。
+
+## 主要发现与核心结论（Main Results）
+
+**核心定量发现：**
+
+1. **THz 诱导亚稳磁化寿命超过 2.5 毫秒**——比典型光致相寿命（皮秒-纳秒）长 6-9 个数量级，是该类非热光致磁相的最长记录之一。
+
+2. **温度依赖性呈现临界增强：** 随着温度接近 T_N，亚稳态的磁化幅值 Δη 和寿命 τ_decay 均呈现临界发散行为（critical divergence），拟合为 M(t) ∝ (T_N - T)^(-α) 的幂律形式。这一现象强烈支持"临界涨落放大"机制。
+
+3. **关键声子模式：Ω₂ = 3.27 THz**——从粗粒化理论对所有声子模式的扫描中发现只有该模式通过 H_m-ph = gLMQ₂ 形式的耦合能产生有限磁化。该模式的位移 Q₂ 的符号与轨道序参量 L 的符号绑定，使得 Q₂·L 的乘积只由材料本征参数决定，从而解释了 THz 驱动的高效性。
+
+4. **机制图景：** THz 磁分量直接线性激发磁振子；THz 电场驱动 3.27 THz 声子位移 → 调制交换耦合 J → 在 T_N 附近产生有利于"有限磁化基态"的新自由能极小 → 临界涨落放大该极小值的捕获效率和稳定时间。
+
+5. **定性发现：** THz 驱动与之前高于带隙的光激发工作有本质区别——多光子吸收被 1.6 eV vs <25 meV 的能量失配抑制 2-3 个数量级，因此这是真正的非热路径操控磁基态。
+
+## 潜在研究方向（Future Directions）
+
+**研究局限性与注意事项：**
+
+1. **单一材料验证：** 结论在 FePS₃ 上得到验证，但 H_m-ph = gLMQ₂ 这种动态调制交换耦合的机制是否在其他 MPS₃ 家族成员（NiPS₃, MnPS₃）或其他具有强自旋-声子杂化的层状磁体中普适，仍未明确。本文指出该机制"可推广"到其他强自旋-声子耦合材料，但缺乏跨材料验证。
+
+2. **THz 场强的标定与可重复性：** THz 焦点尺寸和场强对实验结果影响显著，但 180 μm 焦点下样品均匀性、可能的热效应（尽管已通过与 above-gap 实验对比排除主要热贡献，但局部光热无法完全忽略）等细节需要更多实验复现。
+
+3. **未解决的开放问题：**
+   - 临界点附近的毫秒级寿命上限在哪里？是否存在类似的动力学瓶颈？
+   - 亚稳磁化态的空间分布（是否均匀，还是形成畴结构）？
+   - 该机制能否应用于更快的 THz 脉冲（如周期量级）以及更高谐波阶次的相干控制？
+   - 该亚稳态与"光致隐藏量子态（hidden quantum states）"之间是否存在更系统的联系？
+   - 在 T_N 以下的整个温度范围内，临界发散的具体指数 α 与 Heisenberg 模型的普适类关系如何？
+
+4. **应用前景：** 论文建立了"临界点附近序参量涨落增强区"作为寻找亚稳隐藏量子态的新搜索策略，这一原则性思路可推广到其他相变附近的量子材料（如电荷密度波、超导、铁电）的非热光控研究。
+
+---
+
+**核心引用价值（与课题 general-berry-mnps3-rashba-20260816 的关联）：** 该工作直接涉及 MPS₃ 家族的反铁磁-铁磁切换、THz 相干声子驱动、自旋-声子耦合调制交换耦合等机制，与课题中关于 MnPS₃/NiPS₃ 自旋分裂探测、磁性序参量超快读取、THz 驱动磁相变等子方向高度相关。FePS₃ 中验证的"特定声子模式 → 交换耦合调制 → 临界涨落放大亚稳磁化"路径，可作为 MnPS₃/NiPS₃ 体系超快磁性调控的对比参考。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

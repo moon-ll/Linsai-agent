@@ -110,6 +110,9 @@ class MonitorCronStaleTests(TestSuite):
                 "lc-daily-sync": "0 23 * * *",  # v6.9.5 新增，纳入拓扑清单
                 "lc-kb-distill-sunday": "0 20 * * 0",  # v6.9.99（T2）
                 "lc-daily-backup": "0 13 * * *",  # v6.9.54 新增，纳入拓扑清单
+                # v7.0.6 方法学升级：方法卡回补双时段（manifest 同步补录）
+                "lc-kb-methods-backfill-am": "5 13 * * *",
+                "lc-kb-methods-backfill-pm": "55 18 * * *",
                 "lc-weekend-summary": "0 22 * * 0",  # v6.9.99（T2）
                 WEEKEND_INPUT_CRON_NAME: DEFAULT_WEEKEND_INPUT_SCHEDULE,
             }

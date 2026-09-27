@@ -114,3 +114,33 @@ $$\mathbf{p}_f(\tau)\approx\mathbf{p}_0-\alpha\cdot\mathbf{A}_{IR}(\tau+t_S)$$
 
 - [[pump-probe]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒条纹时间分辨光发射（TDSE + CTMC 联合模拟）
+
+**原理**：用阿秒 XUV 脉冲电离原子、少周期 IR 脉冲作探针，电子最终动量携带发射时刻的矢量势信息，将时间信息映射到能量轴（streaking spectrogram）。通过对 spectrogram 一阶矩拟合解析矢量势提取时间偏移 t_S，从而提取 EWS 时间延迟矩阵的谱相位信息（t_EWS = dφ/dE）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| XUV 光子能量 | ≈100 eV | TDSE 模拟的 XUV 场参数 |
+| XUV 强度上限 | ≲10^13 W/cm²（微扰 regime） | TDSE 模拟的 XUV 场参数 |
+| IR 光子能量 | ≈1.5 eV | TDSE 模拟的 IR 场参数 |
+| IR 强度范围 | ≈10^10–10^12 W/cm²（非微扰，低于隧穿阈值） | TDSE 与 CTMC 扫描的强度范围 |
+| CTMC 轨迹数 | 10^7 条，变步长 Runge-Kutta 传播，微正则系综采样 | CTMC 模拟设置 |
+| XUV 电离能量分布 | FWHM = 4 eV 的 Gaussian 分布 | CTMC 初始条件采样 |
+| H(1s) 时间偏移 | t_S = -6.9 as | 完整 TDSE 计算 |
+| He⁺(1s) 时间偏移 | t_S = -37.1 as | 完整 TDSE 计算 |
+| H 与 He⁺ 相对延迟 | Δt_S = 30.2 as | 完整 TDSE 计算 |
+| 2p 内亚态条纹相位偏移 | Δt_S ≈ 15 as（m=0 vs m=1） | 受限 TDSE（restricted ionization model） |
+| 2s 相对 2p₀ 偏移 | Δt_S ≈ 10–20 as | 受限 TDSE |
+| CTMC-TDSE 吻合能量范围 | 20–120 eV | 出口通道 Coulomb-IR 耦合验证 |
+| 短程势 t_S 与 t_EWS 吻合能量下限 | 电子能量 ≳15 eV | Yukawa 势下 EWS 可提取性分析 |
+| He⁺ 2p 相对 2s 延迟 | Δt_S ≈ 20 as（80 eV vs 55 eV 电子） | 与 Schultze et al. Ne 实验比较 |
+| 短程微扰参数 | V₀ = ±0.1 a.u.，d = 0.33 a.u.，高斯形 δV(r) = V₀·e^{-(r-r₀)²/d²} | Coulomb 势叠加短程微扰的灵敏度分析 |
+
+**适用边界**：Coulomb 长程势下条纹时间偏移与 EWS 延迟符号相反、EWS 延迟被 IR 畸变掩盖，不能直接提取；仅短程势（电子能量 ≳15 eV）且排除入口/出口通道 IR 畸变后才可提取 t_EWS；方法限单电子（独立粒子）框架，多电子关联未涵盖。
+**代表作**：Nagele et al., 2011 (arXiv:1102.1461, J. Phys. B)
+*方法卡回补 2026-09-27*

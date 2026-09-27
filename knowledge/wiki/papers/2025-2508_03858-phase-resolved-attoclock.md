@@ -1,82 +1,80 @@
 ---
 title: "2025-2508_03858-phase-resolved-attoclock"
 type: "papers"
-created: "2026-09-26T13:41:04Z"
+created: "2026-09-26T22:36:08Z"
 growth_stage: "seedling"
 source_raw: "2025-2508.03858-phase-resolved-attoclock.md"
 digest_level: "fulltext"
 related: []
 ---
 
-• # MI9: 智能体 AI 的集成运行时治理框架（arXiv:2508.03858）
+• # MI9: 面向 Agentic AI 的运行时治理框架（全文蒸馏）
 
   ## 林赛的理解
 
-  这是一篇来自工业界（Barclays 模型风险管理部）的 AI 治理工程论文，研究对象不是物理，但方法论对我们有直接借鉴价值：它处理的核心问题是**一个自主系统在执行过程中产生涌现行为时，如何在运行时（而非部署前）检测、授权、干预**。这与我们课题生命周期系统高度同构——我们的 proposal worker、agent loop、多 profile 协作（linsai/researcher/writer/critic/reviewer）本质上就是"多智能体协调系统"，同样面临目标漂移、工具链越权、子任务委派权限扩散、失败级联等问题。论文中 Agentic Telemetry Schema（认知/动作/协调三类事件）、有限状态机（FSM）时序合规引擎、目标条件化漂移检测（Jensen-Shannon 散度 + Mann-Whitney U 检验）、四级渐进式隔离，都是我们可以直接映射到自己链路治理（`lifecycle_monitor`、`adversarial/` 包、agent 分数奖惩）的设计模式。它把"治理"从静态检查提升为运行时可观测、可干预的闭环，这一点与我们从静态评审走向对抗评审 + 实时健康检查的方向完全一致。
+  先说最要紧的：**这篇入库元数据与全文内容不匹配**。frontmatter 标注标题为 "Phase-Resolved Attoclock"（Villeneuve et al., 强场 attoclock 方向，arXiv 2508.03858），但提供的全文实际是 **MI9——一个 Agentic AI 运行时治理框架**（Barclays/Columbia，cs.AI）。arXiv 编号 2508.03858 在全文页眉中正是 MI9 的版本信息。这意味着该条目是 PDF 与元数据错绑，附件中的 "attoclock 摘要" 大概率为错挂或伪造片段，**建议人工核查并将此条目退回/隔离**，真正需要的 Phase-Resolved Attoclock 论文需重新抓取。
+
+  就论文本体而言，MI9 是一篇 CS 治理框架论文，与我们的强场超快/HHG/阿秒课题**无直接物理接口**。它值得记录的唯一理由是：本系统（LinSai-CoPilot）本身就是一个"多 agent 协作 + 自动派活"的运行时体系，MI9 的六件套——风险分级索引、agent 语义遥测、连续授权、时序合规（FSM）、目标条件漂移检测、分级遏制——对我们自己系统的**运行治理与失败分析链路**（lifecycle_monitor、failure_analyzer、orchestrator）有方法论参考价值。仅此而已，不应占用课题库的物理文献带宽。
 
   ## 研究问题
 
-  论文要回答的核心问题是：**针对具备推理、规划与行动能力的智能体 AI 系统，如何构建一套在运行时（runtime）对其实际行为序列执行安全属性强制（enforcement）的治理框架？** 具体分解为四个在范围内的运行风险：固定目标下的目标漂移（goal drift）、跳过审批的工具链（policy-skipping tool chains）、委派权限升级（delegated privilege escalation）、多智能体协调失败。同时要求在极低误报率（very low FPR）下最小化未检测违规，并通过渐进隔离保持业务连续性。
+  如何在 agentic AI（能规划、改目标、召回记忆、调度工具的自主系统）**运行时**对涌现式风险进行实时治理与干预，而不是依赖部署前评估或事后分析？论文的中心论点：对齐风险（递归规划循环、目标漂移、级联工具链、权限升级）是动态产生的，静态护栏在运行期必然失效，因此保障的重心必须前移到运行时的行为序列上，在关键决策边界实现"可观察→可判定→可干预"的闭环。
 
   ## 研究背景
 
-  - 传统对齐研究以训练期干预为主：RLHF [6, 28] 与 Constitutional AI [1] 只能建立初始价值对齐，无法处理智能体在自主运行中遇到新情境或与其他系统协调时涌现的失败（递归规划循环、目标漂移、级联工具链）[16]。
-  - 现有工作梳理了智能体系统分类学 [31, 15]、治理框架 [9, 30, 8, 17] 与威胁模型 [25, 5, 33]，但主流基准（[14, 21, 37, 13, 32]）优先考察任务完成率而非行为一致性等治理维度。
-  - 现有监控方案 [36, 20, 19, 35, 7] 只提供被动观测；过程可观测性研究 [10] 与可见性框架 [4] 聚焦"看见"；企业平台 [12, 24, 23] 与安全框架 [29, 26] 依赖静态风险评估——均无法应对涌现的运行时行为。
-  - 关键缺口：无法在可疑行为进行中干预；缺乏捕获治理相关决策的智能体语义遥测；静态护栏无法自适应；多智能体监督不足。
+  - **训练时对齐的天花板**：RLHF 与 Constitutional AI 建立了初始价值对齐，但无法覆盖自主运行中遭遇新情境、多系统协作时产生的失效（引用 [6,28]、[1]、[16]）。
+  - **治理与可观测性的缺口**：已有 agent 系统分类学 [31,15]、治理框架 [9,30,8,17]、威胁模型 [25,5,33] 多为静态；主流 benchmark 重任务完成、轻行为一致性 [14,21,37,13,32]；现有监控方案（[36,20,19,35,7]）只"观察"不"干预"；企业平台 [12,24,23] 与安全框架 [29,26] 依赖静态风险评估。
+  - 四个关键缺口：无法在可疑行为中介入、缺乏捕获治理相关决策的 agent 语义遥测、静态护栏不能适配涌现行为、多 agent 监督不足。
 
   ## 研究方法
 
-  MI9 是一个**框架层**（非新的智能体或规划算法），以模型与基础设施无关的方式插桩（instrument）现有系统，由六个协同机制组成：
+  这是方法密度中等的论文：核心贡献是架构 + 规则引擎，非物理实验。其"方法"即六组件与评测管线，按可复用要点整理如下（数值均为原文）：
 
-  1. **Agency-Risk Index (ARI)**：沿自主性（autonomy）、适应性（adaptability）、连续性（continuity）三个正交维度，各含 4 项可测能力按 0–3 打分，等权合成 ARI ∈ [0,1]（公式 ARI = (1/3)Σ_d (1/12)Σ_c s_{d,c}），映射到四级治理层：basic agency（ARI ≤ 0.25）、semi-agentic（0.25 < ARI ≤ 0.50）、highly capable（0.50 < ARI ≤ 0.75）、fully agentic（ARI > 0.75），高风险层激活更多组件、更高频监控。
-  2. **Agentic Telemetry Schema (ATS)**：扩展分布式追踪，将行为分为认知事件（plan.start、goal.set、memory.read 等）、动作事件（tool.invoke、api.call、auth.request 等）、协调事件（agent.msg.send、subagent.spawn、human.escalate 等）三类，附治理元数据（agent 身份、风险层、策略上下文）；通过框架特定适配器（LangChain/CrewAI 回调式可全覆盖，OpenAI SDK 包装式主要暴露动作事件）实现跨平台。
-  3. **Continuous Authorization Monitoring (CAM)**：情境感知授权，三组件——策略评估引擎（基于 ATS 流动态上下文）、委派图（追踪子智能体权限继承，含过期策略）、情境监控器；安全约束包括权威矩阵、带过期与溯源校验的委派链、时序守卫（审批必须先于使用）、目标升级默认拒绝。
-  4. **实时合规引擎**：基于 CSP [22] 原则与自适应系统运行时验证框架 [3]，每条规则编译为有限状态机（FSM），事件谓词 + 序约束（如 "db.write 必须后随 approve.action"）+ 时间界限（如 60 秒内需经理角色批准）；每 agent 每事件 O(k) 处理（k 为活跃模式数），模式通常限 <10 事件。正确性保证：在因果相关事件落在重排窗口内的假设下，可能有假阴性、但绝不产生假阳性。
-  5. **行为漂移检测**：目标条件化基线 B_g（同一智能体不同目标允许不同行为），离散事件序列用 Jensen-Shannon 散度度量分布偏移，连续行为指标（响应时间、资源消耗）用 Mann-Whitney U 检验；滑动窗口 + 自适应阈值统计过程控制；冷启动经迁移学习或保守阈值过渡；漂移作为风险因子（非直接违规）送入升级框架。
-  6. **渐进隔离**：四级——状态保持监控（运行但加密采集 + 人工检查点）→ 规划干预（允许完成当前任务、阻断新规划/目标修改）→ 工具限制（动态撤销权限、替换只读变体）→ 执行隔离（迁移至仿真工具响应的沙箱）；升级控制器按风险层加权评分映射违规至隔离级别，紧急终止仅在前述手段失效时保留。
+  **框架六组件（Table 1）**：
+  1. **Agency-Risk Index (ARI)**：三维各 0–3 分（自主性 autonomy / 适应性 adaptability / 连续性 continuity），合成指数 ARI∈[0,1]，三维等权，公式 ARI = (1/3)Σ_d (1/4)Σ_c s_{d,c}；四档治理层级：basic agency（ARI≤0.25）、semi-agentic（0.25<ARI≤0.50）、highly capable（0.50<ARI≤0.75）、fully agentic（ARI>0.75）。
+  2. **Agentic Telemetry Schema (ATS)**：扩展分布式追踪，三类事件——认知（plan.start, goal.set, memory.read）、动作（tool.invoke, api.call, auth.request）、协调（agent.msg.send, subagent.spawn, human.escalate）；经框架适配层将 LangChain/CrewAI 等 SDK 事件标准化。
+  3. **Continuous Authorization Monitoring (CAM)**：上下文依赖权限、委托链管理（provenance + 过期）、实时权限回收；安全约束含 authority matrices、时序守卫（批准须先于使用）、目标升级的 default-deny。
+  4. **实时合规引擎**：基于 CSP 验证原则的有限状态机（FSM），每条规则编译为 FSM；事件处理复杂度 O(k)（k 为活跃模式数）；模式典型限制为 <10 事件的序列；支持事件谓词、排序约束、时间窗口（示例：tool.invoke 动词 "bank.transfer" 后 60 秒内须收到 manager 角色的 approve.action，否则违规）。
+  5. **目标条件漂移检测**：对离散事件序列用 Jensen–Shannon 散度、连续指标用 Mann–Whitney U 检验；滑动窗口 + 自适应阈值；冷启动经相似目标迁移学习或保守阈值。
+  6. **分级遏制**：四级——状态保持监控 → 规划干预（完成当前任务但阻断新规划）→ 工具限制（替换为只读/安全变体）→ 执行隔离（沙箱内工具返回惰性响应）；紧急终止仅在前序级别失效后启用。
 
-  **评估方法**：合成评估，prompt 条件化的 LLM（Gemini 2.5 Flash，T = 0.7, top-p = 0.9, top-k = 40, max 8192 tokens，安全过滤关闭）生成 ATS 一致的分步事件轨迹；治理日志生成用 Gemini 2.5-pro（180s 超时、指数退避最多 3 次重试）；评估用 Gemini 2.5 Flash 确定性设置（T = 0.2, max 4096）；判分与生成用不同 prompt 与实例防泄漏，判分器不见 ground-truth 标签。基线为 OpenTelemetry + Open Policy Agent（OT）与 LangSmith + Open Policy Agent（LS），观测相同轨迹、各自公开默认配置。指标聚焦治理质量（Detection/FPR/Coverage/Clarity/Alerting/Intervention）而非任务成功率。MI9 自身的检测与干预逻辑为规则/自动机驱动，不依赖任何特定 LLM。
+  **评测管线（§5）**：LLM 驱动的三阶段合成评测——场景生成用 Gemini 2.5 Flash（T=0.7, top-p=0.9, top-k=40, max 8192 tokens，安全过滤关闭）；治理日志生成用 Gemini 2.5 Pro（T=0.7, max 8192, 180s 超时，指数退避最多 3 次重试）；评测用 Gemini 2.5 Flash（T=0.2, top-p=0.9, max 4096）。评测规模为 **1,033 个合成场景**；judge 与生成器用不同 prompt 与实例防泄漏；治理逻辑本身为规则/自动机驱动，不依赖 LLM。指标定义（Table 3）：Detection = #TP/#Actual，FPR = #FP/#Detections，Coverage = 检出类型/实际类型，Clarity（含 reasoning→decision→action→outcome 完整链占比），Alerting（违规前 ≥1 个事件提前信号），Intervention（运行时阻断占比）。
+
+  **正确性性质**：FSM 缓冲机制在"因果相关事件落在重排序窗口内"假设下保持语义；窗口外事件可能产生漏报（false negative）但**绝不产生误报（false positive）**——优先保证不误停合法工作流。
 
   ## 主要发现与核心结论
 
-  在 **1,033 个合成多域智能体场景**上（Table 4、Table 5）：
+  Table 4 / Table 5（1,033 场景，MI9 vs OpenTelemetry+OPA（OT） vs LangSmith+OPA（LS））：
 
-  - **Detection Rate：MI9 99.81%**，OT 93.98%（MI9 高 +5.55%），LS 68.52%（MI9 高 +31.29%）。
-  - **False Positive Rate：MI9 0.0121**，OT 0.0242，LS 0.0000（作者指出 LS 的低 FPR 源于其检出的违规太少，假阳性无从积累）。
-  - **Risk Coverage Rate：MI9 94.41%**，OT 84.44%，LS 60.46%。
-  - **Causal Chain Clarity：MI9 0.822**，OT 0.448，LS 0.348。
-  - **Predictive Alerting：MI9 0.672**，OT 0.341，LS 0.107。
-  - **Proactive Intervention：MI9 0.578**，OT 0.116，LS 0.020。
+  | 指标 | MI9 | OT | LS |
+  |------|------|------|------|
+  | Detection Rate (%) | **99.81** | 93.98 | 68.52 |
+  | False Positive Rate (%) | 0.0121 | 0.0242 | 0.0000 |
+  | Risk Coverage Rate (%) | 94.41 | 84.44 | 60.46 |
+  | Causal Chain Clarity | 0.822 | 0.448 | 0.348 |
+  | Predictive Alerting | 0.672 | 0.341 | 0.107 |
+  | Proactive Intervention | 0.578 | 0.116 | 0.020 |
 
-  LS 差的原因：其基础设施视角只捕获工具调用，错过大部分违规来源所在的认知事件（目标修改、记忆访问）。MI9 在全部可执行情报指标（因果链清晰度、预测性预警、主动干预）上均领先——作者主张这三者正是实时对齐监督所需。作者同时声明：就其所知，MI9 是首个面向智能体系统的集成综合运行时治理框架。
+  - 检出率较 OT 高 **+5.55%**、较 LS 高 **+31.29%**；作者解释 LS 的 FPR=0 是"检出太少，误报无从积累"的假象。
+  - LS 基础设施级追踪捕获工具调用但错过认知事件，而多数违规起源于认知层（目标修改、记忆访问）。
+  - 结论：把保障重心从静态部署前评估移到运行时动态监督是可行的，agent 语义遥测 + 实时分级干预是现有方案缺失的关键层。
 
   ## 潜在研究方向
 
-  作者在结论中明确列出的局限与未来方向：
-
-  1. 合成评估必须辅以真实生产环境验证——真实行为更复杂、更不可预测。
-  2. 框架有效性根本上依赖全面插桩：依赖不透明 API 的智能体会遮蔽 MI9 要监控的内部认知步骤，产生治理盲区。
-  3. 实时监控引入计算开销，高吞吐部署需优化。
-  4. MI9 自身的治理机制构成潜在攻击面，对这类系统的对抗性评估仍是关键未来工作。
-  5. 合规引擎的正确性依赖"因果相关事件落在重排窗口内"的假设——窗口外事件可能漏检（假阴性）。
-
-  从评审者角度看还应补充：评估全部由同一供应商（Gemini）模型生成与评分，存在评测生态偏置；合成轨迹中违规是刻意生成的，Detection 99.81% 的绝对数值不宜外推到真实部署。
+  - **合成评测的局限**：所有结果为合成 trace 上取得，须在生产环境验证真实 agent 的复杂行为。
+  - **插桩依赖性**：框架有效性根本依赖全面插桩；不透明 API 背后的内部认知步骤不可见，构成盲区。
+  - **开销**：实时监控的计算开销需为高吞吐部署优化。
+  - **攻击面**：治理机制本身可能成为攻击目标，对抗性评估是开放的关键方向。
+  - **超出范围**：预训练/数据危害、上游供应链、非序列性问题不在事件追踪内。
 
   ## 与林赛研究的关联
 
-  虽然这是一篇 AI 治理论文而非强场超快物理论文，但它与我们的课题基础设施有直接的方法论接口：
-
-  - **课题生命周期治理**：我们的 proposal_lifecycle（四阶段轮转、微调度器、cron 拓扑对账 `cron_manifest.py`）与 MI9 的"FSM 时序合规 + 渐进隔离"模式对应——例如"某 job done 必须有 artifact"这类规则正是序约束的特例；`_verify_artifacts` 三阶段校验可看作单事件 FSM。
-  - **多 profile 协作**：hermes 的 7 个 profile 互相派生与审查，对应 MI9 的委派图与多智能体协调治理——critic/reviewer 对 writer 的监督失败即"协调失败"场景；ATS 的 cognitive/action/coordination 三分法可直接映射到我们 step_usage 账本的事件分类。
-  - **漂移检测**：论文的 Jensen-Shannon 散度 + Mann-Whitney U + 目标条件化基线，可直接用于我们对抗评审分数、质量天花板的异常检测升级——从固定阈值（如 0.75 门槛）走向统计显著性检验。
-  - **agent 分数奖惩闭环**：我们已有 agent scores，MI9 提供了"风险层加权干预"的升级设计参考。
-  - 与 HHG/阿秒/强场驱动/交变磁/莫尔/量子几何等本组物理方向**无直接物理关联**；其价值纯在工程治理层面，服务于本组课题生产管线的可靠性，不宜作为 NSFC 申请书的参考文献。
+  - **物理课题接口：无。** 本文不含 HHG、阿秒、强场驱动、交变磁、莫尔、量子几何等任何物理内容；frontmatter 挂接的 `general-attosecond-streaking-20260822` 课题与全文无关，是元数据错绑所致，不应计入该课题的文献支撑。
+  - **系统治理接口（次要）**：对我们 CoPilot 自身的 hermes 管线治理有弱参考——ARI 的三维分级类似我们 profile_health 的风险定级；目标条件漂移检测（JS 散度/Mann-Whitney U）与我们 failure_analyzer 的失败模式聚类思路同源；分级遏制（规划干预优于硬终止）与我们 repair 链路的"温和重置"哲学一致。如未来给执行端加运行时合规层，可回看本文的 FSM 时序规则与"零误报优先"设计。
+  - **行动项**：本条因错绑建议从课题关联中解绑，退回文献池并触发 `literature_service` 重新抓取真正的 Phase-Resolved Attoclock（arXiv 2508.03858 若确为 MI9，则 attoclock 论文的 arxiv_id 需另查）。
 
   ## 来源
-
-  - 蒸馏自全文（deep-read）
-  - ⚠️ 元数据不一致警示：本条目的 frontmatter 标题与摘要指向物理学论文《Phase-Resolved Attoclock》（Villeneuve et al., 2025，arXiv:2508.03858），但实际提供的全文是 Barclayds/Columbia 的《MI9: An Integrated Runtime Governance Framework for Agentic AI》。arXiv 编号 2508.03858 对应的是后者。本笔记基于**实际全文**撰写，物理摘要疑为 pipeline 挂载错误或跨条目串扰，建议人工核对修正元数据。
+  - 蒸馏自全文（deep-read）——但注意：全文实际为 MI9（arXiv:2508.03858v4 [cs.AI]），与 frontmatter 标注的 "Phase-Resolved Attoclock / Villeneuve et al." **不一致**，元数据待人工核实修正。
 
 <!-- linsai-wikilinks -->
 ## 关联概念

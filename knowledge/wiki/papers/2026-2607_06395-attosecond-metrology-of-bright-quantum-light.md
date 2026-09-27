@@ -180,3 +180,4 @@ BSV 场的 streaking trace 显示：
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

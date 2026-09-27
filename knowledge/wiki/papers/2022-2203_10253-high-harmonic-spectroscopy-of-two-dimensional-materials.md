@@ -144,3 +144,4 @@ HHG 现象最早由 Ferray 等人在 1988 年于惰性气体中观察到，产�
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

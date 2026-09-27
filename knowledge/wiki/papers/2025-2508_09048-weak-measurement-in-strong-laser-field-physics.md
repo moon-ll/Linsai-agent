@@ -151,3 +151,4 @@ merged_from: ["wiki/papers/2508.09048.md"]
 - [[阿秒电子动力学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

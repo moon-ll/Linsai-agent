@@ -1,129 +1,122 @@
 ---
-title: "Benchmarking XC泛函对静态相关响应的大规模基准测试：uKS vs 混合1-RDMFT"
+title: "2026-2604_08155-benchmarking-and-contrasting-exchange-correlation-functional"
 type: "papers"
-created: "2026-09-25T04:51:39Z"
-updated: "2026-09-26T04:59:47Z"
-tags: ["DFT", "交换相关泛函", "Berry相位", "Berry曲率", "拓扑材料", "Bi2Se3", "静态相关", "RDMFT", "强场计算方法学"]
-related: ["2604.08155", "Berry曲率", "Berry曲率误差标定", "Kohn-Sham带隙精度", "dmft", "key-transient-quantum-phase-optical-20260726", "transient quantum phase optics", "强场超快", "拓扑绝缘体", "拓扑绝缘体光场响应"]
+created: "2026-09-26T23:11:38Z"
+growth_stage: "seedling"
 source_raw: "2026-2604.08155-benchmarking-and-contrasting-exchange-correlation-functional.md"
-growth_stage: "growing"
-confidence: 0.55
-digest_level: "abstract"
-auto_grown: true
-review_status: "pending"
-updated_at: "2026-09-25T15:43:28Z"
-merged_from: ["wiki/papers/2604.08155.md"]
+digest_level: "fulltext"
+related: []
 ---
 
-# Benchmarking XC泛函对静态相关响应的大规模基准测试：uKS vs 混合1-RDMFT
+• # Dual Approaches to Stochastic Control via SPDEs and the Pathwise Hopf Formula（Laurière & Yang, arXiv:2604.08155）
 
-## 林赛的理解
+  ## 林赛的理解
 
-作为强场超快光学方向的PI，我最关心的是电子结构层面预言的可靠性如何向光场驱动的瞬态相变延伸。Gibney与Boyn这篇工作直接命中了一个我团队经常遇到的痛点——当体系进入强关联/静态相关区间时，LDA/PBE一类的Kohn-Sham泛函给出的Berry相位与带隙是否还能作为拓扑分类和瞬态Berry曲率计算的可靠输入？这篇论文给我提供了一个系统性的方法学对照表，对我们后续在Bi2Se3家族拓扑材料中做泵浦-探测瞬态拓扑相变解析时挑选底层泛函非常关键。我倾向于把它读成一篇"工具箱校准"文献，而不是物理新发现文献——它的价值在于让我后续做物理解释时知道所选泛函的误差边界在哪里。
+  先说清楚：这是一篇**应用数学/数值方法**论文（随机最优控制的对偶算法），不是凝聚态或强场物理文献。frontmatter 里的标题/作者（Gibney, Boyn, DFT 泛函基准测试）与全文内容**明显不匹配**，无法核实元数据，按纪律保持原样并在此标注——真实文献信息以全文为准：Mathieu Laurière, Jiefei Yang，NYU Shanghai，arXiv:2604.08155（math.OC，2026-04-09）。
 
-## 核心要点
+  对本组研究而言，这篇论文的价值不在物理内容，而在**方法论层面的三个思想**：
 
-- **规模**：基准测试覆盖近**200种**交换-相关（XC）泛函，样本量足够做系统性误差画像，而非个案比较。
-- **方法对照**：在**无限制Kohn-Sham (uKS)** 与**混合1-电子约化密度矩阵泛函理论（hybrid 1-RDMFT）** 两种框架下，量化各XC泛函对**静态相关**的响应差异。
-- **关键观测量**：聚焦**Berry相位**与**KS带隙**的精度，这是拓扑分类和输运计算的核心输出量。
-- **实证锚点**：以**Bi2Se3**作为LDA/PBE对比Berry曲率误差的承载材料，呼应我们实验室常用的3D拓扑绝缘体平台。
-- **方法学定位**：本质上是为后续Berry曲率相关计算（光学Hall、圆二色性、非线性响应）提供**泛函选择依据**，而非提出新泛函。
+  1. **"下界+上界"的严格认证框架**：深度学习近似解无法自证误差，作者用对偶理论构造严格下界来认证 primal 方法（deep BSDE）的上界。我们在用神经网络拟合强场动力学、做多目标优化时，同样面临"拟合误差有多大"的问题——对偶界限的思路可以直接借鉴。
+  2. **非线性 HJB 方程免维度诅咒求解**：SPDE + Wong–Zakai 近似把随机 HJB 化成一阶 HJ 方程，再用 Pontryagin 最大值原理或广义 Hopf 公式求精确解。如果未来课题涉及量子最优控制（如阿秒脉冲整形的 bang-bang 控制、HHG 过程的逆设计）的高维 HJB 表述，这条免网格路线是唯一可能落地的。
+  3. **广义 Hopf 公式被证明**（Theorem 4.2，原为 Chow–Darbon–Osher–Yin 2019 的猜想）："即使只解到次优，最大值结构保证仍是真下界"——这个性质对任何用数值优化验证物理下界（如纠缠速度、隧穿时延的量子速度极限）的场合都有启发。
 
-## 实验/研究关联
+  诚实地说：本篇与 HHG/阿秒/莫尔/交变磁的直接关联为零，建议挂入知识库时标记为**方法学参考**（数值分析与控制论方向），供"反演设计/优化算法"类课题调用即可，不必深读。
 
-- **直接对接NSFC-强场超快项目**：我们用Bi2Se3等拓扑绝缘体做强场驱动下的瞬态拓扑相变（key-transient-quantum-phase-optical proposal），底层电子结构的Berry曲率分布直接决定了圆偏振光驱动下的选择规则和Floquet拓扑相图。Gibney这篇给出的"泛函→Berry曲率误差"映射表，可以作为我们做理论-实验对比时的**误差归因清单**。
-- **方法迁移路径**：虽然论文本身是**静态/基态**基准，但我们的工作常常需要从基态泛函行为外推到**时间依赖**、**非平衡**光场下的Berry曲率重整。这篇是外推的起点参考。
-- **与hybrid 1-RDMFT的潜在接口**：我们偶尔考虑在强场后处理阶段引入非KS的电子结构描述（如1-RDMFT）以处理多参考特征，这篇对两种框架在同一指标上的横向对比，给了我一个评估"是否值得替换底层求解器"的初步判据。
-- **与Lindsay组既有Bi2Se3数据的回溯校验**：如果之前用LDA/PBE算的Berry曲率分布与Gibney给出的误差量级一致，我可以在后续manuscript中显式标注"所用泛函在该区间内误差量级为X"（待我读到论文正文确认具体数值后再填）。
+  ## 研究问题
 
-## 开放问题
+  连续时间随机最优控制问题：状态空间 ℝᵈ、动作空间 U⊂ℝᵏ，状态满足受控 SDE
 
-- **静态基准的可外推性**：基态Berry相位误差是否可定量外推到光场驱动的瞬态Berry曲率？强场下泛函表现是否仍保持同样的排序？论文未涉及此问题，需另寻时间依赖DFT (TDDFT) 方面的基准研究补充。
-- **强关联极限下的行为**：Bi2Se3是弱关联体系，但当我们把方法推到接近**Weyl半金属相变点**或**拓扑超导候选**时，~200种泛函的排序是否仍稳定？混合1-RDMFT的优势窗口在哪？
-- **光学可观测量的对应**：论文聚焦Berry相位/带隙，但**强场超快实验**直接测量的是高次谐波谱、圆二色性时间分辨谱，二者之间的误差传播链未被覆盖。
-- **数值代价-精度前沿**：混合1-RDMFT相对uKS的计算开销增加幅度未在摘要级元数据中给出，需要读正文确认是否对周期性大体系可行——这决定了我们能否在100+原子超胞上部署该方法。
-- **可复现性**：~200种泛函的基准结果是否附有公开数据/代码？对我们后续做反向校准（calibrate our own DFT workflow）至关重要。
+  dXᵤₜ = b(Xᵤₜ, uₜ) dt + σ(Xᵤₜ) dWₜ，Xᵤ₀ = x₀，
 
-## 来源
-- 原始材料：2026-2604.08155-benchmarking-and-contrasting-exchange-correlation-functional.md
-- 蒸馏时间：2026-09-25T04:51:39Z
+  目标是最小化 J[u] = E[∫₀ᵀ r(Xᵤₜ, uₜ) dt + g(Xᵤ_T)]。
 
+  论文的核心问题是：**在高维状态/控制空间下，如何为深度学习方法（primal 方法）求得的随机控制问题近似解，计算一个严格的下界，从而把"近似解与真实最优值 V 的差距"量化出来？** 具体三个子问题：
 
-## 合并自「2604.08155」
+  1. 对偶公式（Rogers 2007 型）中，**内层路径逐条的最优控制问题**（inner optimization, (2.6)）如何刻画与高效求解——这是连续时间对偶方法数值化的主要障碍；
+  2. 能否找到**免维度诅咒（curse-of-dimensionality-free）**的求解算法；
+  3. Chow–Darbon–Osher–Yin (JCP 387, 2019, 376–409) 提出的**广义 Hopf 公式**能否在温和条件下被严格证明（此前仅作为猜想提出，Yegorov & Dower 将其证明列为公开问题）。
 
-## 阅读笔记
+  ## 研究背景
 
-### key-transient-quantum-phase-optical-20260726
+  - **学术脉络**：随机最优控制的解由 HJB 方程或 FBSDE 刻画。近年深度学习兴起：deep BSDE 方法（Han et al. 等引文 [18]）、deep backward dynamic programming [27]、actor–critic [40]。但神经网络的近似与泛化误差在理论上无法量化，primal 方法只能给出最优值的**上界**（次优控制的代价），下界缺失。
+  - **对偶理论源头**：最优停止问题的对偶公式（Rogers; Haugh & Kogan），后由 Rogers (SIAM J. Control Optim. 46, 2007, 1116–1132) 推广到离散时间受控 Markov 过程，再由 Diehl et al.（粗糙路径方法）与 Henry-Labordère et al.（另一途径）延拓至连续时间。对偶表示：V = sup_M E[inf_u {∫r dt + g − Mᵤ_T}]，Mᵤ 为零均值鞅。
+  - **数值化难点**：最优停止问题中固定鞅后内层问题是逐路径求最大值；随机控制中固定鞅后内层问题是**逐路径解一个确定性最优控制问题**——无解析解时对每条样本路径单独做数值优化代价不可接受。此前工作仅限特殊结构（CVA 场景内层可化 ODE 解析解），**普适、免维度诅咒、不依赖解析可解性的连续时间框架长期缺失**。
 
-笔记已保存到 `/Users/ll/.hermes/profiles/researcher/memory/arxiv_2604.08155_note.md`。下面是直接输出：
+  ## 研究方法
 
----
+  本文是**方法创新型论文**（核心贡献即数值算法 + 定理证明），方法节按方法卡格式详述。
 
-# ⚠️ 重要警示
+  ### 方法卡：SPD E-对偶下界框架
 
-arXiv ID **2604.08155 与课题「key-transient-quantum-phase-optical-20260726」方向不匹配**。
+  **原理**：用 primal 方法（deep BSDE / actor-critic）训出的 z_θ(t,x) ≈ ∇ₓV(t,x)ᵀσ(x)（BSDE 的 Z 分量）构造近似最优鞅 M̂ᵤ_T = ∫ z_θ dW；代入对偶公式后内层问题 (2.6) 是带修正项的逐路径确定性控制问题，其解的期望即下界 V_lower = E[v_ω(0,x₀)]。
 
-- **课题方向**：瞬态量子相光学（强场超快光学 / 阿秒科学 / 固体 HHG）
-- **论文实际领域**：数学·优化与控制（math.OC）+ 数值分析（math.NA）
-- **标题**：*Dual Approaches to Stochastic Control via SPDEs and the Pathwise Hopf Formula*
-- **作者**：Mathieu Laurière, Jiefei Yang（2026-04-09, arXiv v1）
-- **来源**：https://arxiv.org/abs/2604.08155
+  **方法 1 参数表（Pontryagin 最大值原理，Algorithm 1）**：
+  - 内层值函数 SPDE（Stratonovich 形式，Theorem 3.2）：dv + inf_u{⟨∇ₓv,b⟩+r}dt + (∇ₓvᵀσ − z_θ)∘dW_t + [½Tr(σJₓz_θ) − ⟨∇ₓv, ½(∇σ:σ)⟩]dt = 0，终值 v(T,x)=g(x)
+  - Wong–Zakai 近似：Brown 运动用 Karhunen–Loève 展开截断 w_n(t) = Σ_{i=0}^{n−1} √(2)/((i+½)π) ξ_ij sin((i+½)πt)，ξ_ij ~ N(0,1) i.i.d.；SPDE 近似为 PDE 序列 (4.1)，收敛 w.r.t. ξ (v_n → v in probability, 引 [11, Section 7])
+  - 每个 PDE 等价于确定性控制问题 (4.2)，由 Pontryagin 最大值原理（Theorem 4.1）化为两点边值 ODE 系统 (4.4)，Hamiltonian 含修正项 −⟨z_θ, ẇ_n(t)⟩ + ½Tr(σJₓz_θ) − ⟨p, ½(∇σ:σ)⟩
+  - 迭代格式 (4.7)–(4.8)：Euler 离散前向状态 + 后向伴随，时间网格 δt = T/N_T，控制更新带阻尼 α∈(0,1]，停止准则 ‖x^(ℓ+1) − x^(ℓ)‖∞ ≤ ε，最大迭代 N_iter
 
-下方笔记按 ID 真实内容整理，**不包含任何强场/阿秒/光学相关解读**——避免误导。建议核对课题的论文列表，该 ID 可能被错误分配。如需瞬态量子相光学方向的论文，请提供正确的 arXiv ID。
+  **方法 2 参数表（广义 Hopf 公式，Algorithm 2）**：
+  - 广义 Hopf 公式（Theorem 4.2，本文首次证明，假设为 Assumptions 1–3 + g proper convex）：v(0,x₀) = sup_{p₀∈ℝᵈ} {⟨x₀,p₀⟩ − g*(p(T)) + ∫₀ᵀ [H − ⟨x,∂ₓH⟩] dt : ẋ=∂ₚH, ṗ=−∂ₓH, x(0)=x₀, p(0)=p₀}
+  - 求解器：对 p₀ 做梯度上升，梯度经自动微分获得，学习率 η，迭代 N_opt 步
+  - 关键性质：**maximization 结构保证即使只解到次优 p̂₀，得到的 v̂ 仍 ≤ 真值**，即恒为真下界（Remark 4.4）
 
----
+  **数值实现（§5.1 线性二次问题基准）**：
+  - primal 用 PyTorch，dual 用 Jax；代码公开 github.com/jiefeiy/dual-stochastic-optimal-control/tree/main
+  - 激活函数采用 **tanh**（弃用 ReLU），以满足 Assumption 2 中 z_θ 连续可微的要求
+  - deep BSDE 上界：三层前馈网络、隐层维度 64、N_T,upper = 400 时间步、样本量 M_upper = 2¹⁸
+  - 双下界：N_T = 200 时间离散、KL 展开 n = 32 项、Monte Carlo 样本 M = 500、四阶 Runge–Kutta ODE 求解器
 
-## 研究问题（Research Question）
+  **适用边界**：
+  - Assumption 1：b、r 对 u 一致有界连续、对 x 一致 Lipschitz；g Lipschitz
+  - Assumption 2：z_θ、∇σ:σ 等对 x 连续可微——神经网络须用 tanh 类光滑激活，ReLU 不满足
+  - Assumption 3（Hopf 公式额外要求）：最优控制存在、g proper convex（有凸共轭 g*）；U 闭、运行成本超线性增长、扩展值域集凸
+  - 维度截断 n、时间步 N_T、样本 M 引入近似误差，下界仅当内层优化恰为 infimum（或 Hopf 最大值结构）时严格成立；Method 1 无此保险
 
-- 核心问题：**如何在高维状态-动作空间中，为连续时间随机控制问题计算鲁棒的对偶下界（dual lower bound）？**
-- 论文把 Rogers 2007（SICOPT 46:1116-1132）建立的对偶框架从理论推进到可计算层面——传统对偶方法的内层优化往往无解析解、控制空间太大无法穷举，限制了对偶界的实用价值。
-- 中心论点：把内层路径优化改写为随机偏微分方程（SPDE, Stratonovich 形式），其解的期望即为对偶界；通过 Pontryagin 最大值原理与广义 Hopf 公式给出两条"免维数灾难"的对偶算法。
+  **代表作**：Laurière & Yang (2026, arXiv:2604.08155) 本文；Chow, Darbon, Osher, Yin, JCP 387 (2019) 376–409（广义 Hopf 公式原始猜想）；Rogers, SIAM J. Control Optim. 46 (2007) 1116–1132（对偶公式源头）。
 
-## 研究背景（Background）
+  ## 主要发现与核心结论
 
-- **对偶方法起源**：Rogers 2007 的对偶公式把原始控制问题转化为内层优化 + 外层期望两层结构，对偶界的"鲁棒性"指其不依赖具体算法即可提供下界。
-- **原始方法脉络**：Han-Lions viscosity 解、Han-Masmoudi 存在性理论；Han-Zhou 2018 的 deep BSDE 方法用神经网络逼近 SDE 解，避开 PDE 数值方法的网格维数灾难。
-- **关键开放问题**：Chow-Darbon-Osher-Yin 2019（JCP 387:376-409）提出的"广义 Hopf 公式"猜想是路径式对偶的核心工具，但一直未获严格证明；Yegorov & Dower 在综述中明确将其列为开放问题。
-- **研究动机**：在 Pontryagin 最大值原理所需的温和条件下证明该猜想，并据此构造可扩展到高维（论文涉及 deep BSDE、actor-critic 基线）的实用算法。
+  1. **SPDE 刻画（Theorem 3.2）**：内层路径控制问题 (2.6) 的值函数 v_ω 满足一个 Stratonovich 形式的随机 HJB 型 SPDE (3.2)，并先建立动态规划原理 (Lemma 3.1)。
+  2. **Wong–Zakai 化归**：该 SPDE 的解可由一阶 HJB 型 PDE 序列 (4.1)（n 项 KL 截断）几乎必然/依概率逼近，从而把随机问题化归为逐条确定性最优控制问题 (4.2)——免维度诅咒。
+  3. **广义 Hopf 公式获证（Theorem 4.2）**：在最大值原理假设 + 最优控制存在 + g proper convex 下证明，解决 Yegorov & Dower 指出的公开问题；且其 maximization 结构赋予**次优解仍是真下界**的性质。
+  4. **数值基准（线性二次问题，T=1，x₀=(0,…,0)ᵀ，σ(x)=√2，b=2u，r=|u|²，g=½(xᵀAx+1)，A=diag([1,4/25,4,…,4])，Hopf–Cole 变换有闭式解 V(0,x₀) = −ln E[exp(−g(x₀+√2 W_T))]）**：
 
-## 研究方法（Methods）
+  | d | V_lower (Pontryagin) | V_lower (Hopf) | V(0,x₀) 真值 | V_upper (Deep BSDE) |
+  |---|---|---|---|---|
+  | 2 | 1.1858 ± 0.0018 | 1.1889 ± 0.0016 | 1.1881 | 1.1891 ± 0.0026 |
+  | 3 | 2.2579 ± 0.0122 | 2.2845 ± 0.0113 | 2.2868 | 2.3018 ± 0.0052 |
+  | 5 | 4.3780 ± 0.0224 | 4.4513 ± 0.0207 | 4.4841 | 4.5286 ± 0.0084 |
+  | 10 | 9.5273 ± 0.0596 | 10.0452 ± 0.1270 | 9.9759 | （截断，数值缺失） |
 
-- **对偶公式层**（Theorem 3.2）：以 Rogers 2007 为起点，用标准随机微积分把内层控制的值函数刻画为 Stratonovich 形式 SPDE。
-- **Wong–Zakai 近似**：从原始方法取次优鞅作为驱动噪声的对照路径，把 Stratonovich SPDE 退化为一阶 Hamilton–Jacobi (HJ) 方程。
-- **算法 1 — Pontryagin HJ 路径**（§4.2.1）：利用 Pontryagin 原理与 HJ 方程的对应，在温和条件下求解路径值函数。
-- **算法 2 — 广义 Hopf 公式路径**（§4.2.2）：直接调用路径值函数闭式——通过 M 条样本路径平均估计路径值函数，所得 $V_{\text{lower}}$ 即对偶下界：
-  $$\tfrac{1}{M}\sum_{m=1}^{M} v_n^{(m)}(0) \;\leq\; V(0,x_0)$$
-- **广义 Hopf公式严格证明**（Theorem 4.2）：在 Pontryagin 最大值原理假设 + 终端代价 g 适当凸 + 最优控制存在下，证明
-  $$v_n^{\boldsymbol{\xi}}(0,x_0) = \mathbb{E}^{\boldsymbol{\xi}}\!\left[\int_0^t L(X_s^{\boldsymbol{\xi}},\alpha_s^{\boldsymbol{\xi}})\,ds + g(X_t^{\boldsymbol{\xi}})\right]$$
-- **数值验证层**：在高维状态空间与 deep BSDE、actor-critic RL 基线对比，验证对偶界的互补性。
+     要点：Hopf 下界比 Pontryagin 下界更紧（d=10 时 10.0452 vs 9.5273，真值 9.9759，Hopf 已略超真值——超出的部分是 n=32 截断与 M=500 的近似误差）；deep BSDE 上界在 d=10 达 ~10.0（全文截断处不完整，原值不明）。下界与上界夹出真值区间，验证了 primal-dual 互补框架在高维（d 至 10）有效。全文此处被截断，后续算例细节不可得。
 
-## 主要发现与核心结论（Main Results）
+  ## 潜在研究方向
 
-- **理论核心**：**严格证明 2019 年 Chow-Darbon-Osher-Yin提出的"广义 Hopf 公式"猜想**（Yegorov & Dower 综述 §6 中明确列为开放问题）；证明条件与 Pontryagin 最大值原理一致，外加"终端代价适当凸"和"最优控制存在"。
-- **算法贡献**：两条免维数灾难的对偶算法，统一框架为"原始方法次优解 → 次优鞅 → 路径值函数 → 对偶界"。
-- **数值结论**：在高维随机控制基准上，所提对偶界能**有效互补** deep BSDE 和 deep actor-critic——对偶界提供下界，原始方法提供近似上界或解，二者结合可量化原始解误差。
-- **关键工程意义**：此前"对偶界在高维算不出来"的瓶颈——内层路径优化——被首次给出可执行算法，让对偶框架从"理论工具"过渡到"高维实用工具"。
+  1. **论文自述（Section 6 方向，细节因截断未完整获得）**：框架可与更多 primal 方法（不限 deep BSDE）耦合；SPDE 方法也可能反身用于 primal 侧。
+  2. **Hopf 公式假设的松弛**：g proper convex 与 Assumption 3（最优控制存在等）是较强前提，非凸终值代价/无最优控制情形是否仍成立未知。
+  3. **Method 1 的下界严格性**：Pontryagin 迭代不保证收敛到全局最优（无 maximization 保险），错误控制可产生**上穿真值的下界估计**（d=10 的 Hopf 列亦显示超真值现象）——工程使用下界认证时必须带误差棒审视。
+  4. **截断误差未量化**：n（KL 项数）→∞、N_T →∞ 的收敛率只引外部文献，无显式误差界；下界对 (n, N_T, M) 的灵敏度需经验标定。
+  5. **非光滑激活的兼容性**：tanh 要求限制了网络表达与训练；ReLU/间断控制的随机控制问题不在当前定理覆盖内。
+  6. Remark 3.3：一般路径随机控制问题 [9, 29] 需增广 d 个状态变量（Mₜ⁽ʲ⁾），本文刻意回避该结构——更一般问题的 SPDE 维度代价如何处理仍是开放问题。
 
-## 潜在研究方向（Future Directions）
+  ## 与林赛研究的关联
 
-- **温和条件的实证校验**（Pith 同行评审明确指出）：§3 证明所需正则性/凸性/有界性条件在 §5 数值实验的具体漂移、Hamiltonian、代价函数上**未显式验证**——这是论文实践贡献的承重假设，需要后续补做。
-- **Itô 修正项与可测性细节**：§2 中 SPDE 解的期望与对偶值挂钩的推导依赖随机微积分，但 **Itô 修正项与控制过程的可测性要求**未展开，对非 Markov /路径依赖情形下的严格性核查存在难度。
-- **算法-理论耦合定量分析**：广义 Hopf 公式给出路径式表达，但与 Pontryagin HJ 路径之间的**收敛速率、最优样本数 M** 等定量分析尚未给出。
-- **更广控制类问题**：温和条件假设"最优控制存在 + 终端代价适当凸"，对**非凸**或**离散动作空间**（如某些 RL场景）的可推广性是开放方向。
-- **与生成式方法的深层融合**：广义 Hopf 公式的路径采样框架与 diffusion models / score-based 生成模型在数学结构上相似，提示**生成式方法可能作为另一类原始方法纳入对偶框架**。
-- **领域应用实证**：当前偏理论；下一步需要在**金融工程、能量管理、强化学习的安全约束**等场景中实证对偶界相对 deep RL 的实际增量价值。
+  直接关联**没有**——本文属随机控制数值分析，不涉及 HHG、阿秒、强场驱动、交变磁、莫尔、量子几何任何方向的物理对象。可迁移的方法接口有三处，供"反演设计与优化"类课题参考：
+
+  1. **严格界限认证**：我们用神经网络做 HHG 光谱反演、脉冲整形优化时，同样只有目标函数的上界估计。对偶下界思想（尤其"maximization 结构 → 次优仍是真下界"的 Hopf 型性质）可移植为物理优化问题的误差认证工具。
+  2. **量子最优控制的 HJB 表述**：若课题把阿秒脉冲调控写成连续时间最优控制（控制场 = u(t)，HHG 产率 = 代价泛函），其 HJB 在高维希尔伯特空间同样维度爆炸；本文 SPDE→确定性 HJ→Pontryagin ODE 的免网格链是该类问题可能的求解通道（量子情形的噪声项与耗散项需相应改造）。
+  3. **方法卡沉淀**：`knowledge/wiki/methods/` 若收录"高维 HJB/对偶界限"方法页，本文的算法 1/2 参数表（tanh 激活、N_T=200、n=32、M=500、RK4、阻尼 α）可直接作为数值实现起点。
+
+  结论：作为知识库条目按"方法学参考/数值方法"归档，优先级低，不要求课题组成员精读。
+
+  ## 来源
+
+  - 蒸馏自全文（deep-read）
+  - 元数据冲突声明：frontmatter 标题/作者（Gibney, Boyn，DFT 泛函基准测试）与全文（Laurière & Yang，随机控制对偶方法）不符，真实文献以全文 arXiv:2604.08155 为准，原元数据无法核实、未做填充；全文在 §5.1 表格 d=10 行处截断，该行为不完整数据
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2604.08155]]
-- [[Berry曲率]]
-- [[Berry曲率误差标定]]
-- [[Kohn-Sham带隙精度]]
-- [[dmft]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[transient quantum phase optics]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[拓扑绝缘体光场响应]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

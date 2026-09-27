@@ -2,13 +2,15 @@
 title: "2026-2602_11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a"
 type: "papers"
 created: "2026-09-25T18:17:24Z"
-updated: "2026-09-26T04:59:36Z"
+updated: "2026-09-27T01:00:54Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
+related: ["2511.02447", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2026-2602.11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T01:00:54Z"
+merged_from: ["wiki/papers/2602.11645.md"]
 ---
 
 • # 外延生长与反常霍尔效应：高质量交变磁 α-MnTe 薄膜（MBE/InP(111)）
@@ -79,10 +81,63 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films」
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+全文已读取完毕（27页，含正文、实验部分与参考文献）。以下为结构化笔记。
+
+---
+
+## 论文信息
+
+- **标题**：Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films
+- **arXiv ID**：2602.11645v1（cond-mat.mtrl-sci，2026-02-12 提交，27页5图）
+- **作者**：Tian-Hao Shao#, Xingze Dai#（共同一作）, ... Chao Wang, Chang Liu*（通讯，南方科技大学 SUSTech；深圳大学；深圳技术大学）
+- **来源**：[arxiv.org/abs/2602.11645](https://arxiv.org/abs/2602.11645)
+- **资助**：国家重点研发计划、NSFC（12534003, 12374111）、广东省量子科学战略专项等
+
+## 研究问题（Research Question）
+
+核心问题：如何可靠地制备大面积、相纯、高质量的交变磁性（altermagnetic）α-MnTe 外延薄膜，并实验验证其本征交变磁特征。α-MnTe 被认定为室温交变磁体候选材料（TN > 300 K、强动量依赖自旋劈裂），是低功耗 MRAM、自旋转移矩/自旋轨道矩器件和磁传感器的候选，但器件化所必需的高质量薄膜一直是瓶颈。具体目标有两个：(1) 建立 MBE 生长参数（Te/Mn 束流比 × 生长温度）与 MnTe 相选择（α/γ/MnTe2）之间的定量相图，给出稳定纯 α 相的工艺窗口；(2) 在净磁矩近乎为零的前提下探测反常霍尔效应（AHE），以 Berry 曲率机制确认薄膜的“鲁棒交变磁性”。
+
+## 研究背景（Background）
+
+交变磁性是 2022 年前后由 Šmejkal、Sinova、Jungwirth 等提出的新磁相（PRX 12, 031042）：共线补偿磁序 + 非相对论性自旋劈裂，兼具铁磁级的时间反演破缺磁响应和反铁磁的优势（无杂散场、抗扰动、太赫兹动力学）。代表性材料体系包括 MnTe2、α-MnTe、CrSb、Mn5Si3、Rb 掺杂 V2Te2O 等；α-MnTe 的巨能带劈裂已被 ARPES（Krempaský Nature 2024、Osumi PRB 2024、Lee PRL 2024）、XMCD（Hariki PRL 2024）等实验证实。薄膜制备方面，前人工作各有缺陷：CVD 只能得到微米级小晶粒；PLD 与磁控溅射得到多晶；已有 MBE 尝试中，Jain 等在 Al2O3 上依赖缓冲层（Cr2O3-Bi2Te3 缓冲得纯 α 相，In2Se3 缓冲则出现 γ+β 混合相），Zhu 等在 SrTiO3 上始终含 γ-MnTe 包杂，Bey 等在 GaAs(111) 上界面失配导致大应变，Chilcote 等虽用 InP(111) 但中子衍射发现 Mn 富余缺陷诱发铁磁性。本文选择与 α-MnTe 晶格失配最小的 InP(111) 衬底，通过系统性参数扫描正面解决相纯度与缺陷问题。
+
+## 研究方法（Methods）
+
+**生长**：MBE 系统，本底 4×10⁻¹⁰ Torr；InP(111) 衬底先 500°C 退火 1 小时；Mn 源固定 750°C，通过 Te 源温度调节 Te/Mn 束流比（4.865–14.635，束流计标定），生长温度 250–500°C，系列样品厚度 30 nm；原位 RHEED 监控。**表征**：高分辨 XRD（ω–2θ，Rigaku SmartLab）以 α(0002)/γ(111) 特征峰强度比构建相图；倒易空间 Mapping（RSM，绕 InP(222)/(531)）定晶格常数与面内应变；Raman（532 nm，8 mW）以 A1g 强度独立验证相图；XPS（Mn 2p / Te 3d）定表面组分与价态；FIB 制样的截面 STEM/EDS（Titan Themis G2）验证界面与原子排列。**输运**：PPMS DynaCool（2–300 K，最高 14 T），六引线几何，Keithley 6221 交流电流 + SR830 锁相放大，测 Rxx(T) 与反常霍尔电阻 RAHE(T, H)。**理论**：DFT 计算 L–Γ–L′ 高对称方向的电子结构（含/不含 SOC），并基于自旋空间群（m′m′m 磁点群、非点式 C6 螺旋操作）对称性分析 AHE 伪矢量的容许方向。
+
+## 主要发现与核心结论（Main Results）
+
+1. **生长相图（核心工艺成果）**：α-MnTe 在高温 + 高 Te/Mn 束流比区间稳定——300°C 时束流比 < 6.962 只得纯 γ-MnTe，超过则 α/γ 混合；500°C 时除 5.827 外全部纯 α 相；束流比 4.865 时 450°C 以上由 γ 转纯 α，束流比 14.635 时 350°C 即可稳定纯 α 相；低温高束流比区出现多晶 MnTe2（极低束流比/特定条件下还析出单质 In、Te）。Raman A1g 强度相图与 XRD 相图相互印证（γ 相 A1g 强度约为 α 相 10 倍，可作相鉴别指纹）。
+2. **结构质量**：XRD 仅见 (000l) 峰、(0002) 峰旁出现 Laue 振荡 → 界面近原子级陡峭；RHEED 显示逐层生长；光镜显示厘米级连续薄膜。STEM/EDS 证实无需缓冲层的直接外延、原子级锐利界面、Mn/Te 有序排列、无可分辨缺陷。RSM 给出 a = 4.19 Å、c = 6.68 Å，面内拉伸应变 ~1%，归因于 α-MnTe 与 InP 热膨胀系数差（1.6×10⁻⁵ vs 4.7×10⁻⁶ K⁻¹）而非外延失配。
+3. **本征交变磁输运证据**：R(T) 在 TN ≈ 300 K 出现拐点，以下呈金属性；150 K 下 RAHE(H) 呈矩形磁滞回线而净磁矩趋零（磁化测量证实反铁磁行为）——正是补偿磁序 + Berry 曲率 AHE 的交变磁特征。DFT 证实 L–Γ–L′ 方向无 SOC 即自旋简并破缺（altermagnet 标志）。
+4. **AHE 符号反转**：10–250 K 升温过程中 RAHE 在 ~75 K 发生符号反转。作者排除外在机制（缺陷主导时符号不应随温度变；STEM 未见缺陷），将反转归因于 ~1% 拉伸应变调制下的 Berry 曲率演化（类比 CrTe2 薄膜与块体 MnTe 应变调控的文献行为）。
+
+## 潜在研究方向（Future Directions）
+
+1. **应变是把双刃剑**：CTE 失配带来的 ~1% 拉伸应变会改变磁结构、电子结构乃至诱导巨自旋劈裂，本文的 AHE 符号反转正与应变耦合——测“本征”性质时应变是需要解耦的干扰项；反之，衬底/应变工程可成为调控 AHE 符号与大小的旋钮（换衬底、应变缓冲层、柔性转移等尚待探索）。
+2. **符号反转机制是推断而非直接测量**：Berry 曲率随温度/应变的演化缺乏直接实验证据（如本薄膜的 ARPES 能带测量、第一性原理输运定量对比）；文中也承认表面存在痕量 Te 析出与 TeOx 氧化层，对器件界面质量的影响未评估。
+3. **领域内争议背景**：本文引用的 Zeng et al.（arXiv:2511.02447，同团队）题为 "Non-altermagnetic spin texture in MnTe"，提示 MnTe 自旋织构的交变磁诠释仍在动态争论中，本工作基于 m′m′m 磁点群的对称性分析需与后续实验相互检验。
+4. **走向器件与超快调控**：厘米级相纯薄膜为 SOT/MRAM 器件、磁传感铺路，但本文尚无任何器件演示；对超快方向而言，开放问题包括 Néel 序参量的飞秒动力学读出、太赫兹频段自旋动力学、以及把 AHE 这一直流诊断推广为全光/谐波（HHG）超快读出手段——这正是“序参量超快读出”课题可切入的材料平台。数据仅按需提供（不公开），复现依赖联系通讯作者。
+
+---
+
+**一句话总结**：这篇工作把 α-MnTe 交变磁薄膜从“衬底/相纯度/缺陷”困境中解放出来——用 InP(111) + MBE 系统相图（高 Te/Mn 比 + 高温 → 纯 α 相）获得厘米级、原子级界面、无缓冲层的外延膜，并在近零净磁矩下观测到 Berry 曲率起源的磁滞 AHE 及 75 K 符号反转（与 ~1% 热失配拉应变耦合），为室温交变磁自旋电子学和后续超快序参量研究提供了材料基础。
+
+笔记基于论文全文（PDF 直接提取）：/tmp/paper_2602.11645_full.txt
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.02447]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

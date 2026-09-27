@@ -142,3 +142,4 @@ merged_from: ["wiki/papers/2608.02263.md"]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

@@ -130,3 +130,4 @@ merged_from: ["wiki/papers/2601.02913.md"]
 - [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

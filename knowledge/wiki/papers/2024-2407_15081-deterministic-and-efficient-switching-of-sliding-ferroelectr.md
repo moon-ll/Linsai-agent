@@ -135,3 +135,4 @@ Memory is full. I'll skip the memory write and proceed directly with the structu
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

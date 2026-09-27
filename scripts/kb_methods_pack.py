@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""课题方法素材包生成（v7.0.6 批次三）。
+
+对每个活跃课题（optimizing/pending_review/drafts），按其 00 号设想的
+方法关键词匹配 KB 方法页 + 论文页方法卡（methods-backfill 产物），
+生成 03_method/kb-methods-pack.md 素材包——下轮 update_method_manual
+吸收时直接可用（方案缺装置/序列/参数细节时优先从此取材）。
+
+用法：
+    python3 scripts/kb_methods_pack.py                    # 全部活跃课题
+    python3 scripts/kb_methods_pack.py --proposal <id>    # 指定课题
+    python3 scripts/kb_methods_pack.py --self-check
+
+规范：仅标准库；零 LLM（检索 + 文件聚合）；写走原子写。
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+_SCRIPT_DIR = Path(__file__).parent.resolve()
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
+from common import load_json, now_utc, save_json
+from paths import PROJECT_ROOT
+
+try:
+    from logger import get_logger
+    _log = get_logger("kb_methods_pack")
+except Exception:
+    _log = None
+
+LIFECYCLE_PATH = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
+METHODS_DIR = PROJECT_ROOT / "knowledge" / "wiki" / "methods"
+PAPERS_DIR = PROJECT_ROOT / "knowledge" / "wiki" / "papers"
+BACKFILL_MARKER = "<!-- methods-backfill:v1 -->"
+STAGES = ("optimizing", "pending_review", "drafts")
+
+# 方法关键词启发式（英文方法缩写 + 中文方法词，与 backfill 同口径扩展）
+_KW_EN = (r"\b(?:HHG|TDDFT|SBE|TDSE|FROG|RABBITT|VMI|COLTRIMS|MOCVD|CVD|MBE"
+          r"|DFT|THz|XUV|OAM|SHG|Floquet|Berry|RPA|DMFT|Kubo|PINN)\b")
+_KW_CN = r"[一-龥]{2,6}(?:光谱|谱学|测量|探测|计算|模拟|沉积|外延|解理|泵浦|调控|方法|装置|技术)"
+
+
+def _proposal_ids(only: Optional[str] = None) -> List[str]:
+    lc = load_json(LIFECYCLE_PATH, default={})
+    out = []
+    for pid, st in (lc.get("proposals") or {}).items():
+        if only and pid != only:
+            continue
+        if st.get("status") in STAGES:
+            out.append(pid)
+    return out
+
+
+def _prop_dir(pid: str, status: str) -> Optional[Path]:
+    d = PROJECT_ROOT / "research_proposals" / status / pid
+    return d if d.exists() else None
+
+
+def _idea_text(prop_dir: Path) -> str:
+    for f in sorted(prop_dir.glob("00_*.md")):
+        try:
+            return f.read_text(encoding="utf-8")[:4000]
+        except Exception:
+            continue
+    return ""
+
+
+def _keywords(text: str) -> List[str]:
+    kws = set(re.findall(_KW_EN, text))
+    kws.update(re.findall(_KW_CN, text))
+    return sorted(kws)
+
+
+def _match_method_pages(kws: List[str], top: int = 8) -> List[Dict[str, str]]:
+    """按关键词匹配方法页（标题/别名/正文命中计分，零 LLM）。"""
+    scored: Dict[str, int] = {}
+    for f in METHODS_DIR.glob("*.md"):
+        try:
+            t = f.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        if "merged_into:" in t[:1200]:
+            continue  # 跳过 stub（frontmatter 含 merged_into，可能位于
+                      # tags/related 等长字段之后）
+        score = 0
+        for kw in kws:
+            if kw.lower() in f.stem.lower():
+                score += 3
+            head = t[:1500].lower()
+            if kw.lower() in head:
+                score += 2
+        if score:
+            scored[f.stem] = score
+    ranked = sorted(scored, key=lambda k: -scored[k])[:top]
+    out = []
+    for stem in ranked:
+        t = (METHODS_DIR / f"{stem}.md").read_text(encoding="utf-8")
+        title_m = re.search(r'^title:\s*"([^"]+)"', t, re.M)
+        # 摘原理+参数表头几行（手册吸收够用的最小单元）
+        body = re.sub(r"\A---\n.*?\n---\n", "", t, flags=re.S)
+        pm = re.search(r"## 原理\n+(.{0,400})", body, re.S)
+        out.append({
+            "stem": stem,
+            "title": title_m.group(1) if title_m else stem,
+            "digest": (pm.group(1).strip() if pm else body[:300]).replace("\n", " ")[:400],
+        })
+    return out
+
+
+def _match_paper_cards(kws: List[str], top: int = 6) -> List[Dict[str, str]]:
+    """匹配带方法卡的论文页（BACKFILL_MARKER 页优先，零 LLM）。"""
+    out = []
+    kws_low = [k.lower() for k in kws]
+    for f in PAPERS_DIR.glob("*.md"):
+        try:
+            t = f.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        if BACKFILL_MARKER not in t:
+            continue
+        score = sum(2 for k in kws_low if k in t[:6000].lower())
+        if not score:
+            continue
+        m = re.search(r"## 研究方法（方法卡）\n(.*?)(?=\n## |\Z)", t, re.S)
+        if not m:
+            continue
+        card = m.group(1)
+        pm = re.search(r"\*\*方法\*\*：(.+)", card)
+        params = re.findall(r"^\| (.+?) \|", card, re.M)[:4]
+        out.append({
+            "page": f.stem,
+            "method": (pm.group(1) if pm else "")[:120],
+            "params_sample": "；".join(p.strip() for p in params if p.strip())[:300],
+            "score": score,
+        })
+        if len(out) >= 40:
+            break
+    out.sort(key=lambda x: -x["score"])
+    return out[:top]
+
+
+def generate_pack(pid: str, dry_run: bool = False) -> Dict[str, Any]:
+    """为课题生成/刷新方法素材包。"""
+    lc = load_json(LIFECYCLE_PATH, default={})
+    st = (lc.get("proposals") or {}).get(pid, {})
+    status = st.get("status", "optimizing")
+    prop_dir = _prop_dir(pid, status)
+    if not prop_dir:
+        return {"pid": pid, "ok": False, "error": "课题目录不存在"}
+    idea = _idea_text(prop_dir)
+    kws = _keywords(idea)
+    if not kws:
+        return {"pid": pid, "ok": False, "error": "未提取到方法关键词"}
+    pages = _match_method_pages(kws)
+    cards = _match_paper_cards(kws)
+
+    lines = [
+        f"# 课题方法素材包（KB 自动聚合）",
+        "",
+        f"- 课题：{pid}",
+        f"- 生成时间：{now_utc()}",
+        f"- 方法关键词：{'、'.join(kws[:14])}",
+        "",
+        "> 用途：update_method_manual / writer 写方案时的可实施细节来源。",
+        "> 参数必须按参数溯源纪律标注来源；本包为 KB 索引摘要，取参数前读对应页原文。",
+        "",
+        f"## 一、匹配的知识库方法页（{len(pages)}）",
+        "",
+    ]
+    for p in pages:
+        lines.append(f"### {p['title']}")
+        lines.append(f"页：knowledge/wiki/methods/{p['stem']}.md")
+        lines.append(f"摘要：{p['digest']}")
+        lines.append("")
+    lines.append(f"## 二、带方法卡的论文页（{len(cards)}）")
+    lines.append("")
+    for c in cards:
+        lines.append(f"### {c['method'] or c['page']}")
+        lines.append(f"页：knowledge/wiki/papers/{c['page']}.md")
+        if c["params_sample"]:
+            lines.append(f"参数样例：{c['params_sample']}")
+        lines.append("")
+    content = "\n".join(lines)
+    out_path = prop_dir / "03_method" / "kb-methods-pack.md"
+    if not dry_run:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(content, encoding="utf-8")
+    return {"pid": pid, "ok": True, "pages": len(pages), "cards": len(cards),
+            "kws": len(kws), "path": str(out_path.relative_to(PROJECT_ROOT))}
+
+
+def run(only: Optional[str] = None, dry_run: bool = False) -> None:
+    pids = _proposal_ids(only)
+    print(f"○ 课题方法素材包生成（{len(pids)} 个课题{'，dry-run' if dry_run else ''}）")
+    ok_n = 0
+    for pid in pids:
+        r = generate_pack(pid, dry_run=dry_run)
+        if r.get("ok"):
+            ok_n += 1
+            print(f"  ✓ {pid[:48]:48} 方法页 {r['pages']} + 论文卡 {r['cards']}（关键词 {r['kws']}）")
+        else:
+            print(f"  ✗ {pid[:48]:48} {r.get('error', '')}")
+    print(f"{'✓' if not dry_run else '○'} 完成 {ok_n}/{len(pids)}")
+
+
+def _self_check() -> int:
+    failures = []
+    # 关键词提取
+    kws = _keywords("利用 HHG 光谱学与 THz 泵浦探测测量交变磁体自旋劈裂，配合 TDDFT 模拟。")
+    if "HHG" not in kws or "TDDFT" not in kws:
+        failures.append(f"英文关键词漏提: {kws}")
+    if not any("测量" in k or "模拟" in k for k in kws):
+        failures.append(f"中文关键词漏提: {kws}")
+    # stub 页排除
+    stub = PROJECT_ROOT / "knowledge" / "wiki" / "methods" / "磁性空间群群论对称性分析.md"
+    if stub.exists():
+        t = stub.read_text(encoding="utf-8")
+        if "merged_into:" in t[:400] and _match_method_pages(["磁性空间群"], top=20):
+            hits = [x["stem"] for x in _match_method_pages(["磁性空间群"], top=20)]
+            if "磁性空间群群论对称性分析" in hits:
+                failures.append("stub 页未被排除")
+    if failures:
+        for x in failures:
+            print(f"✗ {x}")
+        return 1
+    print("✓ kb_methods_pack 自检通过")
+    return 0
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="课题方法素材包生成")
+    parser.add_argument("--proposal", type=str, default="", help="指定课题 id")
+    parser.add_argument("--dry-run", action="store_true", help="预览不落盘")
+    parser.add_argument("--self-check", action="store_true", help="运行自检")
+    args = parser.parse_args(argv)
+    if args.self_check:
+        return _self_check()
+    run(only=args.proposal or None, dry_run=args.dry_run)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

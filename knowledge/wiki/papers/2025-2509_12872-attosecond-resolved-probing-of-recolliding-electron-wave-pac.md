@@ -240,3 +240,4 @@ merged_from: ["wiki/papers/2509.12872.md"]
 - [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

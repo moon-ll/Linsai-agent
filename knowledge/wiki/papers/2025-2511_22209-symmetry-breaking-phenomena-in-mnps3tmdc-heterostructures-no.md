@@ -200,3 +200,4 @@ merged_from: ["wiki/papers/2511.22209.md"]
 - [[固体高次谐波]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

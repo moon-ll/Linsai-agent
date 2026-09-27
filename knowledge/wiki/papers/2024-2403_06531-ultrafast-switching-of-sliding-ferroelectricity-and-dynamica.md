@@ -123,3 +123,4 @@ merged_from: ["wiki/papers/2403.06531.md"]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

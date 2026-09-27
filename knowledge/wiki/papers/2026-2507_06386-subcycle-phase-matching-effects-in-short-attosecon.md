@@ -140,3 +140,4 @@ merged_from: ["wiki/papers/2507.06386.md"]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

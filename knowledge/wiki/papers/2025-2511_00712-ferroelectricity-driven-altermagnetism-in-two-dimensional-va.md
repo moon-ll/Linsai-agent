@@ -154,3 +154,4 @@ merged_from: ["wiki/papers/2511.00712.md"]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

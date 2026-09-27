@@ -149,3 +149,4 @@ merged_from: ["wiki/papers/2505.24186.md"]
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+<!-- methods-backfill:v1 -->

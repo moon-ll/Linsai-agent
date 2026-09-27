@@ -28,7 +28,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any, Dict
 
-from paths import KNOWLEDGE_DIR
+from paths import KNOWLEDGE_DIR, PROJECT_ROOT
 from kb_graph import _load_graph, get_graph_summary
 from kb_index import get_index_status, list_raw_files
 from kb_wiki import list_wiki_pages, get_wiki_page
@@ -118,9 +118,53 @@ def get_kb_health() -> Dict[str, Any]:
         "alias_hit_rate": alias_hit_rate,
         "week_new": week_count,
         "pending_distill": pending_distill,
+        "methods_card_coverage": _methods_card_coverage(),
         "growth_candidates": len(candidates),
         "built_at": status.get("built_at", ""),
     }
+
+
+def _methods_card_coverage() -> Dict[str, Any]:
+    """方法卡覆盖率（v7.0.6 方法学升级指标）。
+
+    methods 专题：非 stub 页中有参数表的比例；papers 页：方法卡回补
+    标记（methods-backfill:v1）渗透率。供周健康检查跟踪升级进度。
+    """
+    out = {"methods_pages": 0, "methods_with_params": 0, "papers_total": 0,
+           "papers_with_card": 0}
+    try:
+        mdir = KNOWLEDGE_DIR / "wiki" / "methods"
+        for f in mdir.glob("*.md"):
+            try:
+                t = f.read_text(encoding="utf-8")
+            except Exception:
+                continue
+            if "merged_into:" in t[:1200]:
+                continue
+            out["methods_pages"] += 1
+            if "参数表" in t:
+                out["methods_with_params"] += 1
+    except Exception:
+        pass
+    try:
+        pdir = KNOWLEDGE_DIR / "wiki" / "papers"
+        for f in pdir.glob("*.md"):
+            out["papers_total"] += 1
+        # 渗透率用 grep 式扫描代价高（2121 页），改用回补台账 + 轻采样：
+        # 台账 ok 状态即带方法卡
+        st_path = PROJECT_ROOT / "memory" / "methods-backfill-state.json"  # memory 在根下
+        import json as _json
+        if st_path.exists():
+            st = _json.loads(st_path.read_text(encoding="utf-8"))
+            out["papers_with_card"] = sum(
+                1 for v in (st.get("pages") or {}).values() if v.get("status") == "ok")
+    except Exception:
+        pass
+    if out["methods_pages"]:
+        out["methods_params_rate"] = round(out["methods_with_params"] / out["methods_pages"], 3)
+    if out["papers_total"]:
+        out["papers_card_rate"] = round(out["papers_with_card"] / out["papers_total"], 4)
+    return out
 
 
 def _compute_graph_connectivity() -> float:
