@@ -218,7 +218,7 @@ class CompletionMixin:
                         except Exception:
                             pass  # 状态写入失败不阻断达标判定
 
-        # v6.10.14: 平台期转评审团（分层策略）——0.70-0.85 主平台带是
+        # v6.10.14 + v7.1.8: 平台期转评审团（分层策略）——0.70-0.85 主平台带是
         # "逃生阀晋级→reject_lean→人工退回"无效循环的主体（实测 09-13
         # 复盘：133 次评分仅 3 次模块通过、0 次质量晋级，3 次晋级全靠
         # 最大轮数逃生阀且全被退回；平台带课题每课题末端空转 30-40h
@@ -226,6 +226,14 @@ class CompletionMixin:
         # 平台期：置 panel_review_requested，调度跳过自动循环（机时让
         # 给爬坡型课题），进人工队列等评审团深度修改；人工处理完由
         # clear_panel_request 清除恢复自动循环。
+        #
+        # v7.1.8 用户裁决（基于"产出研究人员可执行的课题"目标）：
+        # r3 完成即触发评审团（不依赖分数窗口，r3 是质量天花板自然信号）。
+        # 旧"4 轮原地踏步"检测在 score_history 跨重置/跨状态后窗口破坏，
+        # 看板 5 个平台期课题 panel_review_requested 0 次命中——这条路径
+        # 几乎不生效。新路径以"rounds>=3 + 本轮完成"为硬触发，无论分数。
+        # 已通过评审团的课题由 clear_panel_request 清标志 + 评审团修改后
+        # 重置 rounds 进入下一轮评审周期。
         PANEL_FLOOR = 0.70
         PANEL_ROUNDS = 4
         if (
@@ -253,6 +261,39 @@ class CompletionMixin:
                             self._set_proposal_state(proposal_id, prop_state)
                         except Exception:
                             pass
+
+        # v7.1.8: r3 完成即触发评审团（不依赖分数窗口）。
+        # 触发条件：
+        #   - 当前 rounds >= 3（即已完成 r3，本轮为 r4 或后续）
+        #   - 本轮 rounds 已推进（rounds 比 _check_done 进入时的快照多 1）
+        #   - 尚未请求过 panel（避免重复触发）
+        # 效果：r3 → r4 切换的瞬间置 panel_review_requested，调度层
+        #   （_focus_proposal_for_slot v6.10.14）跳过自动循环，机时让
+        #   位给爬坡型课题；评审团深度修改 + review_dossier + 7 天人工
+        #   否决窗口后，clear_panel_request 清标志，rounds 重置进入
+        #   下一轮评审周期。
+        _PANEL_R3_TRIGGER = 3
+        if (
+            rounds >= _PANEL_R3_TRIGGER
+            and not prop_state.get("panel_review_requested")
+            and not prop_state.get("panel_review_completed_for_round")
+        ):
+            try:
+                prop_state["panel_review_requested"] = True
+                prop_state["panel_requested_at"] = now_utc()
+                prop_state["panel_review_reason"] = (
+                    f"v7.1.8 r{_PANEL_R3_TRIGGER} 完成触发评审团（不依赖分数窗口）："
+                    f"已完成{rounds}轮自动优化（当前{last_score:.2f}），"
+                    f"按用户目标'产出研究人员可执行的课题'转入评审团深度修改"
+                )
+                self._set_proposal_state(proposal_id, prop_state)
+                if _log:
+                    _log.info(
+                        f"[{proposal_id}] r3 触发评审团（v7.1.8），"
+                        f"rounds={rounds}，分数={last_score:.2f}"
+                    )
+            except Exception:
+                pass
 
         # v6.8.16 改进1: 质量下降检测
         # 连续 3 轮分数下降 → 标记 quality_declining，附加质量警告

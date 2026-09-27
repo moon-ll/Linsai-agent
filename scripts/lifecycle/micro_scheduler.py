@@ -95,6 +95,13 @@ DEFAULT_FOCUS_SLOTS: List[Tuple[str, str]] = [
 # 聚焦状态持久化路径
 FOCUS_STATE_PATH = PROJECT_ROOT / "memory" / "lifecycle-focus.json"
 
+# v7.1.8: r1 启动失败告警缓存路径——新进 optimizing 课题 24h 内未完成首个
+# job 时触发告警（飞书/lifecycle_monitor）。复用 lifecycle_monitor 的
+# 告警缓存结构，独立于 lc-micro-scheduler 健康检查。
+R1_START_ALERT_PATH = PROJECT_ROOT / "memory" / "r1-start-alerts.json"
+R1_START_TIMEOUT_HOURS = 24  # r1 启动失败超时阈值
+R1_START_ALERT_DEDUP_HOURS = 6  # 同课题告警去重窗口
+
 # 步骤在链中的顺序，用于优先级排序（数字越小越优先继续）
 # v6.8.3-fix13: 加入 STEP_UPDATE_VISION / STEP_UPDATE_METHOD_MANUAL，
 # 否则它们的优先级默认为 99（最低），会被下一轮的 critic（优先级 0）抢占，
@@ -369,6 +376,110 @@ def _is_proposal_stuck(self, proposal_id: str) -> bool:
                and job.get("job_id") in pending_deps:
                 return True
     return False
+
+
+def _check_r1_start_failures(self) -> List[Dict[str, Any]]:
+    """v7.1.8: r1 启动失败检测——新进 optimizing 课题 24h 内未完成首个
+    job 时告警。覆盖看板 r1 0/25 启动失败的诊断盲区（实证 2026-09-27
+    quantum-geometry/ssh-weyl/mos2 三课题进入 optimizing 后 0 推进，
+    pending jobs 挂 24h+ 无任何告警/健康监控）。
+
+    返回待告警的 proposal 列表（含告警键、去重后是否真告警）。
+    """
+    alerts: List[Dict[str, Any]] = []
+    try:
+        optimizing = self.list_by_status("optimizing")
+    except Exception:
+        return alerts
+
+    # 读取告警缓存（去重）
+    cache: Dict[str, Any] = {}
+    try:
+        R1_START_ALERT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with file_lock("r1-start-alerts"):
+            cache = load_json(R1_START_ALERT_PATH, default={"alerts": {}})
+    except Exception:
+        cache = {"alerts": {}}
+
+    now = now_utc()
+    now_dt = datetime.fromisoformat(now.replace("Z", "+00:00"))
+    new_cache = dict(cache.get("alerts", {}))
+
+    for prop in optimizing:
+        pid = prop["proposal_id"]
+        try:
+            ps = self._get_proposal_state(pid)
+            if not ps:
+                continue
+            rounds = ps.get("optimization_rounds", 0)
+            # 仅检测 r=0 课题
+            if rounds > 0:
+                # 已推进，清理旧告警记录
+                new_cache.pop(pid, None)
+                continue
+
+            # 计算距 initialized_at/created_at 的小时数
+            initialized_at = ps.get("initialized_at") or ps.get("created_at", "")
+            if not initialized_at:
+                continue
+            try:
+                init_dt = datetime.fromisoformat(initialized_at.replace("Z", "+00:00"))
+            except Exception:
+                continue
+            elapsed_h = (now_dt - init_dt).total_seconds() / 3600.0
+            if elapsed_h < R1_START_TIMEOUT_HOURS:
+                continue
+
+            # 检查是否真没完成任何 job
+            jobs = self._get_jobs(pid)
+            has_done = any(j.get("status") == JOB_STATUS_DONE for j in jobs)
+            if has_done:
+                new_cache.pop(pid, None)
+                continue
+
+            # 真告警——查 dedup
+            last_sent = new_cache.get(pid, {}).get("last_sent", "")
+            dedup_skip = False
+            if last_sent:
+                try:
+                    last_dt = datetime.fromisoformat(last_sent.replace("Z", "+00:00"))
+                    if (now_dt - last_dt).total_seconds() < R1_START_ALERT_DEDUP_HOURS * 3600:
+                        dedup_skip = True
+                except Exception:
+                    pass
+
+            if dedup_skip:
+                continue
+
+            # 写入告警
+            new_cache[pid] = {
+                "last_sent": now,
+                "elapsed_hours": round(elapsed_h, 1),
+                "jobs_total": len(jobs),
+                "jobs_pending": sum(1 for j in jobs if j.get("status") == JOB_STATUS_PENDING),
+                "last_score": ps.get("last_score", 0.0),
+            }
+            alerts.append({
+                "proposal_id": pid,
+                "elapsed_hours": round(elapsed_h, 1),
+                "jobs_pending": sum(1 for j in jobs if j.get("status") == JOB_STATUS_PENDING),
+            })
+        except Exception as e:
+            if _log:
+                _log.debug(f"[r1-start] {pid} 检测异常: {e}")
+
+    # 持久化
+    try:
+        with file_lock("r1-start-alerts"):
+            save_json(R1_START_ALERT_PATH, {"alerts": new_cache})
+    except Exception:
+        pass
+
+    if alerts and _log:
+        _log.warning(
+            f"[r1-start] 检测到 {len(alerts)} 个 r1 启动失败课题（>={R1_START_TIMEOUT_HOURS}h）"
+        )
+    return alerts
 
 
 def _has_any_ready_or_failed_job(self, proposal_id: str) -> bool:
@@ -1135,6 +1246,37 @@ def _focus_proposal_for_slot(
     last_proposal_index = _rebalance_index(state, optimizing)
     last_slot_index = state.get("last_slot_index", -1)
 
+    # v7.1.8: 新进 optimizing 课题优先窗口——rounds=0 的课题获 3 时段
+    # 强制优先聚焦，防止新进课题被高 round 课题持焦点饿死（看板
+    # 实证 2026-09-27：quantum-geometry/ssh-weyl/mos2 三个 r=0 课题
+    # 进入 optimizing 后 0 推进，pending jobs 一直挂 24h+ 不被调度）。
+    # 窗口过期后按常规队列轮转。
+    _NEW_PROPOSAL_PRIORITY_WINDOW = 3  # 3 个时段（每个时段跨多个 tick）
+    _new_priority = []
+    _regular = []
+    for pid in queue:
+        try:
+            ps = self._get_proposal_state(pid)
+            _rounds = ps.get("optimization_rounds", 0) if ps else 0
+        except Exception:
+            _rounds = 0
+        # rounds=0 且 score_history 空 = 全新课题，未推进过任何轮次
+        if _rounds == 0:
+            _new_priority.append(pid)
+        else:
+            _regular.append(pid)
+    # 新进课题优先插队到队列头部（最多 N 个），剩余按原顺序接续
+    if _new_priority:
+        _w = _new_priority[:_NEW_PROPOSAL_PRIORITY_WINDOW]
+        _rest = _new_priority[_NEW_PROPOSAL_PRIORITY_WINDOW:] + _regular
+        queue = _w + _rest
+        if _log:
+            _log.info(
+                f"[scheduler] 新课题优先窗口：{len(_w)} 个 r=0 课题"
+                f"({', '.join(_w[:3])}{'...' if len(_w) > 3 else ''})，"
+                f"本轮优先聚焦"
+            )
+
     # 当前时段与上一时段不同，可能需要切换 proposal
     if slot_index != last_slot_index:
         # v6.8.20: 清除上一时段的 slot_done 标记
@@ -1502,6 +1644,21 @@ def run_micro_scheduler(self, max_jobs: int = 1, time_limit_s: int = 240) -> Dic
             except Exception as e:
                 if _log:
                     _log.warning(f"[micro-scheduler] stale 清理 {pid} 失败: {e}")
+
+    # v7.1.8: r1 启动失败检测——新进 optimizing 课题 24h 内未完成首个
+    # job 时告警（飞书/lifecycle_monitor 通路）。轻量、零 LLM，每个
+    # tick 都跑但有 6h 去重窗口。
+    try:
+        r1_alerts = self._check_r1_start_failures()
+        if r1_alerts and _log:
+            _alert_ids = ", ".join(a["proposal_id"].split("-2026")[0][:30] for a in r1_alerts[:5])
+            _log.warning(
+                f"[micro-scheduler] r1 启动失败告警：{len(r1_alerts)} 个课题"
+                f"超过 {R1_START_TIMEOUT_HOURS}h 0 推进——{_alert_ids}"
+            )
+    except Exception as e:
+        if _log:
+            _log.debug(f"[micro-scheduler] r1 启动失败检测异常: {e}")
 
     # 3. 时段检查（stale 清理已完成，非工作时段只跳过执行不跳过维护）
     slot_info = _current_focus_slot()

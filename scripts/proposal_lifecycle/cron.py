@@ -358,6 +358,12 @@ class CronMixin:
         """v6.10.14: 清除平台期评审团请求标志，恢复课题自动轮转。
 
         评审团完成深度修改后人工调用（或评审团执行脚本收尾调用）。
+
+        v7.1.8: 同时记录 panel_review_completed_for_round = 当前 rounds，
+        防止 completion.py 的 r3 触发逻辑在评审团完成后立刻又触发一次
+        （评审团深度修改通常不重置 rounds，clear_panel_request 后 r3
+        触发条件仍满足）。下一轮评审周期需人工主动调用
+        reset_panel_cycle 才解除（参见 reset_panel_cycle 接口）。
         """
         prop_state = self._get_proposal_state(proposal_id)
         if not prop_state:
@@ -370,11 +376,37 @@ class CronMixin:
             fresh.pop("panel_review_reason", None)
             fresh["panel_review_cleared_at"] = now_utc()
             fresh["panel_review_clear_reason"] = reason[:200]
+            # v7.1.8: 记录本次评审团完成时的 rounds，作为下一轮 r3 触发
+            # 的对照基线。completion.py 的 r3 触发要求
+            # "panel_review_completed_for_round 未设置"，所以本轮触发过
+            # 评审团的课题在本周期内不再触发（避免完成评审后立即又触发）。
+            _rounds_now = fresh.get("optimization_rounds", 0)
+            fresh["panel_review_completed_for_round"] = _rounds_now
             fresh["updated_at"] = now_utc()
             self._set_proposal_state(proposal_id, fresh)
         if _log:
             _log.info(f"清除平台期评审团请求: {proposal_id} ({reason})")
         return {"success": True, "proposal_id": proposal_id, "cleared_at": now_utc()}
+
+    def reset_panel_cycle(self, proposal_id: str, reason: str = "") -> Dict[str, Any]:
+        """v7.1.8: 重置 panel_review_completed_for_round 标志，允许下一轮评审周期再触发 r3。
+
+        评审团深度修改后人工重置 rounds 进入新周期时调用（或评审团收尾
+        脚本调用）。仅清 panel_review_completed_for_round，不动其他标志。
+        """
+        prop_state = self._get_proposal_state(proposal_id)
+        if not prop_state:
+            return {"success": False, "error": f"proposal 未注册: {proposal_id}"}
+        with file_lock(f"proposal-{proposal_id}"):
+            fresh = self._get_proposal_state(proposal_id)
+            fresh.pop("panel_review_completed_for_round", None)
+            fresh["panel_cycle_reset_at"] = now_utc()
+            fresh["panel_cycle_reset_reason"] = reason[:200]
+            fresh["updated_at"] = now_utc()
+            self._set_proposal_state(proposal_id, fresh)
+        if _log:
+            _log.info(f"重置评审周期: {proposal_id} ({reason})")
+        return {"success": True, "proposal_id": proposal_id}
 
     def run_daily_orchestrator(self) -> Dict[str, Any]:
         """每日编排器：一个入口执行全部 cron 任务，各环节独立、容错。

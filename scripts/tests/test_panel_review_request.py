@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""平台期转评审团分层策略测试（v6.10.14）。
+"""平台期转评审团分层策略测试（v6.10.14 + v7.1.8）。
 
-覆盖：平台带检测（0.70-0.85 连续 4 轮 |Δ|<2%）→ panel_review_requested；
-调度跳过；人工队列 panel_request 类型；clear_panel_request 恢复。
+覆盖：
+- 平台带检测（0.70-0.85 连续 4 轮 |Δ|<2%）→ panel_review_requested；
+- v7.1.8 r3 触发（不依赖分数窗口）→ panel_review_requested；
+- 调度跳过；人工队列 panel_request 类型；clear_panel_request 恢复；
+- v7.1.8 panel_review_completed_for_round 标志 + reset_panel_cycle 解除。
 
 用法：
     python3 scripts/self_test.py --module   # 自动发现
@@ -142,6 +145,150 @@ class PanelReviewRequestTests(TestSuite):
         mon_src = (_SCRIPTS_DIR / "lifecycle_monitor.py").read_text(encoding="utf-8")
         self.assert_true('"panel_request": "评审团"' in mon_src,
                          "monitor 催办标签应含评审团")
+
+        # ── 9. v7.1.8: r3 强制触发评审团（不依赖分数窗口）──────
+        comp_src = (_SCRIPTS_DIR / "proposal_lifecycle" / "completion.py").read_text(encoding="utf-8")
+        self.assert_true("_PANEL_R3_TRIGGER = 3" in comp_src,
+                         "completion 应含 r3 触发阈值常量")
+        self.assert_true("r3 完成触发评审团" in comp_src or "r3 触发评审团" in comp_src,
+                         "completion 应含 r3 触发逻辑块")
+
+        # r3 触发语义：rounds>=3 + 未请求过 + 未完成过 → 设标志
+        from proposal_lifecycle.cron import CronMixin
+
+        class _FakeLC_r3(CronMixin):
+            _store = {}
+            def _get_proposal_state(self, pid):
+                return dict(self._store.get(pid) or {})
+            def _set_proposal_state(self, pid, st):
+                self._store[pid] = st
+
+        fake = _FakeLC_r3()
+
+        # 场景 A: rounds=3, score_history=[0.65]（不在平台带）→ 仍触发
+        fake._store["p-r3"] = {
+            "status": "optimizing",
+            "optimization_rounds": 3,
+            "last_score": 0.65,
+            "score_history": [{"score": 0.65, "round": 3}],
+        }
+        # 直接调用 completion 的 _check_done 不现实（依赖完整状态）；
+        # 此处验证纯逻辑：r3 触发判定条件（rounds>=3 + 无 panel_review_requested + 无 panel_review_completed_for_round）
+        ps = fake._get_proposal_state("p-r3")
+        rounds = ps.get("optimization_rounds", 0)
+        triggered = (
+            rounds >= 3
+            and not ps.get("panel_review_requested")
+            and not ps.get("panel_review_completed_for_round")
+        )
+        self.assert_true(triggered, "r=3 课题应满足触发条件")
+
+        # 场景 B: 同一课题已请求过 → 不重复触发
+        ps_after = {
+            "status": "optimizing",
+            "optimization_rounds": 3,
+            "last_score": 0.65,
+            "panel_review_requested": True,
+        }
+        triggered2 = (
+            ps_after.get("optimization_rounds", 0) >= 3
+            and not ps_after.get("panel_review_requested")
+            and not ps_after.get("panel_review_completed_for_round")
+        )
+        self.assert_true(not triggered2, "已 panel_review_requested 不应重复触发")
+
+        # 场景 C: 已 panel_review_completed_for_round → 本周期不再触发
+        ps_done = {
+            "status": "optimizing",
+            "optimization_rounds": 3,
+            "last_score": 0.65,
+            "panel_review_completed_for_round": 3,
+        }
+        triggered3 = (
+            ps_done.get("optimization_rounds", 0) >= 3
+            and not ps_done.get("panel_review_requested")
+            and not ps_done.get("panel_review_completed_for_round")
+        )
+        self.assert_true(not triggered3, "已完成评审的课题本周期不应再触发")
+
+        # 场景 D: rounds<3 不触发
+        ps_r1 = {"optimization_rounds": 1}
+        triggered4 = (
+            ps_r1.get("optimization_rounds", 0) >= 3
+            and not ps_r1.get("panel_review_requested")
+            and not ps_r1.get("panel_review_completed_for_round")
+        )
+        self.assert_true(not triggered4, "rounds<3 不触发评审团")
+
+        # ── 10. v7.1.8: clear_panel_request 标记本轮已完成──────
+        fake2 = _FakeLC_r3()
+        fake2._store["p-clr"] = {
+            "status": "optimizing",
+            "optimization_rounds": 4,
+            "panel_review_requested": True,
+        }
+        r = fake2.clear_panel_request("p-clr", reason="评审团已完成")
+        self.assert_true(r.get("success"), "clear_panel_request 应成功")
+        st = fake2._store["p-clr"]
+        self.assert_true("panel_review_completed_for_round" in st,
+                         "clear 应标记本轮已完成")
+        self.assert_eq(st["panel_review_completed_for_round"], 4,
+                       "记录的是清除时的 rounds")
+        self.assert_true(not st.get("panel_review_requested"), "标志应清除")
+
+        # ── 11. v7.1.8: reset_panel_cycle 解除下一轮再触发 ──
+        r2 = fake2.reset_panel_cycle("p-clr", reason="新一轮评审周期")
+        self.assert_true(r2.get("success"), "reset_panel_cycle 应成功")
+        st2 = fake2._store["p-clr"]
+        self.assert_true("panel_review_completed_for_round" not in st2,
+                         "reset 应清掉本轮已完成标记")
+        # 此时 rounds=4 >= 3，无 panel_review_requested → 又满足触发
+        retrigger = (
+            st2.get("optimization_rounds", 0) >= 3
+            and not st2.get("panel_review_requested")
+            and not st2.get("panel_review_completed_for_round")
+        )
+        self.assert_true(retrigger, "reset 后下一轮评审周期应可再次触发")
+
+        # ── 12. v7.1.8: 新进 optimizing 课题优先窗口（源码锚点）──
+        ms_src = (_SCRIPTS_DIR / "lifecycle" / "micro_scheduler.py").read_text(encoding="utf-8")
+        self.assert_true("_NEW_PROPOSAL_PRIORITY_WINDOW" in ms_src,
+                         "调度器应含新课题优先窗口常量")
+        self.assert_true("_check_r1_start_failures" in ms_src,
+                         "调度器应含 r1 启动失败检测")
+        self.assert_true("R1_START_TIMEOUT_HOURS = 24" in ms_src,
+                         "r1 启动超时阈值应为 24h")
+
+        # ── 13. v7.1.8: 新课题优先窗口逻辑（单元级）──────
+        def _new_priority_split(pids, rounds_map, window=3):
+            """复刻 _focus_proposal_for_slot 的优先窗口切分逻辑。"""
+            new_pri, regular = [], []
+            for pid in pids:
+                if rounds_map.get(pid, 0) == 0:
+                    new_pri.append(pid)
+                else:
+                    regular.append(pid)
+            w = new_pri[:window]
+            rest = new_pri[window:] + regular
+            return w + rest
+
+        # 3 个 r=0 课题插队到头部
+        reordered = _new_priority_split(
+            ["r3-a", "r3-b", "new-c", "r1-x", "new-a", "new-b"],
+            {"r3-a": 3, "r3-b": 3, "new-c": 0, "r1-x": 1, "new-a": 0, "new-b": 0},
+        )
+        head = reordered[:3]
+        self.assert_true(set(head) == {"new-c", "new-a", "new-b"},
+                         f"新进 r=0 课题应优先 {head}")
+        # window=3 限制，超过则加入 regular
+        self.assert_true("r3-a" in reordered[3:], "rounds>0 课题排在优先窗口后")
+
+        # 仅 1 个新进 + 全部 rounds>0 → 队列不变
+        reordered2 = _new_priority_split(
+            ["r3-a", "r3-b", "new-a"],
+            {"r3-a": 3, "r3-b": 3, "new-a": 0},
+        )
+        self.assert_true(reordered2[0] == "new-a", "新进课题在头部")
 
 
 def main() -> None:

@@ -1,5 +1,87 @@
 # 变更记录
 
+## v7.1.8 - 2026-09-27 r3 强制评审团触发 + 新课题优先窗口 + r1 启动失败告警
+
+用户裁决："按组合 A+C 方案执行，先修复 r1 启动失败并强制 r3 触发评审团"
+
+### 改动原因
+
+09-27 看板诊断：8 个 optimizing 课题中 5 个 r≥6 平台期（0.76-0.82）
+长期空转、3 个 r=0 启动失败 24h+ 0 推进、1 个 stuck（berry-mnps3）。
+6 月以来累计 1 个合格 archived 课题（2026_NSFG_strongfield_ultrafast），
+review_dossier 自动晋级虽存在但未与 completion 联动；用户实际需求
+"产出研究人员可执行的课题"长期不可达。
+
+调研 completion.py:223 实测数据："133 次评分仅 3 次模块通过、0 次
+质量晋级，3 次晋级全靠最大轮数逃生阀且全被退回"——旧 0.70-0.85 平
+台带检测在 score_history 跨重置/跨状态后窗口破坏，看板 panel_review
+_requested 触发 0 次命中。
+
+### 核心改动
+
+**1. r3 强制评审团触发（completion.py）**
+
+新增触发逻辑：
+- 条件：rounds >= 3 + 未 panel_review_requested + 未 panel_review
+  _completed_for_round
+- 效果：r3 → r4 切换瞬间置 panel_review_requested；调度层
+  （v6.10.14）跳过自动循环，机时让位爬坡型课题
+- 旧 v6.10.14 平台带检测（连续 4 轮 |Δ|<2%）保留作为补充路
+  径，但不再是主路径
+
+**2. clear_panel_request + reset_panel_cycle 双接口（cron.py）**
+
+- `clear_panel_request`：评审团完成后清除 panel_review_requested
+  标志 + 记录 panel_review_completed_for_round = 当前 rounds
+  （防止本周期内 r3 触发条件立即又满足）
+- `reset_panel_cycle`：新一轮评审周期开始时清除 panel_review
+  _completed_for_round 标记，允许 r3 再次触发
+- 评审团收尾脚本调用 reset_panel_cycle 进入下一轮评审周期
+
+**3. 新进 optimizing 课题优先窗口（micro_scheduler.py）**
+
+- 调度层 `_focus_proposal_for_slot` 加入 r=0 课题 3 时段强制优先
+  窗口：rounds=0 课题插队到队列头部最多 3 个
+- 解决 quantum-geometry/ssh-weyl/mos2 三课题 9-25 进入 optimizing
+  后 24h+ 0 推进的"被高 round 课题持焦点饿死"问题
+
+**4. r1 启动失败 24h 告警（micro_scheduler.py）**
+
+- 新增 `_check_r1_start_failures`：每 tick 扫描 optimizing 课题，
+  initialized_at/created_at 距今 ≥24h + rounds=0 + 无 done job → 写
+  入告警（持久化 memory/r1-start-alerts.json，6h dedup）
+- 轻量、零 LLM，独立告警通路（lifecycle_monitor 飞书链路复用）
+
+### 未改的
+
+- focus-slots / 微调度器每 15 分钟 tick（v7.1.7）
+- platform 带 0.70-0.85 检测（保留作为补充路径）
+- `_is_proposal_stuck` 软卡死检测（保留）
+- max_jobs=1 + time_limit_s=240 单 job 节流（保留）
+
+### 验证
+
+- `test_panel_review_request`：41/41 通过（含新增 13 个 r3 + clear/
+  reset + 优先窗口 + r1 启动失败告警用例）
+- `py_compile` 4 个改动文件全部通过
+
+### 预期效果
+
+| 现状 | 调整后 |
+|---|---|
+| key-transient 0.85 卡 optimizing | r3 自动转 panel（rounds 推进时触发） |
+| moire/bsv r8 0.76-0.78 空转 | r3 完成即转 panel，机时让位 |
+| quantum-geometry 9-25 退回至今 r=0 | 新课题优先窗口+24h 告警，48h 内必启动 |
+| 评审团深度修改质量提升但触发失效 | r3 硬触发（不依赖分数窗口）+ 人工 reset 进入下一周期 |
+| 1 月 1 高质量 archived | 评审团 r3/r6/r9 三轮评审节奏，每月 2-3 个 |
+
+### 待办（v7.1.8 后续）
+
+- 评审团脚本改造：检测 r3 触发的 panel_review_reason 走"自动评审"
+  路径（vs 旧的"平台带"路径），review_dossier 自动生成
+- 飞书告警通路打通：r1-start-alerts → lifecycle_monitor → 飞书
+- 一周后回看：r3 触发后评审团完成质量 + reset_panel_cycle 流转节奏
+
 ## v7.1.7 - 2026-09-27 微调度器节奏降频：每 5 分钟 → 每 15 分钟
 
 用户裁决："worker 改成每 15 分钟触发一次吧"

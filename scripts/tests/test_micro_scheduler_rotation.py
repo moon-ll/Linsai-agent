@@ -75,9 +75,20 @@ class MicroSchedulerRotationTests(TestSuite):
         focus_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
     def _make_mock_controller(self, prop_states):
-        """创建模拟控制器，prop_states = {pid: {"optimization_rounds": N}}"""
+        """创建模拟控制器，prop_states = {pid: {"optimization_rounds": N}}
+
+        v7.1.8: 默认未指定 pid 返回 rounds=1（"已启动但未指定进度"），避免
+        _focus_proposal_for_slot 的新进 optimizing 课题优先窗口（按 rounds=0
+        判定）误把所有未指定 pid 视为"新进课题"插队头部。
+        """
         ctrl = MagicMock()
-        ctrl._get_proposal_state.side_effect = lambda pid: prop_states.get(pid, {})
+        def _state(pid):
+            if pid in prop_states:
+                return prop_states[pid]
+            # 默认 rounds=1：测试场景里"未指定状态"的 pid 视为已启动但
+            # 测试不关心其轮次，等同中等优先级，不参与优先窗口/软卡死判定
+            return {"optimization_rounds": 1}
+        ctrl._get_proposal_state.side_effect = _state
         ctrl._get_jobs.side_effect = lambda pid: []  # 空任务列表，避免副作用
         return ctrl
 

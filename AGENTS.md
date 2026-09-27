@@ -384,7 +384,7 @@ python3 scripts/migrate.py
 
 ---
 
-*版本：7.1.7*
+*版本：7.1.8*
 *日期：2026-09-27*
 *创建者：AI 编码代理*
 *上游资产来源：virtu-LinSai v2.7*
