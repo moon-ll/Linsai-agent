@@ -2,9 +2,9 @@
 title: "2025-2502_14128-nonlinear-optical-responses-and-quantum-geometric-phases-in"
 type: "papers"
 created: "2026-09-26T13:36:01Z"
-updated: "2026-09-27T01:00:47Z"
+updated: "2026-09-27T04:58:16Z"
 tags: []
-related: ["Berry曲率", "general-quantum-geometry-inversion-20260726"]
+related: ["Berry曲率", "Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems", "RABBITT", "general-quantum-geometry-inversion-20260726", "强场超快", "高次谐波产生"]
 source_raw: "2025-2502.14128-nonlinear-optical-responses-and-quantum-geometric-phases-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,5 +121,9 @@ I now have full information about the paper. Let me compile the structured notes
 ## 关联概念
 
 - [[Berry曲率]]
+- [[Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems]]
+- [[RABBITT]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

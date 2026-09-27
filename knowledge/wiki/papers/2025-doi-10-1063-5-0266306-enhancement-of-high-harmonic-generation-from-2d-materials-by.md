@@ -2,10 +2,13 @@
 title: "2025-doi-10-1063-5-0266306-enhancement-of-high-harmonic-generation-from-2d-materials-by"
 type: "papers"
 created: "2026-09-26T11:43:49Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:32Z"
+tags: []
+related: ["固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2025-doi-10-1063-5-0266306-enhancement-of-high-harmonic-generation-from-2d-materials-by.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -54,5 +57,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

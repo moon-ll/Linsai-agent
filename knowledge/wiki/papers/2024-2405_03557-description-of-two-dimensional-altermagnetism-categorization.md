@@ -2,10 +2,13 @@
 title: "2024-2405_03557-description-of-two-dimensional-altermagnetism-categorization"
 type: "papers"
 created: "2026-09-26T13:34:42Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:05Z"
+tags: []
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2024-2405.03557-description-of-two-dimensional-altermagnetism-categorization.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Description of two-dimensional altermagnetism: Categorization using spin group theory
@@ -72,5 +75,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

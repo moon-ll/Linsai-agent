@@ -2,10 +2,13 @@
 title: "2023-2301_08919-ultra-stable-and-versatile-high-energy-resolution-setup-for"
 type: "papers"
 created: "2026-09-27T00:22:57Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:00Z"
+tags: []
+related: ["2301.08919", "相位匹配"]
 source_raw: "2023-2301.08919-ultra-stable-and-versatile-high-energy-resolution-setup-for.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Ultra-stable and versatile high-energy resolution setup for attosecond photoelectron spectroscopy（Lund，2023）
@@ -138,5 +141,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2301.08919]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2509_10745-a-snapshot-of-time-dependent-density-functional-theory"
 type: "papers"
 created: "2026-09-27T01:57:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:25Z"
+tags: []
+related: ["交变磁体"]
 source_raw: "2025-2509.10745-a-snapshot-of-time-dependent-density-functional-theory.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # TDDFT 领域快照综述：Runge-Gross 四十年后的现状、挑战与热点（Ullrich 2025）
@@ -104,5 +107,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

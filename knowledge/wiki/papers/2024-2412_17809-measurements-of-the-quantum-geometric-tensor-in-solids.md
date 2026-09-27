@@ -2,10 +2,13 @@
 title: "2024-2412_17809-measurements-of-the-quantum-geometric-tensor-in-solids"
 type: "papers"
 created: "2026-09-26T12:52:10Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:11Z"
+tags: []
+related: ["arpes", "强场超快", "拓扑绝缘体"]
 source_raw: "2024-2412.17809-measurements-of-the-quantum-geometric-tensor-in-solids.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 固体中量子几何张量（QGT）的测量：偏振-自旋-角分辨光电子能谱框架与 CoSn 演示
@@ -63,5 +66,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

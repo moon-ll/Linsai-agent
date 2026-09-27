@@ -2,9 +2,9 @@
 title: "2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros"
 type: "papers"
 created: "2026-09-25T18:12:21Z"
-updated: "2026-09-27T01:01:00Z"
+updated: "2026-09-27T04:58:51Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "三步模型", "固体高次谐波", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Transient High-Harmonic Generation from Solids: From Spectroscopy and Control to Programmable Emission", "general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "三步模型", "固体高次谐波", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.20085-transient-high-harmonic-generation-from-solids-from-spectros.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,18 +177,6 @@ I have enough rich material. Now let me write the structured research notes.
 
 如需把这份笔记喂给下游写作 agent，建议直接复制上方五个维度的 Markdown 内容。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-moire-strong-field-probe-20260726]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -216,3 +204,17 @@ I have enough rich material. Now let me write the structured research notes.
 **适用边界**：定量关系 Δφ_d ≈ −ΔεΔt 与强度指数律仅适用于两带、鞍点、单轨迹对、k 无关 T₂ 假设；多能带或多轨迹族参与时游历时间不随级次单调增长，压制/相位顺序可不同。HHG 非单一参量选择性探针，反演不唯一，带内/带间分解依赖基组选择；拟合 T₂ 是吸收传播/轨迹过滤效应的有效参数，不能直接读作微观相干时间。
 **代表作**：Ghimire et al. 2011（首次在体半导体观测 HHG）；van Essen, Ham, Nie & Kraus 2026（本文综述，ARCNL/VU Amsterdam）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Transient High-Harmonic Generation from Solids: From Spectroscopy and Control to Programmable Emission]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

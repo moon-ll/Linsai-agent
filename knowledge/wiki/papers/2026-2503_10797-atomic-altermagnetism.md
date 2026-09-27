@@ -2,10 +2,13 @@
 title: "2026-2503_10797-atomic-altermagnetism"
 type: "papers"
 created: "2026-09-26T22:37:44Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:35Z"
+tags: []
+related: ["交变磁体"]
 source_raw: "2026-2503.10797-atomic-altermagnetism.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 原子级交变磁性（Atomic Altermagnetism）：偶极矩缺席的铁性高阶自旋密度序
@@ -80,5 +83,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

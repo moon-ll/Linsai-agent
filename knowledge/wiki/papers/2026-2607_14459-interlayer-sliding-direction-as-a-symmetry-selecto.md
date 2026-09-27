@@ -125,3 +125,23 @@ digest_level: "fulltext"
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：DFT 对称性选择器分析（VASPberry+NEB+AIMD+PHONOPY）：层间滑移方向选择性耦合铁电-AHE / 能谷-AVHE（Fe₂WS₄ 双层）
+
+**原理**：以 AA 堆垛双层 Fe₂WS₄（xyM 镜面 + zMP 约束的参考态）为起点，对比对角滑移（AB1/AB2，τ=(±1/4,±1/4,0)）与轴向滑移（AC1/AC2，τ=(1/2,0,0)/(0,1/2,0)）四构型：对角滑移破 P 对称产生滑移铁电对（ΔΦ=±15 meV），SOC 下 Ω_z^AB1=−Ω_z^AB2 → σ_xy 符号反转（可切换 AHE）；轴向滑移保 P 但破 xyM，解除 X/Y 谷简并诱导能谷极化（ΔC=±97.1 meV、ΔV=∓39.4 meV）且 Berry 曲率随滑移互换（可切换 AVHE）。计算链：VASP PBE+PAW+DFT+U（Fe U_eff=2.0）+D3、VASPberry Berry 曲率、WANNIER90（Fe/W d+S p 投影）插值 AHC、AIMD+PHONOPY 稳定性、磁基态用 2×2×1 超胞比较 FM/AFM1/AFM2。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP PAW+PBE-GGA；收敛 10⁻⁶ eV/0.001 eV·Å⁻¹；截断 500 eV；真空 30 Å；DFT-D3；MP 9×9×1（Γ 中心）；Fe 3d U_eff=2.0 eV（J=0） | 研究方法 |
+| 单层母体 | 四方 P-42m（No.111），a=b=5.47 Å；AFM1 基态（Fe 磁矩反平行，S 中介超交换）；AIMD 300 K/5 ps + 声子无虚频（热/动力学稳定） | 主要发现·1 |
+| 滑移铁电势差 | AB1 ΔΦ=+15 meV / AB2 ΔΦ=−15 meV（电荷转移方向相反）；两态由 2₁₀₀ 二重旋转联系（P_z(AB1)=−P_z(AB2)） | 主要发现·4 |
+| 能谷极化（轴向滑移） | AC1: ΔC=+97.1 meV、ΔV=−39.4 meV；AC2 符号反转；Berry 曲率 Ω_Z(X)=+0.238 Å²、Ω_Z(Y)=−0.242 Å²（AC1），AC2 互换 | 主要发现·5 |
+| 亚稳性 | 四种滑移构型（AB1/AB2/AC1/AC2）能量相近且保持特征堆垛几何——层间滑移可到达的亚稳态 | 主要发现·3 |
+
+**适用边界**：仅确认四构型亚稳（AA→AB/AC 能垒与最低能量路径未算，器件可重写性关键参数缺失）；AIMD 限于 300 K/5 ps（长期熵效应/层间摩擦/缺陷影响未评估）；自旋-能谷弛豫时间未量化（SOC 自旋翻转/电声散射对 AVHE 影响未知）；SOC 的定量效应需系统强度依赖研究；光学/超快响应未计算；纯理论预言。
+**代表作**：arXiv:2607.14459；应引用接口：general-moire-strong-field-probe-20260726 / general-quantum-geometry-inversion-20260726
+*方法卡回补 2026-09-27*

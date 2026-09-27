@@ -2,10 +2,13 @@
 title: "2024-2410_20960-ultrathin-3r-mos2-metasurfaces-with-atomically-precise-edges"
 type: "papers"
 created: "2026-09-27T03:10:19Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:09Z"
+tags: []
+related: ["强场超快", "高次谐波产生"]
 source_raw: "2024-2410.20960-ultrathin-3r-mos2-metasurfaces-with-atomically-precise-edges.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 3R-MoS₂ 原子级锐利边缘超薄超构表面实现高效非线性纳米光子学（q-BIC 增强 SHG）
@@ -117,5 +120,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

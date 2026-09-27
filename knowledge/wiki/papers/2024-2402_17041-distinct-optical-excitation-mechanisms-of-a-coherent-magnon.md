@@ -2,9 +2,9 @@
 title: "2024-2402_17041-distinct-optical-excitation-mechanisms-of-a-coherent-magnon"
 type: "papers"
 created: "2026-09-26T23:10:06Z"
-updated: "2026-09-27T01:00:43Z"
+updated: "2026-09-27T04:58:03Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816"]
+related: ["Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet", "MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2024-2402.17041-distinct-optical-excitation-mechanisms-of-a-coherent-magnon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -158,6 +158,7 @@ I now have a comprehensive understanding of the paper. Let me write the structur
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 <!-- /linsai-wikilinks -->

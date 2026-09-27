@@ -2,10 +2,13 @@
 title: "2024-2410_22156-topological-surface-state-dominated-nonlinear-transverse-res"
 type: "papers"
 created: "2026-09-27T02:53:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:09Z"
+tags: []
+related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体", "量子几何反演"]
 source_raw: "2024-2410.22156-topological-surface-state-dominated-nonlinear-transverse-res.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Bi₂Te₃ 拓扑表面态主导的室温非线性横向响应与微波整流
@@ -113,5 +116,30 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MBE 外延 Bi₂Te₃ + 二谐波输运（SR830 锁相）+ VNA 射频整流：拓扑表面态主导的室温 NLHE 与 16.6 GHz 微波整流
+
+**原理**：MBE 外延孪晶-free (0001) Bi₂Te₃ 膜（7–50 nm 厚度系列）获得准绝缘体+高纯 TSS；C₃v 对称禁 BCD，NLHE 由 skew scattering 主导（weak 杂质极限 τ→∞ 的高阶 τ 依赖强于 side jump）——六角翘曲费米面上贝里曲率分六段正负分布赋予布洛赫电子手性；锁相放大器测横向二阶电压 V_y2ω（R_2ω∝I_ac 线性+相位 ~90° 为机制甄别），取向依赖（低对称轴有信号/高对称消失/三重旋转对称）验证 C₃v 保护；矢量网络分析仪驱动实现 0.01–16.6 GHz 微波整流（V_DC∝I_RF²）。厚度工程：>25 nm 进入 TSS 主导区（R_s 与非线性磁化率同步饱和），<25 nm Te 缺位退化 TSS。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 生长 | Al₂O₃(0001) 衬底 1100 ℃ 退火 1 h、650 ℃ 脱气；基础压强 <1×10⁻¹⁰ Torr、生长 ~1×10⁻⁹ Torr；Te/Bi 通量比 ~20；衬底 230 °C；生长后退火（富 Te 5 min+无 Te 5 min）；台阶 ~1 nm=1 QL | 研究方法·方法卡 1 |
+| 结构表征 | XRD φ-scan 三锐峰（C₃v 无孪晶）；HAADF-STEM 300 kV（X-CFEG+S-CORR 像差校正，会聚半角 30 mrad、收集角 46–200 mrad）；AFM 三角晶畴 ~1 nm 台阶；RHEED 1×1 锐条纹；(0015) 峰洛伦兹拟合给相干散射长度 D_z | 研究方法·方法卡 2 |
+| NLHE 测量 | PPMS 变温；SR830 锁相采 V_y2ω；Keithley 6221 谐波电流；二谐波相位 ~90°；方位角系列 0°/30°/180°/210°；低频基准 17.7–777.77 Hz；磁化率定义 E_y2ω/(E_xω)² | 研究方法·方法卡 3 |
+| 射频整流 | Keysight N5227A VNA 0.01–20 GHz（整流演示 0.01–16.6 GHz）；Keithley 2182 纳伏表；500 MHz 下 0°/90° 取向验证；30 nm 外延膜 | 研究方法·方法卡 4 |
+| 饱和磁化率 | >25 nm 饱和于 6.2×10⁻³ μm/V（Fig.3a）；30 nm/300 K 报道值 6×10⁻³ μm·V⁻¹（与 16 nm TaIrTe₄ 相当）；迁移率饱和 ~130 cm²V⁻¹s⁻¹ | 主要发现·厚度演化/输运证据链 |
+| 费米面参数 | 费米面到狄拉克点典型 100–250 meV；厚度增加 E_F 下移（10→50 nm 下移 ~40 meV）使 TSS 更纯；300 K 霍尔近线性、N 型（Te 缺位） | 主要发现·机制判定/输运证据链 |
+
+**适用边界**：高质量 TSS 结论仅在 ≥25 nm 成立（Te 缺位使薄膜退化）；表面主导区磁化率与 σ_s 间无现成标度理论（σ_b² 标度不适用）；块体样品接触不完美不可与薄膜定量对比；低频测量 ~777.77 Hz 与 16.6 GHz 整流间频段及 THz 探测未验证；Te 缺位/结晶度与 TSS 退化的定量关系靠霍尔系数+XRD 线宽间接推断（无直接化学计量表征）；门压/应变/掺杂对 TSS 手性散射的实时调控未探；温度/频率依赖的微观散射时间 τ 分解未完成。
+**代表作**：贾金锋/刘亮组 arXiv:2410.22156；Sodemann & Fu 2015（NLHE/BCD）；He et al. Nat. Commun. 2021（Bi₂Se₃ skew scattering NLHE）；Fu 2009（六角翘曲）
+*方法卡回补 2026-09-27*

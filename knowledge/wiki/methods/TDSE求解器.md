@@ -2,9 +2,9 @@
 title: "TDSE求解器"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-27T03:01:46Z"
+updated: "2026-09-27T04:59:24Z"
 tags: ["计算方法", "TDSE", "数值模拟", "type/method", "topic/HHG", "status/mature", "status/growing"]
-related: ["2012.10328", "2020-2012_10328-deep-learning-and-high-harmonic-generation", "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2312.14174", "2409.03622", "2604.06703", "Lewenstein模型", "RABBITT", "三步模型", "高次谐波产生"]
+related: ["2012.10328", "2020-2012_10328-deep-learning-and-high-harmonic-generation", "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2312.14174", "2409.03622", "2604.06703", "Lewenstein模型", "RABBITT", "三步模型", "相位匹配", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -101,5 +101,6 @@ TDSE（含时薛定谔方程）数值求解是 HHG 理论的"ground truth"。Lew
 - [[Lewenstein模型]]
 - [[RABBITT]]
 - [[三步模型]]
+- [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

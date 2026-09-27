@@ -2,10 +2,13 @@
 title: "2024-2411_12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum"
 type: "papers"
 created: "2026-09-26T21:15:51Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:10Z"
+tags: []
+related: ["强场超快", "相位匹配"]
 source_raw: "2024-2411.12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 二维材料中的非线性光学：从经典到量子
@@ -99,5 +102,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

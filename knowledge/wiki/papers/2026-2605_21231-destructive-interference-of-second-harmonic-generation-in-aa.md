@@ -2,10 +2,13 @@
 title: "2026-2605_21231-destructive-interference-of-second-harmonic-generation-in-aa"
 type: "papers"
 created: "2026-09-26T15:09:32Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:44Z"
+tags: []
+related: ["2605.21231"]
 source_raw: "2026-2605.21231-destructive-interference-of-second-harmonic-generation-in-aa.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Destructive interference of second harmonic generation in AA stacked MoTe2/WSe2
@@ -61,9 +64,32 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+<!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MEP 原子级成像 + 激发能量依赖 SHG 相位标定 + GW-BSE/ESC 计算：AA/AB 堆叠判别纠偏（MoTe₂/WSe₂）
+
+**原理**：以多片层电子叠层成像（MEP，4D-STEM）原子级确定堆叠构型，纠正'惯例 SHG 强度对比判 AA/AB'的误判——根源是 WSe₂（C 激子 ~1.47 eV）与 MoTe₂（D 激子 ~1.25 eV）激子类型不同导致两层 χ⁽²⁾ 相位差近 π，AA 堆叠相消、AB 相长（与同激子体系惯例相反）；激发能量扫描（730–1080 nm 步进 5 nm）提取 cos(Δϕ)，偏振态由 Δϕ 与扭转角 α 双旋钮调控，Δϕ+3α=180° 处出现几何偏振奇点（近圆偏、方位角跳变 ~87°）；GW-BSE 算激子波函数/介电函数，exciton-state coupling 构造双层复 χ⁽²⁺；激子杂化选择定则（AA 自旋守恒隧穿 vs AB 自旋禁戒）独立印证构型——QAH 归属恢复到 AA 堆叠。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件制备 | 逐层干法拾取（polycarbonate/PDMS）+h-BN 封装；同器件内互补堆叠设计（先两片同取向 WSe₂ 转 60° 再叠 MoTe₂）；D1 扭转 3.8°/56°（SiNx 膜供 MEP）；D2 双栅 1°/59.5°（失配 <1°） | 研究方法·器件制备 |
+| MEP 参数 | JEOL NEOARM200 @200 keV、76 pA、28.2 mrad 光阑、192×192 探测器、34 μs/帧、0.50 Å 步长、离焦 ~20 nm；切片 0.5 nm；衬度 Z^γ（γ<0.7） | 研究方法·MEP |
+| SHG 测量 | 780 nm 光纤激光（100 MHz、100 fs、1.5 mW、0.6 NA、~2 μm 光斑）定晶向；可调 Ti:Sa（140 fs、80 MHz、1 mW、730–1080 nm/5 nm 步进）扫激发能量；超消色差半波片 0.5° 步进+检偏器 10 nm 步进 | 研究方法·SHG 测量 |
+| 激子杂化耦合 | AA 区 E=0.35 V/nm 下 W₁=13 meV；AB 区 E=−0.29 V/nm 下 W₂=25 meV（均 > 线宽 ~10 meV 强耦合）；IX1 比 IX2 低 ~200 meV（MoTe₂ 价带 SOC 劈裂） | 主要发现·2 |
+| 相位差窗口 | 1.51–1.61 eV（覆盖 ~800 nm）内 AA/AB SHG 强度比 <5%（cosΔϕ≈−1）；1.321–1.565 eV 两层振幅近似相等（A=B） | 主要发现·3/4 |
+| 偏振奇点 | Δϕ+3α=180° 处椭圆率最大 ≈0.91、θ_SHG 跳变 ~87°（理论 90°，跨庞加莱球南极）；低/高能侧输出正交线偏 | 主要发现·4 |
+| GW-BSE/ESC | GW+Bethe-Salpeter 方程算能带/介电函数/激子波函数；单层 |χ⁽²⁾|² 与 AA/AB 双层复 χ⁽²⁺ 取和/差 | 研究方法·第一性原理 |
+
+**适用边界**：双层 χ⁽²⁺ 近似为单层复值直接和/差（忽略层间耦合），低于 ~1.2 eV 计算与实验偏差（单层 WSe₂ 低能区 χ⁽²⁺ 不准）；莫尔势对 SHG 相位的修正未定量处理；双旋钮演示限于近 AA 区窄能量窗口（AB 区偏振演化缺失）；偏振奇点为几何演示，器件级验证（亮度/稳定性/集成）缺失；原文附录 D–G 截断未读全（电场/温度对 Δϕ 可调性未核实）。
+**代表作**：arXiv:2605.21231；此前 QAH 归属 'AB' 的文献与赝磁场/层间激子绝缘等非常规机制（被本文纠正）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2605.21231]]
 <!-- /linsai-wikilinks -->
-<!-- methods-backfill:v1 -->

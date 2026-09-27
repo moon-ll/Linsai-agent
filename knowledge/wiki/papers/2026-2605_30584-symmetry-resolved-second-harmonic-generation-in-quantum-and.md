@@ -2,10 +2,13 @@
 title: "2026-2605_30584-symmetry-resolved-second-harmonic-generation-in-quantum-and"
 type: "papers"
 created: "2026-09-27T03:27:36Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:44Z"
+tags: []
+related: ["固体高次谐波"]
 source_raw: "2026-2605.30584-symmetry-resolved-second-harmonic-generation-in-quantum-and.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 对称分辨二次谐波产生（RA-SHG）在量子与功能材料中的序参量识别——综述深度阅读笔记
@@ -107,5 +110,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2508_17059-the-use-of-conditional-variational-autoencoders-in-generatin"
 type: "papers"
 created: "2026-09-26T13:53:12Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:24Z"
+tags: []
+related: ["强场超快", "截止定律"]
 source_raw: "2025-2508.17059-the-use-of-conditional-variational-autoencoders-in-generatin.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # The Use of Conditional Variational Autoencoders in Generating Stellar Spectra（CVAE 生成恒星光谱：物理感知的辐射转移代理模型）
@@ -77,5 +80,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[截止定律]]
 <!-- /linsai-wikilinks -->

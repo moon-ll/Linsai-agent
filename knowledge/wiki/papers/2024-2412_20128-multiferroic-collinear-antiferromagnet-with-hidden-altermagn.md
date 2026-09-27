@@ -2,9 +2,9 @@
 title: "2024-2412_20128-multiferroic-collinear-antiferromagnet-with-hidden-altermagn"
 type: "papers"
 created: "2026-08-29T02:07:14Z"
-updated: "2026-09-26T04:58:27Z"
+updated: "2026-09-27T04:58:11Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2024-2412.20128-multiferroic-collinear-antiferromagnet-with-hidden-altermagn.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,15 +105,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -144,3 +135,14 @@ digest_level: "fulltext"
 **适用边界**：数值结果针对 MnS₂ 这一具体 Q-magnet 材料，泛化需结合其有限 Q 矢量与非对称对称性（ac 滑移破缺反演）这一对称性前提；DFT+U 参数 U、J 对响应量的影响尚未系统检验。
 **代表作**：arXiv 2412.20128（2024，MnS₂ 作为 Q-magnet 的理论预言；晶体与磁结构取自 Corliss et al. 1958）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

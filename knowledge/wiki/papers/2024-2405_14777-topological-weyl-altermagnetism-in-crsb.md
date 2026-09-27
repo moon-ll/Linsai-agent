@@ -2,10 +2,13 @@
 title: "2024-2405_14777-topological-weyl-altermagnetism-in-crsb"
 type: "papers"
 created: "2026-09-26T11:31:18Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:05Z"
+tags: []
+related: ["2405.12575", "2405.14777", "arpes", "交变磁体", "强场超快"]
 source_raw: "2024-2405.14777-topological-weyl-altermagnetism-in-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 拓扑 Weyl 交变磁性：CrSb 中的实验证据（arXiv:2405.14777）
@@ -67,5 +70,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2405.12575]]
+- [[2405.14777]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

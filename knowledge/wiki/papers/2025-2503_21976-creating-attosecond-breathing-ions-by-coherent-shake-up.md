@@ -2,10 +2,13 @@
 title: "2025-2503_21976-creating-attosecond-breathing-ions-by-coherent-shake-up"
 type: "papers"
 created: "2026-09-26T21:18:15Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:18Z"
+tags: []
+related: ["2503.21976", "COLTRIMS", "Krausz", "强场超快"]
 source_raw: "2025-2503.21976-creating-attosecond-breathing-ions-by-coherent-shake-up.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Creating attosecond breathing ions by coherent shake-up
@@ -93,5 +96,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2503.21976]]
+- [[COLTRIMS]]
+- [[Krausz]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

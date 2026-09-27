@@ -155,3 +155,25 @@ merged_from: ["wiki/papers/2511.00712.md"]
 - [[交变磁体]]
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋空间群（SSG）对称性工程 + 第一性响应计算：铁电/滑移开关的二维多铁交变磁性设计与 AHE 读出
+
+**原理**：以 SSG 商群判据（共线情形 Q≅Z₂^T 且 P/P_H 非纯平移、不含 PT 联合对称 → k 依赖自旋劈裂）分类 FeCuP₂S₆ 单层/双层堆叠构型；VASP+PBE+U 计算 FE/AFE/滑移位置下的能带、Berry 曲率、反常霍尔电导（Wannier90+Kubo，稠密 k 网格）与（自旋分辨）shift-current（WannierBerri）；定义 k 路径归一化自旋劈裂能 ΔE(Δ) 定量关联滑移矢量与劈裂大小/符号；NEB 计算铁电/反铁电/顺电相转变势垒——建立'滑移翻转电极化 ⇄ SSG 螺旋轴开关 ⇄ σ_xy 符号反转（Néel 矢量不动）'的电控交变磁设计-读出闭环。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP+PAW+PBE+U（Fe-d 有效 U=3.0 eV）；截断 500 eV；k 网格 8×5×1；D3 范德华修正 | 研究方法（合并笔记） |
+| 单层能量学与势垒 | AFE 基态比 FE 低 81.5 meV/f.u.；势垒 E_B1/B2/B3=60/140/90 meV/f.u.（FE→AFE/AFE→FE/FE→PE→FE） | 主要发现·2 |
+| 带隙与 shift-current | AFE-ML 带隙约 1 eV；σ_yyy=−48.5 μA/V²（ℏω=1.26 eV）；纯自旋位移电流首峰 6.5 μA/V² | 主要发现·3 |
+| Cu 弱铁磁矩（type-II） | ~0.085 μ_B（Fe-S-Cu ~90° 超交换），Wyckoff 位置仍含 2₁ 操作故 AM 保持 | 主要发现·4 |
+| 滑移能量面 | AA 双层滑动变化 <100 meV/u.c.（实验可行）；b/b₀=1（螺旋轴）与 1/2（C₂y，SSG 3.1.2.L）保留 AM；沿 a 滑移可反转自旋劈裂符号 | 主要发现·5 |
+| AHC 计算 | Wannier90 投影（Fe-d, Cu-d, P-p, S-p）+ Kubo 公式，120×120×1 k 网格；shift-current 用 WannierBerri 200×200×1 | 研究方法（合并笔记） |
+| AHC 探针特征 | FEAFM-ML 恒为零；AFEAFM-ML 在 EF 以下 ~0.3 eV 处 σ_xy 峰；type-II 三个滑移位置 σ_xy 符号反转 | 主要发现·6 |
+
+**适用边界**：纯第一性预言，ML/BL FeCuP₂S₆ 合成/滑移操控/AHE 测量未实现；PBE+U 的 U 值影响带隙与劈裂量级；SOC 置于弱极限（非相对论 SSG 框架），SOC 对 MSG 修正仅定性；σ_xy 在费米能严格为零，输运探测需 gating/掺杂或用光学位移电流；有限温度稳定性与 Néel 温度未评估。
+**代表作**：Šmejkal et al.（交变磁概念）；Duan et al. PRL 134, 106801 (2025)（反铁电交变磁体）；Li & Wu（滑移铁电）
+*方法卡回补 2026-09-27*

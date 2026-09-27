@@ -2,10 +2,13 @@
 title: "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf"
 type: "papers"
 created: "2026-09-27T03:21:58Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:00Z"
+tags: []
+related: ["FROG"]
 source_raw: "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -59,5 +62,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
 <!-- /linsai-wikilinks -->

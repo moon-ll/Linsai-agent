@@ -2,10 +2,13 @@
 title: "2024-2410_22277-imaging-the-sub-moiré-potential-landscape-using-an-atomic-si"
 type: "papers"
 created: "2026-09-27T02:40:14Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:09Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2024-2410.22277-imaging-the-sub-moiré-potential-landscape-using-an-atomic-si.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 用原子单电子晶体管成像亚莫尔超晶格势场
@@ -96,5 +99,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

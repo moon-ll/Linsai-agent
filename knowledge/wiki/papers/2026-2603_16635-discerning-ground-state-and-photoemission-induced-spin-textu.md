@@ -2,10 +2,13 @@
 title: "2026-2603_16635-discerning-ground-state-and-photoemission-induced-spin-textu"
 type: "papers"
 created: "2026-09-27T02:24:30Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:39Z"
+tags: []
+related: ["2603.16635", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2603.16635-discerning-ground-state-and-photoemission-induced-spin-textu.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 区分交变磁体 α-MnTe 基态与光电子能谱诱发的自旋织构
@@ -131,8 +134,35 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：1-step 光发射计算（SPR-KKR+LEED 终态）×SARPES（MAX IV Bloch）解耦交变磁基态与矩阵元自旋织构（α-MnTe）
+
+**原理**：用 1-step 光发射模型（初态=半无穷推迟单电子 Green 函数、终态=时间反演自旋极化 LEED 态、含全部多重散射/光子动量/出射深度与 Rundgren–Malmström 表面势）在真实实验几何下直接算自旋分辨光电流，多畴构型非相干叠加；实验以光子能量扫描定位 kz=0 节平面、s/p/圆偏振二色、场冷畴不平衡对照验证。核心判据：kz=0、hν≈80 eV 下关于 Γ 点反对称的 Sz 纯属矩阵元效应，对称成分才可能含基态，s 偏振下对称部分即基态；安全 ROI k∥>0.25 Å⁻¹、EB<0.5 eV。180° 方位角旋转≠翻转 Néel 矢量（差信号=纯几何矩阵元贡献）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品/畴控制 | MBE α-MnTe 30 nm 于 InP(111)A（700 K），UHV 转运 p≈8×10⁻¹¹ mbar；场冷 0.4 T 沿 (0001)、350 K→200 K→80 K（畴不平衡度 0.28，构型 24:19:19% vs 10:14:14%）；未图形化薄膜畴尺寸 ~0.1 μm；p 型（能带移动 100 meV） | 研究方法·方法卡 1 |
+| DFT | VASP；PBE+SOC+Dudarev U；P6₃/mmc；k 网格 8×8×5；截断 520 eV | 研究方法·方法卡 2 |
+| 1-step 计算 | SPR-KKR 全相对论；LSDA+U U=4.80 eV、J=0.80 eV；hν=82 eV（kz=0，K-Γ-K）；两入射角差分=方位角旋转 180° 的几何矩阵元分离 | 研究方法·方法卡 3 |
+| SARPES 装置 | MAX IV Bloch；hν=19–82 eV（选定 78 eV）；T=80 K；光斑 12.5×15.5 μm；能量分辨率 57 meV；角积分 1.5°/0.5°（≈0.1/0.04 Å⁻¹）；VLEED 探测器（Ferrum，W(001)+10 nm 氧化 Fe）；p 偏振入射 45° | 研究方法·方法卡 4 |
+| 平衡畴结果 | hν=78 eV 沿 Γ-K 劈裂 ~100 meV；p 偏振 k∥≈0.2 Å⁻¹ 近 EF 的纯反对称自旋信号（先前 Rashba 样信号实为光发射起源）；大动量自旋信号趋零 | 主要发现·5 |
+| 不平衡畴结果 | 场冷+s 偏振 k∥≈0.36 Å⁻¹ 清晰对称自旋信号（与模拟畴构成一致）；p 偏振同点极化仅几个 % | 主要发现·6 |
+
+**适用边界**：判据严格限于 (0001) 面/Sz 分量/kz=0/hν≈80 eV/线偏振（其它材料或自旋方向须重新推导对称操作）；ROI 内是'矩阵元影响最小'而非零（对称信号仍是叠加）；场冷仅诱导反号畴不平衡非单畴；~15% k∥ 标度失配未定论（U 失谐 vs kz 失准）；非对称空间群螺旋轴预言的自旋通道异步调制未实验证实；全部为静态基态，动力学开放。
+**代表作**：Usanov/D'Souza/Dal Din 等 arXiv:2603.16635 (2026)；同组 Nature（文献[30]，图形化微结构 d 波织构观测）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2603.16635]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2506_09317-engineering-topological-phase-transitions-via-sliding-ferroe"
 type: "papers"
 created: "2026-09-26T14:17:30Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:20Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2506.09317-engineering-topological-phase-transitions-via-sliding-ferroe.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 滑动铁电工程化 MBi₂Te₄（M = Ge, Sn, Pb）双层中的拓扑相变
@@ -74,9 +77,34 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+<!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：滑动铁电-拓扑联动第一性表征流程（DFT+Berry Phase 极化+NEB+WC C/Wannier Z₂）
+
+**原理**：以 DFT（VASP，PAW+PBE-GGA+DFT-D3+SOC）计算 MBi₂Te₄ 双层 AB′₁/AB′₂ 滑移极化态：Berry Phase 方法算面外电极化、NEB 算沿 [100]/[110] 的滑移开关势垒；用 Wannier90 构造 MLWF 紧束缚模型后以 Wannier Tools 计算 Wannier 电荷中心（WCC）演化确定 Z₂ 不变量（极化破缺反演对称不能用宇称判据）并验证螺旋边缘态——建立'滑移翻转极化 ⇄ SOC 能带反转/Rashba 劈裂/Berry 曲率调制'的联动表征范式。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP；PAW+PBE-GGA；截断能 450 eV；k 网格 15×15×1（MP）；能量收敛 10⁻⁷ eV；力 <0.01 eV/Å；真空层 20 Å；vdW 用 DFT-D3；含 SOC | 研究方法·第一性原理计算 |
+| 晶格常数 | GeBi₂Te₄ 4.370 Å；SnBi₂Te₄ 4.438 Å；PbBi₂Te₄ 4.463 Å | 主要发现·几何 |
+| 面外极化 | 0.571 / 0.615 / 0.623 pC/m（Ge/Sn/Pb） | 主要发现·铁电极化 |
+| 开关势垒（NEB） | 51.30 / 64.15 / 62.66 meV/f.u.；极化态位于 [110] 分数位移 1/3（AB′₁）与 2/3（AB′₂） | 主要发现·开关势垒 |
+| SOC 拓扑带隙 | P↓: 0.031/0.036/0.035 eV；P↑: 0.028/0.026/0.033 eV（31–36 meV，室温量级） | 主要发现·能带结构 |
+| 层间静电势不连续 |ΔV| | 0.0569–0.0637 eV（PbBi₂Te₄ 两态最对称 0.0635/0.0637 eV） | 主要发现·几何 |
+
+**适用边界**：PBE 泛函可能低估带隙（数值有精度上界）；全部为基态 DFT，未涉及极化翻转动力学与超快光致翻转；未讨论无序/缺陷对拓扑带隙与边缘态的侵蚀；限于非磁 IV 族元素，磁性掺杂未触及。
+**代表作**：Li & Wu, ACS Nano 11, 6382 (2017)（滑动铁电机制）；PRL 133, 126801/136902 (2024)（光脉冲超快翻转滑动铁电）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[拓扑绝缘体]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
-<!-- methods-backfill:v1 -->

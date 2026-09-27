@@ -2,9 +2,9 @@
 title: "2024-2403_09150-detecting-the-néel-vector-of-altermagnet-by-attaching-a-topo"
 type: "papers"
 created: "2026-09-26T23:21:19Z"
-updated: "2026-09-27T01:00:44Z"
+updated: "2026-09-27T04:58:04Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "拓扑绝缘体"]
+related: ["Detecting the Néel vector of altermagnet by attaching a topological insulator and crystalline valley-edge insulator", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2024-2403.09150-detecting-the-néel-vector-of-altermagnet-by-attaching-a-topo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,8 +129,11 @@ Néel 矢量沿 x/y 时，体系经历从一阶拓扑绝缘体到平庸绝缘体
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Detecting the Néel vector of altermagnet by attaching a topological insulator and crystalline valley-edge insulator]]
 - [[MnPS3]]
+- [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

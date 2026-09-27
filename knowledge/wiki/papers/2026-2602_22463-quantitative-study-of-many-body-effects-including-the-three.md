@@ -2,10 +2,13 @@
 title: "2026-2602_22463-quantitative-study-of-many-body-effects-including-the-three"
 type: "papers"
 created: "2026-09-26T21:24:23Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:38Z"
+tags: []
+related: ["2602.22463"]
 source_raw: "2026-2602.22463-quantitative-study-of-many-body-effects-including-the-three.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 单层 MoS2 二次谐波产生中三粒子多体效应的定量研究
@@ -107,5 +110,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2602.22463]]
 <!-- /linsai-wikilinks -->

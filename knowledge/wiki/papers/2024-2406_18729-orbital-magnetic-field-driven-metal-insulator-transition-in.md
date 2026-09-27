@@ -2,10 +2,13 @@
 title: "2024-2406_18729-orbital-magnetic-field-driven-metal-insulator-transition-in"
 type: "papers"
 created: "2026-09-26T21:38:38Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:06Z"
+tags: []
+related: ["dmft"]
 source_raw: "2024-2406.18729-orbital-magnetic-field-driven-metal-insulator-transition-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 轨道磁场驱动强关联电子体系金属-绝缘体转变（Hubbard-Hofstadter 模型的 DMFT 研究）
@@ -74,5 +77,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[dmft]]
 <!-- /linsai-wikilinks -->

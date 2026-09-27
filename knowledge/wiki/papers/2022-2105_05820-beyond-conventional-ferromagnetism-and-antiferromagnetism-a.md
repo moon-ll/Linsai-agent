@@ -2,10 +2,13 @@
 title: "2022-2105_05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a"
 type: "papers"
 created: "2026-09-26T23:52:25Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:57:59Z"
+tags: []
+related: ["2105.05820", "arpes", "强场超快", "拓扑绝缘体"]
 source_raw: "2022-2105.05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Altermagnetism：非相对论对称性保护的自旋-动量锁定新磁相
@@ -77,5 +80,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2105.05820]]
+- [[arpes]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

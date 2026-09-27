@@ -125,3 +125,28 @@ merged_from: ["wiki/papers/2510.00605.md"]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：强场 THz 泵浦-时间分辨 SHG-RA 探测 + 多带紧束缚 rt-TDDFT：vdW 反铁磁对称性与磁序的动力学调制
+
+**原理**：DSTMS 光整流产生 ~500 kV/cm 宽带 THz 泵浦 MnPS₃ 单晶，800 nm 探测的 400 nm SHG 经旋转 Glan-Thompson 检偏器做时间-角度双分辨（SHG-RA）成像——AFM 序破缺反演对称使 SHG 直接编码磁序；定义归一化不对称参数 ζ(t) 量化动态镜面破缺，非平衡 SHG-RA 用四参数拟合（平衡 A,B + 非平衡 C,D）；理论以 10×Mn 3d+6×S 3p 轨道紧束缚模型（Hartree-Fock d-d 库仑、Slater-Koster 跃迁+Harrison 距离标度）做 rt-TDDFT（Peierls 替换引入 THz 电场），SHG 产额取电流傅里叶 2ω 峰；辅助 PBE0r DFT/DFPT 声子/约束 DFT（0.2% 价带→导带电子转移模拟 THz 电荷重排）/冻结声子 SHG-RA 模拟。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| THz 泵浦 | DSTMS 光整流；峰值场 ~500 kV/cm；束斑 380 μm FWHM；1.3 μm OPA 信号光 2.5 mJ 泵浦 | 研究方法·实验 |
+| 激光系统 | 800 nm、70 fs；单脉冲 3–5 mJ @700 Hz；多通放大至 16 mJ @350 Hz | 研究方法·实验 |
+| 探测 | 800 nm 探针 1.3 μJ（防损伤）；400 nm SHG 窄带滤光+FGB39M/FBH-400-40；PMT H10722-110+SR830 锁相（700 Hz TTL） | 研究方法·实验 |
+| 样品 | 4×3 mm、~100 μm 厚 MnPS₃ 单晶（商用 2D Semiconductors + CVT 自制） | 研究方法·实验 |
+| giant 振荡 | 9 K（AFM 相）持续 ~15 ps、振幅与平衡 SHG 同量级；90 K 顺磁相无信号；FFT 主峰 1.7/4.5 THz，幅值随温度序参量式下降于 T_N=78 K 消失 | 主要发现·1 |
+| 1.7 THz 隐藏模式 | 弱 Raman B_g 模（拉曼张量分量比 4.5 THz 模弱 ~20.7 倍）；幅值随 THz 场线性变化 | 主要发现·2 |
+| 冻结声子判据 | 位移达平衡 Mn–S 键长 2% 时 SHG 调制与实验吻合 | 主要发现·3（合并笔记） |
+| 紧束缚/rt-TDDFT | Mn 3d+6 S 3p 轨道；J_xc=U/3；Slater-Koster 截断 4.00 Å；Harrison 标度 t_pd∝V_pd/d⁴、t_dd∝V_dd/d⁵、t_pp∝V_pp/d³ | 研究方法·理论 |
+| DFT 辅助 | PAW+PBE0r 杂化泛函（带隙 2.36 eV）；P2₁/n 1×2×1 超胞 40 原子；a=b=5.935 Å、c=6.596 Å；k 网格 4×2×4；截断 35 Ry | 研究方法·理论（合并笔记） |
+| AFM→FiM 证据 | 长寿命 SHG offset（>4 ps）随场非线性增长且 E∥>E⊥；rt-TDDFT 仅 E∥ 出现有限净磁矩 | 主要发现·5（合并笔记） |
+
+**适用边界**：AFM→FiM 相变仅 SHG offset+理论对比的间接证据（缺 MOKE/自旋分辨 ARPES/中子直接确认）；1.7 THz 模激发通道中缺陷增强 IR 活性未定量排除；模拟 THz 驱动固定 2.5 THz、场强扫至 15 MV/cm 与实验 0.5 MV/cm 参数空间不完全重合；紧束缚 Hubbard 参数（U、J_xc=U/3）与杂化泛函对强关联 Mn 3d 有系统误差。
+**代表作**：Haque/Cross/Rajpurohit/Haber 等（斯坦福/SLAC/LLNL/LBNL），arXiv:2510.00605 (2025)
+*方法卡回补 2026-09-27*

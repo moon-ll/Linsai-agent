@@ -2,9 +2,9 @@
 title: "2026-2606_26751-giant-second-harmonic-generation-in-3r-mos2mlm-hybrid-metasu"
 type: "papers"
 created: "2026-09-26T13:42:31Z"
-updated: "2026-09-27T01:00:57Z"
+updated: "2026-09-27T04:58:46Z"
 tags: []
-related: ["2503.20161", "general-mos2-20260905", "相位匹配"]
+related: ["2503.20161", "Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities", "general-mos2-20260905", "强场超快", "相位匹配"]
 source_raw: "2026-2606.26751-giant-second-harmonic-generation-in-3r-mos2mlm-hybrid-metasu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -153,6 +153,8 @@ I have all I need. Now let me write the structured note.
 ## 关联概念
 
 - [[2503.20161]]
+- [[Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities]]
 - [[general-mos2-20260905]]
+- [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

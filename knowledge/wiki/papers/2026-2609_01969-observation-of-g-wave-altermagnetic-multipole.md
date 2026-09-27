@@ -2,10 +2,13 @@
 title: "2026-2609_01969-observation-of-g-wave-altermagnetic-multipole"
 type: "papers"
 created: "2026-09-26T12:50:25Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:50Z"
+tags: []
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2609.01969-observation-of-g-wave-altermagnetic-multipole.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Observation of g-wave altermagnetic multipole：CrSb 中电十六极子序的直接实空间可视化
@@ -72,5 +75,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

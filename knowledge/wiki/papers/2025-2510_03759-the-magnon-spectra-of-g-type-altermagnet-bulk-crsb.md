@@ -2,10 +2,13 @@
 title: "2025-2510_03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb"
 type: "papers"
 created: "2026-09-26T11:33:38Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:27Z"
+tags: []
+related: ["arpes", "交变磁体"]
 source_raw: "2025-2510.03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # The magnon spectra of g-type altermagnet bulk CrSb
@@ -69,5 +72,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

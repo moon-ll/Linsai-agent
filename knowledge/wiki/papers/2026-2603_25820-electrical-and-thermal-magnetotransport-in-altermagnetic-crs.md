@@ -2,10 +2,13 @@
 title: "2026-2603_25820-electrical-and-thermal-magnetotransport-in-altermagnetic-crs"
 type: "papers"
 created: "2026-09-26T14:01:00Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:40Z"
+tags: []
+related: ["arpes", "强场超快"]
 source_raw: "2026-2603.25820-electrical-and-thermal-magnetotransport-in-altermagnetic-crs.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Electrical and thermal magnetotransport in altermagnetic CrSb
@@ -87,5 +90,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

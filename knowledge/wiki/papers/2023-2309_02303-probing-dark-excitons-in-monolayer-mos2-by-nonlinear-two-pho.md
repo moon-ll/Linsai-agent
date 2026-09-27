@@ -2,10 +2,13 @@
 title: "2023-2309_02303-probing-dark-excitons-in-monolayer-mos2-by-nonlinear-two-pho"
 type: "papers"
 created: "2026-09-27T02:52:01Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:01Z"
+tags: []
+related: ["交变磁体", "强场超快"]
 source_raw: "2023-2309.02303-probing-dark-excitons-in-monolayer-mos2-by-nonlinear-two-pho.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 通过非线性双光子光谱探测单层 MoS₂ 中的暗激子（Qian et al., arXiv:2309.02303）
@@ -100,5 +103,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

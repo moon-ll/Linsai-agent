@@ -2,9 +2,9 @@
 title: "2026-2608_30504-dark-exciton-signatures-in-the-infrared-transient-absorption"
 type: "papers"
 created: "2026-09-26T21:06:04Z"
-updated: "2026-09-27T01:00:59Z"
+updated: "2026-09-27T04:58:50Z"
 tags: []
-related: ["arpes", "general-mos2-20260905", "pump-probe"]
+related: ["Dark exciton signatures in the infrared transient absorption of MoS2 monolayer", "arpes", "general-mos2-20260905", "pump-probe"]
 source_raw: "2026-2608.30504-dark-exciton-signatures-in-the-infrared-transient-absorption.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -179,6 +179,7 @@ I have all the content I need. Now let me structure the research notes.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Dark exciton signatures in the infrared transient absorption of MoS2 monolayer]]
 - [[arpes]]
 - [[general-mos2-20260905]]
 - [[pump-probe]]

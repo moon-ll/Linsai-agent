@@ -2,10 +2,13 @@
 title: "2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas"
 type: "papers"
 created: "2026-09-27T00:11:36Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:13Z"
+tags: []
+related: ["FROG", "RABBITT", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -60,5 +63,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[RABBITT]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

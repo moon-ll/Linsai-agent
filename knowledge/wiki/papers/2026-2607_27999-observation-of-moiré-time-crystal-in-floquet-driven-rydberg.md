@@ -2,10 +2,13 @@
 title: "2026-2607_27999-observation-of-moiré-time-crystal-in-floquet-driven-rydberg"
 type: "papers"
 created: "2026-09-26T23:29:14Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:48Z"
+tags: []
+related: ["2607.27999"]
 source_raw: "2026-2607.27999-observation-of-moiré-time-crystal-in-floquet-driven-rydberg.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Observation of Moiré Time Crystal in Floquet-driven Rydberg Atomic Gases：双频驱动里德堡原子气中的莫尔时间晶体首实验观测
@@ -107,5 +110,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2607.27999]]
 <!-- /linsai-wikilinks -->

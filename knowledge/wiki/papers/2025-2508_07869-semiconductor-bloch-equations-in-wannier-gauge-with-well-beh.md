@@ -2,10 +2,13 @@
 title: "2025-2508_07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh"
 type: "papers"
 created: "2026-09-26T13:03:54Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:24Z"
+tags: []
+related: ["量子几何反演"]
 source_raw: "2025-2508.07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Semiconductor Bloch equations in Wannier gauge with well-behaved dephasing：Wannier 规范下演化平滑退相干算符的 SBE 数值方法
@@ -75,5 +78,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

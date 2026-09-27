@@ -2,10 +2,13 @@
 title: "2026-2607_02114-plaid-like-spin-splitting-and-chirality-of-magnon-bands-in-a"
 type: "papers"
 created: "2026-09-26T11:10:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:46Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2607.02114-plaid-like-spin-splitting-and-chirality-of-magnon-bands-in-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Plaid-Like Spin Splitting and Chirality of Magnon Bands in Antiferromagnetic MnTe₂
@@ -71,5 +74,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

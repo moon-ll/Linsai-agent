@@ -2,9 +2,9 @@
 title: "2025-2408_13576-středa-formula-for-floquet-systems-topological-invariants-an"
 type: "papers"
 created: "2026-09-25T21:19:35Z"
-updated: "2026-09-27T01:00:45Z"
+updated: "2026-09-27T04:58:15Z"
 tags: []
-related: ["Berry曲率", "key-transient-quantum-phase-optical-20260726", "交变磁体", "拓扑绝缘体"]
+related: ["Berry曲率", "Středa Formula for Floquet Systems: Topological Invariants and Quantized Anomalies from Cesàro Summation", "key-transient-quantum-phase-optical-20260726", "交变磁体", "拓扑绝缘体"]
 source_raw: "2025-2408.13576-středa-formula-for-floquet-systems-topological-invariants-an.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,6 +146,7 @@ I have comprehensive information. Now let me compile the structured notes.
 ## 关联概念
 
 - [[Berry曲率]]
+- [[Středa Formula for Floquet Systems: Topological Invariants and Quantized Anomalies from Cesàro Summation]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
 - [[拓扑绝缘体]]

@@ -2,10 +2,13 @@
 title: "2025-2505_21293-strain-controlled-g-to-d-wave-transition-in-altermagnetic-cr"
 type: "papers"
 created: "2026-09-26T10:58:09Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:20Z"
+tags: []
+related: ["2505.21293", "arpes", "交变磁体"]
 source_raw: "2025-2505.21293-strain-controlled-g-to-d-wave-transition-in-altermagnetic-cr.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Strain-controlled g- to d-wave transition in altermagnetic CrSb
@@ -67,5 +70,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2505.21293]]
+- [[arpes]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

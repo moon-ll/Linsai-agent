@@ -2,10 +2,13 @@
 title: "2026-2608_22511-estimating-the-fisher-information-from-arpes-in-general-two"
 type: "papers"
 created: "2026-09-26T12:31:40Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:49Z"
+tags: []
+related: ["arpes", "强场超快"]
 source_raw: "2026-2608.22511-estimating-the-fisher-information-from-arpes-in-general-two.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Estimating the Fisher Information from ARPES in general two-band models
@@ -73,5 +76,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2509_12483-benchmarking-physics-informed-neural-networks-and-boundary-e"
 type: "papers"
 created: "2026-09-27T01:02:47Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:26Z"
+tags: []
+related: ["强场超快", "相位匹配"]
 source_raw: "2025-2509.12483-benchmarking-physics-informed-neural-networks-and-boundary-e.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # PINN 与边界元方法在波散射问题上的基准对比：精度–效率权衡
@@ -84,5 +87,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

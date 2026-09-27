@@ -2,10 +2,13 @@
 title: "2026-2603_00242-conductivity-scaling-of-the-anomalous-hall-effect-in-the-alt"
 type: "papers"
 created: "2026-09-27T03:04:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:38Z"
+tags: []
+related: ["交变磁体", "强场超快"]
 source_raw: "2026-2603.00242-conductivity-scaling-of-the-anomalous-hall-effect-in-the-alt.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # α-MnTe 反常霍尔电导率的跳跃机制标度律：SrF₂(111) 衬底薄膜与块体单晶的统一图像
@@ -80,5 +83,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

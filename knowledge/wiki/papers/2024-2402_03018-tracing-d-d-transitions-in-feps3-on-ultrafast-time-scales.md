@@ -2,9 +2,9 @@
 title: "2024-2402_03018-tracing-d-d-transitions-in-feps3-on-ultrafast-time-scales"
 type: "papers"
 created: "2026-09-26T21:57:50Z"
-updated: "2026-09-27T01:00:43Z"
+updated: "2026-09-27T04:58:03Z"
 tags: []
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816"]
+related: ["MnPS3", "Tracing d-d transitions in FePS3 on ultrafast time scales", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2024-2402.03018-tracing-d-d-transitions-in-feps3-on-ultrafast-time-scales.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -185,6 +185,9 @@ TMPS₃ 家族 (Mn/Fe/Co/NiPS₃) 是 2D 范德华反铁磁体,d 电子局域在
 ## 关联概念
 
 - [[MnPS3]]
+- [[Tracing d-d transitions in FePS3 on ultrafast time scales]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

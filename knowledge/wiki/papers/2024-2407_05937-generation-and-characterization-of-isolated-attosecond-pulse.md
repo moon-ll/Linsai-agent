@@ -2,10 +2,13 @@
 title: "2024-2407_05937-generation-and-characterization-of-isolated-attosecond-pulse"
 type: "papers"
 created: "2026-09-27T03:22:39Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:06Z"
+tags: []
+related: ["Generation and characterization of isolated attosecond pulses at the carbon K-edge", "强场超快"]
 source_raw: "2024-2407.05937-generation-and-characterization-of-isolated-attosecond-pulse.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • 无法执行本次蒸馏——**论文全文与元数据严重不匹配，按 skill 纪律（数值忠实、禁止虚构、无法核实的信息保持原样并标注）我不能产出笔记**。
@@ -42,5 +45,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Generation and characterization of isolated attosecond pulses at the carbon K-edge]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

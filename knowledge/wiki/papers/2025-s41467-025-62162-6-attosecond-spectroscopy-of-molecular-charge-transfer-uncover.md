@@ -2,10 +2,13 @@
 title: "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover"
 type: "papers"
 created: "2026-09-27T00:12:35Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:33Z"
+tags: []
+related: ["强场超快", "瞬态吸收光谱"]
 source_raw: "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -54,5 +57,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

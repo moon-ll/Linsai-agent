@@ -2,10 +2,13 @@
 title: "2025-2503_21698-anisotropic-light-tailored-rkky-interaction-in-two-dimension"
 type: "papers"
 created: "2026-09-27T02:08:26Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:17Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2503.21698-anisotropic-light-tailored-rkky-interaction-in-two-dimension.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 圆偏振光调控二维 d 波交变磁体中的各向异性 RKKY 相互作用
@@ -99,5 +102,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

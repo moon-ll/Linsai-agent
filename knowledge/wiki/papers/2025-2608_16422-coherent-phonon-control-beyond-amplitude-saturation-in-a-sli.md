@@ -2,10 +2,13 @@
 title: "2025-2608_16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli"
 type: "papers"
 created: "2026-09-27T03:30:29Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:31Z"
+tags: []
+related: ["Coherent phonon control beyond amplitude saturation in a sliding ferroelectric", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2608.16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # LLM 驱动的网络安全仿真环境生成与对抗评估：方法、基准与效率分析
@@ -136,5 +139,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Coherent phonon control beyond amplitude saturation in a sliding ferroelectric]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

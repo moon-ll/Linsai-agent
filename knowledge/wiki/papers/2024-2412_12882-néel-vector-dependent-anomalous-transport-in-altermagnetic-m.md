@@ -2,10 +2,13 @@
 title: "2024-2412_12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m"
 type: "papers"
 created: "2026-09-27T01:51:40Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:10Z"
+tags: []
+related: ["arpes"]
 source_raw: "2024-2412.12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # CrSb 中 Néel 矢量依赖的反常输运：第一性原理研究
@@ -87,5 +90,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
 <!-- /linsai-wikilinks -->

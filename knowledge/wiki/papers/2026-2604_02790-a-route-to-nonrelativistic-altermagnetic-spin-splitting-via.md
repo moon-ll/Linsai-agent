@@ -2,9 +2,9 @@
 title: "2026-2604_02790-a-route-to-nonrelativistic-altermagnetic-spin-splitting-via"
 type: "papers"
 created: "2026-09-25T19:32:18Z"
-updated: "2026-09-27T01:00:56Z"
+updated: "2026-09-27T04:58:41Z"
 tags: []
-related: ["arpes", "general-new-idea-20260822", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "高次谐波产生"]
+related: ["A Route to Nonrelativistic Altermagnetic Spin Splitting via Ultrafast Light", "arpes", "general-new-idea-20260822", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "高次谐波产生"]
 source_raw: "2026-2604.02790-a-route-to-nonrelativistic-altermagnetic-spin-splitting-via.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -125,6 +125,7 @@ merged_from: ["wiki/papers/2604.02790.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[A Route to Nonrelativistic Altermagnetic Spin Splitting via Ultrafast Light]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[general-order-parameter-ultrafast-readout-20260727]]

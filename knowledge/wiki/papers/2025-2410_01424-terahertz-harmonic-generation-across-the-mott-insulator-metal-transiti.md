@@ -2,9 +2,9 @@
 title: "2025-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti"
 type: "papers"
 created: "2026-09-20T10:56:55Z"
-updated: "2026-09-27T01:00:45Z"
+updated: "2026-09-27T04:58:15Z"
 tags: ["THz-HHG", "Mott-transition", "RNiO3", "强场超快", "量子材料", "高次谐波"]
-related: ["2410.01424", "BSV驱动HHG", "Mott绝缘体-金属转变", "dmft", "general-bsv-driven-hhg-quantum-20260726", "交变磁体", "固体高次谐波", "强场超快", "自旋-电荷耦合", "轨道-电荷耦合", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2024-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-meta", "2410.01424", "BSV驱动HHG", "Mott绝缘体-金属转变", "dmft", "general-bsv-driven-hhg-quantum-20260726", "交变磁体", "固体高次谐波", "强场超快", "自旋-电荷耦合", "轨道-电荷耦合", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2410.01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -220,6 +220,7 @@ merged_from: ["wiki/papers/2024-2410_01424-terahertz-harmonic-generation-across-
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2024-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-meta]]
 - [[2410.01424]]
 - [[BSV驱动HHG]]
 - [[Mott绝缘体-金属转变]]

@@ -2,10 +2,13 @@
 title: "2020-PhysRevX_10_031048-quantifying-decoherence-in-attosecond-metrology"
 type: "papers"
 created: "2026-09-27T01:54:20Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:57:58Z"
+tags: []
+related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2020-PhysRevX.10.031048-quantifying-decoherence-in-attosecond-metrology.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -59,5 +62,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

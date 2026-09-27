@@ -2,10 +2,13 @@
 title: "2024-doi-10-1364-oe-495821-high-sensitivity-extreme-ultraviolet-transient-absorption-sp"
 type: "papers"
 created: "2026-09-26T21:45:56Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:13Z"
+tags: []
+related: ["pump-probe", "强场超快", "瞬态吸收光谱"]
 source_raw: "2024-doi-10-1364-oe-495821-high-sensitivity-extreme-ultraviolet-transient-absorption-sp.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -61,5 +64,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[pump-probe]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

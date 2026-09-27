@@ -2,9 +2,9 @@
 title: "2024-2407_00974-strong-field-optical-hall-effect-in-2d-weyl-semimetal"
 type: "papers"
 created: "2026-08-29T10:31:58Z"
-updated: "2026-09-26T04:58:14Z"
+updated: "2026-09-27T04:58:06Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生"]
+related: ["general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.00974-strong-field-optical-hall-effect-in-2d-weyl-semimetal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,13 +98,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -139,3 +132,12 @@ digest_level: "fulltext"
 
 **适用边界**：计算为零温、无散射理想体系，未考虑有限温度、载流子散射、激光诱导退相干、偏振/螺旋度依赖（仅 x 线偏振）及激光热效应；强场简化模型在远离费米面的多带共振不可忽略时失效。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

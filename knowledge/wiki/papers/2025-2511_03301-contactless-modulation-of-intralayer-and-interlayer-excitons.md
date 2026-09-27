@@ -2,9 +2,9 @@
 title: "2025-2511_03301-contactless-modulation-of-intralayer-and-interlayer-excitons"
 type: "papers"
 created: "2026-09-25T21:28:00Z"
-updated: "2026-09-27T01:00:53Z"
+updated: "2026-09-27T04:58:28Z"
 tags: []
-related: ["general-mos2-20260905", "pump-probe", "强场超快"]
+related: ["Contactless Modulation of Intralayer and Interlayer Excitons in MoS2/WSe2 heterostructures with Acoustoelectric Fields", "general-mos2-20260905", "pump-probe", "强场超快"]
 source_raw: "2025-2511.03301-contactless-modulation-of-intralayer-and-interlayer-excitons.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -194,6 +194,7 @@ merged_from: ["wiki/papers/2511.03301.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Contactless Modulation of Intralayer and Interlayer Excitons in MoS2/WSe2 heterostructures with Acoustoelectric Fields]]
 - [[general-mos2-20260905]]
 - [[pump-probe]]
 - [[强场超快]]

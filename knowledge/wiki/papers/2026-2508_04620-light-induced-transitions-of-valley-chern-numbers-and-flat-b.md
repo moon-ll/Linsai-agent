@@ -2,10 +2,13 @@
 title: "2026-2508_04620-light-induced-transitions-of-valley-chern-numbers-and-flat-b"
 type: "papers"
 created: "2026-09-26T13:10:39Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:35Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2508.04620-light-induced-transitions-of-valley-chern-numbers-and-flat-b.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 光致非扭转石墨烯-hBN 莫尔超晶格中谷陈数与平带的可逆调控（arXiv:2508.04620）
@@ -69,5 +72,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

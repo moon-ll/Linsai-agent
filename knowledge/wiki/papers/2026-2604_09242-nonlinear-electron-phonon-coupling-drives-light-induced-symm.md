@@ -2,10 +2,13 @@
 title: "2026-2604_09242-nonlinear-electron-phonon-coupling-drives-light-induced-symm"
 type: "papers"
 created: "2026-09-26T13:37:04Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:42Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2604.09242-nonlinear-electron-phonon-coupling-drives-light-induced-symm.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Nonlinear electron-phonon coupling drives light-induced symmetry switching in charge-density waves
@@ -65,5 +68,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

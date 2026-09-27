@@ -2,10 +2,13 @@
 title: "2026-2603_02011-tensor-network-methodology-for-real-space-super-moiré-excito"
 type: "papers"
 created: "2026-09-26T21:07:02Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:39Z"
+tags: []
+related: ["2603.02011", "强场超快"]
 source_raw: "2026-2603.02011-tensor-network-methodology-for-real-space-super-moiré-excito.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 超摩尔激子的实空间张量网络方法学（Tensor-network methodology for real-space super-moiré excitons）
@@ -110,5 +113,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2603.02011]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

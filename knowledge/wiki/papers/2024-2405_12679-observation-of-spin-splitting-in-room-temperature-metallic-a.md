@@ -2,9 +2,9 @@
 title: "2024-2405_12679-observation-of-spin-splitting-in-room-temperature-metallic-a"
 type: "papers"
 created: "2026-09-26T21:37:15Z"
-updated: "2026-09-27T01:00:44Z"
+updated: "2026-09-27T04:58:05Z"
 tags: []
-related: ["arpes", "dmft", "general-new-idea-20260822", "强场超快"]
+related: ["Observation of Spin splitting in Room-Temperature Metallic Antiferromagnet CrSb", "arpes", "dmft", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快"]
 source_raw: "2024-2405.12679-observation-of-spin-splitting-in-room-temperature-metallic-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -165,8 +165,11 @@ I now have comprehensive information about this paper. Let me compile the struct
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Observation of Spin splitting in Room-Temperature Metallic Antiferromagnet CrSb]]
 - [[arpes]]
 - [[dmft]]
 - [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[固体高次谐波]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2608_01782-non-linear-spin-current-in-the-surface-states-of-topological"
 type: "papers"
 created: "2026-09-26T22:18:41Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:48Z"
+tags: []
+related: ["交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2608.01782-non-linear-spin-current-in-the-surface-states-of-topological.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 拓扑绝缘体表面态中的非线性自旋电流（Bi₂Te₃ 六方翘曲表面态的自旋霍尔效应：线性 purely 面外、二阶解锁面内 CPSC）
@@ -103,5 +106,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

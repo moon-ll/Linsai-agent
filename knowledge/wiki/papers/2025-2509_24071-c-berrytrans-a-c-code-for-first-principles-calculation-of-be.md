@@ -2,10 +2,13 @@
 title: "2025-2509_24071-c-berrytrans-a-c-code-for-first-principles-calculation-of-be"
 type: "papers"
 created: "2026-09-26T21:42:54Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:27Z"
+tags: []
+related: ["交变磁体"]
 source_raw: "2025-2509.24071-c-berrytrans-a-c-code-for-first-principles-calculation-of-be.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # C-BerryTrans：基于第一性原理直接计算 Berry 曲率驱动反常霍尔/能斯特电导的 C++ 代码
@@ -98,9 +101,32 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+<!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：C-BerryTrans：免 Wannier 插值的 Berry 曲率→AHC/ANC 第一性原理流水线（WIEN2k FP-LAPW）
+
+**原理**：直接从 WIEN2k（FP-LAPW 基组）SOC 自洽输出抽取本征值与动量矩阵元，按 Kubo 型公式显式计算 Berry 曲率张量 Ωⁿ_μν(k)（能差 <1E-8 Rydberg 的简并带对显式剔除防发散），全 BZ 离散积分得 AHC（Fermi-Dirac 权重）与 ANC（熵核权重，费米面选择性）；重计算（Ω，重）与后处理（任意 T/ω 扫描，轻）解耦，k 路径分辨模式（band=1）定位能带交叉对输运的微观贡献——绕开 Wannier 插值误差的最大不确定度来源。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| k 网格基准 | 400×400×400（全 BZ；动量矩阵元无对称不变性，不用 IBZ） | 研究方法·参数表 |
+| 能量窗口判据 | 300 K 以下 ±1.5 eV（相对 ω）足够；实用起点 ±0.5 eV 出 TAPEWF 警告再扩；窗口不得全落能隙 | 研究方法·推荐能量窗口判据 |
+| 简并剔除阈值 | 1E-8 Rydberg（能带对成对相消处理） | 研究方法·原理 |
+| 输入流水线变量 | case/struct num(1–11)/chemical potential(Ryd)/emax·emin·estep(meV)/Tmin·Tmax·Tstep(K)/spin pol/kmesh/shift in k/NUM THREADS/num kp at once/calcEnSuitCheck(1=预检)/property(1=AHC,2=ANC)/band(0=全BZ,1=k路径) | 研究方法·参数表 |
+| 数据管理 | band 分辨 Ω 存二进制 data.bin（体积缩小约 10–15 倍）；后处理窗口过大会报 free(): invalid size，缩小窗口分片 | 研究方法·数据管理 |
+| 基准验证 | Fe σ_xy≈775 S/cm(0 K)/744 S/cm(300 K)；Fe₃Ge 311 S/cm(300 K)；Co₂FeAl |σ|≈56 S/cm(2 K)；Pd |α|≈0.97 A K⁻¹m⁻¹(室温)；Fe₃Al 最大 2.83 A K⁻¹m⁻¹(≤500 K) | 主要发现 |
+| 代码规模/许可 | 16 个 C++ 模块（仅 cmath/vector/chrono/omp 等标准库）+ berryTrans_plot.py；GNU GPL 3.0 | 研究方法·代码规模 |
+
+**适用边界**：仅内在机制（清洁至中等脏极限）；脏极限 skew scattering/side jump 不在框架内；更适合低温区，300 K 散射机制未捕获，室温对比须谨慎；必须 SOC 自洽输入（SOC=0 时横向响应严格为零）；klist 不生成 IBZ；后处理 T/ω 窗口过大触发内存错误需分片。
+**代表作**：Xiao et al.（ANC 熵加权框架）；Onoda–Sugimoto–Nagaosa（内在机制极限分类）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->
-<!-- methods-backfill:v1 -->

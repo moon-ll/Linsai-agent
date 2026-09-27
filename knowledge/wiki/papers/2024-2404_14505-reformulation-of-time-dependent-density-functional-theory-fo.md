@@ -2,10 +2,13 @@
 title: "2024-2404_14505-reformulation-of-time-dependent-density-functional-theory-fo"
 type: "papers"
 created: "2026-09-27T00:15:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:04Z"
+tags: []
+related: ["2404.14505", "强场超快"]
 source_raw: "2024-2404.14505-reformulation-of-time-dependent-density-functional-theory-fo.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Reformulation of Time-Dependent Density Functional Theory for Non-Perturbative Dynamics: The Rabi Oscillation Problem Resolved
@@ -112,5 +115,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2404.14505]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

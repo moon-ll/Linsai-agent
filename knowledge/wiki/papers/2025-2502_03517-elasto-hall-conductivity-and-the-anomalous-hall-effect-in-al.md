@@ -2,10 +2,13 @@
 title: "2025-2502_03517-elasto-hall-conductivity-and-the-anomalous-hall-effect-in-al"
 type: "papers"
 created: "2026-09-26T13:59:35Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:16Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2025-2502.03517-elasto-hall-conductivity-and-the-anomalous-hall-effect-in-al.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Elasto-Hall 电导与交变磁体中的反常霍尔效应
@@ -65,5 +68,10 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

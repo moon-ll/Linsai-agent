@@ -2,10 +2,13 @@
 title: "2025-2501_17671-topological-signatures-of-the-optical-bound-on-maximal-berry"
 type: "papers"
 created: "2026-09-26T13:25:39Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:16Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2501.17671-topological-signatures-of-the-optical-bound-on-maximal-berry.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Z₂ 拓扑签名与最大 Berry 曲率的光学界限：二维时间反演对称绝缘体中的应用（Chiu et al. 2025）
@@ -81,5 +84,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

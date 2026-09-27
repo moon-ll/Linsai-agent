@@ -2,10 +2,13 @@
 title: "2026-2606_28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di"
 type: "papers"
 created: "2026-09-27T01:04:42Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:46Z"
+tags: []
+related: ["RABBITT", "量子几何反演"]
 source_raw: "2026-2606.28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 构造者理论光学时间：延迟、相位与 Fisher 可分辨性作为物理任务
@@ -97,5 +100,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

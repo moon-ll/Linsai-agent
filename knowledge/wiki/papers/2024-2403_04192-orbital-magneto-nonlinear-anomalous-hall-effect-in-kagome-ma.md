@@ -2,10 +2,13 @@
 title: "2024-2403_04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma"
 type: "papers"
 created: "2026-09-26T11:32:34Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:03Z"
+tags: []
+related: ["2403.04192", "强场超快"]
 source_raw: "2024-2403.04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Orbital Magneto-Nonlinear Anomalous Hall Effect in Kagome Magnet Fe₃Sn₂
@@ -105,11 +108,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -145,3 +143,10 @@ _暂无关联概念_
 **适用边界**：依赖镜面 M_x 对称约束与反对称化分离程序，对样品对准误差敏感（需 0.02° 级转角标定）；理论-实验定量吻合仅限 <80 K 温区，更高温区受结构与磁组态不确定性限制；外禀 τ² 洛伦兹力贡献与内禀 AOP 项的实验分离尚依赖理论扣除。
 **代表作**：Orbital Magneto-Nonlinear Anomalous Hall Effect in Kagome Magnet Fe₃Sn₂（arXiv:2403.04192, 2024）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2403.04192]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

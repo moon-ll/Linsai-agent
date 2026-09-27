@@ -2,9 +2,9 @@
 title: "2026-2609_09611-twist-and-strain-identification-in-moiré-heterostructures"
 type: "papers"
 created: "2026-09-25T18:23:59Z"
-updated: "2026-09-27T01:01:00Z"
+updated: "2026-09-27T04:58:51Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Twist and strain identification in moiré heterostructures", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2609.09611-twist-and-strain-identification-in-moiré-heterostructures.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -175,6 +175,7 @@ I now have comprehensive information. Let me compile the structured research not
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Twist and strain identification in moiré heterostructures]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

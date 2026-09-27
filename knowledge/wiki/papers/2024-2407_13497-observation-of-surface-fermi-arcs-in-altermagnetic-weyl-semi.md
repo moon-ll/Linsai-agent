@@ -2,9 +2,9 @@
 title: "2024-2407_13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi"
 type: "papers"
 created: "2026-09-26T11:36:43Z"
-updated: "2026-09-27T01:00:45Z"
+updated: "2026-09-27T04:58:07Z"
 tags: []
-related: ["arpes", "general-new-idea-20260822", "交变磁体"]
+related: ["Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb", "arpes", "general-new-idea-20260822", "交变磁体"]
 source_raw: "2024-2407.13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -166,13 +166,6 @@ I have all the information needed. Let me now compile the structured research no
 - [arXiv:2407.13497 (abs)](https://arxiv.org/abs/2407.13497)
 - [Nano Letters 25, 7343 (2025) 正式发表版](https://ui.adsabs.harvard.edu/abs/2024arXiv240713497L/abstract)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -208,3 +201,12 @@ I have all the information needed. Let me now compile the structured research no
 **适用边界**：VUV 能段 kz 展宽显著，三维拓扑节点无法直接实验指认（依赖计算）；外尔节点投影重叠使费米弧与外尔节点的连接不能唯一确定；自旋劈裂仅测两个光子能对应平面，未做自旋分辨 ARPES 直接测自旋极化。
 **代表作**：Wenlong Lu et al., 2024（arXiv:2407.13497；Nano Letters 25, 7343 (2025)）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+<!-- /linsai-wikilinks -->

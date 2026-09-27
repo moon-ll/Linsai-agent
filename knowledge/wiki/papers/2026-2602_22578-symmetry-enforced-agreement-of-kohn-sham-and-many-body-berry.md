@@ -2,10 +2,13 @@
 title: "2026-2602_22578-symmetry-enforced-agreement-of-kohn-sham-and-many-body-berry"
 type: "papers"
 created: "2026-09-26T22:16:52Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:38Z"
+tags: []
+related: ["2602.22578"]
 source_raw: "2026-2602.22578-symmetry-enforced-agreement-of-kohn-sham-and-many-body-berry.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 对称性强制一致：SSH–Hubbard 链上 Kohn–Sham 与多体 Berry 相的吻合
@@ -97,5 +100,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2602.22578]]
 <!-- /linsai-wikilinks -->

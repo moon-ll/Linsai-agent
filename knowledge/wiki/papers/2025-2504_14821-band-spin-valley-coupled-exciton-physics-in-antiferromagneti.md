@@ -2,9 +2,9 @@
 title: "2025-2504_14821-band-spin-valley-coupled-exciton-physics-in-antiferromagneti"
 type: "papers"
 created: "2026-09-26T12:54:07Z"
-updated: "2026-09-27T01:00:49Z"
+updated: "2026-09-27T04:58:18Z"
 tags: []
-related: ["2609.01844", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动"]
+related: ["2609.01844", "Band-spin-valley coupled exciton physics in antiferromagnetic MnPS3", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快"]
 source_raw: "2025-2504.14821-band-spin-valley-coupled-exciton-physics-in-antiferromagneti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -219,8 +219,11 @@ MnPS₃属于**层状过渡金属磷硫属化合物 MPX₃（M=Mn/Ni/Fe, X=S/Se�
 ## 关联概念
 
 - [[2609.01844]]
+- [[Band-spin-valley coupled exciton physics in antiferromagnetic MnPS3]]
 - [[Berry曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
 - [[对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

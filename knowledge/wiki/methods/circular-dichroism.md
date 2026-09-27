@@ -2,9 +2,9 @@
 title: "circular-dichroism"
 type: "methods"
 created: "2026-09-12T06:40:34Z"
-updated: "2026-09-26T05:03:14Z"
+updated: "2026-09-27T04:59:25Z"
 tags: ["方法学", "type/method"]
-related: ["2607.08829", "强场超快", "高次谐波产生"]
+related: ["2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2607.08829", "强场超快", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -42,6 +42,7 @@ aliases: ["circular dichroism", "CD spectroscopy", "圆二色", "圆二色谱", 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids]]
 - [[2607.08829]]
 - [[强场超快]]
 - [[高次谐波产生]]

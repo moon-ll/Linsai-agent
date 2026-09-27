@@ -2,9 +2,9 @@
 title: "2026-2606_06389-revealing-quantum-geometry-effects-in-magic-angle-twisted-bi"
 type: "papers"
 created: "2026-09-27T00:44:53Z"
-updated: "2026-09-27T01:00:57Z"
+updated: "2026-09-27T04:58:45Z"
 tags: []
-related: ["2607.19937", "general-mos2-20260905"]
+related: ["2607.19937", "Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect", "general-mos2-20260905", "交变磁体", "强场超快"]
 source_raw: "2026-2606.06389-revealing-quantum-geometry-effects-in-magic-angle-twisted-bi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,5 +151,8 @@ merged_from: ["wiki/papers/2606.06389.md"]
 ## 关联概念
 
 - [[2607.19937]]
+- [[Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect]]
 - [[general-mos2-20260905]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2506_17917-sliding-induced-out-of-plane-ferroelectricity-of-2d-mnps3"
 type: "papers"
 created: "2026-09-26T13:02:29Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:21Z"
+tags: []
+related: ["MnPS3", "强场超快"]
 source_raw: "2025-2506.17917-sliding-induced-out-of-plane-ferroelectricity-of-2d-mnps3.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 内容不符警告：全文与元数据不一致
@@ -82,5 +85,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

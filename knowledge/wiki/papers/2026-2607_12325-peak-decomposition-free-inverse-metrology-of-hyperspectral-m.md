@@ -2,9 +2,9 @@
 title: "2026-2607_12325-peak-decomposition-free-inverse-metrology-of-hyperspectral-m"
 type: "papers"
 created: "2026-09-25T18:47:32Z"
-updated: "2026-09-27T01:00:58Z"
+updated: "2026-09-27T04:58:47Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Peak-Decomposition-Free Inverse Metrology of Hyperspectral Moiré Photoluminescence", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2607.12325-peak-decomposition-free-inverse-metrology-of-hyperspectral-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -155,6 +155,7 @@ I have the complete paper now. Let me organize the structured report. Note: This
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Peak-Decomposition-Free Inverse Metrology of Hyperspectral Moiré Photoluminescence]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

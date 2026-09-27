@@ -2,10 +2,13 @@
 title: "2026-2602_10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h"
 type: "papers"
 created: "2026-09-26T11:08:16Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:37Z"
+tags: []
+related: ["强场超快", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2602.10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 次泊松统计与量子非高斯性：来自高次谐波产生
@@ -103,5 +106,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

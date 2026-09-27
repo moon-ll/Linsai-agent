@@ -2,10 +2,13 @@
 title: "2025-2512_20253-quantum-geometric-tensor-in-the-wild-resolving-stokes-phenom"
 type: "papers"
 created: "2026-09-26T11:25:16Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:30Z"
+tags: []
+related: ["量子几何反演"]
 source_raw: "2025-2512.20253-quantum-geometric-tensor-in-the-wild-resolving-stokes-phenom.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Quantum Geometric Tensor in the Wild: Resolving Stokes Phenomena via Floquet-Monodromy Spectroscopy
@@ -81,5 +84,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2024-2401_12584-keldysh-crossover-in-one-dimensional-mott-insulators"
 type: "papers"
 created: "2026-09-26T21:12:39Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:03Z"
+tags: []
+related: ["2401.12584", "pump-probe", "高次谐波产生"]
 source_raw: "2024-2401.12584-keldysh-crossover-in-one-dimensional-mott-insulators.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Keldysh crossover in one-dimensional Mott insulators：一维 Mott 绝缘体中的 Keldysh 交叉——隧穿与多光子吸收两种激发通道的动力学分野
@@ -96,5 +99,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2401.12584]]
+- [[pump-probe]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

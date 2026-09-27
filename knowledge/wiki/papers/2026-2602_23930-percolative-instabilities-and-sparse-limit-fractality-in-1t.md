@@ -2,9 +2,9 @@
 title: "2026-2602_23930-percolative-instabilities-and-sparse-limit-fractality-in-1t"
 type: "papers"
 created: "2026-09-26T14:14:06Z"
-updated: "2026-09-27T01:00:55Z"
+updated: "2026-09-27T04:58:38Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["Percolative Instabilities and Sparse-Limit Fractality in 1T-TaS2", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快"]
 source_raw: "2026-2602.23930-percolative-instabilities-and-sparse-limit-fractality-in-1t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,5 +139,8 @@ merged_from: ["wiki/papers/2602.23930.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Percolative Instabilities and Sparse-Limit Fractality in 1T-TaS2]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[pump-probe]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

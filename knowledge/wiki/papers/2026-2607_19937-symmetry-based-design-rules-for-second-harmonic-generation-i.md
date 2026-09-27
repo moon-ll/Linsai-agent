@@ -2,10 +2,13 @@
 title: "2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i"
 type: "papers"
 created: "2026-09-27T00:43:12Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:47Z"
+tags: []
+related: ["交变磁体", "强场超快"]
 source_raw: "2026-2607.19937-symmetry-based-design-rules-for-second-harmonic-generation-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 基于对称性的堆叠与扭转 MoS₂ 双层二次谐波产生设计规则
@@ -94,5 +97,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2510_09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap"
 type: "papers"
 created: "2026-09-27T01:06:47Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:27Z"
+tags: []
+related: ["Mapping the moiré potential in multi-layer rhombohedral graphene"]
 source_raw: "2025-2510.09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Mapping the moiré potential in multi-layer rhombohedral graphene
@@ -102,5 +105,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Mapping the moiré potential in multi-layer rhombohedral graphene]]
 <!-- /linsai-wikilinks -->

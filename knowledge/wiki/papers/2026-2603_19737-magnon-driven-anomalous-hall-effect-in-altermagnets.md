@@ -2,9 +2,9 @@
 title: "2026-2603_19737-magnon-driven-anomalous-hall-effect-in-altermagnets"
 type: "papers"
 created: "2026-09-25T21:27:07Z"
-updated: "2026-09-27T01:00:55Z"
+updated: "2026-09-27T04:58:40Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "强场超快"]
+related: ["Magnon-Driven Anomalous Hall Effect in Altermagnets", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "强场超快"]
 source_raw: "2026-2603.19737-magnon-driven-anomalous-hall-effect-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,6 +130,7 @@ merged_from: ["wiki/papers/2603.19737.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Magnon-Driven Anomalous Hall Effect in Altermagnets]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[pump-probe]]
 - [[交变磁体]]

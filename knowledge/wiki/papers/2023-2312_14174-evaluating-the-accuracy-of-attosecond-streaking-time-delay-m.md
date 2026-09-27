@@ -2,10 +2,13 @@
 title: "2023-2312_14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m"
 type: "papers"
 created: "2026-09-27T03:11:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:01Z"
+tags: []
+related: ["Evaluating the accuracy of attosecond streaking time-delay measurements", "强场超快"]
 source_raw: "2023-2312.14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 负微分电阻与腔耦合约瑟夫森结的动力学：共振上移、禁带与谐波失真
@@ -106,5 +109,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Evaluating the accuracy of attosecond streaking time-delay measurements]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

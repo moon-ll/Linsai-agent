@@ -2,10 +2,13 @@
 title: "2024-2406_02917-a-comprehensive-and-fair-comparison-between-mlp-and-kan-repr"
 type: "papers"
 created: "2026-09-26T23:57:02Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:06Z"
+tags: []
+related: ["强场超快", "量子几何反演"]
 source_raw: "2024-2406.02917-a-comprehensive-and-fair-comparison-between-mlp-and-kan-repr.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # KAN 与 MLP 在微分方程与算子网络中的全面 FAIR 对比（Shukla 等, 2024）
@@ -98,5 +101,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

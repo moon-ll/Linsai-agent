@@ -2,10 +2,13 @@
 title: "2026-2602_10076-orbital-piezomagnetic-polarizability-of-pure-insulating-alte"
 type: "papers"
 created: "2026-09-26T11:40:19Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:37Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2602.10076-orbital-piezomagnetic-polarizability-of-pure-insulating-alte.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 二维纯绝缘交变磁体的轨道压磁极化率
@@ -88,5 +91,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2512_16431-moiré-modulated-γ-valley-in-twisted-bilayer-and-twisted-doub"
 type: "papers"
 created: "2026-09-27T02:31:53Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:30Z"
+tags: []
+related: ["arpes", "pump-probe", "强场超快"]
 source_raw: "2025-2512.16431-moiré-modulated-γ-valley-in-twisted-bilayer-and-twisted-doub.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Moiré 调制下转角双层与转角双双层 MoTe₂ 中 Γ 谷的电子结构
@@ -79,5 +82,28 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[pump-probe]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：NanoARPES（三光源、偏振分辨）+ DFT/MLIP 弛豫 + band unfolding：转角 MoTe₂ Γ 谷深 p_z 劈裂作为层间耦合标尺
+
+**原理**：纳米光斑角分辨光电子能谱（NanoARPES，SOLEIL ANTARES/Diamond I05/上海光源 07U）对 t-BL 与 t-DBL MoTe₂ 定点测 Γ–M/Γ–K 色散与恒能图，RCP/LCP+p/s-pol. 分辨谷二色性（K 谷圆二色、Γ 谷线二色）；Γ 点 EDC 拟合提取深层 Te p_z 带劈裂 ΔE 作层间耦合强度光谱标尺；DFT+机器学习原子间势（MLIP，NequIP/E(3)-等变图网络）弛豫莫尔结构（θ=0°/3.89°/9.43°/60°）+band unfolding，以界面 Te-Te 层平均间距为层间耦合定量代理——莫尔驱动晶格弛豫调制 Te-Te 间距（0°: 3.21 Å → 4°: 3.51 → 10°: 3.56 → 60°: 3.23 Å）解释 p_z 劈裂非单调演化（586±10→493±15→630±20 meV）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 装置/光源 | NanoARPES 纳米光斑定点微米级转角区；SOLEIL ANTARES、Diamond I05、上海光源 07U 三束线；RCP/LCP 与 p/s-pol. | 研究方法·装置配置 |
+| 样品/角度标定 | 干法转移 t-BL/t-DBL MoTe₂，扭转角 ~4.0°–5.0°；L-AFM 测莫尔周期换算（S1: λ=4.1±0.3 nm → θ=5.0°±0.4°） | 研究方法·装置配置 |
+| p_z 劈裂角度演化 | θ=0°（AB-AB 天然 4 ML）586±10 meV；4°–10° 减至 493±15 meV；63°（AB-BA 菱方）回升 630±20 meV；天然 2H 双层 1.04±0.02 eV、转角双层（5.0°）0.92±0.02 eV | 主要发现·1/5 |
+| Γ-K 相对能量 | θ=4.0° t-BL（近 FQAHE 临界角）K 谷价带顶比 Γ 高 0.11 eV（间接→直接带隙转变） | 主要发现·2 |
+| Te-Te 间距（DFT+MLIP） | AB-AB 0°: 3.21 Å（最短/杂化最强/劈裂最大）；4° 超晶格平均 3.51 Å < 10° 3.56 Å（小角弛豫更强）；60° AB-BA 3.23 Å | 主要发现·6 |
+| 计算设置 | DFT+MLIP（NequIP/E(3)-等变图网络）莫尔弛豫+band unfolding；θ=0°/3.89°/9.43°/60° | 研究方法·计算设置 |
+
+**适用边界**：实测样本集中 4.0°–5.0°（FQAHE 临界 ~3.7° 附近仅 3.89° 计算值，贴近魔角的 NanoARPES 缺失）；晶格弛豫界面皱褶'太微妙无法被实验直接分辨'（需 STM/AFM/衍射交叉验证）；谷分辨二色性的莫尔调控'可能'未定量；p_z 劈裂标尺以低能带不变为前提（小角极限线性标定可能失效未讨论）；R 相堆垛非平庸拓扑仅间接指向未验证。
+**代表作**：arXiv:2512.16431；FQAHE 临界角 ~3.7° 实验（转角 MoTe₂）；转角双层石墨烯 p_z 劈裂标尺先例 [43]
+*方法卡回补 2026-09-27*

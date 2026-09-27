@@ -2,9 +2,9 @@
 title: "2025-2511_01246-local-thermodynamic-dos-measurement-and-twist-angle-mapping"
 type: "papers"
 created: "2026-09-25T19:56:31Z"
-updated: "2026-09-27T01:00:53Z"
+updated: "2026-09-27T04:58:28Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快", "相位匹配"]
+related: ["Local thermodynamic DOS measurement and twist-angle mapping in graphene-hBN superlattices", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配"]
 source_raw: "2025-2511.01246-local-thermodynamic-dos-measurement-and-twist-angle-mapping.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,6 +137,7 @@ File reference：完整论文 PDF / 摘要已通过 web_extract 获取，原始�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Local thermodynamic DOS measurement and twist-angle mapping in graphene-hBN superlattices]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
 - [[相位匹配]]

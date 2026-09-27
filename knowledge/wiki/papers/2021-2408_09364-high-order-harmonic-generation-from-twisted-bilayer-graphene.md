@@ -2,10 +2,13 @@
 title: "2021-2408_09364-high-order-harmonic-generation-from-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-27T03:39:13Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:57:59Z"
+tags: []
+related: ["2408.09364", "三步模型"]
 source_raw: "2021-2408.09364-high-order-harmonic-generation-from-twisted-bilayer-graphene.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Birth-Death Processes are Time-Changed Feller's Brownian Motions（李平，2025）
@@ -92,5 +95,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2408.09364]]
+- [[三步模型]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2603_29342-layer-selective-hydrogenation-and-proton-transport-in-twiste"
 type: "papers"
 created: "2026-09-27T00:31:19Z"
-updated: "2026-09-27T01:00:56Z"
+updated: "2026-09-27T04:58:41Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["Layer-selective hydrogenation and proton transport in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2603.29342-layer-selective-hydrogenation-and-proton-transport-in-twiste.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -178,5 +178,7 @@ merged_from: ["wiki/papers/2603.29342.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Layer-selective hydrogenation and proton transport in twisted bilayer graphene]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

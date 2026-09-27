@@ -2,10 +2,13 @@
 title: "2026-2603_26000-modulating-nonlinear-optical-responses-in-3r-mos2-fabry-péro"
 type: "papers"
 created: "2026-09-26T14:20:50Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:40Z"
+tags: []
+related: ["交变磁体", "强场超快", "相位匹配"]
 source_raw: "2026-2603.26000-modulating-nonlinear-optical-responses-in-3r-mos2-fabry-péro.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 3R-MoS₂ Fabry–Pérot 微腔中非线性光学响应的调制
@@ -72,5 +75,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

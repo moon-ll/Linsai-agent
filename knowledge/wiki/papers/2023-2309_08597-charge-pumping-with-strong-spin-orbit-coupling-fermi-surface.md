@@ -2,9 +2,9 @@
 title: "强自旋轨道耦合下的电荷泵浦：费米面呼吸、贝里曲率与高次谐波生成（Manchon & Pezo 2023 精读）"
 type: "papers"
 created: "2026-08-28T10:15:44Z"
-updated: "2026-09-26T04:58:04Z"
+updated: "2026-09-27T04:58:01Z"
 tags: ["高次谐波", "贝里曲率", "Rashba自旋轨道耦合", "电荷泵浦", "Keldysh理论", "非线性输运", "强场超快"]
-related: ["2309.08597", "MnPS3", "general-berry-mnps3-rashba-20260816", "反常速度", "固体HHG", "固体高次谐波", "太赫兹整流", "强场超快", "拓扑绝缘体", "自旋泵浦", "费米面呼吸", "非线性霍尔效应"]
+related: ["2309.08597", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "反常速度", "固体HHG", "固体高次谐波", "太赫兹整流", "强场超快", "拓扑绝缘体", "自旋泵浦", "费米面呼吸", "非线性霍尔效应"]
 source_raw: "2023-2309.08597-charge-pumping-with-strong-spin-orbit-coupling-fermi-surface.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -116,22 +116,6 @@ Semantic Scholar 限流，但全文已完整读取（正文+公式+全部图表�
 
 补充说明：arXiv API 元数据与 arXiv HTML v2 全文（52K 字符，正文 I–IV 章 + 全部公式）均已实际读取；Semantic Scholar 引用数因 API 限流（429）未能获取，不影响上述五维度内容。全文缓存于 /tmp/paper_2309/paper.txt 可复查。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2309.08597]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[反常速度]]
-- [[固体HHG]]
-- [[固体高次谐波]]
-- [[太赫兹整流]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[自旋泵浦]]
-- [[费米面呼吸]]
-- [[非线性霍尔效应]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -158,3 +142,21 @@ Semantic Scholar 限流，但全文已完整读取（正文+公式+全部图表�
 **适用边界**：绝热（慢动力学）一阶展开+圆进动假设，且外禀项依赖弛豫时间近似，不适用于非绝热区、椭圆进动或强无序极限；处理的是耗散输运电流谐波（GHz–THz自振荡驱动），与强场光驱HHG（光学频率）机制不同。
 **代表作**：Manchon & Pezo 2023 (arXiv:2309.08597)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2309.08597]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[反常速度]]
+- [[固体HHG]]
+- [[固体高次谐波]]
+- [[太赫兹整流]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[自旋泵浦]]
+- [[费米面呼吸]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

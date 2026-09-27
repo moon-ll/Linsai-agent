@@ -2,10 +2,13 @@
 title: "2026-2602_04370-limitations-of-an-approximative-phase-space-description-in-s"
 type: "papers"
 created: "2026-09-26T22:13:25Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:36Z"
+tags: []
+related: ["2602.04370", "量子几何反演"]
 source_raw: "2026-2602.04370-limitations-of-an-approximative-phase-space-description-in-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Limitations of an approximative phase-space description in strong-field quantum optics（强场量子光学中近似相空间描述的局限性）
@@ -113,5 +116,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2602.04370]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

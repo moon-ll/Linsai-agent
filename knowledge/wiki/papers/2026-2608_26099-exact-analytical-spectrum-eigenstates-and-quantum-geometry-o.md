@@ -2,10 +2,13 @@
 title: "2026-2608_26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o"
 type: "papers"
 created: "2026-09-27T00:19:26Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:49Z"
+tags: []
+related: ["2608.26099"]
 source_raw: "2026-2608.26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 四分之一磁通 Harper-Hofstadter 模型的精确解析谱、本征态与量子几何
@@ -86,5 +89,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2608.26099]]
 <!-- /linsai-wikilinks -->

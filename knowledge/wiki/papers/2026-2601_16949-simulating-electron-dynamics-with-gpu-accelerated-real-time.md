@@ -2,9 +2,9 @@
 title: "2026-2601_16949-simulating-electron-dynamics-with-gpu-accelerated-real-time"
 type: "papers"
 created: "2026-09-26T12:47:01Z"
-updated: "2026-09-27T01:00:54Z"
+updated: "2026-09-27T04:58:36Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.16949-simulating-electron-dynamics-with-gpu-accelerated-real-time.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,8 +131,10 @@ RT-TDA 在 GPU 加速的量子化学软件包 TeraChem 中实现，其核心是�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[固体高次谐波]]
+- [[相位匹配]]
 - [[量子几何反演]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

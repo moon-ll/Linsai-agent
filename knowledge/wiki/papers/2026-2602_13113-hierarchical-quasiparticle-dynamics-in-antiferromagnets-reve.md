@@ -2,9 +2,9 @@
 title: "2026-2602_13113-hierarchical-quasiparticle-dynamics-in-antiferromagnets-reve"
 type: "papers"
 created: "2026-09-25T21:38:27Z"
-updated: "2026-09-27T01:00:54Z"
+updated: "2026-09-27T04:58:37Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["Hierarchical quasiparticle dynamics in antiferromagnets revealed by time- and momentum-resolved X-ray scattering", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2602.13113-hierarchical-quasiparticle-dynamics-in-antiferromagnets-reve.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -211,6 +211,7 @@ CuO 是单斜晶系（C2/c）共线反铁磁电荷转移绝缘体，存在 ~1.3 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Hierarchical quasiparticle dynamics in antiferromagnets revealed by time- and momentum-resolved X-ray scattering]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]

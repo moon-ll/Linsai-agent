@@ -2,10 +2,13 @@
 title: "2025-2512_23156-emergence-of-nonclassical-radiation-in-strongly-laser-driven"
 type: "papers"
 created: "2026-09-27T03:03:11Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:31Z"
+tags: []
+related: ["Corkum", "Krausz", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.23156-emergence-of-nonclassical-radiation-in-strongly-laser-driven.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 非经典辐射在强激光驱动量子系统中的涌现：HHG 量子光学机制
@@ -119,5 +122,11 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Corkum]]
+- [[Krausz]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

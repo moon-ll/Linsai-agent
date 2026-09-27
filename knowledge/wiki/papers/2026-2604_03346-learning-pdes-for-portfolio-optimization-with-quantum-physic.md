@@ -2,10 +2,13 @@
 title: "2026-2604_03346-learning-pdes-for-portfolio-optimization-with-quantum-physic"
 type: "papers"
 created: "2026-09-26T15:16:56Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:41Z"
+tags: []
+related: ["2604.03346", "强场超快", "物理信息神经网络（PINN）", "量子几何反演", "量子物理信息神经网络（QPINN）"]
 source_raw: "2026-2604.03346-learning-pdes-for-portfolio-optimization-with-quantum-physic.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Learning PDEs for Portfolio Optimization with Quantum Physics-Informed Neural Networks（QPINN 用于 HJB 偏微分方程求解）
@@ -74,5 +77,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2604.03346]]
+- [[强场超快]]
+- [[物理信息神经网络（PINN）]]
+- [[量子几何反演]]
+- [[量子物理信息神经网络（QPINN）]]
 <!-- /linsai-wikilinks -->

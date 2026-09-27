@@ -2,10 +2,13 @@
 title: "2024-2412_04934-rational-control-of-magnonic-and-electronic-band-splittings"
 type: "papers"
 created: "2026-09-26T22:48:10Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:10Z"
+tags: []
+related: ["MnPS3", "交变磁体", "强场超快"]
 source_raw: "2024-2412.04934-rational-control-of-magnonic-and-electronic-band-splittings.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Rational Control of Magnonic and Electronic Band Splittings：声子模畸变调控 MnF₂ 的磁振子与电子自旋劈裂
@@ -69,5 +72,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

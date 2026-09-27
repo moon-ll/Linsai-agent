@@ -2,10 +2,13 @@
 title: "2025-2508_18152-optical-signatures-of-band-flatness-and-anisotropic-quantum"
 type: "papers"
 created: "2026-09-26T15:20:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:24Z"
+tags: []
+related: ["arpes", "pump-probe"]
 source_raw: "2025-2508.18152-optical-signatures-of-band-flatness-and-anisotropic-quantum.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 光学响应揭示魔角转角双层石墨烯中的能带平坦度与各向异性量子几何
@@ -78,5 +81,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[pump-probe]]
 <!-- /linsai-wikilinks -->

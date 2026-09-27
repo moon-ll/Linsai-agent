@@ -2,10 +2,13 @@
 title: "2026-2608_29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne"
 type: "papers"
 created: "2026-09-26T11:47:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:49Z"
+tags: []
+related: ["交变磁体", "强场超快"]
 source_raw: "2026-2608.29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Real-space manifestation of ferroic multipoles in altermagnetic MnF2
@@ -66,5 +69,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

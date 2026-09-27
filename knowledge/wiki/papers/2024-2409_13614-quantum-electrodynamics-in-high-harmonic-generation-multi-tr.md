@@ -2,10 +2,13 @@
 title: "2024-2409_13614-quantum-electrodynamics-in-high-harmonic-generation-multi-tr"
 type: "papers"
 created: "2026-09-26T14:35:47Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:08Z"
+tags: []
+related: ["Corkum", "Krausz", "三步模型", "量子几何反演"]
 source_raw: "2024-2409.13614-quantum-electrodynamics-in-high-harmonic-generation-multi-tr.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # QED-HHG 统一框架：多轨迹 Ehrenfest 与精确量子分析对比
@@ -74,9 +77,36 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+<!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：单模 QED-HHG 精确求解框架（Octopus 实空间 TDSE 含光子相空间）与 MTEF 基准对比
+
+**原理**：为单活性电子+单量子化光子模式的 HHG 系统构造形式精确的腔 QED 模型：电子在 (x,y) 二维实空间网格传播、光子模式以一维谐振子相空间坐标表示，用 Octopus 联合求解含时薛定谔方程（压缩-相干初态）；再以多轨迹 Ehrenfest（MTEF，光子 Wigner 分布采样经典场轨迹、忽略电子反馈）对比，定量判定半经典近似的适用域——低阶谐波可由初态 Wigner 统计解释，共振谐波处光-物质纠缠主导、MTEF 失效。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 电子-光子耦合 λ | 0.015（对应腔长 L_C~6 μm、腔基频 ω_C~0.0038 a.u.） | 研究方法·关键数值参数 |
+| 驱动激光 | ω_L=0.057 a.u.（800 nm，~15ω_C）；α₀~10.46 对应峰值场 0.053 a.u.（10¹⁴ W/cm²） | 研究方法·关键数值参数 |
+| 脉冲包络 | 梯形平滑开关 τ₁=6π/ω_L、τ₂=12π/ω_L，总时长 18π/ω_L（9 光周期，FWHM 8 光周期） | 研究方法·方法(i) |
+| 压缩参数扫描 | s=e^{2ξ}∈(0.05, 25) | 研究方法·方法(i) |
+| 软化库仑势参数 | b=0.816 a.u.（Ne 电离能 I_p~0.7925 a.u.） | 研究方法·关键数值参数 |
+| 收敛参数 | 电子盒 L_x=120 a.u.、光子盒 L_y=100 a.u.、dx=0.7、dy=0.1、dt=0.02 a.u.、吸收势 L_ab=30 a.u. | 研究方法·关键数值参数 |
+| 计算成本 | 精确 QED ~20 min/次（单 CPU）；MTEF ~30 s/轨迹 × ~10000 轨迹收敛 | 研究方法·计算成本 |
+| 截止阶数 | n_cutoff~27（分析覆盖至 33 阶） | 主要发现·6 |
+
+**适用边界**：单电子+单光子模（真实 HHG 宽带发射需大量光子模式，玻色基组指数缩放不可行——框架离真实强激光最远的近似）；MTEF 假设光-物质不相关演化，共振（n=9,11）处失效即纠缠信号；极小值结构物理机制未定（光子关联函数标度不匹配）；λ 依赖腔几何并非独立参数。
+**代表作**：Even Tzur et al. Nat. Photon. 17, 501 (2023)（半经典先导）；Stammer et al. PRL 132, 143603 (2024)（谐波纠缠）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Corkum]]
+- [[Krausz]]
+- [[三步模型]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->
-<!-- methods-backfill:v1 -->

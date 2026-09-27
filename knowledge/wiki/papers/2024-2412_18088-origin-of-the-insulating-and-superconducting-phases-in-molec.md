@@ -2,10 +2,13 @@
 title: "2024-2412_18088-origin-of-the-insulating-and-superconducting-phases-in-molec"
 type: "papers"
 created: "2026-09-26T22:50:09Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:11Z"
+tags: []
+related: ["dmft", "强场超快"]
 source_raw: "2024-2412.18088-origin-of-the-insulating-and-superconducting-phases-in-molec.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Origin of the insulating and superconducting phases in molecular solid κ-(BEDT-TTF)₂Cu₂(CN)₃
@@ -103,11 +106,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -136,3 +134,10 @@ _暂无关联概念_
 **适用边界**：U 值标定依赖杂化泛函经验比例折算（U ≈ 0.3/0.24 × U_ACBN0）而非严格线性响应自洽；BCS 估算忽略压力依赖的电声耦合、Debye 频率和 U 值，穹顶复现仅为半定量；GOU 子空间选取（8+4 态）影响精度（仅 SI 讨论）；常规 DFT+U 直接作用于 C-p/S-p 原子轨道在 U ∈ [0,10] eV 内均无法开隙（Δ ∼ 0.11 eV 不变），对本体系无效。
 **代表作**：Shin et al., PRL 126, 196406 (2021)（DFT+GOU 在 1T-TaS₂ Mott 绝缘电荷密度波态的首发）；Tancogne-Dejean et al., PRB 96, 245133 (2017)（自洽 DFT+U 的实空间含时实现，TDDFT+U）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[dmft]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

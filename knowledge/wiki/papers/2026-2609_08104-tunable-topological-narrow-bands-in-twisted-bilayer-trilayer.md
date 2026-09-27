@@ -2,10 +2,13 @@
 title: "2026-2609_08104-tunable-topological-narrow-bands-in-twisted-bilayer-trilayer"
 type: "papers"
 created: "2026-09-26T15:04:45Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:51Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2609.08104-tunable-topological-narrow-bands-in-twisted-bilayer-trilayer.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Tunable topological narrow bands in twisted bilayer-trilayer graphene（扭曲双层-三层石墨烯中可调谐的拓扑窄带）
@@ -70,5 +73,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

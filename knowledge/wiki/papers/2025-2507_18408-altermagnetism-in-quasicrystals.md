@@ -2,10 +2,13 @@
 title: "2025-2507_18408-altermagnetism-in-quasicrystals"
 type: "papers"
 created: "2026-09-26T21:14:18Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:22Z"
+tags: []
+related: ["arpes", "强场超快"]
 source_raw: "2025-2507.18408-altermagnetism-in-quasicrystals.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Altermagnetism in quasicrystals（准晶中的交变磁性）
@@ -78,5 +81,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

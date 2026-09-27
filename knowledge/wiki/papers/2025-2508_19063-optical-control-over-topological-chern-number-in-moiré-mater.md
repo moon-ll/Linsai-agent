@@ -2,10 +2,13 @@
 title: "2025-2508_19063-optical-control-over-topological-chern-number-in-moiré-mater"
 type: "papers"
 created: "2026-09-26T11:26:46Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:25Z"
+tags: []
+related: ["pump-probe", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2508.19063-optical-control-over-topological-chern-number-in-moiré-mater.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 光学操控莫尔材料中的拓扑陈数
@@ -68,5 +71,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[pump-probe]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

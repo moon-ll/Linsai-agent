@@ -2,9 +2,9 @@
 title: "约束RPA（cRPA）"
 type: "methods"
 created: "2026-09-20T10:01:06Z"
-updated: "2026-09-25T15:54:11Z"
+updated: "2026-09-27T04:59:27Z"
 tags: ["方法学", "type/method"]
-related: ["2510.26584"]
+related: ["2023-PMC10214477-first-principles-investigation-of-screened-coulomb-interacti", "2510.26584"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -37,5 +37,6 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2023-PMC10214477-first-principles-investigation-of-screened-coulomb-interacti]]
 - [[2510.26584]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2507_20705-light-induced-odd-parity-magnetism-in-conventional-collinear"
 type: "papers"
 created: "2026-09-27T00:59:48Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:22Z"
+tags: []
+related: ["2507.22884", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2025-2507.20705-light-induced-odd-parity-magnetism-in-conventional-collinear.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 光诱导常规共线反铁磁体中的奇宇称磁性（Floquet 工程实现 p 波/f 波自旋劈裂）
@@ -92,5 +95,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2507.22884]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
 <!-- /linsai-wikilinks -->

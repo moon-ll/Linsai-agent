@@ -2,10 +2,13 @@
 title: "2023-doi-10-1038-s41567-023-02127-y-high-harmonic-generation-driven-by-quantum-light"
 type: "papers"
 created: "2026-09-26T15:08:24Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:01Z"
+tags: []
+related: ["强场超快", "高次谐波产生"]
 source_raw: "2023-doi-10-1038-s41567-023-02127-y-high-harmonic-generation-driven-by-quantum-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -53,5 +56,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

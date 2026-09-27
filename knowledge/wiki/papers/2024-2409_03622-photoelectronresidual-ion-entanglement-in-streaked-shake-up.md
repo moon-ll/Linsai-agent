@@ -2,10 +2,13 @@
 title: "2024-2409_03622-photoelectronresidual-ion-entanglement-in-streaked-shake-up"
 type: "papers"
 created: "2026-09-26T11:00:13Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:07Z"
+tags: []
+related: ["2409.03622"]
 source_raw: "2024-2409.03622-photoelectronresidual-ion-entanglement-in-streaked-shake-up.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Photoelectron–residual-ion entanglement in streaked shake-up ionization of helium
@@ -90,5 +93,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2409.03622]]
 <!-- /linsai-wikilinks -->

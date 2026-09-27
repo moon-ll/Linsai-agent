@@ -2,10 +2,13 @@
 title: "2022-PhysRevLett_129_147401-signatures-of-multiband-effects-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-27T00:55:05Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:57:59Z"
+tags: []
+related: ["固体高次谐波", "强场超快", "高次谐波产生"]
 source_raw: "2022-PhysRevLett.129.147401-signatures-of-multiband-effects-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -61,5 +64,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

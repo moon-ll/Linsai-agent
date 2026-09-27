@@ -2,10 +2,13 @@
 title: "2017-PhysRevX_7_041030-attosecond-streaking-in-the-water-window-a-new-regime-of-att"
 type: "papers"
 created: "2026-09-26T22:40:46Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:57:58Z"
+tags: []
+related: ["FROG"]
 source_raw: "2017-PhysRevX.7.041030-attosecond-streaking-in-the-water-window-a-new-regime-of-att.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -53,11 +56,6 @@ related: []
   - 原始材料：2017-PhysRevX.7.041030-attosecond-streaking-in-the-water-window-a-new-regime-of-att.md
   - 蒸馏时间：2026-09-26T22:40:21Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +74,9 @@ _暂无关联概念_
 **适用边界**：多通道软 X 射线条纹重构的保真度存疑，不能沿用 EUV 单通道假设；向更厚靶/更高结合能体系推广时重构复杂度与噪声敏感度未明（原文页标注无全文、数值需复核）
 **代表作**：Cousin et al., 2017
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+<!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2509_16867-tunneling-magnetoresistance-in-a-junction-made-of-x-wave-mag"
 type: "papers"
 created: "2026-09-26T22:30:15Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:26Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2509.16867-tunneling-magnetoresistance-in-a-junction-made-of-x-wave-mag.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # X 波磁体（X=p,d,f,g,i）结中的隧道磁电阻：普适解析标度律
@@ -110,5 +113,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

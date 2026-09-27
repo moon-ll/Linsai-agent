@@ -2,10 +2,13 @@
 title: "2025-2508_18677-berry-curvature-dipole-induced-chiral-terahertz-gain-and-las"
 type: "papers"
 created: "2026-09-27T03:48:06Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:25Z"
+tags: []
+related: ["2508.18677"]
 source_raw: "2025-2508.18677-berry-curvature-dipole-induced-chiral-terahertz-gain-and-las.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Berry 曲率偶极子诱导的体碲手性太赫兹增益与激光阈值
@@ -119,5 +122,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2508.18677]]
 <!-- /linsai-wikilinks -->

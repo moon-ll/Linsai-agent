@@ -2,10 +2,13 @@
 title: "2025-2502_XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re"
 type: "papers"
 created: "2026-09-26T23:22:55Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:16Z"
+tags: []
+related: ["FROG", "强场超快"]
 source_raw: "2025-2502.XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -58,5 +61,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2024-2412_08509-high-order-amr-in-two-dimensional-magnetic-monolayers-from-s"
 type: "papers"
 created: "2026-09-27T02:02:32Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:10Z"
+tags: []
+related: ["Berry曲率", "强场超快", "高次谐波产生"]
 source_raw: "2024-2412.08509-high-order-amr-in-two-dimensional-magnetic-monolayers-from-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 高阶各向异性磁电阻：二维磁性单层中自旋混合诱导的能带交叉与Berry曲率机制
@@ -98,5 +101,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

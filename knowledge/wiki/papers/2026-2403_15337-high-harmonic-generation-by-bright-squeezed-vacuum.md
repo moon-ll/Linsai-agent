@@ -2,9 +2,9 @@
 title: "2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-08-29T16:31:12Z"
-updated: "2026-09-26T04:59:24Z"
+updated: "2026-09-27T04:58:34Z"
 tags: []
-related: ["2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation", "2403.15337", "2604.06707", "2606.22714", "Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式", "High Harmonic Generation by Bright Squeezed Vacuum", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "相位匹配", "论文精读：Attosecond quantum spectroscopy with entangled photon pairs", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation", "2403.15337", "2604.06707", "2606.20372", "2606.22714", "Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式", "High Harmonic Generation by Bright Squeezed Vacuum", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "相位匹配", "论文精读：Attosecond quantum spectroscopy with entangled photon pairs", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2403.15337-high-harmonic-generation-by-bright-squeezed-vacuum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -256,12 +256,37 @@ HHG 是阿秒科学的基石，最初在气体中发现，随后拓展至液体�
 - 把 BSV-谐波联合光子数分布作为新型「带结构照相术」——单次二维直方图即可反演电子-空穴在能带上的演化。
 - 理论侧扩展 SBE 模型至多导带、含自旋轨道、含谷自由度(如 K/K' 选择性 BSV 驱动),以解释带隙以上谐波模拟与实验的偏差。
 
+<!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：单空时模 BSV 源 + 单发同步统计采集的固体 HHG（SBE+Husimi Q 卷积理论）
+
+**原理**：3 mm BBO（I 类共线简并相位匹配）高增益参量下转换，平面银镜（距晶体 75 cm）反射返回晶体做 seed-back 空间单模滤波（~150 空间模压缩为单模，光谱 150 nm@1.6 µm，压缩至 25 fs），得 ⟨N⟩≈2×10¹² 单模 BSV（尾部至 2×10¹³ 光子/脉冲、9 µJ）；200,000 发单发记录同步采集驱动脉冲（InGaAs PD）与各阶谐波（UV Si APD），构建 pump-harmonic 联合光子数分布——单发即可重构整条功率定标曲线；理论将半导体布洛赫方程（SBE，1D Γ-Z，带隙设 4.2 eV，T₂=0.5T_pump）与 BSV Husimi Q 函数卷积 S_BSV(ω)=∫Q(ε_α)S_coh(ω,ε_α)dε_α。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光系统 | Coherent Legend Ti:Sa 800 nm、45 fs、1 kHz → TOPAS Prime OPA 至 1600 nm；相干对照 70 fs | 研究方法·实验装置 |
+| BSV 源 | 3 mm BBO I 类共线简并匹配；75 cm 平面银镜空间单模滤波；25 fs；⟨N⟩≈2×10¹²（尾部 2×10¹³，9 µJ）；InGaAs PD 单模标定 | 研究方法·实验装置（合并笔记） |
+| 样品 | 6 µm x-cut Mg:LiNbO₃（带隙 4.2 eV，非中心对称）；1 µm 非晶硅（带隙 1.5–2 eV）；泵浦聚焦 30 µm 直径（1/e²，银离轴抛物面镜） | 研究方法·样品 |
+| 产额增强 | 相同平均强度 ~2 TW/cm² 下 4th–7th 谐波比相干光高 5–15 倍 | 主要发现·1 |
+| 功率标定 | a-Si 低强度 N₅ω∝N_ω⁵（微扰，g⁽⁵⁾_BSV=945）vs 相干 ~N_ω²·⁸；带隙以上指数 ~3（g⁽³⁾=15）；LiNbO₃ 7 次谐波指数 2.0→3.4；BSV 微扰区偏离起始 ~2 TW/cm²（相干 <1） | 主要发现·2（合并笔记） |
+| 损伤阈值 | BSV >10 TW/cm² 无损伤 vs 相干 ~2 TW/cm² 损伤；a-Si 首观测产率饱和（价带强耗尽） | 主要发现·3 |
+| 双 plateau | 4th/7th 谐波功率定标双 plateau（短/长量子路径干涉），仅 BSV 非侵入特性可揭示 | 主要发现（合并笔记） |
+
+**适用边界**：SBE 为 1D 单模型（带隙手动设 4.2 eV），带隙以上谐波模拟与实验有偏差；T₂=0.5T_pump 经验取值；BSV 亚周期涨落超出单模量子光学描述范畴；圆偏振选择定则下 BSV 随机相位的影响（TMD 谷选择）开放；聚焦 30 µm/1.6 µm 波长对少数层 TMD 吸收需评估。
+**代表作**：Rasputnyi/Chen/…/Chekhova/Tani arXiv:2403.15337v2；续章：2604.06707（纠缠存活）→2606.22714（纠缠结构理论）→2606.20372（APQ）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation]]
 - [[2403.15337]]
 - [[2604.06707]]
+- [[2606.20372]]
 - [[2606.22714]]
 - [[Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式]]
 - [[High Harmonic Generation by Bright Squeezed Vacuum]]
@@ -274,4 +299,3 @@ HHG 是阿秒科学的基石，最初在气体中发现，随后拓展至液体�
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
-<!-- methods-backfill:v1 -->

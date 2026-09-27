@@ -2,10 +2,13 @@
 title: "2025-2510_14899-electric-field-controlled-second-order-anomalous-hall-effect"
 type: "papers"
 created: "2026-09-27T00:26:58Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:27Z"
+tags: []
+related: ["2510.14899", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2510.14899-electric-field-controlled-second-order-anomalous-hall-effect.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 电场调控交变磁体中的二阶反常霍尔效应
@@ -101,5 +104,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2510.14899]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2609_17500-visualizing-berry-curvature-in-a-floquet-chern-insulator"
 type: "papers"
 created: "2026-09-27T00:04:41Z"
-updated: "2026-09-27T01:01:00Z"
+updated: "2026-09-27T04:58:51Z"
 tags: []
-related: ["MnPS3", "arpes", "circular-dichroism", "general-berry-mnps3-rashba-20260816", "pump-probe", "拓扑绝缘体"]
+related: ["Berry曲率", "MnPS3", "Visualizing Berry curvature in a Floquet-Chern insulator", "arpes", "circular-dichroism", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2609.17500-visualizing-berry-curvature-in-a-floquet-chern-insulator.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -179,10 +179,14 @@ Berry 曲率作为 Bloch 波函数的动量空间几何量，其积分给出 Che
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[MnPS3]]
+- [[Visualizing Berry curvature in a Floquet-Chern insulator]]
 - [[arpes]]
 - [[circular-dichroism]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

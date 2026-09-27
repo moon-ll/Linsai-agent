@@ -2,9 +2,9 @@
 title: "2026-2602_11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a"
 type: "papers"
 created: "2026-09-25T18:17:24Z"
-updated: "2026-09-27T01:00:54Z"
+updated: "2026-09-27T04:58:37Z"
 tags: []
-related: ["2511.02447", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["2511.02447", "Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2026-2602.11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -136,6 +136,7 @@ merged_from: ["wiki/papers/2602.11645.md"]
 ## 关联概念
 
 - [[2511.02447]]
+- [[Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]

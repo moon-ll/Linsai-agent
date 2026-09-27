@@ -2,10 +2,13 @@
 title: "2025-2511_15268-photoinduced-topological-phase-transition-in-monolayer-1t-mo"
 type: "papers"
 created: "2026-09-26T14:28:24Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:29Z"
+tags: []
+related: ["交变磁体", "强场超快"]
 source_raw: "2025-2511.15268-photoinduced-topological-phase-transition-in-monolayer-1t-mo.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Photoinduced topological phase transition in monolayer 1T′-MoS2
@@ -64,5 +67,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

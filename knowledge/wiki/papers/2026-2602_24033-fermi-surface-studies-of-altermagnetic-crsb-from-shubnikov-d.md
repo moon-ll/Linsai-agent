@@ -2,10 +2,13 @@
 title: "2026-2602_24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d"
 type: "papers"
 created: "2026-09-26T11:22:55Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:38Z"
+tags: []
+related: ["arpes", "交变磁体"]
 source_raw: "2026-2602.24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Fermi-surface studies of altermagnetic CrSb from Shubnikov-de Haas oscillations：68 T 磁输运证实 g 波交变磁费米面
@@ -92,5 +95,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

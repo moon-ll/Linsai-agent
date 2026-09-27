@@ -2,10 +2,13 @@
 title: "2025-2506_13890-spin-currents-in-rashba-altermagnets-from-equilibrium-to-non"
 type: "papers"
 created: "2026-09-26T23:14:30Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:21Z"
+tags: []
+related: ["MnPS3", "交变磁体"]
 source_raw: "2025-2506.13890-spin-currents-in-rashba-altermagnets-from-equilibrium-to-non.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Rashba-交变磁体中的自旋电流：从平衡态到非线性 regime
@@ -103,5 +106,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

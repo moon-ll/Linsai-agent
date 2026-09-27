@@ -2,10 +2,13 @@
 title: "2023-doi-10-1088-1367-2630-acf4b8-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st"
 type: "papers"
 created: "2026-09-27T02:37:03Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:01Z"
+tags: []
+related: ["FROG", "强场超快", "阿秒条纹相机"]
 source_raw: "2023-doi-10-1088-1367-2630-acf4b8-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -53,5 +56,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

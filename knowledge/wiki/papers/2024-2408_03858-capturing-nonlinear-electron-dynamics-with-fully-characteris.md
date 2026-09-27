@@ -2,10 +2,13 @@
 title: "2024-2408_03858-capturing-nonlinear-electron-dynamics-with-fully-characteris"
 type: "papers"
 created: "2026-09-26T20:45:28Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:07Z"
+tags: []
+related: ["2408.03858", "阿秒条纹相机"]
 source_raw: "2024-2408.03858-capturing-nonlinear-electron-dynamics-with-fully-characteris.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 欧洲 XFEL 啁啾-色散操控产生孤立阿秒 X 射线脉冲并揭示氖双芯空穴非线性动力学
@@ -111,5 +114,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2408.03858]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2018-doi-10-1364-oe-26-014719-complete-reconstruction-of-ultra-broadband-isolated-attoseco"
 type: "papers"
 created: "2026-09-27T02:26:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:57:58Z"
+tags: []
+related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2018-doi-10-1364-oe-26-014719-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -60,5 +63,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

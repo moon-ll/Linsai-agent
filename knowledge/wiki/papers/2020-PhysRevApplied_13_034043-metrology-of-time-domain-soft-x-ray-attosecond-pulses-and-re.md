@@ -2,10 +2,13 @@
 title: "2020-PhysRevApplied_13_034043-metrology-of-time-domain-soft-x-ray-attosecond-pulses-and-re"
 type: "papers"
 created: "2026-09-27T02:14:32Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:57:58Z"
+tags: []
+related: ["FROG", "强场超快", "阿秒条纹相机"]
 source_raw: "2020-PhysRevApplied.13.034043-metrology-of-time-domain-soft-x-ray-attosecond-pulses-and-re.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -61,5 +64,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2024-2411_XXXXX-covariance-analysis-of-impulsive-streaking"
 type: "papers"
 created: "2026-09-26T23:50:46Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:10Z"
+tags: []
+related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2024-2411.XXXXX-covariance-analysis-of-impulsive-streaking.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -57,9 +60,11 @@ related: []
   - 原始材料：2024-2411.XXXXX-covariance-analysis-of-impulsive-streaking.md
   - 蒸馏时间：2026-09-26T23:50:21Z
 
+<!-- methods-backfill:v1 -->
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
-<!-- methods-backfill:v1 -->

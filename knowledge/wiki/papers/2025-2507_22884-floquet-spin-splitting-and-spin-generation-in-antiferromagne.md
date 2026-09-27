@@ -2,10 +2,13 @@
 title: "2025-2507_22884-floquet-spin-splitting-and-spin-generation-in-antiferromagne"
 type: "papers"
 created: "2026-09-26T21:49:51Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:22Z"
+tags: []
+related: ["MnPS3", "arpes", "交变磁体", "强场超快"]
 source_raw: "2025-2507.22884-floquet-spin-splitting-and-spin-generation-in-antiferromagne.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Floquet 自旋劈裂与反铁磁体中的自旋产生
@@ -104,5 +107,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

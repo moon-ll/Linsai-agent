@@ -2,10 +2,13 @@
 title: "2026-2602_09363-surface-state-driven-anomalous-hall-effect-in-altermagnetic"
 type: "papers"
 created: "2026-09-26T14:24:27Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:36Z"
+tags: []
+related: ["arpes", "交变磁体"]
 source_raw: "2026-2602.09363-surface-state-driven-anomalous-hall-effect-in-altermagnetic.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Surface-State-Driven Anomalous Hall Effect in Altermagnetic MnTe Films
@@ -66,5 +69,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "arpes"
 type: "methods"
 created: "2026-09-11T16:41:26Z"
-updated: "2026-09-26T14:00:43Z"
+updated: "2026-09-27T04:59:25Z"
 tags: ["方法学", "type/method"]
-related: ["2025-2510_03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb", "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors", "2405.12679", "2506.03251", "2507.14890", "2510.03759"]
+related: ["2025-2510_03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb", "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors", "2405.12679", "2506.03251", "2507.14890", "2510.03759", "2603.16635"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -74,4 +74,5 @@ aliases: ["ARPES", "angle-resolved photoemission spectroscopy", "角分辨光电
 - [[2506.03251]]
 - [[2507.14890]]
 - [[2510.03759]]
+- [[2603.16635]]
 <!-- /linsai-wikilinks -->

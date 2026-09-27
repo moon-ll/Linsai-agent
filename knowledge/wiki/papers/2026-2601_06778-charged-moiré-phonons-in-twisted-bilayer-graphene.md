@@ -2,9 +2,9 @@
 title: "2026-2601_06778-charged-moiré-phonons-in-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-26T12:41:52Z"
-updated: "2026-09-27T01:00:53Z"
+updated: "2026-09-27T04:58:35Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["Charged moiré phonons in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2601.06778-charged-moiré-phonons-in-twisted-bilayer-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -174,5 +174,7 @@ merged_from: ["wiki/papers/2601.06778.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Charged moiré phonons in twisted bilayer graphene]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

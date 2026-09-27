@@ -2,10 +2,13 @@
 title: "2025-2504_18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte"
 type: "papers"
 created: "2026-09-26T21:35:38Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:18Z"
+tags: []
+related: ["MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2025-2504.18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Valley Polarization and Anomalous Valley Hall Effect in Altermagnet Ti2Se2S with Multipiezo Properties
@@ -112,5 +115,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[dmft]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

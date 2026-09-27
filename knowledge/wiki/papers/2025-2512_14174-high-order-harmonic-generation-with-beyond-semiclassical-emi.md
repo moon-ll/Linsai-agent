@@ -2,10 +2,13 @@
 title: "2025-2512_14174-high-order-harmonic-generation-with-beyond-semiclassical-emi"
 type: "papers"
 created: "2026-09-26T11:17:40Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:30Z"
+tags: []
+related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.14174-high-order-harmonic-generation-with-beyond-semiclassical-emi.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # High-Order Harmonic Generation with Beyond-Semiclassical Emitter Dynamics: A Strong-Field Quantum Optical Heisenberg Picture Approach
@@ -98,5 +101,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

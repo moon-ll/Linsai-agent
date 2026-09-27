@@ -2,10 +2,13 @@
 title: "2026-2604_25282-piezomagnetic-effect-of-a-rare-earth-based-altermagnet-tbpt6"
 type: "papers"
 created: "2026-09-26T11:19:12Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:43Z"
+tags: []
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2604.25282-piezomagnetic-effect-of-a-rare-earth-based-altermagnet-tbpt6.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # TbPt6Al3 稀土 g 波交变磁体的线性压磁效应（Oishi et al. 2026）
@@ -72,5 +75,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

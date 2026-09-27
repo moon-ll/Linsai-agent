@@ -2,10 +2,13 @@
 title: "2025-2509_11768-stabilizing-pinns-a-regularization-scheme-for-pinn-training"
 type: "papers"
 created: "2026-09-26T21:03:30Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:25Z"
+tags: []
+related: ["量子几何反演"]
 source_raw: "2025-2509.11768-stabilizing-pinns-a-regularization-scheme-for-pinn-training.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Stabilizing PINNs: 面向动力系统不稳定不动点的 PINN 训练正则化方案
@@ -75,5 +78,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

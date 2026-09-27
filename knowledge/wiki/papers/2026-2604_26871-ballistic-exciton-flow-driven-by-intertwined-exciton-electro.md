@@ -2,9 +2,9 @@
 title: "2026-2604_26871-ballistic-exciton-flow-driven-by-intertwined-exciton-electro"
 type: "papers"
 created: "2026-09-25T20:08:18Z"
-updated: "2026-09-27T01:00:56Z"
+updated: "2026-09-27T04:58:43Z"
 tags: []
-related: ["arpes", "general-mos2-20260905", "强场超快"]
+related: ["Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice", "arpes", "general-mos2-20260905", "强场超快"]
 source_raw: "2026-2604.26871-ballistic-exciton-flow-driven-by-intertwined-exciton-electro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -171,6 +171,7 @@ merged_from: ["wiki/papers/2604.26871.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice]]
 - [[arpes]]
 - [[general-mos2-20260905]]
 - [[强场超快]]

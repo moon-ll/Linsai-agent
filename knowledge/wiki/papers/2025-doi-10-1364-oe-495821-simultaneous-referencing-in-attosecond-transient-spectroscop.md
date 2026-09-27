@@ -2,10 +2,13 @@
 title: "2025-doi-10-1364-oe-495821-simultaneous-referencing-in-attosecond-transient-spectroscop"
 type: "papers"
 created: "2026-09-26T14:36:27Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:32Z"
+tags: []
+related: ["强场超快", "瞬态吸收光谱"]
 source_raw: "2025-doi-10-1364-oe-495821-simultaneous-referencing-in-attosecond-transient-spectroscop.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -57,5 +60,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->

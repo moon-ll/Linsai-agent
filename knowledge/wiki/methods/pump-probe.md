@@ -2,9 +2,9 @@
 title: "pump-probe"
 type: "methods"
 created: "2026-09-12T06:40:22Z"
-updated: "2026-09-27T03:04:10Z"
+updated: "2026-09-27T04:59:25Z"
 tags: ["方法学", "type/method"]
-related: ["2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf", "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop", "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover", "2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte", "2509.11722", "2607.18421", "2609.17500", "Berry曲率", "交变磁体"]
+related: ["2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf", "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover", "2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte", "2509.11722", "2607.18421", "2609.17500", "Berry曲率", "交变磁体"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -75,6 +75,7 @@ aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", 
 
 - [[2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf]]
 - [[2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop]]
+- [[2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids]]
 - [[2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover]]
 - [[2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte]]
 - [[2509.11722]]

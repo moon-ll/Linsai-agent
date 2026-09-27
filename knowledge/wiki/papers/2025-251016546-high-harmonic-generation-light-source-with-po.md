@@ -148,3 +148,25 @@ digest_level: "fulltext"
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亚百微米束斑偏振选择性 HHG-TrARPES 光源（SH 驱动 gas cell + toroidal 束斑标定）
+
+**原理**：10 kHz Ti:Sapphire 放大器倍频（400 nm SH）驱动 Ar gas cell 产生 HHG 作 TrARPES 探针：金属膜滤波隔离 7 次谐波、toroidal mirror 1:1 成像压缩束斑（R2 pitch 旋转角标定束斑尺寸敏感度）、UHV 内 knife-edge scan 实测束斑；腔前波片切换驱动偏振实现 HHG 输出 s/p 偏振选择性（轨道/对称性选择性增强能带）；配 2 μm MIR pump 演示双层石墨烯时间分辨率与双通道电子弛豫。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光系统 | 10 kHz Ti:Sapphire；800 nm；1.4 mJ；35 fs | 研究方法·激光系统 |
+| HHG 介质 | gas cell：1 mm 内径镍管原位钻孔透射；Ar ~100 Torr 相位匹配；输入 10 μJ 级即可 | 研究方法·HHG 生成方案 |
+| 光子通量 | 3.5×10¹¹ photons/s（~100 Torr Ar，光阑后 photodiode 0.25 A/W） | 主要发现·2 |
+| 能量分辨率 | 总 76±20 meV（Au Fermi 边拟合，扣 80 K 热展宽 28 meV、分析器 40 meV）；WSe₂ 线宽法 71±2 meV | 主要发现·3 |
+| 束斑尺寸 | 57 μm×90 μm（H×V）；R2 pitch 从 0 到 −1 mrad 几乎使束斑加倍 | 主要发现·4 |
+| 稳定性对比 | gas cell RMS 5% vs capillary（6 cm/150 μm）RMS 20%（无束指向稳定） | 主要发现·1 |
+| 双层石墨烯 TrARPES | 2 μm pump（540 meV，1 mJ/cm²，p-pol.）；时间分辨率 140±10 fs；τ₁=90±10 fs（光学声子）、τ₂=1800±200 fs（声学声子） | 主要发现·6 |
+
+**适用边界**：时间分辨率受 35 fs 泵浦脉宽与 MIR chirped 脉冲限制（140 fs），追踪阿秒尺度过程需再压缩；束斑稳定性长期（小时级）监测未报；偏振选择性最优配置依赖样品几何（NbSe₂ p-pol. vs TiSe₂ s-pol.）；Floquet 工程需低于带隙泵浦，2 μm 外波长未探索。
+**代表作**：周树云组（清华）×陶振声组（复旦），arXiv:2510.16546 (2025)
+*方法卡回补 2026-09-27*

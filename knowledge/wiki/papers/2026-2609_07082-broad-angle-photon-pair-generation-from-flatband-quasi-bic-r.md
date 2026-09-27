@@ -2,9 +2,9 @@
 title: "2026-2609_07082-broad-angle-photon-pair-generation-from-flatband-quasi-bic-r"
 type: "papers"
 created: "2026-09-26T23:43:36Z"
-updated: "2026-09-27T01:00:59Z"
+updated: "2026-09-27T04:58:50Z"
 tags: []
-related: ["general-mos2-20260905", "相位匹配"]
+related: ["Broad-angle photon-pair generation from flatband quasi-BIC resonant 3R-MoS2 metasurfaces", "general-mos2-20260905", "交变磁体", "相位匹配"]
 source_raw: "2026-2609.07082-broad-angle-photon-pair-generation-from-flatband-quasi-bic-r.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,6 +149,8 @@ merged_from: ["wiki/papers/2609.07082.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Broad-angle photon-pair generation from flatband quasi-BIC resonant 3R-MoS2 metasurfaces]]
 - [[general-mos2-20260905]]
+- [[交变磁体]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

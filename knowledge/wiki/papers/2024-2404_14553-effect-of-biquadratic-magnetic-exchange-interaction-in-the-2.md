@@ -2,9 +2,9 @@
 title: "2024-2404_14553-effect-of-biquadratic-magnetic-exchange-interaction-in-the-2"
 type: "papers"
 created: "2026-09-26T12:05:18Z"
-updated: "2026-09-27T01:00:44Z"
+updated: "2026-09-27T04:58:04Z"
 tags: []
-related: ["MnPS3", "dmft", "general-berry-mnps3-rashba-20260816"]
+related: ["Co", "Effect of biquadratic magnetic exchange interaction in the 2D antiferromagnets MPS3 (M=Mn", "Fe", "MnPS3", "Ni)", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2024-2404.14553-effect-of-biquadratic-magnetic-exchange-interaction-in-the-2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -247,7 +247,12 @@ H = H_Heis + (B/2) Σ_n.n (S_i·S_j)² + (D/2) Σ_n.n D̂_ij·(S_i×S_j) + Δ Σ
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Co]]
+- [[Effect of biquadratic magnetic exchange interaction in the 2D antiferromagnets MPS3 (M=Mn]]
+- [[Fe]]
 - [[MnPS3]]
+- [[Ni)]]
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

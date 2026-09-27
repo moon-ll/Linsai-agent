@@ -2,9 +2,9 @@
 title: "2025-2507_14890-probing-the-band-structure-of-the-strongly-correlated-antife"
 type: "papers"
 created: "2026-09-25T21:47:38Z"
-updated: "2026-09-27T01:00:50Z"
+updated: "2026-09-27T04:58:22Z"
 tags: []
-related: ["MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816"]
+related: ["MnPS3", "Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition", "arpes", "dmft", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2025-2507.14890-probing-the-band-structure-of-the-strongly-correlated-antife.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,6 +143,7 @@ T_N 附近的临界 ARPES（当前仅 45 K / 220 K 两点）——补足磁涨�
 ## 关联概念
 
 - [[MnPS3]]
+- [[Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition]]
 - [[arpes]]
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]

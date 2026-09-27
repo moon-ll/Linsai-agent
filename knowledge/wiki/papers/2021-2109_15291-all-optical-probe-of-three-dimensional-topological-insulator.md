@@ -2,9 +2,9 @@
 title: "2021-2109_15291-all-optical-probe-of-three-dimensional-topological-insulator"
 type: "papers"
 created: "2026-09-26T23:32:33Z"
-updated: "2026-09-27T01:00:42Z"
+updated: "2026-09-27T04:57:59Z"
 tags: []
-related: ["arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "拓扑绝缘体"]
+related: ["All-optical probe of three-dimensional topological insulators based on high-harmonic generation by circularly-polarized laser fields", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2109.15291-all-optical-probe-of-three-dimensional-topological-insulator.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -192,12 +192,18 @@ HHG 自 2011 年 Ghimire 等在 ZnO 中首次实现固体 HHG（Nature Physics 7
 
 论文数据已声明将存放于 Zenodo 以供公开访问。
 
+<!-- methods-backfill:v1 -->
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[All-optical probe of three-dimensional topological insulators based on high-harmonic generation by circularly-polarized laser fields]]
 - [[arpes]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[pump-probe]]
+- [[强场超快]]
 - [[拓扑绝缘体]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
-<!-- methods-backfill:v1 -->

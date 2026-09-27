@@ -2,10 +2,13 @@
 title: "2025-2510_22036-nonlinear-phononic-slidetronics"
 type: "papers"
 created: "2026-09-27T03:29:16Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:28Z"
+tags: []
+related: ["交变磁体", "强场超快"]
 source_raw: "2025-2510.22036-nonlinear-phononic-slidetronics.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 非线性声子滑动电子学（Nonlinear Phononic Slidetronics）：h-BN 双层中铁电极化的超快翻转
@@ -116,5 +119,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-s41467-025-56647-7-three-dimensional-mapping-of-the-altermagnetic-spin-splittin"
 type: "papers"
 created: "2026-09-26T11:05:06Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:33Z"
+tags: []
+related: ["arpes", "强场超快"]
 source_raw: "2025-s41467-025-56647-7-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -58,5 +61,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2024-2402_15596-an-experimental-scheme-for-determining-the-berry-phase-in-tw"
 type: "papers"
 created: "2026-09-27T03:41:30Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:03Z"
+tags: []
+related: ["2402.15596", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2024-2402.15596-an-experimental-scheme-for-determining-the-berry-phase-in-tw.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 用少周期量级的恒定电场探测二维量子材料 Berry 相位的实验方案：α-T3 晶格族（Ye, Wang & Lai, 2024）
@@ -88,5 +91,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2402.15596]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

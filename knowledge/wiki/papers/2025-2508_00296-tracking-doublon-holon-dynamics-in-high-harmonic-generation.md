@@ -2,9 +2,9 @@
 title: "2025-2508_00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-25T19:27:26Z"
-updated: "2026-09-27T01:00:51Z"
+updated: "2026-09-27T04:58:23Z"
 tags: []
-related: ["dmft", "三步模型", "交变磁体", "量子几何反演"]
+related: ["2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution", "dmft", "三步模型", "交变磁体", "量子几何反演"]
 source_raw: "2025-2508.00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,6 +149,7 @@ merged_from: ["wiki/papers/2025-2508_00296-high-harmonic-generation-reflecting-t
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution]]
 - [[dmft]]
 - [[三步模型]]
 - [[交变磁体]]

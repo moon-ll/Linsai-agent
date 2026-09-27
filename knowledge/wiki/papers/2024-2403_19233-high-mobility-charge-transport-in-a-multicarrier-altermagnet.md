@@ -2,9 +2,9 @@
 title: "2024-2403_19233-high-mobility-charge-transport-in-a-multicarrier-altermagnet"
 type: "papers"
 created: "2026-09-26T23:42:42Z"
-updated: "2026-09-27T01:00:44Z"
+updated: "2026-09-27T04:58:04Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
+related: ["High mobility charge transport in a multicarrier altermagnet CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2024-2403.19233-high-mobility-charge-transport-in-a-multicarrier-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -179,7 +179,9 @@ I have the complete picture. Let me also note that this paper appeared in my mem
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[High mobility charge transport in a multicarrier altermagnet CrSb]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

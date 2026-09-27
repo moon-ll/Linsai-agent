@@ -2,10 +2,13 @@
 title: "2025-2506_22053-the-condition-number-in-phase-retrieval-from-intensity-measu"
 type: "papers"
 created: "2026-09-26T21:08:56Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:21Z"
+tags: []
+related: ["量子几何反演"]
 source_raw: "2025-2506.22053-the-condition-number-in-phase-retrieval-from-intensity-measu.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 强度测量相位反演的条件数：普适下界与最优感知矩阵
@@ -94,5 +97,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

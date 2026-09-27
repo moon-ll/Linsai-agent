@@ -2,10 +2,13 @@
 title: "2026-2604_22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i"
 type: "papers"
 created: "2026-09-27T02:43:50Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:43Z"
+tags: []
+related: ["Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides"]
 source_raw: "2026-2604.22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides
@@ -110,5 +113,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides]]
 <!-- /linsai-wikilinks -->

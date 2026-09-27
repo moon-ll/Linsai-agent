@@ -2,10 +2,13 @@
 title: "2024-2406_17845-quantum-metric-in-step-response"
 type: "papers"
 created: "2026-09-26T12:43:52Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:06Z"
+tags: []
+related: ["交变磁体"]
 source_raw: "2024-2406.17845-quantum-metric-in-step-response.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Quantum Metric in Step Response（阶跃响应直接测量量子度规）
@@ -77,5 +80,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

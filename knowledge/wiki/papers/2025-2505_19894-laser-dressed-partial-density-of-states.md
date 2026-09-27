@@ -2,10 +2,13 @@
 title: "2025-2505_19894-laser-dressed-partial-density-of-states"
 type: "papers"
 created: "2026-09-26T22:06:00Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:19Z"
+tags: []
+related: ["2505.19894", "arpes", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2025-2505.19894-laser-dressed-partial-density-of-states.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Laser-dressed partial density of states：激光修饰部分态密度（PDOS）方法
@@ -106,5 +109,9 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2505.19894]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

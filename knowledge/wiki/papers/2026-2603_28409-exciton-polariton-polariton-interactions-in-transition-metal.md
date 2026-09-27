@@ -2,10 +2,13 @@
 title: "2026-2603_28409-exciton-polariton-polariton-interactions-in-transition-metal"
 type: "papers"
 created: "2026-09-26T12:28:04Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:40Z"
+tags: []
+related: ["交变磁体", "高次谐波产生"]
 source_raw: "2026-2603.28409-exciton-polariton-polariton-interactions-in-transition-metal.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Exciton Polariton-Polariton Interactions in Transition-Metal Dichalcogenides（MoS₂ 单/双层微腔极化激元相互作用的微观多体理论）
@@ -66,5 +69,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

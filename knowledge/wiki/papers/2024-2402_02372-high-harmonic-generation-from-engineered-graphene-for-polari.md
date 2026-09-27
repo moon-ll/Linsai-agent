@@ -2,10 +2,13 @@
 title: "2024-2402_02372-high-harmonic-generation-from-engineered-graphene-for-polari"
 type: "papers"
 created: "2026-09-26T23:58:04Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:03Z"
+tags: []
+related: ["2402.02372"]
 source_raw: "2024-2402.02372-high-harmonic-generation-from-engineered-graphene-for-polari.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # High-Harmonic Generation from Engineered Graphene for Polarization Tailoring——应变工程石墨烯高次谐波的偏振裁剪
@@ -113,5 +116,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2402.02372]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2507_03791-floquet-engineering-unveiled-by-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T12:38:41Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:22Z"
+tags: []
+related: ["arpes", "floquet-engineering", "拓扑绝缘体"]
 source_raw: "2025-2507.03791-floquet-engineering-unveiled-by-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Floquet-engineering unveiled by high-harmonic generation（Zhao et al., arXiv:2507.03791, 2026）
@@ -72,5 +75,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[floquet-engineering]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

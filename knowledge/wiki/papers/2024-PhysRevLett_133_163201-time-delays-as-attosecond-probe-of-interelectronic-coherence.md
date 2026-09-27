@@ -2,10 +2,13 @@
 title: "2024-PhysRevLett_133_163201-time-delays-as-attosecond-probe-of-interelectronic-coherence"
 type: "papers"
 created: "2026-09-26T21:20:34Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:12Z"
+tags: []
+related: ["RABBITT", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-PhysRevLett.133.163201-time-delays-as-attosecond-probe-of-interelectronic-coherence.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -67,5 +70,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

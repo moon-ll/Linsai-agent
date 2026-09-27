@@ -2,10 +2,13 @@
 title: "2026-2609_01844-symmetry-selective-nonrelativistic-spin-splitting-in-antifer"
 type: "papers"
 created: "2026-09-26T11:49:46Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:50Z"
+tags: []
+related: ["2510.00605", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2609.01844-symmetry-selective-nonrelativistic-spin-splitting-in-antifer.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # THz 相干声子在反铁磁 MnPS₃ 中动态诱导对称选择性非相对论自旋劈裂
@@ -70,5 +73,10 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2510.00605]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

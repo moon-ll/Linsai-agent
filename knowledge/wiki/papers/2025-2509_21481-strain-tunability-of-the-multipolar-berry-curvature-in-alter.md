@@ -2,10 +2,13 @@
 title: "2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter"
 type: "papers"
 created: "2026-09-26T23:17:04Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:27Z"
+tags: []
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2509.21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Strain-tunability of the multipolar Berry curvature in altermagnet MnTe
@@ -89,9 +92,37 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+<!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体多极贝里曲率的应变调控实验栈（Razorbill 应变电池 + 双通道应变标定 + Kubo/Wannier AHC 计算）
+
+**原理**：自助熔剂法生长 MnTe 单晶并 Hall bar 化，装入 Razorbill MC50 UHV 应变电池施加单轴应力（S∥[10-10]）；机械应变 ε_M 与热应变 ε_T 双通道独立可调（应变片标定 + X 射线微衍射确认传入样品）；PPMS ETO 测 AHE（±60 kOe 扫描、反对称化、扣线性霍尔）随应变/温度演化；σ_xy 拆解为 σ_AM（对 Néel 矢量奇、对 M_z 偶）+ σ_WF（相反）排除压磁假象；DFT 固定磁矩做单轴应力扫描，Wannier90+Kubo 公式（稠密 k 网格）复现临界应变处 σ_AM 符号反转——确证多极贝里曲率的压电霍尔机制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 单晶生长 | 自助熔剂法；Mn₀.₃₀Te₀.₇₀ 配比；1000 °C×10 h → 5 h 降至 850 °C → 1.5 °C/h 降至 760–775 °C 离心分离 | 研究方法·样品制备 |
+| 样品尺寸/构型 | 长方棒 ~1 mm（[10-10]）×200 µm×500 µm 截面；溅射 Au 电极 Hall bar；Epotek H20E 银环氧引线 | 研究方法·样品制备 |
+| 应变装置 | Razorbill MC50 UHV 应变电池（Ti）；ε=ε_M+ε_T 双通道；100 K 时热应变 ε_T_xx≈0.35% | 研究方法·应力装置 |
+| AHE 测量协议 | PPMS Dynacool ETO；激励 1 mA @33.57 Hz；I∥[10-10]、H∥[0001]±60 kOe；反对称化+扣线性霍尔 | 研究方法·AHE 测量序列 |
+| 临界应变 | 实验 0.14%；DFT ε*_xx=0.184%（σ_AM 符号反转） | 主要发现·定量窗口/DFT |
+| 滞后反转温度 | Mounted 态 T*≈225 K → Compressed 态 T*≈180 K（可逆） | 主要发现·定量窗口 |
+| DFT 设置 | VASP GGA-PBE；k 网格 7×7×5；截断 500 eV；收敛 10⁻⁶ eV；U_eff=3.03 eV；a=4.138 Å、c=6.679 Å（200 K） | 研究方法·DFT |
+| AHC 计算 | Wannier90 紧束缚 + Kubo 公式（含展宽 Γ）；布里渊区积分 201×201×201；磁矩固定 [10-10]、费米面按 ARPES 设定 | 研究方法·DFT 与贝里曲率计算 |
+
+**适用边界**：临界应变由温度-应变耦合路径间接确定（机械应变仅 200 K 单点对比）；ε_yy/ε_zz 由弹性张量推算非全部直接测量；σ_WF 的剥离靠 M_z 极小间接论证（未做定量扣除）；AHE 后处理（反对称化+扣线性霍尔）依赖数据质量；静态应力，时间维度（THz 应变脉冲/光致声子的超快调制）完全开放。
+**代表作**：Takahashi et al. PRB 111, 184408 (2025)（弹性霍尔理论）；ARPES 交变磁自旋劈裂报道（Osumi 2024 / Krempaský Nature 2024）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->
-<!-- methods-backfill:v1 -->

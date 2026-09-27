@@ -2,10 +2,13 @@
 title: "2026-2608_20119-geometric-control-of-cat-states-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T21:01:35Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:49Z"
+tags: []
+related: ["三步模型", "相位匹配", "量子几何反演"]
 source_raw: "2026-2608.20119-geometric-control-of-cat-states-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Geometric Control of Cat States in High Harmonic Generation（HHG 光学猫态的几何控制）
@@ -85,5 +88,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[三步模型]]
+- [[相位匹配]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

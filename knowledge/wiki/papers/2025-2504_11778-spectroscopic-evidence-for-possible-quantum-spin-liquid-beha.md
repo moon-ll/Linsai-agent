@@ -2,9 +2,9 @@
 title: "2025-2504_11778-spectroscopic-evidence-for-possible-quantum-spin-liquid-beha"
 type: "papers"
 created: "2026-09-25T19:43:23Z"
-updated: "2026-09-27T01:00:49Z"
+updated: "2026-09-27T04:58:18Z"
 tags: []
-related: ["arpes", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator", "arpes", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2504.11778-spectroscopic-evidence-for-possible-quantum-spin-liquid-beha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,13 +126,6 @@ merged_from: ["wiki/papers/2504.11778.md"]
 
 **与课题关联性提示**：该论文虽不直接研究"moiré superlattice"，但 1T-TaS₂ 是 2D 强关联 Mott绝缘体的标杆材料，与"moiré 强场探针"课题所关心的"twisted homobilayer/TaS₂ 强场响应"和"通过 HHG 反推 moiré 平带参数"在物理基础上直接呼应——可作为"非 moiré 但提供关联基态基准"的对照文献使用。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -162,3 +155,12 @@ merged_from: ["wiki/papers/2504.11778.md"]
 **适用边界**：低能模型中spinon/holon hopping为手动拟合谱宽得出而非微观推导，α–α′带边顺序对参数敏感；ARPES面平均会抹平Fe位点分辨的共振峰，QSL证据为谱学一致性论证而非基态直接判据。
 **代表作**：Haiyang Chen, Fo-Hong Wang et al. (Xiao Yan Xu, Peng Chen), 2025, arXiv:2504.11778
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator]]
+- [[arpes]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

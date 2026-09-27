@@ -2,10 +2,13 @@
 title: "1965-PhysRev_138_B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri"
 type: "papers"
 created: "2026-09-26T13:39:37Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:57:57Z"
+tags: []
+related: ["强场超快"]
 source_raw: "1965-PhysRev.138.B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -56,5 +59,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -223,3 +223,24 @@ Gap: 强场半经典计算的核心瓶颈是 SFA（强场近似）/ KFR 鞍点�
 - [[物理信息神经网络（PINN）]]
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：无监督 PINN + 窗口参数化求解强场 SFA 鞍点方程（D-ATI 测试床，五类 tailored 场基准）
+
+**原理**：把 SFA 下直接 ATI 的复值鞍点方程 [p+A(t)]²/2+I_p=0 的残差直接作为无监督训练损失（L_data=0），网络输入 (log I, CEP/相对相位, ε, p∥, p⊥)、输出复电离时间 t=t_R+it_I（MLP L=3/W=128）；关键工程创新为窗口参数化 t_pred=t_c+s⊙g(t̃)（t_c/s 由场对称性先验确定，squash 用 tanh）解决 mode collapse——网络全局优化天然偏向最小 Im(t) 的主盆而漏根；多窗口并行结构为每半周期单独求解。相对 Newton 型局部求根器（初猜敏感、cutoff/Stokes 附近 Jacobian 病态、跨参数外推）可连续跟踪主导电离事件随激光参数的演化（轨迹相变/Stokes 过渡/解合并）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 物理设定 | He 1s，I_p=0.904 a.u.；λ=800 nm（ω=0.057 a.u.）；I=1.0×10¹⁴ W/cm²；length gauge、忽略 Coulomb 与 prefactor | 研究方法·物理框架 |
+| 网络/损失 | MLP 隐藏层 L=3、宽 W=128；L=|[p+A(t_pred,γ)]²+2I_p|²（纯残差）；自动求导+梯度下降 | 研究方法·PINN 设计 |
+| 五类场基准 | 单色线偏；少周期 sin²（N=4.3，φ=65°/155°/245°）；双色 (ω,2ω)/(ω,3ω)（ξ=0.8）；椭圆（ε=0.1–0.7）；反旋 bicircular（n=s+1 阶旋转对称） | 研究方法·激光场体系 |
+| 窗口化收益 | 相对无窗口基线 loss 降低约 2 个数量级、运行时间几乎不变；L=2 欠参数化显著变差 | 研究方法·消融 |
+| 求解精度 | 鞍点时间 MSE 实/虚部稳定在 10⁻³–10⁻⁵；强度扫描 210 s、加 CEP 1000 s、加 ellipticity 1500 s（瓶颈在 coverage 维度） | 主要发现（合并笔记） |
+| 对称性-解结构对应 | (ω,3ω,φ=0) 同时具备全部四类对称性（最高约束特例）；bicircular (ω,2ω,φ=90°) 不具真三阶旋转对称仅保极值时反 | 主要发现·5 |
+
+**适用边界**：仅覆盖 D-ATI（单 SPE，解'分得开'）；扩展到 rescattered ATI/HHG 需额外 recollision SPE，nearly coalescent saddles（鞍点趋同）破坏训练稳定性，需改架构（与 2605.03794 Picard-Lefschetz 互补）；SFA 忽略 Coulomb；NSDI 需两电子联合鞍点变量；窗口先验依赖 simple-man 模型实电离时刻估计。
+**代表作**：arXiv:2603.15786；互补方法 2605.03794（Picard-Lefschetz 焦散/灾变几何）
+*方法卡回补 2026-09-27*

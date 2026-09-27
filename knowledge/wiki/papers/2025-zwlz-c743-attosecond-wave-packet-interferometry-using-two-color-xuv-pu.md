@@ -2,10 +2,13 @@
 title: "2025-zwlz-c743-attosecond-wave-packet-interferometry-using-two-color-xuv-pu"
 type: "papers"
 created: "2026-09-26T21:55:30Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:34Z"
+tags: []
+related: ["RABBITT", "VMI", "强场超快", "阿秒条纹相机"]
 source_raw: "2025-zwlz-c743-attosecond-wave-packet-interferometry-using-two-color-xuv-pu.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -71,5 +74,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[RABBITT]]
+- [[VMI]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

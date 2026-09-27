@@ -2,9 +2,9 @@
 title: "Attosecond Access to the Quantum Noise of Light — 精读笔记"
 type: "papers"
 created: "2026-08-28T11:48:25Z"
-updated: "2026-09-27T01:01:01Z"
+updated: "2026-09-27T04:58:42Z"
 tags: ["强场超快", "阿秒计量", "压缩光", "量子光场表征", "亚周期分辨"]
-related: ["2026-2601_08671-attosecond-quantum-optics", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2026-2607_06395-attosecond-metrology-of-bright-quantum-light", "2601.08671", "2604.06703", "2604.13485", "2607.06395", "attosecond streaking", "bright squeezed vacuum", "general-attosecond-streaking-20260822", "general-bsv-driven-hhg-quantum-20260726", "squeezed light in strong-field physics", "sub-cycle quantum metrology", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2601_08671-attosecond-quantum-optics", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2026-2607_06395-attosecond-metrology-of-bright-quantum-light", "2601.08671", "2604.06703", "2604.13485", "2607.06395", "Attosecond quantum optics", "attosecond streaking", "bright squeezed vacuum", "general-attosecond-streaking-20260822", "general-bsv-driven-hhg-quantum-20260726", "squeezed light in strong-field physics", "sub-cycle quantum metrology", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.13485-attosecond-access-to-the-quantum-noise-of-light.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -134,6 +134,7 @@ merged_from: ["wiki/papers/2604.13485.md"]
 - [[2604.06703]]
 - [[2604.13485]]
 - [[2607.06395]]
+- [[Attosecond quantum optics]]
 - [[attosecond streaking]]
 - [[bright squeezed vacuum]]
 - [[general-attosecond-streaking-20260822]]

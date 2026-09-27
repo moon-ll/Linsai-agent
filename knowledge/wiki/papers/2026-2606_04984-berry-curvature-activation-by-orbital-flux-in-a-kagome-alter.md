@@ -2,10 +2,13 @@
 title: "2026-2606_04984-berry-curvature-activation-by-orbital-flux-in-a-kagome-alter"
 type: "papers"
 created: "2026-09-27T00:40:34Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:45Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2606.04984-berry-curvature-activation-by-orbital-flux-in-a-kagome-alter.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Berry-Curvature Activation by Loop-Current Order in a Kagome Altermagnet（kagome 交变磁体中轨道通量激活贝里曲率）
@@ -116,5 +119,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2024-2405_XXXXX-complete-reconstruction-of-ultra-broadband-isolated-attoseco"
 type: "papers"
 created: "2026-09-27T02:38:27Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:05Z"
+tags: []
+related: ["FROG", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2024-2405.XXXXX-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -60,5 +63,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2022-doi-10-1364-oe-452108-deep-learning-in-attosecond-metrology"
 type: "papers"
 created: "2026-09-27T00:33:48Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:00Z"
+tags: []
+related: ["FROG", "固体高次谐波"]
 source_raw: "2022-doi-10-1364-oe-452108-deep-learning-in-attosecond-metrology.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -61,5 +64,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[FROG]]
+- [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

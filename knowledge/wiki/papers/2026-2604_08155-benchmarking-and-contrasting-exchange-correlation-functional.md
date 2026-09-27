@@ -2,10 +2,13 @@
 title: "2026-2604_08155-benchmarking-and-contrasting-exchange-correlation-functional"
 type: "papers"
 created: "2026-09-26T23:11:38Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:42Z"
+tags: []
+related: ["2604.08155"]
 source_raw: "2026-2604.08155-benchmarking-and-contrasting-exchange-correlation-functional.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Dual Approaches to Stochastic Control via SPDEs and the Pathwise Hopf Formula（Laurière & Yang, arXiv:2604.08155）
@@ -118,5 +121,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2604.08155]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2025-2508_00610-unveiling-unique-ultrafast-nonlinearities-in-liquid-phase-hi"
 type: "papers"
 created: "2026-09-26T23:28:14Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:23Z"
+tags: []
+related: ["Corkum", "MnPS3", "general-berry-mnps3-rashba-20260816", "三步模型", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2025-2508.00610-unveiling-unique-ultrafast-nonlinearities-in-liquid-phase-hi.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 液相高次谐波产生中的独特超快非线性：光谱红移与展宽的物理起源
@@ -106,5 +109,11 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Corkum]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[三步模型]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

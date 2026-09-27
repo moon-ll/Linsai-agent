@@ -5,15 +5,12 @@
 "逃生阀晋级→reject_lean→人工退回"循环的主体，自动优化边际收益趋零，
 需要**脱离常规 writer-critic 循环**的多角色深度修改后才能定稿。
 
-评审团设计（区别于常规循环的三点）：
-    1. 多角色独立评审：researcher（科学内容/文献真实性）、
-       critic（结构/表达红线）、reviewer（整体一致性/评审标准对照）
-       各自独立出报告，互相不看到对方结论（避免锚定）。
-    2. writer 拿三份报告的合并清单做**一次性深度修改**（不是逐条
-       打乒乓），修改报告记录每个问题的处置（已修/部分/不适用+理由）。
-    3. 收尾复核：critic 只验证"上一轮问题清单是否解决"，不做全量
-       重评审；全部解决（或带理由豁免）→ clear_panel_request 恢复
-       自动循环并重新晋级 pending_review。
+评审团模式演进（v6.10.55 用户指令）：评审团由协作引擎**直接亲审**——
+不调 hermes agent、不调外部 LLM。五步流程与纪律见
+`.hermes/skills/quality-review/SKILL.md` 第五节。本脚本保留为：
+    - --status/--finalize/--dry-run 仍可用；
+    - --run 的 agent 编排路径保留但默认不使用（引擎亲审在会话内完成，
+      产物同落 06_panel/，下游 clear_panel_request 兼容）。
 
 用法示例：
     python3 scripts/panel_review.py --status                    # 查看队列

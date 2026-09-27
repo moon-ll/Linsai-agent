@@ -2,10 +2,13 @@
 title: "2024-2310_11489-quantum-geometry-induced-nonlinear-transport-in-altermagnets"
 type: "papers"
 created: "2026-09-26T14:15:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:02Z"
+tags: []
+related: ["Berry曲率", "MnPS3", "交变磁体", "强场超快"]
 source_raw: "2024-2310.11489-quantum-geometry-induced-nonlinear-transport-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 交变磁体中量子几何诱导的非线性输运（Quantum Geometry Induced Nonlinear Transport in Altermagnets）
@@ -78,5 +81,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

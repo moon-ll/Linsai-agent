@@ -2,10 +2,13 @@
 title: "2025-2510_02452-spin-polarization-engineering-in-d-wave-altermagnets"
 type: "papers"
 created: "2026-09-27T01:11:20Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:27Z"
+tags: []
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2025-2510.02452-spin-polarization-engineering-in-d-wave-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # d 波交变磁体中的自旋极化工程：门压 + 光驱动 + 面内电场的多自由度调控
@@ -106,5 +109,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

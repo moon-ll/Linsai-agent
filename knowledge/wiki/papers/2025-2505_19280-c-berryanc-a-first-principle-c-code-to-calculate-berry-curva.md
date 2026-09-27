@@ -2,10 +2,13 @@
 title: "2025-2505_19280-c-berryanc-a-first-principle-c-code-to-calculate-berry-curva"
 type: "papers"
 created: "2026-09-26T22:57:53Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:19Z"
+tags: []
+related: ["dmft", "交变磁体"]
 source_raw: "2025-2505.19280-c-berryanc-a-first-principle-c-code-to-calculate-berry-curva.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # C-BerryANC：基于第一性原理直接计算任意材料 Berry 曲率反常 Nernst 电导率的 C++ 代码
@@ -98,11 +101,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -135,3 +133,10 @@ _暂无关联概念_
 **适用边界**：目前仅对接 WIEN2k（Elk/QE 需自行移植）；SOC 必须计入否则积分为零；ANC 对 μ 在 meV–几十 meV 尺度即变号变幅，化学势标定误差直接转化为定量误差；计算值与实验值可能因样品缺陷/杂质/多晶散射大幅偏离；当前框架为共线自旋极化设定，未验证强关联（DFT+U/DMFT）与非共线磁结构体系。
 **代表作**：Pandey & Pandey, 2025（arXiv:2505.19280，本文）；理论框架 Xiao, Chang & Niu, Rev. Mod. Phys. 82, 1959 (2010)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[dmft]]
+- [[交变磁体]]
+<!-- /linsai-wikilinks -->

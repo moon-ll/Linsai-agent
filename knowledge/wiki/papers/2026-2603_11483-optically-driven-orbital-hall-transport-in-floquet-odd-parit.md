@@ -2,10 +2,13 @@
 title: "2026-2603_11483-optically-driven-orbital-hall-transport-in-floquet-odd-parit"
 type: "papers"
 created: "2026-09-26T23:01:25Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:39Z"
+tags: []
+related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2603.11483-optically-driven-orbital-hall-transport-in-floquet-odd-parit.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 光驱动 Floquet 奇宇称共线交变磁体中的轨道霍尔输运与高陈数量子反常霍尔效应
@@ -88,5 +91,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

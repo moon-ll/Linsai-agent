@@ -2,9 +2,9 @@
 title: "2026-2601_08671-attosecond-quantum-optics"
 type: "papers"
 created: "2026-08-29T02:49:57Z"
-updated: "2026-09-27T01:00:54Z"
+updated: "2026-09-27T04:58:36Z"
 tags: ["deepxiv-论文库", "深度解析", "Attosecond quantum optics / petahertz optoelectronics"]
-related: ["交变磁体", "相位匹配", "阿秒条纹相机", "高次谐波产生"]
+related: ["Attosecond quantum optics", "交变磁体", "相位匹配", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2026-2601.08671-attosecond-quantum-optics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,6 +119,7 @@ This paper lands directly inside three of Linsai's active frontiers. (1) Solid-s
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Attosecond quantum optics]]
 - [[交变磁体]]
 - [[相位匹配]]
 - [[阿秒条纹相机]]

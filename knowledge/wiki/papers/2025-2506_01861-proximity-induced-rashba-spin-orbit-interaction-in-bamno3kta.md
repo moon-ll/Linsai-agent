@@ -2,10 +2,13 @@
 title: "2025-2506_01861-proximity-induced-rashba-spin-orbit-interaction-in-bamno3kta"
 type: "papers"
 created: "2026-09-26T23:48:26Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:20Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2506.01861-proximity-induced-rashba-spin-orbit-interaction-in-bamno3kta.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # BaMnO₃|KTaO₃ 异质结中近邻诱导 Rashba 自旋轨道耦合用于反铁磁自旋电子学
@@ -105,5 +108,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

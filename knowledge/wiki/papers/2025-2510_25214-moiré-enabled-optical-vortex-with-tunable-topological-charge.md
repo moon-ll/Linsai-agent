@@ -2,9 +2,9 @@
 title: "2025-2510_25214-moiré-enabled-optical-vortex-with-tunable-topological-charge"
 type: "papers"
 created: "2026-09-26T14:58:07Z"
-updated: "2026-09-27T01:00:52Z"
+updated: "2026-09-27T04:58:28Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2510.25214-moiré-enabled-optical-vortex-with-tunable-topological-charge.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,9 +137,33 @@ merged_from: ["wiki/papers/2510.25214.md"]
 
 **字段完备性自检**：5 个维度均有 ≥3 句实质内容 ✓；均含 arXiv 链接与可验证数据 ✓；明确标注了与课题的关联度（线性光子学 vs 强场 HHG）✓。
 
+<!-- methods-backfill:v1 -->
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
+**方法**：扭转双层莫尔光子晶体（TBMPC）Γ 点杂化 Bessel 型模：拓扑荷可调涡旋阵列与固定波长 OAM 开关
+
+**原理**：耦合模理论：扭转使导波共振耦合系数 t(k₁,k₂)=t(k₁−k₂) 在 Γ 点附近保持有限（非扭转双层动量守恒要求 k₁=k₂），允许不同波矢共振杂化形成局域本征模——倒易空间解为截断 Bessel 函数 a(k)=J_{l_d}(ζ|k|)e^{il_dφ_k}（'Bessel 型模'，新一类准 BIC，零扭转角退化为 at-Γ BIC）；总 OAM 阶 ℓ=l_d+ℓ_PB（动力学相位与 PB 相位独立可加，ℓ_PB=∓1 由 LCP/RCP 探测选择）——双相位独立可加是 OAM 可调的关键；AA 堆垛区局域 Bessel 型模可被照射单层区的远场高斯光束非局域激发，产生涡旋阵列；正 l_d 模向 −z 辐射、负 l_d 向 +z（固定波长/方向单模主导，天然消除相位畸变）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件结构 | 两块相同单层 Si PhC（223 nm 硅层/石英衬底；圆孔直径 302 nm；蜂窝晶格常数 665 nm）；flip-chip bonding；PMMA 间隔 ~280 nm（旋涂转速控制+加压微调）；电信波段 | 研究方法·实验器件 |
+| 三共振峰（θ=1.7°） | 1520.7/1525.2/1529.1 nm（峰 I/II/III，Q 值单调递减）；干涉螺旋臂 1/2/3 → ℓ=−1/−2/−3（RCP）；l_d=0/−1/−2 | 主要发现·3 |
+| 对映体切换 | θ→−1.7° 后 +z 方向转正 l_d 主导：峰 IV/V/VI=1520.4/1524.7/1527.5 nm，l_d=0/1/2 | 主要发现·4 |
+| OAM 总跨度 | 实验 ℓ=−3 到 4 共八阶（at-Γ BIC 附近另观测 ℓ=2,3,4 LCP 与 −2,−1,0 RCP）；仿真 −5 到 6 | 主要发现·5 |
+| 固定波长 OAM 开关 | λ=1525.4 nm 固定，四组（扭转角，层间距）构型：(1.7°,280 nm)/(−1.8°,340 nm)/(−1.8°,280 nm)/(−1.8°,240 nm) → RCP ℓ=0/1/2/3；仿真单波长可调九阶（ℓ=−5 到 3） | 主要发现·6 |
+| 激发/探测 | 会聚 RCP/LCP 入射激发 Bessel 型模；QWP2+LP2 交叉偏振探测（仅透 LCP 分量，交叉偏振透射谱直接对应模强度）；远场甜甜圈光斑+同轴干涉螺旋臂数定 |ℓ| | 研究方法·测量方法 |
+
+**适用边界**：相反符号 l_d 模简并（依赖单向辐射分离，双向收集存在符号混叠）；p>0 径向高阶模高斯激发效率可忽略；扭转角 flip-chip 静态、层间距旋涂/加压准静态（MEMS 集成与活性材料动态重构未闭环）；全部演示在 1519–1530 nm telecom 窗口（可见/中红外需重设计晶格常数与硅层厚）；Bessel 型模 Q 值极限/与莫尔非线性相互作用/阵列元间相干性未展开。
+**代表作**：Zhang/Lei/Ding/…/Yao arXiv:2510.25214 (2025)；Zhang et al. Nat. Commun. 14, 6014 (2023)（单层 at-Γ BIC 涡旋前作）
+*方法卡回补 2026-09-27*

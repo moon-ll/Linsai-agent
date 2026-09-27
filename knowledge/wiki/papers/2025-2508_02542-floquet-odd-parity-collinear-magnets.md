@@ -2,10 +2,13 @@
 title: "2025-2508_02542-floquet-odd-parity-collinear-magnets"
 type: "papers"
 created: "2026-09-27T00:20:27Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:23Z"
+tags: []
+related: ["2507.22884", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "拓扑绝缘体"]
 source_raw: "2025-2508.02542-floquet-odd-parity-collinear-magnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Floquet 奇宇称共线磁体（Floquet odd-parity collinear magnets）
@@ -96,5 +99,10 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2507.22884]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

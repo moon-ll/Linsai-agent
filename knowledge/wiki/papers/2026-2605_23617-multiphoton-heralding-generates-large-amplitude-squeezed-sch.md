@@ -2,10 +2,13 @@
 title: "2026-2605_23617-multiphoton-heralding-generates-large-amplitude-squeezed-sch"
 type: "papers"
 created: "2026-09-26T21:47:56Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:44Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2605.23617-multiphoton-heralding-generates-large-amplitude-squeezed-sch.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # OPA 多光子预报生成大振幅压缩薛定谔猫态与宇称选择 Fock 叠加态
@@ -109,5 +112,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

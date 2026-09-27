@@ -2,10 +2,13 @@
 title: "2024-2406_04474-stoichiometry-induced-ferromagnetism-in-altermagnetic-candid"
 type: "papers"
 created: "2026-09-27T02:54:59Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:06Z"
+tags: []
+related: ["Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe", "arpes", "强场超快"]
 source_raw: "2024-2406.04474-stoichiometry-induced-ferromagnetism-in-altermagnetic-candid.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe（化学计量诱导的 MnTe 交变磁候选体铁磁性）
@@ -88,8 +91,34 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁薄膜磁电基态全链条表征方法栈（MBE + 原位 ARPES + 中子衍射 + PNR + 磁输运）
+
+**原理**：MBE 外延高质量 MnTe/InP(111) 薄膜后多手段联合定基态：四圆 XRD 与 HAADF-STEM/EELS 确认 NiAs 相纯度与界面锐度；原位 ARPES（11 eV）测交变磁自旋劈裂能带并与计算对比；中子衍射以结构禁戒（001）磁峰确认 A 型反铁磁序与 T_N；极化中子反射（PNR）深度分辨核/磁散射长度密度定量净磁矩剖面；反常霍尔/MR/交换偏置输运与 RBS 化学计量联动，把金属性、弱铁磁与反常霍尔统一归因于化学计量偏差。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 衬底预处理 | InP(111) A 面终止，生长前 Te 暴露 15 min 形成 In-Te 界面键合层 | 研究方法·薄膜制备 |
+| 薄膜厚度 | 20 nm（输运/PNR/ARPES）；70 nm（中子衍射） | 研究方法·薄膜制备 |
+| 原位 ARPES | hν=11 eV；费米面积分 ±20 meV；T=8 K；沿 Γ̅−K̅/Γ̅−M̅ 曲率分析 | 研究方法·电子结构 |
+| PNR 测量 | 面内 4.5 T；SA=(R⁺−R⁻)/(R⁺+R⁻)×100%；三层模型 Refl1D 贝叶斯共精修 | 研究方法·磁性表征 |
+| 天然化学计量偏差 | 富 Mn ~10%（RBS 独立证实），界面→表面 Mn 富集梯度 | 主要发现·化学计量 |
+| 净铁磁矩 | 膜体 ~12 emu/cm³；表面氧化层 ~50 emu/cm³（不确定度大） | 主要发现·磁性基态 |
+| 载流子浓度与迁移率 | ~10¹⁹ cm⁻³；10–100 cm²V⁻¹s⁻¹ | 主要发现·反常霍尔与输运 |
+| 反常霍尔/交换偏置起始温度 | 250–275 K（T_N≈310 K）；50 K 双回线为本征响应 | 主要发现·反常霍尔与输运耦合 |
+
+**适用边界**：MBE 束流/衬底温度与 DFT 泛函等参数正文未列（补充材料）；净磁矩对应的本征缺陷类型（间隙/空位/反位）未确定；氧化层磁矩不确定度大；氧化层仅 6-7 nm、界面粗糙度 2-3 nm。
+**代表作**：Šmejkal et al. PRX 2022（交变磁预言）；Krempaský et al. Nature 2024, 626, 517（MnTe 厚膜 ARPES）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe]]
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

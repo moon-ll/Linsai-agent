@@ -2,10 +2,13 @@
 title: "2024-PhysRevA_109_063104-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol"
 type: "papers"
 created: "2026-09-26T13:26:25Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:11Z"
+tags: []
+related: ["High-harmonic spectroscopy of strongly bound excitons in solids", "固体高次谐波", "强场超快"]
 source_raw: "2024-PhysRevA.109.063104-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -56,5 +59,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[High-harmonic spectroscopy of strongly bound excitons in solids]]
+- [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

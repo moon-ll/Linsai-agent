@@ -2,10 +2,13 @@
 title: "2025-2512_21199-table-top-all-attosecond-transient-absorption-spectroscopy"
 type: "papers"
 created: "2026-09-26T12:33:12Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:31Z"
+tags: []
+related: ["强场超快", "相位匹配"]
 source_raw: "2025-2512.21199-table-top-all-attosecond-transient-absorption-spectroscopy.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 全光闭环 I/O：行波布里渊微波-光转换器实现超导比特的全光控制与频率复用读出
@@ -63,5 +66,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

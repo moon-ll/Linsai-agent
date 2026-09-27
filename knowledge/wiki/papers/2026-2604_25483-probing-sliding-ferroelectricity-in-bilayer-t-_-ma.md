@@ -136,3 +136,24 @@ merged_from: ["wiki/papers/2604.25483.md"]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TDDFT 静态快照 + Jones 矩阵选择定则 + Ehrenfest MD-TDDFT：双层 Td-WTe₂ 滑移铁电的 HHG 探针
+
+**原理**：Octopus 速度规范 TDDFT 对滑移路径（NEB：FE T_d→NFE 1T'(*)→镜像极化态）每个中间结构独立算偏振分辨 HHG（'静态快照'工作流）；Jones 矩阵形式体系对三种结构×三种驱动偏振系统推导选择定则——FE 相破坏 xy 滑移面 G_z 解锁 z 偏振偶次谐波（面外极化光学指纹），NFE 相保留 G_z 等价 M_z 压制 z 通道约 4 个量级；以 mirror-and-rigid-displace 平均原子位移 D 量化 G_z 偏离（标量序参量，D 正比 z 向极化）；Ehrenfest MD-TDDFT 以 DFPT 本征模速度启动 0.24 THz 层间剪切声子，验证 4 ps 声子周期 ≫ fs 电子响应 → frozen-ion 近似有效。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构计算 | VASP DFT-PBE+DFT-D3（Becke-Johnson 阻尼）；MP 8×8×1；截断 500 eV；收敛 10⁻⁸ eV；a=3.461/b=6.287/c=10.106 Å；z 真空 17.6 Å；NEB 收敛 0.01 eV（顶层 y 向位移 0.72 Å 得反极化态） | 研究方法·结构计算参数 |
+| HHG 计算 | λ=800 nm、16 光周期、1 TW/cm² 线偏（x/y/z）；Δt=0.05 a.u.=2.065 fs；etrs 传播；ALDA；k 网格 7×5×1；网格 0.3 Å | 研究方法·HHG 驱动脉冲 |
+| 滑移幅度/势垒 | 0.72 Å 层间剪切翻转极化；NEB 势垒仅 ~1 meV（远低于常规位移型铁电） | 主要发现·6 |
+| z 通道对比度 | NFE 相 z 偏振谐波被压制 ~4 个数量级；NFE 残余 D=0.0028 Å | 主要发现·2/3 |
+| MD-TDDFT | Ehrenfest；离子力收敛 10⁻⁶ a.u.；0.24 THz 剪切模初速 6.5×10⁻⁶ Å/fs（沿 y）；300 fs 后 16 周期 NIR 探针——运动离子与 frozen-ion 谱几乎相同 | 研究方法·MD-TDDFT/主要发现·5 |
+| THz 泵浦参照 | 达到 NFE 中间态需强 THz 泵浦（Ref.17 中 7.5 MV/cm） | 潜在研究方向 |
+
+**适用边界**：忽略自旋极化与 SOC（WTe₂ 拓扑/Weyl 物理与 SOC 密切相关，可能引入额外 HHG 通道）；MD-TDDFT 仅 ~350 fs 简谐小振幅剪切，未含 THz 泵浦显式模拟与向 1T'(*) 的大振幅非谐过程；未建立产额-极化幅值（μC/cm²）绝对标定曲线；温度/无序/衬底屏蔽未验证；Berry 曲率偶极子对偶次谐波贡献未深入；层数/转角依赖未研究。
+**代表作**：arXiv:2604.25483；Li & Wu 2017（滑移铁电概念）；Ref.17（THz 7.5 MV/cm 超快对称性切换实验）
+*方法卡回补 2026-09-27*

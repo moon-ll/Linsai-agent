@@ -2,10 +2,13 @@
 title: "2025-2508_14633-polaronic-effect-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-27T02:58:53Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:24Z"
+tags: []
+related: ["Polaronic Effect in High-Harmonic Generation", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.14633-polaronic-effect-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Polaronic Effect in High-Harmonic Generation：SSH 链中 Holstein 电声耦合对高次谐波产生的调控
@@ -112,8 +115,34 @@ related: []
   - 蒸馏自全文（deep-read）
   - Cáceres-Aravena, G. & Bauer, D. "Polaronic Effect in High-Harmonic Generation", arXiv:2508.14633v1 [quant-ph] (2025), University of Rostock
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SSH-Holstein 链 HHG 的极化子效应计算配方（本征基 TDSE + 声子截断收敛）
+
+**原理**：在 SSH 紧束缚链上耦合 Holstein 局域电声作用（Einstein 声子），构造 H_e⊗H_ph 总哈密顿量并对角化，仅保留覆盖目标谐波阶次的最低 N_R 个本征态，在本征基下以 RK4 演化 TDSE（长度规范、sin² 包络），对电子位置期望值二阶导（加速度）加 Hanning 窗 FFT 得谐波产额；以基态跃迁矩阵元 T_gs=⟨φ_m|x̂_e|φ_gs⟩ 的 log₁₀(T²) 排序关键本征态，电子/声子密度与联合分布诊断极化子束缚——给出'声子诱导新态打开跃迁通道、电声耦合双向谱整形'的机制与可复用的最小计算模板。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| SSH 电子跳跃 | 胞内 v=−0.073；胞间 w=−0.104（a.u.） | 研究方法·模型与参数表（正文 II.C） |
+| Holstein 电声耦合 γ（基准） | −0.025（后扫描） | 正文 II.C |
+| 声子能量 ℏω_ph | 0.036（与电子参数同量级，有意选择） | 正文 II.C |
+| 体系规模 | 原胞数 N=3（6 格点）；离子间距 d=2 | 正文 II.B/II.E |
+| 声子截断 L | 基准 3（对照 1/5/6）；L=1 等价无声子严格对照；L=3/5/6 谱重合（收敛） | 正文 II.B、III.B |
+| Hilbert 空间维度 | L=1: 6；L=3: 4374；L=5: 93750；N_R 截断 1500 足够（谱截止 40 阶内） | 正文 II.D、III.B |
+| 激光参数 | ω_L=0.002；A₀=0.183；n_cyc=5（sin² 包络，长度规范，偏振沿链） | 正文 II.C/II.E |
+| 产额增强量级 | 第 13 阶附近比 L=1 大约两个数量级；γ 增强抬升 13 阶、抑制 20 阶以上 | 主要发现·3/4 |
+
+**适用边界**：单电子近似+短链 N=3（机制证明非定量预言）；Einstein 声子排除色散声子与长程 Fröhlich 耦合；收敛依赖'低能声子主导低能激发' ansatz（ω_ph 与电子参数同量级的选择是关键，显著偏离时 L 标度未定）；未含 Hubbard 电子-电子关联（Holstein-Hubbard 联合开放）。
+**代表作**：Jürß & Bauer, PRB 99, 195428 (2019)（无声子 SSH-HHG 基准）；Ghimire et al., Nat. Phys. 7, 138 (2010)（固体 HHG 首观测）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Polaronic Effect in High-Harmonic Generation]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

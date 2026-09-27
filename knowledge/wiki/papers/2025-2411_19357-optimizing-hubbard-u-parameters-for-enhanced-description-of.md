@@ -2,9 +2,9 @@
 title: "2025-2411_19357-optimizing-hubbard-u-parameters-for-enhanced-description-of"
 type: "papers"
 created: "2026-09-25T19:40:33Z"
-updated: "2026-09-27T01:00:47Z"
+updated: "2026-09-27T04:58:15Z"
 tags: []
-related: ["2609.01844", "Berry曲率", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "pump-probe", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快"]
+related: ["2609.01844", "Berry曲率", "MnPS3", "Optimizing Hubbard U parameters for Enhanced Description of Electronic and Magnetic Properties in CrI3 Monolayers and Bilayers", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "pump-probe", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快"]
 source_raw: "2025-2411.19357-optimizing-hubbard-u-parameters-for-enhanced-description-of.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -168,6 +168,7 @@ Below is the structured note based on the paper that matches the research topic 
 - [[2609.01844]]
 - [[Berry曲率]]
 - [[MnPS3]]
+- [[Optimizing Hubbard U parameters for Enhanced Description of Electronic and Magnetic Properties in CrI3 Monolayers and Bilayers]]
 - [[arpes]]
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]

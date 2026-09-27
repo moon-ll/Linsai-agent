@@ -2,10 +2,13 @@
 title: "2025-PhysRevA_111_013110-angular-momentum-dependence-in-multiphoton-ionization-and-at"
 type: "papers"
 created: "2026-09-26T12:42:25Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:31Z"
+tags: []
+related: ["阿秒条纹相机"]
 source_raw: "2025-PhysRevA.111.013110-angular-momentum-dependence-in-multiphoton-ionization-and-at.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -53,5 +56,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2604_21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence"
 type: "papers"
 created: "2026-09-27T02:11:40Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:42Z"
+tags: []
+related: ["Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe", "arpes", "交变磁体"]
 source_raw: "2026-2604.21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe——α-MnTe 自发 Kerr 效应及其自掺杂依赖
@@ -106,5 +109,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe]]
+- [[arpes]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

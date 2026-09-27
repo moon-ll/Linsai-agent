@@ -2,9 +2,9 @@
 title: "2025-2507_00139-mixed-valence-mott-insulator-and-composite-excitation-in-twi"
 type: "papers"
 created: "2026-09-26T22:02:06Z"
-updated: "2026-09-27T01:00:50Z"
+updated: "2026-09-27T04:58:21Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Mixed-valence Mott insulator and composite excitation in twisted bilayer graphene", "arpes", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2507.00139-mixed-valence-mott-insulator-and-composite-excitation-in-twi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -141,6 +141,8 @@ MATBG中的相关绝缘态与超导相图与高温铜氧化物惊人相似，是
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Mixed-valence Mott insulator and composite excitation in twisted bilayer graphene]]
+- [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

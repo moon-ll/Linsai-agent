@@ -2,10 +2,13 @@
 title: "2024-2403_13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel"
 type: "papers"
 created: "2026-09-27T02:29:44Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:04Z"
+tags: []
+related: ["Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization", "强场超快"]
 source_raw: "2024-2403.13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Certain Functional Identities on Division Rings of Characteristic Two（特征二除环上的函数恒等式）
@@ -126,5 +129,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

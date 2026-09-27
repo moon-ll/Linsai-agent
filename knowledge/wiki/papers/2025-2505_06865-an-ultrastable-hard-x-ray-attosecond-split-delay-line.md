@@ -2,10 +2,13 @@
 title: "2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line"
 type: "papers"
 created: "2026-09-27T01:56:34Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:19Z"
+tags: []
+related: ["Krausz", "强场超快"]
 source_raw: "2025-2505.06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # An ultrastable hard x-ray attosecond split-delay line（硬X射线阿秒分束延迟线）
@@ -114,5 +117,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Krausz]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

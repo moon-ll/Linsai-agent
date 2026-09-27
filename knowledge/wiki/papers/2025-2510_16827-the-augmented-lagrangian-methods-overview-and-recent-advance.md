@@ -2,10 +2,13 @@
 title: "2025-2510_16827-the-augmented-lagrangian-methods-overview-and-recent-advance"
 type: "papers"
 created: "2026-09-26T23:54:15Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:28Z"
+tags: []
+related: ["量子几何反演"]
 source_raw: "2025-2510.16827-the-augmented-lagrangian-methods-overview-and-recent-advance.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 增广拉格朗日方法（ALM）：综述与近期进展——研究笔记
@@ -106,5 +109,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

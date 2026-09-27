@@ -2,10 +2,13 @@
 title: "2024-2405_12687-large-band-splitting-in-g-wave-type-altermagnet-crsb"
 type: "papers"
 created: "2026-09-26T21:58:48Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:05Z"
+tags: []
+related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2024-2405.12687-large-band-splitting-in-g-wave-type-altermagnet-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Large band-splitting in g-wave type altermagnet CrSb
@@ -96,5 +99,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

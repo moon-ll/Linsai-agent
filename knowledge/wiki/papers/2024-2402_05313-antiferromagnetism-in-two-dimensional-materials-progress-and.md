@@ -2,9 +2,9 @@
 title: "2024-2402_05313-antiferromagnetism-in-two-dimensional-materials-progress-and"
 type: "papers"
 created: "2026-09-26T21:41:02Z"
-updated: "2026-09-27T01:00:43Z"
+updated: "2026-09-27T04:58:03Z"
 tags: []
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816"]
+related: ["Antiferromagnetism in two-dimensional materials: progress and computational challenges", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2024-2402.05313-antiferromagnetism-in-two-dimensional-materials-progress-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -201,13 +201,6 @@ merged_from: ["wiki/papers/2402.05313.md"]
 
 **来源**：[arXiv:2402.05313](https://arxiv.org/abs/2402.05313) | [DOI: 10.1088/2053-1583/ad4ef1](https://doi.org/10.1088/2053-1583/ad4ef1) | 2D Mater. 11, 033005 (2024)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -231,3 +224,14 @@ merged_from: ["wiki/papers/2402.05313.md"]
 **适用边界**：绝缘体中 Heisenberg 映射较好；金属/巡游磁体（如 CrTe₂）中局域自旋 Heisenberg 模型适用性存疑（绝热假设失效、Landau 阻尼不被捕获），PBE+U 系统性高估交换常数，与经典 MC 低估 Tc 的误差可能相互抵消造成'错误得对'。
 **代表作**：Olsen, 2024（2D Materials 11, 033005 综述；方法示范算例为单层 NiBr₂）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Antiferromagnetism in two-dimensional materials: progress and computational challenges]]
+- [[MnPS3]]
+- [[arpes]]
+- [[dmft]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2505_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo"
 type: "papers"
 created: "2026-09-26T12:09:16Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:35Z"
+tags: []
+related: ["固体高次谐波"]
 source_raw: "2026-2505.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -60,5 +63,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

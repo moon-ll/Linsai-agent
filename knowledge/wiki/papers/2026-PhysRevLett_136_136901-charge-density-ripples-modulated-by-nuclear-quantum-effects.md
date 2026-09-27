@@ -2,10 +2,13 @@
 title: "2026-PhysRevLett_136_136901-charge-density-ripples-modulated-by-nuclear-quantum-effects"
 type: "papers"
 created: "2026-09-26T12:24:01Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:52Z"
+tags: []
+related: ["固体高次谐波", "强场超快"]
 source_raw: "2026-PhysRevLett.136.136901-charge-density-ripples-modulated-by-nuclear-quantum-effects.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: []
 ---
 
 • ---
@@ -56,5 +59,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

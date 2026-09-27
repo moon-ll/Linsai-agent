@@ -2,10 +2,13 @@
 title: "2024-2309_14435-nonclassical-states-of-light-after-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T14:34:04Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:02Z"
+tags: []
+related: ["2309.14435", "量子几何反演", "高次谐波产生"]
 source_raw: "2024-2309.14435-nonclassical-states-of-light-after-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 半导体高次谐波产生后的非经典光态：布洛赫视角（Rivera-Dean et al. 2024, arXiv:2309.14435）
@@ -72,5 +75,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2309.14435]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

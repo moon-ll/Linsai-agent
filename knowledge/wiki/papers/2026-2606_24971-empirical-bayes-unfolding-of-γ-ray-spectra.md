@@ -2,10 +2,13 @@
 title: "2026-2606_24971-empirical-bayes-unfolding-of-γ-ray-spectra"
 type: "papers"
 created: "2026-09-27T02:04:31Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:45Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2606.24971-empirical-bayes-unfolding-of-γ-ray-spectra.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Empirical-Bayes Unfolding of γ-ray Spectra
@@ -87,5 +90,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,10 +2,13 @@
 title: "2026-2502_06318-disorder-induced-symmetry-breaking-in-moiré-bands-of-margina"
 type: "papers"
 created: "2026-09-26T15:12:11Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:34Z"
+tags: []
+related: ["强场超快", "相位匹配"]
 source_raw: "2026-2502.06318-disorder-induced-symmetry-breaking-in-moiré-bands-of-margina.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Tracezip: Efficient Distributed Tracing via Trace Compression
@@ -74,5 +77,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[相位匹配]]
 <!-- /linsai-wikilinks -->

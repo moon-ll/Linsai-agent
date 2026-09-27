@@ -2,10 +2,13 @@
 title: "2026-2602_11251-p-wave-magnetism-and-gate-tunable-edelstein-response-in-van"
 type: "papers"
 created: "2026-09-26T22:07:52Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:37Z"
+tags: []
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2602.11251-p-wave-magnetism-and-gate-tunable-edelstein-response-in-van.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # p 波磁性与范德瓦尔斯异质结中门压可调的 Edelstein 响应
@@ -86,5 +89,10 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

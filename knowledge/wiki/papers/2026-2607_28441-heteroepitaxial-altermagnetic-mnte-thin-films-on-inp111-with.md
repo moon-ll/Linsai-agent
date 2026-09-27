@@ -2,10 +2,13 @@
 title: "2026-2607_28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with"
 type: "papers"
 created: "2026-09-26T12:16:50Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:48Z"
+tags: []
+related: ["arpes", "强场超快"]
 source_raw: "2026-2607.28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # 输运证据揭示反铁磁候选材料 MnTe 中的磁极化（MBE 外延 MnTe/InP(111) 薄膜）
@@ -86,5 +89,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

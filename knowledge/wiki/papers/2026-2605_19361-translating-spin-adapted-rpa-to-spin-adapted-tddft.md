@@ -2,10 +2,13 @@
 title: "2026-2605_19361-translating-spin-adapted-rpa-to-spin-adapted-tddft"
 type: "papers"
 created: "2026-09-27T00:07:24Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:44Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2026-2605.19361-translating-spin-adapted-rpa-to-spin-adapted-tddft.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Translating Spin-Adapted RPA to Spin-Adapted TDDFT（SA-TDDFT：严格自旋纯化 TDDFT）
@@ -110,5 +113,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

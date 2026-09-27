@@ -2,10 +2,13 @@
 title: "2025-2512_15428-characterizing-fisher-information-of-quantum-measurement"
 type: "papers"
 created: "2026-09-26T22:59:21Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:30Z"
+tags: []
+related: ["强场超快", "量子几何反演"]
 source_raw: "2025-2512.15428-characterizing-fisher-information-of-quantum-measurement.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Characterizing Fisher information of quantum measurement：框架算符谱表征下的经典/量子费舍尔信息比率
@@ -76,5 +79,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
+- [[量子几何反演]]
 <!-- /linsai-wikilinks -->

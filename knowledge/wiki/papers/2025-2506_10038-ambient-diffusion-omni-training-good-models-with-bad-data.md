@@ -2,10 +2,13 @@
 title: "2025-2506_10038-ambient-diffusion-omni-training-good-models-with-bad-data"
 type: "papers"
 created: "2026-09-26T13:21:00Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:20Z"
+tags: []
+related: ["强场超快"]
 source_raw: "2025-2506.10038-ambient-diffusion-omni-training-good-models-with-bad-data.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Ambient Diffusion Omni：用坏数据训练好模型
@@ -104,5 +107,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

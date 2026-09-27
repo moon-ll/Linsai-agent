@@ -2,10 +2,13 @@
 title: "2026-2606_20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi"
 type: "papers"
 created: "2026-09-26T22:42:22Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:45Z"
+tags: []
+related: ["arpes", "交变磁体", "固体高次谐波", "强场超快"]
 source_raw: "2026-2606.20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # All-In-All-Out 烧绿石铱酸盐：交变磁体的非共线自旋轨道对应物
@@ -84,5 +87,8 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[arpes]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->

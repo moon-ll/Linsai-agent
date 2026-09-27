@@ -2,10 +2,13 @@
 title: "2025-2509_23117-noncollinear-magnetic-multipoles-in-collinear-altermagnets"
 type: "papers"
 created: "2026-09-26T12:55:26Z"
-growth_stage: "seedling"
+updated: "2026-09-27T04:58:27Z"
+tags: []
+related: ["交变磁体", "强场超快"]
 source_raw: "2025-2509.23117-noncollinear-magnetic-multipoles-in-collinear-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
 ---
 
 • # Noncollinear magnetic multipoles in collinear altermagnets
@@ -92,5 +95,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->
