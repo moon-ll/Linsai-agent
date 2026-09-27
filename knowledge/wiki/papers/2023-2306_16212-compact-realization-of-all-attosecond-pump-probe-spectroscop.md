@@ -20,12 +20,10 @@ digest_level: "fulltext"
 
 这篇工作解决了 attosecond pump-probe spectroscopy (APAPS) 从"概念验证"走向"普及应用"的关键瓶颈。传统 APAPS 受制于低重复率 (10–120 Hz) 和庞大光路结构，仅能实现 10–100% 的信号变化，信噪比极差。本工作首次在 1 kHz 商业激光器上实现 APAPS，利用离轴 HHG 几何 + 电离诱导自相位调制 blueshift，在紧凑光路中产生 10 nJ 级 XUV 脉冲，最终测得 ~1 Ar²⁺ ion/shot，shot noise ~1–2%。这意味着 APAPS 从此可以在普通实验室开展。对我们的研究而言：强场驱动下的多电子动力学（interatomic Coulombic decay、auger decay）若能用双 XUV 脉冲泵浦探测，就能以真正 attosecond 时间分辨率区分电子相关作用 vs 核运动——这是目前 HHG+NIR 方案无法提供的。
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何将 attosecond pump-attosecond probe spectroscopy (APAPS) 从低重复率 (10–120 Hz)、大型专用装置的"概念验证"阶段推向高重复率 (1 kHz+)、紧凑化、商业激光驱动的"普及应用"阶段？具体目标：（1）利用商用 1 kHz Ti:sapphire 激光系统替代专用低重复率光源；（2）通过 hollow-core fiber 后压缩和紧凑 HHG 几何获得 isolated attosecond pulses；（3）实现双光子能量的 XUV pump–XUV probe 双色方案，使 pump 和 probe 可明确区分。
 
-## 研究背景
-
+## 研究背景（Background）
 ### 学术脉络
 
 Attosecond science 自 2000 年代初发展以来，HHG 产生的 XUV 脉冲一直是主流光源。但 HHG 产生的 XUV 脉冲能量极低（typically fJ–nJ），导致绝大多数实验只能以 XUV 作为 pump、NIR 作为 probe，构成 attosecond streaking 和 attosecond transient absorption spectroscopy 两大主流技术。
@@ -48,8 +46,7 @@ Attosecond science 自 2000 年代初发展以来，HHG 产生的 XUV 脉冲一�
 
 所有前期工作的共同瓶颈：setup 庞大、低重复率 (10–120 Hz)、信噪比受限（需 10–100% 信号变化，而 XUV-NIR 实验可达 10⁻⁴）。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 激光系统与脉冲压缩
 
 - **激光器**： commercial Ti:sapphire laser system (Spitfire Ace, Spectra Physics)，1 kHz，central wavelength 800 nm，initial pulse duration 36 fs
@@ -135,8 +132,7 @@ $$N_{event} = c \times 2\pi n_0 N_{pump}\sigma_{pump} N_{probe}\sigma_{probe} / 
 | 实际到达相互作用的 pulse energy | **0.12 nJ** | **0.15 nJ** |
 | XUV peak intensity | **8×10¹² W/cm²** | **1×10¹³ W/cm²** |
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 ### 现存局限
 
 1. **Shot noise 限制**：当前实验质量受限于 shot noise（1–2%），虽远优于前期 APAPS 的 10–100% signal change 要求，但进一步提升精度需要：

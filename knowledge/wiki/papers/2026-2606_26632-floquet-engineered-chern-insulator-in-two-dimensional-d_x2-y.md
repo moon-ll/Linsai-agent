@@ -28,8 +28,7 @@ digest_level: "fulltext"
 
 - **可立即借用的工具**：作者用 Fukui-Hatsugai-Suzuki 离散方案 + Kubo 公式双重验证 Chern 数，这种"独立通道交叉验证"的范式非常适合我们组做阿秒瞬态霍尔/瞬态反常霍尔数据反演时使用。
 
-## 研究问题
-
+## 研究问题（Research Question）
 本文要回答的核心问题是：**能否用非共振圆偏振光 (CPL) 在二维 d_{x^2-y^2}-波交变磁体中"按需"工程出量子反常霍尔 (QAH) 相，并得到大、可调的 Chern 数（最高 |C| = 3）？**
 
 具体而言，作者试图解决以下子问题：
@@ -40,8 +39,7 @@ digest_level: "fulltext"
 4. 高 Chern 数（C = ±2、±3）相的微观起源是什么？来自高对称 Dirac 点还是非高对称 Dirac 点？
 5. 这种光致拓扑相是否可被反常霍尔电导 σ_{xy} 和纳米带边界态独立验证？
 
-## 研究背景
-
+## 研究背景（Background）
 **交变磁 (altermagnetism)** 是 Šmejkal 等人最近识别出的、与铁磁/反磁并列的第三类共线磁有序 [1,2]。其特征是：
 - 动量依赖的非相对论自旋劈裂（与铁磁的能隙级，量级可与铁磁的杂散场相当）；
 - 实空间净磁化为零（与反铁磁类似）；
@@ -55,8 +53,7 @@ digest_level: "fulltext"
 
 **本文的切入点**：填补"d_{x^2-y^2}-波交变磁体 + CPL Floquet 工程"这一空白，建立完整的晶格模型→Floquet 形式→等效 Hamilton→相图的体系，并解释高 Chern 数来源。
 
-## 研究方法
-
+## 研究方法（Methods）
 **1. 静态晶格模型**：二维方格子上的两带 Hamilton 量 H_static(**k**) = **d**_static(**k**) · **σ**：
 - d_static^0 = 2t[2 − cos(k_x a) − cos(k_y a)]，spin-independent 动能；
 - d_static^x = −λ sin(k_y a)，d_static^y = λ sin(k_x a)，**Rashba 自旋轨道耦合 (RSOC)**，强度 λ；

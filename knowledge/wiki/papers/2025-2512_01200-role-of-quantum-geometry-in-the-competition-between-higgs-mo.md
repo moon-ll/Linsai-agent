@@ -31,8 +31,7 @@ merged_from: ["wiki/papers/2512.01200.md"]
 
 ---
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文要回答的核心问题是：
 
 > **在 clean limit（无杂质散射极限）下，BCS 标准理论预言超导体三倍频产生（THG）由准粒子（pair-breaking）激发主导；但 NbN 等单晶实验中却发现 Higgs（振幅）模式主导 THG 共振——是哪一个普适的、与材料细节无关的物理机制，决定了 Higgs 模式与准粒子在 THG 中的胜负？**
@@ -43,8 +42,7 @@ merged_from: ["wiki/papers/2512.01200.md"]
 
 ---
 
-## 研究背景
-
+## 研究背景（Background）
 学术脉络分三条线：
 
 1. **集体模式与 Higgs 物理**：Anderson (1958, 1963)、Schmid (1968) 与 Pekker-Varma、C. M. Varma 等人奠定振幅（Higgs）/相位（Nambu-Goldstone）模式的基础；Anderson-Higgs 机制把相位模式推到等离子体频率，Higgs 模式留在 $\sim 2\Delta$ 的能隙处。综述见 Pekker & Varma, Annu. Rev. Condens. Matter Phys. **6**, 269 (2015)；Shimano & Tsuji, Annu. Rev. Condens. Matter Phys. **11**, 103 (2020)。
@@ -60,8 +58,7 @@ merged_from: ["wiki/papers/2512.01200.md"]
 
 ---
 
-## 研究方法
-
+## 研究方法（Methods）
 **形式化框架（单带投影的多带超导）**：
 - 多带 Hamiltonian $H_0+H_{\text{int}}$，$\hbar=e=c=1$；
 - 通过 Hubbard-Stratonovich 在配对通道解耦，引入序参量场 $\Delta_{\alpha\beta}(\tau)$；

@@ -34,8 +34,7 @@ merged_from: ["wiki/papers/2512.19412.md"]
 
 可以怎么用——当我们在莫尔材料中做HHG实验时，可以考虑引入OAM作为新的自由度来探测量子几何贡献；他们的TC测量方法（圆柱透镜模式转换）也可以迁移到我们的实验中。
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文要回答的核心问题是：**如何在中红外（MIR）波段产生超快整形光（尤其是Perfect Optical Vortex - POV和Bessel-Gauss Vortex - BGV涡旋光束），并利用这些光束驱动固体高次谐波产生（HHG），同时验证OAM在固体HHG中的守恒定律？**
 
 具体目标包括：
@@ -45,8 +44,7 @@ merged_from: ["wiki/papers/2512.19412.md"]
 4. 验证OAM守恒律在固体HHG中的适用性，即谐波TC满足l_q = q·l_0的线性标度关系
 5. 探索固体HHG作为产生大TC整形谐波光（IR-to-visible波段）紧凑光源的可行性
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络与前人工作**
 
 携带轨道角动量（OAM）的光束——即涡旋光束（vortex beams, VBs）——自Allen等人1992年的开创性工作以来，深刻重塑了光-物质相互作用的研究范式。VBs在信息编码、粒子捕获与操控、对称性驱动的选择规则等方面展现了前所未有的控制能力。
@@ -70,8 +68,7 @@ merged_from: ["wiki/papers/2512.19412.md"]
 
 产生基于静态元件的MIR整形光对于克服这些限制、推进非扰动效应研究至关重要。超快整形光为研究光-物质相互作用提供了通用平台，固体系统本身具有多样对称性、拓扑和自旋-轨道耦合。因此，超快整形光开启了关于固体HHG中OAM守恒基本问题的研究窗口。此外，由MIR整形光驱动的固体HHG可成为VUV波段 twisted attosecond pulses 以及 exotic topological structures（如skyrmions和Hopfions）的潜在光源。
 
-## 研究方法
-
+## 研究方法（Methods）
 **实验平台**
 
 实验在ELI-ALPS（Extreme Light Infrastructure - Attosecond Laser Pulse Source）进行。MIR激光源参数：
@@ -167,8 +164,7 @@ E(ρ,φ) = E'₀ exp(−ρ²/w₀²) J_l₀(k_rρ) exp(il₀φ)
 4. **固体HHG可作为紧凑的整形光光源**：可产生大TC（高达36）且在IR-to-visible光谱范围内相干的超快涡旋光束
 5. **环境空气中的非扰动效应研究成为可能**：固体HHG驱动by fs MIR涡旋光束，可在环境空气中研究非扰动效应，无需气相研究所需的超高真空条件
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 **当前研究的局限性**
 
 1. **材料体系有限**：仅研究了ZnO和GaSe两种材料，尚未在更广泛的固体材料（如MoS₂、WS₂等2D材料，或钙钛矿等新型半导体）中验证

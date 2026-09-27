@@ -26,12 +26,10 @@ merged_from: ["wiki/papers/2509.19113.md"]
 - **物理新维度**：极化拓扑纹理（而非仅 OAM）在 HHG 中的相位保持与上转换机制尚缺乏系统性研究，该工作提供了理论与数值框架
 - **潜在风险**：fractional OAM 光束的准相位匹配条件比常规 HHG 更严苛，实验实现时需仔细校准气体喷嘴位置与束腰匹配
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何通过高次谐波产生（HHG）产生阿秒 skyrmion 脉冲——即在极紫外（EUV）波段同时具备时间超快性（亚飞秒）与空间拓扑极化纹理（ Poincaré 球全覆盖）的新型结构光？
 
-## 研究背景
-
+## 研究背景（Background）
 **Skyrmion 的定义与拓扑意义**：Skyrmion 是将空间区域映射到完整球面参数空间（如 Poincaré 球）的拓扑场结构，Skyrme 数 $N_S$ 量化其拓扑荷。极化 skyrmion 中，圆极化态对应 Poincaré 球极点，线极化态对应赤道，C 点（圆极化奇点）可为亮区，这与相位奇点（暗区）不同。
 
 **已有研究脉络**：
@@ -43,8 +41,7 @@ merged_from: ["wiki/papers/2509.19113.md"]
 
 **核心挑战**：HHG 转换效率随驱动场椭圆率急剧下降，线性极化驱动效率最高。因此直接上转换 IR paraxial skyrmion 不可行——需要设计特殊驱动场构型使得 HHG 产物在远场自然呈现 skyrmion 极化分布。
 
-## 研究方法
-
+## 研究方法（Methods）
 **驱动场设计**：两个反向旋转的 IR 束（圆孔径均匀振幅 $A=1$ for $\rho<\rho_0$），合束后在气体喷嘴处形成线极化矢量束：
 
 $$\mathbf{A}(\rho, \phi) = A(\rho) \left[ e^{i\ell_l\phi} \mathbf{e}_l + e^{i\ell_r\phi} \mathbf{e}_r \right]$$
@@ -117,8 +114,7 @@ $$N_S = \frac{1}{4\pi} \iint_C \mathbf{s} \cdot [\partial_x \mathbf{s} \times \p
 
 **核心结论**：通过设计具有分数 OAM 的线极化矢量束驱动 HHG，可以在 EUV 波段产生阿秒 skyrmion 脉冲序列。远场条件下多个相邻谐波在同一空间轮廓内趋于相同拓扑荷（$\ell_{l,r} = 0,1$），构成高质量 skyrmion 极化纹理。中红外（1.2 µm）驱动方案在实验上完全可行。
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 **理论层面**：
 - 非均匀驱动场分布（如高斯包络）对 skyrmion 质量的影响——当前 TSM 模型假设均匀圆孔径
 - 量子路径干涉效应对 skyrmion 时间稳定性的贡献

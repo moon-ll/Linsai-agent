@@ -559,10 +559,10 @@ class KbDistillAutoTests(TestSuite):
         from kb_distill import auto_batch_size
 
         # 7.1 档位边界
-        self.assert_eq(auto_batch_size(347), 20, "积压 347 → 追赶档 20")
-        self.assert_eq(auto_batch_size(301), 20, "积压 301 → 追赶档 20")
-        self.assert_eq(auto_batch_size(300), 10, "积压 300（未超线）→ 消化档 10")
-        self.assert_eq(auto_batch_size(151), 10, "积压 151 → 消化档 10")
+        self.assert_eq(auto_batch_size(347), 30, "积压 347 → 追赶档 30（v7.1.5 提速 50%）")
+        self.assert_eq(auto_batch_size(301), 30, "积压 301 → 追赶档 30")
+        self.assert_eq(auto_batch_size(300), 15, "积压 300（未超线）→ 消化档 15")
+        self.assert_eq(auto_batch_size(151), 15, "积压 151 → 消化档 15")
         self.assert_eq(auto_batch_size(150), 5, "积压 150（未超线）→ 维持档 5")
         self.assert_eq(auto_batch_size(0), 5, "零积压 → 维持档 5")
 

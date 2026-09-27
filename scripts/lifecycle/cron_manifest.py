@@ -109,6 +109,13 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
         "schedule": "50 18 * * *",
         "category": "framework",
         "purpose": "每日 18:50 知识库蒸馏第二档（--auto + kb_linker 补边）",
+    },
+    # v7.1.5: 凌晨 02:50 第三档（追赶档）——承接早高峰前的积压，消化昨
+    # 日漏网与新进料；与 12:50/18:50/周日20:00 形成 4 时段蒸馏节奏。
+    "lc-kb-distill-night": {
+        "schedule": "50 2 * * *",
+        "category": "framework",
+        "purpose": "每日 02:50 知识库蒸馏第三档（--auto，凌晨追赶档）",
         "depends": [],
     },
     # v6.9.70 删除后于 09-02 被重建（sync_engine __main__ 已改为真 sync_all，

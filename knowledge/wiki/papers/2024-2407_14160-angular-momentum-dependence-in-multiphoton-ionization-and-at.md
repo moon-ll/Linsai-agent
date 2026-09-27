@@ -22,8 +22,7 @@ digest_level: "fulltext"
 
 **对林赛研究的直接用途**：在分析HHG、阿秒条纹实验中的电离延迟时，若涉及多部分波混合（如分子电离、椭圆极化驱动），传统τcc模型可能给出错误结果。本文提供的计算框架和查表数据（已公开在 repository）可直接用于修正此类实验中的延迟提取。
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文要回答的核心问题是：**如何在低能区（<10 eV）准确地从RABITT测量中提取Wigner电离时间延迟τW？**
 
 具体而言：
@@ -33,8 +32,7 @@ digest_level: "fulltext"
 
 论文目标：发展一个analytic alternative，给出在任意能量都准确的continuum-continuum correction terms，并正确预测multi-photon photoelectron angular distributions以及τcc的角依赖性。
 
-## 研究背景
-
+## 研究背景（Background）
 **RABITT协议**（Reconstruction of Attosecond Beating by Interference of Two-Photon Transitions）是attosecond物理中表征attosecond脉冲串和测量电离时间延迟的标准方法。测量得到的是两个two-photon电离路径的干涉信号，对应RABITT sideband delay τR。
 
 **核心困难**：τR受dressing field影响，不能直接等于intrinsic one-photon ionization delay (τW)。传统做法是将延迟分解为：
@@ -57,8 +55,7 @@ $$\tau_R \approx \tau_W + \tau_{cc}$$
 
 **研究动机**：建立computationally efficient且physically transparent的RABITT延迟建模方法，适用于weakly correlated molecules，推广到arbitrary orders of interfering pathways。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 实验配置
 - **RABITT setup**：最简单的配置——仅使用相邻的一对奇谐波（Ω13和Ω15）
 - **优势**：
@@ -123,8 +120,7 @@ $$\tau_R \approx \tau_W + \tau_{cc}$$
   - 宽能量范围：与ab initio计算一致
 - 角积分延迟：在low photon energy range尤其需要partial-wave correction
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 ### 局限性
 1. 方法针对**weakly correlated systems**，强关联系统的多体效应未包含
 2. **Higher-order processes**：虽然推广到了(Ω + nω)，但更高阶（n>3）和强场极限（≳ 0.5 TW/cm²）需要time-dependent方法或SFA

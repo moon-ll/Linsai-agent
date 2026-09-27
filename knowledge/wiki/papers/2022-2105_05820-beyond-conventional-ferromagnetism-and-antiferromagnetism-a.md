@@ -88,3 +88,24 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Altermagnetism 自旋群对称性分类（spin Laue 群子格陪集分解：第三类共线磁相的构造与 DFT 验证）
+
+**原理**：超越磁群（实空间与自旋耦合变换）的 spin group 框架 [R1∥R2]（自旋/实空间解耦变换）：共线磁体 spin-only 群为 C∞+¯C2C∞，时间反演给 [¯C2∥T] 使能带满足 ε(s,k)=ε(s,−k)。用同构陪集分解把共线磁体分三类：R_s^I=[E∥G] 铁磁（11 群）、R_s^II=[E∥G]+[C2∥G] Kramers 简并反铁磁（11 群）、R_s^III=[E∥H]+[C2∥G−H] altermagnetic（10 群，由 8 个 Laue 群构造；G=¯1/¯3/m3 不可构造）——H 为同自旋子格 halving 子群，A 为交换子格的实空间旋转。特征为偶数自旋绕数 W=2/4/6（Γ 点闭合面积分），分平面型（2D/3D）与体相型（仅 3D），近 Γ 点用 d/g/i 波晶体谐波展开。劈裂的微观机制是局域电晶体场（非磁相即存在、子格符号相反），非 SOC、非全局磁化。ELK FP-LAPW+LSDA 验证：KRu₄O₈ 三条自旋简并节线+X/Y 点简并解除、RuO₂ 电晶体场劈裂 1 eV 量级、CrSb W=4 体相型劈裂 1.2 eV、La₂CuO₄ 平面型 W=2（推翻'能带自旋简并'常规认知）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 群分类 | 铁磁 R_s^I 11 群；Kramers 反铁磁 R_s^II 11 群；altermagnetic R_s^III 10 群；自旋绕数 W=2/4/6（近 Γ 点偶数，远离 Γ 可更高） | 研究方法·1 分类推导 |
+| DFT 设置 | ELK 全势线性缀加平面波（FP-LAPW）+ LSDA；含/不含 SOC 对照（SOC 为弱效应） | 研究方法·2 DFT 验证计算 |
+| KRu₄O₈ | 体心四方 I4/m；spin Laue 群 2 4/1m = [E∥2/m]+[C2∥C4z][E∥2/m]；三条沿 kz 自旋简并节线 [0,0,kz]/[2,0,kz]/[0,2,kz]；费米面附近劈裂 300 meV（Ru d_xz/d_yz 主导） | 研究方法·2 验证对象 |
+| CrSb | 六角 NiAs 结构 P6₃/mmc；Néel 温度 705 K；spin Laue 群 2 6/2m2m1m；[C2∥C6z] 给 W=4；劈裂高达 1.2 eV（Γ/L1/L2 简并、离开高对称点劈裂） | 研究方法·2 验证对象 |
+| 其它验证 | RuO₂ 电晶体场劈裂 1 eV 量级；La₂CuO₄ spin Laue 群 2 m2m1m、平面型 W=2、altermagnetic 自旋劈裂（与常规认知相反） | 研究方法·2/主要发现3 |
+| 判据要点 | Γ 点所有 R_s^III 群自旋简并；能带对 k 反演不变；全 BZ 共同 k 无关自旋量子化轴；[C2∥Mc] 给 ka–kb 节面、[C2∥Cn,c] 给沿 kc 节线；一维链禁戒（有 [C2∥Ē]/[C2∥t] Kramers 简并） | 主要发现2/研究方法·适用边界 |
+
+**适用边界**：限于点群层面 spin Laue 群（spin space group 平移扩展未完成）；一维严格禁戒、准一维维渡越开放；理论+DFT 工作——劈裂直接实验观测（ARPES/自旋分辨输运）当时未实现；La₂CuO₄ 结论与常规认知相悖需独立验证；RuO₂ 的 altermagnetic 本质后续仍有实验争议（阅读需追踪文献）；未涉及动力学/超快响应计算。
+**代表作**：Šmejkal, Sinova, Jungwirth, arXiv:2105.05820（开山作）；Šmejkal et al., PRX 12, 011028 (2022)（姊妹综述）；关联课题 general-order-parameter-ultrafast-readout-20260727
+*方法卡回补 2026-09-27*

@@ -22,20 +22,17 @@ merged_from: ["wiki/papers/2602.22137.md"]
 
 这篇工作揭示了一个对林赛 PI 方向至关重要的现象：光电离时间延迟并非仅由脉冲能量谱决定，光谱相位的存在会系统性改变阿秒条纹时间延迟，甚至改变延迟符号。这意味着我们在解释 attosecond streaking 实验时，不能假设 transform-limited 脉冲的结果普适——实际光源的光谱相位可能是系统性误差来源。另一方面，光谱相位可作为操控光电离时间的新自由度，为 coherent control of electron dynamics 开辟了新途径。结合我们组在 HHG、阿秒脉冲整形上的积累，这条「光谱相位 → 光电离时间」的链路可能是连接光场整形与电子态操控的关键桥梁。
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文要回答的核心问题是：**光谱相位（spectral phase）是否、以何种机制改变光电离时间延迟？** 具体而言，当 XUV 脉冲的光谱密度保持不变、仅改变其光谱相位（Gaussian / Airy / fifth-order）时，attosecond streaking 测得的时间延迟如何变化？其物理根源是什么？
 
-## 研究背景
-
+## 研究背景（Background）
 光电离是众多阿秒过程的基本步骤，准确确定光电离时间延迟对于理解电离过程中及电离后的电子动力学至关重要，也是描述 HHG、ATI 等过程的基础——这些过程的电子轨迹直接依赖于电子进入连续统的所谓 birth time。
 
 过去数十年超快激光技术的发展使得人们能够研究电子逃逸其绑定势所需的时间（即电离时间延迟）。Attosecond streaking 和 RABBITT 是测量光电离时间延迟的两种主要技术，多数研究指向延迟在数十 attosecond 量级且非零。
 
 在脉冲整形方面，2-color 脉冲、chirp（时间依赖的光谱相位，即 attochirp）等手段已被证明可调控光电离截面在频率空间的平滑性，并在 Cooper minimum 附近产生显著影响。而通过控制三阶光谱相位可获得 Airy 时间脉冲轮廓，HHG 和 ATI 模拟已预测 Airy 激光脉冲的三阶光谱相位会改变电离事件的数量和时间以及复合时间。然而，大多数 attosecond streaking 研究假设 transform-limited 脉冲，上述 HHG/ATI 的预测是否适用于 streaking 测量尚不明确。
 
-## 研究方法
-
+## 研究方法（Methods）
 **理论框架**：求解一维含时薛定谔方程（TDSE），采用偶极近似和长度规范，在 XUV 脉冲电离存在弱 IR 场的情况下：
 
 $$i\frac{\partial}{\partial t}\psi(x,t) = \left[-\frac{1}{2}\frac{\partial^2}{\partial x^2} + V(x) + xE_{XUV}(t) + xE_{IR}(t)\right]\psi(x,t)$$
@@ -98,8 +95,7 @@ Fifth-order 脉冲（$\phi_5 = 5000$ a.u.）→ streaking shift = +1.24 a.u.
 
 光谱相位引入脉冲包络的时间非对称性，这种非对称性与光谱密度（功率谱）的完整结构共同决定了 streaking shift。光脉冲的光谱信息（不仅是能量内容）影响电离时间。
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 1. **三维真实原子势**：当前工作基于一维模型，需推广至真实三维原子势（如 Ne、Ar 等）以验证结论的普适性。
 2. **光谱相位依赖的微观机制**：虽然 temporal asymmetry 与 streaking shift 的关联已被建立，但具体微观机制（如电离路径干涉、激发态参与）需进一步从量子力学层面阐明。
 3. **RABBITT 场景下的验证**：本工作聚焦 attosecond streaking，RABBITT 方案是否呈现类似的光谱相位敏感性值得研究。

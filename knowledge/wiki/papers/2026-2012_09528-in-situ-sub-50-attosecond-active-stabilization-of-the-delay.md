@@ -24,8 +24,7 @@ merged_from: ["wiki/papers/2012.09528.md"]
 
 对我们组的意义：阿秒条纹实验（attosecond streaking）和RABBIT测量都依赖稳定的IR-XUV延时，LIZARD可以直接移植到我们的 HHG + TOF 平台上，且无需改动主体光路。它的另一个优势是能覆盖数小时的长时间稳定扫描，这对于需要高统计精度的好奇点测量（如光电子发射延时、量子几何效应）至关重要。
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何在不使用辅助连续波激光器或额外光学元件的条件下，对 attosecond pump-probe 实验中的 IR-XUV 延时进行原位（in situ）主动稳定，并在数米光程差、长达数小时的时间尺度上实现亚 50 attosecond（sub-50 as）延时稳定性？
 
 具体目标：
@@ -33,8 +32,7 @@ merged_from: ["wiki/papers/2012.09528.md"]
 - 使延时稳定性的空间均匀性（uniform noise sensitivity）覆盖任意 set-point
 - 兼容现有 attosecond beamline，无需大规模改造光路
 
-## 研究背景
-
+## 研究背景（Background）
 Attosecond pump-probe 实验的精度要求对应于光程差的纳米级稳定：3 nm 光程差 ≈ 10 as 延时分辨率。然而实际面临多重挑战：
 
 **技术难点**：
@@ -49,8 +47,7 @@ Attosecond pump-probe 实验的精度要求对应于光程差的纳米级稳定�
 
 **研究动机**：实际需求包括 coincidence spectroscopy（需要数小时累积时间）、固体光电子发射实验、以及 future high-repetition-rate laser facilities（如 ATTOLab）。被动热控制和机械去耦不足以应对这些场景，必须有主动稳定系统。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 实验平台
 - **光源**：Ti:Sapphire CPA 激光器，23 fs 脉冲，能量 2 mJ，重复率 **10 kHz**
 - **HHG 介质**：连续 Ar 气体喷束
@@ -142,8 +139,7 @@ IR 和 XUV 同时聚焦到 TOF-MBES 的灵敏区域。在激光修饰的电离�
 | 所用边带相位差 | **0.46 π rad** |
 | 校正精度提升因子（ΔΦ 测量） | **~8×** |
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 ### 当前方法的局限性
 
 1. **依赖电子能谱仪**：LIZARD 需要 TOF-MBES 或类似设备。对于没有电子能谱仪的 beamline，需要额外部署（论文提到可使用简化版本：仅收集两个飞行时间窗口）

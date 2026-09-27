@@ -22,8 +22,7 @@ merged_from: ["wiki/papers/2410.19655.md"]
 
 这篇工作是我们理解 R赛（RABBITT）技术中偏振自由度价值的系统性理论基石。传统 RABBITT 实验多采用共线线偏振几何（XUV 和 IR 平行线偏振），忽略了偏振与传播方向的可独立调控性。作者证明：不同偏振组合在角分辨信号中引入了截然不同的对称性结构，从而可以选择性增强或压制特定电离通道的贡献。对我们组的 HHG 阿秒实验而言，这一理论框架直接指导了如何通过调控 HHG 偏振（利用薄晶体相位匹配或旋光器）来设计更高信息量的 RABBITT 测量——尤其是当目标涉及具有混合字称（parity）通道的分子体系或需要分离重叠共振时。
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文要回答的核心问题是：**XUV 和 IR 场分量在不同偏振组合（线偏、圆偏）及不同传播方向（平行、正交）下，RABBITT 光电子角分布（PAD）如何响应 IR 延迟，进而能否利用这种几何自由度选择性操控/增强特定电离通道的贡献？**
 
 具体分解为：
@@ -32,8 +31,7 @@ merged_from: ["wiki/papers/2410.19655.md"]
 - 通道选择性和圆形磁二色性（circular magnetic dichroism）能否通过偏振几何实现？
 - 氦样系统（单 s 壳电离）与氖多通道体系在上述问题上的行为差异是什么？
 
-## 研究背景
-
+## 研究背景（Background）
 RABBITT（Reconstruction of Attosecond Beating By Interference of Two-photon Transitions）方案自 1996 年 Véniard 等人提出以来，逐步成为阿秒时间尺度光电子动力学测量的核心手段。其物理图像是：XUV 谐波将电子电离到连续谱主峰（mainline），随后电子通过吸收或发射一个 IR 光子跃迁到旁带（sideband），两条路径的干涉产生以双 IR 频率 2ω 振荡的 RABBITT 信号。
 
 早期 RABBITT 实验以角度积分测量为主（Paul et al. 2001, Mairesse et al. 2003），理论框架也相应围绕积分概率展开（Dahlström et al. 2012, Kheifets & Bray 2021）。然而：
@@ -44,8 +42,7 @@ RABBITT（Reconstruction of Attosecond Beating By Interference of Two-photon Tra
 
 作者在 Introduction 中明确指出了这一系统性研究的必要性，并特别强调：对某些偏振和传播方向组合，RABBITT 振荡可能**仅在角分辨参数中**出现，即使对于传统的奇次 XUV 分量相差 2ω 的常规方案也是如此。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 理论框架
 
 论文同时采用两种互补的理论方法，以相互验证并确保结果的可靠性：
@@ -142,8 +139,7 @@ $$E(t) = \Re \left\{ \sum_{N\Lambda\lambda} E^xuv_c \Lambda \epsilon_{\Lambda} e
 
 在 (d) 几何中，IR 和 XUV 同 helicity 时，吸收路径导致 L=2，发射路径导致 L=0,1,2；反 helicity 时情况相反。作者发现：对于任何靶体系，**四阶项（fourth-rank terms）在二色性信号中严格对消**——这有重要的实验意义，因为提取高阶各向异性参数通常比二阶困难得多。但同时指出：在光滑连续区（本文数值计算所选区域），上下通道概率差异很小，二色性不显著；**需要在有尖锐光谱特征（特别是自电离共振）的体系中才能观察到显著的圆形磁二色性**。
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 ### 局限性
 
 1. **连续谱处理**：数值计算在"无结构连续区"（structureless continuum）进行，用于氖的价壳层电离，所得结论不直接适用于靠近电离阈或存在共振结构的能量区域。

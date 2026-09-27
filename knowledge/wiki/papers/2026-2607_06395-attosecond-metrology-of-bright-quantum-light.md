@@ -28,8 +28,7 @@ merged_from: ["wiki/papers/2607.06395.md"]
 
 3. **理论接口**：该工作建立了一套完整的量子光学阿秒条纹形式体系（QOST），将 phase-space distribution (Husimi Q 函数) 直接与实验可观测的 streaking trace variance 联系起来，具有较强的理论预言能力。
 
-## 研究问题
-
+## 研究问题（Research Question）
 传统阿秒条纹技术（attosecond streaking）是测量光场超快振荡的标准方法，但其理论描述局限于**经典电磁场**，忽略了光的量子本质。量子光学中，光的量子本质编码在**场的量子涨落与关联**中，尤其是压缩态（squeezed states）在某些 field quadrature 上的涨落可以低于 shot noise limit（SNL）。然而，现有的压缩光认证方法面临根本困难：
 
 - **同轴 homodyne detection** 在亮场强度下因 signal-reference scaling 问题而失效
@@ -38,8 +37,7 @@ merged_from: ["wiki/papers/2607.06395.md"]
 
 核心问题：**能否利用阿秒条纹技术测量亮量子光的量子涨落，并在亚光学周期时间尺度上直接认证量子压缩？**
 
-## 研究背景
-
+## 研究背景（Background）
 ### 阿秒条纹技术的经典理论
 
 阿秒条纹技术的核心流程：XUV attosecond burst 电离产生光电子，该电子在 IR 场（streaking field）中被加速，通过测量光电子动量分布可反推 XUV 脉冲特性及 IR 场信息。经典描述下，streaking trace 为 $S_\alpha(p,\tau) = |M_\alpha(p,\tau)|^2$，其中 streaking amplitude $M_\alpha(p,\tau)$ 包含 Volkov phase 和 transition dipole matrix element。
@@ -55,8 +53,7 @@ merged_from: ["wiki/papers/2607.06395.md"]
 
 近年 bright squeezed vacuum 光源的发展（基于光学参量放大等机制）已能在实验中产生高强度量子光，并用于驱动 HHG 等强场过程。然而，量子态层析（quantum state tomography）在亮场区域的失效使得压缩特性认证成为悬而未决的问题。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 理论框架：量子光学阿秒条纹形式体系（QOST）
 
 作者将传统的半经典 streaking 框架推广为全量子理论：
@@ -118,8 +115,7 @@ BSV 场的 streaking trace 显示：
 - **shot-to-shot 数据**中保留了量子涨落信息，无需 ensemble average
 - 提供了**超越 $g^{(2)}(0)$ 的明确量子压缩认证方法**
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 ### 实验验证的挑战
 - bright squeezed vacuum 源的时域特性（与 5 fs IR 脉冲的同步）
 - 高重复率下的统计采样以获得足够的 variance 分布

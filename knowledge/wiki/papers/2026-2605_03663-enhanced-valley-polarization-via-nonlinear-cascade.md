@@ -22,20 +22,17 @@ merged_from: ["wiki/papers/2605.03663.md"]
 
 这篇工作对我们研究强场超快动力学具有重要启示。传统 valleytronics 研究主要关注能带边缘的线性光学响应，而该工作首次在 real intermediate state 条件下展示了向高能导带（CB+2）的非线性级联跃迁可以产生约 3 倍增强的谷极化。更重要的是，作者将量子几何（quantum geometry）——Berry 曲率和量子度量——从线性 regime 扩展到双重共振非线性 regime，建立了 selection rules 与能带轨道角动量（OAM）纹理之间的直接联系。这对林赛小组的 HHG、阿秒驱动强场研究有直接指导意义：量子几何选择规则在强场高阶谐波产生过程中可能扮演类似角色，特别是在交变磁、莫尔超晶格等具有丰富量子几何结构的系统中。
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何通过非线性光学级联跃迁突破传统能带边缘 valley 极化的能量限制，利用高能导带（CB+2）的量子几何特性实现增强的谷极化，并建立适用于强场 regime 的量子几何选择规则理论框架？
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络**：Valleytronics 领域起源于利用二维材料（特别是 TMDCs）中 K/K' 谷作为信息载体。早期工作确立了圆偏振光在能带边缘实现谷选择性的机制——这源于六方晶格反转对称性破缺导致的轨道角动量（OAM）和 Berry 曲率纹理差异。
 
 **前人工作与局限**：传统 valley 极化方案（偏振工程、温度控制、应变修饰、莫尔超晶格等）均局限在能带边缘能量范围。非线性光学协议虽已用于探测 excitonic 暗态、Berry 曲率等，但主要依赖 virtual intermediate state 的带边跃迁，尚未触及 multiple real bound states 的量子几何级联效应。
 
 **研究动机**：CB+2 导带（约 2 倍带边能量）在 TMDCs 光电特性、second-harmonic generation 量子干涉、高阶激子/三子态形成中均有关键作用。该 ladder-type 三能级系统（VB→CB→CB+2）提供了利用多重真实态量子几何特性的机会，但此前缺乏系统性实验验证和理论框架。
 
-## 研究方法
-
+## 研究方法（Methods）
 **材料体系**：2H-MoTe₂ 单层（虽测量在 bulk cleaved 样品上进行，但 XUV 光电子非弹性平均自由程短，仅探测最顶层原子面）
 
 **实验技术**：
@@ -94,8 +91,7 @@ LAPE 对 CB+ℏω 位置的 trARPES 信号有贡献（添加不依赖 helicity �
 - 量子几何选择规则可从线性 regime 扩展至非线性 regime 和高能带
 - CB+2 valley polarization 增强根源于多重能带 OAM 纹理的协同效应
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 **实验方向**：
 - 将该非线性级联机制推广至其他 TMDC 材料（MoS₂、WS₂等），验证普适性
 - 利用更强场强（强场 regime）探索 HHG 过程中的量子几何效应

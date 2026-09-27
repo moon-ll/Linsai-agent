@@ -20,20 +20,17 @@ digest_level: "fulltext"
 
 这篇工作对我们理解阿秒条纹技术的本质具有重要意义。文章澄清了一个关键问题：条纹相位（streaking phase）中包含的时间信息并非简单地对应于 Eisenbud-Wigner-Smith（EWS）时间延迟——IR 探测场对发射过程的修改（入口通道的初始态依赖畸变 + 出口通道的 Coulomb-IR 耦合）会显著扭曲待提取的谱相位。对于我们的 HHG 和阿秒研究，这意味着在解释条纹实验数据时，必须区分"真实散射时间延迟"与"Coulomb-IR 耦合诱发的运动学相移"。文章证明出口通道的 Coulomb-IR 耦合可以用经典轨迹 Monte Carlo（CTMC）精确描述，而入口通道的初始态依赖效应则必须通过求解完整含时薛定谔方程获得。这一结论直接支持我们在交变磁、莫尔体系中研究量子几何效应的思路——短程势（endohedral C₆₀、量子几何结构）对应的 EWS 时间延迟在单阿秒精度上可达。
 
-## 研究问题
-
+## 研究问题（Research Question）
 Attosecond streaking 能否在单阿秒精度上直接提取 Eisenbud-Wigner-Smith（EWS）时间延迟矩阵中的谱相位信息？具体而言：（1）streaking 相位中包含的时间信息如何在物理上解读；（2）IR 探测场在入口通道（初始态畸变）和出口通道（Coulomb-IR 耦合）对发射过程的影响如何区分和消除；（3）对于 Coulomb 势和短程势，EWS 时间延迟的可提取性有何本质差异。
 
-## 研究背景
-
+## 研究背景（Background）
 Attosecond streaking 是阿秒科学中最引人注目的应用之一，基于 pump-probe 构型：极紫外（XUV）脉冲（几百阿秒）作为泵浦，近红外（NIR）少周期脉冲作为探针。电子在 IR 场存在下被电离，最终动量取决于发射时刻的矢量势，从而将时间信息映射到能量轴。
 
 **学术脉络：** Hentschel et al. (2001) 和 Drescher et al. (2002) 首次实现原理验证；Goulielmakis et al. (2004) 测量了 IR 光波的时变电场；Cavalieri et al. (2007) 测量了钨表面芯能级相对导带态的延迟；Schultze et al. (2010) 从 Ne 的 2s 和 2p 壳层提取了约 21 as 的时间延迟——这是首次在原子尺度上观测到如此小的时间差。但先前的理论模型（Zhang & Thumm 2010, Kheifets & Ivanov 2010）虽能定性地重现 2p 相对 2s 的延迟，却比实验值小 3 倍以上。
 
 **研究动机：** 当时间分辨率推进到几十阿秒（相当于 H 原子基态电子运动 0.5 Å 所需时间）时，面临根本性概念问题：在时域可提取哪些在频域无法获得的信息？尤其是，streaking 相位究竟对应散射理论中的哪类时间概念？
 
-## 研究方法
-
+## 研究方法（Methods）
 **理论框架：** 求解三维含时薛定谔方程（TDSE）：
 $$i\partial_t\Psi(\mathbf{r},t)=\left[-\frac{\nabla^2}{2}+V(\mathbf{r})+\mathbf{r}\cdot(\mathbf{F}_{XUV}(t)+\mathbf{F}_{IR}(t))\right]\Psi(\mathbf{r},t)$$
 
@@ -86,8 +83,7 @@ $$\mathbf{p}_f(\tau)\approx\mathbf{p}_0-\alpha\cdot\mathbf{A}_{IR}(\tau+t_S)$$
 
 对于 He⁺(n=2) 的计算结果：80 eV 的 2p 电子相对 55 eV 的 2s 电子延迟 $\Delta t_S\approx 20$ as，与 Schultze et al. (2010) 的 Ne 实验观测值一致。文章同时指出这一一致可能是巧合，因为 Ne 的电子结构远比氢-like He⁺ 复杂。
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 1. **多电子关联效应：** 本工作在一电子（独立粒子）框架下进行；真实原子中电子-电子关联如何修正 EWS 时间延迟矩阵尚不清楚。
 
 2. **Coulomb 势下 EWS 时间延迟的提取：** 标准 EWS 理论适用于短程势，长程 Coulomb 相互作用的处理需要特殊处理。如何从 Coulomb 体系的条纹数据中剥离出真实的散射相位信息仍待解决。

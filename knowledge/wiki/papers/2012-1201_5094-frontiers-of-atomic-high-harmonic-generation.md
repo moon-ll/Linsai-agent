@@ -20,8 +20,7 @@ digest_level: "fulltext"
 
 这篇 2012 年的 HHG 综述是强场超快光学领域的基础性文献，对我们组的阿秒/keV 光源研究方向有重要参考价值。论文系统梳理了 HHG 从发现到 2012 年的理论框架（Lewenstein 模型、三步模型、CC 跃迁）与实验进展，并明确指出了迈向 keV 硬 X 射线和 zeptosecond 脉冲的两大核心障碍——相位匹配和相对论漂移。对我们正在推进的 HHG 驱动的交变磁/莫尔体系研究，这些理论工具和相位匹配概念可以直接用于分析量子几何效应驱动的高次谐波过程。
 
-## 研究问题
-
+## 研究问题（Research Question）
 **核心问题**：如何将 HHG 产生的光子能量从当前的几百 eV 提升至 keV 量级，同时将脉冲宽度从 attosecond 压缩至 zeptosecond（10⁻²¹ s）量级？
 
 具体而言：
@@ -29,8 +28,7 @@ digest_level: "fulltext"
 - CC（continuum-continuum）跃迁与 CB（continuum-bound）跃迁的相位匹配行为有何本质差异？
 - 如何通过整形驱动场来操控 HHG 过程？
 
-## 研究背景
-
+## 研究背景（Background）
 ### 学术脉络
 
 HHG 于 **1987 年** 发现（McPherson et al., 1987; Ferray et al., 1988）：稀有气体在强激光照射下发射光子能量为激光频率奇数倍的高次谐波，且发射谱呈现"平台"结构——在截断点之前光谱强度几乎不下降，而非传统微扰非线性光学中的指数衰减。
@@ -53,8 +51,7 @@ HHG 之所以重要：
 - **技术层面**：可产生极短相干光脉冲， photon energy 可达 **keV**（Seres et al., 2006），有望成为未来 X 射线技术的光源
 - HHG 打开了 **attoscience** 的大门（Krausz and Ivanov, 2009），因为谐波带宽足够大，可产生 attosecond（10⁻¹⁸ s）量级的光脉冲
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 理论方法
 
 **1. Lewenstein 模型（强场近似 SFA）**
@@ -150,8 +147,7 @@ $$x = v_\perp \cdot \frac{2\pi}{\omega_L} = 30 \text{ a.u.}$$
 | BSI 场强 | $E_{BSI} = I_p^2 / 4Z$ |
 | Keldysh 参数 | $\gamma = \sqrt{I_p / (2U_p)}$ |
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 ### 当前局限
 
 1. **转换效率极低**：HHG 的quantum spreading 导致产额损失约 10³ 倍，是实用化的主要瓶颈

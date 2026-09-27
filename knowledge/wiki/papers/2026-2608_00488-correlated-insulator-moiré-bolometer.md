@@ -22,8 +22,7 @@ merged_from: ["wiki/papers/2608.00488.md"]
 
 这篇工作给"用光调控莫尔关联态"提供了一个**弱场、低能量**版本的可控开关范例——过去我们总以为要把 Mott/电荷转移绝缘体打穿到金属态，需要 fs–eV 量级的强光泵浦（VO₂、1T-TaS₂、Ni 链等），而 Elesin 等人证明：在 MATBG ν=2 的关联绝缘相（CI）里，能量与平带带宽可比拟（≤ 几个 meV）的远红外/mm 波光子（85–2140 μm，对应 1.4–3.5 meV、0.14–3.5 THz）就能把电子气加热、把 CI gap 关上。**对我们组（强场超快）的意义**有三：(i) 它把"光驱动相变"的阈值从 eV 拉低到 meV，提示莫尔平带中**集体模**（IVC 序参量）的软化本身就是一种强非线性低能响应器，是天然的低能阿秒–强场实验靶；(ii) 文中提出"辐射驱动激发局限在平带内 + 时域监测光致电阻"可以**直接读取关联序参量的本征恢复时间**，这恰好是我们想用阿秒瞬态吸收/反射去做的"集体模动力学"；(iii) 5–8 T 磁场下仍工作、而超导 bolometer 不能用，意味着 MATBG CI 可以替代 NbN/TES 做**强场–低温–高磁场兼容**的单光子/弱相干探测平台——而强场实验中磁体内部恰恰是最难放探测器的位置。
 
-## 研究问题
-
+## 研究问题（Research Question）
 **核心问题**：能否用**弱、远红外/THz 长波**光子（光强仅相当于皮瓦到纳瓦量级），在不引发结构相变的前提下，关闭魔角双层石墨烯（MATBG）在 ν=2 半填充处的**关联绝缘（CI）gap**，从而获得一个巨大的光子—电阻响应？
 
 具体子目标：
@@ -31,8 +30,7 @@ merged_from: ["wiki/papers/2608.00488.md"]
 2. 表征该响应的**光谱带宽、温度、磁场、功率**依赖，建立与超导 hot-electron bolometer 的"对偶"图像。
 3. 给出可作为测辐射热计（bolometer）的关键性能指标——内禀电压响应率（V/W）、饱和功率、外禀响应率、RC 限制的响应时间。
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络**：测辐射热效应在低维体系中被反复重新定义。传统半导体靠光子打 bandgap 产生自由载流子；金属里光子加热电子气对电阻的影响通常可以忽略（费米能、热容都大）；降低维度后量子点共振、热载流子、热电效应等被放大，但仍都是**单粒子**图像。例外情形包括：
 - 超净低维导体在 hydrodynamic regime 中，光致加热引起 ballistic→viscous 转变（Kravtsov et al., *Nat. Nanotechnol.* 20, 51–56, 2025）。
 - 等离激元（graphene plasmons）选择性增强特定频段吸收（Bandurin et al., *Nat. Commun.* 9, 5392, 2018）。
@@ -43,8 +41,7 @@ merged_from: ["wiki/papers/2608.00488.md"]
 
 **关键空白**：莫尔材料的 optoelectronics 多停留在**单粒子**层面（photocurrent probe of quantum geometry, Krishna Kumar et al., *Nat. Mater.* 24, 1034–1041, 2025；mid-IR photoresponse, Deng et al., *Nat. Photonics* 14, 549–553, 2020；moiré quantum geometry IR sensing, Ma et al., *Nature* 604, 266–272, 2022；single-photon via NDC, Nowakowski et al., *Science* 389, 644–649, 2025）。MATBG 单光子探测（Di Battista et al., *Sci. Adv.* 10, eadp3725, 2024）也依赖超导态。本工作填补"用 CI 本身做 bolometer"的空白。
 
-## 研究方法
-
+## 研究方法（Methods）
 **材料与器件**：MATBG 样品由 AFM 切割、两片 hBN 夹封（standard dry-transfer），额外石墨层做接触、底部石墨做 local back gate；整体释放到无掺杂 Si/SiO₂ 上抑制 THz 反射。器件为**多端 FET**（源 S、漏 D、电压探针），几何上集成 bow-tie 天线（线偏振）。
 
 **低温与磁场环境**：Quantum Design OptiCool magneto-optical cryostat，基温 **T₀ = 1.7 K**。

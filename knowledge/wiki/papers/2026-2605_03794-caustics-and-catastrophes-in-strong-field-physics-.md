@@ -22,8 +22,7 @@ merged_from: ["wiki/papers/2605.03794.md"]
 
 这篇论文建立了一个严格的数学框架——Picard-Lefschetz理论——来解决强场物理中半经典轨迹分析的长期困境。在复杂多色激光场驱动HHG时，传统鞍点近似在焦散（caustic）处失效，无法判断哪些静止点对应物理轨迹。我自己在做交变磁莫尔体系强场驱动HHG时也遇到过类似问题：多轨道干涉、无法区分short/long trajectory。Picard-Lefschetz方法通过复平面等值线变形给出明确判定准则，这是从数学上根本解决了强场物理的路径选择问题。
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文要回答的核心问题是：**如何在任意复杂激光驱动场下，用严格数学方法从高度振荡积分中提取物理鞍点贡献，建立起半经典电子轨迹与量子力学描述之间无歧义的对应关系。**
 
 具体拆解为三个子问题：
@@ -31,16 +30,14 @@ merged_from: ["wiki/papers/2605.03794.md"]
 2. 多色激光场（如ω-3ω colour switchover）中量子轨迹如何分类判定？
 3. "tunnelling without a barrier"——场为零时依然发生隧穿——这一反直觉现象如何解释？
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络：** 强场物理经历三阶段发展。1970年代Keldysh建立非微扰电离理论（KFR理论），随后PPT理论（Peremolov-Popov-Terentiev）和ADK解析电离率相继提出。1993年Corkum提出HHG三步模型（隧穿电离-传播-复合），将半经典图像与量子描述桥接。SFA（强场近似）框架将原子响应表达为对相互作用时间的振荡积分，鞍点法自然将积分分解为对应半经典轨道的贡献——类似Feynman路径积分形式。
 
 **前人工作局限：** 传统方法依赖启发式规则判断哪些静止点对应物理轨迹。对单色线偏振激光这些规则well-established（short/long trajectory分类）。但对于复杂驱动场（如双色、多色、任意波形整形），这些规则完全失效。焦散处多条轨迹合并，数学描述在 stationary points coalesce 时崩溃。
 
 **研究动机：** 实验上已能产生任意复杂驱动场（多色组合、相对相位扫描、偏振态工程），但理论理解严重滞后。焦散在HHG谱中产生显著增强特征（如HHG截止处的fold catastrophe、colour switchover中的cusp catastrophe、双色HHG中观察到的swallowtail catastrophe），传统框架无法解释。Picard-Lefschetz理论能给出严格等值线变形规则，在复平面中追踪积分贡献来源。
 
-## 研究方法
-
+## 研究方法（Methods）
 **核心数学框架：** Picard-Lefschetz理论通过将积分轮廓变形到复平面，利用"downwards flow"（最速下降流）将每个临界点关联到其收敛域（thimble）。关键定理：积分值等于各thimble贡献的加权求和，权重由相对Lefschetz数决定。
 
 **数值实现：**
@@ -85,8 +82,7 @@ merged_from: ["wiki/papers/2605.03794.md"]
 - HHG截止：ωqmax = Ip + 3.17Up
 - Ponderomotive能量：Up = E₀²/(4ω²)
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 **核心局限：**
 1. **SFA的固有近似：** 未考虑传播中电子与原子势的相互作用（虽然对某些orbit在core附近影响显著）
 2. **单电子近似：** 未处理多电子关联效应

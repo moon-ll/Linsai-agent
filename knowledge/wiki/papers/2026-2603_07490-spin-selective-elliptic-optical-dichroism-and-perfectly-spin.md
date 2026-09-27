@@ -22,8 +22,7 @@ merged_from: ["wiki/papers/2603.07490.md"]
 
 这篇工作把 *d*-波交替磁体（altermagnet）从"被动能带材料"提升为"主动光学自旋电子学平台"：通过把椭圆度（ellipticity *ϑ*）当作自旋通道选择器，把椭圆光二向色性（elliptic dichroism）与 jerk current 串联起来，给我呈现了一条 *完全光子驱动的、无需磁场或自旋轨道耦合的自旋极化电流* 路线。对我们组而言，最关键的洞察不是"又一个磁体"而是 ——**量子度量 g_{μν}(k) 与 Berry 曲率 Ω(k) 不仅决定了光学吸收，也决定了 *j* ∝ *E*³ 的非线性光电流**，即"量子几何量"统一层化了光的线性吸收与三阶电荷流响应。这意味着同一个 δ 函数选律（同时制约着椭圆光二向色性与 jerk 电流）可以成为我们 HHG/阿秒研究中谱滤波、阿秒电流生成的素材库。从应用角度，*绝缘的 d-波交替磁体* 由于 inversion 屏蔽了所有二阶响应（injection/shift），jerk 上升为 *leading-order*——这与我们在 Mott/charge-order 绝缘体看到的"high-harmonic 在 gap 边缘增强"机制高度同构。结合我们组正在做的一般-band-touching/d-wave 几何工程，把这篇工作视为"光-自旋界面"的指南针：自旋通道来自 C₄zT 动量-自旋锁，能流密度由量子几何大小（quantum geometry）控制。
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文聚焦的核心问题有三：
 
 1. **d-波交替磁体的低能描述**：C₄zT 对称下 spin-split 能带能否用一对耦合的各向异性 Dirac 锥（X 与 Y 点）来描写？
@@ -32,8 +31,7 @@ merged_from: ["wiki/papers/2603.07490.md"]
 
 作者给出的中心论点是肯定的，并通过 *g(k;ϑ) = g_xx cos²ϑ + g_yy sin²ϑ + Ω_xy sinϑ cosϑ* 公式将椭圆光二向色性与 jerk 电流都用同一组量子几何量表达，建立了"自旋选择 = 几何投影"的统一图像。
 
-## 研究背景
-
+## 研究背景（Background）
 - **Alternmagnets 的范式提出**：Šmejkal/Sinova/Jungwirth 2022（Phys. Rev. X 12, 031042 及 040501）确立"共线反铁磁体但破缺时间反演"的第三类磁体。Naka et al. (Nat. Commun. 10, 4305, 2019；Phys. Rev. B 103, 125114, 2021) 与 Šmejkal et al. (Phys. Rev. Lett. 126, 127701, 2021) 演示了 *d*-波 alternmagnet 中的电场驱动自旋流（spin splitter）。Bose et al. (Nature Electronics 5, 267, 2022) 在 RuO₂ 中观测到 tilted spin current。
 - **d-波 alternmagnet 关键对称性**：spin-split 关系受 C₄zT = (4-fold rotation) ∘ (time reversal) 保护 —— 90° 动量旋转将自旋翻转。文献 [9]（Fu et al., arXiv:2507.22474）给出的四方格子 Lieb 衍生模型已经通过 DFT 验证，Ezawa（Appl. Phys. Express 19, 030101, 2026；Phys. Rev. B 111, L201405, 2025；112, 045302, 2025；112, 155308, 2025）把 *p/f/g/i* 等多极交替磁体与量子几何统一语言连接起来。
 - **Circular → elliptic dichroism 的演化**：W. Yao/Xiao/Niu (Phys. Rev. B 77, 235406, 2008)、Xiao et al. (Phys. Rev. Lett. 108, 196802, 2012)、Ezawa (Phys. Rev. B 86, 161407(R), 2012; 89, 195413, 2014) 在 honeycomb 与拓扑晶体绝缘体表面确立了 *用椭圆偏振光实现谷选择的* 椭圆光二向色性公式。本工作就是这条思路在 *d*-波 alternmagnet 的再定式。
@@ -41,8 +39,7 @@ merged_from: ["wiki/papers/2603.07490.md"]
 - **三阶 jerk current**：Fregoso, Muniz, Sipe (Phys. Rev. Lett. 121, 176604, 2018; Phys. Rev. B 100, 064301, 2019) 引入 jerk current（*j* ∝ *E*³），Ezawa (Phys. Rev. B 112, 155308, 2025) 将高阶 BPE 与量子几何结合（之前仅限线偏振）。本文是 *首次把 jerk current 推广到椭圆偏振*。
 - **量子几何形式**：Bleu/Solnyshkov/Malpuech (Phys. Rev. B 97, 195422, 2018)、Matsuura & Ryu (Phys. Rev. B 82, 245113, 2010)、Chen (J. Phys. Cond. Matt. 37, 025605, 2025)、Onishi & Fu (Phys. Rev. X 14, 011052, 2024) 等给出 *g_μν = ±(1/4) ∂_μ n · ∂_ν n* 和 *Ω_xy = ∓(1/2) n · (∂_{k_x} n × ∂_{k_y} n)* 的实空间/动量空间表达。
 
-## 研究方法
-
+## 研究方法（Methods）
 1. **四带紧束缚模型**：四方格子 Lieb-derived Hamiltonian（Eq. 1）：
    *H(k_x, k_y) = A (cos a k_x + cos a k_y) τ_0 σ_0 + B (cos a k_x − cos a k_y) τ_z σ_0 + t cos(a k_x/2) cos(a k_y/2) τ_x σ_0 + λ sin(a k_x/2) sin(a k_y/2) τ_y σ_z + C (cos a k_x − cos a k_y) τ_0 σ_z + (u + D (cos a k_x + cos a k_y)) τ_z σ_z*。参数意义：*A*、*B* = 各向同/异向次近邻跳跃；*t*、*λ* = 最近邻普通/自旋依赖跳跃；*C*、*D* = 次近邻普通/自旋依赖跳跃；*u* ∝ 自旋序。设定 *t* > 0，*λ* > 0。
 2. **C₄zT 对称性显式实现**：C₄zT H(k_x, k_y) C₄zT⁻¹ = H(−k_y, k_x)，其中 *C₄zT = (i/√2)(σ_y − σ_x) τ_x K*。

@@ -17,12 +17,10 @@ digest_level: "fulltext"
 
 这是一篇工程性很强的仪器论文，清华周树云组与复旦团队合作，解决了 HHG-Probe TrARPES 实用化中的两个关键瓶颈：束斑尺寸（57 μm×90 μm）和偏振选择性。核心贡献不在物理发现，而在于把一个"能做"的技术路线打磨到"好用"——gas cell 稳定性（RMS 5%）显著优于 capillary（20%），用 knife-edge scan 在 UHV 中实测束斑，通过 R2 pitch rotation 校准建立系统方法论。双层石墨烯演示了 140 fs 时间分辨率，分辨出 90 fs（光学声子）和 1800 fs（声学声子）两个弛豫通道。这套系统与 2 μm MIR pump 耦合后，为 Floquet 工程和 TMDCs 谷选择激发提供了实验接口。对林赛 PI 而言，HHG 偏振选择性是直接可用的工具——通过切换 s-pol./p-pol. 可以选择性增强特定轨道的贡献，这对于研究 Moiré 系统中的隐藏序（hidden orders）是一个额外的表征维度。
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何实现一个兼具高光子通量（>10¹¹ ph/s）、亚百微米束斑（<100 μm）、能量分辨率优于 80 meV、且具备偏振选择性的 HHG probe 光源，用于 TrARPES 测量——以覆盖石墨烯 conical dispersion、TMDCs momentum valleys 等需要大动量范围的量子材料体系。
 
-## 研究背景
-
+## 研究背景（Background）
 **TrARPES 技术演进**：TrARPES 是捕捉量子材料超快动力学的主流实验技术，过去二十年经历了快速发展，从单纯的动力学测量逐步扩展到利用强泵浦光作为控制手柄来调控瞬态电子结构或诱导相变。仪器规格中泵浦决定光与材料的激发耦合方式，探头光束则决定可探测的材料类型及能量/动量范围。
 
 **现有探头光源的局限**：
@@ -34,8 +32,7 @@ digest_level: "fulltext"
 1. **束斑尺寸优化**：需小于 100 μm 才能扩展到小样品研究
 2. **偏振选择性控制**：不同偏振光可选择性增强具有不同轨道贡献和对称性的能带（由偶极矩阵元决定），这对研究轨道伪自旋和 Berry  curvature 至关重要
 
-## 研究方法
-
+## 研究方法（Methods）
 **激光系统**：10 kHz Ti:Sapphire 放大器，800 nm，脉冲能量 1.4 mJ，脉宽 35 fs
 
 **HHG 生成方案（对比两种）**：
@@ -99,8 +96,7 @@ digest_level: "fulltext"
    - 偏振选择性
    - 10 kHz / 1.4 mJ 放大器激光器为 MIR pump 和 Floquet 工程提供充足脉冲能量
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 1. **技术扩展**：
    - 将亚百微米束斑 HHG probe 应用于 exfoliated graphene flakes、TMDCs 单层及 Moiré 异质结构
    - 进一步压缩束斑（如 <30 μm）的极限探索

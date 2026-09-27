@@ -26,8 +26,7 @@ digest_level: "fulltext"
 
 第三层是**应用前哨**：他们明确指出当 φ_max → 90° 时，体系接近"spin switching 阈值"，并且把这种 large-angle magnon self-interaction 称为 ultrafast switching of antiferromagnetic orders 的 precursor。这与我对交变磁（altermagnet）中强场驱动自旋翻转的兴趣直接对接——可以问一个对称性问题：反铁磁/交变磁/铁磁三种有序下，磁振子的非线性势能各向异性如何反映点群对称性？
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文要回答的核心问题是：**当反铁磁体中的磁振子被驱动到远离平衡的大偏转角时，磁振子非线性响应如何从微扰（perturbative）过渡到非微扰（non-perturbative）？** 具体包括三个子问题：
 
 1. **标度律的破坏**：在强驱动下，原本预言的 n 阶磁振子相干信号按 H^(2n-1)（非重相位，non-rephasing）或 H^(2n+1)（重相位，rephasing）的幂律标度，在多大场强下失效？
@@ -36,8 +35,7 @@ digest_level: "fulltext"
 
 中心论点是：**强驱动反铁磁体中的高阶磁振子相干源于磁振子坐标的内禀非谐性（intrinsic anharmonicity），在大偏转角下表现为磁振子自相互作用（magnon self-interaction），并构成从微扰到非微扰磁振子非线性的明确过渡，可作为反铁磁超快开关的前兆。**
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络**：
 
 - 非线性动力学广泛存在于海洋湍流、神经活动等自然现象中；在凝聚态体系，平衡态性质由线性响应理论描述，但驱动远离平衡后会出现非线性响应。
@@ -63,8 +61,7 @@ digest_level: "fulltext"
 
 之前工作都没有触及两个关键条件：**（1）足够强的 THz 磁场以把磁振子驱动到远离平衡；（2）足够灵敏的能区分高阶磁振子相干的谱学方法**。因此"在强驱动反铁磁体大自旋偏转下，磁振子非线性如何推进"悬而未决。本文用模型反铁磁绝缘体 YFeO₃（空间群 Pbnm 的正交畸变钙钛矿）+ 波导增强 2D THz 谱学同时解决这两个挑战。
 
-## 研究方法
-
+## 研究方法（Methods）
 **材料体系**：
 
 - YFeO₃ 单晶，悬浮区熔法生长，a 轴切割，抛光至厚度 50 µm，横向尺寸约 2 mm × 0.5 mm；

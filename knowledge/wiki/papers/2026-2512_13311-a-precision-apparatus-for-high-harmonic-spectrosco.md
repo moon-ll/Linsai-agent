@@ -22,8 +22,7 @@ merged_from: ["wiki/papers/2512.13311.md"]
 
 这篇工作代表固体 HHG 光谱学从"能观察到信号"向"能定量测量"的关键跨越。Goulielmakis 组历时多年积累的 attosecond streaking 校准能力与 apparatus 工程化精度结合，使得 field-strength-dependent cutoff 和 crystal-angle-dependent anisotropy 两类核心测量都可以在亚百分之一误差下完成。对我们的研究方向而言，这套仪器的设计哲学——用 attosecond streaking 做绝对场强锚定、用 crosshair + goniometer 做几何去耦、用 dual-spectrometer 做宽光谱覆盖——提供了可资借鉴的工程模版，尤其适用于需要精确关联 HHG 信号与驱动场强的理论验证实验。
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何构建一套集成化仪器，实现以下核心能力：
 
 1. **few-cycle 驱动场的色散中性强度扫描**：强度调节不改变脉冲时-空特性，使得场强扫描过程中高次谐波始终从样品同一位置发出
@@ -31,14 +30,12 @@ merged_from: ["wiki/papers/2512.13311.md"]
 3. **UV/VUV 与 EUV 同步检测**：低能谐波（< 10 eV）与高能谐波（可达 40 eV）同时采集
 4. **绝对场强校准**：以气体相 attosecond streaking 为基准，将激光功率监测值转换为绝对场强（V/Å）
 
-## 研究背景
-
+## 研究背景（Background）
 固体 HHG 自 2011 年 Ghimire 等人在块体半导体中首次观测以来，已发展为探测电子结构的强有力谱学方法。技术已拓展至介电材料、无定形介质、二维半导体、石墨烯（无能隙材料）以及强关联与拓扑系统，涵盖多体动力学、相变、表面态响应等研究方向。
 
 谐波发射特征（截止能量、产额、角各向异性）编码了能带结构、多带耦合、Berry curvature、价电子势能等信息。然而，**定量研究对仪器提出了远超气相 HHG 的严格要求**：固体样品薄（易损伤）、表面不均匀（点缺陷、划痕、结晶度不均）、产额对焦斑位置敏感，使得场强扫描和角扫描尤其容易受系统误差污染。因此需要专用的仪器架构，而非简单沿用气相 HHG 装置。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 关键材料与体系
 
 - **驱动源**：Light field synthesizer (LFS)，输出 few-cycle 脉冲，可见光路（500–700 nm，中心 2.0 eV）与近红外光路（700–1100 nm，中心 1.5 eV）两条独立路径
@@ -151,8 +148,7 @@ merged_from: ["wiki/papers/2512.13311.md"]
 | 激光长期稳定性 | < 2% |
 | 校准基准 | Attosecond streaking（气体相） |
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 1. **valence-electron potential 重构**：利用精确场强-角度依赖 HHG 数据反演材料中价电子势能分布
 2. **能带结构高精度映射**：将仪器精度应用于多种块体材料的能带测量，建立系统性的 HHG 光谱学基准数据库
 3. **强场动力学追踪**：few-cycle 驱动场 + sub-cycle 时间分辨率，可追踪载流子在光场驱动下的超快演化

@@ -30,8 +30,7 @@ digest_level: "fulltext"
 
 4. **可迁移到其他 2D 材料**：BP 是一个简单的二能带系统，但方法可推广至具有 inversion symmetry 的材料。对于我们的阿秒强场驱动研究，BP 的这套方法论可以直接借鉴。
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何利用高次谐波光谱技术在动量空间中可视化和重建二维半导体材料的**跃迁偶极矩（TDM）纹理**？
 
 具体而言：
@@ -41,8 +40,7 @@ digest_level: "fulltext"
 
 核心问题：**能否通过 interband-resonant HHG 过程选择性激发带边电子-空穴对，并从中提取 TDM 随动量的变化关系？**
 
-## 研究背景
-
+## 研究背景（Background）
 ### 学术脉络
 
 **跃迁偶极矩（TDM）的基本概念**：TDM $\mathbf{D}_{cv}(\mathbf{k})$ 是描述光-物质相互作用的基本量，反映电子态的本征性质（如原子轨道、原子间键合），并决定材料的光学性质。在三维动量空间中，TDM 纹理蕴含着固体内部结构的 crucial insight。
@@ -63,8 +61,7 @@ digest_level: "fulltext"
 - 固体 HHG 已成功用于探测 Berry curvature 和能带色散，但 TDM 纹理的探测尚未实现
 - 作者认为 interband-resonant HHG 可以提供一种探测 TDM 纹理的 efficient tool
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 材料体系
 
 **Black Phosphorus（BP，黑磷）**：选择 BP 作为研究对象，原因如下：
@@ -186,8 +183,7 @@ $$\mathbf{D}_{cv}^*(\mathbf{k}_r) \propto \mathbf{j}_{er}(\omega) / (\alpha(\the
 3. **TDM 纹理反映材料的内部结构**：BP 的 TDM 纹理由原子间键合结构决定
 4. **BP 的准一维图像不适用于高阶非线性光学过程**：线性光学和输运响应是准一维的，但高度非线性 HHG 响应揭示了非平凡的二维 TDM 纹理
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 ### 局限性
 
 1. **多能带系统的复杂性**：在具有简并的多能带系统中，TDM 纹理与 HHG 信号的关系更加复杂和非平凡

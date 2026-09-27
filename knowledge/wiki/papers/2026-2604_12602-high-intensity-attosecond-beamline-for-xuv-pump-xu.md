@@ -19,12 +19,10 @@ digest_level: "fulltext"
 ## 林赛的理解
 这篇工作来自 Umeå University 和 Lund University 的联合团队（Led by Laszlo Veisz and Anne L'Huillier），代表了当前实验室级阿秒光源的能量 upscaling 极限。它用 OPS（Optical Parametric Synthesis）激光系统驱动 HHG，在 65-150 eV 谱区实现了 55 nJ 脉冲能量——比典型 kHz HHG 光源高 >100 倍，比同能段 Enhancement Cavity 光源高数个量级。对林赛研究而言，这提供了一个可以直接研究纯 XUV 非线性相互作用的平台：无需强场 NIR 激光参与，用两个独立的 XUV 脉冲做泵浦-探测，可以干净地研究电子在无驱动场存在时的超快动力学。这与我们的 HHG、阿秒、强场驱动方向形成高度互补——它不是替代，而是打开了"纯 XUV 非线性物理"这个新窗口。
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何设计与实现一条实验室级阿秒束线，使其能够在 65-150 eV 软 X 射线区间产生 >10 nJ（目标 40-55 nJ）孤立阿秒脉冲，同时具备 XUV pump–XUV probe 所需的空间-temporal 分辨能力与足够稳定性，从而突破传统 HHG 光源能量不足的限制，使"无驱动激光场参与"的纯 XUV 非线性超快测量成为可能。
 
-## 研究背景
-
+## 研究背景（Background）
 高次谐波产生（HHG）是实验室产生阿秒脉冲的标准方法，但绝大多数 HHG 光源的脉冲能量极低（sub-pJ 至 nJ 级），无法满足 XUV pump–XUV probe 实验所需的非线性相互作用阈值。现有 XUV 能量格局如下：
 
 - **Enhancement Cavity 光源**：亚 fJ 能量，但重复率高达数百 MHz
@@ -34,8 +32,7 @@ digest_level: "fulltext"
 
 核心矛盾在于：XUV pump–XUV probe 需要至少 10 nJ 才能开展非线性实验，而能提供 >1 mJ 脉冲能量、且重复率低的强激光（如 Ti:Sapphire 系统）其脉冲宽度通常无法直接支持孤立阿秒脉冲的产生，需借助 gating 技术（会显著降低转换效率）。OPS 和 OPCPA 技术的发展为解决这一矛盾提供了新的路径。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 激光系统
 使用 **Light Wave Synthesizer 100 (LWS100)** 系统（REAL Lab, Umeå University）：双颜色泵浦 OPS，输出 480 mJ、580-1030 nm、<4.5 fs（~1.6 光学周期）、100 TW 峰值功率的激光脉冲。
 
@@ -112,8 +109,7 @@ digest_level: "fulltext"
 
 9. **Temporal super-resolution 效果**：光谱振幅调制扩展连续谱 35%，脉冲宽度压窄 400 as
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 1. **进一步 upscaling 至更高光子能量**：当前 cutoff ~150 eV，向 soft X-ray 区间（>200 eV）延伸需要更短驱动波长或更高激光能量
 
 2. **更高重复率 OPCPA 系统**：本系统 10 Hz，限制了统计算术；与 OPCPA 高重复率方案结合是重要方向

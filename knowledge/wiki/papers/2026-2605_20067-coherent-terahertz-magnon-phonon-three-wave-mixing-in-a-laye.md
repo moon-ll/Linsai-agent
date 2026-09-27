@@ -22,8 +22,7 @@ merged_from: ["wiki/papers/2605.20067.md"]
 
 这篇工作对组里强场超快方向有直接借鉴价值。作者用 2.5 MV/cm 量级的单周期 THz 脉冲驱动反铁磁体 FePS₃，在单泵浦下就解析出 ωMag − ωPh3 = 3.7 − 3.25 = 0.45 THz 的差频模式，并在双泵浦 2D 谱里同时定位 SFG/DFG/整流/谐波/2Q/NR/R/PP 八条量子通路。这恰好是"在强场驱动下、集体激发之间的非线性耦合"在频域被完全分辨的一个范例。把 FePS₃ 这一类层状 vdW 反铁磁体（甚至包括我们关注的交变磁、莫尔超晶格）放进强场 THz 腔里，再用阿秒 XUV/soft-X 脉冲作为 readout，应当能进一步捕获自旋-晶格-电子自由度在亚周期尺度的强场非平衡动力学；同时 Liouville-Lindblad 框架对集体激发二阶/三阶响应的处理，对我们做 HHG 谱中电子-空穴关联非微扰建模也提供了方法学参考。**核心收获一句话：THz 强场是探针也是非线性源，TWM/SFG/DFG 把"集体激发之间的耦合矩阵元"直接投影到 2D 频谱坐标上**——这与阿秒-强场驱动的思路完全同构。
 
-## 研究问题
-
+## 研究问题（Research Question）
 本文要回答的核心问题：**能否在层状反铁磁绝缘体中直接、以相干方式观测到磁振子（magnon）与声子（phonon）之间的三波混频（three-wave mixing, TWM），即和频（SFG）与差频（DFG）过程，并把它们的完整量子通路在 2D 相干谱中分辨出来？**
 
 具体目标：
@@ -31,8 +30,7 @@ merged_from: ["wiki/papers/2605.20067.md"]
 2. 厘清反铁磁 magnon 自身的二阶（整流 rect、二次谐波 SHG）与三阶（双量子相干 2Q、非重相 NR、重相 R、泵浦-探测 PP）非线性响应。
 3. 探究这些非线性过程是否能在 THz 频段产生"自旋-晶格纠缠/双模压缩态"，并定量比较与 YIG 腔磁力学体系的优劣。
 
-## 研究背景
-
+## 研究背景（Background）
 - **集体激发的非线性前沿**：固体中的集体激发（magnon、phonon 等）是多体量子系统的基石。线性响应已有成熟理解，但非线性与非平衡动力学（尤其在低维关联材料中）远未充分探索。非线性过程编码了高阶相互作用，是线性谱无法触及的。
 - **三波混频（TWM）的物理地位**：两个波耦合产生第三个波，频率为两者之和或之差。在磁学中，magnon 的 TWM 已被用于参数放大（parametric amplification）与谐波产生，是自旋波信息处理的核心。本工作将这一概念拓展到 hybrid 激发——coherent magnon–phonon TWM 是连接自旋与晶格子系统的基本非线性机制。
 - **量子信息视角**：DFG 类比量子光学，是产生非经典态（squeezed magnon / phonon）的关键，是连续变量量子信息的根基。Hybrid magnon–phonon 纠缠有望实现 THz 频段的杂化量子架构。
@@ -40,8 +38,7 @@ merged_from: ["wiki/papers/2605.20067.md"]
 - **材料平台：FePS₃**：范德华 AFM 绝缘体，Néel 温度 TN = 118 K，zigzag AFM 序，spins 面外取向，空间群 C2/m。Zigzag 序破缺面内旋转对称性 → 产生与磁序相关的线性二色性（LD）和线性双折射（LB），便于光学探测。增大原胞将布里渊区边界（M 点）的光学声子折叠到 Γ 点，得到 2.64 THz（Ph1）、2.83 THz（Ph2）、3.25 THz（Ph3）等模式。AFM magnon 与这些 Raman 活性声子线性杂化形成 magnon polaron，已被静 Raman 和 THz 谱证实。FePS₃ 的线性 magnon-phonon 耦合强度 g ≈ 83 GHz，cooperativity 约 15。
 - **FePS₃ 与正铁氧体的本质差异**：FePS₃ 中 Dzyaloshinskii–Moriya 相互作用（DMI）被晶体对称性禁戒，沿 z 轴的旋转对称性本应抑制二阶 magnonic 响应。若在 FePS₃ 中仍观测到二阶信号，**必然源自一种额外的对称破缺机制**——本文将其归结为非线性 magnon–phonon 耦合。
 
-## 研究方法
-
+## 研究方法（Methods）
 - **样品**：CVT 法（碘作输运剂）合成 FePS₃ 单晶，典型尺寸 10×10×0.5 mm³；沿 [0,0,1] 方向机械剥离出 **20 µm 厚**薄片。
 - **激光与光源**：35 fs、1 kHz Ti:sapphire 再生放大器（Spectra-Physics Spitfire Ace）→ OPA（Light Conversion TOPAS-Prime）产生 1300 nm 泵浦（0.48 mJ），等分为两束（各 0.22 mJ）打 DSTMS（4-N,N-dimethylamino-4'-N'-methyl-stilbazolium 2,4,6-trimethylbenzenesulfonate）有机晶体，产生**双 THz 泵浦脉冲**，单泵浦配置峰值电场可达 **2.5 MV/cm**，双泵浦可达 **1.3 MV/cm**。
 - **探测**：800 nm 线性偏振探测脉冲，透射过样品。利用 AFM 序的强 LB，THz 诱导的自由感应衰减把 magnon 振幅与相位编码到探测光的偏振态变化 ∆LB 上，∆LB 与 AFM magnon 振幅成正比。

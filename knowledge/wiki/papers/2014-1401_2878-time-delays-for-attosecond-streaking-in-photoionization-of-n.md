@@ -20,8 +20,7 @@ digest_level: "fulltext"
 
 这篇工作对我们理解阿秒时间分辨光电子发射具有重要价值。理论计算与实验之间存在约2倍的偏差（理论预测~10 as，实验测量~21±5 as），这个差距超出了理论不确定性范围，表明要么存在尚未完全理解的物理机制，要么实验数据受到了污染（比如 shake-up 卫星态的贡献）。该工作清晰地展示了分解总阿秒条纹时间延迟的方法论：Eisenbud-Wigner-Smith (EWS) 延迟（反映多电子关联）和激光诱导的退出通道修正（Coulomb-laser coupling, CLC）可以独立计算后叠加，这一发现对我们在强场超快光学中的HHG和阿秒脉冲产生与测量工作有直接指导意义——理解不同物理机制的纠缠与可加性是精确标定阿秒时间分辨率的关键。
 
-## 研究问题
-
+## 研究问题（Research Question）
 **核心问题**：attosecond streaking 技术测量的氖原子 2s 与 2p 光电子发射之间的时间延迟能否被当前最精确的理论计算定量重现？
 
 具体目标：
@@ -29,8 +28,7 @@ digest_level: "fulltext"
 - 将总延迟分解为三个可加的物理贡献：Eisenbud-Wigner-Smith (EWS) 固有延迟、Coulomb-laser coupling (CLC) 修正和 dipole-laser coupling (dLC) 修正
 - 识别理论与实验之间偏差（~10 as vs. 21±5 as）的可能来源，特别是 shake-up 卫星态的影响
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络**：
 
 1. **photoelectric effect 的时间分辨研究**：光电效应是光与物质相互作用最基本的过程之一。过去十年超短脉冲技术的进展使得在 attosecond（1 as = 10⁻¹⁸ s）精度下研究光电子发射时间动力学成为可能。
@@ -43,8 +41,7 @@ digest_level: "fulltext"
 
 5. **关键洞察**：Nagele et al. 发现，总 streaking 时间延迟的各组成部分（固有 EWS 延迟和 IR 场引起的延迟）在 sub-attosecond 精度上是**严格可加的**，因此可以独立计算后叠加。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 物理模型与分解框架
 
 总绝对 streaking 延迟分解为：
@@ -125,8 +122,7 @@ $$t_{\text{EWS}} = \frac{\partial}{\partial E}[\sigma_\ell(E) + \delta_\ell(E)] 
 
 5. **方法论验证**：EWS 延迟和 IR 场诱导延迟的严格可加性得到验证，这使得分别优化计算两部分成为可能，对复杂系统的时间分辨过程理解至关重要。
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 ### 局限性
 
 1. **多电子系统的完整 TDSE 模拟尚不可行**：对多电子原子在中等强度 IR 场中的完整含时模拟仍然极具挑战性，本工作的分解方法正是为了克服这一限制。

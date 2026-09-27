@@ -301,6 +301,20 @@ def setup_cron_framework(
     result["kb_distill_sunday"] = kb_distill_sunday
     result["success"] = result["success"] and kb_distill_sunday.get("success")
 
+    # v7.1.5: 凌晨 02:50 第三档蒸馏（追赶档）——承接早高峰前的积压
+    # 与新进料；与 12:50/18:50/周日 20:00 形成 4 时段节奏。
+    extra_cleanup = self.cleanup_cron_duplicates(framework_names=["lc-kb-distill-night"])
+    for r in extra_cleanup:
+        if r["name"] not in removed:
+            removed.append(r["name"])
+    kb_distill_night = _cron_create_idempotent(
+        script_name="lc_kb_distill.sh",  # 复用主档 shell 脚本（--auto 自适应）
+        name="lc-kb-distill-night",
+        schedule="50 2 * * *",
+    )
+    result["kb_distill_night"] = kb_distill_night
+    result["success"] = result["success"] and kb_distill_night.get("success")
+
     # v6.9.62（R2 闭环）：每日备份与日终同步 cron 安装——此前仅在
     # cron_manifest 登记、靠手工实例存在（08-27 12h 健康检查 R2：teardown+
     # setup 后永久消失且监控端结构性不可自愈），补齐安装路径。

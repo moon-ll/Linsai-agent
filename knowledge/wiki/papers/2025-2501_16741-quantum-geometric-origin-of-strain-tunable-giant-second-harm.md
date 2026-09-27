@@ -22,8 +22,7 @@ merged_from: ["wiki/papers/2501.16741.md"]
 
 这篇工作把"量子几何（quantum metric、shift vector、三能带 Berry 连接的三相位积）"作为非线性光学响应的**第一性原理起源**写进了 SHG 张量，对我们做**阿秒/强场驱动**研究的组意义在于：它提供了一条把**低阶（χ⁽²⁾）非线性**与**高阶（HHG/阿秒）非线性**在**统一量子几何语言**下联系起来的桥梁——尤其 shift vector 与 quantum metric 在 χ⁽²⁾ shift current 中已经显形，而它们在 HHG 中的对应（高阶光学响应、强场 berry-curvature 通道）正是当前文献的活跃前沿。我们组既有的"贝里曲率/Rashba/交变磁"积累（general-berry-mnps3-rashba-20260816）可以直接复用其 **Wannier90 + MBJ-GGA + 几何分解** 的范式。
 
-## 研究问题
-
+## 研究问题（Research Question）
 核心问题：**应变如何调控 2D Bi₂O₂X (X=S, Se, Te) 家族的二次谐波产生（SHG）？其巨大 SHG 响应的量子几何起源是什么？**
 
 具体子目标：
@@ -31,16 +30,14 @@ merged_from: ["wiki/papers/2501.16741.md"]
 2. 量化应变诱导的 SHG 极化率张量 χ⁽²⁾_ijk 数值与频率依赖；
 3. 把 χ⁽² 分解为 **shift current**、**triple phase product**、**inject current** 三个规范不变的量子几何贡献，并指出它们在动量空间的分布。
 
-## 研究背景
-
+## 研究背景（Background）
 - **应用背景**：SHG 在 OPA、光学调制器、量子光源、片上非线性器件中至关重要。已知 2D 高 SHG 材料包括 NbOX₂ (X=I, Cl)、菱面体 BN（rBN）、IV 族单硫属化合物、TMDC（MoS₂、3R-MoS₂、MoTe₂）。
 - **物理背景**：SHG 需要**反演对称破缺**；外场诱导的非中心对称相变可设计**可调 NLO 开关**（NbOI₂、WSe₂、MoTe₂ 等）。
 - **材料动机**：Bi₂O₂Se 是高迁移率、环境稳定的层状半导体（[Bi₂O₂] 与 [X] 层交替），前人工作已发现其在应变下发生**铁电相变**（Wu & Zeng, *Nano Lett.* 2017; Zhu et al., *JACS* 2022; *J. Mater. Chem. C* 2024）。
 - **本组前期工作**：Lou et al., *Adv. Mater.* 2024（Ref. 25）已预言 Bi₂O₂Se 在应变相变中 SHG 比 NbOX₂ 高一个量级。
 - **方法论动机**：SHG 的微观理论虽成熟，但**量子几何贡献**仍待系统化；近期工作（Wang & Qian *Sci. Adv.* 2019; Bhalla et al. *PRL* 2022; Parks et al. *PRL* 2023; Ahn et al. *Nat. Phys.* 2022）开始把 shift vector、quantum metric、三相位积引入响应函数。
 
-## 研究方法
-
+## 研究方法（Methods）
 - **DFT 程序**：VASP；交换关联用 GGA-PBE；平面波截断 **600 eV**；布里渊区采样 **13×13×4** Monkhorst-Pack；离子收敛力阈值 **10³ eV/Å**。
 - **带隙修正**：modified Becke-Johnson (MBJ) 势，**C_MBJ = 1.07**（图 S1 标定）。
 - **Wannier 紧束缚模型**：用 Wannier90 构建；SHG 在 **90×90×30** k 网格上积分；Dirac δ 函数展宽 **η = 0.06 eV**。
@@ -85,8 +82,7 @@ merged_from: ["wiki/papers/2501.16741.md"]
 
 6. **结论性陈述**：应变通过驱动 C₂v 铁电相，把 [Bi₂O₂] 与 [X] 层的层间位移转化为极化与带结构形变，从而"开"出巨大 SHG；其振幅与频率依赖由 **shift vector、quantum metric、三相位积**三种规范不变量编码。
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 - **实验验证缺失**：所有结果均为第一性原理预测，缺乏应变下的 SHG 谱学与结构（XRD/STEM）同步测量证据；ε_c = 3.0–3.6% 在柔性衬底上是否可稳定施加并保持单畴尚需验证。
 - **极化金属态的物理含义**：Bi₂O₂Te 在 ε > ε_c 进入"半金属 + 极化"，与经典定义的"极化金属"（如 LiOsO₃、WO₃ 掺杂体系）是否同源？需明确极化与金属性的共存机制（双带机制 vs. 配对机制）。
 - **量子几何分解的进一步检验**：inject 项在 |χ_aaa| 中被对称性禁戒，但对 |χ_abb| 显著；其与 Berry curvature dipole 的关系（光伏效应、磁光响应）值得延伸到**圆 SHG / 自旋 SHG**。

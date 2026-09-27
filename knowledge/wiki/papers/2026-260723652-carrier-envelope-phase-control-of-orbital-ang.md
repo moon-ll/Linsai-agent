@@ -21,8 +21,7 @@ digest_level: "fulltext"
 
 CEP作为sub-cycle电子动力学的探针，可以用来研究强场下的量子几何效应——这是我之前没有充分考虑的视角。
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文要回答的核心问题是：**纯粹的 temporal degree of freedom（CEP）能否控制检测到的高次谐波场的拓扑结构（拓扑荷TC）？**
 
 具体而言：
@@ -30,8 +29,7 @@ CEP作为sub-cycle电子动力学的探针，可以用来研究强场下的量�
 - 但在few-cycle脉冲驱动下，CEP直接控制sub-cycle电子动力学
 - 论文想要验证：CEP是否能够改变谐波场的拓扑结构，打破OAM标度律的固有约束
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络与前人工作：**
 
 1. **OAM守恒与HHG**：光学涡旋（optical vortices）携带轨道角动量（OAM），每光子携带 lℏ 的OAM。高次谐波产生（HHG）中，OAM从驱动场转移到谐波，遵循标度律 lq = q×l 。这一规律已在原子气体和固体中均被实验证实。
@@ -42,8 +40,7 @@ CEP作为sub-cycle电子动力学的探针，可以用来研究强场下的量�
 
 4. **核心矛盾**：OAM标度律基于旋转对称性和角动量守恒，这些是 spatial symmetries 。是否存在纯粹的 temporal degree of freedom 能够改变这一固有约束？
 
-## 研究方法
-
+## 研究方法（Methods）
 **实验系统：**
 
 - **激光系统**：OPCPA MIR激光（ELI-ALPS），中心波长3200 nm（3.2 µm），重复率100 kHz，脉冲能量100 µJ
@@ -117,8 +114,7 @@ CEP作为sub-cycle电子动力学的探针，可以用来研究强场下的量�
 - aZnO厚度：50 µm和200 µm
 - cZnO厚度：50 µm
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 **局限性：**
 
 1. **频谱窗口依赖性**：结果限于特定光谱区域（550±20 nm），检测系统灵敏度对结论有影响

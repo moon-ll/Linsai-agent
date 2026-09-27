@@ -20,8 +20,7 @@ digest_level: "fulltext"
 
 这篇 2013 年的综述文章来自 Chini、Zhao、Chang（UCF iFAST），是阿秒脉冲领域的系统性进展盘点。对我们的 HHG 与阿秒研究有直接指导意义：文章详述的三种时域门控技术（PG、DOG、lighthouse）正是我们产生孤立阿秒脉冲的核心手段；而 PROOF 和 in-situ 表征方法则提供了比我们现有 FROG-CRAB 更适合超宽带脉冲的诊断方案。特别值得关注的是中红外驱动激光 extension（λ² 缩放的截止能量）与相位匹配 spectral selection——这两条路线与我们正在探索的高光子能量 HHG 方向高度相关。文章最后指出的单周期脉冲 + 高峰值功率组合（gigawatt 级）是实现真·阿秒泵浦-阿秒探针的关键里程碑。
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何生成、表征并应用超宽带孤立阿秒脉冲——其带宽与中心频率相当，理论上可压缩至单光学周期？
 
 具体拆解为三个子问题：
@@ -29,16 +28,14 @@ digest_level: "fulltext"
 2. 如何在 XUV/SXR 波段表征超宽带脉冲的振幅与相位？
 3. 如何将超连续谱压缩至单周期极限并应用于电子动力学探测？
 
-## 研究背景
-
+## 研究背景（Background）
 2001 年 Hentschel 等人首次演示孤立阿秒脉冲，拉开了"阿秒革命"的序幕。90 年代将飞秒激光压缩至几个光学周期，直接催生了强场物理的新突破；作者预期更短的阿秒脉冲源将同样引发超快科学的下一轮突破。
 
 few-cycle 光脉冲要求超宽带光谱（与中心频率相当甚至更大），以及对 spectral phase 的精确表征与控制。理想情况是将可见/红外的 few-cycle 或单周期脉冲延伸至 XUV 和 SXR 区域。然而 2012 年当时世界纪录仅 67 as，显著长于最宽带超连续谱支持的 16 as Fourier transform limited 脉冲——差距源于：超宽带超连续谱的产生本身困难、超宽带上的相位表征与补偿困难、以及将压缩脉冲送达靶材的困难。
 
 HHG 自然产生 XUV/SXR 波段超宽带 attosecond pulse trains，光谱从原子电离阈值以下延伸至高次谐波 cutoff。 cutoff 光子能量正比于驱动激光强度 𝐼、反比于驱动激光波长 𝜆²（λ² 缩放），用 Ti:Sapphire（λ = 800 nm）可延伸至"水窗"区域，更长波长驱动可超过 1 keV。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 产生技术
 
 **Temporal Gating（时域门控）**
@@ -88,8 +85,7 @@ HHG 自然产生 XUV/SXR 波段超宽带 attosecond pulse trains，光谱从原�
 - 超宽带孤立阿秒脉冲的两大优势：低光子能量 plateau 光谱可访问原子/分子的束缚态；可同时覆盖多个吸收边
 - **Application pathways**: attosecond electron interferometry + attosecond transient absorption spectroscopy，后者可揭示 AC Stark shifts 和 light-induced states 等束缚态耦合效应
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 1. **单周期压缩技术**：可靠地将超宽带阿秒脉冲压缩至单周期极限需要新技术——目前 state-of-the-art 依赖多种技术组合，尚无"全能"方案
 
 2. **keV 光子能量扩展**：将超宽带阿秒源和光谱技术延伸至 keV 光子能量，以研究复杂材料中的电子关联

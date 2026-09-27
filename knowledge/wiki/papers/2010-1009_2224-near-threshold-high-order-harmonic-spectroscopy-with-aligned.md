@@ -26,8 +26,7 @@ digest_level: "fulltext"
 
 具体到我们组的 HHG + 阿秒 + 强场驱动体系，我认为这篇文章最关键的一句话是："The ability to identify the different processes in this regime is an essential step towards decoupling and identifying the contributions from the various orbitals."——这正是我们在多轨道分子体系（如 Moiré 系统中的**量子几何**耦合轨道）中所面临的核心挑战。
 
-## 研究问题
-
+## 研究问题（Research Question）
 本论文要回答的核心问题是：**如何在近阈（near-threshold）区域实验性地区分高次谐波产生的不同物理机制**——即标准三步模型（隧穿-加速-复合）产生的谐波与多光子激发过程产生的谐波。
 
 具体目标包括：
@@ -35,16 +34,14 @@ digest_level: "fulltext"
 2. 明确区分 long trajectory 和 short trajectory 两种电子轨迹在近阈区域的物理起源
 3. 将高次谐波谱（HHG spectroscopy）的应用范围**扩展到近阈光谱区域**，因为该区域通常具有丰富的光谱学信息
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络与三步模型**：强场光-物质相互作用中的 HHG 传统上用 Corkum 三步模型描述：电子从靶材中隧穿电离、在激光场中被加速、然后被驱动回母离子并复合，发射高次谐波光子。这一过程在 HHG 能量高于电离势（Ip）的区域已被广泛研究，对应极紫外（XUV）频段。在该区域，Strong Field Approximation（SFA）能定性和定量地描述 HHG 特性，特别是每个谐波主要来自两条电子路径——即所谓的"short"和"long" trajectories。
 
 **近阈区域的挑战**：当接近电离阈值时，SFA 不再准确，因为 Coulomb 势的影响不能忽略。Yost 等人在 xenon 原子中研究了低于电离阈值的谐波产生，结合 TDSE 求解识别出两种不同贡献：一种具有最高强度依赖相位（归因于长电子轨迹），另一种相位强度依赖较小（归因于初级多光子过程）。Hostetter 等人从半经典角度支持了这一观察。
 
 **研究动机**：近阈光谱区域通常具有丰富的光谱学信息，利用近阈谐波谱来探测特定结构（如共振态）是标准光电子谱学的诱人替代方案。它有助于揭示发生在阈值附近的非平凡阿秒动力学，如电子波包的激发或通过共振态的电离。然而，将高次谐波谱扩展到阈值区域需要对这一特定机制下 HHG 的底层机制有详细了解。
 
-## 研究方法
-
+## 研究方法（Methods）
 **实验装置（泵浦-探测）**：
 - 800 nm、30 fs、1 kHz 激光束，聚焦到脉冲气体射流中，强度约 1.5×10¹⁴ W/cm²
 - 泵浦光使用同一 800 nm 光束的一部分，聚焦强度约 10¹³ W/cm² 量级，在射流中产生转动波包
@@ -99,8 +96,7 @@ digest_level: "fulltext"
 
 3. **强度依赖行为**：强度增加时，O₂ 中出现额外的异常响应（因为 H ≈ Ip/ω₀ 在低强度下属于 above-threshold HHG，但随强度增加落入 below-threshold 区域）。当强度降到 ≤1.2×10¹⁴ W/cm² 时，N₂ 中 harmonic 11 的反转消失，因为此时 H=11 实际上对应 above-threshold HHG。
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 **实验技术层面**：
 1. 将此方法推广到更复杂的分子体系，特别是具有多轨道贡献的分子（如 CO₂、N₂O 等），研究多轨道体系中的近阈 HHG 机制
 2. 结合阿秒脉冲技术，在时域上直接分辨 short 和 long trajectories 的动力学过程

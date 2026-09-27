@@ -22,8 +22,7 @@ merged_from: ["wiki/papers/2607.04946.md"]
 
 这篇工作给"光操控物质"这条主线提供了一个非常干净的范例：**仅靠线性偏振 + 啁啾相位**就能在原本被对称性封死的通道里把信号拉出来。对于我这种做阿秒 / 强场的人来说，最值得注意的有三点：(1) **相位啁啾 c（phase chirp）作为"全光调控旋钮"**——它以 Bessel 函数 $J_n(c)$ 的形式耦合进 Floquet-Zeeman 场和动量漂移，意味着我们可以用成熟的脉冲整形（SLM、延迟线）做 deterministic control；(2) **从 $\chi_{xy}$ 单通道到 $\chi_{xx,yy,zx,zy}$ 五通道的全激活**——这在 Floquet 自旋电子学里相当于把"光的偏振自由度"扩展成"光的相位结构自由度"；(3) **out-of-plane 自旋来自 interband quantum coherence**，跟阿秒学里的 photon-sideband / multi-photon coherence 有家族相似性，可以借用同一类时间分辨探测（TR-MOKE、双色 pump-probe）来读出。可以把它直接放在我们组现有的**强场驱动对称性破缺**主线里——这篇论文给了 Rashba 平台一个最简 reference implementation。
 
-## 研究问题
-
+## 研究问题（Research Question）
 **核心问题**：在 Rashba 二维电子气（2DEG）中，**如何用线性偏振的 Floquet 驱动来激活传统 Edelstein 效应中"被对称性禁止"的电荷-自旋转换通道**（即纵向 $\chi_{xx},\chi_{yy}$ 和面外 $\chi_{zx},\chi_{zy}$ 分量）？
 
 **中心论点**：
@@ -33,8 +32,7 @@ merged_from: ["wiki/papers/2607.04946.md"]
 
 **研究目标**：建立一个**材料无关（material-agnostic）**、**无需静态磁场**、**全光可调**的电荷-自旋转换方案，服务于高密度无磁场 SOT 开关。
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络**：
 1. **Rashba 2DEG 中的 Edelstein 效应**：Bychkov-Rashba 自旋轨道耦合 $\alpha(k_x\sigma_y - k_y\sigma_x)$ 在结构反演不对称下产生面内 spin-momentum locking；DC 电场 $E$ 下费米面不对称位移产生非平衡自旋积累——仅限横向面内。
 2. **解禁传统路径的局限**：
@@ -47,8 +45,7 @@ merged_from: ["wiki/papers/2607.04946.md"]
 - 现有方案要么破坏集成密度（磁场），要么损伤对称性（界面工程）。
 - 需要一种**保持线性偏振简单性 + 仍能打破 $T$ 和 $C_{2z}$** 的方案——啁啾相位提供了这个自由度。
 
-## 研究方法
-
+## 研究方法（Methods）
 **理论框架**：
 - Rashba 哈密顿量：$H_0(\mathbf{k}) = \epsilon k^2 \sigma_0 + \alpha(k_x\sigma_y - k_y\sigma_x)$，其中 $\epsilon = \hbar^2/(2m_e)$。
 - 相啁啾双色线性驱动：
@@ -106,8 +103,7 @@ $$\mathbf{A}(t) = A\cos(\omega t)\,\hat{x} + \tilde{A}\cos[n\omega t + c\sin(\om
 - 啁啾参数 $c \approx 3.05$ 由 sub-wavelength 光学延迟线控制。
 - 自旋读取：非局域自旋阀 / MOKE 显微；谐波阶数 $n$ 切换翻转面外极化符号，作为 Floquet 机制的实验指纹。
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 **已声明局限**：
 - 计算仅在 $\hbar\omega \approx 1$–$3$ eV 高频极限下有效；低频非微扰 Floquet 物理（Kaptiza 同步、Landau-Zener）未触及。
 - 2D 单带 Rashba 假设；三维、Weyl、Dirac 体系的推广未做。

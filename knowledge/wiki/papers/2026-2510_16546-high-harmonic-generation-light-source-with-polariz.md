@@ -22,20 +22,17 @@ merged_from: ["wiki/papers/2510.16546.md"]
 
 这篇工作是 HHG 光源工程化的深度技术报告，直接解决了我组推进 TrARPES 能力边界的两个核心痛点：一是亚 100 μm 级束斑（57 μm×90 μm）使测量 exfoliated flakes 和 van der Waals 异质结成为可能；二是 s-pol./p-pol. 偏振选择性解决了不同轨道对称性 band's signal contrast 问题。对我组而言，gas cell vs capillary 的对比分析（稳定性 5% vs 20% RMS）是工程决策的关键参考，而 140 fs 时间分辨率结合 2 μm MIR pump 的配置直接打开了 Floquet 工程在 graphene K 点和 TMDC valley-selective 方向的实验窗口。
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何实现一个兼具**亚 100 μm 束斑**（<100 μm）和**偏振选择性**的 HHG 探针光源，并将其与 MIR pump 耦合，以扩展 TrARPES 对量子材料的测量能力——特别是适用于 exfoliated flakes、van der Waals 异质结等小样品，以及需要偏振分辨的轨道对称性研究和 Floquet 工程。
 
-## 研究背景
-
+## 研究背景（Background）
 TrARPES 是捕获量子材料超快动力学的主流技术，过去二十年仪器发展迅速。现有探针光源方案存在根本局限：
 
 - **FHG（BBO/LBO/KBBF 晶体）**：光子能量 5.3–7.0 eV，仅覆盖费米能级以下约 1 eV 范围，动量范围限制在 BZ 中心约 0.6 Å⁻¹ 以内，无法探测 graphene conical dispersion 或 TMDC 大动量 valley。
 - **HHG（惰性气体 HHG）**：可提供足够高的光子能量以覆盖大多数量子材料的完整 BZ，过去十年已广泛应用于 TrARPES，但**束斑通常 >100 μm**，不适用于 exfoliated flakes 等小样品。
 - 此外，不同偏振光对不同轨道具有不同偶极矩阵元，可选择性增强特定 band 的信号强度和对称性，但 HHG 偏振控制此前很少被系统开发利用。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 材料体系与样品
 - **TMDCs**：NbSe₂、MoSe₂、TiSe₂（CDW 材料）、WSe₂
 - **拓扑绝缘体**：Bi₂Se₃
@@ -109,8 +106,7 @@ TrARPES 是捕获量子材料超快动力学的主流技术，过去二十年仪
 - HHG：覆盖完整 BZ 的大能量-动量范围
 - MIR pump（2 μm）：更强的 light-matter interaction，适用于 Floquet 工程
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 1. **进一步缩小束斑**：当前 57 μm × 90 μm 已 < 100 μm，但逼近更小样品（< 10 μm 级的纳米结构）仍需持续优化
 2. **Floquet 工程拓展**：当前 MIR pump 2 μm 已实现 540 meV 光子能量，结合 HHG probe 可在 graphene K 点探测 Floquet-Bloch states，或在 TMDC 中实现 valley-selective Floquet 工程
 3. **更高重复率 HHG**：目前 10 kHz 是时间分辨率与信噪比的折中，更高重复率（如 500 kHz）可提高counts rate 但需权衡热负荷

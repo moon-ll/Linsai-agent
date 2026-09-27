@@ -22,12 +22,10 @@ digest_level: "fulltext"
 
 然而需注意：当前 metagrating 的绝对衍射效率（12.5%）仍低于 FIB 加工的锯齿光栅（15%），差距来源于 120 nm 孔间距（> 设计波长 50 nm）引入的次级光栅效应。这是可接受的工程权衡，但高效率需求场景需评估这一取舍。
 
-## 研究问题
-
+## 研究问题（Research Question）
 如何设计、加工并实验验证**首个透射式、宽带（octave-spanning）、 blaze 型的 EUV metagrating**，使其在存在纳米加工偏差的情况下仍能与传统 FIB 铣削的锯齿闪耀光栅性能比肩，同时提供更大口径和任意相位轮廓的可扩展性？
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络：**
 
 - EUV 辐射是唯一能同时提供**attosecond 时间分辨率**和**现代光刻所需 Abbe 极限**的光谱区间
@@ -43,8 +41,7 @@ digest_level: "fulltext"
 
 Kulter et al. 认为光栅是引入超构光学技术到宽带 EUV 光束操控的"终极测试案例"——光栅功能定义明确、可量化，且能够分离经操控与未经操控的光束。
 
-## 研究方法
-
+## 研究方法（Methods）
 **数据来源：**
 - **实验**：在 argon 中进行高次谐波产生（HHG），驱动激光为 ~160 fs、1030 nm、s 偏振；用 grazing-incidence toroidal mirror 中继成像至 ~40 µm 焦斑；CMOS 相机记录 12.7 cm 处的衍射图样
 - **模拟**：RCWA（GRCWA）用于 metaatom 库构建；FDTD（tidy3d）用于光栅整体性能建模仿真；Fresnel 积分用于 flat mask 衍射分析
@@ -96,8 +93,7 @@ Metagrating 的 +1st/+2nd 级次强度比为 **110**，sawtooth 光栅为 **40**
 - "当计入制造约束时，EUV metasurface 与 FIB 铣削的自由曲面光学性能相当，同时提供了向大口径和任意相位轮廓扩展的途径"
 - 透射式操作消除掠入射光学元件的需求，"击败了像差的主要来源"，允许偏振不敏感的光谱分析
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 **当前局限性：**
 
 1. **制造限制**：现有纳米加工无法在 EUV 区实现基于复杂pillar形状的主动群延迟和群延迟色散控制

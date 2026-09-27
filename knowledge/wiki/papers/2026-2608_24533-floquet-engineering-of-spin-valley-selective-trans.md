@@ -25,8 +25,7 @@ digest_level: "fulltext"
 3. **空间局域驱动是关键**——论文反复强调：只照射 barrier、保留 leads 不动，是产生能谷/自旋选择性的根源。若均匀照射整个结，界面质量失配消失，选择性也随之消失。这给我做"强场局域修饰 vdW 异质结"提供了清晰的工程思路。
 4. **可与交变磁/莫尔体系交叉**——V_z 与 m_s 联手调控的 Dirac 质量项框架，可以移植到 altermagnetic 或 moiré 系统中，研究 Floquet 对称破缺序的调控。
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文要回答的核心问题是：**当一个二维 Kane-Mele 量子自旋霍尔（QSH）绝缘体（单层 jacutingaite, Pt₂HgSe₃）的"结区"被非共振圆极化光照射、而电极保持未被驱动时，能否实现可调谐的、近完美的自旋-能谷选择性输运？**
 
 具体拆解为四个子问题：
@@ -35,8 +34,7 @@ digest_level: "fulltext"
 - 这种选择性是单通道过滤、阈值过滤还是几何（Fabry-Pérot）过滤？
 - 自旋与能谷极化能否**独立切换主导通道**？由哪些参数控制切换？
 
-## 研究背景
-
+## 研究背景（Background）
 **学术脉络：**
 - QSH 体系从 HgTe/CdTe 量子阱 [10]、InAs/GaSb 双层 [11]，到 monolayer WTe₂ [12–14]（~100 K 但空气敏感）、bismuthene/SiC [15]（~0.8 eV gap 但不可剥离），始终在 **gap 大小—环境稳定性—材料可加工性** 之间权衡。
 - Graphene 受限于本征 SOC 极弱 [6,7]；silicene SOC gap 仍只有几个 meV [8,9]。
@@ -58,8 +56,7 @@ digest_level: "fulltext"
 - 实际器件往往是**空间不均匀**：未驱动的 leads 接被驱动的 barrier
 - 在 jacutingaite 上系统研究光 + gating + 交换场三者的耦合是空白
 
-## 研究方法
-
+## 研究方法（Methods）
 **材料体系：** 单层 Pt₂HgSe₃，buckled honeycomb 晶格，本征 Kane-Mele SOC ηs_z λ_so。
 
 **结区几何：** 平面 tunnel junction，三段结构
@@ -159,8 +156,7 @@ Jacutingaite 的 Kane-Mele 形式 ηs_z λ_so 把自旋和能谷绑定，允许�
 - 光必须**空间局域**于 barrier 才有过滤功能
 - 实验上可通过中红外场的近场/极化激元聚焦技术 [48, 49] 在 vdW 材料中实现 sub-wavelength 局域
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 **1. 理论局限性**
 - 仅考虑**非共振 + 高频极限**（van Vleck 展开至 1/ω 阶）；低频、共振、Floquet 共振产生的 photon-assisted tunneling 多光子过程均未涉及
 - 仅取了一个代表性光子能量 ℏω = 0.31 eV，未扫描 ω 与 A_0 联合参数空间

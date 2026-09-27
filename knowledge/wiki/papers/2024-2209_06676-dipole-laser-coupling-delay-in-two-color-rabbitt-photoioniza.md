@@ -22,20 +22,17 @@ merged_from: ["wiki/papers/2209.06676.md"]
 
 这篇工作揭示了 RABBITT 技术在极性分子体系中存在一个长期被忽略的额外延迟源——分子永久偶极矩与 IR  dressing 场的耦合（τdLC）。对于我们组的 HHG/阿秒研究方向，这意味着：在解释极性分子（如 LiH）或具有永久偶极的量子材料（莫尔体系中的层间极化？）的 RABBITT 实验时，不能简单套用传统的 τW + τcc 分解；即使在无取向样品中，低光子能量下 τdLC 仍不可忽略。这一发现对交变磁领域中使用 RABBITT 探测量子几何贡献具有直接的警示意义。
 
-## 研究问题
-
+## 研究问题（Research Question）
 论文要回答的核心问题是：**在强极性分子的 RABBITT 测量中，IR 激光场对分子初始态的 dressing（通过永久偶极矩 Dii）如何在 sideband 延迟中产生额外可测量的贡献 τdLC，且该贡献在无取向样品的低光子能量下为何仍然存在？**
 
 具体而言，论文证明 RABBITT 延迟应由四项构成：
 τsb ≈ τW + τcoupl + τdLC + τcc
 而非传统公式的两项。τdLC 反映的是极性分子在低频场中的动态。
 
-## 研究背景
-
+## 研究背景（Background）
 RABBITT（reconstruction of attosecond beating by interference of two-photon transitions）技术最初用于阿秒脉冲表征，随后扩展至原子和分子的超快动力学探测。传统理论采用渐近近似，将 sideband 延迟分解为 Wigner 延迟 τW（单光子 Einsenhower-Wigner-Smith）和 continuum-continuum 耦合延迟 τcc（IR 在 continuum 中的吸收/发射）。作者此前的工作已指出该框架不完整——在近共振条件下 IR 光子也可被 residual ion 吸收（τcoupl）。本文进一步揭示：对**极性分子**，还存在第三项 τdLC，源于初始态在 IR dressing 下的动态。LiH 因其大永久偶极矩 5.88 D 被选为模型系统。
 
-## 研究方法
-
+## 研究方法（Methods）
 论文发展了**时间无关分子 R-matrix 方法**，扩展至包含 IR-dressed 初始态产生的额外干涉电离通道。具体技术路线：
 
 - **理论框架**：从时间相关微扰理论出发，推导一光子和二光子电离振幅；利用 Jacobi-Anger 展开 e^(ix sin φ) = Σ J_m(x) e^(imφ) 将 dressing 后的初始态分解为不同 Floquet 分量的叠加
@@ -65,8 +62,7 @@ RABBITT（reconstruction of attosecond beating by interference of two-photon tra
 - LiH 在 H 端发射（5–35 eV）和 Li 端发射（35–65 eV）分别呈现强 dip 和 hill 结构（对应微分截面的变化），与 H2 中的双中心干涉现象一致
 - 一光子方法（EWS + cc）需要额外手动加入最终态偶极-激光耦合修正；两项式理论自动包含初态和终态 dressing
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 1. **低能失效区**：渐近公式 Eq. 59 在 < 20 eV 不再适用，需发展全能量范围的非渐近描述
 2. **多电子关联效应**：文中所有效应在本质上是多电子过程；强共振附近（如 autoionizing resonances）τdLC 会被强烈放大
 3. **共振条件下的 τcoupl**：当离子跃迁与 IR 频率近共振时，laser-ion 耦合（τcoupl）与 τdLC 可能相互缠绕

@@ -21,7 +21,7 @@ merged_from: ["wiki/papers/2603.15786.md"]
 ## 林赛的理解
 这篇工作把 ML 工具的适用面从"分类/后处理"前推到"求解理论核心方程本身"——用无监督 PINN 替代 Newton 型根搜索器来求解 SFA 下直接 ATI 的鞍点方程(SPE)。对我组关心的强场非平衡态动力学，最直接的信号是：(1) 它是一份**经过严格基准验证**的方法学论文，可以在 HHG/rescattered ATI 等更难 SPE 上推广；(2) **窗口化参数化（window parametrization）**是处理多解/解合并/解分岔的关键工程性创新，与我们在莫尔量子几何、强场驱动交变磁等课题里遇到的"网络塌缩到单解"问题同源；(3) 作者明确指出 PINN 能"自然跟踪主导解随激光参数的连续变化"——这正是阿秒科学里 CEP/ellipticity/relative-phase 扫描最需要的特性。
 
-## 研究问题
+## 研究问题（Research Question）
 **核心问题**：能否用无监督物理信息神经网络（PINN）**鲁棒、可推广**地求解强场近似（SFA）下直接 ATI 的复值鞍点方程（$\partial S/\partial t = [p+A(t)]^2/2 + I_p = 0$），以替代对初始猜测高度敏感的 Newton 型局部根搜索器，并在宽广的激光参数空间内**自动跟踪主导电离事件**？
 
 具体目标：
@@ -30,7 +30,7 @@ merged_from: ["wiki/papers/2603.15786.md"]
 3. 在**单色、少周期、双色、椭圆、bicircular** 五类典型 tailoired 场上系统化地与传统根搜索器做基准对比。
 4. 复现场对称性如何在 SPE 解结构与光电子动量分布（PMD）中体现。
 
-## 研究背景
+## 研究背景（Background）
 **学术脉络**：
 - 鞍点方法在多个领域是核心计算工具：WKB 隧穿、QCD instanton、电弱理论、统计力学 Hubbard–Stratonovich。
 - 在强场物理中，**三步模型**（电离—加速—重碰）通过 SFA/KFR 理论被量子化为**轨道方法**：SFA、Eikonal Volkov、ARM、QRS、CVA、CTMC、QSFA、STSM。
@@ -43,8 +43,7 @@ merged_from: ["wiki/papers/2603.15786.md"]
 
 **动机**：上述传统方法的瓶颈阻碍了"系统化扫描 tailored 场参数空间"的工作，进而阻碍了把轨道方法用于**量子光场驱动的强场过程、多电子关联、Coulomb 校正模型、rescattered ATI**。
 
-## 研究方法
-
+## 研究方法（Methods）
 ### 物理框架
 - **过程**：direct above-threshold ionization（D-ATI），电子从束缚态隧穿至连续态并**仅在激光场中演化**，不返回母离子。
 - **目标**：氦原子 1s 态，$I_p = 0.904\,\text{a.u.}$。
@@ -118,8 +117,7 @@ merged_from: ["wiki/papers/2603.15786.md"]
 
 7. **性能层面观察**：$L=3,\,W=128$ 在单色场上即足以匹配；ablation 表明性能上限主要由**输出约束（窗口化）决定**而非网络规模——即根歧义性才是训练瓶颈。
 
-## 潜在研究方向
-
+## 潜在研究方向（Future Directions）
 1. **当前仅覆盖 D-ATI**——SFA 极限下电子不回碰，SPE 解通常"分得开"。作者明确指出真正困难的应用是 **rescattered ATI 与 HHG**：那里的 SPE 是**高度非线性、多根密布、对初始猜测极度敏感**。文中给出的窗口化方案需要在此类多根体系中重新检验（双解合并/分岔处的窗口边界
 
 
