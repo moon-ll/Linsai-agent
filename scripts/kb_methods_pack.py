@@ -64,11 +64,16 @@ def _prop_dir(pid: str, status: str) -> Optional[Path]:
 
 
 def _idea_text(prop_dir: Path) -> str:
-    for f in sorted(prop_dir.glob("00_*.md")):
-        try:
-            return f.read_text(encoding="utf-8")[:4000]
-        except Exception:
-            continue
+    # 优先读 00_research_idea.md（设想正文，含方法关键词）；缺失再回退到 00_proposal-brief.md。
+    # v7.0.8 修复：原版按文件名排序先取 brief 决策包，前 4000 字全是元数据/历史表，导致
+    # 关键词提取为零、素材包生成失败。本修正让真正含方法关键词的设想正文优先被读取。
+    for name in ("00_research_idea.md", "00_proposal-brief.md"):
+        p = prop_dir / name
+        if p.exists():
+            try:
+                return p.read_text(encoding="utf-8")[:4000]
+            except Exception:
+                continue
     return ""
 
 

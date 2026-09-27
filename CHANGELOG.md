@@ -1,5 +1,30 @@
 # 变更记录
 
+## v7.0.9 - 2026-09-27 缺失课题素材包补全（活跃 2/2 + 归档 1/1 占位）
+
+用户裁决："先补全缺失的课题素材包"。v7.0.8 健康检查发现 3 个课题缺
+`03_method/kb-methods-pack.md`，本轮按"活跃必补 / 归档占位"原则处置：
+
+- **bug 修复 `kb_methods_pack.py:_idea_text`**：原版按文件名排序先取
+  `00_proposal-brief.md`（立项决策包），其前 4000 字全是元数据/历史表格，
+  无方法关键词，导致 `general-order-parameter-ultrafast-readout-20260727`
+  / `key-transient-quantum-phase-optical-20260726` 两个活跃课题关键词提取为 0、
+  素材包失败（v7.0.6 上线以来未触发——首轮批次的 9 个课题 00_proposal-brief.md
+  均含早期关键词段）。修正：优先读 `00_research_idea.md`，fallback
+  `00_proposal-brief.md`。自检通过；首次执行即验证 5 关键词+8 方法页+6 论文卡。
+
+- **活跃课题 2/2 补全**：
+  - `general-order-parameter-ultrafast-readout-20260727`：0 → 8 方法页 + 6 论文卡（5 关键词）
+  - `key-transient-quantum-phase-optical-20260726`：原 469B 薄包 → 8 方法页 + 6 论文卡（9 关键词），10.4KB
+
+- **归档课题占位** `archived/2026_NSFG_strongfield_ultrafast`：归档目录无
+  `00_research_idea.md` / `_lifecycle.json` 中无 proposal 记录（v6.10.50 归档
+  语义修正后保留归档副本于 `knowledge/raw/projects/`）。按归档不消费原则，
+  写一份占位说明（1055B），告知追溯路径而非硬造聚合内容。
+
+- **验证**：11/11 课题素材包齐全；`_self_check` 通过；`--proposal` 单跑
+  双课题均 5 关键词起正常生成
+
 ## v7.0.8 - 2026-09-27 知识库工作流/标准文档对齐（README/Home/AGENTS）
 
 用户裁决："你更新一下知识库的相关任务/工作流程/标准等等，按照最新的
