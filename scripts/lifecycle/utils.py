@@ -423,7 +423,7 @@ def _is_weekend(now: Optional[datetime] = None) -> bool:
     attempts=3 failed job 零重试，最早拖到 12:00 repair 才自愈，
     每周一固定损失 6-12h）；反向 BJ 周六 00:00-08:00（UTC 周五）
     被误判为工作日，周末阶段补跑窗口错失。微调度器 cron
-    （*/5 * * * 1-5）与 _weekend_stage_catchup 均按本地时间求值，
+    （*/15 * * * 1-5）与 _weekend_stage_catchup 均按本地时间求值，
     本函数对齐同一口径；显式锚定 BUSINESS_TZ 而非机器本地时区，
     保证宿主机时区变化时业务语义不变。now 参数供回归测试注入固定
     带时区时钟（任意时区 aware 表达均先归一到北京时间再判定）。

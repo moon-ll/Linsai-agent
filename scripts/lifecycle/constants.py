@@ -98,9 +98,9 @@ STEP_IDEA_REVIEW = "idea_review"
 IDEA_REVIEW_THRESHOLD = 0.70       # 研究设想评审达标分数线
 MAX_IDEA_REVIEW_ATTEMPTS = 3       # 最多迭代修复次数
 
-# 微调度器 cron 名称与默认调度（每 5 分钟）
+# 微调度器 cron 名称与默认调度（每 15 分钟）
 MICRO_SCHEDULER_NAME = "lc-micro-scheduler"
-MICRO_SCHEDULER_SCHEDULE = "*/5 * * * 1-5"  # 工作日每 5 分钟一次
+MICRO_SCHEDULER_SCHEDULE = "*/15 * * * 1-5"  # 工作日每 15 分钟一次
 
 # prompt 自动优化与复盘 cron 表达式
 DEFAULT_PROMPT_OPTIMIZE_SCHEDULE = "0 14 * * *"  # 每天 14:00（工作日时段间隙）

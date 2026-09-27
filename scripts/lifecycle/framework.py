@@ -171,7 +171,7 @@ def setup_cron_framework(
     """安装 v6.7.12 cron 框架：删除旧单一 cron，创建 orchestrate + repair + 全局微调度器 + weekend。
 
     worker_interval 参数保留以兼容 CLI，但实际 worker 已由全局微调度器替代，
-    每 5 分钟从所有 optimizing proposal 中挑选一个最优先的 pending job 执行。
+    每 15 分钟从所有 optimizing proposal 中挑选一个最优先的 pending job 执行。
 
     v6.8.23: 在创建前调用 cleanup_cron_duplicates()，处理历史累积的
     同名 cron 副本（每类保留最新 1 个）。
@@ -204,7 +204,7 @@ def setup_cron_framework(
         schedule=repair_schedule,
     )
 
-    # 全局微调度器 cron（每 5 分钟执行一个 job）
+    # 全局微调度器 cron（每 15 分钟执行一个 job）
     micro = self.schedule_micro_scheduler()
 
     # 暂停旧的 per-proposal worker，避免并发

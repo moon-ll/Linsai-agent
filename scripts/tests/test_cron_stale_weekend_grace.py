@@ -4,7 +4,7 @@ test_cron_stale_weekend_grace.py — cron 陈旧检测的星期域感知与首�
 
 验证 v6.9.2 两处修复（lifecycle_monitor._check_cron_status）:
 
-1. 星期域不感知误报：lc-micro-scheduler 的 `*/5 * * * 1-5` 周末按设计暂停，
+1. 星期域不感知误报：lc-micro-scheduler 的 `*/15 * * * 1-5` 周末按设计暂停，
    旧逻辑从周六起持续报 "N小时 未执行" 直至周一（实测 2026-08-15 周六
    04:02 起 "lc-micro-scheduler (4h 未执行)"）。修复后当天不该执行的
    cron 跳过陈旧与从未执行两项检测。
@@ -96,11 +96,11 @@ class CronStaleWeekendGraceTests(TestSuite):
     def _test_runs_today_weekday_only(self):
         """`1-5` 周一至周五覆盖、周六日不覆盖。"""
         # 2026-08-15 为周六、2026-08-17 为周一
-        self.assert_eq(self.lm._cron_runs_today("*/5 * * * 1-5", date(2026, 8, 17)),
+        self.assert_eq(self.lm._cron_runs_today("*/15 * * * 1-5", date(2026, 8, 17)),
                        True, "周一被 1-5 覆盖")
-        self.assert_eq(self.lm._cron_runs_today("*/5 * * * 1-5", date(2026, 8, 15)),
+        self.assert_eq(self.lm._cron_runs_today("*/15 * * * 1-5", date(2026, 8, 15)),
                        False, "周六不被 1-5 覆盖")
-        self.assert_eq(self.lm._cron_runs_today("*/5 * * * 1-5", date(2026, 8, 16)),
+        self.assert_eq(self.lm._cron_runs_today("*/15 * * * 1-5", date(2026, 8, 16)),
                        False, "周日不被 1-5 覆盖")
 
     def _test_runs_today_sunday_zero_and_seven(self):
@@ -132,7 +132,7 @@ class CronStaleWeekendGraceTests(TestSuite):
         crons = self._base_crons()
         today = datetime.now().date()
         # 构造一个"今天不运行"的调度：工作日跑 or 周末跑，取反
-        sched = "*/5 * * * 1-5" if today.weekday() >= 5 else "*/5 * * * 6,0"
+        sched = "*/15 * * * 1-5" if today.weekday() >= 5 else "*/15 * * * 6,0"
         micro = self._find(crons, "lc-micro-scheduler")
         micro["schedule"] = sched          # 清单中该条 schedule=None 允许任意值
         micro["last_run"] = _iso(datetime.now(timezone.utc) - timedelta(hours=4))
@@ -145,11 +145,11 @@ class CronStaleWeekendGraceTests(TestSuite):
         """运行日 last_run 超阈值仍须检出（防止修复过度抑制真异常）。"""
         crons = self._base_crons()
         today = datetime.now().date()
-        sched = "*/5 * * * 1-5" if today.weekday() < 5 else "*/5 * * * 6,0"
+        sched = "*/15 * * * 1-5" if today.weekday() < 5 else "*/15 * * * 6,0"
         micro = self._find(crons, "lc-micro-scheduler")
         micro["schedule"] = sched
         micro["last_run"] = _iso(datetime.now(timezone.utc) - timedelta(hours=4))
-        # interval=5min → threshold=max(2h,10min)=2h，4h 前最后运行应告警
+        # interval=15min → threshold=max(2h,30min)=2h，4h 前最后运行应告警
 
         result = self._with_patch(crons)
         self.assert_eq(result is not None and result.get("type"), "cron_stale",

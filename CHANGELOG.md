@@ -1,5 +1,52 @@
 # 变更记录
 
+## v7.1.7 - 2026-09-27 微调度器节奏降频：每 5 分钟 → 每 15 分钟
+
+用户裁决："worker 改成每 15 分钟触发一次吧"
+
+**改动原因**：
+- 每 5 分钟触发过于频繁，工作日 24h 不间断轮转期间 cron 触发
+  288 次/天
+- 单个 job 实际耗时通常 5-15 分钟（writer/critic/researcher 调用
+  LLM + 文件读写 + hermes 调用）
+- 频繁 tick 反而让 task_manager 心跳、看板写入、stale 清理造成
+  持续 IO 抖动；focus_history 在 50 条上限下经常被新条目冲掉
+- 实际"按时段聚焦"逻辑（v6.8+）不依赖高频 tick——按时段
+  内完成整轮切换已经够用
+
+**核心改动**：
+- `MICRO_SCHEDULER_SCHEDULE`: `"*/5 * * * 1-5"` → `"*/15 * * * 1-5"`
+  （v7.1.7）
+- 13 处注释/字符串同步更新（framework.py / micro_scheduler.py /
+  orchestrator.py / utils.py / cli.py / lifecycle_monitor.py +
+  6 个测试文件）
+- `lifecycle_monitor._estimate_cron_interval("*/15 * * * 1-5")` →
+  900s（test 期望值同步）
+
+**未改的**：
+- 工作时段定义（focus-slots.json 当前为 00:00-13:00 + 18:00-23:59
+  不间断轮转，删除回退 4 时段）
+- `max_jobs=1` + `time_limit_s=240` 单 job 节流（保留）
+- 周末暂停（`* * * 1-5` 周末不触发）
+- 跨窗边界 13:00 / 18:00 队列轮换逻辑（保留）
+
+**验证**：
+- `test_monitor_cron_stale`: 7/7 通过（_estimate_cron_interval 900s
+  + 4h 陈旧仍检出）
+- `test_cron_stale_weekend_grace`: 19/19 通过（星期域感知 + 首跑
+  宽限不受影响）
+- `test_micro_scheduler_rotation`: 全通过（轮转/软卡死/focus_history
+  去重不受影响）
+- `test_weekend_local_timezone`: 全通过
+- `test_heartbeat_kanban_merge`: 通过
+- syntax check: 13 个改动文件全部 `py_compile` 通过
+
+**待办（v7.1.7 后续）**：
+- 若实际运行发现 15 分钟过长（job 积压），可调整回 10 分钟（不
+  必回到 5 分钟）
+- 周内触发密度降低 67%，需关注 lc-repair（每 6h）/ lc-hourly-monitor
+  （每小时）等其它 cron 的节奏衔接
+
 ## v7.1.6 - 2026-09-27 待办收尾：aliases 补全 + 幽灵页修复 + 字段补全 + 蒸馏率验证
 
 用户裁决："按待办清单执行 v7.1.6"——本轮收口 v7.1.5 末提的全部待办：
@@ -3175,7 +3222,7 @@ bsv 的 critic 900s 超时 + new-idea idea_review 600s 超时）在周一
 （scripts/lifecycle/utils.py）用 UTC weekday 判定周末，与业务时区
 北京时间偏差 8 小时——BJ 周一 00:00-08:00（UTC 仍处周日）被误判
 为周末，`run_repair` 走 `_run_weekend_repair` 分支，完全跳过工作日
-failed job 重试与 stale 清理；而微调度器 cron（`*/5 * * * 1-5`，
+failed job 重试与 stale 清理；而微调度器 cron（`*/15 * * * 1-5`，
 本地求值）同一时刻已在正常派活，两套口径分裂。反向 BJ 周六
 00:00-08:00（UTC 周五）被误判为工作日，周末阶段补跑窗口错失。
 

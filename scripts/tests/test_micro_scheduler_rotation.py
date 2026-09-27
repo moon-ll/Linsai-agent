@@ -243,7 +243,7 @@ class MicroSchedulerRotationTests(TestSuite):
         # 测试 7（v6.8.19 修复守护）: 同一时段内连续调用，
         # state["last_proposal_id"] 必须与本次返回的 pid 同步，
         # 否则下次 _rebalance_index 会用旧值校准队列索引，
-        # 表现为同一时段内每 5 分钟轮换一个 proposal，
+        # 表现为同一时段内每 15 分钟轮换一个 proposal，
         # 5 个 optimizing 课题永远跑不完一轮（focus_history 实证见
         # 2026-08-09 23:05 ~ 2026-08-10 00:00 的 60+ 条 5min 轮换记录）。
         # ================================================================
@@ -323,7 +323,7 @@ class MicroSchedulerRotationTests(TestSuite):
         # ================================================================
         # 测试 9（v6.9.31 加固守护）: focus_history 去重——同一 (slot,
         # proposal) 只记一条，50 条上限应覆盖多次时段切换而非约一个时段
-        # bug 现场: 每 5 分钟 tick 追加一条，满时段约 49 条冲掉前一时段
+        # bug 现场: 每 15 分钟 tick 追加一条，满时段约 49 条冲掉前一时段
         # 全部记录，_count_consecutive_slots 在时段切换时恒为 1，
         # MAX_SOFT_STUCK_SLOTS=2 软卡死防线对满时段失效。
         # ================================================================
@@ -335,7 +335,7 @@ class MicroSchedulerRotationTests(TestSuite):
         ctrl9 = self._make_mock_controller({pid_a: {"optimization_rounds": 0}})
         self._patch_round_complete({1: False})  # round 1 未完成且无推进
 
-        # 同一时段连续调用 20 次（模拟 5 分钟 tick）
+        # 同一时段连续调用 20 次（模拟 15 分钟 tick）
         for _ in range(20):
             self.ms._focus_proposal_for_slot(ctrl9, slot_index=0, optimizing=optimizing)
         persisted9 = json.loads(focus_path.read_text(encoding="utf-8"))
@@ -386,7 +386,7 @@ class MicroSchedulerRotationTests(TestSuite):
         self._patch_round_complete({1: False})
 
         # slot 0 首次 tick 聚焦 pid_a（记录基线 done=24）；再补一次同时段
-        # tick 补记 focus_history（真实运行 5 分钟一 tick，时段内第二次
+        # tick 补记 focus_history（真实运行 15 分钟一 tick，时段内第二次
         # 走同时段分支追加 history——切换分支提前 return 不追加）。
         self.ms._focus_proposal_for_slot(ctrl10, slot_index=0, optimizing=optimizing)
         self.ms._focus_proposal_for_slot(ctrl10, slot_index=0, optimizing=optimizing)

@@ -9,7 +9,7 @@ test_weekend_local_timezone.py — _is_weekend 本地时区口径回归测试（
 repair 才自愈——每周一凌晨固定损失 6-12h 自愈时效。反向 BJ 周六
 00:00-08:00（UTC 周五）被误判为工作日，周末阶段补跑窗口错失。
 
-修复：改用本地时间 weekday（与微调度器 cron `*/5 * * * 1-5` 的
+修复：改用本地时间 weekday（与微调度器 cron `*/15 * * * 1-5` 的
 本地求值、_weekend_stage_catchup 的 local datetime.now() 同口径）。
 
 用法示例：

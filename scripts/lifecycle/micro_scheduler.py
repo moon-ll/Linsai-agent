@@ -5,7 +5,7 @@
 - 工作日按 4 个时段轮流聚焦单个 proposal。
 - 每个时段只执行当前聚焦 proposal 的 pending job。
 - 同一 proposal 的 researcher 4 子任务可在时段内连贯完成。
-- 全局每 5 分钟只执行一个任务，避免并发过载。
+- 全局每 15 分钟只执行一个任务，避免并发过载。
 
 时段定义（可配置）：
     00:30-03:30, 04:00-08:00, 08:30-12:30, 18:30-22:30
@@ -1042,7 +1042,7 @@ def _update_kanban(
         KANBAN_PATH.parent.mkdir(parents=True, exist_ok=True)
         # v6.9.1: 合并写——先读入现有看板再覆盖自有键，保留其他写入方的数据
         # （lifecycle_monitor 的 alerts/hourly_monitor、sync_engine 的 kb_metrics）。
-        # 原实现整文件替换，工作时段内每 5 分钟剥离一次告警与 KB 指标，
+        # 原实现整文件替换，工作时段内每 15 分钟剥离一次告警与 KB 指标，
         # 导致告警面板数据闪断、趋势雷达/覆盖率持久化失效、心跳时间戳丢失。
         merged = load_json(KANBAN_PATH, default={})
         if isinstance(merged, dict) and merged:
@@ -1367,7 +1367,7 @@ def _focus_proposal_for_slot(
         _save_focus_state(state)
 
     # 记录历史
-    # v6.9.31 加固: 同一 (slot, proposal) 只记一条——旧实现每 5 分钟 tick
+    # v6.9.31 加固: 同一 (slot, proposal) 只记一条——旧实现每 15 分钟 tick
     # 追加一条，50 条上限仅覆盖约一个时段，_count_consecutive_slots 在
     # 时段切换时几乎恒为 1，软卡死防线（MAX_SOFT_STUCK_SLOTS）对满时段
     # 失效。去重后 50 条可覆盖约 50 次时段切换，计数语义不变
@@ -1792,7 +1792,7 @@ def run_micro_scheduler(self, max_jobs: int = 1, time_limit_s: int = 240) -> Dic
 
 
 def schedule_micro_scheduler(self) -> Dict[str, Any]:
-    """创建或更新全局微调度器 cron（每 5 分钟一次）。"""
+    """创建或更新全局微调度器 cron（每 15 分钟一次）。"""
     import hermes_bridge as hb
 
     self._write_generic_wrappers()

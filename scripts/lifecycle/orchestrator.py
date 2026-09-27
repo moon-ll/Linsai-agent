@@ -254,7 +254,7 @@ def run_orchestrator(self) -> Dict[str, Any]:
     """每日编排（v6.7.12）：生成 checkpoint + 确保全局微调度器就位。
 
     v6.7.12 起不再为每个 proposal 创建独立 worker，而是使用单一全局
-    微调度器每 5 分钟扫描并执行一个最优先的 pending job。
+    微调度器每 15 分钟扫描并执行一个最优先的 pending job。
     """
     if _log:
         _log.info("=== 每日编排器（v6.7.12）启动 ===")

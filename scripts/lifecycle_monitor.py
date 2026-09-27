@@ -481,7 +481,7 @@ def _estimate_cron_interval(schedule: str) -> int:
 def _cron_runs_today(schedule: str, today=None) -> bool:
     """判断 cron 表达式星期域是否覆盖今天（工作日-only cron 周末免检）。
 
-    背景（v6.9.2）: lc-micro-scheduler 的 `*/5 * * * 1-5` 周末按设计暂停，
+    背景（v6.9.2）: lc-micro-scheduler 的 `*/15 * * * 1-5` 周末按设计暂停，
     但 _check_cron_status 的陈旧检测此前不感知星期域，从周六起持续误报
     "N小时 未执行"直至周一。本函数解析第 5 域（星期），当天不该执行时
     返回 False，供调用方跳过陈旧/从未执行两项检测。
@@ -578,7 +578,7 @@ def _check_cron_status() -> Optional[Dict[str, Any]]:
                 continue
             schedule = c.get("schedule", "")
             # v6.9.2 修复: 星期域不含今天的 cron（如工作日-only 的
-            # `*/5 * * * 1-5` 在周末）当天本就不该执行，跳过两项检测，
+            # `*/15 * * * 1-5` 在周末）当天本就不该执行，跳过两项检测，
             # 避免从周六起持续误报 "N小时 未执行" 直至周一。
             if not _cron_runs_today(schedule):
                 continue

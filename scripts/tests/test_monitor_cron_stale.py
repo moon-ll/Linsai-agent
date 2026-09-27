@@ -52,9 +52,9 @@ class MonitorCronStaleTests(TestSuite):
         # 测试 1: _estimate_cron_interval 对三种关键调度返回正确间隔
         # ================================================================
         self.assert_eq(
-            self.monitor._estimate_cron_interval("*/5 * * * 1-5"),
-            300,
-            "每5分钟调度 → 300s",
+            self.monitor._estimate_cron_interval("*/15 * * * 1-5"),
+            900,
+            "每15分钟调度 → 900s",
         )
         self.assert_eq(
             self.monitor._estimate_cron_interval("0 */6 * * *"),
@@ -85,7 +85,7 @@ class MonitorCronStaleTests(TestSuite):
         # v6.9.2: 星期域感知后，micro-scheduler 的调度须覆盖"今天"，
         # 否则周末运行本测试命中免检分支（返回 None）。按当天动态构造。
         today_wd = datetime.now().date().weekday()
-        micro_sched = "*/5 * * * 1-5" if today_wd < 5 else "*/5 * * * 6,0"
+        micro_sched = "*/15 * * * 1-5" if today_wd < 5 else "*/15 * * * 6,0"
 
         def _full_set(overrides):
             # v6.9.98: 周末输入链多轮化——首轮 + 锚点轮 + 夜间轮全部入册，
@@ -160,7 +160,7 @@ class MonitorCronStaleTests(TestSuite):
 
         # ================================================================
         # 测试 4: 真正停滞的 cron（远超调度间隔）应被标记
-        # 场景：lc-micro-scheduler（每5分钟）已 3h 未运行 → 应告警。
+        # 场景：lc-micro-scheduler（每15分钟）已 3h 未运行 → 应告警。
         # ================================================================
         three_h_ago = now - __import__("datetime").timedelta(hours=3)
         crons_stuck = _full_set({"lc-micro-scheduler": iso(three_h_ago)})
@@ -172,7 +172,7 @@ class MonitorCronStaleTests(TestSuite):
 
         self.assert_true(
             result is not None and result.get("type") == "cron_stale",
-            "每5分钟 cron 3h 未运行应触发 cron_stale 告警",
+            "每15分钟 cron 3h 未运行应触发 cron_stale 告警",
             f"实际结果: {result}",
         )
 

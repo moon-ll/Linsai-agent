@@ -124,10 +124,10 @@ class GhostWriteGuardTests(TestSuite):
         eight_h_ago = iso(now - timedelta(hours=8))
         now_iso = iso(now)
         # v6.9.99：星期域感知修复（对齐 test_monitor_cron_stale）——
-        # 固定 `*/5 * * * 1-5` 在周末被 _cron_runs_today 免检分支跳过，
+        # 固定 `*/15 * * * 1-5` 在周末被 _cron_runs_today 免检分支跳过，
         # stale 断言周日必失败；按当天动态构造保证每天都命中 stale 检测。
-        micro_sched = ("*/5 * * * 1-5" if datetime.now().weekday() < 5
-                       else "*/5 * * * 6,0")
+        micro_sched = ("*/15 * * * 1-5" if datetime.now().weekday() < 5
+                       else "*/15 * * * 6,0")
 
         def _cron(name, sched, last_run, **extra):
             d = {"name": name, "next_run": now_iso, "status": "active"}

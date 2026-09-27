@@ -95,11 +95,11 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="安装周末任务 cron（输入/输出/反思）")
     parser.add_argument("--teardown-weekend", action="store_true",
                         help="卸载周末任务 cron")
-    # v6.7.12: 全局微调度器（5 分钟一轮， researcher 4 子任务连贯执行）
+    # v6.7.12: 全局微调度器（15 分钟一轮， researcher 4 子任务连贯执行）
     parser.add_argument("--micro-scheduler", action="store_true",
                         help="手动运行一次全局微调度器")
     parser.add_argument("--setup-micro-scheduler", action="store_true",
-                        help="安装全局微调度器 cron（每 5 分钟）")
+                        help="安装全局微调度器 cron（每 15 分钟）")
     parser.add_argument("--remove-micro-scheduler", action="store_true",
                         help="卸载全局微调度器 cron")
     # v6.8.1: 看板与故障恢复

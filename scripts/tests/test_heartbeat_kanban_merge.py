@@ -11,7 +11,7 @@ test_heartbeat_kanban_merge.py — repair 心跳互查绑定与看板合并写�
    "[repair] monitor 心跳互查异常: 'LifecycleCronController' object has no
     attribute '_check_monitor_heartbeat'"）
 
-2. _update_kanban 整文件替换剥离其他写入方的键——工作时段内微调度器每 5 分钟
+2. _update_kanban 整文件替换剥离其他写入方的键——工作时段内微调度器每 15 分钟
    重写 system-kanban.json，alerts（monitor 告警区）、hourly_monitor（心跳
    时间戳）、kb_metrics（趋势雷达/覆盖率）全部丢失，直到下一次整点 monitor
    合并写才恢复。v6.9.1 改为合并写（先读现有再覆盖自有键）。
