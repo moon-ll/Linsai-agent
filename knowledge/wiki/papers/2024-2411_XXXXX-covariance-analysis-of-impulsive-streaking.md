@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2411_XXXXX-covariance-analysis-of-impulsive-streaking"
 type: "papers"
 created: "2026-09-26T23:50:46Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:10Z"
 tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2024-2411.XXXXX-covariance-analysis-of-impulsive-streaking.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_26000-modulating-nonlinear-optical-responses-in-3r-mos2-fabry-péro"
 type: "papers"
 created: "2026-09-26T14:20:50Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:40Z"
 tags: []
 related: ["交变磁体", "强场超快", "相位匹配"]
 source_raw: "2026-2603.26000-modulating-nonlinear-optical-responses-in-3r-mos2-fabry-péro.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

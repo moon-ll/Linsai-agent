@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2412_01716-extreme-ultraviolet-spatiotemporal-vortices-via-high-harmoni"
 type: "papers"
 created: "2026-08-29T12:19:35Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:25Z"
 tags: []
 related: ["RABBITT", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2412.01716-extreme-ultraviolet-spatiotemporal-vortices-via-high-harmoni.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2506_09317-engineering-topological-phase-transitions-via-sliding-ferroe"
 type: "papers"
 created: "2026-09-26T14:17:30Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:20Z"
 tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2506.09317-engineering-topological-phase-transitions-via-sliding-ferroe.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2609_01844-symmetry-selective-nonrelativistic-spin-splitting-in-antifer"
 type: "papers"
 created: "2026-09-26T11:49:46Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:50Z"
 tags: []
 related: ["2510.00605", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2609.01844-symmetry-selective-nonrelativistic-spin-splitting-in-antifer.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

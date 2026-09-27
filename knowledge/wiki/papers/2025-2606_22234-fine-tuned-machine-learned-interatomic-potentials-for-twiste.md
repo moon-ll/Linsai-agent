@@ -1,13 +1,17 @@
 ---
 
+
 title: "2025-2606_22234-fine-tuned-machine-learned-interatomic-potentials-for-twiste"
 type: "papers"
 created: "2026-09-26T14:52:00Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2025-2606.22234-fine-tuned-machine-learned-interatomic-potentials-for-twiste.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2410_09677-optical-manifestations-of-quantum-geometry-in-electron-phono"
 type: "papers"
 created: "2026-09-27T02:06:31Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:09Z"
 tags: []
 related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2024-2410.09677-optical-manifestations-of-quantum-geometry-in-electron-phono.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

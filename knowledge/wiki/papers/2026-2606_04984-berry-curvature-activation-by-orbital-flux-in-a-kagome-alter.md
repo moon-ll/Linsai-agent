@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_04984-berry-curvature-activation-by-orbital-flux-in-a-kagome-alter"
 type: "papers"
 created: "2026-09-27T00:40:34Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:45Z"
 tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2606.04984-berry-curvature-activation-by-orbital-flux-in-a-kagome-alter.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

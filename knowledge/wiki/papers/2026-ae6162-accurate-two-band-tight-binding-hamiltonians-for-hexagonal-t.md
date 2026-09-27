@@ -1,4 +1,5 @@
 ---
+
 title: "2026-ae6162-accurate-two-band-tight-binding-hamiltonians-for-hexagonal-t"
 type: "papers"
 created: "2026-09-26T10:56:01Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T10:57:19Z"
 tags: []
 related: ["Berry曲率", "强场超快", "高次谐波产生"]
 source_raw: "2026-ae6162-accurate-two-band-tight-binding-hamiltonians-for-hexagonal-t.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

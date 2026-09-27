@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260729351-electronic-damage-suppression-in-x-ray-diffra"
 type: "papers"
 created: "2026-08-29T12:42:26Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T05:00:11Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-260729351-electronic-damage-suppression-in-x-ray-diffra.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Electronic Damage Suppression in X-ray Diffraction with Attosecond X-ray Pulses

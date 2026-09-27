@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s41566-024-01556-2-attosecond-transient-interferometry"
 type: "papers"
 created: "2026-09-26T22:54:29Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:33Z"
 tags: []
 related: ["强场超快", "量子几何反演"]
 source_raw: "2025-s41566-024-01556-2-attosecond-transient-interferometry.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41566-024-01556"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

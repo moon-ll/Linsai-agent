@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o"
 type: "papers"
 created: "2026-09-27T00:19:26Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:49Z"
 tags: []
 related: ["2608.26099"]
 source_raw: "2026-2608.26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

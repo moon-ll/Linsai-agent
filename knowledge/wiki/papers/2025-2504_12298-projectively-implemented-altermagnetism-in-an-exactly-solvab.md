@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2504_12298-projectively-implemented-altermagnetism-in-an-exactly-solvab"
 type: "papers"
 created: "2026-08-30T04:52:46Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:41Z"
 tags: []
 related: ["交变磁体"]
 source_raw: "2025-2504.12298-projectively-implemented-altermagnetism-in-an-exactly-solvab.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

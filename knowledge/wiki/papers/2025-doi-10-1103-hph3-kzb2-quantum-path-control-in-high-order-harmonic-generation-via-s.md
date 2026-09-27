@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s"
 type: "papers"
 created: "2026-09-26T13:04:37Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:32Z"
 tags: []
 related: ["强场超快", "相位匹配", "量子几何反演"]
 source_raw: "2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1103/hph3-kzb2"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

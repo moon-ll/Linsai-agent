@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_14875-probing-topological-floquet-states-in-graphene-with-ultrafas"
 type: "papers"
 created: "2026-09-26T04:56:41Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T04:59:37Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2026-2602.14875-probing-topological-floquet-states-in-graphene-with-ultrafas.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

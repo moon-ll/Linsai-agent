@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2602_04370-limitations-of-an-approximative-phase-space-description-in-s"
 type: "papers"
 created: "2026-09-26T22:13:25Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:36Z"
 tags: []
 related: ["2602.04370", "量子几何反演"]
 source_raw: "2026-2602.04370-limitations-of-an-approximative-phase-space-description-in-s.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

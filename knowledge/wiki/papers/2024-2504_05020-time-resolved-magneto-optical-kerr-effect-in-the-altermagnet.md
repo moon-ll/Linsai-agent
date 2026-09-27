@@ -1,4 +1,5 @@
 ---
+
 title: "Time-resolved magneto-optical Kerr effect in the altermagnet candidate MnTe"
 type: "papers"
 created: "2026-09-27T10:51:21Z"
@@ -6,11 +7,14 @@ updated: "2026-09-27T10:54:53Z"
 tags: ["papers", "altermagnet", "MnTe", "TR-MOKE", "ultrafast", "magnon-phonon coupling", "strong-field optics"]
 related: ["pump-probe", "交变磁体", "强场太赫兹驱动", "强场超快", "时间分辨磁光克尔效应", "磁振子-声子耦合", "超快磁化动力学"]
 source_raw: "2024-2504.05020-time-resolved-magneto-optical-kerr-effect-in-the-altermagnet.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.65
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Time-resolved magneto-optical Kerr effect in the altermagnet candidate MnTe

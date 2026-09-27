@@ -1,4 +1,5 @@
 ---
+
 title: "无长程序下的交变磁性：自旋劈裂的动量依赖织构"
 type: "papers"
 created: "2026-09-02T10:52:22Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T05:00:17Z"
 tags: ["交变磁性", "自旋-轨道耦合", "动量依赖织构", "无长程序", "理论"]
 related: ["Altermagnetism", "Berry curvature", "MnPS3", "Momentum-dependent spin splitting", "Spin-orbit coupling", "Ultrafast spin dynamics", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快"]
 source_raw: "2026-2607.15954-altermagnetism-without-a-long-range-order.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.45
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 无长程序下的交变磁性：自旋劈裂的动量依赖织构

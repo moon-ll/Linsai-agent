@@ -1,14 +1,20 @@
 ---
+
+
 title: "2026-260628809-inter-band-coherence-effects-in-disordered-cr"
 type: "papers"
 created: "2026-09-26T04:54:13Z"
 updated: "2026-09-26T05:00:01Z"
 tags: []
 related: ["Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation", "固体高次谐波", "强场超快"]
-source_raw: "2026-260628809-inter-band-coherence-effects-in-disordered-cr.md"
+source_raw: ""  # v7.1.6: 自指 bug，已清空；raw/papers 不存在此论文（arxiv_id 元数据错配）
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
+
 ---
 
 • ---

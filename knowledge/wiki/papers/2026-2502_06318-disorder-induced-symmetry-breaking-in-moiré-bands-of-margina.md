@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2502_06318-disorder-induced-symmetry-breaking-in-moiré-bands-of-margina"
 type: "papers"
 created: "2026-09-26T15:12:11Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:34Z"
 tags: []
 related: ["强场超快", "相位匹配"]
 source_raw: "2026-2502.06318-disorder-induced-symmetry-breaking-in-moiré-bands-of-margina.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

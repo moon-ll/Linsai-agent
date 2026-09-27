@@ -1,5 +1,6 @@
 ---
 
+
 title: "2022-2206_08333-self-probed-ptychography-from-semiconductor-high-harmonic-ge"
 type: "papers"
 created: "2026-09-27T03:06:00Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:57:59Z"
 tags: []
 related: ["固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.08333-self-probed-ptychography-from-semiconductor-high-harmonic-ge.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

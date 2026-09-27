@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_22751-correlated-quantum-dephasometry-symmetry-resolved-noise-spec"
 type: "papers"
 created: "2026-08-29T10:34:25Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:51Z"
 tags: []
 related: ["Berry曲率", "arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2604.22751-correlated-quantum-dephasometry-symmetry-resolved-noise-spec.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

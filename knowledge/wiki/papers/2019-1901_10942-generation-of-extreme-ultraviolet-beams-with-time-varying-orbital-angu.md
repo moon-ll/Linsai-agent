@@ -1,4 +1,6 @@
 ---
+
+
 title: "2019-1901_10942-generation-of-extreme-ultraviolet-beams-with-time-varying-orbital-angu"
 type: "papers"
 created: "2026-09-20T12:01:09Z"
@@ -6,9 +8,14 @@ updated: "2026-09-26T04:57:56Z"
 tags: []
 related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2019-1901.10942-generation-of-extreme-ultraviolet-beams-with-time-varying-orbital-angu.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1126/science.aaw9486"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

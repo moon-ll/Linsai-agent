@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s11082-025-08339-1-influence-of-two-color-pump-and-laser-chirp-on-resonant-harm"
 type: "papers"
 created: "2026-09-27T01:03:33Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:32Z"
 tags: []
 related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
 source_raw: "2025-s11082-025-08339-1-influence-of-two-color-pump-and-laser-chirp-on-resonant-harm.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s11082-025-08339"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

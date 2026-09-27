@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag"
 type: "papers"
 created: "2026-09-26T23:59:36Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:46Z"
 tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2026-2607.04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

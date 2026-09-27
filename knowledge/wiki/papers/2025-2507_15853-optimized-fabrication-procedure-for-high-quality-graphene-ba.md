@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2507_15853-optimized-fabrication-procedure-for-high-quality-graphene-ba"
 type: "papers"
 created: "2026-08-29T11:18:36Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:53Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-2507.15853-optimized-fabrication-procedure-for-high-quality-graphene-ba.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

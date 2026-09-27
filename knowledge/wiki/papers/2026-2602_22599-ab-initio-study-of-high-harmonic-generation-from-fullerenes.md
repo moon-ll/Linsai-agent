@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2602_22599-ab-initio-study-of-high-harmonic-generation-from-fullerenes"
 type: "papers"
 created: "2026-09-26T11:47:00Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:38Z"
 tags: []
 related: ["三步模型", "高次谐波产生"]
 source_raw: "2026-2602.22599-ab-initio-study-of-high-harmonic-generation-from-fullerenes.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

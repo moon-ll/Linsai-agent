@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2410_19655-the-advantages-of-polarization-control-in-rabbitt"
 type: "papers"
 created: "2026-08-29T12:25:28Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:58:22Z"
 tags: []
 related: ["2410.19655", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配"]
 source_raw: "2024-2410.19655-the-advantages-of-polarization-control-in-rabbitt.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2410.19655"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:19Z"
 merged_from: ["wiki/papers/2410.19655.md"]
+
+
 
 ---
 

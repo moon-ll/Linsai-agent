@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2503_11442-controllable-antiferromagnetic-ferromagnetic-phase-transitio"
 type: "papers"
 created: "2026-08-29T03:35:28Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:38Z"
 tags: []
 related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2503.11442-controllable-antiferromagnetic-ferromagnetic-phase-transitio.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

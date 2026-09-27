@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2410_02002-exploring-the-equivalence-of-causality-based-and-quantum-mec"
 type: "papers"
 created: "2026-09-26T13:58:31Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:08Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2024-2410.02002-exploring-the-equivalence-of-causality-based-and-quantum-mec.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

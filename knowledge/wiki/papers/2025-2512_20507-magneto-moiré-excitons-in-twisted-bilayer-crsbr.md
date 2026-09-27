@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_20507-magneto-moiré-excitons-in-twisted-bilayer-crsbr"
 type: "papers"
 created: "2026-08-29T09:12:01Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:17Z"
 tags: []
 related: ["general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2025-2512.20507-magneto-moiré-excitons-in-twisted-bilayer-crsbr.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

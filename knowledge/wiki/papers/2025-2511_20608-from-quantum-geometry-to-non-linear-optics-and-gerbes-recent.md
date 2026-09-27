@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2511_20608-from-quantum-geometry-to-non-linear-optics-and-gerbes-recent"
 type: "papers"
 created: "2026-09-26T12:25:17Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:29Z"
 tags: []
 related: ["arpes", "拓扑绝缘体"]
 source_raw: "2025-2511.20608-from-quantum-geometry-to-non-linear-optics-and-gerbes-recent.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

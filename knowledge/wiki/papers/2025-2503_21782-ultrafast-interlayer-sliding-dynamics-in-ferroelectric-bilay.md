@@ -1,5 +1,6 @@
 ---
 
+
 title: "论文精读：铁电双层中的超快层间滑移动力学（arXiv:2503.21782）"
 type: "papers"
 created: "2026-08-27T05:05:45Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:58:39Z"
 tags: ["sliding-ferroelectrics", "h-BN", "pump-probe", "层间滑移", "first-principles", "THz非易失存储", "2D材料"]
 related: ["2025-2504_15672-quantum-metric-probed-by-nonlinear-optical-responses-in-2d-r", "2025-2504_18845-readout-of-band-topology-via-high-order-harmonic-spectroscop", "2025-2505_14621-strong-field-control-of-stacking-order-in-2d-materials-via-c", "2025-2506_10245-sliding-ferroelectric-switching-dynamics-in-bilayer-hexagona", "2503.21782", "2504.15672", "2504.18845", "2505.14621", "2506.10245", "Berry曲率", "Berry曲率调控", "MnPS3", "Rashba自旋劈裂", "general-berry-mnps3-rashba-20260816", "层间剪切模", "强场THz驱动", "强场超快", "滑移铁电性", "相干声子"]
 source_raw: "2025-2503.21782-ultrafast-interlayer-sliding-dynamics-in-ferroelectric-bilay.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:31Z"
 merged_from: ["wiki/papers/2503.21782.md"]
+
 
 ---
 

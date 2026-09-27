@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2503_15882-optical-control-of-the-moiré-twist-angle"
 type: "papers"
 created: "2026-09-26T10:56:32Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T10:57:15Z"
 tags: []
 related: ["pump-probe", "强场超快"]
 source_raw: "2025-2503.15882-optical-control-of-the-moiré-twist-angle.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

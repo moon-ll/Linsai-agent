@@ -1,4 +1,5 @@
 ---
+
 title: "2017-PhysRevX_7_041030-attosecond-streaking-in-the-water-window-a-new-regime-of-att"
 type: "papers"
 created: "2026-09-26T22:40:46Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:57:58Z"
 tags: []
 related: ["FROG"]
 source_raw: "2017-PhysRevX.7.041030-attosecond-streaking-in-the-water-window-a-new-regime-of-att.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2511_23471-wilson-loops-symmetries-and-selective-bulk-boundary-correspo"
 type: "papers"
 created: "2026-09-27T00:36:44Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:29Z"
 tags: []
 related: ["拓扑绝缘体"]
 source_raw: "2025-2511.23471-wilson-loops-symmetries-and-selective-bulk-boundary-correspo.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

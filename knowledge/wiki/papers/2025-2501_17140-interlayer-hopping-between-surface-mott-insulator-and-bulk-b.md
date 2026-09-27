@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2501_17140-interlayer-hopping-between-surface-mott-insulator-and-bulk-b"
 type: "papers"
 created: "2026-09-25T17:58:34Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:34Z"
 tags: []
 related: ["arpes", "dmft", "强场超快"]
 source_raw: "2025-2501.17140-interlayer-hopping-between-surface-mott-insulator-and-bulk-b.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

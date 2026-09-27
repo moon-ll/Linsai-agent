@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s41467-025-59864-2-reconfigurable-terahertz-optoelectronic-logic-through-charge"
 type: "papers"
 created: "2026-09-27T04:55:30Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:33Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-s41467-025-59864-2-reconfigurable-terahertz-optoelectronic-logic-through-charge.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41467-025-59864"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

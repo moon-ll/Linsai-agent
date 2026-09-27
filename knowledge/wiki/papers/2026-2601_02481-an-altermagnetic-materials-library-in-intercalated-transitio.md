@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2601_02481-an-altermagnetic-materials-library-in-intercalated-transitio"
 type: "papers"
 created: "2026-08-29T11:20:11Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:32Z"
 tags: []
 related: ["arpes", "dmft", "交变磁体", "强场超快"]
 source_raw: "2026-2601.02481-an-altermagnetic-materials-library-in-intercalated-transitio.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

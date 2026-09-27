@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2511_15268-photoinduced-topological-phase-transition-in-monolayer-1t-mo"
 type: "papers"
 created: "2026-09-26T14:28:24Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:29Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2025-2511.15268-photoinduced-topological-phase-transition-in-monolayer-1t-mo.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

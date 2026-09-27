@@ -1,13 +1,17 @@
 ---
 
+
 title: "2012-1207_4653-beyond-carbon-k-edge-harmonic-emission-using-spatial-and-tem"
 type: "papers"
 created: "2026-08-29T17:53:07Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2012-1207.4653-beyond-carbon-k-edge-harmonic-emission-using-spatial-and-tem.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

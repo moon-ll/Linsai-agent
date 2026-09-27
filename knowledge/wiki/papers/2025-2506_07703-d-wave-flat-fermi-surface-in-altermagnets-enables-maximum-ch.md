@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2506_07703-d-wave-flat-fermi-surface-in-altermagnets-enables-maximum-ch"
 type: "papers"
 created: "2026-08-29T12:50:36Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:47Z"
 tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2025-2506.07703-d-wave-flat-fermi-surface-in-altermagnets-enables-maximum-ch.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

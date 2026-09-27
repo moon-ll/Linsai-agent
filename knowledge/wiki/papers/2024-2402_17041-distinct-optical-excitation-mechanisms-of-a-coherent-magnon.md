@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2402_17041-distinct-optical-excitation-mechanisms-of-a-coherent-magnon"
 type: "papers"
 created: "2026-09-26T23:10:06Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T04:58:03Z"
 tags: []
 related: ["Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet", "MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2024-2402.17041-distinct-optical-excitation-mechanisms-of-a-coherent-magnon.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1103/PhysRevLett.134.066903"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:43Z"
 merged_from: ["wiki/papers/2402.17041.md"]
+
+
 
 ---
 

@@ -1,4 +1,6 @@
 ---
+
+
 title: "Band splitting in the altermagnet CrSb (Mineev, PRB 2026)"
 type: "papers"
 created: "2026-09-27T10:54:32Z"
@@ -6,11 +8,16 @@ updated: "2026-09-27T10:54:58Z"
 tags: ["altermagnet", "CrSb", "spin-splitting", "magnetic-group-theory", "ultrafast-order-parameter-readout"]
 related: ["alternagnetism", "arpes", "general-order-parameter-ultrafast-readout", "pump-probe", "spin-group-symmetry", "ultrafast-magneto-optics", "强场超快"]
 source_raw: "2026-PhysRevB.114.065130-band-splitting-in-the-altermagnet-crsb.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.55
+aliases: ["PRB"]
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
+
 ---
 
 # Band splitting in the altermagnet CrSb (Mineev, PRB 2026)

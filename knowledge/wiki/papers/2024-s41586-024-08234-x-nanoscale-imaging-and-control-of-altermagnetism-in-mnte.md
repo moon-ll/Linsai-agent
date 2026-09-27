@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-s41586-024-08234-x-nanoscale-imaging-and-control-of-altermagnetism-in-mnte"
 type: "papers"
 created: "2026-09-25T21:02:32Z"
@@ -6,9 +8,14 @@ updated: "2026-09-26T04:58:31Z"
 tags: []
 related: ["general-new-idea-20260822", "固体高次谐波", "强场超快"]
 source_raw: "2024-s41586-024-08234-x-nanoscale-imaging-and-control-of-altermagnetism-in-mnte.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41586-024-08234"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_25282-piezomagnetic-effect-of-a-rare-earth-based-altermagnet-tbpt6"
 type: "papers"
 created: "2026-09-26T11:19:12Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:43Z"
 tags: []
 related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2604.25282-piezomagnetic-effect-of-a-rare-earth-based-altermagnet-tbpt6.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

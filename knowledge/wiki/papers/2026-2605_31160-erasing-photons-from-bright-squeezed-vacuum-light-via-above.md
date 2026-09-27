@@ -1,5 +1,6 @@
 ---
 
+
 title: "Erasing photons from bright squeezed vacuum light via above-threshold ionization（论文精读）"
 type: "papers"
 created: "2026-08-25T04:58:13Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T05:00:00Z"
 tags: ["BSV", "阈上电离", "强场物理", "非经典光", "光子擦除", "量子强场光学", "论文精读"]
 related: ["2605.31160", "BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "光子扣除态", "光子数统计", "强场超快", "明亮压缩真空", "量子轨迹"]
 source_raw: "2026-2605.31160-erasing-photons-from-bright-squeezed-vacuum-light-via-above.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:42Z"
 merged_from: ["wiki/papers/2605.31160.md"]
+
 
 ---
 

@@ -1,4 +1,5 @@
 ---
+
 title: "2024-doi-10-5281-zenodo-20816498-improving-absorption-spectroscopy-measurements-in-xfel-exper"
 type: "papers"
 created: "2026-09-26T23:10:36Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:13Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2024-doi-10-5281-zenodo-20816498-improving-absorption-spectroscopy-measurements-in-xfel-exper.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

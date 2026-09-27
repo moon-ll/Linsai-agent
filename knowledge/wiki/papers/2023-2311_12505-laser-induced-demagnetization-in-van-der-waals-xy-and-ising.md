@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2023-2311_12505-laser-induced-demagnetization-in-van-der-waals-xy-and-ising"
 type: "papers"
 created: "2026-09-26T14:12:06Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T04:58:01Z"
 tags: []
 related: ["Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快"]
 source_raw: "2023-2311.12505-laser-induced-demagnetization-in-van-der-waals-xy-and-ising.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1103/PhysRevMaterials.8.014408"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2311.12505.md"]
+
+
 
 ---
 
@@ -189,3 +196,23 @@ MPS₃（M=Mn, Fe, Co, Ni）家族是研究 2D 磁性的范德华基准体系，
 - [[pump-probe]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：exLD 泵浦-探测对比研究 XY/Ising 反铁磁退磁（NiPS₃ vs FePS₃：退磁度临界指数匹配普适类，临界慢化由磁比热 λ 峰决定而非耦合常数）
+
+**原理**：交换线二色性（exLD）作 zigzag 反铁磁序探针：沿 c 轴入射、a/b 偏振吸收差，敏感 zigzag 序且不依赖 AFM 矢量 L 取向（区别于要求 L 在面内的 Voigt/Kerr——后者在 FePS₃ 薄片几何天然消失，exLD 对铁磁背景免疫）；exLD∝L²。对照设计：NiPS₃（2D XY，T_N=155 K）与 FePS₃（2D Ising，T_N=118 K）晶体结构/zigzag 序/绝缘性几乎相同，仅普适类不同。核心发现：① 退磁度 Δφd 随温度呈临界行为，指数匹配各自普适类——NiPS₃ β=0.21±0.06（2D XY 理论 0.231）、FePS₃ β=0.10±0.03（2D Ising 0.125，穆斯堡尔 0.16±0.01）；需修正实验 T_N（热接触不佳+激光累积加热使 T_N,exp=T_N−约 13 K：142 K/105 K）；② 临界慢化只在 FePS₃ 出现（τ₂ 升至约 100 ps；NiPS₃ 全温区 <15 ps）——两温度模型拟合给出 gsp 同量级（NiPS₃ (3.2±0.8)×10¹⁶、FePS₃ (1.2±0.4)×10¹⁶ W·m⁻³K⁻¹），差异根源是磁比热：FePS₃ 的 Cs(T) 在 T_N 有 λ 峰（比热发散致慢化）、NiPS₃ 无特征（τ₂=τs=Cs/gsp）——'退磁快慢必须扣除热力学比热背景才是自旋动力学的度量'；③ FePS₃ 快分量 τ₁≈1.5 ps 温度无关、非退磁通道（可能为光学系数 D 含 J 的激光诱导变化）；④ 远离 T_N 两材料退磁均约 5–10 ps，补齐 MPS₃ 家族谱：MnPS₃ 约 30 ps→Fe/Ni 5-10 ps→CoPS₃ 约 2 ps——与未淬灭轨道角动量（Mn 零→Co 最强）相关但非充分条件；⑤ NiPS₃ 退磁度在 Ep=1.88 eV（局域 d-d 跃迁）共振增强——泵浦光子能量是选择性激发通道旋钮；FePS₃ 1.63–1.97 eV 无光谱依赖。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | 机械剥离薄片（Ar 手套箱）于 Si/285 nm SiO₂：NiPS₃ 约 80 µm×200 nm、FePS₃ 约 90 µm×180 nm（>50 nm 体材料行为）；带隙 1.7/1.5 eV；T_N 155/118 K | 研究方法·材料与样品 |
+| Raman 表征 | 532 nm、0.4 mW、1800 lines/mm、NA=0.55、光斑 2 µm；NiPS₃：P1 峰 178.3 cm⁻¹ 劈裂 Δω∝|T−T_N|^{2β} 得 β=0.24±0.04、T_N=155±0.5 K；FePS₃：ZF1 峰（87 cm⁻¹）积分强度归零定 T_N=118 K | 研究方法·结构/磁性表征（Raman） |
+| 泵浦-探测 | Yb:KGW（PHAROS）170 fs、1.2 eV 探测、5 kHz；OPA 泵浦 1.63–1.97 eV、约 170 fs、通量 2.5 mJ/cm²、约 5° 入射、光斑约 35 µm；探测 7 mJ/cm² 正入射 11 µm（线性已验证）；穿透深度：NiPS₃ 泵 300 nm/探 4 µm、FePS₃ 800 nm/7 µm；T=78–295 K | 研究方法·超快泵浦-探测 |
+| 分析方法 | exLD 探针（zigzag 序敏感、不依赖 L 取向）；T=173 K>T_N 参考曲线扣背景；退磁度取 Δt=45 ps 处 Δφd；双指数拟合 Δφ=ΣB_i[e^{−Δt/τ_i}−1]；序参量幂律 Δφd=D[(T_N−(T+ΔTs))^{2β}−(T_N−T)^{2β}]；两温度模型（忽略电子，e-ph 约 2 ps 快平衡）：ρC_p/μ·dT_p/dt=gsp(Ts−Tp)+P(t)、ρCs/μ·dTs/dt=gsp(Tp−Ts)；Cp 用 Debye 函数拟文献总比热、Cs=C−Cp | 研究方法·核心探针·数据分析·理论建模 |
+| 关键数值 | β：NiPS₃ 0.21±0.06（XY）、FePS₃ 0.10±0.03（Ising）；T_N,exp=T_N−约 13 K（142/105 K）；临界慢化仅 FePS₃（τ₂→100 ps vs NiPS₃ <15 ps）；gsp：3.2±0.8 vs 1.2±0.4×10¹⁶ W m⁻³K⁻¹；远临界区两者均 5-10 ps；FePS₃ τ₁≈1.5 ps 温度无关非退磁；自旋温升 ΔTs<20 K（Ni）/<10 K（Fe）；NiPS₃ 1.88 eV d-d 共振增强 | 主要发现2-6 |
+
+**适用边界**：τ₁ 快分量微观起源未定（ΔD 机制候选）；T_N,exp 以上约 10 K 残余 exLD（短程磁序）模型未涵盖；1.88 eV 共振增强机制（剪切声子角色）与 FePS₃ 无对应效应的原因待研究；180–200 nm 薄片=体材料（单层/少层极限未触及）；轨道角动量-自旋-声子耦合缺第一性原理定量；原文致谢后截断（附录 A 不可见）；两温度模型忽略 magnon-phonon 通道、e-ph 2 ps 假设对 1.5-1.7 eV 带隙绝缘体略简化。
+**代表作**：Kuntu et al., Phys. Rev. Materials 8, 014408 (2024), arXiv:2311.12505；Khusyainov 2023（CoPS₃ 2 ps 对照）；Zhang 2021（FePS₃ 慢化前报道）；关联课题 general-berry-mnps3-rashba-20260816
+*方法卡回补 2026-09-27*

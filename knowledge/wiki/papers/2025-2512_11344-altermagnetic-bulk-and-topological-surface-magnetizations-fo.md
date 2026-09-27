@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_11344-altermagnetic-bulk-and-topological-surface-magnetizations-fo"
 type: "papers"
 created: "2026-09-26T22:00:14Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:30Z"
 tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2025-2512.11344-altermagnetic-bulk-and-topological-surface-magnetizations-fo.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

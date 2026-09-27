@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2404_14553-effect-of-biquadratic-magnetic-exchange-interaction-in-the-2"
 type: "papers"
 created: "2026-09-26T12:05:18Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:03:52Z"
 tags: []
 related: ["Co", "Effect of biquadratic magnetic exchange interaction in the 2D antiferromagnets MPS3 (M=Mn", "Fe", "MnPS3", "Ni)", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2024-2404.14553-effect-of-biquadratic-magnetic-exchange-interaction-in-the-2.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:44Z"
 merged_from: ["wiki/papers/2404.14553.md"]
+
 
 ---
 

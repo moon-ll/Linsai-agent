@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2403_04288-monochromatic-high-harmonic-generation-by-bessel-g"
 type: "papers"
 created: "2026-08-29T15:03:39Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:24Z"
 tags: []
 related: ["交变磁体", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2403.04288-monochromatic-high-harmonic-generation-by-bessel-g.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

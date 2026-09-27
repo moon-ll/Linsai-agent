@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s41524-025-01715-1-technical-review-time-dependent-density-functional-theory-fo"
 type: "papers"
 created: "2026-09-25T18:08:58Z"
@@ -6,9 +8,14 @@ updated: "2026-09-26T04:59:22Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2025-s41524-025-01715-1-technical-review-time-dependent-density-functional-theory-fo.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41524-025-01715"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

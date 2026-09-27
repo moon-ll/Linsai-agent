@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2510_03010-deconstruction-of-the-anisotropic-magnetic-interactions-from"
 type: "papers"
 created: "2026-09-26T04:57:38Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T04:59:05Z"
 tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2510.03010-deconstruction-of-the-anisotropic-magnetic-interactions-from.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

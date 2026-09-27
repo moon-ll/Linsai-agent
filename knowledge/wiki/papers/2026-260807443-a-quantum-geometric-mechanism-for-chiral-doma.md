@@ -1,4 +1,5 @@
 ---
+
 title: "手性畴壁亚稳性的量子几何机制：转角MoTe₂中的理论与泵浦-探测诠释（论文精读）"
 type: "papers"
 created: "2026-08-15T20:05:18Z"
@@ -6,10 +7,13 @@ updated: "2026-09-26T05:00:22Z"
 tags: ["量子几何", "摩尔铁磁体", "畴壁动力学", "能谷电子学", "泵浦探测", "第二陈类", "转角MoTe2", "论文精读"]
 related: ["moiré平带", "skyrmion电荷响应", "位移场调控", "强场超快", "谷极化", "超快磁调控", "量子霍尔铁磁体"]
 source_raw: "2026-260807443-a-quantum-geometric-mechanism-for-chiral-doma.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 手性畴壁亚稳性的量子几何机制：转角MoTe₂中的理论与泵浦-探测诠释（论文精读）

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260804363-polarization-resolved-attosecond-gamma-ray-em"
 type: "papers"
 created: "2026-08-29T18:12:41Z"
@@ -6,9 +7,12 @@ updated: "2026-09-12T10:56:07Z"
 tags: []
 related: ["RABBITT", "pump-probe", "高次谐波产生"]
 source_raw: "2026-260804363-polarization-resolved-attosecond-gamma-ray-em.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 锥靶少周期激光相互作用产生偏振解析阿秒伽马射线发射

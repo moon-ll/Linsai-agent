@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s"
 type: "papers"
 created: "2026-08-29T03:49:05Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:03Z"
 tags: []
 related: ["2509.20876", "Berry曲率", "Corkum", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.20876-quantum-path-control-in-high-order-harmonic-generation-via-s.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:59Z"
 merged_from: ["wiki/papers/2509.20876.md"]
+
 
 ---
 

@@ -1,11 +1,18 @@
 ---
+
+
 title: "2018-1712_08441-attosecond-coherent-control-of-free-electron-wave-functions-using-semi"
 type: "papers"
 created: "2026-09-20T10:55:31Z"
 growth_stage: "seedling"
 source_raw: "2018-1712.08441-attosecond-coherent-control-of-free-electron-wave-functions-using-semi.md"
+auto_grown: true
+review_status: "pending"
+aliases: ["Nat.Commun"]
 digest_level: "abstract"
 related: []
+
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_13901-contrasting-ultrafast-light-driven-electron-hole-interaction"
 type: "papers"
 created: "2026-09-25T18:54:01Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:49Z"
 tags: []
 related: ["交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.13901-contrasting-ultrafast-light-driven-electron-hole-interaction.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

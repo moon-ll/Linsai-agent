@@ -1,5 +1,6 @@
 ---
 
+
 title: "Bright Squeezed Vacuum at Increasing Brightness — 精读笔记"
 type: "papers"
 created: "2026-09-08T10:51:26Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:57:57Z"
 tags: ["BSV", "高增益PDC", "Schmidt模", "角分布", "强场超快关联", "量子光学"]
 related: ["1905.10109", "Schmidt decomposition", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "high-gain regime", "parametric down-conversion", "quantum geometry inversion", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-1905.10109-properties-of-bright-squeezed-vacuum-at-increasing-brightnes.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.6
@@ -15,6 +18,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:41:48Z"
 merged_from: ["wiki/papers/1905.10109.md"]
+
 
 ---
 

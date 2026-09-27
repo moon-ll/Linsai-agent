@@ -1,5 +1,6 @@
 ---
 
+
 title: "2021-2112_01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr"
 type: "papers"
 created: "2026-08-29T08:06:49Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:57:59Z"
 tags: []
 related: ["交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2112.01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

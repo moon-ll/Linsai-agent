@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2605_30584-symmetry-resolved-second-harmonic-generation-in-quantum-and"
 type: "papers"
 created: "2026-09-27T03:27:36Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:53Z"
 tags: []
 related: ["general-mos2-20260905", "固体高次谐波"]
 source_raw: "2026-2605.30584-symmetry-resolved-second-harmonic-generation-in-quantum-and.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:53Z"
 merged_from: ["wiki/papers/2605.30584.md"]
+
 
 ---
 

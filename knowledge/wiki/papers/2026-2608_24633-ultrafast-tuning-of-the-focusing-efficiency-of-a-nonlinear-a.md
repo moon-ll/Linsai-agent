@@ -1,4 +1,5 @@
 ---
+
 title: "Ultrafast tuning of the focusing efficiency of a nonlinear atomically thin lens"
 type: "papers"
 created: "2026-09-27T12:00:08Z"
@@ -6,11 +7,14 @@ updated: "2026-09-27T12:03:56Z"
 tags: ["WSe2", "TMD单层", "二次谐波SHG", "菲涅尔波带片", "原子薄透镜", "超快全光调制", "激子共振"]
 related: ["TMD激子非线性", "二维材料超快调控", "强场超快", "强场超快光学", "非线性纳米光子学"]
 source_raw: "2026-2608.24633-ultrafast-tuning-of-the-focusing-efficiency-of-a-nonlinear-a.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Ultrafast tuning of the focusing efficiency of a nonlinear atomically thin lens

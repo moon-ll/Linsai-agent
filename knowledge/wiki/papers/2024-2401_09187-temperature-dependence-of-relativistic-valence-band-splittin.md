@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2401_09187-temperature-dependence-of-relativistic-valence-band-splittin"
 type: "papers"
 created: "2026-08-29T05:06:31Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:07Z"
 tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2024-2401.09187-temperature-dependence-of-relativistic-valence-band-splittin.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

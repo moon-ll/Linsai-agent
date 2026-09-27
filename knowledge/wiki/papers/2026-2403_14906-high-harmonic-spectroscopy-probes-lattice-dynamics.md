@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2403_14906-high-harmonic-spectroscopy-probes-lattice-dynamics"
 type: "papers"
 created: "2026-08-29T17:59:38Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:24Z"
 tags: ["deepxiv-论文库", "深度解析", "HHG光谱学"]
 related: ["2026-2409_04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t", "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2408.03105", "2409.04216", "2608.18905", "High Harmonic Spectroscopy Probes Lattice Dynamics", "固体高次谐波", "固体高次谐波产生", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2403.14906-high-harmonic-spectroscopy-probes-lattice-dynamics.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:00Z"
 merged_from: ["wiki/papers/2403.14906.md"]
+
 
 ---
 

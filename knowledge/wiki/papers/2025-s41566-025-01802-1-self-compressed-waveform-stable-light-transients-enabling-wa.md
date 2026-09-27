@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s41566-025-01802-1-self-compressed-waveform-stable-light-transients-enabling-wa"
 type: "papers"
 created: "2026-09-26T20:56:18Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:33Z"
 tags: []
 related: ["强场超快", "瞬态吸收光谱", "阿秒条纹相机"]
 source_raw: "2025-s41566-025-01802-1-self-compressed-waveform-stable-light-transients-enabling-wa.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41566-025-01802"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

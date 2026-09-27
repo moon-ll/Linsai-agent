@@ -1,5 +1,6 @@
 ---
 
+
 title: "精读笔记：Mott绝缘体量子光学HHG中激子增强的压缩光产生（Lange, Hansen & Madsen, arXiv:2503.15932）"
 type: "papers"
 created: "2026-08-15T20:24:38Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:58:39Z"
 tags: ["高次谐波", "squeezed-light", "Mott-insulator", "exciton", "quantum-optics", "强场超快", "非经典光"]
 related: ["2503.15932", "BSV驱动HHG", "Hubbard模型", "doublon-holon动力学", "general-quantum-geometry-inversion-20260726", "关联电子体系", "压缩态测量", "固态HHG"]
 source_raw: "2025-2503.15932-excitonic-enhancement-of-squeezed-light-in-quantum-optical-h.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:30Z"
 merged_from: ["wiki/papers/2503.15932.md"]
+
 
 ---
 

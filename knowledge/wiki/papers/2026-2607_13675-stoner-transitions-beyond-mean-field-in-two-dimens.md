@@ -1,5 +1,6 @@
 ---
 
+
 title: "超越平均场的二维电子体系 Stoner 相变：图解蒙特卡洛研究（精读）"
 type: "papers"
 created: "2026-08-15T21:34:21Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T05:00:16Z"
 tags: ["Stoner相变", "图解蒙特卡洛", "能谷电子学", "二维电子体系", "平均场之外", "铁磁序", "能谷极化"]
 related: ["general-order-parameter-ultrafast-readout-20260727", "general-quantum-geometry-inversion-20260726", "低维电子气", "强场超快", "梯形近似", "能谷极化", "超快序参量读出", "量子几何反演"]
 source_raw: "2026-2607.13675-stoner-transitions-beyond-mean-field-in-two-dimens.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "mature"
 has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

@@ -1,4 +1,6 @@
 ---
+
+
 title: "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula"
 type: "papers"
 created: "2026-09-26T13:56:47Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:52Z"
 tags: []
 related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41567-026-03429"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

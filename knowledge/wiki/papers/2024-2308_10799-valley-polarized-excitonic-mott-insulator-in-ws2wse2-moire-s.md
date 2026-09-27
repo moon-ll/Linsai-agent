@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2308_10799-valley-polarized-excitonic-mott-insulator-in-ws2wse2-moire-s"
 type: "papers"
 created: "2026-08-29T03:09:57Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:06Z"
 tags: []
 related: ["2308.10799", "general-moire-strong-field-probe-20260726", "强场超快", "谷极化增强", "高次谐波产生"]
 source_raw: "2024-2308.10799-valley-polarized-excitonic-mott-insulator-in-ws2wse2-moire-s.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:54Z"
 merged_from: ["wiki/papers/2308.10799.md"]
+
 
 ---
 
@@ -177,3 +181,22 @@ merged_from: ["wiki/papers/2308.10799.md"]
 - [[谷极化增强]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：WS₂/WSe₂ 莫尔超晶格谷极化激子莫特绝缘体（PL+圆偏振分辨：IX-IX 排斥 44/32 meV（R/H 堆垛）、谷极化增强近一个量级 7%→50%）
+
+**原理**：在 type-II 能带排列的 WS₂/WSe₂ 莫尔超晶格中证明层间激子（IX）可形成玻色莫特绝缘体并伴随谷极化剧增：① 电子-激子排斥的 PL 蓝移指纹——Mott 绝缘态 n=±1 处 IX PL 蓝移（R 堆垛约 17/9 meV、H 堆垛约 41/19 meV），源于 U_{e-IX}(n=1)≈U_{e-e}−V_{e-h}；DFT 揭示堆垛差异本质：R 堆垛 IX 电子与空穴局域同一莫尔位点（BSe/W）、H 堆垛电子在 AA' 位点/空穴在 BW/W 位点（IX 波函数更延展、V_{e-h} 更小→更大蓝移）；② 高激子密度下的玻色莫特态——n=0 区出现高能峰 X_i²（起始功率 1–25 µW，与每莫尔单胞一个 IX 所需约 10 µW 一致）与 X_i³（仅 4 个 R 堆垛器件、数百 µW；H 堆垛因 IX 延展势阱浅无法稳定三占据）；X_i² 线宽随功率增加反而减小（激子局域化图像，与普通高密度寿命展宽预期相反）；IX-IX 排斥能 R 堆垛约 44 meV/H 堆垛约 32 meV（比 GaAs/AlGaAs 双量子阱大一个量级以上→更高温度可存在）；③ 谷极化增强近一个量级——R 堆垛电荷中性区 IX 基态圆偏振度 ρ 从低功率 7%（2 µW，约 3.5×10¹¹ cm⁻²）增至高功率 50%（390 µW，约 6.9×10¹³ cm⁻²）；X_i² 与 X_i 同号有限极化（排除其它位点/导带起源）；推测源于玻色莫特态下 IX valley 散射抑制甚至光泵诱导铁磁性；④ n>2 时约 1.46 eV 新分支极化反号（额外 IX 电子占 C2 的 LHB、自旋与 C1 相反）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | 干法 pick-up 角度对准 WS₂/WSe₂ 双层；同一芯片旋转一片 WS₂ 180° 同时获 R 堆垛（0°）与 H 堆垛（60°）器件；双栅结构（独立控掺杂与电场）；250 °C 真空退火 500 min | 研究方法·样品制备 |
+| 光学测量 | 共聚焦显微镜光斑约 2 µm；PL：1.96 eV CW（莫尔 A 激子区）/1.70 eV CW（共振激发 WSe₂ 莫尔 A 激子，圆偏振实验）；反射对比度用超连续激光；SHG 用 800 nm Ti:sa 80 MHz/100 mW；多数光谱 4.2 K（4.2–10 K 范围） | 研究方法·光学测量 |
+| 计算与分析 | TWISTER 生成扭转结构+LAMMPS 弛豫+SIESTA DFT：R 堆垛 ∆h=26 meV/∆e=31 meV、H 堆垛 ∆h=35 meV/∆e=32 meV；Lorentzian 拟合提峰位/FWHM；圆偏振度 ρ=(I₊−I₋)/(I₊+I₋) | 研究方法·电子结构计算·数据分析 |
+| 关键数值 | n=±1 蓝移：R 17/9 meV、H 41/19 meV；n=±2：R 约 0、H 17/15 meV；X_i² 起始 1–25 µW、X_i³ 数百 µW（仅 R 堆垛）；U_{ex-ex}：R 约 44 meV、H 约 32 meV（X_i³−X_i² 差约 20 meV 对应三占据降低排斥）；ρ：7%（2 µW，3.5×10¹¹ cm⁻²）→50%（390 µW，6.9×10¹³ cm⁻²）；X_i² FWHM 随功率 1→20 µW 反而减小 | 主要发现1-4·实验条件定量信息 |
+
+**适用边界**：n=±2 蓝移的完整微观模型缺失（涉及 C2/V2 能带与多体相互作用，现有简化模型不足）；ρ 增强的物理起源未定论（valley 散射抑制 vs 光泵诱导铁磁序，需低温磁场/时间分辨 Kerr 验证）；全部为 CW/时间积分测量（莫特态形成时间/valley 弛豫寿命/双占据动力学未测——时间分辨 PL 与强场超快光谱为下一步）；X_i³ 仅部分 R 堆垛器件出现的相图不完整；4.2–5 K 低温（有限温度/无序效应未系统研究）；R 堆垛空穴侧 1.39 eV 吸引层间 trion（binding 约 8 meV）未深入讨论。
+**代表作**：Lian, Meng, ..., Shi, arXiv:2308.10799（Nature 系预印本）；Regan/Tang 2020（费米子 Mott/Wigner 晶体背景）；Lagoin 2022（GaAs 激子莫特前作，排斥能 1-2 meV）；关联课题 general-moire-strong-field-probe-20260726（强场探针样品平台实验基准）
+*方法卡回补 2026-09-27*

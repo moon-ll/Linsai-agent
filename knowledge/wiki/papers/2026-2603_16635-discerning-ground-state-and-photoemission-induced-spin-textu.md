@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_16635-discerning-ground-state-and-photoemission-induced-spin-textu"
 type: "papers"
 created: "2026-09-27T02:24:30Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:39Z"
 tags: []
 related: ["2603.16635", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2603.16635-discerning-ground-state-and-photoemission-induced-spin-textu.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

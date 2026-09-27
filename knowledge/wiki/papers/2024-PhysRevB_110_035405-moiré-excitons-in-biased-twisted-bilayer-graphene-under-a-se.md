@@ -1,4 +1,5 @@
 ---
+
 title: "2024-PhysRevB_110_035405-moiré-excitons-in-biased-twisted-bilayer-graphene-under-a-se"
 type: "papers"
 created: "2026-09-27T04:51:13Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:12Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2024-PhysRevB.110.035405-moiré-excitons-in-biased-twisted-bilayer-graphene-under-a-se.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

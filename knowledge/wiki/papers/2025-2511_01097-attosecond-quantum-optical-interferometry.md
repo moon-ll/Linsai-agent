@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2511_01097-attosecond-quantum-optical-interferometry"
 type: "papers"
 created: "2026-08-29T03:28:29Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:09Z"
 tags: []
 related: ["2511.01097", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.01097-attosecond-quantum-optical-interferometry.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:04Z"
 merged_from: ["wiki/papers/2511.01097.md"]
+
 
 ---
 

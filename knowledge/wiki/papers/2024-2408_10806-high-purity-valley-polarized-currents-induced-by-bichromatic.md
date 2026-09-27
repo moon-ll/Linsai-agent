@@ -1,13 +1,17 @@
 ---
 
+
 title: "2024-2408_10806-high-purity-valley-polarized-currents-induced-by-bichromatic"
 type: "papers"
 created: "2026-09-27T00:52:15Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2024-2408.10806-high-purity-valley-polarized-currents-induced-by-bichromatic.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

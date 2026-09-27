@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2019-1910_13791-on-the-quantum-optical-nature-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T17:22:27Z"
@@ -7,10 +9,15 @@ updated: "2026-09-26T04:57:57Z"
 tags: []
 related: ["Corkum", "Krausz", "三步模型", "强场超快", "相位匹配"]
 source_raw: "2019-1910.13791-on-the-quantum-optical-nature-of-high-harmonic-generation.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1038/s41467-019-13925-5", "Natureof"]
 digest_level: "fulltext"
+
+
 
 ---
 

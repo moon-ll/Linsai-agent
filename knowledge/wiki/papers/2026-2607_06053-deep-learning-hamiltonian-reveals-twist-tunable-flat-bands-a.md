@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_06053-deep-learning-hamiltonian-reveals-twist-tunable-flat-bands-a"
 type: "papers"
 created: "2026-08-29T09:52:49Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:14Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2607.06053-deep-learning-hamiltonian-reveals-twist-tunable-flat-bands-a.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

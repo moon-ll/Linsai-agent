@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260809054-altermagnetism-induced-spin-resolved-electron"
 type: "papers"
 created: "2026-08-29T13:13:23Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T05:00:22Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2026-260809054-altermagnetism-induced-spin-resolved-electron.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Altermagnetism-Induced Spin-resolved electronic structure in Janus FeX₀.₅Y₀.₅ Monolayers (X, Y = S, Se, Te)

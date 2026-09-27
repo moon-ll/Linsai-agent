@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function"
 type: "papers"
 created: "2026-09-27T02:36:29Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:13Z"
 tags: []
 related: ["强场超快", "量子几何反演"]
 source_raw: "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41467-024-44775"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

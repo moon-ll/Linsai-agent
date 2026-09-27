@@ -1,5 +1,6 @@
 ---
 
+
 title: "Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记"
 type: "papers"
 created: "2026-08-27T04:52:52Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T05:00:07Z"
 tags: ["Floquet工程", "交磁体", "反常霍尔效应", "各向异性磁电阻", "Rashba自旋轨道耦合", "二维磁性材料", "超快光控物性"]
 related: ["2606.21281", "Berry曲率", "Berry曲率工程", "Floquet-Bloch理论", "MnPS3", "MnPS3-Rashba方案", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反铁磁自旋电子学", "强场THz/中红外驱动", "强场超快", "非平衡输运"]
 source_raw: "2026-2606.21281-floquet-induced-anisotropic-magnetoresistance-and-anomalous.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.6
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:47Z"
 merged_from: ["wiki/papers/2606.21281.md"]
+
 
 ---
 

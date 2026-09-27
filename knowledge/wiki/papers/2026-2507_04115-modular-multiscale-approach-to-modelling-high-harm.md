@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2507_04115-modular-multiscale-approach-to-modelling-high-harm"
 type: "papers"
 created: "2026-08-29T17:16:14Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:28Z"
 tags: []
 related: ["FROG", "三步模型", "强场超快", "高次谐波产生"]
 source_raw: "2026-2507.04115-modular-multiscale-approach-to-modelling-high-harm.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

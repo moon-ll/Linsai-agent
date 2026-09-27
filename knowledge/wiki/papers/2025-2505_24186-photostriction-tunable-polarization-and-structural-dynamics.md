@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2505_24186-photostriction-tunable-polarization-and-structural-dynamics"
 type: "papers"
 created: "2026-08-29T05:46:42Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:45Z"
 tags: []
 related: ["2505.24186", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "高次谐波产生"]
 source_raw: "2025-2505.24186-photostriction-tunable-polarization-and-structural-dynamics.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:40Z"
 merged_from: ["wiki/papers/2505.24186.md"]
+
 
 ---
 

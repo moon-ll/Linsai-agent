@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2023-2303_03844-nonlinear-dispersion-relation-and-out-of-plane-second-harmon"
 type: "papers"
 created: "2026-08-29T10:53:08Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:58:03Z"
 tags: []
 related: ["2303.03844", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2023-2303.03844-nonlinear-dispersion-relation-and-out-of-plane-second-harmon.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1002/adom.202300958"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:53Z"
 merged_from: ["wiki/papers/2303.03844.md"]
+
+
 
 ---
 
@@ -136,3 +143,24 @@ Janus TMD单层是近年来新兴的二维材料家族，其晶体结构中上�
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Janus TMD 单层面外二阶非线性全张量测绘（MoSSe/WSSe：高 NA 双物镜法激活+收集 χ^(2)_zzz/χ^(2)_xxz，激子共振色散）
+
+**原理**：Janus TMD 镜面破缺使点群从 D3h 降至 C3v，激活面外二阶分量（张量含 5 个独立分量：χ_xzx=χ_yzy、χ_xxz=χ_yyz、χ_zxx=χ_zyy、χ_zzz、χ_yyy=−χ_yxx=−χ_xxy=−χ_xyx）。测量方案：高 NA=0.75 物镜以大角度入射激活面外驱动场并高效收集面外偏振分量——偏振花样呈永不归零的'花朵图样'（对比 D3h MoS₂ 六瓣在特定角度归零），直接证明面外分量；低 NA=0.3 物镜排除面外贡献专测面内色散。按 C3v 对称性公式拟合 I_x/I_y/I_z 方位角依赖（假设 Kleinman 对称 χ_xxz=χ_zxx、引入理论 χ_zzz/χ_xxz 比值）提取全张量。核心数值：远离共振 χ_yyy=51 pm/V、χ_xxz=χ_zxx=6 pm/V、χ_zzz=1.5 pm/V（χ_yyy/χ_xxz=8.4，0.885 eV）；A/B 激子共振增强后 χ_yyy≈150 pm/V（MoSSe）/≈200 pm/V（WSSe）——TMD 单层报道最大值之一。温度依赖：MoSSe 室温 B 激子占优→7 K A/B 相当；WSSe 相反（室温 A 主导→10 K A≈B），且 1.8 eV 以下有未指认额外共振（疑带电激子/缺陷带）。THG 效率：MoSSe χ³_eff=1.55×10⁵ pm²/V²（0.8 eV）、WSSe 1.52×10⁵ pm²/V²（0.83 eV）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品制备 | 室温选择性外延原子替换法：MoSe₂/Si-SiO₂ 与 WSe₂/Al₂O₃ 母片顶层 Se→S 替换；对比样 hBN 封装 MoS₂ | 研究方法·样品制备/合并页 Methods |
+| 光源 | 锁模 Ti:sa 泵浦可调谐 OPO：100 fs、80 MHz | 研究方法·光源 |
+| 测量几何 | 反射几何；高 NA=0.75 物镜（极化分辨 SHG，大角度激活面外）；低 NA=0.3 消色差物镜（色散测量，排除面外）；共偏振配置旋转方位角 φ；T=300 K/7 K（MoSSe）/10 K（WSSe）；APD+CCD 光谱仪 | 研究方法·二次/三次谐波测量·偏振分辨测量·温度依赖/合并页 Methods |
+| SHG/THG 定标 | MoSSe SHG 指数 2.02±0.03、THG 2.94±0.07；WSSe SHG 2.05±0.04、THG 3.08±0.11；THG 效率约 3×10⁻¹¹（MoSSe，入射 20 mW） | 主要发现·SHG 与 THG 功率定标 |
+| 全张量数值 | χ_yyy=51 pm/V、χ_xxz=χ_zxx=6 pm/V、χ_zzz=1.5 pm/V（0.885 eV 远离共振）；共振处 χ_yyy≈150 pm/V（MoSSe）/≈200 pm/V（WSSe）；χ³_eff=1.55/1.52×10⁵ pm²/V² | 主要发现·MoSSe 全二阶张量·共振处非线性系数·有效三阶非线性系数 |
+| 激子共振 | A/B 激子色散测绘（MoSSe A 约 1.69 eV、WSSe 约 1.79 eV）；WSSe 1.8 eV 以下额外共振未指认 | 主要发现·非线性色散与激子共振 |
+
+**适用边界**：Kleinman 对称假设引入不确定性（χ_xxz/χ_zxx 未独立分离）；共振处绝对值依赖参考标定；WSSe 额外共振起源未定；实验色散系统性低于理论预测（激子效应/屏蔽/温度/样品质量多因素）；SHG/THG 总效率仍低（片上集成需相位匹配设计，Janus 直接片上生长未实现）；未涉及磁序与强场非线性；未做时间分辨。
+**代表作**：Petric et al., Adv. Optical Mater. 2023, 2300958, arXiv:2303.03844；关联课题 general-moire-strong-field-probe-20260726
+*方法卡回补 2026-09-27*

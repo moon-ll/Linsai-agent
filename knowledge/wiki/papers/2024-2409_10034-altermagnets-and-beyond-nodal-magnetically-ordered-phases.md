@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2409_10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases"
 type: "papers"
 created: "2026-09-26T11:41:55Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:07Z"
 tags: []
 related: ["MnPS3", "arpes", "交变磁体", "强场超快"]
 source_raw: "2024-2409.10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "短长轨迹对高次谐波发射量子光态的影响——Rivera-Dean 2024 精读"
 type: "papers"
 created: "2026-08-28T11:32:54Z"
@@ -7,13 +9,18 @@ updated: "2026-09-26T04:58:19Z"
 tags: ["高次谐波", "quantum optics", "short-long trajectories", "纠缠", "非经典光", "强场超快"]
 related: ["2024-2405_15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene", "2404.05474", "2405.15022", "2409.15556", "BSV-driven HHG", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "光场压缩态", "再碰撞动力学", "相位匹配", "高次谐波量子态工程"]
 source_raw: "2024-2409.15556-about-the-role-of-short-and-long-trajectories-on-the-quantum.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
+aliases: ["10.1103/PhysRevA.110.063704"]
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:13Z"
 merged_from: ["wiki/papers/2409.15556.md"]
+
+
 
 ---
 

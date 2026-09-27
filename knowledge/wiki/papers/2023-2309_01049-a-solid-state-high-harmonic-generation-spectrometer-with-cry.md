@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2309_01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry"
 type: "papers"
 created: "2026-08-29T08:43:39Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:04Z"
 tags: []
 related: ["pump-probe", "三步模型", "固体高次谐波", "强场超快", "拓扑绝缘体"]
 source_raw: "2023-2309.01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 
@@ -192,3 +196,25 @@ $$E_g(T) = E_g(0\ \text{K}) - \frac{\alpha T^2}{T + \beta}$$
 - [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：低温固体 HHG 光谱仪（闭式氦循环制冷+UHV：~16 K 强场测量 + ZnO 原位标定证明强场下低温保持 + Mott 转变温度依赖）
+
+**原理**：为强关联材料低温相变的 sHHG 研究设计的完整装置：UHV 腔（烘烤后 ~1.2×10⁻⁹ Torr）+闭式氦循环制冷机（Sumitomo RDK-101D 双级，理论 4 K、有效 ~16 K，冷却头-冷却指间充氦低振动界面解耦防压缩机振动）+OFHC 铜样品座（PEEK 适配器热绝缘+铜编织带热连接）+压电 PicoMotor 三维定位与透镜远程对焦（焦斑最小 50 µm）。核心标定结论（ZnO 300 nm/蓝宝石，19–285 K，3.4 µm/约 70 µJ）：原位温度探针证明强场 HHG 过程中样品相互作用区维持低温——解决'强场照明下样品实际温度'的长期争论；低于 Mott 阈值（0.360±0.012 TW/cm²）的 PL 峰与 Varshni 方程高度吻合（Eg(0)=3.357±0.001 eV、α=0.50 meV/K、β=350 K）。Mott 转变温度依赖：阈值强度随降温降低（17 K 低于 293 K）；低于阈值激子主导 PL（衰减约 150 ps）、高于阈值电子-空穴等离子体受激发射（约 5 ps，约 400 nm 激光模式）与几乎不随温度变化的 7/9 阶谐波共存。作者自承：ZnO 不能作定量光谱温度校准标准（样品间差异+D⁰X/FX 重叠）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光系统 | Ti:sa CPA（Legend Elite Duo）：800 nm、1 kHz、约 13 mJ、约 35 fs；OPA+NDFG：MIR 2.6–11 µm（典型 3–5 µm）、约 30 µJ（标定实验 3.4 µm/约 70 µJ）；MRC 光束稳定系统 | 研究方法·激光系统与光源 |
+| 光路 | wire-grid polarizer 对衰减；消色差半波片（3–6 µm）电动旋转（各向异性测量）；3 mm CaF₂ 窗口；两 f=50 mm CaF₂ 平凸透镜 PicoMotor 远程控制；焦斑直径可小至 50 µm | 研究方法·光路与调制 |
+| 真空与低温 | 定制腔（Kurt Lesker）：烘烤后约 1.2×10⁻⁹ Torr（涡轮+无油干泵）；闭式氦制冷 Sumitomo RDK-101D：有效最低约 16 K（理论 4 K）；充氦低振动界面解耦 | 研究方法·真空腔体与低温系统 |
+| 样品与探测 | OFHC 铜样品座+PEEK 适配器+11.6 mm 铜编织带；Kymera 328i 光谱仪+Peltier 冷却相机；UV-VIS 270–530 nm（300 nm blaze 300 lines/mm 光栅）同时捕获 7/9 阶谐波与 PL | 研究方法·样品环境·探测系统 |
+| 标定参数 | ZnO 300 nm/500 µm 蓝宝石（Eg=3.40 eV、激子结合约 60 meV）；温度 19–285 K；Mott 阈值下 0.360±0.012 TW/cm²、阈值上 0.473±0.015 TW/cm²（100 fs/50 µm 焦斑假设） | 研究方法·标定样品 |
+| Varshni 拟合 | Eg(0 K)=3.357±0.001 eV、α=0.50 meV/K、β=350 K（对照 Sentosa D⁰X 3.36/Rai 吸收边 3.35）；低于阈值 PL 峰与模型高度吻合 | 主要发现2·ZnO 温度依赖带隙测量 |
+| Mott 动力学 | 阈值强度随降温降低（17 K<293 K）；衰减时间：激子约 150 ps→等离子体约 5 ps；约 400 nm 激光模式随温度移动、7/9 阶谐波几乎不随温度变（驱动微弱热漂移） | 主要发现3·Mott 转变的温度依赖性 |
+
+**适用边界**：有效最低温度约 16 K（超导转变等极低温相变需再加辐射屏蔽/优化振动隔离）；ZnO 不能作定量温度校准标准（作者自承：样品间系统偏差+D⁰X/FX 重叠，推荐单晶 ZnO）；标定实验未做偏振各向异性测量；1D 假设（100 fs/50 µm 焦斑）计算场强；Mott 微观动力学机制需更系统的强度-温度扫描；磁场整合未实现；pump-probe 接口预留未演示。
+**代表作**：Kohrell, Nebgen, Spies, ..., Zuerch（Jena+UC Berkeley+LBNL）arXiv:2309.01049v2；Ghimire 2011（sHHG 开山脉络）；关联莫尔/量子几何/拓扑材料低温相变方向
+*方法卡回补 2026-09-27*

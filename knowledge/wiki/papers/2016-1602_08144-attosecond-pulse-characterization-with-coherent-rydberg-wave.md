@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2016-1602_08144-attosecond-pulse-characterization-with-coherent-rydberg-wave"
 type: "papers"
 created: "2026-08-29T16:13:13Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:57:55Z"
 tags: []
 related: ["1602.08144", "FROG", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1602.08144-attosecond-pulse-characterization-with-coherent-rydberg-wave.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1103/PhysRevA.94.013411"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:48Z"
 merged_from: ["wiki/papers/1602.08144.md"]
+
+
 
 ---
 

@@ -1,13 +1,17 @@
 ---
 
+
 title: "2026-2606_25843-spontaneous-spin-splitting-and-tunable-valley-pola"
 type: "papers"
 created: "2026-08-29T16:55:59Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2026-2606.25843-spontaneous-spin-splitting-and-tunable-valley-pola.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

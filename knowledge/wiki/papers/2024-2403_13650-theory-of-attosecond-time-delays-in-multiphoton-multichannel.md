@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2403_13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel"
 type: "papers"
 created: "2026-09-27T02:29:44Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:46Z"
 tags: []
 related: ["2312.14174", "2407.05937", "2410.10189", "2503.09459", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2024-2403.13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:46Z"
 merged_from: ["wiki/papers/2403.13650.md"]
+
 
 ---
 

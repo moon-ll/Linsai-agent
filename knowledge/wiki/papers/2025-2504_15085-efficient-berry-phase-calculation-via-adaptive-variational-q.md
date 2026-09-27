@@ -1,4 +1,5 @@
 ---
+
 title: "Efficient Berry phase calculation via adaptive variational quantum computing approach"
 type: "papers"
 created: "2026-09-11T04:52:12Z"
@@ -6,11 +7,14 @@ updated: "2026-09-11T04:53:45Z"
 tags: ["deepxiv-论文库", "Berry相位", "变分量子计算", "多体系统", "Fermi-Hubbard模型"]
 related: ["Berry相位", "key-transient-quantum-phase-optical-20260726", "变分量子本征求解器", "多体拓扑", "强场超快", "瞬态量子相位光学"]
 source_raw: "2025-2504.15085-efficient-berry-phase-calculation-via-adaptive-variational-q.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.4
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Efficient Berry phase calculation via adaptive variational quantum computing approach

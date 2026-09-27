@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2026-2605_01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T10:05:01Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:59:53Z"
 tags: []
 related: ["2605.01388", "Corkum", "dmft", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生"]
 source_raw: "2026-2605.01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2605.01388"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:36Z"
 merged_from: ["wiki/papers/2605.01388.md"]
+
+
 
 ---
 

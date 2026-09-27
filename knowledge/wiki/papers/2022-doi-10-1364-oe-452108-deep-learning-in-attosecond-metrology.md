@@ -1,4 +1,6 @@
 ---
+
+
 title: "2022-doi-10-1364-oe-452108-deep-learning-in-attosecond-metrology"
 type: "papers"
 created: "2026-09-27T00:33:48Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:00Z"
 tags: []
 related: ["FROG", "固体高次谐波"]
 source_raw: "2022-doi-10-1364-oe-452108-deep-learning-in-attosecond-metrology.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1364/OE.452108"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

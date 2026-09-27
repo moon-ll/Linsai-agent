@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2026-2606_16942-adiabatic-realization-of-anomalous-floquet-topological-syste"
 type: "papers"
 created: "2026-08-29T05:07:53Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T05:00:05Z"
 tags: []
 related: ["2606.16942", "Adiabatic realization of anomalous Floquet topological systems", "Berry曲率", "key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2026-2606.16942-adiabatic-realization-of-anomalous-floquet-topological-syste.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2606.16942"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:45Z"
 merged_from: ["wiki/papers/2606.16942.md"]
+
+
 
 ---
 

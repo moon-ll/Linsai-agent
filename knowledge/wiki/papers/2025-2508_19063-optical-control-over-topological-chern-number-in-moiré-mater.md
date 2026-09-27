@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2508_19063-optical-control-over-topological-chern-number-in-moiré-mater"
 type: "papers"
 created: "2026-09-26T11:26:46Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:25Z"
 tags: []
 related: ["pump-probe", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2508.19063-optical-control-over-topological-chern-number-in-moiré-mater.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

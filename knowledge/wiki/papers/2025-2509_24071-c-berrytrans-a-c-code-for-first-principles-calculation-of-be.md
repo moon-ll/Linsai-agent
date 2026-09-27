@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2509_24071-c-berrytrans-a-c-code-for-first-principles-calculation-of-be"
 type: "papers"
 created: "2026-09-26T21:42:54Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:27Z"
 tags: []
 related: ["交变磁体"]
 source_raw: "2025-2509.24071-c-berrytrans-a-c-code-for-first-principles-calculation-of-be.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

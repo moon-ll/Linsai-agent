@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2510_10831-emerging-ferroelectric-domains-stacking-and-rotati"
 type: "papers"
 created: "2026-08-29T16:43:46Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:30Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2510.10831-emerging-ferroelectric-domains-stacking-and-rotati.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

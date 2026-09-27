@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_06730-spin-orbit-magnetism-in-altermagnets"
 type: "papers"
 created: "2026-09-25T20:07:20Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:14Z"
 tags: []
 related: ["交变磁体"]
 source_raw: "2026-2607.06730-spin-orbit-magnetism-in-altermagnets.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

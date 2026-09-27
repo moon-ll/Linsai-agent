@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2506_05621-coherent-phonon-motions-and-ordered-vacancy-compou"
 type: "papers"
 created: "2026-08-29T16:10:14Z"
@@ -7,10 +8,13 @@ updated: "2026-08-30T04:53:58Z"
 tags: []
 related: ["固体高次谐波", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2026-2506.05621-coherent-phonon-motions-and-ordered-vacancy-compou.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

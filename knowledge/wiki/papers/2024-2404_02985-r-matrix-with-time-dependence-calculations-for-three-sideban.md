@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2404_02985-r-matrix-with-time-dependence-calculations-for-three-sideban"
 type: "papers"
 created: "2026-09-26T22:11:29Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:04Z"
 tags: []
 related: ["R-matrix with time-dependence calculations for three-sideband RABBITT in helium", "RABBITT", "general-mos2-20260905"]
 source_raw: "2024-2404.02985-r-matrix-with-time-dependence-calculations-for-three-sideban.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:44Z"
 merged_from: ["wiki/papers/2404.02985.md"]
+
 
 ---
 

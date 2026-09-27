@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2410_04995-scaling-analysis-of-quantum-geometry-in-second-order-nonline"
 type: "papers"
 created: "2026-09-25T20:25:05Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:21Z"
 tags: []
 related: ["2410.04995", "general-quantum-geometry-inversion-20260726", "量子几何反演"]
 source_raw: "2024-2410.04995-scaling-analysis-of-quantum-geometry-in-second-order-nonline.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

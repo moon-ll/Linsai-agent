@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2022-2212_02157-field-driven-attosecond-photoinjection-dynamics-in-semicondu"
 type: "papers"
 created: "2026-08-29T11:44:17Z"
@@ -7,10 +9,15 @@ updated: "2026-09-26T04:58:01Z"
 tags: []
 related: ["交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2212.02157-field-driven-attosecond-photoinjection-dynamics-in-semicondu.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2212.02157"]
 digest_level: "fulltext"
+
+
 
 ---
 

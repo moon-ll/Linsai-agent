@@ -1,5 +1,6 @@
 ---
 
+
 title: "论文精读：亮压缩真空干涉增强强场电离的不对称性（arXiv:2604.12646）"
 type: "papers"
 created: "2026-08-15T23:36:08Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:59:48Z"
 tags: ["强场电离", "亮压缩真空", "量子光学", "强场近似SFA", "光电子动量谱", "光波电子学", "双色场"]
 related: ["2604.12646", "COLTRIMS", "HHG与量子光", "VMI", "general-bsv-driven-hhg-quantum-20260726", "亚周期动力学重建", "量子光驱动的强场过程", "隧穿电离", "非经典光场"]
 source_raw: "2026-2604.12646-interferometrically-enhanced-asymmetry-in-strong-f.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "mature"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:30Z"
 merged_from: ["wiki/papers/2604.12646.md"]
+
 
 ---
 

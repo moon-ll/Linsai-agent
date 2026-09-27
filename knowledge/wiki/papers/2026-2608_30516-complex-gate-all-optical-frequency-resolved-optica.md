@@ -1,5 +1,6 @@
 ---
 
+
 title: "Complex-gate all-optical frequency-resolved optical gating for ultrabroadband isolated attosecond pulse characterization"
 type: "papers"
 created: "2026-09-04T04:53:47Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T05:00:36Z"
 tags: ["阿秒科学", "FROG", "强场近似", "高次谐波", "中红外驱动", "孤立阿秒脉冲", "脉冲表征"]
 related: ["2608.30516", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "三步模型", "亚周期驱动", "全光学频率分辨光学开关", "强场近似", "电离诱导幅度调制", "阿秒啁啾", "高次谐波产生"]
 source_raw: "2026-2608.30516-complex-gate-all-optical-frequency-resolved-optica.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -15,6 +18,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:44:07Z"
 merged_from: ["wiki/papers/2608.30516.md"]
+
 
 ---
 

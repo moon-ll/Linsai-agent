@@ -1,4 +1,5 @@
 ---
+
 title: "同步泵浦OPO产生与探测压缩态：Cialdi等人(2025)"
 type: "papers"
 created: "2026-09-27T12:03:30Z"
@@ -6,11 +7,14 @@ updated: "2026-09-27T12:03:54Z"
 tags: ["压缩态", "同步泵浦OPO", "零差探测", "强场超快", "量子光源", "HHG"]
 related: ["BSV驱动HHG", "同步泵浦光学参量振荡器", "强场超快", "相位匹配", "脉冲压缩光", "自参考零拍探测", "阿秒条纹相机", "高次谐波相干态工程"]
 source_raw: "2025-2510.26414-generation-and-detection-of-squeezed-states-via-a-synchronou.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 同步泵浦OPO产生与探测压缩态：Cialdi等人(2025)

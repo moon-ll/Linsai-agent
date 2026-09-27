@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_18562-nonlinear-optics-mediated-by-chiral-waveguide-qed-generation"
 type: "papers"
 created: "2026-08-29T10:55:32Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:18Z"
 tags: []
 related: ["强场超快", "相位匹配"]
 source_raw: "2026-2607.18562-nonlinear-optics-mediated-by-chiral-waveguide-qed-generation.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

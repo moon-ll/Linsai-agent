@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2507_20705-light-induced-odd-parity-magnetism-in-conventional-collinear"
 type: "papers"
 created: "2026-09-27T00:59:48Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:22Z"
 tags: []
 related: ["2507.22884", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2025-2507.20705-light-induced-odd-parity-magnetism-in-conventional-collinear.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

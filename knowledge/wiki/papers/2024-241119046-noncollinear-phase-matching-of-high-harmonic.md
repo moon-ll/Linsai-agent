@@ -1,4 +1,5 @@
 ---
+
 title: "固体高次谐波产生的非共线相位匹配"
 type: "papers"
 created: "2026-09-22T10:53:47Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:58:22Z"
 tags: ["固体HHG", "相位匹配", "非共线光学", "频率混合", "蓝宝石"]
 related: ["固体高次谐波", "固体高次谐波产生", "宏观相位匹配", "强场超快", "强场超快光学", "相位匹配", "频率上转换", "高次谐波产生"]
 source_raw: "2024-241119046-noncollinear-phase-matching-of-high-harmonic.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 固体高次谐波产生的非共线相位匹配

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2406_14133-beam-shaping-by-nonlinear-moiré-metasurfaces"
 type: "papers"
 created: "2026-08-29T11:06:23Z"
@@ -7,10 +8,13 @@ updated: "2026-08-30T04:53:55Z"
 tags: []
 related: ["相位匹配"]
 source_raw: "2024-2406.14133-beam-shaping-by-nonlinear-moiré-metasurfaces.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "Néel 自旋轨道矩驱动的反铁磁共振巨响应与谐波产生"
 type: "papers"
 created: "2026-08-28T12:16:59Z"
@@ -7,13 +9,18 @@ updated: "2026-09-26T04:58:50Z"
 tags: ["反铁磁自旋动力学", "Néel自旋轨道矩", "高次谐波", "非线性磁学", "超快磁光", "THz自旋电子学"]
 related: ["2506.22974", "Néel-torque NSOT", "general-new-idea-20260822", "交变磁体", "反铁磁共振AFMR", "强场THz驱动磁动力学", "磁高次谐波产生", "超快自旋泵浦", "高次谐波产生"]
 source_raw: "2025-2506.22974-giant-response-and-harmonic-generation-in-néel-torque-antife.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
+aliases: ["10.1103/PhysRevLett.135.226702"]
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:44Z"
 merged_from: ["wiki/papers/2506.22974.md"]
+
+
 
 ---
 

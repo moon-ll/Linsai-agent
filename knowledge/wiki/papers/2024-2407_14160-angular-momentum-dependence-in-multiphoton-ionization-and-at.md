@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2407_14160-angular-momentum-dependence-in-multiphoton-ionization-and-at"
 type: "papers"
 created: "2026-08-29T04:58:40Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:15Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2024-2407.14160-angular-momentum-dependence-in-multiphoton-ionization-and-at.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,4 +1,6 @@
 ---
+
+
 title: "2026-2603_01315-intermodal-entanglement-in-a-quantum-optical-model-of-hhg-du"
 type: "papers"
 created: "2026-09-18T10:51:50Z"
@@ -6,11 +8,16 @@ updated: "2026-09-26T04:59:40Z"
 tags: []
 related: ["2603.01315", "general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2603.01315-intermodal-entanglement-in-a-quantum-optical-model-of-hhg-du.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.48550/arXiv.2603.01315"]
 digest_level: "abstract"
 updated_at: "2026-09-25T15:43:21Z"
 merged_from: ["wiki/papers/2603.01315.md"]
+
+
 ---
 
 • ---

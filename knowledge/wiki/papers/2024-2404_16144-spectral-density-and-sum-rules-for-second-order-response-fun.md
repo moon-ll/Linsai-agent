@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2404_16144-spectral-density-and-sum-rules-for-second-order-response-fun"
 type: "papers"
 created: "2026-09-26T15:22:54Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:04Z"
 tags: []
 related: ["量子几何反演"]
 source_raw: "2024-2404.16144-spectral-density-and-sum-rules-for-second-order-response-fun.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

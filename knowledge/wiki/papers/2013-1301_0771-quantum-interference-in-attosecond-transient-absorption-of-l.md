@@ -1,13 +1,17 @@
 ---
 
+
 title: "2013-1301_0771-quantum-interference-in-attosecond-transient-absorption-of-l"
 type: "papers"
 created: "2026-08-29T14:31:18Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2013-1301.0771-quantum-interference-in-attosecond-transient-absorption-of-l.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

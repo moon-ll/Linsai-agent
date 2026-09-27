@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260722360-magnetic-proximity-induced-non-relativistic-v"
 type: "papers"
 created: "2026-08-29T13:03:46Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T05:00:10Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-260722360-magnetic-proximity-induced-non-relativistic-v.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Magnetic proximity-induced non-relativistic valley polarization

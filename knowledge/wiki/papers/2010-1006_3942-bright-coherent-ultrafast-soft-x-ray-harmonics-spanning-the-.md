@@ -1,5 +1,6 @@
 ---
 
+
 title: "2010-1006_3942-bright-coherent-ultrafast-soft-x-ray-harmonics-spanning-the-"
 type: "papers"
 created: "2026-08-29T17:41:13Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:57:53Z"
 tags: []
 related: ["RABBITT", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2010-1006.3942-bright-coherent-ultrafast-soft-x-ray-harmonics-spanning-the-.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-doi-10-1088-2515-7647-ad252a-absolute-delay-calibration-by-analytical-fitting-of-attoseco"
 type: "papers"
 created: "2026-09-26T13:48:18Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:13Z"
 tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2024-doi-10-1088-2515-7647-ad252a-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1088/2515-7647-ad252a-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_13686-strong-field-herman-kluk-propagator-method-for-high-harmonic"
 type: "papers"
 created: "2026-08-29T13:14:47Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:29Z"
 tags: []
 related: ["2608.13686", "Corkum", "general-new-idea-20260822", "三步模型", "强场超快", "相位匹配"]
 source_raw: "2026-2608.13686-strong-field-herman-kluk-propagator-method-for-high-harmonic.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:59Z"
 merged_from: ["wiki/papers/2608.13686.md"]
+
 
 ---
 

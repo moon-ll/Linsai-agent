@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2505_03572-attosecond-resolved-photoionization-dynamics-and-interferenc"
 type: "papers"
 created: "2026-08-29T06:29:16Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:43Z"
 tags: []
 related: ["2505.03572", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.03572-attosecond-resolved-photoionization-dynamics-and-interferenc.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:36Z"
 merged_from: ["wiki/papers/2505.03572.md"]
+
 
 ---
 

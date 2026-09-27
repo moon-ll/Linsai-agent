@@ -1,4 +1,6 @@
 ---
+
+
 title: "2021-doi-10-1038-s42254-021-00314-5-physics-informed-machine-learning"
 type: "papers"
 created: "2026-09-27T00:23:26Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:57:59Z"
 tags: []
 related: ["强场超快", "量子几何反演"]
 source_raw: "2021-doi-10-1038-s42254-021-00314-5-physics-informed-machine-learning.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1038/s42254-021-00314-5-physics-informed-machine-learning.md", "s42254-021-00314"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

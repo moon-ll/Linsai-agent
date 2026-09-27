@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_09725-dual-quantum-geometric-tensors-and-local-topological-invaria"
 type: "papers"
 created: "2026-09-26T22:53:47Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:42Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2026-2604.09725-dual-quantum-geometric-tensors-and-local-topological-invaria.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_10915-twist-controlled-symmetry-breaking-in-surface-phonon-polarit"
 type: "papers"
 created: "2026-08-29T09:41:17Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:48Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2604.10915-twist-controlled-symmetry-breaking-in-surface-phonon-polarit.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

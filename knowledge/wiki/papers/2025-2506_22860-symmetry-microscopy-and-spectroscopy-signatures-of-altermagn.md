@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2506_22860-symmetry-microscopy-and-spectroscopy-signatures-of-altermagn"
 type: "papers"
 created: "2026-09-27T01:09:02Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:21Z"
 tags: []
 related: ["2506.22860", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2506.22860-symmetry-microscopy-and-spectroscopy-signatures-of-altermagn.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

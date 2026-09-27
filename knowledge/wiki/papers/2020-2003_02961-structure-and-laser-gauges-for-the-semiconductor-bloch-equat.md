@@ -1,5 +1,6 @@
 ---
 
+
 title: "2020-2003_02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat"
 type: "papers"
 created: "2026-08-29T11:10:01Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:57:57Z"
 tags: []
 related: ["交变磁体"]
 source_raw: "2020-2003.02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

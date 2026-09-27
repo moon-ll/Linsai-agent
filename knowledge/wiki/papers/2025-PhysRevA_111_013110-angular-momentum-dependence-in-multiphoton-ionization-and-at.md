@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-PhysRevA_111_013110-angular-momentum-dependence-in-multiphoton-ionization-and-at"
 type: "papers"
 created: "2026-09-26T12:42:25Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:31Z"
 tags: []
 related: ["阿秒条纹相机"]
 source_raw: "2025-PhysRevA.111.013110-angular-momentum-dependence-in-multiphoton-ionization-and-at.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["PRA"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_15645-pinnacle-an-open-source-computational-framework-for-classica"
 type: "papers"
 created: "2026-09-25T21:29:27Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:50Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2604.15645-pinnacle-an-open-source-computational-framework-for-classica.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

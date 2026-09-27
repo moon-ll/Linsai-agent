@@ -1,13 +1,17 @@
 ---
 
+
 title: "2024-2406_13109-photon-statistics-from-non-hermitian-floquet-theory-high-har"
 type: "papers"
 created: "2026-08-29T06:36:51Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2024-2406.13109-photon-statistics-from-non-hermitian-floquet-theory-high-har.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

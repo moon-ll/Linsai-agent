@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2020-2003_06755-energy-scaling-of-water-window-high-order-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T17:24:37Z"
@@ -7,10 +9,15 @@ updated: "2026-09-26T04:57:57Z"
 tags: []
 related: ["Berry曲率", "Corkum", "交变磁体", "相位匹配"]
 source_raw: "2020-2003.06755-energy-scaling-of-water-window-high-order-harmonic-generatio.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2003.06755"]
 digest_level: "fulltext"
+
+
 
 ---
 

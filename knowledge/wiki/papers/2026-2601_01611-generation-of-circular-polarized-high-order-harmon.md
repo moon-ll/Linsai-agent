@@ -1,5 +1,6 @@
 ---
 
+
 title: "论文精读：单色量子光驱动产生圆极化高次谐波（Petrovic, Stammer & Lewenstein 2026）"
 type: "papers"
 created: "2026-08-15T18:46:40Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:59:31Z"
 tags: ["高次谐波产生", "量子光学", "压缩态光场", "椭圆偏振", "非经典光", "强场物理"]
 related: ["2504.13287", "2601.01611", "Generation of circular polarized high-order harmonics from single color quantum light", "Krausz", "三步模型", "光子统计与Mandel参数", "光波电子学", "双色谱驱动圆极化HHG", "相位匹配", "量子化驱动场HHG"]
 source_raw: "2026-2601.01611-generation-of-circular-polarized-high-order-harmon.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "mature"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:13Z"
 merged_from: ["wiki/papers/2601.01611.md"]
+
 
 ---
 

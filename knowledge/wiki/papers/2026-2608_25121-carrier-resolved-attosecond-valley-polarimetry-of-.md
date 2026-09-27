@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_25121-carrier-resolved-attosecond-valley-polarimetry-of-"
 type: "papers"
 created: "2026-08-29T13:05:19Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:34Z"
 tags: []
 related: ["2608.25121", "高次谐波产生"]
 source_raw: "2026-2608.25121-carrier-resolved-attosecond-valley-polarimetry-of-.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:06Z"
 merged_from: ["wiki/papers/2608.25121.md"]
+
 
 ---
 

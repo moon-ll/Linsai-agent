@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2507_00139-mixed-valence-mott-insulator-and-composite-excitation-in-twi"
 type: "papers"
 created: "2026-09-26T22:02:06Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:21Z"
 tags: []
 related: ["Mixed-valence Mott insulator and composite excitation in twisted bilayer graphene", "arpes", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2025-2507.00139-mixed-valence-mott-insulator-and-composite-excitation-in-twi.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:50Z"
 merged_from: ["wiki/papers/2507.00139.md"]
+
 
 ---
 

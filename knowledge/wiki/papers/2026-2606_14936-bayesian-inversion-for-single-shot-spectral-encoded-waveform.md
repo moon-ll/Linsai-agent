@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_14936-bayesian-inversion-for-single-shot-spectral-encoded-waveform"
 type: "papers"
 created: "2026-09-26T21:43:57Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:45Z"
 tags: []
 related: ["pump-probe", "强场超快"]
 source_raw: "2026-2606.14936-bayesian-inversion-for-single-shot-spectral-encoded-waveform.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

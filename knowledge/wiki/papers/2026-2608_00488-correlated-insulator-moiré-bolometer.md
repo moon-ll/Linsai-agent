@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_00488-correlated-insulator-moiré-bolometer"
 type: "papers"
 created: "2026-08-30T08:32:53Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:23Z"
 tags: []
 related: ["2608.00488", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2608.00488-correlated-insulator-moiré-bolometer.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:56Z"
 merged_from: ["wiki/papers/2608.00488.md"]
+
 
 ---
 

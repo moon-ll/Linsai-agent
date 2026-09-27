@@ -1,4 +1,6 @@
 ---
+
+
 title: "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf"
 type: "papers"
 created: "2026-09-27T03:21:58Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:00Z"
 tags: []
 related: ["FROG"]
 source_raw: "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1038/s41598-022-12348-5", "s41598-022-12348"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

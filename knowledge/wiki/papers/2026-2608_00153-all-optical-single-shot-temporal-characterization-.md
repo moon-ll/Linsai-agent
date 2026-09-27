@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_00153-all-optical-single-shot-temporal-characterization-"
 type: "papers"
 created: "2026-09-05T04:53:40Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:23Z"
 tags: []
 related: ["FROG", "强场超快", "高次谐波产生"]
 source_raw: "2026-2608.00153-all-optical-single-shot-temporal-characterization-.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 
 ---
 

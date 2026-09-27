@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2312_07081-giant-x-ray-circular-dichroism-in-a-time-reversal-invariant"
 type: "papers"
 created: "2026-08-29T08:39:15Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:05Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2023-2312.07081-giant-x-ray-circular-dichroism-in-a-time-reversal-invariant.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

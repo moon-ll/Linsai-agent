@@ -1,5 +1,6 @@
 ---
 
+
 title: "论文精读：利用SHG干涉效应区分滑移铁电极化朝向"
 type: "papers"
 created: "2026-08-28T05:00:11Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T04:59:13Z"
 tags: ["SHG", "滑移铁电", "相位敏感探测", "二维材料", "非线性光学", "铁电极化"]
 related: ["Berry曲率", "MnPS3", "Rashba自旋劈裂", "二次谐波产生（SHG）", "干涉SHG/异差探测（I-SHG）", "强场THz驱动", "强场超快", "时间分辨SHG", "滑移铁电（sliding ferroelectricity）", "范德华层状材料"]
 source_raw: "2025-2512.01635-distinguish-the-orientation-of-sliding-ferroelectricity-by-s.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

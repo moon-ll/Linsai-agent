@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260914993-1d-interface-induced-real-space-berry-curvatu"
 type: "papers"
 created: "2026-09-26T10:52:49Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T10:57:19Z"
 tags: []
 related: ["Berry曲率", "强场超快"]
 source_raw: "2026-260914993-1d-interface-induced-real-space-berry-curvatu.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

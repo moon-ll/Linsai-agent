@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2502_03517-elasto-hall-conductivity-and-the-anomalous-hall-effect-in-al"
 type: "papers"
 created: "2026-09-26T13:59:35Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:16Z"
 tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2025-2502.03517-elasto-hall-conductivity-and-the-anomalous-hall-effect-in-al.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

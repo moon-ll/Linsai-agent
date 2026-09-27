@@ -1,14 +1,20 @@
 ---
+
+
 title: "2026-260627963-hidden-valley-dynamics-behind-vanishing-circu"
 type: "papers"
 created: "2026-09-26T04:53:46Z"
 updated: "2026-09-26T05:00:01Z"
 tags: []
 related: ["Hidden valley dynamics behind vanishing circular polarization in moiré excitons", "强场超快"]
-source_raw: "2026-260627963-hidden-valley-dynamics-behind-vanishing-circu.md"
+source_raw: ""  # v7.1.6: 自指 bug，已清空；raw/papers 不存在此论文（arxiv_id 元数据错配）
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
+
 ---
 
 • ---

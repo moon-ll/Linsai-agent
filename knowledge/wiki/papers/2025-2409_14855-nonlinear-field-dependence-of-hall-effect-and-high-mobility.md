@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2409_14855-nonlinear-field-dependence-of-hall-effect-and-high-mobility"
 type: "papers"
 created: "2026-09-26T22:31:53Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:15Z"
 tags: []
 related: ["arpes"]
 source_raw: "2025-2409.14855-nonlinear-field-dependence-of-hall-effect-and-high-mobility.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

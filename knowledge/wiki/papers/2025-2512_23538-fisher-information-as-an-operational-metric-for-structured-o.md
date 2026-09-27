@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_23538-fisher-information-as-an-operational-metric-for-structured-o"
 type: "papers"
 created: "2026-09-26T23:07:14Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:31Z"
 tags: []
 related: ["2512.23538", "相位匹配"]
 source_raw: "2025-2512.23538-fisher-information-as-an-operational-metric-for-structured-o.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

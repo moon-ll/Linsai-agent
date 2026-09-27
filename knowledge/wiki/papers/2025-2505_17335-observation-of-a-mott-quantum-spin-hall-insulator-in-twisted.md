@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2505_17335-observation-of-a-mott-quantum-spin-hall-insulator-in-twisted"
 type: "papers"
 created: "2026-08-29T04:03:03Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:45Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-2505.17335-observation-of-a-mott-quantum-spin-hall-insulator-in-twisted.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

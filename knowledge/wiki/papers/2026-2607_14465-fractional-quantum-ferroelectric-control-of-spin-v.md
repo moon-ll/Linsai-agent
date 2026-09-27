@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_14465-fractional-quantum-ferroelectric-control-of-spin-v"
 type: "papers"
 created: "2026-08-29T16:48:56Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T10:54:57Z"
 tags: []
 related: ["Berry曲率", "交变磁体", "强场超快"]
 source_raw: "2026-2607.14465-fractional-quantum-ferroelectric-control-of-spin-v.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

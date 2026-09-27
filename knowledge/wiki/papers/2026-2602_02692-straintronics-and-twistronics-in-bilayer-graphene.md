@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2602_02692-straintronics-and-twistronics-in-bilayer-graphene"
 type: "papers"
 created: "2026-09-26T10:54:18Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T10:57:17Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2602.02692-straintronics-and-twistronics-in-bilayer-graphene.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

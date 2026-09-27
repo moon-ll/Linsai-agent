@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2023-2312_14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m"
 type: "papers"
 created: "2026-09-27T03:11:59Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T12:17:46Z"
 tags: []
 related: ["general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2023-2312.14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1016/j.physc.2014.02.025"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:46Z"
 merged_from: ["wiki/papers/2312.14174.md"]
+
+
 
 ---
 

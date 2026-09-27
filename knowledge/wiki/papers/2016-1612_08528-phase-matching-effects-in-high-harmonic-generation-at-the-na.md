@@ -1,5 +1,6 @@
 ---
 
+
 title: "2016-1612_08528-phase-matching-effects-in-high-harmonic-generation-at-the-na"
 type: "papers"
 created: "2026-08-29T14:57:55Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:57:55Z"
 tags: []
 related: ["Berry曲率", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1612.08528-phase-matching-effects-in-high-harmonic-generation-at-the-na.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2009-0908_2575-momentum-space-tomographic-imaging-of-photoelectrons"
 type: "papers"
 created: "2026-08-29T16:30:03Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:57:53Z"
 tags: []
 related: ["Corkum", "VMI", "arpes", "交变磁体"]
 source_raw: "2009-0908.2575-momentum-space-tomographic-imaging-of-photoelectrons.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

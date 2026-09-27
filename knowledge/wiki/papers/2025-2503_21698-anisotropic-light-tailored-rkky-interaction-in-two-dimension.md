@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2503_21698-anisotropic-light-tailored-rkky-interaction-in-two-dimension"
 type: "papers"
 created: "2026-09-27T02:08:26Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:49Z"
 tags: []
 related: ["2602.20862", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2503.21698-anisotropic-light-tailored-rkky-interaction-in-two-dimension.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:49Z"
 merged_from: ["wiki/papers/2503.21698.md"]
+
 
 ---
 

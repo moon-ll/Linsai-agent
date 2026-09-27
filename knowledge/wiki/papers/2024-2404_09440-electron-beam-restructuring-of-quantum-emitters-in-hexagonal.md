@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2404_09440-electron-beam-restructuring-of-quantum-emitters-in-hexagonal"
 type: "papers"
 created: "2026-08-29T09:20:46Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:11Z"
 tags: []
 related: ["2404.09440", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2024-2404.09440-electron-beam-restructuring-of-quantum-emitters-in-hexagonal.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:02Z"
 merged_from: ["wiki/papers/2404.09440.md"]
+
 
 ---
 

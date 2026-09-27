@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_11483-optically-driven-orbital-hall-transport-in-floquet-odd-parit"
 type: "papers"
 created: "2026-09-26T23:01:25Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:39Z"
 tags: []
 related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2603.11483-optically-driven-orbital-hall-transport-in-floquet-odd-parit.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

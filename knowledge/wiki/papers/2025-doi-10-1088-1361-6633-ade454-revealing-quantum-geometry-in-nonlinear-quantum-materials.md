@@ -1,4 +1,5 @@
 ---
+
 title: "2025-doi-10-1088-1361-6633-ade454-revealing-quantum-geometry-in-nonlinear-quantum-materials"
 type: "papers"
 created: "2026-09-25T19:21:10Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T04:59:20Z"
 tags: []
 related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2025-doi-10-1088-1361-6633-ade454-revealing-quantum-geometry-in-nonlinear-quantum-materials.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

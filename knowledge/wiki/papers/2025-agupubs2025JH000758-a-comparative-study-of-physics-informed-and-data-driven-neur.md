@@ -1,4 +1,5 @@
 ---
+
 title: "2025-agupubs2025JH000758-a-comparative-study-of-physics-informed-and-data-driven-neur"
 type: "papers"
 created: "2026-09-19T04:52:00Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T04:59:20Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-agupubs2025JH000758-a-comparative-study-of-physics-informed-and-data-driven-neur.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

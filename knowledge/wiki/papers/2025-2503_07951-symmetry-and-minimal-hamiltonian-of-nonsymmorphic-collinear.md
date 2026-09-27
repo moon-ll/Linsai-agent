@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2503_07951-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear"
 type: "papers"
 created: "2026-09-25T20:10:02Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:37Z"
 tags: []
 related: ["arpes", "general-new-idea-20260822", "强场超快"]
 source_raw: "2025-2503.07951-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2304_12547-high-harmonic-generation-in-solids-particle-and-wave-perspec"
 type: "papers"
 created: "2026-08-29T15:41:07Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:03Z"
 tags: []
 related: ["三步模型", "固体高次谐波", "强场超快"]
 source_raw: "2023-2304.12547-high-harmonic-generation-in-solids-particle-and-wave-perspec.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_15085-roadmap-on-attosecond-science"
 type: "papers"
 created: "2026-08-29T15:09:00Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:50Z"
 tags: []
 related: ["2604.15085", "Krausz", "Roadmap on Attosecond Science", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.15085-roadmap-on-attosecond-science.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

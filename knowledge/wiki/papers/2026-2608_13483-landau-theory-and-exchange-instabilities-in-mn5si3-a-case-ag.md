@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_13483-landau-theory-and-exchange-instabilities-in-mn5si3-a-case-ag"
 type: "papers"
 created: "2026-08-29T13:09:26Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:29Z"
 tags: []
 related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2026-2608.13483-landau-theory-and-exchange-instabilities-in-mn5si3-a-case-ag.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

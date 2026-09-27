@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_02152-time-reversal-symmetry-broken-quantum-spin-hall-ef"
 type: "papers"
 created: "2026-08-29T12:39:14Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:24Z"
 tags: []
 related: ["arpes", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2608.02152-time-reversal-symmetry-broken-quantum-spin-hall-ef.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

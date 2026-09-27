@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2022-2211_03188-high-harmonic-generation-driven-by-quantum-light"
 type: "papers"
 created: "2026-08-29T03:02:39Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:58:01Z"
 tags: []
 related: ["2211.03188", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "截止定律", "相位匹配", "高次谐波产生"]
 source_raw: "2022-2211.03188-high-harmonic-generation-driven-by-quantum-light.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1038/s41567-023-02127-y"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:52Z"
 merged_from: ["wiki/papers/2211.03188.md"]
+
+
 
 ---
 

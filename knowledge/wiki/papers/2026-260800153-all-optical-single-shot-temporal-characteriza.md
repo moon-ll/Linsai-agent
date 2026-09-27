@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260800153-all-optical-single-shot-temporal-characteriza"
 type: "papers"
 created: "2026-08-29T12:48:59Z"
@@ -6,9 +7,12 @@ updated: "2026-08-30T04:54:01Z"
 tags: []
 related: ["FROG"]
 source_raw: "2026-260800153-all-optical-single-shot-temporal-characteriza.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # All-Optical Single-Shot Temporal Characterization of SASE FEL Pulses Using Double-Blind Holography

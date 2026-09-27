@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2410_11033-nonlinear-van-der-waals-metasurfaces-with-resonantly-enhance"
 type: "papers"
 created: "2026-09-27T00:58:08Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:09Z"
 tags: []
 related: ["Nonlinear van der Waals metasurfaces with resonantly enhanced light generation", "general-mos2-20260905", "交变磁体", "相位匹配", "高次谐波产生"]
 source_raw: "2024-2410.11033-nonlinear-van-der-waals-metasurfaces-with-resonantly-enhance.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:46Z"
 merged_from: ["wiki/papers/2410.11033.md"]
+
 
 ---
 

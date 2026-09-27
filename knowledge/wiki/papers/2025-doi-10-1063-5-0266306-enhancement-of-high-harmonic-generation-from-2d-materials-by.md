@@ -1,4 +1,5 @@
 ---
+
 title: "2025-doi-10-1063-5-0266306-enhancement-of-high-harmonic-generation-from-2d-materials-by"
 type: "papers"
 created: "2026-09-26T11:43:49Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:32Z"
 tags: []
 related: ["固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2025-doi-10-1063-5-0266306-enhancement-of-high-harmonic-generation-from-2d-materials-by.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

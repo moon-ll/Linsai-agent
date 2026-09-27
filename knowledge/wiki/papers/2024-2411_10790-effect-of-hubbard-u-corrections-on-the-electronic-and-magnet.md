@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2411_10790-effect-of-hubbard-u-corrections-on-the-electronic-and-magnet"
 type: "papers"
 created: "2026-09-25T19:37:09Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T04:58:09Z"
 tags: []
 related: ["2609.01844", "Effect of Hubbard U corrections on the electronic and magnetic properties of 2D materials: A high-throughput study", "MnPS3", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快"]
 source_raw: "2024-2411.10790-effect-of-hubbard-u-corrections-on-the-electronic-and-magnet.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1038/s41524-024-01503-3"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:46Z"
 merged_from: ["wiki/papers/2411.10790.md"]
+
+
 
 ---
 

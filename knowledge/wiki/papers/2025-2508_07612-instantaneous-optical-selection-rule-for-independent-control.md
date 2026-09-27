@@ -1,13 +1,17 @@
 ---
 
+
 title: "2025-2508_07612-instantaneous-optical-selection-rule-for-independent-control"
 type: "papers"
 created: "2026-09-26T22:34:53Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2025-2508.07612-instantaneous-optical-selection-rule-for-independent-control.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

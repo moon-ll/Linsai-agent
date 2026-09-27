@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "强场超快脉冲下的共振X射线散射理论"
 type: "papers"
 created: "2026-08-28T12:37:50Z"
@@ -7,13 +9,18 @@ updated: "2026-09-26T04:58:14Z"
 tags: ["共振X射线散射", "含时薛定谔方程", "XFEL", "强场理论", "弹性-荧光干涉", "阿秒科学"]
 related: ["2406.1962", "FROG", "Rayleigh-Raman干涉", "TDSE", "attosecond streaking", "core-hole dynamics", "general-attosecond-streaking-20260822", "resonant scattering", "强场超快", "高次谐波产生"]
 source_raw: "2024-2406.1962-theory-of-resonant-x-ray-scattering-with-ultrafast-intense-p.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.6
+aliases: ["10.1103/PhysRevA.110.033103"]
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:06Z"
 merged_from: ["wiki/papers/2406.1962.md"]
+
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_04671-critically-coupled-zeroth-order-resonance-for-ultrathin-nonl"
 type: "papers"
 created: "2026-09-26T20:47:20Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:46Z"
 tags: []
 related: ["相位匹配"]
 source_raw: "2026-2607.04671-critically-coupled-zeroth-order-resonance-for-ultrathin-nonl.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

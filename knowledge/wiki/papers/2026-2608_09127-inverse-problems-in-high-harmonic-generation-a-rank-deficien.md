@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_09127-inverse-problems-in-high-harmonic-generation-a-rank-deficien"
 type: "papers"
 created: "2026-08-29T04:54:02Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:27Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.09127-inverse-problems-in-high-harmonic-generation-a-rank-deficien.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

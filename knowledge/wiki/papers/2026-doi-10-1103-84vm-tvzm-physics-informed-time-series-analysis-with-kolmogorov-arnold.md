@@ -1,4 +1,5 @@
 ---
+
 title: "2026-doi-10-1103-84vm-tvzm-physics-informed-time-series-analysis-with-kolmogorov-arnold"
 type: "papers"
 created: "2026-09-27T00:12:05Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:52Z"
 tags: []
 related: ["强场超快", "高次谐波产生"]
 source_raw: "2026-doi-10-1103-84vm-tvzm-physics-informed-time-series-analysis-with-kolmogorov-arnold.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

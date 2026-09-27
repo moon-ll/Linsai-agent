@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2411_16036-third-order-and-fifth-order-nonlinear-spin-current-generatio"
 type: "papers"
 created: "2026-09-26T22:56:21Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:10Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2024-2411.16036-third-order-and-fifth-order-nonlinear-spin-current-generatio.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

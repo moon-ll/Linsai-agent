@@ -1,4 +1,5 @@
 ---
+
 title: "交变磁性在磁壁纸群/磁空间群及非对称交变磁体中的完整目录"
 type: "papers"
 created: "2026-09-02T10:51:51Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T05:00:15Z"
 tags: ["交变磁性", "磁空间群", "非对称磁体", "对称性分类", "强场超快光学", "MnPS3相关"]
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体(altermagnet)", "反铁磁自旋电子学", "强场超快", "拓扑绝缘体", "磁壁纸群", "贝里曲率", "非对称交变磁"]
 source_raw: "2026-2607.10857-catalog-of-altermagnetism-in-magnetic-wallpaperspace-groups.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 交变磁性在磁壁纸群/磁空间群及非对称交变磁体中的完整目录

@@ -1,4 +1,5 @@
 ---
+
 title: "2024-acs_jpca_4c04385-ultrastat-ultrafast-spectroscopy-beyond-the-fourier-limit-us"
 type: "papers"
 created: "2026-09-27T00:34:31Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:12Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2024-acs.jpca.4c04385-ultrastat-ultrafast-spectroscopy-beyond-the-fourier-limit-us.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

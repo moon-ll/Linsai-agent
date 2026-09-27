@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2502_16141-a-hybrid-neural-architecture-online-attosecond-x-ray-charact"
 type: "papers"
 created: "2026-08-29T07:15:14Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:36Z"
 tags: []
 related: ["2502.16141", "FROG", "general-attosecond-streaking-20260822", "pump-probe"]
 source_raw: "2025-2502.16141-a-hybrid-neural-architecture-online-attosecond-x-ray-charact.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:27Z"
 merged_from: ["wiki/papers/2502.16141.md"]
+
 
 ---
 

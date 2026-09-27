@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2502_01463-quantum-geometric-origin-of-strain-induced-ferroelectric-pha"
 type: "papers"
 created: "2026-09-25T17:57:01Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:34Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "相位匹配"]
 source_raw: "2025-2502.01463-quantum-geometric-origin-of-strain-induced-ferroelectric-pha.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

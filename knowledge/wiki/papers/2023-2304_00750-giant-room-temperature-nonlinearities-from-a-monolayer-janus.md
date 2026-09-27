@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2304_00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus"
 type: "papers"
 created: "2026-08-29T09:37:40Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:03Z"
 tags: []
 related: ["Berry曲率", "强场超快", "高次谐波产生"]
 source_raw: "2023-2304.00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 
@@ -78,3 +82,23 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：单层 Janus 拓扑半导体室温巨非线性（1T' MoSSe：拓扑带间混合致跃迁偶极约 50 Å，HHG/TES/SHG 三手段互证）
+
+**原理**：1T' 相 Janus MoSSe（扭曲八面体+Janus 反演破缺）实现拓扑-非线性协同增强：拓扑能带反转使价带/导带在 ±Λ 点附近波函数杂化，带间跃迁偶极矩 |Berry connection| 达约 50 Å（2H 相 MoSSe 在 ±K 点仅约 2 Å，相差约 25 倍）；带隙仅约 10 meV 量级（THz 区间）。三手段互证：① MIR HHG（5 µm、约 20 MV/cm、1 kHz）：18 阶谐波强度比 2H MoS₂ 高 >50 倍、覆盖面积仅 1/10 仍高一个量级以上、可探至 18 阶以上（2H MoS₂ 仅 15 阶）；比 500 µm 块体 ZnO 高 2–3 个数量级（<1 nm 厚度）；② THz 发射光谱（800 nm 激发）：比 2H MoS₂ 高 >20 倍；1T' MoS₂（中心对称）无 TES 信号；低通量线性、>60 µJ/cm² 饱和；③ SHG：比单层 2H MoS₂ 高 4 倍、2H MoSSe 高 3 倍；1T' MoS₂ 无 SHG；角度分辨确认面外偶极贡献。DFT（VASP）计算一/二/三阶极化率在 ω≲0.5 eV 显著高于 2H、ω≳1 eV 趋同，与实验一致。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | 单层 1T' MoSSe（约 10–20 µm 横向尺寸），室温原子层替代法（RT-ALS：氢等离子体剥离上层 S+通 Se 蒸汽替代）；对照 2H MoSSe/1T' MoS₂/2H MoS₂ | 研究方法·材料体系 |
+| HHG | MIR 5 µm、1 kHz、峰值场约 20 MV/cm；探测至 18 阶及以上；vs 2H MoS₂ 强度 >50 倍、vs 块体 ZnO 高 2-3 个数量级 | 研究方法·表征技术1/主要发现1 |
+| TES | 800 nm 激发；vs 2H MoS₂ >20 倍；线性依赖、>60 µJ/cm² 饱和；1T' MoS₂ 无信号（中心对称） | 研究方法·表征技术2/主要发现2 |
+| SHG | 800 nm 基频正入射+角度扫描；vs 2H MoS₂ 单层 4 倍、vs 2H MoSSe 3 倍；角度分辨确认面外偶极贡献 | 研究方法·表征技术3/主要发现3 |
+| 理论数值 | 带间跃迁偶极 |Berry connection|：1T' MoSSe ±Λ 点约 50 Å vs 2H MoSSe ±K 点约 2 Å（25 倍）；带隙约 10 meV 量级；NEP 可低至 pW/√Hz 量级、光响应度 sub-A/W（THz 探测器预测） | 主要发现4-5 |
+
+**适用边界**：单层横向尺寸仅 10–20 µm（大面积均匀制备是应用瓶颈）；多层堆叠增强与天线场增强为方案未实现；均在室温常压（低温提升空间未探）；EUV 区 HHG 能力未系统探索；Berry 曲率/量子度规与非线性响应的定量理论框架待建；Wannier+Kramers-Krönig 分析为唯象层面；材料为 1T' MoSSe 单一体系（其它 Janus 1T' 相未做）。
+**代表作**：Shi et al., arXiv:2304.00750 (2023)；Janus TMD 合成（RT-ALS 前作脉络）；关联 Berry 曲率/强场 HHG 方向
+*方法卡回补 2026-09-27*

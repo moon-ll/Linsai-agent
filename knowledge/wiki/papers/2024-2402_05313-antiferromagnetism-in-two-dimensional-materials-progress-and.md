@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2402_05313-antiferromagnetism-in-two-dimensional-materials-progress-and"
 type: "papers"
 created: "2026-09-26T21:41:02Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T04:58:03Z"
 tags: []
 related: ["Antiferromagnetism in two-dimensional materials: progress and computational challenges", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2024-2402.05313-antiferromagnetism-in-two-dimensional-materials-progress-and.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1088/2053-1583/ad4ef1"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:43Z"
 merged_from: ["wiki/papers/2402.05313.md"]
+
+
 
 ---
 

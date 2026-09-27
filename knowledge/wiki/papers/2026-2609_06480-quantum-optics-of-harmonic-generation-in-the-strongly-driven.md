@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2609_06480-quantum-optics-of-harmonic-generation-in-the-strongly-driven"
 type: "papers"
 created: "2026-09-26T11:09:25Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:50Z"
 tags: []
 related: ["2512.03987", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.06480-quantum-optics-of-harmonic-generation-in-the-strongly-driven.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

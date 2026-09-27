@@ -1,13 +1,17 @@
 ---
 
+
 title: "2024-2403_13054-metal-to-insulator-crossover-in-the-repulsive-fermi-hubbard"
 type: "papers"
 created: "2026-09-27T02:20:35Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2024-2403.13054-metal-to-insulator-crossover-in-the-repulsive-fermi-hubbard.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

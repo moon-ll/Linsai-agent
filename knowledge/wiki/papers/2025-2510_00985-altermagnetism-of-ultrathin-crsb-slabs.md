@@ -1,5 +1,6 @@
 ---
 
+
 title: "Altermagnetism of ultrathin CrSb slabs"
 type: "papers"
 created: "2026-08-28T11:17:28Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:59:04Z"
 tags: ["交变磁体", "CrSb", "ultrathin slabs", "first-principles", "strong-field-relevant", "ultrafast-readout-candidate"]
 related: ["2510.00985", "altermagnetic order parameter", "arpes", "exchange splitting", "general-order-parameter-ultrafast-readout-20260727", "strong-field induced spin dynamics", "ultrafast magneto-optical readout", "交变磁体", "强场超快"]
 source_raw: "2025-2510.00985-altermagnetism-of-ultrathin-crsb-slabs.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:00Z"
 merged_from: ["wiki/papers/2510.00985.md"]
+
 
 ---
 

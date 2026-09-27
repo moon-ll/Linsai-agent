@@ -1,5 +1,6 @@
 ---
 
+
 title: "2020-2011_04973-light-induced-valleytronics-in-pristine-graphene"
 type: "papers"
 created: "2026-08-29T11:04:58Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:57:58Z"
 tags: []
 related: ["Berry曲率", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2011.04973-light-induced-valleytronics-in-pristine-graphene.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

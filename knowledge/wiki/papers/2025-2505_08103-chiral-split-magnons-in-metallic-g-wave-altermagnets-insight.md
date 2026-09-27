@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2505_08103-chiral-split-magnons-in-metallic-g-wave-altermagnets-insight"
 type: "papers"
 created: "2026-09-26T10:48:54Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:19Z"
 tags: []
 related: ["Chiral split magnons in metallic g-wave altermagnets: Insights from many-body perturbation theory", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快"]
 source_raw: "2025-2505.08103-chiral-split-magnons-in-metallic-g-wave-altermagnets-insight.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:50Z"
 merged_from: ["wiki/papers/2505.08103.md"]
+
 
 ---
 

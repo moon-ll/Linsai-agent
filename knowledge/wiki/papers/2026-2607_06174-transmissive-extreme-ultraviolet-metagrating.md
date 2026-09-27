@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_06174-transmissive-extreme-ultraviolet-metagrating"
 type: "papers"
 created: "2026-08-29T16:46:18Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:14Z"
 tags: []
 related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.06174-transmissive-extreme-ultraviolet-metagrating.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2601_14526-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs"
 type: "papers"
 created: "2026-08-29T02:32:46Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:33Z"
 tags: []
 related: ["2601.14526", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快"]
 source_raw: "2026-2601.14526-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:15Z"
 merged_from: ["wiki/papers/2601.14526.md"]
+
 
 ---
 

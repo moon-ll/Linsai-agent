@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260802152-time-reversal-symmetry-broken-quantum-spin-ha"
 type: "papers"
 created: "2026-08-29T12:58:52Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T05:00:21Z"
 tags: []
 related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2026-260802152-time-reversal-symmetry-broken-quantum-spin-ha.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Time reversal symmetry broken quantum spin hall effect in pseudospin-1 Dirac-Rashba system

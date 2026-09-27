@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_22360-magnetic-proximity-induced-non-relativistic-valley"
 type: "papers"
 created: "2026-08-29T13:49:55Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:19Z"
 tags: []
 related: ["强场超快", "谷极化增强"]
 source_raw: "2026-2607.22360-magnetic-proximity-induced-non-relativistic-valley.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

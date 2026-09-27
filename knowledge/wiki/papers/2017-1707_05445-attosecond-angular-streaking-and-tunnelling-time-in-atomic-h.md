@@ -1,5 +1,6 @@
 ---
 
+
 title: "2017-1707_05445-attosecond-angular-streaking-and-tunnelling-time-in-atomic-h"
 type: "papers"
 created: "2026-08-29T15:08:01Z"
@@ -7,10 +8,13 @@ updated: "2026-08-30T04:53:53Z"
 tags: []
 related: ["三步模型"]
 source_raw: "2017-1707.05445-attosecond-angular-streaking-and-tunnelling-time-in-atomic-h.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

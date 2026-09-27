@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_15458-benchmarking-atomic-ionization-driven-by-strong-quantum-ligh"
 type: "papers"
 created: "2026-08-29T04:59:55Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:16Z"
 tags: []
 related: ["2512.15458", "general-bsv-driven-hhg-quantum-20260726", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.15458-benchmarking-atomic-ionization-driven-by-strong-quantum-ligh.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:12Z"
 merged_from: ["wiki/papers/2512.15458.md"]
+
 
 ---
 

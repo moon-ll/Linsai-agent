@@ -1,16 +1,22 @@
 ---
+
+
 title: "Clocking and controlling attosecond currents in a STM（双色调控阿秒电流方向与860 as时长测定）"
 type: "papers"
 created: "2026-09-22T10:52:34Z"
 updated: "2026-09-22T10:54:39Z"
 tags: ["阿秒科学", "光波STM", "双色场波形工程", "强场隧穿", "皮塔赫兹电子学", "非绝热隧穿"]
 related: ["Clocking and controlling attosecond currents in a scanning tunnelling microscope", "三步模型", "亚周期电流计量", "光波电子学", "双色场波形控制", "固体高次谐波", "固体高次谐波产生", "波形控制", "非绝热隧穿", "高次谐波产生"]
-source_raw: "2025-250710252-clocking-and-controlling-attosecond-currents.md"
+source_raw: ""  # v7.1.6: 自指 bug，已清空；raw/papers 不存在此论文（arxiv_id 元数据错配）
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.75
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
+
 ---
 
 # Clocking and controlling attosecond currents in a scanning tunnelling microscope

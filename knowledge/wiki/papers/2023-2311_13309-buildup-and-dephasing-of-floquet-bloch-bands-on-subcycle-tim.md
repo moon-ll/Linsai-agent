@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2311_13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim"
 type: "papers"
 created: "2026-08-29T04:56:57Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:05Z"
 tags: []
 related: ["Berry曲率", "FROG", "arpes", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 
@@ -129,3 +133,22 @@ digest_level: "fulltext"
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亚周期光场 ARPES 观测 Floquet-Bloch 能带诞生与坍缩（Bi₂Te₃ 表面态：单光周期内涌现、表面-体态散射致退相干、自旋-动量锁定保相位记忆）
+
+**原理**：光场 ARPES（强场 MIR 泵浦+17 fs UV 探头，2PPE 探测，时间分辨率优于 MIR 半周期）实时追踪 Floquet-Bloch 态生命周期：① 单个光学周期内涌现——t=−60 fs（第一个半周期）电子分布已现强动量不对称（光电流标志），仅 1/4 光周期后（t=−50 fs）可分辨能带分裂出现，精确位于基态能带平移 n×ℏΩ_MIR（±0.1 eV 整数倍）；场峰处（t=−18 fs）电子几乎完全转移到上部 Floquet 侧带；② 带内加速与 Floquet 态共存——总电流仍符合半经典 Boltzmann（粒子性）但能带分裂揭示多路径量子干涉（波动性），单光学 Ehrenfest 时间内完成经典轨迹→Floquet 能带 crossover；③ Floquet 态作带间跃迁桥梁——体带隙 >0.3 eV 无法被 0.1 eV 光子直接共振，电子经 Floquet 侧带路径实现带间跃迁（t=−12 fs 大部分信号转移至第一/二侧带，t=22/46 fs 周期性往复）；④ 退相干机制：高能电子尾触及体导带时表面-体态杂化，脉冲结束后体导带信号持续（不可逆转移），体导带占据数平台上的周期性振荡=表面-体相干耦合证据；⑤ 表面 vs 体态相位记忆差异是 Floquet 观测关键：表面态弛豫 >1 ps >> 2π/Ω_MIR≈40 fs（满足形成条件，自旋-动量锁定保护），体态弛豫 << 40 fs（无 Floquet 复制）——表面态是 Floquet 工程更有希望的载体。理论：最简化单 Dirac 电子模型（vF=4.1 Å/fs）+非平衡 Green 函数完整模拟+半经典 Boltzmann 电流对比。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料 | Bi₂Te₃（Bridgman 法、室温原位解理、真空 3×10⁻¹¹ mbar）；Dirac 表面态 vF=4.1 Å/fs；Dirac 点位于 E_F 下 0.18 eV；低温迁移率 10⁴ cm²V⁻¹s⁻¹；体直接带隙 >0.3 eV（防单光子共振） | 研究方法·材料体系·样品制备 |
+| 泵浦与探头 | MIR 泵浦：Ω_MIR/2π=25 THz（ℏΩ=0.1 eV）、峰场 0.8 MV/cm（样品表面约 7 MV/cm）、s 偏振、相位锁定；UV 探头：410 nm、带宽 25 nm、17 fs（FROG/XFROG 表征）、2PPE 总激发能 6.0 eV；时间分辨率 <20 fs | 研究方法·实验技术 |
+| 辅助技术 | 动量 streaking（s 偏振 MIR 场致光电子动量偏移=电场时间积分，原位重建波形）；曲率滤波增强能带可见性（C₀=0.01）；能量 streaking（p 偏振辅助表征） | 研究方法·实验技术 |
+| 动力学时间线 | t=−60 fs：动量不对称出现；t=−50 fs：Floquet 侧带可分辨；t=−18 fs：几乎完全转至上部侧带；t=−12 fs：带间跃迁经侧带路径；t=22/46 fs：侧带间周期往复；t=120 fs（脉冲后）：体导带信号持续（不可逆转移） | 主要发现1-4 |
+
+**适用边界**：单一材料 Bi₂Te₃ 表面态（体态/其它拓扑绝缘体未系统研究）；MIR 25–41 THz 有限频率（可见/近红外驱动未探）；ARPES 仅表面几原子层（体相 3D Floquet 态需新技术）；自旋自由度未直接表征（spin-momentum 锁定作用需自旋分辨 ARPES 验证）；单 Dirac 电子简化模型（多电子/电子-电子相互作用未完全厘清）；更强场/不同偏振下 Floquet 演化规律、实空间观测、亚周期拓扑相切换均为开放问题。
+**代表作**：Ito, Schüler, ..., Huber（Regensburg/Marburg 等）arXiv:2311.13309；Reimann 2018（亚周期 ARPES 光电流前作）；Oka-Aoki 2009/Lindner 2011（Floquet 拓扑脉络）；Ikeda 2022（Floquet-LZ 干涉）
+*方法卡回补 2026-09-27*

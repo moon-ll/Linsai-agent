@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2309_02647-extension-of-all-optical-reconstruction-method-for-isolated"
 type: "papers"
 created: "2026-09-27T03:21:26Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:01Z"
 tags: []
 related: ["FROG", "强场超快"]
 source_raw: "2023-2309.02647-extension-of-all-optical-reconstruction-method-for-isolated.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

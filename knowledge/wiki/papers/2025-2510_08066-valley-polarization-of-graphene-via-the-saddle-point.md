@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2510_08066-valley-polarization-of-graphene-via-the-saddle-point"
 type: "papers"
 created: "2026-09-27T00:02:44Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:27Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-2510.08066-valley-polarization-of-graphene-via-the-saddle-point.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

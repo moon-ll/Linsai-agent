@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2609_08104-tunable-topological-narrow-bands-in-twisted-bilayer-trilayer"
 type: "papers"
 created: "2026-09-26T15:04:45Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:51Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2609.08104-tunable-topological-narrow-bands-in-twisted-bilayer-trilayer.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

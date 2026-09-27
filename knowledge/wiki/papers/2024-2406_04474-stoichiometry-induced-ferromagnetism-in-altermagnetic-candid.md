@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2406_04474-stoichiometry-induced-ferromagnetism-in-altermagnetic-candid"
 type: "papers"
 created: "2026-09-27T02:54:59Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:47Z"
 tags: []
 related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2024-2406.04474-stoichiometry-induced-ferromagnetism-in-altermagnetic-candid.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:47Z"
 merged_from: ["wiki/papers/2406.04474.md"]
+
 
 ---
 

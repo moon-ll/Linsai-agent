@@ -1,5 +1,6 @@
 ---
 
+
 title: "论文精读｜强场少周期场驱动下固体带间极化的亚周期观测"
 type: "papers"
 created: "2026-08-16T14:14:01Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T04:58:35Z"
 tags: ["强场超快", "固体高次谐波", "带间极化", "亚周期动力学", "瞬态量子相位", "少周期脉冲"]
 related: ["key-transient-quantum-phase-optical-20260726", "半导体布洛赫方程", "固体HHG机制", "强场超快", "相位匹配", "瞬态量子相位光学", "载波包络相位", "阿秒计量"]
 source_raw: "2025-2502.07390-subcycle-observation-of-interband-polarization-in-solids-dri.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

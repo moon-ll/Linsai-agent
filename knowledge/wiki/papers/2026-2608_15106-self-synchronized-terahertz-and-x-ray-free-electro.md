@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_15106-self-synchronized-terahertz-and-x-ray-free-electro"
 type: "papers"
 created: "2026-08-29T13:42:14Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:30Z"
 tags: ["deepxiv-论文库", "深度解析", "强场非平衡态动力学"]
 related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2606.02238", "2608.18905", "Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记"]
 source_raw: "2026-2608.15106-self-synchronized-terahertz-and-x-ray-free-electro.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:59Z"
 merged_from: ["wiki/papers/2608.15106.md"]
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr"
 type: "papers"
 created: "2026-09-27T02:41:29Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:21Z"
 tags: []
 related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2506.13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

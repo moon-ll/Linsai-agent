@@ -1,4 +1,5 @@
 ---
+
 title: "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop"
 type: "papers"
 created: "2026-09-27T00:32:08Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:11Z"
 tags: []
 related: ["pump-probe", "强场超快", "量子几何反演", "高次谐波产生"]
 source_raw: "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

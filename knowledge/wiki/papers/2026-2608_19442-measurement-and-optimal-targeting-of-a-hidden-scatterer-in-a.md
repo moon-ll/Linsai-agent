@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a"
 type: "papers"
 created: "2026-09-26T15:18:56Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:49Z"
 tags: []
 related: ["强场超快", "量子几何反演"]
 source_raw: "2026-2608.19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

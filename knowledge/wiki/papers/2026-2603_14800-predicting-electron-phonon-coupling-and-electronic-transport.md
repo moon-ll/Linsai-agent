@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_14800-predicting-electron-phonon-coupling-and-electronic-transport"
 type: "papers"
 created: "2026-09-26T21:07:57Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:39Z"
 tags: []
 related: ["Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene", "dmft", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2603.14800-predicting-electron-phonon-coupling-and-electronic-transport.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:55Z"
 merged_from: ["wiki/papers/2603.14800.md"]
+
 
 ---
 

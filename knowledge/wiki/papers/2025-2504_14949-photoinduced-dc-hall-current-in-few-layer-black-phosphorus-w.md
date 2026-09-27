@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2504_14949-photoinduced-dc-hall-current-in-few-layer-black-phosphorus-w"
 type: "papers"
 created: "2026-09-26T04:56:01Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T04:58:42Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2025-2504.14949-photoinduced-dc-hall-current-in-few-layer-black-phosphorus-w.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

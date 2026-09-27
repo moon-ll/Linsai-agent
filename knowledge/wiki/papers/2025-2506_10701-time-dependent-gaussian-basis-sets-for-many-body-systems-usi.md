@@ -1,13 +1,17 @@
 ---
 
+
 title: "2025-2506_10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi"
 type: "papers"
 created: "2026-09-27T00:54:19Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2025-2506.10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

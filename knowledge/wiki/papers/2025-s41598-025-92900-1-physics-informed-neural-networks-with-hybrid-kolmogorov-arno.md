@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s41598-025-92900-1-physics-informed-neural-networks-with-hybrid-kolmogorov-arno"
 type: "papers"
 created: "2026-09-26T21:30:47Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:34Z"
 tags: []
 related: ["TDSE求解器", "强场超快", "量子几何反演"]
 source_raw: "2025-s41598-025-92900-1-physics-informed-neural-networks-with-hybrid-kolmogorov-arno.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41598-025-92900"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

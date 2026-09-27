@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2510_14404-electric-field-induced-spin-valley-locking-in-twis"
 type: "papers"
 created: "2026-08-29T16:20:56Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:30Z"
 tags: []
 related: ["强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2510.14404-electric-field-induced-spin-valley-locking-in-twis.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

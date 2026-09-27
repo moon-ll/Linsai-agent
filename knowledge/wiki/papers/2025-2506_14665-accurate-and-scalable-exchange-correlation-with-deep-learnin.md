@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2506_14665-accurate-and-scalable-exchange-correlation-with-deep-learnin"
 type: "papers"
 created: "2026-09-26T23:36:54Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:21Z"
 tags: []
 related: ["2506.14665", "强场超快"]
 source_raw: "2025-2506.14665-accurate-and-scalable-exchange-correlation-with-deep-learnin.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2601_17201-remote-dispersion-scan-transformer-network-retrieval-of-ultr"
 type: "papers"
 created: "2026-08-29T13:57:35Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:33Z"
 tags: []
 related: ["2601.17201", "FROG", "general-attosecond-streaking-20260822", "强场超快", "相位匹配", "阿秒条纹相机"]
 source_raw: "2026-2601.17201-remote-dispersion-scan-transformer-network-retrieval-of-ultr.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:15Z"
 merged_from: ["wiki/papers/2601.17201.md"]
+
 
 ---
 

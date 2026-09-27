@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2509_12872-attosecond-resolved-probing-of-recolliding-electron-wave-pac"
 type: "papers"
 created: "2026-08-29T04:41:03Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:02Z"
 tags: []
 related: ["2509.12872", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "相位匹配"]
 source_raw: "2025-2509.12872-attosecond-resolved-probing-of-recolliding-electron-wave-pac.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:57Z"
 merged_from: ["wiki/papers/2509.12872.md"]
+
 
 ---
 

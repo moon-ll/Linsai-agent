@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence"
 type: "papers"
 created: "2026-09-27T02:11:40Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:52Z"
 tags: []
 related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
 source_raw: "2026-2604.21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:52Z"
 merged_from: ["wiki/papers/2604.21021.md"]
+
 
 ---
 

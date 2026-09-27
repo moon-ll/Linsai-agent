@@ -1,5 +1,6 @@
 ---
 
+
 title: "磁驱动高次谐波产生的标度律与自旋-轨道耦合体系"
 type: "papers"
 created: "2026-08-28T12:24:31Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:58:31Z"
 tags: ["高次谐波", "磁驱动HHG", "自旋-轨道耦合", "标度律", "强场超快"]
 related: ["2304.02619", "general-new-idea-20260822", "三步模型", "交变磁体", "光驱动HHG标度律", "强场超快", "拓扑绝缘体", "磁化动力学", "自旋电子学", "近面内磁动力学", "进动锥角", "高次谐波产生"]
 source_raw: "2025-2304.02619-scaling-laws-of-magnetically-driven-high-order-harmonic-gene.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:41:53Z"
 merged_from: ["wiki/papers/2304.02619.md"]
+
 
 ---
 

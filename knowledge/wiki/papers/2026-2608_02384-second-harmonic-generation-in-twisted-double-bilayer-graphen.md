@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_02384-second-harmonic-generation-in-twisted-double-bilayer-graphen"
 type: "papers"
 created: "2026-09-25T19:01:16Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:24Z"
 tags: []
 related: ["general-moire-strong-field-probe-20260726", "交变磁体"]
 source_raw: "2026-2608.02384-second-harmonic-generation-in-twisted-double-bilayer-graphen.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

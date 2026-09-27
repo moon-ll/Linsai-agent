@@ -1,5 +1,6 @@
 ---
 
+
 title: "插层TMD中g波交变磁性的电子与磁振子性质"
 type: "papers"
 created: "2026-08-28T12:08:56Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T04:59:56Z"
 tags: ["交变磁性", "过渡金属硫族化物", "磁振子", "超快光学", "g波对称性"]
 related: ["TMD异质结", "arpes", "交变磁体", "强场自旋动力学", "强场超快", "磁振子泵浦探测", "高次谐波产生"]
 source_raw: "2026-2605.19162-electronic-and-magnonic-properties-of-g-wave-altermagnetism.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

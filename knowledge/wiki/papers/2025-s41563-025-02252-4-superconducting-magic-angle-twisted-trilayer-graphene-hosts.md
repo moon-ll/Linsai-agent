@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s41563-025-02252-4-superconducting-magic-angle-twisted-trilayer-graphene-hosts"
 type: "papers"
 created: "2026-09-27T04:53:41Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:33Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-s41563-025-02252-4-superconducting-magic-angle-twisted-trilayer-graphene-hosts.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41563-025-02252"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

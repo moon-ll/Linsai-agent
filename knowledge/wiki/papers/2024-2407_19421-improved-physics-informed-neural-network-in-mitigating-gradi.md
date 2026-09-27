@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2407_19421-improved-physics-informed-neural-network-in-mitigating-gradi"
 type: "papers"
 created: "2026-09-18T11:04:39Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T04:58:16Z"
 tags: []
 related: ["general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2024-2407.19421-improved-physics-informed-neural-network-in-mitigating-gradi.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

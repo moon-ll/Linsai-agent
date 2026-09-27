@@ -1,13 +1,17 @@
 ---
 
+
 title: "2026-2604_19242-tailoring-attosecond-charge-migration-in-native-molecular-io"
 type: "papers"
 created: "2026-09-27T03:32:23Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2026-2604.19242-tailoring-attosecond-charge-migration-in-native-molecular-io.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

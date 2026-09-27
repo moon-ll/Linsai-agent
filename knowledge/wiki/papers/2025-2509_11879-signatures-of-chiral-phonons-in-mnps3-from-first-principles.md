@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2509_11879-signatures-of-chiral-phonons-in-mnps3-from-first-principles"
 type: "papers"
 created: "2026-09-26T11:03:37Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:26Z"
 tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2509.11879-signatures-of-chiral-phonons-in-mnps3-from-first-principles.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

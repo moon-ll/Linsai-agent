@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_03242-valley-polarization-driven-by-two-color-circular-f"
 type: "papers"
 created: "2026-09-05T04:54:12Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:25Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学 / 双色圆偏场强场谷极化（隧穿视角解析理论）"]
 related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2510.22064", "2608.16226", "Krausz", "Valley polarization driven by two-color circular fields: a rotating frame and strong-field perspective", "强场超快"]
 source_raw: "2026-2608.03242-valley-polarization-driven-by-two-color-circular-f.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-25T15:43:57Z"
 merged_from: ["wiki/papers/2608.03242.md"]
+
 
 ---
 

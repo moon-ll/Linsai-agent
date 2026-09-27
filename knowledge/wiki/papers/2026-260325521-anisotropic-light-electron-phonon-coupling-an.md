@@ -1,4 +1,5 @@
 ---
+
 title: "Anisotropic light-electron-phonon coupling and ultrafast carrier separation in ferroelectric BaTiO3"
 type: "papers"
 created: "2026-09-22T10:52:18Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:59:39Z"
 tags: ["超快电子衍射", "铁电材料", "电声耦合", "偏振分辨", "BaTiO3", "载流子动力学", "固体HHG-方法论"]
 related: ["偏振分辨超快探针", "固体高次谐波", "固体高次谐波产生", "强场超快", "电子-声子耦合", "超快电子电场计量", "铁电极化调控", "高次谐波产生"]
 source_raw: "2026-260325521-anisotropic-light-electron-phonon-coupling-an.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Anisotropic light-electron-phonon coupling and ultrafast carrier separation in ferroelectric BaTiO3

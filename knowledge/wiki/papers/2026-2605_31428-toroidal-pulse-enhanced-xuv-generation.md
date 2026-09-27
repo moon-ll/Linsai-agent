@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2605_31428-toroidal-pulse-enhanced-xuv-generation"
 type: "papers"
 created: "2026-08-29T16:40:55Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:00Z"
 tags: []
 related: ["Corkum", "交变磁体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.31428-toroidal-pulse-enhanced-xuv-generation.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

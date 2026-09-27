@@ -1,5 +1,6 @@
 ---
 
+
 title: "亚周期相位匹配效应对短阿秒脉冲串的影响 — 论文精读笔记"
 type: "papers"
 created: "2026-08-16T13:19:07Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:59:29Z"
 tags: ["高次谐波", "阿秒脉冲串", "相位匹配", "CEP", "激光辅助电离", "宏观传播效应", "论文精读"]
 related: ["2507.06386", "Corkum", "FROG", "general-attosecond-streaking-20260822", "三步模型", "少周期驱动场", "相位匹配", "载波包络相位控制", "阿秒啁啾", "阿秒条纹测量", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2507.06386-subcycle-phase-matching-effects-in-short-attosecon.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:46Z"
 merged_from: ["wiki/papers/2507.06386.md"]
+
 
 ---
 

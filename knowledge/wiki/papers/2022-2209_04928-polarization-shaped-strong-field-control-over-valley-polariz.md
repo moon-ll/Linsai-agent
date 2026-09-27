@@ -1,5 +1,6 @@
 ---
 
+
 title: "2022-2209_04928-polarization-shaped-strong-field-control-over-valley-polariz"
 type: "papers"
 created: "2026-09-27T02:56:50Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:57:59Z"
 tags: []
 related: ["固体高次谐波"]
 source_raw: "2022-2209.04928-polarization-shaped-strong-field-control-over-valley-polariz.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

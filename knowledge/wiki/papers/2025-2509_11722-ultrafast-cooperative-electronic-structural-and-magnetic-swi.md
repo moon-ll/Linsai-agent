@@ -1,4 +1,5 @@
 ---
+
 title: "α-MnTe中飞秒激光诱导的电荷-晶格-自旋协同超快开关"
 type: "papers"
 created: "2026-09-27T10:50:59Z"
@@ -6,11 +7,14 @@ updated: "2026-09-27T10:54:54Z"
 tags: ["altermagnet", "MnTe", "ultrafast-switching", "time-resolved-birefringence", "ultrafast-magnetism", "cooperative-order", "NSFC-强场超快"]
 related: ["pump-probe", "交变磁体", "光致相变", "强场超快", "强场超快光学", "时间分辨双折射", "时间分辨反射率", "超快自旋动力学"]
 source_raw: "2025-2509.11722-ultrafast-cooperative-electronic-structural-and-magnetic-swi.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # α-MnTe中飞秒激光诱导的电荷-晶格-自旋协同超快开关

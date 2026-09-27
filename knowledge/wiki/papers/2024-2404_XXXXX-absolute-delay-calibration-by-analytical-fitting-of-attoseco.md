@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2404_XXXXX-absolute-delay-calibration-by-analytical-fitting-of-attoseco"
 type: "papers"
 created: "2026-09-26T21:51:05Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:05Z"
 tags: []
 related: ["pump-probe", "强场超快"]
 source_raw: "2024-2404.XXXXX-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

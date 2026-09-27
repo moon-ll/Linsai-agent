@@ -1,4 +1,5 @@
 ---
+
 title: "交变磁与反铁磁导体中自旋共振的电激发"
 type: "papers"
 created: "2026-09-03T04:51:15Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T05:00:34Z"
 tags: ["交变磁", "反铁磁", "自旋共振", "电激发", "自旋动力学", "深Xiv"]
 related: ["MnPS3", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体（altermagnet）", "强场超快", "强场超快光学探测", "自旋劈裂", "自旋动力学诊断"]
 source_raw: "2026-2608.25265-electric-excitation-of-spin-resonance-in-altermagnetic-and-a.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 交变磁与反铁磁导体中自旋共振的电激发

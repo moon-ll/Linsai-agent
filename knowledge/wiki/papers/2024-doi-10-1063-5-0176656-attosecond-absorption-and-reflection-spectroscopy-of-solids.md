@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-doi-10-1063-5-0176656-attosecond-absorption-and-reflection-spectroscopy-of-solids"
 type: "papers"
 created: "2026-09-26T20:48:54Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:13Z"
 tags: []
 related: ["固体高次谐波", "强场超快", "瞬态吸收光谱"]
 source_raw: "2024-doi-10-1063-5-0176656-attosecond-absorption-and-reflection-spectroscopy-of-solids.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1063/5.0176656"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

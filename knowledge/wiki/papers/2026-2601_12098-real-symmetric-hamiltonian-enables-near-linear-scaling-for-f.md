@@ -1,13 +1,17 @@
 ---
 
+
 title: "2026-2601_12098-real-symmetric-hamiltonian-enables-near-linear-scaling-for-f"
 type: "papers"
 created: "2026-09-26T13:29:10Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2026-2601.12098-real-symmetric-hamiltonian-enables-near-linear-scaling-for-f.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

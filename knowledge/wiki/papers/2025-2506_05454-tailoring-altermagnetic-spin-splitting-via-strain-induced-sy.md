@@ -1,4 +1,5 @@
 ---
+
 title: "Strain-Tailored Altermagnetic Spin Splitting in CrSb (arXiv:2506.05454)"
 type: "papers"
 created: "2026-09-27T10:53:49Z"
@@ -6,11 +7,14 @@ updated: "2026-09-27T10:54:54Z"
 tags: ["altermagnetism", "CrSb", "strain-engineering", "spin-splitting", "symmetry-lowering", "强场超快", "deepxiv-论文库"]
 related: ["altermagnet", "arpes", "pump-probe", "spin-splitting", "strain control", "symmetry engineering", "ultrafast order parameter readout", "强场超快"]
 source_raw: "2025-2506.05454-tailoring-altermagnetic-spin-splitting-via-strain-induced-sy.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Strain-Tailored Altermagnetic Spin Splitting in CrSb (arXiv:2506.05454)

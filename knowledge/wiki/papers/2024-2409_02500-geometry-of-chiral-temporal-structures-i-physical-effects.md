@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2409_02500-geometry-of-chiral-temporal-structures-i-physical-effects"
 type: "papers"
 created: "2026-09-26T22:15:03Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:07Z"
 tags: []
 related: ["pump-probe", "强场超快"]
 source_raw: "2024-2409.02500-geometry-of-chiral-temporal-structures-i-physical-effects.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

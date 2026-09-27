@@ -1,4 +1,5 @@
 ---
+
 title: "2018-1804_07159-the-ultrafast-einsteinde-haas-effect"
 type: "papers"
 created: "2026-09-20T10:56:09Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T04:57:55Z"
 tags: []
 related: ["pump-probe", "强场超快"]
 source_raw: "2018-1804.07159-the-ultrafast-einsteinde-haas-effect.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

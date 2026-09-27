@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the"
 type: "papers"
 created: "2026-08-29T03:54:32Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:47Z"
 tags: ["深度解析", "高次谐波"]
 related: ["Phonon-driven decoherence of high-harmonic generation in the solid-state", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:28Z"
 merged_from: ["wiki/papers/2604.07543.md"]
+
 
 ---
 

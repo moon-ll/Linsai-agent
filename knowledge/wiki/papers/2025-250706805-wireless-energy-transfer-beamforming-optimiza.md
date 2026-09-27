@@ -1,11 +1,15 @@
 ---
+
 title: "2025-250706805-wireless-energy-transfer-beamforming-optimiza"
 type: "papers"
 created: "2026-09-26T04:51:31Z"
 growth_stage: "seedling"
 source_raw: "2025-250706805-wireless-energy-transfer-beamforming-optimiza.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 ---
 
 • # 无线能量传输智能透射表面（ITS）的波束成形功耗优化

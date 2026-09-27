@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2026-2608_14889-antiferroquadrupolar-order-in-altermagnetic-cof2"
 type: "papers"
 created: "2026-08-29T12:48:00Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T05:00:29Z"
 tags: []
 related: ["2608.14889", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.14889-antiferroquadrupolar-order-in-altermagnetic-cof2.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.15151/ESRF-ES-2312868847"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:59Z"
 merged_from: ["wiki/papers/2608.14889.md"]
+
+
 
 ---
 

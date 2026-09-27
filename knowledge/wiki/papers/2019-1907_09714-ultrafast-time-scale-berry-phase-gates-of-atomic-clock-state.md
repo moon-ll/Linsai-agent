@@ -1,5 +1,6 @@
 ---
 
+
 title: "2019-1907_09714-ultrafast-time-scale-berry-phase-gates-of-atomic-clock-state"
 type: "papers"
 created: "2026-08-29T10:08:28Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:57:56Z"
 tags: []
 related: ["强场超快", "高次谐波产生"]
 source_raw: "2019-1907.09714-ultrafast-time-scale-berry-phase-gates-of-atomic-clock-state.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

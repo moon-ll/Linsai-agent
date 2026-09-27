@@ -1,4 +1,5 @@
 ---
+
 title: "重水中强场增强电离的电子谱"
 type: "papers"
 created: "2026-09-27T12:02:37Z"
@@ -6,11 +7,14 @@ updated: "2026-09-27T12:03:55Z"
 tags: ["强场电离", "增强电离", "D2O", "COLTRIMS", "亚周期动力学", "隧穿电离", "分子动力学", "few-cycle脉冲"]
 related: ["COLTRIMS", "Keldysh隧穿", "亚周期电子发射", "分子解离动力学", "强场超快", "强场超快光学", "载波包络相位控制"]
 source_raw: "2026-260527612-electron-spectra-from-strong-field-enhanced-i.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 重水中强场增强电离的电子谱

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-PhysRevA_113_043103-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak"
 type: "papers"
 created: "2026-09-26T14:03:29Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:51Z"
 tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2026-PhysRevA.113.043103-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

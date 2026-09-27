@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2406_08263-electrically-tunable-and-enhanced-nonlinearity-of-moiré-exci"
 type: "papers"
 created: "2026-08-29T10:52:21Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:13Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2024-2406.08263-electrically-tunable-and-enhanced-nonlinearity-of-moiré-exci.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

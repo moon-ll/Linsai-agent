@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_22384-laughlin-quasihole-geometry-from-a-single-snapshot-ensemble"
 type: "papers"
 created: "2026-09-26T14:39:45Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:49Z"
 tags: []
 related: ["量子几何反演"]
 source_raw: "2026-2608.22384-laughlin-quasihole-geometry-from-a-single-snapshot-ensemble.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

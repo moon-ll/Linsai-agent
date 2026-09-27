@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2609_02429-rank-selective-optical-tomography-of-higher-wave-altermagnet"
 type: "papers"
 created: "2026-09-27T02:49:17Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:50Z"
 tags: []
 related: ["2609.02429", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2026-2609.02429-rank-selective-optical-tomography-of-higher-wave-altermagnet.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

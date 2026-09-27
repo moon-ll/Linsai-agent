@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2410_05170-magnetic-and-electric-field-induced-anomalous-hall-currents"
 type: "papers"
 created: "2026-08-29T09:49:10Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:21Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2024-2410.05170-magnetic-and-electric-field-induced-anomalous-hall-currents.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

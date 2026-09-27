@@ -1,13 +1,17 @@
 ---
 
+
 title: "2025-2510_20746-berry-curvature-dipole-induced-non-linear-hall-effect-in-oxi"
 type: "papers"
 created: "2026-09-26T23:05:52Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2025-2510.20746-berry-curvature-dipole-induced-non-linear-hall-effect-in-oxi.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

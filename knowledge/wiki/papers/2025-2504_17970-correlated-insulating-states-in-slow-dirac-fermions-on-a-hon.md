@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2504_17970-correlated-insulating-states-in-slow-dirac-fermions-on-a-hon"
 type: "papers"
 created: "2026-08-29T08:31:35Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:42Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-2504.17970-correlated-insulating-states-in-slow-dirac-fermions-on-a-hon.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

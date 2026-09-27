@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2401_09884-magic-distances-for-flat-bands-in-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-27T00:25:14Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:02Z"
 tags: []
 related: ["2024-2401_09884-magic-distances-in-twisted-bilayer-graphene", "2401.09884", "强场超快"]
 source_raw: "2024-2401.09884-magic-distances-for-flat-bands-in-twisted-bilayer-graphene.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2024-2401_09884-magic-distances-in-twisted-bilayer-graphene.md"]
+
 
 ---
 

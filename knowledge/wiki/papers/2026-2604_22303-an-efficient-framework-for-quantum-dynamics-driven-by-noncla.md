@@ -1,4 +1,5 @@
 ---
+
 title: "脉冲型P表示：非经典光驱动量子动力学的高效计算框架"
 type: "papers"
 created: "2026-09-27T12:03:02Z"
@@ -6,11 +7,14 @@ updated: "2026-09-27T12:03:02Z"
 tags: ["量子光学", "非经典光", "量子动力学", "BSV-HHG", "计算方法", "P表示"]
 related: ["BSV驱动HHG", "P表示", "主方程", "压缩真空态", "强场超快"]
 source_raw: "2026-2604.22303-an-efficient-framework-for-quantum-dynamics-driven-by-noncla.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 脉冲型P表示：非经典光驱动量子动力学的高效计算框架

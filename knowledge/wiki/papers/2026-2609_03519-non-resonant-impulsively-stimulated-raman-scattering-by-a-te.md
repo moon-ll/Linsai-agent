@@ -1,13 +1,17 @@
 ---
 
+
 title: "2026-2609_03519-non-resonant-impulsively-stimulated-raman-scattering-by-a-te"
 type: "papers"
 created: "2026-09-25T20:34:48Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2026-2609.03519-non-resonant-impulsively-stimulated-raman-scattering-by-a-te.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

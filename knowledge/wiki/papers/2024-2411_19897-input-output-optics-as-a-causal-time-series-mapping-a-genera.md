@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2411_19897-input-output-optics-as-a-causal-time-series-mapping-a-genera"
 type: "papers"
 created: "2026-09-26T14:32:35Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:10Z"
 tags: []
 related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2411.19897-input-output-optics-as-a-causal-time-series-mapping-a-genera.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

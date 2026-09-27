@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2408_09543-nonlinear-planar-magnetotransport-as-a-probe-of-the-quantum"
 type: "papers"
 created: "2026-09-26T22:47:10Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:07Z"
 tags: []
 related: ["2408.09543", "强场超快", "拓扑绝缘体"]
 source_raw: "2024-2408.09543-nonlinear-planar-magnetotransport-as-a-probe-of-the-quantum.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

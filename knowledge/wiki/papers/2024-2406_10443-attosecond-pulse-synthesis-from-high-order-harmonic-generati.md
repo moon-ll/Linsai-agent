@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2406_10443-attosecond-pulse-synthesis-from-high-order-harmonic-generati"
 type: "papers"
 created: "2026-08-29T04:32:58Z"
@@ -7,10 +8,13 @@ updated: "2026-08-29T04:55:28Z"
 tags: []
 related: ["相位匹配", "高次谐波产生"]
 source_raw: "2024-2406.10443-attosecond-pulse-synthesis-from-high-order-harmonic-generati.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

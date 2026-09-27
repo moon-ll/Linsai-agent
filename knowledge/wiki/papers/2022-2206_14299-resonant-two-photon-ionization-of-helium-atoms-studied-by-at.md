@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2022-2206_14299-resonant-two-photon-ionization-of-helium-atoms-studied-by-at"
 type: "papers"
 created: "2026-08-29T09:35:08Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:58:01Z"
 tags: []
 related: ["2206.14299", "VMI", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2022-2206.14299-resonant-two-photon-ionization-of-helium-atoms-studied-by-at.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.3389/fphy.2022.964586"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:51Z"
 merged_from: ["wiki/papers/2206.14299.md"]
+
+
 
 ---
 

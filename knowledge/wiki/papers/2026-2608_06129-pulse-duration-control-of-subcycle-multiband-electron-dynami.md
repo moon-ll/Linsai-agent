@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_06129-pulse-duration-control-of-subcycle-multiband-electron-dynami"
 type: "papers"
 created: "2026-09-25T20:12:53Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:26Z"
 tags: []
 related: ["FROG", "三步模型", "交变磁体", "相位匹配"]
 source_raw: "2026-2608.06129-pulse-duration-control-of-subcycle-multiband-electron-dynami.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

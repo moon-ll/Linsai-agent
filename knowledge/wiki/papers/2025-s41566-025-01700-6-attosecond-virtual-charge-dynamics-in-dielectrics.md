@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s41566-025-01700-6-attosecond-virtual-charge-dynamics-in-dielectrics"
 type: "papers"
 created: "2026-09-26T04:55:31Z"
@@ -6,9 +8,14 @@ updated: "2026-09-26T04:59:22Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2025-s41566-025-01700-6-attosecond-virtual-charge-dynamics-in-dielectrics.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41566-025-01700"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

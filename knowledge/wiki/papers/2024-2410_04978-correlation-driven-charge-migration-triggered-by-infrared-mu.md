@@ -1,13 +1,17 @@
 ---
 
+
 title: "2024-2410_04978-correlation-driven-charge-migration-triggered-by-infrared-mu"
 type: "papers"
 created: "2026-09-27T03:45:37Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2024-2410.04978-correlation-driven-charge-migration-triggered-by-infrared-mu.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

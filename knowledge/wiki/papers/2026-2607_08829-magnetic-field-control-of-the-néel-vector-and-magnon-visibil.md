@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2026-2607_08829-magnetic-field-control-of-the-néel-vector-and-magnon-visibil"
 type: "papers"
 created: "2026-09-26T12:26:30Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T04:58:47Z"
 tags: []
 related: ["2509.21481", "Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "相位匹配"]
 source_raw: "2026-2607.08829-magnetic-field-control-of-the-néel-vector-and-magnon-visibil.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2607.08829"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:58Z"
 merged_from: ["wiki/papers/2607.08829.md"]
+
+
 
 ---
 

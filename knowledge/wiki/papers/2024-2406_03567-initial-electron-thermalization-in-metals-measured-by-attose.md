@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2406_03567-initial-electron-thermalization-in-metals-measured-by-attose"
 type: "papers"
 created: "2026-08-29T03:06:56Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:13Z"
 tags: []
 related: ["2406.03567", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "瞬态吸收光谱"]
 source_raw: "2024-2406.03567-initial-electron-thermalization-in-metals-measured-by-attose.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:06Z"
 merged_from: ["wiki/papers/2406.03567.md"]
+
 
 ---
 

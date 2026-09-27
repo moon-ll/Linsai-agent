@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_25820-electrical-and-thermal-magnetotransport-in-altermagnetic-crs"
 type: "papers"
 created: "2026-09-26T14:01:00Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:40Z"
 tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2026-2603.25820-electrical-and-thermal-magnetotransport-in-altermagnetic-crs.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

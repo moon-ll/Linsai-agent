@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids"
 type: "papers"
 created: "2026-09-27T04:54:31Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:14Z"
 tags: []
 related: ["Berry曲率", "arpes", "固体高次谐波", "强场超快"]
 source_raw: "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41567-024-02640"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

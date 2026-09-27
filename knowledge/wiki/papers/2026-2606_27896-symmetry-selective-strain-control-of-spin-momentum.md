@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_27896-symmetry-selective-strain-control-of-spin-momentum"
 type: "papers"
 created: "2026-08-29T14:27:12Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:09Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2606.27896-symmetry-selective-strain-control-of-spin-momentum.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

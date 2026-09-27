@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2511_00712-ferroelectricity-driven-altermagnetism-in-two-dimensional-va"
 type: "papers"
 created: "2026-08-29T02:47:29Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:08Z"
 tags: []
 related: ["2511.00712", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2025-2511.00712-ferroelectricity-driven-altermagnetism-in-two-dimensional-va.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:04Z"
 merged_from: ["wiki/papers/2511.00712.md"]
+
 
 ---
 

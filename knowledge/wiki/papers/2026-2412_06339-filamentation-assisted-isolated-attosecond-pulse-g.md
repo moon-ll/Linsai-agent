@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2412_06339-filamentation-assisted-isolated-attosecond-pulse-g"
 type: "papers"
 created: "2026-08-29T16:58:15Z"
@@ -7,10 +8,13 @@ updated: "2026-08-30T04:53:58Z"
 tags: []
 related: ["相位匹配", "阿秒条纹相机"]
 source_raw: "2026-2412.06339-filamentation-assisted-isolated-attosecond-pulse-g.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

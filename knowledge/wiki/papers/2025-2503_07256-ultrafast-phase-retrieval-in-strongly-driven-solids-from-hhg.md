@@ -1,5 +1,6 @@
 ---
 
+
 title: "Ultrafast Phase Retrieval in Strongly Driven Solids: From HHG Spectroscopy to Quantum Tomography（论文精读笔记）"
 type: "papers"
 created: "2026-08-15T21:50:54Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T04:58:37Z"
 tags: ["固体HHG", "相位检索", "量子层析", "阿秒动力学", "强场物理", "综述"]
 related: ["RABBITT", "key-transient-quantum-phase-optical-20260726", "亚周期动力学", "全光学能带重构", "强场超快", "电子-空穴波包动力学", "相位匹配", "瞬态量子相位光学", "贝里相位"]
 source_raw: "2025-2503.07256-ultrafast-phase-retrieval-in-strongly-driven-solids-from-hhg.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "mature"
 has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

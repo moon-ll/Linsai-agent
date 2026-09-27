@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2508_10261-attosecond-transient-absorption-study-of-coherent-"
 type: "papers"
 created: "2026-08-29T14:40:10Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:30Z"
 tags: []
 related: ["2508.10261", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "相位匹配", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2508.10261-attosecond-transient-absorption-study-of-coherent-.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:51Z"
 merged_from: ["wiki/papers/2508.10261.md"]
+
 
 ---
 

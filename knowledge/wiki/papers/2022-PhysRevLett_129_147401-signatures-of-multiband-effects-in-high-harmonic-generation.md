@@ -1,4 +1,6 @@
 ---
+
+
 title: "2022-PhysRevLett_129_147401-signatures-of-multiband-effects-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-27T00:55:05Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:57:59Z"
 tags: []
 related: ["固体高次谐波", "强场超快", "高次谐波产生"]
 source_raw: "2022-PhysRevLett.129.147401-signatures-of-multiband-effects-in-high-harmonic-generation.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["PRL"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

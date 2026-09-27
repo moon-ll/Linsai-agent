@@ -1,5 +1,6 @@
 ---
 
+
 title: "Shot-noise-limited few-cycle mid-infrared frequency comb with attosecond phase stability"
 type: "papers"
 created: "2026-09-04T04:53:18Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T05:00:36Z"
 tags: ["中红外频率梳", "少周期脉冲", "载波包络相位稳定", "散粒噪声极限", "Cr:ZnS激光器", "阿秒科学", "deepxiv-论文库", "深度解析"]
 related: ["2606.02238", "CEP稳定", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "光梳精密计量", "少周期中红外驱动源", "强场超快", "强场超快光学", "波形控制", "高次谐波产生"]
 source_raw: "2026-2609.01359-shot-noise-limited-few-cycle-mid-infrared-frequenc.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -15,6 +18,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:44:07Z"
 merged_from: ["wiki/papers/2609.01359.md"]
+
 
 ---
 

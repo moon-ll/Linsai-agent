@@ -1,4 +1,5 @@
 ---
+
 title: "Valley control by linearly polarized laser pulses"
 type: "papers"
 created: "2026-09-12T04:51:41Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:58:00Z"
 tags: ["能谷操控", "线偏振光", "镜面对称性破缺", "强场超快", "固态高次谐波", "二维材料"]
 related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "固体高次谐波", "固体高次谐波产生", "圆偏振选择性激发", "强场超快", "晶体对称性与非线性响应", "瞬态量子相变", "能谷电子学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2203.14286-valley-control-by-linearly-polarized-laser-pulses.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Valley control by linearly polarized laser pulses

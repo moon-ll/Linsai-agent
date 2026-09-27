@@ -1,5 +1,6 @@
 ---
 
+
 title: "2011-1102_1461-time-resolved-photoemission-by-attosecond-streaking-extracti"
 type: "papers"
 created: "2026-08-29T16:17:09Z"
@@ -7,10 +8,13 @@ updated: "2026-09-12T10:56:02Z"
 tags: []
 related: ["pump-probe"]
 source_raw: "2011-1102.1461-time-resolved-photoemission-by-attosecond-streaking-extracti.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

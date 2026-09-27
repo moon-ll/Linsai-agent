@@ -1,4 +1,5 @@
 ---
+
 title: "2025-acsphotonics_5c00410-attosecond-pulses-from-a-solid-driven-by-a-synthesized-two-c"
 type: "papers"
 created: "2026-09-26T20:55:46Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:32Z"
 tags: []
 related: ["固体高次谐波", "强场超快"]
 source_raw: "2025-acsphotonics.5c00410-attosecond-pulses-from-a-solid-driven-by-a-synthesized-two-c.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

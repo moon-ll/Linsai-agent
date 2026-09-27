@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2505_08675-dominant-orbital-magnetization-in-the-prototypical-altermagn"
 type: "papers"
 created: "2026-09-25T21:11:43Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:43Z"
 tags: []
 related: ["arpes", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.08675-dominant-orbital-magnetization-in-the-prototypical-altermagn.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

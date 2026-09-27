@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2601_20695-quantum-control-of-hubbard-excitons"
 type: "papers"
 created: "2026-09-25T21:49:47Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:34Z"
 tags: []
 related: ["交变磁体", "拓扑绝缘体"]
 source_raw: "2026-2601.20695-quantum-control-of-hubbard-excitons.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

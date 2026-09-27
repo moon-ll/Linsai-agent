@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y"
 type: "papers"
 created: "2026-08-30T08:31:08Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:08Z"
 tags: []
 related: ["交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2606.26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

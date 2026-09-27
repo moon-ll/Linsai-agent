@@ -1,4 +1,5 @@
 ---
+
 title: "2025-doi-10-1073-pnas-2405837122-instantaneous-response-and-quantum-geometry-of-insulators"
 type: "papers"
 created: "2026-09-26T22:38:27Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:32Z"
 tags: []
 related: ["强场超快", "量子几何反演"]
 source_raw: "2025-doi-10-1073-pnas-2405837122-instantaneous-response-and-quantum-geometry-of-insulators.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "Energy-scalable single-burst attosecond emission at kiloelectronvolt photon energies"
 type: "papers"
 created: "2026-09-16T10:50:54Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T05:00:38Z"
 tags: ["阿秒科学", "高次谐波", "软X射线", "CEP控制", "L-edge吸收谱", "相位匹配", "deepxiv-论文库", "深度解析", "keV 单脉冲阿秒发射 / 中红外 DC-OPA + 米级松聚焦 + 低压 He 相位匹配"]
 related: ["2609.06119", "CEP稳定", "FROG", "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals", "Krausz", "pump-probe", "三步模型", "中红外驱动", "孤立阿秒脉冲", "强场超快", "强场超快光学", "相位匹配", "过渡金属L-edge", "高次谐波产生"]
 source_raw: "2026-2609.06454-energy-scalable-single-burst-attosecond-emission-a.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -15,6 +18,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:45:26Z"
 merged_from: ["wiki/papers/2609.06454.md"]
+
 
 ---
 

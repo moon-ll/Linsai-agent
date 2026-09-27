@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260800170-shape-of-wigner-crystals-and-hole-self-doping"
 type: "papers"
 created: "2026-08-29T12:21:04Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T05:00:21Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-260800170-shape-of-wigner-crystals-and-hole-self-doping.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Shape of Wigner Crystals and Hole Self-Doping in a Mexican-Hat Dispersion

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_09145-effective-rank-regularization-for-ultrafast-multi-dimensiona"
 type: "papers"
 created: "2026-08-29T06:18:15Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:27Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2608.09145-effective-rank-regularization-for-ultrafast-multi-dimensiona.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

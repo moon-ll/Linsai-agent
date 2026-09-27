@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2504_17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma"
 type: "papers"
 created: "2026-09-25T19:29:20Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:42Z"
 tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2025-2504.17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

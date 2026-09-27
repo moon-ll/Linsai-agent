@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_19483-optical-magnetic-switching-in-odd-parity-magnets-with-spin-o"
 type: "papers"
 created: "2026-09-25T20:50:56Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:47Z"
 tags: []
 related: ["MnPS3", "Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling", "general-berry-mnps3-rashba-20260816", "pump-probe", "拓扑绝缘体"]
 source_raw: "2026-2607.19483-optical-magnetic-switching-in-odd-parity-magnets-with-spin-o.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:58Z"
 merged_from: ["wiki/papers/2607.19483.md"]
+
 
 ---
 

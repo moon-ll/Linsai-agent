@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2502_19365-quantum-geometric-moment-encodes-stacking-order-of-moiré-mat"
 type: "papers"
 created: "2026-08-29T08:27:36Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:36Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-2502.19365-quantum-geometric-moment-encodes-stacking-order-of-moiré-mat.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

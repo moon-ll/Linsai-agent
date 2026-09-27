@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_XXXXX-principle-and-technology-of-attosecond-pulse-characterizatio"
 type: "papers"
 created: "2026-09-27T02:27:47Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:50Z"
 tags: []
 related: ["FROG", "强场超快", "阿秒条纹相机"]
 source_raw: "2026-2608.XXXXX-principle-and-technology-of-attosecond-pulse-characterizatio.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

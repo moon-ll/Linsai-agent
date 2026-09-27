@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal"
 type: "papers"
 created: "2026-09-27T00:29:23Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:39Z"
 tags: []
 related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2026-2603.03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

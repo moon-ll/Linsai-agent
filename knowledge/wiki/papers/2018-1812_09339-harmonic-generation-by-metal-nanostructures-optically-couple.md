@@ -1,5 +1,6 @@
 ---
 
+
 title: "2018-1812_09339-harmonic-generation-by-metal-nanostructures-optically-couple"
 type: "papers"
 created: "2026-08-29T15:22:39Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:57:56Z"
 tags: []
 related: ["1812.09339", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "高次谐波产生"]
 source_raw: "2018-1812.09339-harmonic-generation-by-metal-nanostructures-optically-couple.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:48Z"
 merged_from: ["wiki/papers/1812.09339.md"]
+
 
 ---
 

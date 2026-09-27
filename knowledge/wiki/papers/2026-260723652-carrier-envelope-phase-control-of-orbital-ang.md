@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260723652-carrier-envelope-phase-control-of-orbital-ang"
 type: "papers"
 created: "2026-08-29T12:46:27Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T05:00:10Z"
 tags: []
 related: ["2607.23652", "CEP调控固体高次谐波的轨道角动量", "固体高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-260723652-carrier-envelope-phase-control-of-orbital-ang.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # Carrier-Envelope Phase Control of Orbital Angular Momentum in Solid-State High-Harmonic Generation

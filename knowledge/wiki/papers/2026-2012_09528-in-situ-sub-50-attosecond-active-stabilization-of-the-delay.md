@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2012_09528-in-situ-sub-50-attosecond-active-stabilization-of-the-delay"
 type: "papers"
 created: "2026-08-29T04:38:05Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:23Z"
 tags: []
 related: ["2012.09528", "FROG", "general-attosecond-streaking-20260822", "pump-probe", "三步模型", "固体高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2012.09528-in-situ-sub-50-attosecond-active-stabilization-of-the-delay.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:50Z"
 merged_from: ["wiki/papers/2012.09528.md"]
+
 
 ---
 

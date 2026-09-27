@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_07324-anomalous-autler-townes-splitting-in-resonant-multiphoton-io"
 type: "papers"
 created: "2026-08-29T04:57:49Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:03Z"
 tags: []
 related: ["交变磁体", "高次谐波产生"]
 source_raw: "2026-2606.07324-anomalous-autler-townes-splitting-in-resonant-multiphoton-io.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

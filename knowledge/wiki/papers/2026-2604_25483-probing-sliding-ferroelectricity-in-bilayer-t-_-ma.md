@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma"
 type: "papers"
 created: "2026-08-29T14:43:09Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:52Z"
 tags: []
 related: ["2604.25483", "Probing sliding ferroelectricity in bilayer T$_\mathrm{d}$-WTe$_2$ with high-harmonic generation", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2604.25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:35Z"
 merged_from: ["wiki/papers/2604.25483.md"]
+
 
 ---
 

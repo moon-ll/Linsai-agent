@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_20084-6-2-gw-tabletop-attosecond-light-source"
 type: "papers"
 created: "2026-08-29T15:13:14Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:50Z"
 tags: ["deepxiv-论文库", "深度解析", "桌面高功率阿秒光源 / 孤立阿秒脉冲(IAP) / 两色波场合成"]
 related: ["2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har", "2607.16477", "6.2-GW tabletop attosecond light source", "FROG", "pump-probe", "波形控制", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.20084-6-2-gw-tabletop-attosecond-light-source.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:33Z"
 merged_from: ["wiki/papers/2604.20084.md"]
+
 
 ---
 

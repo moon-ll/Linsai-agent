@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2510_19447-spin-injection-and-emission-helicity-switching-in-"
 type: "papers"
 created: "2026-08-29T17:32:47Z"
@@ -7,10 +8,13 @@ updated: "2026-08-30T04:53:58Z"
 tags: []
 related: ["高次谐波产生"]
 source_raw: "2026-2510.19447-spin-injection-and-emission-helicity-switching-in-.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_07334-spin-polarized-electron-transport-for-the-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:44:52Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:15Z"
 tags: []
 related: ["2606.31573", "2607.07334", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
 source_raw: "2026-2607.07334-spin-polarized-electron-transport-for-the-altermagnet-crsb.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:51Z"
 merged_from: ["wiki/papers/2607.07334.md"]
+
 
 ---
 

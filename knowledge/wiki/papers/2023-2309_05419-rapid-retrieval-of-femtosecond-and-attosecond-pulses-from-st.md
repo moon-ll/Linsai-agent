@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2309_05419-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st"
 type: "papers"
 created: "2026-08-29T04:01:14Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:04Z"
 tags: []
 related: ["2309.05419", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.05419-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:55Z"
 merged_from: ["wiki/papers/2309.05419.md"]
+
 
 ---
 
@@ -147,3 +151,21 @@ merged_from: ["wiki/papers/2309.05419.md"]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：相位匹配选通产生孤立阿秒脉冲（1D 传播+3D TDSE 自洽：XUV 能量标度律三段式作 IAP 代理判据）
+
+**原理**：相位匹配选通的宏观传播自洽模拟：1D 传播方程（基频+XUV 场，空间平顶光束近似）每步以 3D TDSE 数值解 Ar 原子非线性极化。物理机制：自由电子色散与中性原子色散随电离度变化，在脉冲期间形成有限相位匹配窗口——窗口窄于半个光周期时仅容纳一个阿秒脉冲即成 IAP。核心判据（XUV 能量三段式标度律）：初始随传播距离二次增长→蓝移长度处转线性（谐波谱电离诱导蓝移展宽；10 fs 对应 L_bs=0.09 mm、20 fs 对应 0.05 mm）→10 fs 脉冲传播超约 1.2 mm 后再次转超线性/二次增长（IAP 产生标志），20 fs 长距离保持线性无 IAP。二次重新增长的微观解释：时域——相位匹配窗口窄于半光周期、单阿秒脉冲强度随距离二次增长；频域——原子响应电离诱导频移接近 2ω 使谐波 q 与 (q−2) 谱线叠加构造干涉。脉冲自展宽机制：前沿在中性介质、后沿在电离介质以不同群速度传播→非线性展宽、峰值强度降、电离变慢→相位匹配窗口向更晚时刻移动；短脉冲窗口变窄更快仍能成 IAP、长脉冲展宽占主导失败。实验代理方法：测 XUV 能量随传播距离（等效气压）从线性回到二次增长的拐点即可判定 IAP——无需阿秒重构或超快诊断。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 介质与驱动 | Ar 气 3×10¹⁸ cm⁻³；800 nm Ti:sa、sin² 包络；脉宽 10 fs 与 20 fs（强度 FWHM）；峰值强度 1.4/2.0/2.6×10¹⁴ W/cm² | 研究方法·材料体系·驱动光源 |
+| 理论方法 | 1D 传播方程（基频+XUV）+每步 3D TDSE 非线性极化；空间平顶光束近似（1D 足够描述轴附近） | 研究方法·理论/计算方法 |
+| IAP 条件 | 10 fs、2.6×10¹⁴ W/cm²：传播约 1.5 mm 后经相位匹配选通产生 IAP；蓝移长度 10 fs 0.09 mm/20 fs 0.05 mm；超线性拐点约 1.2 mm（10 fs）；20 fs 长距离保持线性 | 主要发现1-2 |
+
+**适用边界**：1D 平顶近似（真实高斯/贝塞尔光束横向分布、自聚焦与等离子体散焦需 3D 传播验证）；模拟低估 XUV 吸收（高压/长介质中吸收使能量饱和提前，需自洽纳入吸收截面）；仅 800 nm（1.3–2 µm 驱动的窗口/蓝移长度/群速度差变化未探）；代理判据需与 FROG-CRAB/RABBITT/ptychography 交叉验证；固体/波导移植开放；电离模型简化（多光子-隧穿过渡区精度影响群速度差计算）。
+**代表作**：Strelkov & Khokhlova, arXiv:2309.05419 (2023)；Strelkov 2008 平顶空间整形（相位匹配选通前作）；⚠ 页面 frontmatter 题名'Rapid retrieval of femtosecond and attosecond pulses from streaking'与实际全文'Phase-matching gating for isolated attosecond pulse generation'不一致，按实际全文写卡并标注
+*方法卡回补 2026-09-27*

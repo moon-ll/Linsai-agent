@@ -1,4 +1,5 @@
 ---
+
 title: "单层石墨烯偶分母分数量子霍尔态的能谷极化依赖"
 type: "papers"
 created: "2026-09-11T10:51:29Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T05:00:38Z"
 tags: ["能谷电子学", "分数量子霍尔效应", "石墨烯", "SU(4)对称性", "谷极化"]
 related: ["Chern-Simons框架", "偶分母FQH态", "复合费米子理论", "强场超快", "强场近红外驱动", "超快谷极化动力学", "高次谐波产生"]
 source_raw: "2026-2609.02976-valley-polarization-dependence-of-candidate-even-d.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 单层石墨烯偶分母分数量子霍尔态的能谷极化依赖

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2021-2110_08095-second-harmonic-generation-control-in-twisted-bilayers-of-tr"
 type: "papers"
 created: "2026-09-27T03:36:52Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:45Z"
 tags: []
 related: ["general-mos2-20260905"]
 source_raw: "2021-2110.08095-second-harmonic-generation-control-in-twisted-bilayers-of-tr.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:45Z"
 merged_from: ["wiki/papers/2110.08095.md"]
+
 
 ---
 

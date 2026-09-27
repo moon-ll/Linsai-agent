@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2411_17493-ubiquitous-van-der-waals-altermagnetism-with-slidingmoire-fe"
 type: "papers"
 created: "2026-08-29T03:22:14Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:24Z"
 tags: []
 related: ["2411.17493", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2024-2411.17493-ubiquitous-van-der-waals-altermagnetism-with-slidingmoire-fe.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:21Z"
 merged_from: ["wiki/papers/2411.17493.md"]
+
 
 ---
 

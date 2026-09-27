@@ -1,5 +1,6 @@
 ---
 
+
 title: "Giant enhancement of attosecond tunnel ionization competes with disorder-driven decoherence in silicon"
 type: "papers"
 created: "2026-08-28T11:05:11Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:59:11Z"
 tags: ["强场物理", "高次谐波", "固体HHG", "隧穿电离", "非晶化", "硅", "相变探测", "退相干"]
 related: ["2511.14678", "HHG-in-solids", "attosecond-strong-field", "crystal-to-amorphous-transition", "disorder-decoherence", "general-moire-strong-field-probe-20260726", "moiré-strong-field-probe", "pump-probe", "固体高次谐波", "强场超快"]
 source_raw: "2025-2511.14678-giant-enhancement-of-attosecond-tunnel-ionization-competes-w.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:07Z"
 merged_from: ["wiki/papers/2511.14678.md"]
+
 
 ---
 

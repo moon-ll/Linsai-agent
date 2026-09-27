@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_08155-benchmarking-and-contrasting-exchange-correlation-functional"
 type: "papers"
 created: "2026-09-26T23:11:38Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:42Z"
 tags: []
 related: ["2604.08155"]
 source_raw: "2026-2604.08155-benchmarking-and-contrasting-exchange-correlation-functional.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

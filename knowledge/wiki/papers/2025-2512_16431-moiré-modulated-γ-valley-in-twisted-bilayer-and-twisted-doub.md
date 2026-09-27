@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_16431-moiré-modulated-γ-valley-in-twisted-bilayer-and-twisted-doub"
 type: "papers"
 created: "2026-09-27T02:31:53Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:51Z"
 tags: []
 related: ["arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快"]
 source_raw: "2025-2512.16431-moiré-modulated-γ-valley-in-twisted-bilayer-and-twisted-doub.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:51Z"
 merged_from: ["wiki/papers/2512.16431.md"]
+
 
 ---
 

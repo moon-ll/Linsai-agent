@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2026-2602_15131-band-splitting-in-altermagnet-crsb"
 type: "papers"
 created: "2026-09-25T20:33:10Z"
@@ -7,10 +9,15 @@ updated: "2026-09-26T04:59:37Z"
 tags: []
 related: ["2509.21303", "2511.16086", "2601.14526", "2601.19105", "2602.15131", "arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2602.15131-band-splitting-in-altermagnet-crsb.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["PRB"]
 digest_level: "fulltext"
+
+
 
 ---
 

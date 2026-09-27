@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_17619-polaron-mediated-anisotropic-exchange-in-2d-magnets"
 type: "papers"
 created: "2026-09-26T14:02:41Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:40Z"
 tags: []
 related: ["MnPS3", "Polaron-mediated anisotropic exchange in 2D magnets", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2603.17619-polaron-mediated-anisotropic-exchange-in-2d-magnets.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:55Z"
 merged_from: ["wiki/papers/2603.17619.md"]
+
 
 ---
 

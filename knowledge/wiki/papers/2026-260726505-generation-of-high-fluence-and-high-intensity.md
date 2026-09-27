@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260726505-generation-of-high-fluence-and-high-intensity"
 type: "papers"
 created: "2026-08-29T13:00:52Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T05:00:11Z"
 tags: []
 related: ["2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard", "2607.26505", "FROG"]
 source_raw: "2026-260726505-generation-of-high-fluence-and-high-intensity.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 高通量高强度硬X射线阿秒脉冲在European XFEL的产生

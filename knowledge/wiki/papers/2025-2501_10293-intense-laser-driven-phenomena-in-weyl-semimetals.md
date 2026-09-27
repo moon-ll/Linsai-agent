@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2501_10293-intense-laser-driven-phenomena-in-weyl-semimetals"
 type: "papers"
 created: "2026-09-25T21:15:05Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:15Z"
 tags: []
 related: ["Intense Laser-Driven Phenomena In Weyl Semimetals", "arpes", "general-ssh-weyl-20260920", "固体高次谐波", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2501.10293-intense-laser-driven-phenomena-in-weyl-semimetals.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:47Z"
 merged_from: ["wiki/papers/2501.10293.md"]
+
 
 ---
 

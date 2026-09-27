@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids"
 type: "papers"
 created: "2026-08-29T17:06:55Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:38Z"
 tags: []
 related: ["2503.08052", "固体高次谐波", "强场超快", "相位匹配"]
 source_raw: "2025-2503.08052-phase-matching-of-high-harmonic-generation-in-twisted-solids.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:29Z"
 merged_from: ["wiki/papers/2503.08052.md"]
+
 
 ---
 

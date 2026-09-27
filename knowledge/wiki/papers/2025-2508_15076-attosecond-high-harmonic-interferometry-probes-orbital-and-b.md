@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2508_15076-attosecond-high-harmonic-interferometry-probes-orbital-and-b"
 type: "papers"
 created: "2026-08-29T03:19:09Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:58Z"
 tags: []
 related: ["2508.15076", "Berry曲率", "general-attosecond-streaking-20260822", "三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.15076-attosecond-high-harmonic-interferometry-probes-orbital-and-b.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:53Z"
 merged_from: ["wiki/papers/2508.15076.md"]
+
 
 ---
 

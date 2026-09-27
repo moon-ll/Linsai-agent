@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2509_10745-a-snapshot-of-time-dependent-density-functional-theory"
 type: "papers"
 created: "2026-09-27T01:57:59Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:25Z"
 tags: []
 related: ["交变磁体"]
 source_raw: "2025-2509.10745-a-snapshot-of-time-dependent-density-functional-theory.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

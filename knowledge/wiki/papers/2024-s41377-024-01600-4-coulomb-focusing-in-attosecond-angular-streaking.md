@@ -1,11 +1,18 @@
 ---
+
+
 title: "2024-s41377-024-01600-4-coulomb-focusing-in-attosecond-angular-streaking"
 type: "papers"
 created: "2026-09-26T14:40:20Z"
 growth_stage: "seedling"
 source_raw: "2024-s41377-024-01600-4-coulomb-focusing-in-attosecond-angular-streaking.md"
+auto_grown: true
+review_status: "pending"
+aliases: ["s41377-024-01600"]
 digest_level: "abstract"
 related: []
+
+
 ---
 
 • ---

@@ -1,4 +1,5 @@
 ---
+
 title: "对称性破缺对 CrSb 交变磁性的影响与碎片化节点曲线（FNCs）的形成"
 type: "papers"
 created: "2026-09-27T10:52:41Z"
@@ -6,11 +7,14 @@ updated: "2026-09-27T10:54:56Z"
 tags: ["altermagnetism", "CrSb", "symmetry-breaking", "strain-engineering", "anomalous-Hall", "DFT", "nodal-curves"]
 related: ["alternagnetic order parameter", "anomalous Hall conductivity", "arpes", "topological band crossings", "ultrafast order parameter readout", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2602.21135-effect-of-symmetry-breaking-on-altermagnetism-in-crsb-and-fo.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 对称性破缺对 CrSb 交变磁性的影响与碎片化节点曲线（FNCs）的形成

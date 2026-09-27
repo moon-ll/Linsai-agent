@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2606_13454-a-first-principles-investigation-of-altermagnetism-in-crsb2"
 type: "papers"
 created: "2026-09-26T13:12:58Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:31Z"
 tags: []
 related: ["A first-principles investigation of altermagnetism in CrSb2 under applied pressure", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2025-2606.13454-a-first-principles-investigation-of-altermagnetism-in-crsb2.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:57Z"
 merged_from: ["wiki/papers/2606.13454.md"]
+
 
 ---
 

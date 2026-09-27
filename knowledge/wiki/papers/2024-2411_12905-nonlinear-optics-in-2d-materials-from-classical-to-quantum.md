@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2411_12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum"
 type: "papers"
 created: "2026-09-26T21:15:51Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:10Z"
 tags: []
 related: ["强场超快", "相位匹配"]
 source_raw: "2024-2411.12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

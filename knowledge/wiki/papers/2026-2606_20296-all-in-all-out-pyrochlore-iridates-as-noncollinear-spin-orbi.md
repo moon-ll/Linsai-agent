@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi"
 type: "papers"
 created: "2026-09-26T22:42:22Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:45Z"
 tags: []
 related: ["arpes", "交变磁体", "固体高次谐波", "强场超快"]
 source_raw: "2026-2606.20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "单层 MoS₂ 中应变与静电势协同调控的隧穿输运：精读笔记"
 type: "papers"
 created: "2026-08-15T21:30:29Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T05:00:13Z"
 tags: ["能谷电子学", "MoS₂", "应变工程", "隧穿输运", "自旋极化", "双重调控"]
 related: ["Floquet工程", "general-quantum-geometry-inversion-20260726", "强场超快", "法布里-珀罗干涉", "相干声子", "能谷极化", "自旋轨道耦合", "量子几何反演"]
 source_raw: "2026-2607.04766-strain-and-potential-controlled-tunneling-in-monol.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "mature"
 has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

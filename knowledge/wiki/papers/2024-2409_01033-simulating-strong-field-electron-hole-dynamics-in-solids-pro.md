@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2409_01033-simulating-strong-field-electron-hole-dynamics-in-solids-pro"
 type: "papers"
 created: "2026-08-29T04:43:37Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:17Z"
 tags: []
 related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2302.04127", "2409.01033", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.01033-simulating-strong-field-electron-hole-dynamics-in-solids-pro.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:11Z"
 merged_from: ["wiki/papers/2409.01033.md"]
+
 
 ---
 

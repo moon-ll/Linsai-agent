@@ -1,16 +1,22 @@
 ---
+
+
 title: "Attosecond charge transfer in atomic-resolution scanning tunnelling microscopy"
 type: "papers"
 created: "2026-09-22T10:53:18Z"
 updated: "2026-09-26T04:58:50Z"
 tags: ["光波电子学", "阿秒科学", "STM", "强场隧穿", "近红外单周期"]
 related: ["亚周期隧穿", "光波STM", "多光子-场驱动耦合", "强场超快", "阿秒电子动力学"]
-source_raw: "2025-250710206-attosecond-charge-transfer-in-atomic-resoluti.md"
+source_raw: ""  # v7.1.6: 自指 bug，已清空；raw/papers 不存在此论文（arxiv_id 元数据错配）
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
+
 ---
 
 # Attosecond charge transfer in atomic-resolution scanning tunnelling microscopy

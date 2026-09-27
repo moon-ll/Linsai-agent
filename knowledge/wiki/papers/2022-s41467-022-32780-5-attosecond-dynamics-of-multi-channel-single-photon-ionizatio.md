@@ -1,4 +1,6 @@
 ---
+
+
 title: "2022-s41467-022-32780-5-attosecond-dynamics-of-multi-channel-single-photon-ionizatio"
 type: "papers"
 created: "2026-09-27T00:05:24Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:00Z"
 tags: []
 related: ["RABBITT", "三步模型", "强场超快", "阿秒条纹相机"]
 source_raw: "2022-s41467-022-32780-5-attosecond-dynamics-of-multi-channel-single-photon-ionizatio.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41467-022-32780"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

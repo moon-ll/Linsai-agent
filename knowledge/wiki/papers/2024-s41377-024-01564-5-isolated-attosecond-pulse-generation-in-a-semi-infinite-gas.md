@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas"
 type: "papers"
 created: "2026-09-27T00:11:36Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:13Z"
 tags: []
 related: ["FROG", "RABBITT", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41377-024-01564"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

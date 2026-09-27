@@ -1,13 +1,17 @@
 ---
 
+
 title: "2025-2505_10630-how-many-measurements-are-enough-bayesian-recovery-in-invers"
 type: "papers"
 created: "2026-09-26T23:00:17Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2025-2505.10630-how-many-measurements-are-enough-bayesian-recovery-in-invers.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

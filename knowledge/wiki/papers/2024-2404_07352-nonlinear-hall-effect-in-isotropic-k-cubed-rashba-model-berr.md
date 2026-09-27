@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2404_07352-nonlinear-hall-effect-in-isotropic-k-cubed-rashba-model-berr"
 type: "papers"
 created: "2026-09-26T22:51:44Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:04Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2024-2404.07352-nonlinear-hall-effect-in-isotropic-k-cubed-rashba-model-berr.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

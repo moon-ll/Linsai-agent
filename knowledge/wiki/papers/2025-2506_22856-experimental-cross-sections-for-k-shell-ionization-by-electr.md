@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2506_22856-experimental-cross-sections-for-k-shell-ionization-by-electr"
 type: "papers"
 created: "2026-08-29T05:35:12Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:50Z"
 tags: []
 related: ["2506.22856", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2025-2506.22856-experimental-cross-sections-for-k-shell-ionization-by-electr.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:43Z"
 merged_from: ["wiki/papers/2506.22856.md"]
+
 
 ---
 

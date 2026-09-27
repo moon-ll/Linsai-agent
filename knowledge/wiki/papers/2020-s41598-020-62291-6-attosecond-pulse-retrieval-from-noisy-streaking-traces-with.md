@@ -1,4 +1,6 @@
 ---
+
+
 title: "2020-s41598-020-62291-6-attosecond-pulse-retrieval-from-noisy-streaking-traces-with"
 type: "papers"
 created: "2026-09-27T00:56:25Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:57:58Z"
 tags: []
 related: ["FROG", "强场超快", "阿秒条纹相机"]
 source_raw: "2020-s41598-020-62291-6-attosecond-pulse-retrieval-from-noisy-streaking-traces-with.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1038/s41598-020-62291-6", "s41598-020-62291"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

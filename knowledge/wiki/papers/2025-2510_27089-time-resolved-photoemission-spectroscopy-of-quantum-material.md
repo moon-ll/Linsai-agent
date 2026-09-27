@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2025-2510_27089-time-resolved-photoemission-spectroscopy-of-quantum-material"
 type: "papers"
 created: "2026-08-29T05:14:42Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:59:08Z"
 tags: []
 related: ["2510.27089", "Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics", "arpes", "general-new-idea-20260822", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2510.27089-time-resolved-photoemission-spectroscopy-of-quantum-material.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1016/j.progsurf.2025.100795"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:03Z"
 merged_from: ["wiki/papers/2510.27089.md"]
+
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2508_00610-unveiling-unique-ultrafast-nonlinearities-in-liquid-phase-hi"
 type: "papers"
 created: "2026-09-26T23:28:14Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:23Z"
 tags: []
 related: ["Corkum", "MnPS3", "general-berry-mnps3-rashba-20260816", "三步模型", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2025-2508.00610-unveiling-unique-ultrafast-nonlinearities-in-liquid-phase-hi.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

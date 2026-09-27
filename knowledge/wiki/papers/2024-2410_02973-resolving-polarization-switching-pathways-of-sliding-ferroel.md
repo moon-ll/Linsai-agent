@@ -1,13 +1,17 @@
 ---
 
+
 title: "2024-2410_02973-resolving-polarization-switching-pathways-of-sliding-ferroel"
 type: "papers"
 created: "2026-08-29T12:03:15Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2024-2410.02973-resolving-polarization-switching-pathways-of-sliding-ferroel.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

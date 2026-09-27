@@ -1,4 +1,5 @@
 ---
+
 title: "石墨烯高次谐波中的宏观相位匹配与阿秒脉冲串合成"
 type: "papers"
 created: "2026-09-23T04:53:58Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T05:00:00Z"
 tags: ["固体HHG", "阿秒脉冲", "宏观相位匹配", "石墨烯", "轨迹选择", "强场超快"]
 related: ["Krausz", "SBE退相干", "固体阿秒源", "强场超快", "横向相位匹配", "气体HHG短长轨迹", "相位匹配", "驱动场波形工程"]
 source_raw: "2026-260603945-attosecond-pulse-trains-from-graphene-via-mac.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 石墨烯高次谐波中的宏观相位匹配与阿秒脉冲串合成

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2410_11541-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr"
 type: "papers"
 created: "2026-09-25T21:53:28Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:22Z"
 tags: []
 related: ["2410.11541", "dmft", "交变磁体"]
 source_raw: "2024-2410.11541-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

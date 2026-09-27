@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2409_14668-valley-polarization-in-2d-tetragonal-altermagnetism"
 type: "papers"
 created: "2026-08-29T10:03:19Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:19Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2024-2409.14668-valley-polarization-in-2d-tetragonal-altermagnetism.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

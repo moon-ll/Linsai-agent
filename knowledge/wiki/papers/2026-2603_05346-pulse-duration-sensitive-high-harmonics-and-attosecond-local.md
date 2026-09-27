@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_05346-pulse-duration-sensitive-high-harmonics-and-attosecond-local"
 type: "papers"
 created: "2026-08-29T06:38:09Z"
@@ -7,10 +8,13 @@ updated: "2026-09-23T04:57:04Z"
 tags: []
 related: ["2603.05346", "Pulse-duration-sensitive high harmonics and attosecond locally-chiral light from a chiral crystal", "三步模型", "固体高次谐波", "拓扑绝缘体", "相位匹配"]
 source_raw: "2026-2603.05346-pulse-duration-sensitive-high-harmonics-and-attosecond-local.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

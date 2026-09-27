@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2601_10183-classification-and-design-of-two-dimensional-altermagnets"
 type: "papers"
 created: "2026-09-25T19:23:40Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:32Z"
 tags: []
 related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2026-2601.10183-classification-and-design-of-two-dimensional-altermagnets.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

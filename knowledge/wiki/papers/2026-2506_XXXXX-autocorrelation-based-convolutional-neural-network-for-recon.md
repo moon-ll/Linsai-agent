@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2506_XXXXX-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-09-26T13:11:26Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:35Z"
 tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2026-2506.XXXXX-autocorrelation-based-convolutional-neural-network-for-recon.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

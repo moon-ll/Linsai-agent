@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2403_04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma"
 type: "papers"
 created: "2026-09-26T11:32:34Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:03Z"
 tags: []
 related: ["2403.04192", "强场超快"]
 source_raw: "2024-2403.04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

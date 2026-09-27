@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2508_03858-phase-resolved-attoclock"
 type: "papers"
 created: "2026-09-26T22:36:08Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:24Z"
 tags: []
 related: ["2508.03858", "强场超快"]
 source_raw: "2025-2508.03858-phase-resolved-attoclock.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

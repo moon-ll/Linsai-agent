@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co"
 type: "papers"
 created: "2026-09-25T18:03:02Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:08Z"
 tags: []
 related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2026-2606.23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

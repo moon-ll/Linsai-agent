@@ -1,4 +1,5 @@
 ---
+
 title: "通过瞬态三次谐波生成追踪超导序动力学"
 type: "papers"
 created: "2026-09-12T10:52:24Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:58:03Z"
 tags: ["papers", "THz三次谐波", "非平衡超导", "二维光谱", "La2-xSrxCuO4", "HHG光谱学"]
 related: ["Higgs模", "THz泵浦探测", "二维相干光谱", "光致超导", "强场超快", "强场超快光学"]
 source_raw: "2023-230303288-tracing-the-dynamics-of-superconducting-order.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 通过瞬态三次谐波生成追踪超导序动力学

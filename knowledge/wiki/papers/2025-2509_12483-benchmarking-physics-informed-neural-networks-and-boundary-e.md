@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2509_12483-benchmarking-physics-informed-neural-networks-and-boundary-e"
 type: "papers"
 created: "2026-09-27T01:02:47Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:26Z"
 tags: []
 related: ["强场超快", "相位匹配"]
 source_raw: "2025-2509.12483-benchmarking-physics-informed-neural-networks-and-boundary-e.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

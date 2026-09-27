@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2508_19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend"
 type: "papers"
 created: "2026-08-29T08:19:51Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:59Z"
 tags: []
 related: ["2508.19020", "general-attosecond-streaking-20260822", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:54Z"
 merged_from: ["wiki/papers/2508.19020.md"]
+
 
 ---
 

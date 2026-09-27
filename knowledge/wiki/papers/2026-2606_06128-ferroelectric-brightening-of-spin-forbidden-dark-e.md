@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_06128-ferroelectric-brightening-of-spin-forbidden-dark-e"
 type: "papers"
 created: "2026-08-29T14:54:17Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:03Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2026-2606.06128-ferroelectric-brightening-of-spin-forbidden-dark-e.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

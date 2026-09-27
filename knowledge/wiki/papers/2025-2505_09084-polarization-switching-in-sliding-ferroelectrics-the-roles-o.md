@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2505_09084-polarization-switching-in-sliding-ferroelectrics-the-roles-o"
 type: "papers"
 created: "2026-08-29T11:47:35Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:44Z"
 tags: []
 related: ["2505.09084", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.09084-polarization-switching-in-sliding-ferroelectrics-the-roles-o.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:37Z"
 merged_from: ["wiki/papers/2505.09084.md"]
+
 
 ---
 

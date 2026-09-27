@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s43246-025-00873-5-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge"
 type: "papers"
 created: "2026-09-25T17:56:01Z"
@@ -6,9 +8,14 @@ updated: "2026-09-26T04:59:23Z"
 tags: []
 related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2025-s43246-025-00873-5-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s43246-025-00873"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

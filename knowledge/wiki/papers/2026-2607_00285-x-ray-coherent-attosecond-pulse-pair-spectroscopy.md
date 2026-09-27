@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_00285-x-ray-coherent-attosecond-pulse-pair-spectroscopy"
 type: "papers"
 created: "2026-08-29T17:33:51Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:11Z"
 tags: []
 related: ["pump-probe", "交变磁体", "量子几何反演"]
 source_raw: "2026-2607.00285-x-ray-coherent-attosecond-pulse-pair-spectroscopy.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

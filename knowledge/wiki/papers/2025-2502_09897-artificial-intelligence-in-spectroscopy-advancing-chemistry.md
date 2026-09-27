@@ -1,13 +1,17 @@
 ---
 
+
 title: "2025-2502_09897-artificial-intelligence-in-spectroscopy-advancing-chemistry"
 type: "papers"
 created: "2026-09-26T14:26:44Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2025-2502.09897-artificial-intelligence-in-spectroscopy-advancing-chemistry.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

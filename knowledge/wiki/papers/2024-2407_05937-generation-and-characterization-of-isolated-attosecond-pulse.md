@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2407_05937-generation-and-characterization-of-isolated-attosecond-pulse"
 type: "papers"
 created: "2026-09-27T03:22:39Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:47Z"
 tags: []
 related: ["2312.14174", "2403.13650", "2410.10189", "2503.09459", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2024-2407.05937-generation-and-characterization-of-isolated-attosecond-pulse.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:47Z"
 merged_from: ["wiki/papers/2407.05937.md"]
+
 
 ---
 

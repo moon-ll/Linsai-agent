@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2605_26706-nonlinear-breit-wheeler-process-driven-by-intense-squeezed-l"
 type: "papers"
 created: "2026-08-29T10:01:40Z"
@@ -7,10 +8,13 @@ updated: "2026-08-29T10:53:42Z"
 tags: []
 related: ["相位匹配"]
 source_raw: "2026-2605.26706-nonlinear-breit-wheeler-process-driven-by-intense-squeezed-l.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

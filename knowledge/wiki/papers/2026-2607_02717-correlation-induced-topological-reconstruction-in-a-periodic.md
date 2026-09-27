@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_02717-correlation-induced-topological-reconstruction-in-a-periodic"
 type: "papers"
 created: "2026-09-25T21:06:57Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:46Z"
 tags: []
 related: ["Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2607.02717-correlation-induced-topological-reconstruction-in-a-periodic.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:57Z"
 merged_from: ["wiki/papers/2607.02717.md"]
+
 
 ---
 

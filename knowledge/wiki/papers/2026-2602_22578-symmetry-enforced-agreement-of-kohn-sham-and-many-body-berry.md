@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2602_22578-symmetry-enforced-agreement-of-kohn-sham-and-many-body-berry"
 type: "papers"
 created: "2026-09-26T22:16:52Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:38Z"
 tags: []
 related: ["2602.22578"]
 source_raw: "2026-2602.22578-symmetry-enforced-agreement-of-kohn-sham-and-many-body-berry.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

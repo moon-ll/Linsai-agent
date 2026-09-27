@@ -1,5 +1,6 @@
 ---
 
+
 title: "论文精读 | Scaling Real-Time TDDFT to Twisted Bilayer Graphene: Core-Hour Benchmarks and Hybrid Tight-Binding Acceleration"
 type: "papers"
 created: "2026-08-15T21:19:45Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T05:00:27Z"
 tags: ["rt-TDDFT", "twisted-bilayer-graphene", "moire-超晶格", "tight-binding", "计算基准", "强场超快"]
 related: ["Scaling Real-Time TDDFT to Twisted Bilayer Graphene: Core-Hour Benchmarks and Hybrid Tight-Binding Acceleration", "TDDFT/TB杂交", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探针", "固体高次谐波", "多尺度模拟", "强场超快", "量子几何反演"]
 source_raw: "2026-2608.09201-scaling-real-time-tddft-to-twisted-bilayer-graphene-core-hou.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "Deterministic Shaping of Quantum Light Statistics — Compton & Kuzyk (2024)"
 type: "papers"
 created: "2026-08-21T04:51:11Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T04:58:09Z"
 tags: ["quantum-light", "photon-statistics", "nonlinear-driving", "arxiv-2403.05790", "deepxiv-pool"]
 related: ["BSV-driven HHG", "general-bsv-driven-hhg-quantum-20260726", "nonlinear-optics", "quantum-state-engineering", "squeezed-light-driver", "强场超快", "相位匹配"]
 source_raw: "2024-2403.05790-deterministic-shaping-of-quantum-light-statistics.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.35
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

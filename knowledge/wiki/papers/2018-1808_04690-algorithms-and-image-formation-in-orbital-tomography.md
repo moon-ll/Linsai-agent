@@ -1,5 +1,6 @@
 ---
 
+
 title: "2018-1808_04690-algorithms-and-image-formation-in-orbital-tomography"
 type: "papers"
 created: "2026-08-29T16:42:15Z"
@@ -7,10 +8,13 @@ updated: "2026-09-12T10:56:02Z"
 tags: []
 related: ["arpes", "pump-probe"]
 source_raw: "2018-1808.04690-algorithms-and-image-formation-in-orbital-tomography.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

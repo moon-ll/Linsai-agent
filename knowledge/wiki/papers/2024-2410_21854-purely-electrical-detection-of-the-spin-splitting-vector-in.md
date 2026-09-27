@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2410_21854-purely-electrical-detection-of-the-spin-splitting-vector-in"
 type: "papers"
 created: "2026-08-30T04:50:37Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:22Z"
 tags: []
 related: ["交变磁体"]
 source_raw: "2024-2410.21854-purely-electrical-detection-of-the-spin-splitting-vector-in.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

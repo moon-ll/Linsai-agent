@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_29351-electronic-damage-suppression-in-x-ray-diffraction"
 type: "papers"
 created: "2026-09-05T04:52:58Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:21Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2607.29351-electronic-damage-suppression-in-x-ray-diffraction.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 
 ---
 

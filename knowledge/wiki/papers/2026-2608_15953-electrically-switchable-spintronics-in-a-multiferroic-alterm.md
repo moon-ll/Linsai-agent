@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2026-2608_15953-electrically-switchable-spintronics-in-a-multiferroic-alterm"
 type: "papers"
 created: "2026-08-29T12:16:35Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T05:00:30Z"
 tags: []
 related: ["2608.15953", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.15953-electrically-switchable-spintronics-in-a-multiferroic-alterm.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2608.15953"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:00Z"
 merged_from: ["wiki/papers/2608.15953.md"]
+
+
 
 ---
 

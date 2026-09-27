@@ -1,5 +1,6 @@
 ---
 
+
 title: "Quantum Optical Signatures of Band Topology in Solid-State High Harmonics — 论文精读笔记"
 type: "papers"
 created: "2026-08-15T22:22:16Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:59:51Z"
 tags: ["固体HHG", "能带拓扑", "量子光学", "高次谐波", "贝里曲率", "非经典光"]
 related: ["2604.20388", "Berry曲率", "Floquet工程", "Quantum Optical Signatures of Band Topology in Solid-State High Harmonics", "arpes", "key-transient-quantum-phase-optical-20260726", "三步模型", "光子关联测量", "半导体布洛赫方程", "强场超快", "拓扑绝缘体", "相位匹配", "贝里曲率与陈数", "高次谐波产生", "高次谐波产生(HHG)"]
 source_raw: "2026-2604.20388-quantum-optical-signatures-of-band-topology-in-solid-state-h.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "mature"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:33Z"
 merged_from: ["wiki/papers/2604.20388.md"]
+
 
 ---
 

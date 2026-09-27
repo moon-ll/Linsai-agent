@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2503_11793-mechanical-resonant-sensing-of-spin-texture-dynamics-in-a-tw"
 type: "papers"
 created: "2026-09-26T14:48:51Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:17Z"
 tags: []
 related: ["MnPS3", "强场超快"]
 source_raw: "2025-2503.11793-mechanical-resonant-sensing-of-spin-texture-dynamics-in-a-tw.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2505_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo"
 type: "papers"
 created: "2026-09-26T12:09:16Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:35Z"
 tags: []
 related: ["固体高次谐波"]
 source_raw: "2026-2505.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 
 ---
 

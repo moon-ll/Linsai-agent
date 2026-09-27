@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2507_00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc"
 type: "papers"
 created: "2026-09-25T20:27:36Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:28Z"
 tags: []
 related: ["三步模型", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2507.00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_21199-table-top-all-attosecond-transient-absorption-spectroscopy"
 type: "papers"
 created: "2026-09-26T12:33:12Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:31Z"
 tags: []
 related: ["强场超快", "相位匹配"]
 source_raw: "2025-2512.21199-table-top-all-attosecond-transient-absorption-spectroscopy.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

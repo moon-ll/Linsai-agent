@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_20253-quantum-geometric-tensor-in-the-wild-resolving-stokes-phenom"
 type: "papers"
 created: "2026-09-26T11:25:16Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:30Z"
 tags: []
 related: ["量子几何反演"]
 source_raw: "2025-2512.20253-quantum-geometric-tensor-in-the-wild-resolving-stokes-phenom.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

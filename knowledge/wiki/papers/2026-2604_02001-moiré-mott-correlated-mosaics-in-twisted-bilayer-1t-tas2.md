@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_02001-moiré-mott-correlated-mosaics-in-twisted-bilayer-1t-tas2"
 type: "papers"
 created: "2026-09-25T17:51:06Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:45Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2604.02001-moiré-mott-correlated-mosaics-in-twisted-bilayer-1t-tas2.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

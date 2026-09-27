@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2501_XXXXX-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul"
 type: "papers"
 created: "2026-09-26T22:14:05Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:16Z"
 tags: []
 related: ["FROG", "强场超快", "阿秒条纹相机"]
 source_raw: "2025-2501.XXXXX-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

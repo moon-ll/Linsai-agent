@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2406_XXXXX-non-collinear-attosecond-streaking-without-the-time-delay-sc"
 type: "papers"
 created: "2026-09-27T02:09:37Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:06Z"
 tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2024-2406.XXXXX-non-collinear-attosecond-streaking-without-the-time-delay-sc.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

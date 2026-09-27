@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro"
 type: "papers"
 created: "2026-08-29T07:00:18Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:02Z"
 tags: []
 related: ["arpes", "dmft", "强场超快"]
 source_raw: "2026-2606.02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

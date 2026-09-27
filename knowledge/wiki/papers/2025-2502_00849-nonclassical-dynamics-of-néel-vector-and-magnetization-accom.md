@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2502_00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom"
 type: "papers"
 created: "2026-08-29T05:03:52Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:34Z"
 tags: []
 related: ["2502.00849", "dmft", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2025-2502.00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:25Z"
 merged_from: ["wiki/papers/2502.00849.md"]
+
 
 ---
 

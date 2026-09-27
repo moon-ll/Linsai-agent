@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2504_13121-fieldoscopy-at-the-quantum-limit"
 type: "papers"
 created: "2026-08-29T17:42:01Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:27Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
 related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "Fieldoscopy at the Quantum Limit", "强场超快", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）"]
 source_raw: "2026-2504.13121-fieldoscopy-at-the-quantum-limit.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:34Z"
 merged_from: ["wiki/papers/2504.13121.md"]
+
 
 ---
 

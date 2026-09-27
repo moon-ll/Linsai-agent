@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2506_01527-electronic-structure-reorganization-in-mps3-via-d-shell-sele"
 type: "papers"
 created: "2026-08-29T04:52:41Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:46Z"
 tags: []
 related: ["arpes", "dmft", "强场超快"]
 source_raw: "2025-2506.01527-electronic-structure-reorganization-in-mps3-via-d-shell-sele.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

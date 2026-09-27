@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors"
 type: "papers"
 created: "2026-09-27T02:26:07Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:33Z"
 tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41467-025-60020"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

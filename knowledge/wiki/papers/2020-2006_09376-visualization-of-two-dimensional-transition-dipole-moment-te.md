@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2020-2006_09376-visualization-of-two-dimensional-transition-dipole-moment-te"
 type: "papers"
 created: "2026-08-29T10:41:48Z"
@@ -7,10 +9,15 @@ updated: "2026-08-29T10:53:35Z"
 tags: []
 related: ["三步模型"]
 source_raw: "2020-2006.09376-visualization-of-two-dimensional-transition-dipole-moment-te.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["NaturePhysics"]
 digest_level: "fulltext"
+
+
 
 ---
 

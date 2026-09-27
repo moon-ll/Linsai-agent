@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2503_XXXXX-research-progress-of-isolated-attosecond-pulse-characterizat"
 type: "papers"
 created: "2026-09-26T21:04:29Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:11Z"
 tags: []
 related: ["FROG", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2503.XXXXX-research-progress-of-isolated-attosecond-pulse-characterizat.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

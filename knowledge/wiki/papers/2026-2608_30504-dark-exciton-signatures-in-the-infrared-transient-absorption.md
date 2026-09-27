@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2026-2608_30504-dark-exciton-signatures-in-the-infrared-transient-absorption"
 type: "papers"
 created: "2026-09-26T21:06:04Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T04:58:50Z"
 tags: []
 related: ["Dark exciton signatures in the infrared transient absorption of MoS2 monolayer", "arpes", "general-mos2-20260905", "pump-probe"]
 source_raw: "2026-2608.30504-dark-exciton-signatures-in-the-infrared-transient-absorption.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2608.30504"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2608.30504.md"]
+
+
 
 ---
 

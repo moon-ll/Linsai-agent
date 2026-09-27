@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-s41467-024-46476-5-direct-observation-of-altermagnetic-band-splitting-in-crsb-t"
 type: "papers"
 created: "2026-09-26T21:32:24Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:14Z"
 tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2024-s41467-024-46476-5-direct-observation-of-altermagnetic-band-splitting-in-crsb-t.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41467-024-46476"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2025-2510_24613-tunable-magnetism-in-2d-organic-ion-intercalated-mnps3-via-m"
 type: "papers"
 created: "2026-08-29T03:20:40Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:59:08Z"
 tags: []
 related: ["2510.24613", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2510.24613-tunable-magnetism-in-2d-organic-ion-intercalated-mnps3-via-m.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1002/adfm.202412771"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:03Z"
 merged_from: ["wiki/papers/2510.24613.md"]
+
+
 
 ---
 

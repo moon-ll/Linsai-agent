@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2510_12443-self-attention-enabled-quantum-path-analysis-of-high-harmoni"
 type: "papers"
 created: "2026-08-29T03:49:59Z"
@@ -7,10 +8,13 @@ updated: "2026-08-29T04:55:33Z"
 tags: []
 related: ["2510.12443"]
 source_raw: "2025-2510.12443-self-attention-enabled-quantum-path-analysis-of-high-harmoni.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

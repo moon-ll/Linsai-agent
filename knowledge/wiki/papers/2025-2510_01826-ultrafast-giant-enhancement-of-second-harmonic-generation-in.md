@@ -1,4 +1,5 @@
 ---
+
 title: "Ultrafast giant enhancement of second harmonic generation in a strongly correlated cobaltite"
 type: "papers"
 created: "2026-09-12T04:54:41Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:59:05Z"
 tags: ["papers", "ultrafast-optics", "second-harmonic-generation", "strongly-correlated", "cobaltite", "photoinduced-phase", "time-resolved"]
 related: ["key-transient-quantum-phase-optical-20260726", "二次谐波产生(SHG)", "光致瞬态相变", "强关联电子体系", "强场超快", "时间分辨非线性光学", "超快泵浦-探测"]
 source_raw: "2025-2510.01826-ultrafast-giant-enhancement-of-second-harmonic-generation-in.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.45
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Ultrafast giant enhancement of second harmonic generation in a strongly correlated cobaltite

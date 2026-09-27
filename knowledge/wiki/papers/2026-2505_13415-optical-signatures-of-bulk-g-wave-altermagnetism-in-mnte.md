@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2505_13415-optical-signatures-of-bulk-g-wave-altermagnetism-in-mnte"
 type: "papers"
 created: "2026-09-25T19:28:24Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:27Z"
 tags: []
 related: ["2505.13415", "arpes", "pump-probe", "强场超快"]
 source_raw: "2026-2505.13415-optical-signatures-of-bulk-g-wave-altermagnetism-in-mnte.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

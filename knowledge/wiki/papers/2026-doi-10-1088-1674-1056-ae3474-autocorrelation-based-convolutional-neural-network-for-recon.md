@@ -1,4 +1,6 @@
 ---
+
+
 title: "2026-doi-10-1088-1674-1056-ae3474-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-09-25T21:13:15Z"
@@ -6,9 +8,14 @@ updated: "2026-09-26T05:00:41Z"
 tags: []
 related: ["FROG", "key-transient-quantum-phase-optical-20260726", "强场超快", "阿秒条纹相机"]
 source_raw: "2026-doi-10-1088-1674-1056-ae3474-autocorrelation-based-convolutional-neural-network-for-recon.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1088/1674-1056/ae3474"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

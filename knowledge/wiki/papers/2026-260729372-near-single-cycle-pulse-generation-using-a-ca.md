@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260729372-near-single-cycle-pulse-generation-using-a-ca"
 type: "papers"
 created: "2026-08-29T12:41:23Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T05:00:11Z"
 tags: []
 related: ["FROG", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-260729372-near-single-cycle-pulse-generation-using-a-ca.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 # 近单周期脉冲生成：级联全固体多通池压缩系统

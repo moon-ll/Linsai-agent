@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2508_14774-bright-25-attosecond-light-pulses-reach-the-one-atomic-unit"
 type: "papers"
 created: "2026-09-25T19:07:59Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:58Z"
 tags: []
 related: ["2508.14774", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "交变磁体", "强场超快", "相位匹配"]
 source_raw: "2025-2508.14774-bright-25-attosecond-light-pulses-reach-the-one-atomic-unit.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

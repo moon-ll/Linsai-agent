@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2509_23117-noncollinear-magnetic-multipoles-in-collinear-altermagnets"
 type: "papers"
 created: "2026-09-26T12:55:26Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:27Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2025-2509.23117-noncollinear-magnetic-multipoles-in-collinear-altermagnets.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

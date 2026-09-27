@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2509_13916-inverse-design-of-amorphous-materials-with-targeted-properti"
 type: "papers"
 created: "2026-08-29T07:20:39Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:02Z"
 tags: []
 related: ["Inverse Design of Amorphous Materials with Targeted Properties", "强场超快"]
 source_raw: "2025-2509.13916-inverse-design-of-amorphous-materials-with-targeted-properti.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

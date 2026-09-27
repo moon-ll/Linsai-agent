@@ -1,5 +1,6 @@
 ---
 
+
 title: "Angular Streaking 飞行时间探测器值的机器学习重建"
 type: "papers"
 created: "2026-08-28T11:56:35Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:58:33Z"
 tags: ["angular-streaking", "time-of-flight", "machine-learning", "electron-spectrometer", "data-reconstruction", "阿秒科学"]
 related: ["2501.08966", "FROG", "TOF 电子谱仪", "VMI", "attoclock", "general-attosecond-streaking-20260822", "pump-probe", "强场电离", "深度学习去噪", "角条纹光谱学"]
 source_raw: "2025-2501.08966-reconstructing-time-of-flight-detector-values-of-angular-str.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:24Z"
 merged_from: ["wiki/papers/2501.08966.md"]
+
 
 ---
 

@@ -1,4 +1,5 @@
 ---
+
 title: "2024-PhysRevLett_133_206401-large-band-splitting-in-g-wave-altermagnet-crsb"
 type: "papers"
 created: "2026-09-26T12:58:10Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:12Z"
 tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2024-PhysRevLett.133.206401-large-band-splitting-in-g-wave-altermagnet-crsb.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

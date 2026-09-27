@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_01782-non-linear-spin-current-in-the-surface-states-of-topological"
 type: "papers"
 created: "2026-09-26T22:18:41Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:48Z"
 tags: []
 related: ["交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2608.01782-non-linear-spin-current-in-the-surface-states-of-topological.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

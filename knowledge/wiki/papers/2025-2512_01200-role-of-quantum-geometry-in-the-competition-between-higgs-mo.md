@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_01200-role-of-quantum-geometry-in-the-competition-between-higgs-mo"
 type: "papers"
 created: "2026-08-30T08:26:39Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:13Z"
 tags: []
 related: ["2512.01200", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2512.01200-role-of-quantum-geometry-in-the-competition-between-higgs-mo.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:09Z"
 merged_from: ["wiki/papers/2512.01200.md"]
+
 
 ---
 

@@ -1,13 +1,17 @@
 ---
 
+
 title: "2026-2507_05341-topological-phase-diagram-of-twisted-bilayer-graphene-as-a-f"
 type: "papers"
 created: "2026-09-26T21:26:02Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2026-2507.05341-topological-phase-diagram-of-twisted-bilayer-graphene-as-a-f.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

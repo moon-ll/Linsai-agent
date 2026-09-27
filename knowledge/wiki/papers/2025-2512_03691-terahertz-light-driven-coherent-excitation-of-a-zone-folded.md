@@ -1,13 +1,17 @@
 ---
 
+
 title: "2025-2512_03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded"
 type: "papers"
 created: "2026-09-26T22:05:01Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2025-2512.03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

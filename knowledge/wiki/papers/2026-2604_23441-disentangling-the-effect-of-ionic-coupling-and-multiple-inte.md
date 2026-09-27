@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_23441-disentangling-the-effect-of-ionic-coupling-and-multiple-inte"
 type: "papers"
 created: "2026-08-29T11:03:39Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:52Z"
 tags: []
 related: ["2604.23441", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "高次谐波产生"]
 source_raw: "2026-2604.23441-disentangling-the-effect-of-ionic-coupling-and-multiple-inte.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:34Z"
 merged_from: ["wiki/papers/2604.23441.md"]
+
 
 ---
 

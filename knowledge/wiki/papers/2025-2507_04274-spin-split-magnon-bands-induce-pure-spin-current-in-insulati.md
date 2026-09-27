@@ -1,4 +1,5 @@
 ---
+
 title: "Spin-split magnon bands induce pure spin current in insulating altermagnets"
 type: "papers"
 created: "2026-09-03T04:50:42Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:58:51Z"
 tags: ["交变磁体", "magnon", "spin-current", "Berry曲率", "quantum-kinetic-theory", "ultrafast-magnetism"]
 related: ["MnPS3", "altermagnetism", "berry-curvature-dipole", "general-berry-mnps3-rashba-20260816", "insulating-magnets", "magnon-band-topology", "pump-probe", "thermal-spin-current", "强场超快"]
 source_raw: "2025-2507.04274-spin-split-magnon-bands-induce-pure-spin-current-in-insulati.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Spin-split magnon bands induce pure spin current in insulating altermagnets

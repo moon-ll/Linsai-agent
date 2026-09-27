@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s"
 type: "papers"
 created: "2026-08-30T08:32:20Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:13Z"
 tags: []
 related: ["2602.20862", "2606.21281", "2607.04946", "Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "拓扑绝缘体"]
 source_raw: "2026-2607.04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:50Z"
 merged_from: ["wiki/papers/2607.04946.md"]
+
 
 ---
 

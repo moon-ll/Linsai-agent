@@ -1,5 +1,6 @@
 ---
 
+
 title: "协方差分析在脉冲式条纹扫描谱学中的应用"
 type: "papers"
 created: "2026-08-28T12:44:46Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:58:23Z"
 tags: ["attosecond-streaking", "X-ray-FEL", "covariance-analysis", "LCLS", "强场超快"]
 related: ["2411.01729", "X-ray-pump-IR-probe", "attosecond-molecular-dynamics", "general-attosecond-streaking-20260822", "isolated-attosecond-pulse", "shot-to-shot-statistics", "强场超快"]
 source_raw: "2024-2411.01729-covariance-analysis-of-impulsive-streaking.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.55
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:20Z"
 merged_from: ["wiki/papers/2411.01729.md"]
+
 
 ---
 

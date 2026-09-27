@@ -1,4 +1,5 @@
 ---
+
 title: "磁场调控应变单层半导体中费米极化子精细结构与偏振（arXiv:2608.03853 精读）"
 type: "papers"
 created: "2026-08-15T19:58:09Z"
@@ -6,10 +7,13 @@ updated: "2026-09-26T05:00:21Z"
 tags: ["费米极化子", "能谷电子学", "二维半导体", "赝磁场", "塞曼分裂", "理论论文", "圆二色性"]
 related: ["Stokes参量", "trion", "单层TMD", "应变工程", "强场超快", "能谷电子学", "费米极化子"]
 source_raw: "2026-260803853-magnetic-field-control-of-fermi-polaron-fine.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 磁场调控应变单层半导体中费米极化子精细结构与偏振（arXiv:2608.03853 精读）

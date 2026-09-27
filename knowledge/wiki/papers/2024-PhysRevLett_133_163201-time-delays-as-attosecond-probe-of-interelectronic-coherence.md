@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-PhysRevLett_133_163201-time-delays-as-attosecond-probe-of-interelectronic-coherence"
 type: "papers"
 created: "2026-09-26T21:20:34Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:12Z"
 tags: []
 related: ["RABBITT", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-PhysRevLett.133.163201-time-delays-as-attosecond-probe-of-interelectronic-coherence.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["PRL"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

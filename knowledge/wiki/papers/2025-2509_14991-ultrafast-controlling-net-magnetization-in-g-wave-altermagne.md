@@ -1,4 +1,5 @@
 ---
+
 title: "2025-2509_14991-ultrafast-controlling-net-magnetization-in-g-wave-altermagne"
 type: "papers"
 created: "2026-09-27T04:57:45Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:26Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2025-2509.14991-ultrafast-controlling-net-magnetization-in-g-wave-altermagne.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

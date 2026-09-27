@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2509_04900-ultrafast-dynamics-of-spin-orbit-entangled-excitons-coupled"
 type: "papers"
 created: "2026-09-25T20:17:26Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:00Z"
 tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2025-2509.04900-ultrafast-dynamics-of-spin-orbit-entangled-excitons-coupled.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

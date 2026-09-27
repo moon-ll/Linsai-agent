@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_31684-strain-tunable-harmonic-responses-in-valley-polari"
 type: "papers"
 created: "2026-08-29T17:54:04Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:10Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2606.31684-strain-tunable-harmonic-responses-in-valley-polari.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_31335-high-power-polarization-controlled-attosecond-scal"
 type: "papers"
 created: "2026-08-29T17:52:06Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:09Z"
 tags: ["deepxiv-论文库", "深度解析", "XFEL 偏振可控阿秒软 X 射线 / Athos 光束线"]
 related: ["High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses", "pump-probe", "强场超快"]
 source_raw: "2026-2606.31335-high-power-polarization-controlled-attosecond-scal.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:49Z"
 merged_from: ["wiki/papers/2606.31335.md"]
+
 
 ---
 

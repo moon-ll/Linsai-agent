@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2410_15404-continuous-relativistic-high-harmonic-generation-f"
 type: "papers"
 created: "2026-08-29T17:47:10Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:25Z"
 tags: []
 related: ["2410.15404", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2410.15404-continuous-relativistic-high-harmonic-generation-f.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:18Z"
 merged_from: ["wiki/papers/2410.15404.md"]
+
 
 ---
 

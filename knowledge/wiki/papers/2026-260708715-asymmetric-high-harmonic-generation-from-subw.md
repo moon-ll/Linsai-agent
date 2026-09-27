@@ -1,4 +1,5 @@
 ---
+
 title: "亚波长双各向异性共振器中的非对称高次谐波产生——Lindsay精读笔记"
 type: "papers"
 created: "2026-08-31T04:51:05Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T05:00:10Z"
 tags: ["固体HHG", "纳米光子学", "Mie共振", "方向选择性谐波", "双各向异性", "强场超快"]
 related: ["Mie模式杂化", "ZnO晶向依赖HHG", "亚波长模式体积", "几何不对称HHG调控", "固体HHG对称性选择定则", "强场超快", "高次谐波产生"]
 source_raw: "2026-260708715-asymmetric-high-harmonic-generation-from-subw.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 亚波长双各向异性共振器中的非对称高次谐波产生

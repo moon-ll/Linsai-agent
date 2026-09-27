@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2609_02466-prominent-dimensional-effects-on-high-order-harmonic-generat"
 type: "papers"
 created: "2026-09-25T20:14:32Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:37Z"
 tags: []
 related: ["arpes", "dmft", "三步模型", "交变磁体", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.02466-prominent-dimensional-effects-on-high-order-harmonic-generat.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

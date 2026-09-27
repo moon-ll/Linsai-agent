@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_12754-twist-engineering-for-reconfigurable-optical-and-optoelectro"
 type: "papers"
 created: "2026-09-25T21:10:58Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:47Z"
 tags: []
 related: ["Twist Engineering for Reconfigurable Optical and Optoelectronic Devices", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2607.12754-twist-engineering-for-reconfigurable-optical-and-optoelectro.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:58Z"
 merged_from: ["wiki/papers/2607.12754.md"]
+
 
 ---
 

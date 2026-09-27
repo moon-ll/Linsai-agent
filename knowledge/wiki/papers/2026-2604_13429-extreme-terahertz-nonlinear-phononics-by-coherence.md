@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_13429-extreme-terahertz-nonlinear-phononics-by-coherence"
 type: "papers"
 created: "2026-08-29T17:19:51Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:49Z"
 tags: []
 related: ["Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order", "arpes", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2026-2604.13429-extreme-terahertz-nonlinear-phononics-by-coherence.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:30Z"
 merged_from: ["wiki/papers/2604.13429.md"]
+
 
 ---
 

@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2026-2604_22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i"
 type: "papers"
 created: "2026-09-27T02:43:50Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T12:17:52Z"
 tags: []
 related: ["general-moire-strong-field-probe-20260726"]
 source_raw: "2026-2604.22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.5281/zenodo.14979348"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:52Z"
 merged_from: ["wiki/papers/2604.22343.md"]
+
+
 
 ---
 

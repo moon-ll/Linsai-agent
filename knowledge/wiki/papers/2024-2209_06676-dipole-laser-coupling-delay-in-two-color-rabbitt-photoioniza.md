@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2209_06676-dipole-laser-coupling-delay-in-two-color-rabbitt-photoioniza"
 type: "papers"
 created: "2026-08-29T10:25:48Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:58:06Z"
 tags: []
 related: ["2209.06676", "RABBITT", "general-attosecond-streaking-20260822"]
 source_raw: "2024-2209.06676-dipole-laser-coupling-delay-in-two-color-rabbitt-photoioniza.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1103/PhysRevA.109.013106"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:52Z"
 merged_from: ["wiki/papers/2209.06676.md"]
+
+
 
 ---
 

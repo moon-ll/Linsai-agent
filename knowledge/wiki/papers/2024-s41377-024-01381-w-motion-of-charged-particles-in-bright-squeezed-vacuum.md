@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-s41377-024-01381-w-motion-of-charged-particles-in-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-09-26T21:50:29Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:13Z"
 tags: []
 related: ["强场超快", "高次谐波产生"]
 source_raw: "2024-s41377-024-01381-w-motion-of-charged-particles-in-bright-squeezed-vacuum.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41377-024-01381"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

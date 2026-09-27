@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2301_13742-ultrafast-umklapp-assisted-electron-phonon-cooling-in-magic"
 type: "papers"
 created: "2026-08-29T11:31:13Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:03Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2023-2301.13742-ultrafast-umklapp-assisted-electron-phonon-cooling-in-magic.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

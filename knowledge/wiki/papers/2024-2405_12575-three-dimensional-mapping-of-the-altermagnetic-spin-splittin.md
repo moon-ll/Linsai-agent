@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2405_12575-three-dimensional-mapping-of-the-altermagnetic-spin-splittin"
 type: "papers"
 created: "2026-09-25T21:31:34Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:12Z"
 tags: []
 related: ["arpes", "交变磁体"]
 source_raw: "2024-2405.12575-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-260811393-few-cycle-electro-optic-light-on-thin-film-li"
 type: "papers"
 created: "2026-08-29T12:45:18Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T05:00:23Z"
 tags: []
 related: ["2026-2608_11393-few-cycle-electro-optic-light-on-thin-film-lithium", "Few-cycle electro-optic light on thin-film lithium niobate", "强场超快", "高次谐波产生"]
 source_raw: "2026-260811393-few-cycle-electro-optic-light-on-thin-film-li.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+
 ---
 
 • # Few-cycle electro-optic light on thin-film lithium niobate

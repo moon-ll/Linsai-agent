@@ -1,5 +1,6 @@
 ---
 
+
 title: "2022-2203_10253-high-harmonic-spectroscopy-of-two-dimensional-materials"
 type: "papers"
 created: "2026-08-29T14:51:46Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:00Z"
 tags: []
 related: ["Corkum", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2203.10253-high-harmonic-spectroscopy-of-two-dimensional-materials.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

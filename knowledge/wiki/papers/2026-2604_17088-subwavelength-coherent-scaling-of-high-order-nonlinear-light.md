@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_17088-subwavelength-coherent-scaling-of-high-order-nonlinear-light"
 type: "papers"
 created: "2026-08-29T10:27:30Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:50Z"
 tags: []
 related: ["2604.17088", "相位匹配"]
 source_raw: "2026-2604.17088-subwavelength-coherent-scaling-of-high-order-nonlinear-light.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:32Z"
 merged_from: ["wiki/papers/2604.17088.md"]
+
 
 ---
 

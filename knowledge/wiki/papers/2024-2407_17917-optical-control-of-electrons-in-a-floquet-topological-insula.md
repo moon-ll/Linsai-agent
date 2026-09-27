@@ -1,5 +1,6 @@
 ---
 
+
 title: "论文精读：Optical control of electrons in a Floquet topological insulator"
 type: "papers"
 created: "2026-08-16T14:42:33Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T04:58:15Z"
 tags: ["Floquet工程", "拓扑绝缘体", "trARPES", "强场超快", "相干控制", "光修饰能带"]
 related: ["Berry曲率", "Berry曲率与拓扑荷", "Floquet-Bloch能带", "Hommelhoff组", "Optical control of electrons in a Floquet topological insulator", "拓扑绝缘体", "拓扑表面态", "相干布居控制", "瞬态量子相光学操控"]
 source_raw: "2024-2407.17917-optical-control-of-electrons-in-a-floquet-topological-insula.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

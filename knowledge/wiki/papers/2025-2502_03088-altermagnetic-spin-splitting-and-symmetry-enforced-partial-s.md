@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2502_03088-altermagnetic-spin-splitting-and-symmetry-enforced-partial-s"
 type: "papers"
 created: "2026-09-25T19:51:04Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:34Z"
 tags: []
 related: ["arpes", "交变磁体", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2025-2502.03088-altermagnetic-spin-splitting-and-symmetry-enforced-partial-s.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

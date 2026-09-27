@@ -1,4 +1,6 @@
 ---
+
+
 title: "2022-s41467-021-26772-0-strong-field-coherent-control-of-isolated-attosecond-pulse-g"
 type: "papers"
 created: "2026-09-27T03:13:00Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:00Z"
 tags: []
 related: ["FROG", "强场超快", "波形控制", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-s41467-021-26772-0-strong-field-coherent-control-of-isolated-attosecond-pulse-g.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1038/s41467-021-26772-0", "s41467-021-26772"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

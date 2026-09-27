@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_24533-floquet-engineering-of-spin-valley-selective-trans"
 type: "papers"
 created: "2026-08-30T08:33:35Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:34Z"
 tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2026-2608.24533-floquet-engineering-of-spin-valley-selective-trans.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

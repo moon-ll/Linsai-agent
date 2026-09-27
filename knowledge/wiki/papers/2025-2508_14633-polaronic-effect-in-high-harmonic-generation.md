@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2508_14633-polaronic-effect-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-27T02:58:53Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:49Z"
 tags: []
 related: ["1902.04120", "2406.04114", "arpes", "general-ssh-weyl-20260920", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.14633-polaronic-effect-in-high-harmonic-generation.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:49Z"
 merged_from: ["wiki/papers/2508.14633.md"]
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2602_24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d"
 type: "papers"
 created: "2026-09-26T11:22:55Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:38Z"
 tags: []
 related: ["arpes", "交变磁体"]
 source_raw: "2026-2602.24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

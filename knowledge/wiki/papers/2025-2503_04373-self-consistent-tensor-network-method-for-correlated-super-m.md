@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2503_04373-self-consistent-tensor-network-method-for-correlated-super-m"
 type: "papers"
 created: "2026-09-26T12:12:18Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:17Z"
 tags: []
 related: ["高次谐波产生"]
 source_raw: "2025-2503.04373-self-consistent-tensor-network-method-for-correlated-super-m.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

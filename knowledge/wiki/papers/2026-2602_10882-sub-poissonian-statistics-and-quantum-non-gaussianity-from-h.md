@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2602_10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h"
 type: "papers"
 created: "2026-09-26T11:08:16Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:37Z"
 tags: []
 related: ["强场超快", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2602.10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

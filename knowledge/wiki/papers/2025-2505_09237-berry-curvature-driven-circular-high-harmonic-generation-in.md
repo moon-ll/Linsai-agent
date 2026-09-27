@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2505_09237-berry-curvature-driven-circular-high-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T05:47:59Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:44Z"
 tags: []
 related: ["强场超快", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2025-2505.09237-berry-curvature-driven-circular-high-harmonic-generation-in.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

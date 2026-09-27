@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2412_08881-ultrafast-quantum-light-uncertainty-dynamics-in-real-time"
 type: "papers"
 created: "2026-08-29T05:50:27Z"
@@ -7,10 +8,13 @@ updated: "2026-08-29T10:53:38Z"
 tags: []
 related: ["波形控制", "相位匹配"]
 source_raw: "2024-2412.08881-ultrafast-quantum-light-uncertainty-dynamics-in-real-time.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

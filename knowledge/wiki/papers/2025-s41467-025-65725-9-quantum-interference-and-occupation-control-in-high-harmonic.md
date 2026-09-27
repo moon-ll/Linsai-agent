@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s41467-025-65725-9-quantum-interference-and-occupation-control-in-high-harmonic"
 type: "papers"
 created: "2026-09-25T20:30:42Z"
@@ -6,9 +8,14 @@ updated: "2026-09-26T04:59:21Z"
 tags: []
 related: ["general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
 source_raw: "2025-s41467-025-65725-9-quantum-interference-and-occupation-control-in-high-harmonic.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41467-025-65725"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

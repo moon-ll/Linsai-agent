@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_05254-higher-harmonics-in-mott-hubbard-insulators-as-sensors"
 type: "papers"
 created: "2026-09-25T21:00:12Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:41Z"
 tags: []
 related: ["general-quantum-geometry-inversion-20260726", "量子几何反演"]
 source_raw: "2026-2603.05254-higher-harmonics-in-mott-hubbard-insulators-as-sensors.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

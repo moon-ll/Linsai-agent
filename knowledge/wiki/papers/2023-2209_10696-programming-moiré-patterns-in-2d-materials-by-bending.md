@@ -1,4 +1,5 @@
 ---
+
 title: "2023-2209_10696-programming-moiré-patterns-in-2d-materials-by-bending"
 type: "papers"
 created: "2026-09-27T04:52:01Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:00Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2023-2209.10696-programming-moiré-patterns-in-2d-materials-by-bending.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_02615-precise-twist-angle-determination-in-twisted-wse2-via-optica"
 type: "papers"
 created: "2026-09-25T20:22:53Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:29Z"
 tags: []
 related: ["Precise Twist Angle Determination in twisted WSe2 via Optical Moiré Phonons", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快"]
 source_raw: "2025-2512.02615-precise-twist-angle-determination-in-twisted-wse2-via-optica.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:53Z"
 merged_from: ["wiki/papers/2512.02615.md"]
+
 
 ---
 

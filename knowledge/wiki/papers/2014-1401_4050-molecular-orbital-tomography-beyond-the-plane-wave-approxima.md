@@ -1,5 +1,6 @@
 ---
 
+
 title: "2014-1401_4050-molecular-orbital-tomography-beyond-the-plane-wave-approxima"
 type: "papers"
 created: "2026-08-29T16:05:19Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:57:54Z"
 tags: []
 related: ["RABBITT", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2014-1401.4050-molecular-orbital-tomography-beyond-the-plane-wave-approxima.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

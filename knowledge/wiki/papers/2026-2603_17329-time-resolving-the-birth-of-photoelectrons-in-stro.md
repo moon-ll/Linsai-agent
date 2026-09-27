@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_17329-time-resolving-the-birth-of-photoelectrons-in-stro"
 type: "papers"
 created: "2026-08-29T15:12:20Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:43Z"
 tags: []
 related: ["2603.17329", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2603.17329-time-resolving-the-birth-of-photoelectrons-in-stro.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:24Z"
 merged_from: ["wiki/papers/2603.17329.md"]
+
 
 ---
 

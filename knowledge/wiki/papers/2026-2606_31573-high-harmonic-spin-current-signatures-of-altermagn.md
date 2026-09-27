@@ -1,5 +1,6 @@
 ---
 
+
 title: "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"
 type: "papers"
 created: "2026-08-21T04:50:14Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T05:00:09Z"
 tags: ["高次谐波", "自旋流", "交变磁", "自旋群对称性", "HHG光谱学", "动力学选择定则"]
 related: ["2606.31573", "arpes", "交变磁态(altermagnet)", "强场超快", "强场超快光学", "电荷流谐波vs自旋流谐波", "自旋点群(SPG)", "自旋电子学动力学探测", "高次谐波选择定则"]
 source_raw: "2026-2606.31573-high-harmonic-spin-current-signatures-of-altermagn.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:49Z"
 merged_from: ["wiki/papers/2606.31573.md"]
+
 
 ---
 

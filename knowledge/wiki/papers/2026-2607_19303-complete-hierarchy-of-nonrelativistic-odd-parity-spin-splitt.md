@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2026-2607_19303-complete-hierarchy-of-nonrelativistic-odd-parity-spin-splitt"
 type: "papers"
 created: "2026-09-25T20:53:19Z"
@@ -7,10 +9,15 @@ updated: "2026-09-26T05:00:19Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2607.19303-complete-hierarchy-of-nonrelativistic-odd-parity-spin-splitt.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["PRL"]
 digest_level: "fulltext"
+
+
 
 ---
 

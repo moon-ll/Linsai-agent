@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_15428-characterizing-fisher-information-of-quantum-measurement"
 type: "papers"
 created: "2026-09-26T22:59:21Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:30Z"
 tags: []
 related: ["强场超快", "量子几何反演"]
 source_raw: "2025-2512.15428-characterizing-fisher-information-of-quantum-measurement.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

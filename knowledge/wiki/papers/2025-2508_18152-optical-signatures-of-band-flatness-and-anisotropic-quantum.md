@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2508_18152-optical-signatures-of-band-flatness-and-anisotropic-quantum"
 type: "papers"
 created: "2026-09-26T15:20:59Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:24Z"
 tags: []
 related: ["arpes", "pump-probe"]
 source_raw: "2025-2508.18152-optical-signatures-of-band-flatness-and-anisotropic-quantum.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

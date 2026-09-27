@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2403_2853-complete-reconstruction-of-ultra-broadband-isolated-attoseco"
 type: "papers"
 created: "2026-08-29T04:35:30Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:58:10Z"
 tags: []
 related: ["2403.02853", "2403.2853", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "瞬态吸收光谱", "阿秒条纹与瞬态吸收谱联用观测激发态偶极跃迁的相对符号", "阿秒条纹相机"]
 source_raw: "2024-2403.2853-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-25T15:42:01Z"
 merged_from: ["wiki/papers/2403.2853.md"]
+
 ---
 
 • ---

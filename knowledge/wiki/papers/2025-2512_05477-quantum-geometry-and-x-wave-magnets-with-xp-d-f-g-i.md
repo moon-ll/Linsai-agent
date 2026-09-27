@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i"
 type: "papers"
 created: "2026-09-25T21:32:24Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:14Z"
 tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2512.05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

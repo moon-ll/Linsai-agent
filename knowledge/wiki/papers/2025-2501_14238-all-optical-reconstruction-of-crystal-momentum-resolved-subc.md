@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2501_14238-all-optical-reconstruction-of-crystal-momentum-resolved-subc"
 type: "papers"
 created: "2026-08-29T03:53:24Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:33Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-2501.14238-all-optical-reconstruction-of-crystal-momentum-resolved-subc.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

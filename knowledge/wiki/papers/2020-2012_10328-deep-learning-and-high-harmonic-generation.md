@@ -1,5 +1,6 @@
 ---
 
+
 title: "2020-2012_10328-deep-learning-and-high-harmonic-generation"
 type: "papers"
 created: "2026-09-19T04:56:03Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:57:58Z"
 tags: []
 related: ["2012.10328", "Corkum", "Krausz", "general-quantum-geometry-inversion-20260726", "三步模型", "强场超快", "量子几何反演", "高次谐波产生"]
 source_raw: "2020-2012.10328-deep-learning-and-high-harmonic-generation.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-25T15:41:50Z"
 merged_from: ["wiki/papers/2012.10328.md"]
+
 
 ---
 

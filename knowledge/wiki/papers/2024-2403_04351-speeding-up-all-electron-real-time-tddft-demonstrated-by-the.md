@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2403_04351-speeding-up-all-electron-real-time-tddft-demonstrated-by-the"
 type: "papers"
 created: "2026-08-29T06:12:35Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:58:09Z"
 tags: []
 related: ["2403.04351", "general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生"]
 source_raw: "2024-2403.04351-speeding-up-all-electron-real-time-tddft-demonstrated-by-the.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1016/j.cpc.2024.109292"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:59Z"
 merged_from: ["wiki/papers/2403.04351.md"]
+
+
 
 ---
 

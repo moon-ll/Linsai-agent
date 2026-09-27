@@ -1,4 +1,5 @@
 ---
+
 title: "应变可调谐的交变磁体MnTe中多极Berry曲率"
 type: "papers"
 created: "2026-09-27T10:51:59Z"
@@ -6,11 +7,14 @@ updated: "2026-09-27T10:54:55Z"
 tags: ["altermagnet", "Berry-curvature", "strain-tuning", "piezo-Hall", "MnTe", "DFT", "交变磁体", "霍尔效应"]
 related: ["Berry曲率", "交变磁体", "交变磁性", "压电霍尔效应", "反常霍尔效应", "多极Berry曲率", "强场超快", "非互易光学响应"]
 source_raw: "2025-2609.21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 应变可调谐的交变磁体MnTe中多极Berry曲率

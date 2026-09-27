@@ -1,5 +1,6 @@
 ---
 
+
 title: "手性液晶介导的单层 WSe2 室温谷相干（arXiv:2607.01098 精读）"
 type: "papers"
 created: "2026-08-15T21:42:47Z"
@@ -7,11 +8,14 @@ updated: "2026-08-15T21:42:47Z"
 tags: ["能谷电子学", "谷相干", "单层WSe2", "手性液晶", "自旋角动量翻转", "Berry曲率", "光子环境工程", "室温量子相干"]
 related: ["TMD单层激子", "general-quantum-geometry-inversion-20260726", "手性光子环境", "谷选择规则", "量子几何操控"]
 source_raw: "2026-2607.01098-room-temperature-valley-coherence-in-monolayer-wse.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_15666-van-der-waals-engineering-of-valley-polarization-i"
 type: "papers"
 created: "2026-08-29T18:09:14Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:04Z"
 tags: []
 related: ["dmft", "交变磁体"]
 source_raw: "2026-2606.15666-van-der-waals-engineering-of-valley-polarization-i.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

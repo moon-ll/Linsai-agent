@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2502_09848-pump-intensity-scaling-of-two-photon-absorption-and-photon-s"
 type: "papers"
 created: "2026-08-29T08:37:17Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:35Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-2502.09848-pump-intensity-scaling-of-two-photon-absorption-and-photon-s.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

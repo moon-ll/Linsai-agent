@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo"
 type: "papers"
 created: "2026-08-29T04:18:00Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:59Z"
 tags: []
 related: ["2605.23534", "2605.28236", "Symmetry breaking by quantum light in solid-state high-harmonic generation", "交变磁体", "固体中通过光子路径实现可编程高次谐波发射", "强场超快", "相位匹配"]
 source_raw: "2026-2605.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:41Z"
 merged_from: ["wiki/papers/2605.28236.md"]
+
 
 ---
 

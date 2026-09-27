@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2511_04284-general-properties-of-the-rabbitt-at-parity-mixing-condition"
 type: "papers"
 created: "2026-08-29T10:59:14Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:09Z"
 tags: []
 related: ["2511.04284", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822"]
 source_raw: "2025-2511.04284-general-properties-of-the-rabbitt-at-parity-mixing-condition.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:05Z"
 merged_from: ["wiki/papers/2511.04284.md"]
+
 
 ---
 

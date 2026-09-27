@@ -1,4 +1,5 @@
 ---
+
 title: "室温硅带边光注入载流子的谷极化动力学：THz 偏振测量研究"
 type: "papers"
 created: "2026-09-23T04:53:42Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:58:25Z"
 tags: ["谷电子学", "硅", "THz偏振测量", "泵浦-探测", "谷间散射", "能谷动力学"]
 related: ["室温谷电子学", "强场HHG谷探测", "强场超快", "线性谷响应探针", "谷间声子散射", "非线性谷响应"]
 source_raw: "2024-241214564-valley-polarization-dynamics-of-photoinjected.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 室温硅带边光注入载流子的谷极化动力学：THz 偏振测量研究

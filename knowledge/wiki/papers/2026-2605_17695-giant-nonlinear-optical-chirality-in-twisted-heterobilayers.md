@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2605_17695-giant-nonlinear-optical-chirality-in-twisted-heterobilayers"
 type: "papers"
 created: "2026-08-29T10:36:00Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:56Z"
 tags: []
 related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.17695-giant-nonlinear-optical-chirality-in-twisted-heterobilayers.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

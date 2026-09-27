@@ -1,4 +1,5 @@
 ---
+
 title: "2024-PhysRevResearch_6_L012020-attosecond-pulse-isolation-via-intense-laser-field-synthesis"
 type: "papers"
 created: "2026-09-27T02:42:20Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:12Z"
 tags: []
 related: ["RABBITT", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-PhysRevResearch.6.L012020-attosecond-pulse-isolation-via-intense-laser-field-synthesis.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

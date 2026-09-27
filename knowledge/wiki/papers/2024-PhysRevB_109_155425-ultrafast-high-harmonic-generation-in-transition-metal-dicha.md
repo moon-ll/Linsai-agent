@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-PhysRevB_109_155425-ultrafast-high-harmonic-generation-in-transition-metal-dicha"
 type: "papers"
 created: "2026-09-27T02:25:21Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:12Z"
 tags: []
 related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-PhysRevB.109.155425-ultrafast-high-harmonic-generation-in-transition-metal-dicha.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["PRB"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

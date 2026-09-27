@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2506_13890-spin-currents-in-rashba-altermagnets-from-equilibrium-to-non"
 type: "papers"
 created: "2026-09-26T23:14:30Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:21Z"
 tags: []
 related: ["MnPS3", "交变磁体"]
 source_raw: "2025-2506.13890-spin-currents-in-rashba-altermagnets-from-equilibrium-to-non.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

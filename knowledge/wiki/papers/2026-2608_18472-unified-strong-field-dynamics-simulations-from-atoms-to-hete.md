@@ -1,13 +1,17 @@
 ---
 
+
 title: "2026-2608_18472-unified-strong-field-dynamics-simulations-from-atoms-to-hete"
 type: "papers"
 created: "2026-09-26T13:38:50Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2026-2608.18472-unified-strong-field-dynamics-simulations-from-atoms-to-hete.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

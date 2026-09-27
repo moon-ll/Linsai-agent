@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2609_07796-temperature-dependent-nonlinear-optics-from-first-principles"
 type: "papers"
 created: "2026-09-27T03:43:43Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:51Z"
 tags: []
 related: ["2609.07796", "强场超快", "相位匹配"]
 source_raw: "2026-2609.07796-temperature-dependent-nonlinear-optics-from-first-principles.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

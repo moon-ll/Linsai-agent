@@ -1,4 +1,6 @@
 ---
+
+
 title: "Chern junctions in Moiré-Patterned Graphene/PbI2"
 type: "papers"
 created: "2026-08-29T07:58:29Z"
@@ -6,8 +8,11 @@ updated: "2026-09-26T04:58:56Z"
 tags: ["deepxiv-论文库"]
 related: ["2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2508.04935-chern-junctions-in-moiré-patterned-graphenepbi2.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["2508.04935", "2508_04935"]
 has_fulltext: true
 doi: ""
 authors: "Sun Yan, M. Monteverde, V. Derkach et al."
@@ -28,6 +33,8 @@ arxiv_id: "2508.04935"
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:50Z"
 merged_from: ["wiki/papers/2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2.md"]
+
+
 ---
 
 # Chern junctions in Moiré-Patterned Graphene/PbI2

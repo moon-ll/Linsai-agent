@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_04421-multimodal-terahertz-spectroscopy-of-the-pairing-symmetry-an"
 type: "papers"
 created: "2026-08-29T14:06:20Z"
@@ -7,10 +8,13 @@ updated: "2026-09-12T04:55:59Z"
 tags: []
 related: ["arpes"]
 source_raw: "2026-2604.04421-multimodal-terahertz-spectroscopy-of-the-pairing-symmetry-an.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

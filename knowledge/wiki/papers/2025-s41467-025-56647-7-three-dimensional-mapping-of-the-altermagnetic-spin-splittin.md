@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-s41467-025-56647-7-three-dimensional-mapping-of-the-altermagnetic-spin-splittin"
 type: "papers"
 created: "2026-09-26T11:05:06Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:33Z"
 tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2025-s41467-025-56647-7-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41467-025-56647"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

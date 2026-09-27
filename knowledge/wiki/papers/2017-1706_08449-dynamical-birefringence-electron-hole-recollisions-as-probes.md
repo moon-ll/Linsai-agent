@@ -1,5 +1,6 @@
 ---
 
+
 title: "2017-1706_08449-dynamical-birefringence-electron-hole-recollisions-as-probes"
 type: "papers"
 created: "2026-08-29T10:28:45Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:57:55Z"
 tags: []
 related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2017-1706.08449-dynamical-birefringence-electron-hole-recollisions-as-probes.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

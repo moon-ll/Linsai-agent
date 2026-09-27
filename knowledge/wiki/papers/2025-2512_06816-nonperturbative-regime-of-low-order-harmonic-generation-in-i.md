@@ -1,5 +1,6 @@
 ---
 
+
 title: "强激光低阶谐波产生的非微扰区域（Bondarenko & Strelkov 2025）"
 type: "papers"
 created: "2026-08-28T12:00:03Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T04:59:15Z"
 tags: ["强场物理", "高次谐波产生", "低阶谐波", "非微扰光学", "TDSE数值模拟", "nsfc-强场超快"]
 related: ["3D TDSE", "general-new-idea-20260822", "nonperturbative nonlinear optics", "低频强激光", "强场超快", "微扰论失效阈值", "高次谐波产生"]
 source_raw: "2025-2512.06816-nonperturbative-regime-of-low-order-harmonic-generation-in-i.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

@@ -1,4 +1,5 @@
 ---
+
 title: "Floquet拓扑相与辐照二维dxy波交变磁体中的反常霍尔签名"
 type: "papers"
 created: "2026-09-02T10:51:29Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T05:00:08Z"
 tags: ["Floquet工程", "交变磁体", "反常霍尔效应", "拓扑相变", "光驱动调控", "二维材料"]
 related: ["Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快光学", "拓扑磁光响应", "自旋劈裂"]
 source_raw: "2026-2606.26667-floquet-topological-phases-and-anomalous-hall-signatures-in.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.45
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Floquet拓扑相与辐照二维dxy波交变磁体中的反常霍尔签名

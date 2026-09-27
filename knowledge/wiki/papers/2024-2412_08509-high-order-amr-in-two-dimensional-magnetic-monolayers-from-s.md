@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2412_08509-high-order-amr-in-two-dimensional-magnetic-monolayers-from-s"
 type: "papers"
 created: "2026-09-27T02:02:32Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:10Z"
 tags: []
 related: ["Berry曲率", "强场超快", "高次谐波产生"]
 source_raw: "2024-2412.08509-high-order-amr-in-two-dimensional-magnetic-monolayers-from-s.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "阿秒条纹与瞬态吸收谱联用观测激发态偶极跃迁的相对符号"
 type: "papers"
 created: "2026-08-28T12:36:14Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:58:08Z"
 tags: ["阿秒条纹", "瞬态吸收谱", "激发态偶极矩", "相位计量", "强场超快", "attosecond-streaking"]
 related: ["2403.02853", "RABBITT", "attosecond-streaking", "excited-state-dynamics", "general-attosecond-streaking-20260822", "phase-retrieval", "strong-field-ionization", "transient-absorption", "强场超快", "瞬态吸收光谱"]
 source_raw: "2024-2403.02853-observing-the-relative-sign-of-excited-state-dipole-transiti.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.6
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:41:58Z"
 merged_from: ["wiki/papers/2403.02853.md"]
+
 
 ---
 

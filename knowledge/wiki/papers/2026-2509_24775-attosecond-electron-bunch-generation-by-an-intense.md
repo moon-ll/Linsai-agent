@@ -1,13 +1,17 @@
 ---
 
+
 title: "2026-2509_24775-attosecond-electron-bunch-generation-by-an-intense"
 type: "papers"
 created: "2026-08-29T17:31:51Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2026-2509.24775-attosecond-electron-bunch-generation-by-an-intense.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

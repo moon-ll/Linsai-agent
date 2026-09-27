@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-PhysRevLett_134_106403-framework-to-measure-quantum-metric-from-step-response"
 type: "papers"
 created: "2026-09-25T20:35:12Z"
@@ -6,9 +8,14 @@ updated: "2026-09-26T04:59:19Z"
 tags: []
 related: ["general-quantum-geometry-inversion-20260726"]
 source_raw: "2025-PhysRevLett.134.106403-framework-to-measure-quantum-metric-from-step-response.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["PRL"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

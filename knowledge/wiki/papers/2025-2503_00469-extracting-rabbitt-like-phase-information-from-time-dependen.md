@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2503_00469-extracting-rabbitt-like-phase-information-from-time-dependen"
 type: "papers"
 created: "2026-08-29T12:00:27Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:36Z"
 tags: []
 related: ["2503.00469", "RABBITT", "key-transient-quantum-phase-optical-20260726", "瞬态吸收光谱"]
 source_raw: "2025-2503.00469-extracting-rabbitt-like-phase-information-from-time-dependen.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:28Z"
 merged_from: ["wiki/papers/2503.00469.md"]
+
 
 ---
 

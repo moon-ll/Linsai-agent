@@ -1,11 +1,18 @@
 ---
+
+
 title: "2024-s41467-024-47088-9-raman-time-delay-in-attosecond-transient-absorption-of-stron"
 type: "papers"
 created: "2026-09-26T22:10:07Z"
 growth_stage: "seedling"
 source_raw: "2024-s41467-024-47088-9-raman-time-delay-in-attosecond-transient-absorption-of-stron.md"
+auto_grown: true
+review_status: "pending"
+aliases: ["s41467-024-47088"]
 digest_level: "abstract"
 related: []
+
+
 ---
 
 • ---

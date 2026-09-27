@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_03908-surface-functionalization-enables-two-dimensional-altermagne"
 type: "papers"
 created: "2026-08-29T05:21:03Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:12Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2026-2607.03908-surface-functionalization-enables-two-dimensional-altermagne.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2010-1009_2224-near-threshold-high-order-harmonic-spectroscopy-with-aligned"
 type: "papers"
 created: "2026-08-29T16:38:17Z"
@@ -7,10 +9,15 @@ updated: "2026-08-30T04:53:52Z"
 tags: []
 related: ["Corkum", "三步模型", "高次谐波产生"]
 source_raw: "2010-1009.2224-near-threshold-high-order-harmonic-spectroscopy-with-aligned.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1103/PhysRevLett.105.143904"]
 digest_level: "fulltext"
+
+
 
 ---
 

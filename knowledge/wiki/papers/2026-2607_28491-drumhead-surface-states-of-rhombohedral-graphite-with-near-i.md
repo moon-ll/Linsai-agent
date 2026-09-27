@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_28491-drumhead-surface-states-of-rhombohedral-graphite-with-near-i"
 type: "papers"
 created: "2026-09-27T02:13:34Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:48Z"
 tags: []
 related: ["arpes", "拓扑绝缘体"]
 source_raw: "2026-2607.28491-drumhead-surface-states-of-rhombohedral-graphite-with-near-i.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

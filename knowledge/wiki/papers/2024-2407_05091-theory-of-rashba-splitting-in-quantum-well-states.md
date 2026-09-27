@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2407_05091-theory-of-rashba-splitting-in-quantum-well-states"
 type: "papers"
 created: "2026-09-26T10:50:56Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T10:57:14Z"
 tags: []
 related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "高次谐波产生"]
 source_raw: "2024-2407.05091-theory-of-rashba-splitting-in-quantum-well-states.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

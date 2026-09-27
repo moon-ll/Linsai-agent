@@ -1,4 +1,6 @@
 ---
+
+
 title: "2025-doi-10-1364-oe-495821-simultaneous-referencing-in-attosecond-transient-spectroscop"
 type: "papers"
 created: "2026-09-26T14:36:27Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:32Z"
 tags: []
 related: ["强场超快", "瞬态吸收光谱"]
 source_raw: "2025-doi-10-1364-oe-495821-simultaneous-referencing-in-attosecond-transient-spectroscop.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1364/OE.495821"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2505_02432-high-order-harmonic-generation-in-organic-molecula"
 type: "papers"
 created: "2026-08-29T18:16:20Z"
@@ -7,10 +8,13 @@ updated: "2026-08-30T04:53:58Z"
 tags: []
 related: ["拓扑绝缘体", "高次谐波产生"]
 source_raw: "2026-2505.02432-high-order-harmonic-generation-in-organic-molecula.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

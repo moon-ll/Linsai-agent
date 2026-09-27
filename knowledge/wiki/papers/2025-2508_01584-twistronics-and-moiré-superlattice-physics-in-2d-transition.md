@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2508_01584-twistronics-and-moiré-superlattice-physics-in-2d-transition"
 type: "papers"
 created: "2026-09-25T20:42:30Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:55Z"
 tags: []
 related: ["general-mos2-20260905", "强场超快"]
 source_raw: "2025-2508.01584-twistronics-and-moiré-superlattice-physics-in-2d-transition.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

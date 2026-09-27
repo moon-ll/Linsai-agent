@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting"
 type: "papers"
 created: "2026-09-26T13:47:45Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:49Z"
 tags: []
 related: ["2606.21281", "MnPS3", "arpes", "交变磁体"]
 source_raw: "2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

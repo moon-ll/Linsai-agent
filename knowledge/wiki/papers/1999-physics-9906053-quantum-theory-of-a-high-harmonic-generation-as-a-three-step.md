@@ -1,4 +1,5 @@
 ---
+
 title: "1999-physics-9906053-quantum-theory-of-a-high-harmonic-generation-as-a-three-step"
 type: "papers"
 created: "2026-08-29T18:27:05Z"
@@ -6,9 +7,12 @@ updated: "2026-08-30T04:53:51Z"
 tags: []
 related: ["Corkum", "三步模型", "高次谐波产生"]
 source_raw: "1999-physics-9906053-quantum-theory-of-a-high-harmonic-generation-as-a-three-step.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

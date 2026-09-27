@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2507_18408-altermagnetism-in-quasicrystals"
 type: "papers"
 created: "2026-09-26T21:14:18Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:22Z"
 tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2025-2507.18408-altermagnetism-in-quasicrystals.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

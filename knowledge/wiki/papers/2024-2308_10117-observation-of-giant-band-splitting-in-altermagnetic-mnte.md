@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2308_10117-observation-of-giant-band-splitting-in-altermagnetic-mnte"
 type: "papers"
 created: "2026-09-25T21:37:01Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:06Z"
 tags: []
 related: ["arpes", "dmft", "general-new-idea-20260822", "pump-probe", "交变磁体", "强场超快"]
 source_raw: "2024-2308.10117-observation-of-giant-band-splitting-in-altermagnetic-mnte.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

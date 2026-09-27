@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2406_22234-fine-tuned-machine-learned-interatomic-potentials-for-struct"
 type: "papers"
 created: "2026-09-27T03:14:55Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:15Z"
 tags: []
 related: ["2406.22234", "强场超快"]
 source_raw: "2025-2406.22234-fine-tuned-machine-learned-interatomic-potentials-for-struct.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
+
 
 ---
 

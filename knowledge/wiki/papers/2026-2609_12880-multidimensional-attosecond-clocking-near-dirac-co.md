@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2609_12880-multidimensional-attosecond-clocking-near-dirac-co"
 type: "papers"
 created: "2026-09-27T04:56:57Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:53Z"
 tags: []
 related: ["强场超快", "拓扑绝缘体"]
 source_raw: "2026-2609.12880-multidimensional-attosecond-clocking-near-dirac-co.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-27T12:17:53Z"
 merged_from: ["wiki/papers/2609.12880.md"]
+
 
 ---
 

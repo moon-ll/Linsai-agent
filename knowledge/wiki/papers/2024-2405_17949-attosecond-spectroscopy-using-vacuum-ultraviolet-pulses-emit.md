@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2405_17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit"
 type: "papers"
 created: "2026-08-29T11:36:13Z"
@@ -7,10 +9,15 @@ updated: "2026-08-30T04:53:55Z"
 tags: []
 related: ["RABBITT"]
 source_raw: "2024-2405.17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2405.17949"]
 digest_level: "fulltext"
+
+
 
 ---
 

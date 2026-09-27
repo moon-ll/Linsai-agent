@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2502_17958-stacking-strain-engineering-induced-altermagnetism-multipiez"
 type: "papers"
 created: "2026-09-26T15:06:05Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:16Z"
 tags: []
 related: ["MnPS3", "交变磁体"]
 source_raw: "2025-2502.17958-stacking-strain-engineering-induced-altermagnetism-multipiez.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

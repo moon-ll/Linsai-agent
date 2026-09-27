@@ -1,5 +1,6 @@
 ---
 
+
 title: "2010-1012_3863-probing-single-photon-ionization-on-the-attosecond-time-scal"
 type: "papers"
 created: "2026-08-29T17:57:56Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T12:03:51Z"
 tags: []
 related: ["RABBITT", "强场超快", "高次谐波产生"]
 source_raw: "2010-1012.3863-probing-single-photon-ionization-on-the-attosecond-time-scal.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

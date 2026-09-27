@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2509_19113-attosecond-light-skyrmion-pulses-via-high-harmonic"
 type: "papers"
 created: "2026-08-29T17:45:48Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:30Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
 related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "2602.16454", "Attosecond Light Skyrmion Pulses via High Harmonic Generation", "Edge states and quantum optical high-harmonic generation from topological insulators", "强场超快", "相位匹配", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2509.19113-attosecond-light-skyrmion-pulses-via-high-harmonic.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:58Z"
 merged_from: ["wiki/papers/2509.19113.md"]
+
 
 ---
 

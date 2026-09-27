@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2307_12306-stochastic-dimension-gradient-descent-sdgd-for-high-dimensio"
 type: "papers"
 created: "2026-09-19T04:52:39Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T04:58:06Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2024-2307.12306-stochastic-dimension-gradient-descent-sdgd-for-high-dimensio.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

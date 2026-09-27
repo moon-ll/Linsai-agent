@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i"
 type: "papers"
 created: "2026-09-27T00:43:12Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:47Z"
 tags: []
 related: ["交变磁体", "强场超快"]
 source_raw: "2026-2607.19937-symmetry-based-design-rules-for-second-harmonic-generation-i.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

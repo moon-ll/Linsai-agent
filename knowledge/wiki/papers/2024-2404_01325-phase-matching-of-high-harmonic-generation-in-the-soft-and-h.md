@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2404_01325-phase-matching-of-high-harmonic-generation-in-the-soft-and-h"
 type: "papers"
 created: "2026-08-29T14:28:54Z"
@@ -7,10 +9,15 @@ updated: "2026-08-30T04:53:54Z"
 tags: []
 related: ["三步模型", "相位匹配"]
 source_raw: "2024-2404.01325-phase-matching-of-high-harmonic-generation-in-the-soft-and-h.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1073/pnas.0903748106"]
 digest_level: "fulltext"
+
+
 
 ---
 

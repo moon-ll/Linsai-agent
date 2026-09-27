@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_30882-local-phase-space-berry-curvature-and-hall-transport-in-text"
 type: "papers"
 created: "2026-09-26T10:55:47Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T10:57:19Z"
 tags: []
 related: ["Berry曲率", "强场超快"]
 source_raw: "2026-2608.30882-local-phase-space-berry-curvature-and-hall-transport-in-text.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

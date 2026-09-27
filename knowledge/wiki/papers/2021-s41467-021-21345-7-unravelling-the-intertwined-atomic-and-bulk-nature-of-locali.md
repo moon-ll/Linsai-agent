@@ -1,4 +1,6 @@
 ---
+
+
 title: "2021-s41467-021-21345-7-unravelling-the-intertwined-atomic-and-bulk-nature-of-locali"
 type: "papers"
 created: "2026-09-27T00:27:38Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:57:59Z"
 tags: []
 related: ["固体高次谐波", "强场超快"]
 source_raw: "2021-s41467-021-21345-7-unravelling-the-intertwined-atomic-and-bulk-nature-of-locali.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41467-021-21345"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

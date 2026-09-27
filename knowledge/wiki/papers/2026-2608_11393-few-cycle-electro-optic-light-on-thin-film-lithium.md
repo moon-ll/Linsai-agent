@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2608_11393-few-cycle-electro-optic-light-on-thin-film-lithium"
 type: "papers"
 created: "2026-08-29T13:24:38Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:28Z"
 tags: ["驱动源工程", "少周期脉冲", "集成光子学"]
 related: ["Few-cycle electro-optic light on thin-film lithium niobate", "强场超快"]
 source_raw: "2026-2608.11393-few-cycle-electro-optic-light-on-thin-film-lithium.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:58Z"
 merged_from: ["wiki/papers/2608.11393.md"]
+
 
 ---
 

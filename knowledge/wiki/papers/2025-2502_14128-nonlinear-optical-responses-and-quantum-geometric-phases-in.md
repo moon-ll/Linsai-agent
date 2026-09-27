@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2025-2502_14128-nonlinear-optical-responses-and-quantum-geometric-phases-in"
 type: "papers"
 created: "2026-09-26T13:36:01Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T04:58:16Z"
 tags: []
 related: ["Berry曲率", "Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems", "RABBITT", "general-quantum-geometry-inversion-20260726", "强场超快", "高次谐波产生"]
 source_raw: "2025-2502.14128-nonlinear-optical-responses-and-quantum-geometric-phases-in.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2502.14128"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:47Z"
 merged_from: ["wiki/papers/2502.14128.md"]
+
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2407_19609-attosecond-transient-grating-spectroscopy-with-nea"
 type: "papers"
 created: "2026-08-29T17:36:56Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:24Z"
 tags: ["深度解析", "高次谐波", "阿秒科学"]
 related: ["Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe", "固体高次谐波", "瞬态吸收光谱", "高次谐波产生"]
 source_raw: "2026-2407.19609-attosecond-transient-grating-spectroscopy-with-nea.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:08Z"
 merged_from: ["wiki/papers/2407.19609.md"]
+
 
 ---
 

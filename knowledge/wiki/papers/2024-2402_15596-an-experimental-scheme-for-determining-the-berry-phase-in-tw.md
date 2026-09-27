@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2402_15596-an-experimental-scheme-for-determining-the-berry-phase-in-tw"
 type: "papers"
 created: "2026-09-27T03:41:30Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:03Z"
 tags: []
 related: ["2402.15596", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2024-2402.15596-an-experimental-scheme-for-determining-the-berry-phase-in-tw.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

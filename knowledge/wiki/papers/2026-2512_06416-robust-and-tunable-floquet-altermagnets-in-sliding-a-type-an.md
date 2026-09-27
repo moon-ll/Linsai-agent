@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2512_06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an"
 type: "papers"
 created: "2026-09-26T14:19:39Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:35Z"
 tags: []
 related: ["MnPS3", "拓扑绝缘体"]
 source_raw: "2026-2512.06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

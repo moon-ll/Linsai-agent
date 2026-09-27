@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_01880-interface-symmetry-and-electrostatic-stabilization"
 type: "papers"
 created: "2026-08-29T17:55:38Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:01Z"
 tags: []
 related: ["Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics", "强场超快"]
 source_raw: "2026-2606.01880-interface-symmetry-and-electrostatic-stabilization.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:43Z"
 merged_from: ["wiki/papers/2606.01880.md"]
+
 
 ---
 

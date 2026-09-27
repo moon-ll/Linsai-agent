@@ -1,5 +1,6 @@
 ---
 
+
 title: "2020-2002_10869-novel-beamline-for-attosecond-transient-reflection-spectrosc"
 type: "papers"
 created: "2026-08-29T11:57:02Z"
@@ -7,10 +8,13 @@ updated: "2026-08-30T04:53:53Z"
 tags: []
 related: ["FROG", "RABBITT"]
 source_raw: "2020-2002.10869-novel-beamline-for-attosecond-transient-reflection-spectrosc.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

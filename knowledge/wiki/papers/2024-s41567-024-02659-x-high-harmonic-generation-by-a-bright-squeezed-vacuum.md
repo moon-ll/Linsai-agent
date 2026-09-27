@@ -1,4 +1,6 @@
 ---
+
+
 title: "2024-s41567-024-02659-x-high-harmonic-generation-by-a-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-09-26T12:11:01Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:14Z"
 tags: []
 related: ["三步模型", "固体高次谐波", "强场超快", "量子几何反演", "高次谐波产生"]
 source_raw: "2024-s41567-024-02659-x-high-harmonic-generation-by-a-bright-squeezed-vacuum.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["s41567-024-02659"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2605_14745-quantum-monte-carlo-benchmarks-for-solids"
 type: "papers"
 created: "2026-09-27T03:46:46Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:43Z"
 tags: []
 related: ["交变磁体"]
 source_raw: "2026-2605.14745-quantum-monte-carlo-benchmarks-for-solids.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

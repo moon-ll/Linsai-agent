@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2501_17671-topological-signatures-of-the-optical-bound-on-maximal-berry"
 type: "papers"
 created: "2026-09-26T13:25:39Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:16Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2025-2501.17671-topological-signatures-of-the-optical-bound-on-maximal-berry.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2605_15385-single-spatio-temporal-mode-bright-twin-beam-source-across-t"
 type: "papers"
 created: "2026-09-25T19:55:00Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:18Z"
 tags: []
 related: ["截止定律", "相位匹配"]
 source_raw: "2025-2605.15385-single-spatio-temporal-mode-bright-twin-beam-source-across-t.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,13 +1,17 @@
 ---
 
+
 title: "2026-2608_09048-weak-measurement-in-strong-laser-field-physics"
 type: "papers"
 created: "2026-09-26T12:48:31Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2026-2608.09048-weak-measurement-in-strong-laser-field-physics.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

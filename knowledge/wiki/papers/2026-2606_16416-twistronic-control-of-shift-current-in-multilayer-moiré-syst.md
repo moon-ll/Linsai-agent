@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst"
 type: "papers"
 created: "2026-08-29T07:36:46Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:05Z"
 tags: []
 related: ["2606.16416", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2606.16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:45Z"
 merged_from: ["wiki/papers/2606.16416.md"]
+
 
 ---
 

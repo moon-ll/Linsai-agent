@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2609_04883-spin-point-group-classification-of-multipoles-for-nonrelativ"
 type: "papers"
 created: "2026-09-25T18:10:12Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:38Z"
 tags: []
 related: ["MnPS3", "交变磁体", "强场超快"]
 source_raw: "2026-2609.04883-spin-point-group-classification-of-multipoles-for-nonrelativ.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

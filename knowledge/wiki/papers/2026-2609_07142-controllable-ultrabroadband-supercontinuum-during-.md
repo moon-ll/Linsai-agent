@@ -1,4 +1,5 @@
 ---
+
 title: "双色飞秒激光丝在高气压气体中的可控超连续谱"
 type: "papers"
 created: "2026-09-16T10:50:16Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T05:00:39Z"
 tags: ["阿秒科学", "超快光学", "双色场", "光丝", "超连续谱", "气体高压"]
 related: ["分子转动波包", "双色场丝状传播", "多丝动力学", "强场超快", "强场超快光谱", "相位匹配", "阿秒脉冲整形"]
 source_raw: "2026-2609.07142-controllable-ultrabroadband-supercontinuum-during-.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 双色飞秒激光丝在高气压气体中的可控超连续谱

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2405_18024-emergent-inhomogeneity-and-non-locality-in-a-graphene-field"
 type: "papers"
 created: "2026-08-29T09:47:03Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:13Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2024-2405.18024-emergent-inhomogeneity-and-non-locality-in-a-graphene-field.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

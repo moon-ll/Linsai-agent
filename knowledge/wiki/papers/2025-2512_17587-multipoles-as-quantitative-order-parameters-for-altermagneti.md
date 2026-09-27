@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2512_17587-multipoles-as-quantitative-order-parameters-for-altermagneti"
 type: "papers"
 created: "2026-08-29T10:10:20Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:16Z"
 tags: []
 related: ["2512.17587", "Multipoles as quantitative order parameters for altermagnetic spin splitting", "general-new-idea-20260822", "交变磁体", "强场超快"]
 source_raw: "2025-2512.17587-multipoles-as-quantitative-order-parameters-for-altermagneti.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:12Z"
 merged_from: ["wiki/papers/2512.17587.md"]
+
 
 ---
 

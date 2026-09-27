@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2605_25953-berry-curvature-driven-transport-in-silicon-compatible-alter"
 type: "papers"
 created: "2026-09-27T02:35:36Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:53Z"
 tags: []
 related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
 source_raw: "2026-2605.25953-berry-curvature-driven-transport-in-silicon-compatible-alter.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:53Z"
 merged_from: ["wiki/papers/2605.25953.md"]
+
 
 ---
 

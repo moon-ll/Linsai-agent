@@ -1,4 +1,5 @@
 ---
+
 title: "Altermagnets中的体光伏效应"
 type: "papers"
 created: "2026-09-02T10:50:58Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:58:32Z"
 tags: ["交变磁体", "体光伏效应", "非线性光学", "Néel矢量", "Rashba", "d波对称"]
 related: ["Berry curvature", "Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "交变磁体", "强场超快", "强场超快光学"]
 source_raw: "2025-2412.16477-bulk-photovoltaic-effects-in-altermagnets.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Altermagnets中的体光伏效应

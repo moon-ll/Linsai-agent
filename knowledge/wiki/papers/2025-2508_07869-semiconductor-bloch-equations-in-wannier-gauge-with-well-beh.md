@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2508_07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh"
 type: "papers"
 created: "2026-09-26T13:03:54Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:24Z"
 tags: []
 related: ["量子几何反演"]
 source_raw: "2025-2508.07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2014-1411_0838-electron-and-recoil-ion-momentum-imaging-with-a-magneto-opti"
 type: "papers"
 created: "2026-08-29T15:55:05Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T12:03:52Z"
 tags: []
 related: ["COLTRIMS", "VMI", "强场超快"]
 source_raw: "2014-1411.0838-electron-and-recoil-ion-momentum-imaging-with-a-magneto-opti.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

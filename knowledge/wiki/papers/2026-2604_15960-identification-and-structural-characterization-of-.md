@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_15960-identification-and-structural-characterization-of-"
 type: "papers"
 created: "2026-08-29T18:05:13Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:50Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2604.15960-identification-and-structural-characterization-of-.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2501_03061-large-scale-finite-temperature-real-time-time-dependent-dens"
 type: "papers"
 created: "2026-08-29T07:33:05Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:32Z"
 tags: []
 related: ["2501.03061", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2025-2501.03061-large-scale-finite-temperature-real-time-time-dependent-dens.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:23Z"
 merged_from: ["wiki/papers/2501.03061.md"]
+
 
 ---
 

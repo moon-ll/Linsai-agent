@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2411_09669-layered-multiple-scattering-approach-to-hard-x-ray-photoelec"
 type: "papers"
 created: "2026-08-29T05:55:50Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:58:23Z"
 tags: []
 related: ["2411.09669", "arpes", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2024-2411.09669-layered-multiple-scattering-approach-to-hard-x-ray-photoelec.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.48550/arXiv.2411.09669"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:21Z"
 merged_from: ["wiki/papers/2411.09669.md"]
+
+
 
 ---
 

@@ -1,4 +1,6 @@
 ---
+
+
 title: "2023-doi-10-1088-1367-2630-acf4b8-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st"
 type: "papers"
 created: "2026-09-27T02:37:03Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:58:01Z"
 tags: []
 related: ["FROG", "强场超快", "阿秒条纹相机"]
 source_raw: "2023-doi-10-1088-1367-2630-acf4b8-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1088/1367-2630-acf4b8-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"]
 digest_level: "abstract"
+
+
 ---
 
 • ---
@@ -60,3 +67,20 @@ digest_level: "abstract"
 - [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CNN 快速条纹反演（卷积神经网络从 streaking 迹线端到端反演 fs/as 脉冲：kHz 速率+SNR=10 鲁棒+40% 缺失数据可用）【摘要级薄卡】
+
+**原理**：把条纹反演（非线性病态相位检索，FROG-CRAB/PROOF 迭代法慢、对初值与噪声敏感、解不唯一）改为 CNN 端到端回归：从条纹图像直接输出脉冲参数，用'物理上真实的脉冲参数化'约束反演空间（避免黑箱给出物理不可信解）。性能声明：反演速率近 kHz 量级（比迭代法快多个数量级）；SNR=10 低信噪比仍工作；输入数据缺失 40% 时反演可行（探测器坏点/部分采集失败的数据不必丢弃）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 性能指标 | 反演速率近 kHz；SNR=10 鲁棒；40% 数据缺失可用（作者声明值） | 核心要点（摘要级，网络结构/训练集未入库） |
+| 发表信息 | Brunner et al., New J. Phys. (2023), DOI: 10.1088/1367-2630/acf4b8 | 核心要点 |
+
+**适用边界**：摘要级薄卡：训练数据生成方式与泛化参数域未明（载波能量/脉宽/啁啾范围是否覆盖应用场景需验证）；'物理真实参数化'具体形式（IPL 展开？）与是否支持复杂啁啾/多脉冲未明；接近变换极限脉冲下与迭代法的精度对比未明；40% 缺失是随机还是结构化缺失（后者难得多）未明。
+**代表作**：Brunner et al., NJP 2023；关联课题 general-attosecond-streaking-20260822（快速反演+抗噪+抗缺失方法学支撑）
+*方法卡回补 2026-09-27*

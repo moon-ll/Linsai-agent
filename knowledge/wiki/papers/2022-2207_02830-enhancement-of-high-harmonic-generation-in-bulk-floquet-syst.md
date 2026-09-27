@@ -1,5 +1,6 @@
 ---
 
+
 title: "2022-2207_02830-enhancement-of-high-harmonic-generation-in-bulk-floquet-syst"
 type: "papers"
 created: "2026-09-27T03:19:45Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:57:59Z"
 tags: []
 related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2207.02830-enhancement-of-high-harmonic-generation-in-bulk-floquet-syst.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

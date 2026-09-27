@@ -1,4 +1,5 @@
 ---
+
 title: "2024-240703189-origin-of-anomalous-magnetotransport-in-kagom"
 type: "papers"
 created: "2026-09-18T04:51:37Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T04:58:14Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2024-240703189-origin-of-anomalous-magnetotransport-in-kagom.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

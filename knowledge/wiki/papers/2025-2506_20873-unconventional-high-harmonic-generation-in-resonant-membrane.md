@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2506_20873-unconventional-high-harmonic-generation-in-resonant-membrane"
 type: "papers"
 created: "2026-08-29T11:32:23Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:49Z"
 tags: []
 related: ["2506.20873", "Berry曲率", "Unconventional high-harmonic generation in resonant membrane metasurfaces", "general-new-idea-20260822", "交变磁体", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2506.20873-unconventional-high-harmonic-generation-in-resonant-membrane.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:43Z"
 merged_from: ["wiki/papers/2506.20873.md"]
+
 
 ---
 

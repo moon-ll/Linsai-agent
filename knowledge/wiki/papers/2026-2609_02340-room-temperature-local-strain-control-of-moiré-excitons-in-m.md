@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2609_02340-room-temperature-local-strain-control-of-moiré-excitons-in-m"
 type: "papers"
 created: "2026-09-25T17:53:47Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:37Z"
 tags: []
 related: ["general-mos2-20260905"]
 source_raw: "2026-2609.02340-room-temperature-local-strain-control-of-moiré-excitons-in-m.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

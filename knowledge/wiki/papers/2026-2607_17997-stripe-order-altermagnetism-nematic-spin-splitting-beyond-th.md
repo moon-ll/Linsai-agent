@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_17997-stripe-order-altermagnetism-nematic-spin-splitting-beyond-th"
 type: "papers"
 created: "2026-09-25T19:53:18Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:18Z"
 tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2026-2607.17997-stripe-order-altermagnetism-nematic-spin-splitting-beyond-th.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

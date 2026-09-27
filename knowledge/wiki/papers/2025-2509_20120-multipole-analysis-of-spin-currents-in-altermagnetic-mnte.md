@@ -1,5 +1,6 @@
 ---
 
+
 title: "MnTe交变磁自旋流的多极矩分析"
 type: "papers"
 created: "2026-08-28T12:20:58Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T04:59:03Z"
 tags: ["交变磁", "自旋流", "多极矩展开", "自旋霍尔效应", "第一性原理Kubo", "α-MnTe", "强场超快潜在体系"]
 related: ["Néel矢量动力学", "交变磁", "交变磁体", "强场自旋流驱动", "强场超快", "磁自旋霍尔角", "自旋-动量锁定", "超快磁光探测"]
 source_raw: "2025-2509.20120-multipole-analysis-of-spin-currents-in-altermagnetic-mnte.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

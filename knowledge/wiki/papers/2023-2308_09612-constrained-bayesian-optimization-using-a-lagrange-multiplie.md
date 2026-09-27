@@ -1,13 +1,17 @@
 ---
 
+
 title: "2023-2308_09612-constrained-bayesian-optimization-using-a-lagrange-multiplie"
 type: "papers"
 created: "2026-09-27T02:46:21Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2023-2308.09612-constrained-bayesian-optimization-using-a-lagrange-multiplie.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 
@@ -97,3 +101,23 @@ related: []
 
 _暂无关联概念_
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：拉格朗日乘子约束贝叶斯优化（凸包上沿实时定 λ：零额外代理模型把约束 BO 拧回标准 BO；LDMOS 器件 FOM-BV 前沿测绘示范）
+
+**原理**：把带约束优化 f(x) s.t. g(x)=0 转化为单目标 BO：目标函数改为拉格朗日函数 L(x,λ)=f(x)+λ·g(x)（−λ·BVtarget 为常数省略）；关键创新是 λ 不手动调、不额外采样，而从已仿真数据的凸包上沿实时计算——① 取 (BV, FOM) 数据上凸包点集；② 定位目标 BV 所在段（BV_j<BVtarget<BV_{j+1}）；③ λ=−Δf/Δg=−(FOM_{j+1}−FOM_j)/(BV_{j+1}−BV_j)；④ 每轮用新 λ 重算全部历史数据 y=L(x,λ)；⑤ 前两次迭代 λ=0 起步。要求约束与目标是同一次昂贵评估的标量输出（共享采样零成本）。BO 引擎：skopt+GPR（RBF 核、长度尺度 1.0）+EI 采集函数+L-BFGS（20 次迭代寻优）。示范成果：无约束 BO 200 次仿真盲区（无 BV>40 V 高 FOM 器件被采到）；约束 BO 目标 40 V 命中 FOM=270 kW/mm²、50 V 命中 207 kW/mm²；800 次'每次迭代随机换目标 BV'扫出 FOM-BV 物理极限包络（最高 299 kW/mm² @40 V，BV 可到 55 V 但 FOM 降至约 200）——'优化即测绘'范式。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| BO 配置 | skopt 开源包；GPR 代理（RBF 核，长度尺度 1.0）；EI 采集函数；L-BFGS 20 次迭代寻 EI 极值；前 10 配置随机、后 190/790 迭代（总 200/800 次仿真）；前两次迭代 λ=0 | 研究方法·方法卡（BO 引擎配置·采样预算·λ 流程） |
+| 优化参数 | 9 个 BO 输入（19 结构参数中 10 固定）：Ndrift.1 7×10¹⁶–2.5×10¹⁷ cm⁻³、Ldrift.1 250–2700 nm、Ldrift.2 0–500 nm、GP 10–99%、LJFET 0–700 nm、LFOX 750–2000 nm、Nsurface 1×10¹⁶–6×10¹⁶ cm⁻³、TFOX 50–150 nm、R 0.5–5 | 研究方法·方法卡（9 个优化参数及边界 Table I） |
+| 指标定义 | FOM=BV²/Rsp(on)；BV=max(VDS)@VGS=VBS=VSS=0（Id-Vd 扫至雪崩击穿）；Rsp(on)=Rds(on)×AREA（VGS=5 V、VDS=0.1 V；AREA=半节距×1 µm）；漏电 <10⁻¹³ A/µm（VGS=0、VDS=5 V 判据） | 研究方法·方法卡（测量序列与指标定义 式2-4） |
+| 结果数值 | 无约束最优 FOM=295 kW/mm²（BV=31 V）；约束 40 V：FOM=270 kW/mm²（BV=41 V）；50 V：FOM=207 kW/mm²（BV=50 V）；800 次前沿：最高 299 kW/mm²@40 V、30-40 V 区约 300、55 V 处约 200；40 V 区 200→800 次仍提升约 8%（难访问区） | 主要发现1-4 |
+| 最优结构演化 | BV=31 V 钻石形 LOCOS（R=3、GP=68%、沟道深 1.198 µm、Ndrift=7×10¹⁶）；40 V/50 V 长钻石形（R=2.39/2.87、GP=68%/54%、深 0.909/0.747 µm、Ndrift=1.058/1.308×10¹⁷）；击穿表面电场峰 2.5–5.0×10⁵ V/cm；BV 越高最优掺杂越低 | 主要发现5 |
+
+**适用边界**：单约束方法（多约束各有不同约束面时单 λ 处理未解决）；λ 依赖凸包数据密度（早期稀疏时估计粗糙，λ=0 起步缓解）；漏电固定非优化目标（漏电-FOM-BV 多目标权衡留给后续）；2D 仿真近似（3D 寄生效应/工艺容差未含）；前沿测绘用朴素均匀随机目标序列（主动学习可压缩预算）；数据未公开+商业 TCAD 授权依赖（可复现性受限）；应用域为 LDMOS 单一器件族。
+**代表作**：arXiv:2308.09612；Gardner 等 ICML 2014 inequality-constrained BO（对照：每约束一个代理模型）；方法论迁移目标：HHG/阿秒束线优化（损伤阈值约束）、量子几何反演前沿标定
+*方法卡回补 2026-09-27*

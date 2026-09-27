@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2025-2503_22464-driving-electrons-at-needle-tips-strongly-with-quantum-light"
 type: "papers"
 created: "2026-08-29T04:21:44Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:58:40Z"
 tags: []
 related: ["2503.22464", "Corkum", "Krausz", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "强场超快"]
 source_raw: "2025-2503.22464-driving-electrons-at-needle-tips-strongly-with-quantum-light.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1038/s41567-025-03087-1"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:32Z"
 merged_from: ["wiki/papers/2503.22464.md"]
+
+
 
 ---
 

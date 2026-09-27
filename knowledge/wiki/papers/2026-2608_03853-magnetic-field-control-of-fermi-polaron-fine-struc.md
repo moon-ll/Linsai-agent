@@ -1,5 +1,6 @@
 ---
 
+
 title: "磁场调控应变单层半导体中费米极化子精细结构与偏振——Iakovlev 2026 精读笔记"
 type: "papers"
 created: "2026-08-16T14:49:59Z"
@@ -7,11 +8,14 @@ updated: "2026-09-26T05:00:25Z"
 tags: ["费米极化子", "能谷电子学", "二维半导体", "塞曼分裂", "赝磁场", "偏振调控", "dichroism"]
 related: ["Floquet工程", "Green函数方法", "Stokes参数", "trion", "强场超快", "激子精细结构", "谷极化", "赝自旋"]
 source_raw: "2026-2608.03853-magnetic-field-control-of-fermi-polaron-fine-struc.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+
 
 ---
 

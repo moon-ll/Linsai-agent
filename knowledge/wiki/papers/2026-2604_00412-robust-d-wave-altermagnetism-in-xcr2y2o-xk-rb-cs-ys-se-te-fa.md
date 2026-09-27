@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa"
 type: "papers"
 created: "2026-09-26T21:33:59Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:41Z"
 tags: []
 related: ["arpes", "交变磁体", "强场超快"]
 source_raw: "2026-2604.00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

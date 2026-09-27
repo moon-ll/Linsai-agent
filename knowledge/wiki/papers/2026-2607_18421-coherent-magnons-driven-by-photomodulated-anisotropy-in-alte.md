@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte"
 type: "papers"
 created: "2026-08-29T06:28:25Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T05:00:18Z"
 tags: []
 related: ["2607.18421", "arpes", "general-new-idea-20260822", "pump-probe", "强场超快"]
 source_raw: "2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:53Z"
 merged_from: ["wiki/papers/2607.18421.md"]
+
 
 ---
 

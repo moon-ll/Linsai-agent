@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2607_09901-bragg-interferometry-of-moiré-superlattices-from-geometric-p"
 type: "papers"
 created: "2026-09-26T10:54:58Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T10:57:18Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2607.09901-bragg-interferometry-of-moiré-superlattices-from-geometric-p.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

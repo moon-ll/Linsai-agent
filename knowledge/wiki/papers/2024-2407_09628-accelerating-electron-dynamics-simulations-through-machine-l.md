@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2407_09628-accelerating-electron-dynamics-simulations-through-machine-l"
 type: "papers"
 created: "2026-08-29T05:45:19Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:15Z"
 tags: []
 related: ["Accelerating Electron Dynamics Simulations through Machine Learned Time Propagators", "强场超快"]
 source_raw: "2024-2407.09628-accelerating-electron-dynamics-simulations-through-machine-l.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

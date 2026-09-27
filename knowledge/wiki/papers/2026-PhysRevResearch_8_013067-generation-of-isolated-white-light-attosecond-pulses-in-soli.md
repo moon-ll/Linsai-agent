@@ -1,4 +1,5 @@
 ---
+
 title: "2026-PhysRevResearch_8_013067-generation-of-isolated-white-light-attosecond-pulses-in-soli"
 type: "papers"
 created: "2026-09-26T21:19:37Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:52Z"
 tags: []
 related: ["固体高次谐波", "强场超快", "相位匹配"]
 source_raw: "2026-PhysRevResearch.8.013067-generation-of-isolated-white-light-attosecond-pulses-in-soli.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

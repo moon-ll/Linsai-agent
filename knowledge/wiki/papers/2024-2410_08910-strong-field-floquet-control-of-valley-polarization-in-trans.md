@@ -1,5 +1,6 @@
 ---
 
+
 title: "强场Floquet调控TMD谷极化——论文精读笔记（初筛）"
 type: "papers"
 created: "2026-08-15T21:48:35Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:58:21Z"
 tags: ["Floquet工程", "谷电子学", "过渡金属硫族化合物", "强场超快", "谷极化", "阿秒物理"]
 related: ["2410.08910", "AC-Stark效应", "general-new-idea-20260822", "key-transient-quantum-phase-optical-20260726", "二维材料强场物理", "圆偏振选择定则", "强场超快", "波形控制", "瞬态量子相位调控"]
 source_raw: "2024-2410.08910-strong-field-floquet-control-of-valley-polarization-in-trans.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "mature"
 has_fulltext: true
 confidence: 0.7
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:42:17Z"
 merged_from: ["wiki/papers/2410.08910.md"]
+
 
 ---
 

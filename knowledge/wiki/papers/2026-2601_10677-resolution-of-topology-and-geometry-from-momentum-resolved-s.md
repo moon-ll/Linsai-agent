@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2601_10677-resolution-of-topology-and-geometry-from-momentum-resolved-s"
 type: "papers"
 created: "2026-09-25T20:04:16Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:32Z"
 tags: []
 related: ["2601.10677", "arpes"]
 source_raw: "2026-2601.10677-resolution-of-topology-and-geometry-from-momentum-resolved-s.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

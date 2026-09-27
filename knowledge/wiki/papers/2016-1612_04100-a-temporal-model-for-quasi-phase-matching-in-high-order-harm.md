@@ -1,5 +1,6 @@
 ---
 
+
 title: "2016-1612_04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm"
 type: "papers"
 created: "2026-08-29T16:15:09Z"
@@ -7,10 +8,13 @@ updated: "2026-08-30T04:53:53Z"
 tags: []
 related: ["相位匹配"]
 source_raw: "2016-1612.04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

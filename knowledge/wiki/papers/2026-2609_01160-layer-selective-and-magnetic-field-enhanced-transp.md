@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2609_01160-layer-selective-and-magnetic-field-enhanced-transp"
 type: "papers"
 created: "2026-09-04T10:54:31Z"
@@ -6,9 +7,12 @@ updated: "2026-09-26T05:00:36Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2609.01160-layer-selective-and-magnetic-field-enhanced-transp.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

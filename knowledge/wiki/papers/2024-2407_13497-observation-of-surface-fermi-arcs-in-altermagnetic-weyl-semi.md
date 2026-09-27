@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2407_13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi"
 type: "papers"
 created: "2026-09-26T11:36:43Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T04:58:07Z"
 tags: []
 related: ["Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb", "arpes", "general-new-idea-20260822", "交变磁体"]
 source_raw: "2024-2407.13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1021/acs.nanolett.5c00482"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:45Z"
 merged_from: ["wiki/papers/2407.13497.md"]
+
+
 
 ---
 

@@ -1,4 +1,5 @@
 ---
+
 title: "2026-2608_04875-large-nonlinear-hall-effect-in-strained-moiré-structures-hos"
 type: "papers"
 created: "2026-09-27T04:50:32Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:48Z"
 tags: []
 related: ["Berry曲率", "pump-probe", "强场超快"]
 source_raw: "2026-2608.04875-large-nonlinear-hall-effect-in-strained-moiré-structures-hos.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2309_16313-strong-field-bloch-electron-interferometry-for-band-structur"
 type: "papers"
 created: "2026-08-29T07:35:10Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:05Z"
 tags: []
 related: ["2309.16313", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "拓扑绝缘体"]
 source_raw: "2023-2309.16313-strong-field-bloch-electron-interferometry-for-band-structur.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:55Z"
 merged_from: ["wiki/papers/2309.16313.md"]
+
 
 ---
 
@@ -194,3 +198,22 @@ merged_from: ["wiki/papers/2309.16313.md"]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：强场 Bloch 电子干涉术 SFBEI 能带反演（LZSM 亚周期自参考干涉：CEP 敏感光电流反演石墨烯 γ/费米速度，两次电流反转）
+
+**原理**：Landau-Zener 隧穿作电子分束器+布洛赫电子动态相位作自参考干涉：电子带内运动与跨带隧穿构成两路径，动态相位差 φ_cv(t)=(1/ℏ)∫ε_cv(t)dt 决定导带占据概率，经 CEP 敏感光电流读出。实验：CEP 稳定 5 fs（1.9 光周期）/800 nm 脉冲、E₀ 0–5 V/nm、f_CEO=3.3 kHz 调制+双相锁相解调隔离 CEP 不敏感背景（跨阻 10⁷ V/A；误差为 33 次独立采样标准误）。核心结果：电流随场强非单调振荡——约 1.5 V/nm 第一次反转（进入强场标志）、约 3.5 V/nm 第二次反转、(4.8±0.2) V/nm 处最大 (116±2) pA。TDSE（最近邻紧束缚，a=2.46 Å、s=0.129）仅以电流绝对幅度为自由参数即定量复现两次反转与峰相对幅度；χ² 拟合得 γ=(−2.9±0.1) eV、Aeff=(6±2)×10⁻³ m、vF=(1.07±0.04) nm/fs——与红外光谱（1.02±0.01）/STM（1.070±0.006）/ARPES（1.00±0.05）独立测量一致。物理机制：K 点两侧电子经历不同 LZ 跃迁事件序列致动量不对称；场强增大使各窗口 Δφ_cv 增加约 π/4，构建性/破坏性干涉互换→电流反向（E₀=3 V/nm 时 k0=[14.1,6.6] nm⁻¹ 处导带残余布居约 28%，4 V/nm 接近全占据且两侧不平衡反转）。γ 仅变化 0.1 eV 即显著改变 ρc——干涉级灵敏度。一阶率模型直观条件：大跃迁偶极 V_cv(t)+构造性相位 Δφ_cv+φ̃=2πn（φ̃≈π Stokes 相位）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | SiC 外延单层石墨烯，5×2 µm² 条状、两端金电极 | 研究方法·样品 |
+| 激光与读出 | CEP 稳定 5 fs（1.9 光周期）、800 nm（1.55 eV）；E₀ 0–5 V/nm；f_CEO=3.3 kHz 调制；跨阻放大 10⁷ V/A+双相锁相解调；焦点 1/e² 半径 1.8 µm；误差=33 次独立采样标准误 | 研究方法·激光·电流读出 |
+| 理论模型 | 最近邻紧束缚（a=2.46 Å、s=0.129、γ 待拟合，文献 −3.03 至 −2.50 eV）；单 k 点 TDSE；一阶微扰率模型 ρc=|−(i/ℏ)∫V_cv e^{iφ_cv}dt′|²；晶粒取向+焦点高斯分布平均 | 研究方法·理论模型 |
+| 关键结果 | 电流反转：约 1.5 V/nm 与约 3.5 V/nm 两次；最大 (116±2) pA @(4.8±0.2) V/nm；γ=(−2.9±0.1) eV；Aeff=(6±2)×10⁻³ m；vF=(1.07±0.04) nm/fs；相位差序列 [0,π,0]（3 V/nm，布居 28%）→各窗口 +π/4（4 V/nm，近全占据+不平衡反转） | 主要发现1-5 |
+
+**适用边界**：仅反演单参数 γ/vF（多参数/全布里渊区色散反演未做）；几何相位/Berry 曲率贡献未挖掘（gapped 2D 材料的 Hall 电流读取为方向）；紧束缚模型在数 V/nm 强场区的适用性（玻恩-奥本海默/绝热假设）需检验；Aeff 高度依赖电极/接触几何需独立标定；一阶率模型高场下需 Dyson 高阶或 TDDFT 校验；CEP 控制与弱信号检测技术门槛高；仅石墨烯单体系（Weyl/莫尔/拓扑绝缘体/关联体系为提议）。
+**代表作**：Weitz, Heide, Hommelhoff（FAU+SLAC）arXiv:2309.16313；Higuchi Nature 550, 224 (2017)（石墨烯光电流前作）；Heide PRA 104, 023103（绝热性分类）；Freudenstein Nature 2022（阿秒时钟，可联用）；关联课题 general-order-parameter-ultrafast-readout-20260727
+*方法卡回补 2026-09-27*

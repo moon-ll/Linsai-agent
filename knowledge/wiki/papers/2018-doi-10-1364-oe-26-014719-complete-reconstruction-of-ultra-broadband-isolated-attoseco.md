@@ -1,4 +1,5 @@
 ---
+
 title: "2018-doi-10-1364-oe-26-014719-complete-reconstruction-of-ultra-broadband-isolated-attoseco"
 type: "papers"
 created: "2026-09-27T02:26:59Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:57:58Z"
 tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2018-doi-10-1364-oe-26-014719-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

@@ -1,13 +1,17 @@
 ---
 
+
 title: "2023-2301_02248-optical-control-of-slow-topological-electrons-in-moiré-syste"
 type: "papers"
 created: "2026-08-29T10:49:21Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2023-2301.02248-optical-control-of-slow-topological-electrons-in-moiré-syste.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

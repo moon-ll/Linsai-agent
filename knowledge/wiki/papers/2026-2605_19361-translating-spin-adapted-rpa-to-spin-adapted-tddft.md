@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2605_19361-translating-spin-adapted-rpa-to-spin-adapted-tddft"
 type: "papers"
 created: "2026-09-27T00:07:24Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:44Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2026-2605.19361-translating-spin-adapted-rpa-to-spin-adapted-tddft.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2025-2509_19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m"
 type: "papers"
 created: "2026-09-25T21:03:54Z"
@@ -7,10 +9,15 @@ updated: "2026-09-26T04:59:03Z"
 tags: []
 related: ["高次谐波产生"]
 source_raw: "2025-2509.19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["Nat.Phys"]
 digest_level: "fulltext"
+
+
 
 ---
 

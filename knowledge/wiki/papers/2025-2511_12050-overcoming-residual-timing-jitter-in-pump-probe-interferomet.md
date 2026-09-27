@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2025-2511_12050-overcoming-residual-timing-jitter-in-pump-probe-interferomet"
 type: "papers"
 created: "2026-09-26T21:31:37Z"
@@ -7,10 +9,15 @@ updated: "2026-09-27T04:58:29Z"
 tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2025-2511.12050-overcoming-residual-timing-jitter-in-pump-probe-interferomet.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.7910/DVN/VQANT5"]
 digest_level: "fulltext"
+
+
 
 ---
 

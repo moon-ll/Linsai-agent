@@ -1,4 +1,5 @@
 ---
+
 title: "2020-PhysRevApplied_13_034043-metrology-of-time-domain-soft-x-ray-attosecond-pulses-and-re"
 type: "papers"
 created: "2026-09-27T02:14:32Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:57:58Z"
 tags: []
 related: ["FROG", "强场超快", "阿秒条纹相机"]
 source_raw: "2020-PhysRevApplied.13.034043-metrology-of-time-domain-soft-x-ray-attosecond-pulses-and-re.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

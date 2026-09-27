@@ -1,4 +1,6 @@
 ---
+
+
 title: "2016-doi-10-1088-1367-2630-18-7-073009-volkov-transform-generalized-projection-algorithm-for-attose"
 type: "papers"
 created: "2026-09-27T02:37:42Z"
@@ -6,9 +8,14 @@ updated: "2026-09-27T04:57:58Z"
 tags: []
 related: ["FROG", "强场超快", "阿秒条纹相机"]
 source_raw: "2016-doi-10-1088-1367-2630-18-7-073009-volkov-transform-generalized-projection-algorithm-for-attose.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+aliases: ["10.1088/1367-2630/18/7/073009"]
 digest_level: "abstract"
+
+
 ---
 
 • ---

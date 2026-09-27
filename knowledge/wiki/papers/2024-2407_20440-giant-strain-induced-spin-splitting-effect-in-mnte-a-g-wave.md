@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2407_20440-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave"
 type: "papers"
 created: "2026-09-26T12:30:33Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:07Z"
 tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2024-2407.20440-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

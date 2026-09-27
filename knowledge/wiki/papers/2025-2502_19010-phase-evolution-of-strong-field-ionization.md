@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2025-2502_19010-phase-evolution-of-strong-field-ionization"
 type: "papers"
 created: "2026-08-29T11:38:03Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:58:36Z"
 tags: []
 related: ["2502.19010", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱"]
 source_raw: "2025-2502.19010-phase-evolution-of-strong-field-ionization.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1103/PhysRevResearch.7.L022074"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:28Z"
 merged_from: ["wiki/papers/2502.19010.md"]
+
+
 
 ---
 

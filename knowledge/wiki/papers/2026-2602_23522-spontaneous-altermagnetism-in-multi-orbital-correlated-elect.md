@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2602_23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect"
 type: "papers"
 created: "2026-09-26T11:29:35Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:38Z"
 tags: []
 related: ["arpes", "强场超快"]
 source_raw: "2026-2602.23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

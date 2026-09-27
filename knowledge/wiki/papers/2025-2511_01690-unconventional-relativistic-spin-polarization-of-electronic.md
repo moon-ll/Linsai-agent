@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2511_01690-unconventional-relativistic-spin-polarization-of-electronic"
 type: "papers"
 created: "2026-09-25T19:22:02Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:59:09Z"
 tags: []
 related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2511.01690-unconventional-relativistic-spin-polarization-of-electronic.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

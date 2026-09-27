@@ -1,4 +1,5 @@
 ---
+
 title: "2024-2309_XXXXX-fast-phase-retrieval-for-broadband-attosecond-pulse-characte"
 type: "papers"
 created: "2026-09-27T01:05:10Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:02Z"
 tags: []
 related: ["强场超快", "阿秒条纹相机"]
 source_raw: "2024-2309.XXXXX-fast-phase-retrieval-for-broadband-attosecond-pulse-characte.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

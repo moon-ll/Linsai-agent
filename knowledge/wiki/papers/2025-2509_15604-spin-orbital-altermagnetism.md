@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2509_15604-spin-orbital-altermagnetism"
 type: "papers"
 created: "2026-09-26T12:57:34Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:26Z"
 tags: []
 related: ["2410.23513", "2503.10797", "MnPS3", "Spin-Orbital Altermagnetism", "arpes", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822", "交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.15604-spin-orbital-altermagnetism.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:52Z"
 merged_from: ["wiki/papers/2509.15604.md"]
+
 
 ---
 

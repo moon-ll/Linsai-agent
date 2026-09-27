@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2511_08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in"
 type: "papers"
 created: "2026-09-27T02:33:43Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T12:17:50Z"
 tags: []
 related: ["Berry曲率", "general-mos2-20260905"]
 source_raw: "2025-2511.08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:50Z"
 merged_from: ["wiki/papers/2511.08148.md"]
+
 
 ---
 

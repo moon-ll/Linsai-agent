@@ -1,5 +1,6 @@
 ---
 
+
 title: "A Purely Magnetic Route to High-Harmonic Spin Pumping"
 type: "papers"
 created: "2026-08-28T10:32:40Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T04:59:34Z"
 tags: ["papers", "高次谐波", "spin-pumping", "ultrafast-magnetism", "strong-field-optics", "nonlinear-spin-response"]
 related: ["2601.20777", "arpes", "general-order-parameter-ultrafast-readout-20260727", "一般序参量超快读出", "交变磁体", "强场超快", "强场驱动磁化动力学", "自旋泵浦", "超快磁光", "高次谐波产生"]
 source_raw: "2026-2601.20777-a-purely-magnetic-route-to-high-harmonic-spin-pumping.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.65
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:16Z"
 merged_from: ["wiki/papers/2601.20777.md"]
+
 
 ---
 

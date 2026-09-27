@@ -1,4 +1,5 @@
 ---
+
 title: "2023-nanoph-2022-0595-high-harmonic-generation-from-artificially-stacked-2d-crysta"
 type: "papers"
 created: "2026-09-27T02:21:25Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:02Z"
 tags: []
 related: ["固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2023-nanoph-2022-0595-high-harmonic-generation-from-artificially-stacked-2d-crysta.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

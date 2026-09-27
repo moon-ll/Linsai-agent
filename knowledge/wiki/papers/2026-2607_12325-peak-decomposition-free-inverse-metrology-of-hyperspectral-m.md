@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_12325-peak-decomposition-free-inverse-metrology-of-hyperspectral-m"
 type: "papers"
 created: "2026-09-25T18:47:32Z"
@@ -7,12 +8,15 @@ updated: "2026-09-27T04:58:47Z"
 tags: []
 related: ["Peak-Decomposition-Free Inverse Metrology of Hyperspectral Moiré Photoluminescence", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2607.12325-peak-decomposition-free-inverse-metrology-of-hyperspectral-m.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:58Z"
 merged_from: ["wiki/papers/2607.12325.md"]
+
 
 ---
 

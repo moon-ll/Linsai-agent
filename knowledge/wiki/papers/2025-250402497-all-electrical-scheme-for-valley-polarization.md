@@ -1,4 +1,5 @@
 ---
+
 title: "石墨烯谷极化的全电学方案——精读笔记"
 type: "papers"
 created: "2026-09-23T04:50:56Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:58:40Z"
 tags: ["石墨烯", "能谷电子学", "谷极化", "量子输运", "电极几何", "动量匹配"]
 related: ["Landauer-Büttiker 输运", "强场超快", "强场超快光学（潜在扩展）", "法布里-珀罗振荡", "谷间散射"]
 source_raw: "2025-250402497-all-electrical-scheme-for-valley-polarization.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # 石墨烯谷极化的全电学方案——精读笔记

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2606_05093-exchange-mediated-exciton-splitting-and-linear-dic"
 type: "papers"
 created: "2026-08-29T17:44:49Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T05:00:02Z"
 tags: []
 related: ["pump-probe", "强场超快"]
 source_raw: "2026-2606.05093-exchange-mediated-exciton-splitting-and-linear-dic.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

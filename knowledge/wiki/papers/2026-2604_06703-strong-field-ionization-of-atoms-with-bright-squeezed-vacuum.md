@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-08-29T03:04:17Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:46Z"
 tags: []
 related: ["2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids", "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s", "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter", "2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2408.07577", "2502.11803", "2503.08052", "2509.20876", "2511.18362", "2604.06703", "COLTRIMS", "FROG", "general-bsv-driven-hhg-quantum-20260726", "激发态原子HHG后压缩态光的产生", "相位匹配", "论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:27Z"
 merged_from: ["wiki/papers/2604.06703.md"]
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2412_04934-rational-control-of-magnonic-and-electronic-band-splittings"
 type: "papers"
 created: "2026-09-26T22:48:10Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:10Z"
 tags: []
 related: ["MnPS3", "交变磁体", "强场超快"]
 source_raw: "2024-2412.04934-rational-control-of-magnonic-and-electronic-band-splittings.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

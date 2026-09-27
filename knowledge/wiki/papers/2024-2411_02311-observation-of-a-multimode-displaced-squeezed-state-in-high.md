@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2411_02311-observation-of-a-multimode-displaced-squeezed-state-in-high"
 type: "papers"
 created: "2026-08-29T06:48:38Z"
@@ -7,10 +8,13 @@ updated: "2026-08-29T10:53:37Z"
 tags: []
 related: ["高次谐波产生"]
 source_raw: "2024-2411.02311-observation-of-a-multimode-displaced-squeezed-state-in-high.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

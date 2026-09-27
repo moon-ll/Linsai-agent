@@ -1,13 +1,17 @@
 ---
 
+
 title: "2026-2405_00927-high-repetition-rate-ultrafast-electron-diffractio"
 type: "papers"
 created: "2026-08-29T17:38:44Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2026-2405.00927-high-repetition-rate-ultrafast-electron-diffractio.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

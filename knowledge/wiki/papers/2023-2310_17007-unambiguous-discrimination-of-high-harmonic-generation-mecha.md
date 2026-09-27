@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha"
 type: "papers"
 created: "2026-08-29T08:54:19Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:58:05Z"
 tags: []
 related: ["2310.17007", "Berry曲率", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2310.17007-unambiguous-discrimination-of-high-harmonic-generation-mecha.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:56Z"
 merged_from: ["wiki/papers/2310.17007.md"]
+
 
 ---
 

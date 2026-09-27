@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2603_28409-exciton-polariton-polariton-interactions-in-transition-metal"
 type: "papers"
 created: "2026-09-26T12:28:04Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:40Z"
 tags: []
 related: ["交变磁体", "高次谐波产生"]
 source_raw: "2026-2603.28409-exciton-polariton-polariton-interactions-in-transition-metal.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

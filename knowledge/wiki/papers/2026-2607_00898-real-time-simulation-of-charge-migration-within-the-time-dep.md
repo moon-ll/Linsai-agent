@@ -1,13 +1,17 @@
 ---
 
+
 title: "2026-2607_00898-real-time-simulation-of-charge-migration-within-the-time-dep"
 type: "papers"
 created: "2026-09-27T03:40:12Z"
 growth_stage: "seedling"
 has_fulltext: true
 source_raw: "2026-2607.00898-real-time-simulation-of-charge-migration-within-the-time-dep.md"
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
 related: []
+
 
 ---
 

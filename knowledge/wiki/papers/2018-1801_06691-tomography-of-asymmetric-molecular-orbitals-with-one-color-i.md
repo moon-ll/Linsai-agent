@@ -1,5 +1,6 @@
 ---
 
+
 title: "2018-1801_06691-tomography-of-asymmetric-molecular-orbitals-with-one-color-i"
 type: "papers"
 created: "2026-08-29T18:17:33Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:57:55Z"
 tags: []
 related: ["三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2018-1801.06691-tomography-of-asymmetric-molecular-orbitals-with-one-color-i.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

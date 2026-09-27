@@ -1,4 +1,5 @@
 ---
+
 title: "Attosecond control of solid-state high harmonic generation using ω-3ω fields"
 type: "papers"
 created: "2026-09-12T10:52:52Z"
@@ -6,11 +7,14 @@ updated: "2026-09-26T04:58:05Z"
 tags: ["固体HHG", "ω-3ω波形控制", "阿秒计量学", "双色场", "晶体硅", "RABBITT", "深紫外-deepxiv"]
 related: ["RABBITT", "双色场亚周期控制", "固体高次谐波", "强场超快", "波形控制", "电子隧穿定时", "谐波发射延迟", "载流子布居动力学"]
 source_raw: "2023-231007254-attosecond-control-of-solid-state-high-harmon.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+
 ---
 
 # Attosecond control of solid-state high harmonic generation using ω-3ω fields
@@ -69,3 +73,19 @@ review_status: "pending"
 - [[谐波发射延迟]]
 - [[载流子布居动力学]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：ω-3ω 双色场阿秒控制固体 HHG（晶体硅：产率最优与布居最优错相约 π/2 + 发射延迟数百 as 可调三联诊断）【摘要级薄卡】
+
+**原理**：把气体 HHG 成熟的 ω-2ω/ω-3ω 亚周期波形剪裁系统化搬到固体（晶体硅）：中红外基频与三倍频相干合成驱动，在每个基频半周期内以阿秒精度控制电子隧穿到导带的时间。三联诊断：同时监测谐波幅度调制、发射延迟（类 RABBITT 相位分辨思路）与激发电子布居随 ω-3ω 相对相位的依赖。核心物理发现：HHG 最大产率所需相位与载流子布居最大对应相位相差约 π/2——谐波发射与单纯载流子激发不在同一时间窗口，可在相位空间分别寻址；谐波光子发射延迟达数百阿秒量级，随双色场时间延迟与场强比系统标度（场强比是相位之外的第二可调维度，构成二维控制平面）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心相位关系 | 产率最优相位与布居最优相位错开约 π/2；发射延迟数百 as 量级、随双色延迟与场强比标度 | 核心要点（摘要级，具体激光/材料参数未入库） |
+
+**适用边界**：摘要级薄卡：π/2 错相的微观起源未明（interband/intraband 相对相位差、Berry 连接或晶体对称性贡献待分辨）；无 SFA/SBE 对比计算（π/2 错相停留现象学层面）；延迟标度律对材料参数（带隙/有效质量/矩阵元）敏感性未知（若敏感可反向做能带反演）；TMD/莫尔扩展面临多能谷解耦/激子修正/谷选择定则问题；'固体阿秒时钟'需重复性/绝对定标/跨实验室比对。
+**代表作**：Ghazaryan/Tekman 等，arXiv:2310.07254 (2023)；关联 RABBITT/双色场波形控制方向
+*方法卡回补 2026-09-27*

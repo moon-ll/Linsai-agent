@@ -1,5 +1,6 @@
 ---
 
+
 title: "2023-2311_18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys"
 type: "papers"
 created: "2026-08-29T11:01:54Z"
@@ -7,10 +8,13 @@ updated: "2026-09-26T04:58:05Z"
 tags: []
 related: ["高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 
@@ -94,3 +98,22 @@ digest_level: "fulltext"
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体 HHG 自旋-轨道角动量产生（多尺度动力学对称性：紧聚焦 GaSe 中 J_m=mJ₁+nQ 守恒 + SLM 层析识别 OAM 模式 l=0,±2,4,6,8,10）
+
+**原理**：把动力学对称性（DS）框架扩展到多尺度空间结构（自旋+轨道角动量）并在固体中实验验证：总角动量守恒 J_m=mJ₁+nQ（J_m=l_m+s_m，n=3 为 GaSe 三重旋转对称性）在强场非微扰区依然成立——打破'自旋与轨道角动量在固体中独立守恒'的旧认知。关键技术：紧聚焦配置（f=6 mm 非球面镜、外发散角 402 mrad）使光束大角度斜入射激发强 SOI（对照：松聚焦 12.7 mrad 仅 RCP 四阶/LCP 五阶、SOI 被抑制）；自旋-轨道层析——SLM 对谐波施加方位相位 exp(iΔlφ)，透镜傅里叶变换成像，Δl=−l_m 时中心亮斑出现识别各阶 OAM 成分；圆偏振分辨（消色差 QWP+线栅偏振器）；Laguerre-Gaussian 二维拟合验证六重空间结构源于间隔 6 的 OAM 模式干涉。结果：紧聚焦下二至六阶谐波含多 OAM 模式——四阶 RCP l=0,6、四阶 LCP l=2,8、五阶 RCP l=−2,4,10（均为偶数，符合 l_m=ml₁+2Q′）；0.1 µJ（0.15 TW/cm²）极端非线性区全阶偏离微扰幂律；晶体旋转带动谐波空间结构旋转（宏观响应-微观相互作用经晶体对称性联系）；负 OAM 成分（如 (3;−1,−2)）证明谐波产生与 SOI 的级联转换（带隙以上非微扰谐波亦然）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料与驱动 | GaSe 晶体 2 mm 厚、Eg=2.2 eV、面内三重旋转 n=3、强单轴各向异性（n_e=2.41/n_o=2.74 @0.51 eV）；0.51 eV（约 2.4 µm）、80 fs（傅里叶极限）、3 kHz（BBO OPA/TOPAS-prime+Ti:sa） | 研究方法·材料体系·驱动光源 |
+| 聚焦几何 | 紧聚焦：f=6 mm 非球面镜、外发散角 402 mrad（激 SOI）；对照松聚焦 12.7 mrad；脉冲能量 0.1 µJ 对应聚焦强度 0.15 TW/cm²（非微扰区） | 研究方法·关键技术1/主要发现3 |
+| OAM 层析 | SLM-200（Santec）施加 exp(iΔlφ)+透镜傅里叶成像，Δl=−l_m 中心亮斑判据；圆偏振分辨消色差 QWP+线栅偏振器；Laguerre-Gaussian 2D 拟合（六重结构=间隔 6 的 OAM 干涉） | 研究方法·关键技术2-4 |
+| OAM 模式表 | 四阶 RCP：l=0,6；四阶 LCP：l=2,8；五阶 RCP：l=−2,4,10；全部 l_m 偶数（l_m=ml₁+2Q′，l₁=0）；守恒律 J_m=mJ₁+nQ（n=3） | 主要发现2·OAM 模式识别 |
+
+**适用边界**：仅 GaSe n=3 单一晶体对称性（n=4/6 点群的 OAM 选择定则未系统研究）；DS 算符仅考虑基频-晶体相互作用（级联/传播效应的完整理论待发展）；负 OAM 级联过程的定量机制未解析；红外驱动（谐波在可见区）——EUV 延伸与拓扑材料自旋-轨道探测为方向；Rashba/莫尔体系应用为展望；多体效应（隧穿/带间加速/自相位调制/再吸收）未纳入 DS 理论。
+**代表作**：Kohei Nagai et al., arXiv:2311.18500 (2023)；动力学对称性框架（HHG 偏振选择定则/分子对称性传感脉络）；关联 Rashba/莫尔圆二色 HHG 读出方向
+*方法卡回补 2026-09-27*

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2607_10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p"
 type: "papers"
 created: "2026-09-26T20:44:31Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:47Z"
 tags: []
 related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2607.10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

@@ -1,4 +1,5 @@
 ---
+
 title: "2024-S2950-6360_24_00007-0-high-yield-fabrication-of-bubble-free-magic-angle-twisted-bi"
 type: "papers"
 created: "2026-09-27T04:52:49Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:12Z"
 tags: []
 related: ["强场超快"]
 source_raw: "2024-S2950-6360(24)00007-0-high-yield-fabrication-of-bubble-free-magic-angle-twisted-bi.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

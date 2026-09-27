@@ -1,5 +1,6 @@
 ---
 
+
 title: "2026-2604_06051-disentangling-high-harmonic-generation-from-surfac"
 type: "papers"
 created: "2026-08-29T16:07:48Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:46Z"
 tags: []
 related: ["2602.16454", "2604.06051", "Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator", "Edge states and quantum optical high-harmonic generation from topological insulators", "MnPS3", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2604.06051-disentangling-high-harmonic-generation-from-surfac.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:27Z"
 merged_from: ["wiki/papers/2604.06051.md"]
+
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 
+
 title: "2024-2409_12526-cof3-a-g-wave-altermagnet"
 type: "papers"
 created: "2026-09-26T23:35:52Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:58:08Z"
 tags: []
 related: ["交变磁体"]
 source_raw: "2024-2409.12526-cof3-a-g-wave-altermagnet.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

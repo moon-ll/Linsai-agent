@@ -1,5 +1,6 @@
 ---
 
+
 title: "2021-2408_09364-high-order-harmonic-generation-from-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-27T03:39:13Z"
@@ -7,10 +8,13 @@ updated: "2026-09-27T04:57:59Z"
 tags: []
 related: ["2408.09364", "三步模型"]
 source_raw: "2021-2408.09364-high-order-harmonic-generation-from-twisted-bilayer-graphene.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
+
 
 ---
 

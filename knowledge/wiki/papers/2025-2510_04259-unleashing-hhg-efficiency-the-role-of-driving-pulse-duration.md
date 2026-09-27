@@ -1,5 +1,6 @@
 ---
 
+
 title: "2025-2510_04259-unleashing-hhg-efficiency-the-role-of-driving-pulse-duration"
 type: "papers"
 created: "2026-08-29T11:33:15Z"
@@ -7,12 +8,15 @@ updated: "2026-09-26T04:59:05Z"
 tags: []
 related: ["2510.04259", "general-new-idea-20260822", "交变磁体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.04259-unleashing-hhg-efficiency-the-role-of-driving-pulse-duration.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:01Z"
 merged_from: ["wiki/papers/2510.04259.md"]
+
 
 ---
 

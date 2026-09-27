@@ -1,4 +1,5 @@
 ---
+
 title: "2024-doi-10-1103-physrevresearch-6-033079-generation-of-squeezed-high-order-harmonics"
 type: "papers"
 created: "2026-09-26T21:46:27Z"
@@ -6,9 +7,12 @@ updated: "2026-09-27T04:58:13Z"
 tags: []
 related: ["三步模型", "强场超快", "相位匹配"]
 source_raw: "2024-doi-10-1103-physrevresearch-6-033079-generation-of-squeezed-high-order-harmonics.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+
 ---
 
 • ---

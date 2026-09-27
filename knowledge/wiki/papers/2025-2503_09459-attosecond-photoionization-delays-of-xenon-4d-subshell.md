@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2025-2503_09459-attosecond-photoionization-delays-of-xenon-4d-subshell"
 type: "papers"
 created: "2026-09-25T18:20:50Z"
@@ -7,12 +9,17 @@ updated: "2026-09-27T04:58:17Z"
 tags: []
 related: ["Attosecond Photoionization Delays of Xenon 4d Subshell", "FROG", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
 source_raw: "2025-2503.09459-attosecond-photoionization-delays-of-xenon-4d-subshell.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1103/b74j-xxv2"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:48Z"
 merged_from: ["wiki/papers/2503.09459.md"]
+
+
 
 ---
 

@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2024-2405_15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T13:06:38Z"
@@ -7,12 +9,17 @@ updated: "2026-09-26T04:58:12Z"
 tags: []
 related: ["2405.15022", "Lewenstein模型", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2405.15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["10.1103/PRXQuantum.5.040319"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:05Z"
 merged_from: ["wiki/papers/2405.15022.md"]
+
+
 
 ---
 

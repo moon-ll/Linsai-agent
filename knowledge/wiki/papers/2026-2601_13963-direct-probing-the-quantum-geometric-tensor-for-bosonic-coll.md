@@ -1,5 +1,7 @@
 ---
 
+
+
 title: "2026-2601_13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll"
 type: "papers"
 created: "2026-09-26T14:37:47Z"
@@ -7,10 +9,15 @@ updated: "2026-09-27T04:58:36Z"
 tags: []
 related: ["2601.10677", "arpes", "交变磁体", "量子几何反演"]
 source_raw: "2026-2601.13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "seedling"
 has_fulltext: true
 confidence: 0.5
+aliases: ["NaturePhysics"]
 digest_level: "fulltext"
+
+
 
 ---
 

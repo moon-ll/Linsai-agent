@@ -1,5 +1,6 @@
 ---
 
+
 title: "Moiré-Enhanced Plasmonics in Non-Hermitian Twisted Bilayer Graphene"
 type: "papers"
 created: "2026-08-28T10:55:38Z"
@@ -7,6 +8,8 @@ updated: "2026-09-26T05:00:06Z"
 tags: ["莫尔超晶格", "非厄米物理", "石墨烯等离激元", "扭曲双层石墨烯", "强场超快", "deepxiv-论文库"]
 related: ["2606.21186", "PT对称破缺", "general-moire-strong-field-probe-20260726", "pump-probe", "强场驱动莫尔系统", "石墨烯等离激元增强", "莫尔平带", "非厄米光子学"]
 source_raw: "2026-2606.21186-moiré-enhanced-plasmonics-in-non-hermitian-twisted-bilayer-g.md"
+auto_grown: true
+review_status: "pending"
 growth_stage: "growing"
 has_fulltext: true
 confidence: 0.6
@@ -14,6 +17,7 @@ auto_grown: true
 review_status: "pending"
 updated_at: "2026-09-25T15:43:46Z"
 merged_from: ["wiki/papers/2606.21186.md"]
+
 
 ---
 
