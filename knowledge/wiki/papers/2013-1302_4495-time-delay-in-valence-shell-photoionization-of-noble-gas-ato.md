@@ -78,3 +78,23 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非相对论 RPAE 系统计算：稀有气体（Ne/Ar/Kr/Xe）价壳层光电离 Wigner 时间延迟从阈值到 200 eV（Kheifets）
+
+**原理**：两步计算：① 独立电子 HF——自洽束缚态+冻结核连续轨道，群延迟 τ_W=dδ_l/dE（散射相位能量导数，k⁻¹dδ_l/dk×24.2 换算 as）；② RPAE 关联——约化偶极矩阵元代入积分方程组同时计入时间正向/反向过程（保证规范不变性），矩阵元获得附加复相位 arg⟨El∥D∥n_il_i⟩，延迟 τ=Im[f′(E)/f(E)]（f 为前向光电离振幅）。系统结论：Cooper minimum 处振幅节点致相位跳 π → 数百 as 延迟（Ar 3s→Ep 上跳 π、3p→Ed 下跳 −π）；RPA 反转 HF 的 3p/3s 相对延迟符号；Xe 5s ~300 as 大延迟、4d 巨共振→Cooper minimum 的陡峭 π 跳变。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Ne 2p/2s | 106 eV 处 Δτ_W=8.4 as；+Δτ_CLC=3.5 as → Δτ_s=11.9 as（实验 21±5 as 的一半，争议未解）；np 量子缺陷 μ₁=0.88 | 主要发现·Ne 2s 与 2p |
+| Ar 3s/3p（SB22–26） | τ_3s−τ_3p：HF=3/−36/−38 as；RPA=76/53/215 as；MCHF=45/10/−5 as；实验=70/−30/50 as（±50 as）——RPA 完全反转 HF 符号 | 主要发现·Ar 3s 与 3p |
+| Kr/Xe 特征 | Kr 4s 壳间关联延迟峰 ~300 as；Xe 5s <30 eV 近 300 as、4d 巨共振→Cooper minimum（~180 eV）强正→大幅负延迟；实验阈 ε_5p=12.13/ε_5s=23.40/ε_4d=67.50 eV | 主要发现·Kr/Xe 壳层 |
+| Breit-Wigner 估计 | Ar CM 宽 ~0.5 a.u. → 延迟 ~100 as（与数值同量级） | 主要发现·末段 |
+| 计算网格 | 动量网格步长 0.05 a.u.；能量至 200 eV；1 a.u. 时间≈24.2 as | 研究方法 |
+
+**适用边界**：RPA 仅含成对电子-空穴虚激发（双空穴-单电子混合用实验电离势 phenomenological 替代；MCHF close-coupling/R-matrix 更可靠但未做）；非相对论（Kr/Xe 的 Dirac-RPAE 待发展）；Ne 2p/2s 理论仍只有实验值一半（系统误差或 streaking 模拟精度未澄清）；自电离窄共振分辨不开；双电子过程（shake-up/双电离）排除在 scope 外。
+**代表作**：Kheifets arXiv:1302.4495；Schultze 2010 / Klünder 2012 / Guénot（实验）；Sodemann & Fu（对照）
+*方法卡回补 2026-09-27*

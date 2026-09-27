@@ -2,9 +2,9 @@
 title: "2014-1411_0838-electron-and-recoil-ion-momentum-imaging-with-a-magneto-opti"
 type: "papers"
 created: "2026-08-29T15:55:05Z"
-updated: "2026-09-26T04:57:54Z"
+updated: "2026-09-27T12:03:52Z"
 tags: []
-related: ["COLTRIMS", "强场超快"]
+related: ["COLTRIMS", "VMI", "强场超快"]
 source_raw: "2014-1411.0838-electron-and-recoil-ion-momentum-imaging-with-a-magneto-opti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,9 +89,31 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MOTReMi：磁光阱+反应显微镜符合成像（⁷Li 2 mK 靶、2.5D MOT duty cycle 50%、磁场 100 μs 切换）
+
+**原理**：MOT 与全功能反应显微镜（ReMi，84 环形电极+Wiley-McLaren 配置+MCP/延迟线）首次符合运行：⁷Li 冷却（D2 线 671 nm，cooler/repumper 双频各 7–10 mW）+2D MOT 装载（距 510 mm，8 G/mm 梯度）；MOT 线圈 MOSFET 100 μs 快速切换（30 A/20 V）+补偿线圈降杂散场两个量级；2.5D MOT（σ⁻–σ⁻ 同偏振轻微非共轴涡旋力）在 ReMi 均匀磁场（B₀≤12 G，变化 <0.5%）内维持靶，duty cycle 从 <0.1% 提升至 ~50%。靶温度 ~2 mK，近 4π 电子-反冲离子符合探测，⁷Li 光学泵浦至 2²P₃/₂ 近 100% 极化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 靶 | ⁷Li；D2 线 λ=671 nm；基态超精细分裂 803 MHz/激发态 ~18 MHz；光栅稳频二极管（~1 MHz 线宽）+TA 放大 400 mW；Oven 670 K | 研究方法·靶制备体系 |
+| 2D MOT 装载 | Tiecke 设计；距主 MOT ~510 mm；反亥姆霍兹 4 匝×2、50 A、8 G/mm；push beam ~1 mW/3 mm | 研究方法·2D MOT 装载系统 |
+| ReMi | 84 环形电极+两端盖（860 mm）；中心电极内径 100 mm；MCP 80 mm+延迟线（行程 50 mm/20 mm·s⁻¹）；亥姆霍兹导引线圈 r=85 cm/D=90 cm、B₀≤12 G（变化 <0.5%） | 研究方法·反应显微镜设计 |
+| MOT 线圈 | 15 匝、φ122 mm、间距 68 mm、电感 ~70 μH；MOSFET IFRB3077 切换 30 A/~20 V/~100 μs；补偿线圈 φ140 mm/间距 120 mm/6 匝 | 研究方法·MOT 线圈与磁场快速切换 |
+| 性能 | 靶温度 ~2 mK；2.5D MOT duty cycle ~50%（标准 σ⁺–σ⁻ <0.1%）；磁场衰减至 <0.1% 耗时 <1 ms；电子轨迹 250 μs 后仅微小变化 | 主要发现 |
+
+**适用边界**：全文截断（动量分辨率 a.u. 数值/符合计数率/绝对靶密度/电离产额等定量指标缺失）；2.5D MOT 对光束对准/偏振/失谐/强度/磁场多自由度耦合敏感（系统优化未做，机器学习闭环为建议）；残余磁场长期漂移对近阈值电子影响待表征；仅演示 ⁷Li（多电子/分子/单原子光镊推广开放）；与飞秒/阿秒脉冲耦合（切换时钟同步/空间重叠/时间戳）未解决。
+**代表作**：arXiv:1411.0838（Heidelberg MOTReMi）；Tiecke et al.（2D MOT 设计）；Kruit & Read（VMI 前身）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[COLTRIMS]]
+- [[VMI]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -147,3 +147,22 @@ digest_level: "fulltext"
 - [[三步模型]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：对准分子 + 椭圆度双旋钮近阈 HHG 谱学（CTMC 含 Coulomb 势）：long/short 轨迹物理起源判别（N₂/O₂）
+
+**原理**：泵浦（同源 800 nm 一部分，~10¹³ W/cm²）在 N₂/O₂ 射流中产生转动波包，探针椭圆度 ε 旋转 QWP 控制（总光强 |F|² 恒定，F(t)=F₀cos ωt x̂+iεF₀sin ωt ŷ）；光栅柱面几何+射流位置优化实现 short/long 轨迹光谱-空间区分。CTMC 平等处理激光势 V_F 与 Coulomb 势 V_C（N 点离散相空间+Wigner 分布初始条件），揭示：long trajectories=标准三步（隧穿-加速-复合，above-threshold 延续）；short trajectories 在 below-threshold 区对应多光子激发途径而非隧穿（修正电离条件后 CTMC 复现）。O₂ 中 H9/H11 随 ε 增强至 9.8±0.7 倍（ε~0.2，多光子中间共振+对准角选择对称性）；N₂ H11 short/long revival 对比度反转（0.35 vs 0.10）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| HHG 驱动 | 800 nm、30 fs、1 kHz；~1.5×10¹⁴ W/cm² 聚焦气体射流；1200 mm⁻¹ 光栅+MCP 成像 | 研究方法·实验装置 |
+| O₂ 异常增强 | 0° 对准：H9 增强 9.8±0.7 倍（ε~0.2）、H11 1.5±0.1 倍（ε~0.15）；90° 对准仅 H9（2.7±0.2 倍）；强度 1.6→1.8×10¹⁴ W/cm² 出现 H13（0°）/H11（90°）异常 | 主要发现·Short trajectories 异常行为 |
+| N₂ revival 反转 | H11 short trajectory 对比度 0.35±0.04 vs long 0.10±0.03（多光子共振增强诱导对准最大值位置改变） | 主要发现·N₂ vs O₂ 差异 |
+| 体系参数 | N₂ I_p 对应 10.05ω₀；O₂ 8.78ω₀；泵浦 ~10¹³ W/cm² | 研究方法·材料体系 |
+
+**适用边界**：CTMC 半经典（Coulomb 势近阈不可忽略，量子描述待发展）；1D 有效核电荷标度氢原子近似（N₂）；椭圆度中间值机制归属依赖共振对称性论证；Bohmian 轨迹与 CTMC 短轨迹对应关系未建立；推广到多轨道复杂分子/固体未做。
+**代表作**：Soifer/Botheron/…/Dudovich PRL 105, 143904 (2010)；Yost et al.（Xe below-threshold 先导）
+*方法卡回补 2026-09-27*

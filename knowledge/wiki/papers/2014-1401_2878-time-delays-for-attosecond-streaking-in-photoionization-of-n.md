@@ -178,3 +178,23 @@ $$t_{\text{EWS}} = \frac{\partial}{\partial E}[\sigma_\ell(E) + \delta_\ell(E)] 
 - [[RABBITT]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：B-spline R-matrix（BSR 38 靶态）+ 可加性分解：Ne 2s/2p 阿秒条纹延迟的 EWS+CLC+dLC 精确定量（理论-实验 ~10 as 偏差确认）
+
+**原理**：总条纹延迟分解 t_S=t_EWS+t_CLC+t_dLC（Nagele 可加性定理：各组成在 sub-as 精度严格可加）；EWS 用 B-spline R-matrix（BSR-PHOT，MCHF 态展开，LS 耦合，38 靶态含 n=3 全激发 57 通道+极化赝态，长寿命双激发态相位 4 阶多项式平滑）；CLC 从氢原子精确 ab initio TDSE 获得（源于 Ne⁺ 长程 1/r 库仑势的普适性质）；dLC 处理近简并初/终态线性 Stark 位移。结论：106 eV 处 Δt_S=10.0 as（EWS 6.4+CLC 3.6）vs 实验 21±5 as——所有先进理论（本工作/RMT/RPA）均低于实验约 50%，shake-up 污染分析反而加剧偏差。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Δt_S 定量 | 106 eV：理论 10.0 as（EWS 6.4+CLC 3.6）vs 实验 21±5 as；121 eV：7.3 as vs 23±12 as | 主要发现·定量结果表格 |
+| EWS 模型不敏感性 | 2 靶态 9.82 as / 38 靶态 10.00 as / 2 靶态+赝态 9.87 as @106 eV；提取误差 ±0.2 as | 主要发现·EWS 延迟对模型的不敏感性 |
+| 实验参数 | 光子 106/121 eV；XUV FWHM ~194 as（σ_XUV≈4 eV）；IR ≈10¹³ W/cm²；电子沿偏振轴出射 | 研究方法·实验参数 |
+| shake-up 效应 | 合成谱分析：含 shake-up 后有效延迟 10→8.87 as（忽略 dLC）或 8.22 as（含 dLC）——反而加剧偏差 | 主要发现·核心结论 3 |
+| 比较 | Moore RMT 接近（高能端）；Kheifets RPAE Δt_EWS≈8.4 as；SAE 模拟显著不同（BSR 关联处理改进） | 主要发现·与其他理论比较 |
+
+**适用边界**：仅限 Ne 双电子简化（更复杂原子全关联+IR dressing 同时处理不可行）；仅单电离（双电离/多电子激发未含）；出射向盒子 960 a.u.（更长延迟边界效应待验）；IR 限 10¹⁰–10¹² W/cm²（高强度多光子干扰）；shake-up 偏差来源未定论（理论-实验 ~10 as 差距仍未解决）。
+**代表作**：arXiv:1401.2878；Schultze et al. Science 328, 1658 (2010)（争议实验）；Nagele et al.（可加性定理）
+*方法卡回补 2026-09-27*

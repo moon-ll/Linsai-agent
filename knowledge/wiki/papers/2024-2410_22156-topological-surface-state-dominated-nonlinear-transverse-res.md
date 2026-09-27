@@ -2,9 +2,9 @@
 title: "2024-2410_22156-topological-surface-state-dominated-nonlinear-transverse-res"
 type: "papers"
 created: "2026-09-27T02:53:59Z"
-updated: "2026-09-27T04:58:09Z"
+updated: "2026-09-27T10:54:53Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体", "量子几何反演"]
+related: ["2410.22156", "arpes", "交变磁体", "强场超快", "拓扑绝缘体", "量子几何反演"]
 source_raw: "2024-2410.22156-topological-surface-state-dominated-nonlinear-transverse-res.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,15 +113,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -143,3 +134,14 @@ digest_level: "fulltext"
 **适用边界**：高质量 TSS 结论仅在 ≥25 nm 成立（Te 缺位使薄膜退化）；表面主导区磁化率与 σ_s 间无现成标度理论（σ_b² 标度不适用）；块体样品接触不完美不可与薄膜定量对比；低频测量 ~777.77 Hz 与 16.6 GHz 整流间频段及 THz 探测未验证；Te 缺位/结晶度与 TSS 退化的定量关系靠霍尔系数+XRD 线宽间接推断（无直接化学计量表征）；门压/应变/掺杂对 TSS 手性散射的实时调控未探；温度/频率依赖的微观散射时间 τ 分解未完成。
 **代表作**：贾金锋/刘亮组 arXiv:2410.22156；Sodemann & Fu 2015（NLHE/BCD）；He et al. Nat. Commun. 2021（Bi₂Se₃ skew scattering NLHE）；Fu 2009（六角翘曲）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.22156]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

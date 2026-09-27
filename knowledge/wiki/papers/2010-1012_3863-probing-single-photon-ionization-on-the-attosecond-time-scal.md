@@ -2,9 +2,9 @@
 title: "2010-1012_3863-probing-single-photon-ionization-on-the-attosecond-time-scal"
 type: "papers"
 created: "2026-08-29T17:57:56Z"
-updated: "2026-09-26T04:57:53Z"
+updated: "2026-09-27T12:03:51Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["RABBITT", "强场超快", "高次谐波产生"]
 source_raw: "2010-1012.3863-probing-single-photon-ionization-on-the-attosecond-time-scal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -74,9 +74,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：HHG 谐波梳双壳层 RABBITT + continuum-continuum 延迟解析剥离：Ar 3s/3p 单光子 Wigner 延迟测量
+
+**原理**：800 nm/30 fs 驱动 Ar 谐波梳（Cr 滤膜选 H21–H27，中心 ~38 eV/带宽 ~10 eV，~450 as 脉冲列）同时激发 3s/3p 壳层；边带调制 S(τ)=α+βcos[2ω(τ+τ_a+τ_i)] 中两波包共用同一梳，求差抵消群延迟 τ_a 得原子相对延迟；二阶微扰证明测量延迟可分解 τ_i=τ_w+τ_cc（τ_cc 为 IR 驱动 continuum-continuum 延迟，具普适形式仅依赖激光频率与长程库仑渐近、与原子势短程细节无关）——把测量延迟剥离为单光子 Wigner 时间。核心数据：SB22 τ_i(3s)−τ_i(3p)=−40±10 as；SB24 −110±10 as；SB26 −80±30 as；扣 τ_cc 后推定单光电子延迟差 34 eV: 140 as / 37 eV: −20 as / 40 eV: −20 as。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| XUV 梳 | Cr 滤膜 0.2 µm 选 H21–H27；中心 ~38 eV、带宽 ~10 eV（Cr 正色散区）；~450 as 脉冲列 | 研究方法 |
+| 测量延迟 | SB22: −40±10 as；SB24: −110±10 as；SB26: −80±30 as（五次独立测量平均，未扣 τ_cc） | 主要发现·1 |
+| 扣 τcc 后推定 | 34 eV: 140 as；37 eV: −20 as；40 eV: −20 as（单光电子发射延迟差） | 主要发现·4 |
+| 通道近似 | 3p asymmetry parameter ≈2 → εd 通道主导，3p→εs 被忽略 | 主要发现·2 |
+
+**适用边界**：仅相对延迟（绝对延迟需 τ_a 与零点精确已知）；34 eV 最低能量点理论-实验偏差未解决（core polarization+关联对 τ_w/τ_cc 贡献需系统评估）；3p→εs 通道忽略若不成立会改变 3p 有效 Wigner 延迟；τ_cc 普适公式基于长程库仑渐近（近阈值/短程结构显著时可能失效）；中红外驱动提高分辨率为建议路线。
+**代表作**：arXiv:1012.3863；Cavalieri et al. 2007（W 表面首测）；Schultze et al. 2010（Ne 21 as 争议）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[RABBITT]]
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

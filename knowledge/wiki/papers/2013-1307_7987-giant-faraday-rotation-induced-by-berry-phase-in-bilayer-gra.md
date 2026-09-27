@@ -88,3 +88,23 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Berry 相位量子轨迹理论的门控双层石墨烯推广：THz-HSG Faraday 旋转角 = Berry 相位（~1 rad，比 MoS₂ 大两个量级）
+
+**原理**：椭圆偏振 THz 场 F(t)=F(cosθcos ωt, sinθ sin ωt) 驱动电子-空穴对量子轨迹，k̇=−eF(t) 演化下 Bloch 态绝热跟随积累几何相位；stationary phase 条件 ∇_k S(k)=∫ṽ_k dτ=0 定轨迹中心 k_s，延迟整数倍 THz 周期 tₙ=nT 的光学发射 Faraday 旋转角精确等于轨迹 Berry 相位 φ_FR(tₙ)=φ_B^(n)(k_s)。Bernal 双层石墨烯 4×4 紧束缚（t≈3 eV、γ≈0.4 eV、门控能隙 2Δ=0.3 eV Mexican-hat）：Dirac 点 Berry 曲率比单层 MoS₂ 大 ~100 倍 → 1 THz/8 kV/cm 下 Faraday 旋转 ~1 rad（MoS₂ 仅 ~0.01 rad）。轨迹中心 k₀ 随场强 2–20 kV/cm 从 0.0039 到 0.0392 π/a 扫描（弱场双 stationary points，强场仅 Dirac 点）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Faraday 旋转 | ~1 rad @1 THz、8 kV/cm（单层 MoS₂ 同条件 ~0.01 rad，增强 ~100 倍） | 主要发现·2 |
+| Berry 曲率 | 门控双层石墨烯 Dirac 点附近比单层 MoS₂（≈22.3(π/a)⁻²）大 ~100 倍（Mexican-hat 边缘集中） | 主要发现·1 |
+| 材料模型 | Bernal 4×4 TB：t≈3 eV、γ≈0.4 eV、a≈2.46 Å、v_f≈10⁶ m/s、2Δ=0.3 eV | 研究方法·材料模型 |
+| 数值验证 | ω=4 meV；高斯光学脉冲 Ω=2Δ、ωδt=0.2（≪2π）；谱宽 ~2/δt=40 meV；数值 Faraday 旋转=量子轨迹 Berry 相位 | 研究方法·数值验证/主要发现·3 |
+| 轨迹中心扫描 | F=2–20 kV/cm ↔ k₀=0.0039–0.0392 π/a；Berry 相位=曲率通量 πk₀²sinθcosθ → 对 θ 正弦、对 F 抛物线依赖 | 主要发现·4/5 |
+
+**适用边界**：假设谷相干时间长于 THz 周期（双层石墨烯中未直接测定）；谷间散射（杂质/缺陷/声子/层间无序）未定量评估；线性光学响应框架（强 THz/高激发密度下电子-空穴相互作用与复合动力学未含）；器件化（门控带隙动态调控低功耗调制器）需材料与光学工程。
+**代表作**：arXiv:1307.7987；Yang & Liu arXiv:1211.3021（单层 MoS₂ 理论前作）；WSe₂ 谷相干实验（可推广体系）
+*方法卡回补 2026-09-27*

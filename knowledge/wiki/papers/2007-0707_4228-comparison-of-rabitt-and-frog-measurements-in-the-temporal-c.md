@@ -66,3 +66,22 @@ digest_level: "fulltext"
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：同一 TOF 谱仪的 RABITT vs 光电离 FROG（PCGP）直接对比：阿秒脉冲串脉宽表征交叉验证（Ar 气体盒）
+
+**原理**：35 fs/822 nm/1 kHz Ti:sapphire 同时驱动 HHG（12 mm 长 Ar 气体盒，焦点后 4 mm，2×10¹⁴ W/cm²）与探测（1×10¹² W/cm²）；TOF 电子能谱仪（Ne III 谱线标定，0.7 eV 处分辨率 11 meV）记录边带谱，PZT 延迟步长 160 as；同一数据分别做 RABITT（边带相位差）与 FROG（主成分广义投影 PCGP 完整重建）——两种方法脉宽一致性在 10% 以内，确立 RABITT 作为平均脉宽快速监测的可靠性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 15 Torr Ar | RABITT 296 as vs FROG 302 as（傅里叶极限 144 as，显著正啁啾） | 主要发现 |
+| 40 Torr Ar | RABITT 226 as vs FROG 232 as（傅里叶极限 211 as）——高气压下啁啾补偿更好 | 主要发现 |
+| 蓝移 | 40 Torr 谐波蓝移线性拟合 ω_q=1.01ω₀；使脉冲串周期略缩但不影响 RABITT | 主要发现·4 |
+| FROG 附加结论 | 脉冲串中心脉冲最短（与长气体喷流 HHG 模拟一致） | 主要发现·3 |
+
+**适用边界**：仅两气压（15/40 Torr）+单一气体（Ar）+单一产生位置（焦点后 4 mm）验证；RABITT 只给平均脉宽（单脉冲结构/atto-chirp 演化/孤立脉冲需 FROG/RABBITT-CRAB/ptychography）；1×10¹² W/cm² 探测下更强 IR 的 streaking/ponderomotive 非微扰影响未评估；谐波蓝移在更短波长/更高强度下对相位提取精度的限制未定量。
+**代表作**：arXiv:0707.4228；Paul et al. Science 292, 1689 (2001)（RABITT 首演）；Mairesse & Quéré（光电离 FROG）
+*方法卡回补 2026-09-27*

@@ -117,3 +117,23 @@ HHG 自然产生 XUV/SXR 波段超宽带 attosecond pulse trains，光谱从原�
 - [[FROG]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：宽带孤立阿秒脉冲综述（Chini/Zhao/Chang 2013）：PG/DOG/lighthouse 门控 + PROOF/in-situ 表征 + 压缩路线图
+
+**原理**：系统盘点超宽带孤立阿秒脉冲的产生（时域门控：PG/DOG/GDOG/attosecond lighthouse；中红外驱动 λ² 缩放截止+attochirp∝λ⁻¹ 改善）、表征（FROG-CRAB 窄带宽近似局限/PROOF 弱场微扰/in-situ 子周期延时振荡）与压缩（foil filter 负 GDD/chirped multilayer mirrors/phase-matched spectral selection）三环节技术。DOG（8 fs 驱动+1.4×10¹⁶ W/cm² 门内强度）产 ~200 eV FWHM 带宽支持 16 as 变换极限脉冲——迄今最宽超连续谱；phase-matched spectral selection + DOG 产生 67 as 世界纪录。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 世界纪录 | 67 as 孤立脉冲（2012，DOG+phase-matched spectral selection）；Fourier 极限可达 16 as | 主要发现 |
+| PG/DOG 参数 | PG：60–140 eV 超连续谱、<50 as 变换极限（5 fs 驱动局限：延时≈脉宽，基态耗尽）；DOG：8 fs 驱动、1.4×10¹⁶ W/cm²、~200 eV FWHM；GDOG：ε=0.5 允许更长驱动 | 主要发现·产生技术 |
+| 椭圆度敏感性 | ε=0.1 即降 HHG 效率 ~50%；ε=0.2 降约一个量级 | 主要发现·PG |
+| lighthouse | 波前旋转角>阿秒脉冲发散角→远场空间隔离；plasma mirror 与 Ne 气靶演示；连续谱 30 eV→>110 eV | 主要发现·时空门控 |
+| 压缩 | foil filter 补正啁啾（2006 首演示单周期）；chirped multilayer 100–130 eV 反射率 10%、支持 165 as 变换极限 | 主要发现·脉冲压缩技术 |
+
+**适用边界**：2013 年综述（其后 43 as 纪录/中红外进展见 2026 Roadmap）；FROG-CRAB 窄带宽近似不适合超宽带脉冲；PG 5 fs 驱动基态耗尽限制；超宽带相位表征与全带宽补偿三环节挑战未解；keV 扩展与 gigawatt 单周期脉冲（真·阿秒泵浦-探针）为展望。
+**代表作**：Chini/Zhao/Chang（UCF iFAST）arXiv:1312.1679；Hentschel 2001（孤立阿秒首演）；Sansone 2009（PG 超连续谱）
+*方法卡回补 2026-09-27*

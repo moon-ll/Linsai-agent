@@ -200,3 +200,23 @@ $$x = v_\perp \cdot \frac{2\pi}{\omega_L} = 30 \text{ a.u.}$$
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：原子 HHG 前沿综述：Lewenstein/SFA+鞍点+CC vs CB 跃迁相位匹配差异+keV/zeptosecond 路线图（2012）
+
+**原理**：系统梳理原子 HHG 理论框架：Lewenstein 模型（SFA 三重积分偶极矩，鞍点近似给能量守恒/重碰撞条件三个方程）；数值 Qprop 求解 3D TDSE（研究 OBI 饱和区 CC HHG）。核心物理：截止律 ω_c=3.17U_p+I_p；时间-带宽积 Δω_H·Δt=3.6 as·keV；量子扩散使重碰撞波包尺寸 ~30 a.u. → 产额降 ~10³ 倍（低转换效率根源）；CC（continuum-continuum）与 CB（continuum-bound）跃迁的相位匹配本质差异是迈向 keV HHG 的关键障碍之一。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 截止律 | ω_c=3.17U_p+I_p（U_p=E₀²/4ω²） | 主要发现·核心公式 |
+| 时间-带宽积 | Δω_H·Δt=3.6 as·keV（平台谱假设） | 主要发现·核心公式 |
+| 量子扩散 | 重碰撞波包尺寸 x=v_⊥·2π/ω_L≈30 a.u. → 产额降 ~(30/1)²≈10³ 倍 | 主要发现·1 |
+| 激光强度演进 | 1960s 10¹⁰ → 2008 10²² W/cm²（Yanovsky）；ELI 规划 10²⁴ W/cm²；keV HHG 已由 Seres 2006 演示 | 研究背景 |
+| CC vs CB | CC 跃迁（Qprop 研究 OBI 饱和区）与 CB 跃迁的相位匹配行为本质差异——迈向 keV 的核心障碍之一 | 研究问题/研究方法·数值方法 |
+
+**适用边界**：2012 年综述（其后 HHG 多维优化/XFEL 阿秒/量子光学交叉进展未覆盖，见 2026 Roadmap）；量子扩散产额估计为量级估算；相对论漂移对 zeptosecond 路线的障碍仅定性讨论。
+**代表作**：arXiv:1201.5094；Corkum 1993/Schafer 1993（三步模型）；Lewenstein 1994；Krausz & Ivanov RMP 2009；Seres 2006（keV HHG）
+*方法卡回补 2026-09-27*

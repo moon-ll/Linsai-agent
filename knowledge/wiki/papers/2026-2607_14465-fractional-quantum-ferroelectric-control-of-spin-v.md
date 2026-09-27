@@ -2,9 +2,9 @@
 title: "2026-2607_14465-fractional-quantum-ferroelectric-control-of-spin-v"
 type: "papers"
 created: "2026-08-29T16:48:56Z"
-updated: "2026-09-26T05:00:17Z"
+updated: "2026-09-27T10:54:57Z"
 tags: []
-related: ["Berry曲率", "强场超快"]
+related: ["Berry曲率", "交变磁体", "强场超快"]
 source_raw: "2026-2607.14465-fractional-quantum-ferroelectric-control-of-spin-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,12 +60,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -87,3 +81,11 @@ digest_level: "fulltext"
 **适用边界**：CI-NEB 给出路径与能垒但翻转动力学（畴成核/超快电场光场驱动时间尺度）未研究；GGA+U 且未显式处理 SOC（谷简并 lifted 与有限温磁序涨落影响待量化）；单层 Cr₂S₂ 实验制备/翻转电压阈值/谷霍尔输运测量未实现；载流子浓度与栅压依赖的定量响应曲线待算；机制向其他 FQMF 体系推广开放；Berry 曲率与圆偏光选择/HHG 产率的定量接口需明确。
 **代表作**：arXiv:2607.14465；Duan 等 PRL 2025（反铁电交变磁体概念）；FQFE 机制提出者
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[交变磁体]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->
