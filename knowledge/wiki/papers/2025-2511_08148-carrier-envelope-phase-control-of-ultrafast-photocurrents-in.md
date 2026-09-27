@@ -2,10 +2,15 @@
 title: "2025-2511_08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in"
 type: "papers"
 created: "2026-09-27T02:33:43Z"
-growth_stage: "seedling"
+updated: "2026-09-27T12:17:50Z"
+tags: []
+related: ["Berry曲率", "general-mos2-20260905"]
 source_raw: "2025-2511.08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: []
+updated_at: "2026-09-27T12:17:50Z"
+merged_from: ["wiki/papers/2511.08148.md"]
 ---
 
 • # CEP 调控层状 MoS₂ 中超快光电流（全文深读笔记）
@@ -109,8 +114,31 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Carrier-envelope phase control of ultrafast photocurrents in layered MoS2」
+
+## 阅读笔记
+
+### general-mos2-20260905
+
+### 研究问题（Research Question）
+论文探究在少周期激光脉冲驱动下，CEP（载波包络相位）能否对层状MoS₂（单层、双层、三层）器件中的超快光电流实现可控调制，并判断该电流主导机制是弱场微扰还是强场隧穿。
+
+### 研究背景（Background）
+CEP敏感电流控制已在块体介质、半导体和石墨烯中被广泛报道，但二维过渡金属硫族化合物（TMD）这一类直接带隙、强自旋轨道耦合体系尚属空白。MoS₂层数依赖的能带结构与对称性（单层2H相D₃h无反演、双层恢复反演）使其成为研究CEP-电流耦合机制的良好平台；本研究拓展了电场敏感光电子学材料谱系。
+
+### 研究方法（Methods）
+采用少周期（few-cycle）激光脉冲激发两端口MoS₂场效应器件，在弱场条件下测量电流与电场振幅的标度关系，以及电流随CEP的振荡行为；对比单层、双层、三层的电流响应。
+
+### 主要发现与核心结论（Main Results）
+实验观察到电流随场振幅呈二次方标度（I ∝ E²），明确为微扰区间而非强场隧穿。CEP调制在三种层数中均清晰可辨，证明少周期光场波形（而非仅包络）可被MoS₂光电器件"读取"。该工作首次将CEP控制光电响应从块体和石墨烯推广至二维TMD。
+
+### 潜在研究方向（Future Directions）
+未来工作需将弱场结论向强场隧穿/再碰撞区间延伸；探索双层反演对称恢复对CEP二次谐波电流通道的淬灭效应；研究自旋-能谷耦合下CEP对自旋极化电流的选择性；并把CEP光电流与高次谐波（HHG）发射的Berry曲率探测耦合，构建更完备的电场敏感MoS₂光电子学-路径调控元件。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Berry曲率]]
+- [[general-mos2-20260905]]
 <!-- /linsai-wikilinks -->

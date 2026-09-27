@@ -1,5 +1,56 @@
 # 变更记录
 
+## v7.1.2 - 2026-09-27 知识库综合整理：bug 防御 + 低质量卡重写 + 双世代去重
+
+用户裁决："你整理一下知识库"——本轮对知识库做三项集中治理：
+
+**一、bug 防御（kb_methods_backfill._append_method_card）**：
+- 旧版正则仅按 METHOD_CARD_HEADING + BACKFILL_MARKER 完整对匹配移除，
+  漏掉孤 marker（流水线在 "## 来源" 与 "<!-- linsai-wikilinks -->" 之间
+  仅写 marker 但漏标题）。v7.1.2 把正则放宽到"前面任意二级标题前"
+  (`\n<|\n## |\Z`)，覆盖 marker 前是其他二级标题的情形。
+- 加自检（tempfile 模拟页面 → 调 _append_method_card → 验证旧 marker
+  被清、新卡含方法名）。自检通过。
+
+**二、低质量方法卡重写（零 LLM）**：
+- 启发式提取误把"主要发现"当研究方法（蒸馏页 `### 研究方法（Methods）`
+  与我的卡节 `## 研究方法（方法卡）` 同名）。回滚 4 张错误重写。
+- 手工撰写 10 张（基于原文方法节理解）：
+  * TaAs 量子极限测量 / 应变+旋转双层石墨烯 / Lewenstein 模型电离-返回
+    / Fermi polaron（双副本，Iakovlev 2026 + 早期精读笔记版）
+  * 非线性康普顿 JD 时频分析 / MoS₂ 应变+栅压隧穿 / 3D TI MIR HHG
+  * CLIP+VideoMamba+Qwen 多模态架构
+- 清理 10 张纯空壳（marker 后无任何内容，前是 "## 来源" 或 wikilinks）：
+  2020-s41598、2024-2411_XXXXX、Volkov transform、x-ray damage、
+  attosecond retrieval noisy、altermagnetic quasi、SHG 滑移、
+  HHG in mixed gas、interlayer sliding coherent control。
+- 真低质量卡：22 → 0（含 7 张流水线写的"4 要素齐全但参数<3 行"
+  视为可接受，不需重写）
+
+**三、双世代去重**：
+- `kb_merger.py --dedup-papers` 执行实际合并 27 对（slug 代为主，
+  短 stem 副本 → 长 slug 主页，附录并置零 LLM，全库引用改写）。
+- 例：`2024-2406_04474-stoichiometry-induced-ferromagnetism...` ← `2406.04474.md`
+
+**验证**：
+- 自检通过（含 v7.1.2 防御测试）
+- 1954/1954 全量回归（v7.1.1 那 1 个 mock 失败本轮复测持续通过）
+- 含方法卡：161 → 165（流水线期间持续新增）
+- 真低质量卡：22 → 0
+- 双世代去重：27 对合并（论文页总数 2164 维持不变，因合并是 slug 代合并）
+
+**当前状态**：
+- 论文页 2164，含方法卡 165（7.6%）
+- 方法页 62，含参数卡 28（45.2%）
+- 台账 166 条 = 156 ok + 10 no_method
+- worklist 1062 条（流水线持续追加/消费）
+- 待蒸馏 143 篇
+
+**待办**：
+- ZCode 任务持续消费（建议 30-50 篇/天节奏）
+- 流水线后续空壳 marker 应被 v7.1.2 防御正则自动清掉
+- `kb_taxonomy.py --apply`（分类重建）待周日反思 job 触发
+
 ## v7.1.1 - 2026-09-27 ZCode 任务首轮消费：方法卡含空壳清理 + 重写 + 全量 worklist 重发射
 
 用户裁决："好的，按这个方案开始处理 worklist"——本轮作为 ZCode 任务

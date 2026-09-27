@@ -2,13 +2,15 @@
 title: "2026-2604_21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence"
 type: "papers"
 created: "2026-09-27T02:11:40Z"
-updated: "2026-09-27T04:58:42Z"
+updated: "2026-09-27T12:17:52Z"
 tags: []
-related: ["Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe", "arpes", "交变磁体"]
+related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
 source_raw: "2026-2604.21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:52Z"
+merged_from: ["wiki/papers/2604.21021.md"]
 ---
 
 • # Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe——α-MnTe 自发 Kerr 效应及其自掺杂依赖
@@ -106,10 +108,36 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe」
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+**标题**: Giant spontaneous Kerr effect reveals the defect origin of macroscopic time-reversal symmetry breaking in altermagnetic MnTe
+**作者**: Jing Xia et al.（UCLA团队，Xia组）
+**期刊**: arXiv: cond-mat.str-el（cross-list: cond-mat.mtrl-sci, physics.optics），v2 2026-04-24
+
+### 研究问题（Research Question）
+论文核心问题是：MnTe中已报道的巨宏观磁光响应（自发Kerr旋转、反常Hall效应、"gossamer"剩余磁矩）究竟源自理想交变磁序本身，还是由载流子自掺杂（缺陷）所激活——这一争议对交变磁的微观图像至关重要。
+
+### 研究背景（Background）
+六方α-MnTe作为典型交变磁平台被寄望于超快、无杂散场自旋电子学。理论上理想交变磁因PT对称保护不应出现宏观Kerr/Hall信号，但实验观测到自发信号，引发"理想交变磁序 vs 缺陷激活"的争论。电信波长（1550 nm）的Kerr成像是潜在的低成本读出手段，但其微观机制不明限制应用。
+
+### 研究方法（Methods）
+在1550 nm电信波长下对α-MnTe单晶进行自发Kerr旋转测量（最高±1500 μrad），并对化学计量比绝缘α-MnTe薄膜作对比测量；通过变温测量锁定Néel温度T_N=307 K处的信号onset；关联单晶电导率与Kerr幅度，将体相-薄膜信号差异归因于载流子自掺杂。
+
+### 主要发现与核心结论（Main Results）
+α-MnTe单晶呈现高达±1500 μrad的巨自发Kerr旋转，恰好在T_N=307 K处出现；而化学计量比的绝缘MnTe薄膜无可探测信号。单晶中Kerr活性区与沉默区在共配准反射图中可区分，Kerr幅度跟随样品电导率。该对比直接证明载流子自掺杂而非理想交变磁序是宏观磁光响应的来源。
+
+### 潜在研究方向（Future Directions）
+未来需系统量化载流子浓度与Kerr幅度的关系，确定激活阈值；通过受控掺杂工程化Kerr响应并优化器件对比度；将电信波长Kerr成像推广至其他交变磁体作无损读出方案；进一步澄清"gossamer"剩余磁矩的微观起源（自掺杂、空位、还是理想序的微小破缺）。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 <!-- /linsai-wikilinks -->

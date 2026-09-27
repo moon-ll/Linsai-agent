@@ -2,13 +2,15 @@
 title: "2026-2603_00242-conductivity-scaling-of-the-anomalous-hall-effect-in-the-alt"
 type: "papers"
 created: "2026-09-27T03:04:59Z"
-updated: "2026-09-27T04:58:38Z"
+updated: "2026-09-27T12:17:52Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2026-2603.00242-conductivity-scaling-of-the-anomalous-hall-effect-in-the-alt.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:52Z"
+merged_from: ["wiki/papers/2603.00242.md"]
 ---
 
 • # α-MnTe 反常霍尔电导率的跳跃机制标度律：SrF₂(111) 衬底薄膜与块体单晶的统一图像
@@ -80,9 +82,35 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Conductivity scaling of the anomalous Hall effect in the altermagnetic semiconductor α-MnTe」
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+标题：Conductivity scaling of the anomalous Hall effect in the altermagnetic semiconductor α-MnTe（Sara Bey, …, Xinyu Liu, Badih A. Assaf 等 24 人，2026-02-27 提交）
+来源：[arXiv:2603.00242](https://arxiv.org/abs/2603.00242)
+
+### 研究问题（Research Question）
+论文聚焦 α-MnTe 巨大 AHE 的起源这一基础问题：不同样品间 AHE 幅度的显著差异是否暗示缺陷相关的（非本征）机制？中心论点是通过电导率标度分析给出判据。
+
+### 研究背景（Background）
+α-MnTe 是原型交变磁半导体，在磁化近乎为零时表现出强 AHE；近期样品间（尤其薄膜）AHE 幅度的变化引发了对缺陷相关起源的担忧，直接关系到把 AHE 用作交变磁序参量读出的可靠性。
+
+### 研究方法（Methods）
+研究生长在 SrF2 衬底上、具有体相预期晶体结构与 m'm'm 磁点群的 α-MnTe 薄膜；将本工作与文献报道的 AHE-电导率标度数据合并分析；用磁强计与极化中子反射（PNR）独立测定自发磁化，与 AHE 幅度对比；并与其它磁性半导体的 AHE 水平横向比较。
+
+### 主要发现与核心结论（Main Results）
+样品间 AHE 幅度差异可由一条与跳跃（hopping）输运机制一致的标度律很好地解释，无需引入样品特异机制。与其它磁性半导体相比，α-MnTe 的 AHE 相对其测得的自发磁化是“巨”（colossal）量级的，凸显 Berry 曲率（本征交变磁）贡献的主导性。这既回答了 AHE 起源问题，也支撑交变磁体作为自旋电子学材料的潜力。
+
+### 潜在研究方向（Future Directions）
+开放问题包括：跳跃标度律中缺陷态的具体角色、在更高品质/更低无序样品上验证标度外推、以及巨 AHE 与能带 Berry 曲率的定量对应。对读出课题的启示是：AHE 幅度受电导率（因而受缺陷与温度）调制，以霍尔信号做序参量读出时须对标度律导致的系统偏差建模。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

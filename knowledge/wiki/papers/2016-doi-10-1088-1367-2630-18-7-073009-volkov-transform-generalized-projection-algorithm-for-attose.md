@@ -62,3 +62,13 @@ digest_level: "abstract"
 - [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：VTGPA（Volkov 变换广义投影算法）：取消中心动量近似的阿秒脉冲表征（Keathley/Kärtner，摘要级）
+
+**原理**：FROG-CRAB 重建依赖中心动量近似（单一代表动量代替整个动量分布上的电离矩阵元行为），宽动量谱或低动能光电子情形误差不可忽略。VTGPA 将完整 Volkov 变换偶极跃迁矩阵元（含 Volkov 相因子）直接嵌入广义投影迭代框架——物理算子修正型迭代盲重建（N 约束、N+2 未知量，与 FROG-CRAB 同类框架），取消中心动量近似。
+
+**适用边界**：摘要级来源（digest_level=abstract，仅方法学常识性推断非论文实测数据）：定量比较参数区/计算成本/收敛鲁棒性需读全文；完整矩阵元迭代计算开销高于标准 CRAB（实时诊断可行性未知）。
+**代表作**：Keathley/Bhardwaj/Moses/Laurent/Kärtner NJP 18, 073009 (2016)
+*方法卡回补 2026-09-27*

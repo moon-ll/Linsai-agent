@@ -2,13 +2,15 @@
 title: "2025-2510_02452-spin-polarization-engineering-in-d-wave-altermagnets"
 type: "papers"
 created: "2026-09-27T01:11:20Z"
-updated: "2026-09-27T04:58:27Z"
+updated: "2026-09-27T12:17:50Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
+related: ["2503.21698", "2602.20862", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
 source_raw: "2025-2510.02452-spin-polarization-engineering-in-d-wave-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:50Z"
+merged_from: ["wiki/papers/2510.02452.md"]
 ---
 
 • # d 波交变磁体中的自旋极化工程：门压 + 光驱动 + 面内电场的多自由度调控
@@ -106,9 +108,33 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Spin polarization engineering in d-wave altermagnets」
+
+## 阅读笔记
+
+### general-berry-mnps3-rashba-20260816
+
+### 研究问题（Research Question）
+核心问题：能否通过栅压（静电）、光场（圆极化CPL）、面内电场的多场协同，在二维d-wave交变磁中实现全方向（x/y/z）可调、可切换的自旋极化，并把"自旋-能带选择性掺杂诱导手性光学活性"作为交变磁独有判据。
+
+### 研究背景（Background）
+d-wave交变磁（KV2Se2O、RbV8O16、RuO2、κ-CL，RuO2尚有争议）已有初步自旋电子学应用迹象，但自旋极化的精确控制仍是瓶颈。传统静态调控（应变、掺杂、铁电）面临晶格不稳定性。Edelstein效应（自旋与轨道版本）提供电场-自旋转换通道。本团队前序工作（2503.21698、2602.20862）建立Rashba+交变磁的Floquet框架。本Letter（Phys. Rev. B 113, L060403, 2026）首次整合多场协同，提出"全方向自旋工程"概念。
+
+### 研究方法（Methods）
+(1) 紧束缚d_{x²−y²}交变磁哈密顿 + Rashba + Floquet-CPL构造"dressed Hamiltonian"；(2) 解析推导面内（Edelstein效应）与面外（CPL诱导）的自旋极化作为栅压、面内电场、光参数的函数；(3) 引入自旋-能带选择性掺杂并计算光学活性张量（手性光学响应）；(4) 通过Kubo线性响应计算自旋电导。
+
+### 主要发现与核心结论（Main Results）
+(1) 栅压激活Rashba SOC并诱导面内（x/y）自旋极化（Edelstein效应）；(2) 圆极化光产生面外（z）自旋极化；(3) 多场协同实现x/y/z全方向可调、可切换自旋极化；(4) 自旋-能带选择性掺杂诱导手性光学活性——这是交变磁独有、普通反铁磁/铁磁不存在的判据。所有结果在实验可达参数范围内成立。
+
+### 潜在研究方向（Future Directions）
+局限：(a) 主要在紧束缚 + 单粒子极限下成立，关联（Hubbard U、磁涨落）效应未纳入；(b) 手性光学活性的实验检测需偏振分辨的磁光光谱。开放方向：(1) 把多场协同方案推广到g-wave（如CrSb）与i-wave交变磁；(2) 与阿秒/泵浦-探测实验对接，观测瞬态自旋极化建立；(3) 与HHG选择定则交叉（交变磁HHG特征已被Werner、Šmejkal等人预言）；(4) 在MnTe、CrSb、RuO2薄膜上的器件级实现与时间分辨XMCD验证。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.21698]]
+- [[2602.20862]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]

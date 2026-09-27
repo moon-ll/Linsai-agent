@@ -2,13 +2,15 @@
 title: "2026-2605_25953-berry-curvature-driven-transport-in-silicon-compatible-alter"
 type: "papers"
 created: "2026-09-27T02:35:36Z"
-updated: "2026-09-27T04:58:44Z"
+updated: "2026-09-27T12:17:53Z"
 tags: []
-related: ["交变磁体"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
 source_raw: "2026-2605.25953-berry-curvature-driven-transport-in-silicon-compatible-alter.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:53Z"
+merged_from: ["wiki/papers/2605.25953.md"]
 ---
 
 • # Berry 曲率驱动输运：硅兼容交变磁 α-MnTe 薄膜（Suri et al., 2026）
@@ -119,8 +121,34 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Berry Curvature Driven Transport in Silicon-Compatible Altermagnetic α-MnTe Thin Films」
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+标题：Berry Curvature Driven Transport in Silicon-Compatible Altermagnetic α-MnTe Thin Films（v2，2026-05-25 提交、2026-09-14 修订，提交人 Dhavala Suri）
+来源：[arXiv:2605.25953](https://arxiv.org/abs/2605.25953)
+
+### 研究问题（Research Question）
+论文目标是将交变磁 α-MnTe 通过 MBE 直接外延集成到 Si(111) 平台上，并验证这一硅兼容体系中由 Berry 曲率驱动的输运行为。核心论点是：把 Berry 相位功能嵌入可扩展的半导体器件架构，需要材料与硅工艺的直接兼容。
+
+### 研究背景（Background）
+将自旋相关功能与主流半导体技术集成是现代自旋电子学的中心目标，但多数候选磁性材料与硅基平台不兼容。此前 α-MnTe 薄膜主要生长在 InP 等衬底上（如 2602.11645），硅上直接外延并观测交变磁输运证据尚缺。
+
+### 研究方法（Methods）
+采用 MBE 在 Si(111) 上直接外延 α-MnTe 薄膜；用高分辨结构与谱学表征确认相纯外延生长及六方 NiAs 型结构；进行变温磁输运测量，考察横向与纵向通道的磁滞行为；并以第一性原理计算分析自旋劈裂能带产生的 Berry 曲率。
+
+### 主要发现与核心结论（Main Results）
+尽管体磁化净值为零，薄膜仍表现出显著的双通道（横向与纵向）关联磁滞霍尔响应，并随温度系统演化，与薄膜几何对称破缺产生的有限 Berry 曲率一致。第一性原理计算揭示自旋劈裂能带带来 substantial 的非补偿 Berry 曲率，解释了霍尔响应的起源；由此确立 MnTe/Si(111) 为硅兼容交变磁平台。
+
+### 潜在研究方向（Future Directions）
+与真实 CMOS 工艺的集成验证（界面反应、热预算容忍度）、通过应变/电场调控 Berry 曲率、以及输运响应随厚度与缺陷的演化仍是开放问题。对超快读出课题而言，该平台提示可把 Berry 曲率驱动的响应作为交变磁序参量在器件构型中的读出量，但其时间分辨动力学尚未触及。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 <!-- /linsai-wikilinks -->

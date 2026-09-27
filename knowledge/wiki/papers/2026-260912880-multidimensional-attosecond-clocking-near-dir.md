@@ -2,9 +2,9 @@
 title: "2026-260912880-multidimensional-attosecond-clocking-near-dir"
 type: "papers"
 created: "2026-09-26T10:51:33Z"
-updated: "2026-09-26T10:57:19Z"
+updated: "2026-09-27T12:17:54Z"
 tags: []
-related: ["Multidimensional attosecond clocking near Dirac cones in graphite", "固体高次谐波", "强场超快", "拓扑绝缘体"]
+related: ["2026-2609_12880-multidimensional-attosecond-clocking-near-dirac-co", "固体高次谐波", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-260912880-multidimensional-attosecond-clocking-near-dir.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,7 +63,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Multidimensional attosecond clocking near Dirac cones in graphite]]
+- [[2026-2609_12880-multidimensional-attosecond-clocking-near-dirac-co]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[拓扑绝缘体]]

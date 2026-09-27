@@ -2,13 +2,15 @@
 title: "2024-2406_04474-stoichiometry-induced-ferromagnetism-in-altermagnetic-candid"
 type: "papers"
 created: "2026-09-27T02:54:59Z"
-updated: "2026-09-27T04:58:06Z"
+updated: "2026-09-27T12:17:47Z"
 tags: []
-related: ["Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe", "arpes", "强场超快"]
+related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2024-2406.04474-stoichiometry-induced-ferromagnetism-in-altermagnetic-candid.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:47Z"
+merged_from: ["wiki/papers/2406.04474.md"]
 ---
 
 • # Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe（化学计量诱导的 MnTe 交变磁候选体铁磁性）
@@ -115,10 +117,32 @@ digest_level: "fulltext"
 **代表作**：Šmejkal et al. PRX 2022（交变磁预言）；Krempaský et al. Nature 2024, 626, 517（MnTe 厚膜 ARPES）
 *方法卡回补 2026-09-27*
 
+
+## 合并自「Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe」
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+### 研究问题（Research Question）
+论文旨在阐明分子束外延（MBE）生长的 MnTe/InP(111) 薄膜中弱铁磁矩的起源，及其与交变磁自旋劈裂和反常霍尔效应的内在关联，揭示化学计量比对薄膜电磁性质的调控机制。
+
+### 研究背景（Background）
+MnTe 是高 $T_N$≈310 K 的层状反铁磁半导体，是交变磁家族的代表性候选材料，理论上预测具有大自旋劈裂且在自旋电子学、热电等领域有重要应用。已有 ARPES 工作在单晶和厚膜上初步观察到交变磁能带劈裂的证据。本研究动机在于：MBE 薄膜自旋电子学应用潜力大，但其本征磁态、是否含弱铁成分、以及化学计量比影响能带结构的方式尚未系统厘清。
+
+### 研究方法（Methods）
+样品制备：MBE 在 InP(111) 衬底上生长 MnTe 薄膜。表征手段：中子衍射确认反铁磁性与面内各向异性、极化中子反射（PNR）检测弱铁磁性、原位 ARPES 测量能带结构、磁输运（磁阻与霍尔效应）随温度演化测量；并与第一性原理计算对比，验证自旋劈裂特征。
+
+### 主要发现与核心结论（Main Results）
+MBE 生长 MnTe/InP(111) 薄膜具有本征的弱铁磁矩，且本体呈金属性（费米能级位于价带内）；反铁磁转变接近体相极限 $T_N$≈310 K，铁磁分量在稍低于 $T_N$ 处出现；能带结构与交变磁自旋劈裂的第一性原理预测一致；观察到显著的反常霍尔效应，归因于薄膜中固有的弱铁磁矩；磁性响应源自 MBE 生长中过量的 Mn（本征掺杂效应），与体相 MnTe 和其它 NiAs 家族成员一致。
+
+### 潜在研究方向（Future Directions）
+通过精确调控 Mn/Te 化学计量比来工程化薄膜的弱铁磁矩与反常霍尔响应；探索利用 MBE 工艺实现可调谐交变磁器件；研究其它交变磁薄膜（如 CrSb）是否存在类似弱铁磁矩的化学计量效应；深入理解弱铁磁矩与交变磁自旋劈裂的共存机制及其对称性约束。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

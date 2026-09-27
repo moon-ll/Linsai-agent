@@ -60,8 +60,6 @@ digest_level: "abstract"
   - 原始材料：2024-2411.XXXXX-covariance-analysis-of-impulsive-streaking.md
   - 蒸馏时间：2026-09-26T23:50:21Z
 
-<!-- methods-backfill:v1 -->
-
 <!-- linsai-wikilinks -->
 ## 关联概念
 

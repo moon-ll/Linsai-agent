@@ -2,13 +2,15 @@
 title: "2025-2505_14589-interplay-between-altermagnetic-order-and-crystal-symmetry-p"
 type: "papers"
 created: "2026-09-27T03:14:06Z"
-updated: "2026-09-27T04:58:19Z"
+updated: "2026-09-27T12:17:49Z"
 tags: []
-related: ["2505.08675", "arpes", "交变磁体"]
+related: ["2505.08675", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
 source_raw: "2025-2505.14589-interplay-between-altermagnetic-order-and-crystal-symmetry-p.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:49Z"
+merged_from: ["wiki/papers/2505.14589.md"]
 ---
 
 • # MnTe 外延薄膜磁输运中交变磁序与晶体对称性的相互作用
@@ -114,10 +116,36 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Interplay between altermagnetic order and crystal symmetry probed using magnetotransport in epitaxial altermagnet MnTe」
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+标题：Interplay between altermagnetic order and crystal symmetry probed using magnetotransport in epitaxial altermagnet MnTe（Himanshu Bangar, Polychronis Tsipas, …, Saroj P. Dash 等 8 人，2025-05-20 提交）
+来源：[arXiv:2505.14589](https://arxiv.org/abs/2505.14589)
+
+### 研究问题（Research Question）
+论文核心问题是：交变磁序与晶体对称性如何耦合决定 MnTe 外延薄膜的磁输运响应，即 Néel 矢量、电流方向与晶轴三者相对取向对纵向/横向电阻的作用机制。
+
+### 研究背景（Background）
+交变磁体具有完全补偿的自旋与交替的局域结构，可在无净磁矩下产生类铁磁自旋劈裂带；MnTe 已成为原型体系，但交变磁序与晶体对称性关系的详细实验研究此前缺乏，制约了对其输运各向异性的理解与器件设计。
+
+### 研究方法（Methods）
+对 MBE 外延 MnTe 薄膜开展磁输运测量：面内角分辨磁阻（4、7、10 T，覆盖 Néel 矢量被磁场对准的高场区间）、零场下变电流方向相对晶向的横向测量。数据用对称性展开拟合：ρxx = ρ2cos(2φ)+ρ4cos(4φ)+ρ6cos(6φ)，ρxy = −ρ2sin(2φ)+ρ3sin(3φ)−ρ4sin(4φ)。
+
+### 主要发现与核心结论（Main Results）
+观察到自发 AHE，并证明霍尔响应可通过磁场与晶体学角度随交变磁序调控：ρxx 与 ρxy 均由 2φ 项主导（反映磁各向异性）；ρxx 的次主导 6φ 项来自基面六方对称的晶格各向异性；ρxy 中显著的 3φ 分量确认 AHE 源自交变磁序。零场角分辨测量进一步显示横向响应依赖于电流与固定 Néel 矢量（沿晶轴）的相对取向。
+
+### 潜在研究方向（Future Directions）
+局限在于输运仅为静态探测，Néel 矢量动力学（翻转时间、进动）未被触及；Néel 矢量的电学/光学操控、与其他衬底和厚度的系统比较、角分辨输运与自旋劈裂能带的定量关联均待开展。对该课题的直接启示是：2φ/3φ/6φ 对称性展开可作为交变磁序参量光学/输运读出信号的对称性基矢，用于分离磁序与晶格各向异性贡献。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2505.08675]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 <!-- /linsai-wikilinks -->

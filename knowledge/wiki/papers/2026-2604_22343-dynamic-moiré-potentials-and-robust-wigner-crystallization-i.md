@@ -2,13 +2,15 @@
 title: "2026-2604_22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i"
 type: "papers"
 created: "2026-09-27T02:43:50Z"
-updated: "2026-09-27T04:58:43Z"
+updated: "2026-09-27T12:17:52Z"
 tags: []
-related: ["Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides"]
+related: ["general-moire-strong-field-probe-20260726"]
 source_raw: "2026-2604.22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:52Z"
+merged_from: ["wiki/papers/2604.22343.md"]
 ---
 
 • # Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides
@@ -110,8 +112,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides」
+
+## 阅读笔记
+
+### general-moire-strong-field-probe-20260726
+
+### 研究问题（Research Question）
+本文聚焦大规模扭曲TMD莫尔超晶格中"动态莫尔势"与电子强关联态的相互耦合：低温晶格振动与弛豫如何加深莫尔势阱、压缩最低导带，并促成鲁棒的Wigner晶体化？研究目标是建立面向实验尺度的、含动力学效应的多尺度计算工作流。
+
+### 研究背景（Background）
+扭曲双层TMD的莫尔超晶胞常含上千原子，传统DFT仅能做静态构型优化；近期实验在WS₂莫尔体系中观察到Wigner晶体与kagome三电子态等关联相，但静态DFT势无法完全解释其稳定性。机器学习势（如DeePMD）与紧束缚哈密顿学习（DeepH）的发展使得大规模、含动力学效应的第一性原理模拟成为可能。
+
+### 研究方法（Methods）
+工作流集成DeePMD与DeepH与第一性原理计算，针对含超过3000原子的实验相关莫尔超胞模拟WS₂体系在低温晶格振动与弛豫下的结构与电子响应。基于动力学修正后的DFT莫尔势，进一步用密度矩阵重整化群（DMRG）模拟多电子强关联基态。
+
+### 主要发现与核心结论（Main Results）
+首先证实在低温下晶格振动与弛豫显著加深莫尔势阱、压缩最低导带宽度、促发强局域电子态；其次基于该动力学势的DMRG模拟预测了鲁棒的Wigner晶体化与kagome型三电子态，与近期实验吻合；多尺度工作流在数千原子尺度上同时兼顾了结构动力学与电子强关联。
+
+### 潜在研究方向（Future Directions）
+局限在于工作流目前以WS₂为原型系统，对MoS₂、WSe₂等其它TMD以及更复杂双扭转/三扭转结构尚未系统验证；DMRG计算的电子数与莫尔势形状的关联对填充数依赖有待系统化。开放问题包括：能否将该动态势直接接入强场HHG紧束缚模拟，从而把莫尔势的零点涨落作为高次谐波噪声基线？此外，零温与室温下动态势差异对实验观测的Wigner晶体稳定性的预测，仍需进一步与纳米尺度光学/输运测量比对。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides]]
+- [[general-moire-strong-field-probe-20260726]]
 <!-- /linsai-wikilinks -->

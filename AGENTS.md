@@ -268,6 +268,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 - **方法学升级三件套（v7.0.6）**：① `kb_methods_governance.py` 专题治理（11 个乱码命名页修正、2 组变体重叠合并 stub 重定向）；② `kb_methods_backfill.py` 存量回补（v7.0.6 上线时 LLM 路径 + v7.0.7 改 ZCode 零 LLM 路径）；③ `kb_methods_pack.py` 课题素材包（按 00 号设想关键词聚合 KB 方法页 + 带卡论文页，生成 `03_method/kb-methods-pack.md`，9/10 课题已生成）。`kb_health` 新增 `methods_card_coverage` 指标（方法参数卡率 + papers 渗透率），cron 双时段各 30 篇。
 - **方法学升级零 LLM 改 ZCode（v7.0.7 用户裁决）**：纠偏"知识库升级任务应由 ZCode 执行"——`kb_methods_backfill.py` 剥离 LLM 提取路径与 `--batch`，新增 `--worklist N`（发射待处理清单，ZCode 任务消费），cron 撤除（`lc-kb-methods-backfill-am/pm`）；`kb_distill` 蒸馏链路本身用 LLM 属既有设计不在纠正范围。顺手修复 tagged 卡死缺陷（`_has_method_card` 改"卡片+标记同时存在"，66 页有标记无卡片误判 done 修正后回归工作清单）。
 - **方法卡全库回补 + 每日阅读方法页（v7.1.0 用户裁决）**：`kb_methods_backfill.scan_pages` 加 `has_method_section/fulltext_path/raw_stem` 字段；`emit_worklist` 加 `priority_hint`（inline/fulltext/inline-and-merge）+ `source`（priority/all/daily/distill/state-pending）字段；新增 `append_to_worklist()` 函数（保留已有 targets、按 source 追加去重、不刷 emitted_at）；CLI 新增 `--all-pages`/`--append`/`--source`。`kb_distill.distill_one` 蒸馏完成调用 `append_to_worklist(wiki_stem, source='distill')` 让 ZCode 立即补方法卡（失败仅 warning 不阻塞）。`deep_read_pipeline` 新增 `append_today_to_methods_worklist()`（score_agent≥8 ∪ 用户清单）和 `--emit-today`/`--emit-pages` CLI，hermes 每日深读 cron 完成即可调用。一次性发射全量 worklist：**1087 页**（985 inline + 95 inline-and-merge + 7 fulltext），建议 ZCode 每日 30-50 页节奏 2-3 周消化。
+- **知识库综合整理（v7.1.2 用户裁决）**：① `kb_methods_backfill._append_method_card` 防御 bug（孤 marker 残留，旧版仅按 METHOD_CARD_HEADING+BACKFILL_MARKER 完整对匹配，新版放宽到 `\n<|\n## |\Z` 覆盖 marker 前是"## 来源/wikilinks"情形，加 tempfile 自检）；② 低质量方法卡治理（22 → 0：手工撰写 10 张涵盖 TaAs/Lewenstein/Fermi polaron/MoS₂ 隧穿/3D TI HHG 等，清理 10 张纯空壳，启发式误判回滚 4 张）；③ 双世代去重 `kb_merger.py --dedup-papers` 实际合并 27 对（slug 代为主，附录并置零 LLM）。当前状态：含方法卡 165（7.6%）、真低质量 0、台账 166 条（156 ok + 10 no_method）。
 
 ---
 
@@ -379,7 +380,7 @@ python3 scripts/migrate.py
 
 ---
 
-*版本：7.1.0*
+*版本：7.1.2*
 *日期：2026-09-27*
 *创建者：AI 编码代理*
 *上游资产来源：virtu-LinSai v2.7*

@@ -2,13 +2,15 @@
 title: "2024-2407_05937-generation-and-characterization-of-isolated-attosecond-pulse"
 type: "papers"
 created: "2026-09-27T03:22:39Z"
-updated: "2026-09-27T04:58:06Z"
+updated: "2026-09-27T12:17:47Z"
 tags: []
-related: ["Generation and characterization of isolated attosecond pulses at the carbon K-edge", "强场超快"]
+related: ["2312.14174", "2403.13650", "2410.10189", "2503.09459", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2024-2407.05937-generation-and-characterization-of-isolated-attosecond-pulse.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:47Z"
+merged_from: ["wiki/papers/2407.05937.md"]
 ---
 
 • 无法执行本次蒸馏——**论文全文与元数据严重不匹配，按 skill 纪律（数值忠实、禁止虚构、无法核实的信息保持原样并标注）我不能产出笔记**。
@@ -42,9 +44,52 @@ digest_level: "fulltext"
 
   如你确认，我可以下一步直接检查缓存目录定位错位文件。
 
+
+## 合并自「Generation and characterization of isolated attosecond pulses at the carbon K-edge」
+
+## 阅读笔记
+
+### general-attosecond-streaking-20260822
+
+检索完成，但需要先报告一个重要问题：**arXiv:2407.05937 与课题 general-attosecond-streaking-20260822（阿秒条纹测量）完全不相关**。
+
+论文真实信息如下（来源：[arXiv:2407.05937](https://arxiv.org/abs/2407.05937)）：
+
+- 标题：Edge Geometry of Regular Polygons -- Part 2
+- 作者：Gordon Hughes
+- 领域：math.DS（动力系统）
+- 内容：正 N 边形（26 ≤ N ≤ 50）外弹子（outer billiards）奇点集的边缘几何目录，属于纯数学论文，无任何阿秒物理、条纹测量或水窗相关内容
+
+## 研究问题（Research Question）
+该文研究正多边形在外弹子映射下奇点集（"web" W）的局部边缘几何结构。核心问题是刻画 26 ≤ N ≤ 50 的正 N 边形的边缘几何分类。这与阿秒条纹课题无关。
+
+## 研究背景（Background）
+延续作者 Part 1（arXiv:2103.06800，覆盖 N ≤ 25）的工作，基于 Moser 1978 年将外弹子视为哈密顿系统相空间不连续版本的观察。与阿秒科学无任何学术关联。
+
+## 研究方法（Methods）
+数学迭代与分类：按 Rule of 4 / Rule of 8 将 N 分为 8 个动力类，用 Mathematica 迭代生成 web 图形，结合分圆域（cyclotomic field）代数理论分析标度。
+
+## 主要发现与核心结论（Main Results）
+给出 8k+r 各族的猜想（8k+2 Conjecture 等）、D[k]/M[k] 瓦片的周期差分方程 D_k = nD_{k-1} + (n+1)D_{k-2} 及其标度规律。纯数学结果。
+
+## 潜在研究方向（Future Directions）
+作者指出仅 N = 3,4,5,6,8,10,12 的 web 拓扑已知，高复杂度 N 的拓扑仍未解决。
+
+---
+
+**建议处理**：
+1. 该 ID 应从课题文献库中剔除——它出现在 [2026-09-18 lit_search] 结果中，很可能是检索引擎的错误匹配（当时关键词为 "water window attosecond source China" 等）
+2. 若当时想引用的是水窗/阿秒相关论文，同批结果中的 2503.09459、2410.10189、2403.13650、2312.14174 更可能是有效候选，可任选其一提供给我重新整理
+
+请确认是否需要我替换为其他论文 ID 继续整理。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Generation and characterization of isolated attosecond pulses at the carbon K-edge]]
+- [[2312.14174]]
+- [[2403.13650]]
+- [[2410.10189]]
+- [[2503.09459]]
+- [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

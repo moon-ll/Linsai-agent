@@ -2,13 +2,15 @@
 title: "2025-2508_14633-polaronic-effect-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-27T02:58:53Z"
-updated: "2026-09-27T04:58:24Z"
+updated: "2026-09-27T12:17:49Z"
 tags: []
-related: ["Polaronic Effect in High-Harmonic Generation", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1902.04120", "2406.04114", "arpes", "general-ssh-weyl-20260920", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.14633-polaronic-effect-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:49Z"
+merged_from: ["wiki/papers/2508.14633.md"]
 ---
 
 • # Polaronic Effect in High-Harmonic Generation：SSH 链中 Holstein 电声耦合对高次谐波产生的调控
@@ -139,10 +141,39 @@ digest_level: "fulltext"
 **代表作**：Jürß & Bauer, PRB 99, 195428 (2019)（无声子 SSH-HHG 基准）；Ghimire et al., Nat. Phys. 7, 138 (2010)（固体 HHG 首观测）
 *方法卡回补 2026-09-27*
 
+
+## 合并自「Polaronic Effect in High-Harmonic Generation」
+
+## 阅读笔记
+
+### general-ssh-weyl-20260920
+
+**标题**: Polaronic Effect in High-Harmonic Generation
+**作者**: Gabriel Caceres-Aravena, Dieter Bauer
+**期刊/日期**: arXiv:2508.14633v1, 2025-08-20; quant-ph
+
+### 研究问题（Research Question）
+本研究探讨在SSH链中引入Holstein型电子-声子（e-ph）耦合形成极化子（polaron）后，对高次谐波谱产生何种定量影响？极化子效应如何改变电子本征能谱和HHG产率？这是HHG研究中相对e-e相互作用被忽视的维度。
+
+### 研究背景（Background）
+此前SSH HHG研究有三种：TDDFT（Jürß-Bauer 2018）、无e-e紧束缚（1902.04120）、含Hubbard e-e（2406.04114）。但Holstein型e-ph耦合对SSH HHG的影响此前未被探索。Holstein模型是研究极化子的经典框架，涉及超导、反铁磁、电荷有序等多种凝聚态现象；局部声子导致电子-声子束缚形成准粒子极化子，对低能激发有重要影响。
+
+### 研究方法（Methods）
+构造SSH-Holstein哈密顿量：SSH电子跳跃项 + 局域量子谐振子声子（ω_ph） + Holstein耦合γ（γ·n_i·(a_i+a_i†)）。总希尔伯特空间为电子空间⊗声子空间，后者指数增长，故限制为短链（少量单胞，每位点声子截断L）。使用紧束缚+Crank-Nicolson时间演化，扫描γ与ω_ph参数空间，对比无e-ph（L=1）极限。
+
+### 主要发现与核心结论（Main Results）
+1. **新能级填充带隙**：e-ph耦合在原SSH带隙中引入新态，这些态可从基态跃迁，导致谐波产率**最多增加两个数量级**（出现在L=3-6的13阶谐波附近）。2. **声子云跟随电子云**：电-声密度分布显示极化子束缚特征。3. **声子态主导低能发射**：随着γ增强和ω_ph降低，低能态被占据，导致近第一激发态区域的谐波产率反而下降；高能发射被抑制。
+
+### 潜在研究方向（Future Directions）
+突破当前短链限制，需DMRG、tDMRG或量子蒙特卡罗等方法扩展至大体系；与Hubbard项结合，研究Holstein-Hubbard模型中极化子-Mott绝缘体竞争；推广至SSH以外的其他晶格（如Kagome、Haldane）；实验对应：极化子效应在固体HHG中的可观测信号（如时间分辨ARPES配合强场探测）；探索声子辅助的谐波通道作为相关材料超快响应的新控制机制。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Polaronic Effect in High-Harmonic Generation]]
+- [[1902.04120]]
+- [[2406.04114]]
+- [[arpes]]
+- [[general-ssh-weyl-20260920]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

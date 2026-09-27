@@ -2,13 +2,15 @@
 title: "2025-2502_16353-full-film-dry-transfer-of-mbe-grown-van-der-waals-materials"
 type: "papers"
 created: "2026-09-27T03:16:42Z"
-updated: "2026-09-27T04:58:16Z"
+updated: "2026-09-27T12:17:48Z"
 tags: []
-related: ["pump-probe", "强场超快", "拓扑绝缘体"]
+related: ["general-mos2-20260905", "pump-probe", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2502.16353-full-film-dry-transfer-of-mbe-grown-van-der-waals-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:48Z"
+merged_from: ["wiki/papers/2502.16353.md"]
 ---
 
 • # MBE 生长范德华材料的全膜干法转移（PCL 聚合物辅助转移法）
@@ -125,9 +127,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Full-film dry transfer of MBE-grown van der Waals materials」
+
+## 阅读笔记
+
+### general-mos2-20260905
+
+### 研究问题（Research Question）
+论文研究如何用聚合物辅助干法转移实现MBE生长的二维范德华材料（涵盖TMD、拓扑绝缘体、二维磁体）的整片剥离与转移，以解决"MBE膜与衬底粘附过强"这一长期工艺瓶颈。
+
+### 研究背景（Background）
+MBE能制备大面积、高晶体质量的2D vdW薄膜，但因膜-衬底强粘附，干法剥离与转移至其他衬底极为困难，严重限制了MBE膜在堆叠/扭转异质结构与异质集成中的应用。需要一种普适、可保持材料本征物性（尤其对气敏二维磁体而言）的整片转移方法。
+
+### 研究方法（Methods）
+开发聚合物辅助干法转移工艺，分别针对TMD（如MoSe₂、WSe₂等）、拓扑绝缘体（Bi₂Se₃类）和二维磁体（Cr-基/I-基TMD等）进行系统剥离测试；对比转移前后磁体的居里温度和磁滞回线，验证转移对磁性的影响。
+
+### 主要发现与核心结论（Main Results）
+该方法成功实现MBE生长的多种2D vdW材料的全膜转移。关键结论：转移工艺不破坏气敏二维磁体的磁性，居里温度与磁滞回线在转移前后保持一致。这打开了MBE膜在异质集成与扭转堆叠中的实用化路径。
+
+### 潜在研究方向（Future Directions）
+未来工作包括：扭转角统计分布的定量评估（与MoS₂等HHG课题中的"扭转角精度"直接关联）；把MBE膜转移与扭转堆叠工艺标准化；扩展到更多层数和异质组合；并探索该转移膜在光学（如HHG）与电学（如CEP光电流）测量中的器件兼容性-路径兼容性。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[pump-probe]]
 - [[强场超快]]
 - [[拓扑绝缘体]]

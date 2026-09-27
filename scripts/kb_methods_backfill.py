@@ -255,11 +255,23 @@ def _format_method_card(card: Dict[str, Any]) -> str:
 
 
 def _append_method_card(page_path: Path, card: Dict[str, Any]) -> None:
-    """蒸馏页追加方法卡小节（不动既有正文；重跑先移除旧卡保持幂等）。"""
+    """蒸馏页追加方法卡小节（不动既有正文；重跑先移除旧卡保持幂等）。
+
+    v7.1.2 防御（用户裁决 2026-09-27）：旧版仅按 METHOD_CARD_HEADING + BACKFILL_MARKER
+    完整对匹配移除，导致仅有 marker（无标题）的空壳卡残留污染论文页——v7.0.6
+    上线期间 8 张 28B 空壳即此原因（v7.1.1 已批量清理）。v7.1.2 进一步把正则
+    放宽到"前面任意 ## 标题前"，覆盖 marker 前是 "## 来源"/"## 关联概念"
+    等其他二级标题的情形。
+    """
     text = page_path.read_text(encoding="utf-8")
     if BACKFILL_MARKER in text:
+        # 模式 1：完整卡节（METHOD_CARD_HEADING + BACKFILL_MARKER）
         text = re.sub(
             rf"\n?{re.escape(METHOD_CARD_HEADING)}\n{re.escape(BACKFILL_MARKER)}.*?(?=\n## |\Z)",
+            "", text, flags=re.S)
+        # 模式 2：孤 marker（无标题行，marker 前是任意二级标题）—v7.0.6/v7.0.7 残留
+        text = re.sub(
+            rf"\n{re.escape(BACKFILL_MARKER)}\s*(?=\n<|\n## |\Z)",
             "", text, flags=re.S)
     text = text.rstrip("\n") + "\n" + _format_method_card(card)
     page_path.write_text(text, encoding="utf-8")
@@ -458,6 +470,27 @@ def _self_check() -> int:
         failures.append("done 误判：仅有标记无方法卡小节")
     if not _has_method_card(f"正文\n{METHOD_CARD_HEADING}\n{BACKFILL_MARKER}\n内容"):
         failures.append("done 漏判：完整方法卡未识别")
+    # v7.1.2 防御：孤 marker 重写应能清掉
+    # 构造一个含孤 marker（前后是 ## 来源 / <!-- linsai-wikilinks -->）的页面，
+    # 调 _append_method_card 验证旧 marker 被清
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        from pathlib import Path as _P
+        test_path = _P(td) / "test.md"
+        test_path.write_text(
+            "正文\n\n## 来源\n\n<!-- methods-backfill:v1 -->\n\n<!-- linsai-wikilinks -->\n## 关联概念\n\n- [[X]]\n",
+            encoding="utf-8")
+        _append_method_card(test_path, {
+            "method_name": "test", "principle": "p",
+            "params": [{"item": "k", "value": "v", "source": "s"}],
+            "boundary": "b", "representative": "r"})
+        new_text = test_path.read_text(encoding="utf-8")
+        # 旧 marker 应被清（至少 marker 出现次数从 1 降到 1 = 新 marker）
+        if new_text.count(BACKFILL_MARKER) > 1:
+            failures.append("孤 marker 清理失败：v7.1.2 防御正则需放宽")
+        # 新卡应包含方法名
+        if "test" not in new_text:
+            failures.append("新方法卡未写入")
     # 4) raw stem 映射
     sample = sorted(PAPERS_DIR.glob("2026-*.md"))
     if sample:

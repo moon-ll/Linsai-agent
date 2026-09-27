@@ -2,13 +2,15 @@
 title: "2024-2406_04114-harmonic-generation-with-topological-edge-states-and-electro"
 type: "papers"
 created: "2026-09-27T03:08:04Z"
-updated: "2026-09-27T04:58:06Z"
+updated: "2026-09-27T12:17:46Z"
 tags: []
-related: ["dmft", "pump-probe"]
+related: ["1902.04120", "dmft", "general-ssh-weyl-20260920", "pump-probe"]
 source_raw: "2024-2406.04114-harmonic-generation-with-topological-edge-states-and-electro.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:46Z"
+merged_from: ["wiki/papers/2406.04114.md"]
 ---
 
 • # SSH-Hubbard 链中拓扑边态与电子-电子相互作用下的谐波产生
@@ -86,9 +88,37 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 合并自「Harmonic generation with topological edge states and electron-electron interaction」
+
+## 阅读笔记
+
+### general-ssh-weyl-20260920
+
+**标题**: Harmonic generation with topological edge states and electron-electron interaction
+**作者**: Siamak Pooyan, Dieter Bauer
+**期刊/日期**: arXiv:2406.04114v2, 2024-06-06 (v1), 2024-12-26 (v2); quant-ph
+
+### 研究问题（Research Question）
+核心问题是：在SSH紧束缚模型中加入Hubbard电子-电子（e-e）相互作用后，之前在无相互作用极限下发现的"拓扑相谐波产率比平庸相高若干数量级"的效应是否依然存在？能否用仅包含少数多体态的简化模型重现这一现象？
+
+### 研究背景（Background）
+Bauer & Hansen (PRL 2018) 用TDDFT、Jürß & Bauer (PRB 2019, 即1902.04120) 用紧束缚模型证明SSH链中边态导致次带隙谐波产率剧增。然而这些研究均忽略e-e相互作用。Hubbard模型在Mott绝缘体HHG（Murakami 2018、Silva 2018）和双原子环（Baldea 2004）的研究中被广泛使用，但其与拓扑边态结合的效应尚未探讨。
+
+### 研究方法（Methods）
+作者构造SSH-Hubbard模型：紧束缚SSH项（内胞跳跃t₁、胞间跳跃t₂）+ 短程Hubbard项U，作用在半填满有限链上。使用精确对角化求解12格点半填满的多体本征态。在长度规范下耦合线偏振激光（正弦平方包络，频率远小于带隙），时间传播使用Crank-Nicolson方法。系统比较平庸相（t₁<t₂）与拓扑相（t₁>t₂），扫描U值。
+
+### 主要发现与核心结论（Main Results）
+1. **e-e相互作用不破坏拓扑信号**：在中等U值范围内，平庸相与拓扑相的谐波产率差异（特别是次带隙谐波）依然保持若干数量级，与无相互作用情况定性一致。2. **强U使两相HHG都失效**：当U过大时，关联效应压制谐波产率，拓扑对比消失。3. **少数多体态足够**：第一平台区谐波可用仅包含基态和几个低激发多体态的少能级模型精确再现，大幅降低计算成本。
+
+### 潜在研究方向（Future Directions）
+扩展至更长链（当前受限于精确对角化的指数标度），探索尺寸效应；引入长程库仑相互作用与Hund耦合；检验拓扑边态在相互作用情形下是否仍可称为"拓扑"的严格判据；与DMET、tDMRG等张量网络方法结合以处理更大体系；探索温度与无序对拓扑谐波对比的影响。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1902.04120]]
 - [[dmft]]
+- [[general-ssh-weyl-20260920]]
 - [[pump-probe]]
 <!-- /linsai-wikilinks -->

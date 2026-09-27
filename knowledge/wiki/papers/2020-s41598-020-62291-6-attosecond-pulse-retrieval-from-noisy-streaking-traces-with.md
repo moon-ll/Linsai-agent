@@ -62,8 +62,6 @@ digest_level: "abstract"
   - 原始材料：2020-s41598-020-62291-6-attosecond-pulse-retrieval-from-noisy-streaking-traces-with.md
   - 蒸馏时间：2026-09-27T00:56:05Z
 
-<!-- methods-backfill:v1 -->
-
 <!-- linsai-wikilinks -->
 ## 关联概念
 

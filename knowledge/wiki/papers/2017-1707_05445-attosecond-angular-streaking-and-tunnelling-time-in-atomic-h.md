@@ -66,3 +66,23 @@ digest_level: "fulltext"
 
 - [[三步模型]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：原子氢 attoclock 基准实验（REMI + 双组 3D-TDSE + Yukawa 对照）：隧穿时间延迟上限 1.8 as（瞬时隧穿判定）
+
+**原理**：原子氢（最简两体系统，可精确 3D-TDSE）+ REMI 电子-质子符合 + attoclock 椭偏（ε=0.84±0.01，770 nm/6 fs/1.65–3.9×10¹⁴ W/cm²）：实验角偏移与两套独立库仑势 TDSE 高度一致；短程 Yukawa 势（同基态能量无长程尾）角偏移为零——证明 attoclock 角偏移完全来自长程库仑散射而非隧穿时间延迟。1° ≈ 7.13 as；Yukawa 偏离零线 ≤0.25° → 隧穿延迟上限 1.8 as；排除 Keldysh/Büttiker-Landauer/EWS/Pollack-Miller/Larmor/Bohmian 时间定义（均几十~几百 as）。CEP 未稳→8 个 CEP 平均；lmax 40–100 按强度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | 原子氢射流（射频放电源，50% 解离）；6 cm/26 V/cm 偏转板去带电粒子+淬灭 H 2s；0.5 mm 孔径超声射流；源室 10⁻⁵ mbar | 研究方法 |
+| 激光 | FEMTOPOWER Compact Pro CE-Phase；770 nm、6 fs FWHM、1 kHz；ε=0.84±0.01；1.65–3.9×10¹⁴ W/cm² | 研究方法 |
+| REMI | 电子-质子符合；虚假符合 <4%（控制每脉冲电离事件数）；偏振参考角 ~3° | 研究方法 |
+| 角偏移/延迟上限 | 1.95×10¹⁴ W/cm² 下 B-C 峰角偏移 10.87°±1.42°；1°≈7.13 as；Yukawa ≤0.25° → 隧穿延迟上限 1.8 as（瞬时） | 主要发现 |
+| TDSE | 两独立组 3D-TDSE 非相对论电偶极；球谐展开+径向网格+Matrix Iterative Method；8 CEP 平均；lmax=40（1.4×10¹⁴）或 100（3.9×10¹⁴）；Yukawa 对照 U_Y=−Z/r·e^(−r/a)（Z=1.908/a=1，同基态能量） | 研究方法·理论计算 |
+
+**适用边界**：原子氢单体系（多电子/分子/凝聚相推广需分离 e-e 关联+核运动+取向影响）；1.8 as 上限基于当前强度与分辨率（zeptosecond 重探开放）；隧穿瞬时性与波函数坍缩瞬时性的关联（哥本哈根诠释）为哲学层面开放；>3.9×10¹⁴ W/cm² 强度区库仑散射图像是否维持未验。
+**代表作**：Sainadh et al. Nature 566 (2019)（Griffith/MPIK 合作）；Torlina et al. 2015（瞬时隧穿理论预言）
+*方法卡回补 2026-09-27*

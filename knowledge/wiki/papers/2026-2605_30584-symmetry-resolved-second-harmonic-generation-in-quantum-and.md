@@ -2,13 +2,15 @@
 title: "2026-2605_30584-symmetry-resolved-second-harmonic-generation-in-quantum-and"
 type: "papers"
 created: "2026-09-27T03:27:36Z"
-updated: "2026-09-27T04:58:44Z"
+updated: "2026-09-27T12:17:53Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["general-mos2-20260905", "固体高次谐波"]
 source_raw: "2026-2605.30584-symmetry-resolved-second-harmonic-generation-in-quantum-and.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-09-27T12:17:53Z"
+merged_from: ["wiki/papers/2605.30584.md"]
 ---
 
 • # 对称分辨二次谐波产生（RA-SHG）在量子与功能材料中的序参量识别——综述深度阅读笔记
@@ -107,8 +109,18 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - 说明：所见全文在 §2.1.1 处截断，第 2.1.1–5 节仅据摘要与章节导言层级信息处理，未展开具体案例；参考文献 [1–6] 等的作者信息在截断部分，保持原文编号、未做挂靠。
 
+
+## 合并自「Symmetry-Resolved Second Harmonic Generation in Quantum and Functional Materials」
+
+## 阅读笔记
+
+### general-mos2-20260905
+
+让我获取论文中更详细的章节内容，特别是关于未来方向和应用案例部分。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->
