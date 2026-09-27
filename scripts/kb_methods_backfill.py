@@ -2,42 +2,43 @@
 """存量论文页方法卡回补（v7.0.6 批次一·方法学升级主体）。
 
 背景：v7.0.5 起新蒸馏带方法卡（literature-reading 五节），但 ~2100 篇
-存量 papers 页是旧格式——方案写作缺可实施细节的根因。本脚本按
-"课题相关优先"策略回补方法素材：
+存量 papers 页是旧格式——方案写作缺可实施细节的根因。
+
+**零 LLM 设计（v7.0.7 用户裁决）**：方法卡提取由 ZCode 自动化任务
+执行（ZCode 会话即模型，直接读页面写方法卡），本脚本不调用项目的
+llm_gateway/hermes LLM 链。职责分工：
+    - 本脚本（零 LLM）：扫描分级 / 工作清单发射 / 方法卡落盘工具 /
+      台账断点管理；
+    - ZCode 自动化任务（闲时/定时）：消费 --worklist 清单，逐页提取
+      方法卡，经 _append_method_card 写入并更新台账（库调用，零 LLM）。
 
 扫描分级（零 LLM）：
-    A 级：页内已有方法内容（装置/参数/序列等特征命中）→ 页内重排
-          方法卡（低成本，直接格式化，不调 LLM 也可只打标）；
-    B 级：页薄但来源 raw 有 has_fulltext 全文 → 回原文按方法卡提取
-          （GLM，每篇 1 次调用）；
+    A 级：页内已有方法内容（装置/参数/序列等特征命中）→ 页内重排；
+    B 级：页薄但来源 raw 有 has_fulltext 全文 → 回原文提取；
     C 级：无全文且页薄 → 跳过（留待未来深读）。
-优先集：10 个活跃课题 00 号设想的方法关键词命中的 KB 检索 top-N 页。
-
-批处理执行：
-    --batch N 并发 3 路（ThreadPool，LLM IO 密集）；台账
-    memory/methods-backfill-state.json 记 per-page 状态，断点续跑；
-    429/失败自动降速重试（复用 llm_gateway 降级链）。
-
-写入：蒸馏页追加/更新 "## 研究方法（方法卡）" 小节——不动既有正文
-（幂等：已含方法卡小节且标记 done 的页跳过）。
+优先集：活跃课题 00 号设想的方法关键词命中的 KB 检索 top-N 页。
 
 用法：
-    python3 scripts/kb_methods_backfill.py --scan               # 分级扫描（零 LLM）
-    python3 scripts/kb_methods_backfill.py --batch 20           # 回补 20 篇（并发）
-    python3 scripts/kb_methods_backfill.py --batch 20 --all     # 不限优先集
-    python3 scripts/kb_methods_backfill.py --status             # 台账进度
+    python3 scripts/kb_methods_backfill.py --scan            # 分级扫描
+    python3 scripts/kb_methods_backfill.py --worklist 60     # 发射待处理清单
+    python3 scripts/kb_methods_backfill.py --status          # 台账进度
     python3 scripts/kb_methods_backfill.py --self-check
 
-规范：仅标准库；JSON ensure_ascii=False, indent=2；写走 kb_wiki 门面。
+ZCode 任务消费方式（库调用，不经过 LLM 网关）：
+    from kb_methods_backfill import _append_method_card, _load_state, _save_state, PAPERS_DIR
+    card = {"method_name": ..., "principle": ..., "params": [...],
+            "boundary": ..., "representative": ...}   # ZCode 读页后自行撰写
+    _append_method_card(PAPERS_DIR / f"{page}.md", card)
+    st = _load_state(); st["pages"][page] = {"status": "ok", "grade": "A", "at": ...}; _save_state(st)
+
+规范：仅标准库；JSON ensure_ascii=False, indent=2。
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -58,14 +59,14 @@ PAPERS_DIR = PROJECT_ROOT / "knowledge" / "wiki" / "papers"
 RAW_DIR = PROJECT_ROOT / "knowledge" / "raw" / "papers"
 CACHE_DIR = PROJECT_ROOT / "knowledge" / "raw" / "pdfs" / "_text_cache"
 STATE_PATH = PROJECT_ROOT / "memory" / "methods-backfill-state.json"
+WORKLIST_PATH = PROJECT_ROOT / "memory" / "methods-backfill-worklist.json"
 LIFECYCLE_PATH = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
 
 METHOD_CARD_HEADING = "## 研究方法（方法卡）"
 BACKFILL_MARKER = "<!-- methods-backfill:v1 -->"
 
-# LLM 提取串行锁（限流期并发只会加剧 429；workers 仅并行文件 IO）
-import threading
-_LLM_SERIAL_LOCK = threading.Lock()
+# 台账终态（不再进入工作清单）
+_TERMINAL = ("ok", "no_method", "failed_final")
 
 # 页内方法内容特征（A 级判定；命中 ≥2 视为有方法内容）
 _METHOD_FEATURES = (
@@ -73,18 +74,6 @@ _METHOD_FEATURES = (
     "分辨率", "波段", "中心波长", "重复频率", "脉宽", "温控", "真空",
     "计算设置", "k 网格", "泛函", "网格", "截断能", "赝势", "超胞",
     "样品制备", "解理", "生长", "掺杂浓度", "实验步骤", "采集",
-)
-
-# LLM 提取 system prompt（对齐 literature-reading 五节方法卡标准）
-_EXTRACT_SYSTEM = (
-    "你是林赛，从论文全文中提取方法学方法卡，供课题方案写作引用。"
-    "只提取原文中实际出现的方法信息，数值原样保留（含单位），无出处的参数不写，"
-    "不得虚构。输出合法 JSON："
-    '{"method_name": "方法名", "principle": "测什么/算什么，核心机制两三句", '
-    '"params": [{"item": "参数项", "value": "数值+单位", "source": "原文出处简述"}], '
-    '"boundary": "适用边界/失效条件（一句话，无则空串）", '
-    '"representative": "代表作（作者+年份，无则空串）"}。'
-    "若全文无实质方法内容，输出 {\"skip\": true}。"
 )
 
 
@@ -103,7 +92,6 @@ def _proposal_method_keywords() -> List[str]:
             prop_dir = PROJECT_ROOT / "research_proposals" / st.get("status", "optimizing") / pid
             for f in sorted(prop_dir.glob("00_*.md")):
                 text = f.read_text(encoding="utf-8")[:3000]
-                # 方法相关词：英文方法缩写 + 中文方法词
                 kws.update(re.findall(r"\b(?:HHG|TDDFT|SBE|TDSE|FROG|RABBITT|VMI|COLTRIMS|MOCVD|CVD|MBE|DFT|THz|XUV|OAM|SHG)\b", text))
                 for w in re.findall(r"[一-龥]{2,6}(?:光谱|谱学|测量|探测|计算|模拟|沉积|外延|解理|泵浦|探测|调控)", text):
                     kws.add(w)
@@ -143,12 +131,13 @@ def _page_has_methods(text: str) -> bool:
 
 
 def _has_method_card(text: str) -> bool:
-    return METHOD_CARD_HEADING in text or BACKFILL_MARKER in text
+    """已回补判定：方法卡小节与标记**同时**存在（v7.0.7 修正——旧口径
+    只查标记，早期"溢出打标"的 66 页有标记无卡片，被误判 done 卡死）。"""
+    return METHOD_CARD_HEADING in text and BACKFILL_MARKER in text
 
 
 def _raw_stem_for(page_stem: str) -> Optional[Path]:
-    """页 stem → raw 源文件（has_fulltext 判定 + B 级全文定位）。"""
-    # 页名如 2026-2608_04875-xxx ← raw 2026-2608.04875-xxx
+    """页 stem → raw 源文件。"""
     candidates = []
     m = re.match(r"^(\d{4})-(\d{4})_(\d{4,5})-(.*)", page_stem)
     if m:
@@ -216,7 +205,7 @@ def scan_pages(limit: int = 0, only_priority: bool = True) -> Dict[str, List[Dic
 
 
 # ---------------------------------------------------------------------------
-# 方法卡写入
+# 方法卡落盘工具（ZCode 任务库调用）
 # ---------------------------------------------------------------------------
 
 def _format_method_card(card: Dict[str, Any]) -> str:
@@ -251,14 +240,14 @@ def _append_method_card(page_path: Path, card: Dict[str, Any]) -> None:
     text = page_path.read_text(encoding="utf-8")
     if BACKFILL_MARKER in text:
         text = re.sub(
-            rf"\n{re.escape(METHOD_CARD_HEADING)}\n{re.escape(BACKFILL_MARKER)}.*?(?=\n## |\Z)",
+            rf"\n?{re.escape(METHOD_CARD_HEADING)}\n{re.escape(BACKFILL_MARKER)}.*?(?=\n## |\Z)",
             "", text, flags=re.S)
     text = text.rstrip("\n") + "\n" + _format_method_card(card)
     page_path.write_text(text, encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
-# 批处理（并发 + 台账）
+# 台账 + 工作清单
 # ---------------------------------------------------------------------------
 
 def _load_state() -> Dict[str, Any]:
@@ -273,133 +262,48 @@ def _save_state(st: Dict[str, Any]) -> None:
         save_json(STATE_PATH, st)
 
 
-def _extract_card_for_page(page_stem: str, fulltext_rel: str) -> Dict[str, Any]:
-    """B 级：回原文提取方法卡（LLM）。返回 {status, card?}。"""
-    try:
-        from llm_gateway import is_llm_available, llm_complete
-        from weekend_pipeline.input_jobs import _llm_json  # JSON 解析通道复用
-    except Exception as e:
-        return {"status": "failed", "error": f"LLM 通道不可用: {e}"}
-    if not is_llm_available():
-        return {"status": "failed", "error": "LLM 不可用"}
-    ft_path = PROJECT_ROOT / fulltext_rel
-    try:
-        ft = ft_path.read_text(encoding="utf-8")
-    except Exception as e:
-        return {"status": "failed", "error": f"全文读取失败: {e}"}
-    # 方法章节启发式截取：Methods/方法/实验/计算细节命中区放大窗口
-    if len(ft) > 30000:
-        m = re.search(r"(?:Methods|方法|实验装置|实验方法|计算方法|Simulation|Experimental)", ft)
-        if m:
-            start = max(0, m.start() - 500)
-            ft = ft[start:start + 30000]
-        else:
-            ft = ft[:30000]
-    user = f"论文标题：{page_stem}\n\n【论文全文（截取）】\n{ft}"
-    card = _llm_json(_EXTRACT_SYSTEM, user, timeout=180, prefer="kb_distill_deep")
-    if not isinstance(card, dict):
-        return {"status": "failed", "error": "LLM 输出解析失败"}
-    if card.get("skip"):
-        return {"status": "no_method"}
-    if not card.get("method_name") or not card.get("params"):
-        return {"status": "no_method"}
-    return {"status": "ok", "card": card}
+def emit_worklist(batch: int, only_priority: bool = True) -> Dict[str, Any]:
+    """发射待处理工作清单（零 LLM，供 ZCode 自动化任务消费）。
 
-
-def _process_a_page(page_stem: str) -> Dict[str, Any]:
-    """A 级：页内已有方法内容——打标记 + 方法卡标题锚（正文保持）。
-
-    页内方法内容已在正文小节中，重排收益低且有破坏风险；本处理只
-    加 BACKFILL_MARKER 注释行（幂等跳过的依据）+ 记台账，把 LLM 预算
-    留给 B 级。标记本身让 _has_method_card 命中，后续不再扫。
+    目标 = 台账非终态页 ∪ 扫描新发现页（含历史"溢出打标"卡死页——
+    v7.0.7 修正后标记页无卡片会重新入选）。
     """
-    page_path = PAPERS_DIR / f"{page_stem}.md"
-    text = page_path.read_text(encoding="utf-8")
-    if BACKFILL_MARKER not in text:
-        text = text.rstrip("\n") + f"\n{BACKFILL_MARKER}\n"
-        page_path.write_text(text, encoding="utf-8")
-    return {"status": "tagged"}
-
-
-def _extract_card_from_page(page_stem: str) -> Dict[str, Any]:
-    """A 级：页内方法内容重排为方法卡（LLM，输入短、成本低）。
-
-    v7.0.6 实测：并发窗口内 is_llm_available() 偶发 False（首次导入
-    竞争），且限流期并发只会加剧 429——LLM 调用改全局锁串行，
-    workers 仅并行化文件 IO 部分。
-    """
-    try:
-        from weekend_pipeline.input_jobs import _llm_json
-    except Exception as e:
-        return {"status": "failed", "error": f"LLM 通道不可用: {e}"}
-    page_path = PAPERS_DIR / f"{page_stem}.md"
-    try:
-        text = page_path.read_text(encoding="utf-8")
-    except Exception as e:
-        return {"status": "failed", "error": f"页读取失败: {e}"}
-    user = f"论文蒸馏页（已含方法相关内容）：\n\n{text[:12000]}"
-    with _LLM_SERIAL_LOCK:
-        card = _llm_json(_EXTRACT_SYSTEM, user, timeout=150, prefer="kb_distill")
-    if not isinstance(card, dict):
-        return {"status": "failed", "error": "LLM 输出解析失败"}
-    if card.get("skip") or not card.get("method_name") or not card.get("params"):
-        return {"status": "no_method"}
-    return {"status": "ok", "card": card}
-
-
-def run_batch(batch: int, only_priority: bool = True, workers: int = 3) -> Dict[str, Any]:
-    """执行一批回补：A 级页内重排 + B 级全文提取（均 LLM，并发+台账）。"""
     st = _load_state()
     grades = scan_pages(only_priority=only_priority)
-
-    # A 级：页内方法内容重排（课题相关优先集内全做）
-    a_targets = [x for x in grades["A"]
-                 if st["pages"].get(x["page"], {}).get("status") not in ("ok", "no_method")]
-    ok = fail = skip = tagged = 0
-    a_batch = a_targets[:batch]
-
-    def _do_extract(item: Dict[str, Any]) -> Dict[str, Any]:
-        return _extract_card_from_page(item["page"])
-
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futs = {pool.submit(_do_extract, x): x for x in a_batch}
-        for fut in as_completed(futs):
-            item = futs[fut]
+    targets: List[Dict[str, Any]] = []
+    seen = set()
+    for grade in ("A", "B"):
+        for item in grades[grade]:
             page = item["page"]
-            try:
-                r = fut.result()
-            except Exception as e:
-                r = {"status": "failed", "error": str(e)}
-            if r["status"] == "ok":
-                try:
-                    _append_method_card(PAPERS_DIR / f"{page}.md", r["card"])
-                    st["pages"][page] = {"status": "ok", "grade": "A", "at": now_utc()}
-                    ok += 1
-                except Exception as e:
-                    st["pages"][page] = {"status": "failed", "grade": "A", "error": str(e)}
-                    fail += 1
-            elif r["status"] == "no_method":
-                st["pages"][page] = {"status": "no_method", "grade": "A", "at": now_utc()}
-                skip += 1
-            else:
-                rec = st["pages"].setdefault(page, {"status": "pending", "grade": "A"})
-                rec["attempts"] = rec.get("attempts", 0) + 1
-                rec["last_error"] = r.get("error", "")[:200]
-                if rec["attempts"] >= 3:
-                    rec["status"] = "failed_final"
-                fail += 1
-    # A 级超额部分（本批没轮到的）先打标记防重复扫描
-    for item in a_targets[batch:]:
-        page = item["page"]
-        if st["pages"].get(page, {}).get("status") not in ("ok", "no_method"):
-            _process_a_page(page)
-            st["pages"][page] = {"status": "tagged", "grade": "A", "at": now_utc()}
-            tagged += 1
-    _save_state(st)
-    print(f"  ✓ A 级重排 ok={ok} no_method={skip} failed={fail} 溢出打标={tagged}")
-    if _log:
-        _log.info(f"[methods-backfill] A: ok={ok} skip={skip} fail={fail} tagged={tagged}")
-    return {"a_done": ok, "a_failed": fail, "a_tagged": tagged, "b_done": 0, "b_failed": 0}
+            seen.add(page)
+            if st["pages"].get(page, {}).get("status") in _TERMINAL:
+                continue
+            targets.append({
+                "page": page,
+                "grade": grade,
+                "fulltext": item.get("fulltext", ""),
+                "prior_status": st["pages"].get(page, {}).get("status", "new"),
+            })
+            if len(targets) >= batch:
+                break
+        if len(targets) >= batch:
+            break
+    # 台账里挂着的 pending/failed（不在本次扫描目标里的）也带上
+    for page, rec in st["pages"].items():
+        if len(targets) >= batch:
+            break
+        if page in seen or rec.get("status") in _TERMINAL:
+            continue
+        targets.append({"page": page, "grade": rec.get("grade", "A"),
+                        "fulltext": "", "prior_status": rec.get("status")})
+    save_json(WORKLIST_PATH, {"emitted_at": now_utc(), "count": len(targets),
+                              "targets": targets})
+    print(f"  ✓ 工作清单: {len(targets)} 页 → {WORKLIST_PATH.relative_to(PROJECT_ROOT)}")
+    for t in targets[:6]:
+        print(f"    [{t['grade']}|{t['prior_status']}] {t['page'][:60]}")
+    if len(targets) > 6:
+        print(f"    …共 {len(targets)} 页")
+    return {"count": len(targets)}
 
 
 def show_status() -> None:
@@ -426,8 +330,12 @@ def _self_check() -> int:
         failures.append("A 级误判：无方法内容命中")
     if not _page_has_methods("样品制备采用机械解理，测量序列覆盖 40 个温度点，脉宽 30 fs"):
         failures.append("A 级漏判：特征命中不足")
-    # 3) raw stem 映射
-    import glob as _g
+    # 3) 已回补判定必须同时含小节与标记（防溢出打标卡死复发）
+    if _has_method_card(f"正文\n{BACKFILL_MARKER}\n"):
+        failures.append("done 误判：仅有标记无方法卡小节")
+    if not _has_method_card(f"正文\n{METHOD_CARD_HEADING}\n{BACKFILL_MARKER}\n内容"):
+        failures.append("done 漏判：完整方法卡未识别")
+    # 4) raw stem 映射
     sample = sorted(PAPERS_DIR.glob("2026-*.md"))
     if sample:
         raw = _raw_stem_for(sample[0].stem)
@@ -437,16 +345,16 @@ def _self_check() -> int:
         for x in failures:
             print(f"✗ {x}")
         return 1
-    print("✓ kb_methods_backfill 自检通过")
+    print("✓ kb_methods_backfill 自检通过（零 LLM）")
     return 0
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="存量论文页方法卡回补")
-    parser.add_argument("--scan", action="store_true", help="分级扫描（零 LLM）")
-    parser.add_argument("--batch", type=int, default=0, help="执行一批回补（N 篇 B 级）")
+    parser = argparse.ArgumentParser(description="存量论文页方法卡回补（零 LLM 编排层）")
+    parser.add_argument("--scan", action="store_true", help="分级扫描")
+    parser.add_argument("--worklist", type=int, default=0, metavar="N",
+                        help="发射 N 页待处理工作清单（ZCode 任务消费）")
     parser.add_argument("--all", action="store_true", help="不限优先集（全库）")
-    parser.add_argument("--workers", type=int, default=3, help="B 级并发数")
     parser.add_argument("--status", action="store_true", help="台账进度")
     parser.add_argument("--self-check", action="store_true", help="运行自检")
     args = parser.parse_args(argv)
@@ -459,11 +367,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         grades = scan_pages(only_priority=not args.all)
         for g in ("done", "A", "B", "C"):
             print(f"{g}: {len(grades[g])}")
-        if grades["B"][:5]:
-            print("B 级样例:", [x["page"][:40] for x in grades["B"][:5]])
         return 0
-    if args.batch:
-        run_batch(args.batch, only_priority=not args.all, workers=args.workers)
+    if args.worklist:
+        emit_worklist(args.worklist, only_priority=not args.all)
         return 0
     parser.print_help()
     return 1

@@ -111,21 +111,6 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
         "purpose": "每日 18:50 知识库蒸馏第二档（--auto + kb_linker 补边）",
         "depends": [],
     },
-    # v7.0.6（方法学升级批次一/三）：存量论文页方法卡回补 + 课题素材包
-    # 刷新——提速节奏每日双时段各 30 篇（台账断点续跑，LLM 串行防限流）；
-    # 优先集 = 活跃课题关键词命中页，--all 可扩全量。
-    "lc-kb-methods-backfill-am": {
-        "schedule": "5 13 * * *",
-        "category": "framework",
-        "purpose": "每日 13:05 方法卡回补 30 篇 + 课题素材包刷新（v7.0.6）",
-        "depends": [KB_DISTILL_CRON_NAME],
-    },
-    "lc-kb-methods-backfill-pm": {
-        "schedule": "55 18 * * *",
-        "category": "framework",
-        "purpose": "每日 18:55 方法卡回补 30 篇 + 课题素材包刷新（v7.0.6）",
-        "depends": [],
-    },
     # v6.9.70 删除后于 09-02 被重建（sync_engine __main__ 已改为真 sync_all，
     # 不再是当年的 self_check 冒充），v6.10.43 补录消除对账盲区前科。
     "lc-daily-sync": {

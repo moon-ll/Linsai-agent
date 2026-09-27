@@ -1,5 +1,31 @@
 # 变更记录
 
+## v7.0.7 - 2026-09-27 方法卡回补改零 LLM 架构：提取执行归位 ZCode 自动化（用户裁决纠偏）
+
+用户指出 v7.0.6 违背既有指示："内容直接走 ZCode 自动化任务，不调用其他
+LLM"。实际情况：kb_methods_backfill.py 的提取路径走了项目 llm_gateway
+（prefer=kb_distill 链 = MiniMax→kimi 降级），两个 cron 与闲时批次累计
+消耗约 60 次外部 LLM 调用（日志可见 MiniMax 429 与 kimi 成功记录）。
+注意：kb_distill 蒸馏管线本身用 LLM 属项目既有设计不在纠正范围；本次
+纠正的是"知识库升级任务应由 ZCode 执行"这一裁决的执行方式。
+
+- **cron 撤除**：删除 lc-kb-methods-backfill-am/pm（hermes 侧）及
+  profile 脚本；cron_manifest 与 test_monitor_cron_stale 夹具同步撤销，
+  拓扑对账 0 异常。
+- **kb_methods_backfill.py 零 LLM 重构**：剥离 _EXTRACT_SYSTEM/
+  _extract_card_* LLM 调用路径与 --batch；新增 --worklist N（发射待处理
+  清单，ZCode 任务消费）；保留扫描分级/方法卡落盘工具（_append_
+  method_card/_format_method_card）/台账断点供库调用。提取由 ZCode
+  自动化任务直接读页面撰写（ZCode 会话即模型）。
+- **顺手修复 tagged 卡死缺陷**：_has_method_card 改为"方法卡小节+标记
+  同时存在"（旧口径只查标记，v7.0.6 的"溢出打标"使 66 页有标记无卡片
+  被误判 done，永远轮不到处理——闲时批次实测发现，本版修正后这些页
+  重新入选工作清单）；溢出打标路径删除。
+- **验证**：--self-check 通过（含 done 判定新口径往返）；--worklist
+  实测发射 10 页（tagged 页正确回归）；回归 1954/1954 全绿。
+
+# 变更记录
+
 ## v7.0.6 - 2026-09-27 知识库方法学升级：方法卡回补/专题治理/课题素材包（自动化）
 
 用户需求："通过自动化任务按新需求升级知识库"（方法学素材方向，承接
