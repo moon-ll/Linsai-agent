@@ -1,5 +1,34 @@
 # 变更记录
 
+## v7.2.3 - 2026-09-28 r1 启动失败检测绑定修复（周末产出检查发现）
+
+用户指令："周末任务产出正常吗？检查一下。"（与 v7.2.1/v7.2.2 并行会话修复不同 bug）
+
+### 检查结论（2026-09-26/27 周末）
+
+- 输入链 11 轮全 done、深读 107 篇；v7.1.7 降频（15 分钟）与 v7.1.8
+  新课题优先窗口（日志 52 次）正常生效：ssh-weyl r0→3、mos2/qg r1 已启动
+- 输出端 5/5、反思链 12/12 全 done（同步 10 课题、校准注入 4、taxonomy 12、
+  论文去重 4）
+- 结构性观察：62 簇全部 linked/closed、0 open——cluster_assign 连续多周
+  assigned=0（新文献主题分散不满 3 篇起簇门槛），新课题发现链零产出，
+  属课题/簇覆盖饱和信号（每周 ~9 篇 orphan 待 42 天超龄清理）
+
+### 修复：v7.1.8 漏绑定 `_check_r1_start_failures`（controller.py）
+
+- 现象：run_micro_scheduler 每 15 分钟 tick 抛
+  `'LifecycleCronController' object has no attribute '_check_r1_start_failures'`，
+  被 except 静默吞掉（仅 DEBUG 日志），r1 启动失败检测自上线起从未生效
+- 修复：导入 + 类属性绑定（controller.py 两处）
+- 验证：get_controller() 实例 hasattr=True，真跑检测 0 条告警（当前 3 个
+  r=0 课题均已有 done job，属正常）
+
+### 新增守卫：`test_controller_binding`（2/2 通过）
+
+静态扫描 micro_scheduler 入口函数体内全部 `self._xxx(` 调用（27 处），
+逐一断言 LifecycleCronController 存在同名属性——防"新增模块级函数但漏
+绑定为方法"同类静默失效再犯。已录入 self_test --module 清单。
+
 ## v7.2.2 - 2026-09-28 gap_identify UnboundLocalError 修复
 
 体检发现（09-28 04h 报告 §2.1）：mos2 r1-rationale-gap_identify 于

@@ -66,6 +66,7 @@ from .framework import (
 )
 from .micro_scheduler import (
     _auto_retry_failed_jobs,
+    _check_r1_start_failures,
     _current_focus_slot,
     _focus_proposal_for_slot,
     _generate_round_report,
@@ -477,6 +478,10 @@ exit 0
     # ------------------------------------------------------------------
     _auto_retry_failed_jobs = _auto_retry_failed_jobs
     _current_focus_slot = _current_focus_slot
+    # v7.2.1 修复：v7.1.8 漏绑定为方法——run_micro_scheduler 内
+    # self._check_r1_start_failures() 每次抛 AttributeError 被 except
+    # 静默吞掉（仅 DEBUG 日志），r1 启动失败检测自上线起从未生效
+    _check_r1_start_failures = _check_r1_start_failures
     _focus_proposal_for_slot = _focus_proposal_for_slot
     _generate_round_report = _generate_round_report
     _get_current_day_key = _get_current_day_key
