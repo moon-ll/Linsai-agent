@@ -216,6 +216,118 @@ def cluster_similarity(a: Dict[str, Any], b: Dict[str, Any]) -> float:
 # ---------------------------------------------------------------------------
 
 
+# v7.2.4: orphan → 现有课题直连路由参数（不经簇的补充通道）
+ORPHAN_ROUTE_SIM_THRESHOLD = 0.35
+"""orphan vs 课题文本路由线。口径 = 0.6×关键词命中率 + 0.4×正文 overlap：
+
+关键词命中率（主信号，可解释）＝ orphan 关键词中其全部 2-gram/整词
+都出现在课题设想文本里的比例；正文 overlap ＝ orphan 摘要 token 落在
+课题文本中的比例（min 集合分母）。命中 50% 关键词 + 正文 0.13 →
+0.35 过线。首版标定值，观察 2 周的 routed/remaining 比例后调参。"""
+
+ORPHAN_ROUTE_MAX_PER_PROPOSAL = 5
+"""每课题每周挂载上限（防灌水：低分长尾大量涌入会稀释课题视野）。"""
+
+
+def _kw_in_text(kw: str, text_tokens: set) -> bool:
+    """关键词是否命中课题文本 token 集（v7.2.4）。
+
+    中文词：其全部相邻 2-gram 均在文本 token 集中才算命中（整词级
+    匹配，避免单 2-gram 巧合）；英文词：整词（≥3 字符 lower）在集合。
+    """
+    nk = norm_keyword(kw)
+    if not nk:
+        return False
+    if re.fullmatch(r"[a-z0-9 \-]+", nk):
+        words = [w for w in nk.split() if len(w) >= 3]
+        if not words:
+            return False
+        return all(w in text_tokens for w in words)
+    grams = {nk[i:i + 2] for i in range(len(nk) - 1)}
+    if not grams:
+        return nk in text_tokens
+    return grams.issubset(text_tokens)
+
+
+def orphan_proposal_similarity(orphan: Dict[str, Any], proposal_text: str) -> float:
+    """orphan vs 课题设想文本相似度（v7.2.4，零 LLM 确定性）。
+
+    口径：0.6×关键词命中率 + 0.4×正文 overlap。课题文本无现成
+    keywords（设想文档非摘要产物），关键词通道反向实现——逐个检查
+    orphan 关键词是否被课题文本覆盖；正文通道与 item_similarity 的
+    overlap 口径一致（短集合分母，语义"该文献核心词是否落在课题内"）。
+    """
+    p_tokens = _tokenize(proposal_text)
+    if not p_tokens:
+        return 0.0
+    kws = kw_set(orphan.get("keywords"))
+    if kws:
+        hits = sum(1 for kw in kws if _kw_in_text(kw, p_tokens))
+        kw_hit = hits / len(kws)
+    else:
+        kw_hit = 0.0
+    o_tokens = _tokenize((orphan.get("summary") or "")[:SUMMARY_TEXT_LIMIT])
+    text_ov = _overlap(o_tokens, p_tokens)
+    return 0.6 * kw_hit + 0.4 * text_ov
+
+
+def route_orphans_to_proposals(
+    registry: Dict[str, Any],
+    proposal_texts: Dict[str, str],
+    threshold: float = ORPHAN_ROUTE_SIM_THRESHOLD,
+    max_per_proposal: int = ORPHAN_ROUTE_MAX_PER_PROPOSAL,
+) -> Dict[str, Any]:
+    """orphan 池直连现有课题（v7.2.4）——不经簇的补充路由。
+
+    背景：簇池常态 linked 化后 open 簇清零（09-28 实测 62 簇 0 open），
+    recycle_orphans 二次匹配无对象；单篇不成簇的新文献（每周 ~9 篇）
+    只剩 42 天超龄清理＝知识流失。本通道以课题设想文本为靶，超阈值
+    的 orphan 挂载为课题 supplementary 信息源并移出池子（挂载动作由
+    调用方 input_jobs 执行——本函数只做匹配与池操作，保持纯函数可测）。
+
+    Args:
+        registry: 簇注册表（orphans 原地更新：命中项移除，余者保留）
+        proposal_texts: {proposal_id: 设想文本}
+        threshold: 路由线（ORPHAN_ROUTE_SIM_THRESHOLD）
+        max_per_proposal: 每课题本周挂载上限
+
+    Returns:
+        {"routed": [{"source_id", "proposal_id", "score"}...],
+         "candidates": N, "remaining": N}
+    """
+    routed: List[Dict[str, Any]] = []
+    orphans = registry.setdefault("orphans", [])
+    per_proposal: Dict[str, int] = {}
+    keep: List[Dict[str, Any]] = []
+    for o in orphans:
+        sid = o.get("source_id", "")
+        best_pid, best_score = None, 0.0
+        if sid and proposal_texts:
+            for pid, text in proposal_texts.items():
+                if per_proposal.get(pid, 0) >= max_per_proposal:
+                    continue
+                score = orphan_proposal_similarity(o, text)
+                if score > best_score:
+                    best_score, best_pid = score, pid
+        if best_pid is not None and best_score >= threshold:
+            routed.append({
+                "source_id": sid,
+                "proposal_id": best_pid,
+                "score": round(best_score, 3),
+                # v7.2.4: 原始条目副本——调用方挂载失败时塞回池防丢
+                "entry": dict(o),
+            })
+            per_proposal[best_pid] = per_proposal.get(best_pid, 0) + 1
+        else:
+            keep.append(o)
+    registry["orphans"] = keep
+    return {
+        "routed": routed,
+        "candidates": len(orphans),
+        "remaining": len(keep),
+    }
+
+
 def _new_cluster_id(existing_ids: Optional[set] = None) -> str:
     """生成簇 id：cl_{日期}_{uuid6}，注册表内查重（v6.9.18）。
 

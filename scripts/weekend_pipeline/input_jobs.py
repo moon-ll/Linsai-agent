@@ -433,6 +433,41 @@ def _is_core_theme_orphan(o: Dict[str, Any]) -> bool:
     return core_theme_hit(text) is not None
 
 
+def _collect_proposal_texts(max_chars: int = 4000) -> Dict[str, str]:
+    """v7.2.4: 收集活跃课题的设想文本（orphan 直连路由的靶）。
+
+    覆盖 optimizing + pending_review；文本取 00_research_idea.md 优先、
+    00_proposal-brief.md 回退（与 kb_methods_pack._idea_text 同源逻辑），
+    截断 max_chars（相似度 2-gram 通道无需全文）。
+    """
+    from proposal_lifecycle import ProposalLifecycle
+
+    texts: Dict[str, str] = {}
+    try:
+        lc = ProposalLifecycle()
+        pids = [p["proposal_id"] for s in ("optimizing", "pending_review")
+                for p in lc.list_by_status(s)]
+        for pid in pids:
+            prop_dir = lc._find_proposal_dir(pid)
+            if not prop_dir:
+                continue
+            text = ""
+            for name in ("00_research_idea.md", "00_proposal-brief.md"):
+                f = prop_dir / name
+                if f.exists():
+                    try:
+                        text = f.read_text(encoding="utf-8", errors="ignore")
+                        break
+                    except Exception:
+                        continue
+            if text.strip():
+                texts[pid] = text[:max_chars]
+    except Exception as e:
+        if _log:
+            _log.warning(f"[orphan-route] 课题文本收集失败: {e}")
+    return texts
+
+
 def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
     """增量归簇：本周摘要沿已有 open 簇融入，孤篇挂 orphans 等凑簇。
 
@@ -494,6 +529,50 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         1 for o in registry.get("orphans", []) if o.get("theme_protected")
     )
     stale = close_stale_clusters(registry)
+
+    # v7.2.4: orphan → 现有课题直连路由——簇池 linked 化后 open 常态清零
+    # （09-28 实测 62 簇 0 open），recycle_orphans 无对象可回收；单篇
+    # 不成簇的新文献只剩 42 天清理＝知识流失。以课题设想文本为靶匹配，
+    # 超线挂载 supplementary 并移出池；挂载失败回池（不丢数据）。
+    orphan_route = {"routed": [], "candidates": 0, "remaining": 0, "mounted": 0}
+    try:
+        from .clusters import route_orphans_to_proposals
+        proposal_texts = _collect_proposal_texts()
+        if proposal_texts:
+            orphan_route = route_orphans_to_proposals(registry, proposal_texts)
+            orphan_route["mounted"] = 0
+            for r in orphan_route.get("routed", []):
+                entry = r.get("entry") or {}
+                if not entry:
+                    continue
+                pseudo = {
+                    "cluster_id": f"orphan-route-{now_utc()[:10]}",
+                    "member_summaries": [{
+                        "source_id": entry.get("source_id", ""),
+                        "title": entry.get("title", ""),
+                        "summary": entry.get("summary", ""),
+                        "path": entry.get("path", ""),
+                    }],
+                }
+                try:
+                    if _write_supplementary_sources(r["proposal_id"], pseudo, {}):
+                        orphan_route["mounted"] += 1
+                    else:
+                        # 挂载失败回池防丢（下轮可重试）
+                        registry.setdefault("orphans", []).append(entry)
+                except Exception as e:
+                    if _log:
+                        _log.warning(f"[orphan-route] 挂载失败回池（{r.get('source_id')}）: {e}")
+                    registry.setdefault("orphans", []).append(entry)
+            if orphan_route.get("mounted") and _log:
+                _log.info(
+                    f"[orphan-route] {orphan_route['mounted']} 篇孤儿文献"
+                    f"直连挂载到课题 supplementary"
+                )
+    except Exception as e:
+        if _log:
+            _log.warning(f"[orphan-route] 路由异常（跳过，不影响归簇）: {e}")
+
     save_clusters(registry)
 
     # v6.10.7: 高相关待积累簇被 stale 保护时，落盘人工裁决清单 + 日志
@@ -529,6 +608,13 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         "orphan_recycled": recycled,
         "linked_absorbed": len(linked_absorbed),
         "linked_mounted": linked_mounted,
+        # v7.2.4: orphan 直连课题路由结果（candidates/routed/mounted/remaining）
+        "orphan_route": {
+            "candidates": orphan_route.get("candidates", 0),
+            "routed": len(orphan_route.get("routed", [])),
+            "mounted": orphan_route.get("mounted", 0),
+            "remaining": orphan_route.get("remaining", 0),
+        },
     })
 
     return {
@@ -540,6 +626,8 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         "orphan_recycled": recycled,
         "linked_absorbed": len(linked_absorbed),
         "linked_mounted": linked_mounted,
+        "orphan_routed": len(orphan_route.get("routed", [])),
+        "orphan_mounted": orphan_route.get("mounted", 0),
         "orphan_pruned": pruned,
         "orphan_theme_protected": theme_protected,
         "stale_closed": stale["closed"],

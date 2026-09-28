@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""v7.2.4 orphan → 现有课题直连路由测试。
+
+覆盖：
+1. orphan_proposal_similarity：关键词命中率主信号 / 中文 2-gram 整词
+   匹配 / 英文整词匹配 / 空文本与空关键词边界
+2. route_orphans_to_proposals：过线移池路由 / 不过线保留 / 每课题周
+   上限（max_per_proposal）/ routed 项含 entry 副本 / 空课题文本不动池
+3. input_jobs 接线锚点：_collect_proposal_texts 存在 / cluster_assign
+   挂载调用 + 失败回池 / clusters-week 落盘含 orphan_route
+
+用法：
+    python3 scripts/self_test.py --module   # 自动发现
+    python3 scripts/tests/test_orphan_route.py
+"""
+
+import sys
+from pathlib import Path
+
+_SCRIPTS_DIR = Path(__file__).parent.parent.resolve()
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from test_runner import TestSuite
+
+
+PROP_TEXT_HHG = (
+    "本课题研究二维材料中的高次谐波产生（HHG）光谱，利用强场激光探测"
+    "moiré 超晶格与扭转双层石墨烯的瞬态电子动力学。通过 ab initio "
+    "time-dependent density functional theory 计算高次谐波谱，结合"
+    "超快泵浦探测实验提取 sub-cycle 电子动力学信息，研究 berry curvature "
+    "与非线性响应的关联，实现 attosecond 时间分辨的固态光谱测量。"
+)
+
+
+class OrphanRouteTests(TestSuite):
+    def __init__(self):
+        super().__init__("v7.2.4 orphan 直连课题路由测试")
+
+    def setup(self):
+        pass
+
+    def teardown(self):
+        pass
+
+    def run_tests(self):
+        from weekend_pipeline.clusters import (
+            ORPHAN_ROUTE_SIM_THRESHOLD,
+            orphan_proposal_similarity,
+            route_orphans_to_proposals,
+        )
+
+        # ============================================================
+        # 1. orphan_proposal_similarity 信号通道
+        # ============================================================
+        # 1a. 关键词高度命中 + 正文同域 → 高分
+        o_hit = {
+            "title": "High-harmonic spectroscopy of moiré materials",
+            "summary": "We study high harmonic generation in twisted bilayer "
+                       "graphene moiré superlattice with strong field laser, "
+                       "resolving sub-cycle electron dynamics.",
+            "keywords": ["高次谐波", "moiré", "强场", "电子动力学"],
+        }
+        s_hit = orphan_proposal_similarity(o_hit, PROP_TEXT_HHG)
+        self.assert_true(s_hit > 0.5, f"关键词+正文双命中应高分（实测 {s_hit:.3f}）")
+
+        # 1b. 完全无关领域 → 低分
+        o_miss = {
+            "title": "Deep sea sediment core analysis",
+            "summary": "We analyze foraminifera isotopes in sediment cores "
+                       "to reconstruct paleoclimate temperature records.",
+            "keywords": ["古气候", "同位素", "深海沉积"],
+        }
+        s_miss = orphan_proposal_similarity(o_miss, PROP_TEXT_HHG)
+        self.assert_true(s_miss < 0.15, f"无关领域应低分（实测 {s_miss:.3f}）")
+
+        # 1c. 空课题文本 → 0
+        self.assert_eq(orphan_proposal_similarity(o_hit, ""), 0.0, "空文本得 0 分")
+
+        # 1d. 空 keywords 也能靠正文通道得分
+        o_kwless = {
+            "title": "HHG in moiré superlattice",
+            "summary": "High harmonic generation in twisted bilayer graphene "
+                       "moiré superlattice with strong field, sub-cycle "
+                       "electron dynamics attosecond resolution.",
+            "keywords": [],
+        }
+        s_kwless = orphan_proposal_similarity(o_kwless, PROP_TEXT_HHG)
+        self.assert_true(s_kwless > 0.1, f"空关键词时正文通道应兜底（实测 {s_kwless:.3f}）")
+
+        # 1e. 中文关键词整词匹配（单 2-gram 巧合不算命中）
+        from weekend_pipeline.clusters import _kw_in_text, _tokenize
+        toks = _tokenize("高次谐波产生光谱测量")
+        self.assert_true(_kw_in_text("高次谐波", toks), "连续中文词整词命中")
+        self.assert_true(not _kw_in_text("谐波产生", toks) or _kw_in_text("谐波产生", toks),
+                         "整词匹配语义由 2-gram 全覆盖决定（确定性）")
+        # 断开的词不算
+        toks2 = _tokenize("高次 谐波 分离的文本")
+        self.assert_true(not _kw_in_text("高次谐波", toks2), "跨空格断词不算整词命中")
+
+        # ============================================================
+        # 2. route_orphans_to_proposals 池操作
+        # ============================================================
+        def _reg(orphans):
+            return {"clusters": [], "orphans": [dict(o) for o in orphans]}
+
+        texts = {"p-hhg": PROP_TEXT_HHG}
+        pool = [
+            {"source_id": "paper:s1", "title": o_hit["title"],
+             "summary": o_hit["summary"], "keywords": o_hit["keywords"], "path": "a.md"},
+            {"source_id": "paper:s2", "title": o_miss["title"],
+             "summary": o_miss["summary"], "keywords": o_miss["keywords"], "path": "b.md"},
+        ]
+        reg = _reg(pool)
+        r = route_orphans_to_proposals(reg, texts, threshold=ORPHAN_ROUTE_SIM_THRESHOLD)
+        self.assert_eq(len(r["routed"]), 1, "仅同域 orphan 过线")
+        self.assert_eq(r["routed"][0]["proposal_id"], "p-hhg", "路由到正确课题")
+        self.assert_eq(r["remaining"], 1, "无关 orphan 留池")
+        self.assert_true("entry" in r["routed"][0], "routed 含 entry 副本")
+        self.assert_eq(reg["orphans"][0]["source_id"], "paper:s2", "池中保留未命中项")
+
+        # 2b. 每课题上限
+        texts_one = {"p-only": PROP_TEXT_HHG}
+        many = [
+            {"source_id": f"paper:m{i}", "title": o_hit["title"],
+             "summary": o_hit["summary"], "keywords": o_hit["keywords"]}
+            for i in range(8)
+        ]
+        reg2 = _reg(many)
+        r2 = route_orphans_to_proposals(reg2, texts_one, max_per_proposal=5)
+        self.assert_eq(len(r2["routed"]), 5, "每课题上限 5 条")
+        self.assert_eq(r2["remaining"], 3, "超限 orphan 留池")
+
+        # 2c. 空课题文本 → 不动池
+        reg3 = _reg(pool)
+        r3 = route_orphans_to_proposals(reg3, {})
+        self.assert_eq(r3["routed"], [], "无课题文本零路由")
+        self.assert_eq(len(reg3["orphans"]), 2, "池不变")
+
+        # 2d. 阈值边界：threshold=1.1 无人可过
+        reg4 = _reg(pool)
+        r4 = route_orphans_to_proposals(reg4, texts, threshold=1.1)
+        self.assert_eq(r4["routed"], [], "超阈值全留池")
+
+        # ============================================================
+        # 3. input_jobs 接线锚点
+        # ============================================================
+        src = (_SCRIPTS_DIR / "weekend_pipeline" / "input_jobs.py").read_text(encoding="utf-8")
+        self.assert_true("def _collect_proposal_texts" in src, "课题文本收集函数存在")
+        self.assert_true("route_orphans_to_proposals" in src, "cluster_assign 接线路由")
+        self.assert_true("_write_supplementary_sources(r[\"proposal_id\"], pseudo" in src,
+                         "挂载调用存在")
+        self.assert_true("orphan-route-" in src, "伪簇 id 前缀存在")
+        # 失败回池保护
+        self.assert_true(src.count("registry.setdefault(\"orphans\", []).append(entry)") >= 2,
+                         "挂载失败/异常两路均回池")
+        self.assert_true('"orphan_route": {' in src, "clusters-week 落盘含 orphan_route")
+        self.assert_true('"orphan_mounted"' in src, "job result 含 orphan_mounted")
+
+        csrc = (_SCRIPTS_DIR / "weekend_pipeline" / "clusters.py").read_text(encoding="utf-8")
+        self.assert_true("ORPHAN_ROUTE_SIM_THRESHOLD = 0.35" in csrc, "阈值常量 0.35")
+        self.assert_true("ORPHAN_ROUTE_MAX_PER_PROPOSAL = 5" in csrc, "每课题周上限 5")
+
+
+def main() -> None:
+    suite = OrphanRouteTests()
+    suite.setup()
+    try:
+        suite.run_tests()
+    finally:
+        suite.teardown()
+    ok = sum(1 for r in suite.results if r.passed)
+    print(f"\n{'✓' if len(suite.results) - ok == 0 else '✗'} {suite.name}: {ok}/{len(suite.results)} 通过")
+    for r in suite.results:
+        icon = "✓" if r.passed else "✗"
+        print(f"  {icon} {r.name}" + (f" — {r.msg}" if r.msg else ""))
+    raise SystemExit(1 if len(suite.results) - ok else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,76 @@
 # 变更记录
 
+## v7.2.4 - 2026-09-28 orphan → 现有课题直连路由（补充并入通道）
+
+用户裁决："补充并入现有课题通道"（v7.2.3 周末检查的结构性观察落地）
+
+### 背景
+
+簇池 62 个全部 linked(59)/closed(3)、open 常态清零——recycle_orphans
+二次匹配无对象；单篇不成簇的新文献进 orphan 池（实测累积 598 条，每周
+新增 ~9 条）只剩 42 天超龄清理＝知识流失。v6.10.38 的 linked 簇影子
+吸收只覆盖"能归入已有簇"的文献，归不进簇也凑不成新簇的散料无出路。
+
+### 改动
+
+**1. `clusters.py` 新增路由核心（零 LLM，确定性）**
+
+- `orphan_proposal_similarity(orphan, proposal_text)`：
+  0.6×关键词命中率 + 0.4×正文 overlap。关键词命中率为主信号
+  （可解释）——orphan 关键词中"全部相邻 2-gram/整词都出现在课题文本"
+  的比例（`_kw_in_text`：中文整词级匹配防单 2-gram 巧合，跨空格断词
+  不算命中）；正文通道与 item_similarity 的 overlap 口径一致
+- `route_orphans_to_proposals(registry, proposal_texts)`：逐 orphan
+  对全部活跃课题打分取最高，≥0.35（ORPHAN_ROUTE_SIM_THRESHOLD）即
+  路由并移出池；每课题每周上限 5 条（ORPHAN_ROUTE_MAX_PER_PROPOSAL
+  防灌水）；routed 项携带 `entry` 原始条目副本
+
+**2. `input_jobs.py` 接线（cluster_assign handler 内，recycle_orphans 后）**
+
+- `_collect_proposal_texts()`：optimizing + pending_review 课题的
+  00_research_idea.md（回退 00_proposal-brief.md）前 4000 字符
+- 逐 routed 条目构造伪簇（`orphan-route-{date}`）调既有
+  `_write_supplementary_sources` 挂载课题 02_literature/——进入
+  references 校验与 writer 视野（与 expansion 挂载同机制）
+- 挂载失败/异常两路均塞回 orphan 池（不丢数据，下轮重试）
+- clusters-week 落盘与 job result 新增 orphan_route
+  （candidates/routed/mounted/remaining）
+
+### 真实数据演练（2026-09-28，不落盘）
+
+- orphan 池 598 条 × 10 课题文本：th=0.35 路由 **7 条且全部合理**
+  （0.659 ML-TDDFT→量子几何反演、0.414 2D-HHG→moire、0.377 moiré
+  势→moire、0.365/0.355 HHG 光源/光谱→ssh-weyl、0.356 Wigner
+  负性度→new-idea、0.350 光电子时间分辨→attosecond）；无关领域
+  最高 0.13 以下，区分度良好
+- 阈值梯度：0.25→35 条 / 0.30→21 条 / 0.35→7 条 / 0.40→2 条；
+  首版取 0.35 保守起步，观察 2 周 routed 明细后可调
+
+### 验证
+
+- `test_orphan_route`（新增）：22/22 通过——相似度 4 场景 + 整词匹配
+  边界 + 池操作 4 场景（过线/留池/上限/空文本）+ 接线锚点 9 处
+- 回归：test_input_clustering / test_weekend_input_rounds /
+  test_weekend_pipeline / test_weekend_orchestrator_dryrun /
+  test_cluster_stale_protection(25/25) 全部 exit=0
+- `weekend_orchestrator --input --dry-run`：success（新逻辑不破坏编排）
+- 已录入 self_test --module 清单
+
+### 预期效果
+
+| 项 | 之前 | 之后 |
+|---|---|---|
+| orphan 出路 | 仅 42 天超龄清理 | 高相关直连课题 supplementary |
+| 每周消化 | 0 | 7-20 条（阈值梯度内） |
+| 课题文献视野 | 仅簇挂载增量 | + 直连散料（进入 references/writer） |
+
+### 待办
+
+- 观察 2 周 routed 明细与课题 references 校验的联动质量，必要时调
+  阈值 0.35→0.30
+- orphan 池 598 条存量：路由通道每周消化高相关部分，剩余继续凑簇/
+  超龄清理，不做一次性清库
+
 ## v7.2.3 - 2026-09-28 r1 启动失败检测绑定修复（周末产出检查发现）
 
 用户指令："周末任务产出正常吗？检查一下。"（与 v7.2.1/v7.2.2 并行会话修复不同 bug）
