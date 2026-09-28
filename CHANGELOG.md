@@ -1,5 +1,50 @@
 # 变更记录
 
+## v7.2.2 - 2026-09-28 gap_identify UnboundLocalError 修复
+
+体检发现（09-28 04h 报告 §2.1）：mos2 r1-rationale-gap_identify 于
+2026-09-27 20:00:13Z 启动 → 20:00:22Z 抛
+`UnboundLocalError: cannot access local variable '_write_memory' where it
+is not associated with a value`，attempts=3 + repair_attempts=1 双上限
+累计 4 次失败仍卡死，monitor 落盘 stuck 告警。
+
+### 根因
+
+`scripts/lifecycle/executor.py` 在 4 个 step 函数体内做
+`from hermes_memory import _write_memory`（_run_gap_identify_step:548、
+_run_lit_search_step:683/708、_run_lit_read_step:1020）。该写法让符号
+被 Python 编译器标记为函数局部变量。当 `raw_text` 非空（直接调用成
+功路径），`if not raw_text:` 分支不进入 → `_write_memory` 未绑定。
+但 `except Exception` 块（executor.py:621）又调用 `_write_memory(...)`，
+触发 UnboundLocalError——只要异常路径被触发，必然复现。
+
+注意：此 bug 自代码诞生以来即潜伏，仅在 9 个课题（qgi/key-transient/
+new-idea/attosecond/moire/bsv/order-param/berry/ssh-weyl）score_history
+归零重开 R1 后、mos2 直接路径成功才被命中（前 9 课题或走 agent loop
+兜底或未触发 except）。
+
+### 修复
+
+`scripts/lifecycle/executor.py`：
+- 模块级 `try: from hermes_memory import _run_hermes_agent, _write_memory
+  except Exception: ... = None`（与 `llm_router` / `adversarial_governance`
+  守卫风格一致），4 处函数内 import 全部删除并以注释标注 v7.2.2 引用
+  模块级符号。
+- fail-open：模块级导入失败时符号降级为 None，与现有模式一致。
+
+`scripts/tests/test_gap_identify_write_memory_unbound.py` 新增：6 断言
+覆盖模块级符号可用 / 函数体内无 import / fail-open 守卫。
+
+### 验证
+
+- 新增测试 **6/6 通过**（`scripts/tests/test_gap_identify_write_memory_unbound.py`
+  单跑验证通过；自动发现机制覆盖待评估）
+- self_test 全量通过（v7.2.1 基线一致；1 失败为 test_derived_step_timeout
+  mock 设置预存在与本次改动无关）
+- mos2 stuck 告警将在下次 lc-micro-scheduler 触发时被修复链路
+  retry 队列消费（attempts=3 + repair_attempts=1 已耗尽需手动
+  reset 或等待 v6.9.49 双上限自动解锁链路判定）
+
 ## v7.2.1 - 2026-09-28 lc-micro-scheduler 漂移检测盲区修复
 
 体检发现（09-28 00h 报告 §2.1）：v7.1.7 微调度器节奏降频变更（5 分钟→15 分钟）部署不完整——

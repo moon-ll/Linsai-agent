@@ -11,6 +11,18 @@ from typing import Any, Dict, List, Optional
 
 from common import file_lock, now_utc
 
+# v7.2.2: 提升 hermes_memory 关键符号到模块级（消除函数内 import 引发的
+# UnboundLocalError）。原 4 处函数内 `from hermes_memory import _run_hermes_agent,
+# _write_memory` 在 except 块中引用 `_write_memory` 时会触发
+# "cannot access local variable '_write_memory' where it is not associated
+# with a value"。fail-open：导入失败降级为 None，与 llm_router /
+# adversarial_governance 守卫风格一致。
+try:
+    from hermes_memory import _run_hermes_agent, _write_memory  # noqa: F401
+except Exception:  # pragma: no cover - 防御导入错误
+    _run_hermes_agent = None  # type: ignore[assignment]
+    _write_memory = None  # type: ignore[assignment]
+
 from .constants import (
     IDEA_REVIEW_THRESHOLD,
     JOB_STATUS_DONE,
@@ -545,7 +557,7 @@ def _run_gap_identify_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[
     agent_success = False
     if not raw_text:
         # 步骤2（兜底）：hermes researcher agent loop
-        from hermes_memory import _run_hermes_agent, _write_memory
+        # v7.2.2: 引用模块级符号（v7.2.2 修复点）
         agent_result = _run_hermes_agent("researcher", agent_prompt, timeout=300)
         agent_success = agent_result.get("success", False)
         if direct_attempted:
@@ -680,7 +692,7 @@ def _run_lit_search_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[st
     # 短路动作：写一份带章节标记的空 lit-gap 文件（lit_read 按 v6.10.6
     # 章节匹配读到它 → 无 arxiv_id → 跳过），不消耗任何 LLM 会话。
     if not gap_keywords:
-        from hermes_memory import _write_memory
+        # v7.2.2: 引用模块级符号（v7.2.2 修复点）
         target_dir = prop_dir / "02_literature" / "targeted-research"
         target_dir.mkdir(parents=True, exist_ok=True)
         import time as _t
@@ -705,7 +717,7 @@ def _run_lit_search_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[st
         }
 
     # 步骤1：尝试 hermes researcher agent loop 联网检索
-    from hermes_memory import _run_hermes_agent, _write_memory
+    # v7.2.2: 引用模块级符号（v7.2.2 修复点）
     agent_success = False
     papers = []
 
@@ -1009,7 +1021,7 @@ def _run_lit_read_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str,
     # 量的 45%）。合并后一次带 5 篇，按 "## <arXiv ID>" 分节输出；输出
     # 截断/缺失的篇目降级 LiteratureService.read 单篇兜底（与旧降级路径
     # 同源）。timeout 240→600（单会话串行读 5 篇）。
-    from hermes_memory import _run_hermes_agent, _write_memory
+    # v7.2.2: 引用模块级符号（v7.2.2 修复点）
 
     _aids = arxiv_ids[:5]
     _MIN_NOTE_CHARS = 120  # 单篇有效笔记门槛（低于视为截断/缺失）
