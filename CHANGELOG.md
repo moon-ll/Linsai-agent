@@ -1,5 +1,42 @@
 # 变更记录
 
+## v7.2.6 - 2026-09-29 批量监控改进：区分真停滞 vs 队列末端排队
+
+用户裁决："改进批量监控"（v7.2.5 案例分析的结构性观察落地）
+
+### 背景
+v7.1.x 链路把"48h+ 无新 job + 有 pending"一律发 stalled 告警，berry-mnps3-rashba
+在 2026-09-25 12:15 → 09-29 22:30 期间（4 天+）因 queue[9]（10 个里倒数第二）排队
++ r6-writer 被 lc-repair 清零 attempts 双重作用被误判 stalled，监控能告警但无法
+区分"真卡死"与"队尾"，导致人力判断成本陡增。
+
+### 改动
+1. 新分类函数 _classify_stall_kind：把停滞细分为四种
+   - queue_tail：proposal 在 queue 后 1/3 + 无 failed job → 排队中（低优先级提示）
+   - job_stuck：有 failed attempts>=MAX + finished>=24h → 真卡死
+   - blocked：有 failed 但 attempts<MAX 或依赖 done 链路中断 → 上游阻塞
+   - idle：无 failed 无 pending 但 48h 无新 job → 真空转（罕见）
+2. stalled 告警新增 subtype + stall_detail 字段（stuck_job_id / blocking_jobs / missing_deps）
+3. queue_tail 不再发 stalled，改发 queue_tail_warn（低优先级，提示但不阻塞决策）
+4. 外层判定放款：去掉 "pending_count > 0" 硬约束，idle 场景也能进分类
+5. _stall_remediation(kind, detail)：每种 subtype 给具体处置建议
+   - job_stuck → scripts/restart_stalled_failed_job.py
+   - blocked → 等待自动重试或 promote 强制聚焦
+   - idle → scripts/rebuild_lifecycle.py --dry-run
+6. _get_proposal_queue_position(pid)：读 queue 位置解析，为 queue_tail 判定提供依据
+
+### 实证
+- berry-mnps3-rashba 真实分类结果：kind=blocked, missing_deps=[
+  r6-rationale-writer, r6-content-critic, r6-content-gap_identify, ...]
+- 修复方向明确：r6-writer 必须先 done（promote 已生效，下次 tick 即触发）
+- 之前的 stalled 告警被替换为 blocked subtype + 具体阻塞 job 列表
+
+### 验证
+- test_stall_classify.py：7 个测试全部通过
+  - queue_tail_low_priority / job_stuck_subtype / blocked_subtype / idle_subtype
+  - short_window_no_alert / queue_position_parser / berry_mnps3_real_case
+- self_test --module 全量 2058/2067（1 失败为 v7.2.4 历史遗留，与本次无关）
+
 ## v7.2.4 - 2026-09-28 orphan → 现有课题直连路由（补充并入通道）
 
 用户裁决："补充并入现有课题通道"（v7.2.3 周末检查的结构性观察落地）

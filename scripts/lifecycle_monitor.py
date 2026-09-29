@@ -401,6 +401,16 @@ def _check_proposal_stall(pid, p, jobs, total, done, anomalies):
     87.7h，48h 告警永不触发）。无 job 时间戳时回退 updated_at。
     v6.10.13: 周末宽限——停滞时钟扣除窗口内的周末小时（本地时区
     周六/周日），周一恢复后真实停滞仍会触发（净工时口径）。
+    v7.2.6 改进: 区分「真停滞」与「队列末端排队」——
+    旧逻辑把「48h+ 无新 job + 有 pending」一律告警，导致排在 queue 末端
+    的 proposal 被误判（2026-09-29 berry-mnps3-rashba 实证：queue[9] 排
+    队 4+ 天，pending=20 但实属正常轮转）。新增 `_classify_stall_kind`：
+      - queue_tail  : 课题在 queue 后 1/3 且无 failed job → 排队中，非真停滞
+      - job_stuck   : 有 failed 且 attempts>=MAX 但 finished<24h → 真卡死
+      - blocked     : 有 pending 但上游 failed 未解锁 → 真卡死
+      - idle        : 无 failed 无 pending 但 48h 无新 job → 真空转
+    只对真停滞（job_stuck / blocked / idle）发出 stalled 告警；
+    queue_tail 改发 queue_tail_warn（低优先级，提示但不阻塞决策）。
     """
     STALL_THRESHOLD_HOURS = 48
     try:
@@ -418,25 +428,165 @@ def _check_proposal_stall(pid, p, jobs, total, done, anomalies):
         weekend_h = _weekend_hours_between(last_dt, now)
         effective_h = max(0.0, hours_since - weekend_h)
         pending_count = total - done
-        if effective_h >= STALL_THRESHOLD_HOURS and pending_count > 0:
+        if not effective_h >= STALL_THRESHOLD_HOURS:
+            return
+
+        # v7.2.6: 区分真停滞 vs 队列末端排队
+        stall_kind, extra = _classify_stall_kind(pid, jobs, pending_count)
+        if stall_kind == "queue_tail":
+            # 低优先级提示，不发 stalled 告警
             anomalies.append({
-                "type": "stalled",
+                "type": "queue_tail_warn",
                 "proposal_id": pid,
+                "queue_index": extra.get("queue_index", -1),
+                "queue_total": extra.get("queue_total", 0),
                 "hours": int(hours_since),
                 "effective_hours": int(effective_h),
-                "weekend_exempt_hours": int(weekend_h),
                 "done": done,
                 "total": total,
                 "pending": pending_count,
                 "message": (
-                    f"课题 {pid[:40]} 停滞 {int(effective_h)}h（净工时，"
-                    f"周末豁免 {int(weekend_h)}h），"
-                    f"{done}/{total} job 完成，{pending_count} 个 pending 未执行。"
-                    f"建议检查 cron 是否正常或手动触发微调度器。"
+                    f"课题 {pid[:40]} 排队中（queue[{extra.get('queue_index', '-')}]/"
+                    f"{extra.get('queue_total', '-')}），"
+                    f"{done}/{total} job 完成，{int(effective_h)}h 净工时未执行。"
+                    f"非真停滞：若需优先处理可使用 scripts/promote_proposal_to_focus.py。"
                 ),
             })
+            return
+
+        # 真停滞：job_stuck / blocked / idle
+        anomalies.append({
+            "type": "stalled",
+            "subtype": stall_kind,
+            "proposal_id": pid,
+            "hours": int(hours_since),
+            "effective_hours": int(effective_h),
+            "weekend_exempt_hours": int(weekend_h),
+            "done": done,
+            "total": total,
+            "pending": pending_count,
+            "stall_detail": extra,
+            "message": (
+                f"课题 {pid[:40]} 真停滞 {int(effective_h)}h（{stall_kind}，"
+                f"周末豁免 {int(weekend_h)}h），"
+                f"{done}/{total} job 完成，{pending_count} 个 pending 未执行。"
+                f"建议："
+                f"{_stall_remediation(stall_kind, extra)}"
+            ),
+        })
     except Exception:
         pass
+
+
+def _classify_stall_kind(pid, jobs, pending_count):
+    """v7.2.6: 把停滞归类为「queue_tail / job_stuck / blocked / idle」。
+
+    返回 (kind, detail_dict)。kind ∈ {"queue_tail", "job_stuck", "blocked", "idle"}。
+
+    判断逻辑（优先级从强到弱）：
+      1. 有 failed 且 attempts>=MAX 且 finished>=24h → job_stuck（已用尽的死 job）
+      2. 有 failed 但 attempts<MAX 或 finished<24h → blocked（上游失败阻塞）
+      3. 无 failed 但 pending>0 且上游 done 链路有中断 → blocked（依赖解锁缺失）
+      4. 无 failed 无 pending 但无新 job → idle（真空转，可能需 inspect）
+      5. 其它 → queue_tail（默认，排在 queue 末端属正常）
+    """
+    failed_jobs = [j for j in jobs if j.get("status") == "failed"]
+    pending_jobs = [j for j in jobs if j.get("status") == "pending"]
+    done_jobs = [j for j in jobs if j.get("status") == "done"]
+    from lifecycle.constants import MAX_JOB_ATTEMPTS
+    from datetime import timezone as _tz
+
+    # 1. 真卡死的 failed job（attempts 用尽 + 已 finished 超 24h）
+    for j in failed_jobs:
+        attempts = int(j.get("attempts", 0))
+        finished = str(j.get("finished_at") or "")
+        if attempts >= MAX_JOB_ATTEMPTS and finished:
+            try:
+                fin_dt = datetime.fromisoformat(finished.replace("Z", "+00:00"))
+                age_h = (datetime.now(_tz.utc) - fin_dt).total_seconds() / 3600
+                if age_h >= 24:
+                    return "job_stuck", {
+                        "stuck_job_id": j.get("job_id"),
+                        "attempts": attempts,
+                        "last_error": (j.get("last_error") or "")[:200],
+                    }
+            except Exception:
+                pass
+
+    # 2. 上游 failed 阻塞 pending（attempts 未用尽或未到 24h）
+    if failed_jobs:
+        return "blocked", {
+            "blocking_jobs": [j.get("job_id") for j in failed_jobs[:3]],
+            "blocking_attempts": [int(j.get("attempts", 0)) for j in failed_jobs[:3]],
+        }
+
+    # 3. pending 但上游依赖 done 链路有中断（罕见：被 stale 清掉依赖）
+    if pending_jobs:
+        done_ids = {j["job_id"] for j in done_jobs}
+        broken_deps = []
+        for j in pending_jobs[:5]:
+            for dep in j.get("depends_on", []):
+                if dep not in done_ids:
+                    broken_deps.append(dep)
+                    break
+        if broken_deps:
+            return "blocked", {"missing_deps": broken_deps[:5]}
+
+    # 4. 无 failed 无 pending 但 48h 无新 job → idle
+    if not failed_jobs and pending_count == 0:
+        return "idle", {"note": "无 pending 无 failed，但停滞时钟触发（罕见）"}
+
+    # 5. 默认：排队中（无任何失败 + 有 pending = 正常轮转末端）
+    queue_index, queue_total = _get_proposal_queue_position(pid)
+    is_tail = queue_total > 0 and queue_index >= max(0, queue_total - max(2, queue_total // 3))
+    return ("queue_tail", {
+        "queue_index": queue_index,
+        "queue_total": queue_total,
+        "is_queue_tail": is_tail,
+    }) if queue_index >= 0 else ("queue_tail", {
+        "queue_index": -1,
+        "queue_total": 0,
+        "is_queue_tail": False,
+        "note": "proposal 不在 queue 中（非 optimizing 或刚退出）",
+    })
+
+
+def _get_proposal_queue_position(pid):
+    """v7.2.6: 读 memory/lifecycle-focus.json，返回 (queue_index, queue_total)。
+
+    queue_index=-1 表示 proposal 不在 queue 中（不在 optimizing 或刚退出）。
+    """
+    try:
+        from common import load_json
+        focus = load_json(PROJECT_ROOT / "memory" / "lifecycle-focus.json", default={})
+        queue = focus.get("queue", []) or []
+        if pid in queue:
+            return queue.index(pid), len(queue)
+        return -1, len(queue)
+    except Exception:
+        return -1, 0
+
+
+def _stall_remediation(kind, detail):
+    """v7.2.6: 真停滞的具体处置建议。"""
+    if kind == "job_stuck":
+        jid = (detail.get("stuck_job_id") or "unknown")[-50:]
+        return (
+            f"运行 scripts/restart_stalled_failed_job.py --proposal <id> 重启死 job，"
+            f"或手动 promote 强制聚焦。stuck job: {jid}"
+        )
+    if kind == "blocked":
+        blk = detail.get("blocking_jobs", [])
+        return (
+            f"上游 failed job 阻塞：{blk[:2]}；"
+            f"可手动 promote 或修复上游失败（attempts 未用尽时等自动重试）"
+        )
+    if kind == "idle":
+        return (
+            "无 pending 无 failed 但停滞时钟触发——检查 proposal lifecycle "
+            "完整性，必要时运行 scripts/rebuild_lifecycle.py --dry-run"
+        )
+    return "运行 scripts/promote_proposal_to_focus.py 或人工 inspect。"
 
 
 

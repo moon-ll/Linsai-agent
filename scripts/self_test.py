@@ -64,7 +64,7 @@ def _run_selected(filters: List[str]) -> List[TestSuite]:
         "test_token_redundancy_fix", "test_housekeeping",
         "test_step_usage_triage",
         "test_panel_review_v718", "test_panel_auto_adopt",
-        "test_controller_binding", "test_orphan_route"],
+        "test_controller_binding", "test_orphan_route", "test_stall_classify"],
         "scenario": "test_scenarios",
         "persona": "test_persona",
         "web": "test_web_api",
