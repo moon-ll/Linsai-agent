@@ -524,13 +524,19 @@ def _classify_stall_kind(pid, jobs, pending_count):
             "blocking_attempts": [int(j.get("attempts", 0)) for j in failed_jobs[:3]],
         }
 
-    # 3. pending 但上游依赖 done 链路有中断（罕见：被 stale 清掉依赖）
+    # 3. pending 但依赖的 job 根本不存在（罕见：被清理/错位）
+    # v7.2.9 修复：旧判定「dep not in done_ids」把正常串行链误判为
+    # missing_deps——上游 job 尚在 pending/running 中排队是轮转的常态
+    # （2026-09-30 order-parameter 实证：0 failed、r7-full_review-lit_note
+    # 依赖的 lit_read 本身 pending，被误标 blocked，实际是等 queue 聚焦）。
+    # 修正口径：dep 不在全部已知 job 集合（done ∪ pending ∪ running ∪
+    # failed）中才算真缺失；failed 依赖由分支 2 提前拦截，此处不会命中。
     if pending_jobs:
-        done_ids = {j["job_id"] for j in done_jobs}
+        all_ids = {j.get("job_id") for j in jobs}
         broken_deps = []
         for j in pending_jobs[:5]:
             for dep in j.get("depends_on", []):
-                if dep not in done_ids:
+                if dep not in all_ids:
                     broken_deps.append(dep)
                     break
         if broken_deps:

@@ -236,6 +236,88 @@ def test_berry_mnps3_real_case():
     assert kind in ("queue_tail", "blocked"), f"应=queue_tail 或 blocked: {kind}"
 
 
+def test_serial_chain_not_blocked():
+    """v7.2.9 修复回归：正常串行链不得误判 blocked。
+
+    场景（2026-09-30 order-parameter 实证）：0 failed job，pending 链头
+    依赖已满足，后续 pending job 的依赖是前序 pending job（排队串行）。
+    旧逻辑「dep not in done_ids」把它标为 blocked+missing_deps；
+    修正后应为 queue_tail（等 queue 聚焦的正常轮转）。
+    """
+    pid = "test-serial-chain"
+    now = datetime.now(timezone.utc)
+    t_done = _iso_z(now - timedelta(days=10))
+    jobs = [
+        # 链头：依赖全部 done，可直接执行（只等聚焦）
+        {"job_id": "j-head", "status": "pending",
+         "depends_on": ["j-a", "j-b"]},
+        # 后续：依赖链头（pending）——正常串行
+        {"job_id": "j-next", "status": "pending",
+         "depends_on": ["j-head"]},
+        {"job_id": "j-tail", "status": "pending",
+         "depends_on": ["j-next"]},
+        {"job_id": "j-a", "status": "done", "finished_at": t_done},
+        {"job_id": "j-b", "status": "done", "finished_at": t_done},
+    ]
+
+    _inject_queue_with_n_items(10, pid, pos=5)
+    try:
+        kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=3)
+        assert kind == "queue_tail", f"串行链应=queue_tail 实得 {kind}: {detail}"
+        print(f"  ✓ 串行链（0 failed + pending 依赖链）→ queue_tail（不误判 blocked）")
+    finally:
+        _restore_queue()
+
+
+def test_truly_missing_dep_blocked():
+    """v7.2.9 修复回归：依赖的 job 确实不存在时仍报 blocked。
+
+    pending job 的 depends_on 指向不在 job 集合中的 ID（被清理/错位），
+    该链永远无法解锁——真阻塞，应保留 blocked + missing_deps。
+    """
+    pid = "test-missing-dep"
+    now = datetime.now(timezone.utc)
+    t_done = _iso_z(now - timedelta(days=10))
+    jobs = [
+        {"job_id": "j-orphan", "status": "pending",
+         "depends_on": ["j-vanished"]},  # 该 job 不存在于集合
+        {"job_id": "j-a", "status": "done", "finished_at": t_done},
+    ]
+
+    _inject_queue_with_n_items(10, pid, pos=0)
+    try:
+        kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=1)
+        assert kind == "blocked", f"真缺失依赖应=blocked 实得 {kind}: {detail}"
+        assert detail.get("missing_deps") == ["j-vanished"], f"detail 异常: {detail}"
+        print(f"  ✓ 真缺失依赖（j-vanished 不存在）→ blocked + missing_deps")
+    finally:
+        _restore_queue()
+
+
+def test_order_parameter_real_case():
+    """v7.2.9 真实回归：order-parameter（0 failed + 串行 pending 链）应为 queue_tail。
+
+    修复前实测被误标 blocked（missing_deps 含 r7-full_review-lit_read 等
+    本身 pending 的正常上游）；修复后应归 queue_tail。
+    """
+    from pathlib import Path as P
+    import json
+
+    pid = "general-order-parameter-ultrafast-readout-20260727"
+    lc = json.loads((P(__file__).resolve().parent.parent.parent /
+                     "research_proposals" / "_lifecycle.json").read_text())
+    p_real = lc["proposals"].get(pid)
+    if not p_real:
+        print(f"  ○ 跳过：{pid} 不在 lifecycle（可能已流转/归档）")
+        return
+    jobs = p_real.get("pipeline_jobs", [])
+    pending_n = sum(1 for j in jobs if j.get("status") == "pending")
+    kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=pending_n)
+    print(f"  ✓ order-parameter 真实分类: kind={kind}, detail={detail}")
+    # 0 failed + 依赖均存在于 job 集合 → queue_tail（等聚焦）
+    assert kind == "queue_tail", f"应=queue_tail 实得 {kind}: {detail}"
+
+
 _QUEUE_BACKUP = None
 
 
@@ -270,7 +352,7 @@ def _restore_queue():
 
 
 def main():
-    print("=== v7.2.6: 停滞分类测试 ===\n")
+    print("=== v7.2.6/v7.2.9: 停滞分类测试 ===\n")
     test_queue_tail_low_priority()
     test_job_stuck_subtype()
     test_blocked_subtype()
@@ -278,6 +360,9 @@ def main():
     test_short_window_no_alert()
     test_queue_position_parser()
     test_berry_mnps3_real_case()
+    test_serial_chain_not_blocked()
+    test_truly_missing_dep_blocked()
+    test_order_parameter_real_case()
     print("\n✓ 全部测试通过")
 
 

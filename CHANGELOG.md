@@ -1,5 +1,43 @@
 # 变更记录
 
+## v7.2.9 - 2026-09-30 停滞分类串行依赖误判修复 + moire 人工退回优化
+
+用户裁决：「1退回优化+3修正」
+
+### 一、moire-strong-field-probe 人工退回（运营裁决）
+
+review_dossier 预审 reject_lean（逃生阀晋级、0/5 模块通过、R8 分数较 R7
+回退：rationale 0.80→0.73、content 0.79→0.73），用户裁决退回继续优化。
+
+经 transition(pending_review → optimizing) 完整退回语义执行：
+- optimization_rounds 归零（防逃生阀空转再晋级）
+- 83 个旧 job 归档（证据不丢弃）
+- 第 5 遍 score_history 归档（40 条），开启第 6 遍
+- 退回对比报告：05_review/return-comparison-pass5.md
+- 下个 micro-scheduler tick 由 _sync_queue 自动重新入队
+
+### 二、_classify_stall_kind 分支 3 串行依赖误判修复
+
+旧判定「dep not in done_ids」把正常串行链误判为 missing_deps——上游 job
+尚在 pending/running 排队是轮转常态（2026-09-30 order-parameter 实证：
+0 failed、79/87 done、8 pending 的链头 r7-full_review-lit_read 依赖全部
+满足，但后续 job 依赖前序 pending job，被误标 blocked，实际只是等 queue
+聚焦）。
+
+修正口径：dep 不在全部已知 job 集合（done ∪ pending ∪ running ∪ failed）
+中才算真缺失；failed 依赖由分支 2 提前拦截。
+
+### 新增测试（test_stall_classify.py 10 用例）
+- test_serial_chain_not_blocked：串行链 → queue_tail（不误判）
+- test_truly_missing_dep_blocked：依赖真空缺 → blocked + missing_deps
+- test_order_parameter_real_case：真实回归 → queue_tail[7/10]
+
+### 验证
+- test_stall_classify.py 10/10 通过（berry 真实分类也回到 queue_tail[0]）
+- lifecycle_monitor --dry-run：10 课题 2 异常，moire 重新入列（jobs 从零起步）
+- self_test --module 2062/2068：失败全部在 v7.2.7 已记录的历史观察清单
+  （token 冗余 4 + v7.2.4 边界 1 + derived mock 1），零新增失败
+
 ## v7.2.8 - 2026-09-30 _extract_score 公式行误解析修复：综合评分 × 权重值误提为综合分（健康检查发现）
 
 回归测试发现（2026-09-30 08h 健康检查）：
