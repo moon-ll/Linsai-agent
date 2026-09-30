@@ -75,3 +75,13 @@ digest_level: "abstract"
 - [[固体高次谐波]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TDDFT 技术综述（npj Computational Materials，摘要级）
+
+**原理**：时间依赖密度泛函理论（TDDFT）的技术综述——题录页未含研究方法节（综述类，方法即被综述内容本身）。
+
+**适用边界**：页面为摘要级题录（77 行，综述类无方法节）；不虚构细节，待精读后升级。
+**代表作**：本文（npj Computational Materials，DOI 10.1038/s41524-025-01715-1）
+*方法卡回补 2026-09-28*

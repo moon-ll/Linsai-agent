@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2504_01640-controlling-photoexcited-electron-spin-by-light-polarization"
 type: "papers"
 created: "2026-09-25T18:26:58Z"
-updated: "2026-09-27T04:58:18Z"
+updated: "2026-09-28T04:58:44Z"
 tags: []
-related: ["Controlling photoexcited electron spin by light polarization in ultrafast-pumped altermagnets", "Krausz", "arpes", "general-new-idea-20260822", "交变磁体"]
+related: ["Controlling photoexcited electron spin by light polarization in ultrafast-pumped altermagnets", "Krausz", "arpes", "general-new-idea-20260822", "交变磁体", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2025-2504.01640-controlling-photoexcited-electron-spin-by-light-polarization.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:49Z"
 merged_from: ["wiki/papers/2504.01640.md"]
-
-
 ---
 
 • # 光偏振控制超快泵浦交变磁体中光激发电子自旋：深度研究笔记
@@ -146,6 +142,24 @@ The paper is by Amir Eskandari-asl, Jorge I. Facio, Oleg Janson, Adolfo Avella, 
 
 6. **局限**：单光子光激发的选择定则受限于对称性矩阵元，光学矩阵元为零的 k 点（如 $k_3, k_4$）即使满足能量共振也无法产生显著载流子。这一限制意味着对某些 AM 节点结构，必须配合双色场或非垂直入射等更复杂的泵浦配置来开启那些"暗"通道。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光偏振控制光激发电子自旋的 DPOA 非平衡响应理论（d 波 AM Lieb 模型 + RuO₂ 双层 GGA+U + Peierls 展开）
+
+**原理**：自旋守恒偶极规范哈密顿量 + DPOA（动力学投影算符法）：含时算符投影到平衡态对应物，算符动力学转为投影矩阵 P(t) 运动方程，高效算非平衡响应（trARPES/瞬态光学）；Peierls 展开高效算含矢势跃迁矩阵元（耦合 Cφkσ 非对元）；d 波 AM 最小模型：二维 Lieb 晶格（Nz=1.25·4td/J、t₂=0.5t₁、td=2t₁，Kondo 冻结局域自旋，自旋上下带相差 π/2 旋转）；真实原型：RuO₂ 双层 √2×√2×1 Cmm2 a=6.35 Å 自由站立（块体非磁但薄膜可稳定 AM——引 PRL 2024 证据），Wien2k GGA+U 完全局域极限双计数（U=1.52/J=0.4 eV）2000 k 点 + Wannier90（Ru 4d+O 2p，[−7,3] eV 窗复现 DFT）；机制判据：光激发截面在自旋分辨能隙与泵浦频率共振最大（共振动量点 k₁–k₄），Rabi 频率 ∝|C|A₀、布居 ∝sin²(ω_R τ/2)≈(ω_R τ/2)²；数十 fs 泵浦短于电声/自发辐射数百 fs 时间尺度（衰减未生效）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Lieb 模型 | Nz=1.25·4td/J；t₂=0.5t₁；td=2t₁；半填充干净能隙 | §d 波 AM 最小模型 |
+| RuO₂ DFT | Wien2k GGA+U；U=1.52 eV、J=0.4 eV；2000 k 点 IBZ；Wannier 窗 [−7,3] eV | §原型真实材料 |
+
+**适用边界**：偶极近似+弱场微扰区（Rabi 近似限小振幅/短脉冲）；衰减过程视为未生效（数十 fs 后不适用）；块体 RuO₂ 非磁性争议背景下仅薄膜原型。
+**代表作**：本文（arXiv:2504.01640）；工具链：DPOA + Wien2k + Wannier90
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -154,4 +168,7 @@ The paper is by Amir Eskandari-asl, Jorge I. Facio, Oleg Janson, Adolfo Avella, 
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_05316-light-induced-even-wave-spin-splittings-in-nonmagnetic-centr"
 type: "papers"
 created: "2026-08-29T14:10:06Z"
-updated: "2026-09-26T04:59:55Z"
+updated: "2026-09-28T04:59:46Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "电荷密度波", "莫尔超晶格"]
 source_raw: "2026-2605.05316-light-induced-even-wave-spin-splittings-in-nonmagnetic-centr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Light-Induced Even-Wave Spin Splittings in Nonmagnetic Centrosymmetric Systems with Spin-Orbit Coupling
@@ -125,4 +121,16 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非磁性中心对称体系光致偶波自旋劈裂理论（最小双轨道 s/d/g 波模型 + 高频离共振 Floquet）
+
+**原理**：最小双轨道模型+高频离共振 Floquet：s-波模型（正方晶格 p_x/p_y 轨道，H₀=2t₁(c_x+c_y)+2t₂(c_x−c_y)τ_z+4t₃s_xs_yτ_x+λτ_yσ_z）、d-波模型（d_{x²−y²}/d_{z²} 轨道，t₊=(t_{x²−y²}+t_{z²})/2、t₋=(t_{x²−y²}−t_{z²})/2）、g-波模型（d_{xy}+d_{x²−y²}）——非磁性中心对称体系光致偶波自旋劈裂。
+
+**适用边界**：页面提取限方法框架（光致劈裂数值在后续）。
+**代表作**：本文（arXiv:2605.05316）
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_24765-two-electron-effects-extend-high-harmonic-generati"
 type: "papers"
 created: "2026-08-29T14:45:11Z"
-updated: "2026-09-26T05:00:08Z"
+updated: "2026-09-28T04:59:58Z"
 tags: []
-related: ["2606.24765", "Two-Electron Effects Extend High-Harmonic Generation into the keV Regime", "general-quantum-geometry-inversion-20260726", "三步模型", "强场超快", "相位匹配"]
+related: ["2606.24765", "Two-Electron Effects Extend High-Harmonic Generation into the keV Regime", "general-quantum-geometry-inversion-20260726", "三步模型", "啁啾脉冲放大", "强场超快", "相位匹配", "莫尔超晶格", "贝里联络"]
 source_raw: "2026-2606.24765-two-electron-effects-extend-high-harmonic-generati.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:48Z"
 merged_from: ["wiki/papers/2606.24765.md"]
-
-
 ---
 
 # Two-Electron Effects Extend High-Harmonic Generation into the keV Regime
@@ -195,6 +191,28 @@ Gap: HHG领域三十年来建立在单活性电子 (SAE) 3.17Up cutoff图像上,
 - [[Two-Electron Effects Extend High-Harmonic Generation into the keV Regime]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
+- [[啁啾脉冲放大]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双电子 SFA（TAE-SFA）：NSDR 机制的解析截断标度与 keV 软 X 射线 HHG 扩展
+
+**原理**：把 Lewenstein 1994 单电子 SFA 系统推广到双活电子（TAE）：波函数展开为基态 + 单电子连续态 + 对称化双连续态三通道，NSDR（非顺序双再复合）路径为第一电子 t′ 隧穿加速、第二电子在下一（或隔一）场极大 t″ 从 He⁺ 更深势阱隧穿（电离能 I₀=2.9 a.u. → I₁=2.0 a.u. 口径），两电子在 t 同时复合发射谐波光子（能量 ≈ 两电子动能之和 + I₀）；关键矩阵元因子化 d(p,p′) ≈ d₀(p)d₀(p′)（可分离连续态、忽略连续态电子-电子关联，领头阶近似）；鞍点法解析求解动量 p/p′ 与时间 t′/t″/t 积分，无量纲振幅函数 A(τ,τ′) 的极大值直接给出扩展截断标度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 截断标度 | SAE：3.17U_p + I_p；TAE NSDR Case I：4.70U_p + I₀；Case II：5.55U_p + I₀；鞍点分析 A(τ,τ′) 极大 4.646U_p 与 5.498U_p（与经典 simple-man 4.7/5.5U_p 高度一致） | 主要发现与核心结论 |
+| 数值条件 | λ = 800 nm；脉冲 n_c = 5 光周期；CEP φ = π/2；峰值强度 9×10¹⁴ 与 3×10¹⁵ W/cm²；氦原子 | 研究方法·数值计算参数 |
+| 代表结果 | 低强度下光谱延伸远超水窗（284–543 eV）；高强度达 ≈1.2 keV 软 X 射线；600–1116 eV 能区平坦相位假设下重构 0.62 as 亚阿秒脉冲 | 主要发现与核心结论 |
+| 计算量控制 | 鞍点解掉动量积分后仅剩 τ/τ′ 二重数值积分——双电子 HHG 谱计算量与单电子 SFA 同量级 | 深度解析·研究方法 |
+
+**适用边界**：连续态矩阵元用平面波近似（非精确散射态）；忽略连续态电子-电子关联传播（量子几何效应未计入）；亚阿秒脉冲重构基于平坦相位（实际 Be/Al 滤片有色散）；一维 TDSE 对比（三维效应未知）；单原子理论、无宏观传播/吸收；线极化 only（椭圆极化/结构光增强未探）。
+**代表作**：McSweeney, Marchisio, Rivera-Dean, Stammer, Tzallas, Ciappina, Lewenstein（arXiv:2606.24765，2026）。实验推动：Wang et al.（Optica 2023/Nat. Photon. 2026）He 中 280 eV 扩展平台。强场接口：>10¹⁵ W/cm² 惰性气体 HHG 进 keV 区需计入双电子通道；多通道 SFA 推广的边界声明范式（哪些是领头阶、哪些被丢弃）值得对照。
+*方法卡回补 2026-09-28*

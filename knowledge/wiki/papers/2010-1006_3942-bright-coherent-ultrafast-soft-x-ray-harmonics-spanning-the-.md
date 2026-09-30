@@ -1,21 +1,17 @@
 ---
-
-
 title: "2010-1006_3942-bright-coherent-ultrafast-soft-x-ray-harmonics-spanning-the-"
 type: "papers"
 created: "2026-08-29T17:41:13Z"
-updated: "2026-09-26T04:57:53Z"
+updated: "2026-09-28T04:58:02Z"
 tags: []
-related: ["RABBITT", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["RABBITT", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2010-1006.3942-bright-coherent-ultrafast-soft-x-ray-harmonics-spanning-the-.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 台式光源产生覆盖水窗的明亮相干超快软 X 射线谐波
@@ -115,14 +111,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -158,3 +146,14 @@ digest_level: "fulltext"
 **适用边界**：受临界电离水平 η_c(λ_L) 限制；单原子产额随波长按 λ^{-6.5} 急剧下降，需极高气压（He 8000 torr）补偿；284 eV 处碳污染造成能谱凹陷，滤片与窗材料吸收边限制可用带宽；0.8 µm 驱动时明亮谐波被相位匹配截断在 <150 eV。
 **代表作**：Popmintchev et al., 2012
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBITT]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

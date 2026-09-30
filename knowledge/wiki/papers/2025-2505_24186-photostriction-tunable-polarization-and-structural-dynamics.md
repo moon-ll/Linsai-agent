@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2505_24186-photostriction-tunable-polarization-and-structural-dynamics"
 type: "papers"
 created: "2026-08-29T05:46:42Z"
-updated: "2026-09-26T04:58:45Z"
+updated: "2026-09-28T04:58:50Z"
 tags: []
-related: ["2505.24186", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "高次谐波产生"]
+related: ["2505.24186", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2505.24186-photostriction-tunable-polarization-and-structural-dynamics.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:40Z"
 merged_from: ["wiki/papers/2505.24186.md"]
-
-
 ---
 
 • # Photostriction-tunable Polarization and Structural Dynamics in Interlayer Sliding Ferroelectrics
@@ -147,15 +143,6 @@ merged_from: ["wiki/papers/2505.24186.md"]
 —
 补充（与课题 general-berry-mnps3-rashba-20260816 的关联）：本文提供滑移铁电“光场→层间滑移/极化”超快调控的第一性原理定量参照（势垒 18–22 meV/u.c. 量级、~76 fs 层间振动时间尺度、光致应变 1–5%），可用作“滑移铁电电场/光场翻转阈值与超快时间尺度”论据；但注意其对象是 3R-MoS₂ 而非磁性体系，不含自旋自由度。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2505.24186]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -186,3 +173,14 @@ merged_from: ["wiki/papers/2505.24186.md"]
 **适用边界**：Ehrenfest平均轨迹近似在多路径激发态场景失效；PBE低估带隙且未含SOC与激子效应，带隙重整化绝对值需GW/BSE校验；全部结果为亚皮秒理论预测，尚无实验直接验证。
 **代表作**：Kun Yang, Jianxin Yu et al., 2025（arXiv:2505.24186）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2505.24186]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

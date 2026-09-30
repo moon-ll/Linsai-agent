@@ -1,24 +1,18 @@
 ---
-
-
 title: "XUV 高次谐波干涉测量固体中激发诱导的带隙动力学 — 论文精读笔记"
 type: "papers"
 created: "2026-08-15T19:32:01Z"
-updated: "2026-09-26T04:59:26Z"
+updated: "2026-09-28T04:59:22Z"
 tags: ["固体HHG", "XUV干涉测量", "瞬态带隙", "谐波相位", "阿秒动力学", "petahertz电子学", "半导体布洛赫方程", "SiO2", "MgO", "deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["2408.03105", "2602.16454", "2608.16020", "Edge states and quantum optical high-harmonic generation from topological insulators", "Extreme Ultraviolet High-Harmonic Interferometry of Excitation-Induced Bandgap Dynamics in Solids", "RABBITT", "arpes", "petahertz 载流子动力学", "光波形控制", "固体高次谐波", "固体高次谐波产生", "有限动量电子位置理论", "波形控制", "泵浦探测光谱", "瞬态能带重构", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "超越局域 Berry 几何：第一性原理有限动量电子位置理论", "阿秒相位测量", "高次谐波产生"]
+related: ["2408.03105", "2602.16454", "2608.16020", "Edge states and quantum optical high-harmonic generation from topological insulators", "Extreme Ultraviolet High-Harmonic Interferometry of Excitation-Induced Bandgap Dynamics in Solids", "RABBITT", "arpes", "petahertz 载流子动力学", "光波形控制", "光波电子学", "固体高次谐波", "固体高次谐波产生", "有限动量电子位置理论", "波形控制", "泵浦探测光谱", "瞬态能带重构", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "超越局域 Berry 几何：第一性原理有限动量电子位置理论", "阿秒相位测量", "高次谐波产生"]
 source_raw: "2026-2502.20564-extreme-ultraviolet-high-harmonic-interferometry-o.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:28Z"
 merged_from: ["wiki/papers/2502.20564.md"]
-
-
 ---
 
 # Extreme Ultraviolet High-Harmonic Interferometry of Excitation-Induced Bandgap Dynamics in Solids（arXiv 2502.20564）
@@ -124,6 +118,7 @@ Gap: HHG 在固体中的干涉探测此前局限于气体-分子体系. 在固�
 - [[arpes]]
 - [[petahertz 载流子动力学]]
 - [[光波形控制]]
+- [[光波电子学]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[有限动量电子位置理论]]
@@ -131,7 +126,24 @@ Gap: HHG 在固体中的干涉探测此前局限于气体-分子体系. 在固�
 - [[泵浦探测光谱]]
 - [[瞬态能带重构]]
 - [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
+- [[贝里相位]]
 - [[超越局域 Berry 几何：第一性原理有限动量电子位置理论]]
 - [[阿秒相位测量]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：XUV HHG 干涉术测能隙瞬态（相位锁定双脉冲 + 线性 Δφ~−ΔE_g·δ_t 标度 + 非晶/晶态分化）
+
+**原理**：相位锁定 XUV 双脉冲（HHG 自身产生）探测 SiO₂/MgO 瞬态谐波相位：非晶 SiO₂ 能隙收缩→偶极相位减小 vs 晶态 MgO 能隙展宽（state blocking）→偶极相位增加——非晶/晶态光致能隙动力学本质差异；线性标度律 Δφ~−ΔE_g·Δ_t（谐波特征巡游时间，H7 ~1.5 fs）让亚周期相位测量成为可定量的能隙层析工具（半经典 action/SBE 拟合验证）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 标度律 | Δφ ~ −ΔE_g · Δ_t；H7 巡游时间 ~1.5 fs | §研究方法 |
+
+**适用边界**：页面提取限方法概览（定量能隙修改数值在结果）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2502.20564）
+*方法卡回补 2026-09-28*

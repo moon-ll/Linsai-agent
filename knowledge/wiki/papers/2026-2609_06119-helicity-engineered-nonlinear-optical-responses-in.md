@@ -1,25 +1,19 @@
 ---
-
-
 title: "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals"
 type: "papers"
 created: "2026-09-16T10:51:22Z"
-updated: "2026-09-26T05:00:38Z"
+updated: "2026-09-29T10:58:22Z"
 tags: ["拓扑半金属", "高次谐波产生", "双圆极化泵浦-探测", "手性动力学", "光波电子学", "亚周期动力学"]
-related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2608.16226", "2609.06119", "Weyl 半金属", "arpes", "pump-probe", "structured light", "双圆极化场（bicircular field）", "强场超快", "强场驱动 HHG", "手性量子动力学", "电子-空穴退相干", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2608.16226", "2608.20306", "2609.06119", "Weyl 半金属", "arpes", "pump-probe", "structured light", "光波电子学", "双圆极化场（bicircular field）", "强场超快", "强场驱动 HHG", "手性量子动力学", "电子-空穴退相干", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.06119-helicity-engineered-nonlinear-optical-responses-in.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+digest_level: "abstract"
 updated_at: "2026-09-25T15:45:26Z"
 merged_from: ["wiki/papers/2609.06119.md"]
-
-
 ---
 
 # Helicity-engineered nonlinear optical responses in photo-excited topological semimetals
@@ -109,16 +103,38 @@ Gap: 双色圆偏（bicircular）已在原子/气体/固体 HHG 中广泛用作�
 - [arXiv 2609.06119](https://arxiv.org/abs/2609.06119)
 - 导入自 hermes 深度分析（2026-09-09T15:00:47Z）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双圆偏泵浦-探测频混边频 HHG：Weyl 节点手性指纹与电子-空穴退相干时钟
+
+**原理**：光泵浦（photodoping）+ 强场 probe 在反演对称 Weyl 半金属中产生频混边频（P/Q/R 三个非线性混频系列），边频强度对 pump-probe 相对 helicity 高度敏感（切换差约 1 个量级）作为 Weyl chirality 指纹；角动量守恒选择定则 n_Ωσ_Ω+n_ωσ_ω=4m±1（C₄ 旋转对称）；pump-probe 延迟扫描与 T₂ 扫描证明主谐波对延迟免疫、边频按退相干时钟衰减；helicity 探针只在极化面垂直 Weyl 节点分离轴时有效。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型 | 反演对称 Type-I Weyl 半金属紧束缚 H=d(k)·σ，节点在 k=±π/2a·ẑ，a=6.28 Å，t=1.8 eV | 深度解析 |
+| 驱动场 | pump Ω=1.55 eV（800 nm）、5×10⁹ W/cm²；probe ω=0.69 eV（1800 nm） | 深度解析·主要发现 |
+| 数值设置 | 密度矩阵 Houston 基 velocity gauge，90×90×90 k 网格，Δt=14 as，T₂=1.5–10 fs 扫描；极化面 x-y/x-z/y-z 三构型 | 深度解析 |
+| 退相干证据 | 延迟 0→50 fs 边频几乎不变、75 fs 明显抑制（主谐波稳定）；T₂ 增 6.7 倍时 Q₁/Q₃/P₄/P₆ 边频强度增 ≥1 个量级 | 深度解析·主要发现 |
+
+**适用边界**：线性 d(k)·σ 不含 Berry 曲率修正/倾斜项/SOC，是反演对称 Type-I 的干净极限，引用到真实材料（NbAs/TaAs/Mn₃Sn）需重新校准；T₂ 唯象、未含动量分辨退相干；节点分离轴⊥极化面的晶体定向是实验工程前提。
+**代表作**：IIT Bombay Dixit 组反演对称 WSM 模型（本文）；对照反演破缺 MoS₂（Venkat 2026 APL 128, 021102）。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi]]
 - [[2608.16226]]
+- [[2608.20306]]
 - [[2609.06119]]
 - [[Weyl 半金属]]
 - [[arpes]]
 - [[pump-probe]]
 - [[structured light]]
+- [[光波电子学]]
 - [[双圆极化场（bicircular field）]]
 - [[强场超快]]
 - [[强场驱动 HHG]]

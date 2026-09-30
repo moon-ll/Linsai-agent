@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2509_19113-attosecond-light-skyrmion-pulses-via-high-harmonic"
 type: "papers"
 created: "2026-08-29T17:45:48Z"
-updated: "2026-09-26T04:59:30Z"
+updated: "2026-09-28T04:59:26Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
-related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "2602.16454", "Attosecond Light Skyrmion Pulses via High Harmonic Generation", "Edge states and quantum optical high-harmonic generation from topological insulators", "强场超快", "相位匹配", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "2602.16454", "Attosecond Light Skyrmion Pulses via High Harmonic Generation", "Edge states and quantum optical high-harmonic generation from topological insulators", "强场超快", "相位匹配", "自由电子激光", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2509.19113-attosecond-light-skyrmion-pulses-via-high-harmonic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:58Z"
 merged_from: ["wiki/papers/2509.19113.md"]
-
-
 ---
 
 # Attosecond Light Skyrmion Pulses via High Harmonic Generation
@@ -209,7 +205,25 @@ Gap: 光学 skyrmion (把场的空间域映射到偏振 Poincare 球的拓扑构
 - [[Edge states and quantum optical high-harmonic generation from topological insulators]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[自由电子激光]]
 - [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
+- [[贝里相位]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒光 Skyrmion 脉冲的 HHG 产生（双反向旋转 IR 束 + TSM 薄层模型 + 非微扰场依赖）
+
+**原理**：双反向旋转 IR 束（圆孔径均匀振幅 A=1 for ρ<ρ₀）合束后形成线极化矢量束 A(ρ,φ)=A(ρ)[e^{iℓ_lφ}e_l+e^{iℓ_rφ}e_r]；TSM（薄层模型）：气体靶视为无限薄发光层，q 阶谐波幅度非微扰地按 p<q 次幂依赖驱动场幅度、相位被 q 倍乘——阿秒光 Skyrmion 脉冲产生。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动场 | 双反向旋转 IR 束；A=1 for ρ<ρ₀；ℓ_{l,r} 拓扑电荷；ℓ_±=(ℓ_l±ℓ_r)/2 | §驱动场设计 |
+
+**适用边界**：页面提取限方法框架开头（Skyrmion 拓扑特征数值在后续）；TSM 无限薄靶近似。
+**代表作**：本文（arXiv:2509.19113）
+*方法卡回补 2026-09-28*

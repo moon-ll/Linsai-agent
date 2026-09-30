@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2405_01571-high-harmonic-generation-in-zinc-oxide-subjected-to-intense"
 type: "papers"
 created: "2026-08-29T06:55:48Z"
-updated: "2026-09-26T04:58:12Z"
+updated: "2026-09-28T04:58:21Z"
 tags: []
-related: ["2405.01571", "general-quantum-geometry-inversion-20260726", "三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2405.01571", "general-quantum-geometry-inversion-20260726", "三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "莫尔超晶格", "量子几何反演", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2405.01571-high-harmonic-generation-in-zinc-oxide-subjected-to-intense.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:03Z"
 merged_from: ["wiki/papers/2405.01571.md"]
-
-
 ---
 
 • # High-harmonic generation in zinc oxide subjected to intense mid-infrared femtosecond laser field
@@ -138,19 +134,6 @@ merged_from: ["wiki/papers/2405.01571.md"]
 
 > **备注**：本论文为纯理论工作，缺乏与当前量子光学驱动 HHG（如 BSV 驱动的量子增强 HHG）的直接联系，属于传统强场非线性光学范畴，其主要价值在于澄清了固体 HHG 的微观机制争论。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2405.01571]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[三步模型]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -187,3 +170,19 @@ merged_from: ["wiki/papers/2405.01571.md"]
 **适用边界**：单电子近似忽略电子-电子散射与声子退相干；I≤10¹³ W/cm²以下用静态介电常数做简单屏蔽，更高强度需自洽含时屏蔽与更多能带；E<0.6 V/Å时带内机制主导、带间电流图像失效。
 **代表作**：Obreshkov & Apostolova, 2024 (arXiv:2405.01571)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2405.01571]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[三步模型]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[莫尔超晶格]]
+- [[量子几何反演]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

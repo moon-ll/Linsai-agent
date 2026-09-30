@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2504_12064-one-stage-hollow-core-fiber-based-compression-of-ybkgw-laser"
 type: "papers"
 created: "2026-08-29T11:37:12Z"
-updated: "2026-09-26T04:58:41Z"
+updated: "2026-09-28T04:58:45Z"
 tags: []
-related: ["FROG", "强场超快", "波形控制", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "强场超快", "波形控制", "莫尔超晶格", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.12064-one-stage-hollow-core-fiber-based-compression-of-ybkgw-laser.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 单级空芯光纤将 Yb:KGW 激光压缩至单周期 regime
@@ -59,12 +55,33 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：单级空芯光纤压缩 Yb:KGW 激光 + HAS 电场波形表征
+
+**原理**：商用 Yb:KGW 再生放大（~90 fs、~1 mJ、10 kHz）单级注入 1.5 m / 250 µm 内径 / 13 bar 氖空芯光纤光谱展宽，10 次反射啁啾镜 + 熔石英楔板对压缩；高压密封用 ConFlat 法兰 + 入口 AR 窗 + 出口布儒斯特角 55.4° 熔石英窗；电场波形用同色阿秒条纹（HAS）表征——双镜组件分弱门脉冲（外环）与强泵浦（内环）聚焦钨纳米针尖（半径 ~35 nm），压电台阿秒精度扫延迟重建电场波形。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 前端 | ~87 fs FWHM（TG-FROG，傅里叶极限 68 fs），带宽 24.8 nm；CEP 锁定 ~12 h 标准差 118 mrad；1/e² 光束 5.2 mm | §光源 |
+| 空芯光纤 | 1.5 m / 250 µm / 13 bar 氖；75 cm 熔石英透镜耦合；腔体总长 2.3 m | §展宽压缩 |
+| 压缩 | PC2151 啁啾镜 10 次反射（500–1250 nm 优化）+ 2°48′ 楔板对 | §展宽压缩 |
+| HAS | 钨针尖半径 ~35 nm；TOF 入口距针尖 ~2 mm；双镜环-芯分束 | §波形表征 |
+
+**适用边界**：单级展宽对输入光束质量敏感（入口 CCD 监控）；HAS 重建依赖针尖场增强与近场近似；压缩残余色散由楔板对有限调节步长决定。
+**代表作**：本文（arXiv:2504.12064）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[FROG]]
 - [[强场超快]]
 - [[波形控制]]
+- [[莫尔超晶格]]
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

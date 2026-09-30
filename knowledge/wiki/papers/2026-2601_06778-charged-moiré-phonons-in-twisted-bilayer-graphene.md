@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2601_06778-charged-moiré-phonons-in-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-26T12:41:52Z"
-updated: "2026-09-27T04:58:35Z"
+updated: "2026-09-28T04:59:28Z"
 tags: []
-related: ["Charged moiré phonons in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Charged moiré phonons in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波"]
 source_raw: "2026-2601.06778-charged-moiré-phonons-in-twisted-bilayer-graphene.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:53Z"
 merged_from: ["wiki/papers/2601.06778.md"]
-
-
 ---
 
 • # Charged moiré phonons in twisted bilayer graphene（掺杂扭转双层石墨烯中的带电莫尔声子）
@@ -184,4 +180,21 @@ merged_from: ["wiki/papers/2601.06778.md"]
 - [[Charged moiré phonons in twisted bilayer graphene]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转双层石墨烯带电莫尔声子的连续模型（弹性+粘附泛函 + 4 分量电子哈密顿量 + 两场景对比）
+
+**原理**：莫尔声子连续模型：欧拉坐标矢量场 φ(r) 描述局域堆叠构型，无能耗能量泛函（单层弹性+层间粘附）最小化得平衡构型 φ₀(r)，谐展开得正则模；电子连续模型：4 分量场算符（子晶格×层），对角块=层 Dirac 哈密顿量+形变势/赝规范场，非对角=层间隧穿 T̂[φ]=Σe^{iQ_n·φ}T̂⁽ⁿ⁾（w_AA=0.0797 eV、w_AB=0.0975 eV）；两场景对比：(i) 无粘附纯刚性旋转 φ₀=2sin(θ/2)ẑ×r vs (ii) 含粘附 u₀(r) 自洽（仅保线性阶）——带电莫尔声子（电子-声子在莫尔尺度耦合）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| TB 参数 | w_AA=0.0797 eV；w_AB=0.0975 eV | §电子连续模型 |
+
+**适用边界**：页面提取限方法框架开头（声子-电子耦合结果在后续）；仅保 u₀ 线性阶（弛豫位移 << |Q_n|⁻¹ 尺度）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2601.06778）
+*方法卡回补 2026-09-28*

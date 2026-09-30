@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2508_02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light"
 type: "papers"
 created: "2026-08-29T05:53:29Z"
-updated: "2026-09-26T04:58:56Z"
+updated: "2026-09-28T04:58:58Z"
 tags: []
-related: ["2508.02781", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.02781", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:50Z"
 merged_from: ["wiki/papers/2508.02781.md"]
-
-
 ---
 
 • # Quantum Geometry of Altermagnetic Magnons Probed by Light
@@ -128,6 +124,23 @@ merged_from: ["wiki/papers/2508.02781.md"]
 
 **相关课题记录**：本篇为课题 general-order-parameter-ultrafast-readout-20260727 第 7 轮“整篇”缺口识别检索到的 11 篇论文之一（该轮关键词聚焦 altermagnet HHG review 方向），本文提供了交磁磁振子光学探测的量子几何视角，与 CrSb/MnTe 高次谐波读出方案互补。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光探测交变磁磁振子的量子几何（最小 d 波海森堡模型 + Bdg 对角化 + BCL 拉曼）
+
+**原理**：最小 d 波交变磁海森堡自旋模型（S=1、J=1 meV、∆J=0.5 meV、J_AFM=2.0 meV、K=0.8 meV）+ 垂直 Néel 矢倾斜磁场（~2 meV），无 DMI；流程：Holstein-Primakoff → Bloch 二次玻色哈密顿量 → 玻色 Bogoliubov-de Gennes 对角化 → 手性 p_j=±1/0（RH/LH/线偏）→ 磁振子 Wilson 环绕与量子几何张量 Q=g−(i/2)Ω → 光-磁振子耦合 H_k(A) 展开至四阶（量子度规进入 L⁽²⁾ 首项）→ 双圆偏振光（BCL）拉曼散射截面 P_BC∝|ŪH_R U|²，改变左右圆偏相位差 α 分辨 L⁽²⁾——用光探测交变磁磁振子的量子几何。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | S=1；J=1 meV；∆J=0.5 meV；J_AFM=2.0 meV；K=0.8 meV；倾斜场 ~2 meV | §研究方法 |
+
+**适用边界**：最小模型（无 DMI、单各向异性）；页面提取限方法流程（BCL 信号数值在结果）；磁振子量子几何的探测方案为理论提案。
+**代表作**：本文（arXiv:2508.02781）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -135,6 +148,8 @@ merged_from: ["wiki/papers/2508.02781.md"]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

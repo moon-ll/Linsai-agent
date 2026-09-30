@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2510_10831-emerging-ferroelectric-domains-stacking-and-rotati"
 type: "papers"
 created: "2026-08-29T16:43:46Z"
-updated: "2026-09-26T04:59:30Z"
+updated: "2026-09-28T04:59:26Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2510.10831-emerging-ferroelectric-domains-stacking-and-rotati.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Emerging Ferroelectric Domains: Stacking and Rotational Landscape of MoS₂ Moiré Bilayers
@@ -83,4 +79,25 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SW+KC 力场分子动力学扫描莫尔铁电畴相图（堆垛-扭转 60° 旋转等价）
+
+**原理**：以 Stillinger-Weber（层内 Mo-S）+ Kolmogorov-Crespi（层间 vdW）力场在 LAMMPS 中对 4000 Å 直径 MoS₂ 双层做共轭梯度弛豫（边界 50 Å 冻结），从五种高对称初始堆垛（AA/AB/AA′/A′B/AB′）以 1° 步长扫 1°–120° 扭转角；以 Mo 及三近邻 S 圆柱区内下层原子'指纹'逐原子分类堆叠类型，名义电荷求和 D=Σqᵢrᵢ 表征局域偶极——建立堆垛-扭转联合相图：3R 类与 2H 类在相同扭转角下弛豫到同一类莫尔构型，铁电三角畴出现在 3R+0±3° 与 2H+60±3°（60° 本身除外）窗口，其根源是 AA′→AB→A′B→BA→AA′ 的 60° 旋转循环。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MD 设置 | LAMMPS，直径 4000 Å 圆形双层，边界 50 Å 冻结；共轭梯度收敛 10⁻⁶ eV / 10⁻⁶ eV/Å；120 个扭转角（1° 步长，1°–120°） | 研究方法 |
+| 铁电畴窗口 | 初始 3R 堆垛 0±3° 交替 AB/BA 三角铁电畴；初始 2H 堆垛 60±3°（60° 除外）；初始 BA 1° 扭转时 BA/AB 比例各约 40%、3° 相等形成干净铁电畴，延续到 117°–120°；初始 AA′ 57° 时 AB/BA 相等、铁电畴在 57°–63°（除 60°） | 主要发现 |
+| 极化 | BA 初始、1° 扭转三角畴：面内偶极畴内为零、畴壁处约 ±5 D；面外偶极 AB 畴 +60 D、BA 畴 −60 D；AA′ 初始六角畴内部极化可忽略 | 主要发现 |
+| 堆垛演化与稳定性 | 3R 比例 0°–10° 快速下降、15°–22° 平台、~40° 降为零；30° 与 90° 时 3R/2H 比例相同（准晶态、无周期单胞）；~300 K NVE 下 AB/BA、AA′、A′B 稳定，AA→AB、AB′→A′B | 主要发现 |
+
+**适用边界**：仅原子结构层面（无能带/激子/光学响应计算）；SW+KC 力场对极化与堆垛能量的精度受参数化限制（需 DFT/机器学习势交叉验证）；1° 步长（0.1°–1° 精细角度、畴壁运动与热涨落未及）；外场调控未涉及。
+**代表作**：MoS₂ 莫尔双层堆垛-扭转铁电畴相图（本文，deep-read）；实验对照 Weston 等 STEM 三角/六角畴观察。
+*方法卡回补 2026-09-28*

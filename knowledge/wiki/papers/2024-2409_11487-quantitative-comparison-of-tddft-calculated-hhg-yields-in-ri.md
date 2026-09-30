@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2409_11487-quantitative-comparison-of-tddft-calculated-hhg-yields-in-ri"
 type: "papers"
 created: "2026-09-26T23:31:01Z"
-updated: "2026-09-27T04:58:08Z"
+updated: "2026-09-28T04:58:28Z"
 tags: []
-related: ["三步模型", "强场超快", "相位匹配"]
+related: ["2409.11487", "三步模型", "强场超快", "相位匹配", "莫尔超晶格"]
 source_raw: "2024-2409.11487-quantitative-comparison-of-tddft-calculated-hhg-yields-in-ri.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # TDDFT 定量对比环状有机分子的高次谐波产额：轨道分辨 ADK 校正方法
@@ -145,10 +141,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TDDFT 计算固体 HHG 产额的定量比较方法（取向相干平均 + ADK 重标电离步）
+
+**原理**：Octopus 实空间 TDDFT 解激光驱动 Kohn-Sham 方程（LDA-with-ADSIC 赝势），含时偶极加速度窗口傅里叶变换得 HHG 谱；分子取向球面 S² 相干平均模拟无序分子气体；轨道分辨产额按 ADK 隧穿率之比（实验 Ip vs 理论 Ip）重标，校正三步模型中的电离步——比较 TDDFT 计算与实验 HHG 产额在不同驱动波长/强度下的定量一致性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泛函/赝势 | LDA-with-ADSIC；内层电子赝势描述 | §II.A |
+| 模拟盒子 | 矩形 50×50 a.u.（宽）× 90 或 110 a.u.（沿偏振 x，随强度定）；网格 0.3 a.u. | §II.A |
+
+**适用边界**：ADSIC 近似限单活跃电子主导 regime；ADK 重标为半经验修正（分子多轨道电离的完整描述缺失）；S² 平均计算成本随取向网格增长。
+**代表作**：本文（arXiv:2409.11487）；平台：Octopus
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2409.11487]]
 - [[三步模型]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

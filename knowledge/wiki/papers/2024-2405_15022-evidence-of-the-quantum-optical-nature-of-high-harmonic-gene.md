@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2405_15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T13:06:38Z"
-updated: "2026-09-26T04:58:12Z"
+updated: "2026-09-28T04:58:21Z"
 tags: []
-related: ["2405.15022", "Lewenstein模型", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2405.15022", "Lewenstein模型", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2405.15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PRXQuantum.5.040319"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:05Z"
 merged_from: ["wiki/papers/2405.15022.md"]
-
-
-
 ---
 
 # 高次谐波产生量子光学本质的实验证据
@@ -337,6 +331,24 @@ $$\hat{H}_I(t) \supset \cos\left(\frac{\pi\tilde{A}_L}{K_c}\right) \cdot \tilde{
 - 同期Nature Physics (BSV驱动HHG): https://doi.org/10.1038/s41567-024-02659-x
 - 理论基础Nature Communications (2020): https://doi.org/10.1038/s41467-020-18218-w
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：半导体 HHG 量子光学本征的证据实验（工业级光纤激光驱动三半导体 + Keldysh 参数分区）
+
+**原理**：全光纤工业化激光（2100 nm SWIR/80 fs/18.66 MHz/200 mW）驱动三种半导体（GaAs[100] 直接中等带隙、ZnO[0001] 宽带隙、Si[100] 间接大带隙，均室温）：带隙宽度对应不同 Keldysh 参数 γ_K，跨多光子-隧穿不同强场相互作用 regime；通过 HHG 产额/偏振/波长依赖与经典响应理论的偏离提供量子光学本征证据。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 光源 | 2100 nm（SWIR）/ 80 fs / 18.66 MHz / 平均功率 200 mW（全光纤商用系统） | §激光系统 |
+| 样品 | GaAs[100]（直接带隙）；ZnO[0001]（宽带隙）；Si[100]（间接大带隙）；室温操作 | §材料体系 |
+
+**适用边界**：页面提取限材料与光源节（探测/产额标定细节未给）；间接带隙 Si 的跃迁选择定则使机制解释复杂化；工业级激光的强度稳定性影响定量对比。
+**代表作**：本文（arXiv:2405.15022）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -344,6 +356,7 @@ $$\hat{H}_I(t) \supset \cos\left(\frac{\pi\tilde{A}_L}{K_c}\right) \cdot \tilde{
 - [[Lewenstein模型]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[三步模型]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

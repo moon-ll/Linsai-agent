@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2510_02452-spin-polarization-engineering-in-d-wave-altermagnets"
 type: "papers"
 created: "2026-09-27T01:11:20Z"
-updated: "2026-09-27T12:17:50Z"
+updated: "2026-09-28T04:59:06Z"
 tags: []
-related: ["2503.21698", "2602.20862", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
+related: ["2503.21698", "2602.20862", "MnPS3", "Spin polarization engineering in d-wave altermagnets", "general-berry-mnps3-rashba-20260816", "交变磁体", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2510.02452-spin-polarization-engineering-in-d-wave-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:50Z"
 merged_from: ["wiki/papers/2510.02452.md"]
-
-
 ---
 
 • # d 波交变磁体中的自旋极化工程：门压 + 光驱动 + 面内电场的多自由度调控
@@ -137,12 +133,34 @@ d-wave交变磁（KV2Se2O、RbV8O16、RuO2、κ-CL，RuO2尚有争议）已有�
 ### 潜在研究方向（Future Directions）
 局限：(a) 主要在紧束缚 + 单粒子极限下成立，关联（Hubbard U、磁涨落）效应未纳入；(b) 手性光学活性的实验检测需偏振分辨的磁光光谱。开放方向：(1) 把多场协同方案推广到g-wave（如CrSb）与i-wave交变磁；(2) 与阿秒/泵浦-探测实验对接，观测瞬态自旋极化建立；(3) 与HHG选择定则交叉（交变磁HHG特征已被Werner、Šmejkal等人预言）；(4) 在MnTe、CrSb、RuO2薄膜上的器件级实现与时间分辨XMCD验证。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光诱导 d 波交变磁自旋劈裂工程（高频 Floquet van Vleck + dressed 态 Edelstein 响应）
+
+**原理**：二维 Rashba d 波交变磁有效模型（门控 RSOC λ）加右旋 CPL 最小耦合周期化，高频区（ℏΩ_d≈1 eV）van Vleck 展开得有效哈密顿量：Ω_d∆σ₀ 均匀化学势位移、∆σ_z 光诱导磁化（逆法拉第效应，随光场振幅平方标度，∆=λ²𝒜²/ℏΩ_d），d_x²−y² 情形 RSOC 被 ∆D 修正、d_xy 情形出现 Rashba-Dresselhaus 型 SOC；技术要点：直接在 CPL dressed 哈密顿量上用 Kubo 公式算自旋/轨道 Edelstein 响应张量；轨道角动量少能带模型由 L=i⟨∇u|×[H_eff−ε]|∇u⟩ 给出（Berry 曲率主导）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 有效模型 | H_R=ℏ²k²/(2m_e)σ₀+h(k)σ_z+λ(k_xσ_y−k_yσ_x)；h(k)=ℏ²D(k_x²−k_y²)/2m_e（d_x²−y²）或 ℏ²ẽDk_xk_y/m_e（d_xy） | 式(1) |
+| 驱动 | 右旋 CPL，A_d 振幅，ℏΩ_d≈1 eV；左旋对应 Ω_d→−Ω_d 反转 ∆ 与各向异性 | §Floquet |
+| 响应 | Edelstein 张量 χ_ℓj 含 intra-/interband 寿命 τ 两项 | §Kubo |
+
+**适用边界**：高频近似要求 ℏΩ_d 大于带宽尺度；两能带少带模型（实材料需投影）；门控 RSOC 均匀假设；d 波配对取理想 D=1 为主。
+**代表作**：本文（arXiv:2510.02452）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2503.21698]]
 - [[2602.20862]]
 - [[MnPS3]]
+- [[Spin polarization engineering in d-wave altermagnets]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

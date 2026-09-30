@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with"
 type: "papers"
 created: "2026-09-26T12:16:50Z"
-updated: "2026-09-27T04:58:48Z"
+updated: "2026-09-28T18:53:56Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["2607.28441", "arpes", "强场超快"]
 source_raw: "2026-2607.28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 输运证据揭示反铁磁候选材料 MnTe 中的磁极化（MBE 外延 MnTe/InP(111) 薄膜）
@@ -93,9 +89,30 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - 元数据标注：frontmatter 中标题/作者（"B. A. Assaf et al.", "Heteroepitaxial altermagnetic MnTe thin films on InP(111) with anomalous Hall response"）与全文实际内容（Younes Ghorbani et al., "Transport Evidence of Magnetic Polarization in the Altermagnetic Candidate MnTe"）不一致，DOI 与 abstract 为空；以上元数据以原文 PDF 全文为准，未做填充。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MBE 外延 MnTe/InP(111) 薄膜的磁极化输运证据与 DFT 成因甄别（蝴蝶磁滞 + 缺陷超胞计算）
+
+**原理**：碲化物 MBE 在半绝缘 Fe 掺杂 InP(111)A 上生长 15 nm α-MnTe（Te/Mn 通量比 3、380 °C、RHEED 条纹二维生长、室温 Si 盖层保护）；PPMS 磁输运：250 K 以下出现蝴蝶形磁滞（纵向）与非线性磁滞（横向），随温度降低磁序参量增强而展宽——磁极化涌现与时间反演对称性破缺的输运证据；AMR 室温二重对称 → 转变温度以下六重对称（晶态 AMR 分量主导）。DFT 甄别成因：MnTe/InP 异质结结构弛豫后出现有限铁磁矩（界面诱导对称性破缺）；2×2×2 缺陷超胞计算——Mn 反位与 Mn 间隙促发铁磁态、Te 空位保持反铁磁；作者判断 Mn 间隙缺陷最可能为主因（生长温度下 Te 挥发使 1:1 化学计量难维持）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 生长参数 | DCA R450 碲化物 MBE；InP(111)A 衬底 200 °C 除气 2 h；2.3×10¹⁴ cm⁻²s⁻¹ Te 通量下 650 °C 退火 10 min；降至 380 °C 生长；Te/Mn = 3、10 min → ~15 nm（XRR 佐证）；室温 Si 盖层（电子束蒸发 10 kV/131 mA） | 研究方法·样品制备 |
+| 结构质量 | θ-2θ XRD 仅 000ℓ 峰（单相面外取向）；摇摆曲线 FWHM = 395 arcseconds（高结晶质量）；HAADF-STEM：薄膜连续无扩展缺陷，但 MnTe/InP 界面非原子级陡峭（EDS 显示 Mn/Te 与 In/P 信号跨界面展宽互混层）；空气暴露随时间降解 | 主要发现与核心结论·结构质量 |
+| 输运特征 | 纵/横向薄层电阻峰值温度不重合（零场横向信号暗示 TRS 破缺）；250 K 以下纵向金属性行为（带隙 ~1 eV 却 dR/dT>0——点缺陷与非理想化学计量）；电阻峰归因顺磁→磁有序转变（块体 T_N ~300 K）、峰位随扫描方向滞后（一级相变）；<200 K 蝴蝶形磁滞 + 非线性横向磁滞；400 mK 纵向磁阻饱和场高达 20 T；磁阻对面内输运方向不敏感（倾向外生解释） | 主要发现与核心结论·输运 |
+| DFT 设置 | Quantum ESPRESSO PAW PBE-GGA；截断 60 Ry；异质结真空 >15 Å、弛豫 5×5×1 / 电子结构 20×20×1 k 网格、SCF 10⁻⁹ Ry；缺陷 2×2×2 超胞（Mn 反位/Mn 间隙/Te 空位）、优化 5×5×3 / 电子结构 10×10×6；DFT+U（Mn 3d）U = 3 eV | 研究方法·第一性原理计算 |
+
+**适用边界**：本征 vs 外生未彻底分清（输运方向不敏感指向缺陷，但交变磁本征动量依赖 TRS 破缺与缺陷磁矩缺定量分离——需 ARPES/中子/元素分辨磁性交叉验证）；Mn 间隙为理论推断（缺 STEM-EELS 原子级占位直接证据）；界面互混层贡献未定量；20 T 饱和场暗示强磁刚度但磁化曲线/磁畴/奈尔矢量动力学未表征；空气敏感限制器件化；无时间分辨测量（缺陷通道是否贡献独立自旋动力学未知）。
+**代表作**：Ghorbani 等（arXiv:2607.28441；注：frontmatter 标题/作者 Assaf 等与全文实际内容不一致，以 PDF 全文为准）。警示价值：MnTe 中本征反铁磁序与缺陷/界面诱导铁磁杂相极易混淆——HHG/阿秒读序参量时须把样品缺陷谱列入实验变量；395 arcseconds + 15 nm + Si 盖层为可借鉴制备参数。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.28441]]
 - [[arpes]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

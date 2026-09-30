@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2510_16827-the-augmented-lagrangian-methods-overview-and-recent-advance"
 type: "papers"
 created: "2026-09-26T23:54:15Z"
-updated: "2026-09-27T04:58:28Z"
+updated: "2026-09-28T04:59:07Z"
 tags: []
-related: ["量子几何反演"]
+related: ["量子几何反演", "量子度规"]
 source_raw: "2025-2510.16827-the-augmented-lagrangian-methods-overview-and-recent-advance.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 增广拉格朗日方法（ALM）：综述与近期进展——研究笔记
@@ -117,4 +113,15 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：增广拉格朗日方法综述（概览与最新进展，摘要级）
+
+**原理**：增广拉格朗日（augmented Lagrangian）方法的综述：概述与最新进展（约束优化的经典框架——拉格朗日乘子 + 二次罚项，ADMM 等衍生）。
+
+**适用边界**：页面为题录级综述页（117 行，无研究方法节命中），具体章节内容未提取；不虚构细节。
+**代表作**：本文（arXiv:2510.16827）
+*方法卡回补 2026-09-28*

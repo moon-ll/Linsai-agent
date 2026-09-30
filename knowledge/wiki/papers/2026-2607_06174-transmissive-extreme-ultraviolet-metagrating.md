@@ -129,3 +129,22 @@ Metagrating 的 +1st/+2nd 级次强度比为 **110**，sawtooth 光栅为 **40**
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：透射式宽带 EUV metagrating（EBL + pseudo-Bosch 刻蚀的 blaze 型相位光栅，HHG 光源验证）
+
+**原理**：以纳米孔阵列在 500 nm crystalline Si 膜上实现透射式 EUV 相位调控：孔深 h_hole = 4×d_hole − 70 nm（d_hole 30–100 nm）编码相位，metaatom 库由 RCWA 构建（覆盖完整 2π），光栅整体用 FDTD 建模；相比掠入射反射元件消除光束偏折与像差、可内嵌光轴；与同板 FIB 铣削锯齿光栅做 in-situ 绝对性能对照。设计波长 25 eV（50 nm）；217 nm 厚 Si 即可传 34% 光并产生 2π 相位。操作机制为相位（而非强度）调制为主，延伸至 50 eV。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| HHG 光源 | argon HHG：~160 fs、1030 nm、s 偏振驱动；toroidal mirror 中继成像至 ~40 µm 焦斑；CMOS 相机记录 12.7 cm 处衍射图样 | 研究方法·数据来源 |
+| 加工 | EBL（Raith eLine plus，30 kV）+ pseudo-Bosch ICP-RIE（SF₆/C₄F₈ 同时刻蚀钝化抑 scalloping）；CSAR 62 抗蚀剂 2800 rpm → ~500 nm；单元胞孔心距 120 nm（>设计波长 50 nm，可加工性权衡）；光栅周期 1.44 µm；器件 100×100 µm；FIB 锯齿参考（Ga，1 nA，深度 165 nm） | 研究方法·关键技术 |
+| 性能指标 | 27 eV：+1 级/−1 级强度比 DER = 5.8（sawtooth 为 4.2）；+1/+2 级比 110（sawtooth 40）；+1 级衍射效率 12.5%（sawtooth 15%）；角色散 0.04°/nm；s/p 偏振差异 <1%；带宽 25 eV 绝对（相对 0.66，此前超构表面窗口的两倍） | 主要发现与核心结论 |
+| 制造偏差与优化 | 最细孔刻蚀扩大 20 nm（worst case）——完美设计 DER > 60 但实测大降；overetched 设计（所有孔加深 50 nm）模拟显示 25–50 eV 维持 >20% 效率与 DER > 4；DER 在 50→65 eV 从 ~1.8 降至 1.3（sawtooth 1.5→1.0） | 主要发现与核心结论 |
+
+**适用边界**：孔间距 120 nm > 设计波长 50 nm 引入次级光栅效应限制绝对效率（12.5% vs 15%）；>50 eV 相位调制退化为吸收调制；现有纳米加工无法实现 EUV 区基于复杂 pillar 形状的主动群延迟/GDD 控制；单发焦点稳定性、mm² 级大面积（EBL 可行、FIB 受写入时间与 ghosting 限制）属工程优化项。
+**代表作**：Kulter et al.（arXiv 2607.06174）。强场接口：compact 透射式色散元件替代掠入射单色仪简化泵浦-探测光路；s/p 差异 <1% 对 EUV 圆二色性（attosecond lock-in CD、MCD）是天然优势；HHG 驱动光谱验证范式可直接复用。
+*方法卡回补 2026-09-28*

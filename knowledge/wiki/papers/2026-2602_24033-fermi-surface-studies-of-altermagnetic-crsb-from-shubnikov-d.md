@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2602_24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d"
 type: "papers"
 created: "2026-09-26T11:22:55Z"
-updated: "2026-09-27T04:58:38Z"
+updated: "2026-09-28T10:52:52Z"
 tags: []
-related: ["arpes", "交变磁体"]
+related: ["2602.24033", "arpes", "交变磁体"]
 source_raw: "2026-2602.24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Fermi-surface studies of altermagnetic CrSb from Shubnikov-de Haas oscillations：68 T 磁输运证实 g 波交变磁费米面
@@ -99,9 +95,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体 CrSb 费米面的 SdH 量子振荡研究（CVT+FIB 五微结构 + 14 T/70 T 双磁体 + 多带 LK）
+
+**原理**：CVT CrSb 单晶 FIB 微加工五微结构 L1a/L1a′/L2a′/L2c/L3c（32×2.4×130 µm³ 薄片→蓝宝石+150 nm Au+FIB 沟槽接触几 Ω；三方向电流 [2̄1̄10]/[1̄2̄10]/[0001]）；14 T 稳态+70 T 脉冲磁体（150 ms/100–500 µA/30 kHz 数字锁相）；对称化 ρxx+反对称化 ρxy——费米面研究。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| FIB 微结构 | 5 个微结构；L1a′ (4.3×2.1) µm²/32.1 µm；L3c (2.4×2.2) µm²/36 µm；EDX Cr:Sb=1:1 | §材料与器件 |
+| 磁体 | 商用 14 T 稳态 + 70 T 脉冲（150 ms）；脉冲 100–500 µA/30 kHz | §测量 |
+
+**适用边界**：页面提取限方法节（量子振荡频率/有效质量在结果）；FIB 损伤层影响需评估。
+**代表作**：本文（arXiv:2602.24033）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.24033]]
 - [[arpes]]
 - [[交变磁体]]
 <!-- /linsai-wikilinks -->

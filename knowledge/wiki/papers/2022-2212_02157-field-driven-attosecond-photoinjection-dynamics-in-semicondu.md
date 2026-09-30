@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2022-2212_02157-field-driven-attosecond-photoinjection-dynamics-in-semicondu"
 type: "papers"
 created: "2026-08-29T11:44:17Z"
-updated: "2026-09-26T04:58:01Z"
+updated: "2026-09-28T04:58:11Z"
 tags: []
-related: ["交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2212.02157-field-driven-attosecond-photoinjection-dynamics-in-semicondu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2212.02157"]
 digest_level: "fulltext"
-
-
-
 ---
 
 # Field-driven attosecond photoinjection dynamics in semiconductors
@@ -250,16 +244,6 @@ digest_level: "fulltext"
 - 原始论文全文长度约 6000+ 词，Methods、Supplementary Sections S1-S2 包含详细实验/理论细节
 - 所有定量数据（强度、密度、幂律指数、k点坐标等）均经逐字核对原文确保准确
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -280,3 +264,16 @@ digest_level: "fulltext"
 **适用边界**：单一材料 Ge（Si/GaN/MoS₂ 未覆盖）；DPOA 忽略 Coulomb 动力学（高于 Mott 密度时不准）；固定晶体取向 [010]（取向依赖未系统扫描）；XUV 探测窗口约 29–35 eV 限 M₄,₅ 边附近；高 k 网格仍可能遗漏高对称点精细效应；信息写入极限（给定光功率）与莫尔/交变磁体系适用性为开放问题；'带内效应方向'判据（泵浦光子能量 vs 局部能隙匹配）未形成通用规律。
 **代表作**：Inzani et al.（Politecnico di Milano）arXiv:2212.02157；GaAs 前作（带内促进注入，被本工作修正为材料依赖）；关联交变磁体/莫尔/固体 HHG 方向
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_19483-optical-magnetic-switching-in-odd-parity-magnets-with-spin-o"
 type: "papers"
 created: "2026-09-25T20:50:56Z"
-updated: "2026-09-27T04:58:47Z"
+updated: "2026-09-28T05:00:07Z"
 tags: []
-related: ["MnPS3", "Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling", "general-berry-mnps3-rashba-20260816", "pump-probe", "拓扑绝缘体"]
+related: ["Chern数", "MnPS3", "Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling", "general-berry-mnps3-rashba-20260816", "pump-probe", "光致反常霍尔效应", "拓扑绝缘体"]
 source_raw: "2026-2607.19483-optical-magnetic-switching-in-odd-parity-magnets-with-spin-o.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:58Z"
 merged_from: ["wiki/papers/2607.19483.md"]
-
-
 ---
 
 • # Odd-Parity 磁体中光诱导磁态切换与拓扑控制：Floquet 调控 p/f 波磁体自旋极化与 Chern 数符号
@@ -138,9 +134,30 @@ merged_from: ["wiki/papers/2607.19483.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Chern数]]
 - [[MnPS3]]
 - [[Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[光致反常霍尔效应]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：奇宇称磁体的 Floquet 光学磁开关（高频展开动量无关自旋场 + 偏振手性控制 Chern 数）
+
+**原理**：对 p 波磁体（Hp = t(k²)σ0 + λ(kxσy − kyσx) + J(kxcosθ + kysinθ)σz）做椭圆偏振 Floquet 驱动的高频展开（至 O(ω⁻¹)，n=±2 分量对易为零、由 n=±1 决定）：关键解析结果为动量无关自旋相关场 λ'(cosθσy − sinθσx) − J'σz，其中 λ' = ηAxAyJλ/ω、J' = ηAxAyλ²/ω——与偶宇称 altermagnet 的动量依赖诱导 SOC（织构中心留在高对称点、费米海积分抵消、净磁化恒零）本质不同。动量无关场平移自旋织构中心（Δk ~ λ'/λ）→ 费米海积分不再抵消 → 有限净磁化，符号由 sgn(ηAxAy) 偏振手性锁定；Floquet 能带获得 Clattice = −2sgn(ηAxAy)（方格子与三角格子一致，ηAxAy=0 处隙闭合 Chern 数 +2↔−2 跃变）。f 波磁体：CPL 消除面内分量留下纯面外磁化（干净极向 MOKE 信号）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | 主图：t = 1、J = 0.3、λ = 0.6、ω = 5、θ = 0、µ = 2.536、Ax = Ay = 1.8；高频展开受控性 J/ω = 0.06、λ/ω = 0.12、µ/ω ≈ 0.5；f 波：t = J = 1、λ = 0.8、ω = 3、µ = 3.37 | 研究方法·数值参数 |
+| 实验参数标定 | t = 1 对应 0.2 eV、a = 4 Å（代表 CeNiAsO/NiI2）：λ = 0.12 eV、J = 0.06 eV、ħω = 1.0 eV → 光子波长 ~1240 nm（近红外）；Ax = Ay = 1.8 对应峰值电场 E0 ≈ 4.5×10⁹ V/m、峰值强度 ~2.69×10¹² W/cm²（图示强驱动值而非阈值——λ'、J' ∝ AxAy/ω 连续开启） | 主要发现与核心结论·实验参数标定 |
+| 平均自旋渐近式 | 小费米面极限：⟨Sx⟩_ave = sgn(ηAxAy)sinθsinφ、⟨Sy⟩_ave = −sgn(ηAxAy)cosθsinφ、⟨Sz⟩_ave = sgn(ηAxAy)cosφ，φ = tan⁻¹(λ/J)；⟨Si⟩_tot 非单调（费米海收缩减少占据数）——需用 _ave 分离内禀极化 | 主要发现与核心结论 |
+| 局域 Chern 数 | Γ、X、Y、M 四点各贡献 Ci = −sgn(ηAxAy)/2；方格子与三角格子均 Clattice = −2sgn(ηAxAy)；体系仍金属 → 非量子化平台而是偏振可逆反常霍尔响应（类比石墨烯光致反常霍尔） | 主要发现与核心结论 |
+
+**适用边界**：占据态假设未证明（Floquet 稳态通常非费米-狄拉克分布——需 pump-probe 光电子能谱检验载流子占据，是核心预言的承重假设）；f 波有效哈密顿量未给推导（直接陈述）；Ax = Ay = 1.8 已超出小振幅 Bessel 展开有效区（J0(1.8)≈0.34）；µ/ω ≈ 0.5 非严格小量（prethermal 窗口寿命未估）；金属体系加热不可避免；小费米面条件 kF ≲ |AxAyJ/ω| 对候选材料的现实性需具体材料计算；h 波/EuAuSb 螺旋 odd-parity 推广未做。
+**代表作**：arXiv 2607.19483（Optical Magnetic Switching in Odd-Parity Magnets）。强场接口：1240 nm、10¹² W/cm² 正是 HHG 标准参数区——奇次谐波偶次开关/偏振手性依赖椭偏率可作为 p 波磁序的全光学指纹（MOKE 读出的体敏感互补）；可执行提案：NiI2 + 近红外 CPL + MOKE/反常霍尔同步 + 手性翻转测试三合一。
+*方法卡回补 2026-09-28*

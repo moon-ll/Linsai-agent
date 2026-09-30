@@ -1,25 +1,19 @@
 ---
-
-
 title: "Artificial intelligence for artificial materials: moiré atom（精读笔记）"
 type: "papers"
 created: "2026-09-13T12:04:04Z"
-updated: "2026-09-26T04:58:03Z"
+updated: "2026-09-28T04:58:13Z"
 tags: ["moiré", "神经网络量子态", "多体电子", "Wigner分子", "强关联", "强场超快"]
-related: ["2303.08162", "Wigner crystallization", "general-moire-strong-field-probe-20260726", "moiré atom", "强场探测多体态", "强场超快", "强库仑相互作用", "费米子神经网络"]
+related: ["2303.08162", "Wigner crystallization", "general-moire-strong-field-probe-20260726", "moiré atom", "强场探测多体态", "强场超快", "强库仑相互作用", "电荷密度波", "莫尔超晶格", "费米子神经网络"]
 source_raw: "2023-2303.08162-artificial-intelligence-for-artificial-materials-moiré-atom.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.5
-aliases: ["10.48550/arXiv.2303.08162"]
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+aliases: ["10.48550/arXiv.2303.08162"]
+digest_level: "abstract"
 updated_at: "2026-09-25T15:41:53Z"
 merged_from: ["wiki/papers/2303.08162.md"]
-
-
 ---
 
 # Artificial intelligence for artificial materials: moiré atom
@@ -119,5 +113,7 @@ I have enough information to provide a comprehensive analysis. The paper is abou
 - [[强场探测多体态]]
 - [[强场超快]]
 - [[强库仑相互作用]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
 - [[费米子神经网络]]
 <!-- /linsai-wikilinks -->

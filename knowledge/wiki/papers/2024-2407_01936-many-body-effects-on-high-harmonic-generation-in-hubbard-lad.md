@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2407_01936-many-body-effects-on-high-harmonic-generation-in-hubbard-lad"
 type: "papers"
 created: "2026-09-26T10:52:55Z"
-updated: "2026-09-26T10:57:14Z"
+updated: "2026-09-28T04:58:24Z"
 tags: []
-related: ["三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "强关联体系", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.01936-many-body-effects-on-high-harmonic-generation-in-hubbard-lad.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Many-body effects on high-harmonic generation in Hubbard ladders
@@ -84,6 +80,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[三步模型]]
+- [[强关联体系]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

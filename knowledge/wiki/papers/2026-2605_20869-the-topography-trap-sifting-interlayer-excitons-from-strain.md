@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2605_20869-the-topography-trap-sifting-interlayer-excitons-from-strain"
 type: "papers"
 created: "2026-09-26T13:17:27Z"
-updated: "2026-09-27T04:58:44Z"
+updated: "2026-09-28T04:59:47Z"
 tags: []
-related: ["Many-body enhancement of high-harmonic generation in monolayer MoS2", "The Topography Trap: Sifting Interlayer Excitons from Strain-Related Artifacts in Real-World 2D Heterostructures", "general-mos2-20260905", "强场超快"]
+related: ["Many-body enhancement of high-harmonic generation in monolayer MoS2", "The Topography Trap: Sifting Interlayer Excitons from Strain-Related Artifacts in Real-World 2D Heterostructures", "general-mos2-20260905", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2605.20869-the-topography-trap-sifting-interlayer-excitons-from-strain.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41467-024-50534-3"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:56Z"
 merged_from: ["wiki/papers/2605.20869.md"]
-
-
-
 ---
 
 • # The Topography Trap：在真实二维异质结构中甄别层间激子与应变赝像——室温 PL 决策树协议与 MoS₂–WSe₂ ΓK 层间激子"证伪"的实验再审查
@@ -158,4 +152,5 @@ merged_from: ["wiki/papers/2605.20869.md"]
 - [[The Topography Trap: Sifting Interlayer Excitons from Strain-Related Artifacts in Real-World 2D Heterostructures]]
 - [[general-mos2-20260905]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

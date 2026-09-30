@@ -72,3 +72,13 @@ review_status: "pending"
 - [[general-attosecond-streaking-20260822]]
 - [[multi-channel-ionization]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：强场过程的混合基+多中心网格方法（FEDVR 多中心 + 幺正传播 + 通道分解振幅，摘要级）
+
+**原理**：强场过程的数值方法框架：纯 GTO 基高能尾部衰减差、纯网格对原子实浪费 → 混合方案：每原子核挂一套有限元+DVR（FEDVR）网格（区间可重叠，mask function 分区恒等分解）——单原子代码（LOBATCH/ATSCATT 系）扩展到分子；norm-preserving 幺正传播（大时间步长、长时间阿秒–few fs 电荷守恒，避免吸收边界 t-SURFF 的 norm drift）；通道分解：在各核渐近区投影 Coulomb 波/散射态基得按 (n,l,m)/分子通道标记的电离振幅 a_α(E)（内置 stitching/surface flux 步骤）；演示 He/H₂⁺/H₂，框架为多通道多电子 TDSE 统一底盘。
+
+**适用边界**：页面为摘要级精读（74 行，无研究方法节），网格参数与收敛数据未给出；多电子实现为框架声明；不虚构参数。
+**代表作**：本文（arXiv:2510.09793）
+*方法卡回补 2026-09-28*

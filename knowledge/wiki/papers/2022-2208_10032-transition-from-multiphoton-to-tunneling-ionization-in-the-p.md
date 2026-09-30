@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2208_10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p"
 type: "papers"
 created: "2026-08-29T10:52:06Z"
-updated: "2026-09-26T04:58:01Z"
+updated: "2026-09-28T04:58:11Z"
 tags: []
-related: ["交变磁体", "固体高次谐波", "拓扑绝缘体"]
+related: ["交变磁体", "固体高次谐波", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "量子度规"]
 source_raw: "2022-2208.10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Transition from multiphoton to tunneling ionization in the process of high harmonic generation in solids
@@ -110,13 +106,6 @@ digest_level: "fulltext"
 - 蒸馏自全文（deep-read）
 - Wang S, He X, Liang Y, Su Y, Fang S, Wei Z. Transition from multiphoton to tunneling ionization in the process of high harmonic generation in solids. arXiv:2208.10032. 2022.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -138,3 +127,14 @@ digest_level: "fulltext"
 **适用边界**：单电子近似+一维势：模拟幂指数（F₀²⁵→F₀⁷）与实验（F₀⁶→F₀¹·³）定量偏差，电子-电子相互作用未含；F₀>0.9 V/Å 样品损毁无法进更高场；多晶各向同性仅允许奇次谐波（单晶/低对称材料可揭示更多）；绝热隧穿可及性（需多短脉冲多高场强）未解决；场致能带修正的亚周期实时动力学未追踪；结论基于 SiO₂ 单一体系。
 **代表作**：Wang, He, Liang, Su, Fang, Wei, arXiv:2208.10032（2022）；Keldysh 理论（γ 分类脉络）；关联交变磁体/拓扑绝缘体 HHG 方向
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

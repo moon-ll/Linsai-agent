@@ -2,9 +2,9 @@
 title: "sbe-bloch-equations"
 type: "methods"
 created: "2026-09-20T03:03:21Z"
-updated: "2026-09-27T04:59:26Z"
+updated: "2026-09-28T04:57:59Z"
 tags: ["方法学", "type/method"]
-related: ["2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2310.17007", "2408.09364", "2504.01640", "2602.22463", "2604.13901", "固体高次谐波", "固体高次谐波产生", "波形控制", "高次谐波产生"]
+related: ["2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2310.17007", "2408.09364", "2504.01640", "2602.22463", "2604.13901", "固体高次谐波", "固体高次谐波产生", "波形控制", "莫尔超晶格", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -79,5 +79,6 @@ aliases: ["SBE", "半导体布洛赫方程"]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[波形控制]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

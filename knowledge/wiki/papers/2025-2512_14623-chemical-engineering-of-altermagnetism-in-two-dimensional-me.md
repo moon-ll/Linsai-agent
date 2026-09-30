@@ -122,3 +122,20 @@ digest_level: "fulltext"
 
 - [[arpes]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维 MOF 交变磁性的化学工程设计（平面四配位 Cr 基 MOF：DFT+U/HSE06+SIESTA/TB2J+AIMD 全链）
+
+**原理**：平面四配位 Cr 基 2D MOF 为模型：DFT 链——VASP（GGA-PBE 弛豫+HSE06 能带，U_eff=3 eV，D3，500 eV，真空 15 Å）+ Phonopy 声子/NVT AIMD（1 fs×5 ps，300/600 K）稳定性；磁性映射——SIESTA（PBE+U 双 ζ 极化，900 Ry）+TB2J 交换 J，SOC 算各向异性 D；分子簇验证——Gaussian09 B3LYP/Def2TZVP 配体 HOMO-LUMO gap 对照+破对称簇算 J2；自旋动力学定 T_N+自旋波谱；Wannier90 TB（Cr-d/C-sp/N-p/H-s）+ Boltzmann（τ=10 fs/300 K）算线性与三阶非线性电导——通过配体化学工程调控 MOF 交变磁性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP；HSE06+PBE；U_eff=3 eV；D3；500 eV；3×3×1 或 2×2×1；力 0.01 eV/Å；真空 15 Å | §研究方法 |
+| 磁性映射 | SIESTA PBE+U 双 ζ 极化；实空间网格 900 Ry；TB2J 交换；SOC 各向异性 D | §磁性参数映射 |
+
+**适用边界**：页面提取限方法链（各 MOF 化学方案 results 在正文）；六链计算量大（每配体系重复）；Boltzmann 单一 τ=10 fs 近似。
+**代表作**：本文（arXiv:2512.14623）；工具链：VASP+HSE06+SIESTA+TB2J+Gaussian09+ phonopy/AIMD
+*方法卡回补 2026-09-28*

@@ -98,3 +98,19 @@ digest_level: "fulltext"
 
 - [[2410.00083]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扩散模型逆问题求解的分类学综述（重建算法四族 + 优化技术/问题类型双轴）
+
+**原理**：两套分类学：按重建算法族分四类——① 测量匹配 score 的显式近似（统一模板 ∇log p(y|x_t)≈−L_tM_t/G_t；涵盖 Score ALD/S-SDE/ILVR/DPS/ΠGDM/Moment Matching/SNIPS/DDRM/DDNM 及盲问题 BlindDPS 等与潜空间 PSLD/STSL）；② 变分推断（RED-Diff 系与 CSGM 类反传优化初始噪声：DMPlug/SHRED/Score-ILO）；③ 渐近精确后验采样（MCMC：PnP-DM/FPS/PMC；SMC：SMCDiff/MCGDiff/TDS）；④ 其他（隐式去噪先验、MCG、文本条件 DreamSampler 等）。按优化技术分 Grad/Proj/Samp/Opt；按问题类型分线性/非线性（相位恢复、JPEG 去除、黑洞成像）、含噪、盲/非盲、文本条件。数学基础：VE/VP SDE、Anderson 反向 SDE、DDIM、Tweedie 公式与 DSM 目标。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 潜扩散示例 | Stable Diffusion 潜空间 64×64×4 表示 512×512×3 图像 | §数学工具 |
+
+**适用边界**：综述性分类学（无统一数值基准表）；各方法近似式成立条件随测量算子性质而异（如 Score-SDE 要求 A 正交、DPS 首个支持非线性）。
+**代表作**：本文（arXiv:2410.00083）
+*方法卡回补 2026-09-27*

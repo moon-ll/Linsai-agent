@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2507_04115-modular-multiscale-approach-to-modelling-high-harm"
 type: "papers"
 created: "2026-08-29T17:16:14Z"
-updated: "2026-09-26T04:59:28Z"
+updated: "2026-09-28T04:59:24Z"
 tags: []
-related: ["FROG", "三步模型", "强场超快", "高次谐波产生"]
+related: ["FROG", "三步模型", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2507.04115-modular-multiscale-approach-to-modelling-high-harm.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Modular multiscale approach to modelling high-harmonic generation in gases
@@ -104,5 +100,17 @@ digest_level: "fulltext"
 - [[FROG]]
 - [[三步模型]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：HHG 的模块化多尺度方法 MMA（CUPRAD IR 传播 + 1D-TDSE 微观响应 + XUV 衍射传播，HDF5 串联）
+
+**原理**：三模块 HDF5 串联：① CUPRAD IR 传播——柱对称扩展非线性薛定谔方程（衍射+色散+瞬时/延迟 Kerr+光致电离+雪崩+自由电子电流；SVEA 标准/高阶修正两种；Fortran 90+MPI+FFTW3，Δz 自适应）；② 1D-TDSE 微观响应——长度规范软核势（a 由 E_g 标定），偶极加速度源项 ∂_t j_m=⟨∂V_C/∂x_m+E⟩，编译为 MPI+Python 动态库；③ XUV 传播——衍射积分相干叠加（角向解析、径向纵向数值；方程 40/41 含密度不均匀折射+吸收）。
+
+**适用边界**：当前版本限于线偏振+柱对称（未来加 UPPE+矢量场）；模块间 HDF5 交换无损但计算效率低于全耦合；页面提取限方法框架（结果在正文）。
+**代表作**：本文（arXiv:2507.04115）
+*方法卡回补 2026-09-28*

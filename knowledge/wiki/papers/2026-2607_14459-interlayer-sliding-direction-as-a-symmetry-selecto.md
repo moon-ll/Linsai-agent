@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_14459-interlayer-sliding-direction-as-a-symmetry-selecto"
 type: "papers"
 created: "2026-08-29T17:43:48Z"
-updated: "2026-09-26T05:00:16Z"
+updated: "2026-09-28T05:00:05Z"
 tags: []
-related: ["Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
+related: ["Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "强场超快", "莫尔超晶格", "量子几何反演", "量子度规"]
 source_raw: "2026-2607.14459-interlayer-sliding-direction-as-a-symmetry-selecto.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects
@@ -122,15 +118,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -152,3 +139,15 @@ digest_level: "fulltext"
 **适用边界**：仅确认四构型亚稳（AA→AB/AC 能垒与最低能量路径未算，器件可重写性关键参数缺失）；AIMD 限于 300 K/5 ps（长期熵效应/层间摩擦/缺陷影响未评估）；自旋-能谷弛豫时间未量化（SOC 自旋翻转/电声散射对 AVHE 影响未知）；SOC 的定量效应需系统强度依赖研究；光学/超快响应未计算；纯理论预言。
 **代表作**：arXiv:2607.14459；应引用接口：general-moire-strong-field-probe-20260726 / general-quantum-geometry-inversion-20260726
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子几何反演]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

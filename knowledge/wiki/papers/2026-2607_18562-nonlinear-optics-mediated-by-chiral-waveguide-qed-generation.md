@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_18562-nonlinear-optics-mediated-by-chiral-waveguide-qed-generation"
 type: "papers"
 created: "2026-08-29T10:55:32Z"
-updated: "2026-09-26T05:00:18Z"
+updated: "2026-09-28T05:00:07Z"
 tags: []
-related: ["强场超快", "相位匹配"]
+related: ["强场超快", "相位匹配", "莫尔超晶格"]
 source_raw: "2026-2607.18562-nonlinear-optics-mediated-by-chiral-waveguide-qed-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 手性波导QED非线性光学：动量反关联光子对的产生
@@ -95,4 +91,5 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

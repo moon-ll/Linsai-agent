@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2412_08881-ultrafast-quantum-light-uncertainty-dynamics-in-real-time"
 type: "papers"
 created: "2026-08-29T05:50:27Z"
-updated: "2026-08-29T10:53:38Z"
+updated: "2026-09-28T04:58:34Z"
 tags: []
-related: ["波形控制", "相位匹配"]
+related: ["波形控制", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2412.08881-ultrafast-quantum-light-uncertainty-dynamics-in-real-time.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 实时超快量子光不确定性动力学：四波混频压缩光的阿秒操控与量子通信应用
@@ -90,9 +86,31 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：实时光场不确定度动力学的 LFS+FWM 实验（三通道合成脉冲 + FWM 压缩 + Wigner 态层析）
+
+**原理**：OPCPA（750 nm/20 kHz/CEP 被动稳定）经 3.5 bar 氖空芯光纤产紫外-近红外超连续，LFS 分三通道（UV 515–350 nm/VIS 715–500 nm/NIR 1000–690 nm）各 6 对啁啾镜压缩（10/9/8.5 fs），相干叠加成 ~2 光周期合成脉冲（总功率 ~1 W）；三孔掩模分三束各 162.5 mW 聚焦 100 µm SiO₂（光斑 ~50 µm）发生 FWM 产 153 µW 振幅压缩光（转换效率 ~0.1%）；测量：ΔI/σ_I 光谱积分归一化、ΔΦ 由通道间干涉条纹傅里叶提取相位抖动、压电延迟 τ 扫描每点 1000 光谱绘 σ_I(τ) 实时不确定度动力学；Wigner 函数态层析（实验方差对多模压缩态理论模型优化目标函数 C(x)）；8% 反射参考光测 2800 光谱评估强度稳定性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 光源 | OPCPA 750 nm/20 kHz；3.5 bar 氖 HOF 超连续；合成脉冲 ~2 光周期/~1 W | §光源与压缩 |
+| 通道脉宽 | UV 10 fs；VIS 9 fs；NIR 8.5 fs（各自至傅里叶极限） | §LFS 分光与压缩 |
+| FWM 压缩 | 三束各 162.5 mW → 100 µm SiO₂；输出 153 µW 振幅压缩；效率 ~0.1%；光斑 ~50 µm | §参考光与压缩光产生 |
+| 统计采样 | 参考光 2800 光谱；每 τ 点 1000 光谱 | §测量方法 |
+
+**适用边界**：FWM 转换效率 ~0.1%（压缩度受低效限制）；多模压缩态层析依赖理论模型拟合（目标函数选择）；ΔΦ 提取的通道间相位标定误差。
+**代表作**：本文（arXiv:2412.08881）；装置：LFS + OPCPA + Ocean Optics HR4000
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[波形控制]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

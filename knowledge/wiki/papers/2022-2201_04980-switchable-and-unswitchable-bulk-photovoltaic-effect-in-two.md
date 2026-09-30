@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2201_04980-switchable-and-unswitchable-bulk-photovoltaic-effect-in-two"
 type: "papers"
 created: "2026-08-29T12:12:07Z"
-updated: "2026-09-26T04:58:00Z"
+updated: "2026-09-28T04:58:10Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2022-2201.04980-switchable-and-unswitchable-bulk-photovoltaic-effect-in-two.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Switchable and unswitchable bulk photovoltaic effect in two-dimensional interlayer-sliding ferroelectrics
@@ -100,11 +96,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -134,3 +125,10 @@ digest_level: "fulltext"
 
 **适用边界**：面外 BPVE 的修正 Kubo 公式（位置算符替换速度算符）仅适用于 +P/−P 由水平镜面 M_xy 联系的层间滑移铁电体系；二阶 Kubo 公式仅描述线性光学区稳态响应，不覆盖强场非平衡动力学；未计入有限温度、缺陷与衬底屏蔽。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri"
 type: "papers"
 created: "2026-08-29T05:22:03Z"
-updated: "2026-09-26T04:58:06Z"
+updated: "2026-09-28T04:58:15Z"
 tags: []
-related: ["2302.04127", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2302.04127", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2302.04127-high-harmonic-generation-with-a-twist-all-optical-characteri.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:53Z"
 merged_from: ["wiki/papers/2302.04127.md"]
-
-
 ---
 
 • # 转角高次谐波：魔角转角双层石墨烯的全光学表征
@@ -178,16 +174,6 @@ MATBG自2018年Cao等人首次发现以来迅速成为凝聚态物理的热点�
 
 **来源**: arXiv:2302.04127, Molinero et al., Instituto de Ciencia de Materiales de Madrid (CSIC) & Max Born Institute, submitted February 2023.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2302.04127]]
-- [[arpes]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -206,3 +192,15 @@ MATBG自2018年Cao等人首次发现以来迅速成为凝聚态物理的热点�
 **适用边界**：纯理论预测（实验验证缺失）；单粒子 SBE 未显式含电子-电子相互作用（魔角核心物理正是关联驱动——关联绝缘态/超导前驱的 HHG 信号识别是下一步关键）；未涉及非平衡多体/Floquet 修饰态/光诱导相变；转角不均匀/应变/衬底对齐对信号的模糊效应未研究；23.5 ps 微波包络探测稳态产额（阿秒时间分辨动力学未做）；上导带贡献的反向利用（栅压/光泵调制干涉）未探索；其它莫尔体系（转角 TMD/三层石墨烯/莫尔激子）推广未做；与 Berry 曲率/量子度规的严格定量联系待建立。
 **代表作**：Molinero, Datta, Calderón, Bascones, Silva（CSIC Madrid + MBI Berlin）arXiv:2302.04127；Cao 2018（魔角超导发现）；关联课题 general-moire-strong-field-probe-20260726（'平带→HHG 抑制'实验设计依据）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2302.04127]]
+- [[arpes]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s42005-024-01593-x-momentum-dependent-intraband-high-harmonic-generation-in-a-p"
 type: "papers"
 created: "2026-09-27T00:41:18Z"
-updated: "2026-09-27T04:58:14Z"
+updated: "2026-09-28T04:58:36Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["强场超快", "量子度规", "高次谐波产生"]
 source_raw: "2024-s42005-024-01593-x-momentum-dependent-intraband-high-harmonic-generation-in-a-p.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s42005-024-01593"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -71,5 +67,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[强场超快]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

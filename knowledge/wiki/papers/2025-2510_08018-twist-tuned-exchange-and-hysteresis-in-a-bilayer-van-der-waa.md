@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2510_08018-twist-tuned-exchange-and-hysteresis-in-a-bilayer-van-der-waa"
 type: "papers"
 created: "2026-09-25T19:58:06Z"
-updated: "2026-09-26T04:59:05Z"
+updated: "2026-09-28T04:59:07Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2510.08018-twist-tuned-exchange-and-hysteresis-in-a-bilayer-van-der-waa.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Twist-tuned exchange and hysteresis in a bilayer van der Waals magnet——扭曲双层 CrSBr 中的可调层间交换与磁滞（林赛视角深度笔记）
@@ -94,4 +90,15 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双层 vdW 磁体扭角调谐交换与磁滞的重建卡（扭角工程）
+
+**原理**：双层范德华磁体的层间交换作用随扭角调谐：扭角改变层间磁耦合的符号/大小，产生可调磁滞回线——扭角工程作为磁序控制旋钮（重建卡：本页前批曾正确落卡后被 wikilinks 重建抹除，本卡据原提取要点重建；详细数值待原文重读补全）。
+
+**适用边界**：重建卡：原卡被 wikilinks 重建抹除，本卡仅据上批提取要点重建，扭角-交换耦合数值待原文重读补全。
+**代表作**：本文（arXiv:2510.08018）
+*方法卡回补 2026-09-28*

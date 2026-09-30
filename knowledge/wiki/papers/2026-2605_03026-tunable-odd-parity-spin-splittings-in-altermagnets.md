@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_03026-tunable-odd-parity-spin-splittings-in-altermagnets"
 type: "papers"
 created: "2026-08-29T06:58:01Z"
-updated: "2026-09-26T04:59:54Z"
+updated: "2026-09-28T04:59:45Z"
 tags: []
-related: ["2507.22884", "2605.03026", "arpes", "general-new-idea-20260822", "交变磁体", "反铁磁体中的Floquet自旋劈裂与自旋产生", "强场超快"]
+related: ["2507.22884", "2605.03026", "arpes", "general-new-idea-20260822", "交变磁体", "反铁磁体中的Floquet自旋劈裂与自旋产生", "强场超快", "莫尔超晶格", "贝里相位"]
 source_raw: "2026-2605.03026-tunable-odd-parity-spin-splittings-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:36Z"
 merged_from: ["wiki/papers/2605.03026.md"]
-
-
 ---
 
 • # Tunable Odd-Parity Spin Splittings in Altermagnets
@@ -163,4 +159,16 @@ merged_from: ["wiki/papers/2605.03026.md"]
 - [[交变磁体]]
 - [[反铁磁体中的Floquet自旋劈裂与自旋产生]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双色场可调奇宇称自旋劈裂理论（群论 + Landau 耦合 + 微观 Floquet 两子格模型）
+
+**原理**：双色线偏振光场 A=(A₁cos2ωt, A₂cos(ωt+φ)) 复合序 A_xA_y² 在 φ=0/π/2 锁相下具 (P,T)=(−,−) 且保 PT；Landau 耦合 (O·N)L_A 证明光场诱导 k_y 型奇宇称自旋劈裂；微观 Floquet 两子格模型 h=t_xτ_x+t_zτ_z+Jτ_zσ_z+ε 数值验证。
+
+**适用边界**：双色频率比锁定 2:1；线性偏振；四角 D₄h 体系为例。
+**代表作**：本文（arXiv:2605.03026）
+*方法卡回补 2026-09-28*

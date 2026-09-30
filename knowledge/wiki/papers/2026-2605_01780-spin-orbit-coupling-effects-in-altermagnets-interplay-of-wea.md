@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_01780-spin-orbit-coupling-effects-in-altermagnets-interplay-of-wea"
 type: "papers"
 created: "2026-09-25T21:34:34Z"
-updated: "2026-09-26T04:59:53Z"
+updated: "2026-09-28T04:59:45Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.01780-spin-orbit-coupling-effects-in-altermagnets-interplay-of-wea.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交变磁体中自旋-轨道耦合效应：弱自旋与轨道铁磁性同电子态相对论劈裂的交织
@@ -99,4 +95,23 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体 SOC 效应的准对称（QS）方法（ASW 增强球面波 + 三级相对论 + SOC 强度扫描 γ=1–5 + MSES 定义）
+
+**原理**：ASW 方法推广至非共线磁性+SOC；三级相对论处理：非相对论 NR → 全相对论（完整 SOC）→ 准对称 QS（仅保留 SOC 中平行于 Néel 矢 L 的分量，对称性介于 NR 与相对论之间）；SOC 强度扫描 γ=1–5（WFM 矩非单调依赖）；分组计算（仅 Mn 开 SOC/仅 Te 开 SOC）分离金属与配体贡献；MSES 定义：k/n 分辨自旋矩 m^s_vkn=∫ψ†σψ dr + 轨道矩 m^o_vkn=∫ψ†l̂ψ dr——交变磁体 SOC 效应的系统分析。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| SOC 扫描 | γ=1–5；分组：仅 Mn SOC/仅 Te SOC | §SOC 强度扫描 |
+| MSES | m^s_vkn=∫ψ†σψdr；m^o_vkn=∫ψ†l̂ψdr（原子球积分） | §MSES 定义 |
+
+**适用边界**：页面提取限方法框架（WFM/SOC 效应数值在结果）；ASW 方法为球面波近似。
+**代表作**：本文（arXiv:2605.01780）；工具链：ASW（增强球面波）
+*方法卡回补 2026-09-28*

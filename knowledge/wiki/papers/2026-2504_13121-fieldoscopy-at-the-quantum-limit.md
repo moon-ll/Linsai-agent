@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2504_13121-fieldoscopy-at-the-quantum-limit"
 type: "papers"
 created: "2026-08-29T17:42:01Z"
-updated: "2026-09-26T04:59:27Z"
+updated: "2026-09-28T04:59:24Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "Fieldoscopy at the Quantum Limit", "强场超快", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）"]
+related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "Fieldoscopy at the Quantum Limit", "光波电子学", "强场超快", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位"]
 source_raw: "2026-2504.13121-fieldoscopy-at-the-quantum-limit.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:34Z"
 merged_from: ["wiki/papers/2504.13121.md"]
-
-
 ---
 
 • # Fieldoscopy at the Quantum Limit
@@ -144,16 +140,6 @@ Gap: Fieldoscopy(直接电场采样)已进入 PHz 亚周期领域,但传统方�
 - [arXiv 2504.13121](https://arxiv.org/abs/2504.13121)
 - 导入自 hermes 深度分析（2026-09-23T15:00:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon]]
-- [[2408.03105]]
-- [[2410.15503]]
-- [[Fieldoscopy at the Quantum Limit]]
-- [[强场超快]]
-- [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -177,3 +163,17 @@ Gap: Fieldoscopy(直接电场采样)已进入 PHz 亚周期领域,但传统方�
 **适用边界**：测 intrapulse 相干性，跨脉冲/多模相干不在范围；1030 nm 非 PHz 应用理想波段；⟨n⟩=0.0045 极弱相干态下信号噪声极大；极限灵敏度下长期稳定性与系统噪声待优化；强度相关退相干的具体物理机制（增益起伏/非线性耦合）未定。
 **代表作**：Zimin et al.（GHOST 前作）；Pupeza et al.（field-resolved IR spectroscopy）；arXiv:2504.13121
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon]]
+- [[2408.03105]]
+- [[2410.15503]]
+- [[Fieldoscopy at the Quantum Limit]]
+- [[光波电子学]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
+- [[贝里相位]]
+<!-- /linsai-wikilinks -->

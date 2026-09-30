@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_03987-second-quantized-numerical-simulations-of-tunable-entangleme"
 type: "papers"
 created: "2026-09-26T12:13:52Z"
-updated: "2026-09-27T04:58:30Z"
+updated: "2026-09-28T10:52:50Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.03987", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.03987-second-quantized-numerical-simulations-of-tunable-entangleme.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 量子高次谐波纠缠的可调谐二量子化数值模拟
@@ -85,9 +81,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：可调纠缠光子对产生的二次量子化数值模拟（电子-光子联合 3D 网格 + Cauchy-Schwarz 违反 R 参数）
+
+**原理**：SAE 模型原子置于双量子化谐振腔模（p/q 谐波级次）：长度规范哈密顿量含保证下有界的 x̂² 项；初态电子基态×光子真空（不预设谐波占据）；Octopus 3D 网格 (x,y,y′) 求解薛定谔方程（电子 1D 实空间，光子模为相空间谐振子，CAP 边界）；脉冲结束投影回基态得光子波函数，R_ij=⟨â†ᵢâ†ⱼâᵢâⱼ⟩²/[⟨â†²ᵢâ²ᵢ⟩⟨â†²ⱼâ²ⱼ⟩]>1（违反 Cauchy-Schwarz）刻画多体纠缠 + g⁽²⁾ + 光子数；焦斑平均 g(I)=1/[I ln(I₀/I_min)] 对应实验系综。参数：ω_L=0.057 a.u.、b=0.816 a.u.（Ne I_p=0.7925）、λ=0.01 a.u.（L_C~13 µm）、I_min=0.32×10¹⁴ W/cm²；变体：3+5/13+17/5+17 组合、L_Q 处吸收体剔长轨道、Ne/He 高斯与屏蔽软库仑势复现电离势。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模拟参数 | ω_L=0.057 a.u.（800 nm）；b=0.816 a.u.（Ne）；λ=0.01 a.u.（L_C~13 µm）；I_min=0.32×10¹⁴ W/cm² | §关键模拟参数 |
+| 判据 | R_ij>1（Cauchy-Schwarz 违反→纠缠）；g⁽²⁾_ij；⟨â†â⟩ | §观测量 |
+
+**适用边界**：SAE + 单电子-双光子模（更高阶模为微扰变体）；λ=0.01 对应腔长 13 µm 的弱耦合（结论对不同 λ 普适，SI 验证）；焦斑平均的混合态处理。
+**代表作**：本文（arXiv:2512.03987）；平台：Octopus
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.03987]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_13265-topological-superconductors-in-doubly-coupled-nanowires-with"
 type: "papers"
 created: "2026-08-29T12:34:30Z"
-updated: "2026-09-26T05:00:29Z"
+updated: "2026-09-28T05:00:14Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "量子度规"]
 source_raw: "2026-2608.13265-topological-superconductors-in-doubly-coupled-nanowires-with.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Topological Superconductors in Doubly-Coupled Nanowires with Altermagnetism
@@ -92,4 +88,22 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双耦合纳米线拓扑超导的四类相（紧束缚 BdG + BDI 缠绕数 + 自旋群/磁点群对称性保护）
+
+**原理**：两条半导体纳米线（Rashba SOC α_n + 交错磁交换 J_n + s 波超导 Δ_n proximity，线间耦合 t0）的紧束缚 BdG 框架：拓扑分类经能隙闭合条件（k_x = 0/π）与 BDI 类缠绕数 W = −i/(2π)∫dk[z'(k)/z(k)]，z(k) = det[A(k)]/|det[A(k)]|；自旋群/磁点群保护相用幺正对称性 U₁/U₂ 分块求 Z 不变量。发现四类 TSC 相：D 类（每端 1 个 MZM，|Δ₁|≠|Δ₂| 且 φ≠mπ）、BDI 类（每端 1–2 个 MZM，φ = mπ 手征对称）、自旋群对称性保护相（J₁ = −J₂，每端 2 个 MZM，对 φ 稳定）、磁点群对称性保护相（J₁ = −J₂、α₁ = −α₂、φ=π，能谱 4π 周期性为实验识别特征）——后两类首次在准一维常规 s 波配对体系实现。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 代表参数 | D 类：t=1、α₁,₂=0.35、Δ₁=0.3、Δ₂=0.15、t0=0.25、J₁,₂=0.2、φ=0.6π、N_w=200；BDI：Δ_s = |(Δ₁∓Δ₂)/2|（φ=0 取 +、φ=π 取 −）；J₁,₂=0.3 附近即入非平庸区（µ=−2、t0=0.25） | 研究方法 / 主要发现 |
+| 保护相 | 自旋群相：J₁ = −J₂、φ=0、T₁ = MT（M 与 T 组合、不被有限 φ 破坏）——µ-J₁₂ 平面宽广 Z=2 区；磁点群相：J₁ = −J₂、α₁ = −α₂、φ=π、T₂ = M̃T（M̃ = sxτzσz）——4π 周期性能谱；临界 J₁,₂ 随 t0 增大而增大 | 主要发现与核心结论 |
+
+**适用边界**：纯理论（材料组合/proximity 强度/界面无序/有限尺寸效应未评估）；MZM 与平庸 Andreev bound states 的区分实验未设计；φ/t0 实时调控（门电压/磁通/应变）决定能否编织；非相互作用假设（强关联/库仑阻塞未含）；工作温度须远小于体能隙（临界温度未评）。
+**代表作**：arXiv:2608.13265（交错磁 + s 波超导双纳米线拓扑超导）。强场接口：交错磁 d 波自旋纹理 + BDI 缠绕数/4π Josephson 动力学根植于 Berry 相位——飞秒脉冲激发非平衡自旋极化可用时间分辨 Kerr/HHG 偏振读出；阿秒泵浦参数 quench 探测 MZM 重组与振荡。
+*方法卡回补 2026-09-28*

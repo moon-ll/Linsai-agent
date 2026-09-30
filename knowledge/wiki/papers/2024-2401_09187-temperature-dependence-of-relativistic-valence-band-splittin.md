@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2401_09187-temperature-dependence-of-relativistic-valence-band-splittin"
 type: "papers"
 created: "2026-08-29T05:06:31Z"
-updated: "2026-09-26T04:58:07Z"
+updated: "2026-09-28T04:58:16Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2401.09187-temperature-dependence-of-relativistic-valence-band-splittin.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # α-MnTe 交变磁相变诱导的相对论价带劈裂随温度演化
@@ -85,10 +81,32 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：α-MnTe 薄膜变温 ARPES + DFT+U/DLM-CPA（相对论价带劈裂的温度依赖）
+
+**原理**：MBE 在 InP(111)A 上生长 (0001) 取向 α-MnTe 单晶薄膜，UHV 手提箱转入 SOLARIS 同步辐射 URANOS 束线；变温 ARPES（17–70 eV，40–320 K）测相对论价带劈裂随温度演化（多磁畴平均）；理论双轨：VASP DFT+U（SOC，Néel 矢 [11̄00]）算有序相，SPR-KKR 全相对论格林函数 + DLM 模型（反平行 Mn 各 50% 概率随机取向）算顺磁相较正。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 生长 | 衬底温度 370–450 °C；Mn+Te 元素源；NiAs 结构 (0001) | §样品制备 |
+| ARPES | 17–70 eV p 偏振；40–320 K；DA30L，能量分辨 <3 meV，角分辨 <0.1°；光斑 >100 µm | §ARPES |
+| DFT+U | VASP PAW GGA-PBE；a=4.15 Å、c=6.71 Å；U=4.80 eV、J=0.80 eV；9×9×4 k 网格；截断 400 eV | §DFT+U |
+| DLM-CPA | SPR-KKR（ASA）GGA+U 同参数；l_max=4；28×28×15；能量收敛 10⁻⁵ Ry；Lloyd 公式定费米面 | §DLM-CPA |
+| 表征 | SQUID T_N=307 K；HAADF-STEM 界面约 5 原子层起伏 | §结构/磁性 |
+
+**适用边界**：光斑 >100 µm 测量为多磁畴平均（无法分辨单畴劈裂）；界面约 5 原子层起伏可能影响近界面能带；DLM 为平均场式顺磁处理（短程关联缺失）。
+**代表作**：本文（arXiv:2401.09187）；装置：SOLARIS URANOS + VASP + SPR-KKR
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

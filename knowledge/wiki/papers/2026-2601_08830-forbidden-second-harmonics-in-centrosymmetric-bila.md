@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2601_08830-forbidden-second-harmonics-in-centrosymmetric-bila"
 type: "papers"
 created: "2026-08-29T14:32:50Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:59:28Z"
+tags: []
+related: ["电荷密度波", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2601.08830-forbidden-second-harmonics-in-centrosymmetric-bila.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Forbidden second harmonics in centrosymmetric bilayer crystals
@@ -85,5 +84,23 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：中心对称双层中禁戒二次谐波的四极响应测量（CANS 复振幅非线性光谱：非线性 Michelson 干涉仪 + 小波分析）
+
+**原理**：CANS（Complex-Amplitude Nonlinear Spectroscopy）：非线性 Michelson 干涉仪（参考臂+样品臂同物镜，光电二极管闭环 ΔL=nλ₀ 确保 Eω 同相），反射 SHG 相干叠加形成杨氏双缝条纹，光谱仪+小波分析同时提取 SHG 振幅与相位 Δϕ；正入射最大化分辨率。体系：单层 MoS₂（基准）/2H-WSe₂ 双层/h-BN 双层/MLG/BLG/扭曲五层 WS₂（θ_tw=66°/57°，几何相位传感）。理论：中心对称晶体残余 SHG 归因于电四极矩响应（rank-4 χQ，反演下偶可非零），C₂z 存在时 z 方向 χQ 分量必须消失。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系 | 单层 MoS₂/2H-WSe₂/h-BN/MLG/BLG/扭曲五层 WS₂（θ_tw=66°/57°） | §研究方法 |
+
+**适用边界**：页面提取限方法节（χQ 张量数值与几何相位结果在正文）；正入射限制角分辨能力。
+**代表作**：本文（arXiv:2601.08830）
+*方法卡回补 2026-09-28*

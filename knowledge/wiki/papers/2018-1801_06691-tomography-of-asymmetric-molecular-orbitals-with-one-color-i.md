@@ -1,21 +1,17 @@
 ---
-
-
 title: "2018-1801_06691-tomography-of-asymmetric-molecular-orbitals-with-one-color-i"
 type: "papers"
 created: "2026-08-29T18:17:33Z"
-updated: "2026-09-26T04:57:55Z"
+updated: "2026-09-28T04:58:05Z"
 tags: []
-related: ["三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2018-1801.06691-tomography-of-asymmetric-molecular-orbitals-with-one-color-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Tomography of asymmetric molecular orbitals with one-color inhomogeneous field
@@ -60,13 +56,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +76,12 @@ digest_level: "fulltext"
 **适用边界**：2D 单活跃电子模型+线性非均匀场简化（真实等离激元场分布更复杂，纳米几何优化未做）；二维单电子对复杂不对称分子（手性/多原子极性）与多电子/核运动耦合适用性待验；有限带宽伪像（环境结构）仍在；与阿秒瞬态吸收/光电子成像结合未做。
 **代表作**：arXiv:1801.06691；Itatani 2004（MOT 开创）；纳米结构近场增强研究（非均匀场自由度）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

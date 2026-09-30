@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2608_30504-dark-exciton-signatures-in-the-infrared-transient-absorption"
 type: "papers"
 created: "2026-09-26T21:06:04Z"
-updated: "2026-09-27T04:58:50Z"
+updated: "2026-09-28T05:00:19Z"
 tags: []
-related: ["Dark exciton signatures in the infrared transient absorption of MoS2 monolayer", "arpes", "general-mos2-20260905", "pump-probe"]
+related: ["Dark exciton signatures in the infrared transient absorption of MoS2 monolayer", "arpes", "general-mos2-20260905", "pump-probe", "电荷密度波", "莫尔超晶格"]
 source_raw: "2026-2608.30504-dark-exciton-signatures-in-the-infrared-transient-absorption.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2608.30504"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2608.30504.md"]
-
-
-
 ---
 
 • # Dark exciton signatures in the infrared transient absorption of MoS2 monolayer —— GW+BSE 第一性原理 exc-tr-abs 计算
@@ -193,4 +187,26 @@ I have all the content I need. Now let me structure the research notes.
 - [[arpes]]
 - [[general-mos2-20260905]]
 - [[pump-probe]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：GW+BSE 激子-激子跃迁（exc-tr-abs）第一性原理模拟与多谷信号分解
+
+**原理**：DFT-PBE+G₀W₀（含 SOC）+BSE 求平衡激子谱，在长度规范下推导同时含带间与带内贡献的激子-激子跃迁偶极矩 μ_{λλᵢ}(q)（公式 2），用基于 SVD 的局域光滑规范保证 Bloch 函数与激子幅度在相邻 k 点可微；初始激子按 Boltzmann 热布居并对 18–24 个 BZ 对称等价 q 点求和，把红外 exc-tr-abs 信号分解为 Γ/K/M/Q 四谷贡献，对峰位做逐通道指认（颠覆 Γ-only 旧诠释，暗激子主导信号）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 电子结构 | DFT-PBE + G₀W₀ 含 SOC；MoS₂ 单层直接带隙 2.54 eV（K 点），VBM 自旋劈裂 149 meV，CBM 劈裂 3 meV | 研究方法 |
+| 激子能量 | A₁s=1.98 eV、A₂s=2.20 eV（差 0.22 eV；实验 1.88/2.05 eV，偏差 ~50 meV 归因衬底介电屏蔽） | 主要发现与核心结论 |
+| 热布居与 q 采样 | 有效温度 77/300/1000 K；18–24 个全 BZ 对称等价 q 点 | 研究方法 |
+| 谱特征 | 初始态劈裂 19 meV（实验 14 meV）；高能 0.31/0.35/0.40 eV 三峰几乎全部来自 A*₁s→A*₃p 自旋翻转暗激子通道；对齐蓝移 46 meV | 主要发现与核心结论 |
+| 实验对照 | Cha et al. (2016) pump-probe 数据（0.9 ps 延迟） | 研究方法 |
+
+**适用边界**：Boltzmann 准平衡布居近似（<1 ps 非平衡散射动力学未处理）；自由悬挂 vs 衬底介电屏蔽带来 ~50 meV 系统偏移；不含 trion/双激子等多体通道；DFT k 网格等细节页面未给出。
+**代表作**：MoS₂ 单层 exc-tr-abs 多谷重诠释（本文）；对照 Cha et al. 2016 实验。
+*方法卡回补 2026-09-28*

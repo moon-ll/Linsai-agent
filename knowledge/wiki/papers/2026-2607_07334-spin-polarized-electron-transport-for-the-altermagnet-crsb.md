@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_07334-spin-polarized-electron-transport-for-the-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:44:52Z"
-updated: "2026-09-26T05:00:15Z"
+updated: "2026-09-28T05:00:03Z"
 tags: []
-related: ["2606.31573", "2607.07334", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
+related: ["2606.31573", "2607.07334", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
 source_raw: "2026-2607.07334-spin-polarized-electron-transport-for-the-altermagnet-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:51Z"
 merged_from: ["wiki/papers/2607.07334.md"]
-
-
 ---
 
 • # Spin-polarized electron transport for the altermagnet CrSb
@@ -127,5 +123,27 @@ merged_from: ["wiki/papers/2607.07334.md"]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波自旋流作为交变磁自旋群对称性的动力学探针]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋极化注入诱导 CrSb 的 AHE 与 NLHE（铁磁/非磁接触对照 + 双霍尔构型 90° 旋转判据）
+
+**原理**：中心对称、SOC 可忽略的 CrSb 中 AHE/NLHE 均被对称性禁止——用铁磁 Ni 接触注入自旋极化电子，使反向传播的自旋极化拓扑表面态（Weyl 表面态）产生电荷失衡，同时激活一阶 AHE 与二阶 NLHE（自旋注入 → 体-边对应 → 有限 Berry 曲率偶极）。判据设计：同一样品对比 Ni（铁磁）与 Au（非磁参照）接触；两个互成 90° 的霍尔构型排除热电效应；四端锁相同时提取 V_xy^1ω 与 V_xy^2ω（100 Hz–10 kHz 频率无关验证）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品与晶体 | 化学计量 CrSb 单晶（P6₃/mmc No. 194，磁空间群 P6′₃/m′m′c）；Néel 温度 ~705 K；两 Cr 子晶格沿 c 轴反平行、经 C₆z（六重旋转 + c/2 平移）联系；生长：石英安瓿 15 °C/h 升至 1000 °C 保温 72 h、11 °C/h 缓冷 | 研究方法 |
+| 器件 | 机械剥离 ~1 µm 厚、~100 µm 宽薄片转移至预图形化电极上；Ni/Au 引线 100 nm 厚、间距 5 µm；电压探针间距 20–80 µm | 研究方法 |
+| 测量条件 | 稀释制冷机 30 mK（NLHE 温度对比至 1.2 K）；磁场垂直样品面；电流 2 µA（线性区）至 0.5 mA（非线性区） | 研究方法 |
+| AHE 结果 | Ni 接触 30 mK、2 µA：V_xy^1ω 磁滞回线最大霍尔电阻 ~5 mΩ → 1 µm 样品霍尔电阻率 ~0.5 µΩ·cm（比常规磁性材料小至少一个量级）；回线宽 ±0.3 T；90° 旋转霍尔构型斜率符号反转（排除载流子/磁场方向解释）；蝴蝶结型磁滞（表面自旋织构特征）；Au 参照几乎无信号 | 主要发现与核心结论 |
+| NLHE 结果 | V_xy^2ω ∝ I² 严格线性（30 mK 与 1.2 K）；Ni 比 Au 大一个量级；V_xx^2ω 比 V_xy^2ω 小一个量级（排除 Golub-Šmejkal 电流诱导自旋取向机制）；V_xy^2ω(B) 磁滞与 AHE 同宽 | 主要发现与核心结论 |
+
+**适用边界**：机制区分未完全闭合（'铁磁衬底使 Néel 倾斜'的替代解释仅间接排除——缺距离依赖定量测量）；样品间 V_xy^2ω 数值差异大（归因体自旋劈裂方向依赖但无定量模型）；自旋注入效率/弛豫长度/界面势垒未表征；温度仅 30 mK–1.2 K（室温演化与器件化开放）；纯电学手段无法分辨亚周期动力学。
+**代表作**：Esin, Kazmin, Timonina, Kolesnikov, Deviatov（俄科院固体物理所，arXiv:2607.07334）。强场接口：'连续自旋注入 → 霍尔响应'替换为'超快强场自旋注入'即可提出新实验——CrSb 的 T_N≈705 K 支持室温超快自旋动力学。
+*方法卡回补 2026-09-28*

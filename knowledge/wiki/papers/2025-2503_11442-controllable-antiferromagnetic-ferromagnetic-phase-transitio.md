@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_11442-controllable-antiferromagnetic-ferromagnetic-phase-transitio"
 type: "papers"
 created: "2026-08-29T03:35:28Z"
-updated: "2026-09-26T04:58:38Z"
+updated: "2026-09-28T04:58:43Z"
 tags: []
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2503.11442-controllable-antiferromagnetic-ferromagnetic-phase-transitio.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Controllable Antiferromagnetic-Ferromagnetic phase transition in monolayer MnPSe3 via atomic adsorption of Li, O, and F
@@ -64,6 +60,24 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MnPSe₃ AFM→FM 相变的吸附原子调控设计（Li/O/F 吸附 + 相图稳定性 + VAMPIRE T_N）
+
+**原理**：VASP（PBE 弛豫 + HSE06 能带 + U=4 eV Mn-3d）研究 Li/O/F 吸附原子对 MnPSe₃ 磁性的调控：覆盖度 25%/33%/50%/100%，位点 Mn 顶位/Se 顶位/P 顶位；稳定性三重约束（吸附能 E_ad、元素内聚能、Mn-P-Se/Li-P-Se/Mn-O/Mn-F 化学势相图）；各向异性海森堡模型拟合磁交换参数，MAE 含 SOC，Néel 温度经 VAMPIRE 原子自旋模拟估算；Bader 电荷分析判定电荷转移方向与数量——实现可控 AFM→FM 相变设计。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | 截断 500 eV；真空 20 Å；力 <0.01 eV/Å；能量 10⁻⁶ eV；U(Mn-3d)=4 eV；k 网格按超胞 9×9×1/6×9×1/6×6×1/4×4×1 | §研究方法 |
+| 吸附覆盖度 | 25% / 33% / 50% / 100%（Li、O、F 三种吸附原子） | §研究方法 |
+
+**适用边界**：页面提取限方法框架（相变温度/交换参数数值在结果节）；吸附模型为理想覆盖度（实际吸附动力学未模拟）；VAMPIRE 为经典自旋模拟（量子涨落缺失）。
+**代表作**：本文（arXiv:2503.11442）；工具链：VASP + HSE06 + VAMPIRE + Bader
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -71,4 +85,5 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

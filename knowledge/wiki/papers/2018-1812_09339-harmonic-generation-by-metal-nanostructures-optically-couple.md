@@ -1,23 +1,19 @@
 ---
-
-
 title: "2018-1812_09339-harmonic-generation-by-metal-nanostructures-optically-couple"
 type: "papers"
 created: "2026-08-29T15:22:39Z"
-updated: "2026-09-26T04:57:56Z"
+updated: "2026-09-28T04:58:06Z"
 tags: []
-related: ["1812.09339", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "高次谐波产生"]
+related: ["1812.09339", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2018-1812.09339-harmonic-generation-by-metal-nanostructures-optically-couple.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:48Z"
 merged_from: ["wiki/papers/1812.09339.md"]
-
-
 ---
 
 • # 金属纳米结构光学耦合二维过渡金属硫化物的谐波产生
@@ -190,14 +186,6 @@ merged_from: ["wiki/papers/1812.09339.md"]
 
 笔记已生成完毕，涵盖全部五个维度，每个维度 3 条以上实质内容。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1812.09339]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[固体高次谐波]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -219,3 +207,14 @@ merged_from: ["wiki/papers/1812.09339.md"]
 **适用边界**：二维模拟（三维模式杂化/辐射损耗/远场收集未做）；低阶谐波（强场 HHG/阿秒区极化激元重构未探）；非线性 Drude 经典图像（量子多体/激子-载流子相互作用/缺陷掺杂未含）；手性/圆偏 SHG 未讨论；实验验证（少层 WS₂/光栅样品 SHG 角度/偏振/距离/泵频依赖）未做；热管理与损伤阈值未评。
 **代表作**：arXiv:1812.09339（合并自 1812.09339.md）；Abdelwahab Nat. Photonics 2022（巨 SHG 前作）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1812.09339]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[固体高次谐波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

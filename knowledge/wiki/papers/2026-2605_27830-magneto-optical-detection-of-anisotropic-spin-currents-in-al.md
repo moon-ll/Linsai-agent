@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_27830-magneto-optical-detection-of-anisotropic-spin-currents-in-al"
 type: "papers"
 created: "2026-08-29T06:50:26Z"
-updated: "2026-09-26T04:59:59Z"
+updated: "2026-09-28T04:59:50Z"
 tags: []
-related: ["2605.27830", "Berry曲率", "Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2", "arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2605.27830", "Berry曲率", "Kubo公式", "Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2", "arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.27830-magneto-optical-detection-of-anisotropic-spin-currents-in-al.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:41Z"
 merged_from: ["wiki/papers/2605.27830.md"]
-
-
 ---
 
 • # Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2
@@ -155,6 +151,7 @@ merged_from: ["wiki/papers/2605.27830.md"]
 
 - [[2605.27830]]
 - [[Berry曲率]]
+- [[Kubo公式]]
 - [[Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
@@ -162,6 +159,28 @@ merged_from: ["wiki/papers/2605.27830.md"]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SHG 不对称度 + 锁相 MOKE 非侵入判定交变磁自旋劈裂器效应（ASSE）对称性归属
+
+**原理**：在 (101) 取向 RuO₂ 薄膜上用两路互补光学探针判定电流诱导自旋积累的机制：偏振分辨 SHG 测量电流极性不对称度 A=[I(+J)−I(−J)]/[I(+J)+I(−J)]（焦耳热为偶宇称、ASSE 自旋积累为奇宇称，可分离），随电流方向角 θ 15° 步进扫描检验对称选择定则；高灵敏极向 MOKE（532 nm CW、交流电流激励、锁相一阶谐波解调，热伪信号集中在 2f）定量换算表面自旋积累，经 12 能带 Kubo 计算 + 1D 自旋扩散模型提取自旋霍尔角 θ_SH；4D-STEM（NBED + k-means 聚类）映射应变纳米域解释效率损失。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | r 面 Al₂O₃ 上 MBE 生长 12 nm (101) RuO₂ + 2 nm TiO₂ 帽层；电阻率 25 μΩ·cm (4 K) / 65 μΩ·cm (室温) | 研究方法 / 阅读笔记 |
+| SHG 测量 | 正入射反射式，起偏角 α/检偏角 β 逐元素扫描；电流密度 J = 6×10⁶ A/cm²；θ 从 0°（[010]）到 90°（[1̄01]）每 15° 一档 | 研究方法 |
+| MOKE 灵敏度 | ~27 nrad/√Hz；4 K；532 nm 连续光，光斑 ~1 μm；交流频率 2337 Hz | 研究方法 / 阅读笔记 |
+| 代表数值 | 实测 Kerr 转角 ~200 nrad ↔ 有效场 ~141.8 G（Oersted 场仅 ~2.57 G）；δμ₀ ≈ 1.64×10⁻⁶ eV；[010] 信号约为 [1̄01] 的 4 倍；检偏转 [1̄01] 后不对称响应放大 ~15 倍 | 主要发现与核心结论 |
+| 自旋霍尔角 | λ_s ~ 12 nm 时 θ_SH ~ 0.02；λ_s ~ 1 nm 时 ~0.1（理论预言 ~0.317，低近一个数量级）；12 能带 Kubo：单位有效场 Kerr 转角 ~0.122 rad/eV | 主要发现与核心结论 |
+| 4D-STEM 分簇 | 三簇：pristine (101) RuO₂ ~69% + 单斜 RuO_x 类畸变相 ~15% + ~16%；ε_zz 集中 0% 附近、ε_xx 分布宽且集中于相界 | 主要发现与核心结论 |
+
+**适用边界**：MOKE 测量在 4 K（T_N ~500 K 的室温行为未测）；θ_SH 与 λ_s 存在权衡无法独立解耦；MOKE 角依赖偏离理想 cosθ（低对称面 + 有限 NA 混合）；未直接成像 Néel 序本身（ASSE 与应变纳米域共存为最自洽解释）；非磁 (101) 面 C₂v 禁止 Rashba 劈裂是该排除论证的前提。
+**代表作**：Lee et al.（首尔国立大学/Cornell/明尼苏达），arXiv:2605.27830 (2026)，45 页含 Methods。核心结论：电流沿 [010] 出平面自旋增强、沿 [1̄01] 抑制的方向选择性只能由 ASSE 解释；应变在'应已弛豫'的 12 nm 厚膜中以纳米畴持存。
+*方法卡回补 2026-09-28*

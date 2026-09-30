@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_02384-second-harmonic-generation-in-twisted-double-bilayer-graphen"
 type: "papers"
 created: "2026-09-25T19:01:16Z"
-updated: "2026-09-26T05:00:24Z"
+updated: "2026-09-28T05:00:11Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "交变磁体"]
+related: ["general-moire-strong-field-probe-20260726", "交变磁体", "位移电流", "莫尔超晶格"]
 source_raw: "2026-2608.02384-second-harmonic-generation-in-twisted-double-bilayer-graphen.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # TDBG 中莫尔平带双共振增强二次谐波：AB-AB 与 AB-BA 构型的 π 相移指纹
@@ -89,4 +85,25 @@ digest_level: "fulltext"
 
 - [[general-moire-strong-field-probe-20260726]]
 - [[交变磁体]]
+- [[位移电流]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TDBG 双共振增强 SHG 的解析理论（洛伦兹平方线形 + 堆叠构型 π 相移指纹）
+
+**原理**：扭转双层双层石墨烯（TDBG，AB-AB 与 AB-BA 两构型）的 SHG 在速度规范微扰公式下计算（Matsubara 解析延拓引入唯象布罗登基宽 η）；核心机制为双共振：莫尔平带使 ω 与 2ω 跃迁在莫尔 BZ 大片扩展区域同时满足共振条件（非莫尔 BLG 仅限孤立动量点），三近等距能级的解析极限给出洛伦兹平方线形（能量分母 ε_ba − ε_cb 消失的奇异增强）；C₃z 把张量限制为 σ_xxx 与 σ_yyy 两独立分量（零偏压下 AB-AB 的 C₂x 使 σ_yyy=0、AB-BA 的 C₂y 使 σ_xxx=0）；π 相移指纹：未耦合极限下 AB-AB 两层贡献反号（±θ/2 旋转反相 SHG）、AB-BA 上层 180° 旋转反转符号使两层同相——该相位关系在强莫尔杂化下完整保留。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 能带参数 | BLG：γ₀ = −2.4657 eV、γ₁ = 0.4 eV、γ₃ = 0.32 eV、γ₄ = 0.044 eV、Δ′ = 0.050 eV；a = 0.246 nm；TDBG：8×8 块哈密顿量 + 莫尔层间耦合，动量截止 |k| ≤ 5|G^M|；SHG 计算取 CNP 上下各 30 能带（收敛验证） | 研究方法 |
+| 增强标度 | θ = 0.8°、Δ = 50 meV：峰 I/II 相对非莫尔 AB-BLG 增强约 5 倍；小扭转角极限 SHG 比非莫尔参考系增强一到两个数量级（莫尔平带 JDoS 增大）；扭转角演化 θ 3.0° → 0.8°（含 0.4°/1.4°/2.0°）：双曲带重构为平带、主导跃迁移向低频并被 1/ω² 前置因子放大 | 主要发现与核心结论 |
+| 偏压效应 | θ = 0.8° 扫 Δ = 0/10/20/50 meV：CNP 隙加宽、低频贡献压向高能；AB-BA 的 σ_xxx 随偏压在 Δ ≈ 20 meV 附近达最大、Δ = 50 meV 时显著强于 AB-AB；σ_yyy 镜像趋势（两构型角色互换） | 主要发现与核心结论·垂直偏压效应 |
+| π 相移指纹 | θ = 0.8°、Δ = 50 meV：两构型 σ_xxx 在价带区（标记 a–e）系统性相对 π 相移、导带区（A、B）相位近似对齐；起源：未耦合双层极限 AB-AB 两层反相/AB-BA 同相——上层信号（E ≈ −50 meV）变号而下层（E ≈ +50 meV）不变 | 主要发现与核心结论·π 相移指纹 |
+
+**适用边界**：布罗登基宽 η 为唯象参数（取值与外推依赖未给，定量拟合实验需自洽提取）；微扰速度规范 + 单粒子能带图景（无多体关联/激子/强场非微扰/载流子漂白——TDBG 平带中关联恰重要）；θ = 0.4° 平带极限的双共振演化未系统剖析（magic angle 关联物理与非线性光学耦合开放）；纯理论、π 相移需干涉式 SHG 方案验证；THG/强场 HHG 的多光子共振链推广未触及。
+**代表作**：arXiv:2608.02384（TDBG 双共振 SHG）。强场接口：双共振是多光子共振链的最低阶成员——强场驱动 TDBG 的 HHG 产额可预期一到两个数量级增强（式 8 三态微扰图可推广到强场 SBE）；其哈密顿量（γ 参数 + |k| ≤ 5|G^M| 截止）与 Δ = 0–50 meV/θ = 0.4–3.0° 参数网格可直接接入 general-moire-strong-field-probe 的强场 SBE 管线。
+*方法卡回补 2026-09-28*

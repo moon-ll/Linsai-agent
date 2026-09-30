@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2409_12526-cof3-a-g-wave-altermagnet"
 type: "papers"
 created: "2026-09-26T23:35:52Z"
-updated: "2026-09-27T04:58:08Z"
+updated: "2026-09-28T04:58:28Z"
 tags: []
-related: ["交变磁体"]
+related: ["交变磁体", "莫尔超晶格"]
 source_raw: "2024-2409.12526-cof3-a-g-wave-altermagnet.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # CoF3：一种 g 波交变磁体（g-wave Altermagnet）
@@ -111,8 +107,26 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CoF₃ g 波交变磁体的 DFT+U 确认与对称性约束有效哈密顿量拟合
+
+**原理**：QE（PAW/PBE）DFT+U 确定 CoF₃ 磁基态与自旋分辨电子结构（主文结果 U=5 eV）；自旋群理论判定交变磁对称性条件（相反自旋亚点阵由 [C₂‖G−H] 型旋转连接）；拟合对称性约束有效哈密顿量描述自旋劈裂的动量依赖（g 波特征）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | Quantum Espresso；PAW；PBE；k 点网格 2π×0.04 Å⁻¹；力收敛 0.01 eV/Å；主文 U=5 eV | §参数表 |
+
+**适用边界**：页面提取限计算设置节（有效哈密顿量参数与结果未提取完整）；U=5 eV 经验取值；有效模型限低能劈裂结构。
+**代表作**：本文（arXiv:2409.12526）；QE 引用：Giannozzi et al. J. Phys.: Cond. Matter 29, 465901
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

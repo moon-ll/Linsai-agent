@@ -173,3 +173,20 @@ TrARPES 的 HHG 探针两个关键参数长期未被系统优化：束斑尺寸�
 - [[拓扑绝缘体]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：偏振可编程 HHG 光源（多材料筛选：TMDC/拓扑绝缘体/外延双层石墨烯 + SHG/MIR 双驱动）
+
+**原理**：多材料体系筛选 HHG 偏振可编程光源：TMDC（NbSe₂/MoSe₂/TiSe₂-CDW/WSe₂）+ 拓扑绝缘体 Bi₂Se₃ + 外延双层石墨烯/SiC；激光：Ti:Sa 10 kHz/1.4 mJ/35 fs/800 nm + SHG 400 nm + MIR 2 µm（540 meV）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料 | NbSe₂/MoSe₂/TiSe₂(CDW)/WSe₂/Bi₂Se₃/epitaxial bilayer graphene on SiC | §材料体系与样品 |
+| 激光 | Ti:Sa 10 kHz/1.4 mJ/35 fs/800 nm；SHG 400 nm；MIR 2 µm/540 meV | §激光系统 |
+
+**适用边界**：页面提取限方法框架（偏振可编程机制在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2510.16546）
+*方法卡回补 2026-09-28*

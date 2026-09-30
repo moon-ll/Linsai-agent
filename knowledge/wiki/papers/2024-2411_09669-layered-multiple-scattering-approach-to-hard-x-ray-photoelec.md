@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2411_09669-layered-multiple-scattering-approach-to-hard-x-ray-photoelec"
 type: "papers"
 created: "2026-08-29T05:55:50Z"
-updated: "2026-09-26T04:58:23Z"
+updated: "2026-09-28T04:58:32Z"
 tags: []
-related: ["2411.09669", "arpes", "general-attosecond-streaking-20260822", "强场超快"]
+related: ["2411.09669", "GW近似", "arpes", "general-attosecond-streaking-20260822", "强场超快", "自由电子激光", "莫尔超晶格"]
 source_raw: "2024-2411.09669-layered-multiple-scattering-approach-to-hard-x-ray-photoelec.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2411.09669"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:21Z"
 merged_from: ["wiki/papers/2411.09669.md"]
-
-
-
 ---
 
 • # Layered Multiple Scattering Approach to Hard X-ray Photoelectron Diffraction: Theory and Application
@@ -187,11 +181,33 @@ lmax=4即可达到定性收敛（传统团簇方法需要lmax~100），计算时
 - 该方法向磁性体系（已用于RuO2的磁性CDAD研究）的扩展面临自旋密度泛函理论精度和相对论效应的双重挑战
 - 论文提及正在进行的"光电子Kikuchi衍射精细结构和能量驱动转变"研究，将完整覆盖XPD的应用能量范围
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：硬 X 射线光电子衍射的 layer-KKR 方法（SPRKKR 实现，混合基组降 lmax）
+
+**原理**：SPRKKR 包内实现 layer-KKR（LKKR）：完全相对论一步光发射模型下晶体视为原子层堆叠，每层分波基描述散射、层间经倒格矢平面波基连接——混合基组策略使 lmax≈4 即达定性收敛（传统实空间团簇需 lmax~100），大幅降本；覆盖 20–8000 eV 宽动能区；Si(100) 2p3/2 与 Ge(100) 3p3/2 芯能级 XPD（hν=6000 eV 圆偏）验证，MsSpec 实空间球面波团簇（半径 27.15 Å，Hedin–Lundqvist 势）交叉对照，实验 0°≤θ≤10° 全方位角对比（高斯卷积 σ=2 + Perona-Malik 滤波）；合金类比模型扩展有限温度 XPD 与软/硬 X ARPES 模拟能力。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 收敛测试 | 倒格矢数 25/97/137/161/185；lmax 测试至 11、最终取 4 | §能量与参数范围 |
+| 末态能量 | E_Final ∈ [4690, 6690] eV（能量依赖研究） | §材料与能级 |
+| 对照团簇 | MsSpec 半径 27.15 Å；lmax=4/16/24；非相对论模式 | §交叉验证 |
+
+**适用边界**：ASA 近似（低对称体系精度受限）；复内势参数化非弹性散射（唯象）；实验对比需经验卷积/滤波处理。
+**代表作**：本文（arXiv:2411.09669）；工具链：SPRKKR（LKKR）+ MsSpec
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2411.09669]]
+- [[GW近似]]
 - [[arpes]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

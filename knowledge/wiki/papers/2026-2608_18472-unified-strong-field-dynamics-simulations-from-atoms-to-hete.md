@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2608_18472-unified-strong-field-dynamics-simulations-from-atoms-to-hete"
 type: "papers"
 created: "2026-09-26T13:38:50Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T05:00:17Z"
+tags: []
+related: ["莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.18472-unified-strong-field-dynamics-simulations-from-atoms-to-hete.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Unified Strong-Field Dynamics Simulations from Atoms to Heterostructures（TDSE-Z：统一强场动力学模拟框架）
@@ -77,5 +76,24 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TDSE-Z：位置依赖质量强场动力学的 B 样条弱形式统一求解器（BDD 厄米速度算符 + PETSc/SLEPc 生态）
+
+**原理**：面向位置依赖质量（PDM）强场动力学的开源 TDSE 求解器：核心方程 i∂tΨ = [−½∇·(m⁻¹(r)∇) + V + V_L]Ψ，BDD（BenDaniel-Duke）厄米速度算符 v_BDD = −im⁻¹(r)∇ − (i/2)∇m⁻¹(r)；弱形式 Galerkin 离散（Neumann/Dirichlet 边界表面积分项严格消去、仅含一阶导数、正定有界），3D 基函数为单变量样条张量积；节点工程（6 种非均匀分级策略）在库仑尖点处达 <0.2 a.u. 亚原子分辨率、成本较均匀网格降一个量级以上；Crank-Nicolson 传播（二阶精度、保 M-范数）+ PetIGA 并行组装 + SLEPc Krylov-Schur 本征求解；偶极加速度经 Ehrenfest 定理直接计算（含位置依赖质量动能修正项，避免二次微分噪声）；电流分解为带内 J_intra/带间 J_inter/束缚-连续 J_bc 三分量并自动验证长度-速度规范等价。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 验证基准 | Quesne PDM 半受限谐振子：数值本征值与解析解双精度机器精度吻合（rtol 10⁻¹⁴–10⁻¹⁵，首个公开达标求解器）；DQW 隧穿劈裂 ΔE_BDD = 2.8615 meV vs WKB 2.83 meV（偏差 1.2%）；势垒宽度扫描 w_b = 2–10 nm 对应 ΔE = 11.14–0.048 meV，衰减长度 ξ_fit = 1.469 nm vs 理论 1.463 nm（<0.4% 偏差） | 研究方法·验证基准 / 主要发现与核心结论 |
+| 强扩展性 | 3D 氢 912673 DOFs：总效率 32 核 96.1% → 128 核 80.2% → 256 核 65.0%；总时间 1387 s（16 核）→ 133.3 s（256 核）；组装 256 核处 87% 效率；HDF5 I/O <50 ms；常质量极限无惩罚（3D 氢基态 −0.499995 a.u.） | 主要发现与核心结论·强扩展性 |
+| DQW 参数 | GaAs/Al₀.₃Ga₀.₇As 双量子阱：阱宽 L_w = 8 nm、势垒 w_b = 4 nm、V₀ ≈ 233.7 meV、m*_b = 0.092m_e / m*_w = 0.067m_e；N_splines = 15000 | 研究方法·验证基准 |
+
+**适用边界**：时间传播引擎仅 CPU 优化（GPU 卸载只覆盖静态本征求解）；SAE 近似（多电子效应未含）；Born-Oppenheimer 核固定；强扩展在 ~10⁶ DOF/256 核处显现（65%）；BDD 是有效质量近似层面处理——与真实能带结构（非抛物线、量子几何/贝利曲率）的衔接是后续入口（莫尔体系空间调制质量剖面正是 PDM 问题）；CAP 吸收边界的系统比较未展开。
+**代表作**：arXiv:2608.18472（PETSc/SLEPc/PetIGA 生态开源）。强场接口：引言明确点名莫尔异质结电子-空穴动力学为目标版图——莫尔层间/空间调制质量剖面天然是 PDM 问题，是把莫尔强场探针从模型哈密顿量推进到自洽 BDD-TDSE 的可行路径；J_intra/J_inter/J_bc 三分量分解直接对应固体 HHG 带间-带内机制判别的单粒子基准。
+*方法卡回补 2026-09-28*

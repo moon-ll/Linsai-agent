@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2506_20873-unconventional-high-harmonic-generation-in-resonant-membrane"
 type: "papers"
 created: "2026-08-29T11:32:23Z"
-updated: "2026-09-26T04:58:49Z"
+updated: "2026-09-28T04:58:53Z"
 tags: []
-related: ["2506.20873", "Berry曲率", "Unconventional high-harmonic generation in resonant membrane metasurfaces", "general-new-idea-20260822", "交变磁体", "相位匹配", "高次谐波产生"]
+related: ["2506.20873", "Berry曲率", "Unconventional high-harmonic generation in resonant membrane metasurfaces", "Wannier函数", "general-new-idea-20260822", "交变磁体", "位移电流", "相位匹配", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2506.20873-unconventional-high-harmonic-generation-in-resonant-membrane.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:43Z"
 merged_from: ["wiki/papers/2506.20873.md"]
-
-
 ---
 
 • # Unconventional high-harmonic generation in resonant membrane metasurfaces
@@ -126,14 +122,35 @@ merged_from: ["wiki/papers/2506.20873.md"]
 
 **备注**：本笔记基于 arXiv API 元数据 + HTML 全文（v1, 2025-06-25）整理；数值均直接取自正文（Fig. 2–5 及 Methods）。此论文与课题 general-new-idea-20260822 中关注的“HHG 标度律/共振增强”方向直接相关：它示范了共振纳米光子平台上**微扰幂律失效**的实验判据与理论解释路径，可作为讨论非微扰/微扰边界问题的对照工作。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：共振硅膜超表面的非常规 HHG（q-BIC @3.96 µm + COMSOL 频域非线性波动方程 χ³–χ⁹）
+
+**原理**：SOI 1 µm 自由站立硅膜六角椭圆孔阵列（d=1.69 µm，a=0.73/0.74 µm、b=0.4 µm），圆形孔 BIC 经椭圆化转 q-BIC @3.96 µm（Q 实验 480/模拟 580）；实验：1030 nm（250 fs/5.14 MHz）+ MIROPA 产 3.85–4.05 µm 泵浦（20–55 mW，~2 mJ/cm²），光斑 ~30 µm，功率计+双光谱仪标定绝对效率；理论：COMSOL 频域非线性波动方程，χ⁽³⁾–χ⁽⁹⁾ 各向同性微扰展开，色散椭偏联合提取+原子场标度外推，保留所有泵浦依赖项（泵浦耗尽/SPM/XPM/反馈）仅忽略纯 HHG 驱动项。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 超表面 | h=1 µm；d=1.69 µm；a=0.73/0.74 µm、b=0.4 µm；Q 480/580 | §样品 |
+| 泵浦 | 3.85–4.05 µm；250 fs；5.14 MHz；20–55 mW；~30 µm 光斑 | §非线性实验 |
+
+**适用边界**：χ³–χ⁹ 各向同性假设；原子场标度外推近似；忽略纯 HHG 驱动项限弱共振区。
+**代表作**：本文（arXiv:2506.20873）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2506.20873]]
 - [[Berry曲率]]
 - [[Unconventional high-harmonic generation in resonant membrane metasurfaces]]
+- [[Wannier函数]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
+- [[位移电流]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

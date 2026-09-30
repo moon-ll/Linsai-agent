@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_01246-local-thermodynamic-dos-measurement-and-twist-angle-mapping"
 type: "papers"
 created: "2026-09-25T19:56:31Z"
-updated: "2026-09-27T04:58:28Z"
+updated: "2026-09-28T04:59:10Z"
 tags: []
-related: ["Local thermodynamic DOS measurement and twist-angle mapping in graphene-hBN superlattices", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配"]
+related: ["Local thermodynamic DOS measurement and twist-angle mapping in graphene-hBN superlattices", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "相位匹配", "莫尔超晶格"]
 source_raw: "2025-2511.01246-local-thermodynamic-dos-measurement-and-twist-angle-mapping.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:53Z"
 merged_from: ["wiki/papers/2511.01246.md"]
-
-
 ---
 
 • # 局部热力学 DOS 测量与石墨烯-hBN 超晶格的扭转角成像
@@ -146,6 +142,25 @@ File reference：完整论文 PDF / 摘要已通过 web_extract 获取，原始�
 
 - [[Local thermodynamic DOS measurement and twist-angle mapping in graphene-hBN superlattices]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：局域热力学 DOS 测量与扭角映射（14 K KPFM：AC 调制直测 dµ/dn + BM 对照，0.56° TDBG）
+
+**原理**：自建 14 K KPFM：针尖/石墨烯/背栅同时加 DC+AC，调制频率 f_e 处静电力归零偏压即 CPD → 直接访问化学势 µ；AC 调制直测 dµ/dn（0.5/1/2 V_RMS 对应密度窗口 0.58/1.15/1.73×10¹² cm⁻²，灵敏度-分辨率权衡）；定标：4 K Landau fan（CNP@V_BG≈−2 V，±2/±6/±10）得 dn/dV_BG=0.408×10¹² cm⁻²V⁻¹；偏移扣除以 CNP 参考；BM 连续模型对照（能隙/DOS 施加 1/10 满填充展宽模拟实验）；输运估平均扭角 ~0.56°——局域热力学 DOS 测量+扭角映射。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 测量 | T=14 K；AC 调制 0.5/1/2 V_RMS；dn/dV_BG=0.408×10¹² cm⁻²V⁻¹ | §技术平台/定标 |
+| 扭角 | ~0.56°（满填充莫尔微带载流子密度估计） | §输运表征 |
+
+**适用边界**：AC 调制致峰展宽（灵敏度-分辨率权衡）；单栅耦合扫描（无独立 D 调控）；页面提取限方法节（局域 DOS 谱结果在正文）。
+**代表作**：本文（arXiv:2511.01246）
+*方法卡回补 2026-09-28*

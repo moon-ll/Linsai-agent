@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2411_08160-ultrafast-electron-dynamics-in-altermagnetic-materials"
 type: "papers"
 created: "2026-08-29T04:36:38Z"
-updated: "2026-09-26T04:58:23Z"
+updated: "2026-09-28T04:58:32Z"
 tags: []
-related: ["2411.08160", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["2411.08160", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2411.08160-ultrafast-electron-dynamics-in-altermagnetic-materials.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1016/j.newton.2025.100266"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:20Z"
 merged_from: ["wiki/papers/2411.08160.md"]
-
-
-
 ---
 
 • # Ultrafast electron dynamics in altermagnetic materials
@@ -138,6 +132,25 @@ merged_from: ["wiki/papers/2411.08160.md"]
 
 本研究存在以下局限性和开放问题：**（1）理论模型的简化**：2D BZ近似可能低估三维效应对动力学的影响；**（2）材料参数敏感性**：虽然作者声称长寿命自旋极化对材料参数不敏感，但该结论仍需在更多交替磁体材料中验证；**（3）实验验证**：理论预测的ps量级自旋极化寿命尚未得到充分的时间分辨实验验证；**（4）其他散射机制**：研究未考虑杂质散射和声学支声子等贡献；**（5）应用探索**：长寿命自旋极化在自旋器件中的应用潜力有待进一步挖掘，特别是通过光学脉冲实现自旋极化方向的可控调节；**（6）与其他磁性材料的对比**：需要系统比较不同类型交替磁体（d波、g波、i波）之间的超快动力学差异。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体超快电子动力学的数据驱动多尺度模拟（Elk LSDA → 最小 TB → Boltzmann 散射，KRu₄O₈）
+
+**原理**：五步链：① Elk 全势 LAPW/LSDA 算自旋分解能带与自旋织构（Ru 磁矩 ±0.35 µB，Néel 矢 [100]）；② kz=0 二维 BZ 切片建最小方格双带 TB（H=Cσ₀+Δc σz+t_Iz σx，解析本征态与散射矩阵元）；③ 费米黄金规则算激光诱导载流子分布（4.15 eV/40 fs/Γ=100 meV）；④ Boltzmann 散射积分同时含电子-电子与电子-声子散射（单纵声学支，c_pn=5 nm/ps、D=1 eV、m_ion=101.07 u），48×48 k 网格保留 k 矢量依赖、含 Umklapp；⑤ kz 向均匀载流子假设推二维有效库仑势（δkz=2π/a，屏蔽 κ=22.7 nm⁻¹）——刻画交变磁体光激发后 d 波自旋织构驱动的超快散射动力学。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 晶格 | a=b=9.9456 Å、c=3.1673 Å；18×18×18 k 网格（固定磁矩） | §DFT 基态 |
+| TB 参数 | J=182 meV、t₁=−102.0 meV、t₂=74.7 meV、t₃=−10 meV、t_z=−2.5 meV | §紧束缚模型 |
+| 光激发 | ℏω_L=4.15 eV；τ_FWHM=40 fs；Γ=100 meV；T(eq)=150 K | §光学激发 |
+
+**适用边界**：kz=0 降维假设（费米面 kz 依赖弱的前提）；电子-声子仅单纵声学支；二维有效库仑势为近似屏蔽模型。
+**代表作**：本文（arXiv:2411.08160）；工具链：Elk + Boltzmann 散射积分
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -146,4 +159,5 @@ merged_from: ["wiki/papers/2411.08160.md"]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

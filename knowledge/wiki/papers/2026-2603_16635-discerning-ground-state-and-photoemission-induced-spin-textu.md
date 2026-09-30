@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_16635-discerning-ground-state-and-photoemission-induced-spin-textu"
 type: "papers"
 created: "2026-09-27T02:24:30Z"
-updated: "2026-09-27T04:58:39Z"
+updated: "2026-09-28T04:59:35Z"
 tags: []
-related: ["2603.16635", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["2603.16635", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "波荡器"]
 source_raw: "2026-2603.16635-discerning-ground-state-and-photoemission-induced-spin-textu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 区分交变磁体 α-MnTe 基态与光电子能谱诱发的自旋织构
@@ -172,4 +168,5 @@ digest_level: "fulltext"
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[波荡器]]
 <!-- /linsai-wikilinks -->

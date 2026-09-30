@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2402_00869-molecular-pairing-in-twisted-bilayer-graphene-superconductiv"
 type: "papers"
 created: "2026-08-29T09:13:49Z"
-updated: "2026-09-26T04:58:07Z"
+updated: "2026-09-28T04:58:16Z"
 tags: []
-related: ["2402.00869", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2402.00869", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2402.00869-molecular-pairing-in-twisted-bilayer-graphene-superconductiv.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:57Z"
 merged_from: ["wiki/papers/2402.00869.md"]
-
-
 ---
 
 • # Molecular Pairing in Twisted Bilayer Graphene Superconductivity
@@ -225,6 +221,24 @@ merged_from: ["wiki/papers/2402.00869.md"]
 
 **来源**：arXiv:2402.00869v4, *Molecular Pairing in Twisted Bilayer Graphene Superconductivity*, Zhou et al., Peking University / Caltech / Princeton, 2024.
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TBG 关联驱动的分子配对超导理论（拓扑重费米子模型 + flattened interaction + Ward/RPA）
+
+**原理**：拓扑重费米子（THF）模型：AA 堆叠区局域 f 轨道主导平带、与巡游 Dirac c 电子杂化产生拓扑（8 味）；对快光学声子积分得多轨道 Anderson 晶格模型，关联局域化假设下每个 AA 区当作 Anderson 杂质；flattened interaction 极限（TK≪JA,H 时仅两电子基态参与 Kondo 屏蔽）构建 U(1)×4×SU(2)×2 对称简化相互作用；Ward 恒等式把局域 1PI 顶点与守恒量磁化率联系严格推导重整化相互作用渐近行为；Bethe-Salpeter/RPA 配对磁化率 χ_p=χ_p0/(1+χ_p0Γ_p) 研究莫尔超导，有效相互作用 + 重整化准粒子能谱做平均场。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 相互作用 | Hubbard U≈58 meV（二维电子气库仑）；反 Hund JA≈λ_RG×1.3 meV（λ_RG≈3.2，光学声子 ω_ph=150 meV）；Hund JH≈0.33×10⁻³U₀（U₀=3–9 eV） | §相互作用参数 |
+| 平均场设置 | ν=−2.5、准粒子权重 z=0.3；J_p−U₁^p 取 0.5–2.0 meV；k=8 时 TK 范围 1.7–7.1 K | §计算设置 |
+
+**适用边界**：关联局域化假设（AA 区当杂质）限小转角强局域 regime；flattened interaction 极限要求 TK≪JA,H；平均场跳过涨落（T_c 定量受限）。
+**代表作**：本文（arXiv:2402.00869）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -233,4 +247,5 @@ merged_from: ["wiki/papers/2402.00869.md"]
 - [[dmft]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

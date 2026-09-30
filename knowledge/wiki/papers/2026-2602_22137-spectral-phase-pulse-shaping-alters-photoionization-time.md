@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time"
 type: "papers"
 created: "2026-08-29T10:24:51Z"
-updated: "2026-09-26T04:59:38Z"
+updated: "2026-09-28T04:59:32Z"
 tags: []
-related: ["2602.22137", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生"]
+related: ["2602.22137", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "量子度规", "高次谐波产生"]
 source_raw: "2026-2602.22137-spectral-phase-pulse-shaping-alters-photoionization-time.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:19Z"
 merged_from: ["wiki/papers/2602.22137.md"]
-
-
 ---
 
 # Spectral Phase Pulse Shaping Alters Photoionization Time
@@ -213,5 +209,22 @@ Fifth-order 脉冲（$\phi_5 = 5000$ a.u.）→ streaking shift = +1.24 a.u.
 - [[FROG]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光谱相位脉冲整形改变光电离时间延迟（Crank-Nicolson 1D TDSE + EWS/streaking 对比）
+
+**原理**：1D TDSE（偶极+长度规范）：Crank-Nicolson（网格 −6000~+6000 a.u./步长 0.07 a.u./时间步 0.005 a.u./虚时初态/CAP 吸收边界）；EWS 时间延迟 τ_EWS；streaking shift Δp=p′−A_IR(t_δ)+ℏωτ_streaking——光谱相位脉冲整形（非 CEP）改变光电离时间延迟。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 网格 | −6000~+6000 a.u.；Δx=0.07 a.u.；Δt=0.005 a.u. | §理论框架 |
+
+**适用边界**：页面提取限方法框架（延迟变化数值在后续）；1D 模型；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2602.22137）
+*方法卡回补 2026-09-28*

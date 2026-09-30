@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_03791-floquet-engineering-unveiled-by-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T12:38:41Z"
-updated: "2026-09-27T04:58:22Z"
+updated: "2026-09-28T04:58:54Z"
 tags: []
-related: ["arpes", "floquet-engineering", "拓扑绝缘体"]
+related: ["arpes", "floquet-engineering", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2025-2507.03791-floquet-engineering-unveiled-by-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Floquet-engineering unveiled by high-harmonic generation（Zhao et al., arXiv:2507.03791, 2026）
@@ -79,10 +75,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MgO Floquet 工程的 HHG 揭示（ELI OPCPA 方位角扫描 + Kronig-Penney TDSE + 缀饰态图像）
+
+**原理**：实验：ELI OPCPA（800 nm/15 fs/16.8 mJ/1 kHz，4% 分束 HHG）驱动 100 µm z 切 MgO(100)（带隙 ~7.8 eV），靶上 3×10¹³ W/cm²（低于损伤阈值 6×10¹³），透射几何 + 150 nm Al 滤波 + XUV 平场光谱仪；方位角 α∈[0,180]° 步进 0.5°（精细 0.1°）覆盖 Γ-X/Γ-K；Floquet 参数 F=eF₀a/ℏω=4.2（强非绝热区，Floquet-Bloch 态 FBS 充分参与）、γ_K≈1.0。理论四链：Octopus DFT（LDA+SG15+剪刀）；一维 Kronig-Penney TDSE（a=7.8 a.u.、势深 1.10 a.u.，两组场强 F₀=0.007/0.021 a.u. 对应微扰/隧穿区）；两态耦合哈密顿量对角化缀饰态图像；U₀∈[0.01,0.60] a.u. 参数化模拟 α 角扫描的能带变化（U₀=0.60 处 gap1 与 FBSB 在 BZ 边交叉，共振 ~16 eV 近 HH10）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 800 nm/15 fs/16.8 mJ/1 kHz；靶上 3×10¹³ W/cm²；F=4.2；γ_K≈1.0 | §实验/Floquet 参数 |
+| KP 模型 | a=7.8 a.u.；势深 1.10 a.u.（带隙 7.8 eV）；ω=0.057 a.u.；N_c=14；F₀=0.007（F=0.98，γ_K=4.3）/0.021 a.u.（F=2.94） | §理论 |
+
+**适用边界**：一维 KP 模型近似三维 MgO 能带；缀饰态两态截断；U₀ 参数化与真实方位角能带的映射为唯象。
+**代表作**：本文（arXiv:2507.03791）；装置：ELI Beamlines
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[floquet-engineering]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

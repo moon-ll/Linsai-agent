@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2402_04995-observation-of-giant-spin-splitting-and-d-wave-spin-texture"
 type: "papers"
 created: "2026-08-29T05:02:11Z"
-updated: "2026-09-26T04:58:08Z"
+updated: "2026-09-28T04:58:17Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "量子度规"]
 source_raw: "2024-2402.04995-observation-of-giant-spin-splitting-and-d-wave-spin-texture.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # RuO₂ 中巨自旋劈裂与 d 波自旋织构的室温观测
@@ -92,10 +88,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：RuO₂ 交变磁自旋劈裂的三模式同步辐射 ARPES（UV/SX/spin-ARPES + DFT+Wannier）
+
+**原理**：RuO₂ 单晶（P42/mnm，两自旋子晶格经 90° 旋转+平移连接、破缺 PT）上三种互补光电子能谱：① UV ARPES（36–120 eV；115 eV 测 G 面、74 eV 测 M 面）测面内费米面；② SX-ARPES（400–800 eV；523 eV centered at Γ）用体材料灵敏度确认三维体能带；③ 自旋分辨 ARPES（DA30 + VLEED 自旋探测器）在 M 点周围沿 ΓM 对称选四点（74/54/95 eV 等）测自旋上/下 ECD——三者交叉确认 d 波自旋劈裂的体能带起源；理论：QE DFT（PBE/PAW + LDA+U）+ Wannier90/WannierTools 投影与表面态分析。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| UV ARPES | 36–120 eV；G 面 115 eV、M 面 74 eV | §测量手段 |
+| SX-ARPES | 400–800 eV；523 eV centered at Γ（体灵敏度） | §测量手段 |
+| spin-ARPES | DA30 + VLEED；M 点周围沿 ΓM 四对称点（74/54/95 eV 等） | §测量手段 |
+
+**适用边界**：自旋分辨测量点数有限（M 点附近选点而非全动量图）；表面态与体态混合需 SX-ARPES 交叉甄别；LDA+U 关联处理对 Ru 4d 依赖取值。
+**代表作**：本文（arXiv:2402.04995）；工具链：Quantum ESPRESSO + Wannier90 + WannierTools
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line"
 type: "papers"
 created: "2026-09-27T01:56:34Z"
-updated: "2026-09-27T04:58:19Z"
+updated: "2026-09-28T04:58:47Z"
 tags: []
-related: ["Krausz", "强场超快"]
+related: ["2505.06865", "Krausz", "强场超快"]
 source_raw: "2025-2505.06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # An ultrastable hard x-ray attosecond split-delay line（硬X射线阿秒分束延迟线）
@@ -121,9 +117,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：硬 X 射线阿秒分束延迟线（双刚性镜对整体旋转，指向自补偿）
+
+**原理**：水平波前分束：入射阿秒 FEL 脉冲在 M1 下游边缘劈为两半——红半束经 M1+M2 刚性镜对偏折后平行出射（固定支路，水平偏移 d），蓝半束掠过 M1 边缘经 M3+M4 镜对形成延迟支路；延迟扫描由 M3/M4 作为单一刚性整体绕 M4 上游边缘 O 点旋转实现，两镜同步旋转使出射光束角度与机构晃动/偏心解耦，指向稳定性由镜对自补偿几何保证；跨零条件 d/(2cosθ₁) 使时间零点可达，可用 X 射线干涉法定标。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心关系 | Δt = d·sinθ₃/(c·cosθ₁) − d·tanθ₁/c；δt = d·cosθ₃/(c·cosθ₁)·δθ₃；扫描伴随位移 δx = d·cosθ₃/cosθ₁ − d | Eq.(1)-(3) |
+| 镜组 | 4 面宽带镜，Si 基底 + 30 nm Pt 镀膜；M3 长 300 mm，M1/M2/M4 各 150 mm；分束/复合边缘 50 nm 高度台阶、延伸 2.5 mm | Table 1 |
+| 工作区 | 光子能量 5–11 keV，目标角度范围透射率 >80% | Table 1 |
+| 延迟量程/分辨率 | θ₁=0.2°，θ₃ 扫描 0.15°–0.25°，延迟 −8.73 至 +8.73 fs（窗口 ~20 fs）；角度分辨率 0.1 mdeg → 17 as 步长；镜面面形 ±17 nm PV 保证 1 as 时序精度 | Table 1 |
+| 几何 | 水平偏移 d=3 mm，通光孔径 0.4 mm（对应 LCLS 下游 400 m 半束斑） | §设计 |
+
+**适用边界**：延迟扫描伴随横向位移 δx（需下游容差）；30 nm Pt 镀膜反射率限定了 5–11 keV 工作窗口与掠射角上限；M3 长度须容纳 footprint 与旋转走移，装置整体对镜面面形（±17 nm PV）敏感；定标依赖 X 射线干涉法（相干长度内两脉冲重叠）。
+**代表作**：本文（arXiv:2505.06865）；延迟定标方法：Osaka et al., IUCrJ 4, 728 (2017)
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2505.06865]]
 - [[Krausz]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

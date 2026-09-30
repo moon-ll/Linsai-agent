@@ -1,24 +1,18 @@
 ---
-
-
 title: "Giant enhancement of attosecond tunnel ionization competes with disorder-driven decoherence in silicon"
 type: "papers"
 created: "2026-08-28T11:05:11Z"
-updated: "2026-09-26T04:59:11Z"
+updated: "2026-09-28T04:59:12Z"
 tags: ["强场物理", "高次谐波", "固体HHG", "隧穿电离", "非晶化", "硅", "相变探测", "退相干"]
-related: ["2511.14678", "HHG-in-solids", "attosecond-strong-field", "crystal-to-amorphous-transition", "disorder-decoherence", "general-moire-strong-field-probe-20260726", "moiré-strong-field-probe", "pump-probe", "固体高次谐波", "强场超快"]
+related: ["2511.14678", "HHG-in-solids", "Wannier函数", "attosecond-strong-field", "crystal-to-amorphous-transition", "disorder-decoherence", "general-moire-strong-field-probe-20260726", "moiré-strong-field-probe", "pump-probe", "固体高次谐波", "强场超快"]
 source_raw: "2025-2511.14678-giant-enhancement-of-attosecond-tunnel-ionization-competes-w.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:07Z"
 merged_from: ["wiki/papers/2511.14678.md"]
-
-
 ---
 
 # Giant enhancement of attosecond tunnel ionization competes with disorder-driven decoherence in silicon
@@ -145,6 +139,7 @@ merged_from: ["wiki/papers/2511.14678.md"]
 
 - [[2511.14678]]
 - [[HHG-in-solids]]
+- [[Wannier函数]]
 - [[attosecond-strong-field]]
 - [[crystal-to-amorphous-transition]]
 - [[disorder-decoherence]]
@@ -154,3 +149,20 @@ merged_from: ["wiki/papers/2511.14678.md"]
 - [[固体高次谐波]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒隧穿电离巨增强与带内 HHG 竞争（c-Si/a-Si FIB 样品 + 半导体 Wannier 方程距离依赖退相干）
+
+**原理**：样品：Ga-FIB 在硅膜上诱发局部非晶化（c-Si/a-Si 共存，TEM+拉曼确认程度）；实验：3.6 µm/<100 fs MIR 反射几何 HHG（iFTIS 光谱分辨）；理论核心：半导体 Wannier 方程（SWE，实空间实时双带）引入距离依赖退相干率 Γ_rs(|Δ|)=β(|Δ|−δ₀)²/|Δ|（|Δ|>δ₀ 时），特征长度 δ₀≈7 a₀——直接给出'约 6 个晶格常数'结论：阿秒隧穿电离巨增强与带内 HHG 竞争；TDDFT 基准确认模型可靠性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 3.6 µm；<100 fs；反射几何；iFTIS 光谱分辨 | §实验装置 |
+| 退相干 | Γ_rs(|Δ|)=β(|Δ|−δ₀)²/|Δ|；δ₀≈7 a₀（≈6 晶格常数） | §理论建模 |
+
+**适用边界**：SWE 双带模型（多带细节缺失）；δ₀ 为拟合特征长度；页面提取限方法节（增强倍数在结果）。
+**代表作**：本文（arXiv:2511.14678）
+*方法卡回补 2026-09-28*

@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2020-2005_09449-high-laser-harmonics-induced-by-the-berry-curvature-in-time"
 type: "papers"
 created: "2026-08-29T02:17:32Z"
-updated: "2026-09-26T04:57:58Z"
+updated: "2026-09-28T04:58:08Z"
 tags: []
-related: ["2005.09449", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["2005.09449", "MnPS3", "general-berry-mnps3-rashba-20260816", "强关联体系", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子度规", "高次谐波产生"]
 source_raw: "2020-2005.09449-high-laser-harmonics-induced-by-the-berry-curvature-in-time.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PhysRevB.102.245422"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:50Z"
 merged_from: ["wiki/papers/2005.09449.md"]
-
-
-
 ---
 
 • # 时间反演对称材料中贝里曲率诱导的高次谐波产生
@@ -152,16 +146,6 @@ merged_from: ["wiki/papers/2005.09449.md"]
 
 **与课题 general-berry-mnps3-rashba-20260816 的关联**：本文是“贝里曲率→HHG 读出”链条的早期（2020）理论奠基工作之一，其偏振正交选择定则（偶次⊥泵浦 vs 奇次∥泵浦）和多极展开反演贝里曲率矩的思路，可直接迁移到 MnPS₃/Rashba 体系中区分自旋劈裂背景与拓扑信号的分析框架。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2005.09449]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -182,3 +166,18 @@ merged_from: ["wiki/papers/2005.09449.md"]
 **适用边界**：低能 Dirac 锥近似（高阶矩提取限于费米面附近，全 BZ 推广需第一性/紧束缚）；无序介导修正（与贝里曲率偶极同杂质散射标度）在非微扰区的角色未澄清；弛豫时间近似仅在 ω≫γ、低温 T≪ε_F 下准确；激子/多体效应仅靠掺杂屏蔽假设排除（强关联莫尔体系单粒子图像不一定成立）；带间压制条件（F₀<2、γ_K≳1、高掺杂）在中等掺杂或更强场下带间-带内干涉未处理；纯理论——偏振正交选择定则与平台谱的实验验证（WTe₂/BiTeI/应变石墨烯等）当时未实现。
 **代表作**：Avetissian & Mkrtchian, PRB 102, 245422 (2020), arXiv:2005.09449；Sodemann-Fu PRL 2015（非线性霍尔）；Silva Nat. Photon. 2019；Luu-Wörner Nat. Commun. 2018（偏振分辨 HHG 测贝里曲率）；关联课题 general-berry-mnps3-rashba-20260816
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2005.09449]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

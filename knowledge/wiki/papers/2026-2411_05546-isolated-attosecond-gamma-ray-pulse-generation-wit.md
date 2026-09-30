@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2411_05546-isolated-attosecond-gamma-ray-pulse-generation-wit"
 type: "papers"
 created: "2026-08-29T17:04:34Z"
-updated: "2026-09-26T04:59:25Z"
+updated: "2026-09-28T04:59:22Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2411.05546-isolated-attosecond-gamma-ray-pulse-generation-wit.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 利用强时空光学涡旋激光产生具有横向轨道角动量的孤立阿秒伽马射线脉冲
@@ -77,6 +73,24 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：STOV 激光产生孤立阿秒伽马射线脉冲（EPOCH 3D PIC：线靶+平面靶组合 + QED 参数 χe 诊断）
+
+**原理**：EPOCH 3D PIC 模拟圆偏 STOV 激光（30 fs/1 µm/w₀=4λ/l=1/σz=−1/a₀=70→1.35×10²² W/cm²）与线靶（400 nm/0–4 µm）+平面靶（40–41 µm/16×16 µm²，均 100 n_c）组合相互作用产生孤立阿秒伽马脉冲；诊断：能量增益平面（Γ∥/Γ⊥）区分电子纵/横加速、非线性 QED 参数 χe=γe|E⊥+β×cB|/E_S 判断辐射区（E_S=1.3×10¹⁸ V/m 施温格场）、实验室系 Lz=Σ(xp_y−yp_x) 计算 IAES 与伽马脉冲 TOAM。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光 | STOV：30 fs/1 µm/w₀=4λ/l=1/σz=−1/a₀=70→1.35×10²² W/cm² | §研究方法 |
+| 模拟 | EPOCH；15×16×16 µm³；600×640×640 网格；线靶 50 宏粒子/格、平面靶 8 宏粒子/格 | §研究方法 |
+
+**适用边界**：PIC 模拟（无实验验证）；页面提取限方法节（伽马脉冲参数在结果）；宏粒子数限制统计精度。
+**代表作**：本文（arXiv:2411.05546）；模拟：EPOCH
+*方法卡回补 2026-09-28*

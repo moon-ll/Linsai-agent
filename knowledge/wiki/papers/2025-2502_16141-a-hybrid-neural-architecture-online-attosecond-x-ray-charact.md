@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2502_16141-a-hybrid-neural-architecture-online-attosecond-x-ray-charact"
 type: "papers"
 created: "2026-08-29T07:15:14Z"
-updated: "2026-09-26T04:58:36Z"
+updated: "2026-09-28T04:58:41Z"
 tags: []
-related: ["2502.16141", "FROG", "general-attosecond-streaking-20260822", "pump-probe"]
+related: ["2502.16141", "FROG", "general-attosecond-streaking-20260822", "pump-probe", "自由电子激光"]
 source_raw: "2025-2502.16141-a-hybrid-neural-architecture-online-attosecond-x-ray-charact.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:27Z"
 merged_from: ["wiki/papers/2502.16141.md"]
-
-
 ---
 
 • # 面向高重频 XFEL 的混合神经网络在线阿秒 X 射线表征
@@ -203,6 +199,23 @@ DCIFR = Deterministic Classification and extraction of Intertwined Features at h
 
 **来源**: 基于 arXiv:2502.16141 (Hirschman et al., 2025) 及相关检索结果整理。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：DCIPHR：阿秒 X 射线在线表征的混合神经架构（去噪/子尖峰分类/单双脉冲相位回归四模块流水线）
+
+**原理**：模块化四模块流水线处理角向条纹 sinogram（CookieSimSlim 合成训练数据）：① 去噪器=CNN 自编码器（16/32/64 3×3 滤波）+ 零脉冲检测二分类器（无 sinusoid 置零），指标 SSIM-G；② 子尖峰分类器=3 层 BiLSTM（隐藏 128，16 通道当序列双向扫描）+ 全连接（32/64，dropout 20%）输出 5 类（0/1/2/3/4+）；③ 单脉冲相位回归器=ResNet-18 输出 2000 离散相位类；④ 双脉冲相位回归器=ResNet-34 输出 4000 相位差类（y=one-hot(arccos cosΔφ/π)），推理 RMSE 相位误差经 Δt=Δφ·T/2π 换算时间延迟——实现在线阿秒 X 射线脉冲表征。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 训练配置 | BiLSTM：交叉熵 + Adam 初始 lr 0.0001 + plateau 调度；sinogram 单通道 16×512 | §子尖峰分类器 |
+
+**适用边界**：训练依赖合成器（CookieSimSlim）与真实探测器响应差距；相位离散化分辨率（2000/4000 类）限制精度上限；页面提取限模块架构节（端到端精度数值在结果节）。
+**代表作**：本文（arXiv:2502.16141）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -210,4 +223,5 @@ DCIFR = Deterministic Classification and extraction of Intertwined Features at h
 - [[FROG]]
 - [[general-attosecond-streaking-20260822]]
 - [[pump-probe]]
+- [[自由电子激光]]
 <!-- /linsai-wikilinks -->

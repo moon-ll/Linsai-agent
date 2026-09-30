@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2509_10997-attosecond-time-delays-at-cooper-minima-in-valence-shell-pho"
 type: "papers"
 created: "2026-08-29T09:30:50Z"
-updated: "2026-09-26T04:59:01Z"
+updated: "2026-09-28T04:59:02Z"
 tags: []
-related: ["2509.10997", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2509.10997", "general-attosecond-streaking-20260822", "强场超快", "莫尔超晶格", "贝里相位", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.10997-attosecond-time-delays-at-cooper-minima-in-valence-shell-pho.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:56Z"
 merged_from: ["wiki/papers/2509.10997.md"]
-
-
 ---
 
 • # 碱金属与碱土金属原子价层 ns 壳层 Cooper 极小值处的阿秒时间延迟
@@ -167,6 +163,8 @@ Cooper 极小是 20 世纪中叶发现的光电离截面近阈值深谷现象（
 - [[2509.10997]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2019-1901_10942-generation-of-extreme-ultraviolet-beams-with-time-varying-orbital-angu"
 type: "papers"
 created: "2026-09-20T12:01:09Z"
-updated: "2026-09-26T04:57:56Z"
+updated: "2026-09-28T04:58:06Z"
 tags: []
-related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2019-1901.10942-generation-of-extreme-ultraviolet-beams-with-time-varying-orbital-angu.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1126/science.aaw9486"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -58,13 +54,6 @@ digest_level: "abstract"
   - 原始材料：2019-1901.10942-generation-of-extreme-ultraviolet-beams-with-time-varying-orbital-angu.md
   - 蒸馏时间：2026-09-20T12:00:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +72,12 @@ digest_level: "abstract"
 **适用边界**：摘要级薄卡：chirp 定量值、拓扑荷随时间标定数据、双脉冲 vs 单脉冲涡旋驱动产额对比、磁学/拓扑应用是演示还是展望，均需读全文核实；产额与相位匹配问题未涉及。
 **代表作**：Rego et al., Science 364, eaaw9486 (2019)；涡旋 HHG 路线代表工作
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

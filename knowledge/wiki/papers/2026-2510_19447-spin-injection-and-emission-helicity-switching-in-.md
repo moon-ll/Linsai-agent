@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2510_19447-spin-injection-and-emission-helicity-switching-in-"
 type: "papers"
 created: "2026-08-29T17:32:47Z"
-updated: "2026-08-30T04:53:58Z"
+updated: "2026-09-28T04:59:27Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2510.19447-spin-injection-and-emission-helicity-switching-in-.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure
@@ -107,5 +103,17 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋注入与发射螺旋度切换（(BA)₂PbI₄/WSe₂ 异质结螺旋分辨 PL + DFT 杂化态）
+
+**原理**：(BA)₂PbI₄（丁铵铅碘钙钛矿）/WSe₂ 垂直 vdW 异质结（hBN 全封装）：µPL/反射谱识别层内激子（A₁ₛ/A₂ₛ/B₁ₛ/双激子）与层间激子 IX≈1.55 eV、XCT≈2.1 eV；螺旋分辨 PL 定义 Pc=(I_co−I_cr)/(I_co+I_cr)；DFT 分析 K 点价带自旋期望值 σ_z 与钙钛矿有机间隔基-WSe₂ d 轨道杂化态等值面——实现自旋注入与发射螺旋度切换。
+
+**适用边界**：页面提取限方法框架（螺旋度切换效率数值在结果）；DFT 未明确泛函/截断细节。
+**代表作**：本文（arXiv:2510.19447）
+*方法卡回补 2026-09-28*

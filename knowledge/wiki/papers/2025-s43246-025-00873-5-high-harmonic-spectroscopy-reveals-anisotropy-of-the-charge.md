@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s43246-025-00873-5-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge"
 type: "papers"
 created: "2026-09-25T17:56:01Z"
-updated: "2026-09-26T04:59:23Z"
+updated: "2026-09-28T04:59:19Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快"]
+related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "电荷密度波", "贝里联络"]
 source_raw: "2025-s43246-025-00873-5-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s43246-025-00873"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -71,4 +67,16 @@ digest_level: "abstract"
 - [[general-quantum-geometry-inversion-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[贝里联络]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：HHG 光谱学揭示电荷密度波各向异性（npj 系，摘要级）
+
+**原理**：高次谐波光谱学揭示电荷密度的各向异性（high harmonic spectroscopy reveals anisotropy of the charge...）——题录页未含研究方法节。
+
+**适用边界**：页面为摘要级题录（72 行，无研究方法节）；不虚构参数，待精读后升级。
+**代表作**：本文（npj 系列期刊，DOI 10.1038/s43246-025-00873-5）
+*方法卡回补 2026-09-28*

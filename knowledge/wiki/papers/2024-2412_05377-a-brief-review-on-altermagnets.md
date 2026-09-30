@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2412_05377-a-brief-review-on-altermagnets"
 type: "papers"
 created: "2026-09-26T23:03:11Z"
-updated: "2026-09-27T04:58:10Z"
+updated: "2026-09-28T04:58:33Z"
 tags: []
-related: ["2409.10034", "arpes", "交变磁体", "强场超快"]
+related: ["2409.10034", "2412.05377", "arpes", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2412.05377-a-brief-review-on-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交变磁体（Altermagnets）简述综述
@@ -126,11 +122,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体简明综述的方法学梳理（NRSS 第一性原理 + 多手段实验探测清单）
+
+**原理**：方法卡一（第一性原理）：DFT 能带自旋劈裂无需 SOC，扫 Hubbard U 检验磁序稳健性——RuO₂ U=2 eV 得最高 1.4 eV NRSS 而 U=0/现实值时化学计量比为非磁态（非化学计量比/空穴掺杂可磁）；MnF₂ LDA+U（U_eff=5 eV）无 SOC 显著劈裂；RuF₄ 单层 DFT 磁矩 1.464 µB（预期 2 µB，Ru 4d–F 2p 杂化）、含 SOC 弱铁磁微倾。方法卡二（实验探测清单）：ARPES/自旋分辨 SX-ARPES 直接测动量分辨劈裂（CrSb 薄膜费米面下 ~0.6 eV 劈裂；RuO₂/MnTe 有一致与未探测两种报告；MnTe₂ 亦有信号）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| U 取值案例 | RuO₂：U=2 eV → NRSS 最高 1.4 eV；MnF₂：LDA+U U_eff=5 eV | §方法卡1 |
+| RuF₄ 单层 | DFT 磁矩 1.464 µB（预期 2 µB） | §方法卡1 |
+| CrSb 实验 | P63/mmc 薄膜，费米面以下约 0.6 eV 自旋劈裂（p/s 偏振 P-Q 路径对比） | §方法卡2 |
+
+**适用边界**：综述归纳（结论对 U 取值与化学计量比敏感，RuO₂ 即为例证）；中心对称金红石结构中 F 原子 90° 相差致 Mn 位不等价，严格对称性分类存疑。
+**代表作**：本文（arXiv:2412.05377）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2409.10034]]
+- [[2412.05377]]
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

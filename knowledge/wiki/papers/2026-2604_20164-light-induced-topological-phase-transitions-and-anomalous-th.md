@@ -1,24 +1,18 @@
 ---
-
-
 title: "光致拓扑相变与d波交变磁体中的反常热输运——论文精读"
 type: "papers"
 created: "2026-08-28T10:42:48Z"
-updated: "2026-09-26T04:59:51Z"
+updated: "2026-09-28T04:59:41Z"
 tags: ["交变磁体", "光致拓扑相变", "反常热输运", "Floquet工程", "d波对称性", "强场超快光学"]
-related: ["2604.20164", "Floquet理论", "arpes", "dmft", "key-transient-quantum-phase-optical-20260726", "交变磁体", "交变磁性(altermagnetism)", "光致拓扑相变(light-induced topological phase transition)", "反常热输运(anomalous thermal transport)", "强场超快", "拓扑绝缘体", "瞬态拓扑态"]
+related: ["2604.20164", "Chern数", "Floquet理论", "GW近似", "arpes", "dmft", "key-transient-quantum-phase-optical-20260726", "交变磁体", "交变磁性(altermagnetism)", "光致拓扑相变(light-induced topological phase transition)", "反常热输运(anomalous thermal transport)", "强场超快", "拓扑绝缘体", "瞬态拓扑态"]
 source_raw: "2026-2604.20164-light-induced-topological-phase-transitions-and-anomalous-th.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:33Z"
 merged_from: ["wiki/papers/2604.20164.md"]
-
-
 ---
 
 # 光致拓扑相变与d波交变磁体中的反常热输运
@@ -202,7 +196,9 @@ $$H_{\sigma}^{\text{eff}}(k) = \frac{1}{T_0}\int_0^{T_0} H_\sigma(k, t) dt$$
 ## 关联概念
 
 - [[2604.20164]]
+- [[Chern数]]
 - [[Floquet理论]]
+- [[GW近似]]
 - [[arpes]]
 - [[dmft]]
 - [[key-transient-quantum-phase-optical-20260726]]
@@ -214,3 +210,19 @@ $$H_{\sigma}^{\text{eff}}(k) = \frac{1}{T_0}\int_0^{T_0} H_\sigma(k, t) dt$$
 - [[拓扑绝缘体]]
 - [[瞬态拓扑态]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光诱导拓扑相变与反常 THz 谐波的理论（四能带 d 波 AM 方格子 + Floquet 有效哈密顿量 + QSH 调制相）
+
+**原理**：四能带二维 d 波 AM 方格子模型（分块对角 H↑/H↓，参数 m=3.8v/b=−v/tₐ=√3，初始 |m|<|b|(1+tₐ²)→4v 为 QSH regime）；Floquet 高频失谐有效哈密顿量为时间平均——光诱导拓扑相变与反常 THz 谐波。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | m=3.8v；b=−v；tₐ=√3（非平庸 AM）；初始 QSH regime | §理论模型 |
+
+**适用边界**：页面提取限方法框架开头（相图与谐波谱在后续）。
+**代表作**：本文（arXiv:2604.20164）
+*方法卡回补 2026-09-28*

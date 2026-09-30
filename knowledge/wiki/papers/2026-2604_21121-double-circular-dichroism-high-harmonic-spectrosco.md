@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_21121-double-circular-dichroism-high-harmonic-spectrosco"
 type: "papers"
 created: "2026-08-29T14:59:05Z"
-updated: "2026-09-26T04:59:51Z"
+updated: "2026-09-28T04:59:42Z"
 tags: []
-related: ["2604.21121", "Double circular dichroism high harmonic spectroscopy: An ultrafast probe for topological photocurrents", "arpes", "circular-dichroism", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "拓扑绝缘体"]
+related: ["2604.21121", "Double circular dichroism high harmonic spectroscopy: An ultrafast probe for topological photocurrents", "arpes", "circular-dichroism", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格"]
 source_raw: "2026-2604.21121-double-circular-dichroism-high-harmonic-spectrosco.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:34Z"
 merged_from: ["wiki/papers/2604.21121.md"]
-
-
 ---
 
 • # Double circular dichroism high harmonic spectroscopy: An ultrafast probe for topological photocurrents
@@ -221,4 +217,22 @@ This paper directly extends Lin Sai's HHG spectroscopy toolbox: DCD is a new dic
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[pump-probe]]
 - [[拓扑绝缘体]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双重圆二色 HHG 光谱学（有限 Haldane 六角纳米片 m=5 + t₁/t₂/M 参数扫描 Chern 相切换）
+
+**原理**：有限 Haldane 六角纳米片（m=5 足够边缘态局域化；t₁=−0.1/t₂e^{iφ} 复次近邻/M=0.01 a.u. 交错势）——双重圆二色 HHG 光谱学：区分拓扑 Chern 绝缘相与平庸相的 HHG 响应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Haldane 参数 | t₁=−0.1 a.u.；M=0.01 a.u.；m=5 纳米片；(t₂,φ,M) 可切换 Chern/平庸 | §材料体系 |
+
+**适用边界**：页面提取限方法框架开头（DCD-HHG 结果在后续）。
+**代表作**：本文（arXiv:2604.21121）
+*方法卡回补 2026-09-28*

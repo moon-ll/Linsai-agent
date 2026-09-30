@@ -1,21 +1,17 @@
 ---
-
-
 title: "2021-2103_16228-self-probing-of-molecules-with-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T16:23:51Z"
-updated: "2026-09-26T04:57:59Z"
+updated: "2026-09-28T04:58:09Z"
 tags: []
-related: ["Corkum", "Lewenstein模型", "三步模型", "强场超快", "截止定律", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "Lewenstein模型", "三步模型", "强场超快", "截止定律", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2103.16228-self-probing-of-molecules-with-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 自探测分子高次谐波产生：自洽电子探针的物理与机遇
@@ -243,18 +239,6 @@ $$d(t) = -i \int_0^t dt_i \int d^3p \, d_{rec}[p + A(t)] \exp[i S(p, t_i, t)] \t
 
 - 蒸馏自全文（deep-read）：Haessler, S., Caillat, J., & Salières, P. (2021). *Self-probing of Molecules with High Harmonic Generation*. Journal of Physics B: Atomic, Molecular and Optical Physics, 54(3), 032001. arXiv:2103.16228v1. 引用量: 107.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[Lewenstein模型]]
-- [[三步模型]]
-- [[强场超快]]
-- [[截止定律]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -275,3 +259,18 @@ $$d(t) = -i \int_0^t dt_i \int d^3p \, d_{rec}[p + A(t)] \exp[i S(p, t_i, t)] \t
 **适用边界**：教程截至 2021（其后进展未含）；多电子自洽模型（量子化学波函数+强场动力学统一框架）是定量化的关键瓶颈未解决；低 lying 轨道贡献的系统性预测缺失；EWP 三维量子扩散（再碰撞效率）理论不完善；绝对相位测量精度受限（轨道层析前提）；复杂分子（超出双原子）适用性待验证；椭圆/旋性极化与交变磁驱动未系统研究；宏观介质效应（相位匹配/群速色散）影响测量信号。
 **代表作**：Haessler, Caillat, Salières, J. Phys. B 54, 032001 (2021), arXiv:2103.16228（引用 107）；Corkum 1993/Lewenstein 1994；Smirnova 2008 多通道突破；Itinaris 2004 轨道层析提案
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[Lewenstein模型]]
+- [[三步模型]]
+- [[强场超快]]
+- [[截止定律]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

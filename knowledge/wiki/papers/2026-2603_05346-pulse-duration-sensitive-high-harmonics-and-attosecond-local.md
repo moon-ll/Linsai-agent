@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_05346-pulse-duration-sensitive-high-harmonics-and-attosecond-local"
 type: "papers"
 created: "2026-08-29T06:38:09Z"
-updated: "2026-09-23T04:57:04Z"
+updated: "2026-09-28T04:59:34Z"
 tags: []
-related: ["2603.05346", "Pulse-duration-sensitive high harmonics and attosecond locally-chiral light from a chiral crystal", "三步模型", "固体高次谐波", "拓扑绝缘体", "相位匹配"]
+related: ["2603.05346", "Pulse-duration-sensitive high harmonics and attosecond locally-chiral light from a chiral crystal", "三步模型", "固体高次谐波", "拓扑绝缘体", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2603.05346-pulse-duration-sensitive-high-harmonics-and-attosecond-local.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Pulse-duration-sensitive high harmonics and attosecond locally-chiral light from a chiral crystal
@@ -198,4 +194,22 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：脉宽敏感 HHG 与阿秒局域化（TDDFT RhSi/Si/MgO 三材料 + 规范不变体积积分）
+
+**原理**：TDDFT 规范不变体积积分：RhSi（手性外尔 1 TW/cm²）/Si（对照 1 TW/cm²）/MgO（大带隙 3 TW/cm²）三材料脉宽敏感 HHG 与阿秒局域化；线偏 [111] 驱动 ~1 eV/4-12-20 光学周期。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | ~1 eV；1 TW/cm²（RhSi/Si）/3 TW/cm²（MgO）；4/12/20 光学周期；[111] 偏振 | §研究方法 |
+
+**适用边界**：页面提取限方法框架（局域化结果在正文）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2603.05346）
+*方法卡回补 2026-09-28*

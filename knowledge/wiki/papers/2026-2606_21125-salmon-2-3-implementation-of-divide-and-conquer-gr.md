@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_21125-salmon-2-3-implementation-of-divide-and-conquer-gr"
 type: "papers"
 created: "2026-08-29T17:02:41Z"
-updated: "2026-09-26T05:00:06Z"
+updated: "2026-09-28T04:59:57Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2606.21125-salmon-2-3-implementation-of-divide-and-conquer-gr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # SALMON 2.3: 面向大规模实时 TDDFT 的分而治之基态初始化实现
@@ -87,5 +83,26 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SALMON 2.3 分而治之基态初始化（DC-DFT + DC-LCFO 全局轨道重建 → 实空间实时 TDDFT）
+
+**原理**：三步工作流：① DC-DFT 把体系划分为核心域 + 厚度 b 缓冲层的重叠片段，独立求解局部 KS 方程（Hartree 势由全局泊松方程自洽、xc 势用片段密度），全局化学势保证总电子数——SCF 线性标度；② DC-LCFO 后处理：选能量低于 ε_cut 的片段轨道投影到核心域、对角化重叠矩阵（λ_cut 剔小本征值消过完备）、在全体系 KS 哈密顿量下全局对角化重建全局 KS 轨道；③ 重建轨道作为 SALMON 实空间有限差分实时 TDDFT（基组无关、强场能力保留）的初始态。另有 fixed-density DC 模式：常规 DFT 只输出密度、DC 在固定密度下重建轨道，消除 DC 自身密度误差。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 代表参数 | DC-LCFO：λ_cut = 10⁻⁷、ε_cut − μ = 0.1 eV；输入关键词 yn_dc='y' + &dc namelist（num_fragment/nstate_frag/num_rgrid_buffer/yn_dc_lcfo/lambda_cut/energy_cut） | 研究方法 |
+| Fugaku 扩展测试 | Si 金刚石单胞 8 原子，n×n×n 超胞；最大 12³ 超胞 = 13,824 原子、1,728 节点（每节点 4 MPI × 12 OpenMP）；网格 0.45 Å；缓冲 b = 5.43 Å（一个 Si 晶格常数，num_rgrid_buffer=12³，每片段约 3×3×3 单胞）；DC-DFT SCF 每迭代墙钟时间线性 vs 常规 DFT O(N³)，交点 512 原子 | 主要发现与核心结论 |
+| 精度验证 | 512 原子非晶 Si，盒边 L=22 Å、网格 0.27 Å、4×4×4 片段；激光 I=10⁹ W/cm²、ℏω=1.55 eV、T=20 fs；缓冲 b=c/2、3c/4、c 扫描——b 增大精度系统性提高；fixed-density DC 与常规 DFT 初始态电流密度完全重合 | 主要发现与核心结论 |
+| 大体系演示 | 4,134 原子液态水 HHG 实时 TDDFT；计算设置：模守恒赝势 + LDA，密度求和用 300 K 电子温度 | 主要发现与核心结论 / 研究方法 |
+| 并行约束 | DC-DFT 要求 nproc_k=1；总进程数 = ∏nproc_rgrid_tot = (∏num_fragment)×nproc_ob×(∏nproc_rgrid) | 研究方法 |
+
+**适用边界**：无 k 点采样（Γ 点大周期体系 only，金属/莫尔需稠密 k 网格暂不可用）；矩形周期胞 + 规则网格片段分解假设（非正交胞/表面界面需更灵活划分）；DC-LCFO 最终全局对角化仍 O(N³)（仅执行一次，可用稀疏本征求解器移除）；纯 DC-DFT 初始态密度误差污染线性响应与 HHG 谱——定量强场研究应优先 fixed-density DC 或 DC-DFT→常规 DFT→TDDFT 三步；LDA + 模守恒赝势（杂化泛函/SOC/非共线磁性未及）。
+**代表作**：SALMON 2.3（arXiv 2606.21125）。强场接口：把实时 TDDFT 从几百原子推到数千原子的液体/非晶/莫尔模型——HHG 产额与相位在实验尺度体系模拟的前置工具。
+*方法卡回补 2026-09-28*

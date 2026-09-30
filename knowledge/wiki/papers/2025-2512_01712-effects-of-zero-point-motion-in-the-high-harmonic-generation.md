@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_01712-effects-of-zero-point-motion-in-the-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T04:09:37Z"
-updated: "2026-09-26T04:59:13Z"
+updated: "2026-09-28T04:59:14Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2025-2512.01712-effects-of-zero-point-motion-in-the-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Effects of Zero-Point Motion in the High Harmonic Generation Spectrum of Solids
@@ -66,4 +62,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

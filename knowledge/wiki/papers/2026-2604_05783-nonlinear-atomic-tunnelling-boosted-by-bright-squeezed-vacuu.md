@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2604_05783-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu"
 type: "papers"
 created: "2026-08-29T02:29:10Z"
-updated: "2026-09-26T04:59:46Z"
+updated: "2026-09-28T04:59:39Z"
 tags: []
-related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2604.05783", "COLTRIMS", "Nonlinear atomic tunnelling boosted by bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2604.05783", "COLTRIMS", "Nonlinear atomic tunnelling boosted by bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.05783-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41586-026-10485-9"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:26Z"
 merged_from: ["wiki/papers/2604.05783.md"]
-
-
-
 ---
 
 • # Nonlinear atomic tunnelling boosted by bright squeezed vacuum
@@ -170,6 +164,26 @@ Excellent context. Now I have everything needed for a comprehensive deep read. L
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亮压缩真空增强非线性原子隧穿（COLTRIMS + BSV 椭圆偏振 + 钠原子靶）
+
+**原理**：TOPAS-Prime 产相干光（1580 nm/70 fs/10 kHz/10¹³ W/cm²）+ 级联 3 mm BBO Type-I（间距 80 cm 筛最低空间模）产 BSV（1580 nm/~150 fs/1400–1800 nm）；Na 蒸气靶（170 °C/I_p=5.14 eV）入 COLTRIMS 反应显微镜（7 V/cm 电场+11 G 磁场），TOF 符合 |p_z^ele+p_z^ion|<0.2 a.u. 选单电离事件；隧穿概率 ~0.01%/脉冲需长时间累积；椭圆偏振（ellipticity=0.7）角向条纹分析——BSV 增强非线性原子隧穿。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 相干光 | 1580 nm/70 fs/10 kHz/10¹³ W/cm²（TOPAS-Prime） | §光源与原子靶 |
+| BSV | 1580 nm/~150 fs/1400–1800 nm；双 3 mm BBO Type-I/间距 80 cm；椭圆偏振 0.7 | §光源与原子靶 |
+| 靶/探测 | Na 蒸气 170 °C/I_p=5.14 eV；COLTRIMS 7 V/cm+11 G；符合窗 0.2 a.u.；隧穿 ~0.01%/脉冲 | §测量装置 |
+
+**适用边界**：页面提取限方法节（BSV 增强因子结果在后续）；隧穿概率低需长时间累积；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2604.05783）
+*方法卡回补 2026-09-28*

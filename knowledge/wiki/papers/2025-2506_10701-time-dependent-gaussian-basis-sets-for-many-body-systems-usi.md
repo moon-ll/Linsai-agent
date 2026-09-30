@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2506_10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi"
 type: "papers"
 created: "2026-09-27T00:54:19Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:52Z"
+tags: []
+related: ["强关联体系"]
 source_raw: "2025-2506.10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Rothe 方法 + 解冻复高斯基组：TDHF/TDDFT 强场传播的无网格轨道表示
@@ -123,8 +122,26 @@ related: []
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：可解冻复高斯基的多体含时演化（Rothe 方法 + VarPro + CMF/Crank-Nicolson，M² 标度）
+
+**原理**：含时轨道方程经 CMF 近似 + Crank–Nicolson 半离散化，演化等价于最小化 Rothe 误差；轨道为复高斯线性组合 g=d·exp(−(a²+ib)(x−µ)²+ip(x−µ))，线性系数 VarPro 解析消去，只优化非线性参数（宽度/位置/动量）；误差超阈值自适应加高斯；传播标度 M²，远优于网格指数标度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 时间步长 | ∆t=0.05（含虚时初态） | §参数表 |
+| 传播格式 | CMF + Crank–Nicolson，全局误差 O(∆t) | §参数表 |
+
+**适用边界**：CMF 近似（强关联长时误差累积）；一阶全局误差；高斯数与精度折中。
+**代表作**：本文（arXiv:2506.10701）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强关联体系]]
 <!-- /linsai-wikilinks -->

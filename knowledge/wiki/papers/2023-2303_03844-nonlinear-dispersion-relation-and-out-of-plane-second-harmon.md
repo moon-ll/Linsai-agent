@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2023-2303_03844-nonlinear-dispersion-relation-and-out-of-plane-second-harmon"
 type: "papers"
 created: "2026-08-29T10:53:08Z"
-updated: "2026-09-26T04:58:03Z"
+updated: "2026-09-28T04:58:12Z"
 tags: []
-related: ["2303.03844", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["2303.03844", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2023-2303.03844-nonlinear-dispersion-relation-and-out-of-plane-second-harmon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1002/adom.202300958"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:53Z"
 merged_from: ["wiki/papers/2303.03844.md"]
-
-
-
 ---
 
 • # Nonlinear Dispersion Relation and Out-of-Plane Second Harmonic Generation in MoSSe and WSSe Janus Monolayers
@@ -134,15 +128,6 @@ Janus TMD单层是近年来新兴的二维材料家族，其晶体结构中上�
 
 **来源：** arXiv:2303.03844v2 | Petrić et al., *Adv. Optical Mater.* 2023, 2300958 | DOI: 10.1002/adom.202300958
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2303.03844]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -164,3 +149,15 @@ Janus TMD单层是近年来新兴的二维材料家族，其晶体结构中上�
 **适用边界**：Kleinman 对称假设引入不确定性（χ_xxz/χ_zxx 未独立分离）；共振处绝对值依赖参考标定；WSSe 额外共振起源未定；实验色散系统性低于理论预测（激子效应/屏蔽/温度/样品质量多因素）；SHG/THG 总效率仍低（片上集成需相位匹配设计，Janus 直接片上生长未实现）；未涉及磁序与强场非线性；未做时间分辨。
 **代表作**：Petric et al., Adv. Optical Mater. 2023, 2300958, arXiv:2303.03844；关联课题 general-moire-strong-field-probe-20260726
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2303.03844]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

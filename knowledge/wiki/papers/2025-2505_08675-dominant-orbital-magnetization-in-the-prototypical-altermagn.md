@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_08675-dominant-orbital-magnetization-in-the-prototypical-altermagn"
 type: "papers"
 created: "2026-09-25T21:11:43Z"
-updated: "2026-09-26T04:58:43Z"
+updated: "2026-09-28T04:58:48Z"
 tags: []
-related: ["arpes", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2505.08675", "arpes", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.08675-dominant-orbital-magnetization-in-the-prototypical-altermagn.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # MnTe中的主导轨道磁化：原型交替磁体弱铁磁性的微观起源
@@ -69,10 +65,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体化学势依赖轨道磁化的第一性原理计算（DFT + Wannier90 现代极化理论）
+
+**原理**：对 α-MnTe（Néel 矢沿 y，磁性空间群 Cm′c′m）用 VASP/PBE+U+SOC 自洽，Wannier90 紧凑表示下按现代极化理论公式对全 BZ Bloch 态求和计算 k 分辨轨道磁化及其化学势依赖（空穴掺杂调制净自旋/轨道磁化占比）；Quantum Espresso 平行计算与 PAOFLOW 费米口袋分析双重交叉验证，证明轨道磁化贡献主导。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP，平面波截断 350 eV，PBE + Mn-3d U=4 eV（Hund J_H=0.97 eV），收敛阈 2×10⁻⁵ eV；晶格 a=b=4.134 Å, c=6.652 Å；自洽 20×20×12 k 网格，自旋 DOS 28×28×20，全含 SOC | §DFT |
+| Wannier90 | 100×100×64 k 网格；磁化计算半径 2.500 a.u.（1.323 Å） | §后处理 |
+| 收敛性 | Wannier k 网格改变轨道磁化不变；DFT k 网格改变约 10% 变化 | §后处理 |
+| 交叉验证 | Quantum Espresso 可比参数平行计算一致；PAOFLOW 算不同空穴掺杂自旋极化费米口袋 | §验证 |
+
+**适用边界**：结果对 DFT k 网格密度有约 10% 敏感度；U=4 eV 单值取值（未扫 U）；体系为体相 α-MnTe（T_N≈310 K，本征 p 型），薄膜/应变下的轨道磁化占比未涉及；轨道磁化公式为平衡态线性响应，非平衡强场驱动下的超快演化超出范围。
+**代表作**：本文（arXiv:2505.08675）；工具链：VASP + Wannier90 + Quantum Espresso + PAOFLOW + Spglib
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2505.08675]]
 - [[arpes]]
+- [[交变磁体]]
 - [[强场超快]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

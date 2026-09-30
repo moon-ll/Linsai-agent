@@ -1,24 +1,18 @@
 ---
-
-
 title: "Quantum Optical Signatures of Band Topology in Solid-State High Harmonics — 论文精读笔记"
 type: "papers"
 created: "2026-08-15T22:22:16Z"
-updated: "2026-09-26T04:59:51Z"
+updated: "2026-09-28T04:59:42Z"
 tags: ["固体HHG", "能带拓扑", "量子光学", "高次谐波", "贝里曲率", "非经典光"]
-related: ["2604.20388", "Berry曲率", "Floquet工程", "Quantum Optical Signatures of Band Topology in Solid-State High Harmonics", "arpes", "key-transient-quantum-phase-optical-20260726", "三步模型", "光子关联测量", "半导体布洛赫方程", "强场超快", "拓扑绝缘体", "相位匹配", "贝里曲率与陈数", "高次谐波产生", "高次谐波产生(HHG)"]
+related: ["2604.20388", "Berry曲率", "Floquet工程", "Quantum Optical Signatures of Band Topology in Solid-State High Harmonics", "arpes", "key-transient-quantum-phase-optical-20260726", "三步模型", "光子关联测量", "半导体布洛赫方程", "强场超快", "拓扑绝缘体", "相位匹配", "贝里曲率与陈数", "量子度规", "高次谐波产生", "高次谐波产生(HHG)"]
 source_raw: "2026-2604.20388-quantum-optical-signatures-of-band-topology-in-solid-state-h.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:33Z"
 merged_from: ["wiki/papers/2604.20388.md"]
-
-
 ---
 
 # Quantum Optical Signatures of Band Topology in Solid-State High Harmonics — 论文精读笔记
@@ -102,25 +96,6 @@ Gap：标准HHG理论（Lewenstein型半解析理论、ab initio计算）将物�
 - [arXiv 2604.20388](https://arxiv.org/abs/2604.20388)
 - 导入自 hermes 深度分析（2026-08-14T11:27:56Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.20388]]
-- [[Berry曲率]]
-- [[Floquet工程]]
-- [[Quantum Optical Signatures of Band Topology in Solid-State High Harmonics]]
-- [[arpes]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[三步模型]]
-- [[光子关联测量]]
-- [[半导体布洛赫方程]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[相位匹配]]
-- [[贝里曲率与陈数]]
-- [[高次谐波产生]]
-- [[高次谐波产生(HHG)]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -144,3 +119,24 @@ Gap：标准HHG理论（Lewenstein型半解析理论、ab initio计算）将物�
 **适用边界**：纯理论（SSH 模型+单侧光学腔对偶体系）；弱关联展开限制在弱耦合 g₀；未处理相互作用电子体系（Fermi-Hubbard/关联 TMD 需 TD-TDDFT 或图解法获取双时关联）；实验验证需光学腔集成；温度/退相干（γ_M 增大压缩减弱）与宏观传播效应未完全解决；拓扑签名是否普适（陈数→关联函数量子化平台）未确立。
 **代表作**：arXiv:2604.20388（Solntsev/Iorsh 团队）；Stammer/Lewenstein 气体 HHG 量子光学理论线
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.20388]]
+- [[Berry曲率]]
+- [[Floquet工程]]
+- [[Quantum Optical Signatures of Band Topology in Solid-State High Harmonics]]
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[三步模型]]
+- [[光子关联测量]]
+- [[半导体布洛赫方程]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[相位匹配]]
+- [[贝里曲率与陈数]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生(HHG)]]
+<!-- /linsai-wikilinks -->

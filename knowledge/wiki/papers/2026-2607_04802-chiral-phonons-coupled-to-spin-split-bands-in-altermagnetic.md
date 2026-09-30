@@ -1,24 +1,18 @@
 ---
-
-
 title: "手性声子与交变磁体中自旋劈裂能带的耦合——CrSb 与 MnTe 的第一性原理研究"
 type: "papers"
 created: "2026-08-28T11:21:52Z"
-updated: "2026-09-26T05:00:13Z"
+updated: "2026-09-28T05:00:02Z"
 tags: ["交变磁体", "手性声子", "自旋劈裂", "CrSb", "MnTe", "第一性原理", "f波对称性", "超快声子动力学"]
-related: ["2607.04802", "arpes", "f波各向异性自旋劈裂", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁体 altermagnetism", "圆偏振光泵浦-探测", "强场太赫兹/中红外驱动相干声子", "强场超快", "手性声子 chiral phonon", "自旋-声子耦合"]
+related: ["2607.04802", "arpes", "f波各向异性自旋劈裂", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁体 altermagnetism", "圆偏振光泵浦-探测", "密度泛函微扰理论", "强场太赫兹/中红外驱动相干声子", "强场超快", "手性声子 chiral phonon", "自旋-声子耦合"]
 source_raw: "2026-2607.04802-chiral-phonons-coupled-to-spin-split-bands-in-altermagnetic.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:50Z"
 merged_from: ["wiki/papers/2607.04802.md"]
-
-
 ---
 
 # 手性声子与交变磁体中自旋劈裂能带的耦合——CrSb 与 MnTe 的第一性原理研究
@@ -188,8 +182,28 @@ merged_from: ["wiki/papers/2607.04802.md"]
 - [[交变磁体]]
 - [[交变磁体 altermagnetism]]
 - [[圆偏振光泵浦-探测]]
+- [[密度泛函微扰理论]]
 - [[强场太赫兹/中红外驱动相干声子]]
 - [[强场超快]]
 - [[手性声子 chiral phonon]]
 - [[自旋-声子耦合]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体手性声子的第一性原理表征（有限位移声子 + 圆极化算符 + frozen-phonon 电子耦合 + 化学替代激活）
+
+**原理**：有限位移法计算 CrSb/MnTe 声子色散，识别 K/K′ 谷非简并光学支；用圆极化算符 Ŝ_z^α = ħ(|ε_R,α|² − |ε_L,α|²) 量化每原子声子角动量（位移本征矢投影到左右圆基矢）；frozen-phonon：原子按手性声子本征矢位移后重算电子结构（unfolded 能带），提取声子诱导能带修正与耦合标度；化学替代建模（Cr₂AsSb/Mn₂TeSe 超晶格）打破反演对称补偿、激活有限谷声子手性（s_z^K = −s_z^K′，谷对比度 Δs_z = 2|s_z|）同时保持交变磁序完整。物理图像：手性晶格动力学（Sb/Te 亚格子圆运动）与自旋劈裂电子带（Cr/Mn 亚格子）起源于同一晶体不同亚格子——交变磁体作为'自旋-谷-晶格'共同调控平台。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 声子角动量 | K/K′ 谷非简并光学支：Sb/Te 亚格子两不等价原子反向圆运动（局域有限角动量）、Cr/Mn 原子近线极化；原始晶体反演对称强制 s_z^(K) = s_z^(K′) = 0 | 研究方法 / 主要发现 |
+| 电子耦合 | frozen-phonon：沿手性声子位移的超晶格在自旋劈裂带交叉处产生 ~0.1 eV 量级杂化带隙；带隙与声子位移振幅近似线性标度 | 主要发现与核心结论 |
+| 零点运动尺度 | l₀^eff ≈ 0.04 Å | 研究方法·计算细节 |
+| 化学替代 | Cr₂AsSb（As 替 Sb）/Mn₂TeSe（Se 替 Te）等电子超晶格：两谷相反手性、圆极化分布扩展到全部原子种（含原线性 Cr/Mn）；交变磁劈裂保留 | 主要发现与核心结论 |
+
+**适用边界**：frozen-phonon 位移含 Sb 面内圆运动 + Cr 线位移，电子响应可能部分源于线性分量而非纯手性（Pith 审稿平台质疑，未隔离）；零温计算（有限温度对手性与电-声耦合影响未评）；仅 CrSb/MnTe 两体系（推广未探）；~0.1 eV 声子诱导隙在 −0.5 eV 量级能量处的 ARPES 可观测性待实验；手性声子退相干时间未给出（TR-SHG 振荡窗口取决于此）。
+**代表作**：Consiglio, Ünzelmann, Panaccione, Di Sante（CNR-IOM/维尔茨堡/博洛尼亚），arXiv:2607.04802。强场接口：圆偏泵浦-探测读 f 波调制 SHG 各向异性、强场 THz 直接踢出相干手性声子（若 5–20 meV 窗口）、HHG 角动量结构区分 f 波 vs d 波序。
+*方法卡回补 2026-09-28*

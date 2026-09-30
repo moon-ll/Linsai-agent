@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_17972-angle-resolved-berry-curvature-via-nonlinear-hall-effect"
 type: "papers"
 created: "2026-09-26T11:52:20Z"
-updated: "2026-09-27T04:58:40Z"
+updated: "2026-09-28T10:52:53Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["2603.17972", "arpes", "交变磁体", "强关联体系", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2603.17972-angle-resolved-berry-curvature-via-nonlinear-hall-effect.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Angle-Resolved Berry Curvature via Nonlinear Hall Effect — 深度研究笔记
@@ -84,10 +80,25 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非线性霍尔效应角分辨 Berry 曲率反演（弹道输运环接触阵列 + 拉普拉斯先验正则化 + 贝叶斯反演）
+
+**原理**：弹道极限环形接触阵列上四探针横向电导 G_yx 测量：反常横向电流 I_H=E_x²(e³L²/h²π)∫(−∂n_F/∂ε)Θ(−v·E)Ω_z dk，改变接触角 θ 与化学势 μ 逐段扫费米面轮廓 Berry 曲率；反演：离散化 G_H(μ,θ)=aᵀΩ 堆叠 + 高斯噪声 + 不可约楔形区拉普拉斯算符 L 平滑先验（有限差分满足精确离散守恒律与 Neumann 边界）+ 后验均值；费米面各向异性贡献先扣除（线性项拟合提取减去）。
+
+**适用边界**：弹道输运条件（样品<平均自由程）；页面提取限方法框架（反演 Berry 曲率结果在后续）。
+**代表作**：本文（arXiv:2603.17972）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.17972]]
 - [[arpes]]
 - [[交变磁体]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

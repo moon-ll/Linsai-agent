@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260722360-magnetic-proximity-induced-non-relativistic-v"
 type: "papers"
 created: "2026-08-29T13:03:46Z"
-updated: "2026-09-26T05:00:10Z"
+updated: "2026-09-28T04:59:59Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-260722360-magnetic-proximity-induced-non-relativistic-v.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 • # Magnetic proximity-induced non-relativistic valley polarization
@@ -79,11 +77,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -105,3 +98,11 @@ digest_level: "fulltext"
 **适用边界**：仅平衡态电子结构（FM 磁化/Néel 矢量的超快翻转动力学与能谷响应时间未研究）；CrP/V₂S₂O 等二维材料合成/堆叠界面质量/Néel 矢量读取未实验验证；四态的电输运/谷霍尔/器件架构未建模；高通量 FM/AM 组合筛选未做；层间耦合微观轨道机制与有限温度/缺陷效应未讨论。
 **代表作**：arXiv:2607.22360（磁近邻能谷极化）；压电能谷 AM 单层（X/Y 点劈裂，自旋空间群理论）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -1,18 +1,17 @@
 ---
-
-
 title: "2024-2410_22188-insulating-moiré-homobilayers-lack-a-threefold-symmetric-sec"
 type: "papers"
 created: "2026-09-27T02:17:01Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:31Z"
+tags: []
+related: ["量子度规"]
 source_raw: "2024-2410.22188-insulating-moiré-homobilayers-lack-a-threefold-symmetric-sec.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Insulating moiré homobilayers lack a threefold symmetric second harmonic generation
@@ -103,8 +102,26 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：绝缘莫尔同质双层二次谐波对称性论证（ABINIT 弛豫 + 实空间 Bloch χ⁽²⁾ 计算）
+
+**原理**：平面波 DFT 弛豫扭转 hBN 双层确认空间群，实空间 Bloch 波函数计算平行二阶极化率 χ⁽²⁾∥(θ,ϕ,α;−2ω,ω,ω) 的偏振-倾角依赖，分离内禀（结构对称性）与外禀（探测倾角 α）低对称来源——论证绝缘莫尔同质双层缺乏三重对称 SHG 响应。单粒子近似不含激子（作者论证低对称结论在多体修正下保持）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构弛豫 | ABINIT；GGA-PBE + vdW-DFT-D2；ONCV 赝势；截断 25 Hartree；力收敛 10⁻⁵ Ha/Bohr；c=20 Å | §II Methods |
+| k 采样 | 4 原子（θ=60.00°）21×21×1；28/76/84 原子莫尔（θ=38.21°/73.17°/98.21°）4×4×1，Γ 中心 | §II Methods |
+
+**适用边界**：单粒子近似（激子修正不改结论但改强度）；小 k 网格限大莫尔超胞能带收敛；页面提取限方法节（SHG 幅值结果在正文）。
+**代表作**：本文（arXiv:2410.22188）；平台：ABINIT（ONCV + D2 色散）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

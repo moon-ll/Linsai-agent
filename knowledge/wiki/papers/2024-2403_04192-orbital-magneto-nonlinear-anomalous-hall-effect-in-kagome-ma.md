@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2403_04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma"
 type: "papers"
 created: "2026-09-26T11:32:34Z"
-updated: "2026-09-27T04:58:03Z"
+updated: "2026-09-28T04:58:17Z"
 tags: []
-related: ["2403.04192", "强场超快"]
+related: ["2403.04192", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2403.04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Orbital Magneto-Nonlinear Anomalous Hall Effect in Kagome Magnet Fe₃Sn₂
@@ -156,4 +152,6 @@ digest_level: "fulltext"
 
 - [[2403.04192]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

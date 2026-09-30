@@ -79,3 +79,20 @@ digest_level: "fulltext"
 
 - [[arpes]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：(La,Pr)₃Ni₂O₇ 多模态 THz 光谱学（GAE 外延 + 线性 THz Fresnel 分析 + THG + van der Pauw 输运）
+
+**原理**：GAE 法在 SrLaAlO₄(001) 上生长 7 nm (La,Pr)₃Ni₂O₇+缓冲层（无后退火）；线性 THz：光电导天线产/探+快速扫描→Fresnel 分析提复折射率ñ→ñ²=1+iσ̃(ω)/(ωε₀) 免 KK 变换；THG：LiNbO₃ 倾斜脉冲 front 产强场宽带 THz（0.5 THz 驱动/1.5 THz 探测/2 mm ZnTe EOS）；输运：1.8 K/14 T van der Pauw；批次对比 batch #1/#2/#3。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | (La,Pr)₃Ni₂O₇ 7 nm（~3 UC）+ (La,Pr)₂NiO₄ 缓冲层 / SrLaAlO₄(001)；GAE 法 | §样品制备 |
+| THG | 0.5 THz 带通驱动/1.5 THz 带通探测/2 mm ZnTe EOS；Ti:Sa 800 nm/35 fs/1 kHz | §三次谐波产生 |
+
+**适用边界**：页面提取限方法节（配对对称性结果在正文）；3 UC 薄膜的应变与缓冲层效应。
+**代表作**：本文（arXiv:2604.04421）
+*方法卡回补 2026-09-28*

@@ -2,9 +2,9 @@
 title: "GW近似"
 type: "concepts"
 created: "2026-09-27T12:39:56Z"
-updated: "2026-09-27T12:39:56Z"
+updated: "2026-09-28T04:57:54Z"
 tags: ["第一性原理", "准粒子能", "多体"]
-related: ["Berry曲率", "Bethe-Salpeter方程", "DFPT", "高次谐波产生"]
+related: ["Berry曲率", "Bethe-Salpeter方程", "DFPT", "三步模型", "交变磁体", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -52,5 +52,7 @@ GW approximation 的核心原理与直觉锚点，配合 [[高次谐波产生]] 
 - [[Berry曲率]]
 - [[Bethe-Salpeter方程]]
 - [[DFPT]]
+- [[三步模型]]
+- [[交变磁体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

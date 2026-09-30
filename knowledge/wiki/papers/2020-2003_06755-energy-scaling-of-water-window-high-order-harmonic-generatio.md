@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2020-2003_06755-energy-scaling-of-water-window-high-order-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T17:24:37Z"
-updated: "2026-09-26T04:57:57Z"
+updated: "2026-09-28T04:58:07Z"
 tags: []
-related: ["Berry曲率", "Corkum", "交变磁体", "相位匹配"]
+related: ["Berry曲率", "Corkum", "交变磁体", "相位匹配", "自由电子激光", "莫尔超晶格", "量子度规"]
 source_raw: "2020-2003.06755-energy-scaling-of-water-window-high-order-harmonic-generatio.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2003.06755"]
 digest_level: "fulltext"
-
-
-
 ---
 
 # 水窗高次谐波能量放大：面向单发软X射线光谱与活细胞成像
@@ -275,14 +269,6 @@ HHG过程采用**强场近似（SFA）**模型结合三维Maxwell波动方程求
 - RIKEN Center for Advanced Photonics, Tokyo University of Science, Huazhong University of Science and Technology
 - 引用量：37（截至蒸馏日期）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Corkum]]
-- [[交变磁体]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -306,3 +292,15 @@ HHG过程采用**强场近似（SFA）**模型结合三维Maxwell波动方程求
 **适用边界**：Rayleigh 长度（约 30 mm）限制介质长度：He 在 310 eV 吸收长度约 20 mm，吸收受限要求 >60 mm，当前仅一半——能量还有约 2 倍空间；光束外环波前质量差限制转换效率（截束实验证实）；最高光子能量仅刚入水窗（约 310 eV），400–540 eV 待拓展；光谱带宽 30 eV 较大（窄带应用需优化）；脉冲气体池时序/密度稳定性影响长期测量；atto-chirp 精确表征与补偿未做；量子几何效应（3–4 µm 驱动）未涉及。
 **代表作**：Fu, Nishimura, Shao, Suda, Midorikawa, Lan, Takahashi（RIKEN 等）arXiv:2003.06755；Johnson 2018（over-driven 71 pJ 前纪录）；Togashi 2011（FEL 种子注入增益 650 倍）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Corkum]]
+- [[交变磁体]]
+- [[相位匹配]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

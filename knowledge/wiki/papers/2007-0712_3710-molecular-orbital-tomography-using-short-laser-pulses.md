@@ -1,21 +1,17 @@
 ---
-
-
 title: "2007-0712_3710-molecular-orbital-tomography-using-short-laser-pulses"
 type: "papers"
 created: "2026-08-29T14:30:24Z"
-updated: "2026-09-26T04:57:52Z"
+updated: "2026-09-28T04:58:02Z"
 tags: []
-related: ["Corkum", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "三步模型", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2007-0712.3710-molecular-orbital-tomography-using-short-laser-pulses.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 短激光脉冲分子轨道层析成像
@@ -107,17 +103,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -137,3 +122,17 @@ digest_level: "fulltext"
 **适用边界**：全部为 2D 模型体系+镜像对称简化（三维多原子分子取向分布/连续态散射波包/核运动未推）；单活跃电子近似（重构的是 Dyson 轨道非严格 HOMO，强关联/激发态修正开放）；参考原子法假设不同体系返回波包结构相同（复杂体系可能失效）；实验实现要求 CEP 稳定+谐波相位测量，难度显著增加；Fienup 算法对强畸变数据可能收敛到错误解。
 **代表作**：arXiv:0707.3710；Itatani et al. Nature 432, 867 (2004)（MOT 开创）；Fienup（相位恢复算法）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

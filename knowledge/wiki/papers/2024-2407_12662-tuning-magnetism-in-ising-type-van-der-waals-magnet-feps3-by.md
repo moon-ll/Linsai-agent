@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2407_12662-tuning-magnetism-in-ising-type-van-der-waals-magnet-feps3-by"
 type: "papers"
 created: "2026-08-29T02:10:05Z"
-updated: "2026-09-26T04:58:15Z"
+updated: "2026-09-28T04:58:25Z"
 tags: []
-related: ["MnPS3", "强场超快"]
+related: ["MnPS3", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2407.12662-tuning-magnetism-in-ising-type-van-der-waals-magnet-feps3-by.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 锂插层调控 Ising 型 vdW 磁体 FePS3 的磁性
@@ -118,9 +114,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：FePS₃ 电化学锂插层调磁（纽扣电池恒流插层 + 磁化/晶格标定）
+
+**原理**：CVT 生长 FePS₃ 单晶（I₂ 输运，两温区 750–650 °C 一周）；氩手套箱组装纽扣电池：FePS₃ 作阳极、Li 片阴极、LiTFSI 电解液（DME/DOL 1:1），20 µA 恒流充放、50 °C 促进均匀插层，改变插层时间得 Li 含量递增的 5 个样品（#1 未插层→#5）；因 XRD/EDXS 难直接探测轻元素 Li，以插层时间与晶格参数（尤其层间距）标定插层程度；MPMS3 测磁化率/磁化随温度与磁场变化，追踪 Ising 型磁序随插层的演化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVT 生长 | I₂ 输运剂；化学计量比 Fe/P/S 粉末；两温区炉 750–650 °C、一周 | §样品制备 |
+| 电化学插层 | 20 µA 恒流；50 °C；电解液 LiTFSI/DME+DOL(1:1)；样品 #1–#5 按插层时间递增 | §电化学插层 |
+| 表征 | EDXS + XRD（Rietveld 精修晶格参数）；MPMS3 磁测量 | §表征手段 |
+
+**适用边界**：Li 含量以插层时间间接标定（无直接定量）；插层均匀性依赖恒温 50 °C 工艺；电化学副产物（SEI/溶剂共插层）对磁性的混杂贡献未完全排除。
+**代表作**：本文（arXiv:2407.12662）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[MnPS3]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

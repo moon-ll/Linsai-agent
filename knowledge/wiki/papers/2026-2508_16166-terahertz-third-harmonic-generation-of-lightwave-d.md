@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2508_16166-terahertz-third-harmonic-generation-of-lightwave-d"
 type: "papers"
 created: "2026-08-29T15:56:20Z"
-updated: "2026-09-26T04:59:30Z"
+updated: "2026-09-28T04:59:25Z"
 tags: []
-related: ["2508.16166", "Berry曲率", "交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["2508.16166", "Berry曲率", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2508.16166-terahertz-third-harmonic-generation-of-lightwave-d.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:53Z"
 merged_from: ["wiki/papers/2508.16166.md"]
-
-
 ---
 
 • # Terahertz third-harmonic generation of lightwave driven Weyl fermions far from equilibrium
@@ -171,5 +167,24 @@ Gap: Weyl 半金属的非线性光学响应研究集中在 mid-IR/near-IR (0.1-1
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：THz 三次谐波产生（MBE TaP 22 nm 薄膜 + 场强/椭圆率依赖系统扫描 + ZnTe EOS）
+
+**原理**：MBE TaP(001) 22 nm/MgO(100) 薄膜：LiNbO₃ 倾斜波前产强 THz（0.5 THz 驱动/1.5 THz 3f 带通，FWHM 20%），ZnTe EOS 时间分辨探测；场强依赖（线栅偏振器调场，E₀ 达 135 kV/cm，最低数十 kV/cm）+ 椭圆率依赖（石英 λ/4 波片，β=0°→±45° 线偏→椭圆→圆偏）系统扫描——THz THG 材料响应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | TaP(001) 22 nm / MgO(100)；MBE | §样品 |
+| THz | 0.5 THz 驱动/1.5 THz 探测；带通 FWHM 20%；E₀ 达 135 kV/cm；β=0°→±45° 椭圆率扫描 | §驱动与探测光源 |
+
+**适用边界**：页面提取限方法节（THG 效率数值在结果）；22 nm 薄膜厚度限制吸收长度。
+**代表作**：本文（arXiv:2508.16166）
+*方法卡回补 2026-09-28*

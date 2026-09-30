@@ -1,21 +1,17 @@
 ---
-
-
 title: "2016-1607_00747-high-harmonic-generation-in-alpha-quartz-by-the-electron-hol"
 type: "papers"
 created: "2026-08-29T15:49:39Z"
-updated: "2026-09-26T04:57:55Z"
+updated: "2026-09-28T04:58:04Z"
 tags: []
-related: ["三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1607.00747-high-harmonic-generation-in-alpha-quartz-by-the-electron-hol.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # High-harmonic generation in α-quartz by the electron-hole recombination
@@ -84,13 +80,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -118,3 +107,12 @@ digest_level: "fulltext"
 **适用边界**：适用：宽带隙介电体（α-石英模型）的固态 HHG 机制判定与截止能量标度；不适用：极端高光强（激光-等离子体主导）；DFT 轨道能量与光学带隙有 ~1 eV 系统差，VB2/VB3 谐波对应在 GW+BSE 精度下待重审。
 **代表作**：Wu et al. 2016 (arXiv:1607.00747) — 首次以 rt-TDDFT 证明 α-石英 HHG 由 VB3 电子-空穴复合主导，截止稳定在 19 次谐波（30 eV），可合成 ~200 as 脉冲串。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_24496-adiabatic-approach-for-high-harmonic-generation-in-solids-in"
 type: "papers"
 created: "2026-08-29T04:15:47Z"
-updated: "2026-09-26T04:59:18Z"
+updated: "2026-09-28T04:59:18Z"
 tags: []
-related: ["Corkum", "Krausz", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "Krausz", "固体高次谐波", "固体高次谐波产生", "莫尔超晶格", "隧穿时间", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.24496-adiabatic-approach-for-high-harmonic-generation-in-solids-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 固体强场低频脉冲诱导高次谐波产生的绝热方法
@@ -138,6 +134,24 @@ digest_level: "fulltext"
 - [[Krausz]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[莫尔超晶格]]
+- [[隧穿时间]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体 HHG 的绝热方法（Houston 函数展开：瞬时本征态沿准动量 Q(t)=q+A(t) 输运）
+
+**原理**：单活跃电子从 TDSE 出发：波函数按 Houston 函数展开 Ψ=Σa_{q,n}(t)φ_{q,n}(r,t)——φ 为瞬时哈密顿量本征态在瞬时准动量 Q(t)=q+A(t) 处的取值（晶格周期势 U(r+R)）——绝热框架处理固体 HHG（相对速度规范速度规范的规范适配优势）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 哈密顿量 | H=½[p+A(t)]²+U(r)；Q(t)=q+A(t) | §研究方法 |
+
+**适用边界**：页面提取限方法框架开头（Houston 系动力学方程与非绝热耦合在后续）；绝热近似在避免交叉处失效。
+**代表作**：本文（arXiv:2512.24496）
+*方法卡回补 2026-09-28*

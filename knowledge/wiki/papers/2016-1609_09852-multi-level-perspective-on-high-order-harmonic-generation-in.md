@@ -1,21 +1,17 @@
 ---
-
-
 title: "2016-1609_09852-multi-level-perspective-on-high-order-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T18:10:34Z"
-updated: "2026-09-26T04:57:55Z"
+updated: "2026-09-28T04:58:04Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1609.09852-multi-level-perspective-on-high-order-harmonic-generation-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 多层系统视角下的固体高次谐波产生
@@ -151,16 +147,6 @@ $$\tilde{\varepsilon}_n(t) = \varepsilon_n(k(t)) - \frac{1}{2}A^2(t), \quad k(t)
 ## 来源
 - 蒸馏自全文（deep-read）：Wu, M., Schafer, K.J., & Gaarde, M.B. (2016). Multi-level perspective on high-order harmonic generation in solids. *Physical Review A*, arXiv:1609.09852v1.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -182,3 +168,16 @@ $$\tilde{\varepsilon}_n(t) = \varepsilon_n(k(t)) - \frac{1}{2}A^2(t), \quad k(t)
 **适用边界**：1D 模型（3D 真实材料推广未做）；E₀≥5.5×10⁻³ au 时绝热态能级交叉使简单隧穿公式失效；带内过程定量贡献未涉及（低于带隙谐波重要）；非 Γ 点 k₀ 贡献未系统评估；CEP 效应未涉及（连续波包模型）；固体 Ar/Kr 之外材料验证未完成。
 **代表作**：Wu/Schafer/Gaarde PRA arXiv:1609.09852；Ndabashimiye et al.（固体 Ar/Kr 多平台实验）；Landau-Zener 隧穿理论
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

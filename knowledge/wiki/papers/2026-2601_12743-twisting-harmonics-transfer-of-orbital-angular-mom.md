@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2601_12743-twisting-harmonics-transfer-of-orbital-angular-mom"
 type: "papers"
 created: "2026-08-29T15:25:16Z"
-updated: "2026-09-26T04:59:33Z"
+updated: "2026-09-28T04:59:29Z"
 tags: []
-related: ["2601.12743", "FROG", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2601.12743", "FROG", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.12743-twisting-harmonics-transfer-of-orbital-angular-mom.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:15Z"
 merged_from: ["wiki/papers/2601.12743.md"]
-
-
 ---
 
 • # Twisting harmonics: Transfer of orbital angular momentum in solid-state high-harmonic generation
@@ -145,6 +141,25 @@ HHG 是相干的非线性非微扰过程，能量守恒与偶极动力学使发�
 - [[固体高次谐波产生]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转谐波 OAM 传递的多材料实验验证（ELI-ALPS LGV 涡旋光 + 半经验薄层模型 + Fraunhofer 远场）
+
+**原理**：ELI-ALPS MIR LGV 涡旋光（SPP 转换+astigmatic 变换定拓扑荷 l₀=n；w≈65 µm/47 fs/20 µJ/6.4×10¹¹ W/cm²/100 kHz）驱动多材料：透射 a-cut ZnO 200/90 µm（E_g=3.37 eV）/GaSe（2.1 eV）/MgO（7.8 eV）+ 反射非晶 Si（1.6 eV）/单层 WSe₂（1.7 eV/SOC 513(10) meV）；理论：半经验薄层模型（A_q^near∝|U|ᵖexp(−iql₀φ')，p 由对数标度提取）+ Fraunhofer 衍射远场——OAM 守恒与空间光强特征连接。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | MIR LGV；w≈65 µm；47 fs；20 µJ；6.4×10¹¹ W/cm²；100 kHz | §研究方法 |
+| 材料 | 透射：ZnO 200/90 µm、GaSe、MgO；反射：非晶 Si 1 cm、单层 WSe₂（θ≈45°） | §研究方法 |
+
+**适用边界**：薄层模型忽略 Gouy 相位/径向相位/次要偶极相位；页面提取限方法节（OAM 传递结果在正文）。
+**代表作**：本文（arXiv:2601.12743）；装置：ELI-ALPS MIR
+*方法卡回补 2026-09-28*

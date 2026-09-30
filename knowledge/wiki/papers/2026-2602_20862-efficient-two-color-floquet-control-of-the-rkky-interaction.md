@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2602_20862-efficient-two-color-floquet-control-of-the-rkky-interaction"
 type: "papers"
 created: "2026-09-27T02:03:33Z"
-updated: "2026-09-27T12:17:51Z"
+updated: "2026-09-28T04:59:31Z"
 tags: []
-related: ["2503.21698", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
+related: ["2503.21698", "Efficient two-color Floquet control of the RKKY interaction in altermagnets", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "量子度规"]
 source_raw: "2026-2602.20862-efficient-two-color-floquet-control-of-the-rkky-interaction.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:51Z"
 merged_from: ["wiki/papers/2602.20862.md"]
-
-
 ---
 
 • # 双色光 Floquet 高效调控交变磁体中的 RKKY 相互作用
@@ -129,7 +125,26 @@ RKKY相互作用决定磁性杂质的间接耦合，是限制qubit、自旋电�
 ## 关联概念
 
 - [[2503.21698]]
+- [[Efficient two-color Floquet control of the RKKY interaction in altermagnets]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双色 Floquet 控制 RKKY 相互作用的高效方法（van Vleck 有效哈密顿量 + Green 函数静态磁化率）
+
+**原理**：双色圆偏振驱动 Peierls 代换进入二次型连续哈密顿量（Hkin+HRashba+Haltermag），van Vleck 高频展开（m=±1,±2 谐波对易子首项）→ 有效静态 Floquet Hamiltonian → Green 函数算静态自旋磁化率 χ_αβ(R) → RKKY 张量与 DM 矢量；驱动 Ax=A₀[cosωt+S cos(nωt+ϕ)]/Ay=A₀[η₁ sinωt+η₂ S sin(nωt+ϕ)]，离共振 ℏω≥1 eV；工作点 λ_R=0.3 eV·Å/Md=0.7/R=35 Å。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | Ax=A₀[cos ωt+S cos(nωt+ϕ)]；Ay=A₀[η₁ sin ωt+η₂ S sin(nωt+ϕ)]；ℏω≥1 eV | §装置/驱动配置 |
+| 工作点 | λ_R=0.3 eV·Å；Md=0.7；R=35 Å | §装置/驱动配置 |
+
+**适用边界**：页面提取限方法框架（RKKY 张量结果在正文）；离共振近似限 ℏω≫带宽。
+**代表作**：本文（arXiv:2602.20862）
+*方法卡回补 2026-09-28*

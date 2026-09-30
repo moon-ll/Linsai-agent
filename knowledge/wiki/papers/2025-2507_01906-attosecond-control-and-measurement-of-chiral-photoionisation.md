@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2507_01906-attosecond-control-and-measurement-of-chiral-photoionisation"
 type: "papers"
 created: "2026-08-29T06:41:03Z"
-updated: "2026-09-26T04:58:50Z"
+updated: "2026-09-28T04:58:54Z"
 tags: []
-related: ["2507.01906", "COLTRIMS", "FROG", "Krausz", "general-attosecond-streaking-20260822", "高次谐波产生"]
+related: ["2507.01906", "COLTRIMS", "FROG", "Krausz", "general-attosecond-streaking-20260822", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2507.01906-attosecond-control-and-measurement-of-chiral-photoionisation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:45Z"
 merged_from: ["wiki/papers/2507.01906.md"]
-
-
 ---
 
 # Attosecond Control and Measurement of Chiral Photoionisation Dynamics
@@ -155,16 +151,6 @@ merged_from: ["wiki/papers/2507.01906.md"]
 
 **注**：2507.01906的摘要内容与此前lit_search阶段识别的gap（"water window 322 as pulse retrieval multi-channel", "soft X-ray attosecond streaking FROG-CRAB failure 410 eV" 等）高度吻合，属于该课题的核心参考文献之一。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2507.01906]]
-- [[COLTRIMS]]
-- [[FROG]]
-- [[Krausz]]
-- [[general-attosecond-streaking-20260822]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -188,3 +174,15 @@ merged_from: ["wiki/papers/2507.01906.md"]
 **适用边界**：理论低估 CISS 效应约两个量级（电子-核耦合可能关键）；MeOx 各向同性比 CHBrClF 模型强使 PECD 增强因子从五倍降至两倍；剩余偏差可能来自电子关联/非偶极/非微扰效应。页面合并的阅读笔记节（水窗 284–410 eV 阿秒条纹多通道可靠性分析，N 1s 409.7 eV）属同 arXiv 号的另一视角内容，非本卡参数来源。
 **代表作**：Han et al. 2023（圆偏振阿秒脉冲产生插入式装置）；Cousin et al. PRX 2017（水窗阿秒条纹）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2507.01906]]
+- [[COLTRIMS]]
+- [[FROG]]
+- [[Krausz]]
+- [[general-attosecond-streaking-20260822]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

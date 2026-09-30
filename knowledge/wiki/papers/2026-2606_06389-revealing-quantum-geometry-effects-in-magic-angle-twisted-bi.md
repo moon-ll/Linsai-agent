@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_06389-revealing-quantum-geometry-effects-in-magic-angle-twisted-bi"
 type: "papers"
 created: "2026-09-27T00:44:53Z"
-updated: "2026-09-27T04:58:45Z"
+updated: "2026-09-28T04:59:54Z"
 tags: []
-related: ["2607.19937", "Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect", "general-mos2-20260905", "交变磁体", "强场超快"]
+related: ["2607.19937", "Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect", "general-mos2-20260905", "交变磁体", "位移电流", "强关联体系", "强场超快", "电荷密度波"]
 source_raw: "2026-2606.06389-revealing-quantum-geometry-effects-in-magic-angle-twisted-bi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:57Z"
 merged_from: ["wiki/papers/2606.06389.md"]
-
-
 ---
 
 • # 魔角双层石墨烯中通过圆偏振光生伏打效应揭示量子几何效应
@@ -161,5 +157,29 @@ merged_from: ["wiki/papers/2606.06389.md"]
 - [[Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect]]
 - [[general-mos2-20260905]]
 - [[交变磁体]]
+- [[位移电流]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：圆偏光生伏打效应（CPGE）光电流成像读出 MATBG 量子几何（PTE/CPGE 空间签名分离 + Hartree-BCD 计算）
+
+**原理**：双栅 MATBG/WSe₂ 器件在 1550 nm 圆偏光正入射下测螺旋度奇直流光电流：先非偏振光独立表征光热电（PTE）背景（Seebeck 系数经接触电阻修正），再左/右旋光电流差分成像提取纯 CPGE；光斑 raster scan 的空间签名判别机制（PTE 在电极边缘热导不连续处最大、CPGE 在器件中央有方向性响应）；背反射最大化保证正入射 0.5° 以内。理论对照：连续模型 + 自洽 Hartree + 0.3% 单轴异应变计算 Berry 曲率偶极（BCD）的填充依赖——pumped BCD 机制：0.8 eV 光子激发载流子到远程能带、级联弛豫入平带后经反常速度 v_an=−(e/ℏ)E×Ω^z ẑ 产生正比于 ∂_k Ω^z 的直流电流。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 光源 | 1550 nm 宽带超辐射二极管，3 dB 带宽 90 nm（ℏω ≈ 0.8 eV）；10 m 保偏光纤入 ³He 恒温器；4.5 µm 光斑 | 研究方法·方法卡（装置配置） |
+| 器件 | 双栅 MATBG/WSe₂（tear-and-stack）；顶栅 3–5 层石墨；背石墨栅 3–5 nm；Hall bar 由 CHF₃/O₂ 与 O₂ 等离子体刻蚀定义；Cr/Au 接触 7 nm/70 nm | 研究方法·方法卡 |
+| 测量条件 | 0.3–10 K；照射功率 40 µW（非偏振对照实验）；1–10 nA 交流偏置测电阻；锁相放大器同时测光电流/光电压；全部零位移场 | 研究方法·方法卡 |
+| Seebeck 修正 | ∆V_measured = −S∆T + (1/3)∆I_measured∆R；金属区修正 ≲1 µV、电阻峰处 ≤10 µV（Seebeck 系数最多引入 10% 误差） | 研究方法·测量序列 |
+| BCD 计算参数 | θ = 1.05°；子晶格势 ∆_m = 10 meV；莫尔势 u = 79.7 meV、u′ = 97.5 meV；ħv_F = −2.13a（a = 0.246 nm）；ε = 6；双栅距离 d_g = 40 nm；单轴异应变 0.3%（沿 K–K′） | 研究方法·理论计算设置 |
+| 核心观测 | CPGE 在 0.3–10 K 宽温区稳健存在（点群压至 C₁）；ν=0 与 ν=1 附近变号（强粒子-空穴不对称）；−2.5 < ν < −1.5 区间 CPGE 高精度归零（零平台在 ν=−1.5 锐起始、10 K 仍锐利） | 主要发现与核心结论 |
+
+**适用边界**：1550 nm（0.8 eV）高于平带低能标，远程带带间贡献必然存在（零 CPGE 不能解读为纯平带效应）；Hartree 计算定性解释负填充区但无法复现 PTE 细节与精确归零（需超越平均场关联：作者推测 ν≈−2 莫尔原胞倍增/1Q 条纹 CDW）；全部零位移场（D 旋钮未探）；正填充区存在更强背景 CPGE（带间干涉可能主导）。
+**代表作**：Persky, Parisot, He 等（Stanford/UW/Imdea），arXiv:2606.06389 (2026)。方法论资产：PTE/CPGE 空间签名分离范式 + '零信号=对称性恢复'的解读逻辑，可复用于光电流类与强场非线性测量设计。
+*方法卡回补 2026-09-28*

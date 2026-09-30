@@ -1,21 +1,17 @@
 ---
-
-
 title: "2017-1707_05445-attosecond-angular-streaking-and-tunnelling-time-in-atomic-h"
 type: "papers"
 created: "2026-08-29T15:08:01Z"
-updated: "2026-08-30T04:53:53Z"
+updated: "2026-09-28T04:58:05Z"
 tags: []
-related: ["三步模型"]
+related: ["三步模型", "莫尔超晶格", "贝里联络", "隧穿时间"]
 source_raw: "2017-1707.05445-attosecond-angular-streaking-and-tunnelling-time-in-atomic-h.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Attosecond angular streaking and tunnelling time in atomic hydrogen
@@ -68,11 +64,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +84,12 @@ digest_level: "fulltext"
 **适用边界**：原子氢单体系（多电子/分子/凝聚相推广需分离 e-e 关联+核运动+取向影响）；1.8 as 上限基于当前强度与分辨率（zeptosecond 重探开放）；隧穿瞬时性与波函数坍缩瞬时性的关联（哥本哈根诠释）为哲学层面开放；>3.9×10¹⁴ W/cm² 强度区库仑散射图像是否维持未验。
 **代表作**：Sainadh et al. Nature 566 (2019)（Griffith/MPIK 合作）；Torlina et al. 2015（瞬时隧穿理论预言）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[隧穿时间]]
+<!-- /linsai-wikilinks -->

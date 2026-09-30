@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_12353-gate-tunable-spin-valley-transport-via-carrier-vel"
 type: "papers"
 created: "2026-08-29T16:57:07Z"
-updated: "2026-09-26T05:00:04Z"
+updated: "2026-09-28T04:59:55Z"
 tags: []
-related: ["Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$", "强场超快"]
+related: ["Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$", "强场超快", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2026-2606.12353-gate-tunable-spin-valley-transport-via-carrier-vel.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$
@@ -103,4 +99,7 @@ digest_level: "fulltext"
 
 - [[Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

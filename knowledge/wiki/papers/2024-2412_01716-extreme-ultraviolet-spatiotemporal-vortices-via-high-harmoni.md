@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2412_01716-extreme-ultraviolet-spatiotemporal-vortices-via-high-harmoni"
 type: "papers"
 created: "2026-08-29T12:19:35Z"
-updated: "2026-09-26T04:58:25Z"
+updated: "2026-09-28T04:58:33Z"
 tags: []
-related: ["RABBITT", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["RABBITT", "相位匹配", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2412.01716-extreme-ultraviolet-spatiotemporal-vortices-via-high-harmoni.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 极端紫外时空涡旋 via 高次谐波产生
@@ -106,11 +102,31 @@ digest_level: "fulltext"
 ## 来源
 - 蒸馏自全文（deep-read）：Rodrigo Martín-Hernández et al., "Extreme-ultraviolet spatiotemporal vortices via high harmonic generation", arXiv:2412.01716, 2024.
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：EUV 时空涡旋光经 HHG 的拓扑荷传递产生与表征（4f 整形器 + SPP + STOV 驱动 + SFA/宏观传播模拟）
+
+**原理**：4f 脉冲整形器（600 lines/mm 光栅 + f=20 cm 柱面镜 + 16 步螺旋相位片，双程产生 l=1）制备 STOV 驱动光（~790 nm/~50 fs），球面镜（f=25 cm）聚焦 Xenon 喷嘴（300–500 µJ，喷嘴沿传播向 z=f∓1.5 mm 扫描）产生 EUV 时空涡旋；两片 200 nm Al 滤驱动，成像光谱仪 + EUV CCD 远场（>2 m）表征。理论：SFA 简化解析（E_q∝E_STOV^p，p≈3 非微扰标度 → l_q=q×l_driver 拓扑荷传递）；完整量子模拟=单原子偶极加速度+宏观远场传播（无限薄靶 5 Torr，二维横向相位匹配），时空 THL 场（σ_x=σ_y=1 mm、σ_t=52 fs、1.6×10¹⁴ W/cm²）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | ~790 nm、~50 fs FWHM、1 kHz（Wyvern HE）；脉冲能量 300–500 µJ；STOV l=1（SPP 16 步，单程 l=0.5 @790 nm） | §实验装置 |
+| HHG/探测 | Xenon 喷嘴（峰压 5 Torr）；球面镜 f=25 cm；两片 200 nm Al；远场 >2 m 成像光谱仪 + EUV CCD（Andor Newton 940） | §实验装置 |
+| 模拟参数 | 驱动 800 nm/52 fs FWHM（64-cycle sin²）/1.6×10¹⁴ W/cm²；σ_x=σ_y=1 mm；f=25 cm | §理论模型 |
+
+**适用边界**：无限薄靶近似（纵向相位匹配动力学缺失）；二维横向传播（全三维成本高）；p≈3 标度为近似（强度依赖可选）。
+**代表作**：本文（arXiv:2412.01716）；器件：Holoor SPP 16 步；探测：Hettrick 成像光谱仪
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[RABBITT]]
 - [[相位匹配]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

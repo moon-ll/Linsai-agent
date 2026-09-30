@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2502_01463-quantum-geometric-origin-of-strain-induced-ferroelectric-pha"
 type: "papers"
 created: "2026-09-25T17:57:01Z"
-updated: "2026-09-26T04:58:34Z"
+updated: "2026-09-28T04:58:39Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "相位匹配"]
+related: ["key-transient-quantum-phase-optical-20260726", "交变磁体", "密度泛函微扰理论", "强场超快", "拓扑绝缘体", "相位匹配", "莫尔超晶格"]
 source_raw: "2025-2502.01463-quantum-geometric-origin-of-strain-induced-ferroelectric-pha.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 量子几何起源的应变诱导铁电相变——EPC Berry 曲率如何驱动声子软化
@@ -102,7 +98,9 @@ digest_level: "fulltext"
 
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
+- [[密度泛函微扰理论]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2402_14321-non-relativistic-spin-splitting-in-compensated-magnets-that"
 type: "papers"
 created: "2026-08-29T04:51:14Z"
-updated: "2026-09-26T04:58:08Z"
+updated: "2026-09-28T04:58:17Z"
 tags: []
-related: ["2402.14321", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
+related: ["2402.14321", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2402.14321-non-relativistic-spin-splitting-in-compensated-magnets-that.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:57Z"
 merged_from: ["wiki/papers/2402.14321.md"]
-
-
 ---
 
 • # Non-relativistic spin splitting in compensated magnets that are not altermagnets
@@ -141,6 +137,24 @@ merged_from: ["wiki/papers/2402.14321.md"]
 
 来源：arXiv:2402.14321v1, Phys. Rev. Lett. 133, 216701 (2024)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：无 SOC 磁空间群分类 + DFT-SCAN 验证（补偿磁体非相对论自旋劈裂的 MnXN₂ 体系）
+
+**原理**：引入'无 SOC 的磁空间群'（MSG without SOC）框架：非相对论极限下分析 ΘI 与 UT 对称性同时破缺推导 NRSS 出现条件，区分 type III MSG（子格由旋转连接=交错磁体）与 type I MSG（子格无旋转连接=非交错的 NRSS）；DFT-SCAN 泛函计算 MnSiN₂（G 型共线 AFM，Rietveld 精修中子散射结构，磁矩沿 c 轴）与阳离子有序变体 Mn₂SiSnN₄（Si/Sn 离子半径差降对称，wurtzite-kesterite vs stannite 比较，声子色散确认 kesterite 相能量更低且动力学稳定，预期 MSG type I）的非相对论/相对论能带验证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系 | MnXN₂（X=Si, Ge, Sn）；重点 MnSiN₂ 与有序 Mn₂SiSnN₄（wurtzite-kesterite 相） | §计算材料 |
+| 泛函 | DFT-SCAN（非相对论+相对论能带） | §第一性原理 |
+
+**适用边界**：计算细节在补充材料（正文未给截断/k 网格）；SCAN 泛函对氮化物关联处理的通用性依赖经验；磁结构取自中子散射精修（未独立验证交换参数）。
+**代表作**：本文（arXiv:2402.14321）；工具链：VASP + SCAN
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -148,4 +162,5 @@ merged_from: ["wiki/papers/2402.14321.md"]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

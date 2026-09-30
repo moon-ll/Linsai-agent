@@ -1,18 +1,16 @@
 ---
-
 title: "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop"
 type: "papers"
 created: "2026-09-27T00:32:08Z"
-updated: "2026-09-27T04:58:11Z"
+updated: "2026-09-28T04:58:35Z"
 tags: []
-related: ["pump-probe", "强场超快", "量子几何反演", "高次谐波产生"]
+related: ["pump-probe", "强场超快", "自由电子激光", "量子几何反演", "高次谐波产生"]
 source_raw: "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -66,11 +64,23 @@ digest_level: "abstract"
   - 原始材料：2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop.md
   - 蒸馏时间：2026-09-27T00:31:33Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：全阿秒泵浦-探测光谱的紧凑实现（单驱动源双色 XUV 泵浦-探测）
+
+**原理**：以 Ti: Sapphire 激光系统为单一驱动源，经 HHG 生成双色 XUV 脉冲分别充当泵浦与探测臂——把传统需要大型分束与对准系统的全阿秒泵浦-探测方案压缩到一台激光器 + 紧凑 HHG 光源规模，降低全阿秒时间分辨实验的装置门槛。
+
+**适用边界**：页面为摘要级题录（76 行，PMC 记录），双色 XUV 的能量选择、通量与时间零点稳定性细节未给出。
+**代表作**：本文（PMC10881040）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[pump-probe]]
 - [[强场超快]]
+- [[自由电子激光]]
 - [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

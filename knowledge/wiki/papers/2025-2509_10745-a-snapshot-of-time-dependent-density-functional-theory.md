@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_10745-a-snapshot-of-time-dependent-density-functional-theory"
 type: "papers"
 created: "2026-09-27T01:57:59Z"
-updated: "2026-09-27T04:58:25Z"
+updated: "2026-09-28T04:59:02Z"
 tags: []
-related: ["交变磁体"]
+related: ["交变磁体", "强关联体系", "量子度规"]
 source_raw: "2025-2509.10745-a-snapshot-of-time-dependent-density-functional-theory.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # TDDFT 领域快照综述：Runge-Gross 四十年后的现状、挑战与热点（Ullrich 2025）
@@ -111,8 +107,21 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）——注意：输入全文在 §III A 中部（钠/双等离激元处）被截断，后续章节（凝聚态应用、电声耦合、自旋动力学、QED 等）未覆盖，已在上文"潜在研究方向"中如实标注。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TDDFT 基础的快照式理论综述（Runge-Gross 可表示性、绝热失效 Hubbard 三聚体基准）
+
+**原理**：综述梳理 TDDFT 理论与计算框架：Runge-Gross 定理（v(r,t)↔n(r,t) 一一对应，TDKS 自洽传播）；关键基础问题——原始证明要求密度在 t₀ 解析，但原子/分子/固体密度在核位置有 cusp 非解析（2000 年代后期'冲击性'发现）；van Leeuwen 密度运动方程解决非相互作用 v-可表示性；后续定点证明放宽条件（允许有限尺寸核圆滑库仑势，点电荷仍排除）；TDDFT 不基于变分最小原理（只用定常作用量）、是初值传播问题（时间步进须处理哈密顿量对含时密度的自洽依赖）；绝热近似失效以 Hubbard 三聚体为基准算例。
+
+**适用边界**：综述性梳理（无原创计算）；定点证明仍排除点电荷库仑势。
+**代表作**：本文（arXiv:2509.10745）；基础文献：Runge & Gross 1984；van Leeuwen 1999
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
+- [[强关联体系]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

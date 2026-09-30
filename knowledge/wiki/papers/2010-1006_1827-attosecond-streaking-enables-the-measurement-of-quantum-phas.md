@@ -1,23 +1,19 @@
 ---
-
-
 title: "2010-1006_1827-attosecond-streaking-enables-the-measurement-of-quantum-phas"
 type: "papers"
 created: "2026-08-29T10:15:59Z"
-updated: "2026-09-26T04:57:53Z"
+updated: "2026-09-28T04:58:02Z"
 tags: []
-related: ["1006.1827", "FROG", "Krausz", "general-attosecond-streaking-20260822", "强场超快", "高次谐波产生"]
+related: ["1006.1827", "FROG", "Krausz", "general-attosecond-streaking-20260822", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2010-1006.1827-attosecond-streaking-enables-the-measurement-of-quantum-phas.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:15Z"
 merged_from: ["wiki/papers/1006.1827.md"]
-
-
 ---
 
 # 阿秒条纹测量技术实现量子相位测量
@@ -183,16 +179,6 @@ merged_from: ["wiki/papers/1006.1827.md"]
 
 **与本课题（general-attosecond-streaking-20260822）的关联**：本文正是“条纹重构≠光脉冲表征、而是波包表征”这一命题的奠基性文献——您课题中关注的 FROG-CRAB 多通道电离失效、偶极相位与条纹解耦等缺口问题，其理论根源都在本文确立的 χ(t)–D(p) 耦合框架中。PDF 与全文文本已存于 /tmp/attosecond_papers/1006.1827.pdf（.txt 同目录），可直接复查。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1006.1827]]
-- [[FROG]]
-- [[Krausz]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -220,3 +206,15 @@ merged_from: ["wiki/papers/1006.1827.md"]
 **适用边界**：传统中心动量近似在跃迁矩阵元有显著能量依赖（如D(p₀)=0的Cooper最小值处）完全失效，必须用χ(t)波包框架；且相位测量要求XUV谱相位已知（依赖标定原子如He的矩阵元模型），相位不连续点附近存在窄谱区偏差，Fano共振/自电离情形仅有形式论证未做数值演示。
 **代表作**：Yakovlev, Gagnon, Karpowicz & Krausz, 2010 (PRL 105, 073001)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1006.1827]]
+- [[FROG]]
+- [[Krausz]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

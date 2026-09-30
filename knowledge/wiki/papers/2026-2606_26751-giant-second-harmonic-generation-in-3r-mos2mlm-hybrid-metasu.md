@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_26751-giant-second-harmonic-generation-in-3r-mos2mlm-hybrid-metasu"
 type: "papers"
 created: "2026-09-26T13:42:31Z"
-updated: "2026-09-27T04:58:46Z"
+updated: "2026-09-28T04:59:58Z"
 tags: []
-related: ["2503.20161", "Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities", "general-mos2-20260905", "强场超快", "相位匹配"]
+related: ["2503.20161", "Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities", "general-mos2-20260905", "强场超快", "相位匹配", "莫尔超晶格"]
 source_raw: "2026-2606.26751-giant-second-harmonic-generation-in-3r-mos2mlm-hybrid-metasu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:57Z"
 merged_from: ["wiki/papers/2606.26751.md"]
-
-
 ---
 
 • # Giant Second-Harmonic Generation in 3R-MoS₂/MLM Hybrid Metasurfaces Cavities：物理信息 AI 逆向设计驱动的双共振非线性超表面
@@ -164,4 +160,25 @@ I have all I need. Now let me write the structured note.
 - [[general-mos2-20260905]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：3R-MoS₂/多层超表面双共振腔的 SHG 巨增强（NanoPhotoNet-PINL 物理信息 AI 逆向设计）
+
+**原理**：把麦克斯韦非线性电动力学嵌入 AI 训练/评估回路的逆向设计：FDTD 生成 1–5 层方形纳米柱 MLM 的线性反射谱数据集（12 维几何/材料参数），1D-CNN 自编码器（编码器 5 层 Conv1D + 64 维瓶颈缓解 one-to-many 病态 + 解码器重构 12 参数）做'目标双共振谱 → 结构'逆向映射；预测设计经 FDTD 验证线性谱后再用非线性管线计算 SHG——非线性极化 P(2ω)=ε₀χ_eff⁽²⁾E∥²(ω) 作源项解非齐次 Helmholtz 方程（忽略 pump depletion），η_SHG ∝ Q_ω²Q_2ω|Λ|²（模重叠积分标度律），用非线性 FoM 筛选并在高性能区增补训练数据闭环迭代。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数据集 | 10,080 个样本（训练 70%/验证 15%/测试 15%）；反射谱 350–900 nm、1000 谱点；介质池 Si₃N₄/ZnO/Al₂O₃/TiO₂；3R-MoS₂ 置于指定界面 | 研究方法 |
+| 网络与训练 | Conv1D 通道 1→32→64→128→256→256（kernel 9/7/5/5/3、stride 2）+ 64 维潜变量 + 解码器 12 参数；PyTorch、Adam lr=0.001、MSE、1000 epochs、batch 64 | 研究方法 |
+| 预测性能 | 训练损失饱和 ~1.2%、验证 ~5.3%；逆向设计预测效率 >99.2%（对比 MetasurfaceViT 85%/GAF-CNN-LSTM 95%）；比 FDTD 快约 5×10⁴ 倍（四个量级以上） | 主要发现与核心结论 / 阅读笔记 |
+| 单共振设计 | 390 nm 目标 Q≈123（Al₂O₃–Si₃N₄–ZnO FP 腔）；500 nm Q≈106；700/800 nm（含 3R-MoS₂）Q≈32/45；SHG 增强相对薄膜基线：紫外最高 123×、可见约 111× | 主要发现与核心结论 |
+| 双共振设计（700–810 nm） | 700 nm：Q_ω=53/Q_2ω=5、EF=265×；716 nm：6030×；745 nm：4860×；780 nm：8103×（最高，两个垂直耦合 FP 腔分别调谐 pump 与 SH）；810 nm：5320×；SH 光子计数从裸膜 ~10⁵ 提至 ~10⁹ | 主要发现与核心结论 / 阅读笔记 |
+
+**适用边界**：全文仿真口径（无实验实现；制备形貌偏差、3R-MoS₂ 层数不均、界面质量影响未知）；SHG 忽略 pump depletion（小信号近似，强转换/三阶过程未检验）；标量 χ_eff⁽²⁾ 近似（3R-MoS₂ 完整张量/晶体取向/激子色散依赖未建模）；非线性指标仅用于筛选与数据增强（损失未直接回传——可微 FDTD/伴随法是改进方向）；短波长 3R-MoS₂ 吸收增强与高 Q 的权衡未解决；元数据不完整（单作者、无 DOI）。
+**代表作**：Abdelraouf（A*STAR，arXiv:2606.26751，2026-06-25）。3R 相堆叠工程破反演 → 体效应 χ⁽²⁾；方法学可迁移至强场领域'目标光谱 ↔ 纳米结构'逆向设计（局域场增强/HHG 准相位匹配超构表面；η ∝ Q_ω²Q_qω|Λ|² 标度律对谐波模同样适用）。
+*方法卡回补 2026-09-28*

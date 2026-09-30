@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_15458-benchmarking-atomic-ionization-driven-by-strong-quantum-ligh"
 type: "papers"
 created: "2026-08-29T04:59:55Z"
-updated: "2026-09-26T04:59:16Z"
+updated: "2026-09-28T04:59:16Z"
 tags: []
-related: ["2512.15458", "general-bsv-driven-hhg-quantum-20260726", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.15458", "general-bsv-driven-hhg-quantum-20260726", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.15458-benchmarking-atomic-ionization-driven-by-strong-quantum-ligh.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:12Z"
 merged_from: ["wiki/papers/2512.15458.md"]
-
-
 ---
 
 • # Benchmarking Atomic Ionization Driven by Strong Quantum Light
@@ -146,14 +142,6 @@ merged_from: ["wiki/papers/2512.15458.md"]
 
 *注：Semantic Scholar 引用数据查询超时，未获取引用计数；arXiv v1 为 2025-12-17 提交，尚未见期刊版本标注。全文 PDF 本地缓存：/tmp/arxiv_2512/paper.pdf*
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.15458]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -176,3 +164,13 @@ merged_from: ["wiki/papers/2512.15458.md"]
 **适用边界**：一维模型氢原子+单模光场+r=5.3（Fock 基收敛限制）；近似解取 ε_V→0 极限忽略电子对光场显式反作用；三维原子/分子、多模宽带 BSV、更高压缩参数的推广开放；针对电离（ATI/PES），对 HHG 光子数分辨谐波谱的失效程度待同样基准；固体 HHG 全量子化未开垦。
 **代表作**：Mao/Zhou 共一、He Feng 通讯（上海交大李政道所）arXiv:2512.15458；Rasputnyi et al. Nat. Phys. 20, 1960 (2024)；Heimerl et al. Nat. Phys. 21, 1899 (2025)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.15458]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

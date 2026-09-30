@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2511_16086-chiral-spin-split-magnons-in-the-metallic-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T09:51:11Z"
-updated: "2026-09-26T04:59:12Z"
+updated: "2026-09-28T04:59:13Z"
 tags: []
-related: ["2511.16086", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "强场超快"]
+related: ["2511.16086", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2511.16086-chiral-spin-split-magnons-in-the-metallic-altermagnet-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2511.16086"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:08Z"
 merged_from: ["wiki/papers/2511.16086.md"]
-
-
-
 ---
 
 • # Chiral Spin-Split Magnons in the Metallic Altermagnet CrSb
@@ -203,4 +197,22 @@ merged_from: ["wiki/papers/2511.16086.md"]
 - [[pump-probe]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：金属交变磁体 CrSb 手性自旋劈裂磁振子的中子谱学定案（CVT 双形貌单晶 + 极化中子 + INS 5 g 联合）
+
+**原理**：双形貌 CVT 单晶（CrCl₃ 输运→针状适合输运；I₂→块状片状适合衍射）；表征：ρ(T) 金属性行为 RRR=6；χ(T) 尖峰定 T_N=733(4) K；ORNL HB-1 极化三轴（SF/NSF 区分，P_x/y/z 六截面）+ Q=(111) 摇摆扫描临界指数 β=0.33(5) 合 3D-Ising 普适类（区别平均场 0.5）；INS（ORNL SEQUOIA 飞行时间，~45 块共取向单晶共 5 g）：E_i=50 meV 探磁子能隙 + 750 meV 探全 BZ 色散——金属交变磁体 CrSb 手性自旋劈裂磁振子的中子谱学定案（与 MBPT 理论对照）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 基本量 | T_N=733(4) K；RRR=6；β=0.33(5)（3D-Ising） | §输运与磁性表征/极化中子衍射 |
+| INS | SEQUOIA；~45 单晶 5 g；E_i=50 meV（能隙）/750 meV（全 BZ） | §非弹性中子散射 |
+
+**适用边界**：页面提取限方法节（磁振子色散/手性数值在结果）；5 g 联合样品的对准系统误差；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2511.16086）；装置：ORNL HB-1 + SEQUOIA
+*方法卡回补 2026-09-28*

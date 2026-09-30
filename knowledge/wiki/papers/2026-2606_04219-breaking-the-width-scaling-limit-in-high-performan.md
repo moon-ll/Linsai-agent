@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_04219-breaking-the-width-scaling-limit-in-high-performan"
 type: "papers"
 created: "2026-08-29T14:14:28Z"
-updated: "2026-09-26T05:00:02Z"
+updated: "2026-09-28T04:59:53Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "拓扑边缘态", "莫尔超晶格"]
 source_raw: "2026-2606.04219-breaking-the-width-scaling-limit-in-high-performan.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Breaking the width-scaling limit in high-performance atomically thin 2D nanoribbon transistors
@@ -63,4 +59,26 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：原子级薄 MoS₂ 纳米带晶体管宽度反常缩放与边缘静电增强（同一论文的另一蒸馏记录）
+
+**原理**：与 260604219 记录同源：单/双层 MoS₂ 纳米带经电子束光刻 + ICP/RIE（CHF₃/Ar 刻蚀 + Ar 侧壁保护）低损伤图案化，宽度从 80 nm 缩至 30 nm 导通电流密度单调增强（宽度缩放规律反转），机制为静电边缘增强——边缘电场增强致载流子边缘积累、边缘钝化抑制硫空位中隙态、电子平均自由程 ~5 nm 远小于带宽使边缘散射可忽略；拉曼验证刻蚀无结晶性损伤（LA(M) 缺陷模 ~227 cm⁻¹ 可忽略）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 工艺参数 | EBL 100 kV（Raith EBPG 5200）；AR-P 6200.13 1:2 苯甲醚 6000 rpm/50 nm；软烘 150 °C 60 s；剂量 240 µC/cm²；显影乙酸正戊酯 80 s；CHF₃/Ar（50/40 sccm）5 s；O₂ 去胶 10 s；丙酮浸泡 24 h + IPA 5 min；Ni 15 nm/Au 20 nm | 研究方法 |
+| 增强区数据 | 单层 30 nm vs 50 nm：~35→~110 µA/µm（+230%）；双层 30 nm vs 80 nm：~125→~300 µA/µm（+170%） | 主要发现与核心结论 |
+| 饱和与开关比 | 双层 15 nm 在 VD=2 V 饱和于 ~200 µA/µm；25 nm 最大 ~350 µA/µm、20/15 nm 约 ~300 µA/µm；双层 30 nm（VG=70 V、VD=3 V）~400 µA/µm；全部宽度 on/off ~10⁶ | 主要发现与核心结论 |
+| 表征与测量 | 拉曼 532 nm、1 mW、1800 gr/mm、光斑 ~1 µm；SEM/AFM；电学 295 K、~10⁻⁴ mbar（Keithley 2612B/2400） | 研究方法 |
+| 阈值迁移率 | 增强区迁移率随变窄上升、15–25 nm 饱和区恒定；单层阈值 50→30 nm 由略正变近零、双层由负变近零（趋势相反，疑接触诱导界面电荷转移） | 主要发现与核心结论 |
+
+**适用边界**：与本页同源的 260604219 记录互为双蒸馏页（键不同须分别入台账）；仅直流室温测量；15 nm 以下高漏压出现电流突跳/噪声（自热 + 速度饱和起效）；边缘增强机理的低温/量子输运验证与强场光学响应均未涉及。
+**代表作**：本页题录（arXiv 2606.04219，与 260604219 双记录）。对强场光学的意义：超窄纳米带边缘电场增强可作固体 HHG 的局域场放大器与边缘态非线性光学探针平台。
+*方法卡回补 2026-09-28*

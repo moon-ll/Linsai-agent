@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_05356-fermiology-and-the-candidate-chiral-superconductor"
 type: "papers"
 created: "2026-08-29T15:45:36Z"
-updated: "2026-09-26T05:00:02Z"
+updated: "2026-09-28T04:59:53Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "拓扑边缘态", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2606.05356-fermiology-and-the-candidate-chiral-superconductor.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Fermiology and the Candidate Chiral Superconductor in Rhombohedral Tetralayer Graphene
@@ -106,4 +102,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

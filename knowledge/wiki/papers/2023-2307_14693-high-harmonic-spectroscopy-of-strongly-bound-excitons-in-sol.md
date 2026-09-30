@@ -1,23 +1,19 @@
 ---
-
-
 title: "2023-2307_14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol"
 type: "papers"
 created: "2026-08-29T18:04:31Z"
-updated: "2026-09-26T04:58:04Z"
+updated: "2026-09-28T04:58:13Z"
 tags: []
-related: ["High-harmonic spectroscopy of strongly bound excitons in solids", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["High-harmonic spectroscopy of strongly bound excitons in solids", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2307.14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:54Z"
 merged_from: ["wiki/papers/2307.14693.md"]
-
-
 ---
 
 • # 强束缚激子的高次谐波光谱：基于TDHF实时模拟的泵浦-探测研究
@@ -115,15 +111,6 @@ merged_from: ["wiki/papers/2307.14693.md"]
 - 已引用位置：outcome.md §6.2 (4)、§6.8 [13]
 - 阅读日期：2026-07-31
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[High-harmonic spectroscopy of strongly bound excitons in solids]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -144,3 +131,15 @@ merged_from: ["wiki/papers/2307.14693.md"]
 **适用边界**：一维氢链理想模型（2D TMD/莫尔/层间激子/暗激子/moiré 激子推广未做）；强束缚激子限定（连续激子/载流子动态屏蔽/激子-激子相互作用未含）；TDHF 无电声散射与退相位（实际谱线宽化会改边带对比度）；TDHF 忽略双电子激发（NEGF/杂化泛函更准但成本高）；N_ex^0.92 为经验标度（跨材料/波长的反演模型未建）；拓扑签名与量子几何耦合为展望。
 **代表作**：arXiv:2307.14693；关联课题 general-bsv-driven-hhg-quantum-20260726（'关联体系→HHG 谱→反演'方法学先例，outcome.md §6.2(4) 引用）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[High-harmonic spectroscopy of strongly bound excitons in solids]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

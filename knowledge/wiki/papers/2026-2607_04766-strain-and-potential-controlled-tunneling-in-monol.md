@@ -1,22 +1,16 @@
 ---
-
-
 title: "单层 MoS₂ 中应变与静电势协同调控的隧穿输运：精读笔记"
 type: "papers"
 created: "2026-08-15T21:30:29Z"
-updated: "2026-09-26T05:00:13Z"
+updated: "2026-09-28T05:00:01Z"
 tags: ["能谷电子学", "MoS₂", "应变工程", "隧穿输运", "自旋极化", "双重调控"]
-related: ["Floquet工程", "general-quantum-geometry-inversion-20260726", "强场超快", "法布里-珀罗干涉", "相干声子", "能谷极化", "自旋轨道耦合", "量子几何反演"]
+related: ["Floquet工程", "general-quantum-geometry-inversion-20260726", "强场超快", "法布里-珀罗干涉", "相干声子", "能谷极化", "自旋轨道耦合", "量子几何反演", "量子度规", "隧穿时间"]
 source_raw: "2026-2607.04766-strain-and-potential-controlled-tunneling-in-monol.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 单层 MoS₂ 中应变与静电势协同调控的隧穿输运（arXiv:2607.04766）
@@ -61,18 +55,6 @@ review_status: "pending"
 - **模型保真度**：大质量 Dirac 模型忽略三角翘曲、导带 SOC 劈裂（MoS₂ 中仅 ~meV 量级）与谷间散射（声子、缺陷）。预言的自旋极化幅度依赖 SOC 细节，导带通道下可能远小于文中图像；F-P 共振对相位相干性敏感，有限温度与边缘粗糙度会抹掉多少？
 -
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet工程]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-- [[法布里-珀罗干涉]]
-- [[相干声子]]
-- [[能谷极化]]
-- [[自旋轨道耦合]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +78,18 @@ review_status: "pending"
 **适用边界**：适用：MoS₂/WSe₂ 等单层 TMD 谷电子学隧穿；不适用：双层或多层 TMD（几何自由度不同）。
 **代表作**：作者 2026 (arXiv:2607.04766) — 首次同时处理应变+外标量势联合效应，给出可实验直接验证的三条预言。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet工程]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[法布里-珀罗干涉]]
+- [[相干声子]]
+- [[能谷极化]]
+- [[自旋轨道耦合]]
+- [[量子几何反演]]
+- [[量子度规]]
+- [[隧穿时间]]
+<!-- /linsai-wikilinks -->

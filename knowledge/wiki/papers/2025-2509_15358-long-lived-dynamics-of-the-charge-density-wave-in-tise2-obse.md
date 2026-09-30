@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_15358-long-lived-dynamics-of-the-charge-density-wave-in-tise2-obse"
 type: "papers"
 created: "2026-09-26T22:27:16Z"
-updated: "2026-09-27T04:58:26Z"
+updated: "2026-09-28T04:59:04Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "电荷密度波"]
 source_raw: "2025-2509.15358-long-lived-dynamics-of-the-charge-density-wave-in-tise2-obse.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # TiSe₂ 中电荷密度波长寿命动力学的时间分辨中子衍射研究
@@ -130,8 +126,20 @@ digest_level: "fulltext"
 
   > 备注：frontmatter 元数据中作者列表（M. K. Keldysh 等）与全文实际署名（K. Dharmasiri, S. S. Philip, D. Louca 等）不一致，元数据保持原样并在此标注，未作填充或改写。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TiSe₂ CDW 长寿命动力学的脉冲激光+事件分箱中子衍射（超晶格峰/Bragg 峰双通道分离）
+
+**原理**：脉冲激光快速驱过 CDW 相边界 + 弹性中子散射实时追踪：超晶格峰 [(−3/2,−3/2,3/2)] 反映 PLD 长程序、母晶格 Bragg 峰 [(−2,−2,0)] 经 Debye-Waller 效应标定实际温度——两峰之差分离'有序动力学'与'热动力学'通道；秒级分辨下局部热平衡，单温扩散模型描述（电声平衡远快于分辨）。
+
+**适用边界**：页面提取限方法卡开头（装置配置参数表截断）；秒级分辨限慢通道动力学（快过程不可见）；单温模型假设。
+**代表作**：本文（arXiv:2509.15358）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2507_06805-wireless-energy-transfer-beamforming-optimization-"
 type: "papers"
 created: "2026-09-26T04:53:19Z"
-updated: "2026-09-26T04:59:29Z"
+updated: "2026-09-28T04:59:25Z"
 tags: []
-related: ["强场超快"]
+related: ["光波电子学", "强场超快"]
 source_raw: "2026-2507.06805-wireless-energy-transfer-beamforming-optimization-.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Wireless Energy Transfer Beamforming Optimization for Intelligent Transmitting Surface（ITS 辅助功率信标的波束成形优化）
@@ -94,5 +90,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[光波电子学]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

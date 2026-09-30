@@ -1,21 +1,17 @@
 ---
-
-
 title: "2019-1906_10224-high-harmonic-generation-from-spin-polarised-defects-in-soli"
 type: "papers"
 created: "2026-08-29T14:36:49Z"
-updated: "2026-09-26T04:57:56Z"
+updated: "2026-09-28T04:58:06Z"
 tags: []
-related: ["Corkum", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2019-1906.10224-high-harmonic-generation-from-spin-polarised-defects-in-soli.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # High-Harmonic Generation from Spin-Polarised Defects in Solids
@@ -145,14 +141,6 @@ V_N（single donor，带 +1 µ_B 磁矩）：
 - 蒸馏自全文（deep-read）
 - Mrudul M. S., Nicolas Tancogne-Dejean, Angel Rubio, Gopal Dixit. "High-Harmonic generation from spin-polarised defects in solids." *npj Computational Materials* 5, 180112 (2019). arXiv:1906.10224v3
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -174,3 +162,13 @@ V_N（single donor，带 +1 µ_B 磁矩）：
 **适用边界**：纯理论（实验验证缺失）；仅单空位（双空位/掺杂/间隙原子未做）；仅面外偏振单一取向；脉宽/波长/椭圆度依赖未系统扫描；缺陷增加能量吸收导致损伤阈值降低未量化；稀磁杂质正负磁矩对消使自旋分辨探测在真实样品不可行（作者自评）；TDDFT 用绝热 PBE（激子/非绝热效应缺失）；结果基于 h-BN，外推到其它二维材料需重新验证。
 **代表作**：Mrudul, Tancogne-Dejean, Rubio, Dixit, npj Comput. Mater. 5, 180112 (2019)；Ghimire 2011（固体 HHG 开山）；Huang/Tancogne-Dejean 掺杂 HHG 前作
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

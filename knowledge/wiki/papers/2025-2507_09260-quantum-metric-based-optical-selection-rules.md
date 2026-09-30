@@ -1,20 +1,16 @@
 ---
-
 title: "量子度规光学选择定则（Quantum metric-based optical selection rules）"
 type: "papers"
 created: "2026-09-02T10:50:32Z"
-updated: "2026-09-26T04:58:52Z"
+updated: "2026-09-28T04:58:55Z"
 tags: ["量子度规", "光学选择定则", "能谷对比", "贝里曲率", "强场光学", "deepxiv"]
-related: ["Berry curvature", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "oscillator strength", "pump-probe", "quantum metric", "valley-selective excitation", "固体高次谐波", "固体高次谐波产生", "强场超快", "能谷电子学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry curvature", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "oscillator strength", "pump-probe", "quantum metric", "valley-selective excitation", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "能谷电子学", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.09260-quantum-metric-based-optical-selection-rules.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 量子度规光学选择定则
@@ -73,8 +69,10 @@ review_status: "pending"
 - [[valley-selective excitation]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[能谷电子学]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

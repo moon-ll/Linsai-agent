@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_31358-ultrafast-magnetization-induced-by-linearly-polari"
 type: "papers"
 created: "2026-08-29T17:20:55Z"
-updated: "2026-09-26T05:00:09Z"
+updated: "2026-09-28T04:59:59Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["MnPS3", "Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors", "交变磁体"]
+related: ["MnPS3", "Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors", "交变磁体", "光波电子学", "强关联体系", "量子度规"]
 source_raw: "2026-2606.31358-ultrafast-magnetization-induced-by-linearly-polari.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:49Z"
 merged_from: ["wiki/papers/2606.31358.md"]
-
-
 ---
 
 • # Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors
@@ -140,4 +136,28 @@ Gap: 线偏振飞秒脉冲在非磁性半导体中诱导超快磁化此前被认
 - [[MnPS3]]
 - [[Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors]]
 - [[交变磁体]]
+- [[光波电子学]]
+- [[强关联体系]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非磁性半导体线偏光诱导超快磁化的高通量 cDFT 筛选与 motif 分类（Stoner 类交换不稳定机制）
+
+**原理**：约束 DFT（cDFT）高通量筛选光致交换不稳定：把电子从价带移除注入导带、固定光激发载流子密度重新自洽，允许自旋极化自发出现（不含 SOC，聚焦交换驱动 Stoner 类机制——光激发重布带边载流子使交换劈裂能量有利）；用配位 motif 分类学建立因果链'配位几何 → 晶体场分裂 → 带边 d 流形 → 磁响应类型'（八面体/四面体/平面/锥形/线性五类）；带隙分层修正（MBJ 优先 → HSE06 → ML 预测）获得修正带隙与光学可达窗口。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 筛选漏斗 | MC3D 数据库（PBEsol 重弛豫无机晶体）；过渡金属化合物、初基晶胞 ≤14 原子、非磁性基态、PBEsol 带隙 0.1–3 eV → 约 1700 种；光激发态判据 |磁矩| > 0.5 μB/光激发电子 → 约 440 个候选 | 研究方法 / 深度解析·主要发现 |
+| 光激发模型 | 固定载流子密度 0.2 electrons/unit cell；SOC 排除在外 | 研究方法 |
+| 实验窗口 | 修正带隙 1.5–3.5 eV 且每光激发电子磁矩 >1 μB → 约 280 种兼具光学可达性与显著交换响应 | 主要发现与核心结论 |
+| 磁矩分布 | 双主峰：约 2 μB/e⁻（氟化物 ABF₆/ABF₄/A₂BF₆ 为主）与约 1.2 μB/e⁻（尖晶石/铜铁矿/贵金属氧化物） | 主要发现与核心结论 |
+| 代表候选 | 高磁矩：VOPO₄（P4/n）、CaV₂O₆、MgV₂O₆（均 >2 μB/e⁻）；功能材料：NaNbO₃、Cs₂TiCl₆、CuAlO₂、Tl₃VSe₄（1.3–1.9 μB/e⁻）；个案 CrO₃（d⁰ AFM）、CuAlO₂（d¹⁰ FM 1.2 μB）、Cs₂PdF₆（低自旋 d⁶ FM 近 2 μB） | 主要发现与核心结论 |
+| 元素趋势 | 氟化物平均磁矩最高（近 2 μB/e⁻）；周期数越低（N/O/F）磁矩越大；Pd/Pt/Au 出现频率最高；3d→4d→5d 平均磁矩递减 | 主要发现与核心结论 |
+
+**适用边界**：cDFT 准平衡占据近似（脉冲形状、载流子弛豫、电子-声子/电子-电子散射与退相干未含，开关速度与磁化寿命需 rt-TDDFT）；共线自旋近似（非共线/拓扑自旋织构未及）；固定 0.2 e/原胞单值（泵浦强度/光子能量阈值行为未扫）；撤光后的关闭与可逆性是器件化真正瓶颈；全部为理论预测、实验检测从未实现。
+**代表作**：arXiv 2606.31358（Marzari/Calandra 组方向，hermes 深度分析导入）。核心结论：线偏光致磁化在非磁性半导体中'极其普遍'（440/1700），非孤立个案——'大带边态密度 + 弱色散带 + 强交换'为设计准则，不需强 SOC 或螺旋度。
+*方法卡回补 2026-09-28*

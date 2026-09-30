@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2502_17958-stacking-strain-engineering-induced-altermagnetism-multipiez"
 type: "papers"
 created: "2026-09-26T15:06:05Z"
-updated: "2026-09-27T04:58:16Z"
+updated: "2026-09-28T04:58:41Z"
 tags: []
-related: ["MnPS3", "交变磁体"]
+related: ["MnPS3", "交变磁体", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2502.17958-stacking-strain-engineering-induced-altermagnetism-multipiez.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Stacking, Strain-Engineering Induced Altermagnetism, Multipiezo Effect, and Topological State in Two-Dimensional Materials
@@ -78,9 +74,29 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：堆叠应变工程诱导交变磁多压电性的第一性原理计算（Janus V₂SeTeO 双层堆叠 + MLWF/WannierTools 拓扑链）
+
+**原理**：Janus V₂SeTeO 单层（P4mm/C₄v 三明治结构）三种双层堆叠：Se-Te 界面（破缺 P 与 Mz → 诱导交变磁性）vs Se-Se/Te-Te 界面（保持 P 与 Mz）；DFT（VASP PBE，600 eV，21×21×1，GGA+U U=4.0 eV V-3d，零阻尼 DFT-D3）+ MLWF 有效紧束缚 + Wannier90/WannierTools 算节面/Weyl 点/边缘态；对称性分析 Ut/PTt/MzUt/MzPTt 对自旋劈裂的约束、对角镜面 MΦ 保护谷简并；单轴（a 向）与双轴应变 −3% 压缩到 +5% 拉伸扫描多压电（multipiezoelectric）响应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | 截断 600 eV；k 网格 21×21×1 Γ 中心；真空 30 Å；U(V-3d)=4.0 eV；DFT-D3 零阻尼 | §计算方法 |
+| 应变范围 | 约 −3%（压缩）到 +5%（拉伸）；单轴沿 a + 双轴 | §应变量 |
+
+**适用边界**：页面提取限计算设置（多压电系数数值在结果节）；能量/力收敛判据按原文写法（−0.005 eV/Å 与 10⁻⁸ eV，数值/单位对应关系以原文为准）；D3 零阻尼为特定 vdW 选择。
+**代表作**：本文（arXiv:2502.17958）；工具链：VASP + Wannier90 + WannierTools
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[MnPS3]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

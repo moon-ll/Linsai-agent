@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2407_05937-generation-and-characterization-of-isolated-attosecond-pulse"
 type: "papers"
 created: "2026-09-27T03:22:39Z"
-updated: "2026-09-27T12:17:47Z"
+updated: "2026-09-28T04:58:24Z"
 tags: []
-related: ["2312.14174", "2403.13650", "2410.10189", "2503.09459", "general-attosecond-streaking-20260822", "强场超快"]
+related: ["2312.14174", "2403.13650", "2410.10189", "2503.09459", "Generation and characterization of isolated attosecond pulses at the carbon K-edge", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2024-2407.05937-generation-and-characterization-of-isolated-attosecond-pulse.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:47Z"
 merged_from: ["wiki/papers/2407.05937.md"]
-
-
 ---
 
 • 无法执行本次蒸馏——**论文全文与元数据严重不匹配，按 skill 纪律（数值忠实、禁止虚构、无法核实的信息保持原样并标注）我不能产出笔记**。
@@ -97,6 +93,7 @@ merged_from: ["wiki/papers/2407.05937.md"]
 - [[2403.13650]]
 - [[2410.10189]]
 - [[2503.09459]]
+- [[Generation and characterization of isolated attosecond pulses at the carbon K-edge]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

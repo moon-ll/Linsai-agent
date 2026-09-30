@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_19897-thz-driven-floquet-spin-valve-modulator"
 type: "papers"
 created: "2026-09-26T11:57:18Z"
-updated: "2026-09-27T04:58:47Z"
+updated: "2026-09-28T05:00:07Z"
 tags: []
-related: ["MnPS3", "THz-Driven Floquet Spin Valve-Modulator", "general-berry-mnps3-rashba-20260816", "强场超快", "拓扑绝缘体"]
+related: ["MnPS3", "THz-Driven Floquet Spin Valve-Modulator", "general-berry-mnps3-rashba-20260816", "强关联体系", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2607.19897-thz-driven-floquet-spin-valve-modulator.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2607.19897.md"]
-
-
 ---
 
 • # THz-Driven Floquet Spin Valve-Modulator：THz 驱动 Rashba 量子环中的 Floquet 自旋阀调制器
@@ -168,6 +164,25 @@ merged_from: ["wiki/papers/2607.19897.md"]
 - [[MnPS3]]
 - [[THz-Driven Floquet Spin Valve-Modulator]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：THz 驱动 Floquet 自旋阀调制器（Rashba 量子环的 ponderomotive 势 + 非对称 Vernier 干涉，含争议记录）
+
+**原理**：InGaAs 量子环（R = 200 nm）中非共振 THz 场经 Göppert-Mayer 长度规范变换（m* 严格不变、避免速度规范质量重整化赝象）+ Floquet-Magnus 二阶高频展开得到 ponderomotive 势 K(φ) = (e²E0²/8m*ω²)sin²φ（空间平均 K = e²E0²/16m*ω²）；场缀饰波矢 k = (λCn − sA)/2（A = √(1+Q²) 拓扑+Rashba、Cn 运动学+光场刹车）；非对称 3:1 路径比（上臂 3πR/2、下臂 πR/2）构成介观 Vernier 耦合 Fabry-Pérot 腔——两臂几何路径差 2π 而自旋-1/2 转 2π 产生相对负号（静止态破坏性干涉的拓扑机制）；线性动态相位在输出端严格相消，开关功能完全由 K ∝ E0² 驱动；S 矩阵 + Jacobi-Anger 展开分解 Floquet 边带（n=0 弹性通道主导费米面输运、n≠0 边带为耗散底）。宣称功能：零静磁场、无静电门的 Datta-Das 自旋晶体管无接触电磁类比（ℱ = 120 有效 finesse，Ic ≈ 71.5 W/cm² 处 J0²(zc)=0 光学快门关断）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件参数 | In0.53Ga0.47As 量子阱（InP 衬底）；R = 200 nm（周长 2πR ≈ 1.25 µm）；m* = 0.045 me；αR = 14.195 meV·nm（最佳工作点 A = 3.5）；W ~ 20 nm；T = 100 mK（kBT ≈ 0.0086 meV） | 研究方法·参数与 1D 近似合理性 |
+| 驱动参数 | ħω = 6 meV（~1.45 THz）；EF = 1.14 meV ≈ 57ħω0；ħω0 ≈ 0.02 meV（ω/ω0 超内部轨道频率 300 倍以上）；横向子带劈裂 ΔErad ≈ 20.89 meV（冻结子带泄漏）；相干长度数 µm ≫ 周长（严格弹道） | 研究方法·参数 / 主要发现 |
+| 宣称指标 | 有效 finesse ℱ = 120；THz 强度 0 → ~70 W/cm² 使输出自旋极化 P 从 +0.96 扫到 ~−1；Ic ≈ 71.5 W/cm² 临界关断；天线场增强 f ≈ 5.8（Leff ≈ 2.3 µm）后功率落在 65–75 W/cm² 脉冲 THz 源可达范围 | 主要发现与核心结论（作者声明） |
+
+**适用边界**：重要争议（pith.science 同行评述 2026-08-01，须如实记录）：① Eq. (77) 与 Eq. (B5) 互斥（Δθn 是否强度依赖——两式无法同时成立）；② Eq. (B5) 数值自洽性（A=3.5 处直接求值 Δθ(0) ≈ −0.75 rad 而非 −7π，静态极化应为 P ≈ −0.73 与'基线 +0.96'不符）；③ Δθ 两种定义（复相位差 vs 臂间相位差之差）被混淆；④ 量级问题（I 0→71.5 W/cm² 时 Δθ(I) 仅变 ~0.2 rad，不足以把 P 从 +0.96 反转到 −1）；Sec. V 的 SNR 数值在截断文本中缺失；强场区（K→EF）Bragg 反射/Floquet 带开启未探；D'yakonov-Perel' 自旋弛豫与渡越时间竞争未量化；ℱ = 120 对无序/制备误差的敏感性未解。
+**代表作**：Nazmitdinov（JINR，arXiv:2607.19897）。可复用概念（与争议区分引用）：ponderomotive 势 K = e²E0²/16m*ω² 与 HHG 电子缀饰态物理同源；'快驱动折叠为静止有效势'的论证语言；拓扑/运动学/动力学三因子分解（Eq. 20）是几何相位 × Floquet 调制的理论模板。
+*方法卡回补 2026-09-28*

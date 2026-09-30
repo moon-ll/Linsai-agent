@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260809054-altermagnetism-induced-spin-resolved-electron"
 type: "papers"
 created: "2026-08-29T13:13:23Z"
-updated: "2026-09-26T05:00:22Z"
+updated: "2026-09-28T05:00:10Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "光致反常霍尔效应", "强场超快", "量子度规"]
 source_raw: "2026-260809054-altermagnetism-induced-spin-resolved-electron.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 • # Altermagnetism-Induced Spin-resolved electronic structure in Janus FeX₀.₅Y₀.₅ Monolayers (X, Y = S, Se, Te)
@@ -95,5 +93,26 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[光致反常霍尔效应]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Janus FeX₀.₅Y₀.₅ 单层的交变磁性 + 拓扑 + 近室温 T_N 设计（DFT+U + WCC Z₂ + 应变调谷极化）
+
+**原理**：在铁基超导母体 FeSe/FeS/FeTe 中通过 Janus 化（上下表面不同硫族原子 X₀.₅Y₀.₅）引入子格不对称：破缺空间反演使自旋空间对称性从 PT 降为 C₄T，两磁子格局域环境各向异性诱导交变磁性——微观来源为 x/y 方向次近邻 Fe 经 Se/Te pz 轨道中介的超交换不同（t₂ₐ ≠ t₂ᵦ）；DFT 能带全 BZ 自旋劈裂（主要来自 Fe dz² 轨道）；拓扑：SOC 开隙 38–51 meV，Wannier 电荷中心确认非平庸 Z₂ = 1 量子自旋霍尔绝缘体（纳米带稳健边界态）；面内单轴应变（−2% 至 2%）把谷极化隙 ΔV 在 −40 至 25 meV 连续可调，门控移动费米面截取单谷可得非零谷极化反常霍尔电导（无需外磁场）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | GGA+U（U = 1.0 eV）；Bader 电荷分析；MLWF Wannier 电荷中心定 Z₂；声子谱 + 300 K 3×3 超胞 AIMD 10 ps（10000 步）稳定性验证 | 研究方法·拓扑分析 / 稳定性验证 |
+| Janus 结构参数 | 层间电荷转移：FeSe₀.₅Te₀.₅ 0.19 e/超胞、FeS₀.₅Se₀.₅ 0.5 e、FeS₀.₅Te₀.₅ 0.3 e；偶极矩 0.21/0.19/0.15 eÅ；静电势差 0.26/0.27/0.59 eV；晶格常数 3.85/3.72/3.79 Å | 主要发现与核心结论·Janus 结构 |
+| 交换参数与 T_N | FeSe₀.₅Te₀.₅：J₁ = −43.17、J₂ₐ = −52.09、J₂ᵦ = −62.61 meV，T_N = 415 K；FeS₀.₅Te₀.₅：J₁ = −61.96、J₂ₐ = −35.86、J₂ᵦ = −75.14 meV，T_N = 335 K；FeS₀.₅Se₀.₅：J₁ = −86.25、J₂ₐ = −46.55、J₂ᵦ = −79.66 meV，T_N = 360 K——均高于室温（强层内超交换） | 主要发现与核心结论·高居里/奈尔温度 |
+| 谷极化与拓扑 | M 点沿 Γ−X 与 Γ−Y 显著谷间自旋劈裂（类谷自由度）；应变 −2%–2% 下 ΔV 从 −40 到 25 meV 连续可调；SOC 开隙：FeSe₀.₅Te₀.₅ 51.4 meV、FeS₀.₅Se₀.₅ 38.3 meV、FeS₀.₅Te₀.₅ 47.1 meV；Berry 曲率 X-M-Y 路径两异号峰；净霍尔电导为零（类 QSH/谷极化量子霍尔行为）；Z₂ = 1 | 主要发现与核心结论·谷极化 / 拓扑性质 |
+
+**适用边界**：纯理论预言（可控制备、交变磁序直接表征、与超导转变温度的关联需实验跟进；交变磁序与本征超导配对是否原子层尺度真正共存未确认）；GGA+U（U = 1.0 eV）未涉动态关联（Fe 基超导体的交换参数/T_N/带隙对 U 与泛函敏感）；谷极化反常霍尔电导仅定性（缺掺杂-霍尔电导定量关系与应变-掺杂相图）；强场/超快响应未触及（基态/线性响应 only）；电-声耦合与超导配对对称性因 Janus 工程的改变未计算。
+**代表作**：arXiv:2608.09054（Janus FeX₀.₅Y₀.₅ 交变磁 + 拓扑 + 高 T_N）。强场接口：38–51 meV 拓扑带隙处于中红外-THz 可及范围——强场 HHG 作全光探针读自旋-谷极化/Berry 曲率奇点/拓扑边界态光学指纹；少周期激光在飞秒尺度驱动并读取谷极化动力学。
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2506_05230-tensor-network-method-for-real-space-topology-in-quasicrysta"
 type: "papers"
 created: "2026-09-25T19:14:53Z"
-updated: "2026-09-27T04:58:20Z"
+updated: "2026-09-28T04:58:50Z"
 tags: []
-related: ["2503.04373", "Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites", "Tensor network method for real-space topology in quasicrystal Chern mosaics", "general-moire-strong-field-probe-20260726"]
+related: ["2503.04373", "Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites", "Tensor network method for real-space topology in quasicrystal Chern mosaics", "general-moire-strong-field-probe-20260726", "量子度规"]
 source_raw: "2025-2506.05230-tensor-network-method-for-real-space-topology-in-quasicrysta.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:50Z"
 merged_from: ["wiki/papers/2506.05230.md"]
-
-
 ---
 
 • # 张量网络方法计算二维准晶与超晶格莫尔体系中的实空间拓扑不变量
@@ -122,6 +118,25 @@ I have enough material. Now let me synthesize the structured note.
 **来源**：[arXiv:2506.05230v2](https://arxiv.org/abs/2506.05230) — Tensor network method for real-space topology in quasicrystal Chern mosaics
 **与课题"general-moire-strong-field-probe-20260726"的对接**：本论文不直接解决 HHG 反演问题，但提供超大尺度 moiré/准晶拓扑表征的计算工具，是研究方案章节中"如何在10⁸+ 原胞尺度处理强场模拟前置量（Berry 曲率/量子度量）"这一缺口的关键参考。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：实空间拓扑的张量网络方法（赝自旋链 MPO + Chebyshev 密度矩阵 + 淬灭位置算符 Chern marker，亿级格点）
+
+**原理**：三步路线：① 单粒子紧束缚哈密顿量（2^L 格点）重新解释为 L 赝自旋辅助链多体算符写成 MPO——常数/周期结构精确构造，调制结构用 QTCI（二进制坐标编码 + 低秩张量插值）恢复，2D 折叠为周期性断开 1D 链；② 密度矩阵经 Chebyshev 递推 T_n=2xT_{n−1}−T_{n−2} 在 MPO 层面展开，内存对数增长；③ 淬灭位置算符：X̂/Ŷ 以目标格点为中心 + 有界化 X̂≈Λsin(X̂/Λ)（Λ=10a）抑制键维度爆炸，得局部 Chern marker C(r)=4πIm⟨r|P̂X̂P̂Ŷ−P̂ŶP̂X̂|r⟩ 逐格点提取；模型：π-flux 方格子（t + it₂，C=sign(t₂)），t₂ 空间余弦调制构造 C8/C10 对称与准晶拓扑畴。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | t₂^(0)=0.2t，V₀=1/2；n=4 对应 C8、n=5 对应 C10 对称调制 | §模型体系 |
+| 调制周期 | Fig.2 约 80 原子周期（|q_i|=2π/80），拓扑畴宽约 40 原子；Fig.3 取 1080 原子周期 | §模型体系 |
+| 规模 | 对称调制 N≈1.6×10⁷ 格点；准晶 N≈10⁶（C8）与 2.68×10⁸（C10）；Λ=10a | §结果 |
+
+**适用边界**：淬灭近似在远离目标格点处失真，逐格点重算成本高；Chebyshev 截断阶与谱分辨率折中；QTCI 拟合精度依赖低秩性；方法限零温投影算符。
+**代表作**：本文（arXiv:2506.05230）；QTCI：Núñez Fernández 2022、Ritter 2024
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -129,4 +144,5 @@ I have enough material. Now let me synthesize the structured note.
 - [[Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites]]
 - [[Tensor network method for real-space topology in quasicrystal Chern mosaics]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

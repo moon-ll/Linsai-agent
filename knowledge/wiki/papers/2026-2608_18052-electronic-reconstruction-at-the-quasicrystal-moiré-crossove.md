@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_18052-electronic-reconstruction-at-the-quasicrystal-moiré-crossove"
 type: "papers"
 created: "2026-08-29T05:36:24Z"
-updated: "2026-09-26T05:00:31Z"
+updated: "2026-09-28T05:00:16Z"
 tags: []
-related: ["2608.18052", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2608.18052", "general-moire-strong-field-probe-20260726", "光致反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.18052-electronic-reconstruction-at-the-quasicrystal-moiré-crossove.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:02Z"
 merged_from: ["wiki/papers/2608.18052.md"]
-
-
 ---
 
 • # Electronic Reconstruction at the Quasicrystal-Moiré Crossover in Twisted Bilayer Graphene
@@ -179,5 +175,27 @@ merged_from: ["wiki/papers/2608.18052.md"]
 
 - [[2608.18052]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[光致反常霍尔效应]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：准晶体-莫尔 crossover 的电子重构判定（tear-and-stack TBG 29° + 磁输运 + Umklapp 散射模拟）
+
+**原理**：tear-and-stack 制备 θ = 30°/29°/27.8° 三个角度的封装双栅 TBG Hall bar（原子分辨率 TEM 靠 hBN 拾取层 access-window 解决晶格对比度衰减），低温强磁场（1.6–50 K、最高 12 T）独立调控 n_tot 与 D；实空间 Green 函数 + Slater-Koster 参数化模拟电子反射随 θ 与 E_F 的 Umklapp 特征。核心发现：29° 器件呈现准晶体-莫尔 crossover 的决定性输运特征——低温四重 Landau 退化序列升温后出现此前未报道的十二重量子霍尔序列（T=50 K 时 ν=4/16/28 仍明显）、MISO 低频峰（~2 T）证明有限层间耦合（下限 ~2 meV，温度依赖 exp(−γT²)，γ ≈ 8.3×10⁻⁴ K⁻²，可持续到 ~20 K）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Umklapp 特征能量 | θ = 30°：~0.7 eV；接近 29.4°：>~0.5 eV；θ = 29°：~0.35 eV（进入实验可及低能窗口且未完全公度——crossover 最优角度） | 主要发现与核心结论·反射谱 |
+| 输运特征 | 29° 器件 Rxx(n_tot, D) 在 B = 6 T、T = 1.6 K 呈扭曲非对称 LL 谱（电子-空穴不对称 + 反演破缺）；零位移场 SdH 频率 B_SdH ≈ 10 T（两个相同圆费米面，E_F ≈ 0.1 eV）；位移场下 ~9 T 与 ~11 T 双 SdH 频率 + ~2 T MISO 低频峰；位移场能量尺度 ΔE ~ eDd/ε_GG（d ~ 0.335 nm、ε_GG ~ 2.5） | 主要发现与核心结论·磁输运 |
+| 退化序列演化 | 30°/27.8°：两层解耦单层的八重（自旋×谷×层）LL 序列；29° 低温四重退化 → 升温十二重序列；B = 3.6 T 高填充因子处 plateau 出现在 24/36/48 e²/h | 主要发现与核心结论·Landau-level 退化的温度演化 |
+| 实验方法 | tear-and-stack 干法转移 + 双门控；TEM/SAED 结构对比；磁输运 1.6 K–50 K、最高 12 T；反射谱 Umklapp 散射实空间 Green 函数模拟 | 研究方法 |
+
+**适用边界**：四重 LL 序列无法被现有公度 TBG 纳米带计算完全解释（需准周期/近公度模型）；平带预言不能解释温度依赖异常退化（e-e 相互作用与 Umklapp 杂化的交织未解）；phason/phonon 介导耦合假说未验证；局域莫尔周期性（TEM 观察）与输运平均行为的定量关系未建立；角度参数空间集中在 29°（28–30° 连续演化未扫）。
+**代表作**：Chang, Garcia-Ruiz 等（成功大学/台大/NIMS），PRL 137, 076301 (2026)，Editors' Suggestion。强场接口：十二重对称 + Umklapp Dirac 锥副本提供多个 valley/Dirac 锥——强场驱动下可产生新 HHG 通道；~2 meV 层间耦合与强场超快脉冲电场（meV/Å 尺度）相当，少周期脉冲可直接驱动层间相干调制 LL 序列。
+*方法卡回补 2026-09-28*

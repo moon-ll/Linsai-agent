@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_12325-peak-decomposition-free-inverse-metrology-of-hyperspectral-m"
 type: "papers"
 created: "2026-09-25T18:47:32Z"
-updated: "2026-09-27T04:58:47Z"
+updated: "2026-09-29T10:58:20Z"
 tags: []
-related: ["Peak-Decomposition-Free Inverse Metrology of Hyperspectral Moiré Photoluminescence", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2607.12325", "Peak-Decomposition-Free Inverse Metrology of Hyperspectral Moiré Photoluminescence", "general-moire-strong-field-probe-20260726", "强场超快"]
 source_raw: "2026-2607.12325-peak-decomposition-free-inverse-metrology-of-hyperspectral-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:58Z"
 merged_from: ["wiki/papers/2607.12325.md"]
-
-
 ---
 
 • # Peak-Decomposition-Free Inverse Metrology of Hyperspectral Moiré Photoluminescence
@@ -159,9 +155,30 @@ I have the complete paper now. Let me organize the structured report. Note: This
 
 **应用层面的开放问题**：(i) **尚未对实验立方验证**——作者明确声明本文不涉及实验数据，建模与 inferring 在合成数据上；构造"moiré PL disorder atlas"被列为即将发表的专项研究。(ii) 描述子集可推广到 gate-、功率-、偏振分辨、valley-resolved 模式，但这些需要相应修改 forward model 并重新标定。(iii) 该策略有望扩展到其他量子材料的超光谱成像（如缺陷工程、二维磁体），被定位为"通用光学隐无序诊断策略"。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：无峰分解的超光谱 PL 反演计量学（描述符指纹 + smooth-plus-trap 生成模型 + 网格贝叶斯）
+
+**原理**：把莫尔 TMD 超光谱 PL 立方 I(x,y,E) 视为'激子无序景观的空间统计测量'而非局部谱集合：六个零峰分解描述符（积分强度 I_int、谱重心 E_cent、主导能量 E_dom、谱宽 σ_E、低/高能权重比 R_LH、主导-重心偏移 ΔE_dc）分别'滤波'同一无序景观的不同成分（E_cent 跟踪平滑无序、E_dom/R_LH/ΔE_dc 敏感于陷阱）；半方差图 + 高斯拟合提取描述符关联长度层级 ξ(E_cent) ≥ ξ(E_dom) 等构成跨 regime 稳定的诊断指纹；反演端用最小生成模型（高斯随机场 V_s + Poisson 分布高斯陷阱 V_t + 光学 PSF 卷积）在 625 点规则网格上以 n_real=4 次独立实现的摘要向量 χ² 匹配构建网格贝叶斯后验——绕开峰数先验未知的多峰拟合。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数据与描述符 | 实验尺度合成：8×8 µm²、40×40 网格（pitch 0.205 µm）、光学 FWHM 0.85 µm、90 meV 能量窗；ρ(ΔE_dc, R_LH) ≈ +0.88 跨 regime 稳健恢复（配套实验 |ρ|≈0.98） | 研究方法 / 主要发现与核心结论 |
+| 生成模型与反演 | V_eff = V_s（高斯随机场 ⟨V_sV_s⟩ = W_s²exp(−r²/2ξ_s²)）+ V_t（Poisson 吸引阱，深度 −|N(0,W_t²)|）；自由坐标 Θ = {W_s, ξ_s, W_t, n_t}；n_real = 4；625 点网格 W_s∈[4,20] meV、ξ_s∈[1,3] µm、W_t∈[4,20] meV、n_t∈[2,10] µm⁻²；7 维摘要向量含 ξ(E_cent)/ξ(E_dom)/ξ(R_LH)/ξ(ΔE_dc)、Var(E_cent)、Var(R_LH)、ρ(ΔE_dc,R_LH) | 研究方法·生成模型 / 反演 |
+| 反演能力与退化 | W_s、ξ_s 稳健恢复；W_t、n_t 单独仅部分可辨识，组合 Λ_t = W_t·n_t 更受约束（后验沿 iso-activity 脊拉伸）；blurred dense-trap regime 中 W_t²·n_t 略更守恒——明确报告为内禀可辨识性极限而非方法缺陷 | 主要发现与核心结论 |
+| 模型无关诊断与鲁棒性 | X₁ = ξ(E_cent)/ξ(E_dom) 与 X₂ = Var(E_cent) 无需生成模型即可分离四 regime；SNRp ≥ 10 与 ~3× pitch 范围内 X₁ 与 |ρ| 变化 <6%；能量窗需覆盖全 PL 带（否则 |ρ| 坍缩）；n_real 4→8 后验中位移动仅 0.2σ；产物为可复用工作流 HyperPL-Diag | 主要发现与核心结论·鲁棒性 / 产物 |
+
+**适用边界**：纯方法学论文（全部验证在合成 PL 立方上完成，无实验数据）；描述符约定敏感（R_LH 分界点取局部 E_dom 时 |ρ|=0.78–0.93、全局约定 |ρ|≲0.14——跨样品比较必须固定约定）；后验不含系统性模型失配（需 AFM/KPFM/Raman/SHG mapping 外部校验）；陷阱半径 a_t 与线形 Γ 固定非拟合；W_t·n_t 退化的精确指数 regime 依赖、无普适微观含义。
+**代表作**：Wakabayashi（NIMS，arXiv 2607.12325，HyperPL-Diag 工作流）。可移植：描述符指纹 + 生成模型反演框架可构造 HHG 谱的质心/谱宽/权重比描述符——绕过 HHG 多平台拟合痛点，为莫尔强场探针提供'从谱到无序坐标'的定量桥梁；n_real 散度噪声模型与 held-out 验证的诚实 UQ 流程值得写入分析规范。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.12325]]
 - [[Peak-Decomposition-Free Inverse Metrology of Hyperspectral Moiré Photoluminescence]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]

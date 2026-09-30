@@ -2,9 +2,9 @@
 title: "floquet-engineering"
 type: "methods"
 created: "2026-09-06T07:31:00Z"
-updated: "2026-09-27T10:22:33Z"
+updated: "2026-09-28T04:57:58Z"
 tags: ["方法学", "type/method"]
-related: ["2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula", "2502.11967", "2503.21698", "2504.00122", "2505.19894", "2506.02238", "2510.02452", "2602.20862", "2607.02717", "2607.19483", "2607.19897", "2608.11192", "2609.06480", "2609.17500", "Berry曲率", "Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）", "arpes", "交变磁体", "拓扑绝缘体"]
+related: ["2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula", "2502.11967", "2503.21698", "2504.00122", "2505.19894", "2506.02238", "2510.02452", "2602.20862", "2607.02717", "2607.19483", "2607.19897", "2608.11192", "2609.06480", "2609.17500", "Berry曲率", "Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）", "Chern数", "arpes", "交变磁体", "光致反常霍尔效应", "拓扑绝缘体"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -101,7 +101,9 @@ Floquet工程以周期性光场（以非共振高频为主，并已扩展到与�
 - [[2609.17500]]
 - [[Berry曲率]]
 - [[Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）]]
+- [[Chern数]]
 - [[arpes]]
 - [[交变磁体]]
+- [[光致反常霍尔效应]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

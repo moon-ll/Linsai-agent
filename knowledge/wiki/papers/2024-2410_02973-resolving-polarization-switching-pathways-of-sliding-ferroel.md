@@ -1,18 +1,17 @@
 ---
-
-
 title: "2024-2410_02973-resolving-polarization-switching-pathways-of-sliding-ferroel"
 type: "papers"
 created: "2026-08-29T12:03:15Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:29Z"
+tags: []
+related: ["莫尔超晶格", "贝里相位"]
 source_raw: "2024-2410.02973-resolving-polarization-switching-pathways-of-sliding-ferroel.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 光学技术解析三层3R-MoS₂多界面滑移铁电的堆叠简并度与极化翻转路径
@@ -105,8 +104,27 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：滑移铁电体极化翻转路径分辨的层分辨激子反射对比光谱（双栅 + 1.6 K + 多循环统计）
+
+**原理**：双层 hBN 封装 + 上下石墨烯栅极的双栅三层 3R-MoS₂ 器件独立调控面外电场与掺杂；1.6 K 反射对比光谱（RC）在衍射极限下测激子响应：可翻转/不可翻转器件 dRC 谱对比定初始/终态堆叠，ABC/CBA 相干态显三个层内激子峰、ABA/BAB 非相干态两个峰（峰间距+振子强度比区分）；电场依赖 dRC 揭示层内-层间激子避免交叉推断带边排列，固定电子掺杂（1.4×10¹² cm⁻²）电场扫描追踪层间电子迁移的激子极化子演化；多周期循环统计矫顽场分布与中间态出现概率——分辨极化翻转的微观路径。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 测量温度 | 1.6 K（保证激子线宽足够窄） | §低温光谱 |
+| 固定掺杂密度 | 1.4×10¹² cm⁻²（电场扫描条件） | §多场依赖 |
+
+**适用边界**：页面提取限实验方法节（激子能量/矫顽场数值在结果节）；峰-层对应依赖激子谱学解释（无独立结构表征交叉验证于本节）。
+**代表作**：本文（arXiv:2410.02973）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[莫尔超晶格]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->

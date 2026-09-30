@@ -1,24 +1,18 @@
 ---
-
-
 title: "非整数高次谐波产生——扩展关联体系中的 Fermi-Hubbard 视角"
 type: "papers"
 created: "2026-08-28T10:37:51Z"
-updated: "2026-09-26T04:58:09Z"
+updated: "2026-09-28T04:58:18Z"
 tags: ["高次谐波", "非整数谐波", "Fermi-Hubbard模型", "强关联体系", "固体HHG", "量子几何", "阿秒科学", "强场超快"]
-related: ["2403.08327", "Floquet理论", "Mott绝缘体", "general-quantum-geometry-inversion-20260726", "关联电子HHG", "动态对称性破缺", "强场超快", "能带重构", "贝里联络", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波选律"]
+related: ["2403.08327", "Floquet理论", "Mott绝缘体", "general-quantum-geometry-inversion-20260726", "关联电子HHG", "动态对称性破缺", "强关联体系", "强场超快", "能带重构", "贝里联络", "量子几何反演", "量子度规", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波选律"]
 source_raw: "2024-2403.08327-noninteger-high-harmonic-generation-from-extended-correlated.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.72
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:41:59Z"
 merged_from: ["wiki/papers/2403.08327.md"]
-
-
 ---
 
 # 非整数高次谐波产生——扩展关联体系中的 Fermi-Hubbard 视角
@@ -135,6 +129,25 @@ merged_from: ["wiki/papers/2403.08327.md"]
 
 **主要开放问题**: （1）**实验验证**：理论预测在真实关联材料（如铜氧化物、镍氧化物Mott绝缘体）中应能观测到类似的非整数谐波及其对脉冲参数的依赖关系，但目前尚无直接实验报道——这类材料的合成难度和飞秒激光损伤阈值是主要实验障碍。（2）**Floquet准能量的完整谱**：由于系统规模和低激光频率限制，本文未能对完整Floquet哈密顿量进行数值对角化获得准能量谱的完整信息；更大系统或解析近似方法（如高频展开）是未来理论方向。（3）**从一维到真实三维材料**：本工作基于一维Hubbard链，实际材料具有更复杂的能带结构和多带效应，需将分析推广至二维/三维模型。（4）**多脉冲和双色的控制策略**：文章主要研究单色平顶脉冲；多色场或相位调制脉冲可能提供对多Floquet态占据的更精细控制。（5）**技术应用潜力**：作者指出关联材料中能级间距远小于原子体系，使得非整数HHG特征更容易观测——这可能为**高次谐波光谱学**提供一种探测关联系统准能谱结构的新颖诊断工具。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：一维扩展关联体系的非整数 HHG 理论（1D Fermi-Hubbard + Arnoldi-Lanczos TDSE + Floquet 相位分析）
+
+**原理**：1D Fermi-Hubbard（Peierls 相 hopping + U 双占据惩罚），U 扫 0（紧束缚）→t₀（中等关联）→10t₀（Mott 绝缘体），L=10 半填充周期边界（参数取 SrCuO₂：a=7.5588 a.u.、t₀=0.0191 a.u.）；Arnoldi-Lanczos（Krylov 维度 4）解 TDSE，自旋翻转对称+总晶体动量守恒降维；平顶脉冲（sin² 爬升/下降）爬升周期数 Non=3/60/400/2000 扫 adiabaticity；Floquet 分析：多 Floquet 态同时占据时电流期望值出现 e^{−i∫(E_j−E_i)dt′} 相位项 → 非 ω_L 整数倍频率分量（非整数谐波）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系 | L=10、半填充、周期边界；U=0/t₀/10t₀；SrCuO₂ 参数 a=7.5588 a.u.、t₀=0.0191 a.u. | §理论模型 |
+| 激光脉冲 | A₀=0.194 a.u.（峰强 3.3×10¹⁰ W/cm²）；ω_L=0.005 a.u.（33 THz）；平顶包络 Non=3/60/400/2000 | §激光脉冲 |
+| 数值 | Arnoldi-Lanczos，Krylov 维度 4；自旋翻转+动量守恒降配置空间 | §数值方法 |
+
+**适用边界**：L=10 小体系（有限尺寸效应）；平顶脉冲近似实验少周期驱动；Floquet 图像要求数十周期常数振幅（ adiabaticity 扫描定量界定了适用边界）。
+**代表作**：本文（arXiv:2403.08327）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -144,10 +157,12 @@ merged_from: ["wiki/papers/2403.08327.md"]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[关联电子HHG]]
 - [[动态对称性破缺]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[能带重构]]
 - [[贝里联络]]
 - [[量子几何反演]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 - [[高次谐波选律]]

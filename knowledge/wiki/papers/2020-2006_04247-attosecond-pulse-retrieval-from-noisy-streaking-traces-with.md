@@ -1,23 +1,19 @@
 ---
-
-
 title: "2020-2006_04247-attosecond-pulse-retrieval-from-noisy-streaking-traces-with"
 type: "papers"
 created: "2026-08-29T06:19:46Z"
-updated: "2026-09-26T04:57:58Z"
+updated: "2026-09-28T04:58:08Z"
 tags: []
-related: ["2006.04247", "FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["2006.04247", "FROG", "general-attosecond-streaking-20260822", "强关联体系", "强场超快", "阿秒条纹相机"]
 source_raw: "2020-2006.04247-attosecond-pulse-retrieval-from-noisy-streaking-traces-with.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:50Z"
 merged_from: ["wiki/papers/2006.04247.md"]
-
-
 ---
 
 • # Vasconcelos 猜想：余法模与完整交的刻画
@@ -167,15 +163,6 @@ merged_from: ["wiki/papers/2006.04247.md"]
 
 **来源**: arXiv:physics/0609242v1, Kazansky & Kabachnik (2006)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2006.04247]]
-- [[FROG]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -202,3 +189,14 @@ merged_from: ["wiki/papers/2006.04247.md"]
 **适用边界**：瞬时近似简化模型仅在 IR 场不太强（ℰ_L ≪ 1 a.u.）且延迟对应 IR 场过零点附近时可靠，IR 场峰值区多通道耦合使简化模型系统性高估能谱宽度；独立电子近似忽略电子关联，不适用于强关联体系。
 **代表作**：Kazansky & Kabachnik 2006（J. Phys. B；arXiv:physics/0609242v1）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2006.04247]]
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

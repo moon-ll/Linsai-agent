@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_03301-contactless-modulation-of-intralayer-and-interlayer-excitons"
 type: "papers"
 created: "2026-09-25T21:28:00Z"
-updated: "2026-09-27T04:58:28Z"
+updated: "2026-09-28T04:59:10Z"
 tags: []
-related: ["Contactless Modulation of Intralayer and Interlayer Excitons in MoS2/WSe2 heterostructures with Acoustoelectric Fields", "general-mos2-20260905", "pump-probe", "强场超快"]
+related: ["Contactless Modulation of Intralayer and Interlayer Excitons in MoS2/WSe2 heterostructures with Acoustoelectric Fields", "general-mos2-20260905", "pump-probe", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2511.03301-contactless-modulation-of-intralayer-and-interlayer-excitons.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:53Z"
 merged_from: ["wiki/papers/2511.03301.md"]
-
-
 ---
 
 • # 声表面波非接触调制 MoS₂/WSe₂ 异质结中层内与层间激子
@@ -198,6 +194,25 @@ merged_from: ["wiki/papers/2511.03301.md"]
 
 **与课题 general-mos2-20260905 的关联**：本研究是"MoS₂/WSe₂ 异质结"主题下的**器件集成层面**工作（SAW 光电子学），与"扭转角依赖性""SHG 扭转角标定""C3/D3h 点群对称性"等基础结构对称性主题相关。其 IX_{K-Γ} 与 IX_{K-K} 的谷分辨识别、以及 DFT 在大莫尔超晶格与 HSE06 小模型之间的桥接策略，可作为**后续高次谐波研究中的激子初态选择与谷分辨探测**的参考方法。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：声表面波压电场无接触调制莫尔激子（LiNbO₃ SAW 器件 + 变温光谱 + DFT 对照）
+
+**原理**：128° Y-X LiNbO₃ 压电衬底上 IDT 激发 Rayleigh SAW（面内 E_x 与面外 E_z 分量，E_x≈2.07E_z），PMMA 转移 CVD MoS₂/WSe₂ 单层成 AB 堆叠 ~3° 莫尔双层；每温度扫频定位 SAW 共振（以 PL 淬灭最大为准）后单点定频采集激子调制谱；DFT（QuantumATK PBE-GGA + SG15 ONCV）构建 3.11° 莫尔超晶格，HSE06 给 E(K-Γ)−E(K-K)=121 meV vs 实验 120 meV，PDOS 分析 Γ 谷空穴态 |+Γ⟩ 为 MoS₂(~28%)/WSe₂(~72%) 杂化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| SAW 器件 | IDT 120 指对、1:1 占空比；波长 25 µm，297 K 设计频率约 160 MHz；功率至 25 dBm | §器件 |
+| 光学 | 4–297 K；532 nm CW，100 µW，20×/NA0.40，光斑 2.6 µm；nSWIR 积分 1 s、VIS/NIR 0.5 s | §测量 |
+| 样品 | 扭转角系列 3°–50°（SHG 标定）；转移后 150 °C 真空退火 1 h | §样品 |
+
+**适用边界**：动态机械应变对激子调制的贡献相对压电场可忽略（补充材料定量）；需验证局域加热对 PL 无影响；扭转角均匀性与转移界面质量决定调制对比度。
+**代表作**：本文（arXiv:2511.03301）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -205,4 +220,6 @@ merged_from: ["wiki/papers/2511.03301.md"]
 - [[general-mos2-20260905]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

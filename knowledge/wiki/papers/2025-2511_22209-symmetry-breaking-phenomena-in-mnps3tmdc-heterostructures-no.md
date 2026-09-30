@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_22209-symmetry-breaking-phenomena-in-mnps3tmdc-heterostructures-no"
 type: "papers"
 created: "2026-08-29T02:36:16Z"
-updated: "2026-09-26T04:59:12Z"
+updated: "2026-09-28T04:59:14Z"
 tags: []
-related: ["2511.22209", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "固体高次谐波", "强场超快"]
+related: ["2511.22209", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "固体高次谐波", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2511.22209-symmetry-breaking-phenomena-in-mnps3tmdc-heterostructures-no.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:09Z"
 merged_from: ["wiki/papers/2511.22209.md"]
-
-
 ---
 
 • # Symmetry-Breaking Phenomena in MnPS3/TMDC Heterostructures: Non-relativistic Spin Splitting, Altermagnetism and Spin-Valley Effects
@@ -196,17 +192,6 @@ merged_from: ["wiki/papers/2511.22209.md"]
 
 备注（与课题 general-berry-mnps3-rashba-20260816 的关联）：本文为 MnPS3 单层/近邻体系的对称性与谷物理提供了直接的 DFT 基准——确认 MnPS3 界面化后磁性保持、应变主导交换调制、以及堆叠与自旋取向两个调控自由度，可作为“MnPS3 中 Berry 曲率/Rashba 近邻工程”立项依据中关于材料平台的支撑文献。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.22209]]
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -230,3 +215,17 @@ merged_from: ["wiki/papers/2511.22209.md"]
 **适用边界**：共格超胞引入 4–10% 人为应变，定量带隙/带阶不能直接外推到真实近非公度堆叠；PES 为刚体平移（无原子弛豫）且交换参数分析仅覆盖 S1；零温基态，无有限温度磁涨落与激子/光学吸收定量支持；纯理论预言无实验验证；S2'赝 C3' 仅近似对称，交变磁判定需磁性空间群严格分析或自旋分辨 ARPES/磁圆二色确认。
 **代表作**：Wrzos/Birowska/Rybak（弗罗茨瓦夫理工+华沙大学）arXiv:2511.22209；RuO₂/MnTe 交变磁观测（Nature 2024 / Sci. Adv. 2024）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.22209]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

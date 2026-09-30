@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2019-1910_13791-on-the-quantum-optical-nature-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T17:22:27Z"
-updated: "2026-09-26T04:57:57Z"
+updated: "2026-09-28T04:58:07Z"
 tags: []
-related: ["Corkum", "Krausz", "三步模型", "强场超快", "相位匹配"]
+related: ["Corkum", "Krausz", "三步模型", "强场超快", "相位匹配", "量子度规"]
 source_raw: "2019-1910.13791-on-the-quantum-optical-nature-of-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41467-019-13925-5", "Natureof"]
 digest_level: "fulltext"
-
-
-
 ---
 
 # On the Quantum-Optical Nature of High Harmonic Generation
@@ -188,15 +182,6 @@ dε/dω = (1/8π²ε₀c³) [c₁(x)·ω⁴|⟨d(ω)⟩|² + c₂(x)/(qa)² · �
 
 - 蒸馏自全文（deep-read）：Gorlach, A., Neufeld, O., Rivera, N., Cohen, O., & Kaminer, I. (2019). On the Quantum-Optical Nature of High Harmonic Generation. *Nature Communications*, 1910.13791. DOI: 10.1038/s41467-019-13925-5
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[Krausz]]
-- [[三步模型]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -217,3 +202,14 @@ dε/dω = (1/8π²ε₀c³) [c₁(x)·ω⁴|⟨d(ω)⟩|² + c₂(x)/(qa)² · �
 **适用边界**：单电子系统（多电子关联未建立）；非相对论（高强度/磁偶极效应未含）；固体 HHG 的 SFQED 表述（能带/贝里曲率/量子几何如何进入跃迁矩阵元与光子统计）为开放问题；量子修正预言（N<10^4）尚无实验验证；单光子频率梳与电子-光子纠缠的可提取性未解决；参数区基于 800 nm/2×10^14 W/cm² 单一算例。
 **代表作**：Gorlach, Neufeld, Rivera, Cohen, Kaminer, Nat. Commun. (2019) arXiv:1910.13791；McPherson 1987/Corkum 1993/Lewenstein 1994 经典脉络
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[Krausz]]
+- [[三步模型]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

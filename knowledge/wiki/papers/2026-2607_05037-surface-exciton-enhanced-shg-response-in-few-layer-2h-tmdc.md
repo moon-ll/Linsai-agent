@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2607_05037-surface-exciton-enhanced-shg-response-in-few-layer-2h-tmdc"
 type: "papers"
 created: "2026-09-26T23:16:09Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T18:53:56Z"
+tags: []
+related: ["2607.05037", "莫尔超晶格"]
 source_raw: "2026-2607.05037-surface-exciton-enhanced-shg-response-in-few-layer-2h-tmdc.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 表面激子增强的少层 2H-TMDC 二次谐波响应
@@ -100,8 +99,30 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：少层 2H-MoS₂ 的表面激子增强 SHG 机制判定（偏振/功率分辨 SHG + G₀W₀+TD-SHF 激子级计算）
+
+**原理**：实验：机械剥离 2H 少层 MoS₂（至 9 ML），光学衬度 + Raman 频移差 + STEM-HAADF 三重交叉定层；背散射偏振分辨 SHG（共偏振 d_yyy 与交叉偏振 d_yxx 每 0.5° 扫描，验证 D₃h 六重花瓣）+ 双对数功率依赖检验幂律。理论三级递进分离机制：DFT（Quantum ESPRESSO）基态 → 独立粒子近似（IPA）动力学 Berry 相算 χ⁽²⁾_yyy → G₀W₀ + TD-SHF（含屏蔽 Hartree-Fock）引入准粒子与激子。判定逻辑：IPA 谱各层数几乎重合（能带效应不足）→ 含激子后单层大幅增强、三层显著降低与实验吻合 → 层数衰减由激子离域主导（单/双层激子束缚于表面、厚层准层间激子分布到全部层使'表面激子增强'被稀释）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| SHG 实验配置 | Toptica FFSmart 780：780 nm、80 MHz、100 fs；电动半波片；物镜 NA 0.95 / 100×；PI Nanocube 定位；APD 探测；层数标度条件：780 nm、6 mW | 研究方法·方法卡 |
+| 层数表征 | Keyence VHX-7000 光学衬度；Raman 532 nm、<1 mW（E¹₂g/A₁g 频移差定层：9 ML 时 E¹₂g 蓝移 ≈2.5 cm⁻¹、A₁g 红移 ≈5.0 cm⁻¹）；STEM-HAADF（JEM-ARM 200F，80 kV、30 mrad 会聚、53–191 mrad 收集）+ 多孔 SiN 自支撑 | 研究方法·方法卡 / 主要发现 |
+| 层数标度 | 奇数层 SH 强度近似按 1/n 衰减（780 nm、6 mW）；功率律斜率从 1 ML 的 1.914 降到 9 ML 的 1.811（偏离理想值 2，指向 SH 辐射再吸收）；偶数层弱信号归因局域反演破缺（表面缺陷/衬底界面/应变） | 主要发现与核心结论 |
+| 理论设置 | QE：平面波 90 Ry、12×12 k 网格、Grimme-D3、GGA-PBE、模守恒赝势、忽略 SOC（对 C 峰 Γ-K 跃迁影响弱）；弛豫至能量涨落 <10⁻⁴ Ry、力 <10⁻⁸ Ry/Bohr；PBE K 点光学带隙 1.63 eV vs 实验 1.88/2.06 eV（误差抵消）；SH 谱：150 Ry、21×21；G₀W₀+TD-SHF 库仑屏蔽 40 带/ML、SH 用 6 价带+4 导带/ML（5-ML 缩减 3+2）；谱强乘超胞高度归一为 sheet 极化率 | 研究方法·第一性原理方法卡 |
+| 谱学指纹 | C/2 峰（~1.4 eV 激发能）源于 Γ-K 间跃迁（随层数轻移）；AB/2 峰源于 K 点直接跃迁（各层重合）——解释单层 C/2 峰略高 | 主要发现与核心结论 |
+
+**适用边界**：忽略 SOC（仅文献论证对 C 峰影响弱、未在本工作验证）；厚层 G₀W₀+TD-SHF 减带数近似未做收敛检验；再吸收仅定性建议（未定量建模）；剥离诱导应变使 d_yxx 花瓣畸变（应变对 χ⁽²⁾ 绝对强度影响未纳入）；780 nm 单波长（激子共振波长下 1/n 标度普适性未验证）。
+**代表作**：arXiv 2607.05037（少层 2H-MoS₂ SHG，实验 + ab initio）。方法学模板：'IPA 失败 → G₀W₀+TD-SHF 复现 → 归因激子离域'三步走可直接移植到 TMDC 高次谐波激子特征解释；强场非线性层数工程窗口主要在 1–3 ML。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2607.05037]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2508_17240-tunable-valley-polarization-and-anomalous-hall-eff"
 type: "papers"
 created: "2026-08-29T18:07:52Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:59:25Z"
+tags: []
+related: ["位移电流", "莫尔超晶格", "贝里联络"]
 source_raw: "2026-2508.17240-tunable-valley-polarization-and-anomalous-hall-eff.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Tunable Valley Polarization and Anomalous Hall Effect in Ferrovalley NbX₂ and TaX₂ (X = S, Se, Te): A First-Principles Study
@@ -165,8 +164,30 @@ related: []
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：1H 相 Nb/Ta 二硫属化物谷极化与反常霍尔电导的 DFT+U+SOC 计算工作流
+
+**原理**：Quantum ESPRESSO DFT+U（PAW/PBE，U 由线性响应法确定）+ HSE06 修正带隙 + 全相对论 PAW 引入 SOC；2×2×1 超胞 FM/AFM 对比确定磁基态，XY 模型蒙特卡洛公式估居里温度；Wannier90 + WannierTools 计算 Berry 曲率与反常霍尔电导；Bader 电荷与平均静电势（功函数）辅助；Phonopy 有限位移法验证动力学稳定性；单轴/双轴应变扫描谷极化调控。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Hubbard U (eV) | NbS₂ 3.1148 / NbSe₂ 3.1231 / NbTe₂ 3.0448 / TaS₂ 2.3392 / TaSe₂ 2.5686 / TaTe₂ 2.1982 | §DFT |
+| 截断/收敛 | 平面波 55 Ry，电荷密度 550 Ry；能量 10⁻⁸ Ry/atom，力 10⁻⁵ Ry/Bohr；真空层 15 Å | §结构优化 |
+| k 网格 | BZ 24×24×1 Γ 中心（DOS 48×48×1；Wannier 13×13×1） | §结构优化 |
+| 居里温度 | T_C = 0.89(E_AFM−E_FM)/(8k_B)（XY 模型蒙特卡洛公式） | §磁性 |
+
+**适用边界**：PBE+U 带隙仍需 HSE06 事后修正；T_C 公式为 XY 模型近似；应变限于线性弹性范围；单层 1H 相设定（堆叠/衬底未计）。
+**代表作**：本文（arXiv:2508.17240）；工具链：Quantum ESPRESSO + Wannier90 + WannierTools + Phonopy
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[位移电流]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
 <!-- /linsai-wikilinks -->

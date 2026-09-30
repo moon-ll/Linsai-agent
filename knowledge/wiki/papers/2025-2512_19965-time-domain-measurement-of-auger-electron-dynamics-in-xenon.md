@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_19965-time-domain-measurement-of-auger-electron-dynamics-in-xenon"
 type: "papers"
 created: "2026-08-29T11:22:58Z"
-updated: "2026-09-26T04:59:17Z"
+updated: "2026-09-28T04:59:17Z"
 tags: []
-related: ["2512.19965", "FROG", "VMI", "general-attosecond-streaking-20260822", "强场超快"]
+related: ["2512.19965", "FROG", "VMI", "general-attosecond-streaking-20260822", "强场超快", "自由电子激光"]
 source_raw: "2025-2512.19965-time-domain-measurement-of-auger-electron-dynamics-in-xenon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:13Z"
 merged_from: ["wiki/papers/2512.19965.md"]
-
-
 ---
 
 # Time-domain measurement of Auger electron dynamics in xenon atoms after giant resonant photoionization
@@ -179,4 +175,22 @@ I have enough information to write a comprehensive structured note. Let me organ
 - [[VMI]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[自由电子激光]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Xe Auger 电子动力学的时间域测量（桌面对 tbpot SXR streaking：VMI 角分辨 5°–30°）
+
+**原理**：桌面对 SXR 阿秒脉冲（Yb 900 nm 少周期 CEP 稳定驱动氖 HHG，0.5 bar/200 nm Ag 滤片；110–150 eV 高斯超连续，~100 as，CEP 3.2π）+ CEP 稳定少周期 Yb 探针 streaking：高能 VMI 谱仪角分辨（5°–30° 积分）测量 Xe Auger 电子动力学的时间域信息。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| SXR | 110–150 eV；~100 as；氖 0.5 bar + 200 nm Ag 滤片；CEP=3.2π | §实验装置 |
+| 探测 | 高能 VMI；角积分 5°–30°；探针 900 nm 少周期 CEP 稳定 | §探针与测量 |
+
+**适用边界**：页面提取限装置（Auger 动力学时间常数在结果）；角度积分窗口选择影响 streaking 相位提取。
+**代表作**：本文（arXiv:2512.19965）
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_15645-pinnacle-an-open-source-computational-framework-for-classica"
 type: "papers"
 created: "2026-09-25T21:29:27Z"
-updated: "2026-09-26T04:59:50Z"
+updated: "2026-09-28T18:53:53Z"
 tags: []
-related: ["强场超快"]
+related: ["2604.15645", "强场超快"]
 source_raw: "2026-2604.15645-pinnacle-an-open-source-computational-framework-for-classica.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # PINNACLE / QPINNACLE：面向经典与量子 PINN 的开源计算框架（多 GPU、混合量子-经典架构）
@@ -84,8 +80,20 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）——注：所提供全文在 §2.6.1 处截断，§4–§6 及附录的定量细节未能覆盖，上述笔记以摘要、引言与方法章节可见内容为准。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：PINNACLE 开源计算框架（QPINN 收敛增强：RFF/随机权重因子化/硬约束 PBC/课程训练/PQC + 9 benchmark）
+
+**原理**：基于 PyTorch 的开源库 + 自研 TorQ 量子-经典混合库：PINN 标准构造（MLP+Tanh/MSE 复合损失/autograd/Adam→L-BFGS 两阶段）+ 收敛增强技术清单（RFF 嵌入/随机权重因子化/硬约束 PBC/损失平衡/课程训练/LR 调度/时间因果性）+ PQC 量子层架构（角度编码 O(n)/振幅编码 O(2ⁿ)+ansatz+测量）；电路评估复杂度：QPINN 求导开销随导数阶数指数增长、随可训练参数线性增长；benchmark 1D 双曲守恒律/不可压缩流/电磁波传播三类 9 算例。
+
+**适用边界**：框架实现与 benchmark（无原创物理发现）；PQC 测量限可观测量（精确态重建需 O(2ⁿ)）；页面提取限方法框架（benchmark 结果在正文）。
+**代表作**：本文（arXiv:2604.15645）；工具链：PyTorch + TorQ
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.15645]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_12920-chiral-magnon-splitting-in-altermagnetic-crsb"
 type: "papers"
 created: "2026-09-26T12:15:16Z"
-updated: "2026-09-27T04:58:17Z"
+updated: "2026-09-28T04:58:43Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["2503.12920", "arpes", "交变磁体", "强场超快"]
 source_raw: "2025-2503.12920-chiral-magnon-splitting-in-altermagnetic-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # CrSb 交变磁体中的手性磁振子劈裂（第一性原理）
@@ -77,9 +73,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁 CrSb 手性磁振子劈裂的 LSWT/TD-DFPT 双方法对比（量子 Espresso + SpinW/TB2J + Sternheimer 线性响应）
+
+**原理**：双方法对比局域 vs 巡游图像：① LSWT：Quantum Espresso（LDA/PSlibrary 模守恒，80 Ry，15×15×12 k 网格，MAGNDATA 结构 a=4.127/c=5.451 Å）+ Wannier90/TB2J 算交换至第十二近邻 J₁₂（J₁=25.76、J₂=−4.56、J₃=3.02 meV…前三项大一个量级；蒙特卡洛 T_N≈685 K vs 实验 ~705 K）+ SpinW S=3/2——最大劈裂 9 meV（L-Γ-L′ 高激发能区，源于等键长 J₁₁/J₁₂ 量值差，同号异于 RuO₂/MnTe 反号）；② TD-DFPT：广义自旋磁化率 χ_ij 的含自洽线性响应（Sternheimer 方程绕过空态求和），Im χ⁺⁻/Im χ⁻⁺ 极点给正负手性磁振子——最大劈裂 ~30–34 meV @ q≈(0.3,0,0.3)，远大于 LSWT 与 MnTe 实验 2 meV；~80 meV 以上强 Landau 阻尼（Stoner 连续谱耦合）致中子难观测，低能窗口/半导体体系为出路。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 交换耦合 | J₁=25.76 (2.725 Å)、J₂=−4.56 (4.127)、J₃=3.02 (4.946)、J₁₁=0.42、J₁₂=1.10 meV（等键长 8.989 Å）；磁矩 2.70 µB/Cr（实验 2.7） | §主要发现 |
+| LSWT/TD-DFPT 劈裂 | LSWT 最大 9 meV（~140 meV 激发能区）；TD-DFPT ~30–34 meV @ q≈(0.3,0,0.3)（~150 meV 区）；L 点激发 ~165 meV（LSWT） | §主要发现 |
+| 计算设置 | LDA+模守恒赝势 0.3.1；截断 80 Ry；费米展宽 10 mRy；k 网格 15×15×12；能量范围至 300 meV | §研究方法 |
+
+**适用边界**：~80 meV 以上 Landau 阻尼严重抹平劈裂（中子观测困难）；LSWT 低估巡游体系劈裂 3–4 倍；两模型定量桥接（远程交换/多体修正）缺失。
+**代表作**：本文（arXiv:2503.12920）；工具链：Quantum Espresso + SpinW + TB2J + TD-DFPT（Sternheimer）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.12920]]
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]

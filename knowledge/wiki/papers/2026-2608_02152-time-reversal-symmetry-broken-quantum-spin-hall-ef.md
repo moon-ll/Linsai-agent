@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_02152-time-reversal-symmetry-broken-quantum-spin-hall-ef"
 type: "papers"
 created: "2026-08-29T12:39:14Z"
-updated: "2026-09-26T05:00:24Z"
+updated: "2026-09-28T05:00:11Z"
 tags: []
-related: ["arpes", "强场超快", "拓扑绝缘体"]
+related: ["arpes", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.02152-time-reversal-symmetry-broken-quantum-spin-hall-ef.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Time reversal symmetry broken quantum spin hall effect in pseudospin-1 Dirac-Rashba system
@@ -112,4 +108,23 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：α-T₃ 平台 TRS 破缺量子自旋/反常霍尔相图（同论文另一蒸馏记录：PSCN 表征 + 谷极化 QAH）
+
+**原理**：与本库 260802152 记录同源：含交错磁交换 λ_I、Rashba SOC λ_R 与交换场的 α-T₃ 模型，TRS 破缺后用 Prodan 投影自旋 Chern 数 C_σ = (C₊−C₋)/2 表征 QSH、Fukui-Hatsugai-Suzuki 总 Chern 数表征 QAH；新相 QAH(1,0) 为谷极化量子反常霍尔相（C_K=1、C_K′=0，仅中间 α 区间）；面内磁化诱导二阶拓扑角态（SOTI→SOTI 相变于 α = λ_ex∥）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 相图结构 | λ_R = 0：两 QSH 相被金属零能隙区分隔，解析边界 λ_ex⊥/λ_I < 0.5 时 α = λ_ex⊥/λ_I、>0.5 时 α = 1 − λ_ex⊥/λ_I；λ_R = 0.05：新增 QAH(2,0)（C=2，与 α 无关）与 QAH(1,0)（C=1，谷极化）；局域 Chern 数 Ci = −sgn(λ_R 项)/2 贡献 | 主要发现与核心结论（同源记录） |
+| 边界态 | α=0.3（Cs=1）一对螺旋边缘模、α=0.7（Cs=2）两对；QAH(1,0) 中 K' 谷模式杂化开隙、K 谷模式反向传播于相对边缘保持无能隙——净手性 1 | 主要发现与核心结论（同源记录） |
+
+**适用边界**：与本库 2026-260802152 键为同一论文的双蒸馏页，键不同须分别入台账；纯模型计算（归一化单位，无具体材料映射）；三 occupied 能带时 SOTI 区自旋谱隙闭合、PSCN 无法定义（仅 1/3 填充可定义）；Floquet 推广为开放方向。
+**代表作**：arXiv:2608.02152。方法论价值：PSCN 在 Rashba 使 Sz 不守恒时的拓扑表征方案 + 谷极化 QAH 的中间 α 区间特征——可迁移至交错磁/亚晶格不对称体系的拓扑设计。
+*方法卡回补 2026-09-28*

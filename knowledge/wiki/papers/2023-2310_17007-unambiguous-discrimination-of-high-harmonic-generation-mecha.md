@@ -1,23 +1,19 @@
 ---
-
-
 title: "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha"
 type: "papers"
 created: "2026-08-29T08:54:19Z"
-updated: "2026-09-26T04:58:05Z"
+updated: "2026-09-28T04:58:14Z"
 tags: []
-related: ["2310.17007", "Berry曲率", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2310.17007", "Berry曲率", "Wannier函数", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强关联体系", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2310.17007-unambiguous-discrimination-of-high-harmonic-generation-mecha.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:56Z"
 merged_from: ["wiki/papers/2310.17007.md"]
-
-
 ---
 
 # 固体高次谐波产生机制的明确判别
@@ -186,9 +182,12 @@ I have the full paper content. Now let me compile the structured notes covering 
 
 - [[2310.17007]]
 - [[Berry曲率]]
+- [[Wannier函数]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强关联体系]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye"
 type: "papers"
 created: "2026-08-30T08:29:59Z"
-updated: "2026-09-26T04:59:56Z"
+updated: "2026-09-28T04:59:47Z"
 tags: []
-related: ["2605.20067", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "拓扑绝缘体"]
+related: ["2605.20067", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2026-2605.20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:39Z"
 merged_from: ["wiki/papers/2605.20067.md"]
-
-
 ---
 
 # Coherent THz Magnon-Phonon Three-Wave Mixing in FePS₃ — 研究笔记
@@ -126,4 +122,28 @@ merged_from: ["wiki/papers/2605.20067.md"]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双 THz 泵浦 2D 相干谱解析磁振子-声子三波混频（+Liouville-Lindblad 微观模拟）
+
+**原理**：单/双强 THz 泵浦驱动层状反铁磁 FePS₃，利用 AFM 序诱导的线性双折射把 magnon/phonon 振幅与相位编码到 800 nm 探测光偏振变化 ΔLB 上；非线性通道按 S_NL = S_AB − S_A − S_B 提取，对泵浦间隔 τ 与探测延时 t 做 2D Fourier 变换，直接分辨 SFG/DFG 及磁振子八条量子通路；理论上用 Holstein-Primakoff 展开到三次方的自旋-声子哈密顿量 + Liouville 空间 Lindblad 模拟，定量指认双磁振子-单声子通道（声子调制主交换）为主导机制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | CVT 法（碘输运剂）FePS₃ 单晶，机械剥离 20 µm 厚薄片 | 研究方法 |
+| 光源 | 35 fs、1 kHz Ti:sapphire → OPA 1300 nm（0.48 mJ）→ DSTMS 晶体产生双 THz 泵浦 | 研究方法 |
+| THz 场强 | 单泵浦峰值 2.5 MV/cm；双泵浦 1.3 MV/cm；磁体内 E_THz 200 kV/cm | 研究方法 |
+| 探测与低温磁场 | 800 nm 线偏振透射探测（ΔLB）；2.2–300 K 闭环恒温器；9 T 超导磁体 Faraday 几何 | 研究方法 |
+| 模式频率 | ω_Mag=3.7 THz；Ph1/Ph2/Ph3=2.64/2.83/3.25 THz；DFG=0.45 THz；SFG=6.95 THz | 研究背景 / 主要发现 |
+| 耦合参数 | 线性磁振子-声子耦合 g≈83 GHz（cooperativity≈15）；立方耦合 β^bb_aa≈17 meV/Å（主导）vs β^ab_bb≈0.017 meV/Å²（约 10⁻³） | 研究背景 / 研究方法 |
+| 材料参数 | T_N = 118 K，zigzag AFM，空间群 C2/m | 研究背景 |
+| 磁场分裂 | 9 T 下 DFG I 分裂为 (0.22, 3.45) 与 (0.65, 3.88) THz，与静磁-THz 峰位吻合 | 主要发现与核心结论 |
+
+**适用边界**：探测通道依赖 AFM 序的线性双折射（顺磁相不适用）；二阶磁振子响应的归因依赖 FePS₃ 中 DMI 被晶体对称性禁戒这一前提；当前参数下双模压缩效应温和、需窄带 THz 源增强；磁场仅 Faraday 几何；理论为最小两模模型（magnon + Ph3），未纳入全部集体模态。
+**代表作**：Li, Li, Lin et al.（南京大学等），arXiv:2605.20067 (2026)。核心结论：0.45 THz DFG 模式温度依赖锁定 ω_Mag−ω_Ph3、场强二次方标度确认二阶非线性；仅 X²_a X_b 项即可重现全部八条通路特征。
+*方法卡回补 2026-09-28*

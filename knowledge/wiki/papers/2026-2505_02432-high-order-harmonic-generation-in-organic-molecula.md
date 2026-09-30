@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2505_02432-high-order-harmonic-generation-in-organic-molecula"
 type: "papers"
 created: "2026-08-29T18:16:20Z"
-updated: "2026-08-30T04:53:58Z"
+updated: "2026-09-28T04:59:24Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["拓扑绝缘体", "量子度规", "高次谐波产生"]
 source_raw: "2026-2505.02432-high-order-harmonic-generation-in-organic-molecula.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 有机分子晶体高次谐波产生
@@ -145,5 +141,22 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[拓扑绝缘体]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：有机分子溶液中的 HHG（4 µm MIR 驱动 + 液相样品）
+
+**原理**：有机分子溶液中的高次谐波产生：4 µm MIR（0.31 eV/152 fs/40 µJ/0.67 TW/cm²，光斑 ~40 µm 1/e²）驱动液相有机分子样品。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 4000 nm；0.31 eV；152 fs；40 µJ；0.67 TW/cm²；光斑 ~40 µm（1/e²） | §实验体系 |
+
+**适用边界**：页面提取限实验体系表格（分子种类/溶剂/谐波谱在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2505.02432）
+*方法卡回补 2026-09-28*

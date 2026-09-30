@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_25121-carrier-resolved-attosecond-valley-polarimetry-of-"
 type: "papers"
 created: "2026-08-29T13:05:19Z"
-updated: "2026-09-26T05:00:34Z"
+updated: "2026-09-28T05:00:18Z"
 tags: []
-related: ["2608.25121", "高次谐波产生"]
+related: ["2608.25121", "自由电子激光", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2608.25121-carrier-resolved-attosecond-valley-polarimetry-of-.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:06Z"
 merged_from: ["wiki/papers/2608.25121.md"]
-
-
 ---
 
 # Carrier-Resolved Attosecond Valley Polarimetry of Monolayer MoS₂
@@ -239,5 +235,27 @@ Gap: valleytronics 的写（resonant circular excitation、sub-cycle 场裁剪�
 ## 关联概念
 
 - [[2608.25121]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：载流子分辨的阿秒谷偏振测量：核芯-能级圆二色性直接读出 MoS₂ 谷极化（SBE + 选则定则 + 三对称性检验）
+
+**原理**：在 Mo 4p 半核芯吸收边缘用 400 as 圆偏 XUV 探测脉冲做泵浦-探测谷偏振测量：核芯→能带跃迁的螺旋度不对称性 η 由 C₃h 小群的晶体角动量选择定则（σ± 连接 m_f = m_i±1 mod 3）与水平镜面宇称共同决定——空穴通道（35.0 eV，d₊²，η = +1.00）在平衡态被 Pauli 阻塞、仅光激发产生空穴后出现（背景自由，on/off 对比度 17:1）；电子通道（≈38.5 eV，CB+1/CB+2 双光子激发）；d₀ 线（36.7 eV，η ≈ 0）为对称保护 null 作内部参考；时间分辨圆二色性 CD = Δμ⁺ − Δμ⁻ 与谷极化 VP = (N_K − N_K′)/(N_K + N_K′) 之间呈线性校准 C = 0.96·VP（Pearson r > 0.9999）；raw CD = κ(N_K − N_K′)（r = 0.998）保留绝对载流子数目；谷极化写入的 10–90% 上升时间为 4.0 fs（空穴线 CD）/4.2 fs（K 谷布居）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型与计算 | 14 带紧束缚模型（Mo 4p 半核芯 3 轨道分裂 0.16 eV → 导带，K/K′ 重现 1.68 eV 直接带隙）；SBE 瓦尼尔规范 + 全局退相干 T₂ = 10 fs；四阶 RK 步长 0.1 a.u.；12 价带满占据 + 4 导带空 | 研究方法·模型 / SBE 时间演化 |
+| 泵浦-探测参数 | 泵浦：1.69 eV、7.2 fs FWHM、100 GW/cm²、圆偏/椭偏可变；探测：37.5 eV 中心、400 as、10⁸ W/cm²、弱圆偏（σ⁺/σ⁻）；XUV 窗口 33–42 eV（Mo 4p 边缘 ~35 eV + 导带 36–40 eV） | 研究方法·泵浦-探测参数 |
+| 选择定则表 | VB max（35.0 eV，d₊²，η = +1.00，空穴通道）；CB min（36.7 eV，d₀，η = +0.02，对称保护 null）；CB+1（38.1 eV，d₋₁，η = −1.00）；CB+2（38.6 eV，d₋₂，η = −1.00，主导电子通道）；CB+3（39.9 eV，d₊₁，η = +1.00） | 研究方法·选择定则（表 I） |
+| 核心结果 | 空穴通道 on/off 对比度 17:1（τ = 12.9 fs）；校准 C = 0.96·VP（r > 0.9999）；VP 写入从 −0.92 到 +0.92（σ⁻→σ⁺ 泵浦椭圆度扫描）；10–90% 上升时间 4.0 fs（CD）/4.2 fs（K 谷布居）——0.4 fs 探测脉冲比上升时间短 10 倍；泵浦强度降低一个量级校准常数仅变 1%；三对称性检验全通过（helicity 反转 CD 变号/d₀ null/线偏振抑制四数量级） | 主要发现与核心结论 |
+
+**适用边界**：真实样品中 core-hole 吸引将线形 reshape 为 core-exciton 共振（数值校准常数需调整，但选择定则与比例关系建立在对称性和 Pauli 阻塞之上不依赖线形）；载流子散射数十 fs 内重新分布写入布居（本身即首个研究目标）；SOC 将 p 核芯分裂为 p₃/₂/p₁/₂ 二重束（分离 2.46 eV）——电子通道对比度降低但空穴线仍稳健；泵浦感应空穴线幅度 3.6% 静态边缘吸收对应 ΔOD ~ 10⁻⁴（需亚百分级单层吸光度灵敏度）；时间重叠区 Stark 位移非谷选择、在 CD 中相互消除。
+**代表作**：arXiv:2608.25121。核心总结：① 载流子分辨（空穴和电子通过核芯能级跃迁能量区分）；② 背景自由（Pauli 阻塞暗背景中空穴线 on/off 17:1）；③ 定量校准（C = 0.96·VP + κ 固定后跨泵浦条件保持）。强场接口：400 as XUV 探测与 HHG 阿秒脉冲兼容；1.69 eV / 7.2 fs / 100 GW/cm² 强场泵浦涉及载流子动力学；莫尔超晶格中谷极化与量子几何（Berry 曲率/量子度规）耦合时的读出信号为开放问题；与交变磁/强场驱动谷操纵结合的完整写入-读出 cycle 待实现。
+*方法卡回补 2026-09-28*

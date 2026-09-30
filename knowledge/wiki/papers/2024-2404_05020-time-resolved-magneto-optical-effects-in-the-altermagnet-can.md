@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2404_05020-time-resolved-magneto-optical-effects-in-the-altermagnet-can"
 type: "papers"
 created: "2026-08-29T05:13:24Z"
-updated: "2026-09-26T04:58:10Z"
+updated: "2026-09-28T04:58:19Z"
 tags: []
-related: ["2404.05020", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体"]
+related: ["2404.05020", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "莫尔超晶格"]
 source_raw: "2024-2404.05020-time-resolved-magneto-optical-effects-in-the-altermagnet-can.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:01Z"
 merged_from: ["wiki/papers/2404.05020.md"]
-
-
 ---
 
 • # Time-resolved magneto-optical effects in the altermagnet candidate MnTe
@@ -148,6 +144,26 @@ merged_from: ["wiki/papers/2404.05020.md"]
 
 **数据与代码**：数据可向通讯作者（liangwu@sas.upenn.edu）合理索取；全文 CC BY 4.0。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁 MnTe 超快磁光 Kerr 泵浦-探测（PEM 锁相 + 双温模型分离声子）
+
+**原理**：40 nm MBE MnTe(001)/InP(111) 上双色泵浦-探测 Kerr 几何测量：1560 nm 泵浦（10 mW）+ 780 nm 探测（0.7 mW），~100 fs/80 MHz，10× 物镜正入射光斑 ~10 µm；反射光短通滤泵浦后 Wollaston 棱镜 + 平衡光电二极管测偏振旋转 Δθ(t)；泵浦经 PEM 42 kHz 调制、锁相取二倍频提信噪比；数据分析：10 ps 后用指数衰减 + 双阻尼正弦 + 线性背景拟合（磁振子/声子模式），温度依赖光学声子先双温模型拟合背景再拟合剩余信号；扫温度 10–350 K、泵浦偏振角 φ、外磁场 Happ 至约 2.2 kG，分离交变磁的各向异性超快磁光响应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | 40 nm MnTe(001) 外延薄膜（MBE/InP(111)） | §样品 |
+| 泵浦-探测 | 泵浦 1560 nm/10 mW，探测 780 nm/0.7 mW；~100 fs；80 MHz；光斑 ~10 µm；PEM 42 kHz 调制锁相 | §超快磁光装置 |
+| 测量变量 | 温度 10–350 K；泵浦偏振角 φ；磁场 Happ 最大约 2.2 kG（恒温器内约 500 G） | §测量变量 |
+| 拟合函数 | Δθ(t)=A_exp e^(−t/t₀)+A₁e^(−α₁t)sin(2πf₁t+φ₁)+A₂e^(−α₂t)sin(2πf₂t+φ₂)+Bt+C | §数据分析 |
+
+**适用边界**：光斑 10 µm 多畴平均；MnTe/InP 界面孪晶（60°）可能混入方位角信号；Kerr 信号对磁光系数温度依赖敏感（定量幅值需标定）。
+**代表作**：本文（arXiv:2404.05020）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -156,4 +172,5 @@ merged_from: ["wiki/papers/2404.05020.md"]
 - [[general-new-idea-20260822]]
 - [[pump-probe]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_20119-geometric-control-of-cat-states-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T21:01:35Z"
-updated: "2026-09-27T04:58:49Z"
+updated: "2026-09-28T18:53:57Z"
 tags: []
-related: ["三步模型", "相位匹配", "量子几何反演"]
+related: ["2608.20119", "三步模型", "相位匹配", "量子几何反演"]
 source_raw: "2026-2608.20119-geometric-control-of-cat-states-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Geometric Control of Cat States in High Harmonic Generation（HHG 光学猫态的几何控制）
@@ -92,9 +88,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：HHG 猫态的几何控制（全量子化 + 条件化后选择 + 结构化驱动场 Berry 相位分析）
+
+**原理**：对 HHG 做全量子化处理：驱动场量子化后，对谐波光子探测与驱动场变化做条件化，基频模投影为初始相干态与位移相干态的叠加——光学 Schrödinger 猫态 |ψ_cond⟩ = (|α+Δα⟩ − ζ|α⟩)/N；位移 Δα(λ) = gα∫f(t′)⟨d·ϵα⟩(t′;λ)e^{iωt′}dt' 由 SFA 偶极响应时间积分决定，结构化驱动场参数 λ（椭圆度 θ/取向 ϕ 或涡旋-高斯相对强度/相位）作为控制旋钮；猫态随 λ 连续演化构成射影希尔伯特空间态流形，Berry 联络 A_i = i⟨ψ|∂λψ⟩ 与 Berry 曲率 F_ij 可解析计算——几何相随路径光滑形变连续变化（量子化缠绕仅为展望）。核心结果：FRE 中固定椭圆率 ϕ 循环一周位移形成闭合轨迹，猫态 Berry 相 ≠ 两构成相干态 Berry 相之和（量子叠加结构差异）；FPB（高斯+涡旋模）中几何相在中间 θ 值最大（θ=π/5 → γ_tot = 1.161 rad）、两极限归零。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| FRE 计算参数 | E₀ = 0.053 a.u.、ω = 0.057 a.u.、Ip = 0.5 a.u.、ncyc = 5；椭圆率 ε = 0.000/0.203/0.396；位移框架基于 Rivera-Dean 简化有效描述（单模线偏振下末态保真度 >97%） | 研究方法·方法卡 1·参数表 |
+| FPB 计算参数 | E₀ = 0.5 a.u.、ω = 0.057 a.u.、n_A = 1×10⁸ mm⁻²、w₀ = 0.3125 mm、ρ = 4ω₀、ncyc = 5；Berry 相（θ 与一周积累 γ_tot）：θ=0 → 0.000、π/9 → 0.236、π/7 → 0.478、π/5 → 1.161、π/3 → 2.846、π/2 → 0.000（弧度） | 研究方法·方法卡 1·参数表 / 主要发现·FPB 的 Berry 相 |
+| 实验可行性参数 | 载波波长 800 nm、峰值强度 10¹⁴ W/cm²、脉宽约 13.3 fs（常规 CPA 系统能力） | 研究方法·方法卡 1·参数表 |
+| FPBBerry 相规律 | θ→0 与 θ→π/2 极限不积累几何相（涡旋模位移可忽略/重叠 ζ→1）；中间 θ 值积累最大且因位移随 δ 线性变化而线性增长——几何相最大化要求中间椭圆率，但大椭圆率抑制 HHG 产额（可行窗口的定量边界未给） | 主要发现与核心结论·FPB 的 Berry 相 / 潜在研究方向 |
+
+**适用边界**：位移框架基于 SFA（忽略库仑修正、多电子效应）；FPB 采用薄介质近似（z=0 固定参考面，忽略衍射、Gouy 相位与相位匹配——紧聚焦下纵向电场分量会改写局域矢量结构）；多模 FPB 情形与严格能量守恒框架的偏差未量化；真正拓扑性（量子化相位缠绕）的光学猫态尚未实现（需更高阶斯格明子数构型）；实验侧两正交分量相对相位稳定控制（延迟线抖动/热漂移）与共光路架构验证未完成。
+**代表作**：arXiv:2608.20119（geometric control of cat states in HHG）。核心平行：相干态位移 Δα(λ) 由 SFA 偶极响应决定、几何由驱动场矢势与作用量决定——与量子几何反演课题逻辑直接平行（强场动力学携带几何信息、经可观测的几何相反演）。已被 quantum-geometry-inversion 与 transient-quantum-phase-optical 两课题标注。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.20119]]
 - [[三步模型]]
 - [[相位匹配]]
 - [[量子几何反演]]

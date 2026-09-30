@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_15009-ridge-spin-layer-coupling-and-emergent-ridgetronic"
 type: "papers"
 created: "2026-08-29T16:14:16Z"
-updated: "2026-09-26T05:00:17Z"
+updated: "2026-09-28T05:00:05Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2607.15009-ridge-spin-layer-coupling-and-emergent-ridgetronic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Ridge-Spin-Layer Coupling and Emergent Ridgetronics in 2D Altermagnets
@@ -109,12 +105,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -135,3 +125,11 @@ digest_level: "fulltext"
 **适用边界**：零温 DFT+玻尔兹曼输运（温度展宽/杂质散射/缺陷对 σ_xx=0 与 100% 自旋极化的破坏程度未评估）；候选材料少层/单层制备与输运测量未报道；转角/莫尔工程、拓扑超导交叉、六角/矩形晶格与 p 轨道推广未探；EHE 微观机制与 Berry 曲率/轨道磁化的系统量子几何分析待做；超快动力学与非线性光学响应未计算。
 **代表作**：arXiv:2607.15009；Šmejkal 等（交变磁概念，{C2||OR} 连接）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2412_18385-achieving-low-contact-resistance-through-copper-in"
 type: "papers"
 created: "2026-08-29T16:59:19Z"
-updated: "2026-09-26T04:59:26Z"
+updated: "2026-09-28T04:59:22Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "莫尔超晶格", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2412.18385-achieving-low-contact-resistance-through-copper-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 铜插层双层 MoS₂ 实现低接触电阻
@@ -86,7 +82,25 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Cu 插层降低双层 MoS₂ 接触电阻的第一性原理计算（DFT-D3 + NEGF Landauer-Büttiker）
+
+**原理**：Cu 原子插层双层 MoS₂（A/A′ 堆叠，层间距 7.05 Å，Cu 距上 MoS₂ 2.20 Å/下 1.61 Å）：VASP（GGA+D3 zero-damping，400 eV，4×1×4，力 0.02 eV/Å）优化结构 → NANODCAL DFT-NEGF（双 ζ 极化原子轨道+模守恒赝势，15×1×1）输运计算；器件 Cu-MoS₂/BL-MoS₂/Cu-MoS₂（HfO₂ 5 Å 介电，沟道 AC 21 Å/ZZ 22 Å）；Landauer-Büttiker 算电流，R=V/2I 从 I-V 提取接触电阻（线性响应区短沟道无散射）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP GGA+D3(zero-damping)；400 eV；4×1×4；力 0.02 eV/Å；能量 10⁻⁸ eV/atom；层间距 7.05 Å；Cu 距上/下 2.20/1.61 Å | §研究方法 |
+| NEGF 设置 | NANODCAL；双 ζ 极化原子轨道+模守恒赝势；15×1×1 k 点 | §输运计算 |
+
+**适用边界**：页面提取限方法节（接触电阻数值在结果）；线性响应区假设；AC/ZZ 两方向差异源于各向异性。
+**代表作**：本文（arXiv:2412.18385）；工具链：VASP + NANODCAL
+*方法卡回补 2026-09-28*

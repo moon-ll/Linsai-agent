@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_16892-machine-learning-assisted-high-throughput-prediction-of-moir"
 type: "papers"
 created: "2026-08-29T06:52:26Z"
-updated: "2026-09-26T04:59:16Z"
+updated: "2026-09-28T04:59:16Z"
 tags: []
-related: ["2512.16892", "arpes", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2512.16892", "arpes", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2512.16892-machine-learning-assisted-high-throughput-prediction-of-moir.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:12Z"
 merged_from: ["wiki/papers/2512.16892.md"]
-
-
 ---
 
 • # Machine learning assisted high throughput prediction of moiré materials
@@ -131,5 +127,26 @@ merged_from: ["wiki/papers/2512.16892.md"]
 - [[2512.16892]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：ML 辅助高通量莫尔双层的随机森林插值工作流（局部位型网格 WTB + PyBinding + KPM 态密度）
+
+**原理**：四步工作流：① MC2D 库筛 435 稳定材料（Eb<20 meV/Å² 重点 78 种）；② 局部位型近似：未扭转双层 10×10 平移位型网格（面外弛豫）+ Wannier90 WTB 提取层间跃迁 t_ij(r)；③ 随机森林回归：输入 (r,ϕ) 拟合跃迁（仅 >0.01 eV 轨道对训练，100 点小样本抗过拟合）；④ PyBinding 构造任意扭角双层哈密顿量（无连续模型拟参），KPM 算有限圆盘（R=50 Å，~10⁶×10⁶）局域态密度（中心 10 Å 平均抑边界模式）——ML 辅助高通量预测莫尔磁性/电子学。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 筛选 | MC2D 435 稳定材料；Eb<20 meV/Å² 重点 78 种 | §数据来源 |
+| 随机森林 | 输入 (r,ϕ)；跃迁幅 >0.01 eV 轨道对；100 位型/体系 | §随机森林回归 |
+| KPM | 圆盘 R=50 Å 开边界；中心 10 Å 平均 | §态密度计算 |
+
+**适用边界**：随机森林限 100 点训练（小样本）；局部位型近似忽略长程应变与弛豫；页面提取限方法节（莫尔磁性结果在正文）。
+**代表作**：本文（arXiv:2512.16892）；工具链：Wannier90 + PyBinding + KPM
+*方法卡回补 2026-09-28*

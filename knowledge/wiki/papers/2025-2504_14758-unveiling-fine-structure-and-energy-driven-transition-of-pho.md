@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2504_14758-unveiling-fine-structure-and-energy-driven-transition-of-pho"
 type: "papers"
 created: "2026-08-29T06:10:59Z"
-updated: "2026-09-26T04:58:42Z"
+updated: "2026-09-28T04:58:46Z"
 tags: []
-related: ["2504.14758", "arpes", "general-attosecond-streaking-20260822", "固体高次谐波", "高次谐波产生"]
+related: ["2504.14758", "arpes", "general-attosecond-streaking-20260822", "固体高次谐波", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2504.14758-unveiling-fine-structure-and-energy-driven-transition-of-pho.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2504.14758"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:34Z"
 merged_from: ["wiki/papers/2504.14758.md"]
-
-
-
 ---
 
 • # Unveiling Fine Structure and Energy-driven Transition of Photoelectron Kikuchi Diffraction
@@ -233,6 +227,26 @@ Kikuchi 衍射首先由 Kikuchi（1928）在电子显微镜中发现，长期用
 
 > 注：本论文属于 **photoelectron Kikuchi diffraction / XPD** 领域，与课题 "general-attosecond-streaking" 的 attosecond streaking 技术有所不同，但共享高能光电子角分布测量、CDAD 和动量显微术等技术要素。论文中关于电子动能与衍射结构演化、非弹性散射展宽效应的发现，对理解高次谐波产生中的电子动力学和角分辨测量具有一定参考价值。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：全相对论一步光发射模型 + 动量显微镜（Si/Ge 价带精细结构硬 X 射线光电子）
+
+**原理**：SPRKKR 多重散射 KKR 格林函数方法解 Dirac 方程（含 SOC），LDA 势 + 原子球近似；光发射用全相对论一步模型，末态取时间反演 LEED 态（6 eV–数 keV），复内势 V₀(E)=V₀ᵣ+iV₀ᵢ（虚部对应 IMFP）；原子层序列建模，分波基 + 平面波 G_hkl 耦合；实验在 DESY PETRA III P22 用动量显微镜全场成像（硬 X 射线），Diamond I09 做软 X 射线 CDAD，模拟与实验直接比对提取能量驱动精细结构跃迁。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 晶格常数 | Si(100) a=5.431 Å；Ge(100) a=5.657 Å（实验 FCC 值） | §理论 |
+| 收敛参数 | lmax=4；G_hkl 截断 45 起按能量增至 57/69/89/97/145/169/193 | §计算细节 |
+| 硬 X 实验 | PETRA III P22 动量显微镜，光斑 50×50 µm²，Si(331) 单色器分辨 150 meV | §实验方法 |
+| 软 X CDAD | Diamond I09，光斑 50×100 µm²，分辨 100 meV | §实验方法 |
+
+**适用边界**：ASA 近似对低对称体系精度受限；一步模型依赖 Pendry 末态假设；动量显微镜接受角与能量分辨折中限制精细结构分辨。
+**代表作**：本文（arXiv:2504.14758）；工具链：SPRKKR + PETRA III P22 / Diamond I09
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -240,5 +254,6 @@ Kikuchi 衍射首先由 Kikuchi（1928）在电子显微镜中发现，长期用
 - [[arpes]]
 - [[general-attosecond-streaking-20260822]]
 - [[固体高次谐波]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

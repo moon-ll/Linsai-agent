@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_07324-anomalous-autler-townes-splitting-in-resonant-multiphoton-io"
 type: "papers"
 created: "2026-08-29T04:57:49Z"
-updated: "2026-09-26T05:00:03Z"
+updated: "2026-09-28T18:53:54Z"
 tags: []
-related: ["交变磁体", "高次谐波产生"]
+related: ["2606.07324", "交变磁体", "量子度规", "高次谐波产生"]
 source_raw: "2026-2606.07324-anomalous-autler-townes-splitting-in-resonant-multiphoton-io.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 异常Autler-Townes分裂：亮压缩真空驱动的共振多光子电离
@@ -114,9 +110,31 @@ $$Y_R^{(p)} \propto g^{(p)}\langle n \rangle^p$$
 
 - 蒸馏自全文（deep-read）：Zhang et al., "Anomalous Autler-Townes Splitting in Resonant Multiphoton Ionization Driven by Bright Squeezed Vacuum", arXiv:2606.07324 (2026)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亮压缩真空驱动共振多光子电离的完全 QED 模拟（y 表象传播 + 扩展 Jaynes-Cummings 解析标度律）
+
+**原理**：光场与电子同时量子化的完全 QED 处理：联合 atom-field 波函数 |Ψ⟩=Σ_n∫dx ψ_n(x,t)|x⟩⊗|n⟩，哈密顿量含单光子耦合 λf(t)x(a+a†)；数值上变换到 y 表象在相互作用图景传播，使大光子数/强压缩参数区完全量子模拟可行；解析上构建含电离连续统的扩展 Jaynes-Cummings 模型，揭示 BSV 光子数统计对 AT 分裂的重塑——p 阶 ATI 通道采样光子数扇区 N*_p = 2pn̄，AT 分裂 Δε_BSV(p) = 2D_ge λ√(2pn̄)，与相干驱动 Δε_C = 2D_ge λ√n̄ 之比为 √(2p)：AT 分裂随 ATI 阶次单调增长（相干驱动则阶次无关），且 coincidence 谱双支结构证明联合电子-场态不可分离（光-物质纠缠）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 原子模型 | 1D 软核势 V(x) = −1/√(x²+1)；基态 E_g = −0.6698 a.u.；第一激发态 E_e = −0.2749 a.u.；共振跃迁频率 ω = 0.3949 a.u. | 研究方法 |
+| 驱动脉冲 | 31 fs FWHM；共振频率 ω = 0.3949 a.u.；BSV 与相干脉冲对比；强度 1.0×10¹¹ 与 1.0×10¹³ W/cm² 两档 | 研究方法 / 主要发现 |
+| 标度律 | Δε_BSV/Δε_C = √(2p)（p 为 ATI 阶次，n̄ 为平均光子数）；与完全 QED 模拟高度吻合 | 主要发现与核心结论 |
+| BSV 增强演化 | 产额比 R_p(I) = Y_p,BSV/Y_p,C：低强度限 ≈ g^(p+1)（直接 (p+1) 光子电离主导）→ 高强度限 ≈ g^(p)（共振通道主导）；高阶 ATI 通道 Rabi 振荡建立更快 | 主要发现与核心结论 |
+
+**适用边界**：单电子 1D 模型（多电子关联与光子统计的耦合未知）；共振 regime only（非共振 BSV 驱动的阶次依赖待探）；强耦合区 HHG 未系统研究；实验验证极具挑战（BSV fs 脉冲产生与单发诊断已实现，但强耦合多光子电离实验未做）；CHSH 类纠缠表征仅 von Neumann 熵增长（宏观纠缠资源的认证未展开）。
+**代表作**：Zhang et al.（arXiv:2606.07324，2026，BSV 驱动共振多光子电离的异常 AT 分裂）。可实验检验特征：√(2p) 标度律——通过驱动波长/强度扫描系统检验 ATI 通道对光子统计的采样行为。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.07324]]
 - [[交变磁体]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

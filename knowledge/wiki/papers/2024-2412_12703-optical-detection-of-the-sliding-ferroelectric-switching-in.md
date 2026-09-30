@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2412_12703-optical-detection-of-the-sliding-ferroelectric-switching-in"
 type: "papers"
 created: "2026-08-29T14:01:39Z"
-updated: "2026-09-26T04:58:26Z"
+updated: "2026-09-28T04:58:34Z"
 tags: []
-related: ["pump-probe", "强场超快"]
+related: ["pump-probe", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2412.12703-optical-detection-of-the-sliding-ferroelectric-switching-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Optical detection of the sliding ferroelectric switching in hBN with a WSe2 monolayer  
@@ -107,9 +103,29 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：滑移铁电开关的光学检测（hBN/hBN 铁电界面 + WSe₂ trion/激子比读出 + 平板电容标定）
+
+**原理**：撕裂-堆叠制备 marginally twisted hBN/hBN 铁电界面（650 °C/6 h 真空退火减小残余转角增大畴尺寸），器件 graphite 背栅/hBN(FE 界面)/WSe₂ 单层/薄 hBN（FE 界面距 WSe₂ ~6 nm，总 hBN ~122 nm）；KFM 表征（转移前 AB/BA 畴势差 ~200 mV、加盖后 ~115 mV）；4 K µ-PL（HeNe 1.96 eV，常规 10 µW/扫描图 1 µW，NA 0.82 分辨 ~500 nm）读出：以 X_S⁻/X⁰（负 trion 与中性激子积分强度比）作为 WSe₂ 负掺杂指标，PL mapping + 滞后回线随预加电场读取 FE 畴态——光学检测滑移铁电开关；平板电容模型 Δn=ε₀ε_hBN ΔV/(et)（ε=3.4、t=122 nm）标定载流子/电场。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 栅压标定 | ±0.5 V → 最大载流子密度 ~8×10¹⁰ cm⁻²、电场 ~0.004 V/nm；±13 V → ±0.11 V/nm | §栅压/电场标定 |
+| KFM 畴势差 | 转移前 ~200 mV；转移加盖后 ~115 mV | §表征手段 |
+| PL 条件 | 4 K（部分 5 K）；HeNe CW 1.96 eV；10 µW（常规）/1 µW（扫描图）；NA 0.82；分辨 ~500 nm | §微区光致发光 |
+
+**适用边界**：trion/激子比为间接读出（掺杂-强度比标定依赖激子物理模型）；无 FE 畴对照器件排除本底（对比器件结果在正文）；平板电容模型忽略边缘场。
+**代表作**：本文（arXiv:2412.12703）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[pump-probe]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

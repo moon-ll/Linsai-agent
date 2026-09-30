@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_13707-van-der-waals-ferroelectric-waveguides-produce-giant-optical"
 type: "papers"
 created: "2026-08-29T07:54:36Z"
-updated: "2026-09-26T04:59:55Z"
+updated: "2026-09-28T04:59:46Z"
 tags: []
-related: ["固体高次谐波", "强场超快", "高次谐波产生"]
+related: ["固体高次谐波", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2605.13707-van-der-waals-ferroelectric-waveguides-produce-giant-optical.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Van der Waals ferroelectric waveguides produce giant optical spin-splitting on sub-micrometer scales
@@ -78,5 +74,22 @@ digest_level: "fulltext"
 
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：NbOI₂ 铁电波导巨光学非线性（飞秒泵浦-探测动态 Stark 成像 + 全 Stokes 参数成像 + MLMC 哈密顿量 + Rashba-Dresselhaus 投影）
+
+**原理**：CVT NbOI₂ 波导（265 nm 厚/晶轴解理）：① 飞秒泵浦-探测动态 Stark 成像跟踪全内反射势垒外光传播时空演化；② 全 Stokes 参数成像（旋转 λ/4+固定偏振器→S₀–S₃ 空间/动量分辨）验证自旋-动量锁定；③ 角分辨 Stokes 成像验证等频轮廓；MLMC 哈密顿量（双轴各向异性+强光-物质耦合+波导多模）+ 等效 Rashba-Dresselhaus 投影 H_RD=H_c I+G·σ。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 波导 | NbOI₂ 265 nm 厚；CVT 合成+机械剥离 | §研究方法 |
+
+**适用边界**：页面提取限方法框架（巨非线性光学结果在正文）。
+**代表作**：本文（arXiv:2605.13707）
+*方法卡回补 2026-09-28*

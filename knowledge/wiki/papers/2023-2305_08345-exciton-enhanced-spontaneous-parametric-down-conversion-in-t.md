@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2305_08345-exciton-enhanced-spontaneous-parametric-down-conversion-in-t"
 type: "papers"
 created: "2026-08-29T12:28:47Z"
-updated: "2026-09-26T04:58:03Z"
+updated: "2026-09-28T04:58:13Z"
 tags: []
-related: ["交变磁体", "强场超快", "相位匹配"]
+related: ["交变磁体", "强场超快", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2023-2305.08345-exciton-enhanced-spontaneous-parametric-down-conversion-in-t.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Exciton-Enhanced Spontaneous Parametric Down-Conversion in Two-Dimensional Crystals
@@ -80,4 +76,6 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

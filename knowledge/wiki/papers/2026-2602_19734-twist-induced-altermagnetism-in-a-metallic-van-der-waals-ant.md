@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2602_19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant"
 type: "papers"
 created: "2026-08-29T02:51:52Z"
-updated: "2026-09-26T04:59:37Z"
+updated: "2026-09-28T04:59:31Z"
 tags: []
-related: ["2602.19734", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2602.19734", "MnPS3", "Wannier函数", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2602.19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:18Z"
 merged_from: ["wiki/papers/2602.19734.md"]
-
-
 ---
 
 • # Twist-induced altermagnetism in a metallic van der Waals antiferromagnet
@@ -193,8 +189,26 @@ merged_from: ["wiki/papers/2602.19734.md"]
 
 - [[2602.19734]]
 - [[MnPS3]]
+- [[Wannier函数]]
 - [[arpes]]
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转诱导金属 vdW 磁体交变磁性（VASP+D2+SSG+VAMPIRE：Fe₂CoGaTe₂ 21.79°）
+
+**原理**：VASP（GGA，500 eV，D2，真空 15 Å）+ Wannier90（Fe/Co d + Ga/Te p）+ TB2J 交换 + VAMPIRE 原子自旋模拟 T_N + SSG 对称性分析；体系：双层 Fe₃GaTe₂、x=1/3 掺杂双层 Fe₂CoGaTe₂、扭转角 21.79° 双层 Fe₂CoGaTe₂——扭转诱导金属 vdW 磁体交变磁性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP GGA（LDA 验证层间 AFM 稳健）；500 eV；D2；真空 15 Å；Wannier Fe/Co d+Ga/Te p | §研究方法 |
+| 体系 | 双层 Fe₃GaTe₂；Fe₂CoGaTe₂ x=1/3；扭转角 21.79° | §材料体系 |
+
+**适用边界**：页面提取限方法节（T_N/自旋劈裂数值在结果）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2602.19734）；工具链：VASP+Wannier90+TB2J+VAMPIRE+SSG
+*方法卡回补 2026-09-28*

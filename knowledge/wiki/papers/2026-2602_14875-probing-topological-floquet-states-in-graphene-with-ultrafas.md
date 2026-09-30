@@ -71,3 +71,13 @@ digest_level: "abstract"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：石墨烯拓扑 Floquet 态的超快探测（摘要级）
+
+**原理**：超快探测石墨烯中拓扑 Floquet 态——题录页未含研究方法节。
+
+**适用边界**：页面为摘要级题录（73 行，无研究方法节）；不虚构参数，待精读后升级。
+**代表作**：本文（arXiv:2602.14875）
+*方法卡回补 2026-09-28*

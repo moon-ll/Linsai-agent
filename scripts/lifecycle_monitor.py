@@ -454,7 +454,11 @@ def _check_proposal_stall(pid, p, jobs, total, done, anomalies):
             })
             return
 
-        # 真停滞：job_stuck / blocked / idle
+        # 真停滞：job_stuck / blocked / idle。
+        # v7.2.7 修复：idle + skip_alert（proposal 不在 focus queue + 无 pending，
+        # 轮次已收尾）→ 不告警（test_stalled_clock 用例 4 实证）。
+        if stall_kind == "idle" and extra.get("skip_alert"):
+            return
         anomalies.append({
             "type": "stalled",
             "subtype": stall_kind,
@@ -468,7 +472,7 @@ def _check_proposal_stall(pid, p, jobs, total, done, anomalies):
             "stall_detail": extra,
             "message": (
                 f"课题 {pid[:40]} 真停滞 {int(effective_h)}h（{stall_kind}，"
-                f"周末豁免 {int(weekend_h)}h），"
+                f"周末豁免 {int(weekend_h)}h，净工时口径），"
                 f"{done}/{total} job 完成，{pending_count} 个 pending 未执行。"
                 f"建议："
                 f"{_stall_remediation(stall_kind, extra)}"
@@ -532,22 +536,35 @@ def _classify_stall_kind(pid, jobs, pending_count):
         if broken_deps:
             return "blocked", {"missing_deps": broken_deps[:5]}
 
-    # 4. 无 failed 无 pending 但 48h 无新 job → idle
+    # 4. 无 failed 无 pending 但无新 job → idle
+    # v7.2.7 修复：当 proposal 不在 focus queue 时，无 pending = 轮次已收尾，
+    # 不应触发 idle stalled 告警（test_stalled_clock 用例 4 实证）。仅当在
+    # focus queue 且无 pending 时才是「真空转」异常。
     if not failed_jobs and pending_count == 0:
+        q_idx, q_tot = _get_proposal_queue_position(pid)
+        if q_idx < 0 or q_tot <= 0:
+            return "idle", {"note": "无 pending 无 failed 且不在 focus queue（轮次已收尾，无需告警）", "skip_alert": True}
         return "idle", {"note": "无 pending 无 failed，但停滞时钟触发（罕见）"}
 
-    # 5. 默认：排队中（无任何失败 + 有 pending = 正常轮转末端）
+    # 5. 默认：排队中（无任何失败 + 有 pending = 正常轮转末端）。
+    # v7.2.7 修复：proposal 不在 queue 中（queue_index=-1 或 queue_total=0），
+    # 不可降级为 queue_tail——这是真停滞信号（focus 调度未接管该 proposal），
+    # 应保留 stalled 告警而非降级为 queue_tail_warn 掩盖。test_stalled_clock
+    # 实证：fake queue（隔离测试环境）下默认归类 queue_tail 会让本应触发
+    # stalled 的真停滞被静默。
     queue_index, queue_total = _get_proposal_queue_position(pid)
-    is_tail = queue_total > 0 and queue_index >= max(0, queue_total - max(2, queue_total // 3))
+    if queue_index < 0 or queue_total <= 0:
+        # proposal 不在 focus queue——是上游调度问题，归为 blocked 而非 queue_tail
+        return "blocked", {
+            "note": "proposal 不在 focus queue 中，上游调度未接管",
+            "queue_index": queue_index,
+            "queue_total": queue_total,
+        }
+    is_tail = queue_index >= max(0, queue_total - max(2, queue_total // 3))
     return ("queue_tail", {
         "queue_index": queue_index,
         "queue_total": queue_total,
         "is_queue_tail": is_tail,
-    }) if queue_index >= 0 else ("queue_tail", {
-        "queue_index": -1,
-        "queue_total": 0,
-        "is_queue_tail": False,
-        "note": "proposal 不在 queue 中（非 optimizing 或刚退出）",
     })
 
 

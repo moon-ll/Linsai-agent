@@ -1,23 +1,19 @@
 ---
-
-
 title: "2023-2309_01021-higher-harmonic-generation-in-the-driven-mott-hubbard-model"
 type: "papers"
 created: "2026-08-29T05:11:51Z"
-updated: "2026-09-26T04:58:04Z"
+updated: "2026-09-28T04:58:14Z"
 tags: []
-related: ["2309.01021", "dmft", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2309.01021", "dmft", "general-quantum-geometry-inversion-20260726", "交变磁体", "强关联体系", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.01021-higher-harmonic-generation-in-the-driven-mott-hubbard-model.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:54Z"
 merged_from: ["wiki/papers/2309.01021.md"]
-
-
 ---
 
 • # Higher-harmonic generation in the driven Mott-Hubbard model
@@ -229,8 +225,11 @@ $$J(t) \approx 1.4\,\sqrt{\frac{U}{2T}\left(\frac{nqE_0\ell}{U}\right)^n \frac{1
 - [[dmft]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[交变磁体]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

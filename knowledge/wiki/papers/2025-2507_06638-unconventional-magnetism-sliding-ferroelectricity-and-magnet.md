@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_06638-unconventional-magnetism-sliding-ferroelectricity-and-magnet"
 type: "papers"
 created: "2026-08-29T12:56:50Z"
-updated: "2026-09-27T04:58:22Z"
+updated: "2026-09-28T04:58:55Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "自旋空间群对称性分析", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "交变磁体", "强场超快", "自旋空间群对称性分析", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.06638-unconventional-magnetism-sliding-ferroelectricity-and-magnet.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 维度驱动的交变磁 crossover、滑移铁电性与可调磁光克尔效应：H′-Co₂CF₂ 多铁双层的第一性原理研究
@@ -109,6 +105,24 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：H′-Co₂CF₂ 双层非常规磁性与滑移铁电共存的 SSG/MSG 分析（DFT-D3 + Kerr 角模拟）
+
+**原理**：MXene H′-Co₂CF₂（F-Co-C-Co-F 五原子层）双层：PE 相（AA′ 堆叠反铁电，P6̄m2）与滑移 [2/3,1/3] 得到的两个等价 FE 相（AB 堆叠，P3m1，P=±2.17 µC/cm²）；VASP（PAW/PBE，600 eV，U_eff(Co-d)=2.0 eV，DFT-D3，真空 20 Å，12×12×1，力 <0.001 eV/Å/应力 <0.1 kbar，含 SOC，有限差分声子）+ 自旋空间群/磁空间群分类（PE: P6̄′m′2 III 型；FE-AFM: P3m′1；四多铁态 (+P,±L)/(−P,±L) 的 T、Mc、TMc 等价）；Kerr 角：频率依赖有效介电张量+有效表面光学电导率+有效层厚模拟（含衬底 ns=0.78 增强效应）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW/PBE；600 eV；U_eff=2.0 eV（Co-d）；D3；真空 ≥20 Å；12×12×1；力 <0.001 eV/Å | §DFT 计算细节 |
+| 极化 | P = ±2.17 µC/cm²（FE 相） | §材料体系 |
+
+**适用边界**：页面提取限方法节（Kerr 角/T_c 数值在结果）；有效层厚近似用于 2D Kerr 模拟；U_eff 经验取值。
+**代表作**：本文（arXiv:2507.06638）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -116,6 +130,7 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[强场超快]]
 - [[自旋空间群对称性分析]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

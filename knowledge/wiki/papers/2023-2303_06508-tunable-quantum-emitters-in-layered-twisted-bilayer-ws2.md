@@ -1,23 +1,19 @@
 ---
-
-
 title: "2023-2303_06508-tunable-quantum-emitters-in-layered-twisted-bilayer-ws2"
 type: "papers"
 created: "2026-09-27T03:33:25Z"
-updated: "2026-09-27T12:17:45Z"
+updated: "2026-09-28T04:58:12Z"
 tags: []
-related: ["general-mos2-20260905", "相位匹配"]
+related: ["Tunable Quantum Emitters in Layered Twisted Bilayer WS2", "general-mos2-20260905", "相位匹配"]
 source_raw: "2023-2303.06508-tunable-quantum-emitters-in-layered-twisted-bilayer-ws2.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:45Z"
 merged_from: ["wiki/papers/2303.06508.md"]
-
-
 ---
 
 • # 扭转双层 WS2 界面手性非线性：三维非线性光学超材料的新范式（全文深读笔记）
@@ -124,12 +120,6 @@ merged_from: ["wiki/papers/2303.06508.md"]
 ### 潜在研究方向（Future Directions）
 后续方向包括：探索其他层数奇偶组合的伪螺旋对称条件；将该原理扩展到 MoS2、WSe2 等异质扭转组合；非线性体化条件下相位匹配与传播效应的定量分析；以及在 THz/中红外驱动下向三阶、四阶非线性过程的推广以涵盖阿秒与量子光源应用。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-mos2-20260905]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -149,3 +139,11 @@ merged_from: ["wiki/papers/2303.06508.md"]
 **适用边界**：界面 χ_xyz 为层间波函数耦合合作效应，对扭转角失配敏感（制备缺陷使 χ_xxx 不完全为零、χ_xyz 空间不均）；斜入射差分要求样品透明可透射；激子增强仅当 SH 频率与 A/B 激子共振；八层 χ_xxx 残留归因再吸收与 ±1° 对准不完美；界面手性微观起源（层间耦合/moiré 势定量贡献）缺第一性原理预测；高阶非线性通道（三阶及以上在扭转堆中的解禁规律）未触及；数据未公开仓库（可复现性受限）。⚠ 元数据差异：frontmatter 题名'Tunable Quantum Emitters in Layered Twisted Bilayer WS2 (Yuanjun Liu et al.)'与实际全文（Kim, Jin, Wang, He, Christensen, Mele, Zhen《3D nonlinear optical metamaterials from twisted 2D van der Waals interfaces》UPenn/MIT, arXiv:2303.06508）不一致，按页面纪律标注待人工核实。
 **代表作**：Kim et al.（UPenn/MIT）arXiv:2303.06508 (2023)；Yao et al., Sci. Adv. 7, eabe8691（BN 垂直超晶格前作）；关联课题 general-mos2-20260905
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Tunable Quantum Emitters in Layered Twisted Bilayer WS2]]
+- [[general-mos2-20260905]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

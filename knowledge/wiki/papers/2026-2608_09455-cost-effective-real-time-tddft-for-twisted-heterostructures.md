@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_09455-cost-effective-real-time-tddft-for-twisted-heterostructures"
 type: "papers"
 created: "2026-08-29T11:24:03Z"
-updated: "2026-09-26T05:00:28Z"
+updated: "2026-09-28T05:00:13Z"
 tags: []
-related: ["强场超快", "相位匹配", "高次谐波产生"]
+related: ["强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2608.09455-cost-effective-real-time-tddft-for-twisted-heterostructures.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # A non-Markovian approach to spin-phonon coherence and the breakdown of the Markovian approximation
@@ -81,5 +77,6 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

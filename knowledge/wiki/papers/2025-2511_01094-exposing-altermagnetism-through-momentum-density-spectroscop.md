@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2511_01094-exposing-altermagnetism-through-momentum-density-spectroscop"
 type: "papers"
 created: "2026-08-29T07:02:50Z"
-updated: "2026-09-26T04:59:08Z"
+updated: "2026-09-28T04:59:09Z"
 tags: []
-related: ["arpes", "pump-probe", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "pump-probe", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.01094-exposing-altermagnetism-through-momentum-density-spectroscop.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Exposing Altermagnetism through Momentum Density Spectroscopy
@@ -137,6 +133,24 @@ digest_level: "fulltext"
 - [[pump-probe]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：经动量密度谱学揭示交变磁性（ELK APW+lo，RuO₂/CrSb/MnTe 无 SOC 动量密度）
+
+**原理**：ELK 全势 APW+lo（PBE-GGA，全部不含 SOC——既有研究表明 SOC 对交变磁自旋织构影响不大）：在 Ru/Cr/Mn 位人为破缺对称作不等价原子处理得交变磁态；动量密度计算揭示交变磁性的动量空间签名。参数：RuO₂ 四方（a=4.492/c=3.1061 Å，DFT+U=2.8 eV/J=0.2 AMF，20×20×30/3330 不可约 k）；CrSb（a=4.121/c=5.467 Å，标准 DFT，20×20×15）；MnTe（a=4.158/c=6.726 Å，DFT+U=4 eV/J=0.97 FLL 故意取绝缘体证明方法对绝缘体敏感；纯 GGA 下金属同样呈现交变磁结构）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| RuO₂ | a=4.492/c=3.1061 Å；U=2.8 eV/J=0.2 eV（AMF）；20×20×30（3330 不可约 k） | §材料参数与计算设置 |
+| CrSb/MnTe | CrSb a=4.121/c=5.467 Å 标准 DFT；MnTe a=4.158/c=6.726 Å U=4 eV/J=0.97 eV（FLL） | §材料参数与计算设置 |
+
+**适用边界**：无 SOC 为刻意选择（交变磁定义域）；RuO₂ 的 U/AMF 与 MnTe 的 U/FLL 为诱导磁态所用（材料依赖）；页面提取限方法节（动量密度结果在正文）。
+**代表作**：本文（arXiv:2511.01094）；工具链：ELK（APW+lo）
+*方法卡回补 2026-09-28*

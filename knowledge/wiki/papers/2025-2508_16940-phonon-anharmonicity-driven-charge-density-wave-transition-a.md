@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_16940-phonon-anharmonicity-driven-charge-density-wave-transition-a"
 type: "papers"
 created: "2026-09-27T00:17:42Z"
-updated: "2026-09-27T04:58:24Z"
+updated: "2026-09-28T04:59:00Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2508.16940-phonon-anharmonicity-driven-charge-density-wave-transition-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Phonon anharmonicity-driven charge density wave transition and ultrafast dynamics in 1T-TaS2/TaSe2
@@ -103,9 +99,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：声子非简谐性驱动 CDW 相变的第一性原理非简谐+MLFF 大超胞模拟（软模判据 + FSN/EPC 判别）
+
+**原理**：第一性原理非简谐声子计算定量预测 CDW 相变温度/临界压力（软模消失判据），电子机制用双判据：χ′/χ″ 峰位落 Q_CDW 判 Fermi surface nesting（FSN）、声子线宽 γ 在 Q_CDW 尖峰判电声耦合（EPC）；MLFF-AIMD（on-the-fly 机器学习力场，Jinnouchi/Karsai/Kresse 方案，200/300 K AIMD 采样训练）在 DFT 精度下模拟 10×10×2 CDW 超胞 7800 原子的有限温/压（5–500 K、0–6 GPa、30 ps）成核与熔化路径；有限温声子频率经 DYNAPHOPY mode decomposition 提取。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PBE；500 eV；rev-vdW-DF2 非局域泛函；Γ 中心分辨率 0.02 Å⁻¹ | §参数表 |
+| 声子 | 6×6×2 超胞有限位移（PHONOPY）；线宽/EPC 用 QE；MD 系综 NVT Nosé-Hoover（动力学用 NPT） | §参数表 |
+| 相变 MD | 7800 原子；5–500 K；0–6 GPa；30 ps；步长 1 fs | §参数表 |
+
+**适用边界**：MLFF 力场精度限训练分布内（相变路径外推依赖采样充分）；mode decomposition 假设模式可分；页面提取限方法节（T_c/临界压力预测值在结果）。
+**代表作**：本文（arXiv:2508.16940）；工具链：VASP + PHONOPY + QE + DYNAPHOPY + MLFF
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

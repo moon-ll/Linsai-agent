@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2021-1910_07893-observation-of-interband-collective-excitations-in-twisted-b"
 type: "papers"
 created: "2026-08-29T04:00:18Z"
-updated: "2026-09-26T04:57:59Z"
+updated: "2026-09-28T04:58:09Z"
 tags: []
-related: ["1910.07893", "2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快"]
+related: ["1910.07893", "2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to", "Chern数", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2021-1910.07893-observation-of-interband-collective-excitations-in-twisted-b.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41567-021-01327-8"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:49Z"
 merged_from: ["wiki/papers/1910.07893.md", "wiki/papers/2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to.md"]
-
-
-
 ---
 
 • # Observation of interband collective excitations in twisted bilayer graphene
@@ -265,15 +259,6 @@ merged_from: ["wiki/papers/1910.07893.md", "wiki/papers/2021-1910_07893-collecti
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1910.07893]]
-- [[2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -305,3 +290,16 @@ merged_from: ["wiki/papers/1910.07893.md", "wiki/papers/2021-1910_07893-collecti
 **适用边界**：适用电荷中性、近魔角（θ≈1.1°–1.35°）、室温的 hBN 封装 TBG，且依赖针尖-界面 Fabry–Pérot 腔与局部光学活性区域；大应变/赝磁场解释被作者排除（需不合理大应变），Drude 拟合对本带间激元失效。
 **代表作**：Barcons-Ruiz et al. 2021, Nature Physics (arXiv:1910.07893)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1910.07893]]
+- [[2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to]]
+- [[Chern数]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

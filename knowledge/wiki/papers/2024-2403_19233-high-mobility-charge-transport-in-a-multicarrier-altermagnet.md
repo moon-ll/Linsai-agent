@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2403_19233-high-mobility-charge-transport-in-a-multicarrier-altermagnet"
 type: "papers"
 created: "2026-09-26T23:42:42Z"
-updated: "2026-09-27T04:58:04Z"
+updated: "2026-09-28T04:58:18Z"
 tags: []
-related: ["High mobility charge transport in a multicarrier altermagnet CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["High mobility charge transport in a multicarrier altermagnet CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "量子度规"]
 source_raw: "2024-2403.19233-high-mobility-charge-transport-in-a-multicarrier-altermagnet.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:44Z"
 merged_from: ["wiki/papers/2403.19233.md"]
-
-
 ---
 
 • # High mobility charge transport in a multicarrier altermagnet CrSb — 深度研究笔记
@@ -183,6 +179,25 @@ I have the complete picture. Let me also note that this paper appeared in my mem
 - **多载流子拟合的非唯一性**：作者采用的四载流子模型虽然在低场 σ_yy 与高场 σ_xxx 上均拟合良好，但载流子数与迁移率的解并非唯一，应结合 de Haas–van Alphen 振荡或第一性原理能带计算加以约束。
 - **温度依赖与相变探测**：T_N ≈ 700 K 远超常规液氦温区，目前数据仅覆盖低温；奈尔温度附近的输运行为、可能的对称性破缺或拓扑相变尚未在文中涉及。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb 单晶 Sn 助熔剂生长 + 磁输运（多载流子交变磁体高迁移率电荷输运）
+
+**原理**：Sn 助熔剂法生长 CrSb 单晶（六方棒状沿 c 轴伸长），XRD/Laue 标定取向（侧面 {011̄0}、底面 {0001}）；四端法 PPMS 磁输运测量（多载流子分析迁移率与载流子浓度），结合磁测量表征交变磁基态下的输运各向异性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 生长配比 | Cr:Sb:Sn = 1:1:15 摩尔比；氧化铝坩埚 + 抽真空石英安瓿 | §实验 |
+| 热处理 | 900 °C 保温 48 h，缓冷至 400 °C 后离心去助熔剂 | §实验 |
+| 输运 | 四端法，PPMS（Quantum Design） | §实验 |
+
+**适用边界**：Sn 助熔剂残留可能影响输运（需 EDX/成分验证）；单晶品质与助熔剂法通用的包裹物风险；多载流子拟合对模型选择敏感。
+**代表作**：本文（arXiv:2403.19233）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -191,4 +206,5 @@ I have the complete picture. Let me also note that this paper appeared in my mem
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

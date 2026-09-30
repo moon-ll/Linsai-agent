@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2606_25843-spontaneous-spin-splitting-and-tunable-valley-pola"
 type: "papers"
 created: "2026-08-29T16:55:59Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:59:58Z"
+tags: []
+related: ["密度泛函微扰理论", "莫尔超晶格"]
 source_raw: "2026-2606.25843-spontaneous-spin-splitting-and-tunable-valley-pola.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Spontaneous spin splitting and tunable valley polarization in a two-dimensional fully compensated ferrimagnet
@@ -85,5 +84,27 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[密度泛函微扰理论]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Janus Mn₂BrI 全补偿亚铁磁体的自旋劈裂/能谷极化/压磁第一性原理设计（DFT+U + DFPT + TB2J/LLG 动力学）
+
+**原理**：VASP PBE+U（Dudarev，U_eff=4 eV 以 HSE06 能带为参照标定）研究 Janus Mn₂BrI 单层（P3m1，Br-Mn-Mn-I 堆叠破反演）：Janus 内建电场打破 PT 对称使体系成为 fully compensated ferrimagnet（cFiM）——无 SOC 即现自发自旋劈裂；含 SOC 后按 Néel 矢量取向计算 MAE 与能谷极化 P_v=E(−K)−E(K)，磁空间群 P3m′1 满足 Onsager 条件允许反常霍尔电导（Kubo 公式 Berry 曲率验证 −K/K 谷 Ω_z 符号相反）；MLWF 紧束缚 + TB2J（格林函数）提取磁交换/单离子各向异性/DM 相互作用，VAMPIRE 解原子级 LLG 方程（60×60 nm）得 Néel 温度；双轴应变与空穴掺杂（0.01–0.05 hole/f.u.）扫描调控 MAE、能谷极化与压磁效应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP PBE-GGA PAW；截断 700 eV；真空 >25 Å；Γ 中心 18×18×1 k 网格；力 <0.01 eV/Å；U_eff 测试 0–5 eV 取 4 eV | 研究方法 |
+| 稳定性 | DFPT 声子（6×6×1 超胞、4×4×1 k 网格、PHONOPY）无虚频；300 K AIMD（4×4×1 超胞、Nosé-Hoover、8 ps、步长 3 fs）结构稳定 | 研究方法 |
+| 磁基态与劈裂 | AFM1（面内 FM/面间 AFM）全 U_eff 范围最低；Γ 点自发自旋劈裂高达 0.54 eV（超一般 SOC）；间接带隙 1.5 eV | 主要发现与核心结论 |
+| 能谷极化与磁各向异性 | 本征面内易磁化（E₀₀₁−E₁₀₀ = 18 μeV/f.u.）；Néel 矢量转面外 c 轴时 P_v = 37.8 meV（ferrovalley）；空穴掺杂稳定 PMA（0.05 hole/f.u. 时 MAE = 0.21 meV/f.u.） | 主要发现与核心结论 |
+| 应变调控 | |MAE| 最高 3.98 meV/f.u.（−4% 压应变 + 0.05 hole/f.u.）；4% 拉应变下 P_v = 47.91 meV、−K/K 谷自旋劈裂 64.93/83.61 meV；压磁效应符号翻转（拉应变饱和正值、约 −3% 压应变饱和负值，0.02 hole/f.u. 时 0.02 μ_B/f.u.） | 主要发现与核心结论 |
+| 磁转变温度 | 本征 Néel 温度 500 K（LLG/VAMPIRE：60×60 nm、2,000,000 步、时间步长 5×10⁻⁴ fs）；−4% 压应变 + 0.02 hole/u.c. 提高到 650 K | 主要发现与核心结论 / 研究方法 |
+
+**适用边界**：未直接给出 AHC 的 Kubo 数值（仅由 Berry 曲率差异推断，内禀/外禀/散射贡献未区分）；DFT+U/HSE06 静态近似（动态关联、激子效应对 1.5 eV 隙与 37.8 meV 谷极化的定量影响未知）；空穴掺杂在计算中靠改电子数（栅压/化学掺杂的实现与屏蔽未建模）；Néel 矢量翻转动力学与超快光学响应未探索；材料合成未验证。
+**代表作**：Lv, Li, Zhang, Dai, Li, Shao（arXiv 2606.25843）。核心定位：cFiM 比共线 AFM（PT 守恒禁 AVH）与 altermagnet（自旋相反子晶格仍由对称操作联系）对称约束更宽松——自旋劈裂 + 能谷极化 + AVH 可读出三者相容。强场接口：Néel 矢量方向决定贝利曲率谷分布 → 超快光学读出磁序的电学通道。
+*方法卡回补 2026-09-28*

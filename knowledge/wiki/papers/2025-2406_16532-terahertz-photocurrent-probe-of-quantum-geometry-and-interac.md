@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2406_16532-terahertz-photocurrent-probe-of-quantum-geometry-and-interac"
 type: "papers"
 created: "2026-08-29T03:37:21Z"
-updated: "2026-09-26T04:58:31Z"
+updated: "2026-09-28T04:58:36Z"
 tags: []
-related: ["2406.16532", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2406.16532", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "量子度规"]
 source_raw: "2025-2406.16532-terahertz-photocurrent-probe-of-quantum-geometry-and-interac.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41563-025-02180-3"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:06Z"
 merged_from: ["wiki/papers/2406.16532.md"]
-
-
-
 ---
 
 • # Terahertz photocurrent probe of quantum geometry and interactions in magic-angle twisted bilayer graphene
@@ -134,10 +128,30 @@ TBG 自 2018 年被发现以来（ Cao et al., Nature 2018 ），其平带中的
 - **THz 量子技术：** 平带系统固有的可调 THz 响应为新型 THz 光电探测器设计提供了思路，特别是具备内置偏振敏感度的探测器
 - **多体波函数量子纹理：** 该工作为直接探测相互作用多体波函数的量子纹理（quantum textures）奠定了实验方法论基础
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子几何与相互作用 TBG 的 THz 光电流探针（偏振分辨拟合 + shift current 理论）
+
+**原理**：四个近魔角 TBG 器件（0.94°/1.02°/1.03°/1.12°，cut-and-stack 组装 + 石墨栅极），低温偏振分辨 THz 光电流（气体激光器，焦距 20 mm 聚焦，Purewave 偏振片 + Tydex 四分之一波片任意 θ_P，功率归一化 V_PV µV/mW）；数据分析按 V_PV=L₁sin2θ+L₂cos2θ+D 拟合，极化相位 α=arctan(L₁/L₂) 在 C₃ 对称系下对应二阶电导张量 σ_xxx/σ_xxy 分量——THz 光电流作为量子几何（shift current 源于 Berry connection）与相互作用的探针；理论在 6 meV 激发能下算平带间跃迁的 shift current 电导（非相互作用 vs Hartree 重整化能带对比 + shift vector 的 k 空间分布）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件 | D0.94/D1.02/D1.03/D1.12（扭角）；Cr/Au 5/60 nm 接触；部分衬底 285 nm SiO₂ | §样品与制备 |
+| 输运/测量温度 | 4 K 恒温器锁相交流电测；霍尔 0.7 T；10 K 附近整数填充电阻振荡；THz 光电流 1.6–20 K | §输运/THz 测量 |
+
+**适用边界**：THz 光子能量 ~12 meV 与平带跃迁共振（非共振背景需拟合分离）；器件间超莫尔势差异（hBN 对齐）引入样品差异；shift current 计算忽略带间相干时间细节。
+**代表作**：本文（arXiv:2406.16532）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2406.16532]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

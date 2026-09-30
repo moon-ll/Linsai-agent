@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_02397-direct-reconstruction-of-terahertz-driven-subcycle-electron"
 type: "papers"
 created: "2026-09-26T14:25:32Z"
-updated: "2026-09-27T04:58:21Z"
+updated: "2026-09-28T04:58:54Z"
 tags: []
-related: ["2507.02673", "三步模型", "强场超快", "阿秒条纹相机"]
+related: ["2507.02673", "三步模型", "光波电子学", "强场超快", "阿秒条纹相机"]
 source_raw: "2025-2507.02397-direct-reconstruction-of-terahertz-driven-subcycle-electron.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Direct Reconstruction of Terahertz-driven Subcycle Electron Emission Dynamics
@@ -77,11 +73,32 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - arXiv:2507.02397（2025）；全文署名 Jiakang Mao, Yushan Zeng, Hongyang Li, Liwei Song, Ye Tian, Ruxin Li（SIOM / 国科大 / 同济 / 张江实验室）——与 frontmatter 中 authors 字段（J. Xu, L. Wen, ... P. H. Bucksbaum, H. Niikura, J. Chen）不一致，元数据疑为导入时错配，保留原样并标注，未能核实。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CEP 稳定强 THz 场驱动针尖电子发射（亚周期隧穿控制 + 半经典两步模型）
+
+**原理**：DSTMS 晶体光整流产生准单周期、CEP 稳定 THz 脉冲（共线几何固有稳定），聚焦照射带纳米凸起的石墨针尖驱动隧穿场发射；翻转 DSTMS 晶体实现 0π 与 0.7π 间决定性 CEP 操控；半经典两步模型解释：隧穿阶段用 MG 方程给瞬时发射概率，随后电子在 THz+静态组合场中经典传播，发射时刻按瞬时隧穿率加权系综模拟；Monte Carlo 分布式纳米发射体与简化有效模型做稳健性交叉验证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| THz 驱动 | 峰值场 328 kV/cm（电光取样实测），负/正半周期峰值比 0.53，λ≈185 µm | §驱动源 |
+| 环境/偏置 | 超高真空 1×10⁻⁵ Pa；针尖静态偏压 −20 V | §发射体 |
+| 诊断 | Keithley 6430 产额 + Kaesdorf ETF10 飞行时间能谱；THz 条纹标定远场 CEP | §诊断 |
+| 模拟扫描 | 场强 30–1000 kV/cm 扩展 δ 参数空间 | §模拟 |
+
+**适用边界**：针尖纳米凸起场增强局域且几何敏感；远-近场相移对本几何可忽略的近似需按配置验证；半经典模型不含量子传播干涉细节。
+**代表作**：本文（arXiv:2507.02397）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2507.02673]]
 - [[三步模型]]
+- [[光波电子学]]
 - [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

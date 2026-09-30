@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2602_17035-weak-value-amplification-for-longitudinal-phase-measurements"
 type: "papers"
 created: "2026-09-25T18:58:55Z"
-updated: "2026-09-26T04:59:37Z"
+updated: "2026-09-28T10:52:52Z"
 tags: []
-related: ["强场超快"]
+related: ["2602.17035", "强场超快"]
 source_raw: "2026-2602.17035-weak-value-amplification-for-longitudinal-phase-measurements.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 弱值放大纵向相位测量的散粒噪声极限逼近——基于 Allan 方差表征
@@ -99,8 +95,27 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：弱值放大纵向相位测量（双缝 WVA 干涉仪：双 HWP 引入 as 级延迟 + 双后选择 + CCD 探测）
+
+**原理**：标准弱测量流程（预选择→弱相互作用→后选择→指针读数）：HeNe 632.992 nm/TEM00>99%/0.65 mm CW，预选择 sin(π/4)|H⟩+cos(π/4)|V⟩，弱相互作用 Û=exp(−ig Â⊗p̂) → Δq=g·A_w；时间延迟：双片光轴垂直真零级 HWP（n₀=1.54），第二片倾斜 θ→τ≈πθ²/(2n₀²ω)（双波片因单片阿秒双折射延迟加工困难）；空间分束 f₁=25.5/f₂=300 mm→双缝 D₁=5 mm→等效 d₁=0.425 mm；双片 D 形 HWP+PBS 双后选择；CCD 1.85×1.85 µm/8 bits/η=85.6%。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 光源 | HeNe 632.992 nm；TEM00 >99%；CW | §实验系统 |
+| 几何 | 扩束 f₁=25.5/f₂=300 mm；双缝 D₁=5 mm→d₁=0.425 mm；fd=1 m；CCD 1.85 µm/η=85.6% | §实验系统 |
+
+**适用边界**：页面提取限实验系统与数据处理开头（WVA 增强因子与测量精度在后续）；双 HWP 方案限阿秒级延迟量程。
+**代表作**：本文（arXiv:2602.17035）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.17035]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

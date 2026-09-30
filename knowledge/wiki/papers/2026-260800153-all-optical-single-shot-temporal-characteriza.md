@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260800153-all-optical-single-shot-temporal-characteriza"
 type: "papers"
 created: "2026-08-29T12:48:59Z"
-updated: "2026-08-30T04:54:01Z"
+updated: "2026-09-28T05:00:09Z"
 tags: []
-related: ["FROG"]
+related: ["FROG", "自由电子激光", "量子度规"]
 source_raw: "2026-260800153-all-optical-single-shot-temporal-characteriza.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 # All-Optical Single-Shot Temporal Characterization of SASE FEL Pulses Using Double-Blind Holography
@@ -99,4 +97,23 @@ X射线自由电子激光（XFEL）可产生从极紫外到硬X射线的超短�
 ## 关联概念
 
 - [[FROG]]
+- [[自由电子激光]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双盲全息（DBH）单发表征 SASE FEL 脉冲（同论文另一蒸馏记录：HHG 参考臂 + VPR 相位检索）
+
+**原理**：与本库 2608_00153 记录同源：把 HHG 与 SASE FEL 两个独立光源的线性干涉转化为相位检索问题——准共线布局（夹角 ~0.5 mrad）记录倾斜干涉条纹，2D 傅里叶变换得自相关峰（中心）与 HHG-FEL 互相关瓣（两侧），延迟从互相关瓣位置直接提取，脉冲波形经 VPR（Vectorial Phase Retrieval）算法在 2D（时间 t × 垂直动量 k）傅里叶域以紧致支持（CS）最小化迭代重建；单发同时给出阿秒波形与时间标签。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 关键配置 | Al（778 nm）+ Si（411 nm）金属滤波器衰减 FEL 至 FEL:HHG 强度比 5–6 倍（满足 DBH 无歧义识别条件）；样本 13068 发 → 有效 6025 发 → R²>95% 筛至 2654 发 | 研究方法·关键滤波器 / 信号获取 |
+| 代表精度 | 延迟不确定性 0.37 fs（95% CI，单发无需扫描）；FLASH2 同步系统（BAM+LAM）RMSE 6.6 fs（去异常值）/8.6 fs（全数据集）；脉冲宽度不确定度 ±0.4 fs；6000 发统计带宽均值 210 meV（TL ~9 fs）、中心能量 34.5 eV；平均 GDD 模拟 13.6±2.3 fs² vs 实验重建 12.9±0.4 fs² | 主要发现与核心结论 |
+
+**适用边界**：与本库 2026-2608_00153 键为同一论文（arXiv 2608.00153）的双蒸馏页，键不同须分别入台账；DBH 重建仅限 FEL 脉冲（HHG 单谐波带宽 ~400 meV > FEL ~200 meV，光谱独立条件不满足）；零延迟情形缺互相关瓣需转一维方法；重建计算需并行节点数分钟（实时化为展望）。
+**代表作**：Azzolin et al.（arXiv:2608.00153）。普适条件：仅需两个光谱重叠、时域紧致、统计独立的辐射场——HHG/高次谐波/受激准粒子辐射均可作参与者；莫尔量子几何修饰的 HHG 发射谱可经 DBH 做相位表征。
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_03908-surface-functionalization-enables-two-dimensional-altermagne"
 type: "papers"
 created: "2026-08-29T05:21:03Z"
-updated: "2026-09-26T05:00:12Z"
+updated: "2026-09-28T05:00:01Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.03908-surface-functionalization-enables-two-dimensional-altermagne.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Surface Functionalization Enables Two-Dimensional Altermagnetism and Giant Tunnel Magnetoresistance
@@ -89,4 +85,26 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：表面功能化诱导 AFM→AM 转变与巨隧穿磁电阻（DFT+U + NEGF 量子输运）
+
+**原理**：以单面氢化/氧化/氟化选择性打破 FeSe 的反演对称 I 与面外镜面 M_z、保留连接反自旋子格的旋转对称 C₄z——把自旋简并传统 AFM 改写为 d 波交变磁体（非易失、化学简单路径）；输运端用 DFT+NEGF（QuantumATK，PseudoDojo 赝势 + LCAO 双 zeta）构建垂直 Au/Fe₂Se₂H/GeF₄/Fe₂Se₂H/Au 交变磁隧穿结，比较奈尔矢量平行/反平行构型透射。巨 TMR 微观起源：动量选择性交变磁自旋过滤——PC 中自旋上/下通道在 2D BZ 不同扇区形成互补透射窗口且两电极配准、APC 中窗口失配透射被强抑制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW GGA-PBE；截断 500 eV；能量收敛 10⁻⁶ eV；力 <0.01 eV/Å；真空 >20 Å；Fe 3d 用 GGA+U（U_eff = 0.8 eV）；Phonopy + DFT-D3 声子确认动态稳定 | 研究方法 |
+| 对称性转变 | FeSe（P4/nmm，磁空间群 P4′/n′m′m′）→ 单面氢化 Fe₂Se₂H（P4mm，磁空间群 P4′m′m）；d 波交变磁自旋劈裂（H/O/F 类似） | 研究方法 / 主要发现 |
+| 拓扑共存 | Fe₂Se₂H 在 −0.5 eV 附近沿 M–Y 与 X–M 路径两对相反 Weyl 点；SOC 打开能隙产生符号相反 Berry 曲率热点；陈数 C_s = −1（X–M）/ +1（Y–M）；SOC 隙内量子化自旋霍尔电导平台 + 反向传播边缘态 | 主要发现与核心结论 |
+| 巨 TMR | AMTJ 中 TMR = (G_PC−G_APC)/G_APC × 100% = 1.87×10³%；四种氢化构型对比：两面功能化构型 i = 1872%、构型 ii = 1361%，部分未功能化 AFM 构型 iii/iv 仅 30%/48%——大 TMR 源于功能化诱导的交变磁自旋劈裂且依赖功能基团相对势垒的吸附几何 | 主要发现与核心结论 |
+| 输运计算 | QuantumATK DFT+NEGF；norm-conserving PseudoDojo 赝势 + LCAO 双 zeta；截断 120 Hartree；自洽 7×7×210 / 透射 121×121 k 网格 | 研究方法 |
+
+**适用边界**：零温磁序输运模拟（有限温度奈尔矢量涨落与 T_N 是否维持器件工作未算）；Weyl 点/量子化自旋霍尔平台在 −0.5 eV 偏离费米面（门电压/掺杂/应力调至费米面未验证）；单面功能化实验可控性（双面/部分覆盖无序对 TMR 的统计影响未量化）；光/电/应力脉冲对交变磁序与 TMR 的动态调控未展开；材料合成未验证。
+**代表作**：arXiv 2607.03908（表面功能化二维交变磁 + 巨 TMR）。价值：交变磁材料池按需'写入'的化学路径 + MRAM 兼容 AMTJ 器件蓝图（Au/Fe₂Se₂H/GeF₄/Fe₂Se₂H/Au）——飞秒-阿秒时间尺度磁电阻读出/操控的候选探针。
+*方法卡回补 2026-09-28*

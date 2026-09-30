@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_02835-thermodynamic-and-transport-properties-of-high-quality-singl"
 type: "papers"
 created: "2026-08-29T09:18:31Z"
-updated: "2026-09-26T04:59:40Z"
+updated: "2026-09-28T04:59:34Z"
 tags: []
-related: ["2603.02835", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["2603.02835", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2603.02835-thermodynamic-and-transport-properties-of-high-quality-singl.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:21Z"
 merged_from: ["wiki/papers/2603.02835.md"]
-
-
 ---
 
 • # Thermodynamic and transport properties of high-quality single crystals of the altermagnet CrSb
@@ -155,4 +151,24 @@ CrSb 是一种高性能交变磁体（altermagnet），理论预测其具有巨�
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：高质量 CrSb 单晶的热力学与输运性质（自熔剂法 45:55 + MPMS/PPMS/SQUID 全温区 0.1–300 K）
+
+**原理**：自熔剂法 CrSb 单晶（Cr:Sb=45:55，Al₂O₃ 坩埚+石英棉过滤，1110 °C×36 h→2 °C/h→900 °C 离心+冰水淬火→2×2.5×1 mm³ (001) 六方晶体）；表征：Laue 定向/W-SEM+EDS Cr:Sb=1:1/XRD+Rietveld a=4.12 Å、c=5.47 Å；输运：AC 四探针 ρxx（1.8–300 K）+SQUID DC 磁化+MR；热力学：PPMS+³He 比热 0.45–300 K + ADR 交流磁化率至 0.1 K。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 生长优化 | Cr:Sb=45:55；1110 °C×36 h→2 °C/h→900 °C 离心+冰水淬火；2×2.5×1 mm³ | §研究方法 |
+| 晶格参数 | a=4.12 Å；c=5.47 Å | §研究方法 |
+| 温区 | 比热 0.45–300 K；交流磁化率至 0.1 K（ADR） | §研究方法 |
+
+**适用边界**：页面提取限方法节（T_N/比热跳变等数值在结果）；自熔剂法条件为本组优化（跨炉移植需重调）。
+**代表作**：本文（arXiv:2603.02835）
+*方法卡回补 2026-09-28*

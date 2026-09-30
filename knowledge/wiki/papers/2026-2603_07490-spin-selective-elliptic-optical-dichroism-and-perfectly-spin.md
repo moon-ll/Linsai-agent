@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_07490-spin-selective-elliptic-optical-dichroism-and-perfectly-spin"
 type: "papers"
 created: "2026-08-30T08:27:18Z"
-updated: "2026-09-26T04:59:41Z"
+updated: "2026-09-28T04:59:34Z"
 tags: []
-related: ["2603.07490", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "拓扑绝缘体"]
+related: ["2603.07490", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "拓扑绝缘体", "量子度规"]
 source_raw: "2026-2603.07490-spin-selective-elliptic-optical-dichroism-and-perfectly-spin.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:22Z"
 merged_from: ["wiki/papers/2603.07490.md"]
-
-
 ---
 
 # Spin-selective elliptic optical dichroism and perfectly spin-polarized third-order nonlinear photocurrent in altermagnets — Deep Read Notes
@@ -136,4 +132,5 @@ merged_from: ["wiki/papers/2603.07490.md"]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[拓扑绝缘体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

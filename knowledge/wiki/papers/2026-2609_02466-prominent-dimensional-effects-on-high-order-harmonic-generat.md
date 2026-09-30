@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2609_02466-prominent-dimensional-effects-on-high-order-harmonic-generat"
 type: "papers"
 created: "2026-09-25T20:14:32Z"
-updated: "2026-09-26T05:00:37Z"
+updated: "2026-09-28T05:00:20Z"
 tags: []
-related: ["arpes", "dmft", "三步模型", "交变磁体", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2609.02466", "arpes", "dmft", "三步模型", "交变磁体", "强关联体系", "莫尔超晶格", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.02466-prominent-dimensional-effects-on-high-order-harmonic-generat.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 维度效应对强关联电子体系高次谐波产生的显著影响
@@ -103,13 +99,35 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：关联绝缘体 HHG 维度效应（MIR 驱动对照实验 + iTEBD/td-DMFT 单带 Hubbard）
+
+**原理**：准 1D SrCuO₂（能隙 1.4 eV，J≈0.2 eV）与准 2D Pr₂CuO₄（能隙 1.2 eV，J≈0.1 eV）构成隔离维度变量的对照平台；0.26 eV MIR 驱动（>0.4 TW/cm²、17 MV/cm 非微扰区），反射几何抑制传播效应；理论：单带 Hubbard（W=4, U=7, Ω=0.8, E₀=1.2）——1D 有限温 iTEBD（CW 场+半周期窗提谱，零温 iTEBD 与 td-DMFT 交叉验证），2D td-DMFT；subcycle 分析：电流高斯窗时频分解 I(ω,t_p)=|ωJ_x|²（σ_p=0.7），与 Bethe ansatz 精确色散的半经典三步模型对照；辅助双链 Hubbard 研究链间跃迁维度插值。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 实验条件 | MIR 0.26 eV；强度 >0.4 TW/cm²（17 MV/cm）；反射几何 | §实验条件 |
+| 理论单位 | Ω=0.8↔0.26 eV（能量单位 ≈0.325 eV，温度 ≈3.8×10³ K，时间 ≈2.0 fs）；a=3.9 Å 时 E₀=1.2≈10 MV/cm | §换算 |
+| 辅助模型 | 半满双链：t_x=1、U=8、Ω=0.5、E_x=0.7、t₀=60、σ₀=15（约对应 0.5 eV，Sr₂Cu₂O₃ 类） | §辅助模型 |
+
+**适用边界**：1D 长时误差积累限制谱分辨（故用 CW 协议）；td-DMFT 为无限维近似（2D 定性）；CW 协议与有限长脉冲仅定性一致；反射几何不能完全消除传播效应。
+**代表作**：本文（arXiv:2609.02466）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2609.02466]]
 - [[arpes]]
 - [[dmft]]
 - [[三步模型]]
 - [[交变磁体]]
+- [[强关联体系]]
+- [[莫尔超晶格]]
 - [[量子几何反演]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

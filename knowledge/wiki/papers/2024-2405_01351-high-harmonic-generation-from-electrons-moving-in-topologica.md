@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica"
 type: "papers"
 created: "2026-08-29T06:23:49Z"
-updated: "2026-09-26T04:58:12Z"
+updated: "2026-09-28T04:58:20Z"
 tags: []
-related: ["High harmonic generation from electrons moving in topological spin textures", "强场超快"]
+related: ["High harmonic generation from electrons moving in topological spin textures", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2405.01351-high-harmonic-generation-from-electrons-moving-in-topologica.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # High harmonic generation from electrons moving in topological spin textures
@@ -138,4 +134,5 @@ digest_level: "fulltext"
 
 - [[High harmonic generation from electrons moving in topological spin textures]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

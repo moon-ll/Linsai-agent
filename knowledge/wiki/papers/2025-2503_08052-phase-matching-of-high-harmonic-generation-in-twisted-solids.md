@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids"
 type: "papers"
 created: "2026-08-29T17:06:55Z"
-updated: "2026-09-26T04:58:38Z"
+updated: "2026-09-28T04:58:42Z"
 tags: []
-related: ["2503.08052", "固体高次谐波", "强场超快", "相位匹配"]
+related: ["2503.08052", "固体高次谐波", "强场超快", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2503.08052-phase-matching-of-high-harmonic-generation-in-twisted-solids.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:29Z"
 merged_from: ["wiki/papers/2503.08052.md"]
-
-
 ---
 
 # Phase-matching of high harmonic generation in twisted solids
@@ -146,6 +142,26 @@ HHG是一种强非线性光学过程，当强光场与物质相互作用时辐�
 - [arXiv 2503.08052](https://arxiv.org/abs/2503.08052)
 - 导入自 hermes 深度分析（2026-08-14T11:27:56Z）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转固体 HHG 相位匹配（twist-phase-matching：层间扭角 PB 相位补偿波矢失配）
+
+**原理**：提出基于二维材料层间扭角诱导 Pancharatnam-Berry（PB）几何相位的普适 HHG 相位匹配理论：两薄片之间扭角使谐波获得几何相位补偿波矢失配；六薄片扭曲堆叠 hBN（总厚 960 nm，1340 nm 设计波长）实现 5 次谐波转换效率 ~1.5×10⁻⁵，比此前固体 HHG 报告高约 3 个数量级。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 非线性系数 | χ⁽⁵⁾ ≈ 1×10⁻³⁹ m⁴/V⁴（比二氧化硅大两个数量级） | §主要发现 |
+| 双薄片对比 | 30° 扭角（相位匹配）较单薄片增强 4 倍；0°（失配）抑制 | §主要发现 |
+| 堆叠设计 | l_c≈320 nm 单片/l_c/2=160 nm 堆叠；6 薄片总厚 960 nm；驱动 ~1750 nm（实验）/1340 nm（设计） | §实验参数 |
+| 效率 | 5H 转换效率最高 ~1.5×10⁻⁵（迄今固体 HHG 最高；效率∝I⁴ 微扰响应）；带宽 ~200 nm | §主要发现 |
+
+**适用边界**：效率随激发功率四次方（微扰区）；方案依赖薄片厚度/扭角均匀性（干法转移 + 500 °C 退火 8 h 去 PPC）；高阶谐波相位匹配需按材料对称性重新设计。
+**代表作**：本文（arXiv:2503.08052）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -153,4 +169,6 @@ HHG是一种强非线性光学过程，当强光场与物质相互作用时辐�
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

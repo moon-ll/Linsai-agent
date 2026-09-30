@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2412_08509-high-order-amr-in-two-dimensional-magnetic-monolayers-from-s"
 type: "papers"
 created: "2026-09-27T02:02:32Z"
-updated: "2026-09-27T04:58:10Z"
+updated: "2026-09-28T04:58:33Z"
 tags: []
-related: ["Berry曲率", "强场超快", "高次谐波产生"]
+related: ["Berry曲率", "强场超快", "贝里联络", "高次谐波产生"]
 source_raw: "2024-2412.08509-high-order-amr-in-two-dimensional-magnetic-monolayers-from-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 高阶各向异性磁电阻：二维磁性单层中自旋混合诱导的能带交叉与Berry曲率机制
@@ -105,10 +101,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维磁性单层高阶各向异性磁阻的 DFT+BTE 机制分析（傅里叶谐波分解 + 能带分解定位 + Berry 修正半经典）
+
+**原理**：DFT+Boltzmann 输运计算自旋分辨 σ_xx(α)（磁化方向面内旋转角 α），傅里叶谐波分解 σ_xx(α)≈ΣC_n cos(nα) 提取高阶 AMR 分量；总电导按能带分解 σ_xx(µ)=Σσ_n 定位贡献高阶项的具体能带；Berry 曲率修正的半经典运动方程解释微观机制（Berry 与 SnlYder 项的能带/化学势依赖）。体系：单层 Fe₃GeTe₂（3 Fe/胞、两个不等价 Wyckoff 位，磁矩 1.73/1.01 µB）与结构更简的 CrTe₂ 对照；输运分布函数 TDF=Σv_i v_j τδ(ε−E)/V。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系 | 单层 Fe₃GeTe₂：a=b=3.91 Å；Fe 磁矩 1.73/1.01 µB（两不等价位）；对照单层 CrTe₂ | §参数表 |
+| 能量窗口 | 显著 AMR [−0.4,−0.2] 与 [−0.1,0] eV；可忽略 [−0.2,−0.1] eV；高阶 AMR 区 [−0.3,−0.15] eV | §参数表 |
+
+**适用边界**：详细计算参数全部在补充材料（正文式 [36] 指向 SM，本卡不填无出处参数）；恒定 τ 的 BTE；高阶 AMR 机制归因依赖能带分解的化学势窗口选择。
+**代表作**：本文（arXiv:2412.08509）；工具链：VASP（PAW）+ Wannier90 + BTE
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Berry曲率]]
 - [[强场超快]]
+- [[贝里联络]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

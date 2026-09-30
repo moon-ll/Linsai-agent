@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2404_02091-field-induced-spin-polarization-in-lightly-cr-substituted-la"
 type: "papers"
 created: "2026-08-29T02:18:55Z"
-updated: "2026-09-26T04:58:10Z"
+updated: "2026-09-28T04:58:19Z"
 tags: []
-related: ["2404.02091", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2404.02091", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2404.02091-field-induced-spin-polarization-in-lightly-cr-substituted-la.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:01Z"
 merged_from: ["wiki/papers/2404.02091.md"]
-
-
 ---
 
 • # Field-induced spin polarization in lightly Cr-substituted layered antiferromagnet NiPS3
@@ -86,6 +82,25 @@ MPX3 族（M=Mn/Fe/Ni）是研究二维磁性的平台材料，取代/插层调�
 ### 潜在研究方向（Future Directions）
 Cr 溶解度极低（≤9%）的物理原因（尺寸失配/电荷不平衡/相分离倾向）未阐明，更高掺杂需非平衡生长方法。场致极化缺乏中子衍射或磁圆二色的微观磁结构直接证据，“部分 Ni 极化”仍是推断。低温磁比热、自旋翻转临界行为、以及极化与 NiPS3 三子/激子态的耦合值得后续研究；实现真正零场铁磁序仍是开放目标。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Ni₁₋ₓCrₓPS₃ 单晶 CVT 生长 + 场致自旋极化磁测量（微量 Cr 取代增强磁化）
+
+**原理**：CVT 法（I₂ 输运剂，750→550 °C 梯度一周）生长 Ni₁₋ₓCrₓPS₃（0≤x≤0.09）单晶；EDS 确认 Cr 掺入上限 9% 且分布均匀，粉末 XRD + Rietveld 精修确认 Cr 占 Ni 位、无金属空位、晶格参数随 x 各向同性微增；PPMS 磁测量：2 K 等温 M(H)（面内 H∥ab 与面外 H⊥ab，最高 9 T）与变温 M(T)/χ(T)（0.1–9 T），dχ/dT 峰定 Néel 温度；发现 9% Cr 即系统性增强磁化并显著压低自旋 flop 场 H_SF，场致自旋极化随 Cr 含量单调增强（Cr 削弱 AFM 交换与各向异性，磁场极化 Cr 矩并带动周围 Ni）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVT 生长 | I₂ 输运剂；750→550 °C 梯度生长一周；Cr 取代上限 x=0.09 | §样品制备 |
+| 表征 | EDS 成分；粉末 XRD + Rietveld（Cr 占 Ni 位、无空位） | §成分与结构 |
+| 磁测量 | PPMS；M(H) 2 K、9 T 上限（∥ab 与 ⊥ab）；χ(T) 0.1–9 T；dχ/dT 峰定 T_N | §磁性测量 |
+
+**适用边界**：Cr 溶解度极低（≤9%）的物理原因未阐明；场致极化缺中子衍射/MCD 微观直接证据（部分 Ni 极化是推断）；实现零场铁磁序仍是开放目标。
+**代表作**：本文（arXiv:2404.02091）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -93,4 +108,5 @@ Cr 溶解度极低（≤9%）的物理原因（尺寸失配/电荷不平衡/相�
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

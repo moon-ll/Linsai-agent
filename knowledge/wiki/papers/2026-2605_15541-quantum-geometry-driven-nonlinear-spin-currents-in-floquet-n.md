@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_15541-quantum-geometry-driven-nonlinear-spin-currents-in-floquet-n"
 type: "papers"
 created: "2026-08-30T08:28:51Z"
-updated: "2026-09-26T04:59:56Z"
+updated: "2026-09-28T04:59:46Z"
 tags: []
-related: ["2605.15541", "Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["2605.15541", "Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "强场超快", "量子度规"]
 source_raw: "2026-2605.15541-quantum-geometry-driven-nonlinear-spin-currents-in-floquet-n.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:38Z"
 merged_from: ["wiki/papers/2605.15541.md"]
-
-
 ---
 
 # Quantum Geometry-Driven Nonlinear Spin Currents in Floquet Non-Hermitian Altermagnets — Deep Research Note
@@ -163,5 +159,28 @@ $$\sigma^{i\mu\nu}_\alpha=\int_k f_k\bigl(\Gamma^{i\mu\nu}_{\rm geom}+\Gamma^{i\
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[位移电流]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：线隙非厄米体系二阶非线性自旋流的量子几何三分解（Schrieffer-Wolff + Floquet）
+
+**原理**：对含电偶极扰动 −eE·r 的非厄米哈密顿量做逐阶 Schrieffer-Wolff 变换，在双正交（左右本征态）基底下半经典推得二阶 intrinsic 非线性自旋电导的三分量分解：量子度规位移流 Γ_geom、Berry 曲率非线性自旋霍尔 Γ_magneto、Berry 联络偶极/量子极化率 Γ_polar；高频椭圆偏振 Floquet 驱动（Jacobi-Anger 展开 + Peierls 替换）打开 line gap 使线隙非厄米框架适用，上带主导稳态输运。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型体系 | 2D 方格子 d-wave 交变磁体 H = H₀ + H^d_AL + H_R + H_NH（Néel 角 θ 参数化，θ=π/4 对应 d_xy） | 研究方法 |
+| 数值参数 | t₀=0.5, α=0.2, λ_R=0.01, Γ=0.05, γ=0.25, ω=10, T=0.01, A=1（Fig. 3 用 μ=−0.3） | 研究方法 |
+| Floquet 极限 | 高频 ω=10 ≫ t₀=0.5，H_eff = H + [H₁,H₋₁]/ω | 研究方法 |
+| 驱动场 | 椭圆偏振 A(t)=A(sin ωt, cos(ωt+φ))，Peierls 替换引入 | 研究方法 |
+| 非厄米自能 | −i(γσ_x+Γσ₀)，γ=(Γ↑−Γ↓)/2、Γ=(Γ↑+Γ↓)/2，由 x 极化铁磁邻层诱导 | 研究方法 |
+| 单位制 | ħ=k_B=e=1；Fermi 分布由 Re ξ_n 构成 | 研究方法 |
+
+**适用边界**：纯理论工作（无实验数据，实验建议 RuO₂/Permalloy 异质结 + 飞秒激光 + 时间分辨 THz 发射谱）；仅 intrinsic τ-无关贡献，排除 Eτ 乘积与外禀散射；高频非共振近似忽略共振吸收与加热；线隙须由驱动诱导打开，无能隙节点体系不能直接套用；下带因寿命短被忽略，飞秒瞬态驱动下相干叠加可能产生可观修正；数值仅覆盖 θ=π/4、2D、z 极化自旋流。
+**代表作**：Chen & Zhu（同济），arXiv:2605.15541 (2026)，PRL 格式 9 页含附录 A/B 完整推导。核心结论：量子度规主导四类自旋电导分量（总响应与 Γ_geom 完美贴合），光场偏振 φ 使 σ^xxx_z 与 σ^xyy_z 严格符号反转。
+*方法卡回补 2026-09-28*

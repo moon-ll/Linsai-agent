@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2505_11319-time-dependent-hole-states-in-multiconfigurational-time-depe"
 type: "papers"
 created: "2026-08-29T11:14:59Z"
-updated: "2026-09-26T04:58:44Z"
+updated: "2026-09-28T04:58:48Z"
 tags: []
-related: ["2505.11319", "FROG", "general-attosecond-streaking-20260822", "pump-probe", "强场超快", "高次谐波产生"]
+related: ["2505.11319", "FROG", "general-attosecond-streaking-20260822", "pump-probe", "强场超快", "量子度规", "高次谐波产生"]
 source_raw: "2025-2505.11319-time-dependent-hole-states-in-multiconfigurational-time-depe.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/q5zy-pm5d"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:37Z"
 merged_from: ["wiki/papers/2505.11319.md"]
-
-
-
 ---
 
 # 时域空穴态在多配分时依赖Hartree-Fock方法中的应用：水分子光电离研究
@@ -230,6 +224,25 @@ MCTDHF 是研究激光驱动多电子原子/分子超快电子动力学的 ab in
 
 **与课题（attosecond streaking）的关联**：本文提供了多通道电离的严格信号模型基础——iRDM 非对角元（态间相干）与分通道 PMD 正是 FROGCRAB/条纹重构在多电子壳层、近阈多通道情形下失效分析的微观输入；水分子三通道（X/A/B，间隔 ~2–7 eV）是“通道不可分”导致条纹 Retrieval 误差的最小实例，其 37.3 a.u. 电荷迁移周期与阿秒脉冲同量级，是 streaking 测量中偶极相位与通道相干纠缠的直接来源。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：时域空穴态 TD-EKT 与全维度 MCTDHF 数值实现
+
+**原理**：把扩展 Koopmans 定理推广到时域：从 TD-MCSCF 多配分波函数 ansatz 出发，以单空穴态 â_μ|Ψ⟩ 的线性组合构造 (N−1) 电子态，经投影 ME-TDSE 推导 TDHS 运动方程；施加静态条件还原 EKT，静态极限自然给出电离能。数值实现：单中心 B 样条+球谐展开（可处理任意偏振与多原子分子势）、闭壳层自旋适配形式、轨道对称性守恒分组展开、角向 DVR 加速双电子 Coulomb 积分、Krogstad ETD-RK4 演化（Krylov 维度 30）、虚时间传播生成初态、规范不变冻结芯近似（VG: φ^VG=exp(iA·r)φ_i(r,0)）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 求解器 | Krogstad ETD-RK4，Krylov 子空间维度 30 | §数值实现 |
+| 规范处理 | 速度/长度规范双实现，冻结芯近似规范不变 | §数值实现 |
+| 展开 | 单中心径向 B 样条 + 球谐；角向 DVR 加速 Coulomb 项 | §数值实现 |
+
+**适用边界**：自旋适配形式限闭壳层体系；冻结芯近似适用紧束缚芯电子；单中心展开对大分子的基组需求随对称性群增长。
+**代表作**：本文（arXiv:2505.11319）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -238,5 +251,6 @@ MCTDHF 是研究激光驱动多电子原子/分子超快电子动力学的 ab in
 - [[general-attosecond-streaking-20260822]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

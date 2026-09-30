@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t"
 type: "papers"
 created: "2026-09-26T23:45:14Z"
-updated: "2026-09-27T04:58:40Z"
+updated: "2026-09-28T04:59:37Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["自由电子激光", "高次谐波产生"]
 source_raw: "2026-2603.22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Chemical and optical control of chiral-domain dynamics in 1T-TaS2（化学与光学调控 1T-TaS₂ 手性畴动力学）
@@ -135,5 +131,22 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[自由电子激光]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Ti_xTa_{1-x}S₂ 手性畴动力学的化学与光学控制（静态+时间分辨 XRD + TDDFT-MD）
+
+**原理**：CVT 1T-Ti_xTa_{1-x}S₂（x=0.05–0.11）单晶，静态 XRD（Mo Kα 17.48 keV）追踪 NC-CDW 序参量（Q^NC 反射位置+畴相对布居 I_α/I_β）+ 变温追踪 T_NC 与 IC–NC 共存；TDDFT-MD 第一性原理计算手性畴动力学——化学掺杂与光学泵浦双通道控制手性畴。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| NC-CDW 参数 | σ₁^NC=0.248；σ₂^NC=0.068（引自 ref 21 超空间精修） | §序参量读出量 |
+
+**适用边界**：页面提取限方法节开头（时间分辨结果在后续）。
+**代表作**：本文（arXiv:2603.22921）
+*方法卡回补 2026-09-28*

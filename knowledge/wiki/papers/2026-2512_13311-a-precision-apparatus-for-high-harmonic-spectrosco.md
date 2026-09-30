@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2512_13311-a-precision-apparatus-for-high-harmonic-spectrosco"
 type: "papers"
 created: "2026-08-29T16:36:49Z"
-updated: "2026-09-26T04:59:31Z"
+updated: "2026-09-29T10:58:18Z"
 tags: []
-related: ["2512.13311", "FROG", "Krausz", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "拓扑绝缘体", "高次谐波产生"]
+related: ["2512.13311", "2608.20306", "FROG", "Krausz", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2512.13311-a-precision-apparatus-for-high-harmonic-spectrosco.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2512.13311"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:11Z"
 merged_from: ["wiki/papers/2512.13311.md"]
-
-
-
 ---
 
 # 固体高次谐波光谱精密仪器：一套亚度级角精度、场强校准的集成化测量平台
@@ -238,14 +232,34 @@ Gap: 固体 HHG 已被证明能编码带结构、多带耦合、Berry 曲率与�
 - [arXiv 2512.13311](https://arxiv.org/abs/2512.13311)
 - 导入自 hermes 深度分析（2026-09-07T15:00:48Z）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：HHG 精密光谱仪装置（光场合成器 LFS 双路 + 强度控制/偏振/角分辨/相位控制四大模块）
+
+**原理**：光场合成器（LFS）输出 few-cycle 脉冲，可见光路（500–700 nm/2.0 eV）与 NIR 光路（700–1100 nm/1.5 eV）两条独立路径；四大模块：a 强度控制模块（用于场强扫描验证）+ 偏振控制 + 角分辨 + 相位控制；验证材料：无定形 150 nm SiO₂ 薄膜（场强扫描）+ 单晶 MgO(100) ~10 µm（角各向异性基准）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| LFS 双路 | 可见 500–700 nm/2.0 eV；NIR 700–1100 nm/1.5 eV；few-cycle | §关键材料与体系 |
+| 验证材料 | SiO₂ 150 nm 薄膜（场强扫描）；MgO(100) ~10 µm（角各向异性） | §关键材料与体系 |
+
+**适用边界**：页面提取限材料与模块概览（四模块详细配置在后续小节）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2512.13311）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2512.13311]]
+- [[2608.20306]]
 - [[FROG]]
 - [[Krausz]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[固体高次谐波]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

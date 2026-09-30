@@ -71,3 +71,13 @@ digest_level: "abstract"
 
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒 X 射线光谱学揭示竞争性随机效应（Nature Communications，摘要级）
+
+**原理**：阿秒 X 射线光谱学揭示竞争性随机（stochastic）效应——题录页未含研究方法节，具体体系与测量方案未给出。
+
+**适用边界**：页面为摘要级题录（73 行，无研究方法节）；不虚构参数，待精读后升级。
+**代表作**：本文（Nature Communications，DOI 10.1038/s41467-025-61512-8）
+*方法卡回补 2026-09-28*

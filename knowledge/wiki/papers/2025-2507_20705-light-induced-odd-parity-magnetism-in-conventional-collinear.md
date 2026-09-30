@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_20705-light-induced-odd-parity-magnetism-in-conventional-collinear"
 type: "papers"
 created: "2026-09-27T00:59:48Z"
-updated: "2026-09-27T04:58:22Z"
+updated: "2026-09-28T04:58:57Z"
 tags: []
-related: ["2507.22884", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816"]
+related: ["2507.22884", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "贝里联络"]
 source_raw: "2025-2507.20705-light-induced-odd-parity-magnetism-in-conventional-collinear.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 光诱导常规共线反铁磁体中的奇宇称磁性（Floquet 工程实现 p 波/f 波自旋劈裂）
@@ -99,6 +95,17 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：常规共线 AFM 的光诱导奇宇称磁化理论（自旋群判据 + Floquet 高频有效哈密顿量）
+
+**原理**：自旋群判据：共线 AFM 自旋群 = 自旋纯群（C∞+C̄₂C∞）×非平凡自旋群 [Rᵢ‖Rⱼ]；两类简并操作——(I) E[C₂‖O′]（O′∈{τ,M_z}）与 (II) [C̄₂‖C₂‖O″]²=−1（O″∈{P,C₂z}，Kramers）；CPL 破坏 [O″T]：含 [C₂‖O′] 者保持简并、含 [C₂‖O″] 者出现劈裂且对称性约束为奇宇称（[C₂‖O″]E_s(k)=E_{−s}(−k)）；分类：f 波劈裂要求 [C₂‖C₆z]/[C₂‖S₆z]、p 波要求 [C₂‖C₂z]/[C₂‖P]；Floquet 高频展开 H_eff=H₀+[H₁,H₋₁]/ω+O(1/ω²) 给出 CPL 诱导的有效场——常规共线 AFM 光诱导奇宇称磁化。
+
+**适用边界**：判据基于非相对论极限（忽略 SOC）；线性偏振光不诱导劈裂；高频极限限 ℏω 远大于其他能标。
+**代表作**：本文（arXiv:2507.20705）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -106,4 +113,5 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[贝里联络]]
 <!-- /linsai-wikilinks -->

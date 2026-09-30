@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2412_08204-diffraction-patterns-in-attosecond-photoionization-time-dela"
 type: "papers"
 created: "2026-08-29T05:31:08Z"
-updated: "2026-09-26T04:58:25Z"
+updated: "2026-09-28T04:58:33Z"
 tags: []
-related: ["2412.08204", "RABBITT", "general-attosecond-streaking-20260822", "强场超快"]
+related: ["2412.08204", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "量子度规"]
 source_raw: "2024-2412.08204-diffraction-patterns-in-attosecond-photoionization-time-dela.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:21Z"
 merged_from: ["wiki/papers/2412.08204.md"]
-
-
 ---
 
 # 分子光电子时间延迟中的衍射图案
@@ -218,6 +214,25 @@ merged_from: ["wiki/papers/2412.08204.md"]
 
 **来源**：arXiv:2412.08204v1 (https://arxiv.org/abs/2412.08204)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒光电离时间延迟衍射图案的理论（SAE + 立方对称模型势 + 方形度参数演化实验）
+
+**原理**：SAE+含时微扰理论：DFT 优化 C₈F₈（B3LYP/6-311++G(d,p)+D3，Gaussian 16）确认 LUMO（阴离子 HOMO）离域于立方体区域 → 电离电子感受立方对称势场；参数化立方模型势基态能量 E₀=−2.81 eV（实验 LUMO −2.8 eV）；偶极矩阵元长度规范 D(k)=⟨Ψ_f^(−)|r·F|Ψ_i⟩，EWS 时延 τ(k)∼(RI′−R′I)/σ（复振幅实虚部及其能量导数/截面）；'球形-立方'数值实验：方形度参数 s（0=球形→1=立方体）追踪衍射图案渐变；光电子动能 0 eV–~1 keV 覆盖形状共振与离心势垒共振；分子系/实验室系 Euler 角变换。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型势基态能量 | E₀=−2.81 eV（实验 LUMO −2.8 eV） | §模型势 |
+| 能量范围 | 光电子动能 0 eV 至 ~1 keV | §能量范围 |
+| 量化计算 | B3LYP/6-311++G(d,p)+D3（Gaussian 16）；中性 C₈F₈ 与阴离子 C₈F₈⁻ | §体系与基组 |
+
+**适用边界**：SAE 近似（多电子关联/通道耦合缺失）；模型势为立方对称参数化（真实分子势细节平滑）；EWS 公式在截面极小处（共振附近）数值病态。
+**代表作**：本文（arXiv:2412.08204）；量化：Gaussian 16
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -225,4 +240,5 @@ merged_from: ["wiki/papers/2412.08204.md"]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

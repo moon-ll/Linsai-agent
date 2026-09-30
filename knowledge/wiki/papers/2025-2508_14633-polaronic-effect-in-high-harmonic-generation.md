@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2508_14633-polaronic-effect-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-27T02:58:53Z"
-updated: "2026-09-27T12:17:49Z"
+updated: "2026-09-28T04:58:59Z"
 tags: []
-related: ["1902.04120", "2406.04114", "arpes", "general-ssh-weyl-20260920", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1902.04120", "2406.04114", "Polaronic Effect in High-Harmonic Generation", "arpes", "general-ssh-weyl-20260920", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.14633-polaronic-effect-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:49Z"
 merged_from: ["wiki/papers/2508.14633.md"]
-
-
 ---
 
 • # Polaronic Effect in High-Harmonic Generation：SSH 链中 Holstein 电声耦合对高次谐波产生的调控
@@ -179,6 +175,7 @@ merged_from: ["wiki/papers/2508.14633.md"]
 
 - [[1902.04120]]
 - [[2406.04114]]
+- [[Polaronic Effect in High-Harmonic Generation]]
 - [[arpes]]
 - [[general-ssh-weyl-20260920]]
 - [[高次谐波产生]]

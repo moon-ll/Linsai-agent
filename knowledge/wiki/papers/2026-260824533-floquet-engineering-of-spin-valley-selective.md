@@ -1,19 +1,15 @@
 ---
-
 title: "Floquet工程实现jacutingaite中自旋-谷选择性输运"
 type: "papers"
 created: "2026-08-28T12:47:05Z"
-updated: "2026-09-26T05:00:23Z"
+updated: "2026-09-28T05:00:10Z"
 tags: ["Floquet工程", "valleytronics", "jacutingaite", "Dirac材料", "谷过滤", "散射理论", "圆偏光驱动"]
-related: ["Floquet理论", "Landauer输运", "arpes", "floquet-engineering", "光场调控能带", "强场超快", "强场超快光学", "谷电子学", "非共振驱动"]
+related: ["Floquet理论", "Floquet边带", "Landauer输运", "arpes", "floquet-engineering", "光场调控能带", "强场超快", "强场超快光学", "谷电子学", "贝里相位", "贝里联络", "非共振驱动"]
 source_raw: "2026-260824533-floquet-engineering-of-spin-valley-selective.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
-
 ---
 
 # Floquet工程实现jacutingaite中自旋-谷选择性输运
@@ -68,6 +64,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Floquet理论]]
+- [[Floquet边带]]
 - [[Landauer输运]]
 - [[arpes]]
 - [[floquet-engineering]]
@@ -75,5 +72,17 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[谷电子学]]
+- [[贝里相位]]
+- [[贝里联络]]
 - [[非共振驱动]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Floquet 工程自旋-能谷选择隧穿（jacutingaite 高频极限 + Landauer 输运 + 多旋钮极化切换）
+
+**原理**：对 jacutingaite 类谷锁定材料的高频 Floquet 展开：非共振周期驱动简化为静态有效哈密顿量（'虚光子'图像——光子无实吸收但缀饰能带），产生光子修饰谷依赖带隙与自旋-能谷选择输运；有限长势垒产生通道依赖 Fabry-Pérot 干涉（相位 q_x^{ηs_z}L，透射谱随势垒长度 L 与驱动参数 A₀ 振荡——势垒厚度可精细调节极化谱）；驱动振幅 A₀、交错亚晶格势 V_z、衬底交换场 m_s 三者均可独立翻转主导极化方向（多旋钮独立切换）；仅驱动势垒的设置（非全系统驱动）更接近光电子器件实际工作状态。
+
+**适用边界**：题录级薄页（78 行、digest_level=none），量化参数与 Landauer 输运数值本页未载、不虚构；高频 Floquet 展开在 A₀ 较大时高阶项（双/三光子）安全性未界定；无电子-电子/电子-声子散射（实际散射时间能否支持准相干 Floquet 态待估）；衬底交换场 ms 需磁性衬底/近邻效应（可集成性存疑）；稳态输运 only（瞬态皮秒/飞秒驱动的谷过滤效率未探）。
+**代表作**：arXiv:2608.24533（Floquet 工程自旋-能谷选择隧穿）。强场接口：高频极限'虚光子 dressing'与强场近红外的图像一致——结合 ARPES/瞬态吸收可直接观测光子修饰谷依赖带隙；'光强-栅压-衬底磁性'三独立旋钮对应阿秒光场整形的相干控制自由度。
+*方法卡回补 2026-09-28*

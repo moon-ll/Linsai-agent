@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2602_10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h"
 type: "papers"
 created: "2026-09-26T11:08:16Z"
-updated: "2026-09-27T04:58:37Z"
+updated: "2026-09-28T04:59:31Z"
 tags: []
-related: ["强场超快", "量子几何反演", "高次谐波产生"]
+related: ["强场超快", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "2026-2602.10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 次泊松统计与量子非高斯性：来自高次谐波产生
@@ -110,10 +106,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体 HHG 谐波光子非经典性认证（HBT g⁽²⁾ + 非高斯态见证）
+
+**原理**：7.7 µm/100 fs 脉冲（330 kHz）驱动 CdTe[110] 产生自 H3 起约 150 THz 带宽 HHG；选 H11/H12/H13（另测 H15）经双色镜+窄带滤光（10 nm FWHM）分离，SPAD 按 HBT 几何测自/互符合（一台作 herald 条件化）；非经典见证 W_NC=P_S−2(√P_C−P_C)>0；低平均光子数（⟨n̂⟩<0.2）下由符合率重建 p₀/p₁/p₂₊，预告态 g⁽²⁾_h(0)=2p₂₊/p₁²；QNG 认证：W(a)=a·p₀+p₁ 与高斯态边界 W_G(a)（对压缩参数最大化）比较取最优见证；QNG 深度 T_SPS=−10log(3p₂₊/2p₁²) dB；数值模型为广义双模高斯有效态（热态+双分束器+压缩+位移，参数随驱动光强幂律标度）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 7.7 µm / 100 fs / 330 kHz；实测谱至 H15（H8–H15 清晰） | §体系 |
+| 探测 | SPAD HBT 几何；符合窗 100 ns；针孔+红外滤光+宽带偏振片去背景 | §探测 |
+| 光子数条件 | ⟨n̂⟩<0.2，三光子概率 ⟨3|ρ|3⟩≈0 | §见证 |
+
+**适用边界**：认证依赖低平均光子数条件（高光子数需完整计数统计模型）；探测器效率/暗计数进入 p 重建误差；广义双模高斯有效态模型无法描述非高斯光源极限。
+**代表作**：本文（arXiv:2602.10882）；见证：Lachman & Filip, PRA 88, 063841 (2013)；深度：Straka et al., PRL 113, 223603 (2014)
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
 - [[量子几何反演]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

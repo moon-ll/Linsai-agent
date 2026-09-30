@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2501_06752-the-2025-roadmap-to-ultrafast-dynamics-frontiers-of-theoreti"
 type: "papers"
 created: "2026-08-29T17:28:43Z"
-updated: "2026-09-26T04:58:33Z"
+updated: "2026-09-28T04:58:37Z"
 tags: []
-related: ["arpes", "dmft", "强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["arpes", "dmft", "强关联体系", "强场超快", "拓扑绝缘体", "自由电子激光", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2025-2501.06752-the-2025-roadmap-to-ultrafast-dynamics-frontiers-of-theoreti.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # The 2025 Roadmap to Ultrafast Dynamics: Frontiers of Theoretical and Computational Modelling
@@ -141,12 +137,27 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：2025 超快动力学理论路线图（14 专题方法体系综述）
+
+**原理**：路线图综述覆盖理论与计算超快动力学主要方法体系：非平衡激子多体理论（HSEX/XBE/BSE/实时 GW）；NEGF（HF-GKBA、G1-G2、量子涨落方法）；非平衡 DMFT 及扩展（团簇、GW+DMFT、实时蒙特卡洛与 tensor-train 杂质求解器）；低维强关联（张量网络/FRG/神经量子态/数字量子模拟）；Floquet 工程；光腔材料工程与 QEDFT（电子-光子交换关联泛函、MQED 接口）；时间域理论光谱与拓扑（RT-TDDFT/td-NEGF/量子几何与 trARPES 圆二色）；实时非平衡声子动力学（TDBE/Ehrenfest）；非线性与手性声子学（声子整流/手性声子有效磁场）；FAIR 数据管理（NeXus/NOMAD/AI 元数据提取）。
+
+**适用边界**：路线图式综述（各专题方法细节见各节引用文献）；无统一数值基准。
+**代表作**：本文（arXiv:2501.06752）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[dmft]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

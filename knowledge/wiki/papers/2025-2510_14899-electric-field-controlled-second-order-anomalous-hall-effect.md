@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2510_14899-electric-field-controlled-second-order-anomalous-hall-effect"
 type: "papers"
 created: "2026-09-27T00:26:58Z"
-updated: "2026-09-27T04:58:27Z"
+updated: "2026-09-28T04:59:07Z"
 tags: []
-related: ["2510.14899", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["2510.14899", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "量子度规"]
 source_raw: "2025-2510.14899-electric-field-controlled-second-order-anomalous-hall-effect.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 电场调控交变磁体中的二阶反常霍尔效应
@@ -116,4 +112,21 @@ digest_level: "fulltext"
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：电场控制二阶反常霍尔效应的理论（场致 Berry 联络 A_E=BCP·E → 场致 BCD → 二阶霍尔）
+
+**原理**：直流场 E_dc 使 Bloch 电子产生带间混合位移 → 场致 Berry 联络 A_E=G↔·E_dc（G↔ 为 Berry connection polarizability），旋度给场致 Berry 曲率 Ω_E=∇_k×A_E，其 k 空间偶极分布 → 场致 BCD → 二阶霍尔电流 j²ω；BCP 与量子度规直接相关 Gⁿ_ab=2Re Σ A A/(ε_n−ε_m)；模型：二维方格两能带 H=ε(k)σ₀+h(k)·σ（ε=−2t(cos k_x+cos k_y)−µ）——混合交变磁体中电场可控的二阶反常霍尔输运。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型 | ε(k)=−2t(cos k_x+cos k_y)−µ（二维方格两能带） | §参数表 |
+
+**适用边界**：页面提取限方法卡开头（参数与结果数值被截断）；半经典玻尔兹曼+量子几何张量框架；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2510.14899）
+*方法卡回补 2026-09-28*

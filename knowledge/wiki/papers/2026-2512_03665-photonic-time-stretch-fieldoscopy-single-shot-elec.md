@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2512_03665-photonic-time-stretch-fieldoscopy-single-shot-elec"
 type: "papers"
 created: "2026-08-29T14:53:09Z"
-updated: "2026-09-26T04:59:31Z"
+updated: "2026-09-28T04:59:27Z"
 tags: []
-related: ["Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth", "pump-probe", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth", "pump-probe", "固体高次谐波", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2512.03665-photonic-time-stretch-fieldoscopy-single-shot-elec.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:10Z"
 merged_from: ["wiki/papers/2512.03665.md"]
-
-
 ---
 
 • # Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth
@@ -195,5 +191,24 @@ merged_from: ["wiki/papers/2512.03665.md"]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光子时间拉伸场谱学单发电子场测量（UPPE 模拟：BBO 时间透镜 + 双洛伦兹共振信号）
+
+**原理**：UPPE 模型（缓变波近似）模拟光子时间拉伸场谱学：信号脉冲（sech 包络/155 THz/14 fs FTL，含 130/160 THz 双洛伦兹共振吸收、退相 0.5/0.25 ps）+ 门脉冲（六阶超高斯/345 THz/200 THz 带宽/3 fs FTL）在 20 µm BBO（θ=25°，II 类相位匹配）中产生和频；时间透镜条件 D_s=−D_f（D_f=2110 fs²）；信号/门脉冲均 160 pJ，聚焦 30/20 µm。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 信号 | sech 包络/155 THz/14 fs FTL；双洛伦兹共振 130/160 THz（退相 0.5/0.25 ps） | §研究方法 |
+| 门脉冲 | 六阶超高斯/345 THz/200 THz 带宽/3 fs FTL；160 pJ；聚焦 20 µm | §研究方法 |
+| 晶体 | BBO 20 µm/θ=25°/II 类相位匹配/y 轴和频 | §研究方法 |
+
+**适用边界**：数值模拟（无实验验证于本节）；时间透镜条件 D_s=−D_f 为理想匹配（实际系统存在偏差）。
+**代表作**：本文（arXiv:2512.03665）
+*方法卡回补 2026-09-28*

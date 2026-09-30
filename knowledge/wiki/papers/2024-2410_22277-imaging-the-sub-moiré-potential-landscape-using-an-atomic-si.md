@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2410_22277-imaging-the-sub-moiré-potential-landscape-using-an-atomic-si"
 type: "papers"
 created: "2026-09-27T02:40:14Z"
-updated: "2026-09-27T12:17:48Z"
+updated: "2026-09-28T04:58:31Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Imaging the Sub-Moiré Potential Landscape using an Atomic Single Electron Transistor", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑边缘态", "莫尔超晶格"]
 source_raw: "2024-2410.22277-imaging-the-sub-moiré-potential-landscape-using-an-atomic-si.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:48Z"
 merged_from: ["wiki/papers/2410.22277.md"]
-
-
 ---
 
 • # 用原子单电子晶体管成像亚莫尔超晶格势场
@@ -127,9 +123,31 @@ merged_from: ["wiki/papers/2410.22277.md"]
 ### 潜在研究方向（Future Directions）
 局限在于扫描速度与采样面积仍受限，目前难以覆盖大面积器件；未来可拓展到对称破缺相、量子晶体、涡旋电荷、分数量子准粒子等更复杂物态的成像。开放问题包括：在HHG强场超快探测中，若莫尔势随光场重塑，Atomic SET能否追踪其飞秒动力学？这与课题"moiré强场探测"目标直接相关。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亚莫尔电势景观的量子扭转显微镜成像（天然缺陷量子点库仑阻塞传感 + 倒置几何筛选）
+
+**原理**：TMD 层天然原子缺陷在 0.2 K 形成库仑阻塞量子点作局域电场传感器：缺陷电势 φ_d=αφ_t+(1−α)φ_b（几何杠杆 α=d_b/(d_t+d_b)）；扫描被测体系的 QTM 针尖经过固定缺陷，缺陷局域电势变化调制 QD 共振，追踪零偏压库仑峰位置 V_tg^peak(x)=K·φ(x)+Kμ 直接提取空间电势 φ(x)——分辨亚莫尔尺度的势景观；倒置几何（样品在针尖上）允许从大量天然缺陷筛选最优；库仑钻石边界弯曲同时测局域电子压缩率；B=5 T 朗道能级标定上下石墨烯层。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 工作条件 | T=0.2 K（主数据，室温亦可成像）；主成像 V_b=−0.35 V（对比 −1.25/−0.9/−0.7 V）；标定 B=5 T | §参数表 |
+| 传感端 | 少层 TMD（室温三层 WSe₂/主数据双层 WSe₂ 势垒）+石墨烯底电极；61 nm hBN+金属底栅 | §参数表 |
+| 接触非线性 | |V_b|<V_th≈65 mV 内偏压主要降在接触上（器件特异） | §参数表 |
+
+**适用边界**：依赖天然缺陷（无人工定位）；几何杠杆因子 α 的精确值受层厚/对准误差影响；接触非线性区间限制可用偏压窗口（器件特异）。
+**代表作**：本文（arXiv:2410.22277）；平台：量子扭转显微镜 QTM（Inbar et al., Nature 614, 682 (2023)）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Imaging the Sub-Moiré Potential Landscape using an Atomic Single Electron Transistor]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

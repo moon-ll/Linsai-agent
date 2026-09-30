@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard"
 type: "papers"
 created: "2026-09-05T04:52:17Z"
-updated: "2026-09-26T05:00:20Z"
+updated: "2026-09-28T05:00:08Z"
 tags: []
-related: ["2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line", "2505.06865", "2607.26505", "强场超快"]
+related: ["2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line", "2505.06865", "2607.26505", "强场超快", "波荡器", "电荷密度波", "自由电子激光"]
 source_raw: "2026-2607.26505-generation-of-high-fluence-and-high-intensity-hard.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-25T15:43:54Z"
 merged_from: ["wiki/papers/2607.26505.md"]
-
-
 ---
 
 • ---
@@ -126,4 +122,24 @@ Gap: 硬 X 射线区阿秒脉冲此前脉冲能量停留在几十 µJ 以下, �
 - [[2505.06865]]
 - [[2607.26505]]
 - [[强场超快]]
+- [[波荡器]]
+- [[电荷密度波]]
+- [[自由电子激光]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：European XFEL 高注量高强度硬 X 射线阿秒脉冲（同论文另一蒸馏记录：自啁啾 + AKB 纳米聚焦 + ASE 饱和验证）
+
+**原理**：与本库 260726505 记录同源：European XFEL SASE-2 自啁啾模式（几 fs ~10 kA 电子束经直线加速器纵向空间电荷 + 相干同步辐射形成强啁啾、弧段压缩）产生硬 X 射线阿秒单尖峰脉冲；四 bounce 消色差 AKB 全反射镜系统纳米聚焦；铜原子 ASE 饱和作峰值强度的非线性基准直接验证（饱和条件 I_sat ≈ ħω/(σ_ph·τ_c)）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 脉冲与聚焦 | 10 keV；平均 140 µJ（最大 380 µJ）；单尖峰平均 45 µJ（最大 100 µJ）、6 eV 带宽 → 变换受限 ~300 as；74000 发中 13.7% 单尖峰；AKB 焦点 180 nm × 330 nm FWHM | 研究方法（同源记录） |
+| 强度指标 | 通量 6.7×10⁴ J/cm²（比 Inoue 2025 的 2×10³ J/cm² 提升 ~33×）；峰值强度 2.1×10²⁰ W/cm²（比 3×10¹⁹ 提升 ~7×）；ASE 饱和：理论 I_sat ≈ 1.7×10²⁰ W/cm²（σ_ph = 2.3×10⁴ barn、τ_c = 0.4 fs），实验 >50 µJ 处荧光饱和对应 2.3×10²⁰ W/cm²——良好一致 | 主要发现与核心结论（同源记录） |
+
+**适用边界**：与本库 2026-260726505 键为同一实验的双蒸馏页，键不同须分别入台账；300 as 基于变换受限高斯假设（无独立脉宽测量）；ASE 验证空间积分强度而非单发焦点峰值；单尖峰占比仅 13.7%；10 Hz 重复率限制统计。
+**代表作**：European XFEL MID（arXiv 2607.26505）。意义：硬 X 阿秒脉冲通量/强度首次与高功率飞秒 XFEL 相当——'脉冲辐照期间电子激发充分发展之前'的探测能力（无损衍射、高阶非线性 X 射线、分束-延迟多脉冲相干控制）拓展至阿秒时域。
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2601_14526-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs"
 type: "papers"
 created: "2026-08-29T02:32:46Z"
-updated: "2026-09-26T04:59:33Z"
+updated: "2026-09-28T04:59:29Z"
 tags: []
-related: ["2601.14526", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快"]
+related: ["2601.14526", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2601.14526-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:15Z"
 merged_from: ["wiki/papers/2601.14526.md"]
-
-
 ---
 
 • # 三维体分辨测定 CrSb 中 g-wave 交变磁序参量
@@ -112,4 +108,24 @@ merged_from: ["wiki/papers/2601.14526.md"]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb 3D 体分辨 g 波序参数的量子振荡测定（CVT 单晶 + 41.5 T 扭矩磁强计 + WIEN2k FP-LAPW + SKEAF）
+
+**原理**：CVT 单晶（碘输运 925/900 °C 两周，1.5 mm 六角片，RRR 10–28 最优 2 µΩcm，R_Bragg=3.39）；量子振荡：NHMFL 41.5 T 全电阻磁体+³He（0.4 K）+ BeCu 悬臂电容扭矩磁强计，原位旋转三面（节点面 c−a/反节点面 c−ab/14° 倾斜面），LOESS 背景扣除+Butterworth 高通>3kT+FFT；HLD Dresden 65 T 脉冲场 PDO 无接触电阻率（38–63 T）；理论：WIEN2k FP-LAPW（GGA，43×43×28，双 Cr 反极化位点），PyFS/SKEAF 对比（dogbone 空穴带下移 0.11 eV、web 电子带上移 0.015 eV 对齐费米面）——3D 体分辨 g 波交变磁序参数。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVT 生长 | Cr:Sb 化学计量 + 碘输运；925/900 °C 两周；RRR 10–28（最优 2 µΩcm） | §样品生长 |
+| 量子振荡 | 41.5 T + ³He 0.4 K；扭矩磁强计；LOESS+Butterworth>3kT；三旋转面 | §量子振荡测量 |
+| DFT | WIEN2k FP-LAPW；GGA；43×43×28；SKEAF 偏移 dogbone −0.11 eV/web +0.015 eV | §理论计算 |
+
+**适用边界**：页面提取限方法节（g 波序参数/劈裂数值在结果）；SKEAF 偏移为拟合参数；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2601.14526）；装置：NHMFL 41.5 T + HLD 65 T；工具链：WIEN2k + PyFS + SKEAF
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2409_12501-magnetostatic-effect-on-spin-dynamics-properties-in-antiferr"
 type: "papers"
 created: "2026-08-29T08:15:33Z"
-updated: "2026-09-26T04:58:18Z"
+updated: "2026-09-28T04:58:28Z"
 tags: []
-related: ["2409.12501", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快"]
+related: ["2409.12501", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2409.12501-magnetostatic-effect-on-spin-dynamics-properties-in-antiferr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:12Z"
 merged_from: ["wiki/papers/2409.12501.md"]
-
-
 ---
 
 • # CrSBr 中磁静力学效应对自旋动力学的影响
@@ -188,4 +184,6 @@ merged_from: ["wiki/papers/2409.12501.md"]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

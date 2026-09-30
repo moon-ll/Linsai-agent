@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_14800-predicting-electron-phonon-coupling-and-electronic-transport"
 type: "papers"
 created: "2026-09-26T21:07:57Z"
-updated: "2026-09-27T04:58:39Z"
+updated: "2026-09-28T04:59:35Z"
 tags: []
-related: ["Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene", "dmft", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene", "dmft", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快"]
 source_raw: "2026-2603.14800-predicting-electron-phonon-coupling-and-electronic-transport.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:55Z"
 merged_from: ["wiki/papers/2603.14800.md"]
-
-
 ---
 
 • # Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene（Abramovitch & Bernardi, Caltech, 2026）
@@ -134,5 +130,16 @@ I have sufficient information. Now I'll compose the structured notes.
 - [[Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene]]
 - [[dmft]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强关联体系]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：电子-声子耦合与电子输运预测的原子尺度紧束缚式 e-ph 算符（Holstein on-site + Peierls hopping + DFPT 参数化，成本与局域性挂钩）
+
+**原理**：原子尺度电子势 V̂_e-ph（原子轨道基算符）：on-site 矩阵元 Holstein 型 + hopping 矩阵元 Peierls 型（均为附近少数原子位置的可微函数）；实空间 e-ph 耦合由解析求导得到——只需少量短程项用 DFPT 参数化即以第一性原理精度复现 e-ph 耦合，成本与体系局域性挂钩而非单胞尺寸。电子结构：TBG TB（Pathak PRB 105, 115141）；晶格动力学：力场方法（Krongchon QMC registry/Perebeinos-Tersoff 价力场）；不含长程 Fröhlich 项（极性材料另加）。
+
+**适用边界**：页面提取限方法框架（TBG e-ph 耦合与输运数值在后续）；短程近似（极性材料需另加 Fröhlich 项）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2603.14800）
+*方法卡回补 2026-09-28*

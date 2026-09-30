@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_01097-attosecond-quantum-optical-interferometry"
 type: "papers"
 created: "2026-08-29T03:28:29Z"
-updated: "2026-09-26T04:59:09Z"
+updated: "2026-09-28T04:59:10Z"
 tags: []
-related: ["2511.01097", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.01097", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强关联体系", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.01097-attosecond-quantum-optical-interferometry.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:04Z"
 merged_from: ["wiki/papers/2511.01097.md"]
-
-
 ---
 
 # Attosecond quantum optical interferometry
@@ -296,7 +292,24 @@ AQI 与超快光谱的泵浦-探测本质自然契合，未来可发展为 **极
 - [[2511.01097]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒量子光学干涉术（广义正-P + 半经典电子动力学：相干 ω + 压缩 2ω 驱动）
+
+**原理**：广义正-P 表示 + 半经典电子动力学（强场近似+低损耗近似）：总驱动场量子态 |Φ⟩=|α_ω⟩⊗D(α_2ω)S(ξ)|0⟩——强相干基频（|E_ω|=0.053 a.u.）与压缩二次谐波的乘积配置；阿秒量子光学干涉术把量子光统计编码进阿秒发射的干涉结构。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | |E_ω|=0.053 a.u.（相干基频）；D(α_2ω)S(ξ)|0⟩（压缩 2ω） | §理论框架 |
+
+**适用边界**：页面提取限框架开头（干涉可观测量与结果在后续）；低损耗近似；正-P 奇异性处理。
+**代表作**：本文（arXiv:2511.01097）
+*方法卡回补 2026-09-28*

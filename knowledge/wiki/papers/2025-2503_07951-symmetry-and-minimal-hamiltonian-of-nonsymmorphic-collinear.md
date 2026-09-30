@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_07951-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear"
 type: "papers"
 created: "2026-09-25T20:10:02Z"
-updated: "2026-09-26T04:58:37Z"
+updated: "2026-09-28T04:58:42Z"
 tags: []
-related: ["arpes", "general-new-idea-20260822", "强场超快"]
+related: ["2503.07951", "arpes", "general-new-idea-20260822", "强场超快", "量子度规"]
 source_raw: "2025-2503.07951-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Symmetry and Minimal Hamiltonian of Nonsymmorphic Collinear Antiferromagnet MnTe
@@ -81,10 +77,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非点式共线磁体的对称性与最小哈密顿量推导（MnTe：Te-p Wannier + 双重 Schrieffer-Wolff + 群表示论构造）
+
+**原理**：DFT（VASP PAW/PBE，Mn-3d Liechtenstein 双参数 U=4.0/J=0.9 eV，600 eV，12×12×8，实验晶格 a=4.171/c=6.686 Å，含 SOC 的 Néel 矢沿 x/y 两取向）；Wannier90 band disentanglement 仅投影 Te(5p)（验证 E_F−0.5 eV 至 VBM 与 DFT 完全一致——Mn 电子远离费米面）；群表示论对空间群/自旋群/磁群（G/T≅D6h；无 SOC 自旋点群 26/m2m1m；Néel 沿 x 磁空间群退化为 Fedorov 群、沿 y 为磁点群 m′m′m）构造不可约表示，用不变性 D(g)h(g⁻¹k)D⁻¹(g)=h(k) 仅对小群生成元构造 h(k)=Σhᵢfᵢ(k)；解析 TB：H=H_Te-Te+H_Te-Mn+H_Mn-Mn+H_SOC，Te-Te 三近邻（Slater-Koster），Mn 保留非简并 d_z²（晶体场三重分裂），对 d_z² Schrieffer-Wolff 积分得 p 电子有效哈密顿量，再对色散 p 轨道做第二次带矩阵 SW 展开（需保高阶项得正确对称性）；共轭梯度拟合 Γ/A 点附近椭球区 DFT 能带，SOC 部分用 sin 变换。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | U=4.0 eV、J=0.9 eV（Liechtenstein）；600 eV；12×12×8 Γ 中心；a=4.171 Å、c=6.686 Å | §第一性原理计算 |
+| Wannier 验证 | E_F−0.5 eV 至 VBM 与 DFT 本征值完全一致；仅 Te(5p) 投影 | §Wannier 紧束缚模型 |
+
+**适用边界**：d_z² 单 Mn 轨道近似（其余 d 轨道远费米面假设）；二次 SW 展开需保高阶项（低阶截断破坏对称性）；拟合区限 Γ/A 椭球（全 BZ 外推未验）。
+**代表作**：本文（arXiv:2503.07951）；工具链：VASP + Wannier90
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.07951]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

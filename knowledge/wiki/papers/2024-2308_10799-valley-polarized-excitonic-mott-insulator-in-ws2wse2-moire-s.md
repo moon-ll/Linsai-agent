@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2308_10799-valley-polarized-excitonic-mott-insulator-in-ws2wse2-moire-s"
 type: "papers"
 created: "2026-08-29T03:09:57Z"
-updated: "2026-09-26T04:58:06Z"
+updated: "2026-09-28T04:58:16Z"
 tags: []
-related: ["2308.10799", "general-moire-strong-field-probe-20260726", "强场超快", "谷极化增强", "高次谐波产生"]
+related: ["2308.10799", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "谷极化增强", "高次谐波产生"]
 source_raw: "2024-2308.10799-valley-polarized-excitonic-mott-insulator-in-ws2wse2-moire-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:54Z"
 merged_from: ["wiki/papers/2308.10799.md"]
-
-
 ---
 
 • # Valley-polarized excitonic Mott insulator in WS2/WSe2 moiré superlattice
@@ -172,15 +168,6 @@ merged_from: ["wiki/papers/2308.10799.md"]
 
 *论文来源：arXiv:2308.10799 | 整理时间：2026-08-21 | 课题：general-moire-strong-field-probe-20260726*
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2308.10799]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[谷极化增强]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -200,3 +187,14 @@ merged_from: ["wiki/papers/2308.10799.md"]
 **适用边界**：n=±2 蓝移的完整微观模型缺失（涉及 C2/V2 能带与多体相互作用，现有简化模型不足）；ρ 增强的物理起源未定论（valley 散射抑制 vs 光泵诱导铁磁序，需低温磁场/时间分辨 Kerr 验证）；全部为 CW/时间积分测量（莫特态形成时间/valley 弛豫寿命/双占据动力学未测——时间分辨 PL 与强场超快光谱为下一步）；X_i³ 仅部分 R 堆垛器件出现的相图不完整；4.2–5 K 低温（有限温度/无序效应未系统研究）；R 堆垛空穴侧 1.39 eV 吸引层间 trion（binding 约 8 meV）未深入讨论。
 **代表作**：Lian, Meng, ..., Shi, arXiv:2308.10799（Nature 系预印本）；Regan/Tang 2020（费米子 Mott/Wigner 晶体背景）；Lagoin 2022（GaAs 激子莫特前作，排斥能 1-2 meV）；关联课题 general-moire-strong-field-probe-20260726（强场探针样品平台实验基准）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2308.10799]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[谷极化增强]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

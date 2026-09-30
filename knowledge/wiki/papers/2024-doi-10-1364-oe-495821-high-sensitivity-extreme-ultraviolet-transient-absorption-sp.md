@@ -1,18 +1,16 @@
 ---
-
 title: "2024-doi-10-1364-oe-495821-high-sensitivity-extreme-ultraviolet-transient-absorption-sp"
 type: "papers"
 created: "2026-09-26T21:45:56Z"
-updated: "2026-09-27T04:58:13Z"
+updated: "2026-09-28T04:58:35Z"
 tags: []
-related: ["pump-probe", "强场超快", "瞬态吸收光谱"]
+related: ["pump-probe", "强场超快", "瞬态吸收光谱", "自由电子激光"]
 source_raw: "2024-doi-10-1364-oe-495821-high-sensitivity-extreme-ultraviolet-transient-absorption-sp.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -65,10 +63,28 @@ digest_level: "abstract"
   - 原始材料：2024-doi-10.1364-oe-495821-high-sensitivity-extreme-ultraviolet-transient-absorption-sp.md
   - 蒸馏时间：2026-09-26T21:45:21Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：XUV 瞬态吸收的机器学习降噪（利用光源涨落的光谱相关性，~10 倍噪声抑制）
+
+**原理**：针对 XUV 瞬态吸收光谱受光源强度涨落噪声限制的问题：利用光源涨落的光谱相关性（spectral correlations in source fluctuations）训练机器学习模型，从涨落中分离真实吸收信号；实现约 10 倍噪声抑制——提升 XUV 谱学探测灵敏度的信号处理 × 超快光谱交叉方法。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 降噪效果 | 约 10 倍噪声抑制 | §核心要点 |
+
+**适用边界**：页面为摘要级题录（74 行），网络架构、训练数据构造与泛化性验证未给出。
+**代表作**：本文（Optics Express，DOI 10.1364/OE.495821）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[pump-probe]]
 - [[强场超快]]
 - [[瞬态吸收光谱]]
+- [[自由电子激光]]
 <!-- /linsai-wikilinks -->

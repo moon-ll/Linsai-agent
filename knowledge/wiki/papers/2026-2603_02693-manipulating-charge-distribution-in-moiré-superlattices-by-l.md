@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_02693-manipulating-charge-distribution-in-moiré-superlattices-by-l"
 type: "papers"
 created: "2026-08-29T04:48:20Z"
-updated: "2026-09-26T04:59:40Z"
+updated: "2026-09-28T04:59:33Z"
 tags: []
-related: ["2603.02693", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2603.02693", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2026-2603.02693-manipulating-charge-distribution-in-moiré-superlattices-by-l.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:21Z"
 merged_from: ["wiki/papers/2603.02693.md"]
-
-
 ---
 
 • # Manipulating Charge Distribution in Moiré Superlattices by Light
@@ -170,4 +166,24 @@ merged_from: ["wiki/papers/2603.02693.md"]
 - [[2603.02693]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光操控莫尔超晶格电荷分布的理论（独立粒子微扰论 + 积累项 ζ^accum + 连续方程校验 + 静电势泊松）
+
+**原理**：独立粒子微扰论推导二阶直流电荷响应张量 ζ_{α₁α₂}(G;ω₀)：光学场长度规范引入，完整响应与积累项 ζ^accum 分解（零温半导体近似 η⁻¹ 发散对应无弛豫线性时间增长）；连续方程校验 ∂_tΔρ+∇·j=0 一致性；静电势：tMoTe₂ 上方 10 Å 处放置二维层，泊松方程得光诱导静电势 V(r)。体系：θ=1.0° tMoTe₂ 四能带连续模型；ℏγ=1 meV；I=1.0×10¹¹ W/m²。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | θ=1.0° tMoTe₂；四能带连续模型；ℏγ=1 meV；I=1.0×10¹¹ W/m²；上方 10 Å 二维层 | §研究方法 |
+
+**适用边界**：独立粒子近似（激子/多体缺失）；页面提取限方法节（电荷分布结果在正文）。
+**代表作**：本文（arXiv:2603.02693）
+*方法卡回补 2026-09-28*

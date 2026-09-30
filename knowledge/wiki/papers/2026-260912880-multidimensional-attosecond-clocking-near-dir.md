@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260912880-multidimensional-attosecond-clocking-near-dir"
 type: "papers"
 created: "2026-09-26T10:51:33Z"
-updated: "2026-09-27T12:17:54Z"
+updated: "2026-09-28T05:00:19Z"
 tags: []
-related: ["2026-2609_12880-multidimensional-attosecond-clocking-near-dirac-co", "固体高次谐波", "强场超快", "拓扑绝缘体"]
+related: ["2026-2609_12880-multidimensional-attosecond-clocking-near-dirac-co", "Multidimensional attosecond clocking near Dirac cones in graphite", "固体高次谐波", "强关联体系", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-260912880-multidimensional-attosecond-clocking-near-dir.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -68,7 +66,26 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[2026-2609_12880-multidimensional-attosecond-clocking-near-dirac-co]]
+- [[Multidimensional attosecond clocking near Dirac cones in graphite]]
 - [[固体高次谐波]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光强依赖双色 HHG 阿秒时钟（多维阿秒时钟）
+
+**原理**：在双色 HHG 谱学中把驱动光强作为额外控制维度：扫描双色阿秒时延找到最大化各阶谐波产率的最优时延，观察其随光强的系统演化；半导体布洛赫方程（SBE）计算复现实验趋势并显示时延对电子能带色散高度敏感——'时延-光强'轨迹构成量子材料能带色散的灵敏观测量。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 谐波阶次 | H4 与 H5（最优双色时延随驱动光强系统性演化，且两阶演化规律彼此不同） | 核心要点 |
+| 材料 | HOPG（高定向热解石墨），Dirac 锥附近亚周期电子动力学 | 核心要点 |
+
+**适用边界**：摘要级信息，无具体激光参数与时延数值；'能带色散信号 vs 非微扰强度效应'的区分、解析标度与反演流程均为开放问题；谐波级次选择对灵敏度的影响未定。
+**代表作**：HOPG 双色 HHG 实验（本文，摘要级）。
+*方法卡回补 2026-09-28*

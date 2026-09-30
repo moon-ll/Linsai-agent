@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_02815-emergent-quantum-phenomena-in-two-dimensional-1t-tas2"
 type: "papers"
 created: "2026-09-25T19:50:13Z"
-updated: "2026-09-27T04:58:39Z"
+updated: "2026-09-28T04:59:33Z"
 tags: []
-related: ["Emergent quantum phenomena in two-dimensional 1T-TaS2", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快"]
+related: ["Emergent quantum phenomena in two-dimensional 1T-TaS2", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "强关联体系", "强场超快", "电荷密度波"]
 source_raw: "2026-2603.02815-emergent-quantum-phenomena-in-two-dimensional-1t-tas2.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:55Z"
 merged_from: ["wiki/papers/2603.02815.md"]
-
-
 ---
 
 • # Emergent quantum phenomena in two-dimensional 1T-TaS2 —— 二维极限下的 CDW-Mott 物理与量子自旋液体（综述）
@@ -203,5 +199,17 @@ merged_from: ["wiki/papers/2603.02815.md"]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：1T-TaS₂ 低维涌现量子现象综述（制备/ARPES/STM/中子/µSR/NQR/SHG/DFT/QSL 全链方法学）
+
+**原理**：综述 1T-TaS₂ 低维涌现量子现象的多手段方法学：制备（CVT/CVD/MBE——MBE 表面最优但 H/T 相共存）；表面电子结构（micro-ARPES/STM-STS 掺杂对比/XRD c 轴半整数峰证二聚化）；体相探针（中子 ~0.4 µB/SD 团/µSR 无静态磁序/线性比热 γT/NQR）；对称/光学（手性 Raman/SHG 探反演破缺/泵浦-探测上 Hubbard 带）；理论（DFT±U/Mott-Hubbard t,U,J~t²/U/QSL 平均场谱函数/自旋子费米面密度调制）；2D 极限消除堆垛变量增强涨落+vdW 异质结工程化 Kondo 耦合。
+
+**适用边界**：综述性页面（各手段参数见引文原文）；无统一数值基准。
+**代表作**：本文（arXiv:2603.02815）
+*方法卡回补 2026-09-28*

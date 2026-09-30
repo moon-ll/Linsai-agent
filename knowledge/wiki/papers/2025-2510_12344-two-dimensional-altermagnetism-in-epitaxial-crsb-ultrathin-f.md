@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2510_12344-two-dimensional-altermagnetism-in-epitaxial-crsb-ultrathin-f"
 type: "papers"
 created: "2026-08-29T08:46:51Z"
-updated: "2026-09-26T04:59:06Z"
+updated: "2026-09-28T04:59:07Z"
 tags: []
-related: ["2510.12344", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2510.12344", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.12344-two-dimensional-altermagnetism-in-epitaxial-crsb-ultrathin-f.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:01Z"
 merged_from: ["wiki/papers/2510.12344.md"]
-
-
 ---
 
 • # Two-Dimensional Altermagnetism in Epitaxial CrSb Ultrathin Films
@@ -144,6 +140,25 @@ merged_from: ["wiki/papers/2510.12344.md"]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：外延 CrSb 超薄膜二维交变磁性的多探针研究（MBE + STM/STS/QPI/ARPES + DFT+U）
+
+**原理**：MBE 在 Bi₂Te₃ 上生长 CrSb 超薄膜（1×10⁻¹⁰ mbar，200 °C，Cr:Sb 束流 1:10）；STM（77 K 恒流）+ LEED + XPS 结构表征；STS（77 K，锁相 973 Hz/1–10 mV）dI/dV 探近费米态密度（1 UC 的 P1 峰 Fano 线形拟合）；ARPES（He-I 21.2 eV，DA-30L，10 K）MDC/EDC 追能带；FT-QPI（六重对称化）以 q_Γ̄-M̄/q_Γ̄-K̄ 演化分析界面态与自旋散射通道；DFT（VASP PBE+PAW，360 eV，GGA+U U(Cr)=3.5 eV，Γ 中心 13×13×6/9×9×1，力 0.01 eV/Å，a=b=4.418 Å）——外延超薄 CrSb 的二维交变磁性证据。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 生长 | 基础真空 1×10⁻¹⁰ mbar；200 °C；Cr:Sb≈1:10；Bi₂Te₃ 衬底 | §样品生长 |
+| DFT 设置 | VASP PBE+PAW；360 eV；U(Cr)=3.5 eV；13×13×6（块）/9×9×1（单层）；力 0.01 eV/Å | §理论计算 |
+
+**适用边界**：页面提取限方法节（二维交变磁关键数值在结果）；Bi₂Te₃ 衬底界面态与 CrSb 本征态的分离依赖 QPI 分析；U=3.5 eV 经验取值。
+**代表作**：本文（arXiv:2510.12344）
+*方法卡回补 2026-09-28*

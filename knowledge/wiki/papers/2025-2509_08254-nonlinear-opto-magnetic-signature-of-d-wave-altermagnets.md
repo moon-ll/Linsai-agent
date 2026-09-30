@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2509_08254-nonlinear-opto-magnetic-signature-of-d-wave-altermagnets"
 type: "papers"
 created: "2026-08-29T02:22:07Z"
-updated: "2026-09-26T04:59:00Z"
+updated: "2026-09-28T04:59:02Z"
 tags: []
-related: ["2509.08254", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体"]
+related: ["2509.08254", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "莫尔超晶格", "贝里相位"]
 source_raw: "2025-2509.08254-nonlinear-opto-magnetic-signature-of-d-wave-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:56Z"
 merged_from: ["wiki/papers/2509.08254.md"]
-
-
 ---
 
 • # d波交变磁体的非线性光磁特征
@@ -103,6 +99,24 @@ merged_from: ["wiki/papers/2509.08254.md"]
 
 **与本课题（general-berry-mnps3-rashba-20260816）的关联**：该文提供了“非线性光学效应作为交变磁序对称性指纹”的范式——ICME 角度依赖判定 d 波对称性，直接支撑用非线性光学（如 HHG）探测 MnPS₃ 类磁序对称性的研究思路；其 Keldysh 二阶响应框架也可扩展到更高阶非线性过程的分析。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：d 波交变磁体的非线性光磁签名理论（逆磁项必要素 + Keldysh 微观普适响应）
+
+**原理**：三段式：① 对称性——自旋点群 [C₂||C₄z] 导出三阶赝张量约束 χ_ixx=−χ_iyy、χ_ixy=0，磁化沿 Néel 方向且 M_i=(χ_ixx cos2φ+χ_ixy sin2φ)E²；② 微观——速度规范矢势展开至二阶（含逆磁项），Keldysh 非平衡格林函数算 M=iµ_B tr σ δG^<，Langreth 定理提取静态分量得普适响应函数（逆磁贡献对零频极限的有限结果必不可少）；③ 数值——KRu₄O₈ 最小两带模型（t=0.1、t_J=0.075 eV、µ=−0.1 eV）算 χ/χ₀（χ₀=e²µ_B/t²）随光频 Ω 变化（零温与 100 K、不同 Γ），SM 用四带 SOC 模型（J=0.2 eV、t_z=2 meV）与 Born 能量依赖散射率验证稳健性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | t=0.1 eV；t_J=0.075 eV；µ=−0.1 eV；χ₀=e²µ_B/t² | §模型体系/数值计算 |
+| SOC 四带（SM） | J=0.2 eV；t_z=2 meV；t_y=0.1 meV | §数值计算 |
+
+**适用边界**：独立电子近似（主文）；恒定展宽 Γ（SM 另验 Born 能量依赖）；逆磁项不可忽略为本方法学要点。
+**代表作**：本文（arXiv:2509.08254）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -111,4 +125,6 @@ merged_from: ["wiki/papers/2509.08254.md"]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->

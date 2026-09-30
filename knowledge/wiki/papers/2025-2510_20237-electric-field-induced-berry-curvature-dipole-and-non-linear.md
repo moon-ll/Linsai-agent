@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2510_20237-electric-field-induced-berry-curvature-dipole-and-non-linear"
 type: "papers"
 created: "2026-09-27T00:38:52Z"
-updated: "2026-09-27T04:58:28Z"
+updated: "2026-09-28T04:59:08Z"
 tags: []
-related: ["2510.20237", "MnPS3", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["2510.20237", "MnPS3", "交变磁体", "强场超快", "量子度规", "高次谐波产生"]
 source_raw: "2025-2510.20237-electric-field-induced-berry-curvature-dipole-and-non-linear.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 电场诱导的 Berry 曲率偶极与高波对称非常规磁体中的非线性反常霍尔效应
@@ -132,5 +128,16 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：电场诱导 Berry 曲率偶极与非线性霍尔的理论（BCP=重整化量子度规 + 镜线对称降维）
+
+**原理**：dc 场微扰 H′_E=−eE^dc·(r−r_c) → Bloch 波包位置移动 → 一阶 Berry 联络（Berry 联络极化率 G_m,ab=2ReΣAA/ε，即以带间能隙重整化的量子度规）→ 一阶 Berry 曲率修正 Ω⁽¹⁾=e∇×(G·E^dc) → 诱导 BCD D⁽¹⁾=∫f₀∂Ω⁽¹⁾；弛豫时间玻尔兹曼输运给二阶霍尔 χ_abc=ε_ac(e³/ℏ²)τD⁽¹⁾/2(1+iωτ) 与三阶直流响应 χ^dc∝τ sin2φ；对称性：微扰只保留平行 E^dc 的一条镜线（其余打破）→ 允许非零 BCD，且 E^dc 平行/垂直镜线时诱导 BCD 恒垂直于 E^dc。
+
+**适用边界**：纯理论（解析+数值）；页面提取限方法框架（模型参数与数值在图注，本卡未全列）；弛豫时间近似。
+**代表作**：本文（arXiv:2510.20237）
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2511_16165-ultrafast-μev-precision-bandgap-engineering-in-low-dimension"
 type: "papers"
 created: "2026-08-29T09:57:03Z"
-updated: "2026-09-26T04:59:12Z"
+updated: "2026-09-28T04:59:13Z"
 tags: []
-related: ["Berry曲率", "pump-probe", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生"]
+related: ["Berry曲率", "pump-probe", "强场超快", "拓扑绝缘体", "拓扑边缘态", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2025-2511.16165-ultrafast-μev-precision-bandgap-engineering-in-low-dimension.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Ultrafast μeV-Precision Bandgap Engineering in Low-Dimensional Topological Insulators
@@ -93,6 +89,26 @@ digest_level: "fulltext"
 - [[pump-probe]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[拓扑边缘态]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：低维材料 µeV 精度带隙工程（低温瞬态反射 + 声子模式辨识 + Bi 两带 TB）
+
+**原理**：低温瞬态反射为主（OPA 700–950 nm 泵浦/白光探针，100 kHz，泵 ~80 fs，光斑 ~2 µm，Montana 恒温器，13 K 测量；斩波 4/513 Hz 两模式）；辅以偏振拉曼（1.7 K，633 nm/0.5 mW/3 µm 光斑）、TR-PEEM（1.5 eV 泵 + 6 eV 探，交叉相关 ~100 fs）、DFT（VASP PAW/PBE，400 eV，7×7×2，D3，能量 10⁻¹⁰ eV/力 10⁻⁵ eV/Å；PHONOPY DFPT 声子；除声子均含 SOC）+ Bi 锯齿链两带 TB（链内 q/链间 p 跳跃）——低维材料 µeV 精度带隙工程。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 瞬态反射 | 泵浦 700–950 nm/100 kHz/~80 fs；光斑 ~2 µm；T=13 K；斩波 4 Hz（谱）/513 Hz（瞬态） | §实验 |
+| DFT 设置 | VASP PAW/PBE；400 eV；7×7×2；D3；能量 1×10⁻¹⁰ eV；力 1×10⁻⁵ eV/Å | §理论计算 |
+
+**适用边界**：页面提取限方法节（µeV 精度调谐结果在正文）；Bi 锯齿链两带 TB 为低维模型；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2511.16165）
+*方法卡回补 2026-09-28*

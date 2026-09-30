@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_13483-landau-theory-and-exchange-instabilities-in-mn5si3-a-case-ag"
 type: "papers"
 created: "2026-08-29T13:09:26Z"
-updated: "2026-09-26T05:00:29Z"
+updated: "2026-09-28T05:00:14Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2608.13483-landau-theory-and-exchange-instabilities-in-mn5si3-a-case-ag.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Landau theory and exchange instabilities in Mn5Si3: A case against altermagnetism
@@ -83,4 +79,24 @@ digest_level: "fulltext"
 
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Mn₅Si₃ 朗道理论与交换不稳定性：M 点 vs Γ 点竞争的判定（DLM 线性响应 + UppASD Monte Carlo）
+
+**原理**：对 Mn₅Si₃ 的 6g Mn₂ 六子晶格（A/Ā/B/B̄/C/C̄）结合朗道理论、DLM 第一性原理线性响应与经典 Monte Carlo 判定磁有序波矢：M 点用三臂矢量 L_ν 构造四阶朗道自由能 F_M；Γ 点 E₂g 不可约表示给出 F_Γ + 六阶共线分支项 ΔF = w₆L⁶cos6θ；DLM 参考态下 TB-LMTO/Questaal 算交换核 J_αβ(q)，最大本征值 λ_max(q) 定主要磁不稳定性；UppASD 模拟（12×12×8 与 16×16×12 超胞）判定单臂 AFM2 还是等幅正交 3M 相。核心结论：LDA 与 scaled-LDA 的 λ_max 均在 M 点（反演偶 AFM2-like (0,1,−1) 模式）、Γ 点 E₂g 远低于 M 点且在 qz=0 平面取全局最小——均匀 Γ 点交变磁相被排除；GGA 把 λ_max 移到 K 点（非共线有序）；MC 得 T_N ≈ 73 K 且有序相为 3M（与实验 T_N2 ≈ 100 K 量级一致）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DLM 参数 | 实验结构 a=6.910 Å、c=4.814 Å、x_Mn2=0.2360、x_Si=0.5991；原子球半径 Mn2/Mn1/Si = 1.411/1.420/1.435 Å、2b 空球 0.907 Å；三种势的 Mn2 矩：LDA 2.54 µB、GGA 2.85 µB、scaled-LDA 2.14 µB | 研究方法·第一性原理 DLM 线性响应 |
+| 交换参数（LDA） | J1 ≈ −0.887 mRy（最近邻 ABC 三角反铁磁，键长 2.82 Å）；J3 ≈ +0.210 mRy（同元胞铁磁，4.05 Å）；J4 ≈ −0.158 mRy（相邻八面体链间反铁磁，4.37 Å）；λ_max(M)：LDA ≈1.69 mRy、scaled-LDA ≈2.14 mRy → 平均场 T_c^MF ≈ 180–225 K | 主要发现与核心结论·DLM 交换参数 / 本征值 |
+| Monte Carlo | UppASD；超胞 12×12×8（6912 自旋）/16×16×12（18432 自旋）；每温度热浴平衡 2×10⁴ + 测量 5×10⁴ sweep、每 500 sweep 存一构型共 100 个；LDA 交换参数 T_N ≈ 73 K、有序相为 3M（臂分辨手性 C ≈ 1） | 研究方法·Monte Carlo / 主要发现 |
+| 对称性结论 | 实验 AFM2 模式为反演偶/子晶格置换奇非简并模式（M_b 臂 (A,B,C) ∝ (−1,0,1)）——对称性要求 Mn1 子晶格不受线性交换场（Mn1 无序非任意假设）；单点熵四阶系数会稳定 3M 而非单臂 AFM2（实验 AFM2 需超平均场海森堡的相互作用或磁弹耦合）；1% 面内拉伸 + c 轴 −0.3% 未改变定性色散、未发现稳定 AHE 活跃磁态到 200 K 以上的机制 | 主要发现与核心结论 |
+
+**适用边界**：结论针对均匀化学计量中等应变体相薄膜（非化学计量/占位无序/表面重构/界面/2b 间隙掺杂对 AHE/ANE 的贡献未研究）；未直接计算 AHE/ANE（需基于候选磁结构做 Berry 相计算）；MC 仅含交换海森堡项（四阶/六阶磁弹耦合、磁晶各向异性、SOC 未含）；缺直接结构表征（中子/共振 X 射线衍射区分 q=0 与 q=M 是最紧缺判据）。
+**代表作**：arXiv:2608.13483（Mn₅Si₃ 朗道理论 + DLM + MC）。强场接口：交换能量尺度 mRy（~THz）为强场 THz/中红外泵浦-探测、自旋波激发与 HHG 磁序读取提供可及频段——不同 q 模式的非线性磁化动力学可设计区分 M 与 Γ 有序的实验方案；用 HHG 子晶格选择定则'读'Néel 矢量（M 点单臂 vs 3M vs Γ 点 d 波呈不同动量/偏振指纹）。
+*方法卡回补 2026-09-28*

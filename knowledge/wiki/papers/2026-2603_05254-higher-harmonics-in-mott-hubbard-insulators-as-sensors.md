@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_05254-higher-harmonics-in-mott-hubbard-insulators-as-sensors"
 type: "papers"
 created: "2026-09-25T21:00:12Z"
-updated: "2026-09-26T04:59:41Z"
+updated: "2026-09-28T10:52:53Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "量子几何反演"]
+related: ["2603.05254", "general-quantum-geometry-inversion-20260726", "强关联体系", "量子几何反演"]
 source_raw: "2026-2603.05254-higher-harmonics-in-mott-hubbard-insulators-as-sensors.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Mott-Hubbard 绝缘体中的高次谐波作为探测手段（HHG 作为强关联材料传感器）
@@ -83,9 +79,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Mott-Hubbard 绝缘体高次谐波作为传感器的强耦合含时微扰论（单带/两带/电荷转移三模型 + Bessel 展开精确定律）
+
+**原理**：强耦合含时微扰论：Hubbard 模型 U≫T 半填充极限，对 T/U≪1 展开至二阶（相互作用绘景）；键电流 Ĵ_μν=iΣ(c†c−c†c) 期望值；Peierls 驱动 γ=qEl/ω，奇次谐波电流以 Bessel J_{2m+1}(γ) 精确表达；三类模型体系：① 单带 FH（Mott）；② 两带 FH（带隙 ΔE=U²²_ss−U¹¹_ss>0，下带半填/上带全空）；③ 电荷转移绝缘体（d 带+满 p 带，Δ=εd−εp<U）；自旋算符谐波振幅显式依赖 ⟨Ŝ·Ŝ⟩——HHG 作为传感器。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动参数 | γ=qEl/ω（l 晶格常数）；均匀电场 E cos(ωt)；Peierls T(t)=Te^{iφ} | §研究方法 |
+
+**适用边界**：页面提取限方法框架（三类体系的谐波强度/传感精度在后续）；强耦合微扰限 T/U≪1。
+**代表作**：本文（arXiv:2603.05254）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.05254]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强关联体系]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

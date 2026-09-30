@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2405_14777-topological-weyl-altermagnetism-in-crsb"
 type: "papers"
 created: "2026-09-26T11:31:18Z"
-updated: "2026-09-27T04:58:05Z"
+updated: "2026-09-28T04:58:21Z"
 tags: []
-related: ["2405.12575", "2405.14777", "arpes", "交变磁体", "强场超快"]
+related: ["2405.12575", "2405.14777", "Wannier函数", "arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2405.14777-topological-weyl-altermagnetism-in-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 拓扑 Weyl 交变磁性：CrSb 中的实验证据（arXiv:2405.14777）
@@ -74,12 +70,34 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb 拓扑 Weyl 交变磁性的 ARPES + 对称化 Wannier 判定（CVT 生长 + 双束线 + SARPES 30 h 累计）
+
+**原理**：CVT 生长 CrSb（碘输运剂 2.5 mg/ml，925→900 °C 梯度一周）；MAX IV Bloch + Diamond I05 高分辨 ARPES（原位解理，18 K/10 K）测费米面（两反向自旋极化三角形交叠的六角星形）；40–120 eV 扫描建 kz 对应，粗糙表面测量（97–122 eV 系列）抑制表面态甄别体/表面；SARPES（MAX IV Bloch B，102 eV，77 K，双 VLEED）累计超 30 小时取自旋统计；理论：FPLO 全相对论费米面 + VASP（PAW，U=0.8 eV）表面态/Weyl 点 + Wannier90 最大局域化（Cr d + Sb p 投影，−2 至 2 eV 拟合）按磁空间群 P6'₃/m'm'c 对称化，WannierTools 定位 Weyl 点并按 ⟨Sz⟩ 分类（|⟨Sz⟩|>0.9 同自旋、≤0.2 反向自旋）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| ARPES 分辨 | 能量分辨 15–20 meV，角分辨 ~0.1°；光斑 Bloch ~10×12 µm²、I05 ~70×70 µm²；真空 <1.0×10⁻¹⁰ mbar | §ARPES |
+| SARPES | 102 eV，~77 K，能量分辨 ~50 meV，角分辨 ~1.3°，累计 >30 h | §SARPES |
+| DFT 设置 | FPLO k 网格 20×20×13 PBE；VASP PAW 10×10×8、截断 550 eV、U(Cr-3d)=0.8 eV | §DFT |
+
+**适用边界**：SARPES 统计累计 30 h（单点测量成本高）；U=0.8 eV 经验取值；Weyl 点自旋分类阈值为约定判据。
+**代表作**：本文（arXiv:2405.14777）；工具链：FPLO + VASP + Wannier90 + WannierTools
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2405.12575]]
 - [[2405.14777]]
+- [[Wannier函数]]
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

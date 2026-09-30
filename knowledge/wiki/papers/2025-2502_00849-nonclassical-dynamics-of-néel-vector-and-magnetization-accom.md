@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2502_00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom"
 type: "papers"
 created: "2026-08-29T05:03:52Z"
-updated: "2026-09-26T04:58:34Z"
+updated: "2026-09-28T04:58:39Z"
 tags: []
-related: ["2502.00849", "dmft", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
+related: ["2502.00849", "dmft", "general-order-parameter-ultrafast-readout-20260727", "强关联体系", "强场超快", "拓扑磁体", "时变密度泛函理论", "莫尔超晶格", "贝里相位", "量子度规"]
 source_raw: "2025-2502.00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:25Z"
 merged_from: ["wiki/papers/2502.00849.md"]
-
-
 ---
 
 • # NiO 反铁磁绝缘体在超快光驱动下的 Néel 矢量与磁化非经典动力学及其伴随的 THz 与高次谐波辐射
@@ -119,11 +115,36 @@ NiO（Mott/电荷转移混合型绝缘体，隙约 4 eV）的超快泵浦-探测
 ### 潜在研究方向（Future Directions）
 计算限于单层梯子几何且未显式包含重金属层（计算代价所致），向真实三维 NiO/金属界面的推广待验证。非整数谐波的物理来源（如多 Floquet 态的相关性布居）理解尚在起步，作者明确留给后续研究。非经典“变长度”动力学与现有超快磁学拟合框架（LL 及其扩展）的相容性、以及泵浦通量/频率参数空间的系统扫描是开放问题。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Néel 矢与磁化的非经典动力学模拟（2HHH 模型 + tDMRG/ED + Jefimenko 远场辐射）
+
+**原理**：双轨道 Hubbard-Hund-Heisenberg（2HHH）梯子模型描述 NiO（U≈8 eV、t₀≈1 eV、J_H≈1 eV、J=Jz=0.1 eV、µ=(3U−5J_H)/2 半满；格点 1 加 0.1 eV 杂质磁场诱导 Néel 序）；Rashba 型 SOC（方向依赖 2×2 自旋跃迁矩阵）模拟 NiO/HM 双层（纯 NiO 关闭）；光谱用 tDMRG，THz 辐射用 HΦ 包 4×2 梯子大规模并行 ED（Lanczos 基态、演化泰勒 15 阶、δt=0.005ℏ/t₀）；fsLP 经 Peierls 相位耦合（z_max=0.2、σ_light=20 fs、t_p=200 fs；亚带隙 1.55 eV/800 nm 或 8 eV 泵浦）；远场电磁辐射：键电荷电流代入 Jefimenko 方程（E^I）+ 磁化变化经磁偶极公式（E^M），观测点 100a₀；观测量总磁化 M_z 与 Néel 矢量 N_z——研究亚带隙泵浦下 Néel 矢非经典动力学与伴随磁化动力学。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | U≈8 eV；t₀≈1 eV；J_H≈1 eV；J=Jz=0.1 eV；µ=(3U−5J_H)/2；杂质场 0.1 eV | §材料体系与参数 |
+| 光场 | z_max=0.2；σ_light=20 fs；t_p=200 fs；ℏΩ₀=1.55 eV（≈800 nm）或 8 eV | §光场驱动 |
+| 数值 | ED：4×2 梯子（HΦ）；泰勒 15 阶；δt=0.005ℏ/t₀；观测点 100a₀ | §实时演化/电磁辐射 |
+
+**适用边界**：梯子几何（2D 限带近似真实 3D NiO）；O 原子不显式包含（电荷转移物理简化）；ED 尺寸 4×2 限制（有限尺寸效应）；Jefimenko 远场为经典辐射公式。
+**代表作**：本文（arXiv:2502.00849）；工具链：tDMRG + HΦ（ED）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2502.00849]]
 - [[dmft]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[拓扑磁体]]
+- [[时变密度泛函理论]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

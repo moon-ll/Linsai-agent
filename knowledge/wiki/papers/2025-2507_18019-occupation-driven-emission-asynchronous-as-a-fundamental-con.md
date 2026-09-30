@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2507_18019-occupation-driven-emission-asynchronous-as-a-fundamental-con"
 type: "papers"
 created: "2026-08-29T11:13:48Z"
-updated: "2026-09-26T04:58:53Z"
+updated: "2026-09-28T04:58:56Z"
 tags: []
-related: ["2507.18019", "Berry曲率", "arpes", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2507.18019", "Berry曲率", "arpes", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.18019-occupation-driven-emission-asynchronous-as-a-fundamental-con.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:47Z"
 merged_from: ["wiki/papers/2507.18019.md"]
-
-
 ---
 
 • # Occupation-Driven Emission Asynchrony as a Fundamental Constraint on Solid-State Attosecond Pulses
@@ -156,6 +152,25 @@ merged_from: ["wiki/papers/2507.18019.md"]
 
 **来源**: Fan et al., arXiv:2507.18019 (2025), Institute of Semiconductors, Chinese Academy of Sciences.
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：占据驱动的异步发射作为基本概念（RT-TDDFT 硅 + 广义预加速图像）
+
+**原理**：rt-TDDFT（PWMAT，PBE，50 Ry，28×28×28 k 网格）模拟硅（a=5.47 Å）在 2883 nm/25 fs/0.1–1.0 TW/cm² [100] 驱动下的 HHG：阿秒脉冲包络由电流时间导数模方给出、连续小波时频分析、最强半周期脉冲经 <4.3 eV 窗口滤波合成；占据数分析（含时波函数投影基态 Bloch 态）+ Keldysh 判据（Γ 点 ω=0.0158 a.u.、m_e=−0.466/m_h=−0.273 a.u.、E_g=0.0936 a.u.）；解析：相互作用绘景刘维尔方程推导 occupation-resolved 极化与带间电流，'广义预加速'图像解释占据延迟——发射与占据异步是基本概念（非伪影）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| TDDFT 设置 | PWMAT；PBE；50 Ry；28×28×28 k 网格；硅 2s²2p² | §第一性原理计算 |
+| 激光 | 2883 nm；25 fs FWHM；0.1–1.0 TW/cm²；[100] 偏振；CEP=0 | §结构与激光参数 |
+| Keldysh 参数 | ω=0.0158 a.u.；m_e=−0.466 a.u.；m_h=−0.273 a.u.；E_g=0.0936 a.u. | §强场判据 |
+
+**适用边界**：页面提取限方法节（异步时序数值在结果）；单粒子密度矩阵解析模型为简化；硅单体系验证。
+**代表作**：本文（arXiv:2507.18019）；平台：PWMAT
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -168,6 +183,7 @@ merged_from: ["wiki/papers/2507.18019.md"]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

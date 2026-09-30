@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2601_19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by"
 type: "papers"
 created: "2026-08-29T04:28:44Z"
-updated: "2026-09-26T04:59:34Z"
+updated: "2026-09-28T04:59:30Z"
 tags: []
-related: ["2601.19105", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["2601.19105", "Lifshitz-Kosevich公式", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2601.19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:16Z"
 merged_from: ["wiki/papers/2601.19105.md"]
-
-
 ---
 
 • # Altermagnetic spin-split Fermi surfaces in CrSb revealed by quantum oscillation measurements
@@ -151,9 +147,29 @@ merged_from: ["wiki/papers/2601.19105.md"]
 ## 关联概念
 
 - [[2601.19105]]
+- [[Lifshitz-Kosevich公式]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb 交变磁自旋劈裂费米面的量子振荡测定（Sn-flux/CVT 双生长 + NHMFL 41.5 T/NIMS 20 T + Wien2k DFT+U AMF 能带偏移）
+
+**原理**：双生长法：Sn-flux（六角棒状/c 轴）与 CVT（片状/c⊥）CrSb 单晶（RRR=6.8/9.8）；量子振荡：NHMFL 41.5 T 电阻磁体+³He + NIMS 20 T 超导+稀释制冷，测 SdH（电阻）+dHvA（微悬臂磁扭矩），ca*/a*a* 面旋转追踪频率分支角度依赖；Wien2k 含 SOC 全相对论 DFT+U（U=0.03 Ry，AMF 双计数）+ Wannier90 TB 费米面/量子振荡频率；能带偏移：bands 1/2 上移 65 meV、bands 3/4 下移 9.56 meV 匹配实验频率；LK 公式提取 m*/Dingle 温度/τ/µ。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 生长 | Sn-flux：六角棒状/c 轴，RRR=6.8；CVT：片状/c⊥，RRR=9.8 | §样品制备 |
+| DFT+U 偏移 | U=0.03 Ry（AMF）；bands 1/2 +65 meV；bands 3/4 −9.56 meV | §计算方法 |
+| 量子振荡 | NHMFL 41.5 T+³He；NIMS 20 T+稀释制冷；ca*/a*a* 面旋转 | §强场输运与力矩测量 |
+
+**适用边界**：U=0.03 Ry 极小值（近纯 GGA 但保留收敛性）；能带偏移为拟合参数；页面提取限方法节（自旋劈裂数值在结果）。
+**代表作**：本文（arXiv:2601.19105）；装置：NHMFL 41.5 T + NIMS 20 T；工具链：Wien2k + Wannier90
+*方法卡回补 2026-09-28*

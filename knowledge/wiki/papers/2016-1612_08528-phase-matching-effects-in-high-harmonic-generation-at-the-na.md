@@ -1,21 +1,17 @@
 ---
-
-
 title: "2016-1612_08528-phase-matching-effects-in-high-harmonic-generation-at-the-na"
 type: "papers"
 created: "2026-08-29T14:57:55Z"
-updated: "2026-09-26T04:57:55Z"
+updated: "2026-09-28T04:58:05Z"
 tags: []
-related: ["Berry曲率", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1612.08528-phase-matching-effects-in-high-harmonic-generation-at-the-na.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 相位匹配效应在纳米尺度高次谐波产生中的作用
@@ -228,14 +224,6 @@ HHG 的非微扰特性使电子波包获得与作用量成正比的量子相位�
 - Optics Express (2016)
 - 作者：M. Blanco, C. Hernández-García, A. Chacón, M. Lewenstein, M.T. Flores-Arias, L. Plaja
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -257,3 +245,14 @@ HHG 的非微扰特性使电子波包获得与作用量成正比的量子相位�
 **适用边界**：4.7 fs 少周期+特定 gap 几何（更宽参数空间/连续波驱动未扫）；分子体系/固体靶拓展未探；PIC 1.9 nm 分辨率对原子尺度场渐变的精度限制；SFA+ 忽略 Coulomb 精细修正；天线热效应/重复频率限制未自洽考虑。
 **代表作**：arXiv:1612.08528；Kim et al. 2008 / Sivis et al. 2013（纳米 HHG 实验对照）；Husakou 2011/Stebbings 2011（未含传播理论前作）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

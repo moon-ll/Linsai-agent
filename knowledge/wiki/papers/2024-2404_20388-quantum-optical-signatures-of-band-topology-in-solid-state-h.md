@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2404_20388-quantum-optical-signatures-of-band-topology-in-solid-state-h"
 type: "papers"
 created: "2026-08-29T06:05:06Z"
-updated: "2026-09-26T04:58:11Z"
+updated: "2026-09-28T04:58:20Z"
 tags: []
-related: ["Quantum Optical Signatures of Band Topology in Solid-State High Harmonics", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快", "高次谐波产生"]
+related: ["Quantum Optical Signatures of Band Topology in Solid-State High Harmonics", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快", "莫尔超晶格", "贝里联络", "高次谐波产生"]
 source_raw: "2024-2404.20388-quantum-optical-signatures-of-band-topology-in-solid-state-h.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -68,5 +64,7 @@ digest_level: "abstract"
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

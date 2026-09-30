@@ -1,18 +1,16 @@
 ---
-
 title: "2024-PhysRevLett_132_036702-broken-kramers-degeneracy-in-altermagnetic-mnte"
 type: "papers"
 created: "2026-09-26T13:31:22Z"
-updated: "2026-09-27T04:58:12Z"
+updated: "2026-09-28T04:58:35Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "自由电子激光"]
 source_raw: "2024-PhysRevLett.132.036702-broken-kramers-degeneracy-in-altermagnetic-mnte.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -67,4 +65,5 @@ digest_level: "abstract"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[自由电子激光]]
 <!-- /linsai-wikilinks -->

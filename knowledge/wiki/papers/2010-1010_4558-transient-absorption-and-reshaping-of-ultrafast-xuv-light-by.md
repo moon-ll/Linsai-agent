@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2010-1010_4558-transient-absorption-and-reshaping-of-ultrafast-xuv-light-by"
 type: "papers"
 created: "2026-08-29T15:33:10Z"
-updated: "2026-09-26T04:57:53Z"
+updated: "2026-09-28T04:58:02Z"
 tags: []
-related: ["pump-probe", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["pump-probe", "强场超快", "自由电子激光", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2010-1010.4558-transient-absorption-and-reshaping-of-ultrafast-xuv-light-by.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PhysRevA.82.033405."]
 digest_level: "fulltext"
-
-
-
 ---
 
 # 瞬态吸收与超快 XUV 光在激光穿衣氦原子中的整形
@@ -136,14 +130,6 @@ XUV场采用三角脉冲近似（converges to Gaussian）：I_X(t) = I_{X,0} cos
 
 - 蒸馏自全文（deep-read）：Gaarde, Mette B.; Buth, Christian; Tate, Jennifer L.; Schafer, Kenneth J. "Transient absorption and reshaping of ultrafast XUV light by laser-dressed helium." *Physical Review A* 82, 033405 (2010). arXiv:1010.4558v2. DOI: 10.1103/PhysRevA.82.033405. 被引132次（截至2026年5月）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -165,3 +151,13 @@ XUV场采用三角脉冲近似（converges to Gaussian）：I_X(t) = I_{X,0} cos
 **适用边界**：限 moderate-intensity（IR 不显著激发/电离原子，高强度穿衣引入多光子电离与 Rydberg 动力学未含）；单激发阈下占主导（阈上多电子动力学需放松）；SAE 近似在双激发态显著参与时需修正；线偏振穿衣（圆/椭圆偏振下的 Autler-Townes 未探索）；He 单原子验证（多电子原子/分子推广未做）。
 **代表作**：Gaarde/Buth/Tate/Schafer PRA 82, 033405 (2010)（被引 132 次）；Glover et al.（X 射线 EIT 实验）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[强场超快]]
+- [[自由电子激光]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

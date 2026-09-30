@@ -1,21 +1,17 @@
 ---
-
-
 title: "2021-2101_10547-high-harmonic-generation-in-the-water-window-from-mid-ir-las"
 type: "papers"
 created: "2026-08-29T16:34:38Z"
-updated: "2026-09-26T04:57:59Z"
+updated: "2026-09-28T04:58:09Z"
 tags: []
-related: ["Corkum", "强场超快"]
+related: ["Corkum", "三步模型", "强场超快", "自由电子激光"]
 source_raw: "2021-2101.10547-high-harmonic-generation-in-the-water-window-from-mid-ir-las.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # High-Harmonic Generation in the Water Window from mid-IR Laser Sources
@@ -116,12 +112,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -143,3 +133,12 @@ digest_level: "fulltext"
 **适用边界**：单一 CEP（未做 CEP 平均——实验更贴近但算力不足）；Ne 原子单靶（分子/团簇/固体扩展未做）；RMT-BSR 接口（非正交项相关靶轨道）为计划；无实验对照（呼吁在 3000 nm/1.0–1.5×10¹⁴ 下测绝对效率校准）；四种耦合级别间 Cp 相差 5 倍意味着模型不确定度预算未建立；长度规范收敛需更多角动量（成本高）；Blackman 窗教训需建立统一后处理规范。
 **代表作**：Finger et al., arXiv:2101.10547（RMT consortium）；Corkum 三步模型（Ec=Ip+3.17Up）；Brown et al. RMT 代码/1800 nm 前作
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[三步模型]]
+- [[强场超快]]
+- [[自由电子激光]]
+<!-- /linsai-wikilinks -->

@@ -1,18 +1,16 @@
 ---
-
 title: "2024-2411_XXXXX-covariance-analysis-of-impulsive-streaking"
 type: "papers"
 created: "2026-09-26T23:50:46Z"
-updated: "2026-09-27T04:58:10Z"
+updated: "2026-09-28T04:58:33Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机"]
+related: ["强场超快", "自由电子激光", "阿秒条纹相机"]
 source_raw: "2024-2411.XXXXX-covariance-analysis-of-impulsive-streaking.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -64,9 +62,21 @@ digest_level: "abstract"
   - 原始材料：2024-2411.XXXXX-covariance-analysis-of-impulsive-streaking.md
   - 蒸馏时间：2026-09-26T23:50:21Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：冲激条纹测量的协方差分析（摘要级，与 2411_01729 同题占位页）
+
+**原理**：将协方差分析方法引入冲激（impulsive）条纹测量数据处理：利用多可观测量间的协方差关联分解信号与噪声，从涨落中提取阿秒条纹的时间同步/时间参考信息。
+
+**适用边界**：页面为元数据级摘要（72 行，arXiv ID 占位符 XXXXX，无数值/装置/定量指标）；与本库 2411_01729 同题（完整卡见该页）；本页不重复展开。
+**代表作**：完整方法卡见 2024-2411_01729-covariance-analysis-of-impulsive-streaking
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[自由电子激光]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

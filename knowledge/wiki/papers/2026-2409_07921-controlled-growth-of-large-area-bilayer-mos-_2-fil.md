@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2409_07921-controlled-growth-of-large-area-bilayer-mos-_2-fil"
 type: "papers"
 created: "2026-08-29T17:18:25Z"
-updated: "2026-09-26T04:59:25Z"
+updated: "2026-09-28T04:59:21Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2409.07921-controlled-growth-of-large-area-bilayer-mos-_2-fil.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Controlled Growth of large area bilayer MoS₂ films on SiO₂ substrates by chemical vapour deposition technique
@@ -73,5 +69,24 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：大面积双层 MoS₂ CVD 可控生长（阻挡结构调层流 + O₂ 等离子体预处理 + FET 验证）
+
+**原理**：管式炉 CVD：MoO₃ 2 mg + S 350 mg 两舟间距 16.5 cm，衬底倒扣形成'屋顶'结构；关键创新=衬底上方阻挡结构（支撑片间距 s、屋顶高度 h）工程化 MoO₃/S 蒸气流速使层流→均匀沉积；最优几何 s=5 mm/h=275 µm；O₂ 等离子体预处理（10/30/60/180 s，0.5 mbar/50 W）重复生长流程；表征：AFM/PL/拉曼+低波数拉曼（532 nm/500 µW/2400 gr/mm）+HRTEM 300 kV；背栅 FET（L=W≈5 µm，300 nm SiO₂，Ag/Au 30/100 nm，Cox=11.51 nF/cm²）验证电学质量。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVD 生长 | MoO₃ 2 mg + S 350 mg；间距 16.5 cm；Ar 300→200→8 sccm；700 °C×10 min；最优 s=5 mm/h=275 µm | §研究方法 |
+| 等离子体 | O₂ 0.5 mbar/5 sccm/50 W；10/30/60/180 s 处理 | §研究方法 |
+| FET | L≈W≈5 µm；300 nm SiO₂；Ag/Au 30/100 nm；Cox=11.51 nF/cm² | §研究方法 |
+
+**适用边界**：页面提取限方法节（双层均匀性/FET 迁移率数值在结果）；阻挡结构参数依赖具体炉体几何。
+**代表作**：本文（arXiv:2409.07921）
+*方法卡回补 2026-09-28*

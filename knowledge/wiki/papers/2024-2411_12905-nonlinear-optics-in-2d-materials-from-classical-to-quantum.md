@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2411_12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum"
 type: "papers"
 created: "2026-09-26T21:15:51Z"
-updated: "2026-09-27T04:58:10Z"
+updated: "2026-09-28T04:58:32Z"
 tags: []
-related: ["强场超快", "相位匹配"]
+related: ["强场超快", "相位匹配", "贝里联络"]
 source_raw: "2024-2411.12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 二维材料中的非线性光学：从经典到量子
@@ -106,9 +102,27 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维材料非线性光学综述方法框架（SHG 取向/转角/谷极化/磁序探针归纳）
+
+**原理**：综述归纳可复用方法框架：① SHG 晶体学取向测量：线偏入射同偏检偏，旋转面内偏振角 φ 测 I∥=I₀cos²(3φ)、I⊥=I₀sin²(3φ) 得六重花样（D₃h 单层 TMD，χ⁽²⁾_yyy=−χ⁽²⁾_yxx=−χ⁽²⁾_xyx=−χ⁽²⁾_xxy，限无反演对称体系）；② 偏振分辨 SHG 多用途：双层干涉椭圆度反推 twist angle、K/K′ 谷不平衡的附加 χ⁽²⁾ 项定量载流子谷极化、中心反演磁体中非中心磁序诱导 SHG（双层 CrI₃ 层间 AFM 序的 SHG 随外场/相变消失——磁畴成像与动力学工具）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 单层 MoS₂ SHG 参考 | 810 nm 泵浦、峰值强度 10 GW/cm²，效率 ~10⁻⁷ | §典型实验参数 |
+
+**适用边界**：综述归纳（参数取自所引文献，非统一实验）；六重对称花样限 D₃h 体系；磁序诱导 SHG 信号弱、需高灵敏探测。
+**代表作**：本文（arXiv:2411.12905）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
 - [[相位匹配]]
+- [[贝里联络]]
 <!-- /linsai-wikilinks -->

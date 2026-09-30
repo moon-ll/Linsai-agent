@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_11393-few-cycle-electro-optic-light-on-thin-film-lithium"
 type: "papers"
 created: "2026-08-29T13:24:38Z"
-updated: "2026-09-26T05:00:28Z"
+updated: "2026-09-28T05:00:14Z"
 tags: ["驱动源工程", "少周期脉冲", "集成光子学"]
-related: ["Few-cycle electro-optic light on thin-film lithium niobate", "强场超快"]
+related: ["Few-cycle electro-optic light on thin-film lithium niobate", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2608.11393-few-cycle-electro-optic-light-on-thin-film-lithium.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:58Z"
 merged_from: ["wiki/papers/2608.11393.md"]
-
-
 ---
 
 • # Few-cycle electro-optic light on thin-film lithium niobate
@@ -107,4 +103,21 @@ merged_from: ["wiki/papers/2608.11393.md"]
 
 - [[Few-cycle electro-optic light on thin-film lithium niobate]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：薄膜铌酸锂单片少周期电光脉冲源（同论文另一蒸馏记录，薄卡）
+
+**原理**：与本库 260811393 记录同源：600 nm X 切 TFLN 单片三级集成——EO 时间透镜合成（有效调制长度 ~12 cm、调制指数 20π）+ 啁啾布拉格光栅色散补偿（GDD 0.377 ps/nm）+ 空气包层非线性波导高阶孤子自压缩（反常 GDD −25 fs²/mm）→ 35 fs（6.7 光周期）、4.4 pJ、峰值 125 W、30.7 GHz 脉冲链；微环谐振增强（Q 0.7–3.8×10⁶）亚 pJ 克尔展宽 >400 nm。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 代表指标 | 230 fs TL 脉冲 @30.7 GHz（EO 合成级，3.3 pJ/14.2 W）；孤子压缩 248→35 fs、光谱 −60 dB 从 1370–1700 nm（~1400 梳齿、|g₁₂⁽¹⁾|≈1）；总插入损耗可低至 3 dB；模拟：片上 CW <1 W 实现 18 fs + 倍频程 | 主要发现与核心结论（同源记录） |
+
+**适用边界**：与本库 2026-260811393 键为同一论文的双蒸馏页，键不同须分别入台账；未展示气体 HHG/孤立阿秒产生（能量与峰值功率距桌面强场实验有差距）；χ⁽²⁾ 频率转换与自参考未实现。
+**代表作**：arXiv:2608.11393。强场接口：35 fs/125 W/30.7 GHz 脉冲链为片上泵浦源候选；波长扩展 1–2 µm + 气体微腔可探索芯片集成 HHG；微波可调重复率适合作泵浦-探测时钟源。
+*方法卡回补 2026-09-28*

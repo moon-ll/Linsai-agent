@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2505_08103-chiral-split-magnons-in-metallic-g-wave-altermagnets-insight"
 type: "papers"
 created: "2026-09-26T10:48:54Z"
-updated: "2026-09-27T04:58:19Z"
+updated: "2026-09-28T04:58:48Z"
 tags: []
-related: ["Chiral split magnons in metallic g-wave altermagnets: Insights from many-body perturbation theory", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快"]
+related: ["Chiral split magnons in metallic g-wave altermagnets: Insights from many-body perturbation theory", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2505.08103-chiral-split-magnons-in-metallic-g-wave-altermagnets-insight.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:50Z"
 merged_from: ["wiki/papers/2505.08103.md"]
-
-
 ---
 
 • # Chiral split magnons in metallic g-wave altermagnets: MBPT 视角下的手性劈裂磁振子（Sasioglu/Friedrich/Blügel 组，arXiv:2505.08103）
@@ -172,6 +168,25 @@ merged_from: ["wiki/papers/2505.08103.md"]
 
 **文件位置**: 本笔记已结构化呈现，如需保存到本地可使用任意 markdown 文件路径。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：金属 g 波交变磁体手性劈裂磁振子的 MBPT 研究（SPEX/FLAPW，CrSb/VSb/CrAs/CrBi）
+
+**原理**：MBPT 计算 NiAs 型 A 型 AFM 四种 pnictide 手性磁振子：ImR± 谱峰给色散、HWHM δ 给阻尼（τ=ℏ/δ）；CrSb：自旋刚度 201 meV·Å、最大劈裂 52 meV（≈12.6 THz）、K 点 285 meV、Γ-K 最平滑（HWHM≤20 meV）、Γ-M 最强阻尼（60 meV）；δ=αq²（85/55 meV·Å²）；寿命数 fs–>60 fs——存在劈裂>阻尼的 BZ 区域，手性磁振子可相干传播；固定晶格对比：大晶格增强劈裂（CrBi 1.35 eV vs VSb 0.43 eV）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CrSb 基态 | a=4.11/c=5.44 Å；E_AFM−FM=−180 meV；MAE=−0.42 meV；2.79 µB；ΔE↑↓=1.25 eV | §主要发现 |
+| 磁振子 | A=201 meV·Å；Δω↑↓=52 meV；K 点 285 meV；α=85/55 meV·Å²；寿命数 fs–>60 fs | §主要发现 |
+| 化学趋势 | VSb 40 meV；CrAs 18 meV；CrBi 43 meV（1.35 eV/−1.15 meV） | §主要发现 |
+
+**适用边界**：无 SOC 框架；MFA T_N 高估 ~59% 经验修正；全文 Fig.5 截断；单 pnictide 金属体系。
+**代表作**：本文（arXiv:2505.08103）；工具链：SPEX + FLEUR（FLAPW）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -180,4 +195,5 @@ merged_from: ["wiki/papers/2505.08103.md"]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

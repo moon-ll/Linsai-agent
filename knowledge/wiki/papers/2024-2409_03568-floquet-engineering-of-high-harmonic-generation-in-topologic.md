@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2409_03568-floquet-engineering-of-high-harmonic-generation-in-topologic"
 type: "papers"
 created: "2026-08-29T04:11:39Z"
-updated: "2026-09-26T04:58:18Z"
+updated: "2026-09-28T04:58:27Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2024-2409.03568-floquet-engineering-of-high-harmonic-generation-in-topologic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # iCHEETAH：面向隐私保护图像处理的像素级全同态加密
@@ -93,4 +89,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

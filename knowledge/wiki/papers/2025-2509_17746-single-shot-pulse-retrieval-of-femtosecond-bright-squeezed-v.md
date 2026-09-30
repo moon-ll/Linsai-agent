@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2509_17746-single-shot-pulse-retrieval-of-femtosecond-bright-squeezed-v"
 type: "papers"
 created: "2026-08-29T04:39:22Z"
-updated: "2026-09-26T04:59:02Z"
+updated: "2026-09-28T04:59:04Z"
 tags: []
-related: ["2025-2503_22464-driving-electrons-at-needle-tips-strongly-with-quantum-light", "2502.09427", "2503.22464", "2509.17746", "FROG", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "强场超快", "相位匹配", "论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses"]
+related: ["2025-2503_22464-driving-electrons-at-needle-tips-strongly-with-quantum-light", "2502.09427", "2503.22464", "2509.17746", "FROG", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "强场超快", "相位匹配", "莫尔超晶格", "论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses"]
 source_raw: "2025-2509.17746-single-shot-pulse-retrieval-of-femtosecond-bright-squeezed-v.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:58Z"
 merged_from: ["wiki/papers/2509.17746.md"]
-
-
 ---
 
 • # Single-shot pulse retrieval of femtosecond bright squeezed vacuum
@@ -184,6 +180,24 @@ merged_from: ["wiki/papers/2509.17746.md"]
 
 备注：信息来自 arXiv API 元数据与 arXiv HTML 全文（非 web_search，但为等效一手来源且更完整）。全文含 4 图，补充材料需向作者索取。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：飞秒亮压缩真空的单发脉冲检索（1040 nm 单空间模 BSV + SPDC 双晶空间滤波）
+
+**原理**：BSV 光源：Yb 1030 nm/178 fs 倍频 515 nm/121 µJ/125 fs 泵浦两块 1 mm β-BBO（Type-I，θ=23.4°），间距 22.8 cm 使高阶空间模不被有效放大（仅基模与泵浦重叠构造性放大）→ 1040 nm 单空间模 BSV ~100 nJ（5×10¹¹ 光子/脉冲），无参量饱和；单发脉冲检索算法对该亮 BSV 实现飞秒脉宽的逐发重构。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦 | 1030 nm/178 fs → SHG 515 nm/125 fs/121 µJ/1 kHz | §光源搭建 |
+| BSV 输出 | 1040 nm 单空间模；~100 nJ/脉冲；5×10¹¹ 光子/脉冲；BBO 间距 22.8 cm | §光源搭建 |
+
+**适用边界**：页面提取限光源与统计表征开头（检索算法与脉宽数值在后续）；单空间模滤波牺牲总通量；页面提取限方法开头。
+**代表作**：本文（arXiv:2509.17746）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -196,5 +210,6 @@ merged_from: ["wiki/papers/2509.17746.md"]
 - [[pump-probe]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses]]
 <!-- /linsai-wikilinks -->

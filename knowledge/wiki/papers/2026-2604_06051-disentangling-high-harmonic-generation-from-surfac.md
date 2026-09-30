@@ -196,3 +196,20 @@ Gap: 3D 拓扑绝缘体(TI)体绝缘但表面导电(拓扑表面态 TSS), HHG �
 - [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：解离 HHG 的体/表面贡献（Bi₂Se₃ MBE + MIR/THz 双场 + VIS-VUV ICCD 光谱）
+
+**原理**：MBE Bi₂Se₃(111)/Al₂O₃（Bi:Se~1:30/260–360 °C/5 nm CaF₂ 保护）；80 fs/800 nm/5.5 mJ 泵浦→KTA MIR 3.6 µm/60 fs + LiNbO₃ THz 单周期 ~2 ps/0.5 THz；VIS-VUV 单色仪+ICCD 探测——解离 HHG 中体贡献与表面贡献。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 生长 | Veeco 930；base 2×10⁻¹⁰ Torr；Bi:Se~1:30；260→550→260→360 °C 多步流程；5 nm CaF₂ 保护 | §样品制备 |
+| MIR/THz | MIR：KTA 3.6 µm/60 fs/0.34 eV；THz：LiNbO₃ 单周期 ~2 ps/0.5 THz/2.1 meV | §实验装置 |
+
+**适用边界**：页面提取限样品与装置（体/表面解离结果在正文）。
+**代表作**：本文（arXiv:2604.06051）
+*方法卡回补 2026-09-28*

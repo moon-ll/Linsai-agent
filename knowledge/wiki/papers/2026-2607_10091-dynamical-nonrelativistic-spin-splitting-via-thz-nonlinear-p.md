@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p"
 type: "papers"
 created: "2026-09-26T20:44:31Z"
-updated: "2026-09-27T04:58:47Z"
+updated: "2026-09-28T18:53:56Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2607.10091", "MnPS3", "general-berry-mnps3-rashba-20260816", "密度泛函微扰理论", "强场超快"]
 source_raw: "2026-2607.10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Dynamical Nonrelativistic Spin Splitting via THz Nonlinear Phononics：THz 非线性声子学对共线反铁磁体非相对论自旋劈裂的超快动态调控
@@ -137,10 +133,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：THz 非线性声子学动态创建/放大非相对论自旋劈裂（磁性 irrep 选择定则 + 非谐耦合动力学 + MOKE 探测方案）
+
+**原理**：对称性判据：无 SOC 共线反铁磁体的自旋简并由 ΘI（时间反演×空间反演）与 Uτ（自旋旋转×晶格平移）保护——诱导 NRSS 须同时破缺两者；用母顺磁空间群磁性不可约表示重写为两条声子模选择定则：判据(i) 波矢兼容（k_Q 消除 Uτ 平移分量，等价于把 k_M 偶数分母转为奇数分母）、判据(ii) 反演宇称匹配（声子与磁序同反演宇称以破缺 ΘI）。NLP 机制：THz 场共振激发 IR 活性声子，经非谐耦合（三阶 Q²_IR·Q_R 或四阶双二次 Q²_IR·Q²_R）传能给拉曼模，沿拉曼坐标瞬时降对称产生原子位移。冻结声子 DFT 能量面拟合非谐参数 + 耦合振子动力学方程（Eq. 1-3）演化；自旋劈裂度量 S = 占据带 k 点加权平均绝对劈裂。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| NiO 声子筛选 | 12 个 zone-center 模中仅 L⁺₃(7,8)（9.65 THz）与 L⁺₁(12)（15.57 THz）满足宇称匹配；奇宇称 L⁻₂ 畸变保持简并（判据对照验证）；|Q| = 1.0 Å√amu 冻结声子基准 | 研究方法·计算设置 |
+| NiO 非谐参数 | 11×11×11 冻结声子 DFT 网格拟合双二次模型（R²=0.999、RMSE 3.8×10⁻⁵ eV）：ω_IR = 11.13 THz、ω_R = 15.44 THz；四阶 IR-Raman 耦合 g = 1.06×10⁻¹ eV Å⁻⁴ amu⁻²（主通道 Γ⁻₃(10,11)↔L⁺₁；Γ⁻₂ 通道 g=0.006 太弱）；三阶耦合被反平移对称禁戒（系数 ~10⁻¹⁸） | 研究方法·非谐能量面拟合 |
+| NiO 驱动与结果 | 高斯 THz 泵浦 E₀ = 50 MV/cm、σ = 0.3 ps、共振 11.08 THz Γ⁻₃(10,11)；自旋劈裂 S ~0.5 ps 达峰 60 meV、时间平均 ⟨S⟩ ≈ 40 meV（以两倍拉曼频率振荡，四阶耦合特征）；|Q|=1 时克尔转角 ~0.5°、实际 ~0.2 Å√amu 幅度下按四阶标度缩至 ~0.02°；探测：11 THz 泵浦 + 400 nm 探测、(11̄2) 面 MOKE、sub-100 fs 分辨（~64 fs 由 15.6 THz 决定） | 研究方法 / 主要发现与核心结论 |
+| LaFeO₃ 放大 | 平衡 S₀ = 14.5 meV；泵浦 E₀ = 1.5 MV/cm 经三线性耦合 Γ⁻₂⊗Γ⁻₃ = Γ⁺₄ 激活 18.3 THz Γ⁺₄(60) 拉曼模（共振 8.6 THz Γ⁻₂(33) 与 11.4 THz Γ⁻₃(41)）；NRSS 增强约 100%（⟨S⟩_t = 28.3 meV @3 ps）；仅需 |Q| = 0.089 Å√amu；激发后产生瞬态净磁矩可用极化 MOKE 探测 | 主要发现与核心结论 |
+
+**适用边界**：判据限共线反铁磁体（动态生成奇宇称 NRSS 对称性允许但未展开）；S 度量不捕捉费米面附近特征（仅绝缘体平均劈裂定性可靠）；NiO 净磁化在 S=0 极限严格为零（需 SOC 才有有限磁矩）；均匀声子驱动不选 AFM 畴（MOKE 反映预存畴分布，需畴分辨探测）；50 MV/cm 超出典型中红外实验条件且克尔仅 ~0.02°；拉曼激活依赖特定 IR↔Raman 耦合通道偶然强弱（逐案评估）。
+**代表作**：arXiv 2607.10091（THz 非线性声子学动态 NRSS）。可引用基准：E₀=50 MV/cm、σ=0.3 ps、拉曼 15.57 THz、劈裂 40 meV——'交变磁序超快开关'演示的现成参数组；两条选择定则可直接套用于 MnPS₃ 等共线反铁磁课题。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.10091]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[密度泛函微扰理论]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

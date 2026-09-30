@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh"
 type: "papers"
 created: "2026-09-26T13:03:54Z"
-updated: "2026-09-27T04:58:24Z"
+updated: "2026-09-28T10:52:49Z"
 tags: []
-related: ["量子几何反演"]
+related: ["2508.07869", "量子几何反演"]
 source_raw: "2025-2508.07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Semiconductor Bloch equations in Wannier gauge with well-behaved dephasing：Wannier 规范下演化平滑退相干算符的 SBE 数值方法
@@ -82,8 +78,27 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Wannier 规范 SBE 的良态退相干算符（CDO 病态诊断 + SDO 高斯平滑构造，CdSe 验证）
+
+**原理**：从 Wannier 函数推导 Wannier 规范 SBE：H/D/∇H 矩阵元由实空间 Wannier 矩阵元傅里叶变换解析求出；两种基组——静止基（SB，五点差分 stencil，O(N_k n_W³)）与运动基（CB，FFT 高效获得矩阵元，O(N_k[n_W³+n_W²logN_W])）；核心诊断：简并双能带子空间任意旋转 U_r 下退相干项随 α 强烈变化（∝sin2α/sin4α）——退相干算符（CDO）在简并处数学上 ill-defined（CdSe A-Γ-A 避免交叉处 WF 组成完全重排、CDO 极端局域尖峰需 N_k3=10000 才分辨）；解法：高斯平滑退相干算符（SDO）——速率乘 1−exp[−((E_m−E_n)/w_S)²] 仅在近简并时压低退相干，配套占据数高斯平滑。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数值积分 | RK4/5 自适应；相对/绝对误差 10⁻¹⁰；T₂=10 fs；w_S=25 meV（10–100 meV 定性不变） | §数值积分/SDO 构造 |
+| 验证体系 | CdSe 纤锌矿；QE 7.2（9×9×9，50 Ry，无 SOC）；6 价带+2 导带 Wannier 化；带隙平移至 1.75 eV；λ=3 µm、6 光周 ≈60 fs | §验证体系与参数 |
+
+**适用边界**：SDO 为模型化修正（非从第一性推导的退相干）；w_S 选择经验性（已扫 10–100 meV 验证稳健）；单活跃电子近似；无 SOC 体系验证。
+**代表作**：本文（arXiv:2508.07869）；工具链：Quantum Espresso + Wannier90
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.07869]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

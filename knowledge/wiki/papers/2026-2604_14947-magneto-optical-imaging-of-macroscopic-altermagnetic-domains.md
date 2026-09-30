@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_14947-magneto-optical-imaging-of-macroscopic-altermagnetic-domains"
 type: "papers"
 created: "2026-08-29T10:20:51Z"
-updated: "2026-09-26T04:59:49Z"
+updated: "2026-09-28T04:59:40Z"
 tags: []
-related: ["2604.14947", "general-new-idea-20260822", "交变磁体", "强场超快"]
+related: ["2604.14947", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2604.14947-magneto-optical-imaging-of-macroscopic-altermagnetic-domains.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:32Z"
 merged_from: ["wiki/papers/2604.14947.md"]
-
-
 ---
 
 • # Magneto-optical imaging of macroscopic altermagnetic domains in MnTe
@@ -132,4 +128,22 @@ merged_from: ["wiki/papers/2604.14947.md"]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：宏观交变磁畴的磁光成像（MnTe 扫描极向 MOKE + Sagnac 干涉仪 + DFT Kerr 角 k 分辨来源分析）
+
+**原理**：高质量 MnTe 单晶（T_N=303 K）扫描极向 MOKE 显微（Sagnac 干涉仪/1550 nm/0.80 eV/光斑 2 µm）成像宏观交变磁畴；温度依赖单点扫描（4He 恒温器/光斑 6 µm）；DFT 算不同磁结构 Kerr 角 + k 分辨光导率追溯布里渊区来源。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | MnTe 单晶；T_N=303 K | §样品 |
+| 成像 | 扫描极向 MOKE；1550 nm/0.80 eV；光斑 2 µm；4He 恒温器单点扫描 6 µm | §成像技术/温度依赖 |
+
+**适用边界**：页面提取限方法框架（畴成像/Kerr 角数值在结果）。
+**代表作**：本文（arXiv:2604.14947）
+*方法卡回补 2026-09-28*

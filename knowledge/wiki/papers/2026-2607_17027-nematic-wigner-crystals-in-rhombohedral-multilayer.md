@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_17027-nematic-wigner-crystals-in-rhombohedral-multilayer"
 type: "papers"
 created: "2026-08-29T17:13:43Z"
-updated: "2026-09-26T05:00:17Z"
+updated: "2026-09-28T05:00:05Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "贝里相位", "量子度规"]
 source_raw: "2026-2607.17027-nematic-wigner-crystals-in-rhombohedral-multilayer.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 菱方四层石墨烯中的向列维格纳晶体
@@ -82,4 +78,25 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[贝里相位]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：菱方四层石墨烯向列维格纳晶体的投影 Hartree-Fock 相图与 TDHF 稳定性分析（自发 C3 破缺电子晶体）
+
+**原理**：投影 Hartree-Fock 在动量网格上对每种 Wigner 平移对称性（Wigner 倒格矢 det(M)=Ne，每单胞一电子）从数十个随机初态寻找收敛基态；体系为 R4G 连续介质模型（层间耦合 t(k)、t'、反演对称势 H_ISP、位移场 H_D），投影到最低导带，双栅屏蔽库仑势 V(q)；诊断量区分 C3 不变 WC 与向列 WC（nWC）：密度矩阵 C3 旋转不对称度 N + Wigner 格子到三角格子的双曲距离；TDHF 构建稳定性矩阵 S 判 HF 解在有限 Wigner Bloch 动量 q 下的失稳通道（双电子单胞 WC/金属 WC/费米液体/条纹相）。机制：三叶形费米海 + nWC 电子占据集中于单叶瓣 → 动能增益主导总能量。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | 屏蔽库仑势 V(q) = (πξ²Vξ)[tanh(ξ|q|/2)/(ξ|q|/2)]；ε_r = 5、栅间距 ξ = 50 nm；相图大尺度在 Ne = 144 下得到；动量网格 B = 2√2π/(3^(1/4)√A)；参数区 ne ∈ [0.2, 0.4]×10¹² cm⁻²、V_disp ∈ [40, 100] meV（单粒子能隙 ≥ 库仑尺度 5 倍） | 研究方法 |
+| 相图 | nWC 出现于两区：大位移场/低密度（较大区）与中等位移场/较高密度（较小区）；其余为 C3 不变三角 WC；nWC 与 C3 不变 WC 均为谷极化 + 自旋极化、Chern 数为零、全相图间接电荷能隙 Δ_ind > 10 meV | 主要发现与核心结论 |
+| TDHF 稳定性 | 所有 C3 不变 WC 局域稳定；nWC 约半数局域稳定；不稳定 nWC 中约 1/3 失稳向双电子单胞 WC、其余 2/3 向金属 WC/费米液体/条纹相 | 主要发现与核心结论 |
+| 动能优势 | ne = 0.25×10¹² cm⁻²、V_disp = 90 meV 处：nWC 每电子动能比 C3 不变解低 0.328 meV、关联能高 0.221 meV（总能量动能增益主导）；非相互作用费米海内占据率比 C3 不变解高 1.78%；唯一异常点在 ne = 0.4、V_disp = 80 meV | 主要发现与核心结论 |
+
+**适用边界**：无序未考虑（安德森固体 vs 真维格纳固体的区分、杂质对 nWC 取向钉扎）；零温局域稳定性（温度/量子涨落/非线性光场熔解未及）；单粒子图像为主（三叶费米面-量子几何-位移场的解析理解待建）；不稳定 nWC 指向的配对 WC/条纹相竞争未展开；实验识别依赖 STM 各向异性电荷分布或'向日葵'角度分辨输运退钉扎测量（未实现）。
+**代表作**：arXiv 2607.17027（R4G 向列维格纳晶体理论）。强场接口：偏振方向可调强场驱动 nWC 读高次谐波产率易轴/难轴依赖——非热读取向列序与能谷极化；THz 退钉扎与光致熔解的阿秒追踪为自然延伸。
+*方法卡回补 2026-09-28*

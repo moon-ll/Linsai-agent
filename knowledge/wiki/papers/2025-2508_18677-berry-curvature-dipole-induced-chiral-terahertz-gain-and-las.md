@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_18677-berry-curvature-dipole-induced-chiral-terahertz-gain-and-las"
 type: "papers"
 created: "2026-09-27T03:48:06Z"
-updated: "2026-09-27T04:58:25Z"
+updated: "2026-09-28T04:59:00Z"
 tags: []
-related: ["2508.18677"]
+related: ["2508.18677", "位移电流", "自由电子激光", "量子度规"]
 source_raw: "2025-2508.18677-berry-curvature-dipole-induced-chiral-terahertz-gain-and-las.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Berry 曲率偶极子诱导的体碲手性太赫兹增益与激光阈值
@@ -126,8 +122,28 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - arXiv:2508.18677v2 [physics.optics], 27 Jan 2026（Eslami, Hakimi, Jauregui, Capolino, UC Irvine）；注：入库全文末尾被截断，Case II 激光分析末段及 Case III 激光分析、结论章节未完整获取，上述相应内容以已获取部分为准。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Berry 曲率偶极诱导的手性 THz 增益与激光理论（EO 电导率厄米/非厄米分解）
+
+**原理**：含 BCD 张量 D_B 的体材料加静态电场 E₀，玻尔兹曼半经典近似给 EO 电导率：厄米回旋部分（−τe³/ℏ²(E₀·D_B)×1，产生非互易回旋矢量 g=ε₀ω_c/ω 但不参与能量交换）与非厄米部分（τe³/ℏ²·(E₀×D_B^T)/(1−iωτ)，导致偏振依赖的增益/损耗）——BCD 诱导手性 THz 增益与激光（Te：D_B=D_B x̂x̂+D_B ŷŷ−2D_B ẑẑ）；总电导 σ=σ_D+σ^EO（Drude 项按 ⊥/∥c 分），有效介电 ε/ε₀=ε_d+iσ/(ε₀ω)。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 回旋频率 | ω_c = τe³(E₀·D_B)/(ε₀ℏ²) | §原理 |
+
+**适用边界**：玻尔兹曼半经典近似（τ 恒定）；页面提取限理论框架（激光阈值/增益数值在结果）；BCD 为带几何量（具体材料 D_B 需第一性计算）。
+**代表作**：本文（arXiv:2508.18677）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2508.18677]]
+- [[位移电流]]
+- [[自由电子激光]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

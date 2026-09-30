@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_19361-translating-spin-adapted-rpa-to-spin-adapted-tddft"
 type: "papers"
 created: "2026-09-27T00:07:24Z"
-updated: "2026-09-27T04:58:44Z"
+updated: "2026-09-28T04:59:47Z"
 tags: []
-related: ["强场超快"]
+related: ["强关联体系", "强场超快"]
 source_raw: "2026-2605.19361-translating-spin-adapted-rpa-to-spin-adapted-tddft.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Translating Spin-Adapted RPA to Spin-Adapted TDDFT（SA-TDDFT：严格自旋纯化 TDDFT）
@@ -120,5 +116,28 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强关联体系]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：严格自旋适配 TDDFT（SA-RPA→TDDFT 翻译：三扇区、零经验参数）
+
+**原理**：在 RPA 层面用张量 EOM + Wigner-Eckart 定理做严格自旋适配，再经能量导数把 RPA Fock 矩阵与响应核翻译成 TDDFT 对应物；对纯 xc 部分施加自旋未极化约束以满足自旋简并条件 K^T = K^{αβ,αβ} = K^{βα,βα}，混合泛函中 HF 交换承担自旋相互作用；自旋翻转 xc 核用 multicollinear 形式由自旋守恒核构造（避免显式非共线泛函）。对任意初始自旋 S_i 覆盖 ΔS=+1, 0, −1 三个扇区并恢复多重态简并。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 基组 | QUEST 基准与键解离 aug-cc-pVTZ；双/三自由基 cc-pVTZ | 研究方法·参数表（Computational Details） |
+| 软件 | 自研 JAX 包 IQC v1.0.1 | 研究方法·参数表 |
+| 测试泛函 | HFLYP、HF、BHHLYP、M06-HF、M06-2X；对比 X-SF-TDA / MRSF-TDDFT / X-TDA / SA-SF-DFT | 研究方法·参数表 |
+| 相对论处理 | Cr₂ 键解离用 spin-free X2C（单电子近似） | 研究方法·参数表 |
+| 核结构 | 16 个可能核中 6 个非零、4 个独立（3 自旋守恒 + 1 自旋翻转） | 研究方法·原理 |
+| 基准体系 | QUEST1；开壳层 QUEST 非线性分子；Cr₂；苯酚 O–H 解离；9 个有机双/三自由基 | 研究方法·参数表 |
+| 代表精度 | BHHLYP 最佳：QUEST1 All MAE 0.38 eV；Cr₂ 极小 1.7 Å 与实验一致；H₂ 解离自由基指数 MAE 0.215→0.177 | 主要发现与核心结论 |
+
+**适用边界**：必须用自旋未极化纯 xc 泛函（否则非共线纯 xc 核破坏自旋简并并产生非物理负根）；S_f=S_i+1 扇区换非共线泛函则简并条件不满足；SA-TDA 在九自由基上系统过稳定化（全负误差，ME=−0.499 eV）；EOM1 密度矩阵非厄米，谱权重须按双正交解读、厄米化后才有 0≤n≤2；解析梯度与非绝热耦合未实现，暂不能做非绝热动力学；线性开壳层分子因 SCF 收敛问题被剔除。
+**代表作**：Zhang & Wang（北大），arXiv:2605.19361 (2026)，IQC v1.0.1 实现；方法谱系：Li & Liu spin-adapted RPA/TDDFT、Zhang & Herbert SA-SF-DFT。自旋纯度由 'Ŝ² 替换哈密顿' 的 sanity check 第一性原理验证。
+*方法卡回补 2026-09-28*

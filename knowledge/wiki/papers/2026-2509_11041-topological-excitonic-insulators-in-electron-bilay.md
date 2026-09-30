@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2509_11041-topological-excitonic-insulators-in-electron-bilay"
 type: "papers"
 created: "2026-08-29T16:29:08Z"
-updated: "2026-09-26T04:59:30Z"
+updated: "2026-09-28T04:59:26Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "贝里相位", "量子度规"]
 source_raw: "2026-2509.11041-topological-excitonic-insulators-in-electron-bilay.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 扭曲 hBN 调制 TMD 电子双层中的拓扑激子绝缘体
@@ -80,4 +76,23 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：电子双层拓扑激子绝缘体的自洽 HF 理论（TMD/hBN 异质三层 + 层赝自旋 + 动量空间绕数）
+
+**原理**：连续模型+自洽 HF：两片空穴掺杂 TMD + N 层 hBN 扭转 M 层 hBN（m=0.5 mₑ；一阶谐波 V(r)=(2V_m/3)Σcos(g_i·r+ψ)，ψ=π/2）；双层底层 H_b=−ℏ²k²/2m−αV_t−V_D；库仑 V_ll'(q) 层内 2πe²/(εq)/层间含 e^{−qd}；双栅屏蔽（d_g=50 nm/ε=6/d=4 nm/a_m=8 nm/α=1）；自洽 HF（ν=1，仅最上微带，15×15 mBZ，截断 4|g₁|），层赝自旋 n_k 与动量空间绕数刻画配对对称性与拓扑——拓扑激子绝缘体。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | m=0.5 mₑ；d_g=50 nm；ε=6；d=4 nm；a_m=8 nm；α=1；ν=1 | §研究方法 |
+
+**适用边界**：页面提取限方法节（拓扑相图数值在结果）；一阶谐波莫尔势近似；单微带投影。
+**代表作**：本文（arXiv:2509.11041）
+*方法卡回补 2026-09-28*

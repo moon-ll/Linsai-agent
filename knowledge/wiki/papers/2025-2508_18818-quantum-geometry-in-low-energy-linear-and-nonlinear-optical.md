@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2508_18818-quantum-geometry-in-low-energy-linear-and-nonlinear-optical"
 type: "papers"
 created: "2026-08-29T02:56:12Z"
-updated: "2026-09-26T04:58:59Z"
+updated: "2026-09-28T04:59:00Z"
 tags: []
-related: ["2508.18818", "Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体"]
+related: ["2508.18818", "Berry曲率", "MnPS3", "Wannier函数", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2508.18818-quantum-geometry-in-low-energy-linear-and-nonlinear-optical.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:54Z"
 merged_from: ["wiki/papers/2508.18818.md"]
-
-
 ---
 
 • # Quantum geometry in low-energy linear and nonlinear optical responses of magnetic Rashba semiconductor (Ge,Mn)Te
@@ -165,14 +161,35 @@ merged_from: ["wiki/papers/2508.18818.md"]
 
 **笔记要点存档**：本篇是 general-berry-mnps3-rashba 课题“quantum metric nonlinear optical probe”方向的关键实验参照（RIKEN/Tokura 组，2025-08 新作）：证明量子度规可在磁性 Rashba 半导体中红外低能区被光学直接读出，但探测手段限于线性电导/注入电流，非强场 HHG——这正是课题可切入的空白。全文 PDF 已存于 /tmp/2508.18818.pdf。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：(Ge,Mn)Te 低能线性/非线性光学中的量子几何（MBE 薄膜空穴浓度调控三样品）
+
+**原理**：MBE 在 InP(111)A 上生长 ~(Ge,Mn)Te 薄膜（75 nm，Sb₂Te₃/GeTe 缓冲，AlOx 保护，Mn 9% ICP-MS 测定）；空穴浓度 p 经 Te 供给量调控出三样品（1.1×10²¹/5.3×10²⁰/1.8×10¹⁹ cm⁻³，E_F−EDP=−0.180/−0.073/+0.180 eV，T_c=150/120/20 K）——研究低能线性与非线性光学响应中的量子几何（随费米面跨过大 Berry 曲率能带结构的演化）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 三样品 | p=1.1×10²¹ cm⁻³（T_c=150 K）；5.3×10²⁰（120 K）；1.8×10¹⁹（20 K） | §材料体系 |
+| 表征 | 2 K 反常霍尔效应测 T_c；纵向电阻低温上翘（p=1.8×10¹⁹，局域化效应） | §物性表征 |
+
+**适用边界**：页面提取限样品与表征节（光学量子几何结果在后续）；薄膜应变与衬底效应未分离。
+**代表作**：本文（arXiv:2508.18818）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2508.18818]]
 - [[Berry曲率]]
 - [[MnPS3]]
+- [[Wannier函数]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

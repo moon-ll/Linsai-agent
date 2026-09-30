@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_10186-engineering-photomagnetism-in-collinear-van-der-waals-antife"
 type: "papers"
 created: "2026-09-26T11:37:53Z"
-updated: "2026-09-27T04:58:39Z"
+updated: "2026-09-28T10:52:53Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2603.10186", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2026-2603.10186-engineering-photomagnetism-in-collinear-van-der-waals-antife.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Engineering photomagnetism in collinear van der Waals antiferromagnets — 深度研究笔记
@@ -98,9 +94,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：共线 vdW 反铁磁体光磁工程（Mn₁₋ₓNiₓPS₃ CVT + mSHG/mLB 双探针 + 超快泵浦-探测）
+
+**原理**：CVT Mn₁₋ₓNiₓPS₃ 体单晶（碘/溴输运，650→750 °C→750→700 °C 两段程序，EDX 确认均匀）；对称选择性磁光探针：Néel 序（Mn 富 x<0.5）→mSHG；zig-zag 序（Ni 富 x>0.5）→mLB；两者 onset 给 T_N 全组分磁相图；超快泵浦-探测——共线 vdW 反铁磁体光磁工程。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVT | 碘/溴输运；650→750 °C→750→700 °C 两段程序；EDX 确认均匀 | §样品 |
+| 探针 | mSHG（Néel 序，x<0.5）；mLB（zig-zag 序，x>0.5）；全组分 T_N 磁相图 | §基态表征 |
+
+**适用边界**：页面提取限方法框架（超快动力学时间常数在后续）；mSHG 限 Néel 序/mLB 限 zig-zag 序（两者不重叠）。
+**代表作**：本文（arXiv:2603.10186）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.10186]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]

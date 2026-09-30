@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2018-1805_10453-polarization-state-resolved-high-harmonic-spectroscopy-of-so"
 type: "papers"
 created: "2026-08-29T16:48:10Z"
-updated: "2026-09-26T04:57:56Z"
+updated: "2026-09-28T04:58:05Z"
 tags: []
-related: ["dmft", "三步模型", "固体高次谐波"]
+related: ["dmft", "三步模型", "固体高次谐波", "莫尔超晶格"]
 source_raw: "2018-1805.10453-polarization-state-resolved-high-harmonic-spectroscopy-of-so.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41467-018-04705-4", "NatureCommunications"]
 digest_level: "fulltext"
-
-
-
 ---
 
 # Polarization-State-Resolved High-Harmonic Spectroscopy of Solids
@@ -201,13 +195,6 @@ digest_level: "fulltext"
 - DOI: 10.1038/s41467-018-04705-4
 - 引用量：85（截至论文元数据）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[dmft]]
-- [[三步模型]]
-- [[固体高次谐波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -229,3 +216,12 @@ digest_level: "fulltext"
 **适用边界**：Si/quartz 体系（其它 TMD/莫尔/拓扑推广未做）；TB09 MGGA 带隙精度依赖经验参数 c 值；多体效应（激子/e-e 散射）未显式含于 TDDFT；宏观传播效应未与微观动力学完全解耦；圆偏振 XUV 的手性光谱学应用未演示。
 **代表作**：arXiv:1805.10453 Nat. Commun.；Ghimire Nat. Phys. 2011（块体 HHG 首观测）；Tancogne-Dejean Nat. Commun. 2017（理论预言）；Saito Optica 2017（圆偏选择定则）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[dmft]]
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2410_20960-ultrathin-3r-mos2-metasurfaces-with-atomically-precise-edges"
 type: "papers"
 created: "2026-09-27T03:10:19Z"
-updated: "2026-09-27T12:17:48Z"
+updated: "2026-09-28T04:58:31Z"
 tags: []
-related: ["general-mos2-20260905", "强场超快", "高次谐波产生"]
+related: ["Ultrathin 3R-MoS2 metasurfaces with atomically precise edges for efficient nonlinear nanophotonics", "general-mos2-20260905", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2024-2410.20960-ultrathin-3r-mos2-metasurfaces-with-atomically-precise-edges.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:48Z"
 merged_from: ["wiki/papers/2410.20960.md"]
-
-
 ---
 
 • # 3R-MoS₂ 原子级锐利边缘超薄超构表面实现高效非线性纳米光子学（q-BIC 增强 SHG）
@@ -148,10 +144,30 @@ merged_from: ["wiki/papers/2410.20960.md"]
 ### 潜在研究方向（Future Directions）
 当前工作集中在 SHG（χ⁽²⁾），三次谐波（χ⁽³⁾）与 HHG 还未涉及；刻蚀工艺是否可推广至其他 3R 相 TMD（WS₂、WSe₂）以及多层堆叠（双层扭转）尚需验证；大规模均匀性、wafer-scale 制备可行性、与波导/光纤集成的耦合效率仍为工程挑战；长时间运行下的激光损伤阈值与稳定性是实用化关键。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：原子级精确边缘 3R-MoS₂ 超表面的 SHG 平台优化（厚度-波长二维 FP 扫描 + RIE/湿法双工艺 + TMM/RCWA/COMSOL）
+
+**原理**：方法一（裸片优化）：可调飞秒激光 40×/NA0.95 物镜玻璃侧聚焦，SHG 同透镜收集 APD 定量；λ_pump 800–1040 nm × 厚度 h（至 ~400 nm）二维扫描定位 FP 共振增强带（800/910 最共振/1000 nm 截面；示例薄片 138 nm）；理论对照 glass/3R-MoS₂ 界面 TMM（χ⁽²⁾ 张量取文献、折射率取椭偏）。方法二（图案化）：RIE 圆孔 vs RIE+湿法三角孔两套工艺 + BFP 角分辨反射谱 + 偏振分辨 SHG + TMM/RCWA/COMSOL 三层模拟。关键结论：~20–25 nm 厚度为单位材料 SHG 发射最优；FP 增强对 h 极敏感（同波长可达三个量级差）；理论相对实验红移 ~0.1 eV；高阶 FP 模因 λ_SHG 处 MoS₂ 介电虚部 >10 饱和。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦扫描 | λ_pump=800–1040 nm（ħω=1.2–1.55 eV）；典型截面 800/910/1000 nm | §方法卡1 参数表 |
+| 光学 | 40× 物镜 NA=0.95；APD 定量；AFM 测厚 | §方法卡1 |
+
+**适用边界**：FP 增强对厚度极敏感（同波长三个量级差异）；理论红移 ~0.1 eV（文献 χ⁽²⁾ 限制）；高阶 FP 模因 SHG 波长处强吸收饱和（深处极化无法辐射）。
+**代表作**：本文（arXiv:2410.20960）；模拟：TMM + RCWA + COMSOL；χ⁽²⁾ 张量文献 [67]、折射率椭偏 [54]
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Ultrathin 3R-MoS2 metasurfaces with atomically precise edges for efficient nonlinear nanophotonics]]
 - [[general-mos2-20260905]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

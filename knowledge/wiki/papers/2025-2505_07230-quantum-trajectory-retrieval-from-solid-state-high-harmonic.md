@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_07230-quantum-trajectory-retrieval-from-solid-state-high-harmonic"
 type: "papers"
 created: "2026-08-29T06:04:16Z"
-updated: "2026-09-26T04:58:43Z"
+updated: "2026-09-28T04:58:48Z"
 tags: []
-related: ["强场超快", "瞬态吸收光谱"]
+related: ["强场超快", "瞬态吸收光谱", "莫尔超晶格", "贝里相位"]
 source_raw: "2025-2505.07230-quantum-trajectory-retrieval-from-solid-state-high-harmonic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Unraveling Exciton Trap Dynamics and Nonradiative Loss Pathways in Quantum Dots via Atomistic Simulations
@@ -104,9 +100,32 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子点缺陷激子动力学的原子级模拟（半经验赝势 + BSE + 小极化子量子主方程）
+
+**原理**：对含单个未钝化表面 S 空穴陷阱的 CdSe/CdS 核/壳量子点：半经验赝势算准电子/准空穴/陷阱单粒子能级（陷阱深度 Δεht 参数化扫描），在电子-空穴-陷阱流形上解 BSE 得本征/缺陷激子能级与波函数；力场正则模 + PP 耦合强度给模式分辨重组能 λ；对小极化子变换后的哈密顿量用二阶微扰量子主方程演化约化密度矩阵，单指数拟合提取俘获率 kt 与非辐射复合率，绘制陷阱深度-重组能动力學相图并算 PLQY。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 陷阱深度扫描 | Δεht = εht − εhole，−0.2 eV（浅）至 0.4 eV（深） | §参数化 |
+| 重组能 | 缺陷对角 λdd = ½Σα(V/ωα)² 扫描 100–600 meV；本征激子对角约 10–20 meV；缺陷-本征非对角 λed 0.1–0.5 meV（计算统一取 0.1 meV） | §激子-声子 |
+| 初态/温度 | 带边激子上方约 70 meV 第二亮激子态；晶格 300 K 热平衡 | §动力学 |
+| 提取 | 单指数拟合本征激子布居衰减得 kt、基态布居上升得 k̄(nr)，公式 (5) 算平均量子产率 Φ̄qd | §提取 |
+| 实验对照 | 俘获速率范围与直径 3.6–6.6 nm CdSe 量子点实验测量范围吻合 | Fig.4(a) |
+
+**适用边界**：元数据不匹配：本页 slug/标题为 quantum-trajectory-retrieval-from-solid-state-HHG，实际内容为量子点激子陷阱动力学（arXiv:2505.07230 正文），导入源标题需修正（已知不匹配案例之一）。物理边界：单激子基矢（无双激子/俄歇）；单缺陷假设与真实表面多缺陷/配体异质性有差距。
+**代表作**：本文（arXiv:2505.07230，实际内容为量子点原子级模拟）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
 - [[瞬态吸收光谱]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->

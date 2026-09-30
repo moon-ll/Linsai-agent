@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2402_02372-high-harmonic-generation-from-engineered-graphene-for-polari"
 type: "papers"
 created: "2026-09-26T23:58:04Z"
-updated: "2026-09-27T04:58:03Z"
+updated: "2026-09-28T04:58:16Z"
 tags: []
-related: ["2402.02372"]
+related: ["2402.02372", "量子度规"]
 source_raw: "2024-2402.02372-high-harmonic-generation-from-engineered-graphene-for-polari.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # High-Harmonic Generation from Engineered Graphene for Polarization Tailoring——应变工程石墨烯高次谐波的偏振裁剪
@@ -120,8 +116,27 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - Rana, N., Mrudul, M. S., & Dixit, G. (2024). High-Harmonic Generation from Engineered Graphene for Polarization Tailoring. arXiv:2402.02372 [cond-mat.mes-hall]
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：应变石墨烯偏振分辨 HHG 的密度矩阵 SBE 模拟（应变张量 + 指数衰减跳跃紧束缚）
+
+**原理**：应变修正紧束缚哈密顿量上求解密度矩阵形式半导体布洛赫方程，追踪 interband/intraband 动力学，谐波谱 |FT(∂J/∂t)|²；偏振分辨由分别计算 X（zigzag）/Y（armchair）电流分量实现；应变经单轴应变张量（泊松比 0.165）修正原子位置与晶格矢量，费米能级保持不变；跳跃能指数衰减 γmn=γ0exp[−(δmn−a)/b]。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 紧束缚 | γ0=2.7 eV；a=1.42 Å；b=0.32a（衰减长度）；最近邻 | §电子结构 |
+| 应变 | 单轴应变张量，泊松比 σ=0.165（Blakslee 1970）；θs 为应变方向与 X 轴夹角 | §应变实现 |
+
+**适用边界**：最近邻紧绑定应变外推（远应变下高阶跳跃/Orbital 混合缺失）；密度矩阵退相干处理唯象；无多体关联（激子/库仑未计）。
+**代表作**：本文（arXiv:2402.02372）；参数出处：Reich PRB 66, 035412；Moon & Koshino PRB 87, 205404；Pereira PRB 80, 045401
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2402.02372]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

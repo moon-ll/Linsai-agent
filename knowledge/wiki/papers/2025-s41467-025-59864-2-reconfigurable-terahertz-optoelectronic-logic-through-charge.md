@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41467-025-59864-2-reconfigurable-terahertz-optoelectronic-logic-through-charge"
 type: "papers"
 created: "2026-09-27T04:55:30Z"
-updated: "2026-09-27T04:58:33Z"
+updated: "2026-09-28T04:59:19Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "电荷密度波"]
 source_raw: "2025-s41467-025-59864-2-reconfigurable-terahertz-optoelectronic-logic-through-charge.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-025-59864"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -69,4 +65,5 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[强场超快]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->

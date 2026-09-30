@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2403_06531-ultrafast-switching-of-sliding-ferroelectricity-and-dynamica"
 type: "papers"
 created: "2026-08-29T04:42:58Z"
-updated: "2026-09-26T04:58:09Z"
+updated: "2026-09-28T04:58:18Z"
 tags: []
-related: ["2403.06531", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2403.06531", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "光致反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2403.06531-ultrafast-switching-of-sliding-ferroelectricity-and-dynamica.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:59Z"
 merged_from: ["wiki/papers/2403.06531.md"]
-
-
 ---
 
 • # 光诱导范德瓦尔斯双层中滑移铁电性的超快翻转与动态磁场
@@ -121,15 +117,6 @@ merged_from: ["wiki/papers/2403.06531.md"]
 
 **与本课题关联**：作为 general-berry-mnps3-rashba-20260816 的关键参考（检索关键词：sliding ferroelectric switching threshold electric field / ultrafast laser switching time），本文提供了滑移铁电光控翻转的时标（3–4 ps）与场强（0.4 V/Å）基准，以及“线性离子运动→动态磁场”的反演对称破缺读出机制。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2403.06531]]
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -166,3 +153,16 @@ merged_from: ["wiki/papers/2403.06531.md"]
 **适用边界**：忽略光电子激发的近似仅对约6 eV大带隙h-BN自洽，推广到小带隙滑移铁电材料或强场/掺杂条件时失效；连续脉冲串会致约第10个脉冲回跳，翻转确定性依赖脉冲数与间隔的精确控制；全部结论为理论预言，尚无实验观测。
 **代表作**：Jian Wang, Xu Li 等（南京大学+华东师大+卢森堡LIST），arXiv:2403.06531 (2024)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2403.06531]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[光致反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

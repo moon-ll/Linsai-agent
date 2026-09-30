@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2301_08919-ultra-stable-and-versatile-high-energy-resolution-setup-for"
 type: "papers"
 created: "2026-09-27T00:22:57Z"
-updated: "2026-09-27T04:58:00Z"
+updated: "2026-09-28T04:58:12Z"
 tags: []
-related: ["2301.08919", "相位匹配"]
+related: ["2301.08919", "VMI", "相位匹配"]
 source_raw: "2023-2301.08919-ultra-stable-and-versatile-high-energy-resolution-setup-for.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Ultra-stable and versatile high-energy resolution setup for attosecond photoelectron spectroscopy（Lund，2023）
@@ -145,12 +141,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2301.08919]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -173,3 +163,11 @@ digest_level: "fulltext"
 **适用边界**：13 as RMS 为 in-loop 指标（out-of-loop 逐发约 50 as；MBES 相互作用区真实稳定度只能间接标定）；稳定化要求两臂光谱有重叠区且功率足以产生高对比条纹；大气段光程漂移需反馈带宽覆盖；2π rad 跳变的物理解释作者留待未来发表（rainbow RABBIT 相位定量的解卷积系统误差未厘清）；SLM 全整形未实现；980 Hz 涡轮泵/200–400 Hz 机械共振仍主导逐发不稳定；KRAKEN 长扫描时间成本高（13 h/组）；方案基于 1–3 kHz Ti:sa+2m MBES（高重复频率/VMI 构型适配性未讨论）。
 **代表作**：Luo, Weissenbilder et al.（Lund L'Huillier 组）arXiv:2301.08919；Kotur Nat. Commun. 7, 10566 (2016)；Gruson Science 354, 734 (2016)；Timmers 等 CW 锁相系列（对照基准）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2301.08919]]
+- [[VMI]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

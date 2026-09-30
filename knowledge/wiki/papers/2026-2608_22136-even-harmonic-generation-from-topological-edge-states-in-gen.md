@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_22136-even-harmonic-generation-from-topological-edge-states-in-gen"
 type: "papers"
 created: "2026-09-25T21:16:27Z"
-updated: "2026-09-26T05:00:33Z"
+updated: "2026-09-28T18:53:57Z"
 tags: []
-related: ["general-bsv-driven-hhg-quantum-20260726", "三步模型", "交变磁体", "拓扑绝缘体"]
+related: ["2608.22136", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "交变磁体", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格"]
 source_raw: "2026-2608.22136-even-harmonic-generation-from-topological-edge-states-in-gen.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 扩展 SSH 模型与 Rice-Mele 模型中拓扑边缘态的偶次谐波产生
@@ -88,11 +84,33 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：拓扑边缘态的偶次谐波产生：局域照明对称性破缺 + 零模粒子-空穴对称性选择定则（ESSH/Rice-Mele 紧束缚 + Crank-Nicolson）
+
+**原理**：在 SSH、扩展 SSH（ESSH，含次近邻长程跃迁 J、绕数 2 → 4 个边缘态）与 Rice-Mele（RM，ESSH + 交错在位势，四重简并零模劈裂为中隙态）三种一维拓扑模型的局域照明 HHG 中建立偶次谐波选择定则：局域照明破坏空间反演对称性允许偶次谐波，而零能边缘态 + 粒子-空穴对称性强制边缘态响应具有偶场宇称（X₀^(ℓ)[E](t) = (−1)^ℓ X₀^(ℓ)[−E](t)）——压制奇次场阶项。分解分析（S_occ/S_VB/S_ESs 或 S_MGSs）揭示：ESSH-拓扑相中 S_VB 主导（边缘态跃迁偶极矩对称 → 破坏性干涉使 S_ESs 可忽略）；RM 模型中低阶 S_MGSs 活跃但与 S_VB 破坏性干涉压制净响应；照明位置扫描证明偶次谐波来源于边缘态（照明靠近边界出现、移向中心消失）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | ESSH-平庸：v = −0.25、w = −0.20、J = −0.03；ESSH-拓扑与 RM：v = −0.10、w = −0.18、J = −0.2；RM 加 U 交错在位势；E_gap ≈ 0.15（ESSH）/ ≈ 0.16（RM）；E_max ≈ 0.97（N = 2000）；链参数 a = 2.0 a.u.、δ = ±0.15 a.u. | 研究方法·模型体系 |
+| 驱动与数值 | 长度规范、sin² 包络（5 光周期）、A₀ = 0.2 a.u.（~7.9×10¹⁰ W/cm²）、ω = 0.0075 a.u.；局域照明 E(x,t) = E(t)cos²[(x−x₀)π/(2xℓ)]；Crank-Nicolson（半占据）；Hanning 窗 FFT；a = 2.0 a.u. | 研究方法·驱动场 / 数值方法 |
+| 核心结果 | 全局照明：ESSH-拓扑相 HHG 强于平庸相（边缘态通道相长干涉）；RM 低阶反而弱于拓扑相（中隙态破坏性干涉）；局域照明边界（x₀ = 95, xℓ = 10）：ESSH-拓扑相 ~10 阶局域极大（VB-ES 跃迁）、RM 15 阶（MGS 到导带底 ΔE₂）、ESSH-平庸 20 阶（体带隙）；照明位置扫描：ESSH-拓扑靠近边界现偶次谐波→移向中心消失（来自边缘态）；ESSH-平庸无位置依赖；RM ≤6 阶恒有偶次谐波（与位置无关） | 主要发现与核心结论 |
+
+**适用边界**：局域照明要求光斑 xℓ ≈ 10 a.u.（~0.5 nm）远小于远场光学衍射极限（需近场/纳米天线/针尖增强——实验路径未讨论）；一维紧束缚、半占据、零温、无退相干、无载流子弛豫、无多体相互作用；局域照明空间非均匀势在长度规范下的规范选择问题未深究；RM 模型 ≤6 阶偶次谐波与照明位置无关的确切机制着墨较少；4 vs 2 边缘态的定量区分标定未做。
+**代表作**：arXiv:2608.22136。强场接口：'局域照明操控对称性、选择性开关偶次/奇次谐波'为'照明几何作为对称性旋钮'提供严格理论先例与选择定则模板；偶次谐波 = 边缘态零模 + 粒子-空穴对称性指纹 → 拓扑序诊断量；一维局域照明思想可推广到莫尔体系的局域探测（转角双层特定畴区照明）+ 分解分析方法论。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.22136]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[三步模型]]
 - [[交变磁体]]
 - [[拓扑绝缘体]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

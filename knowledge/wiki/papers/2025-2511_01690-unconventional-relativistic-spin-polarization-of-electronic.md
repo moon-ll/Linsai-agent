@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2511_01690-unconventional-relativistic-spin-polarization-of-electronic"
 type: "papers"
 created: "2026-09-25T19:22:02Z"
-updated: "2026-09-26T04:59:09Z"
+updated: "2026-09-28T10:52:50Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["2511.01690", "arpes", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2511.01690-unconventional-relativistic-spin-polarization-of-electronic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交变磁 MnTe 中非常规相对论自旋极化的单畴 SARPES 观测
@@ -79,11 +75,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非常规相对论自旋极化的 SARPES 检验（预图案化衬底单畴 MnTe + TR-LEED 终态模拟）
+
+**原理**：MBE 预图案化衬底生长法：直接在预刻蚀微米条形（bar）阵列上生长 α-MnTe(0001)（两组条形沿 [1̄100] 及旋转 60° 锁定不同磁易轴），真空 suitcase 转移；>T_N=310 K 场冷选两个时间反演态之一成单畴（XMLD/XMCD-PEEM 确认）；SARPES（MAX IV，78 eV s 偏振，价带顶下 0.28 eV 等能面）沿两条路径对比、无需旋转样品/换偏振（预图案化方法论优势）；理论：非相对论自旋对称+磁空间群分析 + 含 SOC DFT + 一步光发射模拟（阻尼自由电子 vs TR-LEED 终态对比）；数据处理避开 |k|≲0.2 Å⁻¹ 的终态赝信号区。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 测量 | 78 eV、s 偏振；价带顶下 0.28 eV 等能面；路径 −K1−Γ−K1 与 −K2−Γ−K2 | §实验测量 |
+| 单畴 | 场冷过 T_N=310 K；XMLD/XMCD-PEEM 确认 | §单畴制备 |
+
+**适用边界**：|k|≳0.2 Å⁻¹ 才可靠（Γ 附近终态赝信号）；s 偏振下价带顶谱权重被抑制；页面提取限方法节（自旋极化结果在正文）。
+**代表作**：本文（arXiv:2511.01690）；束线：MAX IV
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.01690]]
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

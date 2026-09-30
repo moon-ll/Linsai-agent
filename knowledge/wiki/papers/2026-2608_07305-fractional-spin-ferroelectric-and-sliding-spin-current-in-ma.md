@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_07305-fractional-spin-ferroelectric-and-sliding-spin-current-in-ma"
 type: "papers"
 created: "2026-08-29T13:52:36Z"
-updated: "2026-09-26T05:00:26Z"
+updated: "2026-09-28T05:00:12Z"
 tags: []
-related: ["固体高次谐波", "强场超快", "拓扑绝缘体"]
+related: ["固体高次谐波", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.07305-fractional-spin-ferroelectric-and-sliding-spin-current-in-ma.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Fractional Spin Ferroelectric and Sliding Spin Current in Magnetic Sliding Ferroelectrics
@@ -109,13 +105,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -137,3 +126,13 @@ digest_level: "fulltext"
 **适用边界**：准静态/平均翻转时间估算（瞬态自旋流波形/上升下降时间/功耗需时域模拟或泵浦-探测实验确认）；假设自旋 U(1) 对称性（实际 SOC 非必需但引入磁各向异性与自旋弛豫，影响自旋流寿命与极化方向）；理想双层（有限温度/层间缺陷/衬底掺杂/界面应力对 δP^s 与翻转势垒的影响未知）；多畴演化的畴壁额外自旋流未研究；DFT+U/PBE 对关联电子描述有限（GW/多体微扰更准）；候选多为低 Curie 温度二维磁体。
 **代表作**：arXiv:2608.07305；滑移铁电（SFE）/分数量子铁电（FQFE）概念；自旋霍尔效应（SHE）对照机制
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

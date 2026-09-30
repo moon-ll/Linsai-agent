@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2406_05626-engineering-2d-square-lattice-hubbard-models-in-90-twisted-g"
 type: "papers"
 created: "2026-08-29T09:33:23Z"
-updated: "2026-09-26T04:58:13Z"
+updated: "2026-09-28T04:58:22Z"
 tags: []
-related: ["Berry曲率", "arpes", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "arpes", "强关联体系", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2406.05626-engineering-2d-square-lattice-hubbard-models-in-90-twisted-g.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Engineering 2D square lattice Hubbard models in 90° twisted Ge/SnX (X=S, Se) moiré superlattices
@@ -126,12 +122,34 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：90° 扭转 IV 族单硫族化合物双层构筑方格 Hubbard 平带（多尺度 DFT→TB→k·p→DFT+U+V/FRG）
+
+**原理**：材料设计：两层晶格常数 a≠b 的矩形单胞 90° 相对旋转堆叠，L=[(1/a)−(1/b)]⁻¹ 产生方形莫尔超晶格（对原始晶格施加微应变保公度，如 GeSe p=0.08%/q=−0.08%）；DFT（GeS/GeSe/SnS）识别导带底孤立平带并 Wannier 投影轨道成分；平带拟合为方格 TB 模型（t_x/t_y/t′₁/t′₂ 四跃迁参数）；Γ 谷近似 k·p 连续模型 H=k²/2m*+Δ(r)（莫尔势最低谐波展开）；强关联层：DFT+U+V 算半满反铁磁基态，函数重整化群（FRG）无偏研究掺杂下有序相竞争。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 公度应变 | GeSe：p=0.08%、q=−0.08%（示例） | §材料筛选 |
+| TB 参数 | t_x、t_y、t′₁、t′₂ 四参数方格模型（拟合平带） | §TB 模型 |
+
+**适用边界**：页面提取未含具体 DFT 截断/k 网格数值；微应变策略在真实样品的可实现性（转移精度）未验证；FRG 结果依赖低能截断方案。
+**代表作**：本文（arXiv:2406.05626）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Berry曲率]]
 - [[arpes]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

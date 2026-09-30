@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_07115-a-numerical-perspective-on-moiré-superlattices-from-single-p"
 type: "papers"
 created: "2026-09-26T20:52:38Z"
-updated: "2026-09-27T04:58:30Z"
+updated: "2026-09-28T10:52:50Z"
 tags: []
-related: ["dmft", "强场超快"]
+related: ["2512.07115", "dmft", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2512.07115-a-numerical-perspective-on-moiré-superlattices-from-single-p.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • 我先尝试获取论文剩余章节（截断处之后），再撰写笔记。
@@ -131,9 +127,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：莫尔超晶格的数值视角（转角无关内禀参数族 + DPMD 弛豫场外输入的通用连续模型）
+
+**原理**：通用连续模型：K/K′ 谷低能动量展开，哈密顿量分解为转角无关内禀参数（微观动能+原子晶格势，小尺寸 DFT 拟合）与转角相关外输入（晶格弛豫场 u±/h±，Deep Potential MD 求解）——一套普适参数族 𝒫={V_G⁽ˡ⁾,V_G⁽ˡ⁾,¹,W̃₀,W̃₁,W̃₂,…} 描述任意转角低能物理；k 空间按阶展开+应变场 Taylor 展开；非局域势 Chebyshev 展开（截断 η 控制空间范围 ~ηL_s）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 哈密顿量结构 | H^K=[[T⁽¹⁾+V⁽¹⁾, W],[W†, T⁽²⁾+V⁽²⁾]]（式 4）；非局域势 Chebyshev 展开截断 η | §方法卡1 |
+
+**适用边界**：页面提取限方法卡 1（DPMD 细节与验证体系在后续）；内禀参数由小尺寸 DFT 拟合（跨材料移植需重新拟合）。
+**代表作**：本文（arXiv:2512.07115）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.07115]]
 - [[dmft]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

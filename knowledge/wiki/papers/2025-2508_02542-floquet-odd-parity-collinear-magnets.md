@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_02542-floquet-odd-parity-collinear-magnets"
 type: "papers"
 created: "2026-09-27T00:20:27Z"
-updated: "2026-09-27T04:58:23Z"
+updated: "2026-09-28T04:58:58Z"
 tags: []
-related: ["2507.22884", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "拓扑绝缘体"]
+related: ["2507.22884", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "光致反常霍尔效应", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2025-2508.02542-floquet-odd-parity-collinear-magnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Floquet 奇宇称共线磁体（Floquet odd-parity collinear magnets）
@@ -103,6 +99,17 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Floquet 奇宇称共线磁体理论（对称性判据 + 格点模型 Floquet 高频展开 + 第一性 Floquet）
+
+**原理**：三线并行：① 对称性判据：自旋群 [S||R] 语言下共线 PT 对称 AFM 双重简并由 [C2||P]+[C2T||E] 联合保证；破 [C2T||E] 保 [C2||P]→p 波，p 波加三重旋转→f 波（要求 SOC 可忽略）；② 二维 AFM 格点模型 Peierls 替换引入光场，离共振一阶 Van Vleck 展开 Heff=H₀+Σ[H₋ₙ,Hₙ]/(nω)；③ 第一性原理 Floquet 计算验证——Floquet 诱导奇宇称共线磁体。
+
+**适用边界**：高频离共振极限；SOC 可忽略前提；页面提取限方法卡 1-2（第一性 Floquet 细节在后续）。
+**代表作**：本文（arXiv:2508.02542）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -111,5 +118,7 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[光致反常霍尔效应]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

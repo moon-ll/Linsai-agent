@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2404_06237-intra-and-intercycle-analysis-of-intraband-high-order-harmon"
 type: "papers"
 created: "2026-08-29T09:24:58Z"
-updated: "2026-09-26T04:58:10Z"
+updated: "2026-09-28T04:58:19Z"
 tags: []
-related: ["2404.06237", "key-transient-quantum-phase-optical-20260726", "三步模型", "强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["2404.06237", "key-transient-quantum-phase-optical-20260726", "三步模型", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2024-2404.06237-intra-and-intercycle-analysis-of-intraband-high-order-harmon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PhysRevA.109.063109"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:02Z"
 merged_from: ["wiki/papers/2404.06237.md"]
-
-
-
 ---
 
 # 带内高次谐波产生的周内与周际分解分析
@@ -242,6 +236,24 @@ $$\gamma_n = n a F_0 / \omega_L$$
 
 **来源**: Andersen et al., "Intra- and intercycle analysis of intraband high-order harmonic generation," Phys. Rev. A 109, 063109 (2024). arXiv: 2404.06237. https://doi.org/10.1103/PhysRevA.109.063109
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：带内 HHG 的周间/周内振幅分解（加速定理半经典模型）
+
+**原理**：一维电偶极近似、忽略带间过程：导带 Bloch 电子波包（t=0 产生于最小带隙点 k₀=0）由加速定理 k̇=−F(t) 驱动，k(t)=k₀+A(t)；群速度 v_g=∂ε/∂k（ε(k)=Σcₙcos(nka) 反转对称色散），带内电流 J=−v_g，HHG 谱 I(ω)∝|F(∂J/∂t)|²；核心数学分解：把 HHG 频谱写成周间（intercycle）与周内（intracycle）振幅的乘积，分离多周期相干增强与单周期发射动力学的贡献。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光 | ω_L=0.0227；Nc 周期平顶脉冲 A(t)=(F₀/ω_L)sin(ω_L t)；F₀=0.01/0.02/0.03/0.04 | §激光场/数值 |
+| 能带系数 | c₀=0.0089, c₁=−0.3333, c₂=0.0260, c₃=−0.0326, c₄=0.0086, c₅=−0.0098, c₆=0.0052, c₇=−0.0037, c₈=0.0033；ε_gap=0.121；a=5.3 | §数值参数 |
+
+**适用边界**：忽略带间过程（限带内主导 regime，低频强场不适用）；一维模型（横向色散缺失）；波包单点产生近似（k₀=0 最概然）。
+**代表作**：本文（arXiv:2404.06237）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -250,5 +262,6 @@ $$\gamma_n = n a F_0 / \omega_L$$
 - [[三步模型]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

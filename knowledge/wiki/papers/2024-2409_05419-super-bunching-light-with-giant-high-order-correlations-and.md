@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2409_05419-super-bunching-light-with-giant-high-order-correlations-and"
 type: "papers"
 created: "2026-08-29T11:48:59Z"
-updated: "2026-09-26T04:58:18Z"
+updated: "2026-09-28T04:58:27Z"
 tags: []
-related: ["强场超快", "相位匹配"]
+related: ["强场超快", "相位匹配", "莫尔超晶格"]
 source_raw: "2024-2409.05419-super-bunching-light-with-giant-high-order-correlations-and.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Super-bunching light with giant high-order correlations and extreme multi-photon events
@@ -90,9 +86,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超聚束光的 PCF 产生与高阶光子统计测量（31 路 SPCM 阵列 + N 重符合关联成像）
+
+**原理**：SESAM 锁模光纤激光（1064 nm/100 ps/80 MHz）经放大后泵浦五层空气孔环包层光子晶体光纤（孔径 1.9 µm/孔距 3.3 µm），经光栅准直与带通滤光（ET570LP + FF01-650/SP）取 605 nm/70 nm 超聚束光；统计测量：31 路 SPCM 阵列 + 32 通道多通道事件定时器（~20 ps 分辨，90 Mcps）+ TCSPC 记录到达时间，自主程序算高阶关联 g^(N)(0) 与单脉冲光子数分布 P(N)；相干光与赝热光标定（泊松/玻色-爱因斯坦对照）；高阶关联成像：超聚束光照射镂空目标，光纤束收集散射光，叠加热光噪声（信噪比超 10⁴），任意 N 路 N 重符合重建 N 阶关联图像。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| PCF 结构 | 五层周期性空气孔环状包层；孔径 1.9 µm、孔间距 3.3 µm | §实验光源 |
+| 种子/泵浦 | 1064 nm、~100 ps、80 MHz；主放大后 ~500 mW 泵浦 PCF | §实验光源 |
+| 输出选择 | 长通 ET570LP + 短通 FF01-650/SP-25；605 nm 中心、70 nm 带宽 | §实验光源 |
+| 探测阵列 | 31 路 SPCM；MCET ~20 ps 分辨、总计数率 90 Mcps | §统计测量 |
+
+**适用边界**：多模光纤收集的模式选择影响 g^(N) 定标；超聚束光的经典/量子归属依赖完整 P(N) 分布（高阶截断）；成像分辨率受光纤束芯距限制。
+**代表作**：本文（arXiv:2409.05419）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

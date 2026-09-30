@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2305_03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi"
 type: "papers"
 created: "2026-08-29T11:51:19Z"
-updated: "2026-09-26T04:58:03Z"
+updated: "2026-09-28T04:58:13Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2305.03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Efficient high harmonic generation in nonlinear photonic moiré superlattice
@@ -103,15 +99,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -132,3 +119,15 @@ digest_level: "fulltext"
 **适用边界**：纯数值计算（无实验验证）；未考虑硅 Kerr 非线性（高泵浦下移动共振可能降低效率，需补 χ⁽³⁾(ω;ω,−ω,ω) 自作用项）；仅 THG/FHG（7 阶以上与超连续未探）；硅中心对称禁戒偶阶谐波（换 AlGaAs/LiNbO₃ 可激发偶阶未做）；仅 px 模式（py 类似未给数）；频域稳态（超短脉冲瞬态/热效应/损伤阈值未探）；超高 Q 的工艺缺陷敏感性（线型展宽降 Q）未评估；属经典非线性光学区非强场电离区 HHG。
 **代表作**：arXiv:2305.03921；关联课题 general-moire-strong-field-probe-20260726（'莫尔结构降低 HHG 阈值'论点的光子学类比素材）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

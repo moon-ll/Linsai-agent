@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2510_15207-solid-state-high-order-harmonic-generation-emerging-frontier"
 type: "papers"
 created: "2026-08-29T02:31:31Z"
-updated: "2026-09-26T04:59:06Z"
+updated: "2026-09-28T04:59:07Z"
 tags: []
-related: ["2510.15207", "Berry曲率", "arpes", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2510.15207", "Berry曲率", "arpes", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "拓扑绝缘体", "相位匹配", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.15207-solid-state-high-order-harmonic-generation-emerging-frontier.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:01Z"
 merged_from: ["wiki/papers/2510.15207.md"]
-
-
 ---
 
 # 固体高次谐波产生：超快与量子光学前沿
@@ -316,9 +312,21 @@ Gap：固体 HHG 在 2010 年代以「证明原理」为主（ZnO、MgO 等体�
 - [[arpes]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体 HHG 新兴前沿综述（SBE 多带 + Berry 修正 + 3D 传播模型框架）
+
+**原理**：综述固体 HHG 新兴前沿：理论框架为 SBE（Kane-Mahan/密度矩阵框架）多带模型 + Berry 曲率修正（带间极化含几何相位信息）+ 退相干与电子-空穴关联（解释干涉精细结构）；3D 传播模型（Kolesik 2024）连接微观极化与实验可观测量（含界面效应与材料各向异性）。
+
+**适用边界**：综述性页面（322 行，方法节为框架概览，各专题细节见对应章节）；无统一数值基准。
+**代表作**：本文（arXiv:2510.15207）；传播模型：Kolesik, JOSA B 41, B7 (2024)；PRA 110, 033512 (2024)
+*方法卡回补 2026-09-28*

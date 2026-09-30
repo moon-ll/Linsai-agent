@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_17046-attosecond-control-of-squeezed-light"
 type: "papers"
 created: "2026-08-29T03:58:32Z"
-updated: "2026-09-27T04:58:30Z"
+updated: "2026-09-28T04:59:16Z"
 tags: []
-related: ["2026-2601_08671-attosecond-quantum-optics", "Attosecond quantum optics", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2601_08671-attosecond-quantum-optics", "Attosecond quantum optics", "强场超快", "相位匹配", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.17046-attosecond-control-of-squeezed-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Attosecond Control of Squeezed Light
@@ -181,6 +177,24 @@ digest_level: "fulltext"
 - [[Attosecond quantum optics]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：压缩光的阿秒控制（MgO DFWM 生成 + BOXCARS 三束非共线构型）
+
+**原理**：三束非共线 NIR 飞秒脉冲（两束相位锁定门脉冲+一束探针）折叠 BOXCARS 几何：DFWM 从真空涨落经三阶极化构建压缩光（信号沿 k_s=k₁−k₂+k₃ 相位匹配方向发射）；样品 100 µm MgO(100)（大带隙耐强场、χ⁽³⁾ 可被飞秒场调制）——压缩光的阿秒控制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 50 fs；808 nm；1 kHz Ti:Sa | §实验材料与体系 |
+| 构型 | BOXCARS 折叠几何；三束非共线 | §核心方法 |
+
+**适用边界**：页面提取限方法开头（阿秒控制结果与压缩度在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2512.17046）
+*方法卡回补 2026-09-28*

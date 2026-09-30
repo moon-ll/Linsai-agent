@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_06395-attosecond-metrology-of-bright-quantum-light"
 type: "papers"
 created: "2026-08-29T14:48:28Z"
-updated: "2026-09-26T05:00:14Z"
+updated: "2026-09-28T05:00:03Z"
 tags: []
-related: ["2607.06395", "Attosecond metrology of bright quantum light", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波"]
+related: ["2607.06395", "Attosecond metrology of bright quantum light", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "强关联体系"]
 source_raw: "2026-2607.06395-attosecond-metrology-of-bright-quantum-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:51Z"
 merged_from: ["wiki/papers/2607.06395.md"]
-
-
 ---
 
 # 阿秒量子光计量：亮量子光的亚周期量子涨落直接测量
@@ -175,14 +171,6 @@ BSV 场的 streaking trace 显示：
 - 已引用位置：outcome.md §6.1、§6.2、§6.6[3]；methodology-manual.md §7.1、§7.4
 - 阅读日期：2026-07-30
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.06395]]
-- [[Attosecond metrology of bright quantum light]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[固体高次谐波]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -203,3 +191,13 @@ BSV 场的 streaking trace 显示：
 **适用边界**：He 原子体系（固体/分子推广未做）；BSV 源与 5 fs 脉冲时域同步、高重复率统计采样、探测器效率（~0.9）对实际分辨率的影响未量化；多模 BSV 的 g⁽²⁾(0) 可能与热态不可分（QOST 亚周期调制差异应保留但未验证）；纠缠光子-电子态测量推广未做；纯理论。
 **代表作**：Stammer/Rivera-Dean/Pisanty arXiv:2607.06395 (2026)；Rasputnyi et al. Nat. Phys. 2024（BSV 驱动 HHG 实验）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2607.06395]]
+- [[Attosecond metrology of bright quantum light]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[固体高次谐波]]
+- [[强关联体系]]
+<!-- /linsai-wikilinks -->

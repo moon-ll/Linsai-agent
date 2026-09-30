@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2404_16144-spectral-density-and-sum-rules-for-second-order-response-fun"
 type: "papers"
 created: "2026-09-26T15:22:54Z"
-updated: "2026-09-27T04:58:04Z"
+updated: "2026-09-28T04:58:20Z"
 tags: []
-related: ["量子几何反演"]
+related: ["莫尔超晶格", "量子几何反演", "量子度规"]
 source_raw: "2024-2404.16144-spectral-density-and-sum-rules-for-second-order-response-fun.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Spectral Density and Sum Rules for Second-Order Response Functions
@@ -76,5 +72,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[莫尔超晶格]]
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

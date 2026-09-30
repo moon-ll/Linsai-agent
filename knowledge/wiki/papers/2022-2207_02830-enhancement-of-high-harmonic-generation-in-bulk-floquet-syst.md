@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2207_02830-enhancement-of-high-harmonic-generation-in-bulk-floquet-syst"
 type: "papers"
 created: "2026-09-27T03:19:45Z"
-updated: "2026-09-27T04:57:59Z"
+updated: "2026-09-28T04:58:11Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2207.02830-enhancement-of-high-harmonic-generation-in-bulk-floquet-syst.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Enhancement of High Harmonic Generation in Bulk Floquet Systems —— 周期驱动体系统 HHG 增强的 Floquet 理论
@@ -103,12 +99,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -129,3 +119,12 @@ digest_level: "fulltext"
 **适用边界**：对角占据假设要求 Floquet 稳态（热库弛豫实现）——全相干动力学电流依赖 t0 不适用；低频绝热极限退化为 Thouless 泵（'HHG'语义变化）；中间频段 Floquet 带部分填充理想占据失效；HFA 解析式仅限 Ω=Nω、小 A₀（略去 J_{n>0}(A₀)）、频率足够高；两频率必须公度（非公度不在框架内）；一维两带模型验证（多带/多体相互作用未涉及）；自然单位无真实材料参数映射；弛豫机制下 Floquet 占据的微观确定未解决。
 **代表作**：Kumar, Li & Seradjeh, arXiv:2207.02830；Oka & Kitamura Floquet 线性响应（线性极限前作）；驱动 SSH hopping 调制模型（引文 43 脉络）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

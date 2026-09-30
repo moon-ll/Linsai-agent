@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2506_14215-isostructural-electronic-transition-in-mos2-probed-by-solid"
 type: "papers"
 created: "2026-08-29T08:48:17Z"
-updated: "2026-09-26T04:58:48Z"
+updated: "2026-09-28T04:58:52Z"
 tags: []
-related: ["2506.14215", "arpes", "general-moire-strong-field-probe-20260726", "general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
+related: ["2506.14215", "GW近似", "arpes", "general-moire-strong-field-probe-20260726", "general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "莫尔超晶格", "贝里相位", "贝里联络", "高次谐波产生"]
 source_raw: "2025-2506.14215-isostructural-electronic-transition-in-mos2-probed-by-solid.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:42Z"
 merged_from: ["wiki/papers/2506.14215.md"]
-
-
 ---
 
 • # Isostructural electronic transition in MoS2 probed by solid-state high harmonic generation spectroscopy
@@ -225,18 +221,6 @@ merged_from: ["wiki/papers/2506.14215.md"]
 
 笔记已整理完毕，全文基于 arXiv:2506.14215v1 正文与摘要，所有数据点（压力值、谐波阶、带隙数值、激光参数）均可直接溯源。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2506.14215]]
-- [[arpes]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[general-mos2-20260905]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -259,3 +243,21 @@ merged_from: ["wiki/papers/2506.14215.md"]
 **适用边界**：上限 30 GPa（层间滑移/堆垛转变 26 GPa 以上的相变-电子相变耦合未研究）；块体样品（单层/少层对比未做）；稳态测量（泵浦-探测高压 sHHG 时间分辨未发展）；定性解释靠第一性原理模拟比对（谐波强度-各向异性直接反演能带的定量模型缺失）；固定 0.38 eV 驱动（带间/带内分离与不同能量窗口未扫）；DAC 界面/非完全静水压应变梯度影响未评估。
 **代表作**：Nebgen/Lee/Spies/…/Zuerch（UC Berkeley/LBNL/Yale/UNLV/Argonne）arXiv:2506.14215；Yue et al.（单层 MoS₂ 30° 角移先导）；Hu et al. PNAS 2024（高压 sHHG 理论）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2506.14215]]
+- [[GW近似]]
+- [[arpes]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[general-mos2-20260905]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[贝里联络]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

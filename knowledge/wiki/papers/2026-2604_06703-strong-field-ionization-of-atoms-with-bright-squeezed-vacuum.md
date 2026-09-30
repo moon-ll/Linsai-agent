@@ -277,3 +277,20 @@ I now have comprehensive information. Let me compile the structured notes.
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：BSV 驱动原子强场电离（COLTRIMS + 四档 BSV 强度扫描 + Husimi 分布边缘电离积分）
+
+**原理**：BSV（1600 nm，I 型 SPDC 双晶体几何，最高 10 µJ）驱动 Xe 原子强场电离：四档峰值强度（0.53/0.80/1.33/1.60×10¹⁴ W/cm²）；COLTRIMS 二维位置灵敏探测；BSV 表征+TDSE 电离速率含 3s²3p⁶ 全价电子+Husimi 分布边缘 Q(E_α) 积分。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| BSV | 1600 nm；最高 10 µJ；四档强度 0.53/0.80/1.33/1.60×10¹⁴ W/cm² | §实验体系/BSV表征 |
+| 探测 | COLTRIMS；二维位置灵敏探测器 | §实验体系 |
+
+**适用边界**：页面提取限方法节（电离率标度结果在正文）。
+**代表作**：本文（arXiv:2604.06703）
+*方法卡回补 2026-09-28*

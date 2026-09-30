@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_17695-giant-nonlinear-optical-chirality-in-twisted-heterobilayers"
 type: "papers"
 created: "2026-08-29T10:36:00Z"
-updated: "2026-09-26T04:59:56Z"
+updated: "2026-09-28T04:59:47Z"
 tags: []
-related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.17695-giant-nonlinear-optical-chirality-in-twisted-heterobilayers.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Giant nonlinear optical chirality in twisted heterobilayers
@@ -156,10 +152,29 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：层分辨非线性 Pancharatnam-Berry 相位干涉（扭曲异质双层巨非线性光学手性）
+
+**原理**：CVD MoS₂/WSe₂ 扭曲异质双层（θ 以 WSe₂ 晶向为参考，0°=AA 堆叠，负 θ 左手性/正 θ 右手性），SHG 总场写为两层非线性响应相干叠加 E∝E²(χ̃₁+χ̃₂e^{±i3θ})：层间非线性 PB 相位干涉使 SHG 圆二色不对称因子随扭角 θ 可控放大（巨非线性光学手性）；线性吸收/CD 确认线性响应无显著手性（手性为非线性专属）；从线偏到圆偏连续扫泵浦椭圆率观测 SHG 演化验证干涉模型。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| SHG 泵浦 | 1260 nm 圆偏振（LCP/RCP 对比 + 椭圆率连续扫描） | §光学表征 |
+| 对照样品 | 人工剥离 21° MoS₂/WSe₂；MoS₂/WS₂ 异质双层 | §样品 |
+
+**适用边界**：模型为两层层分辨相干叠加近似（未含层间多重反射与传输相位细节）；SHG 对比依赖扭角与堆叠均匀性；手性响应为非线性专属、线性光学不可见。
+**代表作**：本文（arXiv:2605.17695）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

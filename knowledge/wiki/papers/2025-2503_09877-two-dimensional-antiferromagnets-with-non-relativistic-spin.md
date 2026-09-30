@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_09877-two-dimensional-antiferromagnets-with-non-relativistic-spin"
 type: "papers"
 created: "2026-09-25T20:22:08Z"
-updated: "2026-09-26T04:58:38Z"
+updated: "2026-09-28T04:58:43Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2503.09877", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2503.09877-two-dimensional-antiferromagnets-with-non-relativistic-spin.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Two-dimensional antiferromagnets with non-relativistic spin splitting switchable by electric polarization
@@ -112,10 +108,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维反铁磁体非相对论自旋劈裂的对称性分类（自旋空间群 Type-I/II/III 三类 + MPX₃/CrTe₂ 代表）
+
+**原理**：自旋空间群方法（自旋-空间解耦，操作记 [R_s||R_l]）把二维 AFM 的 NRSS 分为三类：Type-I（MnPSe₃ 双层，层间 Néel AFM，原生双层 P3̄）、Type-II（5% 双轴拉应变的 MnPS₃ 双层，≥4% 应变强制该基态）、Type-III（1T-CrTe₂ 双层 A-AFM 序=层内 FM+层间 AFM，亦见 CrSBr/MnBi₂Te₄）；结构上 AA̅ 堆叠不稳定、沿高对称方向滑移 ±a/3 弛豫到极性基态 AB̄/B̄A 破缺反演对称产生面外极化；Bilbao/FINDSYM/Pymatgen/PyProcar 辅助分析。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW/PBE；500 eV；16×16×1；力 <2×10⁻³ eV/Å；自洽 10⁻⁷ eV；真空 >20 Å；DFT-D3；偶极修正极化 | §第一性原理计算 |
+| U 取值 | MnPSe₃/MnPS₃：U(Mn-d)=4 eV；1T-CrTe₂：U(Cr-d)=2 eV（旋转不变 DFT+U） | §DFT+U |
+
+**适用边界**：半经验 DFT-D3；U 值经验取值；Type-II 需 ≥4% 应变（实验可实现性受限）。
+**代表作**：本文（arXiv:2503.09877）；工具：Bilbao + FINDSYM + Pymatgen + PyProcar
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.09877]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

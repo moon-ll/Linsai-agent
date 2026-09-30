@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_20832-orientation-dependent-ion-acceleration-from-laser-"
 type: "papers"
 created: "2026-08-29T17:25:31Z"
-updated: "2026-09-26T04:59:43Z"
+updated: "2026-09-28T04:59:36Z"
 tags: []
-related: ["交变磁体", "强场超快", "相位匹配"]
+related: ["交变磁体", "强场超快", "相位匹配", "莫尔超晶格"]
 source_raw: "2026-2603.20832-orientation-dependent-ion-acceleration-from-laser-.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 取向依赖的激光辐照矩形纳米环离子加速
@@ -103,4 +99,23 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：纳米环取向依赖离子加速（Smilei 3D PIC：CH₂ 纳米环 S∥/S⊥ + 氘代中子产额 + 倍增因子 10⁶）
+
+**原理**：Smilei 3D PIC：低密度聚乙烯 (C₂H₄)ₙ 纳米环（壳厚 t=40 nm/长度 l=0.4 µm），S∥（200×400 nm 短边∥偏振）vs S⊥（400×200 nm 短边⊥偏振）+ 方形/圆形对照；激光 800 nm/2 cyc/a₀≈0.96/2×10¹⁸ W/cm²；λ₀/80 分辨率/T₀/145 时间步/8×3×3λ₀ 盒/64 宏粒子/格；中子产额：CD₂ 替换+D(d,n)³He 通道+反应倍增因子 10⁶（物理产额除以该因子）；盒缩小 8×1.5×1.5λ₀ 横向周期边界增碰撞概率。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光 | 800 nm；2 cyc；a₀≈0.96；2×10¹⁸ W/cm²；零 CEP | §激光参数 |
+| 模拟 | Smilei 3D；λ₀/80/T₀/145；8×3×3λ₀；64 宏粒子/格；Silver-Müller 吸收 | §模拟设置 |
+| 中子产额 | CD₂ 替换；D(d,n)³He；倍增因子 10⁶；盒 8×1.5×1.5λ₀ | §中子产额计算 |
+
+**适用边界**：3D PIC 模拟（无实验验证于本节）；倍增因子 10⁶ 稀有事件统计估计；关闭碰撞电离（仅场致电离）。
+**代表作**：本文（arXiv:2603.20832）；模拟：Smilei
+*方法卡回补 2026-09-28*

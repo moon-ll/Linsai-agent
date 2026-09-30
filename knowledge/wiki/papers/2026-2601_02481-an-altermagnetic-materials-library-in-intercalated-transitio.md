@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2601_02481-an-altermagnetic-materials-library-in-intercalated-transitio"
 type: "papers"
 created: "2026-08-29T11:20:11Z"
-updated: "2026-09-26T04:59:32Z"
+updated: "2026-09-28T04:59:27Z"
 tags: []
-related: ["arpes", "dmft", "交变磁体", "强场超快"]
+related: ["arpes", "dmft", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2601.02481-an-altermagnetic-materials-library-in-intercalated-transitio.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 插层过渡金属硫族化合物中的交变磁材料库
@@ -79,4 +75,23 @@ digest_level: "fulltext"
 - [[dmft]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：插层过渡金属双硫属化物交变磁材料库的系统 DFT 筛选（T_yMX₂：VASP PBE+U+D3+对称性判据）
+
+**原理**：VASP PBE+PAW（500 eV，12×12×6 Γ 中心；D3-BJ vdW；U=3 eV Dudarev；力 <10⁻⁴ eV/Å）系统筛选 T_yMX₂（T=V/Cr/Mn/Fe/Co/Ni，y=1/4/1/3，M=Nb/Ta，X=Se/S）化合物：先 FM 构型保持 P6322/P6₃/mmc 优化 → 比较 FM/AF-A/AF-Q（Q=(1/2,0,0)）定磁基态 → 结合对称性分析给出 1T/2H 多型体在不同插层浓度下实现交变磁性的群论判据。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW/PBE；500 eV；12×12×6 Γ 中心；D3-BJ；U=3 eV；力 <10⁻⁴ eV/Å | §研究方法 |
+| 筛选空间 | T=V/Cr/Mn/Fe/Co/Ni；y=1/4/1/3；M=Nb/Ta；X=Se/S | §研究方法 |
+
+**适用边界**：页面提取限方法节（材料库筛选结果在正文）；PBE+U=3 eV 统一取值为妥协（部分材料 U=0 无磁矩）；对称性分析忽略 SOC。
+**代表作**：本文（arXiv:2601.02481）
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_13395-andreev-reflection-to-probe-momentum-dependent-spin-polariza"
 type: "papers"
 created: "2026-08-29T06:53:34Z"
-updated: "2026-09-26T05:00:04Z"
+updated: "2026-09-28T04:59:55Z"
 tags: []
-related: ["2606.13395", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快"]
+related: ["2606.13395", "Wannier函数", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.13395-andreev-reflection-to-probe-momentum-dependent-spin-polariza.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:44Z"
 merged_from: ["wiki/papers/2606.13395.md"]
-
-
 ---
 
 • # 用超导点接触Andreev反射探测g波交变磁体CrSb的动量依赖自旋极化
@@ -114,8 +110,31 @@ merged_from: ["wiki/papers/2606.13395.md"]
 ## 关联概念
 
 - [[2606.13395]]
+- [[Wannier函数]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超导点接触 Andreev 反射探测交变磁体动量依赖自旋极化（MPCS + 修正 BTK 拟合 + P_k–Z 外推）
+
+**原理**：机械点接触谱（MPCS）：电化学刻蚀超导 Nb 针尖低温压触 CrSb 晶面，准四引线锁相测微分电导 G(V)；对偶宇称交变磁体（g 波）k 与 −k 处自旋相同，Andreev 反射探测的极化 P_AR 等价于动量依赖自旋极化 P_k——修正 BTK 模型 G(V)=(1−P)G_u(V)+P·G_p(V) 四参数（P_k、势垒强度 Z、展宽因子 Γ、超导隙 Δ）拟合，对 P_k–Z 线性外推取 Z→0 极限得本征值；低温空间线扫描 G(V) 逐点成像分辨交变磁畴/畴壁（高 P_k 畴 vs 畴壁处简并恢复）；理论对照用 Cr-3d/Sb-5p 对称化 Wannier 紧束缚在全弹道极限按探测方向积分 P(n̂)。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | Sn 熔剂法 CrSb 单晶，三个主晶面 (0001)、(1-120)、(10-10)（Laue 确认）；T_N = 723 K（P6₃/mmc g 波交变磁体） | 研究方法 / 阅读笔记 |
+| 实验配置 | Nb 针尖 12 mol/L NaOH 电化学刻蚀；Attocube 纳米定位；样品 0.3 K（³He）、针尖 1.5 K（⁴He）；锁相准四探针 G(V) | 研究方法 |
+| P_k 实测值 | Z→0 外推：(0001) 面 P_k ≈ 73.4%；(1-120) 面 67.9%；(10-10) 面 61.9%（三向各向异性大值，区别于常规 AFM 应为零） | 主要发现与核心结论 |
+| 超导隙基准 | 提取 Nb 隙 Δ ≈ 1.6 meV、严格 BCS 温度行为——无铁磁体常见的近邻效应隙压制（佐证零净磁化） | 主要发现与核心结论 |
+| 畴结构 | 空间线扫描：交变磁畴特征尺寸 250–500 nm；畴壁宽约 250 nm（畴壁处 P_k 显著降低，解释 ARPES 畴平均致极化偏小） | 主要发现与核心结论 |
+| 理论值 | 全弹道极限 P(n̂)：87.4% / 85.6% / 85.4%（定性复现各向异性、系统性偏高，归因忽略隧穿系数与界面势垒） | 主要发现与核心结论 |
+
+**适用边界**：极化三分法边界：偶宇称磁体 P_AR = P_k，奇宇称（p 波）磁体 P_AR = 0 但 AR 仍可发生——方法不适用于奇宇称交变磁体的定量测量；计算与实验的 15–25% 差距缺现实界面模型；仅三个主晶面、静态平衡态（时间分辨未及）；需超导界面 + 0.3–1.5 K 低温（与 HHG 全光学路线形成静态-动态互补而非替代）；原始数据未公开（复现受限）。
+**代表作**：Zhang, Luo, Yang 等（浙江大学关联物质中心 + 上海科技大学），arXiv:2606.13395 (2026)，7 页。方法谱系：Soulen 1998 / Strijkers 2001 铁磁 PCS + Mazin 1999 弹道公式向交变磁体的首次推广。
+*方法卡回补 2026-09-28*

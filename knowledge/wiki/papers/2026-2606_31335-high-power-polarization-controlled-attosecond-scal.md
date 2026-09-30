@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_31335-high-power-polarization-controlled-attosecond-scal"
 type: "papers"
 created: "2026-08-29T17:52:06Z"
-updated: "2026-09-26T05:00:09Z"
+updated: "2026-09-28T04:59:59Z"
 tags: ["deepxiv-论文库", "深度解析", "XFEL 偏振可控阿秒软 X 射线 / Athos 光束线"]
-related: ["High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses", "pump-probe", "强场超快"]
+related: ["High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses", "pump-probe", "强场超快", "波荡器", "自由电子激光", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2606.31335-high-power-polarization-controlled-attosecond-scal.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:49Z"
 merged_from: ["wiki/papers/2606.31335.md"]
-
-
 ---
 
 • # High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses
@@ -129,4 +125,28 @@ Gap: 桌面 HHG 已能在软 X 射线产生线偏振阿秒脉冲, 圆偏振只�
 - [[High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[波荡器]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SwissFEL Athos 偏振可控阿秒软 X 射线平台（光阴极激光整形 + CSR 切片选择 + 多级放大）
+
+**原理**：单块 6.25 mm α-BBO 双折射晶体对光阴极激光做时域整形产生双峰高斯电流分布（峰间距约 5 ps），经 BC1/BC2/switchyard 三级压缩在束中心形成 ~10 kA、FWHM<5 fs 高电流尖峰（束长 ~100 fs）；CSR 踢使尖峰与基座电流走不同横向轨道——通过校正二极铁选择不同纵向切片 lasing（切片选择），同一束上秒级切换脉宽；全线 APPLE-X 波荡器可在平面/螺旋构型连续切换（螺旋模式增益更高、合作长度更小，圆偏振阿秒脉冲天然更宽带宽更短）；split-undulator + 双色 chicane（延迟可过零、最大 ~500 fs）实现双色泵浦-探测；多级放大用 chicane 延迟把阿秒脉冲与基座新鲜电子重叠逐级放大（off-resonant 模块 + 小 chicane 组合清洗微聚束抑制 SASE 背景）；脉宽用多证据链推断（LPS 能量损失上限 + 单尖峰谱带宽 Fourier 下限 + ASTRA/elegant/Genesis 1.3 模拟时间带宽积 ~2 倍 FTL）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 单尖峰脉冲性能 | 1070 eV 圆偏振：70 μJ、带宽 7.2 eV、推断脉长 ~0.6 fs（~100 GW）；630 eV 圆偏振：70 μJ、5.6 eV、~0.8 fs；450 eV 线偏振：40 μJ、3.1 eV、~1.2 fs（~35 GW）；单尖峰谱占比 >50%（1000–5000 发统计） | 主要发现与核心结论 |
+| 脉宽切换 | 调单个校正二极铁（几秒）在 630 eV 处从 ~7 fs → ~4 fs → ~700 as 切换（lasing 区域基座→束芯→尖峰） | 主要发现与核心结论 |
+| 双色脉冲对 | 450 eV 圆偏振阿秒（52 μJ、3.0 eV、~1.2 fs）+ 540 eV 圆偏振少飞秒（62 μJ、FWHM<5 fs）；能量与延迟独立可调、同时发光互不影响 | 主要发现与核心结论 |
+| 多级放大（8+4+3） | 450 eV 圆偏振三级放大：40→123→163 μJ（单发最高 217 μJ、带宽最高 5.0 eV）；单尖峰占比全程 >60%；平均脉长 ~0.9 fs、平均峰值功率 ~185 GW；级间延迟 8 fs / 10.4 fs | 主要发现与核心结论 |
+| 诊断与模拟 | S 波段/X 波段 TDS 测纵向相空间；峰值寻找算法统计单尖峰（高斯滤波 σ 0.24–0.3 eV、prominence 阈值 0.03）；模拟 ASTRA + elegant + Genesis 1.3；IBS 按 scaling 手动加 3.5 keV rms 切片能散 | 研究方法 |
+
+**适用边界**：阿秒脉长无直接测量（X 波段 TDS 分辨率 ~2 fs rms + 辐射滑移，依赖时间-带宽关系与模拟推断，需角条纹/自相关交叉验证）；双色与 MSA 能量受基座新鲜电子数与 Athos 仅 32 m 有源波荡器限制；MSA 中超过一定模块数出现 SASE 背景（chicane + off-resonant 组合抑制，复杂度代价）；单尖峰占比 20–35%（模拟），非确定性产额。
+**代表作**：SwissFEL Athos 束线（arXiv 2606.31335，hermes 深度分析导入）。强场接口：圆偏振阿秒软 X + XMCD = 交变磁/拓扑材料超快自旋翻转的直接探针；450–1070 eV 覆盖 Mo M 边/W N 边——能谷电子学阿秒时间分辨圆二色的工具窗口；桌面 HHG 偏振工程的对标基准（gap 陈述可直接引用为动机）。
+*方法卡回补 2026-09-28*

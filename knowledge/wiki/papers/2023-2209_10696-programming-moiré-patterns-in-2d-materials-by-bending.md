@@ -1,18 +1,16 @@
 ---
-
 title: "2023-2209_10696-programming-moiré-patterns-in-2d-materials-by-bending"
 type: "papers"
 created: "2026-09-27T04:52:01Z"
-updated: "2026-09-27T04:58:00Z"
+updated: "2026-09-28T04:58:12Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2023-2209.10696-programming-moiré-patterns-in-2d-materials-by-bending.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -63,11 +61,6 @@ digest_level: "abstract"
   - 原始材料：2023-2209.10696-programming-moiré-patterns-in-2d-materials-by-bending.md
   - 蒸馏时间：2026-09-27T04:51:25Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +79,10 @@ digest_level: "abstract"
 **适用边界**：摘要级薄卡：仅覆盖魔角 TBG（非魔角区间/其它莫尔体系如小转角 TMD 的适用性与均匀性未给）；AFM 弯折的可逆性/可重写性、热循环与存放后转角漂移未明（决定能否用于反复测量的超快实验日程）；条带尺寸与可弯折范围的几何参数未给；应变纠缠 <0.023% 是否适用其它转角区间/材料未验证。
 **代表作**：Science (2023)；关联课题 general-moire-strong-field-probe（转角分辨强场/HHG 响应的空间扫描范式互补）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

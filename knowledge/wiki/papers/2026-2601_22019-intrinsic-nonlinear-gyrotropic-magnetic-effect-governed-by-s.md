@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2601_22019-intrinsic-nonlinear-gyrotropic-magnetic-effect-governed-by-s"
 type: "papers"
 created: "2026-09-26T13:08:11Z"
-updated: "2026-09-27T04:58:36Z"
+updated: "2026-09-28T04:59:30Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["交变磁体", "位移电流", "强场超快", "拓扑绝缘体", "量子度规"]
 source_raw: "2026-2601.22019-intrinsic-nonlinear-gyrotropic-magnetic-effect-governed-by-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Intrinsic Nonlinear Gyrotropic Magnetic Effect Governed by Spin-Rotation Quantum Geometry
@@ -110,6 +106,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[位移电流]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

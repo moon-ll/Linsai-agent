@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2502_11967-floquet-topological-state-induced-by-light-driven-band-inver"
 type: "papers"
 created: "2026-09-25T20:46:43Z"
-updated: "2026-09-26T04:58:36Z"
+updated: "2026-09-28T04:58:41Z"
 tags: []
-related: ["arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "拓扑绝缘体"]
+related: ["2502.11967", "arpes", "key-transient-quantum-phase-optical-20260726", "光致反常霍尔效应", "强场超快", "拓扑绝缘体", "贝里联络"]
 source_raw: "2025-2502.11967-floquet-topological-state-induced-by-light-driven-band-inver.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Floquet 拓扑态：SnTe 中光致带反转诱导的瞬态拓扑绝缘体
@@ -81,11 +77,33 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光致带反转诱导 Floquet 拓扑态的 tr-ARPES 观测（SnTe(111) 薄膜 + SPR-KKR 表面态模拟）
+
+**原理**：MBE 生长 2 µm SnTe(111)/BaF₂（350 °C，真空 suitcase 转移；本征 Sn 空位 p 型 2×10²⁰ cm⁻³）；tr-ARPES（DA30，6.3 eV 探测由 780 nm BBO 四倍频，泵浦 800–1600 nm/50 fs，互相关 ≤100 fs、能量分辨 ~30 meV）以 0.88 eV/100 fs 泵浦激发后观测 Floquet 拓扑态（光致带反转诱导）；SPR-KKR 全相对论 ASA 半无限层堆垛模拟 Te 终端表面投影能带（布洛赫谱函数）；对照实验扫泵浦光子能量（0.88/0.95/1.03/1.55 eV）与通量标度 + 体带 Rashba 劈裂时间演化甄别结构响应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | SnTe(111) 2 µm/ BaF₂；350 °C MBE；室温 a=6.325 Å；p≈2×10²⁰ cm⁻³ | §样品 |
+| tr-ARPES | 6.3 eV 探测；互相关 ≤100 fs；能量 ~30 meV；角 0.1°；入射 55°；30 K；真空 <3×10⁻¹¹ mbar | §tr-ARPES |
+| DFT 参数 | SPR-KKR ASA；lmax=2；LSDA(VWN)；岩盐相 a=4.528 Å/c=11.090 Å；菱方 a=4.523 Å/c=11.227 Å/zTe=0.483 | §DFT 计算 |
+
+**适用边界**：ASA 近似（低对称表面细节受限）；泵浦通量高时加热混淆（需标度甄别）；30 K 限低于结构相变的静态测量。
+**代表作**：本文（arXiv:2502.11967）；工具链：Scienta DA30 + Pharos/Orpheus + SPR-KKR
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2502.11967]]
 - [[arpes]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[光致反常霍尔效应]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[贝里联络]]
 <!-- /linsai-wikilinks -->

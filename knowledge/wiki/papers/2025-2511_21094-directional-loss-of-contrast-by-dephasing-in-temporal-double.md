@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2511_21094-directional-loss-of-contrast-by-dephasing-in-temporal-double"
 type: "papers"
 created: "2026-08-29T11:16:30Z"
-updated: "2026-09-26T04:59:12Z"
+updated: "2026-09-28T04:59:13Z"
 tags: []
-related: ["FROG", "交变磁体", "固体高次谐波", "强场超快", "阿秒条纹相机"]
+related: ["FROG", "交变磁体", "固体高次谐波", "强场超快", "莫尔超晶格", "阿秒条纹相机"]
 source_raw: "2025-2511.21094-directional-loss-of-contrast-by-dephasing-in-temporal-double.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Directional loss of contrast by dephasing in temporal double-slit interferometry
@@ -111,5 +107,6 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

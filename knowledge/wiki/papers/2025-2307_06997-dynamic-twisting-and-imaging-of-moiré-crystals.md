@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2307_06997-dynamic-twisting-and-imaging-of-moiré-crystals"
 type: "papers"
 created: "2026-09-25T19:26:35Z"
-updated: "2026-09-27T04:58:15Z"
+updated: "2026-09-28T04:58:36Z"
 tags: []
-related: ["Dynamic twisting and imaging of moiré crystals", "general-moire-strong-field-probe-20260726"]
+related: ["Dynamic twisting and imaging of moiré crystals", "general-moire-strong-field-probe-20260726", "莫尔超晶格"]
 source_raw: "2025-2307.06997-dynamic-twisting-and-imaging-of-moiré-crystals.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2307.06997.md"]
-
-
 ---
 
 • # 动态扭转与成像莫尔晶体：AFM 驱动金属转子实现单器件原位角度调控
@@ -129,9 +125,29 @@ merged_from: ["wiki/papers/2307.06997.md"]
 3. **开放方向**：(a) 旋转封装 hBN 层原位调节 graphene/hBN 取向，研究其对 Chern 带和分形 QAH 物理的影响；(b) 旋转菱面体石墨烯封装 hBN，研究铁电与拓扑行为的取向依赖演化；(c) 与输运、光学（拉曼、SHG、HHG）和扫描探针联用，**解耦扭转、应变和静电调控在单器件内的独立贡献**，实现莫尔相空间的真正系统映射。  
 4. **方法学推广**：使用标准纳米加工和商用 AFM 即可实施，便于实验室广泛复制，加速高质量莫尔实验数据的可重复积累。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：莫尔晶体的动态扭转与成像（金属转子 + AFM 驱动 + CR-PFM 读出闭环）
+
+**原理**：纳米结构金属转子（Ti/Au 10/150 nm，~5×10 µm，EBL 定义）刚性夹持顶层石墨烯，AFM 接触模式程序化线扫施加侧向力：旋转模式接触点偏离质心产力矩、平移模式对准质心近纯平移；样品台加热 190 ℃ 降低层间摩擦（纵向推力 1000–1500 nN，MoTe₂ 用至 3500 nN）；每次操控后轻敲 z 高度线扫验证位移，接触共振 PFM（+1.5 V AC）成像量化扭转角——从 PFM 图识别 AA 堆垛点重建莫尔单胞，逐胞提取局部扭转角 θ_T 与单轴异质应变 ε；弹性理论 Euler-Lagrange 方程解位移场并算应变赝磁场 B=ẑ·∇×A 对照。最小步进 Δθ=0.028°（~30 nm 推动）；空气敏感 MoTe₂ 用 hBN 三层开窗封装（手套箱组装）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 转子 | Ti/Au 10/150 nm；~5 µm×10 µm；EBL PMMA 950K A6 ~500 nm；蒸发基底 ~3×10⁻⁷ Torr | §器件架构 |
+| 操控力 | 石墨烯正向 600–2000 nN；MoTe₂ 至 3500 nN；纵向 1000–1500 nN；加热 190 ℃ | §操控协议 |
+| 角度精度 | 最小步进 Δθ=0.028°（~30 nm 推动）；PFM 周期定精确 Δθ | §角度标定 |
+
+**适用边界**：转子与顶层间距须 <800 nm 防金属沉积到底层（否则钉死）；转动依赖层间摩擦的热降低（常温摩擦大）；PFM 读出限表面可达开窗区。
+**代表作**：本文（arXiv:2307.06997）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Dynamic twisting and imaging of moiré crystals]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

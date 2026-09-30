@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_16374-observation-of-a-reconstructed-chern-insulator-in-twisted-bi"
 type: "papers"
 created: "2026-08-29T03:57:02Z"
-updated: "2026-09-26T04:59:42Z"
+updated: "2026-09-28T04:59:35Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体", "电荷密度波"]
 source_raw: "2026-2603.16374-observation-of-a-reconstructed-chern-insulator-in-twisted-bi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 扭曲双层 MoTe₂ 中大角度重构陈绝缘体的实验观测
@@ -85,4 +81,23 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：重构 Chern 绝缘体的输运+ED 观测（tMoTe₂ 双栅 D1-D3 10 mK + Wu 连续模型 + 精确对角化）
+
+**原理**：干法转移+cut-and-stack 制备双栅 tMoTe₂ 霍尔器件 D1-D3（hBN 10-15 nm 栅介质、石墨栅、Pt 8 nm 接触+局部接触栅）；输运：Oxford Triton 200 10 mK、9.777 Hz lock-in、2 nA；参数标定：n_M≈5.85×10¹² cm⁻²→θ≈4.54°；单粒子：Wu 连续模型（a=3.52 Å/m*=0.62mₑ/V=11.2 meV/ψ=91°/w=11.3 meV，270000 k 点）；ED：ν=−1/2 自发完全自旋/谷极化假设，门屏蔽库仑（ε=10/d=10 nm），带宽 33 meV/相互作用 ~32 meV。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件 | D1/D2/D3；hBN 10–15 nm；Pt 8 nm；10 mK；9.777 Hz/2 nA | §材料与器件/输运测量 |
+| 连续模型 | a=3.52 Å；m*=0.62mₑ；V=11.2 meV；ψ=91°；w=11.3 meV；270000 k 点 | §单粒子计算 |
+| ED | ν=−1/2；ε=10；d=10 nm；带宽 33 meV/相互作用 ~32 meV | §精确对角化 |
+
+**适用边界**：ED 限有限尺寸（自发极化假设）；连续模型限低能。
+**代表作**：本文（arXiv:2603.16374）
+*方法卡回补 2026-09-28*

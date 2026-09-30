@@ -146,3 +146,13 @@ RT-TDA 在 GPU 加速的量子化学软件包 TeraChem 中实现，其核心是�
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：GPU 加速实时 TDA 电子动力学（Casida A 矩阵实时传播 + 辛分步算符 + TeraChem GPU σ 例程）
+
+**原理**：TDA 下 Casida A 矩阵（Hermitian AX=ωX）视为有效哈密顿量在 CSF 基组实时传播：辛分步算符（SSO，X=q+ip 长期范数守恒）+ TeraChem GPU 加速 σ=AX 例程（库仑/交换积分在 AO 基 GPU 直接算，CUBLAS 线性代数）；外场偶极耦合（δ 脉冲/连续波/TL 高斯/啁啾高斯），偶极矩阵 MO 基构造 O(N²)→Slater-Condon 映射 CSF 基（μ 非零元 O(N⁴)→O(N³)）；光谱：δ 脉冲激发 R(t)=X†(ε)X(ε+t) 傅里叶变换 + 布居投影 Pᵢ=|Xᵢ†X(t)|²。
+
+**适用边界**：页面提取限方法框架（光谱基准与性能在后续）；TDA 限单激发（双激发态缺失）；绝热 f_xc 核近似。
+**代表作**：本文（arXiv:2601.16949）；平台：TeraChem GPU
+*方法卡回补 2026-09-28*

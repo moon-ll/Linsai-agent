@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2209_04928-polarization-shaped-strong-field-control-over-valley-polariz"
 type: "papers"
 created: "2026-09-27T02:56:50Z"
-updated: "2026-09-27T04:57:59Z"
+updated: "2026-09-28T04:58:11Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["固体高次谐波", "莫尔超晶格"]
 source_raw: "2022-2209.04928-polarization-shaped-strong-field-control-over-valley-polariz.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 偏振整形中红外强场对谷极化的定量控制
@@ -93,11 +89,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -119,3 +110,10 @@ digest_level: "fulltext"
 **适用边界**：0.07 V/Å 为真空场幅——样品内实际场强折扣（聚焦几何/表面反射）与 50 µm 厚度非均匀分布未定量；体相平均（50 µm 远超单层极限，单层谷物理被平均）；SH 调制深度具体百分比未报告（'定量控制'证据偏弱）；trefoil 纯度受限（3N 泄漏示椭圆度不完美，对 K/K' 不对称比的定量影响未系统分析）；稳态旋转扫描无时间分辨（谷退相干/PHz 操控的 onset 衰减未测）；双色相对相位/强度比/圆偏纯度敏感需预标定；非共线几何必要（共线泵浦-探测谐波混叠）。
 **代表作**：Tyulnev et al., arXiv:2209.04928；Jiménez-Galán et al. Nat. Photonics 2020（理论基础）；Heinrich et al. Nat. Commun. 2021（表征协议）；Elu et al. Nat. Photonics 15, 277（OPCPA 源）；关联课题 key-transient-quantum-phase-optical-20260726
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[固体高次谐波]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

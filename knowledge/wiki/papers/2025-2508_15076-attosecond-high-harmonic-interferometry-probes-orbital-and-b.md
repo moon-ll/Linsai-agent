@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2508_15076-attosecond-high-harmonic-interferometry-probes-orbital-and-b"
 type: "papers"
 created: "2026-08-29T03:19:09Z"
-updated: "2026-09-26T04:58:58Z"
+updated: "2026-09-28T04:58:59Z"
 tags: []
-related: ["2508.15076", "Berry曲率", "general-attosecond-streaking-20260822", "三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.15076", "Berry曲率", "general-attosecond-streaking-20260822", "三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "相位匹配", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.15076-attosecond-high-harmonic-interferometry-probes-orbital-and-b.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:53Z"
 merged_from: ["wiki/papers/2508.15076.md"]
-
-
 ---
 
 # 阿秒高次谐波干涉术探测氧化镁中轨道与带依赖的偶极相位
@@ -252,6 +248,24 @@ B积分分离方法（通过XUV干涉术同时测量并扣除非线性相位）�
 
 **未来方向：** （1）将阿秒干涉术拓展至非线性晶体、纳米结构、液态等体系，建立更普适的固体HHG相位测量范式；（2）利用偶极相位的强度可调谐性（阿秒级相位调控），发展高空间相干XUV聚焦技术；（3）探索将测量偶极相位作为探针，反演材料电子结构和拓扑性质的逆问题方法。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒 HHG 干涉术探测 MgO 的轨道与带内相位（TWINS 型共光路干涉仪 + 强度诱导条纹移动）
+
+**原理**：Ti:Sa（800 nm/7 mJ/45 fs/1 kHz）+ 双对 α-硼酸钡楔形镜共光路干涉仪（TWINS 型：共光路消除路径变化与相位漂移、无需主动稳定）分裂 NIR 为两相干复制，f=500 mm 聚焦 MgO（100 切 100 µm 双面抛光）产生空间分离双 XUV 源；远场光谱色散×空间发散形成干涉条纹图；改变两焦点相对峰值强度 I₁/I₂ 测单谐波强度诱导条纹移动 → 评估相对偶极相位 Δφ_q=φ(I₁)−φ(I₂)——干涉术探测轨道（interband）与带内（intraband）相位贡献。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光 | 800 nm/7 mJ/45 fs/1 kHz（Astrella） | §实验装置 |
+| 样品 | MgO (100) 切割，100 µm 厚双面抛光 | §数据来源 |
+
+**适用边界**：页面提取限装置方法（Δφ_q 分离轨道/带内贡献的解译在结果）；共光路干涉仪仍依赖楔形镜加工精度；强度比标定误差进入相位。
+**代表作**：本文（arXiv:2508.15076）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -265,6 +279,7 @@ B积分分离方法（通过XUV干涉术同时测量并扣除非线性相位）�
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

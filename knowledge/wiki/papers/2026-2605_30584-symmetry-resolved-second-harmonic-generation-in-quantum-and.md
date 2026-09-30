@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_30584-symmetry-resolved-second-harmonic-generation-in-quantum-and"
 type: "papers"
 created: "2026-09-27T03:27:36Z"
-updated: "2026-09-27T12:17:53Z"
+updated: "2026-09-28T04:59:51Z"
 tags: []
-related: ["general-mos2-20260905", "固体高次谐波"]
+related: ["Symmetry-Resolved Second Harmonic Generation in Quantum and Functional Materials", "general-mos2-20260905", "固体高次谐波", "莫尔超晶格", "贝里联络"]
 source_raw: "2026-2605.30584-symmetry-resolved-second-harmonic-generation-in-quantum-and.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:53Z"
 merged_from: ["wiki/papers/2605.30584.md"]
-
-
 ---
 
 • # 对称分辨二次谐波产生（RA-SHG）在量子与功能材料中的序参量识别——综述深度阅读笔记
@@ -128,6 +124,29 @@ merged_from: ["wiki/papers/2605.30584.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Symmetry-Resolved Second Harmonic Generation in Quantum and Functional Materials]]
 - [[general-mos2-20260905]]
 - [[固体高次谐波]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：旋转各向异性 SHG（RA-SHG）对称分辨序参量识别框架（测量几何 + 张量推导 + Landau 耦合，综述方法学）
+
+**原理**：把实验 RA-SHG 角依赖图样翻译为非线性极化率张量对称允许分量、再反推晶体/磁点群与序参量的完整推理链：① 正入射几何（parallel/cross 通道）只及面内 6 个独立 ED 张量元、含 z 下标元必须走斜入射 SS/SP/PS/PP 四通道（P 偏振混合面内/面外）；② 张量推导两条路线——Neumann 原理对点群全部对称操作解 χ' = χ 线性约束（轴张量多 |R| 因子，使 MD 型 SHG 在反演/镜面下存活），或 Landau 自由能展开要求 P_i E_j E_k 耦合项含恒等表示 A₁（χ 分量 ∝ 序参量 φ）；③ 扫描 SHG 显微（分辨率 ≈ 0.61λ/NA）与宽场成像（反演相关畴因 180° 相移场在畴壁相消出暗衬度——相位敏感读出极序符号）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 点群层级 | 32 个晶体点群中 21 个无反演可支持 ED SHG；其中 20 个压电点群；其中 10 个允许自发极化 | 主要发现与核心结论 |
+| 正入射独立张量元 | χ_xxx、χ_xyy、χ_xxy、χ_yxx、χ_yyy、χ_yxy 共 6 个（后两下标本征置换对称约化） | 研究方法·方法卡 1 |
+| 4mm 点群推导示例 | 极张量非零元 χ_xxz/χ_xzx/χ_zxx/χ_zzz；轴张量非零元 χ_xyz=χ_xzy、χ_yxz=−χ_xyz、χ_zxy=χ_zyx=−χ_xzy | 研究方法·方法卡 5 |
+| Landau 耦合示例 | 4mm→mm2 相变 B₂ 序参量：χ_xyz=χ_xzy ∝ φ、χ_yxz=χ_yzx ∝ φ、χ_zxy=χ_zyx ∝ φ（SHG 分量正比于序参量） | 研究方法·方法卡 6 |
+| 分辨率标度 | 扫描 SHG 横向分辨率 ≈ 0.61×λ/NA（低 NA 为微米至数十微米级，高 NA 逼近衍射极限） | 研究方法·方法卡 3 |
+
+**适用边界**：图样→点群指认不唯一（测得角依赖仅为全张量在特定几何下的投影），需多通道/变入射角/能量依赖/相位敏感交叉消歧；所见全文在 §2.1.1 截断，第 2–5 章应用案例未读；斜入射时'只旋偏振 ≠ 旋样品方位角'（散射平面须随晶体轴转动）；Landau 展开只约束形式不给出系数；MD/EQ 贡献实验上不可区分、表面/体信号分离是方法学缺口；装置级激光参数原文未给出、不虚构。
+**代表作**：Guo, Roh & Ahn（Johns Hopkins/日内瓦大学/Argonne，2026）RA-SHG 综述。框架可整体平移至固体 HHG 的对称性分辨谱学（RA-HHG 反推瞬态对称破缺）——本组可立异的方法论空隙。
+*方法卡回补 2026-09-28*

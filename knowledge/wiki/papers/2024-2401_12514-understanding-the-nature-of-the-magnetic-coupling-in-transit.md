@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2401_12514-understanding-the-nature-of-the-magnetic-coupling-in-transit"
 type: "papers"
 created: "2026-09-26T23:09:11Z"
-updated: "2026-09-27T04:58:03Z"
+updated: "2026-09-28T04:58:16Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2024-2401.12514-understanding-the-nature-of-the-magnetic-coupling-in-transit.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 过渡金属掺杂 Bi₂Se₃ 中磁交换耦合机制的理论再审视（DFT+MFT）
@@ -123,9 +119,29 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - ⚠ 注意：提供文本在 Mn 掺杂体系交换机制分量分析处截断，Mn/Fe 最终机制归属、浓度依赖讨论（50% 掺杂）与结论章节未覆盖；上文相应处已如实标注，未虚构。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TM 掺杂 Bi₂Se₃ 磁耦合机制的两阶段第一性原理（VASP 结构优化 + RSPt 电子结构/交换）
+
+**原理**：阶段一 VASP：PAW，LDA/GGA-PBE + Grimme DFT-D2 vdW 修正 + SOC，方法学扫描确定 PBE+vdW(D2)+SOC 最优（pristine Bi₂Se₃ a=4.135 Å、c=28.713 Å vs 实验 4.135–4.143/28.615–28.636 Å）；掺杂体系 GGA-PBE+vdW(D2) 优化结构（SOC/U 留到阶段二省算力）；阶段二 RSPt：全电子，纳入 SOC 与旋转不变 DFT+U（U=4.0 eV、J=0.9 eV）算交换相互作用与磁耦合机制；掺杂模型：TM 只掺单一 QL 第一层 Bi 层，100%/50% 平面浓度，超胞法（非 CPA）真实处理局域畸变。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构优化 | VASP PAW；PBE+vdW(D2)；截断 700 eV；力 <10⁻³ eV/Å；k 网格原胞 18×18×18 / 3FU 16×16×6 | §II.A |
+| 电子结构 | RSPt；U=4.0 eV、J=0.9 eV（Liechtenstein 旋转不变）；SOC 必需（Bi 重元素） | §II.A |
+| 掺杂模型 | TM 掺单一 QL 第一层 Bi 层；100% 与 50% 平面浓度；超胞法 | §掺杂模型 |
+
+**适用边界**：LDA 配 D2 参数给出错误结果（vdW 修正不可混用）；U 使 Cr-Se 键增大 ~0.03 Å（局域畸变依赖 U 取值）；超胞有限尺寸限制磁耦合长程部分。
+**代表作**：本文（arXiv:2401.12514）；工具链：VASP + RSPt
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

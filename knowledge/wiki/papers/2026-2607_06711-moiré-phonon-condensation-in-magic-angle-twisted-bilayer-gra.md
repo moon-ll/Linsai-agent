@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2607_06711-moiré-phonon-condensation-in-magic-angle-twisted-bilayer-gra"
 type: "papers"
 created: "2026-09-26T10:56:58Z"
-updated: "2026-09-26T10:57:18Z"
+updated: "2026-09-28T05:00:03Z"
 tags: []
-related: ["强场超快"]
+related: ["强关联体系", "强场超快"]
 source_raw: "2026-2607.06711-moiré-phonon-condensation-in-magic-angle-twisted-bilayer-gra.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -65,5 +63,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强关联体系]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

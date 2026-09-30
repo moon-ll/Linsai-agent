@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2509_11747-generic-continuum-model-formalism-for-moiré-superlattice-sys"
 type: "papers"
 created: "2026-09-25T20:28:34Z"
-updated: "2026-09-27T04:58:25Z"
+updated: "2026-09-28T04:59:03Z"
 tags: []
-related: ["Generic continuum model formalism for moiré superlattice systems", "dmft", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Generic continuum model formalism for moiré superlattice systems", "dmft", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2509.11747-generic-continuum-model-formalism-for-moiré-superlattice-sys.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:51Z"
 merged_from: ["wiki/papers/2509.11747.md"]
-
-
 ---
 
 • # 通用 moiré 超晶格连续模型形式化方法（Generic continuum model formalism for moiré superlattice systems）
@@ -179,6 +175,23 @@ Subject: developing a universal continuum model formalism for moiré superlattic
 
 **(6) 未明确讨论的开放问题**：模型对**强外场下的瞬态响应**（Floquet 工程、光致相变）的适用性；层间扭转角之外其他调控自由度（电场、应力、化学掺杂）的耦合；与机器学习势函数（MLFF）自身的精度天花板之间的相互依赖。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：莫尔超晶格的通用连续模型形式论（动量+应变场双幂级数展开 + W̃₀/W̃₁/W̃₂ 导出量）
+
+**原理**：通用连续模型形式论：基函数取单层 VBM/CBM 附近 Bloch 波函数，哈密顿量按谷分块 2×2（对角=T⁽ˡ⁾+V⁽ˡ⁾，非对角=层间 W）；核心展开——每一项 F∈{T,V,W} 同时对动量 k 与应变场 {u±,h±} 做幂级数展开（非局域势用 Chebyshev 多项式）；应变修正三部分：动能修正（应变张量致跃迁幅度变化）、层内莫尔势修正（面内位移傅里叶展开+层间距线性系数 V_G⁽ˡ⁾,¹）、层间莫尔势修正（实空间跃迁二维傅里叶变换导出 W̃₀[eV]/W̃₁[eV/Å]/W̃₂[eV/Å²] 三导出量，仅依赖微观跃迁 t 与平均层间距 d₀，双重角色：既描述起伏修正也描述 d₀ 变化）；对称操作在味空间的矩阵 O_g 约束展开系数。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 导出量 | W̃₀（eV）；W̃₁（eV/Å）；W̃₂（eV/Å²）——仅依赖微观跃迁 t 与 d₀ | §层间 moiré 势修正 |
+
+**适用边界**：形式论框架（具体材料数值需代入微观参数）；忽略子格指标的位移分解；非局域势 Chebyshev 截断阶选择。
+**代表作**：本文（arXiv:2509.11747）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -186,4 +199,6 @@ Subject: developing a universal continuum model formalism for moiré superlattic
 - [[dmft]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

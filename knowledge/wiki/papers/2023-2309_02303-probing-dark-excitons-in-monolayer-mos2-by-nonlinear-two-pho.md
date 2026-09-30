@@ -1,23 +1,19 @@
 ---
-
-
 title: "2023-2309_02303-probing-dark-excitons-in-monolayer-mos2-by-nonlinear-two-pho"
 type: "papers"
 created: "2026-09-27T02:52:01Z"
-updated: "2026-09-27T12:17:45Z"
+updated: "2026-09-28T04:58:14Z"
 tags: []
-related: ["general-mos2-20260905", "交变磁体", "强场超快"]
+related: ["Probing Dark Excitons in Monolayer MoS2 by NonLinear Two-Photon Spectroscopy", "general-mos2-20260905", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2023-2309.02303-probing-dark-excitons-in-monolayer-mos2-by-nonlinear-two-pho.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:45Z"
 merged_from: ["wiki/papers/2309.02303.md"]
-
-
 ---
 
 • # 通过非线性双光子光谱探测单层 MoS₂ 中的暗激子（Qian et al., arXiv:2309.02303）
@@ -167,13 +163,6 @@ merged_from: ["wiki/papers/2309.02303.md"]
 - arXiv:2309.02303v2 [cond-mat.mes-hall] 21 Aug 2024 — https://arxiv.org/abs/2309.02303
 - 全文 HTML — https://arxiv.org/html/2309.02303v2
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-mos2-20260905]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -193,3 +182,13 @@ merged_from: ["wiki/papers/2309.02303.md"]
 **适用边界**：D 的精确归属（intervalley vs intravalley）未定论（文献无共识，需偏振分辨/磁场/超快泵浦-探测定论）；反交叉耦合强度未做类真空拉比分裂定量提取（仅等强点分裂 13 meV）；暗激子相干时间/寿命未测；室温热声子暗亮混合使 SHG 呈单峰增强（低温 8 K 是观察前提——任何高于 25 meV 的热/功率展宽湮没反交叉）；腔声子解释未直接测声子带结构或耦合常数；SHG 强度由振子强度决定（不能移植 PL 相对强度指认）；strain/doping/磁场/扭转角参数扫描未做。
 **代表作**：Qian, Villafañe, Finley 等（TUM WSI/MCQST）arXiv:2309.02303；同组 PRL 128, 237403 (2022)/PRL 130, 126901 (2023)（纳米梁腔前作）；Qiu et al. PRL 115, 176801（GW-BSE 理论）；关联课题 general-mos2-20260905
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Probing Dark Excitons in Monolayer MoS2 by NonLinear Two-Photon Spectroscopy]]
+- [[general-mos2-20260905]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

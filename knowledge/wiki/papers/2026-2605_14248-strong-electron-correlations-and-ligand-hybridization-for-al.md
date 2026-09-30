@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_14248-strong-electron-correlations-and-ligand-hybridization-for-al"
 type: "papers"
 created: "2026-08-29T07:58:23Z"
-updated: "2026-09-26T04:59:55Z"
+updated: "2026-09-28T04:59:46Z"
 tags: []
-related: ["arpes", "dmft", "交变磁体", "强场超快"]
+related: ["arpes", "dmft", "交变磁体", "强场超快", "量子度规"]
 source_raw: "2026-2605.14248-strong-electron-correlations-and-ligand-hybridization-for-al.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交变磁性的电子起源：强关联与配体杂化的双重前提
@@ -68,4 +64,23 @@ digest_level: "fulltext"
 - [[dmft]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体强关联与配体杂化的三方法联测（FGW+EDMFT + LQSGW+DMFT + DFT+DMFT/+U：MnF₂/MnTe/RuO₂）
+
+**原理**：三方法互补：① FGW+EDMFT（全自洽 GW+扩展 DMFT，CTQMC+最大熵，T=1000 K，参数自由）；② LQSGW+DMFT（简化，仅算 U；cRPA 在 MnF₂ 出非物理 3d 占据 6）；③ DFT+DMFT/+U（COMSUITE+VASP；Slater 积分逐材料给出）；诊断：自旋分辨谱函数/局域自旋磁化率/轨道投影 DOS/杂化函数/波函数等密度面。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MnF₂ Slater | F⁰=2.9 eV；F⁴=7.7 eV？→原文 F²=7.7 eV/F⁴=6.2 eV；另 F⁰=4.4 eV | §研究方法 |
+| RuO₂ Slater | F⁰=1.7 eV；F²=3.5 eV；F⁴=2.9 eV | §研究方法 |
+| VASP | PBE；520 eV；力 0.03 eV/Å；MnTe 6×6×4；MnF₂/RuO₂ 5×5×8 | §研究方法 |
+
+**适用边界**：页面提取限方法节（谱函数/磁有序结果在正文）；LQSGW+DMFT cRPA 在 MnF₂ 非物理。
+**代表作**：本文（arXiv:2605.14248）；工具链：FGW+EDMFT(CTQMC) + LQSGW+DMFT + COMSUITE + VASP
+*方法卡回补 2026-09-28*

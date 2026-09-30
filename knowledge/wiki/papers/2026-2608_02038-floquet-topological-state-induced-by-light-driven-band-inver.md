@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_02038-floquet-topological-state-induced-by-light-driven-band-inver"
 type: "papers"
 created: "2026-09-25T18:38:20Z"
-updated: "2026-09-27T04:58:48Z"
+updated: "2026-09-28T05:00:11Z"
 tags: []
-related: ["Floquet topological state induced by light-driven band inversion in SnTe", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快"]
+related: ["Floquet topological state induced by light-driven band inversion in SnTe", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2608.02038-floquet-topological-state-induced-by-light-driven-band-inver.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2608.02038.md"]
-
-
 ---
 
 • # 量子 Gibbs 采样器收敛监控准则：基于弱测量记录的零成本停止规则
@@ -164,4 +160,23 @@ I have the paper's abstract and metadata. Note: this paper is about quantum Gibb
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子 Gibbs 采样器的零成本收敛监控（准频率反射对称指纹 + batch-means 置信椭球停止规则）
+
+**原理**：算法化 Lindbladian 量子 Gibbs 采样器（Chen et al. 与 qubit-efficient 变体）的耗散线路天然产生弱测量数据（ancilla 记录跃迁算符指标与准频率 ω）——保留准频率记录作为监控观测量：平衡态下准频率密度关于 C = −βσ_E²/2 对称（Proposition 1，Metropolis/Gaussian 速率族满足反射恒等式 γ(C−u) = e^{βu}γ(C+u)，对称中心先验可知、Hamiltonian 无关）；停止规则监控二元统计量 Y = (ω, (ω−C)³)（位置 + 首个非平凡奇中心矩），batch-means 估计长程协方差构造 95% 置信椭球，落入以 θ* = (C,0) 为中心的容差椭球即停止——零额外电路开销。Theorem 1：Gaussian 滤波 + 均匀先验下 span{Π_ε} = span{Q_ω}，能量分布与准频率分布经核 G/G⁺ 双向可恢复。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 采样器设置 | Gaussian 滤波窗 f(t) = e^(−σ_E²t²/2)·√(σ_E√(2/π))；速率 Metropolis 型或 Gaussian 型（KMS 型细致平衡）；基准模型：周期/全连接横场 Ising，J = 1、h = 0.5；σ_E = 1（C = −β/2） | 研究方法·体系与对象 / 数值基准 |
+| 数值协议 | 基准网格 n ∈ {3,5,7}、β ∈ {0.5,1.0,1.5}；纯态轨迹法、每条独立 Haar 随机初态、δ = 10⁻²；每 10³ 步评估规则、需 ≥50 新接受跃迁；N_runs = 100、95% Student-t 区间；容差 I 族 P_Λ = 2.0×10⁻²、FC 族 1.3×10⁻²（族内不随 n、β 变化） | 研究方法·数值基准 / 容差标定 |
+| 验证结果 | 18 个情形全部 D_Λ,c(t) 与能量误差 ε_E,c(t) 近似单调共同衰减；在线规则复现离线能量弛豫时间 O_c 的逆温依赖（每族仅一个标定常数 a_m）；t_max 例：全连接 β=1.5 时 2.79/8.97/19.5（n=3/5/7）；随机成本对 n 依赖弱于确定性参考时间（有限样本精度要求主导，未确证） | 主要发现与核心结论 |
+
+**适用边界**：不适用于 Ding et al. 的 KMS-sampler 设置；仅认证所选容差下的监控平衡约束，非全局混合或所有观测量收敛的有限时间证书；尺寸标度空白（止于 n ≤ 7）；Theorem 1 依赖 Gaussian 滤波 + 幺正 1-design 均匀先验（非均匀局域跃迁族未解）；归一化分布下的重构理论缺失；高 β 临界慢化未压力测试。与本页 frontmatter 标题（'Floquet topological state induced by light-driven band inversion in SnTe'）不一致——实际内容为量子 Gibbs 采样器收敛监控（quant-ph），元数据疑似管线抓取错位，以实际全文为准。
+**代表作**：arXiv:2608.02038（2026-08-03）。方法论借鉴：'平衡对称性 = 收敛指纹 + 零额外测量'的设计原则与强场实验判断泵浦瞬态态是否弛豫回平衡的逻辑同构——'用制备过程自带数据诊断收敛'可用于 Floquet 工程非平衡制备验证；属背景支撑级文献。
+*方法卡回补 2026-09-28*

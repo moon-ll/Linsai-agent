@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_00712-ferroelectricity-driven-altermagnetism-in-two-dimensional-va"
 type: "papers"
 created: "2026-08-29T02:47:29Z"
-updated: "2026-09-26T04:59:08Z"
+updated: "2026-09-28T04:59:09Z"
 tags: []
-related: ["2511.00712", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
+related: ["2511.00712", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "莫尔超晶格"]
 source_raw: "2025-2511.00712-ferroelectricity-driven-altermagnetism-in-two-dimensional-va.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:04Z"
 merged_from: ["wiki/papers/2511.00712.md"]
-
-
 ---
 
 • # Ferroelectricity-driven altermagnetism in two-dimensional van der Waals multiferroics
@@ -153,14 +149,6 @@ merged_from: ["wiki/papers/2511.00712.md"]
 
 **与本课题（general-berry-mnps3-rashba）的关联**：本文是 MPX₃ 家族中 FeCuP₂S₆（异价替代型）的 AM 对称性设计研究，与 MnPS₃ 基 Rashba/交变磁路线互补——它证明“非点式对称操作连接磁性子晶格”是 MPX₃ 体系中实现 AM 的关键判据，且滑移铁电提供了不翻转 Néel 矢量的电控开关；其 Berry 曲率/AHE 探测思路（ Berry curvature 不完全抵消 → σ_xy 滑移可逆反转）可直接迁移到 MnPS₃ 体系的序参量读出设计中。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.00712]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -184,3 +172,14 @@ merged_from: ["wiki/papers/2511.00712.md"]
 **适用边界**：纯第一性预言，ML/BL FeCuP₂S₆ 合成/滑移操控/AHE 测量未实现；PBE+U 的 U 值影响带隙与劈裂量级；SOC 置于弱极限（非相对论 SSG 框架），SOC 对 MSG 修正仅定性；σ_xy 在费米能严格为零，输运探测需 gating/掺杂或用光学位移电流；有限温度稳定性与 Néel 温度未评估。
 **代表作**：Šmejkal et al.（交变磁概念）；Duan et al. PRL 134, 106801 (2025)（反铁电交变磁体）；Li & Wu（滑移铁电）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.00712]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[位移电流]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

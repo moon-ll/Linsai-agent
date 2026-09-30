@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2404_02985-r-matrix-with-time-dependence-calculations-for-three-sideban"
 type: "papers"
 created: "2026-09-26T22:11:29Z"
-updated: "2026-09-27T04:58:04Z"
+updated: "2026-09-28T04:58:19Z"
 tags: []
-related: ["R-matrix with time-dependence calculations for three-sideband RABBITT in helium", "RABBITT", "general-mos2-20260905"]
+related: ["R-matrix with time-dependence calculations for three-sideband RABBITT in helium", "RABBITT", "general-mos2-20260905", "阿秒延迟测量"]
 source_raw: "2024-2404.02985-r-matrix-with-time-dependence-calculations-for-three-sideban.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:44Z"
 merged_from: ["wiki/papers/2404.02985.md"]
-
-
 ---
 
 • # RMT 计算三边带 RABBITT：氦中三边带相位提取的理论收敛性检验
@@ -153,10 +149,30 @@ RABBITT（Reconstruction of Attosecond Beating By Interference of Two-photon Tra
 
 **文件位置**：完整原文已保存至 `/Users/ll/.hermes/profiles/researcher/cache/web/arxiv.org-bd884d6701.md`
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：R-matrix with time dependence（RMT）氦侧带阿秒延迟非微扰计算（close-coupling 态数收敛）
+
+**原理**：R-matrix 方法在含时外场下传播 He 初态 (1s²)¹S 波函数：R 盒内基展开、盒外散射边界条件，把光电离转化为含时碰撞问题，非微扰处理 IR+XUV 多光子（天然含束缚-连续/连续-连续耦合）；close-coupling 态数分层收敛检验（1st/3st/6st/10st，n=4 赝轨道短程化 exp(−1.27r) 压计算量），基态能量随态数收敛（−2.873→−2.894 a.u. vs 实验 −2.9035），用于三个侧带（H8-H19 梳）光电离延迟的基准计算。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 光场 | IR 1030 nm；XUV=515 nm 起奇次谐波梳 H7–H19，峰值恒定 10⁹ W/cm²；IR 峰值扫描 5/7/12×10¹¹ W/cm²（主结果 7×10¹¹） | Sec. II |
+| 态数模型 | 1st（仅 He⁺(1s)）→3st（+n=2）→6st（+n=3）→10st（+n=4 赝态）；n=4 赝轨道 exp(−1.27r) | Sec. II |
+| 基态能量 (a.u.) | −2.873（1st）/ −2.885（3st）/ −2.887（6st）/ −2.894（10st）；实验 −2.9035（NIST ASD 5.10） | Fig.1 |
+
+**适用边界**：赝轨道短程化影响 n=4 通道精度（作者核实基态能量影响可忽略）；盒半径与基规模限制高能连续态；计算成本随态数急剧增长。
+**代表作**：本文（arXiv:2404.02985）；方法体系：UKRMol/RMT
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[R-matrix with time-dependence calculations for three-sideband RABBITT in helium]]
 - [[RABBITT]]
 - [[general-mos2-20260905]]
+- [[阿秒延迟测量]]
 <!-- /linsai-wikilinks -->

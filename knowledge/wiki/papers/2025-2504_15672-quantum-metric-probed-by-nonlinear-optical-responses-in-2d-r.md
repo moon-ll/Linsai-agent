@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2504_15672-quantum-metric-probed-by-nonlinear-optical-responses-in-2d-r"
 type: "papers"
 created: "2026-08-29T05:16:31Z"
-updated: "2026-09-26T04:58:42Z"
+updated: "2026-09-28T04:58:46Z"
 tags: []
-related: ["2504.15672", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "相位匹配"]
+related: ["2504.15672", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "相位匹配", "莫尔超晶格"]
 source_raw: "2025-2504.15672-quantum-metric-probed-by-nonlinear-optical-responses-in-2d-r.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:34Z"
 merged_from: ["wiki/papers/2504.15672.md"]
-
-
 ---
 
 • # Comparative Analysis of Evolutionary Algorithms for Energy-Aware Production Scheduling
@@ -172,4 +168,5 @@ merged_from: ["wiki/papers/2504.15672.md"]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

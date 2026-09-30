@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2501_03061-large-scale-finite-temperature-real-time-time-dependent-dens"
 type: "papers"
 created: "2026-08-29T07:33:05Z"
-updated: "2026-09-26T04:58:32Z"
+updated: "2026-09-28T04:58:37Z"
 tags: []
-related: ["2501.03061", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
+related: ["2501.03061", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强关联体系", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2501.03061-large-scale-finite-temperature-real-time-time-dependent-dens.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:23Z"
 merged_from: ["wiki/papers/2501.03061.md"]
-
-
 ---
 
 • # Large Scale Finite-Temperature Real-time Time Dependent Density Functional Theory Calculation with Hybrid Functional on ARM and GPU Systems
@@ -95,11 +91,34 @@ arXiv ID 2501.03061 的检索结果与课题 "general-moire-strong-field-probe-2
 
 如果你手头有正确匹配的论文 ID，或者需要我针对"莫尔超晶格强场探测"方向重新检索最新论文，请告知。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：大规模有限温实时 TDDFT 的 PT-IM 方法与 HPC 优化（PWDFT + ACE + Fugaku/A100）
+
+**原理**：自研平面波程序 PWDFT 实现 PT-IM（parallel transport-implicit midpoint）混合泛函实时演化；三大优化：① occupation 矩阵对角化（σ=QDQ* 把密度矩阵写成 P=Σφdφ*）使 Fock 交换 FFT 从 O(N³)→O(N²)、总复杂度 O(N⁴)→O(N³)；② ACE（Adaptively Compressed Exchange）双层 SCF 把每步 25 次交换算子计算降到 ~5×13 结构（降 80%）；③ 系统层：环形点对点通信替代 MPI_Bcast、异步非阻塞重叠、MPI SHM 共享 σ/Φ*Φ（内存降至 1/p）。测试：硅超胞 48–3072 原子（HSE06/SG15，T=8000 K，380 nm 激光 30 fs，步长 50 as），Fugaku（ARM/A64FX）与 A100 GPU 集群双平台。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | SG15 ONCV + HSE06；截断 10 Hartree；T=8000 K；380 nm 激光、30 fs；PT-IM 步长 50 as；收敛 1.0×10⁻⁶；Anderson 维 20 | §方法 |
+| ACE 收益 | 每时间步 Fock 交换 25 次 → 外层 ~5×内层 13 次（降 80%） | §算法优化 |
+| 体系规模 | 48 → 3072 Si 原子（1×1×3 到 6×8×8 单胞；a=5.43 Å，8 原子/胞） | §方法 |
+
+**适用边界**：TDDFT ALDA/混合泛函限绝热近似；有限温 8000 K 设定针对特定场景（室温体系需重校）；GPU 实现的 batch 策略与硬件耦合（移植性受限）。
+**代表作**：本文（arXiv:2501.03061）；平台：Fugaku（A64FX）+ A100 集群（Kunpeng-920）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2501.03061]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

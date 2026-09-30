@@ -1,24 +1,18 @@
 ---
-
-
 title: "KV2Se2O：金属性室温 d 波交替磁体的发现（论文精读）"
 type: "papers"
 created: "2026-08-28T10:35:12Z"
-updated: "2026-09-26T04:58:16Z"
+updated: "2026-09-28T04:58:25Z"
 tags: ["交替磁体", "d波对称性", "室温磁性", "金属性磁体", "V基氧化物"]
-related: ["2408.00320", "Berry曲率", "Berry曲率效应", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交替磁体序参量", "强场泵浦-探测", "强场超快", "时间分辨磁光克尔"]
+related: ["2408.00320", "Berry曲率", "Berry曲率效应", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交替磁体序参量", "强关联体系", "强场泵浦-探测", "强场超快", "时间分辨磁光克尔", "电荷密度波"]
 source_raw: "2024-2408.00320-discovery-of-a-metallic-room-temperature-d-wave-altermagnet.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:08Z"
 merged_from: ["wiki/papers/2408.00320.md"]
-
-
 ---
 
 # KV2Se2O：金属性室温 d 波交替磁体的发现（论文精读）
@@ -162,6 +156,17 @@ merged_from: ["wiki/papers/2408.00320.md"]
 
 来源：arXiv:2408.00320 (2024年8月1日)，全文25页，DOI未标注，期刊状态待查。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：KV₂Se₂O 金属室温 d 波交变磁体的发现表征链（NMR + 中子衍射 + SARPES + ARPES SDW）
+
+**原理**：多维度互补证据链确定 KV₂Se₂O 磁结构与电子结构：磁化率（H∥c 与 H∥ab）+ NMR（H∥c 下 200 K 劈裂为两套峰 → 自旋沿 c 轴且最近邻 V 自旋相反）+ 中子衍射（磁单胞=晶体单胞，排除传统反铁磁）确定交变磁基态；DFT 计算能带与 ARPES 高度吻合；SARPES 多布里渊区动量切割线验证自旋极化方向随动量符号反转（d 波自旋织构）；100 K 以下 ARPES 观察能带折叠与新带隙打开，结合 NMR 确定 SDW 相磁结构（交变磁性保持）。
+
+**适用边界**：页面方法节为概括性叙述（未含具体束线/样品生长参数数值）；SDW 相磁结构由 ARPES+NMR 间接联合推定。
+**代表作**：本文（arXiv:2408.00320）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -174,7 +179,9 @@ merged_from: ["wiki/papers/2408.00320.md"]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[交替磁体序参量]]
+- [[强关联体系]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
 - [[时间分辨磁光克尔]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->

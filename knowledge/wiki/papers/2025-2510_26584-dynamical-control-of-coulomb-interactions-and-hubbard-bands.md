@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2510_26584-dynamical-control-of-coulomb-interactions-and-hubbard-bands"
 type: "papers"
 created: "2026-09-26T15:13:40Z"
-updated: "2026-09-27T04:58:28Z"
+updated: "2026-09-28T04:59:09Z"
 tags: []
-related: ["Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "pump-probe"]
+related: ["Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "pump-probe", "电荷密度波", "莫尔超晶格"]
 source_raw: "2025-2510.26584-dynamical-control-of-coulomb-interactions-and-hubbard-bands.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.55776/V988"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:52Z"
 merged_from: ["wiki/papers/2510.26584.md"]
-
-
-
 ---
 
 • # Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2
@@ -155,4 +149,23 @@ I have the full paper. Now I'll compile the structured research notes covering a
 - [[dmft]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：库仑相互作用与 Hubbard 带的动力学控制（DFT+cRPA+DMFT 冻结声子级联，1T-TaS₂ SoD CDW）
+
+**原理**：多层级联：DFT(PBE) → Wannier 投影 → cRPA（projector 实现，1024 能带/8×8×1 收敛）→ DMFT（CT-Hyb，β=1200 eV⁻¹，FLL 双计数 E_DC=U_a/2）+ 最大熵解析延拓（ana_cont）；冻结声子方案：对 SoD CDW 相干振幅模（2.4 THz 呼吸模，周期 ~0.4 ps）做 frozen-phonon，振幅 a=(d−d_eq)/d_eq 扫 −4%~+3%，电子结构绝热跟随（针对 100 fs–1 ps 已热化时标，不含电声/声声相互作用）；对接 THz 光波驱动 STM 构型与 tr-ARPES 可观测预言——动力学控制库仑相互作用与 Hubbard 带。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 级联工具 | VASP(PBE)+wannier90+cRPA+DMFT(CT-Hyb, w2dynamics)+ana_cont | §理论框架组合 |
+| 计算细节 | 1024 能带、8×8×1 k 点；β=1200 eV⁻¹；FLL 双计数 E_DC=U_a/2；DFT 带结构扫 a=−1%~+2%、U/谱函数扫 a=−4%~+3% | §计算细节/参数扫描 |
+
+**适用边界**：冻结声子不含电声/声声相互作用（限绝热时标）；电子-离子解耦假设；页面提取限方法节（U(a)/谱函数结果在正文）。
+**代表作**：本文（arXiv:2510.26584）；工具链：VASP+wannier90+cRPA+DMFT(w2dynamics)+ana_cont
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2501_10575-vectorial-engineering-of-second-harmonic-generation-in-silic"
 type: "papers"
 created: "2026-09-26T20:59:51Z"
-updated: "2026-09-27T04:58:15Z"
+updated: "2026-09-28T04:58:38Z"
 tags: []
-related: ["Vectorial engineering of second-harmonic generation in silicon-based waveguides integrated with 2D materials", "general-mos2-20260905", "相位匹配"]
+related: ["Vectorial engineering of second-harmonic generation in silicon-based waveguides integrated with 2D materials", "general-mos2-20260905", "相位匹配", "莫尔超晶格"]
 source_raw: "2025-2501.10575-vectorial-engineering-of-second-harmonic-generation-in-silic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:47Z"
 merged_from: ["wiki/papers/2501.10575.md"]
-
-
 ---
 
 • # Vectorial engineering of second-harmonic generation in silicon-based waveguides integrated with 2D materials：矢量-张量全场建模指导 MoS₂/SiN 波导二次谐波产生的增强设计
@@ -123,10 +119,29 @@ I now have comprehensive information to write the structured notes. Let me note 
 4) 高阶非线性拓展：作者已声明该矢量-张量框架可推广至 χ^(3) THG 与四波混频，但本文未给出具体 THG 模对或 FWM 模对实验数据；后续工作可结合中红外强场（如课题相关的 HHG 泵浦）研究 TMD 在波导中的非微扰高次谐波响应，但需注意作者明确忽略了 MoS₂ 的色散与传输损耗——在 HHG（强场、宽谱）条件下这些近似可能不再成立。
 5) 与课题强场 HHG 的关联度：本文是微扰 χ^(2) 范畴的 SHG 工作，与强场非微扰 HHG（perturbative vs nonperturbative regime）属不同物理范畴；但其矢量-张量耦合思路、模场设计、对层数/晶体取向的敏感性可借鉴至固体 HHG 中的偶次谐波选择规则与偏振各向异性分析中——尤其是偶次谐波对2H 相 D₃ₕ 点群对称性的响应（Peterka 等 MoS₂ HHG 工作也使用类似对称性约束）。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：硅基 MoS₂ 波导 SHG 的矢量-张量模间耦合工程（重叠因子 Ω 的 3θ 对称 + COMSOL 16 模式求和）
+
+**原理**：SHG 效率 η=γ²L²·sinc²(ΔβL/2)，γ=(ω_S ε₀χ⁽²⁾/4)∫Ω da——重叠因子 Ω 显式含 MoS₂ 扶手椅方向与波导轴夹角 θ 的三重对称结构（cos3θ/sin3θ 组合的六类场乘积项）；关键论证：MoS₂ 的 χ⁽²⁾ 不耦合面外 y 分量，但 TM 模式 e_z 分量与 TE 主分量 e_x 在重叠积分中权重相同 → TM→TM 与 TE→TM/TM→TE 交叉过程必须保留全部矢量分量（标量模型的遗漏）；COMSOL 模式分析（1550 nm 泵浦/775 nm 信号全分量），投影到共享截面做重叠积分、计入前 16 个信号模式，χ⁽²⁾=2.0×10⁻²⁰ m²/V；场乘积归属规律：主导项 ∝cos3θ 时最大效率在 θ=m·60°，反对称乘积（如 TM₀→TM₂ 虚部）贡献为零。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 非线性系数 | χ⁽²⁾ = 2.0×10⁻²⁰ m²/V | §计算设置 |
+| 模拟 | COMSOL 模式分析；1550 nm 泵浦/775 nm 信号；前 16 个信号模式 | §计算设置 |
+
+**适用边界**：忽略单层 MoS₂ 色散修正与传播损耗；D₃h 对称限定（其它材料需换 χ⁽²⁾ 张量分量）；扩展到 χ⁽³⁽（THG/FWM）前提是按真实对称性取张量不退化为标量。
+**代表作**：本文（arXiv:2501.10575，220× free-space 增强）；模型基线 [23]：MoSe₂ 硅波导 280×
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Vectorial engineering of second-harmonic generation in silicon-based waveguides integrated with 2D materials]]
 - [[general-mos2-20260905]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

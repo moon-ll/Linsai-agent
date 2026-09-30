@@ -1,18 +1,17 @@
 ---
-
-
 title: "2024-2410_04978-correlation-driven-charge-migration-triggered-by-infrared-mu"
 type: "papers"
 created: "2026-09-27T03:45:37Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:29Z"
+tags: []
+related: ["2410.04978", "自由电子激光"]
 source_raw: "2024-2410.04978-correlation-driven-charge-migration-triggered-by-infrared-mu.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 关联驱动的电荷迁移：红外多光子电离选择性触发方案与 RT-TDDFT 描述能力验证
@@ -92,8 +91,27 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：红外多光子触发的关联驱动电荷迁移 RT-TDDFT（吸收边界显式电离 + ADC(3) 基准对比）
+
+**原理**：实空间 RT-TDDFT（octopus）显式演化含时 KS 方程：球边界 2 Å 吸收势显式处理电离（区别于突发电离近似），空穴密度（中性基态与含时阳离子密度差）空间振荡刻画电荷迁移；PBE + 平均密度 SIE 修正（改善电离势）；与 ADC(3) 高水平基准对比（丙炔酸等四分子）验证 RT-TDDFT 对空穴混合结构的描述；方法卡 2：强场 IR 触发 + 取向平均方案实现关联驱动（非裸价激发）的电荷迁移。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模拟网格 | 球形半径 12 Å；网格间距 0.18 Å；时间步长 1.3 as；吸收边界厚 2 Å | §计算设置 |
+| 泛函/SIE | PBE + 平均密度自相互作用修正（Legrand/Suraud/Reinhard 2002；Klüpfel PRA 88, 052501） | §计算设置 |
+
+**适用边界**：单行列式 TDDFT 对卫星态动力学会出现非物理行为（空穴混合为单激发求和则处理得当——本文核心论点）；Koopmans 定理仅对 HOMO 可靠；无核动力学与电离电子（无退相干）；拍周期依赖态间能隙（泛函敏感）；偶极脉冲阳离子激发引入次级污染。
+**代表作**：本文（arXiv:2410.04978）；基准：ADC(3)（Schirmer PRA 26, 2395）；平台：octopus
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2410.04978]]
+- [[自由电子激光]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2512_06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an"
 type: "papers"
 created: "2026-09-26T14:19:39Z"
-updated: "2026-09-27T04:58:35Z"
+updated: "2026-09-28T04:59:27Z"
 tags: []
-related: ["MnPS3", "拓扑绝缘体"]
+related: ["MnPS3", "拓扑绝缘体", "量子度规"]
 source_raw: "2026-2512.06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Robust and tunable Floquet altermagnets in sliding A-type antiferromagnetic bilayers
@@ -87,4 +83,5 @@ digest_level: "fulltext"
 
 - [[MnPS3]]
 - [[拓扑绝缘体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_20849-breakdown-of-topological-inheritance-and-twist-induced-quant"
 type: "papers"
 created: "2026-08-30T08:28:15Z"
-updated: "2026-09-26T04:59:43Z"
+updated: "2026-09-28T04:59:36Z"
 tags: []
-related: ["2603.20849", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2603.20849", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2603.20849-breakdown-of-topological-inheritance-and-twist-induced-quant.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:25Z"
 merged_from: ["wiki/papers/2603.20849.md"]
-
-
 ---
 
 # 扭转诱导的量子几何重构：莫尔平带中拓扑遗传性的破缺
@@ -194,4 +190,7 @@ $$H = H^{(t)}_{0, \theta_c/2} + H^{(b)}_{0, -\theta_c/2} + t_z \sum_{\alpha\in t
 - [[2603.20849]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-"
 type: "papers"
 created: "2026-08-29T15:52:53Z"
-updated: "2026-09-26T04:58:10Z"
+updated: "2026-09-28T04:58:19Z"
 tags: []
-related: ["2403.19535", "Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "Krausz", "三步模型", "强场超快", "相位匹配"]
+related: ["2403.19535", "Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "Krausz", "三步模型", "啁啾脉冲放大", "强场超快", "相位匹配"]
 source_raw: "2024-2403.19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1126/science.1218497"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:01Z"
 merged_from: ["wiki/papers/2403.19535.md"]
-
-
-
 ---
 
 # Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers
@@ -246,6 +240,25 @@ Gap: 2012年前HHG被限制在EUV区(<150 eV), Ti:Sapphire驱动的~100阶非线
 - [arXiv 2403.19535](https://arxiv.org/abs/2403.19535)
 - 导入自 hermes 深度分析（2026-09-11T15:00:50Z）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：中红外驱动高气压 He 的 keV 级相干超高次谐波（OPCPA + 空心波导 + SFA/DDA/NEE 理论链）
+
+**原理**：3.9 µm OPCPA（80 fs、10 mJ、20 Hz）经 200 µm 直径 5 cm 空心波导在最高 80 atm（差分泵浦）He 中驱动 HHG 至 keV X 射线区；高气压自捕获传播使相位匹配延长相干长度；理论三链：SFA+离散偶极子近似（DDA）算单原子与相位匹配谱及对齐介质（分子轴排列）增强、非线性包络方程（NEE）模拟自捕获传播、ADK 模型算高气压电离率。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动激光 | 3.9 µm；10 mJ；80 fs（6-cycle FWHM）；20 Hz；OPCPA（Yb:CaF₂ + KTA） | §实验装置 |
+| 波导/气压 | 200 µm 直径空心波导 5 cm；He 最佳（Ar/N₂/Ne 对比）；最高 80 atm 差分泵浦 | §实验装置 |
+| 探测 | 软 X 射线光谱仪 + X-ray CCD | §实验装置 |
+
+**适用边界**：高气压电离诱导散焦限制驱动强度窗口；波导传输损耗与耦合效率影响通量标定；对齐增强依赖分子排列度（转动波包 revival 时序）。
+**代表作**：本文（arXiv:2403.19535）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -253,6 +266,7 @@ Gap: 2012年前HHG被限制在EUV区(<150 eV), Ti:Sapphire驱动的~100阶非线
 - [[Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers]]
 - [[Krausz]]
 - [[三步模型]]
+- [[啁啾脉冲放大]]
 - [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

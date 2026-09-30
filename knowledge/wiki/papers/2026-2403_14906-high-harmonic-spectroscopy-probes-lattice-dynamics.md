@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2403_14906-high-harmonic-spectroscopy-probes-lattice-dynamics"
 type: "papers"
 created: "2026-08-29T17:59:38Z"
-updated: "2026-09-26T04:59:24Z"
+updated: "2026-09-28T04:59:19Z"
 tags: ["deepxiv-论文库", "深度解析", "HHG光谱学"]
-related: ["2026-2409_04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t", "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2408.03105", "2409.04216", "2608.18905", "High Harmonic Spectroscopy Probes Lattice Dynamics", "固体高次谐波", "固体高次谐波产生", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2409_04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t", "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2408.03105", "2409.04216", "2608.18905", "High Harmonic Spectroscopy Probes Lattice Dynamics", "固体高次谐波", "固体高次谐波产生", "密度泛函微扰理论", "自由电子激光", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2403.14906-high-harmonic-spectroscopy-probes-lattice-dynamics.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:00Z"
 merged_from: ["wiki/papers/2403.14906.md"]
-
-
 ---
 
 # High Harmonic Spectroscopy Probes Lattice Dynamics
@@ -262,7 +258,28 @@ Gap: 固体中相干晶格振动的探测传统依赖时间分辨瞬态光谱 (�
 - [[High Harmonic Spectroscopy Probes Lattice Dynamics]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[密度泛函微扰理论]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
 - [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
+- [[贝里相位]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：HHG 光谱学探测 α-石英晶格动力学的亚周期分辨率（z-cut 20 µm 单晶 + 声子模式全谱）
+
+**原理**：z-cut α-石英单晶（20 µm，P3₂21，带隙 ~9.5 eV 远大于泵浦 1.55 eV/探测 3.1 eV——保证透明）中 HHG 光谱学探测晶格动力学：3 声学（A₂+E）+24 光学声子（4A₁+4A₂+8E）模式的亚周期分辨率探测。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | α-石英 z-cut；~20 µm；P3₂221；带隙 ~9.5 eV（实验）/9.3 eV（计算） | §材料体系 |
+| 声子 | 3 声学（A₂+E）+24 光学（4A₁+4A₂+8E） | §材料体系 |
+
+**适用边界**：页面提取限材料体系与装置开头（HHG 谱结果在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2403.14906）
+*方法卡回补 2026-09-28*

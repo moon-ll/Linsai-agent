@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2105_05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a"
 type: "papers"
 created: "2026-09-26T23:52:25Z"
-updated: "2026-09-27T04:57:59Z"
+updated: "2026-09-28T04:58:10Z"
 tags: []
-related: ["2105.05820", "arpes", "强场超快", "拓扑绝缘体"]
+related: ["2105.05820", "arpes", "强场超快", "拓扑绝缘体", "贝里联络"]
 source_raw: "2022-2105.05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Altermagnetism：非相对论对称性保护的自旋-动量锁定新磁相
@@ -84,14 +80,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2105.05820]]
-- [[arpes]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +101,13 @@ digest_level: "fulltext"
 **适用边界**：限于点群层面 spin Laue 群（spin space group 平移扩展未完成）；一维严格禁戒、准一维维渡越开放；理论+DFT 工作——劈裂直接实验观测（ARPES/自旋分辨输运）当时未实现；La₂CuO₄ 结论与常规认知相悖需独立验证；RuO₂ 的 altermagnetic 本质后续仍有实验争议（阅读需追踪文献）；未涉及动力学/超快响应计算。
 **代表作**：Šmejkal, Sinova, Jungwirth, arXiv:2105.05820（开山作）；Šmejkal et al., PRX 12, 011028 (2022)（姊妹综述）；关联课题 general-order-parameter-ultrafast-readout-20260727
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2105.05820]]
+- [[arpes]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[贝里联络]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2508_00469-quantum-geometry-phenomena-in-condensed-matter-systems"
 type: "papers"
 created: "2026-08-29T09:58:57Z"
-updated: "2026-09-26T04:58:55Z"
+updated: "2026-09-28T04:58:57Z"
 tags: []
-related: ["2508.00469", "Berry曲率", "arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "拓扑绝缘体"]
+related: ["2508.00469", "Berry曲率", "Chern数", "Wannier函数", "arpes", "general-quantum-geometry-inversion-20260726", "位移电流", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "贝里联络", "量子度规"]
 source_raw: "2025-2508.00469-quantum-geometry-phenomena-in-condensed-matter-systems.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:49Z"
 merged_from: ["wiki/papers/2508.00469.md"]
-
-
 ---
 
 • # 凝聚态体系中的量子几何现象：从贝里曲率到量子度规
@@ -237,8 +233,15 @@ merged_from: ["wiki/papers/2508.00469.md"]
 
 - [[2508.00469]]
 - [[Berry曲率]]
+- [[Chern数]]
+- [[Wannier函数]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[位移电流]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2407_15081-deterministic-and-efficient-switching-of-sliding-ferroelectr"
 type: "papers"
 created: "2026-08-29T14:03:57Z"
-updated: "2026-09-26T04:58:15Z"
+updated: "2026-09-28T04:58:25Z"
 tags: []
-related: ["2407.15081", "MnPS3", "general-berry-mnps3-rashba-20260816"]
+related: ["2407.15081", "MnPS3", "general-berry-mnps3-rashba-20260816", "莫尔超晶格"]
 source_raw: "2024-2407.15081-deterministic-and-efficient-switching-of-sliding-ferroelectr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2407.15081"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:08Z"
 merged_from: ["wiki/papers/2407.15081.md"]
-
-
-
 ---
 
 • # Deterministic and Efficient Switching of Sliding Ferroelectrics
@@ -138,13 +132,6 @@ Memory is full. I'll skip the memory write and proceed directly with the structu
 
 （6）**小尺寸/单层极限**：机器学习势基于 4×4 超胞训练，缺少对更小系统与边缘效应的刻画；器件级应用需要进一步有限元耦合。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2407.15081]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -172,3 +159,12 @@ Memory is full. I'll skip the memory write and proceed directly with the structu
 **适用边界**：适用于具有 p-6m2（C3v 滑移铁电）单层对称性的二维 vdW 体系（BN、MoS₂、MoSe₂、WS₂、WSe₂、In₂Se₃ 等）；面内极化方向因材料而异（如 MoS₂ 与 BN 相反）需相应反转 E∥；模拟矫顽场远高于实验值，未计入畴壁、缺陷与样品不均匀性（Landauer 悖论），且未涉及皮秒以下超快动力学与磁性耦合。
 **代表作**：Deng, Yu, Ji, Xu & Xiang, 2024 (arXiv:2407.15081)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2407.15081]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

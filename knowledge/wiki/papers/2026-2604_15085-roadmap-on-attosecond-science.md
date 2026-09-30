@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_15085-roadmap-on-attosecond-science"
 type: "papers"
 created: "2026-08-29T15:09:00Z"
-updated: "2026-09-26T04:59:50Z"
+updated: "2026-09-28T04:59:41Z"
 tags: []
-related: ["2604.15085", "Krausz", "Roadmap on Attosecond Science", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.15085", "Krausz", "Roadmap on Attosecond Science", "固体高次谐波", "强场超快", "相位匹配", "量子度规", "阿秒延迟测量", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.15085-roadmap-on-attosecond-science.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 2026 阿秒科学路线图：全面综述与前瞻
@@ -194,18 +190,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）：Rocio Borrego Varillas, Pierre Agostini 等著，"Roadmap on Attosecond Science"，Journal of Optics, IOP Publishing，2026，arXiv:2604.15085，37 章节，100+ 位作者。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.15085]]
-- [[Krausz]]
-- [[Roadmap on Attosecond Science]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -226,3 +210,18 @@ digest_level: "fulltext"
 **适用边界**：综述性共识文件（各章为独立专家判断，非统一实验）；具体定量参数以各章引用的原文献为准；本文蒸馏页仅覆盖部分章节要点（37 章全貌需读原文）。
 **代表作**：arXiv:2604.15085（37 位专家联合）；2023 诺贝尔物理奖（L'Huillier/Agostini/Krausz）；Gaumnitz et al. 2017（43 as）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.15085]]
+- [[Krausz]]
+- [[Roadmap on Attosecond Science]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[量子度规]]
+- [[阿秒延迟测量]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

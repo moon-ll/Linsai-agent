@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_02114-plaid-like-spin-splitting-and-chirality-of-magnon-bands-in-a"
 type: "papers"
 created: "2026-09-26T11:10:59Z"
-updated: "2026-09-27T04:58:46Z"
+updated: "2026-09-28T05:00:01Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2607.02114-plaid-like-spin-splitting-and-chirality-of-magnon-bands-in-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Plaid-Like Spin Splitting and Chirality of Magnon Bands in Antiferromagnetic MnTe₂
@@ -82,4 +78,26 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：螺旋度/角度分辨 Raman 探测非共线交错磁体手性磁振子（RCD + Stokes/anti-Stokes 反常 + DFT+U 磁力线性响应）
+
+**原理**：实验：圆偏振分辨 Raman（RL/LR 通道）+ 线偏振角度分辨轮廓读出磁振子手性与对称性——RCD = I_RL − I_LR 对手性激发呈反差，anti-Stokes 侧不平衡反号、T=10 K 下 anti-Stokes 本应热耗尽为零却现强响应（非热指纹）；偏振图案旋转对称性降低（四重→二重、anti-Stokes 相对 Stokes 旋转 90°）对应交错磁 d 波序参量。理论：DFT+U（VASP PAW GGA-PBE）+ 磁力线性响应提取交换参数 → 有效自旋哈密顿量（海森堡 J₁/J₂ + DM 矢量 D⃗ + 对称各向异性 Γ）→ Holstein-Primakoff 变换 + Colpa 对角化得磁振子能带与自旋织构；plaid-like 自旋劈裂（⟨Sⁱ⟩ 对 kᵢ 偶、对 kⱼ≠i 奇）源于复合自旋-晶格操作 [2êᵢ∥{2êᵢ|a/2(êᵢ+êⱼ)}]。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品合成 | CVT 法：碘 ~180 mg 输运剂、350 mm 石英安瓿、双温区 600 °C→540 °C 梯度 200 h、降温 2 °C/min → ~1 mm³ 立方单晶；黄铁矿型 AFM 半导体（Eg = 0.87 eV）、T_N = 87 K、Mn²⁺ S=5/2 四子格非共面 | 研究方法·实验 |
+| Raman 配置 | 515 nm CW 激光（Cobolt 05-01）、光斑 ~2 μm、功率 <150 μW（局域加热 ~5 K）；氦流恒温器；超消色差 λ/2、λ/4 波片；体布拉格光栅低能截止 ≤6 cm⁻¹；HRS-750（1800 gr/mm）+ 氮冷 CCD | 研究方法·实验 |
+| 磁振子能量 | 低温两支：2.5 meV（低能支，手性反常专属）与 3.6 meV（高能支）；T>T_N 顺磁振子展宽至 ~10 meV；理论 Γ 点三上支简并 3.54 meV、最低带 2.40 meV（与实验吻合） | 主要发现与核心结论 |
+| DFT+U 交换参数 | J₁ = 0.675 meV（最近邻 AFM 主导）、J₂ = −0.029 meV、|D⃗₁| = 0.063 meV（稳定非共线序的关键，|D⃗₁|/J₁≈9%）、D⃗₂ = 0（反演中心）；VASP U_eff = 4.2 eV、截断 500 eV、10×10×10 k 网格、晶格固定 6.90 Å；cFLL+U+J 稳健性检验（U=5.0、J=0.8：J₁=1.459 meV） | 研究方法·理论 / 主要发现 |
+| 声子对照 | Pā3 空间群 6 个 Raman 活性声子：A_g 22.2 meV（平行偏振各向同性）、T_g 12.2 meV（四重对称、构型间相位差 45°）——磁序不改变声子对称性，证实异常来自磁激发 | 主要发现与核心结论 |
+| 稳健性 | U_eff 1.0–5.0 eV 范围 |D⃗₁|/J₁ 变化 <20.3%；自旋 z 极化 (−X)-Γ-X 路径 <0.01、(−R)-Γ-R 路径强织构 | 主要发现与核心结论 |
+
+**适用边界**：CW 稳态测量（手性磁振子寿命、超短脉冲激发非平衡动力学、THz 泵浦开关未触及）；Raman 强度不平衡受散射截面与 Raman 顶点结构影响（有限自旋极化是手性存在证据而非强度定量）；单晶仅 ~1 mm³（体探针受限、Raman 路线互补）；磁振子能带拓扑（spin-space group）未深入。
+**代表作**：arXiv 2607.02114（MnTe₂ 手性磁振子）。价值：无需中子/同步辐射的桌面光学路径读出非共线交错磁动量依赖自旋织构——RCD + 偏振图案旋转降低是 d 波交错磁序参量的光学指纹，可迁移至超快泵浦-探测读出方案。
+*方法卡回补 2026-09-28*

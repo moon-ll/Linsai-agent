@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2502_09848-pump-intensity-scaling-of-two-photon-absorption-and-photon-s"
 type: "papers"
 created: "2026-08-29T08:37:17Z"
-updated: "2026-09-26T04:58:35Z"
+updated: "2026-09-28T04:58:40Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2025-2502.09848-pump-intensity-scaling-of-two-photon-absorption-and-photon-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Pump-intensity-scaling of Two-Photon-Absorption and Photon Statistics of Entangled-Photon Fields
@@ -118,8 +114,27 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双光子吸收/光子对产生的泵浦强度标度理论（有效哈密顿线性积分微分方程组 + Wigner 半解析）
+
+**原理**：从 Dayan-Raymer 有效哈密顿量推导纠缠场产生的线性积分微分方程组（等价 Christ et al. NJP 15, 053038），双技术路线：完全数值解（任意泵浦光谱/χ⁽²⁾/模式色散的 Heisenberg 演化）与半解析 Wigner 方法（CW 严格解析解做 Wigner 变换，σ_pΔT<0.2 范围渐近精确）；四能级分子模型（基态 + 三单激发 E_e=1.9/2.0/2.1 fs⁻¹ + 双激发 E_f=4.0 fs⁻¹）算 Glauber g⁽²⁾(t,τ) 分解 intra/inter-mode 部分与荧光 TPA 信号 R(ω_f,t) 的 R(2) 贡献——研究泵浦强度标度；晶体 LiNbO₃（n_i=2.24、n_p=2.36、χ⁽²⁾_eff=4.6 pm/V），对照 LiTaO₃/KNbO₃。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 分子能级 | E_e1=1.9 fs⁻¹、E_e2=2.0 fs⁻¹、E_e3=2.1 fs⁻¹、E_f=4.0 fs⁻¹ | §模型体系 |
+| 晶体参数 | LiNbO₃：n_i=2.24、n_p=2.36、χ⁽²⁠_eff=4.6 pm/V | §晶体参数 |
+
+**适用边界**：Wigner 半解析限窄带泵浦（σ_pΔT<0.2）；四能级截断（更高激发态缺失）；自发辐射与损耗通道简化。
+**代表作**：本文（arXiv:2502.09848）；方程等价：Christ et al., NJP 15, 053038 (2013)
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

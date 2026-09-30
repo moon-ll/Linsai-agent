@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_22860-symmetry-microscopy-and-spectroscopy-signatures-of-altermagn"
 type: "papers"
 created: "2026-09-27T01:09:02Z"
-updated: "2026-09-27T04:58:21Z"
+updated: "2026-09-28T04:58:53Z"
 tags: []
-related: ["2506.22860", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2506.22860", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位"]
 source_raw: "2025-2506.22860-symmetry-microscopy-and-spectroscopy-signatures-of-altermagn.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Symmetry, microscopy and spectroscopy signatures of altermagnetism（交变磁性的对称性、显微学与光谱学签名）——深度研究笔记
@@ -101,6 +97,17 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read），arXiv:2506.22860v1（Jungwirth, Sinova, Fernandes, Liu, Watanabe, Murakami, Nakatsuji, Šmejkal, 2025）；注：所供全文在 Sec. D 光谱学签名一节中段截断，"主要发现"仅基于已见原文内容，未见部分不做转述。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体的对称性显微与谱学签名综述（spin-group vs magnetic-group 判定框架）
+
+**原理**：核心方法论：spin-group 形式体系写交变磁自旋群 Z₂^{C₂T}⋉SO(2)×([E∥H]+[C₂∥G−H])（G−H 不含 P 与平移）——[C₂∥G−H] 保证补偿性、[E∥H] 保证自旋密度各向异性；Fe/NiF₂/Mn₃Sn 三者 magnetic group 相同但 spin-only 群不同 → magnetic group 不足以刻画交变磁（自发 vs 显式 SO(3) 破缺之辨）；筛查：spin group 分析 Bilbao MAGNDATA；DFT 含/不含 SOC 对照——MnTe g 波节点面简并、CrSb 四个 g 波节点面与 ARPES 对照。
+
+**适用边界**：综述性判定框架；spin-group 判定依赖 MAGNDATA 磁结构质量；DFT 参数因材料而异。
+**代表作**：本文（arXiv:2506.22860）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -108,5 +115,8 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->

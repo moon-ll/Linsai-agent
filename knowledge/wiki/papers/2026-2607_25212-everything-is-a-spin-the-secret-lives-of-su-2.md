@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_25212-everything-is-a-spin-the-secret-lives-of-su-2"
 type: "papers"
 created: "2026-08-29T13:29:55Z"
-updated: "2026-09-26T05:00:19Z"
+updated: "2026-09-28T05:00:08Z"
 tags: []
-related: ["arpes", "强场超快", "拓扑绝缘体"]
+related: ["arpes", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.25212-everything-is-a-spin-the-secret-lives-of-su-2.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Everything is a “Spin”: The Secret Lives of SU(2)
@@ -97,4 +93,23 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SU(2) 拓扑设计语言综述（同论文另一蒸馏记录：波函数缠绕的工程视角）
+
+**原理**：与本库 260725212 记录同源（Ghosh 综述）：spin、pseudospin、valley、polarization 等二分量自由度共享 SU(2) 几何；真正可工程化的不是拓扑分类本身而是对称性保护的波函数缠绕所施加的连续性约束——决定界面处哪些态可连续连接，从而决定透射、扭矩、光学选择定则等可观测响应；Berry 连接/曲率/量子几何张量刻画二分量波函数在动量空间的局部与整体几何；石墨烯（Berry 相位 π）→ Bernal 双层（双倍缠绕）→ ABC N 层（E ∝ ±|k|^N、缠绕 N 次）→ Haldane/Kane-Mele/Weyl 的对称性破缺路径统一呈现。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 缠绕标度 | 单层石墨烯低能 Dirac：Berry 相位 ∓π（K 谷导/价带）；Bernal 双层 H₀ = (ħ²/2m)[[0,k₋²],[k₊²,0]]、m ≈ 0.03 m₀、赝自旋绕两圈 Q_K = 1；ABC N 层 E ∝ ±|k|^N、赝自旋绕 N 圈 | 研究方法·低能模型（同源记录） |
+| 工程视角 | 拓扑指数对 OFF 电流（关态电流控制）、对称性响应（扭矩/驱动）、光学选择定则（传感）的调控——存储/开关/驱动/传感四功能；体边对应保证不同拓扑相界面必然出现无能隙边界态 | 研究背景·工程视角的缺失（同源记录） |
+
+**适用边界**：与本库 2026-260725212 键为同一综述的双蒸馏页，键不同须分别入台账；平衡态拓扑分类与静态响应为主（强场/光泵浦/阿秒实时改变或探测 winding number 未系统讨论）；单粒子图像（电子-电子关联/激子对 SU(2) 缠绕的修正未及）；高缠绕数斯格明子与室温小尺寸热稳定性有争议。
+**代表作**：Ghosh（SU(2) 拓扑电子学综述）。强场接口：HHG/阿秒脉冲在亚周期尺度追踪波函数相位与振幅演化，SU(2) 纹理的 Berry 相位/曲率/量子度规正是其敏感探测对象——石墨烯/莫尔 valley pseudospin、Weyl 贝里曲率单极子、磁性斯格明子实空间缠绕均为'强场驱动 + 量子几何'的直接接口。
+*方法卡回补 2026-09-28*

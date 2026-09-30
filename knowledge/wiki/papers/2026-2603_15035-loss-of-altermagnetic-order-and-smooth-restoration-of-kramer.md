@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_15035-loss-of-altermagnetic-order-and-smooth-restoration-of-kramer"
 type: "papers"
 created: "2026-09-25T21:39:56Z"
-updated: "2026-09-26T04:59:42Z"
+updated: "2026-09-28T10:52:53Z"
 tags: []
-related: ["2511.16086", "arpes", "dmft", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["2511.16086", "2603.15035", "arpes", "dmft", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2603.15035-loss-of-altermagnetic-order-and-smooth-restoration-of-kramer.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # CrSb 与 MnTe 中交变磁序随温度损失及 Kramers 自旋简并平滑恢复的 DLM 第一性原理研究
@@ -87,13 +83,33 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁序消失与 Kramers 简并平滑恢复的 KKR-CPA/DLM 理论（CrSb LSDA / MnTe LSDA+LSIC / 温度演化 m(T) 插值）
+
+**原理**：Hutsepot 代码（KKR 多重散射 DFT，单粒子格林函数），标量相对论（不含 SOC），聚焦无 SOC 交换劈裂。CrSb 用 LSDA、MnTe 用 LSDA+LSIC（更强关联）。DLM 顺磁态（P=1/4π 均匀）+ CPA 统计平均。温度演化：磁序参量 m 在 1↔0 间线性插值，由 DLM 统计物理给出 m(T)，追踪电子结构随 T 演化。观测量：Bloch 谱函数（BSF）/DOS/分原子投影 DOS/费米面切片/低对称路径 Γ′–M′。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料 | CrSb（LSDA）与 MnTe（LSDA+LSIC）；均为 NiAs P6₃/mmc | §材料体系 |
+| 方法 | Hutsepot KKR；标量相对论；DLM+CPA；m(T) 线性插值 1→0 | §计算框架/顺磁态处理 |
+
+**适用边界**：标量相对论不含 SOC；DLM 为高温顺磁近似（低温磁涨落缺失）；LSIC 仅用于 MnTe。
+**代表作**：本文（arXiv:2603.15035）；工具链：Hutsepot（KKR+CPA+DLM）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2511.16086]]
+- [[2603.15035]]
 - [[arpes]]
 - [[dmft]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2608_14889-antiferroquadrupolar-order-in-altermagnetic-cof2"
 type: "papers"
 created: "2026-08-29T12:48:00Z"
-updated: "2026-09-26T05:00:29Z"
+updated: "2026-09-28T05:00:14Z"
 tags: []
-related: ["2608.14889", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.14889", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.14889-antiferroquadrupolar-order-in-altermagnetic-cof2.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.15151/ESRF-ES-2312868847"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:59Z"
 merged_from: ["wiki/papers/2608.14889.md"]
-
-
-
 ---
 
 • # Antiferroquadrupolar Order in Altermagnetic CoF₂
@@ -162,6 +156,25 @@ merged_from: ["wiki/papers/2608.14889.md"]
 - [[交变磁体]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁 CoF₂ 中反铁电四极（AFQ）序的共振 X 射线散射观测（REXS + ATS 张量对称性 + DFT+U）
+
+**原理**：结合共振弹性 X 射线散射（REXS，ESRF BM28/XMaS，Co K-edge 7.709 keV，σ-π′ 通道）、各向异性张量敏感性（ATS）散射理论的对称性分析与 CONQUEST DFT+U（U = 2.25 eV）：在晶体学上本应消光的 (3,0,0) 峰观测到清晰共振信号（cos²ψ 方位角依赖），证明散射张量为纯 Q_xy 对称性——反铁电四极（AFQ）序的直接观测；微观上 AFQ 序为 Co₁/Co₂ 子格局域 p_y 与 p_z 轨道的交错排列（p_x 铁型）；DFT 表明 p_y/p_z 的 AFQ 序在外场驱动下产生沿 Γ-M 非平庸的自旋劈裂（p_x 基本简并）、PDOS 求和证实 d 波交变磁特征（动量旋转 90° 自旋劈裂反号）——首次为交变磁序参量 O = L⊗Q 中电荷自由度贡献提供实验验证，确立 AFQ 序为 CoF₂ 交变磁性的微观起源。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| REXS 测量 | ESRF BM28（XMaS）束线；T ~298 K（高于 T_N ≈ 37 K 排除长程磁有序干扰）；Co K-edge 7.709 keV；线偏振 σ 入射 + 石墨晶体分析散射 σ′/π′ 通道；(3,0,0) 消光峰出现共振信号、cos²ψ 方位角依赖 → 纯 Q_xy 张量 | 研究方法·REXS / 主要发现 |
+| DFT 设置 | CONQUEST 代码；PBE + U = 2.25 eV；PDOS 分析局域 p 轨道自旋劈裂；FDMNES 计算共振光谱光子能量依赖性 | 研究方法·第一性原理计算 |
+| 微观图像 | 局域 p 轨道基底：Co₁/Co₂ 的 p_y/p_z 交错（antiferro-type）排列、p_x 铁型排列；REXS 共振过程（Co 1s → 4p 电偶极）揭示隐藏电荷序；DFT：p_y/p_z AFQ 序产生非平庸自旋劈裂、p_x ~1% 残余劈裂（DFT 杂化效应）；REXS 可区分不同秩电荷多极序——交变磁体家族的普适探针方法论 | 主要发现与核心结论 |
+
+**适用边界**：REXS 在室温（T > T_N）进行、无法探测低温磁有序相的电荷-磁耦合；局域 p 轨道最小模型忽略部分杂化（p_x 残余 ~1% 劈裂）；AFQ 畴壁/孪晶界面对自旋输运的影响未讨论；L⊗Q 分解对 MnF₂/FeF₂ 等 rutile 家族的推广待验；超快动力学（AFQ 序建立/翻转）未测。
+**代表作**：Halliday, Pöysti 等（Durham/UCL，arXiv:2608.14889）。强场接口：AFQ 序决定自旋劈裂的 d 波动量依赖——强场超快激光可瞬时扰动 Co 4p 轨道电荷分布调制 AFQ 序与自旋劈裂；阿秒脉冲序列 + 偏振分辨 HHG 可分辨 L 与 Q 自由度的时间延迟；'光泵 AFQ 调制 → 自旋劈裂变化 → HHG 偏振变化'链条形成静态 REXS 到动态光学的闭环。
+*方法卡回补 2026-09-28*

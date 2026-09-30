@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_07703-d-wave-flat-fermi-surface-in-altermagnets-enables-maximum-ch"
 type: "papers"
 created: "2026-08-29T12:50:36Z"
-updated: "2026-09-26T04:58:47Z"
+updated: "2026-09-28T04:58:51Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2506.07703-d-wave-flat-fermi-surface-in-altermagnets-enables-maximum-ch.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # d-Wave Flat Fermi Surface in Altermagnets Enables Maximum Charge-to-Spin Conversion
@@ -60,10 +56,29 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：d 波平费米面交变磁体最大电荷-自旋转换的模型+第一性原理研究（Kubo CSE + FPLO KV₂Se₂O）
+
+**原理**：d 波交变磁有效模型 H(k)=ε₀−diag(a cos kx+b cos ky, b cos kx+a cos ky)，a=r cosθ、b=r sinθ（ε₀=1.2 eV、r=2 eV），θ 45°→90° 连续调自旋劈裂各向异性——θ=90° 费米面变平使 CSE 最大化；Kubo 型自旋电导（单粒子），BZ 320³ k 点收敛；CSE=σz_ij/σii×100%；KV₂Se₂O 用 FPLO（PBE-GGA）+ 对称性守恒 Wannier，SOC 近费米弱只取 σz 分量，欧拉旋转区分纵向 σz∥（E//[100]）与横向 σz⊥（E//[110]）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | ε₀=1.2 eV；r=2 eV；θ 45°→90°；BZ 320³ k 点 | §研究方法 |
+
+**适用边界**：单粒子 Kubo 近似（无顶点修正）；页面提取限方法节；KV₂Se₂O 的 SOC 弱假设限面内分析。
+**代表作**：本文（arXiv:2506.07703）；工具链：FPLO + Wannier
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

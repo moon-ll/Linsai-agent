@@ -1,21 +1,17 @@
 ---
-
-
 title: "2021-2103_04967-light-matter-coupling-and-quantum-geometry-in-moiré-material"
 type: "papers"
 created: "2026-08-29T08:59:31Z"
-updated: "2026-09-26T04:57:59Z"
+updated: "2026-09-28T04:58:09Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体", "量子度规", "高次谐波产生"]
 source_raw: "2021-2103.04967-light-matter-coupling-and-quantum-geometry-in-moiré-material.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Light-matter coupling and quantum geometry in moiré materials
@@ -154,14 +150,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -182,3 +170,13 @@ digest_level: "fulltext"
 **适用边界**：单粒子紧束缚（平带增强的电子-电子相互作用/屏蔽/关联未含——可能显著修正量子度规与 Floquet 能隙）；无耗散（加热/弛豫/退相干/非均匀展宽未纳入，需 Floquet+Kadanoff-Baym 或 Bloch 方程）；带间 LMC 与二次 LMC 本身规范依赖（需转化为吸收/HHG 谱/反常霍尔等规范不变量）；高频展开限制（Ω 与平带能标可比时失效）；经典光（Floquet）——腔 QED 强耦合/真空涨落调控为延伸；HHG 计算管道未建立（LMC→非线性电流的直接计算为建议）。
 **代表作**：arXiv:2103.04967；关联课题 general-moire-strong-field-probe-20260726（'莫尔体系强场非线性光学理论背景'关键文献）；Fubini-Study 度量脉络
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

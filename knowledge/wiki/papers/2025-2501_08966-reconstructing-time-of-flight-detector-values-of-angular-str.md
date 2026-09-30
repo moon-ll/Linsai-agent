@@ -1,24 +1,18 @@
 ---
-
-
 title: "Angular Streaking 飞行时间探测器值的机器学习重建"
 type: "papers"
 created: "2026-08-28T11:56:35Z"
-updated: "2026-09-26T04:58:33Z"
+updated: "2026-09-28T04:58:38Z"
 tags: ["angular-streaking", "time-of-flight", "machine-learning", "electron-spectrometer", "data-reconstruction", "阿秒科学"]
-related: ["2501.08966", "FROG", "TOF 电子谱仪", "VMI", "attoclock", "general-attosecond-streaking-20260822", "pump-probe", "强场电离", "深度学习去噪", "角条纹光谱学"]
+related: ["2501.08966", "FROG", "TOF 电子谱仪", "VMI", "attoclock", "general-attosecond-streaking-20260822", "pump-probe", "强场电离", "深度学习去噪", "角条纹光谱学", "隧穿时间"]
 source_raw: "2025-2501.08966-reconstructing-time-of-flight-detector-values-of-angular-str.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:24Z"
 merged_from: ["wiki/papers/2501.08966.md"]
-
-
 ---
 
 # Angular Streaking 飞行时间探测器值的机器学习重建
@@ -104,6 +98,24 @@ XFEL（以 LCLS 为代表）可产生脉宽 500 fs 至亚飞秒、亮度高出�
 
 **与本课题（attosecond streaking 检索/重构）的关联**：该文属于阿秒条纹实验的**数据层修复**（探测器去噪/失效重建），而非脉冲重构算法本身（对比 FROGCRAB/rACE 路线）；其价值在于为条纹谱重构提供干净完整的输入数据，且 120 Hz 在线速度设计对实时脉冲表征有直接意义。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：角条纹 TOF 探测器失效值重建的 CAE 方法（仿真训练 + 顺序噪声增广 + 1 s 数据批实时处理）
+
+**原理**：训练数据：Hartmann 2018 公开分波仿真（1–5 个二维高斯峰 σ_max=7 步 → 条纹映射为 16 角向×60 能量步图像；ε=0.73、θ=3π/8、β₂=2、κ~U(0,100) eV）生成 600 万样本（480/60/60 万划分）；顺序关键噪声增广：数据集级尖峰（1–15 像素）→ 训练级尖峰 → 归一化 → 高斯噪声 σ~U(0,0.2)（刻意高于真实）→ 探测器失效屏蔽（相邻/对角策略）→ 再归一化；模型 5 隐层 CAE（瓶颈 32–1024，Mish，AdamW + plateau 调度，50 epochs），对比 CCNN/U-Net（后者快速过拟合弃用）；基线邻域均值/Wiener；真实数据 LCLS（t²→E 映射 1 eV bin）；AMD EPYC 7662 上 100 线程 217.53 ms/批，匹配 120 图/秒实时。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数据规模 | 600 万样本（480 万训练/60 万验证/60 万测试）；探测器 16 角向×60 能量步 | §数据 |
+| 处理速度 | 217.53 ms/批（100 线程），匹配 1 s 数据批（120 图/秒） | §速度 |
+
+**适用边界**：训练分布限仿真模型假设（真实探测器响应差异）；失效像素空间结构假设（相邻/对角策略）；CAE 瓶颈维度与保真度折中。
+**代表作**：本文（arXiv:2501.08966）；仿真基线：Hartmann et al. 2018（GitHub 公开）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -117,4 +129,5 @@ XFEL（以 LCLS 为代表）可产生脉宽 500 fs 至亚飞秒、亮度高出�
 - [[强场电离]]
 - [[深度学习去噪]]
 - [[角条纹光谱学]]
+- [[隧穿时间]]
 <!-- /linsai-wikilinks -->

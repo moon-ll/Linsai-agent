@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2504_15249-quantum-enhanced-second-harmonic-generation-beyond-the-photo"
 type: "papers"
 created: "2026-08-29T09:23:23Z"
-updated: "2026-09-26T04:58:42Z"
+updated: "2026-09-28T04:58:46Z"
 tags: []
-related: ["general-bsv-driven-hhg-quantum-20260726", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2504.15249-quantum-enhanced-second-harmonic-generation-beyond-the-photo.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Quantum-enhanced second harmonic generation beyond the photon pairs regime
@@ -124,11 +120,32 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：纠缠光子增强二次谐波产生（eSHG：SV-PDC 场与经典泵浦在 BBO 中相干合束）
+
+**原理**：515 nm 泵浦在 2 mm BBO 中 PDC 产生宽带多模压缩真空（SV，~1030 nm），全反射式 4f 望远镜（离轴抛物面银镜）把 PDC 晶体成像到第二块相同 BBO，SV 与经典 1030 nm 脉冲共线合束完成纠缠增强 SHG；带通滤光选 SV 时间带宽（125 THz）避开 GDD；SHG 经四片二向色镜滤残余后 PMT + 时间门控探测；远场 1 mm 孔径 + 10 nm 带通选相干 eSHG（非相干本底 <0.7%）；经典对照用 OPA 1030 nm 脉冲逐项匹配单脉冲能量/束腰/脉宽，分离纠缠增强贡献。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦 | Yb:KGW 1030 nm/245 fs → BBO 倍频 515 nm/185 fs，束腰 1.5 mm，1–120 µJ，200/500 kHz | §光源 |
+| SV 特性 | 2 mm BBO PDC；时间带宽 125 THz FWHM（~70 nm@1030 nm）；角向带宽 ~300 mm⁻¹（~50 mrad） | §量子场 |
+| 纠缠体积 | 横向约 22 µm，时间约 45 fs（FWHM） | §量子场 |
+| 探测 | PMT（515 nm QE 40%）+ HydraHarp 400 TDC；旋转 SHG 晶体 π/2 测背景 | §探测 |
+
+**适用边界**：增强效应依赖 SV 模式与经典脉冲时空模式匹配；群延迟色散限制可用 SV 带宽；相位匹配限定角向带宽与纠缠体积。
+**代表作**：本文（arXiv:2504.15249）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2406_03567-initial-electron-thermalization-in-metals-measured-by-attose"
 type: "papers"
 created: "2026-08-29T03:06:56Z"
-updated: "2026-09-26T04:58:13Z"
+updated: "2026-09-28T04:58:22Z"
 tags: []
-related: ["2406.03567", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "瞬态吸收光谱"]
+related: ["2406.03567", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "瞬态吸收光谱", "莫尔超晶格"]
 source_raw: "2024-2406.03567-initial-electron-thermalization-in-metals-measured-by-attose.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:06Z"
 merged_from: ["wiki/papers/2406.03567.md"]
-
-
 ---
 
 # Initial electron thermalization in metals measured by attosecond transient absorption spectroscopy
@@ -186,6 +182,26 @@ Trend: τ_Mg > τ_Pt > τ_Fe > τ_Co，测量值与计算值量级一致，趋�
 
 **开放问题：** (1) 磁性金属（Fe, Co）的 M_eff 精确计算和测量需求迫切，目前缺乏系统性数据；(2) 更高激发密度或更强场条件下的热化时间标定——模型预测的适用范围边界尚未厘清；(3) 该方法向更复杂系统（半导体、异质结、强关联材料）的拓展可行性；(4) ATAS 与 HHG spectroscopy 在同一样品上的联合测量——结合两种技术各自对体响应和拓扑性质的敏感优势——可能成为未来强场固体阿秒科学的重要方向（Nature Reviews Physics 2024/2025 多篇综述已指出此趋势）。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：金属中初始电子热化的阿秒瞬态吸收测量（Fano 线形时间标定 + TDDFT 态填充/LFE 分解）
+
+**原理**：HHG 阿秒脉冲列（氩气产生，20–80 eV 连续）瞬态吸收测 Mg/Pt/Fe/Co 金属薄膜（热蒸发于 30 nm Si₃N₄ 膜）：光泵浦与 HHG 驱动同带宽激发载流子，吸收边以下能量窗积分瞬态吸收 dA，指数修饰高斯拟合上升时间得初始电子热化时间；时间分辨率用 Ne 自电离态 Fano 线形在时间零点附近的消失行为标定（~5.2 fs）；理论 TDDFT 分解谱型为态填充/开放成分与局域场效应（LFE）成分，DOS 用 Quantum ESPRESSO 计算，热化时间由 1/τ=A[(πk_BT_e)²+E²]/(1+e^{−E/k_BT_e})≈AE² 关联（M_eff² 取文献值，Mg 用 FEG 公式）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 薄膜厚度 | Mg 130±1 nm、Pt 35±1 nm、Fe 18±1 nm、Co 9±2 nm（30 nm Norcada 氮化硅膜） | §材料体系 |
+| 泵浦通量/载流子密度 | Mg 20 mJ/cm²、Pt 23、Fe 29、Co 21；载流子密度 Mg 2.7×10²⁰、Pt 1.1×10²¹、Fe 1.9×10²²、Co 1.7×10²² cm⁻³ | §实验装置 |
+| 时间标定 | Ne Fano 线形法，仪器响应 ~5.2 fs；阿秒脉冲列 20–80 eV（4 fs 驱动/1.3–2.6 eV/1 kHz） | §实验装置 |
+| 积分窗 | Mg 49.2–49.7 eV；Pt 70.5–71.3 eV；Fe 51.8–52.6 eV；Co 56.5–65.2 eV | §数据分析 |
+
+**适用边界**：Fano 标定限 ~5 fs 仪器响应（更快热化不可分辨）；M_eff² 取文献值（材料间可比性受限）；TDDFT 分解依赖 ALDA 近似与基态 DOS 质量。
+**代表作**：本文（arXiv:2406.03567）；DOS：Quantum ESPRESSO
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -194,4 +210,5 @@ Trend: τ_Mg > τ_Pt > τ_Fe > τ_Co，测量值与计算值量级一致，趋�
 - [[交变磁体]]
 - [[强场超快]]
 - [[瞬态吸收光谱]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

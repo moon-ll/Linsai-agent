@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2026-2601_13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll"
 type: "papers"
 created: "2026-09-26T14:37:47Z"
-updated: "2026-09-27T04:58:36Z"
+updated: "2026-09-28T04:59:29Z"
 tags: []
-related: ["2601.10677", "arpes", "交变磁体", "量子几何反演"]
+related: ["2601.10677", "arpes", "交变磁体", "量子几何反演", "量子度规"]
 source_raw: "2026-2601.13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["NaturePhysics"]
 digest_level: "fulltext"
-
-
-
 ---
 
 • # 用动力学结构因子直接探测玻色子集体激发的量子几何张量
@@ -85,4 +79,5 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

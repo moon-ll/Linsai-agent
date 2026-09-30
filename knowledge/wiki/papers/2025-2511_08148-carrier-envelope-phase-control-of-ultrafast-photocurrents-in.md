@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in"
 type: "papers"
 created: "2026-09-27T02:33:43Z"
-updated: "2026-09-27T12:17:50Z"
+updated: "2026-09-28T04:59:11Z"
 tags: []
-related: ["Berry曲率", "general-mos2-20260905"]
+related: ["Berry曲率", "Carrier-envelope phase control of ultrafast photocurrents in layered MoS2", "general-mos2-20260905", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2025-2511.08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:50Z"
 merged_from: ["wiki/papers/2511.08148.md"]
-
-
 ---
 
 • # CEP 调控层状 MoS₂ 中超快光电流（全文深读笔记）
@@ -147,5 +143,25 @@ CEP敏感电流控制已在块体介质、半导体和石墨烯中被广泛报�
 ## 关联概念
 
 - [[Berry曲率]]
+- [[Carrier-envelope phase control of ultrafast photocurrents in layered MoS2]]
 - [[general-mos2-20260905]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超快光电流的 CEP 控制测量（楔形板扫相 + 锁相提取 CEP 分量）
+
+**原理**：测量时间积分光电流 J_photo 随 CEP 的振荡：平移 CaF₂ 楔形板引入光程差 ΔD_wedge → 相位偏移 Δφ_CEP，锁相放大提取，扣除高阶多项式背景得 CEP 依赖分量 J_CEP，拟合高斯包络×余弦模型——CEP 控制超快光电流的标准可复用技术。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 脉冲 | 5.9 fs（SHG 自相关反演 5.92 fs） | §装置配置 |
+
+**适用边界**：页面提取限装置表开头（驱动波长/强度/材料体系在后续表）；时间积分测量丢失单发信息。
+**代表作**：本文（arXiv:2511.08148）
+*方法卡回补 2026-09-28*

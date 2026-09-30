@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence"
 type: "papers"
 created: "2026-09-27T02:11:40Z"
-updated: "2026-09-27T12:17:52Z"
+updated: "2026-09-29T18:57:28Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
+related: ["2604.21021", "Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "量子度规"]
 source_raw: "2026-2604.21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:52Z"
 merged_from: ["wiki/papers/2604.21021.md"]
-
-
 ---
 
 • # Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe——α-MnTe 自发 Kerr 效应及其自掺杂依赖
@@ -141,10 +137,30 @@ merged_from: ["wiki/papers/2604.21021.md"]
 ### 潜在研究方向（Future Directions）
 未来需系统量化载流子浓度与Kerr幅度的关系，确定激活阈值；通过受控掺杂工程化Kerr响应并优化器件对比度；将电信波长Kerr成像推广至其他交变磁体作无损读出方案；进一步澄清"gossamer"剩余磁矩的微观起源（自掺杂、空位、还是理想序的微小破缺）。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：巨自发 Kerr 效应及其自掺杂依赖（零环路 Sagnac MOKE + 1550 nm + 2 µm 分辨率 + DFT k 分辨来源）
+
+**原理**：零环路光纤 Sagnac 干涉仪 MOKE 显微：共路几何中互易效应（双折射/光学旋转）自消，只隔离非互易 Kerr 信号；1550 nm/0.80 eV 通信 C 波段；扫描分辨率 2 µm；温度依赖 4He 恒温器/光斑 6 µm；DFT 算不同磁结构 Kerr 角 + k 分辨光导率追溯布里渊区来源——巨自发 Kerr 效应及其自掺杂依赖。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 波长/分辨率 | 1550 nm/0.80 eV；分辨率 2 µm；4He 恒温器扫描 6 µm | §方法卡1 |
+
+**适用边界**：页面提取限方法框架（Kerr 角/自掺杂依赖数值在结果）。
+**代表作**：本文（arXiv:2604.21021）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.21021]]
+- [[Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

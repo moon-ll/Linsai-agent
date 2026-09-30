@@ -1,21 +1,17 @@
 ---
-
-
 title: "2013-1312_1679-broadband-isolated-attosecond-pulses-generation-characteriza"
 type: "papers"
 created: "2026-08-29T17:49:51Z"
-updated: "2026-08-30T04:53:52Z"
+updated: "2026-09-28T04:58:03Z"
 tags: []
-related: ["FROG", "相位匹配"]
+related: ["FROG", "相位匹配", "量子度规"]
 source_raw: "2013-1312.1679-broadband-isolated-attosecond-pulses-generation-characteriza.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Broadband Isolated Attosecond Pulses: Generation, Characterization, and Applications
@@ -114,12 +110,6 @@ HHG 自然产生 XUV/SXR 波段超宽带 attosecond pulse trains，光谱从原�
 
 - 蒸馏自全文（deep-read）：Chini, M., Zhao, K., & Chang, Z. (2013). *Broadband Isolated Attosecond Pulses: Generation, Characterization, and Applications*. arXiv:1312.1679 [physics.optics]. University of Central Florida iFAST.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -140,3 +130,11 @@ HHG 自然产生 XUV/SXR 波段超宽带 attosecond pulse trains，光谱从原�
 **适用边界**：2013 年综述（其后 43 as 纪录/中红外进展见 2026 Roadmap）；FROG-CRAB 窄带宽近似不适合超宽带脉冲；PG 5 fs 驱动基态耗尽限制；超宽带相位表征与全带宽补偿三环节挑战未解；keV 扩展与 gigawatt 单周期脉冲（真·阿秒泵浦-探针）为展望。
 **代表作**：Chini/Zhao/Chang（UCF iFAST）arXiv:1312.1679；Hentschel 2001（孤立阿秒首演）；Sansone 2009（PG 超连续谱）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[相位匹配]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_24320-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in"
 type: "papers"
 created: "2026-08-29T04:34:53Z"
-updated: "2026-09-26T04:59:58Z"
+updated: "2026-09-28T18:53:54Z"
 tags: []
-related: ["2605.24320", "Berry曲率", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
+related: ["2605.24320", "Berry曲率", "Ultrafast Magneto-Optical Fingerprints of Altermagnetism in MnTe", "Wannier函数", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "莫尔超晶格", "贝里相位", "量子度规"]
 source_raw: "2026-2605.24320-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:41Z"
 merged_from: ["wiki/papers/2605.24320.md"]
-
-
 ---
 
 # 交变磁MnTe的超快磁光指纹：Kerr效应与Voigt效应的共存
@@ -162,12 +158,41 @@ MOVE信号源于对角光学电导率分量σ_xx − σ_yy的不等价性，该�
 
 **与课题（序参量超快读出）的关联**：该文是“瞬态磁光=序参量超快指纹”思路在交变磁体上的直接实验实现——Kerr通道读动量空间Berry曲率、Voigt通道读实空间奈尔序，两通道时标可分离（445 fs vs 642 fs/1.42 ps），可作为强场谐波/阿秒方案之外的线性光学对照路线。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超快 Kerr/Voigt 磁光双通道解耦：交变磁序参量的全光读出（泵浦-探测 + 偏振/磁场对称性分离）
+
+**原理**：全光泵浦-探测：790 nm 泵浦超快淬灭交变磁序，倍频 395 nm 探测光经正交偏振方案测瞬态磁光信号 ΔMO；利用极向几何关系 ΔMO ≈ 2r_xy/(r_xx+r_yy) + (r_xx−r_yy)/(r_xx+r_yy)·sin2θ，结合探测偏振角 θ 扫描（Kerr 偏振无关 + Voigt sin2θ 依赖）与磁场 ±18 kOe 反转（差曲线=Kerr 奇对称、和曲线=Voigt 偶对称）双重交叉分离两通道。Kerr 源自动量空间 Berry 曲率诱导的非对角电导 σ_xy，Voigt 源自面内奈尔序破缺 C₁₂ 诱导的对角各向异性 σ_xx−σ_yy；DFT（VASP GGA+U + Wannier）计算 Berry 曲率分布与光学电导张量支撑指认。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | MBE 生长 30 nm MnTe 薄膜（蓝宝石衬底），六方 P6₃/mmc，T_N ≈ 307 K；测量 80–300 K | 研究方法 |
+| 泵浦 | 790 nm（1.55 eV），通量 1.88 mJ/cm²，线偏振沿 x | 研究方法 |
+| 探测 | 倍频 395 nm，正交偏振检测，垂直入射，表面法线沿 [001] | 研究方法 |
+| 磁场 | ±18 kOe 沿 z 轴（翻转分离奇/偶对称） | 研究方法 |
+| 分离公式 | ΔMO ≈ 2r_xy/(r_xx+r_yy) + (r_xx−r_yy)/(r_xx+r_yy)·sin2θ；瞬态反射率 ΔR/R 无角向调制（排除光学各向异性） | 主要发现·发现五 |
+| Kerr 幅度 | 差曲线最大约 0.15 mrad，不随偏振角变化 | 主要发现·发现一 |
+| 动力学时间常数 | Kerr 单指数 τ_K ≈ 445 fs（电子/Berry 曲率过程）；Voigt 两步 τ_V1 ≈ 642 fs + τ_V2 ≈ 1.42 ps（自旋/奈尔序过程） | 主要发现·发现四 |
+| 300 K 辅助信号 | 仅 53 GHz 与 125 GHz 相干声学声子（与 RuO₂ 的 ~50/200 GHz 相当） | 主要发现·温度窗口 |
+
+**适用边界**：低于 T_N 的低温是观测交变磁 MO 指纹的必要条件（300 K 只剩声子振荡）；多畴结构（三个 120° 等效奈尔矢量、畴 <10 µm）依赖场冷增大畴尺寸保住净信号，超快探测中畴动力学可能影响解释；当前几何（易轴 [010]、M₃T 对称）下量子度规贡献为零，其他对称配置未必；泵浦通量 1.88 mJ/cm² 未驱动完整光致相变；泵浦偏振独立性已验证（Voigt 理论要求）。
+**代表作**：Yang, Cheng, Deng, Gao 等（中科院物理所 + HKUST + 松山湖），arXiv:2605.24320 (2026)，23 页。核心结论：Kerr+Voigt 共存是交变磁的鲁棒磁光指纹（区别于铁磁仅有 Kerr、传统 AFM 仅有 Voigt），两通道时标分离（445 fs vs 642 fs/1.42 ps）= '电子自由度快于自旋自由度'的直接观测。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2605.24320]]
 - [[Berry曲率]]
+- [[Ultrafast Magneto-Optical Fingerprints of Altermagnetism in MnTe]]
+- [[Wannier函数]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

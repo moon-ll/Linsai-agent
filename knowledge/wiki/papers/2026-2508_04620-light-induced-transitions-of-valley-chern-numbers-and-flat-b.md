@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2508_04620-light-induced-transitions-of-valley-chern-numbers-and-flat-b"
 type: "papers"
 created: "2026-09-26T13:10:39Z"
-updated: "2026-09-27T04:58:35Z"
+updated: "2026-09-28T04:59:25Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2508.04620-light-induced-transitions-of-valley-chern-numbers-and-flat-b.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 光致非扭转石墨烯-hBN 莫尔超晶格中谷陈数与平带的可逆调控（arXiv:2508.04620）
@@ -76,8 +72,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：石墨烯/hBN 莫尔双层光致谷陈数跃迁（连续介质模型 + Floquet-FHS 计算）
+
+**原理**：Moon-Koshino 连续介质模型（经紧束缚验证）描述零转角石墨烯/hBN 晶格失配莫尔超晶格：hBN 作用经简并微扰论折叠为超周期势；圆偏光经最小耦合 k→k+A(t) 引入，Sambe 空间构造 Floquet-Bloch 哈密顿量，聚焦高频区使谷陈数可捕捉主要物理；Fukui-Hatsugai-Suzuki 离散化方法（BZ 网格 link 变量+格点场强）计算光致谷陈数跃迁。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构参数 | aG≈0.2460 nm，ahBN≈0.2504 nm；费米速度 v=0.8×10⁶ m/s | §体系 |
+| hBN 势 | VN=−1.40 eV，VB=3.34 eV；层间跃迁 u0≈0.152 eV；超周期势 V0≈0.0289 eV，V1≈0.0210 eV，ψ≈−0.29 rad | §体系 |
+| Floquet 截断 | 3 个副本（m,n=−1,0,1） | §Floquet |
+
+**适用边界**：3 副本截断将结果限制在相对高频区（避免 Floquet 带交叉混沌混合）；横向场近似忽略层间跃迁的光致修正；谷陈数计算为高频简化，非完整绕数分析。
+**代表作**：本文（arXiv:2508.04620）；模型基线：Moon & Koshino；陈数方法：Fukui-Hatsugai-Suzuki
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

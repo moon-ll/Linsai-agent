@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2606_22234-fine-tuned-machine-learned-interatomic-potentials-for-twiste"
 type: "papers"
 created: "2026-09-26T14:52:00Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:59:18Z"
+tags: []
+related: ["量子度规"]
 source_raw: "2025-2606.22234-fine-tuned-machine-learned-interatomic-potentials-for-twiste.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Fine-Tuned Machine-Learned Interatomic Potentials for Twisted 2D Materials (TBG/hBN/MoS2)：结构化与振动性质研究笔记
@@ -96,5 +95,21 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：精细调优机器学习原子间势用于扭转双层（MACE-OMAT 基座 + SOAP 采样 + VASP-D3 标注）
+
+**原理**：微调流程：MACE-OMAT 基座（OMat24 训练）→ 300 K MD 轨迹经 SOAP 描述子筛代表构型（每扭角 20–30 个，从 21.79° 逐步扩展到 ~3.15°，共 150–200 构型）→ VASP 单点 DFT（PBE+D3）标注 → 联合能量-力损失训练（λ_E:λ_F=1:10 力优先；截断 6 Å、两层消息传递→有效 12 Å；80:20 划分）；小角度精度不足时补充构型重训（每体系至多一次）——扭转双层声子/结构性质的高精度 MLIP。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 训练配置 | 150–200 构型/体系；λ_E:λ_F=1:10；截断 6 Å（有效 12 Å）；80:20 划分 | §微调流程 |
+
+**适用边界**：页面提取限微调流程（声子/结构结果在后续）；SOAP 筛选代表构型的覆盖性；基座模型硬编码 6 Å 截断。
+**代表作**：本文（arXiv:2606.22234）；工具链：MACE-OMAT + SOAP + VASP(PBE+D3)
+*方法卡回补 2026-09-28*

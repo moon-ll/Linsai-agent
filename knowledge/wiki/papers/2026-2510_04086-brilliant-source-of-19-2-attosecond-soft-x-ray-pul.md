@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul"
 type: "papers"
 created: "2026-08-29T18:14:52Z"
-updated: "2026-09-26T04:59:30Z"
+updated: "2026-09-28T04:59:26Z"
 tags: []
-related: ["2508.14774", "2510.04086", "Bright 25-attosecond light pulses reach the one atomic unit of time", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "交变磁体", "相位匹配"]
+related: ["2508.14774", "2510.04086", "Bright 25-attosecond light pulses reach the one atomic unit of time", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "交变磁体", "相位匹配", "量子度规"]
 source_raw: "2026-2510.04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:00Z"
 merged_from: ["wiki/papers/2510.04086.md"]
-
-
 ---
 
 # Brilliant source of 19.2 attosecond soft X-ray pulses below the atomic unit of time
@@ -142,4 +138,23 @@ merged_from: ["wiki/papers/2510.04086.md"]
 - [[general-attosecond-streaking-20260822]]
 - [[交变磁体]]
 - [[相位匹配]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：19.2 as 软 X 射线亮源的生成与表征（Yb+OPA 1850 nm + VTGGA streaking + CFD T 形喷射靶）
+
+**原理**：两级 Ti:Sa（40 fs/7 mJ/1 kHz）+ TOPAS-HE OPA 产被动 CEP 稳定 1850 nm/45 fs → HFC 展宽压缩至 0.4 mJ/12 fs（CEP rms 88.8 mrad/1 h）→ 54 µm 焦斑/4.3×10¹⁴ W/cm² → 3.5 bar Ne 自由喷射靶 → SXR 总通量 4.8×10¹⁰ photons/s（200–380 eV）；T 形喷射靶（CFD ANSYS Fluent K-epsilon 模拟：3.5 bar Ne 200 µm 小孔→湍流+冲击波 720 m/s）；掠入射椭球镜（Zeiss，粗糙度 <0.5 nm）聚焦 SXR 至 TOF 谱仪；VTGPA streaking（Fourier 变换无关最小二乘+偶极跃迁矩阵元，误差收敛 ε=0.15%）产生并表征 19.2 as 脉冲。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 1850 nm/12 fs/0.4 mJ；CEP rms 88.8 mrad；54 µm 焦斑；4.3×10¹⁴ W/cm² | §驱动光源/HHG 生成 |
+| SXR 通量 | 4.8×10¹⁰ photons/s（200–380 eV） | §HHG 生成 |
+| 表征 | VTGPA；误差收敛 ε=0.15%；掠入射椭球镜 Zeiss（<0.5 nm） | §脉宽表征/SXR 聚焦与传输 |
+
+**适用边界**：VTGPA 检索依赖 CEP 稳定与单轨道假设（Ne 单轨道成立）；CFD 模拟限稳态流场；页面提取限方法节（19.2 as 数值在结果）。
+**代表作**：本文（arXiv:2510.04086）；工具链：TOPAS-HE OPA + HCF + ANSYS Fluent CFD + VTGPA
+*方法卡回补 2026-09-28*

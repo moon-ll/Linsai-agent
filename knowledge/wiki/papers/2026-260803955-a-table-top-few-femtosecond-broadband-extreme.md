@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260803955-a-table-top-few-femtosecond-broadband-extreme"
 type: "papers"
 created: "2026-08-29T12:30:16Z"
-updated: "2026-09-26T05:00:22Z"
+updated: "2026-09-28T05:00:09Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["固体高次谐波", "固体高次谐波产生", "电荷密度波", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-260803955-a-table-top-few-femtosecond-broadband-extreme.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 # A table-top few-femtosecond broadband extreme-ultraviolet absorption spectrometer with cryogenic cooling
@@ -177,7 +175,26 @@ c-UBXAS 成功同时采集了 **IN₄,₅** 与 **Ni M₂,₃** 两个吸收边�
 
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[电荷密度波]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：桌面化低温宽波段 XUV 吸收光谱 c-UBXAS（HHG + 空心光纤压缩 + 20–350 K 低温腔 + NiI₂ 基准）
+
+**原理**：Ti:sapphire 放大器经 6.4 m 空心光纤（700 µm 内径、20 psi He 自相位调制）+ 8 对啁啾镜压缩至 3.4 fs，在 22–73 eV 产生 HHG；90:10 分束泵浦/探测，XUV 聚焦入低温腔（OFHC 铜 9 槽样品盒 + 负载锁 + 闭环 ⁴He 制冷机 + PID 温控），与 NIR 泵浦 ~4° 交叉；XUV 能量校准用 He/Ne/Ar 原子共振表 + Al L₂,₃ 边内参；时间分辨在每个延迟交替采 pump-off/on 各 20 次平均得 ΔI(E,t)；机器视觉图像配准实时补偿热漂移（残余 <1 µm）实现自动化温度扫描。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 光源链 | Coherent Legend Elite Duo HE 5 mJ 输入 → HCF 输出 3 mJ（pulse-to-pulse 涨落 0.21% rms）→ 3.4 fs FWHM；HHG 介质 Ar 50 Torr（Macor 气体盒 500 µm 孔）；运作真空 7.9×10⁻⁵ Torr；Ni 环面镜 2.4° 掠入射重焦 | 研究方法·仪器架构 |
+| 性能指标 | 光谱 22–73 eV 连续覆盖；HHG 光子通量 2×10⁸ photons/pulse（到探测器）；仪器能量分辨率 24–42 meV；时间分辨率 9.8±0.7 fs（误差函数宽度）；最短延迟扫描范围 3.3 ns；温度 20–350 K（当前极限 20 K 而非 4 K——辐射屏蔽未延伸至样品架）；XUV 焦斑 97.4×92.3 µm²（刀口）；预时间零点噪声底 0.3–0.7 mOD；16 小时峰位稳定性 0.2 pixel（~1 meV）、积分强度 rms 涨落 3.6% | 研究方法·关键测量协议 / 主要发现·仪器性能指标 |
+| NiI₂ 基准 | 层状卤化物两阶段相变：75 K 以下顺磁→AFM；59 K 以下菱方→单斜畸变 + proper-screw 螺旋磁结构（type-II 多铁）；c-UBXAS 同时采集 IN₄,₅ 与 Ni M₂,₃ 两吸收边温度依赖谱——元素分辨跨磁相变演化 + fs 光致动力学 | 主要发现与核心结论·基准测试 |
+
+**适用边界**：最低温 20 K（非 4 K，需辐射屏蔽重设计方可入自旋液体/量子临界区）；24–42 meV 分辨率对极窄线宽特征（RIXS、分子振动）不足；光谱 22–73 eV 低于 C K-edge（无法探轻元素）；泵浦-探测窗口上限 3.3 ns（µs–ms 慢弛豫需另配）；HHG 产额跨光谱区通量均匀性待优化；不支持原位磁场。
+**代表作**：arXiv:2608.03955（c-UBXAS 桌面化低温 XUV 吸收平台）。强场接口：22–73 eV 覆盖 Ni/Co/Fe M₂,₃ 边——交变磁/莫尔量子材料的元素分辨超快探测；'平衡电子结构-演生序-非平衡动力学'三者关联的完整实验框架；HCF 压缩 + HHG 室设计可直接作为本组建台参照。
+*方法卡回补 2026-09-28*

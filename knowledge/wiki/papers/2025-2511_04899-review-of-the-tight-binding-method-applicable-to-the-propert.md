@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2511_04899-review-of-the-tight-binding-method-applicable-to-the-propert"
 type: "papers"
 created: "2026-08-29T03:30:37Z"
-updated: "2026-09-26T04:59:09Z"
+updated: "2026-09-28T04:59:11Z"
 tags: []
-related: ["2511.04899", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2511.04899", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "贝里相位", "量子度规"]
 source_raw: "2025-2511.04899-review-of-the-tight-binding-method-applicable-to-the-propert.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1039/D5CP03472H"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:05Z"
 merged_from: ["wiki/papers/2511.04899.md"]
-
-
-
 ---
 
 • # Review of the tight-binding method applicable to the properties of moiré superlattices
@@ -307,4 +301,23 @@ merged_from: ["wiki/papers/2511.04899.md"]
 - [[2511.04899]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：紧束缚方法综述（莫尔几何构造 + Slater-Koster pz 轨道框架）
+
+**原理**：理论综述+典型算例：梳理原子论 TB 构造流程与数值实现——莫尔几何：A_m=a_G/(2|sin θ/2|)，共格超胞整数对 (n,m) 满足 cos θ=(n²+4nm+m²)/[2(n²+nm+m²)]；石墨烯基莫尔材料 TB 哈密顿量限 p_z 轨道 H₀=Σεc†c+Σtc†c，跃迁 Slater–Koster 关系 t_ij=n²V_ppσ+(1−n²)V_ppπ。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 莫尔几何 | A_m=a_G/(2|sinθ/2|)；cosθ=(n²+4nm+m²)/[2(n²+nm+m²)] | §莫尔几何构造 |
+
+**适用边界**：综述性页面（ pz 单粒子截断，多轨道/ SOC 推广见后文）；无统一数值基准。
+**代表作**：本文（arXiv:2511.04899）
+*方法卡回补 2026-09-28*

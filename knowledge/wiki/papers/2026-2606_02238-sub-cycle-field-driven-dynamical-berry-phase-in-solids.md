@@ -1,24 +1,18 @@
 ---
-
-
 title: "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记"
 type: "papers"
 created: "2026-08-15T21:56:39Z"
-updated: "2026-09-26T05:00:01Z"
+updated: "2026-09-28T04:59:52Z"
 tags: ["强场超快光学", "阿秒科学", "Berry相位", "固体高次谐波", "亚周期动力学", "瞬态量子相位", "论文精读"]
-related: ["2606.02238", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids", "key-transient-quantum-phase-optical-20260726", "固体HHG", "固体高次谐波", "强场超快", "拓扑绝缘体", "拓扑超快动力学", "电子-空穴动力学", "相位匹配", "瞬态量子相位测量"]
+related: ["2606.02238", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids", "key-transient-quantum-phase-optical-20260726", "光波电子学", "固体HHG", "固体高次谐波", "强场超快", "拓扑绝缘体", "拓扑超快动力学", "电子-空穴动力学", "相位匹配", "瞬态量子相位测量"]
 source_raw: "2026-2606.02238-sub-cycle-field-driven-dynamical-berry-phase-in-solids.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:43Z"
 merged_from: ["wiki/papers/2606.02238.md"]
-
-
 ---
 
 # Sub-cycle field-driven dynamical Berry phase in solids（固体中亚周期强场驱动的动力学Berry相位）
@@ -115,22 +109,6 @@ Gap：在同时具备时间反演(TR)对称与空间反演对称的中心对称�
 - [arXiv 2606.02238](https://arxiv.org/abs/2606.02238)
 - 导入自 hermes 深度分析（2026-08-14T11:27:57Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.02238]]
-- [[Berry曲率]]
-- [[Sub-cycle field-driven dynamical Berry phase in solids]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[固体HHG]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[拓扑超快动力学]]
-- [[电子-空穴动力学]]
-- [[相位匹配]]
-- [[瞬态量子相位测量]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -153,3 +131,21 @@ Gap：在同时具备时间反演(TR)对称与空间反演对称的中心对称�
 **适用边界**：中心对称宽带隙 MgO 体系（本征破缺反演的 TMD 推广未做）；Berry 相位实部主导于虚部的定量结论依赖绝热近似（IR/THz 时间尺度分离）；40 fs IR 的脉冲长度限制亚周期分辨上限；12 带 SBE 的带截断与退相位参数对定量精度的影响未系统讨论。
 **代表作**：arXiv:2606.02238（Dudovich 组 Weizmann + Ivanov + 彭良友北大）；Vampa/Liu（THz 调制 HHG 先导）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.02238]]
+- [[Berry曲率]]
+- [[Sub-cycle field-driven dynamical Berry phase in solids]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[光波电子学]]
+- [[固体HHG]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[拓扑超快动力学]]
+- [[电子-空穴动力学]]
+- [[相位匹配]]
+- [[瞬态量子相位测量]]
+<!-- /linsai-wikilinks -->

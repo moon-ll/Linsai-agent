@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_10304-probing-lattice-fluctuations-using-solid-state-high-harmonic"
 type: "papers"
 created: "2026-08-29T03:33:23Z"
-updated: "2026-09-26T04:59:48Z"
+updated: "2026-09-28T04:59:40Z"
 tags: []
-related: ["Probing lattice fluctuations using solid-state high-harmonic spectroscopy", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Probing lattice fluctuations using solid-state high-harmonic spectroscopy", "三步模型", "光波电子学", "固体高次谐波", "固体高次谐波产生", "密度泛函微扰理论", "强场超快", "电荷密度波", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.10304-probing-lattice-fluctuations-using-solid-state-high-harmonic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:29Z"
 merged_from: ["wiki/papers/2604.10304.md"]
-
-
 ---
 
 # 利用固体高次谐波光谱探测晶格涨落
@@ -263,9 +259,29 @@ Hits both of your solid-HHG pillars. Conceptually the largest impact: 'T2 is no 
 
 - [[Probing lattice fluctuations using solid-state high-harmonic spectroscopy]]
 - [[三步模型]]
+- [[光波电子学]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[密度泛函微扰理论]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体 HHG 光谱学探测晶格涨落（Re₆Se₈Cl₂ 单晶 3.5 µm 驱动 + 声子模式分辨）
+
+**原理**：Re₆Se₈Cl₂ 单晶（CVT 生长）固体 HHG 光谱学探测晶格涨落：3.5 µm/85 fs/1.12 TW/cm² 驱动（0.35 eV 远低于带隙 1.5 eV），声子模式分辨的亚周期晶格涨落探测。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 3.5 µm/85 fs/1.12 TW/cm²；0.35 eV 远低于带隙 1.5 eV | §实验方法 |
+
+**适用边界**：页面提取限方法框架开头（晶格涨落结果在后续）。
+**代表作**：本文（arXiv:2604.10304）
+*方法卡回补 2026-09-28*

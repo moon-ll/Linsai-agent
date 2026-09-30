@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2412_01989-terahertz-stimulated-parametric-downconversion-of-a-magnon-m"
 type: "papers"
 created: "2026-08-29T10:39:32Z"
-updated: "2026-09-26T04:58:25Z"
+updated: "2026-09-28T04:58:33Z"
 tags: []
-related: ["MnPS3"]
+related: ["MnPS3", "贝里相位", "量子度规"]
 source_raw: "2024-2412.01989-terahertz-stimulated-parametric-downconversion-of-a-magnon-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Terahertz stimulated parametric downconversion of a magnon mode in an antiferromagnet  
@@ -87,8 +83,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：磁振子模的 THz 受激参量下转换（ErFeO₃ 倾斜反铁磁体 + 双自旋哈密顿量解析）
+
+**原理**：浮区法 ErFeO₃ 单晶（1.5 mm，(010) 切割，Laue 定向）Γ₄ 相倾斜反铁磁（Fe 自旋沿 a 轴反平行、微倾 c 轴产弱净磁化 M）：强 THz 场泵浦双磁振子对（qFM 与 qAFM 模）实现受激参量下转换；均匀双自旋哈密顿量 H=nJ S₁S₂+n D·(S₁×S₂)−Σ(K_a S²_ia+K_c S²_ic)（n=6，K_c 随温度描述自旋重取向）解析给出 BZ 中心磁振子频率 ℏΩ_σ=2S√(n(J+K_a)(K_a−K_c))、ℏΩ_γ=S√(4nJK_a+4K_a(K_a−K_c)+n²D²)。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | ErFeO₃ 单晶 1.5 mm；浮区法；(010) 切割；Pbnm 正交钙钛矿；T_N≈643 K、自旋重取向 96 K | §材料体系 |
+| 哈密顿量 | n=6（最近邻数）；J/D 对称与反对称交换；K_a/K_c 各向异性（K_c 温变） | §理论模型 |
+
+**适用边界**：均匀双自旋模型（完整磁子带结构简化为 Γ 点）；K_c 温变参数化经验性；强 THz 场下的非线性耦合系数未在本节定量化。
+**代表作**：本文（arXiv:2412.01989）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[MnPS3]]
+- [[贝里相位]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,18 +1,17 @@
 ---
-
-
 title: "2016-1604_03732-sub-cycle-control-of-terahertz-high-harmonic-generation-by-d"
 type: "papers"
 created: "2026-08-29T11:52:41Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:04Z"
+tags: []
+related: ["莫尔超晶格", "量子度规"]
 source_raw: "2016-1604.03732-sub-cycle-control-of-terahertz-high-harmonic-generation-by-d.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Sub-cycle control of terahertz high-harmonic generation by dynamical Bloch oscillations
@@ -84,11 +83,6 @@ related: []
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -110,3 +104,10 @@ _暂无关联概念_
 **适用边界**：块体 GaSe 单体系（二维材料/范德华异质结/莫尔/拓扑推广未做）；未直接产生孤立阿秒脉冲（CEP+波形整形合成孤立瞬态待发展）；五带模型（电声耦合/载流子-载流子散射/缺陷/退相位未含）；偏振/椭偏率/双脉冲延迟调控未系统扫描；3 kHz 重频/30 μJ THz 能量的重复频率与器件集成限制。
 **代表作**：arXiv:1604.03732；Ghimire 2011（块体 HHG 首观测）；Golde/Kira/Koch（微观理论）；Bloch & Zener（Bloch 振荡预言）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -78,3 +78,13 @@ review_status: "pending"
 - [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子光光子统计的确定性整形（deterministic shaping，机制待核）
+
+**原理**：按预设目标分布反向设计驱动光的量子态（photon-number distribution 整形），无后选择/概率筛除；机制候选：参数过程中调泵浦/种子参数裁剪 P(n)、多模干涉+线性光学网络+反馈、腔/circuit-QED 条件相移或耗散工程——均待正文确认。
+
+**适用边界**：页面为摘要级精读（has_pdf=false，confidence 0.35），无正文公式与装置参数；整形在制备端还是演化端、可达分布集合（亚泊松/Fock/binomial/负二项）大小均未验证；不虚构参数。
+**代表作**：Compton & Kuzyk (2024)；正文 PDF 获取后更新
+*方法卡回补 2026-09-27*

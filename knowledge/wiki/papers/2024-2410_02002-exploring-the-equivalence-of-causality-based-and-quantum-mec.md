@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2410_02002-exploring-the-equivalence-of-causality-based-and-quantum-mec"
 type: "papers"
 created: "2026-09-26T13:58:31Z"
-updated: "2026-09-27T04:58:08Z"
+updated: "2026-09-28T04:58:29Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["2410.02002", "交变磁体", "强场超快", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2024-2410.02002-exploring-the-equivalence-of-causality-based-and-quantum-mec.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Exploring the equivalence of causality-based and quantum mechanics-based sum rules for harmonic generation in nonlinear optical materials
@@ -87,9 +83,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SHG 因果性和规则与跃迁偶极矩新约束的推导（分式分解基 + 广义 TRK 双路线验证）
+
+**原理**：四步纯理论：① 由 Scandolo–Bassani 已证的 SHG K-K 关系（χ⁽²⁾、ω²χ⁽²⁾、ω⁴χ⁽²⁾ 解析性与高频衰减）得三条积分和规则（∫ω·Imχ⁽²⁾=0、∫ω³·Imχ⁽²⁾=0、∫ω⁵·Imχ⁽²⁾=−(π/16)(e³N/m³)⟨∂³V/∂x³⟩₀）；② 对 sum-over-states 做分式分解，得 Im{χ⁽²⁾} 的新表示基：每谐振频率两个 δ 函数（单/双光子谐振，后者 1/2 权重 γₙ/2 展宽）+ 双共振 δ′；③ 离散化得非线性振子强度三条离散和规则，消元得跃迁偶极矩新和规则（式 14 自动满足，15/16 为实质新约束）；④ 独立验证：广义 TRK（Kuzyk 型三重对易子）重导式 15/16，与因果性路线完全一致。注意 Im{χ⁽²⁾} 只描述非线性极化相位关系、非吸收/增益。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 三条积分和规则 | ∫₀^∞ω·Imχ⁽²⁾dω=0；∫₀^∞ω³·Imχ⁽²⁾dω=0；∫₀^∞ω⁵·Imχ⁽²⁾dω=−(π/16)(e³N/m³)⟨∂³V/∂x³⟩₀ | 式(2)-(4) |
+
+**适用边界**：一维模型框架（三维张量推广未给出）；γ→0⁺ 极限（有限展宽修正未计）；适用中心对称破缺介质的 χ⁽²⁾ 响应。
+**代表作**：本文（arXiv:2410.02002）；SHG K-K 基础：Scandolo–Bassani, PRB 51, 6925 & 6928 (1995)
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2410.02002]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

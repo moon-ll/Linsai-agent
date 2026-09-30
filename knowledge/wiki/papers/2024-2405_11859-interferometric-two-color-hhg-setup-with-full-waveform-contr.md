@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2405_11859-interferometric-two-color-hhg-setup-with-full-waveform-contr"
 type: "papers"
 created: "2026-09-27T02:18:50Z"
-updated: "2026-09-27T04:58:05Z"
+updated: "2026-09-28T04:58:21Z"
 tags: []
-related: ["2405.11859", "三步模型", "固体高次谐波", "强场超快", "波形控制", "高次谐波产生"]
+related: ["2405.11859", "三步模型", "固体高次谐波", "强场超快", "波形控制", "贝里联络", "高次谐波产生"]
 source_raw: "2024-2405.11859-interferometric-two-color-hhg-setup-with-full-waveform-contr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 双色HHG干涉装置：基于SLM实现全波形控制的高灵活双色高次谐波产生装置
@@ -112,6 +108,24 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：干涉式 ω/2ω 双色 HHG 全波形控制装置（SLM 波前整形 + 延迟稳定 + 截止拓展）
+
+**原理**：干涉式双色合成 E=√[(1−R)I_tot]cos(ωt)+√[RI_tot]cos(2ωt+φ)（R=I_SH/I_tot 为 SH 强度占比、φ 为相对相位）：SH 破缺相邻半周对称性产生偶次谐波并改变回碰电子能量分布，相同总强度下截止可超单色极限 E_max=I_p+3.17U_p；SLM 波前整形与延迟稳定保证双色场全波形（强度比 R 与相位 φ）可控可重复；三步模型解析半经典动力学。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光源 | Pharos（Light Conversion，Yb）；180 fs；1030 nm；10 kHz；700 µJ 输出 | §III A |
+| 分束/倍频 | 80% 反射入 1030 nm 臂 / 20% 透射；1 mm 厚 BBO（1030→515 nm） | §III A |
+
+**适用边界**：页面提取限 §III A–E（后续测量环节未见）；双色延迟稳定性由装置机械/反馈决定（本页未给稳定度数据）；R 动态调节范围依赖 BBO 调谐与波前整形精度。
+**代表作**：本文（arXiv:2405.11859）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -120,5 +134,6 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[波形控制]]
+- [[贝里联络]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

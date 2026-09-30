@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2020-2006_09376-visualization-of-two-dimensional-transition-dipole-moment-te"
 type: "papers"
 created: "2026-08-29T10:41:48Z"
-updated: "2026-08-29T10:53:35Z"
+updated: "2026-09-28T04:58:08Z"
 tags: []
-related: ["三步模型"]
+related: ["三步模型", "莫尔超晶格"]
 source_raw: "2020-2006.09376-visualization-of-two-dimensional-transition-dipole-moment-te.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["NaturePhysics"]
 digest_level: "fulltext"
-
-
-
 ---
 
 # 利用高次谐波可视化动量空间中二维跃迁偶极矩纹理
@@ -252,11 +246,6 @@ $$\mathbf{D}_{cv}^*(\mathbf{k}_r) \propto \mathbf{j}_{er}(\omega) / (\alpha(\the
 
 - 蒸馏自全文（deep-read）：K. Uchida, V. Pareek, K. Nagai, K. M. Dani, and K. Tanaka, "Visualization of two-dimensional transition dipole moment texture in momentum space using high-harmonic generation spectroscopy," arXiv:2006.09376 (2020).
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -278,3 +267,10 @@ $$\mathbf{D}_{cv}^*(\mathbf{k}_r) \propto \mathbf{j}_{er}(\omega) / (\alpha(\the
 **适用边界**：基于简单二能带/单等能线近似（多能带简并体系 TDM-HHG 关系复杂化）；依赖 interband-resonant 主导假设（intraband 可忽略限于 BP）；中心对称材料（无偶次谐波）；更高能量区 TDM 因信噪比无法重建；H7/H9 偏振数据未充分分析；实验-理论 3 倍差异根源（波函数细节/远程键合/激子效应）未定；薄至 30 nm 假设 bulk 响应、忽略传播；未做时间分辨。
 **代表作**：Uchida, Pareek, Nagai, Dani, Tanaka, arXiv:2006.09376（Nat. Phys. 级）；Ghimire 2011（固体 HHG 脉络）；Takao tight-binding（BP 能带）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

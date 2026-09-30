@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_23253-attosecond-shaping-of-high-current-pulsed-electron"
 type: "papers"
 created: "2026-08-29T15:29:23Z"
-updated: "2026-09-26T04:59:57Z"
+updated: "2026-09-28T04:59:48Z"
 tags: []
-related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2605.03794", "2606.31573", "Attosecond shaping of high-current pulsed electron beams", "Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline", "交变磁体", "强场超快", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
+related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2605.03794", "2606.31573", "Attosecond shaping of high-current pulsed electron beams", "Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
 source_raw: "2026-2605.23253-attosecond-shaping-of-high-current-pulsed-electron.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:39Z"
 merged_from: ["wiki/papers/2605.23253.md"]
-
-
 ---
 
 • # 阿秒整形高电流脉冲电子束：自建37 keV电子束线中的亚光周期束团产生
@@ -213,5 +209,29 @@ Gap: 此前阿秒电子脉冲的演示(如 BaWa++ 等)都是亚相对论 30 keV 
 - [[Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波自旋流作为交变磁自旋群对称性的动力学探针]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双 SiN 膜 ponderomotive 调制 + 自由传播压缩的高电流阿秒电子束团化
+
+**原理**：foil-1 施加周期性能量调制，电子自由传播 2.6 mm 起时间透镜作用（高能追上低能形成亚光周期微脉冲串），foil-2 完成束团化并用于阿秒条纹表征；x-z 平面 foil-1 倾角取 tanθ_xz = v_e/c（37 keV 对应 20°）补偿聚焦角导致的电子-光延迟散布至 <1 fs；束团宽度用一维点粒子模拟 + 到达时间抖动 σ_t 标定，能量分布质心（CoM）振荡振幅作束团含量代理。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 电子束线 | 自建 37 keV（v_e = 0.36c）；钨 <310> 针尖双光子发射；重复频率 200 kHz | 研究方法 |
+| 驱动激光 | 1033 nm、190 fs、200 kHz | 研究方法 |
+| 双膜几何 | 两片 20 nm SiNₓ 膜，间隔 2.6 mm；θ_xz = 20°（tanθ = v_e/c）；总透射率约 17%（单膜 40%） | 研究方法 / 主要发现 |
+| 能量调制 | foil-2 峰值场 9×10⁷ V/m（1.8 eV 调制）；最低 2×10⁷ V/m（0.3 eV）仍可分辨阿秒调制 | 研究方法 / 主要发现 |
+| 激光焦点与束斑 | 光斑 140×300 µm（1/e²，膜后焦点避 Gouy 相位）；电子束斑 12×16 µm；半角 0.3 / 2.3 mrad | 研究方法 |
+| 能谱诊断 | 90° 磁棱镜（偏转半径 100 mm）+ 八极透镜 + MCP；分辨率 3.2 eV FWHM @ 37 keV；延迟步长 0.23 fs，5–10 次扫描平均 | 研究方法 |
+| 束团指标 | 1.3±0.2 fs FWHM / 0.5±0.1 fs RMS；290 fs 包络内 84 个微脉冲、间隔一个光周期 3.44 fs；σ_t 标定 0.4 fs | 主要发现与核心结论 |
+| 电流容忍 | 2 electrons/pulse 完整测量（无狭缝至 ~3 e⁻/pulse 无显著展宽）；16 electrons/pulse + 15 eV FWHM 展宽下仅 2 eV 调制仍观测到 CoM 振荡（振幅 0.09 eV） | 主要发现与核心结论 |
+
+**适用边界**：谱仪 3.2 eV 分辨率无法直接分辨光子阶边带，束团宽度靠模型拟合反演；能量-时间啁啾未直接测量（大展宽束的振幅高于无啁啾模拟，归因于光周期内瞬时展宽窄）；膜片激光热致曲率引入角度相关延迟偏移（|α_yz|>1 mrad 时约 0.2 fs）；每微脉冲仍近单电子，每微脉冲多电子需中红外/远红外驱动或预聚束/THz 单色器。
+**代表作**：RIKEN 自建 37-keV 束线（arXiv 2605.23253）；方案上游：Morimoto & Baum 双膜 ponderomotive 调制理论；同域：Priebe/Kozák TEM 阿秒脉冲串、硅介电激光加速器微束团。
+*方法卡回补 2026-09-28*

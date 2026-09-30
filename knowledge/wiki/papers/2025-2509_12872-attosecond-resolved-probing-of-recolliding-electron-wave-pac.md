@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2509_12872-attosecond-resolved-probing-of-recolliding-electron-wave-pac"
 type: "papers"
 created: "2026-08-29T04:41:03Z"
-updated: "2026-09-26T04:59:02Z"
+updated: "2026-09-28T04:59:03Z"
 tags: []
-related: ["2509.12872", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "相位匹配"]
+related: ["2509.12872", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "相位匹配", "莫尔超晶格", "贝里相位", "量子度规"]
 source_raw: "2025-2509.12872-attosecond-resolved-probing-of-recolliding-electron-wave-pac.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:57Z"
 merged_from: ["wiki/papers/2509.12872.md"]
-
-
 ---
 
 • # 液体与 aqueous solutions 中 recolliding electron wave packets 的阿秒分辨探测
@@ -238,15 +234,6 @@ merged_from: ["wiki/papers/2509.12872.md"]
 
 **来源**: arXiv:2509.12872, https://arxiv.org/abs/2509.12872, ETH Zürich / MPSD / DESY (2025)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2509.12872]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -271,3 +258,16 @@ merged_from: ["wiki/papers/2509.12872.md"]
 **适用边界**：两发射体模型在 ≳1 M 失效（电子-离子散射/溶液结构变化）；团簇计算 IPA+固定核，PBE 光学带隙 6.8 eV 低于实验 ~8.8 eV；超胞计算需 0.9 倍实验密度复现尖锐抑制（暗示射流受热降密度）；主动法提取的是最优相位延迟而非绝对发射时间；仅覆盖第一 plateau（≤~19 eV）。
 **代表作**：Dudovich et al. 2006（双色场阿秒干涉）；Mondal et al. / Wörner 组（ETH Zurich/MPSD 2025）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2509.12872]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

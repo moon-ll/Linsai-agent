@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2501_17140-interlayer-hopping-between-surface-mott-insulator-and-bulk-b"
 type: "papers"
 created: "2026-09-25T17:58:34Z"
-updated: "2026-09-26T04:58:34Z"
+updated: "2026-09-28T04:58:39Z"
 tags: []
-related: ["arpes", "dmft", "强场超快"]
+related: ["arpes", "dmft", "强关联体系", "强场超快"]
 source_raw: "2025-2501.17140-interlayer-hopping-between-surface-mott-insulator-and-bulk-b.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 1T-TaS2 层间 Mott 绝缘体与带绝缘体跃迁（2501.17140）深度研究笔记
@@ -76,10 +72,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：表面 Mott 绝缘体与体相带间跃迁的 HREELS/FTIR/DMFT 联合（1T-TaS₂ CCDW 表面态）
+
+**原理**：实验：CVT 生长 1T-TaS₂（Ta:S=1:2 + 0.2 g 碘，850/750 °C 双温区 10 天冰水淬火）；HREELS（UHV 1×10⁻¹⁰ mbar 原位解理，65°/65°，入射 110 eV 对应最强表面敏感、探测深度仅 5 Å，LEED 确认 T_c=187 K/T_w=213 K）单轮升降温全程测；FTIR（6 meV–4 eV 近正入射，金/铝定标 R(ω)，Hagen-Rubens + 常数外推 + X 射线散射函数高能外推，KK 变换得 σ₁/ε₁/ε₂）。理论：WIEN2K APW+lo（PBE）√13×√13 超胞弛豫 + Wannier90 单层单带 TB（带宽 w=0.04 eV）；TRIQS CTHyb DMFT；slab 模型含层间跃迁（层内 t_aa=0.2 eV 按实验带激发能设定、层间 t_ab 可调，David 星错位使其远小于 t_aa），三对角哈密顿截断 7 层 + Löwdin 降维自能 embedding；最大熵解析延拓 + σ(Ω)~∫AA[f−f]/Ω（忽略偶极矩阵元）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVT 生长 | Ta:S=1:2 + 0.2 g 碘；850 °C/750 °C 双温区 10 天；冰水淬火 | §样品 |
+| HREELS | 入射/散射 65°；入射能量 110 eV（探测深度 ~5 Å）；T_c=187 K、T_w=213 K | §HREELS |
+| 模型参数 | 单层带宽 w=0.04 eV；t_aa=0.2 eV；slab 7 层 + Löwdin embedding | §理论 |
+
+**适用边界**：忽略偶极矩阵元的光学电导近似；t_ab 可调参数由谱形拟合约束（非第一性）；表面态体态分离依赖 5 Å 探测深度假设。
+**代表作**：本文（arXiv:2501.17140）；工具链：WIEN2K + Wannier90 + TRIQS(CTHyb)
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[dmft]]
+- [[强关联体系]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_09054-altermagnetism-induced-spin-resolved-electronic-st"
 type: "papers"
 created: "2026-08-29T13:02:34Z"
-updated: "2026-09-26T05:00:27Z"
+updated: "2026-09-28T05:00:13Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "拓扑边缘态", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.09054-altermagnetism-induced-spin-resolved-electronic-st.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Altermagnetism-Induced Spin-resolved Electronic Structure in Janus FeX₀.₅Y₀.₅ Monolayers (X, Y = S, Se, Te)
@@ -92,4 +88,23 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Janus FeX₀.₅Y₀.₅ 交变磁 + 拓扑 + 近室温 T_N（同论文另一蒸馏记录，薄卡）
+
+**原理**：与本库 260809054 记录同源：铁基超导母体 Janus 化（上下表面不同硫族 X₀.₅Y₀.₅）引入子格不对称，自旋空间对称性 PT → C₄T 诱导交变磁性（微观来源为 x/y 次近邻 Fe 经 Se/Te pz 轨道超交换不同）；DFT 能带全 BZ 自旋劈裂（Fe dz² 主导）；SOC 开隙 38–51 meV、Z₂ = 1 量子自旋霍尔绝缘体；面内应变 −2%–2% 把谷极化隙在 −40 至 25 meV 连续可调。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 关键数值 | T_N：FeSe₀.₅Te₀.₅ 415 K / FeS₀.₅Te₀.₅ 335 K / FeS₀.₅Se₀.₅ 360 K（均高于室温）；SOC 隙 51.4/38.3/47.1 meV；交换参数（FeSe₀.₅Te₀.₅）J₁ = −43.17、J₂ₐ = −52.09、J₂ᵦ = −62.61 meV；层间电荷转移 0.19–0.5 e/超胞、偶极矩 0.15–0.21 eÅ | 主要发现与核心结论（同源记录） |
+
+**适用边界**：与本库 2026-260809054 键为同一论文的双蒸馏页，键不同须分别入台账；GGA+U（U = 1.0 eV）未涉动态关联；谷极化反常霍尔电导仅定性；纯理论、可控制备与交变磁序表征未验；强场/超快响应未触及。
+**代表作**：arXiv:2608.09054（Janus FeX₀.₅Y₀.₅）。强场接口：38–51 meV 拓扑带隙处于中红外-THz 可及范围——强场 HHG 全光探针读自旋-谷极化与拓扑边界态。
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2505_00239-altermagnetic-band-splitting-in-10-nm-epitaxial-crsb-thin-fi"
 type: "papers"
 created: "2026-08-29T04:49:34Z"
-updated: "2026-09-26T04:58:42Z"
+updated: "2026-09-28T04:58:47Z"
 tags: []
-related: ["2505.00239", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["2505.00239", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2025-2505.00239-altermagnetic-band-splitting-in-10-nm-epitaxial-crsb-thin-fi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:35Z"
 merged_from: ["wiki/papers/2505.00239.md"]
-
-
 ---
 
 • # Altermagnetic band splitting in 10 nm epitaxial CrSb thin films
@@ -139,6 +135,27 @@ merged_from: ["wiki/papers/2505.00239.md"]
 
 报告生成时间：2026-09-09，课题 `general-order-parameter-ultrafast-readout-20260727`，子任务完成。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb(0001) 外延薄膜 MBE 生长 + 真空互联 ARPES（交变磁自旋劈裂厚度依赖测量）
+
+**原理**：MBE 在 SrTiO₃(111) 衬底上经约 2 nm Sb₂Te₃ 缓冲层外延生长 CrSb(0001) 薄膜（10–100 nm），用定制超高真空 suitcase 把生长腔与 ALS/SSRL 同步辐射 ARPES 端无大气暴露互联；低温 ARPES 测 k_z 高对称平面（Γ-M-K 与 A-H-L）自旋劈裂的厚度/结晶质量依赖，PNR 深度剖面确认 CrSb 层内自旋补偿无净磁化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 生长 | 240 °C，Cr:Sb 束流等效压比 1:5.8，速率 0.2 nm/min（10 nm 样品降至 0.04 nm/min），本底真空 <5×10⁻¹⁰ mbar | §生长 |
+| 缓冲层/失配 | Sb₂Te₃ 约 2 nm；预期面内晶格失配约 4.3% | §生长 |
+| 结构表征 | RHEED 条纹图案、XRD 2θ-ω + φ 扫描、HAADF-STEM + EDX（Cr:Sb=1:1）、AFM Rq ~1 nm/µm² | §表征 |
+| 磁性验证 | PNR 300 K、1 T 面内场，nSLD/mSLD 深度剖面（50/100 nm 样品）；霍尔测量确认 300 K 无 AHE | §磁性与能带 |
+| ARPES | 低温 ~10 K 同步辐射 20–100 eV（p 偏振，DA30L）；室温 He 灯 21.2 eV，能量分辨率 6 meV | §能带 |
+
+**适用边界**：Sb₂Te₃ 缓冲层中 Cr 掺杂诱导弱铁磁信号（非 CrSb 本征）；结果依赖薄膜厚度与生长速率（10 nm 样品需 5 倍慢速）；真空 suitcase 传输链路是结果可复现的前提。
+**代表作**：本文（arXiv:2505.00239）；CrSb 自旋劈裂对照：Nat. Commun. 15, 2116；PRL 133, 206401
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -148,4 +165,5 @@ merged_from: ["wiki/papers/2505.00239.md"]
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

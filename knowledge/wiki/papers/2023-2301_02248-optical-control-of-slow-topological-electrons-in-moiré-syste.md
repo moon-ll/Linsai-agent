@@ -1,18 +1,17 @@
 ---
-
-
 title: "2023-2301_02248-optical-control-of-slow-topological-electrons-in-moiré-syste"
 type: "papers"
 created: "2026-08-29T10:49:21Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:12Z"
+tags: []
+related: ["莫尔超晶格"]
 source_raw: "2023-2301.02248-optical-control-of-slow-topological-electrons-in-moiré-syste.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Optical Control of Slow Topological Electrons in Moiré Systems
@@ -114,11 +113,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -140,3 +134,9 @@ _暂无关联概念_
 **适用边界**：连续波稳态框架（少周期脉冲下 Floquet 稳态能否建立/慢电子解耦的瞬态动力学开放——HHG/阿秒条纹常用少周期）；弱散射 Floquet-玻尔兹曼（强关联 Hartree-Fock/对称性破缺稳态相未探）；声子速度取单层石墨烯近似（hBN 封装/衬底光学声子/无序/非均匀屏蔽未计）；高频驱动激活色散带与 Umklapp 冷却通道需重评；σ_xy 是 Berry 曲率×占据卷积——直接光学读出 Berry 曲率（HHG 偏振/圆二色/阿秒瞬态吸收）为延伸建议；TMD 莫尔/ABC 三层推广未做。
 **代表作**：arXiv:2301.02248；Bistritzer-MacDonald 模型；Esin-Rudner-Lindner-Refael Floquet-玻尔兹曼框架（前作脉络）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

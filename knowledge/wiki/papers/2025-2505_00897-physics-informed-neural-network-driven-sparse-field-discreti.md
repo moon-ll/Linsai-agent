@@ -104,3 +104,24 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：PINN 场离散化（Field Discretization）等效源法声全息稀疏重建
+
+**原理**：在等效源法（ESM）框架内以复值 CNN 作可微分求解器，把 Kirchhoff-Helmholtz 积分离散算子嵌入网络前向传播；关键创新是在等效源面与全息面之间靠近真实源处设置 Nv 个虚拟平面（VP），等效源先传到 VP 重建中间速度/压力场再作为次级源传播，形成附加传播路径约束，同时对等效源速度施加 ℓ1 稀疏罚；single-instant（单样本无训练集）+ 自监督（无 ground truth，仅物理正则）优化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 几何配置 | 源面 zS=0、全息面 zH=3.12 cm、等效源面 zE=−5.0 cm；VP 3 个（z=0, ±0.10 cm） | §IV-A1 |
+| 网格 | E/V/S 面 16×64，全息面 M=8×8（上采样重建） | §IV-A1 |
+| 正则化 | PINN-SFD 固定 λ=1×10⁻⁶（对照 C-ESM 用 CVX 内点法扫 5 参数取最优） | §IV-A1 |
+| 网络/训练 | 复值 U-Net + Cardioid 激活（PyTorch + complexPyTorch）；Loss=直接路径与 VP 路径 MAE + λ‖v̂E‖₁；Adam lr=0.01（200 epoch 无改进 ×0.1，下限 0.001），早停 50 epoch；噪声增强 SNR 10–60 dB 均匀采样 | §IV-A3 |
+| 数据集 | 频率 ≤2000 Hz；小提琴面板 471 样本（1–53 模式）；矩形板固支 139 / 自由 299 / 简支 183 样本 | §IV-A2 |
+| 指标 | NMSE（dB）与 NCC，复数列向量计算 | 式(20)(21) |
+
+**适用边界**：VP 对高频复杂模式提升细结构重建，但低频模式出现源速度回弹效应（rebound effect）；对过简单模式（如 1 阶）PINN-SFD 反而不如 C-ESM（疑似过拟合）；Nv=3 不总优于 Nv=0——NMSE 改善时 NCC 可能下降。
+**代表作**：Luan, Pezzoli, Antonacci, Sarti, arXiv:2505.00897 (2025)；基线 C-ESM + CVX 工具链
+*方法卡回补 2026-09-27*

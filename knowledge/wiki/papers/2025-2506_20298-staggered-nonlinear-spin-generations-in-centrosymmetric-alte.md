@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_20298-staggered-nonlinear-spin-generations-in-centrosymmetric-alte"
 type: "papers"
 created: "2026-08-29T12:02:01Z"
-updated: "2026-09-26T04:58:49Z"
+updated: "2026-09-28T04:58:52Z"
 tags: []
-related: ["交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.20298-staggered-nonlinear-spin-generations-in-centrosymmetric-alte.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交错非线性自旋产生：中心对称交变磁体中的电控磁化新路径
@@ -94,11 +90,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：中心对称交变磁体的交错非线性自旋产生（对称性分析 + TB + Fe₂Se₂O Wannier 印证）
+
+**原理**：三方法：① 对称性分析——方形交变磁格点群（P、Mx/My、C2zT/C2z）推 χ^abc 约束，区分 T-odd（BCD 贡献）与 T-even（异常自旋极化率偶极贡献），给出磁矩沿 x/y/z 的均匀/交错/消失行为；② TB——四方晶格含 t、t₂/t′₂、Jex、tsoc（t=t₂=Jex=1 eV、t′₂=0.1 eV、tsoc=0.8 eV、µ=1 eV），算 δs_a=χ^abc E_b E_c；③ Fe₂Se₂O 单层 Wannier TB 印证 T-odd 面外 χ^o_zxx 随 µ/θ 变化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| TB 参数 | t=t₂=Jex=1 eV；t′₂=0.1 eV；tsoc=0.8 eV；µ=1 eV | §紧束缚模型计算 |
+
+**适用边界**：页面提取限方法节；恒定弛豫时间；Wannier 窗口影响定量。
+**代表作**：本文（arXiv:2506.20298）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

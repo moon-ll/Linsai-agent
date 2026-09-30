@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2601_20695-quantum-control-of-hubbard-excitons"
 type: "papers"
 created: "2026-09-25T21:49:47Z"
-updated: "2026-09-26T04:59:34Z"
+updated: "2026-09-28T10:52:52Z"
 tags: []
-related: ["交变磁体", "拓扑绝缘体"]
+related: ["2601.20695", "交变磁体", "光致反常霍尔效应", "强关联体系", "拓扑绝缘体"]
 source_raw: "2026-2601.20695-quantum-control-of-hubbard-excitons.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Quantum control of Hubbard excitons：Floquet 工程实现强关联 Hubbard 激子的量子相干控制
@@ -96,9 +92,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Hubbard 激子的量子控制（Sr₂CuO₃ CEP 稳定 MIR 泵浦 + NIR THG 探测：Rabi 振荡降低 THG 产额）
+
+**原理**：Sr₂CuO₃ 半满 1D Mott 绝缘体（J=2800 K/T_N≈5 K）：Hubbard 激子 1.8 eV/偶奇近简并 ≤16 meV/奇亮寿命 ~2 ps/μ_ug=7.37 Å；MIR 泵浦（0.12 eV/28 THz/~300 fs/~1.8 MV/cm）驱动 |u⟩↔|g⟩ Rabi 振荡 → THG 产额降低（|g⟩ 暗）；NIR 探测 30° 入射/75 µm 聚焦/峰值 <0.9 MV/cm；MIR 穿透 100 nm/NIR 11 nm 保证均匀激发；反射式 THG 光谱 1.24–5.90 eV，差分 ΔI₃ω/I₃ω 按 I_eq 90% 峰值积分边界定义。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Hubbard 激子 | 1.8 eV；偶奇间距 ≤16 meV；奇态寿命 ~2 ps；μ_ug=7.37 Å；χ⁽³⁾≈1.4×10⁷ pm²/V² | §样品关键参数 |
+| MIR 泵浦 | 0.12 eV（28 THz/Δω/ω~8%）；~300 fs；~1.8 MV/cm；光斑 300 µm；穿透 100 nm | §实验装置 |
+
+**适用边界**：页面提取限方法节（Rabi 振荡控制效率在结果）；室温 295 K 测量（低温 T_N≈5 K 未覆盖）；MIR 穿透深度限薄层。
+**代表作**：本文（arXiv:2601.20695）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2601.20695]]
 - [[交变磁体]]
+- [[光致反常霍尔效应]]
+- [[强关联体系]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

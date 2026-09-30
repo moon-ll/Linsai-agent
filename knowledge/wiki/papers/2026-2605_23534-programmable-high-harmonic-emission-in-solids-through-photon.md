@@ -1,24 +1,18 @@
 ---
-
-
 title: "固体中通过光子路径实现可编程高次谐波发射"
 type: "papers"
 created: "2026-08-28T10:45:30Z"
-updated: "2026-09-26T04:59:57Z"
+updated: "2026-09-28T04:59:48Z"
 tags: ["高次谐波", "固体HHG", "光子路径", "强场超快", "可编程发射", "能带工程"]
-related: ["2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo", "2605.23534", "2605.28236", "general-moire-strong-field-probe-20260726", "三步模型", "光子路径理论", "固体高次谐波", "强场超快", "相位匹配", "能带结构调控", "莫尔强场探测", "阿秒固体"]
+related: ["2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo", "2605.23534", "2605.28236", "general-moire-strong-field-probe-20260726", "三步模型", "光子路径理论", "固体高次谐波", "强场超快", "相位匹配", "能带结构调控", "莫尔强场探测", "莫尔超晶格", "阿秒固体"]
 source_raw: "2026-2605.23534-programmable-high-harmonic-emission-in-solids-through-photon.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.4
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:40Z"
 merged_from: ["wiki/papers/2605.23534.md"]
-
-
 ---
 
 # 固体中通过光子路径实现可编程高次谐波发射
@@ -125,5 +119,27 @@ Gap：虽然已有大量工作展示了固体HHG的调制（双色彩、热载�
 - [[相位匹配]]
 - [[能带结构调控]]
 - [[莫尔强场探测]]
+- [[莫尔超晶格]]
 - [[阿秒固体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体 HHG 光子路径编程（双参数 q_eff/φ_e 协议 + 时间相位匹配解读）
+
+**原理**：把多色固体 HHG 视为可设计的光子路径相干叠加：每条路径交换 2n 个控制光子、相邻简并路径反相（每交换两光子相位移 −π），弱控制场即诱导相消干涉实现谐波抑制、高控制强度下 n≥2 路径反相进入复活/增强。仅用两个实验可及量即可编程任意固体：有效非线性阶 q_eff（由独立强度标度测量获取）与本征发射相位 φ_e（由调制对称性确定：反对称=参量、对称=非参量）；非公度频率下相邻半周期被差异化调制，抑制=相消干涉、复活=相干恢复（跨光周期的时间相位匹配，类比 Maker 条纹）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 实验平台 | Light Conversion ORPHEUS-MIR OPA（80 W CARBIDE 泵浦，199.7 kHz）；固定 2000 nm + 可调 1350–2000 nm 双束；非 CEP 稳定 | 深度解析·研究方法 |
+| 光学配置 | CaF₂ 透镜 100 mm 聚焦；UV 透射光栅分光；QEpro Ocean Optics + AvaSpec-NIR 光谱仪；最小探测波长 250 nm | 深度解析·研究方法 |
+| Si 抑制阈值 | 1400 nm 产生 + 2000 nm 控制：饱和强度 I_sat（产额降 50%）≈22 GW/cm²；最高控制强度 ≈816 GW/cm²（近损伤阈值）；I_sat/损伤阈值 ≈37（对应 HADES 显微约 6× 分辨率提升）；控制 >400 GW/cm² 时产额降超 3 个数量级 | 深度解析·主要发现 |
+| ZnO 双 q_eff | 2000 nm 驱动 + 1600 nm 控制的 H7：低强度区 q_eff=2.5、高强度区 q_eff=0.8（解释高强度下抑制更早） | 深度解析·主要发现 |
+| 材料普适性 | 六种固体 Si/ZnO/BaF₂/MgO/石英/UVFS：低带隙强抑制非微扰标度、高带隙弱调制微扰标度，单参数 q_eff 统一复现 | 深度解析·主要发现 |
+| 相位双通道 | 参量相位（瞬时场，正比控制强度）致反对称谱移；非参量相位（瞬态材料激发，正比累积控制强度）致对称谱移；BaF₂/MgO/石英需非参量贡献、UVFS 以参量为主 | 深度解析·主要发现 |
+
+**适用边界**：控制场为微扰量级（弱控制场假设下路径反相图像成立）；非 CEP 稳定配置；载流子诱导退相（T₂ 随载流子密度下降）在 Si 中压制路径复活实现稳健开关——退相主导时'路径编程'图像需谨慎；BaF₂ 中长寿命光学声子调制提供额外自由度但机制独立；q_eff 标度对量子光驱动（压缩态修正）尚未建立。
+**代表作**：van Essen, Cárdenas, Jiménez-Galán, Kraus, Silva 等（arXiv 2605.23534，hermes 深度分析导入）。核心结论：q_eff 是固体 HHG 调制的普适'编程参数'，参量/非参量相位通道可由调制对称性无需微观建模直接实验区分。
+*方法卡回补 2026-09-28*

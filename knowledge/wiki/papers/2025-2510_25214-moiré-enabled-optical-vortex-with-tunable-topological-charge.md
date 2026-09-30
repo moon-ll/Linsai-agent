@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2510_25214-moiré-enabled-optical-vortex-with-tunable-topological-charge"
 type: "papers"
 created: "2026-09-26T14:58:07Z"
-updated: "2026-09-27T04:58:28Z"
+updated: "2026-09-28T04:59:08Z"
 tags: []
-related: ["Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "贝里相位"]
 source_raw: "2025-2510.25214-moiré-enabled-optical-vortex-with-tunable-topological-charge.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:52Z"
 merged_from: ["wiki/papers/2510.25214.md"]
-
-
 ---
 
 • # 扭转双层莫尔光子晶体中拓扑荷可调的光学涡旋阵列
@@ -146,13 +142,6 @@ merged_from: ["wiki/papers/2510.25214.md"]
 
 <!-- methods-backfill:v1 -->
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -174,3 +163,13 @@ merged_from: ["wiki/papers/2510.25214.md"]
 **适用边界**：相反符号 l_d 模简并（依赖单向辐射分离，双向收集存在符号混叠）；p>0 径向高阶模高斯激发效率可忽略；扭转角 flip-chip 静态、层间距旋涂/加压准静态（MEMS 集成与活性材料动态重构未闭环）；全部演示在 1519–1530 nm telecom 窗口（可见/中红外需重设计晶格常数与硅层厚）；Bessel 型模 Q 值极限/与莫尔非线性相互作用/阵列元间相干性未展开。
 **代表作**：Zhang/Lei/Ding/…/Yao arXiv:2510.25214 (2025)；Zhang et al. Nat. Commun. 14, 6014 (2023)（单层 at-Γ BIC 涡旋前作）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+<!-- /linsai-wikilinks -->

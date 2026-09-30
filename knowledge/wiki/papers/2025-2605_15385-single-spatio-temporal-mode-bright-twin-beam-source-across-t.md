@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2605_15385-single-spatio-temporal-mode-bright-twin-beam-source-across-t"
 type: "papers"
 created: "2026-09-25T19:55:00Z"
-updated: "2026-09-26T04:59:18Z"
+updated: "2026-09-28T10:52:51Z"
 tags: []
-related: ["截止定律", "相位匹配"]
+related: ["2605.15385", "截止定律", "相位匹配"]
 source_raw: "2025-2605.15385-single-spatio-temporal-mode-bright-twin-beam-source-across-t.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Single Spatio-Temporal Mode Bright Twin-Beam Source Across the Near- and Mid-Infrared — 深度研究笔记
@@ -81,9 +77,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：跨电信波段的单时空模亮孪生束源（折叠双 PPLN SPDC + 逐发 g⁽²⁾/谱协方差 Schmidt 双诊断）
+
+**原理**：type-0 SPDC（2 mm PPLN，周期 27.91 µm）产强非简并孪生束（信号 1.37 µm/闲频 4.0 µm，~100 fs）；Yb:KGW 1026 nm/260 fs/5 µJ/最高 1 MHz 泵浦（较此前 1 kHz BSV 重大提升）；折叠双晶体几何：泵浦二次通过晶体提增益并抑制高阶空间模放大；双诊断：① 光子数统计（可切换增益 InGaAs+boxcar，2,981,607 事件，g⁽²⁾(0)=1+1/K 提模式数）；② 谱协方差（逐发光谱重构 G⁽¹⁾ 矩阵 SVD 提频率/时间模式数，bootstrap 60 子集估不确定度）；GDD 扫描调模式数，与啁啾泵浦理论 SVD（单拟合参数最小熵）对比；Schmidt 分解 ⟨N_n⟩=sinh²G_n、线性熵 S_lin≈(K−1)/K|S_eff_mod+1/K|S_eff_occ（亮极限饱和至 1）；保持双线性 regime（级联 χ⁽²⁾ 弱）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| SPDC | PPLN 2 mm/27.91 µm；信号 1.37 µm/闲频 4.0 µm/~100 fs | §光源 |
+| 泵浦 | 1026 nm/260 fs/5 µJ/最高 1 MHz（Yb:KGW Pharos） | §泵浦 |
+| 统计 | 2,981,607 事件；g⁽²⁾(0)=1+1/K；bootstrap 60 子集 | §两套独立模式诊断 |
+
+**适用边界**：仅信号臂诊断（闲频臂未分析）；bootstrap 不含入射狭缝空间滤波系统误差；双线性 regime 限制（级联 χ⁽²⁾ 弱）。
+**代表作**：本文（arXiv:2605.15385）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.15385]]
 - [[截止定律]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

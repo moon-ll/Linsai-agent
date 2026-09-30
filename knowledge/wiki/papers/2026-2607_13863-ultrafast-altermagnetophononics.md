@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_13863-ultrafast-altermagnetophononics"
 type: "papers"
 created: "2026-08-29T06:35:20Z"
-updated: "2026-09-26T05:00:16Z"
+updated: "2026-09-28T05:00:05Z"
 tags: []
-related: ["arpes", "强场超快", "阿秒条纹相机"]
+related: ["arpes", "强场超快", "莫尔超晶格", "阿秒条纹相机"]
 source_raw: "2026-2607.13863-ultrafast-altermagnetophononics.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Ultrafast altermagnetophononics：相干声子驱动的交错磁超快相变
@@ -122,5 +118,6 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

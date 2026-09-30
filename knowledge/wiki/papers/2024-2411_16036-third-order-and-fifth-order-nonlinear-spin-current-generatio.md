@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2411_16036-third-order-and-fifth-order-nonlinear-spin-current-generatio"
 type: "papers"
 created: "2026-09-26T22:56:21Z"
-updated: "2026-09-27T04:58:10Z"
+updated: "2026-09-28T04:58:32Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2411.16036-third-order-and-fifth-order-nonlinear-spin-current-generatio.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Third-order and fifth-order nonlinear spin-current generation in g-wave and i-wave altermagnets, and perfectly nonreciprocal spin-current in f-wave magnets
@@ -119,9 +115,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：高阶非线性自旋电流产生的 Drude 理论（波对称磁项 TB + 递归 Boltzmann + 阶数选择定则）
+
+**原理**：两带哈密顿量 H=H₀+H_wave：H₀ 自由费米子动能，H_wave 各波对称磁项（s/p/d/f/g/i 波，交换耦合 J，2D/3D 多项式形式；TB 表示经 k_j→sin(ak_j)、k_j²→2(1−cos(ak_j)) 替换构造）；自旋对角 → Berry 曲率为零、量子度规与 BCD 无贡献，全部非线性来自 Drude 机制；递归解 Boltzmann 方程得 ℓ 阶自旋分辨电导 σ^(ℓ)_s=(−e/ℏ)^(ℓ+1)/(iω+1/τ)^ℓ ∫f⁰∂^(ℓ+1)ε；关键选择定则：非零要求 ∂^(ℓ₁+ℓ₂+1)ε/∂k^(ℓ₁+ℓ₂+1)≠0，磁项为 k 的 ℓ+1 次多项式 ⇒ 恰存在 ℓ 阶非线性自旋电导（三阶/五阶等）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 晶格实现 | 四方/立方/层状三角晶格；替换 k_j→sin(ak_j)、k_j²→2(1−cos(ak_j)) | §模型框架 |
+
+**适用边界**：弛豫时间恒定近似；自旋对角假设排除 SOC 混合（真实材料 Berry 项可修正）；非静态有限频率响应（ω→0 静态极限发散需处理）。
+**代表作**：本文（arXiv:2411.16036）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_08370-terahertz-nonlinear-response-in-cuprate-superconductors-and"
 type: "papers"
 created: "2026-09-26T23:50:07Z"
-updated: "2026-09-27T04:58:25Z"
+updated: "2026-09-28T04:59:02Z"
 tags: []
-related: ["强场超快"]
+related: ["强关联体系", "强场超快", "贝里联络", "量子度规"]
 source_raw: "2025-2509.08370-terahertz-nonlinear-response-in-cuprate-superconductors-and.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Terahertz 三次谐波非线性响应与掺杂 Mott 绝缘体中的 Higgs 模：相弦理论对 cuprate 赝能隙区 THG 的统一解释
@@ -93,8 +89,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：铜氧化物 THz 非线性响应的相弦有效场论（holon Higgs 模 + 逐步退自由度）
+
+**原理**：相弦（phase-string）表述下 holon 玻色场即分数化 Higgs 场：振幅-相位分解 h_I=(√ρ₀+H_h)e^{iθ_I}，逐步积掉 spinon b→规范涨落 ΔA^h→规范场 A^s 得 H_h 有效作用量；THG 电流 J_THG∝(A^e+A^s)³ 由 L_THG=½k_THG H_h(A^e_α+A^s_α)² 驱动——铜氧化物 THz 非线性响应的分数化机制。模型：二维方格 t-J（禁止双占据），J=120 meV、J_eff 计入 backflow spinon、t_h=3J；外场 ℏω₀=3 meV≈0.7 THz（同实验）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | J=120 meV；t_h=3J；ℏω₀=3 meV（≈0.7 THz）；二维方格 t-J 禁双占据 | §模型与计算设置 |
+
+**适用边界**：相弦有效场论为近似分数化描述；页面提取限方法与设置（THG 谱结果在正文）；数值计算设置细节部分在附录。
+**代表作**：本文（arXiv:2509.08370）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强关联体系]]
 - [[强场超快]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

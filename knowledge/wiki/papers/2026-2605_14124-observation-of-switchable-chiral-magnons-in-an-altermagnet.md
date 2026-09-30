@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_14124-observation-of-switchable-chiral-magnons-in-an-altermagnet"
 type: "papers"
 created: "2026-09-26T12:59:21Z"
-updated: "2026-09-27T04:58:43Z"
+updated: "2026-09-28T18:53:54Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["2605.14124", "arpes", "交变磁体", "强场超快", "拓扑边缘态"]
 source_raw: "2026-2605.14124-observation-of-switchable-chiral-magnons-in-an-altermagnet.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Observation of Switchable Chiral Magnons in an Altermagnet（交变磁体中可切换手性磁振子的观测）
@@ -82,10 +78,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体可切换手性磁振子的极化非弹性中子散射观测（α-MnTe：HYSPEC 半极化 + IN20 全极化 + FC 选畴 + LSWT 对照）
+
+**原理**：α-MnTe（T_N=307 K/g 波自旋对称/六磁畴）PINS 双装置：S1@HYSPEC（SNS 飞行时间，半极化，手性项 M_ch∝(I_x^{−0}−I_x^{+0})/2|P_i|，ω=32°/20 K）+ S2@IN20（ILL 全极化分析，nutator+precession coil，±4.2 mT FC 后 32 meV 定能扫描）；前置校验：PND 探核-磁干涉 NMI 项 R_y 确认磁畴不平衡；LSWT 理论对照。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 装置 | S1：HYSPEC（SNS BL-14B）半极化/ω=32°/20 K；S2：IN20（ILL）全极化/32 meV 定能扫描/±4.2 mT FC | §探测手段 |
+| 磁畴 | T_N=307 K；六个磁畴（C3×TRS 破缺）；c 轴 FC 解除反相简并 | §磁畴结构 |
+
+**适用边界**：页面提取限方法框架（手性磁振子信号在结果）；磁畴不平衡依赖天然非均匀应变。
+**代表作**：本文（arXiv:2605.14124）；装置：ORNL HYSPEC + ILL IN20
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.14124]]
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[拓扑边缘态]]
 <!-- /linsai-wikilinks -->

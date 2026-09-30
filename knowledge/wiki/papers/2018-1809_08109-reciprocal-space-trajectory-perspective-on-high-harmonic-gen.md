@@ -1,21 +1,17 @@
 ---
-
-
 title: "2018-1809_08109-reciprocal-space-trajectory-perspective-on-high-harmonic-gen"
 type: "papers"
 created: "2026-08-29T17:58:36Z"
-updated: "2026-09-26T04:57:56Z"
+updated: "2026-09-28T04:58:06Z"
 tags: []
-related: ["三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2018-1809.08109-reciprocal-space-trajectory-perspective-on-high-harmonic-gen.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 倒空间轨迹视角下的固体高次谐波产生
@@ -84,15 +80,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -118,3 +105,15 @@ digest_level: "fulltext"
 
 **适用边界**：仅考虑价带与第一导带、忽略退相干，并用二维 kz = 0 近似；主要解释已有 SBE 结果，对不同激光参数和晶体的定量预测能力尚待系统化发展。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

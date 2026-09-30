@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_26075-observation-of-the-optical-phonons-in-α-mnte-films"
 type: "papers"
 created: "2026-08-29T12:04:21Z"
-updated: "2026-09-26T04:59:58Z"
+updated: "2026-09-28T04:59:49Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.26075-observation-of-the-optical-phonons-in-α-mnte-films.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # α-MnTe/GaAs(111)B 外延薄膜的光学声子观测
@@ -74,6 +70,28 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：GaAs(111)B 上 α-MnTe 外延薄膜的 MBE 生长与光学声子基准（Raman + 第一性原理声子）
+
+**原理**：MBE 在 GaAs(111)B 衬底上 Te 富余条件下生长 α-MnTe 薄膜（RHEED 原位监控：三维生长→条纹恢复的平滑化过程；QCM 标定速率），以 XRD/SEM/EDX 确认 (000ℓ) 择优取向与近化学计量比；Raman 光谱（633 nm 主激发）解析光学声子模；第一性原理声子计算三级对照——体相 P6₃/mmc（1 个 Raman 模）、单层 P3̄m1（4 个 Raman 模，对称性降维激活）、α-MnTe/GaAs(111)B 界面模型（15 原子 45 模式，偏振矢量分析 Mn-Te 贡献）——解释薄膜相对体相的本质区别。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 生长 | 生长温度 425 °C；Mn:Te 通量比 ≈1:6（Te 富余）；石英晶体微天平标定；RHEED 55 min 后清晰条纹 | 研究方法 |
+| 薄膜 | 厚度约 40 nm；近化学计量比 Mn:Te ≈ 1:1；EDX：Mn 4.71 at.%、Te 4.58 at.%（区域均匀） | 研究方法 / 主要发现 |
+| XRD | 10°–80° 仅见 (0002)、(0004) 等 (000ℓ) 峰——c 轴垂直衬底、高度择优取向 | 主要发现 |
+| Raman 峰位 | 633 nm 激发：121 cm⁻¹（Eg，Mn 面内振动）、140 cm⁻¹（A1g，沿 c 轴面外）属 α-MnTe；268 cm⁻¹ 属 GaAs 衬底 | 主要发现 |
+| DFT 声子 | 体相 P6₃/mmc：1 个 Raman 模 Eg ≈91.84 cm⁻¹；单层 P3̄m1：2A1g（75.30、137.61 cm⁻¹）+ 2Eg（40.43、114.75 cm⁻¹）；界面模型 Γ 点 Mn-Te 强峰 44/90/125/141 cm⁻¹ | 主要发现 |
+| 衬底声子 | GaAs TO 271.19 cm⁻¹、LO 293.20 cm⁻¹（与 MnTe 频段明显分离、不混淆） | 主要发现 |
+
+**适用边界**：仅报道晶格振动，无自旋劈裂能带或磁序数据；单层近似 DFT 未含缺陷/畴界/应变梯度；Te 富余通量（1:6）下近 1:1 化学计量比的动力学机制（Te 脱附/表面再构）未澄清；无温度依赖声子行为（T_N≈310 K 附近自旋-声子耦合异常未考察）；衬底应变与界面重构对声子频移的厚度依赖未系统研究。
+**代表作**：本页题录（arXiv 2605.26075，α-MnTe/GaAs(111)B 外延膜光学声子观测）。价值定位：交变磁原型材料的强场泵浦-探测可用薄膜平台 + Eg/A1g 声子频率基准（121/140 cm⁻¹，红外/THz 共振泵浦设计参考）。
+*方法卡回补 2026-09-28*

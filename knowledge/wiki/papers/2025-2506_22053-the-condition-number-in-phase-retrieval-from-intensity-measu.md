@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_22053-the-condition-number-in-phase-retrieval-from-intensity-measu"
 type: "papers"
 created: "2026-09-26T21:08:56Z"
-updated: "2026-09-27T04:58:21Z"
+updated: "2026-09-28T04:58:53Z"
 tags: []
-related: ["量子几何反演"]
+related: ["贝里相位", "量子几何反演", "量子度规"]
 source_raw: "2025-2506.22053-the-condition-number-in-phase-retrieval-from-intensity-measu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 强度测量相位反演的条件数：普适下界与最优感知矩阵
@@ -101,8 +97,27 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：强度测量相位检索条件数的数学理论（Lipschitz 常数刻画 + 框架理论普适界）
+
+**原理**：纯理论数学：Lipschitz 常数从商空间比值形式转化为单位球面显式优化（Thm 2.1，实→复推广）；紧 4-frame 下 p=2 下界在正交对取得（p=1 不成立）；降维论证（只需 d=2）+ 球面平均/Poisson 公式得普适界 β≥√3（实）/β≥2（复）；ℓ₁ 精细引理（分段线性化+Jensen+三角恒等式）将实数下界从 π/2 改进到 m·tan(π/2m)；谐波框验证紧性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 普适界 | β≥√3（实）；β≥2（复）；ℓ₁ 下界 m·tan(π/2m) | §降维论证/Lemma 4.5 |
+
+**适用边界**：纯理论数学无数值实验；紧性仅对特定矩阵（谐波框等）验证。
+**代表作**：本文（arXiv:2506.22053）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[贝里相位]]
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

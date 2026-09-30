@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_08072-electric-and-spin-current-vortices-in-altermagnets"
 type: "papers"
 created: "2026-08-29T05:19:29Z"
-updated: "2026-09-26T04:58:52Z"
+updated: "2026-09-28T04:58:55Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2507.08072-electric-and-spin-current-vortices-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Electric and spin current vortices in altermagnets
@@ -92,10 +88,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体中电/自旋流涡旋的连续介质+非平衡格林函数双路径研究（玻尔兹曼有限元）
+
+**原理**：两条互补路径：① 半经典玻尔兹曼——低能 H=t₀k²+σ_z J(k)−μ̂（d 波 J(k)=t₁(k_x²−k_y²)+2t₂k_xk_y），非磁性弹性杂质弛豫时间近似得稳态拉普拉斯方程 ∇(σ∇φ̄)=0（σ_ij=2eτρ⁰(t₀δ+λT)），矩形样品 L×L 在 x=0/L_x 宽 w 接触处固定电势/自旋化学势，Mathematica 有限元求解——电/自旋流涡旋的空间分布；② 晶格非平衡格林函数路径互补验证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型 | d 波 J(k)=t₁(k_x²−k_y²)+2t₂k_xk_y；弛豫时间近似；接触宽 w | §半经典玻尔兹曼方法 |
+
+**适用边界**：页面提取限玻尔兹曼路径开头（格林函数路径与涡旋数值在后续）；弛豫时间近似；弹 producten 性杂质假设。
+**代表作**：本文（arXiv:2507.08072）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

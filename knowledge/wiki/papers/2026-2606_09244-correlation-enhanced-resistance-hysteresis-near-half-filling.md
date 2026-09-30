@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2606_09244-correlation-enhanced-resistance-hysteresis-near-half-filling"
 type: "papers"
 created: "2026-09-27T00:48:25Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T18:53:55Z"
+tags: []
+related: ["2606.09244", "莫尔超晶格"]
 source_raw: "2026-2606.09244-correlation-enhanced-resistance-hysteresis-near-half-filling.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 关联增强的半填充电阻滞后：MoS₂/WSe₂ 莫尔超晶格器件
@@ -106,8 +105,31 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：莫尔关联绝缘态的位移场双稳输运表征（step-and-settle 精密锁相扫描 + 热激活能隙提取）
+
+**原理**：双栅 MoS₂/WSe₂ 莫尔器件（平行堆垛、4% 失配）四端输运：顶栅阶梯 step-and-settle 扫描（预极化后负→正→负），锁相读出纵向/霍尔电阻，正反向扫描差 ΔR/R_for 定量滞后强度；B=1 T 下反对称化霍尔电阻标定栅电容与填充；热激活拟合提取关联能隙。机制图像：R 堆垛相邻畴（AB^Se 的 W-S 界面偶极 P↑ / AB^W 的 Mo-Se 偶极 P↓）构成双稳极化系统，4% 失配限畴 <8 nm 压制滑移铁电；有效场 D_eff = D − P/ε₀ 越阈值时介电屏蔽压制关联、压缩 Hubbard 能隙至谱重叠，驱动位移场诱导金属-绝缘体转变——半填充独有的'关联增强'电阻滞后。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件体系 | MoS₂/WSe₂ 平行堆叠，晶格失配 δ≈4%；a_WSe₂=0.328 nm、a_MoS₂=0.315 nm；莫尔周期 L_M ≈ 8 nm；满填充密度 2n₀ ≈ 3.8×10¹² cm⁻²；双层 hBN 封装 Hall-bar | 研究方法·参数表 |
+| 测量配置 | 基温 2.0 K；源漏偏置 4.79 Hz（Stanford Research DS360）；Signal Recovery 7280 + SR830 + SR550 锁相链；阶梯 ΔVtg = 0.01 V、稳定 1 s；锁相时间常数 1 s、18 dB/oct、LINE/2×LINE 陷波；后处理无数值平滑 | 研究方法·测量序列 |
+| 器件质量 | μ_FE = 17,650 cm²V⁻¹s⁻¹（2.0 K，四探针 + 霍尔迁移率交叉验证）；ν=1 与 ν=2 绝缘峰 | 研究方法·参数提取 / 主要发现 |
+| 滞后特征 | 仅在 ν=1 附近出现（带边消失）；反向扫描时 ν=2 峰保持而 ν=1 峰被强烈抑制；D 增大时 ΔR/R_for 单调减小 | 主要发现与核心结论 |
+| 温度与能隙 | 滞后 50 K 以下完全消失；半填充 R_for 8 K 以下绝缘行为、8 K 附近绝缘-金属转变；热激活拟合 Δ = 0.38±0.03 meV、T_c ≈ 4.4 K；滞后强度 ΔR/R_for ~ exp(−T₀/T)，T₀ = 14.1 K | 主要发现与核心结论 |
+| 典型轨迹 | V_bg=73 V：V_tg=−2 V（D≈0.35 V/nm）高阻绝缘 → V_t=−0.2 V 电阻骤降至 ~3 kΩ → V_tg=0.11 V（D=0.14 V/nm）半填充关联峰 → V_tg=2 V（D=−0.042 V/nm）满填充完全 P↓ 绝缘 | 主要发现与核心结论 |
+
+**适用边界**：机制图为定性方案（作者自述 remains a possible picture，P-D 双稳与 Hubbard 隙坍塌因果链缺微观理论）；关联能隙极小（0.38 meV）且滞后仅 ≲50 K（远离室温）；单一 4% 失配样品（畴尺寸/扭转角依赖未做）；时间维度完全未测（极化切换速率与关联态弛豫——超快实验切入点）；输运推断为主、无光谱直接成像关联能隙与极化态。
+**代表作**：本页题录（arXiv 2606.09244，MoS₂/WSe₂ 莫尔关联增强电阻滞后）；机制类比上游：Yasuda et al., Science 372, 1458 (2021)；D 场调 Hubbard 隙先例：Wang et al., Nat. Mater. 19, 861 (2020)。强场接口：D_eff 阈值金属化的直流对照——强振荡场是否可飞秒尺度可逆开关联能隙。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2606.09244]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

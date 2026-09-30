@@ -1,21 +1,17 @@
 ---
-
-
 title: "2013-1307_7987-giant-faraday-rotation-induced-by-berry-phase-in-bilayer-gra"
 type: "papers"
 created: "2026-08-29T10:22:07Z"
-updated: "2026-09-26T04:57:54Z"
+updated: "2026-09-28T04:58:03Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2013-1307.7987-giant-faraday-rotation-induced-by-berry-phase-in-bilayer-gra.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Giant Faraday rotation induced by Berry phase in bilayer graphene under strong terahertz fields
@@ -89,12 +85,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +105,12 @@ digest_level: "fulltext"
 **适用边界**：假设谷相干时间长于 THz 周期（双层石墨烯中未直接测定）；谷间散射（杂质/缺陷/声子/层间无序）未定量评估；线性光学响应框架（强 THz/高激发密度下电子-空穴相互作用与复合动力学未含）；器件化（门控带隙动态调控低功耗调制器）需材料与光学工程。
 **代表作**：arXiv:1307.7987；Yang & Liu arXiv:1211.3021（单层 MoS₂ 理论前作）；WSe₂ 谷相干实验（可推广体系）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

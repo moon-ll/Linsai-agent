@@ -71,3 +71,13 @@ digest_level: "abstract"
 - [[arpes]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁自旋劈裂的三维映射（Nature Communications，摘要级）
+
+**原理**：交变磁自旋劈裂的三维动量空间映射（3D mapping of the altermagnetic spin splitting）——题录页未含研究方法节，具体测量手段未给出。
+
+**适用边界**：页面为摘要级题录（73 行，无研究方法节）；不虚构参数，待精读后升级。
+**代表作**：本文（Nature Communications，DOI 10.1038/s41467-025-56647-7）
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2502_16353-full-film-dry-transfer-of-mbe-grown-van-der-waals-materials"
 type: "papers"
 created: "2026-09-27T03:16:42Z"
-updated: "2026-09-27T12:17:48Z"
+updated: "2026-09-28T04:58:41Z"
 tags: []
-related: ["general-mos2-20260905", "pump-probe", "强场超快", "拓扑绝缘体"]
+related: ["Full-film dry transfer of MBE-grown van der Waals materials", "general-mos2-20260905", "pump-probe", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2502.16353-full-film-dry-transfer-of-mbe-grown-van-der-waals-materials.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:48Z"
 merged_from: ["wiki/papers/2502.16353.md"]
-
-
 ---
 
 • # MBE 生长范德华材料的全膜干法转移（PCL 聚合物辅助转移法）
@@ -156,9 +152,28 @@ MBE能制备大面积、高晶体质量的2D vdW薄膜，但因膜-衬底强粘�
 ### 潜在研究方向（Future Directions）
 未来工作包括：扭转角统计分布的定量评估（与MoS₂等HHG课题中的"扭转角精度"直接关联）；把MBE膜转移与扭转堆叠工艺标准化；扩展到更多层数和异质组合；并探索该转移膜在光学（如HHG）与电学（如CEP光电流）测量中的器件兼容性-路径兼容性。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MBE 生长 vdW 材料的 PCL 全膜干法转移（5% PCL/THF 旋涂 + 多维转移质量表征）
+
+**原理**：PCL（聚己内酯，Mₙ=80000）聚合物辅助全膜干法转移 MBE 生长的 vdW 薄膜：5% 质量分数 PCL/THF 溶液 1000 rpm 旋涂 1 min + 75 °C 烘烤 5 min 固化（PCL 对多种 2D vdW 黏附强、THF 可溶、表面比 PMMA 干净）；转移质量经 AFM/Raman/MCD 多维表征（方法创新核心）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 旋涂 | PCL/THF 5% 质量分数；1000 rpm、1 分钟；75 °C 烘烤 5 分钟 | §转移工艺流程 |
+| 聚合物 | PCL Mₙ=80000（Sigma Aldrich）；THF ≥99.9% 无水级 | §转移工艺流程 |
+
+**适用边界**：页面提取限剥离段工艺（转移/释放段参数在后续小节）；PCL 工艺对特定材料的黏附-洁净度折中需逐材料验证。
+**代表作**：本文（arXiv:2502.16353）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Full-film dry transfer of MBE-grown van der Waals materials]]
 - [[general-mos2-20260905]]
 - [[pump-probe]]
 - [[强场超快]]

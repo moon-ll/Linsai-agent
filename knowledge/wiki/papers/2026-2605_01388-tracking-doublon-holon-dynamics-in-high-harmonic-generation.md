@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2605_01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T10:05:01Z"
-updated: "2026-09-26T04:59:53Z"
+updated: "2026-09-28T04:59:44Z"
 tags: []
-related: ["2605.01388", "Corkum", "dmft", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生"]
+related: ["2605.01388", "Corkum", "dmft", "general-bsv-driven-hhg-quantum-20260726", "强关联体系", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2605.01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2605.01388"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:36Z"
 merged_from: ["wiki/papers/2605.01388.md"]
-
-
-
 ---
 
 • # Tracking doublon-holon dynamics in high-harmonic generation from Mott insulators
@@ -178,6 +172,26 @@ DOI：10.48550/arXiv.2605.01388 ; 10.1103/n4gk-jxpc
 - [[Corkum]]
 - [[dmft]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：HHG 中 doublon-holon 动力学的精确对角化追踪（1D Hubbard ED + Peierls + Lindblad 退相干 + 带内/带间分解 + 时频分析）
+
+**原理**：1D Hubbard ED（L=10 半满/L=20 5% 填充/L=8 25% 填充；t₀=0.52 eV；Peierls ϕ(t)=a₀A(t)）；Lindblad 型纯退相干（非对角 e^{−t/T₂}/对角守恒）；RK4 Δt=0.1 a.u.；电流分解 J=J_intra+J_inter（双空穴权重投影到有效能带）；时频分析揭示低于 Δ_Mott 的量子轨迹特征。参数：a₀=7.56 a.u./9.11 µm/10 cyc/10–50 MV/cm。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| ED 参数 | t₀=0.52 eV；L=10（半满）/L=20（5%）/L=8（25%）；RK4 Δt=0.1 a.u. | §研究方法 |
+| 驱动 | 9.11 µm；10 cyc sin²；10 MV/cm（图 2）/50 MV/cm（图 3-4） | §研究方法 |
+
+**适用边界**：1D Hubbard ED 限小体系（L≤20）；Lindblad 退相干为唯象处理。
+**代表作**：本文（arXiv:2605.01388）
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2504_09433-strong-altermagnetism-and-topological-features-in-a-two-dime"
 type: "papers"
 created: "2026-08-29T05:05:20Z"
-updated: "2026-09-26T04:58:41Z"
+updated: "2026-09-28T04:58:45Z"
 tags: []
-related: ["arpes", "dmft", "pump-probe", "交变磁体", "强场超快"]
+related: ["Kubo公式", "arpes", "dmft", "pump-probe", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位"]
 source_raw: "2025-2504.09433-strong-altermagnetism-and-topological-features-in-a-two-dime.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Strong altermagnetism and topological features in a two-dimensional van der Waals heterostructure via broken time reversal symmetry
@@ -133,15 +129,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[dmft]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -175,3 +162,16 @@ digest_level: "fulltext"
 **适用边界**：完全基于DFT预测、尚无实验合成验证；DFT+U（U=4 eV）为参数化近似，关联效应更严格处理（DFT+DMFT）待检验。
 **代表作**：2025, arXiv:2504.09433（Strong altermagnetism and topological features in a two-dimensional van der Waals heterostructure via broken time reversal symmetry）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Kubo公式]]
+- [[arpes]]
+- [[dmft]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2409_14668-valley-polarization-in-2d-tetragonal-altermagnetism"
 type: "papers"
 created: "2026-08-29T10:03:19Z"
-updated: "2026-09-26T04:58:19Z"
+updated: "2026-09-28T04:58:28Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2409.14668-valley-polarization-in-2d-tetragonal-altermagnetism.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Valley polarization in 2D tetragonal altermagnetism
@@ -78,9 +74,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维四方交变磁体谷极化的 DFT 预测（Janus Fe₂MoS₂Se₂ 原型 + 稳定性三验证）
+
+**原理**：VASP（PAW/PBE+U，Dudarev 旋转不变）预测四方交变磁单层谷极化：原型 Janus Fe₂MoS₂Se₂、放大 SOC 效应的 Ru₂MoS₂Se₂、四方铁磁对照 Fe₂I₂；稳定性三重验证：Phonopy 有限位移声子谱（4×4×1 超胞）、NVT 系综 AIMD（步长 1 fs、总时长超 8000 fs）、应变-应力弹性常数（二维归一化 C²ᴰᵢⱼ=L_zC³ᴰᵢⱼ）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | 截断 500 eV；能量收敛 10⁻⁸ eV；力 0.0001 eV·Å⁻¹；真空 >16 Å；k 网格 12×12×1 | §计算参数 |
+| U 取值 | Fe-3d 主用 U=2.5 eV；Ru 体系 U<3.5 eV 收敛到非磁解、改用 U=4 eV | §关联处理 |
+| AIMD | NVT 系综；步长 1 fs；总时长 >8000 fs | §稳定性验证 |
+
+**适用边界**：Ru 体系 U 取值由收敛性驱动（非物理标定）；理想 Janus 结构（无缺陷/衬底）；谷极化定量对 U 与 SOC 处理敏感。
+**代表作**：本文（arXiv:2409.14668）；工具链：VASP + Phonopy
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

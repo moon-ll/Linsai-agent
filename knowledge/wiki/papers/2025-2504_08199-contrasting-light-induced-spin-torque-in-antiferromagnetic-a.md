@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2504_08199-contrasting-light-induced-spin-torque-in-antiferromagnetic-a"
 type: "papers"
 created: "2026-08-29T11:12:01Z"
-updated: "2026-09-26T04:58:41Z"
+updated: "2026-09-28T04:58:45Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "贝里联络"]
 source_raw: "2025-2504.08199-contrasting-light-induced-spin-torque-in-antiferromagnetic-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 线性偏振光诱导自旋矩：反铁磁与交变磁的对比
@@ -76,4 +72,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
 <!-- /linsai-wikilinks -->

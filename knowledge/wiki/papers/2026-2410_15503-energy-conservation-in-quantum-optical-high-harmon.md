@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon"
 type: "papers"
 created: "2026-08-29T17:50:50Z"
-updated: "2026-09-26T04:59:25Z"
+updated: "2026-09-28T04:59:21Z"
 tags: []
-related: ["2410.15503", "Corkum", "Lewenstein模型"]
+related: ["2410.15503", "Corkum", "Lewenstein模型", "量子度规"]
 source_raw: "2026-2410.15503-energy-conservation-in-quantum-optical-high-harmon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:19Z"
 merged_from: ["wiki/papers/2410.15503.md"]
-
-
 ---
 
 # Energy conservation in quantum optical high harmonic generation
@@ -147,4 +143,5 @@ bsv-driven-hhg-quantum 课题的理论支柱之一. (1) 课题核心是'量子�
 - [[2410.15503]]
 - [[Corkum]]
 - [[Lewenstein模型]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

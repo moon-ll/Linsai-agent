@@ -1,21 +1,17 @@
 ---
-
-
 title: "2020-2003_10430-tracking-ultrafast-solid-state-dynamics-using-high-harmonic-"
 type: "papers"
 created: "2026-08-29T16:52:40Z"
-updated: "2026-09-26T04:57:57Z"
+updated: "2026-09-28T04:58:07Z"
 tags: []
-related: ["FROG", "pump-probe", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "Tracking ultrafast solid-state dynamics using high harmonic spectroscopy", "pump-probe", "交变磁体", "啁啾脉冲放大", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2003.10430-tracking-ultrafast-solid-state-dynamics-using-high-harmonic-.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 追踪超快固态动力学的 高次谐波光谱方法
@@ -228,16 +224,6 @@ tr-HHG 产额恢复幅度随泵浦能量密度呈**非单调变化**：在 ~20 m
 
 - 蒸馏自全文（deep-read）：Bionta, M. R., et al. "Tracking ultrafast solid-state dynamics using high harmonic spectroscopy." *arXiv: Optics* (2020). arXiv:2003.10430
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -259,3 +245,19 @@ tr-HHG 产额恢复幅度随泵浦能量密度呈**非单调变化**：在 ~20 m
 **适用边界**：50 Hz 重复率信噪比受限（kHz OPCPA 可改善）；第 7 阶以上未系统分析；相干声子调制 HHG 的微观机制（带隙变化 vs 非谐性直接响应）未区分；ℳ 相一维金属图像需更精细能带结构验证；驱动波长依赖（带内/带间贡献选择性）未扫描；结论基于 VO₂ 单一体系，推广到其它强关联材料（铜氧化物/镍氧化物/莫尔平带）为展望。
 **代表作**：Bionta et al., arXiv:2003.10430（ALLS）；Ghimire 2011（固体 HHG 开山）；He & Millis PRB 93, 115126（理论参照）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[Tracking ultrafast solid-state dynamics using high harmonic spectroscopy]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[啁啾脉冲放大]]
+- [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

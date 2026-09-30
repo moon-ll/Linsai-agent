@@ -1,23 +1,19 @@
 ---
-
-
 title: "2021-2110_08095-second-harmonic-generation-control-in-twisted-bilayers-of-tr"
 type: "papers"
 created: "2026-09-27T03:36:52Z"
-updated: "2026-09-27T12:17:45Z"
+updated: "2026-09-28T04:58:09Z"
 tags: []
-related: ["general-mos2-20260905"]
+related: ["Second harmonic generation control in twisted bilayers of transition metal dichalcogenides", "general-mos2-20260905", "莫尔超晶格"]
 source_raw: "2021-2110.08095-second-harmonic-generation-control-in-twisted-bilayers-of-tr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:45Z"
 merged_from: ["wiki/papers/2110.08095.md"]
-
-
 ---
 
 • # 扭转过渡金属硫族化合物双层中二次谐波产生的调控
@@ -156,11 +152,6 @@ merged_from: ["wiki/papers/2110.08095.md"]
 ### 潜在研究方向（Future Directions）
 开放问题包括：精确量化近 0°（H-stacking）区域中 moiré 周期与激子行为的关系；将 PSHG 推广至 MoSe2/WSe2 等其它 TMD 异质对；将偏振 SHG 与时间分辨/泵浦-探测结合跟踪扭转异质结中 moiré 激子的动力学；以及 SHG 在红外波段异质结器件中的工程化应用。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-mos2-20260905]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -183,3 +174,11 @@ merged_from: ["wiki/papers/2110.08095.md"]
 **适用边界**：平面波干涉近似不含层间杂化与电荷转移（近零角电子结构重构的红移/新共振不在模型范围）；相位差 φ=79° 为拟合参数非直接测量（需谱相位干涉术定量）；依赖两层 A 激子可分辨（共振重叠体系失效）；meV 级线宽依赖低温+hBN 封装（前提条件）；层间激子低能区未扫描；ps 稳态测量无超快动力学；莫尔周期按理想晶格估计（3D 翘曲/应变再分配未计入）；HS3 反常光谱起源（莫尔激子/应变分布/杂化/微带）未定。
 **代表作**：Paradisanos et al., arXiv:2110.08095；Hsu et al. 双层 SHG 干涉模型基础（Ref.21/25）；关联课题 general-mos2-20260905
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Second harmonic generation control in twisted bilayers of transition metal dichalcogenides]]
+- [[general-mos2-20260905]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

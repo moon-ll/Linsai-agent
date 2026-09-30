@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2023-2312_14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m"
 type: "papers"
 created: "2026-09-27T03:11:59Z"
-updated: "2026-09-27T12:17:46Z"
+updated: "2026-09-28T04:58:15Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["Evaluating the accuracy of attosecond streaking time-delay measurements", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2023-2312.14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1016/j.physc.2014.02.025"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:46Z"
 merged_from: ["wiki/papers/2312.14174.md"]
-
-
-
 ---
 
 • # 负微分电阻与腔耦合约瑟夫森结的动力学：共振上移、禁带与谐波失真
@@ -166,6 +160,7 @@ BSCCO 超导层状晶体中的耦合约瑟夫森结堆垛可产生 THz 频段电
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Evaluating the accuracy of attosecond streaking time-delay measurements]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 - [[阿秒条纹相机]]

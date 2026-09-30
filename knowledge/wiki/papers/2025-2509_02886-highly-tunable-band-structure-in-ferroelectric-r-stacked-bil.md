@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2509_02886-highly-tunable-band-structure-in-ferroelectric-r-stacked-bil"
 type: "papers"
 created: "2026-09-27T00:46:56Z"
-updated: "2026-09-27T04:58:25Z"
+updated: "2026-09-28T04:59:01Z"
 tags: []
-related: ["Highly tunable band structure in ferroelectric R-stacked bilayer WSe2", "general-mos2-20260905", "强场超快"]
+related: ["Highly tunable band structure in ferroelectric R-stacked bilayer WSe2", "general-mos2-20260905", "位移电流", "强场超快"]
 source_raw: "2025-2509.02886-highly-tunable-band-structure-in-ferroelectric-r-stacked-bil.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41467-026-68854-x"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:51Z"
 merged_from: ["wiki/papers/2509.02886.md"]
-
-
-
 ---
 
 • # Highly tunable band structure in ferroelectric R-stacked bilayer WSe₂
@@ -206,10 +200,29 @@ merged_from: ["wiki/papers/2509.02886.md"]
    - 母体 Δv/δ 数值是否随层数（3R 4 层、5 层……）呈系统标度？
 6. **注意事项/局限**：anti-crossing 行为证实混合畴但 X⁰ 残余强度对光斑位置敏感（Fig. S4/S5 单畴位置也确认存在），单畴区域测量才能保证 eΦ₀ 的"绝对"定量；强场（约 ±0.1 V/nm）下会发生带结构本身的可逆反演，外推外场模型时需要先排除畴切换机制。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：铁电 R 堆叠双层 WSe₂ 可调带结构的全光学电场测量（激子-极化子劈裂反演内建场）
+
+**原理**：方法创新核心：用激子-极化子能量劈裂全光学反演层间内建电场（替代外部标定）；器件：0° R 堆叠双层 WSe₂ tear-and-stack + ~40 nm hBN 双封 + 石墨顶/底栅（独立调 n 与 D）+ ~50 nm hBN 保护；光学：Attodry 1000 基温 4 K，复消色差物镜 NA=0.82，液氮 CCD 光谱，PL 532 nm/30 nW；测量序列：零场 D=0 掺杂扫描（±12 V）追踪 LE 激子 1.6757 eV 的 2D 栅压图识别 I–VI 六种电子 regime。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件 | 双层 WSe₂；hBN ~40 nm×2 + 保护 ~50 nm；Cr/Au 5/50 nm | §装置配置 |
+| 光学 | Attodry 1000 基温 4 K；NA=0.82；PL 532 nm/30 nW | §装置配置 |
+
+**适用边界**：极化子劈裂-电场反演依赖激子极化子模型标定；页面提取限装置与序列（I–VI regime 场强数值在结果）；KPFM 辅助确认单畴。
+**代表作**：本文（arXiv:2509.02886）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Highly tunable band structure in ferroelectric R-stacked bilayer WSe2]]
 - [[general-mos2-20260905]]
+- [[位移电流]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

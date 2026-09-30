@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2504_05248-pinnverse-accurate-parameter-estimation-in-differential-equa"
 type: "papers"
 created: "2026-09-26T13:09:11Z"
-updated: "2026-09-27T04:58:18Z"
+updated: "2026-09-28T04:58:45Z"
 tags: []
-related: ["强场超快", "量子几何反演"]
+related: ["强场超快", "贝里联络", "量子几何反演", "量子度规"]
 source_raw: "2025-2504.05248-pinnverse-accurate-parameter-estimation-in-differential-equa.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # PINNverse：将 PINN 反问题改写为约束优化实现噪声数据下的高精度参数估计
@@ -88,5 +84,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[贝里联络]]
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

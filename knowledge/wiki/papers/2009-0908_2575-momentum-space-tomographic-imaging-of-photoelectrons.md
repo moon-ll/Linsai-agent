@@ -1,21 +1,17 @@
 ---
-
-
 title: "2009-0908_2575-momentum-space-tomographic-imaging-of-photoelectrons"
 type: "papers"
 created: "2026-08-29T16:30:03Z"
-updated: "2026-09-26T04:57:53Z"
+updated: "2026-09-28T04:58:02Z"
 tags: []
-related: ["Corkum", "VMI", "arpes", "交变磁体"]
+related: ["Corkum", "VMI", "arpes", "交变磁体", "莫尔超晶格"]
 source_raw: "2009-0908.2575-momentum-space-tomographic-imaging-of-photoelectrons.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Momentum space tomographic imaging of photoelectrons
@@ -75,14 +71,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[VMI]]
-- [[arpes]]
-- [[交变磁体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -103,3 +91,13 @@ digest_level: "fulltext"
 **适用边界**：50 fs 稳态/准稳态测量（时间分辨层析电子谱未做）；Shepp-Logan 滤波+平行束几何（锥束/ART/SIRT/机器学习降噪未探索）；角采样不足/噪声/分辨率的定量误差分析缺失；推广到固体/表面需处理非均匀场与多体散射。
 **代表作**：Smeenk 等（Ottawa/NRC 联合阿秒实验室）arXiv:0908.2575（Corkum 组）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[VMI]]
+- [[arpes]]
+- [[交变磁体]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

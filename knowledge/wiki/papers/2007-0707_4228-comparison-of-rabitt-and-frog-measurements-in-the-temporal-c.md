@@ -1,21 +1,17 @@
 ---
-
-
 title: "2007-0707_4228-comparison-of-rabitt-and-frog-measurements-in-the-temporal-c"
 type: "papers"
 created: "2026-08-29T15:41:53Z"
-updated: "2026-09-26T04:57:52Z"
+updated: "2026-09-28T04:58:01Z"
 tags: []
-related: ["FROG", "RABBITT", "交变磁体", "相位匹配", "高次谐波产生"]
+related: ["FROG", "RABBITT", "交变磁体", "相位匹配", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2007-0707.4228-comparison-of-rabitt-and-frog-measurements-in-the-temporal-c.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # RABITT 与 FROG 在阿秒脉冲串时间表征中的直接对比
@@ -64,15 +60,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[RABBITT]]
-- [[交变磁体]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +79,14 @@ digest_level: "fulltext"
 **适用边界**：仅两气压（15/40 Torr）+单一气体（Ar）+单一产生位置（焦点后 4 mm）验证；RABITT 只给平均脉宽（单脉冲结构/atto-chirp 演化/孤立脉冲需 FROG/RABBITT-CRAB/ptychography）；1×10¹² W/cm² 探测下更强 IR 的 streaking/ponderomotive 非微扰影响未评估；谐波蓝移在更短波长/更高强度下对相位提取精度的限制未定量。
 **代表作**：arXiv:0707.4228；Paul et al. Science 292, 1689 (2001)（RABITT 首演）；Mairesse & Quéré（光电离 FROG）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[RABBITT]]
+- [[交变磁体]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

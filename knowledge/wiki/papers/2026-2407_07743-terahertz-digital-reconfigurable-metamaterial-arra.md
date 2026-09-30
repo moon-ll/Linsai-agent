@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2407_07743-terahertz-digital-reconfigurable-metamaterial-arra"
 type: "papers"
 created: "2026-08-29T15:30:47Z"
-updated: "2026-09-26T04:59:24Z"
+updated: "2026-09-28T04:59:20Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2407.07743-terahertz-digital-reconfigurable-metamaterial-arra.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 太赫兹数字可重构超构材料阵列用于动态波束成形
@@ -88,4 +84,22 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：THz 数字可重构超构材料阵列（LPA 馈源 + GaAs TFET 开关 + 2-bit 编码六波束模式）
+
+**原理**：全电磁仿真+数字编码超构材料：Si/Au 金属-介质界面 + GaAs THz FET 有源开关；对数周期天线（LPA）馈源 0.5–1 THz（经典缩放因子 τ/σ/α 设计）；超构单元 A=B=130 µm/L1=130/L2=120/L3=80/W1=10 µm/G=8 µm（0.7 THz 谐振）；2-bit 控制（RA/LA×MAR/MAL 关断组合）→ SQ1–SQ6 六种序列实现不同相位分布与波束模式；整体波束成形透镜 1326×624 µm。工艺建议：MOCVD+EBL+FIB+ALD 集成 GaAsTFET 到裂环谐振器缝隙。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 超构单元 | A=B=130 µm；L1=130/L2=120/L3=80 µm；W1=10 µm；G=8 µm；谐振 ~0.7 THz | §超构材料单元 |
+| 编码 | 2-bit 四状态→SQ1–SQ6 六种序列 | §数字编码机制 |
+
+**适用边界**：页面提取限设计方法（波束模式仿真结果在正文）；GaAsTFET 集成流程为建议（未实验验证）。
+**代表作**：本文（arXiv:2407.07743）
+*方法卡回补 2026-09-28*

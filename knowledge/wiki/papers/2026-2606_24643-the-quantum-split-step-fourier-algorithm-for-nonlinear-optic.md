@@ -82,3 +82,20 @@ review_status: "pending"
 - [[split-step Fourier method]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子分步傅里叶算法 QSSF（协方差矩阵的保结构 Bogoliubov 演化，非线性波导量子涨落传播）
+
+**原理**：把经典 split-step Fourier 的'线性自由演化 + 非线性 Kerr 步'推广到协方差矩阵层面：每一步对 Γ_ij = ½⟨{â_i,â_j†}⟩ 做 Bogoliubov 演化 S = exp(K dz)（K 为线性化算符的 symplectic lift），而非仅对场振幅做 NLSE 传播；算法每步显式保持对易关系 [â_i,â_j†]=δ_ij 的 symplectic 不变量（经典 SSF 大步长会破坏）。物理场景全覆盖：非线性频率转换（真空涨落被参量增益放大成模间纠缠）、超连续谱（孤子裂解释放辐射带并入同一协方差传播器）、多模压缩光（自发四波混频压缩真空的分步追踪，任意模基下 squeezing 谱）。von Neumann 熵直接由 symplectic 本征值给出 S = Σg(ν_i)。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 复杂度对比 | 经典 SSF O(N log N)（复振幅）vs QSSF O(N²)（矩阵传播，大规模模式瓶颈） | 方法亮点（对比表） |
+| 关键发现 | 辐射带呈低维 Williamson 模结构——频率模式数上千但有效 symplectic 本征模很少（量子态信息维数远低于 Hilbert 空间维数；暗示 O(10) 个模的层析即可反推整条辐射带量子特征） | 核心要点 / 实验/研究关联 |
+
+**适用边界**：O(N²) 存储与计算在 N~10⁴ 时吃力（是否用 low-rank/randomized SVD 未在摘要说明）；'低维 Williamson 模'的普适性未知（强场极限高阶 Kerr/等离子体/自陡峭下是否崩塌待查）；高斯态近似 ⇒ Wigner 恒正（光子数大/强耗散/强非高斯区如 HHG cutoff 的预测边界未定）；与 stochastic SSF（P⁺ 表示）/truncated Wigner 方法的相对优劣未比较；低维模的实验判据需 homodyne/双 LO 协方差干涉测量。
+**代表作**：Biancalana（arXiv 2606.24643，蒸馏 2026-08-28）。强场接口：HHG/BSI 光子关联的前向模拟方案（从真空涨落直接传播预言 g⁽²⁾/协方差频段）；超连续谱本身可能是天然宽带多模压缩源（已有经典 SCG 数据值得回查）。
+*方法卡回补 2026-09-28*

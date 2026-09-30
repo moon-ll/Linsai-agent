@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2510_07996-evidence-for-magnon-assisted-exciton-radiation-in-a-layered"
 type: "papers"
 created: "2026-08-29T04:04:33Z"
-updated: "2026-09-26T04:59:05Z"
+updated: "2026-09-28T04:59:06Z"
 tags: []
-related: ["交变磁体"]
+related: ["交变磁体", "自由电子激光", "莫尔超晶格"]
 source_raw: "2025-2510.07996-evidence-for-magnon-assisted-exciton-radiation-in-a-layered.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Evidence for Magnon-Assisted Exciton Radiation in a Layered Antiferromagnetic Semiconductor
@@ -79,4 +75,23 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：层状反铁磁体磁振子辅助激子辐射的证据（MnPS₃ 三时间尺度超快谱 + 合金对照）
+
+**原理**：CVT MnPS₃ 单晶三套互补超快技术：fs-TA（3.1 eV 泵至 MLCT 带以上，近红外探测，亚 ps–数 ps）、TRPL（13 µs 分辨）、ns-TA（1 ns 分辨，与 TRPL 互证长寿命激子衰减）；对照 Mn₀.₄₂Zn₀.₅₈PS₃ 合金（抑制长程 AFM 序）剥离磁振子贡献；分析用多声子非辐射复合模型 + 玻色子辅助辐射复合模型——给出磁振子辅助激子辐射的证据。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦/探测 | 泵浦 3.1 eV（MLCT 带以上）；近红外探测 | §研究方法 |
+| 对照样品 | Mn₀.₄₂Zn₀.₅₈PS₃ 合金（长程 AFM 序受抑） | §研究方法 |
+
+**适用边界**：页面提取限方法节（速率/寿命时间常数在结果）；合金对照的带隙/激子能量差异需分离；页面提取限方法框架。
+**代表作**：本文（arXiv:2510.07996）
+*方法卡回补 2026-09-28*

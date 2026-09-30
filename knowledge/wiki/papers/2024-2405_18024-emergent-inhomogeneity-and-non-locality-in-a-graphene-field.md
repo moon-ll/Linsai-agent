@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2405_18024-emergent-inhomogeneity-and-non-locality-in-a-graphene-field"
 type: "papers"
 created: "2026-08-29T09:47:03Z"
-updated: "2026-09-26T04:58:13Z"
+updated: "2026-09-28T04:58:22Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2024-2405.18024-emergent-inhomogeneity-and-non-locality-in-a-graphene-field.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Emergent inhomogeneity and non-locality in a graphene field-effect transistor on a near-parallel moiré superlattice of transition metal dichalcogenides
@@ -113,8 +109,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：石墨烯/tWSe₂ 莫尔器件的涌现非均匀性与非局域输运（hBN 全封装霍尔条 + PFM 畴表征 + 双栅非局域测量）
+
+**原理**：机械剥离 60° 锯齿边 WSe₂ 干法转移成 θ≈2.1° 近平行扭转双层，hBN 全封装（底 20 nm/顶 40 nm）+ 石墨烯覆盖成霍尔条（L=4 µm/W=3 µm，Cr/Au 5/50 nm）；Raman（B₁g 呼吸模 ~308 cm⁻¹、B₁g/A₁g≈0.01–0.05 指示 θ<5°）+ 偏振 SHG（1040 nm/80 MHz/140 fs）+ PFM（接触共振 340 kHz）验证交替极化三角畴；TWISTER 刚性结构 + LAMMPS（Stillinger-Weber 层内 + Kolmogorov-Crespi 层间，力收敛 10⁻⁶ eV/Å）分析畴面积/畴壁宽/莫尔单胞；双栅独立调 n 与 D，四点交流输运（223 Hz/100 nA；80 K 空穴迁移率 ~26000 cm²/Vs、电子侧 ~15000）；非局域测量探针 (4,9) vs 电流 (2,7)，前置 SR551（~17 Hz 输入阻抗 >1 TΩ）消除锁相 ~10 MΩ 输入阻抗共模串扰；温度 300 K–0.3 K。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件 | θ≈2.1°；hBN 20/40 nm；霍尔条 L=4 µm、W=3 µm；Cr/Au 5/50 nm | §材料与器件 |
+| 输运 | 四点交流 223 Hz/100 nA；80 K 迁移率空穴 ~26000、电子 ~15000 cm²/Vs；温度 300 K–0.3 K | §电输运 |
+| 非局域 | 探针 (4,9) vs 注入 (2,7)；SR551 前放 >1 TΩ（17 Hz）抗共模串扰 | §电输运 |
+| 表征 | Raman B₁g ~308 cm⁻¹；SHG 1040 nm/80 MHz/140 fs；PFM 接触/非接触共振 340/77 kHz | §表征 |
+
+**适用边界**：扭转角非均匀性限制畴结构统计；非局域信号可能含热电/杂质贡献（需多探针几何甄别）；经典势刚性弛豫忽略层内重构化学细节。
+**代表作**：本文（arXiv:2405.18024）；工具链：TWISTER + LAMMPS（SW+KC 势）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

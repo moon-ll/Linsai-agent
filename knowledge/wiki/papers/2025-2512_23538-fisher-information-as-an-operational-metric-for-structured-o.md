@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_23538-fisher-information-as-an-operational-metric-for-structured-o"
 type: "papers"
 created: "2026-09-26T23:07:14Z"
-updated: "2026-09-27T04:58:31Z"
+updated: "2026-09-28T04:59:17Z"
 tags: []
-related: ["2512.23538", "相位匹配"]
+related: ["2512.23538", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2512.23538-fisher-information-as-an-operational-metric-for-structured-o.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Fisher Information as an Operational Metric for Structured Optical Beams
@@ -96,9 +92,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：结构光横向位移估计的经典 Fisher 信息度量
+
+**原理**：把归一化横向强度分布 p(x|θ) 视为统计模型，对位移参数定义经典 Fisher 信息：F=∫[1/p](∂p/∂θ)²；由平移不变性得 F=∫(∂ₓp)²/p=4∫(∂ₓψ)²（ψ=√p），凸显对概率振幅局部曲率的敏感；Proposition 1：节点附近 p∼(x−x₀)² 时被积函数保持有限且局部增强——含节点线的结构光束系统性具有更高 Fisher 信息（Cramér–Rao 下界）；对 HG/LG/Bessel-Gauss 模式族统一测量模型下定量比较，并以 Shannon 熵对照证明不相关。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模式族 | HG 0–6 阶；LG |ℓ| 0–5；Bessel-Gauss 参数 k≈1.5–5.5（高斯包络切趾） | §II 数值 |
+| 对照度量 | Shannon 熵 S≈0.75–1.00 vs Fisher 信息 F≈4–12（Fig.6） | Fig.6 |
+
+**适用边界**：全部为经典 Fisher 信息（强度测量），不做量子优势声明；跨模式比较依赖同一测量模型（归一化/采样一致）；位移参数依赖平移不变性假设。
+**代表作**：Sumaya-Martinez & Mulia-Rodriguez, arXiv:2512.23538 (2025)；Braunstein & Caves, PRL 72, 3439 (1994)；Frieden, Opt. Lett. 14, 199 (1989)
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2512.23538]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

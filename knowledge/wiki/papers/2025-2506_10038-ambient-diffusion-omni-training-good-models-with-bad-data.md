@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_10038-ambient-diffusion-omni-training-good-models-with-bad-data"
 type: "papers"
 created: "2026-09-26T13:21:00Z"
-updated: "2026-09-27T04:58:20Z"
+updated: "2026-09-28T04:58:51Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2025-2506.10038-ambient-diffusion-omni-training-good-models-with-bad-data.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Ambient Diffusion Omni：用坏数据训练好模型
@@ -115,4 +111,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

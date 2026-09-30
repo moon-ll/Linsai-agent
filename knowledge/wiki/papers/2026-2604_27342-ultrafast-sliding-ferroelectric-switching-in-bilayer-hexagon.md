@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon"
 type: "papers"
 created: "2026-08-29T03:47:45Z"
-updated: "2026-09-26T04:59:52Z"
+updated: "2026-09-28T04:59:43Z"
 tags: []
-related: ["2604.27342", "MnPS3", "general-berry-mnps3-rashba-20260816"]
+related: ["2604.27342", "MnPS3", "general-berry-mnps3-rashba-20260816", "莫尔超晶格"]
 source_raw: "2026-2604.27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:35Z"
 merged_from: ["wiki/papers/2604.27342.md"]
-
-
 ---
 
 • # Ultrafast Sliding Ferroelectric Switching in Bilayer Hexagonal Boron Nitride Revealed by Deep Learning Molecular Dynamics
@@ -145,4 +141,23 @@ merged_from: ["wiki/papers/2604.27342.md"]
 - [[2604.27342]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双层 h-BN 超快滑移铁电开关（MACE-MP-0 精调 MLIP + BEC EGCNN 预测网络 + NVT 非平衡 MD + NEB）
+
+**原理**：完全数据驱动耦合原子模拟框架：① MACE-MP-0 基座 + vdW-DF2-B86R 数据集精调（2808 结构；能量 RMSE 19.3 meV/atom、力 RMSE 62.3 meV/Å）；② BEC 预测网络 EGCNN（截断 3.0→4.5 Å；MAE 2.0×10⁻⁴ e 单层/8.0×10⁻³ e 莫尔）；③ ASR 声学求和规则修正 + 实空间路径积分极化公式 Pz + 状态约束高斯卷积背景扣除提取本征铁电滞回；④ 非平衡 MD：20 Å 超胞 NVT/±2.0 V/Å 阶跃场/50–300 K/1 fs；⑤ NEB/CI-NEB 最低能量路径。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MLIP 精度 | 能量 RMSE 19.3 meV/atom；力 RMSE 62.3 meV/Å；训练集 2808 结构 | §机器学习势 |
+| BEC 预测 | MAE 2.0×10⁻⁴ e（中间滑移路径/单层）；8.0×10⁻³ e（莫尔）；截断 4.5 Å | §BEC 预测网络 |
+| MD | NVT；±2.0 V/Å 阶跃场；50/100/200/300 K；Δt=1 fs | §非平衡 MD |
+
+**适用边界**：页面提取限方法框架（开关时间/极化翻转结果在正文）；MLIP 精调限 h-BN 体系。
+**代表作**：本文（arXiv:2604.27342）
+*方法卡回补 2026-09-28*

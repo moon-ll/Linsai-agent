@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_02615-precise-twist-angle-determination-in-twisted-wse2-via-optica"
 type: "papers"
 created: "2026-09-25T20:22:53Z"
-updated: "2026-09-27T04:58:29Z"
+updated: "2026-09-29T10:58:17Z"
 tags: []
-related: ["Precise Twist Angle Determination in twisted WSe2 via Optical Moiré Phonons", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快"]
+related: ["2512.02615", "Precise Twist Angle Determination in twisted WSe2 via Optical Moiré Phonons", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2512.02615-precise-twist-angle-determination-in-twisted-wse2-via-optica.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:53Z"
 merged_from: ["wiki/papers/2512.02615.md"]
-
-
 ---
 
 • # 基于光学莫尔声子的扭曲 WSe₂ 高精度转角测定
@@ -167,11 +163,33 @@ I have enough information from these sources to produce a structured analysis. T
 
 **与课题 general-moire-strong-field-probe-20260726 的关联**：本工作为后续"扭转角 + 强场探针（HHG/ATAS）联合实验"提供了关键的**样品表征端**——没有 ±0.3°扭转角精度，无法将强场信号差异归因于莫尔势阱变化 vs. 扭转角漂移。这是将 HHG 从已知体相材料拓展到莫尔体系**必须解决的前置条件**之一。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转 WSe₂ 精确扭角测定（原子分辨 LFM/PFM + 微区 Raman 背折声子预测）
+
+**原理**：7 个 tWSe₂ 样品（0°<t<12°，PC 干转+氯仿 ≥20 h+>180 °C 真空退火）；LFM 原子分辨：30×30–80×80 nm² 视场 2D FFT 同时提 a_WSe₂ 与 a_moire，α=2arcsin(a_WSe₂/2a_moire) 定角（1.6–2.4 µm 圆域 ≥6 幅平均；0.3° 样品莫尔周期 >20 nm 改用 PFM 700×700 nm²）；微区 Raman（532 nm，WITec/Horiba，1800 mm⁻¹，Si 520 cm⁻¹ 定标）+ 理论：忽略层间耦合用单层 DFT 声子色散，双层倒格旋转位移 q_moire 把动量轴映射为转角——预测随转角蓝移的背折光学莫尔声子 E^t₁/E^t₂（除 EΓ₀ 外）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | 7 个 tWSe₂；0°<t<12°；PC 干转；hBN 1.2–11 nm | §样品 |
+| LFM/PFM | 视场 30×30–80×80 nm²（LFM）；PFM 700×700 nm²；探针 ElectriMulti75-G（3 N/m，75 kHz） | §侧向力显微镜 |
+| Raman | 532 nm；0.2–0.5 mW；1800 mm⁻¹；分辨 <0.1 cm⁻¹；map 步进 300 nm/点分辨 ~400 nm | §微区 Raman |
+
+**适用边界**：LFM 对 >20 nm 莫尔周期失效（0.3° 样品改 PFM）；忽略层间耦合的声子理论（小转角近似）；扭转区尺寸数 µm–数十 µm 限统计。
+**代表作**：本文（arXiv:2512.02615）；设备：WITec alpha300 + Horiba LabRAM HR + Rigaku SmartLab
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.02615]]
 - [[Precise Twist Angle Determination in twisted WSe2 via Optical Moiré Phonons]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

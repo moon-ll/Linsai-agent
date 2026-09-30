@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_00285-x-ray-coherent-attosecond-pulse-pair-spectroscopy"
 type: "papers"
 created: "2026-08-29T17:33:51Z"
-updated: "2026-09-26T05:00:11Z"
+updated: "2026-09-28T05:00:00Z"
 tags: []
-related: ["pump-probe", "交变磁体", "量子几何反演"]
+related: ["pump-probe", "交变磁体", "莫尔超晶格", "量子几何反演"]
 source_raw: "2026-2607.00285-x-ray-coherent-attosecond-pulse-pair-spectroscopy.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # X-ray Coherent Attosecond Pulse Pair Spectroscopy (X-CAPPS)
@@ -101,5 +97,25 @@ digest_level: "fulltext"
 
 - [[pump-probe]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：X-CAPPS：XFEL 超荧光相干阿秒脉冲对光谱（SASE 双尖峰泵浦增益介质 + 串联 Bragg 光谱仪）
+
+**原理**：利用 SASE XFEL 自身时间结构中的两个强尖峰在 25 µm Cu 箔增益介质（Kα₁）中独立激发两次 1s 芯空穴粒子数反转，沿传播方向自发 Kα 光子诱发受激发射级联，产生两次相位稳定、时间分离的超荧光爆发——脉冲对延迟由 SASE 尖峰间隔决定（无需分束延时光学、无需改造 XFEL）；探测用两台串联 Bragg 晶体光谱仪（Si(440) 分析晶体 + MPCCD，垂直色散/水平角度二维分散），上游薄晶体（20 µm，透射 ~90%）+ 下游厚晶体，Bragg 角间 14 µrad 微失配避免相空间截断；干涉 fringe 间距 → 时间间隔（∆E = h/∆t）；数据处理用多级启发式选峰门（倾斜/空间一致性/谷深/间距规则性/峰数）筛选有效 shots。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦 | SACLA EH5 nanofocus：6 fs SASE、~200 µJ、8.98 keV（带宽 30 eV，高于 Cu K 边）；KB 聚焦 100–150 nm 光斑、~10¹⁹–10²⁰ W/cm²；25 µm Cu 箔 | 研究方法·光源与增益介质 |
+| 光谱仪 | 上游 20 µm Si(440)（ξσ=7.153 µm、ξπ=24.879 µm @8.048 keV，反射率 ~70%）；下游厚 Si(440)；θB = 53.353°；上游距源 1.03 m、下游 2.1 m；分辨率上游 ~0.3 eV / 下游 ~0.15 eV（Darwin 宽度 ~9 µrad = 120 meV 卷积几何） | 研究方法·探测系统 |
+| 时间窗口 | 总光谱范围 ΔE = 47 eV（上游决定，~8 mrad 发散角 + 25 µm Cu）；可分辨间隔上限略低于 6 fs（fringe 间距 0.7 eV）、实际下限约 275 as（需 ~47 eV 窗口内至少三个规则峰，fringe 间距 15 eV） | 研究方法·时间窗口 |
+| 实测覆盖 | 480 as – 5.2 fs（最小 fringe 间距 0.85 eV ↔ 4.89 fs；最大 8.7 eV ↔ 475 as）；双光谱仪一致性：30,000 有效 shots 中 98% 的 Pearson R > 0.99；相位灵敏度 ~2% 相移可辨，吸收灵敏度需 >~20% 强度变化 | 主要发现与核心结论 |
+
+**适用边界**：SASE 双尖峰间隔不可控——时间延迟与 fringe 间距逐 shot 随机、需大数据集统计（启发式选峰可用比例低，机器学习替代是实用化关键）；空束验证为主（真实样品反演模型未建）；相位灵敏/吸收灵敏失衡；极端泵浦强度（10¹⁹–10²⁰ W/cm²）的非线性背景与空间不均匀性待区分；更短延迟需重元素 L 线增益介质（未验证）。
+**代表作**：SACLA 实验（arXiv 2607.00285，X-CAPPS）。意义：现有 XFEL 设施无需改装即可进入 ~500 as–5 fs 硬 X 射线 probe-probe 窗口；相位灵敏度适合探测自旋-轨道耦合/Berry 曲率引起的超快相位演化（交变磁/拓扑材料接口）。
+*方法卡回补 2026-09-28*

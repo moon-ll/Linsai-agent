@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2407_19609-attosecond-transient-grating-spectroscopy-with-nea"
 type: "papers"
 created: "2026-08-29T17:36:56Z"
-updated: "2026-09-26T04:59:24Z"
+updated: "2026-09-28T04:59:20Z"
 tags: ["深度解析", "高次谐波", "阿秒科学"]
-related: ["Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe", "固体高次谐波", "瞬态吸收光谱", "高次谐波产生"]
+related: ["Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe", "固体高次谐波", "电荷密度波", "瞬态吸收光谱", "量子度规", "高次谐波产生"]
 source_raw: "2026-2407.19609-attosecond-transient-grating-spectroscopy-with-nea.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:08Z"
 merged_from: ["wiki/papers/2407.19609.md"]
-
-
 ---
 
 # Attosecond Transient Grating Spectroscopy with Near-Infrared Grating Pulses and an Extreme Ultraviolet Diffracted Probe
@@ -198,6 +194,26 @@ merged_from: ["wiki/papers/2407.19609.md"]
 
 - [[Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe]]
 - [[固体高次谐波]]
+- [[电荷密度波]]
 - [[瞬态吸收光谱]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒瞬态光栅光谱学（ATGS：XUV 探针 + NIR 双泵非共线光栅 + 双轴位移台同时测 ATAS/ATGS）
+
+**原理**：NIR 双泵臂（θ=36 mrad 非共线→光栅周期 Λ≈11 µm）+ XUV 探针（25–45 eV Kr HHG→100 nm Al 滤波→环形镜聚焦）作用于 30 nm 多晶 Sb 薄膜（30 nm Si₃N₄ 上），XUV 经平场光栅色散由双轴位移台上的 CCD 同时获取 ATAS 与 ATGS 信号——首次同时测量的阿秒瞬态光栅光谱学（NIR 泵浦 7.9 mJ/cm²）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦 | Ti:Sa 1 kHz/7 mJ/35 fs→HCF 5 Torr–120 mTorr→8 对啁啾镜+楔+KDP 楔→~5 fs；NIR 7.9 mJ/cm²；θ=36 mrad→Λ≈11 µm | §实验装置 |
+| XUV 探针 | Kr ~15 Torr HHG；25–45 eV；100 nm Al 滤波；Hitachi 01-0639 平场光栅+Pixis XO 400-B CCD | §实验装置 |
+| 样品 | 30 nm 多晶 Sb / 30 nm Si₃N₄（Norcada NX5050X） | §材料体系 |
+
+**适用边界**：页面提取限装置方法（ATGS 信号解译在结果）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2407.19609）；平台：UC Berkeley tabletop
+*方法卡回补 2026-09-28*

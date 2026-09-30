@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260804269-magnetic-field-reorganization-of-electronic-s"
 type: "papers"
 created: "2026-08-29T14:46:53Z"
-updated: "2026-09-26T05:00:22Z"
+updated: "2026-09-28T05:00:09Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["强场超快", "莫尔超晶格", "贝里相位", "高次谐波产生"]
 source_raw: "2026-260804269-magnetic-field-reorganization-of-electronic-s.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 • # Magnetic Field Reorganization of Electronic States in Moire Bilayer Graphene
@@ -88,5 +86,25 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：中等磁场重组莫尔费米学：磁击穿/磁 Lifshitz/量子几何能谷反差（BLG/hBN 低温磁输运 + QO 分析）
+
+**原理**：高质量 BLG/hBN 莫尔异质结（θ ≈ 0.86°）低温磁输运（T < 20 mK–18 K，位移场 D 调控）：中等磁场经三条路径把莫尔费米学从半经典区连续重组到 Hofstadter 区——① 轨道磁矩 m(k) 使能带位移驱动 VHS 附近磁 Lifshitz 跃迁；② 磁击穿 MB（隧穿概率 P = exp(−B_MB/B)）；③ 高温口袋间散射产生准粒子寿命振荡（QPLO，准密度无关）。量子几何诱导能谷反差：Berry 曲率在 K 谷形成'环状热点'（MB 结落在热点附近）改变波包穿行速率 dk/dt 从而调制隧穿概率；Berry 曲率与 OMM 在 K/K′ 符号相反 → K 谷 MB 增强、K′ 被抑制——Lifshitz 跃迁在能谷分裂，后 MB 振荡给出 FP 面积 n−2n_M、简并度 2（单能谷击穿证据）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品与测量 | BLG/hBN θ ≈ 0.86°（能带图标注 0.864°）；T < 20 mK、1.5 K、18 K；D = 0/−0.10/−0.16/−0.20 V nm⁻¹；QO 经 Rxx(B) 傅里叶变换提取频率；nH = B/eRxy 追踪载流子变化 | 研究方法 |
+| MB 证据 | ν = −4.01、n = −4.097×10¹² cm⁻²、D = −0.16 V nm⁻¹、T < 20 mK：XMR 超 20000%（电子/空穴口袋补偿）；低场 QO 频率对应 0.032 nM → 1 T 以上 1.02 nM、霍尔系数变号（MB 发生）；ν = −3.52、T = 1.5 K：低场 FP 0.124 nM → 高场 0.88 nM；VHS 附近带内 MB 隧穿概率 P ≤ 1/2 | 主要发现与核心结论 |
+| QPLO | T = 18 K 低场下常规 LL 消失后，ν ∈ [−4.5, −4] 出现准密度无关振荡（FP ≈ 0.05 nM，与 X 电子口袋 + 第二价带三重简并 lobe 空穴口袋面积之和 fX + fh 相符）；热阻尼由有效质量 m*_X + m*_h = |m*_X| − |m*_h| ≪ |m*_X|,|m*_h| 决定；MB 只能给出差频 fX − fh 无法解释 | 主要发现与核心结论 |
+
+**适用边界**：全部为静磁场输运（Lifshitz/MB 动力学的超快时间分辨未触及）；Berry 曲率与 OMM 由能带计算与输运符号反推（缺非线性光学独立探针定量验证）；QPLO 与 Brown–Zak 振荡（φ/φ0 = 1/q）/kagome 型 AB 干涉的 crossover 待角度/尺寸/门压精细扫描判明；仅 θ ≈ 0.86° 单一扭转角。
+**代表作**：arXiv:2608.04269（BLG/hBN 磁场重组莫尔费米学）。强场接口：K/K′ 能谷 OMM 与 Berry 曲率差异正是 valley-selective HHG 微观基础——圆偏少周期泵浦可读能谷依赖 Lifshitz/MB 边界；'光诱导磁击穿'平台：莫尔窄带尺度下强电场可在单周期内驱动电子跨越 MB 结。
+*方法卡回补 2026-09-28*

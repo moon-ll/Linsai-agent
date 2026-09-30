@@ -73,3 +73,21 @@ digest_level: "abstract"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：掺杂半导体相干电子动力学的阿秒时序控制（ATRS 探针）
+
+**原理**：以掺杂（掺杂浓度/类型）为独立材料工程旋钮，用阿秒瞬态反射光谱（ATRS）作亚周期时间分辨探针，在强场驱动的掺杂 Ge 中证实掺杂可调制亚周期相干电子动力学，并首次实现对其时序的阿秒精度控制——把'材料工程（掺杂）'与'超快场操控（阿秒时序）'两个自由度打通。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料 | 掺杂 Ge（具体掺杂类型/浓度未给出） | 核心要点 |
+| 探针 | ATRS（attosecond transient reflection spectroscopy） | 核心要点 |
+| 团队 | 米兰理工/阿秒团队（Nisoli、Lucchini、Borrego-Varillas 等）+ CNR 材料端 + 理论端（Avella、Sato） | 核心要点 |
+
+**适用边界**：摘要级一行描述：激光参数（波长/脉宽/强度）、ATRS 相位分辨方案、时序控制精度与动态范围均未给出；掺杂调控微观机制（载流子浓度/能带重整）未详；能否推广到 Si/III-V/二维材料存疑。
+**代表作**：掺杂 Ge ATRS 阿秒时序控制（Inzani et al., 本文，摘要级，Nat. Photonics）。
+*方法卡回补 2026-09-28*

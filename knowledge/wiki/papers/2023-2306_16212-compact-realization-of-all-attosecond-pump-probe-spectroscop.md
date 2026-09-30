@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2306_16212-compact-realization-of-all-attosecond-pump-probe-spectroscop"
 type: "papers"
 created: "2026-08-29T16:54:06Z"
-updated: "2026-09-12T10:56:02Z"
+updated: "2026-09-28T04:58:13Z"
 tags: []
-related: ["VMI", "pump-probe"]
+related: ["VMI", "pump-probe", "啁啾脉冲放大"]
 source_raw: "2023-2306.16212-compact-realization-of-all-attosecond-pump-probe-spectroscop.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Compact realization of all-attosecond pump-probe spectroscopy
@@ -168,12 +164,6 @@ $$N_{event} = c \times 2\pi n_0 N_{pump}\sigma_{pump} N_{probe}\sigma_{probe} / 
 
 - 蒸馏自全文（deep-read）：M. Kretschmar, E. Svirplys, M. Volkov, T. Witting, T. Nagy, M. J. J. Vrakking, B. Schütte, "Compact realization of all-attosecond pump-probe spectroscopy," *Science Advances* (2023), arXiv:2306.16212
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[VMI]]
-- [[pump-probe]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -210,3 +200,11 @@ $$N_{event} = c \times 2\pi n_0 N_{pump}\sigma_{pump} N_{probe}\sigma_{probe} / 
 **适用边界**：面向气相原子/分子样品的离子检测方案，受 shot noise（1–2%）限制且 satellite pulses 相对强度 (16±2)% 需 CEP 稳定才能抑制；固体样品需同时解决少数几发内损伤防护与高灵敏度探测小 transient 信号的问题。
 **代表作**：Kretschmar et al. 2023, Science Advances (arXiv:2306.16212)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[VMI]]
+- [[pump-probe]]
+- [[啁啾脉冲放大]]
+<!-- /linsai-wikilinks -->

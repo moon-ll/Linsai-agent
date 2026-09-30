@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst"
 type: "papers"
 created: "2026-08-29T07:36:46Z"
-updated: "2026-09-26T05:00:05Z"
+updated: "2026-09-28T04:59:55Z"
 tags: []
-related: ["2606.16416", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2606.16416", "general-moire-strong-field-probe-20260726", "位移电流", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:45Z"
 merged_from: ["wiki/papers/2606.16416.md"]
-
-
 ---
 
 • # Twistronic control of shift current in multilayer moiré system
@@ -151,5 +147,27 @@ merged_from: ["wiki/papers/2606.16416.md"]
 
 - [[2606.16416]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[位移电流]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：多层莫尔 MoS₂ 位移电流的扭转调控（SK 紧束缚 + WannierBerri 大超胞非线性光学计算范式）
+
+**原理**：为突破小角莫尔超胞（数千原子）下 DFT+Wannier 位移电流计算的尺寸限制，建立 Slater-Koster 紧借用框架：QUANTUM ESPRESSO（PBE，12×12×1，100 Ry，~20 Å 真空 + z 向库仑截断）做双层验证，每层 11 个 MLWF（Mo 4d + S 3p 投影）；TBPLaS 构建 SK 紧束缚（层内/层间最近邻 Mo-Mo/Mo-S/S-S），层间参数随间距指数缩放 V_i(d)=V_i⁰exp[−q_i(d−d_i⁰)/d_i⁰]·F_c(d)（截断 r_c=2.5a=7.95 Å）——双层拟合参数 + 缩放律直接迁移到三层与莫尔超胞、零新参数；可公度莫尔胞用 (n;m) 整数对构造；(n;m)=(1;2)/(2;3)/(3;4)/(4;5) 对应 21.787°/13.174°/9.430°/7.341°；WannierBerri 150×150×1 k 网格、0.005 eV 展宽计算位移电流张量与位移距离 D_ijk=(ℏ/ε₀e)σ_ijk^sc/Im(ε_jk)。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系 | 单层/AA 双层/AAA 三层 H-MoS₂ + 扭转莫尔超晶格；AA 层间距 6.80 Å、a = 3.18 Å；DFT 带隙 ≈1.66 eV（实验 1.8–1.9 eV，未加剪刀算符） | 研究方法 |
+| 对称性与张量 | 未扭转（P-6m2）：仅 −σ_xxx=σ_xyx=σ_yxy=σ_yyx，σ_yyy=0；扭转 21.787° 后激活新分量 −σ_yyy=σ_yxx=σ_xyx=σ_xxy；小角度 σ_xxx 几乎不变而 σ_yyy 快速增长至同量级 | 主要发现与核心结论 |
+| 层数标度 | 未扭转多层位移电流主峰幅度近似正比于层数（层间耦合移动电荷中心整体增强 BPVE） | 主要发现与核心结论 |
+| 位移距离 | yyy 分量未扭转时为零、扭转后随角度增大至约 1 Å（最大角）——莫尔几何→波函数实空间电荷中心位移→非线性响应的直接关联 | 主要发现与核心结论 |
+| 三层构型 | 仅中间层扭转 21.787°：σ_xxx 与 σ_yyy 均非零且强于双层；上下层 ±θ 反向扭转则'恢复'未扭转分量组（中间层起对称恢复作用） | 主要发现与核心结论 |
+
+**适用边界**：忽略 SOC（对 MoS₂ 位移电流谱合理，推广到 WSe₂ 等强 SOC 体系未必）；单粒子线性响应（无激子效应；强场非微扰区未及）；TB 复现谱形与峰位为定性-半定量（DFT 双主峰在 TB 并为一宽峰）；刚性扭转几何（莫尔晶格弛豫/重构未计）；实际计算最大可公度角 21.787°，更小角度更大莫尔胞未触及；纯理论预言、无实验验证。
+**代表作**：Bagaglini, Tresca, Bisti, Profeta（拉奎拉大学 + CNR-SPIN），arXiv:2606.16416 (2026)。可迁移范式：'紧束缚 + WannierBerri 莫尔非线性光学'——本组莫尔强场 HHG 正演模型的候选计算路线。
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2505_17898-in-plane-polarization-induced-ferroelectrovalley-c"
 type: "papers"
 created: "2026-08-29T17:05:35Z"
-updated: "2026-09-26T04:59:28Z"
+updated: "2026-09-28T04:59:24Z"
 tags: []
-related: ["强场超快", "瞬态吸收光谱"]
+related: ["位移电流", "密度泛函微扰理论", "强场超快", "瞬态吸收光谱", "莫尔超晶格"]
 source_raw: "2026-2505.17898-in-plane-polarization-induced-ferroelectrovalley-c.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # In-plane polarization induced ferroelectrovalley coupling in a two-dimensional rare-earth halide
@@ -78,6 +74,26 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[位移电流]]
+- [[密度泛函微扰理论]]
 - [[强场超快]]
 - [[瞬态吸收光谱]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：面内极化诱导铁电谷态的理论（EuCl₂/Gd 掺杂 + SS-NEB + MLWF Berry 曲率，VASP PBE+U 4f）
+
+**原理**：自旋极化 DFT（VASP PAW/PBE，500 eV；Gd 4f U=9.2/J=1.2 eV、Eu 4f U=8.5/J=1.109 eV；真空 23.5 Å；力 0.01 eV/Å）研究 1T-EuCl₂ √3×√3×1 超胞 1/3 Gd 替位掺杂（Eu₂GdCl₆）+ 对照 Li 插层 (CrBr₃)₂Li；DFPT+PHONOPY（2×2×1）声子；MLWF+Berry 曲率（7×5×1）；SS-NEB 算 FE/AFE 势垒——面内极化诱导铁电谷态。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW/PBE；500 eV；Gd 4f U=9.2/J=1.2 eV；Eu 4f U=8.5/J=1.109 eV；真空 23.5 Å；15×11×1 MP；力 0.01 eV/Å | §研究方法 |
+| 声子/拓扑 | DFPT+PHONOPY 2×2×1 超胞；MLWF+Berry 曲率 7×5×1；SS-NEB 势垒 | §研究方法 |
+
+**适用边界**：页面提取限方法节（谷态/势垒数值在结果）；Gd 掺杂 1/3 浓度为特定选择。
+**代表作**：本文（arXiv:2505.17898）；工具链：VASP + PHONOPY + MLWF + SS-NEB
+*方法卡回补 2026-09-28*

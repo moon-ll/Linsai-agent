@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_16431-moiré-modulated-γ-valley-in-twisted-bilayer-and-twisted-doub"
 type: "papers"
 created: "2026-09-27T02:31:53Z"
-updated: "2026-09-27T12:17:51Z"
+updated: "2026-09-28T04:59:16Z"
 tags: []
-related: ["arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快"]
+related: ["Moiré-modulated Γ valley in twisted bilayer and twisted double-bilayer MoTe2", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2512.16431-moiré-modulated-γ-valley-in-twisted-bilayer-and-twisted-doub.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:51Z"
 merged_from: ["wiki/papers/2512.16431.md"]
-
-
 ---
 
 • # Moiré 调制下转角双层与转角双双层 MoTe₂ 中 Γ 谷的电子结构
@@ -134,8 +130,10 @@ merged_from: ["wiki/papers/2512.16431.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Moiré-modulated Γ valley in twisted bilayer and twisted double-bilayer MoTe2]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

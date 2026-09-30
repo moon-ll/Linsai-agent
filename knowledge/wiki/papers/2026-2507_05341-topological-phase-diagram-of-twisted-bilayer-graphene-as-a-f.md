@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2507_05341-topological-phase-diagram-of-twisted-bilayer-graphene-as-a-f"
 type: "papers"
 created: "2026-09-26T21:26:02Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T10:52:51Z"
+tags: []
+related: ["2507.05341", "量子度规"]
 source_raw: "2026-2507.05341-topological-phase-diagram-of-twisted-bilayer-graphene-as-a-f.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 转角双层石墨烯拓扑相图：转角函数关系下的能带杂化、Chern 数相变与量子几何
@@ -86,8 +85,26 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TBG 拓扑相图的量子几何诊断（手性极限连续模型 + 交错势开隙 + 离散 Berry 曲率/Chern 数 + FS 度规 MV 累积量）
+
+**原理**：手性极限（w_AA=0，w_AB=110 meV）TBG 连续模型 H=[[0,D†],[D,0]]：数值引入交错子晶格势开带触摸简并，离散网格法算 Berry 曲率与 Chern 数，Fubini-Study 度规及 MV 累积量刻画波函数局域/离域，H² 非阿贝尔规范场分解提取轨道磁能与 Zeeman 能——TBG 拓扑相图。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | w_AB=110 meV；w_AA=0（手性极限）；θ<3° | §参数表 |
+
+**适用边界**：页面提取限方法框架开头（相图与参数扫描在后续）；手性极限 w_AA=0 为理想化。
+**代表作**：本文（arXiv:2507.05341）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2507.05341]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

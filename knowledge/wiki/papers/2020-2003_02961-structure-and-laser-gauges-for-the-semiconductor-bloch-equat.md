@@ -1,21 +1,17 @@
 ---
-
-
 title: "2020-2003_02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat"
 type: "papers"
 created: "2026-08-29T11:10:01Z"
-updated: "2026-09-26T04:57:57Z"
+updated: "2026-09-28T04:58:07Z"
 tags: []
-related: ["交变磁体"]
+related: ["交变磁体", "莫尔超晶格"]
 source_raw: "2020-2003.02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Structure- and laser-gauges for the semiconductor Bloch equations in high-harmonic generation in solids
@@ -93,11 +89,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -118,3 +109,10 @@ digest_level: "fulltext"
 **适用边界**：规范构造仅适用 BZ 内完全非简并的拓扑平庸流形（简并/非零 Chern 数需非阿贝尔 Berry 联络或 Wannier 规范）；h-BN 中带间电流绝对主导，结论不能推广到带内-带间相当的体系；VG 的带隙以下收敛问题（与 DC 发散相关）未澄清是数值还是物理；VG 加 dephasing 需频繁 LG-VG 变换计算量陡增；圆偏振下各种近似（常数偶极/忽略 TDP）均严重失真——文献中此类圆偏振模拟需重新审视；纯理论无实验对比。
 **代表作**：arXiv:2003.02961；SBE 框架（Haug-Koch）；关联交变磁体 HHG 模拟方向（页面 related：交变磁体）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

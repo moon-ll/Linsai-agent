@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2410_05170-magnetic-and-electric-field-induced-anomalous-hall-currents"
 type: "papers"
 created: "2026-08-29T09:49:10Z"
-updated: "2026-09-26T04:58:21Z"
+updated: "2026-09-28T04:58:29Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2410.05170-magnetic-and-electric-field-induced-anomalous-hall-currents.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 光学激发朗道跃迁诱导的磁场-电场反常霍尔电流
@@ -119,9 +115,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：GaAs 磁/电场致反常霍尔电流的 THz 发射测量（四态对称差分提取 BE-AHC + Boltzmann 三机制模型）
+
+**原理**：350 µm 半绝缘 GaAs（(001) 与 (110) 晶向）置于磁光恒温器面内磁场 0–±7 T；Ti:Sa 圆偏泵浦（140 fs/76 MHz/10 MW/cm²，连续加热致实际基温约 10 K）；背面收集 THz、1.5 mm ZnTe 电光取样，双线栅偏振片+晶体偏振依赖抑制非期望方向电流（~400:1）；BE-AHC 提取用对称差分 E_diff=(E[+B,σ⁺]−E[−B,σ⁺]−E[+B,σ⁻]+E[−B,σ⁻])/4，(110) 直接分离 shift current/HC 共存，(001) 需 x̂∥B 与 ŷ∥B 两取向平均抵消 CBMC；理论 Boltzmann 输运含 Berry 曲率/side-jump/skew scattering 三机制（skew 因能量依赖弱被忽略），频响 J_BC∝(iω+γ)I/[((iω+γ)²+ω_B²)(iω+w_sf)]、J_sj∝γI/[同分母]。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品/磁场 | 350 µm 半绝缘 GaAs；(001) 与 (110)；面内磁场 0–±7 T | §样品 |
+| 泵浦 | 圆偏 140 fs/76 MHz/10 MW/cm²（Ti:Sa）；实际基温约 10 K | §光源 |
+| THz 探测 | 1.5 mm ZnTe 自由空间电光取样；非期望方向抑制比 ~400:1 | §THz 探测 |
+
+**适用边界**：skew scattering 被忽略（其能量依赖在某些掺杂区不可忽略）；连续泵浦加热使基温标定不确定；差分技术假设四种测量条件的系统误差相同。
+**代表作**：本文（arXiv:2410.05170）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

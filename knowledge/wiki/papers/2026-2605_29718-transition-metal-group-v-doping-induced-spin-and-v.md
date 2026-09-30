@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_29718-transition-metal-group-v-doping-induced-spin-and-v"
 type: "papers"
 created: "2026-08-29T15:01:55Z"
-updated: "2026-09-26T04:59:59Z"
+updated: "2026-09-28T04:59:50Z"
 tags: []
-related: ["Transition metal (group V) doping induced spin and valley polarization in MoS2 monolayer", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Transition metal (group V) doping induced spin and valley polarization in MoS2 monolayer", "密度泛函微扰理论", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.29718-transition-metal-group-v-doping-induced-spin-and-v.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:41Z"
 merged_from: ["wiki/papers/2605.29718.md"]
-
-
 ---
 
 • # Transition metal (group V) doping induced spin and valley polarization in MoS$_2$ monolayer
@@ -155,15 +151,6 @@ V-MoS₂为林赛研究组提供了关键的『功能性MoS₂』平台：其121
 - [arXiv 2605.29718](https://arxiv.org/abs/2605.29718)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Transition metal (group V) doping induced spin and valley polarization in MoS2 monolayer]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -186,3 +173,15 @@ V-MoS₂为林赛研究组提供了关键的『功能性MoS₂』平台：其121
 **适用边界**：DFT+U 单粒子图像（GW/杂化泛函重算带隙与磁性基态更可靠）；未算居里温度/自旋动力学/输运性质；能谷相干寿命/激子效应/光学选择定则未探讨；仅 6.25% Mo 位替位单一浓度（间隙位/S 位/缺陷效应未探）；压电增强的理论因子 ~1.47–1.81 倍与 Nb 掺杂实验 ~2.5 倍输出电压提升的差异待澄清；外场（应变/电场/堆叠/扭转）调控未涉及。
 **代表作**：arXiv:2605.29718；WSe₂/CrI₃ 磁近邻 34 meV（等效 170 T）实验；V 掺杂 MoS₂₋ₓSe₂ₓ 室温 ~8 meV 报道
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Transition metal (group V) doping induced spin and valley polarization in MoS2 monolayer]]
+- [[密度泛函微扰理论]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2509_24775-attosecond-electron-bunch-generation-by-an-intense"
 type: "papers"
 created: "2026-08-29T17:31:51Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:59:26Z"
+tags: []
+related: ["莫尔超晶格"]
 source_raw: "2026-2509.24775-attosecond-electron-bunch-generation-by-an-intense.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Attosecond electron bunch generation by an intense high-order harmonic pulse interacting with a thin target
@@ -86,5 +85,23 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：强 HHG 驱动产生阿秒电子束团（EPOCH 2D PIC：HHG 靶 + 薄膜加速器 + a₀=30）
+
+**原理**：EPOCH 2D PIC：线偏高斯脉冲（a₀=30→1.2×10²¹ W/cm²/λ₀=1 µm/w=3λ₀/15 fs/光轴偏移 5 µm）→ HHG 靶（0.3 µm 指数预等离子体+1 µm 均匀 100 n_c）+ 电子加速薄靶（L=15 µm 处，d₂=0.1 µm/40 n_c）；模拟盒 30λ₀×20λ₀（3000×2000 网格，20 宏粒子/格），吸收边界——HHG 驱动产生阿秒电子束团。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光 | a₀=30；λ₀=1 µm；w=3λ₀；τ=15 fs；光轴偏移 5 µm | §研究方法 |
+| 模拟 | EPOCH 2D；30λ₀×20λ₀；3000×2000 网格；20 宏粒子/格；吸收边界 | §研究方法 |
+| 靶 | HHG 靶 15 µm（预等离子体 0.3 µm/100 n_c + 均匀 1 µm/100 n_c）；加速薄靶 0.1 µm/40 n_c @L=15 µm | §研究方法 |
+
+**适用边界**：2D PIC（3D 效应缺失）；页面提取限方法节（电子束参数在结果）。
+**代表作**：本文（arXiv:2509.24775）；模拟：EPOCH
+*方法卡回补 2026-09-28*

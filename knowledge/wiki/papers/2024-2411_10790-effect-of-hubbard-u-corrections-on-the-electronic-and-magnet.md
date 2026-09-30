@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2411_10790-effect-of-hubbard-u-corrections-on-the-electronic-and-magnet"
 type: "papers"
 created: "2026-09-25T19:37:09Z"
-updated: "2026-09-27T04:58:09Z"
+updated: "2026-09-28T04:58:32Z"
 tags: []
-related: ["2609.01844", "Effect of Hubbard U corrections on the electronic and magnetic properties of 2D materials: A high-throughput study", "MnPS3", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快"]
+related: ["2609.01844", "Effect of Hubbard U corrections on the electronic and magnetic properties of 2D materials: A high-throughput study", "MnPS3", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2411.10790-effect-of-hubbard-u-corrections-on-the-electronic-and-magnet.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41524-024-01503-3"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:46Z"
 merged_from: ["wiki/papers/2411.10790.md"]
-
-
-
 ---
 
 • # Hubbard U 修正对二维材料电子与磁性性质的影响：一项高通量研究
@@ -174,6 +168,25 @@ merged_from: ["wiki/papers/2411.10790.md"]
 - **对本课题（MnPS3 Rashba）的具体意义**：MnPS3 是典型的 3d（Mn²⁺）反铁磁半导体，本工作的结论提示：在 TDDFT+U 计算 MnPS3 的 Rashba/alternagnetic 劈裂时，**U 的取值会显著改变预测的能带劈裂大小**，但**磁矩几乎不变**——这与 Rajputnyi/2609.01844 等实验-理论对照类研究直接相关，下游应在论文中明确声明所采用的 $U_{\text{eff}}$ 值及其来源。
 - **更高阶超越 DFT+U 的方向**：DMFT、cRPA、嵌入簇计算可能提供比单一 $U$ 值更准确的局域关联描述，但其高昂计算成本限制了高通量应用——本数据集可作为这些方法的标定基准。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Hubbard U 修正对 2D 磁性材料电子结构影响的高通量评估（638 单层 PBE vs PBE+U 系统对比）
+
+**原理**：C2DB 筛选含 3d 过渡金属（V–Cu）单层（PBE 凸包 <0.2 eV/atom + PBE+U 有有限带隙），ASR 框架 + MyQueue 调度 + GPAW（800 eV，k 密度 12 Å⁻¹）高通量计算；U_eff=4 eV 统一取值（7 个代表单层 U=0–6 eV 扫描 + 奥卡姆原则 + OQMD 惯例）；关键方法学选择：PBE+U 结构弛豫劣于 PBE（对 98 个母体实验晶格 MARD 6.05% vs 4.0%）→ 所有 PBE+U 性质在 PBE 弛豫几何上评估；磁性参数：磁矩自洽、交换耦合 J 由 FM/Néel AFM 能量差经海森堡模型提取、MAE 经磁力定理+非自洽 SOC。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | GPAW 平面波；截断 800 eV；k 点密度 12 Å⁻¹；力 <0.01 eV/Å；U_eff=U−J=4 eV（仅 3d） | §计算细节 |
+| 筛选规模 | 638 个含 3d 过渡金属单层；U 驱动金属-绝缘体转变群体 134 个 | §方法卡 |
+| 晶格验证 | 98 个层状 vdW 母体实验对比；PBE-D3 双层/单层偏差 MARD 0.63% | §晶格常数验证 |
+
+**适用边界**：U_eff=4 eV 统一值对个别化合物非最优（已做 7 体系扫描佐证）；凸包 0.2 eV/atom 截断排除亚稳相；非自洽 SOC 限 MAE 小量级（~1 meV）近似。
+**代表作**：本文（arXiv:2411.10790）；工具链：ASR + MyQueue + GPAW + Wannier90 生态（C2DB）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -185,4 +198,5 @@ merged_from: ["wiki/papers/2411.10790.md"]
 - [[交变磁体]]
 - [[对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

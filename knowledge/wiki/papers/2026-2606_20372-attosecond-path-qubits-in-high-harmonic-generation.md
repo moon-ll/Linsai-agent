@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T14:19:08Z"
-updated: "2026-09-26T05:00:06Z"
+updated: "2026-09-28T04:59:57Z"
 tags: []
-related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2606.20372", "Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence", "Corkum", "三步模型", "相位匹配"]
+related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2606.20372", "Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence", "Corkum", "三步模型", "相位匹配", "量子度规"]
 source_raw: "2026-2606.20372-attosecond-path-qubits-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:46Z"
 merged_from: ["wiki/papers/2606.20372.md"]
-
-
 ---
 
 # Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence
@@ -181,4 +177,24 @@ HHG 三步模型中短/长电子轨迹的相干叠加是谐波产生的根基，
 - [[Corkum]]
 - [[三步模型]]
 - [[相位匹配]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒路径量子比特（APQ）密度矩阵形式化：短-长轨迹干涉的退相干通道分离（同论文另一蒸馏记录）
+
+**原理**：SFA 鞍点近似下平台区谐波由短/长两条量子轨道主导（非重叠动量域 V_short/V_long 构成近似正交基），以其为基底定义偶极加权的约化两能级态 |ψ_TLS⟩ = z_short|short⟩ + z_long|long⟩ 与归一化频率域 APQ 密度矩阵；Bloch 球映射：σ_z 测路径布居不平衡、σ_x/σ_y 测路径相干实/虚部；干涉可见度 V(qω₀)=2|ρ_sl|、可预测性 P=|ρ_ss−ρ_ll|（纯态 V²+P²=1）。双退相干通道的数学分离：经典退相干 = 对激光强度涨落 λ 做系综平均 ρ_avg=∫P(λ)ρ(ω,λ)（轨迹相位近似线性于光强），布居不变、可见度下降、可 conditioning 逆转；量子退相干 = 对未观测横向动量 p⊥ 偏迹 Tr_E（纠缠致纯度固有下降、操作不可逆）。层析路径：V→|ρ_sl|、P→ρ_ss−ρ_ll、受控相位扫描→相干相位。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光与靶 | E₀ = 0.109 a.u.（光强 4.2×10¹⁴ W/cm²）；ω₀ = 0.057 a.u.（λ₀ = 800 nm）；梯形包络 n_ramp=1、n_cy=8；氢原子 I_p = 0.5 a.u.；光强涨落 1% 标准差高斯 | 研究方法·数值计算参数 |
+| 基态模型 | ans-like 波函数 ψ(x) = (α^{3/4}/π^{1/2})e^{−√α|x|}，α = 2I_p；平面波连续态偶极元 d(p) = i(3^{1/2}α^{5/4}/π)·p/(p²+α)³ | 研究方法·数值计算参数 |
+| 分析范围 | 截止约第 63 阶；分析范围第 13–55 阶（保证 plateau 定义有效） | 研究方法·数值计算参数 |
+| 时间域动力学 | 长轨迹复合时间窗内 Bloch 矢量绕 y 轴完成约一次完整旋转，耗时约 24 as（亚周期超快两能级系统） | 主要发现与核心结论 |
+
+**适用边界**：与本库 260620372 记录为同一论文（arXiv:2606.20372）的双蒸馏页，键不同须分别入台账；仅 plateau 区有效（截止区轨迹合并、低能区 SFA 失效）；单电子近似 + 忽略基态耗尽 + Volkov 平面波连续态；环境自由度仅建模强度涨落与横向动量两种代表性通道；气体原子体系（交变磁/莫尔/量子几何延伸未探索）。
+**代表作**：Marchisio, Granados, Ciappina, Cohen（arXiv:2606.20372v1，2026）。核心区分：经典退相干（可逆、实验限制）vs trace-out 退相干（不可逆、HHG 固有本征极限）。
+*方法卡回补 2026-09-28*

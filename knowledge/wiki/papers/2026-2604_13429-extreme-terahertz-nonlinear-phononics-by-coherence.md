@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_13429-extreme-terahertz-nonlinear-phononics-by-coherence"
 type: "papers"
 created: "2026-08-29T17:19:51Z"
-updated: "2026-09-26T04:59:49Z"
+updated: "2026-09-28T04:59:40Z"
 tags: []
-related: ["Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order", "arpes", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order", "arpes", "交变磁体", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2604.13429-extreme-terahertz-nonlinear-phononics-by-coherence.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:30Z"
 merged_from: ["wiki/papers/2604.13429.md"]
-
-
 ---
 
 • # Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order
@@ -119,5 +115,25 @@ Gap：非线性声子学（nonlinear phononics）在常规晶格中本征非线�
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：极端 THz 非线性声子学（Ta₂NiSe₅ THz-2DCS + DFT 声子对称性 + 四阶势能展开）
+
+**原理**：Ta₂NiSe₅ 单晶（C₂h/中心反演/窄能隙/强激子关联/激子-声子耦合）THz 二维相干光谱（~1 THz/0.3–2.5 THz 双脉冲/14–21 ps 傅里叶窗分离相干声子非线性）：偏振 a/c 轴对照+温度 5 K 至更高+单/双脉冲对照+场强依赖；2D FT 标记 ~30 个非线性峰；DFT 声子本征矢对称性+四阶晶格非简谐对比模拟。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| THz-2DCS | ~1 THz 中心/0.3–2.5 THz 谱宽；14–21 ps 傅里叶窗；~30 个非线性峰 | §实验技术 |
+| 温度/偏振 | 5 K/90 K 及更高；a 轴 vs c 轴激发 | §对照测量 |
+
+**适用边界**：页面提取限方法框架（非线性声子学结果在正文）；四阶晶格非简谐展开为近似。
+**代表作**：本文（arXiv:2604.13429）
+*方法卡回补 2026-09-28*

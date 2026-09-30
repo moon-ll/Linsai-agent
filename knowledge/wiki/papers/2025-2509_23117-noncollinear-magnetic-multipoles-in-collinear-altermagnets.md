@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_23117-noncollinear-magnetic-multipoles-in-collinear-altermagnets"
 type: "papers"
 created: "2026-09-26T12:55:26Z"
-updated: "2026-09-27T04:58:27Z"
+updated: "2026-09-28T04:59:05Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2509.23117-noncollinear-magnetic-multipoles-in-collinear-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Noncollinear magnetic multipoles in collinear altermagnets
@@ -99,9 +95,27 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：共线交变磁体中的非共线磁多极理论（MSG/irrep subduction 判据 + 实空间自旋密度投影量化）
+
+**原理**：理论框架：MSG + 磁 Wyckoff 位定各原子位点磁点群 → 允许多极子；irrep 子群包含分析（subduction，如 MnF₂ mΓ2+↓mmm.1′→Ag⁻⊕B1g⁻）判定多极子在双磁离子间同相（IP）/反相（OP）——判据核心：非点式操作（4₂/6₃ 螺旋轴、c 滑移）交换磁离子且局域坐标旋转 90°/60°，轨道部分对该旋转为奇函数的多极子在全局坐标下同相；量化：DFT 实空间自旋密度 m(r) 投影到 ℓ 阶立方谐波得 ℓ+1 阶多极子幅值（单位 a₀^ℓ µB；八极 dxymz 型、32 极 gmz 型）——绕开周期体系位置算符规范不变性困难；SOC 依赖：λ_SOC 扫描 + 微扰论（一阶只产反向自旋成分→面内非共线密度一阶出现）；压磁张量 Λ_ijk 计算。体系：MnF₂（d 波）/CrSb（g 波）/KMnF₃；工具 ABINIT（PAW+Libxc），数据存 ProDenCer。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系/磁群 | MnF₂：P42′/mnm′ #136.499（d 波）；CrSb：P63′/m′m′c（g 波）；KMnF₃：Pm3̄m→I4/mcm | §材料体系 |
+
+**适用边界**：多极子幅值限原子球内投影（球半径选择影响绝对值）；页面提取限方法框架（多极子幅值数值在结果）。
+**代表作**：本文（arXiv:2509.23117）；工具链：ABINIT + Libxc；数据：ProDenCer（明尼苏达大学）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

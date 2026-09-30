@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2210_16889-a-real-space-perspective-on-dephasing-in-solid-state-high-ha"
 type: "papers"
 created: "2026-08-29T11:42:05Z"
-updated: "2026-09-26T04:58:01Z"
+updated: "2026-09-28T04:58:11Z"
 tags: []
-related: ["三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2210.16889-a-real-space-perspective-on-dephasing-in-solid-state-high-ha.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # A Real-Space Perspective on Dephasing in Solid-State High Harmonic Generation
@@ -127,6 +123,8 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[拓扑绝缘体]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2507_00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc"
 type: "papers"
 created: "2026-09-25T20:27:36Z"
-updated: "2026-09-26T04:59:28Z"
+updated: "2026-09-28T04:59:24Z"
 tags: []
-related: ["三步模型", "相位匹配", "高次谐波产生"]
+related: ["三步模型", "强关联体系", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2507.00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 关联诱导的相位移动与时间延迟：Cr+ 共振增强高次谐波产生中的电子关联效应
@@ -78,13 +74,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -107,3 +96,12 @@ digest_level: "fulltext"
 **适用边界**：480 as/2.3π 定量值依赖泛函选择（未系统扫泛函/自相互作用修正）；TDDFT 绝热近似对 3p→3d 巨共振强关联问题存疑（MCTDHF 交叉验证昂贵）；延迟中 AIS 寿命与连续态关联散射（Eisenbud-Wigner 型）贡献未解析分解；结论基于 Cr⁺ 单一体系，其他过渡金属离子/固体/等离子体相位匹配适用性未验证；2.3π 跳变在 3 阶内完成对 RABBIT 能量分辨/信噪要求苛刻。
 **代表作**：Strelkov et al.（修正四步模型）；Haessler et al.（早年 RABBIT 测量，本文可解释）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[强关联体系]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2505_24124-symmetry-breaking-magneto-optical-effects-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:32:12Z"
-updated: "2026-09-26T04:58:45Z"
+updated: "2026-09-28T04:58:50Z"
 tags: []
-related: ["2505.24124", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["2505.24124", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2505.24124-symmetry-breaking-magneto-optical-effects-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:39Z"
 merged_from: ["wiki/papers/2505.24124.md"]
-
-
 ---
 
 • # 预测应变介导的交变磁体磁光响应可作为识别交变磁体的通用实验策略
@@ -168,6 +164,25 @@ CrSb 体材在应变前因多重广义镜像对称性（含磁镜像、滑移镜
 
 **来源**：arXiv:2505.24124v1 ([https://arxiv.org/abs/2505.24124](https://arxiv.org/abs/2505.24124))
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体对称性破缺磁光效应计算（Kubo 电导率 + BSE 激子 + 应变晶体场分析）
+
+**原理**：含 SOC 独立粒子近似下用 Kubo 型光学电导率算磁光响应（展宽 η=0.1 eV），极向 MOKE 由 θ_K+iη_K=−ε_xy/[(ε_xx−1)√ε_xx] 得；晶体场模型解释应变下自旋相反子晶格 d 轨道反向能级移动 → d–d 跃迁能量自旋通道去简并 → 吸收劈裂与 MOKE 峰位移动；第一性原理：QE DFT+U（PBE + 优化守恒 Vanderbilt 赝势）基态，Yambo 算光学性质——半导体单层 V₂Se₂O 计入 BSE 激子（刚性剪刀 2.0 eV），金属性 CrSb 不计激子；应变：V₂Se₂O 沿 y 单轴（含 −3% 拉应变），CrSb 沿 [111]（c 向 [110] 倾斜，φ 90°→87° 步长 1°）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 展宽/剪刀 | η=0.1 eV；V₂Se₂O 刚性剪刀 2.0 eV + BSE；CrSb 无 BSE | §理论 |
+| 材料体系 | 单层 V₂Se₂O（自旋群 |C₂||C₄z|，Néel 矢 z）；CrSb 体相（P6₃/mmc，[001]）；补充 MnTe（[110]） | §材料 |
+| 应变 | V₂Se₂O 沿 y 单轴 ϵ=−Δa/a（正压负拉，含 −3%）；CrSb φ 90°→87°，步长 1° | §应变 |
+
+**适用边界**：独立粒子近似 + BSE 仅对半导体体系（金属激子缺失）；刚性剪刀忽略激子重整化能量依赖；应变步长 1° 限制分辨；磁光响应对 η 敏感。
+**代表作**：本文（arXiv:2505.24124）；工具链：Quantum ESPRESSO + Yambo
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -176,5 +191,6 @@ CrSb 体材在应变前因多重广义镜像对称性（含磁镜像、滑移镜
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

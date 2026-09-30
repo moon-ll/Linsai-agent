@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2602_13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin"
 type: "papers"
 created: "2026-08-29T03:01:53Z"
-updated: "2026-09-26T04:59:36Z"
+updated: "2026-09-28T04:59:31Z"
 tags: []
-related: ["2602.13590", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["2602.13590", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2602.13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:17Z"
 merged_from: ["wiki/papers/2602.13590.md"]
-
-
 ---
 
 • # 交变磁体中非相对论能带自旋劈裂的 ARPES 实验证据与对称性原理
@@ -210,4 +206,15 @@ merged_from: ["wiki/papers/2602.13590.md"]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁性的 ARPES 对称性分析（常规/SARPES/CD-ARPES：单步模型 + 矩阵元效应 + 偏振选择）
+
+**原理**：ARPES 方法论核心：① 常规 ARPES 基于单步光电效应模型 I∝|M_fi|²A(k,E)f(E,T)，变 hν 调制末态波函数探测 k⊥，偏振（s/p/圆偏）选择轨道对称性；② SARPES 自旋分辨；③（CD-ARPES 等变体）——ARPES 对称性分析揭示非相对论能带劈裂。
+
+**适用边界**：页面为方法学综述性质（无原创实验装置参数）；页面提取限方法论框架概述。
+**代表作**：本文（arXiv:2602.13590）
+*方法卡回补 2026-09-28*

@@ -1,24 +1,18 @@
 ---
-
-
 title: "电子-电子关联对阿秒单电离动力学的影响（Fröbel et al., 2020）"
 type: "papers"
 created: "2026-08-28T12:41:37Z"
-updated: "2026-09-26T04:57:57Z"
+updated: "2026-09-28T04:58:07Z"
 tags: ["阿秒科学", "electron-correlation", "strong-field-ionization", "multi-electron", "streaking", "TDSE"]
-related: ["1710.02208", "2002.11633", "2017-1710_02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att", "COLTRIMS", "FROG", "attosecond-streaking", "electron-correlation", "general-attosecond-streaking-20260822", "multi-electron-TDSE", "pump-probe", "strong-field-approximation", "time-delay", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1710.02208", "2002.11633", "2017-1710_02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att", "COLTRIMS", "FROG", "attosecond-streaking", "electron-correlation", "general-attosecond-streaking-20260822", "multi-electron-TDSE", "pump-probe", "strong-field-approximation", "time-delay", "强关联体系", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2002.11633-the-impact-of-electron-electron-correlation-in-ultrafast-att.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:41:49Z"
 merged_from: ["wiki/papers/2002.11633.md"]
-
-
 ---
 
 # 电子-电子关联对阿秒单电离动力学的影响（Fröbel et al., 2020）
@@ -145,25 +139,6 @@ arXiv:2002.11633 | Fröbel et al., 2020
 
 **技术层面**：提高水窗波段脉冲能量和重复率、发展更高信噪比的电子谱仪、以及探索不依赖气体靶的替代探测方案（固体表面光电子、纳米颗粒阵列等），均是值得推进的方向。此外，针对软X射线波段特有的吸收边效应和辐射损伤问题的研究也将是重要课题。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1710.02208]]
-- [[2002.11633]]
-- [[2017-1710_02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att]]
-- [[COLTRIMS]]
-- [[FROG]]
-- [[attosecond-streaking]]
-- [[electron-correlation]]
-- [[general-attosecond-streaking-20260822]]
-- [[multi-electron-TDSE]]
-- [[pump-probe]]
-- [[strong-field-approximation]]
-- [[time-delay]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -181,3 +156,24 @@ arXiv:2002.11633 | Fröbel et al., 2020
 **适用边界**：页面明确自注：摘要为空（abstract 空）、未见 PDF 全文（has_pdf: false），主体判断为标题+领域知识外推，不可作为最终引用依据；可算体系最多 Be/Ne/Ar 量级 2–4 活跃电子，重体系只能 TDDFT/模型势；缺与真实 streaking 几何的端到端 benchmark；电离时刻定义在多电子体系下不唯一（概念开放问题）；SFA 阵营与多电子 TDSE 阵营的语言桥接未解决。注意：本页合并自「2002.11633」的阅读笔记实为另一篇论文（arXiv:1710.02208 水窗阿秒条纹，Cousin/Biegert）的内容，相关参数（FROG-CRAB+PCGPA、23.1/24.1 as、δE=0.34 eV、δτ=5.9 as、attochirp 约 2550 as²）属该论文，不录入本卡。
 **代表作**：Fröbel et al., arXiv:2002.11633 (2020)；关联课题 general-attosecond-streaking-20260822（页面 used_by_proposals 标记）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1710.02208]]
+- [[2002.11633]]
+- [[2017-1710_02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att]]
+- [[COLTRIMS]]
+- [[FROG]]
+- [[attosecond-streaking]]
+- [[electron-correlation]]
+- [[general-attosecond-streaking-20260822]]
+- [[multi-electron-TDSE]]
+- [[pump-probe]]
+- [[strong-field-approximation]]
+- [[time-delay]]
+- [[强关联体系]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

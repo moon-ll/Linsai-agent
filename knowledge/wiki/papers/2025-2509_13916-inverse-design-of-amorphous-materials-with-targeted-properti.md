@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_13916-inverse-design-of-amorphous-materials-with-targeted-properti"
 type: "papers"
 created: "2026-08-29T07:20:39Z"
-updated: "2026-09-26T04:59:02Z"
+updated: "2026-09-28T04:59:03Z"
 tags: []
-related: ["Inverse Design of Amorphous Materials with Targeted Properties", "强场超快"]
+related: ["Inverse Design of Amorphous Materials with Targeted Properties", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2509.13916-inverse-design-of-amorphous-materials-with-targeted-properti.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Inverse Design of Amorphous Materials with Targeted Properties
@@ -89,9 +85,22 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：AMDEN 非晶材料逆设计扩散模型（EGNN 分数匹配 + 幽灵原子密度控制 + HMC 能量引导）
+
+**原理**：扩散模型框架：样本 x=(C,X,E)（晶格矢量/坐标/元素嵌入），等变图神经网络（EGNN，距离边特征）近似分数 sθ(x)≈∇ln p(x)，reverse-time SDE 去噪（选 SDE 非 ODE 因非晶需更多随机性）；Ghost atom 密度控制：n_target=⌊ρ_target·V(C)⌋ 补幽灵原子（训练当普通原子、终了移除），保持等变下实现密度调控；HMC 能量引导变体：noise energy Êθ(x)，sθ=−∇Êθ/kBT，去噪插入 HMC 步跨越势垒采样低能分布——非晶材料带目标性质逆设计。
+
+**适用边界**：页面提取限方法框架（四类数据集与基准结果在后续）；扩散模型无法改变实际原子数（幽灵原子为 workaround）；HMC 步增加计算成本。
+**代表作**：本文（arXiv:2509.13916）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Inverse Design of Amorphous Materials with Targeted Properties]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

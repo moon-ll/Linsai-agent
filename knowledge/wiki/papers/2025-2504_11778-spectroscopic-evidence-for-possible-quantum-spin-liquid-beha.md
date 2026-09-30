@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2504_11778-spectroscopic-evidence-for-possible-quantum-spin-liquid-beha"
 type: "papers"
 created: "2026-09-25T19:43:23Z"
-updated: "2026-09-27T04:58:18Z"
+updated: "2026-09-28T04:58:45Z"
 tags: []
-related: ["Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator", "arpes", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波"]
 source_raw: "2025-2504.11778-spectroscopic-evidence-for-possible-quantum-spin-liquid-beha.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:49Z"
 merged_from: ["wiki/papers/2504.11778.md"]
-
-
 ---
 
 • # Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator：基于 MBE 单层 1T-TaS2 的 ARPES 研究笔记
@@ -170,4 +166,5 @@ merged_from: ["wiki/papers/2504.11778.md"]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->

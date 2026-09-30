@@ -1,21 +1,17 @@
 ---
-
-
 title: "2012-1210_4814-molecular-internal-dynamics-studied-by-quantum-path-interfer"
 type: "papers"
 created: "2026-08-29T17:11:42Z"
-updated: "2026-09-26T04:57:53Z"
+updated: "2026-09-28T04:58:03Z"
 tags: []
-related: ["pump-probe", "三步模型", "交变磁体", "相位匹配", "高次谐波产生"]
+related: ["pump-probe", "三步模型", "交变磁体", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2012-1210.4814-molecular-internal-dynamics-studied-by-quantum-path-interfer.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 分子量子路径干涉：自参考阿秒谱学探测核与电子动力学
@@ -103,15 +99,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[三步模型]]
-- [[交变磁体]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -132,3 +119,15 @@ digest_level: "fulltext"
 **适用边界**：800 nm 驱动时间窗 200 as–2.7 fs（NIR 1200–2000 nm 拉长未实施）；排列分子用固定排列角模型（取向分布/有限温转动波包未含）；MCTDH 固定核间距（含核运动 SFA/TDSE 未自洽）；强关联/多体 SFA 失效区未标定；QPI 条纹到核自相关/布居/耦合矩阵元的定量反演框架未建立。
 **代表作**：arXiv:1210.4814；PACER 技术（氘代/氢代 HHG 核动力学）；原子 QPI 先导（远场空间选择平衡长短轨迹）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[三步模型]]
+- [[交变磁体]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

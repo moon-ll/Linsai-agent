@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_20253-quantum-geometric-tensor-in-the-wild-resolving-stokes-phenom"
 type: "papers"
 created: "2026-09-26T11:25:16Z"
-updated: "2026-09-27T04:58:30Z"
+updated: "2026-09-28T04:59:17Z"
 tags: []
-related: ["量子几何反演"]
+related: ["莫尔超晶格", "量子几何反演"]
 source_raw: "2025-2512.20253-quantum-geometric-tensor-in-the-wild-resolving-stokes-phenom.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Quantum Geometric Tensor in the Wild: Resolving Stokes Phenomena via Floquet-Monodromy Spectroscopy
@@ -91,5 +87,22 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[莫尔超晶格]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：野外的量子几何张量：Stokes 现象解析（Complete QGT + Brieskorn 格点 + FMS 三步协议）
+
+**原理**：理论：开放体系 Liouvillian L≅H⊗H* 的正则轨迹上定义 QGT=T=Tr(∂ρ†∂ρ)=g+iΩ（EP 处发散）；经 Brieskorn Lattice 正则化定义 Complete QGT=正则部分+Singular Trace 奇异项 f_mix=Tr_ψ(A_iS⁻¹A_j)（tame 情形消失恢复通常几何相位）；Stokes Sectors 覆盖奇点邻域、Stokes 矩阵∈GL_μ(Z)（μ=Milnor 数）；物理-数学字典：有效 Stokes Hamiltonian 维数=Milnor 数，FMS monodromy=Picard-Lefschetz monodromy。实验协议 FMS 三步：渐近 Floquet 驱动（k(t)=k_c+Re^{−iωt} 绕 EP）→ stroboscopic tomography 重建 Floquet 传播子 → monodromy 提取（EP2 特征=本征态交换+暗态 π 相移/Floquet 谱劈裂 ω/2 ↔ μ=1）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| EP2 拓扑特征 | 暗态 |ψ_dark(T)⟩=−|ψ_dark(0)⟩（π 相移；Floquet 准能量劈裂 ω/2）；对应 Milnor 数 μ=1（Tjurina τ=1） | §实验协议 FMS |
+
+**适用边界**：页面提取限理论框架与协议（FMS 实验数据与体系在正文）；渐近绝热极限 ω≪ΔE。
+**代表作**：本文（arXiv:2512.20253）
+*方法卡回补 2026-09-28*

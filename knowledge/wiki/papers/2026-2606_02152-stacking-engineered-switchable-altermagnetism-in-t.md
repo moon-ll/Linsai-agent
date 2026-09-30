@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_02152-stacking-engineered-switchable-altermagnetism-in-t"
 type: "papers"
 created: "2026-08-29T17:14:57Z"
-updated: "2026-09-26T05:00:01Z"
+updated: "2026-09-28T04:59:52Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2606.02152-stacking-engineered-switchable-altermagnetism-in-t.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Stacking-Engineered Switchable Altermagnetism in Topological FeSe bilayer systems
@@ -82,14 +78,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -112,3 +100,14 @@ digest_level: "fulltext"
 **适用边界**：DFT+U（U=2.0 eV）对 FeSe 强关联近似（超导竞争未处理，需多体方法/实验验证）；仅 A-A 堆叠 S1/S2 两相（AB/twist/莫尔超晶格调制与切换势垒动力学未算）；自旋/能谷劈裂对应时间尺度 ~290 fs/~110 fs 的退相干（电子-声子/电子-电子散射）未讨论；输运定量（迁移率/开关比）与直接光谱指纹缺失；纯理论预言。
 **代表作**：Li/Li/Zhang/Zhou/Zhong/Wu arXiv:2606.02152；单层 FeSe/SrTiO₃ 外延实验（可行性参照）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_28491-drumhead-surface-states-of-rhombohedral-graphite-with-near-i"
 type: "papers"
 created: "2026-09-27T02:13:34Z"
-updated: "2026-09-27T04:58:48Z"
+updated: "2026-09-28T05:00:08Z"
 tags: []
-related: ["arpes", "拓扑绝缘体"]
+related: ["arpes", "拓扑绝缘体", "量子度规"]
 source_raw: "2026-2607.28491-drumhead-surface-states-of-rhombohedral-graphite-with-near-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 菱形石墨鼓膜表面态的近理想量子几何条件
@@ -99,4 +95,24 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[拓扑绝缘体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：菱方石墨鼓面态近理想量子几何的第一性原理核验（DFT+Wannier+Wilson loop+Kubo QGT 空间分辨）
+
+**原理**：DFT（VASP PBE+D3，稳健性校验 r2SCAN+rVV10）计算菱方石墨（RG，R-3m，ABC 堆垛）体相与平板能带 → Wannier（C sp³，复现 E_F±3 eV 含 SOC 能带）→ WannierTools 判拓扑（Wilson loop、表面格林函数谱函数）；对 2D 平板用 Kubo 型公式计算量子几何张量（Berry 曲率 Ω 虚部 + 量子度规 TrG 实部）的空间分辨分布，评估理想量子几何（IQG）条件 |Ω|/TrG。核心结果：DSS 内环严格满足 |Ω|/TrG = 1，K̄ 中心取最小值 ≈0.96（凸曲率致偏离——|Ω| 比 TrG 靠近 K 点衰减更快）；拓扑双重身份：无 SOC 手性半金属（螺旋手性节线）、含 SOC 弱拓扑绝缘体（Z2w3=1，SOC 放大 100 倍技巧便于可视化带隙、不改拓扑指数）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP PAW；PBE+D3（校验 r2SCAN+rVV10 meta-GGA）；15×15×3 Monkhorst-Pack（含 Γ）；Gaussian smearing 0.05 eV；截断 400 eV；晶格 a = 2.461 Å、c = 10.061 Å（实验值）；层间 vdW 距离 3.354 Å（比石墨 3.473 Å 小 3.5%） | 研究方法·计算设置 |
+| DSS 曲率定量 | L=18 平板弯曲深度 20 meV；L=60 平板 34 meV（PBE）；r2SCAN+rVV10 L=60 为 36 meV；半无限 (001) 表面 38 meV——与 ARPES 实验 32 meV（Zhang et al., PNAS 121, e2410714121）符合良好 | 主要发现与核心结论 |
+| IQG 空间分辨 | |Ω|/TrG 呈凸形分布：K̄ 中心 ≈0.96（r2SCAN+rVV10 下 0.958，泛函差异极小、稳健）；DSS 内环严格 = 1；偏离机理：TrG 峰比 |Ω| 峰更宽（外环贡献）、近 K 点 |Ω| 衰减更快；+0.03 Å⁻¹ 朝 M 方向比 −0.03 Å⁻¹ 朝 Γ 方向更接近 1（节线投影为三角非圆）；K′ 谷行为相同但旋转 30° | 主要发现与核心结论 |
+| 拓扑与表面态 | 无 SOC：K 点附近沿 kz 螺旋手性节线、(001) 投影为环绕 K̄ 三角扭曲节线环；含 SOC 节线带隙仅 0.03 meV；Wilson loop：kz=0.0 与 0.5 平面均非平凡（奇数绕数）→ Z2w3 = 1、Z4 = 0（石墨烯层 QSH 态堆垛）；侧表面 E_F−1.5 eV 两个表面狄拉克点（Γ̄N 与 ȲN，TRS 保护、偶数个确认弱 TI 体边对应） | 主要发现与核心结论 |
+
+**适用边界**：全部为单粒子级结果（不含多体关联/电子相互作用/位移电场——pristine 极限参照，不能外推关联主导区）；DSS 严格平带是模型相关（TB 仅保留最近邻+次近邻时严格、Wannier 自动含长程跃迁必有曲率）；中心 |Ω|/TrG ≈ 0.96 的偏离对 FCI 稳定性/vortexability 判据的定量影响未评估；位移电场与莫尔调控未考虑；38 vs 32 meV 残差可能来自关联/衬底/层数不均匀（需含关联计算复核）。
+**代表作**：arXiv:2607.28491（Jiang, Heikkilä & Törmä TB 预言 PRB 113, L041111 的第一性原理对照）。强场接口：|Ω|/TrG 的 2D 分布 + Kubo 公式是强场 HHG/非线性光响应计算的直接输入——IQG 区（内环）与偏离区（中心）的光学响应应有可分辨差异（量子几何可光学读出的理想验证平台）；DSS 曲率 32–38 meV ≈ 8–9 THz 落在中红外-THz 强场窗口。
+*方法卡回补 2026-09-28*

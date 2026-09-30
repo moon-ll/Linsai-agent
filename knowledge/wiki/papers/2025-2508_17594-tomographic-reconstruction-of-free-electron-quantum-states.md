@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2508_17594-tomographic-reconstruction-of-free-electron-quantum-states"
 type: "papers"
 created: "2026-08-29T09:16:15Z"
-updated: "2026-09-26T04:58:59Z"
+updated: "2026-09-28T04:59:00Z"
 tags: []
-related: ["2508.17594", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波"]
+related: ["2508.17594", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "莫尔超晶格"]
 source_raw: "2025-2508.17594-tomographic-reconstruction-of-free-electron-quantum-states.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2508.17594"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:53Z"
 merged_from: ["wiki/papers/2508.17594.md"]
-
-
-
 ---
 
 • # 自由电子量子态的层析重建
@@ -125,6 +119,17 @@ merged_from: ["wiki/papers/2508.17594.md"]
 
 如果您有正确的 arXiv ID，请提供，我会重新检索。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自由电子量子态的断层重建（最大似然 + 贝叶斯 MCMC 三算法，阿秒电子脉冲列存档数据）
+
+**原理**：以 Priebe 等阿秒电子脉冲列实验存档数据为平台发展三类重建算法：① 最大似然——离散能量基 {|N⟩}（光子发射/吸收数），激光相互作用幺正 U=exp(gb†−ḡb)，spectrogram S(φ,N) 对 ρ tomographically complete，固定点迭代 ρ→RρR/Tr(RρR) 最大化似然，Z×S¹ 相空间 Wigner 函数可视化；② 贝叶斯反演——MCMC 采样后验 π(ρ)∝Lπ₀，curvature-informed preconditioned Crank-Nicolson（pCN）提议 + 自动微分求 MAP 与 Hessian；③ 第三类算法（见原文后续）。
+
+**适用边界**：页面提取限前两类算法（第三类与对比结论在后续）；离散能量基截断；重建质量依赖 spectrogram 采样密度与统计。
+**代表作**：本文（arXiv:2508.17594）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -132,4 +137,5 @@ merged_from: ["wiki/papers/2508.17594.md"]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[固体高次谐波]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

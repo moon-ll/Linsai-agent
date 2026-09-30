@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_18397-momentum-resolved-spectral-functions-of-super-moiré-systems"
 type: "papers"
 created: "2026-08-29T03:05:56Z"
-updated: "2026-09-26T04:59:17Z"
+updated: "2026-09-28T04:59:17Z"
 tags: []
-related: ["2512.18397", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2512.18397", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑边缘态", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2512.18397-momentum-resolved-spectral-functions-of-super-moiré-systems.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:13Z"
 merged_from: ["wiki/papers/2512.18397.md"]
-
-
 ---
 
 • # Momentum-resolved spectral functions of super-moiré systems using tensor networks
@@ -213,4 +209,17 @@ Moiré 超晶格自石墨烯"魔角"发现以来，已成为研究强关联电�
 - [[dmft]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超莫尔体系动量分辨谱函数的张量网络方法（赝自旋编码 MPO + QTCI 对角势 + Hubbard 相互作用）
+
+**原理**：赝自旋编码：N=2^L 格点映射为 L 个赝自旋，H_αβ 变为赝自旋基多体哈密顿量（MPO 表示）；hopping 与空间调制经 Quantics 张量交叉插值（QTCI）构造成对角 MPO；非相互作用 Ĥ=ΣT̂⁽ⁿ⁾K̂ⁿ+h.c.（K̂ 移位算符+空间调制对角矩阵），相互作用取局域 Hubbard 模型——超莫尔体系动量分辨谱函数的大规模张量网络计算。
+
+**适用边界**：页面提取限方法框架开头（谱函数算法与体系规模在后续）；MPO 键维压缩效率依赖低秩性。
+**代表作**：本文（arXiv:2512.18397）；工具链：QTCI + MPO 张量网络
+*方法卡回补 2026-09-28*

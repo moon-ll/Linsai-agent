@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_01188-multi-moire-networks-in-engineered-lateral-hetero-bilayers-p"
 type: "papers"
 created: "2026-08-29T07:48:52Z"
-updated: "2026-09-26T04:58:43Z"
+updated: "2026-09-28T04:58:47Z"
 tags: []
-related: ["Multi Moire Networks in Engineered Lateral Hetero-Bilayers: Programmable Phononic Reconfiguration and Second Harmonic Generation", "arpes", "强场超快", "相位匹配"]
+related: ["Multi Moire Networks in Engineered Lateral Hetero-Bilayers: Programmable Phononic Reconfiguration and Second Harmonic Generation", "arpes", "强场超快", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2505.01188-multi-moire-networks-in-engineered-lateral-hetero-bilayers-p.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Multi Moire Networks in Engineered Lateral Hetero-Bilayers: Programmable Phononic Reconfiguration and Second Harmonic Generation
@@ -68,6 +64,26 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：异质横向双层莫尔网络工程 + 多模态光谱标定（Raman/SHG/PL/µARPES + DFT）
+
+**原理**：CVD 水辅助边缘外延生长单层 MoS₂–WS₂ 与 MoSe₂–WSe₂ 横向异质结（晶体取向一致），干法转移堆叠成四种异质横向双层（WS₂/WSe₂、WS₂/MoSe₂、MoS₂/MoSe₂、MoS₂/WSe₂），在 0°–60° 扭角范围内构建莫尔网络；低频/高频拉曼指纹 + 偏振分辨 SHG 对称性拟合标定堆叠与扭转角，变温/圆偏振 PL（DOCP）测谷极化与手性声子，µARPES 测 Γ–K 方向能带杂化；DFT（AB 堆叠能带、Bader 电荷、声子色散、差分电荷密度）对照解释。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 扭角范围 | 0°–60°（重点 <3° 小角与近 60° 2H 堆叠） | §样品 |
+| SHG | 偏振分辨 + 空间 mapping，激发 800 nm（SHG 光子能量 2.95 eV） | §表征 |
+| PL/拉曼 | 低频/高频拉曼（Si 521 cm⁻¹ 归一化）；变温 PL 室温与 5 K；圆偏振 PL 测 DOCP | §表征 |
+| 能带 | µARPES 测 Γ–K 方向色散与 EDC；四种组合 Γ 点杂化差异高达 80 meV | §能带/方向 |
+
+**适用边界**：边缘外延接口缺陷、堆叠角涨落、褶皱与气泡对 SHG/拉曼的影响尚未定量评估；SHG 仅弱场二次谐波，未涉强场 HHG/阿秒驱动；DOCP 与应变相关手性声子的竞争关系为稳态推断，缺时间分辨观测。
+**代表作**：本文（arXiv:2505.01188）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -75,4 +91,6 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

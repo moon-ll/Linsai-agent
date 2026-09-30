@@ -1,18 +1,16 @@
 ---
-
 title: "2025-251011666-leaky-wave-antennas-for-next-generation-wirel"
 type: "papers"
 created: "2026-08-29T14:11:42Z"
-updated: "2026-08-30T04:53:56Z"
+updated: "2026-09-28T04:59:06Z"
 tags: []
-related: ["相位匹配"]
+related: ["相位匹配", "莫尔超晶格"]
 source_raw: "2025-251011666-leaky-wave-antennas-for-next-generation-wirel.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 • # Leaky Wave Antennas for Next Generation Wireless Applications in sub-THz Frequencies: Current Status and Research Challenges
@@ -72,4 +70,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

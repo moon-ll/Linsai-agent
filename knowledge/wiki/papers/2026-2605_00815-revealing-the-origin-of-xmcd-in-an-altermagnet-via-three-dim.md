@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim"
 type: "papers"
 created: "2026-08-29T11:55:02Z"
-updated: "2026-09-26T04:59:53Z"
+updated: "2026-09-28T04:59:44Z"
 tags: []
-related: ["pump-probe", "交变磁体", "固体高次谐波", "强场超快"]
+related: ["pump-probe", "交变磁体", "固体高次谐波", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 通过自旋三维操控实验揭示交变磁体 XMCD 信号的起源
@@ -139,4 +135,16 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体 XMCD 起源的三维矢量成像（α-Fe₂O₃ 赤铁矿：XMCD/XMLD/X-PEEM + Morin 转变易轴切换）
+
+**原理**：α-Fe₂O₃（刚玉结构）交变磁体：XMCD（Fe L 边/TEY+FY 双模式/法线入射 T_z/斜入射 T_x,y）+ XMLD（T-偶二次 probe 定 L 取向轴至符号）+ X-PEEM（掠入射纳米尺度矢量成像）；弱倾斜磁矩 M=L×D（D∥ĉ）+ 面内磁场实现 L 三维取向控制 + Morin 转变 T_M~260 K 切换易轴/易面——揭示交变磁体 XMCD 的三维起源。
+
+**适用边界**：页面提取限方法框架（XMCD 起源结论在正文）。
+**代表作**：本文（arXiv:2605.00815）
+*方法卡回补 2026-09-28*

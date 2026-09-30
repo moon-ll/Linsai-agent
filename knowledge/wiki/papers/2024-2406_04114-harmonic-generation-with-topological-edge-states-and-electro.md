@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2406_04114-harmonic-generation-with-topological-edge-states-and-electro"
 type: "papers"
 created: "2026-09-27T03:08:04Z"
-updated: "2026-09-27T12:17:46Z"
+updated: "2026-09-29T18:57:23Z"
 tags: []
-related: ["1902.04120", "dmft", "general-ssh-weyl-20260920", "pump-probe"]
+related: ["1902.04120", "2406.04114", "Harmonic generation with topological edge states and electron-electron interaction", "dmft", "general-ssh-weyl-20260920", "pump-probe"]
 source_raw: "2024-2406.04114-harmonic-generation-with-topological-edge-states-and-electro.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:46Z"
 merged_from: ["wiki/papers/2406.04114.md"]
-
-
 ---
 
 • # SSH-Hubbard 链中拓扑边态与电子-电子相互作用下的谐波产生
@@ -121,10 +117,31 @@ Bauer & Hansen (PRL 2018) 用TDDFT、Jürß & Bauer (PRB 2019, 即1902.04120) �
 ### 潜在研究方向（Future Directions）
 扩展至更长链（当前受限于精确对角化的指数标度），探索尺寸效应；引入长程库仑相互作用与Hund耦合；检验拓扑边态在相互作用情形下是否仍可称为"拓扑"的严格判据；与DMET、tDMRG等张量网络方法结合以处理更大体系；探索温度与无序对拓扑谐波对比的影响。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SSH-Hubbard 链拓扑 HHG 的多体精确对角化 + 少能级相互作用绘景演化
+
+**原理**：半满 SSH-Hubbard 链（N=12 格点/6 单胞，853,776 个多体本征态）全多体 ED 求场自由本征态，含时态按本征态展开转相互作用绘景，只保留低能少数相关态解一阶耦合 ODE iḃ(t)=M(t)b(t)（M_kj=E(t)e^{−i(εj−εk)t}T̄_kj）；谐波谱由偶极加速度二阶导 FFT；把'带间跃迁+布居'图像替换为'多体态间跃迁及布居'，研究拓扑（w>v）与平凡（v>w）相及相互作用 U 对边缘态参与 HHG 的调制；Python+SLEPc 求最低本征态。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系 | N=12 格点（6 单胞）半满；H₀ 矩阵秩 853,776；晶格常数 a=2 | §Sec. II |
+| 跃迁/相互作用 | v=0.18268、w=0.10026（平凡）；对调为拓扑；U=0/0.1/0.2 扫描 | §Sec. II-III |
+| 激光 | ω=0.0049（λ=9.3 µm）；E₀=0.4ω（强度 13.5×10¹⁰ W/cm²，为 Jürß & Bauer 2019 的 100 倍）；n_cyc=5；sin² 包络 | §Sec. III |
+
+**适用边界**：N=12 小链（有限尺寸效应，需 100 倍强度才能显现平台）；少能级截断依赖相关态选择；长度规范偶极近似。
+**代表作**：本文（arXiv:2406.04114）；数值工具：Python + SLEPc；参数基线：Jürß & Bauer 2019
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[1902.04120]]
+- [[2406.04114]]
+- [[Harmonic generation with topological edge states and electron-electron interaction]]
 - [[dmft]]
 - [[general-ssh-weyl-20260920]]
 - [[pump-probe]]

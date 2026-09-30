@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2410_01287-superluminal-spacetime-boundary-time-reflection-and-quantum"
 type: "papers"
 created: "2026-08-29T11:57:51Z"
-updated: "2026-09-26T04:58:20Z"
+updated: "2026-09-28T04:58:29Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2410.01287-superluminal-spacetime-boundary-time-reflection-and-quantum.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 超光速时空边界与相对论等离子体镜的量子光产生
@@ -98,9 +94,28 @@ $$\langle \mathcal{N}_k \rangle = \langle 0|e^{iH_{int}t}a_k^\dagger a_k e^{-iH_
 
 - 蒸馏自全文（deep-read）：Pan et al., "Superluminal spacetime boundary, time reflection and quantum light generation from relativistic plasma mirrors", arXiv:2410.01287, 2024.
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超光速时空边界时间反射的量子光产生方案（ROM 模型 + 含时边界腔量子化 + HOM 验证设计）
+
+**原理**：相对论振荡镜（ROM）模型把等离子体-真空界面描述为时空边界：界面速度谱 Σ2lω₀A_{s,l}>c 时出现超光速行为；电磁场在含时边界腔内量子化，哈密顿量含频率调制项 ξ_k(t)（单模时间折射）与模间耦合 μ_kl(t)（双光子产生），单光子对期待 ⟨N_k⟩=sinh[ξ_k t]；实验设计：200 TW 中红外（800 nm/30 fs/10¹⁹ W/cm²，聚焦 4 µm）打 100 nm 金属涂层固体靶，靶后 SiO₂ 透明介电层+高反射膜构成 L₀=800 nm 共振腔增强并筛选量子发射；前端测 HHG、后端双单光子探测器 HOM 干涉确认纠缠。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光 | λ₀=800 nm；30 fs；峰值强度 10¹⁹ W/cm²；聚焦光斑 4 µm；200 TW 系统 | §实验设计 |
+| 共振腔 | 腔长 L₀=800 nm；SiO₂ 介电层 + 高反射膜背层；100 nm 金属涂层靶（n₀≫n_c） | §实验设计 |
+
+**适用边界**：超光速为界面相位速度行为（不违反因果性，信息速度受限）；量子产额估算依赖 ROM 理想镜近似；HOM 方案对单光子对收集效率敏感。
+**代表作**：本文（arXiv:2410.01287）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

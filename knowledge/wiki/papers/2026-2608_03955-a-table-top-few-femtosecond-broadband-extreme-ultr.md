@@ -1,23 +1,17 @@
 ---
-
-
 title: "桌面级低温宽带XUV吸收光谱仪（c-UBXAS）—— 几飞秒时间分辨与20 K低温"
 type: "papers"
 created: "2026-09-04T04:52:32Z"
-updated: "2026-09-26T05:00:25Z"
+updated: "2026-09-28T05:00:12Z"
 tags: ["XUV吸收光谱", "高次谐波", "固体HHG", "低温技术", "强关联体系", "飞秒时间分辨", "量子材料"]
-related: ["FROG", "XUV吸收光谱", "cryogenic UBXAS", "pump-probe", "van der Waals多铁", "元素特异性探测", "强关联材料非平衡动力学", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["FROG", "XUV吸收光谱", "cryogenic UBXAS", "pump-probe", "van der Waals多铁", "元素特异性探测", "强关联体系", "强关联材料非平衡动力学", "强场超快", "相位匹配", "自由电子激光", "高次谐波产生"]
 source_raw: "2026-2608.03955-a-table-top-few-femtosecond-broadband-extreme-ultr.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
+digest_level: "abstract"
 ---
 
 # 桌面级低温宽带XUV吸收光谱仪（c-UBXAS）
@@ -112,8 +106,27 @@ sub-10 fs IRF的实验窗口非常关键——它能区分：
 - [[pump-probe]]
 - [[van der Waals多铁]]
 - [[元素特异性探测]]
+- [[强关联体系]]
 - [[强关联材料非平衡动力学]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[自由电子激光]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：桌面化低温宽波段 XUV 吸收光谱 c-UBXAS（同论文另一蒸馏记录：HCF 压缩 + 低温腔 + NiI₂ 基准）
+
+**原理**：与本库 260803955 记录同源：Ti:sapphire → 6.4 m 空心光纤（He 自相位调制）→ 8 对啁啾镜压缩至 3.4 fs → HHG（Ar 50 Torr）产生 22–73 eV；低温腔（OFHC 铜 + 闭环 ⁴He + PID）20–350 K；时间分辨 pump-off/on 各 20 次平均；机器视觉图像配准补偿热漂移（残余 <1 µm）。NiI₂ 基准演示跨磁相变（75 K AFM / 59 K type-II 多铁）的元素分辨光谱演化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 性能指标 | 22–73 eV 连续；2×10⁸ photons/pulse；能量分辨率 24–42 meV；时间分辨率 9.8±0.7 fs；延迟扫描 3.3 ns；温度 20–350 K；16 小时峰位稳定 0.2 pixel（~1 meV）、强度 rms 涨落 3.6%；HCF 输出 3 mJ、涨落 0.21% rms、压缩后 3.4 fs | 研究方法·仪器架构（同源记录）/ 主要发现 |
+| 能量校准 | He/Ne/Ar 原子共振表（He 2⁴sp₊ 64.465(7) eV、Ne 2s¹2p⁶6p 47.9650(30) eV、Ar (¹S)3d(²D₅/₂)4p 34.994(2) eV 等 11 条）+ Al L₂,₃ 吸收边内参；三阶多项式拟合像素-能量 | 研究方法·校准（同源记录） |
+
+**适用边界**：与本库 2026-260803955 键为同一论文的双蒸馏页，键不同须分别入台账；最低温 20 K（非 4 K）；24–42 meV 分辨率对极窄线宽不足；光谱低于 C K-edge；不支持原位磁场；泵浦-探测窗口上限 3.3 ns。
+**代表作**：arXiv:2608.03955（c-UBXAS）。强场接口：22–73 eV 覆盖 Ni/Co/Fe M₂,₃ 边——交变磁/莫尔量子材料的元素分辨超快探测平台参照。
+*方法卡回补 2026-09-28*

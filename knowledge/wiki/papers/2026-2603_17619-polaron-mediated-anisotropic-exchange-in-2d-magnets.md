@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_17619-polaron-mediated-anisotropic-exchange-in-2d-magnets"
 type: "papers"
 created: "2026-09-26T14:02:41Z"
-updated: "2026-09-27T04:58:40Z"
+updated: "2026-09-28T04:59:36Z"
 tags: []
-related: ["MnPS3", "Polaron-mediated anisotropic exchange in 2D magnets", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["MnPS3", "Polaron-mediated anisotropic exchange in 2D magnets", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2603.17619-polaron-mediated-anisotropic-exchange-in-2d-magnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:55Z"
 merged_from: ["wiki/papers/2603.17619.md"]
-
-
 ---
 
 • # Polaron-mediated anisotropic exchange in 2D magnets（MnPS3 单层中极化子介导的各向异性交换）
@@ -176,4 +172,23 @@ MnPS₃ 单层由 Mn²⁺ 构成六角晶格，每个 Mn 被六个 S 原子八�
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：极化子介导的各向异性交换（MnPS₃ 单层 3×3×1 DFT+U 五步法：极化子求解+四态能量映射+浓度扫描 11.1–50%+解耦计算）
+
+**原理**：两步法产极化子：①自旋极化弛豫（+1 e+ 小畸变+大 U 促局域化），②去大 U 再弛豫；四态能量映射提取完整交换张量 J^ab_ij（罚函数约束磁矩方向，λ=100，分量 ~10⁻⁵ eV）；浓度扫描 11.1–50%（变超胞/极化子数）+ 解耦计算（有畸变结构去多余电子重算 J 张量，分离电荷效应 vs 晶格畸变效应）。体系：MnPS₃ 3×3×1 超胞 90 原子；DFT+U U=5 eV/600 eV/3×3×1 k 网格。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PBE+U（Dudarev）U=5 eV；600 eV；3×3×1 k 网格；90 原子超胞；a=6.14 Å；m_s=4.6 μB | §计算框架 |
+| 四态映射 | J^ab_ij=(E↑↑+E↓↓−E↑↓−E↓↑)/(4S²)；罚函数 λ=100；分量 ~10⁻⁵ eV；S=5/2 | §交换张量提取 |
+| 浓度扫描 | 11.1%–50%；解耦：有畸变去电子重算 J 张量 | §浓度扫描 |
+
+**适用边界**：页面提取限方法框架（各向异性交换物理结果在正文）；两步法极化子初始化依赖经验（大 U→正常 U 路径）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2603.17619）
+*方法卡回补 2026-09-28*

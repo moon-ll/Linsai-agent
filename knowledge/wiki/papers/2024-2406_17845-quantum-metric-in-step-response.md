@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2406_17845-quantum-metric-in-step-response"
 type: "papers"
 created: "2026-09-26T12:43:52Z"
-updated: "2026-09-27T04:58:06Z"
+updated: "2026-09-28T04:58:23Z"
 tags: []
-related: ["交变磁体"]
+related: ["2406.17845", "交变磁体", "量子度规"]
 source_raw: "2024-2406.17845-quantum-metric-in-step-response.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Quantum Metric in Step Response（阶跃响应直接测量量子度规）
@@ -84,8 +80,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阶跃响应中的量子度规读出（tQGT 求和规则族 + 广义涨落-耗散定理 + 反卷积核）
+
+**原理**：虚偶极-偶极关联 Q_μν(t)：t=0 时 Re=量子度规 g_μν、Im/2=Berry 曲率 Ω；推广求和规则族 S^η=∫σ_abs(ω)/ω^(1−η)dω（η=0 给 g 与 Chern 数、η=1 给等离子体频率/有效光学质量与轨道磁矩、η=−1 给电极化率与 chiral-magnetic 扭率）；阶跃驱动 f_s(t)=f₀Θ(−t) 后系统弛豫，广义 FDT：借助细致平衡得 Q^as(ω)=−tanh(βℏω/2)Q^s(ω)（与标准 FDT 差一负号）；经典极限 βℏω≪1 时弛豫函数 t=0 值直接给 g_μν，一般情形用核 K(t)=√(2/π³)/(β²ℏ²cosech²(πt/βℏ)) 反卷积提取；SSH 链解析演示 R(t)=∫dk[tanh(β|d|)/(2|d|)]g₁₂(k)e^{−i2|d|t}。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 求和规则族 | S^η_μν=∫₀^∞dω σ_abs(ω)/ω^(1−η)=(πe²/ℏ)[(−i∂_t)^η Q_μν(t)]_{t=0} | §tQGT 与求和规则 |
+| 广义 FDT | Q^as_μν(ω)=−tanh(βℏω/2)Q^s_μν(ω)；经典极限 R_μν(t)=βℏQ^s_μν(t)/2 | §广义涨落-耗散定理 |
+
+**适用边界**：零温/有限温均为理论数值实验（非真实测量）；反卷积核在强阻尼有限温下病态性增强；SSH 演示限两轨道解析模型。
+**代表作**：本文（arXiv:2406.17845）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2406.17845]]
 - [[交变磁体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

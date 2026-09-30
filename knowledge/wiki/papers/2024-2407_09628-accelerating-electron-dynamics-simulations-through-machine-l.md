@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2407_09628-accelerating-electron-dynamics-simulations-through-machine-l"
 type: "papers"
 created: "2026-08-29T05:45:19Z"
-updated: "2026-09-26T04:58:15Z"
+updated: "2026-09-28T04:58:24Z"
 tags: []
-related: ["Accelerating Electron Dynamics Simulations through Machine Learned Time Propagators", "强场超快"]
+related: ["Accelerating Electron Dynamics Simulations through Machine Learned Time Propagators", "强场超快", "时变密度泛函理论", "贝里相位"]
 source_raw: "2024-2407.09628-accelerating-electron-dynamics-simulations-through-machine-l.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Accelerating Electron Dynamics Simulations through Machine Learned Time Propagators
@@ -71,9 +67,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自回归 FNO 加速电子密度动力学模拟（Octopus RT-TDDFT 基准数据集 + 密度守恒正则）
+
+**原理**：一维双原子分子双电子模型上，Octopus RT-TDDFT（Crank-Nicholson，ALDA/LDA）生成高精度密度演化基准数据集（600 训练/10 验证/100 测试体系）；自回归 Fourier Neural Operator：输入前 T_in 个时间步密度序列预测下一步，回滚更新输入（3 个 Fourier 层、16 模、宽 128，Adam 2000 epoch，lr 0.001 每 200 epoch 减半）；损失 = MSE + 密度守恒正则 L_norm=λ(Σn̂Δx−2)² 保证双电子总数守恒；MAE/MSE 评估并与 Octopus 粗网格解比较速度与精度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 基准数据 | L=6.0 a.u.，Δx=0.05 a.u.；原始 Δt=0.025 a.u.（0.6 as）重采样至 0.2 a.u.（4.83 as），T_n=51 切片×241 网格点 | §基准数据集参数 |
+| 激光参数 | A=0.75 a.u.（I=1.97×10¹⁶ W/cm²）；ω=2.0 Ha（λ=22.78 nm） | §基准数据集参数 |
+| 模型配置 | T_in=10；3 Fourier 层/16 模/宽 128；2000 epoch；600/10/100 数据划分 | §模型架构 |
+
+**适用边界**：一维双电子模型（真实材料多电子泛化未验证）；自回归误差随步数累积；训练分布外（更强场/更长演化）外推能力有限。
+**代表作**：本文（arXiv:2407.09628）；基准生成：Octopus RT-TDDFT（Crank-Nicholson，ALDA/LDA）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Accelerating Electron Dynamics Simulations through Machine Learned Time Propagators]]
 - [[强场超快]]
+- [[时变密度泛函理论]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->

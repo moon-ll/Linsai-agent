@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260726505-generation-of-high-fluence-and-high-intensity"
 type: "papers"
 created: "2026-08-29T13:00:52Z"
-updated: "2026-09-26T05:00:11Z"
+updated: "2026-09-28T05:00:00Z"
 tags: []
-related: ["2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard", "2607.26505", "FROG"]
+related: ["2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard", "2607.26505", "FROG", "波荡器", "自由电子激光", "莫尔超晶格"]
 source_raw: "2026-260726505-generation-of-high-fluence-and-high-intensity.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 # 高通量高强度硬X射线阿秒脉冲在European XFEL的产生
@@ -217,4 +215,27 @@ $$I_{sat} \approx \frac{\hbar\omega}{\sigma_{ph} \tau_c}$$
 - [[2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard]]
 - [[2607.26505]]
 - [[FROG]]
+- [[波荡器]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：硬 X 射线阿秒 XFEL 的纳米聚焦与峰值强度验证（自啁啾运行 + AKB 聚焦 + 铜原子 ASE 饱和基准）
+
+**原理**：European XFEL SASE-2 自啁啾模式：几飞秒 ~10 kA 电子束经直线加速器纵向空间电荷 + 相干同步辐射形成强啁啾、弧段压缩后产生硬 X 射线阿秒单尖峰脉冲；四 bounce 消色差 Advanced Kirkpatrick-Baez（AKB）全反射镜系统（两单体镜各装六足位移台，真空中）纳米聚焦并保持时间特性；峰值强度用铜原子 ASE（放大自发辐射）饱和作非线性基准直接验证——饱和条件 I_sat ≈ ħω/(σ_ph·τ_c)，荧光计数移动平均值在 >50 µJ 趋于常数即 ASE 饱和的明确信号。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 束线与电子束 | European XFEL MID/SASE-2；电子束 14 GeV、10 Hz；自啁啾模式 | 研究方法·实验设施 |
+| 脉冲参数 | 光子能量 10 keV；平均脉冲能量 140 µJ（最大 380 µJ）；单尖峰平均 45 µJ（最大 100 µJ）、FWHM 带宽 6 eV → 变换受限高斯 ~300 as；74000 发中 13.7% 单尖峰 | 研究方法 / 主要发现 |
+| 聚焦 | AKB 刀口扫描（金线）：焦点 FWHM 180 nm（水平）× 330 nm（垂直）；Be 复合折射透镜准直 + B₄C 平面镜 2.6 mrad 掠射压高阶谐波；HIREX 单发光谱仪（弯曲金刚石 (220)） | 研究方法·焦点表征 |
+| 通量与强度 | 通量 6.7×10⁴ J/cm²（4ln2/π × 45 µJ / (180×330 nm)）；峰值强度 2.1×10²⁰ W/cm²——比前记录（Inoue 2025：2×10³ J/cm²、3×10¹⁹ W/cm²）分别提升 ~33× 与 ~7× | 主要发现与核心结论 |
+| ASE 验证 | 铜：ℏω=10 keV、σ_ph=2.3×10⁴ barn/atom、τ_c=0.4 fs → I_sat ≈ 1.7×10²⁰ W/cm²；实验 >50 µJ 处荧光饱和、对应 2.3×10²⁰ W/cm²（300 as 假设）——良好一致；20 µm 铜箔 + Jungfrau 0.5M（前 120 µm 铜滤片） | 研究方法·ASE 饱和法 / 主要发现 |
+
+**适用边界**：300 as 脉宽基于 6 eV 带宽变换受限高斯假设（无 FROG/SPIDER 独立验证）；ASE 饱和验证的是空间积分强度而非单发焦点峰值；4ln2/π G 因子依赖高斯时空轮廓假设；单尖峰占比仅 13.7%；10 Hz 重复率限制统计；铍透镜色散与束畸变未详论。
+**代表作**：European XFEL MID 实验（arXiv 2607.26505）。意义：硬 X 阿秒脉冲通量/强度首次与高功率飞秒 XFEL 相当——高阶非线性 X 射线、无损结构测定与原子分子相干控制拓展至阿秒时域；'衍射先于电子激发发展'的探测能力。
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2409_01033-simulating-strong-field-electron-hole-dynamics-in-solids-pro"
 type: "papers"
 created: "2026-08-29T04:43:37Z"
-updated: "2026-09-26T04:58:17Z"
+updated: "2026-09-28T04:58:27Z"
 tags: []
-related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2302.04127", "2409.01033", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2302.04127", "2409.01033", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "瞬态吸收光谱", "自由电子激光", "莫尔超晶格", "贝里联络", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.01033-simulating-strong-field-electron-hole-dynamics-in-solids-pro.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:11Z"
 merged_from: ["wiki/papers/2409.01033.md"]
-
-
 ---
 
 # 模拟强场固体电子-空穴动力学：阿秒瞬态吸收光谱研究
@@ -162,6 +158,24 @@ merged_from: ["wiki/papers/2409.01033.md"]
 
 **注：** 本笔记基于课题上下文推断生成，建议尽快通过校内图书馆或 arXiv 直接下载 PDF 以获取该论文的完整信息（标题、作者、确切摘要）。如需补充该论文的精确内容，可提供 PDF 或告知我可尝试的其他获取途径。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体强场电子-空穴动力学的 TDDFT/SBE 双方法对比（内壳层空穴与避免交叉追踪）
+
+**原理**：两种互补方法交叉验证：TDDFT（实空间固定离子势，限有限尺寸体系）与 SBEs（周期边界固体，晶体动量依赖能带与带间耦合在平行输运规范下计算）；模型为宽禁带半导体/绝缘体线性原子链（Nat=40，Z=4，a=7 a.u.，软化 ε=0.9 a.u.），含内核价带 v1、激发价带 v2 与多导带：v2–c1 直接禁带 ~7 eV、v1–c1 跃迁 ~37 eV、v1–c1–c2 避免交叉（AC）~47 eV——追踪强场驱动下内壳层空穴动力学与避免交叉处的电子-空穴动力学。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型链 | Nat=40 原子；Z=4；a=7 a.u.；软化 ε=0.9 a.u. | §具体参数 |
+| 能标 | v2–c1 禁带 ≈7 eV；v1–c1 跃迁 ≈37 eV；v1–c1–c2 避免交叉 ≈47 eV | §具体参数 |
+
+**适用边界**：模型原子链（非真实材料）；TDDFT 限有限尺寸、SBEs 限周期体系（两者重叠区才可交叉验证）；单粒子近似（激子关联缺失）。
+**代表作**：本文（arXiv:2409.01033）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -174,6 +188,10 @@ merged_from: ["wiki/papers/2409.01033.md"]
 - [[固体高次谐波产生]]
 - [[强场超快]]
 - [[瞬态吸收光谱]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

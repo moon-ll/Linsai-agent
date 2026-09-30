@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_25317-flat-band-driven-competing-charge-and-spin-instabilities-in"
 type: "papers"
 created: "2026-09-25T17:59:35Z"
-updated: "2026-09-26T04:59:44Z"
+updated: "2026-09-28T04:59:37Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "电荷密度波"]
 source_raw: "2026-2603.25317-flat-band-driven-competing-charge-and-spin-instabilities-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Flat band 驱动的交变磁 CrSb 中电荷与自旋失稳的竞争
@@ -100,4 +96,22 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb 平带驱动的电荷/自旋竞争不稳定性（CVT + ESRF BM01/ID28 XRD/DS/IXS + QE DFT）
+
+**原理**：CVT CrSb（I₂ 2.5 mg/ml/925→900 °C/5-10 mm 单晶）多探针：ESRF BM01 单晶 XRD（17.2 keV/PILATUS 2M/80–400 K+固态炉 1000 K/1° 步进 360°）+ ID28 漫散射（17.8 keV/PILATUS3 1M/0.25° 步进）+ IXS（Si(999) 背散射 17.8 keV/ΔE=3 meV/DHO 拟合+Bose-Einstein 修正）+ QE DFT（PBE/80/800 Ry/12×12×12 k 网格）——平带驱动的电荷与自旋竞争不稳定性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| IXS 分辨 | ΔE=3 meV（Si(999) 背散射单色器） | §IXS |
+| DFT | QE PBE-GGA；80/800 Ry；12×12×12 k 网格；0.005 Ry Methfessel-Paxton | §第一性原理计算 |
+
+**适用边界**：页面提取限方法节（竞争不稳定性结果在正文）。
+**代表作**：本文（arXiv:2603.25317）；束线：ESRF BM01/SNBL + ID28
+*方法卡回补 2026-09-28*

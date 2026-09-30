@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_23569-quantum-echo-enabled-high-harmonic-generation-using-ultrafas"
 type: "papers"
 created: "2026-08-29T10:36:54Z"
-updated: "2026-09-26T04:59:52Z"
+updated: "2026-09-28T04:59:43Z"
 tags: []
-related: ["2604.23569", "Quantum echo-enabled high harmonic generation using ultrafast electrons", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["2604.23569", "Quantum echo-enabled high harmonic generation using ultrafast electrons", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "强场超快", "相位匹配", "自由电子激光", "高次谐波产生"]
 source_raw: "2026-2604.23569-quantum-echo-enabled-high-harmonic-generation-using-ultrafas.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:34Z"
 merged_from: ["wiki/papers/2604.23569.md"]
-
-
 ---
 
 # 量子回波使能的超快电子高次谐波产生
@@ -223,5 +219,16 @@ QEEHG的理论框架建立在**多光子PINEM散射**（multiphoton PINEM scatte
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[自由电子激光]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子回波使能 HHG 的超快电子方案（五单元模块：电子源+双调制器+双色散+HHG 辐射转换器）
+
+**原理**：五单元装置：① 超快电子源（激光激发电子枪发射量子电子波包）→ ② 调制器 1（频率 ω₁ 近场相互作用→相干光子边带梳）→ ③ 色散漂移 1（sub-MeV 电子毫米级漂移提供边带依赖相位）→ ④ 调制器 2（频率 ω₂=ηω₁，η≠1 双色操作→边带分支）→ ⑤ 色散漂移 2+HHG 辐射转换器——量子回波使能 HHG。
+
+**适用边界**：页面提取限方法框架（边带谱/HIGH 谱结果在后续）。
+**代表作**：本文（arXiv:2604.23569）
+*方法卡回补 2026-09-28*

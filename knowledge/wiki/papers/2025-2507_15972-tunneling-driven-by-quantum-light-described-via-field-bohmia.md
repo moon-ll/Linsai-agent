@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_15972-tunneling-driven-by-quantum-light-described-via-field-bohmia"
 type: "papers"
 created: "2026-08-29T05:30:13Z"
-updated: "2026-09-26T04:58:53Z"
+updated: "2026-09-28T04:58:56Z"
 tags: []
-related: ["Berry曲率", "三步模型"]
+related: ["Berry曲率", "三步模型", "莫尔超晶格", "量子度规", "隧穿时间"]
 source_raw: "2025-2507.15972-tunneling-driven-by-quantum-light-described-via-field-bohmia.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 用Bohmian场轨迹描述BSV驱动隧穿
@@ -147,9 +143,29 @@ BSV被分解为一束经典场实现，每束由确定的Bohmian轨迹X(t)表征
 
 - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子光驱动隧穿的场 Bohmian 描述（压缩真空态 + Bohmian 场轨迹）
+
+**原理**：金针尖-表面系统（势垒 ΔU=5 eV，间隙几 nm，限定单向隧穿）；单频压缩真空态 |ψ(t)⟩=|ze^{−2iωt};0⟩（压缩算符 Ŝ(z)=exp(½zâ†²−½z*a²)）；核心方法为场 Bohmian 轨迹：把压缩光场的 Bohmian 轨迹与隧穿电子动力学联立——用量子光场的确定性问题（Bohmian 轨迹）替代随机场采样，描述量子光驱动隧穿。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系 | 势垒 ΔU=5 eV；间隙几 nm；单频线偏振模式 | §材料体系 |
+
+**适用边界**：页面提取限方法开头（Bohmian 轨迹方程与隧穿结果在后续）；单模场近似；Bohmian 解释的物理量对应需谨慎（测量语义）。
+**代表作**：本文（arXiv:2507.15972）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Berry曲率]]
 - [[三步模型]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[隧穿时间]]
 <!-- /linsai-wikilinks -->

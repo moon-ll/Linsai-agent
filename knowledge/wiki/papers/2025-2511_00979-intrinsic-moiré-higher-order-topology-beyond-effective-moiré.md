@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_00979-intrinsic-moiré-higher-order-topology-beyond-effective-moiré"
 type: "papers"
 created: "2026-08-29T04:13:44Z"
-updated: "2026-09-26T04:59:08Z"
+updated: "2026-09-28T04:59:09Z"
 tags: []
-related: ["2511.00979", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.00979", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.00979-intrinsic-moiré-higher-order-topology-beyond-effective-moiré.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:04Z"
 merged_from: ["wiki/papers/2511.00979.md"]
-
-
 ---
 
 • # 超越有效莫尔晶格模型的本征莫尔高阶拓扑
@@ -204,6 +200,23 @@ merged_from: ["wiki/papers/2511.00979.md"]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：内禀莫尔高阶拓扑的紧束缚计算（1D/2D 谐波莫尔势 + Zak 相位/宇称诊断）
+
+**原理**：多尺度计算：① 一维 TB（缓变莫尔势 V_i=v cos(2πi/L_M−π/L_M)）对比常规/非常规单胞（边界是否切过莫尔位点）的能带、宇称本征值、Zak 相位与开边界谱——证明内禀莫尔高阶拓扑超出有效莫尔势图像；② 二维方格 + 兼具反演与 C₄ 的谐波莫尔势推广。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 一维势 | V_i=v cos(2πi/L_M−π/L_M) | §一维紧束缚模型 |
+
+**适用边界**：页面提取限方法开头（二维模型与 Wilson loop 细节在后续）；谐波莫尔势为理想化（真实应变/弛豫未含）。
+**代表作**：本文（arXiv:2511.00979）
+*方法卡回补 2026-09-28*

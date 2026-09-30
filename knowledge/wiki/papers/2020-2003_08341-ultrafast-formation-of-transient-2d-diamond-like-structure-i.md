@@ -1,21 +1,17 @@
 ---
-
-
 title: "2020-2003_08341-ultrafast-formation-of-transient-2d-diamond-like-structure-i"
 type: "papers"
 created: "2026-08-29T11:53:39Z"
-updated: "2026-09-12T04:55:51Z"
+updated: "2026-09-28T04:58:07Z"
 tags: []
-related: ["arpes"]
+related: ["arpes", "莫尔超晶格", "贝里相位"]
 source_raw: "2020-2003.08341-ultrafast-formation-of-transient-2d-diamond-like-structure-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 扭转双层石墨烯中超快形成瞬态二维类金刚石结构
@@ -72,11 +68,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +90,11 @@ digest_level: "fulltext"
 **适用边界**：实验扭转角分布约 12°（非单畴），AA/AB' 各自贡献未分离；>4 Å 长程有序的 ΔPDF 实验-模拟偏差归因多畴平均（有限尺寸效应）；仅结构衍射证据，光诱导 diaphitene 的能带/带隙打开未测（需 trARPES/超快光谱）；层间电荷转移激子→晶格收缩的电子-声子耦合微观路径缺失；恢复是否经过中间堆叠态、缺陷对循环寿命的影响未明确；diaphitene 为瞬态相，非热机制细节待时间分辨电子动力学 probe（HHG/阿秒 streaking 可补）。
 **代表作**：arXiv:2003.08341（SLAC MeV-UED）；Moon & Koshino 层间跃迁参数化（相关理论脉络）；石墨→金刚石直接转变长期谜题背景
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+<!-- /linsai-wikilinks -->

@@ -70,3 +70,13 @@ digest_level: "abstract"
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：高功率双 SWIR/MIR OPCPA 源驱动高次谐波（Scientific Reports，摘要级）
+
+**原理**：高功率双短波/中波红外（SWIR/MIR）OPCPA 光源驱动高次谐波产生——题录页未含研究方法节。
+
+**适用边界**：页面为摘要级题录（72 行，无研究方法节）；不虚构参数，待精读后升级。
+**代表作**：本文（Scientific Reports，DOI 10.1038/s41598-025-17540-x）
+*方法卡回补 2026-09-28*

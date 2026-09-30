@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2511_23471-wilson-loops-symmetries-and-selective-bulk-boundary-correspo"
 type: "papers"
 created: "2026-09-27T00:36:44Z"
-updated: "2026-09-27T04:58:29Z"
+updated: "2026-09-28T04:59:14Z"
 tags: []
-related: ["拓扑绝缘体"]
+related: ["拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2025-2511.23471-wilson-loops-symmetries-and-selective-bulk-boundary-correspo.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Wilson loops, symmetries, and selective bulk-boundary correspondence in higher-order topological insulators（高阶拓扑绝缘体中的 Wilson loop、对称性与选择性体-边对应）
@@ -116,4 +112,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

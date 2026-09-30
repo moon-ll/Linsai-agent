@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2601_10183-classification-and-design-of-two-dimensional-altermagnets"
 type: "papers"
 created: "2026-09-25T19:23:40Z"
-updated: "2026-09-26T04:59:32Z"
+updated: "2026-09-28T04:59:28Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "贝里联络", "量子度规", "高次谐波产生"]
 source_raw: "2026-2601.10183-classification-and-design-of-two-dimensional-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 二维交变磁体的对称性分类与材料设计：一篇面向实验落地的系统综述
@@ -106,5 +102,24 @@ digest_level: "fulltext"
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维交变磁体的分类与设计（自旋群理论 + 四大数据库 63 种候选编目 + 堆叠设计群论推导）
+
+**原理**：自旋群理论框架（Litvin 记号；忽略平移，以 Laue 群为实空间部分）系统分类二维交变磁体：② 简并保护判据——{P,τ,mz,C₂z} 任一连接相反自旋子格则非相对论简并（2D 比三维多 [C2∥mz]/[C2∥C2z] 两种）；③ 能带劈裂类型——特征偶整数 2/4/6 对应 d/g/i 波，Table I 列全部非平凡自旋 Laue 群（d 波 4 个/g 波 1 个/i 波 2 个）；④ 高通量筛选——C2DB+2DMatPedia+MC2D+五边形库编目 63 种候选（Table II）；⑤ 堆叠设计——S′=τ̂zÔS 与交集/交换集推导双层 A 型交变磁允许堆叠（仅需破缺 [C2∥P] 与 [C2∥mz]）；⑥ 代表性材料无 SOC DFT 验证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 筛选规模 | 四大数据库（C2DB/2DMatPedia/MC2D/五边形库）；63 种候选编目 | §高通量材料筛选 |
+
+**适用边界**：综述+理论分类（无原创实验/数值计算）；忽略平移操作限非共线体系适用性；高通量结果依赖数据库质量。
+**代表作**：本文（arXiv:2601.10183）；工具链：四大数据库 + 无 SOC DFT 验证
+*方法卡回补 2026-09-28*

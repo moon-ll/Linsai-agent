@@ -1,18 +1,16 @@
 ---
-
 title: "2024-240703189-origin-of-anomalous-magnetotransport-in-kagom"
 type: "papers"
 created: "2026-09-18T04:51:37Z"
-updated: "2026-09-26T04:58:14Z"
+updated: "2026-09-28T04:58:23Z"
 tags: []
-related: ["强场超快"]
+related: ["光波电子学", "强场超快", "电荷密度波"]
 source_raw: "2024-240703189-origin-of-anomalous-magnetotransport-in-kagom.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -65,5 +63,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[光波电子学]]
 - [[强场超快]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->

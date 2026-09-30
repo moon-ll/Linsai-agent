@@ -1,25 +1,19 @@
 ---
-
-
 title: "Energy-scalable single-burst attosecond emission at kiloelectronvolt photon energies"
 type: "papers"
 created: "2026-09-16T10:50:54Z"
-updated: "2026-09-26T05:00:38Z"
+updated: "2026-09-29T10:58:22Z"
 tags: ["阿秒科学", "高次谐波", "软X射线", "CEP控制", "L-edge吸收谱", "相位匹配", "deepxiv-论文库", "深度解析", "keV 单脉冲阿秒发射 / 中红外 DC-OPA + 米级松聚焦 + 低压 He 相位匹配"]
-related: ["2609.06119", "CEP稳定", "FROG", "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals", "Krausz", "pump-probe", "三步模型", "中红外驱动", "孤立阿秒脉冲", "强场超快", "强场超快光学", "相位匹配", "过渡金属L-edge", "高次谐波产生"]
+related: ["2608.20306", "2609.06119", "CEP稳定", "FROG", "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals", "Krausz", "pump-probe", "三步模型", "中红外驱动", "孤立阿秒脉冲", "强关联体系", "强场超快", "强场超快光学", "相位匹配", "自由电子激光", "过渡金属L-edge", "高次谐波产生"]
 source_raw: "2026-2609.06454-energy-scalable-single-burst-attosecond-emission-a.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+digest_level: "abstract"
 updated_at: "2026-09-25T15:45:26Z"
 merged_from: ["wiki/papers/2609.06454.md"]
-
-
 ---
 
 # Energy-scalable single-burst attosecond emission at kiloelectronvolt photon energies
@@ -114,9 +108,31 @@ Gap: keV 高次谐波（HHG）作为'通往阿秒软 X 射线光谱学'的唯一
 - [arXiv 2609.06454](https://arxiv.org/abs/2609.06454)
 - 导入自 hermes 深度分析（2026-09-09T15:00:47Z）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：米级松聚焦 + 低压 He 相位匹配的 CEP 控制 keV 阿秒发射
+
+**原理**：用 CEP 稳定中红外 HNC-DCOPA 驱动（波长可调），f=3 m 量级松聚焦 + ~1 atm 量级低压中性 He（较 40 atm 空心波导低一个量级）实现 keV HHG 相位匹配，最优压力 p_opt=λ²/(π²δn·w₀²)；弱电离工作点 η=ηc/2 使相位匹配压力对驱动强度起伏稳定；CEP 依赖的截止位移与 HHG 信号气压二次依赖共同证明单脉冲（isolated burst）发射与相干累积；一次性扫描宽带 XANES 同时覆盖 Ti/Fe/Co/Ni L-edge 与 O K-edge。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动源 | HNC-DCOPA，波长 2.26/2.48/2.68 µm，脉冲能量 28/48 mJ（2.48/2.68 µm）；SHG-FROG 脉宽 17/26 fs（对应 1.9/2.9 光学周期） | 深度解析·主要发现 |
+| 几何与谱仪 | f=3 m 凹面镜，50 mm 气室，Al 滤片 200 nm，光谱仪 2400 grooves/mm 光栅 + 背照 CCD（谱分辨 ~5 eV）；He 消耗 ~2 L/min，谱积分 3000–4000 s | 深度解析·主要发现 |
+| 截止能量 | 2.26/2.48/2.68 µm 对应截止 620/950/1200 eV；3 µm 路线图 1.5 keV | 深度解析·主要发现 |
+| 阿秒证据 | Ti L-edge 区 300 eV CEP 依赖连续谱（FTL 12 as）；Fe/Co/Ni L-edge 截止位移 ~100 eV（FTL 32 as）；850 eV 处气压二次依赖峰值 ~1.3 atm（与 η=ηc/2 一致） | 深度解析·主要发现 |
+| XANES 演示 | Ti/Fe/Co/Ni L₂,₃ 自旋-轨道劈裂解析 + Fe 滤片 O K-edge 540 eV 多峰（表面氧化层）；脉冲能量 1/0.35/0.08 pJ（三波长，碳 K-edge 以上） | 深度解析·主要发现 |
+
+**适用边界**：弱电离条件（η=ηc/2）使 >1.5 keV 延伸需其它相位匹配方案（QPM/波导等）；产额随 λ 下降快于 λ⁻⁵（宏观效应主导）；无直接时域表征（无 streaking/互相关），孤立性由 CEP 调制推断；谱分辨 ~5 eV 对 <1 eV 精细结构不足。
+**代表作**：RIKEN Nishimiya/Takahashi keV 阿秒平台（本文）；对照 Popmintchev 2012 Science 40 atm 空心波导 1.6 keV 方案。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.20306]]
 - [[2609.06119]]
 - [[CEP稳定]]
 - [[FROG]]
@@ -126,9 +142,11 @@ Gap: keV 高次谐波（HHG）作为'通往阿秒软 X 射线光谱学'的唯一
 - [[三步模型]]
 - [[中红外驱动]]
 - [[孤立阿秒脉冲]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[相位匹配]]
+- [[自由电子激光]]
 - [[过渡金属L-edge]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

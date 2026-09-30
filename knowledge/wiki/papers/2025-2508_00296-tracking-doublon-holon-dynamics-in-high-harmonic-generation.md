@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2508_00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-25T19:27:26Z"
-updated: "2026-09-27T04:58:23Z"
+updated: "2026-09-28T04:58:57Z"
 tags: []
-related: ["2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution", "dmft", "三步模型", "交变磁体", "量子几何反演"]
+related: ["2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution", "2508.00296", "dmft", "三步模型", "交变磁体", "强关联体系", "量子几何反演", "量子度规"]
 source_raw: "2025-2508.00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:51Z"
 merged_from: ["wiki/papers/2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution.md"]
-
-
 ---
 
 • # Tracking doublon-holon dynamics in high-harmonic generation from Mott insulators
@@ -153,12 +149,34 @@ merged_from: ["wiki/papers/2025-2508_00296-high-harmonic-generation-reflecting-t
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Sr₂CuO₃ Mott 绝缘体 HHG 中 doublon-holon 动力学的亚周期追踪（反射 HHG + tr-反射 + tdDMFT/NCA）
+
+**原理**：浮区法 Sr₂CuO₃ 单晶（CT 绝缘体，Δ_Mott=1.76 eV 激子峰）；MIR 反射 HHG（0.263 eV/4.0–12.3 MV/cm/b 轴偏振）+ 泵浦-探测反射（0.264 eV 泵浦 + 1.79 eV 探测，双 Lorentz 振子拟合载流子密度 n_c≈−ΔI/2I）；tdDMFT（Nessi 库 NCA 求解器，U=2.6 eV、W=2.08 eV、T=260 K，Bethe 晶格高斯脉冲驱动）计算时间演化：HHG 谱 I=|ωJ(ω)|²（高斯窗 σ′=101.3 fs）、逐亚周期 1.5 fs 窗、半周期方窗相位分析 Arg[J̇(ω,t_p)]、单粒子谱 5 fs 窗——亚周期分辨追踪 doublon-holon 动力学与反铁磁关联 m_AFM 的相互作用。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MIR | ℏΩ=0.263 eV；|E|≈4.0–12.3 MV/cm；b 轴偏振；~220 fs/22 meV（GaSe 差频） | §HH 光谱测量 |
+| tdDMFT 参数 | U=2.6 eV；W=2.08 eV；b=3.9 Å；T=260 K；ℏΩ=0.26 eV、σ₀=63.3 fs；本征步长 0.03 fs | §tdDMFT 模拟 |
+| 生长 | SrO:CuO=40:60 mol%；Ar 60%+O₂ 40%、100 cm³/min；1 mm/h | §材料体系 |
+
+**适用边界**：tdDMFT 局域自能近似（非局域关联缺失）；NCA 求解器限大隙 Mott；单带 Hubbard 为 O-2p 映射的有效描述。
+**代表作**：本文（arXiv:2508.00296）；工具链：Nessi（tdDMFT/NCA）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution]]
+- [[2508.00296]]
 - [[dmft]]
 - [[三步模型]]
 - [[交变磁体]]
+- [[强关联体系]]
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

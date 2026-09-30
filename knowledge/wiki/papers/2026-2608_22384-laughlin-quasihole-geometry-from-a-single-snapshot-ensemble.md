@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_22384-laughlin-quasihole-geometry-from-a-single-snapshot-ensemble"
 type: "papers"
 created: "2026-09-26T14:39:45Z"
-updated: "2026-09-27T04:58:49Z"
+updated: "2026-09-28T05:00:18Z"
 tags: []
-related: ["量子几何反演"]
+related: ["量子几何反演", "量子度规"]
 source_raw: "2026-2608.22384-laughlin-quasihole-geometry-from-a-single-snapshot-ensemble.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Laughlin 准空穴几何：单次快照系综重建量子几何
@@ -109,4 +105,22 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：从单次快照系综提取 Laughlin 准空穴几何：单参考核恒等式 + 量子度规/贝里曲率单次读出
+
+**原理**：格点 Laughlin 态的振幅因子化 Φn(w) = Φ₀(n)·fn(w)（fn = ∏(w−zi)^{p·ni}）使单参考占据分布 P₀(n) + 已知解析比率 rn(w) = fn(w)/fn(w₀) 固定完整复 Gram 核 K(w,v) = E₀[rn(w)rn*(v)]——重建有限距离重叠与 Bargmann 相位、无需相干比较分别制备的态族成员；局部 QGT 作为重合点导数恢复：gFS = G、Ωxy = −2G，G = Varw(X)——Berry 曲率不经含时输运获得、度规不经哈密顿量对角化获得；射影压缩（Theorem 3）：准空穴族张成维数 ≤p·Np+1 与多体 Hilbert 空间维数无关（Ns=8/Np=3 验证：56 维空间实际张成 CP³）；谱几何 Connes 距离 dΛ = (2/Λ)√(1−|overlap|²)；局域最优性：占据快照饱和归一化联合信息权衡 Tr[I⁻¹Focc] = 1。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数值验证 | Ns = 8、Np = 3、p = 1（d = 3）；40 个 w 位置（|w| = 1.5 圆周）状态矩阵 S ∈ C^{56×40} 归一化奇异值 {1, 0.6622864, 0.5232412, 0.4879987}、其余 36 个在 10⁻¹⁶ 数值地板——rank = 4（界 p·Np+1 = 4 被饱和）；4×10³ 发快照（射线远端 D2 = 0.6929 ≈ log 2、Meff ≈ M/2） | 研究方法·精确射影压缩 / 统计可达范围 / 基准计算 |
+| 误差框架 | 配置依赖但 w 无关的不完美被吸收进参考点（模进 P₀、相位抵消）；模型偏离范数界 |Ktrue−K| ≤ (εwAv + Awεv + εwεv)/Z(w0)；读出误差用独立标定读出通道求逆 E⁻¹ 修正或双参考自洽检验；重加权方差估计量有限 M 非严格无偏 | 研究方法·误差处理 |
+
+**适用边界**：模型辅助构造（适用于组态级准空穴因子已知的态族，不适用任意库仑准空穴）；核恒等式无法探测未知的 w 依赖修正；读出误差求逆放大统计噪声、有限样本可出微负概率；D2 可随体系尺寸或位移增长（远区需多参考系综）；全文在 Focc 推导处截断；单准空穴 only（多准空穴 monodromy 因子未纳入）。
+**代表作**：arXiv:2608.22384（已挂 general-quantum-geometry-inversion-20260726）。方法论镜像：'结构化先验 + 单基矢统计 ⇒ 完整复几何'的推理链条是量子几何反演思想的镜像——QGT 是读出目标而非反演输入；'代数结构 ⇒ 测量最优'配对（全纯因子化同时保证可重建性与信息界饱和）提示强场/阿秒读出方案设计应主动寻找类似配对；注意度规是准空穴位置参数流形上的 FS 度规（区别于 Haldane 引导中心度规）。
+*方法卡回补 2026-09-28*

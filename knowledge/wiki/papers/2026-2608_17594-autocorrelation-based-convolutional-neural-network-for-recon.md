@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_17594-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-08-29T07:25:16Z"
-updated: "2026-09-26T05:00:31Z"
+updated: "2026-09-28T05:00:16Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2608.17594-autocorrelation-based-convolutional-neural-network-for-recon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 概率迹表达式的新语法与语义：部分可观察场景下的运行时验证框架
@@ -110,4 +106,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

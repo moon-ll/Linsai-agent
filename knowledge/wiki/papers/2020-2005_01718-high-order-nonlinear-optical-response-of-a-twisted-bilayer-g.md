@@ -1,23 +1,19 @@
 ---
-
-
 title: "2020-2005_01718-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g"
 type: "papers"
 created: "2026-08-29T09:07:53Z"
-updated: "2026-09-26T04:57:57Z"
+updated: "2026-09-28T04:58:08Z"
 tags: []
-related: ["2005.01718", "general-mos2-20260905", "三步模型", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2005.01718", "general-mos2-20260905", "三步模型", "强关联体系", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2005.01718-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:49Z"
 merged_from: ["wiki/papers/2005.01718.md"]
-
-
 ---
 
 • # 扭转双层石墨烯的高阶非线性光学响应
@@ -129,17 +125,6 @@ merged_from: ["wiki/papers/2005.01718.md"]
 ### 潜在研究方向（Future Directions）
 限制与开放问题包括：固体三步模型需进一步纳入多体相互作用以解释 valley 动力学；层数依赖（少层到块体）的 HHG 演化尚未系统化；将本工作向 Floquet 工程与能谷极化可控的 HHG 源推进；以及将偏振选择性 HHG 用作二维异质结中激子与拓扑态的微观探针。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2005.01718]]
-- [[general-mos2-20260905]]
-- [[三步模型]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -160,3 +145,16 @@ merged_from: ["wiki/papers/2005.01718.md"]
 **适用边界**：单一扭转角（θ=21.79°，定性可推广到同点群角度族）；小角度/准晶 regime（θ=30°）未探；无电子-电子相互作用、无带间退相位/杂质散射（强场区耗散会改变产额与线宽）；魔角强关联态（超导/Mott）下的非线性响应未涉及；纯理论（偏振分辨 HHG 实验验证为建议）；深层占据态截断与半填充假设适用性未评估。注意：本页合并部分为另一篇单层 TMD HHG 实验（band nesting 共振增强、zigzag 偏振下奇偶谐波正交）的笔记，其内容属单层 TMD 文献，不录入本卡。
 **代表作**：arXiv:2005.01718；Moon & Koshino TBG 参数化；Sodemann-Fu 非线性霍尔（拓扑电流脉络）；关联课题 general-mos2-20260905
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2005.01718]]
+- [[general-mos2-20260905]]
+- [[三步模型]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

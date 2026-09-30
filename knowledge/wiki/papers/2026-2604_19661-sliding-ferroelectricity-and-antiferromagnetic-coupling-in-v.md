@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_19661-sliding-ferroelectricity-and-antiferromagnetic-coupling-in-v"
 type: "papers"
 created: "2026-09-25T17:52:08Z"
-updated: "2026-09-26T04:59:50Z"
+updated: "2026-09-28T04:59:41Z"
 tags: []
-related: ["MnPS3", "Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["MnPS3", "Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "量子度规"]
 source_raw: "2026-2604.19661-sliding-ferroelectricity-and-antiferromagnetic-coupling-in-v.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 本征 i 波交变磁性：石墨烯反点超晶格中的无金属交变磁体设计
@@ -94,4 +90,22 @@ digest_level: "fulltext"
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双层纳米石墨烯滑移铁电与反铁磁耦合 i 波交变磁（Lieb 定理+SSG 筛选 + 平均场 Hubbard + VASP SCAN + 实验路径）
+
+**原理**：从 20 个二维自旋点群筛选出 4 个支持面内 i 波 AM 的候选（Lieb 定理保证反铁磁基态）：单层排除 3 个候选（C₆ 诱导 2̄6 非 1̄6），唯有 1̄62m22 可行；双层 AA 堆叠→162222、AB 堆叠→1̄62m22；平均场 Hubbard（t₀=2.7 eV/t⊥=0.81 eV/U=5.4 eV）+ VASP SCAN 验证带隙 8.3 meV；实验路径：表面合成三孔非平面纳米石墨烯或 STM 加氢选择性移除 p_z 轨道。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Hubbard 参数 | t₀=2.7 eV；t⊥=0.81 eV；U=5.4 eV（=2t₀）；SCAN 带隙 8.3 meV | §平均场 Hubbard 模型/§第一性原理 |
+| VASP | PAW；GGA-PBE 弛豫 + meta-GGA SCAN 能带；600 eV；6×6×1；力 <0.01 eV/Å；D3；真空 17 Å | §第一性原理 |
+
+**适用边界**：平均场 Hubbard 近似（涨落缺失）；实验路径为建议（未实际合成双层）；页面提取限方法框架。
+**代表作**：本文（arXiv:2604.19661）；工具链：VASP + SCAN + 平均场 Hubbard
+*方法卡回补 2026-09-28*

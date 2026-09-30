@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2025-2509_19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m"
 type: "papers"
 created: "2026-09-25T21:03:54Z"
-updated: "2026-09-26T04:59:03Z"
+updated: "2026-09-28T04:59:05Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["强关联体系", "高次谐波产生"]
 source_raw: "2025-2509.19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["Nat.Phys"]
 digest_level: "fulltext"
-
-
-
 ---
 
 • # 传播中的强压缩真空光：非线性介质中的退相干与谐波产额
@@ -84,8 +78,27 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：强压缩真空在非线性介质中的传播理论（Husimi 边缘电离 + 量子性临界吸收率 A=1/8）
+
+**原理**：Ar 气体 + 线偏 IR BSV（800 nm/13 fs sin²，ρ_at=10¹⁸ atoms/cm³）：电离概率经 Husimi 分布边缘积分 ⟨Y_i⟩=1−∫Q(E_α)exp(−∫Γdt)dE_α（TDSE 显式含 3s²3p⁶ 全价电子）；BSV 的 Q(E) 极宽（⟨I⟩=1.3×10¹⁴ W/cm² 时 r≈17）vs 相干态尖锐峰；量子性判据：Wigner 函数方差乘积偏离海森堡极限，临界吸收率 A=1/8（12.5% IR 光子损耗）——介质长度上限 L_m≲τ⟨I⟩/(8ℏω⟨Y_i⟩nρ_at)；HHG 响应 ⟨N_q⟩=∫Q(E)|FT[⟨d̂⟩]|²（混态 ρ_q），出口光子数解析式含相干长度 L_c 与吸收长度 L_a。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动/介质 | 800 nm；τ=13 fs；ρ_at=10¹⁸ atoms/cm³；r≈17（⟨I⟩=1.3×10¹⁴ W/cm²） | §体系/电离速率 |
+| 量子性判据 | 临界吸收率 A=1/8（12.5% IR 光子损耗）；L′=L_m/L_a | §退相干刻画 |
+
+**适用边界**：电离速率 TDSE 限单原子（传播用速率方程）；傍轴近似 + IR 共焦参数 d_f≫L_m 假设；聚焦计算限 15 阶谐波。
+**代表作**：本文（arXiv:2509.19608）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强关联体系]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

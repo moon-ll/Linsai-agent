@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_17109-microscopic-origin-of-dephasing-in-solids-from-fir"
 type: "papers"
 created: "2026-08-29T16:32:23Z"
-updated: "2026-09-26T05:00:18Z"
+updated: "2026-09-28T05:00:06Z"
 tags: ["deepxiv-论文库", "深度解析", "第一性原理计算 / 固体 HHG 理论 / 电子-声子退相干微观机制"]
-related: ["2607.23652", "CEP调控固体高次谐波的轨道角动量", "Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions", "固体高次谐波", "强场超快", "相位匹配"]
+related: ["2607.23652", "CEP调控固体高次谐波的轨道角动量", "Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions", "固体高次谐波", "强关联体系", "强场超快", "相位匹配", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2026-2607.17109-microscopic-origin-of-dephasing-in-solids-from-fir.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:52Z"
 merged_from: ["wiki/papers/2607.17109.md"]
-
-
 ---
 
 • # Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions
@@ -155,6 +151,30 @@ merged_from: ["wiki/papers/2607.17109.md"]
 - [[CEP调控固体高次谐波的轨道角动量]]
 - [[Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions]]
 - [[固体高次谐波]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体退相干的微观起源：Williams-Lax 单发 rt-TDDFT + 时间依赖能带 unfolding（对角布居主导而非相干衰减）
+
+**原理**：Williams-Lax 时域框架在 rt-TDDFT 中显式引入电子-声子耦合：离子位置 Rκ = R⁰κ + ΔRκ 从谐振声子模式采样（含热运动与零点运动），绝热近似下冻结于电子动力学时标，速度规范求解 TDKS；关键方法创新为时间依赖能带 unfolding——超胞布洛赫函数投影到原胞 Bloch 态构造含时原胞密度矩阵 ρ_nn'k(t)，把空间粗粒化超胞纯态演化在原胞视角表现为有效退相干，并把电流分解为对角（population）/非对角（coherence）/抗磁贡献。反直觉结论：~10 fs Drude 型阻尼由对角项主导（非对角项 ~1 fs 内快衰减后近恒定带间振荡）——传统 T2 图像（非对角相干衰减）的因果被倒置；表观布居动力学源于电-声无序诱导的电子权重在原胞 Bloch 态间重分布，超胞演化仍幺正守恒。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | SALMON；ALDA + Troullier-Martins 赝势；晶格温度 300 K；时间步长 1 as；k 网格含 Γ | 研究方法·计算设置 |
+| 体系规模 | 铝：原胞 4.0494 Å/4 原子/48³ k → 4×4×4 超胞 256 原子/512 轨道/12³ k；硅：原胞 3.567 Å/8 原子/16³ k → 4×4×4 超胞 512 原子/4³ k；金刚石：原胞 5.429 Å/8 原子/36³ k → 4×4×4 超胞 512 原子/9³ k | 研究方法·计算设置 |
+| Drude 阻尼 | Al 超胞 σ(t) 指数阻尼 τ ~ 10 fs（原胞几乎恒定无衰减）；2×2×2→3×3×3→4×4×4 序贯收敛；10 个独立随机采样构型 σ(t) 几乎一致（单发即统计典型，无需系综平均） | 主要发现与核心结论 |
+| 电流分解 | 对角项主导 ~10 fs Drude 衰减；非对角项 1 fs 内快衰减后近恒定、带原胞式带间振荡（也有较弱同量级衰减但非主源）；传统 T2 假设（退相来自非对角衰减）被证伪 | 主要发现与核心结论 |
+| 金刚石 HHG 谱清洗 | 4×4×4 超胞（512 碳原子）+ 300 K 热位移 + 零点运动：脉冲结束后残余电流可忽略、HHG 谱出现干净离散谐波峰延伸至 20 阶以上（与 Floss et al. PRA 97, 011401 相同参数）；原胞计算谱线强烈波动、高阶谐波不清晰——无需经验 T2 | 主要发现与核心结论 |
+
+**适用边界**：仅分离静态晶格无序（显式声子动力学的额外退相/弛豫通道未含）；超胞尺寸/k 采样/轨道数收敛到实验可观测量的条件未系统报告（金刚石 HHG 未报更小超胞收敛）；从框架提取可比较退相时间/谱宽/HHG 产额的实验定量接口待建；电子-声子无序对 HHG 相位/椭偏/取向依赖未讨论；对强关联/莫尔/交变磁材料适用性未验证（4×4×4 规模需 Fugaku 级 HPC）。
+**代表作**：arXiv 2607.17109（SALMON rt-TDDFT + Williams-Lax + unfolding）。理论迁移：SBE 中把 T2 项替换为 unfolding 导出的 nk 非马尔可夫动力学——HHG 模拟退相不再可调参数而从材料声子无序自然导出；对角主导结论可能改写'coherence 时间标定电子退相干'的实验解读。
+*方法卡回补 2026-09-28*

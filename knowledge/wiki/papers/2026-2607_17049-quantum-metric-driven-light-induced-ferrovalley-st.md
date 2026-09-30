@@ -1,22 +1,16 @@
 ---
-
-
 title: "量子度规驱动的 d 波交变磁体光致铁谷态——论文精读"
 type: "papers"
 created: "2026-08-15T21:15:56Z"
-updated: "2026-09-26T05:00:17Z"
+updated: "2026-09-28T05:00:06Z"
 tags: ["量子度规", "Floquet工程", "交变磁体", "铁谷态", "能谷电子学", "泵浦-探测", "论文精读"]
-related: ["arpes", "general-quantum-geometry-inversion-20260726", "quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "自旋分辨ARPES", "量子几何张量", "非共振驱动", "高次谐波产生"]
+related: ["arpes", "general-quantum-geometry-inversion-20260726", "quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "自旋分辨ARPES", "量子几何张量", "量子度规", "非共振驱动", "高次谐波产生"]
 source_raw: "2026-2607.17049-quantum-metric-driven-light-induced-ferrovalley-st.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 量子度规驱动的 d 波交变磁体光致铁谷态——论文精读
@@ -65,6 +59,7 @@ review_status: "pending"
 - [[强场超快]]
 - [[自旋分辨ARPES]]
 - [[量子几何张量]]
+- [[量子度规]]
 - [[非共振驱动]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

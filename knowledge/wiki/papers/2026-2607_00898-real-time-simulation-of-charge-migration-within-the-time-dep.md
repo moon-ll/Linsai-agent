@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2607_00898-real-time-simulation-of-charge-migration-within-the-time-dep"
 type: "papers"
 created: "2026-09-27T03:40:12Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T18:53:55Z"
+tags: []
+related: ["2607.00898", "自由电子激光"]
 source_raw: "2026-2607.00898-real-time-simulation-of-charge-migration-within-the-time-dep.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Real-time simulation of charge migration within the time-dependent Kohn-Sham DFT
@@ -108,8 +107,29 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：实空间 RT-TDDFT 电荷迁移模拟的泛函可靠性审计（Octopus + CAP + ADC(3) 基准）
+
+**原理**：Octopus 实空间网格含时传播 Kohn-Sham 方程，追踪突然电离（t=0 从指定分子轨道移去电子）后的含时空穴密度沿分子轴投影观察电荷迁移拍频，复吸收势（CAP，正弦平方型）模拟电离连续态边界；对照基准 ADC(3)（三阶代数图电子传播子）。核心审计结论：HOMO 空穴混合型电荷迁移 LDA 即足够（四种泛函均复现 ADC(3) 机制）；Kohn-Sham 单斯莱特行列符只计单激发——深轨道（HOMO 以下）电离时高能单激发组态占据被显著高估，产生人工超快拍频（须傅里叶谱甄别）；规避策略为电离脉冲谱宽整形（足布居空穴混合态、避开高激发态）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | 球形网格半径 12 Å；网格间距 0.18 Å；时间步长 1.3 as；泛函 LDA/LDA-SIC/PBE/PBE-SIC（平均密度 SIC）；CAP 正弦平方型 | 研究方法·参数表 |
+| 体系 | 丙炔酸、丁-3-炔醛、3-吡咯啉、2,5-二氢呋喃（HOMO 参与空穴混合的近平面分子） | 研究方法·参数表 |
+| 拍频对照（ω eV / T fs） | 丙炔酸：LDA 1.099/3.76 vs ADC(3) 0.67/6.2；丁-3-ynal：1.413/2.92 vs 0.92/4.5；3-吡咯啉：1.649/2.507 vs 1.03/4.0；oxolene：2.356/1.755 vs 1.65/2.5（TDDFT 频率普遍偏高，反映参与态描述差异而非机制失败） | 主要发现与核心结论 |
+| 初态验证 | 制备 HOMO 与 HOMO-2 各半电子的相干叠加初态后只占单一阳离子本征态——电荷迁移消失、空穴静止离域（证明迁移源于态间相干叠加） | 主要发现与核心结论（Fig. 3） |
+
+**适用边界**：LDA 级正确性前提是叠加中阳离子本征态被 TDDFT 良好描述（涉及电荷转移态等病态态需更高级泛函，oxolene 疑似一例）；深电离的人工拍频甄别靠傅里叶谱人工判读（无自动化判据）；突然电离近似 + 无耗散（核运动退相干未含）；平均密度 SIC 损短程精度；显式激光触发场景仍需 SIC（精确电离势与光电子描述）。
+**代表作**：Guiot du Doignon 等（arXiv 2607.00898）；前期工作 Chem. Sci. 16, 16729 (2025)、基准 Despré et al., PRL 121, 203002 (2018)。方法学警示：RT-TDDFT 模拟强场电离看到超快拍频不能直接当物理结论——须做频谱甄别排除单激发高估伪影。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2607.00898]]
+- [[自由电子激光]]
 <!-- /linsai-wikilinks -->

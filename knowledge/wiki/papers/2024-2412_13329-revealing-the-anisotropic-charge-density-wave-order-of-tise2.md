@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2412_13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2"
 type: "papers"
 created: "2026-09-26T13:24:23Z"
-updated: "2026-09-27T04:58:11Z"
+updated: "2026-09-28T04:58:34Z"
 tags: []
-related: ["交变磁体"]
+related: ["2412.13329", "交变磁体", "强关联体系", "莫尔超晶格"]
 source_raw: "2024-2412.13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Revealing the anisotropic charge-density-wave order of TiSe2 through high harmonic generation
@@ -72,8 +68,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TiSe₂ 各向异性 CDW 序的 HHG 探针理论（三重-Q 平均场 8×8 模型 + 自洽序参量演化）
+
+**原理**：二维现象学平均场模型：最小两带（Se 4p 价带 Γ 空穴口袋 + Ti 3d 导带 M 点三电子口袋，小重叠半金属），CDW 序参量 Δ(±Q₁,₂,₃)（|Q_i|=ΓM 三重-Q）耦合两类口袋，折叠后约化 BZ 中写为 8×8 动量依赖哈密顿量（色散取文献 TB 的 12 个 Slater-Koster 参数）；序参量 Δ(T)=Δ₀√(1−(T/T_c)²)（Δ₀=115 meV）且随时间自洽演化 ΔQ_i(t)=(U/V)ΣTr[ρa†b]；HHG 用最小耦合密度矩阵含时薛定谔方程 + 唯象退相干（对角基非对元乘 e^{−δt/τ}）；比较正入射与 45° 斜入射几何（面内矢量势投影 + 晶体轴向偏置角 α）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 序参量 | Δ₀=115 meV；Δ(T)=Δ₀√(1−(T/T_c)²) | §序参量温度依赖 |
+| 激光参数 | ℏω=0.4 eV；n_cyc=8；A₀=1.2ℏ/ea（E₀≈0.14 V/Å；实验 100 fs/3.2 µm/0.08 V/Å） | §激光参数 |
+| TB 参数示例 | ε_dε=0.2 eV、ε_dγ−ε_dε=1.112 eV、t(pdσ)=−1.422 eV 等 12 个（附录 A） | §能带 |
+
+**适用边界**：单层 2D 哈密顿量（层间 vdW 间隙假设激光仅与表面层作用）；序参量动力学为现象学（U_Qi 温度依赖参数化）；退相干时间 τ 唯象。
+**代表作**：本文（arXiv:2412.13329）；TB 参数基线：Ref. [57]
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2412.13329]]
 - [[交变磁体]]
+- [[强关联体系]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

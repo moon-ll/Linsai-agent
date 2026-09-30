@@ -1,23 +1,19 @@
 ---
-
-
 title: "2023-2309_16313-strong-field-bloch-electron-interferometry-for-band-structur"
 type: "papers"
 created: "2026-08-29T07:35:10Z"
-updated: "2026-09-26T04:58:05Z"
+updated: "2026-09-28T04:58:14Z"
 tags: []
-related: ["2309.16313", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "拓扑绝缘体"]
+related: ["2309.16313", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2023-2309.16313-strong-field-bloch-electron-interferometry-for-band-structur.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:55Z"
 merged_from: ["wiki/papers/2309.16313.md"]
-
-
 ---
 
 • # 强场 Bloch 电子干涉测量用于能带结构反演 / *Strong-Field Bloch Electron Interferometry for Band Structure Retrieval*
@@ -189,15 +185,6 @@ merged_from: ["wiki/papers/2309.16313.md"]
 
 **来源**: arXiv:2309.16313v1 (https://arxiv.org/abs/2309.16313)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2309.16313]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -217,3 +204,14 @@ merged_from: ["wiki/papers/2309.16313.md"]
 **适用边界**：仅反演单参数 γ/vF（多参数/全布里渊区色散反演未做）；几何相位/Berry 曲率贡献未挖掘（gapped 2D 材料的 Hall 电流读取为方向）；紧束缚模型在数 V/nm 强场区的适用性（玻恩-奥本海默/绝热假设）需检验；Aeff 高度依赖电极/接触几何需独立标定；一阶率模型高场下需 Dyson 高阶或 TDDFT 校验；CEP 控制与弱信号检测技术门槛高；仅石墨烯单体系（Weyl/莫尔/拓扑绝缘体/关联体系为提议）。
 **代表作**：Weitz, Heide, Hommelhoff（FAU+SLAC）arXiv:2309.16313；Higuchi Nature 550, 224 (2017)（石墨烯光电流前作）；Heide PRA 104, 023103（绝热性分类）；Freudenstein Nature 2022（阿秒时钟，可联用）；关联课题 general-order-parameter-ultrafast-readout-20260727
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2309.16313]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

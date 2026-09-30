@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2504_06130-ultrafast-coherent-bandgap-modulation-probed-by-pa"
 type: "papers"
 created: "2026-08-29T16:18:10Z"
-updated: "2026-09-26T04:59:27Z"
+updated: "2026-09-28T04:59:23Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["2606.02238", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics", "相位匹配"]
+related: ["2606.02238", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics", "光波电子学", "相位匹配", "莫尔超晶格"]
 source_raw: "2026-2504.06130-ultrafast-coherent-bandgap-modulation-probed-by-pa.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:34Z"
 merged_from: ["wiki/papers/2504.06130.md"]
-
-
 ---
 
 • # Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics
@@ -133,5 +129,24 @@ Gap: 调制 (改带隙) 与探测 (无损光谱) 两个 regime 通常被认为�
 - [[Berry曲率]]
 - [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
 - [[Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics]]
+- [[光波电子学]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：WSe₂ 超快相干带隙调制的 SHG 探测（SBE 解析+全局拟合提 d/T₂ + 偏振过滤分离 SHG/TP-PL）
+
+**原理**：机械剥离 WSe₂ 单层/熔融石英：偏振过滤技术利用 D₃h 点群 χ⁽²⁾ 张量（AC 入射产 AC 偏振 SHG、ZZ 检偏完全抑制 SHG、AC-AC 减 AC-ZZ 分离纯 SHG/TP-PL）；SBE 解析模型 |χ_yyy|²=|χ_int(1+αI)|²（χ_int=C₁[2E_det+iℏ/T₂]⁻¹、α=C₂d²[...]/E_det 失谐能），全局拟合不同 λ_FB/I 提取 d 与 T₂；理论 OPO 220 fs/1.1–1.6 µm + fs OPO 1300–2000 nm 双激光链 + APD/lock-in。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| SBE 参数 | Δ=0.826 eV（PL 定半带隙）；C₃=2.267×10⁻¹⁵ V²m²W⁻¹；|χ|² 含 2Re(α)I+|α|²I² 修正 | §理论模型 |
+| 激光 | Yb FLINT 76 MHz/100 fs + APE OPO 1300–2000 nm；Chameleon+OPO 80 MHz/220 fs/1.1–1.6 µm | §光源与装置 |
+
+**适用边界**：页面提取限方法节（d/T₂ 数值在结果）；D₃h χ⁽²⁾ 张量限单层；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2504.06130）
+*方法卡回补 2026-09-28*

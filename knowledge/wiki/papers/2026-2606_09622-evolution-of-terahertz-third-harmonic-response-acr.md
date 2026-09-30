@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_09622-evolution-of-terahertz-third-harmonic-response-acr"
 type: "papers"
 created: "2026-08-29T16:50:52Z"
-updated: "2026-09-26T05:00:03Z"
+updated: "2026-09-28T04:59:54Z"
 tags: ["deepxiv-论文库", "深度解析", "THz HHG / correlated materials (rare-earth nickelates)"]
-related: ["Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram", "arpes", "pump-probe", "强场超快"]
+related: ["Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram", "arpes", "pump-probe", "强关联体系", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2606.09622-evolution-of-terahertz-third-harmonic-response-acr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:43Z"
 merged_from: ["wiki/papers/2606.09622.md"]
-
-
 ---
 
 • # 稀土镍酸盐相图中太赫兹三次谐波响应的演化
@@ -143,5 +139,28 @@ Gap: THz HHG studies so far concentrated on topological materials (graphene up t
 - [[Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram]]
 - [[arpes]]
 - [[pump-probe]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：稀土镍酸盐相图的 THz 三次谐波系统普查（THG/FH 归一 + 紧束缚泡利选择定则解析）
+
+**原理**：样品矩阵式相图映射：变 R 位离子（La/Pr/Nd/Sm）、外延应变（−2.61% 至 +3.38%）、厚度（10/30 nm）、各向异性应变（(110)/(111) 取向），以相变锐度（MIT 处电阻率跨越量级）为组织参数追踪 0.3 THz 窄带多周期驱动下的 0.9 THz 三次谐波；THG/FH 比值排除透射率温度依赖伪影；理论用紧束缚模型解析——金属相非相互作用（或重整化费米液体）框架 + 绝缘相键歧化（d⁸S=1/d⁸L²S=0 交替）与 ↑↑↓↓ AFM 序（波矢 (1/4,1/4,1/4)），给出泡利原理选择定则：全满/全空/半满全极化（FM）带无谐波、AFM 序允许跃迁发射谐波；强场判据为无量纲优值 qE·r_μν/ω（ω 在分母故 THz 频段低场强即达非线性区）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动与探测 | 窄带多周期 THz 脉冲中心 0.3 THz；测三次谐波 0.9 THz；同步电阻率标定相变；THG/FH 归一 | 研究方法·实验探测 |
+| 应变系列 | NdNiO₃ 衬底应变：YAlO₃(001) −2.61%、LaAlO₃(100) −0.45%、NdGaO₃(001) +1.37%、LSAT(100) +1.58%、DyScO₃(110) +3.38% | 主要发现与核心结论 |
+| 相变-THG 对应 | 锐 MIT 薄膜（PrNiO₃/NdGaO₃、NdNiO₃/LSAT）：T_MI 处 THG 局域极大、T_N 处局域极小（电阻率跨 2–3 个数量级才出现）；弱 MIT 薄膜峰/谷移向低温或消失（NdNiO₃/YAlO₃ 单调增强不受相变影响） | 主要发现与核心结论 |
+| AFM 相增强 | THG 振幅在 AFM 绝缘相随降温增强超一个数量级（与'隙增大压低非线性'直觉相反：自旋-电荷关联主导）；全绝缘样品（SmNiO₃、DyScO₃ +3.38%）无 THG 信号（需金属载流子） | 主要发现与核心结论 |
+| 厚度与各向异性 | 10 nm PrNiO₃/NdGaO₃ 的 T_MI 附近 THG/FH 变化最尖锐；(110)/(111) 薄膜沿压缩更强方向驱动 THG/FH 更高 | 主要发现与核心结论 |
+
+**适用边界**：仅测到三次谐波（5/7 阶及转换效率极限未探）；固定 0.3 THz 窄带驱动（频率/场强/脉宽依赖未系统化）；金属相理论为非相互作用近似（动态屏蔽/激子/电-声耦合未显式处理）；MIT 与磁转变同时发生使因果难剥离（需 Nd₀.₉₇Ce₀.₀₃NiO₃ 类电子掺杂样品分离自由度）；光掺杂增强 THG 停留在设想阶段。
+**代表作**：本页题录（arXiv 2606.09622，hermes 深度分析导入，镍酸盐相图 THz THG）。方法论要点：THG 为非线性汤姆森型自由载流子+关联非线性（非带间隧穿-复合 HHG），解读固体 HHG 数据时须区分。
+*方法卡回补 2026-09-28*

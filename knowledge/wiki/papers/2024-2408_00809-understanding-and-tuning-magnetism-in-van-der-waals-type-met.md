@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2408_00809-understanding-and-tuning-magnetism-in-van-der-waals-type-met"
 type: "papers"
 created: "2026-08-29T02:23:59Z"
-updated: "2026-09-26T04:58:16Z"
+updated: "2026-09-28T04:58:25Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2024-2408.00809-understanding-and-tuning-magnetism-in-van-der-waals-type-met.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Understanding and Tuning Magnetism in van der Waals-type Metal Thiophosphates
@@ -85,9 +81,28 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MPX₃ 家族磁性的实验-理论综合评述（CVT/助熔剂生长 + 各向异性海森堡模型框架）
+
+**原理**：综述 MPX₃ 单晶生长两类方法：CVT（I₂/TeCl₄/SeCl₄ 输运剂或无输运剂真空安瓿 10–15 cm）与反应助熔剂法（P₂S₅ 熔点 ~285 °C 或 P₂Se₅ ~214 °C，乙醇/水或蒸馏去助熔剂）；结构表征定单斜（C2/m，少数 P2₁/c 或 P1̅）、三方（R3̅）、三相对称性；磁性表征含直流（ZFC/FC）与交流磁化率、中子散射；理论框架为最近邻 J₁+次近邻 J₂+第三近邻 J₃+单离子各向异性 A 的各向异性海森堡模型，结合晶体场/SOC/Goodenough-Kanamori 规则解释超交换与磁控手段。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 助熔剂熔点 | P₂S₅ ≈285 °C；P₂Se₅ ≈214 °C | §生长方法 |
+| 安瓿规格 | 无输运剂 CVT 用长 10–15 cm 抽真空石英安瓿 | §生长方法 |
+
+**适用边界**：综述性页面（文献数据汇编，无统一新实验参数）；磁交换参数依赖具体化合物（逐体系取值见原文表）。
+**代表作**：本文（arXiv:2408.00809）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

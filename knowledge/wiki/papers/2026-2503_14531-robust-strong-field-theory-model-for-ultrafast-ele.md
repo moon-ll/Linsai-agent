@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2503_14531-robust-strong-field-theory-model-for-ultrafast-ele"
 type: "papers"
 created: "2026-08-29T16:39:13Z"
-updated: "2026-09-27T04:58:35Z"
+updated: "2026-09-28T04:59:23Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["2408.03105", "2507.02673", "Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions", "三步模型", "波形控制"]
+related: ["2408.03105", "2507.02673", "Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions", "三步模型", "光波电子学", "波形控制", "莫尔超晶格", "量子度规", "隧穿时间"]
 source_raw: "2026-2503.14531-robust-strong-field-theory-model-for-ultrafast-ele.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:48Z"
 merged_from: ["wiki/papers/2503.14531.md"]
-
-
 ---
 
 • # Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions
@@ -130,5 +126,25 @@ Gap: MIM (金属-绝缘体-金属) 隧穿纳米结在超快科学聚光灯下—
 - [[2507.02673]]
 - [[Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions]]
 - [[三步模型]]
+- [[光波电子学]]
 - [[波形控制]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[隧穿时间]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超快隧穿的稳健强场理论模型（Van Vleck 传播子 + Yalunin 边界修正 + 鞍点方程 + 新无量纲参数 ζ）
+
+**原理**：1D MIM 纳米结（W_t/W_s 功函数+接触电势差 φ+Simmons 像势）：Crank-Nicolson TDSE 为基准 → 流守恒+Bardeen 含时矩阵元+Dyson 二阶展开 → 强场修正：Van Vleck 传播子替代 Volkov（仅 0≤x≤d 直接轨迹，自然纳入像势相位+排除深入无场区非物理轨迹）+ Yalunin 边界修正（时间平均反射项消除零能发散）→ 鞍点法得含像势三步模型鞍点方程 + 新无量纲参数 ζ 分类光发射机制。参数示例：d=1 nm、W_t=W_s=5 eV、830 nm/6 fs、F=25 V/nm。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 参数示例 | d=1 nm；W_t=W_s=5 eV；830 nm/6 fs FWHM；F=25 V/nm | §模拟参数示例 |
+
+**适用边界**：页面提取限方法框架（ζ 分类结果在正文）；1D 模型；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2503.14531）
+*方法卡回补 2026-09-28*

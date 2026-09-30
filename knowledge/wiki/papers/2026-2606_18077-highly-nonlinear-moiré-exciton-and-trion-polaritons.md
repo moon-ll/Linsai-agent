@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_18077-highly-nonlinear-moiré-exciton-and-trion-polaritons"
 type: "papers"
 created: "2026-08-29T07:56:37Z"
-updated: "2026-09-26T05:00:06Z"
+updated: "2026-09-28T04:59:56Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "阿秒条纹相机"]
+related: ["general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "阿秒条纹相机"]
 source_raw: "2026-2606.18077-highly-nonlinear-moiré-exciton-and-trion-polaritons.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Highly nonlinear Moiré exciton and trion polaritons
@@ -119,5 +115,28 @@ digest_level: "fulltext"
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：n 掺杂 MoSe₂/WS₂ 莫尔微腔中激子-trion 极化子强耦合表征（三共振耦合振子拟合 + Lindhard 屏蔽唯象模型）
+
+**原理**：机械剥离 n 掺杂 MoSe₂/WS₂（~10¹⁸ cm⁻³）+ hBN 封装入 SiN-DBR/Ag 微腔，58.35° 扭转；低温共聚焦反射/PL 谱用三共振耦合振子模型（两激子 X1/X2 + trion X₂⁻ 与腔模）拟合 Rabi 分裂与线宽，判定强耦合（Ω > (γ_X+γ_c)/4）；非单调密度依赖用速率方程 + Lindhard 屏蔽唯象模型解释——掺杂电子因 trion 形成而耗尽、屏蔽密度变化（a_B ∝ 1+βn_s，Ω_X ∝ 1/[(1+n_X/n_S)(1+β_X n_s)²]）结合激子库仑阻塞；实空间 spatio-spectrum 成像测极化子传播与名义扩散长度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品与结构 | n 掺杂 ~10¹⁸ cm⁻³；扭转角 58.35°±2.14°；底部 SiN 终止 DBR（10.5 对 SiN/SiO₂）+ 顶部 ~55 nm Ag 镜；5 K 低温恒温器 | 研究方法·样品体系 / 光学测量 |
+| 强耦合拟合 | 极化子密度 ~77 µm⁻²：E_X2=1.649 eV、E_X₂⁻=1.615 eV、E_X1=1.592 eV、E_c=1.570 eV；Ω_X2=32.42±0.25 meV、Ω_X₂⁻=3.27±0.25 meV、Ω_X1=7.46±0.20 meV；γ_X₂⁻=4.92±0.30 meV、γ_c=4.591±0.48 meV | 主要发现与核心结论 |
+| 非线性系数 | k∥=0 处 g(n) = 53.73±9.40 µeV·µm²（平均密度 18.49 µm⁻²）——约为未掺杂莫尔激子极化子（~6）的 7 倍、高于单层 trion-polariton（~30） | 主要发现与核心结论 |
+| 非单调响应 | 下极化子支能量先红移至 ~100 µm⁻² 附近极小再蓝移（总变化 ~3.3 meV）；三物种耦合强度均随密度先增后降 | 主要发现与核心结论 |
+| 屏蔽模型参数 | β_X1=(2.50±0.44)×10⁻¹² cm⁻²、β_X2=(0.46±0.10)×10⁻¹² cm⁻²、β_X₂⁻=(4.18±1.05)×10⁻¹² cm⁻²（trion 最大）；激子饱和密度 n_S=(3.81±1.45)×10¹² cm⁻² | 主要发现与核心结论 |
+| 输运与温度 | 低密度（~8 µm⁻²）实空间成像：trion-polariton 名义扩散长度接近 102 µm（未耦合局域 trion 不可能）；trion 极化子支 30 K 以上消失；激发 725 nm（1.71 eV，近共振泵浦，1 ps、80 MHz） | 主要发现与核心结论 / 研究方法 |
+
+**适用边界**：仅稳态/准稳态谱学（1 ps 脉冲、80 MHz）——无飞秒时间分辨（trion 形成/屏蔽弛豫/相干寿命未测）；102 µm 为特定拟合模型的'名义'值（弹道/扩散/漂移贡献未区分，受光斑尺寸与声子散射影响）；临界密度处的二阶非线性发散预言未系统验证（样品掺杂不均使临界密度位置漂移）；相位匹配、损伤阈值、偏振选择定则等强场应用参数完全未探。
+**代表作**：本页题录（arXiv 2606.18077，hermes 深度分析导入，莫尔激子-trion 极化子强非线性）。上游：Ray 等无电子捕获效应（ref 25）、Zhang 等未掺杂莫尔激子极化子 g~6 µeV·µm²（ref 28）。强场接口：电学可调大非线性 + 长程传播 → 强场泵浦/HHG 探测莫尔关联态的具体材料平台与量化指标。
+*方法卡回补 2026-09-28*

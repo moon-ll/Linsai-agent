@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260913354-momentum-microscopy-of-ultrafast-electron-emi"
 type: "papers"
 created: "2026-09-26T10:52:20Z"
-updated: "2026-09-26T10:57:19Z"
+updated: "2026-09-28T05:00:19Z"
 tags: []
-related: ["强场超快"]
+related: ["光波电子学", "强场超快"]
 source_raw: "2026-260913354-momentum-microscopy-of-ultrafast-electron-emi.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -70,5 +68,23 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[光波电子学]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：PEEM + 动量显微联合成像（k-PEEM）分辨纳米天线强场电子轨迹
+
+**原理**：首次在同一仪器内联合实空间分辨（PEEM）与动量空间分辨（动量显微），对少周期强场驱动下的纳米天线电子发射做实空间×动量空间联合成像；按'轨迹类别→动量指纹'区分两类近场电子轨迹——quiver 轨迹给出定向、角分布聚焦的发射，subcycle 轨迹给出更宽的横向动量分布。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | 双孔（double-hole）纳米天线，尖端半径 <10 nm | 核心要点 |
+| 驱动 | 少周期（few-cycle）强场激光脉冲 | 核心要点 |
+
+**适用边界**：摘要级材料，无两类轨迹的能量分辨定量差异（截止能量/产额比例）；k-PEEM 的时间分辨模式（稳态还是泵浦-探测）摘要未说明；轨迹权重随场强、CEP、几何的变化未给出。
+**代表作**：双孔纳米天线 k-PEEM（本文，摘要级）。
+*方法卡回补 2026-09-28*

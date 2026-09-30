@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2404_14553-effect-of-biquadratic-magnetic-exchange-interaction-in-the-2"
 type: "papers"
 created: "2026-09-26T12:05:18Z"
-updated: "2026-09-27T12:03:52Z"
+updated: "2026-09-29T18:57:23Z"
 tags: []
-related: ["Co", "Effect of biquadratic magnetic exchange interaction in the 2D antiferromagnets MPS3 (M=Mn", "Fe", "MnPS3", "Ni)", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["Co", "Effect of biquadratic magnetic exchange interaction in the 2D antiferromagnets MPS3 (M=Mn", "Fe", "MnPS3", "Ni)", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2404.14553-effect-of-biquadratic-magnetic-exchange-interaction-in-the-2.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:44Z"
 merged_from: ["wiki/papers/2404.14553.md"]
-
-
 ---
 
 • # Effect of biquadratic magnetic exchange interaction in the 2D antiferromagnets MPS3 (M=Mn, Fe, Co, Ni)
@@ -251,6 +247,25 @@ H = H_Heis + (B/2) Σ_n.n (S_i·S_j)² + (D/2) Σ_n.n D̂_ij·(S_i×S_j) + Δ Σ
 - **轨道矩与自旋-轨道耦合强度**：决定非相对论自旋分裂（NRSS）和 altermagnetic 类型的可探测性
 - **双二次相互作用的 30% 修正**：提示在反铁磁体强场模拟中，单纯双线性海森堡模型可能严重低估临界温度和序参量
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MPS₃ 家族磁交换的多代码 DFT+U + 自旋哈密顿量 + 蒙特卡洛/磁振子链（双二次项效应）
+
+**原理**：菱形势 primitive cell（2 M 离子，10 原子；FePS₃ 因近邻 M-M 距离差 >0.05 Å 需区分 J1a 短键/J1b 长键）+ 2×2 超胞拟合 J；双代码：QE（平面波 50/550 Ry）+ 全电子 FLEUR（非共线+SOC，kmax=3.8 a.u.⁻¹，含 TM 3s/3p 半芯态）；U 由对照实验带隙确定（Mn 3.0/Fe 2.22/Co 3.0/Ni 5.7 eV，DFPT U 无法复现带隙故弃用）；自旋哈密顿量含 Heisenberg + 双二次 (B/2)Σ(S_i·S_j)² + DMI（方向由 Moriya 规则）+ 单离子各向异性；副本交换蒙特卡洛（ESpinS，30×30 胞 3600 自旋，每温度 2×10⁵ 步）算磁相变；Holstein-Primakoff 线性化磁振子谱（双二次项近似为 NN Heisenberg + 单离子各向异性重整化）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | QE 截断 50 Ry（波函数）/550 Ry（电荷密度）；FLEUR kmax=3.8 a.u.⁻¹；MT 半径 Mn 2.9/Fe 2.8/Co 2.7/Ni 2.6、P 1.90/S 1.49 a.u. | §计算框架 |
+| U_eff (eV) | MnPS₃ 3.0、FePS₃ 2.22、CoPS₃ 3.0、NiPS₃ 5.7（对照实验带隙确定） | §U 值选取 |
+| 蒙特卡洛 | ESpinS 副本交换；30×30 模拟胞（3600 自旋）；每温度 2×10⁵ 步、每 10 步取样 | §蒙特卡洛 |
+
+**适用边界**：双二次项的磁振子重整化处理为近似（未精确对角化自旋哈密顿量）；U 经验定标（DFPT 失效）；经典蒙特卡洛忽略量子涨落（低温序参量定量受限）。
+**代表作**：本文（arXiv:2404.14553）；工具链：QE + FLEUR + ESpinS + VESTA
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -262,4 +277,5 @@ H = H_Heis + (B/2) Σ_n.n (S_i·S_j)² + (D/2) Σ_n.n D̂_ij·(S_i×S_j) + Δ Σ
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

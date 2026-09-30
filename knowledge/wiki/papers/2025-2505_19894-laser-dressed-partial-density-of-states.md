@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_19894-laser-dressed-partial-density-of-states"
 type: "papers"
 created: "2026-09-26T22:06:00Z"
-updated: "2026-09-27T04:58:19Z"
+updated: "2026-09-28T04:58:49Z"
 tags: []
-related: ["2505.19894", "arpes", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["2505.19894", "arpes", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2505.19894-laser-dressed-partial-density-of-states.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Laser-dressed partial density of states：激光修饰部分态密度（PDOS）方法
@@ -113,6 +109,26 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：激光修饰部分态密度（laser-dressed PDOS）：Floquet-Bloch 态的位点/轨道分辨含时谱分解
+
+**原理**：Floquet-Bloch 形式体系下把 Floquet-Bloch 态替换为其 muffin-tin 局域部分（(L)APW+lo 基组 Kohn-Sham 轨道在原子 MT 球内的实球谐展开成分），代入激光修饰 DOS 谱函数定义得位点/轨道分辨含时 PDOS；线性偏振驱动下时间反演对称性限定展开式只含奇数阶 sin(µΩt) 与偶数阶 cos(µΩt)：零阶=时间平均 PDOS，µ≥1 项=时间依赖部分，谱位置在主峰与 sideband 的中点；时间依赖部分源于 Floquet 副本间占据概率干涉项。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算代码 | Exciting Code，(L)APW+lo 方法 | §4.1 |
+| 泛函/修正 | GGA-PBE；scissors 修正 DFT 带隙 0.77 eV → 实验值约 3.4 eV（GW 导带 DOS 仅差能量平移佐证） | §4.1 |
+| 展宽 | Gaussian broadening 0.27 eV | §4.1 |
+| 演示体系 | 纤锌矿 ZnO；驱动 1.55 eV / 5×10¹² W/cm²，偏振沿 z 轴 | §2.2 |
+
+**适用边界**：scissors 修正为刚性平移近似；MT 球内局域成分限定 PDOS 分辨；演示体系限 ZnO 与低于带隙驱动 regime。
+**代表作**：本文（arXiv:2505.19894）；计算平台：Exciting Code
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -120,5 +136,6 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

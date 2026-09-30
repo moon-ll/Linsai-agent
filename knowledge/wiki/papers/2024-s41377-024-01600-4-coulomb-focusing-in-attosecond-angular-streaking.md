@@ -1,18 +1,17 @@
 ---
-
-
 title: "2024-s41377-024-01600-4-coulomb-focusing-in-attosecond-angular-streaking"
 type: "papers"
 created: "2026-09-26T14:40:20Z"
-growth_stage: "seedling"
+updated: "2026-09-28T04:58:35Z"
+tags: []
+related: ["隧穿时间"]
 source_raw: "2024-s41377-024-01600-4-coulomb-focusing-in-attosecond-angular-streaking.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
 aliases: ["s41377-024-01600"]
 digest_level: "abstract"
-related: []
-
-
 ---
 
 • ---
@@ -61,5 +60,5 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[隧穿时间]]
 <!-- /linsai-wikilinks -->

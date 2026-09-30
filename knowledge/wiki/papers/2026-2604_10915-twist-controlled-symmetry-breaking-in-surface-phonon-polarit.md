@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_10915-twist-controlled-symmetry-breaking-in-surface-phonon-polarit"
 type: "papers"
 created: "2026-08-29T09:41:17Z"
-updated: "2026-09-26T04:59:48Z"
+updated: "2026-09-28T04:59:40Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2604.10915-twist-controlled-symmetry-breaking-in-surface-phonon-polarit.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Twist-Controlled Symmetry Breaking in Surface Phonon Polariton Moiré Metasurfaces
@@ -118,4 +114,21 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭角控制表面声子极化激元对称性破缺（SiC + 金栅对 + a-Si 覆盖层 + FTIR 显微）
+
+**原理**：SiC 极性介电质上金栅对超表面（相同栅距 2–9 µm/固定线宽 2 µm/相对转角 α=0°–90°）+ a-Si 覆盖层支持类 SPhP 波导模式；偏振分辨 FTIR 显微——扭角控制对称性破缺。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构 | SiC 基底；金栅 pitch 2–9 µm/线宽 2 µm；α=0°–90°；a-Si 覆盖层 | §样品设计 |
+
+**适用边界**：页面提取限方法框架（对称破缺结果在正文）。
+**代表作**：本文（arXiv:2604.10915）
+*方法卡回补 2026-09-28*

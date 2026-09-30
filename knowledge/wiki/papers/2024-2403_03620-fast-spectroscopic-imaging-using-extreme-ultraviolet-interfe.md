@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2403_03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe"
 type: "papers"
 created: "2026-08-29T08:23:30Z"
-updated: "2026-09-26T04:58:09Z"
+updated: "2026-09-28T04:58:17Z"
 tags: []
-related: ["2403.03620", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["2403.03620", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "相位匹配", "量子度规", "高次谐波产生"]
 source_raw: "2024-2403.03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:59Z"
 merged_from: ["wiki/papers/2403.03620.md"]
-
-
 ---
 
 # Fast spectroscopic imaging using extreme ultraviolet interferometry
@@ -149,12 +145,33 @@ $$M(x', \tau) = \sum_{i=1}^{N_\lambda} (p_i \ast r_i^*) e^{-i2\pi c\tau/\lambda_
 
 **来源**: Strauch et al., *Fast spectroscopic imaging using extreme ultraviolet interferometry*, arXiv:2403.03620 (2024), University of Göttingen & ARCNL
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双相位锁定 HHG 源 EUV 傅里叶变换全息成像光谱（FTSH：多波长全息 + RegPy 逆问题重建）
+
+**原理**：1030 nm Pharos（1 kHz/35 fs）级联非线性压缩（800 mbar Ar）后进入双折射共路径干涉仪分束成两束相位锁定脉冲（楔形镜控制延迟），分别聚焦 Kr 气室产生相位锁定 HHG（200 nm Al 滤基频，光谱 80–29 nm 即 H13–H33 共 11 谐波）；宽带曲面多层镜（f=25 cm）成像两束至 FTH 样品（金涂 SiN 膜 FIB 铣削，样品宽 30 µm+12 µm 参考孔）；远场记录多波长全息图 M(x′,τ)，RegPy（Newton 共轭梯度）解逆问题，Morozov 偏差原则 11 次迭代防过拟合；两种欠采样策略：Nτ=Nλ=11（步长 190 as 覆盖半光学周期）或 Nτ=6 + FTH 结构先验掩模约束每像素谐波数。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动/HHG | 1030 nm/35 fs/1 kHz + 非线性压缩；Kr 气室 HHG；光谱 80–29 nm（H13–33，11 谐波）；200 nm Al 滤波 | §光源与干涉仪 |
+| 成像 | 多层镜 f=25 cm（距 HHG 94 cm）；焦面束间距 ~70 µm、束径 ~25 µm；EUV 相机像素 13.5 µm（样品后 10 cm） | §成像系统 |
+| 采样策略 | Nτ=Nλ=11（190 as 步长）或 Nτ=6 + 结构先验掩模（样品 30 µm/参考间距 100 µm） | §关键设计 |
+
+**适用边界**：FTH 样品结构先验（掩模）依赖样品几何已知；多层镜带宽限定谐波组合；延迟步长 190 as 限制更慢动力学的采样密度。
+**代表作**：本文（arXiv:2403.03620）；重建工具：RegPy（Newton 共轭梯度）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2403.03620]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[电荷密度波]]
 - [[相位匹配]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

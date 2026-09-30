@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2203_10253-high-harmonic-spectroscopy-of-two-dimensional-materials"
 type: "papers"
 created: "2026-08-29T14:51:46Z"
-updated: "2026-09-26T04:58:00Z"
+updated: "2026-09-28T04:58:10Z"
 tags: []
-related: ["Corkum", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "三步模型", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2203.10253-high-harmonic-spectroscopy-of-two-dimensional-materials.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # High-harmonic Spectroscopy of Two-dimensional Materials（Mrudul M S, PhD Thesis, IIT Bombay 2021）
@@ -139,14 +135,6 @@ HHG 现象最早由 Ferray 等人在 1988 年于惰性气体中观察到，产�
 
 - 蒸馏自全文（deep-read）：Mrudul M S, "High-harmonic spectroscopy of two-dimensional materials", PhD Thesis, IIT Bombay, 2021, arXiv:2203.10253v1
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[三步模型]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -178,3 +166,14 @@ HHG 现象最早由 Ferray 等人在 1988 年于惰性气体中观察到，产�
 **适用边界**：结论基于理论计算（强度 ≤ 1×10¹¹ W/cm²），低于真正非微扰 regime（> 10¹² W/cm² 时多光子与能带重整化效应会显著改变谱形），尚缺单层石墨烯与 h-BN 缺陷样品的中红外实验验证。
 **代表作**：Mrudul M S, 2021（IIT Bombay 博士论文, arXiv:2203.10253）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[三步模型]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

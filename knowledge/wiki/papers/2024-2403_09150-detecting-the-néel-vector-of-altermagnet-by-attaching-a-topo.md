@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2403_09150-detecting-the-néel-vector-of-altermagnet-by-attaching-a-topo"
 type: "papers"
 created: "2026-09-26T23:21:19Z"
-updated: "2026-09-27T04:58:04Z"
+updated: "2026-09-28T18:53:49Z"
 tags: []
-related: ["Detecting the Néel vector of altermagnet by attaching a topological insulator and crystalline valley-edge insulator", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["2403.09150", "Detecting the Néel vector of altermagnet by attaching a topological insulator and crystalline valley-edge insulator", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格"]
 source_raw: "2024-2403.09150-detecting-the-néel-vector-of-altermagnet-by-attaching-a-topo.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1126/sciadv.adn047"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:44Z"
 merged_from: ["wiki/papers/2403.09150.md"]
-
-
-
 ---
 
 • # Detecting the Néel vector of altermagnet by attaching a topological insulator and crystalline valley-edge insulator（Ezawa 2024）
@@ -136,9 +130,28 @@ Néel 矢量沿 x/y 时，体系经历从一阶拓扑绝缘体到平庸绝缘体
 ### 潜在研究方向（Future Directions）
 理论层面模型为理想化的双层堆叠，需扩展到三维材料、有限温度与无序效应。实验层面需要寻找合适的 BHZ 类材料（如 HgTe/CdTe 量子阱）与 d-wave 交变磁（如 MnTe、CrSb）的晶格匹配异质结。"谷保护边缘态"的鲁棒性需进一步与非弹性散射、磁性掺杂竞争机制量化。此外，将该思路推广到 g-wave、i-wave 交变磁以及高阶拓扑绝缘体的联合探测值得探索。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁/BHZ 双层紧束缚模型的 Néel 矢拓扑读出方案（体能隙解析 + ribbon 谱 + Landauer + Kubo 四层次）
+
+**原理**：BHZ 拓扑绝缘体耦合 d 波交变磁项 H_Alter=J(cosk_x−cosk_y)(s·σ)⊗τ_x，Néel 矢 Js=J(sinθcosϕ,sinθsinϕ,cosθ) 作外部拓扑相旋钮；四层次建立'Néel 矢方向→拓扑相→可观测信号'链条：① 体能隙解析条件定拓扑相边界（J_cr）；② ribbon 几何能谱显示边缘态随 θ/ϕ 演化；③ Landauer 电导量化输运签名；④ Kubo 光吸收给光学读出通道。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | m=t（质量项）；λ=0.5t（SOC）；BHZ 拓扑条件 |m/2t|<1 | §参数表 |
+| ribbon 算例 | J=0.2t（<J_cr）、J=0.5t（=J_cr）、J=0.7t（>J_cr）；m/t=1、λ/t=0.5；倾斜角 ϕ=π/8、π/4 | 图3 图注 |
+
+**适用边界**：紧束缚模型参数为抽象单位（真实材料映射待定）；双层设定限特定堆叠几何；输运/吸收计算为零温线性响应。
+**代表作**：本文（arXiv:2403.09150）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2403.09150]]
 - [[Detecting the Néel vector of altermagnet by attaching a topological insulator and crystalline valley-edge insulator]]
 - [[MnPS3]]
 - [[arpes]]
@@ -146,4 +159,6 @@ Néel 矢量沿 x/y 时，体系经历从一阶拓扑绝缘体到平庸绝缘体
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

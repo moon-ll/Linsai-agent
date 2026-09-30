@@ -79,3 +79,13 @@ digest_level: "abstract"
 - [[强场超快]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：PINN 混合 Kolmogorov-Arnold 表示（Scientific Reports，摘要级）
+
+**原理**：物理信息神经网络混合 Kolmogorov-Arnold 网络（PINN + hybrid KAN）表示——题录页未含研究方法节。
+
+**适用边界**：页面为摘要级题录（81 行，无研究方法节）；不虚构参数，待精读后升级。
+**代表作**：本文（Scientific Reports，DOI 10.1038/s41598-025-92900-1）
+*方法卡回补 2026-09-28*

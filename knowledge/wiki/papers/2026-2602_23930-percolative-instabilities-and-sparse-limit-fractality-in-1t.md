@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2602_23930-percolative-instabilities-and-sparse-limit-fractality-in-1t"
 type: "papers"
 created: "2026-09-26T14:14:06Z"
-updated: "2026-09-27T04:58:38Z"
+updated: "2026-09-28T04:59:32Z"
 tags: []
-related: ["Percolative Instabilities and Sparse-Limit Fractality in 1T-TaS2", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快"]
+related: ["Percolative Instabilities and Sparse-Limit Fractality in 1T-TaS2", "general-moire-strong-field-probe-20260726", "pump-probe", "强关联体系", "强场超快"]
 source_raw: "2026-2602.23930-percolative-instabilities-and-sparse-limit-fractality-in-1t.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:55Z"
 merged_from: ["wiki/papers/2602.23930.md"]
-
-
 ---
 
 • # Percolative Instabilities and Sparse-Limit Fractality in 1T-TaS2
@@ -149,5 +145,23 @@ merged_from: ["wiki/papers/2602.23930.md"]
 - [[Percolative Instabilities and Sparse-Limit Fractality in 1T-TaS2]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
+- [[强关联体系]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：1T-TaS₂ 渗流不稳定与稀疏极限分形性（30 薄片器件 + 唯象自由能 + TDGL/KPZ + 渗流标度 + 热学排除）
+
+**原理**：30 个薄片器件（剥离+体相）：直流/脉冲输运 + 二阶谐波 + XPS（Ta 4f 劈裂验电荷歧化）+ ELF 计算 + AFM 测厚；唯象自由能 F[φ]=φ²(1−φ)²+aIφ−bI²φ²（金属体积分数序参量，阈值 I_th∝a/b）；动力学 TDGL+KPZ 非线性项（长波极限退化为 ν∇²φ=−2mΓφ，解 e^(−x/d)，d=√(2mΓ/ν) 为通道特征长度）；分形/渗流分析 σ∝(I−I_th)^β 标度渗流 + NDR 面积标度 A_NDR∼|I−I_th|^(2/D_f) + 格点渗流模拟（n×n，p_c=0.59）；热学估计 P=γΩ(T_e⁶−T_ph⁶) 排除整体加热。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 统计 | 30 个薄片器件；剥离+体相 | §样品与测量 |
+| 热学估计 | Ω=40 µm×10 nm×40 µm；T_e 仅 ~30 K（排除整体加热） | §热学估计 |
+
+**适用边界**：唯象自由能模型为参数化描述（微观机制简化）；TDGL/KPZ 长波极限；页面提取限方法框架（分形维数/渗流指数在结果）。
+**代表作**：本文（arXiv:2602.23930）
+*方法卡回补 2026-09-28*

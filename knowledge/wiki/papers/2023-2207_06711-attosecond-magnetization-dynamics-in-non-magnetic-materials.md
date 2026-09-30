@@ -1,23 +1,19 @@
 ---
-
-
 title: "2023-2207_06711-attosecond-magnetization-dynamics-in-non-magnetic-materials"
 type: "papers"
 created: "2026-08-29T03:55:42Z"
-updated: "2026-09-26T04:58:02Z"
+updated: "2026-09-28T04:58:12Z"
 tags: []
-related: ["2207.06711", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["2207.06711", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2023-2207.06711-attosecond-magnetization-dynamics-in-non-magnetic-materials.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:52Z"
 merged_from: ["wiki/papers/2207.06711.md"]
-
-
 ---
 
 # 强场驱动非磁材料中的亚飞秒磁化动力学
@@ -293,17 +289,6 @@ $$\mathbf{A}(t) = f(t)cE_0/\omega \sin(\omega t)\hat{\mathbf{e}}$$
 
 从实验角度看，验证这些理论预测需要**亚飞秒时间分辨的泵浦-探测技术**，目前文中所设计的XUV探针方案在技术上是可行的，但高精度测量仍具挑战。此外，本文计算基于不含电子-电子关联修正的局域自旋密度近似（LSDA），虽然独立粒子近似（IPA）与完整TDSDFT计算结果高度一致（表明电子关联对这一效应不起主要驱动作用），但对于强关联材料（如Mott绝缘体）中的类似效应仍有待探索。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2207.06711]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -324,3 +309,17 @@ $$\mathbf{A}(t) = f(t)cE_0/\omega \sin(\omega t)\hat{\mathbf{e}}$$
 **适用边界**：纯理论预测（实验验证缺失）；LSDA 低估电子关联（强关联 Mott 体系未探）；无声子耦合（>10 fs 声子开始重要）与退相干/弛豫通道缺失——磁态'寿命'数十 fs 为下限估计；仅三种材料体系；SOC 介导轨道→自旋转化的细节与多光子/带内加速竞争未解；少周期脉冲线偏净磁化、双色场相位控制、HHG 磁化耦合探测均为建议；温度效应未含。
 **代表作**：Neufeld, Tancogne-Dejean, De Giovannini, Hübener, Rubio, npj Comput. Mater. (2023), arXiv:2207.06711；关联课题 general-moire-strong-field-probe-20260726
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2207.06711]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

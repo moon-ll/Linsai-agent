@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2504_18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte"
 type: "papers"
 created: "2026-09-26T21:35:38Z"
-updated: "2026-09-27T04:58:18Z"
+updated: "2026-09-28T04:58:47Z"
 tags: []
-related: ["MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体"]
+related: ["MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "莫尔超晶格"]
 source_raw: "2025-2504.18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Valley Polarization and Anomalous Valley Hall Effect in Altermagnet Ti2Se2S with Multipiezo Properties
@@ -119,6 +115,25 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体谷极化与反常谷霍尔效应的第一性原理预测（DFT+U + AIMD/声子 + MAE + 应变 + 载流子掺杂压磁）
+
+**原理**：VASP GGA-PBE + U（Ti 3d）预测交变磁单层谷劈裂与反常谷霍尔效应；稳定性双验证：300 K/5 ps AIMD + 3×3×1 声子谱（无虚频）；磁性分析：AFM/FM 能量对比定基态，MAE=E_[100]−E_[001] 用 MAE=K₁cos²θ+K₂cos⁴θ 拟合（K₁<0 面外易磁化）；沿 a 轴 ±5% 单轴应变扫描谷劈裂 ∆C(V)=E_Xc−E_Yc；载流子掺杂移动费米能级越过单一谷诱导净磁矩 M=∫[ρ↑−ρ↓]dE（压磁效应）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP；GGA-PBE；k 网格 21×21×1 Γ 中心；截断 500 eV；收敛 10⁻⁶ eV / 0.01 eV/Å；真空 20 Å | §计算框架 |
+| 关联修正 | GGA+U，U = 3.0–4.0 eV（Ti 3d） | §计算框架 |
+| 应变方案 | 沿 a 单轴 −5% ~ +5%（压缩为负） | §应变 |
+
+**适用边界**：U 区间取值未经线性响应标定；AIMD 5 ps 限短时热力学稳定性；单层 free-standing 设定。
+**代表作**：本文（arXiv:2504.18308）；工具链：VASP
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -127,4 +142,5 @@ digest_level: "fulltext"
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

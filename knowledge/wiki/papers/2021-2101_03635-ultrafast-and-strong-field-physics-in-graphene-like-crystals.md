@@ -1,21 +1,17 @@
 ---
-
-
 title: "2021-2101_03635-ultrafast-and-strong-field-physics-in-graphene-like-crystals"
 type: "papers"
 created: "2026-08-29T07:17:40Z"
-updated: "2026-09-26T04:57:59Z"
+updated: "2026-09-28T04:58:09Z"
 tags: []
-related: ["Berry曲率", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2101.03635-ultrafast-and-strong-field-physics-in-graphene-like-crystals.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 石墨烯类晶体中超快强场物理：Bloch能带拓扑与高次谐波产生
@@ -104,17 +100,6 @@ $$H_0 = \begin{pmatrix} E_B & g(\mathbf{q}) \\ g^*(\mathbf{q}) & E_N \end{pmatri
 - 蒸馏自全文（deep-read），arXiv:2101.03635，2021年1月10日
 - 作者：Hamed Koochaki Kelardeh，Max Planck Institute für Physik komplexer Systems
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -136,3 +121,16 @@ $$H_0 = \begin{pmatrix} E_B & g(\mathbf{q}) \\ g^*(\mathbf{q}) & E_N \end{pmatri
 **适用边界**：两带模型（多带拓扑结构需扩展）；hBN 原型外推到其它材料为数学普适性论证（带隙移 Berry 相位）而非定量计算；相互作用/激子未含；谷极化与偶次谐波均为理论预言（实验验证列为方向）；退相干用单一弛豫率近似；Floquet 工程与莫尔扩展为展望；CWRF 的定量参数区间未系统给出。
 **代表作**：Koochaki Kelardeh（MPI-PKS）arXiv:2101.03635；Xiao-Chang-Niu RMP 2010（拓扑能带理论脉络）；关联 Berry 曲率/交变磁 HHG 方向
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2014-1401_2878-time-delays-for-attosecond-streaking-in-photoionization-of-n"
 type: "papers"
 created: "2026-08-29T15:48:21Z"
-updated: "2026-09-26T04:57:54Z"
+updated: "2026-09-29T18:57:22Z"
 tags: []
-related: ["RABBITT", "强场超快"]
+related: ["1401.2878", "RABBITT", "强场超快"]
 source_raw: "2014-1401.2878-time-delays-for-attosecond-streaking-in-photoionization-of-n.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Time delays for attosecond streaking in photoionization of neon
@@ -175,12 +171,6 @@ $$t_{\text{EWS}} = \frac{\partial}{\partial E}[\sigma_\ell(E) + \delta_\ell(E)] 
 - 蒸馏自全文（deep-read）
 - Feist J, Zatsarinny O, Nagele S, Pazourek R, Burgdörfer J, Guan X, Bartschat K, Schneider B I. "Time delays for attosecond streaking in photoionization of neon." *Physical Review A*. 2014;89:033427. arXiv:1401.2878
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -201,3 +191,11 @@ $$t_{\text{EWS}} = \frac{\partial}{\partial E}[\sigma_\ell(E) + \delta_\ell(E)] 
 **适用边界**：仅限 Ne 双电子简化（更复杂原子全关联+IR dressing 同时处理不可行）；仅单电离（双电离/多电子激发未含）；出射向盒子 960 a.u.（更长延迟边界效应待验）；IR 限 10¹⁰–10¹² W/cm²（高强度多光子干扰）；shake-up 偏差来源未定论（理论-实验 ~10 as 差距仍未解决）。
 **代表作**：arXiv:1401.2878；Schultze et al. Science 328, 1658 (2010)（争议实验）；Nagele et al.（可加性定理）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1401.2878]]
+- [[RABBITT]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

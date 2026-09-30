@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2503_05073-high-harmonic-generation-from-a-noble-metal"
 type: "papers"
 created: "2026-08-29T09:01:23Z"
-updated: "2026-09-26T04:58:37Z"
+updated: "2026-09-28T04:58:42Z"
 tags: []
-related: ["2503.05073", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2503.05073", "Corkum", "Wannier函数", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.05073-high-harmonic-generation-from-a-noble-metal.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:29Z"
 merged_from: ["wiki/papers/2503.05073.md"]
-
-
 ---
 
 # High Harmonic Generation from a Noble Metal（银金属的高次谐波产生）
@@ -166,11 +162,30 @@ HHG 的历史脉络构成本文的学术坐标：1977 年谐波最先在**金属
 
 *笔记基于 arXiv v1 全文（PDF 逐页提取），所有定量数据均出自正文与方法部分；检索未发现正式期刊版本，若后续刊出建议复核版本差异。*
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：贵金属（银）HHG 的实验与 SBE 理论（SCULL 外延 Ag 膜 + 亚两周期驱动 + 9 能带 TB 密度矩阵）
+
+**原理**：实验：SCULL 工艺电子束蒸发 65 nm 外延 Ag 膜（Si(111)，XRD 确认取向）与 Ag 体单晶；Ti:Sa 经氩空芯光纤展宽+啁啾镜压缩得 sub-two-cycle ~5 fs/780 nm/300 µJ，近正入射 1.5° 聚焦（束腰 140 µm）；谐波经 300 µm 缝 + 300 lines/mm XUV 光栅 + MCP/CMOS 记录（MgO 表面谐波标定）；机制判别三设计：强度标度偏离微扰幂律、线偏/圆偏产额对比、偏振相对 [110] 夹角 θ 的取向依赖（六重对称检验）。理论：QE DFT → Wannier90 s/p/d 投影 9 能带 TB → 时域密度矩阵传播（(111) 方向传播/晶面内偏振，k 网格 120×120×120，时间步 0.4 a.u.）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | ~5 fs FWHM；λ=780 nm；300 µJ 进压缩器；束腰 140 µm；入射 ~1.5° | §激光系统 |
+| SBE 数值 | 9 能带 TB；k 网格 120×120×120；时间步 0.4 a.u.；高斯包络 5 fs FWHM | §理论计算 |
+
+**适用边界**：页面提取限方法节（谐波产额/截止数值在结果）；65 nm 膜内传播效应对谱形的调制未在方法节单独建模；Ag d 带在费米下 ~4 eV 的带间通道由 9 能带 TB 捕捉但窗口有限。
+**代表作**：本文（arXiv:2503.05073）；工具链：Quantum Espresso + Wannier90
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2503.05073]]
 - [[Corkum]]
+- [[Wannier函数]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[强场超快]]
 - [[高次谐波产生]]

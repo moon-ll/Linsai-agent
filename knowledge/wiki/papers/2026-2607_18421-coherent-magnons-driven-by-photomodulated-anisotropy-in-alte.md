@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte"
 type: "papers"
 created: "2026-08-29T06:28:25Z"
-updated: "2026-09-26T05:00:18Z"
+updated: "2026-09-28T05:00:07Z"
 tags: []
-related: ["2607.18421", "arpes", "general-new-idea-20260822", "pump-probe", "强场超快"]
+related: ["2607.18421", "arpes", "general-new-idea-20260822", "pump-probe", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:53Z"
 merged_from: ["wiki/papers/2607.18421.md"]
-
-
 ---
 
 • # 光调制各向异性驱动的交磁 MnTe 相干磁振子
@@ -198,4 +194,24 @@ Altermagnetism（交替磁性）是 2022 年后由 Šmejkal 等人确立的新�
 - [[general-new-idea-20260822]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁 MnTe 的光调制各向异性相干磁振子（零场磁振子隙上限测定 + 共线泵浦-探测偏振测量 + K6-K2 自由能模型）
+
+**原理**：共线泵浦-探测超快偏振测量：700 nm 泵浦 + 520 nm 探测经 NA=0.25 物镜共聚焦，平衡探测记录瞬态偏振旋转；旋转探测偏振 φp 拟合提取平衡双折射主轴 φb0（≈奈尔矢量方位 φL）与泵浦诱导 δφb(t)（直接反映 L 面内转动）；FFT 得局域磁振子频率 Ω(r)，同步建立 φL(r)/Ω(r)/Δφ(r,Φ,T) 空间关联。理论：K6-K2 双项自由能 F = −K6cos6φ − K2cos[2(φ−φε)]，零场 k=0 赝 Goldstone 模频率 f = η√(36(K6/K2)cos6φL + 4cos[2(φL−φε)])；高温高通量下光诱导 δK6（K'6/K2 = 0.36）同时复现 Δφ(φL) 锯齿与 Ω(φL) 类摆线调制。核心发现：MnTe 本征六重各向异性 K6 ≪ K2（上界 13 J/m³，硬轴位置存在要求 K6 ≤ K2/9）——应变主导奈尔矢量织构、L 近乎自由。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 实验配置 | 泵浦 700 nm、探测 520 nm、NA = 0.25 正入射共聚焦；Δφ ≡ max|δ⟨φ(t)⟩| 取前 400 ps 内最大偏移；低 T 拟合参数 K6/K2 = 0、K'6/K2 = 0.36、η = 6 GHz | 研究方法·实验装置 / 理论模型 |
+| 关键参数 | ωJ = 1.00×10¹⁴ rad/s；ωz = 3.04×10¹¹ rad/s；Ms = 462.8 kA/m；ωM = 1.00×10¹¹ rad/s；γ = 1.76×10¹¹ rad/(s·T)；晶格 a = 4.14 Å、c = 6.75 Å；自旋波速度 vs ≈ 17000 m/s | 研究方法·关键参数取值 |
+| 零场隙与畴壁 | 10 K 下磁振子频率分布 10–30 GHz 且 Ω(r) 与 φL(r) 不相关；易轴处 Ωb ≤ 2π×15 GHz → 自旋波隙 ≈60 μeV（0.7 K），远低于以往估计；ξ ≳ 180 nm（约 400 晶格常数，畴壁可动不受原子尺度钉扎）；f0 ≈ 15 GHz 推得 K6 < 13 J/m³ | 主要发现与核心结论 |
+| 温度交叉与六重调制 | 10–20 K 冲击式（频率不随通量变）；T ≈ 120 K 渐变至台阶式（β 参数 0→1）；T ≥ 100 K 出现 Ω 对通量依赖；180 K、Φ = 455 μJ/cm²：Ω(φL) 六重类摆线（易轴最大、硬轴尖点最小）、Δφ(φL) 尖锐锯齿（泵浦把 L 拉向易轴）、硬轴两侧 ≲2° 处 Δφ π 相位突变 | 主要发现与核心结论 |
+
+**适用边界**：δK6 微观起源未验证（推测激光吸收非均匀 → εzz 应变经磁弹耦合增强 K6；需变偏振/波长/晶面泵浦 + 时间分辨衍射区分热应变/载流子屏蔽/自旋-声子耦合）；10 K 下 Ω(r)-φL(r) 无关联的深层原因（各位置 K2 来源：位错/晶畴/热历史）需与 Laue/EBSD/Raman 应力成像联用；700 nm 泵浦属热化-应力型机制（中红外/THz 共振驱动与阿秒探测为延伸）；SNR 与磁振子弛豫未量化。
+**代表作**：Huang, Kruppe, Regmi, Ghimire, Analytis, Orenstein（LBNL/UC Berkeley，arXiv:2607.18421）。强场接口：L 近乎自由 → 强场驱动下一个/几个光周期可大幅偏转；磁振子 10–30 GHz 处微波-THz 窗口可与腔 QED/超导比特耦合；K6 ≪ K2 意味着莫尔/纳米压印周期性应力场可编程 L 纹理 → 空间调制 AHE 与自旋劈裂。
+*方法卡回补 2026-09-28*

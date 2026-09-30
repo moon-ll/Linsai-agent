@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_15106-self-synchronized-terahertz-and-x-ray-free-electro"
 type: "papers"
 created: "2026-08-29T13:42:14Z"
-updated: "2026-09-26T05:00:30Z"
+updated: "2026-09-28T05:00:15Z"
 tags: ["deepxiv-论文库", "深度解析", "强场非平衡态动力学"]
-related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2606.02238", "2608.18905", "Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记"]
+related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2606.02238", "2608.18905", "Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "波荡器", "自由电子激光", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.15106-self-synchronized-terahertz-and-x-ray-free-electro.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:59Z"
 merged_from: ["wiki/papers/2608.15106.md"]
-
-
 ---
 
 • # Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam
@@ -154,4 +150,26 @@ Gap: THz + X 射线 FEL 泵浦-探测实验需要严格的时间同步, 但现�
 - [[2608.18905]]
 - [[Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam]]
 - [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
+- [[波荡器]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：单束自同步 THz + X 射线自由电子激光（预聚束电子束 + 受控微聚束不稳定性 + 双放大器顺序架构）
+
+**原理**：上海 SXFEL 实验演示：单根预聚束电子束（400 pC/115 MeV→1.04 GeV，激光加热器 + 800 nm Ti:Sa 拍频光场产生可调初始能量调制，经两级束团压缩器受控微聚束不稳定性 MBI 放大为 THz 频段周期密度调制）依次穿过 X 射线波荡器与 THz 摆荡器——THz 密度调制把 X 射线 FEL 塑形为子脉冲串并大幅增强脉冲能量（峰值电流增强），且该调制在强 X 射线发射（能散扩散）中幸存、继续驱动下游高功率窄带 THz；两脉冲源自同一电子束团——固有时间延迟精确恒定（jitter-free），每个 X 射线子脉冲锁定同一 THz 波形的不同相位点（单发多时间点采样的原理基础）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 性能指标 | X 射线：4.1 nm、平均 197 µJ @19 THz 调制（未调制 127 µJ，RMS 涨落 6.23% vs 7.5%）、最高 225 µJ @30 THz；子脉冲间隔 52.6 fs（光谱尖峰间距 19 THz）；THz：15–30 THz 可调、最高 595 µJ（30 THz）、相对带宽 8.6–10.4%；光斑：X 射线 1.2×1.2 mm²、聚焦 THz 145×138 µm²；THz 输出对上游 X 射线 FEL 开/关不敏感 | 研究方法 / 主要发现与核心结论 |
+| 优化工作点 | 拍频激光强度扫描：X 射线能量在 <1.1 µJ 上升、>29 µJ 因能散占主导下降；THz 在 ~14 µJ 最大——选 14 µJ 兼顾两者；15 THz 调制：X 射线 122→156 µJ；30 THz：133→225 µJ（模拟与实验吻合） | 主要发现与核心结论 |
+| 技术路线 | 受控 MBI 双角色：小幅相干种子既压制噪声驱动混沌 MBI（保护束流品质）又经自增强转换放大为周期密度调制；顺序放大架构（X 射线波荡器→THz 摆荡器）；拍频激光啁啾率 µ + 延迟 τ 连续可调初始调制频率、经压缩器上移因子 C 给出 15–30 THz 输出；全链路模拟 ASTRA + ELEGANT + GENESIS | 研究方法（深度解析）·技术路线 |
+
+**适用边界**：更低 THz 频率需更深初始能量调制（可能降低 X 射线功率）；当前 X 射线脉冲自然领先 THz（THz 泵浦/X 射线探测需引入多层膜延迟线）；X 射线子脉冲由独立 SASE 噪声建立、相位随机（发间抖动，需种子 FEL 锁相）；单发多时间点采样需校准子脉冲能量/相位/延迟稳定性；材料体系的探测几何/损伤阈值/信号强度未评估。
+**代表作**：上海 SXFEL 团队（arXiv:2608.15106）。强场接口：60 MV/cm 级窄带可调 THz 可共振驱动晶格振动/自旋进动/极化序——交变磁超快操控新入口；X 射线脉冲串单发多时间点采样对不可逆过程（强场损伤/相变）独特；jitter-free 特性消除时间重建主要系统误差（Berry 相位测量的 THz+X 射线双色 HHG 干涉可直接受益）。
+*方法卡回补 2026-09-28*

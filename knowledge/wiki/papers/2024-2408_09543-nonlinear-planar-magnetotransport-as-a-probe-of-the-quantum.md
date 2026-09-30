@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2408_09543-nonlinear-planar-magnetotransport-as-a-probe-of-the-quantum"
 type: "papers"
 created: "2026-09-26T22:47:10Z"
-updated: "2026-09-27T04:58:07Z"
+updated: "2026-09-28T04:58:26Z"
 tags: []
-related: ["2408.09543", "强场超快", "拓扑绝缘体"]
+related: ["2408.09543", "强场超快", "拓扑绝缘体", "量子度规"]
 source_raw: "2024-2408.09543-nonlinear-planar-magnetotransport-as-a-probe-of-the-quantum.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Nonlinear planar magnetotransport as a probe of the topology of surface states — 非线性平面磁输运探测拓扑表面态
@@ -123,10 +119,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非线性平面磁输运的量子度规探针理论（BNQM 偶极密度 + τ⁰/τ² 标度分离）
+
+**原理**：二阶非线性纵向电导 χ_aaa（j_a=χ_aaaE_a²）分解：内禀 QM 项 χ_QM=(e³/ℏ)Σ∫f Λ（Λ=(3/2)∂_k G^aa 为能带能量归一化量子度量 BNQM 的偶极密度），标度 τ⁰ 不依赖弛豫时间；外禀 Drude/NLD 项 χ_NLD=−(e³τ²/ℏ³)Σ∫f ∂³ε/∂k³ 半经典费米面贡献，标度 τ²（BMER 弱场 j∝BE²）——两贡献可经弛豫时间标度分离，使非线性平面输运成为量子度量的输运探针；BNQM 定义 G^ab=2Re Σ A A/(ε_n−ε_m)，两能带体系 G_ab=±g_ab/(2h)；模型：三角 TI 表面态 + Zeeman 项（Bi₂Se₃ 类）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型 | H_TI=ℏv_F(k_xσ_y−k_yσ_x)+B·σ（三角 TI 表面态 + Zeeman） | §参数表 |
+
+**适用边界**：页面提取限哈密顿量与标度框架节（数值计算细节未全）；二阶展开限弱驱动；恒定弛豫时间近似下标度分离的实验实现要求 τ 可调（如温度/杂质调控）。
+**代表作**：本文（arXiv:2408.09543）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2408.09543]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

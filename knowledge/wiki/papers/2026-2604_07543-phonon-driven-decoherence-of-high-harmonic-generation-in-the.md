@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the"
 type: "papers"
 created: "2026-08-29T03:54:32Z"
-updated: "2026-09-26T04:59:47Z"
+updated: "2026-09-28T04:59:39Z"
 tags: ["深度解析", "高次谐波"]
-related: ["Phonon-driven decoherence of high-harmonic generation in the solid-state", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Phonon-driven decoherence of high-harmonic generation in the solid-state", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:28Z"
 merged_from: ["wiki/papers/2604.07543.md"]
-
-
 ---
 
 • # Phonon-driven decoherence of high-harmonic generation in the solid-state
@@ -141,8 +137,27 @@ merged_from: ["wiki/papers/2604.07543.md"]
 - [[Phonon-driven decoherence of high-harmonic generation in the solid-state]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：声子驱动 HHG 退相干（40 µm Si(100) + Yb:KGW OPA 3.2 µm + 77–500 K 变温 + 反射 HHG）
+
+**原理**：Yb:KGW（1030 nm/260 fs/0.8 mJ/100 kHz）75% 泵 OPA 产 3.2 µm/~60 fs MIR；40 µm Si(100) NORCADA 晶体于液氮恒温器（77–500 K/PID 控温/CaF₂ 窗口）；反射几何收集 HHG（UV 增强 Al 镜+300 l/mm VUV 光栅+像增强器+CCD）；入射真空峰值 ~0.3 TW/cm²——声子驱动 HHG 退相干机制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 3.2 µm/~60 fs；入射真空峰值 ~0.3 TW/cm²；90° 离轴抛物面镜 f=10 cm/10° 入射 | §实验 |
+| 样品/温度 | NORCADA Si(100) 40 µm；77–500 K（液氮恒温器+PID） | §实验 |
+
+**适用边界**：页面提取限方法节（退相干机制数值在后续）。
+**代表作**：本文（arXiv:2604.07543）
+*方法卡回补 2026-09-28*

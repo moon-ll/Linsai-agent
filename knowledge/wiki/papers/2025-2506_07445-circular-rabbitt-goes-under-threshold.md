@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_07445-circular-rabbitt-goes-under-threshold"
 type: "papers"
 created: "2026-08-29T10:44:40Z"
-updated: "2026-09-26T04:58:47Z"
+updated: "2026-09-28T04:58:51Z"
 tags: []
-related: ["Berry曲率", "RABBITT", "高次谐波产生"]
+related: ["Berry曲率", "RABBITT", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2025-2506.07445-circular-rabbitt-goes-under-threshold.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Circular RABBITT goes under threshold: 圆偏振阈下RABBITT与离散激发探测
@@ -163,13 +159,6 @@ cuRABBITT+彩虹分析实现在扩展光电子能量范围（~0-15 eV）内的�
 
 - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[RABBITT]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -193,3 +182,13 @@ cuRABBITT+彩虹分析实现在扩展光电子能量范围（~0-15 eV）内的�
 
 **适用边界**：纯理论单电子近似验证（TDSE+Green函数，稀有气体闭壳层原子），多电子关联、开放壳层/分子体系普适性待验，且200 nm波段需频率转换光源、800 nm波段无法分辨完整里德伯序列。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[RABBITT]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

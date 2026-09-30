@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter"
 type: "papers"
 created: "2026-09-25T20:38:38Z"
-updated: "2026-09-26T04:59:12Z"
+updated: "2026-09-28T04:59:13Z"
 tags: []
-related: ["Attosecond-resolved quantum fluctuations of light and matter", "交变磁体"]
+related: ["Attosecond-resolved quantum fluctuations of light and matter", "交变磁体", "隧穿时间"]
 source_raw: "2025-2511.18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Attosecond-resolved quantum fluctuations of light and matter：阿秒分辨的光与物质量子涨落
@@ -84,12 +80,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Attosecond-resolved quantum fluctuations of light and matter]]
-- [[交变磁体]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -114,3 +104,11 @@ digest_level: "fulltext"
 **适用边界**：BSV 微扰须足够弱（σ 线性区），强量子光驱动未探索；奇阶近似相干态的定量边界（BSV 强度上限）未系统给出；Husimi 受测量分辨率与反解噪声影响，Wigner 负值结构恢复有限；气体原子体系，固体/分子/关联材料对应读取未实现；时域重构依赖已标定 atto-chirp 先验；单发层析是统计性的（多发直方图），确定性单脉冲量子态操控未实现。
 **代表作**：Rasputnyi et al. 2024（BSV 驱动 UV 谐波）；Pedatzur et al. 2015（attosecond tunnelling interferometry）；Tzur/Mor 共一（Cohen/Kaminer/Dudovich/Ivanov 团队）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Attosecond-resolved quantum fluctuations of light and matter]]
+- [[交变磁体]]
+- [[隧穿时间]]
+<!-- /linsai-wikilinks -->

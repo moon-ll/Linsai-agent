@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2504_07682-hallmarks-of-terahertz-magnon-currents-in-an-antiferromagnet"
 type: "papers"
 created: "2026-08-29T10:07:01Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:45Z"
+tags: []
+related: ["莫尔超晶格"]
 source_raw: "2025-2504.07682-hallmarks-of-terahertz-magnon-currents-in-an-antiferromagnet.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Hallmarks of terahertz magnon currents in an antiferromagnetic insulator
@@ -84,8 +83,28 @@ related: []
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：THz 发射谱磁振子电流计时（NiO 反铁磁自旋电导时域提取 + 玻尔兹曼输运解释）
+
+**原理**：Al|Py(3nm)|NiO(d)|Pt(4nm)|MgO 堆栈中飞秒泵浦在 Py 层诱导自旋电压，经自旋转移力矩向 NiO 注入非相干磁振子，弹道传播后经自旋泵浦进入 Pt 产生 THz 发射，电光采样（GaP/ZnTe）读出；频域比值 R̃(ω)=S̃/S̃_ref=G̃_AFI/g_ref+b 加 0–5 THz Norton-Beer 窗反变换，扣除 t=0 δ 峰（等效宽 120 fs）提取 G_AFI(t)，高斯拟合峰位/振幅/FWHM 得传播时间与寿命；理论用线性化玻尔兹曼输运（漫反射界面、Sharvin 极限自旋混合电导、单带磁振子色散）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | NiO d=0–30 nm；Py 3 nm / Pt 4 nm / MgO 500 µm | §实验 |
+| 泵浦 | Ti:sapphire，10 fs、3 nJ、1.6 eV、80 MHz；±100 mT 设定磁化，取奇号分量 | §实验 |
+| 探测带宽 | GaP(250 µm) 1–7 THz；ZnTe(1 mm) 1–5 THz；室温干空气 | §实验 |
+| 数据处理 | Norton-Beer 窗（0–5 THz）；δ 峰等效宽 120 fs | §数据处理 |
+
+**适用边界**：时域峰提取依赖参考样品标定与 δ 峰扣除（亚 120 fs 分辨极限）；界面参数为近似（NiO/Pt 取 YIG/Pt 参考值、Sharvin 极限）；非相干磁振子图像适用皮秒级输运。
+**代表作**：本文（arXiv:2504.07682）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

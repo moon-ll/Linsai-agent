@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti"
 type: "papers"
 created: "2026-09-20T10:56:55Z"
-updated: "2026-09-27T04:58:15Z"
+updated: "2026-09-29T10:58:16Z"
 tags: ["THz-HHG", "Mott-transition", "RNiO3", "强场超快", "量子材料", "高次谐波"]
-related: ["2024-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-meta", "2410.01424", "BSV驱动HHG", "Mott绝缘体-金属转变", "dmft", "general-bsv-driven-hhg-quantum-20260726", "交变磁体", "固体高次谐波", "强场超快", "自旋-电荷耦合", "轨道-电荷耦合", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2024-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-meta", "2410.01424", "BSV驱动HHG", "Mott绝缘体-金属转变", "Terahertz harmonic generation across the Mott insulator-metal transition", "dmft", "general-bsv-driven-hhg-quantum-20260726", "交变磁体", "光波电子学", "固体高次谐波", "强关联体系", "强场超快", "电荷密度波", "自旋-电荷耦合", "轨道-电荷耦合", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2410.01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-27T01:00:45Z"
 merged_from: ["wiki/papers/2024-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-meta.md", "wiki/papers/2410.01424.md"]
-
-
 ---
 
 • ---
@@ -224,6 +220,25 @@ merged_from: ["wiki/papers/2024-2410_01424-terahertz-harmonic-generation-across-
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：跨越 Mott 绝缘体-金属转变的 THz 谐波产生（镍酸盐外延膜 + 非平衡 DMFT NCA/OCA）
+
+**原理**：实验：两片外延膜对比——LaNiO₃/LaAlO₃(100)（低温仍 PM 金属）与 NdNiO₃/LSAT(100)（T_N≈106 K、T_IM≈150 K，−d[lnρ]/d[1/T] 峰标定）；强窄带多周期 THz（E~100 kV/cm，ω=0.3 THz）激发，双 3ω=0.9 THz 带通滤波 + 2 mm ZnTe 时域探测 THG，变温/偏振/强度依赖提取非线性指数。理论：非平衡 DMFT（NESSi 库）——绝缘相二轨道 Hubbard（U=10, J=1）用 NCA 求解器（大隙 Mott），金属相单带（U=2.5）用 OCA（对金属态更准）；驱动 Ω=0.7；谐波 I_HHG=|ωJ(ω)|²——追踪 IMT 跨越时 THG 机制的演变。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| THz 激发 | E_THz ~ 100 kV/cm；中心频率 0.3 THz；多周期窄带 | §实验 |
+| 模型参数 | 绝缘相二轨道 U=10、J=1；金属相单带 U=2.5；驱动 Ω=0.7 | §理论 |
+| 相变温度 | NdNiO₃：T_N≈106 K、T_IM≈150 K | §实验 |
+
+**适用边界**：NCA 对大隙 Mott 合适但对金属近似差（金属换 OCA，两相求解器不一致）；薄膜应变影响相变温度；THG 探测带通滤片限 3ω 单频窗口。
+**代表作**：本文（arXiv:2410.01424）；工具链：NESSi + NCA/OCA 杂质求解器
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -231,11 +246,15 @@ merged_from: ["wiki/papers/2024-2410_01424-terahertz-harmonic-generation-across-
 - [[2410.01424]]
 - [[BSV驱动HHG]]
 - [[Mott绝缘体-金属转变]]
+- [[Terahertz harmonic generation across the Mott insulator-metal transition]]
 - [[dmft]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[交变磁体]]
+- [[光波电子学]]
 - [[固体高次谐波]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[电荷密度波]]
 - [[自旋-电荷耦合]]
 - [[轨道-电荷耦合]]
 - [[高次谐波产生]]

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_26871-ballistic-exciton-flow-driven-by-intertwined-exciton-electro"
 type: "papers"
 created: "2026-09-25T20:08:18Z"
-updated: "2026-09-27T04:58:43Z"
+updated: "2026-09-28T04:59:43Z"
 tags: []
-related: ["Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice", "arpes", "general-mos2-20260905", "强场超快"]
+related: ["Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice", "arpes", "general-mos2-20260905", "强关联体系", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2604.26871-ballistic-exciton-flow-driven-by-intertwined-exciton-electro.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:56Z"
 merged_from: ["wiki/papers/2604.26871.md"]
-
-
 ---
 
 • # Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice
@@ -181,5 +177,26 @@ merged_from: ["wiki/papers/2604.26871.md"]
 - [[Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice]]
 - [[arpes]]
 - [[general-mos2-20260905]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：纠缠激子-电子驱动弹道激子流（tWS₂/WSe₂ 60° H 堆叠 + 1D BF Hubbard DMRG + pc-AFM 逐点 TCSPC + GWC ν_c=1/2）
+
+**原理**：60° H 堆叠 tWS₂/WSe₂（λ_M≈8 nm/IX≈1.415 eV）双栅+740 nm 泵浦共振激发：pc-AFM 弹道激子流成像（衍射极限初始化+raster-scan 多模光纤+TCSPC 衰减曲线+透射光栅空间-光谱联合分辨）；密度标定：750 kHz/110 nW→F₀≈2.4×10¹ µJ/cm²→n_ex≈1.8×10¹² cm⁻²/pulse→⟨N₀⟩≈1 激子/莫尔胞；理论：1D Bose-Fermi Hubbard DMRG（激子=玻色子+最近邻排斥 V_xx，电子=无自旋费米子+V_e；量子轨迹+Lindblad Auger 衰减）；GWC 临界填充 ν_c=1/2。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件/泵浦 | θ≈60° H 堆叠；λ_M≈8 nm；IX≈1.415 eV；T=6 K；750 kHz/110 nW→F₀≈2.4×10¹ µJ/cm²→n_ex≈1.8×10¹² cm⁻² | §材料体系/密度标定 |
+| 理论 | 1D BF Hubbard DMRG；量子轨迹+Lindblad；GWC ν_c=1/2 | §理论计算 |
+
+**适用边界**：1D 模型（2D 修正缺失）；页面提取限方法框架（弹道流/纠缠结果在正文）。
+**代表作**：本文（arXiv:2604.26871）
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_22102-preparation-and-control-of-electronic-wave-packets"
 type: "papers"
 created: "2026-08-29T16:33:27Z"
-updated: "2026-09-26T05:00:07Z"
+updated: "2026-09-28T04:59:57Z"
 tags: []
-related: ["交变磁体"]
+related: ["交变磁体", "自由电子激光", "莫尔超晶格"]
 source_raw: "2026-2606.22102-preparation-and-control-of-electronic-wave-packets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Preparation and control of electronic wave packets in neutral molecules via attosecond x-ray processes
@@ -77,4 +73,25 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒 X 射线脉冲在中性分子中制备电子波包（线性吸收 + ISXRS 二阶拉曼，阻尼响应闭合形式）
+
+**原理**：半经典哈密顿量 + 核冻结，电子波包按 H_el 本征态展开（基态/芯激发态/价激发态）；芯激发振幅算到一阶（线性吸收布居芯态），价激发与基态去布居振幅算到二阶（ISXRS 脉冲拉曼）；ISXRS 跃迁矩用 Kramers-Heisenberg 型二阶式，中间态求和经 Q-Chem 6.1 的 EOM-CC 阻尼响应理论闭合形式实现（避免截断误差）；差分电子密度按微扰成分分解（Δ_cg、ρ_cg、ρ_cc'、ρ_vg）追踪时变电荷迁移——偏振与内壳层边选择（O K/S L1/N K 边）通过选择定则控制参与态对称性，从而塑造电荷迁移空间路径与起点。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 电子结构 | Q-Chem 6.1 开发者版；基态几何 CCSD/aug-cc-pVDZ 优化；光谱 fc-CVS-EOM-EE-CCSD/6-311+G*；OCS 23 个电子态（1 基态 + 15 芯 + 7 价）；oxazole 51 个态（1 + 30 芯 + 20 价） | 研究方法 |
+| 脉冲参数 | 带宽 Δω = 8 eV（脉宽 ≈ 230 as）；峰值强度 10¹⁶ W/cm²；中心频率调谐至 O 1s→π*（O K 边）/ S 1s→π*（S L1 边）/ N K 边；偏振 xz 平面 45° | 研究方法 |
+| 衰减参数 | O K 边 Γc = 0.005 a.u.（0.140 eV）；N K 边 0.0049 a.u.（0.132 eV）；S L1 边 0.0039 a.u.（0.105 eV）；价态在数 fs 窗口取 Γv = 0 | 研究方法 |
+| 电荷迁移时标 | OCS：S L1 边下 ρ_vg 在 yz 平面准圆形迁移（1600 as 硫左侧 → 1715 as 右侧流向碳 → 1850 as 绕碳 → 1980 as 返回）；oxazole：O K 边 0–570 as O/C1→N/C3→C2→C1，N K 边 0–750 as N→C2→C1/C3→C2 | 主要发现与核心结论 |
+
+**适用边界**：核冻结 + 忽略结构量子涨落（含氢分子延长时间窗后需退相干）；密度矩阵截断二阶（价激发态布居被忽略，更强场需非微扰方法）；单一统一芯态衰变率 Γc 近似；从分子到凝聚态（固体/莫尔/交变磁）的拓展未做；差分密度与可测量（X 射线/电子衍射、光电子谱）的定量桥未建。
+**代表作**：Rossi 等（arXiv 2606.22102，XFEL 阿秒 X 射线电子波包制备）。强场接口：ISXRS 提供非电离通道的价波包制备，与 HHG 阿秒泵浦互补（降低电离本底）；内壳层边原子特异性泵浦可定向激发交变磁/莫尔体系的子晶格。
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2401_12584-keldysh-crossover-in-one-dimensional-mott-insulators"
 type: "papers"
 created: "2026-09-26T21:12:39Z"
-updated: "2026-09-27T04:58:03Z"
+updated: "2026-09-28T04:58:16Z"
 tags: []
-related: ["2401.12584", "pump-probe", "高次谐波产生"]
+related: ["2401.12584", "pump-probe", "强关联体系", "贝里联络", "高次谐波产生"]
 source_raw: "2024-2401.12584-keldysh-crossover-in-one-dimensional-mott-insulators.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Keldysh crossover in one-dimensional Mott insulators：一维 Mott 绝缘体中的 Keldysh 交叉——隧穿与多光子吸收两种激发通道的动力学分野
@@ -103,10 +99,31 @@ digest_level: "fulltext"
 
   > 元数据标注：frontmatter 中 authors 字段为 "S. Ejima, T. Kaneko, F. Lange, H. Fehske et al."，与全文实际作者 **Kazuya Shinjo 与 Takami Tohyama**（RIKEN CEMS / Tokyo University of Science，arXiv:2401.12584v2，2024-04-12）不符，按纪律保留原样并在此标注，建议后续修正为 Shinjo & Tohyama。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：一维扩展 Hubbard 的 tDMRG 泵浦-探测瞬态光学电导（Legendre 展开演化 + 双目标态优化）
+
+**原理**：半满 1D 扩展 Hubbard 模型（U,V 标对实验 ET-F₂TCNQ (10,3)、Sr₂CuO₃）上：tDMRG 时间演化用 Legendre 多项式展开演化算符（递推生成 P_l 与球贝塞尔 j_l，M_p~10、Δt=0.02 充分收敛），双目标态优化（同时针对 |ψ(t)⟩ 与 |ψ(t+Δt)⟩ 构造时变 Hilbert 空间，收敛检查更宽松且可推广 2D）；泵浦-探测电导由弱探测场线性响应得 σ(ω)=j_probe(ω)/[i(ω+iγ)LA_probe(ω)]（Peierls 替换进跃迁项）；线性吸收谱显示偶/奇宇称激子近简并（能隙 0.3、跃迁偶极矩反常大）是非线性过程的关键结构。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | ET-F₂TCNQ (U,V)=(10,3)，t_h≈0.1 eV；Sr₂CuO₃ t_h≈0.3 eV；线性吸收 ω=6 处 V 诱导激子峰 | §模型体系 |
+| 演化设置 | Legendre 展开 M_p~10；Δt=0.02；双目标态优化；键维度 χ 控精度 | §tDMRG |
+| 探测脉冲 | A₀^pr=0.001，t_d^pr=0.02，Ω_pr=10 | §光学电导 |
+
+**适用边界**：一维专用（2D 面积律失效需大 χ）；tDMRG 长时误差积累限制谱分辨；瞬态电导为弱场线性响应近似（强探测非线性超出）。
+**代表作**：本文（arXiv:2401.12584）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2401.12584]]
 - [[pump-probe]]
+- [[强关联体系]]
+- [[贝里联络]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

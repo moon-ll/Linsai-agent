@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2510_00605-terahertz-field-induced-giant-symmetry-modulations-in-a-van"
 type: "papers"
 created: "2026-08-29T02:27:42Z"
-updated: "2026-09-26T04:59:04Z"
+updated: "2026-09-28T04:59:06Z"
 tags: []
-related: ["2510.00605", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "高次谐波产生"]
+related: ["2510.00605", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2510.00605-terahertz-field-induced-giant-symmetry-modulations-in-a-van.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:00Z"
 merged_from: ["wiki/papers/2510.00605.md"]
-
-
 ---
 
 • # Terahertz field-induced giant symmetry modulations in a van der Waals antiferromagnet
@@ -121,16 +117,6 @@ merged_from: ["wiki/papers/2510.00605.md"]
 
 **局限**：(1) AFM→FiM 相变仅有 SHG 偏置 + 理论对比的间接证据，缺磁测（如 MOKE、自旋分辨 ARPES 中子衍射）直接确认净磁矩存在；(2) 1.7 THz 模激发机制中缺陷/不完美增强弱 IR 活性的通道未被定量排除，纯拉曼通道也无法完全解释线性场依赖；(3) 模拟中 THz 驱动频率固定 2.5 THz、场强扫描至 15 MV/cm，与实验 500 kV/cm（0.5 MV/cm）参数空间不完全重合，外推需谨慎；(4) 紧束缚模型哈伯德参数（U、J_xc = U/3）与杂化泛函近似对强关联 Mn 3d 的适用性有系统误差。**开放问题**：更高场强下 FiM→FM 转变阈值与相变可逆性/亚稳态寿命；该“电荷重排驱动隐藏模式”框架能否推广到其他破缺反演对称的量子磁体（如其他 altermagnet 候选材料）；能否借此实现磁态间相干切换与按需设计的非线性光学功能；THz 强场振动控制作为“对称性工程”工具的系统化。对berry-mnps3-rashba 课题的启示：本文证明 MnPS₃ 中 SHG 是磁序与对称性的直接探针、THz 可动力学操控其局部对称性——为“用非线性光学读出磁/结构序参量 + 强场调控”路线提供了实验范式，但尚未涉及强场 HHG 或 Berry 曲率/Rashba 响应。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.00605]]
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -157,3 +143,15 @@ merged_from: ["wiki/papers/2510.00605.md"]
 **适用边界**：AFM→FiM 相变仅 SHG offset+理论对比的间接证据（缺 MOKE/自旋分辨 ARPES/中子直接确认）；1.7 THz 模激发通道中缺陷增强 IR 活性未定量排除；模拟 THz 驱动固定 2.5 THz、场强扫至 15 MV/cm 与实验 0.5 MV/cm 参数空间不完全重合；紧束缚 Hubbard 参数（U、J_xc=U/3）与杂化泛函对强关联 Mn 3d 有系统误差。
 **代表作**：Haque/Cross/Rajpurohit/Haber 等（斯坦福/SLAC/LLNL/LBNL），arXiv:2510.00605 (2025)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.00605]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

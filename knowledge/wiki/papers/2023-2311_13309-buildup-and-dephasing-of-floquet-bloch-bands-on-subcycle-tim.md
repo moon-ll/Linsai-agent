@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2311_13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim"
 type: "papers"
 created: "2026-08-29T04:56:57Z"
-updated: "2026-09-26T04:58:05Z"
+updated: "2026-09-28T04:58:15Z"
 tags: []
-related: ["Berry曲率", "FROG", "arpes", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "FROG", "arpes", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 亚周期时间尺度上Floquet-Bloch能带的建立与退相干
@@ -122,17 +118,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）：S. Ito, M. Schüler, M. Meierhofer, S. Schlauderer, J. Freudenstein, J. Reimann, D. Afanasiev, K. A. Kokh, O. E. Tereshchenko, J. Güdde, M. A. Sentef, U. Höfer, R. Huber, "Buildup and dephasing of Floquet-Bloch bands on subcycle time scales", arXiv:2311.13309 (2023)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[FROG]]
-- [[arpes]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -152,3 +137,16 @@ digest_level: "fulltext"
 **适用边界**：单一材料 Bi₂Te₃ 表面态（体态/其它拓扑绝缘体未系统研究）；MIR 25–41 THz 有限频率（可见/近红外驱动未探）；ARPES 仅表面几原子层（体相 3D Floquet 态需新技术）；自旋自由度未直接表征（spin-momentum 锁定作用需自旋分辨 ARPES 验证）；单 Dirac 电子简化模型（多电子/电子-电子相互作用未完全厘清）；更强场/不同偏振下 Floquet 演化规律、实空间观测、亚周期拓扑相切换均为开放问题。
 **代表作**：Ito, Schüler, ..., Huber（Regensburg/Marburg 等）arXiv:2311.13309；Reimann 2018（亚周期 ARPES 光电流前作）；Oka-Aoki 2009/Lindner 2011（Floquet 拓扑脉络）；Ikeda 2022（Floquet-LZ 干涉）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[FROG]]
+- [[arpes]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

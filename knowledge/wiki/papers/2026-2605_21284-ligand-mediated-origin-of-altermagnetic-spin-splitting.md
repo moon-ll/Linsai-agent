@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_21284-ligand-mediated-origin-of-altermagnetic-spin-splitting"
 type: "papers"
 created: "2026-08-29T05:51:59Z"
-updated: "2026-09-26T04:59:57Z"
+updated: "2026-09-28T04:59:47Z"
 tags: []
-related: ["Berry曲率", "arpes", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "Wannier函数", "arpes", "强场超快", "电荷密度波", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.21284-ligand-mediated-origin-of-altermagnetic-spin-splitting.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Ligand-mediated Origin of Altermagnetic Spin-Splitting：配体键合对交磁自旋劈裂的微观起源与层级
@@ -90,15 +86,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[arpes]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -120,3 +107,16 @@ digest_level: "fulltext"
 **适用边界**：静态 DFT（无有限温度/超越 DFT 关联如 DFT+U·DMF/动态晶格涨落；插层 TMD 常见的 CDW-磁序耦合未涉及）；非相对论机制（SOC 对劈裂/自旋纹理/拓扑修正未讨论）；仅 Co₁/₄NbSe₂ 单一 g 波金属性体系（普适性未验证）；体相计算（少层/异质结/表面重构未探）；超快与非线性响应（HHG/光致自旋翻转）未研究。
 **代表作**：arXiv:2605.21284；Šmejkal/Sinova/Jungwirth（交磁分类框架）；最小紧束缚模型（方格/蜂窝/Lieb 晶格交磁）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Wannier函数]]
+- [[arpes]]
+- [[强场超快]]
+- [[电荷密度波]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

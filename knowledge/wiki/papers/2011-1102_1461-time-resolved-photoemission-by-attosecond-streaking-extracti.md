@@ -1,21 +1,17 @@
 ---
-
-
 title: "2011-1102_1461-time-resolved-photoemission-by-attosecond-streaking-extracti"
 type: "papers"
 created: "2026-08-29T16:17:09Z"
-updated: "2026-09-12T10:56:02Z"
+updated: "2026-09-28T04:58:03Z"
 tags: []
-related: ["pump-probe"]
+related: ["pump-probe", "莫尔超晶格"]
 source_raw: "2011-1102.1461-time-resolved-photoemission-by-attosecond-streaking-extracti.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 阿秒条纹技术提取光发射时间信息：Eisenbud-Wigner-Smith时间延迟矩阵的直接观测
@@ -112,11 +108,6 @@ $$\mathbf{p}_f(\tau)\approx\mathbf{p}_0-\alpha\cdot\mathbf{A}_{IR}(\tau+t_S)$$
 
 - 蒸馏自全文（deep-read）：Nagele S, Pazourek R, Feist J, Doblhoff-Dier K, Lemell C, Tőkési K, Burgdörfer J. "Time-resolved photoemission by attosecond streaking: extraction of time information." *Journal of Physics B: Atomic, Molecular and Optical Physics*. 2011; arXiv:1102.1461.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -147,3 +138,10 @@ $$\mathbf{p}_f(\tau)\approx\mathbf{p}_0-\alpha\cdot\mathbf{A}_{IR}(\tau+t_S)$$
 **适用边界**：Coulomb 长程势下条纹时间偏移与 EWS 延迟符号相反、EWS 延迟被 IR 畸变掩盖，不能直接提取；仅短程势（电子能量 ≳15 eV）且排除入口/出口通道 IR 畸变后才可提取 t_EWS；方法限单电子（独立粒子）框架，多电子关联未涵盖。
 **代表作**：Nagele et al., 2011 (arXiv:1102.1461, J. Phys. B)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

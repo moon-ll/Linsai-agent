@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2024-2404_01325-phase-matching-of-high-harmonic-generation-in-the-soft-and-h"
 type: "papers"
 created: "2026-08-29T14:28:54Z"
-updated: "2026-08-30T04:53:54Z"
+updated: "2026-09-28T04:58:19Z"
 tags: []
-related: ["三步模型", "相位匹配"]
+related: ["三步模型", "相位匹配", "量子度规"]
 source_raw: "2024-2404.01325-phase-matching-of-high-harmonic-generation-in-the-soft-and-h.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1073/pnas.0903748106"]
 digest_level: "fulltext"
-
-
-
 ---
 
 # Phase Matching of High Harmonic Generation in the Soft and Hard X-ray Regions of the Spectrum
@@ -208,12 +202,6 @@ He无内层壳层吸收，在~870 eV（Ne的L边）和~250 eV（Ar的L边）以�
 - 蒸馏自全文（deep-read）：T. Popmintchev, M.-C. Chen, A. Bahabad, M. Gerrity, P. Sidorenko, O. Cohen, I. P. Christov, M. M. Murnane, and H. C. Kapteyn, "Phase matching of high harmonic generation in the soft and hard X-ray regions of the spectrum," *Proceedings of the National Academy of Sciences* **106**(26), 10516–10521 (2009). DOI: 10.1073/pnas.0903748106
 - arXiv: 2404.01325（2024年重发）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -247,3 +235,11 @@ He无内层壳层吸收，在~870 eV（Ne的L边）和~250 eV（Ar的L边）以�
 **适用边界**：λ_L>5.9 µm（He）时 ponderomotive 电子漂移超过波包横向扩散，单原子HHG效率开始下降；最优气压需 >12 atm 且群速度走离缩短，工程上受高压气体负载与波导技术限制。
 **代表作**：Popmintchev, Chen, Bahabad, et al. 2009, PNAS 106(26), 10516–10521
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[相位匹配]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

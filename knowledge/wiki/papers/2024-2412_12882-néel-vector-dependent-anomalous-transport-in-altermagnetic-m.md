@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2412_12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m"
 type: "papers"
 created: "2026-09-27T01:51:40Z"
-updated: "2026-09-27T12:17:48Z"
+updated: "2026-09-28T04:58:34Z"
 tags: []
-related: ["arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727"]
+related: ["Kubo公式", "Néel vector-dependent anomalous transport in altermagnetic metal CrSb", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727"]
 source_raw: "2024-2412.12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:48Z"
 merged_from: ["wiki/papers/2412.12882.md"]
-
-
 ---
 
 • # CrSb 中 Néel 矢量依赖的反常输运：第一性原理研究
@@ -159,9 +155,29 @@ merged_from: ["wiki/papers/2412.12882.md"]
 
 笔记文件已保存:`~/Desktop/hermes_workspace/knowledge_base/literature_notes/general-order-parameter-ultrafast-readout-20260727/2412.12882-CrSb_altermagnet_transport_note.md`
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb Néel 矢依赖反常输运的第一性原理计算（Wannier 插值 + Kubo Berry 曲率 + Symmetr 复核）
+
+**原理**：DFT 自洽总能评估 MAE；Wannier 插值（Cr 3d + Sb 5p 投影，WANNIER90）构建紧束缚哈密顿量，Kubo 公式算 Berry 曲率，BZ 积分得 AHC 与 ANC；Néel 矢转动时由对称性分析（Symmetr 软件复核）确定 AHC/ANC 张量非零元——建立 Néel 矢方向 → 反常输运张量的完整映射。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 晶体结构 | NiAs 型六方 P6₃/mmc（No.194）；a=b=4.103 Å、c=5.463 Å（实验值） | §II |
+| DFT 设置 | VASP；PBE-GGA；截断 400 eV；能量收敛 10⁻⁷ eV；弛豫/自洽 k 网格 11×11×9 | §II |
+
+**适用边界**：页面提取限方法节（Kubo 积分 k 网格密度与结果数值在正文/图表）；Kubo 公式限线性响应输运；Wannier 投影窗口选择影响插值质量。
+**代表作**：本文（arXiv:2412.12882）；工具链：VASP + WANNIER90 + Symmetr
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Kubo公式]]
+- [[Néel vector-dependent anomalous transport in altermagnetic metal CrSb]]
 - [[arpes]]
 - [[dmft]]
 - [[general-order-parameter-ultrafast-readout-20260727]]

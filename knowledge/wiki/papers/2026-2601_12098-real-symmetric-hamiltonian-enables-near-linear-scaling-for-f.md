@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2601_12098-real-symmetric-hamiltonian-enables-near-linear-scaling-for-f"
 type: "papers"
 created: "2026-09-26T13:29:10Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T10:52:52Z"
+tags: []
+related: ["2601.12098", "莫尔超晶格"]
 source_raw: "2026-2601.12098-real-symmetric-hamiltonian-enables-near-linear-scaling-for-f.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Real-Symmetric Hamiltonian Enables Near-Linear Scaling for Fast Million-Atom Electronic Structure Computations
@@ -74,8 +73,26 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：实对称哈密顿量实现近线性标度费米面提取（实对称嵌入 + shift-invert Arnoldi + LDL/Sylvester 惯性 + KD-tree）
+
+**原理**：实对称嵌入：复 Hermitian H(k)=A+iB → 2N×2N 实对称 [A,−B;B,A]（谱重复两次）——'定秩'问题转化为成熟实对称稀疏 LDL 分解；Fermi 级搜索：shift-invert Arnoldi（σ=0.78 eV TBG）+ LDL/Sylvester 惯性计数负惯性锚定谱窗；能带提取沿高对称路径用 σ=E_F；近邻搜索 KD-tree O(N log N)；TB 参数 Moon-Koshino（V_ppπ⁰=−2.7 eV/V_ppσ⁰=0.48 eV/d₀=0.335 nm/δ=0.184√3a₀/截断 4a₀）+ LAMMPS 弛豫（REBO+ILP，收敛 <10⁻¹³）；可观测量：LDOS（η=0.005 eV）/Peierls 相位磁场/Stone-Wales 缺陷 AA/AB/SP 区。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| TB 参数 | V_ppπ⁰=−2.7 eV；V_ppσ⁰=0.48 eV；d₀=0.335 nm；δ=0.184√3a₀；截断 4a₀ | §TB 参数与结构弛豫 |
+
+**适用边界**：Moon-Koshino 参数为标准近似（未含 full γₙ 修正）；LDOS 高斯展宽 η=0.005 eV；页面提取限方法框架（LDOS/磁响应结果在正文）。
+**代表作**：本文（arXiv:2601.12098）；工具链：LAMMPS(REBO+ILP) + 实对称嵌入 + shift-invert Arnoldi + KD-tree
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2601.12098]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

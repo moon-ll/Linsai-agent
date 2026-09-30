@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr"
 type: "papers"
 created: "2026-09-27T02:41:29Z"
-updated: "2026-09-27T04:58:21Z"
+updated: "2026-09-28T04:58:52Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["2506.13493", "arpes", "交变磁体", "强关联体系", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2025-2506.13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 非线性体光伏电流探测 Z2 拓扑相变（Nonlinear bulk photocurrent probe of Z2 topological phase transition）
@@ -96,11 +92,34 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非线性体光电流探测 Z₂ 拓扑相变的理论（k·p→TB→第一性三模型递进）
+
+**原理**：三模型递进：① Dirac k·p：TRIM 点最小哈密顿量，m 变号→能带反转→Berry 曲率反向→非线性电流极性反转（ZrTe₅ 参数 v_x=9×10⁵/v_y=0.3×10⁵/v_z=1.9×10⁵ m/s，|m|=12 meV，δ=0.8 meV）；δ≠0 时 m=0 带隙有限动量闭合（Weyl 相）；② Bi₂Te₃ 4×4 Dirac TB；③ 第一性原理——非线性体光电流作 Z₂ 相变探针（极性反转）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| ZrTe₅ 参数 | v_x=9×10⁵；v_y=0.3×10⁵；v_z=1.9×10⁵ m/s；|m|=12 meV；δ=0.8 meV | §低能 Dirac 模型 |
+| 解析结果 | Ω_y^{s1s2}=−s₂m/(m²+q∥²)^{3/2}（q⊥=0） | §低能 Dirac 模型 |
+
+**适用边界**：页面提取限前两模型；k·p 限带反转点附近；弛豫时间近似。
+**代表作**：本文（arXiv:2506.13493）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.13493]]
 - [[arpes]]
 - [[交变磁体]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

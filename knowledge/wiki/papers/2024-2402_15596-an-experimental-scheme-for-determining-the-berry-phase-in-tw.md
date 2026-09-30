@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2402_15596-an-experimental-scheme-for-determining-the-berry-phase-in-tw"
 type: "papers"
 created: "2026-09-27T03:41:30Z"
-updated: "2026-09-27T04:58:03Z"
+updated: "2026-09-28T04:58:17Z"
 tags: []
-related: ["2402.15596", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["2402.15596", "交变磁体", "强场超快", "量子度规", "高次谐波产生"]
 source_raw: "2024-2402.15596-an-experimental-scheme-for-determining-the-berry-phase-in-tw.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 用少周期量级的恒定电场探测二维量子材料 Berry 相位的实验方案：α-T3 晶格族（Ye, Wang & Lai, 2024）
@@ -95,11 +91,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read），arXiv:2402.15596v2 [cond-mat.mes-hall]（2024-08-21），Li-Li Ye, Cheng-Zhen Wang, Ying-Cheng Lai；代码 https://github.com/liliyequantum/Berry-phase
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：α-T₃ 晶格恒场输运的 Berry 相位依赖电流理论（Landau-Zener 绝热基 + 三时间尺度分解）
+
+**原理**：α-T₃ 晶格施加 x 方向恒定电场（A(t)=EtΘ(t)，动量平移），Landau-Zener 绝热基下解含时 Dirac 方程，电流分解带内（上/下带电子-空穴 |ξ|²−|β|²）与带间（三带两两干涉，sin2φ=2α/(1+α²) 调制权重）；Berry 相位 ϕ_λ,ζ=πζ(1−α²)/(1+α²)（锥形带）与 α 单调相关 → 电流响应可作为 Berry 相位实验判定方案；三时间尺度递进：t≪h/W 全经典瞬态（J∝Et）→ Kubo 区（J 饱和 ∝E）→ Schwinger 区（J∝tE^(3/2)）→ Bloch/Bloch-Zener 振荡；数值积分低激发连续模型（Kubo/Schwinger 区）与完整晶格模型（Bloch-Zener 区）三套验证。代码开源。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Berry 相位 | 锥形带 ϕ_λ,ζ=πζ(1−α²)/(1+α²)；平带 ϕ₀,ζ=−2πζ(1−α²)/(1+α²)；除 α=0,1 外两谷不等价 | Eq.40-41 |
+| Kubo 区设置 | eE=0.0004，ζ=+1；动量窗 eq∈[−8,8]；deq=det=0.01；截断 eqcut=0.005 | Fig.3 图注 |
+| Schwinger 区设置 | eE=0.4096；eqcut=0.0001；显示量 eJ/(eE^(3/2)et) 以 2/π² 归一化 | Fig.5 图注 |
+| 晶格模型设置 | det=0.01，depx=depy=0.002，epcut=0.001；eE=0.002–0.03 扫描 | Fig.7-8 图注 |
+
+**适用边界**：恒场理想化（有限脉冲包络效应未计）；动量积分限于有限区域保收敛（长时行为受截断影响）；α-T₃ 为理论模型晶格（真实材料实现待定）。
+**代表作**：本文（arXiv:2402.15596）；代码：github.com/liliyequantum/Berry-phase
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2402.15596]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

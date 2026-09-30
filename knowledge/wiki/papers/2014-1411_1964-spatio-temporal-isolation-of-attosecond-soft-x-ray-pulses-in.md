@@ -1,21 +1,17 @@
 ---
-
-
 title: "2014-1411_1964-spatio-temporal-isolation-of-attosecond-soft-x-ray-pulses-in"
 type: "papers"
 created: "2026-08-29T15:36:40Z"
-updated: "2026-09-12T10:56:02Z"
+updated: "2026-09-28T04:58:04Z"
 tags: []
-related: ["FROG", "RABBITT", "pump-probe", "相位匹配"]
+related: ["FROG", "RABBITT", "pump-probe", "电荷密度波", "相位匹配", "莫尔超晶格"]
 source_raw: "2014-1411.1964-spatio-temporal-isolation-of-attosecond-soft-x-ray-pulses-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 水窗区阿秒软X射线脉冲的时空隔离
@@ -86,14 +82,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[RABBITT]]
-- [[pump-probe]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -114,3 +102,14 @@ digest_level: "fulltext"
 **适用边界**：未做 RABBITT/FROG-CRAB/streaking 完整时域表征（30 as 基于光谱带宽推断非实测）；2000 nm 半周期 ~3000 as 使 CEP 不稳定引入同量级随机滑移（长时间高重频挑战）；STI 峰值产额降 5 倍（固体样品应用需提高通量/高重频）；仅氖气（氮 K 边 ~400 eV/氧 K 边 ~543 eV 需重新优化）；双阿秒爆发空间复合（软 X 泵/探针）仅概念性提及。
 **代表作**：arXiv:1411.1964；Vincenti & Quéré（attosecond lighthouse/WFR 理论）；Popmintchev 2012（mid-IR keV HHG）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[RABBITT]]
+- [[pump-probe]]
+- [[电荷密度波]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

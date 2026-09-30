@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_22584-quantum-siphoning-of-finely-spaced-interlayer-excitons-in-re"
 type: "papers"
 created: "2026-08-29T06:21:41Z"
-updated: "2026-09-26T04:58:54Z"
+updated: "2026-09-28T04:58:57Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2507.22584-quantum-siphoning-of-finely-spaced-interlayer-excitons-in-re.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 重构 MoSe₂/WSe₂ 异质结中细间距层间激子的量子虹吸效应
@@ -137,8 +133,29 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：近距层间激子的量子虹吸观测（H-type MoSe₂/WSe₂ 低温 PL/TRPL + 重频调控）
+
+**原理**：机械剥离 MoSe₂/WSe₂（hBN 封装，PDMS-PC 干法转移，N₂ 250 °C 退火 3 h），SHG 确认 H-type 堆叠（H_hh<H_hx<H_hm 层级致大 H_hh 畴）；低温 ~4 K PL/TRPL（CW 478 nm + Ti:Sa 100 fs/80 MHz；脉冲选择器降重频 1–8 MHz 匹配峰值功率；SPAD+PicoHarp 300 TCSPC；能量分辨 ~0.7 meV）——观测近距层间激子的'量子虹吸'（quantum siphoning）动力学。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 退火 | N₂ 气氛 250 °C、3 小时 | §样品制备 |
+| 重频调控 | 80 MHz → 1–8 MHz（脉冲选择器，匹配峰值功率） | §光学测量 |
+| 能量分辨 | ~0.7 meV | §光学测量 |
+
+**适用边界**：页面提取限样品与光学方法节（虹吸动力学数值在结果）；H-type 判定依赖 SHG；重频效应与激子寿命耦合需建模分离。
+**代表作**：本文（arXiv:2507.22584）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_18118-orbit-resolved-spin-holography-role-of-coulomb-foc"
 type: "papers"
 created: "2026-08-29T16:02:54Z"
-updated: "2026-09-26T05:00:18Z"
+updated: "2026-09-28T05:00:06Z"
 tags: []
-related: ["交变磁体", "相位匹配", "高次谐波产生"]
+related: ["交变磁体", "相位匹配", "量子度规", "高次谐波产生"]
 source_raw: "2026-2607.18118-orbit-resolved-spin-holography-role-of-coulomb-foc.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Orbit-resolved spin holography: role of Coulomb focusing in target-dependent polarization
@@ -149,5 +145,25 @@ CQSFA 复现了主导符号模式和数条主要TDSE条纹分支，而SFA缺乏�
 
 - [[交变磁体]]
 - [[相位匹配]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：轨道分辨自旋全息术：库仑聚焦对光电子自旋条纹的靶依赖反转（CQSFA 轨道分类 + TDSE 验证）
+
+**原理**：Coulomb quantum-orbit SFA（CQSFA）路径积分 + 四类轨道分类（Πx/Πy 符号定义：直接传播/激光偏转/前向散射/后向散射）分离各轨道类别贡献；自旋极化全息条纹（PST）由固定 CEP 下轨迹自旋极化 ⟨ζ⟩ ≈ p0×E(tr)/(κb|E|) 与通道振幅分解 χ^(μ)(p) = ΣAi^k di^k,μ exp(iSi^k) 决定——蜘蛛状条纹源于单一轨道类别内不同磁量子数 p 轨道电离通道干涉（ΔSchannel 进入 sin 项），不需要轨道间干涉。库仑聚焦机制：He⁺ 二重荷电核心长程库仑场更强 → 轨道类别 2（激光偏转）权重更大 → 第一蛛腿负极化；Xe 核心场较弱 → 类别 3（前向散射）权重更大 → 正极化——PST 极化符号的靶反转。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光参数 | 线偏振四周期脉冲；中心波长 2000 nm；峰值强度 1.825×10¹³ W/cm²（隧穿参数 γ ≲ 1）；CEP 0–2π 平均；A(t) = A0sin(ωt+δ)sin²(ωt/2Nc) | 研究方法·激光参数 |
+| 体系与 TDSE | He⁺（裸库仑 −2/r，2p 电离势近 Xe）与 Xe（Tong-Lin 势，5p3/2 Ip ≈ 0.4458 a.u.）；TDSE 三维球坐标 QPC-TDSE：九阶 B 样条 + 球谐展开、Crank-Nicolson + 分裂算子；rmax = 2200 a.u.、Nr = 5000、Nl = 112；时间步 Xe 10⁻³ / He⁺ 5×10⁻³ a.u. | 研究方法·理论方法 / 材料体系 |
+| 靶对比 | He⁺ 与 Xe 的 PMD 蜘蛛整体定性相似但 PST 更锐利：第一蛛腿极化符号相反、Xe 蛛腿更宽；He⁺ 2p3/2–2p1/2 精细结构 ≈ 7.3×10⁻⁴ eV 可忽略；动量 p < 2√Up 内类别 4 可忽略 | 主要发现与核心结论 |
+| 方法对照 | CQSFA 复现主导符号模式与数条 TDSE 条纹分支；SFA 缺乏自旋蜘蛛调制（库仑效应必要）；CQSFA-TDSE 剩余差异疑源于忽略的势垒下离子势与束缚态共振 | 主要发现与核心结论 |
+
+**适用边界**：库仑聚焦归因未隔离（两靶还在束缚轨道/偶极矩阵元/短程势上不同，需受控势参数扫描唯一归因）；单一活电子处理 j = 3/2 流形 + 线偏少周期场；忽略连续区 SOC 与自旋进动；动量分辨自旋探测的统计量/自旋偏振计效率/CEP 与焦点体积平均等实验因素未量化；分子体系拓展需多中心势与分子 SOC 处理。
+**代表作**：Chen, Li, Liu, He, Figueira de Morisson Faria, He（上海交大/UCL，arXiv:2607.18118）。强场接口：偏转 vs 前向散射轨迹竞争与 HHG 效率调控同源；自旋纹理条纹符号变化可能携带量子几何信息——QPM 框架可移植到自旋分辨的强场相位测量。
+*方法卡回补 2026-09-28*

@@ -267,3 +267,19 @@ IR 和 XUV 同时聚焦到 TOF-MBES 的灵敏区域。在激光修饰的电离�
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亚 50 as 有源延迟稳定的 LIZARD 干涉仪（10 kHz CPA + 2.5 m 臂 stick-slip 位移台 + TOF-MBES）
+
+**原理**：LIZARD（激光修饰电离信号）：IR 与 XUV 同时聚焦 TOF-MBES 灵敏区，存在两条双光子量子路径实现亚 50 as 有源延迟稳定；平台：Ti:Sa CPA（23 fs/2 mJ/10 kHz）+ 连续 Ar 气喷 HHG 介质 + 干涉仪臂长 ~2.5 m + SmarAct stick-slip 位移台（行程 10 cm/精度 1 nm）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 平台 | Ti:Sa CPA 23 fs/2 mJ/10 kHz；Ar 气喷；TOF-MBES；臂长 ~2.5 m；SmarAct 行程 10 cm/精度 1 nm | §实验平台 |
+
+**适用边界**：页面提取限实验平台与 LIZARD 原理开头（稳定精度与测量结果在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2012.09528）
+*方法卡回补 2026-09-28*

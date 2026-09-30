@@ -183,3 +183,21 @@ I now have comprehensive information about this paper. Let me compile the struct
 - [[固体高次谐波]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：室温金属交变磁体自旋劈裂的多源同步辐射 ARPES 观测（hν 扫描 kz 重建 + 四束线互补）
+
+**原理**：hν 依赖 ARPES 扫面外动量 kz：自由电子末态色散与 DFT 体带比对定内势 V₀ 与 kz 轨迹，固定 kz 面内旋转方位角重建自旋劈裂（SS）在 3D 动量空间的周期性演化；双生长路线：CVT（001) 面毫米级单晶（Cr:Sb:I₂=1:1:0.1，双温区 750/850 ℃ 保温两周）与自熔剂法 (100) 面针状单晶（Cr:Sb=3:7，1000 ℃ 保温 20 h 缓冷 100 h）；四束线互补覆盖宽 hν（11–650 eV）重建全 3D 劈裂图。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 测量温度/真空 | SSRF/HiSOR ≈30 K；SPring-8 ≈77 K；优于 2×10⁻¹⁰ Torr 原位解理 | §Experimental |
+| 束线/分析器 | SSRF BL03U（DA30，p 偏振，40–120 eV）；BL09U（DA30，94–144 eV）；HiSOR BL09A（PHOIBOS 150，11–40 eV）；SPring-8 BL25SU（DA30，C⁺ 圆偏振，400–650 eV 软 X） | §Experimental |
+| 生长 | CVT：T_L=750 ℃、T_H=850 ℃、两周；自熔剂：Cr:Sb=3:7、1000 ℃×20 h、100 h 缓冷至 750 ℃ | §样品 |
+
+**适用边界**：软 X 段（77 K）与 VUV 段（30 K）温度不一致引入对比误差；末态色散法 kz 定标依赖自由电子近似（内势经验拟合）；解理面表面态贡献需 hν 依赖甄别。
+**代表作**：本文（arXiv:2405.12679）；束线：SSRF BL03U/BL09U + HiSOR BL09A + SPring-8 BL25SU
+*方法卡回补 2026-09-27*

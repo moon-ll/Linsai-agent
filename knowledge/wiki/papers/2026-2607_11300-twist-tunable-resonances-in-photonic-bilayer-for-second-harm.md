@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_11300-twist-tunable-resonances-in-photonic-bilayer-for-second-harm"
 type: "papers"
 created: "2026-08-29T05:42:16Z"
-updated: "2026-09-26T05:00:16Z"
+updated: "2026-09-28T05:00:04Z"
 tags: []
-related: ["Twist tunable resonances in photonic bilayer for second harmonic generation", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Twist tunable resonances in photonic bilayer for second harmonic generation", "强场超快", "相位匹配", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.11300-twist-tunable-resonances-in-photonic-bilayer-for-second-harm.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Twist tunable resonances in photonic bilayer for second harmonic generation
@@ -95,6 +91,25 @@ digest_level: "fulltext"
 - [[Twist tunable resonances in photonic bilayer for second harmonic generation]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭曲光子双层莫尔共振增强 SHG 的解析理论（TTR 共振 + 临界扭转角两区间标度律）
+
+**原理**：两层低对比度介电平板（面内极化率 α(ρ) = α₀ + Σαₙe^{ing·ρ}，|αₙ|≪α₀ 中心对称）相对扭转 φ 形成莫尔倒格矢，导模共振频率 Ω(|g₁+g₂|) = Ω[2g₀cos(φ/2)] 随扭转角连续调谐（twist-tunable resonance, TTR）；入射频率 ω 解波动方程得导模近场 → 二阶极化 P⁽²⁾ = χ̂E⊗E → 2ω 前向 SHG 强度。核心标度律由临界扭转角 φ_c = 2arcsin[Ω/(2cg₀)] 分区：φ < φ_c 莫尔衍射通道开放（导模泄漏、Q 受限）K ∼ (α₁/α₂)⁸；φ > φ_c 通道关闭（泄漏抑制、Q 与 SHG 效率大幅上升且宽谱近恒定）K ∼ (α₀/α₁)⁸。SHG 增强的共振形式与辐射耦合宽度 Γ₀、通道衰减 Γ 均给出闭式。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算参数 | α₀g₀ = 0.2、α₁g₀ = 0.02、α₂g₀ = 0.01（图 2/3）；参考强度 I⁽²⁾₀ = 8πω²χ²E_in⁴（无 TPB 同一非线性晶体）；同时做全基数值与解析推导对照 | 研究方法 |
+| 临界角 | 图 3 参数下 φ_c ≈ 48°；K 与 Γ_eff 在 φ_c 附近均呈数量级跃变（解析虚线与全基数值实线吻合） | 主要发现与核心结论 |
+| 闭式公式 | 共振增强 K = [cβ|t₀(2Ω)|/(2πΩ²)]²·Γ₀²Ω²/[(ω−Ω_r)²+(Γ₀+Γ)²]²；辐射耦合宽度 Γ₀ = 16π³Ω³βΛ²(α₁/c)⁴|t₀(Ω)|²；通道衰减 Γ = 16πg₀βα₂²|t_p(Ω)|²√(sin²(φ_c/2)−sin²(φ/2))·H(φ_c−φ)；半高半宽 Γ_eff = √(√2−1)(Γ₀+Γ) | 主要发现与核心结论·定量公式 |
+
+**适用边界**：忽略吸收（实际体系吸收/散射/缺陷会降低 Q 与增强倍数）；仅保留 P⁽²⁾ 局域项（非局域场梯度项影响 SH 衍射束未及）；只研究 Ω(|g₁+g₂|) 对称 TE 导模（TM/反对称/多扭转未探）；无限周期假设（有限尺寸边缘效应与远场整形未验）；动态扭转调谐与层间距稳定性的实验实现未及；强飞秒脉冲耦合近场的损伤阈值未评估。
+**代表作**：arXiv 2607.11300（TPB 扭转可调共振 SHG）。强场接口：把'扭转角'当宏观机械旋钮连续调谐近场增强峰至泵浦/谐波波段——HHG/片上阿秒源的可重构场增强腔候选；φ_c 附近数量级跳跃可用于非线性发射方向性反推局域对称性。
+*方法卡回补 2026-09-28*

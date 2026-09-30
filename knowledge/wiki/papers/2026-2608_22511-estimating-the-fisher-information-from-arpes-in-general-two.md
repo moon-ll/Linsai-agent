@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_22511-estimating-the-fisher-information-from-arpes-in-general-two"
 type: "papers"
 created: "2026-09-26T12:31:40Z"
-updated: "2026-09-27T04:58:49Z"
+updated: "2026-09-28T05:00:18Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["arpes", "强场超快", "量子度规"]
 source_raw: "2026-2608.22511-estimating-the-fisher-information-from-arpes-in-general-two.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Estimating the Fisher Information from ARPES in general two-band models
@@ -85,4 +81,22 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：从 ARPES 估计任意两能带系统的 Fisher 信息（二色散系数 D = Pauli 测量 → CFI = QFI 的最优化构造）
+
+**原理**：把 ARPES 光发射与 Pauli 测量联系起来：将效应矢量 v = (M_A, M_B)ᵀ 分解为 v†v = a𝟙 + g·σ，得测量轴 m̂ = g/a（只依赖轨道矩阵元、不依赖哈密顿量本征矢量）；关键定理——只要 M_A ∦ M_B，总存在局域偏振选择使二色散系数 D = (I₁−I₂)/(I₁+I₂) 精确等价于沿最优轴 m̂ ∝ ∂n̂ 的 Pauli 测量（CFI_m̂ = QFI，附录 B 给出构造性算法）；态层析不需要——单原子（石墨烯）与双原子（hBP）材料复杂度相同。QFI = 4g 是纯态参数依赖的最一般刻画（量子度规是 λ = k 的特例）。散射效应（EDAC 代码，30 阶散射、l_max = 15、482 原子团簇）使初始 OAM 为零的轨道也能通过 Diamond 效应在正常入射下产生圆二色依赖。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算参数 | 紧束缚近似 + 长度规范 + EDAC 散射；单光子能量 ħω = 40 eV；石墨烯内势 V₀ = 17 eV、非弹性平均自由程 5 Å、散射阶数 30、l_max = 15、角网格 1°、团簇 R = 20 Å（482 原子）、功函数 W = 6 eV；hBP 内势 10 eV、422 原子团簇（借用 Ga/As 4p 径向积分与相移） | 研究方法·ARPES 矩阵元 / 材料体系 |
+| 验证精度 | state-only（固定矩阵元只变态）：ARPES 估算的 CFI 对石墨烯与 hBP、度规迹 Tr[g] 与应变响应 ϵ 在除 Γ 点外所有 k 点精确等于最优 QFI——符合精度 10⁻⁷；full（矩阵元与态同变）出现表观上界违反（优化偏振只在中心 λ 值做，偏离后 D 不再对应固定轴测量）；可重构 QFI 区域主要在带隙小的区域（态变化占主导） | 主要发现与核心结论 |
+
+**适用边界**：需良好偏振控制 + 光发射矩阵元的深入理解（找产生 Pauli 测量的偏振是自然下一步）；逐点重优化偏振（五点模板每 λ 点独立优化——原则上更多 k 点全等但需极精细控制）；单光子能量/单电子移除谱函数（多体效应）忽略；hBP 借用 Ga/As 4p 数据（B/P 2p 不可得——定量细节待真实参数复核）；优化问题本质欠定（最优轴与偏振矢量不唯一）；矩阵元自身参数依赖的系统处理未解决。
+**代表作**：arXiv:2608.22511。强场接口：量子度规 k 分辨图是强场光学响应（HHG/非线性光学）的几何根源（Ahn-Guo-Nagaosa-Vishwanath 共振光学响应理论）——本文提供 ARPES 读出量子几何的实验路径，作为 HHG-量子几何课题的对角实验验证思路；QFI 相对任意参数 λ 的框架天然适配外场调控（λ 可为应变/磁场/交变磁序参量/光场驱动参数）；'带隙小处 Tr[g] 可重构性好'提示近狄拉克点/带隙闭合区（量子几何发散、HHG 最敏感处）最有希望实现几何-谱学对照。
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_08764-ultrafast-pulse-retrieval-from-partial-frog-traces-using-imp"
 type: "papers"
 created: "2026-08-29T03:45:13Z"
-updated: "2026-09-26T04:59:10Z"
+updated: "2026-09-28T04:59:11Z"
 tags: []
-related: ["2511.08764", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "瞬态吸收光谱", "阿秒条纹相机"]
+related: ["2511.08764", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "啁啾脉冲放大", "强场超快", "瞬态吸收光谱", "阿秒条纹相机"]
 source_raw: "2025-2511.08764-ultrafast-pulse-retrieval-from-partial-frog-traces-using-imp.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:06Z"
 merged_from: ["wiki/papers/2511.08764.md"]
-
-
 ---
 
 • # Ultrafast Pulse Retrieval from Partial FROG Traces Using Implicit Diffusion Models
@@ -156,7 +152,25 @@ FROG（Kane & Trebino 1993, JOSA B）通过自参考方案——脉冲分裂为�
 - [[FROG]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
+- [[啁啾脉冲放大]]
 - [[强场超快]]
 - [[瞬态吸收光谱]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：部分 FROG 迹线的超快脉冲检索（扩散模型 vs VGG/Seq2Seq，22k 合成样本）
+
+**原理**：合成数据：sinc 包络 + 线性啁啾/SPM/三次相位的超短脉冲（t_FWHM 20–29 fs 等四参数扫描），完整 SHG-FROG 迹线沿频率/延迟各 8× 下采样得 32×32 输入谱图（22,000 样本，18k/2k/2k 划分）；比较 VGG CNN、注意力 Seq2Seq 与扩散模型从部分 FROG 迹线检索脉冲（CapsNet/ResNet/DenseNet 补充基准，PyTorch）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数据 | 22,000 样本（18k 训练/2k 验证/2k 测试）；32×32 谱图（8× 下采样）；窗口 100 fs/256 点 | §数据生成 |
+| 参数范围 | t_FWHM∈[20,29] fs；a_chirp∈[0.01,0.02] fs²；b_SPM∈[5,8.9] W⁻¹；c₃∈[10⁻⁴,4×10⁻⁴] fs⁻³ | §数据生成 |
+
+**适用边界**：页面提取限数据与模型清单（检索精度结论在后续）；合成脉冲族限四参数流形；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2511.08764）
+*方法卡回补 2026-09-28*

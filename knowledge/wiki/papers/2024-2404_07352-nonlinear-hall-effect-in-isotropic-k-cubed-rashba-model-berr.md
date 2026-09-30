@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2404_07352-nonlinear-hall-effect-in-isotropic-k-cubed-rashba-model-berr"
 type: "papers"
 created: "2026-09-26T22:51:44Z"
-updated: "2026-09-27T04:58:04Z"
+updated: "2026-09-28T04:58:19Z"
 tags: []
-related: ["强场超快"]
+related: ["2404.07352", "强场超快"]
 source_raw: "2024-2404.07352-nonlinear-hall-effect-in-isotropic-k-cubed-rashba-model-berr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 非线性霍尔效应的 Berry 曲率偶极工程：面内磁场调控的各向同性 k³ Rashba 模型
@@ -101,8 +97,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：各向同性 k 立方 Rashba 模型的非线性霍尔效应理论（k·p 对角化 + 半经典 Boltzmann 二阶输运）
+
+**原理**：有效 k·p 哈密顿量（各向同性 k 立方 Rashba + Zeeman 项 Δ=(Bₓ,B_y,Δ_z)）对角化能带，解析求 Berry 曲率与 BCD；半经典 Boltzmann 输运恒定弛豫时间近似下电场二阶展开，分解线性/非线性霍尔电导，分离本征（拓扑/Berry 曲率偶极）与半经典（费米面三角扭曲）贡献；Luttinger 参数与量子阱内建场解析给出 Rashba 参数 α 与自旋算符系数；扫描 B 与 Δ_z 相对大小及方位角 ψ 建立非线性霍尔角依赖相图。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | γ₁=7、γ₂=1.9；eF=5×10⁶ eV/m；Lz=8.3 nm；m、α、s₀/s₁ 由 Luttinger 参数解析式给出 | §参数表 |
+| 图2 条件 | Δz=0.4 meV；B=1.8 meV；eEy=1 eV/m；展宽 Γ=5×10⁻⁵ eV | §参数表 |
+| 图3 扫描 | B=0.2 meV（B<Δz）与 1.8 meV（B>Δz）；ψ∈[0,2π]；µ≤40 meV | §参数表 |
+
+**适用边界**：恒定弛豫时间近似（散射机制细节缺失）；k·p 单带有效模型限窄动量窗口；二阶展开限弱场非线性区。
+**代表作**：本文（arXiv:2404.07352）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2404.07352]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

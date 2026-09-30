@@ -163,3 +163,20 @@ merged_from: ["wiki/papers/2606.13454.md"]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：平衡传播机（EP）的 SPIM 光学求值（Mattis 问题线性组合 + FPD 并行 + ±π/4 近似学习规则）
+
+**原理**：EP 双层级联（推理 β=0 弛豫+学习 ±β nudge 差分）在 SPIM 光学硬件求值：能量泛函 B+I 分解为 rank-1 Mattis 问题线性组合 J_ij=(1/K)Σλ_kξ_k,iξ_k,j（全可编程）；FPD 焦平面分割使单次相机测量并行读出多个 Hamiltonian（SLM 213 相位台阶，macropixel 30×15）；±π/4 单次有限差分近似学习规则使测量次数减半、推理加速一倍而不牺牲精度（MNIST 模拟：Approx LR 97.69±0.17% vs Exact 97.78±0.23%；去自耦合在近似规则下灾难性退化 48.77%）；参数更新：连续变量 SGD、二值 ξ 用 BOP。Wine 数据集实验（3 类/13 特征，batch 2，4 epoch=45,440 迭代 ~3 h）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| SPIM 求值 | n_SPIM=2N_d×(n_free+2n_nudge)+1；n_free=10、n_nudge=5 | §SPIM 光学求值 |
+| 实验 | λ=532 nm CW；SLM X15213S（213 台阶）；f₁=500 mm；12-bit CMOS；macropixel 30×15 | §实验装置 |
+
+**适用边界**：±π/4 有限差分对应重标度耦合矩阵 J̃（对角重标度+非对角 √2 因子）——与精确规则不完全兼容（MNIST 验证不损害精度）；ξ 二值化；页面提取限方法节（Wine 精度在结果）。
+**代表作**：本文（arXiv:2606.13454）；硬件：Hamamatsu X15213S SLM + Basler CMOS
+*方法卡回补 2026-09-28*

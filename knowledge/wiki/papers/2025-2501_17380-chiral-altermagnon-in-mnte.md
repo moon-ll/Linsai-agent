@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2501_17380-chiral-altermagnon-in-mnte"
 type: "papers"
 created: "2026-08-29T03:17:30Z"
-updated: "2026-09-26T04:58:34Z"
+updated: "2026-09-28T04:58:39Z"
 tags: []
-related: ["2501.17380", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["2501.17380", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位"]
 source_raw: "2025-2501.17380-chiral-altermagnon-in-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:24Z"
 merged_from: ["wiki/papers/2501.17380.md"]
-
-
 ---
 
 • # Chiral Altermagnon in MnTe
@@ -108,6 +104,25 @@ merged_from: ["wiki/papers/2501.17380.md"]
 ### 潜在研究方向（Future Directions）
 明确区分小能量劈裂与纯寿命效应（或两者共同）对观测到的 CAM（chiral altermagnon）响应的贡献；将 CD-RIXS 探测扩展到更多交变磁体系（如 CrSb、MnTe 以外的 g/i 波材料）以验证普适性；探索手性磁振子在自旋电子学与量子技术中的潜在应用（如手性自旋流、相干磁振子逻辑器件）；研究手性磁振子与其它激发（声子、光学模式）的耦合动力学。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MnTe 手性交变磁振子的 CD-RIXS 观测（Sn 助熔剂单晶 + Mn L₃ 边圆二色 + D₆h 对称性分析）
+
+**原理**：Sn 助熔剂法生长 MnTe（Mn:Te:Sn=1:1:20，960 °C 均质化 12 h、100 h 缓冷至 840 °C 离心）；ESRF ID32 圆二色 RIXS（Mn L₃ 边 640 eV，左右旋圆偏对比，综合分辨 ~21 meV，30 K，动量沿 (0.2,0,ℓ) 与 (h,0,0.5) r.l.u. 扫描）观测 ~35 meV 处手性磁振子（chiral altermagnon）肩峰的圆二色性；理论：QE 自旋极化 DFT（ONCVPSP，PBE+U U=4.0/J=0.97 eV，130 Ry，16×16×8 k 网格）+ 多体团簇计算复现 Mn 2p→3d 共振 + D₆h 对称性分析把 RIXS 张量 A₂g 反对称分量联系手性磁振子（量子谐波 γ_k 描述动量依赖散射顶点）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 单晶生长 | Mn:Te:Sn=1:1:20 摩尔比；10 h 升至 960 °C 均质化 12 h；100 h 缓冷至 840 °C；离心去 Sn | §样品 |
+| RIXS | Mn L₃=640 eV；分辨 ~21 meV；30 K；动量 (0.1,0.1,0.5) 及两扫描方向（a=b=4.17 Å、c=6.75 Å） | §XAS/RIXS |
+| DFT | QE v7.4 + ONCVPSP v3.3.1；U=4.0 eV、J=0.97 eV；130 Ry；16×16×8（MnTe）/12×12×12（MnO） | §理论 |
+
+**适用边界**：信号为轻微失谐于 L₃ 荧光峰的肩峰（谱峰分离度有限）；团簇计算限局域多重态；手性归属依赖对称性指认（A₂g 分量）。
+**代表作**：本文（arXiv:2501.17380）；束线：ESRF ID32
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -116,4 +131,6 @@ merged_from: ["wiki/papers/2501.17380.md"]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->

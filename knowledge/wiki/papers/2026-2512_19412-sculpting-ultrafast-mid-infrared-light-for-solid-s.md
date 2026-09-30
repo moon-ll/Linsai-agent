@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2512_19412-sculpting-ultrafast-mid-infrared-light-for-solid-s"
 type: "papers"
 created: "2026-08-29T17:09:06Z"
-updated: "2026-09-26T04:59:31Z"
+updated: "2026-09-28T04:59:27Z"
 tags: []
-related: ["2512.19412", "Berry曲率", "FROG", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "瞬态吸收光谱", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.19412", "Berry曲率", "FROG", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "瞬态吸收光谱", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2512.19412-sculpting-ultrafast-mid-infrared-light-for-solid-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:13Z"
 merged_from: ["wiki/papers/2512.19412.md"]
-
-
 ---
 
 # 整形超快中红外光用于固体高次谐波产生
@@ -290,6 +286,23 @@ I have enough content. Let me compile the structured notes.
 - [[强场超快]]
 - [[相位匹配]]
 - [[瞬态吸收光谱]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超快 MIR 光束整形的固体 HHG 方位角控制（ELI-ALPS 3.2 µm 100 kHz + 被动式无 SLM 整形）
+
+**原理**：ELI-ALPS MIR 光源（3.2 µm/~45 fs/4 cyc/100 kHz/~140 µJ/I_peak=1.6×10¹² W/cm²）+ 被动式（无 SLM）光束整形策略——超快 MIR 光束整形用于固体 HHG 方位角控制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MIR 光源 | 3.2 µm；~45 fs（4 cyc）；100 kHz；~140 µJ；I_peak=1.6×10¹² W/cm² | §实验平台 |
+
+**适用边界**：页面提取限实验平台与整形策略开头（方位角控制结果在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2512.19412）；装置：ELI-ALPS
+*方法卡回补 2026-09-28*

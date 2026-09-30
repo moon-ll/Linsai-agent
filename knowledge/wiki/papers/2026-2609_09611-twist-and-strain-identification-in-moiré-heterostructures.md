@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2609_09611-twist-and-strain-identification-in-moiré-heterostructures"
 type: "papers"
 created: "2026-09-25T18:23:59Z"
-updated: "2026-09-27T04:58:51Z"
+updated: "2026-09-28T05:00:21Z"
 tags: []
-related: ["Twist and strain identification in moiré heterostructures", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Twist and strain identification in moiré heterostructures", "general-moire-strong-field-probe-20260726", "强场超快", "量子度规"]
 source_raw: "2026-2609.09611-twist-and-strain-identification-in-moiré-heterostructures.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:01:00Z"
 merged_from: ["wiki/papers/2609.09611.md"]
-
-
 ---
 
 • # 莫尔异质结构中扭转与应变的识别（Twist and strain identification in moiré heterostructures）
@@ -185,4 +181,26 @@ I now have comprehensive information. Let me compile the structured research not
 - [[Twist and strain identification in moiré heterostructures]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：莫尔扭转-应变反解框架（共轭结构求解 + 不变量判型 + 弹性能/LDOS 双约束）
+
+**原理**：用均匀应变张量 E 与扭转角 θ 参数化双层莫尔几何（Park–Madden 变换 + 8 整数共轭结构），证明仅凭莫尔波长（3 个标量方程对 4 个未知数）反解必然落入以全局旋转 φ 参数化的连续无穷族；以基准无关不变量 TrE 与 detE 判定应变类型（纯剪切 TrE=0、纯单轴 (TrE)²/detE≈−4.41）、以最小弹性能收窄解族、以共轭结构的紧束缚 LDOS 指纹（AA/AB 区对照实验 dI/dV）做决定性二次约束。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 弹性能参数 | Eelastic = (λ/2)(εxx+εyy)² + μ(εxx²+εyy²+2εxy²)，石墨烯 λ ∼ 2 eV/Å²、μ ∼ 10 eV/Å² | 研究方法 |
+| 应变判据 | 石墨烯泊松比 ν≈0.16，纯单轴 (TrE)²/detE ≈ −4.41；剪切/单轴换算 εs ≈ 0.6εu、εb ≈ ε′b + 0.4εu、方向差 45° | 研究方法 |
+| 样本一（原子分辨） | Huder et al. 数据 8 整数 (56,31,−30,19,56,32,−31,18) → θ≈1.25°，单轴 εu≈0.38% + 小双轴 εb≈−0.04% | 主要发现与核心结论 |
+| 样本二（莫尔分辨） | L1=10.56 nm、L2=10.65 nm、L3=11.97 nm；剪切/单轴/双轴三解弹性能 0.072/0.106/10.360 meV/Å²（应变越大剪切越有利） | 主要发现与核心结论 |
+| 样本三（等长 LM≈13 nm） | 剪切/混合/单轴解 θ=−1.252°/−1.235°/−1.167°，弹性能 2.389/2.694/3.886 meV/Å²，三者 LDOS 显著不同 | 主要发现与核心结论 |
+| 解析解（β=60° 三角图案） | 纯剪切 ξ=0 → φ=60°，纯单轴 ξ≈1.1652 → φ≈81.2°，混合 ξ=0.5 → φ≈69.5%；弹性能 Eelastic=(2/9)[9μ+ξ²(4λ+5μ)]tan²(θ/2) | 主要发现与核心结论 |
+
+**适用边界**：假设单个莫尔胞内应变均匀、忽略原子弛豫（单轴解计入弛豫后可能坍缩为剪切解）；弹性能极小只是先验最可能（不能排除高弹性能真实构型）；LDOS 对照依赖 STS 分辨率与 AA/AB 区可分辨，埋层不可分辨的多层体系流程繁琐；以双层石墨烯为例（ν≈0.16 不可直接搬用其它材料）。
+**代表作**：扭曲应变双层石墨烯 TSBG 三样本分析（本文）；样本一对照 Huder et al. 2018 PRL。
+*方法卡回补 2026-09-28*

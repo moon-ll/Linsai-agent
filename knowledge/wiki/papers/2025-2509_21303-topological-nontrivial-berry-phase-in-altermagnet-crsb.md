@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2509_21303-topological-nontrivial-berry-phase-in-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:40:18Z"
-updated: "2026-09-26T04:59:03Z"
+updated: "2026-09-28T04:59:05Z"
 tags: []
-related: ["2509.21303", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2509.21303", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "拓扑绝缘体", "贝里相位", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.21303-topological-nontrivial-berry-phase-in-altermagnet-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1007/s11433-026-2957-5"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:59Z"
 merged_from: ["wiki/papers/2509.21303.md"]
-
-
-
 ---
 
 • # Topological nontrivial berry phase in altermagnet CrSb
@@ -198,6 +192,24 @@ CrSb 具有六方 NiAs 型结构（空间群 P63/mmc），是典型的 g 波交�
 
 **来源**: Du et al., arXiv:2509.21303v1 (2025), DOI: 10.1007/s11433-026-2957-5
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体 CrSb 拓扑非平庸 Berry 相位的输运+理论验证（CVT 单晶 + 高场 LK/SKEAF + WTBM）
+
+**原理**：CVT 生长 CrSb 体单晶（Cr:Sb=1:1 + I₂ 10 mg/cm²，950/850 °C 两周，2×2×0.05 mm³，XRD 半高宽 0.05°）；输运：PPMS-7T + 水冷磁体至 35 T，四探针反转磁场极性消假信号；高场分析链：SdH 分量 FFT 提频率 → Lifshitz-Kosevich 拟合温度依赖提有效质量 → 多带 LK 拟合 1.6 K 相位偏移 + Landau level fan diagram 独立验证 Berry 相位 + 二阶导 −d²ρ/dB² 突出塞曼分裂；理论：VASP PBE（400 eV，11×11×9）→ WANNIER90 WTBM → WANNIERTOOLS 费米面 + SKEAF 极值截面积——确认拓扑非平庸 Berry 相位。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVT 生长 | I₂ 10 mg/cm²；950 °C 源区/850 °C 生长区；两周；EDX Cr:Sb≈1:1 | §材料制备 |
+| DFT 设置 | VASP PBE；400 eV；k 网格 11×11×9 | §第一性原理计算 |
+
+**适用边界**：页面提取限方法节（Berry 相位数值与截面在结果）；LK 拟合的多带分解依赖先验带数假设；页面提取限方法框架。
+**代表作**：本文（arXiv:2509.21303）；工具链：PPMS + 35 T 水冷磁体 + WANNIER90 + WANNIERTOOLS + SKEAF
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -208,6 +220,8 @@ CrSb 具有六方 NiAs 型结构（空间群 P63/mmc），是典型的 g 波交�
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[贝里相位]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

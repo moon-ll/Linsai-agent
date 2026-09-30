@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s"
 type: "papers"
 created: "2026-08-29T11:59:33Z"
-updated: "2026-09-26T05:00:03Z"
+updated: "2026-09-28T04:59:53Z"
 tags: []
-related: ["Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
+related: ["Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes
@@ -114,4 +110,26 @@ digest_level: "fulltext"
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转 SrTiO₃ 膜莫尔界面的光学指纹鉴定（Raman 低波数剪切模 + SHG 干涉模型 + DFT/AIMD 界面判定）
+
+**原理**：PLD 生长 + 化学剥离 + CO₂ 激光退火制备 36°（近 Σ5）扭转 SrTiO₃ 双膜；光学判定界面结构与对称性：① 非对角圆偏振 Raman 通道发现 ~12 cm⁻¹ 低波数新峰（单层区与对角通道均无、对体相立方-四方相变不敏感），由莫尔折叠频率估算（~100 cm⁻¹）排除折叠机制；② AIMD（30 K，极化率自相关 Fourier 变换取 Raman 谱）对照三种界面结构，仅 SrO-TiO₂ 非对称终止界面复现 5–10 cm⁻¹ 层间剪切模（近二重简并、非对角 Raman 选择性）；③ DFT 形成能相图确认 SrO-TiO₂ 在 SrTiO₃ 稳定区内能量最低且具强极性/手性；④ 角度依赖反射 SHG 用多层干涉模型（表面偶极 + 体四极/磁偶极 + 界面偶极项）拟合提取界面非线性幅度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品制备 | RHEED 辅助 PLD：(001) SrTiO₃ 上 Sr₃Al₂O₆ 12 nm（水溶性牺牲层）/ SrTiO₃ 20 nm；PMMA 支撑剥离转移至蓝宝石；950 °C、10⁻⁶ Torr 退火 1 h；第二片 36° 扭转堆叠后 1000 °C、75 mTorr O₂ 中 CO₂ 激光退火 200 s | 研究方法·样品制备 |
+| 结构表征 | AFM 表面 RMS = 345 pm；HAADF-STEM（Titan Themis G3 双球差校正，300 kV，会聚半角 25 mrad）：界面无范德华间隙，Sr 原子柱间距比体相大 10% | 研究方法·结构表征 / 主要发现 |
+| Raman | 532 nm 连续光 2 mW，100× NA=0.9，3000 g/mm + notch 滤波；150/50/10 K（跨 ~105 K 相变）；界面剪切模 ~12 cm⁻¹（滤波截止 11 cm⁻¹，真实频率可能更低）；伴随 15 cm⁻¹ AFD 软模与 170 cm⁻¹ TO2 模 | 研究方法·光学测量 / 主要发现 |
+| SHG | FLINT 振荡器 + Levante IR OPO + HarmoniXX：~120 fs、76 MHz、800 nm；40×（f=5 mm，NA_eff=0.25）光斑 ~2 µm；100 mW、入射角 20°（后焦面偏移 1.7 mm 引入 Ez）；785 nm 短通 + 400 nm 带通 + 单光子计数器 | 研究方法·光学测量 |
+| SHG 定量 | 表面/体相参数 A₁₁=42.4、A₁₂=0.3、A₂₁=−4.2；界面参数 A₃₁=24.7、A₃₂=−14.9；界面相对幅度 |A₃₁+iA₃₂|/|A₁₁+iA₁₂| ≈ 0.68；有效 χ⁽²⁾ ≈ 2 pm/V（有效厚度 1 nm 假设）；主导分量 zzz | 主要发现与核心结论 |
+| DFT/AIMD | Quantum ESPRESSO，OPIUM 模守恒赝势，PBE+D3；弛豫 80 Ry、6×6×1（收敛 10⁻⁶ Ry）、力 10⁻³ Ry/Bohr；非线性光学 SCF 6×6×1 / NSCF 30×30×1（10⁻¹⁰ Ry）；AIMD 30 K BO、步长 1 fs、每 50 fs 速度重标定、总轨迹 ~25 ps、每 100 fs 取极化率 | 研究方法·第一性原理计算 |
+
+**适用边界**：36° 大角度小周期 Σ5 体系（小角度大周期莫尔平带区未及）；界面终止由退火自发选择（SrO-SrO/TiO₂-TiO₂ 可控切换与单一手性定向未实现）；AIMD 有限时间窗与超胞尺寸限制频率精度；界面 χ⁽²⁾ 的近共振增强与有限虚部需波长依赖系统研究；电子能带（平带/关联态）尚未实验测量（需 ARPES/STS）。
+**代表作**：本页题录（arXiv 2606.06289，扭转 SrTiO₃ 膜莫尔超晶格光学签名）。强场接口：~12 cm⁻¹（≈0.36 THz）界面剪切模可作 THz 相干激发靶标；界面 χ⁽²⁾ ~2 pm/V（zzz 主导）可在强场 HHG 中分辨体四极与界面偶极通道。
+*方法卡回补 2026-09-28*

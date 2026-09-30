@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi"
 type: "papers"
 created: "2026-09-26T22:42:22Z"
-updated: "2026-09-27T04:58:45Z"
+updated: "2026-09-28T04:59:57Z"
 tags: []
-related: ["arpes", "交变磁体", "固体高次谐波", "强场超快"]
+related: ["arpes", "交变磁体", "固体高次谐波", "强场超快", "贝里联络", "量子度规"]
 source_raw: "2026-2606.20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # All-In-All-Out 烧绿石铱酸盐：交变磁体的非共线自旋轨道对应物
@@ -98,4 +94,25 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：烧绿石铱酸盐 AIAO 态的非共线 d 波交变磁对应物判定（j_eff=1/2 紧束缚 + 磁空间群 co-irrep + J=3/2 低能模型）
+
+**原理**：从烧绿石格点上 Ir⁴⁺（5d⁵）的 j_eff=1/2 紧束缚模型出发（最近邻跃迁 T = tI₂ + it'd·σ，含 Slater-Koster 直接 dd 积分与配体介导 pdπ 二阶跃迁），自洽平均场求解 AIAO 序（序参量按 m-3m 点群 A₂g⁻ 不可约表示变换：破时间反演、保反演与平移、净磁化零，含净磁八极与三十二极矩）；用磁空间群 Fd-3m′（No. 227.131）co-irrep 分析证明'磁子晶格由含四重旋转的晶体对称联系'= d 波交变磁标志；把 Γ 点四重态映射到类 Luttinger-Kohn 的 J=3/2 赝自旋模型（单胞内 4 个 Ir j_eff=1/2 相干叠加的分子轨道）解释 S=1/2 模型没有的 Γ 点劈裂。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 代表参数组 | (U, ddσ, ddπ, ddδ, pdπ²/Δ_pd) = (0.56, −1.0, 0.8, 0.0, 1.0)（以 pdπ²/Δ_pd 为能量单位；相图金属区，结论对参数选择不敏感） | 研究方法·模型与关键参数表 |
+| 平均场序参量 | 有效自旋长度 S = 0.1084（AIAO 相自洽结果） | 研究方法·参数表 |
+| AIAO 几何 | 四面体顶点 r₁=(0,0,0)、r₂=(0,½,½)、r₃=(½,0,½)、r₄=(½,½,0)；磁矩方向 êᵢ = 1/√3 组合（全进四面体） | 研究方法·参数表（式 5/6） |
+| 对称性标注 | AIAO 序参量 A₂g⁻；磁空间群 Fd-3m′（No. 227.131，母群 Fd-3m1′ No. 227.129）；非磁能带 E₁g（Kramers 二重、X₅/Γ₁₀ 四重）→ AIAO 后 1Eg、2Eg（Bilbao） | 研究方法·参数表（Table I/II） |
+
+**适用边界**：最近邻近似且只保留 j_eff=1/2 流形（j_eff=3/2 全占据冻结）；自洽平均场而非超越平均场（量子涨落/掺杂/压力未计）；结论特指非共线 AIAO 相（共线磁序在烧绿石 16d 位不支持 altermagnet）；纯理论（动量劈裂与 Γ 点四重→双二重劈裂均待 ARPES/共振 X 射线验证，劈裂量级与可观测窗口未给出）；J=3/2 低能模型的各向异性参数数值未在可见全文固定。
+**代表作**：Yang, Birol, Fernandes & Perkins（2026）。核心结论：AIAO 非共线排列保持完整立方对称（共线必选轴降对称），产生节点线型动量依赖自旋劈裂 + Γ 点额外劈裂——与'有八极矩却无节点劈裂'的 Mn₃Sn 形成对照（八极序 ≠ 交变磁性）。强场接口：HHG 读出交变磁序的对称性判据可由 Fd-3m′ 分析给出。
+*方法卡回补 2026-09-28*

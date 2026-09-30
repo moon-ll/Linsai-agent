@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2410_22593-highly-tunable-moiré-superlattice-potentials-in-twisted-hexa"
 type: "papers"
 created: "2026-08-29T11:22:08Z"
-updated: "2026-09-26T04:58:22Z"
+updated: "2026-09-28T04:58:31Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机"]
+related: ["强场超快", "莫尔超晶格", "阿秒条纹相机"]
 source_raw: "2024-2410.22593-highly-tunable-moiré-superlattice-potentials-in-twisted-hexa.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Highly tunable moiré superlattice potentials in twisted hexagonal boron nitrides
@@ -115,9 +111,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转 hBN 高度可调莫尔超晶格电势工程（撕裂-堆叠 + KPFM/DFRT-PFM 表征 + 193 nm 飞秒原位调控）
+
+**原理**：撕裂-堆叠干法转移 1–18 nm hBN 成小角扭转双层/多层（PPC/PC 聚合物转移，氯仿去胶 + 高真空 ~10⁻⁶ Torr 300–500 ℃ 2 h 退火促层间应变弛豫；半球 PDMS + 自动压电台精确对准）；KPFM（Park XE100/NX10、Bruker Multimode 8，非接触，交流 3–5 V/17 kHz）测表面势 V_S，DFRT-PFM（接触共振 ~250 kHz）可视化畴壁；飞秒 DUV 原位调控：Yb 光纤激光（200 kHz/100 fs/50 µJ）+ OPA 产 193 nm（~6.42 eV）脉冲正入射（40× 紫外物镜 NA0.5），入射功率 149–742 nW/曝光 10 s，PL 光谱分析——写入/擦除莫尔超晶格电势；理论：λ_m(θ)=a/[2sin(θ/2)]（a=2.504 Å），表面势模型 V(R,z)≈sgn(z)P(R)/ε₀·e^{−G|z|}（G=4π/(√3λ_m)，z=13.8 nm）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 退火 | 高真空 ~10⁻⁶ Torr；300–500 ℃；2 小时 | §样品制备 |
+| KPFM 探针 | NSC36/Cr-Au、PFQNE-AL；共振 65–300 kHz；弹性系数 0.6–2 N/m；交流 3–5 V/17 kHz | §表征技术 |
+| DUV 调控 | 193 nm（~6.42 eV）；200 kHz/100 fs/50 µJ + OPA；入射 149–742 nW；曝光 10 s；300 K、~10⁻⁶ Torr | §飞秒激光原位调控 |
+| 表面势模型 | G=4π/(√3λ_m)；z=d₀+z_tip=1.7+12.1=13.8 nm | §理论模型 |
+
+**适用边界**：DUV 写入的物理机制（缺陷/电荷捕获）本节未阐明；KPFM 表面势对探针功函数漂移敏感；撕裂-堆叠角度精度限制超晶格周期均匀性。
+**代表作**：本文（arXiv:2410.22593）；设备：Park XE100/NX10 + Bruker Multimode 8 + Pharos/Orpheus-HP
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

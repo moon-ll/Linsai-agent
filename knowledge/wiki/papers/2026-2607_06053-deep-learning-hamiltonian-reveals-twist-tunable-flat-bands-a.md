@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_06053-deep-learning-hamiltonian-reveals-twist-tunable-flat-bands-a"
 type: "papers"
 created: "2026-08-29T09:52:49Z"
-updated: "2026-09-26T05:00:14Z"
+updated: "2026-09-28T05:00:02Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "贝里联络"]
 source_raw: "2026-2607.06053-deep-learning-hamiltonian-reveals-twist-tunable-flat-bands-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Deep-learning Hamiltonian reveals twist-tunable flat bands and nonlinear photocurrents in SrTiO3 moiré bilayers
@@ -79,4 +75,26 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：DeepH-E3 等变深度学习哈密顿量 + HopTB 响应计算：扭曲 SrTiO₃ 莫尔双层的平带与非线性光电流
+
+**原理**：DFT + E(3)-等变图神经网络管线突破小转角莫尔超胞 DFT 不可行瓶颈：OpenMX（PBE、模守恒赝势、局域原子轨道基组、非共线 SOC 双分量旋量）生成 126 原子无转角 3×3 超胞的 623 种层间滑移构型训练集；DeepH-E3 学习局域轨道哈密顿矩阵元映射（嵌入晶体对称性 + 主动学习），预测大超胞（最大 2380 原子、(1,13)、8.80°）仅取 Γ 点；预测哈密顿喂 HopTB 计算能带、介电函数、SHG、shift current 与自旋霍尔电导率。平带机制与石墨烯不同：莫尔超胞内局域堆叠变化导致静电环境与晶体场对 Ti-O 带边态的调制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 训练数据 | OpenMX PBE；基组 Sr10.0-s2p2d1/Ti7.0-s2p2d1/O6.0-s2p2d1（每位点 13 空间轨道、26 旋量分量）；126 原子 3×3 超胞 × 623 滑移构型，3:1:1 划分；网格 400 Ry；300 K Fermi-Dirac 展宽；SCF 收敛 4×10⁻⁸ Hartree | 研究方法 |
+| 模型精度 | 全能量范围（近 100 eV）哈密顿矩阵元 MAE 0.26 meV、RMSE 0.73 meV、R² = 0.999998；>99% 矩阵元误差 <2 meV、无一超 4 meV；元素分解最大 MAE：Ti-Ti 3.89 meV、Ti-O 1.64 meV；Adam lr=1.25×10⁻³、~700 epochs 收敛 | 主要发现与核心结论·模型验证 |
+| 莫尔结构 | (n,m) 公度超胞 θ = 2arctan(n/m)，53.13°–8.80° 十个构型；a≈3.905 Å、SrO-SrO 界面、层间距 3.2 Å 固定；(1,13) 最大 2380 原子；VBM 带宽：多数 (1,5) 及更小转角 W_v < 30 meV、最小转角仅几个 meV；平坦度标度 m̃_h/m_e = ℏ²/m_e·2W_v/(Δs)² 达 22–115 | 研究方法 / 主要发现与核心结论 |
+| 光学与输运响应 | 线性介电与 SHC（σ^z_xy 集中于 −10 至 −2 eV 价带区）对莫尔调制几乎不敏感；SHG（面内 σ_xxx^(2ω)）扭转经界面反演破缺显著增强（1.8 eV 主峰）；shift current 最敏感：3.0–3.8 eV 主峰从 (1,2) 约 4 µA/V² 增至 (1,5) 约 12.5 µA/V²（约 3 倍），谱线随光子能量变号 | 主要发现与核心结论·光学与输运响应 |
+| 响应计算 | HopTB 包；均匀展宽 η = 0.1 eV；k 点经收敛测试 | 研究方法 |
+
+**适用边界**：固定层间距 3.2 Å 未含扭转原子弛豫/重构/极化涡旋；独立粒子响应（激子束缚、电-声耦合、有限温度寿命展宽未含——3.8 eV 附近 Ti 3d-O 2p 跃迁激子效应可能显著改谱）；最小转角 8.80° 未达魔角（亚 meV 平带的关联物理未及）；SHG/shift current 仅算到 22.62°（15° 以下近平带区未覆盖）；PBE 泛函（杂化/GW 未做）。
+**代表作**：arXiv 2607.06053（扭曲 SrTiO₃ 莫尔双层）。强场接口：DeepH-E3 哈密顿量可直接喂入 SBE/TDSE 强场动力学模拟——'近 DFT 精度 + 数千原子'的有效哈密顿量工厂；shift current 转角依赖（4→12.5 µA/V²）可用 THz 发射/光电流谱/偏振分辨 HHG 验证。
+*方法卡回补 2026-09-28*

@@ -264,3 +264,13 @@ arXiv:2604.23441 的核心问题是：在双色（XUV+IR）阿秒干涉计量学
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：离子耦合与多重电离效应解离：CO₂ 阿秒符合谱学 + above-threshold R-matrix（RABBITT + coincidence + 二阶微扰 R-matrix）
+
+**原理**：XUV 谐波梳（1018 nm 驱动）+ NIR 同步照射 CO₂+Ar 混合物；符合谱仪测光电子/离子三维动量（能量/角度分辨）→ 分离不同解离通道；理论：multiphoton above-threshold R-matrix 二阶微扰论算双光子跃迁振幅——解离离子耦合与多重电离效应。
+
+**适用边界**：页面提取限方法框架开头（解离通道分析在后续）。
+**代表作**：本文（arXiv:2604.23441）
+*方法卡回补 2026-09-28*

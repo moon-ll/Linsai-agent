@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma"
 type: "papers"
 created: "2026-08-29T14:43:09Z"
-updated: "2026-09-26T04:59:52Z"
+updated: "2026-09-28T04:59:43Z"
 tags: []
-related: ["2604.25483", "Probing sliding ferroelectricity in bilayer T$_\mathrm{d}$-WTe$_2$ with high-harmonic generation", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["2604.25483", "Probing sliding ferroelectricity in bilayer T$_\mathrm{d}$-WTe$_2$ with high-harmonic generation", "密度泛函微扰理论", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2604.25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:35Z"
 merged_from: ["wiki/papers/2604.25483.md"]
-
-
 ---
 
 • # Probing sliding ferroelectricity in bilayer T$_\mathrm{d}$-WTe$_2$ with high-harmonic generation
@@ -133,15 +129,6 @@ merged_from: ["wiki/papers/2604.25483.md"]
 - [arXiv 2604.25483](https://arxiv.org/abs/2604.25483)
 - 导入自 hermes 深度分析（2026-08-14T11:27:56Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.25483]]
-- [[Probing sliding ferroelectricity in bilayer T$_\mathrm{d}$-WTe$_2$ with high-harmonic generation]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -164,3 +151,15 @@ merged_from: ["wiki/papers/2604.25483.md"]
 **适用边界**：忽略自旋极化与 SOC（WTe₂ 拓扑/Weyl 物理与 SOC 密切相关，可能引入额外 HHG 通道）；MD-TDDFT 仅 ~350 fs 简谐小振幅剪切，未含 THz 泵浦显式模拟与向 1T'(*) 的大振幅非谐过程；未建立产额-极化幅值（μC/cm²）绝对标定曲线；温度/无序/衬底屏蔽未验证；Berry 曲率偶极子对偶次谐波贡献未深入；层数/转角依赖未研究。
 **代表作**：arXiv:2604.25483；Li & Wu 2017（滑移铁电概念）；Ref.17（THz 7.5 MV/cm 超快对称性切换实验）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.25483]]
+- [[Probing sliding ferroelectricity in bilayer T$_\mathrm{d}$-WTe$_2$ with high-harmonic generation]]
+- [[密度泛函微扰理论]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260802152-time-reversal-symmetry-broken-quantum-spin-ha"
 type: "papers"
 created: "2026-08-29T12:58:52Z"
-updated: "2026-09-26T05:00:21Z"
+updated: "2026-09-28T05:00:09Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-260802152-time-reversal-symmetry-broken-quantum-spin-ha.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 • # Time reversal symmetry broken quantum spin hall effect in pseudospin-1 Dirac-Rashba system
@@ -133,4 +131,25 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：α-T₃ 平台 TRS 破缺量子自旋/反常霍尔相图（投影自旋 Chern 数 + Fukui-Hatsugai-Suzuki + 纳米带/超胞边界谱）
+
+**原理**：在含交错磁交换（λ_I）、Rashba SOC（λ_R）与面内/面外交换场（λ_ex）的 α-T₃ 模型（参数 α 内插蜂窝与立方晶格）中系统映射 QSH/QAH 相图：TRS 破缺后 Z₂ 失效且 [H,S_z]≠0，采用 Prodan 投影自旋 Chern 数 C_σ = (C₊−C₋)/2（要求能隙 ΔE 与自旋谱隙 ΔS_z 同时非零）；QAH 用 Fukui-Hatsugai-Suzuki 总 Chern 数；zigzag 纳米带谱验证边界态、菱形超胞实空间谱研究面内磁化诱导的二阶拓扑角态。核心新相：QAH(1,0) 为谷极化量子反常霍尔相（C_K=1、C_K′=0），仅存在于中间 α 区间（0<α<1）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型与数值 | 6×6 动量空间哈密顿量（自旋上下 3×3 块 + 自旋混合）；取 t = −1、a = 1、ħ = 1；纳米带宽 30 nm（141 条 zigzag 链、423 个 ABC 位点）与 16 nm（75 链、225 位点） | 研究方法 |
+| 相图结构 | λ_R = 0：两 QSH 相被金属零能隙区分隔，相变仅在 K 点，解析边界 λ_ex⊥/λ_I < 0.5 时 α = λ_ex⊥/λ_I、>0.5 时 α = 1 − λ_ex⊥/λ_I（临界点 0.5 合并）；改变 λ_ex⊥ 方向使活跃谷 K↔K'。λ_R = 0.05：QSH(0,1)/QSH(0,2) 保持，新增 QAH(2,0)（C=2，与 α 无关）与 QAH(1,0)（C=1，谷极化，仅中间 α） | 主要发现与核心结论 |
+| 边缘态 | α=0.3（Cs=1）一对螺旋边缘模；α=0.7（Cs=2）两对；边缘带大部分 BZ 内近完全自旋极化 ⟨sz⟩（仅避免交叉附近自旋混合）；QAH(1,0) 中 A/B 模式来自 K' 谷杂化开隙、C/D 模式来自 K 谷反向传播于相对边缘保持无能隙——唯一稳定手性通道（净手性 1 与体 C=1 一致） | 主要发现与核心结论·边缘态谱 |
+| 二阶拓扑 | 面内磁化 λ_ex∥ 使一阶螺旋边缘态开隙进入 SOTI；菱形超胞出现零能简并 corner 态（钝角顶角，α < λ_ex∥）；α 增大越过 α = λ_ex∥ 时发生 SOTI→SOTI 相变，corner 态分裂为高能对（锐角顶角）；1/3 填充下 PSCN 在 α=0.5 从 C_σ=1 → 2（与 Kane-Mele α-T₃ 的 α 依赖 QSH 拓扑一致） | 主要发现与核心结论·面内磁化与二阶拓扑绝缘体 |
+
+**适用边界**：纯模型计算（t=−1、a=1 归一化，无具体材料参数映射）；三个 occupied 能带时 SOTI 区自旋谱隙闭合、PSCN 无法定义（仅 1/3 填充可定义）；Floquet 推广、实际候选材料与输运验证为开放方向。
+**代表作**：arXiv:2608.02152（α-T₃ TRS 破缺拓扑相图）。方法论价值：PSCN 在 Rashba SOC 使 Sz 不守恒时的拓扑表征方案 + 谷极化 QAH 相的中间 α 区间特征——可迁移至交错磁/亚晶格不对称体系的 Floquet 拓扑设计。
+*方法卡回补 2026-09-28*

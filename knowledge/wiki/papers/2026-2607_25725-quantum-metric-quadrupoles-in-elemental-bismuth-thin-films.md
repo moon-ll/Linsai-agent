@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_25725-quantum-metric-quadrupoles-in-elemental-bismuth-thin-films"
 type: "papers"
 created: "2026-08-29T08:22:39Z"
-updated: "2026-09-26T05:00:19Z"
+updated: "2026-09-28T05:00:08Z"
 tags: []
-related: ["2607.25725", "Berry曲率", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生"]
+related: ["2607.25725", "Berry曲率", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2607.25725-quantum-metric-quadrupoles-in-elemental-bismuth-thin-films.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:54Z"
 merged_from: ["wiki/papers/2607.25725.md"]
-
-
 ---
 
 • # Quantum metric quadrupoles in elemental bismuth thin films
@@ -240,5 +236,26 @@ merged_from: ["wiki/papers/2607.25725.md"]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：元素铋薄膜中量子度规四极矩驱动的三阶非线性输运（半经典分解 + 谐波输运 + THz THG 实验验证）
+
+**原理**：半经典布洛赫电子动力学把三阶电导率 j = σE³ 分解为几何贡献（来自非阿贝尔能带-能量归一化量子度规 BNQM 的迹，∝τ）与非线性 Drude 贡献（仅依赖群速度，∝τ³）；中心对称体系中 QMQ 存活（T 与 I 同时存在不强制量子度规消失）且纵向响应有限、横向响应被八极分布严格禁戒——多晶畴平均不消除纵向信号。实验三重验证：谐波输运（37.5 Hz 正弦电流同时记录 1ω/2ω/3ω）测 U_xxx ∝ I³ 立方律 + σ/σ_lin 与迁移率无关（纯几何起源）；光学 Drude 拟合独立给 τ；350 GHz 窄带 THz（LiNbO₃ 倾斜脉冲前沿）驱动三次谐波上转换。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 薄膜制备 | RF 磁控溅射室温：本底 <10⁻⁷ mbar、Ar 10⁻³ mbar、速率 0.3 nm/s；非线性输运样品 100 nm 名义厚度 on 25 µm 聚酰亚胺箔（紫外光刻 Hall bar + 银胶触点）；光学样品 20–160 nm on Al₂O₃ | 研究方法·实验材料与制备 |
+| 材料参数 | 多晶、晶粒 20–150 nm、择优菱方 (111) 织构面内各向同性（XRD Cu-Kα 1.542 Å + SEM + EBSD 20 kV/10 nA/600 nm 步长/标定率 21%）；室温 n = 10²⁰ cm⁻³（电子比空穴高一个量级）、µ ≈ 2×10² cm²/(V·s)；平均有效质量 ≈0.1 m_e → τ_n ≈ 11 fs；光学 Drude τ = 11.8±1.4 fs；表面电导 G_surf ≈ 1.81 kΩ⁻¹、σ_bulk = 646 Ω⁻¹ cm⁻¹ | 研究方法·表征 / 主要发现与核心结论 |
+| 非线性指纹 | 纵向三次谐波电压 U_xxx = R⁽³⁾(I^ω)³ 立方律；横向 3ω 比纵向小约两个数量级；σ_x;xxx 随温度升高增大（与 n 型载流子浓度一致 → 表面态主导）；Rashba 表面态估算（α_R = 0.5 eV Å、m* = 0.01 m_e、τ = 12 fs、穿透深度 l_d = 5 nm）给出 σ_x;xxx ≃ 10⁻⁶ A·m/V³ 与实验高度接近；NLD 贡献比 QMQ 低约四个数量级 | 主要发现与核心结论·非线性输运 |
+| 理论模型 | 体三维 Dirac 四能带各向同性模型 H = d·Γ（Tr G_μν = Tr g_μν/|d|）；表面 Rashba H = ħ²k²/2m* + α_R(σ_xk_y − σ_xk_y)；Rashba 净 QMQ 在 Lifshitz 转变处发散、体 Dirac 随载流子密度单调下降；表面 QMQ 电流在相对两表面同向（与 BCD/BCT 反向表面电流鲜明对比）→ 体/表面相干增强、多晶存活 | 研究方法·理论方法 / 主要发现 |
+
+**适用边界**：各向同性 Dirac 与简化 Rashba 模型（铋实际能带强各向异性：L 点三个三重旋转关联电子口袋 + T 点空穴口袋；多谷/能带重整化/电-声散射温度依赖未细处理）；多晶择优取向仍含随机晶粒分布（单晶/外延可更精确检验各向异性与畴平均）；Drude 峰落在测量 THz 谱范围外（宽带中红外-THz 测量可提高可靠性）；τ 在 12–27 fs 随厚度变化（厚度/晶界/表面氧化的具体影响未阐明）。
+**代表作**：Burgos Atencia, Makushko 等（arXiv:2607.25725，2026-07-28）。意义：量子度规四极矩驱动三阶非线性输运的首次室温实验证实（σ ≃ 10⁻⁶ A·m/V³ 与单晶横向非线性电导相当）；THz THG 证实低频上转换——强场接口：驱动推向中红外/近红外的 QMQ-HHG 效率与选择定则是自然延伸；多晶鲁棒性提示畴结构复杂的交变磁薄膜中几何驱动非线性响应也可能存活。
+*方法卡回补 2026-09-28*

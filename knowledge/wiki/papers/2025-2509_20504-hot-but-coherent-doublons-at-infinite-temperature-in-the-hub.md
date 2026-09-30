@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_20504-hot-but-coherent-doublons-at-infinite-temperature-in-the-hub"
 type: "papers"
 created: "2026-09-27T00:14:14Z"
-updated: "2026-09-27T04:58:26Z"
+updated: "2026-09-28T04:59:05Z"
 tags: []
-related: ["强场超快"]
+related: ["强关联体系", "强场超快"]
 source_raw: "2025-2509.20504-hot-but-coherent-doublons-at-infinite-temperature-in-the-hub.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Hot but Coherent: 无穷温度 Hubbard 链上的相干 Doublon
@@ -112,8 +108,26 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：无穷温度'热而相干'doublons 的谱函数计算框架（superfermion 向量化 + Chebyshev + MPS）
+
+**原理**：无穷温度密度矩阵 ρ∝1 经对偶费米子算符（superfermionic）向量化为乘积态——期望值变为 enlarged Hilbert 空间内积，Chebyshev 多项式直接算频率空间谱函数（绕开显式时间演化与有限时间截断）；实时动力学经向量化 von Neumann 演化 + MPS/Trotter 两比特门；无穷温度初态在 system-auxiliary 二分上无纠缠 → 纠缠增长极小、MPS 开销低——研究 Hubbard 模型无穷温度下'热而相干'的 doublon 态。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 对易关系 | {c̃,c̃†}=δ_{x,x'}δ_{σ,σ'}（对偶费米子） | §原理 |
+
+**适用边界**：页面提取限原理与参数表开头（模型参数数值被截断）；无穷温度设定（有限温推广未给）；向量化使 Hilbert 空间维数平方增长。
+**代表作**：本文（arXiv:2509.20504）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强关联体系]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

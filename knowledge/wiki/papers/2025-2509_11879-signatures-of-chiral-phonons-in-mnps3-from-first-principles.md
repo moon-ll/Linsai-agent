@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_11879-signatures-of-chiral-phonons-in-mnps3-from-first-principles"
 type: "papers"
 created: "2026-09-26T11:03:37Z"
-updated: "2026-09-27T04:58:26Z"
+updated: "2026-09-28T04:59:03Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2509.11879", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2509.11879-signatures-of-chiral-phonons-in-mnps3-from-first-principles.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # MnPS3 手性声子的第一性原理计算特征
@@ -101,9 +97,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MnPS₃ 手性声子指纹的第一性原理计算（PCP 量化 + 声子角动量模 3 加和）
+
+**原理**：DFT+U（QE 7.2，PBEsol，超软赝势，U=3 eV Dudarev，69 Ryd，6×6×2）+ PHONOPY 有限位移（3×3×1 超胞，声子不含 SOC——作者论证 SOC 对声子无作用）；手性量化按 Ref.6 框架算声子圆偏振 PCP s_z^σ 与声子总角动量 l_ph=l_o+l_s（l_o=±ℏ/3，多原子晶格 s_z 高于噪声即量子化 ±1，模 3 相加只能取 0/±1）；两套子格指认（非等价 Mn1/Mn2 与不同 S 原子）分别算位点分辨 PCP——给出 MnPS₃ 手性声子的第一性原理指纹。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构 | 单层 a=5.945 Å、c=20 Å 真空；力 <10⁻⁵ Ryd/au；AFM 序（破反演开带隙） | §体系 |
+| DFT 设置 | QE 7.2；PBEsol + U=3 eV；69 Ryd；k 网格 6×6×2；SOC 全相对论赝势（电子结构） | §电子结构 |
+| 声子 | PHONOPY 3×3×1 超胞；k 网格 3×3×1；不含 SOC | §声子 |
+
+**适用边界**：声子计算不含 SOC（论证成立但未定量）；s_z 量子化判据依赖数值噪声水平；单层模型（层间耦合缺失）。
+**代表作**：本文（arXiv:2509.11879）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2509.11879]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2410_07341-control-of-chirality-and-directionality-of-nonlinear-metasur"
 type: "papers"
 created: "2026-08-29T11:28:45Z"
-updated: "2026-09-26T04:58:21Z"
+updated: "2026-09-28T04:58:30Z"
 tags: []
-related: ["Berry曲率", "强场超快", "相位匹配"]
+related: ["Berry曲率", "强场超快", "相位匹配", "莫尔超晶格", "贝里相位"]
 source_raw: "2024-2410.07341-control-of-chirality-and-directionality-of-nonlinear-metasur.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 通过扭转控制非线性超表面光源的手性与方向性
@@ -78,4 +74,6 @@ digest_level: "fulltext"
 - [[Berry曲率]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->

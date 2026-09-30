@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_00242-conductivity-scaling-of-the-anomalous-hall-effect-in-the-alt"
 type: "papers"
 created: "2026-09-27T03:04:59Z"
-updated: "2026-09-27T12:17:52Z"
+updated: "2026-09-28T04:59:33Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["Conductivity scaling of the anomalous Hall effect in the altermagnetic semiconductor α-MnTe", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2026-2603.00242-conductivity-scaling-of-the-anomalous-hall-effect-in-the-alt.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:52Z"
 merged_from: ["wiki/papers/2603.00242.md"]
-
-
 ---
 
 • # α-MnTe 反常霍尔电导率的跳跃机制标度律：SrF₂(111) 衬底薄膜与块体单晶的统一图像
@@ -117,7 +113,25 @@ merged_from: ["wiki/papers/2603.00242.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Conductivity scaling of the anomalous Hall effect in the altermagnetic semiconductor α-MnTe]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MnTe AHE 电导率标度研究（SrF₂ 衬底 MBE 非热应变 + 三套互补磁探针 + 标度律分析）
+
+**原理**：MBE 在 SrF₂(111) 上生长 MnTe（340–390 °C；145/1080/120 nm 三样品）：非热应变证明（SrF₂(222)/(513) RSM 区别于 III-V 衬底薄膜）；晶格参数 c/a=1.618 合块体单晶；三套互补磁探针（磁性表征表格）；标度律分析 AHE 电导率——交变磁体中 AHE 的电导率标度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 晶格参数 | S1 a=4.146/c=6.713 Å；S2 a=4.15/c=6.714 Å；S3 c=6.711 Å；c/a=1.618 | §晶格参数 |
+| 生长 | MBE SrF₂(111)；340–390 °C；S1 145 nm/S2 1080 nm/S3 120 nm Hall bar | §外延生长与结构表征 |
+
+**适用边界**：页面提取限方法与表征（AHE 标度数值在结果）；SrF₂ 衬底与 III-V 的区别为非热应变（RSM 证实）。
+**代表作**：本文（arXiv:2603.00242）
+*方法卡回补 2026-09-28*

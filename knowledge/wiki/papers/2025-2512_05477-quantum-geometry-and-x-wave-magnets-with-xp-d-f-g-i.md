@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i"
 type: "papers"
 created: "2026-09-25T21:32:24Z"
-updated: "2026-09-26T04:59:14Z"
+updated: "2026-09-28T04:59:15Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "强场超快", "量子度规"]
 source_raw: "2025-2512.05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 量子几何与 X 波磁体（X = p, d, f, g, i）——Ezawa 2025 深度笔记
@@ -91,5 +87,7 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[位移电流]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_02717-correlation-induced-topological-reconstruction-in-a-periodic"
 type: "papers"
 created: "2026-09-25T21:06:57Z"
-updated: "2026-09-27T04:58:46Z"
+updated: "2026-09-28T05:00:01Z"
 tags: []
-related: ["Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体"]
+related: ["Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator", "arpes", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2026-2607.02717-correlation-induced-topological-reconstruction-in-a-periodic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:57Z"
 merged_from: ["wiki/papers/2607.02717.md"]
-
-
 ---
 
 • # 关联驱动的 Kagome 莫特绝缘体中的关联诱导拓扑重构
@@ -149,6 +145,8 @@ Kagome Mott 绝缘体中周期驱动引起的关联诱导拓扑重构
 - [[Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

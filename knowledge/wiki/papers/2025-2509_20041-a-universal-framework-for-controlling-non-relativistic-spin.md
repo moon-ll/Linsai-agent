@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2509_20041-a-universal-framework-for-controlling-non-relativistic-spin"
 type: "papers"
 created: "2026-08-29T10:33:09Z"
-updated: "2026-09-26T04:59:03Z"
+updated: "2026-09-28T04:59:05Z"
 tags: []
-related: ["2509.20041", "general-new-idea-20260822", "交变磁体", "强场超快"]
+related: ["2509.20041", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2509.20041-a-universal-framework-for-controlling-non-relativistic-spin.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:59Z"
 merged_from: ["wiki/papers/2509.20041.md"]
-
-
 ---
 
 • # A Universal Framework for Controlling Non-Relativistic Spin Splitting
@@ -125,6 +121,25 @@ merged_from: ["wiki/papers/2509.20041.md"]
 
 **关键数据备查**：MnF₂ Γ 点光学声子 15 支（63–453 cm⁻¹，A₁g=325 cm⁻¹）；BaCuF₄ 三结构（γ/γ′/δ）多重极符号表（Table 1）；超晶格 5+4 个畸变模式振幅随 R 位变化（Fig. 5）。全文本地存档：/tmp/paper_2509_20041.txt
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非相对论自旋织构控制的普适框架（多极矩分解：MnF₂ 应变/BaCuF₄ 电场/LMO-RMnO₃ 超晶格化学工程）
+
+**原理**：第一性原理 + 磁多极矩分析的普适框架：自洽密度矩阵分解为不可约球张量分量 w^kpr_t（k 空间/p 自旋-时间反演/r 阶/t 分量指标），磁八极 O_ijk 的 r=3/2/1 分别对应全对称磁八极 w^213、非对称环向四极 w^212、环向矩 w^211——用多极矩谱系统性控制非相对论自旋织构。三路线：MnF₂ 双轴应变（LDA+U=4 eV/520 eV/10×10×14，体积守恒）；BaCuF₄ 电场调控（GGA+U=7 eV/J=0.9，Cmc2₁ 铁电优化）；LaMnO₃/RMnO₃ 超晶格化学工程（R=Gd/Eu/Sm/Nd，U=5 eV/J=1 eV）；ISODISTORT 对称性模式分析。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MnF₂ | LDA+U_eff=4 eV；520 eV；10×10×14；体积守恒双轴应变；力 <0.005 eV/Å | §研究方法 |
+| BaCuF₄ | GGA+U=7 eV、J=0.9 eV；600 eV；6×4×6 | §研究方法 |
+| 超晶格 | GGA+U=5 eV、J=1 eV；520 eV；12×12×8 | §研究方法 |
+
+**适用边界**：页面两处 U 值表述有出入（BaCuF₄ 的 Cu-3d 参数以原文两节并读为准）；多极矩谱限原子球内投影；页面提取限方法框架（调控效率数值在结果）。
+**代表作**：本文（arXiv:2509.20041）；工具链：VASP + ISODISTORT
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -132,4 +147,6 @@ merged_from: ["wiki/papers/2509.20041.md"]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

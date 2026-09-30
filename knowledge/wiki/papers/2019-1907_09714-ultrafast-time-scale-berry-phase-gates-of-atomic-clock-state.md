@@ -1,21 +1,17 @@
 ---
-
-
 title: "2019-1907_09714-ultrafast-time-scale-berry-phase-gates-of-atomic-clock-state"
 type: "papers"
 created: "2026-08-29T10:08:28Z"
-updated: "2026-09-26T04:57:56Z"
+updated: "2026-09-28T04:58:06Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["强场超快", "莫尔超晶格", "贝里相位", "高次谐波产生"]
 source_raw: "2019-1907.09714-ultrafast-time-scale-berry-phase-gates-of-atomic-clock-state.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 原子钟态的超快时间尺度贝里相位门
@@ -124,12 +120,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -151,3 +141,12 @@ digest_level: "fulltext"
 **适用边界**：仅单比特门（两比特扩展未做）；门保真度未经量子过程层析直接测量；依赖 Rb-87 D1 线（推广到其它原子/固态体系需重估绝热-超快平衡）；残余动态相位（双折射）是主导系统误差，需自旋回波类技术进一步提纯；固态环境中声子/电荷噪声与激光参数耦合更强，几何鲁棒性是否足够未验证。
 **代表作**：arXiv:1907.09714；同组前作 PRA 97, 052322 (2018) 亚皮秒 X 旋转；Zanardi-Rasetti holonomic QC 理论
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

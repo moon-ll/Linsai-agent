@@ -1,22 +1,16 @@
 ---
-
-
 title: "滑移二维正方晶格中交变磁性与耦合准交变磁性态的互作（arXiv:2606.19977）"
 type: "papers"
 created: "2026-08-15T21:07:05Z"
-updated: "2026-09-26T05:00:06Z"
+updated: "2026-09-28T04:59:56Z"
 tags: ["交变磁体", "准交变磁性", "NRSS", "层间滑移", "能谷电子学", "二维磁性材料", "第一性原理", "相干声子调控"]
-related: ["Janus Mn2WS2Se2", "Mn2WS4", "arpes", "general-quantum-geometry-inversion-20260726", "moiré堆叠工程", "type-IV自旋劈裂", "强场超快", "磁性高次谐波", "自旋织构", "量子几何反演", "量子几何反演提案"]
+related: ["Janus Mn2WS2Se2", "Mn2WS4", "arpes", "general-quantum-geometry-inversion-20260726", "moiré堆叠工程", "type-IV自旋劈裂", "强场超快", "磁性高次谐波", "自旋织构", "量子几何反演", "量子几何反演提案", "量子度规"]
 source_raw: "2026-2606.19977-interplay-of-altermagnetism-and-coupled-quasi-alte.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 滑移二维正方晶格中交变磁性与耦合准交变磁性态的互作（arXiv:2606.19977）
@@ -60,6 +54,18 @@ review_status: "pending"
 - 原始材料：2026-2606.19977-interplay-of-altermagnetism-and-coupled-quasi-alte.md
 - arXiv: 2606.19977（Dhori, Upadhy
 
+<!-- methods-backfill:v1 -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：广义堆叠理论 + 自旋-Laue 对称性分析：滑移二维正方晶格的耦合准交变磁性分类（Mn₂WS₄/Janus）
+
+**原理**：第一性原理 + 广义堆叠理论 + 自旋-Laue 对称性分析提出'耦合准交变磁性'作为交变磁性独立子类：type-IV 非相对论性自旋劈裂（NRSS，无 SOC 下 Γ 点仍劈裂——区别于相对论机制的关键判据）可通过层间滑移可逆调控；将滑移诱导相分为交变磁性态与准交变磁性态两类，建立倒空间自旋劈裂与实空间两准交变磁性态切换的直接对应；材料载体为 2D Lieb 晶格 Mn₂WS₄ 及 Janus 衍生物 Mn₂WS₂Se₂；SOC 下进一步考察自旋织构与输运特征。
+
+**适用边界**：摘要级来源（deepxiv 评分 0.5、原文无 PDF、AI 评价缺失）：type-IV 的严格定义与堆叠理论推导待核对；滑移势垒高度与剪切模频率（决定相干声子驱动可行性）摘要未给；2D Lieb 晶格 Néel 温度与 type-IV 劈裂的有限温存活未知；转角（moiré twist）×滑移组合相图未做；全部结论来自计算，输运/光学探测验证缺失；'准交变磁性'分类边界与他组定义是否冲突待读 spin-Laue 细节判断。
+**代表作**：arXiv:2606.19977（Dhori/Upadhyay 等）；Janus Mn₂WS₂Se₂ / Mn₂WS₄ 体系
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -74,15 +80,5 @@ review_status: "pending"
 - [[自旋织构]]
 - [[量子几何反演]]
 - [[量子几何反演提案]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
-<!-- methods-backfill:v1 -->
-
-## 研究方法（方法卡）
-<!-- methods-backfill:v1 -->
-**方法**：广义堆叠理论 + 自旋-Laue 对称性分析：滑移二维正方晶格的耦合准交变磁性分类（Mn₂WS₄/Janus）
-
-**原理**：第一性原理 + 广义堆叠理论 + 自旋-Laue 对称性分析提出'耦合准交变磁性'作为交变磁性独立子类：type-IV 非相对论性自旋劈裂（NRSS，无 SOC 下 Γ 点仍劈裂——区别于相对论机制的关键判据）可通过层间滑移可逆调控；将滑移诱导相分为交变磁性态与准交变磁性态两类，建立倒空间自旋劈裂与实空间两准交变磁性态切换的直接对应；材料载体为 2D Lieb 晶格 Mn₂WS₄ 及 Janus 衍生物 Mn₂WS₂Se₂；SOC 下进一步考察自旋织构与输运特征。
-
-**适用边界**：摘要级来源（deepxiv 评分 0.5、原文无 PDF、AI 评价缺失）：type-IV 的严格定义与堆叠理论推导待核对；滑移势垒高度与剪切模频率（决定相干声子驱动可行性）摘要未给；2D Lieb 晶格 Néel 温度与 type-IV 劈裂的有限温存活未知；转角（moiré twist）×滑移组合相图未做；全部结论来自计算，输运/光学探测验证缺失；'准交变磁性'分类边界与他组定义是否冲突待读 spin-Laue 细节判断。
-**代表作**：arXiv:2606.19977（Dhori/Upadhyay 等）；Janus Mn₂WS₂Se₂ / Mn₂WS₄ 体系
-*方法卡回补 2026-09-27*

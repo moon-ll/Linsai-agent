@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2409_13408-quantum-geometry-in-condensed-matter"
 type: "papers"
 created: "2026-09-26T14:54:53Z"
-updated: "2026-09-27T04:58:08Z"
+updated: "2026-09-28T04:58:28Z"
 tags: []
-related: ["Quantum geometry in condensed matter", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["Quantum geometry in condensed matter", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2409.13408-quantum-geometry-in-condensed-matter.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1093/nsr/nwae334"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:45Z"
 merged_from: ["wiki/papers/2409.13408.md"]
-
-
-
 ---
 
 • # Quantum geometry in condensed matter — 凝聚态中的量子几何（National Science Review 综述）
@@ -157,4 +151,6 @@ merged_from: ["wiki/papers/2409.13408.md"]
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

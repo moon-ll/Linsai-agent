@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal"
 type: "papers"
 created: "2026-09-27T00:29:23Z"
-updated: "2026-09-27T04:58:39Z"
+updated: "2026-09-28T10:52:52Z"
 tags: []
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["2603.03599", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "贝里联络", "量子度规"]
 source_raw: "2026-2603.03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交变磁中非线性热霍尔效应的对称性选择定则：量子度规与 C₂ 旋转对称性的作用
@@ -101,12 +97,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：内禀非线性热霍尔效应的对称性选择规则（两能级赝自旋 H=g·σ + 量子度规 + 张量对称性证明）
+
+**原理**：两能级赝自旋 H(k)=g(k)·σ（d 波/g 波交变磁模型）计算量子度规 g_ab 与非线性热霍尔 κ_xyy；张量对称性分析+幺正算符证明确立 κ_xyy 非零充分必要条件。d 波模型（动机 Mn₅Si₃ 正交相）与 g 波模型对比。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 通用哈密顿量 | H=g_x(k)σ_x+g_z(k)σ_z（g_y=0）；ε_±=±G；G=√(g_x²+g_z²) | §模型与参数表 |
+
+**适用边界**：页面提取限方法框架开头（d/g 波模型参数与 κ_xyy 数值在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2603.03599）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.03599]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

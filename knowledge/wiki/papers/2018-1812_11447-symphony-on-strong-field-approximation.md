@@ -1,21 +1,17 @@
 ---
-
-
 title: "2018-1812_11447-symphony-on-strong-field-approximation"
 type: "papers"
 created: "2026-08-29T14:35:00Z"
-updated: "2026-09-26T04:57:56Z"
+updated: "2026-09-28T04:58:06Z"
 tags: []
-related: ["Berry曲率", "Corkum", "三步模型", "截止定律", "拓扑绝缘体", "相位匹配", "高次谐波产生"]
+related: ["Berry曲率", "Corkum", "三步模型", "截止定律", "拓扑绝缘体", "相位匹配", "自由电子激光", "量子度规", "高次谐波产生"]
 source_raw: "2018-1812.11447-symphony-on-strong-field-approximation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Symphony on Strong Field Approximation：强场近似理论的系统性综述与新进展
@@ -280,17 +276,6 @@ $$E_{cutoff} = I_p + 3.2 U_p$$
 - 作者：Symphony collaboration（University of Warsaw, Uniwersytet Jagielloński, DESY/CNR and ICFO）
 - 发表于：2019年（全文arXiv:1812.11447v2，2020年10月21日）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Corkum]]
-- [[三步模型]]
-- [[截止定律]]
-- [[拓扑绝缘体]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -310,3 +295,17 @@ $$E_{cutoff} = I_p + 3.2 U_p$$
 **适用边界**：SFA 忽略 Coulomb（Coulomb-Volkov/CQSFA 修正在后续发展）；综述截至 2018（其后多通道/量子光驱动/固体 SFA 进展见各专文）；双电子方法限于两电子体系推广性开放；大分子核动力学与电子动力学自洽处理仍是近似；固体/纳米结构/量子模拟器应用为展望。
 **代表作**：Symphony 合作组（Lewenstein 组主导）arXiv:1812.11447；Keldysh 1964；Corkum 1993；Kulander 1987（截止律）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Corkum]]
+- [[三步模型]]
+- [[截止定律]]
+- [[拓扑绝缘体]]
+- [[相位匹配]]
+- [[自由电子激光]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

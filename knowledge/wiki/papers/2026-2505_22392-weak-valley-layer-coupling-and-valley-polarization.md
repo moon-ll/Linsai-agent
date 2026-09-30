@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2505_22392-weak-valley-layer-coupling-and-valley-polarization"
 type: "papers"
 created: "2026-08-29T15:43:42Z"
-updated: "2026-09-26T04:59:28Z"
+updated: "2026-09-28T04:59:24Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2505.22392-weak-valley-layer-coupling-and-valley-polarization.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Weak valley-layer coupling and valley polarization in centrosymmetric FeCl₂ monolayer
@@ -70,4 +66,22 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：弱谷-层耦合与谷极化的第一性原理研究（FeCl₂ 单层 + DFT+U+SOC + E/M 四组合 + AA/AB 双层）
+
+**原理**：自旋极化 DFT（VASP PAW/PBE，500 eV，10⁻⁸ eV/0.001 eV·Å⁻¹；GGA+U U_eff=4 eV Fe-3d；含 SOC）研究 FeCl₂ 单层：FM/AFM1/AFM2/AFM3 四磁基态对比 → 面外/面内磁化能带与谷-层耦合 → 电场 0.25 V/Å 沿 ±z + 正/负面外磁化（+/−M）四组合系统考察谷分裂与极化方向 → E 从 0 到 0.25 V/Å 演化 → AA/AB 双层 FM-AFM vs FM-FM 构型能量与自发谷极化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW/PBE；500 eV；收敛 10⁻⁸ eV / 0.001 eV·Å⁻¹；U_eff=4 eV（Fe-3d）；SOC 含；真空 >18 Å；21×21×1 | §研究方法 |
+| 电场 | 0.25 V/Å（±z）；E 扫描 0–0.25 V/Å | §研究方法 |
+
+**适用边界**：页面提取限方法节（谷分裂/MAE 数值在结果）；单层+双层两种设定（层数效应部分覆盖）。
+**代表作**：本文（arXiv:2505.22392）
+*方法卡回补 2026-09-28*

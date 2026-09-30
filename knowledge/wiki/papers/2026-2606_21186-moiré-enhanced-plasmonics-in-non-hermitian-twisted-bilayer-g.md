@@ -1,24 +1,18 @@
 ---
-
-
 title: "Moiré-Enhanced Plasmonics in Non-Hermitian Twisted Bilayer Graphene"
 type: "papers"
 created: "2026-08-28T10:55:38Z"
-updated: "2026-09-26T05:00:06Z"
+updated: "2026-09-28T04:59:57Z"
 tags: ["莫尔超晶格", "非厄米物理", "石墨烯等离激元", "扭曲双层石墨烯", "强场超快", "deepxiv-论文库"]
-related: ["2606.21186", "PT对称破缺", "general-moire-strong-field-probe-20260726", "pump-probe", "强场驱动莫尔系统", "石墨烯等离激元增强", "莫尔平带", "非厄米光子学"]
+related: ["2606.21186", "PT对称破缺", "general-moire-strong-field-probe-20260726", "pump-probe", "强场驱动莫尔系统", "石墨烯等离激元增强", "莫尔平带", "莫尔超晶格", "非厄米光子学"]
 source_raw: "2026-2606.21186-moiré-enhanced-plasmonics-in-non-hermitian-twisted-bilayer-g.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:46Z"
 merged_from: ["wiki/papers/2606.21186.md"]
-
-
 ---
 
 # Moiré-Enhanced Plasmonics in Non-Hermitian Twisted Bilayer Graphene（非厄米扭曲双层石墨烯中莫尔增强的等离子体激元）
@@ -134,5 +128,16 @@ Tsironis 组在非厄米超材料、PT 光子学方向是老牌，这篇大概�
 - [[强场驱动莫尔系统]]
 - [[石墨烯等离激元增强]]
 - [[莫尔平带]]
+- [[莫尔超晶格]]
 - [[非厄米光子学]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非厄米扭转双层石墨烯的莫尔增强等离激元（非厄米 BM 连续模型 + 双正交 Kubo 光学电导）
+
+**原理**：把有效增益/损耗（PT 对称构型）引入 Bistritzer-MacDonald 连续模型，破坏厄米性；光学响应用双正交 Kubo 形式主义计算（非厄米能带的左右本征态联合处理光学矩阵元），确定莫尔能带结构如何进入等离激元响应；集体等离激元谱由非厄米能带与双正交光矩阵元联合提取光学支与发展声学支色散。核心论证：增强效应并非'加增益的通用结果'，而是莫尔能带重建 + 双正交光学矩阵元 + 非厄米性对等离激元极点修正三者共同作用。
+
+**适用边界**：纯理论计算（无实验数据，9 页 3 图）；理想线性模型（无序、衬底损耗、增益饱和、PT 态稳定性等实际限制仅定性讨论）；非厄米 BM 模型在强场/大转角偏离魔角下的适用性未系统检验；声学支亚波长约束的实验探测方案（近场显微）未提出；摘要级方法信息，装置级数值参数页面未给出、不虚构。
+**代表作**：Sygrimis & Tsironis（arXiv 2606.21186，2026-06-19）。核心发现：声学支强烈亚波长约束；PT 对称下增益-损耗工程降低有效空间阻尼、延长传播长度并产生强局域 TM 近场。强场接口：等离激元线宽/寿命的非厄米调控可作为强场泵浦-探测的准稳态背景（强场瞬态需另用 TDSE/TDDFT 检查）。
+*方法卡回补 2026-09-28*

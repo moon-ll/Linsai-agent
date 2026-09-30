@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2407_10584-interplay-of-altermagnetism-and-pressure-in-hexagonal-and-or"
 type: "papers"
 created: "2026-08-29T11:40:55Z"
-updated: "2026-09-26T04:58:15Z"
+updated: "2026-09-28T04:58:25Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2024-2407.10584-interplay-of-altermagnetism-and-pressure-in-hexagonal-and-or.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 压力对六方与正交MnTe交变磁性及反常霍尔效应的调控
@@ -121,14 +117,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -161,3 +149,13 @@ digest_level: "fulltext"
 
 **适用边界**：DFT+U 基于 0 K 静态晶格，U = 3 eV 的带隙与 AHC 定量结果对泛函/U 值敏感，且 γ 相 AHE 与自旋劈裂仅为理论预测、未含温度与自旋涨落效应。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

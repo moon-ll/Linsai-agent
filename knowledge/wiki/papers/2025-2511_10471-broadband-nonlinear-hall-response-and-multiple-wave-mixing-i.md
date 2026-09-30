@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i"
 type: "papers"
 created: "2026-08-29T05:33:34Z"
-updated: "2026-09-26T04:59:10Z"
+updated: "2026-09-28T04:59:12Z"
 tags: []
-related: ["2511.10471", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["2511.10471", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2511.10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:06Z"
 merged_from: ["wiki/papers/2511.10471.md"]
-
-
 ---
 
 • # Broadband nonlinear Hall response and multiple wave mixing in a room temperature altermagnet
@@ -237,4 +233,23 @@ arXiv:2511.10471 | https://arxiv.org/abs/2511.10471
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb 宽频非线性霍尔响应与多波混频的 BCQ 输运测量（FIB Hall bar 三取向 + 标度律分解）
+
+**原理**：g 波交变磁体 CrSb（P6₃/mmc，A 型 Néel 沿 c）：FIB 从六棱柱单晶切 ~1 µm 薄片制 Hall bar 'XZ'/'ZX'/'YZ' 三取向（对准精度 ~0.5°，FIB Pt 连预图案化金电极）；锁相测 ω 交流电流的三次谐波 V³ω_αααα/V³ω_βααα（并测一阶/二阶横向排除寄生）；标度律 E³ω/(σ¹ω)³=ασ²+β 分解——截距 β 为 Berry curvature quadrupole（BCQ）贡献、斜率 α 为 skew scattering；B 依赖（±40 kOe）与温度依赖（300–150 K）；DFT（GGA-PBE）+ TB 算 Berry 曲率二阶导 Q_xxxz=∂x∂xΩ_xz 验证 xz 平面 BCQ 分布。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料 | CrSb P6₃/mmc；a=4.12 Å、c=5.47 Å；ARPES 证 E_F 下 0.2 eV 非相对论劈裂（ky=3.3 Å⁻¹、kz=1.2 Å⁻¹ 切割位） | §材料体系 |
+| 测量 | 三取向 Hall bar（~1 µm 厚）；B ±40 kOe；T 300–150 K | §实验技术 |
+
+**适用边界**：标度律分解假设 skew/BCQ 两通道（其它机制混入会污染）；FIB 制样损伤层影响；页面提取限方法节（β/α 数值在结果）。
+**代表作**：本文（arXiv:2511.10471）
+*方法卡回补 2026-09-28*

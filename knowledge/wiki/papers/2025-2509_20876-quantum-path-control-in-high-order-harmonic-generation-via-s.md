@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s"
 type: "papers"
 created: "2026-08-29T03:49:05Z"
-updated: "2026-09-26T04:59:03Z"
+updated: "2026-09-28T04:59:05Z"
 tags: []
-related: ["2509.20876", "Berry曲率", "Corkum", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2509.20876", "Berry曲率", "Corkum", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.20876-quantum-path-control-in-high-order-harmonic-generation-via-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:59Z"
 merged_from: ["wiki/papers/2509.20876.md"]
-
-
 ---
 
 • # Quantum Path Control in High-Order Harmonic Generation via Squeezed Lights
@@ -197,6 +193,17 @@ HHG是产生阿秒脉冲的桌面级台式源，理论上由三步模型（Corku
 
 **核心贡献一句话总结**：理论证明压缩光（非经典光）可在单原子层面选择性抑制HHG的短程或长程量子路径，振幅压缩场+啁啾补偿下可获得FTL=11 as的孤立阿秒脉冲，比当前实验纪录（43 as）缩短近4倍，且该路径选择在整个谐波平台上有效，突破了传统相位匹配方法仅适用部分谐波阶次的限制。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子光场 HHG 量子路径控制的 QSFA 理论（广义 Glauber 表示 + TDSE 密度矩阵）
+
+**原理**：量子光学强场近似（QSFA）：含时薛定谔方程 iℏ∂ρ/∂t=[(H₀+r·E+H_f),ρ] 描述量子光与原子相互作用，光场密度矩阵用广义 Glauber 表示；通过量子光场的统计参数（压缩/相干成分）控制 HHG 的量子路径（短/长轨迹）贡献——实现量子路径控制。
+
+**适用边界**：页面提取限框架开头（广义 Glauber 展开细节与路径控制在后续）；213 行页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2509.20876）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -208,6 +215,7 @@ HHG是产生阿秒脉冲的桌面级台式源，理论上由三步模型（Corku
 - [[交变磁体]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

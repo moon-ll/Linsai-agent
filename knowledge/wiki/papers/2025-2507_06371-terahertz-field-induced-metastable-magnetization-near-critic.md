@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2507_06371-terahertz-field-induced-metastable-magnetization-near-critic"
 type: "papers"
 created: "2026-09-25T21:26:09Z"
-updated: "2026-09-27T04:58:22Z"
+updated: "2026-09-28T04:58:54Z"
 tags: []
-related: ["MnPS3", "Terahertz field-induced metastable magnetization near criticality in FePS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["MnPS3", "Terahertz field-induced metastable magnetization near criticality in FePS3", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "电荷密度波", "莫尔超晶格"]
 source_raw: "2025-2507.06371-terahertz-field-induced-metastable-magnetization-near-critic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41586-024-08226-x"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:50Z"
 merged_from: ["wiki/papers/2507.06371.md"]
-
-
-
 ---
 
 • # 太赫兹场诱导 FePS₃ 临界区亚稳磁化
@@ -183,12 +177,34 @@ merged_from: ["wiki/papers/2507.06371.md"]
 
 **核心引用价值（与课题 general-berry-mnps3-rashba-20260816 的关联）：** 该工作直接涉及 MPS₃ 家族的反铁磁-铁磁切换、THz 相干声子驱动、自旋-声子耦合调制交换耦合等机制，与课题中关于 MnPS₃/NiPS₃ 自旋分裂探测、磁性序参量超快读取、THz 驱动磁相变等子方向高度相关。FePS₃ 中验证的"特定声子模式 → 交换耦合调制 → 临界涨落放大亚稳磁化"路径，可作为 MnPS₃/NiPS₃ 体系超快磁性调控的对比参考。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：临界点附近 THz 场致亚稳磁化（FePS₃ 强 THz + tr-MOKE/CD + 冻结声子电声耦合 DMFT 链）
+
+**原理**：CVT 生长 FePS₃（+5 wt% S 补偿蒸气压）单晶 20–60 µm；两路强 THz：宽带 THz1（0.2–6 THz，~300 kV/cm）与非共振 THz2（<2 THz，~600 kV/cm，LiNbO₃ 倾斜波前）；探测 800 nm 偏振旋转 Δθ 与椭偏率 Δη（复折射率实/虚部各向异性）+ 圆偏振探测直接测圆二色作净磁化证据；理论：abinit LDA+PAW（U=2.7 eV ACBN0 自洽）+ Wannier90/tb2j 磁力定理，冻结声子近似算自旋-声子耦合 α_ij（仅最近邻显著）；有效模型 Heisenberg+Ising（J_ij(Q)≈J_ij−α_ij Q）粗粒化到 L/M 变量——仅 Ω₂=3.27 THz 声子经 H_m-ph=gLM Q² 耦合产生有限磁化（THz 场致亚稳磁化机制）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| THz 激发 | THz1：0.2–6 THz、~300 kV/cm；THz2：<2 THz、~600 kV/cm；光斑 180±10 µm（探测 54±2 µm） | §实验体系 |
+| DFT 设置 | abinit LDA+PAW；20 Ha（PAW 40 Ha）；U(Fe-d)=2.7 eV（ACBN0）；8×6×8 Γ 中心 | §计算与理论 |
+| 声子模式 | Ω₂=3.27 THz 经 H_m-ph=gLM Q² 耦合产有限磁化 | §计算与理论 |
+
+**适用边界**：冻结声子近似（非简谐动力学缺失）；粗粒化 L/M 变量限宏观描述；页面提取限方法节（亚稳态寿命/阈值场在结果）。
+**代表作**：本文（arXiv:2507.06371）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[MnPS3]]
 - [[Terahertz field-induced metastable magnetization near criticality in FePS3]]
+- [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

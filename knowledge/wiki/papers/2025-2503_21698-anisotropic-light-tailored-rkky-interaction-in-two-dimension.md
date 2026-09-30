@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2503_21698-anisotropic-light-tailored-rkky-interaction-in-two-dimension"
 type: "papers"
 created: "2026-09-27T02:08:26Z"
-updated: "2026-09-27T12:17:49Z"
+updated: "2026-09-28T04:58:44Z"
 tags: []
-related: ["2602.20862", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["2602.20862", "Anisotropic light-tailored RKKY interaction in two-dimensional d-wave altermagnets", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2025-2503.21698-anisotropic-light-tailored-rkky-interaction-in-two-dimension.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:49Z"
 merged_from: ["wiki/papers/2503.21698.md"]
-
-
 ---
 
 • # 圆偏振光调控二维 d 波交变磁体中的各向异性 RKKY 相互作用
@@ -130,10 +126,28 @@ RKKY在磁性杂质应用中构成干扰，但现有调控手段（电场、应�
 ### 潜在研究方向（Future Directions）
 局限：(a) 单色圆极化方案对Heisenberg/Ising切换能力有限；(b) 模型未含磁子涨落与有限温度衰减。开放方向：(1) 引入双色激光或椭圆极化扩展开关能力（已被2602.20862实现）；(2) g-wave、i-wave交变磁中的DM各向异性图谱；(3) 时间分辨X射线磁圆二色性（XMCD）实验验证阈值；(4) 与二维磁性vdW材料（MnPS3、FePS3）家族的材料对接。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光 tailor 各向异性 RKKY 相互作用理论（Floquet van Vleck 重整化 RSOC + 推迟 Green 函数二阶微扰）
+
+**原理**：时间周期圆偏光下 Floquet 有效哈密顿量（van Vleck 高频展开）描述光对栅压诱导 RSOC 的各向异性重整化，再经实空间推迟 Green 函数二阶微扰推导 RKKY 哈密顿量（Heisenberg+Ising+DM+各向异性项）；裸哈密顿量 H_k=α_kσ₀+β_kσ_z（β_k=ℏ²β(k_x²−k_y²)/2m 为 d 波交变磁项，无量纲 β∈(0,1)，结果取 β=0.1/0.4/0.5）+ 栅压 RSOC λ(k_xσ_y−k_yσ_x)——圆偏光各向异性 tailor 二维交变磁体间 RKKY 相互作用。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 交变磁强度 | β = 0.1、0.4、0.5（结果扫描） | §模型与参数表 |
+
+**适用边界**：页面提取限模型设定（RKKY 各向异性项结果在正文）；高频展开限 ℏΩ 大于带宽；理想 2D 磁性杂质模型（无多磁子/温度效应）。
+**代表作**：本文（arXiv:2503.21698）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2602.20862]]
+- [[Anisotropic light-tailored RKKY interaction in two-dimensional d-wave altermagnets]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]

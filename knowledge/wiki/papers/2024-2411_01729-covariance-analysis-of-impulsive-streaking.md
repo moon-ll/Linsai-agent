@@ -1,24 +1,18 @@
 ---
-
-
 title: "协方差分析在脉冲式条纹扫描谱学中的应用"
 type: "papers"
 created: "2026-08-28T12:44:46Z"
-updated: "2026-09-26T04:58:23Z"
+updated: "2026-09-28T04:58:31Z"
 tags: ["attosecond-streaking", "X-ray-FEL", "covariance-analysis", "LCLS", "强场超快"]
-related: ["2411.01729", "X-ray-pump-IR-probe", "attosecond-molecular-dynamics", "general-attosecond-streaking-20260822", "isolated-attosecond-pulse", "shot-to-shot-statistics", "强场超快"]
+related: ["2411.01729", "X-ray-pump-IR-probe", "attosecond-molecular-dynamics", "general-attosecond-streaking-20260822", "isolated-attosecond-pulse", "shot-to-shot-statistics", "强场超快", "自由电子激光"]
 source_raw: "2024-2411.01729-covariance-analysis-of-impulsive-streaking.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:20Z"
 merged_from: ["wiki/papers/2411.01729.md"]
-
-
 ---
 
 # Covariance Analysis of Impulsive Streaking
@@ -182,6 +176,24 @@ GIP模型为一阶近似（线性响应），当k/Δp增大时，高阶项贡献
 
 **来源**: arXiv:2411.01729v1 [physics.data-an], 4 Nov 2024; Authors: Jun Wang, Zhaoheng Guo, Erik Isele, Philip H. Bucksbaum, Agostino Marinelli, James P. Cryan, Taran Driver (Stanford PULSE Institute / SLAC)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：冲激条纹测量的协方差分析（SFA + 广义内积 GIP 分解 + 三种延迟提取法与机器涨落去除）
+
+**原理**：冲激近似（Δt_X≪T_L）下所有光电子受相同条纹动量位移 k，受击动量分布 ≈ 裸分布平移 |b(p−k)|²——条纹协方差 K[X,Y] 分解为广义内积 GIP：(k·∇)X(q)ᵀR(φ)Y(p)，φ∝τ 与延迟成正比、跨 MD 形状普适；总协方差 = K + 机器涨落 L（脉冲能量/光子能量/探测器增益涨落），去除策略：偏协方差 [X,Y;F] 或条纹场存在/不存在差值 K-估计子；延迟提取三法：数值微分 ND、降秩 RR（K[X,X] 秩 ≤2 优化重构梯度）、无梯度法（K-估计子直接样本相关矩阵）；数值模拟验证不同 k/Δp 比、归一化半径、计数噪声与角稀疏采样下的精度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 适用条件 | 冲激近似：电离脉冲宽 Δt_X ≪ 激光周期 T_L | §理论模型 |
+| 降秩假设 | K[X,X]、K[Y,Y] 秩 ≤2 | §延迟提取方法 |
+
+**适用边界**：冲激近似限极短电离脉冲（有限脉宽下 GIP 结构退化）；RR 法依赖秩 ≤2 假设（复杂 MD 失效）；机器涨落模型化不完备时偏协方差残留系统误差。
+**代表作**：本文（arXiv:2411.01729）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -192,4 +204,5 @@ GIP模型为一阶近似（线性响应），当k/Δp增大时，高阶项贡献
 - [[isolated-attosecond-pulse]]
 - [[shot-to-shot-statistics]]
 - [[强场超快]]
+- [[自由电子激光]]
 <!-- /linsai-wikilinks -->

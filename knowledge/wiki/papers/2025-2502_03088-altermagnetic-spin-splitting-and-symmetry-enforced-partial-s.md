@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2502_03088-altermagnetic-spin-splitting-and-symmetry-enforced-partial-s"
 type: "papers"
 created: "2026-09-25T19:51:04Z"
-updated: "2026-09-26T04:58:34Z"
+updated: "2026-09-28T04:58:40Z"
 tags: []
-related: ["arpes", "交变磁体", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["2502.03088", "arpes", "交变磁体", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: "2025-2502.03088-altermagnetic-spin-splitting-and-symmetry-enforced-partial-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Altermagnetic spin splitting and symmetry-enforced partial spin degeneracy in hexagonal MnTe
@@ -85,9 +81,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁自旋劈裂与对称性强制部分简并的 MSG 分析（MnTe：SCAN+U+rVV10 + 两能带对称哈密顿量）
+
+**原理**：块体六方 MnTe（P6₃/mmc，D₆h，A 型 AFM）对称性逐平面推导：无 SOI 的 MSG P6̄′₃/m′mc′（12 幺正+12 反幺正）与含 SOI（量化轴 [11̄20]，降 Cmcm）两种情况，对 kx-ky/ky-kz/kx-kz/v=常数各平面逐一推导反幺正操作不动点条件（附录含 V=(U⁻¹)ᵀ 与倒格矢↔笛卡尔变换公式）；DFT：VASP PAW 截断 500 eV，meta-GGA SCAN + U_eff=3 eV（Mn-3d）+ rVV10 vdW，9×9×6 Γ 中心 + 校正四面体，力阈值 10⁻² eV/Å；Γ 点两能带对称性约束有效哈密顿量（对 MSG 生成元 {3⁺|0}、{−1|0}、{21̄₁₀|0}、反幺正 T{6⁺|001/2} 施加不变量）；分析自旋劈裂带的三维色散与 E−E_F=−0.58 eV（另 −0.9/−1.1 eV）等能线的对称性强制部分简并模式。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW；500 eV；SCAN + U_eff=3 eV（Mn-3d）+ rVV10；9×9×6 Γ 中心；力 10⁻² eV/Å | §DFT 设置 |
+| 对称性 | 无 SOI：P6̄′₃/m′mc′（12+12 操作）；含 SOI（[11̄20] 量化）：Cmcm；24 个幺正操作 Seitz 符号 | §对称性分析 |
+
+**适用边界**：SCAN+U+rVV10 参数沿用该组先前优化设置（体系间移植需重校）；两能带有效哈密顿量限 Γ 点局域态；等能面分析限选定劈裂带对。
+**代表作**：本文（arXiv:2502.03088）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2502.03088]]
 - [[arpes]]
 - [[交变磁体]]
 - [[固体高次谐波]]

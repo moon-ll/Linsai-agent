@@ -165,3 +165,23 @@ CEP作为sub-cycle电子动力学的探针，可以用来研究强场下的量�
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CEP 控制谐波涡旋拓扑荷开关（few-cycle 中红外涡旋驱动固体 HHG，打破 OAM 标度律）
+
+**原理**：few-cycle 涡旋激光（TC l=1 螺旋相位板产生）驱动 ZnO 晶体 HHG：标准 OAM 标度律 l_q = q×l 基于旋转对称性与角动量守恒；CEP 通过控制 sub-cycle 电子动力学改变相邻谐波（q 与 q+n）的相对振幅 a_q(ϕ)、a_{q+n}(ϕ) 与相对相位 Δφ_rel = nϕ + Δφ₀，两谐波相干叠加决定检测到的 TC——当某一 OAM 分量主导时 TC 切换到对应整数值。两个必要条件：晶体反演对称破缺（aZnO 产生偶次谐波、相邻谐波间隔从 2ω₀ 降至 ω₀ 促进频谱重叠）+ CEP 敏感的 sub-cycle 电子动力学（few-cycle 脉冲）；多周期脉冲 CEP 效应消失。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光系统 | ELI-ALPS OPCPA 中红外：中心波长 3200 nm、重复率 100 kHz、脉冲能量 100 µJ；4-cycle 压缩至 sub-two-cycle（~1.5 cycles、16 fs FWHM）；TC l=1（1 mm 熔融石英 SPP）；焦点 ≈50 µm | 研究方法·实验系统 |
+| 脉宽系列 | 16 fs（1.5 cycles）／45 fs（4 cycles）／77.2 fs（7.2 cycles）／186 fs（17.4 cycles）（CaF₂ 4 mm + BaF₂ 2/6 mm 色散调控）；CEP 稳定性 <150 mrad RMS（FringeeZZ f-to-2f） | 研究方法 |
+| 样品 | aZnO（a-cut，破反演、奇偶谐波，50/200 µm）；cZnO（c-cut，保反演、仅奇次，50 µm） | 研究方法·样品 |
+| 测量 | 检测窗口 550±20 nm（20 nm 带通，近第 6 阶）；TIPTOE 测脉宽；柱透镜模式转换器由 HG 旁瓣计数极小值定 TC；Avantes 光谱仪 200–1260 nm；Basler 相机 400–1000 nm 测横向强度分布 | 研究方法·测量装置 |
+| 核心结果 | 1.5-cycle 驱动下 aZnO 中 TC 随 CEP 在相邻整数切换：ϕ=0 时 TC≈6（第 6 谐波）、ϕ=π 时 TC=5（第 5 谐波）；cZnO 无 CEP 效应；7.2 cycles 可见弱效应、17.4 cycles 高度抑制、4 cycles 无效应；完全压缩下出现分数涡旋特征 | 主要发现与核心结论 |
+
+**适用边界**：结果限于特定光谱窗口（550±20 nm）与探测器灵敏度；理论为薄板模型（TSM）+ 半导体布洛赫方程（SBE）简化描述；plateau 区相邻谐波间隔减小使效应对反演破缺不那么敏感（待研究）；XUV 波段延伸与量子几何探针应用属开放方向；晶体厚度与色散条件强耦合。
+**代表作**：ELI-ALPS 实验（arXiv 2607.23652）。意义：纯粹时间自由度（CEP）打破空间对称性约束的 OAM 标度律——为 waveform-controlled structured attosecond 光源与 CEP-量子几何探针开辟路线。
+*方法卡回补 2026-09-28*

@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2504_08448-active-stabilization-for-ultralong-acquisitions-in-an-attose"
 type: "papers"
 created: "2026-08-29T05:57:46Z"
-updated: "2026-09-26T04:58:41Z"
+updated: "2026-09-28T04:58:45Z"
 tags: []
-related: ["2504.08448", "COLTRIMS", "RABBITT", "general-attosecond-streaking-20260822", "pump-probe", "强场超快", "高次谐波产生"]
+related: ["2504.08448", "COLTRIMS", "RABBITT", "general-attosecond-streaking-20260822", "pump-probe", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2504.08448-active-stabilization-for-ultralong-acquisitions-in-an-attose.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1063/5.0273558"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:34Z"
 merged_from: ["wiki/papers/2504.08448.md"]
-
-
-
 ---
 
 # Active stabilization for ultralong acquisitions in an attosecond pump–probe beamline
@@ -211,6 +205,25 @@ $$S_{2q}(\tau) = S_0 + A\cos[2\omega_0\tau + \phi]$$
 
 **与课题（general-attosecond-streaking-20260822）的关联**：本文属于阿秒泵浦-探测光束线工程/稳定化方向，与 streaking 直接相关之处在于——非共线几何下 ±81 as 的延迟精度是 streaking/RABBITT 类相位测量可信度的前提；文中边带相位提取（式 2）与多电离通道角分辨分析正对应该课题关注的“多通道电离对条纹/边带相位反演的干扰”问题。可作为实验平台稳定性论证的引用支撑。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：XUV–IR 主干涉仪偏振光学同模检测主动稳定（ELI ALPS 10 kHz CEP 稳定阿秒系统）
+
+**原理**：10 kHz Yb:KGW（1030 nm，35 fs，10 W）经两级非线性压缩驱动约 15 m 臂长 Mach–Zehnder 主干涉仪：Holey Splitting Mirror 分束（环形容积 ~80% 能量聚焦气体盒产 XUV，中心作探针）；HDM + 金属滤波器去 IR 选频。主动稳定：从两臂各采样弱 NIR 入辅助干涉仪，使高热负载光学元件被两干涉仪共用、热漂移等效；偏振光学同模检测——半波片调正交偏振 + 45° 旋转 + 带通滤波延长相干长度，PBS 分偏振后平衡光学接收机测差分强度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光 | 10 kHz / 10 W / 35 fs / 1030 nm（Yb:KGW + 两级非线性压缩 + 啁啾镜） | §激光系统 |
+| 主干涉仪 | Mach–Zehnder，臂长约 15 m；泵浦:探针能量比约 80:20（HSM） | §主干涉仪 |
+| XUV 链路 | 聚焦镜 f=1000 mm 气体盒；HDM + 金属滤波器；掠入射 XUV 光学入 C-ReMi | §主干涉仪 |
+
+**适用边界**：等效热负载假设依赖共用光学设计；环形泵浦 XUV 相位面与探针匹配要求对准；漂移补偿频段由回路带宽决定。
+**代表作**：本文（arXiv:2504.08448）；装置：ELI ALPS HR Gas 束线
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -220,5 +233,6 @@ $$S_{2q}(\tau) = S_0 + A\cos[2\omega_0\tau + \phi]$$
 - [[general-attosecond-streaking-20260822]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

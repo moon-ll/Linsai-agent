@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_19280-c-berryanc-a-first-principle-c-code-to-calculate-berry-curva"
 type: "papers"
 created: "2026-09-26T22:57:53Z"
-updated: "2026-09-27T04:58:19Z"
+updated: "2026-09-28T04:58:49Z"
 tags: []
-related: ["dmft", "交变磁体"]
+related: ["dmft", "交变磁体", "强关联体系", "量子度规"]
 source_raw: "2025-2505.19280-c-berryanc-a-first-principle-c-code-to-calculate-berry-curva.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # C-BerryANC：基于第一性原理直接计算任意材料 Berry 曲率反常 Nernst 电导率的 C++ 代码
@@ -146,4 +142,6 @@ digest_level: "fulltext"
 
 - [[dmft]]
 - [[交变磁体]]
+- [[强关联体系]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

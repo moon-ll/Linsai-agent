@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2512_04503-sub-cycle-pulse-control-of-holographic-and-non-holographic-e"
 type: "papers"
 created: "2026-09-26T13:30:31Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:59:15Z"
+tags: []
+related: ["莫尔超晶格"]
 source_raw: "2025-2512.04503-sub-cycle-pulse-control-of-holographic-and-non-holographic-e.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 亚周期脉冲调控全息与非全息电子干涉
@@ -80,5 +79,22 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：全息与非全息电子发射的亚周期脉冲控制（Qprop TDSE + CTM + 亚周期脉冲束 SCPB 三链）
+
+**原理**：三链对照：① Qprop 3D TDSE（SAE，速度规范，He SAE 势 a₀=1.91 匹配 I_p=0.90 a.u.；径向 1000 a.u./R_co=300/R_l=800/L_max=100/Δr=0.2/Δt=0.05 a.u.）；② 经典轨迹模型（三步回散射，初位 |z_i|=I_p/E₀，作用量相位 cos²(ΔS/2) 干涉，ADK 加权）；③ 亚周期脉冲束模型（SCPB，振荡偶极子复源点精确解，A_d(t′)=1−f̈/(ω₀²f)−2iḟ/(ω₀f) 内禀啁啾）——全息（holographic）与非全息电子发射的亚周期脉冲控制；三种包络（高斯/sech/洛伦兹）τ=0.5–1.0T₀ 扫描、CEP 0°/90° 对比（λ₀=800 nm、I₀=5×10¹⁴ W/cm²、γ<1 隧穿）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| TDSE 网格 | 径向 1000 a.u.；R_co=300 a.u.；R_l=800 a.u.；L_max=100；Δr=0.2 a.u.；Δt=0.05 a.u. | §TDSE 模拟 |
+| 驱动 | λ₀=800 nm；I₀=5×10¹⁴ W/cm²；τ=0.5–1.0T₀；CEP 0°/90°；γ<1 | §驱动参数 |
+
+**适用边界**：SAE 近似；CTM 忽略库仑势；SCPB 为束模型精确解（实际聚焦几何近似）。
+**代表作**：本文（arXiv:2512.04503）；工具：Qprop
+*方法卡回补 2026-09-28*

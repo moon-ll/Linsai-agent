@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2606_05496-ideal-quantum-geometry-for-fractional-chern-insulators"
 type: "papers"
 created: "2026-09-26T10:53:31Z"
-updated: "2026-09-26T10:57:18Z"
+updated: "2026-09-28T04:59:53Z"
 tags: []
-related: ["Berry曲率", "强场超快", "量子几何反演", "高次谐波产生"]
+related: ["Berry曲率", "强场超快", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "2026-2606.05496-ideal-quantum-geometry-for-fractional-chern-insulators.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -72,5 +70,6 @@ digest_level: "abstract"
 - [[Berry曲率]]
 - [[强场超快]]
 - [[量子几何反演]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

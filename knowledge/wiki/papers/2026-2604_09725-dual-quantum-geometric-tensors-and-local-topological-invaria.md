@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_09725-dual-quantum-geometric-tensors-and-local-topological-invaria"
 type: "papers"
 created: "2026-09-26T22:53:47Z"
-updated: "2026-09-27T04:58:42Z"
+updated: "2026-09-28T10:52:54Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["2604.09725", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2604.09725-dual-quantum-geometric-tensors-and-local-topological-invaria.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 对偶量子几何张量与局域拓扑不变量：Zeeman 量子几何的非厄米分解与局域 Dirac 节点拓扑的曲率-通量表示
@@ -125,9 +121,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双量子几何张量与局域拓扑不变量理论（Zeeman QGT 四重张量分解：正常/反常度规按指标交换对称划分）
+
+**原理**：Zeeman QGT T^Z,ab=r^aσ^b（r=带间 Berry 联络、σ=Pauli 矩阵元）不满足厄米共轭对称 → 度规/曲率性按指标交换对称性划分：正常 Zeeman 度规 g^N=½Re[rσ+σr]（对称张量）与反常 Zeeman 度规 g^A=½Im[rσ+σr]（虚对称张量，常规 QGT 中不存在）——双 QGT 与局域拓扑不变量理论。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 定义式 | g^N,ab=½Re[r^aσ^b+σ^a r^b]；g^A,ab=½Im[r^aσ^b+σ^a r^b] | §参数表 |
+
+**适用边界**：页面提取限理论构造开头（局域不变量应用在后续）。
+**代表作**：本文（arXiv:2604.09725）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.09725]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

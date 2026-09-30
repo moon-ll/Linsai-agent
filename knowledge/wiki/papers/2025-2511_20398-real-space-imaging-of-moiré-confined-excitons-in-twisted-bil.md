@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2511_20398-real-space-imaging-of-moiré-confined-excitons-in-twisted-bil"
 type: "papers"
 created: "2026-09-25T19:19:18Z"
-updated: "2026-09-26T04:59:12Z"
+updated: "2026-09-28T10:52:50Z"
 tags: []
-related: ["交变磁体"]
+related: ["2511.20398", "交变磁体", "莫尔超晶格"]
 source_raw: "2025-2511.20398-real-space-imaging-of-moiré-confined-excitons-in-twisted-bil.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 实空间成像莫尔限域激子：扭转双层 MoS₂ 的光电流 AFM 研究
@@ -80,8 +76,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转双层 MoS₂ 莫尔限域激子的实空间成像（pc-AFM PPS/SPI 双模式 + 弹性配准 + Wannier 激子理论）
+
+**原理**：θ≈2° tMoS₂ 同质双层（莫尔周期 λ_m≈9 nm，三堆垛位近等面积—弛豫极小刚性极限）；pc-AFM：掺硼金刚石探针接地、−1 V 偏压、背照单色氙灯 280–1100 nm；归一化光响应 PR=I_ph/(qP/E) 消除谱形与暗电流起伏；双模式：PPS 点谱（2–3 min/点，高光谱分辨）与 SPI 扫描成像（~30 s/帧，亚像素互相关+ITK SimpleElastic 弹性配准消除漂移形变→亚纳米保真）；肖特基势垒拟合（A*=120 A cm⁻²K⁻²）验证针尖无位点依赖扰动；理论：2D 屏蔽库仑 + Wannier 激子方程 + zone-folded 激子哈密顿量（κ₀≈2）——莫尔限域激子实空间成像。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | θ≈2°；λ_m≈9 nm；三堆垛位面积差 ~5% 内 | §样品体系 |
+| 成像 | PPS 2–3 min/点；SPI ~30 s/帧；亚像素互相关+ITK 弹性配准 | §核心测量 |
+| 理论 | κ₀≈2（有效背景介电常数） | §理论方法 |
+
+**适用边界**：SPI 能量步长较粗（与 PPS 互补）；针尖肖特基接触模型为验证手段；页面提取限方法节（激子限域图像在结果）。
+**代表作**：本文（arXiv:2511.20398）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.20398]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_03242-valley-polarization-driven-by-two-color-circular-f"
 type: "papers"
 created: "2026-09-05T04:54:12Z"
-updated: "2026-09-26T05:00:25Z"
+updated: "2026-09-29T10:58:20Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学 / 双色圆偏场强场谷极化（隧穿视角解析理论）"]
-related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2510.22064", "2608.16226", "Krausz", "Valley polarization driven by two-color circular fields: a rotating frame and strong-field perspective", "强场超快"]
+related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2510.22064", "2608.16226", "2608.20306", "Krausz", "Valley polarization driven by two-color circular fields: a rotating frame and strong-field perspective", "光波电子学", "强场超快", "隧穿时间"]
 source_raw: "2026-2608.03242-valley-polarization-driven-by-two-color-circular-f.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-25T15:43:57Z"
 merged_from: ["wiki/papers/2608.03242.md"]
-
-
 ---
 
 • ---
@@ -114,13 +110,27 @@ Gap: 双色圆偏场（bicircular，反旋 ω+2ω）通过场取向而非 helici
 - [arXiv 2608.03242](https://arxiv.org/abs/2608.03242)
 - 导入自 hermes 深度分析（2026-09-08T15:00:18Z）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双色圆偏场驱动的谷极化：强场隧穿视角（Keldysh 展开的谷依赖带隙 + 旋转系选择定则，薄卡）
+
+**原理**：对 bicircular 反旋 ω+2ω 场给出与 Floquet 缀饰能带图景互补的强场隧穿解释：Keldysh 隧穿率 W ∝ exp[−C·G^(3/4)/Q^(1/2)] 在场极大时刻展开，谷依赖有效带隙修正完全来自低能色散的三角翘曲项——反旋 ω+2ω 下 G_τ(0;t_n) = m² + v_F²|Ã|² + (v_F²a²/2)·τÃ³χcosφ，取向项 τÃ³χcosφ 立方于矢势、强场下主导；对称性分类定理：一般 ω+Nω 组合的取向依赖贡献仅在与 C₃ 晶格对称相容的构型中经周期平均存活——反旋 ω+2ω（N+1 瓣）与共旋 ω+4ω；弱场极限旋转坐标系（α = χω/2 使双色同频）把单光子谷选择定则翻译为 Coriolis 质量项导致的谷依赖失谐。
+
+**适用边界**：摘要级来源薄卡（124 行 digest_level=abstract，无具体材料数值参数）；解析式限于 |aÃ|<1、瓣清晰、静态无散射的低能模型（数值演示用 hBN 参数 + 唯象 T₂ = 7 fs）；共旋 ω+4ω 的 4 TW/cm² 验证超出立方展开控制域（定性性质）；对 ZnO 类强激子屏蔽材料三角翘曲项 vs helicity 项权重需重检；强场隧穿与 Floquet 缀饰图像的衔接判据未给。
+**代表作**：MBI+ICMM 团队（Silva/Smirnova/Ivanov/Jiménez-Galán，arXiv:2608.03242）。强场接口：谷依赖隧穿隙 ∝ τÃ³χcosφ 是能谷 HHG 写入端的微观机制（φ 扫描为实验便宜旋钮）；r = |E_2ω|/|E_ω| 是取向项 vs helicity 项的连续旋钮（r=2 时取向项严格消失）——'强场下有效带结构 ≠ 零场带结构'须以解析形式进入反演误差预算。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi]]
 - [[2510.22064]]
 - [[2608.16226]]
+- [[2608.20306]]
 - [[Krausz]]
 - [[Valley polarization driven by two-color circular fields: a rotating frame and strong-field perspective]]
+- [[光波电子学]]
 - [[强场超快]]
+- [[隧穿时间]]
 <!-- /linsai-wikilinks -->

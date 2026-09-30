@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2408_10335-twist-programmable-superconductivity-in-spin-orbit-coupled-b"
 type: "papers"
 created: "2026-08-29T07:46:45Z"
-updated: "2026-09-26T04:58:17Z"
+updated: "2026-09-28T04:58:27Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2408.10335-twist-programmable-superconductivity-in-spin-orbit-coupled-b.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 自旋轨道耦合双层石墨烯中扭曲可编程超导性
@@ -79,8 +75,28 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SOC 双层石墨烯扭转可编程超导的器件矩阵实验（同源器件转角系列 + SdH 费米面标定 + 多带 SC 模型）
+
+**原理**：AFM 切割把同一 BLG 大片分成多小片，依次与同一 WSe₂ 形成 0°/6°/12°/18°/24°/30° 转角系列（D1–D3 三套器件）保证可比性；WSe₂ 取向 SHG 确定、BLG 由直边 30° 整数倍判定；Shubnikov–de Haas（D/ε₀=0.2 V/nm 非关联区）对 R_xx(1/B) FFT，振荡频率归一化 Luttinger 体积得费米面占比，pocket 面积分裂提取 Ising SOC 强度 |λ_I|；R_xx(n,D) 相图 + 温度/面内场 B∥ 依赖识别超导穹顶、提取 T_c 与 B_c∥；理论多带超导模型算多数/少数自旋-能谷锁定带间残余 Cooper 通道排斥 v*_TAM 解释 onset 与 |λ_I| 关系，自旋倾斜+能谷极化图像解释 SC2 在 B∥ 下两阶段退配对。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 转角系列 | 约 0°、6°、12°、18°、24°、30°（D1–D3 三套器件） | §材料体系 |
+| SdH 条件 | D/ε₀=0.2 V/nm 非关联区；R_xx(1/B⊥) FFT | §量子振荡 |
+
+**适用边界**：页面方法节未含 T_c/B_c∥ 数值（结果节内容）；AFM 切割复用同一晶体的均匀性仍受边缘质量影响；多带 SC 模型的 v*_TAM 依赖拟合约定。
+**代表作**：本文（arXiv:2408.10335）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

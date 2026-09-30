@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2403_02188-strain-induced-valley-transport-in-crbr-_3-wse-_2-"
 type: "papers"
 created: "2026-08-29T17:29:43Z"
-updated: "2026-09-26T04:59:23Z"
+updated: "2026-09-28T04:59:19Z"
 tags: []
-related: ["交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "贝里联络", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2403.02188-strain-induced-valley-transport-in-crbr-_3-wse-_2-.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Strain-induced valley transport in CrBr$_3$/WSe$_2$/CrBr$_3$ van der Waals heterostructure
@@ -88,6 +84,26 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：应变诱导 CrBr₃/WSe₂/CrBr₃ 谷输运的多尺度模拟（QE 全相对论 + TB 有效模型 + NEGF NanoTCAD ViDES）
+
+**原理**：四层递进：① QE 全相对论 PAW/LDA+U=4 eV/J=0.6 eV（cRPA 参数）DFT（2×2 WSe₂ 超胞匹配 CrBr₃，WSe₂ 压缩 3%/CrBr₃ 拉伸 0.8%，D2 色散，力 <10⁻³ Ry/Å）；② 单轨道 TB 有效模型（质量项+最近邻+Rashba λ_R=0.09 eV+λ_SO=0.3 eV+双磁性杂质，ε_m=1.2 eV、t=3 eV）；③ Wannier90 局域化（W d₁₂₃+Cr d₁₂₃，窗口 1.15–1.45 eV）→ NanoTCAD ViDES 自洽 NEGF+Poisson（沟道 CrBr₃/WSe₂/CrBr₃ 5.8 nm、栅氧 0.5 nm/κ=3.9、源漏 WSe₂ 掺杂 5×10⁻³ + 70 meV 平移）——应变诱导谷输运。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | QE 全相对论 PAW/LDA；U=4 eV/J=0.6 eV；8×8×1；力 <10⁻³ Ry/Å；D2 | §第一性原理计算 |
+| TB 参数 | ε_m=1.2 eV；t=3 eV；λ_R=0.09 eV；λ_SO=0.3 eV；ε_imp=0.6 eV；V_x=1 eV；t_imp=0.15 eV | §低能有效模型 |
+| 器件 | 沟道 5.8 nm；栅氧 0.5 nm/κ=3.9；源漏掺杂 5×10⁻³ + 70 meV 平移 | §多尺度输运模拟 |
+
+**适用边界**：页面提取限方法节（谷输运结果在正文）；2×2 超胞引入的应变（3%/0.8%）为晶格匹配代价。
+**代表作**：本文（arXiv:2403.02188）；工具链：QE + Wannier90 + NanoTCAD ViDES
+*方法卡回补 2026-09-28*

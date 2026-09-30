@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_05093-exchange-mediated-exciton-splitting-and-linear-dic"
 type: "papers"
 created: "2026-08-29T17:44:49Z"
-updated: "2026-09-26T05:00:02Z"
+updated: "2026-09-28T04:59:53Z"
 tags: []
-related: ["pump-probe", "强场超快"]
+related: ["pump-probe", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.05093-exchange-mediated-exciton-splitting-and-linear-dic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Exchange-mediated exciton splitting and linear dichroism in monolayer transition metal dichalcogenide induced by ferroelectric substrates
@@ -147,4 +143,26 @@ digest_level: "fulltext"
 
 - [[pump-probe]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：铁电 t-hBN 印刻单层 TMD 激子结构的第一性原理静电嵌入 + GW-BSE（L-T 劈裂与暗激子）
+
+**原理**：多尺度方案：LAMMPS 经典力场弛豫大面积扭转 hBN 的 AB/BA 铁电畴与畴壁 → 系列局域堆垛 DFT 量化 MoS₂ 带边空间变化 → 构建近邻有效势 V_p；核心方法学创新是第一性原理静电嵌入——不显含 t-hBN 原子而把 V_p 直接加入 proximitized MoS₂ 的 DFT 自洽（镜像拷贝满足周期边界），把数千原子莫尔超胞降为 300 Å 准一维超胞使 GW-BSE 可行；再用激子质心坐标最小模型 H_COM(Q)=E±(Q)+V_eff（V_eff=−½α|E_xy|²）拟合有效势深度与激子极化率并外推。L-T 劈裂机制：交换相互作用 ∝ 激子质心动量 Q 形成纵向（线性色散）/横向（抛物线色散）两支，DW 处二阶 Stark 势混合不同 Q 分量、局域成 X_W^L/X_W^T，动能代价差异产生劈裂。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算栈 | LAMMPS（力场弛豫）+ Quantum ESPRESSO（DFT）+ BerkeleyGW（GW-BSE）；混合随机-确定性介电屏蔽 + 修正 Keldysh 形式计入封装屏蔽 | 研究方法 |
+| 体系与扭转角 | 单层 MoS₂ / 小转角 t-hBN；直接计算 0.8°，模型外推至 ~0.1° | 研究方法 |
+| 有效势 | 0.8° 下 V_p 势阱-峰差 148 meV；单独 t-hBN 调制 187 meV（MoS₂ 屏蔽不可忽略）；DW 零势区宽约 20 Å；DW 处有效面内电场 E_eff 最大 50 mV/nm | 主要发现与核心结论 |
+| 准粒子带隙 | V_p + hBN 封装下 2.36 eV → 2.21 eV（电子空穴按 V_p 正负区空间分离） | 主要发现与核心结论 |
+| 激子参数 | X_W 束缚能 196 meV；X_W^T 半径 15.12 Å、X_W^L 16.8 Å；0.8° 双面封装 ΔE_LT = 2.1 meV；外推 ~0.1° 时 3.1 meV；势深拟合 16 meV、极化率 α = 11.7 eV·nm²/V² | 主要发现与核心结论 |
+| 暗激子能差 | ΔE(W−CT)：hBN 双面封装 60 meV；仅衬底侧（X_W 束缚能升至 255 meV）127 meV；一侧 ε=15 缩小到 22 meV；X_CT 振荡强度比 X_W 小约三个数量级 | 主要发现与核心结论 |
+
+**适用边界**：零温计算（有限温度激子-声子散射与谷间散射对 3.1 meV 劈裂可分辨性的影响未知）；静电嵌入忽略 t-hBN/MoS₂ 有限电子杂化（强耦合/电荷转移体系需显式超胞验证）；两体激子框架（极化子与 >2 激子复合物超出）；实验报道势宽差异大（50–240 meV 甚至 400 meV）尚无共识；DW 原子结构与面外弛豫的定量影响需更精确模型。
+**代表作**：本页题录（arXiv 2606.05093，铁电衬底诱导 TMD 激子劈裂与线偏二向色）。强场接口：3.1 meV ≈ 0.75 THz 的 L-T 对可用强场 THz/近单周期中红外相干驱动；介电调制 X_W→X_CT 转换可作飞秒写入-长寿命读出的光量子存储原型。
+*方法卡回补 2026-09-28*

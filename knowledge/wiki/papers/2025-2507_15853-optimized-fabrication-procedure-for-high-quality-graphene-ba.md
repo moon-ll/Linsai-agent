@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_15853-optimized-fabrication-procedure-for-high-quality-graphene-ba"
 type: "papers"
 created: "2026-08-29T11:18:36Z"
-updated: "2026-09-26T04:58:53Z"
+updated: "2026-09-28T04:58:56Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2507.15853-optimized-fabrication-procedure-for-high-quality-graphene-ba.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Optimized Fabrication Procedure for High-Quality Graphene-based Moiré Superlattice Devices：石墨烯莫尔超晶格器件高均匀性扭转角制备优化方案
@@ -66,8 +62,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：高质量魔角石墨烯器件的优化制备流程（激光切割 + 六自由度转移台 + AFM tip-cleaning）
+
+**原理**：全流程优化：石墨烯 250 °C 热剥离、hBN 160 °C 剥离 + 350 °C forming gas 退火 10 h；集成超连续激光切割（60–150 mW）把石墨烯切为 ≥20×30 µm 独立小片隔离裂纹/褶皱；定制六自由度转移台（360° 连续旋转、2 µrad 角分辨率）；关键参数：顶 hBN 拾取 50→120 °C 渐进（末速 2 µm/s，上限 120 °C 防 PC 脱离 PDMS）、莫尔扭叠室温 0.02 µm/s engage（Z 轴滞回改直流加热 0.5–1 °C/min）、目标角比魔角略大 ~0.05°（MATBG ±1.13°）、封装 160 °C（高于 PC 玻璃化 ~147 °C）热释放、AFM contact tip-cleaning（512 lines/scan、几十 nN、20 µm/s）去聚合物残留。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光切割 | 60–150 mW（分束器前）；切割 ≥20×30 µm 小片 | §激光切割 |
+| 扭转精度 | 2 µrad 角分辨率；目标角 ±1.13°（比魔角大 ~0.05°） | §关键工艺参数 |
+| 温度窗口 | 拾取 50→120 °C；封装 160 °C（PC 玻璃化 ~147 °C） | §关键工艺参数 |
+
+**适用边界**：工艺参数为该转移台/材料组合的经验优化（跨平台移植需重调）；AFM tip-cleaning 有损伤风险；页面提取限方法节（器件性能在结果）。
+**代表作**：本文（arXiv:2507.15853）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

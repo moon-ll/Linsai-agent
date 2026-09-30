@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2505_13415-optical-signatures-of-bulk-g-wave-altermagnetism-in-mnte"
 type: "papers"
 created: "2026-09-25T19:28:24Z"
-updated: "2026-09-26T04:59:27Z"
+updated: "2026-09-28T04:59:24Z"
 tags: []
-related: ["2505.13415", "arpes", "pump-probe", "强场超快"]
+related: ["2505.13415", "arpes", "pump-probe", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2505.13415-optical-signatures-of-bulk-g-wave-altermagnetism-in-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 体 g 波交错磁体 α-MnTe 超快光学诱导自旋极化的对称性特征（全文深度笔记）
@@ -93,4 +89,22 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MnTe 体 g 波交变磁性光学签名（ELK LAPW+U + 布居速率方程 + S_exc(α) 分解为 d/g 波样）
+
+**原理**：ELK 全电子 LAPW（PBE-GGA，U=4.0/J=0.97 eV FLL，26×26×16）计算 MnTe（P6₃/mmc，a=4.134/c=6.652 Å，Néel 矢 [1̄10]，±4.447 µB）+ 布居数速率方程（高斯展宽光学跃迁，全 3D BZ 26×26×16 积分）；S_exc(α) 拟合为 A_d sin(2α−φ_d)+A_g sin(4α−φ_g) 分离 d 波与 g 波样贡献；RPA 介电函数（32×32×20，0.003 Ha smearing）；无 SOC 对照证明诱导自旋极化并非源自 SOC（节线位置有解析式 ζ=arccos[1/√(1+3cos²θ)]）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | ELK LAPW；PBE-GGA；U=4.0/J=0.97 eV（FLL）；26×26×16；a=4.134 Å、c=6.652 Å；±4.447 µB | §电子基态 |
+| 脉冲参数 | τ_FWHM=40 fs；Γ=100 meV；ρ_E=4 mJ/cm²；RPA 32×32×20/0.003 Ha | §介电函数与脉冲参数 |
+
+**适用边界**：页面提取限方法节（S_exc 分解结果在正文）；速率方程限弱场微扰区。
+**代表作**：本文（arXiv:2505.13415）；工具链：ELK + LAPW
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2304_00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus"
 type: "papers"
 created: "2026-08-29T09:37:40Z"
-updated: "2026-09-26T04:58:03Z"
+updated: "2026-09-28T04:58:13Z"
 tags: []
-related: ["Berry曲率", "强场超快", "高次谐波产生"]
+related: ["Berry曲率", "Wannier函数", "光波电子学", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2023-2304.00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 单层Janus拓扑半导体中室温巨非线性效应
@@ -75,13 +71,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）：Shi et al., "Giant room-temperature nonlinearities from a monolayer Janus topological semiconductor", arXiv: 2304.00750, 2023
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -102,3 +91,15 @@ digest_level: "fulltext"
 **适用边界**：单层横向尺寸仅 10–20 µm（大面积均匀制备是应用瓶颈）；多层堆叠增强与天线场增强为方案未实现；均在室温常压（低温提升空间未探）；EUV 区 HHG 能力未系统探索；Berry 曲率/量子度规与非线性响应的定量理论框架待建；Wannier+Kramers-Krönig 分析为唯象层面；材料为 1T' MoSSe 单一体系（其它 Janus 1T' 相未做）。
 **代表作**：Shi et al., arXiv:2304.00750 (2023)；Janus TMD 合成（RT-ALS 前作脉络）；关联 Berry 曲率/强场 HHG 方向
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Wannier函数]]
+- [[光波电子学]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

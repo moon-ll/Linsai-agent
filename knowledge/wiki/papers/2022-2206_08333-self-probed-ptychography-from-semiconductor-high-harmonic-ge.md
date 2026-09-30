@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2206_08333-self-probed-ptychography-from-semiconductor-high-harmonic-ge"
 type: "papers"
 created: "2026-09-27T03:06:00Z"
-updated: "2026-09-27T04:57:59Z"
+updated: "2026-09-28T04:58:10Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "贝里联络", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.08333-self-probed-ptychography-from-semiconductor-high-harmonic-ge.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 自探针叠层成像：基于固体高次谐波产生的相干衍射成像（Fröhlich et al., 2022）
@@ -95,12 +91,37 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体HHG自探针叠层成像（self-probed ptychography，2-in-1）
+
+**原理**：驱动激光聚焦到纳米图案化晶体背面，在结构内部直接产生高次谐波（H5, 420 nm）；谐波作为内置相干探针经纳米结构衍射，CCD 收集远场图样；样品螺旋/网格扫描收集重叠衍射图样，PyNX 迭代相位恢复同时重构探针（谐波源）与物体（晶体结构）的复振幅——产生介质即成像对象，无需外部探针。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动光源 | 2100 nm / 90 fs / 10 nJ / 18.66 MHz（NOVAE Brevity 光纤激光） | §2 |
+| 焦点 | 6.5 µm FWHM，约 0.2 TW/cm²（非球面透镜 f=3 cm） | §2 |
+| 探针谐波 | H5 = 420 nm（带通滤光片选择） | §2 |
+| 收集 | 显微物镜 NA=0.75，预处理后有效 NA=0.5；Ewald 球投影校正；放大率约 20 | §2 |
+| 扫描序列（Si） | 螺旋 2000 点 / 500 nm 步长 / 每点 3 s；偏振沿 [110]（ΓK） | §2 |
+| 重建配方 | Si：40 交替投影+40 最大似然（PyNX CUDA），10 次独立平均；ZnO：210 交替投影+10 差分映射（CPU） | §2 |
+| 分辨率 | 理论极限 d=λ/2NA=420 nm；Si 实测 800 nm（10%-90% 判据）；重构探针 2.5 µm FWHM | §3 |
+
+**适用边界**：分辨率受有效 NA 限制；FIB 制程损伤（Ga 注入含量达 0.1、非晶化）与真实结构衬度耦合，需 FDTD 定性模拟辅助归因（不能独立定标产额）；单波长成像，损伤历史不可分离；样品内传播效应（波导、双螺旋振幅伪影）在深结构中显著。
+**代表作**：Fröhlich et al., Optica (2022)；Gauthier et al., Optics Letters 44, 546 (2019)
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

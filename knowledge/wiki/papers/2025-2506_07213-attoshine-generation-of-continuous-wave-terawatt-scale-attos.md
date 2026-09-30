@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_07213-attoshine-generation-of-continuous-wave-terawatt-scale-attos"
 type: "papers"
 created: "2026-08-29T05:37:50Z"
-updated: "2026-09-26T04:58:47Z"
+updated: "2026-09-28T04:58:51Z"
 tags: []
-related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "自由电子激光", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.07213-attoshine-generation-of-continuous-wave-terawatt-scale-attos.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # AttoSHINE：SHINE连续波太瓦级阿秒X射线脉冲产生
@@ -205,13 +201,6 @@ $$E_z(z) = -\frac{1}{2\pi\epsilon_0\gamma^2}\left(\ln\frac{b}{a} + \frac{1}{2}\r
 - 作者：Bingyang Yan, Chenzhi Xu, Si Chen, Duan Gu, Ye Chen, Jiawei Yan, Haixiao Deng
 - 机构：Shanghai Institute of Applied Physics CAS, Shanghai Advanced Research Institute CAS, DESY, European XFEL
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -248,3 +237,13 @@ $$E_z(z) = -\frac{1}{2\pi\epsilon_0\gamma^2}\left(\ln\frac{b}{a} + \frac{1}{2}\r
 **适用边界**：依赖大正R56 dogleg/arc压缩与LSC感生啁啾，CSR会导致压缩后高流区纵向相空间畸变和能量扩展增大；电流尖峰过短时滑移使XFEL脉冲饱和前超越电子而限制峰值功率；tail spike方案对射频抖动更敏感；目前仅为start-to-end模拟验证，无实验数据。
 **代表作**：Bingyang Yan et al., 2025（arXiv:2506.07213）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[自由电子激光]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

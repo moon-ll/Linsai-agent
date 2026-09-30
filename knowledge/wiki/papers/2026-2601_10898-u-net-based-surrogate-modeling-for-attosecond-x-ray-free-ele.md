@@ -1,22 +1,16 @@
 ---
-
-
 title: "U-Net代理模型用于阿秒X射线自由电子激光——机器学习辅助阿秒脉冲表征的拓展"
 type: "papers"
 created: "2026-08-28T11:54:04Z"
-updated: "2026-09-26T04:59:32Z"
+updated: "2026-09-28T04:59:28Z"
 tags: ["阿秒科学", "自由电子激光", "代理模型", "U-Net", "纵向相空间", "脉冲诊断", "自啁啾方案", "机器学习辅助XFEL"]
-related: ["XFEL纵向相空间诊断", "general-attosecond-streaking-20260822", "强场超快", "强场超快光学", "神经网络的物理可解释性", "阿秒条纹相机", "阿秒脉冲表征"]
+related: ["XFEL纵向相空间诊断", "general-attosecond-streaking-20260822", "强场超快", "强场超快光学", "神经网络的物理可解释性", "自由电子激光", "阿秒条纹相机", "阿秒脉冲表征"]
 source_raw: "2026-2601.10898-u-net-based-surrogate-modeling-for-attosecond-x-ray-free-ele.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # U-Net代理模型用于阿秒X射线自由电子激光
@@ -78,6 +72,17 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[神经网络的物理可解释性]]
+- [[自由电子激光]]
 - [[阿秒条纹相机]]
 - [[阿秒脉冲表征]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：U-Net 代理模型加速阿秒 X 射线 FEL 脉冲传播（摘要级）
+
+**原理**：U-Net 代理模型加速阿秒 X 射线 FEL 脉冲传播模拟——题录页未含研究方法节。
+
+**适用边界**：页面为摘要级题录（无研究方法节）；不虚构参数，待精读后升级。
+**代表作**：本文（arXiv:2601.10898）
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag"
 type: "papers"
 created: "2026-09-26T23:59:36Z"
-updated: "2026-09-27T04:58:46Z"
+updated: "2026-09-28T05:00:01Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 非线性霍尔效应在多晶磁性多层膜中的观测（Ta/Pt/[Ir/Fe/Co/Pt]₅/Pt）
@@ -104,4 +100,26 @@ digest_level: "fulltext"
 
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：多晶磁性多层膜非线性霍尔效应观测（锁相谐波输运 + 标度律机制鉴别 + Neumann 对称性分析）
+
+**原理**：锁相谐波输运：Keithley 6221 交流激励（固定 577.571 Hz）+ SR830 锁相（参考取自激励源保相位相干）同时记录基频与高阶谐波电压；四重伪影排除——频率无关（79.571–577.571 Hz 坍缩单一抛物线，排除寄生电容/互感）、磁场无关（±2 T 不可分，排除磁驱动）、相位锁定 −90°（二阶响应理论预言）、三阶谐波近零（排除 Joule 加热）；标度律 E_xy^2ω/E_x² = a + b·σ_x + c·σ_x² 以温度为隐参数扫描分离机制（a 内禀 BCD、b/c 一阶/二阶斜散射）；对称性：非零 Χ_yxx 数学上证明多晶面内非各向同性 → 溅射单轴生长各向异性降对称至 C₁v（镜面垂直电流时存活）→ 主导 BCD 分量 D_yz（DFT Berry 曲率印证）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | 直流磁控溅射（室温、本底 2×10⁻⁸ Torr、工作 4.1×10⁻³ Torr Ar、不破真空）：Ta(3 nm)/Pt(5 nm)/[Ir(1 nm)/Fe(0.7 nm)/Co(0.5 nm)/Pt(1 nm)]₅/Pt(2 nm)；XRD 确认 (111) 择优织构多晶无第二相 | 研究方法·样品制备 |
+| 测量条件 | Hall bar 四端同时测 V_xx/V_xy；2–300 K；变场 −2 至 +2 T 七点；电流 0–10 mA；R_xx 5 K ~20 Ω → 300 K ~28 Ω（金属性） | 研究方法·谐波输运 |
+| 标度律拟合 | a = 6.48×10⁻⁸ ≫ b = 1.87×10⁻¹³、c = 4.31×10⁻²⁰（σ_x 范围 1.4–1.9×10⁶ Ω⁻¹m⁻¹）——NLHE 由内禀 BCD 主导、斜散射次要 | 研究方法·标度律分析 / 主要发现 |
+| 信号幅度 | I = 10 mA 时 V_xy^2ω ≈ −2.5 μV（2 K）→ −4 μV（300 K）；非线性霍尔磁化率 χ 从 ~40 mΩ/A（低温）升至 ~90 mΩ/A（300 K，近翻倍）；V_xx^1ω ~270 mΩ vs V_xy^1ω ~0.5 mΩ（通道隔离干净） | 主要发现与核心结论 |
+| DFT | 含 SOC 能带按局域 Berry 曲率着色（sum-over-states 公式），能量分辨 BCD 分量 D_xz/D_yz——证实 D_yz 主导，与对称性预言自洽 | 研究方法·DFT / 主要发现 |
+
+**适用边界**：择优方向来源未直接成像（单轴生长各向异性为对称性反推 + DFT 印证，缺 EBSD/面内 XRD 微观证据）；χ 随升温近翻倍仅定性归因声子/无序散射调制；频率只到 577.571 Hz（MHz–GHz 与 SOT 耦合未探）；多晶无序对各界面对 BCD 相干叠加的相位影响未建模；量子度规贡献仅以 3ω 近零间接排除热效应、未给独立上限。
+**代表作**：arXiv 2607.04754（多晶 Ir/Fe/Co/Pt 超晶格 NLHE，2 K–室温稳健）。可复用资产：锁相谐波测量方法卡（参考相干/−90° 判据/2ω-3ω 联合 Joule 排除）+ a+bσ+cσ² 机制分离——可写入超快输运与太赫兹发射方案素材。
+*方法卡回补 2026-09-28*

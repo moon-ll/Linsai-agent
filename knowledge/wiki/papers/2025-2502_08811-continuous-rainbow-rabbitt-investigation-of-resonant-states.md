@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2502_08811-continuous-rainbow-rabbitt-investigation-of-resonant-states"
 type: "papers"
 created: "2026-08-29T12:07:32Z"
-updated: "2026-09-26T04:58:35Z"
+updated: "2026-09-29T18:57:24Z"
 tags: []
-related: ["RABBITT", "arpes", "强场超快"]
+related: ["2502.08811", "RABBITT", "arpes", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2502.08811-continuous-rainbow-rabbitt-investigation-of-resonant-states.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Continuous rainbow RABBITT investigation of resonant states in He and H₂
@@ -156,10 +152,29 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：连续 rainbow RABBITT 共振态研究（双电子 MCTDHF 型多组态 TDSE）
+
+**原理**：数值求解两电子含时薛定谔方程（单电子离子部分 h₀ + 电子-电子相互作用 v + 长度规范外场耦合），波函数按多组态展开 Ψ=Σ[ψ_n(r₁)φ_n(r₂)+(−1)^S φ_n(r₁)ψ_n(r₂,t)]（h₀φ_n=ε_n φ_n）——共线双电子框架处理共振态（resonant states）在 XUV 阿秒脉冲序列（APT）+ IR 场下的 RABBITT 型连续 rainbow 干涉。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| APT 参数 | 脉冲数 N=41；相邻脉冲间隔 t_ν=νT_IR/2（T_IR=2π/ω）；包络 exp[−2ln2(t/τ_APT)²]（τ 为 FWHM） | §激光场与 APT 参数 |
+
+**适用边界**：页面提取限理论框架节（共振态能级/宽度数值在结果节）；共线双电子近似；多组态截断 N_s 收敛依赖。
+**代表作**：本文（arXiv:2502.08811）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2502.08811]]
 - [[RABBITT]]
 - [[arpes]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

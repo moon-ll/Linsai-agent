@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2609_12880-multidimensional-attosecond-clocking-near-dirac-co"
 type: "papers"
 created: "2026-09-27T04:56:57Z"
-updated: "2026-09-27T12:17:53Z"
+updated: "2026-09-28T05:00:21Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体"]
+related: ["Multidimensional attosecond clocking near Dirac cones in graphite", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2609.12880-multidimensional-attosecond-clocking-near-dirac-co.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-27T12:17:53Z"
 merged_from: ["wiki/papers/2609.12880.md"]
-
-
 ---
 
 • ---
@@ -121,6 +117,27 @@ Gap: 双色高次谐波光谱学(omega + 2omega 扫描相位)已在气体/固体
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Multidimensional attosecond clocking near Dirac cones in graphite]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光强维双色阿秒时钟（tau_max(I) 作为能带色散探针）
+
+**原理**：在 ω+2ω 双色 HHG 中把驱动光强从固定参数升格为扫描维度：固定双色强度比（I_2ω/I_ω=0.3%），扫描驱动强度提取每条谐波产率最大化延迟 tau_max(I) 曲线；半导体布洛赫方程（SBE，Houston 基全 2D 积分）重现趋势，tau_max 对紧束缚模型长程跳跃项（2nd-NN 至 14th-NN 插值参数 η）敏感——以阿秒精度约束实际能带色散/Fermi 速度，是 attochirp 与光电流之外的第三条带结构反演路径。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 强度扫描 | 20–100 GW/cm² 区间（核心扫描 32→48 GW/cm²，tau_max 位移约百阿秒量级）；双色比 I_2ω/I_ω = 0.3% | 深度解析·研究方法 |
+| 强度标度 | H3 ~ I^2.4、H5 ~ I^2.5（非微扰，偏离 n=3/5 微扰预测）；H3 各向同性、H5 六瓣方向依赖（沿 Γ-M 最大） | 深度解析·主要发现 |
+| tau_max 行为 | H4 tau_max 随强度单调上升至约 55 GW/cm² 后趋平；H5 反向单调下降至同点后平（斜率相反为 Dirac 材料 interband-intraband 耦合特征） | 深度解析·主要发现 |
+| 色散敏感性 | 2nd-NN 与 14th-NN 间延迟跳变差 ~300 as；14th-NN 与实验 H4/H5 趋势最佳匹配；H4 对带曲率敏感度大于 H5 | 深度解析·主要发现 |
+| SBE 设置 | Houston 基 2D 石墨烯 SBE，退相位时间 T2 = 5.7 fs；实验数据整体垂直偏移对齐（H4/H5 共用同一偏移） | 深度解析·主要发现 |
+
+**适用边界**：需多色场、不适用单色实验；14th-NN 紧束缚仍是经验模型（与 DFT 对应需谨慎）；tau_max 提取含相位原点相对性、绝对时间需外部标定；在 90° 取向上 H4 无可观测双色调制（取向依赖）。注：本页与 2026-260912880 记录为同一论文的重复蒸馏记录，本卡以本页数值为准。
+**代表作**：HOPG 双色 HHG 实验（本文）；SBE 理论对照。
+*方法卡回补 2026-09-28*

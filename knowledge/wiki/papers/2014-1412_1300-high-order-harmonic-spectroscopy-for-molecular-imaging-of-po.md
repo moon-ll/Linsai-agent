@@ -1,21 +1,17 @@
 ---
-
-
 title: "2014-1412_1300-high-order-harmonic-spectroscopy-for-molecular-imaging-of-po"
 type: "papers"
 created: "2026-08-29T17:35:31Z"
-updated: "2026-09-26T04:57:54Z"
+updated: "2026-09-28T04:58:04Z"
 tags: []
-related: ["Corkum", "三步模型", "强场超快", "截止定律", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "三步模型", "强场超快", "截止定律", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2014-1412.1300-high-order-harmonic-spectroscopy-for-molecular-imaging-of-po.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # High-order harmonic spectroscopy for molecular imaging of polyatomic molecules
@@ -132,16 +128,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[三步模型]]
-- [[强场超快]]
-- [[截止定律]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -162,3 +148,15 @@ digest_level: "fulltext"
 **适用边界**：C₂H₂ 截止能量低无法用光强扫描排除多电子贡献（层析结果需谨慎解读）；相位恢复假设（准直时平坦相位）任意且缺乏理论支持；旁瓣源于有限 XUV 光谱带宽（傅里叶域低通滤波）；极性分子仅准直未取向（非对称性丢失）；有限带宽伪影消除需扩展收集范围至完整 XUV/软 X 射线。
 **代表作**：arXiv:1412.1300（Biegert 组 + Qiu 理论）；Itatani 2004（N₂ MOT 开创）；Mairesse et al.（CO₂ >100 eV mid-IR 先导）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[三步模型]]
+- [[强场超快]]
+- [[截止定律]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

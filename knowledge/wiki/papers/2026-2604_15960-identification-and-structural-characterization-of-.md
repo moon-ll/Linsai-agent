@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_15960-identification-and-structural-characterization-of-"
 type: "papers"
 created: "2026-08-29T18:05:13Z"
-updated: "2026-09-26T04:59:50Z"
+updated: "2026-09-28T04:59:41Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2604.15960-identification-and-structural-characterization-of-.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Identification and Structural Characterization of Twisted Atomically Thin Bilayer Materials by Deep Learning
@@ -86,4 +82,21 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MoS₂/石墨烯双层厚度与扭角的深度学习+OpenCV 组合识别（U-Net 语义分割 + ResNet 回归 + 合成图像训练集）
+
+**原理**：光学显微+深度学习+谱学验证：语义分割 CNN（U-Net/DeepLabV3/FCN/MobileNetV3-LR-ASPP 四种对比）像素级分类背景/1L/2L/TL；OpenCV 提取三角轮廓估 twist angle；深度学习回归：>10,000 张合成图像（六边形→截断三角→三角形，模拟 0°–60°）+ 512×512 RGB + ResNet 回归（512-256-128-1 渐进降维）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 合成数据 | >10,000 张合成图像；512×512 RGB；0°–60° twist angle 模拟 | §研究方法 |
+
+**适用边界**：页面提取限方法框架（预测精度结果在正文）；合成图像与真实 CVD 样品的域差距。
+**代表作**：本文（arXiv:2604.15960）
+*方法卡回补 2026-09-28*

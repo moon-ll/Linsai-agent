@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2508_09364-the-interplay-between-high-harmonic-generation-and"
 type: "papers"
 created: "2026-08-29T18:01:22Z"
-updated: "2026-09-26T04:59:29Z"
+updated: "2026-09-28T04:59:25Z"
 tags: []
-related: ["2508.09364", "交变磁体", "固体高次谐波", "强场超快", "高次谐波产生"]
+related: ["2508.09364", "交变磁体", "啁啾脉冲放大", "固体高次谐波", "强场超快", "量子度规", "高次谐波产生"]
 source_raw: "2026-2508.09364-the-interplay-between-high-harmonic-generation-and.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:51Z"
 merged_from: ["wiki/papers/2508.09364.md"]
-
-
 ---
 
 # ZnO中高次谐波产生与光致发光的相互作用：谐波发射的各向异性光谱特性与激子的作用
@@ -313,15 +309,6 @@ Gap: 固体 HHG 实验中普遍伴随的 ~390 nm 发射常被当作 bandgap fluo
 - [arXiv 2508.09364](https://arxiv.org/abs/2508.09364)
 - 导入自 hermes 深度分析（2026-09-23T15:00:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2508.09364]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -346,3 +333,15 @@ Gap: 固体 HHG 实验中普遍伴随的 ~390 nm 发射常被当作 bandgap fluo
 **适用边界**：速率方程为静止激子模型（无激子迁移/复杂激子-激子动力学），提取速率不作定量准确值；Stark 修正用 Keldysh 标度是简化处理；结论限于 200 μm 体材料与 1500 nm 驱动（波长外推需重审 γ 依赖）；积分光谱测量无时间分辨；载流子密度由透射间接估算（缺 THz/反射率独立校准）；宏观块体测量有边缘效应。
 **代表作**：Jessen/Mero/Vrakking/…/Jürgens（奥胡斯大学+MBI）arXiv:2508.09364v1
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2508.09364]]
+- [[交变磁体]]
+- [[啁啾脉冲放大]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

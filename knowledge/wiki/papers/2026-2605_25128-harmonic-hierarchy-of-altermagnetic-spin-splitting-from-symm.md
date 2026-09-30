@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_25128-harmonic-hierarchy-of-altermagnetic-spin-splitting-from-symm"
 type: "papers"
 created: "2026-08-29T08:29:54Z"
-updated: "2026-09-26T04:59:58Z"
+updated: "2026-09-28T04:59:49Z"
 tags: []
-related: ["2605.25128", "arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快"]
+related: ["2605.25128", "arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.25128-harmonic-hierarchy-of-altermagnetic-spin-splitting-from-symm.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:41Z"
 merged_from: ["wiki/papers/2605.25128.md"]
-
-
 ---
 
 • # Harmonic Hierarchy of Altermagnetic Spin Splitting from Symmetry-Adapted Wavefunctions
@@ -150,4 +146,26 @@ merged_from: ["wiki/papers/2605.25128.md"]
 - [[交变磁体]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁自旋劈裂谐波层级的波函数几何框架（对称适配波函数 + 紧束缚 + DFT 材料验证）
+
+**原理**：三层递进：① 对称适配多项式波函数框架——单粒子波函数按点群不可约表示展开 Ψ(r)=Σc_n f_n(r)，跃迁振幅 t 由波函数与哈密顿量重叠积分继承角对称性，经 Fourier 变换得动量空间 H(k)；② 二维方晶格（D4h，磁层群 pp4/mm'm'）紧束缚模型——相同轨道扇区保持自旋简并（常规 AFM），交织线性波函数（x/y）产生 d 波，交织二次波函数（xy 与 x²−y² 绕局域 C₄ 转 ±θ）产生 g 波（高对称路径全简并、仅一般 k 点四阶劈裂）；③ 第一性原理验证（VASP PAW PBE + D3 色散、phonopy 声子、MagneticTB 磁性紧束缚）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料平台 | FeB₂ 单层（p4/mbm 层群，Fe 占 2a 位）；MOF 候选 M-TCNX（M = Cr/Mn/Fe；TCNX = TCNE/TCNQ） | 研究方法 / 主要发现 |
+| 代表劈裂 | Fe-TCNE 导带底沿一般 k 路径最大自旋劈裂 41 meV | 主要发现 |
+| 轨道取向参数 | Fe-TCNE θ = 44.18°；Fe-TCNQ θ = 8.67°（d 轨道面内投影 xy(θ) 特征） | 主要发现 |
+| SOC 依赖 | SOC 与易轴取向对 M-TCNX 自旋劈裂影响可忽略（非相对论起源） | 主要发现 |
+| 结构稳定性 | 屈曲 Mn-TCNE 与 Fe-TCNE 声子谱虚频最小（动力学稳定）；自由站立屈曲 Cr-TCNE 与 M-TCNQ 出现虚频光学支 | 主要发现 |
+
+**适用边界**：框架限于 2D 方晶格（sql，D4h），向三角/六角/Cairo 五角/三维及 i 波推广未完成；p4/mbm 型 g 波沿所有高对称线简并、仅一般 k 点劈裂，对实验 k 采样要求高；M-TCNX 系列为计算预测（合成与表征是关键缺口）；未给出劈裂幅度、Tc 等性能指标与 θ 的定量标度关系；基态电子结构为主，光激发/强场动力学需专门含时模拟。
+**代表作**：Che, Xu, Lv, Wu, Yang（中国科大），arXiv:2605.25128v2 (2026)，7 页。核心结论：波函数几何 → 轨道扇区 → 跃迁各向异性 → 谐波形式的完整层级；d 波=线性轨道交织、g 波=二次轨道交织，41 meV 可调劈裂提供强场光学探测起点。
+*方法卡回补 2026-09-28*

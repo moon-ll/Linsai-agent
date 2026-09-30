@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_07013-attosecond-timing-of-charge-migration-in-crystalline-solids"
 type: "papers"
 created: "2026-08-29T07:43:16Z"
-updated: "2026-09-26T04:58:46Z"
+updated: "2026-09-28T04:58:51Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机"]
+related: ["强场超快", "莫尔超晶格", "阿秒条纹相机"]
 source_raw: "2025-2506.07013-attosecond-timing-of-charge-migration-in-crystalline-solids.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # UNO：面向平台无关部署的统一自监督单目里程计
@@ -222,5 +218,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

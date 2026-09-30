@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2511_20608-from-quantum-geometry-to-non-linear-optics-and-gerbes-recent"
 type: "papers"
 created: "2026-09-26T12:25:17Z"
-updated: "2026-09-27T04:58:29Z"
+updated: "2026-09-28T04:59:13Z"
 tags: []
-related: ["arpes", "拓扑绝缘体"]
+related: ["arpes", "位移电流", "拓扑绝缘体", "量子度规"]
 source_raw: "2025-2511.20608-from-quantum-geometry-to-non-linear-optics-and-gerbes-recent.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 量子几何到非线性光学与 gerbe：拓扑能带理论的最新进展（Bzdušek 2025/2026）
@@ -81,5 +77,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[位移电流]]
 - [[拓扑绝缘体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

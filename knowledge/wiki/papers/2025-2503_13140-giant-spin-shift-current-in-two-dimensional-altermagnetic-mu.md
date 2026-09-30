@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_13140-giant-spin-shift-current-in-two-dimensional-altermagnetic-mu"
 type: "papers"
 created: "2026-08-29T10:54:29Z"
-updated: "2026-09-26T04:58:38Z"
+updated: "2026-09-28T04:58:43Z"
 tags: []
-related: ["交变磁体"]
+related: ["交变磁体", "位移电流", "莫尔超晶格", "贝里相位"]
 source_raw: "2025-2503.13140-giant-spin-shift-current-in-two-dimensional-altermagnetic-mu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Giant spin shift current in two-dimensional altermagnetic multiferroics VOX2
@@ -56,8 +52,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维铁电交变磁体 VOX₂ 巨自旋位移电流的第一性原理计算（Pmm2 单层 + Wannier 非线性光学响应）
+
+**原理**：VOX₂（X=Cl/Br/I）单层确认为二维铁电交变磁体：铁电破缺反演、Peierls 二聚化消除 τ½y、交变磁进一步破缺 PRs/Rsτ½y → 任意 k 无 SOC 自旋劈裂（价带 12.26 meV/导带 37.68 meV）；Berry 相位法算铁电极化（VOI₂ 沿 a 轴 −2.77×10⁻¹⁰ C/m，对应场 EP≈7.026 V/Å），线性插值翻转路径算势垒 35.643 meV/矫顽场 27.3 mV/Å；磁电耦合 µ₀ΔM=αSE+βSE² 拟合（αS≈±3.9×10⁻⁷ s/m、离子 βS≈−4.5×10⁻¹⁷、αS≈±1.2×10⁻⁶ s/m，远大于铁薄膜 4.35×10⁻⁸）；Wannier 插值非线性光学响应算位移电流 σxxx（峰 39.775 µA/V² @3.15 eV，比肩 2H-MoS₂ 8 µA/V²）与自旋位移电流 σyyy（1.755 eV 主峰 330.07 µA/V²，铁电翻转反向 → 纯电场操控自旋光电流）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 自旋劈裂 | 第一价带 12.26 meV；第一导带 37.68 meV | §主要发现 |
+| 铁电 | 极化 −2.77×10⁻¹⁰ C/m；EP≈7.026 V/Å；势垒 35.643 meV；矫顽场 27.3 mV/Å | §主要发现 |
+| 电流峰 | σxxx：1.180 eV 4.443 µA/V²、3.150 eV 39.775 µA/V²；σyyy：1.755 eV 330.07 µA/V²、1.255 eV 44.66 µA/V²（翻转反号） | §主要发现 |
+
+**适用边界**：未含弛豫时间/温度效应（实际器件响应幅值受限）；仅 x/y 两张量分量（其它分量与注入/圆偏电流待研究）；纯计算无实验验证；X=Cl/Br 响应弱于 I。
+**代表作**：本文（arXiv:2503.13140）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
+- [[位移电流]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->

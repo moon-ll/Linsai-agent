@@ -1,27 +1,19 @@
 ---
-
-
-
 title: "短长轨迹对高次谐波发射量子光态的影响——Rivera-Dean 2024 精读"
 type: "papers"
 created: "2026-08-28T11:32:54Z"
-updated: "2026-09-26T04:58:19Z"
+updated: "2026-09-28T04:58:28Z"
 tags: ["高次谐波", "quantum optics", "short-long trajectories", "纠缠", "非经典光", "强场超快"]
-related: ["2024-2405_15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene", "2404.05474", "2405.15022", "2409.15556", "BSV-driven HHG", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "光场压缩态", "再碰撞动力学", "相位匹配", "高次谐波量子态工程"]
+related: ["2024-2405_15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene", "2404.05474", "2405.15022", "2409.15556", "BSV-driven HHG", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "光场压缩态", "再碰撞动力学", "强关联体系", "相位匹配", "高次谐波量子态工程"]
 source_raw: "2024-2409.15556-about-the-role-of-short-and-long-trajectories-on-the-quantum.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
-aliases: ["10.1103/PhysRevA.110.063704"]
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+aliases: ["10.1103/PhysRevA.110.063704"]
 updated_at: "2026-09-25T15:42:13Z"
 merged_from: ["wiki/papers/2409.15556.md"]
-
-
-
 ---
 
 # 短长轨迹对高次谐波发射量子光态的影响
@@ -117,6 +109,24 @@ HHG 的三步模型（隧穿电离—场加速—复合发光）在半经典框�
 - 正式出版：Phys. Rev. A **110**, 063704 (2024)，[DOI: 10.1103/PhysRevA.110.063704](https://doi.org/10.1103/PhysRevA.110.063704)
 - 全文 PDF 已本地存于 /tmp/arxiv_2409.15556/paper.pdf
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：短/长轨迹对 HHG 量子光学影响的扩展 SFA 理论（轨迹-场位移映射 + POVM 轨迹选择性 heralding）
+
+**原理**：偶极近似+单活性电子下解电子-光场联合系统 TDSE（基频相干态+谐波真空，平移参考系）；扩展 SFA：基态与连续态各携量子光学分量 |Φ_g⟩、|Φ(v,t)⟩，保留电子对场的反作用、轨迹约束半经典；HHG 通道振幅鞍点近似（q≳15 有效）：Ψ_HHG≈ΣM̃q(θs)D̂(δq(θs))â†q|g⟩⊗|0̄⟩，轨迹依赖位移 δq(θ)∝电子巡游位移 Δr 的傅里叶变换（轨迹→场位移映射核心式）；多原子偶极不相关近似（N_at=10⁵ 配补偿耦合 g=5×10⁻³ 替代 N~10¹²）；传播效应 ab-initio 模型：短/长轨迹谐波分配不同空间模式构成三部分系统，POVM 形式化做轨迹选择性 heralding，纠缠度量线性熵（纯态）/对数负性（混合态）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 原子/驱动 | 氢原子 I_p=0.5 a.u.；ω_L=0.057 a.u.（800 nm）；E₀=0.053–0.065 a.u. | §数值设置 |
+| 多原子替代 | N_at=10⁵、补偿耦合 g(ω_L)=5×10⁻³（替代真实 N~10¹² 保持总相互作用强度） | §多原子扩展 |
+
+**适用边界**：鞍点近似限 q≳15（低阶谐波超出口）；相干驱动下电子动力学修正可忽略的依据限弱压缩/近经典场；传播 ab-initio 模型为简化空间模式分配。
+**代表作**：本文（arXiv:2409.15556）；工具链：QuTiP + mpmath + EPToolbox（Pisanty）；轨迹反作用依据：Even Tzur et al., Nat. Photon. 17, 501 (2023)
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -129,6 +139,7 @@ HHG 的三步模型（隧穿电离—场加速—复合发光）在半经典框�
 - [[三步模型]]
 - [[光场压缩态]]
 - [[再碰撞动力学]]
+- [[强关联体系]]
 - [[相位匹配]]
 - [[高次谐波量子态工程]]
 <!-- /linsai-wikilinks -->

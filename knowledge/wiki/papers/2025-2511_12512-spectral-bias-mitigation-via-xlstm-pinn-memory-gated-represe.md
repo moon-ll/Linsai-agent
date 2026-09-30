@@ -1,22 +1,18 @@
 ---
-
 title: "xLSTM-PINN 通过记忆门控缓解频谱偏差：面向物理信息学习的记忆门控表征精炼"
 type: "papers"
 created: "2026-09-24T04:50:46Z"
-updated: "2026-09-26T04:59:11Z"
+updated: "2026-09-28T04:59:12Z"
 tags: ["PINN", "xLSTM", "频谱偏差", "深度学习", "物理信息神经网络"]
-related: ["2511.12512", "Berry曲率", "general-quantum-geometry-inversion-20260726", "xLSTM", "强场超快", "物理信息神经网络", "物理信息神经网络（PINN）", "记忆门控", "量子几何反演", "频谱偏差", "高次谐波产生", "高次谐波产生（HHG）", "高频分量学习"]
+related: ["2511.12512", "Berry曲率", "general-quantum-geometry-inversion-20260726", "xLSTM", "强场超快", "物理信息神经网络", "物理信息神经网络（PINN）", "记忆门控", "量子几何反演", "量子度规", "频谱偏差", "高次谐波产生", "高次谐波产生（HHG）", "高频分量学习"]
 source_raw: "2025-2511.12512-spectral-bias-mitigation-via-xlstm-pinn-memory-gated-represe.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+digest_level: "abstract"
 updated_at: "2026-09-25T15:43:07Z"
 merged_from: ["wiki/papers/2511.12512.md"]
-
 ---
 
 # xLSTM-PINN：通过记忆门控缓解频谱偏差的物理信息学习
@@ -124,8 +120,25 @@ PINN（Raissi et al. 2019）将物理方程嵌入损失函数后，训练过程�
 - [[物理信息神经网络（PINN）]]
 - [[记忆门控]]
 - [[量子几何反演]]
+- [[量子度规]]
 - [[频谱偏差]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 - [[高频分量学习]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：xLSTM-PINN 缓解谱偏差（门控循环块 + NTK 谱模理论 + 四类 PDE 基准）
+
+**原理**：把 PINN 的 MLP 表示层替换为 xLSTM 块（门控 LSTM 微步循环迭代不增参 + 门控前馈混合器 + 残差连接）；NTK 框架理论分析：训练动力学投影到谱模，导出端点误差比/收敛时间比/可分辨带宽条件三结论，频率增益函数 G(k) 证明高频尾部被系统性提升；基准四类 PDE（2D Laplace 混合边界/圆盘 Robin 热传导/各向异性 Poisson-Beam 四阶/1D 对流-反应），匹配采样/优化器/参数量对比；采样：内部 1000–3000 配点+边界 500–1000 点，Adam。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 采样策略 | 内部 1000–3000 配点 + 边界 500–1000 点；Adam 优化器 | §基准测试 |
+
+**适用边界**：NTK 理论为线性化近似（无限宽极限）；基准限四类线性/低阶非线性 PDE；页面提取限方法概览。
+**代表作**：本文（arXiv:2511.12512）
+*方法卡回补 2026-09-28*

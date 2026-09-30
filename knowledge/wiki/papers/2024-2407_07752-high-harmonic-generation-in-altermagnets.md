@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2407_07752-high-harmonic-generation-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:51:36Z"
-updated: "2026-09-26T04:58:15Z"
+updated: "2026-09-28T04:58:24Z"
 tags: []
-related: ["2407.07752", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2407.07752", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.07752-high-harmonic-generation-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:07Z"
 merged_from: ["wiki/papers/2407.07752.md"]
-
-
 ---
 
 • # High harmonic generation in altermagnets
@@ -177,6 +173,17 @@ merged_from: ["wiki/papers/2407.07752.md"]
 - 已引用位置：references.md §4 [24]
 - 阅读日期：2026-07-31
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体 HHG 的二维模型模拟（交变磁项 + SOC 可分离哈密顿量）
+
+**原理**：二维非相互作用电子模型 H(t)=Σ_k Ψ†h_k(t)Ψ，h_k=h^alter+h^SOC 可分离：交变磁项 h^alter(t)=[t₀(2−cos k_x−cos k_y)−μ]σ₀+2t_a[cos k_x−cos k_y]σ₃+bσ₃（Kane-Messe 型色散 + 交变磁交换 2t_a 项 + 外场 b），SOC 项独立加入；扫描交变磁强度/磁化方向对 HHG 谐波强度、偏振与谱形的调制，建立 HHG 作为交变磁序探针的理论通道。
+
+**适用边界**：页面提取限哈密顿量定义节（数值参数表与结果节未提取完整）；非相互作用近似（激子/关联缺失）；b 外场项的物理对应（探针场/内场）需原文确认。
+**代表作**：本文（arXiv:2407.07752）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -185,6 +192,7 @@ merged_from: ["wiki/papers/2407.07752.md"]
 - [[三步模型]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

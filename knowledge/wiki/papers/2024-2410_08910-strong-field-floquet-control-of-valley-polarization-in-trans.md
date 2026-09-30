@@ -1,24 +1,18 @@
 ---
-
-
 title: "强场Floquet调控TMD谷极化——论文精读笔记（初筛）"
 type: "papers"
 created: "2026-08-15T21:48:35Z"
-updated: "2026-09-26T04:58:21Z"
+updated: "2026-09-28T04:58:30Z"
 tags: ["Floquet工程", "谷电子学", "过渡金属硫族化合物", "强场超快", "谷极化", "阿秒物理"]
-related: ["2410.08910", "AC-Stark效应", "general-new-idea-20260822", "key-transient-quantum-phase-optical-20260726", "二维材料强场物理", "圆偏振选择定则", "强场超快", "波形控制", "瞬态量子相位调控"]
+related: ["2410.08910", "AC-Stark效应", "general-new-idea-20260822", "key-transient-quantum-phase-optical-20260726", "二维材料强场物理", "圆偏振选择定则", "强场超快", "波形控制", "电荷密度波", "瞬态量子相位调控"]
 source_raw: "2024-2410.08910-strong-field-floquet-control-of-valley-polarization-in-trans.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:17Z"
 merged_from: ["wiki/papers/2410.08910.md"]
-
-
 ---
 
 # Strong-field Floquet control of valley polarization in transition metal dichalcogenides
@@ -111,19 +105,6 @@ merged_from: ["wiki/papers/2410.08910.md"]
 
 **备注（与课题的关联）**：这篇是数值分析（math.NA）论文，研究对象是包络动力学意义上的 NLS（BEC/非线性光学语境），而非强场物理中电子含时薛定谔方程。对 general-new-idea 课题的直接价值有限，但“移动边界 → 固定域 + 时变系数”的变换技巧和“线性化 CN + Ritz 投影”的误差分析框架，对处理时变哈密顿量下的波函数演化数值格式（如移动势阱、含时边界条件下的 TDSE 求解）有方法学参考意义。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.08910]]
-- [[AC-Stark效应]]
-- [[general-new-idea-20260822]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[二维材料强场物理]]
-- [[圆偏振选择定则]]
-- [[强场超快]]
-- [[波形控制]]
-- [[瞬态量子相位调控]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -152,3 +133,18 @@ merged_from: ["wiki/papers/2410.08910.md"]
 **适用边界**：全离散最优估计依赖网格-时间步耦合条件 τ = o(h^{n/4}) 且要求解具有 H^s 正则性（数值算例均为光滑构造解），低正则初值/真实 BEC 场景及 n>3、非径向伸缩边界未覆盖。
 **代表作**：Alfaro Vigo, Gomes, do Carmo & Rincon, 2024（arXiv:2410.08910v2, math.NA）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.08910]]
+- [[AC-Stark效应]]
+- [[general-new-idea-20260822]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[二维材料强场物理]]
+- [[圆偏振选择定则]]
+- [[强场超快]]
+- [[波形控制]]
+- [[电荷密度波]]
+- [[瞬态量子相位调控]]
+<!-- /linsai-wikilinks -->

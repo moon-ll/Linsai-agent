@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2405_12687-large-band-splitting-in-g-wave-type-altermagnet-crsb"
 type: "papers"
 created: "2026-09-26T21:58:48Z"
-updated: "2026-09-27T04:58:05Z"
+updated: "2026-09-28T04:58:21Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["2405.12687", "arpes", "交变磁体", "强场超快"]
 source_raw: "2024-2405.12687-large-band-splitting-in-g-wave-type-altermagnet-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Large band-splitting in g-wave type altermagnet CrSb
@@ -103,9 +99,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb g 波交变磁大能带劈裂的高分辨 ARPES 测绘（双解理面 + 光子能量扫描 + MDC/EDC 双峰分析）
+
+**原理**：SSRF BL03U 高分辨 ARPES 在 CrSb 两个解理面测量：(0001) 面（Γ-M-K 面板）与 (101̄0) 面（Γ-K-A-H 面板）；光子能量 60–240 eV 沿 −M-Γ-M 扫描，由 E_B=0.2 eV 处 ky–kz 图与计算对比定内势 V₀=12 eV 建立光子能量-kz 一一对应；数据分析链：费米面图 → MDC（E_B=0.1 eV 至 E_F 积分）提取劈裂双峰 → EDC 双峰定 Δsplitting（Shirley 背景扣除）→ 二阶导数谱增强对比 → 极坐标图（步长 7.5°）提取各方位角最大劈裂 → kz 依赖劈裂序列；Cr 自旋沿 c 轴排列（不同于 MnTe 面内自旋），避免多 Néel 矢磁畴，霍尔测量（2 K 双带拟合）确认高迁移率、无 AHE。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 特征光子能量 | Γ-M-K 面费米面图 118 eV；Γ-K-A-H 面 99 eV；(101̄0) 面 ky=√3π/3a 处 204 eV | §ARPES |
+| 内势 | V₀ = 12 eV（E_B=0.2 eV ky–kz 图与计算对比确定） | §ARPES |
+| 扫描范围 | 光子能量 60–240 eV 沿 −M-Γ-M；极坐标步长 7.5° | §ARPES |
+
+**适用边界**：解理/束线部分参数在补充材料；多晶畴平均；内势定标依赖自由电子末态近似。
+**代表作**：本文（arXiv:2405.12687）；束线：SSRF BL03U（Sun et al. JSR 27, 1388；Yang et al. NST 32, 31）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2405.12687]]
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]

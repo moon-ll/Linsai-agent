@@ -1,21 +1,17 @@
 ---
-
-
 title: "2018-1807_02961-high-harmonic-generation-from-few-layer-hexagonal-boron-nitr"
 type: "papers"
 created: "2026-08-29T17:48:22Z"
-updated: "2026-09-26T04:57:56Z"
+updated: "2026-09-28T04:58:05Z"
 tags: []
-related: ["Berry曲率", "三步模型", "截止定律", "高次谐波产生"]
+related: ["Berry曲率", "三步模型", "截止定律", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2018-1807.02961-high-harmonic-generation-from-few-layer-hexagonal-boron-nitr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # High-harmonic generation from few layer hexagonal boron nitride: evolution from the monolayer to the bulk response
@@ -106,14 +102,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[三步模型]]
-- [[截止定律]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -135,3 +123,13 @@ digest_level: "fulltext"
 **适用边界**：完全忽略激子效应与电声耦合（TMD 等 vdW 材料线性和非线性光学关键）；其它 vdW 异质结构/转角体系层数标度未验；绝热 LDA 近似+屏蔽/多体激发精度未检验；普通半导体体系（非平庸量子几何/关联态的 Berry 曲率/交变磁序探测开放）。
 **代表作**：arXiv:1807.02961（Tancogne-Dejean & Rubio 组）；Tancogne-Dejean & Rubio Sci. Adv. 4, eaao5207 (2018)（面外原子化 HHG 首作）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[三步模型]]
+- [[截止定律]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

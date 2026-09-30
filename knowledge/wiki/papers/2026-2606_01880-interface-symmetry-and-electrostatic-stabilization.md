@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_01880-interface-symmetry-and-electrostatic-stabilization"
 type: "papers"
 created: "2026-08-29T17:55:38Z"
-updated: "2026-09-26T05:00:01Z"
+updated: "2026-09-28T04:59:52Z"
 tags: []
-related: ["Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics", "强场超快"]
+related: ["Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics", "位移电流", "密度泛函微扰理论", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.01880-interface-symmetry-and-electrostatic-stabilization.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:43Z"
 merged_from: ["wiki/papers/2606.01880.md"]
-
-
 ---
 
 • # Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics
@@ -159,5 +155,30 @@ Janus MoSSe/WSSe异质双层为林赛固体HHG研究提供了极具前景的新�
 ## 关联概念
 
 - [[Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics]]
+- [[位移电流]]
+- [[密度泛函微扰理论]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Janus MoSSe/WSSe 异质双层界面堆垛对称性工程（DFPT 压电张量 + 应变扫描 + Bader/能带排列第一性原理）
+
+**原理**：对四种 AB 堆垛 MoSSe/WSSe 异质双层（SMoSe|SWSe、SeMoS|SWSe、SMoSe|SeWS、SeMoS|SeWS）施加 −8% 至 +8% 双轴应变扫描，结合形成能/结合能、层投影能带（K/Q/Γ/M 谷竞争）、DFPT 压电张量（C₃v 四独立分量）、Bader 电荷与 Born 有效电荷分析，建立界面硫族堆垛序列 → 偶极相长/相消 → 剪切压电开关与带隙应变鲁棒性的结构-性质关系：Q 谷作能量锚点（应变下仅 ~400 meV）+ K 谷大幅移动（~2 eV）+ 本征内建电场协同，使间接带隙在 −6% 至 +2% 宽窗口稳定。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP + PBE-GGA + Grimme-D3 色散 + PAW + SOC；截断 550 eV；Γ 中心 15×15×1 k 网格；>20 Å 真空 + 偶极校正（消除 Janus 极性人为静电） | 深度解析·研究方法 |
+| 应变扫描 | −8% 到 +8%，步长 2%；每点固定晶格常数重新弛豫原子位置 | 研究方法 |
+| 单层基线 | MoSSe/WSSe 平衡晶格常数均 a = 3.23 Å；S–M–Se 键角 −8% 时 ~90° → +8% 时 ~75%；偶极矩应变窗口内变化 ~15% | 研究方法 / 主要发现 |
+| 压电响应 | 剪切系数 e₁₅：平行偶极构型 ~0.11 C/m²（SeMoS|SeWS −6% 时 0.124、平衡 0.107）、反平行构型近零（~0–0.004）——堆垛可开关；e₂₂ 对堆垛/应变不敏感（0.024–0.028 C/m²） | 主要发现与核心结论 |
+| 偶极与电荷 | 净偶极呈穹顶形（2% 应变达峰）；SMoSe|SWSe 最大 µ = 0.34 D；层间电荷转移 ~0.02 e⁻ 或更小；层间距 6.2 Å（SeMoS|SWSe，杂化最强）–6.6 Å（SeMoS|SeWS） | 主要发现与核心结论 |
+| 能带与有效质量 | VBM 移动通常 ~100 meV（SMoSe|SWSe ~300 meV）；K 谷移动达 2 eV、Q 谷 ~400 meV；拉伸 ≥5% 全构型半导体-金属转变；m_e* 0.3–0.6 m₀（稳健）、m_h* 高拉伸敏感（SeMoS|SWSe −2% 达 ~2.9 m₀） | 主要发现与核心结论 |
+| BEC 反常 | 过渡金属负、硫族正（费米面附近 d-p 反键杂化动态电荷转移）；压缩增强 |Z*|、拉伸减弱 | 主要发现与核心结论 |
+
+**适用边界**：未含激子与电子-空穴相互作用（对光学谱与能谷动力学起决定作用）；未做有限温度/声子散射/衬底封装效应；无缺陷、边缘、界面无序的扰动分析；电输运与迁移率预测未经实验验证；Berry 曲率与量子几何响应（非线性霍尔、位移电流）明确留作后续方向。
+**代表作**：本页题录（arXiv 2606.01880，Janus 异质双层应变容限压电学，hermes 深度分析导入）。强场接口：内禀面外偶极（µ 至 0.34 D）永久破反演允许偶阶谐波；平行/反平行构型可作 HHG 界面电场依赖的实验/对照对。
+*方法卡回补 2026-09-28*

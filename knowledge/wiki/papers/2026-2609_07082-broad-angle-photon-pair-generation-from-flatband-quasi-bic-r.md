@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2609_07082-broad-angle-photon-pair-generation-from-flatband-quasi-bic-r"
 type: "papers"
 created: "2026-09-26T23:43:36Z"
-updated: "2026-09-27T04:58:50Z"
+updated: "2026-09-28T05:00:21Z"
 tags: []
-related: ["Broad-angle photon-pair generation from flatband quasi-BIC resonant 3R-MoS2 metasurfaces", "general-mos2-20260905", "交变磁体", "相位匹配"]
+related: ["Broad-angle photon-pair generation from flatband quasi-BIC resonant 3R-MoS2 metasurfaces", "general-mos2-20260905", "交变磁体", "相位匹配", "莫尔超晶格"]
 source_raw: "2026-2609.07082-broad-angle-photon-pair-generation-from-flatband-quasi-bic-r.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2609.07082.md"]
-
-
 ---
 
 • # 3R-MoS₂ 平带准 BIC 共振超表面的宽角光子对产生（SPDC）
@@ -160,4 +156,25 @@ merged_from: ["wiki/papers/2609.07082.md"]
 - [[general-mos2-20260905]]
 - [[交变磁体]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：布里渊区折叠平带准 BIC 超表面设计 + 量子-经典对应 SPDC 速率计算
+
+**原理**：单胞周期加倍（Px→2Px）把 X 点附近近平坦导模折叠回 Γ 点形成平带准 BIC（群速度 ∂ω/∂k∥≈0），高 Q 共振对入射角不敏感；相邻纳米盘间距微扰 ΔP 破缺 C2v 对称调控与自由空间辐射通道的耦合（即 Q 因子）；用经典 SFG 效率经量子-经典对应公式 (1/Φ_p)·dN_pair/dt = 2πΞ_SFG·(λ_p⁴/(λ_s³λ_i³))·(cΔλ/λ_s²) 反推 SPDC 速率，动量空间积分 + 高斯脉冲谱加权得总产额。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构参数 | 矩形晶格 Px=430 nm，纳米盘高 H=300 nm，双盘中心间距 Px−ΔP=410 nm（ΔP=20 nm），长轴 165 nm/短轴 155 nm（Δr=10 nm）；一对正交取向椭圆柱盘置于 SiO₂ 衬底 | 研究方法·方法卡 |
+| 共振特性 | 平带准 BIC 波长 1542.4 nm（TE 偏振），0°–15° 角域 Q 维持 ~3×10³；对照高色散模式 1423.3 nm | 主要发现 |
+| 场增强与 SHG | y 偏振局域场 |E/E₀|² 最大 3.2×10³；SHG 效率比非共振波长提高近三个数量级、比同厚度未图形化薄膜提高四个数量级 | 主要发现 |
+| SPDC 速率 | 简并泵浦 771.2 nm（λ_res/2）；锐峰速率 3.86×10³ Hz、带宽 ~0.47 nm；动量积分总速率峰值 6.39×10⁴ Hz，6 nm FWHM 高斯脉冲加权后 5.30×10³ Hz；泵浦失谐 ±1.2 nm 速率降近三个数量级 | 主要发现 |
+| 宽角发射 | 发射角 0°→10° 峰位漂移仅 0.5 nm（<共振线宽的量级）；5° 处速率 ~1971 Hz（约正入射 ~3867 Hz 的一半） | 主要发现 |
+
+**适用边界**：全部为全波数值仿真、无实验验证（数据不公开）；y 偏振选择性使输出为非纠缠 co-polarized |VV⟩ 态；有效宽角范围实质约 ±5°；平带窗口限于 |kx,y|≤0.2 rad/μm；谱锁定保护波长但不保护产额（对泵浦稳定性要求苛刻）。
+**代表作**：3R-MoS₂ 平带准 BIC 超表面（本文，数值设计）；上游 Peng et al. Nat. Photonics 19, 1376 (2025)、Fan et al. Nano Lett. 25, 11844 (2025)。
+*方法卡回补 2026-09-28*

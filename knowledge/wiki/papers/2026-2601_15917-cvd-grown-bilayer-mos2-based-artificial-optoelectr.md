@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2601_15917-cvd-grown-bilayer-mos2-based-artificial-optoelectr"
 type: "papers"
 created: "2026-08-29T16:01:32Z"
-updated: "2026-09-26T04:59:33Z"
+updated: "2026-09-28T04:59:29Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2601.15917-cvd-grown-bilayer-mos2-based-artificial-optoelectr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # CVD 生长双层 MoS₂ 光电人工突触：算术计算与图像识别应用
@@ -108,4 +104,22 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CVD 双层 MoS₂ 人工光电器件（FET + MNIST ANN 模拟 + 多表征链）
+
+**原理**：CVD 大面积双层 MoS₂（MoO₃ 2 mg+S 350 mg，200→8 sccm/700 °C×10 min，聚苯乙烯湿转移）；FET（标准光刻 Ti/Au 30/100 nm）；光电测试（Keithley 6487+Keysight B2900+氙灯单色器）；ANN 模拟：PyTorch 三层 784×(2×512)×10/MNIST/ReLU/lr=10⁻³/batch 12000/60 epoch——双层 MoS₂ 人工光电器件。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVD 生长 | MoO₃ 2 mg + S 350 mg；200 sccm→8 sccm/700 °C×10 min | §材料生长 |
+| ANN | 784×(2×512)×10；MNIST；ReLU；lr=10⁻³；batch 12000；60 epoch | §神经网络模拟 |
+
+**适用边界**：页面提取限方法节（器件性能在结果）；ANN 模拟为概念验证（非硬件实现）。
+**代表作**：本文（arXiv:2601.15917）
+*方法卡回补 2026-09-28*

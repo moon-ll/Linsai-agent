@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2404_14411-high-harmonic-tracking-of-ultrafast-electron-dynamics-across"
 type: "papers"
 created: "2026-08-29T05:44:01Z"
-updated: "2026-09-26T04:58:11Z"
+updated: "2026-09-28T04:58:20Z"
 tags: []
-related: ["2404.14411", "Berry曲率", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2404.14411", "Berry曲率", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "强关联体系", "电荷密度波", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2404.14411-high-harmonic-tracking-of-ultrafast-electron-dynamics-across.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:03Z"
 merged_from: ["wiki/papers/2404.14411.md"]
-
-
 ---
 
 # High Harmonic Tracking of Ultrafast Electron Dynamics across the Mott to Charge Density Wave Transition
@@ -256,6 +252,24 @@ Dziurawiec, M. et al. "High Harmonic Tracking of Ultrafast Electron Dynamics acr
 
 **对课题 general-quantum-geometry-inversion-20260726 的价值**：本工作展示了"强场 HHG → 准粒子谱反演"的可行范式，将 Hubbard模型的激发层级（激子→液滴）映射为 HHG 谱的多个平台结构。这与课题关注的"量子几何张量反演"思路互补：它表明 HHG 不仅编码 Berry 曲率/量子度规等几何量，还编码强关联体系的束缚态结构——为后续"BSV/强场 HHG → 多参数反演"提供了强关联场景下的前向模型参考。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：关联体系绝缘体-金属跨越的 HHG 追踪（精确对角化基态 + RK4 TDSE + Gabor 亚周期分析）
+
+**原理**：关联晶格模型精确对角化求基态，Runge-Kutta 积分含时薛定谔方程（速度规范，Peierls 替换 t₀→t₀e^{iaA(t)}，sin² 包络矢势）驱动跨越关联强度转变的电子动力学；HHG 谱 P(ω)=|FT[⟨ĵ(t)⟩]|² 由电流算符时间导数给出；Gabor 变换（短时傅里叶）P(ω,τ) 亚周期分析，追踪电子关联跨越 Mott 转变时 HHG 发射时序/谱形随 U/t 的演化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光场 | A(t)=A₀sin²(ω₀t/2n_c)sin(ω₀t)（sine-square 包络） | §计算方法 |
+| 谱提取 | P(ω)=|FT[⟨ĵ(t)⟩]|²；Gabor 窗 e^{−(t−τ)²/σ²} | §HHG 光谱计算 |
+
+**适用边界**：精确对角化限制体系尺寸（小链/小格子）；速度规范 Peierls 引入的规范误差需收敛检验；Gabor 窗宽 σ 折中时间/频率分辨。
+**代表作**：本文（arXiv:2404.14411）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -264,6 +278,9 @@ Dziurawiec, M. et al. "High Harmonic Tracking of Ultrafast Electron Dynamics acr
 - [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
 - [[固体高次谐波]]
+- [[强关联体系]]
+- [[电荷密度波]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

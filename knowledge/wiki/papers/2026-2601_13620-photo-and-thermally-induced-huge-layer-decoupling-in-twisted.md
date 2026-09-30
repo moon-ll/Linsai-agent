@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2601_13620-photo-and-thermally-induced-huge-layer-decoupling-in-twisted"
 type: "papers"
 created: "2026-08-29T10:15:06Z"
-updated: "2026-09-26T04:59:33Z"
+updated: "2026-09-28T04:59:29Z"
 tags: []
-related: ["2601.13620", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["2601.13620", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "相位匹配", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2601.13620-photo-and-thermally-induced-huge-layer-decoupling-in-twisted.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:15Z"
 merged_from: ["wiki/papers/2601.13620.md"]
-
-
 ---
 
 • # Photo- and thermally-induced huge layer decoupling in twisted bilayer WSe2
@@ -136,6 +132,25 @@ merged_from: ["wiki/papers/2601.13620.md"]
 - [[2601.13620]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[电荷密度波]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光致/热致 WSe₂ 双层层间解耦的自动化暗场电子层析（DF-TEM tomography + 超快 TEM 25 kHz + DFT vdW-DF）
+
+**原理**：自动化暗场电子层析：0̄2 衍射多倾角 α 暗场 TEM → 拟合结构因子 |S₀₂(α,d,h)|² 同时确定层间距 d 与 Se 高度 h（分辨率优于像素 6.32 nm）；样品：tWSe₂（目标 0.3°）hBN 封装/SiN_x 衬底（20/100 nm），局部扭角由畴尺寸 L=a/[2sin(θ/2)]（a=3.32 Å）；温度依赖 300–400 K 探热致解耦；超快 TEM：1030 nm→514 nm/2.4 eV/25 kHz/0.33 mJ/cm²/光斑 160 µm/总时间分辨 4 ps（系统最佳 750 fs）；互相关算法校正漂移 0–4 像素；DFT：VASP vdW-DF + GGA。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 超快 TEM | PHAROS→SHG 514 nm/2.4 eV/25 kHz/0.33 mJ/cm²；光斑 160 µm；总时间分辨 4 ps（最佳 750 fs） | §研究方法 |
+| DFT | VASP；vdW-DF + GGA | §研究方法 |
+
+**适用边界**：页面提取限方法节（层间解耦定量在结果）；暗场层析依赖 rod-like 散射近似；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2601.13620）；装置：Tecnai Femto 超快 TEM
+*方法卡回补 2026-09-28*

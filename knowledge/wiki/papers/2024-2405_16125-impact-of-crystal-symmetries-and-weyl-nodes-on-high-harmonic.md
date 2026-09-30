@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2405_16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic"
 type: "papers"
 created: "2026-08-29T08:17:19Z"
-updated: "2026-09-26T04:58:12Z"
+updated: "2026-09-28T04:58:22Z"
 tags: []
-related: ["Berry曲率", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["Berry曲率", "Chern数", "Wannier函数", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2024-2405.16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Impact of crystal symmetries and Weyl nodes on high-harmonic generation in Weyl semimetal TaAs
@@ -96,16 +92,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -131,3 +117,18 @@ digest_level: "fulltext"
 
 **适用边界**：忽略非Abelian Berry连接项且未含多体弛豫/退相干；结论针对有镜面的非手性Weyl半金属，圆二色性/AED等观测量不能外推为Weyl拓扑指纹（手性WSM等缺镜面体系除外）。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Chern数]]
+- [[Wannier函数]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

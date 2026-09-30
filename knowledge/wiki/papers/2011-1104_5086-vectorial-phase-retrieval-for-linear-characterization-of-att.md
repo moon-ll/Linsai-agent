@@ -1,21 +1,17 @@
 ---
-
-
 title: "2011-1104_5086-vectorial-phase-retrieval-for-linear-characterization-of-att"
 type: "papers"
 created: "2026-08-29T15:35:20Z"
-updated: "2026-09-12T04:55:51Z"
+updated: "2026-09-28T04:58:03Z"
 tags: []
-related: ["FROG", "RABBITT", "arpes"]
+related: ["FROG", "RABBITT", "arpes", "莫尔超晶格"]
 source_raw: "2011-1104.5086-vectorial-phase-retrieval-for-linear-characterization-of-att.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Vectorial Phase Retrieval for Linear Characterization of Attosecond Pulses
@@ -94,13 +90,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[RABBITT]]
-- [[arpes]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -119,3 +108,12 @@ digest_level: "fulltext"
 **适用边界**：两分量经相同线性相位滤波器或有 m 个公共零点时余 2^m 歧义（退化检测与打破协议未明确）；噪声统计下重建误差下限未系统建立；气体 CO₂ 模型推广到固体 HHG/交变磁/莫尔（紧支撑假设是否成立未验）；脉冲串情形紧支撑假设需修正；整体时间方向/相位符号歧义残留；静态反演（动态测量每延迟点独立重建的稳定性未讨论）。
 **代表作**：arXiv:1104.5086；对齐 CO₂ HHG 模拟数据（已发表）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[RABBITT]]
+- [[arpes]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

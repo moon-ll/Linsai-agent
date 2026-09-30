@@ -1,21 +1,17 @@
 ---
-
-
 title: "2012-1211_0917-high-harmonic-transient-grating-spectroscopy-of-no2-electron"
 type: "papers"
 created: "2026-08-29T15:16:30Z"
-updated: "2026-09-26T04:57:53Z"
+updated: "2026-09-28T04:58:03Z"
 tags: []
-related: ["pump-probe", "三步模型", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["pump-probe", "三步模型", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2012-1211.0917-high-harmonic-transient-grating-spectroscopy-of-no2-electron.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # High-harmonic Transient Grating Spectroscopy of NO₂ Electronic Relaxation
@@ -171,15 +167,6 @@ $$I_1(t) \propto \frac{1}{4} \left| \int [rW_1(\theta,t)(d_1(\theta)-d_g) + rW_2
 
 - 蒸馏自全文（deep-read）：H. Ruf et al., "High-harmonic transient grating spectroscopy of NO₂ electronic relaxation," *J. Chem. Phys.* arXiv:1211.0917 (2012).
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[三步模型]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -201,3 +188,14 @@ $$I_1(t) \propto \frac{1}{4} \left| \int [rW_1(\theta,t)(d_1(\theta)-d_g) + rW_2
 **适用边界**：衍射效率绝对数值未验证（泵浦强度/波长/转动温度对信号影响系统研究缺失）；锥形交叉两次穿越的观测归属依赖 TSH-KFS 模型（MRCI+QZ 精度限制）；仅 H15–H21 探测（更高阶未及）；推广到其它分子/固体未做；未触及电场/电流驱动切换的实时成像。
 **代表作**：arXiv:1211.0917（CELIA；Nature Physics 2012 前导工作）；'hellish grail' NO₂ 锥形交叉体系；KFS MRCI+QZ 势能面
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[三步模型]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

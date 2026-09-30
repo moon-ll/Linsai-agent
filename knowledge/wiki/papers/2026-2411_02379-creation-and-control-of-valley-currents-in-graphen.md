@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2411_02379-creation-and-control-of-valley-currents-in-graphen"
 type: "papers"
 created: "2026-08-29T15:53:59Z"
-updated: "2026-09-26T04:59:25Z"
+updated: "2026-09-28T04:59:22Z"
 tags: ["深度解析", "高次谐波", "能谷电子学"]
-related: ["Creation and control of valley currents in graphene by few cycle light pulses", "arpes", "交变磁体", "固体高次谐波", "强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["Creation and control of valley currents in graphene by few cycle light pulses", "arpes", "交变磁体", "光波电子学", "固体高次谐波", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2411.02379-creation-and-control-of-valley-currents-in-graphen.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:20Z"
 merged_from: ["wiki/papers/2411.02379.md"]
-
-
 ---
 
 • # Creation and control of valley currents in graphene by few cycle light pulses
@@ -292,8 +288,26 @@ THz 光波电子学 + 能谷控制 = 拍赫兹电子学核心。few-cycle CEP �
 - [[Creation and control of valley currents in graphene by few cycle light pulses]]
 - [[arpes]]
 - [[交变磁体]]
+- [[光波电子学]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：带隙石墨烯谷电流的产生与控制（最近邻 TB + valley current 理论）
+
+**原理**：带隙石墨烯（Δ=30/40/100 meV，40 meV 对应低转角 graphene/hBN）最近邻紧束缚模型 H=(Δ/2, f_k; f_k*, −Δ/2)（f_k=−tΣe^{ik·ν_j}）：研究谷电流的产生与控制机制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 能隙 | Δ = 30/40/100 meV（40 meV 对应 graphene/hBN） | §材料体系与模型 |
+
+**适用边界**：页面提取限模型开头（谷电流机制与数值在后续）；最近邻 TB 近似。
+**代表作**：本文（arXiv:2411.02379）
+*方法卡回补 2026-09-28*

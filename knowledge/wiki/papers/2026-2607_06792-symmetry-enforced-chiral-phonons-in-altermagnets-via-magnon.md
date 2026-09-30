@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_06792-symmetry-enforced-chiral-phonons-in-altermagnets-via-magnon"
 type: "papers"
 created: "2026-09-26T14:44:32Z"
-updated: "2026-09-27T04:58:46Z"
+updated: "2026-09-28T05:00:03Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "莫尔超晶格"]
 source_raw: "2026-2607.06792-symmetry-enforced-chiral-phonons-in-altermagnets-via-magnon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 对称性强制的手性声子：交变磁体中磁振子-声子耦合诱导的 CrSb g-波声子角动量纹理
@@ -94,4 +90,5 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

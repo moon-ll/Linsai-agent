@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_06520-multi-knob-switchable-chiral-superconductivity-qua"
 type: "papers"
 created: "2026-08-29T16:12:22Z"
-updated: "2026-09-26T05:00:14Z"
+updated: "2026-09-28T05:00:03Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2607.06520-multi-knob-switchable-chiral-superconductivity-qua.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Multi-Knob Switchable Chiral Superconductivity Quartet in Rhombohedral Graphene
@@ -97,4 +93,25 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：菱方六层石墨烯手性超导四重态的多旋钮编程（10 mK 四端输运 + Landau fan/FFT 费米学 + 反常霍尔符号翻转）
+
+**原理**：双栅六层菱方石墨烯（R6G，与 hBN 大角错位避免莫尔）中以 n、D、H⊥ 三旋钮实现四个自旋-能谷风味超导态全实现与切换：零场附近 SC1/SC2 磁滞切换（轨道时间反演破缺）；垂直磁场诱导新态 SCH（0.8 T 以上出现、1.6 T 消失）；超导判据用温度线扫零电阻 + 差分电阻 dV/dI 临界电流型非线性；母相费米学用 Landau fan + Rxx(1/H⊥) FFT（QM 与 QM′ 归一化频率相同 → 单非简并费米面 quarter-metal）；能谷/轨道磁化方向由反常霍尔符号翻转判定（T = 700 mK 压制超导后测）；理论用最小 SOC-磁场竞争模型 H_SOC = −(λ₀/2)τ_z s_z + Zeeman + 谷反号轨道磁矩统一理解（能级交叉条件 λ₀ ≈ 2g_orb μ_B H⊥* ≈ 93 g_orb μeV，支持 0 < g_orb < g_s 能谷翻转情景）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件与测量 | 双栅 R6G；混合腔基温 10 mK；四端 Rxx；零场附近加小垂直场 μ₀H⊥ = 50 mT 抑能谷涨落；霍尔分离在 T = 700 mK、μ₀H⊥ = 0.8 T | 研究方法 |
+| SC1/SC2 | 零电阻区两态临界温度均接近 100 mK（SC1：D/ε₀ = 0.8 V/nm；SC2：0.9 V/nm）；磁滞开关位置：SC1 在 n = 0.67×10¹² cm⁻²、D/ε₀ = 0.79 V/nm；SC2 在 n = 1.0×10¹² cm⁻²、D/ε₀ = 0.9 V/nm | 主要发现与核心结论 |
+| SCH 新态 | 固定 D/ε₀ = 0.79 V/nm：SC2 被抑制、μ₀H⊥ ≈ 0.8 T 以上出现新零电阻态 SCH、持续至约 1.6 T；n = 0.58×10¹² cm⁻² 处 dV/dI 呈临界电流型非线性（超导确认） | 主要发现与核心结论 |
+| 母相反演 | QM-QM′ 边界两侧反常霍尔 Rxy^AHE 反号而普通霍尔连续且保持电子型——SC1 与 SCH 母相同自旋极化、反能谷极化、反轨道磁化 | 主要发现与核心结论 |
+| 电控切换 | μ₀H⊥ = 0.9–1.2 T（步长 0.1 T）改 n 实现 SC1↔SCH；1 T 下 D/ε₀ = 0.785–0.791 V/nm（增量 2 mV/nm）窄区间同样切换——纯电场可编程；第二器件复现 | 主要发现与核心结论 |
+
+**适用边界**：序参量手性（p±ip 相位绕向）未直接测量（输运仅推断母相能谷极化；需 Josephson 干涉/SQUID/隧穿）；拓扑分类与 Majorana 畴壁模验证未做；微观配对机制（层间/层内配对、Berry 曲率贡献）不明；SC2 本质待研究（0.8 T 即被压制）；最小模型未含非线性轨道磁矩/Lifshitz 转变等修正；超快光学介入（非热驱动与读取）为展望。
+**代表作**：六层菱方石墨烯实验（arXiv 2607.06520，(n, D, H⊥) 三旋钮 CSC 四重态）。强场接口：QM-QM′ 切换伴随 Berry 曲率主导轨道磁化翻转——HHG/阿秒瞬态吸收可非接触表征两相非线性光学差异与同位旋重排时间尺度；split-gate 畴壁是 Majorana 平台。
+*方法卡回补 2026-09-28*

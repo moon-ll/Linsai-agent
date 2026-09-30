@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_22360-magnetic-proximity-induced-non-relativistic-valley"
 type: "papers"
 created: "2026-08-29T13:49:55Z"
-updated: "2026-09-26T05:00:19Z"
+updated: "2026-09-28T18:53:56Z"
 tags: []
-related: ["强场超快", "谷极化增强"]
+related: ["arpes", "强场超快", "莫尔超晶格", "谷极化增强"]
 source_raw: "2026-2607.22360-magnetic-proximity-induced-non-relativistic-valley.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Magnetic proximity-induced non-relativistic valley polarization
@@ -65,9 +61,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：FM/AM 异质结磁近邻诱导非相对论能谷极化（DFT+U + 层间距调控 + 四态磁-能谷耦合）
+
+**原理**：以四方晶格铁磁半导体 CrP 与交错磁性半导体 V2S2O 构建 FM/AM 范德华异质结：铁磁层磁近邻效应解除 AM 层 X/Y 谷简并、诱导非相对论（不依赖 SOC）能谷极化；对照实验设计隔离机制——非磁性 PbO/V2S2O 异质结无 LCB 能谷极化（确认磁近邻为根源）；SOC 检验确认非相对论本质；层间距拉伸/压缩调制近邻强度；独立翻转 FM 磁化方向与 AM Néel 矢量方向实现四种独立能谷极化态（多值磁-能谷耦合存储）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP PAW GGA-PBE；截断 560 eV；真空 >15 Å；能量收敛 10⁻⁶ eV、力 0.01 eV/Å；12×12×1 Γ 中心 k 网格；PBE+U：Ueff(V) = 4 eV、Ueff(Cr) = 3 eV；DFT-D3 范德华修正 | 研究方法 |
+| 母体材料 | CrP 单层：FM 半导体，a = 4.17 Å、间接带隙 41.04 meV；V2S2O 单层：AM 半导体，a = 4.03 Å、间接带隙 1.00 eV；晶格失配 ~3%；最稳堆垛（CrP 上层 P 位于 V2S2O 下层 S 正下方）a = 4.04 Å、保留对角镜像对称 | 主要发现与核心结论 |
+| 能谷极化 | 最稳堆垛下费米面附近 V2S2O 贡献的最低导带（LCB）在 X/Y 谷简并解除、产生 ~53.03 meV 非相对论能谷极化（自旋密度等值面 5×10⁻⁴ e/Bohr³ + 层分辨能带证实 X/Y 谷 LCB 主要由上层 AM 贡献）；层间距调控：拉伸 0.5 Å → 10.45 meV；压缩 0.5 Å → 537.43 meV（提高一个量级以上） | 主要发现与核心结论 |
+| 普适性验证 | CrP/V2S2O 亚稳堆垛亦现能谷极化；CrAs/V2Se2O、CrAs/Nb2Se2O、CrP/Cr2Te2O 最稳堆垛均现不同程度极化；非磁性 PbO/V2S2O 对照无极化（与 PbO/V2Se2O、SnO/V2Se2O 报道一致）；SOC 对 CrP/V2S2O 极化无显著影响 | 主要发现与核心结论 |
+
+**适用边界**：53.03 meV 劈裂的实验表征路径（STS/ARPES/能谷霍尔/光电流）未实现；能谷极化载流子寿命与相干时间未给出；压缩 0.5 Å 达 537.43 meV 的实际稳定性未做动力学/热力学分析；光激发选择定则与直接光学跃迁的谷极化效率未讨论（限制光学读取评估）；有限温度/声子/磁振子影响未涉及；电学写入方案（反铁磁 SOT/应力/门电压）未给出；缺陷/晶界/扭转角对近邻效应的影响未建模。
+**代表作**：arXiv 2607.22360（FM/AM 异质结磁近邻能谷极化）。强场接口：圆偏少周期脉冲读取四能谷态布居、THz 强场翻转 Néel 矢量 + 圆偏 HHG 读取能态变化的泵浦-探测方案可直接围绕 CrP/V2S2O 提出；层间距工程把静态谷劈裂推高一个量级。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[谷极化增强]]
 <!-- /linsai-wikilinks -->

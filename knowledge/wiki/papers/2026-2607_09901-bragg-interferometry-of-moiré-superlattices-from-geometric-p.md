@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2607_09901-bragg-interferometry-of-moiré-superlattices-from-geometric-p"
 type: "papers"
 created: "2026-09-26T10:54:58Z"
-updated: "2026-09-26T10:57:18Z"
+updated: "2026-09-28T18:53:56Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2607.09901-bragg-interferometry-of-moiré-superlattices-from-geometric-p.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -66,8 +64,20 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-26T10:54:28Z
   - 备注：本次蒸馏仅基于摘要级元数据（一句话综述描述），无全文；置信度 0.7 为默认值，建议获取全文后复核并提升置信度。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：莫尔超晶格的布拉格干涉术：几何相位原理到原子重构（综述，薄卡）
+
+**原理**：综述如何从电子显微学与 X 射线衍射数据中提取莫尔超晶格的几何相位信息并反演原子重构：几何相位分析（GPA）、收敛束电子衍射全息、ptychography（叠层衍射成像）等方法谱系统一框架；局域应变、堆垛滑移与重构弛豫编码于衍射斑相位纹理，难点是高保真从含噪实验数据中分离相位。案例体系：转角双层/三层石墨烯、TMD 莫尔系统。
+
+**适用边界**：摘要级来源薄卡（73 行、digest_level=abstract、作者自注'仅基于摘要级元数据，无全文'），精度/分辨率/定量弛豫数据等未给出、本卡不虚构；各方法在近魔角转角的灵敏度极限、辐射剂量限制等均待全文核实。
+**代表作**：arXiv 2607.09901（Bragg Interferometry of Moiré Superlattices 综述，蒸馏 2026-09-26）。用途：莫尔强场探针实验的样品侧方法学地图——GPA/全息/ptychography 误差来源可作为合作组表征数据可靠性评估参考。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

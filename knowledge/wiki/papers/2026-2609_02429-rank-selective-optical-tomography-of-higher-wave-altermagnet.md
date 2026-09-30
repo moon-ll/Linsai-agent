@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2609_02429-rank-selective-optical-tomography-of-higher-wave-altermagnet"
 type: "papers"
 created: "2026-09-27T02:49:17Z"
-updated: "2026-09-27T04:58:50Z"
+updated: "2026-09-28T05:00:19Z"
 tags: []
-related: ["2609.02429", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
+related: ["2609.02429", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "量子度规"]
 source_raw: "2026-2609.02429-rank-selective-optical-tomography-of-higher-wave-altermagnet.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 秩选择光学层析：高波交变磁体空间秩的光学辨识（Rank-Selective Optical Tomography of Higher-Wave Altermagnetism）
@@ -121,4 +117,24 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：秩选择光学层析：偏振角-动量角联合傅里叶投影读出交变磁空间秩
+
+**原理**：让单光子线性吸收携带有限光子动量 q，对自旋分辨吸收做联合傅里叶投影 T_ℓ = ∫dθ dϕ_q/(2π)² e^{i[2θ+(ℓ−2)ϕ_q]} ΔW，以 q 幂次 onset（d:q⁰、g:q²、i:q⁴）读出交变磁序的空间秩 ℓ、以 T_ℓ 相位缠绕 Δarg T_ℓ = ℓ·Δϕ_M 读出磁纹理取向；选定的 m_q=ℓ−2 通道与晶体对称性允许的低阶局域赝象（m_q=0）在动量角谐波域正交，投影天然免疫；配合域奇（domain-odd）与 q 反演对称化去除 photon-drag 等背景。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 秩匹配层级 | d(ℓ=2): q⁰、谐波 2θ；g(ℓ=4): q²、2θ+2ϕ_q；i(ℓ=6): q⁴、2θ+4ϕ_q；微观拟合幂次 p₂=0.000、p₄=1.999、p₆=3.998，相位缠绕 2.000/4.000/6.000 | 研究方法·方法卡 |
+| MnTe 参数 | Mn 磁矩 ~4.4 μB（态补偿、净磁化为零）；采样 k₃=0.447/0.553、k_∥=0.10/0.18/0.25 Å⁻¹；两种 Néel 取向 [11̄20] 与 [1̄100] | 研究方法 |
+| SOC 鲁棒性 | m=3 傅里叶功率 P₃>0.99939（其余谐波泄漏 <6.1×10⁻⁴）；相位与 π 之差 <0.041°；旋转 Néel 矢量仅改变幅度 10⁻²% 量级 | 主要发现 |
+| 实验窗口 | 受限周期 Λ=10–100 nm ↔ q≈6×10⁻³–6×10⁻² Å⁻¹；q/k₀=0.1 处 d/g/i 运动学压低 1/10⁻²/10⁻⁴；高斯 rms 角展宽 10° 时 g/i 波保留 94%/78%；采样需 3 个偏振轴 + 1/3/5 个动量轴 | 研究方法·方法卡 |
+
+**适用边界**：幂次判据固定领头允许阶而非谱权重（C_ℓ 可被附加对称性/偶然零点压低）；i 波受 (q/k₀)⁴ 惩罚、需近场增强补偿；SOC 激活的低秩张量属材料依赖背景，需逐材料磁点群甄别；MnTe 未计算有限 q 光学系数本身；SM 中 DFT 参数（k 网格/U 值）在给定全文内截断不可核实。
+**代表作**：MnTe g 波 DFT 验证（本文）；微观基准为秩纯 Dirac 模型 + 有限 q 位移态响应（Ward 恒等式精确满足）。
+*方法卡回补 2026-09-28*

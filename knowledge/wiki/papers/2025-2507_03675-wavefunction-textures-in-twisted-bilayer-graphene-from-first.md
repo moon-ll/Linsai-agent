@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_03675-wavefunction-textures-in-twisted-bilayer-graphene-from-first"
 type: "papers"
 created: "2026-08-29T09:02:58Z"
-updated: "2026-09-26T04:58:51Z"
+updated: "2026-09-28T04:58:54Z"
 tags: []
-related: ["dmft", "强场超快"]
+related: ["dmft", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2507.03675-wavefunction-textures-in-twisted-bilayer-graphene-from-first.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 转角双层石墨烯波函数纹理的第一性原理研究
@@ -105,9 +101,29 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TBG 波函数纹理的大超胞第一性原理计算（SIESTA 线性标度，13468 原子 + My 本征值诊断）
+
+**原理**：SIESTA（石墨烯优化局域原子轨道基）线性标度 DFT：转角 21.79°–0.99°、最大超胞 13468 原子全弛豫；魔角附近平带与色散带在 mBZ 高对称点 Γ/K/M 的波函数经二维高斯卷积（σ=2.5 Å）突出莫尔尺度纹理；层间耦合调控经平均层间距插值（zi=7.5 Å→zf=3.48 Å，中间 6.0/5.0/4.0 Å 线性插值 r_n）+ 压力模拟（Δz=0 至 −0.09 Å）；对称性诊断：谷守恒 180° 面内旋转 My 下子晶格投影波函数本征值 λ=±1 判手性与 fragile topology，连续模型交叉验证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 超胞规模 | 13468 原子（0.99°）；转角覆盖 21.79°–0.99° | §计算方法 |
+| 层间距系列 | zi=7.5 Å；zf=3.48 Å；z=6.0/5.0/4.0 Å；压力 Δz=0/−0.06/−0.075/−0.08/−0.09 Å | §层间耦合调控 |
+
+**适用边界**：线性插值构造中间结构（非独立弛豫）；卷积尺度 2.5 Å 为展示选择；压力估算依赖连续模型标定。
+**代表作**：本文（arXiv:2507.03675）；工具链：SIESTA
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[dmft]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

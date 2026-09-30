@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_03551-emergence-and-detection-of-surface-altermagnetism-in-kv2se2o"
 type: "papers"
 created: "2026-08-29T02:25:44Z"
-updated: "2026-09-26T05:00:25Z"
+updated: "2026-09-28T05:00:12Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.03551-emergence-and-detection-of-surface-altermagnetism-in-kv2se2o.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 表面交变磁性在 KV₂Se₂O 中的出现与探测
@@ -102,4 +98,25 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：KV₂Se₂O 表面交变磁性的出现与探测：层分辨非线性 Edelstein 效应（WannierTools 表面格林函数 + 玻尔兹曼输运）
+
+**原理**：KV₂Se₂O 体相 AM 与 AFM 构型的 (001) 表面态均呈现 d 波自旋劈裂（AFM 体相因 PT 对称完全自旋简并但表面仍劈裂，表面自旋点群 242m1m）——直接调和中子衍射与 ARPES/STM 的矛盾；探测方案为非线性 Edelstein 效应：玻尔兹曼输运 + 常数弛豫时间近似 + 忽略带间跃迁，χ⁽²⁾_zij = χ⁰⁽²⁾Σ∂s/∂k_i · v_j δ(ε−E_F)；表面点群 4'm'm 允许线性（面内自旋 δs_ip ∝ χ⁽¹⁾(E×ẑ)）与非线性（面外 δs_oop ∝ χ⁽²⁾_zxx(E_x²−E_y²)ẑ）并存但可由对称性解耦——非线性响应产生纯 out-of-plane 自旋极化，是表面交变磁性的直接后果。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | WannierTools 表面格林函数谱函数；slab N_slab = 7/8/9/11 层 VO 面（N_slab = 11 已收敛）；层分辨自旋投影 + SOC；a = 3.984 Å；χ⁽²⁾_0 = e²τ²a²/(2π)²ħ | 研究方法 |
+| 响应强度 | χ⁽²⁾_zxx ≈ 125 e²τ²a²/(2π)²ħ（比 RuO₂ 二维模型报道值大约两个数量级）；来源：V-d 表面态在 SOC 诱导 avoided crossings 附近获得面内自旋分量（大 ∂s/∂k）+ ~0.5×10⁶ m/s 群速度；体相内每层响应非零但符号交替（(0,0,1/2) 反铁磁序） | 主要发现与核心结论·定量响应强度 |
+| 对称性判据 | 自旋极化仰角 θ 在 μ = 0.2 eV、E₀ = 1000 V/cm、τ = 100 fs 时可超 55°；μ = 0.23 eV 处线性响应过零 → θ = 90°；δS_z 随电场取向呈 d 波对称（沿对角线两节点）、δS_x/δS_y 各一个节点且相差 90°；电场反向线性项变号非线性项不变、磁矩全反则反之——实验分离信号的判据 | 主要发现与核心结论·线性与非线性解耦 / d-wave 角分布 |
+| 表面终止依赖 | VO 终止面：显著 V-d 表面态、μ = 0.2 eV 强峰（z ≈ 60 Å 尖锐峰）；SeK 终止面：上层 SeK 削弱 V 位局域反演不对称 → 表面态消失、响应显著压制——表面终止方式决定响应强弱 | 主要发现与核心结论·表面终止方式 |
+
+**适用边界**：表面交变磁性对台阶敏感（磁畴/台面条件不满足时地平均削弱信号）；零温 + 常数 τ 近似（τ 取 10–100 fs；有限温与电-声/电-磁振子散射未讨论）；自旋极化建立/退相干/弛豫时间无数据（稳态输运概念推向超快泵浦-探测是开放）；异质结探测（逆自旋霍尔）的界面质量/自旋注入效率/扩散长度需独立测量；零 SOC 极限行为未拆解。
+**代表作**：arXiv:2608.03551（KV₂Se₂O 表面交变磁性 + 非线性 Edelstein）。强场接口：强场 THz 脉冲直接诱导 δs_oop ∝ E² 瞬态自旋密度——超快'读写'交变磁序探针；KV₂Se₂O 室温金属磁体可直接接入强场 HHG/THz 自旋泵浦平台，VO vs SeK 终止面为样品工程首批变量。
+*方法卡回补 2026-09-28*

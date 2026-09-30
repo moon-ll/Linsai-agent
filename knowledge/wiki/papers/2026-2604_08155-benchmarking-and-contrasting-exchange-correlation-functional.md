@@ -130,3 +130,13 @@ digest_level: "fulltext"
 
 - [[2604.08155]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交换关联泛函基准对比的 SPD E-对偶下界框架（deep BSDE/actor-critic primal + Pontryagin 最大值原理对偶）
+
+**原理**：SPD E-对偶下界框架：primal 方法（deep BSDE/actor-critic）训出 z_θ(t,x)≈∇ₓV σ 作为 BSDE Z 分量近似 → 代入对偶公式得内层逐路径确定性控制问题 → 期望 V_lower=E[v_ω(0,x₀)]；Pontryagin 最大值原理（SPDE Stratonovich 形式）求解内层问题。
+
+**适用边界**：页面提取限方法卡开头（基准数值与对比在后续）。
+**代表作**：本文（arXiv:2604.08155）
+*方法卡回补 2026-09-28*

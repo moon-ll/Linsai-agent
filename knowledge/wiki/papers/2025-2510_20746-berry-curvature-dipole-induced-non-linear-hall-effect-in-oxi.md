@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2510_20746-berry-curvature-dipole-induced-non-linear-hall-effect-in-oxi"
 type: "papers"
 created: "2026-09-26T23:05:52Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:59:08Z"
+tags: []
+related: ["莫尔超晶格", "量子度规"]
 source_raw: "2025-2510.20746-berry-curvature-dipole-induced-non-linear-hall-effect-in-oxi.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Berry 曲率偶极子诱导的氧化物异质结构非线性霍尔效应：LaAlO₃/SrTiO₃ (111) 类体系的第一性原理预测
@@ -109,5 +108,22 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：氧化物超晶格中 BCD 诱导非线性霍尔效应的第一性原理预测（Neumann 原理筛非零分量）
+
+**原理**：第一性原理 DFT + Wannier TB 算 Berry 曲率分布与 BCD 张量，晶体点群对称性经 Neumann 原理 D=det(S)·S·D·Sᵀ 约束非零分量——评估候选氧化物超晶格的内禀非线性霍尔效应（NLHE）潜力。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算框架 | Quantum ESPRESSO；PBE-GGA | §计算设置参数表 |
+
+**适用边界**：页面提取限计算设置表开头（超晶格体系与截断/k 网格被截断）；内禀 NLHE 限输运区（.extrinsic skatter 项未计）。
+**代表作**：本文（arXiv:2510.20746）
+*方法卡回补 2026-09-28*

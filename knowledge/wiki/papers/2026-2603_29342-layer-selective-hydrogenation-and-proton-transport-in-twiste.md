@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_29342-layer-selective-hydrogenation-and-proton-transport-in-twiste"
 type: "papers"
 created: "2026-09-27T00:31:19Z"
-updated: "2026-09-27T04:58:41Z"
+updated: "2026-09-28T04:59:38Z"
 tags: []
-related: ["Layer-selective hydrogenation and proton transport in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Layer-selective hydrogenation and proton transport in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2603.29342-layer-selective-hydrogenation-and-proton-transport-in-twiste.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:56Z"
 merged_from: ["wiki/papers/2603.29342.md"]
-
-
 ---
 
 • # 扭转双层石墨烯中的层选择性氢化与质子传输
@@ -188,4 +184,16 @@ merged_from: ["wiki/papers/2603.29342.md"]
 - [[Layer-selective hydrogenation and proton transport in twisted bilayer graphene]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转双层石墨烯层选择性氢化与质子输运（双门控电化学器件 + 层分辨电学/拉曼表征）
+
+**原理**：双门控扭转双层石墨烯电化学器件：两个石墨烯单层十字交叉堆叠在带圆孔 hBN 两侧（仅中央孔区接触），两侧电解液门（PdHx 电极）独立偏置 Vt/Vb 实现 E 与 n 解耦；氢化（质子化学吸附）→ 可逆导体-绝缘体转变 + 拉曼 D 峰 + 质子穿透门极电流——层选择性来源于电场诱导的层间电荷极化失衡。
+
+**适用边界**：页面提取限方法卡框架开头（详细参数表在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2603.29342）
+*方法卡回补 2026-09-28*

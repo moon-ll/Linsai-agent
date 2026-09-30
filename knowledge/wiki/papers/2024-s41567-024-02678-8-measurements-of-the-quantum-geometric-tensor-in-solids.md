@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s41567-024-02678-8-measurements-of-the-quantum-geometric-tensor-in-solids"
 type: "papers"
 created: "2026-09-26T21:13:23Z"
-updated: "2026-09-27T04:58:14Z"
+updated: "2026-09-28T04:58:36Z"
 tags: []
-related: ["Berry曲率", "arpes", "固体高次谐波", "强场超快"]
+related: ["Berry曲率", "arpes", "位移电流", "固体高次谐波", "强场超快", "量子度规"]
 source_raw: "2024-s41567-024-02678-8-measurements-of-the-quantum-geometric-tensor-in-solids.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41567-024-02678"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -68,6 +64,8 @@ digest_level: "abstract"
 
 - [[Berry曲率]]
 - [[arpes]]
+- [[位移电流]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

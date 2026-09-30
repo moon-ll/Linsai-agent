@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2404_11940-solid-and-hollow-plasmonic-nanoresonators-for-carr"
 type: "papers"
 created: "2026-08-29T15:20:14Z"
-updated: "2026-08-30T04:53:57Z"
+updated: "2026-09-28T04:59:20Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["固体高次谐波", "莫尔超晶格"]
 source_raw: "2026-2404.11940-solid-and-hollow-plasmonic-nanoresonators-for-carr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Solid and hollow plasmonic nanoresonators for carrier envelope phase read-out
@@ -78,4 +74,15 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[固体高次谐波]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体/空心等离激元纳米谐振器载流子动力学（摘要级）
+
+**原理**：固体与空心等离激元纳米谐振器中的载流子动力学研究——题录页未含研究方法节。
+
+**适用边界**：页面为摘要级题录（78 行，无研究方法节）；不虚构参数，待精读后升级。
+**代表作**：本文（arXiv:2404.11940）
+*方法卡回补 2026-09-28*

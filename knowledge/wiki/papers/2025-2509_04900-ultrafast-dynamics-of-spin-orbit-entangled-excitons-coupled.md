@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_04900-ultrafast-dynamics-of-spin-orbit-entangled-excitons-coupled"
 type: "papers"
 created: "2026-09-25T20:17:26Z"
-updated: "2026-09-26T04:59:00Z"
+updated: "2026-09-28T04:59:02Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816"]
+related: ["2509.04900", "MnPS3", "general-berry-mnps3-rashba-20260816"]
 source_raw: "2025-2509.04900-ultrafast-dynamics-of-spin-orbit-entangled-excitons-coupled.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # NiPS₃ 中自旋-轨道纠缠激子与磁有序耦合的超快动力学
@@ -98,9 +94,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：NiPS₃ 自旋轨道纠缠激子-声子耦合超快动力学（非简并泵浦-探测 + GL 双序参量 TDGL）
+
+**原理**：CVT NiPS₃（5×5×0.5 mm，EDX NiP₁.₀₃S₂.₈₆，T_N=153 K；LMCT 激子 S 3p→Ni 3d e_g）；非简并泵浦-探测（RegA 790 nm→BBO 倍频 395 nm≈3.14 eV 泵 LMCT，探测 1.57 eV 敏感于 SOEE 动力学），各向同性/各向异性双构型，5–294 K，锁相 713 Hz，仪器响应 ~120 fs；分析：ΔR/R 双指数弛豫+阻尼谐振子（LCAP 声子）卷积仪器函数；τ₁ 用 Rothwarf–Taylor 模型、τ₂ 用幂律临界慢化；Ginzburg–Landau 双序参量（SOEE 相干 ψ 与 AFM 序 ζ，耦合项 λ|ψ|²ζ²）+ TDGL 方程解释温度依赖——自旋轨道纠缠激子与磁序/声子的协同超快动力学。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦/探测 | 泵浦 395 nm≈3.14 eV/230 µJ/cm²；探测 1.57 eV/9 µJ/cm²；光斑 ~59/~54 µm；仪器响应 ~120 fs | §实验装置/通量条件 |
+| 样品 | CVT 750/650 °C 8 天；T_N=153 K；拉曼 6 个 A_g/B_g 模式（132–589 cm⁻¹） | §样品 |
+
+**适用边界**：双指数+谐振子拟合模型为参数化描述；GL 耦合项 λ 为唯象；通量限线性响应区（高通量非线性在通量依赖测量）。
+**代表作**：本文（arXiv:2509.04900）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2509.04900]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 <!-- /linsai-wikilinks -->

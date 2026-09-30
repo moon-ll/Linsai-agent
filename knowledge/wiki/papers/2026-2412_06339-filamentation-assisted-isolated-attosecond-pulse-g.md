@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2412_06339-filamentation-assisted-isolated-attosecond-pulse-g"
 type: "papers"
 created: "2026-08-29T16:58:15Z"
-updated: "2026-08-30T04:53:58Z"
+updated: "2026-09-28T04:59:22Z"
 tags: []
-related: ["相位匹配", "阿秒条纹相机"]
+related: ["啁啾脉冲放大", "相位匹配", "量子度规", "阿秒条纹相机"]
 source_raw: "2026-2412.06339-filamentation-assisted-isolated-attosecond-pulse-g.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Filamentation-Assisted Isolated Attosecond Pulse Generation
@@ -118,6 +114,25 @@ $$P_{cr} = 1.8962 \frac{\lambda^2}{4 \pi n_0 n_2}$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[啁啾脉冲放大]]
 - [[相位匹配]]
+- [[量子度规]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：丝化辅助孤立阿秒脉冲产生（SIGC vs SGC 气池对比 + TIPTOE 波形表征）
+
+**原理**：Yb CEP 稳定 1030 nm 压缩至 4.7 fs/500 µJ/4 kHz 驱动；丝化辅助气体池（SIGC，0.3 mm Al 封口自钻孔）vs 标准气体池（SGC，2.2 mm 不锈钢管）对比，Ar 150 Torr/Ne 650 Torr/He 1600 Torr；35 cm 凹面镜聚焦+部分闭合光阑控能量；TIPTOE 法精确表征少周期脉冲波形——丝化辅助延长相互作用长度产孤立阿秒脉冲。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | Yb 1030 nm→4.7 fs；500 µJ max；4 kHz；CEP 稳定 | §实验装置 |
+| 气池 | SIGC 0.3 mm Al 封口 vs SGC 2.2 mm 内径不锈钢管；Ar 150 Torr/Ne 650 Torr/He 1600 Torr | §实验装置 |
+
+**适用边界**：页面提取限装置与表征手段（脉冲/谐波谱结果在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2412.06339）
+*方法卡回补 2026-09-28*

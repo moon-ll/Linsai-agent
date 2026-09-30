@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_29372-near-single-cycle-pulse-generation-using-a-cascade"
 type: "papers"
 created: "2026-08-29T12:55:00Z"
-updated: "2026-09-26T05:00:21Z"
+updated: "2026-09-28T05:00:08Z"
 tags: []
-related: ["FROG", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "啁啾脉冲放大", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.29372-near-single-cycle-pulse-generation-using-a-cascade.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 近单周期脉冲产生：级联全固体多程池压缩系统
@@ -104,6 +100,24 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[FROG]]
+- [[啁啾脉冲放大]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：级联全固体多通池后压缩至近单周期（同论文另一蒸馏记录：双级 bulk MPC + SISYFOS 仿真）
+
+**原理**：与本库 260729372 记录同源（Lund 大学 Viotti 组）：两级级联全固体多通池（bulk MPC）把 Yb 激光 220 fs 脉冲压缩至 5.5 fs（1.6 光学周期），压缩因子 40；完全运行于空气中（无需真空腔），第二级在超自聚焦临界功率 300 倍下无显著时空畸变——证实 bulk MPC 作为强场应用平台的稳健性；数值仿真（含涂层反射率/色散/损耗）与实验高度吻合。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 级联配置 | MPC1：两片介电凹面镜 + 两片 1 mm AR 熔融石英板，11 次往返 → 50 fs；MPC2：色散匹配介电镜 + Brewster 角未镀膜板，7 次往返 → 5.5 fs FWHM（1.6 周期 @1058 nm）、40 µJ、3.4 GW 峰值功率；总压缩 220 fs → 5.5 fs（40×） | 研究方法（同源记录） |
+| 先例突破 | 此前全固体 MPC 最短脉冲纪录为 8.2 fs（Lambros et al.）且存在未补偿三阶色散的显著副脉冲——本工作首次 <6 fs 且近单周期 | 研究背景（同源记录） |
+
+**适用边界**：与本库 2026-260729372 键为同一论文的双蒸馏页，键不同须分别入台账；40 µJ 输出与气体填充 MPC 的 multi-mJ 级有差距；CEP 稳定性未系统建立（影响可重复 IAP）；更高功率密度下时空耦合待系统研究。
+**代表作**：Westerberg 等（Lund Viotti 组，arXiv:2607.29372）。强场接口：few-cycle 脉冲是宽带 XUV 与孤立阿秒脉冲的核心条件；40 µJ 直接可用于 HHG；高重复率（kHz–MHz）提升符合谱学等高统计实验的效率。
+*方法卡回补 2026-09-28*

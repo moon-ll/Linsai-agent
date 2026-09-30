@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_05127-bayesian-optimization-and-convolutional-neural-networks-for"
 type: "papers"
 created: "2026-08-29T10:16:50Z"
-updated: "2026-09-26T04:59:14Z"
+updated: "2026-09-28T04:59:15Z"
 tags: []
-related: ["三步模型", "强场超快"]
+related: ["三步模型", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2512.05127-bayesian-optimization-and-convolutional-neural-networks-for.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Bayesian Optimization and Convolutional Neural Networks for Zernike-Based Wavefront Correction in High Harmonic Generation
@@ -113,4 +109,22 @@ MAE = 0.1208 表示预测 Zernike 系数与真值平均相差约 0.12（归一�
 
 - [[三步模型]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：贝叶斯优化+CNN 优化 HHG（Zernike 五模式两阶段 bayesopt + Kr 气池 XUV 相机）
+
+**原理**：贝叶斯优化（MATLAB bayesopt，概率代理模型）优化 5 个 Zernike 模式（离焦/垂直像散/斜像散/垂直彗差/水平彗差）最大化目标函数：先各模式分别优化 30 迭代，再基于各模式最优细化搜索范围联合优化 30 迭代；系统：800 nm/~30 fs/1 kHz 驱动，Kr 气池 ~100 mbar，Greateyes UV 相机（XUV 灵敏），衰减器/光阑/分束器+Thorlabs 相机初始优化——CNN/贝叶斯联合优化 HHG。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 800 nm；~30 fs；1 kHz；Kr ~100 mbar | §主实验 HHG 系统 |
+| 优化流程 | 5 Zernike 模式；各模式 30 迭代 → 联合 30 迭代 | §Bayesian 优化流程 |
+
+**适用边界**：页面提取限方法节（优化增益倍数在结果）；Zernike 五模式截断；初版简化装置与主实验的差异需对齐。
+**代表作**：本文（arXiv:2512.05127）
+*方法卡回补 2026-09-28*

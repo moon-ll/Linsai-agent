@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_17043-direct-measurement-of-the-quantum-geometric-tensor-in-pseudo"
 type: "papers"
 created: "2026-09-26T11:06:28Z"
-updated: "2026-09-27T04:58:26Z"
+updated: "2026-09-28T04:59:04Z"
 tags: []
-related: ["量子几何反演"]
+related: ["莫尔超晶格", "量子几何反演", "量子度规"]
 source_raw: "2025-2509.17043-direct-measurement-of-the-quantum-geometric-tensor-in-pseudo.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Direct measurement of the quantum geometric tensor in pseudo-Hermitian systems
@@ -74,5 +70,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[莫尔超晶格]]
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

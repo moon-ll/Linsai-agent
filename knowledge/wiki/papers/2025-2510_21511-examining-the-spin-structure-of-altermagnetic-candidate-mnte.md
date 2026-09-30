@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2510_21511-examining-the-spin-structure-of-altermagnetic-candidate-mnte"
 type: "papers"
 created: "2026-09-25T17:45:59Z"
-updated: "2026-09-26T04:59:07Z"
+updated: "2026-09-28T10:52:49Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2510.21511", "arpes", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.21511-examining-the-spin-structure-of-altermagnetic-candidate-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Examining the Spin Structure of Altermagnetic Candidate MnTe Grown with Near Ideal Stoichiometry（近理想化学计量比 α-MnTe 薄膜的自旋结构研究）
@@ -69,9 +65,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁候选 MnTe 自旋结构的多探针检验（MBE 生长优化 + PNR/XRD/µSR 类中子 + 原位 ARPES）
+
+**原理**：MBE 生长优化（DCA R450，5×10⁻¹⁰ Torr；650 °C Te 气氛退火去氧化层；固定 Mn 通量 7.6×10¹³ cm⁻²s⁻¹×20 min~30 nm，Te 通量 7.6×10¹³–3.1×10¹⁴ 与温度 200–500 °C 扫描；生长温度 Te 退火 2 min；PNR 样品加 5 nm 非晶 Te 保护）；表征链：高分辨 XRD+RSM、AFM、FIB+球差 STEM/HAADF-EDS、中子衍射（MURR TRIAX，14.7 meV，Brillouin 拟合序参量得 T_N）、极化中子反射 PNR（ORNL MAGREF，20/100 K，Refl1d MCMC 联合拟合）、原位 ARPES（He 灯 21.2 eV/DA30L/6 meV，298/77 K）——检验 MnTe 交变磁自旋结构。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 生长 | 本底 5×10⁻¹⁰ Torr；Mn 7.6×10¹³ cm⁻²s⁻¹×20 min（~30 nm）；Te 通量 7.6×10¹³–3.1×10¹⁴；200–500 °C 扫描 | §MBE 生长优化 |
+| PNR | ORNL MAGREF；0.354–0.942 nm；20/100 K、1 T；Refl1d+MCMC | §极化中子反射 |
+| ARPES | He 21.2 eV；DA30L；6 meV；298/77 K；手提箱 <5×10⁻⁸ mbar | §原位 ARPES |
+
+**适用边界**：页面提取限方法节（自旋结构结论在结果）；PNR 从简单模型逐步加复杂度（避免过参数化但限模型类）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2510.21511）；装置：DCA R450 + PANalytical X'Pert3 + FEI Titan3 + ORNL MAGREF
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.21511]]
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]

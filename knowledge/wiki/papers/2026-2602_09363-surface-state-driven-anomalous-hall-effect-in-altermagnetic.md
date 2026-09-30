@@ -79,3 +79,21 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体表面态驱动 AHE 的多探针研究（MBE 厚膜梯度 d=1–230 UC + ARPES/输运/RMCD/Kubo 全链）
+
+**原理**：MBE 在 InP(111)A 晶格匹配衬底（失配 ~0.2%）梯度厚度 α-MnTe 1–230 UC（Te 盖帽 10 nm 防氧化）：MBE（Omicron Lab 10/2.0×10⁻¹⁰ mbar/330 °C/0.15 UC/min）→ RHEED/STEM/AFM/XRD/中子衍射（T_N=303.9±0.5 K）→ 原位 ARPES（He-Iα/21.218 eV/kz=0/~10 meV/12 K）→ 电输运（Hall bar/PPMS 2 K/9–14 T/SR860/对称化）→ RMCD（633 nm/Faraday/出面磁化）→ DFT+U（4.80/0.80 eV，Wannier90，递归格林函数表面态，Kubo 400×400 σxy，d=7 平板层投影贝里曲率）——表面态驱动 AHE 的厚度依赖证据链。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 生长 | Omicron Lab 10；2.0×10⁻¹⁰ mbar；330 °C；0.15 UC/min；InP(111)A（失配 ~0.2%） | §材料生长 |
+| DFT 设置 | VASP PAW GGA(PBE)；U=4.80/J=0.80 eV；12×12×10（体）/12×12×1（平板）；Kubo 400×400 k 网格 | §第一性原理计算 |
+| 中子衍射 | WISH ISIS；d=230 膜；T_N=303.9±0.5 K | §结构表征 |
+
+**适用边界**：页面提取限方法节（表面态 AHE 贡献定量在结果）；多手段梯度厚度策略限薄膜体系适用性。
+**代表作**：本文（arXiv:2602.09363）；工具链：VASP + Wannier90 + Kubo + RMCD + 中子衍射
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2501_16741-quantum-geometric-origin-of-strain-tunable-giant-second-harm"
 type: "papers"
 created: "2026-08-30T04:52:09Z"
-updated: "2026-09-26T04:58:33Z"
+updated: "2026-09-28T04:58:39Z"
 tags: []
-related: ["2501.16741", "MnPS3", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822"]
+related: ["2501.16741", "MnPS3", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822", "莫尔超晶格"]
 source_raw: "2025-2501.16741-quantum-geometric-origin-of-strain-tunable-giant-second-harm.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:24Z"
 merged_from: ["wiki/papers/2501.16741.md"]
-
-
 ---
 
 # Quantum Geometric Origin of Strain-Tunable Giant Second-Harmonic Generation in Bi₂O₂X (X=S, Se, Te) — 深度研究笔记
@@ -144,6 +140,25 @@ merged_from: ["wiki/papers/2501.16741.md"]
 ## 潜在研究方向（Future Directions）
 **论文自身的局限**：（a）**实验验证空白**：所有结果为理论预言，亟需合成应变 Bi₂O₂X（特别是 Bi₂O₂Te 极化金属相）并实测 SHG 与偏振依赖；（b）**极化金属 SHG 的特殊性**：金属性屏蔽对 SHG 提取的影响尚未深入讨论，需考虑表面贡献与趋肤深度；（c）**动力学与温度效应**：声子、有限温度、应变弛豫对 εc 的修正未涵盖，理论与实验可能偏差；（d）**可逆性与外场调控**：应变工程实现（衬底应力、压电）未涉及。**对课题 (general-new-idea-20260822) 的启发**：（i）**三项分解可推广到 HHG**：固体 HHG 中 interband 极化与 Berry curvature 横向电流亦可用类似 quantum geometric decomposition 剖析；（ii）**Σ 点 k 空间局域增强**对 moiré 体系同样关键——moiré 折叠将 BZ 边缘能带折叠到 Γ 点附近，显著改变几何权重分布；（iii）**应变/外场切换对称性**可作为 altermagnet (MnTe) 中偶次谐波的超快开关——通过动态调控 Berry curvature 与 spin splitting 几何量来调制 HHG 信号。建议在后续 MnTe HHG 讨论中引用此工作作为"量子几何→非线性响应"范式参考。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：应变可调巨 SHG 的量子几何起源（Bi₂O₂S/Se/Te 三联层：SHG 三分量几何分解 + k 分辨定位）
+
+**原理**：Bi₂O₂X（X=S/Se/Te）三联层体系：VASP（PBE，600 eV，13×13×4）+ MBJ 势（C_MBJ=1.07）修带隙；Wannier90 紧束缚模型，SHG 在 90×90×30 k 网格积分（δ 展宽 η=0.06 eV）；几何分解 χ=χ^shift+χ^triple+χ^inject（shift 含 shift vector 与 quantum metric、triple 为三能带 Berry 连接相位积、inject 与群速度差相关）；改版 Wannier90 做 k 分辨 SHG 定位贡献（kz=0 平面 200×200 网格）；沿 a 轴 0–6% 单轴应变扫描 SHG 的量子几何起源与调控。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 晶格常数 | Bi₂O₂S（Pnnm）：3.840/3.874/11.920 Å；Bi₂O₂Se（I4/mmm）：3.880/3.880/12.160 Å；Bi₂O₂Te：3.980/3.980/12.700 Å | §材料体系 |
+| SHG 网格 | 3D 90×90×30（η=0.06 eV）；kz=0 平面 200×200；MBJ C_MBJ=1.07 | §Wannier/分解 |
+| 应变 | 沿 a 轴 0–6% 单轴 | §应变施加 |
+
+**适用边界**：页面提取限方法节（SHG 幅值与应变响应结果在正文）；MBJ 势为半经验修带隙方案；单粒子 SHG 公式（激子修正缺失）。
+**代表作**：本文（arXiv:2501.16741）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -151,4 +166,5 @@ merged_from: ["wiki/papers/2501.16741.md"]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[general-new-idea-20260822]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

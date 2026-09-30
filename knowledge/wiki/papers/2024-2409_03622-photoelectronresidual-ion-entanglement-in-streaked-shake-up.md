@@ -105,3 +105,22 @@ digest_level: "fulltext"
 
 - [[2409.03622]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：条纹化 shake-up 光电子-残余离子纠缠的全维 TDSE 分解（EWS+CLC+DLC 时延分解 + Stark 态投影）
+
+**原理**：全维度两电子 TDSE（广义球谐展开 {l₁,l₂,L}，M=0 守恒；FE-DVR 自适应网格；长度规范 split-operator Crank-Nicolson / 速度规范 Lanczos 双规范互验，收敛性借两规范分波需求差异评估）；时延分解 t_s=t_EWS+t_CLC+t_DLC：EWS 取束缚-连续偶极相位导数或波包直接拟合、CLC 由氢出射库仑波（Sommerfeld η=−Z/k）的 streaking 与 EWS 之差（量子/经典一致至 ~1 as）、DLC=残余离子 Stark 态偶极矩与 IR 耦合 t_DLC≈d_z⁽ⁿ⁾/(k cos θ)；散射态幺正变换为 Stark 态，XUV 中心后 t⋆=5.5 fs 投影得 He⁺ Stark 叠加系数 c_{n,α,m}(k) 与离子偶极矩——量化 shake-up 通道的光电子-离子纠缠。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 脉冲设置 | IR streaking FWHM 3 fs、4×10¹¹ W/cm²；XUV 90 eV（另算 100/110/120 eV）、FWHM 200 as、10¹² W/cm² | §参数设置 |
+| 延迟采样 | 40 个等间距 XUV-IR 延迟覆盖 2 个 IR 周期；IR 强度 10⁸–10¹² W/cm² 内 SSD 不依赖强度 | §参数设置 |
+| 通道计数 | 末态数 2n(n−1)+1（n=2 shake-up 5 通道，n=3 13 通道） | §通道计数 |
+| 投影时刻 | t⋆=5.5 fs；t_DLC 近似条件 γ<1.6° 可忽略、小于 IR 周期 5% | §Stark 态处理 |
+
+**适用边界**：M=0 磁量子数守恒限制（圆偏/非共线扩展缺失）；DLC 近似条件在小角度/慢 IR 外失效；FE-DVR 网格与分波数收敛成本高。
+**代表作**：本文（arXiv:2409.03622）；参数基线 Ref. [2]
+*方法卡回补 2026-09-27*

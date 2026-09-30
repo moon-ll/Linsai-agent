@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2508_15631-high-harmonic-spectroscopy-from-lower-order-to-higher-order"
 type: "papers"
 created: "2026-08-29T08:05:11Z"
-updated: "2026-09-26T04:58:58Z"
+updated: "2026-09-28T04:58:59Z"
 tags: []
-related: ["2508.15631", "High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators", "arpes", "general-ssh-weyl-20260920", "pump-probe", "交变磁体", "固体高次谐波", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.15631", "High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators", "arpes", "general-ssh-weyl-20260920", "pump-probe", "交变磁体", "固体高次谐波", "强场超快", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.15631-high-harmonic-spectroscopy-from-lower-order-to-higher-order.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:53Z"
 merged_from: ["wiki/papers/2508.15631.md"]
-
-
 ---
 
 • # High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators
@@ -303,21 +299,6 @@ Gap:此前关于 HHG 是否能普适地编码拓扑信息存在激烈争论—�
 - 4. 【TMD 平台迁移】将通道分解 HHS 应用于 1T'-WS2、WTe2 等 2D 拓扑 TMD(论文 Fig.1 已提及 1T'-WS2),结合林赛实验室的 TMD 制备能力,验证能谷/边缘拓扑的 HHG 编码。
 - 5. 【退相干与有限尺寸效应】引入退相干(参考 Yu, PRA 112, 033112, 2025)和有限尺寸效应,研究角态增强在真实 Kagome 材料(多畴、缺陷)中的鲁棒性,为 Nb3TeCl7 等实验铺路。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2508.15631]]
-- [[High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators]]
-- [[arpes]]
-- [[general-ssh-weyl-20260920]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -349,3 +330,21 @@ Gap:此前关于 HHG 是否能普适地编码拓扑信息存在激烈争论—�
 **适用边界**：有效性具材料依赖性：角态 HHG 对 SSH 模型参数极敏感、大能隙构型下角态信号无法分辨；Kane–Mele 型 Z₂ 拓扑中螺旋度与圆二色均可忽略，须改用椭圆依赖/AED 观测量；当前限于 2D LOTI/HOTI，未含退相干、有限尺寸与关联/磁性效应。
 **代表作**：Lorenzo, Batista, Jangjan, Kim, Menotti, Liu, Gao, Ghimire, Granados, Chacón, 2025 (arXiv:2508.15631)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2508.15631]]
+- [[High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators]]
+- [[arpes]]
+- [[general-ssh-weyl-20260920]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

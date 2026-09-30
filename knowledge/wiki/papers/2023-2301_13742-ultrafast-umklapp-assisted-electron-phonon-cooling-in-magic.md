@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2301_13742-ultrafast-umklapp-assisted-electron-phonon-cooling-in-magic"
 type: "papers"
 created: "2026-08-29T11:31:13Z"
-updated: "2026-09-26T04:58:03Z"
+updated: "2026-09-28T04:58:12Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2023-2301.13742-ultrafast-umklapp-assisted-electron-phonon-cooling-in-magic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Ultrafast Umklapp-assisted electron-phonon cooling in magic-angle twisted bilayer graphene
@@ -103,11 +99,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -128,3 +119,10 @@ digest_level: "fulltext"
 **适用边界**：仅两个器件（1.24°/1.08°）——魔角附近精细 θ 扫描与可控无序实验缺失（Umklapp vs 无序辅助贡献未分离）；热电子近似（强场 HHG/阿秒电离的非热相干分布需推广 Boltzmann 冷却公式）；'结区扭转角无序最小'需独立表征（应力改变能带与声子谱）；低能莫尔声子（约 0.24 THz）未直接时域探测（THz 时域光谱为建议）；与超导/奇异金属关联为猜想；中红外单光子探测应用需量化暗计数/吸收截面/量子效率。
 **代表作**：arXiv:2301.13742（MIT/Manchester 类团队）；关联强场莫尔方向（填充因子门控热载流子寿命→非线性响应调制旋钮）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

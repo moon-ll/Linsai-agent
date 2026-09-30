@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2505_04837-photoionization-time-delays-probe-electron-correlations"
 type: "papers"
 created: "2026-09-26T11:45:32Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:47Z"
+tags: []
+related: ["2505.04837", "RABBITT", "阿秒延迟测量"]
 source_raw: "2025-2505.04837-photoionization-time-delays-probe-electron-correlations.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Photoionization time delays probe electron correlations（光致电离时间延迟探测电子关联）
@@ -72,8 +71,30 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：RABBIT 光电子时间延迟探针电离通道关联（Ar 3s/3p，实验 + RPAE-SU 理论）
+
+**原理**：XUV 奇次谐波 + 弱 IR 两光子电离氩，侧带 SB2q 由两条量子路径干涉，测振荡相位 Δφ 得群延迟 τ_XUV + τ_3ℓ；τ_XUV 对 3s/3p 相同，相减提取 3s−3p 通道时间延迟；理论用 RPAE（含 3s/3p 通道耦合 + 基态关联）并扩展为 RPAE-SU（额外纳入 3s 通道与 shake-up 通道耦合），配双偶极干涉解析模型与出射波函数局部分析（局域波矢、通量、Wigner 时频变换）定位关联修正来源：τ_3ℓ = τ^W_3ℓ + τ^cc_3ℓ。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 低能段 | SB22–SB26（30–45 eV），氩中 HHG；谐波梳最大能量 <45.1 eV 压制 shake-up 卫星谱重叠 | §实验 |
+| 高能段 | 45–70 eV 改用氖中 HHG 产生谐波覆盖全区间 | §实验 |
+| IR 探测强度 | 1.8–4.6×10¹¹ W/cm² 扫描无延迟变化（数据取 ~3.5×10¹¹ W/cm²），排除多光子与激光辅助俄歇效应 | Fig.1e-g |
+| 解析模型 | z±(ω)=z₀(ω)[1−κe^(±iΔφ)·atan((ω−ε_z)/Δε_z)]；Wigner 变换时频分析 Z(t,ω)；谱滤波 g=exp[−τ²(ω−ω₀)²/(8ln2)] | §模型 |
+
+**适用边界**：延迟差 τ_3s−τ_3p 的提取前提是 τ_XUV 严格抵消；RABBIT 延迟含连续谱-连续谱修正 τ^cc，仅 3s 阈附近显著；shake-up 卫星过程须靠谐波梳带宽设计压制（>45.1 eV 失效，需换氖源）；理论侧 RPAE-SU 的通道截断仍有限。
+**代表作**：本文（arXiv:2505.04837）；方法学脉络为 Ar RABBITT 通道分辨延迟系列工作
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2505.04837]]
+- [[RABBITT]]
+- [[阿秒延迟测量]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2412_1252-light-matter-interactions-in-layered-materials-and-heterostr"
 type: "papers"
 created: "2026-08-29T08:53:17Z"
-updated: "2026-09-26T04:58:26Z"
+updated: "2026-09-28T04:58:34Z"
 tags: []
-related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2302.04127", "2412.1252", "arpes", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2302.04127", "2412.1252", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2412.1252-light-matter-interactions-in-layered-materials-and-heterostr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:22Z"
 merged_from: ["wiki/papers/2412.1252.md"]
-
-
 ---
 
 • # Light-matter interactions in layered materials and heterostructures: from moiré physics and magneto-optical effects to ultrafast dynamics and hybrid meta-photonics
@@ -99,6 +95,24 @@ merged_from: ["wiki/papers/2412.1252.md"]
 
 **如需我基于该课题（general-moire-strong-field-probe）的已有知识整理结构化笔记**，我可以综合我已知的该领域核心文献（如 arXiv:2302.04127 "High-Harmonic Generation with a twist" 等）进行整理，请告知是否需要。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：层状材料与异质结光-物质相互作用的方法学展望（莫尔平带 DFT + 超快谱学 + 微腔表征工具箱）
+
+**原理**：展望归纳多工具链条：① DFT 预测 TMD 莫尔异质结 56.5°/3.5° 扭角处 5/23 meV 平带及波函数局域化与应变分布；② STM/STS 验证莫尔超晶格、三维屈曲重构与 K 点窄平带；③ TR-ARPES（1.67 eV 共振激发 WSe₂ A 激子）追踪层间激子电子-空穴动量分布与形成动力学；④ TR-MOKE 与偏振分辨差分反射（TRDR）研究自旋/能谷/轨道极化产生与弛豫；⑤ pump-push-probe 光谱在 WS₂/Au 界面分离热电子注入与半导体直接激发；⑥ 微腔/纳米光子结构（DBR 开腔、光子晶体、纳米梁、等离激元纳米盘/立方腔、介电超表面）经反射/透射谱观测模式反交叉、Purcell 增强与激光阈值。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 平带预测 | 56.5° 扭角带宽 5 meV；3.5° 扭角带宽 23 meV（TMD 莫尔异质结 DFT） | §第一性原理计算 |
+| TR-ARPES 泵浦 | 1.67 eV（WSe₂ A 激子共振） | §TR-ARPES |
+
+**适用边界**：展望性综述（方法引述自文献，非统一实验）；各工具适用体系与参数范围依赖具体实现。
+**代表作**：本文（arXiv:2412.1252）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -108,4 +122,5 @@ merged_from: ["wiki/papers/2412.1252.md"]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

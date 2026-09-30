@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2510_18009-terahertz-switch-using-an-array-of-subwavelength-m"
 type: "papers"
 created: "2026-08-29T17:57:11Z"
-updated: "2026-09-26T04:59:31Z"
+updated: "2026-09-28T04:59:26Z"
 tags: []
-related: ["强场超快"]
+related: ["光波电子学", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2510.18009-terahertz-switch-using-an-array-of-subwavelength-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Terahertz Switch Using an Array of Subwavelength Metallic Holes-coupled-disks
@@ -61,5 +57,23 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[光波电子学]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亚波长金属孔-盘阵列 THz 开关（FEM 全波模拟 + 时域 CMT + LC 等效电路）
+
+**原理**：FEM 全波模拟无限周期阵列（周期边界）：上层金属膜周期圆孔（感性网格）/下层金属盘（容性网格），Rd=47.5 µm/Rh=45 µm/H₁=H₂=2 µm/P=100 µm，PEC，聚苯乙烯泡沫基底（n=1.017–1.022）；CMT 时域耦合模理论+LC 等效电路（f₀=1/(2π√LC)）验证反射谱 R(ω)——THz 开关。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构 | Rd=47.5 µm；Rh=45 µm；H₁=H₂=2 µm；P=100 µm；Rd/Rh=18/19；PEC；泡沫基底 n=1.017–1.022 | §研究方法 |
+
+**适用边界**：页面提取限方法框架（开关对比度结果在正文）；PEC 近似（真实金属损耗未计）。
+**代表作**：本文（arXiv:2510.18009）
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_16867-tunneling-magnetoresistance-in-a-junction-made-of-x-wave-mag"
 type: "papers"
 created: "2026-09-26T22:30:15Z"
-updated: "2026-09-27T04:58:26Z"
+updated: "2026-09-28T04:59:04Z"
 tags: []
-related: ["强场超快"]
+related: ["交变磁体", "强场超快"]
 source_raw: "2025-2509.16867-tunneling-magnetoresistance-in-a-junction-made-of-x-wave-mag.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # X 波磁体（X=p,d,f,g,i）结中的隧道磁电阻：普适解析标度律
@@ -117,8 +113,26 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：X 波交变磁体隧道结的 TMR 解析理论（层间格林函数谱交叠 + 费米面交叠判据）
+
+**原理**：X 波磁体/绝缘体/X 波磁体三明治结：差分电导 G=dI/dV 由层间格林函数谱交叠决定，TMR=(G_P−G_AP)/G_AP 解析求出（紧束缚数值对照）；两能带连续哈密顿量 H=ℏ²k²/2m−µ+Jf_X(k)σ_z（节点数 N_X=1,2,3,4,6 对应 p/d/f/g/i 波）；格林函数 G_s=1/(ℏω−ε_s+iΓ)，费米面交叠判据 O_P/O_AP（式 34/35）直接决定 TMR——交叠越大 TMR 越大；方格点阵用于 p/d/g 波、三角点阵用于 f/i 波。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 节点数 | N_X = 1, 2, 3, 4, 6（X = p, d, f, g, i 波） | §模型与公式卡 |
+
+**适用边界**：页面提取限模型与公式（TMR 数值结果在正文）；隧穿系数动量守恒 δ 近似（双层体系）；Γ→0 极限。
+**代表作**：本文（arXiv:2509.16867）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

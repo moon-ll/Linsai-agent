@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_20022-mutually-phase-stable-tunable-attosecond-soft-x-ra"
 type: "papers"
 created: "2026-08-29T12:32:09Z"
-updated: "2026-09-26T05:00:32Z"
+updated: "2026-09-28T05:00:17Z"
 tags: []
-related: ["Corkum", "FROG", "Krausz", "RABBITT", "强场超快"]
+related: ["Corkum", "FROG", "Krausz", "RABBITT", "强场超快", "自由电子激光", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.20022-mutually-phase-stable-tunable-attosecond-soft-x-ra.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Mutually phase-stable tunable attosecond soft X-ray pulse pairs from a free-electron laser
@@ -125,4 +121,28 @@ digest_level: "fulltext"
 - [[Krausz]]
 - [[RABBITT]]
 - [[强场超快]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：级联微聚束 FEL 锁相阿秒双脉冲产生与角条纹-协方差时延标定
+
+**原理**：用光致电离激光时间整形在 LCLS-II 电子束中激发微聚束不稳定，形成 ~10 kA 亚飞秒电流尖峰依次种子两级级联 undulator，产生互相位锁定的软 X 射线阿秒脉冲对；第一级后插入高度失谐延迟段（改 gap 调节电子束延迟 120 as–2 fs），磁相位移动器细调两脉冲相对相位；时域用角条纹法（~400 eV X 射线电离 Kr 3d，圆偏红外场把电离时刻映射为横向动量）+ 协方差/偏协方差方法从非对角负相关线偏移读取脉冲间延迟。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动与电子束 | LCLS-II 超导直线加速器，3.5 GeV、8 kHz；微聚束电流尖峰 ~10 kA | 研究方法 |
+| undulator 配置 | 第一级 8 段（每段 3.4 m、87 周期、周期 3.9 cm）+ 高度失谐延迟段 + 第二级 3 段；相位移动器设 0/π/2/π/3π/2/2π | 研究方法 |
+| 第一脉冲特性 | 带宽 3–4 eV FWHM，脉冲能量 ~15 µJ，估计脉宽 500 as FWHM | 主要发现与核心结论 |
+| 双脉冲与延迟 | 能量分离 ~6 eV，总能量接近 30 µJ；延迟扫描 0–1 fs、步长 250 as；无显式延迟段名义延迟 2.8 fs（线性拟合斜率 1、截距 2.80±0.03 fs） | 主要发现与核心结论 |
+| 相位稳定性 | RMS 相位涨落 1.31±0.04 rad（未筛选）→ 0.81±0.03 rad（双高斯拟合 r²>0.99 筛选） | 主要发现与核心结论 |
+| 诊断与模拟 | Kr 3d5/2 与 3d3/2 结合能 93.8/95.0 eV（光电子动能 ~306.2/305 eV），圆偏红外 2.04 µm，16 通道 ToF 阵列；start-to-end 模拟 ASTRA→elegant→GENESIS 1.3 v4（50 个随机种子、谱分辨率 0.35 eV） | 研究方法 |
+
+**适用边界**：适用于能量分离 few–10 eV、延迟 sub-fs–few fs 的相干控制参数区（与分子 C/O/N 芯-价共振匹配）；1 fs 附加延迟使总能量从 >30 µJ 降至 ~20 µJ；shot noise 导致的相位涨落需靠 shot 筛选压制。
+**代表作**：LCLS-II 级联微聚束软 X 射线锁相双脉冲（本文）；角条纹+协方差方法可迁移至 HHG 双脉冲/泵浦-探测延迟标定。
+*方法卡回补 2026-09-28*

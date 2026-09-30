@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2604_19242-tailoring-attosecond-charge-migration-in-native-molecular-io"
 type: "papers"
 created: "2026-09-27T03:32:23Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T18:53:53Z"
+tags: []
+related: ["2604.19242"]
 source_raw: "2026-2604.19242-tailoring-attosecond-charge-migration-in-native-molecular-io.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 天然分子离子中阿秒电荷迁移的裁剪与调控
@@ -130,8 +129,19 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：关联电子体系中阿秒电荷迁移的裁剪（Koopmans 定理保证关联归因的含时波包传播，摘要级）
+
+**原理**：离子基态平衡几何下构建关联电子哈密顿量，电离后纯 1h 构型为初态做含时波包传播；Koopmans 定理保证 1h 构型在零关联极限下是定态——任何观测到的动力学严格归因于电子关联（框架核心设计）——裁剪阿秒电荷迁移。
+
+**适用边界**：页面为摘要级题录（137 行，方法框架被截断）；不虚构参数，待精读后升级。
+**代表作**：本文（arXiv:2604.19242）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2604.19242]]
 <!-- /linsai-wikilinks -->

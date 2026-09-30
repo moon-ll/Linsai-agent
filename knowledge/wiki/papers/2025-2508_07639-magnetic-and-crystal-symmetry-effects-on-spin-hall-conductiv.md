@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_07639-magnetic-and-crystal-symmetry-effects-on-spin-hall-conductiv"
 type: "papers"
 created: "2026-09-25T19:17:57Z"
-updated: "2026-09-26T04:58:57Z"
+updated: "2026-09-28T04:58:59Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2508.07639-magnetic-and-crystal-symmetry-effects-on-spin-hall-conductiv.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交变磁体中磁与晶体对称性对自旋霍尔电导率的影响
@@ -108,9 +104,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋霍尔电导的磁/晶体对称性效应计算（QE+WannierBerri：Fermi 面/海奇偶分解）
+
+**原理**：QE（PAW/PBE，60 Ry）+ SOC 自洽 + Hubbard U（Ru 4d 2 eV、Mn 3d 4 eV），最大局域化 Wannier 构造 TB，WannierBerri 在 100×100×100 稠密 k 网格插值算 SHC（展宽 Γ≈50 meV）；Kubo 公式 SHC 显式分解为 Fermi surface 项（时间反演奇，磁化方向敏感、磁化反转奇对称）与 Fermi sea 项（时间反演偶，晶体对称性决定）——分析磁对称与晶体对称对 SHC 的不同效应（RuO₂/CrSb/MnTe 三体系 k 网格 16³/15×15×9/15×15×7）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | QE PAW/PBE；60 Ry；U(Ru-4d)=2 eV、U(Mn-3d)=4 eV；k 网格 RuO₂ 16³/CrSb 15×15×9/MnTe 15×15×7 | §计算框架 |
+| SHC 插值 | WannierBerri 100×100×100；Γ≈50 meV | §计算框架 |
+
+**适用边界**：Kubo 线性响应 + 恒定展宽；页面提取限方法节（SHC 数值在结果）；Wannier 窗口选择影响定量。
+**代表作**：本文（arXiv:2508.07639）；工具链：Quantum Espresso + Wannier90 + WannierBerri
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

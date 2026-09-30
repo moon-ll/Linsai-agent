@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_30038-coherent-control-of-quantum-and-classical-correlat"
 type: "papers"
 created: "2026-08-29T15:14:47Z"
-updated: "2026-09-26T05:00:09Z"
+updated: "2026-09-28T04:59:58Z"
 tags: []
-related: ["Coherent Control of Quantum and Classical Correlations in Photoionization", "强场超快", "量子几何反演"]
+related: ["Coherent Control of Quantum and Classical Correlations in Photoionization", "强场超快", "莫尔超晶格", "量子几何反演", "量子度规"]
 source_raw: "2026-2606.30038-coherent-control-of-quantum-and-classical-correlat.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Coherent Control of Quantum and Classical Correlations in Photoionization
@@ -108,5 +104,27 @@ digest_level: "fulltext"
 
 - [[Coherent Control of Quantum and Classical Correlations in Photoionization]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光致电离电子-离子纠缠的相位锁定多脉冲相干控制（面积定理 + Dyson 展开 + 振幅纠缠度量）
+
+**原理**：氦原子模型：基态单光子电离到 |1s,ε⟩ 随后经共振强耦合 |1s⟩↔|2p⟩ 产生离子-电子纠缠；N 脉冲相位锁定序列（ϕ_I = ω₀t_I，同相/反相）作控制旋钮，面积定理算两能级离子振幅、Dyson 展开解复合电子-离子波函数；约化密度矩阵对电离事件条件化归一，纠缠用 von Neumann 熵度量；提出'振幅纠缠'S_η——把相对相位 ϕ(ε) 取常数后计算约化密度矩阵熵，给出与优选基矢（离子本征态 × 光电子动能）中布居一致的最小量子纠缠下界，与符合探测可直接读取的经典互信息 C_Pref 对接。核心规律：与前一脉冲反相的脉冲通常不增加纠缠（除非面积更大），相位不连续次数决定纠缠程度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系参数 | 氦能级 ε₁s₂ = 0 eV、ε₁s = 25.0 eV、ε₂p = 65.8 eV；跃迁矩阵元 z₁s,₁s₂ = 0.502、z₂p,₁s = 0.373；中心频率 ω₀ = 40.8 eV；原子单位制 | 研究方法 |
+| 脉冲配置 | 高斯包络峰值强度 1.25×10¹³ W/cm²；最大 Rabi 频率 Ω₀ = 0.19 eV；长脉冲情形每脉冲面积 5π、长度 τ_I ≈ 44 fs、间隔 Δt ≈ 72.5 fs；序列：两个 π 脉冲（++/+−）与三个 2π/3 脉冲（+++/+−+/++−/+−−），总绝对面积 2π | 研究方法 |
+| 纠缠控制结果 | ++（π 对）产生完全纠缠 S_vN ≈ 1；+− 停留在 S_vN ≈ 1/2（第二脉冲不诱导额外纠缠）；+++ 完全纠缠、+−+ 保持第一脉冲后水平；最低纠缠在 ϕ_ii=π、ϕ_iii=0（两次相位不连续） | 主要发现与核心结论 |
+| 振幅/相位纠缠分解 | 单 π 脉冲：平滑相位变化（纯相位纠缠）；单 2π 脉冲：α 通道双峰 + β 单峰、两侧相位差 π（相位+振幅纠缠共存）；反相对（+−）：ϕ(ε)≈π/2 近均匀（相位纠缠消失）+ 通道振幅错位产生振幅纠缠（S_η > 50%，光电子'回避行为'）；长脉冲以相位纠缠为主、短脉冲同时产生两类 | 主要发现与核心结论 |
+| 退相干 | 空间分离（非重叠波包）使密度矩阵非对角元衰减但 S_vN 不变；时间退相干（脉冲间相位抖动）使振幅纠缠仅能在阿秒尺度相位锁定的通道分辨光电子谱中显现 | 主要发现与核心结论 |
+
+**适用边界**：氦两能级离子模型（多电子/分子/固态与莫尔体系的推广未做）；环境退相干建模为近似（非重叠波包 + 相位求迹）；纯理论（实验验证需 FERMI 类 seeded FEL 或桌面 HHG 阿秒脉冲串 + 离子-电子符合测量，未给出方案细节）；纠缠度量限于二体纯态/条件化混合态框架；量子态层析与 Bell 检验未实施。
+**代表作**：arXiv 2606.30038（光致电离量子与经典关联的相干控制）。核心资产：振幅纠缠 S_η 是'抽象 Schmidt 纠缠 → 符合探测可读取布居关联'的桥梁；HHG 阿秒脉冲序列天然相位可调，是雕刻电子-离子纠缠的理想工具。
+*方法卡回补 2026-09-28*

@@ -1,20 +1,16 @@
 ---
-
 title: "量子高次谐波的产生：相干光与明亮压缩真空联合驱动下的宏观传播效应"
 type: "papers"
 created: "2026-08-31T04:50:30Z"
-updated: "2026-09-26T05:00:10Z"
+updated: "2026-09-28T18:53:55Z"
 tags: ["量子HHG", "压缩真空光", "阿秒科学", "宏观传播", "相位匹配"]
-related: ["BSV驱动HHG", "action phase微扰", "强场超快", "强场超快光学", "相位匹配", "阿秒量子光谱学"]
+related: ["2607.20941", "BSV驱动HHG", "action phase微扰", "强场超快", "强场超快光学", "相位匹配", "阿秒量子光谱学"]
 source_raw: "2026-260720941-generation-of-bright-quantum-high-order-harmo.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 量子高次谐波的产生：相干光与明亮压缩真空联合驱动下的宏观传播效应
@@ -61,9 +57,21 @@ review_status: "pending"
 - 原始材料：2026-260720941-generation-of-bright-quantum-high-order-harmo.md
 - 蒸馏时间：2026-08-31T04:50:30Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：相干光 + BSV 联合驱动量子 HHG 的宏观传播模拟（action phase 微扰调制相位失配，薄卡）
+
+**原理**：强相干脉冲 + 弱明亮压缩真空（BSV）联合驱动原子气体：吸收或发射 BSV 光子的谐波（边带）被单独分类追踪其压强依赖——其强度随气体压强的演化与纯相干驱动谐波系统性偏离（量子驱动组分的相位匹配行为偏离经典图像）；机制上弱 BSV 对谐波 action phase 产生微扰，该微扰进而调制亚周期阿秒脉冲串的相位失配，使脉冲串的量子统计特征随压强变化——为宏观尺度获得'明亮'量子谐波、建立阿秒量子光谱学提供物理基础。
+
+**适用边界**：摘要级来源薄卡（73 行、digest_level=abstract），激光/BSV 参数与压强数值页面未给出，本卡不虚构；BSV 频谱-时间模式依赖未定；强 BSV（与相干场可比）下 action phase 线性微扰处理失效；单电子原子模型（多电子关联/多光子 BSV 交换未及）；模拟到实验的气室工程桥接未解。
+**代表作**：Wang et al. (2026)（arXiv 2607.20941，蒸馏 2026-08-31）。接口价值：'压强扫描 × 量子驱动强度'二维参数空间——量子 HHG 与宏观相位匹配两模块的对接工作，与腔增强 HHG 真空涨落调制再碰撞图像同构。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.20941]]
 - [[BSV驱动HHG]]
 - [[action phase微扰]]
 - [[强场超快]]

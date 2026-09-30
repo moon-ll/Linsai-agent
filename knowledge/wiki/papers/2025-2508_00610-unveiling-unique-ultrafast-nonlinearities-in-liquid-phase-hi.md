@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_00610-unveiling-unique-ultrafast-nonlinearities-in-liquid-phase-hi"
 type: "papers"
 created: "2026-09-26T23:28:14Z"
-updated: "2026-09-27T04:58:23Z"
+updated: "2026-09-28T04:58:57Z"
 tags: []
-related: ["Corkum", "MnPS3", "general-berry-mnps3-rashba-20260816", "三步模型", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["Corkum", "MnPS3", "general-berry-mnps3-rashba-20260816", "三步模型", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2025-2508.00610-unveiling-unique-ultrafast-nonlinearities-in-liquid-phase-hi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 液相高次谐波产生中的独特超快非线性：光谱红移与展宽的物理起源
@@ -113,6 +109,24 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：液相 HHG 独特超快非线性的实验揭示（微流控液膜 + 液/气对比，Ti:Sa 驱动）
+
+**原理**：飞秒激光聚焦微流控芯片产生的液体平面膜产生 HHG：对比液体（水、乙醇）与气体（氩）的谐波谱强度演化，分离液相本征非线性谱学响应；Ti:Sa（50 fs/800 nm/1 kHz），HWP+偏振器控强度，f=40 cm 聚焦（焦点位于液膜顶下 3 mm），双液氮冷阱作用室 <1×10⁻³ mbar。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | Ti:Sa 50 fs/800 nm/1 kHz（Legend Elite-Duo） | §方法卡 A |
+| 聚焦 | f=40 cm 平凸透镜；焦点液膜顶下 3 mm；真空 <1×10⁻³ mbar | §方法卡 A |
+
+**适用边界**：页面提取限装置方法卡（液相非线性标度/机制结果在后续）；液膜厚度与表面质量为系统误差源。
+**代表作**：本文（arXiv:2508.00610）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -122,5 +136,7 @@ digest_level: "fulltext"
 - [[三步模型]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

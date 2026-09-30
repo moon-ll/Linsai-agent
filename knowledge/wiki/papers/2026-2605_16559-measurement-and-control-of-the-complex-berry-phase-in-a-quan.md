@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2605_16559-measurement-and-control-of-the-complex-berry-phase-in-a-quan"
 type: "papers"
 created: "2026-09-27T03:34:44Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:59:46Z"
+tags: []
+related: ["拓扑边缘态", "量子度规"]
 source_raw: "2026-2605.16559-measurement-and-control-of-the-complex-berry-phase-in-a-quan.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Measurement and Control of the Complex Berry Phase in a Quantum System —— 复 Berry 相位的实验测量与非幺正几何操控
@@ -124,5 +123,29 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑边缘态]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超导比特复 Berry 相位干涉学测量与几何非幺正门
+
+**原理**：在 transmon {|g⟩,|e⟩,|f⟩} 子空间经耗散工程实现有效非厄米两能级演化（对 |e⟩→|g⟩ 量子跳跃做后选择）。实部几何相位用四步干涉协议（双回路 + 本征态 SWAP 消动力学相位）从态层析读出 θ(r)=(1/4)arctan(y/x)；虚部用正反回路存活概率比值 P(C₊)/P(C₋)=e^{−4θ(im)} 提取；进一步构成由参数路径几何决定的非线性概率偏置'几何非幺正门' U_eff ∝ diag(e^{+i2θ}, e^{−i2θ})。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 差分衰减速率 | Γ ≡ (γ_e−γ_f)/2 = 0.426 μs⁻¹ | 研究方法·方法卡 1（Sec. 3A） |
+| 驱动失谐 | ∆/2π = 3 / 1.34 / 0.81 MHz（相位测量）；1.05 / 0.51 MHz（门演示） | 研究方法·方法卡 1/4（Fig. 2、Fig. 5b） |
+| 回路时长 | T = 3 μs（闭合与开放回路同总时长） | 研究方法·方法卡 2/3（Sec. 3B/3C） |
+| 绝热包络 | 余弦半 ramp 750 ns + 平台段 1500 ns，末端对称归零 | 研究方法·方法卡 3（Sec. 3C） |
+| 绝热因子 | |a±| < 0.3（近似绝热；|R₊⟩ 出发仅准绝热） | 研究方法·方法卡 3（Fig. 7） |
+| 非幺正门虚部幅值 | |θ(im)| = 0.17（J=2.17 rad/μs，∆/2π=0.51 MHz）与 0.08（J=4.78 rad/μs，∆/2π=1.05 MHz） | 研究方法·方法卡 4（Fig. 5） |
+| 门包络 | 单余弦脉冲，全周期 1.8 μs 与 2.7 μs | 研究方法·方法卡 4（Fig. 5c/d） |
+| 器件与读出 | MIT Lincoln Laboratory SQUILL 铸造厂；SWAP 转移单次读出 + 后选择 | 研究方法·方法卡 1 |
+
+**适用边界**：依赖后选择（无跳跃轨迹）；|f⟩→|e⟩ 残余弛豫是与理论偏差的主要来源；从最强阻尼本征态 |R₊⟩ 出发仅准绝热、噪声高；几何虚部严格从属于动力学耗散（|θ(im)|<|λ(im)|）；大 J/大 |∆| 处虚部被抑制、近 EP 处显著；虚部测量信噪比受主导动力学耗散压制。
+**代表作**：Chen et al., PRL 127, 140504 (2021)（同平台 NH 量子跳跃）；Erdamar et al., PRX Quantum 7, 010337 (2026)。可移植资产：① 四步干涉实部测量协议；② 存活概率比值法虚部测量；③ 几何滤波/非幺正门偏置律（式 12）。
+*方法卡回补 2026-09-28*

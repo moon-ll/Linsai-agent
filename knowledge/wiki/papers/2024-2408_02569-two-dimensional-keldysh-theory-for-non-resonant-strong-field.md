@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2408_02569-two-dimensional-keldysh-theory-for-non-resonant-strong-field"
 type: "papers"
 created: "2026-08-29T06:07:12Z"
-updated: "2026-09-26T04:58:16Z"
+updated: "2026-09-28T04:58:26Z"
 tags: []
-related: ["2408.02569", "general-quantum-geometry-inversion-20260726", "强场超快", "高次谐波产生"]
+related: ["2408.02569", "general-quantum-geometry-inversion-20260726", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2024-2408.02569-two-dimensional-keldysh-theory-for-non-resonant-strong-field.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:09Z"
 merged_from: ["wiki/papers/2408.02569.md"]
-
-
 ---
 
 • # Two-dimensional Keldysh theory for non-resonant strong-field ionization of monolayer 2D materials
@@ -140,5 +136,7 @@ merged_from: ["wiki/papers/2408.02569.md"]
 - [[2408.02569]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

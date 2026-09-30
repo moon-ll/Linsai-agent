@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2410_09677-optical-manifestations-of-quantum-geometry-in-electron-phono"
 type: "papers"
 created: "2026-09-27T02:06:31Z"
-updated: "2026-09-27T04:58:09Z"
+updated: "2026-09-28T04:58:30Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体", "电荷密度波", "莫尔超晶格"]
 source_raw: "2024-2410.09677-optical-manifestations-of-quantum-geometry-in-electron-phono.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Optical Manifestations of Quantum Geometry in Electron-Phonon Coupling：EPC 量子几何的光学显现
@@ -118,4 +114,6 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

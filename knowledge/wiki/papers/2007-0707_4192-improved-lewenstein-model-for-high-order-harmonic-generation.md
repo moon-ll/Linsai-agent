@@ -1,21 +1,17 @@
 ---
-
-
 title: "2007-0707_4192-improved-lewenstein-model-for-high-order-harmonic-generation"
 type: "papers"
 created: "2026-08-29T15:11:23Z"
-updated: "2026-09-26T04:57:52Z"
+updated: "2026-09-28T04:58:01Z"
 tags: []
-related: ["Corkum", "三步模型", "交变磁体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "三步模型", "交变磁体", "强关联体系", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2007-0707.4192-improved-lewenstein-model-for-high-order-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 基于散射波函数的 Lewenstein 模型改进：原子与分子高次谐波产生的定量计算
@@ -89,15 +85,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[三步模型]]
-- [[交变磁体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -117,3 +104,16 @@ digest_level: "fulltext"
 **适用边界**：未处理谐波相位（激光诱导相位与靶结构相位未分离，介质传播定量模拟需进一步分解）；单电子模型势+独立粒子近似（强关联体系未覆盖）；激光参数选基态存活 >95%（耗尽/非绝热/多次返回在高强度长脉冲下需重评）；分子取向/多轨道干涉未处理；与宏观传播方程结合才能过渡到实验预测。
 **代表作**：arXiv:0707.4192（Le/Morishita/Levenson/Itatani 系列）；Morishita et al. 2007（波包-截面分解先导）；Itatani et al. 2004（分子层析提案）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[三步模型]]
+- [[交变磁体]]
+- [[强关联体系]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

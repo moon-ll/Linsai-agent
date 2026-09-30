@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_19734-valley-and-spin-dependent-electronic-and-transport"
 type: "papers"
 created: "2026-08-29T12:53:59Z"
-updated: "2026-09-26T05:00:32Z"
+updated: "2026-09-28T05:00:17Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.19734-valley-and-spin-dependent-electronic-and-transport.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Valley- and Spin-Dependent Electronic and Transport Properties of Two-Dimensional Altermagnetic Titanium-Based Chalcogenide Halides
@@ -115,4 +111,23 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Ti₂I₂S 单层的 d 波交变磁性：能谷极化、压磁效应与非共线自旋流（DFT+U + 蒙特卡洛 T_N + VASPBERRY）
+
+**原理**：四方 P4/mmm Ti₂X₂Y（X=F/Cl/I，Y=O/S/Se/Te）单层家族高通量筛选：AM 为基态（Ti₂I₂S 中相对 FM/SAFM/ZAFM 能量优势 −2.11/−3.90/−0.67 eV/原胞）、蒙特卡洛 T_N ≈ 450 K（高于室温）；X/Y 谷价带边自旋劈裂 0.892 eV、完全自旋-能谷锁定（d 波特征由 {C₂∥C₄z⁺} 决定）；单轴应变破缺谷简并——4% 应变下能谷极化 P 达 280 meV（超过 V₂Se₂O 家族报道值）；面内电场驱动非共线自旋流 σ_L^S(θ) = −2σ₀cos2θ、σ_T^S(θ) = −2σ₀sin2θ（180° 周期、45° 相位差，θ=45° 纯横向自旋流）；VASPBERRY 贝里曲率 X/Y 谷反号热点 → 反常霍尔电导与 6.3 eV 处 2.0 mrad 磁光克尔共振。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP PBE+U（Ti 3d，U = 4.3 eV）；蒙特卡洛估计 T_N；Wannier90 + 玻尔兹曼输运（τ = 10 fs、300 K、300×300×1 k 网格）；VASPBERRY 贝里曲率；Kubo-Greenwood 磁光克尔 | 研究方法 |
+| 代表数值 | 晶格常数 4.139–5.498 Å；Ti₂I₂S 直接带隙 E_g = 1.515 eV（SOC 仅降 6.9 meV）；X/Y 谷价带自旋劈裂 0.892 eV；Ti 磁矩 ~2 µB；4% 单轴应变 P = 280 meV；空穴掺杂 0.015 holes/f.u. 出现有限 σxx；MAE 易轴 [001]（ΔE₀₀₁₋₁₀₀ = −71.880 µeV/原胞）；克尔转角 6.3 eV 处 ~2.0 mrad | 主要发现与核心结论 |
+
+**适用边界**：纯理论预测（合成/磁序表征/T_N 验证待实验）；4% 应变的均匀可逆施加与 0.015 holes/f.u. 精确门控的实验路径未探索；SOC 与拓扑相变未系统研究；静态 DFT（光激发后载流子/自旋/谷极化弛豫时间、瞬态反常霍尔/磁光信号未涉及）；衬底屏蔽/电荷转移/莫尔工程未考虑；常 τ 近似（电-声/杂质/自旋涨落散射影响未评）；U 值敏感性未测（HSE06/GW 可能改变定量结果）。
+**代表作**：arXiv:2608.19734。强场接口：直接带隙 1.515 eV 适合 800/400 nm 带边共振驱动——强场超快激光诱导谷极化布居 + HHG 自旋-能谷选择性发射 + 贝里曲率偶极对谐波相位调制；紫外区磁光响应（6.3 eV 2.0 mrad）可用阿秒脉冲序列探测瞬态自旋-轨道耦合演化。
+*方法卡回补 2026-09-28*

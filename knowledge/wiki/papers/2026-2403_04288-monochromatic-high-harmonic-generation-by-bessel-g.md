@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2403_04288-monochromatic-high-harmonic-generation-by-bessel-g"
 type: "papers"
 created: "2026-08-29T15:03:39Z"
-updated: "2026-09-26T04:59:24Z"
+updated: "2026-09-28T04:59:19Z"
 tags: []
-related: ["交变磁体", "相位匹配", "高次谐波产生"]
+related: ["交变磁体", "相位匹配", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2403.04288-monochromatic-high-harmonic-generation-by-bessel-g.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Monochromatic high-harmonic generation by Bessel-Gauss beam in periodically modulated media
@@ -115,5 +111,22 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Bessel-Gauss 光束 + 周期密度调制气体的单色 HHG（几何相位补偿 + 准直相位匹配）
+
+**原理**：单色 HHG 方案：Bessel-Gauss 光束轴上波数含几乎恒定的几何相位 k_geo=−(2πn₁/λ₁)ζ（ζ=1−cosθ≈θ²/2，聚焦区大且恒定），通过沿光轴周期性密度调制的气体目标（气段-真空段二值/正弦/高斯射流均验证）实现准直相位匹配——单一谐波级次的选择性产生。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 几何相位 | k_geo=−(2πn₁/λ₁)ζ；ζ≈θ²/2（半发散角） | §光源与介质 |
+
+**适用边界**：页面提取限方法开头（气体周期参数与单色性结果在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2403.04288）
+*方法卡回补 2026-09-28*

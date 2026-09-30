@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2601_20272-lattice-mismatch-moire-laser-with-strong-flatband-coupling"
 type: "papers"
 created: "2026-08-29T09:44:48Z"
-updated: "2026-08-29T10:53:41Z"
+updated: "2026-09-28T04:59:30Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["固体高次谐波", "固体高次谐波产生", "量子度规", "高次谐波产生"]
 source_raw: "2026-2601.20272-lattice-mismatch-moire-laser-with-strong-flatband-coupling.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Lattice-mismatch Moiré laser with strong flatband coupling
@@ -77,5 +73,23 @@ digest_level: "fulltext"
 
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：晶格失配莫尔激光器（COMSOL FEM + InGaAsP 悬空光子晶体平板 + EBL/ICP-RIE + 980 nm 泵浦 PL/傅里叶面测量）
+
+**原理**：比较转角 Moiré（δθ=3.48°/4.41°/6.01°）与晶格失配 Moiré（δa=30–120 nm）的平带强耦合激光：COMSOL FEM Floquet 周期边界算能带/散射边界算单胞；InGaAsP 多量子阱外延片（中心 ~1.5 µm）EBL+ICP-RIE+HCl:H₂O 选择性湿刻 InP 牺牲层→悬空光子晶体平板；980 nm/1 MHz/1% 占空比泵浦，×50/×100 物镜收集 PL，傅里叶面垂直狭缝空间滤波+k 范围 2.63/5.44 µm⁻¹/分辨率 ~0.4 nm。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构 | h=257 nm；d=212 nm（仿真）/216/255 nm（实验）；δa=30/40/60/102/120 nm；δθ=3.48°/4.41°/6.01° | §结构设计 |
+| 光学 | 980 nm/1 MHz/1% 占空比；光斑 ~29.2 µm；k 范围 2.63/5.44 µm⁻¹；分辨率 ~0.4 nm | §光学测量 |
+
+**适用边界**：页面提取限方法节（激光阈值/品质因子在结果）；InGaAsP 折射率 3.33 为仿真设定。
+**代表作**：本文（arXiv:2601.20272）
+*方法卡回补 2026-09-28*

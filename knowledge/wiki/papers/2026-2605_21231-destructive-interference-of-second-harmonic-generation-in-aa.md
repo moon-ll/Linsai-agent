@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_21231-destructive-interference-of-second-harmonic-generation-in-aa"
 type: "papers"
 created: "2026-09-26T15:09:32Z"
-updated: "2026-09-27T04:58:44Z"
+updated: "2026-09-28T04:59:47Z"
 tags: []
-related: ["2605.21231"]
+related: ["2605.21231", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.21231-destructive-interference-of-second-harmonic-generation-in-aa.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Destructive interference of second harmonic generation in AA stacked MoTe2/WSe2
@@ -99,4 +95,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2605.21231]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2603_27477-a-dual-sideband-attosecond-interferometry-setup"
 type: "papers"
 created: "2026-08-29T06:45:47Z"
-updated: "2026-09-26T04:59:44Z"
+updated: "2026-09-28T04:59:37Z"
 tags: []
-related: ["2603.27477", "COLTRIMS", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "交变磁体", "相位匹配"]
+related: ["2603.27477", "COLTRIMS", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "交变磁体", "相位匹配", "自由电子激光", "莫尔超晶格"]
 source_raw: "2026-2603.27477-a-dual-sideband-attosecond-interferometry-setup.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.5281/zenodo.19163732"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:25Z"
 merged_from: ["wiki/papers/2603.27477.md"]
-
-
-
 ---
 
 # 双边带阿秒干涉实验装置：CEP稳定的RABBITT技术
@@ -210,4 +204,23 @@ S^{(±)}_{q-1,q+1}(τ) = a_{q-1,q+1} ± b_{q-1,q+1} × cos[3ω_NIR(τ + τ_ph) +
 - [[general-attosecond-streaking-20260822]]
 - [[交变磁体]]
 - [[相位匹配]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双边带阿秒干涉术装置（HHG Ar XUV + He 靶 + NOPA 1200 nm 探针 + 多技术模块）
+
+**原理**：CEP 稳定 Ti:Sa（800 nm/30 fs/1 kHz/3 mJ）驱动 Ar HHG 产 XUV + He 靶光电子延迟测量 + NOPA 1200 nm 探针；技术模块：(1) NOPA 系统（第一级 0.7 mm BBO Type-II ~3 µJ）……装置侧完整可实施的双边带阿秒干涉术方案。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | Ti:Sa 800 nm/30 fs/1 kHz/3 mJ；Ar HHG | §材料与体系 |
+| 探针 | 1200 nm NIR（NOPA 两极非共线） | §关键技术模块 |
+
+**适用边界**：页面提取限装置开头（干涉模块细节在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2603.27477）
+*方法卡回补 2026-09-28*

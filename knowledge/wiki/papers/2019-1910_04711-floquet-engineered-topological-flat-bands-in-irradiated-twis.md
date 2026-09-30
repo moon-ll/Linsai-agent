@@ -1,21 +1,17 @@
 ---
-
-
 title: "2019-1910_04711-floquet-engineered-topological-flat-bands-in-irradiated-twis"
 type: "papers"
 created: "2026-08-29T11:08:19Z"
-updated: "2026-09-26T04:57:56Z"
+updated: "2026-09-28T04:58:06Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2019-1910.04711-floquet-engineered-topological-flat-bands-in-irradiated-twis.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Floquet-Engineered Topological Flat Bands in Irradiated Twisted Bilayer Graphene
@@ -85,11 +81,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -110,3 +101,10 @@ digest_level: "fulltext"
 **适用边界**：单粒子 Floquet（加热/退相干/电子-声子-电子散射未处理——决定分数陈绝缘体能否在稳态存活）；未做相互作用微观计算（分数陈绝缘体相图开放）；仅周期边界（手性边缘态/输运未给）；低频边带混合未探；u≲0.2 的精确调控（衬底/压力/hBN 封装）是实验瓶颈；陈数在带隙闭合处（较大 α）变平庸 C=0；实验表征协议（读出 meV 能隙与陈数）仅为建议未实现。
 **代表作**：arXiv:1910.04711；Bistritzer-MacDonald PNAS 2011 连续模型；魔角石墨烯超导（Cao et al. 2018）背景
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

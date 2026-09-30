@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2502_08120-higher-order-continuum-models-for-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-08-29T04:32:05Z"
-updated: "2026-09-26T04:58:35Z"
+updated: "2026-09-28T04:58:40Z"
 tags: []
-related: ["2502.08120", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2502.08120", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2502.08120-higher-order-continuum-models-for-twisted-bilayer-graphene.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:26Z"
 merged_from: ["wiki/papers/2502.08120.md"]
-
-
 ---
 
 • # Higher-order continuum models for twisted bilayer graphene
@@ -200,10 +196,30 @@ merged_from: ["wiki/papers/2502.08120.md"]
 
 **来源**: arXiv:2502.08120v2, Quinn, Kong, Luskin, Watson (2025)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：转角双层石墨烯高阶连续介质模型（渐近多尺度推导）
+
+**原理**：从 TBG 离散紧束缚模型出发，在小转角+弱层间耦合渐近极限（单一参数 0<ε<1 同时控制波包谱宽、层间跳跃/单层带宽比、转角）下做系统多尺度展开，导出超出 BM 一阶的有效哈密顿量 H_eff = H^(1) + ζ(ε)H^(NNN) + ξ(ε)H^(∇,NN) + εH^(2)：次近邻层间跳跃项、含动量导数的跃迁项与 Dirac 锥二阶修正；ζ、ξ 由层间跳跃函数的谱衰减性质决定。数学上给出两个精度定理（ε 无关四阶迭代 Schrödinger 方程组形式与单一 ε 依赖二阶 PDE 形式），误差界 O(ε^(2+η⁻)T)。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 渐近参数 | 0 < ε < 1（谱宽 / 跳跃比 / 转角三重控制） | 模型设定 |
+| 数值验证点 | magic angle θ = 1.05°，Slater-Koster 型层间跳跃函数 | 数值验证 |
+| 误差标度 | 一阶 vs 高阶模型相对近似误差 η_j 对 ε 的线性回归标度；误差界 O(ε^(2+η⁻)T) | Thm 3.1/3.2 |
+
+**适用边界**：仅在小转角、弱耦合渐近 regime 成立；层内跳跃需 2π/3 旋转对称且远处快速衰减，层间跳跃傅里叶变换在 |k|=|K| 处为 O(ε) 且角可分解；ζ(ε)、ξ(ε) 具体形式依赖跳跃谱衰减，不具普适数值。
+**代表作**：本文（arXiv:2502.08120）；基线为一阶 Bistritzer-MacDonald 连续介质模型
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2502.08120]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

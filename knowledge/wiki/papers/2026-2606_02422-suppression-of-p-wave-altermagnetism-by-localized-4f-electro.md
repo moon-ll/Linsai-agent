@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro"
 type: "papers"
 created: "2026-08-29T07:00:18Z"
-updated: "2026-09-26T05:00:02Z"
+updated: "2026-09-28T04:59:52Z"
 tags: []
-related: ["arpes", "dmft", "强场超快"]
+related: ["arpes", "dmft", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 高分辨 ARPES 揭示重费米子 CeNiAsO 中局域 4f 电子对 p 波交磁能带劈裂的压制
@@ -82,4 +78,25 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[dmft]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：高分辨 ARPES + 多构型 DFT+U 判定重费米子 CeNiAsO 中 p 波交磁劈裂的关联压制
+
+**原理**：三套互补 ARPES（同步辐射 75 eV 定体费米面、激光 6.994 eV 高分辨定劈裂上限、Ce 4d→4f 共振 105/120 eV 判 4f 局域性）+ 偏振依赖轨道指认，对照三种 DFT+U 电子结构构型（itinerant-4f / 4f-in-core / Dudarev U_eff 扫描）：itinerant-4f 预言 ~20 meV 大 p 波劈裂被实验否定——实验费米面由 Ni 3d 巡游带主导、4f 基本局域（芯态构型才复现费米面），局域极限（U_eff=6 eV）把可观测劈裂压到 ~5 meV（Δk~0.002 Å⁻¹，低于实验动量分辨 ~0.003 Å⁻¹）；变温 ARPES（9/6.2 K 与 15/1.6 K）确认无可分辨劈裂。机制：局域 4f 经弱残余 c-f 杂化把交换场向 Ni 3d 导带的传递被 Kondo 关联严重削弱。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品与相变 | 自熔剂法 CeNiAsO 单晶（Laue/XPS 确认）；本样品 T_N1 ≈ 8.7 K、T_N2 ≈ 6.1 K（磁化测量） | 研究方法 |
+| 激光 ARPES | hν = 6.994 eV；能量分辨率 ~6 meV（−95 V 偏压扩展动量）与 ~7.5 meV（超低温系统）；角分辨率 ~0.2° → 动量分辨 ~0.003 Å⁻¹；最低 1.6 K；原位解理于 <4×10⁻¹¹ mbar | 研究方法·ARPES 测量 |
+| 同步/共振 ARPES | 上海光源 BL03U，hν = 75 eV（近体 k_z=0）；共振 off/on = 105/120 eV（4f¹₅/₂ 共振峰 + 4f¹₇/₂ 卫星峰 E−E_F ≈ −0.28 eV） | 研究方法·ARPES 测量 |
+| DFT 设置 | VASP PAW GGA-PBE；DFT+U 截断 520 eV（收敛 10⁻⁶ eV）、纯 PBE 460 eV（10⁻⁵ eV）；U_eff 扫描 1–6 eV（主文取 6）；非共线 AFM 超胞 + 惩罚泛函约束 Ce 磁矩；自洽含 SOC；Wannier90（Ce 4f/Ni 3d/As 4p/O 2p）；~21.7 Å 真空 CeO 端面 slab | 研究方法·第一性原理 |
+| 劈裂标度 | itinerant-4f（U_eff=0）：4f 口袋 ~20 meV；刚性下移 E_F−0.25 eV 后 Ni 3d 带 ~10 meV；局域 4f（U_eff=6）：~5 meV，Δk ~0.002 Å⁻¹（U_eff=3–6 eV 均保持 meV 量级） | 主要发现与核心结论 |
+
+**适用边界**：单粒子 DFT+U 只是局域 4f 的代理模型（Kondo 共振与频率依赖自旋劈裂谱函数需 DMFT）；实验动量分辨 ~0.003 Å⁻¹ 与有限 MDC 线宽使 ~5 meV 劈裂处于检测边缘（'未观测到'≠'不存在'）；表面态（Γ̄ 附近内层结构）与体信号需区分；宏观磁致各向异性（输运报道）与微观单粒子劈裂的关系仍开放。
+**代表作**：本页题录（arXiv 2606.02422，CeNiAsO 重费米子 p 波交磁 ARPES）。对强场探针的含义：平衡态巡游劈裂被关联压制 → 超快光泵浦调控 Kondo 屏蔽/c-f 杂化可能是放大此类信号的路径。
+*方法卡回补 2026-09-28*

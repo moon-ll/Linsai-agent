@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_04970-functionalization-of-g-wave-altermagnets-spin-splitter-effec"
 type: "papers"
 created: "2026-08-29T11:56:03Z"
-updated: "2026-09-26T05:00:13Z"
+updated: "2026-09-28T05:00:02Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.04970-functionalization-of-g-wave-altermagnets-spin-splitter-effec.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Functionalization of g-wave altermagnets: spin-splitter effect enabled by surfaces
@@ -78,4 +74,6 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

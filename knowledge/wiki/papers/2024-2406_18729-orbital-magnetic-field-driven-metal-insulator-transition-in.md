@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2406_18729-orbital-magnetic-field-driven-metal-insulator-transition-in"
 type: "papers"
 created: "2026-09-26T21:38:38Z"
-updated: "2026-09-27T04:58:06Z"
+updated: "2026-09-28T04:58:23Z"
 tags: []
-related: ["dmft"]
+related: ["dmft", "强关联体系"]
 source_raw: "2024-2406.18729-orbital-magnetic-field-driven-metal-insulator-transition-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 轨道磁场驱动强关联电子体系金属-绝缘体转变（Hubbard-Hofstadter 模型的 DMFT 研究）
@@ -81,8 +77,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：轨道磁场驱动 Mott 转变的 DMFT 计算（Hubbard-Hofstadter + Sherman-Morrison-Woodbury 加速）
+
+**原理**：DMFT 求解 Hubbard-Hofstadter 模型：磁场以 Peierls 相位乘跃迁振幅（Landau 规范），B=(Φ₀/a²)(p/q) 有理数倍时 y 方向周期为 q（磁单胞 q 格点）；纯局域自能 Σ_loc·𝟙_(q×q) 映射 Anderson 杂质模型自洽（ED 有限 N 浴位为主，CTQMC/w2dynamics 用于阻挫情形）；完全略去 Zeeman 项剥离纯轨道效应；双解稳定性分析定相变（B↓ 路径稳定 S2 解，自由能交叉定 B_c、S2 失稳定 B_c2）；Sherman-Morrison-Woodbury 恒等式把 M(iν,k) 分解为三对角+秩一矩阵使 q~1000 大磁单胞可行；大分母分数搜索算法布细 B 网格。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型/单位 | 单带正方晶格；t 为跃迁单位；W/2=4t（B=0 半带宽）；ℏ=k_B=e=1 | §参数表 |
+| 代表计算点 | P1：U=2.5、T=0.01（B=0 为 Mott 绝缘体）；次近邻 t′（几何阻挫）见 SM S4/S6/S7 | §参数表 |
+| 磁场网格 | B∈[0, 0.5]（B→1−B 对称）；q~1000 大磁单胞 | §参数表 |
+
+**适用边界**：纯局域 DMFT 自能（非局域关联缺失）；ED 浴位有限（低温精度受限）；无 Zeeman 设定为方法选择（真实材料自旋效应另计）。
+**代表作**：本文（arXiv:2406.18729）；求解器：ED + CTQMC（w2dynamics）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[dmft]]
+- [[强关联体系]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2504_17970-correlated-insulating-states-in-slow-dirac-fermions-on-a-hon"
 type: "papers"
 created: "2026-08-29T08:31:35Z"
-updated: "2026-09-26T04:58:42Z"
+updated: "2026-09-28T04:58:47Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "电荷密度波", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2504.17970-correlated-insulating-states-in-slow-dirac-fermions-on-a-hon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 蜂窝形莫尔超晶格上慢狄拉克费米子的关联绝缘态
@@ -110,8 +106,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：转角 MoSe₂ 同质双层关联绝缘态的激子传感探测（2s 里德堡激子反射对比 + MCD + 双栅）
+
+**原理**：干法转移 3.6° t-MoSe₂ 同质双层（实际 3.8°，莫尔周期 ~5.0 nm）双栅器件，上方三层 hBN（~1 nm）处放单层 WS₂ 作激子传感层；转角选 2°–4° 使莫尔周期与 AB-BA 畴壁宽度相当、抑制晶格重构削弱库仑能。光学三通道：① 反射对比 ΔR/R（1.6 K、8 T、<10 nW/µm²），WS₂ 2s 激子（玻尔半径 ~5 nm）对介电屏蔽敏感——不可压缩态屏蔽减弱反映为峰位/振子强度变化反推电子压缩率；② MCD=(R_σ⁺−R_σ⁻)/(R_σ⁺+R_σ⁻) 5 meV 窗口积分、低场 |B|≤1.2 T 线性拟合磁化率；③ 监测 1s 激子附近 X⁺₁/X⁺₂ 峰分辨电荷分布。理论：BM 连续模型（狄拉克点 ν=−2）+ 非限制 Hartree-Fock（t≈5 meV，U₀=100–200 meV）+ DFT（Γ 谷价带顶高 ~200 meV）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件 | D1 3.8°（周期 ~5.0 nm）；对照 D2 2.9°、D3 4.0°；双栅独立调浓度与电场 | §器件 |
+| 低温光学 | Attodry-2100，1.6 K，超导磁体 8 T；功率密度 <10 nW/µm² | §光学 |
+| 理论参数 | t≈5 meV，U₀=100–200 meV（HF）；Γ-K 价带差 ~200 meV（DFT） | §理论 |
+
+**适用边界**：2s 激子传感为间接读出（需校准屏蔽-峰位响应）；转角不均匀性与畴结构影响关联态均匀性；HF 投影限最上两个莫尔带。
+**代表作**：本文（arXiv:2504.17970）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

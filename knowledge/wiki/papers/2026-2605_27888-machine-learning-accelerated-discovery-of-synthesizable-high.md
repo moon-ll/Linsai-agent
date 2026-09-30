@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_27888-machine-learning-accelerated-discovery-of-synthesizable-high"
 type: "papers"
 created: "2026-08-29T13:11:21Z"
-updated: "2026-09-26T04:59:59Z"
+updated: "2026-09-28T04:59:50Z"
 tags: []
-related: ["Berry曲率", "arpes", "交变磁体", "强场超快"]
+related: ["Berry曲率", "arpes", "交变磁体", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.27888-machine-learning-accelerated-discovery-of-synthesizable-high.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Machine-learning-accelerated discovery of synthesizable high-temperature altermagnets with giant spin splitting
@@ -109,4 +105,30 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：ML 加速可合成高温交变磁体筛选（高通量 DFT + XGBoost 回归 + 深度表征三级工作流）
+
+**原理**：四方 AB₂C₂D 化学空间全排列生成候选结构，高通量 VASP（GGA+U）比较非磁/铁磁/反铁磁总能量筛出完全补偿反铁磁基态并做磁对称性分析；以对称性合格候选为数据集训练 XGBoost 回归预测最大非相对论自旋劈裂 ΔEX（X 点附近 E_F±0.6 eV 窗口内成对反自旋带最大分离），特征工程含 B 位磁矩、OctaDist 配体畸变、位点电负性等物理描述符，Optuna 超参优化 + 10 折嵌套交叉验证；代表性材料做声子稳定性、蒙特卡洛 T_N 估算、冻结软模 + 能带反折叠的结构相变分析与静水压调控。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 候选空间 | A 位 10 种（Li–Ba）× B 位 27 种（Sc–Au）× C 位 8 种 × D 位 4 种 = 8640 个候选结构 | 研究方法·材料空间构建 |
+| 高通量 DFT | VASP PAW PBE（GGA+U，U_eff 与 Materials Project 一致）；截断 520 eV；KSPACING ≈ 0.2 Å⁻¹；自洽收敛 10⁻⁵ eV；力收敛 0.01 eV/Å | 研究方法·高通量计算 |
+| 筛选漏斗 | 8640 → 1347 个对称性合格补偿反铁磁 → 51 个 E_hull ≤ 0.1 eV/atom → 34 个 ΔEX > 1.5 eV（含已报道的 CsV₂Te₂O、KV₂Se₂O、CsV₂Se₂O、RbV₂Se₂O） | 主要发现与核心结论 |
+| ML 性能 | XGBoost 10 折嵌套交叉验证：R² = 0.83、MAE = 0.17 eV、RMSE = 0.25 eV；E_hull < 0.1 时 RMSE ~0.2 eV；ΔEX > 1.5 eV 区误差 ~0.1 eV；80/20 划分 | 主要发现与核心结论 |
+| 声子计算 | Phonopy 有限位移：截断 400 eV、2×2×2 k 网格、3×3×2 超胞 | 研究方法·稳定性表征 |
+| RbMn₂Te₂O 代表值 | X/Y 谷最大非相对论自旋劈裂 ~1.88 eV；蒙特卡洛 T_N ≈ 390 K；机制 [C₂∥C₄z]，d 波自旋纹理（Mn-d/Te-p 杂化主导） | 主要发现与核心结论 |
+| 压力调控 | SrMn₂Te₂O 在 50 GPa 下劈裂超 2.0 eV（始终 >1.5 eV）；RbMn₂Te₂O 在 ~20 GPa 附近劈裂最小后回升（非单调） | 主要发现与核心结论 |
+| 相变估算 | SrMn₂Te₂O 低对称相转变温度 ~1390 K（谐波近似自由能差） | 主要发现与核心结论 |
+
+**适用边界**：ΔEX 定义限于 X 点 E_F±0.6 eV 窗口（未含 Berry 曲率/嵌套描述符）；T_N 为蒙特卡洛估算、相变温度基于谐波近似（未计非谐效应）；全部为计算预测、无实验合成验证；SOC 高阶效应与自旋寿命未系统评估；框架限于四方 AB₂C₂D 家族。
+**代表作**：本页题录（arXiv 2605.27888，ML 加速交变磁体发现）。SHAP 分析：最重要描述符为 B 位周期表行、C/D 位最小相对距离、B 位 Allen 电负性与共价半径。
+*方法卡回补 2026-09-28*

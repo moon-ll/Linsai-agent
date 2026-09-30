@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2011-1105_1193-response-of-graphene-to-femtosecond-high-intensity-laser-irr"
 type: "papers"
 created: "2026-08-29T02:38:27Z"
-updated: "2026-09-26T04:57:53Z"
+updated: "2026-09-28T04:58:03Z"
 tags: []
-related: ["1105.1193", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["1105.1193", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2011-1105.1193-response-of-graphene-to-femtosecond-high-intensity-laser-irr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1063/1.3623760"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:47Z"
 merged_from: ["wiki/papers/1105.1193.md"]
-
-
-
 ---
 
 • # Response of graphene to femtosecond high-intensity laser irradiation
@@ -129,15 +123,6 @@ merged_from: ["wiki/papers/1105.1193.md"]
 
 本研究为石墨烯的强场非线性光学应用划定了安全操作边界，但仍存在若干未解决的开放问题。首先，双层石墨烯、扭曲双层石墨烯（moiré结构）以及其他二维材料（如TMDC、h-BN）的飞秒激光损伤阈值是否遵循相同的标度律尚不清楚——理论上moiré超晶格由于层间耦合和moiré势阱的存在，其光学击穿阈值可能与单层石墨烯显著不同。其次，石墨烯在真实HHG实验所采用的更高光子能量（如1.5 μm中红外）下的损伤阈值数据仍然缺乏，而本工作仅在790 nm附近进行测量。此外，多脉冲低强度照射下的疲劳累积效应对于长时间运行的光学器件（如超快激光器）设计至关重要，后续工作可探索更高循环次数下的损伤统计规律。最后，从本征物理角度，石墨烯在10¹² W/cm²强场下的非平衡电子动力学——包括热载流子弛豫、超快热传导等——与损伤阈值之间的定量关联也值得进一步从时域角度深入研究。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1105.1193]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -170,3 +155,14 @@ merged_from: ["wiki/papers/1105.1193.md"]
 **适用边界**：阈值标定于 CVD 单层石墨烯、790 nm/50 fs 条件；机械剥离样品寿命更长，其他波长（如中红外）与材料体系（TMD、莫尔异质结）需重新标定。
 **代表作**：Roberts et al., 2011 (Appl. Phys. Lett. 99, 051912, arXiv:1105.1193)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1105.1193]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -1,24 +1,18 @@
 ---
-
-
 title: "论文精读：Nonlinear Circular Dichroism Reveals the Local Berry Curvature（非线性圆二色揭示局域贝里曲率）"
 type: "papers"
 created: "2026-08-28T05:18:48Z"
-updated: "2026-09-26T04:59:49Z"
+updated: "2026-09-28T04:59:40Z"
 tags: ["高次谐波", "贝里曲率", "非线性圆二色", "固体HHG", "超快光谱", "拓扑物态探针"]
-related: ["2604.13729", "MnPS3", "Rashba自旋轨道耦合", "arpes", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "固体高次谐波", "固体高次谐波谱学", "圆二色性", "贝里曲率"]
+related: ["2604.13729", "MnPS3", "Rashba自旋轨道耦合", "arpes", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "固体高次谐波", "固体高次谐波谱学", "圆二色性", "贝里曲率", "量子度规"]
 source_raw: "2026-2604.13729-nonlinear-circular-dichroism-reveals-the-local-berry-curvatu.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:31Z"
 merged_from: ["wiki/papers/2604.13729.md"]
-
-
 ---
 
 # Nonlinear Circular Dichroism Reveals the Local Berry Curvature（Tornow et al., 2026, arXiv:2604.13729）
@@ -104,4 +98,21 @@ merged_from: ["wiki/papers/2604.13729.md"]
 - [[固体高次谐波谱学]]
 - [[圆二色性]]
 - [[贝里曲率]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非线性圆二色谱揭示局域 Berry 曲率（WSe₂ 单层双色泵浦-探测 + 离共振 CB 光学 Stark/Bloch-Siegert 打破 TRS）
+
+**原理**：独立粒子两带模型（单 k_res 竖直跃迁近似）+ 离共振圆偏控制光通过光学 Stark/Bloch-Siegert 效应打破 TRS，将谷依赖能移纳入两带哈密顿量 → 解析 SH-CD=|Ω(±K)|·σ·E₀²·g(ν)·f(ω)+O(E₀⁴)（g(ν)=ν/(Δ²(1−ν²)) 频率失谐、f(ω)=2+Reη(ℏω) FB 失谐）；磁性点群对称性分析 χ_xxx/χ_yxx 相位失配——非线性圆二色谱揭示局域 Berry 曲率。实验：WSe₂ 单层/熔融石英（机械剥离+PL/SH 图样表征），双同步 OPO（CB 1800 nm 圆偏+FB 1460–1500 nm 线偏），QWP±45°+线偏振片+单色仪+Si APD+967 Hz 锁相。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 双色泵浦 | CB 1800 nm 圆偏（LCP/RCP/线偏可切换）+ FB 1460–1500 nm 线偏共振 SH | §实验方案 |
+
+**适用边界**：页面提取限理论框架与实验方案（SH-CD 数值在结果）；两带近似限 TMD 谷激子局域情形。
+**代表作**：本文（arXiv:2604.13729）
+*方法卡回补 2026-09-28*

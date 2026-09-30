@@ -1,22 +1,16 @@
 ---
-
-
 title: "量子几何机制驱动手性畴壁亚稳态：应用于扭转过渡金属硫族化合物"
 type: "papers"
 created: "2026-08-17T10:00:26Z"
-updated: "2026-09-26T05:00:27Z"
+updated: "2026-09-28T05:00:13Z"
 tags: ["能谷电子学", "扭转MoTe2", "量子几何", "拓扑磁学", "强场超快", "泵浦-探测", "畴壁动力学", "Chern带"]
-related: ["Chern数", "arpes", "pump-probe", "强场超快", "手性畴壁亚稳态", "扭转双层TMD", "摩尔磁体", "泵浦-探测磁光探测", "第二陈形式", "谷极化相"]
+related: ["Chern数", "arpes", "pump-probe", "强场超快", "手性畴壁亚稳态", "扭转双层TMD", "摩尔磁体", "泵浦-探测磁光探测", "第二陈形式", "谷极化相", "量子度规"]
 source_raw: "2026-2608.07443-a-quantum-geometric-mechanism-for-chiral-domain-wa.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 量子几何机制驱动手性畴壁亚稳态：应用于扭转过渡金属硫族化合物
@@ -128,4 +122,15 @@ review_status: "pending"
 - [[泵浦-探测磁光探测]]
 - [[第二陈形式]]
 - [[谷极化相]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：手性畴壁亚稳性的量子几何机制（混合空间几何度规 c_G + 偶极装饰畴壁 + 扭转 MoTe₂ 应用）
+
+**原理**：把通常定义于 (k,k') 平面的量子几何推广到 (k, 序参量) 混合空间：共轭 Chern 带与平庸带的杂化定义几何耦合系数 c_G（不可量子化、可随位移场/压力/扭转角连续调谐的内参）；c_G 使畴壁携带面内绕数成为'偶极装饰'的——偶极-偶极排斥 vs 表面张力竞争在有限半径处产生亚稳窗口，有限 Zeeman 场下仍可亚稳——解释实验上反常长寿命激发。扭转 MoTe₂（ν = 1 hole filling）应用：谷极化相内从 C=1 跨到 C=0 铁磁体时 c_G 急剧下降——泵浦-探测观测的长寿命激发在反向场远超饱和场时仍存活、但在中间位移场消失（常规磁性诊断变化很弱），与 c_G 下降一致——亚稳自旋纹理是能带量子几何的灵敏探针、也是莫尔铁磁体快速光学控制的本征瓶颈。
+
+**适用边界**：题录级薄页（126 行 digest_level=none），c_G 的解析定义与能量泛函具体形式未载（无可直接拟合的寿命公式）；MoTe₂ C=1→C=0 过渡微观机制未明（Hartree-Fock 层面还是更多体相变）；SOC 与衬底效应对'共轭 Chern 带 TR 不变'前提的影响未评；单层 ABA/ABC 或非扭转双层是否可观测未探；强场下 c_G(t) 的时间依赖（light-induced 几何畴壁）为开放问题。
+**代表作**：arXiv:2608.07443。强场接口：强场中红外/THz 泵浦-探测可直接探测亚稳畴壁在 fs–ps 尺度的崩溃过程（验证 c_G 微观来源）；固定泵浦强度扫位移场用 MCD/Kerr 读长寿命分量寿命——预期尖锐截止对应 c_G 相变点（可调谐旋钮）；light-induced c_G(t) 的 pump-probe 验证为量子几何光学调控的延伸。
+*方法卡回补 2026-09-28*

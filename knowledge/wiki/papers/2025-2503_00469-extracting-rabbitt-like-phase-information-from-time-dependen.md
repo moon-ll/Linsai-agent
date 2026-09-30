@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2503_00469-extracting-rabbitt-like-phase-information-from-time-dependen"
 type: "papers"
 created: "2026-08-29T12:00:27Z"
-updated: "2026-09-26T04:58:36Z"
+updated: "2026-09-28T04:58:42Z"
 tags: []
-related: ["2503.00469", "RABBITT", "key-transient-quantum-phase-optical-20260726", "瞬态吸收光谱"]
+related: ["2503.00469", "RABBITT", "key-transient-quantum-phase-optical-20260726", "瞬态吸收光谱", "量子度规"]
 source_raw: "2025-2503.00469-extracting-rabbitt-like-phase-information-from-time-dependen.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:28Z"
 merged_from: ["wiki/papers/2503.00469.md"]
-
-
 ---
 
 # 从时变瞬态吸收光谱中提取类 RABBITT 相位信息
@@ -136,6 +132,24 @@ merged_from: ["wiki/papers/2503.00469.md"]
 
 **论文基本信息**：J. Jakob, C. Bauer, M.-J. Ilhan, D. Bharti, C. Ott, T. Pfeifer, K. Bartschat, A. Harth, "Extracting RABBITT-like phase information from time-dependent transient absorption spectra", arXiv:2503.00469 (2025), Phys. Rev. Res. 7, 023244, 7 pages, 5 figures. 提交日期 2025-03-01.
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：含时微扰理论提取 RABBITT 型相位信息的三层次验证（解析微扰 + 14 能级 few-level + 氢 TDSE）
+
+**原理**：三层次递进验证'含色散阿秒脉冲序列的 TA 截面与 RABBITT 占据几率相位一致性'：① 解析微扰：三能级（H19/H21/H23 对应 E1/E3/E5）一阶/三阶展开，原子相位 Δϕ_atom=0 假设下 TA 截面 2ω_F 振荡相位与 RABBITT 占据几率相位完全一致；② few-level 数值：14 能级人工系统（基态+7 HH MB+6 SB），Euler split-step 解 TDSE，XUV 施加三阶色散 TOD（NIR 1.2 eV/1030 nm，|µ_ij|=0.37 a.u.，APT 3.51×10⁸、NIR 3.51×10¹⁰ W/cm²），占据与截面余弦拟合提取相位对照解析式；③ 氢原子全维 TDSE：IR 1030 nm sin² 20 周期 10¹¹ W/cm² + H15–H27 等强度 10⁹ W/cm²（TOD 施加于 H21 周围对称谐波），21 个延迟 −0.5~+0.5 IR 周期步长 0.05，⟨µ⟩(t)=−⟨Ψ|z|Ψ⟩ 傅里叶得能量分辨截面——证明微扰 TOD 下 TA 与 RABBITT 相位信息可互通。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| few-level 参数 | 14 能级；NIR 1.2 eV；|µ_ij|=0.37 a.u.；APT 3.51×10⁸ W/cm²；NIR 3.51×10¹⁰ W/cm²；Euler split-step | §Few-level 模型 |
+| 氢 TDSE 参数 | IR 1030 nm sin² 20 周期 10¹¹ W/cm²；H15–H27 各 10⁹ W/cm²；21 延迟步长 0.05 IR 周期 | §氢原子 TDSE |
+
+**适用边界**：全部为理论计算（无实验）；微扰区结论（强场非微扰区外推未验）；氢原子无共振（真实共振体系需额外处理）。
+**代表作**：本文（arXiv:2503.00469）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -143,4 +157,5 @@ merged_from: ["wiki/papers/2503.00469.md"]
 - [[RABBITT]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[瞬态吸收光谱]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

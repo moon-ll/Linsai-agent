@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2404_09440-electron-beam-restructuring-of-quantum-emitters-in-hexagonal"
 type: "papers"
 created: "2026-08-29T09:20:46Z"
-updated: "2026-09-26T04:58:11Z"
+updated: "2026-09-28T04:58:20Z"
 tags: []
-related: ["2404.09440", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
+related: ["2404.09440", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2404.09440-electron-beam-restructuring-of-quantum-emitters-in-hexagonal.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:02Z"
 merged_from: ["wiki/papers/2404.09440.md"]
-
-
 ---
 
 • # Electron Beam Restructuring of Quantum Emitters in Hexagonal Boron Nitride
@@ -200,6 +196,26 @@ hBN是一种范德瓦尔斯宽带隙介电材料（带隙~6 eV），因其具有
 
 **可探索方向**：① 解决薄层hBN B中心的光学不稳定性（可能需要界面工程或封装策略）；② 将电子束定点性与B中心生成机制结合，实现真正意义上的单点按需制备；③ 将B中心与hBN光子晶体腔、可集成量子器件结合；④ 将 electromigration 机制推广至其他范德瓦尔斯材料（MoS₂、WSe₂等）的缺陷工程；⑤ 进一步降低电子束能量以减少对薄层材料的损伤。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：电子束重构 hBN 量子发射体的原位时间分辨阴极荧光（CL 动力学 + 电场调控实验链）
+
+**原理**：ThermoFisher G4 双束 SEM 中电子束同时改性碳掺杂 hBN 缺陷并激发阴极荧光（CL）：样品倾斜 45° 提高收集，球透镜耦合光纤入光谱仪，2 s 积分连续采集（总辐照 300 s）；参数扫描分离束流/束能贡献；动力学拟合 B-centre 生长期 I=I_inf(1−e^(−t/t_sat)) 与 UV 猝灭 I=I_init−I_inf(1−e^(−t/t_sat))，1/t_sat 表征速率；电场调控三实验：束中断 30 s 观察暗场演化、蒸镀 ~7 nm 接地金膜增大体内电场、H₂O 蒸气注入（3.2×10⁻⁶→1.5×10⁻⁵ mBar）原位碳干法刻蚀；模拟电子能量损失率 ∂E/∂z 估算射程与能量密度；PL（405 nm CW 共聚焦 + 二阶关联）确认单光子发射。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | 碳掺杂 hBN 块体（NIMS）；胶带剥离 Si 衬底；CL 用 75–200 nm 薄片，PL 薄至 8 nm | §样品体系 |
+| 电子束扫描 | 束能固定 5 keV 变束流 0.8/1.6/3.2 nA；束流固定 1.6 nA 变束能 3/5/7 keV；CL 积分 2 s、总辐照 300 s | §参数扫描 |
+| 电场调控 | 接地 Au 膜 ~7 nm；H₂O 注入 3.2×10⁻⁶ → 1.5×10⁻⁵ mBar | §电场调控 |
+| PL | 405 nm CW 共聚焦，200 µW；460±30 nm 带通成像 + 430 nm 长通取谱；二阶关联确认单光子 | §PL 表征 |
+
+**适用边界**：CL 激发-改性同束（激发与缺陷动力學时间分辨耦合难分离）；电子射程/能量密度为模拟估算；碳相关缺陷归属依赖光谱指纹而非结构表征。
+**代表作**：本文（arXiv:2404.09440）；平台：ThermoFisher G4 dualbeam + Ocean Optics QE Pro
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -207,4 +223,5 @@ hBN是一种范德瓦尔斯宽带隙介电材料（带隙~6 eV），因其具有
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

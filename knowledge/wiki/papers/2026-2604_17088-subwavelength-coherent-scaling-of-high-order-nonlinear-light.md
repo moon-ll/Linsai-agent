@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_17088-subwavelength-coherent-scaling-of-high-order-nonlinear-light"
 type: "papers"
 created: "2026-08-29T10:27:30Z"
-updated: "2026-09-26T04:59:50Z"
+updated: "2026-09-28T04:59:41Z"
 tags: []
-related: ["2604.17088", "相位匹配"]
+related: ["2604.17088", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2604.17088-subwavelength-coherent-scaling-of-high-order-nonlinear-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:32Z"
 merged_from: ["wiki/papers/2604.17088.md"]
-
-
 ---
 
 • # 块体单层 MoS₂ 薄膜中亚波长高阶非线性光产生的相干放大
@@ -220,4 +216,22 @@ merged_from: ["wiki/papers/2604.17088.md"]
 
 - [[2604.17088]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亚波长相干标度高阶非线性光（BM-MoS₂ 超晶格：PVP 间隔层组装 + 电化学插层剥离 + 喷墨/喷雾涂覆）
+
+**原理**：溶液法制备块体单层 MoS₂（BM-MoS₂）薄膜：聚维酮（PVP）间隔层 ~2 nm（HOMO-LUMO>4.4 eV 绝缘/介电 ~2.2 抑制层间耦合与屏蔽）组装成准二维超晶格；电化学分子插层剥离→喷墨/喷雾涂覆→室温环境可集成任意衬底——亚波长相干标度高阶非线性光。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 间隔层 | PVP ~2 nm；HOMO-LUMO>4.4 eV；介电常数 ~2.2 | §材料体系 |
+
+**适用边界**：页面提取限材料与制备（非线性标度结果在正文）；PVP 间隔层的介电屏蔽不完全消除。
+**代表作**：本文（arXiv:2604.17088）
+*方法卡回补 2026-09-28*

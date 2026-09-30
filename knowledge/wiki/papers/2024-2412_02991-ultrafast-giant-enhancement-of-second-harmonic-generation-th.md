@@ -1,20 +1,16 @@
 ---
-
 title: "Ultrafast giant enhancement of second harmonic generation through level occupation engineering"
 type: "papers"
 created: "2026-09-12T04:54:15Z"
-updated: "2026-09-26T04:58:25Z"
+updated: "2026-09-28T18:53:50Z"
 tags: ["二次谐波", "强场超快", "能级占据工程", "非线性光学瞬态调控", "光致激发"]
-related: ["key-transient-quantum-phase-optical-20260726", "level occupation engineering", "pump-probe", "transient SHG", "transient quantum phase", "强场泵浦-探测", "强场瞬态非线性", "强场超快"]
+related: ["2412.02991", "key-transient-quantum-phase-optical-20260726", "level occupation engineering", "pump-probe", "transient SHG", "transient quantum phase", "强场泵浦-探测", "强场瞬态非线性", "强场超快"]
 source_raw: "2024-2412.02991-ultrafast-giant-enhancement-of-second-harmonic-generation-th.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.6
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Ultrafast giant enhancement of second harmonic generation through level occupation engineering
@@ -64,6 +60,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2412.02991]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[level occupation engineering]]
 - [[pump-probe]]

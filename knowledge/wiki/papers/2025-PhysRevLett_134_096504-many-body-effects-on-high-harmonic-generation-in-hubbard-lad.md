@@ -1,18 +1,16 @@
 ---
-
 title: "2025-PhysRevLett_134_096504-many-body-effects-on-high-harmonic-generation-in-hubbard-lad"
 type: "papers"
 created: "2026-09-27T02:15:09Z"
-updated: "2026-09-27T04:58:32Z"
+updated: "2026-09-28T04:59:18Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "强场超快", "高次谐波产生"]
+related: ["三步模型", "固体高次谐波", "强关联体系", "强场超快", "高次谐波产生"]
 source_raw: "2025-PhysRevLett.134.096504-many-body-effects-on-high-harmonic-generation-in-hubbard-lad.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -73,6 +71,7 @@ digest_level: "abstract"
 
 - [[三步模型]]
 - [[固体高次谐波]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

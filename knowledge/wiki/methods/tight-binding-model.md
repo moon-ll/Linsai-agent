@@ -2,9 +2,9 @@
 title: "tight-binding-model"
 type: "methods"
 created: "2026-09-06T14:41:04Z"
-updated: "2026-09-27T04:59:26Z"
+updated: "2026-09-28T04:57:59Z"
 tags: ["方法学", "type/method"]
-related: ["2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr", "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2310.17007", "2401.09884", "2408.09364", "2410.11541", "2412.13329", "2504.00122", "2506.05230", "2506.13493", "2601.12098", "2606.23806", "2608.11192", "2608.26099", "Berry曲率", "TiSe₂高次谐波揭示电荷密度波各向异性序参量", "floquet-engineering", "交变磁体", "拓扑绝缘体"]
+related: ["2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr", "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2310.17007", "2401.09884", "2408.09364", "2410.11541", "2412.13329", "2504.00122", "2506.05230", "2506.13493", "2601.12098", "2606.23806", "2608.11192", "2608.26099", "Berry曲率", "TiSe₂高次谐波揭示电荷密度波各向异性序参量", "Wannier函数", "floquet-engineering", "交变磁体", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "量子度规"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -94,7 +94,11 @@ aliases: ["tight-binding", "tight binding", "TB model", "TBM", "紧束缚"]
 - [[2608.26099]]
 - [[Berry曲率]]
 - [[TiSe₂高次谐波揭示电荷密度波各向异性序参量]]
+- [[Wannier函数]]
 - [[floquet-engineering]]
 - [[交变磁体]]
 - [[拓扑绝缘体]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

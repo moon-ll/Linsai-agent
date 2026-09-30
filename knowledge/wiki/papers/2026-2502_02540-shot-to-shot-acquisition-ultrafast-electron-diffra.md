@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2502_02540-shot-to-shot-acquisition-ultrafast-electron-diffra"
 type: "papers"
 created: "2026-08-29T15:38:20Z"
-updated: "2026-09-26T04:59:26Z"
+updated: "2026-09-28T04:59:22Z"
 tags: []
-related: ["Shot-to-shot acquisition ultrafast electron diffraction", "arpes", "pump-probe", "强场超快", "阿秒条纹相机"]
+related: ["Shot-to-shot acquisition ultrafast electron diffraction", "arpes", "pump-probe", "强场超快", "电荷密度波", "莫尔超晶格", "阿秒条纹相机"]
 source_raw: "2026-2502.02540-shot-to-shot-acquisition-ultrafast-electron-diffra.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Shot-to-shot acquisition ultrafast electron diffraction
@@ -95,5 +91,25 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：逐发采集超快电子衍射（40 keV Ag 光阴极 + 512×512 混合像素直接电子探测器 DQE=0.9 + 六分量噪声模型）
+
+**原理**：EPFL UED：低温冷却 Ti:Sa（60 fs/780 nm/20 kHz/>10 W），泵浦臂斩波减半至 10 kHz，探测臂三倍频 260 nm（4.76 eV>Ag 功函数 4.26 eV）单光子发射；40 keV（加速 13.3 MV/m/3 mm）+ 100 µm 针孔 + ~3000 匝螺线管（0.62 A/17.3 W/焦距 58 mm）；Si 混合像素直接电子探测器（512×512，DQE=0.9 @100 keV，死时间 50 ns，2250 fps→ROI 18000 fps，双 16 位计数器 200 ns 切换→32 位动态范围）；同步系统四通道（A 斩波/B 光电二极管/D TTL 采集窗口/C 开关），每 4×10⁴ 窗口（~2 s）读 IA/IB 两帧实时显示 Ion−Ioff；六分量噪声模型 σ=√(σ_shot²+σ_source²+σ_white²+σ_readout²+σ_int²+σ_gain²)。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 电子源 | 40 keV；13.3 MV/m 加速；Ag 光阴极 + 260 nm UV（4.76 eV）；100 µm 针孔 | §研究方法 |
+| 探测器 | Si 512×512 混合像素；DQE=0.9 @100 keV；死时间 50 ns；2250 fps（ROI 18000） | §研究方法 |
+| 螺线管 | ~3000 匝/0.62 A/17.3 W/焦距 58 mm | §研究方法 |
+
+**适用边界**：页面提取限方法节（衍射结果在正文）；40 keV 低能限制穿透深度。
+**代表作**：本文（arXiv:2502.02540）；装置：EPFL UED
+*方法卡回补 2026-09-28*

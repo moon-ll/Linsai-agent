@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2405_03557-description-of-two-dimensional-altermagnetism-categorization"
 type: "papers"
 created: "2026-09-26T13:34:42Z"
-updated: "2026-09-27T04:58:05Z"
+updated: "2026-09-28T04:58:21Z"
 tags: []
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["2405.03557", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2405.03557-description-of-two-dimensional-altermagnetism-categorization.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Description of two-dimensional altermagnetism: Categorization using spin group theory
@@ -79,12 +75,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维交变磁性的自旋层群描述与材料搜寻（Litvin 记号 + 层群直积 + 7 个非平凡自旋层群）
+
+**原理**：自旋群形式化（Litvin 记号 [Ri||Rj]）：共线磁序的自旋单群含 C∞（保证能带严格自旋上/下分通道）与 [C2||T]（倒空间反演）；选层群而非点群作实空间群（准二维实际 + 避免歧义），80 个层群与空间反演群直积得 10 个倒空间群（Laue 群，Table I）；排除 4 个自旋简并保护对称性（[C2||τ]、[C2||E]、二维特有 [C2||mz]、[C2||C2z]——交变相须配自旋恒等故不能连接子晶格）；由 R₃=[E||H]+[C2||G−H] 构造得 7 个非平凡自旋层群（零磁化+时间反演破缺=交变磁）；Materials Project 按'含过渡金属+空间群对应+vdW+AFM'手工筛选，DFT（VASP PAW GGA-PBE+U，无 SOC）验证自旋劈裂。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP + PAW，GGA-PBE + U；截断 500 eV；力 <0.01 eV/Å；能量收敛 1×10⁻⁷ eV；真空 15 Å；全算不含 SOC | §附录A |
+| 材料算例 | RuF₄（无 U，a=5.42/b=5.09 Å）；Mn₂P₂S₃Se₃（无 U，a=b=6.22 Å）；MnTeMoO₆（U(Mn)=3.9、U(Mo)=4.38 eV，a=5.14/b=5.41 Å）；VP₂H₈(NO₄)₂（U(V)=3.25 eV，a=b=8.46 Å） | §附录A Table III |
+
+**适用边界**：材料筛选手工完成、每群仅找一个候选即停（非穷举搜索）；无 SOC 近似（SOC 修正量未量化）；层群形式化限严格共线磁序。
+**代表作**：本文（arXiv:2405.03557）；自旋群记号：Litvin；数据库：Materials Project
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2405.03557]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

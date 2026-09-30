@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2412_17809-measurements-of-the-quantum-geometric-tensor-in-solids"
 type: "papers"
 created: "2026-09-26T12:52:10Z"
-updated: "2026-09-27T04:58:11Z"
+updated: "2026-09-28T04:58:34Z"
 tags: []
-related: ["arpes", "强场超快", "拓扑绝缘体"]
+related: ["2412.17809", "arpes", "强场超快", "拓扑绝缘体"]
 source_raw: "2024-2412.17809-measurements-of-the-quantum-geometric-tensor-in-solids.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 固体中量子几何张量（QGT）的测量：偏振-自旋-角分辨光电子能谱框架与 CoSn 演示
@@ -70,9 +66,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体量子几何张量的实验测量方案（BDW 能带曲率分析 + CD-ARPES OAM/BC + CoSn 验证）
+
+**原理**：定义准 QGT q_μν=⟨∂_μψ|(H−E_n)|∂_νψ⟩：实部 g_μν=能带 Drude 权重（BDW）、虚部 f_μν=波包轨道角动量（OAM）；两能带严格 Q=q/ΔE、多能带近似成立——把 QGT 测量转化为可实验获取的量。BDW 获取：能带二阶导 g_μν=½[⟨∂∂H⟩−∂∂E_n]，近邻跃迁主导下 trace 近似为有效 BDW g′=½[−a²(E_n−E₀)−∇²E_n]（全部可由 ARPES 数据算出）；OAM/BC 获取：自旋分辨 CD-ARPES（I_CR−I_CL 探测 m_l=±1 轨道极化纹理），除以能差 ΔE 近似 BC。验证体系：kagome TB+Kane-Mele SOC（镜面对称自旋解耦）；CoSn 实验：Sn 自熔剂法单晶 + ALS MAESTRO 高分辨 ARPES + Elettra APE-LE 自旋 CD-ARPES（双 VLEED 三分量），21×21 k 网格六阶多项式去噪求曲率，VASP-PBE 对照。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CoSn 生长 | Sn 自熔剂 Co:Sn=1:9；950 °C 保温 5 h；2–3 °C/h 缓冷至 650 °C；晶体 1×1×5 ~ 2×2×10 mm³ | §样品与实验 |
+| ARPES | ALS 7.0.2 MAESTRO：R4000，LV 偏振 70/128 eV，k_z=0，7 K，真空 <4×10⁻¹¹ torr；APE-LE：DA30+双 VLEED 三分量，70 eV，78 K（76/83 eV 重复排除末态效应） | §样品与实验 |
+| 二维重构 | 21×21 k_x-k_y 网格（±0.26 Å⁻¹）拟合 Dirac 带 + 六阶多项式去噪求曲率 | §样品与实验 |
+| DFT | VASP-PAW PBE；截断 350 eV；13×13×10 Γ 中心；实验晶格 a=5.308(6)、c=4.237(4) Å | §样品与实验 |
+
+**适用边界**：近邻跃迁主导条件下的 trace 近似（多近邻体系需修正）；CD-ARPES 探测 m_l=±1 轨道极化为 OAM 的近似代理；两能带比例关系在多能带中需能带分离判据。
+**代表作**：本文（arXiv:2412.17809）；束线：ALS MAESTRO + Elettra APE-LE
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2412.17809]]
 - [[arpes]]
 - [[强场超快]]
 - [[拓扑绝缘体]]

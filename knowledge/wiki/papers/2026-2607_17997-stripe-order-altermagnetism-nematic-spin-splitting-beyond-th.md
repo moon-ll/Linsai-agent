@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_17997-stripe-order-altermagnetism-nematic-spin-splitting-beyond-th"
 type: "papers"
 created: "2026-09-25T19:53:18Z"
-updated: "2026-09-26T05:00:18Z"
+updated: "2026-09-28T18:53:56Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["2607.17997", "arpes", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2607.17997-stripe-order-altermagnetism-nematic-spin-splitting-beyond-th.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Stripe-Order Altermagnetism：超越 l 波分类的镜像约束向列自旋劈裂
@@ -106,9 +102,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：条带序交变磁性的对称性分类与 RPA 相图（镜像治理向列自旋劈裂 + 铁电式电控开关）
+
+**原理**：条带 AFM（一维铁磁链反铁磁堆叠，qs = (π,0)）最多只允许 [C̄2‖C2z]——无自旋反转旋转对称，自旋劈裂由自旋反转镜像 [C̄2‖Mx] 治理，落在 p/d/f 波 l 波分类之外。条带 AM 充要条件：缺少 [C̄2‖P] 与 [C̄2‖t]、保留镜像。两轨道八带模型（2 子格 × dxz/dyz × 自旋）+ 轨道序打破约束；条带反交变磁（anti-AM）：Néel 轨道序 + 条带自旋序的 CG 屈曲构型十六带模型，λ=0 时 [C̄2‖P] 联系两个相反条带 AM 拷贝强制自旋简并，有限 λ 破缺之产生动量依赖劈裂——屈曲几何中 λ = eEz·d/2 由竖直电场控制（Ez=0 劈裂消失、反转场反转图案、无需翻转底层自旋/轨道序）。RPA 判自发失稳：Stoner 判据 Uγχ⁰* ≥ 1。Drude 自旋流响应：镜像强制 σ^c,↓ = Rxσ^c,↑Rxᵀ → 总电荷张量对角、自旋流张量纯反对角（纯横向 Drude 自旋流），旋转探针 ΔC4 有限而镜像探针 ΔMx ≡ 0 是区分镜像/旋转治理的自旋分辨判据。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 八带模型参数 | (tx0, tx1, ty0, ty1, td0, td1, J) = (1, 0.2, 0.15, 0.03, 0.4, 0.3, 0.4)；轨道序 δx = δg = 0.6；ax = ay = 1 | 研究方法·对称性分析 |
+| RPA 参数 | Us/tx0 = 2.7、Uo/tx0 = 2.8；kBT/tx0 = 0.04；hopping 各向异性 β ≡ ty0/tx0；{tx0, tx1, td0, td1} = {1, 0.2, 0.4, 0.3}；相图：半填充附近 + 强 hopping 各向异性有利于条带 AM（Xq = (π,0) 失稳） | 研究方法·RPA / 主要发现 |
+| 自旋流探针 | Fig. 4 参数：tx0 = 0.35 eV、tx1 = 0.07 eV、ty0 = 0.0525 eV、ty1 = 0.0105 eV、td0 = 0.14 eV、td1 = 0.105 eV、J = 0.14 eV、δx = 0.105 eV、kBT = 0.0105 eV、τ = 10 fs；ΔC4(θ) = (σxx^c↑ − σyy^c↑)cos2θ 达 4.843×10⁻⁴ S；最大 |σ̃xy^s| = 2.522×10⁻⁴ S（µ = 0.196 eV）；纵向/横向自旋响应 J̃L ∝ sin2θ、J̃T ∝ cos2θ（四瓣极图） | 研究方法·Drude 自旋流 / 主要发现 |
+
+**适用边界**：纯理论预言（条带序材料中镜像约束向列自旋劈裂尚无实验报道；候选 BaCoS2/Sr1−xSmxMnO3 需 ARPES/自旋输运验证）；RPA 仅含有效在位相互作用时选不出 anti-AM 构型（依赖非局域/轨道依赖/晶格介导相互作用，微观机制不明）；电控 λ 的量级/矫顽场/翻转动力学未估计；四瓣极图不足以区分镜像/旋转治理（必须自旋分辨探针，实验复杂度高）；零温干净极限（温度/无序/掺杂依赖未处理）；三维推广与拓扑/超导耦合未做。
+**代表作**：arXiv 2607.17997（Stripe-Order Altermagnetism）。强场接口：非中心对称条带 AM 中圆偏振光打破 [C̄2‖T] 实现偶宇称→混合宇称自旋劈裂切换——Floquet 临时改写自旋劈裂宇称结构的候选平台；anti-AM 的 Ez 静电压控 HHG 信号开关为可检验预测。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.17997]]
 - [[arpes]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

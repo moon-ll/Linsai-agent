@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_07360-quantum-phases-in-twisted-homobilayer-transition-metal-dicha"
 type: "papers"
 created: "2026-09-26T23:26:40Z"
-updated: "2026-09-27T04:58:25Z"
+updated: "2026-09-28T04:59:02Z"
 tags: []
-related: ["强场超快"]
+related: ["2509.07360", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2509.07360-quantum-phases-in-twisted-homobilayer-transition-metal-dicha.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Quantum Phases in Twisted Homobilayer Transition Metal Dichalcogenides（扭转同质双层 TMD 中的量子相）
@@ -130,8 +126,28 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转同质双层 TMD 量子相综述（连续介质莫尔哈密顿量：斯格米子纹理层赝自旋场）
+
+**原理**：综述汇总 R-stacking 扭转同质双层 TMD 的理论建模与探测方法：连续介质莫尔哈密顿量描述单谷（+K，自旋↑）低能空穴在层赝自旋空间的运动——层依赖莫尔势 Δ±(r)=2VΣcos(g_j·r±ψ) 与复数层间隧穿 ΔT(r)=w(1+e^{−ig₂r}+e^{−ig₃r}) 使层赝自旋场 Δ(r) 形成斯格米子纹理，等价于实空间有效磁场；参数：κ±=[4π/(3a_M)](−√3/2,∓1/2)、m* 价带有效质量。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 哈密顿量参数 | κ±=[4π/(3a_M)](−√3/2,∓1/2)；Δ±(r)=2VΣ_{j=1,3,5}cos(g_j·r±ψ)；ΔT(r)=w(1+e^{−ig₂r}+e^{−ig₃r}) | §方法卡1 |
+
+**适用边界**：综述性方法汇总（各体系参数见原引文献）；单谷单自旋截断。
+**代表作**：本文（arXiv:2509.07360）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2509.07360]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

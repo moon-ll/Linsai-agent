@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2205_04585-controlling-magnetic-exchange-and-anisotropy-by-non-magnetic"
 type: "papers"
 created: "2026-08-29T02:42:30Z"
-updated: "2026-09-26T04:58:00Z"
+updated: "2026-09-28T04:58:10Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2022-2205.04585-controlling-magnetic-exchange-and-anisotropy-by-non-magnetic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Controlling magnetic exchange and anisotropy by non-magnetic ligand substitution in layered MPX3 (M = Ni, Mn; X = S, Se)
@@ -90,11 +86,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -120,3 +111,11 @@ digest_level: "fulltext"
 **适用边界**：色散力用 Grimme 半经验方法近似；DFT 未含磁偶极-偶极各向异性（MnPS₃ 面外易轴的决定因素，与实验矛盾即源于此）；平均场 T_N 系统高估，低维临界涨落不可忽略；NiPSe₃ 磁结构未定。
 **代表作**：MPX₃（M=Ni,Mn; X=S,Se）硫族替代系列；与中子散射 J₁/J₃ 已有报道交叉验证
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

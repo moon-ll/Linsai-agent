@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo"
 type: "papers"
 created: "2026-08-29T04:18:00Z"
-updated: "2026-09-26T04:59:59Z"
+updated: "2026-09-28T04:59:50Z"
 tags: []
-related: ["2605.23534", "2605.28236", "Symmetry breaking by quantum light in solid-state high-harmonic generation", "交变磁体", "固体中通过光子路径实现可编程高次谐波发射", "强场超快", "相位匹配"]
+related: ["2605.23534", "2605.28236", "Symmetry breaking by quantum light in solid-state high-harmonic generation", "交变磁体", "位移电流", "固体中通过光子路径实现可编程高次谐波发射", "强场超快", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:41Z"
 merged_from: ["wiki/papers/2605.28236.md"]
-
-
 ---
 
 • # Symmetry breaking by quantum light in solid-state high-harmonic generation
@@ -145,7 +141,32 @@ Gap：固体HHG的对称性选择定则此前完全基于经典相干驱动场�
 - [[2605.28236]]
 - [[Symmetry breaking by quantum light in solid-state high-harmonic generation]]
 - [[交变磁体]]
+- [[位移电流]]
 - [[固体中通过光子路径实现可编程高次谐波发射]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子光打破固体 HHG 动力学对称性（Husimi Q 分解 + 紧束缚含时密度矩阵）
+
+**原理**：将振幅压缩量子驱动场经 Husimi Q 函数分解为相干态叠加，对相干态驱动的 HHG 谱做 Q 分布系综平均（保留全谱相位）；固体响应由 Wannier 规范下单粒子密度矩阵运动方程求解（带内+带间电流）。核心论证：场算符分解为经典均值 E_cl 与涨落 δÊ，经典部分满足动力学对称操作 Û_n 不变性，但二阶关联 ΔE²(t)（如圆偏压缩光 = 4[cosh 2r − sinh 2r·cos 2ω(t+τ/n)]）显式破缺 τ/n 时间平移——量子涨落打开经典不允许的 helicity-zero 通道（反常关联 ⟨â_R â_L⟩），解禁 q=3j 谐波而不破坏晶体空间对称性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料模型 | 石墨烯：Haldane 模型平庸极限（次近邻/磁通/在位势置零）；MoS₂：最近邻 + 第三近邻紧束缚 | 研究方法 |
+| 驱动场 | 相干分量沿 x̂（∥）+ 压缩分量沿 ŷ（⊥）；初始态 |Φ⟩ = D̂_⊥(α)Ŝ_⊥(r)|0⟩ ⊗ D̂_∥(iα)|0⟩；m=1 圆偏振、m=2 双圆（ω–2ω 反向旋转） | 研究方法 |
+| 仿真参数 | λ = 3200 nm；石墨烯 14 光周期、I_q = 0.9×10⁻⁸ a.u.（相干 10⁻³ a.u.）；MoS₂ 10 光周期、I_q = 1.0×10⁻⁷ a.u.（相干 2×10⁻³ a.u.）；g⁽²⁾ 计算用 I_q = 10⁻⁹ a.u. | 研究方法·关键仿真参数 |
+| 阈值行为 | I_q < 1.0×10⁻¹⁰ a.u. 遵守经典选择定则；超过后禁戒谐波（H3、H9）强度随 I_q 近线性上升 | 主要发现与核心结论 |
+| 脉冲合成 | MoS₂ 光谱窗 H3–H15 重建：压缩光驱动中心脉冲 FWHM 1.2 fs vs 相干光 1.6 fs（缩短约 25%），卫星峰结构更弱 | 主要发现与核心结论 |
+| 量子统计 | 禁戒谐波 g⁽²⁾(0) ≥ 3（超群聚，J∝α 下理论值 3）；经典允许谐波 g⁽²⁾(0) ≈ 1（泊松）；禁戒谐波 Wigner 函数呈压缩类高斯 | 主要发现与核心结论 |
+| 选择定则基准 | 石墨烯（C6+反演）经典仅 q=6j±1；MoS₂（C3 无反演）经典 q=3j±1；量子驱动下石墨烯 q=3/9 出现（偶次仍被反演禁戒）、MoS₂ 全阶出现 | 研究背景 / 主要发现 |
+
+**适用边界**：未含宏观传播/相位匹配效应；仅振幅压缩光（相位压缩、猫态、BSV 等未比较）；单粒子密度矩阵紧束缚（无电子关联/激子）；强压缩下 J∝α 线性标度破坏，可能偏离高斯 Wigner（负性未表征）；压缩光强度与固体损伤阈值的权衡未定量；λ=3200 nm 需多重 OPA 链，实验门槛高。
+**代表作**：Stammer, Gao, Granados 等（arXiv 2605.28236，hermes 深度分析导入；与 2605.23534 光子路径框架可对接）。核心结论：量子涨落是全光学对称性工程新维度—— squeezing 强度作为禁戒谐波通道的可调旋钮，阿秒脉冲列缩短 25%。
+*方法卡回补 2026-09-28*

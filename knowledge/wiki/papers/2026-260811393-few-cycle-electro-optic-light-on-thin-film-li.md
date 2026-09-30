@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260811393-few-cycle-electro-optic-light-on-thin-film-li"
 type: "papers"
 created: "2026-08-29T12:45:18Z"
-updated: "2026-09-26T05:00:23Z"
+updated: "2026-09-28T18:53:56Z"
 tags: []
-related: ["2026-2608_11393-few-cycle-electro-optic-light-on-thin-film-lithium", "Few-cycle electro-optic light on thin-film lithium niobate", "强场超快", "高次谐波产生"]
+related: ["2026-2608_11393-few-cycle-electro-optic-light-on-thin-film-lithium", "Few-cycle electro-optic light on thin-film lithium niobate", "交变磁体", "强场超快", "高次谐波产生"]
 source_raw: "2026-260811393-few-cycle-electro-optic-light-on-thin-film-li.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 • # Few-cycle electro-optic light on thin-film lithium niobate
@@ -57,11 +55,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：薄膜铌酸锂单片少周期电光脉冲源（EO 时间透镜合成 + 啁啾光栅色散补偿 + 孤子自压缩 + 谐振增强）
+
+**原理**：600 nm X 切 TFLN 单片集成三级：① 电光脉冲合成——混合 AM-PM-PM 时间透镜芯片（总有效 EO 作用长度 ~12 cm，调制指数 20π）把 CW 转为 EO 梳，对称啁啾布拉格光栅干涉仪（周期 394→410 nm 线性啁啾、GDD 0.377 ps/nm）色散补偿得变换极限脉冲；② 行波非线性压缩——空气包层深刻蚀波导（顶部 1.6 µm、反常 GDD −25 fs²/mm）高阶孤子自压缩；③ 单片谐振增强——百万级 Q 空气包层微环（FSR 与微波驱动频率粗匹配 + EO 重复率电调细调）亚 pJ 脉冲克尔展宽；广义 NLSE 数值模拟与实验对照。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| EO 合成级 | 30.7 GHz 重复率；10 dB 带宽 31.5 nm @1543 nm；片上啁啾光栅补偿后 230 fs TL 脉冲、3.3 pJ、峰值 14.2 W；有效 EO 长度 ~12 cm、总传播损耗 0.7 dB（3.5 dB/m）、片上平均功率 100 mW；Vπ = 1.5–1.85 V（3–40 GHz）、30.7 GHz 处 1.7 V；微波功率 34.6 dBm/电极 | 研究方法·电光脉冲合成级 / 主要发现 |
+| 孤子自压缩 | 30 cm 空气包层非线性波导（蚀深 300→400 nm、去 SiO₂ 包层）；输入 248 fs、片上峰值 43 W、10.7 pJ → 输出 35 fs（6.7 光周期）、4.4 pJ、峰值 125 W（模拟 36 fs 吻合）；光谱 −60 dB 水平从 1370 延伸至 1700 nm（>330 nm、~1400 梳齿）；一阶相干度 |g₁₂⁽¹⁾| ≈ 1 | 研究方法·行波非线性压缩级 / 主要发现·少周期孤子自压缩 |
+| 谐振增强 | 单片时间透镜-微环芯片（37×5 mm²）：386 fs 脉冲、0.4 pJ 入环、Q_in = 0.7×10⁶ → 光谱 >107 nm、>430 梳齿；两片结构 Q_in = 3.8×10⁶ + 365 fs/10.4 pJ → 展宽 >400 nm、>1560 梳齿；能量足够高时展宽受色散限制而非 Q 限制（Q = 0.5×10⁶ 亦获相近带宽） | 主要发现与核心结论·单片谐振增强展宽 |
+| 性能潜力 | 完整单片架构总插入损耗可低至 3 dB（实测各元件最佳损耗）；模拟：片上 CW 输入 <1 W 同时实现 18 fs 脉冲压缩 + 倍频程光谱（行波与谐振结构均可行）；循环相位调制器有效长度 36 cm 有望直接 EO 合成 ~120 fs | 主要发现与核心结论·性能潜力 / 潜在研究方向 |
+
+**适用边界**：未展示气体 HHG、孤立阿秒脉冲或强场驱动物理过程（脉冲能量与峰值功率距桌面强场实验有差距，片上/近片非线性介质转换效率待评估）；深电路元件损耗存在晶圆级波动（3 dB 总损耗为 projected）；χ⁽²⁾ 频率转换与自参考未实现；1 µm 波段扩展为展望。
+**代表作**：arXiv:2608.11393（TFLN 单片少周期电光光源）。强场接口：35 fs/125 W/30.7 GHz 少周期脉冲链为强场驱动与阿秒科学的潜在片上泵浦源——波长扩展到 1–2 µm 中红外 + 气体微腔/固体靶可探索芯片集成 HHG；微波可调重复率 + 电子同步特性适合作泵浦-探测时钟源（莫尔/交变磁体系量子几何响应的时间分辨接口）。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2026-2608_11393-few-cycle-electro-optic-light-on-thin-film-lithium]]
 - [[Few-cycle electro-optic light on thin-film lithium niobate]]
+- [[交变磁体]]
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

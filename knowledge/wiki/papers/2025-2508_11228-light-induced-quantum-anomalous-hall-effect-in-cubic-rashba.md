@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_11228-light-induced-quantum-anomalous-hall-effect-in-cubic-rashba"
 type: "papers"
 created: "2026-08-29T05:41:05Z"
-updated: "2026-09-26T04:58:57Z"
+updated: "2026-09-28T04:58:59Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑绝缘体", "阿秒条纹相机"]
+related: ["交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "阿秒条纹相机"]
 source_raw: "2025-2508.11228-light-induced-quantum-anomalous-hall-effect-in-cubic-rashba.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Light Induced Quantum Anomalous Hall Effect in Cubic Rashba Spin-Orbit Coupled Systems
@@ -102,11 +98,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：立方 Rashba 体系的量子反常霍尔效应（Floquet 高频展开 + Peierls 晶格化 + 陈数相图）
+
+**原理**：二维电子气方格子离散化（a=1 Å），含动能+立方 Rashba+质量项 Δ_mσ_z（铁磁衬底/磁掺杂/塞曼）；圆偏光 Peierls 替换引入，Floquet 高频展开 H_F=H₀+Σ[V₋ₙ,Vₙ]/(nℏω)（off-resonant，Ã₀=eA₀a/ℏ≪1）；驱动 ω=1000 THz；计算 Berry 曲率积分陈数 C=(1/2π)∫Ω₋d²k + 有限几何边缘态验证体边对应；扫描 A_L、α_R、α_D、β、Δ_m、k_BT 绘 σ_xy 平台与相图——光诱导立方 Rashba 体系的 QAHE。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | ω=1000 THz（约 4 eV）；Ã₀≪1 离共振；圆偏 E(t)=E₀(−sinωt, ηcosωt) | §材料模型/光场耦合 |
+
+**适用边界**：高频 off-resonant 展开（共振驱动失效）；方格离散化参数化；页面提取限方法框架（相图数值在结果）。
+**代表作**：本文（arXiv:2508.11228）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

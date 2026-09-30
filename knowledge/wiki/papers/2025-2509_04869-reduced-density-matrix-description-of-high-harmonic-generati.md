@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2509_04869-reduced-density-matrix-description-of-high-harmonic-generati"
 type: "papers"
 created: "2026-08-29T09:31:50Z"
-updated: "2026-09-26T04:59:00Z"
+updated: "2026-09-28T04:59:01Z"
 tags: []
-related: ["2509.04869", "Corkum", "RABBITT", "general-new-idea-20260822", "三步模型"]
+related: ["2509.04869", "Corkum", "RABBITT", "general-new-idea-20260822", "三步模型", "强关联体系", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2509.04869-reduced-density-matrix-description-of-high-harmonic-generati.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:55Z"
 merged_from: ["wiki/papers/2509.04869.md"]
-
-
 ---
 
 # Reduced density matrix description of high-harmonic generation in multi-electron atoms: exploring sub-cycle correlation effects
@@ -219,6 +215,17 @@ HHG 自 1987/1988 年在原子蒸气中首次观测以来，一直以单活跃�
 
 来源：[arXiv:2509.04869](https://arxiv.org/abs/2509.04869)（全文 HTML 版，arXiv API 元数据交叉验证）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：HHG 的约化密度矩阵描述（1RDM 精确偶极加速度 + 时变占据数辐射子图像）
+
+**原理**：从 Larmor 公式 I_HHG=(2/3c)|ã(ω)|² 出发：偶极加速度经单粒子约化密度矩阵（1RDM）精确表示 a(t)=Tr[â₁(t)D₁(t)]=Ση_j(t)⟨η_j|â₁|η_j⟩——HHG 为一组独立辐射振子的叠加，天线有效强度由时变占据数 η_j(t) 控制（把多电子 HHG 问题的关联信息压缩进占据数的演化）。
+
+**适用边界**：页面提取限理论框架开头（1RDM 演化方程与关联效应处理在后续）；Larmor 公式偶极辐射近似。
+**代表作**：本文（arXiv:2509.04869）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -227,4 +234,7 @@ HHG 自 1987/1988 年在原子蒸气中首次观测以来，一直以单活跃�
 - [[RABBITT]]
 - [[general-new-idea-20260822]]
 - [[三步模型]]
+- [[强关联体系]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

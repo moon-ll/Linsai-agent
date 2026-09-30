@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_23347-time-dependent-parameters-in-quantum-systems-revisiting-berr"
 type: "papers"
 created: "2026-09-26T22:25:31Z"
-updated: "2026-09-27T04:58:23Z"
+updated: "2026-09-28T04:58:57Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2507.23347-time-dependent-parameters-in-quantum-systems-revisiting-berr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Time-Dependent Parameters in Quantum Systems: Revisiting Berry Phase, Curvature, and Gauge Connections
@@ -101,10 +97,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：含时参数量子系统的 Berry 相位重构（完整波函数规范势 vs 本征态规范势，Berry 场同构）
+
+**原理**：理论推导：用完整含时波函数（而非本征态）定义参数空间规范势 A_Ψ=i⟨Ψ|∇_R|Ψ⟩、Φ_Ψ=−i⟨Ψ|∂t|Ψ⟩，与经典电磁学同构定义 Berry 电场 Ω_Ψ=−∇Φ_Ψ−∂A_Ψ/∂t 与磁感应 B_Ψ=∇×A_Ψ；关键相位分解 |Ψ⟩=e^{iγ_n}·e^{−i∫ε_n dt/ℏ}|n⟩ 给出 A_Ψ=A_n+∫∇Φ_n dt′−∫∇Φ_Ψ dt′——推出 B_Ψ≠B_n（多出一项）而 Ω_Ψ=Ω_n 严格成立：重新审视 Berry 相位/曲率在含时参数下的定义与不变性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心关系 | B_Ψ ≠ B_n（差 ∇_R×∫∇Φ_n dt′）；Ω_Ψ = Ω_n（严格） | 式(32)(34) |
+
+**适用边界**：纯理论推导（无实验/数值/具体材料）；绝热相位分解框架内的结论。
+**代表作**：本文（arXiv:2507.23347）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

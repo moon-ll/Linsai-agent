@@ -1,21 +1,17 @@
 ---
-
-
 title: "2017-1706_08449-dynamical-birefringence-electron-hole-recollisions-as-probes"
 type: "papers"
 created: "2026-08-29T10:28:45Z"
-updated: "2026-09-26T04:57:55Z"
+updated: "2026-09-28T04:58:05Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体"]
+related: ["三步模型", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2017-1706.08449-dynamical-birefringence-electron-hole-recollisions-as-probes.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 动态双折射：电子-空穴再碰撞作为 Berry 曲率探针
@@ -89,12 +85,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +105,13 @@ digest_level: "fulltext"
 **适用边界**：THz 40 ns 准连续驱动（少周期 THz/mid-IR 亚周期动力学未做）；GaAs/AlGaAs 量子阱（WSe₂/莫尔/拓扑绝缘体/交变磁推广未做）；从偏振/阶数依赖反演 Berry 曲率张量的层析算法未建立；散射对 Berry 相位干涉的定量影响未解；与反常霍尔等输运探针的互补判据未建立。
 **代表作**：arXiv:1706.08449；Kane（六带模型）；L'Huillier 等（HSG/HHG 三步模型）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

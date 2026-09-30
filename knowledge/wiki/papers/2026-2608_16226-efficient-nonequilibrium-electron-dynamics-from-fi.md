@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi"
 type: "papers"
 created: "2026-08-29T12:17:52Z"
-updated: "2026-09-26T05:00:31Z"
+updated: "2026-09-29T10:58:21Z"
 tags: []
-related: ["2608.16226", "Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization", "三步模型"]
+related: ["2608.16226", "2608.20306", "Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization", "Wannier函数", "三步模型", "密度泛函微扰理论", "强关联体系", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.16226-efficient-nonequilibrium-electron-dynamics-from-fi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:02Z"
 merged_from: ["wiki/papers/2608.16226.md"]
-
-
 ---
 
 • # Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization
@@ -139,10 +135,35 @@ Gap: 固体 HHG 的绝大多数 ab-initio 模拟停留在独立粒子近似（IP
 - [arXiv 2608.16226](https://arxiv.org/abs/2608.16226)
 - 导入自 hermes 深度分析（2026-09-08T15:00:18Z）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：KCW-EDUS：Koopmans 谱泛函 + Wannier 局域化的高效非平衡电子动力学（RT-HSEX 推广到三维体材料的激子 HHG）
+
+**原理**：把 Koopmans 谱泛函（qKI，GW 级精度免空态求和）+ EDUS 实时密度矩阵传播器（Wannier 基，规避 Bloch 基规范不连续）+ DFPT 屏蔽库仑矩阵元缝合成 KCW-EDUS 框架（Quantum ESPRESSO + Wannier90 生态）；密度-密度近似（只保留轨道密度项、丢弃相干项——相干项在库仑核最大区域剧烈变号积分抵消）把 SEX 自能从 O(Nw⁴NR²) 降到 O(Nw²NR)、存储从 Nw⁴NR³ 降到 Nw²NR。核心物理结论：Si（3000 nm、5×10¹¹ W/cm²）中 IPA 与 HSEX 谱几乎无差别（多体作用主要是重整化准粒子带结构）；LiF（1500 nm、1.2×10¹³ W/cm²）中 HSEX 谐波在激子共振（13.3 eV ≈ H17、21.5 eV ≈ H27）处选择性增强——弱屏蔽宽禁带体系中 HHG 探测的是关联电子-空穴激发而非单纯准粒子带结构。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | Quantum ESPRESSO LDA + ONCV 赝势（pseudo-dojo 0.4.1）；实验晶格 Si 5.44 Å/GaAs 5.65 Å/LiF 4.03 Å；截断 Si 60 Ry、GaAs/LiF 80 Ry（密度与势 240/320 Ry）；8×8×8 k 网格；吸收：Si/GaAs 8 带 sp³ MLWF、LiF 10 带；HHG：LiF 7 带、Si 8 带原子中心 s/p 模型 + WannierBerri 对称化（消除 MLWF 反演破缺伪偶次谐波）；Si HHG 驱动：3000 nm、5×10¹¹ W/cm²、200 fs | 研究方法·计算细节 |
+| 密度-密度近似 | Hartree 项 Wannier 基严格对角（δnmδR0）；SEX 项 Σ = −W_nm(R)ρ_nm(R)；GaAs 中 W(R) 快衰减但密度矩阵长程、LiF 相反——乘积（HSEX 自能）都短程；LiF 吸收谱 4×4×4 R 网格（30 Bohr）与 8×8×8（60 Bohr）不可区分 | 研究方法·密度-密度近似 / 主要发现 |
+| 线性基准 | Si/GaAs/LiF 的 HSEX 吸收谱（与实验第一峰对齐后）与 G0W0+BSE 及实验吻合良好；IPA 完全缺失激子峰；LiF 激子峰 13.3 eV 深居于 qKI 准粒子带隙 15.3 eV 之内 2 eV | 主要发现与核心结论·线性区光谱精度 |
+
+**适用边界**：静态平衡屏蔽（绝热 HSEX——强非平衡/驱动周期内屏蔽来不及响应场景可能失效，需动态屏蔽修正量级估计）；密度-密度近似依赖 Wannier 局域性（金属/强关联/莫尔超晶格等衰减不快体系需验证）；全部算例为三维块体（二维/异质结/表面/量子几何体系未探）；激子动力学的时域分解（e-h 对形成/退相干/屏蔽演化的时间分辨）未报告；HHG 谱绝对产率/相位/偏振/角分辨与实验的定量对比未做。
+**代表作**：EPFL/Madrid/CNR/PSI 团队（arXiv:2608.16226）。强场接口：材料激子束缚能小时（Si 型）IPA+QP 够用、激子峰深入带隙时（LiF 型）反演物理对象本身变——HHG 反演 σ_solid 与 Berry 曲率的适用判据；ZnO（激子束缚 60 meV）属弱激子侧反演框架安全；与 SBE（半经典多带）+ Maxwell（宏观传播）构成固体 HHG 理论三层（微观关联/半经典/传播）——关联修正微观电流源 + 传播重塑宏观谱形互补对接，界定反演误差预算两端。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2608.16226]]
+- [[2608.20306]]
 - [[Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization]]
+- [[Wannier函数]]
 - [[三步模型]]
+- [[密度泛函微扰理论]]
+- [[强关联体系]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

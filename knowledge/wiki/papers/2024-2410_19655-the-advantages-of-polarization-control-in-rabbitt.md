@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2410_19655-the-advantages-of-polarization-control-in-rabbitt"
 type: "papers"
 created: "2026-08-29T12:25:28Z"
-updated: "2026-09-26T04:58:22Z"
+updated: "2026-09-28T04:58:31Z"
 tags: []
-related: ["2410.19655", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配"]
+related: ["2410.19655", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "自由电子激光"]
 source_raw: "2024-2410.19655-the-advantages-of-polarization-control-in-rabbitt.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2410.19655"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:19Z"
 merged_from: ["wiki/papers/2410.19655.md"]
-
-
-
 ---
 
 # 偏振控制对 RABBITT 的优势：系统性理论研究
@@ -276,14 +270,6 @@ RABBITT 是阿秒科学中通过 XUV+IR 双光子干涉重建阿秒脉冲链时�
 **DOI**：https://doi.org/10.48550/arXiv.2410.19655
 **关联文献（核心）**：Kheifets & Xu, J. Phys. B 56, 155601 (2023); Liao et al., Phys. Rev. A 109, 043104 (2024); Boll & Fojón, J. Phys. B 50 (2017); Hockett, J. Phys. B 50, 154002 (2017); Maroju et al., Nature 578, 386 (2020)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.19655]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -310,3 +296,13 @@ RABBITT 是阿秒科学中通过 XUV+IR 双光子干涉重建阿秒脉冲链时�
 **适用边界**：限于无结构连续谱、固定 IR 强度（2.5×10⁻³ a.u.，微扰区，未含隧穿/多光子竞争）、原子体系（Ne/He，未涉分子）、XUV 相位锁定（φ_N=0）条件；自电离共振区与强场区结论不适用。
 **代表作**：Popova, Yudin, Grum-Grzhimailo & Gryzlova (2024), arXiv:2410.19655
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.19655]]
+- [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[相位匹配]]
+- [[自由电子激光]]
+<!-- /linsai-wikilinks -->

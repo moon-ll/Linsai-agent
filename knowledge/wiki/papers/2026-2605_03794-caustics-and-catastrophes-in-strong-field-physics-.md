@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-"
 type: "papers"
 created: "2026-08-29T15:46:48Z"
-updated: "2026-09-26T04:59:54Z"
+updated: "2026-09-28T04:59:45Z"
 tags: []
-related: ["2026-2603_15786-physics-informed-neural-networks-for-solving-saddl", "2508.14212", "2603.15786", "2605.03794", "A unified perspective of high-harmonic generation in gases and solids", "Caustics and catastrophes in strong-field physics: Picard-Lefschetz theory as a universal approach to saddle-point methods in attosecond science", "Corkum", "三步模型", "波形控制", "相位匹配"]
+related: ["2026-2603_15786-physics-informed-neural-networks-for-solving-saddl", "2508.14212", "2603.15786", "2605.03794", "A unified perspective of high-harmonic generation in gases and solids", "Caustics and catastrophes in strong-field physics: Picard-Lefschetz theory as a universal approach to saddle-point methods in attosecond science", "Corkum", "三步模型", "波形控制", "相位匹配", "量子度规"]
 source_raw: "2026-2605.03794-caustics-and-catastrophes-in-strong-field-physics-.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:36Z"
 merged_from: ["wiki/papers/2605.03794.md"]
-
-
 ---
 
 # Caustics and catastrophes in strong-field physics: Picard-Lefschetz theory as a universal approach to saddle-point methods in attosecond science
@@ -233,4 +229,21 @@ Gap: 强场半经典积分（HHG dipole、direct ionization）传统上用 saddl
 - [[三步模型]]
 - [[波形控制]]
 - [[相位匹配]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：强场物理中的焦散与突变理论（Picard-Lefschetz 最速下降流 + Colour switchover λ∈[0,1] 单色→双色平滑过渡）
+
+**原理**：Picard-Lefschetz 理论：积分轮廓变形到复平面，downwards flow 将每个临界点关联到其收敛域（thimble），积分值=各 thimble 贡献加权求和；SFA 框架下强场电离为振荡积分、HHG 偶极矩为二维振荡积分；Colour switchover 方案从单色平滑过渡到强双色场 E(t;λ)=(1−λ)E_ω+λE_{ω,3ω}——焦散与突变结构控制强场物理。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Colour switchover | λ∈[0,1]；E(t;λ)=(1−λ)E_ω(t)+λE_{ω,3ω}(t) | §物理应用 |
+
+**适用边界**：页面提取限方法框架（焦散/突变物理结果在后续）。
+**代表作**：本文（arXiv:2605.03794）
+*方法卡回补 2026-09-28*

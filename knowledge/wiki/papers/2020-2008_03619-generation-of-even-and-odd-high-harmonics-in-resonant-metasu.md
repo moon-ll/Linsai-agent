@@ -1,21 +1,17 @@
 ---
-
-
 title: "2020-2008_03619-generation-of-even-and-odd-high-harmonics-in-resonant-metasu"
 type: "papers"
 created: "2026-08-29T15:19:04Z"
-updated: "2026-09-26T04:57:58Z"
+updated: "2026-09-28T04:58:08Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2008.03619-generation-of-even-and-odd-high-harmonics-in-resonant-metasu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Generation of even and odd high harmonics in resonant metasurfaces using single and multiple ultra-intense laser pulses
@@ -90,12 +86,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -117,3 +107,11 @@ digest_level: "fulltext"
 **适用边界**：H8 以上受 GaP 间接吸收边与材料不透明限制（VUV 扩展需换宽带隙材料 GaN/金刚石）；偶次效率受 DRA 内晶体主轴取向不利限制（理论可提升两个数量级，未实现）；PPT/Keldysh 电离率估算不含真实能带/各向异性/非局域响应；单脉冲光束空间分布平滑了损伤阈值处 HHG 跃变（统计不均匀性未量化）；CEP 依赖与亚周期控制未探；无片上集成（波导/微腔）演示。
 **代表作**：arXiv:2008.03619；CdO ENZ/硅超表面共振 HHG 前作（背景对比）；关联交变磁/莫尔超表面探针方向
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

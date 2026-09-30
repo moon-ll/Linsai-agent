@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2407_15253-keldysh-tuning-of-photoluminescence-in-a-lead-halide-perovsk"
 type: "papers"
 created: "2026-08-29T08:11:44Z"
-updated: "2026-09-26T04:58:15Z"
+updated: "2026-09-28T04:58:25Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["arpes", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2407.15253-keldysh-tuning-of-photoluminescence-in-a-lead-halide-perovsk.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Keldysh tuning of photoluminescence in a lead halide perovskite crystal
@@ -91,9 +87,29 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CsPbBr₃ 光致发光的 Keldysh 调控实验（宽谱泵浦 0.2–1.55 eV 扫场强 + Landau-Dykhne 两带理论）
+
+**原理**：溶液法单晶 CsPbBr₃（带隙 Δ≈2.3 eV，蓝宝石片限域生长 ~2 mm 薄片，室温真空腔）：Ti:Sa（13 mJ/1 kHz/1.55 eV）+ OPA 信号/闲频（0.50–1.55 eV）+ GaSe 差频（≤0.50 eV）覆盖宽泵浦谱，脉宽 ~200 fs；线栅偏振器（中红外）或半波片+薄膜偏振器（近红外）调场强，光斑 100–350 µm；PL 由 50× 物镜 + 光谱仪/PMT 收集（峰位线型变化小→点探测器光谱滤波高灵敏测 I_PL）；定量分区拟合：多光子区 I_PL∝E^{2a}、绝热隧穿区 I_PL∝E·exp(−πE_th/E)；理论用一维两带半导体 Landau-Dykhne 形式算动量依赖跃迁概率 P_p，全 BZ 积分给电子-空穴对产生率 Γ，覆盖多光子-隧穿整个 Keldysh 交叉区。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 晶体/带隙 | CsPbBr₃ 单晶，Δ≈2.3 eV；蓝宝石限域生长，横向 ~2 mm；室温 | §材料体系 |
+| 泵浦源 | Ti:Sa Legend Elite Duo 13 mJ/1 kHz/1.55 eV/800 nm；OPA TOPAS-Prime-HE 0.50–1.55 eV；GaSe 差频 ≤0.50 eV；脉宽 ~200 fs；光斑 100–350 µm | §泵浦源 |
+| 拟合判据 | 多光子区拟合上限 γ<2–3；隧穿区下限 γ≲1（部分放宽至略大于 1） | §定量分析 |
+
+**适用边界**：一维两带模型（真实三维带结构/激子效应简化）；分区拟合在 γ≈1 交叉区有重叠歧义；强场下样品损伤阈值限制最大场强扫描。
+**代表作**：本文（arXiv:2407.15253）；泵浦链：Coherent Legend Elite Duo + TOPAS-Prime-HE + GaSe
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

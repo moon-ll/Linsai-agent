@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_14710-anomalous-temperature-dependence-of-local-magnetic-fields-in"
 type: "papers"
 created: "2026-09-26T12:23:14Z"
-updated: "2026-09-27T04:58:22Z"
+updated: "2026-09-28T04:58:56Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2507.14710-anomalous-temperature-dependence-of-local-magnetic-fields-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # MnTe 中热驱动的 Néel 矢量再取向：µSR 揭示交变磁自旋重取向相变
@@ -79,10 +75,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MnTe 局域磁场反常温度依赖的 µSR 研究（Bridgman 单晶 + MuFinder 停驻位点 + Stevens 唯象）
+
+**原理**：Bridgman 法 MnTe 单晶（5N8/6N 原料，1150 °C 保温 10 h、0.03 °C/min 缓冷至 900 °C，晶锭 ~8 mm×3 cm）；µSR（PSI SµS GPS）：零场测局域内场、弱横向场 10 mT 区分磁/非磁体积分数、FFT 提取内场分布（µ 子寿命 2.2 µs）；MuFinder+muesr 偶极场计算定 µ 子停驻位点 6g≈(1/2,0,0)；XRD（Cu Kα，2θ 至 140°）提 a/c；DFT：CASTEP PBEsol+U=4 eV（Mn-3d），3×3×2 超胞、800 eV、2×2×2 k 点；唯象：Mn 单离子各向异性 Stevens 哈密顿量（B₂⁰/B₄⁰/B₄³）导出 H∝K_out δ²−K_in δcos3φ——Néel 矢方向由 K_in²/K_out 的 cos6φ 依赖决定（解释局域场反常温度依赖）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 生长 | Mn 5N8/Te 6N；10⁻⁶ mbar 密封；1 °C/min→1150 °C×10 h；0.03 °C/min→900 °C | §样品 |
+| µSR | PSI SµS GPS；ZF + wTF 10 mT；µ 子寿命 2.2 µs；停驻位点 6g≈(1/2,0,0) | §µSR |
+| DFT | CASTEP PBEsol+U=4 eV；3×3×2 超胞；800 eV；2×2×2 k 点；收敛 <2 meV/atom | §DFT |
+
+**适用边界**：等磁畴布居下中子衍射不敏感（a 与 a* 组态结构因子相同——故用 µSR）；Stevens 三系数截断；页面提取限方法节（反常温度依赖数值在结果）。
+**代表作**：本文（arXiv:2507.14710）；工具链：PSI SµS + MuFinder + muesr + CASTEP
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_29351-electronic-damage-suppression-in-x-ray-diffraction"
 type: "papers"
 created: "2026-09-05T04:52:58Z"
-updated: "2026-09-26T05:00:21Z"
+updated: "2026-09-28T05:00:08Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "自由电子激光"]
 source_raw: "2026-2607.29351-electronic-damage-suppression-in-x-ray-diffraction.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -68,11 +64,6 @@ digest_level: "abstract"
   - 原始材料：2026-2607.29351-electronic-damage-suppression-in-x-ray-diffraction.md
   - 蒸馏时间：2026-09-05T04:52:23Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -84,3 +75,10 @@ digest_level: "abstract"
 **适用边界**：摘要级来源：模拟仅覆盖金刚石与硅两体系（复杂有机体系普适性未知）；阿秒硬 X 射线通量能否支撑成像衍射计数、信噪比与损伤抑制的 trade-off 未覆盖；随脉宽的定量标度规律未给出；提高光子能量降损伤的机制细节（光电离截面/内壳层通道）待读原文；与现有'diffract-before-destroy'策略的定量优势对比缺失。
 **代表作**：Lipp/Inoue/Ziaja，arXiv:2607.29351
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[自由电子激光]]
+<!-- /linsai-wikilinks -->

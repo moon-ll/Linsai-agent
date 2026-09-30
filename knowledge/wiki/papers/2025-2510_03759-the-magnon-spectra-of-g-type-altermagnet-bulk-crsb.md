@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2510_03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb"
 type: "papers"
 created: "2026-09-26T11:33:38Z"
-updated: "2026-09-27T04:58:27Z"
+updated: "2026-09-28T04:59:06Z"
 tags: []
-related: ["arpes", "交变磁体"]
+related: ["2510.03759", "arpes", "交变磁体", "量子度规"]
 source_raw: "2025-2510.03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # The magnon spectra of g-type altermagnet bulk CrSb
@@ -76,9 +72,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：g 型交变磁体 CrSb 磁振子谱的 MBPT 计算（FLEUR FLAPW + SPEX cRPA + MLWF 投影 W）
+
+**原理**：电子结构：FLEUR 全电子 FLAPW（GGA-PBE，l_max=10，间隙截断 4.5 bohr⁻¹，MT 半径 Cr 2.51/Sb 2.53 bohr，24×24×18 k 网格；a=b=4.108 Å、c=5.440 Å 合实验；AFM 金属，Cr 磁矩 ±2.79 µB）；磁振子：SPEX MBPT 框架——χ_KS 四面体 BZ 求和、W 在 cRPA 内计算（梯子图顶点修正），WANNIER90 构造 Cr 3d+Sb 4p 共 16 MLWF 投影 W（12×12×10 k、500 带、混合乘积基 L_max=5/G_max=4，W 同原子静态局域近似）；响应 χ⁻⁺=χ⁻⁺_KS/(1−W⁻⁺χ⁻⁺_KS)（30×30×30 采样，至 2.5 eV 步长 5 meV）；为满足 Goldstone 定理 W 缩放 λ≈1.24；寿命由 TMS 虚部谱峰 FWHM 反比估计，与 INS 截面对应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | FLEUR FLAPW；GGA-PBE；l_max=10；间隙 4.5 bohr⁻¹；24×24×18；a=b=4.108 Å、c=5.440 Å；±2.79 µB | §电子结构计算 |
+| W 计算 | cRPA；16 MLWF（Cr 3d+Sb 4p）；12×12×10 k、500 带、L_max=5、G_max=4；W 缩放 λ≈1.24 | §磁振子谱计算 |
+| 采样 | 30×30×30 k 网格；能量至 2.5 eV、步长 5 meV | §响应函数采样 |
+
+**适用边界**：W 同原子静态局域近似（金属中 W 短程论证）；W 缩放 λ 为满足 Goldstone 定理的经验修正；页面提取限方法节（磁振子谱数值在结果）。
+**代表作**：本文（arXiv:2510.03759）；工具链：FLEUR + SPEX + WANNIER90
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.03759]]
 - [[arpes]]
 - [[交变磁体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

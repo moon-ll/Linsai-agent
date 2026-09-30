@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2504_03599-optical-high-harmonic-generation-in-dirac-materials"
 type: "papers"
 created: "2026-08-29T12:40:26Z"
-updated: "2026-09-26T04:58:40Z"
+updated: "2026-09-28T04:58:44Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2025-2504.03599-optical-high-harmonic-generation-in-dirac-materials.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Optical high harmonic generation in Dirac materials
@@ -110,10 +106,29 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：狄拉克材料光学 HHG 的全量子含时狄拉克方程求解（1D/2D 库仑杂质'原子'模型 + Whittaker 本征态）
+
+**原理**：全量子理论直接求解含时狄拉克方程：一维'原子'=石墨烯纳米带库仑杂质（H=[[0,−i∂x−i],[−i∂x+i,0]]−α/(a+|x|)，自然单位 ℏ=v_F=M=1），本征函数 Whittaker 函数 W_μ,ν 表示、连续性+归一化解本征值；二维'原子'=单层石墨烯库仑杂质二维狄拉克方程——以狄拉克'原子'体系研究光学 HHG（含里德堡态/康普顿型机制等相对论性光学现象）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 单位制 | 自然单位 ℏ=v_F=M=1；杂质参数 α、位移长度 a | §体系构造 |
+
+**适用边界**：页面提取限体系构造节（HHG 谱结果与驱动参数在后续）；理想狄拉克方程（晶格色散的高能截断外失效）；库仑杂质模型非真实材料势。
+**代表作**：本文（arXiv:2504.03599）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

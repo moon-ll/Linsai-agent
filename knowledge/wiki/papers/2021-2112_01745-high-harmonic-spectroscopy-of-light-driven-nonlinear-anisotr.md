@@ -1,21 +1,17 @@
 ---
-
-
 title: "2021-2112_01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr"
 type: "papers"
 created: "2026-08-29T08:06:49Z"
-updated: "2026-09-26T04:57:59Z"
+updated: "2026-09-28T04:58:10Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2112.01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 高次谐波光谱学研究光驱动非线性各向异性反常霍尔效应
@@ -136,15 +132,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -172,3 +159,14 @@ digest_level: "fulltext"
 
 **适用边界**：两能带有效模型、0 K 理想晶格、单一波长/强度/脉宽，未含关联、自旋-轨道细节与有限温/无序，未与具体实验对照；仅适用于反演对称保持且 TRS 破缺的磁性外尔半金属（此时只产生奇次反常谐波）。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

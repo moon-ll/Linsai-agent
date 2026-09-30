@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_17199-spin-valley-layer-coupling-with-dual-control-via-s"
 type: "papers"
 created: "2026-08-29T14:56:11Z"
-updated: "2026-09-26T05:00:18Z"
+updated: "2026-09-28T05:00:06Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.17199-spin-valley-layer-coupling-with-dual-control-via-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Spin-valley-layer coupling with dual control via stacking and electric field in antiferromagnetic bilayer Janus YIBr
@@ -64,4 +60,26 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：反铁磁双层 Janus YIBr 的自旋-能谷-层耦合双重调控（DFT+U + Kubo Berry 曲率 + 低能有效模型拟合）
+
+**原理**：VASP DFT+U（PAW，GGA-PBE，SOC 自洽含入，Y 用 U=2 eV，DFT-D3 色散，Janus 偶极修正）系统计算六种高对称双层堆垛（AA1-3/AB1-3）；堆垛切换磁各向异性易轴（面外↔面内）从而切换自旋-能谷-层耦合模式；Berry 曲率用 VASPBERRY（Kubo 公式）计算——AA 堆垛两价带（分属两层）同谷同号 Berry 曲率（K 点 +14 Å² 总和）产生能谷霍尔效应，AB 堆垛两层反号形成层锁定隐藏 Berry 曲率产生层霍尔效应；低能有效模型 H0(k) = −√(αk²+β) + 自旋-能谷-层耦合项 λ1/λ2/λ3 解析价带顶；外电场（z 方向 ±0.05 V/Å）进一步增强自旋劈裂并调控能谷极化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP PAW GGA-PBE；15×15×1 Γ 中心 k 网格；截断 450 eV；能量收敛 10⁻⁶ eV、力 0.01 eV/Å；真空 ≥30 Å；U(Y) = 2 eV；DFT-D3 | 研究方法 |
+| 结构与磁性 | a = 3.96 Å；Y-I 3.12 Å、Y-Br 2.94 Å；层间距 3.74 Å（AA1）/3.73 Å（AB2）/3.19 Å（其余）；全部堆垛 AFM 基态；易轴：AA1/AA2/AB2 面外 [001]，AA3/AB1/AB3 面内 | 主要发现与核心结论 |
+| 自旋劈裂与能谷极化 | 面外易轴：AA 堆垛 K/K' 自旋劈裂 64–98 meV、K-K' 能量差最多 17 meV；AB 堆垛劈裂 17–24 meV、K-K' 差 80–81 meV；面内易轴劈裂仅 0–17 meV、谷差 0；有效模型 AA2：λ2 = −2 meV、λ3 = 40.8 meV；AB2：λ1 = 40.5 meV、λ2 = 11 meV、λ3 = 0 | 主要发现与核心结论 |
+| 电场调控 | 0.05 V/Å 下 AA1 与 AB2 的 K/K' 自旋劈裂均约 0.4 eV；AA1 在 0.02 V/Å 获 80 meV 能谷极化、可在 −80 至 +80 meV 连续调（可调反常能谷霍尔）；对比：双层 YI2 0.1 V/Å 达 106 meV、单层 MnBr 0.3 V/Å 变化 <1 meV；AB2 电场不改谷极化方向但切换空穴自旋/层归属（层锁定反常能谷霍尔） | 主要发现与核心结论·外电场效应 |
+| 能带参数 | 价带 Dirac 型色散窗口 ≥0.3 eV；α（K-Γ）= 2.124–2.370 eV²·Å²、（K-M）= 7.870–8.643 eV²·Å²；β（K-Γ）= 0.015–0.017 eV²；AA1 面外易轴空穴有效质量 0.41–0.46 me | 主要发现与核心结论 |
+
+**适用边界**：纯第一性原理（双层 Janus YIBr 可合成性/热稳定性/层间滑移能垒未验）；零温基态（磁涨落/声子/激子修正未含）；能谷霍尔/层霍尔电导未做独立量子输运量化；强场超快调控为展望；GGA+U 对强关联 Y 3d 描述有限（HSE/GW 可能改带隙与能带序）；衬底屏蔽与栅极几何对有效电场的改变未建模。
+**代表作**：arXiv 2607.17199（双层 Janus YIBr 自旋-能谷-层三自由度）。强场接口：0.02 V/Å 即 80 meV 能谷极化 → 低功耗能谷电子学；少周期强场非平衡翻转自旋/能谷/层布居 + 阿秒分辨 K/K' 与上下层退相干为自然延伸。
+*方法卡回补 2026-09-28*

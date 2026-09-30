@@ -2,9 +2,9 @@
 title: "Bethe-Salpeter方程"
 type: "concepts"
 created: "2026-09-27T12:39:56Z"
-updated: "2026-09-27T12:39:56Z"
+updated: "2026-09-28T04:57:53Z"
 tags: ["BSE", "激子", "第一性原理"]
-related: ["Berry曲率", "DFPT", "紧束缚模型", "高次谐波产生"]
+related: ["Berry曲率", "DFPT", "三步模型", "交变磁体", "紧束缚模型", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -51,6 +51,8 @@ Bethe-Salpeter equation 的核心原理与直觉锚点，配合 [[高次谐波�
 
 - [[Berry曲率]]
 - [[DFPT]]
+- [[三步模型]]
+- [[交变磁体]]
 - [[紧束缚模型]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2607_22532-supermoiré-trapped-quadrupolar-exciton"
 type: "papers"
 created: "2026-09-25T17:49:23Z"
-updated: "2026-09-26T04:59:18Z"
+updated: "2026-09-28T10:52:51Z"
 tags: []
-related: ["强场超快"]
+related: ["2607.22532", "强场超快"]
 source_raw: "2025-2607.22532-supermoiré-trapped-quadrupolar-exciton.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Supermoiré 捕获的四极激子：异质三层中超moiré势阱稳定电可调亮/暗四极激子态
@@ -104,8 +100,27 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超莫尔囚禁四极激子的测量（WS₂/WSe₂/WS₂ 三层 edge-aligned 双栅 + 4 K PL）
+
+**原理**：双栅 WS₂/WSe₂/WS₂ 异质三层（edge-aligned 对准，hBN 封装，石墨烯顶栅+Ti/Au 背栅，真空 150 °C 退火 3 h）：顶层扭角 1.9°/底层 0.7° 形成超莫尔；电场平行板模型 F=(ε_hBN/ε_TMD)(V_T/d_T−V_B/d_B)；4 K PL（NA=0.5 背反射，1800 lines/mm，633 nm CW/6 µW，光斑 ~1.5 µm）观测超莫尔囚禁四极激子。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构参数 | 扭角 1.9°（顶）/0.7°（底）；d_T≈6.5 nm、d_B≈13 nm；ε_hBN=3.9、ε_TMD=7.2 | §关键结构参数 |
+| 光学 | 4 K（Montana）；NA=0.5；633 nm/6 µW；光斑 ~1.5 µm | §光学测量 |
+
+**适用边界**：页面提取限方法节（四极激子束缚能/阵列结果在正文）；edge-aligned 对准精度限制超莫尔周期均匀性。
+**代表作**：本文（arXiv:2607.22532）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.22532]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

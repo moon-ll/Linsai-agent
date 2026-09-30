@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2510_22036-nonlinear-phononic-slidetronics"
 type: "papers"
 created: "2026-09-27T03:29:16Z"
-updated: "2026-09-27T04:58:28Z"
+updated: "2026-09-28T10:52:49Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["2510.22036", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2510.22036-nonlinear-phononic-slidetronics.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 非线性声子滑动电子学（Nonlinear Phononic Slidetronics）：h-BN 双层中铁电极化的超快翻转
@@ -123,9 +119,28 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非线性声子 slidetronics（VASP+phonopy 全参数化半经典运动方程）
+
+**原理**：DFT（VASP）+ 冻声子法（phonopy）算声子频率/本征矢/Raman 张量/非线性声子耦合，为半经典运动方程提供全部参数——非线性声子 slidetronics（滑移铁电的非线性声子控制机制）。设置：PBE+GGA，600 eV，11×11×1 MP，力 10⁻⁴ eV/Å。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP；PBE+GGA；600 eV；11×11×1 MP；力 10⁻⁴ eV/Å | §第一性原理计算 |
+
+**适用边界**：页面提取限第一性原理参数（半经典运动方程与 slidetronics 机制结果在后续）；冻声子法限简谐基础上的非线性展开。
+**代表作**：本文（arXiv:2510.22036）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.22036]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

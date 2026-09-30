@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2504_14821-band-spin-valley-coupled-exciton-physics-in-antiferromagneti"
 type: "papers"
 created: "2026-09-26T12:54:07Z"
-updated: "2026-09-27T04:58:18Z"
+updated: "2026-09-28T04:58:46Z"
 tags: []
-related: ["2609.01844", "Band-spin-valley coupled exciton physics in antiferromagnetic MnPS3", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快"]
+related: ["2609.01844", "Band-spin-valley coupled exciton physics in antiferromagnetic MnPS3", "Berry曲率", "Bethe-Salpeter方程", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2504.14821-band-spin-valley-coupled-exciton-physics-in-antiferromagneti.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:49Z"
 merged_from: ["wiki/papers/2504.14821.md"]
-
-
 ---
 
 • # Band-spin-valley coupled exciton physics in antiferromagnetic MnPS3
@@ -222,15 +218,36 @@ MnPS₃属于**层状过渡金属磷硫属化合物 MPX₃（M=Mn/Ni/Fe, X=S/Se�
 - **非平衡超快动力学**：与课题general-berry-mnps3-rashba-20260816相关的coherent phonon驱动NRSS（Rajpurohit 2026, NRSS 2609.01844）思路互补，可探讨**THz驱动自旋-谷-激子耦合的瞬态相干操控**。
 - **与课题核心问题连接**：本研究确立MnPS₃作为"带-自旋-谷耦合激子"新范式，为后续在强场非线性光学（高次谐波）中**以激子作为Berry曲率/磁性子体相探针**提供理论基础——亮激子B1的能量与能谷各向异性或可成为强场读出磁序的新通道。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MnPS₃ 带自旋谷耦合激子的 GW-BSE 计算（磁序调控激子物理）
+
+**原理**：GW-BSE 计算反铁磁单层 MnPS₃：GW 带隙 3.52 eV、亮激子 B1（v2→c1）2.71 eV/结合能 0.99 eV（合多层 20 K 实验 2.846 eV）；巨交换劈裂 Δ_x^B=650/695 meV（K/−K，比 TMDC 大十倍，源于大带隙+弱屏蔽 ε≈2+μ_B≈4.69m_e）；谷劈裂 D1=123 meV；无 SOC 对照：谷极化源于 SOC、实空间束缚源于库仑；AFM→FM 带隙降至 2.52 eV、谷极化消失——磁序是调控激子物理的旋钮。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| GW/BSE | E_G≈3.52 eV；B1：2.71 eV/0.99 eV；Δ_x^B=650/695 meV；Δ_x^D=501/671 meV | §主要发现 |
+| 有效质量 (m_e) | v2 空穴 −0.687/−0.645；v1 空穴 1.084/1.087；c1 电子 0.555/0.567；μ_D 0.361/0.366；μ_B 2.888/4.689 | §主要发现 |
+| 谷劈裂 | D1=123 meV；B1=−9.8 meV | §主要发现 |
+
+**适用边界**：单发 G0W0；U=5 eV 单值；共线磁构型；单层 T=0 平衡态；数据未公开。
+**代表作**：本文（arXiv:2504.14821）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2609.01844]]
 - [[Band-spin-valley coupled exciton physics in antiferromagnetic MnPS3]]
 - [[Berry曲率]]
+- [[Bethe-Salpeter方程]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

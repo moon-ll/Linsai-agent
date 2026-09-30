@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di"
 type: "papers"
 created: "2026-09-27T01:04:42Z"
-updated: "2026-09-27T04:58:46Z"
+updated: "2026-09-28T18:53:55Z"
 tags: []
-related: ["RABBITT", "量子几何反演"]
+related: ["2606.28586", "RABBITT", "贝里联络", "量子几何反演", "量子度规"]
 source_raw: "2026-2606.28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 构造者理论光学时间：延迟、相位与 Fisher 可分辨性作为物理任务
@@ -104,9 +100,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：构造者理论光学时间框架（延迟/相位/同步作为任务等价类 + Fisher 不可能性边界三分类，概念框架）
+
+**原理**：用 Deutsch-Marletto 构造者理论重组光学时间的解释结构：场基底 S_F、参考基底 S_C、记录基底 S_R 三类基底下，任务 T: x_F⊗x_C⊗x_R → y 定义操作等价类——两延迟实现属同一操作延迟类当且仅当所有允许比较任务的记录分布在容差 ε 内不可分辨；相位-延迟等价任务给出 ϕ=ωτ 换算合法的条件（需锐频率参考 + 干涉比较任务）；命题 1：时间属性仅在能映射到可分辨记录的任务类下操作可定义；命题 2：Cramér-Rao 下界 = 局域时间估计任务的构造论不可能性边界，不可能性分三类——结构性（F=0）、资源受限型（光子数/带宽/可见度/探测器抖动/参考稳定度不足，可改善资源解决）、根本型（量子可分辨性极限，加资源无解）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 干涉仪延迟构造体 | 平衡干涉仪可见度 V：p_±(ϕ) = ½[1±Vcosϕ]；相位 Fisher 信息 F_ϕ = V²sin²ϕ/(1−V²cos²ϕ)；N 个独立光子 ∆τ ≥ 1/(ω√(NF_ϕ))；V = 1.0/0.8/0.5 序列演示资源受限型不可能性扩大 | 主要发现与核心结论（式 23-26） |
+| 色散群延迟构造体 | k(ω)L ≈ k₀L + (ω−ω₀)τ_g + ½(ω−ω₀)²β₂L；τ_g = d[k(ω)L]/dω；β₂L = 0/0.8/2.0/4.0 展宽序列——色散降低时序/延迟任务精度 | 主要发现与核心结论（式 28-29） |
+| 双缝算例 | Fraunhofer I(θ) = I₀(sinβ/β)²cos²γ（β = πa sinθ/λ、γ = πd sinθ/λ）；路径延迟 ∆τ(θ) = d sinθ/c、相位 ϕ(θ) = 2πd sinθ/λ = 2γ；λ=633 nm、a=30 µm、d=150 µm 与电磁远场计算逐点一致（残差 ~1e−15） | 主要发现与核心结论（式 31-40） |
+
+**适用边界**：纯概念框架（无新实验/新数值方法/新预测；双缝例子被批评为概念循环——记录分布仍需 Maxwell 解给出）；仅经典 Fisher 信息（quantum Fisher information 仅作展望，非正交性/测量扰动/no-cloning 量子约束未形式化）；不含新实验参数（方法密度低）；外部边际信息量有限，定位为奠基性论证而非方法文献。
+**代表作**：arXiv 2606.28586（蒸馏 2026-09-27）。用途：阿秒定时学的概念地基——streaking/RABBITT 的 ϕ=ωτ 换算与 HHG 相位反演获得形式基础；'资源清单'思维（N、带宽、V、抖动、参考稳定度进入 Fisher 边界）可作方案写作的精度论证模板。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.28586]]
 - [[RABBITT]]
+- [[贝里联络]]
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_17329-time-resolving-the-birth-of-photoelectrons-in-stro"
 type: "papers"
 created: "2026-08-29T15:12:20Z"
-updated: "2026-09-26T04:59:43Z"
+updated: "2026-09-28T04:59:36Z"
 tags: []
-related: ["2603.17329", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2603.17329", "RABBITT", "general-attosecond-streaking-20260822", "自由电子激光", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2603.17329-time-resolving-the-birth-of-photoelectrons-in-stro.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:24Z"
 merged_from: ["wiki/papers/2603.17329.md"]
-
-
 ---
 
 # Time-resolving the birth of photoelectrons in strong-field ionization with an isolated attosecond pulse
@@ -202,6 +198,18 @@ IAP 参数：E₀ = 0.01 或 0.015 a.u.，ω₀ = 0.88 或 1.2 a.u.，τ_E = 15�
 - [[2603.17329]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
+- [[自由电子激光]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒光电子出生时间的干涉分辨（目标 EWP + 参考 IAP EWP 相干干涉三谱重构 W(E,t_x)）
+
+**原理**：相干干涉：目标 EWP（驱动脉冲产生）与后续 IAP 参考 EWP 干涉，三张光电子能谱重构目标波包 W(E,t_x)=[P(E,t_x)−P₀(E)−P_x(E)]/(2√P_x)=a₀(E)cos(τ_D E+φ₀−φ_x)，其中 τ_D=τ₀(E)−t_x<0 为出生延迟。
+
+**适用边界**：页面提取限理论框架与数值方法开头（数值参数与结果在后续）。
+**代表作**：本文（arXiv:2603.17329）
+*方法卡回补 2026-09-28*

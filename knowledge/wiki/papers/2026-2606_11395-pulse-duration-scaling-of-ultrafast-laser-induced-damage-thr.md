@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_11395-pulse-duration-scaling-of-ultrafast-laser-induced-damage-thr"
 type: "papers"
 created: "2026-08-29T11:29:59Z"
-updated: "2026-09-26T05:00:04Z"
+updated: "2026-09-28T04:59:55Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.11395-pulse-duration-scaling-of-ultrafast-laser-induced-damage-thr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Pulse-Duration Scaling of Ultrafast Laser-Induced Damage Threshold in Hybrid Gratings
@@ -76,4 +72,24 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：混合 MLD-金属光栅激光损伤阈值的脉宽标度模拟（动态 FDTD 耦合电离模型，10–500 fs）
+
+**原理**：2D FDTD 场求解器耦合线性/非线性吸收：光电离、碰撞电离、电子碰撞、电子加热与折射率动态修正全链路；对三种代表性介质-金混合光栅（Néauport 复杂 MLD-Au 底替换 / Guan 六层 HfO₂ 嵌 SiO₂ 柱 / Xu 双层 SiO₂+Au）在各自文献测试脉宽处先与实验 LIDT 对标，再外推 10–500 fs 全区间拟合幂律 LIDT ∝ τ^α。核心发现：α 非普适（0.37–0.63），由材料带隙 + 光栅场分布共同决定——损伤起始材料为 SiO₂ 的设计 α 0.37–0.45（光电离种子后碰撞电离可将电子密度提升近两个量级）、为 HfO₂ 的设计 α≈0.63（带隙小、光电离更快达临界密度、碰撞电离贡献弱）；光栅柱内二维场分布的等离子体生成-场重分布耦合反馈使 α 略高于体材料/平面 MLD 典型值。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 三种设计 | Néauport：DE ~97%，1057 nm，AOI 77.2°；Guan：六层，DE ~95%，800 nm，AOI 53°；Xu：SiO₂+Au 两层，DE ~95%，800 nm，AOI 65°；全部 s 偏振、10–500 fs、模拟延伸至 ps 尺度 | 研究方法 |
+| 场增强与热点 | Néauport（3.2 J/cm²、500 fs）：SiO₂ 柱侧壁场增强 1.32，电子密度 9.8×10²⁰ cm⁻³（近临界 1.0×10²¹）；Guan（0.28 J/cm²、45 fs）：中间 HfO₂ 层 1.54，密度 1.6×10²¹ cm⁻³（临界 1.7×10²¹ @800 nm）；Xu（0.6 J/cm²、30 fs）：柱中部 1.33，密度 1.5×10²¹ cm⁻³ | 主要发现与核心结论 |
+| 标度指数 | 10–500 fs 拟合 α：Néauport/Xu（SiO₂ 起始）0.37–0.45；Guan（HfO₂ 起始）≈0.63；对照：体电介质 30 fs–1 ps α≈0.2–0.4、MLD 光栅 1–30 ps α≈0.22、亚 100 fs 介电镜 α≈0.25 | 主要发现与核心结论 |
+| 实验对标 | 三设计在文献测试脉宽处模拟 LIDT 与实验吻合；Néauport 单点不确定度 ~2%、位置间变化可达 ~10%；Guan/Xu 不确定度 0.02 J/cm² | 主要发现与核心结论 |
+
+**适用边界**：未含电子-晶格耦合与力学效应（双温模型待引入；10 fs 预测可能因多区域高压瞬态超过拉伸强度而略高估）；α 同时依赖带隙与结构场分布，跨材料/结构统一超快标度律难以建立（建议按损伤起始材料分类建表）；短脉冲宽带使热点弥散化的机制未定量；仅三种代表性设计、拓扑优化空间未探。
+**代表作**：Su & Chowdhury（arXiv 2606.11395，混合光栅脉宽标度）。应用接口：PW 级压缩光栅在不同脉宽下的安全注量评估（如 30 fs vs 100 fs）——HHG/中红外强场驱动链路的直接工程参考；FDTD+电离模型可迁移至光栅化/周期性样品的强场响应模拟。
+*方法卡回补 2026-09-28*

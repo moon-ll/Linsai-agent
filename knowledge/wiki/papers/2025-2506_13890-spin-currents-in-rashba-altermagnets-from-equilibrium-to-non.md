@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_13890-spin-currents-in-rashba-altermagnets-from-equilibrium-to-non"
 type: "papers"
 created: "2026-09-26T23:14:30Z"
-updated: "2026-09-27T04:58:21Z"
+updated: "2026-09-28T04:58:52Z"
 tags: []
-related: ["MnPS3", "交变磁体"]
+related: ["MnPS3", "交变磁体", "量子度规"]
 source_raw: "2025-2506.13890-spin-currents-in-rashba-altermagnets-from-equilibrium-to-non.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Rashba-交变磁体中的自旋电流：从平衡态到非线性 regime
@@ -110,9 +106,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）；注：原文在 Sec. III.C 中后段截断，截断之后内容以摘要级信息补全并已在正文标注。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Rashba 交变磁体从平衡到非平衡的自旋流理论（Fermi-Dirac 各阶展开 + 反常速度修正自旋流算符）
+
+**原理**：二维双带 Rashba-altermagnet 在均匀电场下将 Fermi-Dirac 分布展开至 E 各阶，含反常速度的修正自旋流算符算 n 阶自旋流 J⁽ⁿ⁾，分离带速度 J_b 与反常速度 J_a 贡献；输运近似条件 eτE·v_b/ϵ_F≪1——平衡到非平衡自旋流统一图像。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 动能系数 | t₀=0.761 eV·nm²；m*=0.05 mₑ | §参数表 |
+| 交变磁/Rashba | t_j=[0.2,0.4,0.6]t₀（至 0.9t₀）；λ=0.02/0.04/0.06 eV·nm（至 0.5） | §参数表 |
+
+**适用边界**：半经典输运近似；恒定弛豫时间；双带模型。
+**代表作**：本文（arXiv:2506.13890）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[MnPS3]]
 - [[交变磁体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

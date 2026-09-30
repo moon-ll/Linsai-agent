@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2607_08829-magnetic-field-control-of-the-néel-vector-and-magnon-visibil"
 type: "papers"
 created: "2026-09-26T12:26:30Z"
-updated: "2026-09-27T04:58:47Z"
+updated: "2026-09-28T05:00:04Z"
 tags: []
-related: ["2509.21481", "Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "相位匹配"]
+related: ["2509.21481", "Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "相位匹配", "贝里相位"]
 source_raw: "2026-2607.08829-magnetic-field-control-of-the-néel-vector-and-magnon-visibil.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2607.08829"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:58Z"
 merged_from: ["wiki/papers/2607.08829.md"]
-
-
-
 ---
 
 • # 磁场调控交变磁 MnTe 中 Néel 矢量与磁振子可见度
@@ -193,4 +187,25 @@ Memory is full; the workflow log is just session state and the prior entries alr
 - [[交变磁体]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：磁场重取向交变磁 MnTe 奈尔矢量而磁振子谱稳健（线性自旋波理论 + ILL IN8 非弹性中子散射）
+
+**原理**：双轨方法：线性自旋波理论（Toth & Lake 框架）用 Liu et al. 海森堡哈密顿量（J1–J3 + 第 10/11 近邻交换 J10≠J11 + 单离子各向异性 A）+ Zeeman 项最小化基态能量追踪 Néel 矢量随场演化；中子谱模拟含 Monte-Carlo 四维 (Q,E) 高斯分辨率卷积（仅全局强度缩放一个自由参数）。核心物理：奈尔矢量取向自由度（软、小场可调）与交换主导手性磁振子谱（硬）能量尺度完全分离——横动态结构因子投影算符 S⊥ 把对 Néel 方向的敏感性与对寿命/准粒子权重的敏感性解耦，磁振子谱强度变化纯属几何投影效应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | Sb 助熔剂法 MnTe 单晶（Mn₇.₃Te₁₄.₅Sb₇₈.₂ 配比，950 °C/5 h → 650 °C/60 h 缓冷、离心分离）；约 50 颗小单晶共 ~1 g 共线排列于铝板两面（c 轴垂直板面，XRD + ILL OrientExpress 中子 Laue 定向）；镶嵌展宽 ~2.6° FWHM | 研究方法 |
+| 哈密顿量参数 | J1 = 3.993 meV、J2 = −0.1202 meV、J3 = 0.4723 meV、J10 = 0.06817 meV、J11 = −0.02212 meV；单离子各向异性 A = 0.04825 meV（J10≠J11 为破坏自旋上下位反演的最短路径） | 研究方法·理论与计算 |
+| 中子散射 | ILL IN8 热中子三轴谱仪；B ∥ [1̄20]（垂直 (h0l) 散射面）至 10 T；T = 1.5 K 零场冷却；Cu(200) 单色器 + 石墨(002) 分析器；k_f = 2.662 Å⁻¹（E_f = 14.68 meV）；双石墨滤器；34 meV 处分辨率 ΔE_c = 1.21 meV / ΔE_i = 1.47 meV FWHM | 研究方法·中子散射实验 |
+| Néel 重取向 | 从 L=[010]（∠(B,L)=150°）随场偏转：0.5 T→139.6°、1 T→111.1°、1.5 T→110.4°、2.5 T→109.6°、>5 T 饱和 ~109.3°（(0.89,0.45,0)）；六重简并降为二重——约 2 T 克服弱各向异性 | 主要发现与核心结论（Table I） |
+| 磁振子稳健性 | 自旋劈裂支 (1.67 0 l)（≈2 meV 劈裂）与非劈裂支 (1.5 0 l) 的峰位/线宽在 0–10 T 无可分辨差异（观测线宽为分辨率极限）；谱强度随场增强最多 20%、~1.5 T 饱和——纯几何投影效应（含 S⊥ 投影的理论权重吻合、不含投影的 S_xy 恒定）；反加磁场无可分辨变化（排除非互易/DM 效应） | 主要发现与核心结论 |
+
+**适用边界**：线宽结论受 1.21–1.47 meV 仪器分辨率与 2.6° 镶嵌展宽限制（更弱场致展宽或寿命变化未被排除）；线性响应 + 小场（≤10 T 远小于交换能标，spin-flop/强场极限未及）；重定向磁振子自旋流无直接输运验证；体 g 波对称性抑制净磁振子自旋流（器件需应变/界面/图形化破缺）；均匀声子/场驱动不选 AFM 畴。
+**代表作**：Weber, Heinsdorf 等（ILL/ORNL，arXiv:2607.08829）。核心结论：'软取向 + 稳健谱'解耦 → MnTe 为可重构磁振子耦合平台（固定频率磁振子逻辑门/路由器设想）；超快延伸：强 THz 场若能皮秒尺度复现'只转方向不动谱'即为超快可重构器件候选。
+*方法卡回补 2026-09-28*

@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2025-2511_12050-overcoming-residual-timing-jitter-in-pump-probe-interferomet"
 type: "papers"
 created: "2026-09-26T21:31:37Z"
-updated: "2026-09-27T04:58:29Z"
+updated: "2026-09-28T10:52:50Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机"]
+related: ["2511.12050", "强场超快", "阿秒延迟测量", "阿秒条纹相机"]
 source_raw: "2025-2511.12050-overcoming-residual-timing-jitter-in-pump-probe-interferomet.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.7910/DVN/VQANT5"]
 digest_level: "fulltext"
-
-
-
 ---
 
 • # 弱值放大 + 深度学习克服泵浦-探测干涉残余定时抖动（Huang & Hu 2025）
@@ -121,9 +115,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：残余 timing jitter 的克服：弱值放大空间分辨泵浦-探测干涉仪（共模排斥 + τ 选择性放大）
+
+**原理**：偏振 Mach-Zehnder 结构中引入两次弱相互作用，对泵浦诱导折射率变化的时间延迟 τ 施加实弱值放大 A_w → 放大为可测条纹位移 A_wτ；参考样品与主样品共用同一泵浦脉冲使 δt_jitter 成为共模扰动被排斥——'选择性放大 τ、抑制抖动'；合成电场分母含 A_w（WVA 的核心优势与代价）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 待测延迟 | τ 模拟范围 0–10 as | §方法卡1 Table I |
+
+**适用边界**：WVA 的代价：放大伴随后选择损耗（合成电场分母含 A_w）；页面提取限方法卡 1 开头（装置完整表与实验在后续）；模拟范围 0–10 as。
+**代表作**：本文（arXiv:2511.12050）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.12050]]
 - [[强场超快]]
+- [[阿秒延迟测量]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -1,24 +1,18 @@
 ---
-
-
 title: "强激光-物质相互作用产生非经典与纠缠光态：BSV驱动HHG的最新进展"
 type: "papers"
 created: "2026-08-28T11:33:31Z"
-updated: "2026-09-26T04:58:22Z"
+updated: "2026-09-28T04:58:30Z"
 tags: ["BSV驱动HHG", "非经典光", "量子光强场物理", "压缩态", "猫态", "高次谐波", "量子光梳"]
-related: ["2410.17452", "Corkum", "bright-squeezed-vacuum", "entangled-photon-states", "general-bsv-driven-hhg-quantum-20260726", "high-harmonic-generation", "non-classical-light-generation", "quantum-optical-strong-field-physics", "三步模型", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2410.17452", "Corkum", "bright-squeezed-vacuum", "entangled-photon-states", "general-bsv-driven-hhg-quantum-20260726", "high-harmonic-generation", "non-classical-light-generation", "quantum-optical-strong-field-physics", "三步模型", "强关联体系", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2410.17452-recent-developments-in-the-generation-of-non-classical-and-e.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.78
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:19Z"
 merged_from: ["wiki/papers/2410.17452.md"]
-
-
 ---
 
 # 强激光-物质相互作用产生非经典与纠缠光态：BSV驱动HHG的最新进展
@@ -151,6 +145,23 @@ Tzallas组、Lewenstein组和Ciappina组这几年是这个领域最活跃的几�
 
 **对本课题（BSV 驱动固体 HHG）的定位价值**：该综述确认了三点现状——(1) BSV 驱动固体谐波实验（Lemieux/Rasputnyi 2024）已存在但只到“超过带隙的谐波”层面，量子增强因子 QEF 的系统表征仍空白；(2) 固体 HHG 的 QED 理论（Riverza-Dean 2024b）与 BSV 驱动理论（P 分布方法）是两套尚未合流的框架；(3) 传播效应与 XUV 态表征是公认瓶颈——这三点正是课题立项依据中可引用的领域缺口。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非经典与纠缠 X 射线产生的发展综述（原子/固体 QED 全量子化框架 + 后选择/表征工具箱）
+
+**原理**：受邀综述，梳理各体系全量子化理论：原子/分子 QED 用 SFA 启发近似（末态基态+连续态），一阶耦合 g(ω_q) 下末态光场为位移相干态乘积 D(χ)|0⟩，突破低损耗极限后含偶极矩关联得多模压缩；半导体固体 QED：单活性电子+偶极近似两带 Bloch 模型，正则晶体动量变换后 TDSE 仍为位移算符形式，相干态振幅同时受带间与带内动力学支配（跃迁矩阵元即半经典 SBE 中的量），T₂（~1 fs）可显式纳入，满带集体贡献经 N_z（被激发 BZ 数）积分；后选择/条件化：谐波模式光子符合测量投影把乘积相干态变猫态叠加；表征工具：Wigner 负性、线性熵、保真度、g⁽²⁾ 与 Cauchy-Schwarz 违反参数 R。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 退相干时间 | T₂ 典型 ~1 fs（固体 HHG 量子模型可显式纳入） | §V.3 节 |
+
+**适用边界**：综述性页面（无统一数值参数）；各框架近似条件随体系而异（SFA 末态近似、单活性电子、偶极近似）。
+**代表作**：本文（arXiv:2410.17452）；固体量子 HHG 框架：Rivera-Dean et al. 2024b
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -163,6 +174,7 @@ Tzallas组、Lewenstein组和Ciappina组这几年是这个领域最活跃的几�
 - [[non-classical-light-generation]]
 - [[quantum-optical-strong-field-physics]]
 - [[三步模型]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[相位匹配]]
 - [[高次谐波产生]]

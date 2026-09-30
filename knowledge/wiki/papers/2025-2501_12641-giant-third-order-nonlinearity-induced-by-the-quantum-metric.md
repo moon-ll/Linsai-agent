@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2501_12641-giant-third-order-nonlinearity-induced-by-the-quantum-metric"
 type: "papers"
 created: "2026-08-29T04:06:43Z"
-updated: "2026-09-26T04:58:33Z"
+updated: "2026-09-28T04:58:38Z"
 tags: []
-related: ["2501.12641", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2501.12641", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2501.12641-giant-third-order-nonlinearity-induced-by-the-quantum-metric.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PhysRevLett.134.026305"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:24Z"
 merged_from: ["wiki/papers/2501.12641.md"]
-
-
-
 ---
 
 • # Giant Third-Order Nonlinearity Induced by the Quantum Metric Quadrupole in Few-Layer WTe2
@@ -170,6 +164,24 @@ merged_from: ["wiki/papers/2501.12641.md"]
 
 来源：[arXiv:2501.12641](https://arxiv.org/abs/2501.12641) | [Phys. Rev. Lett. 134, 026305 (2025)](https://doi.org/10.1103/PhysRevLett.134.026305) | [补充材料](http://link.aps.org/supplemental/10.1103/PhysRevLett.134.026305)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子度规四极矩致巨三阶非线性的 WTe₂ 输运测量（多电极谐波锁相 + 标度分离 QMQ/斜散射）
+
+**原理**：实验：机械剥离 6L/10L Td-WTe₂（Ti/Au 预制电极 + hBN 封装），圆形 8 电极布局多角度测量（偏振拉曼 ~212 cm⁻¹ A_g 模定晶轴）；S-D 间交流 I_ω，锁相（SR830/SR865A）测纵向/横向一次、二次、三次谐波电压（基准 17.777 Hz，1.6–300 K，θ 为电流与 b 轴夹角）；理论：倾斜二维有质量 Dirac 模型（v_y=1 eV·Å、v_x=0.8v_y、t=0.2v_y、Δ=0.04 eV）算量子度规 G_xx/G_yy 及四极矩 ∂∂G 的动量分布与三阶电导率 χ_xxxx/χ_yyyy；标度分析 V^{3ω}/V∥³=C₁σ²+C₀——C₀ 对应 QMQ（∝τ）、C₁ 对应斜散射（∝τ³），借温度下线性电导率 σ 变化分离内在 QMQ 贡献。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Dirac 模型 | v_y=1 eV·Å；v_x=0.8v_y；t=0.2v_y；Δ=0.04 eV | §理论模型 |
+| 测量 | 基准频率 17.777 Hz；1.6–300 K；圆形 8 电极；SR830/SR865A 锁相 | §器件构型/测量条件 |
+
+**适用边界**：标度分离假设 C₀/C₁ 与 σ 的函数形式（其它散射通道混入会污染）；倾斜 Dirac 模型为 WTe₂ 低能近似；样品厚度 6L/10L 的层间耦合效应未独立剥离。
+**代表作**：本文（arXiv:2501.12641）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -178,4 +190,6 @@ merged_from: ["wiki/papers/2501.12641.md"]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_13518-quantum-dial-for-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T02:45:38Z"
-updated: "2026-09-03T04:53:24Z"
+updated: "2026-09-28T04:59:03Z"
 tags: []
-related: ["2509.13518", "Quantum Dial for High-Harmonic Generation", "固体高次谐波"]
+related: ["2509.13518", "Quantum Dial for High-Harmonic Generation", "固体高次谐波", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2509.13518-quantum-dial-for-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Quantum Dial for High-Harmonic Generation
@@ -136,10 +132,29 @@ K/K' 点的环形 BSV 响应暗示了动量空间非局域响应与量子度规�
 
 - 蒸馏自全文（deep-read）：arXiv:2509.13518v2，Lu Wang et al.，University of Ottawa / University of Arizona / NRC Canada，2025 年 12 月 3 日
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：HHG 的量子旋钮理论（响应函数 R_S 将量子光统计纳入 SBE，MoS₂）
+
+**原理**：把材料响应视为开放量子系统中的电子-空穴对由经典场驱动，量子环境（BSV）多体效应经标量响应函数 R_S 纳入单活跃电子-空穴 SBE——发射电流 ∝∫∫exp[2iS(t₁,t₂)]R_S(t₁,t₂)Ω*(t₁)Ω(t₂)；BSV 光谱密度 G_S(ω) 进入 R_S，实现量子光统计对 HHG 的'量子旋钮'式调控。材料：2D MoS₂（C₃ 对称、无反演、带隙 4.3ℏω₀，避免块材传播干涉掩盖机制）；驱动 λ₀=3.2 µm（ℏω₀=0.39 eV）、τ=40 fs、E₀=5×10⁸ V/m（3.3×10¹⁰ W/cm²）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | λ₀=3.2 µm；ℏω₀=0.39 eV；τ=40 fs；E₀=5×10⁸ V/m（3.3×10¹⁰ W/cm²）；线偏沿 x | §关键参数 |
+
+**适用边界**：单活跃电子-空穴近似；量子环境作微扰（强耦合失效）；2D 材料选择为规避传播效应（结论限薄体系）。
+**代表作**：本文（arXiv:2509.13518）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2509.13518]]
 - [[Quantum Dial for High-Harmonic Generation]]
 - [[固体高次谐波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,18 +1,16 @@
 ---
-
 title: "2023-PMC10214477-first-principles-investigation-of-screened-coulomb-interacti"
 type: "papers"
 created: "2026-09-27T04:56:09Z"
-updated: "2026-09-27T04:58:01Z"
+updated: "2026-09-28T04:58:15Z"
 tags: []
-related: ["dmft", "强场超快"]
+related: ["dmft", "强场超快", "电荷密度波"]
 source_raw: "2023-PMC10214477-first-principles-investigation-of-screened-coulomb-interacti.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -63,4 +61,5 @@ digest_level: "abstract"
 
 - [[dmft]]
 - [[强场超快]]
+- [[电荷密度波]]
 <!-- /linsai-wikilinks -->

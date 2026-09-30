@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_19619-realizing-giant-valley-polarization-effect-based-on-monolaye"
 type: "papers"
 created: "2026-08-29T07:27:42Z"
-updated: "2026-09-26T04:59:43Z"
+updated: "2026-09-28T04:59:36Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2603.19619-realizing-giant-valley-polarization-effect-based-on-monolaye.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Realizing giant valley polarization effect based on monolayer altermagnets
@@ -135,4 +131,23 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：单层基巨谷极化效应的第一性原理设计（VASP PBE+U 560 eV + V₂Se₂O/VCrSe₂O/SnO 异质结）
+
+**原理**：第一性原理+对称性分析（VASP PAW/PBE+U，560 eV，真空 >15 Å，收敛 10⁻⁷ eV/0.005 eV/Å）：V₂Se₂O 单层 25×25×1、VCrSe₂O 24×25×1、V₂Se₂O/SnO 异质结 25×25×1；U(V)=4 eV、U(Cr)=3.55 eV——基于单层实现巨谷极化效应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW/PBE；560 eV；真空 >15 Å；收敛 10⁻⁷ eV/0.005 eV/Å；U(V)=4 eV、U(Cr)=3.55 eV | §研究方法 |
+| 体系 | V₂Se₂O 25×25×1；VCrSe₂O 24×25×1；V₂Se₂O/SnO 异质结 25×25×1 | §研究方法 |
+
+**适用边界**：页面提取限方法框架（巨谷极化数值在结果）。
+**代表作**：本文（arXiv:2506.19619）
+*方法卡回补 2026-09-28*

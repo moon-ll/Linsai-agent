@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_01782-non-linear-spin-current-in-the-surface-states-of-topological"
 type: "papers"
 created: "2026-09-26T22:18:41Z"
-updated: "2026-09-27T04:58:48Z"
+updated: "2026-09-28T18:53:57Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["2608.01782", "交变磁体", "强场超快", "拓扑绝缘体", "量子度规"]
 source_raw: "2026-2608.01782-non-linear-spin-current-in-the-surface-states-of-topological.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 拓扑绝缘体表面态中的非线性自旋电流（Bi₂Te₃ 六方翘曲表面态的自旋霍尔效应：线性 purely 面外、二阶解锁面内 CPSC）
@@ -110,10 +106,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：拓扑绝缘体表面态的二阶自旋电导：本征（Berry 曲率 + BCP 偶极）与非本征（spin BCD）分解
+
+**原理**：在线性守恒自旋电流公式 j_a^l = eΩ_ab S_b^l 基础上对电场做微扰展开（本征态一阶修正 + Boltzmann 弛豫时间近似的费米分布迭代解），把自旋期望与 Berry 曲率都修正到一阶，得二阶自旋电导（SOSC）两类贡献：本征 = Berry 曲率诱导项 + BCP 偶极诱导项（BCP = Berry connection polarizability 由量子度规导出 G_ab = −∂g_ab/∂ε，两能级体系 G± = ±(ħ²/4d³)g_ab）；非本征 = spin-weighted Berry 曲率偶极矩项（T→0 纯费米面效应）。核心图景：晶体对称性控制的能带各向异性可作为自旋电导张量不同分量的'选择开关'。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型哈密顿量 | H(k) = v₀(kxσy − kyσx) + (λ/2)(k₊³ + k₋³)σz（Bi₂Te₃ [111] 表面 C₃v）；六角翘曲 λ = 250 eV·Å³；狄拉克速度 v₀ = 2.55 eV·Å（引 Fu 2009）；特征波矢 k₀ = √(v₀/λ) = 0.1 Å⁻¹；特征能量 ε₀ = 0.255 eV | 研究方法·模型与参数表 |
+| 计算参数 | SOSC 单位 Γ₀ = e²λ/v₀²（本征画在 10²Γ₀、非本征 10⁻³Γ₀——差约 5 个数量级绘图标度）；非本征弛豫时间 τ = 1 ps；费米能取样 ε̃_F = 0.5/1.0/1.5（费米面圆形→雪花形）；Berry 曲率 Ω_xy± = ±(λ/v₀)cos3ϕ/(1 + k̃⁴cos²3ϕ)^(3/2) | 研究方法·模型与参数表 |
+| 通道选择 | 线性自旋电流纯面外（面内分量经 C₃ 对称性 k 空间积分相消——非 T 对称禁戒而是能带各向异性传播结果）；本征 SOSC 积分后仅 x 分量存活（场极化自旋电流，自旋极化∥电场⊥输运）；非本征 SOSC：电荷 BCD 因六角翘曲六重旋转对称严格为零但 spin BCD 存活、y 分量主导（共线极化自旋电流 CPSC） | 主要发现与核心结论 |
+| 量级 | 本征 Γ^int ≈ 0.4 e·µm/V（与 2D Rashba-Dresselhaus 电子气本征二阶自旋电导同量级）；探测方案：MOKE 边缘自旋积累 / ISHE 交流二次谐波 / 自旋轨道力矩注入 | 主要发现与核心结论 |
+
+**适用边界**：低能有效两带模型仅在带接触点附近成立（k_F > k₀ 时 k⁶ 项主导需 DFT 验证）；弛豫时间近似（τ = 1 ps 仅为示例，skew scattering/side jump 分解未做）；单粒子图像（多体/表面混合/体电导寄生通道未含）；费米面 δ 函数极限（有限温非本征项被热模糊）；DC/低频静态（AC/超快 spin BCD 动力学完全未触及——超快自旋电子学交叉空白点）。
+**代表作**：arXiv:2608.01782。方法论价值：'C₃ 对称 → 费米面各向异性 → 响应张量分量存活/相消'的分析流程（k-resolved 几何量解析推导 + 数值积分 + 对称性论证）可直接移植到莫尔/交变磁体系的 HHG 偏振分量选择定则分析；BCP = −∂g/∂ε 把量子度规与二阶响应直接挂钩——'量子几何驱动非线性输运'的凝聚态自旋版范例。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2608.01782]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

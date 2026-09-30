@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2609_02340-room-temperature-local-strain-control-of-moiré-excitons-in-m"
 type: "papers"
 created: "2026-09-25T17:53:47Z"
-updated: "2026-09-26T05:00:37Z"
+updated: "2026-09-28T05:00:19Z"
 tags: []
-related: ["general-mos2-20260905"]
+related: ["general-mos2-20260905", "莫尔超晶格"]
 source_raw: "2026-2609.02340-room-temperature-local-strain-control-of-moiré-excitons-in-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 室温下局域应变对 MoS₂/WSe₂ 异质双层中莫尔激子的调控
@@ -79,11 +75,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-mos2-20260905]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -106,3 +97,10 @@ digest_level: "fulltext"
 **适用边界**：线宽窄化唯象描述（γ=40 meV 为拟合参数非从头预测，应变-线宽-K/Q 能差定量关系待精细测量）；声子态密度瓶颈模型依赖 ΔE_phonon 截断简化（低频折叠声子未含）；单针尖局域（~400 nm）空间尺度与阵列化/片上集成开放；室温强关联激子相（Mott/Wigner）稳定性未验证；DFT 低估绝对跃迁能量（谱对齐靠整体平移），GW-BSE 多体效应未计入。
 **代表作**：arXiv:2609.02340；挂载提案 general-mos2-20260905（莫尔激子室温调控子方向文献支点）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-mos2-20260905]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

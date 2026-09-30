@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2411_19897-input-output-optics-as-a-causal-time-series-mapping-a-genera"
 type: "papers"
 created: "2026-09-26T14:32:35Z"
-updated: "2026-09-27T04:58:10Z"
+updated: "2026-09-28T04:58:33Z"
 tags: []
-related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "自由电子激光", "贝里联络", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2411.19897-input-output-optics-as-a-causal-time-series-mapping-a-genera.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Input-Output Optics as a Causal Time Series Mapping: A Generative Machine Learning Solution
@@ -81,10 +77,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：输入-输出光学的因果时序映射学习（Ising 模型 + TCN 自编码器 + 排列熵复杂度分析）
+
+**原理**：把量子多体系统的输入-输出光学响应视为因果时序映射学习问题：横向/非可积 Ising 模型（N=10，非均匀耦合 0.784–0.798 增响应复杂度；QuTiP 求解）在单色正弦场驱动下的总磁化输出；TCN 自编码器（kernel 3、dilations 2/4/8、Swish、Adam 0.001、Huber loss、250 epochs）学习 512 维→512 维映射；VAE-TCN 变分版（KL 正则高斯隐空间，34127 参数）；稳定性判据：10 次训练测试集 >85% 的 R²>0.85；复杂度用振幅感知排列熵（EntropyHub，嵌入维 4）标准化比较；传统 CNN 自编码器作基线。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数据集 | T=512 维；Case 1–4 各 n=3700 频率样本（A=1/10/1.5/2.5）；Case 5 多振幅 n=3700×m=7（A₁=0.5、A_m=1.7） | §数据集 |
+| 模型配置 | TCN (5-5-3) 简写结构；VAE-TCN (12-12-10-10) 34127 参数 | §模型架构 |
+| 非可积参数 | Case 3：h₁=−0.8×1.05/2、h_z=0.8×0.5/2；Case 4：h₁=−0.8×1.05、h_z=0.8×0.5（更混沌） | §物理体系 |
+
+**适用边界**：N=10 小体系（可积/近可积为主，大规模外推未验）；单色正弦输入族（宽带信号泛化未测）；R² 稳定性判据为经验阈值。
+**代表作**：本文（arXiv:2411.19897）；工具链：QuTiP + EntropyHub
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[自由电子激光]]
+- [[贝里联络]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

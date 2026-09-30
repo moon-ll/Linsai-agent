@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2502_19365-quantum-geometric-moment-encodes-stacking-order-of-moiré-mat"
 type: "papers"
 created: "2026-08-29T08:27:36Z"
-updated: "2026-09-26T04:58:36Z"
+updated: "2026-09-28T04:58:41Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "量子度规"]
 source_raw: "2025-2502.19365-quantum-geometric-moment-encodes-stacking-order-of-moiré-mat.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Quantum geometric moment encodes stacking order of moiré matter
@@ -82,8 +78,27 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子几何矩编码莫尔堆叠序的非线性霍尔测量（TDBG 双栅 + 标度关系 ζ/η 提取 BCD）
+
+**原理**：1.4° 附近 TDBG 样品（AB-AB 1.43°/AB-BA 1.40°/device-2 1.1°，hBN 封装双栅独立调 n 与 D/ε₀）；1.2/1.5 K 下锁相同时测线性纵向 V^ω_xx 与二倍频非线性霍尔 V^{2ω}_xy，验证 V^{2ω}∝(V^ω_xx)² 二次依赖；标度关系 E^{2ω}/(E^ω_xx)²=ζσ²+η 提取斜率 ζ 与截距 η——截距 η 作 BCD 量级估算（BCD∼ηE_F/e），扩展 D/ε₀ 范围追踪 η(D) 的 BCD 符号变化（量子几何矩编码堆叠序）；理论连续模型（a=√3d=2.46 Å；δ=15 meV、γ₀=−3.1 eV、γ₃=283 meV、γ₄=138 meV）算 BCD 定义式，引入 ~0.2% zigzag 单轴应变匹配实验。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| TB 参数 | a=√3d（d=1.42 Å）；δ=15 meV；γ₀=−3.1 eV；γ₃=283 meV；γ₄=138 meV；应变 ~0.2% zigzag | §理论计算 |
+| 测量温度 | AB-AB 1.2 K；AB-BA 1.5 K | §实验测量 |
+
+**适用边界**：BCD∼ηE_F/e 为量级估算（非精确提取）；~0.2% 应变是为匹配实验的调节参数（真实应变分布未独立表征）；样品间扭角差异限制横向对比精度。
+**代表作**：本文（arXiv:2502.19365）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

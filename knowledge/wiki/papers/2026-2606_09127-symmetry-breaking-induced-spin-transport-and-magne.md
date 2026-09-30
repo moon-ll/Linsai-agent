@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_09127-symmetry-breaking-induced-spin-transport-and-magne"
 type: "papers"
 created: "2026-08-29T14:38:17Z"
-updated: "2026-09-26T05:00:03Z"
+updated: "2026-09-28T04:59:54Z"
 tags: []
-related: ["交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.09127-symmetry-breaking-induced-spin-transport-and-magne.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Symmetry-Breaking Induced Spin Transport and Magneto-Optical Regulation in 2D Altermagnet Ru2MoSe4
@@ -67,6 +63,27 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维交变磁体 Ru₂MoSe₄ 的应变/堆叠对称性破缺调控（DFT+U + 玻尔兹曼输运 + Kubo-Greenwood 磁光）
+
+**原理**：VASP PBE+U 确认 Ru₂MoSe₄ 单层为 P4'2'm 交变磁体（S4zT 保护，Ru 磁矩 ±5 μB 沿 z）；Wannier90 构造 Ru-d/Mo-d/Se-p 最大局域紧束缚哈密顿量，玻尔兹曼输运方程计算自旋分辨电导（300 K、τ=10⁻¹⁴ s）；单轴应变破坏 C₄ 对称解除 X/Y 谷简并实现单自旋输运通道与压磁矩；圆二色性（VASPBERRY）证能谷选择定则，磁光克尔由 Kubo-Greenwood 动态电导率经 θ_K+iη_K = −σ_xy/[σ_xx/yy √(1+4πi/ω σ_xx/yy)] 计算——层间耦合（AC 堆叠）使 σ_xy 从 ~2 S/cm 增至 ~20 S/cm、MOKE 信号提升近一个数量级。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PBE+U（Ru-4d，主算 U_eff = 4.0 eV，补充 2.0/3.0/5.0 eV）；截断 500 eV；力 < 0.01 eV/Å；能量收敛 10⁻⁸ eV；Γ 中心 12×12×1 k 网格；Berry 曲率积分 801×801×1；真空 25 Å | 研究方法 |
+| 结构与稳定性 | P42m（No. 111）/ D2d；磁性空间群 P4'2'm（No. 111.253）；易轴沿 x；PHONOPY 3×3×1 声子无虚频；300 K AIMD 结构不变；四种堆叠中 AA/AC 稳定、AC 能量最低（磁性空间群 P4'2'1m） | 研究方法 / 主要发现 |
+| 电子结构 | 单层直接带隙 381 meV（X/Y 谷，Ru-d 主导）；X 谷导带自旋劈裂 ΔSc = 66.8 meV、价带 ΔSv = 1188.5 meV；AC 双层带隙 461 meV | 主要发现与核心结论 |
+| 自旋输运 | σS_L = −2σ₀cos2θ、σS_T = −2σ₀sin2θ（180° 周期、45° 相位差，45° 方向获纯横向自旋流）；60–300 K σ_xx 几乎不变；τ 10–120 fs 线性区自旋极化特征保持 | 主要发现与核心结论 |
+| 应变调控 | 6% 拉伸应变（AC 双层）导带诱导显著能谷极化、0.5 eV 附近自旋向下电导消失形成单自旋通道；a 向应变 σ↑yy≫σ↓yy、b 向应变 σ↓xx≫σ↑xx（自旋极化方向电控翻转）；压磁矩 a/b 向符号相反；4% 压应变破缺后 σ_xy 出现自旋劈裂 | 主要发现与核心结论 |
+
+**适用边界**：全部为静态计算（飞秒激发下自旋/谷极化弛豫、超快退磁未涉及）；仅高对称堆叠（转角莫尔未考虑）；5–6% 单轴应变实验实现需要柔性衬底/压电层；U_eff 选取对带边/自旋劈裂的定量影响需系统评估；材料可剥离性、化学稳定性与缺陷效应未验证。
+**代表作**：本页题录（arXiv 2606.09127，Ru₂MoSe₄ 对称破缺自旋输运与磁光调控）。强场接口：自旋-能谷锁定 + Berry 曲率圆二色 → HHG 偏振/产额可作无 SOC 交变磁体系的非接触自旋/能谷探针；飞秒应变/光致晶格激发可瞬时破缺 S4z。
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2412_19612-attosecond-all-optical-retrieval-of-valley-polariz"
 type: "papers"
 created: "2026-08-29T17:30:44Z"
-updated: "2026-09-26T04:59:26Z"
+updated: "2026-09-28T04:59:22Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学 / 阿秒瞬态吸收 / 2D六角材料VP读出"]
-related: ["2408.03105", "Attosecond All-Optical Retrieval of Valley Polarization via Circular Dichroism in Transient Absorption", "Berry曲率", "Krausz", "arpes", "pump-probe", "固体高次谐波", "强场超快", "瞬态吸收光谱", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）"]
+related: ["2408.03105", "Attosecond All-Optical Retrieval of Valley Polarization via Circular Dichroism in Transient Absorption", "Berry曲率", "Krausz", "arpes", "pump-probe", "固体高次谐波", "强场超快", "瞬态吸收光谱", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位"]
 source_raw: "2026-2412.19612-attosecond-all-optical-retrieval-of-valley-polariz.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:23Z"
 merged_from: ["wiki/papers/2412.19612.md"]
-
-
 ---
 
 • # 利用阿秒圆二色性瞬态吸收全光学读取能谷极化的动力学
@@ -175,5 +171,24 @@ Gap: 2D六角材料(h-BN/MoS2)的能谷极化(VP)动力学此前所有光学读�
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[瞬态吸收光谱]]
+- [[莫尔超晶格]]
 - [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：谷极化的阿秒全光学检索（Octopus TDDFT：CP 泵浦初始化 + 探针读出，h-BN/MoS₂）
+
+**原理**：Octopus TDDFT 模拟 pump-probe 实验检索谷极化：CP 泵浦初始化能谷极化（h-BN：1.25 fs/5 fs/F₁=0.1 V/Å/ω₁=4.6 eV/ℏ VB→CB1 共振；MoS₂：3.5 fs/F₁=0.05 V/Å/ω₁=1.68 eV/ℏ 双脉冲 τ=5/10 fs 螺旋度交替 −/+），随后探针读出——阿秒时间尺度谷极化的全光学检索。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| h-BN 泵浦 | FWHM=1.25 fs；τ=5 fs；F₁=0.1 V/Å；ω₁=4.6 eV/ℏ（VB→CB1 谷共振） | §研究方法 |
+| MoS₂ 泵浦 | FWHM=3.5 fs；F₁=0.05 V/Å；ω₁=1.68 eV/ℏ；双脉冲 τ=5/10 fs 螺旋度 −/+ 交替 | §研究方法 |
+
+**适用边界**：页面提取限泵浦参数（检索精度结果在正文）；TDDFT ALDA 近似；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2412.19612）；平台：Octopus
+*方法卡回补 2026-09-28*

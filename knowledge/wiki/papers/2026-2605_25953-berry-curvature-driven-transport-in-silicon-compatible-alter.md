@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_25953-berry-curvature-driven-transport-in-silicon-compatible-alter"
 type: "papers"
 created: "2026-09-27T02:35:36Z"
-updated: "2026-09-27T12:17:53Z"
+updated: "2026-09-29T10:58:19Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
+related: ["2602.11645", "Berry Curvature Driven Transport in Silicon-Compatible Altermagnetic α-MnTe Thin Films", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "量子度规"]
 source_raw: "2026-2605.25953-berry-curvature-driven-transport-in-silicon-compatible-alter.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:53Z"
 merged_from: ["wiki/papers/2605.25953.md"]
-
-
 ---
 
 • # Berry 曲率驱动输运：硅兼容交变磁 α-MnTe 薄膜（Suri et al., 2026）
@@ -153,9 +149,35 @@ merged_from: ["wiki/papers/2605.25953.md"]
 ### 潜在研究方向（Future Directions）
 与真实 CMOS 工艺的集成验证（界面反应、热预算容忍度）、通过应变/电场调控 Berry 曲率、以及输运响应随厚度与缺陷的演化仍是开放问题。对超快读出课题而言，该平台提示可把 Berry 曲率驱动的响应作为交变磁序参量在器件构型中的读出量，但其时间分辨动力学尚未触及。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：硅兼容交变磁 α-MnTe/Si(111) 畴匹配外延 + 对称性破缺解禁 AHC（MBE + 磁输运 + DFT+U+SOC Berry 曲率）
+
+**原理**：以畴匹配外延（domain-matching epitaxy，非对称性降低）在 Si(111) 上 MBE 直接生长相纯 α-MnTe，使块体连接两反平行子格的 C6z·t(001/2) 对称在表面/界面破缺、解除 Berry 曲率抵消而产生有限内禀反常霍尔电导；输运上以四探针同时测纵向/横向通道的关联滞回、σ_xy–σ_xx 标度分析（弱标度指向内禀）与厚度系列分解（界面项厚度无关 + 体相交变磁项随厚度饱和）；DFT（VASP PBE-GGA + Dudarev DFT+U，U_eff=3 eV）构建 8 层平板三种构型，Wannier90 + Kubo 公式在 300×300×1 网格（自适应加密阈值 100 bohr²）积分 Berry 曲率得 σ_xy。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 生长 | 真空 ~1×10⁻¹⁰ mbar；Si(111) 经 5% HF 1 min + 700 °C 30 min 退火；生长温度 420 °C；Mn:Te 通量比 1:5（Te 富）；单步生长；厚度系列 10/20/50/200 nm | 研究方法·薄膜生长 |
+| 晶格与织构 | a_MnTe = 4.080–4.084 Å、c_MnTe = 6.68–6.69 Å（误差 <1%）；XRD FWHM ≤ 0.2°（(00l) 高度织构）；RHEED 六重对称 | 研究方法·结构表征 |
+| Raman 指纹 | E2g 模 ≈98 cm⁻¹，仅 230 K 以下出现（自旋-声子耦合归属） | 研究方法·结构表征 |
+| 输运几何 | Hall 条激光切割（免光刻损伤）；四探针同时测 V_xx/V_xy；B 垂直样品平面 | 研究方法·输运测量 |
+| DFT 设置 | VASP PAW，PBE-GGA；U_eff = U−J = 3 eV；k 网格 12×12×1；截断 400 eV；真空 15 Å；8 层平板；三种构型（config-I/II 过量 Te、config-III 化学计量） | 研究方法·第一性原理 |
+| Berry 曲率积分 | 300×300×1 网格 + 自适应 5×5×1 加密（阈值 100 bohr²）；Kubo 公式 σ_xy | 研究方法·第一性原理 |
+| 代表数值 | 过量 Te 构型使 AHC 提高近两个数量级（config-III 仅 ≈0.6 µS）；薄样品迁移率 ~120 cm²/V·s；R-T 鼓包 ≈270 K；纵向滞回 ≈150 K 最大 | 主要发现与核心结论 |
+
+**适用边界**：U_eff=3 eV 取自文献经验值；DFT 中 Si(111) 按真空近似、未建模界面电荷转移与化学反应；8 层平板对厚膜体相极限是近似；界面项与交变磁项的绝对量级与穿透深度未定量标定；config-I 残余磁化来自底部 Mn 层，与观测 AHE 的关系未完全分离；全部为静态/低频输运——超快/THz 维度完全未触及。
+**代表作**：Suri et al., 2026（arXiv 2605.25953，MnTe/Si(111) 硅兼容交变磁平台）；方法先例：Zhou et al. 2026 表面态驱动 MnTe AHE 的表面/体相分解。核心结论：无净磁化 + 关联滞回 + 弱 σ_xy–σ_xx 标度 + 对称破缺有限 AHC 共同支持内禀 Berry 曲率起源。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.11645]]
+- [[Berry Curvature Driven Transport in Silicon-Compatible Altermagnetic α-MnTe Thin Films]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

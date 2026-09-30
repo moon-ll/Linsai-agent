@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_04269-magnetic-field-reorganization-of-electronic-states"
 type: "papers"
 created: "2026-08-29T13:23:05Z"
-updated: "2026-09-26T05:00:26Z"
+updated: "2026-09-28T05:00:12Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2608.04269-magnetic-field-reorganization-of-electronic-states.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Magnetic Field Reorganization of Electronic States in Moiré Bilayer Graphene
@@ -99,4 +95,5 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

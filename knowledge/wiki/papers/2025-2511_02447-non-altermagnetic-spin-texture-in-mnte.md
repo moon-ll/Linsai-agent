@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_02447-non-altermagnetic-spin-texture-in-mnte"
 type: "papers"
 created: "2026-08-29T06:43:03Z"
-updated: "2026-09-26T04:59:09Z"
+updated: "2026-09-28T04:59:10Z"
 tags: []
-related: ["2511.02447", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "强场超快"]
+related: ["2511.02447", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "强场超快", "量子度规"]
 source_raw: "2025-2511.02447-non-altermagnetic-spin-texture-in-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:05Z"
 merged_from: ["wiki/papers/2511.02447.md"]
-
-
 ---
 
 • # Non-altermagnetic spin texture in MnTe
@@ -211,4 +207,23 @@ merged_from: ["wiki/papers/2511.02447.md"]
 - [[pump-probe]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MnTe 非交变磁自旋织构的双束线 SARPES 测定（CVT 单晶 + Sherman 函数标定 + DFT+U slab）
+
+**原理**：CVT 毫米级 MnTe（I₂ 输运 MnTe:I₂=1:0.1，T_L=900/T_H=1000 °C 两周）；SARPES 双束线：SSRF BL09U（DA30，p 偏振，50–200 eV，狭缝∥Γ̄-M̄）+ SOLARIS URANOS（74–129 eV，狭缝∥Γ̄-K̄，偏转模式 St），~30 K，真空 <2×10⁻¹⁰ Torr；自旋极化 P=(1/S_eff)(I_up−I_dn)/(I_up+I_dn)（S_eff=0.285/0.27 标定，单次积分 ~4 h）；DFT：VASP PAW PBE+U（Mn-3d U−J=5 eV），12×12×8（AFM 胞）/10 层 slab+Te 终止（8×8×1），高斯 σ=0.02 eV 模拟 ~10⁻² eV 分辨——测定 MnTe 的非交变磁自旋织构（对交变磁自旋织构宣称的检验）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVT 生长 | Mn:Te=1:1 前驱 1000 °C×20 h；I₂ 摩尔比 1:0.1；T_L=900/T_H=1000 °C 两周 | §样品制备 |
+| SARPES | SSRF BL09U 50–200 eV + SOLARIS URANOS 74–129 eV；~30 K；S_eff=0.285/0.27；单次积分 ~4 h | §SARPES 测量 |
+| DFT 设置 | PBE+U（U−J=5 eV，Mn-3d）；500 eV；12×12×8（胞）/8×8×1（slab）；σ=0.02 eV | §DFT 计算 |
+
+**适用边界**：自旋极化单次积分 4 h（统计有限）；页面提取限方法节（自旋织构结论在正文）；双束线截面/能量差异需交叉标定。
+**代表作**：本文（arXiv:2511.02447）；束线：SSRF BL09U + SOLARIS URANOS
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2508_19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend"
 type: "papers"
 created: "2026-08-29T08:19:51Z"
-updated: "2026-09-26T04:58:59Z"
+updated: "2026-09-28T04:59:00Z"
 tags: []
-related: ["2508.19020", "general-attosecond-streaking-20260822", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.19020", "general-attosecond-streaking-20260822", "强场超快", "波荡器", "自由电子激光", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:54Z"
 merged_from: ["wiki/papers/2508.19020.md"]
-
-
 ---
 
 • # 利用时变轨道角动量对阿秒 X 射线进行时空整形
@@ -215,12 +211,33 @@ X射线自由电子激光器（XFEL）作为新一代加速器光源，可在Å�
 
 **关联课题**: 本论文属于阿秒测量技术/ XFEL光源开发方向，与课题`general-attosecond-streaking-20260822`的"阿秒条纹测量"存在潜在关联——未来可探索此类时空整形阿秒X射线在阿秒条纹谱学中的应用。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒 X 射线时空整形的自种子 FEL 两级波荡器方案（ESASE + SPP 模式转换 + 失谐频率牵引）
+
+**原理**：两级自种子 FEL 方案：① ESASE 产硬 X 射线阿秒种子（1030 nm/4 mJ/4 fs 激光调制电子束尾部，R₅₆=41 µm 色散转密度调制，~12 kA 电流尖峰）；② SPP 施加 exp(ilϕ)（l=1）把基模映射为 m=1 OAM 模式，级间 small chicane 洗微聚束并延迟电子束 4 µm 对准新切片；③ 第二级故意失谐（归一化失谐 Ĉ=k_u δω/(Γω₁)），利用横模频率牵引与 slippage 产第二个延迟辐射尖峰——阿秒 X 射线的时空整形（OAM+延迟双脉冲）；Genesis 1.3 v4 三维模拟（关闭散粒噪声，参照欧洲 XFEL：6 keV/14 GeV/5 kA/0.5 mm mrad/β=32 m/段长 5 m；种子 20 GW/118 as）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 调制激光 | 1030 nm；4 mJ；4 fs FWHM；波荡器两周期/周期 0.7 m；R₅₆=41 µm；尖峰 ~12 kA | §第一阶段 |
+| 主模拟参数 | 6 keV；14 GeV；5 kA；0.5 mm mrad；β=32 m；能散 3 MeV；周期 40 mm；段长 5 m；种子 20 GW/118 as | §数值模拟 |
+
+**适用边界**：模拟关闭初始散粒噪声（真实 SASE 起噪未计）；SPP 后残留 m=0 成分；失谐方案对机器调谐敏感。
+**代表作**：本文（arXiv:2508.19020）；模拟：Genesis 1.3 v4
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2508.19020]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[波荡器]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_01200-role-of-quantum-geometry-in-the-competition-between-higgs-mo"
 type: "papers"
 created: "2026-08-30T08:26:39Z"
-updated: "2026-09-26T04:59:13Z"
+updated: "2026-09-28T10:52:50Z"
 tags: []
-related: ["2512.01200", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2512.01200", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2512.01200-role-of-quantum-geometry-in-the-competition-between-higgs-mo.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:09Z"
 merged_from: ["wiki/papers/2512.01200.md"]
-
-
 ---
 
 # 量子几何调控超导体三倍频产生中 Higgs 模式与准粒子激发竞争（arXiv:2512.01200 深度笔记）
@@ -192,6 +188,23 @@ I now have comprehensive content. Let me organize the structured notes.
 (6) **多带与轨道自由度**：模型投影到单一活跃带，多带系统中带间量子几何（interband quantum metric）与 Higgs 模耦合的贡献尚未涉及。
 (7) **有限温度与涨落效应**：分析在静态长波极限下完成，T_c 附近热涨落对几何项的修正、非平衡泵浦-探测几何动力学等均为开放方向。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子几何在 Higgs 模与磁振子竞争中作用的理论（单带投影多带超导 + 配对重叠 f(k,A) 形式论）
+
+**原理**：单带投影的多带超导形式论：HS 配对通道解耦引入序参量场，local pairing 假设下仅动能项被规范场修改；三假设（正常态 TR+反演对称/单带主导费米面/均匀同轨道配对 Δ_αβ=Δδ）；配对重叠 f(k,A)=⟨u_{k+A}|u_{k−A}⟩ 编码量子几何（量子度规/Berry 曲率）进入等效低能作用量——分析量子几何在 Higgs 模与磁振子（spin resonance）竞争中的角色。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 三假设 | (i) 正常态 TR+反演对称；(ii) 单带主导 Fermi 面；(iii) 均匀同轨道配对 Δ_αβ=Δδ_αβ | §形式化框架 |
+
+**适用边界**：三假设（尤其同轨道配对）为几何贡献显现的前提；ℏ=e=c=1 单位；页面提取限形式论框架（竞争结果在正文）。
+**代表作**：本文（arXiv:2512.01200）；假设源流：Peotta-Törmä、Törmä-Peotta-Bernevig
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -200,4 +213,6 @@ I now have comprehensive content. Let me organize the structured notes.
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2507_14890-probing-the-band-structure-of-the-strongly-correlated-antife"
 type: "papers"
 created: "2026-09-25T21:47:38Z"
-updated: "2026-09-27T04:58:22Z"
+updated: "2026-09-28T04:58:56Z"
 tags: []
-related: ["MnPS3", "Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition", "arpes", "dmft", "general-berry-mnps3-rashba-20260816"]
+related: ["MnPS3", "Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强关联体系"]
 source_raw: "2025-2507.14890-probing-the-band-structure-of-the-strongly-correlated-antife.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:50Z"
 merged_from: ["wiki/papers/2507.14890.md"]
-
-
 ---
 
 • # Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition
@@ -146,6 +142,25 @@ T_N 附近的临界 ARPES（当前仅 45 K / 220 K 两点）——补足磁涨�
 纳米光斑/spin-resolved ARPES 可进一步检验 C3 破缺与 Ni 3t2g 自旋极化（当前受单畴尺寸 ~1–10 μm 限制）。
 与光学/Raman 数据（1.47 eV 激子-磁振子耦合）协同，鉴别"缺失能带"是否与自旋相关激子同源——这关系到 NiPS3 强关联物理的完整图像。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：强关联反铁磁绝缘体 NiPS₃ 带结构的 µ-ARPES 探测（CVT + 优化剥离 + 拉曼三指纹佐证）
+
+**原理**：CVT 生长 NiPS₃（+5% 过量 S 输运剂，740/690 °C 双温区一周）；优化剥离：Scotch 胶带剥到 Au(5 nm)/Ti(1 nm) 导电衬底（370 K 镀膜，防低温 ARPES 荷电），O₂ 等离子灰化（50 W/100 sccm/25 s）去有机物，60 °C 下几分钟内完成剥离——15 层 17×21 µm² 样品（AFM rms 0.14 nm；45 层样品 90 K 荷电整体下移 0.3 eV 的教训）；µ-ARPES/XPS（Elettra NanoESCA PEEM k 映射，5×10⁻¹¹ mbar，光斑 5–10 µm，总分辨 50 meV，220/45 K）；Raman 三指纹证 AFM 相变（2-magnon 峰 ~530 cm⁻¹、P2 劈裂、P8 Fano 共振）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVT 生长 | 化学计量比 + 5% 过量 S；~4×10⁻⁵ mbar 封管；740 °C/690 °C 一周 | §样品制备 |
+| µ-ARPES | Elettra NanoESCA；光斑 5–10 µm；分辨 50 meV；65° 入射 p 偏振；220 K/45 K；真空 5×10⁻¹¹ mbar | §实验表征 |
+| 荷电教训 | 45 层样品 90 K 全带下移 0.3 eV（荷电效应）→ 15 层 + 导电衬底 | §样品制备 |
+
+**适用边界**：仅两个温度点（220/45 K）；荷电效应的层厚敏感性限制薄样信号；页面提取限方法节（能带结果在正文）。
+**代表作**：本文（arXiv:2507.14890）；束线：Elettra NanoESCA
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -154,4 +169,5 @@ T_N 附近的临界 ARPES（当前仅 45 K / 220 K 两点）——补足磁涨�
 - [[arpes]]
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[强关联体系]]
 <!-- /linsai-wikilinks -->

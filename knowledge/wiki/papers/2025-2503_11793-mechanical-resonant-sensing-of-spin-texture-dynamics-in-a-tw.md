@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_11793-mechanical-resonant-sensing-of-spin-texture-dynamics-in-a-tw"
 type: "papers"
 created: "2026-09-26T14:48:51Z"
-updated: "2026-09-27T04:58:17Z"
+updated: "2026-09-28T04:58:43Z"
 tags: []
-related: ["MnPS3", "强场超快"]
+related: ["MnPS3", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2503.11793-mechanical-resonant-sensing-of-spin-texture-dynamics-in-a-tw.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Mechanical resonant sensing of spin texture dynamics in a two-dimensional antiferromagnet（MnPS₃ 纳米机电谐振器探测反铁磁畴壁集体动力学）
@@ -79,9 +75,29 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - arXiv: 2503.11793；S M Enamul Hoque Yousuf, Yunong Wang, Shreyas Ramachandran, John Koptur-Palenchar, Chiara Tarantini, Li Xiang, Stephen McGill, Dmitry Smirnov, Elton J. G. Santos, Philip X.-L. Feng, Xiao-Xiao Zhang（2025）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MnPS₃ 自旋织构动力学的 NEMS 机械共振传感（鼓膜谐振器 + 自旋翻转磁致伸缩模型 + Duffing 非线性）
+
+**原理**：全干法转移少层 MnPS₃ 悬于微沟槽（深 520 nm RIE）构成鼓膜 NEMS 谐振器（局部背栅 Pt/Ti + SiO₂/Al₂O₃ 介质），633 nm 光学干涉读出，bias-tee 叠加 DC+RF 栅压驱动（室温 ~20 mTorr；4 K ±10 T Attodry 1000）；理论：两耦合自旋子格模型（含交换场 H_E、各向异性场 H_A，cosθ=H⊥/(2H_E−H_A)）+ 弹性能与边界功最小化求场致应变，SF 场 H_sf1,2=√[H_A(2H_E∓H_A)]；畴壁磁致伸缩模型解释转变场附近应变突变（畴壁能量 U_DW=Js²π/σ，涨落畴壁 ⟨N⟩ 时间平均）；Duffing 非线性分析（F=F₀+kz+k₃z³+k₅z⁵，正反向扫频滞后 Δf_hys 与骨架曲线提取 k₃/k₅，4 K/0 T 临界振幅 a_c=0.91 nm、响应度 64 nV/pm）；VAMPIRE 原子自旋动力学模拟畴壁运动（J_ij 三近邻双线性 + 近邻双二次 B + 易轴 K）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件 | 4 个鼓膜谐振器；介质 500 nm SiO₂(PECVD)+20 nm Al₂O₃(ALD)；背栅 23 nm Pt/2 nm Ti；源漏 30 nm Au/5 nm Ti | §器件制备 |
+| 杨氏模量拟合 | 器件 1：E_Y=770 GPa/ε₀=0.0008/ρ=2.5ρ₀；器件 2：1659 GPa/0.0007/5.5ρ₀；器件 4：485 GPa/0.0018/3.8ρ₀（ρ₀=2920 kg/m³） | §测量系统 |
+| 非线性 | 4 K/0 T：a_c=0.91 nm → v_c=58 µV（响应度 64 nV/pm）；线性 ~10 mV/Duffing 400 mV | §非线性分析 |
+
+**适用边界**：密度偏高（2.5–5.5ρ₀）归因低温表面吸附物（拟合参数与物理密度脱钩）；两子格模型简化真实自旋织构；畴壁模型为唯象时间平均。
+**代表作**：本文（arXiv:2503.11793）；模拟输入：github.com/shreyas-ramachandran/mnps3_domain_wall_motion
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[MnPS3]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

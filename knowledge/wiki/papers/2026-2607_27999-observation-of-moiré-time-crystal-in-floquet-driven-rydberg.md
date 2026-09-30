@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_27999-observation-of-moiré-time-crystal-in-floquet-driven-rydberg"
 type: "papers"
 created: "2026-09-26T23:29:14Z"
-updated: "2026-09-27T04:58:48Z"
+updated: "2026-09-28T05:00:08Z"
 tags: []
-related: ["2607.27999"]
+related: ["2607.27999", "莫尔超晶格"]
 source_raw: "2026-2607.27999-observation-of-moiré-time-crystal-in-floquet-driven-rydberg.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Observation of Moiré Time Crystal in Floquet-driven Rydberg Atomic Gases：双频驱动里德堡原子气中的莫尔时间晶体首实验观测
@@ -118,4 +114,25 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2607.27999]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：莫尔时间晶体（MTC）的室温里德堡 EIT 实验观测（双频 RF Floquet 驱动 + 平均场主方程模拟）
+
+**原理**：室温 ⁸⁷Rb 蒸气池双色（780 nm probe / 480 nm coupling）双光子 EIT 制备并读出里德堡态布居；双频 RF 方波调制电场（内置平行电极板）把里德堡能级调制为 Floquet 边带 |R₁⟩、|R₂⟩ 构成'时间超晶格'驱动，两个失谐驱动的竞争产生梳状莫尔谱——透射 probe 时域信号 FFT 后亚谐波峰（f/2）出现即 Z₂ 离散时间平移对称破缺（DTC）标志。理论为三能级驱动-耗散系综的平均场主方程（热运动抹掉原子间关联；van der Waals 相互作用 V = C₆/r⁶；Lindblad 自发衰变），双频方波含时失谐，从基态初值数值演化取 ρ_R1R1(t) 谱。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 原子与光路 | ⁸⁷Rb 蒸气池长 6 cm、直径 4 cm；能级链 |5S₁/₂,F=2⟩ →(780 nm probe)→ |5P₃/₂,F=3⟩ →(480 nm coupling, 失谐 Δc)→ |60D₅/₂⟩；probe：ECDL、束腰 ~500 µm、400 µW、Ωp = 2π×35 MHz；coupling：倍频 TA-SHG pro 反向共线、束腰 ~700 µm、1.2 W、Ωc = 2π×4.3 MHz | 研究方法·方法卡 2 |
+| RF 驱动 | RIGOL DG 902 pro 双路方波；内置电极板长 4 cm/宽 2.5 cm/间距 2.5 cm；主测量：f₁、f₂ 场频率均 13 MHz，U₁ = 250 mVpp、U₂ = 260 mVpp，f₁ = 50 kHz，扫 f₂ 调制频率 40→60 kHz | 研究方法·方法卡 2·测量序列 |
+| 交错梳结构 | f₂ = 1.07f₁（实验 59 kHz）：梳心 f_A = mf₁/2 + nf₂/2（m 奇 n 偶），破缺进入 f₁ 通道；f₂ = 1.05f₁（55.02 kHz）：梳心 f_B（m 偶 n 奇），破缺进入 f₂ 通道；f₂ = 1.06f₁（57.05 kHz）：中间 comb-free 区（仅剩 f₁、f₂，对称未破缺）；相邻梳齿间距 = |f₂−f₁|、交错周期 (f₁−f₂)/2 | 主要发现与核心结论 |
+| 频率匹配与 β 系数 | 梳心 ≈ (f₁ + βf₂)/4（两通道有效权重不对称系数；等强耦合 β=1）；理论 β = 1.257（1.07f₁）/1.235（1.05f₁），实验 β = 1.1483/1.0770；任一亚谐波族心接近两驱动半频加权中点时满足 2:1 参量共振 | 主要发现与核心结论 |
+| 鲁棒性与多体起源 | Δc 扫描 43 MHz（−2π×21.7 至 +2π×8.4 MHz）内莫尔频梳稳定（接近 EIT 线宽）；f₂ 场强 50→280 mV 莫尔结构渐清晰（MTC 源于两 DTC 竞争、仅两驱动幅度相等时充分竞争；理论相图 0.2/0.3/0.43/0.49 与实验定量吻合）；Ωp 从 2π×6.36 → 2π×16.34 MHz（相互作用增强）亚谐波莫尔相渐强——多体竞争本质；f₁=40 kHz/f₂=60 kHz 极端失谐时两亚谐波合作形成更长周期 MTC | 主要发现与核心结论·鲁棒性 / 多体起源 |
+
+**适用边界**：平均场近似依赖热运动抹掉原子间关联（冷原子阵列/低退相位体系失效）；MTC 清晰成相要求两驱动幅度近似相等（U₁=280/U₂=282 mV 最佳，强不对称衬比下降）；亚谐波判据依赖非线性相互作用（太弱时 f/2 分量不显著）；43 MHz 鲁棒区间与 EIT 线宽的关联是经验观察（微观机制待定量）；方波调制外的波形/准周期三频未探。
+**代表作**：Shi et al.（arXiv:2607.27999，MTC 首次实验观测）。概念接口：Δf 连续调谐 ↔ 莫尔转角连续调谐的映射是'莫尔概念普适性'的跨域证据；'双驱动竞争-参量共振-对称性破缺相图'三段论与强场多频/双色场调控 HHG 框架同构（能标差 6–8 个量级，定位为时间结构工程思想借鉴）。
+*方法卡回补 2026-09-28*

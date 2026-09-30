@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_27864-second-harmonic-generation-and-third-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T04:26:40Z"
-updated: "2026-09-26T04:59:53Z"
+updated: "2026-09-28T04:59:44Z"
 tags: []
-related: ["2604.27864", "Second harmonic generation and third harmonic generation in topological insulator-based van der Waals metamaterials", "强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["2604.27864", "Second harmonic generation and third harmonic generation in topological insulator-based van der Waals metamaterials", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2604.27864-second-harmonic-generation-and-third-harmonic-generation-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:35Z"
 merged_from: ["wiki/papers/2604.27864.md"]
-
-
 ---
 
 • # Second harmonic generation and third harmonic generation in topological insulator-based van der Waals metamaterials
@@ -167,5 +163,23 @@ merged_from: ["wiki/papers/2604.27864.md"]
 - [[Second harmonic generation and third harmonic generation in topological insulator-based van der Waals metamaterials]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Bi₂Se₃/InₓBi₁₋ₓ₂Se₃ vdW 异质结 SHG/THG（MBE + SSRR/DSRR 超材料场增强 ~10²）
+
+**原理**：MBE Bi₂Se₃（~20 nm）+ (InₓBi₁₋ₓ)₂Se₃ vdW 异质结（H1 单面/H2 三明治）+ SSRR/DSRR 超材料（外 4.1/内 3.2 µm/gap 1.5 µm/p=14.5 µm；Cr/Au 5/100 nm；DSRR 场增强 ~10²）——SHG/THG 非线性光学响应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| SSRR | 外 4.1 µm/内 3.2 µm/gap 1.5 µm/p=14.5 µm；Cr/Au 5/100 nm | §超材料结构 |
+
+**适用边界**：页面提取限方法框架（SHG/THG 增强倍数在结果）。
+**代表作**：本文（arXiv:2604.27864）
+*方法卡回补 2026-09-28*

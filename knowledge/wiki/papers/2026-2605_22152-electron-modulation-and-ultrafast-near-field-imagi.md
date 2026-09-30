@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_22152-electron-modulation-and-ultrafast-near-field-imagi"
 type: "papers"
 created: "2026-08-29T17:03:36Z"
-updated: "2026-08-30T04:54:00Z"
+updated: "2026-09-28T04:59:48Z"
 tags: []
-related: ["相位匹配"]
+related: ["相位匹配", "莫尔超晶格"]
 source_raw: "2026-2605.22152-electron-modulation-and-ultrafast-near-field-imagi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Electron modulation and ultrafast near-field imaging with vectorial laser fields
@@ -88,4 +84,28 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：柱矢量光束共线电子-光纵向调制与纳米近场矢量成像
+
+**原理**：径向偏振激光经高 NA 离轴抛物面镜共线聚焦，在 50 nm SiN 膜处产生纵向振荡电场（膜引入约 0.3 rad 光学相移、破坏入射/透射对称性而保留纵向贡献），与 200 keV 自由电子直接相干线性能量交换——无倾斜几何实现 PINEM 型边带调制与阿秒电子脉冲潜力；方位角偏振聚焦产生纵向磁场 B∥z（中心 |Ez|²=0），经环电流-近场转换仍可读出'暗'多极模式；理论用 Richards-Wolf 矢量衍射算焦场分布 + Bessel 函数量子路径干涉模型提取耦合强度 g。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 电子显微镜 | JEOL JEM F200，200 keV，电子脉冲约 270 fs | 研究方法 |
+| 激光 | Light Conversion Carbide：1030 nm、250 fs、2 MHz | 研究方法 |
+| 聚焦光学 | 离轴抛物面镜 f=2.65 mm、NA=0.35、中心孔 150 µm；焦斑约 2 µm FWHM | 研究方法 |
+| 相互作用元件 | 50 nm SiN 膜（正入射共线几何） | 研究方法 |
+| 功率与耦合 | 光功率 35 µW；径向偏振下仅 17 pJ 脉冲能量即达耦合强度 g≈0.7 | 研究方法 / 主要发现 |
+| 偏振切换 | 液晶偏振器（ARCoptix）+ 半波片：线偏振/方位角/径向可切 | 研究方法 |
+| 诊断 | EFTEM 放大 750；CEFID 能谱仪 + Timepix 单电子相机 | 研究方法 |
+| 光束直径 | 线偏振约 1 mm（1/e²）；方位角/径向约 2 mm（4σ） | 研究方法 |
+
+**适用边界**：依赖薄膜介质的相位偏移机制（真空中电子-光直接耦合被能量-动量守恒禁戒）；电子脉冲约 270 fs 限制直接时间分辨率（阿秒结构存在于边带域）；方位角偏振弱信号中能量过滤器等色性残余背景待更严格排除；介晶近场信号解释依赖模拟假设（纳米立方体取向/间距未定量反演）；膜厚与折射率相位偏移对耦合效率的影响需系统化。
+**代表作**：本页题录（arXiv 2605.22152，矢量光场电子调制与超快近场成像）；谱系上游：PINEM（Barwick & Zewail, Nature 462, 902 (2009)；Feist et al., Nature 521, 200 (2015)）、倾斜几何调制（Kirchner et al., Nat. Photon. 8, 52 (2014)；Morimoto & Baum, PRA 97, 033815 (2018)）。
+*方法卡回补 2026-09-28*

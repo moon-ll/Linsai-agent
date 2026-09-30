@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2023-2311_12505-laser-induced-demagnetization-in-van-der-waals-xy-and-ising"
 type: "papers"
 created: "2026-09-26T14:12:06Z"
-updated: "2026-09-27T04:58:01Z"
+updated: "2026-09-28T04:58:15Z"
 tags: []
-related: ["Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快"]
+related: ["Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "莫尔超晶格"]
 source_raw: "2023-2311.12505-laser-induced-demagnetization-in-van-der-waals-xy-and-ising.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PhysRevMaterials.8.014408"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2311.12505.md"]
-
-
-
 ---
 
 • # Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3（Kuntu et al., 2023）
@@ -187,15 +181,6 @@ MPS₃（M=Mn, Fe, Co, Ni）家族是研究 2D 磁性的范德华基准体系，
 - 期刊版: https://doi.org/10.1103/PhysRevMaterials.8.014408
 - NASA ADS: https://ui.adsabs.harvard.edu/abs/2024PhRvM...8a4408K/abstract
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -216,3 +201,14 @@ MPS₃（M=Mn, Fe, Co, Ni）家族是研究 2D 磁性的范德华基准体系，
 **适用边界**：τ₁ 快分量微观起源未定（ΔD 机制候选）；T_N,exp 以上约 10 K 残余 exLD（短程磁序）模型未涵盖；1.88 eV 共振增强机制（剪切声子角色）与 FePS₃ 无对应效应的原因待研究；180–200 nm 薄片=体材料（单层/少层极限未触及）；轨道角动量-自旋-声子耦合缺第一性原理定量；原文致谢后截断（附录 A 不可见）；两温度模型忽略 magnon-phonon 通道、e-ph 2 ps 假设对 1.5-1.7 eV 带隙绝缘体略简化。
 **代表作**：Kuntu et al., Phys. Rev. Materials 8, 014408 (2024), arXiv:2311.12505；Khusyainov 2023（CoPS₃ 2 ps 对照）；Zhang 2021（FePS₃ 慢化前报道）；关联课题 general-berry-mnps3-rashba-20260816
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

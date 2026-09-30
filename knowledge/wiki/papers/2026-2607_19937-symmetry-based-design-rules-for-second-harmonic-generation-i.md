@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i"
 type: "papers"
 created: "2026-09-27T00:43:12Z"
-updated: "2026-09-27T04:58:47Z"
+updated: "2026-09-28T05:00:07Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2607.19937-symmetry-based-design-rules-for-second-harmonic-generation-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 基于对称性的堆叠与扭转 MoS₂ 双层二次谐波产生设计规则
@@ -106,4 +102,24 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：堆叠/扭转 TMD 双层 SHG 张量的群论设计规则（Neumann 原理 + Wannier90/postw90 速度规范计算）
+
+**原理**：以 Neumann 原理（χ⁽²⁾ 对点群操作不变）+ SHG 双光子本征置换对称推导五个点群体系（D3h/D3d/C3v/C3）的独立非零张量元集合，投影到入射偏振得共偏振 SHG 极图 I∥(θ)；DFT（VASP PBE-GGA+D3+SOC）+ Wannier90 插值 + postw90 速度规范 SHG（带间三带跃迁含本征 Berry 联络 + 带内费米面项）验证。核心结果：扭转双层（C3，θtw = 21.8°）中 χyyy 与 χxxx 同时独立激活 → 极图瓣刚性旋转 φ0 = (1/3)arctan(χxxx/χyyy)，且 φ0(ω) 全谱锁定在 θtw/2 = 10.90°——确立直接、波长无关的光学扭转角测定法。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP PBE-GGA PAW + DFT-D3 + SOC 自洽；弛豫力 <0.01 eV/Å；真空 20 Å；k 网格原胞 12×12×1 / 扭转超胞 6×6×1；Wannier90 投影 Mo d 五轨道 + S p 三轨道；SHG postw90 速度规范、超密 108×108×1 k 网格、Lorentzian η = 0.01 eV；独立粒子近似 | 研究方法·计算设置参数表 |
+| 点群规则 | D3h（单层/AA）：仅 χyyy = −χyxx = −χxxy = −χxyx，极图 ∝ |χyyy|²sin²3θ（六瓣、节点沿 zigzag）；D3d（AB 2H）：反演中心全禁戒；C3v（AB 3R）：激活 χzzz、χzxx=χzyy、χxxz 等（量级与面内基线相当——σh 破缺的巨大定量影响）；C3（扭转）：χyyy 与 χxxx 同时独立 | 研究方法·对称性推导 / 主要发现 |
+| 扭转指纹 | θtw = 21.8°（42 原子超胞，显式缺 C'2 轴）：主极大从 30°（armchair）转到 40.86°，φ0 = 10.9° 精确等于 θtw/2 且全谱（ħω ≈ 0.6–1.6 eV）保持——χxxx/χyyy 相对幅相完全由扭转晶格几何决定 | 主要发现与核心结论 |
+| 两光子共振指认 | 单层 A 共振：VBM→CBM，2ħωA = 1.654 eV；B 共振：VBM−1→CBM（SOC 劈裂），2ħωB = 1.804 eV；C 峰与 JDOS 全局极大对齐（偏差仅 8 meV）；谱幅标尺 0–5000 pm/V；极图评估能量：单层 1.31 eV / AA 1.28 eV / 扭转 1.30 eV | 主要发现与核心结论 / 研究方法·测量序列 |
+
+**适用边界**：独立粒子近似（激子结合会使实验峰位整体下移）；φ0 = θtw/2 锁定是否因动力学关联引入频散待验证；χxyz 手性分量虽被 C3 允许但全谱极小（层间耦合弱、电子态局域）——扭转相检测应以面内分量为主；2H 双层 0.9 eV 附近极弱残余信号判定为 Wannier 插值数值误差；仅 21.8° 公度角（非公度/小角度强耦合区未验）；THG/HHG 高阶推广为展望。
+**代表作**：Patra & Cocchi（arXiv:2607.19937）。强场接口：群论张量分析可从 χ⁽²⁾ 升级到 χ⁽ⁿ⁾ 为莫尔 HHG 提供选择规则；φ0 波长无关性意味着固定波长强场光源即可做扭转角光学标定；斜入射 + 交叉偏振几何可直接移植为莫尔面外非线性响应测量方案。
+*方法卡回补 2026-09-28*

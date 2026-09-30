@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_03482-learning-high-dimensional-quantum-entanglement-through-physi"
 type: "papers"
 created: "2026-08-29T07:52:05Z"
-updated: "2026-09-26T04:59:46Z"
+updated: "2026-09-28T04:59:38Z"
 tags: []
-related: ["强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.03482-learning-high-dimensional-quantum-entanglement-through-physi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Learning high-dimensional quantum entanglement through physics-guided neural networks
@@ -124,6 +120,18 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：OAMNet：物理信息条件化残差网络学习高维量子纠缠（SPDC Schmidt 分解 + FiLM 条件化）
+
+**原理**：I 型 SPDC 哈密顿量 H=iℏΓ∫d³q Φ(q_s,q_i)a†_{q_s}a†_{q_i}+h.c.，双光子波函数 Φ=CẼ_p sinc(ΔkL/2)e^{iΔkL/2}；Schmidt 分解得联合 (m,l) 分布 λ̃_ml 与 Schmidt 数 K 作监督目标；OAMNet：FiLM 条件化残差网络，输入连续参数+离散变量拼接条件向量 c——学习高维量子纠缠结构。
+
+**适用边界**：页面提取限方法框架开头（训练精度与泛化在后续）。
+**代表作**：本文（arXiv:2604.03482）
+*方法卡回补 2026-09-28*

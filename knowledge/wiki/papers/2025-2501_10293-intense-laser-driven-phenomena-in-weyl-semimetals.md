@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2501_10293-intense-laser-driven-phenomena-in-weyl-semimetals"
 type: "papers"
 created: "2026-09-25T21:15:05Z"
-updated: "2026-09-27T04:58:15Z"
+updated: "2026-09-28T04:58:38Z"
 tags: []
-related: ["Intense Laser-Driven Phenomena In Weyl Semimetals", "arpes", "general-ssh-weyl-20260920", "固体高次谐波", "强场超快", "拓扑绝缘体"]
+related: ["Intense Laser-Driven Phenomena In Weyl Semimetals", "arpes", "general-ssh-weyl-20260920", "光波电子学", "固体高次谐波", "强场超快", "拓扑绝缘体", "拓扑边缘态"]
 source_raw: "2025-2501.10293-intense-laser-driven-phenomena-in-weyl-semimetals.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:47Z"
 merged_from: ["wiki/papers/2501.10293.md"]
-
-
 ---
 
 • # 强激光驱动下的外尔半金属现象：反常高次谐波、手性光电流与拓扑非线性霍尔效应（博士论文综述）
@@ -174,13 +170,34 @@ merged_from: ["wiki/papers/2501.10293.md"]
 
 **整理人备注**：本笔记已覆盖论文的全部五个核心章节（理论背景、Berry 曲率探测、多拓扑荷 HHG、Weyl 节点色散非线性、普适光电流方案）。所有引用论文均已 arXiv ID/PRB DOI 双源验证。论文全部为单作者或与 Dixit 组/Mrudul/合作（Ivanov）完成的理论工作，**无实验合作**，故定性/定量结果均基于 SBE 数值模拟。该论文对课题"general-ssh-weyl-20260920"的直接贡献在于：（1）建立了 Weyl 半金属中反常 HHG 作为 Berry 曲率探针的完整理论框架；（2）明确了"线性色散假设破缺"是反常谐波的来源——这与 SSH/Haldane 模型中的拓扑边缘态贡献形成有趣对比。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Weyl 半金属强场激光现象的 SBE 理论大全（光电流 + HHG 双模型族，自建教程式框架）
+
+**原理**：第二章自建全套基础（能带/Berry 相与曲率/Weyl 拓扑荷/圆偏选择定则/反常霍尔/紧束缚 Berry 曲率推导/SBE）；第一组模型（光电流）：反演对称 WSM 紧束缚（t=1.8 eV、a=6.28 Å、β=0.8、节点 k=[0,0,±π/2a]），SBE 数值解得带占据与电流，对比纯线性 vs 含二次项色散定量提取布居不对称度 η 与非线性修正 ΔE；第二组模型（HHG）：时间反演破缺 WSM（节点 (±0.2,0,0)）与多外尔 m-WSM（n=1,2,3，t=1.2 eV），节点倾斜 t_c 与能量偏移 t_g 扫描（t_c=0/2；t_g=0/1 及 0.1t–1.2t 系列）；驱动统一量级：中红外 3.2 µm、32–100 fs、强度 10⁸–5×10¹¹ W/cm²、圆偏/线偏/ω−2ω 双色（R=0.1–1.0），HHG 唯象退相干 1.5 fs；Berry 曲率积分随节点间距 k₀ 的变化建立拓扑-光谱对应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 光电流模型 | t=1.8 eV；a=6.28 Å；β=0.8；节点 k=[0,0,±π/(2a)] | §第一组模型 |
+| HHG 模型 | 节点 (±0.2,0,0) 倒格矢单位；m-WSM t=1.2 eV；t_c=0/2、t_g=0/1 及 0.1t/0.5t/1.0t、t_c=0.5t/0.8t/1.2t 扫描 | §第二组模型 |
+| 驱动 | 3.2 µm 中红外；~32–100 fs；10⁸/10¹⁰/5×10⁹/5×10¹⁰/10¹¹/5×10¹¹ W/cm²；双色 R=0.1–1.0；退相干 1.5 fs | §驱动激光参数 |
+
+**适用边界**：页面为综合教程式框架（单模型细节散布各章）；唯象退相干时间固定 1.5 fs；SBE 单粒子近似（库仑关联缺失）。
+**代表作**：本文（arXiv:2501.10293）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Intense Laser-Driven Phenomena In Weyl Semimetals]]
 - [[arpes]]
 - [[general-ssh-weyl-20260920]]
+- [[光波电子学]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[拓扑边缘态]]
 <!-- /linsai-wikilinks -->

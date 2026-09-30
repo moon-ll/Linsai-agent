@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2021-2206_08385-giant-modulation-of-optical-nonlinearity-by-floquet-engineer"
 type: "papers"
 created: "2026-08-29T02:44:14Z"
-updated: "2026-09-26T04:57:59Z"
+updated: "2026-09-28T04:58:10Z"
 tags: []
-related: ["2022-2206_08385-publisher-correction-giant-modulation-of-optical-nonlinearit", "2206.08385", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2022-2206_08385-publisher-correction-giant-modulation-of-optical-nonlinearit", "2206.08385", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2206.08385-giant-modulation-of-optical-nonlinearity-by-floquet-engineer.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41586-021-04051-8"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:51Z"
 merged_from: ["wiki/papers/2022-2206_08385-publisher-correction-giant-modulation-of-optical-nonlinearit.md", "wiki/papers/2206.08385.md"]
-
-
-
 ---
 
 • # Giant modulation of optical nonlinearity by Floquet engineering
@@ -251,17 +245,6 @@ Now I have sufficient information. Let me compile the structured notes for this 
 - 超快全光开关、光学调制器、片上非线性光源
 - 与 Moiré 超晶格物理结合：Moiré–Floquet 工程（低频驱动 + Moiré 角度敏感能带结构）可能产生新的非线性量子相
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2022-2206_08385-publisher-correction-giant-modulation-of-optical-nonlinearit]]
-- [[2206.08385]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -298,3 +281,18 @@ Now I have sufficient information. Let me compile the structured notes for this 
 **适用边界**：需亚带隙非共振驱动（泵浦光子能量远低于 Eg）且场强接近 ~10⁹ V/m（受样品损伤阈值限制）；共振驱动或更强场下热效应、光辅助格点间跃迁使单离子相干图像失效。
 **代表作**：Shan, Ye, Chu 等（含 Hsieh），2021，Nature 600, 235–239
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2022-2206_08385-publisher-correction-giant-modulation-of-optical-nonlinearit]]
+- [[2206.08385]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2507_09234-revealing-material-dependent-bicircular-high-order-harmonic"
 type: "papers"
 created: "2026-08-29T11:00:59Z"
-updated: "2026-09-26T04:58:52Z"
+updated: "2026-09-28T04:58:55Z"
 tags: []
-related: ["1", "1-4", "1-8", "1-8,18-21,30-34", "12-16", "13", "13,24,25,28,29", "17", "18", "18,19", "18-21", "19", "20-22", "24", "25", "2507.09234", "26", "26,27", "27", "28", "29", "30-34", "46", "5-11", "7", "7,17", "general-new-idea-20260822", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["1", "1-4", "1-8", "1-8,18-21,30-34", "12-16", "13", "13,24,25,28,29", "17", "18", "18,19", "18-21", "19", "20-22", "24", "25", "2507.09234", "26", "26,27", "27", "28", "29", "30-34", "46", "5-11", "7", "7,17", "general-new-idea-20260822", "固体高次谐波", "固体高次谐波产生", "强关联体系", "莫尔超晶格", "贝里相位", "量子度规", "高次谐波产生"]
 source_raw: "2025-2507.09234-revealing-material-dependent-bicircular-high-order-harmonic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:46Z"
 merged_from: ["wiki/papers/2507.09234.md"]
-
-
 ---
 
 # 实空间轨迹方法揭示2D半导体双圆偏振高次谐波的材料依赖性
@@ -147,6 +143,24 @@ CRB驱动的MoS₂ HHG光谱中，每隔三个谐波阶次（3n阶）被强烈�
 文件绝对路径：
 `/Users/ll/Desktop/hermes_workspace/knowledge_base/notes/2507.09234_structured_note.md`
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双 circular HHG 材料依赖性的 rt-TDDFT 研究（PWMAT 速度规范 + 半经典轨迹分解）
+
+**原理**：实时间 TDDFT（动量空间速度规范，PWMAT）模拟双圆场（LCP+RCP 合成，包络与文献一致）驱动的 HHG 材料依赖性：单层 MoS₂（ω=0.3 eV/4133 nm、2ω=0.6 eV，50 fs sin²）与单层 hBN（ω=0.775 eV/1600 nm）对比；半经典实空间轨迹模型分解电子 k 空间速度为群速度项 + 反常速度项 eE×Ω（Berry 曲率），揭示双 circular 谐波的材料依赖机制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MoS₂ 驱动 | ω=0.3 eV（4133 nm）、2ω=0.6 eV；50 fs sin² 包络 | §材料体系 |
+| hBN 驱动 | ω=0.775 eV（1600 nm） | §材料体系 |
+
+**适用边界**：页面提取限方法节（谐波强度比/材料依赖定量在结果）；TDDFT 近似（激子缺失）；半经典轨迹分解为分析工具。
+**代表作**：本文（arXiv:2507.09234）；平台：PWMAT
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -179,5 +193,9 @@ CRB驱动的MoS₂ HHG光谱中，每隔三个谐波阶次（3n阶）被强烈�
 - [[general-new-idea-20260822]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强关联体系]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

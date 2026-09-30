@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2505_14589-interplay-between-altermagnetic-order-and-crystal-symmetry-p"
 type: "papers"
 created: "2026-09-27T03:14:06Z"
-updated: "2026-09-27T12:17:49Z"
+updated: "2026-09-28T04:58:49Z"
 tags: []
-related: ["2505.08675", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
+related: ["2505.08675", "Interplay between altermagnetic order and crystal symmetry probed using magnetotransport in epitaxial altermagnet MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
 source_raw: "2025-2505.14589-interplay-between-altermagnetic-order-and-crystal-symmetry-p.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:49Z"
 merged_from: ["wiki/papers/2505.14589.md"]
-
-
 ---
 
 • # MnTe 外延薄膜磁输运中交变磁序与晶体对称性的相互作用
@@ -148,10 +144,30 @@ merged_from: ["wiki/papers/2505.14589.md"]
 ### 潜在研究方向（Future Directions）
 局限在于输运仅为静态探测，Néel 矢量动力学（翻转时间、进动）未被触及；Néel 矢量的电学/光学操控、与其他衬底和厚度的系统比较、角分辨输运与自旋劈裂能带的定量关联均待开展。对该课题的直接启示是：2φ/3φ/6φ 对称性展开可作为交变磁序参量光学/输运读出信号的对称性基矢，用于分离磁序与晶格各向异性贡献。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：晶格匹配外延 α-MnTe(0001)/InP(111) 磁输运各向异性测量（MBE + Hall-bar 角依赖）
+
+**原理**：在晶格匹配半绝缘 InP(111) 衬底（a=0.4151 nm，与 α-MnTe a=0.4149 nm 失配仅 0.048%）上 MBE 外延 40 nm α-MnTe(0001)，2 nm Al₂O₃ 原位保护；衬底 450 °C 热脱附至 RHEED ×2 重构后同温生长（Mn 电子枪 0.1 Å/s，Te 裂解炉 0.7 Å/s，本底 7×10⁻¹⁰ mBar）；XRD + Laue 条纹 + φ 扫描六重对称 + AFM（Rq 1.09 nm）表征；Hall-bar（EBL + Ar 刻蚀 + Ti/Au）沿 [01̄10] 晶向做多角度磁输运测量，对称性拟合提取交变磁序与晶体对称性耦合。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 薄膜 | 40 nm α-MnTe(0001)；2 nm Al₂O₃ 覆盖；晶格失配 0.048% | §MBE |
+| 生长参数 | 450 °C；Mn 0.1 Å/s；Te 0.7 Å/s；本底 7×10⁻¹⁰ mBar；脱附至 RHEED ×2 | §MBE |
+| 表征 | XRD 2θ-ω（仅 MnTe (0002)/(0004)）+ Laue 条纹；φ 扫描六重对称；AFM Rq=1.09 nm | §表征 |
+
+**适用边界**：外延质量依赖 InP 晶格匹配；Al₂O₃ 覆盖层可能引入界面应力；角依赖输运分析假设单晶取向严格沿 (0001)。
+**代表作**：本文（arXiv:2505.14589）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2505.08675]]
+- [[Interplay between altermagnetic order and crystal symmetry probed using magnetotransport in epitaxial altermagnet MnTe]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]

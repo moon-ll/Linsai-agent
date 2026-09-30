@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2410_06032-formation-and-controlling-of-optical-hopfions-in-h"
 type: "papers"
 created: "2026-08-29T17:56:20Z"
-updated: "2026-09-26T04:59:25Z"
+updated: "2026-09-28T04:59:21Z"
 tags: []
-related: ["Formation and Controlling of Optical Hopfions in High Harmonic Generation", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Formation and Controlling of Optical Hopfions in High Harmonic Generation", "光波电子学", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2410.06032-formation-and-controlling-of-optical-hopfions-in-h.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:17Z"
 merged_from: ["wiki/papers/2410.06032.md"]
-
-
 ---
 
 # Formation and Controlling of Optical Hopfions in High Harmonic Generation
@@ -160,6 +156,8 @@ merged_from: ["wiki/papers/2410.06032.md"]
 ## 关联概念
 
 - [[Formation and Controlling of Optical Hopfions in High Harmonic Generation]]
+- [[光波电子学]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

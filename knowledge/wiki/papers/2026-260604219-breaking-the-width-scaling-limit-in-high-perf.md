@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260604219-breaking-the-width-scaling-limit-in-high-perf"
 type: "papers"
 created: "2026-08-29T14:15:52Z"
-updated: "2026-09-26T05:00:00Z"
+updated: "2026-09-28T04:59:51Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-260604219-breaking-the-width-scaling-limit-in-high-perf.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 • # Breaking the width-scaling limit in high-performance atomically thin 2D nanoribbon transistors
@@ -83,4 +81,27 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：原子级薄 MoS₂ 纳米带晶体管的宽度反常缩放（电子束光刻 + ICP/RIE 低损伤纳米图案化 + 静电边缘增强）
+
+**原理**：机械剥离单/双层 MoS₂ 转移至 285 nm SiO₂/p⁺⁺-Si，电子束光刻（100 kV）+ ICP/RIE（CHF₃/Ar + Ar 侧壁钝化）刻蚀出锐利边缘纳米带，EBPVD 蒸镀 Ni/Au 源漏；系统测量宽度从 80 nm 缩到 15 nm 的电学演化，发现与硅/厚层纳米带'越窄越差'相反的'越窄越强'增强区——机制为静电边缘增强：窄沟道下栅电场边缘增强致载流子边缘积累 + 边缘钝化（填补硫空位）抑制中隙态与接触电阻 + 电子平均自由程（单层 ~5 nm）远小于带宽使边缘散射可忽略。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 光刻工艺 | AR-P 6200.13 负胶 1:2 稀释于苯甲醚，6000 rpm 旋涂约 50 nm；软烘 150 °C 60 s；曝光剂量 240 µC/cm²；n-戊乙酸酯显影 80 s | 研究方法 |
+| 刻蚀 | ICP/RIE：CHF₃/Ar（50/40 sccm），5 s，Ar 侧壁钝化；O₂ 等离子体去胶（10 sccm，10 s）；丙酮/IPA 清洗 | 研究方法 |
+| 电极与表征 | EBPVD 15 nm Ni / 20 nm Au；SEM/AFM；拉曼 532 nm、1 mW、1800 线/mm、光斑 ~1 µm；电学 295 K、真空 ~10⁻⁴ mbar（Keithley 2612B/2400） | 研究方法 |
+| 增强区数据 | 单层（VD=1 V、L_CH=50 nm）：W_CH 50→30 nm 电流密度 ~35→~110 µA/µm（+230%）；双层（VD=2 V、L_CH=200 nm）：80→30 nm ~125→~300 µA/µm（+170%） | 主要发现与核心结论 |
+| 饱和区 | 双层 30 nm 器件 VG=70 V、VD=3 V 达 ~400 µA/µm；25 nm 最大 ~350 µA/µm；20/15 nm 饱和约 ~300 µA/µm（高漏压现猝跳/噪声：速度饱和 + 自热） | 主要发现与核心结论 |
+| 开关比与栅场 | 全部宽度 on/off ~10⁶；VG=60 V 下 285 nm SiO₂ 等效栅氧电场 ~2.1 MV/cm（高 k 栅常规工作区 1–3 MV/cm 内，预示 HfO₂ 下 <2 V 操作） | 主要发现与核心结论 |
+| 迁移率/阈值 | 增强区 μ_FE 随变窄上升（双层 > 单层）；单层阈值 50→30 nm 从轻正移至近 0 V，双层 80→30 nm 从负移至近 0 V；饱和区阈值几乎不变 | 主要发现与核心结论 |
+
+**适用边界**：仅室温直流输运（f_T/f_max、寄生电容、开关动态未测）；15 nm 附近进入边缘散射/准弹道过渡区（低温与磁场依赖未做）；n 型 only（CMOS 需 p 型 WSe₂ 类比工艺）；器件数量与 BTI/热循环可靠性未讨论；单/双层阈值电压相反演化趋势归因接触诱导电荷转移但机理未明。
+**代表作**：本页题录（arXiv 2606.04219 双记录之一，MoS₂ 纳米带宽度缩放墙突破）。工艺基准：文献 50 nm 宽单层 ~38 µA/µm，本工作同宽相当、30 nm 提升至 110 µA/µm。
+*方法卡回补 2026-09-28*

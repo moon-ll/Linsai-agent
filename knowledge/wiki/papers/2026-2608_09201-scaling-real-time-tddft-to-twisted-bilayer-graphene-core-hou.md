@@ -70,3 +70,13 @@ review_status: "pending"
 - [[强场超快]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：实时 TDDFT 扩展到扭转双层石墨烯的 core-hour 基准与 TDDFT/TB 杂交加速（薄卡）
+
+**原理**：对共度与非共度 TBG 超胞系统基准测试 rt-TDDFT 的 core-hour 开销，报告机时随体系尺寸、扭转角、基组大小的标度关系；隐含结论：全 ab initio rt-TDDFT 在莫尔尺度超胞上成本构成实际瓶颈——由此引出 TDDFT/TB 杂交方法（兼顾 ab initio 精度与 TB 可扩展性）与多尺度嵌入（multiscale embedding）分区处理框架作为加速路线。
+
+**适用边界**：题录级薄页（72 行、has_pdf: false、摘要级自注），杂交格式/场耦合方式/具体标度指数均未核实、不虚构；非共度准周期结构的超胞近似处理策略待全文；摘要未给出数值基准。
+**代表作**：arXiv:2608.09201。强场接口：机时标度数据界定 TBG 上固体 HHG/强场载流子动力学模拟的'成本墙'（哪些参数空间可纯 ab initio、哪些须降级 TB/k·p）；基准数据可校准自研 TB 强场传播代码（Peierls 替换方案）的适用边界——直接支撑 general-moire-strong-field-probe 的计算可行性论证。
+*方法卡回补 2026-09-28*

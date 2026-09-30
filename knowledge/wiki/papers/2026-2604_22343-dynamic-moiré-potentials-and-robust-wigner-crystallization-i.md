@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2604_22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i"
 type: "papers"
 created: "2026-09-27T02:43:50Z"
-updated: "2026-09-27T12:17:52Z"
+updated: "2026-09-28T04:59:42Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726"]
+related: ["Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides", "general-moire-strong-field-probe-20260726", "莫尔超晶格"]
 source_raw: "2026-2604.22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.5281/zenodo.14979348"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:52Z"
 merged_from: ["wiki/papers/2604.22343.md"]
-
-
-
 ---
 
 • # Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides
@@ -147,5 +141,17 @@ merged_from: ["wiki/papers/2604.22343.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：动态莫尔势与稳健 Wigner 晶化（ML 力场 MD + ML 哈密顿量 + LDOS 非对称势阱 + DMRG 三角晶格）
+
+**原理**：ML 力场近 DFT 精度大尺度 MD 获含时原子构型 → ML 哈密顿量算电子结构 → LDOS 提取非 C₃ 对称莫尔势阱实空间分布 → 参数化扩展 Hubbard → DMRG 三角晶格求解掺杂分布。核心机制：晶格呼吸→势阱动态加深→带宽变窄→LDOS 局域化增强→Wigner 晶化条件改善。
+
+**适用边界**：页面提取限方法概览（参数表在后续）。
+**代表作**：本文（arXiv:2604.22343）
+*方法卡回补 2026-09-28*

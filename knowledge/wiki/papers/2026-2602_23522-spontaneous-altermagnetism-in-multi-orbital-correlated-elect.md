@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2602_23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect"
 type: "papers"
 created: "2026-09-26T11:29:35Z"
-updated: "2026-09-27T04:58:38Z"
+updated: "2026-09-28T04:59:32Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["arpes", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2602.23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 自发交变磁性：多轨道关联电子系统中的新机制与手性磁振子
@@ -83,4 +79,5 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

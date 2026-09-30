@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_27750-field-driven-helicity-in-solid-state-high-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T03:13:05Z"
-updated: "2026-09-26T04:59:53Z"
+updated: "2026-09-28T04:59:43Z"
 tags: []
-related: ["2604.27750", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["2604.27750", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "相位匹配", "莫尔超晶格", "贝里联络", "高次谐波产生"]
 source_raw: "2026-2604.27750-field-driven-helicity-in-solid-state-high-harmonic-generatio.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:35Z"
 merged_from: ["wiki/papers/2604.27750.md"]
-
-
 ---
 
 • # 固体高次谐波产生中场驱动的螺旋度：偏振调制光束将谐波手性从“材料指纹”转化为“场控可观测量”
@@ -248,16 +244,6 @@ merged_from: ["wiki/papers/2604.27750.md"]
 - [arXiv 2604.27750](https://arxiv.org/abs/2604.27750)
 - 导入自 hermes 深度分析（2026-08-14T11:27:56Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.27750]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -280,3 +266,17 @@ merged_from: ["wiki/papers/2604.27750.md"]
 **适用边界**：单粒子 TDDM+唯象 T₂ 退相（电子-电子散射/多体退相/Maxwell-Schrödinger 自洽传播未纳入）；低维有效模型（真实三维体材料/关联体系/莫尔未验证）；亚周期本质使长脉冲效应被时间平均减弱；'场致 vs 材料本征'螺旋度的定量剥离判据未建立（仅提出 δt=T₀/4 与 T₀/2 对比标定思路）；从 δt 扫描反演 Berry 曲率/量子几何张量的方案未给出。
 **代表作**：arXiv:2604.27750；Neufeld et al. PRX 13, 031011 (2023)（螺旋度普适性质疑）；Neyra/Granados（PCB 前作）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.27750]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

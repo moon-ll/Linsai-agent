@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_18152-optical-signatures-of-band-flatness-and-anisotropic-quantum"
 type: "papers"
 created: "2026-09-26T15:20:59Z"
-updated: "2026-09-27T04:58:24Z"
+updated: "2026-09-28T04:59:00Z"
 tags: []
-related: ["arpes", "pump-probe"]
+related: ["arpes", "pump-probe", "莫尔超晶格"]
 source_raw: "2025-2508.18152-optical-signatures-of-band-flatness-and-anisotropic-quantum.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 光学响应揭示魔角转角双层石墨烯中的能带平坦度与各向异性量子几何
@@ -85,9 +81,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：平带与各向异性量子几何的光学签名（BM 模型 + Kubo-Greenwood 重写为 QGT 积分 + KOP 界限）
+
+**原理**：BM 连续模型（ℏv_F=5944 eV·Å、w₁=110 eV、d=1.42 Å、κ=w₀/w₁ 扫 0.8/0.6/0.4/0.0）+ hBN 衬底 Δb=5 meV 打开能隙避免零频发散、保证 QGT 良定义；Kubo-Greenwood 算光学电导率（µ 取平带中点、η=0.1 meV、单谷零温），经速度矩阵元-带间 Berry 联络恒等式重写为量子几何张量 Q=g−iΩ/2 的积分——平带与各向异性量子几何的光学签名；定义光学界限 KOP(ω)=2[Reσxx+Reσyy]/ℏω ≥ 2Imσ̂xy，及 Berry 曲率负分量总量比值 R_occ/R_ν 定量判定（半）正定性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| BM 参数 | ℏv_F=5944 eV·Å；w₁=110 eV；d=1.42 Å；κ=0.8/0.6/0.4/0.0 扫描；θ=1.05° | §模型 |
+| 数值设置 | (Δb,Δt)=(5,0) meV；η=0.1 meV；单谷零温 | §破缺无隙点/光学响应 |
+
+**适用边界**：BM 连续模型（高能带/晶格弛豫细节在 κ 参数化内）；单谷+零温近似；KOP 界限为线偏振响应关系（圆偏之外的推广未给）。
+**代表作**：本文（arXiv:2508.18152）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[pump-probe]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

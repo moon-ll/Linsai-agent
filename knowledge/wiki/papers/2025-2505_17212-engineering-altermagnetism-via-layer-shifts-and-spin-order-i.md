@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_17212-engineering-altermagnetism-via-layer-shifts-and-spin-order-i"
 type: "papers"
 created: "2026-09-25T18:57:17Z"
-updated: "2026-09-26T04:58:44Z"
+updated: "2026-09-28T04:58:49Z"
 tags: []
-related: ["arpes"]
+related: ["2505.17212", "arpes", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2505.17212-engineering-altermagnetism-via-layer-shifts-and-spin-order-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 双层 MnPS₃ 中层移与自旋序工程化交变磁性：层堆垛对称性调控 Type II 反铁磁与 Type III 交变相
@@ -104,8 +100,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双层 MnPS₃ 层间堆垛-自旋序联合工程交变磁性（AA/AA′ 分数平移扫描 + spin-Laue 对称性分类）
+
+**原理**：对双层 MnPS₃（每单胞 4 个 Mn 位，平行 ↑↓/↑↓ 与反平行 ↑↓/↓↑ 两种层间排列）系统扫描堆垛：AA（直接堆叠）与 AA′（z→−z 反演 + 竖直平移 τz）基元 + 面内分数平移 t 扫描能量景观；DFT 自旋分辨本征值从完全弛豫结构（力 <10⁻³ eV/Å）导出并与磁空间群标签交叉验证；spin-Laue 形式化（[R_spatial∥S_spin] + 反幺正 PT）区分 Type II AFM / Type III AM / Quasi-AM（SST-4）；定量观测量：占据带平均自旋劈裂 δE(k) 致密 k 网格插值成二维纹理图，路径含 K/K′/K′′。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 堆垛基元 | AA（平衡层间距 d）与 AA′ + 面内分数平移 t 扫描 | §堆垛构造 |
+| DFT 收敛 | 完全弛豫，力 <10⁻³ eV/Å，严格对称性容差 | §第一性原理 |
+| 观测量 | δE(k) 占据带平均自旋劈裂（致密 k 网格插值）；路径含 K/K′/K′′ | §可观测量 |
+
+**适用边界**：层间共线磁排列假设；spin-Laue 分类对弛豫结构敏感；能量景观限于面内平移。
+**代表作**：本文（arXiv:2505.17212）；分类体系：Zeng et al. spin-Laue
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2505.17212]]
 - [[arpes]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

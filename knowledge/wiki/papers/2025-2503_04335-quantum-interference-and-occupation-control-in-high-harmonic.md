@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_04335-quantum-interference-and-occupation-control-in-high-harmonic"
 type: "papers"
 created: "2026-09-25T20:37:17Z"
-updated: "2026-09-26T04:58:37Z"
+updated: "2026-09-28T04:58:42Z"
 tags: []
-related: ["general-mos2-20260905", "强场超快"]
+related: ["2503.04335", "general-mos2-20260905", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2503.04335-quantum-interference-and-occupation-control-in-high-harmonic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Quantum interference and occupation control in high harmonic generation from monolayer WS₂
@@ -81,9 +77,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：WS₂ 带边七光子共振激子 HHG 的机制甄别（ab-initio TDDFT 排除法 + 14 阶 TB-SBE 定案）
+
+**原理**：实验：金辅助剥离大面积单层 WS₂（hBN ~20 nm 封装蓝宝石降缺陷），PHAROS+ORPHEUS+LYRA 产 ~120 fs/100 kHz 中红外（0.28 eV/4500 nm，刻意匹配带边七光子共振激子跃迁；线宽 15.4 meV），ZnSe 聚焦光斑 60–80 µm，透射收集 + 偏振分析（半波片+Glan-Taylor）+ EMCCD 记录。理论：ab-initio TDDFT 因缺退相位通道失败——但据此排除电子关联与高/低阶导带/价带贡献；定案用两带 TB（14 阶最近邻拟合全 BZ DFT 能带，K/K′ 带隙手动调至实验值）+ 长度规范密度矩阵 SBE（T₂=5 fs），分离带内/带间电流 + super-Gaussian 窗傅里叶得 HHG 谱；构造'仅 K/K′ 正确、人为抬高 Γ/M 带隙'修改模型做机制验证——确认七光子共振激子通道主导。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | ~0.28 eV（4500 nm）；~120 fs；100 kHz；线宽 15.4 meV FWHM；光斑 60–80 µm | §实验装置 |
+| SBE 参数 | 14 阶最近邻 TB；T₂=5 fs；长度规范密度矩阵 | §理论 |
+
+**适用边界**：K/K′ 带隙手动调参（拟合自由度）；T₂ 唯象；单层无衬底介电修正（hBN 封装效应简化）。
+**代表作**：本文（arXiv:2503.04335）；激光链：PHAROS + ORPHEUS + LYRA
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.04335]]
 - [[general-mos2-20260905]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

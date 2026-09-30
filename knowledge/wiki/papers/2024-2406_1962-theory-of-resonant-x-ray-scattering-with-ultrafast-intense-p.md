@@ -1,27 +1,19 @@
 ---
-
-
-
 title: "强场超快脉冲下的共振X射线散射理论"
 type: "papers"
 created: "2026-08-28T12:37:50Z"
-updated: "2026-09-26T04:58:14Z"
+updated: "2026-09-28T04:58:23Z"
 tags: ["共振X射线散射", "含时薛定谔方程", "XFEL", "强场理论", "弹性-荧光干涉", "阿秒科学"]
-related: ["2406.1962", "FROG", "Rayleigh-Raman干涉", "TDSE", "attosecond streaking", "core-hole dynamics", "general-attosecond-streaking-20260822", "resonant scattering", "强场超快", "高次谐波产生"]
+related: ["2406.1962", "FROG", "Rayleigh-Raman干涉", "TDSE", "attosecond streaking", "core-hole dynamics", "general-attosecond-streaking-20260822", "resonant scattering", "强场超快", "自由电子激光", "高次谐波产生"]
 source_raw: "2024-2406.1962-theory-of-resonant-x-ray-scattering-with-ultrafast-intense-p.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
-aliases: ["10.1103/PhysRevA.110.033103"]
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+aliases: ["10.1103/PhysRevA.110.033103"]
 updated_at: "2026-09-25T15:42:06Z"
 merged_from: ["wiki/papers/2406.1962.md"]
-
-
-
 ---
 
 # 强场超快脉冲下的共振X射线散射理论
@@ -187,6 +179,24 @@ X射线自由电子激光（XFEL）的发展使得产生能量高达数百微焦
 5. **相位测量**: 干涉效应的完整表征可能需要测量散射光子的相位信息，而不仅仅是能量和角分布
 6. **与成像的结合**: 利用干涉效应增强弹性散射信号以提升X射线成像分辨率的潜在应用值得进一步探索
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超强 X 射线脉冲共振散射的非相对论 QED 理论（经典入射场 + 量子化散射场分解）
+
+**原理**：非相对论 QED 框架下含时薛定谔方程：总矢量势分解为经典入射场与量子化散射场，偶极近似+旋转波近似推导 N 电子系统散射概率振幅方程；Ne⁺ 原型含三通道：共振荧光（1s⁻¹2p 核心空穴自发辐射退激）、弹性 Thomson 散射、竞争过程（光电离含时速率 + Auger 衰减，核心空穴寿命 ~2.4 fs）；leap-frog 数值求解振幅（六阶 Runge-Kutta 验证），Hartree-Fock-Slater 算偶极跃迁矩阵元与弹性散射形式因子。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 脉冲宽度 | 0.25 fs 与 2 fs 两类 | §关键参数 |
+| 核心空穴寿命 | Auger 衰减 ~2.4 fs（Ne⁺ 1s⁻¹2p） | §物理模型 |
+
+**适用边界**：非相对论框架（重元素/硬 X 射线相对论区外推受限）；偶极+旋转波近似限共振区附近；HFS 矩阵元精度限定量截面。
+**代表作**：本文（arXiv:2406.1962）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -199,5 +209,6 @@ X射线自由电子激光（XFEL）的发展使得产生能量高达数百微焦
 - [[general-attosecond-streaking-20260822]]
 - [[resonant scattering]]
 - [[强场超快]]
+- [[自由电子激光]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

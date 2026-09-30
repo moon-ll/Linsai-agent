@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_09585-table-top-all-attosecond-transient-absorption-spectroscopy"
 type: "papers"
 created: "2026-08-29T14:50:43Z"
-updated: "2026-09-26T04:59:15Z"
+updated: "2026-09-28T04:59:15Z"
 tags: []
-related: ["2512.09585", "Table-top all-attosecond transient absorption spectroscopy", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "瞬态吸收光谱"]
+related: ["2512.09585", "Table-top all-attosecond transient absorption spectroscopy", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "瞬态吸收光谱", "自由电子激光"]
 source_raw: "2025-2512.09585-table-top-all-attosecond-transient-absorption-spectroscopy.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:11Z"
 merged_from: ["wiki/papers/2512.09585.md"]
-
-
 ---
 
 # Table-top All-Attosecond Transient Absorption Spectroscopy
@@ -236,16 +232,6 @@ attosecond science自2000年代初诞生以来，绝大多数泵浦-探测实验
 
 **备注**：本论文来自Max-Born-Institut Berlin团队（Volkov et al., 2512.09585），发表于2025年12月，主题为 tabletop 全attosecond瞬态吸收光谱，与课题moiré强场探测方向的技术路线（Policht ATAS方法）存在直接关联。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.09585]]
-- [[Table-top all-attosecond transient absorption spectroscopy]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -269,3 +255,15 @@ attosecond science自2000年代初诞生以来，绝大多数泵浦-探测实验
 **适用边界**：探测限于 16–30 eV 多层镜反射带（芯层光谱学需向 ~100 eV 软 X 射线延伸）；1 kHz 重复率下高能区低强度/小截面需先进参考方法补偿；理论 TDCIS+微扰论的适用性受多通道/强场效应限制；固体应用需解决辐照损伤与参考方法；absorption 探测无空间电荷限制但缺电子动量分辨信息。
 **代表作**：Volkov/Svirplys/…/Vrakking/Schütte（Max-Born-Institut Berlin）arXiv:2512.09585 (2025)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.09585]]
+- [[Table-top all-attosecond transient absorption spectroscopy]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
+- [[自由电子激光]]
+<!-- /linsai-wikilinks -->

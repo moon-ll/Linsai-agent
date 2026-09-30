@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2504_04004-slide-and-twist-manipulating-polarization-in-multilayer-hexa"
 type: "papers"
 created: "2026-09-26T22:19:51Z"
-updated: "2026-09-27T04:58:18Z"
+updated: "2026-09-28T04:58:44Z"
 tags: []
-related: ["交变磁体"]
+related: ["2504.04004", "交变磁体", "莫尔超晶格"]
 source_raw: "2025-2504.04004-slide-and-twist-manipulating-polarization-in-multilayer-hexa.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Slide and Twist: Manipulating Polarization in Multilayer Hexagonal Boron-Nitride — 深度研究笔记
@@ -142,8 +138,21 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：多层 hBN/hGaN 滑移+扭转联合极化调控的 DFT+TB 混合计算（Berry 相位极化 + NEB 势垒 + 半经典局域电荷 TB）
+
+**原理**：现代极化理论（Berry 相位）算不同堆垛/滑动路径/扭转构型的垂直极化 Pz；NEB 算堆垛间滑动最小能量势垒；大超胞扭转体系用紧束缚半经典局域电荷近似算极化（Bader 电荷经典估计对照）；机制：滑动驱动对称性破缺（反演/水平镜面），电荷转移与 pz 轨道畸变产生 Pz；VASP 6.2.0（GGA-PBE + Grimme PBE-D2 色散）。
+
+**适用边界**：页面提取限方法卡开头（DFT 参数表截断，完整收敛设置与体系尺寸在后续）；TB 半经典局域电荷近似限大超胞（小体系用 DFT）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2504.04004）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2504.04004]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

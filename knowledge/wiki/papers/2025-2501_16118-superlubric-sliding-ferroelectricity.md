@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2501_16118-superlubric-sliding-ferroelectricity"
 type: "papers"
 created: "2026-08-29T09:39:37Z"
-updated: "2026-09-26T04:58:33Z"
+updated: "2026-09-28T04:58:38Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2025-2501.16118-superlubric-sliding-ferroelectricity.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Superlubric sliding ferroelectricity
@@ -87,8 +83,26 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：超滑滑移铁电性的第一性原理计算（DFT-D2 + NEB 翻转路径 + Hirshfeld 电荷/横向力分析）
+
+**原理**：VASP 5.4（PAW/PBE + Grimme DFT-D2 层间范德华）计算滑移铁电：极化经 dipole correction 计算、翻转路径用 NEB 方法；Hirshfeld 电荷分析层间电荷转移；差分电荷密度及面平均差分电荷密度（PDCD）分析界面静电相互作用；横向力 f_lateral=dE/dD（E 为势垒、D 为滑移位移）量化超滑（sliding 过程低摩擦）特征。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP 5.4；PAW/PBE；DFT-D2；真空 40 Å；能量收敛 10⁻⁶ eV；力 0.005 eV/Å；3×3×1 k 网格；截断 650 eV | §计算参数 |
+
+**适用边界**：页面提取限计算设置节（材料体系与结果数值在正文）；D2 色散为经验修正；NEB 路径采样密度限制势垒精度。
+**代表作**：本文（arXiv:2501.16118）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

@@ -1,18 +1,17 @@
 ---
-
-
 title: "2024-2408_10806-high-purity-valley-polarized-currents-induced-by-bichromatic"
 type: "papers"
 created: "2026-09-27T00:52:15Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:27Z"
+tags: []
+related: ["莫尔超晶格"]
 source_raw: "2024-2408.10806-high-purity-valley-polarized-currents-induced-by-bichromatic.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 双色光场诱导二维材料高纯度谷极化电流（Li et al., 2024）
@@ -90,8 +89,26 @@ related: []
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：同旋双色圆场注入高纯谷极化电流的理论（动力学/几何相位分离 + 相位控方向预言 + TB 密度矩阵验证）
+
+**原理**：驱动设计（核心创新）：同旋双圆场 F_co(t)=(1/√2)[F₁cos ωt+F₂cos(2ωt+θ), F₁sin ωt+F₂sin(2ωt+θ)]——同螺旋性基频+倍频：K/K′ 谷电子积累相同动力学相位、相反几何相位与跃迁偶极相位 → 一谷布居增长、另一谷抵消；非对称波形（|F|² 含 cos(ωt+θ) 调制、矢量势 A(t) 非对称）位移激发布居 → 沿 −A 最大值方向注入残余电流，方向角 =−θ−π/2（相位控方向预言，材料无关）。验证一（gapped graphene，带隙 0.4 eV）：紧束缚+密度矩阵方程，基频 5000 nm、总强度 1×10⁹ W/cm²、θ=0、I₂/I₁=1、sin² 包络 6 光周期、退相干 35 fs；谷纯度 η=(|J_K|−|J_K′|)/(|J_K|+|J_K′|)。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| gapped graphene 驱动 | λ=5000 nm；I=1×10⁹ W/cm²（低于损伤阈值）；θ=0、I₂/I₁=1；6 光周期；退相干 35 fs | §方法一 |
+| 谷纯度 | η=(|J_K|−|J_K′|)/(|J_K|+|J_K′|)；带内电流 J=J_K+J_K′ 分谷积分 2N_c·∂E_c/∂k | §方法一 |
+
+**适用边界**：机制依赖波形对称性破缺（材料无关是优点也是局限——真实材料多谷/多带修正未计）；验证一为 gapped graphene 模型衬底方案（实验可行性依赖不共格生长）。
+**代表作**：本文（arXiv:2408.10806）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2510_27089-time-resolved-photoemission-spectroscopy-of-quantum-material"
 type: "papers"
 created: "2026-08-29T05:14:42Z"
-updated: "2026-09-26T04:59:08Z"
+updated: "2026-09-28T04:59:09Z"
 tags: []
-related: ["2510.27089", "Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics", "arpes", "general-new-idea-20260822", "拓扑绝缘体", "高次谐波产生"]
+related: ["2510.27089", "Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics", "arpes", "general-new-idea-20260822", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2025-2510.27089-time-resolved-photoemission-spectroscopy-of-quantum-material.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1016/j.progsurf.2025.100795"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:03Z"
 merged_from: ["wiki/papers/2510.27089.md"]
-
-
-
 ---
 
 # 时间分辨光电子能谱在量子材料研究中的应用：基于高次谐波产生的技术进展
@@ -194,5 +188,25 @@ I(E,t) = ∫ D(E′) f(E′, Te, μ) G(E−E′, σ) dE′
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[拓扑绝缘体]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子材料的 Time-resolved 光电子能谱（双 Ti:Sa 10 kHz 架构 + H7 MLM 探针）
+
+**原理**：双 Ti:sapphire 放大器架构（800 nm/35 fs/0.7 mJ/10 kHz×2 = 10 W，共种子源显著降低 timing jitter；10 kHz 较 1 kHz 大幅减轻 space charge）：BBO SH 产 3.10 eV，氩气室 HHG（4 mm/3–5 Torr），第 7 谐波 21.7 eV 经 SiC/Mg 多层膜反射镜（MLM）选取；差分抽气（HHG 室 ~10⁻³ → MLM 室 ~10⁻⁸ Torr）——量子材料的 time-resolved ARPES 装置方法学。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 放大器 | 双 Ti:Sa；800 nm/35 fs/0.7 mJ/10 kHz（共 10 W）；共种子源 | §实验装置配置 |
+| 探针 | H7=21.7 eV（SiC/Mg MLM）；HHG 氩 3–5 Torr/4 mm；差分抽气 10⁻³→10⁻⁸ Torr | §探针光路 |
+
+**适用边界**：页面提取限装置配置（分辨率/数据质量在后续）；MLM 带宽限制探针谱宽。
+**代表作**：本文（arXiv:2510.27089）
+*方法卡回补 2026-09-28*

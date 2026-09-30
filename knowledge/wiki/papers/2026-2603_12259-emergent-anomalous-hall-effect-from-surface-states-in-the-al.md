@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_12259-emergent-anomalous-hall-effect-from-surface-states-in-the-al"
 type: "papers"
 created: "2026-08-29T11:46:20Z"
-updated: "2026-09-26T04:59:42Z"
+updated: "2026-09-28T04:59:35Z"
 tags: []
-related: ["2603.12259", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["2603.12259", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2603.12259-emergent-anomalous-hall-effect-from-surface-states-in-the-al.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:23Z"
 merged_from: ["wiki/papers/2603.12259.md"]
-
-
 ---
 
 • # 交变磁体 MnTe 薄膜表面态涌现的反常霍尔效应
@@ -125,4 +121,21 @@ MnTe 是原型交变磁体，近年多篇薄膜输运工作报道了不一致的
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体表面态涌现 AHE 的层投影 Berry 曲率分析（VASP PBE+U=4.8/J=0.8 + 14 层 MnTe slab + Wannier90）
+
+**原理**：VASP PAW/PBE+U（U=4.8/J=0.8 eV Mn-3d）+ Wannier90（Mn-s,d + Te-p + In-s,p + P-p + H-s）+ 20×20×20 k 网格磁矩；14 层 MnTe + 8 层 InP slab 充分弛豫（力 <0.01 eV/Å）；层投影 Berry 曲率 σ_xy(l)=(e²/ℏ)Σ∫f(ε_n)Ω_n^{xy}(k,l)——表面态涌现 AHE 的分析。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW/PBE；U=4.8/J=0.8 eV；20×20×20；slab 14 层 MnTe+8 层 InP；力 <0.01 eV/Å | §研究方法 |
+
+**适用边界**：页面提取限方法框架（层投影 AHE 结果在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2603.12259）
+*方法卡回补 2026-09-28*

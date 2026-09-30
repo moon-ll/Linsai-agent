@@ -1,23 +1,19 @@
 ---
-
-
 title: "2023-2309_05419-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st"
 type: "papers"
 created: "2026-08-29T04:01:14Z"
-updated: "2026-09-26T04:58:04Z"
+updated: "2026-09-28T04:58:14Z"
 tags: []
-related: ["2309.05419", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2309.05419", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱", "莫尔超晶格", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.05419-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:55Z"
 merged_from: ["wiki/papers/2309.05419.md"]
-
-
 ---
 
 • # Phase-matching gating for isolated attosecond pulse generation
@@ -138,19 +134,6 @@ merged_from: ["wiki/papers/2309.05419.md"]
 
 **注**：本论文与课题"general-attosecond-streaking"（阿秒条纹测量）的直接关联较弱。课题中涉及的FROG-CRAB多通道修正、角分辨平均误差、双变量误差图谱等核心文献（如Inzani 2024, Peschel等）并未在此文中讨论。如需更精准的条纹光谱学调研素材，建议补充检索以"attosecond streaking calibration"、"bivariate error map attosecond"等为关键词的最新论文。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2309.05419]]
-- [[FROG]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[相位匹配]]
-- [[瞬态吸收光谱]]
-- [[阿秒条纹相机]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -169,3 +152,18 @@ merged_from: ["wiki/papers/2309.05419.md"]
 **适用边界**：1D 平顶近似（真实高斯/贝塞尔光束横向分布、自聚焦与等离子体散焦需 3D 传播验证）；模拟低估 XUV 吸收（高压/长介质中吸收使能量饱和提前，需自洽纳入吸收截面）；仅 800 nm（1.3–2 µm 驱动的窗口/蓝移长度/群速度差变化未探）；代理判据需与 FROG-CRAB/RABBITT/ptychography 交叉验证；固体/波导移植开放；电离模型简化（多光子-隧穿过渡区精度影响群速度差计算）。
 **代表作**：Strelkov & Khokhlova, arXiv:2309.05419 (2023)；Strelkov 2008 平顶空间整形（相位匹配选通前作）；⚠ 页面 frontmatter 题名'Rapid retrieval of femtosecond and attosecond pulses from streaking'与实际全文'Phase-matching gating for isolated attosecond pulse generation'不一致，按实际全文写卡并标注
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2309.05419]]
+- [[FROG]]
+- [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[相位匹配]]
+- [[瞬态吸收光谱]]
+- [[莫尔超晶格]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

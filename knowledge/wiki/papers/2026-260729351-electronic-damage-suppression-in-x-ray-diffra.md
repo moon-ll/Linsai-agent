@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260729351-electronic-damage-suppression-in-x-ray-diffra"
 type: "papers"
 created: "2026-08-29T12:42:26Z"
-updated: "2026-09-26T05:00:11Z"
+updated: "2026-09-28T05:00:00Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-260729351-electronic-damage-suppression-in-x-ray-diffra.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 • # Electronic Damage Suppression in X-ray Diffraction with Attosecond X-ray Pulses
@@ -103,4 +101,25 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒 X 射线衍射的电子损伤抑制定量判据（XTANT+ 混合模拟：MC + DFTB + MD）
+
+**原理**：XTANT+ 混合代码三层耦合：Monte Carlo 处理光电吸收、俄歇衰变与碰撞电离（能量 >10 eV 电子），DFTB 计算瞬态能带结构与原子间力（<10 eV 电子按 Fermi 分布占据瞬态能级），分子动力学跟踪原子轨迹；定义脉冲强度加权平均导带电子数 n̄_c = ∫I(t)n_c(t)dt/∫I(t)dt 作损伤定量度量，与电荷密度分析可接受的 ~10⁻²/原子阈值比较——把'衍射先于破坏'从定性口号变成可计算门槛：脉冲越短越能跑赢二次电子级联（100 as 结果与关闭碰撞电离的对照几乎重合），光子能量提升作辅助旋钮。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模拟设置 | 512 原子超胞（4×4×4）+ 周期边界；MC 迭代 10⁵ 次；时间步长 10 as；材料：钻石（有机代表）与硅（无机代表） | 研究方法 |
+| 脉冲扫描 | 光子能量 6/10/15/20 keV；FWHM ∆t = 10 fs / 1 fs / 100 as；通量 10 µJ/µm² 与 1 µJ/µm²（常规 SFX 通量量级） | 研究方法 |
+| 钻石结果（10 µJ/µm²） | n̄_c：6 keV 10 fs = 1.36×10⁻²（超标）→ 100 as = 4.25×10⁻⁴；20 keV 100 as = 3.66×10⁻⁵——除 6 keV+10 fs 外全部组合 <10⁻² | 主要发现与核心结论（Table I） |
+| 硅结果（10 µJ/µm²） | 6 keV 10 fs = 5.72×10⁻²（超标）→ 1 fs = 4.46×10⁻³；100 as = 1.28×10⁻³——飞秒脉冲超阈值，需 ~1 fs 或更短；阿秒脉冲可把损伤压到 10⁻³ 量级（通量可比微聚焦 XFEL 提高一个量级仍可成像） | 主要发现与核心结论（Table II） |
+| 能量 vs 脉宽 | 固定通量 10 fs 下光子能量 6→20 keV 最多降损伤约一个数量级；脉宽从 fs 降到 as 的抑制效果大得多——'阿秒脉宽 + 高光子能量'为组合策略 | 主要发现与核心结论 |
+
+**适用边界**：DFTB 对强关联/磁性/拓扑/莫尔体系描述精度有限；n̄_c 为损伤代理量（未直接算受损结构因子与衍射强度变化）；理想高斯脉冲 + 均匀空间分布假设（真实单尖峰 FEL 波前畸变未计）；n̄_c 与通量的线性标度假设在高通量纳米聚焦（10²⁰–10²² W/cm²）下可能被非线性效应破坏；XTANT+ 因许可未开源。
+**代表作**：arXiv 2607.29351（XTANT+ 团队，电子损伤抑制）。可直接采用的判据：把导带电子激发数控制在 10⁻²/原子以下作为阿秒衍射脉冲参数选择的定量依据。
+*方法卡回补 2026-09-28*

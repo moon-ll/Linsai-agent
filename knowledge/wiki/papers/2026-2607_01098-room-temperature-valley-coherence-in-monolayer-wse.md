@@ -1,22 +1,16 @@
 ---
-
-
 title: "手性液晶介导的单层 WSe2 室温谷相干（arXiv:2607.01098 精读）"
 type: "papers"
 created: "2026-08-15T21:42:47Z"
-updated: "2026-08-15T21:42:47Z"
+updated: "2026-09-28T05:00:00Z"
 tags: ["能谷电子学", "谷相干", "单层WSe2", "手性液晶", "自旋角动量翻转", "Berry曲率", "光子环境工程", "室温量子相干"]
-related: ["TMD单层激子", "general-quantum-geometry-inversion-20260726", "手性光子环境", "谷选择规则", "量子几何操控"]
+related: ["TMD单层激子", "general-quantum-geometry-inversion-20260726", "手性光子环境", "谷选择规则", "量子几何操控", "量子度规"]
 source_raw: "2026-2607.01098-room-temperature-valley-coherence-in-monolayer-wse.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 手性液晶介导的单层 WSe2 室温谷相干（arXiv:2607.01098 精读）
@@ -42,4 +36,21 @@ review_status: "pending"
 - [[手性光子环境]]
 - [[谷选择规则]]
 - [[量子几何操控]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：手性液晶光子环境工程实现单层 WSe₂ 室温谷相干（SAM 翻转耦合）
+
+**原理**：以手性向列液晶作为'手性光学镜子'：反射时对光子自旋角动量（SAM）做一次翻转，等效于在 σ⁺ 激发/σ⁻ 收集（或反之）通道上打开 K 与 K' 谷激子间的相干耦合——通过改造光子环境（而非磁场/低温/近共振光学 Stark）实现单层 WSe₂ 室温谷相干，产生相反 Berry 曲率两谷的受控相干发射。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 机制 | 手性向列液晶反射翻转光子 SAM → 偏振混杂项把两谷缀饰成相干叠加态（谷-圆偏振锁定 σ⁺→K、σ⁻→K′ 提供谷地址性） | 林赛的理解 |
+
+**适用边界**：页面为截断的精读笔记（正文止于'机制'节）；现象演示阶段：无谷相干度、退相干时间 T2、耦合强度的定量数据；'相干叠加 vs 偏振漏检'的排除手段（液晶反射本身改变偏振基）未说明——摘要级信息从简，不虚构参数。
+**代表作**：手性液晶介导 WSe₂ 室温谷相干（本文，现象演示级，deepxiv 0.5）。
+*方法卡回补 2026-09-28*

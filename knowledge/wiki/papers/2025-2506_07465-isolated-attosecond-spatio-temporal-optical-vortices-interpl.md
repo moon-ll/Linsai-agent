@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_07465-isolated-attosecond-spatio-temporal-optical-vortices-interpl"
 type: "papers"
 created: "2026-08-29T08:13:55Z"
-updated: "2026-09-26T04:58:47Z"
+updated: "2026-09-28T04:58:51Z"
 tags: []
-related: ["2506.07465", "FROG", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2506.07465", "FROG", "相位匹配", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.07465-isolated-attosecond-spatio-temporal-optical-vortices-interpl.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 孤立阿秒时空光学涡旋：拓扑荷与频率的相互作用
@@ -171,12 +167,30 @@ STOV聚焦后在场透镜焦平面（z = f）退化为时空倾斜Hermite lobula
 - 发表：2025年6月10日（v2）
 - 资金：ERC Horizon 2020 (No. 851201), Junta de Castilla y León, Ministerio de Ciencia e Innovación (PID2022-142340NB-I00, PID2021-122711NB-C21)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：孤立阿秒时空涡旋的交织产生（全量子 SFA + Maxwell 远场传播，STOV 驱动 HHG）
+
+**原理**：全量子强场近似算单原子偶极加速度 + Maxwell 远场传播子得谐波集体宏观发射（框架已经多个结构光束驱动 HHG 实验验证，含 STOV/SS-THL 驱动）；研究孤立阿秒时空涡旋的交织产生——时空涡旋结构从驱动场传递到孤立阿秒脉冲。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动场 | 峰值强度 1.6×10¹⁴ W/cm²；中心波长 800 nm | §模拟参数 |
+
+**适用边界**：页面提取限方法框架（STOV 拓扑荷/脉冲细节在后续）；全量子 SFA 计算成本限制参数扫描。
+**代表作**：本文（arXiv:2506.07465）；平台：BSC MareNostrum 5 + CESGA Finisterrae 3
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2506.07465]]
 - [[FROG]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

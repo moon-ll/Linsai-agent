@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2503_21238-hot-electron-injection-induced-symmetry-breaking-in-bilayer"
 type: "papers"
 created: "2026-09-26T22:02:58Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:43Z"
+tags: []
+related: ["量子度规"]
 source_raw: "2025-2503.21238-hot-electron-injection-induced-symmetry-breaking-in-bilayer.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Hot-electron-injection-induced symmetry breaking in bilayer MoS2 probed by second-harmonic generation
@@ -101,8 +100,26 @@ related: []
   ## 来源
   - 蒸馏自全文(deep-read)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：热电子注入诱导双层 MoS₂ 对称破缺的 SHG 泵浦-探测（Au 纳米二聚体等离激元 + CW 泵浦飞秒探测）
+
+**原理**：CW 激光（532 nm，与 Au 纳米二聚体等离共振）激发热电子注入双层 MoS₂ 上层打破反演对称，飞秒脉冲诱导 SHG 读出破缺强度；样品 Au 纳米二聚体@双层 MoS₂@200 nm Au 衬底（暗场散射表征）；探测光路线偏振片隔离平行 SHG 分量 I²ω∥；高 NA=0.95 物镜引入显著 z 场（x 偏振高斯聚焦后 E_x=0.905E₀、E_z=0.414E₀，等效斜入射 θ≈24.6°）——坐标系 X-Y-Z（晶体）/x-y-z（实验室）建模偏振角 θ 与方位角 ϕ 的 SHG 响应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦 | CW 532 nm（等离共振）；功率含 >100 nW 饱和区 | §方法卡1 |
+| 聚焦场 | NA=0.95；E_x=0.905E₀、E_z=0.414E₀；等效斜入射 θ≈24.6° | §方法卡1 |
+
+**适用边界**：热电子注入效率未独立定标；CW 泵浦的热负载与真对称破缺的区分依赖功率饱和分析；200 nm Au 衬底的等离背景需扣除。
+**代表作**：本文（arXiv:2503.21238）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2510_24613-tunable-magnetism-in-2d-organic-ion-intercalated-mnps3-via-m"
 type: "papers"
 created: "2026-08-29T03:20:40Z"
-updated: "2026-09-26T04:59:08Z"
+updated: "2026-09-28T04:59:08Z"
 tags: []
-related: ["2510.24613", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2510.24613", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "贝里相位"]
 source_raw: "2025-2510.24613-tunable-magnetism-in-2d-organic-ion-intercalated-mnps3-via-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1002/adfm.202412771"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:03Z"
 merged_from: ["wiki/papers/2510.24613.md"]
-
-
-
 ---
 
 • # Tunable magnetism in 2D organic-ion-intercalated MnPS3 via molecule-dependent vacancy generation
@@ -142,4 +136,23 @@ merged_from: ["wiki/papers/2510.24613.md"]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：有机阳离子插层 MnPS₃ 可调磁性的多手段研究（TMA/TEA/TBA/CTA 四离子 + XAS/XMCD + DFT 空位模型）
+
+**原理**：四种烷基铵溴盐（TMA⁺/TEA⁺/TBA⁺/CTA⁺）水溶液插层 MnPS₃（非氧化还原阳离子交换 2G⁺+2MnPS₃⇌2G_xMn(1−x)PS₃+xMn²⁺）：CVT 单晶（碘输运，450→500→600 °C 150 h + 750/650 °C 10 天）；表征链：XRD 层间距、ICP-AES Mn/P（每样三次，误差 0.01）、Raman（P1–P8 八模式+客体振动）、WD-XRF 残 Br、TGA、PPMS-VSM M(T)/M(H)、原位液池光学监测插层、AFM+拉曼面扫畴界；XAS/XMCD（ALBA BOREAS，Mn L₂,₃，3.5 K/±6 T）；DFT（VASP PBE，500 eV，真空 ≥12 Å，'1/6 Mn 空位+两个 TMA⁺'超胞比较基态磁构型）——插层金属-绝缘体转变调控磁性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| CVT 生长 | 碘输运；450→500→600 °C 共 150 h；750/650 °C 10 天 | §样品合成 |
+| XAS/XMCD | ALBA BOREAS；Mn L₂,₃ 边；3.5 K、±6 T；TEY 模式；光斑 ~1×1 mm² | §方法卡 |
+| DFT 设置 | VASP PBE；500 eV；收敛 10⁻⁵/10⁻⁴ eV；真空 ≥12 Å；1/6 Mn 空位+2 TMA⁺ 超胞 | §方法卡 |
+
+**适用边界**：插层化学计量由 ICP/湿化学间接约束（Li 例的直接探测困难同此）；四种离子尺寸效应混合（分离单一变量难）；页面提取限方法节（T_c/磁滞数值在结果）。
+**代表作**：本文（arXiv:2510.24613）；线站：ALBA BOREAS
+*方法卡回补 2026-09-28*

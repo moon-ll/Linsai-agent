@@ -111,3 +111,21 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：PIKAN/cPIKAN 与 MLP 的物理约束网络公平基准（Chebyshev-KAN + tanh 稳定修正 + RBA）
+
+**原理**：用 KAN 替代 MLP 作物理信息网络骨架：vanilla PIKAN（B 样条边激活）与 cPIKAN（Chebyshev 正交多项式，免网格点，参数量 O(n_l·H²·k)）；关键稳定性修正——每层 Chebyshev-KAN 后接 tanh（末层除外），y=(Φ∘tanh∘Φ)(x)，得 modified Chebyshev-KAN，消除训练发散/NaN；配 Residual-Based Attention（RBA）残差注意力加权（α 初始化 1 或 0，更新学习率 η*）与 PIKAN multigrid（k=3/g=5 起、每 600 迭代网格翻倍三阶段）；在不连续振荡函数逼近、Helmholtz 参数/时间/高波数四类基准上以同精度-同参数量-同时间三维公平对比。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 函数逼近（Table 1） | KAN-I 37041 参数 rel l₂=0.29% 1586.15 ms/iter；Chebyshev-KAN 4352 参数 7.43%（发散）2.34 ms/iter；Modified Chebyshev-KAN 0.79% 2.30 ms/iter；MLP 3401 参数 0.81% 1.30 ms/iter（RTX-3090） | Table 1 |
+| Helmholtz 高波数（Table 3c） | a1=a2=6：PINN（82304 参数）4.30%；PINN+RBA 1.72%；cPIKAN+RBA（20960 参数，5 层×32，k=5）0.381% 显著最佳；vanilla cPIKAN 不收敛（NaN） | Table 3c |
+| 时间匹配（Table 3b） | PINN+RBA 0.206%；cPIKAN+RBA 0.160%（最佳；15840 参数，Adam 2.0e5 迭代） | Table 3b |
+
+**适用边界**：vanilla PIKAN 单迭代 ~1586 ms 较 MLP 慢约三个量级且难 GPU 并行；k>6 或 n_l>5 时损失变 undefined；float32 下 loss landscape 出现空洞（双精度消失但成本升）；HcKAN/HNN 同架构同参数量训练不稳定，须 equation 10 修正 + 浅网络。
+**代表作**：Shukla et al. 2024（本文基准）；原始 KAN：Liu et al. 2024
+*方法卡回补 2026-09-27*

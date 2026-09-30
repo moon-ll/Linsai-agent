@@ -1,18 +1,17 @@
 ---
-
-
 title: "2012-1207_4653-beyond-carbon-k-edge-harmonic-emission-using-spatial-and-tem"
 type: "papers"
 created: "2026-08-29T17:53:07Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:03Z"
+tags: []
+related: ["莫尔超晶格"]
 source_raw: "2012-1207.4653-beyond-carbon-k-edge-harmonic-emission-using-spatial-and-tem.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Beyond Carbon K-edge harmonic emission using spatial and temporal synthesized laser field
@@ -74,11 +73,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +93,9 @@ _暂无关联概念_
 **适用边界**：纯数值模拟（谐波产额/转换效率定量估计未给出）；纳米结构近场到远场耦合效率/总通量/损伤阈值等工程问题未解；仅 He 单原子（分子体系内壳层光谱拓展未探）；τ/φ/β/I 参数空间仅少数点扫描；等离子体天线对驱动场的反作用/热效应未自洽；β 的实验标定与稳定性挑战。
 **代表作**：arXiv:1207.4653；Popmintchev 2012（mid-IR HHG 软 X 射线对照路线）；Sansone 90 eV 连续谱（孤立阿秒条件类比）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

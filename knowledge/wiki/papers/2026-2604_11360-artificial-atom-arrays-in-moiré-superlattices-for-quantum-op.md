@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_11360-artificial-atom-arrays-in-moiré-superlattices-for-quantum-op"
 type: "papers"
 created: "2026-08-29T08:51:19Z"
-updated: "2026-09-26T04:59:48Z"
+updated: "2026-09-28T04:59:40Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2604.11360-artificial-atom-arrays-in-moiré-superlattices-for-quantum-op.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Artificial-atom arrays in moiré superlattices for quantum optics
@@ -70,4 +66,15 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：莫尔超晶格人工原子阵列用于量子光学（摘要级）
+
+**原理**：莫尔超晶格人工原子阵列用于量子光学——题录页方法节内容有限。
+
+**适用边界**：页面为摘要级题录（70 行）；不虚构参数。
+**代表作**：本文（arXiv:2604.11360）
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_20507-magneto-moiré-excitons-in-twisted-bilayer-crsbr"
 type: "papers"
 created: "2026-08-29T09:12:01Z"
-updated: "2026-09-26T04:59:17Z"
+updated: "2026-09-28T04:59:17Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
+related: ["general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2512.20507-magneto-moiré-excitons-in-twisted-bilayer-crsbr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Magneto-Moiré Excitons in Twisted Bilayer CrSBr
@@ -105,4 +101,22 @@ digest_level: "fulltext"
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转双层 CrSBr 磁-莫尔激子（DF-TEM/SAED 莫尔确认 + 5 K 磁场反射对比）
+
+**原理**：固-气相法 CrSBr 单晶（930 °C×20 h→1 °C/h 降至 750 °C 淬火）机械剥离双层（PC 膜转移，a 轴对准控扭角）；DF-TEM/SAED（200 kV Talos+OneView，二维高斯拟合局部平均扭角）确认莫尔超晶格；5 K（4.5 K 磁场）反射对比光谱（NA=0.90，superK 白光，光斑 ~2 µm，B⊥ 0–±2.4 T）测磁-莫尔激子（磁性序与莫尔势对激子的联合调制）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 生长 | Cr:S:Br=1:1.1:1.2；930 °C×20 h；1 °C/h→750 °C；淬火 | §样品制备 |
+| 测量 | 5 K/4.5 K；B⊥ 0–±2.4 T；NA=0.90；光斑 ~2 µm | §光学测量 |
+
+**适用边界**：页面提取限方法节（磁-莫尔激子数值在结果）；双层转移的扭转角均匀性；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2512.20507）
+*方法卡回补 2026-09-28*

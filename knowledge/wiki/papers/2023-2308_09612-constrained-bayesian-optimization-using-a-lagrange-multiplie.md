@@ -1,18 +1,17 @@
 ---
-
-
 title: "2023-2308_09612-constrained-bayesian-optimization-using-a-lagrange-multiplie"
 type: "papers"
 created: "2026-09-27T02:46:21Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:58:14Z"
+tags: []
+related: ["量子几何反演"]
 source_raw: "2023-2308.09612-constrained-bayesian-optimization-using-a-lagrange-multiplie.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Constrained Bayesian Optimization Using a Lagrange Multiplier Applied to Power Transistor Design（约束贝叶斯优化的拉格朗日乘子法及其在 LDMOS 器件设计中的应用）
@@ -96,11 +95,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -121,3 +115,9 @@ _暂无关联概念_
 **适用边界**：单约束方法（多约束各有不同约束面时单 λ 处理未解决）；λ 依赖凸包数据密度（早期稀疏时估计粗糙，λ=0 起步缓解）；漏电固定非优化目标（漏电-FOM-BV 多目标权衡留给后续）；2D 仿真近似（3D 寄生效应/工艺容差未含）；前沿测绘用朴素均匀随机目标序列（主动学习可压缩预算）；数据未公开+商业 TCAD 授权依赖（可复现性受限）；应用域为 LDMOS 单一器件族。
 **代表作**：arXiv:2308.09612；Gardner 等 ICML 2014 inequality-constrained BO（对照：每约束一个代理模型）；方法论迁移目标：HHG/阿秒束线优化（损伤阈值约束）、量子几何反演前沿标定
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_20084-6-2-gw-tabletop-attosecond-light-source"
 type: "papers"
 created: "2026-08-29T15:13:14Z"
-updated: "2026-09-26T04:59:50Z"
+updated: "2026-09-28T04:59:41Z"
 tags: ["deepxiv-论文库", "深度解析", "桌面高功率阿秒光源 / 孤立阿秒脉冲(IAP) / 两色波场合成"]
-related: ["2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har", "2607.16477", "6.2-GW tabletop attosecond light source", "FROG", "pump-probe", "波形控制", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har", "2607.16477", "6.2-GW tabletop attosecond light source", "FROG", "pump-probe", "波形控制", "相位匹配", "自由电子激光", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.20084-6-2-gw-tabletop-attosecond-light-source.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:33Z"
 merged_from: ["wiki/papers/2604.20084.md"]
-
-
 ---
 
 # 6.2-GW tabletop attosecond light source
@@ -166,6 +162,25 @@ Gap: 自 2001 年首次实现阿秒脉冲以来,孤立阿秒脉冲(IAP)的脉宽
 - [[pump-probe]]
 - [[波形控制]]
 - [[相位匹配]]
+- [[自由电子激光]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：6.2 GW 桌面阿秒光源（级联后压缩 36→18 mJ/8.3 fs + 双色合成 + BOC 116 as 延迟稳定）
+
+**原理**：50 Hz Ti:Sa（45 mJ/25 fs/800 nm）→ 级联后压缩：第一级 SFC（1→0.3 mm）+2 mm 熔硅+啁啾镜（−100 fs²）；第二级望远镜+SFC（1→0.25 mm）+0.8 mm 熔硅+三对啁啾镜（−300 fs²）；B 积分 5.1/3.6 → 18 mJ/8.3 fs/2.1 TW；双色合成器（主 790 nm 18 mJ + 辅 410 nm 2 mJ/300 µm BBO，同源免额外 CEP 抖动）；CEP 稳定 BIRD+Dazzler 反馈 318 mrad；BOC 延迟稳定从 888 as→116 as。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 后压缩 | 第一级：SFC 1→0.3 mm + 2 mm Si + −100 fs²；第二级：SFC 1→0.25 mm + 0.8 mm Si + −300 fs²；B 积分 5.1/3.6 | §驱动光源系统 |
+| 双色合成 | 主 790 nm/8.3 fs/18 mJ；辅 410 nm/40 fs/2 mJ（300 µm BBO） | §驱动光源系统 |
+| 稳定化 | CEP RMS 318 mrad；BOC 延迟抖动 888→116 as | §主动稳定系统 |
+
+**适用边界**：页面提取限方法框架（HHG 谱与阿秒脉冲参数在结果）。
+**代表作**：本文（arXiv:2604.20084）
+*方法卡回补 2026-09-28*

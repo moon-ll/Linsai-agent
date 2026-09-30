@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_13901-contrasting-ultrafast-light-driven-electron-hole-interaction"
 type: "papers"
 created: "2026-09-25T18:54:01Z"
-updated: "2026-09-26T04:59:49Z"
+updated: "2026-09-28T18:53:53Z"
 tags: []
-related: ["交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.13901", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.13901-contrasting-ultrafast-light-driven-electron-hole-interaction.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 对比单层 MoS₂ 与金属 NbSe₂ 中超快光驱动电子-空穴相互作用动力学
@@ -91,9 +87,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MoS₂/NbSe₂ 超快电子-空穴相互作用对比的 RDME-HSEX 模拟（Rytova-Keldysh 屏蔽 + 22 带 SOC + 位置依赖退相位）
+
+**原理**：实空间多带约化密度矩阵方程（RDME）实时演化 + 含时 Hartree+屏蔽交换（TD-HSEX）近似：Rytova-Keldysh 赝势 2D 屏蔽交换（ε₁=1/ε₂=4/r₀=13.55 Å），NbSe₂ 借用 MoS₂ 参数（仅定性趋势）；QE DFT+HSE（16×16×2 k 网格）+ Wannier90 22 条能带含 SOC（带隙 2.02 eV）；驱动 3400 nm/50 fs/Γ-M 偏振/180–500 GW/cm²；MoS₂ T₂=100 fs vs NbSe₂ T₂=10 fs（金属相干损失更快）+ 位置依赖退相位 ℓ=90 a.u. 抑制长程相干；附录验证相同 T₂ 不改主要结论——对比 MoS₂/NbSe₂ 超快电子-空穴相互作用差异。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 屏蔽参数 | r₀=13.55 Å；ε₁=1（空气）；ε₂=4（SiO₂）；22 条能带含 SOC；带隙 2.02 eV | §研究方法 |
+| 驱动/退相干 | 3400 nm/50 fs/180–500 GW/cm²；MoS₂ T₂=100 fs/NbSe₂ T₂=10 fs；T₁=500 fs；ℓ=90 a.u. | §研究方法 |
+
+**适用边界**：NbSe₂ 无专属 RK 参数（借用 MoS₂ 仅定性）；位置依赖退相位为模型化近似；页面提取限方法节（HHG 谱对比结果在正文）。
+**代表作**：本文（arXiv:2604.13901）；工具链：QE+HSE + Wannier90 + RDME-HSEX
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.13901]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[高次谐波产生]]

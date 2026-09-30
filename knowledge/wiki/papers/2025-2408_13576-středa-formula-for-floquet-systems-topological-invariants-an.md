@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2408_13576-středa-formula-for-floquet-systems-topological-invariants-an"
 type: "papers"
 created: "2026-09-25T21:19:35Z"
-updated: "2026-09-27T04:58:15Z"
+updated: "2026-09-28T04:58:37Z"
 tags: []
-related: ["Berry曲率", "Středa Formula for Floquet Systems: Topological Invariants and Quantized Anomalies from Cesàro Summation", "key-transient-quantum-phase-optical-20260726", "交变磁体", "拓扑绝缘体"]
+related: ["Berry曲率", "Středa Formula for Floquet Systems: Topological Invariants and Quantized Anomalies from Cesàro Summation", "key-transient-quantum-phase-optical-20260726", "交变磁体", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2025-2408.13576-středa-formula-for-floquet-systems-topological-invariants-an.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/b3pw-my97"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:45Z"
 merged_from: ["wiki/papers/2408.13576.md"]
-
-
-
 ---
 
 • # Středa 公式在 Floquet 系统中的推广：来自 Cesàro 求和的拓扑不变量与量子化反常
@@ -152,6 +146,23 @@ I have comprehensive information. Now let me compile the structured notes.
 
 完整论文：[Phys. Rev. X 15, 031067 (2025)](https://doi.org/10.1103/b3pw-my97) · [arXiv:2408.13576](https://arxiv.org/abs/2408.13576)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Floquet 系统的 Středa 公式（谱流 + Cesàro 正规化 + 正常/反常流分离 + 实空间 marker）
+
+**原理**：Sambe 表示把周期驱动映射为无限维静态问题复用线性响应理论；对 Floquet 态密度施加小磁扰动定义能量分辨 Středa 响应 W=Φ₀∫∂ρ_F/∂B，等价于 Floquet-Bloch Green 函数绕数 N₃；无界谱的发散积分经 Cesàro (C,1) 求和正规化后量子化；分解为正常流 W_N（Floquet 带 Chern 数决定，边-体量子化电荷流，类比 Callan-Harvey inflow）与反常流 W_A（系统与驱动场间量子化能量流，反常边界态新视角）；实空间局域 marker 版本不依赖平移不变性（结/无序数值验证）；平移不变下 W 化为 Berry 曲率/准能量/内禀轨道磁矩的几何表达式，W(ε_π)=W_A 直接给 Floquet 绕数；提出经工程热库的粒子密度测量提取拓扑不变量的实验方案。Haldane 模型锯齿纳米带（N_y=150，展宽 0.02 J）数值热身。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数值验证 | Haldane 模型锯齿形纳米带 N_y=150 元胞；传播子极点展宽 0⁺=0.02 J | §能量分辨 Středa 响应 |
+
+**适用边界**：Cesàro (C,1) 正规化为方案核心选择（其它正规化方案适用性另行论证）；实验方案依赖工程热库耦合的实现；Floquet 预热稳态假设。
+**代表作**：本文（arXiv:2408.13576）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -160,4 +171,5 @@ I have comprehensive information. Now let me compile the structured notes.
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

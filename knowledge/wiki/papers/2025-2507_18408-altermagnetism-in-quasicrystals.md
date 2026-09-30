@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_18408-altermagnetism-in-quasicrystals"
 type: "papers"
 created: "2026-09-26T21:14:18Z"
-updated: "2026-09-27T04:58:22Z"
+updated: "2026-09-28T04:58:57Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["arpes", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2507.18408-altermagnetism-in-quasicrystals.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Altermagnetism in quasicrystals（准晶中的交变磁性）
@@ -85,9 +81,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：准晶中的交变磁性理论（AB 八角准晶 t-J 类模型 + 自洽平均场 + 无 BZ 谱函数）
+
+**原理**：Ammann-Beenker 铺砌准晶（正方形+45° 菱形瓦片，C8 对称）上构造最小 t-J 类模型：每格点两个 C8 关联轨道 {d_xy, d_x²−y²}（C8v 的 E₂ 对称保护简并），键角依赖 Slater-Koster 跃迁 F(ηθ)（t₁=1、t₂=1/2、η=2），铁磁 Heisenberg 型自旋-轨道联合相互作用退化 Kugel-Khomskii；平均场保留 σ^z/τ^z 对角分量自洽（≤200 次迭代，允许空间非均匀序、无需平移对称）；谱函数：准晶无 BZ、动量非好量子数 → 平面波试探态本征投影 A_s(p)，可直接由准晶自旋分辨 ARPES 测得——发现准晶交变磁序（保持 C8T）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | 键长 a=1；t₁=1、t₂=1/2、η=2；每格点两轨道 {d_xy, d_x²−y²} | §最小 t-J 类模型 |
+| 谱函数 | 展宽 δ=10⁻²；ε_F 对应填充数 n | §谱函数计算 |
+
+**适用边界**：单格点单费米子极限（Kugel-Khomskii 退化形式）；平均场解耦（涨落缺失）；动量分析为投影近似（准晶无非平移动量）。
+**代表作**：本文（arXiv:2507.18408）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

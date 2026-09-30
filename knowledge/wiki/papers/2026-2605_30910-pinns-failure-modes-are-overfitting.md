@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_30910-pinns-failure-modes-are-overfitting"
 type: "papers"
 created: "2026-09-26T23:46:35Z"
-updated: "2026-09-27T04:58:44Z"
+updated: "2026-09-28T18:53:54Z"
 tags: []
-related: ["量子几何反演"]
+related: ["2605.30910", "量子几何反演"]
 source_raw: "2026-2605.30910-pinns-failure-modes-are-overfitting.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # PINNs 失败模式本质为过拟合：残差直接可视化与双重反向传播正则化
@@ -100,8 +96,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：PINNs 失败模式诊断（残差可视化 + 训练/测试损失分叉判据）与 double PINN 输入梯度正则化处方
+
+**原理**：诊断：直接可视化 PDE 残差沿配点的空间结构，判据为训练损失与测试损失（远大于训练集的随机配点集）是否分叉——分叉即过拟合型 failure mode（残差在配点处被压平、配点间残差巨大），同步不分叉属刚性方程优化困难。处方：把 Drucker-Le Cun double backpropagation 推广到 PINNs 全部损失项，对残差关于网络输入 (x,t) 取梯度加入损失 L = L_F + (λ_r/2)‖∇_{x,t}F‖² + …，压平残差、惩罚'配点处压低损失牺牲邻域'的记忆化行为；普通 MLP + L-BFGS 即可，无需新架构。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 网络与训练 | 4 隐层 × 128 神经元，tanh 激活，Glorot normal 初始化；L-BFGS（全内存）训练 10⁶ 次迭代；JAX 实现；λ_F=λ_B=λ_I=1 | 研究方法·网络与训练配置 |
+| 基准方程配点 | Convection（β=50）400、Reaction 256、Wave 144、Allen-Cahn 4096（域内）；边界/初值每项 200（Convection）或 100 点 | 研究方法·基准方程与配点预算 |
+| 代表精度（double PINN + FP64） | Convection（N=800 vs 基线 10403）rMAE 4.9e-6±4.4e-6（最优基线 5.9e-3，约 3 个数量级提升）；Reaction（N=456）rMAE 1.1e-5；Wave（N=444）rMAE 3.8e-4；Allen-Cahn（N=4396）rMAE 9.6e-5 | 主要发现与核心结论（Table 1） |
+| 配点节省 | 约 23×（如 Wave 10504 → 444）；收敛加速：double PINN 约 5000+ 次 L-BFGS 迭代 vs 未正则化对照 ~25000 次仍失败 | 主要发现与核心结论 |
+| 精度消融 | FP64 在 10201 点（101×101）网格成功、降到 144 点即失败；加正则化后同 144 点成功——FP64 既非必要也非充分 | 主要发现与核心结论 |
+
+**适用边界**：仅测试 1D+时间四个基准方程，高维/多物理耦合未验证；λ_r 超参选择策略未系统扫描；双重反向传播理论成本翻倍（收益依赖收敛加速）；double PINN 与自适应采样/因果训练等正交手段的叠加未测试；Allen-Cahn 归类为优化困难而非 failure mode（但正则化仍有益）。
+**代表作**：本页题录（arXiv 2605.30910，PINNs failure mode = 过拟合）。可复用基线：强场 Maxwell-Bloch/含时薛定谔 PINN 求解的失败判据（画残差 + 测试损失分叉）与默认配置。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2605.30910]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

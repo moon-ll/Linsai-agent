@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_02263-second-harmonic-imaging-of-magnetic-domains-in-thin-film-hem"
 type: "papers"
 created: "2026-08-29T05:29:24Z"
-updated: "2026-09-26T05:00:24Z"
+updated: "2026-09-28T05:00:11Z"
 tags: []
-related: ["2608.02263", "Second-Harmonic Imaging of Magnetic Domains in Thin Film Hematite", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["2608.02263", "Second-Harmonic Imaging of Magnetic Domains in Thin Film Hematite", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2026-2608.02263-second-harmonic-imaging-of-magnetic-domains-in-thin-film-hem.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:56Z"
 merged_from: ["wiki/papers/2608.02263.md"]
-
-
 ---
 
 • # Second-Harmonic Imaging of Magnetic Domains in Thin Film Hematite
@@ -139,16 +135,6 @@ merged_from: ["wiki/papers/2608.02263.md"]
 
 **与课题关联度**：高。本文是“非线性光学读出反铁磁序参量（奈尔矢量）取向”的实验验证，其奇偶干涉衬度机制与磁点群对称性分析方法可直接迁移到 CrSb 等交磁体的 HHG 序参量读出方案论证中；同时它明确了桌面型（非同步辐射）局域磁畴成像的可行性边界。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.02263]]
-- [[Second-Harmonic Imaging of Magnetic Domains in Thin Film Hematite]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -171,3 +157,15 @@ merged_from: ["wiki/papers/2608.02263.md"]
 **适用边界**：静态/准静态成像（时间分辨 SHG 泵浦-探测畴动力学未做）；低温交叉偏振残余畸变归因薄膜应变（定量张量标定与应变解耦待建）；亚衍射尺度畴壁/meron 类结构未分辨；假设 MD/EQ 幅度相当为模型前提；easy-plane 相多畴共存使输运/磁测量为畴平均（本文正是解决此问题的手段，但定量畴占比分析未展开）。
 **代表作**：arXiv:2608.02263；（关联）general-order-parameter-ultrafast-readout-20260727 课题；α-Fe₂O₃ 手性磁振子劈裂理论预言与晶向依赖磁输运实验
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.02263]]
+- [[Second-Harmonic Imaging of Magnetic Domains in Thin Film Hematite]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2601_02913-strain-engineering-of-intrinsic-anomalous-hall-and-nernst-ef"
 type: "papers"
 created: "2026-08-29T05:59:30Z"
-updated: "2026-09-26T04:59:32Z"
+updated: "2026-09-28T04:59:27Z"
 tags: []
-related: ["2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter", "2509.21481", "2601.02913", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快"]
+related: ["2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter", "2509.21481", "2601.02913", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2601.02913-strain-engineering-of-intrinsic-anomalous-hall-and-nernst-ef.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:14Z"
 merged_from: ["wiki/papers/2601.02913.md"]
-
-
 ---
 
 • # Strain Engineering of Intrinsic Anomalous Hall and Nernst Effects in Altermagnetic MnTe at Realistic Doping Levels
@@ -126,17 +122,6 @@ merged_from: ["wiki/papers/2601.02913.md"]
 
 **与本课题（general-new-idea-20260822）的关联**：该文证实 g-wave 交磁对称性可通过应变主动调控并放大反常输运信号（数量级），且增强不依赖净磁化——“对称性强制抵消 → 对称性破缺解锁”的逻辑可平移到 g-wave 通道的超快/强场探测方案中：若静态应变能解除贝里曲率抵消，动态光场诱导的瞬时对称性破缺（Floquet/HHG 路线）原则上同样能解锁被对称性压制的非线性响应。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter]]
-- [[2509.21481]]
-- [[2601.02913]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -159,3 +144,16 @@ merged_from: ["wiki/papers/2601.02913.md"]
 **适用边界**：k·p 模型仅保留领头阶且只覆盖 A 点窄能量窗口（高掺杂多带区定量可靠性受限，4×10¹⁹ 时部分抵消回复）；单畴假设（真实多畴薄膜的畴分布修正未计）；η 选取对简并态数值影响未做敏感性分析；静态应变（超快动态应变/相干声子等效 Δ_s 未研究）；>2% 应变饱和行为与衬底工程应变上限待实验检验。
 **代表作**：Chen/Zhou/Meng/…/Li（合肥工业大学）arXiv:2601.02913；Šmejkal PRX 12, 031042 (2022)（g-wave 交变磁）；Smolenski et al.（piezo-Hall）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter]]
+- [[2509.21481]]
+- [[2601.02913]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_31263-valley-polarized-orbital-and-spin-magnetism-induce"
 type: "papers"
 created: "2026-08-29T16:09:00Z"
-updated: "2026-09-26T05:00:00Z"
+updated: "2026-09-28T04:59:51Z"
 tags: []
-related: ["Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors", "高次谐波产生"]
+related: ["Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors", "光波电子学", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2605.31263-valley-polarized-orbital-and-spin-magnetism-induce.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:42Z"
 merged_from: ["wiki/papers/2605.31263.md"]
-
-
 ---
 
 • # Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors
@@ -174,5 +170,27 @@ Gap：此前的逆法拉第效应（IFE）研究主要集中在金属体系，�
 ## 关联概念
 
 - [[Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors]]
+- [[光波电子学]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：圆偏强场诱导二维半导体能谷极化自旋/轨道磁化的非微扰含时密度矩阵模拟（TDDM + 最小紧束缚）
+
+**原理**：对含 SOC 的二维有隙 Dirac 体系（TMD 有效模型）用含退相干项的单粒子密度矩阵量子刘维尔方程 dρ/dt = −(i/ℏ)[H_k(t),ρ] − (1−δ_mn)ρ/T₂ 非微扰演化（所有电场阶次），H_k(t) = H(k+eA(t)) 最小耦合；自旋磁矩 m^spin = −(g_s μ_B/ℏ)⟨u|Ŝ|u⟩、轨道磁矩按现代布洛赫波包自转公式（含带间矩阵元式）k 分辨计算后对 BZ 求和得磁化 M_z(t)。核心机制区分：轨道磁矩直接耦合电场 → 快动力学 + Rabi 型振荡；自旋磁矩经 SOC 间接耦合 → 慢饱和；光子能量调谐可选择性激发（轨道 ~Δ_g、自旋 ~Δ_g^sf），磁化符号随螺旋度反转（能谷极化一一对应）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料参数 | t₀ = 2.50 eV；子晶格势差 Δ = 2.00 eV；内禀 SOC λ_I = 0.50 eV；PIA SOC λ_PIA = 0.50 eV；a = 2.46 Å；带隙 Δ_g = 3.0 eV；自旋翻转隙 Δ_g^sf = 4.0 eV | 研究方法·材料参数 |
+| 数值设置 | 四阶 Runge-Kutta；时间步长 0.02 fs；布里渊区 200×200 k 点网格 | 研究方法·动力学模拟 |
+| 驱动脉冲 | 圆偏 sin² 包络 100 fs；峰值强度 10¹¹ W/cm²（E₀ = 8.7 MV/cm）；考察 ℏω = 3.1 eV（~Δ_g）、4.1 eV（~Δ_g^sf）、2.1 eV（带隙以下） | 研究方法·激光脉冲 |
+| 退相干效应 | T₂ = 10 fs：轨道 Rabi 振荡被强烈抑制并更快饱和，自旋动力学几乎不变——剩余轨道磁化反达自旋的近 2 倍 | 主要发现与核心结论 |
+| 多光子共振谱 | 带下双光子：轨道峰 ℏω ≈ 1.5 eV（=Δ_g/2）、自旋峰 ≈ 2.0 eV（=Δ_g^sf/2）；三光子：轨道 ≈ 1.0 eV、自旋 ≈ 1.33 eV；四光子自旋 ≈ 1.0 eV（与三光子轨道共存且幅度相当） | 主要发现与核心结论 |
+
+**适用边界**：单胞内积分磁矩作磁化对轨道部分欠严格（缺巡游表面贡献）；单粒子模型未含电子-电子关联、声子散射与载流子弛豫（T₂ 为唯象参数）；仅 100 fs / 10¹¹ W/cm² 参数区（少周期/中红外非微扰区未探）；纯理论、未与 TMD 实验（MCD/TRKR）对标；机制区别于传统金属 IFE（本文为和频项含粒子数转移，非差频项）。
+**代表作**：本页题录（arXiv 2605.31263，hermes 深度分析导入）。实验接口：预测的 1.5 eV（轨道双光子）/2 eV（自旋双光子）窗口恰覆盖 Ti:Sa 基频/倍频/OPA 可调区。
+*方法卡回补 2026-09-28*

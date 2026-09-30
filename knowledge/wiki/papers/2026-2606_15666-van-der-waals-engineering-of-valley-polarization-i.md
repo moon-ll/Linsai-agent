@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_15666-van-der-waals-engineering-of-valley-polarization-i"
 type: "papers"
 created: "2026-08-29T18:09:14Z"
-updated: "2026-09-26T05:00:04Z"
+updated: "2026-09-28T04:59:55Z"
 tags: []
-related: ["dmft", "交变磁体"]
+related: ["dmft", "交变磁体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2606.15666-van-der-waals-engineering-of-valley-polarization-i.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Van der Waals Engineering of Valley Polarization in WSe₂ via Kagome V₂O₃ Monolayer Heterostructure through Magnetic Proximity Effect
@@ -92,4 +88,27 @@ digest_level: "fulltext"
 
 - [[dmft]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：V₂O₃/WSe₂ 磁性近邻异质结的能谷劈裂设计与电场调控（DFT+U + 蒙特卡洛 Tc + 非共线 SOC/MAE）
+
+**原理**：VASP GGA-PBE+U（Dudarev，U_eff=3.68 eV 作用于 V 3d）计算 kagome 结构 V₂O₃ 单层与 WSe₂ 范德华异质结：S1（O 在 W 顶位）为最低能堆垛；自旋/轨道分辨能带 + 单独应变对照实验证明能谷劈裂来源于磁近邻效应而非 −2.89% 双轴压应变；Bader 电荷与电荷密度差刻画界面电荷再分布与诱导磁矩；非共线 SOC 沿面内/面外磁化方向求能量差得 MAE；Metropolis 蒙特卡洛（VAMPIRE，经典海森堡模型）提取居里温度；垂直外电场 ±0.1 V/Å 步进扫描谷劈裂、MAE 与带隙的电场调控。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP PAW GGA-PBE；截断 500 eV；k 网格 11×11×1（MAE 用 21×21×1）；DFT-D3 范德华修正；能量收敛 10⁻⁵ eV、力 <0.01 eV/Å；真空 >20 Å | 研究方法 |
+| 结构参数 | V₂O₃ 单层 a=6.193 Å（P6/MMM #191）；超胞 1×1 V₂O₃ + 2×2 WSe₂，公共晶格 6.45 Å（WSe₂ 受 −2.89% 压应变、V₂O₃ 受 4.15% 拉应变）；S1 层间距 d₀ = 3.138 Å；结合能 E_b = −133.58 meV（每原子 −7.86 meV） | 研究方法 / 主要发现 |
+| 谷劈裂 | K⁺/K⁻ 带边能量差 Δ = 10.41 meV（等价有效磁场 ~38.61 T，定性度量；显著高于 CrI₃/WSe₂ 的 ~10 T）；直接带隙 0.030 eV（K 点） | 主要发现与核心结论 |
+| 磁性 | V 磁矩 ~1.971 μB；FM 基态总磁矩 4 μB；MAE = 0.31 meV（面外易轴，V-d_yz/d_z² 耦合主导）；Tc ≈ 500 K（蒙特卡洛）；界面偶极矩 0.023 e Å | 主要发现与核心结论 |
+| 电场调控 | 正电场（WSe₂→V₂O₃）增强更显著：Δ 从 10.41 meV（pristine）增至 0.6 V/Å 时 38.14 meV、MAE 0.31→0.42 meV；负电场 0.6 V/Å 时 Δ=23.45 meV、MAE=0.34 meV；带隙保持直接（0.019–0.033 eV） | 主要发现与核心结论（电场表） |
+| 电荷转移 | Bader：W 失 0.5924 e、V 得 0.298 e、O 得 1.140 e、近界面 Se 得 0.245 e；电荷密度差等值面 ±0.0003 e Å⁻³ | 主要发现与核心结论 |
+
+**适用边界**：纯第一性原理预测（V₂O₃/WSe₂ 堆垛无实验报道；二维 V₂O₃ 单层可控制备未验证）；38.61 T 等效磁场为定性度量（界面杂化改变轨道特征、不能套用 pristine WSe₂ 的 L_z）；U_eff=3.68 eV 单一取值（V₂O₃ 强关联基态的可靠性需 HSE06/GW/DMFT 对照）；带隙仅 0.03 eV（近半金属，室温开关比存疑）；能谷极化弛豫/超快动力学未涉及。
+**代表作**：本页题录（arXiv 2606.15666，V₂O₃ 磁近邻工程 WSe₂ 谷极化）。强场接口：零磁场下 K± 谷已劈裂 → 圆偏强场 HHG 中两谷阈值/相位/偶极选择定则不再简并，谐波产额不对称可全光学反演磁近邻有效场。
+*方法卡回补 2026-09-28*

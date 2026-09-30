@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2502_17095-sliding-ferroelectric-control-of-unconventional-magnetism-in"
 type: "papers"
 created: "2026-08-29T13:59:26Z"
-updated: "2026-09-26T04:58:36Z"
+updated: "2026-09-28T04:58:41Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "光致反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2502.17095-sliding-ferroelectric-control-of-unconventional-magnetism-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Sliding ferroelectric control of unconventional magnetism in stacked bilayers
@@ -90,5 +86,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[光致反常霍尔效应]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

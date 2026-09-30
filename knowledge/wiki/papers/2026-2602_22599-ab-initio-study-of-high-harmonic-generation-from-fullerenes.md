@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2602_22599-ab-initio-study-of-high-harmonic-generation-from-fullerenes"
 type: "papers"
 created: "2026-09-26T11:47:00Z"
-updated: "2026-09-27T04:58:38Z"
+updated: "2026-09-28T10:52:52Z"
 tags: []
-related: ["三步模型", "高次谐波产生"]
+related: ["2602.22599", "三步模型", "强关联体系", "高次谐波产生"]
 source_raw: "2026-2602.22599-ab-initio-study-of-high-harmonic-generation-from-fullerenes.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 富勒烯高次谐波产生的从头算研究：多轨道效应、电子关联与尺寸依赖
@@ -70,9 +66,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：富勒烯 HHG 的 ab initio TDDFT 研究（Octopus+average-density SIC+三理论层级对比+Gabor attochirp）
+
+**原理**：TDDFT（LDA+average-density SIC 正确长程渐近）在 Octopus 中解含时 KS 方程（球形盒 50 a.u./网格 0.3 Bohr/SCF 10⁻⁸ Ha/Lanczos Δt=0.2 a.u./CAP 20 a.u.），研究 C₂₀（笼/碗/环）/C₂₄/C₃₀/C₃₆/C₄₀/C₆₀ 富勒烯 HHG；三理论层级对比（全 TDDFT 动态关联 vs IPA 基态冻结 vs SAE 仅 HOMO）；Gabor 时频谱分析 attochirp；角度各向异性参数 A_q 对 plateau 平均、三平面平均、椭圆度衰减高斯宽度 ε₀。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光 | 8 周期 sin² 包络；10¹⁴ W/cm²；线偏/椭圆偏多方向 | §激光条件 |
+| 电离能 (a.u.) | C₂₀ 笼 HOMO 0.269/内层 1.041；C₆₀ HOMO 0.273/内层 0.951 | §体系 |
+
+**适用边界**：TDDFT LDA+SIC 近似（不含 TDDFT 的完全非绝热交换关联）；固定核近似；球形盒限单分子。
+**代表作**：本文（arXiv:2602.22599）；工具链：Octopus + Gaussian
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.22599]]
 - [[三步模型]]
+- [[强关联体系]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

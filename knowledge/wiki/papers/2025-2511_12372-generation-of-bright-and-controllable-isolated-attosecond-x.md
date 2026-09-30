@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_12372-generation-of-bright-and-controllable-isolated-attosecond-x"
 type: "papers"
 created: "2026-09-27T03:00:56Z"
-updated: "2026-09-27T12:17:51Z"
+updated: "2026-09-28T04:59:12Z"
 tags: []
-related: ["Krausz", "arpes", "general-mos2-20260905", "三步模型", "强场超快", "相位匹配"]
+related: ["Generation of Bright and Controllable Isolated Attosecond X-Ray Pulses from Synchronized Mid-Infrared and Ultra-short Ultraviolet Laser Fields", "Krausz", "arpes", "general-mos2-20260905", "三步模型", "强场超快", "相位匹配"]
 source_raw: "2025-2511.12372-generation-of-bright-and-controllable-isolated-attosecond-x.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:51Z"
 merged_from: ["wiki/papers/2511.12372.md"]
-
-
 ---
 
 • # 同步中红外+超短紫外双色驱动产生明亮可控孤立阿秒X射线脉冲
@@ -140,6 +136,7 @@ MIR+UV双色方案可同时获得亮度提升、孤立性增强（单脉冲而�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Generation of Bright and Controllable Isolated Attosecond X-Ray Pulses from Synchronized Mid-Infrared and Ultra-short Ultraviolet Laser Fields]]
 - [[Krausz]]
 - [[arpes]]
 - [[general-mos2-20260905]]
@@ -147,3 +144,19 @@ MIR+UV双色方案可同时获得亮度提升、孤立性增强（单脉冲而�
 - [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亮且可控的孤立阿秒 X 射线产生（UV+MIR 双色解耦控制：电离门与加速-复合分离）
+
+**原理**：双色解耦控制：UV 少周期脉冲（≈5 eV，氦五光子恰电离）在 MIR 场指定相位处打开亚周期电离门，MIR 场负责加速-复合三步后两步——ϕ_d 与 I_uv 独立选择发射半周期/轨迹长短/电离 regime。TDSE-SAE 主计算：Tong-Lin 模型势（I_p=0.901 a.u. 合实验；SFA 用 0.903），均匀径向 h=0.05 a.u.、ℓ_max=1200（λ_mir=3500 nm 情形）、R_max=2.5α₀（含长短轨迹）、末端 50 a.u. 起四次 CAP。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| TDSE-SAE | Tong-Lin 势；I_p=0.901 a.u.；h=0.05 a.u.；ℓ_max=1200；R_max=2.5α₀；CAP 四次（末端 50 a.u.） | §计算设置 |
+
+**适用边界**：页面提取限主计算设置（UV/MIR 具体参数表与产额在后续）；SAE 单活跃电子近似。
+**代表作**：本文（arXiv:2511.12372）
+*方法卡回补 2026-09-28*

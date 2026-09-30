@@ -1,27 +1,19 @@
 ---
-
-
-
 title: "腔控制的高次谐波产生——非厄米Floquet理论的新视角"
 type: "papers"
 created: "2026-08-28T11:18:49Z"
-updated: "2026-09-26T04:59:00Z"
+updated: "2026-09-28T04:59:01Z"
 tags: ["papers", "高次谐波", "腔QED", "非厄米Floquet", "阿秒脉冲", "强场超快", "NSFC-强场超快"]
-related: ["2509.03705", "Corkum", "Floquet理论", "general-order-parameter-ultrafast-readout-20260727", "强场物理", "强场超快", "腔量子电动力学", "阿秒脉冲串", "非厄米物理", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2509.03705", "Corkum", "Floquet理论", "general-order-parameter-ultrafast-readout-20260727", "强场物理", "强场超快", "电荷密度波", "腔量子电动力学", "阿秒脉冲串", "非厄米物理", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.03705-cavity-controlled-high-harmonic-generation.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
-aliases: ["10.48550/arXiv.2509.03705"]
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+aliases: ["10.48550/arXiv.2509.03705"]
 updated_at: "2026-09-25T15:42:55Z"
 merged_from: ["wiki/papers/2509.03705.md"]
-
-
-
 ---
 
 # 腔控制的高次谐波产生——非厄米Floquet理论的新视角
@@ -159,6 +151,23 @@ HHG 是 2023 年诺贝尔物理学奖表彰的核心工作（Corkum, L'Huillier,
 
 **来源**: arXiv:2509.03705, Amitay & Moiseyev, Technion (2025)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：腔控 HHG 的非厄米量子 Floquet 理论（复尺度 Xe + 双态极化激元 Floquet 模型）
+
+**原理**：非厄米量子 Floquet 理论 + RWA：① 无腔基准——Xe 复数尺度化 Floquet Hamiltonian 解复准能量 ε=E−iΓ/2（验证仅奇次谐波）；② 腔耦合 Hamiltonian 加单模腔项 ε_cav d̂(â†+â)；③ 双态近似——单激发子空间仅两 cavity-free Floquet 态（最大基态/激发态重叠），Rabi 频率 Ω 表征耦合；④ 对角化得上下极化激元 Floquet 态，其准能量差给边带位移参数 ΔM=(ε_cav,+−ε_cav,−)/(ħω₀)——腔对 HHG 的控制机制。数值：800 nm（ω₀=0.057 a.u.）、5×10¹³ W/cm²（ε₀=0.04 a.u.）模型 Xe。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 800 nm；ω₀=0.057 a.u.；5×10¹³ W/cm²（ε₀=0.04 a.u.） | §数值计算参数 |
+
+**适用边界**：双态近似（单激发子空间）；RWA；页面提取限方法节（ΔM 与谱结果在正文）。
+**代表作**：本文（arXiv:2509.03705）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -168,6 +177,7 @@ HHG 是 2023 年诺贝尔物理学奖表彰的核心工作（Corkum, L'Huillier,
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场物理]]
 - [[强场超快]]
+- [[电荷密度波]]
 - [[腔量子电动力学]]
 - [[阿秒脉冲串]]
 - [[非厄米物理]]

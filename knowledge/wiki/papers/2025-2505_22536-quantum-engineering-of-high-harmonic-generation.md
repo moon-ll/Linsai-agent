@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_22536-quantum-engineering-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T02:34:18Z"
-updated: "2026-09-26T04:58:45Z"
+updated: "2026-09-28T04:58:49Z"
 tags: []
-related: ["2505.22536", "Quantum engineering of high harmonic generation", "三步模型", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2505.22536", "Quantum engineering of high harmonic generation", "三步模型", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.22536-quantum-engineering-of-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Quantum engineering of high harmonic generation
@@ -213,17 +209,6 @@ QSHHG 本质上是强场过程，与我们关注的强场驱动 HHG 直接接口
 - Authors: N. Boroumand, A. Thorpe, G. Bart, L. Wang, D. N. Purschke, G. Vampa, T. Brabec
 - University of Ottawa & Joint Attosecond Science Laboratory, National Research Council of Canada
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2505.22536]]
-- [[Quantum engineering of high harmonic generation]]
-- [[三步模型]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -253,3 +238,17 @@ QSHHG 本质上是强场过程，与我们关注的强场驱动 HHG 直接接口
 **适用边界**：当前模型忽略库仑势效应，相位横向积分采用近似处理；数态分辨率限于 l ~ 10，l ~ 10¹⁰ 尺度保持宇称几乎不可能，低转换效率下非经典特征被 trace 洗掉。
 **代表作**：Boroumand et al., 2025（arXiv:2505.22536, Quantum engineering of high harmonic generation）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2505.22536]]
+- [[Quantum engineering of high harmonic generation]]
+- [[三步模型]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

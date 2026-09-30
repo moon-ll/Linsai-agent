@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2510_16993-coherent-terahertz-control-of-metastable-magnetization-in-fe"
 type: "papers"
 created: "2026-09-25T20:36:03Z"
-updated: "2026-09-27T04:58:28Z"
+updated: "2026-09-28T04:59:08Z"
 tags: []
-related: ["Coherent terahertz control of metastable magnetization in FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["Coherent terahertz control of metastable magnetization in FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2510.16993-coherent-terahertz-control-of-metastable-magnetization-in-fe.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["Nature上"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:52Z"
 merged_from: ["wiki/papers/2510.16993.md"]
-
-
-
 ---
 
 • # Coherent terahertz control of metastable magnetization in FePS3——太赫兹相干调控范德华反铁磁体的亚稳磁化
@@ -128,4 +122,23 @@ merged_from: ["wiki/papers/2510.16993.md"]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亚稳磁化的相干 THz 控制（FePS₃ 双 THz 泵浦-探测 + 2DTS + IRS 通道 + MC 临界涨落）
+
+**原理**：CVT FePS₃（Ising 型 zigzag AFM）；双 THz 泵浦-探测：两束 BNA 晶体光整流 THz（0–6 THz），500/250 Hz 双斩波锁相，800 nm 探测椭偏率读磁化，τ 扫描相干建设/破坏干涉；偏振测量同步旋转双 THz 偏振角 φ（双洛伦兹分辨近简并 IR 模）；2DTS（τ×t 二维傅里叶，10 K）直接观测整流信号（f_t≈0 谱权重）；理论三链：唯象耦合谐振子（IR 声子直接驱动，Raman 声子三通道：场平方/ionic RS/IR-resonant RS）+ 磁化 g·Q_R·L·M_z 过阻尼动力学；VAMPIRE 类 20×20 MC 模拟退火纳入 T_N 临界涨落；ABINIT LDA+PAW（U=2.7 eV ACBN0，8×6×8）——亚稳磁化的相干 THz 控制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 双 THz | 0–6 THz 宽带；500/250 Hz 双斩波；τ 近 0 ps 连续扫描 | §双 THz 泵浦-探测 |
+| 2DTS | τ×t 二维扫描（−1 ps<t<10 ps）；T=10 K 执行 | §二维太赫兹光谱 |
+| DFT 设置 | ABINIT LDA+PAW；20 Ha（PAW 40 Ha）；U=2.7 eV（ACBN0）；8×6×8 MP | §理论建模 |
+
+**适用边界**：唯象耦合谐振子模型（g 耦合系数拟合）；MC 模拟 20×20 超胞限尺寸；页面提取限方法节（亚稳态数值在结果）。
+**代表作**：本文（arXiv:2510.16993）
+*方法卡回补 2026-09-28*

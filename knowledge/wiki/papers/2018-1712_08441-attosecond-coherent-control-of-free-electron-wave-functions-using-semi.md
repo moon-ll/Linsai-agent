@@ -1,18 +1,17 @@
 ---
-
-
 title: "2018-1712_08441-attosecond-coherent-control-of-free-electron-wave-functions-using-semi"
 type: "papers"
 created: "2026-09-20T10:55:31Z"
-growth_stage: "seedling"
+updated: "2026-09-28T04:58:05Z"
+tags: []
+related: ["自由电子激光"]
 source_raw: "2018-1712.08441-attosecond-coherent-control-of-free-electron-wave-functions-using-semi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
 aliases: ["Nat.Commun"]
 digest_level: "abstract"
-related: []
-
-
 ---
 
 • ---
@@ -67,11 +66,6 @@ related: []
   - 原始材料：2018-1712.08441-attosecond-coherent-control-of-free-electron-wave-functions-using-semi.md
   - 蒸馏时间：2026-09-20T10:54:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +76,9 @@ _暂无关联概念_
 **适用边界**：摘要级来源（摘要在测量手段处截断）：能量-动量映射的具体探测手段未知；'仄秒 regime'论证可信度需读原文；单电子 regime 相干保持条件/退相干来源（残余气体散射/镜面相位噪声）未详；半无限光场空间结构对横向相干性影响及多电子/束流 regime 推广开放；光场带宽/对比度/镜面稳定性要求与现有装置匹配度未评估。
 **代表作**：Vanacore et al. Nat. Commun. (2018)；PINEM 系列（后续量子 regime 发展）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[自由电子激光]]
+<!-- /linsai-wikilinks -->

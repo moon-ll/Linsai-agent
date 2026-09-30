@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2510_09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap"
 type: "papers"
 created: "2026-09-27T01:06:47Z"
-updated: "2026-09-27T12:17:50Z"
+updated: "2026-09-28T04:59:07Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Mapping the moiré potential in multi-layer rhombohedral graphene", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2510.09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T12:17:50Z"
 merged_from: ["wiki/papers/2510.09548.md"]
-
-
 ---
 
 • # Mapping the moiré potential in multi-layer rhombohedral graphene
@@ -136,6 +132,25 @@ merged_from: ["wiki/papers/2510.09548.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Mapping the moiré potential in multi-layer rhombohedral graphene]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：多层菱方石墨烯莫尔势的 STM/STS 映射（60 °C 反向转移保菱方堆垛 + 双参数耦合栅压）
+
+**原理**：器件方法创新：反向转移——PPC 膜带菱方石墨烯从硅衬底撕下置于 PDMS，60 °C 从 PPC 释放对准 hBN（假设低温释放最小化各向异性应变波动、避免 ABC 退回 ABA）；拉曼 2D 非对称+SNOM 均匀性验证；STM/STS：dI/dV + Si 背栅 V_g ±50 V（无双栅，n 与 D 沿一条线耦合变化，针尖兼局域栅/聚束器）；基础温度 ~7 K、恒流 600 mV/70 pA——映射多层菱方石墨烯的莫尔势。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 释放温度 | 60 °C（从 PPC 释放） | §器件制备 |
+| STM 条件 | T≈7 K；恒流 600 mV/70 pA；V_g −50 至 +50 V | §STM/STS 测量 |
+
+**适用边界**：无双栅独立控制（n 与 D 耦合变化）；60 °C 保菱方为假设（未独立验证应变机制）；背栅范围受栅漏限制。
+**代表作**：本文（arXiv:2510.09548）
+*方法卡回补 2026-09-28*

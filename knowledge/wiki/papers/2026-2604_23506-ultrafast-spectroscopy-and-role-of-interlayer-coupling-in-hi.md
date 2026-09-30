@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_23506-ultrafast-spectroscopy-and-role-of-interlayer-coupling-in-hi"
 type: "papers"
 created: "2026-08-29T10:23:49Z"
-updated: "2026-09-26T04:59:52Z"
+updated: "2026-09-28T04:59:43Z"
 tags: []
-related: ["2604.23506", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.23506", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.23506-ultrafast-spectroscopy-and-role-of-interlayer-coupling-in-hi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:34Z"
 merged_from: ["wiki/papers/2604.23506.md"]
-
-
 ---
 
 # 层状固体高次谐波产生中的超快光谱与层间耦合作用
@@ -211,6 +207,17 @@ $$I^{(n)} \approx h_0^{(n)} + h_1^{(n)}t_z + h_2^{(n)}t_z^2 + h_3^{(n)}t_z^3 + h
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：层间耦合在 HHG 中角色的 SBE-Houston 理论（4×4 TB AB 堆叠 + 带内/带间分解 + T₂ 唯象退相干）
+
+**原理**：SBE（Houston 基/长度规范）4×4 TB 模型描述 AB 堆叠层状系统（层内 A/B 位不等价 2×2 H₂D + NN t₁/2NN t₂；层间 NN tz 经 β₁₄=tz·Σ²ⱼe^{ik·cʲ} 引入；H₃D 4×4 分块 k_x,k_y,k_z 全空间）——研究层间耦合在 HHG 中的角色。
+
+**适用边界**：页面提取限方法框架开头（HHG 谱与层间耦合效应在后续）。
+**代表作**：本文（arXiv:2604.23506）
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_02469-theory-of-photocurrent-and-high-harmonic-generation-with-chi"
 type: "papers"
 created: "2026-08-29T05:09:27Z"
-updated: "2026-09-26T04:58:37Z"
+updated: "2026-09-28T04:58:42Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.02469-theory-of-photocurrent-and-high-harmonic-generation-with-chi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Theory of Photocurrent and High-Harmonic Generation with Chiral Fermions
@@ -96,6 +92,8 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

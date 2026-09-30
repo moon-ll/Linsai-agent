@@ -1,21 +1,17 @@
 ---
-
-
 title: "2018-1808_04690-algorithms-and-image-formation-in-orbital-tomography"
 type: "papers"
 created: "2026-08-29T16:42:15Z"
-updated: "2026-09-12T10:56:02Z"
+updated: "2026-09-28T04:58:06Z"
 tags: []
-related: ["arpes", "pump-probe"]
+related: ["arpes", "pump-probe", "莫尔超晶格"]
 source_raw: "2018-1808.04690-algorithms-and-image-formation-in-orbital-tomography.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 算法与成像机制：轨道层析重建 pentacene HOMO
@@ -180,12 +176,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[pump-probe]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -207,3 +197,11 @@ digest_level: "fulltext"
 **适用边界**：互信息背景扣除损失 DFT 预测应存在的间隙弱特征（实验间隙平均强度 ~30% 低于噪声 vs 预测 10%）；PAD 中衬底 sp 带仿射畸变需配准；'支撑必须紧且属特殊类型'对莫尔/量子几何体系的折叠/杂化轨道是风险预警；单 2D 数据集仅对应 3D 轨道球壳切片信息；HOMO 层析假设平面波末态（多体 Dyson 修正未含）。
 **代表作**：arXiv:1808.04690；Puschnig et al.（轨道层析开创）；Dauth et al.（SID-KS DFT 轨道最佳近似）；Barton（成像积分）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[pump-probe]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

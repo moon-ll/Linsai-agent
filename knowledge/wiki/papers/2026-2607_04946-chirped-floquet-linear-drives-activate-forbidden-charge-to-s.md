@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s"
 type: "papers"
 created: "2026-08-30T08:32:20Z"
-updated: "2026-09-26T05:00:13Z"
+updated: "2026-09-28T05:00:02Z"
 tags: []
-related: ["2602.20862", "2606.21281", "2607.04946", "Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "拓扑绝缘体"]
+related: ["2602.20862", "2606.21281", "2607.04946", "Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "光致反常霍尔效应", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:50Z"
 merged_from: ["wiki/papers/2607.04946.md"]
-
-
 ---
 
 # Chirped Floquet 线性驱动在 Rashba 二维电子气中解禁禁戒的电荷-自旋转换
@@ -184,5 +180,27 @@ Edelstein 效应（Edelstein 1990；自旋电流效应 Ganichev 2002）是现代
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
 - [[交变磁体]]
+- [[光致反常霍尔效应]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：相位啁啾线偏 Floquet 驱动激活 Rashba 2DEG 禁戒 Edelstein 通道（高频展开 + Kubo 极化率张量）
+
+**原理**：对线偏双色调 Floquet 驱动（基频模 + 相位调制 n 次谐波 nωt + c·sin(ωt)，相位啁啾保持光强包络恒定抑加热）做高频 Floquet 展开：啁啾线偏驱动的 Fourier 系数全实使 [H₋m, H₊m] 严格为零——1/ω 动力学修正消失、有效哈密顿量仅由时间平均决定；Jacobi-Anger 展开得 DC 分量 ∝ (−1)ⁿJ_n(c)，涌现动量无关 Floquet-Zeeman 场 (M_x,M_y) = (eαÃ/ħ)(−1)ⁿJ_n(c)(−sinβ, cosβ) + 奇宇称动量漂移——同时破缺 T 与 C₂z，激活全部被禁戒 Edelstein 通道（χ_xx/χ_yy/χ_zx/χ_zy，且解除 χ_xy = −χ_yx 反对称）。Kubo 公式（弛豫时间近似）分解 intraband（费米面位移，面内耗散型）与 interband（量子相干，面外分量）贡献。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数值设置 | 1000×1000 k 网格；k_BT = 1 meV；Gaussian 展宽 η = 0.01 eV；ħ/τ = 0.1 eV；自然单位 e=m_e=ħ=k_B=1；横向分量归一化到无扰 Rashba 基线 | 研究方法·计算方法 |
+| Bessel 标度 | 响应 ∝ |J_n(c)|：n=2 在 c ≈ 3.05 极大（c=3 > c=4 非单调）；谐波阶数 J₁(2) > J₂(2) > J₃(2) ≫ J₄(2)；切换 n 经 (−1)ⁿ 宇称因子翻转面外自旋符号（Floquet 机制实验判据） | 主要发现与核心结论 |
+| α 与 β 依赖 | 面内响应与 Rashba 强度 α 无关（自旋劈裂增大与织构刚性增大抵消）；面外随 α 增大受抑 → 弱 SOC（α ≈ 0.05 eV·Å）最佳；纵向分量 β 呈 π 周期、面外 2π 周期——c 与 β 联合实现自旋矢量三维连续操控 | 主要发现与核心结论 |
+| 量级与实验方案 | χ=10、E=1 V/nm → 10 μ_B/nm² 局域自旋密度（约 0.1 μ_B/单胞）；10 μm 基频（ħω≈124 meV）+ 20 μm 二次谐波；eA/ħk_F ≈ 0.3 → 峰值场 ~36 kV/cm（~1.7 MW/cm²）；低重复率 ps 脉冲防热损伤；非局域自旋阀/MOKE 读出；材料 LaAlO₃/SrTiO₃、GaAs/AlGaAs | 主要发现与核心结论·实验参数表 |
+
+**适用边界**：高频极限 ħω ≈ 1–3 eV（低频非微扰 Floquet 物理：Kapitza 同步/Landau-Zener 未触及）；2D 单带 Rashba 假设（三维/Weyl/Dirac 推广未做）；单杂质弛豫近似（电子-电子/电子-声子/强关联未含）；T→0 数值（室温下面外 interband 通道稳定性未评）；双色相干源实验复杂度高；高迁移率样品依赖。
+**代表作**：Yarmohammadi（Georgetown，独作，arXiv:2607.04946）。核心创新：相位啁啾（非振幅啁啾）作为线偏光破缺 C₂z + T 的新对称性自由度——作者明示下一步推广到 d 波交变磁体 + Rashba 体系与轨道 Edelstein 效应。
+*方法卡回补 2026-09-28*

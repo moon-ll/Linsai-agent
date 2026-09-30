@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_23438-symmetry-protected-nodal-planes-and-accidental-nodal-surface"
 type: "papers"
 created: "2026-08-29T12:13:35Z"
-updated: "2026-09-26T04:59:57Z"
+updated: "2026-09-28T04:59:48Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.23438-symmetry-protected-nodal-planes-and-accidental-nodal-surface.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Symmetry-protected nodal planes and accidental nodal surfaces in mixed odd-even wave spin-momentum locking of relativistic altermagnets
@@ -86,4 +82,26 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：相对论交变磁体奇偶混合自旋-动量锁定的对称性分类（DFT + 磁多极展开 + 球谐投影）
+
+**原理**：对两种六方结构交变磁体（中心对称 CrSb 与非中心对称纤锌矿 MnTe）做相对论自旋分辨能带的 DFT 计算，扫描内尔矢量取向（x/y/z），用磁四极/偶极基函数对自旋-动量锁定做多极分解，并提出球谐函数投影 FS(k,E_F,n,S_i)=Σ F^S_ℓm Y^m_ℓ 定量提取费米面的 s/p/d/g 波成分；判定对称性保护节面（NP）、偶然节面（ANS）与节线的分布及 g 波存活条件。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料体系 | CrSb：NiAs 结构 P6₃/mmc（No. 194，中心对称，实验 N∥z）；纤锌矿 MnTe：P6₃mc（No. 186，非中心对称，N 倾向 ab 面内） | 研究方法 |
+| 多极基函数 | S_z 主导分量 = Q_yz(3x²−y²)（g 波，4 节面）；S_x = Q_xy（2 节面）；S_y = Q_v = Q_xx−Q_yy（2 个 ANS） | 主要发现（CrSb） |
+| 次主导分量权重 | 谱权重约为主导分量的 10%（CrSb） | 主要发现 |
+| MnTe 波成分判据 | N∥x 时 −1 eV 能带 k_z 反号变号（偶波磁性）；−2 eV 能带 k_z 反号不变号（稳健 p 波磁性） | 主要发现（纤锌矿 MnTe） |
+| g 波存活条件 | 内尔矢量与破反演电场均沿 z 轴（充分条件） | 主要发现·一般性结论 |
+
+**适用边界**：p 波特征只在部分能带与部分费米能级出现、不跨全谱；中心对称体系 NP/ANS 数恒为偶数、非中心对称允许单个 ANS 移向区边界消失；球谐投影为提出的方法学（用于费米面分解）；自旋倾斜仅在 N∥y 时出现（沿 z 弱铁磁 + 沿 x 倾斜）；框架对 i 波、Dresselhaus、持久自旋螺旋体系的推广未完成。
+**代表作**：本页题录（arXiv 2605.23438，混合奇偶波 RSML 对称性分类）；上游：NiAs-MnTe p+d 波混合 RSML 工作、Šmejkal 交变磁分类。材料筛选判据：强场探测优先选非中心对称交变磁体并让 N 躺面内以诱导 p 波成分。
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_06730-spin-orbit-magnetism-in-altermagnets"
 type: "papers"
 created: "2026-09-25T20:07:20Z"
-updated: "2026-09-26T05:00:14Z"
+updated: "2026-09-28T05:00:03Z"
 tags: []
-related: ["交变磁体"]
+related: ["交变磁体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.06730-spin-orbit-magnetism-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Spin-orbit magnetism in altermagnets（交变磁体中的自旋-轨道磁性）
@@ -105,4 +101,26 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体自旋-轨道磁性的张量展开分类（定向自旋空间群 OSG + SOC 幂级数阶数定理）
+
+**原理**：定向自旋空间群（OSG）统一自旋空间群与磁空间群：共线磁体的自旋-晶格关系由 SO(3) 缩减为 SO(2)（Néel 矢量极角 θ/方位角 φ 参数化）；把 SOC 哈密顿量写成 3×3 张量 Ĥ_SOC = λΣχ_ij L̂ᵢσ̂ⱼ，对自旋磁化 M_S 与轨道磁化 M_O 做 χ 的幂级数微扰展开，对称性约束完全由 10 个自旋 Laue 群（推广为定向自旋 Laue 群 OSLG）决定。分类定理：反自旋子格由二重旋转连接（type I）→ M_O/M_S 均一阶；六重及以上（type II）→ 均三阶；四重连接（type III）→ M_O 一阶而 M_S 压至二阶——'大 AHE + 近零净磁矩'的微观对称性基石。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 三类的净磁矩标度 | Type I：如 RuF₄ 理论预言 ~10⁻¹ µB；Type II：与 FeS/Mn₅Si₃/MnTe 实验 10⁻⁵–10⁻⁴ µB 一致；Type III：M_O ∝ λ、M_S ∝ λ² | 主要发现与核心结论 |
+| LiFe₂F₆ 定量验证 | N ∥ [100]，OSG P−142/1m−1n1m∞100m1 → SOC 下退化 m′mm′ 允许 [010] 净磁化；DFT 确认 M_O 一阶、M_S 二阶；全轻元素体系反常霍尔电导率高达 40 S/cm | 主要发现与核心结论 |
+| KV₂Se₂O 共轴霍尔 | OSG P−14/1m1m−1m∞010m1（45° 设定偏移，N 沿 [100]/[010] 均可）；无 SOC Γ-X 巨自旋劈裂超 1 eV（d 波）；费米面附近 AHC ~100 S/cm 而净磁化 <10⁻³ µB；M_O ∥ M_S ∥ Néel 矢量共轴 → V ∝ sinψ（E ∥ N 时霍尔严格为零）——弱场可实现 Néel 矢量确定性 180° 翻转 | 主要发现与核心结论 |
+| 定向输运规律 | N 沿纯晶格旋转轴 {1∥R} 时 SOM 消失；1−3/−1m∞m1 群中 N 沿 [100] 时 σ_xy 源于高阶 SOC、应测 σ_xz/σ_yz 分量；低对称下 {−1∥4⁺_001} 与 {−1∥m_100} 联合使 M_O,z 恒为零 | 主要发现与核心结论 |
+| 筛选与方法 | MAGNDATA 数据库全交变磁体筛查 {−1∥4} 对称 → 7 个 SOM 候选（5 绝缘体 + 2 金属）；VASP PAW GGA-PBE（Mott 绝缘体加 DFT+U）+ Wannier90/WannierTools/Wannsymm 算 Berry 曲率与 AHC | 研究方法 |
+
+**适用边界**：静态平衡性质（超快光致翻转动力学、Néel 弛豫时间、光场对 χ(θ,φ) 的时间调制完全未及）；零温对称性分类（有限温度自旋涨落影响未知）；共轴效应要求 N 严格沿 [110]（或偏移后 [100]/[010]），偏离高对称方向时共轴性退化未评估；RuO₂ 磁结构本身有争议（type III 著名候选）；二维极限与层间耦合未讨论。
+**代表作**：刘奇航组（SUSTech，arXiv 2607.06730）。可迁移：SOC 张量展开框架可直接换为含时矢势耦合分析 Floquet 诱导磁化的自旋/轨道阶数差异——圆偏强场可能在净磁矩极小时诱导可观轨道磁化（对称性可检验预言）。
+*方法卡回补 2026-09-28*

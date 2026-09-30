@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_01206-microscopic-origin-of-the-spin-splitting-in-altermagnets"
 type: "papers"
 created: "2026-08-29T11:39:19Z"
-updated: "2026-09-26T04:59:13Z"
+updated: "2026-09-28T04:59:14Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.01206-microscopic-origin-of-the-spin-splitting-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交变磁体自旋劈裂微观起源的教学化微观框架
@@ -151,6 +147,18 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体自旋劈裂微观起源的模型理论（子晶格交替自旋 + 非磁性离子笼畸变 + 两带 TB）
+
+**原理**：概念模型：自旋交替占据两子晶格 + 两子晶格上非磁性离子笼畸变方向不同 → 破坏子晶格间平移对称性产生自旋劈裂；两种畸变-自旋组合畴劈裂符号相反。最小 TB：二维正方晶格两带模型（A/B 自旋相反磁性离子，最近邻+次近邻+第三近邻跃迁）——交变磁自旋劈裂的微观起源=磁性序与非磁性晶格畸变的复合破缺（非纯磁起源）。
+
+**适用边界**：页面提取限概念模型与 TB 开头（跃迁参数数值与材料验证在后续）；二维正方晶格最小模型。
+**代表作**：本文（arXiv:2512.01206）
+*方法卡回补 2026-09-28*

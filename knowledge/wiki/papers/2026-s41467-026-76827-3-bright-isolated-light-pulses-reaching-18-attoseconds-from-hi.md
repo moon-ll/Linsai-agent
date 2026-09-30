@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-s41467-026-76827-3-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi"
 type: "papers"
 created: "2026-09-26T23:37:22Z"
-updated: "2026-09-27T04:58:52Z"
+updated: "2026-09-28T05:00:22Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["啁啾脉冲放大", "强场超快", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-s41467-026-76827-3-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-026-76827"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -74,8 +70,27 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[啁啾脉冲放大]]
 - [[强场超快]]
 - [[阿秒条纹相机]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：后压缩 Yb 激光驱动 HHG 产生 18 as 孤立亮阿秒脉冲（角度分辨条纹标定）
+
+**原理**：以 Yb 激光 CPA + 后压缩（post-compression）驱动高次谐波产生，兼得孤立性（isolated）与高亮度（bright）两个传统上互相牵制的指标，获得 18 as 量级孤立阿秒脉冲；脉冲特性标定采用角度分辨条纹相机（angularly resolved streaking），把空间/角度特性纳入标定框架。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 脉宽 | 18 as 量级孤立脉冲（材料表述为刷新短脉冲纪录） | 核心要点 |
+| 驱动源 | Yb 激光 + 后压缩（区别于 Ti:Sapphire 路线） | 核心要点 |
+| 标定 | 角度分辨条纹相机（angularly resolved streaking camera） | 核心要点 |
+
+**适用边界**：标题级元数据（摘要为空）：18 as 标定是条纹相位直接重建还是间接推断、'Bright'的通量量化、Yb 后压缩具体参数（原始/压缩后脉宽、能量）、CEP 稳定性与重频均缺失；此前纪录基线未给出。
+**代表作**：后压缩 Yb 驱动 18 as 孤立脉冲（Zhao et al., 本文，标题级，Nat. Commun.）。
+*方法卡回补 2026-09-28*

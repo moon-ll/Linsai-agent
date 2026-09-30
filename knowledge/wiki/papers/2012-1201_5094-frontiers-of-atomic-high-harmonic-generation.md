@@ -1,21 +1,17 @@
 ---
-
-
 title: "2012-1201_5094-frontiers-of-atomic-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T16:40:11Z"
-updated: "2026-09-26T04:57:53Z"
+updated: "2026-09-28T04:58:03Z"
 tags: []
-related: ["Corkum", "Krausz", "三步模型", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["Corkum", "Krausz", "三步模型", "强场超快", "相位匹配", "量子度规", "高次谐波产生"]
 source_raw: "2012-1201.5094-frontiers-of-atomic-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 原子高次谐波产生的前沿进展
@@ -193,16 +189,6 @@ $$x = v_\perp \cdot \frac{2\pi}{\omega_L} = 30 \text{ a.u.}$$
 
 - 蒸馏自全文（deep-read）：Kohler, M. C., Pfeifer, T., Hatsagortsyan, K. Z., & Keitel, C. H. (2012). *Frontiers of atomic high-harmonic generation*. arXiv:1201.5094v1 [physics.atom-ph]. Max-Planck-Institut für Kernphysik, Heidelberg.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[Krausz]]
-- [[三步模型]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -223,3 +209,15 @@ $$x = v_\perp \cdot \frac{2\pi}{\omega_L} = 30 \text{ a.u.}$$
 **适用边界**：2012 年综述（其后 HHG 多维优化/XFEL 阿秒/量子光学交叉进展未覆盖，见 2026 Roadmap）；量子扩散产额估计为量级估算；相对论漂移对 zeptosecond 路线的障碍仅定性讨论。
 **代表作**：arXiv:1201.5094；Corkum 1993/Schafer 1993（三步模型）；Lewenstein 1994；Krausz & Ivanov RMP 2009；Seres 2006（keV HHG）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[Krausz]]
+- [[三步模型]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260620372-attosecond-path-qubits-in-high-harmonic-gener"
 type: "papers"
 created: "2026-08-29T14:17:51Z"
-updated: "2026-09-26T05:00:01Z"
+updated: "2026-09-28T04:59:51Z"
 tags: []
-related: ["2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation", "2606.20372", "Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence", "三步模型", "相位匹配"]
+related: ["2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation", "2606.20372", "Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence", "三步模型", "相位匹配", "量子度规"]
 source_raw: "2026-260620372-attosecond-path-qubits-in-high-harmonic-gener.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 # Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence
@@ -146,4 +144,26 @@ APQ 框架直接适用于林赛组的 HHG 实验平台。平台区谐波（13–
 - [[Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence]]
 - [[三步模型]]
 - [[相位匹配]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒路径量子比特（APQ）：HHG 短-长轨迹干涉的路径基密度矩阵形式化与双退相干通道分离
+
+**原理**：在 SFA 鞍点近似下，平台区谐波由短/长两条量子轨道主导（动量域 V_short/V_long 近正交），以其为基底定义有效两能级希尔伯特空间并构造归一化 APQ 密度矩阵、映射到布洛赫球——干涉可见度 V = 2|ρ_sl|、路径可预测性 P = |ρ_ss−ρ_ll|（纯态满足 V²+P²=1），σ_z 测路径布居、σ_x/σ_y 测路径相干。退相干双通道分离：经典退相干 = 激光光强起伏（1% 高斯）致短-长相对相位随机化、系综平均压低 ρ_sl（布居不变、可 conditioning 逆转）；量子退相干 = 未解析横向动量 p⊥ 与轨迹自由度纠缠后偏迹（不可逆、本征极限），可由 mode selection 部分隔离。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 靶原子 | 氢样原子，I_p = 0.5 a.u.，s-like 基态波函数 | 研究方法·数值模型 |
+| 驱动激光 | 线偏振，E₀ = 0.109 a.u.（光强 4.2×10¹⁴ W/cm²），λ₀ = 800 nm（ω₀ = 0.057 a.u.） | 研究方法·数值模型 |
+| 脉冲包络 | 梯形包络：n_ramp = 1，n_cy = 8，T = 2πn_cy/ω₀ | 研究方法·数值模型 |
+| 分析范围 | 平台区第 13–55 阶谐波（低阶 SFA 失效、cutoff 附近轨迹合并） | 研究方法·数值模型 |
+| 光强起伏 | 标准差 1% 高斯分布；轨迹相位近似线性依赖光强（方程 25）；系综平均相干项含 exp[−½σ²(α_short−α_long)²] 压制 | 研究方法·退相干建模 / 主要发现 |
+| 时间域动力学 | 时间域 TLS 约 24 as 内完成绕 y 轴完整旋转（亚周期尺度超快两能级动力学） | 主要发现与核心结论 |
+
+**适用边界**：仅在平台区 13–55 阶严格有效；单电子近似（无电子-电子关联、忽略基态 depletion 与离子实残余势）；经典驱动场（量子驱动场/多模 HHG 未涉及）；仅纵向动量分割（横向动量的完整退相干贡献未系统处理）；固体/液体体系的轨迹图像修正与量子几何耦合留作开放方向。
+**代表作**：Marchisio, Granados, Ciappina, Cohen（GTIIT/Technion/东方理工），arXiv:2606.20372v1 (2026)。核心结论：经典退相干代表实验限制（可 conditioning 恢复）、trace-out 退相干代表 HHG 固有本征极限（不可逆）——为阿秒干涉实验的相干性控制提供理论框架。
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2409_07872-thz-second-and-third-harmonic-generation-in-pdcoo2-thin-film"
 type: "papers"
 created: "2026-08-29T10:46:11Z"
-updated: "2026-09-26T04:58:18Z"
+updated: "2026-09-28T04:58:27Z"
 tags: []
-related: ["交变磁体", "高次谐波产生"]
+related: ["交变磁体", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2024-2409.07872-thz-second-and-third-harmonic-generation-in-pdcoo2-thin-film.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # THz Second and Third Harmonic Generation in PdCoO₂ Thin Films
@@ -85,12 +81,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -123,3 +113,12 @@ digest_level: "fulltext"
 
 **适用边界**：低温 THG 峰形（offcut 薄膜约 25-50 K 峰值后下降）无法用金属散射率单独解释，机制未定；fluence 依赖偏离严格微扰律，响应非纯微扰过程；SHG 微观机制（几何场/界面电场/应变梯度的定量拆分）尚未明确。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

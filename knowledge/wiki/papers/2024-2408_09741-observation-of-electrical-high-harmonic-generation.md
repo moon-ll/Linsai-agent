@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2408_09741-observation-of-electrical-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T09:09:08Z"
-updated: "2026-08-29T10:53:37Z"
+updated: "2026-09-28T04:58:26Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["光波电子学", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2024-2408.09741-observation-of-electrical-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 电学高次谐波产生的观测
@@ -116,5 +112,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[光波电子学]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

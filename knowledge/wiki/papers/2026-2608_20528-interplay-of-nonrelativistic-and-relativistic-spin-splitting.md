@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting"
 type: "papers"
 created: "2026-09-26T13:47:45Z"
-updated: "2026-09-27T04:58:49Z"
+updated: "2026-09-28T18:53:57Z"
 tags: []
-related: ["2606.21281", "MnPS3", "arpes", "交变磁体"]
+related: ["2606.21281", "2608.20528", "MnPS3", "arpes", "交变磁体"]
 source_raw: "2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交变磁体中非相对论与相对论自旋劈裂的相互作用（Interplay of nonrelativistic and relativistic spin splittings in altermagnets）
@@ -87,10 +83,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体中非相对论与相对论自旋劈裂的协同放大：界面对称破缺 + 轨道 Rashba 效应转印（Tight-binding + SREE 计算）
+
+**原理**：揭示三能量标度竞争决定交变磁体 Rashba 物理的机制：界面对称破缺（ISB）先通过自旋无关轨道杂化产生轨道角动量（OAM）纹理并打开 E_ISB 能隙（轨道 Rashba 效应 ORE），SOC 再把 OAM 纹理'转印'为自旋纹理——交变磁体中 PT 已破缺、能带本来就有 NRSS 自旋极化，ISB 在每个自旋通道内独立诱导 ORE，使轨道 Rashba 能带继承 NRSS——弱 SOC 只需'转印'、劈裂大小由 NRSS 决定（上界达 E_ISB/2）。Tight-binding：二维 d-wave AM 正方格子 A/B 子格、每子格三轨道（dxy/dyz/dzx），H = h(k)τx + (Δ/2)(ℓy²−ℓx²)τz − Jτz n̂·σ + λℓ·σ；ISB 经反对称 interorbital 跳跃 γ = −0.05 eV 引入，α_OR = √2aγ。类铁磁 Edelstein 响应 δS ∝ n̂×(ẑ×E)（与 Rashba 铁磁体 SOT 角度依赖等价）但不需要净磁化。GdAlSi（非中心对称 g-wave AM）第一性原理验证机制成立。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Tight-binding 参数 | t = 0.5 eV（π 键最近邻）；a = 5 Å；晶体场劈裂 Δ 主算例 2 eV（扫描 0–2 eV）；交换 J = 0.5 eV；SOC λ = 0.02 eV（弱 SOC 代表值）；ISB 跳跃 γ = −0.05 eV → α_OR = √2aγ；Fermi 面 −1.0 eV；SREE broadening Γ = 0.1 eV | 研究方法·Tight-binding 模型 |
+| 三标度竞争 | 常规 AFM（Δ=0）：Rashba 劈裂 ~2λ = 0.04 eV（SOC 决定），α_SR ~ 14 meV·Å；中等 NRSS（E_SOC < E_NRSS ≲ E_ISB）：ORE 每自旋通道独立、劈裂由 E_NRSS 支配显著放大；强 NRSS（E_NRSS ≫ E_ISB）：自旋劈裂最大化（上界 ~E_ISB/2）但面内 Rashba 自旋纹理变弱 | 主要发现与核心结论·三个能量标度竞争 |
+| 材料验证 | GdAlSi（非中心对称 g-wave AM，FLEUR 代码）第一性原理证实；其他候选：BaCuF₄、Ca₃Mn₂O₇、应变 RuO₂ 薄膜、栅压/衬底/非对称界面 ISB 的 AM 薄膜与异质结 | 主要发现与核心结论·材料验证 |
+
+**适用边界**：建立在静态能带图像上（Floquet/光场驱动的版本——作者团队有双色 Floquet RKKY/Floquet AMR/巨垂直 Edelstein 系列前印本——尚未系统研究）；Néel 矢量动力学（时间依赖翻转模拟）未做；n̂ 面内时允许弱铁磁（与铁磁分量的纠缠需澄清）；GdAlSi 为探索性计算（Edelstein 系数绝对值/温度/无序效应未给）；与手性 AM、非共线 AFM 的实验判别方案未提。
+**代表作**：arXiv:2608.20528。强场接口：E_NRSS 达 0.1–1 eV 对应 ~1–10 fs 动力学标度与光场驱动兼容；栅压可调 γ（E_ISB）= 电场可调自旋-电荷转换效率——超快自旋电子学接口；NRSS-增强 Rashba 劈裂产生强非对称强自旋极化 Fermi 面，固体 HHG 的自旋/圆偏通道对其敏感——AM 序光学读出的开放方向。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2606.21281]]
+- [[2608.20528]]
 - [[MnPS3]]
 - [[arpes]]
 - [[交变磁体]]

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa"
 type: "papers"
 created: "2026-09-26T21:33:59Z"
-updated: "2026-09-27T04:58:41Z"
+updated: "2026-09-28T04:59:38Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "强场超快", "量子度规"]
 source_raw: "2026-2604.00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Robust d-wave 交变磁性 in XCr2Y2O (X=K, Rb, Cs; Y=S, Se, Te) 家族：单轴应变诱导净磁矩区分表观/隐藏交变磁性
@@ -99,4 +95,21 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：XCr₂Y₂O（X=K/Rb/Cs，Y=S/Se/Te）系列稳健 d 波交变磁性的第一性原理筛选（VASP PAW/PBE 四磁构型+MAE+应变）
+
+**原理**：VASP PAW/PBE（500 eV）比较 F/A/C/G 四磁构型定基态，自旋分辨能带+实空间 sector 投影判定交变磁/隐藏交变磁对称性；MAE=E_x−E_z 定磁化方向；a 轴单轴应变 a/a₀=0.95–1.05 研究压磁响应——XCr₂Y₂O 系列稳健 d 波交变磁性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW/PBE；500 eV | §方法卡 |
+
+**适用边界**：页面提取限方法卡开头（能带/MAE 数值在后续）。
+**代表作**：本文（arXiv:2604.00412）
+*方法卡回补 2026-09-28*

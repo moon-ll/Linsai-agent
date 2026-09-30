@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_16676-optical-vortex-probe-of-loop-current-chirality-in-moiré-mate"
 type: "papers"
 created: "2026-08-29T07:23:18Z"
-updated: "2026-09-26T05:00:05Z"
+updated: "2026-09-28T04:59:56Z"
 tags: []
-related: ["2606.16676", "general-moire-strong-field-probe-20260726", "强场超快", "阿秒条纹相机"]
+related: ["2606.16676", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "量子度规", "阿秒条纹相机"]
 source_raw: "2026-2606.16676-optical-vortex-probe-of-loop-current-chirality-in-moiré-mate.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:45Z"
 merged_from: ["wiki/papers/2606.16676.md"]
-
-
 ---
 
 • # Optical vortex probe of loop-current chirality in moiré materials
@@ -161,5 +157,26 @@ merged_from: ["wiki/papers/2606.16676.md"]
 - [[2606.16676]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光学涡旋轨道角动量滤波探测莫尔环流手性（BM 模型 + OAM 选择定则 + 3ν/2ν 双通道锁相方案）
+
+**原理**：Bistritzer-MacDonald 连续模型（θ≲2°）中层间隧穿展开为三个 C₃ 关联莫尔波矢通道，响应核按角谐波分解——三通道 C₃ 协变性证明核只含 m=3n 分量；两束 OAM 为 ℓ₁/ℓ₂ 的涡旋光相干叠加，干涉项携带 e^{iΔℓφ} 作为角动量滤波器，角积分把二阶响应投影到 m=−Δℓ 扇区：C₃ 保持时内禀环流手性仅出现在 Δℓ=3 通道（正比于三通道闭合虚部 ⟨Im[M⁽¹⁾M⁽²⁾M⁽³⁾]⟩ = ⟨|I_△|sinΦ_△⟩），应变以 m=±2 微扰激活 Δℓ=±2 通道；对两光束相对相位 δ(t)=νt 锁相，3ν 正交分量提手性、2ν 提应变，振幅比 R(ω)=(χ/ε₂*)(Ã₃/Ã₂) 分离内禀/外禀贡献。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 环路相位 | Φ_△ = arg(t₁₂t₂₃t₃₁)，θ 依赖 Φ_△(θ)=C_Φ(1−cosθ)sinθ（小角 ~θ³）；赝标量（θ→−θ 反号） | 研究方法 / 主要发现 |
+| 选择定则 | C₃ 对称核仅含 m=3n 角谐波；内禀手性锁死 |Δℓ|=3 通道；Δℓ=0、±6 为更高阶/平庸贡献 | 主要发现与核心结论 |
+| 信号量级 | 理想单畴局域电流 ~10–20 µA（R_ph~10–20 mA/W、P_in~1 mW）；有限腰斑衰减 η_bw ~ (L_M/w₀)² ~ 10⁻⁴（L_M~10–15 nm、w₀~1 µm）；畴取向退相干 |D₃| ~ ξ_rot/(√π w₀) ~ 10⁻²–10⁻¹（ξ_rot~10–100 nm）；高斯涨落 σ_α 时 D₃=e^{i3ᾱ}e^{−9σ_α²/2} | 主要发现与核心结论 |
+| 探测方案 | δ(t)=νt 相位调制 + 3ν 正交锁相提手性、2ν 锁相提应变；位移场保持 C₃ 破层反转（Δℓ=3 响应不变、栅压依赖提供手性电子结构信息） | 研究方法 / 主要发现 |
+
+**适用边界**：纯理论提案（无数值验证或实验数据）；BM 模型最可靠 θ≲2°（更大角度高阶莫尔耦合重整 Φ_△ 具体形式）；时间反演保持下手性为谷对比、等谷占据净手性为零；信号量级挑战严峻（10⁻⁴ 腰斑 × 10⁻²–10⁻¹ 畴退相干叠加）；跨扭转角绝对比较不可行（能带重构改光学矩阵元），须同器件固定 θ 调载流子密度/位移场；二阶直流光电流 only（时间分辨/HHG 推广未做）。
+**代表作**：Yokoshi & Kato（大阪都立大学/分子科学研究所），arXiv:2606.16676 (2026)，8 页。可迁移资产：OAM 选择定则 m=−Δℓ 可推广至 C_n 对称莫尔与 HHG 角动量通道设计；3ν/2ν 双通道锁相为应变赝信号排除的标准流程。
+*方法卡回补 2026-09-28*

@@ -1,18 +1,16 @@
 ---
-
 title: "2026-260725212-everything-is-a-spin-the-secret-lives-of-su2"
 type: "papers"
 created: "2026-08-29T13:20:41Z"
-updated: "2026-09-26T05:00:11Z"
+updated: "2026-09-28T18:53:55Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-260725212-everything-is-a-spin-the-secret-lives-of-su2.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "fulltext"
-
 ---
 
 • # Everything is a Spin: The Secret Lives of SU(2)
@@ -128,9 +126,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SU(2) 拓扑统一语言：从自旋到能带缠绕的设计理论（概念综述：Berry 相位/QGT/Chern 数/斯格明子工程）
+
+**原理**：把自旋、赝自旋、能谷、偏振统一为 SU(2) 二分量态的几何：归一化二分量复态位于 S³、扣除整体相位投影到 Bloch 球 S²，SU(2)→SO(3) 双覆盖（2π 旋转变号、4π 复原）；用 Gauss-Bonnet/Foucault 摆/Aharonov-Bohm 建立平行输运 holonomy 直观，推广到绝热哈密顿量 Berry 相位 γ = ∮A·dk = ∫Ω·dS；量子几何张量 Q_ij = g_ij − iΩ_ij/2 同时编码量子度规与 Berry 曲率，决定本征横向电导（σ_xy = (q²/h)ΣC_n）；通过对称性逐步破缺（子晶格势 → Haldane → Kane-Mele → Weyl）展示二分量波函数连续性约束如何被工程化——拓扑不仅是分类更是设计语言（存储/开关/驱动/传感四功能）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 石墨烯系列 | 单层 H₀ = ħv_F(τ_z k_xσ_x + k_yσ_y)，Berry 相位 γ = ∓π；有隙时 C = [sign(m_K) − sign(m_K′)]/2；Bernal 双层 H₀ = (ℏ²/2m)[[0,k₋²],[k₊²,0]]、m ≈ 0.03 m₀、赝自旋绕两圈 Q_K = 1；ABC N 层 E ∝ ±|k|^N、赝自旋绕 N 圈 | 研究方法·低能模型 / 主要发现 |
+| Weyl 半金属 | H = ħv_F σ·k；Berry 曲率 B_k = ±k/(2k³)、每节点 Chern 电荷 ±1；|b| > m 时 Weyl 点位于 v_F p = (0,0,±√(b²−m²))；模型 M(k_z) − B(k²) 中 C(k_z) = 1（|k_z|<k₀）/ 0（外侧）→ Fermi 弧 | 主要发现与核心结论 |
+| 斯格明子工程 | 实空间 Berry 曲率 B_z = −m̂·(∂_x m̂ × ∂_y m̂)/2；N_sk = 1（核心反向）；形状函数 θ(r) = 2tan⁻¹[sinh(R_sk/Δ)/sinh(r/Δ)]；临界 DMI D_c = 4√(A_ex K_eff)/π；平衡半径 R*_sk = |N_sk|Δ/√[1−(|N_sk|D/D_c)²]；CoGd 室温稳定 ~10 nm；~15 nm 膜、~20 nm 斯格明子、DMI ~1 mJ/m² 下寿命估计约 1 年 | 主要发现与核心结论 |
+
+**适用边界**：概念综述（方法密度以几何框架为主，实验参数有限）；平衡态拓扑分类与静态响应为主——强场/光泵浦/阿秒脉冲实时改变或探测 winding number 未系统讨论（HHG 与阿秒光谱映射 Berry 曲率/量子度量的具体模型待建）；单粒子图像（电子-电子关联/激子对 SU(2) 缠绕的修正未及）；高缠绕数斯格明子稳定性与超快操控有争议；室温 ~10 nm 热稳定性需更严格统计评估。
+**代表作**：Ghosh（SU(2) 拓扑设计语言综述）。强场接口：圆偏强场在石墨烯/莫尔中的谷极化谐波本质是赝自旋/能谷缠绕的光学读出——QGT 实部 g_ij 控制局域化/超流权重/光振子强度，与超快光学信号的定量对接是开放方向。
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

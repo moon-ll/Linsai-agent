@@ -1,5 +1,28 @@
 # 变更记录
 
+## v7.2.7 - 2026-09-30 停滞分类修复：proposal 不在 focus queue 时不降级为 queue_tail（健康检查发现）
+
+回归测试发现（2026-09-30 04h 健康检查）：
+- `test_stalled_clock_job_activity.py` 4 项失败 → v7.2.6 `_classify_stall_kind`
+  把"proposal 不在 focus queue + 有 pending"一律降级为 queue_tail_warn，导致本应
+  发 stalled 告警的真停滞被静默。
+- `test_stall_classify.py` 1 项 idle 边界预期差异。
+
+修复（scripts/lifecycle_monitor.py）：
+1. `_classify_stall_kind` 第 5 步：`queue_index<0 || queue_total<=0` → 返回
+   `blocked` 而非 `queue_tail`，附 note "proposal 不在 focus queue 中，上游
+   调度未接管"。这是真停滞信号，不应降级。
+2. idle + `skip_alert=True`（proposal 不在 focus queue + 无 pending = 轮次已
+   收尾）→ stalled 类型异常早返，不告警。
+3. stalled 类型消息文案追加"净工时口径"字样，对齐 v6.10.13 测试期望。
+
+实证：
+- test_stalled_clock_job_activity.py 1/5 → 6/6 通过
+- test_stall_classify.py 7/7 通过（idle 用例在 queue 中注入，保持触发 stalled）
+- 全量 self_test 2057/2067 → 2062/2068（v7.2.6 引入的 4 项回归全部修复）
+- 10 课题真实数据回归：所有课题正确分类为 `blocked`（无回归）
+- 9 项历史持续观察失败维持（token 冗余 4 + v7.2.4 边界 1 + 衍生超时 1 mock）
+
 ## v7.2.6 - 2026-09-29 批量监控改进：区分真停滞 vs 队列末端排队
 
 用户裁决："改进批量监控"（v7.2.5 案例分析的结构性观察落地）

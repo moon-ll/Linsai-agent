@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2312_07081-giant-x-ray-circular-dichroism-in-a-time-reversal-invariant"
 type: "papers"
 created: "2026-08-29T08:39:15Z"
-updated: "2026-09-26T04:58:05Z"
+updated: "2026-09-28T04:58:15Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2023-2312.07081-giant-x-ray-circular-dichroism-in-a-time-reversal-invariant.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Giant X-ray circular dichroism in a time-reversal invariant altermagnet
@@ -73,12 +69,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -109,3 +99,12 @@ digest_level: "fulltext"
 **适用边界**：需中心反演破缺的手性晶格与共线反铁磁序耦合（type-III 交变磁体，磁点群 31′，破缺 PT 但无净磁化）；信号在 T_N 附近最强、室温几乎不可见，且存在非线性光强依赖，不能按简单线性吸收过程处理。
 **代表作**：arXiv:2312.07081 (2023)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

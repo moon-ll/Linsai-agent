@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2503_04943-revealing-quantum-geometry-in-nonlinear-quantum-materials"
 type: "papers"
 created: "2026-09-25T18:59:45Z"
-updated: "2026-09-27T04:58:17Z"
+updated: "2026-09-28T18:53:50Z"
 tags: []
-related: ["Revealing Quantum Geometry in Nonlinear Quantum Materials", "key-transient-quantum-phase-optical-20260726", "交变磁体", "拓扑绝缘体"]
+related: ["2503.04943", "Revealing Quantum Geometry in Nonlinear Quantum Materials", "key-transient-quantum-phase-optical-20260726", "交变磁体", "位移电流", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2503.04943-revealing-quantum-geometry-in-nonlinear-quantum-materials.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:48Z"
 merged_from: ["wiki/papers/2503.04943.md"]
-
-
 ---
 
 • # Revealing Quantum Geometry in Nonlinear Quantum Materials — 深度研究笔记
@@ -184,11 +180,32 @@ merged_from: ["wiki/papers/2503.04943.md"]
 
 > **课题关联**：本综述是课题 `key-transient-quantum-phase-optical-20260726` 的**奠基性参考框架**——它系统建立了"量子几何 ↔ 非线性响应"的完整对应表，是后续讨论 BSV-HHG（亮压缩真空驱动的高次谐波）、Floquet 拓扑态、阿秒电荷迁移等具体前沿问题时的"几何语言基础"。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非线性量子材料中量子几何的统一理论框架（QGT/量子联络 + 费曼图微扰论 + 三轴分类）
+
+**原理**：形式化定义：QGT=tr[P̂(∂P̂)(∂P̂)]（位置二阶矩）、推广一阶量子联络 Q^{a;bc}=tr[P̂(∂P̂)(∂∂P̂)]（虚部关联 ⟨X̂³⟩；分解为辛 Christoffel 符号（对称）与第一类 Christoffel 符号（反对称））；统一费曼图微扰论：速度规范最小耦合展开给电子-光子散射顶点，二阶电导 σ^{ab;c} 表示为 6 个三顶点费曼图（Matsubara 求和+解析延拓），双寿命 τ_inter/τ_intra 使单一框架同时描述共振与非共振区，subgap 响应自然出现为注入/位移电流不完全抵消；三轴分类：(I) 频率（光学/subgap/非线性输运 ωτ≪1）；(II) 寿命标度（注入∝τ、位移∝τ⁰、NLD∝τ²、BCD∝τ、QMD∝τ⁰）；(III) 对称性（置换对称 + T/PT/P 破缺 + C_n/C_nT）。代表平台：WTe₂/MoTe₂、BaMnSb₂/TaIrTe₄、TaAs/CoSi/RhSi、偶数层 CrI₃、转角 vdW、Bi₂Se₃/MnBi₂Te₄（QMD 横纵向贡献与 BPVE 观测）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 寿命标度 | 注入电流 ∝τ¹；位移电流 ∝τ⁰；NLD ∝τ²；BCD ∝τ¹；QMD ∝τ⁰ | §分类轴 |
+
+**适用边界**：综述性统一框架（各体系细节见引用文献）；速度/长度规范差异需动量空间协变导数处理；ω̄→0 极限在有限寿命下不可交换（数学微妙性明示）。
+**代表作**：本文（arXiv:2503.04943）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.04943]]
 - [[Revealing Quantum Geometry in Nonlinear Quantum Materials]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
+- [[位移电流]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

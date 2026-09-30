@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_04284-general-properties-of-the-rabbitt-at-parity-mixing-condition"
 type: "papers"
 created: "2026-08-29T10:59:14Z"
-updated: "2026-09-26T04:59:09Z"
+updated: "2026-09-28T04:59:10Z"
 tags: []
-related: ["2511.04284", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822"]
+related: ["2511.04284", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "量子度规"]
 source_raw: "2025-2511.04284-general-properties-of-the-rabbitt-at-parity-mixing-condition.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:05Z"
 merged_from: ["wiki/papers/2511.04284.md"]
-
-
 ---
 
 # 2-SB RABBITT中宇称混合的一般性质：角度分辨测量的对称性破缺
@@ -180,15 +176,6 @@ merged_from: ["wiki/papers/2511.04284.md"]
 
 注：本篇为 RABBITT 路线（相位分辨、多光子干涉），与课题主线的 streaking/FROGCRAB 路线互补，可作为“宇称混合条件下角分辨测量不可替代”论点的支撑文献 [Nature 578, 386 (2020)] 的理论延伸。全文缓存在 /tmp/arxiv_2511_04284/paper.txt，需要原文细节可随时查取。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.04284]]
-- [[FROG]]
-- [[RABBITT]]
-- [[VMI]]
-- [[general-attosecond-streaking-20260822]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -210,3 +197,14 @@ merged_from: ["wiki/papers/2511.04284.md"]
 **适用边界**：ACE+PT 不能在大量态参与时（近阈电离）替代 TDSE；下跃迁边带（SB16/SB19）高阶多光子修正使 PT 略差；忽略自由电子与残余离子电子关联；三瓣 D₃ₕ PAD 用现有 VMI 探测器难以可靠记录；↺↺/↺↻ 圆二色测量要求两方案 IR 相位精确匹配；忽略 cc 矩阵元关联，近阈区相关函数偏离理想椭圆。
 **代表作**：Nature 578, 386 (2020)（FERMI 2-SB 实验）；Popova/Yudin/Grum-Grzhimailo/Gryzlova（莫斯科国立大学）arXiv:2511.04284v3
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.04284]]
+- [[FROG]]
+- [[RABBITT]]
+- [[VMI]]
+- [[general-attosecond-streaking-20260822]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2020-2011_11079-low-frequency-and-moiré-floquet-engineering-a-review"
 type: "papers"
 created: "2026-08-29T10:12:36Z"
-updated: "2026-09-26T04:57:58Z"
+updated: "2026-09-28T04:58:08Z"
 tags: []
-related: ["arpes", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "光致反常霍尔效应", "强场超快", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2011.11079-low-frequency-and-moiré-floquet-engineering-a-review.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Low-frequency and Moiré Floquet engineering: a review
@@ -151,15 +147,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -180,3 +167,17 @@ digest_level: "fulltext"
 **适用边界**：仅适用于高频区 Ω ≫ h，且为渐近级数存在最优截断；频率降低（中频/低频区）时失效，需改用 Replica、非微扰旋转坐标系或自洽低频方法。
 **代表作**：综述 arXiv:2011.11079 (2020)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[光致反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

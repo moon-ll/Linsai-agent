@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2022-2211_03188-high-harmonic-generation-driven-by-quantum-light"
 type: "papers"
 created: "2026-08-29T03:02:39Z"
-updated: "2026-09-26T04:58:01Z"
+updated: "2026-09-28T04:58:11Z"
 tags: []
-related: ["2211.03188", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "截止定律", "相位匹配", "高次谐波产生"]
+related: ["2211.03188", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "截止定律", "相位匹配", "量子度规", "高次谐波产生"]
 source_raw: "2022-2211.03188-high-harmonic-generation-driven-by-quantum-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41567-023-02127-y"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:52Z"
 merged_from: ["wiki/papers/2211.03188.md"]
-
-
-
 ---
 
 # High Harmonic Generation Driven by Quantum Light
@@ -179,17 +173,6 @@ HHG是强激光与物质相互作用中的极端非线性过程，可产生高�
 
 来源：[arXiv:2211.03188](https://arxiv.org/abs/2211.03188) | [Nature Physics 19, 1689 (2023)](https://link.springer.com/article/10.1038/s41567-023-02127-y)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2211.03188]]
-- [[Corkum]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[三步模型]]
-- [[截止定律]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -209,3 +192,16 @@ HHG是强激光与物质相互作用中的极端非线性过程，可产生高�
 **适用边界**：单原子理论（多原子等价推广有论证但宏观传播/相位匹配未处理）；氢原子数值验证与多电子/固体能带推广有距离——截止延伸项∝I_p，I_p→0 时新机制消失，小带隙固体适用性需另检；BSV 驱动非微扰 HHG 发表时无任何实验（放大弱 BSV 方案为提出）；发射光非经典性质（密度矩阵 Eq. 9）的测量需 XUV homodyne 层析——技术难题未解；谱之外的量子态性质依赖超出光子统计的完整驱动量子态。
 **代表作**：Gorlach & Even Tzur 等（Technion/MIT），Nat. Phys. 19, 1689 (2023), arXiv:2211.03188；Spasibko PRL 2017（BSV 谐波增强实验）；关联课题 general-bsv-driven-hhg-quantum-20260726（奠基理论：BSV 截止公式+Husimi 框架）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2211.03188]]
+- [[Corkum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[三步模型]]
+- [[截止定律]]
+- [[相位匹配]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

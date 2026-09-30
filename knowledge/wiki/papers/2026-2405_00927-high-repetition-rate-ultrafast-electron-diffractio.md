@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2405_00927-high-repetition-rate-ultrafast-electron-diffractio"
 type: "papers"
 created: "2026-08-29T17:38:44Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:59:20Z"
+tags: []
+related: ["啁啾脉冲放大", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2405.00927-high-repetition-rate-ultrafast-electron-diffractio.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # High repetition rate ultrafast electron diffraction with direct electron detection
@@ -109,5 +108,25 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[啁啾脉冲放大]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：30 kHz 高重频超快电子衍射装置（PHAROS 驱动 OPCPA + 95 keV 铜光阴极 + 双螺线管准直）
+
+**原理**：30 kHz PHAROS 驱动自建 OPCPA（~800 nm/~17 µJ/~190 fs→49 fs 压缩），80:20 分束：电子光 3 µJ 三倍频产 267 nm/20 nJ/90 fs UV 聚焦铜光阴极（30 µm FWHM 光斑），泵浦光 12 µJ 聚焦样品（~180 µm，<60 fs，20° 夹角）；95 keV 铜光阴极（>99.99%）+ 阳极 ~11 mm/E_DC<10 MV/m + 双螺线管磁透镜准直（ML1 351 匝 40 mT@12 A / ML2 650 匝 17.5 mT@1.75 A）；样品架 9 个 3 mm 样品；预留 RF 微波腔+主动同步接口（本工作未启用）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| OPCPA | ~800 nm/~17 µJ/~190 fs→49 fs（FTL 47 fs/带宽 19.5 nm）；PHAROS 30 kHz/200 µJ/1025 nm/6 W/260 fs | §光源与电子束产生 |
+| UV/泵浦 | 267 nm/20 nJ/90 fs（FTL 42 fs）；30 µm FWHM；泵浦 12 µJ/~180 µm/<60 fs/20° | §光源与电子束产生 |
+| 螺线管 | ML1：351 匝/42.5–68.5 mm/60 mm/40 mT@12 A；ML2：650 匝/20–37.5 mm/60 mm/17.5 mT@1.75 A | §UED 仪器 |
+
+**适用边界**：RF 微波腔与主动同步未启用（本工作无时间压缩）；30 kHz 重频下空间电荷效应限制最短脉宽；页面提取限装置节（衍射结果在正文）。
+**代表作**：本文（arXiv:2405.00927）
+*方法卡回补 2026-09-28*

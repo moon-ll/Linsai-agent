@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_26281-sign-control-of-photocurrents-by-spin-group-symmetry-breakin"
 type: "papers"
 created: "2026-08-29T08:55:34Z"
-updated: "2026-09-26T04:59:44Z"
+updated: "2026-09-28T04:59:37Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "位移电流", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2603.26281-sign-control-of-photocurrents-by-spin-group-symmetry-breakin.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Sign control of photocurrents by spin-group-symmetry breaking in altermagnetic insulators
@@ -76,5 +72,23 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[位移电流]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋群对称破缺控制光电流符号（CuWP₂S₆ 二维反铁电 d 波交变磁体：FPLO+Keldysh + 剪切应变建模）
+
+**原理**：FPLO 22.02 全势局域轨道（PBE-GGA，6×9×1，U(W-5d)=1 eV，无 SOC），研究 CuWP₂S₆ 单层二维反铁电 d 波交变磁体：投影 Wannier 函数拟合费米面附近 d 带 → 自旋上/下通道独立算二阶光电导率 → 按电荷 j↑+j↓ 与自旋 j↑−j↓ 组合；光电流分解位移电流+注入电流（Berry 联络/位移矢量/带速差）；剪切应变 ε_xy 通过晶格矢量 a₁(ε_xy)=a(1,ε_xy)、a₂(ε_xy)=b(ε_xy,1) 建模——自旋群对称破缺控制光电流符号。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | FPLO 22.02；PBE-GGA；6×9×1 k 网格；U(W-5d)=1 eV；无 SOC | §研究方法 |
+
+**适用边界**：页面提取限方法框架（光电流符号切换结果在正文）；无 SOC 限共线交变磁定义域。
+**代表作**：本文（arXiv:2603.26281）；工具链：FPLO 22.02
+*方法卡回补 2026-09-28*

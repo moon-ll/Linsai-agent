@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_17797-kerr-induced-non-gaussianity-of-ultrafast-bright-squeezed-va"
 type: "papers"
 created: "2026-08-29T05:01:05Z"
-updated: "2026-09-26T04:59:17Z"
+updated: "2026-09-28T04:59:16Z"
 tags: []
-related: ["2512.17797", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生"]
+related: ["2512.17797", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2025-2512.17797-kerr-induced-non-gaussianity-of-ultrafast-bright-squeezed-va.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:12Z"
 merged_from: ["wiki/papers/2512.17797.md"]
-
-
 ---
 
 • # Kerr诱导的超快亮压缩真空非高斯性
@@ -125,5 +121,24 @@ DOI/编号：arXiv:2512.17797v1
 - [[2512.17797]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Kerr 诱导的超快 BSV 非高斯性（单发 f-2f Husimi 采样 + Liouville 剪切 + QuTiP Wigner 负性）
+
+**原理**：实验：两级无种子 OPA 产单模 BSV（1.6 µm/25 fs），与衰减 OPA 泵浦双色 f-2f 干涉（PPLN 产 BSV-SH 与锁定泵浦干涉单光谱条纹）逐发提取 SH 振幅/相位 → |α_ω|=√|α_2ω|、φ_ω=φ_2ω/2 反演 Kerr 后 BSV 振幅/相位——Husimi 函数统计采样；熔石英 1.5 mm 片位置（远焦/中间/焦点）分档调 Kerr 相位强度。理论：大尺度 Husimi 用经典 Liouville 方程（Kerr=相空间剪切）；Wigner 负性用 QuTiP Fock 基（截断 700 态）S_Kerr=exp(−iχta†²a²)；损耗建模为分束器→压缩热态→随机位移压缩相干态混合（r≈r₀/2+(1/4)ln(1/R−1)）；χ=ℏω₀²n₂/(cn₀V_eff)，n₂~10⁻²⁰ m²/W——Kerr 诱导非高斯性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| BSV/介质 | 1.6 µm/25 fs 单模 BSV；熔石英 1.5 mm；n₂~10⁻²⁰ m²/W | §研究方法 |
+| 模拟 | QuTiP Fock 截断 700 态；χ=ℏω₀²n₂/(cn₀V_eff) | §研究方法 |
+
+**适用边界**：Kerr 相空间剪切近似忽略高阶导数项；损耗后压缩热态分解为近似表示；页面提取限方法节（非高斯性度量结果在正文）。
+**代表作**：本文（arXiv:2512.17797）；工具：QuTiP
+*方法卡回补 2026-09-28*

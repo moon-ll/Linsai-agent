@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_17587-multipoles-as-quantitative-order-parameters-for-altermagneti"
 type: "papers"
 created: "2026-08-29T10:10:20Z"
-updated: "2026-09-26T04:59:16Z"
+updated: "2026-09-28T04:59:16Z"
 tags: []
-related: ["2512.17587", "Multipoles as quantitative order parameters for altermagnetic spin splitting", "general-new-idea-20260822", "交变磁体", "强场超快"]
+related: ["2512.17587", "Multipoles as quantitative order parameters for altermagnetic spin splitting", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位", "量子度规"]
 source_raw: "2025-2512.17587-multipoles-as-quantitative-order-parameters-for-altermagneti.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:12Z"
 merged_from: ["wiki/papers/2512.17587.md"]
-
-
 ---
 
 • # Multipoles as quantitative order parameters for altermagnetic spin splitting
@@ -120,4 +116,24 @@ merged_from: ["wiki/papers/2512.17587.md"]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：多极矩作为交变磁性的定量序参量（约束 DFT + AMPLIMODES + 三种 NRSS 度量）
+
+**原理**：约束 DFT（multipyles 程序包）对电荷密度施加局域四极/十六极矩约束纯电子地诱导磁八极/三十二极矩，监测 NRSS 随多极矩幅值变化——多极矩作为交变磁性的定量序参量。两模型：SrCrO₃（√2×√2×1 C 型 AFM，a=3.86 Å/c/a=0.98）；LaVO₃（Pbnm 实验结构，AMPLIMODES 分解 R₅⁻/M₂⁺/X₅⁻ 单畸变假想结构，研究氧八面体旋转模式产生 A/C/G 型波矢电荷多极矩）。三种 NRSS 度量：Δ_max（最大局部劈裂）/Δ_avg,hsp（高对称路径平均）/Δ_avg,BZ（全 BZ 平均）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW/PBE；700 eV；收敛 10⁻⁸ eV；SrCrO₃ 11×11×15；LaVO₃ 12×12×8 | §研究方法 |
+| SrCrO₃ 结构 | √2×√2×1 C-AFM；a=3.86 Å；c/a=0.98 | §SrCrO₃ 模型 |
+
+**适用边界**：约束 DFT 的多极矩约束为纯电子手段（离子位移耦合另经 AMPLIMODES）；页面提取限方法节（NRSS 随多极矩变化曲线在结果）。
+**代表作**：本文（arXiv:2512.17587）；工具链：VASP + multipyles + AMPLIMODES
+*方法卡回补 2026-09-28*

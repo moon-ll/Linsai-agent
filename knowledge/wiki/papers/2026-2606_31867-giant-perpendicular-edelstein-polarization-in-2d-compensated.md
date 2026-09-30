@@ -1,22 +1,16 @@
 ---
-
-
 title: "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化"
 type: "papers"
 created: "2026-08-28T12:50:05Z"
-updated: "2026-09-26T05:00:10Z"
+updated: "2026-09-28T04:59:59Z"
 tags: ["Floquet工程", "交变磁体", "Edelstein效应", "双色调驱动", "自旋电子学", "强场超快光学"]
-related: ["Floquet拓扑态", "MnPS3", "Rashba-Edelstein极化", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体altermagnet", "双色场驱动", "强场超快", "拓扑绝缘体", "自旋群对称性"]
+related: ["Floquet拓扑态", "Floquet边带", "MnPS3", "Rashba-Edelstein极化", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体altermagnet", "双色场驱动", "强场超快", "拓扑绝缘体", "自旋群对称性"]
 source_raw: "2026-2606.31867-giant-perpendicular-edelstein-polarization-in-2d-compensated.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化
@@ -80,6 +74,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Floquet拓扑态]]
+- [[Floquet边带]]
 - [[MnPS3]]
 - [[Rashba-Edelstein极化]]
 - [[general-berry-mnps3-rashba-20260816]]

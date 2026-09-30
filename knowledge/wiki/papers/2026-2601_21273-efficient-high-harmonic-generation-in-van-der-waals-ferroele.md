@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2601_21273-efficient-high-harmonic-generation-in-van-der-waals-ferroele"
 type: "papers"
 created: "2026-08-29T09:53:45Z"
-updated: "2026-09-26T04:59:34Z"
+updated: "2026-09-28T04:59:30Z"
 tags: []
-related: ["2601.21273", "arpes", "general-bsv-driven-hhg-quantum-20260726", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2601.21273", "arpes", "general-bsv-driven-hhg-quantum-20260726", "强关联体系", "相位匹配", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.21273-efficient-high-harmonic-generation-in-van-der-waals-ferroele.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2601.21273"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:16Z"
 merged_from: ["wiki/papers/2601.21273.md"]
-
-
-
 ---
 
 # Efficient high-harmonic generation in van der Waals ferroelectric NbOI2 crystals
@@ -124,16 +118,6 @@ merged_from: ["wiki/papers/2601.21273.md"]
 
 **信息源**：arXiv API 元数据、arXiv HTML 全文（6.2万字符正文逐节精读）、web_search 交叉验证（ADS、ArxivLens、相关工作 Nat. Commun. 2026 与 Abdelwahab Nat. Photonics 2022）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2601.21273]]
-- [[arpes]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -157,3 +141,16 @@ merged_from: ["wiki/papers/2601.21273.md"]
 **适用边界**：平带增强结论基于 SBE+HSE06 定性对应，'电子关联增强'未超越杂化泛函水平（激子/Hubbard 关联需 TDDFT/DMRG）；SBE 唯象 T₂=0.25T 对谱形影响缺严格约束；铁电外场调控（光/应变/畴翻转切换偶次谐波）仅提出未演示；NbOCl₂/NbOBr₂ 家族比较缺失；泵浦-探测时间分辨与 ferron 强场探测未触及。
 **代表作**：Hu/Li/Huang/…/Wang（北京大学 ICQM/南邮/南理工）arXiv:2601.21273v1；Abdelwahab et al. Nat. Photonics 2022（巨 SHG）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2601.21273]]
+- [[arpes]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强关联体系]]
+- [[相位匹配]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

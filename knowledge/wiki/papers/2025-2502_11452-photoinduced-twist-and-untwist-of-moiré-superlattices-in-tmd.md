@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2502_11452-photoinduced-twist-and-untwist-of-moiré-superlattices-in-tmd"
 type: "papers"
 created: "2026-08-29T05:25:53Z"
-updated: "2026-09-26T04:58:36Z"
+updated: "2026-09-28T04:58:40Z"
 tags: []
-related: ["2502.11452", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快"]
+related: ["2502.11452", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2502.11452-photoinduced-twist-and-untwist-of-moiré-superlattices-in-tmd.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:26Z"
 merged_from: ["wiki/papers/2502.11452.md"]
-
-
 ---
 
 • # 光致 TMDC 异质结莫尔超晶格的相干扭曲-反扭曲动力学
@@ -89,6 +85,25 @@ merged_from: ["wiki/papers/2502.11452.md"]
 ### 潜在研究方向（Future Directions）
 局限在于57°与2°两特定扭转角的采样，对中等角度（如30°附近）尚未覆盖；时间分辨率受UED电子束团长度限制，限制了对更快动力学（如亚周期层间滑移）的探测。开放问题包括：该0.6°扭转调制对分数陈绝缘态、关联绝缘态的瞬时物性产生何种可测影响；是否可将此机制拓展到双层/三层莫尔体系的相干调控，并与强场HHG探测飞秒层间耦合动力学形成互补。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TMD 莫尔超晶格光致扭-解扭的超快电子衍射观测（莫尔卫星峰 + 耦合 ODE 动力学 + 电声耦合第一性）
+
+**原理**：金带剥离 2°（R 型）与 57°（近 H 型）WSe₂/MoSe₂ 异质结（电子衍射布拉格峰+SHG 确认）；UED 电子束垂直入射（面内敏感），投影电子光学放大 (2,−1) 峰附近分辨莫尔卫星峰，515 nm 泵浦（1.5–2.5 mJ/cm²）监测莫尔衍射点强度时间演化反推局部扭转角——观测到 1 ps 内增强、数 ps 内抑制（偏离光致加热），局部扭转角峰-谷 0.6° 相干调制对应亚 THz 莫尔声子；动力学模型：晶格-电子分离，耦合线性 ODE（正则模式 MD 计算），电子三参数 ansatz（初始均匀面外压力 P_i 指数弛豫到 P_f，τ~1 ps）× Debye-Waller 衰减包络；ab initio 电声计算得耦合强度 dE_g/dL=1.1 eV/nm、dE_c/dL=0.2 eV/nm；trARPES 互补（K 点电子衰减 0.6 ps，空穴双指数 ~2 ps/≫5 ps）——机制为电荷转移动态增强层间吸引驱动扭曲-解扭曲。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦 | 515 nm；通量 1.5–2.5 mJ/cm² | §泵浦条件 |
+| 电声耦合 | dE_g/dL=1.1 eV/nm；dE_c/dL=0.2 eV/nm | §第一性原理计算 |
+| trARPES 对照 | K 点电子 0.6 ps；空穴双指数快 ~2 ps/慢 >5 ps | §互补表征 |
+
+**适用边界**：UED 面内敏感（面外运动不可见）；三参数电子 ansatz 为简化（能带依赖细节缺失）；零温确定性运动 × Debye-Waller 包络的热合并近似。
+**代表作**：本文（arXiv:2502.11452）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -97,4 +112,5 @@ merged_from: ["wiki/papers/2502.11452.md"]
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

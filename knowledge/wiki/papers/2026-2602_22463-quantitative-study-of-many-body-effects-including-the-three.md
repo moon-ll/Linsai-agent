@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2602_22463-quantitative-study-of-many-body-effects-including-the-three"
 type: "papers"
 created: "2026-09-26T21:24:23Z"
-updated: "2026-09-27T04:58:38Z"
+updated: "2026-09-28T04:59:32Z"
 tags: []
-related: ["2602.22463"]
+related: ["2602.22463", "莫尔超晶格"]
 source_raw: "2026-2602.22463-quantitative-study-of-many-body-effects-including-the-three.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 单层 MoS2 二次谐波产生中三粒子多体效应的定量研究
@@ -118,4 +114,21 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2602.22463]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：包含三粒子效应的多体定量研究（TDCDFT + BSE 动力学 ALRC + 静态标定 BLRC + trion 通道）
+
+**原理**：TDCDFT 光学极限：α₂=ε⁻¹ᵀ(2ω)α⁰₂ε⁻¹(ω)ε⁻¹(ω)+iα₁ᵀ(2ω)B_LRC(ω,ω)α₁(ω)α₁(ω)——第一项封装激子（经 ε⁻¹ 含 ALRC），第二项封装三粒子（trion）效应由二次长程 xc 核 B_LRC 承载（此前文献省略）；线性 LRC 由 BSE-RPA 介电谱差反解 A_LRC=−4π{[ε_BSE−1]⁻¹−[ε_RPA−1]⁻¹}；二次核 B_LRC^xyy∈[−4,0] a.u. 扫描比对 SHG 主峰定最优值（实验标定法）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| B_LRC 扫描 | B_LRC^xyy ∈ [−4, 0] a.u.（实验标定最优值） | §参数表 |
+
+**适用边界**：BLRC 无实用化二阶 BSE（实验标定法为近似）；gxc=B_LRC/q³ 长程极限假设；页面提取限方法框架（SHG 谱结果在正文）。
+**代表作**：本文（arXiv:2602.22463）
+*方法卡回补 2026-09-28*

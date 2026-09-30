@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_19184-floquet-engineered-odd-parity-altermagnetic-higher-order-top"
 type: "papers"
 created: "2026-08-29T05:32:14Z"
-updated: "2026-09-26T04:59:56Z"
+updated: "2026-09-28T04:59:47Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体"]
+related: ["强场超快", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2026-2605.19184-floquet-engineered-odd-parity-altermagnetic-higher-order-top.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Floquet-Engineered Odd-Parity Altermagnetic Higher-Order Topology in a Two-Dimensional Antiferromagnet Cr2CH2
@@ -97,4 +93,27 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：圆偏光 Floquet 对称性手术：二维反铁磁 HOTI Cr₂CH₂ 的奇宇称 f 波交变磁相（DFT+Wannier+O(ω⁻²) Floquet）
+
+**原理**：对 A 型反铁磁 Cr₂CH₂ 单层先做 GGA+U DFT 确认高阶拓扑基态（C₃ 保护角态），Wannier 化后经 Peierls 替换引入圆偏光矢势，在高频非共振区把有效 Floquet 哈密顿量展开至 O(ω⁻²)；用 C₃ 对称性指标 χ⁽³⁾ 与分数角电荷 Q_c⁽³⁾ 诊断角态。CPL 选择性打破 [C2T||E]、保留 [C2||P] 与 [E||C3]，诱导满足 ∆E(k)=−∆E(−k) 的奇宇称 f 波自旋劈裂且角态保留。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP，PBE-GGA + U（Cr-3d，U = 3 eV） | 研究方法 |
+| 平面波参数 | 截断 550 eV；13×13×1 Γ 中心 k 网格；真空层 20 Å | 研究方法 |
+| 收敛标准 | Hellmann–Feynman 力 < 0.01 eV/Å；能量 10⁻⁶ eV | 研究方法 |
+| Wannier 化 | WANNIER90 最大局域化 Wannier 函数 | 研究方法 |
+| 驱动场 | A(t)=A(sin ωt, cos ωt, 0)，ℏω = 9 eV（大于带宽避免 Floquet 带交叉），展开至 O(ω⁻²) | 研究方法 |
+| 拓扑区间 | eA/ℏ ∈ [0, 0.55] Å⁻¹ 保持 HOTI；≈0.55 Å⁻¹ 隙闭合进入半金属；代表算例 0.2 Å⁻¹ | 主要发现与核心结论 |
+| 基态基准 | AFM 比 FM 低约 0.76 eV；体能隙约 0.655 eV；χ⁽³⁾=(−2,1)，Q_c⁽³⁾=4e/3 | 主要发现与核心结论 |
+
+**适用边界**：高频非共振有效 Floquet：未含脉冲包络、退相干、电子-声子/电子-电子散射对角态寿命的影响；ℏω=9 eV 大于带宽为前提，共振区 Floquet 带交叉路径不适用；驱动后角态保护完全依赖 C₃（应变/衬底/缺陷会抹平）；未计算输运、Kerr、HHG 等可观测量；Cr₂CH₂ 合成与单层剥离可行性未验证；0.55 Å⁻¹ 对应光强阈值与热效应未讨论。
+**代表作**：本页题录（arXiv 2605.19184，Cr₂CH₂ Floquet 奇宇称交变磁高阶拓扑）；Floquet 能带实验上游：石墨烯反常霍尔、黑磷/Bi₂Se₃ Floquet-Bloch 带。
+*方法卡回补 2026-09-28*

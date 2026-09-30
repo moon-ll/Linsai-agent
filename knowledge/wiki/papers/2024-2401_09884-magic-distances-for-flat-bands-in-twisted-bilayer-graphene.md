@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2401_09884-magic-distances-for-flat-bands-in-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-27T00:25:14Z"
-updated: "2026-09-27T04:58:02Z"
+updated: "2026-09-28T04:58:16Z"
 tags: []
-related: ["2024-2401_09884-magic-distances-in-twisted-bilayer-graphene", "2401.09884", "强场超快"]
+related: ["2024-2401_09884-magic-distances-in-twisted-bilayer-graphene", "2401.09884", "强场超快", "量子度规"]
 source_raw: "2024-2401.09884-magic-distances-for-flat-bands-in-twisted-bilayer-graphene.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2024-2401_09884-magic-distances-in-twisted-bilayer-graphene.md"]
-
-
 ---
 
 • # Magic distances for flat bands in twisted bilayer graphene（Palamara, Pisarra & Sindona, 2024, arXiv:2401.09884v2）
@@ -162,10 +158,28 @@ merged_from: ["wiki/papers/2024-2401_09884-magic-distances-in-twisted-bilayer-gr
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TBG 魔角-魔距等效类框架（homothetic 能谱 + 指数衰减层间耦合）
+
+**原理**：BM 哈密顿量本征态只由无量纲 γ=ω/ℏk_θv_f 决定 → 定义等效关系 H₁~γH₂，同类成员能谱互为相似变换（标度因子 s=sin(θ₁/2)/sin(θ₂/2)）；设层间耦合随间距指数衰减 ω(d)=ω₀e^(−β(d−d₀))，得魔角等效类中 θ 与魔距 d 一一对应 d_ma(θ)=d₀−(1/β)ln[sin(θ/2)/sin(θ₀/2)]——平带既可由魔角实现也可由魔距实现；验证用 TB（TBPLas 包，Slater–Koster）+ DFT 两套协议。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| TB 参数 | a_c=1.42 Å；d₀=3.349 Å；t₀=2.8 eV；t₁=0.44 eV；δ=2.218 Å⁻¹；η=0.58 Å⁻¹；l_c=0.265 Å；r_c=5.0 Å；跳跃截断 ≲7.5 Å | §4.1 |
+
+**适用边界**：层间耦合指数衰减形式为假设（β 由拟合/第一性确定）；等效类严格性依赖 BM 单带近似（远波矢/高压响应超出）；晶格弛豫未纳入等效映射。
+**代表作**：本文（arXiv:2401.09884）；工具链：TBPLas（Slater–Koster）+ DFT
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2024-2401_09884-magic-distances-in-twisted-bilayer-graphene]]
 - [[2401.09884]]
 - [[强场超快]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

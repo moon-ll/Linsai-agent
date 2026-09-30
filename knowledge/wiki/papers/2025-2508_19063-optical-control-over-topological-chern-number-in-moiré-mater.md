@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_19063-optical-control-over-topological-chern-number-in-moiré-mater"
 type: "papers"
 created: "2026-09-26T11:26:46Z"
-updated: "2026-09-27T04:58:25Z"
+updated: "2026-09-28T04:59:01Z"
 tags: []
-related: ["pump-probe", "强场超快", "拓扑绝缘体"]
+related: ["pump-probe", "强场超快", "拓扑绝缘体", "拓扑边缘态"]
 source_raw: "2025-2508.19063-optical-control-over-topological-chern-number-in-moiré-mater.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 光学操控莫尔材料中的拓扑陈数
@@ -75,10 +71,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：莫尔材料拓扑 Chern 数的光学控制（吸引极化子自旋传感 + 全光 Chern 结写入，t-MoTe₂）
+
+**原理**：两个电荷可控 t-MoTe₂ 器件（3.5°/4.1°，hBN 封装透明石墨烯双栅）；探测原理：吸引极化子（AP）共振作自旋传感器——AP 谱重 f_AP±∝相反谷空穴密度 n_∓，圆偏振度 ρ_AP=(f⁻−f⁺)/(f⁻+f⁺) 精确等于空穴自旋-谷极化 ⟨S_z⟩（较 PL trion 无中间弛豫、读数更精确）；全光取向协议：AP 共振 ±5 meV 窗口圆偏泵浦数秒 → ≤2 nW 线偏弱探测读出；磁滞回线在 ICI（ν=−1）与 FCI（ν=−2/3）检验光学开关；空间分辨写入：σ⁻ 泵浦 ~70 nW 聚焦中心数秒 → 弱探测一维扫描 AP 偏振度分布，验证局域 Chern 结形成（C=−1 态写入）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 测量条件 | 电子温度 0.1–0.2 K；B≈50 mT 初始化；探测 <10 nW；反射对比 d(ΔR/R₀)/dE | §测量条件 |
+| 写入 | σ⁻ 泵浦 ~70 nW 聚焦数秒（器件 B 空间分辨实验） | §空间分辨写入 |
+
+**适用边界**：光学写入态的寿命/稳定性数值在结果节；AP 传感依赖空穴-激子耦合强度标定；页面提取限方法节。
+**代表作**：本文（arXiv:2508.19063）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[pump-probe]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[拓扑边缘态]]
 <!-- /linsai-wikilinks -->

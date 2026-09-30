@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2407_20440-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave"
 type: "papers"
 created: "2026-09-26T12:30:33Z"
-updated: "2026-09-27T04:58:07Z"
+updated: "2026-09-28T04:58:25Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["2407.20440", "arpes", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2407.20440-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Giant Strain-Induced Spin Splitting Effect in MnTe, a g-Wave Altermagnetic Semiconductor
@@ -76,9 +72,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MnTe 应变致巨自旋劈裂的对称性推导 k·p 理论（黑白空间群 + Löwdin 降阶 + VASP 拟合）
+
+**原理**：对称性链：非磁 P6₃/mmc 联合时间反演构造二阶波矢直接乘积张量并空间群对称化 → Shubnikov 黑白反对称空间群处理磁有序 → 换自旋量子化轴 z′∥Néel 矢的自旋-相位锁定基（ξ=2νσ）→ 对 ξ=−1/2 四重态 Löwdin 降阶得 A 点 VBM 四带 k·p 哈密顿量；VASP（PBE+U，U=4.8 eV、J=0.8 eV）拟合 0.1 Å⁻¹ 球内 803 个 k 点的四个最高价带本征值（坐标下降法 + 高斯权重 σ_E=0.15 eV 强调近 VBM）；体积守恒双轴剪切应变 ε_xx=−ε_yy=ε/2 在 k·p 层面由单一线性项 ∆_s τ_z 描述（∆_s=2.13ε eV，压致晶场劈裂定出）；Boltzmann/弛豫时间近似算电荷/自旋电导，压电-自旋-伽尔文张量 P_ijkl 对全部自旋 Laue 群分类。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 拟合参数 | a∥=17.96 eV·Å²，a_z=3.346 eV·Å²，t_∆=10.75 eV·Å²，t_z=−7.967 eV·Å²，λ₁=0.445、λ₂=−0.031、λ₃=0.424、λ₄=−0.236 eV·Å，∆₀=1.28 meV | §拟合参数 |
+| DFT 拟合 | VASP PBE+U（U=4.8 eV，J=0.8 eV）；803 个 k 点；σ_E=0.15 eV | §第一性原理拟合 |
+| 应变项 | ∆_s=2.13ε eV（ε=0.01 时 ∆_s=21.3 meV）；体积守恒剪切 ε_xx=−ε_yy=ε/2 | §应变的处理 |
+| 输运设置 | 费米温度 T=150 K；空穴浓度 10⁻³/单胞（10¹⁹ cm⁻³）；各态统一 τ | §输运计算 |
+
+**适用边界**：四带 k·p 限 A 点 VBM 附近（远带olor区外推失效）；应变单一线性项描述限小应变（ε~0.01）；弛豫时间近似（τ 数值不进入标度比）。
+**代表作**：本文（arXiv:2407.20440）；对称性工具：压电-自旋-伽尔文张量 P_yzxx=b（MnTe 对应元）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2407.20440]]
 - [[arpes]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

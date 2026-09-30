@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2602_11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a"
 type: "papers"
 created: "2026-09-25T18:17:24Z"
-updated: "2026-09-27T04:58:37Z"
+updated: "2026-09-29T10:58:19Z"
 tags: []
-related: ["2511.02447", "Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["2511.02447", "2602.11645", "Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
 source_raw: "2026-2602.11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:54Z"
 merged_from: ["wiki/papers/2602.11645.md"]
-
-
 ---
 
 • # 外延生长与反常霍尔效应：高质量交变磁 α-MnTe 薄膜（MBE/InP(111)）
@@ -139,10 +135,29 @@ merged_from: ["wiki/papers/2602.11645.md"]
 
 笔记基于论文全文（PDF 直接提取）：/tmp/paper_2602.11645_full.txt
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：高质量 α-MnTe 外延生长的相图工程与 AHE 表征（MBE Te/Mn 束流比×温度双扫描 + 多表征链 + PPMS 输运）
+
+**原理**：MBE 在 InP(111) 上生长 30 nm α-MnTe（基础 4×10⁻¹⁰ Torr；InP 500 °C 退火 1 h；Mn 固定 750 °C，Te 温度调节束流比 4.865–14.635，生长温度 250–500 °C 扫描；RHEED 原位监控）：高分辨 XRD ω-2θ 构建生长相图（α(0002)/γ(111) 强度比）+ RSM 应变 + Raman + XPS + 截面 STEM/EDS + DFT（含/不含 SOC 能带，自旋空间群 m′m′m+非点式 C6 螺旋对称分析 AHE 伪矢量容许方向）+ PPMS 输运（2–300 K/14 T，六探针，Keithley 6221+SR830，变温 Rxx 与 RAHE，磁滞 150 K）——高质量 α-MnTe 外延生长+AHE 表征。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MBE 参数 | 本底 4×10⁻¹⁰ Torr；InP(111) 500 °C 退火 1 h；Mn 源 750 °C；Te/Mn=4.865–14.635；T 250–500 °C；厚 ~30 nm | §生长 |
+| 输运 | PPMS DynaCool；2–300 K；14 T；六探针；Keithley 6221+SR830 | §输运 |
+
+**适用边界**：页面提取限方法节（AHE 数值/T_N 在结果）；生长相图限特定 MBE 系统；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2602.11645）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2511.02447]]
+- [[2602.11645]]
 - [[Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]

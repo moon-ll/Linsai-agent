@@ -70,3 +70,13 @@ digest_level: "abstract"
 - [[强场超快]]
 - [[瞬态吸收光谱]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒瞬态吸收的预测式神经网络去噪（接近散粒噪声极限灵敏度）
+
+**原理**：预测式神经网络去噪（predictive neural network denoising）提升阿秒瞬态吸收光谱灵敏度，宣称达到接近散粒噪声极限（near shot-noise-limited sensitivity），使弱信号动力学可分辨。
+
+**适用边界**：页面仅含标题与一句话摘要（72 行），网络架构、训练数据、对比基线、弱特征保真性均未给出——除已列要点外任何细节不应视为论文内容。
+**代表作**：Hollm et al., Optics Express，DOI 10.1364/OE.581998 (2024)
+*方法卡回补 2026-09-28*

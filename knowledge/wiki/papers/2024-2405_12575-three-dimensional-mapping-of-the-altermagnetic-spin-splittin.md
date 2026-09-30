@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2405_12575-three-dimensional-mapping-of-the-altermagnetic-spin-splittin"
 type: "papers"
 created: "2026-09-25T21:31:34Z"
-updated: "2026-09-26T04:58:12Z"
+updated: "2026-09-28T04:58:21Z"
 tags: []
-related: ["arpes", "交变磁体"]
+related: ["2405.12575", "arpes", "交变磁体", "莫尔超晶格"]
 source_raw: "2024-2405.12575-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # CrSb 交变磁自旋劈裂的三维动量空间成像
@@ -77,9 +73,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb 交变磁自旋劈裂的三维动量空间测绘（多束线自旋积分/分辨 ARPES + 八能带自旋群 TB）
+
+**原理**：Sb 助熔剂法 (001) CrSb 单晶（a=b=4.12 Å、c=5.44 Å，300 K–1.8 K 全金属行为）；中子散射确认磁空间群 P6₃'/m'm'c（Cr 磁矩沿 [001]，层内平行层间反平行，自旋群 [C2s‖Mz]/[C2s‖C̃6z] 连接两子晶格）；自旋积分 ARPES（MAX IV BLOCH + 上海光源 BL03U，20 K，hν 68–105 eV 扫 k_z，内势 V₀~17 eV）测劈裂带色散；自旋分辨 ARPES（Elettra APE-LE，VESPA 双 VLEED 同时测三分量，~15 K，Sherman 函数 0.3）定劈裂对称性；理论：VASP PBE（U=0 最合实验）对比 AM+SOC/NM+SOC/AM 无 SOC 三情形分离交变磁与 SOC 贡献；Cr 的 Eg 表示八能带自旋群对称 TB（保留至 3NN），Wannier 分解直接跃迁（DH）与 Sb 中介跃迁（AH）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品生长 | Cr:Sb=2:3 摩尔比；1150 °C 保温 20 h 缓冷至 700 °C 离心；晶体 1×1 mm² | §样品 |
+| 自旋积分 ARPES | BLOCH 光斑 ~15×15 µm² / BL03U ~50×50 µm²；分辨 ~20 meV；~20 K；真空 <5×10⁻¹¹ mbar；hν 68–105 eV | §ARPES |
+| 自旋分辨 ARPES | APE-LE VESPA（双 VLEED 三分量）；能量/角分辨 ~100 meV/~1.5°；~15 K；Sherman 0.3（Au(111) Rashba 标定） | §自旋分辨 |
+| DFT/TB | VASP PBE U=0；截断 345 eV；11×1×9 Γ 中心 k 点；收敛 1 meV/atom；八能带 3NN TB | §第一性/TB |
+
+**适用边界**：自旋分辨分辨力（~100 meV）限制小劈裂区定量；U=0 选择由能带比对经验确定；TB 的 Sb 中介跃迁分解依赖 Wannier 窗口选择。
+**代表作**：本文（arXiv:2405.12575）；束线：MAX IV BLOCH + SSRF BL03U + Elettra APE-LE
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2405.12575]]
 - [[arpes]]
 - [[交变磁体]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

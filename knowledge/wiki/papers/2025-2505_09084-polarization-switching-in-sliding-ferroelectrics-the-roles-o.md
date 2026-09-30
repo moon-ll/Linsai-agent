@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2505_09084-polarization-switching-in-sliding-ferroelectrics-the-roles-o"
 type: "papers"
 created: "2026-08-29T11:47:35Z"
-updated: "2026-09-26T04:58:44Z"
+updated: "2026-09-28T04:58:48Z"
 tags: []
-related: ["2505.09084", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2505.09084", "MnPS3", "general-berry-mnps3-rashba-20260816", "密度泛函微扰理论", "强关联体系", "强场超快", "莫尔超晶格", "贝里相位", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.09084-polarization-switching-in-sliding-ferroelectrics-the-roles-o.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:37Z"
 merged_from: ["wiki/papers/2505.09084.md"]
-
-
 ---
 
 • # 滑移铁电中的极化翻转：涨落与畴壁的作用
@@ -151,13 +147,39 @@ merged_from: ["wiki/papers/2505.09084.md"]
 
 **笔记说明**：本笔记为 h-BN 滑动铁电体切换动力学的微观机制梳理，与本课题（Berry 曲率/MnPS₃/Rashba 强场探测）方向的核心交叉点在于：(1) 滑动铁电体可作为电场可调的量子几何材料平台；(2) 其切换动力学中的非传统 Z* 机制为强场驱动拓扑相变研究提供新维度；(3) h-BN/MnPS₃ 等 vdW 异质结有望成为多场调控的实验候选体系。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：滑移铁电极化翻转路径与矫顽场的第一性原理分析（DFT/DFPT + AIMD + Born 有效电荷力分解）
+
+**原理**：对 h-BN 双层比较两条翻转路径（Path I: AB→AA→BA 与 Path II: AB→SP→BA），选低能垒 Path II；由电场力 f^E=Σ_j E_j Z* 与内禀阻力 f^r=−∂H/∂u 的力分解推导临界电场 E^r_z(P)，矫顽场 E_c 取翻转过程最大值；引入初始滑移 s、垂直皱褶（h₁,h₂）与层间距 d 作为结构调控参数；AIMD（10–350 K，Ez=0.2 V/Å）研究热涨落与场致翻转动力学；构建 +P/−P/畴壁超胞计算局域极化与 Born 有效电荷分布，揭示非对角 Z*_xz 介导的雪崩式切换机制，并推广到 3R-MoS₂ 双层与 WS₂/MoS₂ 异质结验证普适性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 路径 | Path II（AB→SP→BA）能垒低于 Path I（AB→AA→BA） | §路径 |
+| AIMD | 10–350 K；外场 Ez=0.2 V/Å 场致翻转动力学 | §AIMD |
+| 力分解 | f^E_{κ,i}=Σ_j E_j Z*_{κ,ij} vs f^r_{κ,i}=−∂H/∂u_{κ,i}；E_c 为 E^r_z(P) 沿路径最大值 | §临界场 |
+| 调控参数 | 初始滑移 s、层厚 h₁/h₂（平均 h̄）、层间距 d | §调控 |
+| 推广验证 | 3R-MoS₂ 双层与 WS₂/MoS₂ 异质结（补充材料 Figs. S3-S6）；基准对比 BaTiO₃（Ghosez 1998） | §推广 |
+
+**适用边界**：详细数值参数（截断能、k 网格、赝势）在补充材料，主文未给；AIMD 时间尺度限制下翻转速率统计有限；非对角 Z*_xz 机制依赖 C₃ 对称体系，对称性破缺更弱的体系外推未验证；畴壁模型固定两端畴区，真实畴壁迁移动力学未模拟。
+**代表作**：本文（arXiv:2505.09084）；基准：Ghosez et al. (1998) BaTiO₃ Born 有效电荷
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2505.09084]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[密度泛函微扰理论]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

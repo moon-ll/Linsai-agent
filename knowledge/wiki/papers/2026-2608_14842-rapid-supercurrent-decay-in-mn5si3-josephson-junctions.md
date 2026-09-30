@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_14842-rapid-supercurrent-decay-in-mn5si3-josephson-junctions"
 type: "papers"
 created: "2026-08-29T12:23:12Z"
-updated: "2026-09-26T05:00:29Z"
+updated: "2026-09-28T05:00:14Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "莫尔超晶格"]
 source_raw: "2026-2608.14842-rapid-supercurrent-decay-in-mn5si3-josephson-junctions.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Rapid supercurrent decay in Mn5Si3 Josephson junctions
@@ -92,4 +88,22 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Mn₅Si₃ 约瑟夫森结的快速超流衰减测量（CPP 结 + RSJ 拟合 + Airy 图样 + 指数衰减长度提取）
+
+**原理**：sputter 制备 Pt/Mn₅Si₃/Pt 共平面约瑟夫森结，4.2 K 低噪声电位计比较器 + PPMS 测 I-V（过阻尼 RSJ 模型拟合提取 Ic 与 RN）、磁场依赖用圆形结 Airy 函数拟合（λL = 100 nm）；XRR/XRD 结构表征。核心结果：1–3.5 nm 厚度范围内 IcRN 随 Mn₅Si₃ 厚度单指数衰减跨四个数量级，ξ_Mn₅Si₃ = 0.31±0.03 nm、IcRN(0) = 200±70 µV——比 Ni41Mn59（1.03 nm）、γ-Fe50Mn50（1.2 nm）、Cr（2.1–3.4 nm）短 3–11 倍；未观测到 0–π 转变（归因：势垒缺强晶体有序、磁相不确定、衰减长度过短使可测窗口极窄）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构表征 | 参考膜 Pt(4)/Mn₅Si₃(40)/Pt(6) nm：XRR 拟合 Pt 盖帽 2.90 nm（粗糙度 0.22 nm）、Mn₅Si₃ 39.27 nm（0.48 nm）、Pt 缓冲 5.30 nm（0.33 nm）；XRD 2θ = 39.6° 峰主要为 Pt(111) 织构 | 研究方法·结构表征 |
+| 输运结果 | IcRN = IcRN(0)exp(−d/ξ)：ξ = 0.31±0.03 nm、IcRN(0) = 200±70 µV；磁干涉图样偏移场 |µ₀H_shift| ≈ 0.7 mT（厚度无关——俘获磁通而非势垒面内磁化，势垒无显著净磁化）；AR_N 线性拟合 ρ_Mn₅Si₃ = 320±10 µΩ·cm、界面贡献上限 ≲0.5 fΩ·m²；1 nm 样品 IcRN(T) = IcRN(0)[1−(T/Tc)ⁿ]：IcRN(0K) = 15.0±0.7 µV、Tc = 8.8±0.2 K、n = 1.30±0.14（无 0–π 非单调特征）；0.5 nm 样品偏离指数趋势（大约瑟夫森穿透深度 λJ ≈ 0.5 µm 与结尺寸相当、自场屏蔽） | 研究方法·电输运 / 主要发现与核心结论 |
+
+**适用边界**：未解析 0–π 转变（三因：缺单晶单畴势垒、磁相不确定、可测厚度窗口极窄 1–3.5 nm 且要求亚纳米控制）；超薄势垒磁结构未直接测量（需 XMCD/中子反射/洛伦兹电镜子器件内表征）；外延单晶势垒（固定晶轴-输运方向取向）是检验理论预言 0–π 振荡的关键下一步；自旋三重态通道（侧向结长程电流）未探索。
+**代表作**：arXiv:2608.14842（Mn₅Si₃ Josephson 结超流衰减）。强场接口：Ic 对势垒磁态高度敏感——'超快激光泵浦 + 直流/射频 Josephson 读出'混合方案可验证交变磁序的超快调控；THz 脉冲驱动 Mn₅Si₃ 自旋序非平衡相变时 Ic 变化可作时间分辨读出。
+*方法卡回补 2026-09-28*

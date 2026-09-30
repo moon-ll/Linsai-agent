@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr"
 type: "papers"
 created: "2026-08-29T05:42:55Z"
-updated: "2026-09-26T04:58:57Z"
+updated: "2026-09-28T04:58:59Z"
 tags: []
-related: ["2508.12563", "Berry曲率", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.12563", "Berry曲率", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:52Z"
 merged_from: ["wiki/papers/2508.12563.md"]
-
-
 ---
 
 # 增强固体高次谐波产生截止能的键长视角
@@ -162,18 +158,6 @@ HHG是阿秒科学的基石，可产生孤立阿秒脉冲（IAP）用于探测�
 
 **与课题的关联提示**：本文属固体 HHG 参数工程方向，与 BSV 量子光驱动 HHG 课题（general-bsv-driven-hhg-quantum-20260726）中“固体 HHG 强度窗口/损伤阈值约束”这一约束条件直接相关——键长压缩提供的截止能量提升空间，可扩大 BSV 驱动实验的可用参数窗口，但需注意本文仅考虑经典相干光驱动，量子光驱动下带间复合机制是否保持同样的键长标度是未验证问题。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2508.12563]]
-- [[Berry曲率]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -195,3 +179,18 @@ HHG是阿秒科学的基石，可产生孤立阿秒脉冲（IAP）用于探测�
 **适用边界**：DFT 低估带隙（需强度补偿）；忽略自旋、晶格/杂质散射退相干、载流子寿命、自聚焦与宏观传播效应；仅考虑各向同性应变（剪切/单轴未探索）；经典相干光驱动，量子光驱动下键长标度未验证；谐波强度与截止能的 trade-off 无定量判据。
 **代表作**：Ghimire & Reis 2019（固体 HHG 综述）；Goulielmakis & Brabec 2022（固体 HHG 综述）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2508.12563]]
+- [[Berry曲率]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

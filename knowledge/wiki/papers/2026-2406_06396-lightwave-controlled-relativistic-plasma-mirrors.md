@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2406_06396-lightwave-controlled-relativistic-plasma-mirrors"
 type: "papers"
 created: "2026-08-29T16:25:26Z"
-updated: "2026-09-26T04:59:24Z"
+updated: "2026-09-28T04:59:20Z"
 tags: []
-related: ["Lightwave-controlled relativistic plasma mirrors", "pump-probe", "三步模型", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Lightwave-controlled relativistic plasma mirrors", "pump-probe", "三步模型", "强场超快", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2406.06396-lightwave-controlled-relativistic-plasma-mirrors.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Lightwave-controlled relativistic plasma mirrors
@@ -213,6 +209,23 @@ CEP 依赖性可通过三步过程理解：
 - [[pump-probe]]
 - [[三步模型]]
 - [[强场超快]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光波控制相对论等离子体镜（Salle Noire sub-4 fs CEP 稳定驱动）
+
+**原理**：LOA Salle Noire 平台（sub-4 fs/<1.5 光周/780 nm/多 mJ/对比度 >10¹⁰@15 ps/CEP≈380 mrad rms/1 kHz）驱动相对论等离子体镜——光波场控制相对论性等离子体镜面的运动（亚光学周期反射相位调制）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光 | sub-4 fs（<1.5 cyc）@780 nm；多 mJ；对比度 >10¹⁰@15 ps；CEP≈380 mrad rms；1 kHz | §激光系统 |
+
+**适用边界**：页面提取限激光系统节（等离子体镜结果在后续）；页面提取不完整处不虚构。
+**代表作**：本文（arXiv:2406.06396）；装置：LOA Salle Noire
+*方法卡回补 2026-09-28*

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2503_21549-amplifying-solid-state-high-harmonic-generations-with-moment"
 type: "papers"
 created: "2026-08-29T04:08:00Z"
-updated: "2026-09-26T04:58:39Z"
+updated: "2026-09-28T04:58:44Z"
 tags: []
-related: ["2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w", "2503.21549", "general-bsv-driven-hhg-quantum-20260726", "general-new-idea-20260822", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w", "2503.21549", "general-bsv-driven-hhg-quantum-20260726", "general-new-idea-20260822", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "自由电子激光", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.21549-amplifying-solid-state-high-harmonic-generations-with-moment.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:31Z"
 merged_from: ["wiki/papers/2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w.md", "wiki/papers/2503.21549.md"]
-
-
 ---
 
 # 利用动量k-gap能带工程放大固体高次谐波产生
@@ -239,6 +235,23 @@ k-gap的概念源自时变光子学的最新进展。k-gap类似于能量间隙�
 
 **备注**：该文与课题 general-bsv-driven-hhg-quantum-20260726 存在交叉点——其四极辐射分析方法直接引用了 Even Tzur & Cohen 的 BSV 驱动带电粒子运动工作（文献 [36]）；且“国内固体 HHG 团队”背景相关（通讯作者潘一鸣属上海科技大学，全文理论工作在中以合作框架下完成）。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：动量隙放大固体 HHG 的增益-损失双原子晶格设计（类四能级粒子数反转 + TBA 非厄米带）
+
+**原理**：设计一维双原子晶格（G-site 增益/L-site 损失，类比原子四能级系统）：G-site 引入虚拟 N₋ 能级被 UV 泵浦后快速弛豫积累、L-site 电子被泵到短寿命 N₋′ 后弛豫回 N₀，总粒子数守恒 dN_Σ/dt=0；紧束缚近似下单胞 H=[−iγ, κ; κ*, iγ]、动量空间 H(k)=[−iγ, 2κcos ka; 2κ*cos ka, iγ]，能带 E_±=±√(4κ²cos²ka−γ²)——非厄米增益/损失剖面上粒子数反转放大固体 HHG（momentum-gap 放大）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 单胞哈密顿量 | H_unit=[−iγ, κ; κ*, iγ]（G/L 基） | §理论方法 |
+
+**适用边界**：页面提取限模型设定（增益率 γ/耦合 κ 数值与模拟谱在结果节）；UV 泵浦通道为虚拟设计（真实材料实现待定）；粒子数守恒约束下增益饱和未建模。
+**代表作**：本文（arXiv:2503.21549）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -251,6 +264,9 @@ k-gap的概念源自时变光子学的最新进展。k-gap类似于能量间隙�
 - [[固体高次谐波产生]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

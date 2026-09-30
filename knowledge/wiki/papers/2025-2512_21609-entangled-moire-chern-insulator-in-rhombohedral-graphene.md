@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_21609-entangled-moire-chern-insulator-in-rhombohedral-graphene"
 type: "papers"
 created: "2026-08-29T04:45:50Z"
-updated: "2026-09-26T04:59:17Z"
+updated: "2026-09-28T04:59:17Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["强场超快", "电荷密度波", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2512.21609-entangled-moire-chern-insulator-in-rhombohedral-graphene.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Entangled Moiré Chern Insulator in Rhombohedral Graphene
@@ -76,5 +72,24 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：菱方石墨烯纠缠莫尔 Chern 绝缘体的输运+自洽 HF 理论（R8G/hBN 0.26° 双栅 + 16×16 连续模型）
+
+**原理**：实验：R8G/hBN 双栅霍尔条（扭转角 ~0.26°、莫尔周期 ~14.2 nm；Cr/Au 边接触；10 mK 稀释制冷，SR860 lock-in 0.1–10 nA/7.777 Hz），对称化/反对称化处理 Rxx/Rxy 混叠，Brown-Zak 振荡与莫尔填充关系校验扭角。理论：R8G/hBN 连续模型 16×16 矩阵（{vF,v₂,v₃}={542.1,34,34} meV·nm、{t₀,t₁,V₀}={355.16,−7,16.65} meV、ε=0.01673、ψ₀=16.65°），dual-gate 屏蔽库仑 V(q)（d_eff=10 nm、εr=5，电荷中性减除），投影每谷-自旋味最低 8 导+8 价带（12×12 k 网格，截断 6|q₁|/4.5|q₁|），自洽 HF 收敛 <0.2 µeV/胞、16 种初序参量定基态——纠缠莫尔 Chern 绝缘体。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 器件 | 扭转角 ~0.26°；莫尔 ~14.2 nm；Cr/Au 5/70 nm；10 mK；7.777 Hz lock-in 0.1–10 nA | §研究方法（实验） |
+| 理论参数 | 16×16 模型；{vF,v₂,v₃}={542.1,34,34} meV·nm；ψ₀=16.65°；d_eff=10 nm、εr=5；12×12 k；HF 收敛 <0.2 µeV | §研究方法（理论） |
+
+**适用边界**：投影 8+8 带截断（更高带略去）；Hilbert/动量截断 6|q₁|/4.5|q₁|；页面提取限方法节（相图在结果）。
+**代表作**：本文（arXiv:2512.21609）
+*方法卡回补 2026-09-28*

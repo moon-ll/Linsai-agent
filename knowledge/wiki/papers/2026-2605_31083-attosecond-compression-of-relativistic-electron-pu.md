@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_31083-attosecond-compression-of-relativistic-electron-pu"
 type: "papers"
 created: "2026-08-29T18:02:21Z"
-updated: "2026-09-26T05:00:00Z"
+updated: "2026-09-28T04:59:51Z"
 tags: []
-related: ["Attosecond Compression of Relativistic Electron Pulses via Continuous Harmonic Undulator Resonance", "pump-probe", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Attosecond Compression of Relativistic Electron Pulses via Continuous Harmonic Undulator Resonance", "pump-probe", "波荡器", "电荷密度波", "自由电子激光", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.31083-attosecond-compression-of-relativistic-electron-pu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:42Z"
 merged_from: ["wiki/papers/2605.31083.md"]
-
-
 ---
 
 • # 连续谐波波荡器共振实现相对论电子脉冲的阿秒压缩
@@ -132,6 +128,31 @@ Gap: attosecond MeV-UED requires simultaneously sub-femtosecond electron pulses 
 
 - [[Attosecond Compression of Relativistic Electron Pulses via Continuous Harmonic Undulator Resonance]]
 - [[pump-probe]]
+- [[波荡器]]
+- [[电荷密度波]]
+- [[自由电子激光]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：连续谐波波荡器共振 + 中红外弹道压缩的阿秒相对论电子脉冲（全光同源锁定）
+
+**原理**：把波荡器激光-电子相互作用的谐波数从离散整数 h 推广为连续变量 h = λ_r/λ_s，相位对称性破缺产生此前被忽略的正交耦合分量 I_S（仅非整数 h 非零；整数极限退化为经典 Bessel 因子）；在非整数失谐工作点（同时处于 R(h,K) 局部极大，dR/dK=0）获得更强调制深度与对 K 误差的一阶稳健性；MeV 电子束经单周期波荡器获得 keV 级周期性能量调制后，在自由空间漂移段弹道压缩成阿秒脉冲串（σ_t,min ∝ λ_L，故 THz→10.6 µm 中红外迁移使阿秒压缩只需 10⁻³ 相对能散）；调制激光与泵浦激光同源于单个 800 nm Ti:sapphire 主振荡器，泵浦-探针相对抖动共模相消。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 电子束 | 5.48 MeV；归一化发射度 0.01 mm·mrad；本征横向尺寸 215 µm；切片能散 0.01%；初始 130 fs rms / 20 fC | 研究方法·数值模拟 |
+| 调制激光 | 10.6 µm（OPA+DFG 产生）；3 ps FWHM；峰值功率 0.3 GW；束腰 0.8 mm | 研究方法·数值模拟 |
+| 波荡器 | 单周期，λ_u = 23 mm；优化工作点 K = 2.1542、h = 31.37（磁隙 6.066 mm）；相邻整数点 K = 2.1361、h = 31（磁隙 6.111 mm） | 研究方法 / 主要发现 |
+| 调制深度增益 | 连续谐波 9.0 keV vs 整数谐波 4.9 keV（+83.7%，与一维理论 85.3% 及 ~12.8 keV 上限一致） | 主要发现与核心结论 |
+| 压缩结果 | 8.7 cm 漂移后 680 as（rms）脉冲串；35 fs 调制激光 + 25 fs rms / 5 fC 束流得孤立 688 as（rms）脉冲；核心电荷比（1 fs 窗口）9.4%±1.9% | 主要发现与核心结论 |
+| 同步性能 | 500 发统计（能量抖动 0.02% rms、到达抖动各 10 fs rms、激光功率抖动 5%）：相对到达时间抖动 470.6 as（rms），TOA 相关 R² = 0.998；系统总时间分辨率 ≈ 858 as（rms，含 200 as 泵浦） | 主要发现与核心结论 |
+| 空间电荷余量 | 5 fC 下 LSC 诱导能散数十 eV（比 9 keV 调制低两个数量级）；20 fC 时仍低于调制的 10% | 主要发现与核心结论 |
+
+**适用边界**：全部为理论 + 3D 粒子跟踪模拟（关键器件均现成、待实验验证）；核心电荷比仅 ~9.4%，实际衍射需多发累积；理想化单周期波荡器与完美高斯激光（场误差/波前畸变未计）；非超薄样品的电子-光速度失配未优化；电荷-压缩权衡前沿（更束流亮度的包络）未映射。
+**代表作**：本页题录（arXiv 2605.31083，连续谐波波荡器共振阿秒压缩，hermes 深度分析导入）。可迁移思想：'整数共振条件连续化后发现失谐鞍点更优 + 一阶稳健'的设计范式。
+*方法卡回补 2026-09-28*

@@ -126,3 +126,21 @@ RABBIT 技术自 2001 年（Paul et al., Science 292, 1689）演示以来，是�
 - [[intermediate-resonances]]
 - [[ionization-channel-coupling]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒光电子干涉中间共振角色研究（双阿秒束线 + RMT/PT/RE 三模型并行）
+
+**原理**：实验双束线：Ti:Sapphire（800 nm/10 kHz/1 mJ/30 fs）与 Yb:KGW（1025 nm/50 kHz/400 µJ；HCF 展宽+啁啾镜压缩 277→17.8 fs，改变 HCF 气体/压强微调中心波长 1001–1019 nm ±5 nm——选择性扫描共振关键）；XUV 谐波梳（阈下+阈上）与延迟 IR 共线作用于超音速氖射流，Reaction microscope 3D 动量成像做电子-离子符合；IR 峰强 ~1×10¹² 与 7×10¹¹ W/cm²、XUV ~2×10¹⁰ 与 5×10⁹ W/cm²。理论三模型：RMT（内区 20 a.u./外区 15000 a.u.、L_max=30、50 个 13 阶 B 样条、Burke-Taylor 双态离子、库仑函数投射）、PT（相对论 jK 耦合，BSR B-spline 矩阵元 + 冻结核 MCHF 连续-连续）、RE（幅度速率方程）——PT/RE 共用谱学模型分离 Stark 位移等强场效应；观测量 S(θ,τ)=S₀+S₂cos(2ω_IR τ−φ(θ)) 拟合提取相位。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| RMT 网格 | 内区半径 20 a.u.、外区 15000 a.u.；网格步长 0.08；时间步 0.01；L_max=30；50 个 13 阶 B 样条 | §理论 |
+| 组态空间 | 2p⁵ns(n=3–6)、2p⁵nd(n=3–5) 等组态 + 实验电离能 | §理论 |
+| 束线参数 | Yb:KGW 1025 nm/50 kHz/400 µJ，压缩 277→17.8 fs；波长微调 1001–1019 nm（±5 nm） | §实验 |
+
+**适用边界**：Burke-Taylor 双态离子模型为近似（更多离子态缺失）；PT 限微扰强度；三模型差值归因（Stark 位移等）依赖谱学模型统一假设。
+**代表作**：本文（arXiv:2410.04240）；工具链：RMT + BSR B-spline R-matrix + MCHF
+*方法卡回补 2026-09-27*

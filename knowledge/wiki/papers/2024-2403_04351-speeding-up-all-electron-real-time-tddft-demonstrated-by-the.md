@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2403_04351-speeding-up-all-electron-real-time-tddft-demonstrated-by-the"
 type: "papers"
 created: "2026-08-29T06:12:35Z"
-updated: "2026-09-26T04:58:09Z"
+updated: "2026-09-28T04:58:18Z"
 tags: []
-related: ["2403.04351", "general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生"]
+related: ["2403.04351", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2024-2403.04351-speeding-up-all-electron-real-time-tddft-demonstrated-by-the.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1016/j.cpc.2024.109292"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:59Z"
 merged_from: ["wiki/papers/2403.04351.md"]
-
-
-
 ---
 
 • # Speeding up all-electron real-time TDDFT demonstrated by the exciting package
@@ -206,11 +200,31 @@ merged_from: ["wiki/papers/2403.04351.md"]
 
 **来源**: arXiv:2403.04351, Computer Physics Communications (2024), DOI: 10.1016/j.cpc.2024.109292
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：fast-rt-tddft：全电子实时 TDDFT 的双重降维加速（辅助子空间 + 子矩阵 + MM/FFT 卷积）
+
+**原理**：exciting 代码（LAPW+lo）内实现：① 辅助子空间——t=0 KS 波函数作辅助基，含时展开系数近似 C_k(t)≈C_k(0)θ_k(t)（θ=投影系数），辅助 H 由大基投影，波函数演化从 O(N_basis²N_states) 降到 O(N_basis·N_aux·N_states)+O(N_aux²N_states)；② 子矩阵避免显式构造 H_k(t)——含时 KS 势分解间隙区+MT 贡献，只有 V_k(t) 每步重算，预计算 R=A_kC_L,k(0) 把 A†VA 代价从 O(N_A·N_LAPW(N_A+N_LAPW)) 降到 O(N_A·N_aux(N_A+N_aux))；③ 间隙区势矩阵卷积双实现：矩阵-矩阵乘 O(N_LAPW²N_aux) 或 FFT O(N_LAPW·N_aux·logN_LAPW)；验证体系 H₂/CO/pyridine@MoS₂。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| H₂ 验证 | 键长 1.401 bohr；盒 21.401×20×20 bohr³；rgkmax=1.95；MT 半径 0.65 bohr；Nbasis=3951 | §验证体系 |
+| pyridine@MoS₂ | 3a×3a 超胞 a=3.16 Å，层间距 3.19 Å，垂直 L=14.71 Å；3×3×1 k 网格；rgkmax=5；132 占据+101 未占据态；能量窗 −57 到 11 eV | §验证体系 |
+| 测试平台 | Intel Xeon W-2125 + 64 GB；Intel Fortran/MKL OneAPI 2022.1；CPU 固定 1.2 GHz | §验证体系 |
+
+**适用边界**：辅助子空间假设（C_k(t)≈C_k(0)θ_k(t)）在强非绝热激发下失效；降维精度依赖 N_aux 取值；验证限小分子+中等超胞体系。
+**代表作**：本文（arXiv:2403.04351）；代码框架：exciting（LAPW+lo）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2403.04351]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

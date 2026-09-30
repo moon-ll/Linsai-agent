@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har"
 type: "papers"
 created: "2026-08-29T17:10:45Z"
-updated: "2026-09-26T05:00:17Z"
+updated: "2026-09-28T05:00:05Z"
 tags: []
-related: ["2607.16477", "Berry曲率", "Krausz", "Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "三步模型", "固体高次谐波", "相位匹配"]
+related: ["2607.16477", "Berry曲率", "Krausz", "Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "三步模型", "固体高次谐波", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.16477-measuring-the-dipole-phase-of-bloch-trajectory-har.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:52Z"
 merged_from: ["wiki/papers/2607.16477.md"]
-
-
 ---
 
 # 测量布洛赫轨迹谐波偶极相位的整体式干涉仪
@@ -162,4 +158,27 @@ Gap: 固体 HHG 中偶极相位(dipole phase)的强度依赖性是连接微观�
 - [[三步模型]]
 - [[固体高次谐波]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：单片共路干涉仪测量固体 HHG 偶极相位（强度-z 联合扫描 + Bloch 振荡轨迹归因）
+
+**原理**：ALD 在 500 µm 蓝宝石两侧沉积 50 nm ZnO 构成单片（common-path）干涉仪——前/背两层 ZnO 同时作谐波源，无外部参考臂、无主动稳定，消除 Mach-Zehnder 光路不稳定；相干层析：旋转样品改变光程差、傅里叶变换干涉条纹提取前/背谐波到达时间差（线性色散验证，H5 与 H7/H9 条纹移动方向相反=群速度色散物证）；强度-z 联合扫描反推偶极相位：z0(I)（相位最大点位置）随强度移动超 1 mm（远超 Gouy 相位 z_R≈4 mm 与自聚焦预期），仅引入 φ_HHG = ηI 的强度依赖偶极相位才能复现——用一维前向 Maxwell 方程（FME，含 Sellmeier 色散 + Fabry-Perot + Kerr）分离传播效应，半经典 Vampa 模型归因 Bloch 振荡轨迹。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激光系统 | ELI-ALPS 中红外：λ1 = 3.2 µm；42 fs 经 BaF2/Si 自相位调制展宽 + CaF2/BaF2 啁啾补偿压缩至 24 fs；焦斑 ~100 µm（M² = 1.6）；脉冲能量 ~10 µJ；峰值强度 ~6 TW/cm² | 研究方法·激光系统 / 深度解析 |
+| 样品 | 蓝宝石 500 µm 两侧 ALD ZnO 各 47 nm（实测）/50 nm（设计）；谐波吸收长度（λ<380 nm）约 40 nm 与膜厚相当——膜内传播可忽略；双面样品产生至 H13 | 研究方法 / 深度解析 |
+| 偶极相位斜率 | 实验拟合 η ≈ 3 rad·cm²/TW（n2 = 2×10⁻²⁰ m²/W 时计算低估斜率约 15%）；半经典模型 Bloch 轨迹在 4 TW/cm² 附近给出 ~3.5 rad·cm²/TW——高度一致 | 主要发现与核心结论 |
+| Bloch 轨迹判据 | H9 能量 3.6 eV 仅比禁带 3.2 eV 高 0.4 eV（复合能极低）：短轨迹激发幅值低、长轨迹被超快退相干压制，均不能重现斜率；Bloch 轨迹（−0.1T 激发、0.1T 复合、能带边缘反向、位置空间反向而晶体动量不反向）幅值大、渡越时间短——主导机制 | 主要发现与核心结论 |
+| 前/背不对称 | 背侧 ZnO-真空界面相长干涉场增强、前侧空气界面相消——后表面信号更强；Hn≥7 蓝移（群速度低于基频、下降沿 XPM）、H5 红移（上升沿） | 主要发现与核心结论 |
+| 模拟设置 | FME 移动参考帧四阶 Runge-Kutta；唯象发射 Eq = |E_local|N_eff exp(i(qφ − φ_HHG))，有效非线性 N_eff = 2.5 单一经验值拟合所有谐波阶；正弦能带近似（禁带 3.2 eV、带宽 5.0 eV） | 研究方法·脉冲传播模拟 |
+
+**适用边界**：多晶 ZnO 用正弦能带近似（忽略各向异性——单晶需 Γ-M/Γ-K 各向异性能带重估）；Bloch 振荡归因在多波长上未系统验证（800 nm 驱动覆盖更高阶、互补未做）；短波长极限（吸收长度 ≈ 膜厚）需重估传播与表面复合；样品厚度固定 50 nm（膜厚扫描解耦未做）。
+**代表作**：Awad, Späthe, Yadav 等 ELI-ALPS（arXiv:2607.16477）。意义：中红外固体 HHG 中 Bloch 振荡直接驱动谐波发射的首批相位级证据——与三步模型短/长轨迹并列的第三类微观贡献；单片干涉仪可迁移至能谷/拓扑材料的偶极相位-强度标度律测量。
+*方法卡回补 2026-09-28*

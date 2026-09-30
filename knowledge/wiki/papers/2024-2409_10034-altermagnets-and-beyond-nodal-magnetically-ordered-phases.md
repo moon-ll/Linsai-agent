@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2409_10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases"
 type: "papers"
 created: "2026-09-26T11:41:55Z"
-updated: "2026-09-27T04:58:07Z"
+updated: "2026-09-28T04:58:28Z"
 tags: []
-related: ["MnPS3", "arpes", "交变磁体", "强场超快"]
+related: ["MnPS3", "arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2409.10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交变磁体及其超越：节点磁有序相
@@ -90,4 +86,6 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

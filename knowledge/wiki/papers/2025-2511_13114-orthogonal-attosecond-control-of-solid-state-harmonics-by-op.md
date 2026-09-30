@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2511_13114-orthogonal-attosecond-control-of-solid-state-harmonics-by-op"
 type: "papers"
 created: "2026-08-29T08:41:56Z"
-updated: "2026-09-26T04:59:11Z"
+updated: "2026-09-28T04:59:12Z"
 tags: []
-related: ["2511.13114", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.13114", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.13114-orthogonal-attosecond-control-of-solid-state-harmonics-by-op.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 正交阿秒控制固态谐波：光学波形与量子几何工程
@@ -131,6 +127,23 @@ digest_level: "fulltext"
 
 - [[2511.13114]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体谐波的平行/正交阿秒控制（rt-TDDFT Octopus + 双色场 A₁/Δφ 参数平面 + 应变工程）
+
+**原理**：rt-TDDFT（Octopus，ALDA+守恒 HGH 赝势，网格 0.21 Å≈850 eV，36×36×1 MP）研究双色场（基频 ℏω₀=0.517 eV/2400 nm，I₀=10¹² W/cm²，τ=12 fs；二次谐波强度由 A₁ 控）下平行/正交阿秒控制的分离：相对相位 Δφ 为关键控制参数，A₁/Δφ 平面上分别调控平行/正交偏振谐波分量；双轴应变 −2%~+2% 作额外自由度（柔性基底+纳米气泡工艺可实现）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 离散/驱动 | 网格 0.21 Å（~850 eV）；36×36×1 MP；ω₀=0.517 eV（2400 nm）；I₀=10¹² W/cm²；τ=12 fs（t₀=50 fs）；应变 −2%~+2% | §研究方法 |
+
+**适用边界**：页面提取限方法节（A₁/Δφ 相图与谐波选择性结果在正文）；ALDA 交换关联近似；2D 单层体系（36×36×1）。
+**代表作**：本文（arXiv:2511.13114）；平台：Octopus
+*方法卡回补 2026-09-28*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2406_02257-spin-transport-revealed-by-the-spin-quantum-geometry"
 type: "papers"
 created: "2026-09-27T00:11:05Z"
-updated: "2026-09-27T04:58:06Z"
+updated: "2026-09-28T04:58:22Z"
 tags: []
-related: ["2406.02257", "强场超快", "拓扑绝缘体"]
+related: ["2406.02257", "位移电流", "强场超快", "拓扑绝缘体", "量子度规"]
 source_raw: "2024-2406.02257-spin-transport-revealed-by-the-spin-quantum-geometry.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Spin transport revealed by the spin quantum geometry（自旋量子几何揭示的自旋输运）
@@ -98,10 +94,31 @@ digest_level: "fulltext"
   - arXiv:2406.02257v3 [cond-mat.mtrl-sci]（2025-08-05 版）；原文作者：Longjun Xiang, Hao Jin（通讯，jh@szu.edu.cn）, Jian Wang（通讯，jianwang@hku.hk），深圳大学 / 粤港澳大湾区量子科学中心 / 香港大学
   - **元数据核对警示**：frontmatter 中 authors 字段（"C. Xiao, H. Liu, J. Zhao, H. Z. Lu et al."）与摘要段（述及 Goswami 等 Mn₃Sn 方案）与本 PDF 全文内容不符——该作者组合对应 C. Xiao 等的非线性自旋生成系列工作（本文 Refs. [63][64]）。引用本文时须以原文作者 Xiang, Jin & Wang 为准；摘要段所述 Mn₃Sn 磁性自旋霍尔效应结论实际由本文 Eq. (4)（spin QM 项）承接并引用 Kimata et al. 2019 / Mook et al. 2020，非 Goswami。DOI 字段为空，保持原样。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋量子几何驱动的自旋输运理论（自旋/Zeeman QGT 分解 + 弛豫时间幂次响应）
+
+**原理**：密度矩阵形式论推电场二阶以内自旋流/自旋磁化响应张量，按弛豫时间幂次分解（σ=σ⁽⁰⁾+σ⁽¹⁾+σ⁽²⁾）识别各阶的几何本源：自旋 QGT（T^ab;c=v^a;c v^b/ε²，自旋流算符 {v̂a,σ̂c}/4 构造）与 Zeeman QGT 的 QM/BC/QMD/BCD 四分量；对称性宇称表（P/T/PT，Table I）指导模型选择——NDSC（P 破缺，SnTe 型倾斜有质量 Dirac 锥）验证自旋 QM 效应、NDSM（破 T 有质量 Dirac）验证 Zeeman BC 效应，零温逐化学势数值积分与解析渐近对比；SM 用 VASP+Wannier90 做位移自旋霍尔电流的第一性验证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 弛豫时间 | τ = 0.5 ps（数值计算取值） | §计算设置 |
+| NDSC 模型 | vx=vy=10⁵ m/s，β=10 meV，α=0.1vx（SnTe 表面有质量倾斜 Dirac 锥） | §计算设置 |
+| NDSM 模型 | Δ = 40 meV；解析 β⁽²⁾_zxx=µB e²τ²/(16π)·Δ(µ²−Δ²)/|µ|³（µ∉(−Δ,Δ)） | §计算设置 |
+
+**适用边界**：半经典弛豫时间展开（τ 幂次截断在强散射下失效）；模型为有效 Dirac 描述（材料细节进参数）；零温结果向有限温外推未系统给出。
+**代表作**：本文（arXiv:2406.02257）；第一性验证：VASP/PAW + PBE + Dudarev LSDA+U + Wannier90
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2406.02257]]
+- [[位移电流]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

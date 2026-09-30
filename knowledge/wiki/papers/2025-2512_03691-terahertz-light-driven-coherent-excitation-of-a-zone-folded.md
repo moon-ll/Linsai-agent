@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2512_03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded"
 type: "papers"
 created: "2026-09-26T22:05:01Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-09-28T04:59:14Z"
+tags: []
+related: ["强关联体系", "自由电子激光", "莫尔超晶格", "贝里相位"]
 source_raw: "2025-2512.03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # THz 驱动 α'-NaV2O5 自旋梯子体系区折叠拉曼活性声子的相干激发（非线性声子学通道）
@@ -139,5 +138,25 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强关联体系]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：THz 光驱动相干激发（α'-NaV₂O₅ 自熔剂单晶 + EOS 波形测量 + 偏振分辨反射读出）
+
+**原理**：自熔剂法 α'-NaV₂O₅ 单晶（Laue 确认，ab 面 2×1.5 mm²）；强准单周期 THz 泵浦（b 轴/自旋梯子方向线偏，EOS 200 µm GaP 测波形）；准共线反射几何 NIR 探测（~55 fs/1.55 eV，圆偏）测 ΔR/R=(R_a−R_b)/R——拉曼模式位移改变探测偏振态，(ab) 通道活性保证捕捉相干晶格动力学；对照：5 K NIR-NIR 泵浦探测（1.55 eV/~3 mJ/cm²）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | α'-NaV₂O₅；自熔剂法；ab 面 2×1.5 mm² | §实验装置配置 |
+| 泵浦/探测 | 强准单周期 THz（b 轴线偏）；探测 ~55 fs/1.55 eV 圆偏；EOS GaP 200 µm | §实验装置配置 |
+
+**适用边界**：页面提取限装置配置（共振模式识别与机制在后续）；ΔR/R 读出限 (ab) 拉曼活性模式。
+**代表作**：本文（arXiv:2512.03691）
+*方法卡回补 2026-09-28*

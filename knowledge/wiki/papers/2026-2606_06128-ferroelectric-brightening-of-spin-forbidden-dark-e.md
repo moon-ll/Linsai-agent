@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_06128-ferroelectric-brightening-of-spin-forbidden-dark-e"
 type: "papers"
 created: "2026-08-29T14:54:17Z"
-updated: "2026-09-26T05:00:03Z"
+updated: "2026-09-28T04:59:53Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "贝里联络"]
 source_raw: "2026-2606.06128-ferroelectric-brightening-of-spin-forbidden-dark-e.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Ferroelectric brightening of spin-forbidden dark excitons in a WSe₂/hybrid-perovskite heterostructure
@@ -61,12 +57,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -89,3 +79,12 @@ digest_level: "fulltext"
 **适用边界**：转角系统数据仅 0.5°/6.7° 两个代表点（zigzag/armchair 严格取向及完整依赖待补）；铁电极化动态电调控（开关/极性反转/响应速度/疲劳）未验证；激子辐射寿命/自旋能谷弛豫/相干长度的定量变化待时间分辨光谱；四能带 TB 未含电子-空穴库仑作用/屏蔽/moiré 势（小转角大样品下有效 SOC 场可能显著改变）；MoSe₂/TSC 无亮化（钼基 TMD 激子非纯暗态），其它铁电衬底/应变方案未探。
 **代表作**：arXiv:2606.06128；WSe₂/hybrid-perovskite 体系；（关联）WSe₂/CrI₃ 磁近邻 34 meV 谷劈裂实验
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_25820-electrical-and-thermal-magnetotransport-in-altermagnetic-crs"
 type: "papers"
 created: "2026-09-26T14:01:00Z"
-updated: "2026-09-27T04:58:40Z"
+updated: "2026-09-28T10:52:53Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["2603.25820", "arpes", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2603.25820-electrical-and-thermal-magnetotransport-in-altermagnetic-crs.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Electrical and thermal magnetotransport in altermagnetic CrSb
@@ -94,9 +90,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CrSb 电学/热磁输运全温度区表征（CVT + 14 T/70 T + 多载流子 Drude + MSA + 中子衍射 20 候选 MSG）
+
+**原理**：CVT CrSb 单晶（a=4.122(2)/c=5.469(2) Å）多探针：中子衍射（ISIS WISH/1.5 K/~15 mm³/258 反射精修，20 个候选磁空间群检验）+ DSC 300–1000 K + MPMS3-SQUID/VSM 至 1000 K；电输运 300–850 K（5 mA@333 Hz）+ 稳态 14 T PPMS（5 mA@178 Hz）+ 脉冲 70 T Dresden HLD（150 ms/5-100 µA/30-33 kHz）；热磁输运 S3 六点几何同步测 κxx/κxy（2.7 kΩ 热源+E 型热电偶/7–300 K/12 T）；多载流子 Drude 拟合（2/3/4 带）+ 迁移率谱分析 MSA（±14/±30/±58 T 三窗口）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 中子衍射 | ISIS WISH/1.5 K/~15 mm³；258 反射/256 有限强度；20 个候选 MSG | §中子衍射 |
+| 磁输运 | 稳态 14 T PPMS/脉冲 70 T HLD（150 ms）；构型 I∥a*、μ₀H∥c | §电学磁输运 |
+| 热磁 | S3 6.7×1.5×0.29 mm³；50 µm E 型热电偶（lxx=3.26 mm/lxy=1.5 mm）；7–300 K/12 T | §热磁输运 |
+
+**适用边界**：页面提取限方法节（输运标度/载流子参数在结果）；多载流子 Drude 拟合的能带数选择依赖统计。
+**代表作**：本文（arXiv:2603.25820）；装置：ISIS WISH + Dresden HLD 70 T
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2603.25820]]
 - [[arpes]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

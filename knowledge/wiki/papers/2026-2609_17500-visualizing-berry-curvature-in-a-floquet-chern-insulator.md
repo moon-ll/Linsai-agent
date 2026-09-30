@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2609_17500-visualizing-berry-curvature-in-a-floquet-chern-insulator"
 type: "papers"
 created: "2026-09-27T00:04:41Z"
-updated: "2026-09-27T04:58:51Z"
+updated: "2026-09-28T05:00:21Z"
 tags: []
-related: ["Berry曲率", "MnPS3", "Visualizing Berry curvature in a Floquet-Chern insulator", "arpes", "circular-dichroism", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["Berry曲率", "MnPS3", "Visualizing Berry curvature in a Floquet-Chern insulator", "arpes", "circular-dichroism", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "光致反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2609.17500-visualizing-berry-curvature-in-a-floquet-chern-insulator.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:01:00Z"
 merged_from: ["wiki/papers/2609.17500.md"]
-
-
 ---
 
 • # Visualizing Berry curvature in a Floquet-Chern insulator — Floquet-Chern 绝缘体中 Berry 曲率的动量分辨成像
@@ -194,6 +190,29 @@ Berry 曲率作为 Bloch 波函数的动量空间几何量，其积分给出 Che
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
 - [[交变磁体]]
+- [[光致反常霍尔效应]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双螺旋二色性 CD-TrARPES：Floquet 能隙 Berry 曲率的动量分辨成像
+
+**原理**：对两个相反泵浦螺旋度分别测探针圆二色性再取差，双螺旋信号 D = 4I₁₁ 只保留对泵浦与探测螺旋度均为奇的通道，消去几何效应、Volkov dressing 与布居项；再对 k_x→−k_x 取偶分量剔除面内 OAM，得 Deven ≃ −(m_e/ℏ)·n·λ_z·ΔE·ΔΩ_z——经 OAM-Berry 关联 L_v,z(k) = −(m_e/ℏ)ΔE·Ω_v,z 把二色信号映射为局域 Berry 曲率代理，在动量-能量平面直接成像 Floquet-Chern 绝缘体的 Berry 曲率分布。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 装置 | Yb:KGW 1030 nm、50 kHz、200 fs；探测 6 eV（五次谐波）；分析器 DA-30L（能量分辨率优于 15 meV）；基础压强 <1×10⁻¹⁰ mbar，测量温度 10.5 K | 研究方法·参数表 |
+| 泵浦 | 圆偏中红外 8600 nm（光子能量 145 meV），脉宽约 500 fs FWHM；注量 0.4/1.6/2.0 mJ/cm² 三档 | 研究方法·参数表 |
+| Floquet 参数 | 峰值驱动场 1.6×10⁷ V/m（β≈0.13）与 3.2×10⁷ V/m（β≈0.26）两档计算 | 研究方法·参数表 |
+| 样品生长 | Bi:Se 摩尔比 34:66/37:63/40:60（正文展示 37:63）；750 °C 保温 24 h，1 °C/hr→650 °C、2 °C/hr→550 °C、5 °C/min 降至室温 | 研究方法·参数表 |
+| 核心时域结论 | 诱导 Berry 曲率对 t=0 强不对称（−0.2 ps 集中于 avoided crossing、+0.2 ps 移回原始 Dirac 点）；Floquet 能隙 t=0 后迅速不可分辨，而 replica 强度对 t=0 近似对称——Berry 曲率寿命 ≪ replica 寿命（电子加热退相位所致） | 主要发现 |
+
+**适用边界**：OAM-Berry 对应在孤立两能带/局域 avoided crossing 近似下成立；Deven 要求前置因子（n、λ_z、ΔE）缓变；斜入射泵浦的 k_x 奇分量靠对称化压制而非严格消除；测的是局域 Berry 曲率代理量、非动量积分 Chern 数。
+**代表作**：Bi₂Se₃ 表面 Floquet-Chern 绝缘体（本文）；方法上游 Schüler et al. PRX 10, 041013 (2020)、实验先例 Mahmood et al. Nat. Phys. 12, 306 (2016)。
+*方法卡回补 2026-09-28*

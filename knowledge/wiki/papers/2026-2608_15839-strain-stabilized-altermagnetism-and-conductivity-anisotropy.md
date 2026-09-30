@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_15839-strain-stabilized-altermagnetism-and-conductivity-anisotropy"
 type: "papers"
 created: "2026-08-29T12:52:38Z"
-updated: "2026-09-26T05:00:30Z"
+updated: "2026-09-28T05:00:15Z"
 tags: []
-related: ["2608.15839", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.15839", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.15839-strain-stabilized-altermagnetism-and-conductivity-anisotropy.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:00Z"
 merged_from: ["wiki/papers/2608.15839.md"]
-
-
 ---
 
 • # Strain-stabilized altermagnetism and conductivity anisotropy in FeSb₂
@@ -176,6 +172,25 @@ merged_from: ["wiki/papers/2608.15839.md"]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：FeSb₂ 中应变稳定化交变磁性与电导各向异性指示器（DFT-PAW + Wannier90 + QuantumGeom 半经典输运）
+
+**原理**：DFT-PAW（VASP PBE，无 Hubbard U——遵循 Mazin 做法）计算 FeSb₂（关联小带隙半导体）磁能量学随体积应变的演化：参考体积处 AFM2 最低、AM 比 AFM 高约 17 meV/Fe₂Sb₄，~1% 拉伸应变即可逆转排序使 AM 成为基态；Wannier90（Fe 3d + Sb p 投影）+ QuantumGeom 包半经典计算电导预因子 σ_αα/τ——AM 相费米面 z 方向（c 轴）主导速度权重（Fe 沿 c 形成同自旋链、c 轴 Fe-Fe ~3.2 Å 提供直接同自旋 d-d 跃迁通道），σ_zz/σ_xx ≈ 2.73、σ_zz/σ_yy ≈ 2.11（远超典型铁磁金属），而 AFM 相各向异性比率接近 1——电导各向异性变化可作为 AFM→AM 磁相变的实验指示器。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP PAW PBE；截断 520 eV；自洽收敛 10⁻⁶ eV；力 < 5×10⁻³ eV/Å；Γ 中心 Monkhorst-Pack 7×6×12（原始正交晶胞）；参考结构 a=5.80 Å、b=6.51 Å、c=3.19 Å、V₀=120.66 Å³；体积应变 ε 等比缩放 + 固定体积优化形状；部分测试含 SOC 全相对论 | 研究方法·理论计算框架 / 计算参数 |
+| 相变与电子结构 | ε=0：AFM2 < AFM1 < AM < NM < FM（AM 比 AFM 高 17 meV/Fe₂Sb₄）；ε≈0.01 拉伸即逆转为 AM 基态；AM 相无 SOC 自旋劈裂 ~0.2 eV 稳健保持（AFM1/AFM2 同 k 点自旋简并）；机理：AM 相 c 轴同自旋 Fe 链（~3.2 Å）提供直接 d-d 跃迁 → 大 kz 色散与 vz² 权重；AFM 相同自旋链被打断、费米面近各向同性小口袋 | 主要发现与核心结论·磁性能量学 / 电子结构 / 机理 |
+
+**适用边界**：静态平衡计算（光致应变/光泵浦声子的超快 AFM→AM 转变与恢复时间未研究）；PBE 未加 U（多体能隙重整化与动态关联需 DFT+U/DMFT/GW 重评——Cr/Co 掺杂实验有低温绝缘-金属转变）；零温 CRTA 输运（有限温度/缺陷/掺杂/晶界影响未知）；ε=0 附近 AFM-AM 能量差仅 17 meV（热涨落与熵可能显著改变相图）；应变稳定后反常霍尔/奈尔自旋-轨道矩/自旋霍尔电导未计算。
+**代表作**：Davoudiniya, Kennedy, Liu, Yin（Georgetown，arXiv:2608.15839）。强场接口：AM 相无 SOC 自旋劈裂 ~0.2 eV 与强场 HHG 能量尺度可比——偏振分辨 HHG/阿秒瞬态吸收读取应变诱导 AFM→AM 相变，把'电导率各向异性'拓展为'高次谐波各向异性'；光致应变/光泵声子可亚皮秒切换 AM 序（强场驱动量子相变）。
+*方法卡回补 2026-09-28*

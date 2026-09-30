@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2311_18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys"
 type: "papers"
 created: "2026-08-29T11:01:54Z"
-updated: "2026-09-26T04:58:05Z"
+updated: "2026-09-28T04:58:15Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # High Harmonic Spin-Orbit Angular Momentum Generation in Crystalline Solids Preserving Multiscale Dynamical Symmetry
@@ -92,12 +88,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）：Kohei Nagai et al., "High harmonic spin-orbit angular momentum generation in crystalline solids preserving multiscale dynamical symmetry," arXiv:2311.18500, 2023.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -117,3 +107,11 @@ digest_level: "fulltext"
 **适用边界**：仅 GaSe n=3 单一晶体对称性（n=4/6 点群的 OAM 选择定则未系统研究）；DS 算符仅考虑基频-晶体相互作用（级联/传播效应的完整理论待发展）；负 OAM 级联过程的定量机制未解析；红外驱动（谐波在可见区）——EUV 延伸与拓扑材料自旋-轨道探测为方向；Rashba/莫尔体系应用为展望；多体效应（隧穿/带间加速/自相位调制/再吸收）未纳入 DS 理论。
 **代表作**：Kohei Nagai et al., arXiv:2311.18500 (2023)；动力学对称性框架（HHG 偏振选择定则/分子对称性传感脉络）；关联 Rashba/莫尔圆二色 HHG 读出方向
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

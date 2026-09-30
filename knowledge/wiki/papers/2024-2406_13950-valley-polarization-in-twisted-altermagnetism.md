@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2406_13950-valley-polarization-in-twisted-altermagnetism"
 type: "papers"
 created: "2026-08-29T07:50:16Z"
-updated: "2026-09-26T04:58:13Z"
+updated: "2026-09-28T04:58:23Z"
 tags: []
-related: ["交变磁体"]
+related: ["交变磁体", "莫尔超晶格", "贝里相位"]
 source_raw: "2024-2406.13950-valley-polarization-in-twisted-altermagnetism.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Valley polarization in twisted altermagnetism
@@ -79,8 +75,28 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转交变磁体谷极化的 TB 模型 + DFT 验证（五类布拉维格子 + 层间电场 δ）
+
+**原理**：二维五类布拉维格子扭转双层 TB 模型（方格示例 h(k)=t₁cos k_x+t₂cos k_y）：上层翻转后分别旋转 ±θ/2 构造莫尔超胞，忽略层间耦合近似下 H=[H₁₁,T;T†,H₂₂]，含交变磁交换 M s_z 与层间电场项 δ=Ed/2（有效电场 E、层间距 d）——M 与 δ 的竞争调控谷极化；DFT（VASP PAW/PBE+U）验证扭转双层 VOBr（48.16°）与'类扭转'单层 Ca(CoN)₂ 两个真实材料体系。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP PAW；PBE-GGA；截断 500 eV；能量收敛 10⁻⁶ eV；力 0.001 eV·Å⁻¹；U_eff=3.0 eV（V-3d 与 Co-3d）；真空 >16 Å；Monkhorst-Pack k 网格 | §计算细节 |
+| 材料体系 | 扭转双层 VOBr：θ=48.16°，a=3.775 Å、b=3.38 Å；单层 Ca(CoN)₂：a=b=3.548 Å | §材料体系 |
+
+**适用边界**：忽略层间耦合近似（小角下莫尔杂化被丢弃，适用性限大扭角）；U_eff 单值经验取值；理想刚性扭转（无弛豫重构）。
+**代表作**：本文（arXiv:2406.13950）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[交变磁体]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 <!-- /linsai-wikilinks -->

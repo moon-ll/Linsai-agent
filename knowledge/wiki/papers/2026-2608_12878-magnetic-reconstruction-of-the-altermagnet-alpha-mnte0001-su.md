@@ -69,3 +69,13 @@ review_status: "pending"
 - [[ultrafast-order-parameter-readout]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：α-MnTe(0001) 表面磁性重构的配体空穴机制（DFT 总能比较：铁磁终结层更稳定，薄卡）
+
+**原理**：纯第一性原理（DFT）比较 α-MnTe(0001) 表面 bulk-continued 与 surface-reconstructed 两种终结的总能：最外层 Mn 双层从体相延续的交变磁（反铁磁）堆叠转变为铁磁堆叠且能量更低（更稳定）；物理机制为表面 Te 的配体空穴（ligand hole，p 态空穴）导致 p-d 杂化重整，改变 Mn-Mn 间接交换的符号与强度、稳定铁磁终结层。
+
+**适用边界**：题录级薄页（71 行、digest_level=none、confidence 0.65），DFT 泛函选择/铁磁层厚度剖面/表面磁性转变温度均未在页面给出、不虚构；若表面铁磁层真实存在，则 ARPES 自旋劈裂可能是表面铁磁 + 体相交变的混合信号、SHG（对 TRS 破缺最敏感）可能被铁磁终结层'欺骗'——交变磁实验文献的普遍隐忧；光激发下配体空穴瞬态重整能否翻转表面磁性（全光表面磁性开关）待非绝热 TDDFT 验算。
+**代表作**：Tanaka & Gohda（arXiv:2608.12878）。警示价值：几乎所有交变磁薄膜/异质结实验测的都是表面贡献占主导的响应——THz/mid-IR pump-probe 信号会有'铁磁先响应、交变磁后响应'的双时间常数结构，样品须显式表征表面终结层磁性（极化中子反射/磁二色性）；配体空穴可用 XUV transient absorption 时间分辨追踪。
+*方法卡回补 2026-09-28*

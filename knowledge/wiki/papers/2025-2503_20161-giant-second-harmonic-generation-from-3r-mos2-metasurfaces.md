@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2503_20161-giant-second-harmonic-generation-from-3r-mos2-metasurfaces"
 type: "papers"
 created: "2026-09-25T21:48:18Z"
-updated: "2026-09-27T04:58:17Z"
+updated: "2026-09-28T04:58:43Z"
 tags: []
-related: ["2607.19937", "Giant Second Harmonic Generation from 3R-MoS2 Metasurfaces", "general-mos2-20260905", "强场超快"]
+related: ["2607.19937", "Giant Second Harmonic Generation from 3R-MoS2 Metasurfaces", "general-mos2-20260905", "强场超快", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2025-2503.20161-giant-second-harmonic-generation-from-3r-mos2-metasurfaces.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:48Z"
 merged_from: ["wiki/papers/2503.20161.md"]
-
-
 ---
 
 • # Giant Second Harmonic Generation from 3R-MoS2 Metasurfaces
@@ -138,6 +134,24 @@ merged_from: ["wiki/papers/2503.20161.md"]
 
 论文 ID：2503.20161（2025-03，Yilin Tang 等人，单 v1）。摘要指出 SHG 转换效率 ~1% 是其核心指标，而本文笔记的全部定量数据均来自论文正文与图表的具体引用，未引入外部猜测。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：新月形 3R-MoS₂ qBIC 超表面的巨 SHG（COMSOL 全波非线性 + EBL/ICP 工艺 + 变温双共振对准）
+
+**原理**：新月形（crescent）3R-MoS₂ 谐振器阵列通过厚度 t/半径 r/周期 P/单元位移 d 四参数调谐 qBIC 共振（位移破缺对称性控 Q 值主参数）；COMSOL 全波线性仿真（FEM 四面体，周期边界）+ 严格数值 SHG（计入基频诱导非线性极化与 3R-MoS₂ 具体张量，本征模分析扭转角依赖）；工艺：机械剥离 + ZEP 520A 胶 + 10 nm Au 导电层 EBL + 40 nm Al 硬掩模 ICP 刻蚀；线性透射（QE65000 白光）+ SHG 测量（Mai Tai+OPO 1300–1700 nm，×50 激发/×100 收集）；变温（室温–200 °C）利用激子峰移动而 qBIC 因低热光系数不动实现双共振独立对准。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 超表面几何 | Px=Py=760 nm；r=260 nm；位移 d=286 nm；t≈213 nm | §超表面设计 |
+| SHG 泵浦 | Mai Tai 80 MHz/~200 fs + OPO 1300–1700 nm；×50 NA0.42 激发 / ×100 NA0.5 收集 | §SHG 测量 |
+
+**适用边界**：扭转角对比样需同一薄片（排除样品差异混杂）；qBIC 对位移精度敏感；页面提取限方法节（SHG 增强倍数在结果）。
+**代表作**：本文（arXiv:2503.20161）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -145,4 +159,7 @@ merged_from: ["wiki/papers/2503.20161.md"]
 - [[Giant Second Harmonic Generation from 3R-MoS2 Metasurfaces]]
 - [[general-mos2-20260905]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

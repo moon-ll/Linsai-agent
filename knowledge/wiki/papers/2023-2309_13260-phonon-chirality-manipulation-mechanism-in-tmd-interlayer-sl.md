@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2309_13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl"
 type: "papers"
 created: "2026-08-29T13:55:53Z"
-updated: "2026-09-26T04:58:04Z"
+updated: "2026-09-28T04:58:14Z"
 tags: []
-related: ["交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Phonon chirality manipulation mechanism in TMD interlayer-sliding ferroelectrics
@@ -141,6 +137,7 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

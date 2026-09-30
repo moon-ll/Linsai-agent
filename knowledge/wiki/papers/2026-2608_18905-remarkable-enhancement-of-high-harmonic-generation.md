@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T12:10:31Z"
-updated: "2026-09-26T05:00:32Z"
+updated: "2026-09-28T05:00:17Z"
 tags: []
-related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe", "2608.18905", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "瞬态吸收光谱", "陆瑞芬", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe", "2608.18905", "Wannier函数", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "瞬态吸收光谱", "陆瑞芬", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.18905-remarkable-enhancement-of-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:03Z"
 merged_from: ["wiki/papers/2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe.md", "wiki/papers/2608.18905.md"]
-
-
 ---
 
 # Remarkable Enhancement of High Harmonic Generation from Superhard Material under High Pressure
@@ -281,6 +277,7 @@ Gap: 固体 HHG 的截止能量受材料光学损伤阈值限制 — 更高光�
 
 - [[2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe]]
 - [[2608.18905]]
+- [[Wannier函数]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
@@ -290,3 +287,21 @@ Gap: 固体 HHG 的截止能量受材料光学损伤阈值限制 — 更高光�
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：高压增强超硬材料 h-WN₆ 的 HHG（DFT + 声子稳定性 + SBE：压力诱导带隙展宽 → 损伤阈值提升 → 截止扩展）
+
+**原理**：利用超硬材料 h-WN₆ 在高压下带隙反常增大（氮孤对电子排斥）的特性突破固体 HHG 截止能限制：压力提升临界电子密度（60 GPa 2.1×10²² → 300 GPa 5.0×10²² cm⁻³，声子模式软化前可容纳更多光激发电子）→ 损伤阈值提升（60 GPa 4.7×10¹² → 300 GPa 1.6×10¹³ W/cm²，三倍以上）→ 以损伤阈值强度的激光驱动 HHG，截止从 97 次（~25.1 eV）扩展到 199 次（~51.4 eV）——300 GPa 比 60 GPa 截止增加超过两倍；VASP DFT + 声子谱稳定性 + AIMD（168 原子 NPT、1 fs、~10 ps）验证有限温度结构完整 + SBE 数值求解密度矩阵时间演化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算设置 | VASP GGA-PBE；截断 1200 eV；19×19×19 k 网格；收敛 10⁻⁵ eV / 0.01 eV/Å；Wannier90（W 5d + N 2s/2p）；SBE 含带间极化 + 带内振荡 + 唯象 T₂；激光 cos² 包络 FWHM 两光学周期（4800 nm 约 32 fs） | 研究方法·电子结构计算 / SBE 模拟 / 激光模型 |
+| 压力-截止表 | 60 GPa：97 次 / ~25.1 eV / 4.7×10¹² W/cm²；165 GPa：161 次 / ~41.6 eV / 1.1×10¹³；300 GPa：199 次 / ~51.4 eV / 1.6×10¹³ W/cm²（比 60 GPa 截止增超两倍）；对照：立方金刚石 0→300 GPa 带隙 4.02→4.88 eV、截止 11→17 次；h-MoN₆ 0→50 GPa 带隙 0.37→0.58 eV、截止 31→67 次（策略普适） | 主要发现与核心结论·临界电子密度 / HHG 光谱与 Cutoff 扩展 / 比较研究 |
+| 各向同性发射 | 300 GPa 下在 M-Γ-K 平面旋转激光偏振：3200/4800/6000 nm 驱动下谐波发射效率与截止能量均无明显取向依赖——放宽晶体取向与激光参数的实验约束 | 主要发现与核心结论·各向同性发射 |
+
+**适用边界**：Wannier 有限子空间不含更高导带（预测保守，实际截止可能更高）；纯理论预测（DAC 中压力校准/激光对准/信号收集等实验挑战未解）；仅稳态 HHG 谱与激发后瞬时电子占据（压力对电-声耦合/载流子弛豫的超快动力学未探）；更高压力上限（500 GPa 损伤阈值 2.4×10¹³ W/cm²）是否存在极限截止未答。
+**代表作**：Wang et al.（南理工，arXiv:2608.18905）。强场接口：'压力诱导带隙展宽 → 损伤阈值提升 → 截止扩展'因果链可直接作为固体 HHG 实验设计理论依据；51.4 eV 截止覆盖部分 EUV（水窗仍有距离）；各向同性发射免晶体取向控制；压力调控可自然推广至莫尔体系（静水压调层间耦合与能带拓扑）。
+*方法卡回补 2026-09-28*

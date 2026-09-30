@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2511_10140-emergent-electronic-insulating-states-in-a-one-dimensional-m"
 type: "papers"
 created: "2026-08-29T04:47:09Z"
-updated: "2026-09-26T04:59:10Z"
+updated: "2026-09-28T04:59:11Z"
 tags: []
-related: ["2511.10140", "Berry曲率", "general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.10140", "Berry曲率", "Wannier函数", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.10140-emergent-electronic-insulating-states-in-a-one-dimensional-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:06Z"
 merged_from: ["wiki/papers/2511.10140.md"]
-
-
 ---
 
 • # Emergent electronic insulating states in a one-dimensional moiré superlattice
@@ -182,8 +178,28 @@ merged_from: ["wiki/papers/2511.10140.md"]
 
 - [[2511.10140]]
 - [[Berry曲率]]
+- [[Wannier函数]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：一维莫尔体系的涌现绝缘态测量（对齐扶手椅 SWNT/hBN + 低温输运）
+
+**原理**：扶手椅 SWNT（(18,18)/(22,22)，Rayleigh+共振 Raman+纳米束衍射无损伤定手性）干法转移 hBN，450 °C/<10⁻⁸ Torr 退火后 ~150° 弯折对应 0°/30° 晶格对齐（高分辨 AFM 摩擦成像统计偏差 <1°）；假设莫尔周期 L_m~14 nm（类比 graphene/hBN 与 zigzag GNR/hBN）；对照器件：(16,16) SWNT 无对齐直接 SiO₂/Si（L~500 nm）；低温输运：4 K dI/dV 随 (V_g−V_CNP, V_b) 二维图，Coulomb 阻塞钻石提栅电容——一维莫尔体系的涌现电子绝缘态。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 对齐 | SWNT/hBN 0°/30° 对齐（偏差 <1°）；L_m~14 nm（假设） | §实验材料与器件制备 |
+| 输运 | 4 K；dI/dV 二维图；Coulomb 阻塞钻石提栅电容 | §低温电输运测量 |
+
+**适用边界**：L_m~14 nm 为假设（非直接测量）；页面提取限方法节（绝缘态能标数值在结果）；控制器件 (16,16) 尺度不同（L~500 nm）。
+**代表作**：本文（arXiv:2511.10140）
+*方法卡回补 2026-09-28*

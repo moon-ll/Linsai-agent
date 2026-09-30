@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_00562-polarization-engineering-of-second-harmonic-generation-in-3r"
 type: "papers"
 created: "2026-09-27T01:53:34Z"
-updated: "2026-09-27T04:58:38Z"
+updated: "2026-09-28T04:59:33Z"
 tags: []
-related: ["2603.00562", "交变磁体", "固体高次谐波", "强场超快", "相位匹配"]
+related: ["2603.00562", "交变磁体", "固体高次谐波", "强场超快", "相位匹配", "莫尔超晶格"]
 source_raw: "2026-2603.00562-polarization-engineering-of-second-harmonic-generation-in-3r.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 3R-MoS₂ 波导中二次谐波偏振态工程
@@ -102,4 +98,22 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：3R-MoS₂ SHG 的偏振工程（偏振分辨边耦合 + 对称性建模 + 非线性耦合模模拟）
+
+**原理**：偏振分辨边耦合测量+对称性建模+非线性耦合模模拟三件套：Levante IR fs 1200/1500 nm + Glan-Taylor/半波片定偏振；100× 物镜 NA=0.5 激发波导边缘（φ₀=90°/270°→TE、φ₀=0°/180°→TM）；100× NA=0.7 收集+100 µm 针孔+带通+光谱仪；SI 含 S2 模态色散/S3 耦合模方程/S5 对称性/S6 取向模型——3R-MoS₂ SHG 偏振工程。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 光源 | Levante IR fs；1200 nm 与 1500 nm；Glan-Taylor+半波片 | §装置配置 |
+| 光路 | 激发 100× NA=0.5；收集 100× NA=0.7；100 µm 针孔；共聚焦透射 SI Fig.S2 | §装置配置 |
+
+**适用边界**：页面提取限方法节（SHG 偏振操控效率在结果）；完整推导在 SI（S2/S3/S5/S6）。
+**代表作**：本文（arXiv:2603.00562）
+*方法卡回补 2026-09-28*

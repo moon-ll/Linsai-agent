@@ -79,3 +79,13 @@ related: []
 
 _暂无关联概念_
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光谱学人工智能综述的分类学框架（正/逆问题统一 + 四组件组织 + 编码器选型逻辑）
+
+**原理**：统一问题定义：正问题 molecule-to-spectrum（结构→光谱，替代量子化学模拟）与逆问题 spectrum-to-molecule（结构解析）；四组件框架：① 数据表示（光谱=向量/序列/图像；分子=描述符/SMILES/2D 图/3D 坐标）；② 正问题方法；③ 逆问题方法；④ 统一框架与跨模态整合。编码器选型：向量特征用 MLP、分子图用 GNN、坐标特征用物理信息神经网络（从坐标提取偶极导数/极化率）；逆问题输出为生成问题（Transformer 谱 token→SMILES，或 MDP+关系网络/蒙特卡洛树搜索逐步构图）或 encoding-prediction（MEDUSA/CANOPUS/CandyCrunch 等子结构预测）；开源仓库 github.com/MINE-Lab-ND/SpectrumML_Survey_Papers 收录论文与数据集（NMRshiftdb2/NIST17/20/QM9/MD17 等）。
+
+**适用边界**：综述分类学（无统一数值基准）；AI 方法泛化性与可解释性为领域公认瓶颈。
+**代表作**：本文（arXiv:2502.09897）；仓库：MINE-Lab-ND/SpectrumML_Survey_Papers
+*方法卡回补 2026-09-28*

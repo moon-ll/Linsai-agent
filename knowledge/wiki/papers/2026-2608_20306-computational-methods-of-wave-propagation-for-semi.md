@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_20306-computational-methods-of-wave-propagation-for-semi"
 type: "papers"
 created: "2026-08-29T14:08:23Z"
-updated: "2026-09-26T05:00:33Z"
+updated: "2026-09-29T10:58:21Z"
 tags: ["deepxiv-论文库", "深度解析", "固体HHG传播效应 / Maxwell-SBE耦合模拟"]
-related: ["2026-2512_13311-a-precision-apparatus-for-high-harmonic-spectrosco", "2512.13311", "2607.27847", "Computational Methods of Wave Propagation for Semiclassical Models of High Harmonic Generation in Bulk Solids", "FROG", "Krausz", "三步模型", "偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）", "相位匹配"]
+related: ["2026-2512_13311-a-precision-apparatus-for-high-harmonic-spectrosco", "2512.13311", "2607.27847", "2608.20306", "Computational Methods of Wave Propagation for Semiclassical Models of High Harmonic Generation in Bulk Solids", "FROG", "Krausz", "三步模型", "偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）", "相位匹配", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2026-2608.20306-computational-methods-of-wave-propagation-for-semi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:04Z"
 merged_from: ["wiki/papers/2608.20306.md"]
-
-
 ---
 
 • # Computational Methods of Wave Propagation for Semiclassical Models of High Harmonic Generation in Bulk Solids
@@ -181,16 +177,38 @@ Gap: 固体 HHG 的微观理论（SBE/TDDFT/三步模型）与实验对比时普
 - [arXiv 2608.20306](https://arxiv.org/abs/2608.20306)
 - 导入自 hermes 深度分析（2026-09-07T15:00:48Z）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：长度规范半导体 Bloch 方程 + 时域全矢量 Maxwell 耦合（固体 HHG 宏观传播模拟）
+
+**原理**：两带长度规范 SBE 耦合演化价-导带极化与布居（退相位 T₂ 直接入方程、收敛所需能带少）；材料参数取 VASP（PAW/PBE）沿 ΓX 的能带与跃迁偶极矩拟合余弦级数（保证 BZ 边界周期平滑）；SBE 输出带间+带内电流作 Maxwell 方程源项，RK4 + 六阶空间导数推进，前后 1.0 µm 真空缓冲；Lorentz 振子模型处理折射率；Lightwave Explorer（CUDA）实现。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | 硅 Fd3m；截断 540 eV；高斯展宽 σ=0.1；SCF 11×11×11 k 网格；能带 ΓX 间 40 k 点 | §1 |
+| SBE/传播 | SBE 微观电流 200 k 点收敛；dz≤λ_min/10；传播深度 5.0 µm（16 CPU 98% 效率，5.5 h，~10 GB） | §2 |
+
+**适用边界**：两带近似截断多带 HHG 通道；余弦级数拟合必须保 BZ 边界平滑否则传播发散；晶格坐标→光束坐标转换假设横向均匀；Lorentz 振子折射率为经验参数化。
+**代表作**：本文（arXiv:2608.20306）；实现平台：Lightwave Explorer
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2026-2512_13311-a-precision-apparatus-for-high-harmonic-spectrosco]]
 - [[2512.13311]]
 - [[2607.27847]]
+- [[2608.20306]]
 - [[Computational Methods of Wave Propagation for Semiclassical Models of High Harmonic Generation in Bulk Solids]]
 - [[FROG]]
 - [[Krausz]]
 - [[三步模型]]
 - [[偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）]]
 - [[相位匹配]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

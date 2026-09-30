@@ -1,23 +1,19 @@
 ---
-
-
 title: "2022-2212_02354-high-harmonic-generation-from-artificially-stacked-2d-crysta"
 type: "papers"
 created: "2026-08-29T08:09:55Z"
-updated: "2026-09-26T04:58:02Z"
+updated: "2026-09-28T04:58:12Z"
 tags: []
-related: ["2212.02354", "Berry曲率", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配"]
+related: ["2212.02354", "Berry曲率", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑边缘态", "相位匹配", "莫尔超晶格"]
 source_raw: "2022-2212.02354-high-harmonic-generation-from-artificially-stacked-2d-crysta.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:52Z"
 merged_from: ["wiki/papers/2212.02354.md"]
-
-
 ---
 
 • # High-harmonic generation from artificially stacked 2D crystals
@@ -111,15 +107,6 @@ merged_from: ["wiki/papers/2212.02354.md"]
 ### 潜在研究方向（Future Directions）：
 局限性与开放问题：（1）实验的扭转角对齐精度仅约5°，需更精确堆叠以构造真正均匀的莫尔超晶格；（2）需在小扭转角（约1-3°）莫尔体系中直接测量HHG与莫尔周期的相互作用——这是该论文提出的"上界预言"但尚未在实验中实现；（3）异质结（如MoS2/WSe2 type-II带对齐）中的HHG通道依赖性、共振激子增强效应仍未系统研究；（4）AA与AB之外的复杂堆叠（如菱形3R）的HHG对称性破缺需进一步澄清。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2212.02354]]
-- [[Berry曲率]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -140,3 +127,15 @@ merged_from: ["wiki/papers/2212.02354.md"]
 **适用边界**：对准精度约 ±5°（真正均匀小扭转莫尔超晶格未实现）；r_max~a_m 尺度相当仅为上界预言，莫尔-HHG 相互作用未直接测量；层间耦合微观效应（介电屏蔽/激子结合/能带杂化/应变/层间距调制）未区分；四层 AA 偶次轻微偏离 n²（传播或层间效应未定）；单一奇次谐波不足以确定堆垛构型（需双通道）；异质结（MoS₂/WSe₂ type-II）HHG 通道依赖与激子共振增强未系统研究；3R 菱形堆垛对称性破缺未澄清。
 **代表作**：Heide, Kobayashi, Johnson, Heinz, Reis, Liu, Ghimire（Stanford/SLAC），arXiv:2212.02354, Nanophotonics 12(3) (2023)；Ghimire 2011（固体 HHG 开山）；关联课题 general-moire-strong-field-probe-20260726
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2212.02354]]
+- [[Berry曲率]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[拓扑边缘态]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

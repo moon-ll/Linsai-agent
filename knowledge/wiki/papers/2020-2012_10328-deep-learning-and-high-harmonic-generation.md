@@ -1,23 +1,19 @@
 ---
-
-
 title: "2020-2012_10328-deep-learning-and-high-harmonic-generation"
 type: "papers"
 created: "2026-09-19T04:56:03Z"
-updated: "2026-09-26T04:57:58Z"
+updated: "2026-09-28T04:58:09Z"
 tags: []
-related: ["2012.10328", "Corkum", "Krausz", "general-quantum-geometry-inversion-20260726", "三步模型", "强场超快", "量子几何反演", "高次谐波产生"]
+related: ["2012.10328", "Corkum", "Krausz", "general-quantum-geometry-inversion-20260726", "三步模型", "强关联体系", "强场超快", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "2020-2012.10328-deep-learning-and-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-25T15:41:50Z"
 merged_from: ["wiki/papers/2012.10328.md"]
-
-
 ---
 
 • ---
@@ -128,18 +124,6 @@ HHG 自 1977 年由 Burnett 等人首次观测以来（BALDIS 1977, PRL 系列�
 
 **备注**：本论文发表于 2020 年，是 HHG 与深度学习交叉的早期里程碑工作之一，与该课题（general-quantum-geometry-inversion-20260726）的相关性主要体现在其提出的"NN 反演方法学"——尽管本文反演的是分子几何参数而非量子几何量，但"谐波谱 → 物理参数"的反问题框架、PINN/迁移学习数据增广策略、以及"分类 NN 作为谱学工具"的思想，均为后续固态 HHG 反演 Berry curvature、quantum metric 等量子几何量奠定了方法学基础。可作为课题中"AI 驱动反演方法"一节的前置参考文献。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2012.10328]]
-- [[Corkum]]
-- [[Krausz]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[三步模型]]
-- [[强场超快]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -161,3 +145,18 @@ HHG 自 1977 年由 Burnett 等人首次观测以来（BALDIS 1977, PRL 系列�
 **适用边界**：训练集完全来自 2D 单电子合成数据（实验数据微调为建议未实现）；局限于双/三原子模型（3D 真实分子/多电子 TDSE 需泛化迁移策略）；三参数同时变化时偶极预测精度受限且随幅度动态范围恶化；电荷相近异核分子偶极特征相似、单纯加深网络无法区分（需更多数据/特征工程）；反问题解的唯一性/病态性未讨论；Maxwell-HHG 耦合代理应用为预测未演示。
 **代表作**：Lytova, Spanner, Tamblyn, arXiv:2012.10328（NRC/渥太华/Vector）；关联课题 general-quantum-geometry-inversion-20260726（NN 反演方法学前置参考）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2012.10328]]
+- [[Corkum]]
+- [[Krausz]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[三步模型]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[量子几何反演]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

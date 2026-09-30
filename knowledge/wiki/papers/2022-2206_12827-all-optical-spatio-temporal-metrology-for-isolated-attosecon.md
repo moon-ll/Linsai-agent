@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2206_12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon"
 type: "papers"
 created: "2026-08-29T12:09:28Z"
-updated: "2026-09-26T04:58:01Z"
+updated: "2026-09-28T04:58:11Z"
 tags: []
-related: ["Berry曲率", "FROG", "RABBITT", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "FROG", "RABBITT", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 全光时空计量表征孤立阿秒脉冲
@@ -211,17 +207,6 @@ HHG产生过程中，电子在能带中的动力学编码了能带结构信息�
 - 蒸馏自全文（deep-read）
 - He L, Hu J, Sun S, He Y, Deng Y, Lan P, Lu P. "All-optical spatio-temporal metrology for isolated attosecond pulses." arXiv:2206.12827 [physics.optics]. 2022 Jun 26. 华中科技大学武汉国家光电实验室.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[FROG]]
-- [[RABBITT]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -243,3 +228,17 @@ HHG产生过程中，电子在能带中的动力学编码了能带结构信息�
 **适用边界**：仅演示低电离度 Ar 靶（20 Torr）——强电离条件时空耦合未验证；空间仅测 y 方向（x 未获取）；PCGPA 依赖初猜、高噪声收敛性问题；不同空间位置光谱相位连接需 surrogate 优化；亚 50 as 表征为理论论证未实验验证；气体靶演示（分子/固体 HHG 推广为展望）；单次测量非单发（延迟扫描累积）。
 **代表作**：He, Hu, Sun, He, Deng, Lan, Lu（华中科技大学武汉光电实验室）arXiv:2206.12827；Kim et al. Nat. Phys. 2013（非共线微扰空间门前作，线性 GDD 局限）；Dudovich 2006（in-situ 脉络）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[FROG]]
+- [[RABBITT]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

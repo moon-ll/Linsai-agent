@@ -1,24 +1,18 @@
 ---
-
-
 title: "激发态原子HHG后压缩态光的产生"
 type: "papers"
 created: "2026-08-28T10:40:50Z"
-updated: "2026-09-26T04:58:16Z"
+updated: "2026-09-28T04:58:26Z"
 tags: ["高次谐波", "量子光学", "压缩态", "激发态原子", "强场物理", "量子HHG"]
-related: ["2408.07577", "FROG", "general-quantum-geometry-inversion-20260726", "共振增强HHG", "双模压缩", "强场超快", "强场近似", "量子几何反转", "阿秒量子光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2408.07577", "FROG", "general-quantum-geometry-inversion-20260726", "共振增强HHG", "双模压缩", "强场超快", "强场近似", "量子几何反转", "量子度规", "阿秒量子光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2408.07577-squeezed-states-of-light-after-high-harmonic-generation-in-e.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:10Z"
 merged_from: ["wiki/papers/2408.07577.md"]
-
-
 ---
 
 # 激发态原子HHG后压缩态光的产生
@@ -192,6 +186,24 @@ merged_from: ["wiki/papers/2408.07577.md"]
 
 **来源**: Rivera-Dean et al., arXiv:2408.07577v2, 2025.
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体 HHG 后压缩光产生的量子光学 TDSE 理论（位移算符 + 二阶压缩算符分解）
+
+**原理**：长度规范/偶极/单电子近似下解与量子化场相互作用的 TDSE：电子初始第一激发态 |e⟩（可由共振 π-pulse 制备），驱动模相干态 |α_L⟩（|α_L|≫1）、其余模真空；关键算子结构：终态含位移算符 D(χ_e(t))（HHG 相干发射）与二阶算符 exp[−i/ℏ∫Q dτ]（产生/湮灭二次型 → 压缩）——HHG 后光场为压缩态；近似体系：忽略连续态贡献、Markov 类近似、原子间偶极无关联（有效性 N_atom g²≲1）；He⁺ 体系选型（电子始于基态时几乎无 HHG，|μ_gg|<|μ_eg|）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动场 | sin² 包络；I₀=10¹⁴ W/cm²；λ_L=800 nm；Δt≈16 fs | §数值参数 |
+| 原子体系 | He⁺：I_p,g=54.4 eV、I_p,e=13.6 eV | §数值参数 |
+
+**适用边界**：忽略连续态与电离通道；原子间关联假设（光介导关联平均为零，标准差 ~g(ω_L)⁴）；单电子近似（多电子关联缺失）。
+**代表作**：本文（arXiv:2408.07577）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -203,6 +215,7 @@ merged_from: ["wiki/papers/2408.07577.md"]
 - [[强场超快]]
 - [[强场近似]]
 - [[量子几何反转]]
+- [[量子度规]]
 - [[阿秒量子光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

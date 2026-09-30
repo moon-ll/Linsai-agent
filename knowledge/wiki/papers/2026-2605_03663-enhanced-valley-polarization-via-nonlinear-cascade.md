@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2605_03663-enhanced-valley-polarization-via-nonlinear-cascade"
 type: "papers"
 created: "2026-08-29T17:17:20Z"
-updated: "2026-09-26T04:59:54Z"
+updated: "2026-09-28T04:59:45Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学（valleytronics）/ 非线性手性光跃迁 / TMD 高能态量子几何"]
-related: ["Enhanced Valley Polarization via Nonlinear Cascaded Quantum-Geometric Selection Rules", "arpes", "pump-probe", "强场超快", "谷极化增强"]
+related: ["Enhanced Valley Polarization via Nonlinear Cascaded Quantum-Geometric Selection Rules", "arpes", "pump-probe", "强场超快", "莫尔超晶格", "谷极化增强"]
 source_raw: "2026-2605.03663-enhanced-valley-polarization-via-nonlinear-cascade.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:36Z"
 merged_from: ["wiki/papers/2605.03663.md"]
-
-
 ---
 
 # 非线性级联量子几何选择规则增强谷极化
@@ -183,5 +179,23 @@ Gap: 现有能谷极化研究几乎全在线性光学和带边（VB→CB）跃�
 - [[arpes]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 - [[谷极化增强]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非线性级联增强谷极化（trARPES + 时间-动量显微镜 + RCP/LCP 泵浦）
+
+**原理**：2H-MoTe₂（XUV 探测最顶层原子面）trARPES：21.6 eV（H9/515 nm 驱动）+ IR 1.2 eV/135 fs/2.7 mJ/cm² LCP/RCP 泵浦 + TOF 动量显微镜（65° 入射/Γ-M 面）——非线性级联增强谷极化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦 | IR 1.2 eV/135 fs/2.7 mJ/cm²；LCP/RCP | §研究方法 |
+| XUV 探针 | 21.6 eV（H9）；65° 入射/Γ-M | §研究方法 |
+
+**适用边界**：页面提取限方法框架（谷极化增强结果在正文）。
+**代表作**：本文（arXiv:2605.03663）
+*方法卡回补 2026-09-28*

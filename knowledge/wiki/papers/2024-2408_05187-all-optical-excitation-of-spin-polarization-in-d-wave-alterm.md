@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2408_05187-all-optical-excitation-of-spin-polarization-in-d-wave-alterm"
 type: "papers"
 created: "2026-08-29T03:24:01Z"
-updated: "2026-09-26T04:58:16Z"
+updated: "2026-09-28T04:58:26Z"
 tags: []
-related: ["2408.05187", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2408.05187", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2408.05187-all-optical-excitation-of-spin-polarization-in-d-wave-alterm.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:10Z"
 merged_from: ["wiki/papers/2408.05187.md"]
-
-
 ---
 
 • # All optical excitation of spin polarization in d-wave altermagnets
@@ -228,6 +224,26 @@ merged_from: ["wiki/papers/2408.05187.md"]
 4. **界面耦合**：altermagnet 与其他自旋电子学材料（heavy metals, ferromagnets）的界面处的 ultrafast torque 和自旋传递效应尚未被探索。
 5. **更高光子能量**：理论计算覆盖 1–3 eV，实验仅用 1.55 eV 泵浦，更宽光子能量范围的系统性实验可进一步验证理论预测的能量依赖性。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：RuO₂ 全光激发自旋极化的理论-实验闭环（Elk SOC 能带 + 费米黄金法则 + 24 角偏振 MOKE 平均）
+
+**原理**：理论：VASP 结构优化（PBE，500 eV，22×22×32 k 点，Dudarev U_eff=1.6 eV）→ Elk 全电势 LAPW 含 SOC 基态（完全局域极限 U=1.85 eV、J=0）→ k_z=0 切片插值能带与偶极矩阵元 → 费米黄金法则算动量分辨光致占据变化（高斯泵浦 τ_FWHM=40 fs，展宽 Γ=100 meV），得激发电子自旋密度 S_z^exc——全光（无磁场）激发自旋极化的交变磁通道。实验：PLD 外延 RuO₂(001)/TiO₂(001)（2–8 nm 厚度系列），室温时间分辨极向 MOKE：泵浦 1.55 eV/探测 3.10 eV 近正入射（<2°），泵浦偏振角 φ 相对 [100] 旋转控激发几何；每固定 φ 下探测偏振 0°–360° 以 15° 步长 24 个独立 Kerr 测量平均，消除各向异性载流子分布的非磁双折射伪信号。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP：PBE、500 eV、22×22×32 k 点、U_eff=1.6 eV；晶格 a=b=4.5331 Å、c=3.1241 Å；Elk：U=1.85 eV、J=0 | §第一性原理计算 |
+| 泵浦脉冲 | E(t)=E₀exp[−4ln2·t²/τ²]ê_φ；τ_FWHM=40 fs；Γ=100 meV | §光学激发模拟 |
+| PLD 生长 | 400 °C（RuO₂）/350 °C（TiO₂）；氧压 0.02 mbar；0.2 或 1 nm/min；KrF 10 Hz/150 mJ；厚度 2/3.5/6/8 nm | §样品制备 |
+| MOKE 平均 | 探测偏振 24 角（15° 步长）平均；泵浦 1.55 eV/探测 3.10 eV | §超快磁光克尔实验 |
+
+**适用边界**：24 角平均消除双折射伪信号的前提是各向异性响应为偶函数（残余系统误差需检验）；薄层 2–8 nm 的衬底应变影响交变磁序；费米黄金法则限弱激发微扰区。
+**代表作**：本文（arXiv:2408.05187）；工具链：VASP + Elk + PLD + TR-MOKE
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -239,6 +255,8 @@ merged_from: ["wiki/papers/2408.05187.md"]
 - [[pump-probe]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

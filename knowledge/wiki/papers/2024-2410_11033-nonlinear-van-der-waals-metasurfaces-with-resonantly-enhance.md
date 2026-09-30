@@ -181,3 +181,21 @@ Now I have sufficient information to produce the structured notes. Let me note: 
 - [[相位匹配]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：共振增强非线性 vdW 超表面的 SHG 设计（3R-MoS₂ Mie 共振 × 激子 × χ⁽²⁾ 色散三重耦合 + COMSOL undepleted pump）
+
+**原理**：3R-MoS₂ 高折射率支撑几何 Mie 共振：把亚波长盘阵列基频共振 λ_R 调到与泵浦共振（λ_pump≃λ_R），SHG 出现在 λ_R/2；周期选择（0.85 vs 1 µm）控制 λ_R/2 相对 A/B 激子（675/625 nm）位置，研究几何共振-激子吸收-χ⁽²⁾ 色散三重耦合；COMSOL 频域模拟：基频场线性激发作非线性极化源（undepleted pump），结构顶面积分得 SHG 强度，扫泵浦波长得光谱分辨 SHG。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品 | 3R-MoS₂（HQ Graphene）剥离到熔融石英；厚 110 nm（超表面 ≤λ_pump/13）；BIC 概念设计 90 nm | §样品与几何 |
+| 盘阵列 | 周期 0.85 µm 与 1 µm；0.85 µm 周期盘半径 0.267/0.305/0.355 µm；理论扫描 0.3 µm | §样品与几何 |
+| 带隙参考 | 体 3R-MoS₂ 带隙起始 ~960 nm；泵浦区 λ_pump>1000 nm，探测区 500–800 nm | §样品与几何 |
+
+**适用边界**：undepleted pump 近似（强泵浦耗尽效应缺失）；激子共振的介电函数色散取自文献拟合；厚度均匀性限制共振锐度。
+**代表作**：本文（arXiv:2410.11033）；模拟平台：COMSOL
+*方法卡回补 2026-09-27*

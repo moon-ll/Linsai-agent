@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2026-2606_16942-adiabatic-realization-of-anomalous-floquet-topological-syste"
 type: "papers"
 created: "2026-08-29T05:07:53Z"
-updated: "2026-09-26T05:00:05Z"
+updated: "2026-09-28T04:59:56Z"
 tags: []
-related: ["2606.16942", "Adiabatic realization of anomalous Floquet topological systems", "Berry曲率", "key-transient-quantum-phase-optical-20260726", "强场超快"]
+related: ["2606.16942", "Adiabatic realization of anomalous Floquet topological systems", "Berry曲率", "Chern数", "key-transient-quantum-phase-optical-20260726", "强关联体系", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.16942-adiabatic-realization-of-anomalous-floquet-topological-syste.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2606.16942"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:45Z"
 merged_from: ["wiki/papers/2606.16942.md"]
-
-
-
 ---
 
 • # Adiabatic realization of anomalous Floquet topological systems
@@ -240,6 +234,30 @@ Thouless提出的拓扑电荷泵（1D绝热循环驱动产生量子化输运）�
 - [[2606.16942]]
 - [[Adiabatic realization of anomalous Floquet topological systems]]
 - [[Berry曲率]]
+- [[Chern数]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：反常 Floquet 拓扑相的绝热实现（蜂巢光晶格六步参数循环 + 微运动面积绕数代理）
+
+**原理**：把 Thouless 电荷泵的绝热图像推广到二维蜂巢晶格：⁸⁷Rb BEC 装载三束激光干涉形成的二维蜂巢光晶格，三束光强 I₁/I₂/I₃ 分别控制三个最近邻隧穿 J₁/J₂/J₃（最大不平衡 ε，总强恒定），多频光晶格动态控制 A/B 子晶格偏移 Δ；在三维参数空间 (J₁−J₂, J₃−J₂, Δ) 中以六步循环（每步一次 Δ 扫过 + 一次主导隧穿交换）绕开 Δ=0 平面 Dirac 点围成的中心三角区，系统始终处于瞬时基态，实现 W₀=Wπ=2 反常 Floquet 拓扑相（避免近共振驱动的 Floquet 热化）；拓扑表征用物质波显微镜（放大 82、分辨率 <100 nm）测质心微运动面积作绕数代理，代理量 (d/a)²≈A 经 Δ(t)→−Δ(t) 差分抑制系统误差；装载从 Δ_max≫J 的强偏移 trivial 态沿绝热路径直接进入目标体态。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 平台 | ⁸⁷Rb BEC + 二维蜂巢光晶格（横向无晶格呈 1D 管阵列）；物质波显微镜放大 82、有效分辨率 <100 nm | 研究方法 |
+| 一维泵浦验证 | J₃≈0.15J_max 仍保持非平庸输运；Δ=2π·7 kHz、ε=0.5、I_max=7E_r、t_sweep=1 ms、t_swap=0.45 ms（方向性验证 1 ms）；实测位移比理想量子化小约 2.7 倍（初始第二带有限占据） | 主要发现与核心结论 |
+| 反常相测量 | 六步绝热循环质心微运动面积 A ≈ 0.3 A_u（理想色散less极限 A=A_u 对应 W₀=Wπ=2）；标定因子 0.33；ε=0.45、Δ_max=h·2.6 kHz、t_sweep=1 ms、t_swap=0.45 ms | 主要发现与核心结论 |
+| 拓扑相变 | 路径宽度 I*=(I₁−I₂)*/(εI_max)：−0.09 < I* < 0.09 区间路径穿闭合能带失绝热；区间外路径可收缩为点（平庸，(d/a)²→0） | 主要发现与核心结论 |
+| 无序鲁棒性（数值） | 近共振驱动 V_D∼0.2J 时转移概率降至 0.5；绝热协议 Δ_max/J>10 时直到 V_D∼0.6Δ_max 才降至 0.5（鲁棒性约提升 3 倍且可调优） | 主要发现与核心结论 |
+| 相互作用与周期 | 平均场相互作用与其他能量尺度相当时仍观测到反常相（近共振方案通常需 Feshbach 共振调零散射长度）；微运动面积随 T_drive 增大、呈 ~1.5 ms 振荡；T_drive>30 ms 时 Haldane 相窗口能隙降至 ~0.1 rad（可忽略） | 主要发现与核心结论 |
+
+**适用边界**：实测微运动面积仅为理想值约 30%（相互作用/有限绝热性/第二带占据/囚禁势/成像误差贡献未拆解）；仅平均场量级相互作用（强关联区未及）；可控无序未实验引入（鲁棒性为数值结果）；蜂巢光晶格中性原子平台（向真实二维材料的慢驱动几何化协议迁移未验证）；Haldane 相窗口极窄实验上不可用。
+**代表作**：Asteria, Kosch, Zahn 等（Hamburg/MLU/Eckardt 组），arXiv:2606.16942 (2026)。核心思想：'慢驱动 + 参数空间几何绕数'替代高频拍频——强场/阿秒泵浦-探测可借鉴低频几何化驱动协议规避热化，以闭合轨迹电流提取 Floquet 绕数。
+*方法卡回补 2026-09-28*

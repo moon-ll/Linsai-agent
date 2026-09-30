@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2502_14128-nonlinear-optical-responses-and-quantum-geometric-phases-in"
 type: "papers"
 created: "2026-09-26T13:36:01Z"
-updated: "2026-09-27T04:58:16Z"
+updated: "2026-09-28T04:58:41Z"
 tags: []
-related: ["Berry曲率", "Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems", "RABBITT", "general-quantum-geometry-inversion-20260726", "强场超快", "高次谐波产生"]
+related: ["Berry曲率", "Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems", "RABBITT", "general-quantum-geometry-inversion-20260726", "强关联体系", "强场超快", "量子度规", "高次谐波产生"]
 source_raw: "2025-2502.14128-nonlinear-optical-responses-and-quantum-geometric-phases-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2502.14128"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:47Z"
 merged_from: ["wiki/papers/2502.14128.md"]
-
-
-
 ---
 
 • # Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems：规范协变多带非线性光学响应框架与量子几何约束
@@ -134,6 +128,8 @@ I now have full information about the paper. Let me compile the structured notes
 - [[Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems]]
 - [[RABBITT]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强关联体系]]
 - [[强场超快]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
