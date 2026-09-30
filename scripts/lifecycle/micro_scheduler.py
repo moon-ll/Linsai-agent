@@ -260,12 +260,15 @@ def _current_round_done_count(jobs: List[Dict[str, Any]], round_num: int) -> int
 
 
 def _is_round_complete(jobs: List[Dict[str, Any]], proposal_id: str, round_num: int) -> bool:
-    """检查 proposal 的指定 round 是否全部完成。
+    """检查 proposal 的指定 round 是否全部完成（含 derived）。
 
     双重检查：
     1. 标签检查：pipeline_jobs 中该轮所有 job 的 status == done
     2. 产物检查：04_proposal/sections/ 下所有必需章节文件存在且非空
     两者都通过才判定完成，避免 job 标记 done 但产物缺失的假阳性。
+
+    注意：本函数保留"全量完成"语义，已不再用于轮转让出门槛（轮转改用
+    _is_core_round_complete），仅供历史兼容与全量收尾验证调用。
     """
     round_jobs = [j for j in jobs if j.get("round") == round_num]
     if not round_jobs:
@@ -273,6 +276,75 @@ def _is_round_complete(jobs: List[Dict[str, Any]], proposal_id: str, round_num: 
 
     # 标签检查：所有 job 都 done
     all_done = all(j.get("status") == JOB_STATUS_DONE for j in round_jobs)
+    if not all_done:
+        return False
+
+    # 产物检查：sections 目录下所有必需章节文件存在且非空
+    try:
+        from pathlib import Path
+        prop_dir = Path(__file__).parent.parent.parent / "research_proposals" / "optimizing" / proposal_id / "04_proposal"
+        required_sections = ["rationale.md", "content.md", "scheme.md", "full_review.md", "references.md"]
+        for sec in required_sections:
+            sec_path = prop_dir / "sections" / sec
+            if not sec_path.exists() or sec_path.stat().st_size < 50:
+                return False
+    except Exception:
+        # 产物检查出错时保守返回 False
+        return False
+
+    return True
+
+
+# v7.2.10: 轮转让出门槛改用核心完成判定——derived 类 job
+# （update_vision / update_method_manual）不算核心，每轮派发后会留 2-4
+# 个尾巴积压在所有课题。旧 _is_round_complete 要求"全部 done"才让出，
+# 导致 N 个课题都卡在末尾 derived 上、像 N 个课题同时处于"中间状态"，
+# 违反循环队列"完成一轮即让出"的契约。
+#
+# _is_core_round_complete 只看核心步骤（writer / critic / gap_identify /
+# lit_search / lit_read / lit_note / monitor / idea_review）——这些直接
+# 贡献申请书内容或章节评审，必须做完本轮才可让出。derived（2 类）由
+# 下一轮头部消化（_focus_proposal_for_slot 重入时优先派发剩余 derived）。
+_CORE_ROUND_STEPS = frozenset({
+    STEP_WRITER,
+    STEP_CRITIC,
+    STEP_GAP_IDENTIFY,
+    STEP_LIT_SEARCH,
+    STEP_LIT_READ,
+    STEP_LIT_NOTE,
+    STEP_MONITOR,
+    STEP_IDEA_REVIEW,
+})
+
+
+def _is_core_round_complete(jobs: List[Dict[str, Any]], proposal_id: str, round_num: int) -> bool:
+    """v7.2.10: 检查 proposal 指定轮次的**核心**步骤是否全部完成。
+
+    与 _is_round_complete 的区别：本函数排除 derived 类 job
+    （update_vision / update_method_manual）。这些 job 每轮追加、运行
+    成本低、不直接影响申请书章节内容，放到下一轮头部消化不影响主链路
+    质量，但能让所有课题立即让出焦点，避免 N 个课题同时卡"中间状态"。
+
+    双重检查：
+    1. 标签检查：本轮所有核心 step 的 status == done
+       （若该轮没有任何核心 step，视为未完成，避免新进课题被误判）
+    2. 产物检查：04_proposal/sections/ 下 5 个必需章节文件存在且非空
+
+    返回 True 时调度器应让出焦点；返回 False 时本课题继续持有焦点。
+    """
+    round_jobs = [j for j in jobs if j.get("round") == round_num]
+    if not round_jobs:
+        return False
+
+    # 核心 job 子集
+    core_jobs = [j for j in round_jobs if j.get("step") in _CORE_ROUND_STEPS]
+    if not core_jobs:
+        # 该轮没有任何核心 step（极端：新进课题尚未派生核心任务），
+        # 保守返回 False，让调度器继续推进派生链路
+        return False
+
+    # 标签检查：所有核心 job 都 done
+    all_done = all(j.get("status") == JOB_STATUS_DONE for j in core_jobs)
     if not all_done:
         return False
 
@@ -1329,8 +1401,11 @@ def _focus_proposal_for_slot(
                     # 进行中的轮次的全部任务已完成（产物+标签双检查通过）。
                     # 卡住（stuck）不由微调度器处理，交给 repair 和健康检查发现并修复，
                     # 修复后微调度器继续推进，保证每轮优化的连续性。
+                    # v7.2.10: 改用 _is_core_round_complete——derived 类（update_vision /
+                    # update_method_manual）不算核心，避免 N 个课题同时卡末尾 derived，
+                    # 违反"完成一轮即让出"的循环队列契约。derived 由下一轮头部消化。
                     current_round = completed_rounds + 1
-                    round_done = _is_round_complete(prev_jobs, prev_pid, current_round)
+                    round_done = _is_core_round_complete(prev_jobs, prev_pid, current_round)
                 # 更新快照：记录 prev_pid 当前轮次（无论是否让出）
                 last_seen[prev_pid] = completed_rounds
                 state["_last_round_seen"] = last_seen
@@ -1724,8 +1799,10 @@ def run_micro_scheduler(self, max_jobs: int = 1, time_limit_s: int = 240) -> Dic
     prop_state = self._get_proposal_state(focus_pid)
     current_round = prop_state.get("optimization_rounds", 0) + 1 if prop_state else 1
     jobs = self._get_jobs(focus_pid)
-    if _is_round_complete(jobs, focus_pid, current_round):
-        msg = f"{focus_pid} 本轮已完成，时段空闲"
+    # v7.2.10: 改用 core round complete——核心 done 即递增 rounds，让
+    # 课题让出焦点。derived 尾巴留给下轮头部消化，不再阻塞轮转。
+    if _is_core_round_complete(jobs, focus_pid, current_round):
+        msg = f"{focus_pid} 本轮核心已完成，时段空闲（derived 留待下轮头部消化）"
         if _log:
             _log.info(msg)
         # 递增 optimization_rounds（微调度器路径）
@@ -1876,6 +1953,10 @@ def run_micro_scheduler(self, max_jobs: int = 1, time_limit_s: int = 240) -> Dic
                     # 刷新 prop_state，避免使用过时数据
                     post_prop_state = self._get_proposal_state(proposal_id)
                     post_round = post_prop_state.get("optimization_rounds", 0) + 1 if post_prop_state else 1
+                    # 注：此处保留 _is_round_complete（全量完成）而非 _is_core_round_complete，
+                    # 因为后面紧跟 _check_and_transition（v6.9.60 晋级完整性门）——晋级
+                    # pending_review 必须保证所有 job（含 derived）已消化。v7.2.10
+                    # core round 改法只放宽轮转让出门槛，不影响晋级完整性。
                     if _is_round_complete(post_jobs, proposal_id, post_round):
                         # 递增 optimization_rounds（微调度器路径）
                         if post_prop_state:

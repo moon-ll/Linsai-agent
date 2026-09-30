@@ -93,16 +93,25 @@ class MicroSchedulerRotationTests(TestSuite):
         return ctrl
 
     def _patch_round_complete(self, round_results):
-        """Monkeypatch _is_round_complete，round_results = {round_num: bool}。
-        记录被查询的 round_num 以便断言。"""
+        """Monkeypatch _is_round_complete 与 _is_core_round_complete，
+        round_results = {round_num: bool}。记录被查询的 round_num 以便断言。
+
+        v7.2.10: 轮转让出门槛改用 _is_core_round_complete（核心完成判定），
+        故需同时 patch 两个函数——任意一个被查询都计入 queried_rounds。
+        """
         self._orig_is_round_complete = self.ms._is_round_complete
+        self._orig_is_core_round_complete = getattr(
+            self.ms, "_is_core_round_complete", None
+        )
         queried_rounds = []
 
-        def fake_is_round_complete(jobs, proposal_id, round_num):
+        def fake(jobs, proposal_id, round_num):
             queried_rounds.append(round_num)
             return round_results.get(round_num, False)
 
-        self.ms._is_round_complete = fake_is_round_complete
+        self.ms._is_round_complete = fake
+        if self._orig_is_core_round_complete is not None:
+            self.ms._is_core_round_complete = fake
         return queried_rounds
 
     def run_tests(self):

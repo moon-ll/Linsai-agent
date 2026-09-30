@@ -85,16 +85,26 @@ class RoundCompleteBreakTests(TestSuite):
 
         self.pid = pid
 
-        # Patch _is_round_complete 使用 tmp_root 路径，而非 __file__
+        # Patch _is_round_complete 与 _is_core_round_complete 使用 tmp_root 路径，
+        # 而非 __file__。v7.2.10 起轮转让出门槛改用 _is_core_round_complete，
+        # 故需同时 patch 两个函数——本测试场景两者语义相同（fixture 内核心
+        # 与 derived 都 done），二者都返回 True。
         tmp_root = self.tmp_root
         original_is_round_complete = self.ms._is_round_complete
+        original_is_core_round_complete = getattr(
+            self.ms, "_is_core_round_complete", None
+        )
 
-        def _patched_is_round_complete(jobs, proposal_id, round_num):
-            """使用 tmp_root 的 _is_round_complete 包装。"""
+        def _patched(jobs, proposal_id, round_num):
+            """使用 tmp_root 的产物检查包装。"""
+            from lifecycle.micro_scheduler import _CORE_ROUND_STEPS
             round_jobs = [j for j in jobs if j.get("round") == round_num]
             if not round_jobs:
                 return False
-            if not all(j.get("status") == "done" for j in round_jobs):
+            core_jobs = [j for j in round_jobs if j.get("step") in _CORE_ROUND_STEPS]
+            if not core_jobs:
+                return False
+            if not all(j.get("status") == "done" for j in core_jobs):
                 return False
             # 产物检查使用 tmp_root
             prop_dir = tmp_root / "research_proposals" / "optimizing" / proposal_id / "04_proposal"
@@ -104,7 +114,9 @@ class RoundCompleteBreakTests(TestSuite):
                     return False
             return True
 
-        self.ms._is_round_complete = _patched_is_round_complete
+        self.ms._is_round_complete = _patched
+        if original_is_core_round_complete is not None:
+            self.ms._is_core_round_complete = _patched
 
     def teardown(self):
         if self.tmp_root and self.tmp_root.exists():
@@ -218,11 +230,21 @@ class RoundCompleteBreakTests(TestSuite):
         # 测试 1（核心回归）: 循环内轮次完成后不再执行下一轮 job
         # bug 现场: R7 完成后循环继续，sync_checkpoint 创建 R8 job 并执行
         # 修复: break 阻止循环继续
+        #
+        # v7.2.10 改法后: 入口检查改用 _is_core_round_complete，若核心全 done
+        # （即使 derived pending）会直接返回。所以本测试改用"最后一个核心 job
+        # pending"——入口检查 False 进入循环，执行核心后核心+derived 全 done
+        # → 走"循环内完成"路径（_is_round_complete True）→ break。
         # ================================================================
-        # 构建 R1 的 25 个 job，其中最后一个 derived/update_method_manual 为 pending
         r1_jobs = self._build_complete_round_jobs(pid, 1)
-        # 将最后一个 job 设为 pending（即将执行）
-        r1_jobs[-1]["status"] = "pending"
+        # 找 references/writer（核心步骤）作为 pending——核心未全 done 才能进循环
+        target_pending = None
+        for j in r1_jobs:
+            if j.get("section_key") == "references" and j.get("step") == "writer":
+                target_pending = j
+                break
+        assert target_pending is not None, "fixture 缺少 references/writer"
+        target_pending["status"] = "pending"
 
         proposals_config = {
             pid: {
@@ -301,7 +323,15 @@ class RoundCompleteBreakTests(TestSuite):
             (prop_dir_b / sec).write_text("# " + sec + "\n\n" + "x" * 100, encoding="utf-8")
 
         r1_jobs_2 = self._build_complete_round_jobs(pid, 1)
-        r1_jobs_2[-1]["status"] = "pending"
+        # v7.2.10: 改用核心步骤作为 pending（避免入口 _is_core_round_complete
+        # 早返回让测试失效）。同测试 1 逻辑。
+        target_pending_2 = None
+        for j in r1_jobs_2:
+            if j.get("section_key") == "references" and j.get("step") == "writer":
+                target_pending_2 = j
+                break
+        assert target_pending_2 is not None, "fixture 缺少 references/writer"
+        target_pending_2["status"] = "pending"
 
         proposals_config_2 = {
             pid: {

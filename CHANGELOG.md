@@ -1,5 +1,61 @@
 # 变更记录
 
+## v7.2.10 - 2026-09-30 轮转让出门槛改 core round complete（5 弱课题解锁设计）
+
+用户裁决：「按选项 1 实施 core round complete 改法」
+
+### 背景
+
+看板（23:18）实证：5 个弱分课题（mos2 / new-idea / ssh-weyl / bsv-hhg /
+key-transient）都卡在"中间状态"——每课题末尾留 2-4 个 derived job
+（update_vision / update_method_manual）未消化。旧 `_is_round_complete`
+要求"本轮全部 job done"才让出焦点，导致 N 个课题都卡在末尾 derived
+上、像 N 个课题同时处于"中间状态"，违反循环队列"完成一轮即让出"
+的契约。
+
+### 改动
+
+1. **`scripts/lifecycle/micro_scheduler.py`**:
+   - 新增 `_CORE_ROUND_STEPS` frozenset（含 writer / critic /
+     gap_identify / lit_search / lit_read / lit_note / monitor /
+     idea_review 八个核心步骤）
+   - 新增 `_is_core_round_complete(jobs, proposal_id, round_num)` 函数
+     ——只检查核心步骤，derived 不计入完成门槛
+   - `_focus_proposal_for_slot` 与 `run_next` 入口检查改用
+     `_is_core_round_complete`（两处替换；保留旧 `_is_round_complete`
+     供 v6.9.60 晋级完整性门使用——L1956 注释说明）
+
+2. **`scripts/tests/test_core_round_complete.py`**（新增）：
+   - 21 个断言覆盖 10 个场景：核心 done 让出、缺核心不放行、
+     derived 不阻塞、monitor/idea_review 属核心、无核心 job 保守
+     False、空文件检测、跨轮互不干扰等
+
+3. **`scripts/self_test.py`**: 注册 `test_core_round_complete` 模块。
+
+4. **`scripts/tests/test_micro_scheduler_rotation.py`** 与
+   **`scripts/tests/test_round_complete_break.py`**: patch 兼容——
+     同步 patch `_is_round_complete` 与 `_is_core_round_complete`，
+     测试 fixture 中 pending job 从末尾 derived 改为 references/writer
+     （避免新代码入口早返回让测试失效）。
+
+### 设计契约
+
+- derived 类（update_vision / update_method_manual）不属于"核心"——
+  每轮派发会留尾巴，但运行成本低、不影响申请书章节内容
+- 核心 done → 课题立即让出焦点 → 队列轮转到下一课题
+- derived 留给课题下一次聚焦（queue 头部）时优先消化
+- 晋级 pending_review 仍走全量完成判定（v6.9.60 完整性门），
+  不影响晋级语义
+
+### 验证
+
+- `test_core_round_complete.py`：21/21 通过
+- `self_test --module`：2084/2089（v7.2.9 基线 2063/2068，净增 22 通过）
+  剩余 5 个失败为历史遗留（token 4 + orphan 1），与本次改动无关
+- 实证（执行后状态）：5 弱课题中 mos2 核心 22/27、ssh-weyl 16/23、
+  bsv 15/23、key-transient 19/23、new-idea 22/23，预计 1-3 个 tick
+  （15-45 分钟）即可解锁让出
+
 ## v7.2.9 - 2026-09-30 停滞分类串行依赖误判修复 + moire 人工退回优化
 
 用户裁决：「1退回优化+3修正」
