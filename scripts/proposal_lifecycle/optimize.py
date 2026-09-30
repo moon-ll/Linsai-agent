@@ -2452,7 +2452,18 @@ class OptimizeMixin:
         return m.group(1) if m else ""
 
     def _extract_score(self, critic_result: Dict[str, Any]) -> float:
-        """从 critic 输出中提取综合评分。"""
+        """从 critic 输出中提取综合评分。
+
+        v7.2.8 修复（健康检查发现）：critic 在评分档位依据小节会写出
+        公式推演「综合评分：0.35×0.84＋0.29×0.80…＝0.785 → 0.79」，
+        原 re.search 取第一个匹配会把权重值 0.35 当成综合分，污染 score_history。
+        修复：检测到「综合评分：x.xx」后跟 × * + ＝ 等算术/公式字符时跳过该候选，
+        在所有候选中选最后一个真正行尾/独立成行的综合分；若无干净候选，
+        回退加权维度计算。
+
+        实例：moire r8 full_review 09-30 02:39 BJT 被误提 0.35（实际 0.79），
+        触发 monitor score_drop 告警。详见 healthcheck 09-30 08h。
+        """
         output = critic_result.get("output", "")
         import re
         # 优先匹配 "综合评分：0.85" / "综合分 0.85"（v6.6.3：兼容 GLM-5.2 的简化输出）
@@ -2464,10 +2475,21 @@ class OptimizeMixin:
             r"评分[：:]\s*(0\.\d+)",
             r"(0\.\d+)\s*/\s*1(?:\.0+)?\b",  # 0.07 / 1 或 0.07 / 1.00
         ]
+        # v7.2.8: 收集所有候选，公式行（后跟 × * + ＝ → 等）一律跳过
+        _FORMULA_CHARS = ("×", "*", "+", "＝", "=", "→", "*", "·")
         for pattern in patterns:
-            match = re.search(pattern, output, re.IGNORECASE)
-            if match:
-                return float(match.group(1))
+            clean_candidate = None
+            for m in re.finditer(pattern, output, re.IGNORECASE):
+                val = m.group(1)
+                end = m.end()
+                tail = output[end:end + 4].lstrip()
+                # 公式行：紧跟 × * + ＝ = → 等算术/推导字符 → 跳过
+                if tail and tail[0] in _FORMULA_CHARS:
+                    continue
+                # 干净候选：记住最后一个干净值；优先返回最后干净候选
+                clean_candidate = (float(val), m.start())
+            if clean_candidate is not None:
+                return clean_candidate[0]
 
         # 回退：如果有维度分数，取加权平均
         dims = self._extract_dimension_scores(critic_result, min_output_len=300)

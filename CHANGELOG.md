@@ -1,5 +1,39 @@
 # 变更记录
 
+## v7.2.8 - 2026-09-30 _extract_score 公式行误解析修复：综合评分 × 权重值误提为综合分（健康检查发现）
+
+回归测试发现（2026-09-30 08h 健康检查）：
+- moire r8 full_review（2026-09-30 02:39 BJT 完成）critic 报告
+  `综合评分：0.35×0.84＋0.29×0.80＋0.24×0.70＋0.12×0.76＝0.785 → 0.79`
+  + `综合评分：0.79` 双匹配。原 `_extract_score` 用 re.search 取第一个匹配
+  → 把权重值 0.35 误提为综合分，污染 score_history（0.78 → 0.35 差 0.43），
+  触发 monitor score_drop 告警并写入 `monitor-alert-cache.json`。
+
+修复（scripts/proposal_lifecycle/optimize.py `_extract_score`）：
+1. 改用 re.finditer 收集所有候选，每个候选检测其后字符是否 × * + ＝ = → ·
+   等算术/推导字符，公式行（后跟运算符号）一律跳过。
+2. 对每个 pattern 的所有候选，取最后一个干净候选为综合分（最右/最末写法
+   通常是最终结论）。
+3. 所有 pattern 均无干净候选时回退加权维度计算（保留 v6.8.50 短输出防线）。
+4. 数据修复：moire r8 full_review score_history 0.35 → 0.79（按 critic 报告
+   末尾真实综合分）；moire last_score 0.35 → 0.79。
+5. monitor alert cache 中 score_drop:moire 误报清理。
+
+新增测试：scripts/tests/test_extract_score_formula_guard.py（8 用例全过）
+- moire r8 full_review 真实案例（公式行 0.35×... → 取 0.79）
+- 正常行尾综合分（无污染）
+- 公式带 → 推导（应跳过第一候选取第二）
+- 仅公式行 + 充足长度 → 回退加权维度 ~0.78
+- GLM-5.2 简化输出格式（综合分：0.85）
+- overall_score 英文格式
+- 空输出回退 0.0
+- 公式头 + 行尾干净候选混合 → 取行尾 0.85
+
+实证：
+- test_extract_score_formula_guard.py 8/8 通过
+- 全量 self_test 2063/2068 通过（v7.2.7 基线 + 1 新测试套件）
+- 9 项历史持续观察失败维持（token 冗余 4 + v7.2.4 边界 1 + 衍生超时 1 mock）
+
 ## v7.2.7 - 2026-09-30 停滞分类修复：proposal 不在 focus queue 时不降级为 queue_tail（健康检查发现）
 
 回归测试发现（2026-09-30 04h 健康检查）：
