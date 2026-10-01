@@ -2,18 +2,20 @@
 """
 test_derived_step_timeout.py — 衍生步骤超时值验证测试
 
-验证 v6.8.39 修复:
-    _run_update_vision_step / _run_update_method_manual_step 的 writer 调用
-    超时由 300s 放宽到 600s，与 v6.8.37 references/critic 修复策略一致。
+验证:
+    v6.8.39: _run_update_vision_step 超时 300s→600s（保持）。
+    v7.2.11: _run_update_method_manual_step 拆两阶段——阶段1（规划）
+    timeout=240s、阶段2（逐节执行）每动作 timeout=300s，不再有 600s
+    单会话（qgi r1 / attosecond r1 双超时实证全册读写负载超限）。
 
 背景:
-    key-transient r1 update_method_manual 实测超时(300s)（2026-08-13T19:05-19:10Z）。
-    该步骤是轮次链末端，300s 超时若持续触发，repair 重试 3 次耗尽后
-    轮次无法完成、课题卡死（与 v6.8.37 quantum-geometry 卡死同源）。
+    key-transient r1 update_method_manual 实测超时(300s)→v6.8.39 放宽
+    600s 仍超时（qgi/attosecond）→v7.2.11 拆阶段从根源降低单会话负载。
 
 验证点:
     1. update_vision 调用 _run_hermes 时 timeout=600
-    2. update_method_manual 调用 _run_hermes 时 timeout=600
+    2. update_method_manual 阶段1 timeout=240、阶段2 timeout=300
+    3. 阶段1超时失败透传 error 且带"阶段1"标记
 """
 
 import sys
@@ -85,37 +87,66 @@ class DerivedStepTimeoutTests(TestSuite):
         )
 
         # ================================================================
-        # 测试 2: update_method_manual 使用 timeout=600
+        # 测试 2: update_method_manual 两阶段（v7.2.11）
+        #   阶段1（规划）timeout=240，阶段2（逐节执行）timeout=300
         # ================================================================
+        import json as _json
         mock_self2 = self._make_mock_self(prop_dir)
+        _plan = _json.dumps({"actions": [
+            {"action": "add", "section": "新方法小节", "detail": "补充参数", "source_hint": ""},
+        ]}, ensure_ascii=False)
+        mock_self2._run_hermes.side_effect = [
+            {"success": True, "output": _plan, "error": "", "elapsed_s": 20},
+            {"success": True, "output": "已更新", "error": "", "elapsed_s": 40},
+        ]
+        # MagicMock 的 _parse_manual_plan 会返回 MagicMock（不可迭代为空），
+        # 显式返回真实动作列表
+        mock_self2._parse_manual_plan.return_value = [
+            {"action": "add", "section": "新方法小节", "detail": "补充参数", "source_hint": ""},
+        ]
         result2 = self.executor._run_update_method_manual_step(
             mock_self2, "test-proposal-20260101", {}
         )
         self.assert_true(
             result2.get("success"),
-            "update_method_manual 应执行成功",
+            "update_method_manual 应执行成功（两阶段）",
             f"result={result2}",
         )
-        call_args2 = mock_self2._run_hermes.call_args
-        timeout2 = call_args2.kwargs.get("timeout") if call_args2 and call_args2.kwargs else None
+        all_calls = mock_self2._run_hermes.call_args_list
         self.assert_eq(
-            timeout2, 600,
-            "update_method_manual 超时应为 600s（v6.8.39 修复）",
-            f"实际 timeout={timeout2}，call_args={call_args2}",
+            len(all_calls), 2,
+            "两阶段应恰好 2 次调用（1 规划 + 1 执行）",
+        )
+        t_plan = all_calls[0].kwargs.get("timeout")
+        t_exec = all_calls[1].kwargs.get("timeout")
+        self.assert_eq(
+            t_plan, 240,
+            "阶段1（规划）超时应为 240s（v7.2.11）",
+            f"实际 timeout={t_plan}",
+        )
+        self.assert_eq(
+            t_exec, 300,
+            "阶段2（逐节执行）超时应为 300s（v7.2.11）",
+            f"实际 timeout={t_exec}",
+        )
+        self.assert_true(
+            t_plan != 600 and t_exec != 600,
+            "不应再有 600s 单会话超时（v7.2.11 拆阶段后单会话负载更小）",
         )
 
         # ================================================================
-        # 测试 3: 超时失败时正确返回 error（回归保护）
+        # 测试 3: 阶段1超时失败时正确返回 error（回归保护）
         # ================================================================
         mock_self3 = self._make_mock_self(prop_dir)
         mock_self3._run_hermes.return_value = {
-            "success": False, "error": "超时(600s)", "elapsed_s": 600.0,
+            "success": False, "error": "超时(240s)", "elapsed_s": 240.0,
         }
         result3 = self.executor._run_update_method_manual_step(
             mock_self3, "test-proposal-20260101", {}
         )
         self.assert_true(
-            not result3.get("success") and "超时" in result3.get("error", ""),
-            "超时失败应透传 error",
+            not result3.get("success") and "超时" in result3.get("error", "")
+            and "阶段1" in result3.get("error", ""),
+            "阶段1超时失败应透传 error 并带阶段标记",
             f"result={result3}",
         )

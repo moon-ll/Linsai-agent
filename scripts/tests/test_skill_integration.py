@@ -435,8 +435,8 @@ class SkillIntegrationTests(TestSuite):
         )
         ex_src = (scripts / "lifecycle" / "executor.py").read_text(encoding="utf-8")
         self.assert_true(
-            "外部方法吸收" in ex_src and "wiki/methods" in ex_src,
-            "update_method_manual 应吸收 KB 方法页（方案可实施细节来源）",
+            "参数溯源" in ex_src and "wiki/methods" in ex_src,
+            "update_method_manual 应吸收 KB 方法页（v7.2.11 两阶段：阶段1 source_hint 规划 + 阶段2 参数溯源并入）",
         )
         lr_skill = (scripts.parent / ".hermes" / "skills" / "literature-reading"
                     / "SKILL.md").read_text(encoding="utf-8")

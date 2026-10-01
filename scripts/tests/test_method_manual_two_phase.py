@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""
+test_method_manual_two_phase.py — 手册更新两阶段生成（v7.2.11）单测
+
+背景：
+    旧实现单次 hermes 会话读全册（60-186KB）+ 压缩合并 + 写回，qgi r1 与
+    attosecond r1 双双 600s 超时。v7.2.11 拆两阶段：
+      阶段1（规划）：手册头部目录 + 体积统计 + 方案节选 → 更新计划 JSON
+      阶段2（逐节执行）：每动作独立 hermes 会话（≤300s），只改一个小节
+
+验证点：
+    1. 两阶段调用序列（阶段1规划 prompt + 每动作一个执行 prompt）
+    2. 超时从 600s 降为 240s（阶段1）/ 300s（阶段2）
+    3. 计划解析：代码块包裹 / 裸 JSON / 尾逗号 / 杂文 / 非法输出 None
+    4. 空计划（actions=[]）合法跳过 → success + skipped_reason
+    5. 阶段1失败 → 整体失败（带"阶段1"标记）
+    6. 阶段2部分失败 → 仍 success（applied 计数）
+    7. 阶段2全部失败 → 失败（带"阶段2"标记）
+    8. 手册超 60KB → 阶段1 prompt 含压缩任务要求
+    9. 计划文件 manual-update-plan.md 落盘
+"""
+
+import json
+import os
+import sys
+import shutil
+import importlib
+from pathlib import Path
+from types import SimpleNamespace
+
+from test_runner import TestSuite, create_isolated_env
+
+
+_PLAN_OK = json.dumps({
+    "actions": [
+        {"action": "add", "section": "泵浦探测序列", "detail": "新增双光子吸收泵浦参数", "source_hint": "pump-probe"},
+        {"action": "revise", "section": "数据采集", "detail": "补充采样率参数", "source_hint": ""},
+        {"action": "compress", "section": "理论模型对比", "detail": "合并三段重复推导", "source_hint": ""},
+        {"action": "merge", "section": "样品制备", "detail": "与制备流程合并", "source_hint": ""},
+    ]
+}, ensure_ascii=False)
+
+
+class MethodManualTwoPhaseTests(TestSuite):
+    """v7.2.11: update_method_manual 两阶段生成测试。"""
+
+    def __init__(self):
+        super().__init__("手册两阶段生成测试")
+        self.tmp_root = None
+        self.lc = None
+        self.calls = []
+
+    def setup(self):
+        self.tmp_root = create_isolated_env()
+        pid = "general-two-phase-test-20261002"
+        prop_dir = self.tmp_root / "research_proposals" / "optimizing" / pid
+        (prop_dir / "04_proposal").mkdir(parents=True, exist_ok=True)
+        (prop_dir / "04_proposal" / "proposal-draft.md").write_text(
+            "# 申请书\n\n" + "研究方案内容。" * 200, encoding="utf-8"
+        )
+        self.pid = pid
+        self.prop_dir = prop_dir
+
+        for mod_name in list(sys.modules.keys()):
+            if mod_name in ["lifecycle", "lifecycle.controller", "lifecycle.executor",
+                            "paths", "common", "proposal_lifecycle"]:
+                del sys.modules[mod_name]
+
+        # skill_loader 用空实现替换（隔离真实 skills 注入）
+        sys.modules["skill_loader"] = SimpleNamespace(
+            inject_block=lambda *a, **k: ""
+        )
+
+        controller = importlib.import_module("lifecycle.controller")
+        import paths
+        paths.PROJECT_ROOT = self.tmp_root
+        self.lc = controller.LifecycleCronController()
+        self.controller_mod = controller
+
+        self.calls = []
+
+    def teardown(self):
+        if self.tmp_root and self.tmp_root.exists():
+            shutil.rmtree(self.tmp_root, ignore_errors=True)
+
+    # ===== 工具 =====
+
+    def _patch_hermes(self, plan_output=_PLAN_OK, exec_ok=True, exec_fail_sections=None):
+        """Mock _run_hermes：第 1 次调用=阶段1 返回计划；后续=阶段2 逐动作。"""
+        calls = self.calls
+        calls.clear()  # 每次打桩清空调用记录（跨用例隔离）
+        fail_sections = set(exec_fail_sections or [])
+        state = {"n": 0}
+        lc = self.lc
+        prop_dir = self.prop_dir
+
+        def fake_run_hermes(profile, prompt, timeout=300):
+            state["n"] += 1
+            calls.append({
+                "profile": profile, "prompt": prompt,
+                "timeout": timeout, "idx": state["n"],
+            })
+            if state["n"] == 1:
+                return {"success": True, "output": plan_output, "error": "", "elapsed_s": 10}
+            # 阶段2：按 prompt 中是否含失败小节名决定成败
+            hit_fail = any(s in prompt for s in fail_sections)
+            if exec_ok and not hit_fail:
+                return {"success": True, "output": "已更新", "error": "", "elapsed_s": 30}
+            return {"success": False, "output": "", "error": "超时(300s)", "elapsed_s": 300}
+
+        lc._run_hermes = fake_run_hermes
+        lc._find_proposal_dir = lambda pid: prop_dir if pid == self.pid else None
+
+    def _make_manual(self, size=1000):
+        manual = self.prop_dir / "03_method" / "method-manual.md"
+        manual.parent.mkdir(parents=True, exist_ok=True)
+        manual.write_text("# 方法学手册\n\n" + "x" * size, encoding="utf-8")
+        return manual
+
+    # ===== 用例 =====
+
+    def test_two_phase_call_sequence(self):
+        """场景1: 1 次规划 + 4 次逐节执行，profile 全为 writer。"""
+        self._make_manual()
+        self._patch_hermes()
+        result = self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(result.get("success"), f"应成功: {result}")
+        self.assert_eq(len(self.calls), 5, "调用数应为 1 规划 + 4 执行")
+        first = self.calls[0]
+        self.assert_true("更新计划" in first["prompt"], "第 1 次调用应是规划 prompt")
+        for c in self.calls[1:]:
+            self.assert_true(
+                "小节级更新" in c["prompt"] or "手册路径" in c["prompt"],
+                "后续调用应是逐节执行 prompt",
+                f"prompt 缺执行标记: {c['prompt'][:60]}",
+            )
+        self.assert_eq(result.get("applied"), 4, "applied 应为 4")
+
+    def test_timeouts_reduced(self):
+        """场景2: 阶段1=240s，阶段2=300s，全程无 600s。"""
+        self._make_manual()
+        self._patch_hermes()
+        self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_eq(self.calls[0]["timeout"], 240, "阶段1 timeout 应为 240s")
+        for c in self.calls[1:]:
+            self.assert_eq(c["timeout"], 300, "阶段2 timeout 应为 300s")
+        for c in self.calls:
+            self.assert_true(
+                c["timeout"] != 600, "不应再出现 600s 单会话超时",
+                f"timeout={c['timeout']}",
+            )
+
+    def test_plan_parse_variants(self):
+        """场景3: 计划解析的四种输入形态。"""
+        p = self.lc._parse_manual_plan
+        # 裸 JSON
+        r1 = p(_PLAN_OK)
+        self.assert_eq(len(r1), 4, "裸 JSON 应解析 4 个动作")
+        # markdown 代码块包裹
+        r2 = p("说明如下：\n```json\n" + _PLAN_OK + "\n```\n以上。")
+        self.assert_eq(len(r2), 4, "代码块包裹应解析 4 个动作")
+        # 尾逗号
+        r3 = p('{"actions": [{"action": "add", "section": "A", "detail": "d",},],}')
+        self.assert_eq(len(r3), 1, "尾逗号应被修复并解析 1 个动作")
+        # 非法输出 → None
+        r4 = p("完全不是 JSON 的输出")
+        self.assert_true(r4 is None, "非法输出应返回 None")
+        # 合法空计划 → 空列表（与 None 区分）
+        r5 = p('{"actions": []}')
+        self.assert_eq(r5, [], "空 actions 应返回空列表而非 None")
+
+    def test_empty_plan_legal_skip(self):
+        """场景4: 空计划合法跳过 → success + skipped_reason。"""
+        self._make_manual()
+        self._patch_hermes(plan_output='{"actions": []}')
+        result = self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(result.get("success"), f"空计划应成功: {result}")
+        self.assert_eq(result.get("skipped_reason"), "empty_plan", "应标记 empty_plan")
+        self.assert_eq(len(self.calls), 1, "空计划只应调用 1 次（阶段1）")
+
+    def test_phase1_failure(self):
+        """场景5: 阶段1失败 → 整体失败带'阶段1'标记。"""
+        self._make_manual()
+        self._patch_hermes(plan_output="")  # 规划输出空 → 解析 None
+        # 改造：让阶段1调用直接失败
+        lc = self.lc
+        calls = self.calls
+
+        def fake(profile, prompt, timeout=300):
+            calls.append({"profile": profile, "prompt": prompt, "timeout": timeout})
+            return {"success": False, "output": "", "error": "超时(240s)", "elapsed_s": 240}
+
+        lc._run_hermes = fake
+        lc._find_proposal_dir = lambda pid: self.prop_dir
+        result = lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(not result.get("success"), "阶段1失败应整体失败")
+        self.assert_true("阶段1" in str(result.get("error", "")), f"错误应带阶段1标记: {result}")
+
+    def test_phase2_partial_failure(self):
+        """场景6: 阶段2部分失败 → 仍 success，applied 计数正确。"""
+        self._make_manual()
+        self._patch_hermes(exec_fail_sections=["数据采集", "样品制备"])
+        result = self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(result.get("success"), f"部分失败仍应 success: {result}")
+        self.assert_eq(result.get("applied"), 2, "applied 应为 2（4 动作 2 失败）")
+
+    def test_phase2_all_failure(self):
+        """场景7: 阶段2全部失败 → 失败带'阶段2'标记。"""
+        self._make_manual()
+        self._patch_hermes(exec_ok=False)
+        result = self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(not result.get("success"), "全部失败应返回失败")
+        self.assert_true("阶段2" in str(result.get("error", "")), f"错误应带阶段2标记: {result}")
+
+    def test_overcap_manual_requires_compress(self):
+        """场景8: 手册超 60KB → 阶段1 prompt 含压缩任务要求。"""
+        self._make_manual(size=70000)
+        self._patch_hermes()
+        self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        first_prompt = self.calls[0]["prompt"]
+        self.assert_true(
+            "压缩任务" in first_prompt and "compress" in first_prompt,
+            "超上限手册的阶段1 prompt 应含压缩要求",
+        )
+        # 未超上限时不应含压缩要求
+        self.calls.clear()
+        self._make_manual(size=1000)
+        self._patch_hermes()
+        self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(
+            "压缩任务" not in self.calls[0]["prompt"],
+            "未超上限手册不应触发压缩要求",
+        )
+
+    def test_plan_file_written(self):
+        """场景9: 计划文件 manual-update-plan.md 落盘。"""
+        self._make_manual()
+        self._patch_hermes()
+        result = self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        plan_path = Path(result.get("plan_path", ""))
+        self.assert_true(plan_path.exists(), f"计划文件应落盘: {plan_path}")
+        content = plan_path.read_text(encoding="utf-8")
+        self.assert_true("[add] 泵浦探测序列" in content, "计划文件应含动作明细")
+
+    def test_first_round_no_manual(self):
+        """场景10: 手册不存在（首轮）→ 正常走两阶段，阶段1 提示首轮创建。"""
+        manual = self.prop_dir / "03_method" / "method-manual.md"
+        if manual.exists():
+            manual.unlink()  # 清掉前序用例残留
+        self._patch_hermes()
+        result = self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(result.get("success"), f"首轮应成功: {result}")
+        self.assert_true(
+            "首轮创建" in self.calls[0]["prompt"],
+            "手册不存在时阶段1应提示首轮创建",
+        )
+
+    def run_tests(self):
+        self.test_two_phase_call_sequence()
+        self.test_timeouts_reduced()
+        self.test_plan_parse_variants()
+        self.test_empty_plan_legal_skip()
+        self.test_phase1_failure()
+        self.test_phase2_partial_failure()
+        self.test_phase2_all_failure()
+        self.test_overcap_manual_requires_compress()
+        self.test_plan_file_written()
+        self.test_first_round_no_manual()
+
+
+if __name__ == "__main__":
+    suite = MethodManualTwoPhaseTests()
+    try:
+        suite.setup()
+        suite.run_tests()
+    finally:
+        suite.teardown()
+    total = len(suite.results)
+    passed = sum(1 for r in suite.results if r.passed)
+    failed = [r for r in suite.results if not r.passed]
+    print(f"\n=== {suite.name} ===")
+    print(f"通过 {passed}/{total}")
+    for r in failed:
+        print(f"  ✗ {r.name}: {r.msg}")
+    sys.exit(1 if failed else 0)

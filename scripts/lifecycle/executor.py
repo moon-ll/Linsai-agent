@@ -1863,7 +1863,18 @@ def _run_update_vision_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict
 
 
 def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, Any]:
-    """v6.8.0: 根据申请书更新方法学手册，在方法层面补充细节。"""
+    """v6.8.0: 根据申请书更新方法学手册，在方法层面补充细节。
+
+    v7.2.11: 拆两阶段生成——旧实现单次 hermes 会话读全册（实测 60-186KB）
+    + 压缩合并 + 写回，qgi r1 与 attosecond r1 双双 600s 超时（手册读写
+    量远超单会话负载）。改法：
+      阶段1（规划）：只喂手册头部目录区 + 体积统计 + 方案节选，产出
+        结构化更新计划 JSON（每动作一个小节级操作），输出小、耗时短。
+      阶段2（逐节执行）：每个动作独立 hermes 会话，只按标题定位并改写
+        该小节（单动作 ≤300s），单动作失败降级跳过不拖垮整步。
+    两阶段共享 skill 纪律注入；v6.10.41 压缩任务（>60KB 软上限）改为
+    阶段1强制纳入 compress 动作；事后膨胀检测保留。
+    """
     prop_dir = self._find_proposal_dir(proposal_id)
     if not prop_dir:
         return {"success": False, "error": "proposal 目录不存在"}
@@ -1883,26 +1894,14 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
     else:
         method_source = proposal_path.read_text(encoding="utf-8")[:8000]
 
-    # v6.10.41: 手册膨胀治理——手册被本步骤每轮读写，实测已涨到 60-186KB
-    # （quantum-geometry 186KB ≈ 单会话 5 万 token 的读写量，v6.9.60 的
-    # 纪律指令没能阻止增长）。三层防御：① 超软上限（60KB）时注入压缩
-    # 任务（目标 ≤40KB）；② 正常情况也只读目录与相关小节；③ 步骤后
-    # 检测本轮膨胀 >10% 记 warning，供 monitor/repair 观测。
     _manual_size = manual_path.stat().st_size if manual_path.exists() else 0
     _MANUAL_SOFT_CAP = 60000
-    _size_hint = ""
-    if _manual_size > _MANUAL_SOFT_CAP:
-        _size_hint = (
-            f"■ 压缩任务（当前手册 {_manual_size} 字符，超过 {_MANUAL_SOFT_CAP} 上限）：\n"
-            f"- 本轮以压缩合并为主：将语义重复/过时的条目合并精简，目标全册\n"
-            f"  ≤40000 字符；新增内容仅限本轮方案新引入的方法细节。\n"
-            f"- 定位重复只需读文件头部目录区与最近章节，不必逐字通读全册。\n\n"
-        )
+    # v7.2.11: 手册头部目录区（阶段1唯一需要读的册内内容）
+    _manual_head = ""
+    if manual_path.exists():
+        _manual_head = manual_path.read_text(encoding="utf-8")[:4000]
 
-    # v7.0.0: 手册质量纪律（唯一真相源/修订优先于追加/去重/无过程记录）
-    # 已收敛至 .hermes/skills/method-manual/SKILL.md 一节，经 skill_loader
-    # 注入；prompt 只保留编排契约（60KB 压缩任务 _size_hint、写入路径、
-    # 事后膨胀检测逻辑均不动）。fail-open：skill 缺失返回空串不阻塞。
+    # v7.0.0: 手册质量纪律收敛于 skill，两阶段均注入
     try:
         from skill_loader import inject_block
         _mm_skill = inject_block(
@@ -1911,27 +1910,126 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
     except Exception:
         _mm_skill = ""
 
-    prompt = (
-        f"请根据以下申请书的研究方案部分，更新方法学手册（{manual_path}）。\n\n"
-        f"要求：\n"
-        f"1. 在申请书思路基础上，补充具体方法细节：算法/实验步骤、关键参数、验证方式\n"
-        f"2. 说明潜在风险和替代方案\n"
-        f"3. 方法学手册是方法层面的补充文档，不要重复申请书的思路性叙述\n"
-        f"4. v7.0.5 外部方法吸收：检索知识库方法学专题页目录（knowledge/wiki/methods/，\n"
-        f"   文件名即方法名索引，含已验证参数表与文献出处），挑选与本课题方案相关的\n"
-        f"   方法页阅读，将其中本课题适用的方法与参数按\"参数溯源\"纪律并入手册\n"
-        f"   （来源=文献引用；手册没有的方法可新增小节，已有的按修订优先合并）。\n"
-        f"   方案中缺装置/序列/参数等可实施细节的部分，优先从方法页取材补齐依据。\n"
-        f"5. 直接写入文件 {manual_path}\n\n"
-        f"{_size_hint}"
+    # ============ 阶段1：更新计划（小输出、快会话） ============
+    _compress_req = ""
+    if _manual_size > _MANUAL_SOFT_CAP:
+        _compress_req = (
+            f"■ 压缩任务（当前手册 {_manual_size} 字符，超过 {_MANUAL_SOFT_CAP} 上限）：\n"
+            f"- actions 中必须包含至少一个 action=compress 的动作（目标全册 ≤40000 字符）。\n"
+            f"- 压缩定位只依据下方目录区与标题，不必通读全册。\n\n"
+        )
+
+    plan_prompt = (
+        f"请为方法学手册制定本轮更新计划（只输出计划，不写手册文件）。\n\n"
+        f"【手册现状】\n"
+        f"- 路径：{manual_path}\n"
+        f"- 体积：{_manual_size} 字符\n"
+        f"- 目录区（头部节选）：\n{_manual_head or '（手册尚不存在，首轮创建）'}\n\n"
+        f"【本轮方案内容（研究方案节选）】\n{method_source}\n\n"
+        f"{_compress_req}"
         f"{_mm_skill}\n"
-        f"【研究方案内容】\n{method_source}\n"
+        f"【输出格式】严格输出一个 JSON 对象（不要其它文字）：\n"
+        f'{{"actions": [{{"action": "compress|merge|revise|add", '
+        f'"section": "小节标题（新小节用拟新增标题）", '
+        f'"detail": "一句话说明改什么", '
+        f'"source_hint": "相关知识库方法页名（可空）"}}]}}\n\n'
+        f"要求：\n"
+        f"1. 最多 4 个动作，按优先级排序（超上限时 compress 最优先）\n"
+        f"2. 每个动作只针对一个小节，粒度要小到单会话可完成\n"
+        f"3. 方案新引入的方法细节优先 add/revise；语义重复的用 merge；超上限用 compress\n"
+        f"4. 可参考 knowledge/wiki/methods/ 文件名索引挑选 source_hint\n"
     )
-    # v6.8.39: 超时 300s→600s，与 v6.8.37 references/critic 修复策略一致。
-    # key-transient r1 该步骤已实测超时(300s)，重试耗尽会卡住轮次（轮次链末端）。
-    result = self._run_hermes("writer", prompt, timeout=600)
-    if not result.get("success"):
-        return {"success": False, "error": result.get("error", "更新方法学手册失败")}
+    # v7.2.11: 阶段1只做规划，输出小，240s 足够
+    plan_result = self._run_hermes("writer", plan_prompt, timeout=240)
+    if not plan_result.get("success"):
+        return {"success": False, "error": f"阶段1规划失败: {plan_result.get('error', '未知')}"}
+
+    # 解析计划 JSON（容忍 markdown 代码块包裹）
+    plan_text = plan_result.get("output", "")
+    actions = self._parse_manual_plan(plan_text)
+    if actions is None:
+        return {"success": False, "error": f"阶段1计划解析失败: {plan_text[:200]}"}
+
+    # 计划落盘（审计与下一轮对照）
+    plan_path = method_dir / "manual-update-plan.md"
+    try:
+        plan_lines = [f"# 手册更新计划（{now_utc()}，v7.2.11 两阶段）", ""]
+        for i, a in enumerate(actions, 1):
+            plan_lines.append(
+                f"{i}. [{a.get('action', '?')}] {a.get('section', '?')}"
+                f" — {a.get('detail', '')}"
+                f"（source: {a.get('source_hint', '') or '-'}）"
+            )
+        plan_path.write_text("\n".join(plan_lines) + "\n", encoding="utf-8")
+    except Exception:
+        pass
+
+    if not actions:
+        # 空计划 = 本轮无需更新（合法：方案无新方法细节且未超上限）
+        if _log:
+            _log.info(f"[{proposal_id}] method-manual 阶段1空计划，本轮跳过更新")
+        return {"success": True, "manual_path": str(manual_path),
+                "plan_path": str(plan_path), "applied": 0, "skipped_reason": "empty_plan"}
+
+    # ============ 阶段2：逐节执行（每动作独立小会话） ============
+    _MAX_ACTIONS = 4
+    applied, failed_actions = 0, []
+    for a in actions[:_MAX_ACTIONS]:
+        act = str(a.get("action", "revise"))
+        section = str(a.get("section", "")).strip()
+        if not section:
+            continue
+        detail = str(a.get("detail", ""))
+        source_hint = str(a.get("source_hint", "") or "").strip()
+        _src_line = ""
+        if source_hint and act in ("add", "revise"):
+            _src_line = (
+                f"- 参数溯源：优先读 knowledge/wiki/methods/{source_hint}.md"
+                f"（不存在则按文件名索引另选相关页），适用方法与参数按来源并入。\n"
+            )
+        _act_desc = {
+            "compress": f"压缩合并小节「{section}」：合并语义重复/过时条目，精简表述（目标单节 ≤8000 字符）",
+            "merge": f"将小节「{section}」与语义重复的小节合并为一个，保留最完整表述",
+            "revise": f"修订小节「{section}」：{detail}",
+            "add": f"新增小节「{section}」：{detail}",
+        }.get(act, f"处理小节「{section}」：{detail}")
+
+        exec_prompt = (
+            f"请对方法学手册执行一个小节级更新（只处理下述一个小节，不动其它部分）。\n\n"
+            f"手册路径：{manual_path}\n\n"
+            f"【任务】\n{_act_desc}\n"
+            f"{_src_line}"
+            f"\n【执行纪律】\n"
+            f"1. 按标题「{section}」在手册中定位（新小节追加到最相近主题之后；手册不存在则创建并写入该小节）\n"
+            f"2. 只读写该小节附近内容，不必通读全册\n"
+            f"3. 直接改写文件，保持其余小节原样\n"
+            f"4. 方法细节含：算法/实验步骤、关键参数（带单位）、验证方式、风险与替代方案\n\n"
+            f"{_mm_skill}\n"
+            f"【本轮方案依据（节选）】\n{method_source[:4000]}\n"
+        )
+        exec_result = self._run_hermes("writer", exec_prompt, timeout=300)
+        if exec_result.get("success"):
+            applied += 1
+        else:
+            failed_actions.append(f"{act}:{section}")
+            if _log:
+                _log.warning(
+                    f"[{proposal_id}] method-manual 阶段2动作失败"
+                    f"（{act}:{section[:40]}）: {exec_result.get('error', '')[:120]}"
+                )
+
+    if applied == 0:
+        return {
+            "success": False,
+            "error": f"阶段2全部动作失败: {','.join(failed_actions[:3])}",
+            "plan_path": str(plan_path),
+        }
+    if failed_actions:
+        if _log:
+            _log.info(
+                f"[{proposal_id}] method-manual 阶段2部分成功 "
+                f"{applied}/{len(actions[:_MAX_ACTIONS])}，失败: {failed_actions}"
+            )
     # v6.10.41: 事后膨胀检测（>10% 记 warning）
     try:
         _after_size = manual_path.stat().st_size if manual_path.exists() else 0
@@ -1944,7 +2042,54 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
                 )
     except Exception:
         pass
-    return {"success": True, "manual_path": str(manual_path)}
+    return {"success": True, "manual_path": str(manual_path),
+            "plan_path": str(plan_path), "applied": applied}
+
+
+def _parse_manual_plan(self, plan_text: str) -> Optional[List[Dict[str, Any]]]:
+    """v7.2.11: 解析阶段1输出的更新计划 JSON。
+
+    容忍 markdown 代码块包裹与前后杂文；返回动作列表（可能为空列表），
+    解析失败返回 None（与"合法空计划"区分）。
+    """
+    import re as _re
+    if not plan_text or not plan_text.strip():
+        return None
+    text = plan_text.strip()
+    # 剥离 ```json ... ``` 包裹
+    m = _re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, _re.DOTALL)
+    if m:
+        text = m.group(1)
+    else:
+        # 找第一个 { 到最后一个 }
+        s, e = text.find("{"), text.rfind("}")
+        if s == -1 or e == -1 or e <= s:
+            return None
+        text = text[s:e + 1]
+    try:
+        obj = json.loads(text)
+    except Exception:
+        # 二次尝试：常见尾逗号修复
+        try:
+            fixed = _re.sub(r",\s*([}\]])", r"\1", text)
+            obj = json.loads(fixed)
+        except Exception:
+            return None
+    if not isinstance(obj, dict):
+        return None
+    actions = obj.get("actions")
+    if not isinstance(actions, list):
+        return None
+    valid = []
+    for a in actions:
+        if isinstance(a, dict) and a.get("section"):
+            valid.append({
+                "action": str(a.get("action", "revise")),
+                "section": str(a.get("section", "")),
+                "detail": str(a.get("detail", "")),
+                "source_hint": str(a.get("source_hint", "") or ""),
+            })
+    return valid[:8]
 
 
 def _run_monitor_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, Any]:

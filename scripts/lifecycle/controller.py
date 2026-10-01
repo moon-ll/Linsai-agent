@@ -52,6 +52,7 @@ from .executor import (
     _run_monitor_step,
     _run_update_vision_step,
     _run_update_method_manual_step,
+    _parse_manual_plan,
     _run_idea_review_step,
     execute_job,
     execute_next_job,
@@ -445,6 +446,7 @@ exit 0
     _run_monitor_step = _run_monitor_step
     _run_update_vision_step = _run_update_vision_step
     _run_update_method_manual_step = _run_update_method_manual_step
+    _parse_manual_plan = _parse_manual_plan
     _run_idea_review_step = _run_idea_review_step
     _mark_degradation = _mark_degradation
     execute_job = execute_job

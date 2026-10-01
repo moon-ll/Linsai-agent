@@ -1,5 +1,58 @@
 # 变更记录
 
+## v7.2.11 - 2026-10-02 update_method_manual 拆两阶段生成（600s 超时根治）
+
+用户裁决：「拆成两阶段生成」（10-02 巡检发现 qgi r1 / attosecond r1 双双
+600s 超时，手册 60-186KB 全册读写远超单 hermes 会话负载）
+
+### 改动
+
+1. **`scripts/lifecycle/executor.py`**：`_run_update_method_manual_step`
+   重写为两阶段：
+   - 阶段1（规划，timeout=240s）：只喂手册头部目录区（4KB）+ 体积统计
+     + 方案节选（8KB），产出结构化更新计划 JSON（最多 4 个小节级动作：
+     compress/merge/revise/add）
+   - 阶段2（逐节执行，每动作 timeout=300s）：每动作独立 hermes 会话，
+     按标题定位只改一个小节；单动作失败降级跳过（applied>0 即整体成功）
+   - 新增 `_parse_manual_plan()`：容忍 markdown 代码块/尾逗号/杂文包裹；
+     非法输出 None 与合法空计划 [] 区分（空计划=本轮无需更新，成功跳过）
+   - 计划落盘 `03_method/manual-update-plan.md`（审计与下轮对照）
+   - v6.10.41 压缩治理保留：手册 >60KB 时阶段1 prompt 强制要求 compress 动作
+   - v7.0.5 方法页吸收迁移：阶段1 source_hint 规划 + 阶段2 参数溯源并入
+   - v6.10.41 事后膨胀检测（>10% warning）保留
+
+2. **`scripts/lifecycle/controller.py`**：导入并挂载 `_parse_manual_plan`。
+
+3. **`scripts/tests/test_method_manual_two_phase.py`**（新增，38 断言 10 场景）：
+   两阶段调用序列 / 超时 240+300（无 600）/ 计划解析五形态 / 空计划合法
+   跳过 / 阶段1失败 / 阶段2部分失败 / 阶段2全失败 / 超 60KB 压缩要求 /
+   计划落盘 / 首轮无手册。
+
+4. **`scripts/tests/test_derived_step_timeout.py`**：断言同步 v7.2.11 契约
+   （旧 600s 单调用 → 240s 规划 + 300s 执行；阶段1失败带标记）。
+
+5. **`scripts/tests/test_skill_integration.py`**：方法页吸收守卫同步
+   （"外部方法吸收"字样 → "参数溯源" + wiki/methods 双条件）。
+
+6. `scripts/self_test.py` 注册新模块；CHANGELOG/VERSION/AGENTS.md 同步。
+
+### 设计要点
+
+- 旧实现单会话读写全册（qgi 手册实测 90-120KB）→ 超时不是阈值问题而是
+  负载问题，拆阶段从根源降低单会话读写量
+- 阶段2单动作失败不再拖垮整步（旧实现任一次失败=整步失败=attempts
+  重试烧配额）；lc-repair 兜底链不变
+- 返回值新增 `plan_path` / `applied` / `skipped_reason` 字段供监控观测
+
+### 验证
+
+- `test_method_manual_two_phase.py`：38/38 通过
+- `test_derived_step_timeout.py`：8/8 通过（顺带消除了 mock 契约漂移）
+- `self_test --module`：2125/2130（v7.2.10 基线 2084/2089 失败 5 →
+  现失败 5，零新增失败；净增 41 断言全通过）
+- `--scenario`：16/16 通过
+- 待实证：qgi / attosecond 下轮 update_method_manual 触发时两阶段生效
+
 ## v7.2.10 - 2026-09-30 轮转让出门槛改 core round complete（5 弱课题解锁设计）
 
 用户裁决：「按选项 1 实施 core round complete 改法」
