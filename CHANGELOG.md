@@ -1,5 +1,62 @@
 # 变更记录
 
+## v7.2.12 - 2026-10-03 知识库结构补足三件套（概念层/MOC 导航/方法页毕业）
+
+用户裁决：「你规划方案，补足一下这些短板」（10-03 四维评估：concepts 66 页
+vs papers 2340、MOC 0 页、独立方法页 55 张、悬空 wikilink 1857 目标）
+
+### 改动
+
+1. **`scripts/kb_concepts_backfill.py`**（新增，零 LLM）：
+   - `--scan`：悬空 wikilink 频次扫描（排除课题 ID/噪声/合并 stub，
+     alias 归一化经 `knowledge/aliases.json` 规范名映射）
+   - `--worklist N`：发射概念撰写清单（`memory/concepts-backfill-worklist.json`，
+     consumed_by=ZCode，含 name/freq/priority_hint/sample_sources，
+     ZCode 撰写须过 kb_wiki v7.1.3 质量门）
+   - `--graduate`：方法卡毕业扫描——通用方法词（26 词表）在方法卡中
+     提及 ≥3 次且无独立方法页 → 发射毕业清单（四要素+参数溯源）
+   - 实测发现：论文方法卡描述 per-paper 几乎全唯一（1206/1217 不同名），
+     同名统计无意义，改用通用方法词表口径
+
+2. **`scripts/kb_moc_builder.py`**（新增，零 LLM）：
+   - 从 `categories.json`（kb_taxonomy 产出）的主题类分类生成 MOC 导航页
+   - 14 主题白名单 + 运维类黑名单；stub 去除；按 updated 排序展示 60 篇
+   - 幂等重建 + 孤儿 MOC 自动清理；`--dry-run/--apply`
+
+3. **`scripts/tests/test_kb_structure_backfill.py`**（新增，25 断言）：
+   排除规则/alias 归一化/优先级分档/worklist 格式/毕业阈值与已有页跳过/
+   MOC 白名单过滤/幂等/孤儿清理
+
+4. **`scripts/tests/test_monitor_cron_stale.py`**：修复周末专属缺陷——
+   fixture 按星期动态构造 "6,0" 调度与 v7.2.1 manifest 漂移检测冲突
+   （此前基线全部在工作日跑从未触发）；fixture 改用 MICRO_SCHEDULER_SCHEDULE
+   常量，测试 4 按当天断言正确语义（工作日告警/周末免检）
+
+5. `scripts/self_test.py` 注册 `test_kb_structure_backfill`。
+
+### 生产发射结果（10-03）
+
+- 概念工作清单：**150 项**（高频：高次谐波产生（HHG）208 次、固体 HHG
+  77 次、Corkum 64 次、Krausz 54 次等——alias 归一化后 HHG 系并入规范名）
+- 方法毕业候选：**19 个**（DFT 445 次、Berry 曲率 395 次、瞬态吸收 181 次、
+  TDDFT 144 次、TDSE 136 次、阿秒条纹 121 次、三步模型 109 次……）
+- MOC 导航页：**7 页已生成**（非线性光学 414 篇、固体HHG 308、阿秒科学
+  294、强场物理 162、量子光学 153、能谷电子学 118、表征方法 34）
+
+### 消费路径（ZCode 任务）
+
+- 概念页：`knowledge/wiki/concepts/<slug>.md`，目标 66→200+
+- 方法页毕业：`knowledge/wiki/methods/<slug>.md`，目标 55→74
+- MOC 由 `kb_moc_builder --apply` 幂等维护（taxonomy apply 后可刷新）
+
+### 验证
+
+- `test_kb_structure_backfill.py`：25/25 通过
+- `test_monitor_cron_stale.py`：7/7（含周末分支）
+- `self_test --module`：2150/2155（v7.2.11 基线 2125/2130 失败 5 →
+  现失败 5 零新增；净增 25 断言全通过）
+- 两脚本 `--self-check` 通过
+
 ## v7.2.11 - 2026-10-02 update_method_manual 拆两阶段生成（600s 超时根治）
 
 用户裁决：「拆成两阶段生成」（10-02 巡检发现 qgi r1 / attosecond r1 双双

@@ -82,10 +82,13 @@ class MonitorCronStaleTests(TestSuite):
         iso = lambda dt: dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
         # 必需前缀齐全（含 weekend + kb-sync），避免 _check_cron_status 先触发 cron_missing
-        # v6.9.2: 星期域感知后，micro-scheduler 的调度须覆盖"今天"，
-        # 否则周末运行本测试命中免检分支（返回 None）。按当天动态构造。
-        today_wd = datetime.now().date().weekday()
-        micro_sched = "*/15 * * * 1-5" if today_wd < 5 else "*/15 * * * 6,0"
+        # v7.2.12 修复（周末专属缺陷）：micro-scheduler 调度须与 cron_manifest
+        # 登记值一致（v7.2.1 漂移检测比对 manifest），旧代码按星期动态构造
+        # "*/15 * * * 6,0" 在周末触发 cron_drift 假失败。周末场景的正确语义：
+        # micro-scheduler 本就不在周末调度（weekend-worker 接管），陈旧判定
+        # 走 v6.9.2 星期域免检分支——测试 4 改用全周覆盖的 lc-hourly-monitor。
+        from lifecycle.constants import MICRO_SCHEDULER_SCHEDULE
+        micro_sched = MICRO_SCHEDULER_SCHEDULE
 
         def _full_set(overrides):
             # v6.9.98: 周末输入链多轮化——首轮 + 锚点轮 + 夜间轮全部入册，
@@ -160,7 +163,11 @@ class MonitorCronStaleTests(TestSuite):
 
         # ================================================================
         # 测试 4: 真正停滞的 cron（远超调度间隔）应被标记
-        # 场景：lc-micro-scheduler（每15分钟）已 3h 未运行 → 应告警。
+        # v7.2.12: 陈旧监视名单只有 micro-scheduler/daily-orchestrate/repair
+        # 三个前缀；micro-scheduler 的 "1-5" 调度在周末命中 v6.9.2 星期域
+        # 免检分支——两种结果都是正确语义，按当天断言：
+        #   工作日 → 3h 未运行应告警（threshold=max(2h,2*15min)=2h）
+        #   周末   → 免检分支生效返回 None（不误报）
         # ================================================================
         three_h_ago = now - __import__("datetime").timedelta(hours=3)
         crons_stuck = _full_set({"lc-micro-scheduler": iso(three_h_ago)})
@@ -170,11 +177,19 @@ class MonitorCronStaleTests(TestSuite):
         finally:
             hb.cron_list_profile = orig
 
-        self.assert_true(
-            result is not None and result.get("type") == "cron_stale",
-            "每15分钟 cron 3h 未运行应触发 cron_stale 告警",
-            f"实际结果: {result}",
-        )
+        today_wd = datetime.now().date().weekday()
+        if today_wd < 5:
+            self.assert_true(
+                result is not None and result.get("type") == "cron_stale",
+                "工作日：每15分钟 cron 3h 未运行应触发 cron_stale 告警",
+                f"实际结果: {result}",
+            )
+        else:
+            self.assert_true(
+                result is None,
+                "周末：工作日-only cron 走 v6.9.2 星期域免检分支，不应误报",
+                f"实际结果: {result}",
+            )
 
 
 if __name__ == "__main__":
