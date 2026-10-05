@@ -1,5 +1,49 @@
 # 变更记录
 
+## v7.2.13 - 2026-10-05 评审团亲审模式两轮（10 课题全量，引擎亲审 + 独立复核）
+
+用户指令：「你手动用评审团模式执行一轮所有课题的优化」（r1，10-03）+
+「你再跑一轮评审团模式优化所有课题」（r2，10-04/05）。按 quality-review
+skill 第五节 v6.10.55 亲审模式五步流程执行：定点核查→直接修改→复核→
+判定→收尾清账；每课题产物齐落 `06_panel/`（三视角 findings + 修改报告 +
+复核报告），r1 产物归档 `previous-20261003[-r1]/`。
+
+### 执行结果
+
+- **r1**：10 课题共发现 254 项（critical 8 / high 55），外科手术式修复
+  203 处，独立复核 10/10 通过、零未解决 critical。实质科学更正（均以
+  knowledge/ 全文为据）：quantum-geometry "Ikeda 红移 5–15%" 证伪改写、
+  berry [25] 振幅锚点与 MnPS₃ 磁结构、bsv [1] 光源参数、moire TDDFT
+  核时三章口径互斥统一 ≥10⁸。
+- **r2**：以 r1 复核遗留为精确靶子逐条消化 + 新鲜核查；引用密度专项
+  落地（bsv 40→27、order-parameter R8 方案安全合并 3 条 49→46、
+  key-transient 扩表 [8]/[17] 并全表首现重排 [1]–[42]）；r1 待核大面积
+  收口（berry 三项全消化、attosecond [13] 325 eV 销案、moire 5 条无页
+  文献 CrossRef 反查闭环、order-parameter 作者序一手 PDF 结案）。独立
+  复核 10/10 通过。
+- **new-idea Osumi[13] 0.3 eV 两轮 critical 闭合**：KB 全文缓存
+  （arXiv:2308.10117v2）摘要逐字命中"spin-orbit gap of ∼0.3 eV along
+  the ΓK"，正文无需改动。
+- **mos2 NP-1 定向返修**：r2 复核抓到修改报告落盘后未申报的 rationale
+  追加句，"在 SiO₂ 中"经 [2] Schubert 2014 全文缓存证伪（实为体相
+  GaSe），已按实证修正并恢复 references 凡例。
+- **ssh-weyl 清账**：r1 16 条历史遗留 16/16 磁盘取证清零；r2 期间管线
+  round-4 程序检测写入的 6 条经逐条 grep 核实为中间态陈旧账，全部清账。
+- **收尾清账**：`_lifecycle.json` 记录 `panel_completed_at` /
+  `panel_round_r2`；10 课题真开放 critical/high = 0。
+
+### 边界说明
+
+- sections diff 混有 10-01/10-02 前序管线在途编辑（工作区在 r1 前已有
+  270+ 条未提交改动，文件内无法拆分）；`_lifecycle.json` 含管线在途
+  状态（houston-kronig-penney-landau-zener 新课题注册、round-4 检测账）。
+- 两轮前置状态备份：`_archive/manual-panel-backup-20261003.tar.gz`、
+  `_archive/manual-panel-backup-20261004-r2-pre.tar.gz`。
+- 遗留待外部输入：各课题累计 ~30 项"待核"（转 10-05 文献专轮）、
+  new-idea arXiv:2406.02238 unseen 重叠裁决、key-transient 文献条数
+  42 超带删减策略（待用户确认）、quantum-geometry 03_method 手册侧
+  3 项待同步（update_method_manual 链交接）。
+
 ## v7.2.12 - 2026-10-03 知识库结构补足三件套（概念层/MOC 导航/方法页毕业）
 
 用户裁决：「你规划方案，补足一下这些短板」（10-03 四维评估：concepts 66 页
