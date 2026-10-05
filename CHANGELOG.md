@@ -1,5 +1,55 @@
 # 变更记录
 
+## v7.2.14 - 2026-10-05 数值口径表（跨章数值互斥根治，moire 根因对策 1）
+
+用户裁决：「先做1」（moire 根因分析主根因：五模块独立 writer 会话、
+数值散落无单一真相源，局部修复必产生口径漂移——R4-R8 每轮 4/4 章节
+复现，两遍 16 轮 0/5→1/5）
+
+### 机制（三层，零 LLM）
+
+1. **单一真相源**：每课题 `04_proposal/params.json`——key/canonical/
+   stale_patterns（旧值正则）/note 四字段
+2. **writer 注入**：`_run_writer_step` 构造口径表块传入
+   `_run_writer_optimize(params_supplement=...)`，强制"写入数值必须与
+   canonical 一致，发现 stale 旧值须同步修正全链所有位置"
+3. **事后校验**：writer 落盘后 grep 全 5 章节搜 stale_patterns，
+   冲突写 `05_review/params-conflicts.json`（warning 日志）；critic
+   评审前同一校验——冲突清单直接注入 critic prompt，"每条按
+   consistency_check 红线计 critical"（critic 不再需要跨章人工比对数值）
+
+fail-open：无 params.json → 全部 no-op（现有课题零影响）。
+
+### 改动
+
+- `scripts/lifecycle/params_registry.py`（新增）：load/format/check/
+  persist 四函数 + CLI（--check/--show/--seed）；模板含 moire R8 实锤
+  四冲突示例
+- `scripts/lifecycle/executor.py`：writer 双钩子（注入 + 落盘校验）、
+  critic 钩子（评审前校验 + 冲突清单注入）
+- `scripts/proposal_lifecycle/optimize.py`：`_run_writer_optimize` 与
+  `_run_critic` 各加一个透传参数
+- `scripts/tests/test_params_registry.py`（新增，21 断言）：三态加载/
+  渲染/命中定位/干净通过/非法正则容错/落盘/模板/集成注入
+
+### 生产验证（发布即实测）
+
+给 moire 播种后运行 `--check`：**立即命中真冲突**——`11,000 原子`
+旧值在 rationale×3 / content×8 / scheme×2 共 13 处残留（R8 critic 花
+整轮 1200s 会话发现的问题，零 LLM 0.5s 检出）。
+
+### 待办
+
+- moire 若裁决第三遍退回，R1 起自动携带口径表（注入+校验+critic红线）
+- qgi/order-p 等高数值密度课题遇到口径互斥时按 critic findings 播种
+  （`--seed` 幂等，改 entries 即可）
+
+### 验证
+
+- `test_params_registry.py`：21/21 通过
+- `self_test --module`：2171/2176（基线失败 5 零新增，净增 21 断言
+  全通过）
+
 ## v7.2.13 - 2026-10-05 评审团亲审模式两轮（10 课题全量，引擎亲审 + 独立复核）
 
 用户指令：「你手动用评审团模式执行一轮所有课题的优化」（r1，10-03）+
@@ -45,7 +95,6 @@ skill 第五节 v6.10.55 亲审模式五步流程执行：定点核查→直接�
   3 项待同步（update_method_manual 链交接）。
 
 ## v7.2.12 - 2026-10-03 知识库结构补足三件套（概念层/MOC 导航/方法页毕业）
-
 用户裁决：「你规划方案，补足一下这些短板」（10-03 四维评估：concepts 66 页
 vs papers 2340、MOC 0 页、独立方法页 55 张、悬空 wikilink 1857 目标）
 

@@ -372,11 +372,36 @@ def _run_critic_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
         _log.info(f"[{proposal_id}] AI 检测: ceiling={ai_check['ceiling']:.2f}, "
                   f"issues={len(ai_check['top_issues'])}")
 
+    # v7.2.13: 评审前零 LLM 口径校验——params.json 存在时把冲突清单
+    # 注入 critic prompt（发现正文数值与口径表不符 → 按 consistency_check
+    # 红线直接计 critical，无需 critic 自行跨章比对数值）
+    _params_check_text = ""
+    try:
+        from .params_registry import load_params, check_consistency, format_params_block
+        _pdata = load_params(prop_dir)
+        if _pdata:
+            _pchk = check_consistency(prop_dir, _pdata)
+            _params_check_text = format_params_block(_pdata)
+            if _pchk["conflicts"]:
+                _cl = "\n".join(
+                    f"- {c['key']}：旧值 `{c['stale_pattern']}` 残留于 "
+                    + ", ".join(f"{h['section']}×{h['count']}" for h in c['hits'])
+                    for c in _pchk["conflicts"]
+                )
+                _params_check_text += (
+                    f"\n⚠️ 程序化口径校验发现 {len(_pchk['conflicts'])} 个旧值残留"
+                    f"（以下位置与口径表互斥，每条按 indicator_red_lines."
+                    f"consistency_check 计 critical）：\n{_cl}\n"
+                )
+    except Exception:
+        _params_check_text = ""
+
     result = self._run_critic(
         proposal_id, prop_dir, project_type, round_num,
         critic_writer_timeout_s(section_key),  # v6.8.52: 大模块 1200s，其余 900s
         focus_section=focus_section, is_full_review=is_full_review,
         ai_check_result=ai_check,  # v6.8.7: 传入程序化检测结果
+        params_check_text=_params_check_text,  # v7.2.13
     )
     if not result.get("success"):
         return {"success": False, "error": result.get("error", "critic 失败")}
@@ -1328,6 +1353,18 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
         except Exception:
             section_baseline = None
 
+    # v7.2.13: 数值口径表注入——params.json 存在时，writer 必须按单一
+    # 真相源口径写作（根治跨章数值互斥：moire R4-R8 每轮 4/4 章节复现）。
+    # fail-open：无表 → 空串注入。
+    _params_supplement = ""
+    try:
+        from .params_registry import load_params, format_params_block
+        _params_data = load_params(prop_dir)
+        if _params_data:
+            _params_supplement = format_params_block(_params_data)
+    except Exception:
+        _params_supplement = ""
+
     writer_result = self._run_writer_optimize(
         proposal_id, prop_dir, project_type,
         critic_result={"output": report["output"]},
@@ -1339,9 +1376,27 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
         lit_supplement=lit_supplement,
         ai_check_result=ai_check,  # v6.8.7: writer 必须修复检测到的 AI 模式问题
         round_num=round_num,  # v6.10.26: 报告读盘按 section 分流
+        params_supplement=_params_supplement,  # v7.2.13
     )
     if not writer_result.get("success"):
         return {"success": False, "error": writer_result.get("error", "writer 失败")}
+
+    # v7.2.13: 落盘后零 LLM 口径校验——stale 旧值残留 grep 全章节，
+    # 冲突写 05_review/params-conflicts.json（下轮 critic 与 monitor 消费）
+    if _params_supplement:
+        try:
+            from .params_registry import run_check_and_persist
+            _pc = run_check_and_persist(prop_dir, round_num=round_num)
+            if _pc.get("active") and _pc.get("conflicts"):
+                if _log:
+                    _log.warning(
+                        f"[{proposal_id}] r{round_num} 口径校验："
+                        f"{len(_pc['conflicts'])} 个旧值残留 "
+                        f"（详见 05_review/params-conflicts.json）"
+                    )
+        except Exception as e:
+            if _log:
+                _log.warning(f"[{proposal_id}] 口径校验异常（fail-open）: {e}")
 
     # v6.9.54: 写入门卫——writer 落盘后、job 判定继续之前，确定性修复
     # 结构污染（references 工作日志剥离 / full_review 骨架重写）。

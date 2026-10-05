@@ -1065,6 +1065,7 @@ class OptimizeMixin:
         is_full_review: bool = False,
         missing_sections: Optional[List[str]] = None,
         ai_check_result: Optional[Dict[str, Any]] = None,
+        params_check_text: str = "",  # v7.2.13: 口径校验结论注入（含冲突清单）
     ) -> Dict[str, Any]:
         """派活给 critic profile 做对抗评审。
 
@@ -1270,6 +1271,7 @@ class OptimizeMixin:
             f"{focus_text}"
             f"{completeness_hint}"
             f"{ai_check_text}\n"
+            f"{params_check_text}\n"
             f"{enforcement_checklist_text}\n"
             f"{narrative_rules}\n"
             f"{_load_nsfc_writing_skill_text('critic')}\n"
@@ -1826,6 +1828,7 @@ class OptimizeMixin:
         missing_sections: Optional[List[str]] = None,
         ai_check_result: Optional[Dict[str, Any]] = None,
         round_num: int = 0,  # v6.10.26: section 感知读 critic 报告所需轮次
+        params_supplement: str = "",  # v7.2.13: 数值口径表注入块
     ) -> Dict[str, Any]:
         """派活给 writer profile 根据评审意见优化申请书。
 
@@ -2100,6 +2103,7 @@ class OptimizeMixin:
             f"{section_focus}"
             f"{missing_hint}"
             f"{lit_supplement}"
+            f"{params_supplement}"
             f"{ai_check_text}\n"
             f"{narrative_requirement}\n"
             f"请执行：\n"
