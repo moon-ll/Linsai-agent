@@ -109,6 +109,7 @@ python3 scripts/kb_distill.py --batch 5                  # 蒸馏最旧 5 篇（
 python3 scripts/kb_linker.py --apply                     # 图谱补边（蒸馏尾部自动跑）
 python3 scripts/kb_merger.py --dry-run                   # 重复页合并预览（周日限 5 对）
 python3 scripts/kb_merger.py --dedup-papers --dry-run    # 论文页双世代去重预览（确定性零 LLM，周日 job 自动执行）
+python3 scripts/kb_concepts_dedup.py --dry-run          # 概念页家族归并预览（确定性零 LLM）
 python3 scripts/kb_taxonomy.py                          # 分类候选预览
 python3 scripts/memory_reflow.py --reflow                 # 认知回流
 python3 scripts/sync_engine.py                            # 同步 hermes 产出
@@ -273,6 +274,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 - **编译质量 P0 修复（v7.1.4 用户裁决）**：① `has_fulltext` 字段回填（0.1% → 82.9%，按 arxiv_id 匹配 raw/pdfs/<filename>.pdf）；② `source_raw` 字段回填（65.3% → 94.2% 字段非空，0.4% → 99.4% 路径匹配）；③ 零要素页分类清理——825 张分四类：527 张 merged_into 重定向（保留，v7.1.0 双世代产物）+ 291 张深读笔记（保留，"林赛理解/核心要点"结构）+ 1 张 MOC（保留）+ **6 张真空 / 早期产物清理**（备份到 trash）。当前：论文页 2158、五要素齐全 61.0%（宽松判定）+ 深读笔记 13.5% + merged_into 24.4%。
 - **蒸馏率提升 + 模板统一（v7.1.5 用户裁决）**：① 五要素模板统一——179 张论文页 708 行标题行从旧版 `## 研究问题` 升级到 v7.0.5 标准 `## 研究问题（Research Question）`；行首 ## 锚定 + 每页首次匹配避免合并自区块误判；② 蒸馏器提速 50%——AUTO_BATCH_TIERS：`>300→30 篇/天`（之前 20）、`>150→15 篇/天`（之前 10）；③ 新增凌晨 02:50 蒸馏档 `lc-kb-distill-night`，与 12:50/18:50/周日20:00 形成 4 时段蒸馏节奏；`cron_manifest.py` + `framework.py` 同步注册；测试 `test_mechanism_hardening.py` 硬编码同步（20→30，10→15）、`test_monitor_cron_stale.py` `_full_set` 补 `lc-kb-distill-night` 防 monitor 拓扑对账误报。当前：论文页 2154、全 v7.0.5 标准 18.8% + 零深读笔记 / merged_into / MOC 等其它结构 99.4%、蒸馏率 47.9%（686 篇待蒸馏）。
 - **待办收尾（v7.1.6 用户裁决）**：① `aliases` 字段回填——756 张 arxiv_id 命名论文页（含 PDF stem 双名）+ 166 张 DOI/期刊命名论文页共 **922 张** → 覆盖率 0% → **42.8%**；② 5 篇幽灵论文页修复（2606.27963/2507.10252/2507.10206/2606.28809/2603.01427）——采集器误把 wiki stem 写入 source_raw 字段（自指 bug），清空 source_raw + 备注"raw/papers 不存在此论文"——保留页面内容，溯源链修复；③ `auto_grown` + `review_status` 字段补全——批量回填 1935 张：所有论文页 `auto_grown=true` + `review_status=pending`；merged_into/MOC 标记 `review_status=approved` → 覆盖率 10.2% → **100%**；④ 蒸馏率验证——修正后按 wiki `source_raw` 字段反查 raw/papers 真实蒸馏率 **93.6%**（1232/1316），远超 80% 目标，剩余 84 篇 arxiv_id 命名 raw 由 3 档 cron（02:50/12:50/18:50）按 90 篇/天节奏自动消化。当前：wiki/papers 2154，含 aliases 922（42.8%）、auto_grown/review_status 100%、has_fulltext=true 82.9%、source_raw 路径匹配 99.9%。
+- **概念页家族归并（v7.2.15 用户裁决）**：v7.2.12 概念补全工作清单被 ZCode 逐字消费未做别名归并，产生约 10 组「中文名__英文名」重复家族。`kb_concepts_dedup.py` 零 LLM 确定性归并——`_family_key` 家族分组（`__` 切分 + 拉丁尾巴剥离 + 前缀匹配）、正文厚度选主、变体转 stub（frontmatter `merged_into`）、≥80 字实质正文「## 合并自」并入主页、变体名注册 `knowledge/aliases.json`、幂等可重放；`--emit-revision` 把剩余薄页（<200 字或空 tags）发射 `memory/concepts-revision-worklist.json` 交 ZCode 按质量门标准修订。实测归并 7 家族、8 薄页进修订清单，回归 2188/2193（5 失败为预存在基线）。
 
 ---
 
@@ -384,7 +386,7 @@ python3 scripts/migrate.py
 
 ---
 
-*版本：7.2.14*
-*日期：2026-10-05*
+*版本：7.2.15*
+*日期：2026-10-06*
 *创建者：AI 编码代理*
 *上游资产来源：virtu-LinSai v2.7*

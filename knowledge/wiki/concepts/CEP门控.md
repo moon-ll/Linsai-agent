@@ -1,18 +1,3 @@
----
-title: "CEP门控"
-type: "concepts"
-created: "2026-08-29T06:00:39Z"
-updated: "2026-09-25T15:49:42Z"
-tags: []
-related: ["相对论等离子体镜面"]
-source_raw: ""
-growth_stage: "seedling"
-confidence: 0.5
-source_reliability: "reliable"
-sources: ["[\"{\"title\": \"briefing-research_briefing_2026-06-08.md\", "\"source_type\": \"briefing\"}\"]", "{"title": "briefing-research_briefing_2026-06-08.md", "source_type": "briefing"}"]
-updated_at: "2026-09-25T15:49:42Z"
-merged_from: ["wiki/concepts/CEP门控__Carrier-envelope_phase_gating.md", "wiki/concepts/CEP门控_载波包络相位门控.md", "wiki/concepts/CEP门控光波脉冲.md", "wiki/concepts/CEP门控光波脉冲控制相对论等离子体镜.md"]
----
 
 • # CEP门控（Carrier-Envelope Phase Gating）
 
@@ -39,4 +24,14 @@ merged_from: ["wiki/concepts/CEP门控__Carrier-envelope_phase_gating.md", "wiki
 ## 关联概念
 
 - [[相对论等离子体镜面]]
+<!-- /linsai-wikilinks -->
+
+## 合并自「CEP门控__CEP_gating」
+
+通过载波包络相位(CEP)门控对亚周期激光脉冲波形进行精准控制的技术，是光波电子学的关键手段。
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[光波电子学]]
 <!-- /linsai-wikilinks -->

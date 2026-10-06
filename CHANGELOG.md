@@ -1,5 +1,45 @@
 # 变更记录
 
+## v7.2.15 - 2026-10-06 概念页家族归并（零 LLM 去重 + 薄页修订工作清单）
+
+用户裁决：「现在执行」。背景：v7.2.12 概念补全工作清单被 ZCode 逐字
+消费、未做别名归并，长中文名概念页产生约 10 组「中文名__英文名」重复
+家族；76 页概念层中 27 页 <200 字薄页（36%）。
+
+### 机制（零 LLM，确定性）
+
+- **家族分组** `_family_key`：按 `__` 切分取首段，再剥离单下划线拉丁
+  尾巴（`固体高次谐波_Solid-state_HHG` → `固体高次谐波`）；中文变体
+  经前缀匹配（`other.startswith(stem + "_")`）归族
+- **选主**：家族内按正文厚度优先、tags 数量加权选 primary
+- **转 stub**：变体页 frontmatter 写 `merged_into`/`merged_at`，正文
+  置换为指向主页的跳转说明；≥80 字实质正文以「## 合并自「X」」节
+  追加并入主页面（不丢失内容）
+- **别名注册**：变体名登记 `knowledge/aliases.json`，检索侧归一命中主页
+- **幂等**：已 stub 页（`_is_stub`）跳过，重复 apply 零操作
+
+### 改动
+
+- `scripts/kb_concepts_dedup.py`（新增）：scan/plan/apply/emit 四段 +
+  CLI（--dry-run / --apply / --emit-revision / --self-check）；
+  `--emit-revision` 把归并后仍 <200 字或空 tags 的薄页发射到
+  `memory/concepts-revision-worklist.json`（ZCode 修订任务，标准即
+  kb_wiki v7.1.3 质量门：≥200 字 + ≥2 实质二级标题 + ≥1 wikilink +
+  tags 非空）
+- `scripts/tests/test_kb_concepts_dedup.py`（新增，17 断言）：
+  family_key 规则 / 家族扫描与选主 / 归并动作（stub + 并入 + 别名）/
+  幂等 / 薄页扫描，已注册 `self_test.py --module`
+
+### 生产验证（发布即实测）
+
+- `--apply` 归并 7 家族：CEP门控、三步模型、光波电子学、固体高次
+  谐波、相位匹配、相对论等离子体镜面、高次谐波产生；3 主页获得
+  并入内容（其余家族变体均 <80 字薄页，纯转 stub）
+- 重复 `--dry-run` 确认幂等：无同族多变体残留
+- `--emit-revision` 发射 8 张薄页进修订工作清单
+- 回归 `--module`：2188/2193（5 失败为预存在基线：token 冗余 4 +
+  orphan 兜底 1，与本次无关）
+
 ## v7.2.14 - 2026-10-05 数值口径表（跨章数值互斥根治，moire 根因对策 1）
 
 用户裁决：「先做1」（moire 根因分析主根因：五模块独立 writer 会话、
