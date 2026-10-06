@@ -57,6 +57,54 @@ _PROPOSAL_ID_RE = re.compile(r"^(general-|key-|PRJ-|UNIT-|cl_\d{8}_)")
 # 纯年份/编号/URL 噪声
 _NOISE_RE = re.compile(r"^(\d{4}|\d{4}[.)）]?|https?://|[a-z]+-\d{4}\.\d+)$", re.I)
 
+# v7.2.16 净化规则（用户裁决：知识库巡检移交前清洗发射清单）
+# 人名启发式：纯首字母大写西文单词（Corkum/Krausz/Keldysh……人物不属概念层）
+_PERSON_NAME_RE = re.compile(r"^[A-Z][a-z]{2,}$")
+# arXiv ID 裸引用（2607.19937）
+_ARXIV_ID_RE = re.compile(r"^\d{4}\.\d{4,5}(v\d+)?$")
+
+
+def _is_noise_concept(name: str) -> bool:
+    """悬空 wikilink 噪音判定（零 LLM，确定性）。
+
+    剔除七类：
+      1. 深读笔记标题（[[论文精读：...]] 指向笔记页的标题变体链接）
+      2. 项目标签（NSFC- 前缀）
+      3. 人名（纯首字母大写西文单词）
+      4. 裸 arXiv ID
+      5. 英文论文标题（西文长串 ≥4 空格，无中文）
+      6. 中文论文标题（含「——」；或含「：/作为」且长度达标题量级）
+      7. 同义变体经 CONCEPT_SYNONYMS 归一（在 scan 内处理）
+    """
+    if "论文精读" in name or name.startswith("NSFC-"):
+        return True
+    if _PERSON_NAME_RE.match(name):
+        return True
+    if _ARXIV_ID_RE.match(name):
+        return True
+    has_cjk = bool(re.search(r"[\u4e00-\u9fff]", name))
+    cjk_n = len(re.findall(r"[\u4e00-\u9fff]", name))
+    if not has_cjk and len(name.split()) >= 4:
+        return True
+    if "——" in name:
+        return True
+    if ("：" in name and cjk_n >= 10) or ("作为" in name and cjk_n >= 12):
+        return True
+    # 公式/数学符号噪音（Δ/2,f_k 之类）
+    if re.match(r"^[Δ∂∫∇ΣΩ]", name):
+        return True
+    return False
+
+
+# 同义词归一表：变体 → 规范名（频次累计到规范名，避免 ZCode 重复建页）
+CONCEPT_SYNONYMS = {
+    "谷电子学": "能谷电子学",          # 对齐 MOC 分类名「能谷电子学」
+    "Rashba自旋轨道耦合": "Rashba效应",
+    "PINN（物理信息神经网络）": "物理信息神经网络（PINN）",   # 括号序颠倒变体
+    "nonlinear Hall effect": "非线性霍尔效应",                # 中英同义
+    "高次谐波产生HHG": "高次谐波产生",                        # 已存在页的简写变体
+}
+
 # 通用方法词表（领域方法关键词；论文方法卡描述 per-paper 几乎全唯一，
 # 同名统计无意义——改按通用方法词在卡片正文的提及频次毕业）
 COMMON_METHOD_TERMS = [
@@ -171,9 +219,15 @@ def scan_dangling_concepts(min_freq: int = 2) -> List[Dict[str, Any]]:
                 continue
             if _NOISE_RE.match(target):
                 continue
-            freq[target] += 1
-            if len(samples.setdefault(target, [])) < 3:
-                samples[target].append(p.stem[:60])
+            # v7.2.16：噪音剔除 + 同义词归一（频次累计到规范名）
+            if _is_noise_concept(target) or _is_noise_concept(stem):
+                continue
+            canon = CONCEPT_SYNONYMS.get(target, CONCEPT_SYNONYMS.get(stem, target))
+            if canon in existing:
+                continue
+            freq[canon] += 1
+            if len(samples.setdefault(canon, [])) < 3:
+                samples[canon].append(p.stem[:60])
 
     result = []
     for name, c in freq.most_common():
@@ -245,6 +299,17 @@ def _self_check() -> List[str]:
     ))
     msgs.append("✓ 课题 ID 排除: " + str(bool(_PROPOSAL_ID_RE.match("general-mos2-20260905"))))
     msgs.append("✓ 噪声排除(年份): " + str(bool(_NOISE_RE.match("2020"))))
+    # v7.2.16 净化规则
+    msgs.append("✓ 噪音剔除(人名): " + str(
+        _is_noise_concept("Corkum") and _is_noise_concept("Krausz")
+        and not _is_noise_concept("RABBITT") and not _is_noise_concept("Berry 曲率")))
+    msgs.append("✓ 噪音剔除(标题/ID/标签): " + str(
+        _is_noise_concept("论文精读：某论文深读")
+        and _is_noise_concept("2607.19937")
+        and _is_noise_concept("NSFC-强场超快")
+        and _is_noise_concept("Edge states and quantum optical high-harmonic generation")))
+    msgs.append("✓ 同义词归一: " + str(
+        CONCEPT_SYNONYMS["谷电子学"] == "能谷电子学"))
 
     # 真实库冒烟（存在则扫，不存在跳过）
     if WIKI_PAPERS.exists():

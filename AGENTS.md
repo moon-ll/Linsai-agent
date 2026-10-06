@@ -275,6 +275,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 - **蒸馏率提升 + 模板统一（v7.1.5 用户裁决）**：① 五要素模板统一——179 张论文页 708 行标题行从旧版 `## 研究问题` 升级到 v7.0.5 标准 `## 研究问题（Research Question）`；行首 ## 锚定 + 每页首次匹配避免合并自区块误判；② 蒸馏器提速 50%——AUTO_BATCH_TIERS：`>300→30 篇/天`（之前 20）、`>150→15 篇/天`（之前 10）；③ 新增凌晨 02:50 蒸馏档 `lc-kb-distill-night`，与 12:50/18:50/周日20:00 形成 4 时段蒸馏节奏；`cron_manifest.py` + `framework.py` 同步注册；测试 `test_mechanism_hardening.py` 硬编码同步（20→30，10→15）、`test_monitor_cron_stale.py` `_full_set` 补 `lc-kb-distill-night` 防 monitor 拓扑对账误报。当前：论文页 2154、全 v7.0.5 标准 18.8% + 零深读笔记 / merged_into / MOC 等其它结构 99.4%、蒸馏率 47.9%（686 篇待蒸馏）。
 - **待办收尾（v7.1.6 用户裁决）**：① `aliases` 字段回填——756 张 arxiv_id 命名论文页（含 PDF stem 双名）+ 166 张 DOI/期刊命名论文页共 **922 张** → 覆盖率 0% → **42.8%**；② 5 篇幽灵论文页修复（2606.27963/2507.10252/2507.10206/2606.28809/2603.01427）——采集器误把 wiki stem 写入 source_raw 字段（自指 bug），清空 source_raw + 备注"raw/papers 不存在此论文"——保留页面内容，溯源链修复；③ `auto_grown` + `review_status` 字段补全——批量回填 1935 张：所有论文页 `auto_grown=true` + `review_status=pending`；merged_into/MOC 标记 `review_status=approved` → 覆盖率 10.2% → **100%**；④ 蒸馏率验证——修正后按 wiki `source_raw` 字段反查 raw/papers 真实蒸馏率 **93.6%**（1232/1316），远超 80% 目标，剩余 84 篇 arxiv_id 命名 raw 由 3 档 cron（02:50/12:50/18:50）按 90 篇/天节奏自动消化。当前：wiki/papers 2154，含 aliases 922（42.8%）、auto_grown/review_status 100%、has_fulltext=true 82.9%、source_raw 路径匹配 99.9%。
 - **概念页家族归并（v7.2.15 用户裁决）**：v7.2.12 概念补全工作清单被 ZCode 逐字消费未做别名归并，产生约 10 组「中文名__英文名」重复家族。`kb_concepts_dedup.py` 零 LLM 确定性归并——`_family_key` 家族分组（`__` 切分 + 拉丁尾巴剥离 + 前缀匹配）、正文厚度选主、变体转 stub（frontmatter `merged_into`）、≥80 字实质正文「## 合并自」并入主页、变体名注册 `knowledge/aliases.json`、幂等可重放；`--emit-revision` 把剩余薄页（<200 字或空 tags）发射 `memory/concepts-revision-worklist.json` 交 ZCode 按质量门标准修订。实测归并 7 家族、8 薄页进修订清单，回归 2188/2193（5 失败为预存在基线）。
+- **知识库巡检移交三缺口（v7.2.16 用户裁决）**：① 概念回补发射器净化——`kb_concepts_backfill.py` 加 `_is_noise_concept()` 七类确定性剔除（人名启发式/深读标题/arXiv ID/NSFC 标签/中英论文标题特征/公式符号）+ `CONCEPT_SYNONYMS` 同义词归一表（频次累计到规范名），150 项在途清单重发射为全干净版本（此前含 Corkum 64× 等人名噪音）；② 方法卡台账漂移重开——`kb_methods_backfill.py` 加 `_skip_by_ledger()`，no_method 页方法节到位后重新入选（素材随蒸馏/深读增长的状态漂移，v7.0.7 tagged 卡死的变体），5 页 A 级重开；③ MOC 7 页零 LLM 刷新。顺手根治 `test_derived_step_timeout` flaky（minimax 直调成功时 update_vision 走 v6.10.55 直调快路径绕过 hermes mock，setup 屏蔽 `executor.llm_router` 聚焦 hermes 路径）。回归 2202/2207（5 失败预存在）。
 
 ---
 
@@ -386,7 +387,7 @@ python3 scripts/migrate.py
 
 ---
 
-*版本：7.2.15*
+*版本：7.2.16*
 *日期：2026-10-06*
 *创建者：AI 编码代理*
 *上游资产来源：virtu-LinSai v2.7*

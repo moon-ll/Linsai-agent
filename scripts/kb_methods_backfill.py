@@ -68,6 +68,22 @@ BACKFILL_MARKER = "<!-- methods-backfill:v1 -->"
 # 台账终态（不再进入工作清单）
 _TERMINAL = ("ok", "no_method", "failed_final")
 
+
+def _skip_by_ledger(rec: dict, has_method_section: bool = False) -> bool:
+    """台账终态跳过判定（v7.2.16 状态漂移修复）。
+
+    no_method 语义是"ZCode 判定该页无方法素材"——但页面内容会随蒸馏/
+    深读更新增长：若现在页内已出现方法节（has_method_section=True），
+    素材已到位，no_method 属状态漂移，应重新入选（v7.0.7 tagged 卡死
+    缺陷的 no_method 变体）。
+    """
+    status = rec.get("status")
+    if status in ("ok", "failed_final"):
+        return True
+    if status == "no_method":
+        return not has_method_section
+    return False
+
 # 页内方法内容特征（A 级判定；命中 ≥2 视为有方法内容）
 _METHOD_FEATURES = (
     "参数表", "装置", "测量序列", "光路", "脉冲", "积分时间", "扫描",
@@ -368,7 +384,8 @@ def emit_worklist(batch: int, only_priority: bool = True,
             if page in seen:
                 continue
             seen.add(page)
-            if st["pages"].get(page, {}).get("status") in _TERMINAL:
+            if _skip_by_ledger(st["pages"].get(page, {}),
+                                item.get("has_method_section", False)):
                 continue
             targets.append({
                 "page": page,

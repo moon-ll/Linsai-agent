@@ -63,6 +63,17 @@ class KBStructureBackfillTests(TestSuite):
         (wiki / "papers" / "stub.md").write_text(
             "---\nmerged_into: x\n---\n# stub（已合并）\n[[高次谐波产生（HHG）]]",
             encoding="utf-8")
+        # v7.2.16 净化 fixture：噪音 wikilink + 同义项（每类 1 次，均应被滤）
+        (wiki / "papers" / "p6.md").write_text(
+            "# 论文6\n"
+            "[[Corkum]] 与 [[Krausz]] 是人名。\n"
+            "[[论文精读：某深读笔记标题]]\n"
+            "[[2607.19937]]\n"
+            "[[NSFC-强场超快]]\n"
+            "[[Edge states and quantum optical high harmonic generation]]\n"
+            "[[对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动]]\n"
+            "[[谷电子学]] 与 [[能谷电子学]]\n",
+            encoding="utf-8")
         # alias 映射：真实格式 key=规范名 value=[别名...]（knowledge/aliases.json）
         (self.tmp_root / "knowledge" / "aliases.json").write_text(
             json.dumps({"贝里相位": ["BP-alias", "berry-curvature"]},
@@ -123,15 +134,31 @@ class KBStructureBackfillTests(TestSuite):
         self.assert_true(
             "2020" not in names, "年份噪声应被排除",
         )
+        # ===== v7.2.16 悬空清单净化 =====
+        for noise in ("Corkum", "Krausz", "2607.19937", "NSFC-强场超快",
+                      "Edge states and quantum optical high harmonic generation",
+                      "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动"):
+            self.assert_true(noise not in names, f"噪音应被剔除: {noise[:30]}")
+        self.assert_true(
+            not any("论文精读" in n for n in names), "深读笔记标题变体应被剔除",
+        )
+        self.assert_true(
+            "谷电子学" not in names and "能谷电子学" in names,
+            "同义项应归一到规范名（能谷电子学）",
+            f"names={names}",
+        )
+        vv = next(i for i in items if i["name"] == "能谷电子学")
+        self.assert_eq(vv["freq"], 2, "同义项频次累计（谷电子学+能谷电子学 各 1 次）")
+
         hhg = next(i for i in items if "HHG" in i["name"])
         self.assert_eq(hhg["freq"], 3, "stub 不计数，3 篇论文引用=频次 3")
         self.assert_eq(hhg["priority_hint"], "low", "频次 3 → low（阈值 20/5）")
 
         # ===== 概念 worklist 发射 =====
         n = kb.emit_concepts_worklist(batch=50)
-        self.assert_eq(n, 1, "隔离库只有 1 个有效悬空概念")
+        self.assert_eq(n, 2, "v7.2.16 后有效悬空概念 2 个（HHG + 能谷电子学）")
         wl = json.loads(kb.CONCEPTS_WORKLIST.read_text(encoding="utf-8"))
-        self.assert_eq(wl["count"], 1, "worklist count 字段")
+        self.assert_eq(wl["count"], 2, "worklist count 字段")
         self.assert_eq(wl["consumed_by"], "ZCode", "consumed_by=ZCode")
         self.assert_true("emitted_at" in wl, "worklist 应含 emitted_at")
         self.assert_true(
@@ -159,6 +186,22 @@ class KBStructureBackfillTests(TestSuite):
         )
         gn = kb.emit_graduate_worklist()
         self.assert_true(gn >= 1, "毕业清单发射应至少 1 项")
+
+        # ===== v7.2.16 方法卡台账漂移修复（_skip_by_ledger） =====
+        import kb_methods_backfill as kmb
+        self.assert_true(kmb._skip_by_ledger({"status": "ok"}), "ok 终态跳过")
+        self.assert_true(kmb._skip_by_ledger({"status": "failed_final"}), "failed_final 跳过")
+        self.assert_true(
+            kmb._skip_by_ledger({"status": "no_method"}, False),
+            "no_method 且无方法节 → 仍跳过（无素材）",
+        )
+        self.assert_true(
+            not kmb._skip_by_ledger({"status": "no_method"}, True),
+            "v7.2.16: no_method 但方法节已到位 → 重开（状态漂移）",
+        )
+        self.assert_true(
+            not kmb._skip_by_ledger({}, True), "新页（无台账）不跳过",
+        )
 
         # ===== MOC 构建 =====
         cats = json.loads(moc.CATEGORIES_PATH.read_text(encoding="utf-8"))

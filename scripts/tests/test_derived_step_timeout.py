@@ -41,9 +41,16 @@ class DerivedStepTimeoutTests(TestSuite):
             ]:
                 del sys.modules[mod_name]
         self.executor = importlib.import_module("lifecycle.executor")
+        # v7.2.16: 屏蔽直调快路径——llm_router 真实可达时（如 minimax 无限额）
+        # update_vision 直调成功会绕过 _run_hermes，mock 落空致 flaky
+        # （实测：直调成功时 call_args=None，timeout 断言必挂）。
+        # 本套件焦点是 hermes 路径的 timeout 值，直调路径由生产验证覆盖。
+        self._orig_router = getattr(self.executor, "llm_router", None)
+        self.executor.llm_router = None
 
     def teardown(self):
-        pass
+        if getattr(self, "executor", None) is not None:
+            self.executor.llm_router = getattr(self, "_orig_router", None)
 
     def _make_mock_self(self, prop_dir: Path) -> MagicMock:
         """构造 mock self：_find_proposal_dir 返回临时目录，_run_hermes 记录调用。"""

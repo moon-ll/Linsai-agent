@@ -1,5 +1,58 @@
 # 变更记录
 
+## v7.2.16 - 2026-10-06 知识库巡检移交：发射器净化 + 台账漂移重开 + flaky 测试根治
+
+用户裁决：「仔细再检查一遍知识库，看看有没有需要移交 ZCode worklist
+处理的内容」。巡检四条 worklist 链路（概念回补 150 项在途 / 概念修订
+8 项在途 / 方法毕业 19 项在途 / 方法卡 backlog 已清零），发现并修复
+三类缺口。
+
+### 缺口 1：概念回补清单含毒（发射器无净化）
+
+150 项在途清单实测含 Corkum(64×)/Krausz(54×) 人名、「论文精读：…」
+深读笔记标题变体、裸 arXiv ID、NSFC- 项目标签、中英文论文标题、
+谷电子学/能谷电子学与 Rashba 双写同义项——ZCode 照单建页将重演
+v7.2.15 归并的重复灾难。
+
+- `kb_concepts_backfill.py` 新增 `_is_noise_concept()` 七类确定性
+  剔除（深读标题/项目标签/人名启发式/arXiv ID/英文长标题/中文标题
+  特征「——」「：」「作为」/公式符号 Δ 开头）+ `CONCEPT_SYNONYMS`
+  同义词归一表（频次累计到规范名，5 组变体归一）
+- 重发射：253 悬空 → 184 净化候选 → 150 项全干净清单（top：PINN/
+  Rashba效应/非线性霍尔效应/能谷电子学/强场超快光谱）
+
+### 缺口 2：方法卡台账状态漂移（素材到位仍卡死）
+
+`--scan` 显示 A 级 5 页（页内有方法节、无方法卡）但 `--worklist`
+发 0——`no_method` 被当终态，而页面内容随蒸馏/深读增长后素材已到
+（v7.0.7 tagged 卡死的 no_method 变体）。
+
+- `kb_methods_backfill.py` 新增 `_skip_by_ledger()`：no_method 且
+  `has_method_section=True` → 重新入选
+- 重发射：5 页 A 级（inline 重排）进清单；C 级 5 页无素材仍不发
+  （等蒸馏/深读补素材后自然升级）
+
+### 缺口 3：MOC 导航过期
+
+7 个 MOC 页论文数漂移（固体HHG 331 篇等），`kb_moc_builder.py
+--apply` 零 LLM 直接更新（不占 ZCode）。
+
+### 顺手根治：flaky 测试（update_vision timeout）
+
+`test_derived_step_timeout` 是否通过取决于 llm_router 真实可达性：
+minimax 直调成功时 update_vision 走 v6.10.55 直调快路径绕过
+`_run_hermes`，mock 落空 timeout=None 必挂（实测 7/8 → 修复后 8/8）。
+setup 屏蔽 `executor.llm_router = None` 聚焦 hermes 路径，teardown
+恢复。
+
+### 验证
+
+- 单测：test_kb_structure_backfill 39/39（新增 13 断言：七类噪音
+  剔除/同义归一频次累计/_skip_by_ledger 五态）
+- 全量回归 `--module`：2202/2207（5 失败为预存在基线：token 冗余
+  4 + orphan 兜底 1，与本次无关）
+- 生产：概念清单 150 项净化重发射、方法卡 5 页重开、MOC 7 页更新
+
 ## v7.2.15 - 2026-10-06 概念页家族归并（零 LLM 去重 + 薄页修订工作清单）
 
 用户裁决：「现在执行」。背景：v7.2.12 概念补全工作清单被 ZCode 逐字
