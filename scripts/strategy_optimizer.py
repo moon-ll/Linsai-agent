@@ -53,7 +53,87 @@ def _get_current_strategies() -> Dict[str, Any]:
 
 
 def _analyze_recent_activity(window_hours: int = 168) -> Dict[str, Any]:
-    """分析最近 N 天的派活活动。"""
+    """分析最近 N 天的派活活动。
+
+    v7.2.17: 数据源优先级改为 step_usage 账本（v6.10.55 JSONL 结构化
+    计量）——旧实现正则解析 linsai.log 的「对抗轮 / critic 评审 /
+    elapsed=」特征是 v6.7 时代日志格式，日志进化（lifecycle_cron 模块
+    名 / elapsed_s 字段名）后正则全部失配：活动恒零 → 建议恒等于现状
+    （10-07 实证 weekend-reflection 的 strategy_suggestions 里
+    suggested==current、avg_dispatch_per_day=0.0、total_success=0）。
+    账本无数据时回退旧日志正则（兼容旧环境）。
+    """
+    usage = _analyze_recent_activity_from_usage(window_hours)
+    if usage:
+        return usage
+    return _analyze_recent_activity_from_log(window_hours)
+
+
+def _analyze_recent_activity_from_usage(window_hours: int = 168) -> Dict[str, Any]:
+    """从 step_usage JSONL 账本统计活动（结构化，契约与旧日志口径一致）。"""
+    usage_dir = PROJECT_ROOT / "memory" / "usage"
+    if not usage_dir.exists():
+        return {}
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
+    daily_dispatch: Dict[str, int] = defaultdict(int)
+    daily_duration_sum: Dict[str, float] = defaultdict(float)
+    daily_duration_count: Dict[str, int] = defaultdict(int)
+    total_timeout = 0
+    total_success = 0
+    total_fail = 0
+
+    for jf in sorted(usage_dir.glob("step-usage-*.jsonl")):
+        try:
+            with open(jf, "r", encoding="utf-8", errors="replace") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except Exception:
+                        continue
+                    ts = rec.get("ts", "")
+                    try:
+                        at = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+                    except Exception:
+                        continue
+                    if at < cutoff:
+                        continue
+                    date_key = ts[:10]
+                    daily_dispatch[date_key] += 1
+                    el = rec.get("elapsed_s")
+                    if isinstance(el, (int, float)) and el >= 0:
+                        daily_duration_sum[date_key] += el
+                        daily_duration_count[date_key] += 1
+                    err = str(rec.get("error", ""))
+                    if "超时" in err or "timeout" in err.lower():
+                        total_timeout += 1
+                    if rec.get("success"):
+                        total_success += 1
+                    else:
+                        total_fail += 1
+        except Exception:
+            continue
+
+    if not daily_dispatch:
+        return {}
+    days = max(1, len(daily_dispatch))
+    total_dur = sum(daily_duration_sum.values())
+    total_cnt = sum(daily_duration_count.values())
+    return {
+        "days": days,
+        "avg_dispatch_per_day": round(sum(daily_dispatch.values()) / days, 1),
+        "avg_duration_s": round(total_dur / total_cnt, 1) if total_cnt else 0,
+        "total_timeout": total_timeout,
+        "total_success": total_success,
+        "total_fail": total_fail,
+        "source": "step_usage",
+    }
+
+
+def _analyze_recent_activity_from_log(window_hours: int = 168) -> Dict[str, Any]:
+    """旧口径：正则解析 linsai.log（v6.7 时代格式，降级 fallback）。"""
     log_file = LOGS_DIR / "linsai.log"
     if not log_file.exists():
         return {}
@@ -201,22 +281,26 @@ def suggest_strategies(window_hours: int = 168) -> Dict[str, Any]:
 
     # 规则 4：评分整体偏低
     if score_stats.get("avg_score", 0) > 0 and score_stats["avg_score"] < 0.3:
-        new_threshold = max(0.5, current["score_threshold"] - 0.05)
-        suggested["score_threshold"] = round(new_threshold, 2)
-        reasons.append(
-            f"平均分 {score_stats['avg_score']}，"
-            f"若阈值过严会导致大量'无提升退出'，建议 threshold "
-            f"{current['score_threshold']} → {new_threshold}"
-        )
+        new_threshold = round(max(0.5, current["score_threshold"] - 0.05), 2)
+        # v7.2.17: 边界值（threshold 已 0.5）不产生 X→X 空建议
+        if new_threshold != current["score_threshold"]:
+            suggested["score_threshold"] = new_threshold
+            reasons.append(
+                f"平均分 {score_stats['avg_score']}，"
+                f"若阈值过严会导致大量'无提升退出'，建议 threshold "
+                f"{current['score_threshold']} → {new_threshold}"
+            )
 
     # 规则 5：评分整体偏高
     if score_stats.get("avg_score", 0) > 0.7:
-        new_threshold = min(0.9, current["score_threshold"] + 0.05)
-        suggested["score_threshold"] = round(new_threshold, 2)
-        reasons.append(
-            f"平均分 {score_stats['avg_score']} 偏高，"
-            f"建议 threshold {current['score_threshold']} → {new_threshold} 提升质量门槛"
-        )
+        new_threshold = round(min(0.9, current["score_threshold"] + 0.05), 2)
+        # v7.2.17: 边界值（threshold 已 0.9 上限）不产生「0.9 → 0.9」空建议
+        if new_threshold != current["score_threshold"]:
+            suggested["score_threshold"] = new_threshold
+            reasons.append(
+                f"平均分 {score_stats['avg_score']} 偏高，"
+                f"建议 threshold {current['score_threshold']} → {new_threshold} 提升质量门槛"
+            )
 
     # 风险评估
     risk = "low"

@@ -219,6 +219,33 @@ def _move_to_queue_end(state: Dict[str, Any], proposal_id: str) -> None:
     state["queue"] = queue
 
 
+def _continuous_rotate_after_round(state: Dict[str, Any], focus_pid: str,
+                                   current_round: int) -> Optional[str]:
+    """v7.2.17: 完成一轮即连续轮转（替代 v6.8.20 的 slot_done 空转）。
+
+    根因：slot_done 空转是 4 时段短窗（3-5h）时代设计；v6.9.87 不间断
+    长窗（00:00-13:00）后代价放大——10-07 实证：课题 00:20 完成轮次后
+    空转 12.7h，9 课题闲置、5 课题饿 48h+。且 run 主流程的 slot_done
+    短路检查在 v6.9.90「窗口内完成即切换」之前 return，两套机制冲突。
+
+    行为：快照对齐（_last_round_seen 防下次切入误切）+ 移队尾 +
+    指向队头；返回下一课题 pid（无切换返回 None）。不写任何
+    slot_X_done 标记（跨时段消费逻辑保留兼容旧残留）。
+    """
+    state.setdefault("_last_round_seen", {})[focus_pid] = current_round
+    _move_to_queue_end(state, focus_pid)
+    queue = state.get("queue", [])
+    nxt = queue[0] if queue else None
+    if nxt and nxt != focus_pid:
+        for _i, _p in enumerate(queue):
+            if _p == nxt:
+                state["last_proposal_index"] = _i
+                break
+        state["last_proposal_id"] = nxt
+        return nxt
+    return None
+
+
 def _count_consecutive_slots(state: Dict[str, Any], proposal_id: str) -> int:
     """统计 proposal_id 在聚焦历史中已连续聚焦几个不同时段。
 
@@ -1831,14 +1858,27 @@ def run_micro_scheduler(self, max_jobs: int = 1, time_limit_s: int = 240) -> Dic
             if focus_pid in queue:
                 queue.remove(focus_pid)
             state["queue"] = queue
-            state[slot_done_key] = True  # v6.8.20: 标记本时段已完成
+            # v7.2.17: 达标移除后立即指向队头，下一 tick 连续轮转
+            # （原 slot_done 空转为 4 时段短窗设计，长窗下浪费整个时段）
+            nxt = queue[0] if queue else None
+            if nxt:
+                for _i, _p in enumerate(queue):
+                    if _p == nxt:
+                        state["last_proposal_index"] = _i
+                        break
+                state["last_proposal_id"] = nxt
             _save_focus_state(state)
         else:
-            # v6.8.20: 未达标但本轮完成——标记本时段已完成，不移到队尾
-            # 队列轮转在下一时段切换时由 _focus_proposal_for_slot 处理
-            # 这样保证"本时段后续轮转任务跳过"，避免上下文丢失
+            # v7.2.17（用户裁决「1-2-3」修复 1）: 完成一轮即连续轮转——
+            # 移队尾 + 指向队头，下一 tick 立即聚焦下一课题，不再空转
+            # 到时段边界。详见 _continuous_rotate_after_round 文档。
             state = _load_focus_state()
-            state[slot_done_key] = True
+            nxt = _continuous_rotate_after_round(state, focus_pid, current_round)
+            if nxt and _log:
+                _log.info(
+                    f"[{focus_pid}] 本轮完成，连续轮转切换至 {nxt}"
+                    f"（不再空转到时段边界）"
+                )
             _save_focus_state(state)
         _update_kanban(slot_info, focus_pid, optimizing, [], self)
         return {"success": True, "executed_count": 0, "executed": [], "reason": msg,

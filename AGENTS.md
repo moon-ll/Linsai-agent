@@ -276,6 +276,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 - **待办收尾（v7.1.6 用户裁决）**：① `aliases` 字段回填——756 张 arxiv_id 命名论文页（含 PDF stem 双名）+ 166 张 DOI/期刊命名论文页共 **922 张** → 覆盖率 0% → **42.8%**；② 5 篇幽灵论文页修复（2606.27963/2507.10252/2507.10206/2606.28809/2603.01427）——采集器误把 wiki stem 写入 source_raw 字段（自指 bug），清空 source_raw + 备注"raw/papers 不存在此论文"——保留页面内容，溯源链修复；③ `auto_grown` + `review_status` 字段补全——批量回填 1935 张：所有论文页 `auto_grown=true` + `review_status=pending`；merged_into/MOC 标记 `review_status=approved` → 覆盖率 10.2% → **100%**；④ 蒸馏率验证——修正后按 wiki `source_raw` 字段反查 raw/papers 真实蒸馏率 **93.6%**（1232/1316），远超 80% 目标，剩余 84 篇 arxiv_id 命名 raw 由 3 档 cron（02:50/12:50/18:50）按 90 篇/天节奏自动消化。当前：wiki/papers 2154，含 aliases 922（42.8%）、auto_grown/review_status 100%、has_fulltext=true 82.9%、source_raw 路径匹配 99.9%。
 - **概念页家族归并（v7.2.15 用户裁决）**：v7.2.12 概念补全工作清单被 ZCode 逐字消费未做别名归并，产生约 10 组「中文名__英文名」重复家族。`kb_concepts_dedup.py` 零 LLM 确定性归并——`_family_key` 家族分组（`__` 切分 + 拉丁尾巴剥离 + 前缀匹配）、正文厚度选主、变体转 stub（frontmatter `merged_into`）、≥80 字实质正文「## 合并自」并入主页、变体名注册 `knowledge/aliases.json`、幂等可重放；`--emit-revision` 把剩余薄页（<200 字或空 tags）发射 `memory/concepts-revision-worklist.json` 交 ZCode 按质量门标准修订。实测归并 7 家族、8 薄页进修订清单，回归 2188/2193（5 失败为预存在基线）。
 - **知识库巡检移交三缺口（v7.2.16 用户裁决）**：① 概念回补发射器净化——`kb_concepts_backfill.py` 加 `_is_noise_concept()` 七类确定性剔除（人名启发式/深读标题/arXiv ID/NSFC 标签/中英论文标题特征/公式符号）+ `CONCEPT_SYNONYMS` 同义词归一表（频次累计到规范名），150 项在途清单重发射为全干净版本（此前含 Corkum 64× 等人名噪音）；② 方法卡台账漂移重开——`kb_methods_backfill.py` 加 `_skip_by_ledger()`，no_method 页方法节到位后重新入选（素材随蒸馏/深读增长的状态漂移，v7.0.7 tagged 卡死的变体），5 页 A 级重开；③ MOC 7 页零 LLM 刷新。顺手根治 `test_derived_step_timeout` flaky（minimax 直调成功时 update_vision 走 v6.10.55 直调快路径绕过 hermes mock，setup 屏蔽 `executor.llm_router` 聚焦 hermes 路径）。回归 2202/2207（5 失败预存在）。
+- **自优化三链修复（v7.2.18 用户裁决「1-2-3」）**：① 调度连续轮转——`micro_scheduler._continuous_rotate_after_round()` 完成一轮即快照对齐+移队尾+指向队头（替代 v6.8.20 slot_done 空转：4 时段短窗设计在不间断长窗下代价放大，10-07 实证 00:20 完成后空转 12.7h、5 课题饿 48h+；且 slot_done 短路在 v6.9.90 窗口内切换之前 return 机制冲突），达标分支同改，机时止损约 10h/天；② 策略优化器数据源断链修复——`_analyze_recent_activity` 旧正则解析 v6.7 时代日志格式全失配致活动恒零、建议恒等于现状两月，改优先读 step_usage JSONL 账本（实测恢复 7 天 541 调用/日均 77.3/成功率 96.7%），修规则 4/5「0.9→0.9」空建议；③ 评分锚定改革——rigor 档位清单化（五项核查：数值链一致/指标定义可操作/文献支撑真实/逻辑闭环/模块自洽，按过项数定档全过 0.90+），SKILL.md 加「分数锚点校准纪律」（先数档再打分、0.90+ 锚=亲审通过质量、禁 0.75 折中摇摆、意见映射清单编号），critic prompt 内联五项清单；根因是 rigor 连续占最弱维度 71%（169/237）而亲审复评 0.89-0.91 证明锚偏。诊断更正：复盘（迁周日反思链）与 agent 奖惩实际在跑。回归 2209/2214（5 失败预存在）。
 
 ---
 
@@ -387,7 +388,7 @@ python3 scripts/migrate.py
 
 ---
 
-*版本：7.2.16*
-*日期：2026-10-06*
+*版本：7.2.18*
+*日期：2026-10-07*
 *创建者：AI 编码代理*
 *上游资产来源：virtu-LinSai v2.7*

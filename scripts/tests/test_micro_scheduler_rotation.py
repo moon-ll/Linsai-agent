@@ -580,6 +580,58 @@ class MicroSchedulerRotationTests(TestSuite):
             "新聚焦课题应记录其 completed_rounds 基线",
         )
 
+        # ================================================================
+        # 测试 12（v7.2.17 连续轮转）: 完成一轮后 _continuous_rotate_after_round
+        # 应移队尾 + 指向队头 + 快照对齐 + 不写 slot_done（替代空转）
+        # bug 现场: run 主流程 core round complete 分支写 slot_X_done=True，
+        # 后续 tick 在短路检查处 return 空转到时段边界——10-07 实证课题
+        # 00:20 完成后空转 12.7h，9 课题闲置、5 课题饿 48h+。
+        # ================================================================
+        state12 = {
+            "queue": [pid_a, pid_b],
+            "last_proposal_id": pid_a,
+            "last_proposal_index": 0,
+            "last_slot_index": 0,
+        }
+        nxt12 = self.ms._continuous_rotate_after_round(state12, pid_a, 2)
+        self.assert_eq(
+            nxt12, pid_b,
+            "A 完成一轮应切换到 B（返回下一课题 pid）",
+        )
+        self.assert_eq(
+            state12.get("queue"), [pid_b, pid_a],
+            "A 应被移到队尾",
+        )
+        self.assert_eq(
+            state12.get("last_proposal_id"), pid_b,
+            "焦点应指向队头 B",
+        )
+        self.assert_eq(
+            state12.get("_last_round_seen", {}).get(pid_a), 2,
+            "快照对齐：_last_round_seen[A]=本轮轮次（防下次切入误切）",
+        )
+        self.assert_true(
+            not any(k.startswith("slot_") and k.endswith("_done") for k in state12),
+            "v7.2.17 不应写任何 slot_X_done 标记（连续轮转替代空转）",
+            f"发现残留标记: {[k for k in state12 if k.startswith('slot_') and k.endswith('_done')]}",
+        )
+
+        # 单课题队列：移尾后仍是自己 → 不切换（返回 None）
+        state12b = {
+            "queue": [pid_a],
+            "last_proposal_id": pid_a,
+            "last_proposal_index": 0,
+        }
+        nxt12b = self.ms._continuous_rotate_after_round(state12b, pid_a, 1)
+        self.assert_true(
+            nxt12b is None,
+            "队列仅 1 个课题时无可切换目标，返回 None（下轮继续聚焦）",
+        )
+        self.assert_eq(
+            state12b.get("queue"), [pid_a],
+            "单课题队列移尾应保持不变",
+        )
+
 
 if __name__ == "__main__":
     suite = MicroSchedulerRotationTests()
