@@ -1398,6 +1398,57 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
             if _log:
                 _log.warning(f"[{proposal_id}] 口径校验异常（fail-open）: {e}")
 
+    # v7.2.19: AI 模式写后自检门（回弹治理，用户裁决「执行」对策 3）——
+    # 写前注入清单仍回弹的实证：mos2 超长句 R2 13 处→R3 25 处、修复句
+    # 本身引入新禁用词（"口径"2 处系本轮修复句新增），expression 被程序
+    # 天花板封在 0.62。光靠写前清单不够，落盘后须验证闭环：超长句较写前
+    # 回弹 或 ceiling<0.7 → 触发一次「仅修句」补丁会话；补丁后复检并
+    # 记录，仍超标 warning 放行（fail-open 不阻塞 job，宁可下轮继续）。
+    if section_key in ("rationale", "content", "scheme"):
+        try:
+            _post_check = self._detect_ai_patterns(
+                prop_dir, sections_obj, section_key=section_key)
+            _pre_ls = ((section_baseline or {}).get("details", {})
+                       .get("long_sentences", {}) or {})
+            _post_ls = (_post_check.get("details", {})
+                        .get("long_sentences", {}) or {})
+            _pre_n = _pre_ls.get("count", 0)
+            _post_n = _post_ls.get("count", 0)
+            _rebound = section_baseline is not None and _post_n > _pre_n
+            _severe = _post_check.get("ceiling", 1.0) < 0.7
+            if (_rebound or _severe) and _post_n > 0:
+                if _log:
+                    _log.warning(
+                        f"[{proposal_id}] r{round_num} {section_key} 写后自检门触发："
+                        f"超长句 {_pre_n}→{_post_n}"
+                        f"{'（回弹）' if _rebound else ''}"
+                        + (f"（ceiling {_post_check.get('ceiling', 0):.2f}）" if _severe else "")
+                        + "，发起仅修句补丁"
+                    )
+                _fix_prompt = (
+                    f"你刚修改的 {prop_dir}/04_proposal/sections/{section_key}.md "
+                    f"存在 {_post_n} 处超过 120 字的超长句（写前 {_pre_n} 处，出现回弹）。\n"
+                    f"仅做拆句与衔接修复：把超长句按语义拆为 ≤100 字短句，"
+                    f"用内容驱动衔接（禁用「进而/据此/综上」等死板关联词）。\n"
+                    f"红线：禁止改动任何技术内容、数值、公式、引用编号与章节结构；"
+                    f"禁止引入新术语。\n"
+                    f"修复后直接写回同一文件，只输出一行完成说明。"
+                )
+                _patch = self._run_hermes("writer", _fix_prompt, timeout=600)
+                if _patch.get("success"):
+                    _recheck = self._detect_ai_patterns(
+                        prop_dir, sections_obj, section_key=section_key)
+                    _re_n = (_recheck.get("details", {})
+                             .get("long_sentences", {}) or {}).get("count", _post_n)
+                    if _log:
+                        _log.info(
+                            f"[{proposal_id}] r{round_num} {section_key} "
+                            f"修句补丁完成：超长句 {_post_n}→{_re_n}"
+                        )
+        except Exception as e:
+            if _log:
+                _log.warning(f"[{proposal_id}] 写后自检门异常（fail-open）: {e}")
+
     # v6.9.54: 写入门卫——writer 落盘后、job 判定继续之前，确定性修复
     # 结构污染（references 工作日志剥离 / full_review 骨架重写）。
     # 根治点：污染在数据域的存活时间为零，不再依赖下一轮评审发现或

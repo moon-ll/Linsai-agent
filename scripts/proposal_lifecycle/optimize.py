@@ -2090,6 +2090,25 @@ class OptimizeMixin:
                 "专属）为本轮重点，骨架 ≤3000 字。\n"
             )
 
+        # v7.2.19（用户裁决「执行」对策 2）: references 轮引用强制对照纪律——
+        # houston/ssh 实证 writer 凭记忆转录文献产生"系统性作者链杜撰"
+        # （真题真 ID 换作者链，houston 31 条中 8 critical；ssh 扩容 35→42
+        # 引入新虚构）。检索池里有正确记录但 writer 不看——堵源头。
+        _refs_discipline = ""
+        if _eff_section == "references":
+            _refs_discipline = (
+                "\n【引用真实性强制对照（零容忍红线）】\n"
+                "1. 每条文献条目（作者链/标题/期刊/卷期页/DOI/arXiv ID）必须"
+                "逐字段对照检索池真实记录誊写——池源：02_literature/"
+                "targeted-research/lit-gap-*.md 检索结果、candidates-*.bib "
+                "标准条目、02_literature/reading-notes.md 已核实笔记。\n"
+                "2. 禁止凭记忆生成或改写任何文献条目字段；池中无对应记录的"
+                "条目一律不得写入（宁可少一条，不可编一条）。\n"
+                "3. 写入后自查：逐条确认作者顺序、姓氏缩写、年份、卷页与池"
+                "记录一致。\n"
+                "违反此红线按 critical 计（rigor 清单③文献支撑真实——不过）。\n"
+            )
+
         prompt = (
             f"请根据对抗评审意见优化申请书。\n\n"
             f"【主读取文件】{primary_read}\n"
@@ -2111,6 +2130,7 @@ class OptimizeMixin:
             f"{section_focus}"
             f"{missing_hint}"
             f"{lit_supplement}"
+            f"{_refs_discipline}"
             f"{params_supplement}"
             f"{ai_check_text}\n"
             f"{narrative_requirement}\n"

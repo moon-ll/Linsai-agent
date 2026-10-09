@@ -67,19 +67,25 @@ def load_params(prop_dir: Path) -> Optional[Dict[str, Any]]:
 
 
 def format_params_block(data: Dict[str, Any]) -> str:
-    """渲染 writer/critic prompt 注入块。"""
+    """渲染 writer/critic prompt 注入块。
+
+    v7.2.19：条目泛化为「数值 + 机制表述」双类——跨章冲突实证不限于
+    数值（mos2 r3：同一文献 [13] 在两章两种机制表述互斥、构型"单构型
+    vs AA/AB 两构型"互斥），canonical 允许整句规范表述，stale_patterns
+    匹配禁用旧表述，机制与数值同表治理。
+    """
     lines = [
-        "\n【数值口径表（单一真相源，全章必须一致）】",
-        "以下数值是本申请书的唯一口径。你写入的任何数值凡与下表相关，"
-        "必须与 canonical 值完全一致；发现所在章节存在 stale 旧值时，"
-        "必须同步修正该旧值出现的所有位置（跨章也要改）。",
+        "\n【跨章口径表（单一真相源，全章必须一致——含数值与机制表述）】",
+        "下表是本申请书的唯一口径。你写入的任何数值或机制/结论表述凡与"
+        "下表相关，必须与 canonical 值/表述完全一致；发现所在章节存在"
+        "stale 旧值/旧表述时，必须同步修正其出现的所有位置（跨章也要改）。",
         "",
     ]
     for e in data.get("entries", []):
         lines.append(f"- {e.get('key','?')}：{e.get('canonical','?')}"
                      f"{'（' + e['note'] + '）' if e.get('note') else ''}")
         for sp in e.get("stale_patterns", []):
-            lines.append(f"  · 禁用旧值模式：{sp}")
+            lines.append(f"  · 禁用旧值/旧表述模式：{sp}")
     lines.append("")
     return "\n".join(lines)
 
@@ -173,6 +179,13 @@ def _seed_template() -> Dict[str, Any]:
                 "canonical": "开关比超 10 倍、SHG 抑制约 90%（Shan, Nature 600, 235）",
                 "stale_patterns": [r"调制[（(]?[>＞] ?30%"],
                 "note": "引文准确性红线：不得夸大为 >30% 调制",
+            },
+            {
+                "key": "机制表述条目示例（v7.2.19 泛化）",
+                "canonical": "层间堆叠对称性决定偶阶相消与逐层相干累积（I∝n²）",
+                "stale_patterns": [r"层间几何相位(?!累积)"],
+                "note": "canonical 允许整句规范表述：同一机制在所有章节必须同表述，"
+                        "禁止同一文献在各章各说各话（mos2 [13] 实证）",
             },
         ],
     }

@@ -136,6 +136,31 @@ class ParamsRegistryTests(TestSuite):
         self.assert_true("⚠️ 程序化口径校验" in text, "critic 注入应含冲突警示")
         self.assert_true("单一真相源" in text, "critic 注入应含口径表")
 
+        # ===== 7. v7.2.19 机制表述条目泛化 =====
+        claim_data = {"entries": [{
+            "key": "Heide [13] 机制表述",
+            "canonical": "层间堆叠对称性决定偶阶相消与逐层相干累积（I∝n²）",
+            "stale_patterns": [r"层间几何相位"],
+            "note": "同一机制所有章节必须同表述",
+        }]}
+        blk = pr.format_params_block(claim_data)
+        self.assert_true(
+            "机制表述" in blk and "数值与机制表述" in blk,
+            "v7.2.19: 注入块措辞应涵盖机制表述类条目",
+            blk[:80],
+        )
+        self.assert_true(
+            "层间几何相位" in blk, "禁用旧表述模式应渲染",
+        )
+        # check 同样能命中表述类 stale
+        (self.prop_dir / "04_proposal" / "sections" / "rationale.md").write_text(
+            "该现象源于层间几何相位机制。", encoding="utf-8")
+        cchk = pr.check_consistency(self.prop_dir, claim_data)
+        self.assert_true(
+            cchk["conflicts"] and not cchk["clean"],
+            "v7.2.19: 旧表述残留应被 grep 命中（机制表述与数值同表治理）",
+        )
+
 
 if __name__ == "__main__":
     suite = ParamsRegistryTests()

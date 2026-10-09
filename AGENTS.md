@@ -277,6 +277,7 @@ Web 服务器以 Mixin 聚合 12 个路由模块，命名空间按功能归属�
 - **概念页家族归并（v7.2.15 用户裁决）**：v7.2.12 概念补全工作清单被 ZCode 逐字消费未做别名归并，产生约 10 组「中文名__英文名」重复家族。`kb_concepts_dedup.py` 零 LLM 确定性归并——`_family_key` 家族分组（`__` 切分 + 拉丁尾巴剥离 + 前缀匹配）、正文厚度选主、变体转 stub（frontmatter `merged_into`）、≥80 字实质正文「## 合并自」并入主页、变体名注册 `knowledge/aliases.json`、幂等可重放；`--emit-revision` 把剩余薄页（<200 字或空 tags）发射 `memory/concepts-revision-worklist.json` 交 ZCode 按质量门标准修订。实测归并 7 家族、8 薄页进修订清单，回归 2188/2193（5 失败为预存在基线）。
 - **知识库巡检移交三缺口（v7.2.16 用户裁决）**：① 概念回补发射器净化——`kb_concepts_backfill.py` 加 `_is_noise_concept()` 七类确定性剔除（人名启发式/深读标题/arXiv ID/NSFC 标签/中英论文标题特征/公式符号）+ `CONCEPT_SYNONYMS` 同义词归一表（频次累计到规范名），150 项在途清单重发射为全干净版本（此前含 Corkum 64× 等人名噪音）；② 方法卡台账漂移重开——`kb_methods_backfill.py` 加 `_skip_by_ledger()`，no_method 页方法节到位后重新入选（素材随蒸馏/深读增长的状态漂移，v7.0.7 tagged 卡死的变体），5 页 A 级重开；③ MOC 7 页零 LLM 刷新。顺手根治 `test_derived_step_timeout` flaky（minimax 直调成功时 update_vision 走 v6.10.55 直调快路径绕过 hermes mock，setup 屏蔽 `executor.llm_router` 聚焦 hermes 路径）。回归 2202/2207（5 失败预存在）。
 - **自优化三链修复（v7.2.18 用户裁决「1-2-3」）**：① 调度连续轮转——`micro_scheduler._continuous_rotate_after_round()` 完成一轮即快照对齐+移队尾+指向队头（替代 v6.8.20 slot_done 空转：4 时段短窗设计在不间断长窗下代价放大，10-07 实证 00:20 完成后空转 12.7h、5 课题饿 48h+；且 slot_done 短路在 v6.9.90 窗口内切换之前 return 机制冲突），达标分支同改，机时止损约 10h/天；② 策略优化器数据源断链修复——`_analyze_recent_activity` 旧正则解析 v6.7 时代日志格式全失配致活动恒零、建议恒等于现状两月，改优先读 step_usage JSONL 账本（实测恢复 7 天 541 调用/日均 77.3/成功率 96.7%），修规则 4/5「0.9→0.9」空建议；③ 评分锚定改革——rigor 档位清单化（五项核查：数值链一致/指标定义可操作/文献支撑真实/逻辑闭环/模块自洽，按过项数定档全过 0.90+），SKILL.md 加「分数锚点校准纪律」（先数档再打分、0.90+ 锚=亲审通过质量、禁 0.75 折中摇摆、意见映射清单编号），critic prompt 内联五项清单；根因是 rigor 连续占最弱维度 71%（169/237）而亲审复评 0.89-0.91 证明锚偏。诊断更正：复盘（迁周日反思链）与 agent 奖惩实际在跑。回归 2209/2214（5 失败预存在）。
+- **质量瓶颈三对策（v7.2.19 用户裁决「执行」）**：瓶颈诊断——rigor 全维度最低 0.688、moire 五遍 rigor 卡点 20→29 次反馈注入无效，根因在生成端 writer「改一崩二」（跨章机制表述互斥/引用凭记忆杜撰/超长句修复回弹）。① 口径表泛化——`params_registry` 从数值扩展到「数值+机制表述」双类（canonical 允许整句规范表述，stale_patterns 匹配禁用旧表述，注入块措辞同步），播种 mos2 实锤 4 条（失谐区间/Heide 机制/构型对比/k→5 复算）；② references 轮引用强制对照——writer prompt 注入零容忍红线（逐字段对照检索池三源誊写：lit-gap/candidates.bib/reading-notes，池中无记录不得写入，违反按 rigor 清单③ critical）；③ writer 写后自检门——落盘钩子链第四环，超长句较写前回弹或 ceiling<0.7 触发一次「仅修句」补丁会话（600s，红线禁改技术内容），fail-open 不阻塞。回归 2209/2214 零回归，test_params_registry 24/24。
 
 ---
 
@@ -388,7 +389,7 @@ python3 scripts/migrate.py
 
 ---
 
-*版本：7.2.18*
-*日期：2026-10-07*
+*版本：7.2.19*
+*日期：2026-10-09*
 *创建者：AI 编码代理*
 *上游资产来源：virtu-LinSai v2.7*
