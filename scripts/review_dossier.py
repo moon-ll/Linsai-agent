@@ -146,6 +146,9 @@ def compute_pre_review(
         "escape_no_improvement": "逃生阀：连续无提升",
         "quality_declining": "质量下降暂停",
         "all_sections_passed": "全模块对抗胜利",
+        # v7.2.24 通道 B：验收线晋级（连续 3 轮 ≥0.82 无下降 + monitor
+        # ≥0.80）——主晋级通道，转人工验收；标注供人工识别口径来源
+        "acceptance_line": "验收线：稳定平台 + monitor 背书",
     }
     reasons: List[str] = []
     _pk = prop_state.get("promotion_kind") or ""

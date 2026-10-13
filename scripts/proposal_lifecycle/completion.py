@@ -218,6 +218,65 @@ class CompletionMixin:
                         except Exception:
                             pass  # 状态写入失败不阻断达标判定
 
+        # v7.2.24 通道 B（验收线晋级）：双通道晋级体系主通道（用户裁决
+        # 2026-10-13「执行」）。诊断实证：几个月 200 轮全量统计中
+        # content 达标 0/42、scheme 0/40（历史最高 0.83/0.84），常规
+        # 「5 模块全 ≥0.90 + monitor ≥0.90」路径在 LLM critic 锚定
+        # 体系（0.90=五项核查全过的亲审级）下数学上不可达——全局仅
+        # 3 次 ≥0.90 且全为 references 2 维口径；而 monitor 独立口径
+        # 已达 0.83-0.86，质量并未停滞。archived 终态本就只收人工
+        # 审查通过课题（v6.10.50 用户裁决），机器 0.90 线应定位为
+        # 「免检通道」而非唯一通道。
+        # 本通道语义：连续 3 轮（4 维章节口径）≥0.82 无下降（容忍
+        # 0.5% 噪声微降）+ monitor 独立分 ≥0.80 + 无未解决 critical
+        # P0 → 送 pending_review 人工验收（review_dossier 规则预审
+        # 三档把关，一键采纳仍受 approve_gate 约束）。
+        ACCEPT_LINE = 0.82
+        ACCEPT_ROUNDS = 3
+        ACCEPT_MONITOR_FLOOR = 0.80
+        ACCEPT_DECLINE_TOL = 0.005
+        if (
+            len(score_history) >= ACCEPT_ROUNDS
+            and monitor_score >= ACCEPT_MONITOR_FLOOR
+        ):
+            _acc_win = score_history[-ACCEPT_ROUNDS:]
+            if not any(h.get("dims_partial") for h in _acc_win):
+                _acc_scores = [h["score"] for h in _acc_win]
+                _acc_deltas = [
+                    _acc_scores[i + 1] - _acc_scores[i]
+                    for i in range(len(_acc_scores) - 1)
+                ]
+                if (
+                    all(s >= ACCEPT_LINE for s in _acc_scores)
+                    and all(d >= -ACCEPT_DECLINE_TOL for d in _acc_deltas)
+                ):
+                    # v6.8.22 同款防线：带未解决 critical P0 不予流转
+                    # （防止"带着致命问题出厂"），落穿到后续路径继续优化
+                    try:
+                        _acc_crit = prop_state.get("open_critical_issues", [])
+                        _acc_unresolved = [
+                            e for e in (_acc_crit or [])
+                            if isinstance(e, dict)
+                            and e.get("round_resolved") is None
+                            and not e.get("stale")
+                            and (e.get("severity") or "").lower() == "critical"
+                        ]
+                    except Exception:
+                        _acc_unresolved = []
+                    if not _acc_unresolved:
+                        _traj = "→".join(f"{s:.2f}" for s in _acc_scores)
+                        return {
+                            "done": True,
+                            "reason": (
+                                f"验收线晋级：连续{ACCEPT_ROUNDS}轮章节口径"
+                                f"≥{ACCEPT_LINE:.2f}无下降（{_traj}），monitor独立分"
+                                f"{monitor_score:.2f}≥{ACCEPT_MONITOR_FLOOR:.2f}，"
+                                f"转人工验收（dossier 预审把关）"
+                            ),
+                            "promotion_kind": "acceptance_line",
+                            "quality_warning": None,
+                        }
+
         # v6.10.14 + v7.1.8: 平台期转评审团（分层策略）——0.70-0.85 主平台带是
         # "逃生阀晋级→reject_lean→人工退回"无效循环的主体（实测 09-13
         # 复盘：133 次评分仅 3 次模块通过、0 次质量晋级，3 次晋级全靠

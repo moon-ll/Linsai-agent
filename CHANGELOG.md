@@ -1,5 +1,51 @@
 # 变更记录
 
+## v7.2.24 - 2026-10-13 双通道晋级体系：新增通道 B 验收线晋级（主通道）
+
+用户裁决：「执行」。诊断实证（几个月 200 轮全量统计）：
+
+- content 模块达标 0/42、scheme 0/40（历史最高 0.83/0.84）——常规
+  「5 模块全 ≥0.90 + monitor ≥0.90」路径在 LLM critic 锚定体系
+  （v7.2.18 后 0.90=五项核查全过的亲审级）下数学上不可达
+- 全局仅 3 次 ≥0.90 且全为 references 2 维口径；分数带主体在
+  0.75-0.84（76% 轮次），monitor 独立口径已达 0.83-0.86——质量
+  未停滞，是尺子（评分锚）与门槛（晋级线）错配
+- 唯二晋级过 pending_review 的课题均为逃生阀触发且被人工退回
+
+### 通道 B（acceptance_line，主晋级通道）
+
+- 触发条件：连续 3 轮章节口径（references 已过滤）≥0.82 无下降
+  （容忍 0.5% 噪声微降）+ monitor 独立分 ≥0.80 + 无未解决
+  critical P0 → done=True 转 pending_review 人工验收
+- 防线复用：v6.9.78 references 异口径过滤、v6.9.62 dims_partial
+  打断、v6.8.22 P0 清零检查（带致命问题不出厂）
+- 通道 A（5 模块全 ≥0.90 免检线）保留不动
+- 定位依据：v6.10.50 用户裁决 archived 终态只收人工审查通过课题
+  ——机器 0.90 线是「免检通道」而非唯一通道，人工验收是主把关
+
+### 改动
+
+- `scripts/proposal_lifecycle/completion.py`：通道 B 分支（次优平台
+  检测后、panel 平台带检测前插入；monitor 缺位不触发，存量语义零
+  破坏）
+- `scripts/review_dossier.py`：`_PROMOTION_KIND_CN` 补
+  `acceptance_line` 条目（验收线：稳定平台 + monitor 背书），
+  dossier 规则预审三档照常把关，一键采纳仍受 approve_gate 约束
+- `scripts/tests/test_acceptance_line_promotion.py`：15 用例（正向
+  触发/monitor 不足/分数不足/下降超容忍/微降容忍/dims_partial 打断/
+  P0 未解决/已解决对照/references 过滤/monitor 缺位兼容）
+
+### 验证
+
+- 新测试 15/15；存量 test_quality_ceiling_convergence 16/16、
+  test_panel_review_request 41/41 零回归
+- 全量 `--module`：2212/2217（5 失败为预存在基线：token 冗余
+  v6.10.41 + orphan 路由 v7.2.4，与本次无关）
+- 当前课题池即时预测：无课题立即触发（berry [0.79,0.82,0.85] 爬
+  升中仅差 1 轮滑窗；bsv/moire monitor 0.87 已达标待轮次积累），
+  预计 3-7 天内首批课题进人工验收队列——通道 B 是稳定平台要求而
+  非放水
+
 ## v7.2.23 - 2026-10-13 R3 补充核实 + attosecond G2 锚点回退
 
 用户裁决：「继续」（消化 M2 遗留 DOI/arXiv 硬约束项）。
