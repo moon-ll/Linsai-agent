@@ -59,12 +59,22 @@ def _run_selected(filters: List[str]) -> List[TestSuite]:
         _os.environ["LINSAI_TEST_ORDERED_FULL"] = "1"
 
     suites = []
+    # v7.2.25 修：旧版维护一份手工"module"白名单 80+ 个测试模块名，新
+    # 增的 test_acceptance_line_promotion 等 14 个测试从未被纳入，导致
+    # "self_test --module" 长期漏跑（实测 --module 104 suite vs 全量
+    # 118 suite，缺 14 个 + 247 个测试断言）。改为 glob 自动发现并按
+    # 排除清单剔除 scenario/persona/web 三类专属套件，避免白名单漂移。
+    # 排除清单仅限 scenario/persona/web（这些有独立 --scenario/--persona/
+    # --web 入口），其他全部默认纳入"module"维度；test_web_api 因需启动
+    # 子进程+端口，默认从 module 排除（与 --web_ci 分支一致）。
+    from pathlib import Path as _P
+    _module_excludes = {"test_runner", "test_web_api", "test_scenarios", "test_persona"}
+    _module_mods = sorted([
+        p.stem for p in _P(_TESTS_DIR).glob("test_*.py")
+        if p.stem not in _module_excludes
+    ])
     mapping = {
-        "module": ["test_core", "test_lifecycle_cron", "test_adversarial_governance", "test_proposal_kb_sync", "test_weekend_pipeline", "test_literature_service", "test_learning_cycle_dispatch", "test_optimize_sections", "test_optimize_dimension_scores", "test_exemplar_injection_log", "test_micro_scheduler_rotation", "test_prompt_optimizer", "test_kanban_round_stats", "test_stale_cleanup_out_of_slot", "test_monitor_kanban_local", "test_monitor_cron_stale", "test_cron_stale_weekend_grace", "test_round_complete_break", "test_derived_job_priority", "test_kb_proposal_reorg", "test_auto_retry_error_history", "test_derived_step_timeout", "test_hermes_agent_process_group", "test_input_breaker", "test_cron_dedup_default", "test_alert_circuits", "test_auto_acceptance", "test_heartbeat_kanban_merge", "test_weekend_kb_maintain", "test_kb_distill_created_ts", "test_weekend_pipeline_hardening", "test_prompt_benchmark_guard", "test_input_pipeline_repair", "test_input_clustering", "test_quality_ceiling_convergence", "test_transition_reset_jobs", "test_ai_pattern_anchor_binding", "test_feedback_injection", "test_mechanism_hardening", "test_stalled_clock_job_activity", "test_cross_round_p0_memory", "test_pass_history", "test_weekend_local_timezone", "test_deep_read_long_authors", "test_weekend_extract_guard", "test_llm_router_max_tokens", "test_llm_router_nul_sanitize", "test_monitor_lark_failure", "test_monitor_quiet_hours", "test_weekend_input_rounds", "test_input_summarize_shapes", "test_weekend_maintenance", "test_weekend_methods", "test_gap_json_repair", "test_writer_recovery_bonus", "test_negative_feedback_global_recovery", "test_cluster_stale_protection", "test_kb_coverage_source_raw", "test_llm_parse_hardening", "test_weekend_io_enhance", "test_weekend_orchestrator_dryrun", "test_panel_review_request", "test_skill_integration", "test_core_round_complete", "test_method_manual_two_phase", "test_kb_structure_backfill", "test_params_registry", "test_kb_concepts_dedup",
-        "test_token_redundancy_fix", "test_housekeeping",
-        "test_step_usage_triage",
-        "test_panel_review_v718", "test_panel_auto_adopt",
-        "test_controller_binding", "test_orphan_route", "test_stall_classify"],
+        "module": _module_mods,
         "scenario": "test_scenarios",
         "persona": "test_persona",
         "web": "test_web_api",
@@ -153,7 +163,8 @@ def run_tests(filters: Optional[List[str]] = None, web_ci: bool = False) -> Dict
                 continue
             try:
                 mod = importlib.import_module(mod_name)
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 —— 隐式吞掉会让 14+ 套件永远不跑（v7.2.25）
+                print(f"⚠ 加载测试模块 {mod_name} 失败: {type(e).__name__}: {str(e)[:200]}")
                 continue
             for attr_name in dir(mod):
                 attr = getattr(mod, attr_name)

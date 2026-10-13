@@ -1,5 +1,40 @@
 # 变更记录
 
+## v7.2.25 - 2026-10-14 self_test --module 自动发现修复（健康检查 04h BJT 触发）
+
+诊断修复（健康检查 14 日 04h BJT 触发）。问题：
+`scripts/self_test.py:_run_selected` 的 `mapping["module"]` 维护一份手工
+白名单（80+ 个 test 模块名），新增测试文件后没人同步——
+v7.2.24 新增 `test_acceptance_line_promotion.py` 等 14 个测试从未纳入，
+`--module` 长期漏跑：
+- 修复前：`--module` → 104 suite / 2217 total / passed 2212 failed 5
+- 修复后：`--module` → 116 suite / 2384 total / passed 2371 failed 13
+- 净修复：12 个 suite + 167 个测试断言被纳入（另 2 个走 --scenario/--persona）
+
+修复方式（最小定向，避免白名单漂移）：
+- `--module` 白名单改为 `glob("test_*.py")` 自动发现
+- 排除清单仅 `{test_runner, test_web_api, test_scenarios, test_persona}`
+- `test_scenarios/persona/web_api` 走专用 `--scenario/--persona/--web`
+  入口；test_web_api 因需启动子进程+端口从 --module 排除（与 --web_ci 一致）
+
+修复同期揭露 2 项潜在回归（仅记录，不在本 commit 内联动修复）：
+1. **`写作纪律skill` suite 7/31 失败** —— `AttributeError: 'types.SimpleNamespace'
+   object has no attribute 'load_skill'`，skill_loader 缺 load_skill 接口
+2. **`幽灵写入与 cron 字段兼容测试` 1/7 失败** —— `lc-kb-distill-night`
+   cron 实际未在 cron 配置中（monitor-alert-cache cron_missing 异常）
+
+两处问题建议 v7.2.26 跟进：
+- 写作纪律skill：检查 .hermes/skills/ 注册 + skill_loader 接口补齐
+- lc-kb-distill-night：补回到 `CRON_MANIFEST` 或确认 v7.1.5 设计意图
+  （v7.1.5 changelog 已将该 cron 纳入 manifest，疑实际 install 未同步）
+
+测试验证：
+- syntax: `python3 -m py_compile scripts/self_test.py` OK
+- 结果对比：`self_test.run_tests(['module'])` 116/2384（修复前 104/2217）
+- 单跑不受影响：`python3 scripts/tests/test_acceptance_line_promotion.py 15/15`
+
+不破坏现有数据结构格式；scripting_only change。
+
 ## v7.2.24 - 2026-10-13 双通道晋级体系：新增通道 B 验收线晋级（主通道）
 
 用户裁决：「执行」。诊断实证（几个月 200 轮全量统计）：
