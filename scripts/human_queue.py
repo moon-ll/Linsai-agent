@@ -272,6 +272,10 @@ def _pending_strategy_suggestions(now: datetime) -> List[Dict[str, Any]]:
                 continue  # 白名单项由 auto_apply_low_risk 处理
             items.append({
                 "type": "strategy",
+                # v7.2.26 修复：补 proposal_id 字段供消费者以 id 维度
+                # 遍历 items 不抛 KeyError；strategy 类全局共享，无具体课
+                # 题归属，使用 agent_str "global:strategy" 标识。
+                "proposal_id": f"global:strategy:{key}",
                 "title": f"策略建议：{key}",
                 "current": current.get(key),
                 "suggested": sug,

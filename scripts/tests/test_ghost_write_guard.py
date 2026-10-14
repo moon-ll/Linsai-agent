@@ -152,6 +152,10 @@ class GhostWriteGuardTests(TestSuite):
             _cron("lc-kb-distill-pm", "50 18 * * *", now_iso),
             _cron("lc-daily-sync", "0 23 * * *", now_iso),
             _cron("lc-kb-distill-sunday", "0 20 * * 0", now_iso),
+            # v7.2.26 修复：补 lc-kb-distill-night（v7.1.5 加入 manifest）
+            # 否则 _check_cron_status 拓扑对账返回 cron_missing 干扰本
+            # 用例断言（健康检查 14 日 04h BJT 触发）。
+            _cron("lc-kb-distill-night", "50 2 * * *", now_iso),
             _cron("lc-daily-backup", "0 13 * * *", now_iso),
             _cron("lc-weekend-summary", "0 22 * * 0", now_iso),
             # v6.9.98: 周末输入链多轮化 cron 组（首轮 + 锚点 + 夜间），

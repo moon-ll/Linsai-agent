@@ -66,6 +66,12 @@ class MethodManualTwoPhaseTests(TestSuite):
                             "paths", "common", "proposal_lifecycle"]:
                 del sys.modules[mod_name]
 
+        # v7.2.26 修复：setup/teardown 配对保存并还原 sys.modules["skill_loader"]
+        # 此前只有 setup 写入 SimpleNamespace，teardown 不还原——v7.2.25 self_test
+        # glob 模式纳入本套件后 SimpleNamespace 占位会泄漏到 test_nsfc_writing_skill
+        # 等下游套件，触发 24/31 失败的级联 false negative（健康检查 14 日 04h BJT 触发）。
+        self._saved_skill_loader = sys.modules.get("skill_loader")
+
         # skill_loader 用空实现替换（隔离真实 skills 注入）
         sys.modules["skill_loader"] = SimpleNamespace(
             inject_block=lambda *a, **k: ""
@@ -80,6 +86,19 @@ class MethodManualTwoPhaseTests(TestSuite):
         self.calls = []
 
     def teardown(self):
+        # v7.2.26 修复：teardown 还原 sys.modules["skill_loader"] 与被清
+        # 除的模块，否则污染后续套件——v7.2.25 self_test glob 模式纳入
+        # 本套件后,SimpleNamespace 占位会泄漏到 test_nsfc_writing_skill
+        # 等下游套件，触发 24/31 失败的级联 false negative（健康检查
+        # 14 日 04h BJT 触发）。
+        if getattr(self, "_saved_skill_loader", None) is not None:
+            sys.modules["skill_loader"] = self._saved_skill_loader
+        else:
+            sys.modules.pop("skill_loader", None)
+        # setup 阶段 del 掉的模块,让 Python 重新 import 时从 sys.path 重建
+        for _mod in ("lifecycle", "lifecycle.controller", "lifecycle.executor",
+                     "paths", "common", "proposal_lifecycle"):
+            sys.modules.pop(_mod, None)
         if self.tmp_root and self.tmp_root.exists():
             shutil.rmtree(self.tmp_root, ignore_errors=True)
 

@@ -1,5 +1,48 @@
 # 变更记录
 
+## v7.2.26 - 2026-10-14 self_test 跨套件污染 + human_queue proposal_id 缺失 + cron 兼容样本缺失（健康检查 08h BJT 触发）
+
+诊断修复（健康检查 14 日 08h BJT 触发，v7.2.25 自修复后续）。问题：
+
+v7.2.25 glob 模式纳入全量测试后暴露 3 项级联 false negative——`--module`
+从 5 失败升到 14 失败（实际新增 9 项），全是测试间状态污染或样本过时：
+
+1. **`scripts/tests/test_method_manual_two_phase.py` 跨套件污染**：
+   setup 第 70-72 行用 `SimpleNamespace(inject_block=lambda *a, **k: "")`
+   替换 `sys.modules["skill_loader"]` 隔离真实注入，但 teardown 不还原；
+   v7.2.25 之前本套件不在 `--module` 白名单，下游 `test_nsfc_writing_skill`
+   拿不到污染。glob 纳入后下游 S2/S3 步全部抛
+   `AttributeError: 'types.SimpleNamespace' object has no attribute 'load_skill'`，
+   24/31 失败。
+   修复：setup 末尾保存 `sys.modules.get("skill_loader")` 到
+   `self._saved_skill_loader`；teardown 配对还原（保存非空则写回，否则 pop）。
+
+2. **`scripts/human_queue.py` strategy item 缺 `proposal_id` 字段**：
+   `_pending_strategy_suggestions` 聚合的 strategy items 仅含 type/title/current/
+   suggested/risk/waiting_hours/suggested_action，无 proposal_id；测试
+   `test_auto_acceptance.py:672` 用 `{i["proposal_id"] for i in result["items"]}`
+   集合推导触发 `KeyError`，套件 0/1 失败。
+   修复：strategy items 补 `proposal_id=f"global:strategy:{key}"`（全局共享，
+   无具体课题归属，使用 global 前缀标识——与 cluster_stale 同语义槽位）。
+
+3. **`scripts/tests/test_ghost_write_guard.py` 样本缺 `lc-kb-distill-night`**：
+   `_test_cron_stale_field_name_compat` 的 sample_crons 含 14 个 cron 但漏
+   `lc-kb-distill-night`（v7.1.5 加入 manifest），导致 `_check_cron_status`
+   拓扑对账返回 `cron_missing` 而非测试期望的 `cron_stale`，6/7 失败。
+   修复：sample_crons 补 `_cron("lc-kb-distill-night", "50 2 * * *", now_iso)`。
+
+测试验证：
+- 修复前：`--module` → 116 suite / 2394 total / passed 2389 failed 5
+- 修复后：`--module` → 116 suite / 2394 total / passed 2392 failed 2
+- 净修复：3 套件 + 9 个测试断言从假阴性恢复（剩余 2 失败为 orphan / token
+  冗余预存在基线，与本次改动无关）
+- syntax: `python3 -m py_compile scripts/tests/test_method_manual_two_phase.py
+  scripts/human_queue.py scripts/tests/test_ghost_write_guard.py` OK
+
+不破坏现有数据结构格式；strategy item 新增 proposal_id 字段，向后兼容
+（消费者用 `.get("proposal_id")` 不抛错）。同步 `memory/.cache/human-queue-
+strategy-cache.json` 失效（缓存内旧条目缺字段）。
+
 ## v7.2.25 - 2026-10-14 self_test --module 自动发现修复（健康检查 04h BJT 触发）
 
 诊断修复（健康检查 14 日 04h BJT 触发）。问题：
