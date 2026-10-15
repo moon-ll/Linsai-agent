@@ -55,6 +55,42 @@ class RegistrationMixin:
         if project_type not in PROJECT_TYPES:
             return {"success": False, "error": f"非法项目类型: {project_type}"}
 
+        # v7.2.25 测试污染守卫（用户 2026-10-16 发现）：test_auto_acceptance
+        # / test_idea_review 的 patch_module_root 隔离在 controller 内部
+        # 派生路径上失效时，测试夹具课题（general-idea-r1-20260101 等 6 个）
+        # 被写进真实 _lifecycle.json 并进入调度队列——假课题以 r=0 优先
+        # 窗口挤占真课题机时 3 天（10-14 至 10-16 实测 18+ jobs）。
+        # 守卫规则（与 v6.10.55 账本测试污染守卫同构）：调用栈来自
+        # tests 目录 且 注册目标 root 不在系统临时目录 → 拒绝写入。
+        # 隔离正确的测试（root 在 tmp）不受影响；生产端（cron/web
+        # 无 tests 帧）不受影响。
+        try:
+            import inspect as _inspect
+            import tempfile as _tempfile
+            _from_test = any(
+                "/tests/" in (getattr(f, "filename", "") or "").replace("\\", "/")
+                for f in _inspect.stack()
+            )
+            if _from_test:
+                _root_str = str(getattr(self, "root", ""))
+                _tmp_base = _tempfile.gettempdir()
+                _in_tmp = (
+                    _tmp_base in _root_str
+                    or "/var/folders/" in _root_str
+                    or _root_str.startswith("/tmp/")
+                )
+                if not _in_tmp:
+                    _err = (
+                        "测试污染守卫：测试进程检测到注册目标为真实工作区根"
+                        f"（{ _root_str }，隔离失效），已拒绝写入。请检查"
+                        " patch_module_root 是否覆盖 controller 的 root 属性。"
+                    )
+                    if _log:
+                        _log.error(f"[pollution-guard] {_err}")
+                    return {"success": False, "error": _err}
+        except Exception:
+            pass  # 守卫自身异常不阻断注册（fail-open，防误伤生产）
+
         # 自动生成 proposal_id
         if not proposal_id:
             if not name:

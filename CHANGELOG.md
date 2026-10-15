@@ -1,5 +1,39 @@
 # 变更记录
 
+## v7.2.27 - 2026-10-16 测试夹具污染生产清理 + register 测试污染守卫
+
+用户 2026-10-16 检查双通道效果时发现（「任务进展如何？双通道效果怎样？」）。
+
+### 事故（已清理）
+
+- 6 个测试夹具课题被写进真实 `_lifecycle.json` 并进入调度队列：
+  general-idea-r1/r2-2026010x、general-idea-defect/dep-2026010x、
+  general-demote-fix-20260101（optimizing 5 个）+ general-clear-nf-
+  20260101（drafts）。注册时间 2026-10-13T20:46Z（=本地 10-14 04:46，
+  与 v7.2.25「健康检查 04h BJT 触发自修复跑 self_test --module」
+  时间窗吻合——自动发现机制把测试进程带进真实根上下文，
+  patch_module_root 隔离在 controller 内部派生路径上失效）
+- 危害：假课题以「新课题优先窗口 r=0」挤占真课题机时 3 天
+  （10-14 至 10-16，idea-r1 等实测 18+ jobs；berry r8 被拖慢、
+  调度每 15 分钟优先聚焦假课题）
+- 清理：_lifecycle.json 删 6 条目 + 队列重置、optimizing/drafts
+  目录移 /tmp/fake-proposals-20261016（备份）、lifecycle-focus.json
+  与 lifecycle-task-map.json 同步清理。清理后 11 个真课题恢复、
+  调度聚焦恢复正常
+
+### register 测试污染守卫（根因防线，与 v6.10.55 账本守卫同构）
+
+`scripts/proposal_lifecycle/registration.py` register() 入口加守卫：
+调用栈含 /tests/ 帧 且 self.root 不在系统临时目录 → 拒绝写入并
+error 日志（隔离正确的测试不受影响；生产端 cron/web 无 tests 帧
+不受影响；守卫自身异常 fail-open 不阻断注册）。
+
+### 验证
+
+- `python3 -m py_compile` 通过
+- 全量 `--module`：2389/2394（5 失败为预存在基线，守卫零破坏）
+- 清理后兜底扫描：research_proposals 无 2026-01 假日期残留
+
 ## v7.2.26 - 2026-10-14 self_test 跨套件污染 + human_queue proposal_id 缺失 + cron 兼容样本缺失（健康检查 08h BJT 触发）
 
 诊断修复（健康检查 14 日 08h BJT 触发，v7.2.25 自修复后续）。问题：
