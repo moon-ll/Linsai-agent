@@ -1,5 +1,40 @@
 # 变更记录
 
+## v7.2.28 - 2026-10-16 kb_distill 蒸馏加入 ZCode worklist 双通道
+
+用户裁决（2026-10-16「kb蒸馏加入zcode的worklist」）。与方法卡回补
+（v7.0.7）同模式：LLM cron 批量路径保留（gateway 编排继续消化积压），
+另发射零 LLM 工作清单供 ZCode 自动化任务消费，两通道幂等（pending 口径
+以 wiki source_raw 为准，任一通道落盘即减计数）。
+
+### 新增
+
+- `kb_distill.py` 新增四件：
+  - `build_worklist_targets(batch)` 纯计算构造清单目标
+    （raw_name / raw_rel / digest_hint / arxiv_id / mtime，最旧优先）；
+  - `emit_worklist(batch)` 发射 `memory/distill-worklist.json`
+    （零 LLM 覆盖式发射）+ CLI `--emit-worklist N`（0=全量）；
+  - `_compose_distilled_page(body, raw_name, digest_level)` 纯函数
+    （source_raw 纯文件名 + digest_level 注入，与 LLM 路径同契约）；
+  - `write_distilled_page(raw_name, body, digest_level)` ZCode 落盘工具
+    （库调用零 LLM 网关：frontmatter 保证 → save_distilled_wiki 门面
+    → 方法卡 worklist 追加钩子 source='distill' fail-open）
+- `_raw_digest_hint`：分层判定 has_fulltext+arxiv_id → fulltext 五要素
+  精读 / 否则 abstract 摘要级（口径与 distill_one 一致）
+- 首次全量发射：137 篇（abstract 136 + fulltext 1），供 ZCode 按序消费
+
+### 顺手修复
+
+- `_log` 被异常路径引用但从未定义（触发时 NameError 破坏 fail-open
+  语义），补 logger 初始化（try/except 降级 None）
+
+### 验证
+
+- `--self-check` 9/9 通过（新增 3 项：落盘合成 / digest_level 幂等 /
+  清单目标构造）
+- 新增 `test_kb_distill_worklist.py` 17/17；相邻回归
+  test_kb_structure_backfill 39/39、test_mechanism_hardening 全绿
+
 ## v7.2.27 - 2026-10-16 测试夹具污染生产清理 + register 测试污染守卫
 
 用户 2026-10-16 检查双通道效果时发现（「任务进展如何？双通道效果怎样？」）。

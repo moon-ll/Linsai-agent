@@ -24,11 +24,32 @@
 用法示例：
     python3 scripts/kb_distill.py --dry-run        # 预览将蒸馏的清单
     python3 scripts/kb_distill.py --batch 5        # 蒸馏最旧 5 篇
+    python3 scripts/kb_distill.py --emit-worklist 0  # 发射全量待蒸馏清单（供 ZCode）
     python3 scripts/kb_distill.py --self-check     # 模块自检（零 LLM 调用）
 
 cron 接入（见 setup 提示）：
     每日 12:50（lc-kb-sync 之后）跑一批 5 篇，508 项约 100 天消化；
     蒸馏副产物（wikilinks 注入）同步改善图谱连通性 0.45→阈值上方。
+
+ZCode worklist 双通道（v7.2.28 用户裁决："kb蒸馏加入zcode的worklist"）：
+    与方法卡回补（kb_methods_backfill v7.0.7）同模式——LLM cron 批量路径
+    保留（gateway 编排继续消化积压），另发射零 LLM 工作清单
+    memory/distill-worklist.json 供 ZCode 自动化任务消费。两通道幂等：
+    pending 口径以 wiki source_raw 为准，任一通道落盘即减计数。
+
+    ZCode 任务消费方式（库调用，零 LLM 网关）：
+        1. 读 worklist 条目：raw_rel（raw 论文文件）、digest_hint
+           （fulltext=有全文走五要素精读 / abstract=摘要级轻量笔记）、
+           arxiv_id（有全文时可读 knowledge/raw/pdfs/<id>.pdf 或其
+           _text_cache 缓存）；
+        2. ZCode 会话即模型：读原文按五要素结构撰写笔记正文（直接以
+           # 标题开始，frontmatter 由系统补写；数值原样保留含单位，
+           摘要级不得编造未给出的数值）；
+        3. 落盘：from kb_distill import write_distilled_page
+           write_distilled_page("<raw 纯文件名>", body, digest_level)
+           ——自动保证 source_raw（纯文件名）+ digest_level frontmatter，
+           经 save_distilled_wiki 门面写入（图谱/索引同步），并追加
+           方法卡 worklist（source='distill'）。
 """
 
 import argparse
@@ -46,6 +67,13 @@ from knowledge_base import (  # noqa: E402
     distill_raw_to_wiki,
     save_distilled_wiki,
 )
+
+# v7.2.28 修复：_log 此前被 except 路径引用但从未定义，触发时 NameError
+try:
+    from logger import get_logger
+    _log = get_logger("kb_distill")
+except Exception:
+    _log = None
 
 DEFAULT_BATCH = 5
 MAX_OUTPUT_CHARS = 6000          # 防失控输出
@@ -67,6 +95,8 @@ EXCLUDE_PREFIXES = ("raw/pdfs/_text_cache/",)
 # v6.9.20: 排除自动生成的索引/清单类文件（无原文语义，蒸馏无意义，
 # 实测 _pdf-library.md 为 PDF 汇总表，会永久占用 pending 计数）。
 EXCLUDE_FILES = ("raw/pdfs/_pdf-library.md",)
+# v7.2.28: ZCode 蒸馏工作清单（零 LLM 发射，ZCode 任务消费）
+DISTILL_WORKLIST_PATH = PROJECT_ROOT / "memory" / "distill-worklist.json"
 
 
 def _is_excluded(rel_path: str) -> bool:
@@ -378,6 +408,131 @@ def run_batch(batch: int = DEFAULT_BATCH, dry_run: bool = False) -> Dict[str, An
 
 
 # ─────────────────────────────────────────────
+# ZCode worklist 双通道（v7.2.28）
+# ─────────────────────────────────────────────
+
+def _raw_digest_hint(raw_path: Path) -> Tuple[str, str]:
+    """读 raw 头部返回 (digest_hint, arxiv_id)（零 LLM）。
+
+    digest_hint 口径与 distill_one 分层蒸馏一致：frontmatter 标记
+    has_fulltext: true 且能提取 arxiv_id → 'fulltext'（五要素精读），
+    否则 'abstract'（摘要级轻量笔记）。
+    """
+    try:
+        head = raw_path.read_text(encoding="utf-8", errors="ignore")[:1500]
+    except OSError:
+        return "abstract", ""
+    hint = "fulltext" if re.search(r"has_fulltext:\s*true", head) else "abstract"
+    m_aid = re.search(r'arxiv_id:\s*"?([\d]{4}\.[\d]{4,5})', head)
+    return hint, (m_aid.group(1) if m_aid else "")
+
+
+def build_worklist_targets(batch: int = 0) -> List[Dict[str, Any]]:
+    """构造待蒸馏工作清单目标（纯计算，零写入、零 LLM）。
+
+    Args:
+        batch: 最多返回条数；0 表示全量。
+
+    Returns:
+        目标列表：raw_name / raw_rel / digest_hint / arxiv_id / mtime，
+        按 pending_distill_list 的最旧优先序。
+    """
+    from datetime import datetime, timezone
+    targets: List[Dict[str, Any]] = []
+    for p in pending_distill_list():
+        hint, aid = _raw_digest_hint(p)
+        targets.append({
+            "raw_name": p.name,
+            "raw_rel": p.relative_to(KNOWLEDGE_DIR).as_posix(),
+            "digest_hint": hint,
+            "arxiv_id": aid,
+            "mtime": datetime.fromtimestamp(
+                p.stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        })
+        if batch and len(targets) >= batch:
+            break
+    return targets
+
+
+def emit_worklist(batch: int = 0) -> Dict[str, Any]:
+    """发射待蒸馏工作清单（零 LLM，供 ZCode 自动化任务消费）。
+
+    全量覆盖式发射（与方法卡 worklist 语义一致：ZCode 按出现顺序消费，
+    重新发射即刷新清单；已蒸馏页因 pending 口径自动出队）。
+    """
+    from common import save_json
+    targets = build_worklist_targets(batch=batch)
+    save_json(DISTILL_WORKLIST_PATH, {
+        "emitted_at": now_utc(),
+        "count": len(targets),
+        "total_pending": len(pending_distill_list()),
+        "targets": targets,
+    })
+    print(f"  ✓ 蒸馏工作清单: {len(targets)} 篇 → "
+          f"{DISTILL_WORKLIST_PATH.relative_to(PROJECT_ROOT)}")
+    for t in targets[:6]:
+        print(f"    [{t['digest_hint']}] {t['raw_name'][:55]}")
+    if len(targets) > 6:
+        print(f"    …共 {len(targets)} 篇")
+    return {"count": len(targets)}
+
+
+def _compose_distilled_page(body: str, raw_name: str,
+                            digest_level: str) -> str:
+    """ZCode 蒸馏正文 → 合规 wiki 页文本（纯函数，零写入）。
+
+    保证：frontmatter 存在、source_raw 为纯文件名（pending 减计数
+    的判定字段）、digest_level 标注（与 distill_one LLM 路径同契约）。
+    """
+    final = _ensure_source_raw(body, raw_name, "papers", Path(raw_name).stem)
+    if 'digest_level:' not in final:
+        final = re.sub(r'(source_raw:\s*"[^"]*")',
+                       rf'\1\ndigest_level: "{digest_level}"', final, count=1)
+    return final
+
+
+def write_distilled_page(raw_name: str, body: str,
+                         digest_level: str = "abstract") -> Dict[str, Any]:
+    """ZCode 蒸馏落盘工具（库调用，零 LLM 网关）。
+
+    ZCode 任务读 raw 原文（+可选全文 PDF/_text_cache）按五要素结构撰写
+    正文后调本函数落盘——与 LLM cron 路径同一出口契约：
+        - source_raw 纯文件名 frontmatter（pending_distill 减计数）
+        - digest_level 标注（fulltext 五要素精读 / abstract 摘要级）
+        - save_distilled_wiki 门面写入（图谱/生长日志/索引同步）
+        - 追加方法卡 worklist（source='distill'，fail-open）
+
+    Returns:
+        {success, raw, wiki, digest_level?, error?}
+    """
+    raw_path = KNOWLEDGE_DIR / "raw" / "papers" / raw_name
+    if not raw_path.exists():
+        # 兜底：按纯文件名在 pending 清单反查（raw 可能不在 papers/ 直下）
+        raw_path = next((p for p in pending_distill_list()
+                         if p.name == raw_name), None)
+    if not raw_path or not raw_path.exists():
+        return {"success": False, "raw": raw_name,
+                "error": "raw 文件不存在（已蒸馏或未入库）"}
+    if not body or not body.strip():
+        return {"success": False, "raw": raw_name, "error": "正文为空"}
+
+    raw_rel = raw_path.relative_to(KNOWLEDGE_DIR).as_posix()
+    wiki_rel = _deep_wiki_rel(raw_path)
+    final = _compose_distilled_page(body, raw_name, digest_level)
+    save_distilled_wiki(wiki_rel, final, raw_rel)
+    # 蒸馏出口追加方法卡抽取清单（与 distill_one 同钩子，fail-open）
+    try:
+        from kb_methods_backfill import append_to_worklist
+        append_to_worklist([Path(wiki_rel).stem], source="distill")
+    except Exception as exc:
+        if _log:
+            _log.warning("[kb_distill] ZCode 落盘方法卡清单追加失败 %s: %s",
+                         raw_name, exc)
+    return {"success": True, "raw": raw_rel, "wiki": wiki_rel,
+            "digest_level": digest_level}
+
+
+# ─────────────────────────────────────────────
 # CLI / 自检
 # ─────────────────────────────────────────────
 
@@ -441,6 +596,32 @@ def _self_check() -> bool:
     else:
         print("✗ 构造头缺失 created 字段"); ok = False
 
+    # 7) ZCode 落盘正文合成（v7.2.28）：source_raw 纯文件名 + digest_level
+    composed = _compose_distilled_page("# 标题\n\n## 林赛的理解\n正文。",
+                                       "2019-1911.12092-x.md", "fulltext")
+    if ('source_raw: "2019-1911.12092-x.md"' in composed
+            and 'digest_level: "fulltext"' in composed):
+        print("✓ ZCode 落盘合成：source_raw 纯文件名 + digest_level 注入")
+    else:
+        print("✗ ZCode 落盘合成失败"); ok = False
+
+    # 8) digest_level 已有时不重复注入
+    pre = "---\nsource_raw: \"a.md\"\ndigest_level: \"abstract\"\ntype: papers\n---\n\n正文"
+    composed2 = _compose_distilled_page(pre, "a.md", "abstract")
+    if composed2.count("digest_level:") == 1:
+        print("✓ digest_level 已存在 → 不重复注入")
+    else:
+        print("✗ digest_level 重复注入"); ok = False
+
+    # 9) 工作清单目标构造（纯计算零写入）：batch 截断 + 字段齐备
+    targets = build_worklist_targets(batch=2)
+    if (len(targets) <= 2
+            and all(("raw_name" in t and "digest_hint" in t
+                     and "arxiv_id" in t and "raw_rel" in t) for t in targets)):
+        print(f"✓ 工作清单目标构造（抽样 {len(targets)} 条，字段齐备）")
+    else:
+        print("✗ 工作清单目标构造异常"); ok = False
+
     print("自检结果:", "✓ 通过" if ok else "✗ 失败")
     return ok
 
@@ -452,11 +633,17 @@ def main() -> int:
     ap.add_argument("--auto", action="store_true",
                     help="v6.9.38: 按积压量自适应批量（>300→20 篇，>150→10 篇，否则 5 篇）")
     ap.add_argument("--dry-run", action="store_true", help="仅预览不调用 LLM")
+    ap.add_argument("--emit-worklist", type=int, default=None, metavar="N",
+                    help="v7.2.28: 发射待蒸馏工作清单供 ZCode 消费（N=0 全量，零 LLM）")
     ap.add_argument("--self-check", action="store_true", help="模块自检")
     args = ap.parse_args()
 
     if args.self_check:
         return 0 if _self_check() else 1
+
+    if args.emit_worklist is not None:
+        r = emit_worklist(batch=args.emit_worklist)
+        return 0 if r["count"] >= 0 else 1
 
     batch = args.batch
     if args.auto:
