@@ -1381,6 +1381,46 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
     if not writer_result.get("success"):
         return {"success": False, "error": writer_result.get("error", "writer 失败")}
 
+    # v7.2.32: 写后质量门——KB 引用守卫（v7.2.30 wikilink 节点格式）
+    # + 6 章节硬模板守卫（v7.2.30 structure_guard）。
+    # 任何 fail 不阻断当前 job（fail-open 原则），仅入 prop_state.quality_warning
+    # 让下轮 critic 能看到。两个守卫零 LLM（grep + 关键词分类），< 100ms。
+    try:
+        from kb_pack_wikilink_guard import check_proposal as _wl_check
+        from proposal_structure_guard import check_proposal as _str_check
+        _wl = _wl_check(proposal_id)
+        _st = _str_check(proposal_id)
+        # 入 quality_warning（不阻断 job）
+        _warnings = []
+        if _wl.get("status") == "fail":
+            _warnings.append(
+                f"KB引用 0/{_wl.get('total_refs', 0)}（wikilink 守卫 v7.2.30 fail）："
+                f"下轮 writer 必须从 kb-methods-pack.md 引用至少 3 个 [[methods/<slug>]]")
+        elif _wl.get("status") == "warn":
+            _warnings.append(
+                f"KB引用 {_wl.get('total_refs', 0)}/3（不达标）：建议补到 ≥3")
+        if _st.get("status") == "fail":
+            _missing = "、".join(_st.get("missing", []))
+            _warnings.append(
+                f"6章节缺 {_missing}（structure_guard v7.2.30 fail）："
+                f"下轮 writer 必须按 SKILL.md §七 补齐 6 个 H2 章节")
+        if _warnings:
+            try:
+                _ps = self._get_proposal_state(proposal_id) or {}
+                _existing = _ps.get("quality_warning") or ""
+                _combined = "\n".join([_existing] + _warnings) if _existing else "\n".join(_warnings)
+                _ps["quality_warning"] = _combined
+                self._set_proposal_state(proposal_id, _ps)
+            except Exception:
+                pass
+            if _log:
+                _log.warning(
+                    f"[{proposal_id}] r{round_num} 写后质量门："
+                    + " | ".join(_warnings))
+    except Exception as e:
+        if _log:
+            _log.debug(f"[{proposal_id}] 写后质量门异常（fail-open）: {e}")
+
     # v7.2.13: 落盘后零 LLM 口径校验——stale 旧值残留 grep 全章节，
     # 冲突写 05_review/params-conflicts.json（下轮 critic 与 monitor 消费）
     if _params_supplement:

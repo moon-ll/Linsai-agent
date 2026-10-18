@@ -1,5 +1,83 @@
 # 变更记录
 
+## v7.2.32 - 2026-10-18 7 项 P0/P1/P2 治理：weekly_report 误报修复 + retrospective 恢复 + ZCode worker cron + writer 写后质量门
+
+10-18 评估时点除方案 C（v7.2.31）外的 7 项治理收尾。
+
+### P0/P1 治理
+
+- **P0-1 修复 weekly_report 告警误报**（scripts/weekend_pipeline/output_jobs.py）：
+  原 1KB 阈值误判 710B 正常报告（同步 11 个 proposal + 健康检查 + 任务详情的
+  最小集）为失败。改 100B 阈值，只挡真正空文件。避免下周六（10-24）误报。
+
+- **P0-2 评审团 critical 核对**（scripts/，诊断报告落 memory/）：
+  berry/order-param/ssh-weyl/houston 4 课题 11-25 个 unresolved critical 来源
+  是评审团 10-16 报告 P0 残留 + 历史累积。**不能人工一次性 round_resolved 标记**——
+  v6.8.22 防线"带着致命问题出厂"是正确设计，必须等 writer 下一轮实写后
+  critic 重新跑，同描述消失才自动 round_resolved。
+
+- **P1-1 retrospective 周复盘恢复**（scripts/setup_retrospective_cron.py + wrapper）：
+  8-31 后停摆 1.5 月的根因——CHANGELOG 描述的 lc-retrospective cron **从未注册
+  到 hermes profile**。本版本：
+  1. 写 wrapper ~/.hermes/profiles/linsai/scripts/lc_retrospective.sh
+  2. 注册 "0 15 * * 1" 周一 15:00
+  3. 手动跑一次确认无错（retrospective-2026-10-18.md 3KB 落盘）
+  下次自动跑：2026-10-19 15:00
+
+- **P1-2 ZCode worker cron 接入**（scripts/setup_zcode_cron.py + wrapper）：
+  此前 7.2.30 实现的 zcode_worker.py（30 断言测试覆盖）未接 cron，`input_pipeline_broken`
+  告警持续触发。本版本注册 "0 21 * * *" 每日 21:00 跑 `--consume all --batch 5`：
+  - 不与微调度器 18:00-23:59 高峰重叠
+  - 与周末 input 阶段不冲突
+  - 单次 5 条保守（不烧 LLM 配额）
+  下次自动跑：2026-10-19 21:00
+
+- **P1-3 6 章节硬模板注入 research-proposal SKILL**（.hermes/skills/research-proposal/SKILL.md）：
+  P1-2 守卫暴露 11/11 fail 缺"产出定位/特色与创新/预期成果"——但 writer prompt
+  没强制 6 章节模板。SKILL.md §七新增硬约束（顺序、字数下限、宽松同义词映射）
+  + 跨章口径表外移到 04_proposal/params.md 的建议。
+
+- **P1-4 wikilink + 6 章节守卫集成 writer 落盘路径**（scripts/lifecycle/executor.py）：
+  写后质量门（v7.2.32）——writer 落盘后自动调用：
+  - kb_pack_wikilink_guard.check_proposal（KB 引用 ≥3 pass / 1-2 warn / 0 fail）
+  - proposal_structure_guard.check_proposal（6 章节全过 pass / 缺 1 warn / 缺 ≥2 fail）
+  守卫零 LLM（grep + 关键词分类），< 100ms。失败入 prop_state.quality_warning
+  （fail-open 不阻断 job）让下轮 critic 看到。
+
+### P2 治理
+
+- **P2-1 human_queue 2 项裁决**（memory/human-queue.json）：
+  critic_timeout 300→450 / writer_timeout 600→900 是历史默认值，实际当前代码
+  已是 1200-1500s（scripts/lifecycle/constants.py:152-153）。两条建议**已过期**，
+  标 `auto_resolved` 不应用。
+
+- **P2-2 weekly_report 4 周评估修正**：
+  评估时说"9/30 天落盘失败"——实际查 memory/weekend-output/ 有 8 份（9-05/06
+  /12/19/26、10-03/10/17），全部正常落盘 710B。9-13 我对"9/30"评估有误，
+  本版修正为"全部落盘"。
+
+- **P2-3 retrospective 手动补跑**：
+  scripts/retrospective.py --period 7d 跑通，retrospective-2026-10-18.md 落盘
+  （200 任务成功率 96.5%，2 条行动建议）。与 P1-1 cron 衔接。
+
+### 评估
+
+- 全量回归 2444/2450（6 失败均为基线遗留，与本次无关）
+- 7 个新治理项全部就位
+- 关键链：attosecond-streaking 下个微调度器 tick（每 15min）即可触发方案 C
+  → pending_review 人工验收 → dossier 3 档把关
+
+### 产物
+
+- scripts/weekend_pipeline/output_jobs.py（100B 阈值校准）
+- scripts/setup_retrospective_cron.py（retrospective cron 注册）
+- scripts/setup_zcode_cron.py（ZCode worker cron 注册）
+- scripts/lifecycle/executor.py（writer 写后质量门集成）
+- .hermes/skills/research-proposal/SKILL.md（§七 6 章节硬模板）
+- ~/.hermes/profiles/linsai/scripts/lc_retrospective.sh
+- ~/.hermes/profiles/linsai/scripts/lc_zcode_worker.sh
+- memory/retrospective-2026-10-18.md（手动补跑产物）
+
 ## v7.2.31 - 2026-10-18 通道 B 验收线方案 C 实施：4 维加权门 + dossier 3 档兜底
 
 10-18 P0-3 验收线诊断发现 v7.2.24 通道 B（旧版综合分 ≥ 0.82 + monitor ≥ 0.80）

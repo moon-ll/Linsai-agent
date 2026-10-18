@@ -651,17 +651,19 @@ def run_output_generate_weekly_report(state: Dict[str, Any], job: Dict[str, Any]
     ])
 
     if not dry_run:
-        # v7.2.30: 落盘后立即校验——文件存在 + 大小 ≥ 1KB，缺失则告警（30 天
-        # 9 次失败落盘无任何告警，是 P1-3 评估根因）。告警写入
-        # memory/monitor-alert-cache.json 24h 窗口去重（与 4 类告警同源）。
+        # v7.2.30: 落盘后立即校验——文件存在 + 大小 ≥ 100B（v7.2.32 阈值校准）。
+        # 原 1KB 阈值误判 710B 正常报告（同步 11 个 proposal + 健康检查 +
+        # 任务详情的最小集）为失败（P0-1 修复）。100B 阈值只挡真正空文件
+        # （0 字节或 < 100 字节通常表示 lines 拼接错或 write 失败）。
+        # 告警写入 memory/monitor-alert-cache.json 24h 窗口去重（与 4 类告警同源）。
         try:
             report_path.write_text("\n".join(lines), encoding="utf-8")
             if not report_path.exists():
                 raise IOError(f"weekly_report 落盘后不存在: {report_path}")
-            size_kb = report_path.stat().st_size / 1024
-            if size_kb < 1.0:
-                # 文件太小（< 1KB）→ 视为落盘失败
-                raise IOError(f"weekly_report 落盘体积过小 {size_kb:.2f}KB: {report_path}")
+            size_b = report_path.stat().st_size
+            if size_b < 100:
+                # 文件过小（< 100 字节）→ 视为落盘失败（基本是空文件）
+                raise IOError(f"weekly_report 落盘体积过小 {size_b}B: {report_path}")
         except Exception as write_err:
             try:
                 from alert_dispatcher import record_artifact_missing
