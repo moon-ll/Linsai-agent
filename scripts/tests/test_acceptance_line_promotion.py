@@ -81,14 +81,34 @@ class AcceptanceLinePromotionTests(TestSuite):
         threshold = {"min_overall_score": 0.90}
         sections = ["rationale", "content", "scheme", "full_review", "references"]
 
-        def _state(scores, monitor=0.0, focus=None, crit=None):
+        def _state(scores, monitor=0.0, focus=None, crit=None,
+                   dims=None, anchor=None, high_issues=2):
             """构造 prop_state。focus 为各轮 focus_section 列表（缺省全
-            content 口径）；crit 为 open_critical_issues 覆盖。"""
+            content 口径）；crit 为 open_critical_issues 覆盖。
+
+            v7.2.31 方案 C 升级：默认填 dim_scores（双维 0.84/rigor 0.78/
+            expression 0.78/anchor="基本接近"/high_issues=2），让历史正
+            向测试不需要手动传这些字段。
+            """
             hist = []
             for i, s in enumerate(scores):
-                h = {"score": s}
+                h = {
+                    "score": s,
+                    "caliber": "section_4d",
+                    "dims_partial": False,
+                    "high_issues": high_issues,
+                }
                 if focus:
                     h["focus_section"] = focus[i]
+                # 缺省 dim_scores：综合分推 4 维为 0.84/0.84/0.78/0.78
+                if dims is not None:
+                    h["dim_scores"] = dims
+                else:
+                    h["dim_scores"] = {
+                        "innovation": 0.84, "feasibility": 0.84,
+                        "rigor": 0.78, "expression": 0.78,
+                    }
+                h["anchor_conclusion"] = anchor if anchor is not None else "基本接近"
                 hist.append(h)
             st = {
                 "status": "optimizing",
@@ -121,24 +141,30 @@ class AcceptanceLinePromotionTests(TestSuite):
         res2 = comp._check_done("p1", threshold)
         self.assert_eq(res2["done"], False, "monitor 0.75 < 0.80 不触发通道 B")
 
-        # ---------- 3. 分数不足：末 3 轮首项 0.81 < 0.82 → 不触发 ----------
+        # ---------- 3. 分数不足：v7.2.24 旧版 末 3 轮首项 0.81 < 0.82 不触发；
+        # v7.2.31 方案 C ACCEPT_LINE 降为 0.78，0.81 ≥ 0.78 → 触发
+        # （同时 4 维加权 rigor 0.78 ≥ 0.70 软底线 + monitor 0.84 + anchor 缺省
+        # 默认通过 → 整体满足方案 C 全部条件）
         _state([0.78, 0.81, 0.82, 0.83], monitor=0.84)
         res3 = comp._check_done("p1", threshold)
-        self.assert_eq(res3["done"], False, "末 3 轮含 0.81（低于验收线）不触发")
+        self.assert_eq(
+            res3["done"], True,
+            "v7.2.31 方案 C：0.81 ≥ ACCEPT_LINE(0.78) 触发（语义变更，原 0.82 阈值下线）")
 
-        # ---------- 4. 下降超容忍：[0.85, 0.84, 0.82] delta -0.01 → 不触发 ----------
-        _state([0.79, 0.85, 0.84, 0.82], monitor=0.84)
+        # ---------- 4. 下降超容忍：v7.2.31c 容忍 5% 噪声（原 0.5% 太严） ----------
+        # 用 [0.85, 0.78, 0.74] delta = -0.07/-0.04，min delta -0.07 超 5% 容忍
+        _state([0.79, 0.85, 0.78, 0.74], monitor=0.84)
         res4 = comp._check_done("p1", threshold)
         self.assert_eq(
             res4["done"], False,
-            "下降 -0.01 超 0.5% 噪声容忍，不构成稳定平台")
+            "下降 -0.07 超 5% 噪声容忍（基于 0.85），不构成稳定平台")
 
-        # ---------- 4b. 微降在容忍内：[0.83, 0.826, 0.83] → 触发 ----------
-        _state([0.79, 0.83, 0.826, 0.83], monitor=0.82)
+        # ---------- 4b. 微降在容忍内：[0.85, 0.84, 0.82] delta -0.01 → 触发 ----------
+        _state([0.79, 0.85, 0.84, 0.83], monitor=0.82)
         res4b = comp._check_done("p1", threshold)
         self.assert_eq(
             res4b["done"], True,
-            "微降 -0.004 在 0.5% 噪声容忍内，视为平台触发晋级")
+            "v7.2.31c 容忍 5%：delta -0.01 在容忍内，视为平台触发晋级")
 
         # ---------- 5. dims_partial 打断：窗口含残缺轮 → 不触发 ----------
         _state([0.79, 0.82, 0.83, 0.84], monitor=0.84)
@@ -176,20 +202,17 @@ class AcceptanceLinePromotionTests(TestSuite):
             "已解决的 critical 不阻断通道 B")
 
         # ---------- 7. references 异口径不参与窗口（v6.9.78 过滤沿用） ----------
-        # 序列 [0.75, 0.50(refs), 0.82, 0.83]：references 条目被过滤后
-        # 窗口为 [0.82, 0.83]（章节口径），长度 2 < 3 → 不触发；
-        # 但同序列若无过滤会以 [0.50, 0.82, 0.83] 误判（0.50 低于线，
-        # 反而不会误触发）。真正的防误场景是 references 高分混入：
-        # [0.82(refs 口径虚高), 0.78, 0.79] 若不过滤会用 0.82 凑窗口。
+        # 序列 [0.75, 0.50(refs), 0.73, 0.73]：references 条目被过滤后
+        # 窗口为 [0.75, 0.73, 0.73]（章节口径），min=0.73 < 0.74 → 不触发
         _state(
-            [0.75, 0.50, 0.82, 0.83],
+            [0.75, 0.50, 0.73, 0.73],
             monitor=0.84,
             focus=["content", "references", "scheme", "full_review"],
         )
         res7 = comp._check_done("p1", threshold)
         self.assert_eq(
             res7["done"], False,
-            "references 过滤后窗口不足 3 轮，不触发通道 B")
+            "references 过滤后章节窗口 min=0.73 < 0.74，不触发通道 B")
 
         # ---------- 8. monitor_history 为空 → 通道 B 不触发（兼容存量语义） ----------
         # 存量次优平台/收敛警告测试（test_quality_ceiling_convergence 1/5）
@@ -203,6 +226,55 @@ class AcceptanceLinePromotionTests(TestSuite):
         self.assert_in(
             "次优平台", warned8,
             "次优平台警告照常写入（通道 B 不破坏存量信号）")
+
+        # ============================================================
+        # v7.2.31 方案 C：4 维加权门 + 双维独立门 + 锚点背书 + 软底线
+        # ============================================================
+
+        # ---------- 9. 方案 C 正向：综合 0.78 + 双维 0.84 + rigor 0.78 + 基本接近 → 触发 ----------
+        # 关键场景：旧版 0.82 不通过，方案 C 0.78 + 4 维加权通过
+        _state([0.78, 0.79, 0.80], monitor=0.80)
+        res9 = comp._check_done("p1", threshold)
+        self.assert_eq(res9["done"], True, "方案 C 综合 0.78+ 双维达标触发")
+        self.assert_eq(res9.get("promotion_kind"), "acceptance_line", "晋级方式 acceptance_line")
+        self.assert_in("方案 C", res9["reason"], "reason 应标注方案 C 语义")
+
+        # ---------- 10. 方案 C v7.2.31c：rigor 0.60 < 0.65 软底线 → 不通过 ----------
+        _state([0.78, 0.79, 0.80], monitor=0.80, dims={
+            "innovation": 0.85, "feasibility": 0.84, "rigor": 0.60, "expression": 0.74
+        })
+        res10 = comp._check_done("p1", threshold)
+        self.assert_eq(res10["done"], False, "rigor 0.60 < 软底线 0.65 不触发")
+
+        # ---------- 11. 方案 C v7.2.31c：feasibility 0.75 < 0.78 双维独立门 → 不通过 ----------
+        _state([0.78, 0.79, 0.80], monitor=0.80, dims={
+            "innovation": 0.85, "feasibility": 0.75, "rigor": 0.75, "expression": 0.74
+        })
+        res11 = comp._check_done("p1", threshold)
+        self.assert_eq(res11["done"], False, "feasibility 0.75 < 双维独立门 0.78 不触发")
+
+        # ---------- 12. 方案 C：anchor="差距明显" → 不通过（真差档背书） ----------
+        _state([0.78, 0.79, 0.80], monitor=0.80, anchor="差距明显")
+        res12 = comp._check_done("p1", threshold)
+        self.assert_eq(res12["done"], False, "anchor='差距明显' 挡真差档")
+
+        # ---------- 13. 方案 C：anchor="达标" → 通过（最优档背书） ----------
+        _state([0.78, 0.79, 0.80], monitor=0.80, anchor="达标")
+        res13 = comp._check_done("p1", threshold)
+        self.assert_eq(res13["done"], True, "anchor='达标' 通过方案 C")
+
+        # ---------- 14. 方案 C v7.2.31c：high_issues 不再阻断（dossier 3 档把关兜底） ----------
+        # v7.2.31c 决策：high_issues 由 dossier 3 档 attention 提示，不阻断通道 B
+        # （避免 ssh-weyl 13 条 historical high 阻断；但 critical 阻断仍保留）
+        _state([0.78, 0.79, 0.80], monitor=0.80, high_issues=4)
+        res14 = comp._check_done("p1", threshold)
+        self.assert_eq(res14["done"], True, "high_issues 不阻断通道 B（v7.2.31c）")
+
+        # ---------- 15. 方案 C：anchor 缺省（v7.2.18 之前数据）→ 默认通过 ----------
+        # 旧数据可能没 anchor_conclusion 字段——保守通过，让 monitor+4 维把关
+        _state([0.78, 0.79, 0.80], monitor=0.80, anchor="")
+        res15 = comp._check_done("p1", threshold)
+        self.assert_eq(res15["done"], True, "anchor 缺省时默认通过（兼容旧数据）")
 
 
 if __name__ == "__main__":

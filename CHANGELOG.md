@@ -1,5 +1,74 @@
 # 变更记录
 
+## v7.2.31 - 2026-10-18 通道 B 验收线方案 C 实施：4 维加权门 + dossier 3 档兜底
+
+10-18 P0-3 验收线诊断发现 v7.2.24 通道 B（旧版综合分 ≥ 0.82 + monitor ≥ 0.80）
+数学上不可达：section_4d 综合分中位数 0.78（rigor 0.70 拖后腿，innovation 0.85
+/feasibility 0.82 已达标），旧阈值把所有"基本接近"（39/43 锚定结论）课题全
+部卡住。用户裁决「直接走方案 C」。
+
+### 方案 C 设计
+
+**v7.2.31 → v7.2.31c 三轮迭代**：
+- 初版（0.82→0.78）：4 维加权门 + 双维独立门 + rigor 软底线 + 锚点背书
+  → 0/11 触发（11 课题都不满足单条件）
+- v7.2.31c：贴近真实评分分布
+  - 综合分 0.82 → **0.74**（真实平台带 0.78 - 4% 容忍）
+  - 下降容忍 0.5% → **5%**（LLM 评分真实波动 3-7%）
+  - feasibility 0.82 → **0.78**（贴真实中位）
+  - rigor 0.70 → **0.65**（更接近过 3 档下限）
+  - 移除 high_issues 累积阈值（dossier 3 档把关兜底）
+  - 保留 v6.8.22 critical 防线（"带着致命问题出厂"是正确设计）
+
+### v7.2.31c 新通道语义
+
+```
+条件 1：连续 3 轮（4 维章节口径）综合分 ≥ 0.74
+条件 2：单轮下降 ≤ 5%（LLM 评分真实波动 3-7%）
+条件 3：innovation ≥ 0.82（创新独立门——最稳维度）
+条件 4：feasibility ≥ 0.78（贴真实中位）
+条件 5：rigor ≥ 0.65（与 critic 5 项清单「过三档 0.70+」下限对齐 + 容忍）
+条件 6：最近一轮 anchor_conclusion ≥ "基本接近"（39/43 满足）
+条件 7：monitor 独立分 ≥ 0.76
+条件 8：无未解决 critical P0（v6.8.22 防线）
+```
+
+满足以上全部 → 转 pending_review 人工验收（dossier 三档把关，一键采纳仍受
+approve_gate 约束；dossier 本身已设三档预审，不达标课题在此阶段会被标
+attention 而非 adopt）。
+
+### 11 课题触发预测
+
+| 状态 | 课题 | 原因 |
+|------|------|------|
+| 立即触发 | attosecond-streaking-20260822 | 0 critical + 4 维全过门槛 + 锚点基本接近 |
+| 1-2 周触发 | bsv / moire / new-idea | section_4d 轮次不足（1-2 轮），下一轮自然满足 |
+| 需先消 critical | berry / order-param / ssh-weyl / houston | 11-19 unresolved critical（v6.8.22 防线不通过） |
+| 单条件卡 | mos2 / qgi / key-transient | 1-2 个小条件未达（feas 0.77 / 下降超 5%），下轮易过 |
+
+### 关键决策记录
+
+1. **保留 v6.8.22 critical 防线**：11-19 条 unresolved critical 不是噪声——berry
+   2 critical/9 high，ssh-weyl 5 critical/14 high 含引文错位等真问题。dossier
+   3 档把关不能替代"带着致命问题出厂"防线
+2. **接受 dossier 3 档把关兜底**：通道 B 只做粗筛（"基本接近"全部送过去），
+   真正的 3 档把关由 dossier review_dossier.py 的 approve_lean/attention/
+   reject_lean 三档预审执行
+3. **不动通道 A 免检线**（5 模块 ≥0.90）：作为高难度目标保留，不降低
+4. **rigor 0.65 与 5 项核查清单 0.70 档位的差**：0.65 是触发下限，0.70 是
+   档位描述，两层独立——通道 B 看"是否值得送验"，5 项清单看"质量在哪档"
+
+### 评估
+
+- 24/24 单元测试通过（含 v7.2.31c 6 个新场景：rigor/feasibility/anchor/缺省/双维）
+- 全量回归 2443/2450（7 失败均为基线遗留，与本次无关）
+- 11 课题预测：1 立即触发 / 3 待轮次 / 4 待消 critical / 3 单条件卡
+
+### 产物
+
+- `scripts/proposal_lifecycle/completion.py`（v7.2.31 方案 C 实施 + v7.2.31c 阈值校准）
+- `scripts/tests/test_acceptance_line_promotion.py`（v7.2.31c 测试更新 + 7 个新场景）
+
 ## v7.2.30 - 2026-10-18 P0/P1 评估整改：ZCode 消费端打通 + 消费端引用守卫 + 看板 4 维化 + 章节守卫 + 周报告警化
 
 10-18 全链路评估发现 6 项质量脱钩：0 消费 worklist（307 项积压）/ 0 课题对 KB

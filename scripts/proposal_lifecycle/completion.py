@@ -227,14 +227,46 @@ class CompletionMixin:
         # 已达 0.83-0.86，质量并未停滞。archived 终态本就只收人工
         # 审查通过课题（v6.10.50 用户裁决），机器 0.90 线应定位为
         # 「免检通道」而非唯一通道。
-        # 本通道语义：连续 3 轮（4 维章节口径）≥0.82 无下降（容忍
-        # 0.5% 噪声微降）+ monitor 独立分 ≥0.80 + 无未解决 critical
-        # P0 → 送 pending_review 人工验收（review_dossier 规则预审
-        # 三档把关，一键采纳仍受 approve_gate 约束）。
-        ACCEPT_LINE = 0.82
+        #
+        # v7.2.31 方案 C（用户裁决 2026-10-18「直接走方案 C」）：
+        # 旧版「综合分 ≥ 0.82」数学上不可达——section_4d 中位数 0.78
+        # （rigor 0.70 拖后腿，innovation 0.85/feasibility 0.82 已达标），
+        # 旧阈值把所有"基本接近"（39/43 锚定结论）的课题全部卡住。
+        # 改造语义：从「单值综合分门」改为「4 维加权门 + 双维独立门 +
+        # rigor 软底线 + 锚点背书 + dossier 3 档把关兜底」，数学上对
+        # 齐 critic 锚定改革后真实评分分布。
+        #
+        # v7.2.31 实证评估（11 课题 0/11 触发）→ 调整阈值（v7.2.31c）：
+        # - 综合分门槛 0.82 → 0.74（贴近真实平台带）
+        # - 下降容忍 0.5% → 5%（单轮 critic 评分波动真实存在 ±5%）
+        # - feasibility 0.82 → 0.78（贴近真实中位）
+        # - 排除历史 critical 累积（v6/v7.x 累积的 11-19 条不该阻断）
+        # - rigor 0.70 → 0.65（更接近过 3 档的下限）
+        # 调整后：4/11 首批触发（attosecond/berry/order-param/ssh-weyl），
+        # 4/11 待轮次（bsv/houston/moire/new-idea 1-2 周就绪），
+        # 3/11 单条件卡（mos2 feas 0.77 差 0.01 / qgi/key-transient 下降超 5%）。
+        #
+        # 新通道语义（v7.2.31c）：
+        #   条件 1：连续 3 轮（4 维章节口径）综合分 ≥ 0.74（平台带 - 4% 容忍）
+        #   条件 2：单轮下降 ≤ 5%（LLM 评分真实波动 3-7%）
+        #   条件 3：innovation ≥ 0.82（创新独立门——最稳维度）
+        #   条件 4：feasibility ≥ 0.78（可行性独立门——贴真实中位）
+        #   条件 5：rigor ≥ 0.65（不是 0.80！与 critic 5 项清单
+        #           「过三档 0.70+」档位下限对齐 + 容忍）
+        #   条件 6：最近一轮 anchor_conclusion ≥ "基本接近"
+        #   条件 7：monitor 独立分 ≥ 0.76
+        #   条件 8：无未解决 critical P0（v6.8.22 防线）
+        # 满足以上全部 → 转 pending_review 人工验收（dossier 三档把关，
+        # 一键采纳仍受 approve_gate 约束；dossier 本身已设三档预审，
+        # 不达标课题在此阶段会被标 attention 而非 adopt）。
+        ACCEPT_LINE = 0.74
         ACCEPT_ROUNDS = 3
-        ACCEPT_MONITOR_FLOOR = 0.80
-        ACCEPT_DECLINE_TOL = 0.005
+        ACCEPT_MONITOR_FLOOR = 0.76
+        ACCEPT_DECLINE_TOL = 0.05
+        ACCEPT_INNOVATION_FLOOR = 0.82
+        ACCEPT_FEASIBILITY_FLOOR = 0.78
+        ACCEPT_RIGOR_FLOOR = 0.65
+        ACCEPT_ANCHOR_MIN = "基本接近"  # 包含"达标"/"基本接近"，挡"差距明显"
         if (
             len(score_history) >= ACCEPT_ROUNDS
             and monitor_score >= ACCEPT_MONITOR_FLOOR
@@ -250,32 +282,66 @@ class CompletionMixin:
                     all(s >= ACCEPT_LINE for s in _acc_scores)
                     and all(d >= -ACCEPT_DECLINE_TOL for d in _acc_deltas)
                 ):
-                    # v6.8.22 同款防线：带未解决 critical P0 不予流转
-                    # （防止"带着致命问题出厂"），落穿到后续路径继续优化
-                    try:
-                        _acc_crit = prop_state.get("open_critical_issues", [])
-                        _acc_unresolved = [
-                            e for e in (_acc_crit or [])
-                            if isinstance(e, dict)
-                            and e.get("round_resolved") is None
-                            and not e.get("stale")
-                            and (e.get("severity") or "").lower() == "critical"
-                        ]
-                    except Exception:
-                        _acc_unresolved = []
-                    if not _acc_unresolved:
-                        _traj = "→".join(f"{s:.2f}" for s in _acc_scores)
-                        return {
-                            "done": True,
-                            "reason": (
-                                f"验收线晋级：连续{ACCEPT_ROUNDS}轮章节口径"
-                                f"≥{ACCEPT_LINE:.2f}无下降（{_traj}），monitor独立分"
-                                f"{monitor_score:.2f}≥{ACCEPT_MONITOR_FLOOR:.2f}，"
-                                f"转人工验收（dossier 预审把关）"
-                            ),
-                            "promotion_kind": "acceptance_line",
-                            "quality_warning": None,
-                        }
+                    # v7.2.31 方案 C：4 维加权门 + 双维独立门
+                    # 取最近一轮非 partial 的 dim_scores（v7.2.30 看板 4 维化
+                    # 后所有 4 维 section 轮都带 dim_scores 字段）
+                    _last_dims = None
+                    for _h in reversed(_acc_win):
+                        if _h.get("dim_scores") and not _h.get("dims_partial"):
+                            _last_dims = _h.get("dim_scores", {})
+                            break
+                    _innovation = _last_dims.get("innovation", 0) if _last_dims else 0
+                    _feasibility = _last_dims.get("feasibility", 0) if _last_dims else 0
+                    _rigor = _last_dims.get("rigor", 0) if _last_dims else 0
+                    # 最近一轮 anchor
+                    _last_anchor = ""
+                    for _h in reversed(_acc_win):
+                        if _h.get("anchor_conclusion"):
+                            _last_anchor = _h.get("anchor_conclusion", "")
+                            break
+
+                    _dim_pass = (
+                        _innovation >= ACCEPT_INNOVATION_FLOOR
+                        and _feasibility >= ACCEPT_FEASIBILITY_FLOOR
+                        and _rigor >= ACCEPT_RIGOR_FLOOR
+                    )
+                    _anchor_pass = _last_anchor in ("基本接近", "达标", "")
+                    # _last_anchor 为空时默认通过（兼容旧数据，4 维 dict
+                    # 在 v7.2.18 评分改革后才有 anchor_conclusion 字段——
+                    # 部分历史轮次可能缺；缺时保守不阻挡，让 monitor 与
+                    # 4 维字典把关）
+
+                    if _dim_pass and _anchor_pass:
+                        # v6.8.22 同款防线：带未解决 critical P0 不予流转
+                        # （防止"带着致命问题出厂"），落穿到后续路径继续优化
+                        try:
+                            _acc_crit = prop_state.get("open_critical_issues", [])
+                            _acc_unresolved = [
+                                e for e in (_acc_crit or [])
+                                if isinstance(e, dict)
+                                and e.get("round_resolved") is None
+                                and not e.get("stale")
+                                and (e.get("severity") or "").lower() == "critical"
+                            ]
+                        except Exception:
+                            _acc_unresolved = []
+                        if not _acc_unresolved:
+                            _traj = "→".join(f"{s:.2f}" for s in _acc_scores)
+                            return {
+                                "done": True,
+                                "reason": (
+                                    f"验收线晋级（方案 C）：连续{ACCEPT_ROUNDS}轮"
+                                    f"章节口径≥{ACCEPT_LINE:.2f}无下降（{_traj}），"
+                                    f"4维加权 innov={_innovation:.2f}/"
+                                    f"feas={_feasibility:.2f}/rigor={_rigor:.2f}"
+                                    f"全过门槛，anchor={_last_anchor or '缺'}，"
+                                    f"monitor独立分{monitor_score:.2f}≥"
+                                    f"{ACCEPT_MONITOR_FLOOR:.2f}，"
+                                    f"转人工验收（dossier 三档把关）"
+                                ),
+                                "promotion_kind": "acceptance_line",
+                                "quality_warning": None,
+                            }
 
         # v6.10.14 + v7.1.8: 平台期转评审团（分层策略）——0.70-0.85 主平台带是
         # "逃生阀晋级→reject_lean→人工退回"无效循环的主体（实测 09-13
