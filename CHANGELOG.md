@@ -1,5 +1,40 @@
 # 变更记录
 
+## v7.2.29 - 2026-10-18 评审团第三轮：11 课题全量深审+修改一轮
+
+用户裁决（2026-10-16「用评审团模式，逐个优化一轮所有课题」）。首次全量覆盖
+11 个 optimizing 课题，按更新后 skill（panel 标志让位调度/口径播种/量化锚
+反查原文/锚定纪律同锚）执行，4 批 × (R1+R2+R3 并发→M1 并发→主代理验收)。
+
+### 执行与修复
+
+- 评审产出 38 份（R1/R2/R3 ×11 + R4 程序统计 + P0 清单 ×4），
+  `_manual-review-20261016/panel/`；总报告 + 执行报告 + 11 份确认表
+- 裁决处置约 470 条意见；critical 全清零（含 lifecycle 未解决清单全部
+  critical + 新发现 ~15 条）：attosecond XCOM 锚定体系全链降级（负反馈
+  根因）、berry 群论 canonical+3 组错挂、order-parameter 编号错位 2 位、
+  ssh-weyl HOTI 概念错位、houston 文献虚构半程收尾、qgi g²(0) 定义式、
+  key-transient 换算链+[18][21] 错挂、new-idea Γ–L 改切+[100] 去引用化
+- 11 课题引用对账五项全 0（含 new-idea 37→36、mos2 41→40 程序化重排，
+  full_review 同步）；params.json 口径播种 64 条，params_registry
+  --check 153 旧值模式冲突 0
+- 主代理独立验收三次纠偏 M1 假声明（full_review 旧口径/尾注死引用/
+  params 格式），并纠正 R1 评审员换算锚 10² 错误（I=½cε₀E₀² 复算）
+
+### 链路回灌
+
+- 06_feedback ×11 + human_feedback_count+1 ×11（下轮 critic/writer
+  prompt 自动注入）
+- panel 标志清除 ×11（回自动循环；panel_review_completed_for_round
+  基线记录防 r3 重触发）；attosecond 负反馈告警人工清除（根因修复）
+- memory/agent-feedback-20261016.md（writer"refs 改正文未跟"模式/
+  critic 40 条挂账不回收/open_critical_issues 回收机制建议）
+
+### 验证
+
+- 11 课题对账全 PASS（支持 [a,b] 并列与 [a-b] 区间、排除注释行与密勒
+  指数误判）；params_registry 11 课题冲突 0；提交链 14 commits
+
 ## v7.2.28 - 2026-10-16 kb_distill 蒸馏加入 ZCode worklist 双通道
 
 用户裁决（2026-10-16「kb蒸馏加入zcode的worklist」）。与方法卡回补
