@@ -2,9 +2,9 @@
 title: "2026-2604_22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i"
 type: "papers"
 created: "2026-09-27T02:43:50Z"
-updated: "2026-09-28T04:59:42Z"
+updated: "2026-10-12T04:53:47Z"
 tags: []
-related: ["Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides", "general-moire-strong-field-probe-20260726", "莫尔超晶格"]
+related: ["2604.22343", "Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides", "general-moire-strong-field-probe-20260726", "莫尔超晶格"]
 source_raw: "2026-2604.22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -138,13 +138,6 @@ merged_from: ["wiki/papers/2604.22343.md"]
 ### 潜在研究方向（Future Directions）
 局限在于工作流目前以WS₂为原型系统，对MoS₂、WSe₂等其它TMD以及更复杂双扭转/三扭转结构尚未系统验证；DMRG计算的电子数与莫尔势形状的关联对填充数依赖有待系统化。开放问题包括：能否将该动态势直接接入强场HHG紧束缚模拟，从而把莫尔势的零点涨落作为高次谐波噪声基线？此外，零温与室温下动态势差异对实验观测的Wigner晶体稳定性的预测，仍需进一步与纳米尺度光学/输运测量比对。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -155,3 +148,12 @@ merged_from: ["wiki/papers/2604.22343.md"]
 **适用边界**：页面提取限方法概览（参数表在后续）。
 **代表作**：本文（arXiv:2604.22343）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.22343]]
+- [[Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

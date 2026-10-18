@@ -2,9 +2,9 @@
 title: "2026-s41467-026-76827-3-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi"
 type: "papers"
 created: "2026-09-26T23:37:22Z"
-updated: "2026-09-28T05:00:22Z"
+updated: "2026-10-11T10:53:35Z"
 tags: []
-related: ["啁啾脉冲放大", "强场超快", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers", "general-attosecond-streaking-20260822", "啁啾脉冲放大", "强场超快", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-s41467-026-76827-3-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -67,15 +67,6 @@ digest_level: "abstract"
   - 原始材料：2026-s41467-026-76827-3-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi.md
   - 蒸馏时间：2026-09-26T23:37:07Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[啁啾脉冲放大]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +85,15 @@ digest_level: "abstract"
 **适用边界**：标题级元数据（摘要为空）：18 as 标定是条纹相位直接重建还是间接推断、'Bright'的通量量化、Yb 后压缩具体参数（原始/压缩后脉宽、能量）、CEP 稳定性与重频均缺失；此前纪录基线未给出。
 **代表作**：后压缩 Yb 驱动 18 as 孤立脉冲（Zhao et al., 本文，标题级，Nat. Commun.）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers]]
+- [[general-attosecond-streaking-20260822]]
+- [[啁啾脉冲放大]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

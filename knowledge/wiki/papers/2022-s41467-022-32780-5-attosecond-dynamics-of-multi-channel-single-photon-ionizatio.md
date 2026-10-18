@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-s41467-022-32780-5-attosecond-dynamics-of-multi-channel-single-photon-ionizatio"
 type: "papers"
 created: "2026-09-27T00:05:24Z"
-updated: "2026-09-27T04:58:00Z"
+updated: "2026-10-10T10:54:20Z"
 tags: []
-related: ["RABBITT", "三步模型", "强场超快", "阿秒条纹相机"]
+related: ["RABBITT", "general-attosecond-streaking-20260822", "三步模型", "强场超快", "阿秒条纹相机"]
 source_raw: "2022-s41467-022-32780-5-attosecond-dynamics-of-multi-channel-single-photon-ionizatio.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-022-32780"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -62,10 +58,28 @@ digest_level: "abstract"
   - 原始材料：2022-s41467-022-32780-5-attosecond-dynamics-of-multi-channel-single-photon-ionizatio.md
   - 蒸馏时间：2026-09-27T00:04:54Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双光子干涉测量 Ne 原子外层单光子电离的多通道动力学——各角动量电离通道的相位与幅值分别提取（Peschel 等，Nature Communications 2022）
+
+**原理**：把多通道光电离问题从幅值可观测量（产率/角分布）推进到各角动量电离通道之间的相位关系：用双光子干涉技术同时获取 Ne 原子外层单光子电离中不同角动量通道的相位与幅值，并直接观测通道间干涉效应——电离波函数是各分波通道的相干叠加而非互不相关的独立通道；Ne 为最简单的多电子闭壳层体系之一（通道结构干净），适合作'相位标准件'的方法论验证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 对象与手段 | Ne 原子外层光电离多角动量分波通道；双光子干涉同时提取各通道相位与幅值 | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'需补读原文后再充实'），具体测量方案（RABBITT 类干涉还是其他双光子方案）、能量分辨水平、相位测量精度均未给；通道间干涉对可观测量的影响强度、在更重原子/分子中能否保持干净通道分解未知；向强场（非微扰）区域的扩展及单光子/非微扰多光子通道相位的衔接未做；对比的理论方法（TDSE/RPAE 等）待核对。
+**代表作**：Peschel 等, Attosecond dynamics of multi-channel single photon ionization（Ne，双光子干涉，Nature Communications, s41467-022-32780-5, 2022）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
 - [[三步模型]]
 - [[强场超快]]
 - [[阿秒条纹相机]]

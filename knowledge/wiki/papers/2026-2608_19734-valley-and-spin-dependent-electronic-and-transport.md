@@ -2,9 +2,9 @@
 title: "2026-2608_19734-valley-and-spin-dependent-electronic-and-transport"
 type: "papers"
 created: "2026-08-29T12:53:59Z"
-updated: "2026-09-28T05:00:17Z"
-tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+updated: "2026-10-18T04:53:36Z"
+tags: ["deepxiv-论文库", "深度解析", "反铁磁能谷电子学 (DFT 材料预测)"]
+related: ["Valley- and Spin-Dependent Electronic and Transport Properties of Two-Dimensional Altermagnetic Titanium-Based Chalcogenide Halides", "arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.19734-valley-and-spin-dependent-electronic-and-transport.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-18T01:00:33Z"
+merged_from: ["wiki/papers/2608.19734.md"]
 ---
 
 • # Valley- and Spin-Dependent Electronic and Transport Properties of Two-Dimensional Altermagnetic Titanium-Based Chalcogenide Halides
@@ -105,15 +107,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -131,3 +124,59 @@ digest_level: "fulltext"
 **适用边界**：纯理论预测（合成/磁序表征/T_N 验证待实验）；4% 应变的均匀可逆施加与 0.015 holes/f.u. 精确门控的实验路径未探索；SOC 与拓扑相变未系统研究；静态 DFT（光激发后载流子/自旋/谷极化弛豫时间、瞬态反常霍尔/磁光信号未涉及）；衬底屏蔽/电荷转移/莫尔工程未考虑；常 τ 近似（电-声/杂质/自旋涨落散射影响未评）；U 值敏感性未测（HSE06/GW 可能改变定量结果）。
 **代表作**：arXiv:2608.19734。强场接口：直接带隙 1.515 eV 适合 800/400 nm 带边共振驱动——强场超快激光诱导谷极化布居 + HHG 自旋-能谷选择性发射 + 贝里曲率偶极对谐波相位调制；紫外区磁光响应（6.3 eV 2.0 mrad）可用阿秒脉冲序列探测瞬态自旋-轨道耦合演化。
 *方法卡回补 2026-09-28*
+
+
+## 合并自「Valley- and Spin-Dependent Electronic and Transport Properties of Two-Dimensional Altermagnetic Titanium-Based Chalcogenide Halides」
+
+# Valley- and Spin-Dependent Electronic and Transport Properties of Two-Dimensional Altermagnetic Titanium-Based Chalcogenide Halides
+
+**arXiv**: [2608.19734](https://arxiv.org/abs/2608.19734) | **方向**: 反铁磁能谷电子学 (DFT 材料预测)
+
+## 深度解析
+
+### 研究问题（Research Question）
+
+Gap: 交磁体 (altermagnet) 兼具完全补偿的磁化与动量依赖的自旋劈裂, 但具有显著能谷特征的实验可实现的 2D 交磁材料仍然稀缺 — 能谷应用的瓶颈在材料库而非概念. Contributions: 用 DFT 预测单层 Ti2X2Y (X = F/Cl/Br/I; Y = O/S/Se/Te) 11 种化合物为一个 2D 交磁能谷材料家族: P4/mmm 四方结构, 三层夹心 (卤素-钛硫族层-卤素), AM 基态比 FM 低 2.0-4.1 eV/原胞, Ti 位磁矩约 2 μB, Monte Carlo 给出 T_N 约 450 K (室温以上). 以 Ti2I2S 为代表系统展示一整套能谷物理: X/Y 能谷 (时间反演不变动量点, 非K/K') 的自旋-能谷锁定, 单轴应变 4% 下 280 meV 谷劈裂, 压磁效应, 非共线自旋流, 反常霍尔效应, 线性二色性与 6.3 eV 处 2.0 mrad 的 MOKE.
+
+### 研究背景（Background）
+
+1) 能谷电子学课题: 这篇的核心卖点 X/Y 能谷 + 线偏振选择定则与林赛关心的 valley-HHG 方向直接互补 — TMD 的 K/K' 谷需要圆偏振选择定则, 而这里 x/y 线偏振即可选址. 线偏振驱动恰是固体 HHG 的标准构型, 意味着这类材料里 '泵浦偏振角选择能谷 + 谐波探测谷占据' 的实验方案天然成立, 不需要圆偏振 HHG 泵浦的复杂度. 2) 与课题 A/D 的对称性关联: P4/mmm 是中心对称晶格 (含 P), 自旋劈裂来自磁性结构而非晶格反演破缺 — 对 08-24 记录的反演破缺材料 σ_solid 四项分解 (含 shift vector R), 这是一个晶格有反演但自旋 sector 破缺对称的独立案例, 检验四项分解在哪一层对称性上操作是有价值的问题. 3) MOKE 与谐波探测: 6.3 eV Kerr 共振处于固体 HHG 可达能量范围, 交磁序若能通过低阶谐波 (偶阶禁戒/允许) 或 MOKE 跟踪, 就多了一个全光学读出反铁磁序的手段 — 与林赛 '用光学探针读磁序' 的兴趣一致. 4) 边界声明: 这是纯静态 DFT+U 预测 (U = 4.3 eV, 无实验合成), 无含时动力学内容; T_N = 450 K 是理想单层的 MC 估计; MAE 仅几十 μeV 说明 Néel 矢量方向很软, 实际样品中应变/衬底会重整它 — 对它的定位是 '值得盯住的材料候选 + 对称性教科书', 不是近期可测的实验对象.
+
+### 研究方法（Methods）
+
+- 对称性分类的能谷操控方案: 能谷简并由晶体对称性 (非时间反演) 保护, 因此应变/电场等 T 对称微扰即可破缺简并 — 与石墨烯/TMD 需要磁场或圆偏振光破缺 T 形成方法论对比.
+- 两阶段验证的材料筛选: 11 种化合物全列表格化 (晶格常数, 四种磁构型能量差, J1, 带隙, MAE), Ti2I2S 作代表深挖, 其余进补充材料 — 可复制的家族筛选模板.
+- Boltzmann 输运的 2D 修正: 自旋分辨电导用 Wannier90 + 300×300×1 k 网格 + 10 fs 弛豫时间, 并按 Lz/deff 缩放修正真空层带来的维度失配 — 2D 材料电导对比 3D 标准时需要的细节.
+- 自旋群符号语言: 用 {C2 ∥ C4z+}, {C2 ∥ M110} 等自旋群操作符直接解释每个观测 (d 波符号反转, Γ-M 简并, 线性二色性选择定则) — 对称性论证与数值结果一一对应.
+
+### 主要发现与核心结论（Main Results）
+
+- d 波交磁自旋劈裂: 无 SOC 时价带 X/Y 边缘自旋劈裂达 0.892 eV, 劈裂符号在 Γ-X 与 Γ-Y 方向之间反转, 由 {C2 ∥ C4z+} 自旋群对称性规定; Γ-M 路径所有能带保持自旋简并 ({C2 ∥ M110} 保护). 带隙 1.18-1.84 eV 覆盖全家族, Ti2I2S 为 1.515 eV 直接带隙, 价带顶 Ti d_xy, 导带底 Ti d_yz/d_xz.
+- 应变调制的巨能谷劈裂与压磁性: 单轴应变破缺 {C2 ∥ C4z+} 后谷极化 P = E(X)-E(Y) 在 4% 拉伸下达 280 meV, 超过 V2Se2O 家族的已有报告, 且为室温热能 (26 meV) 的 10.8 倍; 空穴掺杂 0.015 h/f.u. (约 6×10^12 cm^-2, 栅压可达) 下应变诱导净磁化至约 0.08 μB/f.u., 拉伸/压缩切换时磁化 sign 反转 — 应变方向作为磁化开关.
+- 非共线自旋流: 面内电场下自旋分辨电导遵循 σ_L/T(θ) = σ0 ∓ σ0^S cos2θ / ∓σ0^S sin2θ, 180° 周期, 纵横分量相差 45° 相位; θ = 45° 时纵向自旋电导归零, 得纯横向自旋流 — d 波对称性直接映射到输运张量角度依赖.
+- 谷对比 Berry 曲率与反常霍尔: SOC 下 (带隙仅缩 6.9 meV, 易轴 [001], MAE 仅几十 μeV 量级) X/Y 谷处出现相反符号的 Berry 曲率热点, 支撑谷霍尔效应; 化学势进入带内后反常霍尔电导率峰值与过渡金属铁磁体相当 — 完全补偿磁化系统中的非零 AHE.
+- 谷选择线性二色性: ξ(k) = (|Mx|²-|My|²)/(|Mx|²+|My|²) 在 X 谷为负, Y 谷为正, 由交磁 C4zT 对称性规定 — X 谷跃迁优先耦合 y 偏振光, Y 谷优先耦合 x 偏振光; x/y 线偏振即可选择性激发单一能谷, 无需圆偏振.
+- 紫外 MOKE: 光学电导张量的非对角分量 Re/Im(σxy) 在 5.5-7.0 eV 强振荡, Kerr 转角在 6.3 eV 处共振峰达 2.0 mrad — 紫外波段的强磁光响应对应自旋极化带间跃迁, 提供交磁序的全光学读出窗口.
+
+### 潜在研究方向（Future Directions）
+
+- 实验验证优先级: 化学气相输运生长单层 Ti2I2S 或机械剥离体相前驱体; X/Y 谷 (非 K/K') 的自旋劈裂可用自旋分辨 ARPES 直接测量 (0.892 eV 劈裂远超仪器分辨率).
+- 应变工程器件: 4% 单轴应变可由衬底翘曲/压电衬底实现, 280 meV 谷劈裂 + 0.015 h/f.u. 栅压掺杂即构成电学可调的谷-磁耦合器件; 压磁 sign 反转可作为应变传感器原理.
+- 光学验证路径: x/y 线偏振分辨的光电流/光致发光可直接检验谷选择线性二色性; 6.3 eV (~197 nm) UV MOKE 需要深紫外 Kerr 测量装置.
+- 对非线性光学社区的提示: X/Y 谷在布里渊区边缘 (TRIM), 与 TMD 的 K/K' 谷相比, 线偏振选择定则不依赖谷 Chern 结构 — 线偏振泵浦的谷选择激发在这类交磁材料中是天然的, 值得做含时演化的理论跟进.
+
+### 来源
+
+- [arXiv 2608.19734](https://arxiv.org/abs/2608.19734)
+- 导入自 hermes 深度分析（2026-10-17T15:00:35Z）
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Valley- and Spin-Dependent Electronic and Transport Properties of Two-Dimensional Altermagnetic Titanium-Based Chalcogenide Halides]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

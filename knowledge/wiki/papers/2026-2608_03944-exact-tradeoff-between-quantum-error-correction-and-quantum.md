@@ -73,3 +73,19 @@ review_status: "pending"
 - [[量子纠错]]
 - [[量子达尔文主义]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子纠错（QEC）与量子达尔文主义（QD）的精确权衡——信息论 No-Go 定理（Maity, Onggadinata, Koh，2026）
+
+**原理**：No-go 定理：量子纠错与量子达尔文主义之间存在根本性、精确的权衡——系统-环境相互作用不能同时支持二者。冲突逻辑：QEC 要求逻辑信息对局部环境不可见（Knill-Laflamme 型条件，信息全局编码）；量子达尔文主义要求指针态信息在环境碎片间高度冗余分布（互信息 I(S:E_f) 出现 plateau）——两者对同一信息信道的指令互斥；物理含义：任何通过环境冗余记录实现的'客观可读出'（测量、退相干进入指针基）都以牺牲对应逻辑信息的可纠错性为代价；被完美保护的量子信息原则上不可被环境客观观测。（'精确'大概率为定量不等式——纠错保真度与冗余度/plateau 高度间的 bounded tradeoff，属推断待核验。）
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 定理主张 | QEC 与量子达尔文主义根本性精确权衡：系统-环境相互作用不能同时支持二者（Knill-Laflamme 条件 vs 互信息冗余 plateau 互斥） | 核心要点 |
+
+**适用边界**：页面自注'尚未获取全文（has_pdf: false），基于标题与一句话摘要的预读，细节为合理推断'，权衡的严格数学形式（量子相干信息/信道容量）、环境碎片数与碎片大小的标度行为未确认；是否依赖 Markovian 假设未知——强场再碰撞的相干环境反馈（非单向信息流）是否构成漏洞或推广方向为开放问题；部分纠错 + 部分 Darwinism 的'混合区'解析边界未给；'强/弱 Darwinism'区分未说明；HHG 平台谱作为冗余编码的实验检验方案未构造。
+**代表作**：Maity, Onggadinata, Koh, Exact Tradeoff Between Quantum Error Correction and Quantum Darwinism: An Information-Theoretic No-Go Theorem（arXiv:2608.03944，2026）
+*方法卡回补 2026-10-03*

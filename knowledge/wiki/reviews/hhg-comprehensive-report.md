@@ -2,9 +2,9 @@
 title: "HHG 光谱学综合评述与未来展望"
 type: "reviews"
 created: "2026-05-19T00:00:00Z"
-updated: "2026-09-26T05:03:08Z"
+updated: "2026-10-03T10:55:48Z"
 tags: ["高次谐波", "综述", "总论", "type/report", "topic/HHG", "status/mature"]
-related: ["2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-", "2403.19535", "Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "RABBITT", "三步模型", "水窗口", "高次谐波产生"]
+related: ["2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-", "2403.19535", "Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "Bright coherent ultrahigh harmonics in the keV X-ray regime", "RABBITT", "三步模型", "水窗口", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -229,6 +229,7 @@ confidence: 0.9
 - [[2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-]]
 - [[2403.19535]]
 - [[Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers]]
+- [[Bright coherent ultrahigh harmonics in the keV X-ray regime]]
 - [[RABBITT]]
 - [[三步模型]]
 - [[水窗口]]

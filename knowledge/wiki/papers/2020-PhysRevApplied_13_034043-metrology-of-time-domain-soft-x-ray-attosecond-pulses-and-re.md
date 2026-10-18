@@ -1,18 +1,16 @@
 ---
-
 title: "2020-PhysRevApplied_13_034043-metrology-of-time-domain-soft-x-ray-attosecond-pulses-and-re"
 type: "papers"
 created: "2026-09-27T02:14:32Z"
-updated: "2026-09-27T04:57:58Z"
+updated: "2026-10-10T10:54:18Z"
 tags: []
-related: ["FROG", "强场超快", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2020-PhysRevApplied.13.034043-metrology-of-time-domain-soft-x-ray-attosecond-pulses-and-re.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -65,13 +63,6 @@ digest_level: "abstract"
   - 原始材料：2020-PhysRevApplied.13.034043-metrology-of-time-domain-soft-x-ray-attosecond-pulses-and-re.md
   - 蒸馏时间：2026-09-27T02:13:50Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +80,12 @@ digest_level: "abstract"
 **适用边界**：摘要级薄卡：宽带相位复原算法具体形式、噪声/采样带宽鲁棒性未入库；被重评估的三项实验具体是哪三篇、各自高估幅度未核实；60 as 是真实值还是新算法下的另一上限（物理含义不同）待原文措辞确认；是否推广到 EUV 波段未知；deepxiv 评分 0.85 建议优先补全文。
 **代表作**：Alexandridi et al., Phys. Rev. Applied 13, 034043 (2020)；关联课题 general-attosecond-streaking-20260822（脉宽计量口径纪律参考）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

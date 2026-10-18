@@ -2,9 +2,9 @@
 title: "Soft X-ray high harmonic generation with two-color mid-infrared fields"
 type: "papers"
 created: "2026-09-29T04:57:21Z"
-updated: "2026-09-29T04:58:06Z"
+updated: "2026-10-10T10:54:29Z"
 tags: ["高次谐波", "软X射线", "水窗", "双色场", "中红外驱动", "阿秒光源"]
-related: ["中红外驱动HHG", "双色场增强", "强场超快", "水窗阿秒源", "相位匹配", "自由电子激光", "高次谐波产生", "高次谐波产生 (HHG)"]
+related: ["general-attosecond-streaking-20260822", "中红外驱动HHG", "双色场增强", "强场超快", "水窗阿秒源", "相位匹配", "自由电子激光", "高次谐波产生", "高次谐波产生 (HHG)"]
 source_raw: "2025-2501.12576-soft-x-ray-high-harmonic-generation-with-two-color-mid-infra.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -57,18 +57,6 @@ review_status: "pending"
 - arXiv ID：2501.12576
 - 备注：原始材料的 abstract 字段为空，本文精读主要依据标题、tags 与人工摘要行；具体波长、产额、相位匹配参数等数值未给出，文中均未编造。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[中红外驱动HHG]]
-- [[双色场增强]]
-- [[强场超快]]
-- [[水窗阿秒源]]
-- [[相位匹配]]
-- [[自由电子激光]]
-- [[高次谐波产生]]
-- [[高次谐波产生 (HHG)]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +73,17 @@ review_status: "pending"
 **适用边界**：摘要级信息（abstract 字段为空，页面明示未编造数值）：双色具体构成、水窗区光子通量、相位匹配手段（气体梯度/waveguide/loose focusing）、是否压缩至单阿秒均未给出；长波长驱动相位匹配与吸收困难是主要风险。
 **代表作**：双色中红外软 X 射线 HHG 方案（Wang et al.，arXiv 2501.12576，摘要级）。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-attosecond-streaking-20260822]]
+- [[中红外驱动HHG]]
+- [[双色场增强]]
+- [[强场超快]]
+- [[水窗阿秒源]]
+- [[相位匹配]]
+- [[自由电子激光]]
+- [[高次谐波产生]]
+- [[高次谐波产生 (HHG)]]
+<!-- /linsai-wikilinks -->

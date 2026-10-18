@@ -2,9 +2,9 @@
 title: "Polarization-resolved core exciton dynamics in LiF using attosecond transient absorption spectroscopy"
 type: "papers"
 created: "2026-09-29T18:50:57Z"
-updated: "2026-09-29T18:57:26Z"
+updated: "2026-10-03T10:55:35Z"
 tags: ["阿秒瞬态吸收", "core-exciton", "LiF", "偏振分辨", "椭偏二向色性", "强场超快", "固体靶"]
-related: ["attosecond transient absorption spectroscopy", "core exciton dynamics", "elliptical dichroism", "solid-state strong-field spectroscopy", "强场超快", "瞬态量子相位光学", "高次谐波产生"]
+related: ["attosecond transient absorption spectroscopy", "core exciton dynamics", "elliptical dichroism", "key-transient-quantum-phase-optical-20260726", "solid-state strong-field spectroscopy", "强场超快", "瞬态量子相位光学", "高次谐波产生"]
 source_raw: "2025-2608.05488-polarization-resolved-core-exciton-dynamics-in-lif-using-att.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -78,8 +78,25 @@ LiF 作为宽禁带绝缘体，core exciton 的束缚能较高、寿命相对较
 - [[attosecond transient absorption spectroscopy]]
 - [[core exciton dynamics]]
 - [[elliptical dichroism]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[solid-state strong-field spectroscopy]]
 - [[强场超快]]
 - [[瞬态量子相位光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：偏振分辨阿秒瞬态吸收谱（椭偏二向色性 eDATAS 框架）测 LiF 固体 core exciton 动力学（Gannan 等，2025）
+
+**原理**：把椭偏二向色性/椭偏依赖吸收（eDATAS 式）分析框架——原本多用于气体分子取向/轨道层析——移植并验证到 LiF 固体 core exciton 体系：阿秒瞬态吸收谱学（ATA）+ 偏振分辨测量，发现 core exciton 动力学有明显偏振依赖性（椭偏度/入射偏振态调制瞬态吸收信号）。方法学意义：固体 core level 的椭偏二向色性信号不会被多体退相干/多带耦合迅速洗掉——椭偏响应是结构化、可解析的，证明该框架在固体上自洽，为推广到拓扑材料/Mott 绝缘体等复杂凝聚态体系提供锚点。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 测量方案 | ATA + polarization-resolved：椭偏度/入射偏振态调制瞬态吸收信号；体系为 LiF 宽禁带绝缘体 core exciton | 核心要点 |
+
+**适用边界**：摘要级页面且仅一句话要点（本页自注），椭偏度范围、时间常数、拟合参数、能级位置等数值均未给出、不虚构；XUV 椭偏度的产生与标定方案（双光子延迟板/反射相位延迟器/波片）及绝对椭偏度误差棒需读全文；eDATAS 气相假设（单粒子、独立取向）在晶体对称性下的修正方式未确认；core exciton 寿命决定椭偏信号反映'瞬时取向'还是'取向平均'（后者需区分非偶极通道贡献）；与 Wirth/Czwalinna/Gessner 组既有 LiF ATA 工作的关系待理清。
+**代表作**：Gannan 等, Polarization-resolved core exciton dynamics in LiF using attosecond transient absorption spectroscopy（arXiv:2608.05488，2025）
+*方法卡回补 2026-10-03*

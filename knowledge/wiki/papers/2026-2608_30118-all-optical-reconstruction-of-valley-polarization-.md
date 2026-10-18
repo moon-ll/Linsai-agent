@@ -1,25 +1,19 @@
 ---
-
-
 title: "All-optical reconstruction of valley polarization through helicity-resolved HHG"
 type: "papers"
 created: "2026-09-04T04:51:00Z"
-updated: "2026-09-26T05:00:35Z"
+updated: "2026-10-12T10:53:14Z"
 tags: ["固体HHG", "谷极化", "手性谐波", "椭偏驱动", "MoS2", "石墨烯", "TDDFT", "密度矩阵", "deepxiv-论文库", "深度解析"]
-related: ["2026-2604_21121-double-circular-dichroism-high-harmonic-spectrosco", "2604.21121", "All-optical reconstruction of valley polarization through helicity-resolved high-harmonic generation", "Pauli阻塞", "arpes", "circular-dichroism", "pump-probe", "全光探测", "半导体Bloch方程", "固体高次谐波", "椭偏驱动HHG", "谷电子学"]
+related: ["2026-2604_21121-double-circular-dichroism-high-harmonic-spectrosco", "2604.21121", "2608.30118", "All-optical reconstruction of valley polarization through helicity-resolved high-harmonic generation", "Pauli阻塞", "arpes", "circular-dichroism", "pump-probe", "全光探测", "半导体Bloch方程", "固体高次谐波", "椭偏驱动HHG", "谷电子学"]
 source_raw: "2026-2608.30118-all-optical-reconstruction-of-valley-polarization-.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+digest_level: "abstract"
 updated_at: "2026-09-25T15:44:06Z"
 merged_from: ["wiki/papers/2608.30118.md"]
-
-
 ---
 
 # All-optical reconstruction of valley polarization through helicity-resolved HHG
@@ -108,22 +102,6 @@ Gap: K1/K2 谷发射相反 helicity 的谐波（Mitra et al. Nature 2024 h-BN �
 - [arXiv 2608.30118](https://arxiv.org/abs/2608.30118)
 - 导入自 hermes 深度分析（2026-09-02T15:00:15Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2604_21121-double-circular-dichroism-high-harmonic-spectrosco]]
-- [[2604.21121]]
-- [[All-optical reconstruction of valley polarization through helicity-resolved high-harmonic generation]]
-- [[Pauli阻塞]]
-- [[arpes]]
-- [[circular-dichroism]]
-- [[pump-probe]]
-- [[全光探测]]
-- [[半导体Bloch方程]]
-- [[固体高次谐波]]
-- [[椭偏驱动HHG]]
-- [[谷电子学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -144,3 +122,21 @@ Gap: K1/K2 谷发射相反 helicity 的谐波（Mitra et al. Nature 2024 h-BN �
 **适用边界**：纯理论（TBDME+TDDFT），N² 标度未含宏观传播/再吸收；依赖谷间散射慢于预脉冲-读出延迟（60 fs 需对标 dephasing）；dephasing 为理论假设；helicity 分辨 XUV 光谱仪是实验瓶颈；高占据下 Pauli 阻塞饱和会使 N² 标度偏离。
 **代表作**：gapped graphene 谷分辨 HHG 模型 + MoS₂ TDDFT 验证（本文）；与 Mitra et al. Nature 2024 h-BN 谷-手性发射同族。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2604_21121-double-circular-dichroism-high-harmonic-spectrosco]]
+- [[2604.21121]]
+- [[2608.30118]]
+- [[All-optical reconstruction of valley polarization through helicity-resolved high-harmonic generation]]
+- [[Pauli阻塞]]
+- [[arpes]]
+- [[circular-dichroism]]
+- [[pump-probe]]
+- [[全光探测]]
+- [[半导体Bloch方程]]
+- [[固体高次谐波]]
+- [[椭偏驱动HHG]]
+- [[谷电子学]]
+<!-- /linsai-wikilinks -->

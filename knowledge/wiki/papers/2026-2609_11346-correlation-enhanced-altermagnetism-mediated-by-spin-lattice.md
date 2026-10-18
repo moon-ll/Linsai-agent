@@ -1,20 +1,16 @@
 ---
-
 title: "CrSb 中自旋-晶格耦合介导的关联增强型交替代磁性"
 type: "papers"
 created: "2026-09-27T10:53:01Z"
-updated: "2026-09-27T10:54:58Z"
+updated: "2026-10-10T10:54:45Z"
 tags: ["交替代磁性", "CrSb", "自旋-晶格耦合", "强关联电子", "超快磁性", "DeepXiv"]
-related: ["arpes", "dmft", "交替代磁性", "广义序参量超快读出", "强场超快", "强场超快光学", "自旋-晶格耦合"]
+related: ["arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交替代磁性", "广义序参量超快读出", "强场超快", "强场超快光学", "自旋-晶格耦合"]
 source_raw: "2026-2609.11346-correlation-enhanced-altermagnetism-mediated-by-spin-lattice.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.6
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # CrSb 中自旋-晶格耦合介导的关联增强型交替代磁性
@@ -67,11 +63,29 @@ review_status: "pending"
 - 原始材料：2026-2609.11346-correlation-enhanced-altermagnetism-mediated-by-spin-lattice.md
 - 蒸馏时间：2026-09-27T10:53:01Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋-晶格耦合介导的关联增强型交替代磁性（CrSb，correlation-enhanced altermagnetism）
+
+**原理**：CrSb 中电子关联与自旋-晶格耦合协同放大自旋依赖能带劈裂，同时保留补偿磁有序（零净磁化）——altermagnetism 的根本判据；自旋-晶格耦合被定位为介导增强的关键桥梁（声子自由度需显式纳入理论），意味着关联强度（有效 Hubbard U 的瞬态改变）与相干声子泵浦是两个可调旋钮；'correlation-enhanced'表明关联不再是微扰修正而是主动放大劈裂的机制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料与机制 | CrSb：电子关联 + 自旋-晶格耦合协同显著放大自旋依赖能带劈裂，保留补偿磁有序 | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注数据缺失），放大倍数、劈裂能量尺度、温度与有效 U 依赖、所用方法（DFT+U/DFPT/DMFT/GW）、是否含实验验证均未给出、不虚构；介导增强的具体声子模式（q 点/对称性/光学可达性/寿命对比自旋动力学）未知；理论 vs 实验归属未明；强场下 altermagnetic 序的稳定性（光致非平衡相）未讨论；与 RuO₂/MnTe/Mn₅Si₃ 的横向对比缺失。
+**代表作**：CrSb 中自旋-晶格耦合介导的关联增强型交替代磁性（arXiv:2609.11346，2026）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[dmft]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交替代磁性]]
 - [[广义序参量超快读出]]
 - [[强场超快]]

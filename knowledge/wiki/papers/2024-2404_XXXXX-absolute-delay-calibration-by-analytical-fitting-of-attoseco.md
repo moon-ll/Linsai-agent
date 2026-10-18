@@ -1,18 +1,16 @@
 ---
-
 title: "2024-2404_XXXXX-absolute-delay-calibration-by-analytical-fitting-of-attoseco"
 type: "papers"
 created: "2026-09-26T21:51:05Z"
-updated: "2026-09-27T04:58:05Z"
+updated: "2026-10-10T10:54:22Z"
 tags: []
-related: ["pump-probe", "强场超快"]
+related: ["general-attosecond-streaking-20260822", "pump-probe", "强场超快"]
 source_raw: "2024-2404.XXXXX-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -55,12 +53,6 @@ digest_level: "abstract"
   - 原始材料：2024-2404.XXXXX-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md
   - 蒸馏时间：2026-09-26T21:50:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -71,3 +63,11 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级元数据（arXiv ID 占位符 2404.XXXXX、无 abstract 正文、无 DOI）；解析拟合函数形式与误差分析需读原文确认；与 CENTURION/PROOF/PCGPA 等条纹重建方法的兼容性未知。
 **代表作**：Di Palo et al.；待补全原始出处后精读更新
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-attosecond-streaking-20260822]]
+- [[pump-probe]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

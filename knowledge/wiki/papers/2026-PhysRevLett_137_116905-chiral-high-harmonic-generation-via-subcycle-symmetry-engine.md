@@ -2,9 +2,9 @@
 title: "Chiral High-Harmonic Generation via Subcycle Symmetry Engineering — 论文精读"
 type: "papers"
 created: "2026-09-29T10:55:27Z"
-updated: "2026-09-29T10:58:23Z"
+updated: "2026-10-03T10:55:41Z"
 tags: ["高次谐波", "手性HHG", "亚周期对称性", "双色场", "Berry相位", "量子几何", "Bi2Se3", "强场超快"]
-related: ["亚周期对称性破缺", "带间Berry相位", "强场超快", "拓扑绝缘体", "椭圆度全光控制", "相位锁定双色场", "跃迁偶极相位", "量子几何HHG"]
+related: ["key-transient-quantum-phase-optical-20260726", "亚周期对称性破缺", "带间Berry相位", "强场超快", "拓扑绝缘体", "椭圆度全光控制", "相位锁定双色场", "跃迁偶极相位", "量子几何HHG"]
 source_raw: "2026-PhysRevLett.137.116905-chiral-high-harmonic-generation-via-subcycle-symmetry-engine.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -69,6 +69,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[亚周期对称性破缺]]
 - [[带间Berry相位]]
 - [[强场超快]]
@@ -78,3 +79,20 @@ review_status: "pending"
 - [[跃迁偶极相位]]
 - [[量子几何HHG]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亚周期对称性工程产生手性高次谐波——相位锁定双色场 + 跃迁偶极相位/带间 Berry 相联合编码（Bai, Li 等，PRL 2026，Bi₂Se₃）
+
+**原理**：用相位锁定双色场做'亚周期对称性工程'：双色场相对相位在亚周期时间尺度引入左右手对称性破缺，驱动场瞬时电场不再满足镜像对称，破缺传递给电子跃迁过程；跃迁偶极相位（跃迁矩阵元相位结构，受驱动场瞬时对称性调制）与带间 Berry 相位（Bi₂Se₃ 拓扑材料的内禀量子几何量）共同决定谐波发射偏振态——特定阶次谐波中同时编码手性与椭圆度，实现 HHG 偏振态的全光学确定性控制（绕开天然手性介质或间接偏振测量），谐波产生被锁定在驱动场特定时间窗口内、可做阶次选择性手性控制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方案要素 | 相位锁定双色场（相对相位为对称破缺旋钮）+ Bi₂Se₃ 拓扑绝缘体（内禀非平庸 Berry 相位提供量子几何响应基础） | 核心要点 |
+| 发表信息 | Ya Bai, Hanqing Xu, Ying Ma, Shuo Wang, Jingyuan Niu, Candong Liu, Peng Liu, Ruxin Li, PRL 137, 116905 (2026) | 核心要点 |
+
+**适用边界**：摘要级页面（digest_level=abstract），'确定性'指每周期确定产出还是阶次可分辨手性未明；可实现椭圆度数值范围未给；与传统圆偏振驱动方案在手性纯度/谐波产额/光斑均匀性上的对比数据未给；Bi₂Se₃ 拓扑表面态是否必要（换普通 Berry 响应强的中心对称材料是否仍有效）未确认——关系方法可推广性；亚周期窗口导致的谐波脉冲时域结构差异未讨论；气体靶与 2D 拓扑材料（TMD K/K' 谷）推广为开放方向。
+**代表作**：Ya Bai 等, Chiral High-Harmonic Generation via Subcycle Symmetry Engineering（PRL 137, 116905, 2026）
+*方法卡回补 2026-10-03*

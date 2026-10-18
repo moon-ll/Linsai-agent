@@ -2,9 +2,9 @@
 title: "2024-s41567-024-02527-8-electronic-transport-goes-quantum-at-room-temperature"
 type: "papers"
 created: "2026-09-26T14:04:21Z"
-updated: "2026-09-28T04:58:36Z"
+updated: "2026-10-17T10:53:51Z"
 tags: []
-related: ["强场超快", "量子几何反演", "量子度规"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演", "量子度规"]
 source_raw: "2024-s41567-024-02527-8-electronic-transport-goes-quantum-at-room-temperature.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -58,9 +58,27 @@ digest_level: "abstract"
   - 原始材料：2024-s41567-024-02527-8-electronic-transport-goes-quantum-at-room-temperature.md
   - 蒸馏时间：2026-09-26T14:03:41Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：News & Views 解读——室温量子输运：Mn₃Sn 中量子度规非线性霍尔效应的磁场操控（Han 等 2024 原文的 Nature Physics 评论）
+
+**原理**：量子几何的输运指纹——非线性霍尔效应——可在室温下被观测并被外磁场操控：Han 等在非共线反铁磁金属 Mn₃Sn（三角晶格、贝里曲率与量子度规共存的成熟载体）中于室温观测到源自量子度规（quantum metric）的非线性霍尔效应，并实现磁场操控——把量子几何输运从低温专属推向常规工作温区（'室温化'为突破点）；方法定位：非线性霍尔作为量子度规的电学探针（区别于反映贝里曲率/载流子密度的常规线性霍尔），磁场为调控手柄；意义：量子度规有宏观可读的电学出口 + 室温可行 + '强 THz 场做超快版操控'的静态参照系确立。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心发现 | Mn₃Sn 室温量子度规非线性霍尔效应 + 磁场操控（非共线反铁磁金属；Han 等 2024 原文的 News & Views） | 核心要点 |
+
+**适用边界**：News & Views 解读文章而非原文（本页自注'只记录明确陈述的结论层级信息，具体参数需回溯 Han 等原始论文'），信号强度、磁场操控的具体几何（场向相对奈尔矢量/晶轴依赖）未给；度规项与贝里曲率项的温度演化与竞争关系（室温是否保持纯净度规主导窗口）未知；磁场操控微观机制（调制自旋织构重塑量子几何 vs 载流子/散射间接作用——决定超快版响应时标）未明；强 THz 非平衡下指纹是否被光致载流子加热淹没为待回答核心问题。
+**代表作**：Han 等 2024 原文的 News & Views：Electronic transport goes quantum at room temperature（Nature Physics, s41567-024-02527-8, 2024）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[量子几何反演]]
 - [[量子度规]]

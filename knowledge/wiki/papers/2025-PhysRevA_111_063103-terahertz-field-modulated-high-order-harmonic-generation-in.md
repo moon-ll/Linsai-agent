@@ -1,18 +1,16 @@
 ---
-
 title: "2025-PhysRevA_111_063103-terahertz-field-modulated-high-order-harmonic-generation-in"
 type: "papers"
 created: "2026-09-26T11:16:28Z"
-updated: "2026-09-27T04:58:31Z"
+updated: "2026-10-10T10:54:36Z"
 tags: []
-related: ["固体高次谐波", "强场超快"]
+related: ["general-mos2-20260905", "固体高次谐波", "强场超快"]
 source_raw: "2025-PhysRevA.111.063103-terahertz-field-modulated-high-order-harmonic-generation-in.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -55,12 +53,6 @@ digest_level: "abstract"
   - 原始材料：2025-PhysRevA.111.063103-terahertz-field-modulated-high-order-harmonic-generation-in.md
   - 蒸馏时间：2026-09-26T11:16:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -71,3 +63,11 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（63 行，无研究方法节），模拟参数/THz 场强未给出；不虚构参数。
 **代表作**：本文（Phys. Rev. A 111, 063103 (2025)）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-mos2-20260905]]
+- [[固体高次谐波]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

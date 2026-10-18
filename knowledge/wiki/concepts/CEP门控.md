@@ -1,3 +1,15 @@
+---
+title: "CEP门控"
+type: "concepts"
+created: "2026-10-06T18:54:32Z"
+updated: "2026-10-06T18:54:32Z"
+tags: []
+related: ["CEP门控", "CEP门控__CEP_gating", "光波电子学", "相对论等离子体镜面"]
+source_raw: ""
+growth_stage: "seedling"
+confidence: 0.5
+aliases: ["CEP gating", "CEP 效应", "CEP门控__CEP_gating", "carrier-envelope phase gating", "载波包络相位门控"]
+---
 
 • # CEP门控（Carrier-Envelope Phase Gating）
 
@@ -20,11 +32,6 @@
 
   - arXiv:2406.06396（简报评级 4.5/5）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[相对论等离子体镜面]]
-<!-- /linsai-wikilinks -->
 
 ## 合并自「CEP门控__CEP_gating」
 
@@ -33,5 +40,8 @@
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CEP门控]]
+- [[CEP门控__CEP_gating]]
 - [[光波电子学]]
+- [[相对论等离子体镜面]]
 <!-- /linsai-wikilinks -->

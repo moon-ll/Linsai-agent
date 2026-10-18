@@ -2,9 +2,9 @@
 title: "2024-PhysRevLett_132_036702-broken-kramers-degeneracy-in-altermagnetic-mnte"
 type: "papers"
 created: "2026-09-26T13:31:22Z"
-updated: "2026-09-28T04:58:35Z"
+updated: "2026-10-03T10:55:29Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "自由电子激光"]
+related: ["arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "自由电子激光"]
 source_raw: "2024-PhysRevLett.132.036702-broken-kramers-degeneracy-in-altermagnetic-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,7 +63,24 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[arpes]]
+- [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[自由电子激光]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MBE 原位生长 + 原位 ARPES 观测交变磁 MnTe 中 Kramers 简并破缺——高达 370 meV 的自旋劈裂（PRL 2024，交变磁性的首个光谱学直接证据）
+
+**原理**：交变磁性等待多年的'硬证据'：MBE 原位生长 MnTe 薄膜 + 原位 ARPES 直接量出高达 370 meV 的自旋劈裂——在反铁磁体里布里渊区动量点上本不该有这样的劈裂（Kramers 简并被破缺），观测到它本身即是非常规序的证据；意义：①首个光谱学直接证据（此前概念主要由理论和磁输运间接支撑）；②量级大到足以支撑'不用外磁场、不破坏时间反演对称性就产生巨大自旋劈裂'的整条研究纲领、可作自旋电子学与光-自旋调控实用平台；③实验路径干净（原位 MBE+ARPES 规避表面/氧化干扰）；④交变磁性补上磁序家族谱系中铁磁与经典反铁磁之间的缺口（时间反演破缺但净磁化近似为零）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心观测 | 自旋劈裂高达 370 meV（MBE 原位生长 MnTe 薄膜 + 原位 ARPES）；交变磁性首个光谱学直接证据 | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'超快视角空白'），劈裂的动量依赖细节与温度演化未确认（决定强场实验瞄准相干磁振子激发还是带间自旋翻转）；370 meV 为静态量——光激发后劈裂弛豫动力学、反铁磁交换与自旋劈裂的解耦/耦合时间尺度未知；自旋-动量锁定能否用圆偏振光选择性布居某一自旋支（强场 HHG/光电流方案可行性前提）未验证；RuO₂/CrSb 等家族候选的原位制备与观测可推广性未定。
+**代表作**：Broken Kramers Degeneracy in Altermagnetic MnTe（MBE + 原位 ARPES，PRL 132, 036702, 2024，deepxiv 0.9）
+*方法卡回补 2026-10-04*

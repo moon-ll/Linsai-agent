@@ -68,3 +68,19 @@ digest_level: "abstract"
 - [[高次谐波产生（HHG）]]
 - [[高次谐波宇称选择]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：杂化 moiré-一维超晶格中宇称与手性选择的 Dirac 质量——电学调控电荷中性点 Dirac 共振打开能隙（Tan & Moon，2026）
+
+**原理**：混合 moiré-1D 超晶格（2D 莫尔层与 1D 周期势耦合，非纯 TMD 莫尔或纯 1D 系统）中：通过电学调控引发 Dirac 共振、在电荷中性位置打开能隙；核心选择定则：质量通道的开启/关闭由体系宇称（奇/偶）与手性（chirality）共同决定，'奇偶谐波的傅里叶宇称决定带隙机制'——质量项的 Fourier 分量只允许出现在特定宇称的响应通道中（与中心对称体系奇次谐波主导/破缺后偶次谐波允许的强场图像天然耦合——奇偶谐波比可作非接触宇称/手性探针）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 选择定则 | Dirac 质量通道由宇称（奇/偶）+ 手性（chirality）共同选择；电学调控电荷中性 Dirac 共振开隙 | 核心要点 |
+
+**适用边界**：摘要级页面且 abstract 字段为空（本页自注'仅基于标题和一句话摘要重构，只能作为读论文的预设假设清单'，confidence 0.4，score_deepxiv 0.5、unseen、has_pdf false），具体材料体系（graphene/h-BN 类、TMD 同/异质结、twisted quasi-1D）、质量项物理来源（Haldane 型/子格势差型/valley-Zeeman 型）、'电学调控 Dirac 共振'的具体机制（门压/位移场/面内电流）均未给出；是否有可观测的电学/光学信号预测未确认；'奇偶谐波傅里叶宇称'是作者主动关联还是服务方二次解读待核——决定能否直接引用为强场论据。
+**代表作**：Hanzhou Tan, Pilkyung Moon, Parity- and Chirality-Selected Dirac Masses in Hybrid Moiré–1D Superlattices（arXiv:2603.00862，2026）
+*方法卡回补 2026-10-04*

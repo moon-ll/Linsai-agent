@@ -2,9 +2,9 @@
 title: "2026-2605_19361-translating-spin-adapted-rpa-to-spin-adapted-tddft"
 type: "papers"
 created: "2026-09-27T00:07:24Z"
-updated: "2026-09-28T04:59:47Z"
+updated: "2026-10-03T10:55:38Z"
 tags: []
-related: ["强关联体系", "强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "强关联体系", "强场超快"]
 source_raw: "2026-2605.19361-translating-spin-adapted-rpa-to-spin-adapted-tddft.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,12 +113,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强关联体系]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -141,3 +135,11 @@ digest_level: "fulltext"
 **适用边界**：必须用自旋未极化纯 xc 泛函（否则非共线纯 xc 核破坏自旋简并并产生非物理负根）；S_f=S_i+1 扇区换非共线泛函则简并条件不满足；SA-TDA 在九自由基上系统过稳定化（全负误差，ME=−0.499 eV）；EOM1 密度矩阵非厄米，谱权重须按双正交解读、厄米化后才有 0≤n≤2；解析梯度与非绝热耦合未实现，暂不能做非绝热动力学；线性开壳层分子因 SCF 收敛问题被剔除。
 **代表作**：Zhang & Wang（北大），arXiv:2605.19361 (2026)，IQC v1.0.1 实现；方法谱系：Li & Liu spin-adapted RPA/TDDFT、Zhang & Herbert SA-SF-DFT。自旋纯度由 'Ŝ² 替换哈密顿' 的 sanity check 第一性原理验证。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强关联体系]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

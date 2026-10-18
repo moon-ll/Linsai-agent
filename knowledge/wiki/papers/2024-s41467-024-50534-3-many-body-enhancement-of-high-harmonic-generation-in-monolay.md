@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s41467-024-50534-3-many-body-enhancement-of-high-harmonic-generation-in-monolay"
 type: "papers"
 created: "2026-09-25T18:53:03Z"
-updated: "2026-09-26T04:58:30Z"
+updated: "2026-10-04T10:53:47Z"
 tags: []
-related: ["Berry曲率", "general-mos2-20260905", "固体高次谐波", "强场超快"]
+related: ["Berry曲率", "Many-body enhancement of high-harmonic generation in monolayer MoS2", "general-mos2-20260905", "固体高次谐波", "强场超快"]
 source_raw: "2024-s41467-024-50534-3-many-body-enhancement-of-high-harmonic-generation-in-monolay.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-024-50534"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -70,10 +66,28 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-25T18:52:25Z
   - 注：本次蒸馏仅基于摘要级元数据，正文数值未经全文核实，引用前需精读原文。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TD-aGW（含时绝热 GW 自能的非平衡格林函数实时演化）——单层 MoS₂ HHG 的多体增强（Lee 等）
+
+**原理**：在含时非平衡格林函数演化中自洽包含 GW 自能（屏蔽库仑作用）——TD-aGW（adiabatic GW）方法，超越单粒子与静态激子近似，让电子-空穴关联随驱动场实时演化；核心物理结论：电子-空穴关联对 HHG 的贡献不可忽略且主要体现在垂直（垂直于入射偏振）谐波分量——机制为激子效应与 Berry 曲率协同放大（Berry 曲率耦合本身是非对角带间的、天然携带关联印记）；计算复现了实验观测的平行/垂直谐波强度分布模式。方法论启示：垂直偏振通道是多体关联的敏感探针，仅用平行分量会系统性低估关联效应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方法栈 | TD-aGW：含时非平衡格林函数 + 自洽 GW 自能（绝热近似）；对象单层 MoS₂ HHG | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'所有量化表述视为待全文核实的空白'），增强倍数、谐波阶数范围、驱动场参数（波长/强度/脉宽）均未给出、不虚构；平行分量是否完全不受多体修正未知（决定垂直探针的信噪比上限）；TD-aGW 为绝热自能近似，超出绝热近后的动力学关联修正（含时屏蔽/激子形成弛豫）待验证；hBN/石墨烯等体系的机制可迁移性未确认；理论复现'强度模式'的误差窗口未给（预测能力 vs 事后解释）。
+**代表作**：Lee 等, Many-body enhancement of high-harmonic generation in monolayer MoS₂（TD-aGW，Nature Communications, s41467-024-50534-3, 2024）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Berry曲率]]
+- [[Many-body enhancement of high-harmonic generation in monolayer MoS2]]
 - [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[强场超快]]

@@ -41,3 +41,20 @@ review_status: "pending"
 - [[过渡金属硫族化合物]]
 - [[量子输运]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：局域磁场定义 WSe₂ 量子点的解析限域理论（Kummer 函数精确解）
+
+**原理**：用局域磁场在单层 WSe₂ 中定义量子点，研究有质量 Dirac 费米子的限域与散射。核心机制：WSe₂ 质量项 + 局域磁通抑制 Klein 隧穿（石墨烯静电量子点关不住无质量 Dirac 费米子的老问题在此破解），产生稳定准束缚态；解析精确解用 Kummer 合流超几何函数 + Bessel/Hankel 函数匹配（非数值对角化），能级位置、共振线宽与磁场强度/量子点半径的标度关系解析可循。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 解析工具 | Kummer 合流超几何函数 + Bessel/Hankel 函数匹配 | 林赛的理解 |
+| 体系 | 单层 WSe₂ 有质量 Dirac 费米子 + 局域磁场量子点 | 林赛的理解 |
+
+**适用边界**：页面自注：手头材料仅摘要（TL;DR 截断、无 PDF、DeepXiv 评分 0.5）；纯理论定态量子输运，具体能级/线宽数值未获得。
+**代表作**：R. El Aitouni, M. El Azar, C. Cortes, Confinement in a magnetically induced WSe2 quantum dot, arXiv:2607.01192 (2026)
+*方法卡回补 2026-10-04*

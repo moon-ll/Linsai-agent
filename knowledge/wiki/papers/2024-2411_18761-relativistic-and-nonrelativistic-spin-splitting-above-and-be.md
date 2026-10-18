@@ -2,9 +2,9 @@
 title: "2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be"
 type: "papers"
 created: "2026-09-25T21:07:51Z"
-updated: "2026-09-28T04:58:33Z"
+updated: "2026-10-03T18:53:59Z"
 tags: []
-related: ["arpes", "强场超快", "莫尔超晶格"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2411.18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -71,10 +71,31 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：spin-ARPES（占据态）+ spin-ARRES（未占据态，新技术）双探针映射 g-wave 交变磁体 CoNb4Se8 的相对论/非相对论自旋劈裂全谱
+
+**原理**：在同一体系同一框架内无歧义区分两类自旋劈裂：NRSS（非相对论，交变磁本征信号）= 晶体场 × Zeeman 耦合（最小模型 H = H0 + HCF + Hex 逐项验证）；RSS（相对论）= SOC × 反演破缺（表面 Rashba 型 + 双层 NbSe2 局域反演破缺释放的隐藏自旋极化）；对称性指纹：NRSS 节点面含 Γ–M（kz=0 + 三个滑移面），RSS 节点面含 Γ–M 路径但 K 点允许劈裂——K 点劈裂=相对论起源、M 点劈裂=非相对论起源；温度二分法判定：NRSS 交替极化仅在 Néel 温度以下存在（真磁相变），K 谷 RSS 在 TN 以上持续（反演破缺不随磁相变消失）。spin-ARRES 技术要点：自旋-角度分辨电子反射谱，测未占据态——匹配未占据态时反射率骤降，相互作用截面比 SP-ARIPES 大 10⁵ 倍、通量显著提高。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 材料基态 | CoNb4Se8：六方 P63/mmc（No.194），中心对称 + 共线反铁磁；DFT：AFM 比 FM 低 60 meV/化学式单元；局域磁矩 1.49 µB/Co（Co-d8, S=1 巡游） | 研究方法/主要发现 |
+| NRSS 观测 | spin-ARPES（13 K，hν = 55 eV）：δ1,2 带承载 100 meV 量级自旋劈裂、随平行动量反转变号；≈170 meV 低于 EF 处 z 向自旋极化交替变号；仅在 13 K（TN 以下）存在 | 主要发现（占据态 NRSS） |
+| RSS 观测 | BZ 角附近 ≈0.35 eV 深两个电子口袋；K″ 口袋 +c 极化比 −c 向 EF 移动 30 ± 20 meV，K′ 处（k2a = 6±001(k1a)）反转、+c 态远离 EF 70 ± 20 meV——六重对称交替变号 spin-valley 锁定；TN 以上持续 | 主要发现（占据态 RSS） |
+| 未占据态 | spin-ARRES（30 K，能量分辨率 ~100 meV、空间分辨率 ~1 µm）：EF 以上 11 eV 处清晰能带结构；slab DFT 预言 K″/K′ 谷间 meV 量级、s∥c、交替变号 Rashba 型劈裂 | 研究方法/主要发现 |
+
+**适用边界**：spin-ARRES 能量分辨率 ~100 meV 无法分辨精细能量尺度的 NRSS；NRSS 与 RSS 共存区的分解仍依赖模型判据；ARPES 自旋极化仅 ~5% 提示亚探针尺度（≈100 µm）交变磁畴，单畴样品/微区测量待解决；BZ 边界谱重未被体相 DFT 复现（疑似拓扑表面态）需自旋分辨+系统 slab 计算确认；EF 以上 11 eV 窗口内逐带自旋纹理无动量-能量全分辨数据（实验空白）；交变磁序对 CDW/超导配对对称性的约束未检验。
+**代表作**：CoNb4Se8 中 g-wave 交变磁的费米面上/下相对论与非相对论自旋劈裂（spin-ARPES + spin-ARRES，arXiv:2411.18761，蒸馏自全文 deep-read）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
+- [[交变磁体]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

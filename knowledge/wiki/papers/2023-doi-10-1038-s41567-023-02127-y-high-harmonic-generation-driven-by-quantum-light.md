@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-doi-10-1038-s41567-023-02127-y-high-harmonic-generation-driven-by-quantum-light"
 type: "papers"
 created: "2026-09-26T15:08:24Z"
-updated: "2026-09-27T04:58:01Z"
+updated: "2026-10-17T10:53:43Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "高次谐波产生"]
 source_raw: "2023-doi-10-1038-s41567-023-02127-y-high-harmonic-generation-driven-by-quantum-light.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41567-023-02127"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -60,9 +56,27 @@ digest_level: "abstract"
   - 原始材料：2023-doi-10.1038-s41567-023-02127-y-high-harmonic-generation-driven-by-quantum-light.md
   - 蒸馏时间：2026-09-26T15:08:07Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：任意量子光态驱动的 HHG 解析理论——把经典驱动推广到量子驱动：HHG 谱与偏振编码驱动光量子统计（Gorlach, Kaminer, Cohen 等，Nature Physics 2023，量子 HHG 理论奠基）
+
+**原理**：把 HHG 的经典驱动光源推广到任意量子光态：光不再被当作经典场处理，而以光子的量子态（相干态/压缩态/纠缠态等）作为驱动——建立任意量子光态驱动强场非线性相互作用的解析理论框架；核心思想：HHG 的谱与偏振特性编码驱动光的量子统计信息，强场非线性过程可作为量子光场的探针（打破'几乎所有 HHG 理论都假设驱动场是确定性经典场'的默认前提）；解析框架意味着可低成本嵌入方法论 pipeline 而不必依赖数值求解。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 理论定位 | 任意量子光态驱动 HHG 的解析框架；HHG 谱/偏振 ↔ 驱动光量子统计（Nature Physics, doi:10.1038/s41567-023-02127-y, 2023） | 核心要点 |
+
+**适用边界**：摘要级信息未给出具体量子态的 HHG 谱预言（如压缩态驱动下的谐波统计量）——需读原文补齐避免误引；框架对驱动光强度/量子涨落尺度的要求向现有腔 QED/自由空间实验参数的映射未明（决定近期可实验化程度）；'HHG 作为量子探针'的信噪比与对比度极限（经典涨落噪声是否淹没非经典特征）未说明。
+**代表作**：Gorlach, Kaminer, Cohen 等, High-harmonic generation driven by quantum light（Nature Physics 2023，量子 HHG 理论奠基）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

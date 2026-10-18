@@ -187,3 +187,28 @@ merged_from: ["wiki/papers/2409.12501.md"]
 - [[莫尔超晶格]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：CPW 微波吸收谱 + 含退磁场 Landau-Lifshitz 解析 + COMSOL 三维微磁学仿真
+
+**原理**：测 A 型 vdW 反铁磁 CrSBr 自旋本征模式（IP/OOP/dipolar/FMR）随磁场方向、大小与微波场取向的色散：耦合 LL 方程解析推导时显式引入退磁场项 −(Ms/2)(m1z+m2z)ẑ（前人常忽略）；COMSOL Micromagnetics + RF Module 有限元仿真识别 MSSW/BVMSW/FVMSW 等磁静力学波模式归属，并由拟合提取交换场、各向异性场与饱和磁化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 样品尺寸 | 4 mm × 0.8 mm 针状单晶（长边沿 a 轴） | 研究方法 |
+| 仿真模型尺寸 | 样品 4 mm × 0.8 mm × 0.1 mm；信号线 7 mm × 0.36 mm × 0.3 mm | 研究方法（COMSOL） |
+| 旋磁比 | γ/2π = 28.9 GHz/T | 磁参数拟合 |
+| 交换场 | μ0HE = 0.35 T | 磁参数拟合 |
+| 面内各向异性场 | μ0Ha = 0.38 T | 磁参数拟合 |
+| 面外各向异性场 | μ0Hc = 1.2 T | 磁参数拟合 |
+| 饱和磁化 | μ0Ms = 0.12 T | 磁参数拟合 |
+| 声学/光学模式交叉场（H∥a） | μ0H = 0.58 T | 主要发现 2 |
+| 自旋翻转场 / 饱和场（H∥b） | μ0H = 0.33 T / 0.35 T | 主要发现 3 |
+| 温度依赖测量范围 | 2 K–135 K（零场） | 研究方法 |
+
+**适用边界**：适用于弱层间交换、强磁化的 vdW 反铁磁（CrSBr 类 A 型序）；退磁场不可忽略——忽略偶极相互作用会低估交换场约 13%（与 Ref.16 对比）；dipolar 模式对样品尺寸与 CPW 几何高度敏感，微纳化后色散改变；HE 增大或 Ms 减小时 dipolar 与面内模式频率差缩小。
+**代表作**：Xu et al., Magnetostatic effect on spin dynamics properties in antiferromagnetic vdW material CrSBr（arXiv:2409.12501）
+*方法卡回补 2026-10-03*

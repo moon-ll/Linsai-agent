@@ -2,9 +2,9 @@
 title: "Coherent soft x-ray attosecond waveform synthesis through echo-enabled harmonic generation free-electron lasers"
 type: "papers"
 created: "2026-09-29T04:55:06Z"
-updated: "2026-09-29T10:58:23Z"
+updated: "2026-10-10T10:54:47Z"
 tags: ["阿秒科学", "自由电子激光", "EEHG", "软X射线", "波形合成", "强场超快"]
-related: ["2510.13505", "attosecond streaking", "echo-enabled harmonic generation", "强场超快", "自由电子激光", "自由电子激光时频调控", "阿秒脉冲列合成"]
+related: ["2510.13505", "attosecond streaking", "echo-enabled harmonic generation", "general-attosecond-streaking-20260822", "强场超快", "自由电子激光", "自由电子激光时频调控", "阿秒脉冲列合成"]
 source_raw: "2026-doi-10-1103-zlks-y4hj-coherent-soft-x-ray-attosecond-waveform-synthesis-through-ec.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -64,6 +64,7 @@ review_status: "pending"
 - [[2510.13505]]
 - [[attosecond streaking]]
 - [[echo-enabled harmonic generation]]
+- [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 - [[自由电子激光]]
 - [[自由电子激光时频调控]]

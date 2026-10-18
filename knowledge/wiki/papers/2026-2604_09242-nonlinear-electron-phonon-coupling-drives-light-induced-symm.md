@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_09242-nonlinear-electron-phonon-coupling-drives-light-induced-symm"
 type: "papers"
 created: "2026-09-26T13:37:04Z"
-updated: "2026-09-27T04:58:42Z"
+updated: "2026-10-03T18:54:04Z"
 tags: []
-related: ["强场超快"]
+related: ["2604.09242", "强场超快"]
 source_raw: "2026-2604.09242-nonlinear-electron-phonon-coupling-drives-light-induced-symm.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Nonlinear electron-phonon coupling drives light-induced symmetry switching in charge-density waves
@@ -72,8 +68,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：坐标平移处理虚频软模 + Heisenberg 图像二阶运动方程 + TDBE 载流子动力学——非线性电声耦合驱动的 CDW 光致对称切换第一性原理框架（单层 TiSe₂）
+
+**原理**：三步走处理'虚频不稳定模 + 光载流子非线性重整化势能面'的耦合挑战：①将含四次非谐的双势阱势能面 V = −|ω|²q²/2 + βq⁴/4 平移至极小值，使不稳定模获得正定频率（对称破缺模分稳定 S/不稳定 U 子集）；②电声耦合哈密顿量展开至二阶（H⁽²⁾ 分 SS/US/UU 三块），矩阵元均在高对称单胞内 DFT 计算；③Heisenberg 图像得晶格位移二阶微分运动方程 ∂²_tQ + γ∂_tQ + Ω²Q = D(t)，含时耦合 ξ(t) 由光激发载流子分布驱动（TDBE 显式含电声/电电相互作用，可用双温模型降级）。核心对称性结论：对对称破缺正则模，一阶电声耦合按对称性恒为零——光致对称切换由二阶（非线性）电声耦合 g⁽²⁾ 驱动；1D 玩具模型给临界阈值 ξ_c = ω²/2（以下双势阱、以上单势阱），频率软化在 ξ_c 归零（二级相变行为）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 临界电子温度 | T_e^c ∼ 750 K 对应吸收能 23 meV/uc（DFPT：M 点虚频变正定实频，CDW→高对称相变）；T_e 扫描 0/460/810/1200 K ↔ ΔE = 0/6/23/58 meV/uc | 研究方法/主要发现 |
+| 软模频率 | ω = 3.7 THz（低激发傅里叶谱峰，与 CDW 相软模一致；随激发增大向低频移动） | 主要发现 |
+| 频谱展宽阈值 | 吸收能 20 meV/uc 以下单一频率主导、以上变宽频谱（与块体 TiSe₂ 通量依赖泵浦-探测实验定性吻合）；计算吸收能上限 165 meV/uc | 主要发现 |
+| 动力学三 regime | 低激发 DECP 阻尼振荡局域 CDW 极小；中等可切换至反号序参量简并 CDW 相；高激发绕高对称相振荡（CDW 熔化主指纹），电子热化后数皮秒 CDW 序恢复；能垒 ΔE(t) = β⁻¹[|ω|²/2 − ξ(t)]²θ(ξ_c − ξ(t)) | 主要发现 |
+
+**适用边界**：不稳定模阻尼 γ 为唯象参数（声子自能阻尼框架仅适用稳定声子）；忽略电子相干（⟨c†c⟩ ≈ fδδ）与半经典 ⟨Q̂ⁿ⟩ = Qⁿ 近似；四次非谐 + 二阶电声截断的定量边界未系统量化（残余偏差指向六次项与更高阶耦合）；'一阶耦合为零'严格依赖 Ag/A1g 对称分类，向复数正则坐标 CDW/铁电/钙钛矿推广待验证；载流子→晶格能量转移的模分辨耗散通道未分解；TDBE 降级为双温模型的飞秒尺度精度未检验；与时间分辨衍射信号的直接对接未实现。
+**代表作**：Nonlinear electron-phonon coupling drives light-induced symmetry switching in charge-density waves（单层 TiSe₂ 2×2 CDW，DFT+TDBE，arXiv:2604.09242，蒸馏自全文 deep-read）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.09242]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

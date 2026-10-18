@@ -2,9 +2,9 @@
 title: "2024-2403_04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma"
 type: "papers"
 created: "2026-09-26T11:32:34Z"
-updated: "2026-09-28T04:58:17Z"
+updated: "2026-10-17T10:53:45Z"
 tags: []
-related: ["2403.04192", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2403.04192", "general-quantum-geometry-inversion-20260726", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2403.04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,6 +151,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2403.04192]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子度规]]

@@ -163,3 +163,24 @@ merged_from: ["wiki/papers/2608.02393.md"]
 - [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Floquet dynamical spin point group 群论构造 + 穷举对称性分类（2D 63 群 / 3D 58 群）
+
+**原理**：把晶体静态 spin point group G_S（元素 [S||R]）提升为含时间平移的动力学群 T_L ⋊ G_S，与光场动力学群 G_L（生成元 [Θ||R]·τ_n，τ_n 为周期分数平移）取交集 G_D = G̃_S ∩ G̃_L；扩展 Floquet 空间 H^F = H − iℏ∂_t（Peierls 替换 k→k+A(t)）求解，由对称操作导出准能约束 ε_{χ_S s}(η_S Rk) = ε_s(k) (mod ℏω)，将自旋劈裂统一分为五类（简并 AFM/偶宇称/奇宇称/混合宇称/类 FiM）；穷举 2D 63 个 spin layer group 与 3D 58 个 spin point group 在 CPL/BLPL(α=0)/BLPL(α=π/4) 驱动下的完整分类表；VASP/PBE/PAW + Wannier 化第一性原理 Floquet 计算（高频近似）与紧束缚模型验证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MnPSe₃ 驱动参数 | ℏω = 10 eV，Ã = 0.35 Å⁻¹；E_F：无光/CPL −0.3 eV，BLPL −0.35 eV | 研究方法（材料与模型计算） |
+| Mn₂P₂S₃Se₃ 驱动参数 | ℏω = 10 eV，Ã = 0.25 Å⁻¹；E_F：无光 −0.2 eV，光照 −0.335 eV | 研究方法（材料与模型计算） |
+| 3D 模型参数 | ℏω = 10 eV，Ãa = 2；E_F：tetragonal 1.2 eV，hexagonal −2.4 eV | 研究方法（材料与模型计算） |
+| 分类表覆盖 | 2D 63 个 spin layer point group；3D 58 个 spin point group | 主要发现 3/4 |
+| 3D 高阶劈裂群 | h-wave：四方 No. 26/57/58；k-wave：六角 No. 42/51/52 | 主要发现 4 |
+| 输运对应 | CPL 破坏 [C₂T||E] → 允许 AHE；BLPL 破坏 [C₂||P] 保 [C₂T||E] → 禁 AHE 允 Berry curvature dipole | 主要发现 5 |
+
+**适用边界**：忽略 SOC 极限（有限 SOC 下自旋非好量子数，分类需推广）；严格周期驱动假设（有限脉冲 dephasing/载流子热化/声子耦合未含）；ℏω=10 eV 高频非共振驱动与实际实验光强/频段匹配及加热效应未讨论；非共线/非共面 spin group 推广未完成；给出对称性选择定则而非定量响应幅度。
+**代表作**：Zhu et al., Floquet spin-group framework and its application to light-tailored spin splitting in collinear magnets（arXiv:2608.02393）
+*方法卡回补 2026-10-03*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors"
 type: "papers"
 created: "2026-09-27T02:26:07Z"
-updated: "2026-09-27T04:58:33Z"
+updated: "2026-10-17T10:54:02Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["arpes", "general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-025-60020"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -65,9 +61,27 @@ digest_level: "abstract"
   - 原始材料：2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors.md
   - 蒸馏时间：2026-09-27T02:25:37Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋分辨 ARPES + 量子振荡 + 第一性原理三线互证——插层 InxTaS₂ 非中心对称手性超导体中的理想 Kramers 节点线金属相与大 Ising SOC（Nature Communications 2025）
+
+**原理**：在插层 InxTaS₂（非中心对称手性 TMD 超导体）中确立理想的 Kramers 节点线金属相：非中心对称 + 手性 + 大 Ising 型自旋轨道耦合三者叠加出拓扑性质明确的节点线体系——节点线费米面 + 大 Ising SOC 是量子几何输运（贝里曲率、轨道磁矩）的理想实验载体；证据链为自旋分辨 ARPES（能带）+ 量子振荡（费米面）+ 第一性原理计算三方互证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系与证据链 | InxTaS₂ 非中心对称手性 TMD 超导体；理想 Kramers 节点线金属相；大 Ising 型自旋轨道耦合；自旋分辨 ARPES + 量子振荡 + DFT 三方互证 | 核心要点 |
+
+**适用边界**：摘要级页面且摘要字段为空（本页自注'需精读全文'），节点线具体位置（是否费米能级附近/贯穿费米面）、配对对称性、Tc 数值均未给出；Kramers 节点线与超导配对拓扑的关系（拓扑超导迹象？）未明；大 Ising SOC 在超快时间尺度是否表现为可分离谱学特征（自旋选择性激发）待关注数值量级；In 插层浓度 x 对节点线稳定性的调控（强场调控旋钮？）未验证；强 THz 场下节点线动力学指纹（HHG 对节点线穿越的敏感性/Floquet 修饰）仅为设想。
+**代表作**：Kramers nodal lines in intercalated TaS₂ superconductors（自旋分辨 ARPES + 量子振荡 + DFT，Nature Communications, s41467-025-60020-z, 2025）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

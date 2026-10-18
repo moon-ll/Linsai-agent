@@ -2,9 +2,9 @@
 title: "2025-2502_08811-continuous-rainbow-rabbitt-investigation-of-resonant-states"
 type: "papers"
 created: "2026-08-29T12:07:32Z"
-updated: "2026-09-29T18:57:24Z"
+updated: "2026-10-10T10:54:29Z"
 tags: []
-related: ["2502.08811", "RABBITT", "arpes", "强场超快", "莫尔超晶格"]
+related: ["2025-2506_07445-circular-rabbitt-goes-under-threshold", "2502.08811", "2506.07445", "RABBITT", "arpes", "general-mos2-20260905", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2502.08811-continuous-rainbow-rabbitt-investigation-of-resonant-states.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-04T01:00:46Z"
+merged_from: ["wiki/papers/2502.08811.md"]
 ---
 
 • # Continuous rainbow RABBITT investigation of resonant states in He and H₂
@@ -169,12 +171,59 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2502.08811）
 *方法卡回补 2026-09-28*
 
+
+## 合并自「2502.08811」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-mos2-20260905
+
+### 研究问题（Research Question）
+论文提出"连续彩虹 RABBITT"（continuous rainbow RABBITT，crRABBITT）作为新的阿秒计量学方法，目标是在不调节激光载波频率的前提下，对光电子谱中所有边带（SB）同时实现精细能量分辨，从而把 rRABBITT 从单边带分析扩展到完整谱段；并首次将对数 Hilbert 变换（LHT/Kramers-Kronig 关系）应用于双光子共振电离过程。
+
+### 研究背景（Background）
+RABBITT 传统方法（Klünder 2011）将整个 SB 当作一个整体求相位；rRABBITT（Kotur 2016、Gruson 2016、Busto 2018、Isinger 2019）则通过增强能量分辨看 SB 内部，已被用于解构自电离共振、阈值下束缚态与精细结构劈裂；瓶颈是同时分辨多个 SB 需逐个调节激光载波频率 ω；uRABBITT（Swoboda 2010、Neoricić 2022、Kheifets 2021-2023）拓展到阈值以下；LHT 此前只在单光子电离中检验（Ji 2024、Kheifets 2024）。
+
+### 研究方法（Methods）
+数值求解两电子 TDSE，多组态展开波函数 ψ(r₁,r₂,t)，哈密顿量包含电子-电子相互作用与 XUV+IR 场（XUV 强度 1×10¹⁴ W/cm²，IR 强度 1×10¹⁰ W/cm²）；XUV 由 N_APT=41 个超短脉冲构成阿秒脉冲串，IR 为 cos⁴ 包络；通过 XUV+IR 与 XUV-only 振幅相减（或利用初态宇称分离：单光子振幅负宇称，双光子振幅正宇称）将双光子电离振幅剥离；扫描多个 ω 值获得连续能量分辨的 RABBITT 参数 A、B、C；最后对 C 参数施加 LHT 检验 Kramers-Kronig 关系。
+
+### 主要发现与核心结论（Main Results）
+(1) 实现了 crRABBITT 框架，无需调节激光频率即可在宽光电子谱范围内连续提取振幅与相位；(2) 在 He 原子中成功分辨 1s→np 系列的阈值下离散激发完整序列；(3) 在 H₂ 分子中解构出自电离态（AIS）系列；(4) 首次将 LHT 应用于双光子共振电离过程，C 参数的 LHT 计算与 TDSE 直接计算结果定性一致，并与 Neoricić 2022 实验值相符；(5) 宇称分离方案只需更少的 TDSE 计算，大幅提升计算效率。
+
+### 潜在研究方向（Future Directions）
+宇称分离在实验中不可直接执行，未来应基于光电子角分布分离 XUV+IR 与 XUV-only 分量；计划将 crRABBITT 推广到圆偏振驱动的 RABBITT（即后续 cuRABBITT 工作，2506.07445）；可扩展到更复杂的多电子原子与不对称分子，只需扩大多组态基组，其中仅一个轨道需要连续态、其余可由离散离子态构成；arXiv 2025 年 2 月提交后于同年 9 月与 2026 年 2 月分别更新 v2/v3，提示向圆偏振与共振动力学的进一步延伸仍是开放方向。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：连续彩虹 RABBITT（crRABBITT）：无频率调谐的全程谱分辨双光子电离振幅-相位提取 + 对数 Hilbert 变换检验
+
+**原理**：把 rRABBITT 从单边带分析扩展到完整谱段：不调节激光载波频率，对光电子谱中所有边带（SB）同时实现精细能量分辨——数值求解两电子 TDSE（多组态展开），扫描多个载波频率 ω 获得连续能量分辨的 RABBITT 参数 A、B、C；通过 XUV+IR 与 XUV-only 振幅相减（或利用初态宇称分离：单光子振幅负宇称、双光子振幅正宇称，可大幅减少 TDSE 计算量）剥离双光子电离振幅；首次将对数 Hilbert 变换（LHT/Kramers-Kronig 关系）应用于双光子共振电离过程，以 LHT 检验 C 参数的自洽性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数值设置 | 两电子 TDSE 多组态展开；XUV 强度 1×10¹⁴ W/cm²（N_APT=41 个超短脉冲构成阿秒脉冲串）；IR 强度 1×10¹⁰ W/cm²（cos⁴ 包络） | 研究方法 |
+| 验证结果 | He 原子分辨 1s→np 系列阈值下离散激发完整序列；H₂ 分子解构出自电离态（AIS）系列；C 参数 LHT 计算与 TDSE 直接计算定性一致、与 Neoricić 2022 实验值相符 | 主要发现与核心结论 |
+
+**适用边界**：宇称分离方案在实验中不可直接执行（未来需基于光电子角分布分离 XUV+IR 与 XUV-only 分量）；向更复杂多电子原子/不对称分子的扩展只需扩大多组态基组（仅一个轨道需连续态）；圆偏振驱动的 cuRABBITT 推广（2506.07445）为后续工作。
+**代表作**：crRABBITT + LHT（本文，arXiv 2502.08811）；方法谱系 Klünder 2011 → rRABBITT（Kotur 2016/Gruson 2016/Busto 2018/Isinger 2019）→ uRABBITT → crRABBITT。
+*方法卡回补 2026-09-29*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2025-2506_07445-circular-rabbitt-goes-under-threshold]]
 - [[2502.08811]]
+- [[2506.07445]]
 - [[RABBITT]]
 - [[arpes]]
+- [[general-mos2-20260905]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

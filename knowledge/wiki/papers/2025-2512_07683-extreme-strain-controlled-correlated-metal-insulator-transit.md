@@ -1,20 +1,16 @@
 ---
-
 title: "Extreme Strain Controlled Correlated Metal-Insulator Transition in CrSb"
 type: "papers"
 created: "2026-09-27T10:53:28Z"
-updated: "2026-09-27T10:54:55Z"
+updated: "2026-10-10T10:54:35Z"
 tags: ["强场超快", "金属-绝缘体转变", "应变调控", "CrSb", "altern磁", "平带", "关联电子"]
-related: ["altern磁自旋织构", "arpes", "flat-band", "序参量超快读取", "强场超快", "强场超快光学"]
+related: ["altern磁自旋织构", "arpes", "flat-band", "general-order-parameter-ultrafast-readout-20260727", "序参量超快读取", "强场超快", "强场超快光学"]
 source_raw: "2025-2512.07683-extreme-strain-controlled-correlated-metal-insulator-transit.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Extreme Strain Controlled Correlated Metal-Insulator Transition in CrSb
@@ -58,12 +54,30 @@ review_status: "pending"
 - 关联提案：general-order-parameter-ultrafast-readout-20260727
 - 蒸馏时间：2026-09-27T10:53:28Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：极端应变调控 CrSb 的关联金属-绝缘体转变——平带物理与交变磁序的统一（arXiv:2512.07683）
+
+**原理**：CrSb 被外推到极端应变下发生金属-绝缘体转变（MIT），并把平带（flat-band）物理与交变磁性统一在同一相图中：MIT 不仅是电荷自由度的关闭，可能伴随自旋织构的显著重排；极端应变下出现独特自旋织构（unique spin texture under extreme deformation）——自旋-晶格耦合在 MIT 临界点附近被放大；标题强调 correlated——单带近似不足以描述该转变。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心现象 | 极端应变 → CrSb 关联 MIT；平带 + 交变磁序统一相图；极端形变下独特自旋织构 | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'无方法细节、无具体应变数值、无转变温度、无 DFT 参数、无实验表征手段'），应变类型（单轴/双轴/剪切）与实现方式（压电/衬底失配/DAC）未明；MIT 电子结构图像（Slater/Peierls 带隙打开 vs Mott 带宽坍缩——摘要暗示 flat-band 参与后者更可能）未确认；交变磁序在 MIT 处的命运（同步消失 vs 穿过仍存活）未知；应变是一阶相变大滞回（超快瞬时驱动困难）还是连续量子相变（利于强场驱动）未判；极端应变下材料是否出现裂纹/不可逆分解（Cr₃Sb/CrSb₂）影响鲁棒性；光学响应率 σ(ω)/R(ω) 完全缺失（连接应变-MIT 与超快光学读取的桥梁）。
+**代表作**：Extreme Strain Controlled Correlated Metal-Insulator Transition in CrSb（arXiv:2512.07683，2026）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[altern磁自旋织构]]
 - [[arpes]]
 - [[flat-band]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[序参量超快读取]]
 - [[强场超快]]
 - [[强场超快光学]]

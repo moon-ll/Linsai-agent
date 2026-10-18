@@ -2,9 +2,9 @@
 title: "2025-2504_17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma"
 type: "papers"
 created: "2026-09-25T19:29:20Z"
-updated: "2026-09-28T04:58:46Z"
+updated: "2026-10-11T04:53:55Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "莫尔超晶格", "量子度规"]
+related: ["2024-2410_21854-purely-electrical-detection-of-the-spin-splitting-vector-in", "2410.21854", "2504.17206", "MnPS3", "general-berry-mnps3-rashba-20260816", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2504.17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,9 +97,34 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Rashba + p 波 Néel 交换两带模型 + Hellmann-Feynman 量子几何分解 + 椭圆二色性零点解析（p 波磁体 Néel 矢量光学读出）
+
+**原理**：衬底 p 波磁体模型 H = ℏ²k²/2m·σ₀ + λ(k_xσ_y−k_yσ_x) + k_xJ·σ + Bσ_z（J<|λ| 保证 Dirac 点在 k=0）；椭圆偏振光经最小耦合引入，光学矩阵元用 Hellmann-Feynman 定理改写为能带导数，|P_θ|² 展开为 cos²θ/sin²θ/sinθcosθ 三项分别对应量子度规 g_xx/g_yy 与 Berry 曲率 Ω_xy——电导率整体重写为几何选择函数 G(k;θ) = g_xx cos²θ + g_yy sin²θ + Ω_xy sinθcosθ；关键恒等式 |P_μ|² = −Δ²g_μμ（交叉项给 Δ²Ω_xy）；J 沿 y 时带边电导率 ∝ sin²(θ−θ₀^y)，θ₀^y = −arctan[(λ+J_y)/λ] 处严格零吸收——完美椭圆二色性，零点位置编码 Néel 矢量：可区分 J_y 与 −J_y（零点随符号移动），J_x/J_z 符号不可定（吸收为偶函数）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数值展示参数 | J = 0.1ε₀/k₀，λ = ε₀/k₀，B = 0.1ε₀，m = ℏ²k₀²/2 | 研究方法 |
+| 带隙与带边 | Δ_min = 2|B(λ+J_y)|/√[(λ+J_y)²+J_z²]；J_z = 0 时带边在 Dirac 点、带隙 2Δ(0) = 2|B| | 主要发现（带隙与带边位置） |
+| 完美二色性（J∥y） | σ(2|B|/ℏ;θ)/σ₀ = ℏ²√(λ²+(λ+J_y)²)/4B²(λ+J_y)·sin²(θ−θ₀^y)；零点 θ₀^y = −arctan[(λ+J_y)/λ] 与 +π；最大在 θ₀^y±π/2 | 主要发现（完美椭圆二色性） |
+| J∥x（不完美） | σ = ℏ²πJ_x²cos²θ/2Bλ² + ℏ²π(1−sin2θ)/2B；极小 θ₀^x = −arctan(2λ²/J_x²)，极小值 > 0（无零吸收点） | 主要发现（Néel 沿 x 轴） |
+| J∥z | 吸收阈值移至 ℏω > 2|Bλ|/√(λ²+J_z²)（带边不在 k=0）；零点近似 θ₀^z = −arctan[(λ+J_z)/λ]（仅 J 二阶精度） | 主要发现（Néel 沿 z 轴） |
+| Dirac 点量子几何（J_z=0） | g_xx(0) = [J_x²+(λ+J_y)²]/32B²；g_yy(0) = λ²/32B²；Ω_xy(0) = −λ(λ+J_y)/16B² | 主要发现（Dirac 点量子几何的显式值） |
+
+**适用边界**：方向分辨不完备（三种取向 θ 依赖谱形相似、极小值总在 θ₀ 与取向无关；J_x/J_z 符号不可定——完整读出需带隙偏移、Θ=π/2 线偏振扫描或电导互补）；一般情形公式仅至 J 二阶（J_z≠0 时带边零点近似）；假设 J<|λ|、零温、干净两能带极限（温度展宽、无序、激子、k·p 有效质量修正未处理）；实验需界面 Rashba + 外场/铁磁贴附（J_x,J_y,J_z,λ,B 五参数同时标定可行性未讨论）；线性响应框架（强场非微扰/阿秒时域演化未触及）；畴壁动力学实时追踪为提出未实现。
+**代表作**：量子几何与 p 波磁体中的椭圆光学二色性（arXiv:2504.17206，Ezawa）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2024-2410_21854-purely-electrical-detection-of-the-spin-splitting-vector-in]]
+- [[2410.21854]]
+- [[2504.17206]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[莫尔超晶格]]

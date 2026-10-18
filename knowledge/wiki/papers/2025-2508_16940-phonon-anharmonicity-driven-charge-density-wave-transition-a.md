@@ -2,9 +2,9 @@
 title: "2025-2508_16940-phonon-anharmonicity-driven-charge-density-wave-transition-a"
 type: "papers"
 created: "2026-09-27T00:17:42Z"
-updated: "2026-09-28T04:59:00Z"
+updated: "2026-10-18T04:53:29Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2508.16940", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2508.16940-phonon-anharmonicity-driven-charge-density-wave-transition-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-18T01:00:27Z"
+merged_from: ["wiki/papers/2508.16940.md"]
 ---
 
 • # Phonon anharmonicity-driven charge density wave transition and ultrafast dynamics in 1T-TaS2/TaSe2
@@ -118,9 +120,61 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2508.16940）；工具链：VASP + PHONOPY + QE + DYNAPHOPY + MLFF
 *方法卡回补 2026-09-28*
 
+
+## 合并自「2508.16940」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### key-transient-quantum-phase-optical-20260726
+
+**Title:** Phonon anharmonicity-driven charge density wave transition and ultrafast dynamics in 1T-TaS₂/TaSe₂
+**Authors:** Wenjian Lu et al.
+**Date:** 2025-08-23 (cond-mat.mtrl-sci; cond-mat.supr-con cross-list)
+
+### Research Question
+1T-TaS₂/TaSe₂ 中温/压致 CDW 相变的物理起源是什么？CDW 的微观演化（特别是成核过程）的时间尺度是多少？论文的中心论点是"声子非谐性是 CDW 转变的主导机制"。
+
+### Background
+1T-TMD 的 CDW 表现出复杂的温度-压力相图，且超快光激发可诱导亚稳 CDW 态；以电子-声子耦合为核心，但热/压致熔化的微观路径与时间尺度（尤其是 ps 量级动力学）尚不清楚，需要把晶格自由度（离子涨落）显式纳入计算。
+
+### Methods
+第一性原理非谐声子计算 + 有限温/压机器学习力场分子动力学（MLFF-MD）的组合；通过对比实验 T_CDW 与临界压力 P_c 定量标定模型；显式追踪离子涨落对相变的贡献。
+
+### Main Results
+计算得到的 T_CDW 和临界压力 P_c 与实验值定量吻合；CDW 熔化起源于声子非谐性，离子涨落主导转变动力学；首次直接观测到 CDW 在温度/压强变化下的微观演化，揭示出 ~3 ps 量级的超快成核过程；强调非谐性在 CDW 转变中的根本性作用。
+
+### Future Directions
+该工作建立"非谐声子 + MLFF-MD"方法链，可推广到其它 CDW/超导共存系统（如 2H 相 TMD、超导近邻相）；~3 ps 成核时间为超快光致 CDW 隐藏相实验提供基准——可与课题"瞬态量子相光场读出"对接。局限性：未直接耦合激发态电子动力学。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非谐声子 + MLFF-MD 解析 1T-TaS₂/TaSe₂ 的 CDW 相变成核动力学
+
+**原理**：组合第一性原理非谐声子计算与有限温/压机器学习力场分子动力学（MLFF-MD），显式把晶格自由度（离子涨落）纳入 CDW 相变研究，并以实验 T_CDW 与临界压力 P_c 定量标定模型。核心结论：CDW 熔化起源于声子非谐性而非电子-声子耦合主导，离子涨落主导转变动力学；首次直接观测到温度/压强变化下 CDW 的微观成核演化，时间尺度 ~3 ps 量级。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 理论方法 | 第一性原理非谐声子计算 + 有限温/压 MLFF-MD | Methods |
+| 体系 | 1T-TaS₂ / 1T-TaSe₂ | Research Question |
+| 成核时间尺度 | ~3 ps（超快成核过程） | Main Results |
+| 模型标定 | 计算 T_CDW 与临界压力 P_c 与实验值定量吻合 | Main Results |
+
+**适用边界**：摘要级来源，未直接耦合激发态电子动力学（光激发非平衡路径需另建）；'非谐性主导 vs 电子-声子耦合'的结论依赖 MLFF 训练数据对关联电子态的覆盖程度；~3 ps 成核基准适用于热/压致路径，光致超快隐藏相的外推需非平衡验证；方法链可推广至 2H 相 TMD 与超导共存系统。
+**代表作**：Wenjian Lu et al., arXiv:2508.16940 (2025), Phonon anharmonicity-driven charge density wave transition and ultrafast dynamics in 1T-TaS2/TaSe2
+*方法卡回补 2026-10-12*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.16940]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[莫尔超晶格]]

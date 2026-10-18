@@ -2,9 +2,9 @@
 title: "2022-2209_04928-polarization-shaped-strong-field-control-over-valley-polariz"
 type: "papers"
 created: "2026-09-27T02:56:50Z"
-updated: "2026-09-28T04:58:11Z"
+updated: "2026-10-03T10:55:25Z"
 tags: []
-related: ["固体高次谐波", "莫尔超晶格"]
+related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "莫尔超晶格"]
 source_raw: "2022-2209.04928-polarization-shaped-strong-field-control-over-valley-polariz.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,6 +114,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[固体高次谐波]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-PhysRevLett_133_163201-time-delays-as-attosecond-probe-of-interelectronic-coherence"
 type: "papers"
 created: "2026-09-26T21:20:34Z"
-updated: "2026-09-27T04:58:12Z"
+updated: "2026-10-10T10:54:27Z"
 tags: []
-related: ["RABBITT", "强场超快", "阿秒条纹相机"]
+related: ["RABBITT", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-PhysRevLett.133.163201-time-delays-as-attosecond-probe-of-interelectronic-coherence.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["PRL"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -74,10 +70,28 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-27T00:00:00Z
   - 备注：原始材料 abstract 字段为空，笔记仅基于一句话描述 + 标题 + 领域常识推断，confidence 0.7，建议全文精读后修订。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒时间延迟作为电子间相干与纠缠的探针——强 EUV 驱动 He 原子 + 全维 TDSE（Wirth 等，PRL 2024）
+
+**原理**：把阿秒时间延迟从'单电子电离时刻的度量'升格为'多电子关联探针'：He 原子（最小含电子关联的两电子体系）在强 EUV 场驱动下、工作点超越线性响应极限——线性响应区内 delay 主要由单电子相位决定，非线性区多电子路径的干涉才进入 delay 信号；理论工具为全维 TDSE（非单活性电子近似），证明信号来自真实多电子动力学而非模型假象——'观测量—物理量映射'类的理论脚手架（delay 对 interelectronic coherence 的灵敏度来源）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系与驱动 | He 原子 + 强 EUV 场，工作点超越线性响应极限；理论为全维 TDSE | 核心要点 |
+
+**适用边界**：摘要级页面且 abstract 字段为空（本页自注'除一句话描述外均为推断性解读，具体数值、能级、delay 量级一律未给出，不得引用'）；delay 信号绝对量级与对纠缠度（concurrence/entropy）的灵敏度未知；超越线性响应的具体机制（双光子共振/AC Stark 混合/非顺序双电离干涉）待全文确认；纠缠度量的定义（Schmidt 分解 vs 干涉可见度）未明——决定结论能否被实验界直接采用；向三电子以上体系的外推瓶颈未知；实验可行性（FEL/HHG 源 EUV 通量与脉宽要求）未评估。
+**代表作**：Wirth 等, Time Delays as Attosecond Probe of Interelectronic Coherence and Entanglement（PRL 133, 163201, 2024）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

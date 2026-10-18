@@ -66,3 +66,19 @@ digest_level: "abstract"
 - [[强场超快]]
 - [[物理信息神经网络（PINN）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：PINN vs 经典 Beer-Lambert 物理模型的跨领域对比——真实条件下简单解析物理模型反超（非侵入血糖监测，RMSE 13.6 vs 14.6 mg/dL）
+
+**原理**：在非侵入式血糖监测（光学/光谱逆问题）场景对比 PINN 与经典 Beer-Lambert 模型，得出反直觉结论：真实（in vivo/非理想）条件下简单解析物理模型击败 PINN 基线（RMSE 13.6 vs 14.6 mg/dL）；隐含启示：真实、有噪声、系统失配显著时，解析物理模型的先验结构可能比神经网络拟合能力更有价值——PINN 的失败通常不在表达力而在损失函数物理项与数据项权重失衡、真实数据与理想化控制方程的模型失配；跨领域方法论价值：引入任何 ML 组件前应先建立物理基线并如实报告对比。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 定量对比 | Beer-Lambert RMSE 13.6 mg/dL vs PINN RMSE 14.6 mg/dL（真实条件下物理模型更优） | 核心要点 |
+
+**适用边界**：原始摘要仅一条结论句，数据规模/采集条件、PINN 架构与训练配置、两模型误差统计显著性、失败归因分析均缺——结论可迁移性受限；PINN 是否在更干净受控数据上反超、物理模型+神经网络残差校正的混合方案表现如何未回答（混合方案恰是更值得试的路线）；score_deepxiv 0.6 建议可暂缓精读。
+**代表作**：Physics-Informed Neural Networks vs. Physics Models for Non-Invasive Glucose Monitoring（arXiv:2509.12253，2025，deepxiv 0.6）
+*方法卡回补 2026-10-04*

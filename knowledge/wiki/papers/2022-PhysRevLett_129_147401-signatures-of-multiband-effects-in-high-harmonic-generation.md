@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-PhysRevLett_129_147401-signatures-of-multiband-effects-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-27T00:55:05Z"
-updated: "2026-09-27T04:57:59Z"
+updated: "2026-10-10T10:54:20Z"
 tags: []
-related: ["固体高次谐波", "强场超快", "高次谐波产生"]
+related: ["general-mos2-20260905", "固体高次谐波", "强场超快", "高次谐波产生"]
 source_raw: "2022-PhysRevLett.129.147401-signatures-of-multiband-effects-in-high-harmonic-generation.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["PRL"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -68,9 +64,27 @@ digest_level: "abstract"
   - 原始材料：2022-PhysRevLett.129.147401-signatures-of-multiband-effects-in-high-harmonic-generation.md
   - 蒸馏时间：2026-09-27T00:54:33Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：取向分辨 + 能量分辨 HHG 谱学 + 三带时间依赖密度矩阵（TD-DM）——单层 MoS₂ 多带效应的特征识别（Yue, Hollinger, Uzundal 等，PRL 2022）
+
+**原理**：把单层 MoS₂ 的 HHG 谱作为多带效应的实验指纹：关键观测是奇次谐波强度随晶体取向（armchair/zigzag 扭转角）的增强方向在谐波能量 3.5 eV 上下两个区间相反——这种随光子能量反号的取向依赖性单带模型解释不了，只能归因于不同导带-价带复合偶极子具有不同的矢量特性（低能区与高能区主导复合通道不同）；理论为三带 TD-DM 框架，'角移'（angular shift）观测量直接揭示复合偶极子的矢量性质——把 HHG 从'谱强度学'推进到'矢量分辨的能带指纹学'：HHG 不只是电子在带上运动的标量问题，复合步骤本身的动量依赖偶极矩方向也编码信息。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 能量分界 | 3.5 eV：以下与以上区间谐波强度的取向增强方向相反（多带指纹判据） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'精读全文后回填参数'），激光参数（波长/强度）、样品制备细节、三带模型的显式能带来源均未给出；3.5 eV 分界对应哪些具体带间通道的开启/关闭未定位；三带是否为下限（更强场/更高阶谐波需更多带）未知；角移能否推广为定量反演工具（从角移反推动量分辨偶极矩）待研究；莫尔/异质结体系中多带指纹是否仍可分辨未评估。
+**代表作**：Yue, Hollinger, Uzundal 等, Signatures of multiband effects in high-harmonic generation（单层 MoS₂，PRL 129, 147401, 2022）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[高次谐波产生]]

@@ -2,9 +2,9 @@
 title: "2025-2510_16827-the-augmented-lagrangian-methods-overview-and-recent-advance"
 type: "papers"
 created: "2026-09-26T23:54:15Z"
-updated: "2026-09-28T04:59:07Z"
+updated: "2026-10-17T10:53:59Z"
 tags: []
-related: ["量子几何反演", "量子度规"]
+related: ["general-quantum-geometry-inversion-20260726", "量子几何反演", "量子度规"]
 source_raw: "2025-2510.16827-the-augmented-lagrangian-methods-overview-and-recent-advance.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,12 +109,6 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - 说明：本次提供文本在 §2.1.7 处截断（其后仅含目录），§3–§9 的具体定理与数值结果未逐字收录，复杂度数与实验数据待回读全文补全。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[量子几何反演]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -125,3 +119,11 @@ digest_level: "fulltext"
 **适用边界**：页面为题录级综述页（117 行，无研究方法节命中），具体章节内容未提取；不虚构细节。
 **代表作**：本文（arXiv:2510.16827）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[量子几何反演]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -1147,6 +1147,26 @@ def _update_kanban(
         score = _sec if _sec is not None else (
             prop_state.get("last_score", 0.0) if prop_state else 0.0
         )
+        # v7.2.30: 4 维字典——看板 score 扩展为 {innovation, feasibility,
+        # rigor, expression}（section_4d 口径） + 综合分（兼容旧值）
+        # + high_issues 计数。直接从最新一条 section_4d history 读 dim_scores。
+        # 这与评审团三维（rigor/completeness/expression）+ critic 4 维（innovation
+        # /feasibility/rigor/expression）口径一致。0.78 平台带下数字与质量脱钩
+        # 即可终结——直接看 4 维瓶颈。
+        _score_dims = None
+        _high_issues = 0
+        _weakest_dim = None
+        if prop_state:
+            sh = prop_state.get("score_history", [])
+            # 找最新 section_4d 非 partial 条目
+            for h in reversed(sh):
+                if h.get("caliber") == "section_4d" and not h.get("dims_partial"):
+                    ds = h.get("dim_scores", {})
+                    if ds:
+                        _score_dims = ds
+                        _high_issues = h.get("high_issues", 0)
+                        _weakest_dim = h.get("weakest_dim")
+                    break
         # v6.8.3-fix8: 只统计当前轮次的 job，避免跨轮累积导致看板数字膨胀
         round_jobs = [j for j in jobs if j.get("round") == round_num]
         failed = sum(1 for j in round_jobs if j.get("status") == JOB_STATUS_FAILED)
@@ -1183,6 +1203,9 @@ def _update_kanban(
             "proposal_id": pid,
             "round": round_num,
             "score": round(score, 2),
+            "score_dims": _score_dims,  # v7.2.30: 4 维字典（可空）
+            "weakest_dim": _weakest_dim,  # v7.2.30: 最弱维度
+            "high_issues": _high_issues,  # v7.2.30: 未解决 high 问题数
             "jobs": f"{done}/{total}",
             "failed": failed,
             "pending": pending,

@@ -2,9 +2,9 @@
 title: "2026-2601_13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll"
 type: "papers"
 created: "2026-09-26T14:37:47Z"
-updated: "2026-09-28T04:59:29Z"
+updated: "2026-10-17T10:54:04Z"
 tags: []
-related: ["2601.10677", "arpes", "交变磁体", "量子几何反演", "量子度规"]
+related: ["2601.10677", "arpes", "general-quantum-geometry-inversion-20260726", "交变磁体", "量子几何反演", "量子度规"]
 source_raw: "2026-2601.13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -72,11 +72,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SU(N) 赝自旋投影 + DSF-赝自旋映射（保真度）+ 测量矩阵满列秩重建/对称适配拟合 + DFT-INS/LSWT-Gd 模拟验证（玻色子集体激发 QGT 的直接探测）
+
+**原理**：N 带有效哈密顿量本征投影 → SU(N) 赝自旋 → QGT = ¼∂d·∂d − iΩ/2（知道赝自旋 d(k) 即同时固定度规与曲率）；DSF 强度 = 测量态与本征态的保真度 F = V[1/N + ½n(G)·d(k)]——改变倒格矢 G 即改变测量轴 n(G)；测量矩阵 M 满列秩时逐 k 点重建赝自旋，不满秩用赝自旋内禀约束或对称适配基函数全局拟合；有限差分直接给出 QGT；拓扑量自洽验证 Tr g ≥ 2√det g ≥ |Ω| 与 ∫√det g = πC_n。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| BaPtGe TQW 声子 | N=2 子空间（时间反演两个一维表示简并）；模拟 G = (2,3,1),(2,5,0),(5,3,0) INS；偏振度 P(Q) = n(Q)·d(k)；TQW 节点 Chern 数 C = ±4 | 主要发现（BaPtGe TQW 声子） |
+| Gd 磁振子 | 测量轴 n(Q) = (−1)^{g₃}(cos Δ₁₂, sin Δ₁₂, 0)，Δ₁₂ = 2π(g₂−g₁)/3；无 DMI 时 Berry 相 γ± = ∓π；DMI 上限 ≤ 3 µeV（实验不可分辨模劈裂给出） | 主要发现（Gd 磁振子） |
+| 多带推广 | spin-1 Weyl 声子完备关系 d₊+d₀+d₋ = 0，偶极部分 l = (d₊−d₋)/2，8 个满列秩 G 提取；charge-2 Dirac 声子 X-R-M 线保留二重简并可做非阿贝尔 QGT | 主要发现（多带推广） |
+| 数值参数 | 能量积分窗口 Δω = 0.5 meV；探测球半径 0.05 Å⁻¹（TQW）/ 0.01 Å⁻¹（多带） | 研究方法（实验可行性） |
+
+**适用边界**：实验侧仍为 DFT/LSWT 模拟验证（尚未在真实 INS/IXS 数据上执行完整重建流程）；多带满列秩要求对实验数据完备性要求较高（不同倒格矢/能量分辨，稀疏数据下对称适配拟合鲁棒性待实测检验）；张量磁单极（4D）情形 3-form 曲率不是常规 QGT 虚部（多带/高维实现留待展开）；外部磁场对称性破缺对测量轴约束未系统讨论；与 Huang-Fang（arXiv:2601.10677）动量分辨谱学工作的实验适用域与精度对比待理清。
+**代表作**：用动力学结构因子直接探测玻色子集体激发的量子几何张量（arXiv:2601.13963，Nature Physics）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2601.10677]]
 - [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[交变磁体]]
 - [[量子几何反演]]
 - [[量子度规]]

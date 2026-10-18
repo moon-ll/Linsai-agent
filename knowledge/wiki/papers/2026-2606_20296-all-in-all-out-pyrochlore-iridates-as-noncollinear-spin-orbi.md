@@ -2,9 +2,9 @@
 title: "2026-2606_20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi"
 type: "papers"
 created: "2026-09-26T22:42:22Z"
-updated: "2026-09-28T04:59:57Z"
+updated: "2026-10-03T10:55:39Z"
 tags: []
-related: ["arpes", "交变磁体", "固体高次谐波", "强场超快", "贝里联络", "量子度规"]
+related: ["arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快", "贝里联络", "量子度规"]
 source_raw: "2026-2606.20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,16 +87,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[贝里联络]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -116,3 +106,15 @@ digest_level: "fulltext"
 **适用边界**：最近邻近似且只保留 j_eff=1/2 流形（j_eff=3/2 全占据冻结）；自洽平均场而非超越平均场（量子涨落/掺杂/压力未计）；结论特指非共线 AIAO 相（共线磁序在烧绿石 16d 位不支持 altermagnet）；纯理论（动量劈裂与 Γ 点四重→双二重劈裂均待 ARPES/共振 X 射线验证，劈裂量级与可观测窗口未给出）；J=3/2 低能模型的各向异性参数数值未在可见全文固定。
 **代表作**：Yang, Birol, Fernandes & Perkins（2026）。核心结论：AIAO 非共线排列保持完整立方对称（共线必选轴降对称），产生节点线型动量依赖自旋劈裂 + Γ 点额外劈裂——与'有八极矩却无节点劈裂'的 Mn₃Sn 形成对照（八极序 ≠ 交变磁性）。强场接口：HHG 读出交变磁序的对称性判据可由 Fd-3m′ 分析给出。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[贝里联络]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

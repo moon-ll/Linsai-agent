@@ -2,9 +2,9 @@
 title: "2025-2503_04335-quantum-interference-and-occupation-control-in-high-harmonic"
 type: "papers"
 created: "2026-09-25T20:37:17Z"
-updated: "2026-09-28T04:58:42Z"
+updated: "2026-10-03T10:55:31Z"
 tags: []
-related: ["2503.04335", "general-mos2-20260905", "强场超快", "莫尔超晶格"]
+related: ["2503.04335", "Quantum interference and occupation control in high harmonic", "general-mos2-20260905", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2503.04335-quantum-interference-and-occupation-control-in-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,6 +99,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2503.04335]]
+- [[Quantum interference and occupation control in high harmonic]]
 - [[general-mos2-20260905]]
 - [[强场超快]]
 - [[莫尔超晶格]]

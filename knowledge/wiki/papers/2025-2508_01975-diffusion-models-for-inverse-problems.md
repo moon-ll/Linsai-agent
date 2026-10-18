@@ -149,3 +149,23 @@ merged_from: ["wiki/papers/2025-2508_01975-fourier-neural-operators-for-fast-sim
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：DIS 四分类体系：扩散模型逆问题求解器统一综述（显式近似/变分推断/SMC/解耦数据一致性）
+
+**原理**：统一数学主线：后验 score 分解 ∇log p(x_t|y) = ∇log p(x_t) + ∇log p(y|x_t)，中心难点是不可解的似然项，各类方法分野仅在如何近似它；Tweedie 定理 E[x₀|x_t] = (1/s_t)(x_t + σ_t²∇log p(x_t)) 是所有方法共享支点（扩散网络既是 score 估计器也是后验均值估计器）；四类：显式近似（DPS 家族 Jensen 近似 p(y|x_t) ≈ p(y|x̂_{0|t})，唯一通用非线性前向；DDRM SVD 谱空间三分支）、变分推断（RED-Diff score-distillation、APS 摊销、RSLD 粒子+排斥正则）、解耦数据一致性（DAPS：PF-ODE 采样 + N 步 Langevin 施加测量约束）、SMC 粒子滤波（粒子数→∞ 渐近收敛真实后验）；盲问题 BlindDPS 双 PF-ODE 耦合 / GibbsDDRM Langevin+Laplace 先验。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Score-ALD 似然近似 | ∇log p(y|x_t) ≈ −Aᵀ(y − Ax_t)/(σ²_y + γ²_t) | 研究方法（显式近似） |
+| Tweedie 定理 | E[x₀|x_t] = (1/s_t)(x_t + σ_t²∇log p(x_t)) | 研究方法（理论框架） |
+| DDRM SVD 分支 | A = UΣVᵀ，奇异值空间按 σ_t vs σ_y/s_i 分段高斯替换（s_i=0 / σ_t<σ_y/s_i / σ_t≥σ_y/s_i） | 研究方法（显式近似） |
+| DDS 流形假设 | ∂x̂_{0|t}/∂x_t = (1/√ᾱ_t)P_M，单次 NFE + 共轭梯度/Krylov 多步投影 | 研究方法（显式近似） |
+| 目标三分法 | 后验采样 / MMSE / MAP 不可同时最优（perception-distortion 权衡，Blau & Michaeli 2018） | 研究问题 |
+
+**适用边界**：DPS 误差界仅高斯测量下可控（DMAP 指出其行为更接近 MAP 而非后验采样）；SMC 粒子数大时昂贵、DAPS 用算力换稳定；训练分布与测量分布失配的性能退化缺量化；时间线止于 2025 年中（flow/DiT 适配快速演化）；全部以成像为战场，谱学/时间序列反演的适配（噪声日程、score 架构、数据一致性形式）基本空白。
+**代表作**：Chung, Kim & Ye, Diffusion Models for Inverse Problems: 从后验采样到盲问题与文本调控的系统综述（arXiv:2508.01975）
+*方法卡回补 2026-10-03*

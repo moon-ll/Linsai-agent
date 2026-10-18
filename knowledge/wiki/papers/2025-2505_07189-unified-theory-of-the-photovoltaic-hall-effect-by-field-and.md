@@ -168,3 +168,25 @@ merged_from: ["wiki/papers/2505.07189.md"]
 - [[强关联体系]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：长度规范密度矩阵微扰论 + Berry 几何张量分解（光伏霍尔效应统一理论）
+
+**原理**：速度规范→长度规范变换 + 简并带分块对角化（Ũ = U + ΔU，(U†ΔU)_νµ = eE₀·ξ_νµ/ℏω_νµ），把偏置场一阶修正分解为三通道：跃迁偶极矩修正（QGT 极化率 T^abc 控制，凝聚为场致 Berry 曲率 ΔΩ = Π·E₀）、跃迁能量修正（shift vector R，ℏ∆ω = −eE₀·R，shift tensor S 描述）、反常速度修正（−(e/ℏ)E₀×Ω）；光电流分解 J⁽²⁾ = jerk/injection/shift/rectification/dressed 五项，场致 CPGE 三通道与 Floquet 光致 AHE 在同一密度矩阵框架重现；SVD 处理简并带跃迁通道分解；大质量 Dirac 模型与 GaAs Kane 模型双例验证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 大质量 Dirac 模型 | 2Δ = 2.3 eV，v = 1×10⁶ m/s（卤化铅钙钛矿量级） | 研究方法（模型体系） |
+| 偏置场案例 | E₀ = 10 kV/cm（沿 x） | 主要发现 1 |
+| 带边标度 | K_dip ∼ (ω−2Δ)^{3/2}；K_ene/K_ano ∼ (ω−2Δ)^{1/2}；GaAs 全通道 ∼ (ℏω−E_g)^(−1/2) | 主要发现 3/4 |
+| 符号反转指纹 | 三通道合计在 ω = 4Δ（两倍带隙）处变号 | 主要发现 3 |
+| GaAs 磁单极荷 | Q = ±3（Γ 点 HH/LH 简并，∇_k·Ω_ν = 2πδ(k)Q） | 主要发现 4 |
+| 两带简明关系 | S^bcd = (ℏω_νµ/4e)T^bcd；W = −(ω_νµ/4)ΔΩ^tr | 主要发现 6 |
+| shift vector 定义 | ℏ∆ω_nm(e) = −eE₀·R_nm(e)，R = ξ_nn − ξ_mm − ∇_k arg(e·ξ_nm) | 研究方法（通道 2） |
+
+**适用边界**：忽略散射（side jump/skew），适用短于载流子散射时间的超快尺度（THz 实验）；非磁性体系（磁性材料场致 CPGE 与本征 AHE 难区分）；单粒子近似；强场/近共振含时 E₀(t) 未覆盖；J_inj,ano 可作 E₀ 后置解释（光致 AHE 而非同时 CPGE）；主要应用结果在姊妹篇 arXiv:2505.06078，本篇为详细推导，引用需注意版本。
+**代表作**：Murotani, Fujimoto & Matsunaga, Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures（arXiv:2505.07189）
+*方法卡回补 2026-10-03*

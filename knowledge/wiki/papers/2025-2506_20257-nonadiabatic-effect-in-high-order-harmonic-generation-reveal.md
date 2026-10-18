@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2506_20257-nonadiabatic-effect-in-high-order-harmonic-generation-reveal"
 type: "papers"
 created: "2026-09-26T12:21:31Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-03T18:54:01Z"
+tags: []
+related: ["2506.20257"]
 source_raw: "2025-2506.20257-nonadiabatic-effect-in-high-order-harmonic-generation-reveal.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Nonadiabatic effect in high-order harmonic generation revealed by a fully analytical method
@@ -81,8 +80,28 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SFA 鞍点方程 Keldysh 参数 γ 微扰解析展开（三阶 TAE / 五阶 FAE——HHG 非绝热效应的完全解析分离）
+
+**原理**：以 Keldysh 参数 γ 为微扰小量对电子轨迹（腾跃时间/返回时间/正则动量）做系统解析展开；返回动能 Ere 化简为 τ 函数后展开——偶数阶为实数、奇数阶为虚数，虚部直接决定 HHG 振幅 exp(2Θ₃)·exp(2Θ₅)；两个标度律——三阶 ∝ exp(√2θ₃I_p^1.5/I₀^0.5) 只依赖 I_p 与强度（与绝热 ADK 一致），五阶 ∝ exp(2√2θ₅·4πI_p^2.5/(I₀^1.5λ²)) 额外含 ω²/λ² 依赖——纯非绝热贡献；非绝热修正恒增强产率（θ₅ 恒为正 exp(2Θ₅)>1）且随波长减小/强度减小而增大；解析给出非绝热出口初速度与初位置——构造含库仑全解析 HHG 模型的关键初始条件；TAE 谱产率仅由电离过程决定（θ₃ = −(4/3)cos t_i0），FAE 同时依赖电离/传播/返回（θ₅ 同时依赖 t_i 与 t_r）更准确。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 增强幅度 | I₀ = 4.9×10¹⁴ W/cm²、γ = 0.65 时 HHG 产率提升超 150%；λ = 1150 nm、γ = 0.65 时五阶修正提升超 200%（短轨迹 S1 增强尤为显著） | 主要发现 |
+| 适用边界 | TAE 在 γ < 0.27 内误差 δ < 0.1；FAE 扩展至 γ < 0.65（λ = 1600 nm，强度 1.05×10¹⁴–1.28×10¹⁵ W/cm²，对应 0.7 ≥ γ ≥ 0.2） | 主要发现（适用性边界） |
+| 验证方案 | 以 NSFA（数值鞍点法）为基准，相对误差率 δ < 0.1 判可接受；He 原子 I = 5×10¹⁴ W/cm²、λ = 790 nm、γ = 0.65；比较 Im[Θ]、单轨迹与三重回程相干叠加谱 | 研究方法（验证方案） |
+| 不适用区 | Ere(3) 在 τ₀ ≈ 0.2 处过零；S1 轨迹 τ₀ < 0.2 时 Ere 为负（阈下谐波区），解析方法不适用 | 主要发现 |
+
+**适用边界**：限于 SFA 三假设（基态唯一/无耗尽/无库仑——须与半经典库仑模型或 QRS 结合才能完整定量描述）；阈下谐波区（Ere < 0，S1 轨迹 τ₀ < 0.2）不适用；围绕单色线偏振场构造（少周期/双色场/椭圆/圆偏振/非周期驱动未展开）；单电离通道 SAE（分子/固体 HHG 非绝热修正是否成立开放）；五阶以上修正与 γ→1 极限收敛性未系统检验；非绝热增强 150%–200% 预言待实验证实（与文献 [31] 矛盾结论待仲裁）。
+**代表作**：Nonadiabatic effect in high-order harmonic generation revealed by a fully analytical method（arXiv:2506.20257）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2506.20257]]
 <!-- /linsai-wikilinks -->

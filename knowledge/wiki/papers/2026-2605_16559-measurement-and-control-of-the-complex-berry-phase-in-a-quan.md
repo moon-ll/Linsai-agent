@@ -2,9 +2,9 @@
 title: "2026-2605_16559-measurement-and-control-of-the-complex-berry-phase-in-a-quan"
 type: "papers"
 created: "2026-09-27T03:34:44Z"
-updated: "2026-09-28T04:59:46Z"
+updated: "2026-10-03T10:55:38Z"
 tags: []
-related: ["拓扑边缘态", "量子度规"]
+related: ["key-transient-quantum-phase-optical-20260726", "拓扑边缘态", "量子度规"]
 source_raw: "2026-2605.16559-measurement-and-control-of-the-complex-berry-phase-in-a-quan.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -120,12 +120,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[拓扑边缘态]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -149,3 +143,11 @@ digest_level: "fulltext"
 **适用边界**：依赖后选择（无跳跃轨迹）；|f⟩→|e⟩ 残余弛豫是与理论偏差的主要来源；从最强阻尼本征态 |R₊⟩ 出发仅准绝热、噪声高；几何虚部严格从属于动力学耗散（|θ(im)|<|λ(im)|）；大 J/大 |∆| 处虚部被抑制、近 EP 处显著；虚部测量信噪比受主导动力学耗散压制。
 **代表作**：Chen et al., PRL 127, 140504 (2021)（同平台 NH 量子跳跃）；Erdamar et al., PRX Quantum 7, 010337 (2026)。可移植资产：① 四步干涉实部测量协议；② 存活概率比值法虚部测量；③ 几何滤波/非幺正门偏置律（式 12）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[拓扑边缘态]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2606_27896-symmetry-selective-strain-control-of-spin-momentum"
 type: "papers"
 created: "2026-08-29T14:27:12Z"
-updated: "2026-09-28T04:59:58Z"
+updated: "2026-10-03T10:55:39Z"
 tags: []
-related: ["强场超快", "自由电子激光", "莫尔超晶格"]
+related: ["交变磁体", "强场超快", "自由电子激光", "莫尔超晶格"]
 source_raw: "2026-2606.27896-symmetry-selective-strain-control-of-spin-momentum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,9 +132,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：应变解析对称性框架 + 高通量第一性原理筛选（3330→448→94）+ 自旋分辨输运与 CI-NEB（五边形交变磁体）
+
+**原理**：自旋群 [E||H]+[C₂||AH] 框架下，应变张量 ε 下保留操作满足 gε=ε，按保留的自旋 Laue 群（7 个二维非平庸全集合）与反向子格操作集 O_↑↓ 把应变响应分三类：Type I（SML 保留）/Type II（重构）/Type III（破坏）；单轴与剪切两基本应变通道呈现张量选择性（同一群下单轴保、剪切破，或反之）；高通量：20 个五边形原型元素替换得 3330 候选单层 → 10 个兼容交变磁空间群四磁构型比较得 448 磁性候选 → 声子计算筛 94 个动态稳定；代表材料做自旋分辨能带、自旋电导张量、CI-NEB 铁弹势垒与角度依赖自旋极化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 筛选漏斗 | 3330 候选单层 → 448 磁性候选 → 94 动态稳定交变磁单层 | 研究方法 2 |
+| α-CoS₂ 铁弹切换 | P2₁/c，自旋 Laue 群 2'2/2m_x'；势垒 ~0.45 eV/unit cell（CI-NEB）；FE1/FE2 由 90° 面内轴旋转联系；σ_xx^s(FE1) = σ_yy^s(FE2) 互换；σ_xy^↑ = −σ_xy^↓ 切换反号；化学势 −0.8 eV 自旋极化达 80% | 主要发现 3 |
+| α-CoP₂ 剪切响应 | P4/mbm (No.127)；剪切使晶格角 90°→85°；SML 从 g-wave 重构为 d-wave；σ_xy^s(+ε_xy) = −σ_xy^s(−ε_xy)；化学势 0.53 eV 自旋极化 ~50% | 主要发现 4 |
+| FeSSe | Cmm2，Type III：单轴应变选择自旋谷输运 | 主要发现 5 |
+
+**适用边界**：0 K 动态稳定（有限温铁弹畴、热涨落、缺陷效应未讨论）；剥离可行性与衬底晶格失配未含；给出自旋极化百分比与电导张量关系而非绝对电导（器件评估需总电导/载流子浓度/散射时间）；FeSSe valley 物理细节（谷极化/应变窗口）数据不完整；仅单轴/剪切/铁弹（双轴/非均匀/动态应变/挠电未含）；非相对论劈裂与 SOC 相对大小未系统。
+**代表作**：Symmetry-selective strain control of spin-momentum locking in pentagonal 2D altermagnets（arXiv:2606.27896）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[交变磁体]]
 - [[强场超快]]
 - [[自由电子激光]]
 - [[莫尔超晶格]]

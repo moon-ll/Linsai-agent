@@ -2,9 +2,9 @@
 title: "2026-2603_00562-polarization-engineering-of-second-harmonic-generation-in-3r"
 type: "papers"
 created: "2026-09-27T01:53:34Z"
-updated: "2026-09-28T04:59:33Z"
+updated: "2026-10-10T10:54:39Z"
 tags: []
-related: ["2603.00562", "交变磁体", "固体高次谐波", "强场超快", "相位匹配", "莫尔超晶格"]
+related: ["2603.00562", "general-mos2-20260905", "交变磁体", "固体高次谐波", "强场超快", "相位匹配", "莫尔超晶格"]
 source_raw: "2026-2603.00562-polarization-engineering-of-second-harmonic-generation-in-3r.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,16 +90,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.00562]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -117,3 +107,15 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（SHG 偏振操控效率在结果）；完整推导在 SI（S2/S3/S5/S6）。
 **代表作**：本文（arXiv:2603.00562）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.00562]]
+- [[general-mos2-20260905]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

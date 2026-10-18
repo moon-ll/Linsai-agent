@@ -2,9 +2,9 @@
 title: "2024-2405_14777-topological-weyl-altermagnetism-in-crsb"
 type: "papers"
 created: "2026-09-26T11:31:18Z"
-updated: "2026-09-28T04:58:21Z"
+updated: "2026-10-03T10:55:28Z"
 tags: []
-related: ["2405.12575", "2405.14777", "Wannier函数", "arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2405.12575", "2405.14777", "Wannier函数", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2405.14777-topological-weyl-altermagnetism-in-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,6 +96,7 @@ digest_level: "fulltext"
 - [[2405.14777]]
 - [[Wannier函数]]
 - [[arpes]]
+- [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[莫尔超晶格]]

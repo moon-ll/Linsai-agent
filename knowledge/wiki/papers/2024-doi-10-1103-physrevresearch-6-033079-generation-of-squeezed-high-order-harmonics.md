@@ -1,18 +1,16 @@
 ---
-
 title: "2024-doi-10-1103-physrevresearch-6-033079-generation-of-squeezed-high-order-harmonics"
 type: "papers"
 created: "2026-09-26T21:46:27Z"
-updated: "2026-09-27T04:58:13Z"
+updated: "2026-10-17T10:53:50Z"
 tags: []
-related: ["三步模型", "强场超快", "相位匹配"]
+related: ["general-quantum-geometry-inversion-20260726", "三步模型", "强场超快", "相位匹配"]
 source_raw: "2024-doi-10-1103-physrevresearch-6-033079-generation-of-squeezed-high-order-harmonics.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -64,13 +62,6 @@ digest_level: "abstract"
   - 原始材料：2024-doi-10-1103-physrevresearch-6-033079-generation-of-squeezed-high-order-harmonics.md
   - 蒸馏时间：2026-09-26T21:46:10Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +72,12 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（73 行），压缩参数、传递效率与实验/理论验证细节未给出（要点部分含待核实推断）。
 **代表作**：本文（Phys. Rev. Research 6, 033079 (2024)）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[三步模型]]
+- [[强场超快]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

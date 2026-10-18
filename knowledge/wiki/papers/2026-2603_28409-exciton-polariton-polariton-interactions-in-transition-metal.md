@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2603_28409-exciton-polariton-polariton-interactions-in-transition-metal"
 type: "papers"
 created: "2026-09-26T12:28:04Z"
-updated: "2026-09-27T04:58:40Z"
+updated: "2026-10-10T10:54:40Z"
 tags: []
-related: ["交变磁体", "高次谐波产生"]
+related: ["general-mos2-20260905", "交变磁体", "高次谐波产生"]
 source_raw: "2026-2603.28409-exciton-polariton-polariton-interactions-in-transition-metal.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Exciton Polariton-Polariton Interactions in Transition-Metal Dichalcogenides（MoS₂ 单/双层微腔极化激元相互作用的微观多体理论）
@@ -73,9 +69,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Wannier–Hopfield 微观多体理论（密度矩阵 + 运动方程）拆解 TMD 微腔极化激元非线性——交换/饱和/偶极-偶极三通道的 Hopfield 系数分配（Malic 组）
+
+**原理**：从含库仑与电子-光子相互作用的多体哈密顿量出发，运动方程推导极化激元分支能移解析表达式，能移由激子性/光子性 Hopfield 系数 U_X/U_C 加权——'成分决定耦合通道'：交换位移正比各分支自身激子成分（修正 LP/UP 对称能移的既有假设），饱和项需激子-光子混合且 Mott 密度以下可忽略，偶极-偶极项只由层间成分承载；激子微观刻画用有效质量 Wannier 方程 + 屏蔽库仑，双层 2H 堆垛 16 种（层、自旋）组态中光学亮激子 8 种、含层间空穴隧穿杂化激子 hX。核心物理：零场时每个层间激子有偶极反向的简并对应物、净偶极相互作用抵消，面外电场经量子限制 Stark 效应解除简并后偶极排斥涌现。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系参数 | 单层/2H 双层 MoS₂ + Fabry–Pérot 微腔；零场 Rabi 分裂 40 meV（单层）；密度 n = 10¹² cm⁻²（远低于 Mott 转变）；温度 10 K 与 300 K | 研究方法 |
+| 电场调谐 | 面外电场 E_z 0–0.3 V/nm；场强 >0.17 V/nm 后层间型杂化激子成为最低态；约 0.27 V/nm 处偶极位移使 P1-P2 间 Rabi 劈裂闭合、吸收特征突然截断（实验指纹） | 研究方法/主要发现 |
+| 红失谐典型值 | Δ = −50 meV 下小 Rabi 分裂：0.16 V/nm 时约 2.5 meV、0.175 V/nm 时约 1 meV、约 0.27 V/nm 时约 5 meV | 主要发现 |
+| 耦合强度旋钮 | 电子-光子耦合 g_e ≈ 15 meV 处低温交换位移阶跃下降（因子 1/2→1/4，占据从光锥外激子库转移至光锥内 50/50 混合态）；室温下交换位移约为激子极限一半 | 主要发现 |
+| 能级位置 | IX 与 A/A′ 激子在 ~1.93 eV 附近接近（隧穿耦合在 2H 中对称性禁阻、A′ 因自旋相反禁阻）；红失谐腔低温能移典型量级 1–2 meV | 主要发现 |
+
+**适用边界**：假设密度远低于 Mott 转变与热平衡分布，未处理非平衡泵浦-凝聚动力学；仅考虑 K 点亮激子组态，暗激子/其他谷/高主量子数态未纳入；2H 堆垛对称性禁阻使层间型振子强度天然偏弱（~5 meV Rabi），3R 堆垛/莫尔扭角工程能否缓解未讨论；电场诱导 Rabi 劈闭合的可逆性与开关工作窗口留待实验验证；单层交换非对称位移（LP-UP 劈裂极小值移动）的实验定量验证尚缺。
+**代表作**：Malic 组, Exciton Polariton-Polariton Interactions in Transition-Metal Dichalcogenides（MoS₂ 单/双层微腔极化激元微观多体理论，arXiv:2603.28409，蒸馏自全文 deep-read）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[交变磁体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2511_15268-photoinduced-topological-phase-transition-in-monolayer-1t-mo"
 type: "papers"
 created: "2026-09-26T14:28:24Z"
-updated: "2026-09-28T04:59:13Z"
+updated: "2026-10-10T10:54:35Z"
 tags: []
-related: ["交变磁体", "强场超快", "电荷密度波", "量子度规"]
+related: ["general-mos2-20260905", "交变磁体", "强场超快", "电荷密度波", "量子度规"]
 source_raw: "2025-2511.15268-photoinduced-topological-phase-transition-in-monolayer-1t-mo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -67,9 +67,30 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：四带 k·p + van Vleck/Floquet-Magnus 展开 + Chern 数闭式推导——圆偏振光驱动单层 1T′-MoS₂ 的光致拓扑相变（QSH ↔ S-QHI ↔ P-QHI 可逆重构）
+
+**原理**：圆偏振驱动经 van Vleck 对易子 [H₋₁,H₊₁]/(ℏω) 产生两项 Floquet 质量修正：σ_x 方向谷依赖项 ξν₊ηκ（移动能带反转临界点至 α_c^(κs) = sκ − (ξν₊/Δ_SO)κη）与 σ_z 方向自旋选择项 −ξν₂ηs（正比于 s 的自旋选择质量）——驱动选择性操纵自旋与谷自由度；Berry 曲率两带公式解析表明分子 ℏ²ν₁(κν₊M_x − sν₂M_z) 与 k 无关（倾斜速度 ν₋ 与 V 只进 d₀ 不影响曲率），Chern 数有闭式 C_κs = (1/2)sgn(κν₊M_x − sν₂M_z)；每次拓扑转变由体隙闭合-再开启介导，自旋/谷分辨 Chern 数序列 (C↑,C↓) = (+1,−1)→(0,−1)→(−1,−1)（α<1），总霍尔电导取量子化值 0、−e²/h、−2e²/h；α>1 时 κ=− 谷单独敏感于 Floquet 诱导反转（其隙在 ξ_c1 闭合）而 κ=+ 谷隙单调增大。体系成为光可编程拓扑功能候选：QSH → 自旋极化量子霍尔（S-QHI，谷极化边缘态）→ 光致量子霍尔绝缘体（P-QHI）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | Δ_SO = 41.9 meV（Dirac 点内禀 SOC 隙）；E_c = 1.42 V/nm（临界电场）；δ_p = 0.46 eV、δ_d = −0.20 eV；m_p^x = −0.50m₀、m_p^y = −0.16m₀、m_d^x = 2.48m₀、m_d^y = 0.37m₀；ν₁ = 3.87×10⁵ m/s、ν₂ = 0.46×10⁵ m/s；倾斜速度 ν₋ = 2.84×10⁵ m/s、ν₊ = 7.18×10⁵ m/s | 研究方法 |
+| Floquet 耦合标度 | ξ ≡ e²ν₁A₀²/(ℏω)（无量纲，矢势 A(t) = A₀(cos ωt, η sin ωt)，η=±1 右/左旋；非共振区 ℏω 大于带宽） | 研究方法 |
+| 临界点 | α<1：ξ_c ≃ 0.02、0.064；α>1：ξ_c ≃ 0.02、0.105（每次转变由体隙闭合-再开启介导） | 主要发现 |
+| Chern 数序列 | α<1（如 α=0.5）：(C↑,C↓) = (+1,−1)→(0,−1)→(−1,−1)，C_tot = 0→−1→−2，σ_xy = 0、−e²/h、−2e²/h；α>1（如 α=1.5）：BI 相（C₊=−1, C₋=+1）→S-QHI→P-QHI，同一 C_tot 序列但不可写 C_tot = C_valley + C_spin（重复计数） | 主要发现 |
+
+**适用边界**：两带 k·p 有效模型而非第一性原理；van Vleck 展开仅保留 1/ω 首阶（无 O(ω⁻²) 修正）；严格非共振近似排除共振驱动区（实光子吸收/多光子过程）——场强接近 Δ_SO 内禀隙的强场区需超越本框架（Floquet 数值对角化/SBE）；零温本征霍尔电导，无温度/无序/散射/电子-电子/电子-声子效应；边缘态数目与手征性仅由 Chern 数推断、未显式计算；驱动频率/光强与 ξ 的实验对应（中红外/太赫兹所需 A₀）未给；1T′-MoS₂ 制备与 Floquet 输运测量可行性未讨论。
+**代表作**：Photoinduced topological phase transition in monolayer 1T′-MoS₂（四带 k·p + Floquet-Magnus，arXiv:2511.15268，蒸馏自全文 deep-read）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[电荷密度波]]

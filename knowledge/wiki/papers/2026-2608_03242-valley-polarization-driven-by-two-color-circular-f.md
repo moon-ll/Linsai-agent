@@ -2,9 +2,9 @@
 title: "2026-2608_03242-valley-polarization-driven-by-two-color-circular-f"
 type: "papers"
 created: "2026-09-05T04:54:12Z"
-updated: "2026-09-29T10:58:20Z"
+updated: "2026-10-11T04:54:04Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学 / 双色圆偏场强场谷极化（隧穿视角解析理论）"]
-related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2510.22064", "2608.16226", "2608.20306", "Krausz", "Valley polarization driven by two-color circular fields: a rotating frame and strong-field perspective", "光波电子学", "强场超快", "隧穿时间"]
+related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2510.22064", "2608.16226", "2608.20306", "Krausz", "Semiconductor Wannier Equations: 实时实空间的晶体非线性光学响应方法", "Valley polarization driven by two-color circular fields: a rotating frame and strong-field perspective", "光波电子学", "强场超快", "隧穿时间"]
 source_raw: "2026-2608.03242-valley-polarization-driven-by-two-color-circular-f.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,6 +129,7 @@ Gap: 双色圆偏场（bicircular，反旋 ω+2ω）通过场取向而非 helici
 - [[2608.16226]]
 - [[2608.20306]]
 - [[Krausz]]
+- [[Semiconductor Wannier Equations: 实时实空间的晶体非线性光学响应方法]]
 - [[Valley polarization driven by two-color circular fields: a rotating frame and strong-field perspective]]
 - [[光波电子学]]
 - [[强场超快]]

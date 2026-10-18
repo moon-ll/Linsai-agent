@@ -178,3 +178,22 @@ No prior context. Let me write the structured research note now based on the pap
 - [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：信息几何形式化：Fisher–Rao 度量路径长度 Λ_F 作为涌现时钟时间
+
+**原理**：纯理论框架建构：把时钟时间重构为沿因果有序物理变化累积的 Fisher 可区分性——定义因果-信息参数 Λ_F[γ] = ∫√(g^(F)_ij dθ^i/dλ dθ^j/dλ) dλ（Fisher–Rao 度量下不变路径长度），量子体系经 QFI/Bures 度量/Fubini–Study 几何实现；将 Schrödinger 动力学重参数化为 Λ_F 演化，证明 Λ_F 的规范与重参数化不变性；用 qubit 时钟、指数衰减、时钟品质 Fisher 表征三个显式示例演示。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 因果-信息参数 | Λ_F[γ] = ∫_γ √(g^(F)_ij(θ) dθ^i/dλ · dθ^j/dλ) dλ | 研究方法 |
+| 公设 I（物理可区分性） | 不可被任何物理允许测量区分的态间赋时间差无操作性意义 | 研究方法（公理化） |
+| 公设 II（因果有序性） | 仅因果可及轨迹对 Λ_F 有贡献 | 研究方法（公理化） |
+| 兼容框架 | Page–Wootters 机制 / Connes–Rovelli 热时间 / 量子速度极限（Mandelstam–Tamm、Margolus–Levitin） | 主要发现 3 |
+
+**适用边界**：摘要级来源（v2 正文部分证明细节未完整提取，公式核对应查原文第 5、8 节）；纯概念框架无实验数据；强场非微扰区（Keldysh ~1）可区分性结构未刻画；相对论时间膨胀/引力红移未纳入；混合态与非幺正演化（强场电离开放动力学）待处理。
+**代表作**：Sumaya-Martínez, Fisher-Informational Time: A Causal-Geometric Framework for Emergent Clock Time（arXiv:2605.03958）
+*方法卡回补 2026-10-03*

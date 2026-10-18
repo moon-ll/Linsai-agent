@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2503_10797-atomic-altermagnetism"
 type: "papers"
 created: "2026-09-26T22:37:44Z"
-updated: "2026-09-27T04:58:35Z"
+updated: "2026-10-03T10:55:36Z"
 tags: []
-related: ["交变磁体"]
+related: ["2503.10797", "交变磁体"]
 source_raw: "2026-2503.10797-atomic-altermagnetism.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 原子级交变磁性（Atomic Altermagnetism）：偶极矩缺席的铁性高阶自旋密度序
@@ -87,8 +83,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋密度分波展开（DFT 自旋密度绕原子位点球谐展开）+ DFT/DFT+U + 自旋输运响应计算（原子级交变磁性——偶极矩缺席的铁性高阶自旋密度序）
+
+**原理**：DFT 自旋密度 S(r) 绕原子位点 r_α 做局部分波展开 S_α^i = Σ_lm S_α,lm^i Y_lm（实球谐函数）——磁偶极近似仅对应 s 波（l=0 径向积分），高阶分波（d 波 l=2、g 波 l=4）系数在各子晶格间铁性一致（同号）即为原子级交变磁序的实空间序参量；实空间自旋分量节点面结构与动量空间能带自旋劈裂节点一一对应；核心概念突破——交变磁性可以没有 Néel 矢量（Ba₂CaOsO₆ 无偶极矩、纯由 d/g 波 form factor 构成仍有大自旋劈裂）；判据澄清——实空间铁性磁多极 ≠ 交变磁（Mn₃Sn 八极相 T_x^γ 磁序非共线故非交变磁），必须动量空间具共线 d/g/i 波各向异性节点自旋极化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Ba₂CaOsO₆（纯原子级） | DFT+U（Liechtenstein）U = 3.2 eV、J = 0.5 eV；无偶极矩，d_xy 与 ḡ₂ ≡ Y₄,₋₂ 分量；费米能级下方自旋劈裂 0.2 eV（Mott 物理会推离）；SOC 打开 1 eV 带隙；最小模型 h = λk_xk_yσ_z + λk_zk_xσ_y + λk_yk_zσ_x（立方对称） | 主要发现 4/研究方法（参数表） |
+| KV₂Se₂O（偶极高阶共存） | 非相对论自旋劈裂 1 eV 量级；最小模型 h = λ₁(k_x²−k_y²)σ_z + λ₂(k_y−k_x)k_zσ_[110] + λ₂(k_x+k_y)k_zσ_[1̄10]（含 SOC 后简并节点面变为弱 d 波劈裂，λ₂≪λ₁） | 主要发现 3/研究方法（参数表） |
+| 自旋输运响应 | 自旋劈裂角 α 峰值：KV₂Se₂O 达 42°、Ba₂CaOsO₆ 达 26°；KV₂Se₂O GMR 系数达 800%（比 RuO₂ 原始预测高近一个数量级） | 主要发现 5 |
+| g 波分量分布 | CrSb/MnTe：铁性 ḡ₃ ≡ Y₄,₋₃；V₂Te₂O：V 位反铁性 s 波偶极 + 铁性 d_x²₋y² 与 g₂ ≡ Y₄,₂（与 s 波 Néel 序相当）；O 位纯 d_x²₋y² 无偶极 | 主要发现 1/2 |
+
+**适用边界**：分波展开是围绕单个原子位点的局部分析（跨位点干涉与巡游磁性长程成分不在框架内）；Ba₂CaOsO₆ 为 Mott 绝缘体（DFT+U 定性处理，全关联计算下自旋劈裂存亡与 0.2 eV 劈裂可观测性存疑）；非相对论极限结果'指示性的'（真实响应需含 SOC 评估）；无偶极矩磁序对中子散射不可见（需自旋分辨能谱/自旋电子学响应探针——超快光学选项未被本文讨论）；所有分析为基态对称性层面（有序温度/涨落/超快退磁再磁化路径未触及）。
+**代表作**：原子级交变磁性（Atomic Altermagnetism）：偶极矩缺席的铁性高阶自旋密度序（arXiv:2503.10797）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.10797]]
 - [[交变磁体]]
 <!-- /linsai-wikilinks -->

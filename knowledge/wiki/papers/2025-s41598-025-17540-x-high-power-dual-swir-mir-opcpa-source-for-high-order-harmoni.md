@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41598-025-17540-x-high-power-dual-swir-mir-opcpa-source-for-high-order-harmoni"
 type: "papers"
 created: "2026-09-26T21:18:52Z"
-updated: "2026-09-27T04:58:34Z"
+updated: "2026-10-10T10:54:37Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
 source_raw: "2025-s41598-025-17540-x-high-power-dual-swir-mir-opcpa-source-for-high-order-harmoni.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41598-025-17540"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -62,14 +58,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41598-025-17540-x-high-power-dual-swir-mir-opcpa-source-for-high-order-harmoni.md
   - 蒸馏时间：2026-09-26T21:18:29Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +68,13 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（72 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（Scientific Reports，DOI 10.1038/s41598-025-17540-x）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

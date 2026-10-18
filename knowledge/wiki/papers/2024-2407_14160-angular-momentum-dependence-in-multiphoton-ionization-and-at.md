@@ -162,3 +162,25 @@ $$\tau_R \approx \tau_W + \tau_{cc}$$
 
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：分波分辨 continuum-continuum 精确积分（Levin quadrature + 渐近级数）+ 高阶 nested radial integral 扩展
+
+**原理**：精确计算 CC 积分系数 A_κλkl 替代 Dahlström 'universal' A_κk 近似：高能区两者一致，<10 eV 显著偏离正是标准 τ_cc 失效的定量根源；r < r₁ 区域用 Levin quadrature、r₁ < r < ∞ 用渐近级数+分部积分（避免复平面积分与 Green kernel 数值积分）；推广到 (Ω+nω) 高阶干涉路径（nested radial integrals，(n!)⁻¹ 因子修正 Bharti 推导）；用 UKRmol+ 静态多光子 R-matrix、RMT 时域模拟与双谐波 RABITT 实验（Ar 3p 角分辨）三重验证。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 积分分界半径 | r₁ = 100 a.u. | 研究方法（计算细节） |
+| R-matrix 半径 | ra = 150 a₀ | 研究方法（计算细节） |
+| 靶模型 | Argon static exchange，Psi4 Hartree-Fock cc-pVDZ 基 | 研究方法（计算细节） |
+| dressing 场 | λ = 800 nm，峰值强度 10¹¹ W/cm² | 研究方法（计算细节） |
+| XUV 谐波对 | 峰值强度 10¹⁰ W/cm²，~20 fs FWHM（仅 Ω13+Ω15 一对，免 cross-talk） | 研究方法（实验配置/计算细节） |
+| 失效区判据 | 光电子动能 <10 eV 标准 τ_cc 不可靠 | 研究问题/主要发现 1 |
+| 角分布因子 | (ε̂_IR·k̂)ⁿ（每吸收一个 ω 光子贡献 cos²ϑ） | 主要发现 3 |
+
+**适用边界**：针对弱关联体系（强关联多体效应未含）；更高阶 n>3 与强场极限（≳0.5 TW/cm²）需时域方法或 SFA；shape 共振附近行为（CO₂）细节待研究；极性分子（如 LiH）离子-离子过渡贡献需更完整处理。
+**代表作**：Benda et al., Angular momentum dependence in multiphoton ionization and RABITT time delays（arXiv:2407.14160）
+*方法卡回补 2026-10-03*

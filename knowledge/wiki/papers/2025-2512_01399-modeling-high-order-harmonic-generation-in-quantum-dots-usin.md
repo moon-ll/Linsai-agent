@@ -1,24 +1,18 @@
 ---
-
-
 title: "量子点中高次谐波产生的实空间紧束缚模拟"
 type: "papers"
 created: "2026-08-28T12:19:26Z"
-updated: "2026-09-26T04:59:13Z"
+updated: "2026-10-04T04:54:20Z"
 tags: ["高次谐波", "量子点", "紧束缚模型", "实空间方法", "强场物理", "纳米尺度HHG"]
-related: ["2512.01399", "Berry曲率", "Lewenstein模型", "MnPS3", "Wannier函数", "arpes", "general-berry-mnps3-rashba-20260816", "尺度效应", "强场超快", "强场超快光学", "紧束缚TDDFT", "纳米结构高次谐波", "高次谐波产生"]
+related: ["2512.01399", "2607.16454", "Berry曲率", "Lewenstein模型", "MnPS3", "MnPS₃|WS₂ 反演破缺范德华异质结中的能谷极化、Rashba 相互作用与弱变磁性：论文精读", "Wannier函数", "arpes", "general-berry-mnps3-rashba-20260816", "尺度效应", "强场超快", "强场超快光学", "紧束缚TDDFT", "纳米结构高次谐波", "高次谐波产生"]
 source_raw: "2025-2512.01399-modeling-high-order-harmonic-generation-in-quantum-dots-usin.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:09Z"
 merged_from: ["wiki/papers/2512.01399.md"]
-
-
 ---
 
 # 量子点中高次谐波产生的实空间紧束缚模拟
@@ -108,23 +102,6 @@ Memory已满，跳过记录。下面我直接输出结构化笔记。
 - HTML 版本：https://arxiv.org/html/2607.16454v1
 - 第三方评审（含 α_R、3.5 meV、−0.18 V/Å 等关键定量数据的二次提取）：https://pith.science/paper/2607.16454
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.01399]]
-- [[Berry曲率]]
-- [[Lewenstein模型]]
-- [[MnPS3]]
-- [[Wannier函数]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[尺度效应]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[紧束缚TDDFT]]
-- [[纳米结构高次谐波]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -142,3 +119,23 @@ Memory已满，跳过记录。下面我直接输出结构化笔记。
 **适用边界**：页面提取限方法节（HHG 谱结果在正文）；标题'量子点'与正文异质结 MD 的对应需查原文；三套有效哈密顿量各限其高对称点邻域。
 **代表作**：本文（arXiv:2512.01399）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.01399]]
+- [[2607.16454]]
+- [[Berry曲率]]
+- [[Lewenstein模型]]
+- [[MnPS3]]
+- [[MnPS₃|WS₂ 反演破缺范德华异质结中的能谷极化、Rashba 相互作用与弱变磁性：论文精读]]
+- [[Wannier函数]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[尺度效应]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[紧束缚TDDFT]]
+- [[纳米结构高次谐波]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

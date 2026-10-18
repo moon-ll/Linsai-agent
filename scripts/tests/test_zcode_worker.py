@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""test_zcode_worker.py — ZCode worker 单元测试（v7.2.30）。
+
+零 LLM：所有 LLM 调用用 stub，验证 worklist 加载、幂等性、prompt 构造、计数。
+"""
+import json
+import sys
+from pathlib import Path
+from test_runner import TestSuite, create_isolated_env
+
+REAL_ROOT = Path(__file__).parent.parent.parent
+
+
+def _stub_llm_factory(responses: dict):
+    """构造一个可按 prompt 关键词返回不同 body 的 stub LLM。"""
+    class _StubLLM:
+        def __init__(self, *a, **kw):
+            self.calls = 0
+
+        def __call__(self, prompt, **kw):
+            self.calls += 1
+            if "五要素" in prompt or "kb_distill" in prompt:
+                return responses.get("distill", _default_body("distill"))
+            if "概念页" in prompt or "林赛理解" in prompt:
+                return responses.get("concepts", _default_body("concepts"))
+            if "方法卡" in prompt or "参数表" in prompt:
+                return responses.get("methods", _default_body("methods"))
+            return _default_body("default")
+
+    return _StubLLM
+
+
+def _default_body(kind: str) -> str:
+    if kind == "distill":
+        return f"""# 测试蒸馏笔记
+
+## 研究问题
+测试研究问题描述，{{"五要素结构完整"}}
+长度补充确保 ≥ 200 字。{('x' * 200)}
+
+## 背景
+测试背景。
+
+## 方法
+测试方法。
+
+## 发现
+测试发现。
+
+## 开放方向
+测试开放方向。
+"""
+    if kind == "concepts":
+        return f"""# 测试概念
+
+## 定义定位
+测试定义。{('y' * 200)}
+
+## 物理内涵
+测试物理内涵。{('y' * 200)}
+
+## 关联
+测试关联 [[物理信息神经网络]]。
+
+## 林赛理解
+测试林赛理解。{('y' * 200)}
+"""
+    if kind == "methods":
+        return f"""# 测试方法
+
+## 原理
+测试原理。{('z' * 200)}
+
+## 参数表
+| 参数 | 典型值 | 单位 | 边界 | 出处 |
+|------|--------|------|------|------|
+| 1 | 1.0 | nm | 边界 | [1] |
+| 2 | 2.0 | fs | 边界 | [2] |
+| 3 | 3.0 | eV | 边界 | [3] |
+| 4 | 4.0 | K | 边界 | [4] |
+| 5 | 5.0 | MW | 边界 | [5] |
+
+## 适用边界
+测试边界。
+
+## 代表作
+[1] test 2024
+"""
+    return f"# default body {'x' * 250}"
+
+
+class ZCodeWorkerTests(TestSuite):
+    def __init__(self):
+        super().__init__("ZCode worker 单元测试（v7.2.30）")
+        self.tmp_root = None
+        self._saved_modules = {}
+
+    # ------------------------------------------------------------------
+    # 隔离环境 + 模块 stub
+    # ------------------------------------------------------------------
+
+    def setup(self):
+        self.tmp_root = create_isolated_env()
+        # 在隔离目录建 worklist
+        (self.tmp_root / "memory").mkdir(parents=True, exist_ok=True)
+        (self.tmp_root / "knowledge" / "wiki" / "papers").mkdir(parents=True, exist_ok=True)
+        (self.tmp_root / "knowledge" / "wiki" / "concepts").mkdir(parents=True, exist_ok=True)
+        (self.tmp_root / "knowledge" / "wiki" / "methods").mkdir(parents=True, exist_ok=True)
+        (self.tmp_root / "knowledge" / "raw" / "papers").mkdir(parents=True, exist_ok=True)
+        (self.tmp_root / ".hermes" / "skills" / "literature-reading").mkdir(parents=True, exist_ok=True)
+        # 创建空的 SKILL.md
+        (self.tmp_root / ".hermes" / "skills" / "literature-reading" / "SKILL.md").write_text(
+            "# literature-reading\n## 五要素\n测试 skill 内容\n", encoding="utf-8"
+        )
+
+        # worklist 内容
+        (self.tmp_root / "memory" / "distill-worklist.json").write_text(
+            json.dumps({
+                "emitted_at": "2026-10-16T15:36:10Z",
+                "count": 3,
+                "task_note": "test distill",
+                "targets": [
+                    {"raw_name": "2024-test-001.md", "raw_rel": "raw/papers/2024-test-001.md",
+                     "digest_hint": "abstract", "arxiv_id": "2401.00001", "mtime": "2026-10-12T00:16:39Z"},
+                    {"raw_name": "2024-test-002.md", "raw_rel": "raw/papers/2024-test-002.md",
+                     "digest_hint": "fulltext", "arxiv_id": "2401.00002", "mtime": "2026-10-12T00:16:39Z"},
+                    {"raw_name": "2024-test-003.md", "raw_rel": "raw/papers/2024-test-003.md",
+                     "digest_hint": "abstract", "arxiv_id": "2401.00003", "mtime": "2026-10-12T00:16:39Z"},
+                ],
+            }, ensure_ascii=False), encoding="utf-8"
+        )
+        (self.tmp_root / "memory" / "concepts-backfill-worklist.json").write_text(
+            json.dumps({
+                "emitted_at": "2026-10-06T15:53:55Z",
+                "count": 2,
+                "task_note": "test concepts",
+                "targets": [
+                    {"name": "PINN", "freq": 16, "priority_hint": "mid",
+                     "sample_sources": ["2511.12512"]},
+                    {"name": "贝里联络", "freq": 32, "priority_hint": "high",
+                     "sample_sources": ["2401.00005"]},
+                ],
+            }, ensure_ascii=False), encoding="utf-8"
+        )
+        (self.tmp_root / "memory" / "methods-backfill-worklist.json").write_text(
+            json.dumps({
+                "emitted_at": "2026-10-18T14:10:44Z",
+                "count": 1,
+                "task_note": "test methods",
+                "targets": [
+                    {"method_name": "TDDFT", "page": "2024-test-100", "grade": "A",
+                     "fulltext": False, "fulltext_path": "", "has_method_section": True,
+                     "raw_stem": "2024-100", "priority_hint": "inline", "source": "all",
+                     "prior_status": "no_method"},
+                ],
+            }, ensure_ascii=False), encoding="utf-8"
+        )
+
+        # 保存并 patch 模块路径
+        self._saved_modules = {k: v for k, v in sys.modules.items()
+                               if k in ("zcode_worker", "kb_wiki", "kb_distill", "llm_gateway")}
+        for k in self._saved_modules:
+            del sys.modules[k]
+
+        # 替换 ROOT 路径：zcode_worker.py 用 ROOT = __file__.parent.parent
+        # 不能直接 patch——改用 monkey-patch zcode_worker.ROOT + zcode_worker.WORKLIST_DIR
+        sys.path.insert(0, str(REAL_ROOT / "scripts"))
+        import zcode_worker
+        self._zcode_worker = zcode_worker
+        self._zcode_worker.ROOT = self.tmp_root
+        self._zcode_worker.WORKLIST_DIR = self.tmp_root / "memory"
+        self._zcode_worker.KNOWLEDGE_DIR = self.tmp_root / "knowledge"
+        self._zcode_worker.SKILL_DIR = self.tmp_root / ".hermes" / "skills"
+
+    def teardown(self):
+        # 还原模块
+        for k in ("zcode_worker", "kb_wiki", "kb_distill", "llm_gateway"):
+            sys.modules.pop(k, None)
+        for k, v in self._saved_modules.items():
+            sys.modules[k] = v
+        import shutil
+        if self.tmp_root and self.tmp_root.exists():
+            shutil.rmtree(self.tmp_root, ignore_errors=True)
+
+    # ------------------------------------------------------------------
+    # 用例
+    # ------------------------------------------------------------------
+
+    def run_tests(self):
+        self._test_status_loads_all_three_worklists()
+        self._test_prompt_for_distill_contains_five_elements()
+        self._test_prompt_for_concepts_contains_linsi_section()
+        self._test_prompt_for_methods_contains_param_table()
+        self._test_idempotent_already_done_targets()
+        self._test_consume_distill_dry_stub()
+        self._test_consume_concepts_creates_wiki_file()
+        self._test_consume_methods_creates_wiki_file()
+        self._test_failed_target_kept_in_worklist()
+        self._test_consume_all_invokes_each_type()
+
+    def _test_status_loads_all_three_worklists(self):
+        """status 命令应能加载 3 个 worklist 并打印。"""
+        zw = self._zcode_worker
+        result = zw.show_status()
+        self.assert_eq(len(result), 3, "3 个 worklist 都被加载")
+        self.assert_eq(result["distill"]["count"], 3, "distill 3 条")
+        self.assert_eq(result["concepts"]["count"], 2, "concepts 2 条")
+        self.assert_eq(result["methods"]["count"], 1, "methods 1 条")
+
+    def _test_prompt_for_distill_contains_five_elements(self):
+        """distill prompt 必须含五要素关键词。"""
+        zw = self._zcode_worker
+        target = {"raw_name": "test.md", "raw_rel": "raw/papers/test.md",
+                  "digest_hint": "abstract", "arxiv_id": "2401.00001"}
+        p = zw._build_prompt(target, "distill")
+        self.assert_true("五要素" in p, "distill prompt 含五要素")
+        self.assert_true("研究问题" in p, "distill prompt 含研究问题")
+        self.assert_true("2401.00001" in p, "distill prompt 含 arxiv_id")
+        self.assert_true("write_distilled_page" in p, "distill prompt 含落盘函数名")
+
+    def _test_prompt_for_concepts_contains_linsi_section(self):
+        """concepts prompt 必须含林赛理解节。"""
+        zw = self._zcode_worker
+        target = {"name": "PINN", "freq": 16, "priority_hint": "mid", "sample_sources": ["2511.12512"]}
+        p = zw._build_prompt(target, "concepts")
+        self.assert_true("林赛理解" in p, "concepts prompt 含林赛理解")
+        self.assert_true("PINN" in p, "concepts prompt 含概念名")
+        self.assert_true("save_wiki_page" in p, "concepts prompt 含落盘函数名")
+
+    def _test_prompt_for_methods_contains_param_table(self):
+        """methods prompt 必须含参数表要求。"""
+        zw = self._zcode_worker
+        target = {"method_name": "TDDFT"}
+        p = zw._build_prompt(target, "methods")
+        self.assert_true("参数表" in p, "methods prompt 含参数表")
+        self.assert_true("TDDFT" in p, "methods prompt 含方法名")
+        self.assert_true("save_wiki_page" in p, "methods prompt 含落盘函数名")
+
+    def _test_idempotent_already_done_targets(self):
+        """已落盘的 target 应被识别（避免重复消费）。"""
+        zw = self._zcode_worker
+        # 手工创建一个"已落盘"的 distill 产物
+        wiki_dir = self.tmp_root / "knowledge" / "wiki" / "papers"
+        (wiki_dir / "2024-test-001.md").write_text("# already done\n", encoding="utf-8")
+        target = {"raw_name": "2024-test-001.md", "raw_rel": "raw/papers/2024-test-001.md"}
+        self.assert_true(zw._check_already_done(target, "distill"), "已落盘视为完成")
+        # concepts
+        cdir = self.tmp_root / "knowledge" / "wiki" / "concepts"
+        (cdir / "PINN.md").write_text("# PINN\n", encoding="utf-8")
+        self.assert_true(zw._check_already_done({"name": "PINN"}, "concepts"), "已落盘 PINN 概念页")
+        # methods
+        mdir = self.tmp_root / "knowledge" / "wiki" / "methods"
+        (mdir / "tddft.md").write_text("# TDDFT\n", encoding="utf-8")
+        self.assert_true(zw._check_already_done({"method_name": "TDDFT"}, "methods"), "已落盘 TDDFT 方法页")
+
+    def _test_consume_distill_dry_stub(self):
+        """消费 distill 1 条（stub LLM + stub 落盘），验证 worklist 减 1。"""
+        zw = self._zcode_worker
+        # 注入 stub：llm_gateway.call_llm + kb_distill.write_distilled_page
+        sys.modules["llm_gateway"] = type(sys)("llm_gateway")
+        sys.modules["llm_gateway"].call_llm = lambda *a, **kw: _default_body("distill")
+        # kb_distill 必须真实存在（import from），这里 stub 一个简化版
+        sys.modules["kb_distill"] = type(sys)("kb_distill")
+        sys.modules["kb_distill"].write_distilled_page = lambda raw, body, level: {
+            "raw_name": raw, "body_len": len(body), "digest_level": level
+        }
+        # 让 write_distilled_page 落盘一个空文件模拟
+        import os
+        original_stub = sys.modules["kb_distill"].write_distilled_page
+        def stub_write(raw, body, level):
+            wiki_p = self.tmp_root / "knowledge" / "wiki" / "papers" / raw
+            wiki_p.parent.mkdir(parents=True, exist_ok=True)
+            wiki_p.write_text(body, encoding="utf-8")
+            return {"raw_name": raw, "body_len": len(body), "digest_level": level}
+        sys.modules["kb_distill"].write_distilled_page = stub_write
+
+        summary = zw.consume_worklist("distill", batch=1)
+        self.assert_eq(summary["consumed"], 1, "consume 1 成功")
+        self.assert_eq(summary["remaining"], 2, "剩余 2 条")
+        # worklist 文件实际变更
+        wl = json.loads((self.tmp_root / "memory" / "distill-worklist.json").read_text())
+        self.assert_eq(len(wl["targets"]), 2, "worklist 写回 2 条")
+        # 已落盘文件存在
+        self.assert_true((self.tmp_root / "knowledge" / "wiki" / "papers" / "2024-test-001.md").exists(),
+                         "落盘文件存在")
+
+    def _test_consume_concepts_creates_wiki_file(self):
+        """消费 concepts 1 条，验证 wiki/concepts/<slug>.md 创建。"""
+        zw = self._zcode_worker
+        sys.modules["llm_gateway"] = type(sys)("llm_gateway")
+        sys.modules["llm_gateway"].call_llm = lambda *a, **kw: _default_body("concepts")
+        sys.modules["kb_wiki"] = type(sys)("kb_wiki")
+        sys.modules["kb_wiki"].save_wiki_page = lambda rel, content: rel
+
+        summary = zw.consume_worklist("concepts", batch=1)
+        self.assert_eq(summary["consumed"], 1, "concepts consume 1 成功")
+        wiki_p = self.tmp_root / "knowledge" / "wiki" / "concepts" / "PINN.md"
+        self.assert_true(wiki_p.exists(), f"PINN.md 落盘: {wiki_p}")
+
+    def _test_consume_methods_creates_wiki_file(self):
+        """消费 methods 1 条，验证 wiki/methods/<slug>.md 创建。"""
+        zw = self._zcode_worker
+        sys.modules["llm_gateway"] = type(sys)("llm_gateway")
+        sys.modules["llm_gateway"].call_llm = lambda *a, **kw: _default_body("methods")
+        sys.modules["kb_wiki"] = type(sys)("kb_wiki")
+        sys.modules["kb_wiki"].save_wiki_page = lambda rel, content: rel
+
+        summary = zw.consume_worklist("methods", batch=1)
+        self.assert_eq(summary["consumed"], 1, "methods consume 1 成功")
+        wiki_p = self.tmp_root / "knowledge" / "wiki" / "methods" / "tddft.md"
+        self.assert_true(wiki_p.exists(), f"tddft.md 落盘: {wiki_p}")
+
+    def _test_failed_target_kept_in_worklist(self):
+        """失败的 target 保留在 worklist（重试可能成功）。"""
+        zw = self._zcode_worker
+        # LLM 返回过短
+        sys.modules["llm_gateway"] = type(sys)("llm_gateway")
+        sys.modules["llm_gateway"].call_llm = lambda *a, **kw: "x" * 100  # < 200
+        sys.modules["kb_distill"] = type(sys)("kb_distill")
+        sys.modules["kb_distill"].write_distilled_page = lambda *a, **kw: None
+
+        summary = zw.consume_worklist("distill", batch=1)
+        self.assert_eq(summary["consumed"], 0, "失败时不计数")
+        self.assert_eq(summary["failed"], 1, "失败数=1")
+        wl = json.loads((self.tmp_root / "memory" / "distill-worklist.json").read_text())
+        # distill 之前可能已消费 1 条，剩余 2 条
+        # 这条不成功的话，所有 2 条都还在
+        self.assert_true(len(wl["targets"]) >= 2, "失败 target 保留")
+
+    def _test_consume_all_invokes_each_type(self):
+        """consume all 应分别跑 3 种类型。"""
+        zw = self._zcode_worker
+        sys.modules["llm_gateway"] = type(sys)("llm_gateway")
+        sys.modules["llm_gateway"].call_llm = lambda *a, **kw: _default_body("default")
+        sys.modules["kb_wiki"] = type(sys)("kb_wiki")
+        sys.modules["kb_wiki"].save_wiki_page = lambda rel, content: rel
+        sys.modules["kb_distill"] = type(sys)("kb_distill")
+        sys.modules["kb_distill"].write_distilled_page = lambda *a, **kw: {"x": 1}
+
+        result = zw.consume_worklist("all", batch=1)
+        self.assert_eq(result["success"], True, "consume all 返回 success")
+        self.assert_eq(len(result["per_type"]), 3, "3 种类型都被处理")
+
+
+if __name__ == "__main__":
+    suite = ZCodeWorkerTests()
+    suite.setup()
+    suite.run_tests()
+    suite.teardown()
+    import test_runner
+    test_runner.print_report([suite])
+    sys.exit(0 if suite.summary()["failed"] == 0 else 1)

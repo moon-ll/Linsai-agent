@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_23156-emergence-of-nonclassical-radiation-in-strongly-laser-driven"
 type: "papers"
 created: "2026-09-27T03:03:11Z"
-updated: "2026-09-27T04:58:31Z"
+updated: "2026-10-17T10:54:01Z"
 tags: []
-related: ["Corkum", "Krausz", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "Krausz", "general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.23156-emergence-of-nonclassical-radiation-in-strongly-laser-driven.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 非经典辐射在强激光驱动量子系统中的涌现：HHG 量子光学机制
@@ -126,17 +122,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[Krausz]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -154,3 +139,16 @@ digest_level: "fulltext"
 **适用边界**：近相干态局域化力近似；因子化误差 O(β_j)；页面提取限方法卡 1（非经典辐射谱结果在后续）。
 **代表作**：本文（arXiv:2512.23156）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[Krausz]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

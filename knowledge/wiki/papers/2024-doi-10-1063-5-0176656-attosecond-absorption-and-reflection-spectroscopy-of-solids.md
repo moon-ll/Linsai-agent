@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-doi-10-1063-5-0176656-attosecond-absorption-and-reflection-spectroscopy-of-solids"
 type: "papers"
 created: "2026-09-26T20:48:54Z"
-updated: "2026-09-27T04:58:13Z"
+updated: "2026-10-03T10:55:30Z"
 tags: []
-related: ["固体高次谐波", "强场超快", "瞬态吸收光谱"]
+related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "瞬态吸收光谱"]
 source_raw: "2024-doi-10-1063-5-0176656-attosecond-absorption-and-reflection-spectroscopy-of-solids.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1063/5.0176656"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -74,13 +70,6 @@ digest_level: "abstract"
   - 原始材料：2024-doi-10-1063-5-0176656-attosecond-absorption-and-reflection-spectroscopy-of-solids.md
   - 蒸馏时间：2026-09-26T20:48:35Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +80,12 @@ digest_level: "abstract"
 **适用边界**：综述性题录（83 行），无统一实验参数表；各体系参数见其原始文献。
 **代表作**：本文（J. Chem. Phys.，DOI 10.1063/5.0176656，2024）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
+<!-- /linsai-wikilinks -->

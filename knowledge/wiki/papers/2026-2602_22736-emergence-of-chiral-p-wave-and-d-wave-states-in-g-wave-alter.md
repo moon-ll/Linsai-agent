@@ -1,24 +1,18 @@
 ---
-
-
 title: "g-wave 交变磁体中手性 p 波与 d 波超导态的涌现"
 type: "papers"
 created: "2026-08-28T12:02:59Z"
-updated: "2026-09-26T04:59:38Z"
+updated: "2026-10-03T10:55:37Z"
 tags: ["交变磁体", "非常规超导", "手性配对", "g-wave对称", "强场超快", "理论预言"]
-related: ["2507.02673", "2602.22736", "arpes", "general-new-idea-20260822", "交变磁体", "交变磁体（altermagnet）", "光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）", "光致超导", "强场超快", "手性超导", "自旋分辨ARPES", "非平衡Floquet工程", "高次谐波产生"]
+related: ["2507.02673", "2602.22736", "NILES", "arpes", "general-new-idea-20260822", "交变磁体", "交变磁体（altermagnet）", "光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）", "光致超导", "强场超快", "手性超导", "自旋分辨ARPES", "非平衡Floquet工程", "高次谐波产生"]
 source_raw: "2026-2602.22736-emergence-of-chiral-p-wave-and-d-wave-states-in-g-wave-alter.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:20Z"
 merged_from: ["wiki/papers/2602.22736.md"]
-
-
 ---
 
 # g-wave 交变磁体中手性 p 波与 d 波超导态的涌现
@@ -125,23 +119,6 @@ merged_from: ["wiki/papers/2602.22736.md"]
 
 **与本课题（general-new-idea-20260822）的关联**：该文是"g 波交变磁性 + CrSb"方向的理论超导延伸，与你此前跟踪的 CrSb 交变磁序 HHG 读出工作（如 arXiv:2507.02673）共享同一材料平台；若在 CrSb/MnTe 中实现超导-交变磁共存，HHG 序参量读出与手性配对对称性的交叉探测是潜在的全新切入点。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2507.02673]]
-- [[2602.22736]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[交变磁体（altermagnet）]]
-- [[光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）]]
-- [[光致超导]]
-- [[强场超快]]
-- [[手性超导]]
-- [[自旋分辨ARPES]]
-- [[非平衡Floquet工程]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -159,3 +136,22 @@ merged_from: ["wiki/papers/2602.22736.md"]
 **适用边界**：页面提取限方法框架（相图与 WPCF 结果在正文）；零温 BdG（有限温效应缺失）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2602.22736）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2507.02673]]
+- [[2602.22736]]
+- [[NILES]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[交变磁体（altermagnet）]]
+- [[光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）]]
+- [[光致超导]]
+- [[强场超快]]
+- [[手性超导]]
+- [[自旋分辨ARPES]]
+- [[非平衡Floquet工程]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_21199-table-top-all-attosecond-transient-absorption-spectroscopy"
 type: "papers"
 created: "2026-09-26T12:33:12Z"
-updated: "2026-09-27T04:58:31Z"
+updated: "2026-10-03T10:55:35Z"
 tags: []
-related: ["强场超快", "相位匹配"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "相位匹配"]
 source_raw: "2025-2512.21199-table-top-all-attosecond-transient-absorption-spectroscopy.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 全光闭环 I/O：行波布里渊微波-光转换器实现超导比特的全光控制与频率复用读出
@@ -70,12 +66,6 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - arXiv:2512.21199v1 [quant-ph], 2025-12-24（标注：PDF 页眉题目为 "Table-top all-attosecond transient absorption spectroscopy"，与全文实际内容"超导比特全光 I/O"不符，元数据疑为导入时错位；实际作者以全文为准：Pan, Ma, Wang 等（清华/中科大/上科大））
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +83,11 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（ATA 谱结果在正文）；转换带宽/效率数值未在此节；布里渊泵浦 100 mW 的声子损耗未量化。
 **代表作**：本文（arXiv:2512.21199）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

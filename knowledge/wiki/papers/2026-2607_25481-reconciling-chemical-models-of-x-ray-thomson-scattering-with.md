@@ -2,9 +2,9 @@
 title: "化学模型X射线汤姆逊散射与Bethe f求和规则的协调"
 type: "papers"
 created: "2026-09-29T04:56:17Z"
-updated: "2026-09-29T04:58:09Z"
+updated: "2026-10-17T10:54:10Z"
 tags: ["X射线汤姆逊散射", "Bethe-f求和规则", "化学模型", "稠密等离子体", "强场诊断", "求和规则"]
-related: ["Warm Dense Matter", "强场超快", "强场超快光谱学", "求和规则在天体物理与实验室等离子体中的应用", "稠密物质光学性质"]
+related: ["Warm Dense Matter", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光谱学", "求和规则在天体物理与实验室等离子体中的应用", "稠密物质光学性质"]
 source_raw: "2026-2607.25481-reconciling-chemical-models-of-x-ray-thomson-scattering-with.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -52,10 +52,30 @@ review_status: "pending"
 - 原始材料：2026-2607.25481-reconciling-chemical-models-of-x-ray-thomson-scattering-with.md
 - 蒸馏时间：2026-09-29T04:56:17Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Bethe f 求和规则约束的 XRTS 化学模型自洽性检验
+
+**原理**：检验化学模型（束缚电子+自由电子拼接）解释 X 射线汤姆逊散射（XRTS）谱时的总谱权重自洽性。核心机制：f 求和规则给出只依赖总电子密度的基态量基准权重 W⁰（∫ω·Im[−ε⁻¹(k,ω)]dω = (π/2)ωₚ²），与温度、离子结构、束缚/自由电子划分无关；模型谱积分权重偏离 W⁰ 即暴露束缚/自由电子分配不自洽（内壳层贡献缺失、S_ii 形式不当或离子-离子关联过度简化）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 求和规则基准 | W⁰ = π nₑ e²/(2m)，∫ω·Im[−ε⁻¹(k,ω)]dω = (π/2)ωₚ² | 林赛的理解 |
+| 检验对象 | 化学模型 XRTS 谱的总谱权重（全局归一，非逐分量归一） | 核心要点 |
+| 基态性质 | W⁰ 只依赖 nₑ，与温度/电离态/激发态无关（瞬态条件下随瞬时 nₑ(t) 动态变化） | 核心要点 |
+
+**适用边界**：摘要级：具体哪些化学模型（CHK/SCRIM/ATOMIC 等）偏离最大、偏离的物理起源、部分电离区的温度依赖均未给出。跨频段一致性检验逻辑（XRTS keV 与光学/XUV eV 被同一 nₑ 绑定）为页面引申，需回原文核实原文本意。
+**代表作**：Böhme, Hamann, Kruse et al., Reconciling chemical models of x-ray Thomson scattering with sum rules, arXiv:2607.25481 (2026)
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Warm Dense Matter]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[强场超快光谱学]]
 - [[求和规则在天体物理与实验室等离子体中的应用]]

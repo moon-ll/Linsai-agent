@@ -1,21 +1,17 @@
 ---
-
-
 title: "2021-s41467-021-21345-7-unravelling-the-intertwined-atomic-and-bulk-nature-of-locali"
 type: "papers"
 created: "2026-09-27T00:27:38Z"
-updated: "2026-09-27T04:57:59Z"
+updated: "2026-10-03T10:55:25Z"
 tags: []
-related: ["固体高次谐波", "强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2021-s41467-021-21345-7-unravelling-the-intertwined-atomic-and-bulk-nature-of-locali.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-021-21345"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -65,6 +61,23 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒瞬态反射光谱揭示 MgF₂ 局域激子的原子-体相双重本质——阿秒尺度=带内运动（类原子）/飞秒尺度=光学 Stark 效应（体相）的时间尺度分工判据（Lucchini 团队，Nature Communications 2021）
+
+**原理**：局域激子不是'原子化的电子'也不是'纯粹的布洛赫态'，而是两种本质纠缠在一起、落在不同时间尺度与不同可观测通道上：阿秒瞬态反射光谱看 MgF₂ 核心激子发现——阿秒尺度动力学来自带内运动（电子实空间局域、只在动量空间内演化、表现为类原子行为），飞秒尺度动力学来自光学 Stark 效应（典型体相/能带响应）；方法论启示：时间分辨率本身成为分解纠缠自由度的手段——'不要争论本质是什么，而问哪个观测量、哪个时间窗口对应哪种动力学成分'；对固体 HHG 的带内/带间分解问题同构、可借其分析框架讨论谐波产额中两类通道的相对贡献。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 时间尺度分工 | 阿秒成分 = 激子带内运动（类原子）；飞秒成分 = 光学 Stark 效应（体相能带） | 核心要点 |
+
+**适用边界**：摘要级信息未给具体泵浦-探测构型、反射率变化量级与定量时间常数（需读原文）；MgF₂ 为宽禁带绝缘体——'双重本质'判据对窄禁带半导体或 moiré 体系是否普适未知；阿秒反射信号与固体 HHG 产额间能否建立定量对应（同为强场-电子态耦合探针）未验证；has_pdf: false 深度精读前置信度 0.7。
+**代表作**：Lucchini 团队, 阿秒瞬态反射光谱揭示局域激子的原子-体相双重本质（MgF₂，Nature Communications, s41467-021-21345-7, 2021）
+*方法卡回补 2026-10-04*

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_25177-sampling-distributions-as-regularization-in-learned-inverse"
 type: "papers"
 created: "2026-09-26T14:18:11Z"
-updated: "2026-09-27T04:58:20Z"
+updated: "2026-10-17T10:53:55Z"
 tags: []
-related: ["强场超快", "量子几何反演"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2025-2505.25177-sampling-distributions-as-regularization-in-learned-inverse.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -64,9 +60,27 @@ digest_level: "abstract"
   - 原始材料：2025-2505.25177-sampling-distributions-as-regularization-in-learned-inverse.md
   - 蒸馏时间：2026-09-26T14:17:43Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：采样分布作为学习逆问题的隐式贝叶斯正则化——训练数据分布锚定解空间的理论联系（learned inverse problems）
+
+**原理**：建立训练数据分布 ↔ 贝叶斯正则化的数学联系：神经网络训练数据的采样分布本身就是隐式的贝叶斯正则化——学习式逆问题求解器的输出被训练集分布'锚定'，等价于在目标函数加入由数据分布诱导的先验正则项；把深度学习逆问题的'黑箱有效性'拉回贝叶斯推断框架：网络学到的不是任意映射，而是给定训练分布先验下的后验型解；方法论意义：训练集设计（采样方式/覆盖范围）从'工程细节'升格为'先验建模'问题——需与物理先验对齐，训练样本偏向某类结构则反演结果系统性偏向那里（可分析、可利用的机制而非 bug）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心观点 | 采样分布 = 隐式贝叶斯正则化；网络输出为训练分布诱导先验下的后验型解 | 核心要点 |
+
+**适用边界**：摘要级信息有限（本页自注'隐式正则化的数学形式需读全文确认'），何种损失/何种网络结构下严格等价于何种正则项未给；等价性对非线性网络/有限样本/含噪数据是否成立未知（实验噪声显著的强场测量中的关键问题）；'采样分布设计'落到具体超快反演管线（数据增广/加权采样/主动学习选点）的移植方案未做。
+**代表作**：Sampling Distributions as Regularization in Learned Inverse Problems（arXiv:2505.25177，2025，蒸馏自全文）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

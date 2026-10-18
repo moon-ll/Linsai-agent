@@ -2,9 +2,9 @@
 title: "2025-2507_03791-floquet-engineering-unveiled-by-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T12:38:41Z"
-updated: "2026-09-28T04:58:54Z"
+updated: "2026-10-11T04:53:56Z"
 tags: []
-related: ["arpes", "floquet-engineering", "拓扑绝缘体", "莫尔超晶格"]
+related: ["2507.03791", "arpes", "floquet-engineering", "key-transient-quantum-phase-optical-20260726", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2507.03791-floquet-engineering-unveiled-by-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-11T01:01:11Z"
+merged_from: ["wiki/papers/2507.03791.md"]
 ---
 
 • # Floquet-engineering unveiled by high-harmonic generation（Zhao et al., arXiv:2507.03791, 2026）
@@ -93,11 +95,66 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2507.03791）；装置：ELI Beamlines
 *方法卡回补 2026-09-28*
 
+
+## 合并自「2507.03791」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### key-transient-quantum-phase-optical-20260726
+
+**标题**：Floquet-engineering unveiled by high-harmonic generation
+**作者**：Cong Zhao, Lucie Jurkovičová, Xiaozhou Zou, Benjamin T. Q. Miller, Suzan Canbas, Zakaria Dahbi, Martin Albrecht, Ondřej Finke, Jaroslav Nejdl, Margarita Khokhlova, Ondřej Hort, Fabrice Catoire, Amelle Zaïr（13 人；Imperial College London + ELI Beamlines 等多机构；通讯 Amelle Zaïr）
+**arXiv 类别**：quant-ph; physics.optics；v1 2025-07-04，v2 2026-06-09
+
+### 研究问题（Research Question）
+论文围绕一个核心问题：在强场高次谐波产生（HHG）光谱学中，能否直接观测到光致 Floquet-Bloch 态（FBSs）的存在，即 Floquet 工程是否可被 HHG 谱"显露"。具体而言，是在宽带隙 MgO 中通过少周期近红外驱动，在布里渊区（BZ）边缘识别 FBSs 与导带之间的非绝热耦合，并把 HHG 谱从 BZ 内部扩展到 BZ 边缘的"带隙形貌"层析。
+
+### 研究背景（Background）
+超快光控固体是非平衡凝聚态物理的前沿，光子缀饰的 Floquet-Bloch 态（FBSs）此前主要由时间-角度分辨光电子能谱（tr-ARPES）研究；HHG 作为全光、亚周期、对称性敏感的探针，理论上能反映光致能带杂化，但**直接的 FBS-in-HHG 实验观测长期悬而未决**。本研究正是要填补这一空白——把 HHG 光谱学从体内拓展到 BZ 边缘，让强场条件下 FBSs 的非绝热动力学成为可测信号。
+
+### 研究方法（Methods）
+实验方面以**宽带隙 MgO 晶体**为对象，采用**少周期近红外驱动**（波长 ~1300 nm、few-cycle）以保证场强足以把电子加速到 BZ 边缘并同时 dress 能带。测量 HHG 产额随**晶体取向**的依赖关系；在 BZ 边缘附近使若干高次谐波与染料能带结构共振，从而把 FBSs-导带耦合编码进 HHG 谱。理论端用**含时薛定谔方程（TDSE）的数值求解**复现实验信号，并把出现之新特征归因于 Floquet 类杂化和局域能带重整化。
+
+### 主要发现与核心结论（Main Results）
+1. 在 HHG 产额随晶体取向的依赖曲线中观测到**清晰可辨的 FBSs 痕迹**，属首次在 HHG 光谱学中直接确认 FBSs 的角色。
+2. 该特征定位于 BZ 边缘附近，归因于 FBSs 与导带之间的**非绝热耦合**——强激光场在此**瞬态破缺时间反演对称性**。
+3. TDSE 数值解在重现这一信号后确认其为 Floquet 起源；理论进一步显示耦合诱导**局域能带重整化**和**Floquet 类杂化**，并且这种**非绝热动力学在强场区间持续存在**（非弱微扰区可观测）。
+4. 结论把 HHG 光谱学（HHGS）定位为**超快光致能带杂化的强有力探针**，并把成像空间由 BZ 体内推进到 BZ 边缘。
+
+### 潜在研究方向（Future Directions）
+论文尚未给出若干量化阈值（驱动场强度、谐波阶数、共振条件）；FBSs 信号仅在 MgO 一种宽带隙体系中验证，是否可推广到2D TMD（如 MoS₂/WS₂）、拓扑材料、磁性体尚需进一步检验。把 BZ 边缘 HHG 层析与 tr-ARPES 在同一体系做互校，是值得推进的实验方向；此外强场下时间反演破缺的瞬态表征也缺乏直接的对照测量。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：少周期近红外 HHG 取向依赖谱直接显露 Floquet-Bloch 态（MgO，BZ 边缘层析）
+
+**原理**：首次在 HHG 光谱学中直接确认光致 Floquet-Bloch 态（FBSs）的角色。核心机制：宽带隙 MgO + 少周期近红外驱动（~1300 nm），测量 HHG 产额随晶体取向的依赖——在 BZ 边缘附近使高次谐波与能带结构共振，把 FBSs 与导带之间的非绝热耦合编码进 HHG 谱（强场瞬态破缺时间反演对称性）；TDSE 数值解确认信号为 Floquet 起源：耦合诱导局域能带重整化与 Floquet 类杂化，且非绝热动力学在强场区间持续存在（非弱微扰专属）——把 HHG 成像空间由 BZ 体内推进到 BZ 边缘。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动 | 少周期近红外（波长 ~1300 nm），场强足以加速电子到 BZ 边缘并 dress 能带 | 研究方法 |
+| 体系 | 宽带隙 MgO 晶体（HHG 产额随晶体取向依赖测量） | 研究方法 |
+| 理论验证 | 含时薛定谔方程（TDSE）数值求解复现实验信号，归因 Floquet 类杂化 + 局域能带重整化 | 主要发现 |
+
+**适用边界**：驱动场强度、谐波阶数、共振条件的量化阈值未给出；FBSs 信号仅在 MgO 单一宽带隙体系验证，推广到 2D TMD（MoS₂/WS₂）/拓扑/磁性材料待检验；BZ 边缘 HHG 层析与 tr-ARPES 同体系互校、强场瞬态时间反演破缺的直接对照测量为后续方向。
+**代表作**：C. Zhao, ..., F. Catoire, A. Zaïr (Imperial College + ELI Beamlines), Floquet-engineering unveiled by high-harmonic generation, arXiv:2507.03791 (v2 2026-06)
+*方法卡回补 2026-10-05*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2507.03791]]
 - [[arpes]]
 - [[floquet-engineering]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

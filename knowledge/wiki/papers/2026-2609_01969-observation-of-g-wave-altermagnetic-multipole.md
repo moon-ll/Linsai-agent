@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2609_01969-observation-of-g-wave-altermagnetic-multipole"
 type: "papers"
 created: "2026-09-26T12:50:25Z"
-updated: "2026-09-27T04:58:50Z"
+updated: "2026-10-10T10:54:45Z"
 tags: []
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
 source_raw: "2026-2609.01969-observation-of-g-wave-altermagnetic-multipole.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Observation of g-wave altermagnetic multipole：CrSb 中电十六极子序的直接实空间可视化
@@ -79,14 +75,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -107,3 +95,13 @@ digest_level: "fulltext"
 **适用边界**：VED 测量在 100 K、中子在 300 K，均为静态平衡测量（无温度演化与超快动力学）；Sb 位 VED 因 5p 强离域不可重构，多极分析限于 Cr d 轨道子空间；方法明确适用于 3d 过渡金属基交变磁，f 电子体系为展望。
 **代表作**：CrSb 室温 g 波交变磁多极序成像（本文）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

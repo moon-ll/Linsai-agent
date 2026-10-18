@@ -70,3 +70,19 @@ review_status: "pending"
 - [[量子可训练性]]
 - [[量子态度量]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固定代价算符下量子输运度量的 No-Go 定理——耦合基量子最优传输的普适约束（Minbo Gao, Zhengfeng Ji, Tianshi Yu，2026）
+
+**原理**：把经典最优传输（Wasserstein 距离，量化分布移动代价的标准工具）推广到量子态时撞上 no-go 墙：若传输代价由一组固定代价算符（不随态变化的预先固定算符集合，量子 OT 最自然的推广路径）定义，量子输运度量无法同时满足若干期望性质的组合——普适约束；耦合基量子最优传输（在基之间引入耦合搬运量子性）亦受普适限制——'把量子态投影到固定基再用经典 OT'类方案存在原理性缺陷（结构性不可能而非工程困难）；影响面：量子 ML（quantum Wasserstein 证明 Lipschitz 界/无贫瘠高原）、量子化学动力学比较、开放系统收敛速度估计等使用量子 OT 的场景。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 定理主张 | 固定代价算符框架下量子输运度量无法同时满足若干期望性质组合；耦合基量子 OT 受普适限制 | 核心要点 |
+
+**适用边界**：页面自注'abstract 为空仅有标题与一句话摘要，领域常识推断部分均已标注'（has_pdf: false），no-go 禁掉的确切性质组合（推断：度量性/凸性/经典极限一致性/张量积可加性/可计算性中若干项互斥）未确认——最高优先级核实项；适用范围（qubit/有限维 vs 连续变量无穷维——电子波包属后者）未明；绕行方向（态依赖代价/Wigner-Husimi 相空间先经典化再 OT/Bures-Fubini-Study 几何度量）是否落在 no-go 约束之外待验证。
+**代表作**：Minbo Gao, Zhengfeng Ji, Tianshi Yu, No-Go Theorems for Quantum Transport Metrics from Fixed Cost Operators（arXiv:2607.28358，2026）
+*方法卡回补 2026-10-04*

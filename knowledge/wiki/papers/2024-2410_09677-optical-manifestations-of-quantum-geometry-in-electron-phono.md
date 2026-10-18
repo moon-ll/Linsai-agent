@@ -117,3 +117,23 @@ digest_level: "fulltext"
 - [[电荷密度波]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：k-Q 混合参数空间 EPC 量子几何张量构造 + Feynman 图/协变导数微扰（Ph-LO/Ph-NLO susceptibility）+ 动力学 Rice-Mele 模型示范
+
+**原理**：在 k_α–Q_s 混合参数子空间定义 Hilbert-Schmidt 内积的复 Riemann 几何：EPC 切矢量 q^s_mn = ⟨∂_s m|n⟩ = g^s_mn/(Q̄_s ϵ_mn)（与光学跃迁偶极 r^α_mn 严格类比），EPC 量子几何张量 G^{s;α}_mn = q^s_mn r^α_nm（实部 EPC 量子度量/虚部 EPC Berry 曲率），EPC shift 矢量 R^{s;α}_mn = −∂_α arg(q^s_mn) + (r^α_mm − r^α_nn)——三者分别量化声子诱导速度、极化、反常电荷中心位移；最小替换 g_s(k)→g_s(k+eA(ω)/ℏ) 引入光场（协变导数），对声子传播子取共振虚部 −iπδ(|ω|−ω_s) 得 Ph-LO/二阶 Ph-NLO susceptibility（纯声子共振、电子带隙以下可激发）；电光 susceptibility 分解为 Γ^curl（EPC Berry 曲率贡献）+ Γ^metric（EPC 量子度量贡献）；动力学 Rice-Mele 模型（交错势+静态畸变+两光学声子模式）数值示范。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Rice-Mele 模型 | 两格点一维：交错势 δm + 静态畸变 γ（跳跃 u→u±γu）+ 面内模式 Q_∥（动态畸变 ±vQ_∥）与面外模式 Q_⊥（δm→δm+wQ_⊥） | 方法卡 3 |
+| sub-gap 共振峰 | 面外模式 25 meV（~6 THz）、面内模式 40 meV（~9.7 THz）——均在电子带隙 1.0 eV 以下 | 主要发现 4 |
+| 强度对比 | EPC shift 矢量强度与纯电子 shift 矢量相当；shift 机制 Ph-NLO 强度可能与纯电子响应相当 | 主要发现 4/5 |
+| 电光探测 | χ^{µµµ}(ω; ω, 10⁻³ω)（δω ≪ ω 电光极限） | 方法卡 2 |
+| 投影角关系 | ζ^{s;µ}_mn = arccos(Re[G]/√(Re[W]Re[M])) = arg(r^µ_mn) − arg(q^s_mn)；∂_αζ = R^{s;α} − R^{αµ}（绑定三种几何量与两个 shift 矢量） | 方法卡 1 |
+
+**适用边界**：绝热近似与一阶微扰内成立；纯理论工作（具体材料的第一性原理 EPC 量子几何计算未执行）；ballistic 机制搁置于补充材料（与 shift 机制的干涉竞争未展开）；声子线宽与温度对 25–40 meV sub-gap 共振可观测性的影响未系统讨论；EPC shift 矢量高阶效应仅在非中心对称体系出现（中心对称体系破缺激活待细化）；强场/非微扰 regime 完全开放。
+**代表作**：Optical Manifestations of Quantum Geometry in Electron-Phonon Coupling（arXiv:2410.09677）
+*方法卡回补 2026-10-03*

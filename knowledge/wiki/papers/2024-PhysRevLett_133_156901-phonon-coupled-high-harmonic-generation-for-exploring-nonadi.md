@@ -1,18 +1,16 @@
 ---
-
 title: "2024-PhysRevLett_133_156901-phonon-coupled-high-harmonic-generation-for-exploring-nonadi"
 type: "papers"
 created: "2026-09-26T12:03:19Z"
-updated: "2026-09-27T04:58:12Z"
+updated: "2026-10-10T10:54:27Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
+related: ["general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
 source_raw: "2024-PhysRevLett.133.156901-phonon-coupled-high-harmonic-generation-for-exploring-nonadi.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -64,9 +62,27 @@ digest_level: "abstract"
   - 原始材料：2024-PhysRevLett.133.156901-phonon-coupled-high-harmonic-generation-for-exploring-nonadi.md
   - 蒸馏时间：2026-09-26T12:02:47Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：声子耦合高次谐波产生——单层 MoS₂ 中相干声子对 HHG 的相位延迟调制揭示非绝热电子-声子相互作用（胡世奇, 孟胜组，中科大/中科院，PRL 2024）
+
+**原理**：把相干声子探测与 HHG 分析合并：单层 MoS₂ 中观测到相干声子与 HHG 的耦合——HHG 信号随声子振动出现相位延迟式调制，相位延迟归因于非绝热电子-声子相互作用（电子对晶格运动的响应来不及绝热跟随的那部分贡献）；方法意义：HHG 成为同时探测电子动力学与晶格振动的联合探针（常规假设静态晶格），HHG 相位可读出电声耦合的非绝热分量——强场超快光学多一类'自带时间分辨'的耦合探针；体系单层 MoS₂ 的强激子效应与电声耦合是该类材料 HHG 研究的典型背景。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心现象 | 单层 MoS₂：相干声子耦合的 HHG 信号，HHG 振荡伴随声子调制的相位延迟（归因非绝热电声耦合） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'框架性判断'），相位延迟定量幅度、谐波阶数范围、调制深度均未给出（需读全文）；相位延迟与已知电声耦合常数（MoS₂ A₁′/E′ 模频率）的自洽对应未核对；低阶（带间激子区）vs 高阶（多光子区）谐波对声子调制的敏感度差异未确认；非绝热的判定依据（与绝热近似模拟对比 or 相位滞后符号/频率论证）未明；层数/衬底/掺杂依赖与向其他 TMD 推广未验证；等离激元/载流子注入伪装成声子调制的对照排除未讨论。
+**代表作**：胡世奇, 孟胜 等, 声子耦合高次谐波产生探测非绝热电子-声子相互作用（单层 MoS₂，PRL 133, 156901, 2024）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]

@@ -73,3 +73,19 @@ digest_level: "abstract"
 - [[general-attosecond-streaking-20260822]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：RABBITT-HOP——少光子区 RABBITT + 光电子角分布（PAD）分波异相分析，提取高阶分波（g0/s/d0）对角分辨相移的贡献（氦原子）
+
+**原理**：把经典 RABBITT 推进到少光子吸收区域（RABBITT-HOP，High-Order Partial waves）：利用 PAD 各向异性参数中 g0、s、d0 三个分波的干涉做异相分析（heterodyne analysis），分离提取高阶分波对角分辨相移的贡献；动机关键：单光子电离探测不到的高阶电离通道，通过多光子干涉可以'显形'——RABBITT-HOP 不只是时间延迟测量工具，还是通道分辨的相位谱仪（借干涉把暗通道照亮）；氦原子为分波分析干净、理论可比性好的基准体系。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方案要素 | 少光子区 RABBITT + PAD 各向异性参数分解 + g0/s/d0 分波异相分析；对象氦原子 | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'判断基于摘要信息，精读原文后大概率要修正'），g0 干涉的具体提取流程、β 参数分解方法、实验还是理论为主均未给；少光子区 RABBITT 信噪比与边带干涉可见度、向多光子区的稳健性未评估；g0/s/d0 之外更高阶分波（f/i 波）能否同样提取或有系统性上限未知；向分子体系（分波混合与核运动纠缠）的推广未做；与单光子角分辨测量（i2PE/PECD 类）相比的通道选择性定量增益未给。
+**代表作**：Heterodyne analysis of high-order partial waves in attosecond photoionization of helium（RABBITT-HOP，Nature Communications, s41467-024-55247-1, 2025）
+*方法卡回补 2026-10-03*

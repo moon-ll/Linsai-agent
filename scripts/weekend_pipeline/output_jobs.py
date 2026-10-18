@@ -651,7 +651,58 @@ def run_output_generate_weekly_report(state: Dict[str, Any], job: Dict[str, Any]
     ])
 
     if not dry_run:
-        report_path.write_text("\n".join(lines), encoding="utf-8")
+        # v7.2.30: 落盘后立即校验——文件存在 + 大小 ≥ 1KB，缺失则告警（30 天
+        # 9 次失败落盘无任何告警，是 P1-3 评估根因）。告警写入
+        # memory/monitor-alert-cache.json 24h 窗口去重（与 4 类告警同源）。
+        try:
+            report_path.write_text("\n".join(lines), encoding="utf-8")
+            if not report_path.exists():
+                raise IOError(f"weekly_report 落盘后不存在: {report_path}")
+            size_kb = report_path.stat().st_size / 1024
+            if size_kb < 1.0:
+                # 文件太小（< 1KB）→ 视为落盘失败
+                raise IOError(f"weekly_report 落盘体积过小 {size_kb:.2f}KB: {report_path}")
+        except Exception as write_err:
+            try:
+                from alert_dispatcher import record_artifact_missing
+                # 复用 record_artifact_missing 但传自定义 key（避免污染 KB 告警）
+                _alert_key = f"weekly_report_failed_{date_str}"
+                try:
+                    import monitor_alert_cache as _mac
+                    _mac.record_alert(
+                        key=_alert_key,
+                        alert_type="weekly_report_artifact_missing",
+                        message=f"周末 weekly_report 落盘失败 {date_str}: {write_err}",
+                        proposal_id=None,
+                        severity="warn",
+                    )
+                except Exception:
+                    # 兜底：直接写文件
+                    cache_path = Path("memory") / "monitor-alert-cache.json"
+                    cache_path.parent.mkdir(parents=True, exist_ok=True)
+                    import json
+                    cur = {}
+                    if cache_path.exists():
+                        try:
+                            cur = json.loads(cache_path.read_text())
+                        except Exception:
+                            cur = {}
+                    alerts = cur.setdefault("alerts", {})
+                    alerts[_alert_key] = {
+                        "last_sent": now_utc(),
+                        "alert_type": "weekly_report_artifact_missing",
+                        "message": f"周末 weekly_report 落盘失败 {date_str}: {write_err}",
+                        "severity": "warn",
+                    }
+                    cache_path.write_text(json.dumps(cur, ensure_ascii=False, indent=2),
+                                          encoding="utf-8")
+            except Exception:
+                pass
+            return {
+                "success": False,
+                "error": str(write_err),
+                "report_path": str(report_path.relative_to(PROJECT_ROOT)),
+            }
 
     return {
         "success": True,

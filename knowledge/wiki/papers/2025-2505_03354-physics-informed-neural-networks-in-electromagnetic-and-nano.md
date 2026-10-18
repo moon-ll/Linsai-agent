@@ -2,9 +2,9 @@
 title: "2025-2505_03354-physics-informed-neural-networks-in-electromagnetic-and-nano"
 type: "papers"
 created: "2026-09-27T18:51:23Z"
-updated: "2026-09-27T18:53:33Z"
+updated: "2026-10-03T04:53:52Z"
 tags: []
-related: ["pump-probe", "强场超快"]
+related: ["PINN（物理信息神经网络）", "pump-probe", "强场超快"]
 source_raw: "2025-2505.03354-physics-informed-neural-networks-in-electromagnetic-and-nano.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -178,12 +178,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）；注：arXiv:2505.03354 全文长度超出本次输入截断，已读内容覆盖 §1-§2.2 中段（"Moreover, developing hybrid models that combine neural networks with tradition…"处截断）。后续节段（PINN 反向设计、非线性光学、meta-optics、ONN、电磁应用、挑战与未来方向、结论）未读，相关定量结论留待补全。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -204,3 +198,11 @@ digest_level: "fulltext"
 **适用边界**：本页为结构化主题综述（非 PRISMA，无定量文献质量评分）；全文因输入截断仅覆盖至 §2.2（约引用 1-83），PINN 反向设计、非线性光学、meta-optics、ONN 等后续节未读全，方法学资产以后半部分为准可能不完整。
 **代表作**：本综述（arXiv:2505.03354）；Raissi et al. PINN 原始框架（综述内引用）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[PINN（物理信息神经网络）]]
+- [[pump-probe]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

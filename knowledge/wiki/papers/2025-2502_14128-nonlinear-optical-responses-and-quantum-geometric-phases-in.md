@@ -133,3 +133,23 @@ I now have full information about the paper. Let me compile the structured notes
 - [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：规范协变密度矩阵动力学（相位空间 Lie 代数 Ward-Takahashi 恒等式）+ Keldysh 图展开 + Monte Carlo 规范不变性检验
+
+**原理**：把统计力学相位空间非对易 Lie 代数的不变性原理延伸到含时微扰：相空间位移下密度矩阵演化规范不变表述 + 巨势不变性导出多时关联求和规则；Keldysh 回路编时格林函数作图展开证明非线性极化继承量子度规张量 G^{ab}_μν 的几何相位因子，广义 Ward 恒等式强制消除 χ⁽²⁾/χ⁽³⁾ 中的纵向非物理分量（化解 King-Smith-Vanderbilt 以来的规范悖论）；速度矩阵元带内/带间分解 + 量子度量迹条件；非阿贝尔 Berry 曲率修正碰撞积分；拓扑霍尔电流经 Chern-Simons 不变量挂到 Bloch 态几何；RG 标度分析给非线性磁化率反常维度；HHG 瞬子处理——拓扑扇区间干涉的相对相位由量子度量经涨落行列式控制；Monte Carlo 随机规范变换数值检验 χ⁽²⁾/χ⁽³⁾ 规范不变性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 规范不变性检验 | 随机规范变换 A→A+∇φ 下 χ⁽²⁾、χ⁽³⁾ 各分量偏差 <3%（Lennard-Jones 体系经典与量子两层） | 主要发现 1 |
+| 二阶整流几何公式 | χ⁽²⁾_ijk ∝ ∫_BZ G^[ij_ab G^k]_ab (f_b−f_a) d³k（SHG 强度 = 动量空间量子几何反对称组合的费米加权积分） | 主要发现 2 |
+| ZrTe₅ 标度塌缩 | 临界指数 γ = 1.01 ± 0.03（理论 ν = (d+2−φ)/φ，d=3、φ=1） | 主要发现 3 |
+| 三阶拓扑分量 | σ⁽³⁾ ∝ (e³/h²)ε_ijkl ∫_BZ [A_i∂_jA_k + (2i/3)A_iA_jA_k] | 研究方法 5 |
+| HHG 瞬子结构 | I^(2n+1) 为拓扑扇区 (a,b) 求和，扇区间相对相位由量子度量通过瞬子轨迹涨落行列式控制（解释 Weyl 半金属偶奇谐波调制） | 研究方法 7/主要发现 5 |
+
+**适用边界**：数值验证仅 Lennard-Jones 简单体系（真实多带材料/紧束缚模型的 Ward 恒等式逐条检验与瞬子 HHG 公式第一性原理验证缺失）；全文公式多处 OCR 乱码（引用具体系数需回查 arXiv 原文）；碰撞积分几何修正为单圈（强关联/含散射 HHG 未处理）；基于 Keldysh 平衡/近平衡展开（Floquet 周期驱动兼容性未明确）；v1 尚未正式发表；瞬子 HHG 缺与 CrSb/MnTe 等交变磁 HHG 实验的直接比较。
+**代表作**：Wu & Li, Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems（arXiv:2502.14128）
+*方法卡回补 2026-10-03*

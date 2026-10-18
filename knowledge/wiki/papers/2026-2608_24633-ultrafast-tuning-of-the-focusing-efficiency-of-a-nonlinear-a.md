@@ -1,20 +1,16 @@
 ---
-
 title: "Ultrafast tuning of the focusing efficiency of a nonlinear atomically thin lens"
 type: "papers"
 created: "2026-09-27T12:00:08Z"
-updated: "2026-09-27T12:03:56Z"
+updated: "2026-10-10T10:54:44Z"
 tags: ["WSe2", "TMD单层", "二次谐波SHG", "菲涅尔波带片", "原子薄透镜", "超快全光调制", "激子共振"]
-related: ["TMD激子非线性", "二维材料超快调控", "强场超快", "强场超快光学", "非线性纳米光子学"]
+related: ["TMD激子非线性", "general-mos2-20260905", "二维材料超快调控", "强场超快", "强场超快光学", "非线性纳米光子学"]
 source_raw: "2026-2608.24633-ultrafast-tuning-of-the-focusing-efficiency-of-a-nonlinear-a.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.6
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Ultrafast tuning of the focusing efficiency of a nonlinear atomically thin lens
@@ -60,10 +56,28 @@ review_status: "pending"
 - 原始材料：2026-2608.24633-ultrafast-tuning-of-the-focusing-efficiency-of-a-nonlinear-a.md
 - 蒸馏时间：2026-09-27T12:00:08Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：单层 WSe₂ 菲涅尔波带片（FZPL）非线性原子薄透镜——非线性激子共振增强 SHG 调制聚焦效率的 ~ps 全光调控
+
+**原理**：把'超快'与'纳米光子集成'捏合：单层 WSe₂ 构成的菲涅尔波带片（FZPL）作为'原子薄透镜'将衍射聚焦能力集成到 2D 极限厚度；机制为 WSe₂ 单层非线性激子共振增强 + SHG 调制，实现聚焦效率的主动调控——~ps 量级全光调制时间、调制深度约 30%（激子寿命本征 fs-ps 区间，量级自洽）；定位：把 SHG 从'表征手段'升级为'功能调制手段'的器件演示，面向纳米光子集成器件小型化与超快全光控制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 关键指标 | ~ps 量级全光调制时间；调制深度 ~30%；平台为单层 WSe₂ FZPL（非线性激子共振增强 SHG） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'未读全文'），泵浦波长、能量密度、损伤阈值、调制机理（瞬态吸收/折射率变化 vs 直接 SHG 强度调制）均未给出；'~ps'是上升沿/下降沿/FWHM 未定义（响应函数形状决定能否高重频片上路由）；30% 是单脉冲还是累积值、理论上限未明；控制光来源（另一束泵浦 vs SHG 自反馈）未确认——'主动'与否待核；可推广性（MoS₂/MoSe₂/WS₂ 激子共振与振子强度差异大）未知；强场极限（非线性饱和/损伤/多光子效应）未触及。
+**代表作**：Ultrafast tuning of the focusing efficiency of a nonlinear atomically thin lens（单层 WSe₂ FZPL，arXiv:2608.24633，2026）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[TMD激子非线性]]
+- [[general-mos2-20260905]]
 - [[二维材料超快调控]]
 - [[强场超快]]
 - [[强场超快光学]]

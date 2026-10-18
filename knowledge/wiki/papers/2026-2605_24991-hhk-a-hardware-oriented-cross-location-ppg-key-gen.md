@@ -126,3 +126,24 @@ digest_level: "fulltext"
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：跨位置 PPG 心率间期密钥生成流水线（可综合 RTL：定点滤波→beat 检测→IBI 对齐→Gray 量化→极化码模糊承诺→SHA-256）
+
+**原理**：两个可穿戴节点从同步采集的 PPG 信号独立推导一致会话密钥（不传输任何秘密）：因果定点 IIR 带通（Q15 定点、无乘法器）→局部最大值 beat 检测（prominence 阈值 + 400 ms 不应期）→300 ms 容差跨位置 IBI 对齐→全数据集四分位 4-bin 等频量化为 2-bit Gray 码（边界跨越最多 1-bit 不一致）→IMU 运动门控（心率 45–120 BPM、IBI 变异系数 >20% 窗口丢弃）→rate-1/3 极化码（N=128，K=42）SC 译码模糊承诺；3 个成功 block 产生 126-bit 密钥材料经 SHA-256 压缩为 AES-128 会话密钥；首次在自由生活真实数据上验证并提供可综合 RTL。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数据集 | WildPPG（NeurIPS 2024，少女峰 3,460 m 登山，16 人，216 小时，128 Hz 16-bit PPG + IMU） | 研究方法（数据集） |
+| 对齐与检测 | 跨位置对齐容差 300 ms；不应期 400 ms（对应 150 BPM） | 研究方法（信号处理） |
+| 极化码 | rate-1/3，N=128，K=42；编码器七级蝶形 8 时钟周期；SC 译码 10 MHz 下约 32,000 周期 | 研究方法（密钥协议/硬件） |
+| 野外性能 | raw bit 一致率 86.0%（head–ankle）/87.6%（wrist–ankle）/90.1%（head–wrist）；key agreement 51.3%/55.2%/69.8%；beat 检测 MAE 25.6–31.2 ms | 主要发现（野外多位置性能） |
+| 先验方法野外崩落 | H2K key 0.2%、FaceFinger 0.7%、PPG Token 0.0%（原始 bit 一致率跌至 51.0–61.6%） | 主要发现（与先验方法对比） |
+| 硬件资源与能耗 | XC7Z020：18,760 LUT / 20,971 FF（SC 译码器占 92.9% LUT）；无乘法器/DSP/BRAM；10 MHz 下 15 mW；48 µJ/密钥（3.2 ms）；120 s 窗口平均 0.4 µW | 主要发现（硬件资源与能耗） |
+
+**适用边界**：野外 key agreement 51–70% 距实际部署仍有差距；sternum 通道被排除（运动下 beat 可见性不足）；LMS 自适应运动抵消反而增加 5–14 ms IBI 误差（线性相位失真损害 beat 检测）；安全分析不足（helper data 泄漏量、密钥熵、欺骗攻击鲁棒性、受试者间误匹配未量化）；单数据集单登山场景 16 人；仅 A–B 两节点（多节点群组密钥未讨论）。
+**代表作**：HHK: A Hardware-Oriented Cross-Location PPG Key Generation Architecture（arXiv:2605.24991）
+*方法卡回补 2026-10-03*

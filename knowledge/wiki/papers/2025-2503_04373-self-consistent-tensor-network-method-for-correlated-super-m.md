@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_04373-self-consistent-tensor-network-method-for-correlated-super-m"
 type: "papers"
 created: "2026-09-26T12:12:18Z"
-updated: "2026-09-27T04:58:17Z"
+updated: "2026-10-04T04:54:17Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["2503.04373", "高次谐波产生"]
 source_raw: "2025-2503.04373-self-consistent-tensor-network-method-for-correlated-super-m.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites
@@ -65,8 +61,29 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：MPO + Chebyshev 核多项式（KPM）+ quantics 张量交叉插值（QTCI）——十亿位点级关联超莫尔体系自洽张量网络方法：自洽平均场 + 局域谱函数的线性标度求解
+
+**原理**：突破'自洽平均场哈密顿量 H^MF 太大无法显式存储'的瓶颈：把 2^L 位点的平均场哈密顿量重新诠释为 L 位点赝自旋链的多体算符，用矩阵乘积算符 MPO 表示 H^MF = Γ⁽¹⁾Γ⁽²⁾…Γ⁽ᴸ⁾（键维可控）；算法组合 = 张量网络 Chebyshev 核多项式（谱重标定至 (-1,1)，密度矩阵 Ξ = Σλ_n T_n(H^MF)）+ QTCI（把空间调制跃迁幅压缩为 MPS，转对角 MPO 与移位算符收缩构造完整哈密顿量）；附录给出 1D 最近邻/次近邻与 2D 方格/三角/蜂窝格子的系统 MPO 构造（S^{2^N} = ∏S¹、链间跃迁 S^{2^M} 移位）。谱重标定简化：单电子有效平均场哈密顿量带宽与体系尺寸无关（1D W≈4t+U、2D 方格 W≈8t+U、蜂窝 W≈6t+U），谱函数无长尾。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 规模与速度 | 1D 2³⁰ ≳ 10⁹ 位点含相互作用局域谱函数：Intel i5 单核 4×10⁴ s，比稀疏矩阵方法（ref [59] 路线）快约四个数量级、可处理规模提升超三个数量级；复杂度 O(log N)（固定 χ 与 N_c，N=10 轮自洽；对比传统 KPM O(N²)） | 主要发现 |
+| 演示体系 | 1D 调制跃迁 t(X)=1+0.2cos(k₁X)+0.2cos(k₂X)（k₁=2π/(5√2)、k₂=8π/(229√3)、Hubbard U=2.7）；2D 超莫尔 2³¹ 位点（2¹⁶×2¹⁵，U=5.5t，正弦双频调制）；含域壁调制（δ=0.2/0.3，tanh 剖面 W=2³⁰/40 等）；八重旋转对称准晶 U(r_i) 调制（2¹⁵×2¹⁵ 位点） | 研究方法 |
+| 收敛参数 | Chebyshev 多项式数 N_c = 250、键维 χ = 100、自洽收敛判据 ε < 10⁻³（ε_n = max|ρⁿ − ρⁿ⁻¹|） | 研究方法 |
+| 物理结果 | 1D Hubbard 相互作用诱导空间非均匀能隙（大莫尔尺度 k₂ 主导空间变化、小莫尔尺度 k₁ 近似均匀）；域壁只对大莫尔尺度调制敏感；2D 磁化 M_z = |ρ↑−ρ↓| 在所有尺度精确跟随跃迁调制；准晶调制 U(r_i) 的局域磁化紧贴调制 | 主要发现 |
+
+**适用边界**：高度无序体系（每位点独立）无法用 QTCI 有效压缩——仅适用'稀疏无序'（稀杂质/扭转无序/域壁等可确定性函数表示的剖面）；目前仅自洽平均场 + 静态谱函数（MPO 框架天然兼容实时间演化张量网络——含时/驱动问题是点名下一步）；实空间 DFT、多体微扰论与实空间线性响应的张量网络实现未做；对数标度结论在固定 χ、N_c 前提下成立（χ 与 N_c 需随问题重新标定）。
+**代表作**：Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites（MPO-KPM-QTCI，arXiv:2503.04373，蒸馏自全文 deep-read）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2503.04373]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

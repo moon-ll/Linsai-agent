@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_13988-neural-fields-for-nv-center-inverse-sensing"
 type: "papers"
 created: "2026-09-26T22:09:25Z"
-updated: "2026-09-27T04:58:19Z"
+updated: "2026-10-17T10:53:54Z"
 tags: []
-related: ["强场超快", "量子几何反演"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2025-2505.13988-neural-fields-for-nv-center-inverse-sensing.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # RFT 的幻觉税：强化微调对拒答能力的侵蚀与合成不可解数学数据（SUM）的缓解
@@ -104,6 +100,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41566-024-01556-2-attosecond-transient-interferometry"
 type: "papers"
 created: "2026-09-26T22:54:29Z"
-updated: "2026-09-27T04:58:33Z"
+updated: "2026-10-17T10:54:02Z"
 tags: []
-related: ["强场超快", "量子几何反演"]
+related: ["general-quantum-geometry-inversion-20260726", "key-transient-quantum-phase-optical-20260726", "强场超快", "量子几何反演"]
 source_raw: "2025-s41566-024-01556-2-attosecond-transient-interferometry.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41566-024-01556"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -68,12 +64,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41566-024-01556-2-attosecond-transient-interference.md
   - 蒸馏时间：2026-09-26T22:54:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +74,12 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级元数据（abstract 字段为空），实验系统（气体/固体）、探针波段、数据细节均未给出；SPRINT 缩写全称待查原文确认。
 **代表作**：Beaulieu et al., Nature Photonics (2025)，s41566-024-01556-2
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

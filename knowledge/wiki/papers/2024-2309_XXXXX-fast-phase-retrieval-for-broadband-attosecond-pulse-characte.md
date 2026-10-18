@@ -1,18 +1,16 @@
 ---
-
 title: "2024-2309_XXXXX-fast-phase-retrieval-for-broadband-attosecond-pulse-characte"
 type: "papers"
 created: "2026-09-27T01:05:10Z"
-updated: "2026-09-27T04:58:02Z"
+updated: "2026-10-10T10:54:21Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2309.XXXXX-fast-phase-retrieval-for-broadband-attosecond-pulse-characte.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -60,12 +58,6 @@ digest_level: "abstract"
   - 原始材料：2024-2309.XXXXX-fast-phase-retrieval-for-broadband-attosecond-pulse-characte.md
   - 蒸馏时间：2026-09-27T01:04:55Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +68,11 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级元数据（arXiv ID 为占位符 2309.XXXXX、DOI 为空、无 abstract 正文），加速比与收敛稳定性均未经原文验证；对初值敏感性、噪声鲁棒性、收敛失败案例全部未知。
 **代表作**：待补全原始出处（占位符 2309.XXXXX）后精读更新
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

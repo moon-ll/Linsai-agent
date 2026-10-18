@@ -1,18 +1,16 @@
 ---
-
 title: "2025-2502_XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re"
 type: "papers"
 created: "2026-09-26T23:22:55Z"
-updated: "2026-09-27T04:58:16Z"
+updated: "2026-10-10T10:54:30Z"
 tags: []
-related: ["FROG", "强场超快"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2025-2502.XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -62,12 +60,6 @@ digest_level: "abstract"
   - 原始材料：2025-2502.XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re.md
   - 蒸馏时间：2026-09-27T00:00:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +70,11 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（70 行，arXiv ID 占位符 XXXXX，deepxiv 评分 0.8），无原文佐证的数值结果；确切编号待补全。
 **代表作**：Murari et al. 2025（arXiv 2502.XXXXX，占位符）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

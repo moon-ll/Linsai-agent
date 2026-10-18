@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-doi-10-1364-oe-495821-simultaneous-referencing-in-attosecond-transient-spectroscop"
 type: "papers"
 created: "2026-09-26T14:36:27Z"
-updated: "2026-09-27T04:58:32Z"
+updated: "2026-10-03T10:55:35Z"
 tags: []
-related: ["强场超快", "瞬态吸收光谱"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "瞬态吸收光谱"]
 source_raw: "2025-doi-10-1364-oe-495821-simultaneous-referencing-in-attosecond-transient-spectroscop.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1364/OE.495821"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -64,12 +60,6 @@ digest_level: "abstract"
   - 原始材料：2025-doi-10.1364-oe-495821-simultaneous-referencing-in-attosecond-transient-spectroscop.md
   - 蒸馏时间：2026-09-26T14:36:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +76,11 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（72 行），网络架构/训练数据未给出；不虚构参数。
 **代表作**：Hollm et al., Optics Express，DOI 10.1364/OE.495821 (2025)
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
+<!-- /linsai-wikilinks -->

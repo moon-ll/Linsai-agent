@@ -1,18 +1,16 @@
 ---
-
 title: "2025-doi-10-1063-5-0266306-enhancement-of-high-harmonic-generation-from-2d-materials-by"
 type: "papers"
 created: "2026-09-26T11:43:49Z"
-updated: "2026-09-27T04:58:32Z"
+updated: "2026-10-10T10:54:37Z"
 tags: []
-related: ["固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["general-mos2-20260905", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2025-doi-10-1063-5-0266306-enhancement-of-high-harmonic-generation-from-2d-materials-by.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -58,9 +56,27 @@ digest_level: "abstract"
   - 原始材料：2025-doi-10-1063-5-0266306-enhancement-of-high-harmonic-generation-from-2d-materials-by.md
   - 蒸馏时间：2026-09-26T11:43:19Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：分布式布拉格反射镜（DBR）微腔增强二维材料高次谐波产生——改造光-物质相互作用几何突破单层产额瓶颈（华科陆培祥组，2025）
+
+**原理**：针对二维材料 HHG 产额偏低的公认短板（单层原子相互作用长度太短）：借分布式布拉格反射镜（DBR）做腔增强，把泵浦光在结构内的驻波场/多次反射利用起来推高谐波产额——偏工程/器件化的解决路径（不需要更强激光器，改造光与物质相互作用几何）；最终指向阿秒光子学应用（提升产额改善阿秒脉冲/极紫外光源可用性）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方案要点 | DBR 微腔增强 2D 材料 HHG（驻波场/多次反射利用）；目标：突破单层产额瓶颈、指向阿秒光子学 | 核心要点 |
+
+**适用边界**：摘要级页面且摘要字段为空（本页自注'不能凭印象写'），增强倍数、泵浦条件、具体材料体系（是否 MoS₂ 等 TMD）等定量细节未给；增强机制归属（驻波场增强 vs 往返累积 vs 相位匹配改善）未拆分；DBR 腔对谐波阶次选择性的影响（是否牺牲高阶/宽带谐波换低阶增强）未知；与微盘/光子晶体腔方案的优劣对比、工艺容差与常规实验室复现性均未评估。
+**代表作**：Enhancement of high-harmonic generation from 2D materials by distributed Bragg reflector（华科陆培祥组，AIP, doi:10.1063/5.0266306, 2025）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[相位匹配]]

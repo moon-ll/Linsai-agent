@@ -1,21 +1,17 @@
 ---
-
-
 title: "2021-doi-10-1038-s42254-021-00314-5-physics-informed-machine-learning"
 type: "papers"
 created: "2026-09-27T00:23:26Z"
-updated: "2026-09-27T04:57:59Z"
+updated: "2026-10-17T10:53:42Z"
 tags: []
-related: ["强场超快", "量子几何反演"]
+related: ["PINN（物理信息神经网络）", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2021-doi-10-1038-s42254-021-00314-5-physics-informed-machine-learning.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1038/s42254-021-00314-5-physics-informed-machine-learning.md", "s42254-021-00314"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -64,9 +60,28 @@ digest_level: "abstract"
   - 原始材料：2021-doi-10.1038/s42254-021-00314-5-physics-informed-machine-learning.md
   - 蒸馏时间：2026-09-27T00:23:10Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Physics-informed machine learning——PINN 方法论权威综述（Karniadakis 等，Nature Reviews Physics 2021）
+
+**原理**：PINN 方法论的权威综述：把物理定律（如偏微分方程残差）作为损失函数的一部分，让神经网络在数据稀疏甚至无数据区域仍满足物理约束——融合数据驱动与数学物理约束，解决高维、多物理场问题（传统网格法随维度受困的场景）；作者阵容（Karniadakis 等）为 PINN 方向最核心的一脉，综述可信度与覆盖面为领域标杆。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 定位 | PINN 权威综述（Nature Reviews Physics 2021）；物理定律入损失函数 + 数据驱动融合 | 核心要点 |
+
+**适用边界**：摘要级页面且 abstract 为空（本页自注'理解全部基于元数据和领域常识，未经原文核实'），损失函数构造、收敛性讨论、代表性算例需精读补充；PINN 在刚性 PDE/多尺度振荡解上的收敛性争议未判；相对传统 TDSE 传播是否有真实计算优势（还是仅低维基准漂亮）未验证；2021 年后 FNO/算子学习路线的方法改进需补充图谱。
+**代表作**：Karniadakis 等, Physics-informed machine learning（Nature Reviews Physics, doi:10.1038/s42254-021-00314-5, 2021，综述）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[PINN（物理信息神经网络）]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

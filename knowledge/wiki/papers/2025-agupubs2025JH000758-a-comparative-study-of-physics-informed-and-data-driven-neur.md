@@ -70,3 +70,19 @@ digest_level: "abstract"
 
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Physics-Informed vs Data-Driven 神经网络的系统比较——CNN/U-Net/LSTM/GRU vs PINN/FD-PINN 同基准横向对比（AGU JGR 系期刊）
+
+**原理**：把'数据驱动'与'物理约束'两条神经网络路线放同一基准横向比较：数据驱动侧 CNN/U-Net（空间结构建模）、LSTM/GRU（序列建模），物理约束侧标准 PINN（微分方程残差写入损失函数）及其有限差分变体 FD-PINN（免高阶自动微分开销）；为'物理先验 vs 纯数据'的模型选型提供实证依据——与强场超快实验'稀疏测量 + 已知物理方程'（Maxwell/含时薛定谔方程形式已知）的处境同构。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 比较阵容 | 数据驱动：CNN/U-Net/LSTM/GRU；物理约束：PINN/FD-PINN（有限差分变体） | 核心要点 |
+
+**适用边界**：摘要级页面且原文摘要为空（本页自注'具体数据集、任务、性能指标与定量结论均未知，笔记置信度低'），比较是否在数据量扫描（稀疏到充足全谱系）下进行——判断两类方法适用边界的关键设计未确认；FD-PINN 的精度-效率权衡及是否仅特定方程占优未知；是否覆盖强非线性/高维 regime（与谱反演更接近）未明；4D 相空间与含噪数据的鲁棒性对比缺失；任务域与谱反演的相近度需找回原文核实。
+**代表作**：A comparative study of physics-informed and data-driven neural networks（AGU JGR 系，agupubs2025JH000758，2025）
+*方法卡回补 2026-10-04*

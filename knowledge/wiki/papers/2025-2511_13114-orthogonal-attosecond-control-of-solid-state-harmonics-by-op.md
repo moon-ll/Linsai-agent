@@ -2,9 +2,9 @@
 title: "2025-2511_13114-orthogonal-attosecond-control-of-solid-state-harmonics-by-op"
 type: "papers"
 created: "2026-08-29T08:41:56Z"
-updated: "2026-09-28T04:59:12Z"
+updated: "2026-10-18T04:53:30Z"
 tags: []
-related: ["2511.13114", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.13114", "key-transient-quantum-phase-optical-20260726", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.13114-orthogonal-attosecond-control-of-solid-state-harmonics-by-op.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-18T01:00:28Z"
+merged_from: ["wiki/papers/2511.13114.md"]
 ---
 
 # 正交阿秒控制固态谐波：光学波形与量子几何工程
@@ -122,15 +124,6 @@ digest_level: "fulltext"
 - 单位：新疆大学物理科学与技术学院 / 湖南大学物理学院 / 北京计算科学研究中心
 - 发表于：2025
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.13114]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -147,3 +140,64 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（A₁/Δφ 相图与谐波选择性结果在正文）；ALDA 交换关联近似；2D 单层体系（36×36×1）。
 **代表作**：本文（arXiv:2511.13114）；平台：Octopus
 *方法卡回补 2026-09-28*
+
+## 合并自「2511.13114」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### key-transient-quantum-phase-optical-20260726
+
+**Title:** Orthogonal Attosecond Control of Solid-State Harmonics by Optical Waveforms and Quantum Geometry Engineering
+**Authors:** Zhenjiang Zhao, Zhihua Zheng, Zhiyi Xu, Xing Ran, X. Steve Yao (Beijing Computational Science Research Center), Fangping Ouyang (Central South University) — 通讯/合作单位含新疆大学、北京计算科学研究中心、中南大学
+**Submitted:** 2025-11-17 (v1) → 2026-05-18 (v3)
+**Subjects:** physics.comp-ph; cond-mat.mtrl-sci；已发表于 J. Phys. D: Appl. Phys.
+
+### 研究问题
+论文聚焦二维材料 HHG 的"精密正交控制"问题：在单层 WS₂ 中如何把"光场波形"和"量子几何工程"两条自由度解耦，使得对谐波产额、偏振、谱形分别进行独立调节，从而在亚飞秒时间尺度上同时操控带内、带间量子路径。
+
+### 研究背景
+二维半导体 HHG 是发展紧凑极紫外光源与阿秒电子动力学探针的重要候选；前人对 WS₂/MoS₂ 等 TMDC 的高次谐波研究多集中于单色场或单一应变通道，难以将带内（intraband）电流贡献与带间（interband，含反常速度项）贡献分离。该工作的动机是建立一个"两自由度、互相正交"的控制框架，弥补单参量调控下能谷-贝里曲率效应无法独立读出的不足。
+
+### 研究方法
+基于第一性原理（DFT+TDDFT/含时密度泛函）模拟单层 WS₂ 在双色激光场 + 机械应变下的高次谐波响应。激光端为全光学的双色场并扫描相对相位，应变端扫描拉伸形变以重整化能带和贝里曲率分布；通过把总电流拆成带内项（∝ band dispersion）与带间异常速度项（∝ Berry curvature），实现"两通道独立解构"。
+
+### 主要发现与核心结论
+双模式策略提供相互正交的控制自由度：(1) 改变双色场相对相位在亚飞秒时间尺度上切换电子-空穴对的量子相干性，从而优化谐波发射；(2) 拉伸应变在保持总产额变化的同时，使**垂直偏振的谐波分量放大约 2 倍**（"nearly a factor of two"）；该增强由"应变调制的带结构 → 带内电流增强"与"应变重塑贝里曲率 → 反常速度项增强"双重机制贡献。谐波产额对应变呈单调依赖、垂直偏振谐波被显著放大，构成清晰的"贝里曲率实验指纹"。
+
+### 潜在研究方向
+数值模拟结果需在实验上验证（应变 WS₂ + 双色阿秒源联合装置目前罕见）；贝里曲率效应的"近 2 倍"增强是否在更多 TMDC（WSe₂、MoS₂、MoTe₂）和多层/异质结中普适未给出系统比较；带内-带间反常速度分解在多轨道、强自旋-轨道耦合体系中的适用范围、应变极限下能带反转后控制规则是否失效等仍是开放问题。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双色场 + 应变双自由度正交控制单层 WS₂ 固体 HHG（DFT+TDDFT 模拟）
+
+**原理**：用第一性原理模拟单层 WS₂ 在双色激光场（扫相对相位）+ 机械应变（扫拉伸形变）下的高次谐波响应，建立两条互相正交的控制自由度。核心机制：总电流拆解为带内项（∝ 能带色散）与带间反常速度项（∝ Berry 曲率）实现两通道独立解构——双色相位在亚飞秒尺度切换电子-空穴量子相干以优化发射，应变则通过'带结构重整化→带内电流增强'与'Berry 曲率重塑→反常速度项增强'双重机制放大垂直偏振谐波，构成可实验读出的 Berry 曲率指纹。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 理论方法 | DFT+TDDFT 第一性原理模拟 | 研究方法 |
+| 体系 | 单层 WS₂ | 研究背景 |
+| 控制自由度 | 双色场相对相位 + 机械拉伸应变（正交） | 研究方法 |
+| 应变增强 | 垂直偏振谐波分量放大约 2 倍（total yield 基本不变） | 主要发现与核心结论 |
+
+**适用边界**：数值模拟结果尚无实验验证（应变 WS₂ + 双色阿秒源联合装置罕见）；'近 2 倍'增强在 WSe₂/MoS₂/MoTe₂ 及多层/异质结中的普适性未系统比较；带内-带间反常速度分解在多轨道、强 SOC 体系的适用范围未定；应变极限下能带反转后控制规则是否失效未验证。已发表 J. Phys. D: Appl. Phys.。
+**代表作**：Zhao, Zheng, Xu, Ran, Yao & Ouyang, arXiv:2511.13114 (2025, v3 2026-05), Orthogonal Attosecond Control of Solid-State Harmonics by Optical Waveforms and Quantum Geometry Engineering
+*方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.13114]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

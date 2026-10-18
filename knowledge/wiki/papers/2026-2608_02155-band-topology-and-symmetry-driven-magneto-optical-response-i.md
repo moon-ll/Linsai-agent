@@ -48,3 +48,20 @@ review_status: "pending"
 - [[强场超快]]
 - [[法拉第旋转]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交错自旋轨道耦合 d 波交磁体四带模型与磁光响应分析
+
+**原理**：分析二维 d 波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应。核心机制：双子格 × 自旋四带最小模型，在 Néel 型交磁序基础上引入子格交错 SOC 项——交磁交换产生沿 kx/ky 变号的 d 波自旋劈裂（无需净磁矩），磁光响应（克尔/法拉第/反常霍尔）由对称性允许甚至被结构性强化；SOC 的'符号与分布'（交错 vs 均匀 Rashba）本身是可调自由度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型 | 四带最小模型（双子格子 × 自旋）+ 交错 SOC 项 | 核心要点 |
+| 自旋劈裂形式 | d 波（沿 kx/ky 变号，无需净磁矩） | 核心要点 |
+
+**适用边界**：页面自注：原始条目 abstract 为空、无 PDF，要点为从标题、一句话摘要和交磁体领域共识推断的框架，具体数值结论需拿到全文后核对；纯理论工作无实验。
+**代表作**：Bagheri, Autieri, Brzezicki, Band topology and symmetry-driven magneto-optical response in 2D d-wave altermagnets with staggered SOC, arXiv:2608.02155 (2026)
+*方法卡回补 2026-10-04*

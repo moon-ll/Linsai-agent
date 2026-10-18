@@ -1,18 +1,16 @@
 ---
-
 title: "2024-doi-10-5281-zenodo-20816498-improving-absorption-spectroscopy-measurements-in-xfel-exper"
 type: "papers"
 created: "2026-09-26T23:10:36Z"
-updated: "2026-09-27T04:58:13Z"
+updated: "2026-10-03T10:55:30Z"
 tags: []
-related: ["强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2024-doi-10-5281-zenodo-20816498-improving-absorption-spectroscopy-measurements-in-xfel-exper.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -65,11 +63,6 @@ digest_level: "abstract"
   - 原始材料：2024-doi-10.5281-zenodo-20816498-improving-absorption-spectroscopy-measurements-in-xfel-exper.md
   - 蒸馏时间：2026-09-26T23:10:19Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +79,10 @@ digest_level: "abstract"
 **适用边界**：Zenodo DOI 记录（has_pdf: false），正文细节待补读；ANN 输入诊断信号的具体种类未给出。
 **代表作**：本文（Zenodo，DOI 10.5281/zenodo.20816498，2024）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

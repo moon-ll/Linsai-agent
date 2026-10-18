@@ -2,9 +2,9 @@
 title: "2026-2602_23930-percolative-instabilities-and-sparse-limit-fractality-in-1t"
 type: "papers"
 created: "2026-09-26T14:14:06Z"
-updated: "2026-09-28T04:59:32Z"
+updated: "2026-10-17T10:54:05Z"
 tags: []
-related: ["Percolative Instabilities and Sparse-Limit Fractality in 1T-TaS2", "general-moire-strong-field-probe-20260726", "pump-probe", "强关联体系", "强场超快"]
+related: ["Percolative Instabilities and Sparse-Limit Fractality in 1T-TaS2", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "pump-probe", "强关联体系", "强场超快"]
 source_raw: "2026-2602.23930-percolative-instabilities-and-sparse-limit-fractality-in-1t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,15 +139,6 @@ merged_from: ["wiki/papers/2602.23930.md"]
 
 *文件来源*: PDF 已下载至 /tmp/2602.23930.pdf (1.93 MB)，文本提取 /tmp/2602.23930.txt (1431 行)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Percolative Instabilities and Sparse-Limit Fractality in 1T-TaS2]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[pump-probe]]
-- [[强关联体系]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -165,3 +156,14 @@ merged_from: ["wiki/papers/2602.23930.md"]
 **适用边界**：唯象自由能模型为参数化描述（微观机制简化）；TDGL/KPZ 长波极限；页面提取限方法框架（分形维数/渗流指数在结果）。
 **代表作**：本文（arXiv:2602.23930）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Percolative Instabilities and Sparse-Limit Fractality in 1T-TaS2]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[pump-probe]]
+- [[强关联体系]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

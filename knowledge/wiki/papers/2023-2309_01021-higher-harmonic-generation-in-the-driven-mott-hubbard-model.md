@@ -233,3 +233,22 @@ $$J(t) \approx 1.4\,\sqrt{\frac{U}{2T}\left(\frac{nqE_0\ell}{U}\right)^n \frac{1
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Floquet 关联函数方法计算 Mott-Hubbard 模型 HHG（关联层次展开 + doublon-holon 稳态）
+
+**原理**：对含时 Fermi-Hubbard 模型（外场经 Peierls 替换引入）用 hierarchy of correlations 按 1/Z 展开约化密度矩阵，在强耦合 U≫T 极限保留 doublon-holon 两格点关联到 O(1/Z) 阶；对含时关联函数（而非量子态）做 Fourier-Floquet 展开求解 Floquet 矩阵本征值问题，得到稳态 Floquet 指数标度律与辐射电流——保留动量分辨与有限配位数效应（区别于 DMFT 单格点映射），给出 Mott 绝缘体 HHG 的奇次谐波选择定则与共振电流解析式。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Floquet 指数标度 | 强耦合小跃迁极限 sin²(πν_k)=sin²(πU/ω)+sin(2πU/ω)(π²/2ω)[(T⊥²/U)+2T⊥T∥/U+Σₙ|T∥ₙ|²U/(U²−ω²n²)]+O(T⁴)；表观奇点 ω=U/n 被 sin(2πU/ω) 抵消 | 主要发现 |
+| 共振标度 | 近 n 阶共振 ω≈U/n：ν_k≈(√(2n)T/ZU)(1/2ⁿn!)(qE₀ℓn/U)ⁿ cos/sin(k∥ℓ)（n 偶/奇）；关联建立时间 τ_k~(ω/E₀)ⁿ(Z/T) | 主要发现 |
+| 电流表达式 | 方晶格只有奇次谐波 J(t)=Σ Jₙsin(nωt)；基频共振 ω=U 电流按 √(qE₀ℓ/U) 标度；共振电流近似 J(t)≈1.4√(U/2T)(nqE₀ℓ/U)ⁿ(1/2ⁿn!)sin(Ut)——三倍频 ω=U/3 处产生更高频率但被 qE₀ℓ/U 额外抑制 | 主要发现 |
+| 方法优势 | 直接计算双格点算符关联与电流（保留 k 分辨 + 有限 Z）；跃迁矩阵元 Floquet 系数用第一类 Bessel 函数 Jₙ(qE₀ℓ/ω) | 研究方法 |
+
+**适用边界**：自旋无序 Mott 背景假设（磁序影响未处理）；绝热开场稳态（quench/预热处理未涉及）；未含耗散/退相位（e-ph/杂质）；解析结果限方晶格电场沿主轴（三角/蜂窝/莫尔的非平庸 Berry 曲率体系开放）；实验参数（1T-TaS₂ 等）是否落在 T/U≪1、qE₀ℓ/U≪1 区间待校验。
+**代表作**：Mott-Hubbard HHG 的 Floquet 关联函数方法（Queisser & Schützhold，HZDR/TU Dresden，本文，arXiv 2309.01021）；'ω=U/3 三倍频信号最强'指导中红外驱动源选择。
+*方法卡回补 2026-10-03*

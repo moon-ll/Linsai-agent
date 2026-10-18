@@ -2,9 +2,9 @@
 title: "2025-2511_12372-generation-of-bright-and-controllable-isolated-attosecond-x"
 type: "papers"
 created: "2026-09-27T03:00:56Z"
-updated: "2026-09-28T04:59:12Z"
+updated: "2026-10-02T05:12:06Z"
 tags: []
-related: ["Generation of Bright and Controllable Isolated Attosecond X-Ray Pulses from Synchronized Mid-Infrared and Ultra-short Ultraviolet Laser Fields", "Krausz", "arpes", "general-mos2-20260905", "三步模型", "强场超快", "相位匹配"]
+related: ["2511.12372", "Generation of Bright and Controllable Isolated Attosecond X-Ray Pulses from Synchronized Mid-Infrared and Ultra-short Ultraviolet Laser Fields", "Krausz", "arpes", "general-mos2-20260905", "三步模型", "强场超快", "相位匹配"]
 source_raw: "2025-2511.12372-generation-of-bright-and-controllable-isolated-attosecond-x.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -133,17 +133,6 @@ MIR+UV双色方案可同时获得亮度提升、孤立性增强（单脉冲而�
 ### 潜在研究方向（Future Directions）
 进一步将该方案推广到多电子体系（Ne、Ar、N₂等）以检验多通道效应；UV脉冲产生路径（充气空心光纤中的谐振DW发射）需在实验中验证时序抖动和能量稳定性；探索在固体靶中应用MIR+UV双色驱动，以增强阿秒源在能带光谱学中的应用价值。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Generation of Bright and Controllable Isolated Attosecond X-Ray Pulses from Synchronized Mid-Infrared and Ultra-short Ultraviolet Laser Fields]]
-- [[Krausz]]
-- [[arpes]]
-- [[general-mos2-20260905]]
-- [[三步模型]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -160,3 +149,16 @@ MIR+UV双色方案可同时获得亮度提升、孤立性增强（单脉冲而�
 **适用边界**：页面提取限主计算设置（UV/MIR 具体参数表与产额在后续）；SAE 单活跃电子近似。
 **代表作**：本文（arXiv:2511.12372）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.12372]]
+- [[Generation of Bright and Controllable Isolated Attosecond X-Ray Pulses from Synchronized Mid-Infrared and Ultra-short Ultraviolet Laser Fields]]
+- [[Krausz]]
+- [[arpes]]
+- [[general-mos2-20260905]]
+- [[三步模型]]
+- [[强场超快]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

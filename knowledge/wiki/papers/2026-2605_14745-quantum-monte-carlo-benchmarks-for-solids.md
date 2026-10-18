@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_14745-quantum-monte-carlo-benchmarks-for-solids"
 type: "papers"
 created: "2026-09-27T03:46:46Z"
-updated: "2026-09-27T04:58:43Z"
+updated: "2026-10-03T10:55:38Z"
 tags: []
-related: ["交变磁体"]
+related: ["key-transient-quantum-phase-optical-20260726", "交变磁体"]
 source_raw: "2026-2605.14745-quantum-monte-carlo-benchmarks-for-solids.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Functional and Density-Driven Errors in Density Functional Theory: Quantum Monte Carlo Benchmarks for Solids（QMC 固体基准：泛函误差与密度驱动误差的系统分解）
@@ -113,11 +109,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -140,3 +131,10 @@ digest_level: "fulltext"
 **适用边界**：框架只在有 QMC（或等价精度）参考密度时严格成立，'以 PBE 密度为参考'的分子惯用做法被明确指出不可靠；meta-GGA 分解为上界近似；金属 W_d 是密度受限量、不能评判泛函形式；误差抵消是材料依赖的（Si 63% 泛函出现抵消 vs Cu 仅 18%），不可跨材料迁移。
 **代表作**：Kim et al. 误差分解框架（Ref. 8）；作者同组 auxiliary-field QMC 固体基准（Ref. 13）。核心教训：1990s GGA 常胜现代 meta-GGA，与 Jacob 梯子单调改进预期相悖。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[交变磁体]]
+<!-- /linsai-wikilinks -->

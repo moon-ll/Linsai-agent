@@ -2,9 +2,9 @@
 title: "2024-2410_22156-topological-surface-state-dominated-nonlinear-transverse-res"
 type: "papers"
 created: "2026-09-27T02:53:59Z"
-updated: "2026-09-28T04:58:31Z"
+updated: "2026-10-17T10:53:48Z"
 tags: []
-related: ["2410.22156", "arpes", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子几何反演"]
+related: ["2410.22156", "arpes", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子几何反演"]
 source_raw: "2024-2410.22156-topological-surface-state-dominated-nonlinear-transverse-res.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,6 +143,7 @@ digest_level: "fulltext"
 
 - [[2410.22156]]
 - [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]

@@ -2,9 +2,9 @@
 title: "Attosecond quantum optical interferometry（阿秒量子光学干涉测量）"
 type: "papers"
 created: "2026-09-29T10:57:35Z"
-updated: "2026-09-29T10:58:23Z"
+updated: "2026-10-03T10:55:42Z"
 tags: ["deepxiv-论文库", "NSFC-强场超快", "阿秒物理", "量子光学", "双色场", "高次谐波", "光子统计"]
-related: ["双色场相位控制", "强场超快", "强场超快光学", "相空间工程", "瞬态量子相位", "阿秒谐波量子态工程"]
+related: ["key-transient-quantum-phase-optical-20260726", "双色场相位控制", "强场超快", "强场超快光学", "相空间工程", "瞬态量子相位", "阿秒谐波量子态工程"]
 source_raw: "2026-Rivera-Dean-Rep.Prog.Phys.89.047901-attosecond-quantum-optical-interferometry.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,16 +53,6 @@ review_status: "pending"
 1. **"干涉"的对象到底是什么？** 若只是两条 HHG 量子路径的干涉，那它和已有的双色场相位光谱学在概念上区别在哪？新颖性必须真正落在 *quantum optical* 这一限定词上，而非换皮。
 2. **理论还是实验？** Rep. Prog. Phys. 通常收综述/评述，但 047901 是常规期号，需打开正文确认是否包含演示性数值或实验数据。元数据中 `has_pdf: false`，
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[双色场相位控制]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[相空间工程]]
-- [[瞬态量子相位]]
-- [[阿秒谐波量子态工程]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +70,15 @@ review_status: "pending"
 **适用边界**：原始材料仅题名与一句概述（无 g⁽²⁾ 大小、φ 稳定度要求、实验/理论定位等数值）；'干涉'对象（双色相干 vs HHG 内部量子路径干涉）的新颖性定位需正文确认；实验落地可能需从强度型探测（XUV CCD/MCP）升级到单光子分辨 + 符合计数层级。
 **代表作**：阿秒量子光学干涉测量（Rivera-Dean et al.，Rep. Prog. Phys. 89, 047901，本文）；φ 锁定（heterodyne/APTL）方案可复用。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[双色场相位控制]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相空间工程]]
+- [[瞬态量子相位]]
+- [[阿秒谐波量子态工程]]
+<!-- /linsai-wikilinks -->

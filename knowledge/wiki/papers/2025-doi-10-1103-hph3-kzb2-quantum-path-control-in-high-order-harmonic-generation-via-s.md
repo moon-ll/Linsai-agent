@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s"
 type: "papers"
 created: "2026-09-26T13:04:37Z"
-updated: "2026-09-27T04:58:32Z"
+updated: "2026-10-04T04:54:21Z"
 tags: []
-related: ["强场超快", "相位匹配", "量子几何反演"]
+related: ["RABBITT", "强场超快", "相位匹配", "量子几何反演"]
 source_raw: "2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1103/hph3-kzb2"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -62,9 +58,27 @@ digest_level: "abstract"
   - 原始材料：2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s.md
   - 蒸馏时间：2026-09-26T13:04:07Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：压缩光驱动 HHG 的量子路径控制——长短量子路径选择性剥离生成孤立阿秒脉冲（短于 1 原子单位时间 ≈ 24 as）
+
+**原理**：用压缩光（驱动光的量子统计性质）替代传统时域选通方案（偏振选通/双光学选通 DOG/电离选通/双色场整形）控制 HHG 中的长、短量子路径竞争：路径选择性意味着相位匹配与发射时序被重构、长短路径贡献被剥离——脉冲净化与锁相的前提；量级声明：获得的孤立阿秒脉冲短于 1 个原子单位时间（≈24 as）——给驱动场多一个'量子维度'旋钮，若坐实则对阿秒时间分辨是直接下注。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心声明 | 压缩光控制 HHG 长短量子路径 → 孤立阿秒脉冲短于 1 原子单位时间（≈24 as） | 核心要点 |
+
+**适用边界**：摘要级信息有限，压缩光制备方式、靶气体、光强范围、路径分离判据、阿秒脉冲表征手段（RABBITT/streaking）均待读全文核实；'短于 1 原子单位'的具体数值与置信度需查正文（本页自注'不臆测'）；压缩度需求阈值、强光强下压缩态被强场相互作用退相干的程度未评估（纸面优势 vs 实验可行的关键）；与现有选通技术的对比效率未知；DOI 10.1103/hph3-kzb2 形态不寻常（预印本或非常规出版物？）待核对证据等级。
+**代表作**：Quantum path control in high-order harmonic generation via squeezed light（DOI 10.1103/hph3-kzb2，2025）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[RABBITT]]
 - [[强场超快]]
 - [[相位匹配]]
 - [[量子几何反演]]

@@ -2,9 +2,9 @@
 title: "2026-2606_06389-revealing-quantum-geometry-effects-in-magic-angle-twisted-bi"
 type: "papers"
 created: "2026-09-27T00:44:53Z"
-updated: "2026-09-28T04:59:54Z"
+updated: "2026-10-18T04:53:33Z"
 tags: []
-related: ["2607.19937", "Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect", "general-mos2-20260905", "交变磁体", "位移电流", "强关联体系", "强场超快", "电荷密度波"]
+related: ["2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i", "2607.19937", "Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect", "general-mos2-20260905", "交变磁体", "位移电流", "强关联体系", "强场超快", "电荷密度波"]
 source_raw: "2026-2606.06389-revealing-quantum-geometry-effects-in-magic-angle-twisted-bi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,18 +150,6 @@ merged_from: ["wiki/papers/2606.06389.md"]
 
 **与课题相关性提示**：虽然论文涉及扭转范德华异质结，与 MoS₂ 课题在 moiré 体系层面有共通方法学（扭转角、异质结对称破缺、非线性光电流），但材料体系本身不同。建议如需 MoS₂ 直接相关文献，参考 Patra & Cocchi 2607.19937 或 Peterka MoS₂ HHG 系列。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.19937]]
-- [[Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect]]
-- [[general-mos2-20260905]]
-- [[交变磁体]]
-- [[位移电流]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[电荷密度波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -183,3 +171,17 @@ merged_from: ["wiki/papers/2606.06389.md"]
 **适用边界**：1550 nm（0.8 eV）高于平带低能标，远程带带间贡献必然存在（零 CPGE 不能解读为纯平带效应）；Hartree 计算定性解释负填充区但无法复现 PTE 细节与精确归零（需超越平均场关联：作者推测 ν≈−2 莫尔原胞倍增/1Q 条纹 CDW）；全部零位移场（D 旋钮未探）；正填充区存在更强背景 CPGE（带间干涉可能主导）。
 **代表作**：Persky, Parisot, He 等（Stanford/UW/Imdea），arXiv:2606.06389 (2026)。方法论资产：PTE/CPGE 空间签名分离范式 + '零信号=对称性恢复'的解读逻辑，可复用于光电流类与强场非线性测量设计。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i]]
+- [[2607.19937]]
+- [[Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect]]
+- [[general-mos2-20260905]]
+- [[交变磁体]]
+- [[位移电流]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[电荷密度波]]
+<!-- /linsai-wikilinks -->

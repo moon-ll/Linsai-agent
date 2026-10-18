@@ -2,9 +2,9 @@
 title: "2025-2508_07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh"
 type: "papers"
 created: "2026-09-26T13:03:54Z"
-updated: "2026-09-28T10:52:49Z"
+updated: "2026-10-17T10:53:57Z"
 tags: []
-related: ["2508.07869", "量子几何反演"]
+related: ["2508.07869", "general-mos2-20260905", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "量子几何反演"]
 source_raw: "2025-2508.07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-04T01:00:47Z"
+merged_from: ["wiki/papers/2508.07869.md"]
 ---
 
 • # Semiconductor Bloch equations in Wannier gauge with well-behaved dephasing：Wannier 规范下演化平滑退相干算符的 SBE 数值方法
@@ -96,9 +98,42 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2508.07869）；工具链：Quantum Espresso + Wannier90
 *方法卡回补 2026-09-28*
 
+
+## 合并自「2508.07869」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-mos2-20260905
+
+**标题**：Semiconductor Bloch equations in Wannier gauge with well-behaved dephasing
+**作者**：Martin Thümmler, Thomas Lettau, Alexander Croy, Ulf Peschel, Stefanie Gräfe
+**提交日期**：2025-08-11；期刊：Computer Physics Communications Vol. 320, March 2026, 109958
+
+### 研究问题
+论文针对半导体 Bloch 方程（SBE）在 Wannier 表象下数值积分时出现的去相干算符"病态"问题——尤其在带交叉处引发的载流子分布伪影——提出一种带条件降低去相干强度的修正算符，以兼顾数值稳定、计算效率与高次谐波谱保真。
+
+### 研究背景
+SBE 配合去相干算符已是固体高次谐波谱的主流框架；Wannier（静止）基下，因去相干矩阵元在带交叉附近快速振荡导致收敛困难，常规方案是切换到共动/休斯顿基（Houston basis），但该基下计算耗时急剧上升；该工作旨在不切换基组的前提下根治 Wannier 基伪影。
+
+### 研究方法
+在 Wannier 表象下系统分析标准去相干算符在带交叉附近的矩阵元行为，识别"快速变化→不可积"伪影的产生机制；提出针对能量接近子空间降低去相干幅度的修改算符（reduced magnitude in energetically close subspaces），并与原始算符、Houston 基结果在载流子分布与 HHG 谱两端做对比；作者公布并行化源代码以促后续开发。
+
+### 主要发现与核心结论
+标准 Wannier 基去相干方案在带交叉处数学上定义不良，导致载流子分布出现非物理伪影，使静止基积分不可行；修改后的去相干算符在能量接近子空间内抑制了矩阵元的快速振荡，移除载流子分布伪影并显著加速计算，而对高次谐波谱的影响被作者描述为"边缘性"（marginal）。
+
+### 潜在研究方向
+修改算符在更深的多带、强耦合与拓扑带结构（如 Dirac/Weyl 节点）下的稳健性需进一步验证；论文以产额谱为主，未系统讨论 HHG 偏振、相位与 Berry-curvature 通道对去相干强度阈值的敏感性；与实验对照方面，需在含散射/温度的实测 SBE 反演中检验"边缘性影响"假设；公开并行代码为后续在 MoS₂ 等 2D 半导体上重做去相干—HHG 联合反演提供了直接入口。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2508.07869]]
+- [[general-mos2-20260905]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[固体高次谐波]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

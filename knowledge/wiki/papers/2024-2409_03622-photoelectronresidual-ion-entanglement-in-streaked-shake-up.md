@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2024-2409_03622-photoelectronresidual-ion-entanglement-in-streaked-shake-up"
 type: "papers"
 created: "2026-09-26T11:00:13Z"
-updated: "2026-09-27T04:58:07Z"
+updated: "2026-10-10T10:54:25Z"
 tags: []
-related: ["2409.03622"]
+related: ["2409.03622", "general-attosecond-streaking-20260822"]
 source_raw: "2024-2409.03622-photoelectronresidual-ion-entanglement-in-streaked-shake-up.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["NaturePhys"]
 digest_level: "fulltext"
-
-
-
 ---
 
 • # Photoelectron–residual-ion entanglement in streaked shake-up ionization of helium
@@ -100,11 +94,6 @@ digest_level: "fulltext"
   - arXiv:2409.03622v1 [physics.atom-ph]（2024-09-05），Hongyu Shi, Uwe Thumm, Kansas State University；Dated: September 6, 2024
   - 注：所提供全文在 Sec. III.C（CLC 部分）中段截断，Sec. III.D 与 Sec. IV 未见；本笔记该范围外的内容仅依据摘要陈述，未作虚构补全。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2409.03622]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -124,3 +113,10 @@ digest_level: "fulltext"
 **适用边界**：M=0 磁量子数守恒限制（圆偏/非共线扩展缺失）；DLC 近似条件在小角度/慢 IR 外失效；FE-DVR 网格与分波数收敛成本高。
 **代表作**：本文（arXiv:2409.03622）；参数基线 Ref. [2]
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2409.03622]]
+- [[general-attosecond-streaking-20260822]]
+<!-- /linsai-wikilinks -->

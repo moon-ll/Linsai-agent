@@ -1,20 +1,16 @@
 ---
-
 title: "CrSb(110)薄片中的反常横向响应与多场铁反铁磁-铁电阀值效应"
 type: "papers"
 created: "2026-09-27T10:54:10Z"
-updated: "2026-09-27T10:54:57Z"
+updated: "2026-10-10T10:54:42Z"
 tags: ["CrSb", "反铁磁", "反常霍尔效应", "MOKE", "多场调控", "自旋劈裂", "DFT+NEGF", "强场超快候选"]
-related: ["反常横向输运", "强场超快", "磁光克尔效应", "自旋-电荷-轨道耦合阀值", "铁反铁磁体(altermagnet)", "高Tc反铁磁"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "反常横向输运", "强场超快", "磁光克尔效应", "自旋-电荷-轨道耦合阀值", "铁反铁磁体(altermagnet)", "高Tc反铁磁"]
 source_raw: "2026-2607.11222-anomalous-transverse-response-and-multi-field-ferrialtermagn.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # CrSb(110)薄片中的反常横向响应与多场铁反铁磁-铁电阀值效应
@@ -79,9 +75,30 @@ review_status: "pending"
 - 蒸馏时间：2026-09-27T10:54:26Z
 - 关联提案：general-order-parameter-ultrafast-readout-20260727
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：DFT + Monte Carlo + NEGF 三板斧研究 3 层 CrSb(110) 薄片——交变磁自旋劈裂、T_N 与多场铁反铁磁-铁电阀值
+
+**原理**：对 3 原子层 CrSb(110) 薄片的计算栈分工：DFT 给基态电子结构与磁基态（交变磁自旋劈裂、磁各向异性能），Monte Carlo 给有限温度磁相变（奈尔温度），NEGF 给非平衡输运的横向反常响应（AHE），配合 MOKE 光学读出构成'电写-磁存-光读'原型。核心物性：自旋劈裂在动量空间呈交替（alternating）分布——altermagnetic 标志特征；器件概念为多场铁反铁磁-铁电阀值（multi-field ferrialtermagnetic-ferroelectric valve），电、磁、自旋自由度联合调控的逻辑/存储原型。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 自旋劈裂 | 344 meV，动量空间交替分布（altermagnetic 标志）；对应中红外波段 | 核心要点 |
+| 奈尔温度 | T_N ≈ 657 K（远高于室温；MC 模拟或实验待精读核对） | 核心要点 |
+| 体系厚度 | 3 个原子层 CrSb(110) 薄片；中等磁各向异性能（MAE） | 核心要点 |
+| 可观测响应 | MOKE（光学）+ AHE（电学）横向反常响应 | 核心要点 |
+
+**适用边界**：摘要级页面（digest_level=abstract），时间尺度信息完全缺失（开关速度、磁化翻转时间、SHG 衰减常数）；344 meV 劈裂在 657 K 高温下是否保持（声子辅助散射 robustness）未验证；T_N 是 MC 结果还是实验值待核对；MAE 具体数值与符号未给；铁电阀值的电场写入门槛未给；TW/cm² 量级强激发下 altermagnetic 序 vs 晶格 vs 磁性的破坏次序未讨论。
+**代表作**：CrSb(110) 薄片中的反常横向响应与多场铁反铁磁-铁电阀值效应（arXiv:2607.11222，2026）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[反常横向输运]]
 - [[强场超快]]
 - [[磁光克尔效应]]

@@ -154,3 +154,24 @@ merged_from: ["wiki/papers/2605.20869.md"]
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：室温 PL 决策树三步甄别协议（淬灭判据 → 应变能量窗口 → PL/AFM/TEPL 空间共定位）
+
+**原理**：仅用常规室温手段系统区分 TMD 异质结层间激子发射与应变赝像：Step 1 层内激子淬灭 ≳90% 判层间耦合与 II 型带排列成立（无淬灭即否定任何 IX 指认）；Step 2 新 PL 峰距最近层内激子 >200 meV（气泡/褶皱典型可达应变红移窗口）判'IX 兼容'，窗口内须进入 Step 3；Step 3 高光谱 PL mapping 与 AFM 形貌共定位（亚衍射极限特征用 20 nm TEPL）——信号仅在气泡/褶皱处出现即判赝像。'IX 兼容'升格为确证还需寿命/垂直偶极 Stark 位移/g 因子等直接证据。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 淬灭门槛 | ≳90%（实测：MoS₂-MoSe₂ 86%/99%；MoS₂-WSe₂ hBN 封装 >99%；PDMS 转移 99%/85%） | 研究方法/主要发现 |
+| 应变能量窗口 | 200 meV（气泡应变可达红移上限，非基本常数） | 研究方法（Step 2） |
+| TEPL 分辨率 | 20 nm 线扫（对 ~200 nm 界面气泡） | 研究方法/主要发现 |
+| 单层激子能量 | MoS₂ 1.85 eV；WSe₂ 1.66 eV；MoSe₂ 1.6 eV | 研究方法（能量校准） |
+| 确证的 KK-IX | MoS₂-MoSe₂ 1.3 eV（距 MoSe₂ 层内 300 meV）；MoS₂-WSe₂ 1 eV（距 WSe₂ 层内 600 meV） | 主要发现 |
+| 假峰溯源 | 1.59 eV 假 ΓK-IX = 气泡处应变 WSe₂：单峰红移 20–80 meV ↔ 0.2–0.7% 静水应变 | 主要发现（MoS₂-WSe₂ θ>0°） |
+
+**适用边界**：三步协议仅给'IX 兼容'而非确证（需寿命/Stark/g 因子金标准升格）；200 meV 阈值依赖气泡应变速率与底物粘附；详检体系仅 MoS₂-MoSe₂ 与 MoS₂-WSe₂（WS₂-WSe₂ 等同类争议待检）；TEPL 20 nm 未必分辨莫尔周期（几-十几 nm）。
+**代表作**：Hernández López et al., The Topography Trap: Sifting Interlayer Excitons from Strain-Related Artifacts in Real-World 2D Heterostructures（arXiv:2605.20869）
+*方法卡回补 2026-10-03*

@@ -86,3 +86,22 @@ digest_level: "fulltext"
 - [[量子几何反演]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：算符框架理论（态依赖内积 + 框架算符 F = VV†）+ Rayleigh-Ritz 谱夹逼定理（IC-POVM 经典/量子 Fisher 信息比率表征）
+
+**原理**：在 Hermitian 算符实向量空间 M 装备态依赖内积 ⟨A,B⟩_ρ = Re Tr[ρAB]，定义线性映射 Ve_i = ⟨E_i,I⟩_ρ^{−1/2}E_i，框架算符 F := VV†；关键恒等式 I_C[E,ρ] = ⟨L,F(L)⟩_ρ 而 I_Q = ⟨L,L⟩_ρ——故 I_C/I_Q 完全由 F 的谱刻画；Proposition 1——F 正定 Hermitian、本征值 ∈ [0,1]、最大本征值恒为 1 且唯一对应本征矢 I；核心定理（式 14）——λ_min(F) ≤ I_C/I_Q ≤ λ_max^(2)(F)，证明经 M₀^ρ = {I}^⊥ 零均值子空间上的 Rayleigh-Ritz 定理；λ_max^(2) 本征矢是最优参数编码方向、λ_min 本征矢是最差方向；IC-POVM 永无法饱和量子 Cramér-Rao 界（I_C = I_Q 严格不可能，比率恒 < 1）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心定理 | λ_min(F) ≤ I_C[ρ,E]/I_Q[ρ] ≤ λ_max^(2)(F)（式 14）；等号当且仅当 SLD L 与对应本征矢对齐 | 研究方法（核心定理 Theorem 1） |
+| 谱性质 | F 本征值 ∈ [0,1]；最大本征值 = 1 且唯一本征矢为恒等算符 I（非简并——Cauchy-Schwarz 饱和 + 信息完备性排除正交划分） | 研究方法（谱性质 Proposition 1） |
+| 无先验极限 | ρ = I/d 时 F 退化为 scaled frame operator；本征值全相等恢复 Fisher 对称测量（= 加权复射影 2-design）；SIC-POVM 第二大与最小特征值重合（各向同性） | 主要发现（无先验极限） |
+| 数值验证 | 2D SIC-POVM：先验 ρ = I/2 + 0.3σ_x + 0.25σ_y + 0.4σ_z 后 Bloch 球全方向 I_C/I_Q 着色与 F 谱解析预测精确一致 | 研究方法（数值验证）/主要发现 |
+
+**适用边界**：多参数推广是最有前景方向但未处理（测量不相容/参数权衡/广义 Fisher 界为核心问题）；先验信息质量的影响（参考态 ρ 不精确或有偏）未展开；限于单参数/full-rank 参考态/有限维（rank-deficient/无限维/有限统计样本复杂度未处理）；谱条件给出选 POVM 的原则性判据（本征矢对齐）但系统化构造满足条件的 POVM 仍是开放工程问题。
+**代表作**：Characterizing Fisher information of quantum measurement：框架算符谱表征下的经典/量子 Fisher 信息比率（arXiv:2512.15428）
+*方法卡回补 2026-10-03*

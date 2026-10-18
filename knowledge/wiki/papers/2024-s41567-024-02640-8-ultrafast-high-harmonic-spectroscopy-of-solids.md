@@ -78,3 +78,20 @@ digest_level: "abstract"
 - [[固体高次谐波]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：综述——固体高次谐波光谱学：能带结构/拓扑（Berry 曲率）/多体关联三大探测主线（Heide, Kobayashi, Haque, Ghimire，Nature Physics 2024）
+
+**原理**：系统梳理固体 HHG 作为超快光谱学工具（非辐射源视角）的理论框架与实验进展，三大探测对象——①电子能带结构（截止位置/多平台结构对能带色散与带隙敏感）；②拓扑性质与 Berry 曲率（偶次谐波、圆偏振选择性等对称破缺信号映射 Berry 联络/曲率贡献）；③多体关联（关联材料中谐波携带 e-e 相互作用/激子/非平衡相信息）；方法论意义：HHG 光谱同时提供亚周期时间分辨与全布里渊区动量信息——传统 ARPES 或线性光谱难以兼得；Ghimire 组（固体 HHG 开创团队）主笔的权威参考框架。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 发表信息 | Heide, Kobayashi, Haque, Ghimire, Nature Physics 20, 1546-1557 (2024) | 林赛的理解 |
+| 三大主线 | 能带结构 + 拓扑/Berry 曲率 + 多体关联 | 核心要点 |
+
+**适用边界**：摘要级页面且原文摘要为空（本页自注'具体论证和数值以通读原文为准'），章节结构、实验体系清单、对 SBE/Wannier 模型的取舍均未确认；关联材料 HHG 的讨论深度与观测量-物理量对应表待查；Berry 曲率贡献的定量（非定性）分离方案是否给出待核；2024 年后转角体系/激子 HHG 新进展需另行补链；has_pdf: false。
+**代表作**：Heide, Kobayashi, Haque, Ghimire, Ultrafast high-harmonic Spectroscopy of Solids（Nature Physics 20, 1546-1557, 2024，综述）
+*方法卡回补 2026-10-03*

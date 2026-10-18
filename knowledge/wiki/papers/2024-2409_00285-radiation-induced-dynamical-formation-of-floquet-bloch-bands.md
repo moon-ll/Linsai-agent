@@ -2,9 +2,9 @@
 title: "辐射诱导的Floquet-Bloch带在Dirac哈密顿量中的动力学形成"
 type: "papers"
 created: "2026-09-29T18:50:11Z"
-updated: "2026-09-29T18:57:24Z"
+updated: "2026-10-03T10:55:28Z"
 tags: ["Floquet物理", "Dirac材料", "TR-ARPES", "强场超快", "拓扑表面态", "非周期驱动"]
-related: ["Bi2Se3拓扑表面态", "Dirac哈密顿量", "Floquet-Bloch带", "arpes", "t-t'方法", "强场超快", "拓扑绝缘体", "时间分辨ARPES", "瞬态量子相变", "高次谐波产生"]
+related: ["Bi2Se3拓扑表面态", "Dirac哈密顿量", "Floquet-Bloch带", "arpes", "key-transient-quantum-phase-optical-20260726", "t-t'方法", "强场超快", "拓扑绝缘体", "时间分辨ARPES", "瞬态量子相变", "高次谐波产生"]
 source_raw: "2024-2409.00285-radiation-induced-dynamical-formation-of-floquet-bloch-bands.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -47,20 +47,6 @@ review_status: "pending"
 - 原始材料：2024-2409.00285-radiation-induced-dynamical-formation-of-floquet-bloch-bands.md
 - 蒸馏时间：2026-09-29T18:50:11Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Bi2Se3拓扑表面态]]
-- [[Dirac哈密顿量]]
-- [[Floquet-Bloch带]]
-- [[arpes]]
-- [[t-t'方法]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[时间分辨ARPES]]
-- [[瞬态量子相变]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +63,19 @@ review_status: "pending"
 **适用边界**：页面为标题/方法级简报（无完整 abstract 与数值，has_pdf=false）：t-t′ 方法具体实现、非周期驱动可观测判据、强场非微扰扩展均需读原文；向 Dirac/Weyl 半金属的推广未涉及。
 **代表作**：非周期驱动 Floquet-Bloch 带动力学形成理论（本文，arXiv 2409.00285）。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Bi2Se3拓扑表面态]]
+- [[Dirac哈密顿量]]
+- [[Floquet-Bloch带]]
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[t-t'方法]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[时间分辨ARPES]]
+- [[瞬态量子相变]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

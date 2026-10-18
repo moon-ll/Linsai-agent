@@ -1,18 +1,16 @@
 ---
-
 title: "2024-2406_XXXXX-non-collinear-attosecond-streaking-without-the-time-delay-sc"
 type: "papers"
 created: "2026-09-27T02:09:37Z"
-updated: "2026-09-27T04:58:06Z"
+updated: "2026-10-10T10:54:23Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2406.XXXXX-non-collinear-attosecond-streaking-without-the-time-delay-sc.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -76,12 +74,6 @@ digest_level: "abstract"
   - 原始材料：2024-2406.XXXXX-non-collinear-attosecond-streaking-without-the-time-delay-sc.md
   - 蒸馏时间：2026-09-27T02:08:44Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +84,11 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级元数据（缺 DOI、摘要、作者细节与实验数据）；方案未经实验验证，属'值得追踪的方法设想'级别；不虚构参数。
 **代表作**：待补全原始出处（占位符 2406.XXXXX）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

@@ -1,18 +1,16 @@
 ---
-
 title: "2024-PhysRevResearch_6_L012020-attosecond-pulse-isolation-via-intense-laser-field-synthesis"
 type: "papers"
 created: "2026-09-27T02:42:20Z"
-updated: "2026-09-27T04:58:12Z"
+updated: "2026-10-17T10:53:50Z"
 tags: []
-related: ["RABBITT", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["RABBITT", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-PhysRevResearch.6.L012020-attosecond-pulse-isolation-via-intense-laser-field-synthesis.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -57,15 +55,6 @@ digest_level: "abstract"
   - 原始材料：2024-PhysRevResearch.6.L012020-attosecond-pulse-isolation-via-intense-laser-field-synthesis.md
   - 蒸馏时间：2026-09-27T02:41:45Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +65,14 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（68 行，PRR L012020），场参数、等离子体密度与隔离机制定量细节均未给出。
 **代表作**：本文（Phys. Rev. Research 6, L012020 (2024)）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBITT]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

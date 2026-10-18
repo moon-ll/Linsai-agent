@@ -1,18 +1,16 @@
 ---
-
 title: "2023-nanoph-2022-0595-high-harmonic-generation-from-artificially-stacked-2d-crysta"
 type: "papers"
 created: "2026-09-27T02:21:25Z"
-updated: "2026-09-27T04:58:02Z"
+updated: "2026-10-10T10:54:21Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2023-nanoph-2022-0595-high-harmonic-generation-from-artificially-stacked-2d-crysta.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -65,9 +63,27 @@ digest_level: "abstract"
   - 原始材料：2023-nanoph-2022-0595-high-harmonic-generation-from-artificially-stacked-2d-crysta.md
   - 蒸馏时间：2026-09-27T02:20:51Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：人工堆垛 TMDC 多层的逐层分辨 HHG——层间相干叠加与层数/堆垛取向敏感性（WS₂，Heide/Weber 实验 + Rubio/Tancogne-Dejean 理论，Nanophotonics 2023）
+
+**原理**：人工堆垛（artificially stacked）而非天然块材：人为一片一片堆出多层 WS₂ 再逐层看谐波信号如何'相干地长出来'（coherent layer-by-layer buildup，最高至 19 阶）——把'层数'这个自由度交回实验者手中，为层间耦合与电子离域对固体 HHG 的贡献提供比天然样品干净得多的变量分离手段（天然块材的层间耦合/缺陷/畴结构全搅在一起）；HHG 信号对层数和堆垛取向均敏感——谐波产率携带层间电子结构/耦合信息，'用合成几何学反过来问物理问题'。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 谐波阶次 | 最高至 19 阶；层间呈相干叠加（coherent layer-by-layer buildup） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'不做推测'），泵浦条件（波长/脉宽/强度）、19 阶以外是否受损伤限制、谐波产率数值、取向依赖的具体形式均未给出；'相干层间叠加'的相位匹配条件与堆垛取向改变的物理机制（偶极耦合强度 vs 相位关系）未明；WS₂ 与 MoS₂ 同结构 HHG 对比是否已有系统数据未知；人工堆垛界面质量（扭转角无序/层间空隙）对谐波相干性的影响未评估；页面 unread 待精读。
+**代表作**：Heide, Weber 等（实验）+ Rubio/Tancogne-Dejean（理论），High-harmonic generation from artificially stacked 2D crystals（WS₂，Nanophotonics, nanoph-2022-0595, 2023）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]

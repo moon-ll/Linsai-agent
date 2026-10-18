@@ -2,9 +2,9 @@
 title: "2025-2508_19063-optical-control-over-topological-chern-number-in-moiré-mater"
 type: "papers"
 created: "2026-09-26T11:26:46Z"
-updated: "2026-09-28T04:59:01Z"
+updated: "2026-10-03T10:55:34Z"
 tags: []
-related: ["pump-probe", "强场超快", "拓扑绝缘体", "拓扑边缘态"]
+related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "拓扑绝缘体", "拓扑边缘态"]
 source_raw: "2025-2508.19063-optical-control-over-topological-chern-number-in-moiré-mater.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,6 +92,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[pump-probe]]
 - [[强场超快]]
 - [[拓扑绝缘体]]

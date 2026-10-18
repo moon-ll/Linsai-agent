@@ -77,3 +77,20 @@ digest_level: "abstract"
 - [[Berry曲率]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：相空间 Berry 几何的 sector 分解——textured 扭转双层石墨烯中混合 Berry 曲率的来源判定与 Hall 输运三通道分离
+
+**原理**：对 slow twist + heterostrain 的 textured TBG（局域能带结构随空间位置变化）做相空间几何分析：关键证明是纯几何的 tetrad/shift sector（局域规范 + lattice shift 描述应变纹理）不产生混合（动量-位置）Berry 曲率——几何改写不是拓扑响应，划清'几何伪影'与'真实相空间响应'的界线；真正的混合 Berry 曲率只能来自投影到低能子空间后出现的 mini-Dirac cone（Berry flux 集中的拓扑奇点）；Hall 响应三通道解剖：Drude、混合 Berry、BCD（Berry curvature dipole）各自独立的几何来源，可分离。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系 | textured TBG：slow twist + heterostrain，局域能带结构随空间位置变化 | 核心要点 |
+| sector 分解 | tetrad/shift sector → 零混合 Berry 曲率（几何伪影）；投影后 mini-Dirac cone → 混合 Berry 曲率唯一物理来源 | 核心要点 |
+
+**适用边界**：摘要级页面（digest_level=abstract），混合 Berry 曲率的空间分辨分布、mini-Dirac cone Berry flux 与 twist/应变梯度的标度关系均未给出定量图像；原文为输运理论、未涉及光激发/超快动力学——向强场光学外推（HHG 偏振携带混合 Berry 签名）为本页笔记作者的推测、需谨慎标注；强场非线性区混合响应是否仍可分离、BCD 是否被场重正化、Floquet 化推广均开放。
+**代表作**：Local phase-space Berry curvature and Hall transport in textured twisted bilayer graphene（arXiv:2608.30882，2026，deepxiv）
+*方法卡回补 2026-10-03*

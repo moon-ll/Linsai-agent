@@ -2,9 +2,9 @@
 title: "2026-2412_19612-attosecond-all-optical-retrieval-of-valley-polariz"
 type: "papers"
 created: "2026-08-29T17:30:44Z"
-updated: "2026-09-28T04:59:22Z"
+updated: "2026-10-15T04:54:09Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学 / 阿秒瞬态吸收 / 2D六角材料VP读出"]
-related: ["2408.03105", "Attosecond All-Optical Retrieval of Valley Polarization via Circular Dichroism in Transient Absorption", "Berry曲率", "Krausz", "arpes", "pump-probe", "固体高次谐波", "强场超快", "瞬态吸收光谱", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位"]
+related: ["2408.03105", "2412.19612", "Attosecond All-Optical Retrieval of Valley Polarization via Circular Dichroism in Transient Absorption", "Berry曲率", "Krausz", "arpes", "pump-probe", "固体高次谐波", "强场超快", "瞬态吸收光谱", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位"]
 source_raw: "2026-2412.19612-attosecond-all-optical-retrieval-of-valley-polariz.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -159,22 +159,6 @@ Gap: 2D六角材料(h-BN/MoS2)的能谷极化(VP)动力学此前所有光学读�
 - [arXiv 2412.19612](https://arxiv.org/abs/2412.19612)
 - 导入自 hermes 深度分析（2026-09-11T15:00:50Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2408.03105]]
-- [[Attosecond All-Optical Retrieval of Valley Polarization via Circular Dichroism in Transient Absorption]]
-- [[Berry曲率]]
-- [[Krausz]]
-- [[arpes]]
-- [[pump-probe]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-- [[莫尔超晶格]]
-- [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
-- [[贝里相位]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -192,3 +176,21 @@ Gap: 2D六角材料(h-BN/MoS2)的能谷极化(VP)动力学此前所有光学读�
 **适用边界**：页面提取限泵浦参数（检索精度结果在正文）；TDDFT ALDA 近似；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2412.19612）；平台：Octopus
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2408.03105]]
+- [[2412.19612]]
+- [[Attosecond All-Optical Retrieval of Valley Polarization via Circular Dichroism in Transient Absorption]]
+- [[Berry曲率]]
+- [[Krausz]]
+- [[arpes]]
+- [[pump-probe]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
+- [[莫尔超晶格]]
+- [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
+- [[贝里相位]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41467-025-56647-7-three-dimensional-mapping-of-the-altermagnetic-spin-splittin"
 type: "papers"
 created: "2026-09-26T11:05:06Z"
-updated: "2026-09-27T04:58:33Z"
+updated: "2026-10-03T10:55:35Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["arpes", "general-new-idea-20260822", "强场超快"]
 source_raw: "2025-s41467-025-56647-7-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-025-56647"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -65,12 +61,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41467-025-56647-7-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md
   - 蒸馏时间：2026-09-26T11:04:48Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +71,11 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（73 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（Nature Communications，DOI 10.1038/s41467-025-56647-7）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

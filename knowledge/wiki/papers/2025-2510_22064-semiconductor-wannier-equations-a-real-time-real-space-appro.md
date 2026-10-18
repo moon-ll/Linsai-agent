@@ -2,15 +2,17 @@
 title: "Semiconductor Wannier Equations: 实时实空间的晶体非线性光学响应方法"
 type: "papers"
 created: "2026-08-28T10:49:23Z"
-updated: "2026-09-28T04:59:08Z"
+updated: "2026-10-11T04:53:59Z"
 tags: ["半导体Wannier方程", "非线性光学", "实时实空间方法", "强场超快", "晶体光学响应", "WSL/Moiré潜在相关"]
-related: ["2510.22064", "TDDFT方法对比", "Wannier函数", "Wannier函数基组", "general-moire-strong-field-probe-20260726", "moiré强场探测", "半导体布洛赫方程", "强场超快", "强场近似", "高次谐波产生"]
+related: ["2510.22064", "TDDFT方法对比", "Wannier函数", "Wannier函数基组", "general-houston-kronig-penney-landau-zener-20261004", "general-moire-strong-field-probe-20260726", "moiré强场探测", "半导体布洛赫方程", "强场超快", "强场近似", "高次谐波产生"]
 source_raw: "2025-2510.22064-semiconductor-wannier-equations-a-real-time-real-space-appro.md"
 growth_stage: "growing"
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
+updated_at: "2026-10-11T01:01:14Z"
+merged_from: ["wiki/papers/2510.22064.md"]
 ---
 
 # Semiconductor Wannier Equations: 实时实空间的晶体非线性光学响应方法
@@ -76,6 +78,67 @@ has_fulltext: true
 - 原始材料：2025-2510.22064-semiconductor-wannier-equations-a-real-time-real-space-appro.md
 - 蒸馏时间：2026-08-28T10:49:23Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：半导体 Wannier 方程——实时实空间的晶体非线性光学响应计算框架（Molinero, Amorim, Ivanov）
+
+**原理**：以 Wannier 函数为基底建立半导体动力学方程，描述晶体在强激光场下的非线性光学响应：区别于传统 k 空间 Bloch 密度矩阵方程，直接在实空间描述电子态演化；非线性电流/极化率可拆解为 Wannier 中心内 intra-cell 贡献与 cell-to-cell hopping 贡献，物理范围涵盖二阶（shift/injection current）与三阶（HHG）响应。相对 ab initio TDDFT 参数更少（只需 Wannier 紧束缚输入）；相对 k 空间 SBE 更易处理无序、缺陷、表面、moiré 等破缺平移对称性体系（Wannier 基组天然对布里渊区折叠与杂化友好）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方法栈 | 实时（real-time）+ 实空间（real-space）+ Wannier 基组；输入为 Wannier 紧束缚模型参数 | 核心要点 |
+
+**适用边界**：页面方法内容多为笔记作者标注'推测'的合理推断（原文未精读），Berry connection/反常速度处理方式、'实空间'的精确定义（方程实空间离散 vs 仅 Wannier 基组）均需 PDF 核对；hopping 生成方法（Wannier90 最局域化判据？）决定对能带交叉/拓扑简并的描述上限；强场极限（接近带隙场强）下电离/碰撞电离是否纳入未知；实空间标度 O(N²) 还是 O(N) 未知——决定能否处理 ~10⁴ 原子 moiré 超胞；与 TDDFT/GW-BSE 的精度层级定位未给。
+**代表作**：Molinero, Amorim, Ivanov, Semiconductor Wannier Equations: a real-time real-space approach（arXiv:2510.22064，2025）
+*方法卡回补 2026-10-03*
+
+## 合并自「2510.22064」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-houston-kronig-penney-landau-zener-20261004
+
+### 研究问题（Research Question）
+本文要回答：能否为晶体中超快光-物质动力学发展一个**实空间、实时**的密度矩阵方程组——即半导体 Wannier 方程（SWEs）——以彻底回避倒易空间半导体 Bloch 方程（SBE）长期存在的**结构-规范**（structure-gauge）歧义问题？
+
+### 研究背景（Background）
+背景在于：传统基于倒易空间的 SBE 在数值实现中存在规范选择、Berry 连接与能带交叉处理上的歧义，限制了阿秒尺度晶体非线性光学响应的稳健描述。论文作者团队结合实空间半经典直觉与多体固态光学，发展了 SWEs 作为规范清洁、数值稳健的新框架；该框架面向阿秒光谱学、强场物理及固体 HHG 等前沿场景。
+
+### 研究方法（Methods）
+方法上：1) 在局域化 Wannier 基下推导电子约化密度矩阵的实时运动方程；2) 电子-电子相互作用以含时 Hartree + 静态屏蔽交换（TD-HSEX，TD-Hartree + Screened-Exchange）水平纳入；3) 退相干引入三条互补通道——纯退相干（pure dephasing）、布居弛豫（population relaxation）、与距离相关的实空间退相干（distance-dependent real-space dephasing）——为 HHG 等强场过程提供物理驱动的耗散。论文强调"实空间 + Wannier 局域化基"是去掉规范歧义的关键。
+
+### 主要发现与核心结论（Main Results）
+核心结论是：SWEs 框架成功将**实空间半经典直觉**与**多体固态光学**统一起来；以 TD-HSEX + 三通道退相干可在实空间直接处理固体 HHG；作者将之定位为倒易空间 SBE 的"规范清洁（gauge-clean）"替代方案，为阿秒光谱学与固体非线性光学响应提供了数值稳健的新工具；论文同步发布并行代码 ATATA（论文标题括注），便于社区复现与扩展。
+
+### 潜在研究方向（Future Directions）
+开放方向：1) TD-HSEX 之外的更高阶多体修正（双激子、动态屏蔽）尚未纳入，限制了强关联材料的适用性；2) 三通道退相干中的距离依赖参数需要针对不同材料体系做校准，目前缺统一标定流程；3) 论文方法尚未与 TDDFT、GW-BSE 或更先进的从第一性原理方法做系统性基准比较；4) 实空间方法的尺度可扩展性（>10⁴ 原胞）有待验证。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：半导体 Wannier 方程（SWEs）：实空间实时密度矩阵的规范清洁 HHG 框架
+
+**原理**：为晶体超快光-物质动力学发展实空间、实时的密度矩阵方程组，彻底回避倒易空间 SBE 的结构-规范歧义。核心机制：局域化 Wannier 基下推导电子约化密度矩阵实时运动方程；电子-电子相互作用以含时 Hartree + 静态屏蔽交换（TD-HSEX）水平纳入；退相干三通道（纯退相干 + 布居弛豫 + 距离依赖实空间退相干）提供物理驱动的耗散——统一实空间半经典直觉与多体固态光学，可在实空间直接处理固体 HHG；并行代码 ATATA 同步发布。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 理论框架 | 半导体 Wannier 方程（SWEs，实空间 + Wannier 局域化基） | 研究方法 |
+| 多体水平 | TD-HSEX（含时 Hartree + 静态屏蔽交换） | 研究方法 |
+| 退相干通道 | 纯退相干 + 布居弛豫 + 距离依赖实空间退相干（三通道） | 研究方法 |
+
+**适用边界**：TD-HSEX 之外的更高阶多体修正（双激子、动态屏蔽）未纳入限制强关联材料适用性；三通道距离依赖参数缺统一标定流程；与 TDDFT/GW-BSE 的系统基准未做；实空间尺度可扩展性（>10⁴ 原胞）待验证。
+**代表作**：Semiconductor Wannier equations（附 ATATA 并行代码）, arXiv:2510.22064 (2025)；general-houston-kronig-penney-landau-zener 课题文献
+*方法卡回补 2026-10-06*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -83,6 +146,7 @@ has_fulltext: true
 - [[TDDFT方法对比]]
 - [[Wannier函数]]
 - [[Wannier函数基组]]
+- [[general-houston-kronig-penney-landau-zener-20261004]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[moiré强场探测]]
 - [[半导体布洛赫方程]]

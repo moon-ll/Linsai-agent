@@ -2,9 +2,9 @@
 title: "2026-2604_10304-probing-lattice-fluctuations-using-solid-state-high-harmonic"
 type: "papers"
 created: "2026-08-29T03:33:23Z"
-updated: "2026-09-28T04:59:40Z"
+updated: "2026-10-06T04:53:56Z"
 tags: []
-related: ["Probing lattice fluctuations using solid-state high-harmonic spectroscopy", "三步模型", "光波电子学", "固体高次谐波", "固体高次谐波产生", "密度泛函微扰理论", "强场超快", "电荷密度波", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.10304", "Probing lattice fluctuations using solid-state high-harmonic spectroscopy", "三步模型", "光波电子学", "固体高次谐波", "固体高次谐波产生", "密度泛函微扰理论", "强场超快", "电荷密度波", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.10304-probing-lattice-fluctuations-using-solid-state-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -254,21 +254,6 @@ Hits both of your solid-HHG pillars. Conceptually the largest impact: 'T2 is no 
 - [arXiv 2604.10304](https://arxiv.org/abs/2604.10304)
 - 导入自 hermes 深度分析（2026-08-14T11:27:56Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Probing lattice fluctuations using solid-state high-harmonic spectroscopy]]
-- [[三步模型]]
-- [[光波电子学]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[密度泛函微扰理论]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -285,3 +270,20 @@ Hits both of your solid-HHG pillars. Conceptually the largest impact: 'T2 is no 
 **适用边界**：页面提取限方法框架开头（晶格涨落结果在后续）。
 **代表作**：本文（arXiv:2604.10304）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.10304]]
+- [[Probing lattice fluctuations using solid-state high-harmonic spectroscopy]]
+- [[三步模型]]
+- [[光波电子学]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[密度泛函微扰理论]]
+- [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

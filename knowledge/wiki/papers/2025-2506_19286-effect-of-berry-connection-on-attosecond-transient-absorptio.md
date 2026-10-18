@@ -2,9 +2,9 @@
 title: "2025-2506_19286-effect-of-berry-connection-on-attosecond-transient-absorptio"
 type: "papers"
 created: "2026-09-25T20:56:27Z"
-updated: "2026-09-28T04:58:52Z"
+updated: "2026-10-03T18:54:01Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "交变磁体", "瞬态吸收光谱", "莫尔超晶格", "量子度规"]
+related: ["2506.19286", "key-transient-quantum-phase-optical-20260726", "交变磁体", "瞬态吸收光谱", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2506.19286-effect-of-berry-connection-on-attosecond-transient-absorptio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,9 +80,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：四带密度矩阵方程（RK4）+ Berry 联络 D=0 置零对照 + Bessel 展开解析模型（有质量石墨烯 ATAS 的 Berry 联络指纹）
+
+**原理**：有质量石墨烯四带模型（芯带 g1/g2 + 价带 v + 导带 c，γ₀ = 0.1 a.u.、d = 1.42 Å）偶极近似下数值求解密度矩阵方程；关键对照手段——人为置 Berry 联络 D = 0 计算差值 ΔS_A = S − S_{A=0} 隔离 Berry 联络贡献（差值 A^k_cg = D^k_cc − D^k_gg 为规范不变量）；核心发现——打破反演对称后 ATAS 出现以泵浦基频振荡的 FFSC 分量，由 Berry 联络产生（Γ 点联络为零处两支鱼骨完全消失），与二倍频分量（van Hove 奇点有效质量产生）解耦为两个独立观测通道；解析 Bessel 展开调制参数 b = A_x(k)E_I0/ω_I——|J₁| ≫ |J₂| 时谱由 FFSC 主导；能隙增大 FFSC 被显著抑制（ξ 单调减小使相消干涉加剧）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | γ₀ = 0.1 a.u.，C-C 键长 d = 1.42 Å；芯带 ε_g = −280 eV；能隙 Δ_g = 0.15 a.u. | 研究方法（模型体系） |
+| 探测脉冲 | X 射线 τ_X = 80 as、峰值强度 1×10⁸ W/cm²、ω_X = 280 eV（芯带跃迁）、偏振垂直单层 | 研究方法（数值方法） |
+| 泵浦脉冲 | IR λ = 3000 nm、1×10¹⁰ W/cm²、cos² 包络 n = 10、偏振沿 Γ-M 方向 | 研究方法（数值方法） |
+| 弛豫参数 | Γ_g1v = Γ_g1c = Γ_g2v = Γ_g2c = 0.004 a.u.（≡Γ₀），其余 Γ 项取 0 | 研究方法（数值方法） |
+| Bessel 调制参数 | M 点：b^{M1/M3}_cg1 = 0.0755、b^{M2}_cg1 = −0.1510（|J₁|≫|J₂|，FFSC 主导）；ξ(k_M2) = 0.0015 a.u.；g2→c 通道 b = −0.0189/0.0378（鱼骨与 g1→c 反相） | 主要发现 4（解析结果定量机制） |
+
+**适用边界**：Γ 点例外（Berry 联络为零——应变/堆垛能否打开 Γ 点贡献实现全布里渊区联络谱学成像待研究）；单粒子四带密度矩阵（多体效应激子/屏蔽未计入）；弛豫 Γ₀ = 0.004 a.u. 为经验设定且芯带简化为常数偏移（真实芯带色散与退相时间对 Fano/Lorentzian 线型权重的影响未知）；能隙依赖结论基于简化五电子模型（连续 k 空间与更一般对称破缺体系如交变磁体/莫尔超晶格的普适性待验证）；更高阶谐波 N≥3 与椭圆偏振泵浦下联络-曲率通道耦合未讨论。
+**代表作**：Berry 联络对有质量石墨烯阿秒瞬态吸收光谱的影响（arXiv:2506.19286）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.19286]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
 - [[瞬态吸收光谱]]

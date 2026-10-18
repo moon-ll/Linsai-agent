@@ -2,9 +2,9 @@
 title: "Sign-resolved nanoscale readout and control of hidden antiferromagnetic spin order"
 type: "papers"
 created: "2026-09-29T18:56:16Z"
-updated: "2026-09-29T18:57:28Z"
+updated: "2026-10-10T10:54:41Z"
 tags: ["反铁磁", "非线性光学", "Néel矢量", "光学反常霍尔效应", "畴读出", "强场超快"]
-related: ["PT对称反铁磁体", "pump-probe", "光致Néel矢量探测", "强场超快", "超快磁成像", "隐藏序参量读出", "非线性霍尔效应"]
+related: ["PT对称反铁磁体", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "光致Néel矢量探测", "强场超快", "超快磁成像", "隐藏序参量读出", "非线性霍尔效应"]
 source_raw: "2026-2604.21802-sign-resolved-nanoscale-readout-and-control-of-hidden-antife.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -52,17 +52,6 @@ review_status: "pending"
 - deepXiv 评分：0.82
 - 服务提案：general-order-parameter-ultrafast-readout-20260727
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[PT对称反铁磁体]]
-- [[pump-probe]]
-- [[光致Néel矢量探测]]
-- [[强场超快]]
-- [[超快磁成像]]
-- [[隐藏序参量读出]]
-- [[非线性霍尔效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +68,16 @@ review_status: "pending"
 **适用边界**：摘要级信息极简：符号分辨的微观机制（Berry curvature dipole 类 vs dipole-magnetization 耦合、PT 对称的角色）未判断；'control'的具体路径（光致翻转/相变/瞬态读出）需核查；时间分辨率（静态还是 fs/ps 动力学）未说明；具体材料体系未指明；与 XMLD/REXS/自旋力显微镜/Kerr 方案的灵敏度对比缺失；deepXiv 0.82。
 **代表作**：符号分辨非线性霍尔 Néel 矢量读出（本文，arXiv 2604.21802）；与序参量超快读出提案直接对接。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[PT对称反铁磁体]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[pump-probe]]
+- [[光致Néel矢量探测]]
+- [[强场超快]]
+- [[超快磁成像]]
+- [[隐藏序参量读出]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

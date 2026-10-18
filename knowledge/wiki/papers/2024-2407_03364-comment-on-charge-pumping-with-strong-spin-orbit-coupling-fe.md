@@ -76,3 +76,20 @@ digest_level: "fulltext"
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：浸渐 Berry 曲率的非线性依赖分析——对'强 SOC 电荷泵浦与 HHG'线性化理论的批评（Ly 评论 Manchon & Pezo）
+
+**原理**：针对 Manchon & Pezo（PRB 109, 184409）Keldysh Green 函数电荷泵浦理论的批评：原文响应公式仅对磁动力学 m(t) 线性展开（'up to a linear order in the magnetic dynamics'），意味着理论只含 sin ωt 与 cos ωt 项、天然无法产生高次谐波——线性响应不能描述本质非线性的 HHG；正确图像：标准浸渐理论下 Berry 曲率通过 λk = √(Δ² + α_R²k² + 2Δα_R(p×z)·m(t)) 高度非线性地依赖 m(t)（Δ 为交换耦合、α_R 为 Rashba 强度），λk 正是 Rashba 体系磁动力学驱动 HHG 的主要前驱量（对应 Ly 此前引入的动力学项 √D）；进一步证据：Berry 曲率中 Δ 以高度非线性方式出现，而对方输运方程中 Δ 仅线性出现。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 关键量 | λk = √(Δ² + α_R²k² + 2Δα_R(p×z)·m(t))——浸渐 Berry 曲率对磁动力学的非线性依赖，为 HHG 前驱量 | 研究方法/主要发现 |
+| 磁进动参数化 | m(t) = (cos θ, sin θ sin ωt, −sin θ cos ωt) | 研究方法 |
+
+**适用边界**：评论文章（Comment）——只做批评与机制指认，未给出修正后的完整非线性理论（严格推导留待后续）；论证基于浸渐极限下的 Berry 曲率公式（Xiao-Chang-Niu RMP 2010 框架），浸渐近似本身在强场/快速进动极限的适用边界未讨论；数值非微扰验证（Tkwant 等含时量子输运工具对比线性/非线性电流）为建议方向、未执行；向非共线反铁磁纹理（无 SOC）与拓扑序体系的推广未做。
+**代表作**：Ly, Comment on 'Charge pumping with strong spin-orbit coupling: Fermi surface breathing, Berry curvature, and higher harmonic generation'（arXiv:2407.03364，2024，蒸馏自全文 deep-read）
+*方法卡回补 2026-10-03*

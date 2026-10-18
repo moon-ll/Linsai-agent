@@ -1,18 +1,16 @@
 ---
-
 title: "2024-2503_XXXXX-research-progress-of-isolated-attosecond-pulse-characterizat"
 type: "papers"
 created: "2026-09-26T21:04:29Z"
-updated: "2026-09-27T04:58:11Z"
+updated: "2026-10-10T10:54:26Z"
 tags: []
-related: ["FROG", "强场超快", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2503.XXXXX-research-progress-of-isolated-attosecond-pulse-characterizat.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -78,13 +76,6 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-26T21:03:44Z
   - 备注：摘要级元数据蒸馏（无全文、无摘要正文），具体数值与实验细节待原文精读后补充，confidence 相应下调。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +86,12 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级综述题录（87 行，占位符 ID），未核对原文数值对比、适用脉冲时长范围与实验验证案例。
 **代表作**：本文（arXiv:2503.XXXXX，占位符）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

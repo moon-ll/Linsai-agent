@@ -1,20 +1,16 @@
 ---
-
 title: "对称性破缺对 CrSb 交变磁性的影响与碎片化节点曲线（FNCs）的形成"
 type: "papers"
 created: "2026-09-27T10:52:41Z"
-updated: "2026-09-27T10:54:56Z"
+updated: "2026-10-10T10:54:39Z"
 tags: ["altermagnetism", "CrSb", "symmetry-breaking", "strain-engineering", "anomalous-Hall", "DFT", "nodal-curves"]
-related: ["alternagnetic order parameter", "anomalous Hall conductivity", "arpes", "topological band crossings", "ultrafast order parameter readout", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["alternagnetic order parameter", "anomalous Hall conductivity", "arpes", "general-order-parameter-ultrafast-readout-20260727", "topological band crossings", "ultrafast order parameter readout", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2602.21135-effect-of-symmetry-breaking-on-altermagnetism-in-crsb-and-fo.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.55
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 对称性破缺对 CrSb 交变磁性的影响与碎片化节点曲线（FNCs）的形成
@@ -71,12 +67,31 @@ review_status: "pending"
 - 原始材料：2026-2602.21135-effect-of-symmetry-breaking-on-altermagnetism-in-crsb-and-fo.md
 - 蒸馏时间：2026-09-27T10:52:41Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：DFT 三构型对照（pristine/空位/掺杂）+ 应变工程——CrSb 交变磁节点曲线碎片化（FNCs）与有限反常霍尔电导（Das 等）
+
+**原理**：对 CrSb 做本征、空位工程、掺杂三类构型的 DFT 对照——把'破缺强度'作为连续变量离散化采样，建立'对称性破缺 → 拓扑/输运响应'因果链；核心现象：对称性破缺后动量空间连续节点曲线碎裂为碎片化节点曲线（Fragmented Nodal Curves, FNCs），FNCs 本身是对称性破缺的指纹式特征、可被 ARPES 直接成像；应变工程被提出作为使 CrSb 获得有限反常霍尔电导（AHC）的途径——应变作为实验上可连续调节的旋钮。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 构型对照 | pristine / vacancy-engineered / doped 三类构型递进（DFT） | 核心要点 |
+| 拓扑指纹 | 连续节点曲线 → 碎片化节点曲线 FNCs（对称破缺的动量空间指纹） | 核心要点 |
+
+**适用边界**：摘要级页面（digest_level=abstract），AHC 有限值是连续打开还是阈值式打开未给；空位/掺杂/应变三通道在 AHC 上是否等效未知；纯静态 DFT、无时间维度（超快接口缺'动力学中间层'）；有限温度下 FNCs 是否被自旋涨落抹平未涉及；破缺强度与 FNC 片段长度/数目的标度关系未定量。
+**代表作**：Das 等，对称性破缺对 CrSb 交变磁性的影响与碎片化节点曲线（FNCs）的形成（arXiv:2602.21135）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[alternagnetic order parameter]]
 - [[anomalous Hall conductivity]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[topological band crossings]]
 - [[ultrafast order parameter readout]]
 - [[交变磁体]]

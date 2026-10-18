@@ -2,9 +2,9 @@
 title: "2025-2506_10038-ambient-diffusion-omni-training-good-models-with-bad-data"
 type: "papers"
 created: "2026-09-26T13:21:00Z"
-updated: "2026-09-28T04:58:51Z"
+updated: "2026-10-03T10:55:33Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["2506.10038", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2506.10038-ambient-diffusion-omni-training-good-models-with-bad-data.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -107,9 +107,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：时间条件分类器逐样本噪声水平标注 + crops 分类器局部性借域 + 扩展 ambient 目标函数（Ambient Diffusion Omni）
+
+**原理**：高噪声区：加性高斯噪声使总变差距离收缩（Theorem 4.2：dTV ≤ dTV(P,Q)·D/2σ），扩散时间足够大时损坏/干净分布趋于不可区分；时间条件分类器 c^noise 在加噪的干净/损坏样本上训练，阈值 τ = 0.5−ε 计算每个样本的最小可用噪声水平 t^min_i（逐样本自适应标注），转化为已知高斯损坏问题套扩展目标 J_ambient-o（系数 α = (σ²(t)−σ²(t^min))/σ²(t)）；低噪声区：自然图像局部性——扩散时间与最优 crop 尺寸一一映射，crops 分类器求最大可用时间 t^max_n（产生 donut paradox 中间数据空洞）；理论：扩散目标最优解与高斯核密度估计等价，混合样本算法的偏差项 n₂/(σ_t(n₁+n₂))·dTV 随噪声衰减——n₂≫n₁ 时高扩散时间下用有偏数据反而更优。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 控制实验 | CIFAR-10/FFHQ，EDM 基线；高斯模糊 σ_B = 0.4/0.6/0.8/1.0 损坏 90% 数据；仅 10% 干净 FID = 8.79；Ambient-o σ_B=0.4 → FID 0.22（平均标注 2.44）、σ_B=1.0 → 2.84 | 主要发现（控制实验） |
+| 域外借域 | 狗模型（10% 数据）FID 12.08 → 加猫数据分类器标注 FID 8.92（σ̄ = 0.09）；猫模型加野生动物数据 5.20 → 4.89 | 主要发现（域外数据实验） |
+| ImageNet-512 | CLIP-IQA top 10%/bottom 90% 划分；Ambient-o-XXL+crops Test FID 2.78 / FDDINOv2 2.53（vs EDM2-XXL 2.88/2.73；1523 Mparams，NFE 63，SOTA） | 主要发现（ImageNet-512） |
+| 文生图 | MicroDiffusion（Conceptual Captions 12M + Segment Anything 11M + JourneyDB 4.2M + DiffusionDB 10.7M，后者设 σ_min=2）；COCO FID 12.37→10.61；DINO Vendi Diversity +13%（3.22→3.65）；约 8×H100 训练 2 天 | 研究方法（实验设置）/主要发现（文生图） |
+| 融合阈值示例 | σ_B = 0.6 高斯模糊，分类器阈值 τ = 0.45 时在 σ_t = 1.64 处两分布融合 | 研究方法（高噪声区） |
+
+**适用边界**：除非 σ→∞ 分布永不完全融合（始终存在偏差）；对模糊类高频退化最有效、对色彩偏移/对比度下降/遮挡类低频退化效果差（依赖自然图像谱幂律先验）；patch 级异质退化未处理；donut paradox 数据空洞未解决；性能依赖高质量集划分方式（CLIP-IQA）；σ_min=2 未消融；移植物理谱数据前须先验证谱幂律与局部性两大先验成立。
+**代表作**：Daras, Rodriguez-Munoz, Klivans, Torralba & Daskalakis, Ambient Diffusion Omni: 用坏数据训练好模型（arXiv:2506.10038）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.10038]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

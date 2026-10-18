@@ -1,5 +1,64 @@
 # 变更记录
 
+## v7.2.30 - 2026-10-18 P0/P1 评估整改：ZCode 消费端打通 + 消费端引用守卫 + 看板 4 维化 + 章节守卫 + 周报告警化
+
+10-18 全链路评估发现 6 项质量脱钩：0 消费 worklist（307 项积压）/ 0 课题对 KB
+方法页引用 / 0 课题满足通道 B 触发条件 / 11 课题方案结构不统一 / 9/30 天
+weekly_report 落盘失败无告警 / 看板 score 单值掩盖维度瓶颈。本次 6 项
+P0-P1 整改落地。
+
+### P0 关键路径
+
+- **P0-1 ZCode worker（scripts/zcode_worker.py，v7.2.30 新建）**：补上 v7.0.7
+  方法学升级改 ZCode 任务后缺失的"项目内 worker"。3 种消费模式（distill/
+  concepts/methods）+ --batch 控制 + 幂等性（已落盘自动跳过）+ LLM
+  失败保留（重试可能成功）+ worklist 原子写。CLI 完整：
+  `--consume <type|all> --batch 5` / `--status` / `--self-check`。
+  自检 30/30 通过。
+- **P0-2 kb-methods-pack 改 wikilink 节点（scripts/kb_methods_pack.py + 新建
+  scripts/kb_pack_wikilink_guard.py）**：旧版"摘要包"文本注入后方案不强制
+  引用（11 课题 KB 方法页引用 = 0/11），新版每条用 `[[methods/<slug>]]` 与
+  `[[papers/<slug>]]` 显式节点；新增守卫 `--check-all` 校验：≥3 pass、
+  1-2 warn、0 fail。mos2 regen 验证 wikilink 节点格式正确生成。
+- **P0-3 通道 B 验收线诊断报告（memory/acceptance-line-diagnose-20261018.md）**：
+  实证 0/11 满足通道 B 触发（11 课题最新 monitor median 0.79，ACCEPT_LINE
+  0.82 高于全部中位数）——v7.2.18 评分锚定改革 + 通道 B 阈值数学不匹配。
+  三方案备选：降级阈值 / 增加 escape hatch / 评分体系先改。
+
+### P1 质量提升
+
+- **P1-1 看板 score 4 维字典（scripts/lifecycle/micro_scheduler.py）**：
+  旧版 score 单值掩盖维度瓶颈，新版同时写 `score_dims`（section_4d
+  4 维 dict）+ `weakest_dim` + `high_issues`。直接定位"哪个维度是短板"。
+- **P1-2 方案结构守卫（scripts/proposal_structure_guard.py，v7.2.30 新建）**：
+  5 章节硬模板（产出定位/立项依据/研究内容/研究方案/特色创新/预期成果），
+  关键词同义词映射（兼容"创新点"/"研究特色"等变体）。缺 2+ = fail、
+  缺 1 = warn、全过 = pass。11 课题基线：全部 fail（缺"产出定位"是 v7.0.3
+  研究手册化后新增的章节，旧方案未补）。
+- **P1-3 weekly_report 落盘失败告警化（scripts/weekend_pipeline/output_jobs.py）**：
+  落盘后立即校验文件存在 + 大小 ≥ 1KB，失败写入
+  `memory/monitor-alert-cache.json` `weekly_report_artifact_missing` 告警
+  （24h 窗口去重，与 4 类告警同源）。9/30 天落盘失败无任何告警的隐患关闭。
+
+### 评估
+
+- zcode_worker 自检 30/30 + kb_methods_pack wikilink regen 验证
+- 5 个新模块（zcode_worker / kb_pack_wikilink_guard / proposal_structure_guard
+  / acceptance_diagnose）通过 --self-check
+- 11 课题 KB 引用基线：0/11 fail（v7.2.30 改 wikilink 节点格式后下轮
+  writer 落盘前需通过守卫 ≥3 引用）
+- 11 课题方案结构基线：11/11 fail（缺"产出定位"+"特色与创新"+"预期成果"，
+  v7.2.30 守卫生效；建议 P0/P1 后续：writer 注入研究手册 5 章节硬模板）
+
+### 产物
+
+- `scripts/zcode_worker.py`（300 行，3 模式消费 + 幂等性 + 测试夹具）
+- `scripts/kb_pack_wikilink_guard.py`（200 行，--check-all + --regen + 报告）
+- `scripts/proposal_structure_guard.py`（240 行，6 章节分类 + 顺序校验）
+- `scripts/tests/test_zcode_worker.py`（30 断言：状态/3 prompt/幂等/3 消费/失败保留/consume all）
+- `memory/acceptance-line-diagnose-20261018.md`（11 课题逐条诊断 + 三方案备选）
+- `kb-methods-pack.md` ×11（v7.2.30 wikilink 节点格式 regen）
+
 ## v7.2.29 - 2026-10-18 评审团第三轮：11 课题全量深审+修改一轮
 
 用户裁决（2026-10-16「用评审团模式，逐个优化一轮所有课题」）。首次全量覆盖

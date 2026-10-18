@@ -70,3 +70,19 @@ review_status: "pending"
 - [[强场超快光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：点群表示论统一分类——非磁晶体中 SOC 诱导自旋劈裂的对称性地图（Rashba/Dresselhaus/Weyl/Ising 四类原型枚举，Yang, Fernandes, Birol）
+
+**原理**：用点群表示论对所有非磁晶体点群下的 SOC 自旋劈裂做系统分类（统一判据而非按材料家族 ad hoc 列举）：四类原型统一在对称性许可/禁止的表格中——Rashba（2D 表面/界面，结构反演破缺）、Dresselhaus（体反演破缺，闪锌矿类）、Weyl（非中心对称点群允许的线性交叉）、Ising（2H 相 TMD，局域 z 方向自旋锁定）；完整列出每类劈裂在动量空间中的节点位置、节点类型（偶然/拓扑）及保护对称操作——对识别 ARPES/自旋-ARPES/SHG 实验特征关键；应可对每个点群给出 SOC 哈密顿量允许不变量列表（构建最小耦合模型、从头算交叉验证）；明确限定非磁晶体（排除磁性点群）——反铁磁/altermagnetic 序下的劈裂需叠加 Shubnikov 磁群扩展。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 分类框架 | 点群表示论统一判据；四类原型（Rashba/Dresselhaus/Weyl/Ising）+ 节点位置/类型/保护对称操作完整枚举；限定非磁晶体 | 核心要点 |
+
+**适用边界**：摘要级页面且摘要为空（本页自注'四类枚举的具体判据、有效 k 幂次、对称性允许条件均需读全文确认'），每点群的允许不变量列表细节未给；基于单粒子 SOC 哈密顿量，电子关联（强关联 d 轨道体系、Hubbard U 与 SOC 竞争）如何修正分类未知；光场瞬态对称破缺下的'光致 Rashba'系数与瞬时电场振幅的非微扰标度律未讨论；节点湮灭/产生的拓扑相变动力学是否遵循类似通用分类未涉及；可机读 lookup table（喂给 SHG/ARPES 数据自动识别对称性）未建。
+**代表作**：Fan Yang, Rafael M. Fernandes, Turan Birol, Symmetries of spin splitting induced by spin-orbit coupling in non-magnetic crystals（arXiv:2602.12396，2026）
+*方法卡回补 2026-10-04*

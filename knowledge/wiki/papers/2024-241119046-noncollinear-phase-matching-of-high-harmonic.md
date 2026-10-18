@@ -1,20 +1,16 @@
 ---
-
 title: "固体高次谐波产生的非共线相位匹配"
 type: "papers"
 created: "2026-09-22T10:53:47Z"
-updated: "2026-09-26T04:58:22Z"
+updated: "2026-10-02T05:12:03Z"
 tags: ["固体HHG", "相位匹配", "非共线光学", "频率混合", "蓝宝石"]
-related: ["固体高次谐波", "固体高次谐波产生", "宏观相位匹配", "强场超快", "强场超快光学", "相位匹配", "频率上转换", "高次谐波产生"]
+related: ["2411.19046", "固体高次谐波", "固体高次谐波产生", "宏观相位匹配", "强场超快", "强场超快光学", "相位匹配", "频率上转换", "高次谐波产生"]
 source_raw: "2024-241119046-noncollinear-phase-matching-of-high-harmonic.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 固体高次谐波产生的非共线相位匹配
@@ -65,18 +61,6 @@ review_status: "pending"
 - 原始材料：2024-241119046-noncollinear-phase-matching-of-high-harmonic.md
 - 蒸馏时间：2026-09-22T10:53:47Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[宏观相位匹配]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[相位匹配]]
-- [[频率上转换]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +71,17 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（79 行，无研究方法节），束间夹角、场强比、作用长度等实验参数未给出；仅方法方案级描述。
 **代表作**：本文（arXiv:2411.19046）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2411.19046]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[宏观相位匹配]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相位匹配]]
+- [[频率上转换]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "自参考采样可见–VUV阿秒电场（孤子自压缩 + TDSE 校正）"
 type: "papers"
 created: "2026-09-29T04:55:30Z"
-updated: "2026-09-29T04:58:11Z"
+updated: "2026-10-10T10:54:47Z"
 tags: ["阿秒科学", "自参考测量", "孤子自压缩", "可见-VUV", "TDSE", "电场采样", "强场超快"]
-related: ["TDSE retrieval", "attosecond streaking", "self-referenced sampling", "soliton self-compression", "visible-VUV supercontinuum", "强场超快"]
+related: ["TDSE retrieval", "attosecond streaking", "general-attosecond-streaking-20260822", "self-referenced sampling", "soliton self-compression", "visible-VUV supercontinuum", "强场超快"]
 source_raw: "2026-doi-10-1088-2515-7647-ae4957-self-referenced-sampling-of-attosecond-visible-vacuum-ultrav.md"
 growth_stage: "seedling"
 confidence: 0.45
@@ -57,16 +57,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-29T04:55:30Z
 - 备注：本笔记仅基于摘要级元数据撰写，凡未在原始材料中给出的数值、波长、脉冲宽度、靶原子类型、介质类型等细节均未编入；待获取 PDF/正文后回填。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDSE retrieval]]
-- [[attosecond streaking]]
-- [[self-referenced sampling]]
-- [[soliton self-compression]]
-- [[visible-VUV supercontinuum]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +73,15 @@ review_status: "pending"
 **适用边界**：摘要级一句话元数据（deepxiv 0.86）：自参考的自洽性（孤子输出场强是否独立测过，还是由 TDSE 反演得到——若为后者 self-referenced 需打折扣）、可见-VUV 跨倍频程的转换效率/色散管理/相干性、与 d-scan/TIPTOE/SEA-F-SPIDER 的基准对比、TDSE 靶原子依赖均需全文确认；数值/波长/脉宽均未给出，未编造。
 **代表作**：可见-VUV 阿秒电场自参考采样（Dassie/Kim/Tani 等，Karpowicz 组，本文）；与 streaking 电场重建工具链直接相关。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE retrieval]]
+- [[attosecond streaking]]
+- [[general-attosecond-streaking-20260822]]
+- [[self-referenced sampling]]
+- [[soliton self-compression]]
+- [[visible-VUV supercontinuum]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

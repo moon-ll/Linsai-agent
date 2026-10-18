@@ -1,21 +1,17 @@
 ---
-
-
 title: "2016-doi-10-1088-1367-2630-18-7-073009-volkov-transform-generalized-projection-algorithm-for-attose"
 type: "papers"
 created: "2026-09-27T02:37:42Z"
-updated: "2026-09-27T04:57:58Z"
+updated: "2026-10-10T10:54:16Z"
 tags: []
-related: ["FROG", "强场超快", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2016-doi-10-1088-1367-2630-18-7-073009-volkov-transform-generalized-projection-algorithm-for-attose.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1088/1367-2630/18/7/073009"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -62,13 +58,6 @@ digest_level: "abstract"
   - 原始材料：2016-doi-10.1088-1367-2630-18-7-073009-volkov-transform-generalized-projection-algorithm-for-attose.md
   - 蒸馏时间：2026-09-27T02:37:23Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +68,12 @@ digest_level: "abstract"
 **适用边界**：摘要级来源（digest_level=abstract，仅方法学常识性推断非论文实测数据）：定量比较参数区/计算成本/收敛鲁棒性需读全文；完整矩阵元迭代计算开销高于标准 CRAB（实时诊断可行性未知）。
 **代表作**：Keathley/Bhardwaj/Moses/Laurent/Kärtner NJP 18, 073009 (2016)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

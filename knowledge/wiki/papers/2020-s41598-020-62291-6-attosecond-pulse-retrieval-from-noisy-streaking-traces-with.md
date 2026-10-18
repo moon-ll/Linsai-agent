@@ -1,21 +1,17 @@
 ---
-
-
 title: "2020-s41598-020-62291-6-attosecond-pulse-retrieval-from-noisy-streaking-traces-with"
 type: "papers"
 created: "2026-09-27T00:56:25Z"
-updated: "2026-09-27T04:57:58Z"
+updated: "2026-10-10T10:54:18Z"
 tags: []
-related: ["FROG", "强场超快", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2020-s41598-020-62291-6-attosecond-pulse-retrieval-from-noisy-streaking-traces-with.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1038/s41598-020-62291-6", "s41598-020-62291"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -69,13 +65,6 @@ digest_level: "abstract"
   - 原始材料：2020-s41598-020-62291-6-attosecond-pulse-retrieval-from-noisy-streaking-traces-with.md
   - 蒸馏时间：2026-09-27T00:56:05Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +81,12 @@ digest_level: "abstract"
 **适用边界**：摘要级薄卡（标题级信息，confidence 0.55）：无摘要正文/定量结果/训练验证方案/对比基线；输入是原始条纹图、角分辨谱还是能谱投影未明；库仑-激光耦合是写入网络结构、训练目标还是后验约束未明；训练数据模拟/实验来源与 domain gap 处理未明；与 FROG-CRAB/ePIE/贝叶斯推断的公平对比缺失；生成模型输出物理貌似但错误脉冲的风险与守恒量约束未讨论。
 **代表作**：Sci. Rep. (2020), DOI: 10.1038/s41598-020-62291-6；关联课题 general-attosecond-streaking-20260822
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

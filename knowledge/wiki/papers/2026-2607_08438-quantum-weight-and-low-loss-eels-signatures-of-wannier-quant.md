@@ -2,9 +2,9 @@
 title: "2026-2607_08438-quantum-weight-and-low-loss-eels-signatures-of-wannier-quant"
 type: "papers"
 created: "2026-09-26T11:21:11Z"
-updated: "2026-09-28T05:00:03Z"
+updated: "2026-10-17T10:54:09Z"
 tags: []
-related: ["arpes", "强场超快", "莫尔超晶格", "量子几何反演", "量子度规"]
+related: ["arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "莫尔超晶格", "量子几何反演", "量子度规"]
 source_raw: "2026-2607.08438-quantum-weight-and-low-loss-eels-signatures-of-wannier-quant.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,10 +88,33 @@ digest_level: "fulltext"
   - arXiv:2607.08438v1 [cond-mat.mtrl-sci]（2026-07-09 提交，正文标注 2026-07-10）；作者：Vinayak M. Kulkarni（Independent Researcher, Vienna）与 Sharona Horta（IST Austria）
   - ⚠ 元数据核对备注：系统 frontmatter 中 authors 标注为 "Berritta et al."，与论文全文实际作者（Kulkarni & Horta）不符，DOI 为空；按纪律保持原样并在此标注，以全文为准。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：32 带 Wannier 哈密顿量 + 占据流形 restricted 量子权重（SWM 求和规则）+ 轨道分辨 Hubbard-Hartree 自能 + 低损耗 EELS 谱矩预言（黑磷量子几何）
+
+**原理**：32 带 Wannier 哈密顿量由常规晶胞 8 个 P 原子 s/p 投影构造（QE+Wannier90）；几何用投影算符规范不变形式 g = ½Tr[∂_iP∂_jP]、Ω = −iTr[P[∂_iP,∂_jP]]，解析导数完全避免有限差分；单带度规在折叠简并面与价带内近简并环发散 → 转向占据流形度规 G^occ = ½ReTr[∂P∂P]，方向量子权重 K_ii = ∫G^occ_ii ∝ ∫Reσ_ii(ω)/ω（SWM 求和规则），restricted 量子权重 K_ii(ω_c) 与截断求和规则逐对严格成立；弱耦合动量壳分析识别主导静态轨道通道 → 轨道分辨 Hubbard-Hartree 自能 Σ_o = (U/2)(n_o−n̄) 自洽求解；由低损耗 EELS loss 函数 Im[−1/ε] 经 Kramers-Kronig 分析得 Im ε 与谱矩对照。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 结构参数 | a = 3.3136、b = 10.473、c = 4.3763 Å，u = 0.10168、v = 0.08056；s 类 Wannier 展宽 1.45 Å²、p 类 2.18–2.49 Å² | 研究方法（材料模型/模型质量） |
+| restricted 量子权重（Å⁻¹，ω_c = 0.20 eV，21³ 网格） | U=0：K_xx = 0.1094(3)，K_yy = 0.4278(11)，K_zz = 0.1063(6)；U=2 eV：0.1091/0.4287/0.1070；行间差异定到 ~0.001 | 主要发现（restricted 方向量子权重表） |
+| 面内近各向同性 | K_zz/K_xx = 0.972±0.005（起始二色性被高能区 zigzag 权重补偿，积分几何 3% 内平衡）；K_xx/K_yy = 0.255 | 主要发现（面内近各向同性是核心结果） |
+| 谱软几何刚 | indirect gap：U=1 eV 软 −46 meV、U=2 eV −118 meV（线性外推 U~3.4 eV 闭合，仅诊断）；direct gap 惰性（−0.6/−3.1 meV）；U=2 eV 时 |ΔK_ii/K_ii| ≤ 0.7% | 主要发现（相互作用重整化） |
+| 相互作用指纹 | d(K_zz/K_xx)/dU ≈ +0.46% eV⁻¹（24 个独立离散化两位数字相同、无一非单调）；ΔK_zz = +0.65%、ΔK_xx = −0.2%（U=2 eV） | 主要发现（解析出的相互作用指纹） |
+| 计算资源 | 全部在 Apple M2 MacBook 个人电脑完成（未用 HPC）；洛伦兹展宽 η = 20 meV | 研究方法（介电响应/计算资源） |
+
+**适用边界**：Wannier 速度的位置算符修正待做（K_yy 仅 provisional）；轨道分辨 Hartree 只是弱耦合主导通道的 Wannier 级实现（动力学关联/顶点修正/双计数未处理，U~3.4 eV 带隙闭合仅模型诊断）；介电响应缺局域场/激子/有限 q/有限厚度（等离激元峰仅定性）；PBE 近带隙口袋采样依赖使 unrestricted 量子权重非 well-posed；作者元数据冲突（frontmatter 'Berritta et al.' vs 全文实际 Kulkarni & Horta，待治理复核）。
+**代表作**：Kulkarni & Horta, 黑磷中 Wannier 量子几何的量子权重与低损耗 EELS 特征（arXiv:2607.08438）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子几何反演]]

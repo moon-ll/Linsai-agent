@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2021-2109_15291-all-optical-probe-of-three-dimensional-topological-insulator"
 type: "papers"
 created: "2026-09-26T23:32:33Z"
-updated: "2026-09-27T04:57:59Z"
+updated: "2026-10-12T18:59:31Z"
 tags: []
-related: ["All-optical probe of three-dimensional topological insulators based on high-harmonic generation by circularly-polarized laser fields", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2109.15291", "All-optical probe of three-dimensional topological insulators based on high-harmonic generation by circularly-polarized laser fields", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "拓扑绝缘体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2109.15291-all-optical-probe-of-three-dimensional-topological-insulator.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1021/acs.nanolett.1c02145"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2109.15291.md"]
-
-
-
 ---
 
 • # 基于圆偏振激光高次谐波探测三维拓扑绝缘体（Bi₂Se₃）：偏振椭圆率反常增强作为拓扑的全光学探针
@@ -204,19 +198,6 @@ HHG 自 2011 年 Ghimire 等在 ZnO 中首次实现固体 HHG（Nature Physics 7
 
 <!-- methods-backfill:v1 -->
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[All-optical probe of three-dimensional topological insulators based on high-harmonic generation by circularly-polarized laser fields]]
-- [[arpes]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -240,3 +221,18 @@ HHG 自 2011 年 Ghimire 等在 ZnO 中首次实现固体 HHG（Nature Physics 7
 **适用边界**：适用：3D TI 表面态拓扑指纹的非微扰 HHG 探测；不适用：体能带主导 HHG（需隔离表面态贡献）；MIR 波长范围受 DFG 限制。
 **代表作**：作者 2021 (arXiv:2109.15291) — 首次以 MIR HHG + 方位/偏振双扫描反演 3D TI 表面态拓扑指纹。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2109.15291]]
+- [[All-optical probe of three-dimensional topological insulators based on high-harmonic generation by circularly-polarized laser fields]]
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

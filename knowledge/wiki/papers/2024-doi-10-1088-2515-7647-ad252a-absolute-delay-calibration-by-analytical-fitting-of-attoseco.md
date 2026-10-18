@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-doi-10-1088-2515-7647-ad252a-absolute-delay-calibration-by-analytical-fitting-of-attoseco"
 type: "papers"
 created: "2026-09-26T13:48:18Z"
-updated: "2026-09-27T04:58:13Z"
+updated: "2026-10-03T10:55:30Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-doi-10-1088-2515-7647-ad252a-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1088/2515-7647-ad252a-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -62,12 +58,6 @@ digest_level: "abstract"
   - 原始材料：2024-doi-10.1088-2515-7647-ad252a-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md
   - 蒸馏时间：2026-09-26T13:47:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +74,11 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（70 行），解析拟合函数形式与误差分析需读原文；与 CENTURION/PROOF/PCGPA 等方法的兼容性未给出。
 **代表作**：本文（J. Phys. B，DOI 10.1088/2515-7647/ad252a）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

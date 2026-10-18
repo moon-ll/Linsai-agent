@@ -2,9 +2,9 @@
 title: "2011-1104_5086-vectorial-phase-retrieval-for-linear-characterization-of-att"
 type: "papers"
 created: "2026-08-29T15:35:20Z"
-updated: "2026-09-28T04:58:03Z"
+updated: "2026-10-18T04:53:19Z"
 tags: []
-related: ["FROG", "RABBITT", "arpes", "莫尔超晶格"]
+related: ["1104.5086", "FROG", "RABBITT", "arpes", "莫尔超晶格"]
 source_raw: "2011-1104.5086-vectorial-phase-retrieval-for-linear-characterization-of-att.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-18T01:00:20Z"
+merged_from: ["wiki/papers/1104.5086.md"]
 ---
 
 • # Vectorial Phase Retrieval for Linear Characterization of Attosecond Pulses
@@ -109,9 +111,59 @@ digest_level: "fulltext"
 **代表作**：arXiv:1104.5086；对齐 CO₂ HHG 模拟数据（已发表）
 *方法卡回补 2026-09-27*
 
+
+## 合并自「1104.5086」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-ssh-weyl-20260920
+
+**标题：** Vectorial Phase Retrieval for Linear Characterization of Attosecond Pulses
+
+### 研究问题（Research Question）
+论文提出一种用于表征阿秒脉冲时间波形的全新线性、全光学方法，目标是克服现有阿秒脉冲时域表征技术灵敏度有限、实验装置复杂两大瓶颈，让阿秒脉冲的矢量电场（振幅+偏振+相位）能够被完整反演重建。
+
+### 研究背景（Background）
+背景建立在 HHG 产生阿秒脉冲后的诊断需求上——阿秒脉冲波形本身携带原子分子电子结构与超快动力学信息，是 EUV 光子学和泵浦-探测实验的关键工具；但当时主流的 RABBITT、CRAB 等 streaking 方案对弱信号不灵敏且需光电子谱仪，限制了在低产额或特殊偏振态脉冲上的应用。
+
+### 研究方法（Methods）
+作者借鉴相干衍射成像中广泛使用的多维相位恢复算法（phase retrieval），设计了一种基于两束阿秒源光谱干涉的"矢量相位恢复"方案：通过对两束阿秒脉冲的光谱偏振测量，利用其时间局域性（well confined in time）作为强约束，将脉冲的振幅与相位从干涉光谱中同时反解出来；该方法是纯线性、全光学的，不需要光电子测量。
+
+### 主要发现与核心结论（Main Results）
+论文以数值模拟验证：利用光谱偏振干涉的相位恢复算法，可以成功重建出由排列（aligned）CO₂ 分子 HHG 产生的阿秒脉冲的完整时域轮廓（包括振幅和偏振随时间演化），证明了该方法在分子 HHG 体系中的可行性。
+
+### 潜在研究方向（Future Directions）
+论文开放方向包括：将该方法拓展到其他分子体系与更宽带宽（软 X 射线波段）、与实验装置集成的可行性分析、以及与 streaking 方法的精度对比；其线性、全光学特性为小型化阿秒诊断仪和在低重复频率/低光子数条件下的应用打开了道路。
+
+---
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒脉冲矢量相位恢复（Vectorial Phase Retrieval）：线性全光学振幅+偏振+相位同时反演
+
+**原理**：借鉴相干衍射成像的多维相位恢复算法，设计基于两束阿秒源光谱干涉的矢量相位恢复方案：通过光谱偏振测量 + 阿秒脉冲时间局域性（well confined in time）作为强约束，从干涉光谱同时反解脉冲的振幅、偏振与相位。纯线性、全光学，不需要光电子谱仪——克服 RABBITT/CRAB 等 streaking 方案灵敏度有限与装置复杂的瓶颈。数值验证：成功重建排列 CO₂ 分子 HHG 产生的阿秒脉冲完整时域轮廓（振幅+偏振随时间演化）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方案 | 两束阿秒源光谱干涉 + 相位恢复算法（时间局域性强约束） | 研究方法（Methods） |
+| 特性 | 纯线性、全光学、无光电子测量 | 研究方法（Methods） |
+| 数值验证 | 排列 CO₂ 分子 HHG 阿秒脉冲时域轮廓重建 | 主要发现与核心结论 |
+
+**适用边界**：数值模拟验证（无实验演示）；向其它分子体系/软 X 射线宽带/实验装置集成与 streaking 精度对比为开放方向。
+**代表作**：arXiv:1104.5086, Vectorial phase retrieval for linear characterization of attosecond pulses
+*方法卡回补 2026-10-14*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1104.5086]]
 - [[FROG]]
 - [[RABBITT]]
 - [[arpes]]

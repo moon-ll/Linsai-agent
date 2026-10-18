@@ -2,9 +2,9 @@
 title: "2025-2504_08199-contrasting-light-induced-spin-torque-in-antiferromagnetic-a"
 type: "papers"
 created: "2026-08-29T11:12:01Z"
-updated: "2026-09-28T04:58:45Z"
+updated: "2026-10-04T04:54:17Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "贝里联络"]
+related: ["强场超快", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2025-2504.08199-contrasting-light-induced-spin-torque-in-antiferromagnetic-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,10 +68,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：122 磁点群枚举 + Kubo 二阶微扰 + k·p 模型 + DFT/Wannier90——线偏振光诱导自旋矩区分反铁磁与交变磁（量子度规驱动的光学序参量读出）
+
+**原理**：用线偏振光（LPL）二阶非线性响应区分两种零净磁化共线磁体：二阶自旋力矩 δm_c = τη^S_ab(ω)E_aE_b，susceptibility η^S 正比于量子几何张量 g^{ab}_mn = {r^a_mn, r^b_nm}（带间贝里联络反对称组合），τ 为载流子寿命；对称性判据：η^S 为 P-偶、T-奇、PT-奇——对 122 个磁点群完整枚举：AM（M_I 或 M_III^(2)）可产生有限总磁化力矩 δm（11 个零平衡磁化却允许有限 η 的中心对称 MPG），PT 不变 AFM（21 个）与灰群 M_II（32 个）中 δm 严格为零但仍可产生 Néel 矢量力矩 δn——δm 是 AM 的指纹、δn 在 AFM/AM 均可出现、非磁材料为零；受群论保护、比反常霍尔更普适。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| k·p 模型参数 | AFM：H = −2t cos(kx/2)cos(ky/2)τ_x + J_ex τ_zσ_n + λ_SOC(sin kx τ_zσ_y − sin ky τ_zσ_x)，J_ex = 0.5t、λ_SOC = 0.2t、θ_n = π/6、φ_n = π/4、ℏω = 1.0t；AM：J_ex = 0.4Λ、λ_SOC = 0.2Λ、ℏω = 2.0Λ | 研究方法 |
+| FeSe 单分子层（AFM） | 总 η 恒为零、仅有限 ζ；ℏω = 0.28 eV 时 ζ 可达 10 µB·nm²/V²·ps；取 E = 0.1 V/nm、τ = 0.1 ps，Néel 矢量变化 1×10⁻² µB（偏转约 2°，实验可测）；δn 随光强线性增强（二阶过程） | 主要发现 |
+| V₂Se₂O 单分子层（AM） | 同时出现有限 δm 与 δn；ℏω = 2.2 eV、E = 0.1 V/nm 下总诱导磁矩达 0.03 µB（φ_δm = 1.117π、θ_δm = 0.833π，单元胞内可探测自旋倾斜） | 主要发现 |
+
+**适用边界**：仅考虑自旋极化贡献、忽略轨道矩（非自旋极化/顺磁材料中轨道矩可能占主导需定量评估）；局限于共线自旋构型（Kagome 非共线 AFM、层状 C/G 型 AFM 局域扇区、非共线 AM 推广待研究）；仅计算 FeSe 与 V₂Se₂O 两个二维体系（CrSb/MnTe/MnTe₂/RuO₂ 及三维/异质结待验证）；Kubo 公式为稳态/退相干时间尺度响应——向飞秒-阿秒泵浦-探测信号转化及 dephasing 动力学未做；有限温度/衬底/应变/缺陷/堆叠对 η 与 ζ 的影响未知；实验实现（电流读取/磁光或 X 射线探测/热与非热分离）均未完成。
+**代表作**：Contrasting light-induced spin torque in antiferromagnetic and altermagnetic materials（122 MPG 枚举 + Kubo + DFT/Wannier90，arXiv:2504.08199，蒸馏自全文 deep-read）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[贝里联络]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

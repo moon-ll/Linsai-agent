@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2402_15616-minimal-models-for-altermagnetism"
 type: "papers"
 created: "2026-09-26T10:51:09Z"
-updated: "2026-09-26T10:57:14Z"
+updated: "2026-10-03T10:55:27Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["2402.15616", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
 source_raw: "2024-2402.15616-minimal-models-for-altermagnetism.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Minimal Models for Altermagnetism（交变磁性的最小模型）
@@ -111,9 +107,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：对称性框架系统构建 40 空间群最小紧束缚模型（P=S+hS → Γ_N → f_ΓN(k)）+ RPA/自洽 Hartree-Fock 磁化率分析 + RuO₂ DFT 对照
+
+**原理**：选取全部含反演对称、磁原子占据 multiplicity 为 2 反演 Wyckoff 位点的中心对称空间群（40 个，27 个本原原胞构型）；由 P = S + hS 确定 Néel 序对称指标 Γ_N（P 的不可约表示：S 元素 character +1、hS 元素 −1），自旋劈裂形式 f_ΓN(k)σ⃗；最小模型 H = ε₀,ₖ + t_x,ₖτ_x + t_z,ₖτ_z + τ_yλ⃗ₖ·σ⃗ + τ_zJ⃗·σ⃗——交变磁劈裂来自 t_z,ₖJ⃗·σ⃗ 乘积项，是 Néel 序（主序参量）× 局域点群对称破缺协同（Ginzburg-Landau 双线性耦合）的微观实现；Weyl 平面（t_z=0，对称性强制）与 Weyl 线（t_x=0 且 t_z=±|J|，非对称性强制）两类简并；交变磁通道磁化率含带间+带内贡献，带简并放大带间磁化率——非对称空间群的节平面/van Hove 奇点稳定交变磁（解释 MAGNDATA 53 个候选中 52 个属非对称空间群的统计）；全 BZ 动量依赖 SOC 的 Berry 曲率解析式为 SOC 线性函数（区别此前二次型），解释交变磁体大晶体霍尔效应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型体系 | 40 个中心对称空间群、27 个本原原胞构型；覆盖单斜（SG 11–15）/正交（49–74）/四方/菱方/六方/立方；d/g/i 波 | 研究方法（模型构造） |
+| SG 136 代表例 | t_x,ₖ = t₀cos(kx/2)cos(ky/2)cos(kz/2)；t_z,ₖ = t_z0 sin kx sin ky（B2g d 波）；J_z = 0.2 eV 标度重现 RuO₂ M–Γ/A–Z 劈裂 | 研究方法（代表例） |
+| 2D 对照 | 同等自旋劈裂所需 U：非对称 SG 136 为 1.017 vs 对称 SG 123 为 1.72；参数 {t₁,t₂,t₃,t₄,µ} = {−0.1, 0.1, 1.7, 0.3, 0.2}，J_z = 0.2 | 研究方法（对称 vs 非对称对照） |
+| RPA/HF 条件 | RPA：U = 1.8，T = 0.02，nk = 60³（交变磁通道 q→0 发散、主导不稳定性）；自洽 HF：T = 0.02，nk = 40³（交变磁临界相互作用恒小于铁磁） | 研究方法（磁化率与不稳定性分析） |
+| 材料统计 | MAGNDATA 筛查 62 个交变磁候选；53 个反演对称候选中 52 个属非对称空间群 | 研究背景/主要发现 5 |
+
+**适用边界**：限 S 的非简并轨道不可约表示（e_g/t_2g 简并轨道模型不再'最小'，一般推广待建）；线性 SOC-Berry 曲率表达式的定量检验（数值系数、与 RuO₂ 晶体霍尔实验比照）与 SOC 较大时高阶修正范围未知；multiplicity >2 的 Wyckoff 位点、非中心对称空间群、非共线交变磁序不在框架内；静态平均场层面（有限温相变、自旋动力学、光场耦合非平衡响应未含）；可见全文在第四节解析推导中段截断（Berry 曲率定量细节需回查原文）。
+**代表作**：Minimal Models for Altermagnetism（arXiv:2402.15616）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2402.15616]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]

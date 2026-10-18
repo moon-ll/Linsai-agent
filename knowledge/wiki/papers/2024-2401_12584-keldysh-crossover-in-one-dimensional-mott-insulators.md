@@ -2,9 +2,9 @@
 title: "2024-2401_12584-keldysh-crossover-in-one-dimensional-mott-insulators"
 type: "papers"
 created: "2026-09-26T21:12:39Z"
-updated: "2026-09-28T04:58:16Z"
+updated: "2026-10-03T10:55:27Z"
 tags: []
-related: ["2401.12584", "pump-probe", "强关联体系", "贝里联络", "高次谐波产生"]
+related: ["2401.12584", "key-transient-quantum-phase-optical-20260726", "pump-probe", "强关联体系", "贝里联络", "高次谐波产生"]
 source_raw: "2024-2401.12584-keldysh-crossover-in-one-dimensional-mott-insulators.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,6 +122,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2401.12584]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[pump-probe]]
 - [[强关联体系]]
 - [[贝里联络]]

@@ -2,9 +2,9 @@
 title: "关联电子将X射线高次谐波产生推过单电子极限"
 type: "papers"
 created: "2026-09-29T10:55:50Z"
-updated: "2026-09-29T10:58:24Z"
+updated: "2026-10-03T10:55:42Z"
 tags: ["高次谐波产生", "强场物理", "X射线光源", "关联电子效应", "水窗波段", "UV驱动HHG"]
-related: ["Corkum", "三步模型", "多电子关联动力学", "孤立阿秒脉冲", "强场超快", "瞬态量子相位光学", "自由电子激光", "非微扰强场理论", "高次谐波产生", "高次谐波切割定律"]
+related: ["Corkum", "key-transient-quantum-phase-optical-20260726", "三步模型", "多电子关联动力学", "孤立阿秒脉冲", "强场超快", "瞬态量子相位光学", "自由电子激光", "非微扰强场理论", "高次谐波产生", "高次谐波切割定律"]
 source_raw: "2026-s41566-026-01976-2-correlated-electrons-extend-x-ray-high-harmonic-generation-b.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -56,20 +56,6 @@ review_status: "pending"
 - 原始材料：2026-s41566-026-01976-2-correlated-electrons-extend-x-ray-high-harmonic-generation-b.md
 - 蒸馏时间：2026-09-29T10:55:50Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[三步模型]]
-- [[多电子关联动力学]]
-- [[孤立阿秒脉冲]]
-- [[强场超快]]
-- [[瞬态量子相位光学]]
-- [[自由电子激光]]
-- [[非微扰强场理论]]
-- [[高次谐波产生]]
-- [[高次谐波切割定律]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +73,19 @@ review_status: "pending"
 **适用边界**：5.5Up 标度的普适性未证（仅氦一双电子体系，多电子原子/分子的切割常数未知）；双电子复合的微观图像（一电子先激发另一回碰、还是两电子协同发射）需正文 TDSE 细节；次级平台的产率与相干性（能否支持孤立阿秒脉冲合成）未给；与固体 HHG 超 3.2Up 机制（能带/Berry 曲率）的竞争互补关系未讨论；次级平台的偏振/相位依赖细节摘要未给。
 **代表作**：关联电子扩展 X 射线 HHG（Wang et al. 2026，本文，Nat. Photonics s41566-026-01976-2）；桌面级水窗气体 HHG 光源的可行化路径。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[三步模型]]
+- [[多电子关联动力学]]
+- [[孤立阿秒脉冲]]
+- [[强场超快]]
+- [[瞬态量子相位光学]]
+- [[自由电子激光]]
+- [[非微扰强场理论]]
+- [[高次谐波产生]]
+- [[高次谐波切割定律]]
+<!-- /linsai-wikilinks -->

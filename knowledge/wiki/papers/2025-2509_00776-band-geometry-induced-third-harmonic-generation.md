@@ -2,9 +2,9 @@
 title: "Band Geometry Induced Third-Harmonic Generation（能带几何诱导的三次谐波产生）"
 type: "papers"
 created: "2026-08-25T04:51:22Z"
-updated: "2026-09-28T04:59:01Z"
+updated: "2026-10-15T04:54:07Z"
 tags: ["论文精读", "量子度规", "能带几何", "三次谐波产生", "非线性光学", "固态HHG", "deepxiv-论文库"]
-related: ["Berry曲率", "general-bsv-driven-hhg-quantum-20260726", "χ^(3)非线性极化率", "明亮压缩真空(BSV)", "量子几何张量", "量子度规", "量子度规偶极", "高次谐波产生"]
+related: ["Band Geometry Induced Third-Harmonic Generation", "Berry曲率", "general-bsv-driven-hhg-quantum-20260726", "χ^(3)非线性极化率", "明亮压缩真空(BSV)", "量子几何张量", "量子度规", "量子度规偶极", "高次谐波产生"]
 source_raw: "2025-2509.00776-band-geometry-induced-third-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -30,9 +30,27 @@ has_fulltext: true
 - **概念框架**：
   - 量子几何张量 =
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：能带几何（量子度规）诱导三次谐波产生（理论联系）
+
+**原理**：建立量子度规（量子几何张量的对称部分）与三阶非线性光学响应（THG，χ⁽³⁾）的直接联系——χ⁽³⁾ 的几何起源是强场谐波谱中几何信号解读的微扰极限基准：低阶响应的几何延续还是强场区新物理的判定锚点。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 唯一确认主张 | 能带几何（量子度规）诱导三次谐波产生，建立量子度规与非线性光学响应的直接联系 | 核心要点（摘要句） |
+
+**适用边界**：页面自注：库内仅题目、作者与一句话摘要（无 PDF），笔记一半基于 Agarwal 组系列工作脉络（量子度规与非线性输运/光学响应）一半为强场方向判断，'量子几何张量'小节被截断；细节待 arXiv 原文核实，不做外推。
+**代表作**：Band Geometry Induced Third-Harmonic Generation, arXiv:2509.00776 (2025)
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Band Geometry Induced Third-Harmonic Generation]]
 - [[Berry曲率]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[χ^(3)非线性极化率]]

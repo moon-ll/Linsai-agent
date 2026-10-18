@@ -1,20 +1,16 @@
 ---
-
 title: "Moiré拓扑与非共线自旋轨道耦合——扭曲结构中的拓扑平带"
 type: "papers"
 created: "2026-09-27T12:01:11Z"
-updated: "2026-09-27T12:03:56Z"
+updated: "2026-10-10T10:54:45Z"
 tags: ["moiré拓扑", "非共线SOC", "平带", "Type-II-SOC", "HgI2/PbI2", "强场超快"]
-related: ["Type-II自旋轨道耦合", "arpes", "moiré平带", "强场超快", "强场驱动拓扑相变", "拓扑绝缘体", "非共线自旋纹理"]
+related: ["Type-II自旋轨道耦合", "arpes", "general-mos2-20260905", "moiré平带", "强场超快", "强场驱动拓扑相变", "拓扑绝缘体", "非共线自旋纹理"]
 source_raw: "2026-2609.10720-moiré-topology-in-twisted-structures-with-noncollinear-spin.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Moiré拓扑与非共线自旋轨道耦合——扭曲结构中的拓扑平带
@@ -52,17 +48,6 @@ review_status: "pending"
 - 原始材料：2026-2609.10720-moiré-topology-in-twisted-structures-with-noncollinear-spin.md
 - 蒸馏时间：2026-09-27T12:01:11Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Type-II自旋轨道耦合]]
-- [[arpes]]
-- [[moiré平带]]
-- [[强场超快]]
-- [[强场驱动拓扑相变]]
-- [[拓扑绝缘体]]
-- [[非共线自旋纹理]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +65,16 @@ review_status: "pending"
 **适用边界**：摘要级信息：平带宽度与能隙数值、拓扑不变量具体类型、六角对称破缺程度均未给出；强场 Floquet 调控与 HHG 读出为推断性关联，需读原文核实。
 **代表作**：HgI2/PbI2 Type-II SOC 双层（本文，摘要级）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Type-II自旋轨道耦合]]
+- [[arpes]]
+- [[general-mos2-20260905]]
+- [[moiré平带]]
+- [[强场超快]]
+- [[强场驱动拓扑相变]]
+- [[拓扑绝缘体]]
+- [[非共线自旋纹理]]
+<!-- /linsai-wikilinks -->

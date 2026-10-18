@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2407_11288-zero-shot-adaptation-for-approximate-posterior-sampling-of-d"
 type: "papers"
 created: "2026-09-26T20:55:03Z"
-updated: "2026-09-27T04:58:07Z"
+updated: "2026-10-03T10:55:28Z"
 tags: []
-related: ["强场超快"]
+related: ["2407.11288", "强场超快"]
 source_raw: "2024-2407.11288-zero-shot-adaptation-for-approximate-posterior-sampling-of-d.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Zero-Shot Adaptation for Approximate Posterior Sampling of Diffusion Models in Inverse Problems（ZAPS）
@@ -118,8 +114,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：ZAPS：零样本测试时训练（算法展开 + 测量一致性损失自动学习似然权重 + 小波对角化 Fisher 矩阵）
+
+**原理**：把扩散模型后验采样的反向过程按算法展开固定为 S 步网络，交替执行 score model sampling（DDPM 无条件更新）与 likelihood guidance（式 20 似然项加权更新）；唯一可学习参数是各时间步似然权重 {ζt} 与小波对角矩阵 {Dt}，用测量一致性损失 L = ‖y−Ax₀‖₂² 在推理时对当前输入零样本微调若干 epoch——不重新训练无条件扩散模型、不反向传播穿过 score 网络；对数先验 Hessian（观测 Fisher 信息矩阵）用固定正交 Daubechies-4 DWT 近似对角化、只学习对角元（廉价二阶近似）；使非规则噪声调度（低噪声段密集采样）首次可用于扩散逆问题，固定 20–50 步采样即达 SOTA 重建质量。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数据与噪声 | FFHQ / ImageNet 256×256×3（各 1000 张验证图，归一化 [0,1]）；高斯噪声 σ = 0.05 | 方法（参数表） |
+| 默认配置 | 30 步，非规则调度 '15,10,5'，微调 10 epochs，总 NFE = 300 | 方法（参数表） |
+| 算子 | 高斯模糊 61×61（σ=3.0）；随机修复 70% 或 128×128 方形；运动模糊 61×61 强度 0.5；bicubic ×4 超分辨 | 方法（参数表） |
+| 定量对比（高斯模糊） | ZAPS LPIPS 0.121 / SSIM 0.757 / PSNR 26.06 dB vs DPS 0.128 / 0.718 / 25.20（其余 DDRM/MCG/Score-SDE 更差） | 主要发现 |
+| 计算代价 | ZAPS 300 NFE / 14.71 s vs DPS 1000 NFE / 47.25 s（采样步数减 ~33×，含微调整体加速约 3×） | 主要发现（Tab. 3） |
+| 等 NFE 消融 | NFE = 100/300/500 下非规则调度均优于 DPS 与 ΠGDM（如超分辨 NFE=500：0.095/26.26 dB vs ΠGDM 0.123/24.25 dB） | 主要发现（Tab. 4/5） |
+
+**适用边界**：权重与对角矩阵图像特异（每张测试图推理时微调，收益以单次重建计不摊销）；测量系统或噪声水平改变需重新微调；高 S 低 epoch 组合（如 60 步×5 epoch）对初始化更敏感；小波未必完备去相关 Fisher 信息矩阵（作者自陈近似局限）；仅线性逆问题验证（非线性算子如相位恢复未验）；损失形似 DIP（严格 data-splitting 防过拟合未实施）。
+**代表作**：Zero-Shot Adaptation for Approximate Posterior Sampling of Diffusion Models in Inverse Problems（ZAPS，arXiv:2407.11288）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2407.11288]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2412_12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m"
 type: "papers"
 created: "2026-09-27T01:51:40Z"
-updated: "2026-09-28T04:58:34Z"
+updated: "2026-10-12T18:59:34Z"
 tags: []
-related: ["Kubo公式", "Néel vector-dependent anomalous transport in altermagnetic metal CrSb", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727"]
+related: ["2412.12882", "Kubo公式", "Néel vector-dependent anomalous transport in altermagnetic metal CrSb", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727"]
 source_raw: "2024-2412.12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -176,6 +176,7 @@ merged_from: ["wiki/papers/2412.12882.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2412.12882]]
 - [[Kubo公式]]
 - [[Néel vector-dependent anomalous transport in altermagnetic metal CrSb]]
 - [[arpes]]

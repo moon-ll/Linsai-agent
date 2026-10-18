@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-doi-10-1364-oe-581998-neural-network-assisted-denoising-in-attosecond-transient-ab"
 type: "papers"
 created: "2026-09-26T14:21:38Z"
-updated: "2026-09-27T04:58:13Z"
+updated: "2026-10-03T10:55:30Z"
 tags: []
-related: ["强场超快", "瞬态吸收光谱"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "瞬态吸收光谱"]
 source_raw: "2024-doi-10-1364-oe-581998-neural-network-assisted-denoising-in-attosecond-transient-ab.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1364/oe.581998"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -64,12 +60,6 @@ digest_level: "abstract"
   - 原始材料：2024-doi-10-1364-oe-581998-neural-network-assisted-denoising-in-attosecond-transient-ab.md
   - 蒸馏时间：2026-09-26T14:21:02Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +70,11 @@ digest_level: "abstract"
 **适用边界**：页面仅含标题与一句话摘要（72 行），网络架构、训练数据、对比基线、弱特征保真性均未给出——除已列要点外任何细节不应视为论文内容。
 **代表作**：Hollm et al., Optics Express，DOI 10.1364/OE.581998 (2024)
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
+<!-- /linsai-wikilinks -->

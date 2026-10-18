@@ -105,3 +105,27 @@ digest_level: "fulltext"
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Slater-Koster 紧束缚 + 两带低能有效投影 + Kubo Berry 曲率 AHC + 广义 Stoner/Hartree-Fock 自洽 + Peierls 面内场耦合 + DMFT/Ising MC 验证（菱方石墨跨维度反常霍尔效应）
+
+**原理**：N 层 ABC 堆叠菱方石墨 Slater-Koster 紧束缚模型投影到 A₁/B_N 表面格点得两带有效模型 H_eff = mσ_z + v_eff P^N σ₊ + v_eff*P^{*N}σ₋（v_eff = (γ₀a√3/2)^N/γ₁^{N−1}，位移场隙 m = eDd₀/2）；Kubo 公式 Berry 曲率给本征 AHC σ_int = (e²/h)·Nm/2ε_F（每谷每自旋）；广义 Stoner 判据 Uρ(ε_F) > 1 驱动自旋-能谷锁定铁磁序（SVM），intervalley 交换 V_iv/U ≈ 1 决定能谷极化；Peierls 替代 k_y^(l) = k_y + (eB_xd₀/ℏ)(l−(N−1)/2) 给出面内场耦合 δm = g_orb B∥，g_orb = ed₀v_F(N−1)/2；单一序参量 η 统一面内与面外霍尔响应（σ_tot = ηg_sσ_int、σ_PHE = ηg_s(e²/h)Ng_orbB∥/2ε_F）——两者在 η→0 的同一 T_c 消失；2D Ising 临界涨落把平均场 T_c 压低到实验值。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| TB 参数 | γ₀ = 3.16 eV，γ₁ = 0.39 eV，γ₃ = 0.315 eV，γ₄ = 0.044 eV；d₀ = 0.335 nm；N=9、D=0.85 V/nm 时能隙 m = 142 meV | 研究方法（哈密顿量） |
+| 层数阈值 | N=3：g_orb = 0.34 meV/T，Uρ = 0.55，η=0；N=5：0.69/7.31/0；N=7：1.03/8.90/0；N=8：1.20/8.88/1.00（σ_tot = 8.0 e²/h，R_xy = 1.6 kΩ）；N=9：1.37/8.89/1.00（σ = 9.0 e²/h）；N=11：1.71/8.88/1.00（σ = 11.0 e²/h）——能谷极化在 N ≥ 8 突然出现 | 主要发现 2 |
+| 温度尺度 | 平均场 T_MF_c ≈ 2.2 K → 2D Ising 临界涨落压低为 T_c ≈ 1.6 K（与实验一致）；每自旋-能谷通道 Stoner 乘积 Uρ ≈ 2.2 | 主要发现 3 |
+| 面内场耦合 | N=9 时 g_orb = 1.37 meV/T（g_orb/μ_B ≈ 24，比自旋 g 因子大约一个量级）；B∥ = 0.3 T 时 δm = 0.41 meV，σ_PHE/σ_tot = g_orbB∥/m ≈ 0.3%（纯单粒子预言，与 η/U/温度无关） | 主要发现 4 |
+| intervalley 交换 | V_iv/U ≲ 0.65 时能谷极化消失；V_iv/U ≳ 0.75 时 T_MF_c 饱和 ≈ 2.2 K（constrained-RPA ≈1 与常规屏蔽 ≈0.3 均处同一有序相） | 主要发现 5 |
+| 密度依赖 | D = 0.9 V/nm、T = 0.5 K：n ≲ 1.8×10¹² cm⁻² 饱和 η=1；n ≈ 1.83×10¹² cm⁻² 出现 ΔR_xy 符号反转（K↔K′ 能谷味切换）；实验滞后回线 n ≈ 2.0×10¹² cm⁻² 坍缩入 quarter-metal | 主要发现 6 |
+| DMFT 验证 | Hubbard-I DMFT：σ_int(Z)/σ_int(bare) = 1 在 10⁻⁸ 精度内成立（U = 0.5–5.0 eV），排除关联增强 AHE 的 1/Z² 图像 | 主要发现 7 |
+| 月牙 Fermi 面 | C₃ 破缺自能 Σ_A1 = Δcosθ_k，V_1 > 1.7 eV（解析）/≈2.8 eV（数值）；月牙 vs 环形 Fermi 面 σ_xy 仅变化 1.6%（0.495 vs 0.487 e²/h 每谷每自旋） | 主要发现 8 |
+| 临界涨落 | 关联长度 ξ₀ ≈ 0.35 nm ≪ Nd₀ = 3.0 nm（二维转变）；Monte Carlo T_c ∈ [1.34, 2.05] K（实验 1.6 K 落在区间下半） | 主要发现 9 |
+
+**适用边界**：平衡/线性响应（强场驱动下瞬时调控 η、Berry 曲率分布与 TDAHE 滞后为开放）；两带投影+平均场为主（动量依赖 intervalley 交换的 sign-free QMC 待发展）；N=8 Chern 反转实验报道 ~0.4 T vs 两带模型预言 B_rev ~ m/g_orb ≈ 118 T（莫尔超晶格可能引入完全不同机制，未明）；N = 7→8 阈值的关键样品测试待做；莫尔 miniband DOS 增强 ~10² 的 T_c 提升与窗口扩大为预言。
+**代表作**：Flat-Band Stoner Instability and Peierls-Phase Origin of the Transdimensional Anomalous Hall Effect in Rhombohedral Graphite（arXiv:2606.17535）
+*方法卡回补 2026-10-03*

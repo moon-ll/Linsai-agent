@@ -165,3 +165,24 @@ $$H_{xp} = \omega_c c^\dagger_0 c_0 + \sum_{\bar\alpha}(E^{\bar\alpha}_\sigma + 
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Keldysh-Rytova 屏蔽库仑 + multi-Gaussian 基 Wannier 方程 + 显式 Umklapp 通道的莫尔激子-极化激元微观理论
+
+**原理**：扭转双层 TMD 置于微腔：Wannier 方程用 multi-Gaussian 基展开求解（不简化模式结构，兼容扭转依赖与强杂化），层间散射经 moiré 倒格矢 g 折叠（Umklapp 显式保留，传统 moiré 势方法完全缺失），矩阵方程对角化求层间-内层杂化激子，双激子态总能量严格推导 intra-valley 低密度 X-X 相互作用（直接项 U − 交换项 V），极化激元 Bose 化耦合 g_X ≈ L²Δ，激子-光子耦合经 Rabi 劈裂表达。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 非线性符号翻转 | θ ≈ 3°（小于 3° 吸引（交换主导），大于 3° 常规偶极排斥） | 主要发现 2 |
+| Umklapp 强弱阈值 | ΔK²/(2m_v) = t_v（折叠能带间隔与层间隧穿可比时转强） | 主要发现 1 |
+| X-X 相互作用量纲 | g_X [nm²/eV] | 主要发现 2（Fig. 2b） |
+| 主导模式 | Q̄ = 0（大 Q̄ 模与光解耦） | 研究方法 7 |
+| Rabi 劈裂 | Ω^ℓ_α = 2Σ_k d^ℓ_cv φ^ℓℓ_α(k) | 研究方法 7 |
+| 屏蔽势 | Keldysh-Rytova 双层形式 v(q) ∝ 1/[(1+r₁q)(1+r₂q) − r₁r₂q²e^{−2qd}] | 研究方法 2 |
+
+**适用边界**：仅 Q̄=0 弹性散射与 1s 态低密度极限（2s/2p/非弹性/有限 Q̄ 未含）；intra-valley 散射（inter-valley 未含）；Γ 附近层间跳跃取常数近似；Bose 化近似在近 Mott 高密度区失效；未含温度/无序/声子展宽；代表性 TMD 参数化，具体材料对实验对比需 case-by-case。
+**代表作**：Electrically tunable and enhanced nonlinearity of moiré exciton-polaritons（arXiv:2406.08263）
+*方法卡回补 2026-10-03*

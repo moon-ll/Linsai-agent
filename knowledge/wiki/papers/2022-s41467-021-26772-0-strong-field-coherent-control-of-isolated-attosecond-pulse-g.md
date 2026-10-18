@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-s41467-021-26772-0-strong-field-coherent-control-of-isolated-attosecond-pulse-g"
 type: "papers"
 created: "2026-09-27T03:13:00Z"
-updated: "2026-09-27T04:58:00Z"
+updated: "2026-10-17T10:53:42Z"
 tags: []
-related: ["FROG", "强场超快", "波形控制", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "general-quantum-geometry-inversion-20260726", "强场超快", "波形控制", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-s41467-021-26772-0-strong-field-coherent-control-of-isolated-attosecond-pulse-g.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1038/s41467-021-26772-0", "s41467-021-26772"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -72,17 +68,6 @@ digest_level: "abstract"
   - 原始材料：2022-s41467-021-26772-0-strong-field-coherent-control-of-isolated-attosecond-pulse-g.md
   - 蒸馏时间：2026-09-27T03:12:17Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[强场超快]]
-- [[波形控制]]
-- [[相位匹配]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +84,16 @@ digest_level: "abstract"
 **适用边界**：摘要级薄卡（confidence 0.55）：合成的频率分量/相位关系/偏振自由度未明；控制机制（电离门控/轨迹选择/相位匹配或共存）未明；与双色场/偏振门控/双光学门控的定量优势（对比度/产率/稳定性）未明；是否有完整谱-时表征（streaking/FROG-CRAB）无证据；对脉宽/CEP 稳定性/能量抖动的敏感性未知；高重复频率扩展未讨论。
 **代表作**：Nat. Commun. (2022), DOI: 10.1038/s41467-021-26772-0；关联课题 general-quantum-geometry-inversion-20260726（引用为可控阿秒源线索，具体场景待全文确认）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[波形控制]]
+- [[相位匹配]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

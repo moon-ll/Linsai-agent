@@ -2,9 +2,9 @@
 title: "Kekulé调制α-T3模型的能带结构与光学响应"
 type: "papers"
 created: "2026-09-29T18:50:34Z"
-updated: "2026-09-29T18:57:24Z"
+updated: "2026-10-03T10:55:29Z"
 tags: ["α-T3晶格", "Kekulé调制", "能带工程", "光学响应", "范霍夫奇点", "谷间跃迁", "紧束缚模型"]
-related: ["六角晶格", "强场超快", "强场超快光学", "瞬时量子相变", "谷电子学", "非线性光学响应"]
+related: ["key-transient-quantum-phase-optical-20260726", "六角晶格", "强场超快", "强场超快光学", "瞬时量子相变", "谷电子学", "非线性光学响应"]
 source_raw: "2024-2411.05988-band-structure-and-optical-response-of-kekulé-modulated-α-t3.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -82,16 +82,6 @@ review_status: "pending"
 - arXiv ID：2411.05988
 - deepXiv评分：0.78
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[六角晶格]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[瞬时量子相变]]
-- [[谷电子学]]
-- [[非线性光学响应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -109,3 +99,15 @@ review_status: "pending"
 **适用边界**：摘要级紧束缚静态计算（线性光学响应，公式未给出）：无含时演化/强场激发；Kekulé 强度对 VHS 位置的影响、光学响应函数具体形式、是否含自旋/层自由度均未给出；多体效应（VHS 附近关联放大）需 BSE/GW 修正。
 **代表作**：Kekulé 调制 α-T₃ 能带与光学响应（本文，arXiv 2411.05988，deepXiv 0.78）。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[六角晶格]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[瞬时量子相变]]
+- [[谷电子学]]
+- [[非线性光学响应]]
+<!-- /linsai-wikilinks -->

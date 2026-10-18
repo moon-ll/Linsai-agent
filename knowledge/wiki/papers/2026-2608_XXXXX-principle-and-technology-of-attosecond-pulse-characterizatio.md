@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2608_XXXXX-principle-and-technology-of-attosecond-pulse-characterizatio"
 type: "papers"
 created: "2026-09-27T02:27:47Z"
-updated: "2026-09-27T04:58:50Z"
+updated: "2026-10-10T10:54:45Z"
 tags: []
-related: ["FROG", "强场超快", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2026-2608.XXXXX-principle-and-technology-of-attosecond-pulse-characterizatio.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -62,10 +60,28 @@ digest_level: "abstract"
   - 原始材料：2026-2608.XXXXX-principle-and-technology-of-attosecond-pulse-characterizatio.md
   - 蒸馏时间：2026-09-27T02:27:15Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：阿秒脉冲表征的原理与技术综述——FROG-CRAB / PROOF / VTGPA / PROBP-AC / CVGN 五大算法族的计算时间 vs 表征精度比较
+
+**原理**：系统梳理阿秒脉冲表征的主流算法族并横向对齐：FROG-CRAB（条纹能谱+FROG 反演经典路线）、PROOF（无需完整 CRAB 反演的方案）、VTGPA、PROBP-AC、CVGN 五类，围绕'计算时间 vs 表征精度'主线逐一阐述原理与技术实现、评估算力/精度、展望发展方向——回应阿秒科学当前瓶颈：'是否可靠地知道脉冲到底是什么'（条纹能谱记录误差、电离时刻分辨、中心光子能量漂移都直接影响反演时域相位）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 综述对象 | 五大算法族：FROG-CRAB / PROOF / VTGPA / PROBP-AC / CVGN；比较维度：计算时间 + 表征精度 | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'不臆造数值'），各算法的定量精度数字、各自适用带宽、优缺点细节均未给出；CVGN/PROBP-AC 命名是否录入笔误（CVGN 是否为 CV-GPA）需核对原文；对未来发展方向的具体判断（机器学习加速反演/宽谱标定/相位恢复模型无关化）原文未述及；各算法对中心光子能量/带宽/条纹能谱信噪比的适用边界需结合具体光源参数匹配；has_pdf: false（deepxiv 0.92）建议优先获取全文。
+**代表作**：Principle and technology of attosecond pulse characterization（综述，FROG-CRAB/PROOF/VTGPA/PROBP-AC/CVGN，arXiv 编号占位 2608.XXXXX，2026，deepxiv 0.92）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[FROG]]
+- [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

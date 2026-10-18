@@ -63,3 +63,19 @@ review_status: "pending"
 - [[强场超快]]
 - [[瞬态量子相位光学]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自适应变分量子计算高效计算多体 Berry 相位——adaptive VQE 框架嵌入 Berry 相位提取、二聚化 Fermi-Hubbard 模型演示（Chang K.-W. 等，2025）
+
+**原理**：在量子模拟/量子计算框架下高效计算多体 Berry 相位、避免沿参数环路做完整态演化的指数代价：方法核心为自适应变分量子本征求解器（adaptive VQE）路径，将 Berry 相位提取嵌入变分框架（可能优势：adaptive ansatz 浅电路下足够精度，推断待确认）；演示体系为二聚化 Fermi-Hubbard 模型（检验拓扑/几何相位的经典基准）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方法核心 | adaptive VQE 框架提取多体 Berry 相位；演示体系为二聚化 Fermi-Hubbard 模型（deepxiv 0.65） | 核心要点 |
+
+**适用边界**：摘要级页面且 abstract 字段为空（本页自注'任何未在元数据出现的数值/方法细节均为合理推断待修订'，confidence 0.4），adaptive VQE 的精度-电路深度权衡、是 projected/VQE 衍生还是 ADAPT-VQE 类动态增长 ansatz 未确认；平衡态零温凝聚态模型——向时间依赖含驱动场情形的外推（强场社区最关心的）未做；测量开销（相对标准 trotter 演化减少的读出次数——NISQ 落地关键）未量化；去相干与噪声未讨论。
+**代表作**：Chang K.-W. 等, Efficient Berry phase calculation via adaptive variational quantum computing approach（adaptive VQE，arXiv:2504.15085，2025）
+*方法卡回补 2026-10-04*

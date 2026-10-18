@@ -2,9 +2,9 @@
 title: "2026-2609_12880-multidimensional-attosecond-clocking-near-dirac-co"
 type: "papers"
 created: "2026-09-27T04:56:57Z"
-updated: "2026-09-28T05:00:21Z"
+updated: "2026-10-16T04:59:15Z"
 tags: []
-related: ["Multidimensional attosecond clocking near Dirac cones in graphite", "强场超快", "拓扑绝缘体"]
+related: ["2609.12880", "Multidimensional attosecond clocking near Dirac cones in graphite", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2609.12880-multidimensional-attosecond-clocking-near-dirac-co.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,13 +114,6 @@ Gap: 双色高次谐波光谱学(omega + 2omega 扫描相位)已在气体/固体
 - [arXiv 2609.12880](https://arxiv.org/abs/2609.12880)
 - 导入自 hermes 深度分析（2026-09-17T15:00:21Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Multidimensional attosecond clocking near Dirac cones in graphite]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -141,3 +134,12 @@ Gap: 双色高次谐波光谱学(omega + 2omega 扫描相位)已在气体/固体
 **适用边界**：需多色场、不适用单色实验；14th-NN 紧束缚仍是经验模型（与 DFT 对应需谨慎）；tau_max 提取含相位原点相对性、绝对时间需外部标定；在 90° 取向上 H4 无可观测双色调制（取向依赖）。注：本页与 2026-260912880 记录为同一论文的重复蒸馏记录，本卡以本页数值为准。
 **代表作**：HOPG 双色 HHG 实验（本文）；SBE 理论对照。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2609.12880]]
+- [[Multidimensional attosecond clocking near Dirac cones in graphite]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+<!-- /linsai-wikilinks -->

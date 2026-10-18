@@ -2,9 +2,9 @@
 title: "2026-2602_20862-efficient-two-color-floquet-control-of-the-rkky-interaction"
 type: "papers"
 created: "2026-09-27T02:03:33Z"
-updated: "2026-09-28T04:59:31Z"
+updated: "2026-10-02T05:12:07Z"
 tags: []
-related: ["2503.21698", "Efficient two-color Floquet control of the RKKY interaction in altermagnets", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "量子度规"]
+related: ["2503.21698", "2602.20862", "Efficient two-color Floquet control of the RKKY interaction in altermagnets", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "量子度规"]
 source_raw: "2026-2602.20862-efficient-two-color-floquet-control-of-the-rkky-interaction.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,16 +121,6 @@ RKKY相互作用决定磁性杂质的间接耦合，是限制qubit、自旋电�
 ### 潜在研究方向（Future Directions）
 局限：双色激光需精确频率比与相位稳定；紧束缚未含强关联与电子-声子耦合。开放问题：(1) g-wave与i-wave交变磁的RKKY Floquet响应差异；(2) 真实材料候选（KV2Se2O、RbV8O16、RuO2、κ-CL）的可行性需DFT输入；(3) 把双色驱动与超快泵浦-探测结合，追踪RKKY切换的飞秒-皮秒动力学；(4) 与磁子/孤子纹理演化耦合的Floquet相位图。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2503.21698]]
-- [[Efficient two-color Floquet control of the RKKY interaction in altermagnets]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -148,3 +138,15 @@ RKKY相互作用决定磁性杂质的间接耦合，是限制qubit、自旋电�
 **适用边界**：页面提取限方法框架（RKKY 张量结果在正文）；离共振近似限 ℏω≫带宽。
 **代表作**：本文（arXiv:2602.20862）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2503.21698]]
+- [[2602.20862]]
+- [[Efficient two-color Floquet control of the RKKY interaction in altermagnets]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

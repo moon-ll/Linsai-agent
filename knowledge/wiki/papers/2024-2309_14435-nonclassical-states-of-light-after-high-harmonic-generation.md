@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2309_14435-nonclassical-states-of-light-after-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T14:34:04Z"
-updated: "2026-09-27T04:58:02Z"
+updated: "2026-10-17T10:53:44Z"
 tags: []
-related: ["2309.14435", "量子几何反演", "高次谐波产生"]
+related: ["2309.14435", "general-quantum-geometry-inversion-20260726", "量子几何反演", "高次谐波产生"]
 source_raw: "2024-2309.14435-nonclassical-states-of-light-after-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 半导体高次谐波产生后的非经典光态：布洛赫视角（Rivera-Dean et al. 2024, arXiv:2309.14435）
@@ -79,13 +75,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2309.14435]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +94,12 @@ digest_level: "fulltext"
 **适用边界**：混合电流 [r_intra, r_inter] 被显式忽略（作者承认影响基本未探索）；T₂~1 fs 选用沿用 Vampa 模型以得分立谐波谱，学界有争议（Wannier 框架可经轨迹相消干涉规避）；场强限 1 V/Å 以下（损伤阈值）；ZnO 沿 Γ−M 线偏振为中心对称、Berry 连接项消失。
 **代表作**：本文（arXiv:2309.14435）；半经典基线：Vampa 等固体 HHG SBE 框架
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2309.14435]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

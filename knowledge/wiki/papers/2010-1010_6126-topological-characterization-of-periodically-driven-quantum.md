@@ -168,3 +168,23 @@ I have comprehensive content for the paper. Now I'll write the structured notes.
 - [[高次谐波产生]]
 - [[高次谐波产生中的拓扑效应]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Floquet 算符同伦群拓扑分类（ν₁/ν₃ winding + 有效哈密顿量 Chern 数）
+
+**原理**：以一个驱动周期的演化算符 U(T) = T exp(−i∫H dt) 为分类对象：第一同伦群给 winding 数 ν₁[k] = (1/2π)∮dk·∇_k arg det U_k(T)（准能量带缠绕数，严格等于 Thouless 泵浦整数电荷），winding 平凡时方可用有效哈密顿量 ten-fold way 分类（TRS/PHS 须在 Floquet 算符层面重定义）；六角格子 J₁/J₂/J₃ 三段周期驱动验证全新相——体 Chern 数为零但 ν₁ ≠ 0、手征边缘态仍存在；无序推广用扭曲边界条件 ν₁ = (1/2π)∮dθ ∂_θ arg det Ũ_θ(T)。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| winding 数定义 | ν₁ = (1/2π)∮dk·∇_k arg det U_k(T) | 研究方法 |
+| 无序推广 | ν₁ = (1/2π)∮dθ ∂_θ arg det Ũ_θ(T)（twisted BC，θ∈[0,2π]） | 主要结果五 |
+| Thouless 泵浦基准 | 一维移动光晶格 U(T) = e^{ikx₀}e^{−iH_static T}，缠绕数严格为 1 | 主要结果二 |
+| 六角格子相图 | λ = J/ω 扫描；λ_c₁ 处 Γ 点准能量隙闭合；λ_c₁<λ<λ_c₂ 体 Chern=0 而 ν₁≠0 | 主要结果三 |
+| 高频极限条件 | ω ≫ J | 研究方法（模型验证） |
+
+**适用边界**：单粒子无相互作用（多体 Floquet-Hubbard 分类未建立）；m 维低能子空间展开要求驱动不激发带外——强场 HHG 多带耦合下不严格；高频近似在固体 HHG（ℏω~1.5 eV vs 带隙~1 eV 量级相近）不成立；ν₁ 是周期末不变量 ≠ 任意时刻瞬时 Chern 数（transient 推广属后续工作）；无序平均破坏 winding-可观测量映射；耗散开放系统未含。
+**代表作**：Kitagawa, Berg, Rudner & Demler, Topological characterization of periodically driven quantum systems（arXiv:1010.6126, PRB 82, 235114）
+*方法卡回补 2026-10-03*

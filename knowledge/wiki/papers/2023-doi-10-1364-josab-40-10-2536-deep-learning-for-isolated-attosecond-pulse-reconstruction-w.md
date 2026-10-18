@@ -1,18 +1,16 @@
 ---
-
 title: "2023-doi-10-1364-josab-40-10-2536-deep-learning-for-isolated-attosecond-pulse-reconstruction-w"
 type: "papers"
 created: "2026-09-27T02:00:40Z"
-updated: "2026-09-27T04:58:02Z"
+updated: "2026-10-03T10:55:26Z"
 tags: []
-related: ["FROG", "强场超快"]
+related: ["FROG", "key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2023-doi-10-1364-josab-40-10-2536-deep-learning-for-isolated-attosecond-pulse-reconstruction-w.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -64,12 +62,6 @@ digest_level: "abstract"
   - 原始材料：2023-doi-10.1364-josab-40-10-2536-deep-learning-for-isolated-attosecond-pulse-reconstruction-w.md
   - 蒸馏时间：2026-09-27T02:00:25Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +79,11 @@ digest_level: "abstract"
 **适用边界**：摘要级薄卡（has_pdf: false）：鲁棒性对比基线（FROG/PROOF/其它全光方案）与提升幅度未明；分布外泛化（不同光强/波长/脉宽）未验证；训练数据实验还是仿真来源未明（仿真-实验 gap 闭环问题）；全光方法自身系统误差与 DL 是否掩盖物理模型偏差未讨论。
 **代表作**：Meng et al., JOSAB 40, 2536 (2023)；关联课题 key-transient-quantum-phase-optical-20260726（used_by_proposals 标记）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

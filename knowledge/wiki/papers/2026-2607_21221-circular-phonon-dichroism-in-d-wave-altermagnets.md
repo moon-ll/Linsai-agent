@@ -2,9 +2,9 @@
 title: "Circular phonon dichroism in d-wave altermagnets"
 type: "papers"
 created: "2026-09-29T18:55:31Z"
-updated: "2026-09-29T18:57:29Z"
+updated: "2026-10-10T10:54:43Z"
 tags: ["altermagnet", "phonon-dichroism", "Néel-vector-readout", "2D-magnetism", "ultrafast-probe"]
-related: ["Néel-order", "altermagnetism", "circular-dichroism", "finite-momentum-phonon", "nonlinear-optics", "ultrafast-magnetism", "交变磁体", "强场超快", "自由电子激光"]
+related: ["Néel-order", "altermagnetism", "circular-dichroism", "finite-momentum-phonon", "general-order-parameter-ultrafast-readout-20260727", "nonlinear-optics", "ultrafast-magnetism", "交变磁体", "强场超快", "自由电子激光"]
 source_raw: "2026-2607.21221-circular-phonon-dichroism-in-d-wave-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -47,6 +47,23 @@ review_status: "pending"
 - 原始材料:2026-2607.21221-circular-phonon-dichroism-in-d-wave-altermagnets.md
 - 蒸馏时间:2026-09-29T18:55:31Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：d 波交变磁体中的圆声子二色性——有限动量圆极化声子读出 Néel 矢量方向（符号翻转敏感，全光学序参量探测，Ding, Qin, Zhou 2026 理论预言）
+
+**原理**：二维 d-wave 交变磁体中有限动量（finite-momentum）圆极化声子二色性可直接读出 Néel 矢量方向：Néel 矢量反转时二色信号符号翻转——具'符号敏感性'的序参量探测器（信号符号直接绑定 Néel 矢量方向——与 MOKE 类比但物理起源不同：MOKE 来自时间反演破缺，此处来自 d-wave 磁结构本身的动量依赖对称破缺模式）；物理图像：d-wave 交变磁体自旋排列的动量依赖对称性（自旋劈裂随动量旋转）使具有确定手性和有限波矢的声子模式与 Néel 矢量之间存在耦合、体现在圆二色性信号中；定位：填补'准稳态读出'到'超快动力学'之间的频段缺口（声子相干时间 ~ps 决定响应时间；相对 XMCD 需同步辐射/自由电子激光，圆声子二色性台面可及；相对 SHG 通常不直接给出 Néel 符号信息，符号敏感性为关键增量）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心机制 | 有限动量圆极化声子二色性 ↔ Néel 矢量方向（反转即信号符号翻转）；d-wave 动量依赖对称性为耦合根源 | 核心要点 |
+
+**适用边界**：2026 年新理论工作（本页自注'未见实验确认'），真实材料中圆声子二色性信号强度是否足以被台面光谱检测（吸收差异 Δα/α 量级与典型声子线宽）未给；符号敏感性是否仅限 d-wave（其他对称类 p-wave 是否有类似效应）未分类；时间分辨可行性（fs 脉冲激发声子后二色性信号在声子失相前可探测比例——泵浦-探测看翻转动力学 vs 仅稳态表征）未评估；强场激发下场修饰声子时符号敏感性是否保持（非线性区信号解读需单独标定）；2D 体系信号弱、声子与衬底耦合的信噪比为实验最可能卡点。
+**代表作**：Ding Li, Tao Qin, Jianhui Zhou, Circular phonon dichroism in d-wave altermagnets（理论预言，arXiv:2607.21221，2026）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -54,6 +71,7 @@ review_status: "pending"
 - [[altermagnetism]]
 - [[circular-dichroism]]
 - [[finite-momentum-phonon]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[nonlinear-optics]]
 - [[ultrafast-magnetism]]
 - [[交变磁体]]

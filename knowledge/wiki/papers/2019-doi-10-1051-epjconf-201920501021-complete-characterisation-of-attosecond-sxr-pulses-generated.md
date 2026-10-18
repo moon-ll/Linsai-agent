@@ -1,21 +1,17 @@
 ---
-
-
 title: "2019-doi-10-1051-epjconf-201920501021-complete-characterisation-of-attosecond-sxr-pulses-generated"
 type: "papers"
 created: "2026-09-27T02:50:16Z"
-updated: "2026-09-27T04:57:58Z"
+updated: "2026-10-10T10:54:18Z"
 tags: []
-related: ["FROG", "强场超快", "阿秒条纹相机", "高次谐波产生"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2019-doi-10-1051-epjconf-201920501021-complete-characterisation-of-attosecond-sxr-pulses-generated.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1051/epjconf/201920501021"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -70,14 +66,6 @@ digest_level: "abstract"
   - 原始材料：2019-doi-10-1051-epjconf-201920501021-complete-characterisation-of-attosecond-sxr-pulses-generated.md
   - 蒸馏时间：2026-09-27T02:49:35Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +84,13 @@ digest_level: "abstract"
 **适用边界**：摘要级薄卡：MIR 波长/驱动能量/谱仪配置未入库；43 as 的误差棒与重建唯一性（相位-振幅简并排除）未判；与 FROG-CRAB/PROOF/ptychographic 迭代的收敛性与噪声鲁棒性对比未做；各谱线相对相位是否被重建（决定能否用于单周期多峰 burst 表征）、MIR 啁啾是独立测量输入还是拟合自由度，均待全文核实；会议论文可能有期刊扩展版待追踪。
 **代表作**：Huppert et al., EPJ Web Conf. 2019；同组 2018 OE 014719（VTGPA 多谱带推广）；关联课题 general-attosecond-streaking-20260822
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

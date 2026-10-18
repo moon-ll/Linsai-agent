@@ -137,3 +137,20 @@ merged_from: ["wiki/papers/2603.29257.md"]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：GPU4PySCF 框架内的极小辅助基组 TDDFT（TDDFT-risp / TDA-risp）——大有机分子基准
+
+**原理**：在 GPU4PySCF 中实现基于极小辅助基组的含时密度泛函理论：用更小的辅助基组空间换密度拟合/交换相关计算的可压缩性，叠加 GPU 加速，目标是大型有机分子（含绿光荧光蛋白等 1000+ 原子生物大分子）线性响应谱；Tamm–Dancoff 近似版本（TDA-risp）同步实现；嵌入 PySCF 生态，与既有 TDDFT 工作流对接成本低。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 论文规模 | 21 页，12 图（arXiv:2603.29257，2026-03-31，physics.chem-ph） | 合并自「2603.29257」阅读笔记 |
+| 目标体系 | 大有机分子/生物大分子（绿光荧光蛋白等，1000+ 原子） | 合并自「2603.29257」调研阻断报告 |
+
+**适用边界**：摘要级页面（abstract 字段为空），加速倍数、基组选择、内存占用、可处理电子数上限等关键数值未给出、不虚构；极小辅助基组的拟合误差未量化——强场问题中态的相对位置与偶极矩比总能敏感，误差 >0.1 eV 会直接影响 HHG 谱与电离率可信度；摘要措辞偏向线性响应 TDDFT，实时演化（RT-TDDFT）接口是否存在需验证；强关联/近简并态精度与 SOC 扩展均未讨论。
+**代表作**：Zhou, Wu, Li, Wei, Fan, Ju, Sun, Gao, GPU Accelerated Minimal Auxiliary Basis Approach TDDFT for Large Organic Molecules（arXiv:2603.29257）
+*方法卡回补 2026-10-03*

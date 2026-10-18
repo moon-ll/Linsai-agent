@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2602_03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu"
 type: "papers"
 created: "2026-09-26T15:24:25Z"
-updated: "2026-09-27T04:58:36Z"
+updated: "2026-10-17T10:54:04Z"
 tags: []
-related: ["Corkum", "强场超快", "量子几何反演"]
+related: ["Corkum", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2026-2602.03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Quantum Trajectory Separation and Attosecond Mapping in Liquid High-Harmonic Generation
@@ -77,13 +73,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[强场超快]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -102,3 +91,12 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（attochirp 数值/轨迹分类结果在正文）；RDF 判据限水体系（乙醇对照见 SI）。
 **代表作**：本文（arXiv:2602.03199）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

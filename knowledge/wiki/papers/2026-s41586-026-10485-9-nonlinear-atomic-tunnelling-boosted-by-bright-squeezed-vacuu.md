@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-s41586-026-10485-9-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu"
 type: "papers"
 created: "2026-09-26T14:30:20Z"
-updated: "2026-09-27T04:58:52Z"
+updated: "2026-10-17T10:54:13Z"
 tags: []
-related: ["强场超快", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-s41586-026-10485-9-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41586-026-10485"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -62,9 +58,27 @@ digest_level: "abstract"
   - 原始材料：2026-s41586-026-10485-9-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu.md
   - 蒸馏时间：2026-09-26T14:30:00Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亮压缩真空（BSV）增强的非线性原子隧穿电离——量子光统计直接修饰强场电离（Ni 等，Nature 2026）
+
+**原理**：把量子化光场（BSV）直接引入强场电离过程：实验观测到亮压缩真空增强孤立原子的非线性隧穿电离——非线性隧穿是驱动 HHG 的关键非线性步骤（阿秒科学核心过程），该实验证明光场的量子统计（压缩、真空涨落重新分配各光学模噪声、一个正交分量低于散粒噪声）可直接修饰经典图像主导的强场电离；意义指向'量子光场 + 强场相互作用'交叉方向：若电离步骤本身被量子光场修饰，谐波相位、产额及由此反演的阿秒时间信息都可能携带量子光印记。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心观测 | BSV 量子光增强孤立原子非线性隧穿电离（HHG 驱动的关键非线性步骤） | 核心要点 |
+
+**适用边界**：摘要级页面且仅一行摘级描述（本页自注'不含任何未给出的数值'），气体靶、光强、压缩度、增强倍率等实验条件均未见；BSV 增强的物理机制（平均强度效应/真空涨落辅助隧穿/dynamical assistance 量子版/压缩正交分量的不对称修饰）需读全文；增强向 HHG 产额/相位的可观测传递及谐波级次依赖未知；与经典强激光（同等平均光子数）的严格归因对照设计未给；has_pdf: false 待精读（confidence 0.5）。
+**代表作**：Ni 等, 亮压缩真空增强的非线性原子隧穿（Nature, s41586-026-10485-9, 2026）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[量子几何反演]]
 - [[高次谐波产生]]

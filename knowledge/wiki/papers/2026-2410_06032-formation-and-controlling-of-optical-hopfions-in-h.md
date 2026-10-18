@@ -2,9 +2,9 @@
 title: "2026-2410_06032-formation-and-controlling-of-optical-hopfions-in-h"
 type: "papers"
 created: "2026-08-29T17:56:20Z"
-updated: "2026-09-28T04:59:21Z"
+updated: "2026-10-08T10:54:45Z"
 tags: []
-related: ["Formation and Controlling of Optical Hopfions in High Harmonic Generation", "光波电子学", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2410.06032", "Formation and Controlling of Optical Hopfions in High Harmonic Generation", "光波电子学", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2410.06032-formation-and-controlling-of-optical-hopfions-in-h.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -152,9 +152,32 @@ merged_from: ["wiki/papers/2410.06032.md"]
 - [arXiv 2410.06032](https://arxiv.org/abs/2410.06032)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：SFA 全空间 HHG 模拟 + 双色环面涡旋-纵向涡旋合成驱动 + 自旋角动量拓扑过滤
+
+**原理**：800 nm 右旋环面涡旋（携带横向 OAM l⊥）与 400 nm 左旋纵向涡旋（携带纵向 OAM l∥）双色合成驱动 Ar 原子 HHG，SFA 模拟证明 HHG 不仅是频率上变频更是拓扑变换（驱动 unlinked → 谐波 linked，对应 Hopf 纤维化 π₃(S²)≅ℤ）；自旋角动量选择定则（两场吸收光子数差必须为 1）把每阶谐波锁定到单一 (l⊥, l∥) 拓扑模式，实现 Hopf 不变量 Q = l⊥·l∥ 工程化设计；winding number 由 poloidal/toroidal 环面积分解析提取，Hopf 映射经立体投影可视化等相位线链接结构。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 双色驱动场 | 800 nm σ∥=−1 l⊥=1（ws=3λ₈₀₀，r₀=6λ₈₀₀）+ 400 nm σ∥=+1 l∥=1；峰场均 0.12 a.u. | 研究方法（双色合成） |
+| 单色环面涡旋 | l=1，7×10¹⁴ W/cm² | 研究方法（驱动场配置） |
+| 横向 OAM 守恒 | Lₙ = nlℏ；数值验证 11 阶 10.92ℏ、13 阶 12.89ℏ | 主要发现 2 |
+| 卷绕数实测 | 11 阶 (l⊥, l∥) = (3, 4)；10 阶 (4, 3)；Q = 12 | 主要发现 3/4 |
+| 选择定则 | 禁止 3n 阶；(3n±1) 阶谐波 l⊥=p(n±1)、l∥=qn（驱动场 (p,q) 可设计） | 主要发现 3/5 |
+| 传播稳定性 | 自由空间约 1 m 内拓扑结构保持 | 主要发现 6 |
+
+**适用边界**：纯理论模拟（Ar 原子），EUV Hopfion 实验产生与探测待验证；双色结构光（环面涡旋+纵向涡旋）合成实验复杂度高，需评估波形整形能力；固体 HHG 体系尚空白（能带对称性/Berry 曲率对拓扑稳定性影响未知）；色散/吸收/聚焦对拓扑完整性的影响未评估。
+**代表作**：Lyu, Fang & Liu, Formation and Controlling of Optical Hopfions in High Harmonic Generation（arXiv:2410.06032）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2410.06032]]
 - [[Formation and Controlling of Optical Hopfions in High Harmonic Generation]]
 - [[光波电子学]]
 - [[莫尔超晶格]]

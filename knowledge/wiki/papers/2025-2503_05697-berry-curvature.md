@@ -1,20 +1,16 @@
 ---
-
 title: "Berry curvature 与谷极化拓扑超导中的配对机制"
 type: "papers"
 created: "2026-09-27T12:00:31Z"
-updated: "2026-09-27T12:03:53Z"
+updated: "2026-10-10T10:54:31Z"
 tags: ["berry-curvature", "topological-superconductivity", "valley-polarization", "pairing-mechanism", "deepxiv-论文库", "强场-超快"]
-related: ["二阶光学响应", "强场超快", "拓扑超导", "谷电子学", "贝里曲率张量", "非平衡超快调控"]
+related: ["general-mos2-20260905", "二阶光学响应", "强场超快", "拓扑超导", "谷电子学", "贝里曲率张量", "非平衡超快调控"]
 source_raw: "2025-2503.05697-berry-curvature.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Berry curvature 与谷极化拓扑超导中的配对机制
@@ -59,9 +55,27 @@ review_status: "pending"
 - 蒸馏时间：2026-09-27T12:00:31Z
 - 备注：原始 abstract 为空，本笔记核心要点部分基于标题与一句话概要推断，需待全文核对后修正（`confidence: 0.5`）。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Berry 曲率与谷极化拓扑超导中的配对机制——配对对称性选择对超导态 Berry 曲率分布与拓扑分类的影响（May-Mann 等，2025）
+
+**原理**：题域为 Berry 曲率 + 拓扑超导 + 谷极化三者交叉——'序参量对几何/拓扑性质的反作用'：在引入谷极化的体系中，配对机制（pairing mechanism）的选择改变超导态的 Berry 曲率分布及其拓扑分类（据标题推断：谷极化破缺反演/时间反演使简并谷劈裂，不同配对对称性——SOC 敏感的 p-wave/d+id 等——在 Fermi 面附近重新分配 Berry 曲率权重，进而调制 Chern 数与边缘态数、改变拓扑超导相图）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 题域 | 谷极化系统中配对机制对拓扑超导 Berry 曲率的影响（Berry 曲率 × 拓扑超导 × 谷极化交叉） | 核心要点 |
+
+**适用边界**：摘要级页面且 abstract 为空（本页自注'核心要点基于标题与一句话概要推断，需待全文核对后修正'，confidence 0.5），实际体系（二维 TMD/蜂窝格子/双层石墨烯）、配对模型（Hubbard 派生/phenomenological）、Berry 曲率计算方法均未确认；Berry 曲率对配对强度的自洽反馈（可逆性）未讨论；Berry 曲率随温度的衰减行为未知（决定对 ~100 K 实验的指导价值）；与 graphene-based/twisted systems 主题扎堆工作的差异化贡献未对比；强场极限（光致超导/π-stripe 配对下 Berry 曲率）未讨论。
+**代表作**：Julian May-Mann 等, Berry curvature 与谷极化拓扑超导中的配对机制（arXiv:2503.05697，2025，deepxiv 0.68）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[二阶光学响应]]
 - [[强场超快]]
 - [[拓扑超导]]

@@ -2,9 +2,9 @@
 title: "2025-2511_23471-wilson-loops-symmetries-and-selective-bulk-boundary-correspo"
 type: "papers"
 created: "2026-09-27T00:36:44Z"
-updated: "2026-09-28T04:59:14Z"
+updated: "2026-10-03T10:55:35Z"
 tags: []
-related: ["拓扑绝缘体", "莫尔超晶格"]
+related: ["key-transient-quantum-phase-optical-20260726", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2025-2511.23471-wilson-loops-symmetries-and-selective-bulk-boundary-correspo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,9 +108,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：镜像滤波绕数（mirror-filtered）+ Wannier 隙不变量（周期化 Wilson line 适配动量依赖手征算符）——高阶拓扑选择性体-边对应
+
+**原理**：反对易镜像对称的手征 2D Bloch Hamiltonian 族 H = h₁⊗1 + c₁⊗h₂；Wannier Hamiltonian A^W = −i ln W̃（对数只能在投影空间定义），Wilson line 本征谱 = Wannier 带，谱隙 ϱ₀/ϱ_π 对应胞内 Wannier 中心 ε/2π；镜像滤波基（Wilson line 平行输运 + 镜像本征态投影，数值 k₀ = −π 启动）使 M_j 对角、A^W_j 块反对角，η_j 即反对角块绕数（规范无关）；关键判据：完整 Hilbert 空间延拓 W+e^{iβ}CW 使延拓 Wannier Hamiltonian 与 C 对易→绕数恒为零（占据/未占据镜像绕数相消）——必须 mirror 分级相减才得非零值；可分模型 ν = ν₁ν₂ 正确预言 4|ν| 个零能角态；非可分模型（含对角跳跃，ν₁ν₂ 失效）仅有 Wilson loop 层面体-边对应。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 跳跃函数 | d_j = 1 + f_j(n̄j·k̄j) + [1−f_j]e^{in_j k_j}，f_j = f̄_j + δf_j cos k（|f_j|<1）；n₁=n₂=1 即 π-flux 方格子 | 研究方法（模型体系） |
+| 数值参数 | 正文 f̄₁=f̄₂=−0.3、δf₁=−0.1；文献对比模型 f̄=0.11/δf=1.11 与 f̄=−0.3/δf=0.6 | 研究方法（模型体系） |
+| 计算设置 | BZ −π < k_j ≤ π；圆柱边界开放方向 30 个原胞 | 研究方法（计算设置） |
+| 对称算符 | C = σᶻ⊗σᶻ，M₁ = σˣ⊗σᶻ，M₂ = 1⊗σˣ，I = σˣ⊗σʸ = iM₂M₁；Σ = IΘ（Σ²=−1，Kramers 简并） | 研究方法（模型体系） |
+| C₄ 判定 | |ν| = |ν′|²；|ν| 个角态中 |ν′| 个同对角镜像本征值、½|ν′|(|ν′|−1) 对相反；所有 |ν| 个束缚态手征本征值相同 | 主要发现 3 |
+
+**适用边界**：依赖镜像不变动量线与动量依赖手征算符的规范选择；η_j 刻画 Wilson loop 层面体-边对应，不保证映射到角态计数（尤其一般非可分模型）；Wannier 隙可异常小或出现与谱隙无关的扭结/闭合（拓扑诊断存在假阴/假阳风险）；动量依赖手征算符的一般绕数定义有反例（附录警示）；限于二维；角态的可观测指纹未涉及。
+**代表作**：Aich & Seradjeh, Wilson loops, symmetries, and selective bulk-boundary correspondence in higher-order topological insulators（arXiv:2511.23471）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

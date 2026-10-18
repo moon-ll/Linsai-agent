@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula"
 type: "papers"
 created: "2026-09-26T13:56:47Z"
-updated: "2026-09-27T04:58:52Z"
+updated: "2026-10-03T10:55:42Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41567-026-03429"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -69,6 +65,23 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：圆偏振飞秒激光驱动单层石墨烯的 Floquet 拓扑绝缘体电子光学控制——全光反常霍尔效应与谷极化电流（Nature Physics 2026）
+
+**原理**：在单层石墨烯中用圆偏振飞秒激光周期驱动诱导 Floquet 拓扑绝缘体态（Haldane 型质量项打开拓扑能隙），实现'激光不只是探测工具而是驱动工具'的时域动态控制：①全光反常霍尔效应（无需磁场，偏振即'磁场'）；②谷极化电流——圆偏振选择性耦合 K/K′ 谷，把拓扑态与能谷自由度同时拉进来；强调'control'而非仅'realize'——飞秒时间尺度观测瞬态 Floquet 态（非稳态近似等效哈密顿量），动态控制的时域维度是超越已有 Floquet 实验的关键。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系与结果 | 单层石墨烯 + 圆偏振飞秒激光 → Floquet 拓扑绝缘体态；全光反常霍尔效应 + 谷极化电流（双读出） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'精读时必须逐项补齐，禁止沿用摘要模糊表述'），泵浦参数（波长/强度/脉宽）、测量手段（输运 vs 超快光谱）、Floquet 能隙大小、温度条件均未给出；Floquet 态寿命与退相干通道、瞬态控制时间窗口未知；观测的是输运响应还是真正拓扑不变量待确认；向关联体系（moiré）的推广与谷极化电流作为 HHG/瞬态吸收互补读出的可行性待评估。
+**代表作**：Optical control of electrons in a Floquet topological insulator（圆偏飞秒 × 石墨烯 Floquet 拓扑态，Nature Physics, s41567-026-03429-7, 2026）
+*方法卡回补 2026-10-04*

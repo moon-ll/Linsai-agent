@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-doi-10-1364-oe-452108-deep-learning-in-attosecond-metrology"
 type: "papers"
 created: "2026-09-27T00:33:48Z"
-updated: "2026-09-27T04:58:00Z"
+updated: "2026-10-03T10:55:26Z"
 tags: []
-related: ["FROG", "固体高次谐波"]
+related: ["FROG", "key-transient-quantum-phase-optical-20260726", "固体高次谐波"]
 source_raw: "2022-doi-10-1364-oe-452108-deep-learning-in-attosecond-metrology.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1364/OE.452108"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -68,12 +64,6 @@ digest_level: "abstract"
   - 原始材料：2022-doi-10-1364-oe-452108-deep-learning-in-attosecond-metrology.md
   - 蒸馏时间：2026-09-27T00:33:21Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[固体高次谐波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +81,11 @@ digest_level: "abstract"
 **适用边界**：摘要级薄卡（has_pdf: false）：训练集生成方式与参数覆盖范围（脉宽/CEP/啁啾）未明；分布外输入（预脉冲/时空耦合）外推行为未验证；重建对象主要是 NIR 驱动脉冲（对阿秒脉冲本身的适用性待全文）；'噪声容忍优越'的定量口径（噪声模型/信噪比区间/对比方法）未明；网络输出是参数化脉冲还是自由波形未明（参数化即把形状假设写入网络结构）。
 **代表作**：Brunner et al., Opt. Express (2022)；关联课题 key-transient-quantum-phase-optical-20260726
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[固体高次谐波]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2602_04370-limitations-of-an-approximative-phase-space-description-in-s"
 type: "papers"
 created: "2026-09-26T22:13:25Z"
-updated: "2026-09-27T04:58:36Z"
+updated: "2026-10-17T10:54:04Z"
 tags: []
-related: ["2602.04370", "量子几何反演"]
+related: ["2602.04370", "general-quantum-geometry-inversion-20260726", "量子几何反演"]
 source_raw: "2026-2602.04370-limitations-of-an-approximative-phase-space-description-in-s.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Limitations of an approximative phase-space description in strong-field quantum optics（强场量子光学中近似相空间描述的局限性）
@@ -120,12 +116,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2602.04370]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -142,3 +132,11 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架（精度审计数值在后续）；APP 限低压缩近似（δ 函数核假设）。
 **代表作**：本文（arXiv:2602.04370）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.04370]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

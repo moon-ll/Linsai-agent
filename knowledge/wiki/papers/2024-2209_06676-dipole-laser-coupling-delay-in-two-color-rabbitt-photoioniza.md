@@ -139,3 +139,24 @@ RABBITT 技术自 Paul et al. 2001 用于阿秒脉冲表征以来，已发展为
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：IR 缀饰初态的时间无关分子 R-matrix（UKRMol+）+ RMT 非微扰基准验证（极性分子偶极-激光耦合延迟）
+
+**原理**：极性分子初态在 IR 场中获含时相位 exp(−iD_ii·A_IR(t))，经 Jacobi-Anger 展开化为 Bessel 函数 J_m(D_ii·A_IR) 加权、能量间隔 ω 的 Floquet 缀饰态叠加，单/双光子振幅对不同 IR 光子数 m 通道求和；嵌入时间无关 UKRMol+ 静态交换模型，与非微扰 RMT 全含时模拟（内区模型一致）对齐验证——两项式 dressed 计算几乎精确复现 RMT；建立四项分解 τ_sb ≈ τ_W + τ_coupl + τ_dLC + τ_cc；渐近公式恢复 Baggesen-Madsen streaking 公式（有效偶极 Δμ = D_ii − D_ff），>20 eV 有效、<20 eV 渐近失效。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| LiH 偶极矩 | D_ii = −3.87 a.u.（初态），D_ff = −1.54 a.u.（末态）；永久偶极 5.88 D | 研究方法/主要发现 |
+| IR 场参数 | λ = 780 nm，ω = 0.0584 a.u.；峰值强度 10¹¹ W/cm²（F₂ = 0.0017 a.u.，A_IR = 0.029 a.u.） | 研究方法/主要发现 |
+| R-matrix 设置 | cc-pVTZ + 30 条 6 阶 B-spline，R_a = 30 a₀，分波展开 ℓ = 10 | 研究方法（数值方法） |
+| 渐近公式 | τ_dLC = (1/ω)·arctan(D_ii·ε_IR/(k·ε_IR)·ω)；>20 eV 有效，<20 eV 分离假设失效 | 主要发现（Eq. 59） |
+| 取向平均 | >30 eV 缀饰效应在取向平均后消失；<20 eV 无取向样品仍保留显著贡献 | 主要发现 |
+| BeH⁻ 光剥离 | D_ii = −1.69 a.u.，D_ff = 1.64 a.u.；R_a = 200 a₀，400 B-splines；高频极限下 RABBITT 延迟仅正比于 Wigner 延迟（零残库仑） | 主要发现 |
+
+**适用边界**：静态交换近似（多电子关联/autoionizing 共振未含，共振附近 τ_dLC 强放大）；渐近公式 <20 eV 失效（低能区各延迟分量不可分离、需整体多电子处理）；忽略 ac Stark 效应与目标极化；纯理论计算无实验验证；时间无关缀饰仅引入 J₀/J₁/J₂ 最简路径（更高阶被抑制）。
+**代表作**：Benda & Mašín, Dipole-laser coupling delay in two-color (RABBITT) photoionization of polar molecules（arXiv:2209.06676, PRA 109, 013106）
+*方法卡回补 2026-10-03*

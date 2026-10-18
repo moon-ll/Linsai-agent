@@ -2,9 +2,9 @@
 title: "2025-2506_22053-the-condition-number-in-phase-retrieval-from-intensity-measu"
 type: "papers"
 created: "2026-09-26T21:08:56Z"
-updated: "2026-09-28T04:58:53Z"
+updated: "2026-10-17T10:53:56Z"
 tags: []
-related: ["贝里相位", "量子几何反演", "量子度规"]
+related: ["general-quantum-geometry-inversion-20260726", "贝里相位", "量子几何反演", "量子度规"]
 source_raw: "2025-2506.22053-the-condition-number-in-phase-retrieval-from-intensity-measu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,6 +117,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[贝里相位]]
 - [[量子几何反演]]
 - [[量子度规]]

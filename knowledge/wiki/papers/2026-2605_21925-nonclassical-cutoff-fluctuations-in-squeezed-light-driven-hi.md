@@ -1,22 +1,18 @@
 ---
-
-
 title: "压缩光驱动高次谐波产生的非经典截止频率涨落"
 type: "papers"
 created: "2026-08-17T09:52:39Z"
-updated: "2026-09-25T15:54:05Z"
+updated: "2026-10-17T10:54:07Z"
 tags: ["squeezed-light", "高次谐波", "cutoff-fluctuations", "sub-SQL", "Heisenberg-witness", "quantum-enhanced-spectroscopy", "阿秒科学"]
-related: ["2605.21925", "Moiré-strong-field-probe", "bright-squeezed-vacuum-driven-HHG", "general-bsv-driven-hhg-quantum-20260726", "general-moire-strong-field-probe-20260726", "self-calibrating-quantum-metrology", "squeezing-transfer-in-nonlinear-processes", "相位匹配", "高次谐波产生"]
+related: ["2602.13667", "2605.21925", "Moiré-strong-field-probe", "bright-squeezed-vacuum-driven-HHG", "general-bsv-driven-hhg-quantum-20260726", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "self-calibrating-quantum-metrology", "squeezing-transfer-in-nonlinear-processes", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2605.21925-nonclassical-cutoff-fluctuations-in-squeezed-light-driven-hi.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
+updated_at: "2026-10-04T01:00:50Z"
+merged_from: ["wiki/papers/2605.21925.md"]
 ---
 
 # 压缩光驱动高次谐波产生的非经典截止频率涨落
@@ -107,14 +103,62 @@ Moiré 探针本质上是把"周期性的多层结构"做成对驱动场涨落�
 - 关联 proposal：`general-bsv-driven-hhg-quantum-20260726`、`general-moire-strong-field-probe-20260726`
 - 原始材料标注的摘要一行：*"压缩光HHG截止频率方差可低于标准量子极限，作为自校准海森堡见证"*
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：压缩光驱动 HHG 截止频率逐发涨落方差分析——自校准海森堡极限见证（Khurelbaatar, Sang, Litvinyuk）
+
+**原理**：HHG 截止频率是驱动场振幅涨落的非线性放大器：E_cut = Ip + 3.17 Up ∝ E²drive，驱动场强度涨落被非线性映射到 cutoff 涨落；振幅压缩（number-squeezed）驱动光的光子数方差低于相干态 SQL，cutoff 方差相应被压低至标准量子极限以下。'自校准'的关键：cutoff 是光谱学量、频率轴自带标尺，无需平衡零差探测那样的本振重建，测量端不引入额外量子噪声层，压缩态到 readout 整条链路闭合；实验验证仅需对比压缩光与相干光驱动下 cutoff 分布的方差，无需压缩态完整 tomography。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 截止律 | E_cut = Ip + 3.17 Up，其中 Up ∝ I ∝ E²drive——cutoff 对驱动场振幅涨落呈平方放大 | 核心要点 |
+| 判据 | 压缩光驱动 vs 相干光驱动的 cutoff 逐发（shot-to-shot）方差对比：压缩光驱动方差低于标准量子极限（sub-SQL）即为量子优势见证 | 核心要点 |
+
+**适用边界**：压缩光能否真的驱动 HHG 未被本文显式讨论——HHG 需 10^13-10^15 W/cm²，振幅压缩光通常光子数受限（mW 量级），聚焦保压缩是工程瓶颈（BSV/空心光纤/腔增强为可能方向）；压缩度到 cutoff 的传递系数（σ²(n²) 展开最优条件）未给解析式；多模压缩（BSV）下 cutoff 涨落预期非高斯分布；'自校准'成立前提是 cutoff 测量噪声远小于光场振幅噪声（光谱仪 readout 噪声会抬底）；压缩度对光学损耗的鲁棒性退化曲线未给。
+**代表作**：Khurelbaatar, Sang, Litvinyuk（Griffith 大学），压缩光驱动高次谐波产生的非经典截止频率涨落（arXiv:2605.21925，2026）
+*方法卡回补 2026-10-03*
+
+## 合并自「2605.21925」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-quantum-geometry-inversion-20260726
+
+**Nonclassical Cutoff Fluctuations in Squeezed-Light-Driven High-Harmonic Generation**
+Tsendsuren Khurelbaatar, R. T. Sang, Igor Litvinyuk（Griffith University 等，2026-05-21提交）
+
+### 研究问题（Research Question）
+核心问题是：强场高次谐振产生（HHG）在压缩量子光驱动下，谐振截止位置的逐发（shot-to-shot）方差是否能够突破标准量子极限（SQL），进而成为"自标定海森堡见证"（self-calibrating Heisenberg witness）？
+
+### 研究背景（Background）
+传统强场 HHG 把驱动激光视作经典场。但当相互作用几何进入纳米尺度时，真空场振幅相对驱动场可达 ~10⁻² 量级，P 表示变为非正定，经典近似不再自洽。背景设定在阿秒科学与量子光学的交叉前沿——如何把量子光场的非经典性"打印"到宏观 HHG 观测量上。
+
+### 研究方法（Methods）
+采用 Wigner 相空间方法，将量子光场映射为含时薛定谔方程（TDSE）随机系综。每个实现仍可经典模拟，但挤压态的亚真空协方差结构无法由任何 Glauber-Sudarshan P 表示为非负的场所重现。理论推导在真空-驱动比领头阶展开，给出归一化截止方差随挤压参数的指数衰减律。
+
+### 主要发现与核心结论（Main Results）
+（1）振幅挤压使 HHG 截止的逐发方差降至 SQL 以下；（2）归一化方差随挤压参数指数衰减，且不依赖绝对真空场振幅，对纳米模式体积不确定性鲁棒；（3）反挤压正交分量引入次领头相位噪声贡献，方差在 r_opt ≈ 1.6 处取极小，给出可操作的实验靶值；（4）HHG 截止方差比被确立为非线性、自标定的海森堡见证——亚 SQL 缩放直接反映驱动场量子不确定度的再分配。
+
+### 潜在研究方向（Future Directions）
+需在实验上验证 r_opt ≈ 1.6 处的方差极小值；需明确纳米模式体积的有效定义；多模压缩光、宽带挤压态以及真实损伤阈值光强下的扩展待开展；与2602.13667 一脉相承的"阿秒量子层析"框架可在 HHG 截止观测量端落地。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.13667]]
 - [[2605.21925]]
 - [[Moiré-strong-field-probe]]
 - [[bright-squeezed-vacuum-driven-HHG]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[self-calibrating-quantum-metrology]]
 - [[squeezing-transfer-in-nonlinear-processes]]
 - [[相位匹配]]

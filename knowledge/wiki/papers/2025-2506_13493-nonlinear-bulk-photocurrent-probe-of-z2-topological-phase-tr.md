@@ -2,9 +2,9 @@
 title: "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr"
 type: "papers"
 created: "2026-09-27T02:41:29Z"
-updated: "2026-09-28T04:58:52Z"
+updated: "2026-10-17T10:53:56Z"
 tags: []
-related: ["2506.13493", "arpes", "交变磁体", "强关联体系", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子度规"]
+related: ["2506.13493", "arpes", "general-quantum-geometry-inversion-20260726", "交变磁体", "强关联体系", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2025-2506.13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,6 +115,7 @@ digest_level: "fulltext"
 
 - [[2506.13493]]
 - [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[交变磁体]]
 - [[强关联体系]]
 - [[强场超快]]

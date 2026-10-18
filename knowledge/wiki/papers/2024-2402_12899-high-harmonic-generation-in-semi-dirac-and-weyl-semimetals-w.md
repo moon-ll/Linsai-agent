@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2402_12899-high-harmonic-generation-in-semi-dirac-and-weyl-semimetals-w"
 type: "papers"
 created: "2026-09-26T14:05:38Z"
-updated: "2026-09-27T04:58:03Z"
+updated: "2026-10-08T04:54:57Z"
 tags: []
-related: ["Berry曲率", "High-harmonic generation in semi-Dirac and Weyl semimetals with broken time-reversal symmetry: Exploring merging of Weyl nodes", "general-ssh-weyl-20260920", "交变磁体", "强场超快"]
+related: ["2402.12899", "Berry曲率", "High-harmonic generation in semi-Dirac and Weyl semimetals with broken time-reversal symmetry: Exploring merging of Weyl nodes", "general-ssh-weyl-20260920", "交变磁体", "强场超快"]
 source_raw: "2024-2402.12899-high-harmonic-generation-in-semi-dirac-and-weyl-semimetals-w.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:43Z"
 merged_from: ["wiki/papers/2402.12899.md"]
-
-
 ---
 
 • # High-harmonic generation in semi-Dirac and Weyl semimetals with broken time-reversal symmetry: Exploring merging of Weyl nodes
@@ -151,15 +147,6 @@ merged_from: ["wiki/papers/2402.12899.md"]
 - **多体修正**：当前为单粒子 SBE + 有效退相干时间（T₂=3 fs），未包含电子-电子关联与多体散射对谐波产率的影响——尤其在半 Dirac 区拓扑边界附近，关联效应可能改写预言。
 - **开放争议**：与 Avetissian et al. (PRA 106, 033107, 2022) 关于 WSM 中 AHHG 与节点分离关系的结论存在分歧，作者在 SM S6 给出论证但未完全消解；该分歧暗示可能存在模型/参数依赖性，需更多独立工作验证。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[High-harmonic generation in semi-Dirac and Weyl semimetals with broken time-reversal symmetry: Exploring merging of Weyl nodes]]
-- [[general-ssh-weyl-20260920]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -177,3 +164,14 @@ merged_from: ["wiki/papers/2402.12899.md"]
 **适用边界**：T₂=3 fs 沿用文献选择（退相干机制唯象）；对称简化模型（tₓ=t_y=t_z）非真实材料参数；偶次谐波因反演对称消失（评估限奇次）。
 **代表作**：本文（arXiv:2402.12899）；T₂ 选择沿用 Phys. Rev. B 105, 155140 (2022)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2402.12899]]
+- [[Berry曲率]]
+- [[High-harmonic generation in semi-Dirac and Weyl semimetals with broken time-reversal symmetry: Exploring merging of Weyl nodes]]
+- [[general-ssh-weyl-20260920]]
+- [[交变磁体]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

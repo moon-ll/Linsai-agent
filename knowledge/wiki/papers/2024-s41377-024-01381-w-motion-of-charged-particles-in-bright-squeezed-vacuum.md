@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s41377-024-01381-w-motion-of-charged-particles-in-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-09-26T21:50:29Z"
-updated: "2026-09-27T04:58:13Z"
+updated: "2026-10-17T10:53:50Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "高次谐波产生"]
 source_raw: "2024-s41377-024-01381-w-motion-of-charged-particles-in-bright-squeezed-vacuum.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41377-024-01381"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -71,9 +67,27 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-26T21:50:05Z
   - 备注：原始材料仅含标题与一句话描述，abstract 为空、无 PDF，本笔记为摘要级占位蒸馏，所有机制性表述均为待验证的推测方向，数值与细节须以全文为准。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：明亮压缩真空（BSV）中荷电粒子的运动动力学——宽度振荡、类颤动行为与闭合轨迹（Light: Science & Applications 2024）
+
+**原理**：研究量子化强压缩真空作为'驱动场'时荷电粒子（电子）的运动：BSV 的光子数涨落远大于相干态（本质非经典涨落场），诱导电子波包/轨道宽度振荡；动力学表现出类似颤动（zitterbewegung 类）的行为并存在闭合轨迹；闭合轨迹与强场高次谐波产生存在联系——暗示'量子真空涨落 → 电子轨迹 → 谐波辐射'链路。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心现象 | BSV 诱导电子宽度振荡 + 类颤动行为 + 闭合轨迹；闭合轨迹与 HHG 相关 | 核心要点 |
+
+**适用边界**：页面自注'仅凭一句摘要级描述无法给出有把握的精读，应视为占位性精读'（abstract 为空、无 PDF、confidence 0.3）；宽度振荡的微观机制（涨落场类布朗行为 vs 相干压缩动力学）未确认；'类电子颤动'的振荡频率/几何构型及与 Dirac 颤动的实质对应未知；闭轨迹-HHG 关联的具体预言（谱结构/截止/偏振）未给；BSV 压缩参数（压缩度/光子通量）对动力学的影响无数值；与 SFA 框架的对接未建立。
+**代表作**：Motion of charged particles in bright squeezed vacuum（Light: Science & Applications, s41377-024-01381, 2024）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

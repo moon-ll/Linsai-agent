@@ -2,9 +2,9 @@
 title: "2025-2511_20608-from-quantum-geometry-to-non-linear-optics-and-gerbes-recent"
 type: "papers"
 created: "2026-09-26T12:25:17Z"
-updated: "2026-09-28T04:59:13Z"
+updated: "2026-10-03T18:54:02Z"
 tags: []
-related: ["arpes", "位移电流", "拓扑绝缘体", "量子度规"]
+related: ["2511.20608", "arpes", "位移电流", "拓扑绝缘体", "量子度规"]
 source_raw: "2025-2511.20608-from-quantum-geometry-to-non-linear-optics-and-gerbes-recent.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -73,9 +73,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Perspective 综述——QGT 光学重构（准 QGT 方案）+ 脆弱/多带隙拓扑 + bundle gerbe / Dixmier-Douady 不变量（积分圆偏振位移光电导的量子化）
+
+**原理**：2D 不等式 |F| ≤ 2√(det g)（两带模型取等号）；拓扑能隙模型无关上界 Δ ≤ 4ℏ²W₀/(e²|C|)；积分圆偏振位移光电导由 Dixmier-Douady 不变量量子化——DD^nm = −(1/4π²)∫_BZ H_xyz（H³(BZ,Z) 整数），Kalb-Ramond 场 H = dB 为'高贝里曲率'；DD 非零要求三个以上能带（PT 存在时 H 仅在三带+模型中非零）；位移电流激发（excitation）分量携带拓扑量子化、泵浦螺旋度反转下变号且对保持能隙微扰稳定；非阿贝尔编织刻画多带隙拓扑——相邻能隙中狄拉克点分别携带 ±iτx/±iτy'电荷'，非对易性 τxτy = −τyτx 决定碰撞时湮灭行为。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 2D 基本不等式 | |F| ≤ 2√(det g)（两带模型取等号）；量子权重 K ≥ |C|（Chern 数）；拓扑能隙 Δ ≤ 4ℏ²W₀/(e²|C|) | 研究方法（QGT 框架）/主要发现 |
+| 脆弱拓扑实例 | Hopf 绝缘体 h = (1/4π²)∫d³k A∧F；Euler 类 e ∈ Z 非零时 QGT 有指纹且要求至少 2|e| 个狄拉克点连接两带；三带绕数 W₃ = (1/12π²)∫εε n·(∂n)³，|M| < 3 非平庸 | 研究方法（脆弱/多带隙拓扑实例） |
+| DD 不变量 | DD^nm = −(1/4π²)∫_BZ d³k H_xyz^nm（式 19）；Kalb-Ramond 场 B_ab^nm ∝ Σε_ijk ϕᵢ∂aϕⱼ∂bϕ_k（式 17）；规范不变'高贝里曲率'H = ∂B + ∂B + ∂B（式 18） | 研究方法（bundle gerbe 构造） |
+| 准 QGT 实验 | α=1 的 quasi-QGT：实部（band Drude weight）由常规 ARPES 能带色散估计、虚部（轨道角动量）由圆二色 ARPES 提取；CoSn 已演示（Fig. 2）；黑磷后续用偏振分辨 ARPES 重构量子度规无需准 QGT | 研究方法（QGT 实验重构协议） |
+
+**适用边界**：DD 不变量量子化贡献是否主导总响应取决于具体材料（还存在 shift_intra、shift_rec 与 ballistic current 等贡献）；关联体系（(TaSe₄)₂I 圆偏振光伏、ZrTe₅ 位移电流）随注量非解析暗示非微扰/关联 regime 理论可能失效；脆弱/多带隙拓扑的系统分类仍然缺失（unlike stable topology）；电子材料实现稀少（合成平台已大量演示）；三重节点是否是 DD 不变量的'磁单极'是作者提出的开放问题；向有 SOC/多轨道现实材料推广是作者点名方向。
+**代表作**：Bzdušek, 量子几何到非线性光学与 gerbe：拓扑能带理论的最新进展（arXiv:2511.20608，Perspective）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2511.20608]]
 - [[arpes]]
 - [[位移电流]]
 - [[拓扑绝缘体]]

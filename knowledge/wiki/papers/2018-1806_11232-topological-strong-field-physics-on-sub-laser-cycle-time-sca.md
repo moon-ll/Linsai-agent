@@ -2,9 +2,9 @@
 title: "2018-1806_11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca"
 type: "papers"
 created: "2026-08-29T16:19:27Z"
-updated: "2026-09-28T04:58:05Z"
+updated: "2026-10-03T10:55:24Z"
 tags: []
-related: ["Berry曲率", "Chern数", "强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["Berry曲率", "Chern数", "强场超快", "拓扑绝缘体", "量子度规", "高次谐波产生"]
 source_raw: "2018-1806.11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,6 +110,26 @@ $$TS_\rho(N\omega) = 2[|\rho_{cc,top}(N\omega)| - |\rho_{cc,triv}(N\omega)|] / [
 - 作者：R.E.F. Silva, Á. Jiménez-Galán, B. Amorim, O. Smirnova, M. Ivanov
 - 引用量：184（截至蒸馏时）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Haldane 模型双带半经典动力学 + 时间频率分析 + 拓扑信号定义（谐波螺旋度/发射时间延迟/注入密度）
+
+**原理**：Haldane 模型（次近邻复跃迁 t₂e^{iφ}，|M/(3√3)| 与 t₂sinφ 比较定 trivial/topological）选体带结构几乎相同的两相对比（M/3√3t₂ = 1.07 vs 0.93）；半经典运动方程含 Berry 曲率反常速度项 ṙ = ∇_kε + eE×Ω，最优隧穿 k 点横向偏移 Δk_⊥ ∝ E(t)×[2Ω_c−Ω_v] 在两相中符号相反——传导带反常电流方向反转导致谐波螺旋度翻转；时间频率分析表征发射时域：平行驱动场分量两相重合、垂直（异常）分量时间图明显分离，给出拓扑发射时间延迟 τ = ⟨τ⟩_topo − ⟨τ⟩_triv（随能隙增大）；拓扑信号 TS_ρ 定义注入电子密度傅里叶分量的归一化差异——Berry 曲率线性修正项在主贡献被抑制时使特定谐波（如 H5）螺旋度翻转。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动场 | λ = 3 µm（0.41 eV 光子），峰值 E₀ = 4×10⁹ V/m | 研究方法（计算方法） |
+| 体系能隙 | 4.6 eV（类比六方氮化硼单层） | 研究方法（计算方法） |
+| 两相参数 | M/(3√3t₂) = 1.07（trivial，ν=0）vs 0.93（topological，ν=±1）——体带结构几乎相同 | 研究方法（计算方法） |
+| 拓扑信号峰值 | TS_ρ 随能隙增大，研究案例中达 15% | 主要发现三 |
+
+**适用边界**：双带模型（多带效应修正未含）；理论预测待实验验证（冷原子 Haldane 系统/二维材料）；向强 SOC 材料（TMDC 谷 Hall）的推广未做；量子度规等其他几何量的作用未含；光致拓扑相变的超快动力学未触及。
+**代表作**：Silva, Jiménez-Galán, Amorim, Smirnova & Ivanov, Topological strong field physics on sub-laser cycle time scale（arXiv:1806.11232, Nature Photonics）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -117,5 +137,6 @@ $$TS_\rho(N\omega) = 2[|\rho_{cc,top}(N\omega)| - |\rho_{cc,triv}(N\omega)|] / [
 - [[Chern数]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

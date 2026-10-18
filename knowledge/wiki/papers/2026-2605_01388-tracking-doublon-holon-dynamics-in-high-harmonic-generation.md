@@ -2,9 +2,9 @@
 title: "2026-2605_01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T10:05:01Z"
-updated: "2026-09-28T04:59:44Z"
+updated: "2026-10-03T18:54:04Z"
 tags: []
-related: ["2605.01388", "Corkum", "dmft", "general-bsv-driven-hhg-quantum-20260726", "强关联体系", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2605.01388", "Corkum", "dmft", "general-bsv-driven-hhg-quantum-20260726", "带内/带间电流分解", "强关联体系", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2605.01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -165,19 +165,6 @@ DOI：10.48550/arXiv.2605.01388 ; 10.1103/n4gk-jxpc
 - Heide et al., Nat. Phys. 20, 1546 (2024) — 固体超快高次谐波光谱学综述
 ═══════════════════════════════════════════
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2605.01388]]
-- [[Corkum]]
-- [[dmft]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -195,3 +182,18 @@ DOI：10.48550/arXiv.2605.01388 ; 10.1103/n4gk-jxpc
 **适用边界**：1D Hubbard ED 限小体系（L≤20）；Lindblad 退相干为唯象处理。
 **代表作**：本文（arXiv:2605.01388）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2605.01388]]
+- [[Corkum]]
+- [[dmft]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[带内/带间电流分解]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

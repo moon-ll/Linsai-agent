@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_17059-the-use-of-conditional-variational-autoencoders-in-generatin"
 type: "papers"
 created: "2026-09-26T13:53:12Z"
-updated: "2026-09-27T04:58:24Z"
+updated: "2026-10-03T10:55:33Z"
 tags: []
-related: ["强场超快", "截止定律"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "截止定律"]
 source_raw: "2025-2508.17059-the-use-of-conditional-variational-autoencoders-in-generatin.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # The Use of Conditional Variational Autoencoders in Generating Stellar Spectra（CVAE 生成恒星光谱：物理感知的辐射转移代理模型）
@@ -84,12 +80,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[截止定律]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -107,3 +97,11 @@ digest_level: "fulltext"
 **适用边界**：生成质量限于训练网格（插值可靠、外推未验）；LTE 平面平行大气假设；评估依赖反演管线自身精度。
 **代表作**：本文（arXiv:2508.17059）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[截止定律]]
+<!-- /linsai-wikilinks -->

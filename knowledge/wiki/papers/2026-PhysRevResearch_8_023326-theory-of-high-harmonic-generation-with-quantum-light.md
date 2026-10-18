@@ -2,9 +2,9 @@
 title: "量子光驱动的高次谐波生成理论"
 type: "papers"
 created: "2026-09-29T04:56:51Z"
-updated: "2026-09-29T04:58:10Z"
+updated: "2026-10-17T10:54:12Z"
 tags: ["高次谐波", "量子光", "压缩真空", "非经典统计", "强场理论"]
-related: ["BSV驱动HHG", "强场超快", "相干态对比", "超泊松光子统计", "量子驱动光强场物理"]
+related: ["BSV驱动HHG", "general-quantum-geometry-inversion-20260726", "强场超快", "相干态对比", "超泊松光子统计", "量子驱动光强场物理"]
 source_raw: "2026-PhysRevResearch.8.023326-theory-of-high-harmonic-generation-with-quantum-light.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,15 +51,6 @@ review_status: "pending"
 - 原始材料：2026-PhysRevResearch.8.023326-theory-of-high-harmonic-generation-with-quantum-light.md
 - 蒸馏时间：2026-09-29T04:56:51Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG]]
-- [[强场超快]]
-- [[相干态对比]]
-- [[超泊松光子统计]]
-- [[量子驱动光强场物理]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +67,14 @@ review_status: "pending"
 **适用边界**：理论工作（PhysRevResearch，摘要级）：BSV 压缩参数（dB/带宽）与目标体系未给出；产额增强机制（高峰值场/相位分布/多模混合）未分解；传统 cutoff scaling 公式在非单色 BSV 下的修正未讨论；实验需 BSV 聚焦峰值强度达 ~10¹⁴ W/cm² 量级隧穿阈值（工程挑战）；对照实验需等平均光子数相干态以排除峰值功率归因。
 **代表作**：BSV 驱动 HHG 理论（Liu et al.，本文，PRR 8, 023326）；超泊松统计可用 HBT 型符合测量检验。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动HHG]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[相干态对比]]
+- [[超泊松光子统计]]
+- [[量子驱动光强场物理]]
+<!-- /linsai-wikilinks -->

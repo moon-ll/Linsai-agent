@@ -93,3 +93,22 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：半经典波包 + 弛豫时间近似 Boltzmann + Schrieffer-Wolff 展开 + 量子几何多极对称分类 + 两带模型/RuO₂ 薄膜应用（交变磁体量子几何非线性输运）
+
+**原理**：玻尔兹曼方程频域微扰展开（直流极限 f^(l) ∝ (eτ/ℏ)^l），群速度含反常速度 −eE×Ω/ℏ；Schrieffer-Wolff 变换对能量与 Berry 曲率做 E 幂次展开 → 三阶电导 σ_abc;d 四项分解：τ³（三阶 Drude ∂⁴ε）+ τ²（BCQ）+ τ¹（带重整化 QMQ，含带归一化量子度量 G_ab）+ τ⁰（附加带间 AIC，量子度量×Berry 曲率/ε 乘积）；对称性框架——量子度量按秩-2 对称张量、Berry 曲率按赝矢量变换，自旋群约束等价于磁点群约束；核心结论——C₄T 禁一阶横向、反演禁二阶 → 交变磁体最低非线性响应为三阶（与 PT-AFM 二阶主导鲜明对比）；d 波交变磁体纵向响应纯 QMQ、横向纯 BCQ（τ 幂次可实验拆分、纵/横独立测量）；弱 SOC 使保护节线开隙形成反交叉峰（峰位 van Hove 能量 µ=λ，SOC 增大展宽变弱——弱 SOC 材料最锐，正是真实交变磁区间）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 两带模型 | H = J(cos kx − cos ky)σ_z + λ[sin((kx+ky)/2)σ_x + sin((ky−kx)/2)σ_y]；Γ=(0,0) 与 M=(π,π) 两个无能隙 Dirac 点；|kx|=|ky|=π/2 处 ±λ van Hove 奇异 | 研究方法（模型计算） |
+| Dirac 低能标度（µ≪λ²/J） | Λ = µ²J²/λ⁴；∫∂x∂xΩ_xy → −(πJ/8|µ|)f(Λ)；AIC → −(πJ/384|µ|³)f(Λ)；∫∂x∂xG_xx → −(5πλ²/64|µ|³)f(Λ)；∫∂⁴ε → −(3πλ²/8|µ|)f(Λ) | 主要发现 4 |
+| 反交叉峰计算 | J = 1 eV，λ = 0.4 与 0.8 eV；45° 旋转（dx²−y² → dxy）参数 J = ±1 eV，λ = 0.4 eV | 主要发现 3/5 |
+| RuO₂ 薄膜定量预言 | ℏ/τ = 0.1 eV；厚度 d = 0.62 nm 与 3.1 nm；1 V/µm 电场、1 mm×1 mm×3.1 nm 样品、µ~0.4 eV 下纵向电流约 2 A、Hall 电流约 1.5 mA（室温可测大信号；AIC 可忽略、三阶 Hall 由 BCQ 主导） | 主要发现 6 |
+
+**适用边界**：全部直流 ω→0 极限（强 THz/飞秒场驱动的非微扰动力学、τ 幂次分级到相干超快 regime 的 crossover 完全开放）；有限频率行为与 THG/HHG 中量子几何贡献对应未讨论；Néel 矢量固定静平衡构型（磁子模与三阶输运耦合、自旋泵浦缺失）；仅共线 altermagnetic 相（非共线磁结构/磁畴壁对反交叉峰展宽未讨论）；σ_xxy;x 与 σ_xyy;x 混合分量测量困难（建议 sum-frequency generation，器件设计待做）；3D 体材料厚度-维度 crossover 仅两点示例；RuO₂ 的 altermagnetism 基态本身存争议（若非则迁移 MnF₂/Mn₅Si₃）。
+**代表作**：Quantum Geometry Induced Nonlinear Transport in Altermagnets（arXiv:2310.11489）
+*方法卡回补 2026-10-03*

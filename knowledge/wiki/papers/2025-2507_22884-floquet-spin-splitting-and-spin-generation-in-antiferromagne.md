@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2507_22884-floquet-spin-splitting-and-spin-generation-in-antiferromagne"
 type: "papers"
 created: "2026-09-26T21:49:51Z"
-updated: "2026-09-27T04:58:22Z"
+updated: "2026-10-03T10:55:33Z"
 tags: []
-related: ["MnPS3", "arpes", "交变磁体", "强场超快"]
+related: ["2507.22884", "MnPS3", "arpes", "交变磁体", "强场超快"]
 source_raw: "2025-2507.22884-floquet-spin-splitting-and-spin-generation-in-antiferromagne.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Floquet 自旋劈裂与反铁磁体中的自旋产生
@@ -111,9 +107,33 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Floquet 能带 Bessel 展开微扰有效哈密顿量 + 声子浴动理学方程稳态 + Floquet-Keldysh 费米浴自旋积累（零 SOC 自旋产生）
+
+**原理**：蜂窝格 PT 对称反铁磁（MnPX₃ 类）以椭圆偏振光 Peierls 驱动动力学破缺 PT（线偏振下 PT 有效保持无劈裂）；Fourier 化哈密顿量含 m 阶 Bessel 函数 J_m(ζA₀a)；谷 K₄/K₁ 附近有效 Floquet 哈密顿量至 O[(aA₀)⁴]：H^F = v_F(τˣηᶻq_y+τʸq_x)+sλτᶻ−Mτᶻηᶻ，光致质量 M = (v_F A₀)²/ω·sinφ——自旋劈裂由交换耦合与光场合作产生（无交换则无劈裂）；零 SOC 存在对偶对称 τˣH↑[k+A]τˣ = H↓[−k−A]（非零 SOC 显式破缺）；声子浴下动理学方程数值求解稳态占据（下 Floquet 带耗空/上带占据→有效金属稳态），对偶对称保证纯自旋流零净电荷流；Floquet-Keldysh 费米浴电极不对称（μ_L≠μ_R）破缺对偶对称产生非相对论 Edelstein 净自旋积累（符号可反转，bath engineering 标志）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 声子浴参数 | φ = π/2，A₀a = 1，ω = 1，t = 1，λ = 0.5，T_ph = 0.01t；λ_SO = 0/0.05/0.1 | 研究方法（稳态与输运） |
+| 光致质量 | M = (v_F A₀)²/ω·sinφ，v_F = 3at/2（亚能隙窗口 J_ex ≪ ℏω ≪ Δ_c） | 研究方法（有效 Floquet Hamiltonian） |
+| 费米浴参数 | Γ_L = Γ_R = 0.1t；纵向 10 个单胞；μ_{L/R} = μ₀ ± V/2（μ₀ = 0.1/0.2/0.3） | 研究方法（费米浴） |
+| 自旋积累量级 | 10⁻² ℏ/a²（e*V/t 扫至 0.10，随 V 线性、符号可反转） | 主要发现 5 |
+| 对称性约束 | j̄_s(2π−φ) = −j̄_s(φ)；[0,π] 内 j̄_s^x 关于 π/2 对称、j̄_s^y 反对称 | 主要发现 3 |
+| 实验估算 | ω = 1 eV、A₀a = 1、a = 5 Å → E₀ = 2×10 MV/cm，I ≃ 5×10¹¹ W/cm²；输入功率 10⁸–10⁹ W/cm²；声子散射率 R ~ 10¹³ s⁻¹（g₀ ≈ 0.05 eV） | 主要发现 6 |
+| 推广模型 | 非对称方格 AFM（候选 SrMnPb/SrMnSn；A₀a=2, ω=5, w=0.6）；四方 CuMnAs（α_R = 0.8，Kramers 简并去除+自旋纹理重塑） | 研究方法（推广模型） |
+
+**适用边界**：加热靠热浴工程规避（实际材料加热速率与磁序在驱动下的存活时间需实验检验；亚能隙窗口论证依赖 J_ex ≪ ℏω ≪ Δ_c 强层级）；超快区（ℏω≫U）劈裂为微扰小量（实用窗口可能窄）；稳态占据对动理学散射率细节敏感（τ 近似/不同浴谱下定量值可移动）；与同期工作部分重叠（Huang arXiv:2507.20705、Zhu arXiv:2508.02542，引用注意归属）。
+**代表作**：Floquet spin splitting and spin generation in antiferromagnets（arXiv:2507.22884）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2507.22884]]
 - [[MnPS3]]
 - [[arpes]]
 - [[交变磁体]]

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_30133-attosecond-reconstruction-of-strain-tensors-via-el"
 type: "papers"
 created: "2026-09-04T10:51:27Z"
-updated: "2026-09-26T05:00:36Z"
+updated: "2026-10-12T10:53:15Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
-related: ["Attosecond Reconstruction of Strain Tensors via Electronic Fingerprints", "强场超快", "瞬态吸收光谱"]
+related: ["2608.30118", "Attosecond Reconstruction of Strain Tensors via Electronic Fingerprints", "强场超快", "瞬态吸收光谱"]
 source_raw: "2026-2608.30133-attosecond-reconstruction-of-strain-tensors-via-el.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
 updated_at: "2026-09-25T15:44:06Z"
 merged_from: ["wiki/papers/2608.30133.md"]
-
-
 ---
 
 • ---
@@ -113,13 +109,6 @@ Gap: 常规应变测量（XRD、Raman）走结构响应通道（晶格畸变、�
 - [arXiv 2608.30133](https://arxiv.org/abs/2608.30133)
 - 导入自 hermes 深度分析（2026-09-02T15:00:15Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Attosecond Reconstruction of Strain Tensors via Electronic Fingerprints]]
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -140,3 +129,12 @@ Gap: 常规应变测量（XRD、Raman）走结构响应通道（晶格畸变、�
 **适用边界**：纯理论工作（密度矩阵模拟无电子-声子散射，相干声子背景会污染鱼骨）；XUV 探测偏振沿面外要求样品几何配合；重构精度基于干净模拟谱，实验验证前应视为原理演示；多轴/非均匀应变场适用性与 fishbone 对掺杂/缺陷/热效应的可区分性未验证；摘要级材料与深度解析部分并存，引用定量结论需回原文核实。
 **代表作**：arXiv:2608.30133；（姊妹篇 2608.30118 helicity 分辨可拼成 strain-valley 计量学）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.30118]]
+- [[Attosecond Reconstruction of Strain Tensors via Electronic Fingerprints]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
+<!-- /linsai-wikilinks -->

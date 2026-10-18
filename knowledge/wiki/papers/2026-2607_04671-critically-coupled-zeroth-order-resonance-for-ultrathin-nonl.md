@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_04671-critically-coupled-zeroth-order-resonance-for-ultrathin-nonl"
 type: "papers"
 created: "2026-09-26T20:47:20Z"
-updated: "2026-09-27T04:58:46Z"
+updated: "2026-10-10T10:54:42Z"
 tags: []
-related: ["相位匹配"]
+related: ["general-mos2-20260905", "相位匹配"]
 source_raw: "2026-2607.04671-critically-coupled-zeroth-order-resonance-for-ultrathin-nonl.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Critically coupled zeroth-order resonance for ultrathin nonlinear photonics——3R-MoS₂ 临界耦合零阶共振腔实现 1.19×10⁵ 倍 SHG 增强
@@ -120,11 +116,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -145,3 +136,10 @@ digest_level: "fulltext"
 **适用边界**：>5 mW 顶层 Au 激光损伤（毫瓦级工作点限制总功率；需替代顶镜材料或散热设计）；饱和机制未展开（热/非线性吸收未辨）；封闭腔 Q 值未定量（仅线宽间接反映）；框架依赖 (n,k) 先验准确性（色散强/常数不确定材料的相图定位稳健性未讨论）；THG/DFG 扩展仅展望；谐波不经腔增强（高阶架构未探）。
 **代表作**：arXiv 2607.04671（临界耦合零阶共振非线性腔）。可迁移：'基频共振、谐波自由传播'自滤波逻辑对任何泵浦强/信号弱的超快光学测量通用；10⁴–10⁵ 场增强把强场非线性实验门槛从瓦级压到毫瓦级——腔增强 HHG 路线的候选几何。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-mos2-20260905]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

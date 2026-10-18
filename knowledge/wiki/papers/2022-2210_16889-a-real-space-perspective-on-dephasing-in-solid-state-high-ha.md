@@ -2,9 +2,9 @@
 title: "2022-2210_16889-a-real-space-perspective-on-dephasing-in-solid-state-high-ha"
 type: "papers"
 created: "2026-08-29T11:42:05Z"
-updated: "2026-09-28T04:58:11Z"
+updated: "2026-10-08T10:54:42Z"
 tags: []
-related: ["三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Real-space perspective on dephasing in solid-state high harmonic generation", "三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2210.16889-a-real-space-perspective-on-dephasing-in-solid-state-high-ha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,9 +115,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Wannier 基空间依赖退相干主方程（Bloch/Wannier 严格基变换对比）+ 远场传播参考（固体 HHG 退相干）
+
+**原理**：一维周期两带模型在 Bloch 基与最大局域 Wannier 基间严格基变换对比：均匀 T₂~2.7 fs 的 Bloch 基退相干与实验数十-数百 fs 的矛盾源于坐标选择——强场下 Wannier-Stark 局域化使大电子-空穴分离相干项携带场相关相位 ΔΦ(Δn) ~ A₀a₀Δn/2，在远场传播/空间过滤中本就被破坏；Wannier 基引入空间依赖退相干矩阵 w^{R,R′} = (1−δ)[1/T₂ + Γ(Δn)]，Γ(Δn) 在 |Δn|<Δn₂ 为零、之外按二次增长——只抑制大分离相干、保留短程近全相干动力学；微观层面即可重现规则谐波谱并与宏观远场传播谱全阶吻合，而均匀快退相干模型显著低估最小带隙附近发射。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型体系 | 一维 Mathieu 型势，强度 10.1 eV（0.37 a.u.），晶格常数 a₀ = 4.2 Å（8 a.u.） | 研究方法（模型体系） |
+| 驱动场 | 八周期高斯脉冲，I₀ = 3.1×10¹¹ W/cm²（F₀ = 0.003 a.u.），λ = 3.2 µm；T₀/4 = 2.7 fs | 研究方法（驱动场） |
+| 空间退相干参数 | σ = 6，Δn₂ = 8（|Δn| = Δn₂+6 时有效退相干 ≈ T₀/4）；长程均匀 T₂ = 1000 fs（几乎无均匀衰减） | 研究方法（动力学方程） |
+| 相位判据 | ΔΦ(Δn) ~ A₀a₀Δn/2；A₀ = 0.21 a.u.、a₀ = 8 a.u. → Δn₂ = 8 满足 ΔΦ > 2π（理论预测与数值吻合） | 研究方法（电流表达式）/主要发现 2 |
+| 谱结构边界 | Δn₂ ≤ 10 清晰谐波峰；截止随 Δn₂ 增至 11；Δn₂ ≥ 14 plateau 完全消失 | 主要发现 2 |
+| 远场参考 | 径向对称高斯光束（束腰 50 µm），均匀 T₂ = 10 fs，传播 1 m 后径向积分 | 研究方法（远场传播参考） |
+
+**适用边界**：一维两带模型（2D/3D 真实能带结构与 Wannier 局域化程度对 Δn₂ 的影响待验证）；Δn₂、σ 由远场谱匹配选定（非预测性，需建立从带隙/有效质量/波长/场强到 Δn₂ 的标度律）；纯退相干形式（电子-声子/缺陷/e-e 散射等显式微观机制未耦合）；Berry 相位与反常速度和空间退相干的竞争未处理；单层/少层体系适用性待研究。
+**代表作**：Brown et al., A Real-Space Perspective on Dephasing in Solid-State High Harmonic Generation（arXiv:2210.16889）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Real-space perspective on dephasing in solid-state high harmonic generation]]
 - [[三步模型]]
 - [[交变磁体]]
 - [[固体高次谐波]]

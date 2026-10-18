@@ -2,9 +2,9 @@
 title: "2026-2603_25317-flat-band-driven-competing-charge-and-spin-instabilities-in"
 type: "papers"
 created: "2026-09-25T17:59:35Z"
-updated: "2026-09-28T04:59:37Z"
+updated: "2026-10-05T18:54:54Z"
 tags: []
-related: ["交变磁体", "强场超快", "电荷密度波"]
+related: ["2603.25317", "交变磁体", "强场超快", "电荷密度波"]
 source_raw: "2026-2603.25317-flat-band-driven-competing-charge-and-spin-instabilities-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,13 +91,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[电荷密度波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +108,12 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（竞争不稳定性结果在正文）。
 **代表作**：本文（arXiv:2603.25317）；束线：ESRF BM01/SNBL + ID28
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.25317]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[电荷密度波]]
+<!-- /linsai-wikilinks -->

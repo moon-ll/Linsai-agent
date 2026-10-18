@@ -2,9 +2,9 @@
 title: "2024-2407_00974-strong-field-optical-hall-effect-in-2d-weyl-semimetal"
 type: "papers"
 created: "2026-08-29T10:31:58Z"
-updated: "2026-09-28T04:58:24Z"
+updated: "2026-10-03T18:53:58Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "位移电流", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-moire-strong-field-probe-20260726", "位移电流", "带内/带间电流分解", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.00974-strong-field-optical-hall-effect-in-2d-weyl-semimetal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -141,6 +141,7 @@ digest_level: "fulltext"
 
 - [[general-moire-strong-field-probe-20260726]]
 - [[位移电流]]
+- [[带内/带间电流分解]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[高次谐波产生]]

@@ -1,20 +1,16 @@
 ---
-
 title: "扭曲半导体中拓扑 Moiré 能带的分类目录"
 type: "papers"
 created: "2026-09-27T12:00:50Z"
-updated: "2026-09-27T12:03:56Z"
+updated: "2026-10-10T10:54:44Z"
 tags: ["moiré", "拓扑能带", "扭曲半导体", "强场超快", "twisted-semiconductor"]
-related: ["Berry 曲率", "固体高次谐波", "强场超快", "拓扑电子学", "莫尔超晶格"]
+related: ["Berry 曲率", "general-mos2-20260905", "固体高次谐波", "强场超快", "拓扑电子学", "莫尔超晶格"]
 source_raw: "2026-2607.25172-a-catalogue-of-topological-moiré-bands-in-twisted-semiconduc.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.55
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 扭曲半导体中拓扑 Moiré 能带的分类目录
@@ -65,10 +61,28 @@ review_status: "pending"
 - 关联提案：general-mos2-20260905
 - 当前状态：unread / pool（摘要缺失，待补全文）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭曲半导体中拓扑 Moiré 能带的分类目录（catalogue 型系统整理，deepxiv 0.7）
+
+**原理**：对扭曲半导体（twisted semiconductors）异质结/超晶格中的拓扑 moiré 能带做目录式系统整理：宣称建立系统性分类原则（systematic classification principles）与材料依赖性（material dependence）两条主线——为挑选最适合做 HHG 拓扑指纹/强场响应的莫尔体系提供依据（moiré 平带在 K/K' 附近强 Berry 曲率集中，是非微扰霍尔与圆偏振 HHG 的天然来源）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 工作定位 | 拓扑 moiré 能带分类目录：系统分类原则 + 材料依赖性 | 核心要点 |
+
+**适用边界**：摘要字段为空且页面 unread（本页自注'以下内容基于题面和元数据的合理推断，不应作为对该文结论的引用'），覆盖体系（双层/三层 TMD？同质结 vs 异质结？）、理论方法（紧束缚/第一性/连续模型）、拓扑不变量类型（Z₂/Chern/缠绕数）、相图维度均未给出、不虚构；拓扑判定标准是否统一可复现未确认；是否触及强场响应/瞬态拓扑（若无则为强场方向的空白点）；与既有拓扑 moiré 分类工作（Wu et al. 等）的关系待对照；has_pdf: false。
+**代表作**：A Catalogue of Topological Moiré Bands in Twisted Semiconductors（arXiv:2607.25172，2026）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Berry 曲率]]
+- [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[拓扑电子学]]

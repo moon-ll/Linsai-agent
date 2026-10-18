@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2506_XXXXX-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-09-26T13:11:26Z"
-updated: "2026-09-27T04:58:35Z"
+updated: "2026-10-10T10:54:39Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2026-2506.XXXXX-autocorrelation-based-convolutional-neural-network-for-recon.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -67,12 +65,6 @@ digest_level: "abstract"
   - 原始材料：2026-2506.XXXXX-autocorrelation-based-convolutional-neural-network-for-recon.md
   - 蒸馏时间：2026-09-26T13:10:52Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +75,11 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（75 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（arXiv:2506.XXXXX）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

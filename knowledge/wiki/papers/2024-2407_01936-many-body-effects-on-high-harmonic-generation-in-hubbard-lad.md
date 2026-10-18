@@ -2,9 +2,9 @@
 title: "2024-2407_01936-many-body-effects-on-high-harmonic-generation-in-hubbard-lad"
 type: "papers"
 created: "2026-09-26T10:52:55Z"
-updated: "2026-09-28T04:58:24Z"
+updated: "2026-10-03T18:53:59Z"
 tags: []
-related: ["三步模型", "强关联体系", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2407.01936", "三步模型", "强关联体系", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.01936-many-body-effects-on-high-harmonic-generation-in-hubbard-lad.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,9 +76,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：半填充两腿梯子 Hubbard iTEBD（MPS 热力学极限）+ Schrieffer-Wolff 有效模型 + subcycle 加窗傅里叶 + 含时 DMRG 单粒子谱（多体效应对 HHG 的影响）
+
+**原理**：三段物理图景：ty=0 两链解耦——DH 对自旋-电荷分离导致长相干时间、非奇整数谐波信号（载波-包络相位敏感）；中等 ty——链间跳跃诱发 spin-string（DH 对链间跳跃后在自旋背景留下扰动串、返回相邻位点无法复合），显著缩短 DH 对寿命、使体系快速进入时间周期态解释奇次谐波峰锐化（此过程在 Jex=0 极限仍存在、半导体中不存在）；ty=1 出现极化子平台——spin-polaron（被自旋云修饰的电荷）复合发光范围与第一个平台吻合（HHG 同时捕获 DH 动力学与极化子动力学两重通道）；ty=2 强 rung 极限出现三体过程——两个极化子加一个磁振子（总动量守恒由无电荷磁振子平衡并提供产生能的能量移动），优于 hPolaron+spin-bag 两体场景；HHG 直接探测带非零电荷的元激发运动学（单粒子谱 ω>0 部分非相干、ePolaron 信息被隐藏——与半导体情形相反）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | 半填充两腿梯子 Hubbard；U = 8（Mott 绝缘相）；Ω = 0.5、t₀ = 60、σ₀ = 15 高斯脉冲；能量单位约对应 0.5 eV；电场沿 x 方向经 Peierls 相位耦合 | 研究方法（模型） |
+| 数值参数 | iTEBD 单链虚时 D = 1000、实时 D = 3000、dt = 0.04；微小交错磁场 hz = 0.001 降截断；HHG 高斯窗 FG σ = 20；subcycle 窗口 σ_p = 0.8；含时 DMRG x 方向 80 格点 | 研究方法（动力学模拟/HHG 谱/Subcycle 分析） |
+| ty=1 平台结构 | ω ≈ 6.5 出现新鼓包；两个类平台 4.5 ≲ ω ≲ 6.5 与 6.5 ≲ ω ≲ 10.5；低能色散带 2.5 ≲ |ω| ≲ 3.5（spin-polaron）；复合发光 5 ≲ ω_emit ≲ 7 | 主要发现（中等 ty/ty=1 极化子平台） |
+| ty=2 三体过程 | ω < 0 相干带（ky=0 空穴极化子 hPolaron）+ 2.5 ≲ ω ≲ 7.5 连续谱（ky=π 电子极化子 ePolaron + ky=π 磁振子）；spin-bag 弱束缚复合体在连续谱底部 | 主要发现（ty=2 强 rung 极限） |
+| 交换能标 | Jex,x = 4tx²/U、Jex,y = 4ty²/U + 光激发算符 Px（Schrieffer-Wolff tx,y/U 展开） | 研究方法（有效模型） |
+
+**适用边界**：1D 梯子极限（真实 2D/3D 体系中 spin-string 与 spin-polaron 对 HHG 的效应需验证——作者预期高度相关但未计算）；涉及多个元激发的 HHG 过程在关联体系中的普遍性待系统研究；三体 HHG 场景指认依赖强 rung 微扰论与 subcycle 拟合（更严格定量验证如直接计算三体关联缺失）；温度效应、无序、更真实多轨道/长程相互作用未纳入；HHG 与单粒子谱非平庸关系意味着用 HHG 反演激发谱需新理论框架；实验验证路径（SrCu₂O₃ 压力调 ty/tx、非线性声子学调制、subcycle 动力学超快手段）已指出未实施。
+**代表作**：Murakami 组, Many-body effects on high-harmonic generation in Hubbard ladders（arXiv:2407.01936）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2407.01936]]
 - [[三步模型]]
 - [[强关联体系]]
 - [[高次谐波产生]]

@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2405_12679-observation-of-spin-splitting-in-room-temperature-metallic-a"
 type: "papers"
 created: "2026-09-26T21:37:15Z"
-updated: "2026-09-27T04:58:05Z"
+updated: "2026-10-05T18:54:49Z"
 tags: []
-related: ["Observation of Spin splitting in Room-Temperature Metallic Antiferromagnet CrSb", "arpes", "dmft", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快"]
+related: ["2405.12679", "Observation of Spin splitting in Room-Temperature Metallic Antiferromagnet CrSb", "arpes", "dmft", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快"]
 source_raw: "2024-2405.12679-observation-of-spin-splitting-in-room-temperature-metallic-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1002/advs.202406529"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:44Z"
 merged_from: ["wiki/papers/2405.12679.md"]
-
-
-
 ---
 
 • # 室温金属反铁磁体 CrSb 中的自旋分裂观测（ARPES）
@@ -172,17 +166,6 @@ I now have comprehensive information about this paper. Let me compile the struct
 
 6. **更广泛的 altermagnet 材料族**：MnTe（d-wave, 半导体）、CrSb（金属, 高 T_N）、RuO₂（争议）等不同体系的横向比较将有助于建立统一的"交替磁体自旋电子学"框架。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Observation of Spin splitting in Room-Temperature Metallic Antiferromagnet CrSb]]
-- [[arpes]]
-- [[dmft]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -201,3 +184,16 @@ I now have comprehensive information about this paper. Let me compile the struct
 **适用边界**：软 X 段（77 K）与 VUV 段（30 K）温度不一致引入对比误差；末态色散法 kz 定标依赖自由电子近似（内势经验拟合）；解理面表面态贡献需 hν 依赖甄别。
 **代表作**：本文（arXiv:2405.12679）；束线：SSRF BL03U/BL09U + HiSOR BL09A + SPring-8 BL25SU
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2405.12679]]
+- [[Observation of Spin splitting in Room-Temperature Metallic Antiferromagnet CrSb]]
+- [[arpes]]
+- [[dmft]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

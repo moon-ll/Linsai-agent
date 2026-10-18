@@ -2,22 +2,22 @@
 title: "VMI"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-26T05:03:13Z"
+updated: "2026-10-11T10:26:52Z"
 tags: ["表征方法", "光电子", "动量成像", "type/method", "topic/HHG", "status/mature", "status/growing"]
 related: ["2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2604.06703", "COLTRIMS", "RABBITT"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
 aliases: ["velocity-map-imaging", "速度映射成像"]
-updated_at: "2026-09-19T16:40:03Z"
-settled_count: 2
+updated_at: "2026-10-11T10:26:52Z"
+settled_count: 4
 ---
 
 <!-- methods-settle:v1 -->
 
 ## 原理
 
-VMI（速度映射成像，动量分辨电子谱探测，与COLTRIMS同类）利用静电透镜将光电子初速度矢量映射为位置灵敏探测器上的二维分布，测量二维光电子动量谱以提取电子波包干涉图样的角向/径向结构；新证据表明该类动量谱成像可分辨Xe强场电离的角向-能量分布及蜘蛛状全息条纹（间接电子轨迹与前向散射轨迹干涉所致），且该全息结构在亮压缩真空（BSV）驱动场的强量子涨落下依然稳健保持，提示存在对量子噪声韧性的干涉成像通道。
+VMI（速度映射成像）利用静电透镜将光电子（及离子）初速度矢量映射为位置灵敏探测器上的二维分布，测量二维动量谱以提取电子波包干涉图样的角向/径向结构，可分辨Xe强场电离的角向-能量分布及对BSV驱动场强量子涨落稳健的蜘蛛状全息条纹，且谱中编码的飞秒脉冲波形与强度信息可被机器学习提取用作脉冲表征；新证据表明与TimePix类像素阵列探测器结合可在探测面直接获得高动量分辨的电子/离子谱并实现快速阵列式粒子符合探测。
 
 ## 参数表
 
@@ -29,17 +29,21 @@ VMI（速度映射成像，动量分辨电子谱探测，与COLTRIMS同类）利
 
 ## 适用边界
 
-作为二维投影式测量通常需满足轴对称条件（或采用切片/符合技术）才能重构三维动量分布；新证据显示其径向能量分辨受驱动场噪声制约——强度涨落经ac-Stark位移模糊能量位置、径向抹平ATI环，但蜘蛛状全息干涉结构对量子涨落具有韧性；谱仪自身的能量/动量分辨本领数值本轮证据仍未提供。
+作为二维投影式测量通常需满足轴对称条件、或采用切片/符合技术（如与像素阵列结合的粒子符合探测）才能重构三维动量分布；径向能量分辨受驱动场噪声制约（强度涨落经ac-Stark位移模糊能量位置、抹平ATI环）而全息干涉结构对量子涨落具韧性；基于动量谱的脉冲参数机器学习反演依赖训练数据质量与信息编码完整性，其精度上限仍受谱仪自身能量/动量分辨本领限制；符合探测的分辨与吞吐受像素阵列读出速度/时间性能约束（具体数值两轮证据均未提供）。
 
 ## 代表作
 
 - paper:2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function
 - paper:2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum
+- paper:2023-2303.13940-femtosecond-pulse-parameter-estimation-from-photoelectron-mo
+- paper:2025-2603.04942-fast-array-based-particle-coincidence-detection-in-a-timepix
 
 ## 证据日志
 
 - 2026-09-13｜r15｜仅简报｜[paper:2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function] 动量分辨电子谱探测（VMI/COLTRIMS类）：测量二维光电子动量分布以获取干涉图样及其角向/径向结构。
 - 2026-09-19｜r25｜回原文｜[paper:2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum] 光电子动量谱成像（VMI/COLTRIMS类测量）：分辨Xe电离的角向-能量分布及蜘蛛状全息结构随驱动场量子统计的变化。
+- 2026-10-09｜r61｜仅简报｜[paper:2023-2303.13940-femtosecond-pulse-parameter-estimation-from-photoelectron-mo] 光电子动量谱成像（VMI类测量）：作为反演输入观测量，验证动量分布中编码的脉冲波形与强度信息可被机器提取。
+- 2026-10-11｜r72｜仅简报｜[paper:2025-2603.04942-fast-array-based-particle-coincidence-detection-in-a-timepix] 速度映射成像（VMI）：静电透镜把动量映射到探测面，与像素阵列结合获得高动量分辨的电子/离子谱。
 
 <!-- /methods-settle:v1 -->
 

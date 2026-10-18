@@ -2,9 +2,9 @@
 title: "2026-2503_14531-robust-strong-field-theory-model-for-ultrafast-ele"
 type: "papers"
 created: "2026-08-29T16:39:13Z"
-updated: "2026-09-28T04:59:23Z"
+updated: "2026-10-03T10:55:36Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["2408.03105", "2507.02673", "Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions", "三步模型", "光波电子学", "波形控制", "莫尔超晶格", "量子度规", "隧穿时间"]
+related: ["2408.03105", "2507.02673", "NILES", "Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions", "三步模型", "光波电子学", "波形控制", "莫尔超晶格", "量子度规", "隧穿时间"]
 source_raw: "2026-2503.14531-robust-strong-field-theory-model-for-ultrafast-ele.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,19 +119,6 @@ Gap: MIM (金属-绝缘体-金属) 隧穿纳米结在超快科学聚光灯下—
 - [arXiv 2503.14531](https://arxiv.org/abs/2503.14531)
 - 导入自 hermes 深度分析（2026-09-26T04:40:39Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2408.03105]]
-- [[2507.02673]]
-- [[Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions]]
-- [[三步模型]]
-- [[光波电子学]]
-- [[波形控制]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[隧穿时间]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -148,3 +135,18 @@ Gap: MIM (金属-绝缘体-金属) 隧穿纳米结在超快科学聚光灯下—
 **适用边界**：页面提取限方法框架（ζ 分类结果在正文）；1D 模型；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2503.14531）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2408.03105]]
+- [[2507.02673]]
+- [[NILES]]
+- [[Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions]]
+- [[三步模型]]
+- [[光波电子学]]
+- [[波形控制]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[隧穿时间]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf"
 type: "papers"
 created: "2026-09-27T03:21:58Z"
-updated: "2026-09-27T04:58:00Z"
+updated: "2026-10-17T10:53:42Z"
 tags: []
-related: ["FROG"]
+related: ["FROG", "general-quantum-geometry-inversion-20260726"]
 source_raw: "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1038/s41598-022-12348-5", "s41598-022-12348"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -66,11 +62,6 @@ digest_level: "abstract"
   - 原始材料：2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf.md
   - 蒸馏时间：2026-09-27T03:21:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +78,10 @@ digest_level: "abstract"
 **适用边界**：摘要级薄卡：阿秒稳定性的具体测试手段（Allan deviation/条纹相位直方图）与环境条件（温度/隔振）未入库；适用波长范围（800 nm/XUV）未给；>500 fs 扫描内线性度与迟滞未知；与旋转玻璃块对/商用压电平移台的性价比对比缺正文数据。
 **代表作**：Krishna et al., Sci. Rep. (2022), DOI: 10.1038/s41598-022-12348-5；关联课题 general-quantum-geometry-inversion-20260726（计量仪器支撑）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[general-quantum-geometry-inversion-20260726]]
+<!-- /linsai-wikilinks -->

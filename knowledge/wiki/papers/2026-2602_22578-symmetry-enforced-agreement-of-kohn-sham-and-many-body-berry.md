@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2602_22578-symmetry-enforced-agreement-of-kohn-sham-and-many-body-berry"
 type: "papers"
 created: "2026-09-26T22:16:52Z"
-updated: "2026-09-27T04:58:38Z"
+updated: "2026-10-03T10:55:37Z"
 tags: []
-related: ["2602.22578"]
+related: ["2602.22578", "key-transient-quantum-phase-optical-20260726"]
 source_raw: "2026-2602.22578-symmetry-enforced-agreement-of-kohn-sham-and-many-body-berry.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 对称性强制一致：SSH–Hubbard 链上 Kohn–Sham 与多体 Berry 相的吻合
@@ -104,11 +100,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2602.22578]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -119,3 +110,10 @@ digest_level: "fulltext"
 **适用边界**：页面为摘要级题录（无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（arXiv:2602.22578）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.22578]]
+- [[key-transient-quantum-phase-optical-20260726]]
+<!-- /linsai-wikilinks -->

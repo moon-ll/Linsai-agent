@@ -62,3 +62,19 @@ digest_level: "abstract"
 
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁 RuO₂(101) 中 ASSE 主导的面外自旋极化实现无外场自旋轨道力矩确定性翻转——Néel 矢量作为可调旋钮
+
+**原理**：RuO₂(101) 中反铁磁自旋劈裂效应（ASSE，altermagnetic spin splitting effect）是产生自旋电流的主要机制：面外 z 方向自旋极化占主导并产生反阻尼力矩，实现无外场下的确定性磁化翻转；利用 Néel 矢方向对自旋极化的各向异性调控，把反铁磁序与电流驱动翻转关联——相比需要外场或铁磁层的传统 SOT 方案，altermagnet 本征自旋劈裂即可实现无场翻转；实验配置（RuO₂(101) 取向、面外自旋极化、Néel 矢可调旋钮）可直接迁移到超快光学探测设计。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心机制 | RuO₂(101)：ASSE 主导自旋电流；面外 z 自旋极化占主导 → 反阻尼力矩 → 无外场确定性翻转 | 核心要点 |
+
+**适用边界**：摘要级描述缺具体实验条件（薄膜厚度/温度/电流密度/测量几何）——可重复性与可迁移性待原文评估；ASSE 在飞秒泵浦后的弛豫时间未知（Néel 矢热涨落是否抹平自旋极化各向异性）；面外 z 极化自旋在 HHG 中对应的偏振选择定则需结合能带计算与对称性分析给出定量预测；无外场翻转的确定性是否依赖畴结构（单畴 vs 多畴 HHG 响应可能不同）为实验设计必分因素。
+**代表作**：Spin Splitting in Altermagnetic RuO₂ Enables Field-free Spin-Orbit Torque Switching via Dominant Out-of-Plane Spin Polarization（arXiv:2407.07447，2024）
+*方法卡回补 2026-10-04*

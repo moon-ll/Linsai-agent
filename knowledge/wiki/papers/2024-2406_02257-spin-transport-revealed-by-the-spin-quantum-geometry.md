@@ -2,9 +2,9 @@
 title: "2024-2406_02257-spin-transport-revealed-by-the-spin-quantum-geometry"
 type: "papers"
 created: "2026-09-27T00:11:05Z"
-updated: "2026-09-28T04:58:22Z"
+updated: "2026-10-17T10:53:46Z"
 tags: []
-related: ["2406.02257", "位移电流", "强场超快", "拓扑绝缘体", "量子度规"]
+related: ["2406.02257", "general-quantum-geometry-inversion-20260726", "位移电流", "强场超快", "拓扑绝缘体", "量子度规"]
 source_raw: "2024-2406.02257-spin-transport-revealed-by-the-spin-quantum-geometry.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,6 +117,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2406.02257]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[位移电流]]
 - [[强场超快]]
 - [[拓扑绝缘体]]

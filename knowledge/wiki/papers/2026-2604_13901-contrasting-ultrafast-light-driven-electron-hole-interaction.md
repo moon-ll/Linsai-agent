@@ -2,9 +2,9 @@
 title: "2026-2604_13901-contrasting-ultrafast-light-driven-electron-hole-interaction"
 type: "papers"
 created: "2026-09-25T18:54:01Z"
-updated: "2026-09-28T18:53:53Z"
+updated: "2026-10-11T04:54:03Z"
 tags: []
-related: ["2604.13901", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2510.22064", "2604.13901", "Semiconductor Wannier Equations: 实时实空间的晶体非线性光学响应方法", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.13901-contrasting-ultrafast-light-driven-electron-hole-interaction.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,7 +108,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.22064]]
 - [[2604.13901]]
+- [[Semiconductor Wannier Equations: 实时实空间的晶体非线性光学响应方法]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[高次谐波产生]]

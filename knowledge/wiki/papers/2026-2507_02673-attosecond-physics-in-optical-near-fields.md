@@ -1,27 +1,19 @@
 ---
-
-
-
 title: "光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）"
 type: "papers"
 created: "2026-08-15T20:10:17Z"
-updated: "2026-09-26T04:59:28Z"
+updated: "2026-10-03T10:55:36Z"
 tags: ["阿秒物理", "光学近场", "CEP", "皮赫兹电子学", "NILES", "纳米结构", "强场电离", "电子动力学", "论文精读"]
-related: ["2507.02673", "CEP 稳定与标记", "Corkum", "FROG", "attosecond streaking", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "三步模型与背散射", "固体高次谐波", "有质动力加速", "超快电子源", "隧穿出射初条件"]
+related: ["2507.02673", "CEP 稳定与标记", "Corkum", "FROG", "NILES", "attosecond streaking", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "三步模型与背散射", "固体高次谐波", "有质动力加速", "超快电子源", "隧穿出射初条件"]
 source_raw: "2026-2507.02673-attosecond-physics-in-optical-near-fields.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
-aliases: ["10.1038/s41567-025-03093-3"]
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+aliases: ["10.1038/s41567-025-03093-3"]
 updated_at: "2026-09-25T15:42:45Z"
 merged_from: ["wiki/papers/2507.02673.md"]
-
-
-
 ---
 
 # 光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）
@@ -165,22 +157,6 @@ memory 记录提到" Rost arXiv 2507.02673 altermagnet HHG "，但实际该论�
 1. **仍阅读此论文**（Attosecond physics in optical near fields）——我可以深度解析并产出五个维度的结构化笔记
 2. **重新确认正确的 arXiv ID** — 请提供正确的编号，我重新检索
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2507.02673]]
-- [[CEP 稳定与标记]]
-- [[Corkum]]
-- [[FROG]]
-- [[attosecond streaking]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[三步模型]]
-- [[三步模型与背散射]]
-- [[固体高次谐波]]
-- [[有质动力加速]]
-- [[超快电子源]]
-- [[隧穿出射初条件]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -198,3 +174,21 @@ memory 记录提到" Rost arXiv 2507.02673 altermagnet HHG "，但实际该论�
 **适用边界**：页面提取限方法节（近场阿秒物理结果在正文）；近场模型 ξ(x) 为经验指数衰减。
 **代表作**：本文（arXiv:2507.02673）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2507.02673]]
+- [[CEP 稳定与标记]]
+- [[Corkum]]
+- [[FROG]]
+- [[NILES]]
+- [[attosecond streaking]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[三步模型]]
+- [[三步模型与背散射]]
+- [[固体高次谐波]]
+- [[有质动力加速]]
+- [[超快电子源]]
+- [[隧穿出射初条件]]
+<!-- /linsai-wikilinks -->

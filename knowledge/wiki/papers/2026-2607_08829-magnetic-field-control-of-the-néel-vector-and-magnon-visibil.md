@@ -2,9 +2,9 @@
 title: "2026-2607_08829-magnetic-field-control-of-the-néel-vector-and-magnon-visibil"
 type: "papers"
 created: "2026-09-26T12:26:30Z"
-updated: "2026-09-28T05:00:04Z"
+updated: "2026-10-05T18:54:55Z"
 tags: []
-related: ["2509.21481", "Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "相位匹配", "贝里相位"]
+related: ["2509.21481", "2607.08829", "Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "相位匹配", "贝里相位"]
 source_raw: "2026-2607.08829-magnetic-field-control-of-the-néel-vector-and-magnon-visibil.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,18 +177,6 @@ Memory is full; the workflow log is just session state and the prior entries alr
   - 对其他 $g$-wave 或 $d$-wave 交变磁体（如 CrSb、RbO₂、KV₂Se₂O 等）是否同样存在"场可切换的方向自由度与稳健的手性磁振子解耦"仍待系统检验，本工作的结论能否外推至更强 SOC 体系（如 CrSb）尚无定论。
 - **数据可获取性**：作者公开了原始数据分析代码（Zenodo DOI: 10.5281/zenodo.20623007）与原始中子数据（ILL DOI: 10.5291/ILL-DATA.4-01-1868 与 10.5291/ILL-DATA.4-01-1911），便于后续二次分析与理论—实验比对。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2509.21481]]
-- [[Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[贝里相位]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -209,3 +197,17 @@ Memory is full; the workflow log is just session state and the prior entries alr
 **适用边界**：线宽结论受 1.21–1.47 meV 仪器分辨率与 2.6° 镶嵌展宽限制（更弱场致展宽或寿命变化未被排除）；线性响应 + 小场（≤10 T 远小于交换能标，spin-flop/强场极限未及）；重定向磁振子自旋流无直接输运验证；体 g 波对称性抑制净磁振子自旋流（器件需应变/界面/图形化破缺）；均匀声子/场驱动不选 AFM 畴。
 **代表作**：Weber, Heinsdorf 等（ILL/ORNL，arXiv:2607.08829）。核心结论：'软取向 + 稳健谱'解耦 → MnTe 为可重构磁振子耦合平台（固定频率磁振子逻辑门/路由器设想）；超快延伸：强 THz 场若能皮秒尺度复现'只转方向不动谱'即为超快可重构器件候选。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2509.21481]]
+- [[2607.08829]]
+- [[Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[贝里相位]]
+<!-- /linsai-wikilinks -->

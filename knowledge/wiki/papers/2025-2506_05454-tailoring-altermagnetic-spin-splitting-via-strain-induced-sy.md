@@ -1,20 +1,16 @@
 ---
-
 title: "Strain-Tailored Altermagnetic Spin Splitting in CrSb (arXiv:2506.05454)"
 type: "papers"
 created: "2026-09-27T10:53:49Z"
-updated: "2026-09-27T10:54:54Z"
+updated: "2026-10-10T10:54:32Z"
 tags: ["altermagnetism", "CrSb", "strain-engineering", "spin-splitting", "symmetry-lowering", "强场超快", "deepxiv-论文库"]
-related: ["altermagnet", "arpes", "pump-probe", "spin-splitting", "strain control", "symmetry engineering", "ultrafast order parameter readout", "强场超快"]
+related: ["altermagnet", "arpes", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "spin-splitting", "strain control", "symmetry engineering", "ultrafast order parameter readout", "交变磁体", "强场超快"]
 source_raw: "2025-2506.05454-tailoring-altermagnetic-spin-splitting-via-strain-induced-sy.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.55
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Strain-Tailored Altermagnetic Spin Splitting in CrSb (arXiv:2506.05454)
@@ -75,15 +71,34 @@ review_status: "pending"
 - 关联项目：NSFC-强场超快
 - 已被 proposal 引用：general-order-parameter-ultrafast-readout-20260727
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：应变诱导对称性破缺剪裁 CrSb 交变磁自旋劈裂（strain-induced symmetry lowering）
+
+**原理**：以应变为外参量主动降低原型交变磁体 CrSb 的对称性（symmetry lowering），从而连续剪裁（tailor，非开关式）其巨型交变磁自旋劈裂——controlled symmetry engineering 路径；反推价值：自旋劈裂本身可作为对称性破缺的探针（SHG/二阶输运在交变磁体中被讨论的初衷）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 自旋劈裂 | ~1 eV 量级巨型自旋劈裂（远大于常规 FM 几十 meV / 共线 AFM 百 meV 量级） | 核心要点 |
+
+**适用边界**：摘要级页面且摘要原文仅一句话（本页自注），应变方向（单轴/双轴/剪切）、对称性破缺支（旋转/镜面）、劈裂变化趋势（增大/减小/符号重整）、实验 vs 理论来源均未给出、不虚构；d-wave 节线本身是否被重整（交变磁性灵魂所在）未知；动力学过程（应变能否被超快光场动态写入）未讨论。
+**代表作**：Strain-Tailored Altermagnetic Spin Splitting in CrSb（arXiv:2506.05454，deepxiv 0.77）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[altermagnet]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[pump-probe]]
 - [[spin-splitting]]
 - [[strain control]]
 - [[symmetry engineering]]
 - [[ultrafast order parameter readout]]
+- [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

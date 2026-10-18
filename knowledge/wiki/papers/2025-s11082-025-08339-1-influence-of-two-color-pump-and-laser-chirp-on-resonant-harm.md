@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s11082-025-08339-1-influence-of-two-color-pump-and-laser-chirp-on-resonant-harm"
 type: "papers"
 created: "2026-09-27T01:03:33Z"
-updated: "2026-09-27T04:58:32Z"
+updated: "2026-10-10T10:54:37Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
+related: ["general-mos2-20260905", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
 source_raw: "2025-s11082-025-08339-1-influence-of-two-color-pump-and-laser-chirp-on-resonant-harm.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s11082-025-08339"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -67,15 +63,6 @@ digest_level: "abstract"
   - 原始材料：2025-s11082-025-08339-1-influence-of-two-color-pump-and-laser-chirp-on-resonant-harm.md
   - 蒸馏时间：2026-09-27T01:03:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +73,14 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（78 行，无研究方法节），掺杂机制细节摘要未给出；不虚构参数。
 **代表作**：本文（Physica Scripta，DOI 10.1088/1402-4896/ad252a—注意此处为 10.1007/10882 系列）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-mos2-20260905]]
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

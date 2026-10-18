@@ -2,9 +2,9 @@
 title: "Continuous rainbow RABBITT investigation of resonant states in He and H2"
 type: "papers"
 created: "2026-09-29T04:54:23Z"
-updated: "2026-09-29T04:58:11Z"
+updated: "2026-10-10T10:54:46Z"
 tags: ["RABBITT", "attosecond", "resonant-states", "two-photon-ionization", "rainbow-reconstruction", "broadband-XUV"]
-related: ["H2-resonances", "He-autoionizing-states", "RABBITT", "attosecond-interferometry", "rainbow-RABBITT", "resonant-two-photon-ionization", "强场超快"]
+related: ["H2-resonances", "He-autoionizing-states", "RABBITT", "attosecond-interferometry", "general-attosecond-streaking-20260822", "rainbow-RABBITT", "resonant-two-photon-ionization", "强场超快"]
 source_raw: "2026-doi-10-1088-1361-6455-ae68cc-continuous-rainbow-rabbitt-investigation-of-resonant-states.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -60,17 +60,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-29T04:54:23Z
 - 关联提案：general-attosecond-streaking-20260822
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[H2-resonances]]
-- [[He-autoionizing-states]]
-- [[RABBITT]]
-- [[attosecond-interferometry]]
-- [[rainbow-RABBITT]]
-- [[resonant-two-photon-ionization]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +76,16 @@ review_status: "pending"
 **适用边界**：摘要缺失，方法标签级解读（理论组 Serov/Kheifets，可能为框架/模拟而非实验报告）：噪声与谐波相位失真下的鲁棒性、具体共振态成员、'无谐波调节'是否真 single-shot、能量分辨率与阿秒脉冲带宽的关系、与传统单通道 RABBITT 的相位基准一致性均需全文确认；定量结论不可从元数据推断。
 **代表作**：连续 rainbow RABBITT（Serov & Kheifets，本文，J. Phys. B）；上游为离散 rainbow retrieval（PRA 113, 043103）。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[H2-resonances]]
+- [[He-autoionizing-states]]
+- [[RABBITT]]
+- [[attosecond-interferometry]]
+- [[general-attosecond-streaking-20260822]]
+- [[rainbow-RABBITT]]
+- [[resonant-two-photon-ionization]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

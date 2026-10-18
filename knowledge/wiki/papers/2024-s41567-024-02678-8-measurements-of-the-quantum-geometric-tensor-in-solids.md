@@ -2,9 +2,9 @@
 title: "2024-s41567-024-02678-8-measurements-of-the-quantum-geometric-tensor-in-solids"
 type: "papers"
 created: "2026-09-26T21:13:23Z"
-updated: "2026-09-28T04:58:36Z"
+updated: "2026-10-17T10:53:51Z"
 tags: []
-related: ["Berry曲率", "arpes", "位移电流", "固体高次谐波", "强场超快", "量子度规"]
+related: ["Berry曲率", "arpes", "general-quantum-geometry-inversion-20260726", "位移电流", "固体高次谐波", "强场超快", "量子度规"]
 source_raw: "2024-s41567-024-02678-8-measurements-of-the-quantum-geometric-tensor-in-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -59,11 +59,29 @@ digest_level: "abstract"
   - 原始材料：2024-s41567-024-02678-8-measurements-of-the-quantum-geometric-tensor-in-solids.md
   - 蒸馏时间：2026-09-26T21:12:53Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋 + 角度分辨 ARPES 测量固体量子几何张量（QGT）——一次性提取 Berry 曲率与量子度规（Kang 等，Nature Physics 2024）
+
+**原理**：把量子几何张量（QGT）从理论构造变为实验可观测量：通过自旋和角度分辨光电子能谱（spin- and angle-resolved ARPES）直接获得 Berry 曲率与量子度规两个分量——QGT 此前在固体中主要依赖第一性原理计算，本工作提供实验提取路径，为几何量驱动的输运/光学现象提供实测基准；方法推断：自旋分辨 × 角度分辨双维度联合反演——Berry 曲率与自旋纹理在强 SOC 体系中的映射 + 角度分辨扫描把动量空间微分信息编码进光电子强度与自旋极化。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心发现 | 自旋+角度分辨 ARPES 测量固体 QGT 框架——直接获得 Berry 曲率与量子度规（摘要原文确认） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'摘要为空正文只有一句话，定量结论与体系细节均未核实'），ARPES 测 QGT 是否依赖特定近似（紧束缚投影/自旋-轨道锁定假设）、是否只适用特定对称性体系（PT 对称/二维极限）、动量分辨直接提取还是拟合反演均待全文核实；测量对象体系、QGT 提取公式链、与 shift current 谱学等已有非线性光学实验的对比、误差来源待补。
+**代表作**：Kang 等, Measurements of the quantum geometric tensor in solids（自旋+角度分辨 ARPES，Nature Physics, s41567-024-02678-8, 2024）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Berry曲率]]
 - [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[位移电流]]
 - [[固体高次谐波]]
 - [[强场超快]]

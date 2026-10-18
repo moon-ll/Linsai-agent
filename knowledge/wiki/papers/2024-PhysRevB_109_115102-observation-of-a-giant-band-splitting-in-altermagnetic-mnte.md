@@ -1,18 +1,16 @@
 ---
-
 title: "2024-PhysRevB_109_115102-observation-of-a-giant-band-splitting-in-altermagnetic-mnte"
 type: "papers"
 created: "2026-09-26T10:55:04Z"
-updated: "2026-09-26T10:57:15Z"
+updated: "2026-10-03T10:55:29Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["arpes", "general-new-idea-20260822", "强场超快"]
 source_raw: "2024-PhysRevB.109.115102-observation-of-a-giant-band-splitting-in-altermagnetic-mnte.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -67,5 +65,22 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[arpes]]
+- [[general-new-idea-20260822]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：ARPES 观测交错磁体六方 MnTe 中约 0.8 eV 的巨大各向异性能带劈裂——非相对论自旋群对称性破缺的直接实验证据（含 Takahashi 组）
+
+**原理**：把交错磁性从理论概念变为可直接测量的能带现象：ARPES 在六方 MnTe 中观测到约 0.8 eV 量级、高度各向异性的自旋能带劈裂——劈裂的各向异性特征（而非共线反铁磁的自旋简并或被相对论 SOI 拆开的模式）指向非相对论自旋群对称性破缺——不依赖自旋-轨道耦合的动量依赖自旋劈裂的实空间证据；0.8 eV 属'巨大'量级、远超常规 SOI 劈裂——材料在 k 空间具有巨大自旋选择性通道，有望在自旋电子学与超快自旋操控中被利用。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心观测 | 六方 MnTe：约 0.8 eV 巨大各向异性能带劈裂（ARPES；非相对论自旋群对称性破缺证据） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'0.8 eV 对应的具体能带、温度依赖、磁有序温区需读原文核实，不能先写进申请书'），劈裂出现在哪条能带/哪个动量区域、是否具有 d/g/i 波型节点结构未确认；劈裂温度依赖（磁有序温度以上是否消失——因果性判据）未知；样品磁结构（自旋取向/畴结构）确认方式未给；非相对论劈裂在超快时间尺度的响应（光退磁/相干自旋波激发下演化）为直接切入点但未涉。
+**代表作**：交错磁体 MnTe 中巨大能带劈裂的 ARPES 观测（六方 MnTe，PRB 109, 115102, 2024）
+*方法卡回补 2026-10-04*

@@ -2,9 +2,9 @@
 title: "2026-2608_22511-estimating-the-fisher-information-from-arpes-in-general-two"
 type: "papers"
 created: "2026-09-26T12:31:40Z"
-updated: "2026-09-28T05:00:18Z"
+updated: "2026-10-17T10:54:11Z"
 tags: []
-related: ["arpes", "强场超快", "量子度规"]
+related: ["arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "量子度规"]
 source_raw: "2026-2608.22511-estimating-the-fisher-information-from-arpes-in-general-two.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,13 +76,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -100,3 +93,12 @@ digest_level: "fulltext"
 **适用边界**：需良好偏振控制 + 光发射矩阵元的深入理解（找产生 Pauli 测量的偏振是自然下一步）；逐点重优化偏振（五点模板每 λ 点独立优化——原则上更多 k 点全等但需极精细控制）；单光子能量/单电子移除谱函数（多体效应）忽略；hBP 借用 Ga/As 4p 数据（B/P 2p 不可得——定量细节待真实参数复核）；优化问题本质欠定（最优轴与偏振矢量不唯一）；矩阵元自身参数依赖的系统处理未解决。
 **代表作**：arXiv:2608.22511。强场接口：量子度规 k 分辨图是强场光学响应（HHG/非线性光学）的几何根源（Ahn-Guo-Nagaosa-Vishwanath 共振光学响应理论）——本文提供 ARPES 读出量子几何的实验路径，作为 HHG-量子几何课题的对角实验验证思路；QFI 相对任意参数 λ 的框架天然适配外场调控（λ 可为应变/磁场/交变磁序参量/光场驱动参数）；'带隙小处 Tr[g] 可重构性好'提示近狄拉克点/带隙闭合区（量子几何发散、HHG 最敏感处）最有希望实现几何-谱学对照。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

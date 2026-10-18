@@ -2,9 +2,9 @@
 title: "2025-2510_26584-dynamical-control-of-coulomb-interactions-and-hubbard-bands"
 type: "papers"
 created: "2026-09-26T15:13:40Z"
-updated: "2026-09-28T04:59:09Z"
+updated: "2026-09-30T18:53:56Z"
 tags: []
-related: ["Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "pump-probe", "电荷密度波", "莫尔超晶格"]
+related: ["Dynamical Control of Coulomb Interactions and Hubbard Bands in Monolayer 1T-TaS2", "Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "pump-probe", "电荷密度波", "莫尔超晶格"]
 source_raw: "2025-2510.26584-dynamical-control-of-coulomb-interactions-and-hubbard-bands.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -141,17 +141,6 @@ I have the full paper. Now I'll compile the structured research notes covering a
 
 **核心 takeaway**：本文通过 cRPA + DFT+DMFT 严格建立了"晶格畸变 ⇔ 电子关联"之间的定量桥梁，给出 1%/0.1 eV 的耦合常数和 3% 临界振幅，为 2D 强关联相的光场调控提供了完整的微观机制，并在实验-理论接口预留了具体的可检验预测。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2]]
-- [[arpes]]
-- [[dmft]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[pump-probe]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -169,3 +158,16 @@ I have the full paper. Now I'll compile the structured research notes covering a
 **适用边界**：冻结声子不含电声/声声相互作用（限绝热时标）；电子-离子解耦假设；页面提取限方法节（U(a)/谱函数结果在正文）。
 **代表作**：本文（arXiv:2510.26584）；工具链：VASP+wannier90+cRPA+DMFT(w2dynamics)+ana_cont
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Dynamical Control of Coulomb Interactions and Hubbard Bands in Monolayer 1T-TaS2]]
+- [[Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2]]
+- [[arpes]]
+- [[dmft]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[pump-probe]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

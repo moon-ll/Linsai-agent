@@ -124,3 +124,22 @@ I have enough information now. Let me compile the structured notes.
 - [[强场超快]]
 - [[非平衡输运]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Floquet-Magnus 展开 + 半经典 Boltzmann 输运 + Kubo-Berry 曲率三框架（多色 Floquet 动态对称性工程诱导 AMR/AHE）
+
+**原理**：2D d 波交变磁体（自旋点群 ²4/m，自旋劈裂沿 (k_x²−k_y²) 与 2k_xk_y 两个 B₁g/B₂g 通道）+ Rashba SOC，平衡态受 C₂ᵥ 保护禁止电荷纵向各向异性磁阻（L-AMR）、横向 AMR（T-AMR）与 AHE；周期矢势 A(t) = A₁cos(ωt) + A₂cos(rωt+η) 经 Peierls 替换引入，时间相关哈密顿量分解 H₀(k)+H₁(t)+H₂(t)（二次动量项按矢势幂次严格分离）做 Floquet-Magnus 展开；输运分别用半经典 Boltzmann（纵向/磁阻）与 Kubo-Berry 曲率框架（反常霍尔/横向）；单色驱动保持 C₂ᵥ 兼容、激活电荷 L-AMR 与 AHE（T-AMR 仍禁）；双色 ω–2ω 光子扇区干涉（C₁ 对称）首次激活电荷与自旋 T-AMR 并产生完整矢量磁化（面内+面外同时）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 驱动形式 | A(t) = A₁cos(ωt) + A₂cos(rωt + η)（η 相对相位，r 谐波比；LPL/CPL/混合偏振系统分析） | 研究方法 |
+| 单色驱动 | LPL 诱导纯面外磁化 M_z；CPL 给出手性依赖（c = ±1）的 M_z | 主要发现 |
+| 磁化量级 | 双色 LPL 诱导磁化 ~0.01 μ_B 量级（η = π/3，M_1g = 1） | 主要发现 |
+| 等效磁场 | 光诱导磁化等效于数百特斯拉静态磁场的强度（'动态替代'强场工具） | 主要发现 |
+
+**适用边界**：原始记录无摘要与 PDF，部分判断基于题名推断（待全文复核提升置信度）；Floquet-Magnus 展开收敛性未检验（光子能量接近带宽或强场非线性 Floquet 区结论存疑）；单粒子紧束缚近似（电子-电子关联、非弹性散射、热涨落对 T-AMR 的衰减未量化）；仅 ω+2ω 双色（三色及更高谐波未含）；Floquet 输运的非平衡分布选取（Floquet-Fermi vs 开放体系）未讨论；材料候选未落地；准静态 Floquet 有效哈密顿与阿秒瞬态探测的对接未做。
+**代表作**：Yarmohammadi, Gunnink, Sinova & Freericks, Floquet-induced anisotropic magnetoresistance and anomalous Hall effect in 2D d-wave altermagnets with Rashba spin-orbit coupling（arXiv:2606.21281）
+*方法卡回补 2026-10-03*

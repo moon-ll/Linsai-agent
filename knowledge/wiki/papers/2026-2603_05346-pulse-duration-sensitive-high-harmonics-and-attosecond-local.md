@@ -2,7 +2,7 @@
 title: "2026-2603_05346-pulse-duration-sensitive-high-harmonics-and-attosecond-local"
 type: "papers"
 created: "2026-08-29T06:38:09Z"
-updated: "2026-09-28T04:59:34Z"
+updated: "2026-10-04T04:54:22Z"
 tags: []
 related: ["2603.05346", "Pulse-duration-sensitive high harmonics and attosecond locally-chiral light from a chiral crystal", "三步模型", "固体高次谐波", "拓扑绝缘体", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2603.05346-pulse-duration-sensitive-high-harmonics-and-attosecond-local.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-04T01:00:48Z"
+merged_from: ["wiki/papers/2603.05346.md"]
 ---
 
 # Pulse-duration-sensitive high harmonics and attosecond locally-chiral light from a chiral crystal
@@ -185,18 +187,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）：de las Heras, Neufeld & Rubio, *Pulse-duration-sensitive high harmonics and attosecond locally-chiral light from a chiral topological Weyl semimetal RhSi*, arXiv:2603.05346, 2026。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.05346]]
-- [[Pulse-duration-sensitive high harmonics and attosecond locally-chiral light from a chiral crystal]]
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[拓扑绝缘体]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -213,3 +203,59 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架（局域化结果在正文）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2603.05346）
 *方法卡回补 2026-09-28*
+
+## 合并自「2603.05346」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-moire-strong-field-probe-20260726
+
+### 研究问题（Research Question）
+核心问题：驱动脉冲的时域持续时间（pulse duration）能否成为调控固体 HHG 光子能量截止（cutoff）与偏振特性的新自由度？论文中心论点：在手性拓扑 Weyl 半金属 RhSi 中，长脉冲相对短脉冲更显著地促进向高导带的跃迁，从而把 HHG 拓展到更高光子能量；且 RhSi 的手性晶体对称性使产生阿秒时间尺度的局域手性光（locally chiral light）成为可能，并呈现强烈的圆二色性。
+
+### 研究背景（Background）
+背景：固体 HHG 由带内加速（intraband）与电子-空穴复合（interband recombination）共同贡献；近年来 Weyl/Dirac 半金属因丰富多带结构成为研究强场响应的优选平台。现有工作多关注驱动波长、强度、椭偏率对 HHG 的影响，对脉冲持续时间这一参数的专门研究在 Weyl 半金属中仍较新。RhSi 作为手性空间群（chiral space group）原型 Weyl 半金属，其多重带交叉（multiple band crossings）为高能 HHG 提供通道，区别于传统半导体 Si（中等带隙）和大带隙绝缘体 MgO（受限）。
+
+### 研究方法（Methods）
+全理论计算（基于含时密度泛函理论 TDDFT 及其衍生方法）。基础方法：含时模拟驱动脉冲—物质相互作用，比较不同脉冲持续时间（短 vs 长脉冲）下 Si、MgO、RhSi 三类体系的高次谐波谱。HHG 选择规则分析：对 RhSi 的手性晶体对称性推导偏振/手性 HHG 选择规则，刻画驱动脉冲螺旋度（helicity）与晶体手性匹配/反匹配时的 3D 局域电场不对称瞬态扭转（asymmetric instantaneous torsion）。
+
+### 主要发现与核心结论（Main Results）
+关键发现：① 脉冲持续时间效应在常规半导体 Si 中存在，在大带隙绝缘体 MgO 中受抑制，而在 RhSi 中最为显著——长脉冲更有效激发高导带跃迁，将 HHG 截止能量向上拓展。② 在 RhSi 中揭示 HHG 选择规则，使阿秒局域手性光的合成在对称性层面可行；3D 局域电场呈现不对称瞬态扭转（阿秒时间尺度）。③ 当驱动螺旋度与晶体手性同向或反向时，出现强烈圆二色性（circular dichroism）。核心结论：手性 Weyl 半金属兼具高能 HHG 通道和阿秒局域手性光产生能力，可作为手性紧凑光源和光波驱动拓扑电子学的研究平台。
+
+### 潜在研究方向（Future Directions）
+局限/开放问题：① 论文为纯理论预测，缺乏实验对照（特别是 RhSi 中阿秒局域手性光与圆二色性的直接测量）。② 选择规则虽被推导，但具体实验几何（驱动方向、晶体取向、椭偏率扫描）的最优配置尚未给出系统指南。④ 高导带跃迁机制的微观图像（多光子 vs 多带耦合）需要更细致的能带分辨分析。对课题的意义：脉冲持续时间是相对低成本且实验易实现的 HHG 调控维度，与转角、波长、椭偏率等并列；手性 Weyl 半金属为"强场 + 拓扑 + 阿秒"交汇的新材料平台，与课题 moiré 强场探测框架互补。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TDDFT 脉冲持续时间效应分析：手性 Weyl 半金属 RhSi 的高能 HHG 通道与阿秒局域手性光
+
+**原理**：以含时密度泛函理论（TDDFT）比较不同驱动脉冲持续时间下 Si、MgO、RhSi 三类体系的高次谐波谱，发现脉冲持续时间效应在常规半导体 Si 中存在、大带隙绝缘体 MgO 中受抑制、手性 Weyl 半金属 RhSi 中最显著——长脉冲更有效促进向高导带的跃迁、把 HHG 截止能量向上拓展；结合 RhSi 手性晶体对称性推导偏振/手性 HHG 选择规则，刻画驱动螺旋度与晶体手性匹配/反匹配时 3D 局域电场的不对称瞬态扭转（阿秒时间尺度），及强烈圆二色性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方法 | 全理论计算（TDDFT 含时模拟驱动脉冲-物质相互作用）；对比体系 Si / MgO / RhSi（短 vs 长脉冲） | 研究方法 |
+| 核心定性结论 | 脉冲持续时间效应：Si 存在、MgO 受抑制、RhSi 最显著；驱动螺旋度与晶体手性同向/反向出现强烈圆二色性 | 主要发现 |
+
+**适用边界**：纯理论预测，无实验对照（RhSi 阿秒局域手性光与圆二色性的直接测量缺失）；选择规则的具体实验几何（驱动方向/晶体取向/椭偏率）最优配置未给系统指南；高导带跃迁机制的微观图像（多光子 vs 多带耦合）需能带分辨分析。
+**代表作**：RhSi 手性 Weyl 半金属 HHG 理论（本文）；定位为手性紧凑光源与光波驱动拓扑电子学平台。
+*方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.05346]]
+- [[Pulse-duration-sensitive high harmonics and attosecond locally-chiral light from a chiral crystal]]
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[拓扑绝缘体]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

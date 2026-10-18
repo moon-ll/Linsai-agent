@@ -2,9 +2,9 @@
 title: "2026-2608_22384-laughlin-quasihole-geometry-from-a-single-snapshot-ensemble"
 type: "papers"
 created: "2026-09-26T14:39:45Z"
-updated: "2026-09-28T05:00:18Z"
+updated: "2026-10-17T10:54:11Z"
 tags: []
-related: ["量子几何反演", "量子度规"]
+related: ["general-quantum-geometry-inversion-20260726", "量子几何反演", "量子度规"]
 source_raw: "2026-2608.22384-laughlin-quasihole-geometry-from-a-single-snapshot-ensemble.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,12 +101,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[量子几何反演]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -124,3 +118,11 @@ digest_level: "fulltext"
 **适用边界**：模型辅助构造（适用于组态级准空穴因子已知的态族，不适用任意库仑准空穴）；核恒等式无法探测未知的 w 依赖修正；读出误差求逆放大统计噪声、有限样本可出微负概率；D2 可随体系尺寸或位移增长（远区需多参考系综）；全文在 Focc 推导处截断；单准空穴 only（多准空穴 monodromy 因子未纳入）。
 **代表作**：arXiv:2608.22384（已挂 general-quantum-geometry-inversion-20260726）。方法论镜像：'结构化先验 + 单基矢统计 ⇒ 完整复几何'的推理链条是量子几何反演思想的镜像——QGT 是读出目标而非反演输入；'代数结构 ⇒ 测量最优'配对（全纯因子化同时保证可重建性与信息界饱和）提示强场/阿秒读出方案设计应主动寻找类似配对；注意度规是准空穴位置参数流形上的 FS 度规（区别于 Haldane 引导中心度规）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[量子几何反演]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

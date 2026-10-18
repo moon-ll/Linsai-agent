@@ -2,9 +2,9 @@
 title: "2024-2405_11859-interferometric-two-color-hhg-setup-with-full-waveform-contr"
 type: "papers"
 created: "2026-09-27T02:18:50Z"
-updated: "2026-09-28T04:58:21Z"
+updated: "2026-10-17T10:53:46Z"
 tags: []
-related: ["2405.11859", "三步模型", "固体高次谐波", "强场超快", "波形控制", "贝里联络", "高次谐波产生"]
+related: ["2405.11859", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "强场超快", "波形控制", "贝里联络", "高次谐波产生"]
 source_raw: "2024-2405.11859-interferometric-two-color-hhg-setup-with-full-waveform-contr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,6 +130,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2405.11859]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
 - [[固体高次谐波]]
 - [[强场超快]]

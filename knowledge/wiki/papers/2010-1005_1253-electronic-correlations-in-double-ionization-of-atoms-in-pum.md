@@ -1,21 +1,19 @@
 ---
-
-
 title: "2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum"
 type: "papers"
 created: "2026-08-29T16:16:16Z"
-updated: "2026-09-12T10:56:01Z"
+updated: "2026-10-18T04:53:19Z"
 tags: []
-related: ["COLTRIMS", "Krausz", "pump-probe", "三步模型", "高次谐波产生"]
+related: ["1005.1253", "COLTRIMS", "Krausz", "pump-probe", "三步模型", "高次谐波产生"]
 source_raw: "2010-1005.1253-electronic-correlations-in-double-ionization-of-atoms-in-pum.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
+updated_at: "2026-10-18T01:00:19Z"
+merged_from: ["wiki/papers/1005.1253.md"]
 ---
 
 # 电子关联在泵浦-探测实验中双电离的动态行为
@@ -202,15 +200,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）：Bauch, S., Balzer, K., & Bonitz, M. (2010). Electronic correlations in double ionization of atoms in pump-probe experiments. EPL (Europhysics Letters), 91, 1005.1253.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[COLTRIMS]]
-- [[Krausz]]
-- [[pump-probe]]
-- [[三步模型]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -239,3 +228,65 @@ digest_level: "fulltext"
 **适用边界**：适用：XUV-IR 双脉冲协同、双电离时间分辨；I_p^(2)>ℏωₓ>I_p^(1) 区间最佳（避免单光子 DI 主导）；不适用：三维真实体系（计算不可行）；统计分辨率受空间网格大小限制（8192 点/粒子）。
 **代表作**：Liu et al. 2010 (arXiv:1005.1253) — 首次证明 e-e 关联在 pump-probe DI 中产生 τ≈-40 as 特征峰
 *方法卡回补 2026-09-27*
+
+
+## 合并自「1005.1253」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-ssh-weyl-20260920
+
+**标题：** Electronic correlations in double ionization of atoms in pump-probe experiments
+
+### 研究问题（Research Question）
+论文聚焦于双电子原子在阿秒 XUV 抽运—红外探测泵浦-探测实验中的双电离（DI）动力学问题：当 XUV 脉冲瞬时电离一个电子后，第二个电子是否、何时、如何被电离？电子-电子关联（e-e correlation）能否通过泵浦-探测延迟被直接观测和主动控制？
+
+### 研究背景（Background）
+背景是阿秒科学的兴起——单电离的亚周期动力学已基本被 streaking 等方法刻画，但双电离（DI）涉及不可分的两电子过程，电子-电子关联的瞬时演化无法用单电子近似描述；传统多光子双电离实验依赖激光参数扫描，无法在阿秒时间尺度上分辨关联的开关过程。
+
+### 研究方法（Methods）
+数值求解含时双电子薛定谔方程（time-dependent two-electron TDSE），模拟一个阿秒 XUV 抽运脉冲加一个延迟可调的红外探测脉冲作用于模型两电子原子；通过扫描泵浦-探测延迟 τ，提取单电离（SI）与双电离（DI）产额随 τ 的变化曲线，并分析关联通道的贡献。
+
+### 主要发现与核心结论（Main Results）
+发现 DI 产额随泵浦-探测延迟发生剧烈（"dramatic"）变化，远超单电离的变化幅度；延迟扫描曲线呈现出明显的振荡/开关结构，反映出第二个电子是被关联（shake-up 或 knock-out）机制而非顺序两步过程电离的；通过改变 XUV-IR 延迟，可以直接控制 DI 产额以及 DI/SI 的相对强度——这是首次把电子关联动力学放到阿秒时间轴上展示。
+
+### 潜在研究方向（Future Directions）
+开放问题有：拓展到真实原子（He、Ne）并与实验对比、把模型从 1D 推到 3D 真实势、把结论扩展到分子双电离与多电子关联、探究强场下"关联电离"作为阿秒关联诊断探针的可行性，以及在 EUV-IR 双色场中通过延迟整形实现关联电子态的相干操控。
+
+---
+
+（输出完毕。三篇论文五维笔记，顺序与清单一致。）
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：含时双电子 TDSE 模拟阿秒 XUV 抽运-IR 探测双电离：电子关联动力学的阿秒时间轴演示
+
+**原理**：数值求解含时双电子薛定谔方程（TDSE），模拟阿秒 XUV 抽运 + 延迟可调红外探测作用于模型两电子原子，扫描泵浦-探测延迟 τ 提取单电离（SI）与双电离（DI）产额曲线。核心发现：DI 产额随 τ 剧烈变化（远超 SI 幅度），呈振荡/开关结构——第二电子由关联机制（shake-up 或 knock-out）而非顺序两步电离；通过延迟可直接控制 DI 产额与 DI/SI 相对强度。首次把电子关联动力学放到阿秒时间轴上展示。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 理论方法 | 含时双电子 TDSE（1D 模型原子） | 研究方法（Methods） |
+| 驱动方案 | 阿秒 XUV 抽运 + 延迟可调红外探测 | 研究方法（Methods） |
+| 核心发现 | DI 产额随 τ 剧烈振荡/开关（关联通道主导，非顺序两步） | 主要发现与核心结论 |
+
+**适用边界**：1D 模型势非真实原子；未与 He/Ne 实验对比；3D 真实势、分子双电离、多电子关联未扩展；强场下'关联电离'作为阿秒关联诊断探针的可行性与 EUV-IR 双色场关联态相干操控为开放方向。
+**代表作**：arXiv:1005.1253, Electronic correlations in double ionization of atoms in pump-probe experiments
+*方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1005.1253]]
+- [[COLTRIMS]]
+- [[Krausz]]
+- [[pump-probe]]
+- [[三步模型]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

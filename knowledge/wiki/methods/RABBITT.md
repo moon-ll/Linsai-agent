@@ -2,25 +2,25 @@
 title: "RABBITT"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-27T06:41:25Z"
+updated: "2026-10-17T14:10:04Z"
 tags: ["表征方法", "阿秒", "干涉", "type/method", "topic/HHG", "status/mature"]
-related: ["2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time", "2403.13650", "2503.09459", "2505.04837", "2602.22137", "FROG", "Lewenstein模型", "三步模型", "光致电离时间延迟探测电子相关——Ar 3s Cooper 最小附近的阿秒干涉研究", "相位匹配", "高次谐波产生"]
+related: ["2025-2502_08811-continuous-rainbow-rabbitt-investigation-of-resonant-states", "2025-2506_07445-circular-rabbitt-goes-under-threshold", "2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time", "2403.13650", "2407.09662", "2502.08811", "2503.09459", "2505.04837", "2506.07445", "2602.22137", "Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji", "FROG", "Han & Wörner (2024)", "Lewenstein模型", "Ueda", "三步模型", "光致电离时间延迟探测电子相关——Ar 3s Cooper 最小附近的阿秒干涉研究", "相位匹配", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
 aliases: ["reconstruction-of-attosecond-beating", "重建阿秒拍频干涉"]
-updated_at: "2026-09-27T06:41:25Z"
+updated_at: "2026-10-17T14:10:04Z"
 merged_from: ["wiki/concepts/RABBITT.md"]
 source_reliability: "reliable"
 sources: ["{"title": "briefing-research_briefing_2026-06-08.md", "source_type": "briefing"}"]
-settled_count: 5
+settled_count: 9
 ---
 
 <!-- methods-settle:v1 -->
 
 ## 原理
 
-RABBITT（Reconstruction of Attosecond harmonic Beating By Interference of Two-photon transitions）用阿秒脉冲串相邻高次谐波叠加弱红外场，通过吸收/受激辐射一个 IR 光子的双光子边带随 XUV-IR 延迟的干涉振荡重建谐波拍频，边带振荡相位按标准理论框架解析分解为 EWS 本征延迟 + 连续-连续跃迁延迟 τ_cc + 原子相位项 τ_A——本轮证据再次确认该边带振荡相位与原子延迟的关系式不仅是单通道延迟反演的标准框架，也是多通道光电离延迟提取的实验对应理论框架（氙 4d 亚层测量已据此分解出 Wigner 分量与连续-连续分量），测得光电离延迟非零、数十阿秒量级且脉冲光谱相位整形可主动偏移所测延迟，高谱分辨 RABBITT 可分辨 Cooper 极小附近快速相位结构并重建通道分辨延迟谱；另有证据表明该双光子边带干涉骨架可承载光场量子统计信息——量子光场下边带振荡相位中出现经典理论没有的光子统计项，而 Rainbow RABBITT 变体以连续谱阿秒脉冲 + IR 侧带干涉、把电子能量作为连续变量直接读出两光子振幅比与相位差，免除谐波调谐式波长扫描，直接给出共振区完整复振幅谱。
+RABBITT 用阿秒脉冲串相邻奇次谐波叠加弱红外场，边带高度 S=A+Bcos[2ωτ+C]（C=2ωτ_a）随 XUV-IR 延迟以两倍 IR 载频振荡、据此重建谐波拍频，边带振荡相位按标准框架解析分解为 EWS 本征延迟 + 连续-连续跃迁延迟 τ_cc + 原子相位项 τ_A——该分解既是单通道延迟反演的标准框架也是多通道光电离延迟提取的实验对应理论框架，且该从边带拍频相位提取时延的框架已被推广到多边带与高阶跃迁路径共存的情形（氙 4d 亚层已据此分解出数十阿秒量级非零 Wigner 与 cc 分量且脉冲谱相位整形可主动偏移所测延迟，高谱分辨 RABBITT 可分辨 Cooper 极小附近快速相位结构，cc 相位修正现可由解析表达式与可移植定标公式给出而不必逐案数值求解，谐波谱发生光谱重叠时边带时延提取的不确定度亦已建立定量分析框架）；量子光场下振荡相位还出现经典理论没有的光子统计项；rainbow 变体把幅值与相位参数作为边带内电子能量的连续函数读出，其连续化推广 crRABBITT 对原子/对称分子以宇称分离（理论上亦可振幅相减）一次性同时分辨全部边带，无需调谐激光光子频率即可连续重建 He 与 H2 的阈下分立激发与阈上自电离共振全系列，并可用于检验共振区联系 RABBITT 相位与幅值的对数希尔伯特变换；圆偏振变体 cuRABBITT 进一步以共旋/反旋双路径的二向色性相位直接、模型无关地提取磁量子数分辨的双光子分波幅值比与相对相位，阈下缺失的连续通道由分立 Rydberg 态激发流形替代，把 Fano 倾向规则扩展到阈下区域并揭示 He/Ar 强共振与 Xe 的类 Cooper 极小。
 
 ## 参数表
 
@@ -30,16 +30,18 @@ RABBITT（Reconstruction of Attosecond harmonic Beating By Interference of Two-p
 
 ## 适用边界
 
-经典解读依赖弱 IR 微扰、光电离截面随频率平滑变化及经典光场假设，须经 EWS + τ_cc + τ_A 分解扣除连续-连续跃迁分量与原子/光场相位项方能分离本征 Wigner 延迟，且该分解式要求所测各通道边带相位可分离、多通道延迟提取时须逐一处理通道间相位贡献；当驱动光场具非经典光子统计时，边带振荡相位中出现经典理论缺失的光子统计项，仅用经典分解式反演延迟不再完备；截面剧变区（如 Cooper 极小附近）平滑假设失效、常规 RABBITT 受脉冲啁啾效应显著影响，需精细光子能量步进的高谱分辨测量方能分辨快速变化的相位结构；常规谐波式 RABBITT 的能量扫描依赖谐波/波长调谐、难以连续覆盖共振区，Rainbow RABBITT 以连续谱阿秒脉冲克服此局限（代价是需连续谱阿秒光源）；显著光谱相位整形（如三阶 Airy 型）仍会直接改变所测延迟与谱形，测量中须将本征电离动力学、光场相位整形贡献与光子统计贡献区分开。
+经典解读依赖弱 IR 微扰、光电离截面随频率平滑变化与经典光场假设，且默认每个边带仅由相邻两谐波的两条路径构成——多边带或高阶跃迁路径共存时标准两路径分解不再直接适用、须按推广的跃迁相位分解框架逐一处理各路径贡献；须经 EWS + τ_cc + τ_A 分解方能分离本征 Wigner 延迟（cc 分量与原子相位项可由解析表达式与可移植定标公式给出，但移植适用范围以其近似条件为准，多通道延迟提取须逐一处理通道间相位贡献）；驱动光场具非经典光子统计时振荡相位出现经典分解式缺失的光子统计项、仅经典反演不再完备；截面剧变区（如 Cooper 极小附近）平滑假设失效、常规 RABBITT 受脉冲啁啾效应显著影响，需精细光子能量步进的高谱分辨测量方能分辨快速相位结构；相邻谐波/边带谱发生光谱重叠时会污染边带时延提取，须按定量不确定度分析框架评估误差后方可给出可靠延迟值；crRABBITT 的全边带一次性分辨目前仅限理论 TDSE 框架（振幅相减在实验上不可行，因双光子截面含 XUV/IR 干涉项），宇称分离要求原子或中心对称分子且初态具确定宇称，实验 rRABBITT 仍须逐边带调节激光载频 ω（保持谱峰足够宽而不重叠）方能连续覆盖谱区；cuRABBITT 需圆偏振 XUV 谐波串与 IR 及宽带彩虹谱分析，阈下机制中连续路径被分立 Rydberg 态替代、τ_a≈τ_W+τ_cc 的连续态解读不再直接适用；显著光谱相位整形仍会直接改变所测延迟与谱形，测量中须将本征电离动力学、光场相位整形贡献与光子统计贡献区分开。
 
 ## 代表作
 
+- paper:2020-2011.02989-decomposition-of-the-transition-phase-in-multi-sideband-sche
 - paper:2024-2403.13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel
+- paper:2024-2407.09662-analytical-expression-for-continuum-continuum-transition-amp
+- paper:2025-2405.06275-quantitative-uncertainty-analysis-of-extracting-attosecond-d
+- paper:2025-2502.08811-continuous-rainbow-rabbitt-investigation-of-resonant-states
 - paper:2025-2503.09459-attosecond-photoionization-delays-of-xenon-4d-subshell
 - paper:2025-2505.04837-photoionization-time-delays-probe-electron-correlations
-- paper:2026-2602.22137-spectral-phase-pulse-shaping-alters-photoionization-time
-- paper:2026-doi-10-1103-qygr-6xcg-photon-statistics-time-delay-in-quantum-attosecond-photoelec
-- paper:2026-doi-10-1088-1361-6455-ae68cc-continuous-rainbow-rabbitt-investigation-of-resonant-states
+- paper:2025-2506.07445-circular-rabbitt-goes-under-threshold
 
 ## 证据日志
 
@@ -50,6 +52,11 @@ RABBITT（Reconstruction of Attosecond harmonic Beating By Interference of Two-p
 - 2026-09-18｜r19｜仅简报｜[paper:2026-doi-10-1103-qygr-6xcg-photon-statistics-time-delay-in-quantum-attosecond-photoelec] RABBIT（双光子边带干涉重建阿秒拍频）：作为承载光场量子统计信息的干涉骨架，边带振荡相位中出现经典理论没有的光子统计项。
 - 2026-09-18｜r19｜仅简报｜[paper:2026-doi-10-1088-1361-6455-ae68cc-continuous-rainbow-rabbitt-investigation-of-resonant-states] Rainbow RABBITT（连续谱阿秒脉冲 + IR 侧带干涉）：以电子能量为连续变量读出两光子振幅比与相位差，免除谐波调谐式波长扫描，直接给出共振区完整复振幅谱
 - 2026-09-27｜r43｜回原文｜[paper:2024-2403.13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel] RABBITT双光子干涉理论：给出边带振荡相位与原子延迟的关系，是多通道延迟提取的实验对应框架
+- 2026-10-02｜r47｜仅简报｜[paper:2024-2407.09662-analytical-expression-for-continuum-continuum-transition-amp] 双光子跃迁矩阵元 / cc相位提取（RABBITT框架）：将cc振幅应用于XUV+IR双光子干涉路径，分离出进入时延提取的原子相位项，给出可移植的定标公式。
+- 2026-10-03｜r53｜回原文｜[paper:2025-2502.08811-continuous-rainbow-rabbitt-investigation-of-resonant-states] Rainbow RABBITT（连续能量边带干涉）：用宽带 XUV+IR 使边带相位随电子能量连续读出，实现优于谐波间距限制的高能量分辨共振扫描。
+- 2026-10-03｜r53｜回原文｜[paper:2025-2506.07445-circular-rabbitt-goes-under-threshold] 圆偏振 RABBITT（cuRABBITT）：利用圆偏振谐波串+圆偏振 IR 的共旋/反旋双路径干涉，直接、模型无关地提取磁量子数分辨的双光子电离幅值与相对相位。
+- 2026-10-11｜r70｜仅简报｜[paper:2025-2405.06275-quantitative-uncertainty-analysis-of-extracting-attosecond-d] RABBIT（双光子干涉重建阿秒拍频）：本文针对其光谱重叠情形建立了时延提取不确定度的定量分析框架。
+- 2026-10-17｜r78｜仅简报｜[paper:2020-2011.02989-decomposition-of-the-transition-phase-in-multi-sideband-sche] RABBITT阿秒干涉计量：提供从边带拍频相位提取时延的标准框架，本文将其推广到多边带/高阶路径共存的情形。
 
 <!-- /methods-settle:v1 -->
 
@@ -96,13 +103,21 @@ Reconstruction of Attosecond Beating by Interference of Two-Photon Transitions�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2025-2502_08811-continuous-rainbow-rabbitt-investigation-of-resonant-states]]
+- [[2025-2506_07445-circular-rabbitt-goes-under-threshold]]
 - [[2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time]]
 - [[2403.13650]]
+- [[2407.09662]]
+- [[2502.08811]]
 - [[2503.09459]]
 - [[2505.04837]]
+- [[2506.07445]]
 - [[2602.22137]]
+- [[Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji]]
 - [[FROG]]
+- [[Han & Wörner (2024)]]
 - [[Lewenstein模型]]
+- [[Ueda]]
 - [[三步模型]]
 - [[光致电离时间延迟探测电子相关——Ar 3s Cooper 最小附近的阿秒干涉研究]]
 - [[相位匹配]]

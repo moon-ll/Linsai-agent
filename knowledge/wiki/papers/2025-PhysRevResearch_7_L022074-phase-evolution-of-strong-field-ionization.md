@@ -1,18 +1,16 @@
 ---
-
 title: "2025-PhysRevResearch_7_L022074-phase-evolution-of-strong-field-ionization"
 type: "papers"
 created: "2026-09-26T13:44:52Z"
-updated: "2026-09-27T04:58:32Z"
+updated: "2026-10-10T10:54:36Z"
 tags: []
-related: ["强场超快", "瞬态吸收光谱", "阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "强场超快", "瞬态吸收光谱", "阿秒条纹相机"]
 source_raw: "2025-PhysRevResearch.7.L022074-phase-evolution-of-strong-field-ionization.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -58,13 +56,6 @@ digest_level: "abstract"
   - 原始材料：2025-PhysRevResearch.7.L022074-phase-evolution-of-strong-field-ionization.md
   - 蒸馏时间：2026-09-26T13:44:31Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +72,12 @@ digest_level: "abstract"
 **适用边界**：简报级页面（无脉宽/强度/CEP 参数细节）；重叠延迟区信噪比差、系统误差大，方法可行性依赖其误差预算；对泵浦强度、CEP 稳定性、脉宽的灵敏度未给出。
 **代表作**：Bækhøj et al., Phys. Rev. Research 7, L022074 (2025)
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

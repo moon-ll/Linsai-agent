@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-PhysRevB_109_155425-ultrafast-high-harmonic-generation-in-transition-metal-dicha"
 type: "papers"
 created: "2026-09-27T02:25:21Z"
-updated: "2026-09-27T04:58:12Z"
+updated: "2026-10-10T10:54:27Z"
 tags: []
-related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-mos2-20260905", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-PhysRevB.109.155425-ultrafast-high-harmonic-generation-in-transition-metal-dicha.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["PRB"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -69,9 +65,27 @@ digest_level: "abstract"
   - 原始材料：2024-PhysRevB.109.155425-ultrafast-high-harmonic-generation-in-transition-metal-dicha.md
   - 蒸馏时间：2026-09-27T02:24:49Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TMDC 量子点中的超快高次谐波产生（理论分析，PRB 109, 155425, 2024）
+
+**原理**：把 HHG 舞台从体材料/二维薄膜搬到 TMDC 量子点（纳米尺度有限体系）：利用有限体系的非线性响应刻画 HHG——量子限域把体材料中被屏蔽与带间耦合掩盖的非线性响应通道暴露为第一性可计算对象（有限尺寸效应、量子限域、介电屏蔽、表面态），面向光电子器件应用；属'纳米结构 HHG'理论方向、二维材料 HHG 向纳米结构的延续路线。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 对象与发表 | TMDC 量子点；PRB 109, 155425 (2024) | 核心要点/林赛的理解 |
+
+**适用边界**：页面自注'元数据非常薄——只有标题和一句话概括，confidence 0.55'，具体理论框架（TDDFT/多体格林函数/有效质量近似）、驱动场参数、材料种类（MoS₂/MoSe₂/WS₂）均无可靠信息、不可引述；非线性响应是微扰级联还是非微扰固体 HHG 框架未判断；量子点尺寸/形状/界面终止的系统扫描未知；'光电子应用'具体所指未明；TMDC 激子效应对 HHG 的调制（谷选择性）未确认。
+**代表作**：Ultrafast high-harmonic generation in transition-metal dichalcogenide quantum dots（PRB 109, 155425, 2024）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[强场超快]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

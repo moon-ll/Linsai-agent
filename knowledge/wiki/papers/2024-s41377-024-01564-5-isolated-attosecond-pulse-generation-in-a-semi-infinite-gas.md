@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas"
 type: "papers"
 created: "2026-09-27T00:11:36Z"
-updated: "2026-09-27T04:58:13Z"
+updated: "2026-10-17T10:53:50Z"
 tags: []
-related: ["FROG", "RABBITT", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["FROG", "RABBITT", "general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41377-024-01564"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -67,15 +63,6 @@ digest_level: "abstract"
   - 原始材料：2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas.md
   - 蒸馏时间：2026-09-27T00:11:19Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[RABBITT]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +79,14 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（78 行），驱动参数、气压/气长与门控机制定量描述未给出。
 **代表作**：本文（Light: Science & Applications，DOI 10.1038/s41377-024-01564-5）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[RABBITT]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

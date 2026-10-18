@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41377-025-02130-3-colossal-infrared-nonlinear-optical-anisotropy-in-a-2d-charg"
 type: "papers"
 created: "2026-09-26T21:56:06Z"
-updated: "2026-09-27T04:58:33Z"
+updated: "2026-10-17T10:54:02Z"
 tags: []
-related: ["强场超快"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2025-s41377-025-02130-3-colossal-infrared-nonlinear-optical-anisotropy-in-a-2d-charg.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41377-025-02130"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -66,8 +62,26 @@ digest_level: "abstract"
   - 原始材料：2025-s41377-025-02130-3-colossal-infrared-nonlinear-optical-anisotropy-in-a-2d-charg.md
   - 蒸馏时间：2026-09-26T21:55:44Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维反铁磁电荷转移 Mott 绝缘体 VOCl 中的巨大红外三次谐波（THG）各向异性——CTMI 行为与本征 C₃ 对称破缺的协同（deepxiv 0.83）
+
+**原理**：在二维反铁磁电荷转移 Mott 绝缘体 VOCl 中观测到红外波段巨大 THG 各向异性：χ⁽³⁾ 量级约 10⁻¹⁹ m²/V²，归因于电荷转移 Mott 绝缘体（CTMI）行为与本征 C₃ 对称性破缺的协同作用——把非线性光学各向异性作为'对称性 + 关联电子态'联合指纹：THG 的偏振/角度依赖同时携带晶格对称性与电子关联信息；THG 是 HHG 的低阶极限，关联绝缘体在强场下的高次谐波各向异性图案将是本征对称性与关联态联合作用的更敏感探针。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 量级 | χ⁽³⁾ ~ 10⁻¹⁹ m²/V²（红外 THG；记录所给唯一数值） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'严格限于摘要一句话，未读全文不做定量断言'），测量条件（波长/泵浦强度/温度/样品厚度）均未给出；C₃ 破缺机制（结构畸变/层间堆垛/磁序）与所属不可约表示未明；χ⁽³⁾ 各向异性定量刻画（角度依赖对比度/与参考材料比值）缺失；CTMI 与对称破缺的'协同'机制（电荷转移隙取向依赖 vs 关联增强振子强度各向异性）未区分；对反铁磁序的敏感性（温度依赖/磁相变临界行为）未知——决定其能否作磁性探针。
+**代表作**：Colossal infrared nonlinear optical anisotropy in a 2D charged-（transfer Mott insulator VOCl，Light: Science & Applications, s41377-025-02130-3, 2025）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

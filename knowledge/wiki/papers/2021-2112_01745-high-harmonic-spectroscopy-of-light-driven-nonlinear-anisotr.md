@@ -2,9 +2,9 @@
 title: "2021-2112_01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr"
 type: "papers"
 created: "2026-08-29T08:06:49Z"
-updated: "2026-09-28T04:58:10Z"
+updated: "2026-10-11T04:53:48Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2112.01745", "general-ssh-weyl-20260920", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2112.01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-11T01:01:03Z"
+merged_from: ["wiki/papers/2112.01745.md"]
 ---
 
 • # 高次谐波光谱学研究光驱动非线性各向异性反常霍尔效应
@@ -160,9 +162,60 @@ digest_level: "fulltext"
 **适用边界**：两能带有效模型、0 K 理想晶格、单一波长/强度/脉宽，未含关联、自旋-轨道细节与有限温/无序，未与具体实验对照；仅适用于反演对称保持且 TRS 破缺的磁性外尔半金属（此时只产生奇次反常谐波）。
 *方法卡回补 2026-09-27*
 
+
+## 合并自「2112.01745」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-ssh-weyl-20260920
+
+**标题**: High-harmonic spectroscopy of light-driven nonlinear anisotropic anomalous Hall effect in a Weyl semimetal
+**作者/年份**: Gopal Dixit（v1 2021-12-03；v2 2022-07-29）；Phys. Rev. B 105, 155140 (2022)
+**注**: arXiv v1 标题 "Anisotropic Anomalous High-Harmonic Generation from Time-Reversal Symmetry Broken Weyl Semimetal"；v2 扩写为非线性反常 Hall 效应光谱学。
+
+### 研究问题（Research Question）
+在 𝒯-破缺（保留 IS）的 Weyl 半金属中，强场激光驱动的电子动力学会在 HHG 谱上留下何种特征？Berry 曲率各分量的宇称与量值如何控制反常电流的方向与强度，并由此产生反常奇次谐波？即激光驱动的非线性反常各向异性 Hall 效应是否可在阿秒时标被 HHG 光谱学探测。
+
+### 研究背景（Background）
+Dirac→Weyl 转变需破缺 IS 或 𝒯。拓扑绝缘体 HHG 实验已表明体态与拓扑表面态对 HHG 贡献不同，Berry 曲率与自旋-轨道耦合在反常偏振依赖中起核心作用。前期对 IS-破缺体系预言 Berry 曲率产生反常偶次谐波（Luu & Wörner 2018）；本工作考察 𝒯-破缺情形（奇次谐波区），建立 Berry 曲率→反常电流→谐波偏振态的完整链路。
+
+### 研究方法（Methods）
+基于两带紧束缚最小模型描述 IS-对称、𝒯-破缺的 Weyl 半金属（手性 Weyl 节点）；数值求解含 Berry 曲率修正的光场驱动电子动力学（半经典/紧束缚）；对 LP 与 CP 两种驱动场，分别计算反常电流各分量并提取 HHG 谱的谐波阶与偏振态；通过扫描 Berry 曲率分量的宇称与大小，定量关联反常谐波强度。
+
+### 主要发现与核心结论（Main Results）
+①与 IS-破缺体系（偶次谐波）不同，𝒯-破缺 Weyl 半金属中 Berry 曲率反常电流产生的是反常奇次谐波；②Berry 曲率分量 Ω_x、Ω_y、Ω_z 的宇称（奇/偶对称性）决定反常电流方向，非零分量的幅度决定反常谐波强度；③反常谐波仅在驱动激光沿 Ω_x 或 Ω_y 方向有非零分量时出现，呈现各向异性——与 Weyl 半金属 Berry 曲率分量的反射对称性一一对应；④Berry 曲率"强度"线性缩放反常奇次谐波产额，构成 HHG 谱读取 Berry 曲率的物理通道；⑤类比静态各向异性反常 Hall 效应，给出超快非线性版本。
+
+### 潜在研究方向（Future Directions）
+作者指出打开的新方向包括：①把方法推广到其它 𝒯-破缺磁性 Weyl/拓扑材料；②利用反常奇次谐波的偏振测量实现 Berry 曲率张量的全光学读取；③在轨道磁矩、反常能带拓扑结构等更广义的拓扑量子材料中扩展强场非线性反常 Hall 谱学；④通过谐波偏振工程定制出射谐波的偏振态——为拓扑阿秒光源设计提供原理性路径。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：T-破缺 Weyl 半金属非线性反常各向异性 Hall 效应的 HHG 光谱学
+
+**原理**：在 𝒯-破缺（保留 IS）的 Weyl 半金属中建立'Berry 曲率 → 反常电流 → 谐波偏振态'完整链路。核心发现：与 IS-破缺体系（偶次谐波）不同，𝒯-破缺产生反常奇次谐波；Berry 曲率分量 Ω_x/Ω_y/Ω_z 的宇称决定反常电流方向、幅度决定强度；反常谐波仅在驱动激光沿有非零 Ω 分量的方向出现（各向异性与 Berry 曲率反射对称性一一对应）；Berry 曲率强度线性缩放反常奇次谐波产额——构成 HHG 谱读取 Berry 曲率的物理通道（静态各向异性反常 Hall 的超快非线性版本）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型 | 两带紧束缚最小模型（IS 对称、𝒯-破缺手性 Weyl 节点） | 研究方法 |
+| 标度关系 | 反常奇次谐波产额 ∝ Berry 曲率强度（线性） | 主要发现 |
+| 偏振通道 | LP 与 CP 驱动分别计算反常电流分量与谐波偏振态 | 研究方法 |
+
+**适用边界**：两带最小模型（真实多带 Weyl 材料的能带细节未纳入）；与 IS-破缺体系的对照为理论预言（实验验证待做）；Berry 曲率张量全光学读取、轨道磁矩等广义拓扑量子材料扩展为作者展望方向。
+**代表作**：G. Dixit, High-harmonic spectroscopy of light-driven nonlinear anisotropic anomalous Hall effect in a Weyl semimetal, Phys. Rev. B 105, 155140 (2022), arXiv:2112.01745
+*方法卡回补 2026-10-08*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2112.01745]]
+- [[general-ssh-weyl-20260920]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[拓扑绝缘体]]

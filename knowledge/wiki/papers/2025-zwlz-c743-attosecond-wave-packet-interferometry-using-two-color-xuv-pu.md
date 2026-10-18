@@ -1,18 +1,16 @@
 ---
-
 title: "2025-zwlz-c743-attosecond-wave-packet-interferometry-using-two-color-xuv-pu"
 type: "papers"
 created: "2026-09-26T21:55:30Z"
-updated: "2026-09-27T04:58:34Z"
+updated: "2026-10-10T10:54:37Z"
 tags: []
-related: ["RABBITT", "VMI", "强场超快", "阿秒条纹相机"]
+related: ["RABBITT", "VMI", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2025-zwlz-c743-attosecond-wave-packet-interferometry-using-two-color-xuv-pu.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -75,14 +73,6 @@ digest_level: "abstract"
   - 原始材料：2025-zwlz-c743-attosecond-wave-packet-interferometry-using-two-color-xuv-pu.md
   - 蒸馏时间：2026-09-27T00:00:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-- [[VMI]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +83,13 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（85 行，无研究方法节），条纹提取精度与体系参数未给出；不虚构参数。
 **代表作**：本文（2025-zwlz-c743）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBITT]]
+- [[VMI]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

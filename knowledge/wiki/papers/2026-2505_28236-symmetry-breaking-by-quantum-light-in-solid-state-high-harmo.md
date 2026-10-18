@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2505_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo"
 type: "papers"
 created: "2026-09-26T12:09:16Z"
-updated: "2026-09-27T04:58:35Z"
+updated: "2026-10-10T10:54:39Z"
 tags: []
-related: ["固体高次谐波"]
+related: ["general-mos2-20260905", "固体高次谐波"]
 source_raw: "2026-2505.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -67,8 +63,26 @@ digest_level: "abstract"
   - 原始材料：2026-2505.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md
   - 蒸馏时间：2026-09-26T12:08:39Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：圆偏振量子光驱动固体 HHG 的对称性破缺——量子涨落破坏驱动场动力学对称而保留晶体对称，解禁经典禁止谐波（graphene/MoS₂）
+
+**原理**：拆掉'驱动场是相干经典场'的默认假设：圆偏振量子光驱动 graphene 与 MoS₂ 的 HHG 中，量子涨落破坏驱动场的动力学对称性、同时保留晶体对称性——经典对称性分析下被禁止的谐波级次被启用，且晶体对称性标记不受影响（'选择性'只放开驱动场一侧的对称约束）；方法层面是把对称选择规则问题转化为'量子光场 + 晶体对称性'的联合问题——框架级创新而非参数改良；与经典叙事的对照：传统用外场波形（少周期线偏振）雕刻时间反演/反演破缺解锁偶次谐波，此处对称破缺来源从外场波形换成量子涨落。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方案要素 | 圆偏振量子光驱动 graphene/MoS₂ 固体 HHG；量子涨落破缺动力学对称 + 晶体对称保留 → 经典禁止谐波解禁 | 核心要点 |
+
+**适用边界**：摘要级页面（digest_level=abstract），被解禁谐波的具体级次/相对强度/偏振特性未给；量子涨落破坏动力学对称是统计平均效应还是单次轨迹层面成立、需要什么光场统计（光子数分布/压缩态/Fock 态）未确认；与经典含噪声驱动场的可区分性（同为'破坏'对称，量子涨落 vs 经典噪声在 HHG 谱上的差异）未讨论；实验可行性（量子光驱动所需强度/统计水平的光源）未评估；晶体对称性保留是否普遍（还是 graphene/MoS₂ 特例）未知。
+**代表作**：Symmetry breaking by quantum light in solid-state high-harmonic generation（圆偏量子光 × graphene/MoS₂，arXiv:2505.28236，2026）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

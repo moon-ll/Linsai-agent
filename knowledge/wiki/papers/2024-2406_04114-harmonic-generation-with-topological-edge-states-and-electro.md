@@ -2,9 +2,9 @@
 title: "2024-2406_04114-harmonic-generation-with-topological-edge-states-and-electro"
 type: "papers"
 created: "2026-09-27T03:08:04Z"
-updated: "2026-09-29T18:57:23Z"
+updated: "2026-10-04T04:54:15Z"
 tags: []
-related: ["1902.04120", "2406.04114", "Harmonic generation with topological edge states and electron-electron interaction", "dmft", "general-ssh-weyl-20260920", "pump-probe"]
+related: ["1902.04120", "2406.04114", "Harmonic generation with topological edge states and electron-electron interaction", "SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率", "dmft", "general-ssh-weyl-20260920", "pump-probe", "拓扑边缘态", "高次谐波产生"]
 source_raw: "2024-2406.04114-harmonic-generation-with-topological-edge-states-and-electro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,7 +142,10 @@ Bauer & Hansen (PRL 2018) 用TDDFT、Jürß & Bauer (PRB 2019, 即1902.04120) �
 - [[1902.04120]]
 - [[2406.04114]]
 - [[Harmonic generation with topological edge states and electron-electron interaction]]
+- [[SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率]]
 - [[dmft]]
 - [[general-ssh-weyl-20260920]]
 - [[pump-probe]]
+- [[拓扑边缘态]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

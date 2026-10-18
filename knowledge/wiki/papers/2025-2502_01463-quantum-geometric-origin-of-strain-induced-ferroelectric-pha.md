@@ -2,9 +2,9 @@
 title: "2025-2502_01463-quantum-geometric-origin-of-strain-induced-ferroelectric-pha"
 type: "papers"
 created: "2026-09-25T17:57:01Z"
-updated: "2026-09-28T04:58:39Z"
+updated: "2026-10-03T10:55:31Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "交变磁体", "密度泛函微扰理论", "强场超快", "拓扑绝缘体", "相位匹配", "莫尔超晶格"]
+related: ["2502.01463", "key-transient-quantum-phase-optical-20260726", "交变磁体", "密度泛函微扰理论", "强场超快", "拓扑绝缘体", "相位匹配", "莫尔超晶格"]
 source_raw: "2025-2502.01463-quantum-geometric-origin-of-strain-induced-ferroelectric-pha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -93,9 +93,30 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：DFPT 力常数矩阵量子几何分解 + 双轨道 Bloch 球模型 + 三轨道 TB + DFT BiOX 家族验证（EPC Berry 曲率驱动声子软化与应变诱导铁电）
+
+**原理**：DFPT 原子间力常数矩阵拆为经典离子项（球对称、无极性反转）与电子量子响应项；后者重写为占据-未占据带间激发，经 Wannier 表象分解为有效离子力梯度 γ 与 k 空间 Berry 联络，得中心结果 C_s|1 = 2∫[dk]Σf_m γ·Im[G^s_mn]——EPC 量子几何张量 G^s_mn = ⟨∂_s m|n⟩⟨n|∇_k m⟩（声子位移×波矢混合参数空间）的虚部即 EPC Berry 曲率，是 IFM 量子力学项的全部内容；可测挂钩 G = −ℏgv/(Q̄ε²)（声子介导光学响应可探测）；应变把轨道能差 h_z 调至反号（能带反转）→ Berry 曲率极性反转 → C_s|1 完全反号 → Γ 点软模失稳；完全占据子体系净极化为零但仍贡献声子能量（对 Born 有效电荷分析的重要修正）；'FE-inducing states' 三判据（直接耦合声子/高对称位准简并/可完全占据）——无需全局带隙闭合即可发生能带反转。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| BiOCl 基准 | 面内双轴拉伸应变超 ~2.6% 时 Eu 声子模完全软化（频率变虚）；FE-inducing 态零能位于费米面以下 1.5–1.6 eV；临界应变附近发生 pz 与 pxy 轨道权重反转 | 主要发现 3 |
+| 推广材料 | BiOBr、BiOI、Bi₂O₂Se、BiCuOSe、Bi₃O₄Br、PbClF、PbO 均验证应变诱导 FE 相变伴随能带反转 | 主要发现 4 |
+| 通用双轨道模型 | H = ε₀ + σ̂·h（Bloch 球参数化）；Berry 曲率极性经反转 h_z 翻转，|h|→0 准简并点发散 | 研究方法（模型分析） |
+| 波函数图像 | m > 0：反键响应（不利极化相）；m < 0：成键响应（有利）；0% 应变为纯面内 O pxy 轨道；2.8% 应变（超临界）FE 位移混合 pxy 与 −pz | 主要发现 3（波函数图像） |
+
+**适用边界**：静态/绝热 DFPT 框架（强场/超快驱动下 Berry 曲率极性反转的动力学路径、准简并点 EPC 发散的非绝热效应完全开放）；Eq. 8 的声子介导探测未给出具体方案（THz 时域/中红外泵浦 soft mode 为建议路径）；电子-声子-光子三方耦合未讨论；T=0 推导（相变温度/量子涨落对 Im[G] 发散的截断未处理）；仅双轴面内应变（单轴/电场/掺杂协同相图未绘）；单粒子/弱关联图像（强关联 d/f 电子铁电体未验证）。
+**代表作**：量子几何起源的应变诱导铁电相变——EPC Berry 曲率驱动声子软化（arXiv:2502.01463）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2502.01463]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
 - [[密度泛函微扰理论]]

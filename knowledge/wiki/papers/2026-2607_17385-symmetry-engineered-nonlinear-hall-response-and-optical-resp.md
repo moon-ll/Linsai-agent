@@ -2,9 +2,9 @@
 title: "Symmetry-Engineered Nonlinear Hall Response and Optical Response in Strained Monolayer Janus AsTeBr"
 type: "papers"
 created: "2026-09-29T10:53:42Z"
-updated: "2026-09-29T10:58:20Z"
+updated: "2026-10-03T10:55:40Z"
 tags: ["Janus单层", "应变工程", "贝里曲率偶极", "非线性霍尔效应", "对称性破缺", "强场超快相关"]
-related: ["Janus材料", "对称性工程", "强场超快", "瞬态量子相干光学探测", "贝里曲率偶极", "非线性霍尔响应", "高次谐波产生"]
+related: ["Janus材料", "key-transient-quantum-phase-optical-20260726", "对称性工程", "强场超快", "瞬态量子相干光学探测", "贝里曲率偶极", "非线性霍尔响应", "高次谐波产生"]
 source_raw: "2026-2607.17385-symmetry-engineered-nonlinear-hall-response-and-optical-resp.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -57,6 +57,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Janus材料]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[对称性工程]]
 - [[强场超快]]
 - [[瞬态量子相干光学探测]]
@@ -64,3 +65,20 @@ review_status: "pending"
 - [[非线性霍尔响应]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：单轴应变对称性工程激活 Janus AsTeBr 单层的非线性霍尔响应——C₃v → C₁ 破缺解禁贝里曲率偶极（~2% 最优拉伸应变）
+
+**原理**：以单轴应变把 Janus AsTeBr 单层（天然破缺面外镜像、具有面内 C₃v 对称性的二阶非线性响应经典平台）的对称性进一步降至 C₁（仅剩恒等操作），解禁原本被对称性禁止的二阶非线性霍尔响应：贝里曲率偶极（BCD）被打开并直接转化为可观测非线性霍尔电流；应变最优值约 2% 拉伸（暗示应变-响应存在最优化曲线——可能为 BCD 小应变线性增长与过大应变结构失稳/带隙崩塌的竞争）；标题含光学响应（预期 SHG、线性光学吸收/介电函数等第一性原理结果，与电学 BCD 互补）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 最优应变 | 约 2% 拉伸应变（非线性霍尔响应最优点） | 核心要点 |
+| 对称路径 | C₃v → C₁（单轴应变）；解禁二阶非线性霍尔（BCD 打开） | 核心要点 |
+
+**适用边界**：摘要级页面（digest_level=abstract），2% 最优值的物理起源（BCD 峰值/带隙闭合临界/应变诱导能带交叉）未明；温度与无序鲁棒性（衬底应力/热涨落稀释 C₁ 纯度、BCD 室温可观测性）未验证；'光学响应'具体指 SHG 还是线性吸收、SHG 张量与 BCD 的定量映射是否存在未确认；SOC 是否纳入计算未提及（Janus 体系 SOC 通常不可忽略）；平衡态响应为主、时间分辨 BCD 动力学与应变-退应变滞后效应未讨论；与少层 TMD/Dirac-Weyl 半金属既有 BCD 实验体系的迁移率/载流子寿命对比缺失。
+**代表作**：Symmetry-Engineered Nonlinear Hall Response and Optical Response in Strained Monolayer Janus AsTeBr（arXiv:2607.17385，2026）
+*方法卡回补 2026-10-04*

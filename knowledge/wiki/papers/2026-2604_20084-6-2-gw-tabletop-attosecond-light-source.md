@@ -2,9 +2,9 @@
 title: "2026-2604_20084-6-2-gw-tabletop-attosecond-light-source"
 type: "papers"
 created: "2026-08-29T15:13:14Z"
-updated: "2026-09-28T04:59:41Z"
+updated: "2026-10-12T04:53:46Z"
 tags: ["deepxiv-论文库", "深度解析", "桌面高功率阿秒光源 / 孤立阿秒脉冲(IAP) / 两色波场合成"]
-related: ["2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har", "2607.16477", "6.2-GW tabletop attosecond light source", "FROG", "pump-probe", "波形控制", "相位匹配", "自由电子激光", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har", "2604.20084", "2607.16477", "6.2-GW tabletop attosecond light source", "FROG", "pump-probe", "波形控制", "相位匹配", "自由电子激光", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.20084-6-2-gw-tabletop-attosecond-light-source.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -152,20 +152,6 @@ Gap: 自 2001 年首次实现阿秒脉冲以来,孤立阿秒脉冲(IAP)的脉宽
 - [arXiv 2604.20084](https://arxiv.org/abs/2604.20084)
 - 导入自 hermes 深度分析（2026-09-10T15:00:20Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har]]
-- [[2607.16477]]
-- [[6.2-GW tabletop attosecond light source]]
-- [[FROG]]
-- [[pump-probe]]
-- [[波形控制]]
-- [[相位匹配]]
-- [[自由电子激光]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -184,3 +170,19 @@ Gap: 自 2001 年首次实现阿秒脉冲以来,孤立阿秒脉冲(IAP)的脉宽
 **适用边界**：页面提取限方法框架（HHG 谱与阿秒脉冲参数在结果）。
 **代表作**：本文（arXiv:2604.20084）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har]]
+- [[2604.20084]]
+- [[2607.16477]]
+- [[6.2-GW tabletop attosecond light source]]
+- [[FROG]]
+- [[pump-probe]]
+- [[波形控制]]
+- [[相位匹配]]
+- [[自由电子激光]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

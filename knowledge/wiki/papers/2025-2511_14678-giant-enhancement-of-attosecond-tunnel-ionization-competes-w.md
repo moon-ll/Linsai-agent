@@ -2,9 +2,9 @@
 title: "Giant enhancement of attosecond tunnel ionization competes with disorder-driven decoherence in silicon"
 type: "papers"
 created: "2026-08-28T11:05:11Z"
-updated: "2026-09-28T04:59:12Z"
+updated: "2026-10-04T04:54:20Z"
 tags: ["强场物理", "高次谐波", "固体HHG", "隧穿电离", "非晶化", "硅", "相变探测", "退相干"]
-related: ["2511.14678", "HHG-in-solids", "Wannier函数", "attosecond-strong-field", "crystal-to-amorphous-transition", "disorder-decoherence", "general-moire-strong-field-probe-20260726", "moiré-strong-field-probe", "pump-probe", "固体高次谐波", "强场超快"]
+related: ["2025-2512_01712-effects-of-zero-point-motion-in-the-high-harmonic-generation", "2511.14678", "2512.01712", "HHG-in-solids", "Wannier函数", "attosecond-strong-field", "crystal-to-amorphous-transition", "disorder-decoherence", "general-moire-strong-field-probe-20260726", "moiré-strong-field-probe", "pump-probe", "固体高次谐波", "强场超快"]
 source_raw: "2025-2511.14678-giant-enhancement-of-attosecond-tunnel-ionization-competes-w.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -134,21 +134,6 @@ merged_from: ["wiki/papers/2511.14678.md"]
 
 **来源**：arXiv:2511.14678v2 (Purschke et al., 2025-12-01)；Quantum Zeitgeist报道 (2025-11-20)；IQC Seminar摘要；Semantic Scholar条目。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.14678]]
-- [[HHG-in-solids]]
-- [[Wannier函数]]
-- [[attosecond-strong-field]]
-- [[crystal-to-amorphous-transition]]
-- [[disorder-decoherence]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[moiré-strong-field-probe]]
-- [[pump-probe]]
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -166,3 +151,21 @@ merged_from: ["wiki/papers/2511.14678.md"]
 **适用边界**：SWE 双带模型（多带细节缺失）；δ₀ 为拟合特征长度；页面提取限方法节（增强倍数在结果）。
 **代表作**：本文（arXiv:2511.14678）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2025-2512_01712-effects-of-zero-point-motion-in-the-high-harmonic-generation]]
+- [[2511.14678]]
+- [[2512.01712]]
+- [[HHG-in-solids]]
+- [[Wannier函数]]
+- [[attosecond-strong-field]]
+- [[crystal-to-amorphous-transition]]
+- [[disorder-decoherence]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[moiré-strong-field-probe]]
+- [[pump-probe]]
+- [[固体高次谐波]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

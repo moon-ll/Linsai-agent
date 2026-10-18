@@ -2,9 +2,9 @@
 title: "COLTRIMS"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-25T15:54:10Z"
+updated: "2026-10-18T04:53:52Z"
 tags: ["表征方法", "动量谱", "冷靶反冲", "type/method", "topic/HHG", "status/mature", "status/growing"]
-related: ["VMI"]
+related: ["1005.1253", "2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum", "VMI"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.75
@@ -52,5 +52,7 @@ COLTRIMS（冷靶反冲动量谱）是"反应显微镜"——同时测量电离�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1005.1253]]
+- [[2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum]]
 - [[VMI]]
 <!-- /linsai-wikilinks -->

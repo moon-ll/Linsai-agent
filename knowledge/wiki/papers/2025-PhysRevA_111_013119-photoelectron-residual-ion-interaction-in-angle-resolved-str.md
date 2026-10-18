@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-PhysRevA_111_013119-photoelectron-residual-ion-interaction-in-angle-resolved-str"
 type: "papers"
 created: "2026-09-26T23:17:49Z"
-updated: "2026-09-27T04:58:31Z"
+updated: "2026-10-10T10:54:36Z"
 tags: []
-related: ["阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "阿秒条纹相机"]
 source_raw: "2025-PhysRevA.111.013119-photoelectron-residual-ion-interaction-in-angle-resolved-str.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["PRA"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -68,8 +64,26 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-27T00:00:00Z
   - 备注：输入仅含标题与一行内容摘要（abstract 为空、无 PDF），本笔记为摘要级蒸馏，具体数值与图表结论待全文获取后更新。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：角分辨条纹 shake-up 电离的多通道 TDSE——氦原子中光电子-剩余离子互通道耦合的角度依赖（PRA 2025）
+
+**原理**：打破条纹测量的默认假设（'电子出射后不再被离子显著扰动'）：He 的 shake-up 电离中，出射电子留下激发态 He⁺，direct + shake-up 多条末态通道同时开放且彼此耦合——光电子-剩余离子相互作用在角分辨条纹 shake-up 过程中不可忽略、且贡献具有角度依赖性；含 TDSE 计算 + 角度相关互通道耦合效应的统一框架：角分辨条纹谱（angular streaking trace）不只是时间戳，还携带通道耦合强度随角度的调制信息——把条纹相机从'计时工具'升级为'动力学探针'的路径。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系与方法 | He 原子 shake-up 电离 + 角分辨条纹 + 含时薛定谔方程（TDSE），重点为角度相关互通道耦合 | 核心要点 |
+
+**适用边界**：摘要级页面（abstract 为空、无 PDF，本页自注'具体数值待全文补全'），耦合导致的条纹相位偏移量、shake-up 产额、各通道相对权重均未给出、不虚构；互通道耦合相位偏移是否在亚百阿秒时间分辨率尺度造成系统误差未定量；低能（近阈）与高能区耦合表现是否一致、是否存在耦合增强的角度窗口未知；向重原子（Ne/Ar 复杂剩余离子态）的外推未验证；实验所需角度分辨精度与统计量未评估。
+**代表作**：光电子-剩余离子相互作用：氦原子角分辨条纹 shake-up 电离的多通道动力学（PRA 111, 013119, 2025）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-attosecond-streaking-20260822]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

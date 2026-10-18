@@ -2,9 +2,9 @@
 title: "2026-2512_06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an"
 type: "papers"
 created: "2026-09-26T14:19:39Z"
-updated: "2026-09-28T04:59:27Z"
+updated: "2026-10-03T18:54:03Z"
 tags: []
-related: ["MnPS3", "拓扑绝缘体", "量子度规"]
+related: ["MnPS3", "交变磁体", "拓扑绝缘体", "量子度规"]
 source_raw: "2026-2512.06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,10 +78,32 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋空间群对称分析（[R_s||R_l]+T）+ 通用双层构造（C₂yM_y 复制）+ DFT/Wannier Floquet 能带（滑移 A-AFM 双层的鲁棒可调 Floquet 交变磁体）
+
+**原理**：关键对称性论证——条件 E∩P=∅ 保证堆叠滑动 {E|τ} 与反演 P 完全解耦、[C₂||P] 不变；[C₂||P] 是光生 odd-parity 交变磁的关键节点、与堆叠构型/光照方向无关；普适性定理——CPL 辐照下所有反演对称 A-AFM 双层承载 odd-parity altermagnetism、与堆叠滑动和光照方向无关（唯一例外 [C₂||M_z] 仅在沿 z 轴辐照时压制）；通用构造——任意铁磁单层经组合操作 C₂yM_y（相对第一层上方一点）复制成反演对称 A-AFM 双层，层间反铁磁耦合由 d 电子计数规则决定。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| BL-MBT 基准参数 | CPL 沿 z 轴 ℏω = 9.0 eV、A = 0.3 Å⁻¹（选频避免 Floquet 副本杂化）；Wannier 带占据数 83 | 研究方法（基准体系/计算） |
+| 正向堆叠波切换 | 滑动 A（No.164）：f 波（三条 60° 角自旋简并线 k_a*=0、k_b*=0、k_a*+k_b*=0）；滑动 B（No.12）：p 波（k_a*=0 单条）；滑动 C（No.2）：p 波（简并仅存 Γ 点） | 主要发现 2 |
+| 自旋劈裂 | Γ 点简并严格保持；K 点自旋劈裂在所有滑动位置存在，幅度 10.3–45.2 meV；主要贡献来自 Mn 3d 轨道 | 主要发现 2 |
+| 反向堆叠 | 基态仍 AFM（No.187），x 轴入射允许 p 波；一般入射方向两 Mn 位失去自旋空间对称关联 → 全 BZ 自旋劈裂的补偿亚铁磁 CFiM 态；No.5 (C2) 呈现 d 波基态在面外 CPL 下转为 p 波（宇称偶→奇转换） | 主要发现 4/5 |
+| 候选材料 | 双层 MnBr₂、CoBr₂、NiBr₂、FeBr₂、MnBi₂Te₄、LiFeSe | 研究方法（通用构造） |
+
+**适用边界**：零温静态 Floquet 图景（非平衡占据/d 电子强关联/声子磁振子耗散对 10–45 meV 劈裂实际可观测窗口的影响未处理）；SOC 被显式排除（MnBi₂Te₄ 内禀磁拓扑绝缘体的 SOC 与交错磁性耦合、拓扑-交错磁共存 Chern 数变化留待研究）；[C₂||M_z] 例外恰是常见实验几何（实操需换 x/y 轴入射或选无 M_z 堆叠）；9.0 eV 光子对应深紫外（低于常见中红外 THz 驱动——需评估真实脉冲条件下高频近似适用性）；反向堆叠 CFiM 竞争边界与相图 d–p 转换线在动力学涨落下的鲁棒性未知。
+**代表作**：Robust and tunable Floquet altermagnets in sliding A-type antiferromagnetic bilayers（arXiv:2512.06416）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[MnPS3]]
+- [[交变磁体]]
 - [[拓扑绝缘体]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

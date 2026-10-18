@@ -2,9 +2,9 @@
 title: "2022-2105_05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a"
 type: "papers"
 created: "2026-09-26T23:52:25Z"
-updated: "2026-09-28T04:58:10Z"
+updated: "2026-10-10T10:54:19Z"
 tags: []
-related: ["2105.05820", "arpes", "强场超快", "拓扑绝缘体", "贝里联络"]
+related: ["2105.05820", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "拓扑绝缘体", "贝里联络"]
 source_raw: "2022-2105.05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -107,6 +107,7 @@ digest_level: "fulltext"
 
 - [[2105.05820]]
 - [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[贝里联络]]

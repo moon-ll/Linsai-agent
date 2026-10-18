@@ -2,9 +2,9 @@
 title: "2025-2512_23538-fisher-information-as-an-operational-metric-for-structured-o"
 type: "papers"
 created: "2026-09-26T23:07:14Z"
-updated: "2026-09-28T04:59:17Z"
+updated: "2026-10-17T10:54:02Z"
 tags: []
-related: ["2512.23538", "相位匹配", "莫尔超晶格", "量子度规"]
+related: ["2512.23538", "general-quantum-geometry-inversion-20260726", "相位匹配", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2512.23538-fisher-information-as-an-operational-metric-for-structured-o.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,6 +114,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2512.23538]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
 - [[量子度规]]

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-PhysRevLett_136_136901-charge-density-ripples-modulated-by-nuclear-quantum-effects"
 type: "papers"
 created: "2026-09-26T12:24:01Z"
-updated: "2026-09-27T04:58:52Z"
+updated: "2026-10-10T10:54:46Z"
 tags: []
-related: ["固体高次谐波", "强场超快"]
+related: ["general-mos2-20260905", "固体高次谐波", "强场超快"]
 source_raw: "2026-PhysRevLett.136.136901-charge-density-ripples-modulated-by-nuclear-quantum-effects.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["PRL"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -63,9 +59,27 @@ digest_level: "abstract"
   - 原始材料：2026-PhysRevLett.136.136901-charge-density-ripples-modulated-by-nuclear-quantum-effects.md
   - 蒸馏时间：2026-09-26T12:23:27Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：RPMD（环聚合物分子动力学）核量子化 + 固体 HHG——核量子效应调制电荷密度涟漪的阿秒尺度可探测信号（Hu, Chen, Meng，IOP/CAS，PRL 2026）
+
+**原理**：把固体 HHG 从'电子自由度探针'扩展到'核量子效应探针'：核量子效应（零点涨落/隧穿）调制电荷密度涟漪（charge-density ripples），该调制在阿秒尺度动力学中可探测——HHG 信号承担核量子动力学的读出通道；方法对照：RPMD 把核自由度以环聚合物形式量子化（与主流固体 HHG 模拟'核固定、电子量子化'近似形成对照）——涉及轻核/低温/强耦合体系时经典核近似可能系统性失真。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方法与发现 | RPMD 核量子化 + 固体 HHG；核量子效应调制电荷密度涟漪、阿秒尺度可探测；PRL 136, 136901 (2026) | 核心要点 |
+
+**适用边界**：摘要级页面（digest_level=abstract），电荷密度涟漪的具体定义与提取方式（实空间电荷密度时间演化 vs 谐波谱频率成分）需读原文；RPMD 处理的体系规模/晶格类型/温度范围、是否局限于含轻元素体系未给；核量子调制幅度相对电子动力学本底的大小、是否达现有 HHG 实验信噪比可分辨水平未知；与经典核+量子电子近似的定量差异观测量未列；与相干声子调制 HHG 现象的区分判据（独立可证伪特征）未给。
+**代表作**：Hu, Chen, Meng（IOP/CAS Meng Sheng 组），核量子效应调制电荷密度涟漪的固体高次谐波辐射（RPMD，PRL 136, 136901, 2026）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

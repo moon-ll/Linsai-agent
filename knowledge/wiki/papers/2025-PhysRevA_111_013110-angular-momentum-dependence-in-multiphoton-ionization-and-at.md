@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-PhysRevA_111_013110-angular-momentum-dependence-in-multiphoton-ionization-and-at"
 type: "papers"
 created: "2026-09-26T12:42:25Z"
-updated: "2026-09-27T04:58:31Z"
+updated: "2026-10-10T10:54:36Z"
 tags: []
-related: ["阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "阿秒条纹相机"]
 source_raw: "2025-PhysRevA.111.013110-angular-momentum-dependence-in-multiphoton-ionization-and-at.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["PRA"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -60,8 +56,26 @@ digest_level: "abstract"
   - 原始材料：2025-PhysRevA.111.013110-angular-momentum-dependence-in-multiphoton-ionization-and-at.md
   - 蒸馏时间：2026-09-26T12:42:05Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：角动量依赖对多光子电离与阿秒时间延迟的影响——多光子延迟与单光子延迟的精确联系、超越连续-连续延迟高能极限（Benda, Mašín 等，PRA 2025）
+
+**原理**：处理 RABITT 延迟在从单光子吸收向多光子吸收过渡时角动量耦合如何改变延迟结构：给出多光子延迟与单光子延迟之间的精确联系，修正项显式依赖角动量通道；超越传统连续-连续（CC）延迟的高能极限修正——不再局限于 CC 极限适用的高能区：在低光子阶数或非 XUV 谱区工作时不能简单套用 CC 极限校正公式、角动量依赖项可能不可忽略。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心结果 | 多光子延迟 ↔ 单光子延迟的精确联系；角动量依赖修正项超越 CC 高能极限（PRA 111, 013110, 2025） | 核心要点 |
+
+**适用边界**：一句话摘要级信息（本页自注'保持谨慎先挂待精读'），'精确联系'的具体表达式与角动量依赖项的形式/量级未给；角动量修正项在多低的光子能量/吸收阶数下显著偏离 CC 极限未定量；是否给出可直接用于实验数据处理的校正公式或数值表未知；与 Wigner 延迟、streaking 延迟的一致性/差异关系未展开。
+**代表作**：Benda, Mašín 等, 角动量依赖对多光子电离与阿秒时间延迟的影响（PRA 111, 013110, 2025）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-attosecond-streaking-20260822]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

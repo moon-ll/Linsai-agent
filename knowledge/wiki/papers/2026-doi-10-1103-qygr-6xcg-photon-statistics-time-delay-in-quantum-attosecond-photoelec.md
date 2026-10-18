@@ -2,9 +2,9 @@
 title: "Photon-statistics time delay in quantum attosecond photoelectron interferometry"
 type: "papers"
 created: "2026-09-29T04:54:44Z"
-updated: "2026-09-29T04:58:11Z"
+updated: "2026-10-10T10:54:47Z"
 tags: ["RABBIT", "量子光", "阿秒计量", "光子统计", "光电子干涉", "强场超快"]
-related: ["RABBIT干涉计量", "attosecond-streaking", "quantum-light photoionization", "强场超快", "高阶光子关联"]
+related: ["RABBIT干涉计量", "attosecond-streaking", "general-attosecond-streaking-20260822", "quantum-light photoionization", "强场超快", "高阶光子关联"]
 source_raw: "2026-doi-10-1103-qygr-6xcg-photon-statistics-time-delay-in-quantum-attosecond-photoelec.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -47,11 +47,31 @@ review_status: "pending"
 - 关联提案：general-attosecond-streaking-20260822
 - DOI：[https://doi.org/10.1103/qygr-6xcg](https://doi.org/10.1103/qygr-6xcg)
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：量子光 RABBIT 光电子干涉中的光子统计延迟提取
+
+**原理**：分析量子光驱动 RABBIT 光电子干涉中边带振荡携带的信息。核心机制：以非经典光（squeezed/光子数关联态等量子态）驱动 XUV+IR 两步跃迁时，边带振荡的傅里叶分量显式编码入射光场的高阶反常矩（非经典统计指纹），从中可解析出数十阿秒量级的'量子延迟'贡献——经典相干光下不存在，电子动力学与光场量子涨落纠缠在一起。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 量子延迟量级 | 数十阿秒（tens of attoseconds） | 核心要点 |
+| 编码量 | 光场高阶反常矩（higher-order anomalous moments） | 核心要点 |
+| 工作性质 | 纯理论工作（无实验演示），解析层面可观测预言 | 核心要点 |
+
+**适用边界**：页面自注'原文 abstract 字段为空'：所用量子光态具体类型（squeezed vacuum/Fock/photon-added thermal）、反常矩阶数、量子延迟精确定义均未获得，不得外推。可观测性（现有 nJ 级阿秒光源下量子态制备损耗与信噪比）、经典极限平滑回归自洽性均未验证。
+**代表作**：Li, Zhang, Xiao, Li, Lu, Zhou, Photon-statistics time delay in quantum attosecond photoelectron interferometry (2026), DOI 10.1103/qygr-6xcg
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[RABBIT干涉计量]]
 - [[attosecond-streaking]]
+- [[general-attosecond-streaking-20260822]]
 - [[quantum-light photoionization]]
 - [[强场超快]]
 - [[高阶光子关联]]

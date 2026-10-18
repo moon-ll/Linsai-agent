@@ -2,9 +2,9 @@
 title: "Filamentation-assisted isolated attosecond pulse generation 精读"
 type: "papers"
 created: "2026-09-29T04:55:53Z"
-updated: "2026-09-29T04:58:11Z"
+updated: "2026-10-10T10:54:47Z"
 tags: ["attosecond", "filamentation", "Yb-1030nm", "high-harmonic-generation", "IAP", "semi-infinite-gas-cell", "NSFC-强场超快"]
-related: ["FROG", "RABBITT", "attosecond-streaking", "isolated-attosecond-pulse", "long-wavelength-driver", "self-focusing", "强场超快", "相位匹配", "高对比度阿秒"]
+related: ["FROG", "RABBITT", "attosecond-streaking", "general-attosecond-streaking-20260822", "isolated-attosecond-pulse", "long-wavelength-driver", "self-focusing", "强场超快", "相位匹配", "高对比度阿秒"]
 source_raw: "2026-s41467-026-70903-4-filamentation-assisted-isolated-attosecond-pulse-generation.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -59,19 +59,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-29T04:55:53Z
 - 待获取：Nature Communications 全文 PDF、补充信息、作者列表
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[RABBITT]]
-- [[attosecond-streaking]]
-- [[isolated-attosecond-pulse]]
-- [[long-wavelength-driver]]
-- [[self-focusing]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高对比度阿秒]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +76,18 @@ review_status: "pending"
 **适用边界**：原始材料 abstract 为空、作者列表缺失（需 PDF 核对驱动参数：脉冲能量/压缩脉宽/丝长/压强梯度）；'高对比度'未量化（FWHM/峰值比还是双脉冲抑制比）；203 as（Ar）与 Ne/He 几乎相同的跳跃需警惕多脉冲叠加 + 反演的可能；丝内自聚焦动力学（GNLSE+电离）是否显式模拟、相位匹配 Δk 显式数值均待确认；65 as 做 streaking 时相机频率响应（100–300 as）接近极限，需 reconstruction-aware 反卷积。
 **代表作**：丝化辅助 IAP（本文，Nat. Commun. s41467-026-70903-4）；半无限气室方案工程上比 waveguide 友好（无需毛细管装配与压力梯度调试）。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[RABBITT]]
+- [[attosecond-streaking]]
+- [[general-attosecond-streaking-20260822]]
+- [[isolated-attosecond-pulse]]
+- [[long-wavelength-driver]]
+- [[self-focusing]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[高对比度阿秒]]
+<!-- /linsai-wikilinks -->

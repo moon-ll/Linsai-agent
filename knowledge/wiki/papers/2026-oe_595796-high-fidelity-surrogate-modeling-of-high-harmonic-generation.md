@@ -1,18 +1,16 @@
 ---
-
 title: "2026-oe_595796-high-fidelity-surrogate-modeling-of-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T11:23:41Z"
-updated: "2026-09-27T04:58:52Z"
+updated: "2026-10-17T10:54:12Z"
 tags: []
-related: ["强场超快", "截止定律", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "截止定律", "高次谐波产生"]
 source_raw: "2026-oe.595796-high-fidelity-surrogate-modeling-of-high-harmonic-generation.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -66,13 +64,6 @@ digest_level: "abstract"
   - 原始材料：2026-oe.595796-high-fidelity-surrogate-modeling-of-high-harmonic-generation.md
   - 蒸馏时间：2026-09-26T11:23:08Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[截止定律]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +81,12 @@ digest_level: "abstract"
 **适用边界**：仅标题+一句摘要（无 abstract 全文、无 DOI），置信度低；加速比基线（TDSE/TDHF/SFA）与精度定义未知；训练数据生成成本未核算；FNO 内插可靠、外推（更高强度/更短脉冲）脆弱；截止区位置与相对强度的基准对拍缺失。
 **代表作**：W-PhysFNO HHG 代理（本文，摘要级）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[截止定律]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

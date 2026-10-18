@@ -67,3 +67,19 @@ digest_level: "abstract"
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：VS-PINN——变尺度物理信息神经网络：输入变量重标定加速尖锐梯度/多尺度解的训练（Journal of Computational Physics 2025）
+
+**原理**：针对 PINN 训练在解快速变化（尖锐梯度/多尺度结构）场景下效率低、精度差的老问题：变尺度（variable scaling）技术——通过输入变量的重新标定/变换，把快速变化的解映射到更平缓的空间中训练，从而提高收敛速度与精度（数学上等价于给网络提供可学习坐标变换层，与量子力学中'把剧烈振荡的波函数换到平滑变量下求解'同一物理直觉）；强场物理对应：TDSE 数值求解的多尺度难题（原子单位下束缚态电子波函数与连续态自由波函数尺度完全不同），变尺度思想可系统化移植。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方法定位 | VS-PINN：输入变量重标定/变换 → 快速变化解的平缓空间训练；更快（fast）+ 更准（efficient） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'unseen/unread、关联判断需精读后修正'），变尺度的具体实现（固定坐标变换/可学习可逆变换/逐层自适应缩放）、与 Fourier features/谱方法预处理的本质差异未给；基准问题（波动方程/对流占优）与相对标准 PINN/XPINN/Fourier-features PINN 的定量提升未给；对高频振荡解（Volkov 波函数型行为）是否有效或仅空间尖锐梯度有优势未知；额外超参数负担未评估。
+**代表作**：VS-PINN: A fast and efficient training of physics-informed neural networks（JCP, S0021999125001433, 2025）
+*方法卡回补 2026-10-04*

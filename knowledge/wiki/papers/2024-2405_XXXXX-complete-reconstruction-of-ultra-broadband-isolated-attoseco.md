@@ -1,18 +1,16 @@
 ---
-
 title: "2024-2405_XXXXX-complete-reconstruction-of-ultra-broadband-isolated-attoseco"
 type: "papers"
 created: "2026-09-27T02:38:27Z"
-updated: "2026-09-27T04:58:05Z"
+updated: "2026-10-10T10:54:23Z"
 tags: []
-related: ["FROG", "阿秒条纹相机", "高次谐波产生"]
+related: ["FROG", "general-attosecond-streaking-20260822", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2024-2405.XXXXX-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -64,13 +62,6 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-27T02:37:59Z
   - 备注：摘要字段为空，arXiv 号为占位符（2405.XXXXX），本篇为摘要级蒸馏，细节需读全文核实；confidence 相应下调至 0.5。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[阿秒条纹相机]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +72,12 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级元数据（arXiv ID 占位符 2405.XXXXX、无 abstract 正文与 DOI）；具体修正公式、收集角阈值、验证体系均未给出，需补全出处后精读。
 **代表作**：待补全原始出处（占位符 2405.XXXXX）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-s41567-024-02659-x-high-harmonic-generation-by-a-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-09-26T12:11:01Z"
-updated: "2026-09-28T04:58:36Z"
+updated: "2026-10-17T10:53:51Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "强场超快", "量子几何反演", "量子度规", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "2024-s41567-024-02659-x-high-harmonic-generation-by-a-bright-squeezed-vacuum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,11 +63,30 @@ digest_level: "abstract"
   - 原始材料：2024-s41567-024-02659-x-high-harmonic-generation-by-a-bright-squeezed-vacuum.md
   - 蒸馏时间：2026-09-26T12:10:32Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亮压缩真空（BSV）驱动的固体高次谐波产生——相同平均强度下效率显著高于经典光源（Nature Physics 2024）
+
+**原理**：用亮压缩真空（BSV）作为固体 HHG 驱动光：核心发现是在相同平均强度下 BSV 驱动的 HHG 效率显著高于经典光源——以平均强度为基准的公平比较排除了'功率更高'的平庸解释，凸显光场量子统计性质本身在驱动非线性过程中的作用；物理图像：压缩真空的非经典涨落统计（非相干态的高阶关联结构 g⁽ⁿ⁾）在高阶非线性过程中被'放大'——HHG 作为高度非线性高阶过程本征地对驱动场涨落统计敏感；方法学意义：光源工程从'经典参数调控'扩展到'量子态工程'，为强场非线性光学引入新自由度。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心发现 | BSV 驱动固体 HHG：相同平均强度下效率显著高于经典光源 | 核心要点 |
+
+**适用边界**：摘要级页面（has_pdf: false，本页自注'数值细节精读后回填'），效率提升的具体机制（光子数涨落重尾分布的瞬时高强度事件 vs 压缩相位有效场增强）缺微观模型支撑；谐波谱本身（截止能量/平台结构/谐波间相位）相比经典驱动的变化未刻画；量子态驱动下 HHG 相干性与三步模型的量子推广适用性未确认；贝里曲率驱动的谐波偶极在压缩真空场下是否仍为'几何量 × 场量'可分离形式未知；BSV 光源工程现实性（谱宽/模式结构/时间结构要求）待调研。
+**代表作**：High-harmonic generation by a bright squeezed vacuum（Nature Physics, s41567-024-02659-x, 2024）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
 - [[固体高次谐波]]
+- [[固体高次谐波产生]]
 - [[强场超快]]
 - [[量子几何反演]]
 - [[量子度规]]

@@ -2,14 +2,14 @@
 title: "tight-binding-model"
 type: "methods"
 created: "2026-09-06T14:41:04Z"
-updated: "2026-09-28T04:57:59Z"
+updated: "2026-10-18T10:22:58Z"
 tags: ["方法学", "type/method"]
-related: ["2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr", "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2310.17007", "2401.09884", "2408.09364", "2410.11541", "2412.13329", "2504.00122", "2506.05230", "2506.13493", "2601.12098", "2606.23806", "2608.11192", "2608.26099", "Berry曲率", "TiSe₂高次谐波揭示电荷密度波各向异性序参量", "Wannier函数", "floquet-engineering", "交变磁体", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "量子度规"]
+related: ["1807.01616", "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2024-2405_16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic", "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr", "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2306.09575", "2310.17007", "2401.09884", "2405.16125", "2407.08420", "2408.09364", "2410.11541", "2410.11542", "2412.13329", "2501.06885", "2504.00122", "2506.05230", "2506.13493", "2601.12098", "2602.14875", "2606.23806", "2608.11192", "2608.26099", "2609.28293", "2610.15251", "Berry曲率", "Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators", "Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference", "TiSe₂高次谐波揭示电荷密度波各向异性序参量", "Wannier函数", "arpes", "circular-dichroism", "floquet-engineering", "交变磁体", "带内载流子动力学对二维材料光学性质的影响：I. 一般理论", "扭曲双层石墨烯中高次谐波产生的激光椭圆率依赖", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
-updated_at: "2026-09-27T03:05:55Z"
-settled_count: 16
+updated_at: "2026-10-18T10:22:58Z"
+settled_count: 34
 aliases: ["tight-binding", "tight binding", "TB model", "TBM", "紧束缚"]
 ---
 
@@ -17,53 +17,33 @@ aliases: ["tight-binding", "tight binding", "TB model", "TBM", "紧束缚"]
 
 ## 原理
 
-紧束缚模型以原子（或第一性原理下折的Wannier）轨道为基、用有限截断内跃迁矩阵元构筑稀疏多带晶格哈密顿量：既可将三个Q方向CDW序参量（Δ1、Δ2、Δ3）显式写入TiSe₂的p-d多带平均场哈密顿量使能带折叠与能隙由各序参量独立调控，也可经第一性原理+Wannier在真实Z2拓扑材料中构建可调跨强/弱拓扑相变的晶格模型以验证光电流符号与拓扑不变量的对应，还可给出净磁化为零的交变磁体最小模型族——含d波自旋劈裂加SOC的二维构型与动量依赖自旋劈裂能带构型——并以k·p/紧束缚有效模型定量描述奇宇称共线磁体中随尼尔矢量方向可调的Rashba/Weyl/Dresselhaus型非相对论自旋劈裂，且该最小模型族可统一推广为p/d/f/g/i各型X波磁体框架、并可按交变磁序角动量阶数分类构建d/g/i波交变磁体可比模型族以隔离波对称性对拓扑响应的影响：以两带哈密顿量H(k)=h0(k)+σ·h(k)不借助本征函数闭式给出量子度规与Berry曲率以及Zeeman量子度规、Zeeman Berry曲率与自旋量子几何（含Rashba相互作用下的电磁交叉响应，另综述非厄米与密度矩阵情形的量子几何）并推广至多带体系，便于对称性归类与参数扫描；亦可在Wannier实空间基底下以两带模型对高次谐波发射做带指标与格点间距的分离分辨、经最大局域化规范固定后规范不变地区分带内与带间HHG机制并展示机制主导性随带隙、色散与场强的转变，并延伸至无平移周期的C8/C10准晶与莫尔超晶格体系作为陈数镶嵌实现平台、揭示准周期调制下局域拓扑的强烈空间涨落，以及以CCDW相√13×√13 SoD超胞Wannier近平带为基、层内跃迁取至第三近邻并叠加投影在位Hubbard、经非共线平均场Hartree-Fock自洽求解的转角双层1T-TaS2紧束缚+Hubbard模型提取堆叠依赖层间杂化与窄带参数、实现莫尔图案烙印的莫特-单粒子能隙竞争与层间偏压可控的莫特镶嵌；另在魔角物理中还有距离依赖Slater-Koster紧束缚的新用法——层间跃迁w(d)随层间距d衰减提供独立于转角θ的第二调控旋钮，由此可构造'魔距'等价类：把任意堆叠石墨烯双层按(θ, d)对映到以魔角TBG为代表的等价类上，用更大堆叠角、更小超胞的TBG构型在展宽的能标上重现魔角准平带物理（连续模型导出等价关系并推广至紧束缚实现、亦探索至DFT层面），从而把'角度调节'定量翻译为'距离调节'（对应GPa级垂直压力实验通道）；以及含时紧束缚密度矩阵传播、以长度规范激光场驱动多层/扭转石墨烯并把电流分解为带内与带间分量以逐谐波阶定位其起源（此用法本轮仅简报携入且定位片段不符、待核）；此前回原文核验的证据进一步表明：利用实轨道基与时间反演对称（无磁场）将稀疏Hermitian TB哈密顿量严格实化（复Hermitian亦可经实对称嵌入处理）、以KD-tree近邻搜索把近邻构建代价从O(N²)降至O(N log N)、并以谱窗提取+秩校准定费米能级、移位反转Arnoldi提取近费米能带、稀疏LDL分解与Sylvester惯性计数全局定谱秩而免于完全对角化，可绕开O(N³)精确对角化瓶颈实现近线性标度的百万原子级TB能带计算——1.08°转角石墨烯能带降至标准笔记本分钟级、大至1.5×10⁶原子的超低转角（低至0.09°）超胞单工作站数天——并可分辨含原子级结构弛豫时有限超低转角窗口内的孤立低能带簇、垂直磁场对低能微带孤立与平坦化的增强、以及Stone-Wales缺陷在AA区附近最强的位置依赖带扰动；本轮回原文核验的新证据再表明：方格子经Peierls替换的Harper-Hofstadter紧束缚模型在φ=1/4磁通下，利用仅在特定对称磁胞准动量空间存活的子格对称性使布洛赫哈密顿量呈反块对角、把四带问题约化为单个2×2块而精确解析对角化，闭式给出四条能带的谱与全部本征态，并以适用于任意子格对称布洛赫哈密顿量的量子几何张量（QGT）子格分解闭式给出能隙带的Berry曲率与量子度规及简并中带的非阿贝尔对应，从而解析识别出基带为量子权重K≈1.083略超拓扑下界|C1|=1、平坦度比f≈7.1097优于最优微调Haldane模型（f≈6.0136）的近FCI理想平坦陈带，且该四分之一磁通模型只需最近邻隧穿并已在多平台实现、并可为理解四分之一磁通最低带半满时玻色Laughlin型FCI基态提供解析基础；本轮新核验的Floquet紧束缚用法表明：带隙可调的两带最小模型（蜂窝晶格类平台，可迁移至MoS2、硅烯类二维材料强场HHG计算）可经Floquet-Bloch能带占据形式把周期驱动体系的光学电流表达为非绝热Berry联络与量子几何量（Floquet Berry曲率），导出时空对称性所禁戒/允许的HHG选择定则——驱动SSH模型中破缺时间反演部分的时空对称性可出现未驱动模型禁戒的高次谐波——并揭示多周期驱动下低场幅即可显著增强高次谐波的机制（高频近似下可解析给出电流与HHG谱，数值与精确对角化吻合），为周期驱动固体的非线性光学性质提供统一的Floquet非微扰理论框架；本轮新核验的Holstein-SSH紧束缚用法表明：以跃迁v、w二聚化、具带隙且每元胞仅需少数格点的SSH链作为可解析、可在拓扑/平庸相间切换的HHG基准载体，在紧束缚近似下把Holstein型电声耦合（Einstein局域声子近似为量子谐振子）嵌入强场驱动的电子-声子耦合动力学联合模拟，电声耦合经在原固有能隙内引入新能态、增加允许跃迁通道而显著增强谐波产额，把声子动力学对超快非线性光学响应的影响界定为可扫描的电声耦合强度插入点。
+紧束缚模型以原子（或Wannier）轨道为基、用有限截断内跃迁矩阵元构筑稀疏多带晶格哈密顿量，应用面广泛：含TiSe₂多带平均场CDW序参量、Wannier下折跨拓扑相变晶格模型、交变磁体最小模型族及p/d/f/g/i各型X波磁体框架、多带/两带闭式量子度规与Berry曲率（含Zeeman、密度矩阵、非厄米推广）、高次谐波机制分离与Floquet-Bloch光学电流、SSH/Holstein电声耦合联合求解、Wannier+TDDM含时驱动多层/扭转石墨烯逐谐波阶归源、魔角/魔距等价类距离依赖Slater-Koster层间跃迁、Haldane型复数次近邻手性跃迁、补偿亚铁磁巨自旋劈裂Wannier最小模型、Harper-Hofstadter在φ=1/4精确解析对角化、实对称化近线性百万原子级能带计算、层状反铁磁（CrI3）能带与偶极矩阵元作非线性光学输入、拓扑反铁磁量子度量偶极子、WP2/TaAs等Weyl半金属多带TDSE-HHG、ARPES初态Wannier输入、THz石墨烯纳米带Floquet、动态莫尔映射magic-angle到光场参数、蜂窝晶格交错交换场自旋劈裂、C8/C10准晶莫尔陈数镶嵌、转角双层1T-TaS2莫尔-莫特竞争、弱耦合分子晶体双分子二聚体最小模型、含三角翘曲与高阶项的扩展k·p/紧束缚逐阶对称破缺归源、可公度摩尔超晶格TB（θ=21.79°最小超胞提供tBLG能带与跃迁偶极矩阵元、作非微扰强场高阶非线性光学输入）等；本轮新增kagome紧束缚最小晶格模型——1/3填充Dirac能带、含两个Dirac点，作为质量项分类的具体载体，以及Peierls相位耦合含时紧束缚——以跃迁相因子t·exp(ie/ℏ∫A·dl)引入光场，在有限尺寸样品谱中直接分辨Floquet二阶拓扑绝缘体的0D角态与一阶/二阶边界态，与既有含时TB密度矩阵传播（r37）、THz石墨烯纳米带Floquet（r71）、磁场Peierls替换Hofstadter谱（r50）同属'外场以跃迁相位进入TB+含时拓扑动力学'路线。
 
 ## 参数表
 
 | 参数 | 数值 | 出处 |
 | --- | --- | --- |
-| CDW平带折减莫特能标 | 约200 meV | 2026-2604.02001 |
-| 层间跃迁模型能标 τ | 0.2 eV | 2026-2604.02001（该文引文献25） |
-| 示例莫尔转角 θ | 7.34° | 2026-2604.02001 |
-| 最近邻层内跃迁 t1 | 0.05U | 2026-2604.02001（该文引文献42） |
-| 次近邻跃迁 t2 | -0.23 t1 | 2026-2604.02001（DFT色散定比） |
-| 第三近邻跃迁 t3 | -0.27 t1 | 2026-2604.02001（DFT色散定比） |
-| CCDW SoD超胞 | √13×√13（每SoD含13个Ta原子） | 2026-2604.02001 |
-| 两带体系量子度规-Berry曲率逐点约束 | det g_n^μν(k) ≥ (Ω_n^xy/2)²（无单位不等式） | 2025-2512.05477 |
-| 拓扑带量子度规BZ积分下界 | (1/2π)∫dk Tr g_n^μν(k) ≥ C_n，拓扑带 C_n ≥ 1 | 2025-2512.05477 |
-| 实化TB框架最大演示体系 | 1.5×10⁶原子（单工作站数天） | 2026-2601.12098 |
-| 实化TB框架演示最低转角 | 0.09° | 2026-2601.12098 |
-| 1.08° TBG能带计算耗时 | 标准笔记本分钟级 | 2026-2601.12098 |
+| tBLG可公度摩尔超晶格最小超胞扭角 θ | 21.79° | paper:2020-2003.03201-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g |
+| kagome紧束缚模型Dirac能带电子填充 | 1/3（费米填充） | paper:2024-2409.12345-classification-of-mass-terms-in-kagome-semimetals |
+| kagome最小晶格模型Dirac点数目 | 2 个 | paper:2024-2409.12345-classification-of-mass-terms-in-kagome-semimetals |
 
 ## 适用边界
 
-多类用法均为'参数外部可调'的模型化框架——TiSe2的CDW序参量是平均场输入而非自洽解，Wannier晶格模型质量依赖第一性原理下折的准确性，两类交变磁体最小模型为骨架式通用模型而非具体材料参数化，奇宇称共线磁体自旋劈裂能标此前仅简报未携数值仍需另核原文，X波磁体几何量与响应闭式公式基于两带模型（多带体系为文中另行推广）、属便于对称性归类与参数扫描的综述级骨架模型而非具体材料参数化，其中d/g/i波（交变磁）破缺时间反演而p/f波保持时间反演，按交变磁序角动量阶数分类的可比模型族用法属隔离波对称性效应的对照性模型族而非具体材料参数化；HHG机制判别在同一格点间距处两机制均显著（尤其低于最小带隙对应谐波阶）及高阶谐波多导带参与时无法区分、须以最大局域化Wannier函数固定Bloch态相位规范；准晶陈数镶嵌用法限于C8/C10准晶与莫尔紧束缚建模范围（无平移周期下常规布洛赫拓扑不变量不再直接适用、实空间局域拓扑须配合张量网络方法判定）；转角1T-TaS2莫尔-莫特用法的跃迁比源自单层DFT色散并直接移用于莫尔模型、层间能标τ=0.2 eV引自体相堆叠文献、关联仅以非共线平均场Hartree-Fock处理而无超越平均场涨落、'莫特镶嵌'相图属平均场水平结论；实化哈密顿量近线性标度框架严格实化依赖时间反演对称即无磁场（垂直磁场须以复Hermitian的实对称嵌入、维度翻倍），超低转角须采用完整共度超胞以容纳莫尔尺度结构弛豫，且该框架止于单粒子能带层级、不消解自洽多体计算在小转角下的规模瓶颈；魔距等价类用法中(θ,d)等价关系面向费米面附近的准平带物理（等价构型以展宽能标重现同一低能特征）而非全谱一一对应，其有效性以层间跃迁可表为距离函数w(d)为前提（Slater-Koster图像），w(d)指数衰减的具体函数形式与衰减长度数值在本轮定位片段中未载明、待回原文核验；含时紧束缚密度矩阵传播HHG逐阶归源用法仍仅简报级待核——所附原文定位片段（arXiv 2410.11541）实际内容为开放量子系统路径积分与Grassmann TEMPO/GTEMPO张量网络求解器综述，核实前不提供任何定量参数与结论；p波交变磁拓扑绝缘体一维紧束缚/Zak相位用法所附定位片段实际内容为等离激元手性隧穿结电致圆偏振发光（g因子约0.8）实验，与p波交变磁、混合链拓扑或Zak相位无任何对应，核实前不提供任何定量参数与结论；四分之一磁通Harper-Hofstadter解析解用法中子格对称性在准动量空间的存活限于q被4整除的Hofstadter族磁通α=p/q（q=8已需解4×4块，更大q失去解析约化优势），QGT子格分解虽普适于任意子格对称布洛赫哈密顿量、其闭式可用性仍要求非对角块D足够小（不平衡子格体系须用非阿贝尔对应或更大块），基带'近FCI理想'为近似而非严格理想（K≈1.083仅略超下界1）；本轮新增Floquet紧束缚HHG用法中，经回原文核验的是一维驱动SSH模型的Floquet-Bloch占据表述、时空对称性选择定则与高频近似解析电流——简报所称'带隙可调两带蜂窝晶格最小模型平台（可迁移MoS2/硅烯强场HHG）'在本轮定位片段中未直接出现、该具体模型迁移性结论属简报级待核，且其解析表达式依赖高频近似与理想/热化Floquet能带占据假设，多周期混频增强机制的有效性以驱动与探测频率比为有理数（Ω=Nω或ω=nΩ）的设定为例证，向真实材料（弛豫、多带、退相干）推广需另行验证；本轮tBLG莫尔超晶格紧束缚模型（2408.09364）新证据所附定位片段实际内容为Feller布朗运动与生灭过程边界条件（拟扩散）的纯数学内容，与扭转双层石墨烯HHG及莫尔微带建模无任何对应，简报与定位片段对应关系需复核，核实前该用法不提供任何定量参数与结论；本轮新增Holstein-SSH电声耦合HHG用法中，声子自由度使希尔伯特空间指数增长、模拟被限制在单电子与少数声子能级的较短SSH链（单电子设定即不含电子-电子相互作用），电声耦合经能隙内新态增强谐波产额的结论属该小体系数值水平，跃迁v/w、电声耦合强度与声子频率等具体参数取值在本轮定位片段中未载明、待回原文核验，向多电子、长链与真实材料的推广需另行验证。
+本轮新增的kagome质量项分类（2024-2409.12345）与应变石墨烯Peierls耦合Floquet二阶拓扑（2026-2605.07190）证据均仅简报级携入，除1/3填充、两个Dirac点与Peierls耦合形式外，跃迁/质量项参数、应变强度、样品尺寸与光场参数区间均未携，核实前不提供其他定量结论；上轮可公度摩尔超晶格TB及此前tBLG莫尔连续模型、双分子二聚体、三角翘曲扩展k·p等简报级条目同样核实前仅限已携数值（如θ=21.79°）；模型整体精度仍受Wannier轨道质量、近邻截断半径与可公度超胞选取（仅特定离散扭角可严格周期化）限制，Peierls替换把光场仅以跃迁相位引入、强场/多带情形的规范与带间耦合近似需另行检验，大体系实空间含时传播的计算成本仍随原子数显著增长。
 
 ## 代表作
 
+- 2024-2409.12345-classification-of-mass-terms-in-kagome-semimetals
+- 2026-2605.07190-floquet-second-order-topological-insulator-in-strained-graph
+- 2020-2003.03201-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g
+- 2026-2610.15251-valley-resolved-high-harmonics-probe-symmetry-brea
+- 2024-110.115415-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr
+- 2025-2512.02623-high-harmonic-generation-from-two-weakly-coupled-molecules-a
 - 2024-2412.13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2
 - 2025-2506.13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr
-- 2026-2608.11192-floquet-engineering-of-topological-phases-and-magneto-optica
-- 2025-2507.03571-phonon-enhanced-optical-spin-conductivity-and-spin-splitter
-- 2026-2606.23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co
-- 2025-2504.00122-dynamical-generation-of-higher-order-spin-orbit-couplings-to
-- 2023-2310.17007-unambiguous-discrimination-of-high-harmonic-generation-mecha
-- 2025-2506.05230-tensor-network-method-for-real-space-topology-in-quasicrysta
 
 ## 证据日志
 
-- 2026-09-06｜r3｜仅简报｜[paper:2024-2412.13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2] 多序参量平均场紧束缚CDW哈密顿量：将三个Q方向序参量显式写入TiSe₂的p-d多带模型，使能带折叠结构与能隙可由Δ1、Δ2、Δ3独立调控，为'调序参量—看谱形'提供了可控的理论实验台。
-- 2026-09-12｜r7｜仅简报｜[paper:2025-2506.13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr] 第一性原理+Wannier紧束缚建模：在真实Z2材料体系中构建可调跨强/弱拓扑相变的晶格模型，用以计算和验证光电流符号与拓扑不变量的对应。
-- 2026-09-19｜r23｜仅简报｜[paper:2026-2608.11192-floquet-engineering-of-topological-phases-and-magneto-optica] 二维d波交变磁体紧束缚建模：给出净磁化为零但d波自旋劈裂加SOC的最小模型，是后续其他驱动/材料替换的通用骨架。
-- 2026-09-19｜r24｜仅简报｜[paper:2025-2507.03571-phonon-enhanced-optical-spin-conductivity-and-spin-splitter] 含交变磁自旋劈裂的紧束缚模型：提供了描述零净磁矩但动量依赖自旋劈裂能带的最小模型，是计算自旋分辨光学响应的基础构型。
-- 2026-09-20｜r28｜仅简报｜[paper:2026-2606.23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co] k·p/紧束缚有效模型：定量给出Rashba/Weyl/Dresselhaus型自旋劈裂随尼尔矢量方向的可调性及能标。
-- 2026-09-20｜r30｜回原文｜[paper:2023-2310.17007-unambiguous-discrimination-of-high-harmonic-generation-mecha] 紧束缚两带模型强场动力学：作为可解析对照检验分解正确性，并展示机制主导性随带隙、色散与场强的转变行为
-- 2026-09-20｜r31｜仅简报｜[paper:2025-2506.05230-tensor-network-method-for-real-space-topology-in-quasicrysta] C8/C10 对称准晶与莫尔超晶格紧束缚模型：作为陈数镶嵌的实现平台，展示了准周期调制下局域拓扑的强烈空间涨落。
-- 2026-09-25｜r32｜回原文｜[paper:2026-2604.02001-moiré-mott-correlated-mosaics-in-twisted-bilayer-1t-tas2] 转角莫尔超晶格建模（DFT/紧束缚构型扫描）：提取堆叠依赖的层间杂化与窄带参数，量化莫特-单粒子能隙竞争的实空间分布。
-- 2026-09-25｜r33｜回原文｜[paper:2026-2601.12098-real-symmetric-hamiltonian-enables-near-linear-scaling-for-f] 实对称紧束缚哈密顿量构造：利用实轨道基与时间反演对称（无磁场）将TB哈密顿量严格实化，是存储减半、运算加速与近线性标度的核心技巧。
-- 2026-09-25｜r34｜回原文｜[paper:2025-2512.05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i] 二带最小紧束缚/解析k·p模型：对p/d/f/g/i各型自旋劈裂能带闭式给出几何量与响应公式，便于对称性归类与参数扫描。
-- 2026-09-26｜r36｜回原文｜[paper:2025-2504.00122-dynamical-generation-of-higher-order-spin-orbit-couplings-to] d/g/i波交变磁体紧束缚建模：提供按交变磁序角动量阶数分类的可比模型族，用于隔离波对称性对拓扑响应的影响。
 - 2026-09-26｜r37｜回原文｜[paper:2024-2410.11541-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr] 含时紧束缚密度矩阵传播：以长度规范驱动多层/扭转石墨烯并分解带内与带间电流，逐阶定位谐波的带内/带间起源。
 - 2026-09-26｜r38｜回原文｜[paper:2026-2608.26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o] Harper-Hofstadter 模型（Peierls 替换方格子紧束缚）：在 φ=1/4 时 4×4 布洛赫哈密顿量可精确对角化，给出四条能带的闭式谱。
 - 2026-09-26｜r40｜回原文｜[paper:2024-2401.09884-magic-distances-in-twisted-bilayer-graphene] 距离依赖 Slater–Koster 紧束缚模型：量化层间跃迁 w(d) 随层间距的指数衰减规律，把'角度调节'定量化翻译为'距离调节'。
@@ -71,34 +51,74 @@ aliases: ["tight-binding", "tight binding", "TB model", "TBM", "紧束缚"]
 - 2026-09-26｜r41｜回原文｜[paper:2022-2207.02830-enhancement-of-high-harmonic-generation-in-bulk-floquet-syst] 带隙可调的两带蜂窝晶格紧束缚模型：参数透明的最小模型平台，便于迁移到MoS2、硅烯类二维材料的强场HHG计算。
 - 2026-09-26｜r41｜回原文｜[paper:2021-2408.09364-high-order-harmonic-generation-from-twisted-bilayer-graphene] tBLG 莫尔超晶格紧束缚模型：提供扭转角依赖的微带结构与偶极矩阵元，是本文中谐波谱扭转角敏感性的直接物理来源。
 - 2026-09-27｜r42｜回原文｜[paper:2025-2508.14633-polaronic-effect-in-high-harmonic-generation] SSH 模型（二聚化紧束缚链）：提供可解析、可切换拓扑/平庸相的基准体系，作为 HHG 载体并界定电声耦合的插入点。
+- 2026-10-02｜r46｜仅简报｜[paper:2018-1807.01616-circular-dichroism-in-high-order-harmonic-generation-heraldi] Haldane模型含时紧束缚演化（动量空间TDSE/密度矩阵）：对全布里渊点独立演化含时薛定谔方程，直接给出Chern绝缘体在强圆偏振场下的全谱HHG与螺旋度信息。
+- 2026-10-03｜r49｜仅简报｜[paper:2024-2410.04512-real-space-perspective-on-dephasing-in-solid-state-high-harm] 全实空间（位点基）紧束缚含时动力学：绕开 k 空间布洛赫基直接在实空间求解双带动力学，把谐波发射归结为电子-空穴波包交叠的时间演化。
+- 2026-10-03｜r50｜仅简报｜[paper:2019-1908.10976-higher-order-topological-insulators-in-a-magnetic-field] Peierls替换（磁场紧束缚）：将均匀磁场以跃迁相位引入2D SSH晶格模型，得到磁通依赖的Hofstadter分形能谱。
+- 2026-10-03｜r51｜仅简报｜[paper:2025-2501.06885-the-impact-of-intraband-carrier-dynamics-on-the-optical-prop] 紧束缚/k·p能带模型输入：提供跃迁能量与带间/带内偶极矩阵元沿轨迹的k依赖，是理论落地的材料端输入。
+- 2026-10-04｜r57｜仅简报｜[paper:2024-2410.11542-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr] 双层石墨烯紧束缚模型（Slater-Koster层间跃迁）：以层间hopping参数化AA/AB/扭转构型，是各堆垛谐波对称性差异的微观根源。
+- 2026-10-04｜r58｜仅简报｜[paper:2024-2407.08420-skin-effect-of-nonlinear-optical-responses-in-antiferromagne] 第一性原理 + Wannier 紧束缚：为 CrI3 等层状反铁磁提供能带与速度/偶极矩阵元，支撑非线性光学系数的从头计算。
+- 2026-10-04｜r59｜仅简报｜[paper:2023-2306.09575-quantum-metric-nonlinear-hall-effect-in-a-topological-antife] DFT + Wannier 紧束缚模型计算量子度量偶极子：定量复现实验信号的符号与数量级，将宏观二阶输运回溯到能带量子几何
+- 2026-10-09｜r60｜仅简报｜[paper:2026-2609.28293-dynamic-moiré-like-band-modulation-in-dirac-materials-via-mu] moiré连续模型/超晶格紧束缚计算：刻画Dirac锥在迷你布里渊区边界的杂化与平带形成条件，把magic-angle条件映射到光场参数
+- 2026-10-10｜r63｜仅简报｜[paper:2024-2412.03657-dirac-points-and-weyl-phase-in-a-honeycomb-altermagnet] 蜂窝晶格紧束缚模型（交错交换场）：解析给出动量依赖的自旋劈裂能带及节点位置随交换参数的演化
+- 2026-10-10｜r64｜回原文｜[paper:2024-2405.16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic] TaAs多带紧束缚模型：采用含真实W1/W2 Weyl节点排布的紧束缚能带进行HHG数值模拟，为对称性规则提供定量对照。
+- 2026-10-10｜r65｜仅简报｜[paper:2025-111.184314-theoretical-investigations-of-high-harmonic-generation-in-th] DFT → Wannier 紧束缚建模：为 WP2 提供真实多带结构与位置/偶极矩阵元，支撑全 Brillouin 区的强场动力学模拟。
+- 2026-10-10｜r66｜仅简报｜[paper:2024-2402.14496-first-principle-tight-binding-approach-to-angle-resolved-pho] DFT-Wannier第一性原理紧束缚建模：为ARPES模拟提供含真实轨道特征与相位的初态波函数，使谱强度可从头计算而非唯象拟合。
+- 2026-10-10｜r66｜仅简报｜[paper:2024-2403.09935-topological-frequency-conversion-in-rhombohedral-multilayer] 菱方多层石墨手性低能紧束缚模型：(vσ·k)^J 手性模型给出 Berry 曲率热点与谷陈数 ∝J，解释层数依赖的量子化幅值与谷-螺旋度选择性。
+- 2026-10-11｜r71｜仅简报｜[paper:2025-2511.15178-wannier-based-analysis-of-the-direct-indirect-bandgap-transi] 最大局域化Wannier函数紧束缚构建（Wannier90类流程）：把DFT能带转化为原子轨道分辨的跃迁参数，实现层间耦合的逐通道分解，直接揭示pz-px/py通道对间接带隙的隐性贡献。
+- 2026-10-11｜r71｜仅简报｜[paper:2026-2602.14875-probing-topological-floquet-states-in-graphene-with-ultrafas] 含时周期驱动的紧束缚模型：对石墨烯纳米带在THz驱动下的Floquet能带与边界态局域化进行建模，给出可对照STM谱学的理论预言。
+- 2026-10-16｜r74｜仅简报｜[paper:2024-2404.12345-compensated-ferrimagnets-with-colossal-spin-splitting-in-org] Wannier/紧束缚有效模型分析：从第一性原理结果中剥离出最小模型，将巨自旋劈裂归因于二聚体诱导的自旋依赖跃迁，澄清机制。
+- 2026-10-16｜r74｜仅简报｜[paper:2025-2502.04920-discovery-of-a-large-magnetic-nonlinear-hall-effect-in-an-al] 含手性次近邻跳跃的紧束缚/有效模型分析：复数次近邻跳跃（Haldane型手性项）被指认为贝里曲率与非线性霍尔的微观来源，建立了符号—磁手性对应关系。
+- 2026-10-17｜r75｜仅简报｜[paper:2024-110.115415-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr] 扭转双层石墨烯紧束缚/莫尔连续模型：提供含层间隧穿的扭角依赖能带，定位范霍夫奇点与平带化，作为 HHG 模拟的输入。
+- 2026-10-17｜r75｜仅简报｜[paper:2025-2512.02623-high-harmonic-generation-from-two-weakly-coupled-molecules-a] 双分子紧束缚（二聚体）模型：将弱耦合分子晶体约化为最小两分子模型，可在谐波谱中分离并对比分子内与分子间通道的贡献。
+- 2026-10-17｜r79｜仅简报｜[paper:2026-2610.15251-valley-resolved-high-harmonics-probe-symmetry-brea] 含三角翘曲与高阶项的 k·p/紧束缚扩展哈密顿量：逐阶开启狄拉克哈密顿量之上的对称破缺项，直接映射各修正对谐波谱的定量贡献。
+- 2026-10-18｜r82｜仅简报｜[paper:2020-2003.03201-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g] 可公度摩尔超晶格紧束缚模型（θ=21.79° 最小超胞）：提供 tBLG 摩尔超胞的能带与跃迁偶极矩阵元，是非微扰强场计算的出发点。
+- 2026-10-18｜r84｜仅简报｜[paper:2024-2409.12345-classification-of-mass-terms-in-kagome-semimetals] kagome 紧束缚模型（1/3 填充 Dirac 能带）：提供了含两个 Dirac 点的最小晶格模型，作为质量项分析的具体载体。
+- 2026-10-18｜r84｜仅简报｜[paper:2026-2605.07190-floquet-second-order-topological-insulator-in-strained-graph] Peierls耦合的含时紧束缚模型：以跃迁相因子 t·exp(ie/ℏ∫A·dl) 引入光场，直接在有限尺寸样品谱中分辨0D角态与一阶/二阶边界态。
 
 <!-- /methods-settle:v1 -->
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1807.01616]]
 - [[2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha]]
+- [[2024-2405_16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic]]
 - [[2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr]]
 - [[2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica]]
+- [[2306.09575]]
 - [[2310.17007]]
 - [[2401.09884]]
+- [[2405.16125]]
+- [[2407.08420]]
 - [[2408.09364]]
 - [[2410.11541]]
+- [[2410.11542]]
 - [[2412.13329]]
+- [[2501.06885]]
 - [[2504.00122]]
 - [[2506.05230]]
 - [[2506.13493]]
 - [[2601.12098]]
+- [[2602.14875]]
 - [[2606.23806]]
 - [[2608.11192]]
 - [[2608.26099]]
+- [[2609.28293]]
+- [[2610.15251]]
 - [[Berry曲率]]
+- [[Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators]]
+- [[Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference]]
 - [[TiSe₂高次谐波揭示电荷密度波各向异性序参量]]
 - [[Wannier函数]]
+- [[arpes]]
+- [[circular-dichroism]]
 - [[floquet-engineering]]
 - [[交变磁体]]
+- [[带内载流子动力学对二维材料光学性质的影响：I. 一般理论]]
+- [[扭曲双层石墨烯中高次谐波产生的激光椭圆率依赖]]
 - [[拓扑绝缘体]]
 - [[电荷密度波]]
 - [[莫尔超晶格]]
 - [[量子度规]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

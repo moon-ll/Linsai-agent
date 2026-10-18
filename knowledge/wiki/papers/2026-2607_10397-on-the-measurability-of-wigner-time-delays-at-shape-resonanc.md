@@ -170,3 +170,28 @@ Two-sided relevance. (1) Methodological reference: in your solid-attosecond/atto
 - [[莫尔超晶格]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：R-matrix / complex Kohn / Schwinger 变分三方法交叉校验 + 微扰 RABBIT + RMT 时域模拟（多原子负离子光剥离 Wigner 延迟）
+
+**原理**：固定核近似下计算多原子负离子（NO₃⁻）光剥离时间延迟：负离子无残余库仑势，c-c 延迟 >4–5 eV 可忽略，shape 共振本征 Wigner 延迟可直接读出；单光子延迟用三种散射方法交叉校验，RABBIT 延迟 τ_R = (1/2ω)arg(M⁺*M⁻) 二阶微扰计算并经 RMT 含时薛定谔方程模拟（sideband 拟合 P = a + b·cos[2ω(τ+τ_R)]）；提出同分子 N 1s/O 1s 同时剥离的自参考角向 streaking 方案（本征 t=0，免外部参考臂）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| R-matrix 球半径 | 120 bohr | 研究方法（计算细节） |
+| 连续电子基组 | 240 条九阶 B-spline | 研究方法（计算细节） |
+| 最大角动量 | H⁻ ℓ_max = 5；Cl⁻ ℓ_max = 6 | 研究方法（计算细节） |
+| IR 光子能量 | ω = 0.517 eV | 研究方法（计算细节） |
+| 束缚轨道 | H⁻ aug-cc-pVTZ；Cl⁻ cc-pVTZ（MOLPRO Hartree-Fock） | 研究方法（计算细节） |
+| H⁻ 基准延迟 | 峰值 ~21 as @6 eV（static-exchange）；计极化阈值处 46 as | 主要发现 |
+| NO₃⁻ 价层共振延迟 | 5.5 eV 共振达 1 fs；23 eV 共振 100 as | 主要发现 |
+| NO₃⁻ 芯层共振延迟 | N 1s ~7 eV：~500 as；O 1s 6.5/16 eV：900/300 as | 主要发现 |
+| Cl⁻ 参考量 | Cooper 最小 54 eV，θ=0° 负延迟 ~−100 as；c-c 幅度比极限 2/√5 ≈ 0.89 | 主要发现 |
+| 偏振对齐判据 | 出射沿光偏振方向时 RABBIT/streaking 延迟 ≡ Wigner 延迟（E ≳ 5 eV） | 主要发现 |
+
+**适用边界**：固定核近似忽略 Jahn-Teller/pseudo-Jahn-Teller 非绝热振动；<5 eV 区 c-c 延迟非完全消失（剩余偶极-IR 耦合重新引入）；偏离偏振轴出射时多 partial-wave 干涉使测量延迟 ≠ Wigner 延迟（方向选择是必要条件）；实验瓶颈为负离子束密度；O 1s 空穴 Auger 衰变未纳入。
+**代表作**：On the measurability of Wigner time delays at shape resonances in photodetachment of polyatomic anions（arXiv:2607.10397）
+*方法卡回补 2026-10-03*

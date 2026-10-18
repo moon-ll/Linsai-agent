@@ -92,3 +92,23 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：PT 对称性分析 + 磁点群穷举（122 MPG 全方向）+ 自旋旋转操作 S_n(r) 判据（交变磁体 M/S/A 三型与强/弱两档分类）
+
+**原理**：精炼定义——交变磁 = 非相对论极限（零 SOC）下 PT 破缺且自旋完全补偿的磁性态（不要求共线或结构交替）；对称性必要条件——PT 操作联系 +k↑ 与 +k↓，故自旋劈裂能带存在必须 PT 破缺；新引入自旋旋转操作 S_n(r)（绕 r 轴把所有自旋在各自位置旋转 2π/n、不转晶体，零 SOC 不耗能）作强/弱判据——除 PT 破缺外至多剩一个对称 S_n(r) 则允许零 SOC 自旋劈裂（强）；正交三轴中有两个及以上 S_n 对称则不可能（弱）；MPG 本身不足以区分强/弱（同 MPG 一强一弱的显式反例）；SAM 三分类——M 型（破 T、铁磁点群、净磁化轨道起源、Γ 点 SOC 劈裂）、S 型（破 T、无净磁化、k 对称劈裂）、A 型（T 不破、破 P、k 反对称劈裂源于磁序、E-switchable）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MPG 统计 | 122 个 MPG 中 90 个破缺 PT；31 个铁磁点群（→ M 型）；38 个非铁磁但破 T（全为 S 型）；21 个 T 不破 P 破（全为 A 型）；38 个 S 型中 27 个可 P/T/PT 全破缺（S/A 型） | 主要发现 3 |
+| 强弱判据 | 所有共线 M 型和 S 型交变磁必为强交变磁；所有共线 A 型必为弱；非共线 A 型可强可弱（同 MPG 的螺旋序强 vs 上上下下序弱反例） | 主要发现 4 |
+| 物性对应 | M 型 → 线性 AHE + 横向压磁性；S 型 → 高奇数阶 AHE + 横向压磁性；A 型 → 二次（偶数阶）AHE + 横向压电性；S/A 型奇偶各阶 AHE 兼有；所有交变磁展现某种动磁效应 | 主要发现 2/6 |
+| Kagome 格点 | 3a/3b 为 M 型（Mn₃Ge(Ga)、Mn₃Sn）；3d/3e 为 S 型（Mn₃Ir(Pt,Rh) (111) 层）；3f S/A 型；3g A 型；除 3c（PT 未破缺）外全破 PT 且全为强交变磁（至多 S₂(z) 对称） | 主要发现 5 |
+| 实例覆盖 | NiF₂(M)、CoF₂/MnF₂(S)、MnTe(S)、Mn₃Sn/Mn₃Ge(M)、Mn₃Ir(Pt,Rh)(S)、Mn₂Mo₃O₈(M)、Fe₂Mo₃O₈(S/A)、CoMnO₃(M)、TbMnO₃/LiCu₂O₂(A)、CeNiAsO（P-wave ⊂ A 型）等 | 研究方法（材料实例分析） |
+
+**适用边界**：非共线 M/S 型的严格证明未完成（'似乎依赖磁单胞'，开放严格化空间）；MPG 判据不完备——强/弱必须借助自旋旋转操作计数而非 MPG 本身（只用点群的筛选流程可能误判）；A 型 k-反对称劈裂与 Rashba 的关系未澄清（'sometimes Rashba-type but not always'）；电学可切换性仅被点名为 potential 待实验验证；静态对称性分类（动力学/光致响应未讨论）；作者元数据冲突（frontmatter 'Satoru Hayami et al.' vs 全文实为 Cheong & Huang，Rutgers）。
+**代表作**：Cheong & Huang, Altermagnetism Classification（arXiv:2409.20456，Rutgers University）
+*方法卡回补 2026-10-03*

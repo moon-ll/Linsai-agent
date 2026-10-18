@@ -66,3 +66,20 @@ review_status: "pending"
 - [[磁振子-声子耦合]]
 - [[超快磁化动力学]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TR-MOKE 观测交变磁候选 MnTe/InP(111) 外延薄膜——~55 GHz 声子耦合磁振子在 T_N 以上 335 K 仍存活（Gray 等，Dodge/Wu/Brahlek 组）
+
+**原理**：把 TR-MOKE pump-probe 搬到交变磁候选 MnTe：在 MnTe/InP(111) 外延薄膜上观测到相干磁动力学模式——①~55 GHz 低频相干振荡归属为声子耦合磁振子（phonon-coupled magnon）；②两个更高频光学声子模式 ~3.6 THz 与 ~4.2 THz；关键反常：~55 GHz 磁振子信号在 T_N 以上的 335 K 仍然可观测（远高于长程磁有序消失温度）——要么是反铁磁涨落尾巴、要么是交变磁序在高于长程有序温度时保留的短程/动力学关联（后者对理解交变磁相稳定机制非常重要）；方法亮点：(111) 取向薄膜区分极向/面内磁化分量，磁光超快 + 薄膜外延组合。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 相干模式 | ~55 GHz 声子耦合磁振子（T_N 以上 335 K 仍可观测）；~3.6 THz 与 ~4.2 THz 两个光学声子模式 | 核心要点 |
+| 实验体系 | MnTe/InP(111) 外延薄膜 + TR-MOKE（pump-probe 磁化动力学表征） | 核心要点 |
+
+**适用边界**：摘要级页面（digest_level=abstract），55 GHz 磁振子 T_N 以上存活的微观起源（反铁磁涨落/交变磁短程关联/磁光信号温度漂移伪影）需变温变磁场细致 mapping；pump 强度提高或换强场 THz pump 时磁振子频率/衰减/耦合相位的场强演化与非线性区未扫；3.6/4.2 THz 光学声子的对称性归属（与 (111) 外延特定声子支的对应）未给；TR-MOKE 在补偿型磁体上的信号幅度与极向/面内解读争议未解；与 RuO₂/CrSb 等其他交变磁候选的 TR-MOKE/自旋共振对比（55 GHz 量级与耦合强度共性）未做。
+**代表作**：Gray 等, Time-resolved magneto-optical Kerr effect in the altermagnet candidate MnTe（TR-MOKE，MnTe/InP(111)，arXiv:2504.05020，2024）
+*方法卡回补 2026-10-04*

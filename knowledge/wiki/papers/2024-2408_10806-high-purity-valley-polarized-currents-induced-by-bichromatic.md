@@ -2,9 +2,9 @@
 title: "2024-2408_10806-high-purity-valley-polarized-currents-induced-by-bichromatic"
 type: "papers"
 created: "2026-09-27T00:52:15Z"
-updated: "2026-09-28T04:58:27Z"
+updated: "2026-10-03T10:55:28Z"
 tags: []
-related: ["莫尔超晶格"]
+related: ["key-transient-quantum-phase-optical-20260726", "莫尔超晶格"]
 source_raw: "2024-2408.10806-high-purity-valley-polarized-currents-induced-by-bichromatic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,5 +110,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

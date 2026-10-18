@@ -2,9 +2,9 @@
 title: "2016-1607_00747-high-harmonic-generation-in-alpha-quartz-by-the-electron-hol"
 type: "papers"
 created: "2026-08-29T15:49:39Z"
-updated: "2026-09-28T04:58:04Z"
+updated: "2026-10-03T18:53:57Z"
 tags: []
-related: ["三步模型", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "带内/带间电流分解", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1607.00747-high-harmonic-generation-in-alpha-quartz-by-the-electron-hol.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -112,6 +112,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[三步模型]]
+- [[带内/带间电流分解]]
 - [[莫尔超晶格]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

@@ -2,9 +2,9 @@
 title: "HHG中拓扑相是否存在通用光谱签名？——TDDFT系统研究的否定回答"
 type: "papers"
 created: "2026-09-29T10:51:27Z"
-updated: "2026-09-29T10:58:15Z"
+updated: "2026-10-03T10:55:26Z"
 tags: ["高次谐波产生", "拓扑相变", "TDDFT", "强场超快", "光谱诊断"]
-related: ["含时密度泛函", "强关联体系", "强场超快", "拓扑物态", "拓扑绝缘体", "瞬态拓扑相干光谱", "高次谐波产生", "高次谐波产生 HHG"]
+related: ["key-transient-quantum-phase-optical-20260726", "含时密度泛函", "强关联体系", "强场超快", "拓扑物态", "拓扑绝缘体", "瞬态拓扑相干光谱", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2023-PhysRevX.13.031011-are-there-universal-signatures-of-topological-phases-in-high.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -54,6 +54,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[含时密度泛函]]
 - [[强关联体系]]
 - [[强场超快]]
@@ -63,3 +64,19 @@ review_status: "pending"
 - [[高次谐波产生]]
 - [[高次谐波产生 HHG]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TDDFT 系统研究的否定回答——HHG 中拓扑相不存在通用光谱签名（'Probably not'，Neufeld, Hübener, Rubio 组，PRX 2023）
+
+**原理**：直接回应'能否用 HHG 作全光拓扑探针'：系统性 TDDFT 计算（自洽处理电子结构与强场响应耦合）得到的结论相当悲观——拓扑相在 HHG 光谱中的贡献通常较弱、不存在直接通用的拓扑签名（universal signatures）——没有'放之四海而皆准'的 HHG 光谱特征可判断体系是否处于拓扑相；与早前若干实验声称'在 HHG 中观测到拓扑相变特征'的乐观叙事形成鲜明对照；'Probably not'为带保留意见的否定——通用签名不存在，但特定材料体系或特定观测通道（圆二色 HHG/轨道分辨谐波等）下的非通用信号留有口子；方法论警示：HHG 谱中任何'拓扑特征'需先排除电子结构/Berry 曲率分布/跃迁偶极矩等常规因素的虚假信号。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心结论 | 拓扑相 HHG 贡献通常较弱；无通用光谱签名（TDDFT 系统研究；PRX 13, 031011, 2023） | 核心要点 |
+
+**适用边界**：平衡态框架——瞬态（非平衡）拓扑相变与平衡态在 HHG 中的表现差异留待后续；材料家族内部是否有亚通用签名、轨道分辨/偏振分辨谐波能否提供非通用额外通道未充分讨论；多体效应（关联导致的拓扑相变）超出 TDDFT 描述能力、强关联体系结论是否成立存疑；与 Baykusheva/Plaja/Lemell 等声称'看到 HHG 拓扑信号'实验的冲突调和为值得追踪的文献清单；TDDFT + HHG 全电子计算建议找 ab initio 合作者做对照而非只做现象学解释。
+**代表作**：Neufeld, Hübener, Rubio 组, Are there universal signatures of topological phases in high-harmonic generation? Probably not.（TDDFT，PRX 13, 031011, 2023）
+*方法卡回补 2026-10-04*

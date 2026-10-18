@@ -2,9 +2,9 @@
 title: "Altermagnetic CrSb 薄膜自旋劈裂的微观起源"
 type: "papers"
 created: "2026-09-29T18:54:04Z"
-updated: "2026-09-29T18:57:29Z"
+updated: "2026-10-03T10:55:40Z"
 tags: ["altermagnet", "CrSb", "spin-splitting", "DFT", "thin-film", "surface-orientation", "强场超快"]
-related: ["CrSb", "altermagnetism", "arpes", "first-principles", "spin-splitting", "surface anisotropy", "强场超快"]
+related: ["CrSb", "altermagnetism", "arpes", "first-principles", "general-new-idea-20260822", "spin-splitting", "surface anisotropy", "强场超快"]
 source_raw: "2026-2608.08741-microscopic-origin-of-spin-splitting-in-altermagnetic-crsb-t.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -54,17 +54,6 @@ review_status: "pending"
 - 原始材料：2026-2608.08741-microscopic-origin-of-spin-splitting-in-altermagnetic-crsb-t.md
 - 蒸馏时间：2026-09-29T18:54:04Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[CrSb]]
-- [[altermagnetism]]
-- [[arpes]]
-- [[first-principles]]
-- [[spin-splitting]]
-- [[surface anisotropy]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +70,16 @@ review_status: "pending"
 **适用边界**：原始摘要为空（结论严格限于简短描述；劈裂能级数值/k 空间分布/轨道贡献/厚度依赖均未给出，不得编造）；DFT 泛函/软件栈未声明（Cr 3d 体系 U 值影响大）；近简并面是真对称恢复还是劈裂远小待分辨；Cr t₂g/e_g 与 Sb p 轨道杂化贡献分配未明。
 **代表作**：CrSb 薄膜自旋劈裂表面取向依赖（本文，arXiv 2608.08741）；最佳注入晶面 (2̄1̄10) 对薄膜/衬底选择有直接指导意义。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[altermagnetism]]
+- [[arpes]]
+- [[first-principles]]
+- [[general-new-idea-20260822]]
+- [[spin-splitting]]
+- [[surface anisotropy]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

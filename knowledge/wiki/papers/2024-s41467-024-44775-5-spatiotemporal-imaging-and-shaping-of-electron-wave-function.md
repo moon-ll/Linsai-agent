@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function"
 type: "papers"
 created: "2026-09-27T02:36:29Z"
-updated: "2026-09-27T04:58:13Z"
+updated: "2026-10-17T10:53:50Z"
 tags: []
-related: ["强场超快", "量子几何反演"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-024-44775"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -76,9 +72,27 @@ digest_level: "abstract"
   - 原始材料：2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function.md
   - 蒸馏时间：2026-09-27T02:35:54Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双色场阿秒时钟（attoclock）干涉术——电子波函数时空成像与整形、势垒下电离动力学探测（Yu 等，Nature Communications 2024）
+
+**原理**：在 attoclock 构型中加入干涉测量、时间零点由双色场相对相位锁定：不止于末态动量角分布（传统 attoclock 只给角度分辨隧穿延时），而是重建电子波函数在空间和时间两个维度上的演化；直接触及隧穿过程中经典禁戒区域（under-the-barrier）内的电子波函数行为——强场电离理论中长期缺直接实验证据的环节；并不止于'看'：用设计的光场塑造电子波函数（强场相干控制延伸）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方案要素 | 双色场 attoclock + 干涉测量；时间零点由双色场相对相位锁定 | 核心要点 |
+
+**适用边界**：摘要级页面（标题 + 一句话摘要，本页自注'只记录可以确证的信息'），实验体系（原子/分子）、双色频率比与偏振构型、时空成像的具体可观测量与重建算法（是否层析）、势垒下动力学是直接观测还是条纹间接推断、整形保真度均未给出、不虚构；相对 Zimmermann/Torlina/Han 等既有 attoclock 延时测量的精度增益未知；推广到固体靶为方向性推测；has_pdf: false 待补全文。
+**代表作**：Yu 等, 时空成像与整形电子波函数：新型阿秒时钟干涉术（Nature Communications, s41467-024-44775-5, 2024）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

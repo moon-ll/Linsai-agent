@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_03346-learning-pdes-for-portfolio-optimization-with-quantum-physic"
 type: "papers"
 created: "2026-09-26T15:16:56Z"
-updated: "2026-09-27T04:58:41Z"
+updated: "2026-10-17T10:54:06Z"
 tags: []
-related: ["2604.03346", "强场超快", "物理信息神经网络（PINN）", "量子几何反演", "量子物理信息神经网络（QPINN）"]
+related: ["2604.03346", "general-quantum-geometry-inversion-20260726", "强场超快", "物理信息神经网络（PINN）", "量子几何反演", "量子物理信息神经网络（QPINN）"]
 source_raw: "2026-2604.03346-learning-pdes-for-portfolio-optimization-with-quantum-physic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Learning PDEs for Portfolio Optimization with Quantum Physics-Informed Neural Networks（QPINN 用于 HJB 偏微分方程求解）
@@ -81,10 +77,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：QPINN（张量分解多项式 TD 假设空间 + 参数移位规则）+ 资源复杂度三定理（宽/深/参数）+ Merton HJB PDE 验证
+
+**原理**：QPINN 量子模型 Q(θ) = ⟨U(x,θ), O⟩，假设函数 f_Q(θ)(x) = ⟨0|U†OU|0⟩，参数移位规则求导；核心数学结构——张量分解多项式（TD 多项式）：多元多项式系数经张量秩分解 c_n = Σλ_r∏c_{r,n_j}（CP 分解，固定秩 R）；三资源定理——命题 1（单变量多项式 QSP：宽 ≤ 3、参数 ≤ 2L+1、深 4L+2）；定理 2（一般多元多项式：宽 O(D log L)、深 O(D²L^{D+1}log L)、参数 O(DL^{D+1})——指数增长）；定理 3（本文核心 TD 模型：宽 2D+⌈log R⌉+1、深 O(RD L log R)、参数 O(RDL)——当 R 不大时深度与参数均为多项式）；假设空间包含所有固定次数有界张量秩的 TD 多项式（所有系数组合可表示）→ 目标函数正则时最小逼近距离显式可估（解存在性保证）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Merton HJB 设定 | 幂效用 U(x) = x^γ/γ（γ ∈ (0,1)）；解析解 v = exp(−k(T−t))·x^γ/γ，k = ½(γ/(γ−1))((μ−r)/σ)² − rγ；最优投资比例 α̂ = (μ−r)/(1−γ)σ²；另设三维参数化版本（t,x,σ） | 研究方法（问题设定） |
+| 构造验证实验 | TD 多项式 D=2、R=4、L=3、Λ=1（四项系数 0.35/0.25/0.25/0.15）；[−1,1]² 均匀采样 2000 点、Adam 学习率 10⁻¹、训练 2500 epoch → 相对 L2 误差 1.06×10⁻⁵、最大绝对误差 9.01×10⁻⁶ | 研究方法（构造验证实验） |
+| 资源对比 | TD 模型：比特上界 7、主导深度量 48、主导参数量 24；套用 Yu et al. 定理 1（展开式总次数 ∥n∥₁=5）：比特 10、深度 6400、参数 1120 | 研究方法（构造验证实验） |
+| 平台对应 | 双受控旋转门原生门集 → 中性原子平台；单比特门 + CNOT 分解 → 超导平台（深 60L−5） | 研究方法（三个资源复杂度结果） |
+
+**适用边界**：TD 结构仅为归纳偏置（PDE 解不具备低张量秩可分离结构时需纠缠层补救，增益缺定量刻画）；量子模型输出为观测期望幅值有界 |f|≤1（需缩放因子 Λ，其紧性直接影响精度与资源消耗）；资源复杂度依赖原生门集定义（跨平台实际成本差异未验证）；实验均为数值模拟（真实 NISQ 硬件噪声鲁棒性未知）；HJB 实验具体超参/收敛曲线在所获全文中被截断（引用具体实验数值应回查原文）；哪类 PDE 适合哪种多项式假设函数表示仍是开放问题。
+**代表作**：Learning PDEs for Portfolio Optimization with Quantum Physics-Informed Neural Networks（arXiv:2604.03346）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2604.03346]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[物理信息神经网络（PINN）]]
 - [[量子几何反演]]

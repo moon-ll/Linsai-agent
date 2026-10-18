@@ -2,9 +2,9 @@
 title: "2026-2607_28491-drumhead-surface-states-of-rhombohedral-graphite-with-near-i"
 type: "papers"
 created: "2026-09-27T02:13:34Z"
-updated: "2026-09-28T05:00:08Z"
+updated: "2026-10-03T10:55:40Z"
 tags: []
-related: ["arpes", "拓扑绝缘体", "量子度规"]
+related: ["arpes", "key-transient-quantum-phase-optical-20260726", "拓扑绝缘体", "量子度规"]
 source_raw: "2026-2607.28491-drumhead-surface-states-of-rhombohedral-graphite-with-near-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,13 +90,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[拓扑绝缘体]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -116,3 +109,12 @@ digest_level: "fulltext"
 **适用边界**：全部为单粒子级结果（不含多体关联/电子相互作用/位移电场——pristine 极限参照，不能外推关联主导区）；DSS 严格平带是模型相关（TB 仅保留最近邻+次近邻时严格、Wannier 自动含长程跃迁必有曲率）；中心 |Ω|/TrG ≈ 0.96 的偏离对 FCI 稳定性/vortexability 判据的定量影响未评估；位移电场与莫尔调控未考虑；38 vs 32 meV 残差可能来自关联/衬底/层数不均匀（需含关联计算复核）。
 **代表作**：arXiv:2607.28491（Jiang, Heikkilä & Törmä TB 预言 PRB 113, L041111 的第一性原理对照）。强场接口：|Ω|/TrG 的 2D 分布 + Kubo 公式是强场 HHG/非线性光响应计算的直接输入——IQG 区（内环）与偏离区（中心）的光学响应应有可分辨差异（量子几何可光学读出的理想验证平台）；DSS 曲率 32–38 meV ≈ 8–9 THz 落在中红外-THz 强场窗口。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[拓扑绝缘体]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

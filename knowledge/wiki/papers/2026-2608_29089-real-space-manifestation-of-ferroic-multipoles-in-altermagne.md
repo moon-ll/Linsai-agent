@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne"
 type: "papers"
 created: "2026-09-26T11:47:59Z"
-updated: "2026-09-27T04:58:49Z"
+updated: "2026-10-03T10:55:41Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["general-new-idea-20260822", "交变磁体", "强场超快"]
 source_raw: "2026-2608.29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Real-space manifestation of ferroic multipoles in altermagnetic MnF2
@@ -76,6 +72,25 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：高性能极化中子衍射（ILL D3）+ 最大熵重构 + 磁空间群多极精修——MnF₂ 交变磁 ferroic 多极序（O⁵₂ triacontadipole）的实空间直接证据
+
+**原理**：用极化中子衍射（PND）重构原型交变磁体 MnF₂ 三维磁化密度：翻转比 R = I⁺/I⁻ 与不对称度分离核-磁干涉项；对称性选择反射——偶数反射（h+k+l=2n）对 F 配体共价磁化与 Mn 位非球形度敏感、奇数反射只含球形 Mn²⁺ 反铁磁贡献；MEM 重构用刻意不利的非均匀球形先验（任何浮现的非球形性都来自数据）；多极展开（Slater 径向 × 实球谐）按 D₂ₕ 点对称性枚举允许多极 O³₂ ∝ xy m_z 与 O⁵₂ ∝ xy z² m_z，逐模型精修判定：Model 4（含 Mn P₄,₋₂ 即 rank-5 多极）最优——确立 O⁵₂ magnetic triacontadipole 的 ferroic 序；6 T 外场内多极分解不变——ferroic 多极序由内部 Mn 分子场主导而非外场，是'隐藏但刚性'的序参量；偶数反射磁傅里叶分量在 90° 旋转下反号——交变磁倒易空间签名。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| F 配体磁矩 | m_F = 0.028(1) µB（1 T 数据；6 T 数据 −0.028(2) µB 符号如预期反转）；与最近邻 Mn 反平行；四重螺旋轴下反号——交变磁对称性直接体现；m_Mn = −5.18(2) µB | 主要发现 |
+| 模型精修 | 2 K/1 T 偶数反射 χ²/N_peak 递进：Model 1 纯球形 101.97 → Model 2 加 F P₀₀ 9.03 → Model 3 加 Mn P₂,₋₂（O³₂）3.42 → Model 4 加 Mn P₄,₋₂（O⁵₂）1.64；Mn P₄,₋₂ = 0.0648(23) µB；奇数反射各模型 χ²/N_peak ≈ 5.8 不变 | 主要发现（多极精修） |
+| 畴与结构 | 1 T 场冷 98% N⁻ 单畴；6 T 场冷跨自旋翻转后 86% N⁺ 畴；结构精修（D9，λ=0.82 Å）：四方 P4₂/mnm，a=b=4.87 Å、c=3.30 Å | 研究方法 |
+
+**适用边界**：P₂,₋₂ 与 P₄,₋₂ 未完全区分（需 l>1 反射，D3 衍射仪无法测到）；m_x/m_y 非共线多极本实验不敏感（需极化非弹性中子散射）；F 密度 p_z 样特征为定性解读（P₂₀ 仅 0.0033(5) µB）；奇数反射 χ²/N_peak ≈ 5.8 偏高——消光/多重散射系统误差未完全建模；偶数反射统计量小（57 个）；单畴化率 98%/86% 残余畴贡献是系统误差来源；静态序参量成像，多极序涨落/磁振子-多极耦合/TN 附近温度依赖未触及。
+**代表作**：Real-space manifestation of ferroic multipoles in altermagnetic MnF₂（ILL D3 极化中子衍射 + MEM + CRYSPY 多极精修，arXiv:2608.29089，蒸馏自全文 deep-read）
+*方法卡回补 2026-10-03*

@@ -2,9 +2,9 @@
 title: "2026-2609_17500-visualizing-berry-curvature-in-a-floquet-chern-insulator"
 type: "papers"
 created: "2026-09-27T00:04:41Z"
-updated: "2026-09-28T05:00:21Z"
+updated: "2026-10-10T10:54:45Z"
 tags: []
-related: ["Berry曲率", "MnPS3", "Visualizing Berry curvature in a Floquet-Chern insulator", "arpes", "circular-dichroism", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "光致反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
+related: ["2609.17500", "Berry曲率", "MnPS3", "Visualizing Berry curvature in a Floquet-Chern insulator", "arpes", "circular-dichroism", "general-berry-mnps3-rashba-20260816", "general-mos2-20260905", "pump-probe", "交变磁体", "光致反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2609.17500-visualizing-berry-curvature-in-a-floquet-chern-insulator.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -179,23 +179,6 @@ Berry 曲率作为 Bloch 波函数的动量空间几何量，其积分给出 Che
 4. **从 Dirac 拓展到更复杂拓扑态**：该方法推广到 Dirac → Weyl → nodal line → Chern 绝缘体过程中几何响应的时空调制，将为光控拓扑电子学提供普适工具；
 5. **理论挑战**：发展能同步包含 Volkov 终态、有限温度、含时散射的完整 Floquet-Bloch 模拟，对定量解释 t = ±0.2 ps 不对称性是必需的。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Visualizing Berry curvature in a Floquet-Chern insulator]]
-- [[arpes]]
-- [[circular-dichroism]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[光致反常霍尔效应]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -216,3 +199,23 @@ Berry 曲率作为 Bloch 波函数的动量空间几何量，其积分给出 Che
 **适用边界**：OAM-Berry 对应在孤立两能带/局域 avoided crossing 近似下成立；Deven 要求前置因子（n、λ_z、ΔE）缓变；斜入射泵浦的 k_x 奇分量靠对称化压制而非严格消除；测的是局域 Berry 曲率代理量、非动量积分 Chern 数。
 **代表作**：Bi₂Se₃ 表面 Floquet-Chern 绝缘体（本文）；方法上游 Schüler et al. PRX 10, 041013 (2020)、实验先例 Mahmood et al. Nat. Phys. 12, 306 (2016)。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2609.17500]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Visualizing Berry curvature in a Floquet-Chern insulator]]
+- [[arpes]]
+- [[circular-dichroism]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[general-mos2-20260905]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[光致反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

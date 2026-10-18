@@ -89,3 +89,22 @@ digest_level: "fulltext"
 - [[莫尔超晶格]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：伪微分增强 PINN（傅里叶空间谱权重残差增强 + quantile 损失 + NTK 特征值衰减调控）
+
+**原理**：把梯度增强搬到傅里叶空间——对 PDE 残差施加伪微分算子（微分即乘波数多项式 P(ξ)），增强损失 L = E[‖P(ξ)F(ů) + ΣP(ξ)(2πiξ)^βF(u)‖²]，大 |ξ| 处放大给高频更大惩罚；P(ξ) 用 ‖P(ξ)‖_∞ 归一化（紧域边界发散）；quantile 损失应对 FFT 频率畸变（τ 取大 0.9–0.95 甚至 0.99 否则截掉最严重谱偏差场景）；两条计算路径——FFT 网格路线与 Monte Carlo 路线（后者保持网格不变性但需大配点批量）；NTK 理论——增强损失使特征值衰减变为 λ̃(ξ) ~ |ξ|^s F(ξ)（s > 0，对照光滑激活的 λ(ξ) ~ |ξ|^{−q}Q^{−|ξ|}），支持早期高频学习；低配点场景增强损失可引发 loss 平台骤降（非渐进），增强项对梯度贡献极小——破平台来自谱权重机制而非物理型梯度贡献。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Allen-Cahn 误差 | 总误差功率 1.812e+1 vs 1.903e+1（vanilla）；平均 1.201e0 vs 1.384e0；frequency 90 为 7.092e−3 vs 3.546e−3 | 主要发现（误差分析 Table 1） |
+| Burgers/KdV/NS 误差 | Burgers 总 1.557e+1 vs 1.596e+1；KdV frequency 50 为 2.837e−2 vs 1.064e−2；NS 总 1.962e+1 vs 2.006e+1 | 主要发现（误差分析 Table 1） |
+| Allen-Cahn 训练配置 | 符号 P(ξ) = 2πiξ（不含常数项）；Fourier feature embedding σ = 1.0；Adam 约 150,000 次迭代；物理/边界损失 batch size 35 | 主要发现（Allen-Cahn） |
+| NS 训练配置 | vanilla MLP + Fourier feature embedding + SOAP 优化器；训练 500 epochs；增强系数 0.5×λ_physics | 主要发现（Navier-Stokes） |
+
+**适用边界**：网格束缚是 FFT 路线主要陷阱（Monte Carlo 路线保网格不变但需大 batch，与梯度增强'低数据 regime 最佳'立场矛盾）；边界发散与模截断两难（截断过狠削弱抗谱偏差效果，阈值选取缺理论指导）；奇异性敏感（三角域 Burgers 激波 rift 处失败概率可能高于纯物理损失——逐案例排查）；谱预条件框架 mostly theoretical 无系统实验；NTK 理论依赖周期域/tanh 激活/常系数假设（Gan et al. 2025 特征值衰减大体不受微分算子影响的结论与本工作张力待调和）；quantile τ 经验范围无理论推导。
+**代表作**：Pseudo-differential-enhanced physics-informed neural networks（arXiv:2602.14663）
+*方法卡回补 2026-10-03*

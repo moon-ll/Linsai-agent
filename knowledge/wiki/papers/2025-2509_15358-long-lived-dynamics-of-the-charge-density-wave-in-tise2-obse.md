@@ -2,9 +2,9 @@
 title: "2025-2509_15358-long-lived-dynamics-of-the-charge-density-wave-in-tise2-obse"
 type: "papers"
 created: "2026-09-26T22:27:16Z"
-updated: "2026-09-28T04:59:04Z"
+updated: "2026-10-10T10:54:34Z"
 tags: []
-related: ["强场超快", "电荷密度波"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快", "电荷密度波"]
 source_raw: "2025-2509.15358-long-lived-dynamics-of-the-charge-density-wave-in-tise2-obse.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,6 +140,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场超快]]
 - [[电荷密度波]]
 <!-- /linsai-wikilinks -->

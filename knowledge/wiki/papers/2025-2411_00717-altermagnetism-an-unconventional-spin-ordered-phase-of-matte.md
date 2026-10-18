@@ -137,3 +137,22 @@ merged_from: ["wiki/papers/2411.00717.md"]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自旋群对称性分类 + Lieb 格子模型 + 两参数相图对比（altermagnetism Perspective 综述）
+
+**原理**：以自旋群对称性为分类语言系统界定第三类磁有序相：对晶体学 122/1421 自旋点群/空间群分类，37/422 属交变磁群、32/230 属铁磁群、53/769 属传统反铁磁群；交变磁群由 Z₂^(C₂T) ⋊ SO(2) × ([E∥H]+[C₂∥G−H]) 唯一描述（保留 C₂T 与沿共线轴连续自旋旋转、自发破缺实空间 G−H 子群）；Lieb 格子最小模型展示局域 C₄ 破缺晶体势（~eV）与多体交换 Ex 协同在动量空间复刻各向异性 d 波分布；d/g/i 波按 Γ 点自旋简并节点面数 2/4/6 分类，C₂T+SO(2) 联合等价宇称使能带偶宇称；与超流 ³He A 相、Pomeranchuk 不稳定性做两参数相图对比论证'晶格稳定的固体版 Pomeranchuk'。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 群分类计数 | 37/422 交变磁群；32/230 铁磁群；53/769 传统反铁磁群 | 研究方法 |
+| 波型节点面 | d 波 2 个节点面；g 波 4 个；i 波 6 个 | 主要发现 2 |
+| 稳定能标 | 晶体场 Ec ~ eV + 交换 Ex ~ eV（对比相对论 SOC ~ meV）——支撑室温以上有序 | 主要发现 3 |
+| 实验确认 | MnTe/CrSb g 波（2024 自旋分辨 ARPES、XMCD-PEEM）；RbV₂Te₂O、KV₂Se₂O d 波 | 研究背景 |
+
+**适用边界**：Perspective 综述（无原创计算）；非共线交变磁性微观机制与谱学特征未系统化；平衡态对称性分类（强场激发下 d/g/i 波是否保持/光致相变未触及）；SHG-MCD、四波混频、HHG 等二/三阶非线性磁光响应微观理论未系统化；i 波材料实现与 Mott 绝缘体 d 波信号待验证。
+**代表作**：Šmejkal, Jungwirth, Fernandes, Fradkin, MacDonald, Sinova et al., Altermagnetism: an unconventional spin-ordered phase of matter（arXiv:2411.00717）
+*方法卡回补 2026-10-03*

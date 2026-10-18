@@ -2,9 +2,9 @@
 title: "2025-2503_05073-high-harmonic-generation-from-a-noble-metal"
 type: "papers"
 created: "2026-08-29T09:01:23Z"
-updated: "2026-09-28T04:58:42Z"
+updated: "2026-10-03T18:54:00Z"
 tags: []
-related: ["2503.05073", "Corkum", "Wannier函数", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2503.05073", "Corkum", "Wannier函数", "general-bsv-driven-hhg-quantum-20260726", "带内/带间电流分解", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.05073-high-harmonic-generation-from-a-noble-metal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -187,6 +187,7 @@ HHG 的历史脉络构成本文的学术坐标：1977 年谐波最先在**金属
 - [[Corkum]]
 - [[Wannier函数]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
+- [[带内/带间电流分解]]
 - [[强场超快]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

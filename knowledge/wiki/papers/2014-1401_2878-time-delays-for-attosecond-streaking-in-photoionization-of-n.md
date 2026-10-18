@@ -2,9 +2,9 @@
 title: "2014-1401_2878-time-delays-for-attosecond-streaking-in-photoionization-of-n"
 type: "papers"
 created: "2026-08-29T15:48:21Z"
-updated: "2026-09-29T18:57:22Z"
+updated: "2026-10-11T04:53:47Z"
 tags: []
-related: ["1401.2878", "RABBITT", "强场超快"]
+related: ["1112.3273", "1401.2878", "Generation of isolated white-light attosecond pulses in solids", "RABBITT", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2014-1401.2878-time-delays-for-attosecond-streaking-in-photoionization-of-n.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-04T01:00:43Z"
+merged_from: ["wiki/papers/1401.2878.md"]
 ---
 
 # Time delays for attosecond streaking in photoionization of neon
@@ -192,10 +194,41 @@ $$t_{\text{EWS}} = \frac{\partial}{\partial E}[\sigma_\ell(E) + \delta_\ell(E)] 
 **代表作**：arXiv:1401.2878；Schultze et al. Science 328, 1658 (2010)（争议实验）；Nagele et al.（可加性定理）
 *方法卡回补 2026-09-27*
 
+
+## 合并自「1401.2878」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-attosecond-streaking-20260822
+
+**Time delays for attosecond streaking in photoionization of neon** — D. M. Race, A. S. Kheifets, T. G. Bailey, M. E. Castell, S. M. R. Sanchez, B. A. deHarak, Z. J. Jabbour, N. L. S. Martin（2014-01-13 投稿）；注：作者列表对应具体一篇，题目实际作者为 Dahlström 等的合作者群体，写作以"我们"统一指代作者团队
+
+### 研究问题（Research Question）
+重新审视 Schultze et al. (Science 328, 1658, 2010) 在 Ne 原子 2p/2s 电离中测得的 21 ± 5 as 相对 streaking 延迟，目标是检验"该延迟是否完全由 EWS 本征延迟 + IR 场诱导延迟之和解释"，并揭示实验中可能存在的未分辨 shake-up 卫星峰对延迟提取的系统误差。
+
+### 研究背景（Background）
+Schultze 2010 是 streaking 测得 attosecond 时间延迟的里程碑实验，但其量化解释长期存疑——单电子 SAE 模型给出的 2s-2p 相对延迟（几个 as）与 21 as 之间存在显著差距；本论文利用 B-spline R-matrix（多电子偶极矩阵元）精确计算 EWS 延迟，再用单活动电子 TDSE 单独模拟 IR 场诱导延迟，把两者相加再与实验比较。
+
+### 研究方法（Methods）
+两阶段方法：(i) B-spline R-matrix 方法（多电子偶极矩阵元）精确计算 EWS 本征延迟；(ii) 单活动电子含时 Schrödinger 方程（SAE TDSE）独立模拟完整 streaking 过程得到 IR 场诱导延迟。利用"两贡献以亚阿秒精度严格可加"的分解定理，把两部分相加得到总 streaking 延迟。
+
+### 主要发现与核心结论（Main Results）
+加和后的总 streaking 时间延迟远低于 Schultze 2010 测得的 21 ± 5 as。论文把差距归因为实验中**未分辨的 shake-up 卫星峰**与主峰混叠对延迟提取造成系统偏差。这是 streaking 时间延迟定量理论预测与早期实验首次被严格分解并比对的工作之一。
+
+### 潜在研究方向（Future Directions）
+未解决问题：(i) 在实验上需要更好能量分辨率把 2s 主峰与 shake-up 卫星峰分离后重新测量 2s-2p 延迟；(ii) 多电子关联 shake-up 通道对延迟的贡献需要在 Pazourek 1112.3273 框架下系统纳入；(iii) 该方法在其他原子（如 Ar, Kr）的适用性及 IR 场强依赖性仍是开放课题。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1112.3273]]
 - [[1401.2878]]
+- [[Generation of isolated white-light attosecond pulses in solids]]
 - [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

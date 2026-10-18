@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a"
 type: "papers"
 created: "2026-09-26T15:18:56Z"
-updated: "2026-09-27T04:58:49Z"
+updated: "2026-10-17T10:54:10Z"
 tags: []
-related: ["强场超快", "量子几何反演"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2026-2608.19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Measurement and Optimal Targeting of a Hidden Scatterer in a Complex Environment Utilizing Fisher Information
@@ -85,12 +81,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -109,3 +99,11 @@ digest_level: "fulltext"
 **适用边界**：需要 ∂S/∂x（对参数有调控能力或知道其切换时机）；无法判别扰动来源（所有散射变化归因于单一参数——多参数推广需机器学习）；λ1 阈值缺定量判据（经验规则未必普适）；聚焦证据是间接的（缺腔内场分布直接成像）；多源注入模式稳定性受注入波前参数漂移限制。
 **代表作**：arXiv:2608.19442（微波混沌腔实验）。强场接口：离散反馈回路思想可移植——把强场腔/泵浦光路易漂参数当作 x、用 FIO 主本征矢构造最优探测波持续读出并锁定（稳定能力 ~10⁻⁴ 量级接近锁相环水平、纯光学非侵入）；'把强场能量最优沉积到莫尔异质结/磁性样品特定层'本质是复杂多层介质聚焦问题——FIO 非侵入非迭代不要求时间反演对称，覆盖含磁性元件场景；与量子几何反演课题的方法论（用外部可观测量反推内部参数）同构。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

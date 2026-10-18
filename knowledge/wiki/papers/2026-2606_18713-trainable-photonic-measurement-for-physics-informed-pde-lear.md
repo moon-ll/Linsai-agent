@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_18713-trainable-photonic-measurement-for-physics-informed-pde-lear"
 type: "papers"
 created: "2026-09-26T13:44:18Z"
-updated: "2026-09-27T04:58:45Z"
+updated: "2026-10-03T10:55:39Z"
 tags: []
-related: ["交变磁体"]
+related: ["2606.18713", "交变磁体"]
 source_raw: "2026-2606.18713-trainable-photonic-measurement-for-physics-informed-pde-lear.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Trainable Photonic Measurement for Physics-Informed PDE Learning（Photonic Quantum Neural Fields for PINN）
@@ -99,8 +95,31 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：PI-HPQNN：相位编码 + 多光子干涉 + Fock 空间测量作为 PDE 残差最小化的可训练试解表示
+
+**原理**：坐标经经典网络提升并转换为缠绕光学相位（e^{iz} 因子）→ 驱动定光子数多模 Fock 空间电路（相位编码+多模干涉重复）→ Fock 数概率测量 → 经典读出解码为 PDE 场；整个复合映射可微，光子电路本身就是残差所作用的试解表示（非辅助特征提取器）；所有模型共享 physics-informed 目标 L_total = ω_r L_r + ω_c L_c + ω_d L_d + ω_p L_p（残差/约束/数据/参数辨识）；核心发现'相位复杂度相变'——优势选择性出现：低复杂度区经典坐标网络占优，越过问题相关阈值（主导波数进入导数放大区）后光子表示反超，且仅用约 1/4 可训练参数；frozen-random/shuffled 消融证明增益来自学出的干涉图样而非随机特征；Fock 概率读出在复合噪声下比量子比特式读出更稳。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 相变阈值 | Poisson/Helmholtz λ≥5、波动方程 b≥3、Sine–Gordon k≥8、NLS n≥4（低复杂度区经典领先 1.4–4.3 倍） | 主要发现 1（相位复杂度相变） |
+| 高复杂区优势 | 对最强经典基线领先 1.5×（波动）至 12×（Helmholtz 与 NLS 振幅恢复）；可训练参数约为经典基线 1/4 | 主要发现 1/4 |
+| 代表精度（relative L²） | Poisson λ=5：PI-HPQNN (6.11±1.73)×10⁻³ vs PINN 1.66；Helmholtz λ=4：(2.72±1.34)×10⁻²；NLS n=6 |ψ|：(3.12±2.04)×10⁻² | 主要发现 1 |
+| 反问题 | 反 Burgers 粘度误差无噪 (6.04±4.11)×10⁻³（PINN (2.60±1.96)×10⁻²）；反 Euler k̂ = 0.9996±0.0010、ρ 误差 (1.35±0.47)×10⁻³ | 主要发现 3 |
+| 机制证据 | Fock 图谱：主导光子波数 |k| ≈ 4.48（训练全程无谱标签，对齐 PDE 自然模方向）、最大耦合 7.10；消融 frozen-random 使耦合场误差 1.95%→3.90%、frozen-shuffled →3.47% | 主要发现 5/6 |
+| 噪声鲁棒 | 严重复合扰动（η=0.90, V=0.90, N=10³）：PI-HPQNN 0.2741 vs HQNN 0.3794（干净设定 HQNN 更优 0.0169 vs 0.0281，联合扰动下排序反转） | 主要发现 7 |
+
+**适用边界**：全部实验为可微经典仿真（非原生光子硬件执行；参数效率不能兑换为硬件吞吐；硬件端到端训练需 parameter-shift/校准采样/密度矩阵仿真，均未做）；正问题用解析参考解（独立数值参考/刚性多尺度/实验观测未测）；表示具内在准 Fourier 性（解不能被可达光子带宽频率差矩良好表示的 PDE 不受益）；设计规则边界——适用于'残差放大相位误差 + 解大体带限'情形，平滑低频问题经典网络已足够。
+**代表作**：Trainable Photonic Measurement for Physics-Informed PDE Learning（arXiv:2606.18713，PI-HPQNN）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2606.18713]]
 - [[交变磁体]]
 <!-- /linsai-wikilinks -->

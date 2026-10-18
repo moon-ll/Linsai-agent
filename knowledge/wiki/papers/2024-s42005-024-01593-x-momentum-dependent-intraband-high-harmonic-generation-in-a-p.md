@@ -2,9 +2,9 @@
 title: "2024-s42005-024-01593-x-momentum-dependent-intraband-high-harmonic-generation-in-a-p"
 type: "papers"
 created: "2026-09-27T00:41:18Z"
-updated: "2026-09-28T04:58:36Z"
+updated: "2026-10-17T10:53:51Z"
 tags: []
-related: ["强场超快", "量子度规", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子度规", "高次谐波产生"]
 source_raw: "2024-s42005-024-01593-x-momentum-dependent-intraband-high-harmonic-generation-in-a-p.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,9 +63,27 @@ digest_level: "abstract"
   - 原始材料：2024-s42005-024-01593-x-momentum-dependent-intraband-high-harmonic-generation-in-a-p.md
   - 蒸馏时间：2026-09-27T00:40:48Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光掺杂间接带隙半导体（硅）中的动量依赖带内高次谐波——'注入-驱动-读出'双脉冲范式的超快载流子弛豫探针（Communications Physics 2024）
+
+**原理**：光掺杂硅体系（泵浦注入载流子 + 强场驱动产生 HHG）的实验+理论组合：光掺杂后 HHG 产额被带内（intraband）非线性电流显著增强；'momentum-dependent'关键——带内非线性电流不是均匀分布于布里渊区，谐波信号携带载流子动量空间分布与弛豫的信息（带间过程主要由能带结构决定，带内过程直接敏感于载流子占据与输运）；方法论意义：HHG 光谱学从'能带谱学'扩展到'超快载流子弛豫'研究——'注入-驱动-读出'双脉冲范式（载流子初始占据为可控变量、HHG 为读出手段）可复用。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系与发现 | 光掺杂间接带隙半导体（硅晶体，实验+理论）；光掺杂后 HHG 产额被带内非线性电流显著增强，信号具动量依赖特征 | 核心要点 |
+
+**适用边界**：摘要级页面（has_pdf=false，本页自注'不得凭猜测补写'），增强定量幅度、动量分辨测量手段（角分辨/偏振分辨/偏振组合分析）均未知；带内增强与具体弛豫通道（载流子-声子/载流子-载流子散射）的对应关系未给；Berry 曲率/量子度规对带内非线性电流的贡献权重需读全文评估（目前仅为方向性假设）。
+**代表作**：Momentum-dependent intraband high harmonic generation in a photodoped indirect semiconductor（光掺杂硅，Communications Physics, s42005-024-01593-x, 2024，deepxiv 0.82）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[量子度规]]
 - [[高次谐波产生]]

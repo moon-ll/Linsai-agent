@@ -160,3 +160,25 @@ Now I have comprehensive information from the paper. Let me compile the structur
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：KAN-ETS：Ehrenfest 约束的 Kolmogorov-Arnold 网络时间序列分析 + Chain of KANs
+
+**原理**：KAN 骨架（边上放可学习 B-spline 激活，参数量小、低维逼近强）+ Ehrenfest 定理期望值演化方程（⟨p⟩、⟨x⟩ 运动学关系）作为 PINN-style 损失项：L = MSE + λ·(1/N)Σ|DŶ − DY|^α（D 为有限差分时间导数，α 取 2 或 4），无需完整 TDSE 即可从量子动力学时间序列做物理一致预测/参数反演；Efficient-KAN（SiLU，grid=5，order=3）；Chain of KANs 每个时间步独立预测且仅依赖历史输入显式强制因果性；Ehrenfest 项兼作正则化使预测平滑。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 数据源 | iTEBD（最大键维度 D=100）一维横场 Ising，(J_z, h_x, h_z) = 0.8×(1, 0.25, −0.525) | 研究方法（数据来源） |
+| 外部驱动 | f(t) = A sin(ωt) | 研究方法（数据来源） |
+| 数据集 | A=2.6（200/400 频率）、A=10（200/600 频率）、多幅度 8/10 档；每轨迹 500 时间步 | 研究方法（数据来源） |
+| 网络架构 | [500, a, 500]；简单数据集 a=3 即可，复杂数据集需 a=100–1000 | 研究方法（模型架构）/主要发现 6 |
+| 训练配置 | Adam lr 0.0002–0.001，80/20 划分，3000–9000 epoch | 研究方法（训练配置） |
+| 数据效率 | 仅需 5.4% 样本（200 频率）达 TCN 3700 频率精度（省约 95%） | 主要发现 1 |
+| 精度 | A=2.6：>95% 测试 R²>0.95；A=10：115/120 测试 R²>0.95 | 主要发现 2 |
+
+**适用边界**：完全基于 iTEBD 数值模拟数据，真实实验噪声未验证；正文对象是一维 Ising 磁化动力学（HHG 仅引言应用叙事，迁移到连续能谱+Maxwell 耦合的真实 HHG 尚有距离）；强关联/双电离下单粒子 Ehrenfest 期望值失效；时序外推能力未 benchmark；3D/多电子扩展的参数量与训练时间 scaling 未给出。
+**代表作**：Sen et al., Physics-informed time series analysis with Kolmogorov-Arnold Networks under Ehrenfest constraints（arXiv:2509.18483）
+*方法卡回补 2026-10-03*

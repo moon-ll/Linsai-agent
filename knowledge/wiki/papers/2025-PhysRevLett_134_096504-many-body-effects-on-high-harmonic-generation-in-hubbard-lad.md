@@ -2,9 +2,9 @@
 title: "2025-PhysRevLett_134_096504-many-body-effects-on-high-harmonic-generation-in-hubbard-lad"
 type: "papers"
 created: "2026-09-27T02:15:09Z"
-updated: "2026-09-28T04:59:18Z"
+updated: "2026-10-17T10:54:02Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "强关联体系", "强场超快", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "强关联体系", "强场超快", "高次谐波产生"]
 source_raw: "2025-PhysRevLett.134.096504-many-body-effects-on-high-harmonic-generation-in-hubbard-lad.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,9 +66,28 @@ digest_level: "abstract"
   - 原始材料：2025-PhysRevLett.134.096504-many-body-effects-on-high-harmonic-generation-in-hubbard-lad.md
   - 蒸馏时间：2026-09-27T02:14:50Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Hubbard 梯子中高次谐波产生的多体效应——U/t 全区间扫描与 doublon-holon 三步模型适用边界（Murakami, Hansen, Takayoshi, Madsen, Werner，PRL 2025）
+
+**原理**：以 Hubbard 梯模型（准一维、两条链耦合，介于链与面之间）为载体，把关联强度 U/t 扫过完整区间，系统给出不同关联强度下谐波谱与关联动力学的演化图像；针对中等关联区（U/W 中等——实验最有意思、理论最不干净的区域）给出完整 HHG 框架，连接弱关联能带图象与强关联原子极限图象；检验 doublon-holon 三步模型（强关联 HHG 准粒子图象：doublon-holon 对产生-加速-复合发光）在参数空间中的适用性；Werner/Madsen 组的非平衡格林函数（NEGF）严格数值方法为方法学背书。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 组织参数 | U/t 比值全区间扫描（弱关联能带图象 ↔ 强关联原子极限的统一谱系） | 核心要点 |
+| 发表信息 | Murakami, Hansen, Takayoshi, Madsen, Werner, PRL 134, 096504 (2025) | 林赛的理解 |
+
+**适用边界**：摘要级页面（digest_level=abstract），谐波产率/截止阶次随 U/t 的标度关系未给出（需精读提取）；doublon-holon 三步模型失效区间与接管机制未明；rung 链间耦合对 HHG 的独立影响是否剥离未知；与真实材料（铜氧 ladder 化合物等）的 U/W 区间对接未做；框架向 SOC/d-p 模型体系的可移植性未验证。
+**代表作**：Murakami, Hansen, Takayoshi, Madsen, Werner, Many-Body Effects on High-Harmonic Generation in Hubbard Ladders（PRL 134, 096504, 2025）
+*方法卡回补 2026-10-03*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
 - [[固体高次谐波]]
 - [[强关联体系]]

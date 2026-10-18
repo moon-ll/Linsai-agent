@@ -2,9 +2,9 @@
 title: "2024-2405_12687-large-band-splitting-in-g-wave-type-altermagnet-crsb"
 type: "papers"
 created: "2026-09-26T21:58:48Z"
-updated: "2026-09-28T04:58:21Z"
+updated: "2026-10-03T10:55:27Z"
 tags: []
-related: ["2405.12687", "arpes", "交变磁体", "强场超快"]
+related: ["2405.12687", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快"]
 source_raw: "2024-2405.12687-large-band-splitting-in-g-wave-type-altermagnet-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -123,6 +123,7 @@ digest_level: "fulltext"
 
 - [[2405.12687]]
 - [[arpes]]
+- [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

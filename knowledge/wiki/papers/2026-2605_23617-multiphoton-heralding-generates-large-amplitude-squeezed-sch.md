@@ -2,9 +2,9 @@
 title: "2026-2605_23617-multiphoton-heralding-generates-large-amplitude-squeezed-sch"
 type: "papers"
 created: "2026-09-26T21:47:56Z"
-updated: "2026-09-28T18:53:54Z"
+updated: "2026-10-17T10:54:07Z"
 tags: []
-related: ["2605.23617", "强场超快"]
+related: ["2605.23617", "general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2026-2605.23617-multiphoton-heralding-generates-large-amplitude-squeezed-sch.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,5 +139,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2605.23617]]
+- [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

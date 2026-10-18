@@ -2,9 +2,9 @@
 title: "2024-2411_16036-third-order-and-fifth-order-nonlinear-spin-current-generatio"
 type: "papers"
 created: "2026-09-26T22:56:21Z"
-updated: "2026-09-28T04:58:32Z"
+updated: "2026-10-10T10:54:26Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2411.16036-third-order-and-fifth-order-nonlinear-spin-current-generatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,6 +135,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[莫尔超晶格]]

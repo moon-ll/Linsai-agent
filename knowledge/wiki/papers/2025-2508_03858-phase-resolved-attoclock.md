@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_03858-phase-resolved-attoclock"
 type: "papers"
 created: "2026-09-26T22:36:08Z"
-updated: "2026-09-27T04:58:24Z"
+updated: "2026-10-16T04:59:10Z"
 tags: []
-related: ["2508.03858", "强场超快"]
+related: ["2508.03858", "Phase-Resolved Attoclock", "general-attosecond-streaking-20260822", "强场超快"]
 source_raw: "2025-2508.03858-phase-resolved-attoclock.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # MI9: 面向 Agentic AI 的运行时治理框架（全文蒸馏）
@@ -90,5 +86,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2508.03858]]
+- [[Phase-Resolved Attoclock]]
+- [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

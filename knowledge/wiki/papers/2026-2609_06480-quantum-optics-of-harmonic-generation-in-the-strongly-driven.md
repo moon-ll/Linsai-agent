@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2609_06480-quantum-optics-of-harmonic-generation-in-the-strongly-driven"
 type: "papers"
 created: "2026-09-26T11:09:25Z"
-updated: "2026-09-27T04:58:50Z"
+updated: "2026-10-03T10:55:41Z"
 tags: []
-related: ["2512.03987", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.03987", "key-transient-quantum-phase-optical-20260726", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.06480-quantum-optics-of-harmonic-generation-in-the-strongly-driven.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Quantum Optics of harmonic generation in the strongly driven Jaynes–Cummings-type system
@@ -82,13 +78,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.03987]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +97,12 @@ digest_level: "fulltext"
 **适用边界**：少模近似（仅 H3/H5 两模）+ 单两能级原子；腔损耗/自发辐射/电离通道未含；纠缠熵定义依赖双粒子近似；以脉冲后末态为主，脉冲内阿秒-飞秒尺度的纠缠实时动力学未分析。
 **代表作**：JC 强驱动模型（本文）；上游 Lewenstein et al. Nat. Phys. 17, 1104 (2021) 谐波压缩预言、Theidel et al. PRX Quantum 5, 040319 (2024) 实验。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.03987]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

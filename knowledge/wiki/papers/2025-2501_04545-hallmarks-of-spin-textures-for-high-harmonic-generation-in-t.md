@@ -150,3 +150,24 @@ merged_from: ["wiki/papers/2501.04545.md"]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：动力学对称性选择定则 + 微观多带模型 Floquet/Boltzmann 计算（自旋纹理 HHG 指纹）
+
+**原理**：以动力学对称性 ĝ = P̂ ⊗ T̂_τ（空间点群 × 时间平移）为核心工具，由 H(t) 不变性推出傅里叶分量约束 P·J^(n) = e^{iΩτ}J^(n*)，构成 HHG 严格选择定则；两个代表性微观模型：时间反演不变三重晶格（Rashba γ_R + 三重弯曲 λ，C₃ 有 C₂ 无）与含亚晶格电荷不平衡的反铁磁四方晶格；电流用 Floquet 定理算密度矩阵或 Bloch 基底下 Boltzmann 方程（intra/inter/anomalous 速度分解，散射忽略）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| C₂ 选择定则 | 自旋织构满足 σ_k = −σ_{−k}（C₂ 不变）时偶次谐波完全禁止 | 主要发现一 |
+| TR 不变附加条件 | C₂ 破缺但每带 Berry 曲率 Ω_k = 0 时偶次仍禁止（Ω=0 可选规范使 Berry 连接纯虚 + J(t+T/2) = −J(t)） | 主要发现二 |
+| TR 破缺翻转 | C₂ 破缺为 primary 因子（Berry 曲率为零也可产生偶次）；面外 Rashba 铁磁体 C₂ 保持则偶次仍被压制 | 主要发现三 |
+| 动态破缺调制 | h_k^(x)(t) = B_x sin(Ω_drive t)：二次谐波仅 Ω_drive ~ 2Ω_pump 附近主导；Ω_drive ≫ 2Ω_pump 高频极限消失 | 主要发现四 |
+| 镜面构型偏振 | 奇次谐波偏振⊥镜面（y），偶次∥镜面（x）；偶次强度随 λ 或 Δε 线性增长后饱和 | 主要发现五 |
+| Rashba 分裂参考 | 0.05–10 meV（LAO/STO、InSe、MoSe₂ 等实验值） | 研究背景 |
+
+**适用边界**：数值计算忽略散射、假设无限弛豫时间；模型参数参考实验值但缺与具体材料的系统对比；C₂ 破缺而 Ω=0 的多带代数结构未系统分类；与 altermagnet（RuO₂ 薄膜）的联系为猜测性、无具体数值预测；选择定则在二维体系推导（三维体态/表面干涉未含）。
+**代表作**：Gabriele, Ortix, Cuoco & Forte, Hallmarks of spin textures for high-harmonic generation in two-dimensional materials（arXiv:2501.04545, PRB 112, 155421）
+*方法卡回补 2026-10-03*

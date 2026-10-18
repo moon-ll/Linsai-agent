@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：Introduction to theory of high-harmonic generation in solids: tutorial（固体 HHG 理论入门教程）"
 type: "papers"
 created: "2026-08-15T17:44:59Z"
-updated: "2026-08-15T17:44:59Z"
+updated: "2026-10-04T18:53:59Z"
 tags: ["固体HHG", "强场物理", "Berry相位", "规范选择", "半经典再碰撞模型", "TDDFT", "教程精读"]
-related: ["三步模型", "加速度定理", "反常电流", "布洛赫振荡", "相位匹配", "结构规范", "阿秒光源"]
+related: ["三步模型", "加速度定理", "反常电流", "固体高次谐波", "固体高次谐波产生", "布洛赫振荡", "相位匹配", "结构规范", "阿秒光源", "高次谐波产生"]
 source_raw: "2021-2111.08669-introduction-to-theory-of-high-harmonic-generation-in-solids.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读：Introduction to theory of high-harmonic generation in solids: tutorial（Yue & Gaarde, JOSA B 2021）
@@ -49,14 +43,36 @@ review_status: "pending"
 
 ##
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：固体 HHG 理论框架教程（半经典图像 + 规范构造 + 微观-宏观链路）
+
+**原理**：系统给出固体高次谐波产生的理论描述方法体系。核心机制：加速度定理下 k(t) 随矢量势 A(t) 演化（倒空间），电子波包在非抛物线能带上运动并与空穴再碰撞（实空间），带内电流（布洛赫振荡）与带间极化共同构成谐波辐射源；结构规范选择通过 Berry 相位与反常电流直接进入电流表达式，简并带（能带交叉）必须经幺正转动构造光滑规范。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 微观描述层级 | 含时薛定谔方程（单电子/少带模型）→ 含时密度泛函理论（TDDFT） | 方法亮点 |
+| 规范双维度 | 结构规范 × 激光规范（长度/速度规范），按'能回答什么问题'选择 | 方法亮点 |
+| 宏观链条 | 微观电流 → 谐波分量 → 宏观传播效应（相位匹配、介质响应） | 方法亮点 |
+
+**适用边界**：教程性质，无特定材料体系与实验参数数值。判据性提醒：涉及简并带材料（TMD K 谷附近、拓扑材料）时必须明确报告结构规范构造方式，否则带间电流计算结果不可比；气体 HHG 标准诊断（椭圆率依赖、波长标度）在带内电流主导机制下行为不同，实验判据需重新设计。
+**代表作**：Yue & Gaarde, Introduction to theory of high-harmonic generation in solids: tutorial, JOSA B (2021), arXiv:2111.08669
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[三步模型]]
 - [[加速度定理]]
 - [[反常电流]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
 - [[布洛赫振荡]]
 - [[相位匹配]]
 - [[结构规范]]
 - [[阿秒光源]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

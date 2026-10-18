@@ -2,9 +2,9 @@
 title: "泛函选择的陷阱：绝热TDDFT强场HHG基准测试的启示"
 type: "papers"
 created: "2026-09-29T10:51:49Z"
-updated: "2026-09-29T10:58:16Z"
+updated: "2026-10-03T10:55:30Z"
 tags: ["强场光学", "高次谐波产生", "TDDFT", "XC泛函", "基准测试", "计算方法"]
-related: ["HHG光谱计算", "adiabatic TDDFT", "交换关联泛函选择", "光与物质相互作用", "强场电子动力学", "高次谐波产生"]
+related: ["HHG光谱计算", "adiabatic TDDFT", "key-transient-quantum-phase-optical-20260726", "交换关联泛函选择", "光与物质相互作用", "强场电子动力学", "高次谐波产生"]
 source_raw: "2024-acs.jpclcd.4c01545-benchmarking-functionals-for-strong-field-light-matter-inter.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -62,16 +62,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-29T10:51:49Z
 - 备注：原文仅有摘要级元数据，核心数值（具体测试体系、量化误差、参考实验数据等）需通读全文核实，本文未做具体数字编造。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG光谱计算]]
-- [[adiabatic TDDFT]]
-- [[交换关联泛函选择]]
-- [[光与物质相互作用]]
-- [[强场电子动力学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +79,15 @@ review_status: "pending"
 **适用边界**：摘要级元数据（具体测试体系、量化误差、参考数据需通读全文核实，页面明示未编造数值）；聚焦绝热 TDDFT（非绝热 kernel 是否消除 hybrid/meta 问题未验证）；测试对象可能是原子/小分子（固体长程关联是否同样规律未证）；强场极限下绝热近似本身的有效性待质疑。
 **代表作**：强场 XC 泛函基准（Neufeld/Tancogne-Dejean/Rubio，本文，JPCL 2024）；组内 TDDFT HHG 计算的方法论参考（hybrid/meta 计算需重审）。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[HHG光谱计算]]
+- [[adiabatic TDDFT]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[交换关联泛函选择]]
+- [[光与物质相互作用]]
+- [[强场电子动力学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

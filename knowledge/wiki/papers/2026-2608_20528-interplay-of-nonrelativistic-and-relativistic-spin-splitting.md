@@ -2,9 +2,9 @@
 title: "2026-2608_20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting"
 type: "papers"
 created: "2026-09-26T13:47:45Z"
-updated: "2026-09-28T18:53:57Z"
+updated: "2026-10-18T04:53:36Z"
 tags: []
-related: ["2606.21281", "2608.20528", "MnPS3", "arpes", "交变磁体"]
+related: ["2602.20862", "2606.21281", "2606.31867", "2608.20528", "MnPS3", "arpes", "交变磁体", "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化"]
 source_raw: "2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,9 +105,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2602.20862]]
 - [[2606.21281]]
+- [[2606.31867]]
 - [[2608.20528]]
 - [[MnPS3]]
 - [[arpes]]
 - [[交变磁体]]
+- [[双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化]]
 <!-- /linsai-wikilinks -->

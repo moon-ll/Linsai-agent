@@ -1,18 +1,16 @@
 ---
-
 title: "2024-acs_jpca_4c04385-ultrastat-ultrafast-spectroscopy-beyond-the-fourier-limit-us"
 type: "papers"
 created: "2026-09-27T00:34:31Z"
-updated: "2026-09-27T04:58:12Z"
+updated: "2026-10-03T10:55:29Z"
 tags: []
-related: ["强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2024-acs.jpca.4c04385-ultrastat-ultrafast-spectroscopy-beyond-the-fourier-limit-us.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -64,11 +62,6 @@ digest_level: "abstract"
   - 原始材料：2024-acs.jpca.4c04385-ultrastat-ultrafast-spectroscopy-beyond-the-fourier-limit-us.md
   - 蒸馏时间：2026-09-27T00:34:02Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +72,10 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（71 行，JCP 排版题录），模型函数形式、先验设定与验证体系未给出。
 **代表作**：本文（J. Phys. Chem. A，DOI 10.1021/acs.jpca.4c04385）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

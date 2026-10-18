@@ -2,9 +2,9 @@
 title: "2024-2405_16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic"
 type: "papers"
 created: "2026-08-29T08:17:19Z"
-updated: "2026-09-28T04:58:22Z"
+updated: "2026-10-11T04:53:52Z"
 tags: []
-related: ["Berry曲率", "Chern数", "Wannier函数", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica", "2402.12899", "2405.01351", "2405.16125", "Berry曲率", "Chern数", "Wannier函数", "general-ssh-weyl-20260920", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2024-2405.16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-11T01:01:07Z"
+merged_from: ["wiki/papers/2405.16125.md"]
 ---
 
 • # Impact of crystal symmetries and Weyl nodes on high-harmonic generation in Weyl semimetal TaAs
@@ -118,12 +120,64 @@ digest_level: "fulltext"
 **适用边界**：忽略非Abelian Berry连接项且未含多体弛豫/退相干；结论针对有镜面的非手性Weyl半金属，圆二色性/AED等观测量不能外推为Weyl拓扑指纹（手性WSM等缺镜面体系除外）。
 *方法卡回补 2026-09-27*
 
+
+## 合并自「2405.16125」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-ssh-weyl-20260920
+
+标题：Impact of crystal symmetries and Weyl nodes on high-harmonic generation in Weyl semimetal TaAs（Xiao Zhang, Jeroen van den Brink, Jinbin Li；TU Dresden、兰州大学、IFW Dresden、MPI-PKS，2024-05-24）
+
+### 研究问题（Research Question）
+两个核心问题：(i) 反常谐波、HHG 选择规则与晶体对称性之间的内在联系是什么？(ii) HHG 能否有效探测 Weyl 半金属中的 Weyl 锥？结论具有否定性：常见 HHG 观测量（强度、圆二色、椭偏依赖、CEP 敏感性）均不携带 Weyl 锥的特征，而由晶体对称性和激光参数主导。
+
+### 研究背景（Background）
+实验上在 β-WP₂（type-II、破缺 I 的 WSM）中观察到奇偶次谐波，理论上破缺 T 的 WSM 预言有垂直偏振的反常奇次谐波，但机制争论未决。此前 HHG 探测晶体对称性（选择规则）与拓扑相（Chern 绝缘体的螺旋度/CD、3D TI 的 CEP/椭偏敏感性）各有进展，但尚无考虑真实能带的第一性原理 WSM HHG 研究。TaAs 因 type-I Weyl 锥近费米能、适合中红外激发而被选为对象。
+
+### 研究方法（Methods）
+第一性原理路线：用 FPLO 全势局域轨道码做 DFT 计算，以高度局域 Wannier 函数拟合能带，再用含时薛定谔方程（TDSE）与第一性原理模型结合的方法计算 HHG。理论核心是发展 Jones 矩阵形式体系：谐波场 = Jones 矩阵 × 不可约 Jones 向量，其中矩阵由外场与晶体共享对称矩阵 R、R′ 的幂次求和构成，给出联系谐波阶次、偏振态与晶体对称性的普适选择规则解析式。
+
+### 主要发现与核心结论（Main Results）
+TaAs（I41md，No.109，破缺 I）在 x 方向线偏振驱动下：x 方向出纯奇次谐波、z 方向出线偏振偶次（反常）谐波、y 方向为零——Jones 矩阵证明这由 C2z 共享对称加破缺 Mz 决定，与 Weyl 点拓扑无关，同空间群的普通绝缘体 Ba₂S₃ 也能产生类似反常谐波。LCP 驱动下 J(4k±1) 恰为左/右圆偏振器、J(4k) 为 z 轴线偏振器，解释了 4k−2 次消失与 4k 次存活的观测。TaAs 共 24 个 Weyl 点（8 个 W₁ 在 kz=0 面、16 个 W₂ 离面），镜面对称使 LCP/RCP 谱完全相同，HHG CD 探不到手性；W₁ 位于费米能上方约 15 meV、W₂ 位于下方约 22 meV，将化学势在 −50 至 50 meV 间扫描（4200 nm 与 8400 nm 驱动），各次谐波产率仅在 ±10% 内波动且 cutoff 无移动，即使所有 Weyl 点被 Pauli 阻塞亦然。CEP 敏感性在 λ=3200 nm 不敏感、8400 nm 敏感，被归因于多光子电离主导向隧穿电离主导的转变，非 WSM 特有。
+
+### 潜在研究方向（Future Directions）
+结论是仅靠单色场谐波信号研究拓扑半金属电子特征“不切实际”，与用量子自旋/反常霍尔绝缘体探测的困境类似。作者建议：双色/多色场可能最大化受 Weyl 锥影响的电子-空穴复合事件对 HHG 的贡献；在缺乏镜面对称的手性 WSM 中，HHG CD 或椭偏二色性有望测量 Weyl 点手性；在 TaAs 这类非手性 WSM 中也可用外电磁场诱导手性反常从而打破镜面对称。该结论向 type-II WSM 和 Dirac 半金属的外推尚待验证。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Jones 矩阵选择规则 + 第一性原理 TDSE：TaAs HHG 否定性结论（Weyl 锥不可测）
+
+**原理**：第一性原理（FPLO DFT + Wannier 拟合 + TDSE）计算真实 Weyl 半金属 TaAs 的 HHG，发展 Jones 矩阵形式体系（谐波场 = Jones 矩阵 × 不可约 Jones 向量，矩阵由晶体共享对称矩阵幂次构成）给出谐波阶次-偏振-对称性普适选择规则。核心否定性结论：常见 HHG 观测量（强度、圆二色、椭偏依赖、CEP 敏感性）均不携带 Weyl 锥特征而由晶体对称性主导——x 驱动出纯奇次（x）/线偏振偶次（z）/零（y）由 C₂z + 破缺 Mz 决定，与 Weyl 点拓扑无关（同空间群普通绝缘体同样产生）；镜面对称使 LCP/RCP 谱全同（HHG CD 探不到手性）；化学势 −50~50 meV 扫描（覆盖全部 24 个 Weyl 点）谐波产率仅 ±10% 波动、Pauli 阻塞亦然；CEP 敏感性归因多光子→隧穿转变非 WSM 特有。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 方法栈 | FPLO 全势 DFT + 高度局域 Wannier 拟合 + TDSE + Jones 矩阵解析选择规则 | 研究方法 |
+| Weyl 点 | TaAs 共 24 个（8 W₁ kz=0 面、16 W₂ 离面）；W₁ 费米能上 ~15 meV、W₂ 下 ~22 meV | 主要发现 |
+| 否定性判据 | 化学势扫描谐波产率 ±10% 内波动、cutoff 无移动、Pauli 阻塞全阻塞亦然；LCP/RCP 全同 | 主要发现 |
+
+**适用边界**：结论限于单色场谐波信号——'仅靠单色场研究拓扑半金属电子特征不切实际'；双色/多色场最大化 Weyl 锥贡献、手性 WSM 中 HHG CD、外场诱导手性破缺镜面对称为作者建议方向；向 type-II WSM 与 Dirac 半金属外推待验证。与 2402.12899/2405.01351 构成 Berry-HHG 真实性三篇互证簇（本篇为最强否定性约束）。
+**代表作**：X. Zhang, J. van den Brink, J. Li, Impact of crystal symmetries and Weyl nodes on HHG in Weyl semimetal TaAs, arXiv:2405.16125 (2024)
+*方法卡回补 2026-10-08*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica]]
+- [[2402.12899]]
+- [[2405.01351]]
+- [[2405.16125]]
 - [[Berry曲率]]
 - [[Chern数]]
 - [[Wannier函数]]
+- [[general-ssh-weyl-20260920]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]

@@ -1,22 +1,18 @@
 ---
-
-
 title: "双圆量子光场HHG中的涨落致对称破缺与被禁谐波的压缩特征"
 type: "papers"
 created: "2026-08-17T09:59:25Z"
-updated: "2026-09-26T04:59:44Z"
+updated: "2026-10-11T04:54:02Z"
 tags: ["强场超快", "高次谐波", "量子光场", "双圆方案", "选择定则", "压缩光", "NSFC-强场超快"]
-related: ["2603.24377", "bicircular HHG", "general-bsv-driven-hhg-quantum-20260726", "key-transient-quantum-phase-optical-20260726", "quantum optical HHG", "squeezed harmonic generation", "transient quantum phase optical readout", "vacuum fluctuation induced selection rule breaking", "强场超快"]
+related: ["2603.24377", "bicircular HHG", "general-bsv-driven-hhg-quantum-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "quantum optical HHG", "squeezed harmonic generation", "transient quantum phase optical readout", "vacuum fluctuation induced selection rule breaking", "强场超快"]
 source_raw: "2026-2603.24377-fluctuation-induced-symmetry-breaking-in-high-harmonic-gener.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
+updated_at: "2026-10-11T01:01:17Z"
+merged_from: ["wiki/papers/2603.24377.md"]
 ---
 
 # 双圆量子光场HHG中的涨落致对称破缺与被禁谐波的压缩特征
@@ -71,19 +67,6 @@ review_status: "pending"
 - 原始材料：2026-2603.24377-fluctuation-induced-symmetry-breaking-in-high-harmonic-gener.md
 - 蒸馏时间：2026-08-17T09:59:25Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.24377]]
-- [[bicircular HHG]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[quantum optical HHG]]
-- [[squeezed harmonic generation]]
-- [[transient quantum phase optical readout]]
-- [[vacuum fluctuation induced selection rule breaking]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +77,63 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（86 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（arXiv:2603.24377）
 *方法卡回补 2026-09-28*
+
+## 合并自「2603.24377」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+### 研究问题（Research Question）
+论文提出并回答：当用非经典（压缩）光作为双圆极化（ω-2ω）驱动场时，HHG 中经典选择律 q=3n±1 是否被量子涨落破坏？被禁戒的 q=3n 谐波能否出现？其光子统计是否携带可区分于热噪声的"压缩印记"？
+
+### 研究背景（Background）
+背景立足经典双圆场（BCF）HHG 的成熟动力学对称性理论 [Pisanty, Fleischer, Cohen]：在电偶极近似下，各向同性介质只有 q=3n±1 谐波被允许，q=3n 被禁止，helicity 交替源自 n₂-n₁=±1 约束 [Fleischer, Cohen, Neufeld]。近期强场量子光学综述 [Stammer 2025 Colloquium] 及单色压缩光 HHG 工作 [Pisanty, Gorlach, de一族] 尚未触及双圆场情形，论文填补了这一空白。
+
+### 研究方法（Methods）
+作者团队 Stammer（ICFO + TU Wien）、Granados（Eastern Institute of Technology, Ningbo 315200）、Rivera-Dean（UCL London, EPSRC UKRI2300 资助）。方法是在偶极近似 + 单活跃电子 + 强场近似（SFA）下，数值求解含完整量子光算符的含时薛定谔方程；初始态取 |Φ(t₀)⟩=D̂_ω,L(α_ω√2)⊗[D̂_2ω,R(α_2ω√2)Ŝ_2ω,∥(ξ)]|0̄⟩，并定义 Husimi 权重 Q(α) 统计混合；通过 g^(2)(0) 函数诊断量子/经典统计差异。
+
+### 主要发现与核心结论（Main Results）
+(1) 当压缩参数 r=|ξ| 增大时，原本被禁止的 q=3n 谐波显著出现，且主要继承被压缩驱动模的圆极化（RCP）；(2) 新选择律 q=n₁,−+2(n₂,++s·n₂,−)，当 s=1（压缩存在）时比 s=0（经典极限）多开放两条吸收通道 σ_q=±1；(3) 光子统计 g^(2)(0)：被禁谐波在 RR 与 LL 通道均得 g^(2)(0)=3（压缩真空特征）；经典允许谐波在其原生偏振得 g^(2)(0)=1（泊松），正交偏振得 g^(2)(0)=3；热噪声对照仅给出 g^(2)(0)=2，可无歧义区分。
+
+### 潜在研究方向（Future Directions）
+作者明确两个开放问题：(1) 量子光驱动的 HHG 中对称性破缺谐波的完整量子态尚未表征，与信息论守恒律（能量-信息约束 [Lloyd]）的连接是下一步；(2) 双圆量子光 + 固体体系（具备平移/旋转/反射对称性）的耦合将引入更多选择律维度，需推广当前原子框架；实验上，目前缺乏稳定的 ω-2ω 压缩真空源是该方向的最大瓶颈。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：压缩光双圆场 HHG 的量子选择律与压缩印记诊断（SFA 全量子求解）
+
+**原理**：检验非经典（压缩）光作 ω-2ω 双圆驱动时 HHG 经典选择律是否被量子涨落破坏。核心机制：偶极近似 + 单活跃电子 + 强场近似（SFA）下数值求解含完整量子光算符的含时薛定谔方程（位移算符 + 压缩算符作用于真空初态，Husimi 权重 Q(α) 统计混合）——压缩参数 r 增大时被禁 q=3n 谐波显著出现（主要继承被压缩模的圆极化），新选择律 q = n₁,₋ + 2(n₂,₊ + s·n₂,₋) 在 s=1（压缩存在）时比经典极限多开放两条 σ_q=±1 吸收通道；g⁽²⁾(0) 无歧义区分统计来源——被禁谐波与正交偏振谐波 g⁽²⁾(0)=3（压缩真空特征），经典允许谐波原生偏振 g⁽²⁾(0)=1（泊松），热噪声对照仅 2。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 选择律 | q = n₁,₋ + 2(n₂,₊ + s·n₂,₋)；s=1（压缩）比 s=0（经典）多开放两条 σ_q=±1 通道 | 主要发现 |
+| 统计诊断 | g⁽²⁾(0)：压缩真空特征 =3；泊松（经典允许）=1；热噪声对照 =2 | 主要发现 |
+| 理论框架 | 偶极近似 + 单活跃电子 + SFA，含完整量子光算符的含时薛定谔方程 | 研究方法 |
+| 初态构造 | |Φ(t₀)⟩ = D̂_ω,L(α_ω√2) ⊗ [D̂_2ω,R(α_2ω√2) Ŝ_2ω,∥(ξ)] |0̄⟩ + Husimi 权重 Q(α) 统计混合 | 研究方法 |
+
+**适用边界**：原子体系框架（SFA）——推广到具备平移/旋转/反射对称性的固体体系将引入更多选择律维度；对称性破缺谐波的完整量子态表征及与信息论守恒律（能量-信息约束）的连接为开放问题；实验上稳定 ω-2ω 压缩真空源的缺乏为最大瓶颈；BSV-HHG 提案（general-bsv-driven-hhg-quantum-20260726）量子选择律论证的直接支撑文献。
+**代表作**：Stammer (ICFO + TU Wien), Granados (Eastern Inst. Tech. Ningbo), Rivera-Dean (UCL), arXiv:2603.24377 (2026)
+*方法卡回补 2026-10-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.24377]]
+- [[bicircular HHG]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[quantum optical HHG]]
+- [[squeezed harmonic generation]]
+- [[transient quantum phase optical readout]]
+- [[vacuum fluctuation induced selection rule breaking]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

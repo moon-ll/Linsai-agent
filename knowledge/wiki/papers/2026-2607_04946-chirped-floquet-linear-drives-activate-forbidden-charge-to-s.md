@@ -2,9 +2,9 @@
 title: "2026-2607_04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s"
 type: "papers"
 created: "2026-08-30T08:32:20Z"
-updated: "2026-09-28T05:00:02Z"
+updated: "2026-10-18T04:53:35Z"
 tags: []
-related: ["2602.20862", "2606.21281", "2607.04946", "Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "光致反常霍尔效应", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
+related: ["2602.20862", "2606.21281", "2606.31867", "2607.04946", "Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "光致反常霍尔效应", "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -168,23 +168,6 @@ Edelstein 效应（Edelstein 1990；自旋电流效应 Ganichev 2002）是现代
 ---
 备注：该文与课题 general-berry-mnps3-rashba-20260816 的关联度高——提供了“Floquet 工程破缺 Rashba 体系自旋-动量锁定对称性”的最新方法学参考（相位啁啾作为新的对称性破缺自由度），其引用的交变磁体文献（Šmejkal 2020/2022, Krempaský 2024, Lee 2024 MnTe）与课题背景文献高度重叠。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2602.20862]]
-- [[2606.21281]]
-- [[2607.04946]]
-- [[Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记]]
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[光致反常霍尔效应]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -204,3 +187,23 @@ Edelstein 效应（Edelstein 1990；自旋电流效应 Ganichev 2002）是现代
 **适用边界**：高频极限 ħω ≈ 1–3 eV（低频非微扰 Floquet 物理：Kapitza 同步/Landau-Zener 未触及）；2D 单带 Rashba 假设（三维/Weyl/Dirac 推广未做）；单杂质弛豫近似（电子-电子/电子-声子/强关联未含）；T→0 数值（室温下面外 interband 通道稳定性未评）；双色相干源实验复杂度高；高迁移率样品依赖。
 **代表作**：Yarmohammadi（Georgetown，独作，arXiv:2607.04946）。核心创新：相位啁啾（非振幅啁啾）作为线偏光破缺 C₂z + T 的新对称性自由度——作者明示下一步推广到 d 波交变磁体 + Rashba 体系与轨道 Edelstein 效应。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.20862]]
+- [[2606.21281]]
+- [[2606.31867]]
+- [[2607.04946]]
+- [[Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[光致反常霍尔效应]]
+- [[双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

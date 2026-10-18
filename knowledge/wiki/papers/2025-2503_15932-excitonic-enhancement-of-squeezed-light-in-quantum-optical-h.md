@@ -118,3 +118,22 @@ merged_from: ["wiki/papers/2503.15932.md"]
 - [[压缩态测量]]
 - [[固态HHG]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扩展 Hubbard 模型精确对角化 + Arnoldi-Lanczos 半经典电流矩阵元 + 量子光学 HHG 主方程（RK4，Fock 截断）+ Markov-state approximation
+
+**原理**：1D Mott 绝缘体扩展 Hubbard 模型（在位 U + 最近邻 V，V≠0 支持激子）；基态与场自由本征态精确对角化，Arnoldi-Lanczos 算法求解含时薛定谔方程得半经典电流矩阵元，量子光学 HHG 方程四阶 Runge-Kutta 积分（光子 Fock 空间截断至 50），线性光学响应另以 iTEBD 验证排除有限尺寸效应；驱动场量子化得完整量子光学 HHG 哈密顿量与旋转框架主方程；Markov-state approximation（MSA）解析推导证明压缩源于电流算符的非零时间关联 C(t′,t″) = ⟨ĵ(t′)ĵ(t″)⟩ − ⟨ĵ(t′)⟩⟨ĵ(t″)⟩——电子高度相关（U,V≠0）时 C≠0 产生压缩，V=0 时电子不相关 C=0 无压缩；激子在特定频率（激子能量处）产生明确光谱峰与压缩峰——首次在明确频率预测清晰非经典信号。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | t₀ = 0.0191 a.u.，U = 12t₀，V = 4t₀（V=0 对照无激子）；系统尺寸 L = 8 | 研究方法 1 |
+| 驱动脉冲 | 峰值强度 2.2×10¹¹ W/cm²；载波 ω_L = t₀/2 ≈ 396 THz（激子能量 ≈ 15ω_L） | 研究方法 4 |
+| 激子特征 | V≠0 时 HHG 光谱在 ω ≈ 15ω_L 出现明显峰（V=0 为连续谱）；该处出现 squeezing 峰（η > 0） | 主要发现 1/2 |
+| 当前压缩强度 | ~10⁻¹⁰ dB 量级（L=8 小系统限制；宏观系统或增强耦合 g₀ 可大幅增强） | 主要发现 5 |
+
+**适用边界**：L=8 小系统（压缩强度远小于千原子相干假设值）；⚠️ 原始材料为存根条目，部分内容基于 Madsen 组系列工作推断（具体参数需核原文）；1D 理想化模型（3D 真实材料如 Ni 链/Kitaev 模型推广未做）；相干态驱动（BSV 驱动增强未做）；激子-光子纠缠品质未量化。
+**代表作**：Lange, Hansen & Madsen, Excitonic Enhancement of Squeezed Light in Quantum-Optical High-Harmonic Generation From a Mott Insulator（arXiv:2503.15932）
+*方法卡回补 2026-10-03*

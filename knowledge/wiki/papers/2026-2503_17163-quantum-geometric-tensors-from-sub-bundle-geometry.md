@@ -96,3 +96,23 @@ digest_level: "fulltext"
 - [[莫尔超晶格]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：子丛几何（Hermitian 向量丛 + h-相容投影 + shape 算符）+ 广义 Gauss-Codazzi-Mainardi + 弯曲时空 Dirac WKB 应用（QGT 的丛曲率项）
+
+**原理**：参数依赖量子态空间形式化为 Hermitian 向量丛 (E, M, π, Cⁿ)，约束（能带/WKB 主符号）由 h-相容投影 P 实现 E = E∥⊕E⊥（覆盖阿贝尔与非阿贝尔），装备允许不定/伪度量的 Hermitian 形式 h 与非平直相容联络 ∇；shape 算符 S(Φ∥,X) = (∇_X P)Φ∥（第二基本形式）支配全部子丛几何——Berry 联络、量子度量、QGT 均由 shape 算符收缩得到（QGT 即经典第三基本形式的推广，shape 算符相当于 QGT 的'平方根'，类比广义相对论 tetrad）；核心分解 Q_ABμν = G_ABμν − (i/2)F_ABμν − (1/2)Ω_ABμν——丛曲率项 −½Ω 在以往平直联络框架中完全缺失（'QGT 反对称部分即 Berry 曲率'仅在平直联络下成立）；WKB 半经典展开中主符号核空间自动给出投影 P = (1/2m)(m − k_μγ^μ)。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心分解 | Q_ABμν = G_ABμν − (i/2)F_ABμν − (1/2)Ω_ABμν（式 3.34） | 主要发现 1 |
+| Berry 联络/曲率 | A_ABμ = i⟨s_A|∇_μ s_B⟩（式 3.4）；F = ∂_μA_ν − ∂_νA_μ − ih^CD[A_ACμA_DBν − ⋯]（式 3.5） | 研究方法（关键结构与公式） |
+| 量子度量 | G_ABμν = ½h^{IJ}{S̄^I_AμS^J_Bν + S̄^I_AνS^J_Bμ}（式 3.25，shape 算符收缩） | 研究方法（关键结构与公式） |
+| Dirac 应用 | ∇_μΨ = ∂_μΨ − ¼ω^ab_μγ_aγ_bΨ（式 4.2）；丛曲率 Ω(X,Y) = −¼R_αβμν X^μY^ν γ^αγ^β（式 4.3）；色散 g^{μν}k_μk_ν = −m²（式 4.6，Hamilton-Jacobi 方程） | 研究方法（半经典方法） |
+| 具体算例 | 双曲面 H²（负常曲率）受限 Dirac 费米子——双曲晶格 Dirac 材料低能连续极限；发表于 Quantum（accepted 2025-12-23） | 研究方法（具体算例）/代表作 |
+
+**适用边界**：联络不能任意选取（必须由物理问题决定——弯曲时空/双曲材料由 Levi-Civita 联络与自旋结构确定）；shape 算符微分需借助任一无挠联络作中间计算（最终结果与之无关）；量子度量诱导的 G_μν 仅正半定、非参数空间真度量（是 CP^{n−1} 上 Fubini-Study 度量）；静态/半经典背景（强场驱动含时几何、Floquet 几何下曲率项的形式与可观测性未解决）；不定度规（pseudo-Hermitian/PT 对称）体系的 QGT 物理诠释与测量方案缺乏；非恒定秩投影/无限维纤维/Kähler 结构联系待挖。
+**代表作**：Oancea, Mieling & Palumbo, Quantum geometric tensors from sub-bundle geometry（arXiv:2503.17163，Quantum）
+*方法卡回补 2026-10-03*

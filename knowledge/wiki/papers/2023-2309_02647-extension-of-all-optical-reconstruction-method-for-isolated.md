@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2309_02647-extension-of-all-optical-reconstruction-method-for-isolated"
 type: "papers"
 created: "2026-09-27T03:21:26Z"
-updated: "2026-09-27T04:58:01Z"
+updated: "2026-10-03T10:55:26Z"
 tags: []
-related: ["FROG", "强场超快"]
+related: ["FROG", "key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "2023-2309.02647-extension-of-all-optical-reconstruction-method-for-isolated.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 全光重构阿秒脉冲方法的三重扩展：形变 IAP 谱相位、IR 载波包络相位与单驱动高次谐波相位
@@ -108,12 +104,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -134,3 +124,11 @@ digest_level: "fulltext"
 **适用边界**：谱强度视为已知、只重构谱相位；相位信息仅限 IAP 谱覆盖能区；最小值附近调制不可直接辨认、必须走 FT+GA 通道；弱峰（强度接近时域最小值）误差增大（52.8 vs 60.8 as）；全部为数值验证，未与实验穿透谱闭环；EQRS 为单原子响应+简单传播。
 **代表作**：Wang et al., New J. Phys. 25, 083003 (2023)（基线方法）；Wang et al., Phys. Rev. A 104, 033102 (2021)（EQRS 模型）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

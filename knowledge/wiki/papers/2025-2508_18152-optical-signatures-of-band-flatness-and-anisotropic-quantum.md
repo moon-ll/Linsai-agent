@@ -2,9 +2,9 @@
 title: "2025-2508_18152-optical-signatures-of-band-flatness-and-anisotropic-quantum"
 type: "papers"
 created: "2026-09-26T15:20:59Z"
-updated: "2026-09-28T04:59:00Z"
+updated: "2026-10-10T10:54:33Z"
 tags: []
-related: ["arpes", "pump-probe", "莫尔超晶格"]
+related: ["arpes", "general-mos2-20260905", "pump-probe", "莫尔超晶格"]
 source_raw: "2025-2508.18152-optical-signatures-of-band-flatness-and-anisotropic-quantum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,6 +103,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[general-mos2-20260905]]
 - [[pump-probe]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

@@ -71,3 +71,19 @@ review_status: "pending"
 - [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：偏置双层石墨烯高阶波混频理论——Berry 曲率与 shift vector 联合重塑 interband/intraband 通道贡献（Avetissian 组，PRB 2025）
+
+**原理**：偏置双层石墨烯（门电压/垂直电场破缺反演、打开可调带隙）的高阶波混频理论：Berry 曲率 Ω(k)（控制反常速度、影响半经典轨迹与辐射）与 shift vector（与量子度规紧密相关、刻画波包中心偏移、直接贡献非线性响应 interband 矩阵元）两个几何量共同重塑 HHG 谱中 interband 与 intraband 通道的相对权重与谱形——不能像简单抛物带模型那样把两通道独立处理；双层石墨烯的层间偏置是干净的调控旋钮，可作为分辨几何量贡献的 clean reference system（相对 TMD/莫尔更复杂几何）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 体系与物理量 | 偏置双层石墨烯高阶波混频；Berry 曲率（反常速度）+ shift vector（量子度规相关、波包中心偏移）联合重塑 interband/intraband 贡献 | 核心要点 |
+
+**适用边界**：摘要级页面（digest_level=abstract），谐波阶次范围、典型场强参数、微扰 vs 深强场 regime 未明；是否给出椭圆偏振依赖（判断 interband/intraband 的常用诊断）未确认；shift vector 与 Berry 曲率的竞争/合作在哪些谐波阶次/场强区间最显著未给；shift vector 是否对应量子度规贡献的标准定义待厘清；温度/退相干效应未纳入（室温下退相干压制 interband 相干性影响可观测性）；多周期驱动下 shift vector 的累积效应（vs CW 极限）未讨论。
+**代表作**：Avetissian 组, Berry curvature and shift vector effects at high-order wave mixing in biased bilayer graphene（PRB 111, 045415, 2025）
+*方法卡回补 2026-10-03*

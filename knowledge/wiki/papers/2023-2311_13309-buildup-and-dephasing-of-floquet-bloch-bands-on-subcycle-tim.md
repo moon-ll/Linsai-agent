@@ -2,9 +2,9 @@
 title: "2023-2311_13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim"
 type: "papers"
 created: "2026-08-29T04:56:57Z"
-updated: "2026-09-28T04:58:15Z"
+updated: "2026-10-18T04:53:22Z"
 tags: []
-related: ["Berry曲率", "FROG", "arpes", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2311.13309", "Berry曲率", "FROG", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-18T01:00:22Z"
+merged_from: ["wiki/papers/2311.13309.md"]
 ---
 
 # 亚周期时间尺度上Floquet-Bloch能带的建立与退相干
@@ -138,12 +140,66 @@ digest_level: "fulltext"
 **代表作**：Ito, Schüler, ..., Huber（Regensburg/Marburg 等）arXiv:2311.13309；Reimann 2018（亚周期 ARPES 光电流前作）；Oka-Aoki 2009/Lindner 2011（Floquet 拓扑脉络）；Ikeda 2022（Floquet-LZ 干涉）
 *方法卡回补 2026-09-27*
 
+
+## 合并自「2311.13309」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### key-transient-quantum-phase-optical-20260726
+
+**论文标题**: Buildup and dephasing of Floquet-Bloch bands on subcycle time scales（Nature 2023, DOI: 10.1038/s41586-023-05850-x）
+**作者**: S. Ito, M. Schüler, M. Meierhofer, S. Schlauderer, J. Freudenstein, J. Reimann, D. Afanasiev, K. A. Kokh, O. E. Tereshchenko, J. Güdde, M. A. Sentef, U. Höfer, R. Huber（Regensburg 等）
+**arXiv**: https://arxiv.org/abs/2311.13309
+
+### 研究问题
+Floquet 定理严格成立的前提是真正的时间周期场，但现实中飞秒/亚周期强场只持续有限个光周期。该论文核心追问：在这种条件下，"Floquet-Bloch 带"是什么时候、在多少个光周期内"长出来"的？以及它如何在亚周期时间尺度上生长、达到准稳、又因为散射到体态而被破坏？即 Floquet 态的"诞生、相干、退相干"全过程首次被直接可视化。
+
+### 研究背景
+Floquet-Bloch 态被预言可承载异质量子相，能同时承载带内电流（intraband）与带间跃迁（interband），后者正是固体 HHG 的微观引擎。然而 Floquet 动力学方面——"周期多快才形成 Floquet？""多快被破坏？"——一直停留在理论层面，缺乏时间域直接观测。本文用 Bi₂Te₃ 三维拓扑绝缘体的表面态（TSS）为平台——其 Γ 点直接带隙 > 0.3 eV，远大于 MIR 光子能量 ħΩ_MIR ≈ 0.1 eV，可阻断共振单光子带间跃迁，使 Floquet 经由 TSS Floquet 复制带的"量子桥梁"过程成为主导。
+
+### 研究方法
+实验用相位稳定的中红外（MIR）强场（峰值 0.8 MV/cm、对应入射 ~7 MV/cm）驱动 Bi₂Te₃ 表面态，结合 sub-cycle 时间分辨率的 tr-ARPES 直接拍下"瞬时能带"。理论用基于非平衡格林函数（NEGF）的全量子仿真，作为实验的微观镜面。时空扫描步长小于 1/4 光周期（≈ 100 fs 量级），对带分裂、强度分布、群速度做时序追踪。
+
+### 主要发现与核心结论
+首次以 sub-cycle ARPES 在动量空间中直接拍下 Floquet-Bloch 态的诞生全过程：在 t ≈ −60 fs 仅表现为原有 Bloch 带变陡（量子干涉尚弱）；t ≈ −50 fs 第二 MIR 场峰附近可清晰辨认边带分裂；t ≈ −40 fs 即"四分之一光周期"之内分裂强度已基本转移到左侧分支；到 t ≈ −20 fs 一半周期后，电子被加速到右侧分支、并出现第一阶 Floquet-Bloch 边带。当电子分布的高能尾巴抵达体导带（BCB），TSS 与 BCB 杂化并填充之，光电子信号在 MIR 脉冲结束后仍持续存在——即 Floquet 态"坍缩"为不可逆的体态散射。研究还发现 Floquet-Bloch 现象在仅 1 个光周期（~1 个 Ehrenfest 时间）内即可出现。
+
+### 潜在研究方向
+论文虽由 HHG 条件驱动，但指明 sub-cycle ARPES 可推广至任何具备 phase-stable 单周期脉冲的体系，未来的方向包括（i）把时间分辨率推到阿秒级以观察电子关联如何启动 Floquet 边带；（ii）跨越不同体系对比"多少周期形成 Floquet"；（iii）当体态散射发生时如何分离退相干与电子-电子散射。open question 是：在单周期条件下，电子-电子、声子-电子散射何时开始主导退相干，从而把"Floquet 定理严格性"与"实验观察短时准周期"两者之间的差距用更精细的可观测量（时间常数、依赖温度）量化。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：亚周期 tr-ARPES 直接观测 Floquet-Bloch 态的诞生-相干-退相干全过程
+
+**原理**：在 Bi₂Te₃ 三维拓扑绝缘体表面态（TSS，Γ 点直接带隙 >0.3 eV ≫ MIR 光子能量 ħΩ≈0.1 eV，阻断共振单光子跃迁）上，用相位稳定中红外强场驱动（峰值 0.8 MV/cm，入射 ~7 MV/cm）+ 亚周期时间分辨率 tr-ARPES（步长 <1/4 光周期）首次直接拍下 Floquet-Bloch 态的诞生全过程：t≈−60 fs 原 Bloch 带变陡（量子干涉弱）→ −50 fs 边带分裂可辨 → −40 fs（四分之一周期）分裂强度转移到左支 → −20 fs（半周期）电子加速到右支并出现一阶 Floquet 边带。Floquet-Bloch 现象在仅 1 个光周期（~1 个 Ehrenfest 时间）内即可出现；高能尾部抵达体导带（BCB）时 TSS-BCB 杂化填充，脉冲结束后信号持续——Floquet 态'坍缩'为不可逆体态散射。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| MIR 峰值场强 | 0.8 MV/cm（样品处；对应入射 ~7 MV/cm） | 研究方法 |
+| 驱动光子能量 | ħΩ_MIR ≈ 0.1 eV | 研究背景 |
+| 平台带隙 | >0.3 eV（Bi₂Te₃ TSS Γ 点直接带隙） | 研究背景 |
+| 时间分辨率 | <1/4 光周期（≈100 fs 量级扫描步长） | 研究方法 |
+| 边带形成时间 | 仅 1 个光周期（~1 个 Ehrenfest 时间）内出现 | 主要发现与核心结论 |
+| 时序节点 | −60 fs 变陡 → −50 fs 分裂可辨 → −40 fs 强度转移 → −20 fs 一阶边带 | 主要发现与核心结论 |
+
+**适用边界**：NEGF 全量子仿真与实验的定量对标细节（弛豫/散射参数）需读正文；单周期极限下电子-电子/声子-电子散射何时主导退相干未量化（温度依赖时间常数缺）；'多少周期形成 Floquet'的跨体系普适性未系统比较；阿秒级分辨率观察电子关联启动边带为未来方向；体态散射与退相干的分离判据未给出。
+**代表作**：Ito, Schüler, Meierhofer, ..., Sentef, Höfer & Huber, Nature (2023), doi:10.1038/s41586-023-05850-x / arXiv:2311.13309, Buildup and dephasing of Floquet-Bloch bands on subcycle time scales
+*方法卡回补 2026-10-12*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2311.13309]]
 - [[Berry曲率]]
 - [[FROG]]
 - [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]

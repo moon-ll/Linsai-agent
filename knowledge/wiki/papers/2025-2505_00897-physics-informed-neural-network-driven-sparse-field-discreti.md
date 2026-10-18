@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_00897-physics-informed-neural-network-driven-sparse-field-discreti"
 type: "papers"
 created: "2026-09-26T23:12:38Z"
-updated: "2026-09-27T04:58:19Z"
+updated: "2026-10-17T10:53:54Z"
 tags: []
-related: ["2505.00897", "强场超快", "量子几何反演"]
+related: ["2505.00897", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
 source_raw: "2025-2505.00897-physics-informed-neural-network-driven-sparse-field-discreti.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # PINN 驱动的稀疏场离散化近场声学全息方法（PINN-SFD）
@@ -97,13 +93,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2505.00897]]
-- [[强场超快]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -125,3 +114,12 @@ digest_level: "fulltext"
 **适用边界**：VP 对高频复杂模式提升细结构重建，但低频模式出现源速度回弹效应（rebound effect）；对过简单模式（如 1 阶）PINN-SFD 反而不如 C-ESM（疑似过拟合）；Nv=3 不总优于 Nv=0——NMSE 改善时 NCC 可能下降。
 **代表作**：Luan, Pezzoli, Antonacci, Sarti, arXiv:2505.00897 (2025)；基线 C-ESM + CVX 工具链
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2505.00897]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

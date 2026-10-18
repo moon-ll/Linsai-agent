@@ -1,18 +1,16 @@
 ---
-
 title: "2026-PhysRevResearch_8_013067-generation-of-isolated-white-light-attosecond-pulses-in-soli"
 type: "papers"
 created: "2026-09-26T21:19:37Z"
-updated: "2026-09-27T04:58:52Z"
+updated: "2026-10-10T18:53:32Z"
 tags: []
-related: ["固体高次谐波", "强场超快", "相位匹配"]
+related: ["Generation of isolated white-light attosecond pulses in solids", "general-mos2-20260905", "固体高次谐波", "强场超快", "相位匹配"]
 source_raw: "2026-PhysRevResearch.8.013067-generation-of-isolated-white-light-attosecond-pulses-in-soli.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -61,13 +59,6 @@ digest_level: "abstract"
   - 原始材料：2026-PhysRevResearch.8.013067-generation-of-isolated-white-light-attosecond-pulses-in-soli.md
   - 蒸馏时间：2026-09-26T21:19:05Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +76,13 @@ digest_level: "abstract"
 **适用边界**：摘要级信息：孤立性物理机制（半周期选择还是啁啾管理压缩）、能量/转换效率、晶体损伤与寿命、波段边界数值均未给出；补偿方案的材料特异性（能否推广到 MoS₂ 等二维材料）存疑。
 **代表作**：固体白光孤立阿秒脉冲（本文，摘要级，PRR 8, 013067，IOP/CAS）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Generation of isolated white-light attosecond pulses in solids]]
+- [[general-mos2-20260905]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

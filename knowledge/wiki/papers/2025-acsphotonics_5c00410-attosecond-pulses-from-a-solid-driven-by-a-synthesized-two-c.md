@@ -1,18 +1,16 @@
 ---
-
 title: "2025-acsphotonics_5c00410-attosecond-pulses-from-a-solid-driven-by-a-synthesized-two-c"
 type: "papers"
 created: "2026-09-26T20:55:46Z"
-updated: "2026-09-27T04:58:32Z"
+updated: "2026-10-10T10:54:36Z"
 tags: []
-related: ["固体高次谐波", "强场超快"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快"]
 source_raw: "2025-acsphotonics.5c00410-attosecond-pulses-from-a-solid-driven-by-a-synthesized-two-c.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -62,12 +60,6 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-27T00:00:00Z
   - 说明：本笔记基于摘要级元数据蒸馏，未读取全文；上述数值（~700 as、1 MHz、MgO）均来自原始材料，其余分析为方向性推断，confidence 相应下调，待全文精读后更新。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +70,12 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（70 行，无研究方法节），驱动强度/合成场参数未给出；不虚构参数。
 **代表作**：本文（ACS Photonics，DOI 10.1021/acsphotonics.5c00410）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[固体高次谐波]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

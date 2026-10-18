@@ -1,18 +1,16 @@
 ---
-
 title: "2024-PhysRevA_109_063104-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol"
 type: "papers"
 created: "2026-09-26T13:26:25Z"
-updated: "2026-09-27T04:58:11Z"
+updated: "2026-10-10T10:54:27Z"
 tags: []
-related: ["High-harmonic spectroscopy of strongly bound excitons in solids", "固体高次谐波", "强场超快"]
+related: ["High-harmonic spectroscopy of strongly bound excitons in solids", "general-mos2-20260905", "固体高次谐波", "强场超快"]
 source_raw: "2024-PhysRevA.109.063104-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -60,13 +58,6 @@ digest_level: "abstract"
   - 原始材料：2024-PhysRevA.109.063104-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md
   - 蒸馏时间：2026-09-26T13:25:52Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[High-harmonic spectroscopy of strongly bound excitons in solids]]
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +68,12 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（69 行，PRB 格式题录），模型参数与反演算法细节未给出。
 **代表作**：本文（Phys. Rev. A 109, 063104 (2024)）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[High-harmonic spectroscopy of strongly bound excitons in solids]]
+- [[general-mos2-20260905]]
+- [[固体高次谐波]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

@@ -1,18 +1,16 @@
 ---
-
 title: "2024-2407_19421-improved-physics-informed-neural-network-in-mitigating-gradi"
 type: "papers"
 created: "2026-09-18T11:04:39Z"
-updated: "2026-09-26T04:58:16Z"
+updated: "2026-10-03T04:53:51Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快"]
+related: ["PINN（物理信息神经网络）", "general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2024-2407.19421-improved-physics-informed-neural-network-in-mitigating-gradi.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -64,6 +62,23 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[PINN（物理信息神经网络）]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：I-PINN——缓解梯度相关失效的改进物理信息神经网络：对 PINN/IAW-PINN/IA-PINN 三基线精度提升至少一个数量级且无额外计算开销
+
+**原理**：针对 PINN 训练中的梯度相关失效（gradient-related failures，限制其求解复杂物理方程精度的主要障碍之一——刚性源项/高频振荡方程的病态损失景观中梯度信号被主导项淹没）：提出 I-PINN 改进方案，对 PINN/IAW-PINN/IA-PINN 三种基线均适用；核心声明：精度提升至少一个数量级，且不带来额外计算开销（PINN 社区'提升精度'的改进几乎都伴随 2-10 倍成本——若属实工程价值很高）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心声明 | 对 PINN/IAW-PINN/IA-PINN 三基线精度提升 ≥1 个数量级；无额外计算开销（arXiv:2407.19421，2024） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'仅一行结论性陈述，不足以支撑任何方法选型决策'），'I'的具体机制（自适应权重/梯度均衡/新激活函数/归一化）未给；测试的 PDE 与算例清单、误差范数与基线配置未明；'无额外开销'指训练还是推理成本、批量/网络规模/迭代数是否一致未说明；是否在高频振荡或刚性源项方程（强场 TDSE 类似物）上验证过未知；与 NTK 平衡/自适应损失权重等已有梯度修复路线的优劣未比较。
+**代表作**：I-PINN: Improved physics-informed neural network in mitigating gradient-related failures（arXiv:2407.19421，2024）
+*方法卡回补 2026-10-04*

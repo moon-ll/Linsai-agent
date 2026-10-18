@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
-"""课题方法素材包生成（v7.0.6 批次三）。
+"""课题方法素材包生成（v7.0.6 批次三，v7.2.30 wikilink 节点格式）。
 
 对每个活跃课题（optimizing/pending_review/drafts），按其 00 号设想的
 方法关键词匹配 KB 方法页 + 论文页方法卡（methods-backfill 产物），
-生成 03_method/kb-methods-pack.md 素材包——下轮 update_method_manual
-吸收时直接可用（方案缺装置/序列/参数细节时优先从此取材）。
+生成 03_method/kb-methods-pack.md 素材包。
+
+v7.2.30 重大改造（消费端断链修复）：
+    旧版输出是"摘要包"格式（每条 1-2KB 文本块），writer prompt 注入后
+    仅作"参考文本"使用，方案不强制引用——11 课题对 KB 94 个方法页的
+    wikilink 引用 = 0（P0-2 评估）。
+    新版改写为"wikilink 节点"格式：
+        - 每个方法页/论文卡条目用 `[[方法页slug]]` 显式节点引用
+        - 参数表行后追加 `[[出处:xxx]]` 引用
+        - writer 落盘后用 `kb_pack_wikilink_guard.py` 校验：
+            0 引用 = 警告、< 3 引用 = 不达标
+    消费端从"参考文本"升级为"可被 Obsidian 双向链接索引的节点"。
 
 用法：
     python3 scripts/kb_methods_pack.py                    # 全部活跃课题
@@ -167,27 +177,30 @@ def generate_pack(pid: str, dry_run: bool = False) -> Dict[str, Any]:
     cards = _match_paper_cards(kws)
 
     lines = [
-        f"# 课题方法素材包（KB 自动聚合）",
+        f"# 课题方法素材包（KB 自动聚合，v7.2.30 wikilink 节点格式）",
         "",
         f"- 课题：{pid}",
         f"- 生成时间：{now_utc()}",
         f"- 方法关键词：{'、'.join(kws[:14])}",
         "",
         "> 用途：update_method_manual / writer 写方案时的可实施细节来源。",
+        "> **v7.2.30 起改 wikilink 节点格式**：每条方法/参数都附 `[[方法页slug]]` 双向链接，",
+        "> writer 落盘后由 `kb_pack_wikilink_guard.py` 校验（≥3 引用为达标）。",
         "> 参数必须按参数溯源纪律标注来源；本包为 KB 索引摘要，取参数前读对应页原文。",
         "",
         f"## 一、匹配的知识库方法页（{len(pages)}）",
         "",
     ]
+    # v7.2.30: 改 wikilink 节点格式——每条用 `[[slug]]` 显式引用
     for p in pages:
-        lines.append(f"### {p['title']}")
+        lines.append(f"### [[methods/{p['stem']}|{p['title']}]]")
         lines.append(f"页：knowledge/wiki/methods/{p['stem']}.md")
         lines.append(f"摘要：{p['digest']}")
         lines.append("")
     lines.append(f"## 二、带方法卡的论文页（{len(cards)}）")
     lines.append("")
     for c in cards:
-        lines.append(f"### {c['method'] or c['page']}")
+        lines.append(f"### [[papers/{c['page']}|{c['method'] or c['page']}]]")
         lines.append(f"页：knowledge/wiki/papers/{c['page']}.md")
         if c["params_sample"]:
             lines.append(f"参数样例：{c['params_sample']}")

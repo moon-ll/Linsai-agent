@@ -1,23 +1,17 @@
 ---
-
-
 title: "Band splitting in the altermagnet CrSb (Mineev, PRB 2026)"
 type: "papers"
 created: "2026-09-27T10:54:32Z"
-updated: "2026-09-27T10:54:58Z"
+updated: "2026-10-10T10:54:46Z"
 tags: ["altermagnet", "CrSb", "spin-splitting", "magnetic-group-theory", "ultrafast-order-parameter-readout"]
-related: ["alternagnetism", "arpes", "general-order-parameter-ultrafast-readout", "pump-probe", "spin-group-symmetry", "ultrafast-magneto-optics", "强场超快"]
+related: ["alternagnetism", "arpes", "general-order-parameter-ultrafast-readout", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "spin-group-symmetry", "ultrafast-magneto-optics", "交变磁体", "强场超快"]
 source_raw: "2026-PhysRevB.114.065130-band-splitting-in-the-altermagnet-crsb.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.55
-aliases: ["PRB"]
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
-
+aliases: ["PRB"]
+digest_level: "abstract"
 ---
 
 # Band splitting in the altermagnet CrSb (Mineev, PRB 2026)
@@ -57,14 +51,33 @@ Mineev 这篇文章我必须认真读。强场超快光学这一块，对 alterm
 - 关联元数据：score_deepxiv 0.82，status pool→unseen，arxiv_id PhysRevB.114.065130
 - 待补：原文 PDF、完整 abstract、具体数值结果（abstract 为空，需调取原文）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：磁群形式体系分析交变磁体 CrSb 的能带劈裂——交换近似之外的磁群对称性额外来源（Mineev，PRB 2026）
+
+**原理**：用 magnetic-groups formalism（磁群形式体系）而非单纯空间群分析 CrSb（零净磁化但有自旋分裂能带的典型 altermagnet）：空间群只允许平庸的自旋简并解除，磁群能捕捉'自旋空间+晶格空间'联合操作产生的新对称约束；核心论断：交换近似之外 CrSb 的 band splitting 存在额外来源——该部分由磁群对称性决定，是 altermagnet 的 signature、与普通反铁磁的根本区别；物理图像：Néel 矢量连接两套子晶格，磁点群允许 spin-up/down 按特定对称模式（典型 d-wave/g-wave 节点结构）在动量空间分裂，不能被简单海森堡交换还原；对称性起源的劈裂对超快激发下的序参量动力学极敏感（光场极化/应力脉冲/强 THz 驱动破缺磁群对称立即反映在 spin-splitting 可探测信号中）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 理论框架 | 磁群形式体系（magnetic-group formalism）；交换近似之外磁群对称性决定的额外 band splitting（altermagnet signature） | 核心要点 |
+
+**适用边界**：摘要级页面且 abstract 为空（本页自注'核心信息来自标题级 metadata + 二次笔记'），磁群贡献劈裂的定量量级（meV 或更大）、在布里渊区哪些节点最显著、对 Néel 矢量重取向的非平庸响应均需从正文挖；CrSb 已知自旋重取向（spin-flop）下哪个 Néel 取向劈裂最强未明；'纯交换劈裂'与'磁群附加劈裂'的可区分观测（动量点/光学张量元）未给；磁群形式对 d/g/i-wave 各体系的统一性（vs CrSb 六角结构特殊性）未确认；强 THz/中红外瞬时破缺磁群后劈裂瞬态演化的动态接口留给实验。
+**代表作**：Mineev, Band splitting in the altermagnet CrSb（磁群形式体系，PRB 114, 065130, 2026，deepxiv 0.82）
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[alternagnetism]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
 - [[pump-probe]]
 - [[spin-group-symmetry]]
 - [[ultrafast-magneto-optics]]
+- [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

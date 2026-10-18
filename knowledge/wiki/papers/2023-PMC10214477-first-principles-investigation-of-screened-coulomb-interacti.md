@@ -63,3 +63,21 @@ digest_level: "abstract"
 - [[强场超快]]
 - [[电荷密度波]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：RPA+cRPA 有效相互作用提取与 GW+EDMFT 关联电子结构计算
+
+**原理**：计算低温 CCDW 相 TaS₂ 的屏蔽库仑相互作用与关联修正电子结构。核心机制：以 RPA+cRPA 定量提取有效 U/V 相互作用参数（层内/层间分辨），再以 GW+EDMFT 作为关联电子结构的基准方法——把'关联强度'从输入参数变为可从屏蔽相互作用微观计算定量得到的量。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 有效相互作用参数 | U、V（RPA+cRPA 提取；具体数值页面未给出） | 核心要点 |
+| 基准方法 | GW+EDMFT（关联修正电子结构） | 核心要点 |
+| 体系 | 低温 CCDW 相 TaS₂（层状过渡金属硫族化合物） | 核心要点 |
+
+**适用边界**：页面自注'论文摘要原文缺失（abstract 为空）'：U/V 具体取值、谱函数、带隙修正幅度均未给出，不做推断。cRPA 在 CCDW 对称性破缺背景下 Wannier 基组选择对 U/V 提取鲁棒性的影响、GW+EDMFT 对费米面嵌套图像的修正，均需回原文确认。
+**代表作**：Kim, Jeong & Han, First principles investigation of screened Coulomb interaction and electronic structure of low-temperature phase TaS2 (2023), PMC10214477
+*方法卡回补 2026-10-04*

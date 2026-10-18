@@ -63,3 +63,19 @@ review_status: "pending"
 - [[强场超快]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：教学综述——量子材料中的量子几何：QGT 实部（度规）与虚部（曲率）在光学响应/平带超流/Landau 能级/FQH/自旋刚度/激子凝聚中的统一呈现（npj Computational Materials 2025）
+
+**原理**：把量子几何张量（QGT）的应用面铺开的 tutorial-style 教学综述：QGT 实部（量子度规）刻画邻近态的距离/失真敏感度，虚部（Berry 曲率）刻画几何相位/拓扑——很多响应函数里二者同时出现但机制不同；核心内容线：①光学响应中的 metric 痕迹——metric 经 interband 跃迁矩阵元进入线性与非线性光学电导（quantum metric dipole 机制：线性吸收/SHG/光整流均含纯几何贡献）；②平带与超流刚度——色散平到极限时 BCS 超流密度为零、metric 提供 geometric superfluid weight（解释 magic-angle graphene 平带超导）；③Landau 能级与分数量子霍尔——metric 在 LL 展平/分数化激发几何描述中的结构角色、对 FCI 稳定性判据的直接影响；④自旋刚度与激子凝聚——相变临界行为对 metric 尺度依赖敏感；把不同物理子领域用同一套 QGT 语言串起来（组内学生入门 metric 概念的参考文本）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 综述定位 | QGT 双部分（度规/曲率）× 多子领域（光学响应/平带超流/LL-FQH/自旋刚度/激子凝聚）教学综述 | 核心要点 |
+
+**适用边界**：摘要级页面（digest_level=abstract），基本在平衡态框架下讨论几何响应——非平衡下 metric 如何定义/是否仍为良好可观测量/瞬态几何在 pump-probe 中如何读出均为 open（本提案想触碰的核心）；几何贡献 vs 色散贡献的可分性（实验上能否'纯几何'测量还是只能模型反推）未触及；平带极限的 metric dominance 判据（几何主导 vs 常规 BCS 主导的量化边界）未统一；激子凝聚的 metric 物理在 transient excitonic insulator 中的独立测量方案未给；QGT 框架定义在绝热/线性响应假设下——推到 high-field/non-perturbative/Keldysh 体系是否还成立为必须思考的理论拓展方向。
+**代表作**：Quantum geometry in quantum materials（QGT 教学综述，npj Computational Materials, s41535-025-00801-3, 2025）
+*方法卡回补 2026-10-04*

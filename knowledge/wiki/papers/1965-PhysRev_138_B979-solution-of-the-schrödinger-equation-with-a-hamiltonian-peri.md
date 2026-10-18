@@ -1,18 +1,16 @@
 ---
-
 title: "1965-PhysRev_138_B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri"
 type: "papers"
 created: "2026-09-26T13:39:37Z"
-updated: "2026-09-27T04:57:57Z"
+updated: "2026-10-03T10:55:24Z"
 tags: []
-related: ["强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
 source_raw: "1965-PhysRev.138.B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -63,5 +61,22 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Shirley 1965——含时周期哈密顿量的薛定谔方程求解（Floquet 形式体系奠基作，被引 3800+）
+
+**原理**：Floquet 形式体系的奠基论文：对时间周期性 H(t+T)=H(t) 的哈密顿量，利用 Floquet 定理将含时薛定谔方程映射为准能量（quasi-energy）本征值问题——含时系统的'定态'被 Floquet 模式取代，准能量定义在模 ℏω 的 Brillouin 区结构上；方法地位：处理周期驱动量子系统的标准形式体系，后续 Floquet 工程、强场微扰论、dressed-state 图像均建立在其上——几代强场理论工作的公共语言。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 问题设定 | H(t+T)=H(t) 周期哈密顿量 → Floquet 准能量本征值问题；被引 3800 余次（Phys. Rev. 138, B979, 1965） | 核心要点 |
+
+**适用边界**：摘要在原始材料中为空（本页自注'基于元数据与领域常识，精读全文前不宜作为引证依据'），具体 Floquet 哈密顿量构造、规范选择处理、高频极限讨论未核实；准能量本征值问题截断光子数后维度膨胀、强场区数值成本不低（现代直接 TDSE 数值积分已在多数实际计算中替代解析 Floquet 处理，但概念框架不可替代）；是否讨论了与高频展开（van Vleck/Magnus）的衔接未确认。
+**代表作**：J. H. Shirley, Solution of the Schrödinger Equation with a Hamiltonian Periodic in Time（Phys. Rev. 138, B979, 1965，Floquet 形式体系奠基）
+*方法卡回补 2026-10-04*

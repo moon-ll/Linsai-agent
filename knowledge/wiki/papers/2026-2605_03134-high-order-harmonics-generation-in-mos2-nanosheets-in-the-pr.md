@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_03134-high-order-harmonics-generation-in-mos2-nanosheets-in-the-pr"
 type: "papers"
 created: "2026-09-26T21:45:07Z"
-updated: "2026-09-27T04:58:43Z"
+updated: "2026-10-10T10:54:41Z"
 tags: []
-related: ["强场超快"]
+related: ["general-mos2-20260905", "强场超快"]
 source_raw: "2026-2605.03134-high-order-harmonics-generation-in-mos2-nanosheets-in-the-pr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Bayesian 推断的置信度建模：从不确定性源到稀疏估计（SoU 框架）
@@ -123,11 +119,6 @@ digest_level: "fulltext"
   - ⚠ 元数据/全文错配：条目标题与摘要指向"MoS₂ 纳米片 + CdSe/CdSe/V₂O₅ 量子点 HHG"实验论文，实际全文为 Rosa、Arbel、Nguyen 的贝叶斯统计论文（arXiv:2605.03134v1 [stat.ME], 2026-05-04）；DOI 为空、作者仅记"Various authors"。以上元数据保持原样并在此标注，建议知识库维护流程人工核查拆分该条目。
   - 全文在 §4.2 线性回归实验中段截断，logistic 回归、BNN 两节及补充材料内容不可得，相应要素如实标注"不可得"，未做填充。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -138,3 +129,10 @@ digest_level: "fulltext"
 **适用边界**：页面为方法学论文（变分推断框架），HHG 物理参数在后续。
 **代表作**：本文（arXiv:2605.03134）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-mos2-20260905]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

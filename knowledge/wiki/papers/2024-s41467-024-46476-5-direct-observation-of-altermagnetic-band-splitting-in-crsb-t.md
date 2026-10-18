@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s41467-024-46476-5-direct-observation-of-altermagnetic-band-splitting-in-crsb-t"
 type: "papers"
 created: "2026-09-26T21:32:24Z"
-updated: "2026-09-27T04:58:14Z"
+updated: "2026-10-03T10:55:30Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["arpes", "general-new-idea-20260822", "强场超快"]
 source_raw: "2024-s41467-024-46476-5-direct-observation-of-altermagnetic-band-splitting-in-crsb-t.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-024-46476"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -69,5 +65,22 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[arpes]]
+- [[general-new-idea-20260822]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：软 X 射线 ARPES 直接观测 CrSb(100) 薄膜的交变磁能带劈裂——Q–P 低对称路径 ~0.6 eV、费米能级附近（Reimers, Šmejkal 等，Nature Communications 2024）
+
+**原理**：交变磁性作为'第三类磁性'在动量分辨能谱层面的直接证据：软 X 射线 ARPES 在 CrSb(100) 薄膜的 Q–P 低对称动量路径上直接观测到约 0.6 eV 的交变磁带劈裂，且位于费米能级附近——0.6 eV 量级意味着这是足够大、可与输运和超快过程实质耦合的能级结构特征（非需超高分辨率抠取的精细效应）；劈裂是动量选择性的（反铁磁但无传统自旋简并）——超快光场泵浦下电子激发沿特定动量路径产生空间与能量分离的自旋通道，为超快自旋输运/自旋流产生/太赫兹自旋注入提供新物理手柄；宿主为薄膜形态（器件集成关键前提）；作者含 Šmejkal（交变磁性理论提出者，理论-实验同队）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 核心观测 | 软 X 射线 ARPES：CrSb(100) 薄膜 Q–P 低对称路径 ~0.6 eV 交变磁带劈裂（费米能级附近） | 核心要点 |
+
+**适用边界**：摘要级页面（本页自注'以元数据明确给出的观测事实为限'），0.6 eV 劈裂的完整动量依赖图谱、温度依赖、与 Néel 温度的关系均无摘要级证据；劈裂支的自旋纹理（自旋群对称性保护的自旋极化方向）体现方式未明；薄膜磁基态（单畴/多畴）与交变磁畴光激发动力学（翻转时间尺度）完全未知；薄膜衬底与应变对劈裂大小的调制（应变/光场协同调控方案空间）待查；无超快测量内容（超快关联为推断）。
+**代表作**：Reimers, Šmejkal 等, Direct observation of altermagnetic band splitting in CrSb thin films（软 X 射线 ARPES，Nature Communications, s41467-024-46476-5, 2024）
+*方法卡回补 2026-10-04*

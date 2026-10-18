@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2508_14212-a-unified-perspective-of-high-harmonic-generation-in-gases-a"
 type: "papers"
 created: "2026-09-26T14:41:32Z"
-updated: "2026-09-27T04:58:24Z"
+updated: "2026-10-17T10:53:57Z"
 tags: []
-related: ["2508.14212", "FROG", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
+related: ["2508.14212", "FROG", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2508.14212-a-unified-perspective-of-high-harmonic-generation-in-gases-a.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 气体与固体高次谐波产生的统一视角
@@ -98,16 +94,6 @@ digest_level: "fulltext"
   - arXiv:2508.14212v1 [physics.atom-ph]（2025-08-19；标注日期 2025-10-21，作者信息以 frontmatter 为准：Thorpe, Boroumand, Bart, Wang, Vampa, Brabec，University of Ottawa + NRC Canada）
   - 注：正文 Fig.1 图注与 Fig.2 描述中波长在 3.05 μm/3.15 μm 两处不一致，数值已按原文各自保留并标注；交叉能量 5.195 eV 为原文给出的线性拟合结果
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2508.14212]]
-- [[FROG]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -124,3 +110,15 @@ digest_level: "fulltext"
 **适用边界**：强场近似+偶极近似；Ansatz 限基态+单连续态通道；缓变一阶展开（非绝热强场区近似）。
 **代表作**：本文（arXiv:2508.14212）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2508.14212]]
+- [[FROG]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

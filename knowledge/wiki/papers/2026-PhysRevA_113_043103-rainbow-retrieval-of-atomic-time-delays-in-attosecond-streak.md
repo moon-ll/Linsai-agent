@@ -1,18 +1,16 @@
 ---
-
 title: "2026-PhysRevA_113_043103-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak"
 type: "papers"
 created: "2026-09-26T14:03:29Z"
-updated: "2026-09-27T04:58:51Z"
+updated: "2026-10-10T10:54:46Z"
 tags: []
-related: ["强场超快", "阿秒条纹相机"]
+related: ["Rainbow retrieval of atomic time delays in attosecond streaking", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2026-PhysRevA.113.043103-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -59,12 +57,6 @@ digest_level: "abstract"
   - 原始材料：2026-PhysRevA.113.043103-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak.md
   - 蒸馏时间：2026-09-26T14:02:54Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +74,12 @@ digest_level: "abstract"
 **适用边界**：摘要级信息：反演算法细节、误差分析与收敛条件、多通道串扰的定量处理（Ar satellite、Xe 多壳层）均未给出；带宽与能量分辨率的权衡未提及；仅在三原子上验证，向分子体系推广的退化模式未覆盖。
 **代表作**：He/Ar/Xe 基准原子条纹反演（本文，摘要级，PRA 113, 043103）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Rainbow retrieval of atomic time delays in attosecond streaking]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

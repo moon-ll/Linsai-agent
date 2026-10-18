@@ -2,9 +2,9 @@
 title: "2025-2506_07445-circular-rabbitt-goes-under-threshold"
 type: "papers"
 created: "2026-08-29T10:44:40Z"
-updated: "2026-09-28T04:58:51Z"
+updated: "2026-10-10T10:54:32Z"
 tags: []
-related: ["Berry曲率", "RABBITT", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2506.07445", "Berry曲率", "RABBITT", "general-mos2-20260905", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2025-2506.07445-circular-rabbitt-goes-under-threshold.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-04T01:00:47Z"
+merged_from: ["wiki/papers/2506.07445.md"]
 ---
 
 # Circular RABBITT goes under threshold: 圆偏振阈下RABBITT与离散激发探测
@@ -183,11 +185,41 @@ cuRABBITT+彩虹分析实现在扩展光电子能量范围（~0-15 eV）内的�
 **适用边界**：纯理论单电子近似验证（TDSE+Green函数，稀有气体闭壳层原子），多电子关联、开放壳层/分子体系普适性待验，且200 nm波段需频率转换光源、800 nm波段无法分辨完整里德伯序列。
 *方法卡回补 2026-09-27*
 
+
+## 合并自「2506.07445」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-mos2-20260905
+
+### 研究问题（Research Question）
+论文提出一种新型阿秒干涉测量方法——阈值下圆偏振 RABBITT（cuRABBITT），目标是将传统 RABBITT 从电离阈值之上（连续态）推广到阈值之下（束缚态离散激发），并通过圆偏振配置实现极化分辨的共振动力学探测，从而首次实现束缚态共振的连续谱映射。
+
+### 研究背景（Background）
+传统 RABBITT 自 Klünder 2011 年起被广泛用于电离延迟测量，但仅能探测电离阈值以上的连续态；近期 uRABBITT（Swoboda 2010、Kheifets 2021、Neoricić 2022）将研究扩展到阈值以下的束缚态离散激发，但只支持线偏振；圆偏振 RABBITT 由 Kheifets 2024 提出用于通道分辨，但阈值下行为尚未探索；Fano 1961 年的 propensity rule 描述单光子电离中离散-连续耦合的相位行为，本工作将其拓展到双光子阈值下情形。
+
+### 研究方法（Methods）
+方法学基础是用时变激光场（XUV 阿秒脉冲串 + 弱 IR 探测场）求解时间相关薛定谔方程（TDSE），结合格林函数理论；在原子（He、Ar、Xe）上做数值模拟；定义 XUV+IR 与 XUV-only 振幅差分离双光子电离通道；通过宽带"彩虹"光谱分析（rainbow RABBITT）一次性解析所有边带；阈值下则将束缚态作为共振嵌入连续谱，借助对数 Hilbert 变换（LHT）即 Kramers-Kronig 关系把振幅与相位联系起来。
+
+### 主要发现与核心结论（Main Results）
+(1) 在 He、Ar 上观察到强共振结构，对应束缚态 np 系列激发；(2) 在 Xe 上首次在双光子阈值下过程中识别出类 Cooper 极小值；(3) 圆偏振配置提供了线偏振无法获取的极化分辨通道选择能力；(4) 借助 LHT/Kramers-Kronig 关系成功连接双光子共振电离的振幅与相位，是该关系首次被用于双光子过程；(5) 方法将 Fano propensity rule 扩展到阈值下领域并实现连续谱映射，无需逐个调节激光频率。
+
+### 潜在研究方向（Future Directions）
+目前仅在原子和简单对称分子上验证，扩展到复杂多电子原子与不对称分子需要更大的多组态基组；偶宇称分离虽然在理论中可行但实验上难以实现，未来可通过光电子波包角分布分离 XUV+IR 与 XUV-only 分量；arXiv v3（2026 年 2 月）显示该方法正在向圆偏振驱动下的 RABBITT 进一步发展；开放问题包括阈值下相位如何随激光强度重整、共振-共振干涉的相位提取极限、以及向分子轨道层析成像的推广。
+
+---
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.07445]]
 - [[Berry曲率]]
 - [[RABBITT]]
+- [[general-mos2-20260905]]
 - [[莫尔超晶格]]
 - [[量子度规]]
 - [[高次谐波产生]]

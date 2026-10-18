@@ -2,9 +2,9 @@
 title: "2024-2408_09543-nonlinear-planar-magnetotransport-as-a-probe-of-the-quantum"
 type: "papers"
 created: "2026-09-26T22:47:10Z"
-updated: "2026-09-28T04:58:26Z"
+updated: "2026-10-18T04:53:25Z"
 tags: []
-related: ["2408.09543", "强场超快", "拓扑绝缘体", "量子度规"]
+related: ["2407.06659", "2408.09543", "key-transient-quantum-phase-optical-20260726", "具有自旋-动量锁定电子的量子度规", "强场超快", "拓扑绝缘体", "量子度规"]
 source_raw: "2024-2408.09543-nonlinear-planar-magnetotransport-as-a-probe-of-the-quantum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,7 +139,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2407.06659]]
 - [[2408.09543]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[具有自旋-动量锁定电子的量子度规]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[量子度规]]
