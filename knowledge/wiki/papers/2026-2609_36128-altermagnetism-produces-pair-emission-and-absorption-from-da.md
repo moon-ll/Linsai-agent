@@ -2,9 +2,9 @@
 title: "Altermagnetism Produces Pair Emission and Absorption from Dark Excitons and Magnons in La2O3Mn2Se2"
 type: "papers"
 created: "2026-10-17T04:54:05Z"
-updated: "2026-10-17T04:56:31Z"
+updated: "2026-10-19T04:53:22Z"
 tags: ["altermagnetism", "dark-exciton", "magnon", "antiferromagnet", "ultrafast-spectroscopy", "strong-field-optics"]
-related: ["La2O3Mn2Se2", "altermagnetic order", "exciton-magnon coupling", "pump-probe", "pump-probe spectroscopy", "spin correlation function", "强场超快"]
+related: ["La2O3Mn2Se2", "altermagnetic order", "exciton-magnon coupling", "pump-probe", "pump-probe spectroscopy", "spin correlation function", "交变磁体", "强场超快"]
 source_raw: "2026-2609.36128-altermagnetism-produces-pair-emission-and-absorption-from-da.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -62,6 +62,17 @@ review_status: "pending"
 - 原始材料：2026-2609.36128-altermagnetism-produces-pair-emission-and-absorption-from-da.md
 - 蒸馏时间：2026-10-17T04:54:05Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁性解禁暗激子-磁振子对发射/吸收（La₂O₃Mn₂Se₂ 光学光谱+第一性原理）
+
+**原理**：在交变磁体 La₂O₃Mn₂Se₂ 的光学光谱中观测暗激子-磁振子边带（吸收/发射同时产生激子+磁振子准粒子对）：偶极禁戒的暗激子跃迁被交变磁 d 轨道自旋劈裂对称性解禁；发光强度随自旋-自旋关联函数变化——建立激子-磁振子光谱作为反铁磁/交变磁序的全光识别新途径（光学跃迁强度本身成为磁序探针）；光学光谱与 DFT 磁基态确认组合。
+
+**适用边界**：摘要级（Néel 温度/边带能量位置与强度/激发条件均未给出）；'全时自旋-自旋关联子'的时间口径（时域分辨还是稳态积分、µs 还是 fs/ps）未明——直接决定超快可观测性；边带与磁振子色散（INS）的对应、温度依赖（T_N 以上消失检验）、偏振选择定则、样品形态均待正文。
+**代表作**：arXiv:2609.36128
+*方法卡回补 2026-10-18*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -71,5 +82,6 @@ review_status: "pending"
 - [[pump-probe]]
 - [[pump-probe spectroscopy]]
 - [[spin correlation function]]
+- [[交变磁体]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

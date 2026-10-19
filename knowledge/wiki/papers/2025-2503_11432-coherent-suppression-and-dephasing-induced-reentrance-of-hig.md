@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_11432-coherent-suppression-and-dephasing-induced-reentrance-of-hig"
 type: "papers"
 created: "2026-09-26T11:55:52Z"
-updated: "2026-09-27T04:58:17Z"
+updated: "2026-10-19T10:53:24Z"
 tags: []
-related: ["三步模型", "拓扑绝缘体"]
+related: ["2503.11432", "三步模型", "拓扑绝缘体"]
 source_raw: "2025-2503.11432-coherent-suppression-and-dephasing-induced-reentrance-of-hig.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Coherent suppression and dephasing-induced reentrance of high harmonics in gapped Dirac materials
@@ -73,12 +69,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -98,3 +88,11 @@ digest_level: "fulltext"
 **适用边界**：massive Dirac 模型无法捕捉石墨烯六重偏振依赖、Weyl 半金属布居不对称等细节；BLG 为玩具模型（手性+动量无关带隙），未含莫尔平带等真实结构效应；退相干为唯象 T₂ 建模、未做微观多体处理；reentrance 标度在 τ₂ ≲ 2 高退相干区偏离 1/τ₂²（微观机制不清）；三能带/多能带体系、Berry 曲率与量子几何对相消条件的修正、无序/缺陷影响、强关联下 diabatic 图像有效性均未展开；实验验证（共振光掺杂调控退相干、从 1/τ₂² 标度反演 T₂）尚未完成。
 **代表作**：Coherent suppression and dephasing-induced reentrance of high harmonics in gapped Dirac materials（arXiv:2503.11432，蒸馏自全文 deep-read）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2503.11432]]
+- [[三步模型]]
+- [[拓扑绝缘体]]
+<!-- /linsai-wikilinks -->

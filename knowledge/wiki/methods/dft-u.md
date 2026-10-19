@@ -2,9 +2,9 @@
 title: "DFT+U 第一性原理能带计算（含自旋轨道耦合）"
 type: "methods"
 created: "2026-10-16T16:46:33Z"
-updated: "2026-10-16T16:46:33Z"
+updated: "2026-10-18T18:53:38Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["2512.23904"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -37,5 +37,5 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2512.23904]]
 <!-- /linsai-wikilinks -->

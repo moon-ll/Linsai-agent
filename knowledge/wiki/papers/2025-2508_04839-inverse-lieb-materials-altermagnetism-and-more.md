@@ -2,9 +2,9 @@
 title: "Inverse Lieb Materials: Altermagnetism and More"
 type: "papers"
 created: "2026-10-17T01:29:57Z"
-updated: "2026-10-17T01:30:52Z"
+updated: "2026-10-18T18:53:45Z"
 tags: ["反铁磁", "交替磁体", "Lieb格子", "DFT计算", "强场超快"]
-related: ["arpes", "general-new-idea-20260822", "交替磁性", "强场超快", "自旋电子学", "超快磁学", "逆Lieb格子"]
+related: ["arpes", "general-new-idea-20260822", "交变磁体", "交替磁性", "强场超快", "自旋电子学", "超快磁学", "逆Lieb格子"]
 source_raw: "2025-2508.04839-inverse-lieb-materials-altermagnetism-and-more.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -51,17 +51,6 @@ review_status: "pending"
 - arXiv ID: 2508.04839
 - 蒸馏时间：2026-10-17T01:29:57Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交替磁性]]
-- [[强场超快]]
-- [[自旋电子学]]
-- [[超快磁学]]
-- [[逆Lieb格子]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +67,16 @@ review_status: "pending"
 **适用边界**：摘要级；DFT 泛函层级（GGA+U vs 杂化）未给出；单晶合成与 T_N 实验验证状态未知；布里渊区自旋劈裂最强的 k 点位置（时间分辨 ARPES 最佳窗口）未披露；子格选择性光学激发的选择定则是否存在未探讨。
 **代表作**：arXiv:2508.04839
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[交替磁性]]
+- [[强场超快]]
+- [[自旋电子学]]
+- [[超快磁学]]
+- [[逆Lieb格子]]
+<!-- /linsai-wikilinks -->

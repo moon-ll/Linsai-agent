@@ -2,9 +2,9 @@
 title: "circular-dichroism"
 type: "methods"
 created: "2026-09-12T06:40:34Z"
-updated: "2026-10-17T18:52:52Z"
+updated: "2026-10-19T04:53:11Z"
 tags: ["方法学", "type/method"]
-related: ["1807.01616", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2503.02533", "2510.16672", "2607.08829", "2610.15251", "Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators", "交变磁体", "强场超快", "扭转范德华晶体中高次谐波生成的相位匹配", "相位匹配", "系统化映射交变磁体的磁振子：圆偏振共振非弹性 X 射线的圆二色方法", "自由电子激光", "高次谐波产生"]
+related: ["1807.01616", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2402.13947", "2503.02533", "2510.16672", "2607.08829", "2610.15251", "Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators", "交变磁体", "强场超快", "扭转范德华晶体中高次谐波生成的相位匹配", "相位匹配", "系统化映射交变磁体的磁振子：圆偏振共振非弹性 X 射线的圆二色方法", "自由电子激光", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -62,6 +62,7 @@ aliases: ["circular dichroism", "CD spectroscopy", "圆二色", "圆二色谱", 
 
 - [[1807.01616]]
 - [[2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids]]
+- [[2402.13947]]
 - [[2503.02533]]
 - [[2510.16672]]
 - [[2607.08829]]

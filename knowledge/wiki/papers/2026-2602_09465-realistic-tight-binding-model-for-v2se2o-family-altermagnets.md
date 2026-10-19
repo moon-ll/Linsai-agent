@@ -2,9 +2,9 @@
 title: "V2Se2O 家族反铁磁体的现实紧束缚模型（论文精读）"
 type: "papers"
 created: "2026-10-17T04:55:08Z"
-updated: "2026-10-17T04:56:28Z"
+updated: "2026-10-18T18:53:47Z"
 tags: ["altermagnet", "tight-binding", "V2Se2O", "d-wave AF", "spin-momentum locking", "第一性原理"]
-related: ["tight-binding-model", "压电磁霍尔效应", "反铁磁自旋电子学", "强场超快", "强场超快光谱", "紧束缚建模"]
+related: ["tight-binding-model", "交变磁体", "压电磁霍尔效应", "反铁磁自旋电子学", "强场超快", "强场超快光谱", "紧束缚建模"]
 source_raw: "2026-2602.09465-realistic-tight-binding-model-for-v2se2o-family-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -58,10 +58,22 @@ review_status: "pending"
 - 作者：Cheng, Gao, Peng, Wan, Liu（2026）
 - 蒸馏时间：2026-10-17T04:55:08Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：V₂Se₂O 家族 d 波交变磁体的对称性自洽紧束缚模型（六材料批量建模）
+
+**原理**：从第一性原理参数化构建使模型结构性尊重晶体对称性（而非事后拟合）的紧束缚 Hamiltonian，同一流程批量处理六种 V₂Se₂O 家族 d 波层状交变磁体，成功再现晶体-对称性配对的自旋动量锁定（d 波指纹）与压电磁霍尔效应（应力-霍尔耦合）——提供可移植的 TB 模型供动力学/外场响应/输运研究直接接入。
+
+**适用边界**：题录级（confidence 0.45，带隙/劈裂大小/拟合误差均未给）；Slater-Koster 式还是 Wannier 投影式未明；光学间隙附近能区可信度需看拟合误差分布；SOC 纳入方式（第一性原理直含 vs 后处理）决定强场 spin-flip 通道估算可信度；压电磁霍尔效应的实验验证状态未知。
+**代表作**：arXiv:2602.09465（Cheng/Gao/Peng/Wan/Liu, 2026）
+*方法卡回补 2026-10-18*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[tight-binding-model]]
+- [[交变磁体]]
 - [[压电磁霍尔效应]]
 - [[反铁磁自旋电子学]]
 - [[强场超快]]

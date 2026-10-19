@@ -2,9 +2,9 @@
 title: "Ultrafast laser-stimulated field emission from a metal: a non-equilibrium Green's functions approach"
 type: "papers"
 created: "2026-10-17T10:53:01Z"
-updated: "2026-10-17T10:54:12Z"
+updated: "2026-10-18T18:53:50Z"
 tags: ["强场发射", "非平衡态动力学", "非平衡格林函数", "金属纳米尖", "多光子发射", "电子关联", "相干电子脉冲"]
-related: ["光场-物质界面动力学", "多体强关联动力学", "强场超快", "强场超快光学", "纳米尖场发射", "非平衡格林函数方法"]
+related: ["pump-probe", "光场-物质界面动力学", "多体强关联动力学", "强场超快", "强场超快光学", "纳米尖场发射", "非平衡格林函数方法"]
 source_raw: "2026-2610.13251-ultrafast-laser-stimulated-field-emission-from-a-m.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -62,16 +62,6 @@ review_status: "pending"
 - 原始材料：2026-2610.13251-ultrafast-laser-stimulated-field-emission-from-a-m.md
 - 蒸馏时间：2026-10-17T10:53:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[光场-物质界面动力学]]
-- [[多体强关联动力学]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[纳米尖场发射]]
-- [[非平衡格林函数方法]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +72,15 @@ review_status: "pending"
 **适用边界**：一维模型（真实纳米尖近场增强与 3D 态密度未涵盖）；tip–vacuum 微扰处理的适用场强/频率/曲率边界未定；动态反作用是否引入 Floquet-like 边带及其与 ATI 谱形的区分未给出；第二玻恩近似对强场多体雪崩激发的适用性存疑；温度依赖与 pump-probe 时域可观测量未涉及。
 **代表作**：arXiv:2610.13251（D'Onofrio/Avella/Eckstein）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[光场-物质界面动力学]]
+- [[多体强关联动力学]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[纳米尖场发射]]
+- [[非平衡格林函数方法]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "压力可调的反常磁体La2O3Mn2Se2中的电子与磁振子输运"
 type: "papers"
 created: "2026-10-17T04:50:55Z"
-updated: "2026-10-17T04:56:30Z"
+updated: "2026-10-18T18:53:49Z"
 tags: ["反常磁体", "高压调控", "磁振子输运", "贝里曲率", "自旋塞贝克", "DFT计算"]
-related: ["Berry曲率", "arpes", "压致相变", "反常磁性", "强场超快", "强场超快磁光探测", "自旋海森堡模型", "贝里曲率反常霍尔"]
+related: ["Berry曲率", "arpes", "交变磁体", "压致相变", "反常磁性", "强场超快", "强场超快磁光探测", "自旋海森堡模型", "贝里曲率反常霍尔"]
 source_raw: "2026-2608.04184-pressure-tunable-electronic-and-magnonic-transport-in-alterm.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,18 +55,6 @@ review_status: "pending"
 - 原始材料：2026-2608.04184-pressure-tunable-electronic-and-magnonic-transport-in-alterm.md
 - 蒸馏时间：2026-10-17T04:50:55Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[arpes]]
-- [[压致相变]]
-- [[反常磁性]]
-- [[强场超快]]
-- [[强场超快磁光探测]]
-- [[自旋海森堡模型]]
-- [[贝里曲率反常霍尔]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +72,17 @@ review_status: "pending"
 **适用边界**：纯计算研究（摘要级无实验）；AHC 符号反转的微观机制（节点线 Berry 反转 vs 多通道抵消）未做动量分解；自旋塞贝克增强与声子-磁振子散射/各向异性 gap 变化的归因未拆分；对 DFT 参数（U/泛函）敏感性未评估；压力-温度联合相图未涉及。
 **代表作**：arXiv:2608.04184
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[arpes]]
+- [[交变磁体]]
+- [[压致相变]]
+- [[反常磁性]]
+- [[强场超快]]
+- [[强场超快磁光探测]]
+- [[自旋海森堡模型]]
+- [[贝里曲率反常霍尔]]
+<!-- /linsai-wikilinks -->

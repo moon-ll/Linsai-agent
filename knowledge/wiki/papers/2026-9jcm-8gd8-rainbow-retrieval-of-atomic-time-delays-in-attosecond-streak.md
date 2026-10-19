@@ -2,9 +2,9 @@
 title: "Rainbow retrieval of atomic time delays in attosecond streaking"
 type: "papers"
 created: "2026-10-18T04:51:41Z"
-updated: "2026-10-18T04:53:40Z"
+updated: "2026-10-18T18:53:50Z"
 tags: ["阿秒条纹", "原子时间延迟", "电离相位", "rainbow retrieval", "Kheifets组"]
-related: ["Cooper minimum", "Coulomb phase", "atomic time delay", "attosecond streaking", "rainbow scattering analysis", "shape resonance", "强场超快"]
+related: ["Cooper minimum", "Coulomb phase", "RABBITT", "atomic time delay", "attosecond streaking", "rainbow scattering analysis", "shape resonance", "强场超快"]
 source_raw: "2026-9jcm-8gd8-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -52,11 +52,23 @@ review_status: "pending"
 - 原始材料：2026-9jcm-8gd8-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak.md
 - 蒸馏时间：2026-10-18T04:51:41Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：rainbow retrieval：阿秒条纹原子时间延迟的连续提取
+
+**原理**：把 rainbow 散射中从 Airy 结构反推相位的思路移植到阿秒条纹：对整条宽带 XUV 条纹轨迹做整体分析（替代逐能量点拟合条纹中心位移），连续提取覆盖宽光电子能量范围的电离相位与原子时间延迟 τ(E)；在 He 1s（低能区 Coulomb 相）、Ar 3p（Cooper 极小附近相位剧变）、Xe 4d（巨型形状共振延迟峰）三类基准靶上系统验证，天然给出连续 τ(E) 曲线。
+
+**适用边界**：题录级（has_pdf=false，页面 arXiv 栏为 deepxiv 编号 9jcm-8gd8，标准 arXiv 号待溯源）；Cooper 极小等相位剧变区对模型假设（参考势/交换/关联）的敏感性与误差传递未定量；与 RABBITT 双光子路线的 Wigner 延迟定义自洽性未解决（社区争议中）；分子取向/振动平均体系的推广未验证。
+**代表作**：deepxiv 编号 9jcm-8gd8（Kheifets/Serov 与 Wörner 组合作）
+*方法卡回补 2026-10-18*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Cooper minimum]]
 - [[Coulomb phase]]
+- [[RABBITT]]
 - [[atomic time delay]]
 - [[attosecond streaking]]
 - [[rainbow scattering analysis]]
