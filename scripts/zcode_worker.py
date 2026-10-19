@@ -19,16 +19,16 @@
     失败行为：单条失败跳过不中断批次，task_note 追加失败原因；成功条目
     自动从 worklist 移除（避免重复消费）。
 
-CLI：
-    python3 scripts/zcode_worker.py --consume distill --batch 5
-    python3 scripts/zcode_worker.py --consume concepts --batch 5
-    python3 scripts/zcode_worker.py --consume methods --batch 5
-    python3 scripts/zcode_worker.py --consume all --batch 5
-    python3 scripts/zcode_worker.py --status         # 显示 worklist 状态
-    python3 scripts/zcode_worker.py --self-check    # 零 LLM 自检
+CLI（v7.2.34 修正：使用 subparsers 子命令形式，不再用 --consume 前缀）：
+    python3 scripts/zcode_worker.py consume distill --batch 5
+    python3 scripts/zcode_worker.py consume concepts --batch 5
+    python3 scripts/zcode_worker.py consume methods --batch 5
+    python3 scripts/zcode_worker.py consume all --batch 5
+    python3 scripts/zcode_worker.py status         # 显示 worklist 状态
+    python3 scripts/zcode_worker.py self-check    # 零 LLM 自检
 
-cron 接入（v7.2.30）：
-    每日 21:00 跑 --consume all --batch 5（与周末 worker 节奏衔接，
+cron 接入（v7.2.32 P1-2）：
+    每日 21:00 跑 `consume all --batch 5`（与周末 worker 节奏衔接，
     不影响优化时段 18:00-23:59 的微调度器工作）。
 
 实现原则：

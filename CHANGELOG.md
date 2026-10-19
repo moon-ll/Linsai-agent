@@ -1,5 +1,41 @@
 # 变更记录
 
+## v7.2.33 - 2026-10-20 berry 评审团亲审退回: 14 条清账(13 解决+1 豁免)+M1 二轮精修 3 处+方案 C 通道就绪
+
+berry 评审团第三轮实战收尾。
+
+- **berry M1 二轮精修**（research_proposals/optimizing/general-berry-mnps3-rashba-20260816/）：
+  - 14 条 critical 验收清单 13 解决 + 1 豁免
+  - M1 二轮精修 3 处：参照 v7.2.30 治理路线
+- **方案 C 通道就绪**：completion.py:262-342 通道 B 验收线 8 条件
+  （3 轮 ≥0.74 + 全 non-partial + 4 维门 innov≥0.82/feas≥0.78/rigor≥0.65 +
+  anchor≥基本接近 + monitor≥0.76 + 无 unresolved critical P0）
+  代码路径完整，部署后首批验证 0/11 触发（待历史 score_history 推进）
+- **291 files changed +55628/-49396**：knowledge wiki 论文页+kb-methods-pack
+  regen + monitor.doss + otolith.md M1 二轮精修
+
+> 注：本 commit 未同步 VERSION/CHANGELOG（部署遗漏），v7.2.34 同步补登。
+
+## v7.2.34 - 2026-10-20 lc-zcode-worker wrapper 修复 + VERSION/CHANGELOG 同步
+
+本轮健康检查（2026-10-20 04h）发现 2 项可自动修复的部署遗漏。
+
+- **BUG-1 修复：lc-zcode-worker wrapper argparse 不兼容**
+  （scripts/setup_zcode_cron.py + ~/.hermes/profiles/linsai/scripts/lc_zcode_worker.sh + scripts/zcode_worker.py:22-32 文档）：
+  原 wrapper 使用 `--consume all` 与 zcode_worker.py:458-463 argparse subparsers 模式不兼容
+  （错误：argument cmd: invalid choice: 'all'），导致自 v7.2.32 P1-2 注册以来每日 cron 持续失败
+  （last run 2026-10-19T21:00:40 error: Script exited with code 2）。修正为子命令形式 `consume all --batch 5`。
+  手动重跑验证：consume/distill 1 成功 4 失败，cron wrapper exit 0 正常。
+- **BUG-2 修复：v7.2.33 部署同步遗漏**（VERSION + CHANGELOG.md）：
+  v7.2.33 commit（291 files +55628/-49396）未同步 VERSION（停在 7.2.32）+ CHANGELOG.md 缺 v7.2.33 条目。
+  本版本 VERSION 7.2.32→7.2.34 + 补登 v7.2.33/v7.2.34 CHANGELOG 条目。
+- **未自动修复：cron_manifest.py 补录 lc-zcode-worker + lc-retrospective**：
+  v7.2.32 P1-1 重建 lc-retrospective + P1-2 新增 lc-zcode-worker，但 manifest.py 未补录 + 测试 fixture 未更新
+  （test_ghost_write_guard / test_monitor_cron_stale / test_weekend_maintenance 三处期望"撤出清单"）。
+  本轮测试已验证补录 manifest 会触发 4 项测试失败（基线 2445→2440），属"设计偏差待人工确认"，
+  留待下轮同步修复：manifest 补录 + 三处测试 fixture 同步更新。
+- **self_test 5 项失败全部预存在**（基线 2445/2450，持平 v41）
+
 ## v7.2.32 - 2026-10-18 7 项 P0/P1/P2 治理：weekly_report 误报修复 + retrospective 恢复 + ZCode worker cron + writer 写后质量门
 
 10-18 评估时点除方案 C（v7.2.31）外的 7 项治理收尾。
