@@ -1,5 +1,28 @@
 # 变更记录
 
+## v7.2.36 - 2026-10-21 BUG-2/BUG-3 修复：zcode_worker 落盘未传 meta 被 v7.1.3 质量门控 100% 拦截 + methods worklist 字段语义不匹配
+
+本轮健康检查（2026-10-21 00h）验证 v7.2.35 修复部署后的首次 lc-zcode-worker 实跑（10-20 21:33:58 ok），发现 BUG-1.5 只是**第一层**阻塞，LLM 调用已通但落盘层仍 100% 失败：
+
+- **BUG-2 修复**：concepts/methods 落盘未传 meta 形参 → v7.1.3 质量门控全量拦截
+  - 运行时证据（logs/zcode-worker.log 10-20 21:13-21:33）：`concepts: 消费 0/5 失败 5` + `methods: 消费 0/5 失败 5`，日志刷 `⚠ 落盘失败: 知识库质量门控失败（wiki/methods/unknown-method.md）：tags 为空`
+  - 根因：scripts/zcode_worker.py 旧代码把 frontmatter 拼进 **content 字符串**传给 `save_wiki_page(rel, full)`，**第三个 meta 形参缺省 None**；而 scripts/kb_wiki.py:176 质量门控读的是 meta 入参 —— `tags_empty = not (meta or {}).get("tags")` → tags 恒空 → 每个新建 concepts/methods 页必抛 ValueError
+  - 该门控自 v7.1.3 上线即存在，zcode_worker v7.2.30 才引入，两者从未在生产同跑过 → 结构性盲区，非回归
+  - 修正：concepts/methods 两分支改为 `save_wiki_page(rel, full, {"title":…, "type":…, "tags":[…], "aliases"/"source":…})`；同步清理三处 prompt 中已失效的"完成后调用 save_wiki_page(...)"指令（worker 自己落盘，prompt 无需教 LLM 调库函数）
+- **BUG-3 修复**：methods worklist 生产端/消费端字段语义不匹配
+  - 运行时证据：memory/methods-backfill-worklist.json 20 条 target 的实际字段是 `page` / `raw_stem` / `grade` / `fulltext` / `has_method_section` / `priority_hint` / `source` / `prior_status`（kb_methods_backfill.emit_worklist 指向**待补方法卡的论文页**），**无 method_name / name**
+  - worker 三处（_check_already_done / _build_prompt / 落盘 slug）只认 `method_name`/`name` → 取值恒 `""` → slug 恒 `unknown-method` → 20 条全部挤向同一路径互相覆盖，prompt 里"方法名："为空，LLM 无从下笔（实测 `_build_prompt` 首 5 条 slug unique=1）
+  - 测试盲点：test_zcode_worker.py 的 methods fixture 自造了生产端**不存在**的 `method_name` 字段 → 测试绿、生产 0 消费
+  - 修正：新增 `_method_target_name()` 统一解析（`method_name` → `name`），`_consume_one` 对解析不出方法名的条目**跳过并留痕**（记 failed、保留在 worklist），不做 page/raw_stem 回退——论文页词干当方法名会把 20 张垃圾页写进 wiki/methods 污染方法池
+  - **设计变更待人工裁决**：生产端与消费端字段语义对齐（要么 emit_worklist 增发 method_name，要么 worker 改为调 `_append_method_card` 直接补卡进论文页而非新建方法页）属设计决策，按 prompt 纪律仅报告不自动修复
+- **测试同步**：test_zcode_worker.py 30 → 38 用例
+  - 3 处 stub 改接 meta 形参并断言 `meta.tags` 非空（直击 BUG-2）
+  - fixture 补入生产端真实形态的 page-only 条目 + 2 个新用例（守卫跳过 / 带名条目仍走通，防过度拦截）
+  - 3 处失效断言（prompt 含 `save_wiki_page` / `write_distilled_page` 函数名）随 prompt 清理删除
+  - 幂等用例预建的 PINN.md / tddft.md 与消费用例撞名 → 消费用例改 batch=2 取未落盘条目
+- **验证**：test_zcode_worker.py 38/38 全过；self_test 2453/2458（5 失败为 v7.2.4 orphan + v6.10.41 token 预存族，与本轮改动无关，0 新增）；生产端 kb_wiki.save_wiki_page 真实调用复现验证 concepts/methods 均落盘成功（v7.2.35 前同一调用 100% 抛 ValueError）；zcode_worker.py 自检通过
+- **预期效果**：下一次 lc-zcode-worker（10-21 21:00）concepts 类消费应从 0/5 转为正常推进；methods 类在字段对齐前仍将 0/5（守卫留痕而非静默撞名）
+
 ## v7.2.35 - 2026-10-20 BUG-1.5 修复：zcode_worker.py 错误 import llm_gateway.call_llm → 改走 scripts.llm_gateway.llm_complete
 
 本轮健康检查（2026-10-20 20h）发现 v7.2.34 BUG-1 wrapper 修复后仍持续失败的根因：

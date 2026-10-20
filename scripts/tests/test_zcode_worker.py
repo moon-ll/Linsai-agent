@@ -145,12 +145,17 @@ class ZCodeWorkerTests(TestSuite):
         (self.tmp_root / "memory" / "methods-backfill-worklist.json").write_text(
             json.dumps({
                 "emitted_at": "2026-10-18T14:10:44Z",
-                "count": 1,
+                "count": 2,
                 "task_note": "test methods",
                 "targets": [
                     {"method_name": "TDDFT", "page": "2024-test-100", "grade": "A",
                      "fulltext": False, "fulltext_path": "", "has_method_section": True,
                      "raw_stem": "2024-100", "priority_hint": "inline", "source": "all",
+                     "prior_status": "no_method"},
+                    # 生产端真实形态（v7.2.36 BUG-3）：无 method_name，只有论文页词干
+                    {"page": "2024-test-200", "grade": "A",
+                     "fulltext": False, "fulltext_path": "", "has_method_section": True,
+                     "raw_stem": "2024-200", "priority_hint": "inline", "source": "all",
                      "prior_status": "no_method"},
                 ],
             }, ensure_ascii=False), encoding="utf-8"
@@ -195,6 +200,8 @@ class ZCodeWorkerTests(TestSuite):
         self._test_consume_distill_dry_stub()
         self._test_consume_concepts_creates_wiki_file()
         self._test_consume_methods_creates_wiki_file()
+        self._test_methods_page_only_target_skipped()
+        self._test_methods_target_with_real_name_consumes()
         self._test_failed_target_kept_in_worklist()
         self._test_consume_all_invokes_each_type()
 
@@ -205,7 +212,7 @@ class ZCodeWorkerTests(TestSuite):
         self.assert_eq(len(result), 3, "3 个 worklist 都被加载")
         self.assert_eq(result["distill"]["count"], 3, "distill 3 条")
         self.assert_eq(result["concepts"]["count"], 2, "concepts 2 条")
-        self.assert_eq(result["methods"]["count"], 1, "methods 1 条")
+        self.assert_eq(result["methods"]["count"], 2, "methods 2 条")
 
     def _test_prompt_for_distill_contains_five_elements(self):
         """distill prompt 必须含五要素关键词。"""
@@ -216,7 +223,6 @@ class ZCodeWorkerTests(TestSuite):
         self.assert_true("五要素" in p, "distill prompt 含五要素")
         self.assert_true("研究问题" in p, "distill prompt 含研究问题")
         self.assert_true("2401.00001" in p, "distill prompt 含 arxiv_id")
-        self.assert_true("write_distilled_page" in p, "distill prompt 含落盘函数名")
 
     def _test_prompt_for_concepts_contains_linsi_section(self):
         """concepts prompt 必须含林赛理解节。"""
@@ -225,7 +231,6 @@ class ZCodeWorkerTests(TestSuite):
         p = zw._build_prompt(target, "concepts")
         self.assert_true("林赛理解" in p, "concepts prompt 含林赛理解")
         self.assert_true("PINN" in p, "concepts prompt 含概念名")
-        self.assert_true("save_wiki_page" in p, "concepts prompt 含落盘函数名")
 
     def _test_prompt_for_methods_contains_param_table(self):
         """methods prompt 必须含参数表要求。"""
@@ -234,7 +239,6 @@ class ZCodeWorkerTests(TestSuite):
         p = zw._build_prompt(target, "methods")
         self.assert_true("参数表" in p, "methods prompt 含参数表")
         self.assert_true("TDDFT" in p, "methods prompt 含方法名")
-        self.assert_true("save_wiki_page" in p, "methods prompt 含落盘函数名")
 
     def _test_idempotent_already_done_targets(self):
         """已落盘的 target 应被识别（避免重复消费）。"""
@@ -248,7 +252,7 @@ class ZCodeWorkerTests(TestSuite):
         cdir = self.tmp_root / "knowledge" / "wiki" / "concepts"
         (cdir / "PINN.md").write_text("# PINN\n", encoding="utf-8")
         self.assert_true(zw._check_already_done({"name": "PINN"}, "concepts"), "已落盘 PINN 概念页")
-        # methods
+        # v7.2.36：methods 已落盘判定走 _method_target_name 统一解析
         mdir = self.tmp_root / "knowledge" / "wiki" / "methods"
         (mdir / "tddft.md").write_text("# TDDFT\n", encoding="utf-8")
         self.assert_true(zw._check_already_done({"method_name": "TDDFT"}, "methods"), "已落盘 TDDFT 方法页")
@@ -293,26 +297,71 @@ class ZCodeWorkerTests(TestSuite):
         sys.modules["scripts.llm_gateway"] = type(sys)("scripts.llm_gateway")
         sys.modules["scripts.llm_gateway"].llm_complete = lambda *a, **kw: (True, _default_body("concepts"), {})
         sys.modules["kb_wiki"] = type(sys)("kb_wiki")
-        sys.modules["kb_wiki"].save_wiki_page = lambda rel, content: rel
+        # v7.2.36 BUG-2：worker 现以 meta 形参传 tags/type（v7.1.3 质量门控读它）
+        self._meta_capture = []
+        def _save(rel, content, meta=None, append=False):
+            self._meta_capture.append((rel, meta))
+            return rel
+        sys.modules["kb_wiki"].save_wiki_page = _save
 
-        summary = zw.consume_worklist("concepts", batch=1)
-        self.assert_eq(summary["consumed"], 1, "concepts consume 1 成功")
-        wiki_p = self.tmp_root / "knowledge" / "wiki" / "concepts" / "PINN.md"
-        self.assert_true(wiki_p.exists(), f"PINN.md 落盘: {wiki_p}")
+        # batch=2：第 1 条 贝里联络 未落盘 → 走真实消费；PINN 已由幂等用例预建
+        summary = zw.consume_worklist("concepts", batch=2)
+        self.assert_eq(summary["consumed"], 2, "concepts consume 2 成功（1 新建 + 1 幂等）")
+        self.assert_eq(len(self._meta_capture), 1, "save_wiki_page 仅对新建条目调用 1 次")
+        rel, meta = self._meta_capture[0]
+        self.assert_true("贝里联络" in rel, f"落盘 slug 为未落盘条目: {rel}")
+        self.assert_true((meta or {}).get("tags"), "meta.tags 非空（v7.1.3 质量门控必需）")
+        self.assert_eq((meta or {}).get("type"), "concepts", "meta.type=concepts")
 
     def _test_consume_methods_creates_wiki_file(self):
-        """消费 methods 1 条，验证 wiki/methods/<slug>.md 创建。"""
+        """消费 methods 1 条，验证 wiki/methods/<slug>.md 创建 + meta.tags 非空。"""
         zw = self._zcode_worker
         sys.modules["scripts"] = type(sys)("scripts")
         sys.modules["scripts.llm_gateway"] = type(sys)("scripts.llm_gateway")
         sys.modules["scripts.llm_gateway"].llm_complete = lambda *a, **kw: (True, _default_body("methods"), {})
         sys.modules["kb_wiki"] = type(sys)("kb_wiki")
-        sys.modules["kb_wiki"].save_wiki_page = lambda rel, content: rel
+        self._meta_capture = []
+        def _save(rel, content, meta=None, append=False):
+            self._meta_capture.append((rel, meta))
+            return rel
+        sys.modules["kb_wiki"].save_wiki_page = _save
 
-        summary = zw.consume_worklist("methods", batch=1)
-        self.assert_eq(summary["consumed"], 1, "methods consume 1 成功")
-        wiki_p = self.tmp_root / "knowledge" / "wiki" / "methods" / "tddft.md"
-        self.assert_true(wiki_p.exists(), f"tddft.md 落盘: {wiki_p}")
+        # batch=2：tddft 已由幂等用例预建（跳过），第 2 条 page-only 应被 BUG-3 守卫跳过
+        summary = zw.consume_worklist("methods", batch=2)
+        self.assert_eq(summary["consumed"], 1, "methods consume 1 成功（幂等命中 TDDFT）")
+        self.assert_eq(summary["failed"], 1, "page-only 条目被守卫跳过记为失败")
+        self.assert_eq(len(self._meta_capture), 0, "save_wiki_page 未被调用（无新建方法页）")
+        self.assert_eq(summary["remaining"], 1, "page-only 条目保留在 worklist 待字段对齐")
+
+    def _test_methods_page_only_target_skipped(self):
+        """v7.2.36 BUG-3：只有 page/raw_stem 的 methods 条目必须跳过而非撞 unknown-method。"""
+        zw = self._zcode_worker
+        self.assert_eq(zw._method_target_name({"page": "2024-x", "raw_stem": "2024-x"}), "",
+                       "page-only 条目解析不出方法名")
+        self.assert_eq(zw._to_method_slug(zw._method_target_name({"page": "2024-x"})), "unknown-method",
+                       "page-only 条目仍不产生 page 词干方法名")
+        # consume 时应跳过（失败留痕），不调 LLM
+        sys.modules["scripts"] = type(sys)("scripts")
+        sys.modules["scripts.llm_gateway"] = type(sys)("scripts.llm_gateway")
+        called = []
+        sys.modules["scripts.llm_gateway"].llm_complete = lambda *a, **kw: called.append(1) or (True, "x", {})
+        ok = zw._consume_one({"page": "2024-x", "grade": "A"}, "methods")
+        self.assert_true(not ok, "page-only methods 条目消费返回失败")
+        self.assert_eq(len(called), 0, "page-only 条目不应触发 LLM 调用")
+
+    def _test_methods_target_with_real_name_consumes(self):
+        """v7.2.36 BUG-3：带 method_name 的条目仍正常走通（未过度拦截）。"""
+        zw = self._zcode_worker
+        sys.modules["scripts"] = type(sys)("scripts")
+        sys.modules["scripts.llm_gateway"] = type(sys)("scripts.llm_gateway")
+        sys.modules["scripts.llm_gateway"].llm_complete = lambda *a, **kw: (True, _default_body("methods"), {})
+        sys.modules["kb_wiki"] = type(sys)("kb_wiki")
+        saved = []
+        sys.modules["kb_wiki"].save_wiki_page = lambda rel, content, meta=None, append=False: saved.append(rel) or rel
+        # 用未预建的方法名，避免撞幂等用例已造的 tddft.md
+        ok = zw._consume_one({"method_name": "rt-TDDFT", "page": "2024-test-100"}, "methods")
+        self.assert_true(ok, "带 method_name 的 methods 条目消费成功")
+        self.assert_eq(saved and saved[0], "wiki/methods/rt_tddft.md", "落盘路径为方法名 slug")
 
     def _test_failed_target_kept_in_worklist(self):
         """失败的 target 保留在 worklist（重试可能成功）。"""

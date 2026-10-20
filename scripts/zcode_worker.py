@@ -134,8 +134,8 @@ def _check_already_done(target: Dict[str, Any], wtype: str) -> bool:
         wiki_p = KNOWLEDGE_DIR / "wiki" / "concepts" / f"{slug}.md"
         return wiki_p.exists()
     if wtype == "methods":
-        # target 含 method_name
-        name = target.get("method_name", target.get("name", ""))
+        # target 含 method_name 或 page/raw_stem（v7.2.36 BUG-3 统一解析）
+        name = _method_target_name(target)
         if not name:
             return False
         slug = _to_method_slug(name)
@@ -160,6 +160,27 @@ def _to_method_slug(name: str) -> str:
     s = re.sub(r"[^\w一-鿿]+", "_", s)
     s = re.sub(r"_+", "_", s).strip("_")
     return s or "unknown-method"
+
+
+def _method_target_name(target: Dict[str, Any]) -> str:
+    """解析 methods worklist 条目的方法名（v7.2.36 BUG-3）。
+
+    `kb_methods_backfill.emit_worklist()` 实际发射的 target 字段是
+    `page` / `raw_stem` / `grade` / `fulltext` / `has_method_section` /
+    `priority_hint` / `source` / `prior_status` —— 指向"待补方法卡的论文页"，
+    **没有 `method_name` / `name`**。此前取值恒为 "" → slug 恒为
+    `unknown-method` → 20 条全部撞同一路径互相覆盖。
+
+    这里只解析真实方法名，取不到就返回 ""，由 `_consume_one` 跳过并留痕，
+    **不做 page/raw_stem 回退**——论文页词干当方法名会把 20 张垃圾页写进
+    wiki/methods 污染方法池。worklist 生产端与消费端的字段语义对齐属设计
+    变更，待人工裁决（见 healthcheck 2026-10-21 00h 报告）。
+    """
+    for key in ("method_name", "name"):
+        val = (target.get(key) or "").strip()
+        if val:
+            return val
+    return ""
 
 
 def _build_prompt(target: Dict[str, Any], wtype: str) -> str:
@@ -196,9 +217,7 @@ def _build_prompt(target: Dict[str, Any], wtype: str) -> str:
 - 全文档不得 < 200 字（v7.1.3 质量门）
 
 ## 输出格式
-直接以 # 标题开始，frontmatter 由系统补写。完成后调用：
-    from kb_distill import write_distilled_page
-    write_distilled_page("{target.get('raw_name', '')}", body, "{digest_hint}")
+直接以 # 标题开始（**不含 frontmatter**，worker 落盘时注入 source_raw/digest_level）。
 """
         return prompt
 
@@ -234,15 +253,14 @@ def _build_prompt(target: Dict[str, Any], wtype: str) -> str:
 - frontmatter tags 非空
 
 ## 输出格式
-直接以 # 标题开始，frontmatter 由系统补写。完成后调用：
-    from kb_wiki import save_wiki_page
-    save_wiki_page("wiki/concepts/{_to_concept_slug(name)}.md", body_with_frontmatter)
+直接以 # 标题开始（**不含 frontmatter**，worker 落盘时注入 tags/type/aliases）。
 """
         return prompt
 
     if wtype == "methods":
-        name = target.get("method_name", target.get("name", ""))
+        name = _method_target_name(target)
         slug = _to_method_slug(name)
+        page_ref = target.get("page") or target.get("raw_stem") or name
         prompt = f"""你是 ZCode 自动化任务（kb_methods_backfill 方法卡 worker）。
 
 ## 任务类型
@@ -251,6 +269,7 @@ def _build_prompt(target: Dict[str, Any], wtype: str) -> str:
 ## 输入参数
 - 方法名：{name}
 - 目标页面：knowledge/wiki/methods/{slug}.md
+- 来源论文页：knowledge/wiki/papers/{page_ref}.md
 
 ## 写作要求
 方法卡四要素（v7.0.5 标准）：
@@ -266,9 +285,7 @@ def _build_prompt(target: Dict[str, Any], wtype: str) -> str:
 - frontmatter 含 source='manual' 或 'backfill'
 
 ## 输出格式
-直接以 # 标题开始，frontmatter 由系统补写。完成后调用：
-    from kb_wiki import save_wiki_page
-    save_wiki_page("wiki/methods/{slug}.md", body_with_frontmatter)
+直接以 # 标题开始（**不含 frontmatter**，worker 落盘时注入 tags/type/source）。
 """
         return prompt
 
@@ -289,6 +306,14 @@ def _consume_one(target: Dict[str, Any], wtype: str) -> bool:
     """
     if _check_already_done(target, wtype):
         return True  # 已落盘视为成功（幂等）
+
+    # v7.2.36 BUG-3：methods worklist 条目无 method_name/name（生产端发射的是
+    # page/raw_stem 论文页词干）时跳过并留痕，避免全部条目挤向 unknown-method
+    # 同一路径互相覆盖（此前表现为 5 条全失败后 worklist 零推进）。
+    if wtype == "methods" and not _method_target_name(target):
+        _log(f"⚠ methods 条目缺 method_name/name（page={target.get('page', '')!r}），"
+             "字段语义待对齐，本条跳过")
+        return False
 
     prompt = _build_prompt(target, wtype)
     if not prompt:
@@ -324,23 +349,37 @@ def _consume_one(target: Dict[str, Any], wtype: str) -> bool:
             return bool(result)
         if wtype == "concepts":
             from kb_wiki import save_wiki_page  # type: ignore
-            slug = _to_concept_slug(target.get("name", ""))
+            name = target.get("name", "")
+            slug = _to_concept_slug(name)
             full = (
-                f"---\ntitle: {target.get('name', '')}\n"
+                f"---\ntitle: {name}\n"
                 f"type: concepts\ntags: [concept, backfill]\n"
-                f"aliases: [{target.get('name', '')!r}]\n---\n\n{body}"
+                f"aliases: [{name!r}]\n---\n\n{body}"
             )
-            save_wiki_page(f"wiki/concepts/{slug}.md", full)
+            # v7.2.36 修复 BUG-2：元数据必须走 meta 形参传，不能只塞进正文
+            # frontmatter。v7.1.3 质量门控读的是 meta 入参（kb_wiki.py:176
+            # `tags_empty = not (meta or {}).get("tags")`），此前 meta=None →
+            # tags 恒空 → 每次新建 concepts/methods 页 100% 抛 ValueError，
+            # worklist 消费 0/5 永久失败。
+            save_wiki_page(f"wiki/concepts/{slug}.md", full, {
+                "title": name, "type": "concepts",
+                "tags": ["concept", "backfill"], "aliases": [name],
+            })
             return True
         if wtype == "methods":
             from kb_wiki import save_wiki_page  # type: ignore
-            slug = _to_method_slug(target.get("method_name", target.get("name", "")))
+            name = _method_target_name(target)
+            slug = _to_method_slug(name)
             full = (
-                f"---\ntitle: {target.get('method_name', target.get('name', ''))}\n"
+                f"---\ntitle: {name}\n"
                 f"type: methods\ntags: [method, backfill]\n"
                 f"source: backfill\n---\n\n{body}"
             )
-            save_wiki_page(f"wiki/methods/{slug}.md", full)
+            # v7.2.36 修复 BUG-2：同 concepts，meta 形参缺失导致质量门控拦截
+            save_wiki_page(f"wiki/methods/{slug}.md", full, {
+                "title": name, "type": "methods",
+                "tags": ["method", "backfill"], "source": "backfill",
+            })
             return True
     except Exception as e:
         _log(f"⚠ 落盘失败: {e}")
