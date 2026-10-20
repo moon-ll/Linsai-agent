@@ -117,11 +117,16 @@ def _save_worklist(data: Dict[str, Any], path: Path) -> None:
 def _check_already_done(target: Dict[str, Any], wtype: str) -> bool:
     """检查目标是否已落盘（避免重复消费）。"""
     if wtype == "distill":
-        # raw_name → wiki 路径：knowledge/wiki/papers/<raw_name 不带.md>
+        # raw_name → wiki 路径：必须与 kb_distill._deep_wiki_rel 的推导一致
+        # （_safe_filename 会把 '.' 换成 '_'，如 1911.12092 → 1911_12092）。
+        # v7.2.37 修复 BUG-4：此前直接用 raw 词干拼路径，134 条 worklist 中
+        # 124 条推导不一致 → 已落盘页判不出 done → 68 条陈旧条目被反复
+        # 重蒸馏（每日 LLM 空转 + worklist 计数不降）。
         raw = target.get("raw_name", "")
         if not raw:
             return False
-        stem = raw.replace(".md", "")
+        from kb_text import _safe_filename
+        stem = _safe_filename(Path(raw).stem)
         wiki_p = KNOWLEDGE_DIR / "wiki" / "papers" / f"{stem}.md"
         return wiki_p.exists()
     if wtype == "concepts":

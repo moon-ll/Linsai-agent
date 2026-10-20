@@ -1,5 +1,20 @@
 # 变更记录
 
+## v7.2.37 - 2026-10-21 BUG-4 修复：zcode_worker distill 幂等判定路径与落盘路径不一致 → 68/134 条陈旧条目反复重蒸馏
+
+本轮健康检查（2026-10-21 04h）在 v7.2.36 BUG-2/BUG-3 修复基础上做存量深扫，按 deep_scan 机制追踪 zcode_worker 全链路（emit → worklist → 幂等判定 → LLM 调用 → 落盘门面）发现第三个同族缺陷：
+
+- **BUG-4 修复**：`_check_already_done` 的 distill 分支幂等路径推导与实际落盘路径不一致
+  - 落盘出口 `kb_distill.write_distilled_page` → `_deep_wiki_rel()` → `knowledge_base._safe_filename(raw.stem)`，该函数（实为 `common.safe_filename`）会把 `.` 替换为 `_`（如 `1911.12092` → `1911_12092`）
+  - 幂等判定此前直接 `raw.replace(".md","")` 拼路径，**不经 `_safe_filename`**
+  - 运行时实测：worklist 134 条中 **124 条**两路径推导不一致；首页 5 条逐条对照显示 `_check_already_done` 找 `2019-1911.12092-...md`（不存在），而真实产物在 `2019-1911_12092-...md`（存在）
+  - 后果：已落盘页面判不出 done → 每日 cron 重复调 LLM 重蒸馏。实测 134 条中 **68 条**属此类（占 50.7%），每日 21:00 稳定浪费约 2/3 蒸馏配额且 worklist 计数不降
+  - 修正：`_check_already_done` distill 分支改用 `from kb_text import _safe_filename` + `_safe_filename(Path(raw).stem)`，与落盘出口单一真相源对齐
+- **影响面已核定为可控**：68 条陈旧目标对应的已存在页面 digest_level 分布 `{'abstract': 68}`，**0 条 fulltext / 0 条含「林赛理解」深读笔记** —— 不存在覆盖高质量深读内容的风险，故按最小化修复处理，未附带 worklist 重建或数据订正（清理陈旧条目待人工裁决，见健康检查报告 D-4）
+- **测试同步**：test_zcode_worker.py 38 → 40 用例
+  - 新增 `_test_distill_idempotent_matches_write_path`：含点号 raw_name 的已落盘产物必须被识别（修复前必失败），并反向断言未落盘仍判 False 防过度拦截
+- **验证**：test_zcode_worker.py 40/40 全过；self_test 2455/2460（+2 新增用例，4 失败仍为 v7.2.4 orphan + v6.10.41 token 预存族，0 新增失败）；新旧逻辑对照实测 `旧逻辑判 done: False | 新逻辑判 done: True`；zcode_worker self-check 通过；py_compile OK
+
 ## v7.2.36 - 2026-10-21 BUG-2/BUG-3 修复：zcode_worker 落盘未传 meta 被 v7.1.3 质量门控 100% 拦截 + methods worklist 字段语义不匹配
 
 本轮健康检查（2026-10-21 00h）验证 v7.2.35 修复部署后的首次 lc-zcode-worker 实跑（10-20 21:33:58 ok），发现 BUG-1.5 只是**第一层**阻塞，LLM 调用已通但落盘层仍 100% 失败：

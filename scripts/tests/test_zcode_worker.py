@@ -197,6 +197,7 @@ class ZCodeWorkerTests(TestSuite):
         self._test_prompt_for_concepts_contains_linsi_section()
         self._test_prompt_for_methods_contains_param_table()
         self._test_idempotent_already_done_targets()
+        self._test_distill_idempotent_matches_write_path()
         self._test_consume_distill_dry_stub()
         self._test_consume_concepts_creates_wiki_file()
         self._test_consume_methods_creates_wiki_file()
@@ -256,6 +257,29 @@ class ZCodeWorkerTests(TestSuite):
         mdir = self.tmp_root / "knowledge" / "wiki" / "methods"
         (mdir / "tddft.md").write_text("# TDDFT\n", encoding="utf-8")
         self.assert_true(zw._check_already_done({"method_name": "TDDFT"}, "methods"), "已落盘 TDDFT 方法页")
+
+    def _test_distill_idempotent_matches_write_path(self):
+        """v7.2.37 BUG-4：distill 幂等判定路径必须与 kb_distill 落盘路径一致。
+
+        落盘走 kb_distill._deep_wiki_rel → _safe_filename(raw.stem)，会把 '.'
+        换成 '_'（1911.12092 → 1911_12092）。此前幂等判定直接用 raw 词干拼路径，
+        含 '.' 的 raw_name 永远判不出已落盘 → 陈旧条目被反复重蒸馏。
+        """
+        zw = self._zcode_worker
+        raw_name = "2019-1911.12092-cooper-minimum-test.md"
+        # 按真实落盘规则（点号换下划线）创建产物
+        wiki_dir = self.tmp_root / "knowledge" / "wiki" / "papers"
+        (wiki_dir / "2019-1911_12092-cooper-minimum-test.md").write_text(
+            "# done\n", encoding="utf-8")
+        # 若幂等判定用 raw 词干，这里会去找 2019-1911.12092-...md（不存在）
+        self.assert_true(
+            zw._check_already_done({"raw_name": raw_name}, "distill"),
+            "含点号 raw_name 的已落盘产物应被识别（与 _deep_wiki_rel 同规则）")
+        # 反向：未落盘必须仍判 False（防过度拦截）
+        self.assert_true(
+            not zw._check_already_done(
+                {"raw_name": "2099-9999.99999-never-distilled.md"}, "distill"),
+            "未落盘仍应判 False")
 
     def _test_consume_distill_dry_stub(self):
         """消费 distill 1 条（stub LLM + stub 落盘），验证 worklist 减 1。"""
