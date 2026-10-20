@@ -1,5 +1,22 @@
 # 变更记录
 
+## v7.2.35 - 2026-10-20 BUG-1.5 修复：zcode_worker.py 错误 import llm_gateway.call_llm → 改走 scripts.llm_gateway.llm_complete
+
+本轮健康检查（2026-10-20 20h）发现 v7.2.34 BUG-1 wrapper 修复后仍持续失败的根因：
+
+- **BUG-1.5 修复**：scripts/zcode_worker.py:299 `from llm_gateway import call_llm` 错误引用
+  - `scripts/llm_gateway.py` 只导出 `llm_complete / llm_chat / safe_llm_complete` 三函数，无顶层 `call_llm` 符号
+  - 原调用签名 `call_llm(prompt, max_tokens=2000, timeout=180)` 与 `LLMRouter.call_llm(system_prompt, messages, timeout, prefer)` 完全不匹配
+  - 即使 import 不抛错，调用也必败
+  - v7.2.30 上线起每日 cron 持续失败（last run 2026-10-19T21:00:40 + 10-20 21:00:00 待跑 → BUG-1 wrapper fix 仅解 wrapper argparse，**未触及 import 错误**）
+  - 影响：memory/distill-worklist 136 + concepts-backfill 150 + concepts-revision 8 + methods-backfill 20 + methods-graduate 19 = **333 条** 全部 0 消费，`input_pipeline_broken` 告警持续（last_sent 2026-10-20T02:00:45Z ~18h 累积，距 24h TTL 阈值差 6h）
+  - 测试盲点：scripts/tests/test_zcode_worker.py 5 处 stub 走 `sys.modules["llm_gateway"].call_llm = lambda *a,**kw: ...` 注入假模块 → 测试 30/30 绿但生产 100% ImportError
+- **修正**：改走 `scripts.llm_gateway.llm_complete(system, user_prompt, timeout, prefer)` —— 永不抛异常 + 二段式 API + 与 paths 风格一致（prepend scripts 到 sys.path）。同步修 5 处测试 stub 改为 `sys.modules["scripts.llm_gateway"].llm_complete = lambda *a,**kw: (True, _default_body(...), {})`。
+- **遗留**（v7.2.35 范围外，待后续版本）：
+  - `cron_manifest.py` 仍缺 `lc-zcode-worker` 条目（v7.2.34 已记入"未自动修复"）—— 补录会触发 4 项 fixture 失败，需同步修 test_ghost_write_guard / test_monitor_cron_stale / test_weekend_maintenance 三处
+  - monitor 未检测 cron "Script exited with code N" 类型失败（仅 stale_crons 路径）—— `lc-zcode-worker` 失败 cron 不入 alert，依赖 input_pipeline_broken 兜底，兜底时效 24h
+- **验证**：test_zcode_worker.py 单跑 30/30 全过；self_test 2445/2450 持平 v42 基线（0 新增失败）；zcode_worker.py 自检通过；生产代码 `from scripts.llm_gateway import llm_complete` import 路径 importlib.util.find_spec 验证指向 /Users/ll/Desktop/LinSai-CoPilot/scripts/llm_gateway.py。
+
 ## v7.2.33 - 2026-10-20 berry 评审团亲审退回: 14 条清账(13 解决+1 豁免)+M1 二轮精修 3 处+方案 C 通道就绪
 
 berry 评审团第三轮实战收尾。

@@ -294,15 +294,18 @@ def _consume_one(target: Dict[str, Any], wtype: str) -> bool:
     if not prompt:
         return False
 
-    # 调 LLM
+    # 调 LLM（v7.2.35 修复 BUG-1.5：原 `from llm_gateway import call_llm`
+    # 在 scripts/llm_gateway.py 不存在 call_llm 顶层符号（只有 llm_complete/
+    # llm_chat/safe_llm_complete），导致 import 即抛 ImportError → 每条 0/5 失败。
+    # 修正：走 scripts.llm_gateway.llm_complete（永不抛异常的 system+user 二段式入口）。
     try:
-        from llm_gateway import call_llm  # type: ignore
-        body = call_llm(prompt, max_tokens=2000, timeout=180)
-    except ImportError:
-        _log("⚠ llm_gateway 不可用，跳过此条（建议 cron 模式下 hermes_memory 兜底）")
-        return False
+        import sys as _sys
+        if "scripts" not in _sys.path:
+            _sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from scripts.llm_gateway import llm_complete  # type: ignore
+        ok, body, meta = llm_complete("", prompt, timeout=180, prefer="governance")
     except Exception as e:
-        _log(f"⚠ LLM 调用失败: {e}")
+        _log(f"⚠ llm_complete 调用失败: {e}")
         return False
 
     if not body or len(body.strip()) < 200:

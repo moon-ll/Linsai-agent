@@ -158,7 +158,7 @@ class ZCodeWorkerTests(TestSuite):
 
         # 保存并 patch 模块路径
         self._saved_modules = {k: v for k, v in sys.modules.items()
-                               if k in ("zcode_worker", "kb_wiki", "kb_distill", "llm_gateway")}
+                               if k in ("zcode_worker", "kb_wiki", "kb_distill", "llm_gateway", "scripts", "scripts.llm_gateway")}
         for k in self._saved_modules:
             del sys.modules[k]
 
@@ -174,7 +174,7 @@ class ZCodeWorkerTests(TestSuite):
 
     def teardown(self):
         # 还原模块
-        for k in ("zcode_worker", "kb_wiki", "kb_distill", "llm_gateway"):
+        for k in ("zcode_worker", "kb_wiki", "kb_distill", "llm_gateway", "scripts", "scripts.llm_gateway"):
             sys.modules.pop(k, None)
         for k, v in self._saved_modules.items():
             sys.modules[k] = v
@@ -256,9 +256,11 @@ class ZCodeWorkerTests(TestSuite):
     def _test_consume_distill_dry_stub(self):
         """消费 distill 1 条（stub LLM + stub 落盘），验证 worklist 减 1。"""
         zw = self._zcode_worker
-        # 注入 stub：llm_gateway.call_llm + kb_distill.write_distilled_page
-        sys.modules["llm_gateway"] = type(sys)("llm_gateway")
-        sys.modules["llm_gateway"].call_llm = lambda *a, **kw: _default_body("distill")
+        # 注入 stub：scripts.llm_gateway.llm_complete + kb_distill.write_distilled_page
+        # v7.2.35 修复：原 `from llm_gateway import call_llm` 错误 → 改 `scripts.llm_gateway.llm_complete`
+        sys.modules["scripts"] = type(sys)("scripts")
+        sys.modules["scripts.llm_gateway"] = type(sys)("scripts.llm_gateway")
+        sys.modules["scripts.llm_gateway"].llm_complete = lambda *a, **kw: (True, _default_body("distill"), {})
         # kb_distill 必须真实存在（import from），这里 stub 一个简化版
         sys.modules["kb_distill"] = type(sys)("kb_distill")
         sys.modules["kb_distill"].write_distilled_page = lambda raw, body, level: {
@@ -287,8 +289,9 @@ class ZCodeWorkerTests(TestSuite):
     def _test_consume_concepts_creates_wiki_file(self):
         """消费 concepts 1 条，验证 wiki/concepts/<slug>.md 创建。"""
         zw = self._zcode_worker
-        sys.modules["llm_gateway"] = type(sys)("llm_gateway")
-        sys.modules["llm_gateway"].call_llm = lambda *a, **kw: _default_body("concepts")
+        sys.modules["scripts"] = type(sys)("scripts")
+        sys.modules["scripts.llm_gateway"] = type(sys)("scripts.llm_gateway")
+        sys.modules["scripts.llm_gateway"].llm_complete = lambda *a, **kw: (True, _default_body("concepts"), {})
         sys.modules["kb_wiki"] = type(sys)("kb_wiki")
         sys.modules["kb_wiki"].save_wiki_page = lambda rel, content: rel
 
@@ -300,8 +303,9 @@ class ZCodeWorkerTests(TestSuite):
     def _test_consume_methods_creates_wiki_file(self):
         """消费 methods 1 条，验证 wiki/methods/<slug>.md 创建。"""
         zw = self._zcode_worker
-        sys.modules["llm_gateway"] = type(sys)("llm_gateway")
-        sys.modules["llm_gateway"].call_llm = lambda *a, **kw: _default_body("methods")
+        sys.modules["scripts"] = type(sys)("scripts")
+        sys.modules["scripts.llm_gateway"] = type(sys)("scripts.llm_gateway")
+        sys.modules["scripts.llm_gateway"].llm_complete = lambda *a, **kw: (True, _default_body("methods"), {})
         sys.modules["kb_wiki"] = type(sys)("kb_wiki")
         sys.modules["kb_wiki"].save_wiki_page = lambda rel, content: rel
 
@@ -314,8 +318,9 @@ class ZCodeWorkerTests(TestSuite):
         """失败的 target 保留在 worklist（重试可能成功）。"""
         zw = self._zcode_worker
         # LLM 返回过短
-        sys.modules["llm_gateway"] = type(sys)("llm_gateway")
-        sys.modules["llm_gateway"].call_llm = lambda *a, **kw: "x" * 100  # < 200
+        sys.modules["scripts"] = type(sys)("scripts")
+        sys.modules["scripts.llm_gateway"] = type(sys)("scripts.llm_gateway")
+        sys.modules["scripts.llm_gateway"].llm_complete = lambda *a, **kw: (True, "x" * 100, {})
         sys.modules["kb_distill"] = type(sys)("kb_distill")
         sys.modules["kb_distill"].write_distilled_page = lambda *a, **kw: None
 
@@ -330,8 +335,9 @@ class ZCodeWorkerTests(TestSuite):
     def _test_consume_all_invokes_each_type(self):
         """consume all 应分别跑 3 种类型。"""
         zw = self._zcode_worker
-        sys.modules["llm_gateway"] = type(sys)("llm_gateway")
-        sys.modules["llm_gateway"].call_llm = lambda *a, **kw: _default_body("default")
+        sys.modules["scripts"] = type(sys)("scripts")
+        sys.modules["scripts.llm_gateway"] = type(sys)("scripts.llm_gateway")
+        sys.modules["scripts.llm_gateway"].llm_complete = lambda *a, **kw: (True, _default_body("default"), {})
         sys.modules["kb_wiki"] = type(sys)("kb_wiki")
         sys.modules["kb_wiki"].save_wiki_page = lambda rel, content: rel
         sys.modules["kb_distill"] = type(sys)("kb_distill")
