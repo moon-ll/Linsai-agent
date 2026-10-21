@@ -343,6 +343,21 @@ def _consume_one(target: Dict[str, Any], wtype: str) -> bool:
         return False
 
     # 落盘
+    # v7.2.38 修复 BUG-5：先 import knowledge_base 门面注入 kb_wiki._ensure_dirs。
+    # kb_wiki 是门面子模块，_ensure_dirs / log_growth / _log 在模块顶层是 None
+    # 占位，由 knowledge_base 加载末尾（knowledge_base.py:619-621）回填。直连
+    # `from kb_wiki import save_wiki_page` 拿到未注入的模块对象 → save_wiki_page
+    # 首行 `_ensure_dirs()` 抛 TypeError: 'NoneType' object is not callable。
+    # 该缺陷此前依赖「distill 分支先导入 kb_distill（→ 间接导入 knowledge_base）」
+    # 这一偶然副作用而不发作；v7.2.37 BUG-4 修复后 distill 全部命中幂等快路径
+    # 成为常态，kb_distill 从不被导入，门面永不注入 → concepts/methods 100% 失败。
+    try:
+        import knowledge_base  # noqa: F401  触发门面注入（幂等，已加载则跳过）
+    except Exception:
+        # fail-open：导入失败不阻断，落盘仍尝试（若门面确实未注入，
+        # 下方 save_wiki_page 会抛 TypeError 并被同一 except 捕获留痕）。
+        pass
+
     try:
         if wtype == "distill":
             from kb_distill import write_distilled_page  # type: ignore

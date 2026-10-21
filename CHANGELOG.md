@@ -1,5 +1,25 @@
 # 变更记录
 
+## v7.2.38 - 2026-10-22 BUG-5 修复：zcode_worker concepts/methods 落盘绕过 knowledge_base 门面 → kb_wiki._ensure_dirs 为 None 100% 抛 TypeError
+
+本轮健康检查（2026-10-22 00h）闭合 v44/v45 轮两次顺延的 BUG-4 端到端证据缺口——`lc-zcode-worker` 于 10-21 21:08:13 首次带修复实跑（cron `ok`），随即暴露第五个同族缺陷：
+
+- **运行时证据（cron 自报告 ok，但内部 100% 失败）**
+  - 10-21 21:00 实跑 `success: true`，`distill 消费 5/5 失败 0 剩余 129`（BUG-4 已闭合，worklist 计数首次真实下降）
+  - 同一进程内 `concepts 消费 0/5 失败 5`、`methods 消费 0/5 失败 5`，日志逐条 `⚠ 落盘失败: 'NoneType' object is not callable`
+  - worklist 三类计数 129/150/20 **连续第 2 轮零推进**，`input_pipeline_broken` 根因未消解
+- **BUG-5 修复**：`_consume_one` 落盘段绕过 `knowledge_base` 门面，直连 `from kb_wiki import save_wiki_page`
+  - `kb_wiki` 是门面型子模块：`_ensure_dirs` / `log_growth` / `_log` 在模块顶层是 `None` 占位（kb_wiki.py:42-46），由 `knowledge_base.py:619-621` 在加载末尾回填
+  - 门面未注入时，`save_wiki_page` 首行 `_ensure_dirs()`（kb_wiki.py:149）必抛 `TypeError: 'NoneType' object is not callable`
+  - 该缺陷此前**长期依赖偶然副作用**而不发作：distill 分支的 `from kb_distill import write_distilled_page` 会间接导入 `knowledge_base`（kb_distill.py:64 `from knowledge_base import ...`），从而完成注入。v7.2.37 BUG-4 修复后 distill 全部命中幂等快路径成为常态，`kb_distill` 从不被导入 → 门面永不注入 → concepts/methods 100% 失败
+  - 修正：落盘段前置 `import knowledge_base`（幂等，已加载则跳过）显式触发注入；按 fail-open 惯例包 try/except，导入失败不阻断（下方 save_wiki_page 会抛 TypeError 并被同一 except 捕获留痕）
+- **根因是架构级的隐式耦合**：worker 文件头声明的复用清单（zcode_worker.py:36「复用 kb_distill.write_distilled_page、knowledge_base.save_distilled_wiki、kb_wiki.save_wiki_page 三个落盘门面」）与实际导入方式不符——`kb_wiki` 子模块单点导入在设计上就要求门面已注入，本身不是一个可独立调用的入口
+- **测试同步**：test_zcode_worker.py 40 → 45 用例
+  - 新增 `_test_facade_injection_independent_of_distill`：清空知识库门面相关模块后（复刻 distill 全幂等的生产纯净态），断言 `kb_wiki._ensure_dirs` 初始为 `None`，且 `_consume_one` 调用后被注入为可调用、并成功落盘且 `meta.tags` 非空
+  - **负向验证已执行**：临时移除修复后该用例转红（`44/45`，失败断言正是「_consume_one 应已触发 knowledge_base 门面注入」），恢复后 45/45 全绿，确认回归用例真实有效（非自证绿）
+- **验证**：test_zcode_worker.py 45/45 全过；self_test 2460/2465（基线 2455/2460 + 5 新增用例断言，5 项失败仍为 v7.2.4 orphan 1 + v6.10.41 token 冗余 4 预存族，**0 新增失败**）；生产序列实测 `_consume_one(concepts) -> True`（修复前必抛 TypeError）、落盘页 frontmatter 与 tags 齐备；py_compile OK
+- **未闭合项**：methods worklist 20 条字段语义仍不匹配（`page`/`raw_stem` 而非 `method_name`，D-1 遗留）；concepts 修复后落盘还会撞 v7.1.3 质量门控（正文 < 200 字 / 二级标题 < 2 / 无 `[[link]]`），属 prompt 产出质量范畴，需实跑观察
+
 ## v7.2.37 - 2026-10-21 BUG-4 修复：zcode_worker distill 幂等判定路径与落盘路径不一致 → 68/134 条陈旧条目反复重蒸馏
 
 本轮健康检查（2026-10-21 04h）在 v7.2.36 BUG-2/BUG-3 修复基础上做存量深扫，按 deep_scan 机制追踪 zcode_worker 全链路（emit → worklist → 幂等判定 → LLM 调用 → 落盘门面）发现第三个同族缺陷：

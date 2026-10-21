@@ -205,6 +205,7 @@ class ZCodeWorkerTests(TestSuite):
         self._test_methods_target_with_real_name_consumes()
         self._test_failed_target_kept_in_worklist()
         self._test_consume_all_invokes_each_type()
+        self._test_facade_injection_independent_of_distill()
 
     def _test_status_loads_all_three_worklists(self):
         """status 命令应能加载 3 个 worklist 并打印。"""
@@ -313,6 +314,58 @@ class ZCodeWorkerTests(TestSuite):
         # 已落盘文件存在
         self.assert_true((self.tmp_root / "knowledge" / "wiki" / "papers" / "2024-test-001.md").exists(),
                          "落盘文件存在")
+
+    def _test_facade_injection_independent_of_distill(self):
+        """v7.2.38 BUG-5：concepts 落盘不得依赖 distill 分支的导入副作用。
+
+        kb_wiki._ensure_dirs 是 knowledge_base 门面回填的（kb_wiki 模块顶层
+        为 None 占位）。v7.2.37 BUG-4 修复后 distill 全部命中幂等快路径成为常态，
+        kb_distill 从不被导入 → 门面永不注入 → save_wiki_page 首行抛
+        TypeError: 'NoneType' object is not callable。此用例在纯净模块状态下
+        直接验证 concepts 分支能自行完成注入并落盘。
+        """
+        zw = self._zcode_worker
+        # 复现生产纯净态：清掉知识库门面相关模块（含 distill 间接导入的）
+        for m in ("knowledge_base", "kb_wiki", "kb_graph", "kb_index",
+                  "kb_text", "kb_distill", "kb_health"):
+            sys.modules.pop(m, None)
+
+        sys.modules["scripts"] = type(sys)("scripts")
+        sys.modules["scripts.llm_gateway"] = type(sys)("scripts.llm_gateway")
+        sys.modules["scripts.llm_gateway"].llm_complete = (
+            lambda *a, **kw: (True, _default_body("concepts"), {}))
+
+        # 用**真实** kb_wiki 模块：其 _ensure_dirs 顶层为 None 占位，
+        # 未被 knowledge_base 门面注入时 save_wiki_page 首行必然 TypeError。
+        # （早先用 FakeWiki stub 自带可用的 _ensure_dirs，无法复现故障，
+        #  负向验证时用例仍绿 —— 已改为真实模块以保证回归有效性。）
+        import importlib
+        real_kb_wiki = importlib.import_module("kb_wiki")
+        self.assert_true(real_kb_wiki._ensure_dirs is None,
+                         "BUG-5 前置：kb_wiki._ensure_dirs 应处于未注入的 None 态")
+
+        captured = {}
+        orig_save = real_kb_wiki.save_wiki_page
+
+        def _spy(rel, content, meta=None, append=False):
+            captured["rel"] = rel
+            captured["meta"] = meta
+            return rel
+
+        real_kb_wiki.save_wiki_page = _spy
+        try:
+            ok = zw._consume_one({"name": "门面注入验证", "freq": 1,
+                                  "priority_hint": "mid",
+                                  "sample_sources": ["2511.12512"]}, "concepts")
+        finally:
+            real_kb_wiki.save_wiki_page = orig_save
+
+        self.assert_true(real_kb_wiki._ensure_dirs is not None,
+                         "BUG-5：_consume_one 应已触发 knowledge_base 门面注入")
+        self.assert_true(ok, "BUG-5：distill 未导入时 concepts 仍应落盘成功")
+        self.assert_true(captured.get("rel"), "BUG-5：save_wiki_page 应被调用")
+        self.assert_true((captured.get("meta") or {}).get("tags"),
+                         "BUG-5：meta.tags 非空（v7.1.3 质量门控必需）")
 
     def _test_consume_concepts_creates_wiki_file(self):
         """消费 concepts 1 条，验证 wiki/concepts/<slug>.md 创建。"""
