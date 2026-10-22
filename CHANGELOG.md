@@ -1,5 +1,24 @@
 # 变更记录
 
+## v7.2.40 - 2026-10-23 BUG-7 修复：sync_checkpoint 硬编码 DEFAULT_MAX_ROUNDS 无视 max_rounds_override → override 课题两头互锁永久停在 optimizing
+
+本轮健康检查（2026-10-23 00h）第二层代码变更轮定位。缺陷自 v6.9.92 引入 per-proposal 轮次覆盖起长期潜伏：
+
+- **BUG-7 根因**：`orchestrator.sync_checkpoint()` 用硬编码 `DEFAULT_MAX_ROUNDS`(8) 判定「已达最大轮数」拒绝建轮，而 `completion.py` 的完成度检测（v6.9.92）读 `max_rounds_override`
+  - 修复前 [orchestrator.py](scripts/lifecycle/orchestrator.py)：`if current_round >= DEFAULT_MAX_ROUNDS: return {"added": 0, ...}`
+  - 对照 [completion.py](scripts/proposal_lifecycle/completion.py)：`_max_rounds = _ovr if _ovr > 0 else DEFAULT_MAX_ROUNDS`
+  - 人工加宽上限（override>8）的课题在 r8 被前者拒绝建轮，后者又因未达 override 继续判「未达上限」→ **两头互锁，0 pending job + status 永远停在 optimizing**
+- **运行时证据（全库唯一命中课题 order-parameter）**：
+  - `optimization_rounds=8` / `max_rounds_override=12` / `status=optimizing` / `quality_warning="⚠ 质量警告: 达到最大轮数8，分数0.55低于达标线0.80…"`
+  - `stalled:general-order-parameter-ultrafast-readout-20260727:` 告警 **count=306**（first_seen `2026-10-13T05:00:11Z` → last_seen `2026-10-22T12:02:03Z`，9 天），`2026-10-22T13:00:35Z` 转为 `queue_tail_warn`（count=7）
+  - 10-22 日志实证微调度器反复空转：`00:00 / 01:00 / 03:15 / 04:30 / 05:45 / 07:00 / 09:15 / 10:45` 共 8 轮均输出「聚焦 order-parameter → 无待执行 job → 执行 0 个 job」
+- **BUG-7 修复**：`sync_checkpoint` 与 completion 同口径读取 per-proposal 覆盖（正整数校验 + 回落全局默认），非 references 轮行为逐值不变
+- **生产验证（修复落盘 12:45:06Z → cron 12:55:27Z 自动建轮）**：r9 的 25 个 job 已生成且全部 pending，`_lifecycle.json` `updated_at=2026-10-22T12:55:27Z`，课题脱离阱死
+- **测试同步**：`test_lifecycle_cron.py` 新增 `_test_max_rounds_override_honored`（37 → 38 用例），含三段断言——override=12 时 r8 建 r9（正向修复点）/ 撤掉 override 回到拒绝建轮（反向断言，确认非自证绿）/ override 恰等于当前轮次的边界
+- **反向断言已执行**：把 `if current_round >= _max_rounds` 改回硬编码后单套件 **36/38**，失败信息 `{'success': True, 'reason': '已达最大轮数', 'added': 0}` 精确复刻缺陷现场，恢复后 38/38
+- **验证**：生命周期 cron 框架测试 38/38；self_test **2497/2502**（基线 2494/2498 + 3 新增断言），失败项仍为 v7.2.4 orphan 1 + v6.10.41 token 冗余 4 **预存族，0 新增失败**；py_compile OK
+- **同族残留（仅报告不修复）**：`proposal_lifecycle/optimize.py:317` `optimize_cycle(max_rounds=DEFAULT_MAX_ROUNDS)` 同样硬编码，但该签名无 active cron 走（`lc_orchestrate.sh` 调 `--orchestrate` → `run_orchestrator` → 已修的 `sync_checkpoint`；`--daily-orchestrate` 无 cron 注册，仅 CLI 手工与 Web `/api` 触发），属潜在不一致非活跃缺陷
+
 ## v7.2.39 - 2026-10-22 BUG-6 修复：references 专用计分覆写综合分天花板 → 天花板对 references 轮 100% 失效（42 轮中 5 轮逃逸）
 
 本轮健康检查（2026-10-22 12h）第二层空窗轮 deep_scan v47 焦点②「ssh-weyl 0.95 高分轮追踪」定位到一个跨 v6.8.8 起长期存在的评分链顺序缺陷：

@@ -219,9 +219,22 @@ def sync_checkpoint(self, proposal_id: str) -> Dict[str, Any]:
 
     next_round = current_round + 1
 
+    # v7.2.40（BUG-7 修复）：轮次上限必须与 completion.py 同口径读取
+    # per-proposal 覆盖（max_rounds_override，v6.9.92 引入）。此前此处
+    # 硬编码 DEFAULT_MAX_ROUNDS(8)，而 _check_done / auto_advance 认
+    # override → 人工加宽上限的课题在 r8 被此处拒绝建轮，而完成度检测
+    # 又因 override=12 继续判"未达上限"，两头互锁：0 pending job +
+    # status 永远停在 optimizing（实测 order-param：rounds=8/override=12，
+    # 81 job 全 done、0 pending，stalled 告警累计 306 轮）。
+    try:
+        _ovr = int(prop_state.get("max_rounds_override") or 0)
+    except (TypeError, ValueError):
+        _ovr = 0
+    _max_rounds = _ovr if _ovr > 0 else DEFAULT_MAX_ROUNDS
+
     # 如果已经达到最大轮数或已达标，不需要新 checkpoint
     # （writer 完成后会负责 transition）
-    if current_round >= DEFAULT_MAX_ROUNDS:
+    if current_round >= _max_rounds:
         return {"success": True, "reason": "已达最大轮数", "added": 0, "round_advanced": round_advanced}
 
     needed = self._build_full_round_jobs(proposal_id, next_round)

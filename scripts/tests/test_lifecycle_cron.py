@@ -184,6 +184,63 @@ class LifecycleCronTests(TestSuite):
         result = c.sync_checkpoint(pid)
         self.assert_eq(result.get("added"), 0, "达到最大轮数不生成新 job")
 
+    def _test_max_rounds_override_honored(self):
+        """v7.2.40（BUG-7）: sync_checkpoint 的轮次上限必须读 max_rounds_override。
+
+        缺陷现场（2026-10-22 健康检查定位）：order-param rounds=8 /
+        override=12 / 81 job 全 done / 0 pending / status 永远 optimizing，
+        stalled 告警累计 306 轮。根因是 sync_checkpoint 硬编码
+        DEFAULT_MAX_ROUNDS(8) 拒绝建轮，而 completion.py 的完成度检测
+        认 override=12 继续判"未达上限"——两头互锁形成永久阱死。
+        """
+        c = self._make_controller()
+        pid = "general-test-override-20260109"
+        self._register_proposal(c, pid, "optimizing")
+
+        state = c._get_proposal_state(pid)
+        state["optimization_rounds"] = 8  # 已达 DEFAULT_MAX_ROUNDS
+        state["max_rounds_override"] = 12  # 人工加宽（v6.9.92 语义）
+        c._set_proposal_state(pid, state)
+
+        result = c.sync_checkpoint(pid)
+        # override 生效 → 允许建 r9（added > 0 即解锁）
+        self.assert_true(
+            result.get("added", 0) > 0,
+            "override=12 时 r8 仍应建下一轮（BUG-7 修复点）",
+            result,
+        )
+        jobs = c._get_jobs(pid)
+        self.assert_true(
+            any(j.get("round") == 9 for j in jobs),
+            "生成 round 9 的 job",
+            [j.get("round") for j in jobs[:3]],
+        )
+
+        # 反向断言：撤掉 override 后必须回到"拒绝建轮"，确认用例真实
+        # 有效（否则上一步可能因任何原因恒真 → 自证绿）
+        state2 = c._get_proposal_state(pid)
+        state2["optimization_rounds"] = 8
+        state2["max_rounds_override"] = 0
+        c._set_proposal_state(pid, state2)
+        c._save_jobs(pid, [])
+        result2 = c.sync_checkpoint(pid)
+        self.assert_eq(
+            result2.get("added"), 0,
+            "无 override 时 r8 仍拒绝建轮（默认上限 8 未被放宽）",
+        )
+
+        # override 恰好等于当前轮次 → 仍然拒绝（边界）
+        state3 = c._get_proposal_state(pid)
+        state3["optimization_rounds"] = 12
+        state3["max_rounds_override"] = 12
+        c._set_proposal_state(pid, state3)
+        c._save_jobs(pid, [])
+        result3 = c.sync_checkpoint(pid)
+        self.assert_eq(
+            result3.get("added"), 0,
+            "override 恰好等于当前轮次时拒绝建轮（边界不越界）",
+        )
+
     def _test_non_optimizing_no_jobs(self):
         c = self._make_controller()
         pid = "general-test-hhg-20260108"
@@ -265,6 +322,7 @@ class LifecycleCronTests(TestSuite):
         self._test_chain_dependency()
         self._test_stale_running_repair()
         self._test_max_rounds_no_new_jobs()
+        self._test_max_rounds_override_honored()
         self._test_non_optimizing_no_jobs()
         self._test_worker_minute_stagger()
         self._test_mark_degradation_persists()
