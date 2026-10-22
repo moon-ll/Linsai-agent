@@ -1,5 +1,33 @@
 # 变更记录
 
+## v7.2.39 - 2026-10-22 BUG-6 修复：references 专用计分覆写综合分天花板 → 天花板对 references 轮 100% 失效（42 轮中 5 轮逃逸）
+
+本轮健康检查（2026-10-22 12h）第二层空窗轮 deep_scan v47 焦点②「ssh-weyl 0.95 高分轮追踪」定位到一个跨 v6.8.8 起长期存在的评分链顺序缺陷：
+
+- **BUG-6 根因**：评分链按「综合分天花板 cap → references 专用计分」顺序执行，后者把 `score_after` 重算为 `(rigor+completeness)/2`，**直接覆写**前一步的 cap 结果
+  - `proposal_lifecycle/optimize.py` 旧序：cap(L545-560) → ref 重算(L563-570)
+  - `lifecycle/executor.py` 旧序：cap(L1606-1622) → ref 重算(L1624-1631)
+  - 两处独立实现同源同错，微调度器路径与优化路径双双失效
+- **运行时证据（42 个 references 轮全量核算，5 轮逃逸各自 overall_ceiling）**：
+  | 课题 | 日期 | 最终分 | ai_ceiling | overall_ceiling |
+  |------|------|--------|-----------|-----------------|
+  | ssh-weyl | 2026-10-20 | 0.95 | 0.74 | 0.80 |
+  | attosecond | 2026-10-01 | 0.91 | 0.89 | 0.85 |
+  | moire | 2026-10-13 | 0.90 | 0.84 | 0.85 |
+  | bsv | 2026-10-14 | 0.89 | 0.88 | 0.85 |
+  | key-transient | 2026-10-13 | 0.84 | 0.68 | 0.75 |
+- **衍生认知纠正**：`completion.py` L150-155 注释称「0.85 收敛线高于实际分布峰值，全量 32 轮实测 max 0.81」，该结论正是建立在天花板对 references 轮失效的前提上——ssh-weyl 的 0.95（全库历史最高分）本应被 cap 至 0.80。质量天花板检测（#7，连续 58 轮「偏离维持·结构性不可达」）的部分证据链需据此重估
+- **BUG-6 修复**：两处均把 references 专用计分前移，cap 排在其后
+  - 顺序语义与既有的 v6.9.28 修复同构（锚点绑定已被移到 ref 重算之后，理由完全一致：前置赋值会被后置覆盖）
+  - 非 references 轮逐值行为完全不变（ref 重算分支不进入）
+- **测试同步**：新增 `scripts/tests/test_references_ceiling_cap.py` 33 用例
+  - 生产数据回归（ssh-weyl 2026-10-20 的 rigor=0.94/completeness=0.96/ai_ceiling=0.74 → 期望 0.80）
+  - **反向断言已执行**：`score_legacy_order` 复刻修复前顺序，断言其必然输出 0.95 > 0.80，确认用例真实有效（非自证绿）
+  - 7 档 ai_ceiling 边界全覆盖 + 非 references 轮修复前后逐值一致（16 组）+ ref 维度全 0 边界
+  - 代码层序关系核验：`optimize.py` ref(L551) < cap(L553)、`executor.py` ref(L1612) < cap(L1614)
+- **验证**：新测试 33/33 全过；self_test 2494/2498（基线 2460/2465 + 33 新增用例 + 1 套件计数差，失败项仍为 v7.2.4 orphan 1 + v6.10.41 token 冗余 4 预存族，**0 新增失败**）；py_compile OK
+- **影响面**：`score_history` 中既有 5 条逃逸记录不回溯改写（历史入史数据保持原貌），修复仅对新轮次生效；#7 质量天花板检测的重新评估留待下轮抽查
+
 ## v7.2.38 - 2026-10-22 BUG-5 修复：zcode_worker concepts/methods 落盘绕过 knowledge_base 门面 → kb_wiki._ensure_dirs 为 None 100% 抛 TypeError
 
 本轮健康检查（2026-10-22 00h）闭合 v44/v45 轮两次顺延的 BUG-4 端到端证据缺口——`lc-zcode-worker` 于 10-21 21:08:13 首次带修复实跑（cron `ok`），随即暴露第五个同族缺陷：

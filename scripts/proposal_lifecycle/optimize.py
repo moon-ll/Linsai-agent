@@ -540,8 +540,23 @@ class OptimizeMixin:
                 # 重新计算综合分
                 score_after = self._recalculate_score(dim_scores, project_type)
 
+        # v6.8.8: references 评审专用计分——N/A 维度不纳入加权
+        section_key_for_check = focus_section["key"] if focus_section else "full_review"
+        if section_key_for_check == "references" and dim_scores:
+            # references 评审：综合分 = (严谨性 + 完整性) / 2，忽略 N/A 维度
+            ref_dims = {k: v for k, v in dim_scores.items() if k in ("rigor", "completeness") and v > 0}
+            if ref_dims:
+                score_after = sum(ref_dims.values()) / len(ref_dims)
+                if _log:
+                    _log.info(f"[{proposal_id}] references 评审专用计分: {score_after:.2f} (dims={ref_dims})")
+
         # v6.8.8: 综合分天花板——scoring_integrity_rules.rule_1
         # AI 检测天花板低时，综合分也必须受限，防止其他维度高分掩盖表达质量短板
+        # v7.2.39（BUG-6）：本段必须排在 references 专用计分「之后」。此前两者
+        # 顺序颠倒，references 轮的 ref 重算直接覆写 cap 结果，天花板对
+        # references 轮 100% 失效——全库 42 个 references 轮中 5 轮逃逸
+        # （ssh-weyl 0.95 / attosecond 0.91 / moire 0.90 / bsv 0.89 /
+        # key-transient 0.84，均超各自 overall_ceiling）。
         if ai_check:
             ai_ceiling = ai_check.get("ceiling", 1.0)
             overall_ceiling = 1.0
@@ -558,16 +573,6 @@ class OptimizeMixin:
                         f"（AI天花板={ai_ceiling:.2f}），强制 cap"
                     )
                 score_after = overall_ceiling
-
-        # v6.8.8: references 评审专用计分——N/A 维度不纳入加权
-        section_key_for_check = focus_section["key"] if focus_section else "full_review"
-        if section_key_for_check == "references" and dim_scores:
-            # references 评审：综合分 = (严谨性 + 完整性) / 2，忽略 N/A 维度
-            ref_dims = {k: v for k, v in dim_scores.items() if k in ("rigor", "completeness") and v > 0}
-            if ref_dims:
-                score_after = sum(ref_dims.values()) / len(ref_dims)
-                if _log:
-                    _log.info(f"[{proposal_id}] references 评审专用计分: {score_after:.2f} (dims={ref_dims})")
 
         # v6.9.25: 锚点对比结论与评分档位强制绑定——范本锚点成为分数锚
         # v6.9.28: ①移至 references 专用计分之后（原顺序在前者的赋值下被覆盖，
