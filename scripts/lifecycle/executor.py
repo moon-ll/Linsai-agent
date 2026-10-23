@@ -62,6 +62,42 @@ try:
 except Exception:
     _log = None
 
+
+# v7.2.41 BUG-8 修复：口径感知的维度完备性期望集。
+# 旧实现对正文章节轮用 DIMENSION_FLOOR 全集（含 completeness）作期望，
+# 而 completeness 是 references 专轮（2 维口径 rigor/completeness）的
+# 专属维度——正文轮 critic 按 4 维（innovation/feasibility/rigor/
+# expression）打分，completeness 永不产出 → 正文轮 dims_partial 恒为
+# True（实测全库 148/148 = 100%），把 completion.py 六道质量门
+# （收敛/次优平台/验收晋级/评审团/质量下降）与看板 4 维全部封死。
+SECTION_DIM_KEYS = ("innovation", "feasibility", "rigor", "expression")
+REFERENCES_DIM_KEYS = ("rigor", "completeness")
+
+
+def expected_dim_keys(section_key: str) -> tuple:
+    """按评分口径返回该轮期望的维度集。
+
+    v7.2.41：口径自洽——章节轮与 full_review 轮走 4 维加权口径，
+    references 轮走 2 维专用口径（rigor/completeness）。
+    """
+    if section_key == "references":
+        return REFERENCES_DIM_KEYS
+    return SECTION_DIM_KEYS
+
+
+def judge_dims_partial(section_key: str, dim_scores: Dict[str, Any]) -> tuple:
+    """判定该轮维度是否残缺，返回 (dims_partial, dims_present, missing)。
+
+    v7.2.41：口径感知判定的唯一实现入口，score_history 入史
+    （_run_writer_step）与 agent 奖惩守卫（_run_monitor_step）共用，
+    避免两处口径漂移。
+    """
+    expected = set(expected_dim_keys(section_key))
+    present = set(dim_scores or {})
+    missing = expected - present
+    return bool(missing), sorted(present), sorted(missing)
+
+
 def _repair_json_inner_quotes(text: str) -> str:
     """v6.10.6: 修复字符串内未转义 ASCII 引号导致的 JSON 非法。
 
@@ -1275,20 +1311,18 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
     dim_scores = report["dim_scores"]
     weakest_dim = self._get_weakest_dimension(dim_scores)
 
-    # v6.9.62: 维度完整性校验——正文章节轮期望全维度（DIMENSION_FLOOR 口径），
-    # critic 报告维度缺失（08-27 实证 attosecond r7 rationale 轮只解析出
-    # rigor/completeness 两维）会产生残缺口径均值，污染 score_history 与
-    # 天花板收敛/晋级判定（completion.py 已同步过滤 partial 轮）。
-    expected_dims = set(self.DIMENSION_FLOOR.keys())
-    dims_present = sorted(dim_scores.keys())
-    dims_partial = (
-        section_key in ("rationale", "content", "scheme")
-        and bool(expected_dims - set(dim_scores))
+    # v6.9.62: 维度完整性校验——按评分口径取期望维度集。
+    # v7.2.41 BUG-8 修复：旧版用 DIMENSION_FLOOR 全集（含 completeness）
+    # 对正文章节轮判完备性，而 completeness 是 references 专轮专属维度，
+    # 正文轮永不产出 → dims_partial 恒 True（实测 148/148），
+    # 把 completion.py 六道质量门与看板 4 维全部封死。改为口径感知。
+    dims_partial, dims_present, _dims_missing = judge_dims_partial(
+        section_key, dim_scores
     )
     if dims_partial and _log:
         _log.warning(
             f"[{proposal_id}] r{round_num} {section_key} 维度解析不完整: "
-            f"{dims_present}（缺 {sorted(expected_dims - set(dim_scores))}），"
+            f"{dims_present}（缺 {_dims_missing}），"
             f"本轮分数为残缺口径"
         )
 
@@ -2316,10 +2350,11 @@ def _run_monitor_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, 
 
     # v6.9.62: 残缺维度轮跳过 agent 奖惩（对齐 v6.8.48 解析失败不误扣
     # 模式）——critic 维度缺失时分数是残缺口径，据此加减 agent 分会误奖误罚。
+    # v7.2.41 BUG-8：期望集改为口径感知（章节 4 维 / references 2 维），
+    # 否则正文轮恒被判残缺 → 全部正文轮的 writer/critic 奖惩被静默清零。
     _critic_dims = (self._read_critic_report(prop_dir, round_num, section_key).get("dim_scores") or {})
-    _dims_partial = (
-        section_key in ("rationale", "content", "scheme")
-        and bool(set(self.DIMENSION_FLOOR) - set(_critic_dims))
+    _dims_partial, _dp_present, _dp_missing = judge_dims_partial(
+        section_key, _critic_dims
     )
     if _dims_partial:
         if _log:

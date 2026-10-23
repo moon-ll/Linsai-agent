@@ -1,5 +1,35 @@
 # 变更记录
 
+## v7.2.41 - 2026-10-23 BUG-8 修复：dims_partial 用错口径期望集 → 正文章节轮恒判残缺，六道质量门 + 看板 4 维 + agent 奖惩全链封死
+
+本轮健康检查（2026-10-23 08h）第二层空窗轮 deep_scan v50 焦点②「#7 质量天花板偏离第 62 轮重估」定位。缺陷自 v6.9.62 引入 `dims_partial` 起长期潜伏，跨 executor 与 completion 两个模块：
+
+- **BUG-8 根因**：`dims_partial` 用 `DIMENSION_FLOOR` 全集（含 `completeness`）作期望维度集，判定条件为 `section_key in ("rationale","content","scheme")` 且期望集有缺失。但 `completeness` 是 **references 专轮**（2 维口径 rigor/completeness）的专属维度——正文轮 critic 按 4 维（innovation/feasibility/rigor/expression）打分，`completeness` **永不产出** → 正文轮 `dims_partial` 恒为 True
+  - 修复前 [executor.py](scripts/lifecycle/executor.py)：`expected_dims = set(self.DIMENSION_FLOOR.keys())`（含 completeness）+ `section_key in ("rationale","content","scheme")` 限定
+  - 对照 [executor.py](scripts/lifecycle/executor.py) `_build_critic_prompt`：references 专轮显式要求「只评两个维度…创新性和可行性标记为 N/A」，正文轮输出契约只含 4 维
+- **运行时证据（全库 11 课题 240 条 score_history 逐条核算）**：
+  - **正文章节轮 148/148 = 100%** 命中 `dims_partial=True`；`full_review` 轮 0 条、`references` 轮 0 条
+  - 口径 × 完备性交叉统计仅 5 种组合，每种内部 `dims_partial` 取值恒定——不存在概率性缺失，是**结构性恒真**
+  - 末 4 轮窗口：ACCEPT 门被挡 **11/11**、PANEL 门被挡 **11/11**、CONVERGENCE/SUBOPTIMAL/DECLINE 门被挡 **11/11**
+- **连带封死的七处消费方**：
+  1. `completion.py:163` 收敛检测 CONVERGENCE
+  2. `completion.py:201` 次优平台检测 SUBOPTIMAL
+  3. `completion.py:275` 验收线晋级 ACCEPT（含 v7.2.31 方案 C 的 4 维加权门取数，L290 同口径过滤）
+  4. `completion.py:369` 评审团请求 PANEL
+  5. `completion.py:429` 质量下降检测 DECLINE
+  6. `executor.py` agent 奖惩守卫——正文轮 `deltas` 恒 0，`skipped_partial_dims=True`，writer/critic 奖惩被**静默清零**（4h 内日志「维度残缺，跳过 agent 奖惩」0 条，因 references 轮与 full_review 轮恒 dp=False 掩盖）
+  7. `micro_scheduler.py:1163` 看板 `score_dims` 只能回退命中 full_review 轮的陈旧 `dim_scores`（order-param 命中位置 -4/46，`at=2026-10-06T19:38:52Z`，陈旧 16 天）
+- **BUG-8 修复**：新增口径感知唯一入口 `judge_dims_partial(section_key, dim_scores)` + `expected_dim_keys()`
+  - 章节轮与 full_review 轮 → 4 维加权口径；references 轮 → 2 维专用口径
+  - `score_history` 入史（`_run_writer_step`）与 agent 奖惩守卫（`_run_monitor_step`）**共用同一函数**，消除两处口径漂移隐患
+  - references 轮首次纳入完备性判定（旧实现对 references 恒 False，掩盖其真实残缺）
+- **修正后预演（不落盘，11 课题末轮窗口重算）**：ACCEPT 触发 **0/11 → 9/11**、PANEL **0/11 → 1/11**（order-param）、DECLINE **0/11 → 1/11**（houston 0.77→0.79→0.77→0.53）。ACCEPT 门是 v7.2.24 双通道晋级体系的主通道，此前被口径错配完全封死，是「11 课题全 optimizing、pending_review 区长期为空」的直接成因之一
+- **CONVERGENCE/SUBOPTIMAL 仍 0/11**：这两道门的结构性不可达另有成因（0.85 收敛线 vs AI 检测 cap 0.85 + 锚点 cap 0.84），与 BUG-8 无关，维持 v6.9.57 注记的偏离判定
+- **测试同步**：新增 `test_dims_partial_caliber.py`（29 用例），覆盖口径映射 / 正文轮 4 维齐全→非残缺 / 真缺 4 维之一仍判残缺（防线未削弱）/ references 轮 2 维齐全→非残缺 / references 缺 completeness→残缺 / 两处守卫同口径
+- **反向断言已执行**：把 `judge_dims_partial` 期望集改回 `DIMENSION_FLOOR` 全集后单套件 **17/29**，12 条失败精确命中「正文轮 4 维齐全被判残缺」「missing 回报含 completeness」，恢复后 29/29。首版测试曾因只断言 helper 常量、未触达生产判定函数而在回退后仍 29/29 全绿（自证绿），已改为直调 `judge_dims_partial` 并补 missing 精确回报断言
+- **验证**：self_test **2526/2531**（基线 2497/2502 + 29 新增断言），失败项仍为 v7.2.4 orphan 1 + v6.10.41 token 冗余 4 **预存族，0 新增失败**；`test_mechanism_hardening` 7/7（含 `completion.py` ≥3 处 dims_partial 过滤断言）全绿；py_compile OK
+- **衍生认知纠正**：v6.9.62 的设计意图（防 critic 维度残缺产生残缺口径均值污染 score_history）本身正确，缺陷在期望集选错而非防线本身；`full_review` 轮旧实现恒 `dims_partial=False`（不在三元组内），意味着 full_review 轮从未受该防线保护——修复后口径自洽
+
 ## v7.2.40 - 2026-10-23 BUG-7 修复：sync_checkpoint 硬编码 DEFAULT_MAX_ROUNDS 无视 max_rounds_override → override 课题两头互锁永久停在 optimizing
 
 本轮健康检查（2026-10-23 00h）第二层代码变更轮定位。缺陷自 v6.9.92 引入 per-proposal 轮次覆盖起长期潜伏：
