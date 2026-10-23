@@ -164,6 +164,43 @@ class DimsPartialCaliberTests(TestSuite):
             self.assert_eq(
                 guard_dp, False,
                 "正文轮 4 维齐全应正常奖惩，不再被静默清零")
+
+            # ---------- 8. v7.2.42 BUG-9：monitor 伪章节口径归一 ----------
+            # monitor job 的 section_key="monitor" 不在 PROPOSAL_SECTIONS 中，
+            # 但 depends_on 恒为 references-writer（controller.py:415），
+            # 评判对象实为 references 专轮。未归一时 judge_dims_partial
+            # 取章节 4 维期望比对 references 的 2 维报告 → 恒判残缺。
+            self.assert_eq(
+                ex.caliber_dim_key("monitor"), "references",
+                "monitor 伪章节应归一到 references 口径")
+            self.assert_eq(
+                tuple(ex.expected_dim_keys("monitor")),
+                ("rigor", "completeness"),
+                "monitor 轮期望集应等同 references 的 2 维口径")
+            dp_mon, _pm, miss_mon = ex.judge_dims_partial("monitor", ref_dims)
+            self.assert_eq(
+                dp_mon, False,
+                "BUG-9 核心断言：references 2 维齐全的 monitor 轮不应被判残缺"
+                "（修复前因落入章节 4 维口径而恒判 True，agent 奖惩 100% 被跳过）")
+            self.assert_eq(
+                miss_mon, [],
+                "monitor 轮口径归一后 missing 应为空")
+
+            # 归一后仍须保留防线：references 2 维真缺其一仍判残缺
+            dp_mon_miss, _p2, miss_mon_miss = ex.judge_dims_partial(
+                "monitor", {"rigor": 0.94})
+            self.assert_eq(
+                dp_mon_miss, True,
+                "monitor 轮缺 completeness 时仍须判残缺（归一未削弱防线）")
+            self.assert_eq(
+                miss_mon_miss, ["completeness"],
+                "monitor 轮残缺时 missing 应精确回报 completeness")
+
+            # 非 monitor 章节不得被误归一
+            for sk in ("rationale", "content", "scheme", "full_review", "references"):
+                self.assert_eq(
+                    ex.caliber_dim_key(sk), sk,
+                    f"{sk} 不是伪章节，不应被 caliber_dim_key 改写")
         finally:
             import shutil
 

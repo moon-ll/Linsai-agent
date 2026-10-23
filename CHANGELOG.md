@@ -1,5 +1,29 @@
 # 变更记录
 
+## v7.2.42 - 2026-10-23 BUG-9 修复：monitor 伪章节未归一口径 → agent 奖惩 100% 被跳过（v7.2.41 改造引入的回归）
+
+本轮健康检查（2026-10-23 12h）第二层代码变更轮定位，是 **v7.2.41（BUG-8 修复）自身引入的回归**——BUG-8 打开了正文轮 agent 奖惩，却让 monitor 轮接棒继续全链封死：
+
+- **BUG-9 根因**：monitor job 的 `section_key` 是伪章节 `"monitor"`（不在 `PROPOSAL_SECTIONS` 中），但其 `depends_on` **恒为 `references-writer`**（[controller.py](scripts/lifecycle/controller.py) 建轮不变量，L413-415「monitor（全局监察，独立 section_key）」），评判对象实为 **references 专轮**
+  - v7.2.41 改造后 `expected_dim_keys("monitor")` 落入 `else` 分支取**章节 4 维**期望
+  - 同时 `_read_critic_report(prop_dir, round_num, "monitor")` 因找不到 `critic-round-{n}-monitor.md` 而**回退裸路径** `critic-round-{n}.md`——该文件被 **references 2 维报告占用**（v6.10.26 docstring 已记载此占用形态）
+  - 结果：期望 4 维 / 实得 2 维（rigor + completeness）→ `dims_partial` 恒 True → **agent 奖惩 100% 被跳过**
+- **运行时铁证**：
+  - 全库 **20/20** 已完成 monitor 轮在新实现下判 `dims_partial=True`（逐课题逐轮直调生产函数复现，非抽样）
+  - 4 个课题（houston r1/r2、ssh-weyl r6/r7）连读路径都取不到报告：裸 `critic-round-{n}.md` 不存在 → `dim_scores={}` → 缺全部 4 维
+  - 10-23 10:59:01 BJT 首现告警：`[general-new-idea-20260822] r4 monitor 维度残缺，跳过 agent 奖惩`（全日志唯一 1 条，修复后首次真实 monitor 轮执行即触发）
+  - `agent-scores.json` `updated_at` 冻结在 `2026-10-22T18:26:26Z`（修复落盘后至今无新增奖惩记录）
+  - 对照 BUG-8 修复前：`judge_dims_partial` 的旧实现有 `section_key in ("rationale","content","scheme")` 限定，monitor 轮本就**被排除在判定之外** → v7.2.41 去掉该限定时未补 monitor 归一，属改造遗漏而非等价重构
+- **BUG-9 修复**：新增 `caliber_dim_key(section_key)` 把伪章节归一到真实评分口径，并下沉到 `expected_dim_keys()` 入口
+  - `monitor` → `references`；其余 5 个章节键原样返回（回归测试逐键锁定不误改写）
+  - 归一后 `expected_dim_keys("monitor")` ≡ references 2 维口径，读盘改走 `critic-round-{n}-references.md` 真实后缀路径
+  - 两处消费方（`score_history` 入史 + agent 奖惩守卫）经 `expected_dim_keys` 单点收敛，不会再次漂移
+- **修复验证**：全库 20/20 monitor 轮判残缺数 **20/20 → 0/20**（含 4 个此前连报告都读不到的课题恢复正常）；防线未被削弱——references 2 维真缺 `completeness` 时仍判残缺且 missing 精确回报
+- **测试同步**：`test_dims_partial_caliber.py` 29 → **40 用例**（新增第 8 组：monitor 口径归一 + 归一后防线保留 + 5 个真实章节键不被误改写）
+- **反向断言已执行**：移除 `caliber_dim_key` 归一后单套件 **35/40**，5 条失败精确命中「monitor 应归一到 references」「monitor 2 维齐全不应判残缺」等核心断言，恢复后 40/40
+- **验证**：self_test **2537/2542**（基线 2526/2531 + 11 新增断言），失败项仍为 v7.2.4 orphan 1 + v6.10.41 token 冗余 4 **预存族，0 新增失败**；py_compile OK
+- **衍生认知**：BUG-8 与 BUG-9 是同一根因族的两代缺陷——`dims_partial` 的期望集必须以「该轮真实评分口径」为准，而口径既不由 `section_key` 的字面值唯一决定（monitor 是伪章节），也不恒等于 step 名。本轮把口径判定收敛为单点 `caliber_dim_key` + `expected_dim_keys`，后续新增 step 时只需在归一函数登记，不再依赖各调用点自行判断
+
 ## v7.2.41 - 2026-10-23 BUG-8 修复：dims_partial 用错口径期望集 → 正文章节轮恒判残缺，六道质量门 + 看板 4 维 + agent 奖惩全链封死
 
 本轮健康检查（2026-10-23 08h）第二层空窗轮 deep_scan v50 焦点②「#7 质量天花板偏离第 62 轮重估」定位。缺陷自 v6.9.62 引入 `dims_partial` 起长期潜伏，跨 executor 与 completion 两个模块：

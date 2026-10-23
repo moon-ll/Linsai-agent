@@ -74,13 +74,28 @@ SECTION_DIM_KEYS = ("innovation", "feasibility", "rigor", "expression")
 REFERENCES_DIM_KEYS = ("rigor", "completeness")
 
 
+def caliber_dim_key(section_key: str) -> str:
+    """把 step 的伪章节 section_key 归一到真实评分口径。
+
+    v7.2.42 BUG-9：monitor job 的 section_key 是伪章节 "monitor"
+    （不在 PROPOSAL_SECTIONS 中），但其 depends_on 恒为 references-writer
+    （controller.py:415 建轮不变量），评判对象实为 references 专轮。
+    不归一时，口径感知判定会按章节 4 维期望去比对 references 的 2 维
+    报告 → 恒判残缺 → agent 奖惩 100% 被静默跳过（实测全库 20/20）。
+    """
+    if section_key == STEP_MONITOR:
+        return "references"
+    return section_key
+
+
 def expected_dim_keys(section_key: str) -> tuple:
     """按评分口径返回该轮期望的维度集。
 
     v7.2.41：口径自洽——章节轮与 full_review 轮走 4 维加权口径，
     references 轮走 2 维专用口径（rigor/completeness）。
+    v7.2.42：入口先经 caliber_dim_key 归一，monitor 落到 references 口径。
     """
-    if section_key == "references":
+    if caliber_dim_key(section_key) == "references":
         return REFERENCES_DIM_KEYS
     return SECTION_DIM_KEYS
 
@@ -2352,9 +2367,18 @@ def _run_monitor_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, 
     # 模式）——critic 维度缺失时分数是残缺口径，据此加减 agent 分会误奖误罚。
     # v7.2.41 BUG-8：期望集改为口径感知（章节 4 维 / references 2 维），
     # 否则正文轮恒被判残缺 → 全部正文轮的 writer/critic 奖惩被静默清零。
-    _critic_dims = (self._read_critic_report(prop_dir, round_num, section_key).get("dim_scores") or {})
+    # v7.2.42 BUG-9：monitor job 的 section_key 是伪章节 "monitor"（不在
+    # PROPOSAL_SECTIONS 中），且其 depends_on 恒为 references-writer
+    # （controller.py:415 建轮不变量），评判对象实为 references 专轮。
+    # v7.2.41 口径感知改造后 "monitor" 落入 else 分支取章节 4 维期望，
+    # 而读盘又回退到裸路径 critic-round-{n}.md（references 2 维报告占用）
+    # → 期望 4 维 / 实得 2 维 → dims_partial 恒 True → agent 奖惩 100%
+    # 被跳过（实测全库 20/20 monitor 轮）。此处显式把 monitor 归一到
+    # references 口径，与 depends_on 的真实评判对象一致。
+    _caliber_key = caliber_dim_key(section_key)
+    _critic_dims = (self._read_critic_report(prop_dir, round_num, _caliber_key).get("dim_scores") or {})
     _dims_partial, _dp_present, _dp_missing = judge_dims_partial(
-        section_key, _critic_dims
+        _caliber_key, _critic_dims
     )
     if _dims_partial:
         if _log:
