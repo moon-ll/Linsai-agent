@@ -1,5 +1,39 @@
 # 变更记录
 
+## v7.2.43 - 2026-10-24 三项跟进：zcode_worker methods 语义对齐 + 策略裁决账本（防第 4 次复活）+ 负反馈人工清除
+
+用户裁决（2026-10-24「需要修复的项，你跟进一下」）——上周周报列出的待修项全数处置。
+
+### 1. zcode_worker methods 语义对齐（healthcheck 2026-10-21 00h 挂起的待人工裁决项）
+
+- **根因**：methods worklist 条目语义是"待补方法卡的**论文页**"（page/raw_stem），v7.2.30 首版误按"方法名→新建 wiki/methods 页"实现——20 条 5/5 失败（10-22、10-23 连续两晚零推进）
+- **修复**：按 kb_methods_backfill.py 自身的 ZCode 库调用契约（docstring L26-31）对齐——
+  - prompt：worker 读论文页正文（3500 字）+ raw 原文（2500 字）嵌入，LLM 输出 JSON card（method_name/principle/林赛理解/params/boundary/representative，数值纪律：必须来自原文、缺失写"未给出"）
+  - 落盘：`_append_method_card` 追加回论文页（自带幂等移旧卡）+ 台账 `methods-backfill-state.json` 标 ok（via=zcode_worker）；不走 kb_wiki 门面，无 BUG-5 类风险
+  - 幂等：论文页含 `<!-- methods-backfill:v1 -->` 判已消费（与 `_has_method_card` 同口径）
+  - 删除 `_method_target_name` 跳过守卫（语义变更后 page-only 为常规条目）
+- **验证**：测试 30→51 断言全绿（新增 page-only 消费/坏 JSON 防御/幂等口径）；**生产实测 1/1**（glm 空输出自动降级 minimax，136s）——twisted-bilayer-graphene 论文页落卡质量优秀，数值纪律严格执行（原文缺参数如实标"未给出"），还发现并标注了 raw 编号与全文疑似错配
+
+### 2. 策略裁决账本（critic_timeout/writer_timeout 3 次复发的根治）
+
+- **根因**：`run_human_queue()` 每次聚合重建 items 并整文件覆盖快照——人工/自动写在快照里的裁决字段（status/resolution）下次聚合即丢失（10-19 auto_resolved → 同日复活 → 10-24 再现）
+- **修复**：新增 `memory/config/strategy-dispositions.json` 持久账本 +
+  `record_strategy_disposition()` API（写入即清 1h 聚合缓存）+ 聚合跳过已裁决 key；
+  **suggested 值与裁决时不同则重新入队**（防陈旧裁决永久压制新建议）
+- **补录**：10-19 的两条过期裁决（实际 timeout 1200-1500s > 建议 450/900）入账本
+- **验证**：新测试 test_strategy_dispositions.py 6/6（防复活/值变化重新入队/缓存失效）；生产队列实测 strategy 2 条不再出现
+
+### 3. moire/attosecond 负反馈人工清除（队列归零）
+
+- 两条负反馈原因均为"writer/critic 本地分数连续 3 轮双降"，但两课题分数已反转（moire 0.77→0.81/refs 0.86、attosecond 回升 0.80）——警示使命完成，自动清除额度已用尽
+- 经 `lc.clear_negative_feedback()` 人工清除（reason 留痕），待人工队列 **0 项**（moire 102h 催办随之解除）
+
+### 评估
+
+- 全量回归 2548/2554（6 失败均为预存族：权限 4 + 范本体量 1 + 周六日期敏感的 cron 漂移用例 1；与本次改动无交集）
+- zcode_worker 51/51、strategy_dispositions 6/6 单跑全绿
+- methods 通道打通后 zcode 三通道（distill/concepts/methods）全绿，今晚 21:00 cron 起正常消化 279 条积压
+
 ## v7.2.42 - 2026-10-23 BUG-9 修复：monitor 伪章节未归一口径 → agent 奖惩 100% 被跳过（v7.2.41 改造引入的回归）
 
 本轮健康检查（2026-10-23 12h）第二层代码变更轮定位，是 **v7.2.41（BUG-8 修复）自身引入的回归**——BUG-8 打开了正文轮 agent 奖惩，却让 monitor 轮接棒继续全链封死：
