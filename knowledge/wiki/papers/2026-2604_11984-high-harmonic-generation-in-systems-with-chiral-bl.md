@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_11984-high-harmonic-generation-in-systems-with-chiral-bl"
 type: "papers"
 created: "2026-08-29T17:00:32Z"
-updated: "2026-09-26T04:59:48Z"
+updated: "2026-10-22T18:56:34Z"
 tags: []
-related: ["2604.11984", "High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene", "arpes", "交变磁体", "高次谐波产生"]
+related: ["2604.11984", "High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene", "arpes", "交变磁体", "能谷电子学", "高次谐波产生"]
 source_raw: "2026-2604.11984-high-harmonic-generation-in-systems-with-chiral-bl.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:30Z"
 merged_from: ["wiki/papers/2604.11984.md"]
-
-
 ---
 
 • # High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene
@@ -151,15 +147,6 @@ Gap: 固体 HHG 与 band geometry 的关联已成共识，但之前工作集中�
 - [arXiv 2604.11984](https://arxiv.org/abs/2604.11984)
 - 导入自 hermes 深度分析（2026-09-04T15:00:37Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.11984]]
-- [[High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene]]
-- [[arpes]]
-- [[交变磁体]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -170,3 +157,14 @@ Gap: 固体 HHG 与 band geometry 的关联已成共识，但之前工作集中�
 **适用边界**：页面提取限模型框架开头（HHG 谱结果在后续）。
 **代表作**：本文（arXiv:2604.11984）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.11984]]
+- [[High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene]]
+- [[arpes]]
+- [[交变磁体]]
+- [[能谷电子学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

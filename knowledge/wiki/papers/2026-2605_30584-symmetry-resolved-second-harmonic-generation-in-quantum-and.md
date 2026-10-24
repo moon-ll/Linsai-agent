@@ -2,9 +2,9 @@
 title: "2026-2605_30584-symmetry-resolved-second-harmonic-generation-in-quantum-and"
 type: "papers"
 created: "2026-09-27T03:27:36Z"
-updated: "2026-09-28T04:59:51Z"
+updated: "2026-10-23T18:56:54Z"
 tags: []
-related: ["Symmetry-Resolved Second Harmonic Generation in Quantum and Functional Materials", "general-mos2-20260905", "固体高次谐波", "莫尔超晶格", "贝里联络"]
+related: ["Symmetry-Resolved Second Harmonic Generation in Quantum and Functional Materials", "general-mos2-20260905", "二次谐波产生", "光致相变", "固体高次谐波", "莫尔超晶格", "贝里联络"]
 source_raw: "2026-2605.30584-symmetry-resolved-second-harmonic-generation-in-quantum-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,15 +121,6 @@ merged_from: ["wiki/papers/2605.30584.md"]
 
 让我获取论文中更详细的章节内容，特别是关于未来方向和应用案例部分。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Symmetry-Resolved Second Harmonic Generation in Quantum and Functional Materials]]
-- [[general-mos2-20260905]]
-- [[固体高次谐波]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -150,3 +141,15 @@ merged_from: ["wiki/papers/2605.30584.md"]
 **适用边界**：图样→点群指认不唯一（测得角依赖仅为全张量在特定几何下的投影），需多通道/变入射角/能量依赖/相位敏感交叉消歧；所见全文在 §2.1.1 截断，第 2–5 章应用案例未读；斜入射时'只旋偏振 ≠ 旋样品方位角'（散射平面须随晶体轴转动）；Landau 展开只约束形式不给出系数；MD/EQ 贡献实验上不可区分、表面/体信号分离是方法学缺口；装置级激光参数原文未给出、不虚构。
 **代表作**：Guo, Roh & Ahn（Johns Hopkins/日内瓦大学/Argonne，2026）RA-SHG 综述。框架可整体平移至固体 HHG 的对称性分辨谱学（RA-HHG 反推瞬态对称破缺）——本组可立异的方法论空隙。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Symmetry-Resolved Second Harmonic Generation in Quantum and Functional Materials]]
+- [[general-mos2-20260905]]
+- [[二次谐波产生]]
+- [[光致相变]]
+- [[固体高次谐波]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+<!-- /linsai-wikilinks -->

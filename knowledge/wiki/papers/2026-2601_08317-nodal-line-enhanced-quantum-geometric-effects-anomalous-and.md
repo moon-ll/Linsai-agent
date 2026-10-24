@@ -2,9 +2,9 @@
 title: "节线增强的量子几何效应：NbMnP 中的反常与非线性霍尔效应（论文精读笔记）"
 type: "papers"
 created: "2026-10-15T10:52:23Z"
-updated: "2026-10-17T10:54:04Z"
+updated: "2026-10-23T18:56:39Z"
 tags: ["量子几何", "反常霍尔效应", "非线性霍尔效应", "反铁磁", "节线半金属", "Berry曲率", "Berry-connection-polarization偶极", "第一性原理", "Wannier插值", "强场超快相关"]
-related: ["general-quantum-geometry-inversion-20260726", "pump-probe", "反铁磁超快磁光", "强场超快", "节线拓扑动力学", "量子几何反演", "量子度规", "量子度规偶极", "非线性霍尔", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "pump-probe", "反常霍尔效应", "反铁磁超快磁光", "强场超快", "节线拓扑动力学", "量子几何反演", "量子度规", "量子度规偶极", "非线性霍尔", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2026-2601.08317-nodal-line-enhanced-quantum-geometric-effects-anomalous-and.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -85,6 +85,7 @@ review_status: "pending"
 
 - [[general-quantum-geometry-inversion-20260726]]
 - [[pump-probe]]
+- [[反常霍尔效应]]
 - [[反铁磁超快磁光]]
 - [[强场超快]]
 - [[节线拓扑动力学]]
@@ -92,5 +93,6 @@ review_status: "pending"
 - [[量子度规]]
 - [[量子度规偶极]]
 - [[非线性霍尔]]
+- [[非线性霍尔效应]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

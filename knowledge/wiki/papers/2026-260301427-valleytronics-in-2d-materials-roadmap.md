@@ -2,9 +2,9 @@
 title: "Valleytronics in 2D Materials Roadmap（精读笔记）"
 type: "papers"
 created: "2026-09-28T04:52:45Z"
-updated: "2026-09-28T04:59:32Z"
+updated: "2026-10-22T18:56:31Z"
 tags: ["能谷电子学", "二维材料", "光波谷电子学", "强场超快", "路线图", "Berry曲率"]
-related: ["Berry curvature", "Valleytronics in 2D Materials Roadmap", "arpes", "lightwave valleytronics", "平带谷电子学", "强场超快", "纳米光子集成", "自旋-谷量子比特", "谷激子", "谷霍尔效应"]
+related: ["Berry curvature", "Valleytronics in 2D Materials Roadmap", "arpes", "lightwave valleytronics", "平带谷电子学", "强场超快", "纳米光子集成", "能谷电子学", "自旋-谷量子比特", "谷激子", "谷霍尔效应"]
 source_raw: "2026-260301427-valleytronics-in-2d-materials-roadmap.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -60,20 +60,6 @@ review_status: "pending"
 - 原始材料：2026-260301427-valleytronics-in-2d-materials-roadmap.md
 - 蒸馏时间：2026-09-28T04:52:45Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature]]
-- [[Valleytronics in 2D Materials Roadmap]]
-- [[arpes]]
-- [[lightwave valleytronics]]
-- [[平带谷电子学]]
-- [[强场超快]]
-- [[纳米光子集成]]
-- [[自旋-谷量子比特]]
-- [[谷激子]]
-- [[谷霍尔效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +77,19 @@ review_status: "pending"
 **适用边界**：Roadmap 文体局限：'光波谷电子学'一节为各专家稿件提炼、非统一基准数据——引用时应作'社区共识快照'而非'已确立结论'（本页自注 score_deepxiv 0.5、unread、has_pdf false，属标题+摘要级初步标注）；具体材料体系/波长范围/谷极化对比度等定量指标未给——无法判断光波谷电子学以能带瞬态重整为主还是亚周期 Berry 曲率开关为主；成熟前沿与新兴方向间的'方法栈断层'（光波谷电子学能否复用谷霍尔成熟读出协议）未显式讨论；Roadmap 措辞同质化风险——对外陈述应强调'强场瞬态→量子几何响应→非平衡谷极化'独有因果链。
 **代表作**：Valleytronics in 2D Materials Roadmap（arXiv:2603.01427，2026，Roadmap）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature]]
+- [[Valleytronics in 2D Materials Roadmap]]
+- [[arpes]]
+- [[lightwave valleytronics]]
+- [[平带谷电子学]]
+- [[强场超快]]
+- [[纳米光子集成]]
+- [[能谷电子学]]
+- [[自旋-谷量子比特]]
+- [[谷激子]]
+- [[谷霍尔效应]]
+<!-- /linsai-wikilinks -->

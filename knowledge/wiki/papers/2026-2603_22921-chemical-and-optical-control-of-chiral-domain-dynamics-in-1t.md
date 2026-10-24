@@ -2,9 +2,9 @@
 title: "2026-2603_22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t"
 type: "papers"
 created: "2026-09-26T23:45:14Z"
-updated: "2026-10-17T10:54:06Z"
+updated: "2026-10-23T18:56:45Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "自由电子激光", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "光致相变", "自由电子激光", "高次谐波产生"]
 source_raw: "2026-2603.22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,6 +149,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[光致相变]]
 - [[自由电子激光]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

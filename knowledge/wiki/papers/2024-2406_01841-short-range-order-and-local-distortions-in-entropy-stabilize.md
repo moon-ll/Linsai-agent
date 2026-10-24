@@ -2,9 +2,9 @@
 title: "Short-range order and local distortions in entropy stabilized oxides"
 type: "papers"
 created: "2026-10-18T12:02:50Z"
-updated: "2026-10-18T12:06:10Z"
+updated: "2026-10-23T18:56:02Z"
 tags: ["高熵氧化物", "短程有序", "局部畸变", "截断簇展开", "蒙特卡洛模拟退火", "结构表征"]
-related: ["光致结构相变", "强场超快", "强场超快动力学", "无序体系"]
+related: ["光致相变", "光致结构相变", "强场超快", "强场超快动力学", "无序体系"]
 source_raw: "2024-2406.01841-short-range-order-and-local-distortions-in-entropy-stabilize.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -50,14 +50,6 @@ review_status: "pending"
 - 原始材料：2024-2406.01841-short-range-order-and-local-distortions-in-entropy-stabilize.md
 - 蒸馏时间：2026-10-18T12:02:50Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[光致结构相变]]
-- [[强场超快]]
-- [[强场超快动力学]]
-- [[无序体系]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -68,3 +60,13 @@ review_status: "pending"
 **适用边界**：摘要级（CSM 数值/畸变分布宽度/关联长度未给）；'P1 对称下保留'的确切含义（统计八面体 vs 全局相干破缺）需正文澄清；纯平衡态统计描述，无激发态弛豫或光致响应预测；DFT 泛函对 4d/5d 电子结构的描述误差未评估。
 **代表作**：arXiv:2406.01841
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[光致相变]]
+- [[光致结构相变]]
+- [[强场超快]]
+- [[强场超快动力学]]
+- [[无序体系]]
+<!-- /linsai-wikilinks -->

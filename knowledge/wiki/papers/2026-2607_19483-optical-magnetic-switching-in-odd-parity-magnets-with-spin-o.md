@@ -2,9 +2,9 @@
 title: "2026-2607_19483-optical-magnetic-switching-in-odd-parity-magnets-with-spin-o"
 type: "papers"
 created: "2026-09-25T20:50:56Z"
-updated: "2026-09-28T05:00:07Z"
+updated: "2026-10-23T18:57:03Z"
 tags: []
-related: ["Chern数", "MnPS3", "Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling", "general-berry-mnps3-rashba-20260816", "pump-probe", "光致反常霍尔效应", "拓扑绝缘体"]
+related: ["Chern数", "MnPS3", "Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling", "general-berry-mnps3-rashba-20260816", "pump-probe", "光致反常霍尔效应", "反常霍尔效应", "拓扑绝缘体"]
 source_raw: "2026-2607.19483-optical-magnetic-switching-in-odd-parity-magnets-with-spin-o.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,17 +131,6 @@ merged_from: ["wiki/papers/2607.19483.md"]
 **来源**: arXiv:2607.19483 [cond-mat.str-el, cond-mat.mes-hall, cond-mat.mtrl-sci], submitted 2026-07-21
 **参考链接**: https://arxiv.org/abs/2607.19483 | https://pith.science/paper/2607.19483 (深度机器审稿)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Chern数]]
-- [[MnPS3]]
-- [[Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[光致反常霍尔效应]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -161,3 +150,16 @@ merged_from: ["wiki/papers/2607.19483.md"]
 **适用边界**：占据态假设未证明（Floquet 稳态通常非费米-狄拉克分布——需 pump-probe 光电子能谱检验载流子占据，是核心预言的承重假设）；f 波有效哈密顿量未给推导（直接陈述）；Ax = Ay = 1.8 已超出小振幅 Bessel 展开有效区（J0(1.8)≈0.34）；µ/ω ≈ 0.5 非严格小量（prethermal 窗口寿命未估）；金属体系加热不可避免；小费米面条件 kF ≲ |AxAyJ/ω| 对候选材料的现实性需具体材料计算；h 波/EuAuSb 螺旋 odd-parity 推广未做。
 **代表作**：arXiv 2607.19483（Optical Magnetic Switching in Odd-Parity Magnets）。强场接口：1240 nm、10¹² W/cm² 正是 HHG 标准参数区——奇次谐波偶次开关/偏振手性依赖椭偏率可作为 p 波磁序的全光学指纹（MOKE 读出的体敏感互补）；可执行提案：NiI2 + 近红外 CPL + MOKE/反常霍尔同步 + 手性翻转测试三合一。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Chern数]]
+- [[MnPS3]]
+- [[Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[光致反常霍尔效应]]
+- [[反常霍尔效应]]
+- [[拓扑绝缘体]]
+<!-- /linsai-wikilinks -->

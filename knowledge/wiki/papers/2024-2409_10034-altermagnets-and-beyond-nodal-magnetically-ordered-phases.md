@@ -2,9 +2,9 @@
 title: "2024-2409_10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases"
 type: "papers"
 created: "2026-09-26T11:41:55Z"
-updated: "2026-10-03T18:53:59Z"
+updated: "2026-10-23T18:56:06Z"
 tags: []
-related: ["2409.10034", "MnPS3", "arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2409.10034", "MnPS3", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2409.10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,6 +106,7 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[arpes]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子度规]]

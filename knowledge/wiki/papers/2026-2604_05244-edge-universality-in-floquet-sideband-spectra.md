@@ -2,9 +2,9 @@
 title: "Floquet 边带谱的边缘普适性（Lesovik et al., 2026）"
 type: "papers"
 created: "2026-10-06T10:51:56Z"
-updated: "2026-10-06T10:54:44Z"
+updated: "2026-10-23T18:56:47Z"
 tags: ["Floquet", "边带谱", "普适性", "Tien-Gordon", "Airy核", "强场超快", "非平衡动力学"]
-related: ["Airy核", "Floquet边带", "Tien-Goton相位调制", "arpes", "强场超快", "瞬态量子相变光学", "随机矩阵边缘普适性", "非平衡相变"]
+related: ["Airy核", "Floquet边带", "Tien-Goton相位调制", "arpes", "强场超快", "瞬态量子相变", "瞬态量子相变光学", "随机矩阵边缘普适性", "非平衡相变"]
 source_raw: "2026-2604.05244-edge-universality-in-floquet-sideband-spectra.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -54,18 +54,6 @@ review_status: "pending"
 - 原始材料：2026-2604.05244-edge-universality-in-floquet-sideband-spectra.md
 - 蒸馏时间：2026-10-06T10:51:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Airy核]]
-- [[Floquet边带]]
-- [[Tien-Goton相位调制]]
-- [[arpes]]
-- [[强场超快]]
-- [[瞬态量子相变光学]]
-- [[随机矩阵边缘普适性]]
-- [[非平衡相变]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +71,17 @@ review_status: "pending"
 **适用边界**：摘要级：Bessel→Airy 收敛是严格还是渐近（相干长度/寿命/温度条件）未明；退相干、耗散、多体相互作用是否会改变普适类（GUE/GOE crossover）；多体相变中是否顽强、少周期强场 CEP 依赖极限下'大振幅'的准确含义均开放；边带占据高阶累积量的实验验证方案与信噪比需求未给出。
 **代表作**：Lesovik et al., Edge universality in Floquet sideband spectra, arXiv:2604.05244 (2026)
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Airy核]]
+- [[Floquet边带]]
+- [[Tien-Goton相位调制]]
+- [[arpes]]
+- [[强场超快]]
+- [[瞬态量子相变]]
+- [[瞬态量子相变光学]]
+- [[随机矩阵边缘普适性]]
+- [[非平衡相变]]
+<!-- /linsai-wikilinks -->

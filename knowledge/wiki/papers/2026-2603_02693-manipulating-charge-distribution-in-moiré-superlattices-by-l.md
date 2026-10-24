@@ -2,9 +2,9 @@
 title: "2026-2603_02693-manipulating-charge-distribution-in-moiré-superlattices-by-l"
 type: "papers"
 created: "2026-08-29T04:48:20Z"
-updated: "2026-09-28T04:59:33Z"
+updated: "2026-10-23T18:56:43Z"
 tags: []
-related: ["2603.02693", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "莫尔超晶格", "贝里联络", "量子度规"]
+related: ["2603.02693", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "电荷密度波", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2026-2603.02693-manipulating-charge-distribution-in-moiré-superlattices-by-l.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -160,17 +160,6 @@ merged_from: ["wiki/papers/2603.02693.md"]
 
 **来源**: arXiv:2603.02693v1 [cond-mat.mtrl-sci]，发表于 Phys. Rev. Lett. 136, 086903 (2026)，作者单位：清华大学、香港大学。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.02693]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -187,3 +176,16 @@ merged_from: ["wiki/papers/2603.02693.md"]
 **适用边界**：独立粒子近似（激子/多体缺失）；页面提取限方法节（电荷分布结果在正文）。
 **代表作**：本文（arXiv:2603.02693）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.02693]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

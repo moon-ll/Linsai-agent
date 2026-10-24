@@ -2,9 +2,9 @@
 title: "2025-2508_00469-quantum-geometry-phenomena-in-condensed-matter-systems"
 type: "papers"
 created: "2026-08-29T09:58:57Z"
-updated: "2026-09-28T04:58:57Z"
+updated: "2026-10-23T18:56:24Z"
 tags: []
-related: ["2508.00469", "Berry曲率", "Chern数", "Wannier函数", "arpes", "general-quantum-geometry-inversion-20260726", "位移电流", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "贝里联络", "量子度规"]
+related: ["2508.00469", "Berry曲率", "Chern数", "Wannier函数", "arpes", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "位移电流", "反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "贝里联络", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2508.00469-quantum-geometry-phenomena-in-condensed-matter-systems.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -228,23 +228,6 @@ merged_from: ["wiki/papers/2508.00469.md"]
 
 **来源**: arXiv:2508.00469, Gao et al., 2025年8月
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2508.00469]]
-- [[Berry曲率]]
-- [[Chern数]]
-- [[Wannier函数]]
-- [[arpes]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[位移电流]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-- [[贝里联络]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -263,3 +246,24 @@ merged_from: ["wiki/papers/2508.00469.md"]
 **适用边界**：综述：多数量子度规效应仍靠输运/间接光学响应推断（需 HHG/阿秒类动量分辨相位敏感手段直接成像）；强场非绝热区（朗道-齐纳）的几何修正是开放方向；高阶几何量（黎曼表述）与 QGT 临界标度普适性未定论。
 **代表作**：量子几何现象综述（Gao, Nagaosa, Ni, Xu，本文，arXiv 2508.00469，62 页）；HHG 作为量子几何探针的波包半经典方程对接入口。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2508.00469]]
+- [[Berry曲率]]
+- [[Chern数]]
+- [[Wannier函数]]
+- [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[二次谐波产生]]
+- [[位移电流]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[贝里联络]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

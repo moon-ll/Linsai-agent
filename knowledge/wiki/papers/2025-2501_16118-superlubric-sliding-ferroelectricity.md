@@ -2,9 +2,9 @@
 title: "2025-2501_16118-superlubric-sliding-ferroelectricity"
 type: "papers"
 created: "2026-08-29T09:39:37Z"
-updated: "2026-09-28T04:58:38Z"
+updated: "2026-10-22T18:56:17Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["强场超快", "莫尔超晶格", "非线性霍尔效应"]
 source_raw: "2025-2501.16118-superlubric-sliding-ferroelectricity.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,4 +105,5 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 - [[莫尔超晶格]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

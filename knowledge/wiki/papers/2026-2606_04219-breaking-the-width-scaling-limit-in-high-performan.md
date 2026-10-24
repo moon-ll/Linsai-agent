@@ -2,9 +2,9 @@
 title: "2026-2606_04219-breaking-the-width-scaling-limit-in-high-performan"
 type: "papers"
 created: "2026-08-29T14:14:28Z"
-updated: "2026-09-28T04:59:53Z"
+updated: "2026-10-22T18:56:39Z"
 tags: []
-related: ["强场超快", "拓扑边缘态", "莫尔超晶格"]
+related: ["强场超快", "拓扑边缘态", "能谷电子学", "莫尔超晶格"]
 source_raw: "2026-2606.04219-breaking-the-width-scaling-limit-in-high-performan.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -55,13 +55,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[拓扑边缘态]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +75,12 @@ digest_level: "fulltext"
 **适用边界**：与本页同源的 260604219 记录互为双蒸馏页（键不同须分别入台账）；仅直流室温测量；15 nm 以下高漏压出现电流突跳/噪声（自热 + 速度饱和起效）；边缘增强机理的低温/量子输运验证与强场光学响应均未涉及。
 **代表作**：本页题录（arXiv 2606.04219，与 260604219 双记录）。对强场光学的意义：超窄纳米带边缘电场增强可作固体 HHG 的局域场放大器与边缘态非线性光学探针平台。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[拓扑边缘态]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

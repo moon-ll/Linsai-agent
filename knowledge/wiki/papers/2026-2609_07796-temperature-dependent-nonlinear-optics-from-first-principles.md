@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2609_07796-temperature-dependent-nonlinear-optics-from-first-principles"
 type: "papers"
 created: "2026-09-27T03:43:43Z"
-updated: "2026-09-27T04:58:51Z"
+updated: "2026-10-23T18:57:10Z"
 tags: []
-related: ["2609.07796", "强场超快", "相位匹配"]
+related: ["2609.07796", "二次谐波产生", "强场超快", "相位匹配"]
 source_raw: "2026-2609.07796-temperature-dependent-nonlinear-optics-from-first-principles.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 温度依赖非线性光学第一性原理：少层 MoS₂ 的二次谐波产生
@@ -104,13 +100,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2609.07796]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -130,3 +119,12 @@ digest_level: "fulltext"
 **适用边界**：谐波近似、静态自能（不含声子辅助过程动力学）、独立准粒子近似（激子束缚能大的体系寿命非物理）；1.75–2.50 eV 区 30×30 网格未收敛（伪峰）；Mo-S 键膨胀假说不足以解释 900 nm SHG 反常增强，最终定量对比在全文截断部分、引用需核对。
 **代表作**：少层 MoS₂ 有限温 SHG（Romani/Attaccalite/Grüning，本文）；方法上游 lumen 实时间非线性响应实现。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2609.07796]]
+- [[二次谐波产生]]
+- [[强场超快]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

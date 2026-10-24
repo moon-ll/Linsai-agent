@@ -2,9 +2,9 @@
 title: "Cooper Instability of a Magnetic Wigner Crystal"
 type: "papers"
 created: "2026-10-16T04:50:55Z"
-updated: "2026-10-16T04:59:16Z"
+updated: "2026-10-22T18:56:53Z"
 tags: ["能谷电子学", "Wigner晶体", "菱方多层石墨烯", "非常规超导", "手性p波配对"]
-related: ["dmft", "准玻色子近似", "强场超快", "强场超快光谱学", "电子晶体", "电荷密度波", "自旋-能谷极化铁磁金属", "集体模式"]
+related: ["dmft", "准玻色子近似", "强场超快", "强场超快光谱", "强场超快光谱学", "电子晶体", "电荷密度波", "能谷电子学", "自旋-能谷极化铁磁金属", "集体模式"]
 source_raw: "2026-2610.10710-cooper-instability-of-a-magnetic-wigner-crystal.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -70,18 +70,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-16T04:50:55Z
 - 关联来源：hermes-简报，导入时间 2026-10-09T12:05:04Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[dmft]]
-- [[准玻色子近似]]
-- [[强场超快]]
-- [[强场超快光谱学]]
-- [[电子晶体]]
-- [[电荷密度波]]
-- [[自旋-能谷极化铁磁金属]]
-- [[集体模式]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +80,18 @@ review_status: "pending"
 **适用边界**：理论概念文章（页面明确集体模式频率等数值原文未给出）；HF+TDHF 在强关联 Wigner 晶体区间系统性低估关联，需 QMC/GW-BSE 交叉验证；双电子问题外推到多体 Tc 在配对强度~费米能时可能进入 BCS-BEC crossover；手性 p 波序参量的实验证伪方案（边缘态/半量子涡旋）与竞争机制（平带配对/Ising SOC+phonon）的对比缺失。
 **代表作**：arXiv:2610.10710（Miao & Huang, 2026）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[dmft]]
+- [[准玻色子近似]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[强场超快光谱学]]
+- [[电子晶体]]
+- [[电荷密度波]]
+- [[能谷电子学]]
+- [[自旋-能谷极化铁磁金属]]
+- [[集体模式]]
+<!-- /linsai-wikilinks -->

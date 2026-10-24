@@ -2,9 +2,9 @@
 title: "2026-2508_17240-tunable-valley-polarization-and-anomalous-hall-eff"
 type: "papers"
 created: "2026-08-29T18:07:52Z"
-updated: "2026-09-28T04:59:25Z"
+updated: "2026-10-23T18:56:37Z"
 tags: []
-related: ["位移电流", "莫尔超晶格", "贝里联络"]
+related: ["位移电流", "反常霍尔效应", "莫尔超晶格", "贝里联络"]
 source_raw: "2026-2508.17240-tunable-valley-polarization-and-anomalous-hall-eff.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -188,6 +188,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[位移电流]]
+- [[反常霍尔效应]]
 - [[莫尔超晶格]]
 - [[贝里联络]]
 <!-- /linsai-wikilinks -->

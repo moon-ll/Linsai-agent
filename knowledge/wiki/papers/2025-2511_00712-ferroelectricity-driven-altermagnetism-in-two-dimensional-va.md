@@ -2,9 +2,9 @@
 title: "2025-2511_00712-ferroelectricity-driven-altermagnetism-in-two-dimensional-va"
 type: "papers"
 created: "2026-08-29T02:47:29Z"
-updated: "2026-09-28T04:59:09Z"
+updated: "2026-10-23T18:56:31Z"
 tags: []
-related: ["2511.00712", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "莫尔超晶格"]
+related: ["2511.00712", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "反常霍尔效应", "莫尔超晶格"]
 source_raw: "2025-2511.00712-ferroelectricity-driven-altermagnetism-in-two-dimensional-va.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -181,5 +181,6 @@ merged_from: ["wiki/papers/2511.00712.md"]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[位移电流]]
+- [[反常霍尔效应]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

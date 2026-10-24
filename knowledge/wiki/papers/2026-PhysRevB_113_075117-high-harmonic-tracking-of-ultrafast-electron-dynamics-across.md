@@ -2,9 +2,9 @@
 title: "高次谐波跟踪Mott-电荷密度波相变中的超快电子动力学"
 type: "papers"
 created: "2026-09-29T10:56:13Z"
-updated: "2026-09-29T10:58:23Z"
+updated: "2026-10-23T18:57:12Z"
 tags: ["HHG", "强场超快", "Mott相变", "CDW", "Fermi-Hubbard", "子周期光谱", "激子动力学"]
-related: ["arpes", "charge droplet", "exciton/biexciton", "extended Fermi-Hubbard", "强关联体系", "强场HHG在强关联系统中的应用", "强场超快", "电荷密度波", "瞬态吸收光谱", "瞬态量子相变光学探测", "高次谐波产生"]
+related: ["arpes", "charge droplet", "exciton/biexciton", "extended Fermi-Hubbard", "强关联体系", "强场HHG在强关联系统中的应用", "强场超快", "电荷密度波", "瞬态吸收光谱", "瞬态量子相变", "瞬态量子相变光学探测", "高次谐波产生"]
 source_raw: "2026-PhysRevB.113.075117-high-harmonic-tracking-of-ultrafast-electron-dynamics-across.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -56,21 +56,6 @@ review_status: "pending"
 - 原始材料：2026-PhysRevB.113.075117-high-harmonic-tracking-of-ultrafast-electron-dynamics-across.md
 - 蒸馏时间：2026-09-29T10:56:13Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[charge droplet]]
-- [[exciton/biexciton]]
-- [[extended Fermi-Hubbard]]
-- [[强关联体系]]
-- [[强场HHG在强关联系统中的应用]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[瞬态吸收光谱]]
-- [[瞬态量子相变光学探测]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +73,20 @@ review_status: "pending"
 **适用边界**：原始摘要简略：HHG 谱特征的具体形式（谐波阶数/偏振依赖/对比度）、相变参数空间（U/t/耦合强度）细节需回原文；各集体模式的具体谱学指纹（哪些谐波阶/角度依赖）未指明；理论预言在真实 CDW 材料（1T-TaS₂、TTF-TCNQ 类）中的可验证性未评估；相变临界点附近的临界慢化/标度行为指纹未涉及。
 **代表作**：HHG 跟踪 Mott-CDW 相变（Dziurawiec et al.，本文，PRB 113, 075117）；谱学特征-多体模式一一对应的方法学可迁移至瞬态相变光学探测。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[charge droplet]]
+- [[exciton/biexciton]]
+- [[extended Fermi-Hubbard]]
+- [[强关联体系]]
+- [[强场HHG在强关联系统中的应用]]
+- [[强场超快]]
+- [[电荷密度波]]
+- [[瞬态吸收光谱]]
+- [[瞬态量子相变]]
+- [[瞬态量子相变光学探测]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

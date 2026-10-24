@@ -1,22 +1,16 @@
 ---
-
-
 title: "扭转磁性范德华双层：交错磁性的理想平台"
 type: "papers"
 created: "2026-08-26T04:55:28Z"
-updated: "2026-09-26T04:58:11Z"
+updated: "2026-10-22T18:56:10Z"
 tags: ["papers", "交变磁体", "twisted-bilayer", "vdW", "2D-magnetism", "Berry曲率", "MnPS3", "strong-field-ultrafast"]
-related: ["Berry-curvature-optics", "HHG-in-magnetic-vdW", "MnPS3", "MnPS3-Rashba", "altermagnetism", "arpes", "general-berry-mnps3-rashba-20260816", "magnetic-symmetry-breaking", "pump-probe", "twisted-vdW-heterostructure", "强场超快", "拓扑绝缘体"]
+related: ["Berry-curvature-optics", "HHG-in-magnetic-vdW", "MnPS3", "MnPS3-Rashba", "altermagnetism", "arpes", "general-berry-mnps3-rashba-20260816", "magnetic-symmetry-breaking", "pump-probe", "twisted-vdW-heterostructure", "强场超快", "拓扑绝缘体", "非线性霍尔效应"]
 source_raw: "2024-2404.17146-twisted-magnetic-van-der-waals-bilayers-an-ideal-platform-fo.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 扭转磁性范德华双层：交错磁性的理想平台
@@ -116,6 +110,17 @@ review_status: "pending"
 - 项目归属：NSFC-强场超快
 - 备注：摘要字段为空，建议从 arXiv 抓取完整摘要后回填；目前尚未读取 PDF。
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：扭转磁性范德华双层的面内 C₂ 旋转交变磁设计规则（五类 2D 布拉维格子的群论穷举）
+
+**原理**：以面内 C₂ 旋转（绕面内轴 stacking，比传统绕 z 轴 twist 更破对称）系统分析五类 2D 布拉维格子（斜方/正方/长方/六角/菱方）磁性双层扭转后的剩余对称性——群论穷举给出普适扭转设计规则：扭转折缺 P 但保留联合 PT → 激活交变磁相（自旋劈裂能带 + 零净磁矩 + d/g/i 波节点结构）；可观测预言：ARPES 可测自旋劈裂、非线性霍尔效应、自旋极化非线性电流、对外磁场不敏感（区别于铁磁的实验指纹）。
+
+**适用边界**：页面为概念级综述页（无装置/计算参数节）；θ→90° 对称破缺最强的预期未经本页数值计算支撑；具体材料（MnPS₃/CrI₃ 等）扭转实现工艺未给。
+**代表作**：本文（arXiv:2404.17146）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -131,14 +136,5 @@ review_status: "pending"
 - [[twisted-vdW-heterostructure]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->
-
-## 研究方法（方法卡）
-<!-- methods-backfill:v1 -->
-**方法**：扭转磁性范德华双层的面内 C₂ 旋转交变磁设计规则（五类 2D 布拉维格子的群论穷举）
-
-**原理**：以面内 C₂ 旋转（绕面内轴 stacking，比传统绕 z 轴 twist 更破对称）系统分析五类 2D 布拉维格子（斜方/正方/长方/六角/菱方）磁性双层扭转后的剩余对称性——群论穷举给出普适扭转设计规则：扭转折缺 P 但保留联合 PT → 激活交变磁相（自旋劈裂能带 + 零净磁矩 + d/g/i 波节点结构）；可观测预言：ARPES 可测自旋劈裂、非线性霍尔效应、自旋极化非线性电流、对外磁场不敏感（区别于铁磁的实验指纹）。
-
-**适用边界**：页面为概念级综述页（无装置/计算参数节）；θ→90° 对称破缺最强的预期未经本页数值计算支撑；具体材料（MnPS₃/CrI₃ 等）扭转实现工艺未给。
-**代表作**：本文（arXiv:2404.17146）
-*方法卡回补 2026-09-27*

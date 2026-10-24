@@ -2,9 +2,9 @@
 title: "2026-2608_09054-altermagnetism-induced-spin-resolved-electronic-st"
 type: "papers"
 created: "2026-08-29T13:02:34Z"
-updated: "2026-09-28T05:00:13Z"
+updated: "2026-10-23T18:57:07Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑边缘态", "莫尔超晶格", "量子度规"]
+related: ["交变磁体", "反常霍尔效应", "强场超快", "拓扑边缘态", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.09054-altermagnetism-induced-spin-resolved-electronic-st.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,15 +83,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑边缘态]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +99,14 @@ digest_level: "fulltext"
 **适用边界**：与本库 2026-260809054 键为同一论文的双蒸馏页，键不同须分别入台账；GGA+U（U = 1.0 eV）未涉动态关联；谷极化反常霍尔电导仅定性；纯理论、可控制备与交变磁序表征未验；强场/超快响应未触及。
 **代表作**：arXiv:2608.09054（Janus FeX₀.₅Y₀.₅）。强场接口：38–51 meV 拓扑带隙处于中红外-THz 可及范围——强场 HHG 全光探针读自旋-谷极化与拓扑边界态。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2605_00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim"
 type: "papers"
 created: "2026-08-29T11:55:02Z"
-updated: "2026-09-28T04:59:44Z"
+updated: "2026-10-23T18:56:50Z"
 tags: []
-related: ["pump-probe", "交变磁体", "固体高次谐波", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["pump-probe", "交变磁体", "反常霍尔效应", "固体高次谐波", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,16 +128,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -148,3 +138,15 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架（XMCD 起源结论在正文）。
 **代表作**：本文（arXiv:2605.00815）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2412_18385-achieving-low-contact-resistance-through-copper-in"
 type: "papers"
 created: "2026-08-29T16:59:19Z"
-updated: "2026-09-28T04:59:22Z"
+updated: "2026-10-22T18:56:28Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "能谷电子学", "莫尔超晶格", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2412.18385-achieving-low-contact-resistance-through-copper-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,15 +78,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[阿秒条纹相机]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -104,3 +95,14 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（接触电阻数值在结果）；线性响应区假设；AC/ZZ 两方向差异源于各向异性。
 **代表作**：本文（arXiv:2412.18385）；工具链：VASP + NANODCAL
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y"
 type: "papers"
 created: "2026-08-30T08:31:08Z"
-updated: "2026-09-26T05:00:08Z"
+updated: "2026-10-23T18:56:59Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑绝缘体"]
+related: ["交变磁体", "反常霍尔效应", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2606.26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Floquet-Engineered Chern Insulator in二维 d_{x^2-y^2}-波交变磁体中的圆偏振光非共振驱动
@@ -115,13 +111,6 @@ CPL 通过 [H^{(-1)}, H^{(+1)}]/Ω 协生分量打破静态交变磁的"时间�
 - 在 **|B| < |C| 区域**：G_i 点的出现使总 Chern 数达到 **C = +1, +2, +3**（右手 CPL，M_z < 0）；以及 **C = −1, −2, −3**（左手 CPL，M_z > 0）；
 - 在某些小磁化窗口（如 M_z = +5 meV），随 A₀ 增大可观察到 **C: 1 → 2 的连续跳变**（图 6 中 σ_{xy}
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -142,3 +131,12 @@ CPL 通过 [H^{(-1)}, H^{(+1)}]/Ω 协生分量打破静态交变磁的"时间�
 **适用边界**：高频非共振 Floquet 微扰展开（Ω=5 eV 远高于带宽；共振/非微扰区未及）；假设 Rashba SOC 来自衬底/界面反演破缺（二维本征 d 波交变磁的 SOC 来源需材料论证）；数值为紧束缚模型（真实候选材料 MnTe/RuO₂/MoO/CrO 的第一性参数未代入）；Ω=5 eV 对应 VUV 波段实验可达性未讨论；动态 Floquet 热化与弛豫未计。
 **代表作**：本页题录（arXiv 2606.26632，d 波交变磁 Floquet Chern 绝缘体，最高 |C|=3）。价值：'交变磁 + 拓扑 + 强场'三关键词的 Floquet 统一范本——零净磁化绕过'无磁化无 AHE'障碍；Fukui-Hatsugai-Suzuki + Kubo 双通道交叉验证范式可迁移至瞬态霍尔数据反演。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2601_13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll"
 type: "papers"
 created: "2026-09-26T14:37:47Z"
-updated: "2026-10-17T10:54:04Z"
+updated: "2026-10-22T18:56:30Z"
 tags: []
-related: ["2601.10677", "arpes", "general-quantum-geometry-inversion-20260726", "交变磁体", "量子几何反演", "量子度规"]
+related: ["2601.10677", "arpes", "general-quantum-geometry-inversion-20260726", "交变磁体", "量子几何反演", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2601.13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,4 +101,5 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[量子几何反演]]
 - [[量子度规]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

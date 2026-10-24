@@ -2,9 +2,9 @@
 title: "2026-2608_15953-electrically-switchable-spintronics-in-a-multiferroic-alterm"
 type: "papers"
 created: "2026-08-29T12:16:35Z"
-updated: "2026-09-28T05:00:15Z"
+updated: "2026-10-23T18:57:08Z"
 tags: []
-related: ["2608.15953", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.15953", "general-order-parameter-ultrafast-readout-20260727", "二次谐波产生", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.15953-electrically-switchable-spintronics-in-a-multiferroic-alterm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -250,18 +250,6 @@ $$H = H_t + H_J + H_V + H_{pol}$$
 1. **器件原型**：理论蓝图到实际自旋逻辑门、存储单元的映射需要解决**界面工程、薄膜生长和电极设计**等工艺挑战。
 2. **功耗与速度**：铁电翻转的能耗和速度优势能否在自旋电子学语境下兑现，取决于实际材料的矫顽场和翻转动力学。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.15953]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -279,3 +267,17 @@ $$H = H_t + H_J + H_V + H_{pol}$$
 **适用边界**：准静态电场扫描（自旋翻转/铁电畴反转动力学、高频交变电场下自旋流产生效率未测）；平均场忽略热/量子涨落（二维长程序受 Mermin-Wagner 约束——有限尺寸/各向异性/衬底效应待评）；拓扑边界态与量子化输运未系统探索；严格共线二维（三维骨架/非共线纹理/多畴缺陷未含）；光场耦合的微观机制（圆偏/啁啾/强场隧穿区对 χ_s 与 Z_s 的影响）缺第一性计算。
 **代表作**：Latorre, Allende, Nunez（智利 CEDENNA，arXiv:2608.15953）。强场接口：J_s = Z_sχ_s dE_y/dt 提示强 few-cycle 中红外脉冲可作为非共振纯电场泵浦在交变磁体中产生纯自旋流（无需自旋-霍尔/SOC 机制）——与'强场驱动纯自旋流'方向直接相关；电场翻转自旋极化同步改变电极化 → 电荷读出（铁电滞后回线）作为序参量超快读出的半破坏手段。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.15953]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[二次谐波产生]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

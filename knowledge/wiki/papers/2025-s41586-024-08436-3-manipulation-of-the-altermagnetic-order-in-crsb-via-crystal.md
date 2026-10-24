@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41586-024-08436-3-manipulation-of-the-altermagnetic-order-in-crsb-via-crystal"
 type: "papers"
 created: "2026-09-25T18:06:27Z"
-updated: "2026-09-26T04:59:22Z"
+updated: "2026-10-23T18:56:36Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快"]
 source_raw: "2025-s41586-024-08436-3-manipulation-of-the-altermagnetic-order-in-crsb-via-crystal.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41586-024-08436"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -66,13 +62,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41586-024-08436-3-manipulation-of-the-altermagnetic-order-in-crsb-via-crystal.md
   - 蒸馏时间：2026-09-25T18:05:57Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +78,12 @@ digest_level: "abstract"
 **适用边界**：摘要级页面且 DOI 与摘要字段为空（本页自注'不臆测任何数值'），倾斜态是均匀体效应还是界面主导、薄膜厚度依赖未明；DM 锁定机制的定量强度（倾斜角大小/连续调控性/可逆性）未给；室温 AHE 的载流子机制（本征 Berry 曲率 vs 杂质散射）未说明；动态维度完全缺失——重构态磁化动力学时间尺度、Gilbert 阻尼、是否支持超快光控均无数据；光学读出通道（超快磁光克尔/THz 自旋泵浦）的可行性需查原文。
 **代表作**：Zhou 等（北京大学 Feng Pan, Cheng Song 团队），通过晶体对称性操控 CrSb 中的交变磁序（Nature, s41586-024-08436-3, 2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

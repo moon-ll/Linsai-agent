@@ -2,9 +2,9 @@
 title: "2025-2512_16431-moiré-modulated-γ-valley-in-twisted-bilayer-and-twisted-doub"
 type: "papers"
 created: "2026-09-27T02:31:53Z"
-updated: "2026-10-13T04:54:41Z"
+updated: "2026-10-23T18:56:35Z"
 tags: []
-related: ["2512.16431", "Moiré-modulated Γ valley in twisted bilayer and twisted double-bilayer MoTe2", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "莫尔超晶格"]
+related: ["2512.16431", "Moiré-modulated Γ valley in twisted bilayer and twisted double-bilayer MoTe2", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2512.16431-moiré-modulated-γ-valley-in-twisted-bilayer-and-twisted-doub.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,6 +135,7 @@ merged_from: ["wiki/papers/2512.16431.md"]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

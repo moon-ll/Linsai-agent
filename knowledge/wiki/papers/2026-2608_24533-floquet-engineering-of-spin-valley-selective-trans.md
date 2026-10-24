@@ -2,9 +2,9 @@
 title: "2026-2608_24533-floquet-engineering-of-spin-valley-selective-trans"
 type: "papers"
 created: "2026-08-30T08:33:35Z"
-updated: "2026-10-18T04:53:37Z"
+updated: "2026-10-22T18:56:49Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学"]
-related: ["Floquet engineering of spin-valley selective transport in jacutingaite", "arpes", "光波电子学", "强场超快", "拓扑绝缘体"]
+related: ["Floquet engineering of spin-valley selective transport in jacutingaite", "arpes", "光波电子学", "强场超快", "拓扑绝缘体", "能谷电子学"]
 source_raw: "2026-2608.24533-floquet-engineering-of-spin-valley-selective-trans.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -270,4 +270,5 @@ Gap: QSH (量子自旋霍尔) 平台长期存在带隙-稳定性-工艺性三难
 - [[光波电子学]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[能谷电子学]]
 <!-- /linsai-wikilinks -->

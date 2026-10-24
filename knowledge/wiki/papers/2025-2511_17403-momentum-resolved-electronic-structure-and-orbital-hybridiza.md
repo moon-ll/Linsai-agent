@@ -2,9 +2,9 @@
 title: "CrPS4 动量分辨电子结构与轨道杂化（ARPES + DFT+U）"
 type: "papers"
 created: "2026-09-30T04:57:59Z"
-updated: "2026-09-30T04:58:29Z"
+updated: "2026-10-23T18:56:33Z"
 tags: ["ARPES", "CrPS4", "层状反铁磁体", "轨道杂化", "强场超快", "deepxiv-论文库"]
-related: ["Berry 曲率", "MnPS3", "Rashba 自旋劈裂", "arpes", "general-berry-mnps3-rashba-20260816", "光-磁耦合", "反铁磁自旋电子学", "强场超快", "高次谐波产生"]
+related: ["Berry 曲率", "MnPS3", "Rashba 自旋劈裂", "arpes", "general-berry-mnps3-rashba-20260816", "光-磁耦合", "光致相变", "反铁磁自旋电子学", "强场超快", "高次谐波产生"]
 source_raw: "2025-2511.17403-momentum-resolved-electronic-structure-and-orbital-hybridiza.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -67,19 +67,6 @@ review_status: "pending"
 - 关联提案：general-berry-mnps3-rashba-20260816
 - arXiv ID：2511.17403（备注：摘要字段为空，本文笔记仅基于标题与一行中文提要撰写，具体能带/温度/轨道信息待读全文回填）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry 曲率]]
-- [[MnPS3]]
-- [[Rashba 自旋劈裂]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[光-磁耦合]]
-- [[反铁磁自旋电子学]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -97,3 +84,18 @@ review_status: "pending"
 **适用边界**：摘要字段为空（仅标题与一行中文提要，无数值）：Néel 温度、带隙、能带色散、是否 Dirac/Rashba 劈裂、U 取值与 SOC 是否包含、偏振 ARPES 的轨道分辨能力均待全文回填；DFT+U 的 U 值敏感性影响轨道杂化图案的稳健性。
 **代表作**：CrPS₄ ARPES + DFT+U（本文，arXiv 2511.17403，deepXiv 0.81）；MnPS₃ 的对照/互补体系（Berry-MnPS3-Rashba 提案）。
 *方法卡回补 2026-09-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[Rashba 自旋劈裂]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[光-磁耦合]]
+- [[光致相变]]
+- [[反铁磁自旋电子学]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

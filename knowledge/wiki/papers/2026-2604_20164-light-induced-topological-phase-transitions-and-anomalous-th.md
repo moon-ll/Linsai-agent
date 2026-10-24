@@ -2,9 +2,9 @@
 title: "光致拓扑相变与d波交变磁体中的反常热输运——论文精读"
 type: "papers"
 created: "2026-08-28T10:42:48Z"
-updated: "2026-09-28T04:59:41Z"
+updated: "2026-10-23T18:56:48Z"
 tags: ["交变磁体", "光致拓扑相变", "反常热输运", "Floquet工程", "d波对称性", "强场超快光学"]
-related: ["2604.20164", "Chern数", "Floquet理论", "GW近似", "arpes", "dmft", "key-transient-quantum-phase-optical-20260726", "交变磁体", "交变磁性(altermagnetism)", "光致拓扑相变(light-induced topological phase transition)", "反常热输运(anomalous thermal transport)", "强场超快", "拓扑绝缘体", "瞬态拓扑态"]
+related: ["2604.20164", "Chern数", "Floquet理论", "GW近似", "arpes", "dmft", "key-transient-quantum-phase-optical-20260726", "交变磁体", "交变磁性(altermagnetism)", "光致拓扑相变(light-induced topological phase transition)", "反常热输运(anomalous thermal transport)", "反常霍尔效应", "强场超快", "拓扑绝缘体", "瞬态拓扑态", "瞬态量子相变"]
 source_raw: "2026-2604.20164-light-induced-topological-phase-transitions-and-anomalous-th.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -192,24 +192,6 @@ $$H_{\sigma}^{\text{eff}}(k) = \frac{1}{T_0}\int_0^{T_0} H_\sigma(k, t) dt$$
 
 **来源**：arXiv:2604.20164v3 (https://arxiv.org/abs/2604.20164)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.20164]]
-- [[Chern数]]
-- [[Floquet理论]]
-- [[GW近似]]
-- [[arpes]]
-- [[dmft]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[交变磁体]]
-- [[交变磁性(altermagnetism)]]
-- [[光致拓扑相变(light-induced topological phase transition)]]
-- [[反常热输运(anomalous thermal transport)]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[瞬态拓扑态]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -226,3 +208,24 @@ $$H_{\sigma}^{\text{eff}}(k) = \frac{1}{T_0}\int_0^{T_0} H_\sigma(k, t) dt$$
 **适用边界**：页面提取限方法框架开头（相图与谐波谱在后续）。
 **代表作**：本文（arXiv:2604.20164）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.20164]]
+- [[Chern数]]
+- [[Floquet理论]]
+- [[GW近似]]
+- [[arpes]]
+- [[dmft]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[交变磁体]]
+- [[交变磁性(altermagnetism)]]
+- [[光致拓扑相变(light-induced topological phase transition)]]
+- [[反常热输运(anomalous thermal transport)]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[瞬态拓扑态]]
+- [[瞬态量子相变]]
+<!-- /linsai-wikilinks -->

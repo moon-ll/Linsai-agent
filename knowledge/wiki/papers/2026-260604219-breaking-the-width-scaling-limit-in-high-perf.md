@@ -2,9 +2,9 @@
 title: "2026-260604219-breaking-the-width-scaling-limit-in-high-perf"
 type: "papers"
 created: "2026-08-29T14:15:52Z"
-updated: "2026-09-28T04:59:51Z"
+updated: "2026-10-22T18:56:38Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["强场超快", "能谷电子学", "莫尔超晶格"]
 source_raw: "2026-260604219-breaking-the-width-scaling-limit-in-high-perf.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,12 +77,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +99,11 @@ digest_level: "fulltext"
 **适用边界**：仅室温直流输运（f_T/f_max、寄生电容、开关动态未测）；15 nm 附近进入边缘散射/准弹道过渡区（低温与磁场依赖未做）；n 型 only（CMOS 需 p 型 WSe₂ 类比工艺）；器件数量与 BTI/热循环可靠性未讨论；单/双层阈值电压相反演化趋势归因接触诱导电荷转移但机理未明。
 **代表作**：本页题录（arXiv 2606.04219 双记录之一，MoS₂ 纳米带宽度缩放墙突破）。工艺基准：文献 50 nm 宽单层 ~38 µA/µm，本工作同宽相当、30 nm 提升至 110 µA/µm。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

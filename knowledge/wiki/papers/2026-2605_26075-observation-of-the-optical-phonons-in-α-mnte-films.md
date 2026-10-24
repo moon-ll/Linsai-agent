@@ -2,9 +2,9 @@
 title: "2026-2605_26075-observation-of-the-optical-phonons-in-α-mnte-films"
 type: "papers"
 created: "2026-08-29T12:04:21Z"
-updated: "2026-09-28T04:59:49Z"
+updated: "2026-10-23T18:56:53Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.26075-observation-of-the-optical-phonons-in-α-mnte-films.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,16 +64,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +85,15 @@ digest_level: "fulltext"
 **适用边界**：仅报道晶格振动，无自旋劈裂能带或磁序数据；单层近似 DFT 未含缺陷/畴界/应变梯度；Te 富余通量（1:6）下近 1:1 化学计量比的动力学机制（Te 脱附/表面再构）未澄清；无温度依赖声子行为（T_N≈310 K 附近自旋-声子耦合异常未考察）；衬底应变与界面重构对声子频移的厚度依赖未系统研究。
 **代表作**：本页题录（arXiv 2605.26075，α-MnTe/GaAs(111)B 外延膜光学声子观测）。价值定位：交变磁原型材料的强场泵浦-探测可用薄膜平台 + Eg/A1g 声子频率基准（121/140 cm⁻¹，红外/THz 共振泵浦设计参考）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

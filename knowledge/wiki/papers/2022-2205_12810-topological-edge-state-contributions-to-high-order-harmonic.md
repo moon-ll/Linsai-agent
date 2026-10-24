@@ -2,9 +2,9 @@
 title: "拓扑边缘态对有限薄片高次谐波产生的贡献"
 type: "papers"
 created: "2026-10-01T18:51:23Z"
-updated: "2026-10-10T10:54:19Z"
+updated: "2026-10-23T18:55:53Z"
 tags: ["高次谐波产生", "拓扑光子学", "Haldane模型", "边缘态", "强场超快"]
-related: ["Haldane模型", "general-ssh-weyl-20260920", "体带隙以下谐波", "强场超快", "拓扑绝缘体", "拓扑边缘态", "有限尺寸效应", "高次谐波产生", "高次谐波产生HHG"]
+related: ["Haldane模型", "general-ssh-weyl-20260920", "体带隙以下谐波", "反常霍尔效应", "强场超快", "拓扑绝缘体", "拓扑边缘态", "有限尺寸效应", "高次谐波产生", "高次谐波产生HHG"]
 source_raw: "2022-2205.12810-topological-edge-state-contributions-to-high-order-harmonic.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -73,6 +73,7 @@ review_status: "pending"
 - [[Haldane模型]]
 - [[general-ssh-weyl-20260920]]
 - [[体带隙以下谐波]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[拓扑边缘态]]

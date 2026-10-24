@@ -2,9 +2,9 @@
 title: "2026-2607_25725-quantum-metric-quadrupoles-in-elemental-bismuth-thin-films"
 type: "papers"
 created: "2026-08-29T08:22:39Z"
-updated: "2026-09-28T05:00:08Z"
+updated: "2026-10-22T18:56:45Z"
 tags: []
-related: ["2607.25725", "Berry曲率", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2607.25725", "Berry曲率", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "相位匹配", "莫尔超晶格", "量子度规", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2026-2607.25725-quantum-metric-quadrupoles-in-elemental-bismuth-thin-films.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -226,20 +226,6 @@ merged_from: ["wiki/papers/2607.25725.md"]
 
 **来源**：arXiv:2607.25725 (cond-mat.mes-hall), https://arxiv.org/abs/2607.25725
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.25725]]
-- [[Berry曲率]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -259,3 +245,19 @@ merged_from: ["wiki/papers/2607.25725.md"]
 **适用边界**：各向同性 Dirac 与简化 Rashba 模型（铋实际能带强各向异性：L 点三个三重旋转关联电子口袋 + T 点空穴口袋；多谷/能带重整化/电-声散射温度依赖未细处理）；多晶择优取向仍含随机晶粒分布（单晶/外延可更精确检验各向异性与畴平均）；Drude 峰落在测量 THz 谱范围外（宽带中红外-THz 测量可提高可靠性）；τ 在 12–27 fs 随厚度变化（厚度/晶界/表面氧化的具体影响未阐明）。
 **代表作**：Burgos Atencia, Makushko 等（arXiv:2607.25725，2026-07-28）。意义：量子度规四极矩驱动三阶非线性输运的首次室温实验证实（σ ≃ 10⁻⁶ A·m/V³ 与单晶横向非线性电导相当）；THz THG 证实低频上转换——强场接口：驱动推向中红外/近红外的 QMQ-HHG 效率与选择定则是自然延伸；多晶鲁棒性提示畴结构复杂的交变磁薄膜中几何驱动非线性响应也可能存活。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2607.25725]]
+- [[Berry曲率]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

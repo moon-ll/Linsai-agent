@@ -2,9 +2,9 @@
 title: "2026-2606_03497-ferroelectric-tunable-quantum-nonlinearity-of-chiral-bloch-e"
 type: "papers"
 created: "2026-08-29T10:43:26Z"
-updated: "2026-09-28T04:59:53Z"
+updated: "2026-10-23T18:56:55Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "高次谐波产生"]
+related: ["二次谐波产生", "强场超快", "莫尔超晶格", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2026-2606.03497-ferroelectric-tunable-quantum-nonlinearity-of-chiral-bloch-e.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,13 +63,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +84,13 @@ digest_level: "fulltext"
 **适用边界**：铁电开关为毫秒级（近矫顽场区；高速极限与保持时间权衡未系统优化）；'开'态非线性响应存在随机跳变（疑铁电畴动力学，无直接成像）；顶层 hBN 菱形堆垛的出现具有偶然性（可控生长是工程关键）；非线性霍尔由 Berry 曲率偶极还是手性散射主导未定量区分；保持时间仅在 1.7 K 验证（高温热激活退极化与 1/f 噪声未评估）；准静态电学调控，超快光-电协同开关未实现。
 **代表作**：本页题录（arXiv 2606.03497，滑移铁电-莫尔量子非线性双向调控）。强场接口：铁电极化为'可写'的 Berry 曲率分布静态记忆态，可用强场脉冲'读出'（极化依赖 HHG/光电流谱）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[二次谐波产生]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[非线性霍尔效应]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

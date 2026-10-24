@@ -2,9 +2,9 @@
 title: "2026-2504_06130-ultrafast-coherent-bandgap-modulation-probed-by-pa"
 type: "papers"
 created: "2026-08-29T16:18:10Z"
-updated: "2026-09-28T04:59:23Z"
+updated: "2026-10-22T18:56:28Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["2606.02238", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics", "光波电子学", "相位匹配", "莫尔超晶格"]
+related: ["2606.02238", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics", "光波电子学", "相位匹配", "能谷电子学", "莫尔超晶格"]
 source_raw: "2026-2504.06130-ultrafast-coherent-bandgap-modulation-probed-by-pa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,17 +122,6 @@ Gap: 调制 (改带隙) 与探测 (无损光谱) 两个 regime 通常被认为�
 - [arXiv 2504.06130](https://arxiv.org/abs/2504.06130)
 - 导入自 hermes 深度分析（2026-09-24T15:00:10Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.02238]]
-- [[Berry曲率]]
-- [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
-- [[Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics]]
-- [[光波电子学]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -150,3 +139,16 @@ Gap: 调制 (改带隙) 与探测 (无损光谱) 两个 regime 通常被认为�
 **适用边界**：页面提取限方法节（d/T₂ 数值在结果）；D₃h χ⁽²⁾ 张量限单层；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2504.06130）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.02238]]
+- [[Berry曲率]]
+- [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
+- [[Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics]]
+- [[光波电子学]]
+- [[相位匹配]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

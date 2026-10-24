@@ -2,9 +2,9 @@
 title: "Quantum geometry in quantum materials — 量子几何张量在量子材料中的光学与物性综述"
 type: "papers"
 created: "2026-09-29T10:55:00Z"
-updated: "2026-09-29T10:58:18Z"
+updated: "2026-10-22T18:56:26Z"
 tags: ["量子几何张量", "量子材料", "教学综述", "强场光学", "超快动力学", "非平庸能带", "几何贡献"]
-related: ["Berry curvature", "arpes", "flat-band superconductivity", "high-harmonic generation", "nonlinear optical response", "pump-probe", "quantum metric", "transient quantum phase", "强场超快", "量子度规"]
+related: ["Berry curvature", "arpes", "flat-band superconductivity", "high-harmonic generation", "nonlinear optical response", "pump-probe", "quantum metric", "transient quantum phase", "强场超快", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-s41535-025-00801-3-quantum-geometry-in-quantum-materials.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -49,20 +49,6 @@ review_status: "pending"
 - 原始材料：2025-s41535-025-00801-3-quantum-geometry-in-quantum-materials.md
 - 蒸馏时间：2026-09-29T10:55:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature]]
-- [[arpes]]
-- [[flat-band superconductivity]]
-- [[high-harmonic generation]]
-- [[nonlinear optical response]]
-- [[pump-probe]]
-- [[quantum metric]]
-- [[transient quantum phase]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +65,19 @@ review_status: "pending"
 **适用边界**：摘要级页面（digest_level=abstract），基本在平衡态框架下讨论几何响应——非平衡下 metric 如何定义/是否仍为良好可观测量/瞬态几何在 pump-probe 中如何读出均为 open（本提案想触碰的核心）；几何贡献 vs 色散贡献的可分性（实验上能否'纯几何'测量还是只能模型反推）未触及；平带极限的 metric dominance 判据（几何主导 vs 常规 BCS 主导的量化边界）未统一；激子凝聚的 metric 物理在 transient excitonic insulator 中的独立测量方案未给；QGT 框架定义在绝热/线性响应假设下——推到 high-field/non-perturbative/Keldysh 体系是否还成立为必须思考的理论拓展方向。
 **代表作**：Quantum geometry in quantum materials（QGT 教学综述，npj Computational Materials, s41535-025-00801-3, 2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature]]
+- [[arpes]]
+- [[flat-band superconductivity]]
+- [[high-harmonic generation]]
+- [[nonlinear optical response]]
+- [[pump-probe]]
+- [[quantum metric]]
+- [[transient quantum phase]]
+- [[强场超快]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

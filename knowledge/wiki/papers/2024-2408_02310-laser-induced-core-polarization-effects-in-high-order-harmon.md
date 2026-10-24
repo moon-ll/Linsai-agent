@@ -2,9 +2,9 @@
 title: "核极化效应对固体高次谐波的影响——He et al., PRA 2024 精读笔记"
 type: "papers"
 created: "2026-10-04T04:51:43Z"
-updated: "2026-10-04T04:54:16Z"
+updated: "2026-10-23T18:56:05Z"
 tags: ["固体HHG", "TDDFT", "核极化", "多电子效应", "双色泵浦-探测", "内壳层电子"]
-related: ["band-structure-valley驱动的HHG", "pump-probe", "固体HHG中的多轨道贡献", "固体高次谐波", "多电子动力学", "强场近似(SFA)的局限"]
+related: ["BSV-driven HHG", "band-structure-valley驱动的HHG", "pump-probe", "固体HHG中的多轨道贡献", "固体高次谐波", "多电子动力学", "强场近似(SFA)的局限"]
 source_raw: "2024-2408.02310-laser-induced-core-polarization-effects-in-high-order-harmon.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -73,16 +73,6 @@ review_status: "pending"
 - 论文标识：arXiv:2408.02310；Phys. Rev. A 110, 023104 (2024)
 - 关联提案：general-bsv-driven-hhg-quantum-20260726
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[band-structure-valley驱动的HHG]]
-- [[pump-probe]]
-- [[固体HHG中的多轨道贡献]]
-- [[固体高次谐波]]
-- [[多电子动力学]]
-- [[强场近似(SFA)的局限]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +89,15 @@ review_status: "pending"
 **适用边界**：摘要级页面（本页自注'未读全文'），具体材料体系、激光参数（强度/波长/双色比）、XC 泛函细节（LDA/GGA/hybrid——核极化长程极化响应敏感）、谐波增强/截止定量结果、与单电子 SFA 预言的定量偏离均未给出；inner-shell 是 K-edge 还是更浅 L/M 壳层（决定激光波长实验可达性）未明；core-mediated 贡献相对 valence HHG 的强度量级未知；与 Silva/Wu/Vu/Korbman 等 core-electron HHG 前作的原创性边界需 citation mapping。
 **代表作**：He 等（华科陆培祥组），激光诱导核极化效应对固体高次谐波的影响（TDDFT，PRA 110, 023104, 2024；arXiv:2408.02310）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-driven HHG]]
+- [[band-structure-valley驱动的HHG]]
+- [[pump-probe]]
+- [[固体HHG中的多轨道贡献]]
+- [[固体高次谐波]]
+- [[多电子动力学]]
+- [[强场近似(SFA)的局限]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-260800170-shape-of-wigner-crystals-and-hole-self-doping"
 type: "papers"
 created: "2026-08-29T12:21:04Z"
-updated: "2026-09-28T05:00:09Z"
+updated: "2026-10-23T18:57:04Z"
 tags: []
-related: ["强场超快", "电荷密度波", "量子度规"]
+related: ["反常霍尔效应", "强场超快", "电荷密度波", "能谷电子学", "量子度规"]
 source_raw: "2026-260800170-shape-of-wigner-crystals-and-hole-self-doping.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,13 +100,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[电荷密度波]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -126,3 +119,13 @@ digest_level: "fulltext"
 **适用边界**：通过变分能量论证竞争（金属性判定需计算关联函数/能隙/有限动量激发谱）；忽略 Berry 曲率、量子几何与能带拓扑（菱方多层石墨烯中关键，各态能量差在库仑能百分之几量级）；未含三角翘曲与多能带；空穴-空穴关联未考虑（实际 mWC 输运由空穴液体决定）；有限温度与动力学未做；k⁴ 色散限制系统尺寸（神经量子态可作 VMC 补充）。
 **代表作**：Shape of Wigner Crystals and Hole Self-Doping in a Mexican-Hat Dispersion（arXiv:260800170）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[电荷密度波]]
+- [[能谷电子学]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2605_22152-electron-modulation-and-ultrafast-near-field-imagi"
 type: "papers"
 created: "2026-08-29T17:03:36Z"
-updated: "2026-09-28T04:59:48Z"
+updated: "2026-10-23T18:56:52Z"
 tags: []
-related: ["相位匹配", "莫尔超晶格"]
+related: ["二次谐波产生", "相位匹配", "莫尔超晶格"]
 source_raw: "2026-2605.22152-electron-modulation-and-ultrafast-near-field-imagi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,12 +80,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[相位匹配]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -109,3 +103,11 @@ digest_level: "fulltext"
 **适用边界**：依赖薄膜介质的相位偏移机制（真空中电子-光直接耦合被能量-动量守恒禁戒）；电子脉冲约 270 fs 限制直接时间分辨率（阿秒结构存在于边带域）；方位角偏振弱信号中能量过滤器等色性残余背景待更严格排除；介晶近场信号解释依赖模拟假设（纳米立方体取向/间距未定量反演）；膜厚与折射率相位偏移对耦合效率的影响需系统化。
 **代表作**：本页题录（arXiv 2605.22152，矢量光场电子调制与超快近场成像）；谱系上游：PINEM（Barwick & Zewail, Nature 462, 902 (2009)；Feist et al., Nature 521, 200 (2015)）、倾斜几何调制（Kirchner et al., Nat. Photon. 8, 52 (2014)；Morimoto & Baum, PRA 97, 033815 (2018)）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[二次谐波产生]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

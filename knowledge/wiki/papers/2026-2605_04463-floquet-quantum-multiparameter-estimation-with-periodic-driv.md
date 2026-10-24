@@ -2,9 +2,9 @@
 title: "Floquet量子多参数估计与周期驱动诱导拓扑相变"
 type: "papers"
 created: "2026-08-28T10:42:27Z"
-updated: "2026-09-28T04:59:45Z"
+updated: "2026-10-23T18:56:51Z"
 tags: ["Floquet工程", "量子计量学", "拓扑相变", "多参数估计", "周期驱动", "强场超快"]
-related: ["2605.04463", "Chern数", "Floquet边带", "Floquet边态高次谐波", "key-transient-quantum-phase-optical-20260726", "光场驱动的拓扑物态", "强场超快", "强场量子计量", "拓扑绝缘体", "瞬态拓扑相变"]
+related: ["2605.04463", "Chern数", "Floquet边带", "Floquet边态高次谐波", "key-transient-quantum-phase-optical-20260726", "光场驱动的拓扑物态", "强场超快", "强场量子计量", "拓扑绝缘体", "瞬态拓扑相变", "瞬态量子相变"]
 source_raw: "2026-2605.04463-floquet-quantum-multiparameter-estimation-with-periodic-driv.md"
 growth_stage: "growing"
 confidence: 0.72
@@ -264,20 +264,6 @@ Hamiltonian（式30）：H(t) = B₀[cos(ωt)σ_x + sin(ωt)σ_y] − B₁σ_x
 
 **来源：** arXiv:2605.04463v1, *Floquet quantum multiparameter estimation with periodic-driving-induced topological phase transition*, Yang et al., 西安交通大学, 2026年5月6日
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2605.04463]]
-- [[Chern数]]
-- [[Floquet边带]]
-- [[Floquet边态高次谐波]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[光场驱动的拓扑物态]]
-- [[强场超快]]
-- [[强场量子计量]]
-- [[拓扑绝缘体]]
-- [[瞬态拓扑相变]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -298,3 +284,19 @@ Hamiltonian（式30）：H(t) = B₀[cos(ωt)σ_x + sin(ωt)σ_y] − B₁σ_x
 **适用边界**：~t⁴ 标度非普适（依赖哈密顿量形式与工作点，取决于 QFI 能否接近上界）；纯理论（无实验数据）；探针态制备保真度直接影响上界达成；TPT 边界的尖锐峰值对噪声/漂移敏感；开放系统（环境耦合）下增强是否保持未探讨。
 **代表作**：Floquet 多参数量子估计（Yang/Tang/Zhang/Li，西安交大，本文，arXiv 2605.04463）；Floquet+拓扑+计量三位一体的框架。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2605.04463]]
+- [[Chern数]]
+- [[Floquet边带]]
+- [[Floquet边态高次谐波]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[光场驱动的拓扑物态]]
+- [[强场超快]]
+- [[强场量子计量]]
+- [[拓扑绝缘体]]
+- [[瞬态拓扑相变]]
+- [[瞬态量子相变]]
+<!-- /linsai-wikilinks -->

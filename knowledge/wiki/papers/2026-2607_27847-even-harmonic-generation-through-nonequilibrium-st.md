@@ -1,24 +1,18 @@
 ---
-
-
 title: "偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）"
 type: "papers"
 created: "2026-08-15T23:14:39Z"
-updated: "2026-09-26T05:00:20Z"
+updated: "2026-10-22T18:56:46Z"
 tags: ["固体HHG", "偶次谐波", "对称性破缺", "开放量子系统", "Lindblad主方程", "非平衡稳态"]
-related: ["2607.27847", "HHG选择定则", "SSH模型", "general-bsv-driven-hhg-quantum-20260726", "相位匹配", "超快非线性光谱", "输运电流探测", "驱动-耗散系统", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2607.27847", "HHG选择定则", "SSH模型", "general-bsv-driven-hhg-quantum-20260726", "相位匹配", "超快非线性光谱", "输运电流探测", "非线性霍尔效应", "驱动-耗散系统", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.27847-even-harmonic-generation-through-nonequilibrium-st.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:55Z"
 merged_from: ["wiki/papers/2607.27847.md"]
-
-
 ---
 
 # 偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）
@@ -109,20 +103,6 @@ I have all the content needed. Now I'll compile the structured notes.
 
 作者在文末明确列出三个开放问题与一个总体展望。(i) **多体相互作用**：当前模型为非相互作用 SSH 链，现实量子材料常具强关联，需研究 Hubbard 型相互作用如何修正电流诱导的偶次谐波（可能引入分数谐波、相关峰等新特征）。(ii) **维度推广与拓扑**：一维结论是否在更高维成立？候选系统包括 Chern绝缘体、Haldane 模型、拓扑半金属——这些体系可同时承载非平衡输运、非平庸 Berry 曲率与横向电流响应（如反常/非线性霍尔效应），偶次谐波可能与拓扑边态/表面态耦合产生新选择定则。(iii) **超越 Markovian Lindblad**：可采用 Keldysh 非平衡格林函数（NEGF）框架，纳入能量依赖的电极自能、有限温度储库、非马尔可夫效应及自洽输运，使 HHG 计算直接对接实验量子器件（纳米结、分子结）。作者还提示更一般的原理：**开放体系谐波选择定则由 NESS 密度矩阵的对称性而非孤立哈密顿对称性决定**——这一原则值得在关联、高维、拓扑系统中系统检验，并有望把 HHG 光谱学发展为探测"非平衡量子物质 +拓扑 + 输运 + 耗散 + 超快非线性光学"交叉领域的探针。建议追踪作者后续工作（Dieter Bauer 组 IRTG 2676），并关注 PRB 110 035303（Avnakaki2024 石墨烯电流 HHG）的实验验证进展。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.27847]]
-- [[HHG选择定则]]
-- [[SSH模型]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[相位匹配]]
-- [[超快非线性光谱]]
-- [[输运电流探测]]
-- [[驱动-耗散系统]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -141,3 +121,19 @@ I have all the content needed. Now I'll compile the structured notes.
 **适用边界**：一维、无相互作用、马尔可夫热库、无退相干/声子/宏观传播效应的理想化模型；'态破缺 vs 偏置场/接触破缺'的实验可区分性未证明（需零偏压对照或内禀指纹）；强场驱动与稳态假设的相容性（谐波响应是稳态微扰还是全动态）语焉不详；偶次强度-电流的定量标度（线性或复杂函数）与灵敏度/动态范围未给；多体关联（Hubbard）、2D/3D 推广、NEGF 非马尔可夫框架均为开放方向。
 **代表作**：Jangjan, Kashef, Pooyan, Scheel, Bauer（arXiv:2607.27847，2026-07-30，13 页）。强场接口：中心对称样品的偶次峰判源清单应加入'非平衡稳态'一项（光泵浦载流子输运态/接触电流态）；偶次谐波强度-电流映射若定量成立即为飞秒尺度全光学电流探针（petahertz electronics 方向）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2607.27847]]
+- [[HHG选择定则]]
+- [[SSH模型]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[相位匹配]]
+- [[超快非线性光谱]]
+- [[输运电流探测]]
+- [[非线性霍尔效应]]
+- [[驱动-耗散系统]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

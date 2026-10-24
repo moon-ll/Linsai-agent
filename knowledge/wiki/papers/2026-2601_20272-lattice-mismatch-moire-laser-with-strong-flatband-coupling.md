@@ -2,9 +2,9 @@
 title: "2026-2601_20272-lattice-mismatch-moire-laser-with-strong-flatband-coupling"
 type: "papers"
 created: "2026-08-29T09:44:48Z"
-updated: "2026-09-28T04:59:30Z"
+updated: "2026-10-23T18:56:40Z"
 tags: []
-related: ["固体高次谐波", "固体高次谐波产生", "量子度规", "高次谐波产生"]
+related: ["反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "量子度规", "高次谐波产生"]
 source_raw: "2026-2601.20272-lattice-mismatch-moire-laser-with-strong-flatband-coupling.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,14 +68,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +85,13 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（激光阈值/品质因子在结果）；InGaAsP 折射率 3.33 为仿真设定。
 **代表作**：本文（arXiv:2601.20272）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

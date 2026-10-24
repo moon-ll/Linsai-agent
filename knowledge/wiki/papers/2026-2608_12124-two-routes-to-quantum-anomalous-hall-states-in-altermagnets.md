@@ -2,9 +2,9 @@
 title: "2026-2608_12124-two-routes-to-quantum-anomalous-hall-states-in-altermagnets"
 type: "papers"
 created: "2026-08-29T13:44:44Z"
-updated: "2026-09-28T05:00:14Z"
+updated: "2026-10-23T18:57:07Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
+related: ["交变磁体", "反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.12124-two-routes-to-quantum-anomalous-hall-states-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -123,15 +123,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -151,3 +142,14 @@ digest_level: "fulltext"
 **适用边界**：Hartree-Fock 近似（有限温、无序、动态关联、量子涨落对拓扑能隙与边缘态稳定性的影响未含）；最小正方晶格模型（rutile/钙钛矿等真实交变磁晶格与不同对称性 SOC 未做）；C=2 亚稳相的实验制备与超快操控未验证；材料平台（破缺反演氧化物界面、π–d 分子导体）仅为建议；自洽弱铁磁矩对反转隙的维持依赖参数区。
 **代表作**：Two routes to quantum anomalous Hall states in altermagnets（arXiv:2608.12124）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

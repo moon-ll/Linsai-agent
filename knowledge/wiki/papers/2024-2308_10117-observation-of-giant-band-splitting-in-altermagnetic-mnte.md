@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2308_10117-observation-of-giant-band-splitting-in-altermagnetic-mnte"
 type: "papers"
 created: "2026-09-25T21:37:01Z"
-updated: "2026-09-26T04:58:06Z"
+updated: "2026-10-23T18:55:57Z"
 tags: []
-related: ["arpes", "dmft", "general-new-idea-20260822", "pump-probe", "交变磁体", "强场超快"]
+related: ["arpes", "dmft", "general-new-idea-20260822", "pump-probe", "交变磁体", "反常霍尔效应", "强场超快"]
 source_raw: "2024-2308.10117-observation-of-giant-band-splitting-in-altermagnetic-mnte.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Observation of Giant Band Splitting in Altermagnetic MnTe — 深度研究笔记
@@ -110,16 +106,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[dmft]]
-- [[general-new-idea-20260822]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -149,3 +135,15 @@ digest_level: "fulltext"
 
 **适用边界**：非高对称动量点处交变磁劈裂最大、高对称线上受 C₂z/镜面对称保护而自旋简并；k_z 展宽与寿命展宽限制节点线 SOC 能隙的直接分辨；GGA 未含电子关联，实验带宽窄于计算。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[dmft]]
+- [[general-new-idea-20260822]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

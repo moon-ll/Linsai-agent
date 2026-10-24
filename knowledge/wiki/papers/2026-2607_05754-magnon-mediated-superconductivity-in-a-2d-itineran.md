@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：易面各向异性二维巡游铁磁体中的磁振子介导超导"
 type: "papers"
 created: "2026-08-15T21:31:40Z"
-updated: "2026-09-26T05:00:14Z"
+updated: "2026-10-22T18:56:42Z"
 tags: ["papers", "磁振子", "自旋三重态配对", "二维磁性", "石墨烯多层膜", "Stoner铁磁", "能谷电子学"]
-related: ["Floquet工程", "arpes", "p波超导", "quarter-metal", "强场超快", "时间分辨ARPES", "易面各向异性", "量子临界增强"]
+related: ["Floquet工程", "arpes", "p波超导", "quarter-metal", "强场超快", "时间分辨ARPES", "易面各向异性", "能谷电子学", "量子临界增强"]
 source_raw: "2026-2607.05754-magnon-mediated-superconductivity-in-a-2d-itineran.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读：易面各向异性二维巡游铁磁体中的磁振子介导超导
@@ -38,18 +32,6 @@ review_status: "pending"
 
 - **材料平台**：菱形石墨烯多层膜 / 石墨烯-hBN 异质结中的 quarter-metal �
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet工程]]
-- [[arpes]]
-- [[p波超导]]
-- [[quarter-metal]]
-- [[强场超快]]
-- [[时间分辨ARPES]]
-- [[易面各向异性]]
-- [[量子临界增强]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -68,3 +50,17 @@ review_status: "pending"
 **适用边界**：纯理论无实验（页面自注 deepxiv 0.5 保持冷静）：一阶相变下增强窗口的实际宽度、真实石墨烯多层体系 Ω₀ 的来源与量级摘要均未交代，进提案引用前需读正文核实。
 **代表作**：Magnon-mediated superconductivity in a 2D itinerant ferromagnet, arXiv:2607.05754 (2026)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet工程]]
+- [[arpes]]
+- [[p波超导]]
+- [[quarter-metal]]
+- [[强场超快]]
+- [[时间分辨ARPES]]
+- [[易面各向异性]]
+- [[能谷电子学]]
+- [[量子临界增强]]
+<!-- /linsai-wikilinks -->

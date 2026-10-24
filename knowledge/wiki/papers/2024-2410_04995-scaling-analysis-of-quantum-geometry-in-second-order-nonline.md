@@ -2,9 +2,9 @@
 title: "2024-2410_04995-scaling-analysis-of-quantum-geometry-in-second-order-nonline"
 type: "papers"
 created: "2026-09-25T20:25:05Z"
-updated: "2026-09-28T04:58:29Z"
+updated: "2026-10-23T18:56:07Z"
 tags: []
-related: ["2410.04995", "general-quantum-geometry-inversion-20260726", "贝里联络", "量子几何反演"]
+related: ["2410.04995", "general-quantum-geometry-inversion-20260726", "反常霍尔效应", "贝里联络", "量子几何反演", "非线性霍尔效应"]
 source_raw: "2024-2410.04995-scaling-analysis-of-quantum-geometry-in-second-order-nonline.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,14 +79,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.04995]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[贝里联络]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -107,3 +99,14 @@ digest_level: "fulltext"
 **适用边界**：BSK 与 2SJ 权重指纹相同，无法通过单一标度律区分（需额外对称性或频率依赖信息——开放问题）；标度律基于半经典+弹性散射近似（强关联/多体效应/量子极限外推性未验证）；静态散射参数 C_S 的普适性待检验；QMD 张量约束（χ^abc = −χ^cba）非零元少于 2SK/2SJ/SSK 的不对称性在实验张量测量中利用不充分。
 **代表作**：Gong, Du, Sun, Lu & Xie, 二阶非线性输运中量子几何的标度分析（arXiv:2410.04995，陆海舟/谢心澄团队）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.04995]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[反常霍尔效应]]
+- [[贝里联络]]
+- [[量子几何反演]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

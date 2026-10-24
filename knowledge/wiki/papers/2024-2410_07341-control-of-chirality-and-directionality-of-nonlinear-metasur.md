@@ -2,9 +2,9 @@
 title: "2024-2410_07341-control-of-chirality-and-directionality-of-nonlinear-metasur"
 type: "papers"
 created: "2026-08-29T11:28:45Z"
-updated: "2026-09-28T04:58:30Z"
+updated: "2026-10-23T18:56:08Z"
 tags: []
-related: ["Berry曲率", "强场超快", "相位匹配", "莫尔超晶格", "贝里相位"]
+related: ["Berry曲率", "二次谐波产生", "强场超快", "相位匹配", "莫尔超晶格", "贝里相位"]
 source_raw: "2024-2410.07341-control-of-chirality-and-directionality-of-nonlinear-metasur.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,15 +68,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +86,14 @@ digest_level: "fulltext"
 **适用边界**：全部基于 COMSOL + transfer matrix 数值模拟，缺原位扭转 MEMS 实验验证（纳米尺度保持强近场耦合同时避免机械接触/损耗是核心挑战）；金在 1220 nm 有吸收，SHG 效率与 5 个数量级暗态对比度在真实样品中的保持待测；向 THG（需 C₄ᵥ）与 HHG 的推广中强场电子动力学是否破坏静态 χ⁽²⁾ 图像未验证；MEMS 机械调谐微秒-毫秒级，超快应用需光致/电致调谐（二维材料静电门控）；V-V 暗态对层间距误差敏感，器件容差未研究。
 **代表作**：通过扭转控制非线性超表面光源的手性与方向性（Au C₃ᵥ 超原子 SHG，transfer matrix + COMSOL，arXiv:2410.07341，蒸馏自全文 deep-read）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[二次谐波产生]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2510_09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap"
 type: "papers"
 created: "2026-09-27T01:06:47Z"
-updated: "2026-09-28T04:59:07Z"
+updated: "2026-10-23T18:56:29Z"
 tags: []
-related: ["Mapping the moiré potential in multi-layer rhombohedral graphene", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格"]
+related: ["Mapping the moiré potential in multi-layer rhombohedral graphene", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2510.09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,14 +129,6 @@ merged_from: ["wiki/papers/2510.09548.md"]
 ### 潜在研究方向（Future Directions）
 局限在于STS仅能探测表面层信号，底层莫尔势的反演需要模型约束；需扩展到四层、五层菱面体石墨烯以及不同hBN扭转角样品以检验该反号势的普适性。开放问题包括莫尔势是否与超导/分数陈绝缘相的层间极化直接耦合，以及如何在强场超快谱学中利用该势作为可调势阱。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Mapping the moiré potential in multi-layer rhombohedral graphene]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -154,3 +146,13 @@ merged_from: ["wiki/papers/2510.09548.md"]
 **适用边界**：无双栅独立控制（n 与 D 耦合变化）；60 °C 保菱方为假设（未独立验证应变机制）；背栅范围受栅漏限制。
 **代表作**：本文（arXiv:2510.09548）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Mapping the moiré potential in multi-layer rhombohedral graphene]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

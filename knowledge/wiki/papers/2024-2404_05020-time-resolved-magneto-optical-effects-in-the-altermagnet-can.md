@@ -2,9 +2,9 @@
 title: "2024-2404_05020-time-resolved-magneto-optical-effects-in-the-altermagnet-can"
 type: "papers"
 created: "2026-08-29T05:13:24Z"
-updated: "2026-09-28T04:58:19Z"
+updated: "2026-10-23T18:56:00Z"
 tags: []
-related: ["2404.05020", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "莫尔超晶格"]
+related: ["2404.05020", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "反常霍尔效应", "莫尔超晶格"]
 source_raw: "2024-2404.05020-time-resolved-magneto-optical-effects-in-the-altermagnet-can.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -172,5 +172,6 @@ merged_from: ["wiki/papers/2404.05020.md"]
 - [[general-new-idea-20260822]]
 - [[pump-probe]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

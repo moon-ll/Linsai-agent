@@ -2,9 +2,9 @@
 title: "2026-2601_22019-intrinsic-nonlinear-gyrotropic-magnetic-effect-governed-by-s"
 type: "papers"
 created: "2026-09-26T13:08:11Z"
-updated: "2026-09-28T04:59:30Z"
+updated: "2026-10-23T18:56:41Z"
 tags: []
-related: ["交变磁体", "位移电流", "强场超快", "拓扑绝缘体", "量子度规"]
+related: ["二次谐波产生", "交变磁体", "位移电流", "强场超快", "拓扑绝缘体", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2601.22019-intrinsic-nonlinear-gyrotropic-magnetic-effect-governed-by-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,15 +102,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[位移电流]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -131,3 +122,15 @@ digest_level: "fulltext"
 **适用边界**：两带近似（忽略 ρ⁽²⁾ 中涉及两个以上能带的过程，多带通道贡献未量化——真实关联/莫尔多带材料待推广）；磁场对 Berry 曲率的微扰修正未纳入（引证只重整化内禀项不改对称分类）；τ 为动量无关常数（动量依赖 τ 与多散射通道下'无 τ 依赖'结论待系统检验）；T = 10 K（µ 近 Dirac 点峰值的有限温抑制未讨论）；B² 微扰低频旋磁区（强场非微扰 Floquet/磁致拓扑相变未触及）；THz 磁场二阶谐波测量的信噪比与背景分离未展开。
 **代表作**：Intrinsic Nonlinear Gyrotropic Magnetic Effect Governed by Spin-Rotation Quantum Geometry（arXiv:2601.22019）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[二次谐波产生]]
+- [[交变磁体]]
+- [[位移电流]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

@@ -1,18 +1,17 @@
 ---
-
-
 title: "2023-2306_14480-nonlinear-optics-using-intense-optical-coherent-state-superp"
 type: "papers"
 created: "2026-08-29T08:40:45Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-23T18:55:55Z"
+tags: []
+related: ["二次谐波产生"]
 source_raw: "2023-2306.14480-nonlinear-optics-using-intense-optical-coherent-state-superp.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 # 非线性光学中利用强光学相干态叠加
@@ -152,11 +151,6 @@ related: []
 - Theocharis Lamprou, J. Rivera-Dean, P. Stammer, M. Lewenstein, P. Tzallas
 - Foundation for Research and Technology-Hellas (IESL) / ICFO / TU Wien / ICREA / ELI-ALPS
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -191,3 +185,9 @@ _暂无关联概念_
 **适用边界**：对退相干/损耗极敏感（large CSS 尤甚），后选择成功率仅 ≈0.3% 且高光子数（|α|≥30）下量子干涉显著减弱、传统密度矩阵层析表征失效；经典相干态混合是否产生类似拍频结构实验中未完全排除（SM Pt.9）。
 **代表作**：Lamprou et al., 2023（arXiv:2306.14480v2；理论脉络：Lewenstein et al., Nature Physics 2021；Stammer et al., Quantum Sci. Technol. 2024）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[二次谐波产生]]
+<!-- /linsai-wikilinks -->

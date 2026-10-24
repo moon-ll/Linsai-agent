@@ -2,9 +2,9 @@
 title: "2026-2608_15811-topological-altermagnetic-insulators"
 type: "papers"
 created: "2026-08-29T12:26:52Z"
-updated: "2026-09-28T05:00:15Z"
+updated: "2026-10-23T18:57:08Z"
 tags: []
-related: ["2608.15811", "Chern数", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "拓扑绝缘体", "电荷密度波", "莫尔超晶格"]
+related: ["2608.15811", "Chern数", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "光致相变", "反常霍尔效应", "强场超快", "拓扑绝缘体", "电荷密度波", "莫尔超晶格"]
 source_raw: "2026-2608.15811-topological-altermagnetic-insulators.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -185,19 +185,6 @@ TAI相可进一步推广至三维，文献[14]已指出可存在Weyl nodal loop�
 **（五）自旋-轨道耦合类型的敏感性**
 论文特别研究了最近邻、次近邻、第三近邻Rashba SOC的不同效应，发现只有B-C子格间的next-nearest-neighbor Rashba SOC（即不同磁性子格之间）会显著抑制TAI相。其他类型的Rashba项反而扩大TAI稳定区。实际材料中Rashba项的具体键分布对TAI的实现至关重要。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.15811]]
-- [[Chern数]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -217,3 +204,19 @@ TAI相可进一步推广至三维，文献[14]已指出可存在Weyl nodal loop�
 **适用边界**：最小模型结果（'反-CuO₂'氧硫族化物/vanadate 单层的第一性计算与 ARPES 确认待做）；HF 平均场（更大团簇/DMRG/QMC 检验强涨落下拓扑稳定性开放）；有限温度与无序对边界动量分离的影响未涉；超快泵浦后交变磁序+自旋陈数动力学、HHG 自旋-动量锁定信号未探索。
 **代表作**：拓扑交变磁绝缘体（Bedow/Kaushal/Franz，UBC，本文，arXiv 2608.15811）；交变磁 + 量子自旋霍尔绑定的零杂散场平台。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.15811]]
+- [[Chern数]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[光致相变]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

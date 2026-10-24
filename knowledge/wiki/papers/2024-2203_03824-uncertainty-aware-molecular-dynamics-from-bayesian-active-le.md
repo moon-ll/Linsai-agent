@@ -2,13 +2,13 @@
 title: "SiC 的不确定性感知分子动力学：贝叶斯主动学习捕获闪锌矿→岩盐相变"
 type: "papers"
 created: "2026-10-18T12:01:01Z"
-updated: "2026-10-18T12:01:01Z"
+updated: "2026-10-23T18:55:56Z"
 tags: ["贝叶斯力场", "主动学习", "SiC", "高压相变", "热输运", "原子簇展开", "稀疏高斯过程", "deepxiv-论文库"]
-related: ["不确定性量化", "强场超快", "机器学习势函数", "瞬态量子相变光学", "高压凝聚态"]
+related: ["不确定性量化", "强场超快", "机器学习势函数", "瞬态量子相变", "瞬态量子相变光学", "高压凝聚态"]
 source_raw: "2024-2203.03824-uncertainty-aware-molecular-dynamics-from-bayesian-active-le.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.65
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -49,15 +49,6 @@ review_status: "pending"
 - arXiv ID：2203.03824
 - 蒸馏时间：2026-10-18T12:01:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[不确定性量化]]
-- [[强场超快]]
-- [[机器学习势函数]]
-- [[瞬态量子相变光学]]
-- [[高压凝聚态]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +65,14 @@ review_status: "pending"
 **适用边界**：非平衡态 GP 方差校准未验证（电子激发抬高势能面时的外推可靠性）；155–160 GPa 为静压窗口，激光冲击伴随升温的 P-T 二维覆盖度待查；ACE 截断/稀疏 GP 诱导点设置的折中与超参消融未系统给出；与实时 TDDFT 联用的非绝热扩展超出玻恩-奥本海默框架。
 **代表作**：arXiv:2203.03824
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[不确定性量化]]
+- [[强场超快]]
+- [[机器学习势函数]]
+- [[瞬态量子相变]]
+- [[瞬态量子相变光学]]
+- [[高压凝聚态]]
+<!-- /linsai-wikilinks -->

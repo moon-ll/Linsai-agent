@@ -2,9 +2,9 @@
 title: "钒掺杂诱导 WS₂ 单层能谷不对称性"
 type: "papers"
 created: "2026-09-29T18:56:45Z"
-updated: "2026-10-18T04:53:38Z"
+updated: "2026-10-22T18:56:51Z"
 tags: ["能谷电子学", "TMD", "磁性掺杂", "圆偏振光", "Zeeman效应", "DFT", "deepxiv-论文库", "深度解析"]
-related: ["Vanadium doping induced valley asymmetries in WS2 monolayers", "arpes", "强场超快", "强场超快光谱", "时间分辨圆二色性", "缺陷工程2D材料", "能谷动力学"]
+related: ["Vanadium doping induced valley asymmetries in WS2 monolayers", "arpes", "强场超快", "强场超快光谱", "时间分辨圆二色性", "缺陷工程2D材料", "能谷动力学", "能谷电子学"]
 source_raw: "2026-2609.22580-vanadium-doping-induced-valley-asymmetries-in-ws-_.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -149,4 +149,5 @@ Gap: TMD 单层能谷操控的核心瓶颈是谷极化效率低 + 需要 9 T 量
 - [[时间分辨圆二色性]]
 - [[缺陷工程2D材料]]
 - [[能谷动力学]]
+- [[能谷电子学]]
 <!-- /linsai-wikilinks -->

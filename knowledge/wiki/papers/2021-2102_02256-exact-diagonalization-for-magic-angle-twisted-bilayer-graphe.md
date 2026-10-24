@@ -2,9 +2,9 @@
 title: "Magic-Angle Twisted Bilayer Graphene 的精确对角化研究"
 type: "papers"
 created: "2026-10-02T05:09:25Z"
-updated: "2026-10-02T05:12:02Z"
+updated: "2026-10-23T18:55:51Z"
 tags: ["MATBG", "精确对角化", "强关联", "Chern绝缘体", "魔角石墨烯", "强场超快"]
-related: ["Chern绝缘体", "pump-probe", "光致拓扑相变", "强场超快", "自旋铁磁基态", "远程库仑关联", "魔角扭转双层石墨烯"]
+related: ["Chern绝缘体", "pump-probe", "光致拓扑相变", "光致相变", "强场超快", "自旋铁磁基态", "远程库仑关联", "魔角扭转双层石墨烯"]
 source_raw: "2021-2102.02256-exact-diagonalization-for-magic-angle-twisted-bilayer-graphe.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -79,17 +79,6 @@ review_status: "pending"
 - 原始材料：2021-2102.02256-exact-diagonalization-for-magic-angle-twisted-bilayer-graphe.md
 - 蒸馏时间：2026-10-02T05:09:25Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Chern绝缘体]]
-- [[pump-probe]]
-- [[光致拓扑相变]]
-- [[强场超快]]
-- [[自旋铁磁基态]]
-- [[远程库仑关联]]
-- [[魔角扭转双层石墨烯]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -107,3 +96,16 @@ review_status: "pending"
 **适用边界**：精确对角化只能做远小于真实 moiré 超晶格（~10⁴ 原子）的尺寸，有限尺寸标度行为需谨慎（铁磁态小尺寸下可能被夸大）；完全平衡态零温计算，无法直接回答强场非平衡问题（需 tDMRG/含时 ED/NEGF）；远程自能相对局域贡献的量级未量化；2021 年结论后被多篇 ED/QMC/DMRG 工作质疑（部分认为基态是关联绝缘体而非铁磁体），需横向核对；未覆盖 ν=2、1 等实验观测到 Chern 绝缘体平台的其它填充。
 **代表作**：Potasz, Xie, MacDonald, Exact diagonalization for magic-angle twisted bilayer graphene（arXiv:2102.02256，2021）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Chern绝缘体]]
+- [[pump-probe]]
+- [[光致拓扑相变]]
+- [[光致相变]]
+- [[强场超快]]
+- [[自旋铁磁基态]]
+- [[远程库仑关联]]
+- [[魔角扭转双层石墨烯]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2606_06128-ferroelectric-brightening-of-spin-forbidden-dark-e"
 type: "papers"
 created: "2026-08-29T14:54:17Z"
-updated: "2026-09-28T04:59:53Z"
+updated: "2026-10-23T18:56:55Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格", "贝里联络"]
+related: ["二次谐波产生", "交变磁体", "强场超快", "莫尔超晶格", "贝里联络"]
 source_raw: "2026-2606.06128-ferroelectric-brightening-of-spin-forbidden-dark-e.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,6 +83,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[二次谐波产生]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[莫尔超晶格]]

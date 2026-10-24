@@ -2,9 +2,9 @@
 title: "Interlayer dark excitons in a van der Waals hetero-structure（WSe₂/hBN/WSe₂ 同质双层中的层间暗激子）"
 type: "papers"
 created: "2026-10-08T04:53:57Z"
-updated: "2026-10-08T04:55:03Z"
+updated: "2026-10-22T18:56:53Z"
 tags: ["能谷电子学", "过渡金属硫族化合物", "层间激子", "暗激子", "谷极化", "扭转角调控", "强场超快"]
-related: ["WSe2 homobilayer", "dark exciton", "interlayer exciton", "moiré exciton", "pump-probe", "ultrafast pump-probe", "valley polarization", "强场超快"]
+related: ["WSe2 homobilayer", "dark exciton", "interlayer exciton", "moiré exciton", "pump-probe", "ultrafast pump-probe", "valley polarization", "强场超快", "能谷电子学"]
 source_raw: "2026-2609.38033-interlayer-dark-excitons-in-a-van-der-waals-hetero.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -66,18 +66,6 @@ arXiv: 2609.38033
 - 原始材料：2026-2609.38033-interlayer-dark-excitons-in-a-van-der-waals-hetero.md
 - 蒸馏时间：2026-10-08T04:53:57Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[WSe2 homobilayer]]
-- [[dark exciton]]
-- [[interlayer exciton]]
-- [[moiré exciton]]
-- [[pump-probe]]
-- [[ultrafast pump-probe]]
-- [[valley polarization]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +84,17 @@ arXiv: 2609.38033
 **适用边界**：证据仍偏稳态（能量域）：'微秒寿命'系光谱学推断，直接时间分辨动力学未展示；扭转角扫描密度/分辨率未给（演示还是工具待正文）；选择定则的定量描述（σ⁺/σ⁻、面内/面外分量）不足——决定强场耦合方案（THz 纵场 vs 面内对称性）；homobilayer 干净极限结论不可外推至 moiré 系统。
 **代表作**：R. Ma, K. Davydov, L. Gu, Interlayer dark excitons in a van der Waals heterostructure, arXiv:2609.38033 (2026)
 *方法卡回补 2026-10-08*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[WSe2 homobilayer]]
+- [[dark exciton]]
+- [[interlayer exciton]]
+- [[moiré exciton]]
+- [[pump-probe]]
+- [[ultrafast pump-probe]]
+- [[valley polarization]]
+- [[强场超快]]
+- [[能谷电子学]]
+<!-- /linsai-wikilinks -->

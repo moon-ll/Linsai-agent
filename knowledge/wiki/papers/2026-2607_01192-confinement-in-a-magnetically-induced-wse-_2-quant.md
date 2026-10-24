@@ -1,22 +1,16 @@
 ---
-
-
 title: "磁场诱导 WSe₂ 量子点中的限域：论文精读笔记"
 type: "papers"
 created: "2026-08-15T21:13:00Z"
-updated: "2026-08-15T21:13:00Z"
+updated: "2026-10-22T18:56:41Z"
 tags: ["论文精读", "能谷电子学", "WSe2", "TMD", "量子点", "磁限域", "Klein隧穿", "准束缚态"]
-related: ["固态高次谐波", "自旋-能谷耦合", "赝磁场", "超快瞬态吸收谱", "过渡金属硫族化合物", "量子输运"]
+related: ["固态高次谐波", "能谷电子学", "自旋-能谷耦合", "赝磁场", "超快瞬态吸收谱", "过渡金属硫族化合物", "量子输运"]
 source_raw: "2026-2607.01192-confinement-in-a-magnetically-induced-wse-_2-quant.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 磁场诱导 WSe₂ 量子点中的限域（arXiv:2607.01192）
@@ -31,16 +25,6 @@ review_status: "pending"
 
 但必须坦率：我手头的材料只有摘要——TL;DR 截断、无 PDF、DeepXiv 评分仅 0.5、无 AI 评价、
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固态高次谐波]]
-- [[自旋-能谷耦合]]
-- [[赝磁场]]
-- [[超快瞬态吸收谱]]
-- [[过渡金属硫族化合物]]
-- [[量子输运]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -58,3 +42,15 @@ review_status: "pending"
 **适用边界**：页面自注：手头材料仅摘要（TL;DR 截断、无 PDF、DeepXiv 评分 0.5）；纯理论定态量子输运，具体能级/线宽数值未获得。
 **代表作**：R. El Aitouni, M. El Azar, C. Cortes, Confinement in a magnetically induced WSe2 quantum dot, arXiv:2607.01192 (2026)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[固态高次谐波]]
+- [[能谷电子学]]
+- [[自旋-能谷耦合]]
+- [[赝磁场]]
+- [[超快瞬态吸收谱]]
+- [[过渡金属硫族化合物]]
+- [[量子输运]]
+<!-- /linsai-wikilinks -->

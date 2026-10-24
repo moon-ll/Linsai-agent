@@ -2,9 +2,9 @@
 title: "As/SnS2 范德华异质结的对称性工程增强红外 SHG 与位移电流"
 type: "papers"
 created: "2026-09-30T04:53:46Z"
-updated: "2026-09-30T04:58:32Z"
+updated: "2026-10-23T18:57:12Z"
 tags: ["vdW异质结", "二次谐波产生", "位移电流", "对称性工程", "强场超快", "SnS2", "砷烯"]
-related: ["Bulk photovoltaic effect / shift current", "Moiré强场探测", "位移电流", "对称性破缺与非线性光学", "强场超快", "相位匹配", "红外波段非线性", "高次谐波产生"]
+related: ["Bulk photovoltaic effect / shift current", "Moiré强场探测", "二次谐波产生", "位移电流", "对称性破缺与非线性光学", "强场超快", "相位匹配", "红外波段非线性", "高次谐波产生"]
 source_raw: "2026-acs.jpclett.5c03998-enhanced-infrared-second-harmonic-generation-and-shift-curre.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -46,18 +46,6 @@ review_status: "pending"
 - 原始材料：2026-acs.jpclett.5c03998-enhanced-infrared-second-harmonic-generation-and-shift-curre.md
 - 蒸馏时间：2026-09-30T04:53:46Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Bulk photovoltaic effect / shift current]]
-- [[Moiré强场探测]]
-- [[位移电流]]
-- [[对称性破缺与非线性光学]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[红外波段非线性]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +63,17 @@ review_status: "pending"
 **适用边界**：摘要级信息：增强幅度是否分别定量报告、增强归因（对称性破缺/界面态杂化共振/SnS₂ 中红外活性开启）三者相对贡献未解析；强场下单调性/饱和/相位匹配/损伤阈值限制未讨论；无 twist angle 调控（若仅 0° 构型则未触及 moiré 周期势对 χ⁽²⁾ 的调制）；红外 SHG 中心波长/带宽未给出；是否含 Wannier 表示的 shift current 计算与 χ⁽²⁾ 张量分解待核。
 **代表作**：As/SnS₂ 异质结对称性工程（本文，JPCL 2026）；stacking 对齐调控二阶响应的可行性论证案例。
 *方法卡回补 2026-09-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Bulk photovoltaic effect / shift current]]
+- [[Moiré强场探测]]
+- [[二次谐波产生]]
+- [[位移电流]]
+- [[对称性破缺与非线性光学]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[红外波段非线性]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

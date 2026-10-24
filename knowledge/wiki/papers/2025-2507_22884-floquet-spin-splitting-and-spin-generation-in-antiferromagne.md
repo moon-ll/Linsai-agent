@@ -2,9 +2,9 @@
 title: "2025-2507_22884-floquet-spin-splitting-and-spin-generation-in-antiferromagne"
 type: "papers"
 created: "2026-09-26T21:49:51Z"
-updated: "2026-10-03T10:55:33Z"
+updated: "2026-10-23T18:56:23Z"
 tags: []
-related: ["2507.22884", "MnPS3", "arpes", "交变磁体", "强场超快"]
+related: ["2507.22884", "MnPS3", "arpes", "交变磁体", "反常霍尔效应", "强场超快"]
 source_raw: "2025-2507.22884-floquet-spin-splitting-and-spin-generation-in-antiferromagne.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,5 +137,6 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[arpes]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

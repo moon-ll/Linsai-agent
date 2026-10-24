@@ -2,9 +2,9 @@
 title: "2024-2407_10584-interplay-of-altermagnetism-and-pressure-in-hexagonal-and-or"
 type: "papers"
 created: "2026-08-29T11:40:55Z"
-updated: "2026-09-28T04:58:25Z"
+updated: "2026-10-23T18:56:04Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
+related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2024-2407.10584-interplay-of-altermagnetism-and-pressure-in-hexagonal-and-or.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -155,6 +155,7 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[高次谐波产生]]

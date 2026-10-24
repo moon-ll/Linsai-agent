@@ -2,9 +2,9 @@
 title: "Classification of mass terms in kagome semimetals"
 type: "papers"
 created: "2026-10-18T12:05:29Z"
-updated: "2026-10-18T12:06:11Z"
+updated: "2026-10-23T18:56:06Z"
 tags: ["kagome-semimetal", "mass-term-classification", "topological-insulator", "Dirac-point", "band-gap", "strong-field", "ultrafast"]
-related: ["Floquet-engineering", "arpes", "collective-instability", "floquet-engineering", "kagome-1/3-filling", "photoinduced-topology", "strong-field-band-control", "强场超快", "拓扑绝缘体"]
+related: ["Floquet-engineering", "arpes", "collective-instability", "floquet-engineering", "kagome-1/3-filling", "photoinduced-topology", "strong-field-band-control", "光致相变", "强场超快", "拓扑绝缘体"]
 source_raw: "2024-2409.12345-classification-of-mass-terms-in-kagome-semimetals.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -45,19 +45,6 @@ review_status: "pending"
 - 原始材料：2024-2409.12345-classification-of-mass-terms-in-kagome-semimetals.md
 - 蒸馏时间：2026-10-18T12:05:29Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet-engineering]]
-- [[arpes]]
-- [[collective-instability]]
-- [[floquet-engineering]]
-- [[kagome-1/3-filling]]
-- [[photoinduced-topology]]
-- [[strong-field-band-control]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +61,18 @@ review_status: "pending"
 **适用边界**：题录级（材料实现清单、两类 Dirac 点区分、k·p 展开阶数依赖未给出）；哪些质量项可被光场直接驱动（动力学可达）vs 仅平衡态稳定未回答——连接分类与超快实验的关键缺口；集体不稳定性的微观机制（嵌套/范霍夫/电声）未定；与 AV3Sb5 系列实验数据的对照待补。
 **代表作**：arXiv:2409.12345
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet-engineering]]
+- [[arpes]]
+- [[collective-instability]]
+- [[floquet-engineering]]
+- [[kagome-1/3-filling]]
+- [[photoinduced-topology]]
+- [[strong-field-band-control]]
+- [[光致相变]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+<!-- /linsai-wikilinks -->

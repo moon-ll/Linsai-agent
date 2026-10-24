@@ -2,9 +2,9 @@
 title: "2024-2412_16745-attosecond-metrology-in-a-continuous-high-harmonic-spectrum"
 type: "papers"
 created: "2026-08-29T02:54:27Z"
-updated: "2026-09-28T04:58:34Z"
+updated: "2026-10-22T18:56:15Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["强场超快", "强场超快光谱", "莫尔超晶格"]
 source_raw: "2024-2412.16745-attosecond-metrology-in-a-continuous-high-harmonic-spectrum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,5 +149,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场超快光谱]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

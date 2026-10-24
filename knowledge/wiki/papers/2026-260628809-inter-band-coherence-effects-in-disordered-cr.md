@@ -2,9 +2,9 @@
 title: "Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation — 论文精读笔记"
 type: "papers"
 created: "2026-09-28T04:51:00Z"
-updated: "2026-09-28T04:59:52Z"
+updated: "2026-10-23T18:56:54Z"
 tags: ["papers", "密度矩阵动理学", "带间相干", "反常霍尔", "非交叉近似", "强场超快", "固体HHG", "能谷电子学"]
-related: ["Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation", "Keldysh形式", "length gauge", "pump-probe", "交叉无序散射", "半导体Bloch方程", "反常霍尔电导", "固体高次谐波", "强场超快", "贝里曲率"]
+related: ["Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation", "Keldysh形式", "length gauge", "pump-probe", "交叉无序散射", "半导体Bloch方程", "反常霍尔效应", "反常霍尔电导", "固体高次谐波", "强场超快", "能谷电子学", "贝里曲率"]
 source_raw: "2026-260628809-inter-band-coherence-effects-in-disordered-cr.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -96,20 +96,6 @@ Culcer 这组人做的事，等于在提醒我：当你把杂质势推到 V⁴ �
 - 蒸馏时间：2026-09-28T04:51:00Z
 - 关联项目：NSFC-强场超快（方向：能谷电子学 / 固体 HHG）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation]]
-- [[Keldysh形式]]
-- [[length gauge]]
-- [[pump-probe]]
-- [[交叉无序散射]]
-- [[半导体Bloch方程]]
-- [[反常霍尔电导]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[贝里曲率]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -128,3 +114,20 @@ Culcer 这组人做的事，等于在提醒我：当你把杂质势推到 V⁴ �
 **适用边界**：直流均匀场稳态问题——HHG 是强场瞬态亚周期问题，形式体系向含时（ac/脉冲）场推广非平凡（Keldysh 参数 γK≈1 隧穿/多光子过渡区 τ⁰ 项结构是否保持未知）；高斯白噪声结论（Ψ 相消/X 有限）强依赖势模型，长程 Coulomb 无序下需重算；解析结论基于 2D massive Dirac，外推到多带强 SOC 体系（Rashba/TMD K-K' 谷）需谨慎；未直接计算 HHG 谱——clean-limit SBE + 唯象退相干 γ 的模拟架构存在概念裂缝（交叉项无法写成单纯弛豫项）。
 **代表作**：Wang, Cullen, Raimondi, Culcer, Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation（arXiv:2606.28809，2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation]]
+- [[Keldysh形式]]
+- [[length gauge]]
+- [[pump-probe]]
+- [[交叉无序散射]]
+- [[半导体Bloch方程]]
+- [[反常霍尔效应]]
+- [[反常霍尔电导]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[贝里曲率]]
+<!-- /linsai-wikilinks -->

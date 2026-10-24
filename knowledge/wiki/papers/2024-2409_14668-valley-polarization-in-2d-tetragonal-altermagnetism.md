@@ -2,9 +2,9 @@
 title: "2024-2409_14668-valley-polarization-in-2d-tetragonal-altermagnetism"
 type: "papers"
 created: "2026-08-29T10:03:19Z"
-updated: "2026-09-28T04:58:28Z"
+updated: "2026-10-23T18:56:07Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格"]
+related: ["交变磁体", "反常霍尔效应", "强场超快", "强场超快光谱", "能谷电子学", "莫尔超晶格"]
 source_raw: "2024-2409.14668-valley-polarization-in-2d-tetragonal-altermagnetism.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,6 +97,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光谱]]
+- [[能谷电子学]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

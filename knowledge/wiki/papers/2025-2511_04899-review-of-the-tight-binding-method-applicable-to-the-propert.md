@@ -2,9 +2,9 @@
 title: "2025-2511_04899-review-of-the-tight-binding-method-applicable-to-the-propert"
 type: "papers"
 created: "2026-08-29T03:30:37Z"
-updated: "2026-09-28T04:59:11Z"
+updated: "2026-10-23T18:56:31Z"
 tags: []
-related: ["2511.04899", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "贝里相位", "量子度规"]
+related: ["2511.04899", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "莫尔超晶格", "贝里相位", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2511.04899-review-of-the-tight-binding-method-applicable-to-the-propert.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -295,16 +295,6 @@ merged_from: ["wiki/papers/2511.04899.md"]
 
 如需进一步细化某一节（例如想看 SK 参数表 Table 1 的精确数值、或 Section 4 中 moiré 势矩阵 $U(\mathbf{r})$ 的逐项推导），告诉我即可。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.04899]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -321,3 +311,16 @@ merged_from: ["wiki/papers/2511.04899.md"]
 **适用边界**：综述性页面（ pz 单粒子截断，多轨道/ SOC 推广见后文）；无统一数值基准。
 **代表作**：本文（arXiv:2511.04899）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.04899]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

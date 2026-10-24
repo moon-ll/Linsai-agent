@@ -2,9 +2,9 @@
 title: "2026-2604_13429-extreme-terahertz-nonlinear-phononics-by-coherence"
 type: "papers"
 created: "2026-08-29T17:19:51Z"
-updated: "2026-09-28T04:59:40Z"
+updated: "2026-10-22T18:56:34Z"
 tags: []
-related: ["Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order", "arpes", "交变磁体", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order", "arpes", "交变磁体", "强场超快", "强场超快光谱", "电荷密度波", "能谷电子学", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2604.13429-extreme-terahertz-nonlinear-phononics-by-coherence.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,18 +108,6 @@ Gap：非线性声子学（nonlinear phononics）在常规晶格中本征非线�
 - [arXiv 2604.13429](https://arxiv.org/abs/2604.13429)
 - 导入自 hermes 深度分析（2026-08-14T11:27:56Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order]]
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -137,3 +125,18 @@ Gap：非线性声子学（nonlinear phononics）在常规晶格中本征非线�
 **适用边界**：页面提取限方法框架（非线性声子学结果在正文）；四阶晶格非简谐展开为近似。
 **代表作**：本文（arXiv:2604.13429）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[电荷密度波]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

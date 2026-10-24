@@ -2,9 +2,9 @@
 title: "2023-2303_03844-nonlinear-dispersion-relation-and-out-of-plane-second-harmon"
 type: "papers"
 created: "2026-08-29T10:53:08Z"
-updated: "2026-09-28T04:58:12Z"
+updated: "2026-10-23T18:55:54Z"
 tags: []
-related: ["2303.03844", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2303.03844", "general-moire-strong-field-probe-20260726", "二次谐波产生", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2023-2303.03844-nonlinear-dispersion-relation-and-out-of-plane-second-harmon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -155,6 +155,7 @@ Janus TMD单层是近年来新兴的二维材料家族，其晶体结构中上�
 
 - [[2303.03844]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[二次谐波产生]]
 - [[强场超快]]
 - [[相位匹配]]
 - [[莫尔超晶格]]

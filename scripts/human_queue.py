@@ -250,6 +250,59 @@ def _pending_cluster_reviews(now: datetime) -> List[Dict[str, Any]]:
 _STRATEGY_CACHE = MEMORY_DIR / ".cache" / "human-queue-strategy-cache.json"
 _STRATEGY_CACHE_TTL_S = 3600
 
+_STRATEGY_DISPOSITIONS_PATH = MEMORY_DIR / "config" / "strategy-dispositions.json"
+"""策略建议裁决账本（v7.2.43）。
+
+背景：`run_human_queue()` 每次聚合重建 items 并整文件覆盖
+memory/human-queue.json——人工/自动写在快照里的裁决字段
+（status/resolution/resolved_at）在下一次聚合时丢失，critic_timeout/
+writer_timeout 两条过期建议因此 3 次复活（10-19 auto_resolved → 10-19
+复活 → 10-24 再复活）。账本以策略 key 为维度持久化裁决，聚合时跳过
+已裁决项；**suggested 值与裁决时不同则重新入队**（防陈旧裁决永久压制
+新建议）。
+"""
+
+
+def record_strategy_disposition(key: str, status: str, resolution: str = "",
+                                suggested: Any = None) -> bool:
+    """记录一条策略建议的裁决（供设置中心/控制台/守卫调用）。
+
+    Args:
+        key: 策略键（如 critic_timeout）
+        status: 裁决状态（auto_resolved / applied / rejected）
+        resolution: 裁决理由
+        suggested: 裁决针对的建议值快照（值再变时条目重新入队）
+    """
+    from common import file_lock
+    try:
+        with file_lock("strategy-dispositions"):
+            data = load_json(_STRATEGY_DISPOSITIONS_PATH, default={})
+            if not isinstance(data, dict):
+                data = {}
+            data[key] = {
+                "status": status,
+                "resolution": resolution,
+                "suggested": suggested,
+                "at": now_utc(),
+            }
+            save_json(_STRATEGY_DISPOSITIONS_PATH, data)
+        # 裁决变更后立即失效聚合缓存（1h TTL 内缓存会掩盖新裁决）
+        try:
+            if _STRATEGY_CACHE.exists():
+                _STRATEGY_CACHE.unlink()
+        except OSError:
+            pass
+        return True
+    except Exception as exc:  # noqa: BLE001
+        if _log:
+            _log.warning(f"策略裁决账本写入失败: {exc}")
+        return False
+
+
+def _load_strategy_dispositions() -> Dict[str, Any]:
+    data = load_json(_STRATEGY_DISPOSITIONS_PATH, default={})
+    return data if isinstance(data, dict) else {}
+
 
 def _pending_strategy_suggestions(now: datetime) -> List[Dict[str, Any]]:
     """聚合待人工确认的策略建议（1h 文件缓存，防 monitor/刷页重复计算）。"""
@@ -263,6 +316,8 @@ def _pending_strategy_suggestions(now: datetime) -> List[Dict[str, Any]]:
         except ValueError:
             pass
     items: List[Dict[str, Any]] = []
+    # v7.2.43：裁决账本——已裁决 key 且 suggested 值未变 → 跳过（防复活）
+    dispositions = _load_strategy_dispositions()
     try:
         from strategy_optimizer import AUTO_APPLY_KEYS, suggest_strategies
         result = suggest_strategies()
@@ -270,6 +325,9 @@ def _pending_strategy_suggestions(now: datetime) -> List[Dict[str, Any]]:
         for key, sug in (result.get("suggested") or {}).items():
             if key in AUTO_APPLY_KEYS or current.get(key) == sug:
                 continue  # 白名单项由 auto_apply_low_risk 处理
+            disp = dispositions.get(key)
+            if isinstance(disp, dict) and disp.get("suggested") == sug:
+                continue  # 已裁决且建议值未变——保持裁决，不再入队
             items.append({
                 "type": "strategy",
                 # v7.2.26 修复：补 proposal_id 字段供消费者以 id 维度

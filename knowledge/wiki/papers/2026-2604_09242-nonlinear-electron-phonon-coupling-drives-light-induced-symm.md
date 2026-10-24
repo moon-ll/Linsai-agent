@@ -2,9 +2,9 @@
 title: "2026-2604_09242-nonlinear-electron-phonon-coupling-drives-light-induced-symm"
 type: "papers"
 created: "2026-09-26T13:37:04Z"
-updated: "2026-10-03T18:54:04Z"
+updated: "2026-10-23T18:56:48Z"
 tags: []
-related: ["2604.09242", "强场超快"]
+related: ["2604.09242", "光致相变", "强场超快"]
 source_raw: "2026-2604.09242-nonlinear-electron-phonon-coupling-drives-light-induced-symm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,5 +92,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2604.09242]]
+- [[光致相变]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

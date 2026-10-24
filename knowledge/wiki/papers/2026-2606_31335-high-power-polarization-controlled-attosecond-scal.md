@@ -2,9 +2,9 @@
 title: "2026-2606_31335-high-power-polarization-controlled-attosecond-scal"
 type: "papers"
 created: "2026-08-29T17:52:06Z"
-updated: "2026-09-28T04:59:59Z"
+updated: "2026-10-22T18:56:40Z"
 tags: ["deepxiv-论文库", "深度解析", "XFEL 偏振可控阿秒软 X 射线 / Athos 光束线"]
-related: ["High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses", "pump-probe", "强场超快", "波荡器", "自由电子激光", "莫尔超晶格", "量子度规"]
+related: ["High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses", "pump-probe", "强场超快", "波荡器", "能谷电子学", "自由电子激光", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2606.31335-high-power-polarization-controlled-attosecond-scal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,17 +119,6 @@ Gap: 桌面 HHG 已能在软 X 射线产生线偏振阿秒脉冲, 圆偏振只�
 - [arXiv 2606.31335](https://arxiv.org/abs/2606.31335)
 - 导入自 hermes 深度分析（2026-09-14T15:13:29Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[波荡器]]
-- [[自由电子激光]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -150,3 +139,16 @@ Gap: 桌面 HHG 已能在软 X 射线产生线偏振阿秒脉冲, 圆偏振只�
 **适用边界**：阿秒脉长无直接测量（X 波段 TDS 分辨率 ~2 fs rms + 辐射滑移，依赖时间-带宽关系与模拟推断，需角条纹/自相关交叉验证）；双色与 MSA 能量受基座新鲜电子数与 Athos 仅 32 m 有源波荡器限制；MSA 中超过一定模块数出现 SASE 背景（chicane + off-resonant 组合抑制，复杂度代价）；单尖峰占比 20–35%（模拟），非确定性产额。
 **代表作**：SwissFEL Athos 束线（arXiv 2606.31335，hermes 深度分析导入）。强场接口：圆偏振阿秒软 X + XMCD = 交变磁/拓扑材料超快自旋翻转的直接探针；450–1070 eV 覆盖 Mo M 边/W N 边——能谷电子学阿秒时间分辨圆二色的工具窗口；桌面 HHG 偏振工程的对标基准（gap 陈述可直接引用为动机）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[波荡器]]
+- [[能谷电子学]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "TaIrTe4 中室温本征非线性平面霍尔效应"
 type: "papers"
 created: "2026-10-03T04:52:38Z"
-updated: "2026-10-17T10:53:56Z"
+updated: "2026-10-22T18:56:21Z"
 tags: ["拓扑半金属", "非线性霍尔效应", "Berry联络极化率", "量子几何", "室温量子效应"]
-related: ["Berry联络极化率偶极张量", "TaIrTe4拓扑半金属", "general-quantum-geometry-inversion-20260726", "pump-probe", "强场超快", "强场非线性光学", "本征量子几何", "量子几何反演", "非线性平面霍尔效应"]
+related: ["Berry联络极化率偶极张量", "TaIrTe4拓扑半金属", "general-quantum-geometry-inversion-20260726", "pump-probe", "强场超快", "强场非线性光学", "本征量子几何", "量子几何反演", "非线性平面霍尔效应", "非线性霍尔效应"]
 source_raw: "2025-2506.17730-room-temperature-intrinsic-nonlinear-planar-hall-effect-in-t.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -79,4 +79,5 @@ TaIrTe4 是 Type-II Weyl/拓扑半金属家族里的成员，其低对称点群�
 - [[本征量子几何]]
 - [[量子几何反演]]
 - [[非线性平面霍尔效应]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

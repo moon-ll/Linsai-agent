@@ -2,9 +2,9 @@
 title: "2021-2110_08095-second-harmonic-generation-control-in-twisted-bilayers-of-tr"
 type: "papers"
 created: "2026-09-27T03:36:52Z"
-updated: "2026-10-13T04:54:37Z"
+updated: "2026-10-23T18:55:52Z"
 tags: []
-related: ["2110.08095", "Second harmonic generation control in twisted bilayers of transition metal dichalcogenides", "general-mos2-20260905", "莫尔超晶格"]
+related: ["2110.08095", "Second harmonic generation control in twisted bilayers of transition metal dichalcogenides", "general-mos2-20260905", "二次谐波产生", "莫尔超晶格"]
 source_raw: "2021-2110.08095-second-harmonic-generation-control-in-twisted-bilayers-of-tr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -181,5 +181,6 @@ merged_from: ["wiki/papers/2110.08095.md"]
 - [[2110.08095]]
 - [[Second harmonic generation control in twisted bilayers of transition metal dichalcogenides]]
 - [[general-mos2-20260905]]
+- [[二次谐波产生]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

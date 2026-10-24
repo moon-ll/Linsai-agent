@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2510_14404-electric-field-induced-spin-valley-locking-in-twis"
 type: "papers"
 created: "2026-08-29T16:20:56Z"
-updated: "2026-09-26T04:59:30Z"
+updated: "2026-10-22T18:56:29Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "拓扑绝缘体", "能谷电子学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2510.14404-electric-field-induced-spin-valley-locking-in-twis.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 电场诱导扭曲双层翘曲蜂窝材料中的自旋-能谷锁定
@@ -115,14 +111,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -139,3 +127,13 @@ digest_level: "fulltext"
 **适用边界**：页面提取限模型体系与哈密顿量开头（计算对象与结果在后续）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2510.14404）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[能谷电子学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

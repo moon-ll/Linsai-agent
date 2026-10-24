@@ -2,9 +2,9 @@
 title: "2026-2608_14889-antiferroquadrupolar-order-in-altermagnetic-cof2"
 type: "papers"
 created: "2026-08-29T12:48:00Z"
-updated: "2026-09-28T05:00:14Z"
+updated: "2026-10-23T18:57:08Z"
 tags: []
-related: ["2608.14889", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.14889", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "固体高次谐波", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.14889-antiferroquadrupolar-order-in-altermagnetic-cof2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -148,18 +148,6 @@ merged_from: ["wiki/papers/2608.14889.md"]
 
 **来源**: arXiv:2608.14889, DOI: 10.15151/ESRF-ES-2312868847 (dataset)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.14889]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -178,3 +166,17 @@ merged_from: ["wiki/papers/2608.14889.md"]
 **适用边界**：REXS 在室温（T > T_N）进行、无法探测低温磁有序相的电荷-磁耦合；局域 p 轨道最小模型忽略部分杂化（p_x 残余 ~1% 劈裂）；AFQ 畴壁/孪晶界面对自旋输运的影响未讨论；L⊗Q 分解对 MnF₂/FeF₂ 等 rutile 家族的推广待验；超快动力学（AFQ 序建立/翻转）未测。
 **代表作**：Halliday, Pöysti 等（Durham/UCL，arXiv:2608.14889）。强场接口：AFQ 序决定自旋劈裂的 d 波动量依赖——强场超快激光可瞬时扰动 Co 4p 轨道电荷分布调制 AFQ 序与自旋劈裂；阿秒脉冲序列 + 偏振分辨 HHG 可分辨 L 与 Q 自由度的时间延迟；'光泵 AFQ 调制 → 自旋劈裂变化 → HHG 偏振变化'链条形成静态 REXS 到动态光学的闭环。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.14889]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

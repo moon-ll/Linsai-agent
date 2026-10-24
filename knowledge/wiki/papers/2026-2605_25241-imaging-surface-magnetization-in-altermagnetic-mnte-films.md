@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_25241-imaging-surface-magnetization-in-altermagnetic-mnte-films"
 type: "papers"
 created: "2026-08-29T08:50:13Z"
-updated: "2026-09-26T04:59:58Z"
+updated: "2026-10-23T18:56:53Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快"]
 source_raw: "2026-2605.25241-imaging-surface-magnetization-in-altermagnetic-mnte-films.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Imaging Surface Magnetization in Altermagnetic MnTe Films
@@ -91,13 +87,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -120,3 +109,12 @@ digest_level: "fulltext"
 **适用边界**：NV 测的是沿 NV 轴的杂散场纵向分量（矢量测量需多取向 NV 或更近距）；静态成像，畴壁动力学与超快驱动未触及；M_z 实验值比体相理论估计大一个数量级（指向表面增强但界面化学细节未建模）；理论预言本征 M_z ~10⁻⁵ μ_B/Mn 量级与实验表面值口径不同需区分；盖帽层/表面重构对 M_z 符号强度的调控未系统化。
 **代表作**：本页题录（arXiv 2605.25241，交变磁 MnTe 薄膜表面磁化 NV 成像）；上游理论：M_z 由 SOC+交变磁序诱导、L³M_z 耦合、三重角依赖预言。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

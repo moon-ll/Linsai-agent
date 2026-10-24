@@ -2,9 +2,9 @@
 title: "2026-2601_15917-cvd-grown-bilayer-mos2-based-artificial-optoelectr"
 type: "papers"
 created: "2026-08-29T16:01:32Z"
-updated: "2026-09-28T04:59:29Z"
+updated: "2026-10-22T18:56:30Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["强场超快", "能谷电子学", "莫尔超晶格"]
 source_raw: "2026-2601.15917-cvd-grown-bilayer-mos2-based-artificial-optoelectr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,12 +100,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -123,3 +117,11 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（器件性能在结果）；ANN 模拟为概念验证（非硬件实现）。
 **代表作**：本文（arXiv:2601.15917）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

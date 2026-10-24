@@ -2,9 +2,9 @@
 title: "2026-2603_03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal"
 type: "papers"
 created: "2026-09-27T00:29:23Z"
-updated: "2026-09-28T10:52:52Z"
+updated: "2026-10-23T18:56:43Z"
 tags: []
-related: ["2603.03599", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "贝里联络", "量子度规"]
+related: ["2603.03599", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "贝里联络", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2603.03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,7 +122,9 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[贝里联络]]
 - [[量子度规]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

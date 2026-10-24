@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2407_13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi"
 type: "papers"
 created: "2026-09-26T11:36:43Z"
-updated: "2026-09-27T04:58:07Z"
+updated: "2026-10-23T18:56:04Z"
 tags: []
-related: ["Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb", "arpes", "general-new-idea-20260822", "交变磁体"]
+related: ["Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应"]
 source_raw: "2024-2407.13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1021/acs.nanolett.5c00482"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:45Z"
 merged_from: ["wiki/papers/2407.13497.md"]
-
-
-
 ---
 
 • # CrSb 中交变磁性外尔半金属表面费米弧的观测（全文蒸馏）
@@ -219,4 +213,5 @@ I have all the information needed. Let me now compile the structured research no
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 <!-- /linsai-wikilinks -->

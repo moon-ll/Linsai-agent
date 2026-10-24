@@ -2,9 +2,9 @@
 title: "2024-2401_09187-temperature-dependence-of-relativistic-valence-band-splittin"
 type: "papers"
 created: "2026-08-29T05:06:31Z"
-updated: "2026-09-28T04:58:16Z"
+updated: "2026-10-23T18:55:57Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2401.09187-temperature-dependence-of-relativistic-valence-band-splittin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -107,6 +107,7 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

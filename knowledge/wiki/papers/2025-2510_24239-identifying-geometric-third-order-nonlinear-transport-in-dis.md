@@ -2,9 +2,9 @@
 title: "Identifying geometric third-order nonlinear transport in disordered materials"
 type: "papers"
 created: "2026-10-15T10:51:14Z"
-updated: "2026-10-17T10:53:59Z"
+updated: "2026-10-22T18:56:24Z"
 tags: ["quantum-geometry", "nonlinear-transport", "disordered-systems", "berry-curvature", "quantum-metric", "third-order"]
-related: ["general-quantum-geometry-inversion-20260726", "pump-probe", "quantum-geometry-inversion", "强场超快", "强场超快光学", "贝里曲率偶极矩/四极矩", "量子几何反演", "量子度规", "非平衡输运"]
+related: ["general-quantum-geometry-inversion-20260726", "pump-probe", "quantum-geometry-inversion", "强场超快", "强场超快光学", "贝里曲率偶极矩/四极矩", "量子几何反演", "量子度规", "非平衡输运", "非线性霍尔效应"]
 source_raw: "2025-2510.24239-identifying-geometric-third-order-nonlinear-transport-in-dis.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -75,4 +75,5 @@ review_status: "pending"
 - [[量子几何反演]]
 - [[量子度规]]
 - [[非平衡输运]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

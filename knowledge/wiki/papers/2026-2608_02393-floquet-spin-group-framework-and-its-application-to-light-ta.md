@@ -2,9 +2,9 @@
 title: "2026-2608_02393-floquet-spin-group-framework-and-its-application-to-light-ta"
 type: "papers"
 created: "2026-08-29T05:23:56Z"
-updated: "2026-09-28T05:00:11Z"
+updated: "2026-10-23T18:57:06Z"
 tags: []
-related: ["2607.19303", "2608.02393", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "共线磁体中非相对论奇宇称自旋劈裂的完整分波谱系", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生"]
+related: ["2607.19303", "2608.02393", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "共线磁体中非相对论奇宇称自旋劈裂的完整分波谱系", "反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2608.02393-floquet-spin-group-framework-and-its-application-to-light-ta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -148,21 +148,6 @@ merged_from: ["wiki/papers/2608.02393.md"]
 
 **来源**：[arXiv:2608.02393](https://arxiv.org/abs/2608.02393) | [HTML 全文](https://arxiv.org/html/2608.02393v1) | 本地缓存：/tmp/paper_2608.02393.txt
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.19303]]
-- [[2608.02393]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[共线磁体中非相对论奇宇称自旋劈裂的完整分波谱系]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -184,3 +169,20 @@ merged_from: ["wiki/papers/2608.02393.md"]
 **适用边界**：忽略 SOC 极限（有限 SOC 下自旋非好量子数，分类需推广）；严格周期驱动假设（有限脉冲 dephasing/载流子热化/声子耦合未含）；ℏω=10 eV 高频非共振驱动与实际实验光强/频段匹配及加热效应未讨论；非共线/非共面 spin group 推广未完成；给出对称性选择定则而非定量响应幅度。
 **代表作**：Zhu et al., Floquet spin-group framework and its application to light-tailored spin splitting in collinear magnets（arXiv:2608.02393）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2607.19303]]
+- [[2608.02393]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[共线磁体中非相对论奇宇称自旋劈裂的完整分波谱系]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

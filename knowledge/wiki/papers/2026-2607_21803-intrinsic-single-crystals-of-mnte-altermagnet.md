@@ -2,9 +2,9 @@
 title: "MnTe交变磁体本征单晶：反常霍尔与安德森绝缘态"
 type: "papers"
 created: "2026-10-11T18:52:41Z"
-updated: "2026-10-11T18:53:35Z"
+updated: "2026-10-23T18:57:04Z"
 tags: ["交变磁体", "MnTe", "单晶生长", "反常霍尔效应", "XMCD", "安德森局域化", "强场超快"]
-related: ["交变磁体", "交变磁体spintronics", "光泵-探测磁成像", "强场超快", "强场驱磁化动力学", "时间反演对称破缺"]
+related: ["交变磁体", "交变磁体spintronics", "光泵-探测磁成像", "反常霍尔效应", "强场超快", "强场驱磁化动力学", "时间反演对称破缺"]
 source_raw: "2026-2607.21803-intrinsic-single-crystals-of-mnte-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -49,16 +49,6 @@ TN≈310K这个奈尔温度处于室温附近，意味着我们的强场泵浦�
 - 原始材料：2026-2607.21803-intrinsic-single-crystals-of-mnte-altermagnet.md
 - 蒸馏时间：2026-10-11T18:52:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[交变磁体spintronics]]
-- [[光泵-探测磁成像]]
-- [[强场超快]]
-- [[强场驱磁化动力学]]
-- [[时间反演对称破缺]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +68,15 @@ TN≈310K这个奈尔温度处于室温附近，意味着我们的强场泵浦�
 **适用边界**：摘要级来源，反常霍尔'本征'值的具体数值未给出（影响 spin-splitting 带的理论估算）；自熔剂法抑制 Mn 空位的机制与助熔剂痕量掺杂未讨论；Anderson 局域化源于本征无序还是剩余缺陷未判定；T<150K 区交变自旋劈裂是否存续未知。
 **代表作**：Huynh et al., arXiv:2607.21803 (2026), Intrinsic single crystals of MnTe altermagnet
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[交变磁体spintronics]]
+- [[光泵-探测磁成像]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[强场驱磁化动力学]]
+- [[时间反演对称破缺]]
+<!-- /linsai-wikilinks -->

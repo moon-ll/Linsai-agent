@@ -1,20 +1,16 @@
 ---
-
 title: "室温硅带边光注入载流子的谷极化动力学：THz 偏振测量研究"
 type: "papers"
 created: "2026-09-23T04:53:42Z"
-updated: "2026-09-26T04:58:25Z"
+updated: "2026-10-22T18:56:15Z"
 tags: ["谷电子学", "硅", "THz偏振测量", "泵浦-探测", "谷间散射", "能谷动力学"]
-related: ["室温谷电子学", "强场HHG谷探测", "强场超快", "线性谷响应探针", "谷间声子散射", "非线性谷响应"]
+related: ["室温谷电子学", "强场HHG谷探测", "强场超快", "线性谷响应探针", "能谷电子学", "谷间声子散射", "非线性谷响应"]
 source_raw: "2024-241214564-valley-polarization-dynamics-of-photoinjected.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 室温硅带边光注入载流子的谷极化动力学：THz 偏振测量研究
@@ -52,16 +48,6 @@ review_status: "pending"
 - 原始材料：2024-241214564-valley-polarization-dynamics-of-photoinjected.md
 - 蒸馏时间：2026-09-23T04:53:42Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[室温谷电子学]]
-- [[强场HHG谷探测]]
-- [[强场超快]]
-- [[线性谷响应探针]]
-- [[谷间声子散射]]
-- [[非线性谷响应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +64,15 @@ review_status: "pending"
 **适用边界**：空穴贡献的定量分离拟合模型细节未给（空穴动量不对称弛豫寿命、是否同一 f 过程主导未知）；1.5 ps 谷寿命的光注量条件未明（高密度下 e-e 散射/俄歇是否加速谷弛豫）；仅室温单温度点（低温抑制声子/高温增强声子的完整 f 过程图景缺失）；THz 透射含体贡献——表面敏感强场对照需匹配光学穿透深度与谷极化深度。
 **代表作**：室温硅带边光注入载流子的谷极化动力学：THz 偏振测量研究（arXiv:2412.14564，2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[室温谷电子学]]
+- [[强场HHG谷探测]]
+- [[强场超快]]
+- [[线性谷响应探针]]
+- [[能谷电子学]]
+- [[谷间声子散射]]
+- [[非线性谷响应]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2022-2212_02354-high-harmonic-generation-from-artificially-stacked-2d-crysta"
 type: "papers"
 created: "2026-08-29T08:09:55Z"
-updated: "2026-09-28T04:58:12Z"
+updated: "2026-10-23T18:55:54Z"
 tags: []
-related: ["2212.02354", "Berry曲率", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑边缘态", "相位匹配", "莫尔超晶格"]
+related: ["2212.02354", "Berry曲率", "general-moire-strong-field-probe-20260726", "二次谐波产生", "强场超快", "拓扑边缘态", "相位匹配", "莫尔超晶格"]
 source_raw: "2022-2212.02354-high-harmonic-generation-from-artificially-stacked-2d-crysta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -134,6 +134,7 @@ merged_from: ["wiki/papers/2212.02354.md"]
 - [[2212.02354]]
 - [[Berry曲率]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[二次谐波产生]]
 - [[强场超快]]
 - [[拓扑边缘态]]
 - [[相位匹配]]

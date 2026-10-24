@@ -2,9 +2,9 @@
 title: "2026-2603_12259-emergent-anomalous-hall-effect-from-surface-states-in-the-al"
 type: "papers"
 created: "2026-08-29T11:46:20Z"
-updated: "2026-09-28T04:59:35Z"
+updated: "2026-10-23T18:56:44Z"
 tags: []
-related: ["2603.12259", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2603.12259", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2603.12259-emergent-anomalous-hall-effect-from-surface-states-in-the-al.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,16 +113,6 @@ MnTe 是原型交变磁体，近年多篇薄膜输运工作报道了不一致的
 ### 潜在研究方向（Future Directions）
 不同终止面/覆盖层下表面 AHE 的实验验证、响应的厚度与温度依赖、轨道磁化的直接测量，以及利用界面工程定制霍尔响应均待开展。对读出类课题的启示是：交变磁序参量的霍尔读出强烈依赖界面，任何薄膜超快/静态读出方案都必须把表面通道纳入误差预算。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.12259]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -139,3 +129,15 @@ MnTe 是原型交变磁体，近年多篇薄膜输运工作报道了不一致的
 **适用边界**：页面提取限方法框架（层投影 AHE 结果在后续）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2603.12259）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.12259]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

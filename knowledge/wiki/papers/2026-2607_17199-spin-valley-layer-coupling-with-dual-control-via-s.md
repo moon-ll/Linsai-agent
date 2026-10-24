@@ -2,9 +2,9 @@
 title: "2026-2607_17199-spin-valley-layer-coupling-with-dual-control-via-s"
 type: "papers"
 created: "2026-08-29T14:56:11Z"
-updated: "2026-09-28T05:00:06Z"
+updated: "2026-10-23T18:57:02Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "量子度规"]
+related: ["反常霍尔效应", "强场超快", "能谷电子学", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.17199-spin-valley-layer-coupling-with-dual-control-via-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -56,13 +56,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +76,13 @@ digest_level: "fulltext"
 **适用边界**：纯第一性原理（双层 Janus YIBr 可合成性/热稳定性/层间滑移能垒未验）；零温基态（磁涨落/声子/激子修正未含）；能谷霍尔/层霍尔电导未做独立量子输运量化；强场超快调控为展望；GGA+U 对强关联 Y 3d 描述有限（HSE/GW 可能改带隙与能带序）；衬底屏蔽与栅极几何对有效电场的改变未建模。
 **代表作**：arXiv 2607.17199（双层 Janus YIBr 自旋-能谷-层三自由度）。强场接口：0.02 V/Å 即 80 meV 能谷极化 → 低功耗能谷电子学；少周期强场非平衡翻转自旋/能谷/层布居 + 阿秒分辨 K/K' 与上下层退相干为自然延伸。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Band Geometry Induced Third-Harmonic Generation"
 type: "papers"
 created: "2026-10-15T04:51:20Z"
-updated: "2026-10-15T04:54:06Z"
+updated: "2026-10-22T18:56:21Z"
 tags: ["THG", "band-geometry", "nonlinear-optics", "magnetic-point-groups", "tensor-classification", "NSFC-强场超快"]
-related: ["Berry curvature", "MnPS3", "Rashba", "magnetic symmetry", "pump-probe", "third-order susceptibility", "强场超快"]
+related: ["Berry curvature", "MnPS3", "Rashba", "magnetic symmetry", "pump-probe", "third-order susceptibility", "强场超快", "非线性霍尔效应"]
 source_raw: "2025-2506.27548-band-geometry-induced-third-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -66,17 +66,6 @@ review_status: "pending"
 - arXiv ID：2506.27548
 - 蒸馏时间：2026-10-15T04:51:20Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature]]
-- [[MnPS3]]
-- [[Rashba]]
-- [[magnetic symmetry]]
-- [[pump-probe]]
-- [[third-order susceptibility]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +84,16 @@ review_status: "pending"
 **适用边界**：仅一句话摘要（confidence 0.4），具体物理机制/是否解析表达/材料验证/与 Šmejkal 分类对应关系均未知；χ⁽³⁾ 严格限于弱场微扰区（Keldysh γ~1 时与 non-perturbative 贡献纠缠）；未提及 2D/层状磁点群覆盖；'induced'是否指新几何非线性机制待辨。
 **代表作**：arXiv:2506.27548, Band Geometry Induced Third-Harmonic Generation
 *方法卡回补 2026-10-15*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature]]
+- [[MnPS3]]
+- [[Rashba]]
+- [[magnetic symmetry]]
+- [[pump-probe]]
+- [[third-order susceptibility]]
+- [[强场超快]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

@@ -1,22 +1,16 @@
 ---
-
-
 title: "经典非线性波动力学诱导量子光热化"
 type: "papers"
 created: "2026-08-26T04:50:48Z"
-updated: "2026-09-26T04:59:11Z"
+updated: "2026-10-23T18:56:32Z"
 tags: ["量子光学", "非线性动力学", "热化", "强场物理", "BSV-HHG", "量子光场"]
-related: ["general-bsv-driven-hhg-quantum-20260726", "参量下转换", "强场超快", "玻色-爱因斯坦分布", "相位匹配", "经典-量子对应", "量子光热化", "高次谐波量子光学"]
+related: ["BSV-driven HHG", "general-bsv-driven-hhg-quantum-20260726", "参量下转换", "强场超快", "玻色-爱因斯坦分布", "相位匹配", "经典-量子对应", "量子光热化", "高次谐波量子光学"]
 source_raw: "2025-2511.15100-thermalization-of-quantum-light-induced-by-classical-nonline.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
-has_fulltext: true
 confidence: 0.4
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 经典非线性波动力学诱导量子光热化
@@ -65,18 +59,6 @@ review_status: "pending"
 - 原始材料：2025-2511.15100-thermalization-of-quantum-light-induced-by-classical-nonline.md
 - 蒸馏时间：2026-08-26T04:50:48Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[参量下转换]]
-- [[强场超快]]
-- [[玻色-爱因斯坦分布]]
-- [[相位匹配]]
-- [[经典-量子对应]]
-- [[量子光热化]]
-- [[高次谐波量子光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +75,17 @@ review_status: "pending"
 **适用边界**：页面自注'原始材料只有标题和元数据，没有摘要和正文，理解完全基于标题的合理推测'（confidence 0.4）；'经典非线性波动力学'的定义边界（纯经典场方程 vs 经典-量子混合）未确认；热化判据（光子数分布/g²/完整密度矩阵）未确认——混沌光与热光 g² 都趋于 2，仅看 g² 可能过度解读；与 NLSE 孤子热化已有文献、Keldysh 框架、master equation 方法的区别待查；对 HHG 的适用性（单原子响应 vs 多模耦合、亚 10 fs 脉冲内能否热化）未验证。
 **代表作**：Chahrour 等, 经典非线性波动力学诱导量子光热化（arXiv:2511.15100，2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-driven HHG]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[参量下转换]]
+- [[强场超快]]
+- [[玻色-爱因斯坦分布]]
+- [[相位匹配]]
+- [[经典-量子对应]]
+- [[量子光热化]]
+- [[高次谐波量子光学]]
+<!-- /linsai-wikilinks -->

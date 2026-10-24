@@ -2,9 +2,9 @@
 title: "2026-2603_07490-spin-selective-elliptic-optical-dichroism-and-perfectly-spin"
 type: "papers"
 created: "2026-08-30T08:27:18Z"
-updated: "2026-09-28T04:59:34Z"
+updated: "2026-10-23T18:56:44Z"
 tags: []
-related: ["2603.07490", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "拓扑绝缘体", "量子度规"]
+related: ["2603.07490", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "拓扑绝缘体", "量子度规"]
 source_raw: "2026-2603.07490-spin-selective-elliptic-optical-dichroism-and-perfectly-spin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,16 +124,6 @@ merged_from: ["wiki/papers/2603.07490.md"]
 
 备注：本次通过 arXiv API + arXiv HTML 全文（v2）直接获取并精读了全文正文与全部 58 条参考文献，信息完整性优于摘要级 web_search。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.07490]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[拓扑绝缘体]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -155,3 +145,15 @@ merged_from: ["wiki/papers/2603.07490.md"]
 **适用边界**：理想两带 Dirac 低能理论 + 弛豫时间近似（无序、温度、电子-空穴不对称、带间库仑未含）；'完美'选择性依赖 σ_z 严格守恒（真实材料残余 SOC 的退化未讨论）；三阶响应 ∝E³ 幅度小（静电场+光场下样品稳定性、热载流子本底未评估）；仅连续波单频光场（超快脉冲/强场瞬态完全未触及）；未给出具体候选材料。
 **代表作**：Ezawa, Spin-selective elliptic optical dichroism and perfectly spin-polarized third-order nonlinear photocurrent in altermagnets（arXiv:2603.07490, PRB 114, L111201）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.07490]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[拓扑绝缘体]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_14461-multistate-ferroelectricity-and-switchable-layer-l"
 type: "papers"
 created: "2026-08-29T15:31:50Z"
-updated: "2026-09-26T05:00:16Z"
+updated: "2026-10-22T18:56:44Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "能谷电子学"]
 source_raw: "2026-2607.14461-multistate-ferroelectricity-and-switchable-layer-l.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -61,11 +57,6 @@ digest_level: "abstract"
   - 原始材料：2026-2607.14461-multistate-ferroelectricity-and-switchable-layer-l.md
   - 蒸馏时间：2026-08-29T15:30:55Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +73,10 @@ digest_level: "abstract"
 **适用边界**：摘要级页面且为第一性原理理论预言（deepxiv 0.5、无实验/动力学细节），四种极化态间的切换势垒/动力学速率/外场阈值未给（超快场驱动切换是否现实未知）；各态能隙/载流子类型浓度/稳定性条件未报道；层锁定反常能谷霍尔的实验信号强度/温度依赖/缺陷容忍度未知；材料可合成性/空气稳定性/堆垛质量影响未讨论。
 **代表作**：双层 ReIrGe₂Se₆ 中的多态铁电与可切换层锁定反常能谷霍尔效应（第一性原理，arXiv:2607.14461，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[能谷电子学]]
+<!-- /linsai-wikilinks -->

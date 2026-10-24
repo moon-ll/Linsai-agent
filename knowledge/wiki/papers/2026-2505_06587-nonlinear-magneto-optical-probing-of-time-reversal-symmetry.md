@@ -2,9 +2,9 @@
 title: "Nonlinear Magneto-Optical Probing of Time-Reversal Symmetry Breaking"
 type: "papers"
 created: "2026-10-01T04:53:59Z"
-updated: "2026-10-10T10:54:38Z"
+updated: "2026-10-22T18:56:29Z"
 tags: ["强场超快", "非线性光学", "时间反演对称性", "固体谐波", "磁性二维材料", "自旋轨道耦合"]
-related: ["Cr2Ge2Te6", "general-ssh-weyl-20260920", "亚带隙谐波产生", "几何相", "强场超快", "椭偏二向色性", "电偶极流"]
+related: ["Cr2Ge2Te6", "general-ssh-weyl-20260920", "亚带隙谐波产生", "几何相", "强场超快", "椭偏二向色性", "电偶极流", "非线性霍尔效应"]
 source_raw: "2026-2505.06587-nonlinear-magneto-optical-probing-of-time-reversal-symmetry.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -76,4 +76,5 @@ review_status: "pending"
 - [[强场超快]]
 - [[椭偏二向色性]]
 - [[电偶极流]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

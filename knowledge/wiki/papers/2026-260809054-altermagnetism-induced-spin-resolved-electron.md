@@ -2,9 +2,9 @@
 title: "2026-260809054-altermagnetism-induced-spin-resolved-electron"
 type: "papers"
 created: "2026-08-29T13:13:23Z"
-updated: "2026-09-28T05:00:10Z"
+updated: "2026-10-23T18:57:05Z"
 tags: []
-related: ["交变磁体", "光致反常霍尔效应", "强场超快", "量子度规"]
+related: ["交变磁体", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "量子度规"]
 source_raw: "2026-260809054-altermagnetism-induced-spin-resolved-electron.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,14 +89,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[光致反常霍尔效应]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -116,3 +108,13 @@ digest_level: "fulltext"
 **适用边界**：纯理论预言（可控制备、交变磁序直接表征、与超导转变温度的关联需实验跟进；交变磁序与本征超导配对是否原子层尺度真正共存未确认）；GGA+U（U = 1.0 eV）未涉动态关联（Fe 基超导体的交换参数/T_N/带隙对 U 与泛函敏感）；谷极化反常霍尔电导仅定性（缺掺杂-霍尔电导定量关系与应变-掺杂相图）；强场/超快响应未触及（基态/线性响应 only）；电-声耦合与超导配对对称性因 Janus 工程的改变未计算。
 **代表作**：arXiv:2608.09054（Janus FeX₀.₅Y₀.₅ 交变磁 + 拓扑 + 高 T_N）。强场接口：38–51 meV 拓扑带隙处于中红外-THz 可及范围——强场 HHG 作全光探针读自旋-谷极化/Berry 曲率奇点/拓扑边界态光学指纹；少周期激光在飞秒尺度驱动并读取谷极化动力学。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[光致反常霍尔效应]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2501_12641-giant-third-order-nonlinearity-induced-by-the-quantum-metric"
 type: "papers"
 created: "2026-08-29T04:06:43Z"
-updated: "2026-09-28T04:58:38Z"
+updated: "2026-10-22T18:56:17Z"
 tags: []
-related: ["2501.12641", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2501.12641", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2501.12641-giant-third-order-nonlinearity-induced-by-the-quantum-metric.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -192,4 +192,5 @@ merged_from: ["wiki/papers/2501.12641.md"]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子度规]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

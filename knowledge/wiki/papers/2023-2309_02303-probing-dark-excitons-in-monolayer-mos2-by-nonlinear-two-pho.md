@@ -2,9 +2,9 @@
 title: "2023-2309_02303-probing-dark-excitons-in-monolayer-mos2-by-nonlinear-two-pho"
 type: "papers"
 created: "2026-09-27T02:52:01Z"
-updated: "2026-10-02T18:54:16Z"
+updated: "2026-10-23T18:55:56Z"
 tags: []
-related: ["2309.02303", "Probing Dark Excitons in Monolayer MoS2 by NonLinear Two-Photon Spectroscopy", "general-mos2-20260905", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2309.02303", "Probing Dark Excitons in Monolayer MoS2 by NonLinear Two-Photon Spectroscopy", "general-mos2-20260905", "二次谐波产生", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2023-2309.02303-probing-dark-excitons-in-monolayer-mos2-by-nonlinear-two-pho.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -189,6 +189,7 @@ merged_from: ["wiki/papers/2309.02303.md"]
 - [[2309.02303]]
 - [[Probing Dark Excitons in Monolayer MoS2 by NonLinear Two-Photon Spectroscopy]]
 - [[general-mos2-20260905]]
+- [[二次谐波产生]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[莫尔超晶格]]

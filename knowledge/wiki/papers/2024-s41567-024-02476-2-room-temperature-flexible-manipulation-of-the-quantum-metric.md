@@ -2,9 +2,9 @@
 title: "2024-s41567-024-02476-2-room-temperature-flexible-manipulation-of-the-quantum-metric"
 type: "papers"
 created: "2026-09-25T19:02:00Z"
-updated: "2026-09-28T04:58:35Z"
+updated: "2026-10-23T18:56:11Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "量子度规"]
+related: ["general-quantum-geometry-inversion-20260726", "反常霍尔效应", "固体高次谐波", "强场超快", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-s41567-024-02476-2-room-temperature-flexible-manipulation-of-the-quantum-metric.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,7 +78,9 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[反常霍尔效应]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[量子度规]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

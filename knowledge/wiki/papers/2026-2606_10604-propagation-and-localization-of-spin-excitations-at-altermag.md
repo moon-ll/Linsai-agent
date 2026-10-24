@@ -2,9 +2,9 @@
 title: "2026-2606_10604-propagation-and-localization-of-spin-excitations-at-altermag"
 type: "papers"
 created: "2026-08-29T02:15:43Z"
-updated: "2026-09-28T04:59:54Z"
+updated: "2026-10-23T18:56:56Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.10604-propagation-and-localization-of-spin-excitations-at-altermag.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,12 +106,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -133,3 +127,11 @@ digest_level: "fulltext"
 **适用边界**：磁场下仅 nodal 取向有严格畴壁解（一般 φ₀ 的畴壁形变与 bound states 待研究）；实际材料 ε ≪ 1，n=1 bound 态能量近连续谱边缘（中子/布里渊光散射/THz 泵浦探测分辨难）；静态畴壁上线性激发（自旋波推进与 Walker 极限交叉未做）；连续介质长波近似（大 k 行为仅为数学自洽）；能量依赖势的 Levinson 定理修正待发展；有限尺寸/缺陷/温度阻尼未含。
 **代表作**：交变磁畴壁上自旋激发的传播与局域化：自旋劈裂元激发动力学理论（arXiv:2606.10604）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

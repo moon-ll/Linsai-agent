@@ -1,18 +1,16 @@
 ---
-
 title: "2025-2512_02495-bayesian-physics-informed-neural-networks-for-inverse-proble"
 type: "papers"
 created: "2026-09-18T11:02:30Z"
-updated: "2026-09-26T04:59:14Z"
+updated: "2026-10-22T18:56:25Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "物理信息神经网络（PINN）", "量子几何反演"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光谱", "物理信息神经网络（PINN）", "量子几何反演"]
 source_raw: "2025-2512.02495-bayesian-physics-informed-neural-networks-for-inverse-proble.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -62,14 +60,6 @@ digest_level: "abstract"
   - 原始材料：2025-2512.02495-bayesian-physics-informed-neural-networks-for-inverse-proble.md
   - 蒸馏时间：2026-09-18T11:01:53Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-- [[物理信息神经网络（PINN）]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +76,13 @@ digest_level: "abstract"
 **适用边界**：页面自注'标题级和一句话级元数据，原文摘要为空，笔记为占位性方向标记不作为方法结论依据'（confidence 0.4），后验推断算法（Laplace/变分 vs MCMC/HMC）、基准算例、与已有 PINN 反问题工作的定量对比均未给；PINN 本身训练不稳定（损失权重平衡/谱偏差）在贝叶斯化后是缓解还是放大未知；含时动力学反演（非稳态/椭圆型方程）是否覆盖需确认；高维参数空间（多轨道/含时哈密顿量参数）与训练成本不可评估；与 Yang et al. 2021 BPINN 原始工作及 ensemble/Dropout 方法的差异化未明。
 **代表作**：Bayesian Physics-Informed Neural Networks for Inverse Problems (BPINN-IP)（arXiv:2512.02495，2025，deepxiv 0.65）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[物理信息神经网络（PINN）]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

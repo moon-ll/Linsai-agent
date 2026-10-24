@@ -2,9 +2,9 @@
 title: "2024-s41567-024-02527-8-electronic-transport-goes-quantum-at-room-temperature"
 type: "papers"
 created: "2026-09-26T14:04:21Z"
-updated: "2026-10-17T10:53:51Z"
+updated: "2026-10-22T18:56:16Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演", "量子度规"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-s41567-024-02527-8-electronic-transport-goes-quantum-at-room-temperature.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,4 +82,5 @@ digest_level: "abstract"
 - [[强场超快]]
 - [[量子几何反演]]
 - [[量子度规]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

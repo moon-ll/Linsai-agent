@@ -2,9 +2,9 @@
 title: "自旋群对称性判据与非传统磁性"
 type: "papers"
 created: "2026-10-01T04:56:12Z"
-updated: "2026-10-01T05:01:27Z"
+updated: "2026-10-23T18:56:44Z"
 tags: ["自旋空间群", "非传统磁性", "对称性分类", "OPM", "EPM", "Berry相关候选材料"]
-related: ["Berry曲率", "Berry曲率与反常霍尔效应", "MnPS3", "MnPS3 / 反铁磁Rashba体系", "general-berry-mnps3-rashba-20260816", "偶/奇字称磁性 (even/odd parity magnetism)", "强场超快", "自旋空间群 (spin space group)"]
+related: ["Berry曲率", "Berry曲率与反常霍尔效应", "MnPS3", "MnPS3 / 反铁磁Rashba体系", "general-berry-mnps3-rashba-20260816", "偶/奇字称磁性 (even/odd parity magnetism)", "反常霍尔效应", "强场超快", "自旋空间群 (spin space group)"]
 source_raw: "2026-2603.07643-spin-group-symmetry-criteria-for-unconventional-magnetism.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -60,18 +60,6 @@ review_status: "pending"
 - 作者：Xiaobin Wang, Yi Gao, Xiaoyin Li, Guoqing Liu, Xiaodong Zhou, Zhenyu Wang, Gang Xu (2026)
 - 关联提案：general-berry-mnps3-rashba-20260816
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Berry曲率与反常霍尔效应]]
-- [[MnPS3]]
-- [[MnPS3 / 反铁磁Rashba体系]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[偶/奇字称磁性 (even/odd parity magnetism)]]
-- [[强场超快]]
-- [[自旋空间群 (spin space group)]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +76,17 @@ review_status: "pending"
 **适用边界**：摘要级页面且摘要过于精简（本页自注'强烈不建议未读全文就当清单套用'），'奇/偶字称'在 spin space group 语境下的精确定义（是否 spin-only inversion）待核实；8+7 是穷举还是代表性子集、是否对应磁空间群不可约表示未明；每种机制下允许的非零输运张量分量（电导/磁电/SHG）未给——连接实验最关键的一环缺失；与 Littmann spin group 及 Bradley-Cracknell 分类的兼容性/新增量未评估；动力学对称性（光场破坏对称后的瞬态响应）未讨论；DFT 对照深度未知。
 **代表作**：Xiaobin Wang, Yi Gao, Xiaoyin Li, Guoqing Liu, Xiaodong Zhou, Zhenyu Wang, Gang Xu, 自旋群对称性判据与非传统磁性（arXiv:2603.07643，2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Berry曲率与反常霍尔效应]]
+- [[MnPS3]]
+- [[MnPS3 / 反铁磁Rashba体系]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[偶/奇字称磁性 (even/odd parity magnetism)]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[自旋空间群 (spin space group)]]
+<!-- /linsai-wikilinks -->

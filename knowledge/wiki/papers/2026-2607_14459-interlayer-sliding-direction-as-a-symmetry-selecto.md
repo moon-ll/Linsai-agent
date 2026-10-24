@@ -2,9 +2,9 @@
 title: "2026-2607_14459-interlayer-sliding-direction-as-a-symmetry-selecto"
 type: "papers"
 created: "2026-08-29T17:43:48Z"
-updated: "2026-09-28T05:00:05Z"
+updated: "2026-10-23T18:57:02Z"
 tags: []
-related: ["Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "强场超快", "莫尔超晶格", "量子几何反演", "量子度规"]
+related: ["Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "反常霍尔效应", "强场超快", "能谷电子学", "莫尔超晶格", "量子几何反演", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2607.14459-interlayer-sliding-direction-as-a-symmetry-selecto.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,8 +146,11 @@ digest_level: "fulltext"
 - [[Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[反常霍尔效应]]
 - [[强场超快]]
+- [[能谷电子学]]
 - [[莫尔超晶格]]
 - [[量子几何反演]]
 - [[量子度规]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2605_01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T10:05:01Z"
-updated: "2026-10-03T18:54:04Z"
+updated: "2026-10-22T18:56:35Z"
 tags: []
-related: ["2605.01388", "Corkum", "dmft", "general-bsv-driven-hhg-quantum-20260726", "带内/带间电流分解", "强关联体系", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2605.01388", "Corkum", "dmft", "general-bsv-driven-hhg-quantum-20260726", "固体超快高次谐波光谱学", "带内/带间电流分解", "强关联体系", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2605.01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -190,6 +190,7 @@ DOI：10.48550/arXiv.2605.01388 ; 10.1103/n4gk-jxpc
 - [[Corkum]]
 - [[dmft]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
+- [[固体超快高次谐波光谱学]]
 - [[带内/带间电流分解]]
 - [[强关联体系]]
 - [[强场超快]]

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2410_11033-nonlinear-van-der-waals-metasurfaces-with-resonantly-enhance"
 type: "papers"
 created: "2026-09-27T00:58:08Z"
-updated: "2026-09-27T04:58:09Z"
+updated: "2026-10-23T18:56:08Z"
 tags: []
-related: ["Nonlinear van der Waals metasurfaces with resonantly enhanced light generation", "general-mos2-20260905", "交变磁体", "相位匹配", "高次谐波产生"]
+related: ["Nonlinear van der Waals metasurfaces with resonantly enhanced light generation", "general-mos2-20260905", "二次谐波产生", "交变磁体", "相位匹配", "高次谐波产生"]
 source_raw: "2024-2410.11033-nonlinear-van-der-waals-metasurfaces-with-resonantly-enhance.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:46Z"
 merged_from: ["wiki/papers/2410.11033.md"]
-
-
 ---
 
 • # Nonlinear van der Waals metasurfaces with resonantly enhanced light generation（3R-MoS₂ 亚波长超表面中的共振增强二次谐波产生）
@@ -172,15 +168,6 @@ Now I have sufficient information to produce the structured notes. Let me note: 
 - 强场下的激子存活：在强激光场（TW/cm² 量级）中，激子结合能是否足以维持以支持共振增强的 SHG/HHG，需要 nonequilibrium GW / BSE 类型的计算验证。
 - 与扭转角/堆垛工程的结合：3R 堆垛本质上是固定 stacking，与扭转角自由度结合（twisted homobilayer MoS₂）能否进一步调控 χ⁽²⁾ 与 χ⁽³⁾ 张量并实现 Berry curvature 相关的非线性响应，是衔接课题"扭转 MoS₂ 对称性与 HHG"主线的核心方向。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Nonlinear van der Waals metasurfaces with resonantly enhanced light generation]]
-- [[general-mos2-20260905]]
-- [[交变磁体]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -199,3 +186,14 @@ Now I have sufficient information to produce the structured notes. Let me note: 
 **适用边界**：undepleted pump 近似（强泵浦耗尽效应缺失）；激子共振的介电函数色散取自文献拟合；厚度均匀性限制共振锐度。
 **代表作**：本文（arXiv:2410.11033）；模拟平台：COMSOL
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Nonlinear van der Waals metasurfaces with resonantly enhanced light generation]]
+- [[general-mos2-20260905]]
+- [[二次谐波产生]]
+- [[交变磁体]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

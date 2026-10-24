@@ -2,9 +2,9 @@
 title: "2026-2603_17972-angle-resolved-berry-curvature-via-nonlinear-hall-effect"
 type: "papers"
 created: "2026-09-26T11:52:20Z"
-updated: "2026-09-28T10:52:53Z"
+updated: "2026-10-23T18:56:45Z"
 tags: []
-related: ["2603.17972", "arpes", "交变磁体", "强关联体系", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2603.17972", "arpes", "交变磁体", "反常霍尔效应", "强关联体系", "强场超快", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2603.17972-angle-resolved-berry-curvature-via-nonlinear-hall-effect.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,8 +97,10 @@ digest_level: "fulltext"
 - [[2603.17972]]
 - [[arpes]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强关联体系]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子度规]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

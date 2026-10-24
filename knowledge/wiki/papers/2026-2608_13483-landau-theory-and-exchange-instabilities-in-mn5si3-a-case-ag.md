@@ -2,9 +2,9 @@
 title: "2026-2608_13483-landau-theory-and-exchange-instabilities-in-mn5si3-a-case-ag"
 type: "papers"
 created: "2026-08-29T13:09:26Z"
-updated: "2026-09-28T05:00:14Z"
+updated: "2026-10-23T18:57:07Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快", "莫尔超晶格"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2608.13483-landau-theory-and-exchange-instabilities-in-mn5si3-a-case-ag.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -74,13 +74,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -100,3 +93,12 @@ digest_level: "fulltext"
 **适用边界**：结论针对均匀化学计量中等应变体相薄膜（非化学计量/占位无序/表面重构/界面/2b 间隙掺杂对 AHE/ANE 的贡献未研究）；未直接计算 AHE/ANE（需基于候选磁结构做 Berry 相计算）；MC 仅含交换海森堡项（四阶/六阶磁弹耦合、磁晶各向异性、SOC 未含）；缺直接结构表征（中子/共振 X 射线衍射区分 q=0 与 q=M 是最紧缺判据）。
 **代表作**：arXiv:2608.13483（Mn₅Si₃ 朗道理论 + DLM + MC）。强场接口：交换能量尺度 mRy（~THz）为强场 THz/中红外泵浦-探测、自旋波激发与 HHG 磁序读取提供可及频段——不同 q 模式的非线性磁化动力学可设计区分 M 与 Γ 有序的实验方案；用 HHG 子晶格选择定则'读'Néel 矢量（M 点单臂 vs 3M vs Γ 点 d 波呈不同动量/偏振指纹）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

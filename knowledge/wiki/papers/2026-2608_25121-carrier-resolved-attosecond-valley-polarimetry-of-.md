@@ -2,9 +2,9 @@
 title: "2026-2608_25121-carrier-resolved-attosecond-valley-polarimetry-of-"
 type: "papers"
 created: "2026-08-29T13:05:19Z"
-updated: "2026-09-28T05:00:18Z"
+updated: "2026-10-22T18:56:49Z"
 tags: []
-related: ["2608.25121", "自由电子激光", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2608.25121", "能谷电子学", "自由电子激光", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2608.25121-carrier-resolved-attosecond-valley-polarimetry-of-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -231,15 +231,6 @@ Gap: valleytronics 的写（resonant circular excitation、sub-cycle 场裁剪�
 - [arXiv 2608.25121](https://arxiv.org/abs/2608.25121)
 - 导入自 hermes 深度分析（2026-09-02T15:00:15Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.25121]]
-- [[自由电子激光]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -259,3 +250,14 @@ Gap: valleytronics 的写（resonant circular excitation、sub-cycle 场裁剪�
 **适用边界**：真实样品中 core-hole 吸引将线形 reshape 为 core-exciton 共振（数值校准常数需调整，但选择定则与比例关系建立在对称性和 Pauli 阻塞之上不依赖线形）；载流子散射数十 fs 内重新分布写入布居（本身即首个研究目标）；SOC 将 p 核芯分裂为 p₃/₂/p₁/₂ 二重束（分离 2.46 eV）——电子通道对比度降低但空穴线仍稳健；泵浦感应空穴线幅度 3.6% 静态边缘吸收对应 ΔOD ~ 10⁻⁴（需亚百分级单层吸光度灵敏度）；时间重叠区 Stark 位移非谷选择、在 CD 中相互消除。
 **代表作**：arXiv:2608.25121。核心总结：① 载流子分辨（空穴和电子通过核芯能级跃迁能量区分）；② 背景自由（Pauli 阻塞暗背景中空穴线 on/off 17:1）；③ 定量校准（C = 0.96·VP + κ 固定后跨泵浦条件保持）。强场接口：400 as XUV 探测与 HHG 阿秒脉冲兼容；1.69 eV / 7.2 fs / 100 GW/cm² 强场泵浦涉及载流子动力学；莫尔超晶格中谷极化与量子几何（Berry 曲率/量子度规）耦合时的读出信号为开放问题；与交变磁/强场驱动谷操纵结合的完整写入-读出 cycle 待实现。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.25121]]
+- [[能谷电子学]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

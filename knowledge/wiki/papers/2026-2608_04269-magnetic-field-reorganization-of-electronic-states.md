@@ -2,9 +2,9 @@
 title: "2026-2608_04269-magnetic-field-reorganization-of-electronic-states"
 type: "papers"
 created: "2026-08-29T13:23:05Z"
-updated: "2026-09-28T05:00:12Z"
+updated: "2026-10-22T18:56:47Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["强场超快", "能谷电子学", "莫尔超晶格"]
 source_raw: "2026-2608.04269-magnetic-field-reorganization-of-electronic-states.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,12 +91,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -117,3 +111,11 @@ digest_level: "fulltext"
 **适用边界**：静磁场调控（超快光场诱导的非平衡 Lifshitz 跃迁及动力学路径未做）；MB 结-Berry 曲率热点-谐波偏振/产额的定量关联待实验建立；QPLO/MB/磁 Lifshitz/Hofstadter 机制统一 T-B-ν 相图与解析边界待建；转角石墨烯/菱方石墨烯等更复杂堆叠的机制推广待做。
 **代表作**：Magnetic Field Reorganization of Electronic States in Moiré Bilayer Graphene（arXiv:2608.04269）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2023-2304_00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus"
 type: "papers"
 created: "2026-08-29T09:37:40Z"
-updated: "2026-09-28T04:58:13Z"
+updated: "2026-10-23T18:55:55Z"
 tags: []
-related: ["Berry曲率", "Wannier函数", "光波电子学", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["Berry曲率", "Wannier函数", "二次谐波产生", "光波电子学", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2023-2304.00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,6 +97,7 @@ digest_level: "fulltext"
 
 - [[Berry曲率]]
 - [[Wannier函数]]
+- [[二次谐波产生]]
 - [[光波电子学]]
 - [[强场超快]]
 - [[莫尔超晶格]]

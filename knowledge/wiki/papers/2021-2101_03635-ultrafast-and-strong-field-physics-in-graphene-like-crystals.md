@@ -2,9 +2,9 @@
 title: "2021-2101_03635-ultrafast-and-strong-field-physics-in-graphene-like-crystals"
 type: "papers"
 created: "2026-08-29T07:17:40Z"
-updated: "2026-09-28T04:58:09Z"
+updated: "2026-10-23T18:55:51Z"
 tags: []
-related: ["Berry曲率", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2101.03635-ultrafast-and-strong-field-physics-in-graphene-like-crystals.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,6 +126,7 @@ $$H_0 = \begin{pmatrix} E_B & g(\mathbf{q}) \\ g^*(\mathbf{q}) & E_N \end{pmatri
 ## 关联概念
 
 - [[Berry曲率]]
+- [[反常霍尔效应]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]

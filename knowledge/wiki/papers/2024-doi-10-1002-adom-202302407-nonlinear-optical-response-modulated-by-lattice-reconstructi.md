@@ -2,9 +2,9 @@
 title: "小角扭转双层MoS₂中晶格重建调制非线性光学响应"
 type: "papers"
 created: "2026-10-01T04:59:35Z"
-updated: "2026-10-01T05:01:24Z"
+updated: "2026-10-23T18:56:11Z"
 tags: ["非线性光学", "SHG", "扭转双层", "MoS2", "晶格重建", "带嵌套", "激子"]
-related: ["arpes", "二次谐波产生", "强场超快", "强场超快光学", "范德华异质结", "莫尔超晶格", "高次谐波产生"]
+related: ["arpes", "二次谐波产生", "光致相变", "强场超快", "强场超快光学", "范德华异质结", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2024-doi-10-1002-adom-202302407-nonlinear-optical-response-modulated-by-lattice-reconstructi.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -57,17 +57,6 @@ review_status: "pending"
 - 原始材料：2024-doi-10-1002-adom-202302407-nonlinear-optical-response-modulated-by-lattice-reconstructi.md
 - 蒸馏时间：2026-10-01T04:59:35Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[二次谐波产生]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[范德华异质结]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +74,16 @@ review_status: "pending"
 **适用边界**：准静态角度扫描基线（无飞秒时间分辨信息）；C 激子区对晶格重建敏感的微观起源（是否调制布里渊区嵌套区域）需精细能带计算配合；高阶非线性（THG/HHG）是否同步增强未讨论；温度/应变效应与普适性（其它 TMD/堆垛）均未覆盖；缺微观理论定量模型。
 **代表作**：扭转 MoS₂ 晶格重建 SHG 指纹（本文，Adv. Optical Mater. 2024）；准静态基线可作时间分辨 SHG/tr-ARPES 的对照参考。
 *方法卡回补 2026-10-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[二次谐波产生]]
+- [[光致相变]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[范德华异质结]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

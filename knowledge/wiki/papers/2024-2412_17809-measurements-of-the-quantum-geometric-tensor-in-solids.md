@@ -2,9 +2,9 @@
 title: "2024-2412_17809-measurements-of-the-quantum-geometric-tensor-in-solids"
 type: "papers"
 created: "2026-09-26T12:52:10Z"
-updated: "2026-09-28T04:58:34Z"
+updated: "2026-10-23T18:56:10Z"
 tags: []
-related: ["2412.17809", "arpes", "强场超快", "拓扑绝缘体"]
+related: ["2412.17809", "arpes", "反常霍尔效应", "强场超快", "拓扑绝缘体", "非线性霍尔效应"]
 source_raw: "2024-2412.17809-measurements-of-the-quantum-geometric-tensor-in-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,6 +91,8 @@ digest_level: "fulltext"
 
 - [[2412.17809]]
 - [[arpes]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

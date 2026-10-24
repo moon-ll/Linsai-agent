@@ -2,9 +2,9 @@
 title: "电场可切换层间磁序与反常能谷霍尔效应——Janus VSSe 双层体系（不同界面）"
 type: "papers"
 created: "2026-10-05T04:52:33Z"
-updated: "2026-10-05T04:54:52Z"
+updated: "2026-10-22T18:56:52Z"
 tags: ["Janus材料", "VSSe", "能谷电子学", "层间磁序", "电控磁", "反常能谷霍尔效应", "第一性原理"]
-related: ["arpes", "vdW磁体", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场超快磁光调控", "超快自旋动力学"]
+related: ["arpes", "vdW磁体", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场超快磁光调控", "能谷电子学", "超快自旋动力学"]
 source_raw: "2026-2609.27212-electric-field-switchable-interlayer-magnetic-orde.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -52,17 +52,6 @@ review_status: "pending"
 - 原始材料：2026-2609.27212-electric-field-switchable-interlayer-magnetic-orde.md
 - 蒸馏时间：2026-10-05T04:52:33Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[vdW磁体]]
-- [[光致反常霍尔效应]]
-- [[反常霍尔效应]]
-- [[强场超快]]
-- [[强场超快磁光调控]]
-- [[超快自旋动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +70,16 @@ review_status: "pending"
 **适用边界**：纯 DFT 理论预言（页面自警 deepxiv 0.5、unread）：无实验观测；DFT+U 选取、SOC 强度、磁各向异性能、温度效应未提及；电场翻转磁序的时间尺度（ns/ps/fs）DFT 无法回答需非绝热动力学或实验；仅静电门压方案，光场替代未触及；机制对其他 Janus 体系的普适性未系统比较。
 **代表作**：Li, Zhang, Dai, arXiv:2609.27212 (2026)
 *方法卡回补 2026-10-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[vdW磁体]]
+- [[光致反常霍尔效应]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[强场超快磁光调控]]
+- [[能谷电子学]]
+- [[超快自旋动力学]]
+<!-- /linsai-wikilinks -->

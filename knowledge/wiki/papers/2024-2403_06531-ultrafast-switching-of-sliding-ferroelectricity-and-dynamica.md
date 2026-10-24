@@ -2,9 +2,9 @@
 title: "2024-2403_06531-ultrafast-switching-of-sliding-ferroelectricity-and-dynamica"
 type: "papers"
 created: "2026-08-29T04:42:58Z"
-updated: "2026-09-28T04:58:18Z"
+updated: "2026-10-23T18:55:59Z"
 tags: []
-related: ["2403.06531", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "光致反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2403.06531", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2403.06531-ultrafast-switching-of-sliding-ferroelectricity-and-dynamica.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -162,6 +162,7 @@ merged_from: ["wiki/papers/2403.06531.md"]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[光致反常霍尔效应]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子度规]]

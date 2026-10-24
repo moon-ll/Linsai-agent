@@ -2,9 +2,9 @@
 title: "Tuning Charge Order in Mott insulators κ-(BEDT-TTF)2Hg(SCN)2X (X=Br,Cl)"
 type: "papers"
 created: "2026-10-05T10:53:22Z"
-updated: "2026-10-05T18:54:51Z"
+updated: "2026-10-23T18:56:16Z"
 tags: ["papers", "Mott-insulator", "charge-order", "organic-conductor", "IR-spectroscopy", "magnetic-field-tuning", "BEDT-TTF", "strong-field-relevant"]
-related: ["BSV-driven HHG", "Mott 绝缘体相图", "pump-probe", "强场超快", "强场超快光学", "电荷序熔化", "高次谐波产生"]
+related: ["BSV-driven HHG", "Mott 绝缘体相图", "pump-probe", "光致相变", "强场超快", "强场超快光学", "电荷序熔化", "高次谐波产生"]
 source_raw: "2025-2503.11547-tuning-charge-order-in-mott-insulators-κ-bedt-ttf2hgscn2x-xb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,6 +81,7 @@ review_status: "pending"
 - [[BSV-driven HHG]]
 - [[Mott 绝缘体相图]]
 - [[pump-probe]]
+- [[光致相变]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[电荷序熔化]]

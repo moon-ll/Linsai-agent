@@ -2,9 +2,9 @@
 title: "2024-2409_13408-quantum-geometry-in-condensed-matter"
 type: "papers"
 created: "2026-09-26T14:54:53Z"
-updated: "2026-09-28T04:58:28Z"
+updated: "2026-10-23T18:56:06Z"
 tags: []
-related: ["Quantum geometry in condensed matter", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
+related: ["Quantum geometry in condensed matter", "key-transient-quantum-phase-optical-20260726", "交变磁体", "反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-2409.13408-quantum-geometry-in-condensed-matter.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,17 +143,6 @@ merged_from: ["wiki/papers/2409.13408.md"]
 *笔记已保存至：`/Users/ll/.hermes/profiles/researcher/cache/2409.13408_notes.md`*
 *参考来源：arXiv:2409.13408v1；DOI: 10.1093/nsr/nwae334*
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Quantum geometry in condensed matter]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -175,3 +164,17 @@ merged_from: ["wiki/papers/2409.13408.md"]
 **适用边界**：仅处理静态输运与平衡超导（非平衡/含时驱动下的量子几何未覆盖）；非线性纵向输运在微扰论与密度矩阵计算间存在定量分歧（未统一）；τ 标度律分离依赖载流子密度恒定、多带纠缠分解待检验；集中在偶极层面（octupole 与 cubic 非线性霍尔未探索）；未覆盖 HHG 等非线性光学中的量子几何（对强场探测是开放扩展）。
 **代表作**：Liu, Qiang, Lu & Xie, Quantum geometry in condensed matter（arXiv:2409.13408, Natl. Sci. Rev. 10.1093/nsr/nwae334）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Quantum geometry in condensed matter]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

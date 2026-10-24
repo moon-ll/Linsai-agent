@@ -2,9 +2,9 @@
 title: "McFine: Python-based Monte-Carlo 多组分超精细结构拟合"
 type: "papers"
 created: "2026-10-05T18:52:51Z"
-updated: "2026-10-05T18:54:50Z"
+updated: "2026-10-22T18:56:13Z"
 tags: ["光谱拟合", "MCMC", "超精细结构", "多组分", "Python工具", "跨学科方法"]
-related: ["MCMC采样方法", "多组分谱线分解", "强场超快", "贝叶斯光谱反演", "辐射转移模型", "高次谐波产生"]
+related: ["MCMC采样方法", "多组分谱线分解", "强场超快", "强场超快光谱", "贝叶斯光谱反演", "辐射转移模型", "高次谐波产生"]
 source_raw: "2024-2409.03835-mcfine-python-based-monte-carlo-multi-component-hyperfine-st.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -86,16 +86,6 @@ review_status: "pending"
 - arXiv ID：2409.03835
 - 蒸馏时间：2026-10-05T18:52:51Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MCMC采样方法]]
-- [[多组分谱线分解]]
-- [[强场超快]]
-- [[贝叶斯光谱反演]]
-- [[辐射转移模型]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -114,3 +104,15 @@ review_status: "pending"
 **适用边界**：页面自注：原始摘要缺失（confidence 仅 0.3），笔记全部判断建立在标题 + 一行描述之上；MCMC 采样器类型、参数简并处理、不确定性报告方式、与 lmfit/PyMC 等的基准对比均未知，需获取全文后逐一验证；跨学科迁移边界（稳态天体谱 vs 瞬态强场谱）需正视。
 **代表作**：T. G. Williams, E. J. Watkins, McFine: python-based Monte-Carlo multi-component hyperfine structure fitting, arXiv:2409.03835 (2024)
 *方法卡回补 2026-10-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MCMC采样方法]]
+- [[多组分谱线分解]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[贝叶斯光谱反演]]
+- [[辐射转移模型]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

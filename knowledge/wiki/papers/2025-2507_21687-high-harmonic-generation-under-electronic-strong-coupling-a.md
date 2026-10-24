@@ -1,24 +1,18 @@
 ---
-
-
 title: "腔内电子强耦合下的高次谐波产生：含时QED/量子化学联合研究"
 type: "papers"
 created: "2026-08-28T11:35:00Z"
-updated: "2026-09-26T04:58:54Z"
+updated: "2026-10-23T18:56:23Z"
 tags: ["papers", "polaritonic-HHG", "QED-chemistry", "Pauli-Fierz", "cavity-QED", "强场超快", "BSV-driven-HHG"]
-related: ["2507.21687", "Corkum", "Pauli-Fierz 哈密顿量", "QED-TD-CI", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空驱动 HHG", "强场 HHG", "强场超快", "腔内极化子化学", "量子几何反演", "高次谐波产生"]
+related: ["2507.21687", "BSV-driven HHG", "Corkum", "Pauli-Fierz 哈密顿量", "QED-TD-CI", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空驱动 HHG", "强场 HHG", "强场超快", "腔内极化子化学", "量子几何反演", "高次谐波产生"]
 source_raw: "2025-2507.21687-high-harmonic-generation-under-electronic-strong-coupling-a.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.75
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:48Z"
 merged_from: ["wiki/papers/2507.21687.md"]
-
-
 ---
 
 # 腔内电子强耦合下的高次谐波产生：含时QED/量子化学联合研究
@@ -136,23 +130,6 @@ HHG 是阿秒科学的核心过程（2023 诺奖背景），其截止满足 Cork
 
 对本课题（quantum-geometry-inversion）的关联提示：这篇属于气相原子/分子 + 腔 QED 方向，与固体量子几何反演不直接重叠，但提供了一个可迁移的机制模板——量子化光场自由度（g_c、ω_c）作为 HHG 正演模型中的额外参数会同时改变截止与选定谐波强度，这对"HHG 反演中参数可辨识性/多解性"的讨论是一个反例来源：腔诱导的截止红移与 DSE 约束效应会与带隙重整化、Berry 曲率等固体参数在谱特征上产生混淆风险。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2507.21687]]
-- [[Corkum]]
-- [[Pauli-Fierz 哈密顿量]]
-- [[QED-TD-CI]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[三步模型]]
-- [[亮压缩真空驱动 HHG]]
-- [[强场 HHG]]
-- [[强场超快]]
-- [[腔内极化子化学]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -171,3 +148,22 @@ HHG 是阿秒科学的核心过程（2023 诺奖背景），其截止满足 Cork
 **适用边界**：单腔模、固定核、偶极长度规范；g_c 为集合有效耦合（不宜直接对照单分子实验）；电离为启发式权重加和（假定腔不改变寿命）；QED-TD-CIS 限单激发+固定 CIS 基；腔无损耗（需开放系统描述贴近真实器件）。
 **代表作**：本文（arXiv:2507.21687）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2507.21687]]
+- [[BSV-driven HHG]]
+- [[Corkum]]
+- [[Pauli-Fierz 哈密顿量]]
+- [[QED-TD-CI]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[三步模型]]
+- [[亮压缩真空驱动 HHG]]
+- [[强场 HHG]]
+- [[强场超快]]
+- [[腔内极化子化学]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

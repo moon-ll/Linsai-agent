@@ -2,9 +2,9 @@
 title: "2025-2503_07951-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear"
 type: "papers"
 created: "2026-09-25T20:10:02Z"
-updated: "2026-09-28T04:58:42Z"
+updated: "2026-10-23T18:56:16Z"
 tags: []
-related: ["2503.07951", "arpes", "general-new-idea-20260822", "强场超快", "量子度规"]
+related: ["2503.07951", "arpes", "general-new-idea-20260822", "反常霍尔效应", "强场超快", "量子度规"]
 source_raw: "2025-2503.07951-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,6 +101,7 @@ digest_level: "fulltext"
 - [[2503.07951]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

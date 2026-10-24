@@ -2,9 +2,9 @@
 title: "2026-2607_11300-twist-tunable-resonances-in-photonic-bilayer-for-second-harm"
 type: "papers"
 created: "2026-08-29T05:42:16Z"
-updated: "2026-09-28T05:00:04Z"
+updated: "2026-10-23T18:57:02Z"
 tags: []
-related: ["Twist tunable resonances in photonic bilayer for second harmonic generation", "强场超快", "相位匹配", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Twist tunable resonances in photonic bilayer for second harmonic generation", "二次谐波产生", "强场超快", "相位匹配", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.11300-twist-tunable-resonances-in-photonic-bilayer-for-second-harm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,16 +85,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Twist tunable resonances in photonic bilayer for second harmonic generation]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +103,15 @@ digest_level: "fulltext"
 **适用边界**：忽略吸收（实际体系吸收/散射/缺陷会降低 Q 与增强倍数）；仅保留 P⁽²⁾ 局域项（非局域场梯度项影响 SH 衍射束未及）；只研究 Ω(|g₁+g₂|) 对称 TE 导模（TM/反对称/多扭转未探）；无限周期假设（有限尺寸边缘效应与远场整形未验）；动态扭转调谐与层间距稳定性的实验实现未及；强飞秒脉冲耦合近场的损伤阈值未评估。
 **代表作**：arXiv 2607.11300（TPB 扭转可调共振 SHG）。强场接口：把'扭转角'当宏观机械旋钮连续调谐近场增强峰至泵浦/谐波波段——HHG/片上阿秒源的可重构场增强腔候选；φ_c 附近数量级跳跃可用于非线性发射方向性反推局域对称性。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Twist tunable resonances in photonic bilayer for second harmonic generation]]
+- [[二次谐波产生]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

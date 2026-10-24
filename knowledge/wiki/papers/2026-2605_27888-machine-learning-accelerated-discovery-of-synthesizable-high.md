@@ -2,9 +2,9 @@
 title: "2026-2605_27888-machine-learning-accelerated-discovery-of-synthesizable-high"
 type: "papers"
 created: "2026-08-29T13:11:21Z"
-updated: "2026-09-28T04:59:50Z"
+updated: "2026-10-23T18:56:54Z"
 tags: []
-related: ["Berry曲率", "arpes", "交变磁体", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规"]
+related: ["Berry曲率", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.27888-machine-learning-accelerated-discovery-of-synthesizable-high.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,17 +98,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -132,3 +121,16 @@ digest_level: "fulltext"
 **适用边界**：ΔEX 定义限于 X 点 E_F±0.6 eV 窗口（未含 Berry 曲率/嵌套描述符）；T_N 为蒙特卡洛估算、相变温度基于谐波近似（未计非谐效应）；全部为计算预测、无实验合成验证；SOC 高阶效应与自旋寿命未系统评估；框架限于四方 AB₂C₂D 家族。
 **代表作**：本页题录（arXiv 2605.27888，ML 加速交变磁体发现）。SHAP 分析：最重要描述符为 B 位周期表行、C/D 位最小相对距离、B 位 Allen 电负性与共价半径。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[arpes]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

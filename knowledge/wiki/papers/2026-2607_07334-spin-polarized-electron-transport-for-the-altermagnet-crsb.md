@@ -2,9 +2,9 @@
 title: "2026-2607_07334-spin-polarized-electron-transport-for-the-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:44:52Z"
-updated: "2026-09-28T05:00:03Z"
+updated: "2026-10-23T18:57:01Z"
 tags: []
-related: ["2606.31573", "2607.07334", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
+related: ["2606.31573", "2607.07334", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规", "非线性霍尔效应", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
 source_raw: "2026-2607.07334-spin-polarized-electron-transport-for-the-altermagnet-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,19 +114,6 @@ merged_from: ["wiki/papers/2607.07334.md"]
 
 **备注**：全文精读自 arXiv HTML 版（LaTeXML 渲染，正文完整、公式正常）；本笔记与课题 general-new-idea-20260822（交变磁体高次谐波/g 波序参量探测构思）直接相关的锚点：CrSb 材料参数（T_N ≈ 705 K、P6₃/mmc、霍尔电阻率 0.5 μΩ·cm 量级）、Weyl 表面态与体相交变劈裂共存证据链、以及 Ref. [45]（Mizuno, arXiv:2606.31573，高次谐波自旋流 signature）——后者是交变磁自旋群对称性与 HHG 的直接交叉文献，建议后续单独立目精读。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.31573]]
-- [[2607.07334]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波自旋流作为交变磁自旋群对称性的动力学探针]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -147,3 +134,19 @@ merged_from: ["wiki/papers/2607.07334.md"]
 **适用边界**：机制区分未完全闭合（'铁磁衬底使 Néel 倾斜'的替代解释仅间接排除——缺距离依赖定量测量）；样品间 V_xy^2ω 数值差异大（归因体自旋劈裂方向依赖但无定量模型）；自旋注入效率/弛豫长度/界面势垒未表征；温度仅 30 mK–1.2 K（室温演化与器件化开放）；纯电学手段无法分辨亚周期动力学。
 **代表作**：Esin, Kazmin, Timonina, Kolesnikov, Deviatov（俄科院固体物理所，arXiv:2607.07334）。强场接口：'连续自旋注入 → 霍尔响应'替换为'超快强场自旋注入'即可提出新实验——CrSb 的 T_N≈705 K 支持室温超快自旋动力学。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.31573]]
+- [[2607.07334]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+- [[高次谐波自旋流作为交变磁自旋群对称性的动力学探针]]
+<!-- /linsai-wikilinks -->

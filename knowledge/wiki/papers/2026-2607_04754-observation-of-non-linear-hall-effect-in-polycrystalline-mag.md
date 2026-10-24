@@ -2,9 +2,9 @@
 title: "2026-2607_04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag"
 type: "papers"
 created: "2026-09-26T23:59:36Z"
-updated: "2026-09-28T05:00:01Z"
+updated: "2026-10-22T18:56:42Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "莫尔超晶格", "量子度规"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2607.04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,14 +95,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -123,3 +115,13 @@ digest_level: "fulltext"
 **适用边界**：择优方向来源未直接成像（单轴生长各向异性为对称性反推 + DFT 印证，缺 EBSD/面内 XRD 微观证据）；χ 随升温近翻倍仅定性归因声子/无序散射调制；频率只到 577.571 Hz（MHz–GHz 与 SOT 耦合未探）；多晶无序对各界面对 BCD 相干叠加的相位影响未建模；量子度规贡献仅以 3ω 近零间接排除热效应、未给独立上限。
 **代表作**：arXiv 2607.04754（多晶 Ir/Fe/Co/Pt 超晶格 NLHE，2 K–室温稳健）。可复用资产：锁相谐波测量方法卡（参考相干/−90° 判据/2ω-3ω 联合 Joule 排除）+ a+bσ+cσ² 机制分离——可写入超快输运与太赫兹发射方案素材。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

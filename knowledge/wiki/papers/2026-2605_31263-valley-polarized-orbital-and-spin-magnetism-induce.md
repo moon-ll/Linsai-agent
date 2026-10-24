@@ -2,9 +2,9 @@
 title: "2026-2605_31263-valley-polarized-orbital-and-spin-magnetism-induce"
 type: "papers"
 created: "2026-08-29T16:09:00Z"
-updated: "2026-09-28T04:59:51Z"
+updated: "2026-10-22T18:56:37Z"
 tags: []
-related: ["Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors", "光波电子学", "莫尔超晶格", "高次谐波产生"]
+related: ["Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors", "光波电子学", "能谷电子学", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2605.31263-valley-polarized-orbital-and-spin-magnetism-induce.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -166,14 +166,6 @@ Gap：此前的逆法拉第效应（IFE）研究主要集中在金属体系，�
 - [arXiv 2605.31263](https://arxiv.org/abs/2605.31263)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors]]
-- [[光波电子学]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -194,3 +186,13 @@ Gap：此前的逆法拉第效应（IFE）研究主要集中在金属体系，�
 **适用边界**：单胞内积分磁矩作磁化对轨道部分欠严格（缺巡游表面贡献）；单粒子模型未含电子-电子关联、声子散射与载流子弛豫（T₂ 为唯象参数）；仅 100 fs / 10¹¹ W/cm² 参数区（少周期/中红外非微扰区未探）；纯理论、未与 TMD 实验（MCD/TRKR）对标；机制区别于传统金属 IFE（本文为和频项含粒子数转移，非差频项）。
 **代表作**：本页题录（arXiv 2605.31263，hermes 深度分析导入）。实验接口：预测的 1.5 eV（轨道双光子）/2 eV（自旋双光子）窗口恰覆盖 Ti:Sa 基频/倍频/OPA 可调区。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors]]
+- [[光波电子学]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

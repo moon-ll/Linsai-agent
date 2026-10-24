@@ -2,9 +2,9 @@
 title: "2024-PhysRevLett_133_206401-large-band-splitting-in-g-wave-altermagnet-crsb"
 type: "papers"
 created: "2026-09-26T12:58:10Z"
-updated: "2026-10-10T10:54:27Z"
+updated: "2026-10-23T18:56:11Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "光致相变", "强场超快"]
 source_raw: "2024-PhysRevLett.133.206401-large-band-splitting-in-g-wave-altermagnet-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,5 +79,6 @@ digest_level: "abstract"
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[光致相变]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

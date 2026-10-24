@@ -2,9 +2,9 @@
 title: "2024-2408_09741-observation-of-electrical-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T09:09:08Z"
-updated: "2026-09-28T04:58:26Z"
+updated: "2026-10-22T18:56:12Z"
 tags: []
-related: ["光波电子学", "莫尔超晶格", "高次谐波产生"]
+related: ["光波电子学", "莫尔超晶格", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2024-2408.09741-observation-of-electrical-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,13 +109,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）：Zan et al., "Observation of electrical high-harmonic generation", arXiv:2408.09741 (2024)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[光波电子学]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -136,3 +129,12 @@ digest_level: "fulltext"
 **适用边界**：全部测量零磁场（磁场调控为理论预测）；低频驱动 10–200 Hz（超快相干电信号产生为展望）；1.7 K 低温；理论为带边 Berry 曲率奇异分布模型（e-HHG 与量子几何量多极子的完整理论待建）；更高阶（>5000 阶）需磁场/高压/莫尔工程调控非线性极化率。
 **代表作**：Zan et al., Observation of electrical high-harmonic generation（arXiv:2408.09741）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[光波电子学]]
+- [[莫尔超晶格]]
+- [[非线性霍尔效应]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

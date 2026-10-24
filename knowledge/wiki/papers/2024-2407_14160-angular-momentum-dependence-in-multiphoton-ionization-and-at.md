@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2407_14160-angular-momentum-dependence-in-multiphoton-ionization-and-at"
 type: "papers"
 created: "2026-08-29T04:58:40Z"
-updated: "2026-09-26T04:58:15Z"
+updated: "2026-10-22T04:55:39Z"
 tags: []
-related: ["强场超快"]
+related: ["2407.14160", "强场超快"]
 source_raw: "2024-2407.14160-angular-momentum-dependence-in-multiphoton-ionization-and-at.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 角动量依赖的多光子电离理论与RABITT时间延迟
@@ -157,11 +153,6 @@ $$\tau_R \approx \tau_W + \tau_{cc}$$
 
 - 蒸馏自全文（deep-read）：arXiv:2407.14160v2, Benda et al. (2024)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -184,3 +175,10 @@ $$\tau_R \approx \tau_W + \tau_{cc}$$
 **适用边界**：针对弱关联体系（强关联多体效应未含）；更高阶 n>3 与强场极限（≳0.5 TW/cm²）需时域方法或 SFA；shape 共振附近行为（CO₂）细节待研究；极性分子（如 LiH）离子-离子过渡贡献需更完整处理。
 **代表作**：Benda et al., Angular momentum dependence in multiphoton ionization and RABITT time delays（arXiv:2407.14160）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2407.14160]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

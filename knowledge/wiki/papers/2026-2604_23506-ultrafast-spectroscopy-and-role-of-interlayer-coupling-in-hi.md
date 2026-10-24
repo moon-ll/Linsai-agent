@@ -2,9 +2,9 @@
 title: "2026-2604_23506-ultrafast-spectroscopy-and-role-of-interlayer-coupling-in-hi"
 type: "papers"
 created: "2026-08-29T10:23:49Z"
-updated: "2026-09-28T04:59:43Z"
+updated: "2026-10-22T18:56:35Z"
 tags: []
-related: ["2604.23506", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.23506", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光谱", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.23506-ultrafast-spectroscopy-and-role-of-interlayer-coupling-in-hi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -200,17 +200,6 @@ $$I^{(n)} \approx h_0^{(n)} + h_1^{(n)}t_z + h_2^{(n)}t_z^2 + h_3^{(n)}t_z^3 + h
 - [arXiv 2604.23506](https://arxiv.org/abs/2604.23506)
 - 导入自 hermes 深度分析（2026-08-14T11:27:56Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.23506]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -221,3 +210,16 @@ $$I^{(n)} \approx h_0^{(n)} + h_1^{(n)}t_z + h_2^{(n)}t_z^2 + h_3^{(n)}t_z^3 + h
 **适用边界**：页面提取限方法框架开头（HHG 谱与层间耦合效应在后续）。
 **代表作**：本文（arXiv:2604.23506）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.23506]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2310_11489-quantum-geometry-induced-nonlinear-transport-in-altermagnets"
 type: "papers"
 created: "2026-09-26T14:15:59Z"
-updated: "2026-09-27T04:58:02Z"
+updated: "2026-10-23T18:55:57Z"
 tags: []
-related: ["Berry曲率", "MnPS3", "交变磁体", "强场超快"]
+related: ["Berry曲率", "MnPS3", "交变磁体", "反常霍尔效应", "强场超快"]
 source_raw: "2024-2310.11489-quantum-geometry-induced-nonlinear-transport-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 交变磁体中量子几何诱导的非线性输运（Quantum Geometry Induced Nonlinear Transport in Altermagnets）
@@ -85,14 +81,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -112,3 +100,13 @@ digest_level: "fulltext"
 **适用边界**：全部直流 ω→0 极限（强 THz/飞秒场驱动的非微扰动力学、τ 幂次分级到相干超快 regime 的 crossover 完全开放）；有限频率行为与 THG/HHG 中量子几何贡献对应未讨论；Néel 矢量固定静平衡构型（磁子模与三阶输运耦合、自旋泵浦缺失）；仅共线 altermagnetic 相（非共线磁结构/磁畴壁对反交叉峰展宽未讨论）；σ_xxy;x 与 σ_xyy;x 混合分量测量困难（建议 sum-frequency generation，器件设计待做）；3D 体材料厚度-维度 crossover 仅两点示例；RuO₂ 的 altermagnetism 基态本身存争议（若非则迁移 MnF₂/Mn₅Si₃）。
 **代表作**：Quantum Geometry Induced Nonlinear Transport in Altermagnets（arXiv:2310.11489）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

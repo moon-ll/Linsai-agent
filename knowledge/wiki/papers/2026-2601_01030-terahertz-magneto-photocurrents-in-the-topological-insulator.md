@@ -2,9 +2,9 @@
 title: "Terahertz磁光电流探测Bi2Se3拓扑表面态的自旋-电荷转换"
 type: "papers"
 created: "2026-10-13T04:50:06Z"
-updated: "2026-10-13T04:54:42Z"
+updated: "2026-10-23T18:56:39Z"
 tags: ["THz光谱", "拓扑绝缘体", "自旋-电荷转换", "拓扑表面态", "磁光电流", "强场超快"]
-related: ["THz发射光谱学", "arpes", "key-transient-quantum-phase-optical-20260726", "拓扑绝缘体", "拓扑表面态淬灭", "瞬态量子相变光学探测", "自旋霍尔效应"]
+related: ["THz发射光谱学", "arpes", "key-transient-quantum-phase-optical-20260726", "拓扑绝缘体", "拓扑表面态淬灭", "瞬态量子相变", "瞬态量子相变光学探测", "自旋霍尔效应"]
 source_raw: "2026-2601.01030-terahertz-magneto-photocurrents-in-the-topological-insulator.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -68,17 +68,6 @@ review_status: "pending"
 - arXiv ID：2601.01030
 - 作者团队：Chihun In, Genaro Bierhance, Deepti Jain, Tom S. Seifert, Oliver Gueckstock, Roberto Mantovan, Seongshik Oh, Tobias Kampfrath（Kampfrath组是THz自旋电子学领域核心团队，方法学可信度高）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[THz发射光谱学]]
-- [[arpes]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[拓扑绝缘体]]
-- [[拓扑表面态淬灭]]
-- [[瞬态量子相变光学探测]]
-- [[自旋霍尔效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -98,3 +87,16 @@ review_status: "pending"
 **适用边界**：摘要级来源，THz 场强/激发波长/薄膜厚度/温度条件未给出；TSS vs 体态贡献的定量分离依赖光电流方向/极化分析（摘要缺失）；体态载流子自旋霍尔效应的混淆通道未排除；磁光电流的'磁'引入方式（外加磁场 vs 内禀磁性）未明；时间分辨版本（泵浦-探测）未做；单一材料体系普适性未验证。
 **代表作**：In, Bierhance, Jain, Seifert, Gueckstock, Mantovan, Oh & Kampfrath, arXiv:2601.01030 (2026), Terahertz magneto-photocurrents in the topological insulator Bi2Se3 probe its topological surface states
 *方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[THz发射光谱学]]
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[拓扑绝缘体]]
+- [[拓扑表面态淬灭]]
+- [[瞬态量子相变]]
+- [[瞬态量子相变光学探测]]
+- [[自旋霍尔效应]]
+<!-- /linsai-wikilinks -->

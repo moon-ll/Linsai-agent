@@ -2,9 +2,9 @@
 title: "论文精读：Nonlinear Circular Dichroism Reveals the Local Berry Curvature（非线性圆二色揭示局域贝里曲率）"
 type: "papers"
 created: "2026-08-28T05:18:48Z"
-updated: "2026-09-28T04:59:40Z"
+updated: "2026-10-22T18:56:34Z"
 tags: ["高次谐波", "贝里曲率", "非线性圆二色", "固体HHG", "超快光谱", "拓扑物态探针"]
-related: ["2604.13729", "MnPS3", "Rashba自旋轨道耦合", "arpes", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "固体高次谐波", "固体高次谐波谱学", "圆二色性", "贝里曲率", "量子度规"]
+related: ["2604.13729", "MnPS3", "Rashba自旋轨道耦合", "arpes", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "固体高次谐波", "固体高次谐波谱学", "圆二色性", "贝里曲率", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2604.13729-nonlinear-circular-dichroism-reveals-the-local-berry-curvatu.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -85,21 +85,6 @@ merged_from: ["wiki/papers/2604.13729.md"]
 
 **与用户课题的相关性提示**：此文是“贝里曲率 × 高次谐波光谱学 × 超快全光读出”三条线的交汇点，与 memory 中 general-berry-mnps3-rashba 课题（Berry 曲率 HHG 读出）和 key-transient-quantum-phase-optical 课题（瞬态量子相全光读出）直接相关——式 (1) 的 mH-CD = Ω/‖d‖² 给出了把 HHG 圆二色性作为局域量子几何探针的普适框架，可推广到 m > 2 的固体 HHG 平台。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.13729]]
-- [[MnPS3]]
-- [[Rashba自旋轨道耦合]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[反常霍尔效应]]
-- [[固体高次谐波]]
-- [[固体高次谐波谱学]]
-- [[圆二色性]]
-- [[贝里曲率]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -116,3 +101,20 @@ merged_from: ["wiki/papers/2604.13729.md"]
 **适用边界**：页面提取限理论框架与实验方案（SH-CD 数值在结果）；两带近似限 TMD 谷激子局域情形。
 **代表作**：本文（arXiv:2604.13729）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.13729]]
+- [[MnPS3]]
+- [[Rashba自旋轨道耦合]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[反常霍尔效应]]
+- [[固体高次谐波]]
+- [[固体高次谐波谱学]]
+- [[圆二色性]]
+- [[贝里曲率]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

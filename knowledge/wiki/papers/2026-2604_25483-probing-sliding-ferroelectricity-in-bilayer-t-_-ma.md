@@ -2,9 +2,9 @@
 title: "2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma"
 type: "papers"
 created: "2026-08-29T14:43:09Z"
-updated: "2026-09-28T04:59:43Z"
+updated: "2026-10-23T18:56:50Z"
 tags: []
-related: ["2604.25483", "Probing sliding ferroelectricity in bilayer T$_\mathrm{d}$-WTe$_2$ with high-harmonic generation", "密度泛函微扰理论", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生"]
+related: ["2604.25483", "Probing sliding ferroelectricity in bilayer T$_\mathrm{d}$-WTe$_2$ with high-harmonic generation", "二次谐波产生", "密度泛函微扰理论", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2604.25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -157,6 +157,7 @@ merged_from: ["wiki/papers/2604.25483.md"]
 
 - [[2604.25483]]
 - [[Probing sliding ferroelectricity in bilayer T$_\mathrm{d}$-WTe$_2$ with high-harmonic generation]]
+- [[二次谐波产生]]
 - [[密度泛函微扰理论]]
 - [[强场超快]]
 - [[相位匹配]]

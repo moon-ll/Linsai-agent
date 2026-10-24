@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2609_08104-tunable-topological-narrow-bands-in-twisted-bilayer-trilayer"
 type: "papers"
 created: "2026-09-26T15:04:45Z"
-updated: "2026-09-27T04:58:51Z"
+updated: "2026-10-23T18:57:10Z"
 tags: []
-related: ["强场超快"]
+related: ["反常霍尔效应", "强场超快"]
 source_raw: "2026-2609.08104-tunable-topological-narrow-bands-in-twisted-bilayer-trilayer.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Tunable topological narrow bands in twisted bilayer-trilayer graphene（扭曲双层-三层石墨烯中可调谐的拓扑窄带）
@@ -77,11 +73,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -101,3 +92,10 @@ digest_level: "fulltext"
 **适用边界**：TB 未显式处理晶格弛豫（唯象 γ_AA<γ_AB），小角度 ≲0.9° 区分辨率受限（100×100 网格难分物理能隙与数值假象）；仅第一谐波 Hartree + 金属栅屏蔽、未计层依赖库仑势；带结构对 CM 参数高度敏感（与 Ref.[26] 存在 ν=0 绝缘态归因的定性分歧）；所提供全文在 Sec. III D 后截断（填充-电场联合相图 Fig.7 与总结未核读）。
 **代表作**：扭曲双层-三层石墨烯四构型（AB/BA–ABC/ABA，本文）；上游手性极限 Chern 求和规则。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

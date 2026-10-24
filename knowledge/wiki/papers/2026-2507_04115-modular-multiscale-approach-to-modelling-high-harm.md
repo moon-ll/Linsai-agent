@@ -2,9 +2,9 @@
 title: "2026-2507_04115-modular-multiscale-approach-to-modelling-high-harm"
 type: "papers"
 created: "2026-08-29T17:16:14Z"
-updated: "2026-09-28T04:59:24Z"
+updated: "2026-10-23T18:56:37Z"
 tags: []
-related: ["FROG", "三步模型", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["BSV-driven HHG", "FROG", "三步模型", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2026-2507.04115-modular-multiscale-approach-to-modelling-high-harm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,16 +94,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[三步模型]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -114,3 +104,15 @@ digest_level: "fulltext"
 **适用边界**：当前版本限于线偏振+柱对称（未来加 UPPE+矢量场）；模块间 HDF5 交换无损但计算效率低于全耦合；页面提取限方法框架（结果在正文）。
 **代表作**：本文（arXiv:2507.04115）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-driven HHG]]
+- [[FROG]]
+- [[三步模型]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

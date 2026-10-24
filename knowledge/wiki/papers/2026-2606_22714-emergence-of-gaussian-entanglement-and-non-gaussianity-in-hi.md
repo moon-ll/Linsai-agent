@@ -1,24 +1,18 @@
 ---
-
-
 title: "Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式"
 type: "papers"
 created: "2026-08-17T09:54:22Z"
-updated: "2026-09-26T05:00:07Z"
+updated: "2026-10-23T18:56:58Z"
 tags: ["BSV", "高次谐波", "高斯纠缠", "非高斯性", "XUV量子光源", "量子隐形传态", "强场超快", "量子光学", "亮压缩真空", "非经典光", "XUV光源", "双色场驱动"]
-related: ["2606.22714", "Emergence of Gaussian entanglement and non-Gaussianity in high-harmonic generation driven by bright squeezed light", "FROG", "XUV相干性", "三步模型", "亮压缩真空", "光场量子态工程", "光波电子学", "协方差矩阵", "压缩态工程", "多模纠缠", "相位匹配", "论文精读：亮压缩真空驱动高次谐波中的高斯纠缠与非高斯性涌现", "量子强场物理", "量子纠缠", "非高斯态", "高斯态", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2606.22714", "BSV-driven HHG", "Emergence of Gaussian entanglement and non-Gaussianity in high-harmonic generation driven by bright squeezed light", "FROG", "XUV相干性", "三步模型", "亮压缩真空", "光场量子态工程", "光波电子学", "协方差矩阵", "压缩态工程", "多模纠缠", "相位匹配", "论文精读：亮压缩真空驱动高次谐波中的高斯纠缠与非高斯性涌现", "量子强场物理", "量子纠缠", "非高斯态", "高斯态", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.22714-emergence-of-gaussian-entanglement-and-non-gaussianity-in-hi.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.75
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:48Z"
 merged_from: ["wiki/papers/2026-2606_22714-emergence-of-gaussian-entanglement-and-non-gaussia.md", "wiki/papers/2606.22714.md"]
-
-
 ---
 
 # Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现
@@ -173,29 +167,6 @@ merged_from: ["wiki/papers/2026-2606_22714-emergence-of-gaussian-entanglement-an
 
 论文明确指出，实验验证需要重建完整的协方差矩阵，而环境噪声和实验不完美性可能破坏理论模型中对角化的协方差矩阵结构，使得全矩阵测量成为必要——这提出了简化纠缠验证方法的迫切需求。作者建议利用半定规划（semidefinite programming）等凸优化方法构建可扩展的纠缠目击者（entanglement witnesses）层次，仅依赖部分协方差矩阵元素即可认证纠缠，并可帮助确定何种模分拆（全局、成对还是中间区域）最适合实验实现。对于高压缩强度下产生的非高斯态，其纠缠结构和非经典性质（特别是是否有潜力产生Wigner函数负区域）仍是开放问题。论文将HHG及更广泛的强场物理过程定位为产生极紫外波段多模非高斯纠缠态的潜在平台，但需要进一步研究非高斯态的纠缠是否能为量子计算提供真正的量子优势（当前结果因Hudson定理限制尚不满足）。此外，单正交分量简化模型虽然解析便捷，但在中等压缩参数（r < log(3)/2）区域与精确压缩态存在偏差，该区域的精确描述有待发展。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.22714]]
-- [[Emergence of Gaussian entanglement and non-Gaussianity in high-harmonic generation driven by bright squeezed light]]
-- [[FROG]]
-- [[XUV相干性]]
-- [[三步模型]]
-- [[亮压缩真空]]
-- [[光场量子态工程]]
-- [[光波电子学]]
-- [[协方差矩阵]]
-- [[压缩态工程]]
-- [[多模纠缠]]
-- [[相位匹配]]
-- [[论文精读：亮压缩真空驱动高次谐波中的高斯纠缠与非高斯性涌现]]
-- [[量子强场物理]]
-- [[量子纠缠]]
-- [[非高斯态]]
-- [[高斯态]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -216,3 +187,28 @@ merged_from: ["wiki/papers/2026-2606_22714-emergence-of-gaussian-entanglement-an
 **适用边界**：单原子 SFA 理论（宏观传播/相位匹配/等离子体色散对纠缠结构的保存未验证）；'原子耗竭可忽略'假设与强场隧穿电离存在张力；XUV 波段协方差矩阵测量是实验瓶颈（需均衡零拍或光子数分辨，SNSPD 向 XUV 延伸未解）；非高斯区的具体资源类型（猫态/Fock 叠加）与 Wigner 负性未定量；简化模型在中等压缩区不精确。
 **代表作**：Rivera-Dean, Even-Tzur, Ciappina, Granados, Cohen, Stammer（arXiv:2606.22714，2026）。价值：划定'HHG 作为多模高斯纠缠源'与'非高斯态源'的参数边界——偶次谐波族为分布式集体压缩模（簇态式），CV 隐形传态保真度给出操作性基准。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.22714]]
+- [[BSV-driven HHG]]
+- [[Emergence of Gaussian entanglement and non-Gaussianity in high-harmonic generation driven by bright squeezed light]]
+- [[FROG]]
+- [[XUV相干性]]
+- [[三步模型]]
+- [[亮压缩真空]]
+- [[光场量子态工程]]
+- [[光波电子学]]
+- [[协方差矩阵]]
+- [[压缩态工程]]
+- [[多模纠缠]]
+- [[相位匹配]]
+- [[论文精读：亮压缩真空驱动高次谐波中的高斯纠缠与非高斯性涌现]]
+- [[量子强场物理]]
+- [[量子纠缠]]
+- [[非高斯态]]
+- [[高斯态]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

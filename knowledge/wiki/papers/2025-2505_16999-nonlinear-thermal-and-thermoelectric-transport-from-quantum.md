@@ -2,9 +2,9 @@
 title: "量子几何驱动的非线性热与热电输运"
 type: "papers"
 created: "2026-10-03T10:54:10Z"
-updated: "2026-10-17T10:53:55Z"
+updated: "2026-10-22T18:56:20Z"
 tags: ["量子几何", "非线性输运", "Berry曲率偶极", "量子度量偶极", "热电响应", "过渡金属硫族化合物", "拓扑半金属", "NSFC-强场超快"]
-related: ["2505.16999", "Berry curvature dipole", "TMD", "general-quantum-geometry-inversion-20260726", "nonlinear Hall effect", "nonlinear thermoelectric", "quantum metric dipole", "topological semimetal", "强场超快", "强场驱动", "电荷密度波", "超快光泵浦", "量子几何反演"]
+related: ["2505.16999", "Berry curvature dipole", "TMD", "general-quantum-geometry-inversion-20260726", "nonlinear Hall effect", "nonlinear thermoelectric", "quantum metric dipole", "topological semimetal", "强场超快", "强场驱动", "电荷密度波", "超快光泵浦", "量子几何反演", "非线性霍尔效应"]
 source_raw: "2025-2505.16999-nonlinear-thermal-and-thermoelectric-transport-from-quantum.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -116,4 +116,5 @@ merged_from: ["wiki/papers/2505.16999.md"]
 - [[电荷密度波]]
 - [[超快光泵浦]]
 - [[量子几何反演]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

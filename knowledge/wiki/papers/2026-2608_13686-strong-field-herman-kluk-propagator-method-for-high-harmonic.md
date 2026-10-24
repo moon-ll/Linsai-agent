@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_13686-strong-field-herman-kluk-propagator-method-for-high-harmonic"
 type: "papers"
 created: "2026-08-29T13:14:47Z"
-updated: "2026-09-26T05:00:29Z"
+updated: "2026-10-22T18:56:48Z"
 tags: []
-related: ["2608.13686", "Corkum", "general-new-idea-20260822", "三步模型", "强场超快", "相位匹配"]
+related: ["2608.13686", "Corkum", "general-new-idea-20260822", "三步模型", "强场超快", "强场超快光谱", "相位匹配"]
 source_raw: "2026-2608.13686-strong-field-herman-kluk-propagator-method-for-high-harmonic.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:59Z"
 merged_from: ["wiki/papers/2608.13686.md"]
-
-
 ---
 
 • # Strong-field Herman-Kluk propagator method for high-harmonic generation in molecules
@@ -185,16 +181,6 @@ merged_from: ["wiki/papers/2608.13686.md"]
 ---
 备注：本研究笔记基于 arXiv 摘要页、HTML 全文引言部分、DAMOP 2026 会议摘要（meetings-archive.aps.org）及前作 arXiv:2601.17164 的交叉信息整理；论文正文 9 幅图的逐图定量数据未在检索结果中完整披露，故未逐条罗列。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.13686]]
-- [[Corkum]]
-- [[general-new-idea-20260822]]
-- [[三步模型]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -214,3 +200,15 @@ merged_from: ["wiki/papers/2608.13686.md"]
 **适用边界**：仅 N₂ HOMO 单轨道（HOMO-1 等多轨道贡献未含）；低对称/多原子/手性分子的稳定性未验证；SFHK2 修正 −ηE·r₀ 在 CO/O₂ 异核体系的参数化未系统研究；未接宏观相位匹配（微观偶极矩 → 实验谱需滤波模型）；忽略基态耗尽、Stark 移动、束缚-束缚跃迁（更高强度/长脉冲引入系统误差）；permanent 类计算复杂度限制（SFHK 特性为独立轨迹可并行）。
 **代表作**：Tran, Truong, Goetz, Le（康涅狄格大学，arXiv:2608.13686）。强场接口：轨迹分辨时频图（N₂ 35 eV 长/短轨迹干涉）是强场电子波包阿秒动力学的天然语言；取向平均框架可改编为莫尔/低对称晶体的晶格动量/谷指标平均——量子几何强场光电流的数值基准；SFHK 独立轨迹特性适合构建'材料-取向-谐波'查找表（order-parameter readout 需要）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.13686]]
+- [[Corkum]]
+- [[general-new-idea-20260822]]
+- [[三步模型]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

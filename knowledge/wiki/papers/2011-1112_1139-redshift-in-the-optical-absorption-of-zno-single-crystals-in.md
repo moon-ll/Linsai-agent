@@ -2,9 +2,9 @@
 title: "ZnO 单晶在中红外强场下的带边吸收红移（Ghimire et al., PRL 2011）"
 type: "papers"
 created: "2026-10-02T18:50:08Z"
-updated: "2026-10-02T18:54:15Z"
+updated: "2026-10-23T18:55:48Z"
 tags: ["papers", "强场物理", "固体高次谐波", "中红外驱动", "ZnO", "Wannier-Stark局域化", "奠基工作"]
-related: ["PRL-107-167407", "中红外驱动HHG", "光子辅助隧穿", "带边工程", "强场固体光学", "强场超快", "相位匹配"]
+related: ["PRL-107-167407", "中红外驱动HHG", "光子辅助隧穿", "光致相变", "带边工程", "强场固体光学", "强场超快", "相位匹配"]
 source_raw: "2011-1112.1139-redshift-in-the-optical-absorption-of-zno-single-crystals-in.md"
 growth_stage: "growing"
 confidence: 0.85
@@ -69,17 +69,6 @@ review_status: "pending"
 - 发表：PRL 107, 167407 (2011)
 - 作者：S. Ghimire, A. D. DiChiara, E. Sistrunk, P. Agostini, L. F. DiMauro, D. A. Reis
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[PRL-107-167407]]
-- [[中红外驱动HHG]]
-- [[光子辅助隧穿]]
-- [[带边工程]]
-- [[强场固体光学]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -98,3 +87,16 @@ review_status: "pending"
 **适用边界**：单一材料（仅 ZnO）无法唯一确定机制——I^(1/3) 是充分条件而非唯一机制（场致电离/Frantz-Keldysh 非微扰极限/热效应未排除，后续 GaAs 工作才收紧）；场积分吸收谱（场开启期间准稳态响应）而非亚周期分辨，不能与阿秒瞬态吸收（ATAS）的场关闭后恢复动力学直接定量比较；红移信号与永久损伤的边界需仔细判别（引用 0.35 eV 须确认来自可逆强场效应）；严格 Floquet-Bloch 理论修正项（依赖能带色散/有效质量）原文讨论不充分（后续 Vampa/McDonald 2014-2015 补上）。
 **代表作**：S. Ghimire, A. D. DiChiara, E. Sistrunk, P. Agostini, L. F. DiMauro, D. A. Reis, ZnO 单晶在中红外强场下的带边吸收红移（PRL 107, 167407, 2011；arXiv:1112.1139）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[PRL-107-167407]]
+- [[中红外驱动HHG]]
+- [[光子辅助隧穿]]
+- [[光致相变]]
+- [[带边工程]]
+- [[强场固体光学]]
+- [[强场超快]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

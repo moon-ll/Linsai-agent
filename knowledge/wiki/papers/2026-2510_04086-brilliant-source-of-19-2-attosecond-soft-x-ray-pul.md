@@ -2,9 +2,9 @@
 title: "2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul"
 type: "papers"
 created: "2026-08-29T18:14:52Z"
-updated: "2026-09-28T04:59:26Z"
+updated: "2026-10-23T18:56:38Z"
 tags: []
-related: ["2508.14774", "2510.04086", "Bright 25-attosecond light pulses reach the one atomic unit of time", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "交变磁体", "相位匹配", "量子度规"]
+related: ["2508.14774", "2510.04086", "Bright 25-attosecond light pulses reach the one atomic unit of time", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "交变磁体", "光致相变", "相位匹配", "量子度规"]
 source_raw: "2026-2510.04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,19 +127,6 @@ merged_from: ["wiki/papers/2510.04086.md"]
 
 注：摘要中光子通量上标在 PDF 文本层提取时丢失（显示为 10!\"），已根据正文"4.8 × 10¹⁰ photons/s"和"4.1 × 10⁹ photons/s"交叉核实。全文暂无 HTML 版本，笔记基于 v1 PDF。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2508.14774]]
-- [[2510.04086]]
-- [[Bright 25-attosecond light pulses reach the one atomic unit of time]]
-- [[FROG]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[交变磁体]]
-- [[相位匹配]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -158,3 +145,18 @@ merged_from: ["wiki/papers/2510.04086.md"]
 **适用边界**：VTGPA 检索依赖 CEP 稳定与单轨道假设（Ne 单轨道成立）；CFD 模拟限稳态流场；页面提取限方法节（19.2 as 数值在结果）。
 **代表作**：本文（arXiv:2510.04086）；工具链：TOPAS-HE OPA + HCF + ANSYS Fluent CFD + VTGPA
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2508.14774]]
+- [[2510.04086]]
+- [[Bright 25-attosecond light pulses reach the one atomic unit of time]]
+- [[FROG]]
+- [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[交变磁体]]
+- [[光致相变]]
+- [[相位匹配]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

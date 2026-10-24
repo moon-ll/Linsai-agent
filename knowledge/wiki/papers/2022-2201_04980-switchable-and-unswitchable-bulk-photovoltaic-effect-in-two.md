@@ -2,9 +2,9 @@
 title: "2022-2201_04980-switchable-and-unswitchable-bulk-photovoltaic-effect-in-two"
 type: "papers"
 created: "2026-08-29T12:12:07Z"
-updated: "2026-09-28T04:58:10Z"
+updated: "2026-10-22T18:56:07Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["强场超快", "莫尔超晶格", "非线性霍尔效应"]
 source_raw: "2022-2201.04980-switchable-and-unswitchable-bulk-photovoltaic-effect-in-two.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,4 +131,5 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 - [[莫尔超晶格]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

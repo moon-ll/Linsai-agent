@@ -2,9 +2,9 @@
 title: "2025-2503_12920-chiral-magnon-splitting-in-altermagnetic-crsb"
 type: "papers"
 created: "2026-09-26T12:15:16Z"
-updated: "2026-09-28T04:58:43Z"
+updated: "2026-10-23T18:56:17Z"
 tags: []
-related: ["2503.12920", "arpes", "交变磁体", "强场超快"]
+related: ["2503.12920", "arpes", "交变磁体", "反常霍尔效应", "强场超快"]
 source_raw: "2025-2503.12920-chiral-magnon-splitting-in-altermagnetic-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,5 +98,6 @@ digest_level: "fulltext"
 - [[2503.12920]]
 - [[arpes]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

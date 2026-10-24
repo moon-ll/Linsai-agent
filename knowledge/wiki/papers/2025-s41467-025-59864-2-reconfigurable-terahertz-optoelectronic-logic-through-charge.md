@@ -2,9 +2,9 @@
 title: "2025-s41467-025-59864-2-reconfigurable-terahertz-optoelectronic-logic-through-charge"
 type: "papers"
 created: "2026-09-27T04:55:30Z"
-updated: "2026-09-28T04:59:19Z"
+updated: "2026-10-23T18:56:36Z"
 tags: []
-related: ["强场超快", "电荷密度波"]
+related: ["光致相变", "强场超快", "强场超快光谱", "电荷密度波"]
 source_raw: "2025-s41467-025-59864-2-reconfigurable-terahertz-optoelectronic-logic-through-charge.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -61,12 +61,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41467-025-59864-2-reconfigurable-terahertz-optoelectronic-logic-through-charge.md
   - 蒸馏时间：2026-09-27T04:54:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[电荷密度波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +77,12 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'仅一行中文注记，无 DOI/作者/完整摘要'），'相位工程'具体手段（掺杂/静电栅压/光写入/应变）与逻辑演示规模（单器件门数/级联）未知；5.49 A/W 的偏压/THz 源条件、噪声等效功率 NEP、响应时间未给（速度-灵敏度权衡决定真实竞争力）；光写入的写入寿命与长期稳定性未给（CDW 亚稳性既可重构也易退化）；与硅基高速电子学的竞争接口定位未读。
 **代表作**：Reconfigurable terahertz optoelectronic logic through charge-density-wave phase engineering（1T-TaS₂，Nature Communications, s41467-025-59864-2, 2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[光致相变]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[电荷密度波]]
+<!-- /linsai-wikilinks -->

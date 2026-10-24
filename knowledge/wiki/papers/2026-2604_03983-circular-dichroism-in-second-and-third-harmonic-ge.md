@@ -2,9 +2,9 @@
 title: "2026-2604_03983-circular-dichroism-in-second-and-third-harmonic-ge"
 type: "papers"
 created: "2026-09-28T18:52:00Z"
-updated: "2026-10-04T04:54:22Z"
+updated: "2026-10-22T18:56:33Z"
 tags: []
-related: ["2604.03983", "circular-dichroism", "pump-probe", "固体高次谐波", "强场超快", "莫尔超晶格"]
+related: ["2604.03983", "circular-dichroism", "pump-probe", "固体高次谐波", "强场超快", "能谷电子学", "莫尔超晶格"]
 source_raw: "2026-2604.03983-circular-dichroism-in-second-and-third-harmonic-ge.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -368,5 +368,6 @@ THG 强度约比 SHG **小一个量级**（在当前参数下），但 CD 信号
 - [[pump-probe]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[能谷电子学]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

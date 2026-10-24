@@ -2,9 +2,9 @@
 title: "2025-2503_13140-giant-spin-shift-current-in-two-dimensional-altermagnetic-mu"
 type: "papers"
 created: "2026-08-29T10:54:29Z"
-updated: "2026-10-18T18:53:44Z"
+updated: "2026-10-23T18:56:17Z"
 tags: []
-related: ["2503.13140", "交变磁体", "位移电流", "莫尔超晶格", "贝里相位"]
+related: ["2503.13140", "交变磁体", "位移电流", "反常霍尔效应", "莫尔超晶格", "贝里相位", "非线性霍尔效应"]
 source_raw: "2025-2503.13140-giant-spin-shift-current-in-two-dimensional-altermagnetic-mu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,6 +77,8 @@ digest_level: "fulltext"
 - [[2503.13140]]
 - [[交变磁体]]
 - [[位移电流]]
+- [[反常霍尔效应]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

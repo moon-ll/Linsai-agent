@@ -1,19 +1,15 @@
 ---
-
 title: "双圆双色场驱动的能谷极化：旋转坐标系与强场隧穿视角（论文精读）"
 type: "papers"
 created: "2026-08-16T13:29:06Z"
-updated: "2026-09-26T05:00:21Z"
+updated: "2026-10-22T18:56:46Z"
 tags: ["论文精读", "强场物理", "能谷电子学", "双圆场", "隧穿动力学", "Floquet工程", "亚周期调控"]
-related: ["C3动力学对称性", "Floquet能带工程", "trigonal-warping", "三步模型", "固体高次谐波", "强场超快", "波形整形", "能谷选择定则"]
+related: ["C3动力学对称性", "Floquet能带工程", "trigonal-warping", "三步模型", "固体高次谐波", "强场超快", "波形整形", "能谷电子学", "能谷选择定则"]
 source_raw: "2026-260803242-valley-polarization-driven-by-two-color-circu.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
 ---
 
 # 双圆双色场驱动的能谷极化：旋转坐标系与强场隧穿视角（论文精读）
@@ -55,18 +51,6 @@ Silva、Smirnova、Ivanov、Jiménez-Galán——这几个名字就是我们这�
 - **$\omega+4\omega$ 的实验可行性**：四谐波的信噪比与损伤阈值能否支撑测量？同向旋转配置的极化对比度量级是多少？
 - **亚周期直接观测**：能否用阿秒瞬态吸收或条纹化直接分辨“注入时刻的有效能谷间隔”，而不是只看周期平均后的极化？这是强场图像最独特的实验检验。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[C3动力学对称性]]
-- [[Floquet能带工程]]
-- [[trigonal-warping]]
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[波形整形]]
-- [[能谷选择定则]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +69,17 @@ Silva、Smirnova、Ivanov、Jiménez-Galán——这几个名字就是我们这�
 **适用边界**：隧穿图像继承准静态近似——忽略退相位/散射/库仑耦合（TMD 中激子效应不小，强场隧穿图像在激子主导区间是否失效未验）；强场图像与 Floquet 图像的定量交接区间（中等强度、失谐不大不小）未处理干净；亚周期能谷极化在室温/声子散射时标的存活时长未知；ω+4ω 同向旋转预言的实验可行性（四谐波信噪比/损伤阈值/极化对比度）未评估；亚周期直接观测（阿秒瞬态吸收分辨注入时刻有效能谷间隔）未实现。
 **代表作**：Silva, Smirnova, Ivanov, Jiménez-Galán, 双圆双色场驱动的能谷极化：旋转坐标系与强场隧穿视角（arXiv:2608.03242，2026，deepxiv 0.5）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[C3动力学对称性]]
+- [[Floquet能带工程]]
+- [[trigonal-warping]]
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[波形整形]]
+- [[能谷电子学]]
+- [[能谷选择定则]]
+<!-- /linsai-wikilinks -->

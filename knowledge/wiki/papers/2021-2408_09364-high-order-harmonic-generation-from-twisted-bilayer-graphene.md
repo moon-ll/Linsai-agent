@@ -1,21 +1,17 @@
 ---
-
-
 title: "2021-2408_09364-high-order-harmonic-generation-from-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-27T03:39:13Z"
-updated: "2026-09-27T04:57:59Z"
+updated: "2026-10-20T10:54:52Z"
 tags: []
-related: ["2408.09364", "三步模型"]
+related: ["2408.09364", "High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field", "三步模型"]
 source_raw: "2021-2408.09364-high-order-harmonic-generation-from-twisted-bilayer-graphene.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Birth-Death Processes are Time-Changed Feller's Brownian Motions（李平，2025）
@@ -103,5 +99,30 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2408.09364]]
+- [[High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field]]
 - [[三步模型]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：长度规范半导体布洛赫方程（SBE）
+
+**原理**：该方法在长度规范下建立受中红外激光场驱动的半导体布洛赫动力学：以扭转双层石墨烯的 Bloch 能带为对象，追踪价带、导带布居及带间相干随时间的演化，再将含时极化或等价电流响应进行频谱分析，从而计算高次谐波的产生与相对强度。其核心是在统一含时框架中描述强场诱导的电子跃迁和相干积累，用于揭示 tBLG 特有能带结构对 HHG 频谱的塑造。所给原文截取未列出具体方程、弛豫项、扭转角、激光参数或数值网格，因此这些实现细节不能由现有文本补写。
+
+**林赛理解**：
+
+在 HHG 与磁性课题语境中，这套方法可作为连接原子尺度能带结构与强场光学响应的数值桥梁，用于分析扭转角、能带耦合、驱动光偏振等对谐波阶次、选择定则和谱结构的影响，并与实验频谱进行对照。当前 raw 将该 HHG 条目关联到 arXiv:2408.09364，但论文页已指出编号与实际全文疑似错配；因此本卡仅依据题名、期刊信息和 SBE 方法摘要提炼，定量实现仍需用正确全文复核。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| tBLG 层数 | 2 层 | 本文 |
+| 材料体系数量 | 1 种（扭转双层石墨烯） | 本文 |
+| 含时动力学方程组数量 | 1 组（长度规范半导体布洛赫方程） | 本文 |
+| 驱动激光场数量 | 1 个中红外激光场（具体波长与场强未给出） | 本文 |
+| 目标频谱响应类型 | 1 类（高次谐波频谱，具体谐波阶数未给出） | 本文 |
+
+**适用边界**：适用于在给定 tBLG Bloch 能带与周期激光驱动下计算高次谐波响应，但当前摘要不足以确定弛豫处理、参数化方式及数值离散的有效边界。
+**代表作**：Chen et al., Physical Review A 104, 033113 (2021)；raw 标为 arXiv:2408.09364，但该编号与所附全文存在疑似错配。
+*方法卡回补 2026-10-24*

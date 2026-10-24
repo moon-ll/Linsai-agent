@@ -2,9 +2,9 @@
 title: "2025-2508_11228-light-induced-quantum-anomalous-hall-effect-in-cubic-rashba"
 type: "papers"
 created: "2026-08-29T05:41:05Z"
-updated: "2026-09-28T04:58:59Z"
+updated: "2026-10-23T18:56:25Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "阿秒条纹相机"]
+related: ["交变磁体", "反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "阿秒条纹相机"]
 source_raw: "2025-2508.11228-light-induced-quantum-anomalous-hall-effect-in-cubic-rashba.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,6 +119,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]

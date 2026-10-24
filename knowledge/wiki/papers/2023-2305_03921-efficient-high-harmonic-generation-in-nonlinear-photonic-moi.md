@@ -2,9 +2,9 @@
 title: "2023-2305_03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi"
 type: "papers"
 created: "2026-08-29T11:51:19Z"
-updated: "2026-09-28T04:58:13Z"
+updated: "2026-10-23T18:55:55Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-moire-strong-field-probe-20260726", "二次谐波产生", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2305.03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,6 +124,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[general-moire-strong-field-probe-20260726]]
+- [[二次谐波产生]]
 - [[强场超快]]
 - [[相位匹配]]
 - [[莫尔超晶格]]

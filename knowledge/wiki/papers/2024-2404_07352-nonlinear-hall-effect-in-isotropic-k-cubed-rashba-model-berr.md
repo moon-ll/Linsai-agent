@@ -2,9 +2,9 @@
 title: "2024-2404_07352-nonlinear-hall-effect-in-isotropic-k-cubed-rashba-model-berr"
 type: "papers"
 created: "2026-09-26T22:51:44Z"
-updated: "2026-09-28T04:58:19Z"
+updated: "2026-10-23T18:56:00Z"
 tags: []
-related: ["2404.07352", "强场超快"]
+related: ["2404.07352", "反常霍尔效应", "强场超快", "非线性霍尔效应"]
 source_raw: "2024-2404.07352-nonlinear-hall-effect-in-isotropic-k-cubed-rashba-model-berr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -120,5 +120,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2404.07352]]
+- [[反常霍尔效应]]
 - [[强场超快]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2502_01463-quantum-geometric-origin-of-strain-induced-ferroelectric-pha"
 type: "papers"
 created: "2026-09-25T17:57:01Z"
-updated: "2026-10-03T10:55:31Z"
+updated: "2026-10-23T18:56:14Z"
 tags: []
-related: ["2502.01463", "key-transient-quantum-phase-optical-20260726", "交变磁体", "密度泛函微扰理论", "强场超快", "拓扑绝缘体", "相位匹配", "莫尔超晶格"]
+related: ["2502.01463", "key-transient-quantum-phase-optical-20260726", "交变磁体", "反常霍尔效应", "密度泛函微扰理论", "强场超快", "拓扑绝缘体", "相位匹配", "瞬态量子相变", "莫尔超晶格"]
 source_raw: "2025-2502.01463-quantum-geometric-origin-of-strain-induced-ferroelectric-pha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,9 +119,11 @@ digest_level: "fulltext"
 - [[2502.01463]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[密度泛函微扰理论]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]
+- [[瞬态量子相变]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

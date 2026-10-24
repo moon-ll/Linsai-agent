@@ -2,9 +2,9 @@
 title: "Magnetically tunable symmetry-enforced nodal lines producing huge anomalous Hall conductivity in altermagnetic α-MnTe"
 type: "papers"
 created: "2026-10-10T04:51:33Z"
-updated: "2026-10-06T04:53:57Z"
+updated: "2026-10-23T18:57:06Z"
 tags: ["altermagnet", "nodal-line-semimetal", "anomalous-Hall", "topology", "α-MnTe", "symmetry-enforced", "spin-tilt-tuning", "ultrafast-magnetism-candidate"]
-related: ["Floquet-topology", "altermagnetism", "anomalous-Hall-conductivity", "light-driven-magnetic-order", "pump-probe", "symmetry-enforced-band-crossings", "强场超快", "高次谐波产生"]
+related: ["Floquet-topology", "altermagnetism", "anomalous-Hall-conductivity", "light-driven-magnetic-order", "pump-probe", "symmetry-enforced-band-crossings", "二次谐波产生", "强场超快", "高次谐波产生"]
 source_raw: "2026-2608.02416-magnetically-tunable-symmetry-enforced-nodal-lines-producing.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -58,18 +58,6 @@ review_status: "pending"
 - 关联 arXiv ID：2608.02416
 - 关联项目：NSFC-强场超快
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet-topology]]
-- [[altermagnetism]]
-- [[anomalous-Hall-conductivity]]
-- [[light-driven-magnetic-order]]
-- [[pump-probe]]
-- [[symmetry-enforced-band-crossings]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +76,17 @@ review_status: "pending"
 **适用边界**：页面自注：基于标题/占位作者/无摘要正文的解读带有推测成分（confidence 0.55）；'huge' AHC 的量纲与数值、温度/掺杂依赖未给出；spin-tilt 调控机制（外磁场/应变/化学替代）未指明；节点线是否穿费米面（决定 THz 光学响应可见性）与非平衡下对称性保护鲁棒性均开放。
 **代表作**：Magnetically tunable symmetry-enforced nodal lines producing huge anomalous Hall conductivity in altermagnetic α-MnTe, arXiv:2608.02416 (2026)
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet-topology]]
+- [[altermagnetism]]
+- [[anomalous-Hall-conductivity]]
+- [[light-driven-magnetic-order]]
+- [[pump-probe]]
+- [[symmetry-enforced-band-crossings]]
+- [[二次谐波产生]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

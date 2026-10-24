@@ -2,9 +2,9 @@
 title: "2025-2507_18408-altermagnetism-in-quasicrystals"
 type: "papers"
 created: "2026-09-26T21:14:18Z"
-updated: "2026-09-28T04:58:57Z"
+updated: "2026-10-23T18:56:23Z"
 tags: []
-related: ["arpes", "强场超快", "莫尔超晶格"]
+related: ["arpes", "反常霍尔效应", "强场超快", "强场超快光谱", "莫尔超晶格"]
 source_raw: "2025-2507.18408-altermagnetism-in-quasicrystals.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,6 +103,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光谱]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

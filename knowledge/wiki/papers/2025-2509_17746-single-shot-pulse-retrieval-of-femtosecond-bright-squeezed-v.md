@@ -2,9 +2,9 @@
 title: "2025-2509_17746-single-shot-pulse-retrieval-of-femtosecond-bright-squeezed-v"
 type: "papers"
 created: "2026-08-29T04:39:22Z"
-updated: "2026-09-28T04:59:04Z"
+updated: "2026-10-23T18:56:28Z"
 tags: []
-related: ["2025-2503_22464-driving-electrons-at-needle-tips-strongly-with-quantum-light", "2502.09427", "2503.22464", "2509.17746", "FROG", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "强场超快", "相位匹配", "莫尔超晶格", "论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses"]
+related: ["2025-2503_22464-driving-electrons-at-needle-tips-strongly-with-quantum-light", "2502.09427", "2503.22464", "2509.17746", "FROG", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "二次谐波产生", "强场超快", "相位匹配", "莫尔超晶格", "论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses"]
 source_raw: "2025-2509.17746-single-shot-pulse-retrieval-of-femtosecond-bright-squeezed-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -208,6 +208,7 @@ merged_from: ["wiki/papers/2509.17746.md"]
 - [[FROG]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[pump-probe]]
+- [[二次谐波产生]]
 - [[强场超快]]
 - [[相位匹配]]
 - [[莫尔超晶格]]

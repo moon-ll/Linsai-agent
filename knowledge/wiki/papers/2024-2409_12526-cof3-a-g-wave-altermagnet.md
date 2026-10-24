@@ -2,9 +2,9 @@
 title: "2024-2409_12526-cof3-a-g-wave-altermagnet"
 type: "papers"
 created: "2026-09-26T23:35:52Z"
-updated: "2026-09-28T04:58:28Z"
+updated: "2026-10-23T18:56:06Z"
 tags: []
-related: ["交变磁体", "莫尔超晶格"]
+related: ["交变磁体", "反常霍尔效应", "莫尔超晶格"]
 source_raw: "2024-2409.12526-cof3-a-g-wave-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,5 +128,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

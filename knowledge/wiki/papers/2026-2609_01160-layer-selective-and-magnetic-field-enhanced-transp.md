@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2609_01160-layer-selective-and-magnetic-field-enhanced-transp"
 type: "papers"
 created: "2026-09-04T10:54:31Z"
-updated: "2026-09-26T05:00:36Z"
+updated: "2026-10-22T18:56:50Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "能谷电子学"]
 source_raw: "2026-2609.01160-layer-selective-and-magnetic-field-enhanced-transp.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -59,11 +57,6 @@ digest_level: "abstract"
   - 原始材料：2026-2609.01160-layer-selective-and-magnetic-field-enhanced-transp.md
   - 蒸馏时间：2026-09-04T10:53:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +73,10 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（deepxiv 0.5，本页自注'评分偏低了'），磁场强度范围、无序强度参数与透传增强的定量关系未给；层极化定量度量（顶/底权重比、层数依赖）未给；输运增强机制在超快时间尺度下是否成立（瞬态磁场/光致有效磁场能否复现）为摘要无法回答的最关键问题。
 **代表作**：Layer-selective and magnetic-field-enhanced transport of topological kink states in rhombohedral multilayer graphene（量子输运模拟，arXiv:2609.01160，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[能谷电子学]]
+<!-- /linsai-wikilinks -->

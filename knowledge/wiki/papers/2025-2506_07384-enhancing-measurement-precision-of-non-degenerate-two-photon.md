@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2506_07384-enhancing-measurement-precision-of-non-degenerate-two-photon"
 type: "papers"
 created: "2026-08-29T07:08:31Z"
-updated: "2026-09-26T04:58:47Z"
+updated: "2026-10-22T18:56:20Z"
 tags: []
-related: ["2506.07384", "general-bsv-driven-hhg-quantum-20260726", "强场超快"]
+related: ["2506.07384", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "强场超快光谱"]
 source_raw: "2025-2506.07384-enhancing-measurement-precision-of-non-degenerate-two-photon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:40Z"
 merged_from: ["wiki/papers/2506.07384.md"]
-
-
 ---
 
 • # Enhancing Measurement Precision of Non-Degenerate Two-Photon Absorption
@@ -181,13 +177,6 @@ TPA 自 Göppert-Mayer 1931 年提出、1961 年 Kaiser-Garrett 实验证实以�
 
 **备注**：本文是 Schlawin 组量子光非线性测量系列的一部分，与课题 general-bsv-driven-hhg-quantum 的关联在于：双模压缩态即 BSV 的态结构，其“测量算符选择决定量子增强能否存活”的结论对 BSV 驱动 HHG 的信号读出方案设计（强度关联 vs 归一化关联 vs g² 类测量）有直接方法论参考价值。全文缓存于 /tmp/paper_2506.07384/fulltext.txt。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2506.07384]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -204,3 +193,12 @@ TPA 自 Göppert-Mayer 1931 年提出、1961 年 Kaiser-Garrett 实验证实以�
 **适用边界**：页面提取限理论框架节；二阶近似限弱吸收；理想 OPA 假设。
 **代表作**：本文（arXiv:2506.07384）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2506.07384]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强场超快]]
+- [[强场超快光谱]]
+<!-- /linsai-wikilinks -->

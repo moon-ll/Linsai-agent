@@ -2,9 +2,9 @@
 title: "2025-2507_08072-electric-and-spin-current-vortices-in-altermagnets"
 type: "papers"
 created: "2026-08-29T05:19:29Z"
-updated: "2026-09-28T04:58:55Z"
+updated: "2026-10-23T18:56:22Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2507.08072-electric-and-spin-current-vortices-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,6 +110,7 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子度规]]

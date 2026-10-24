@@ -1,20 +1,16 @@
 ---
-
 title: "Floquet拓扑相与辐照二维dxy波交变磁体中的反常霍尔签名"
 type: "papers"
 created: "2026-09-02T10:51:29Z"
-updated: "2026-09-26T05:00:08Z"
+updated: "2026-10-23T18:56:59Z"
 tags: ["Floquet工程", "交变磁体", "反常霍尔效应", "拓扑相变", "光驱动调控", "二维材料"]
-related: ["Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快光学", "拓扑磁光响应", "自旋劈裂"]
+related: ["Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "拓扑磁光响应", "自旋劈裂"]
 source_raw: "2026-2606.26667-floquet-topological-phases-and-anomalous-hall-signatures-in.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.45
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Floquet拓扑相与辐照二维dxy波交变磁体中的反常霍尔签名
@@ -52,19 +48,6 @@ review_status: "pending"
 - arXiv ID：2606.26667
 - 蒸馏时间：2026-09-02T10:51:29Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[拓扑磁光响应]]
-- [[自旋劈裂]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +58,18 @@ review_status: "pending"
 **适用边界**：摘要级来源薄卡（abstract 字段为空、仅题目与一句话描述、confidence 0.45），材料平台/驱动频率强度区间/理论方法（k·p/紧束缚/第一性原理）/数值霍尔电导/相图分类页面均未给出，本卡不虚构；具体候选化合物、Floquet 稳态 vs 瞬态的区分、热效应与非拓扑伪影的排除均属开放问题。
 **代表作**：arXiv 2606.26667（蒸馏 2026-09-02，摘要缺失）。与本库 2606_26632（d_{x²−y²} 波 Floquet Chern 绝缘体）同属'交变磁体 + 光驱动拓扑'方向，可作为该方向的姐妹题录跟踪。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[拓扑磁光响应]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

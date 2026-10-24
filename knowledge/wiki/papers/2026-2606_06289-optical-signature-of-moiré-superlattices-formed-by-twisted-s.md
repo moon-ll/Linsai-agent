@@ -2,9 +2,9 @@
 title: "2026-2606_06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s"
 type: "papers"
 created: "2026-08-29T11:59:33Z"
-updated: "2026-09-28T04:59:53Z"
+updated: "2026-10-23T18:56:56Z"
 tags: []
-related: ["Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快", "莫尔超晶格"]
+related: ["Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes", "arpes", "general-moire-strong-field-probe-20260726", "二次谐波产生", "固体高次谐波", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,16 +102,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes]]
-- [[arpes]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -133,3 +123,15 @@ digest_level: "fulltext"
 **适用边界**：36° 大角度小周期 Σ5 体系（小角度大周期莫尔平带区未及）；界面终止由退火自发选择（SrO-SrO/TiO₂-TiO₂ 可控切换与单一手性定向未实现）；AIMD 有限时间窗与超胞尺寸限制频率精度；界面 χ⁽²⁾ 的近共振增强与有限虚部需波长依赖系统研究；电子能带（平带/关联态）尚未实验测量（需 ARPES/STS）。
 **代表作**：本页题录（arXiv 2606.06289，扭转 SrTiO₃ 膜莫尔超晶格光学签名）。强场接口：~12 cm⁻¹（≈0.36 THz）界面剪切模可作 THz 相干激发靶标；界面 χ⁽²⁾ ~2 pm/V（zzz 主导）可在强场 HHG 中分辨体四极与界面偶极通道。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes]]
+- [[arpes]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[二次谐波产生]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

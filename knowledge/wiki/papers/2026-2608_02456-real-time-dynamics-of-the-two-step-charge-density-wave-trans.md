@@ -2,9 +2,9 @@
 title: "Real-time dynamics of the two-step charge-density-wave transition in bulk 1T-TaS2 精读笔记"
 type: "papers"
 created: "2026-10-12T10:52:34Z"
-updated: "2026-10-18T04:53:36Z"
+updated: "2026-10-23T18:57:06Z"
 tags: ["1T-TaS2", "电荷密度波", "机器学习力场", "两步相变", "Star-of-David", "强场超快关联"]
-related: ["1T-TaS2 超快光学", "2025-2508_16940-phonon-anharmonicity-driven-charge-density-wave-transition-a", "2508.16940", "2608.02456", "2609.03519", "ML 力场分子动力学", "arpes", "dmft", "key-transient-quantum-phase-optical-20260726", "pump-probe", "光泵浦-探测", "光致隐藏态", "电荷密度波", "电荷密度波相变"]
+related: ["1T-TaS2 超快光学", "2025-2508_16940-phonon-anharmonicity-driven-charge-density-wave-transition-a", "2508.16940", "2608.02456", "2609.03519", "ML 力场分子动力学", "arpes", "dmft", "key-transient-quantum-phase-optical-20260726", "pump-probe", "光泵浦-探测", "光致相变", "光致隐藏态", "电荷密度波", "电荷密度波相变"]
 source_raw: "2026-2608.02456-real-time-dynamics-of-the-two-step-charge-density-wave-trans.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -173,6 +173,7 @@ merged_from: ["wiki/papers/2608.02456.md"]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[pump-probe]]
 - [[光泵浦-探测]]
+- [[光致相变]]
 - [[光致隐藏态]]
 - [[电荷密度波]]
 - [[电荷密度波相变]]

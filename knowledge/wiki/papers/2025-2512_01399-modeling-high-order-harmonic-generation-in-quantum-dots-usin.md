@@ -2,9 +2,9 @@
 title: "量子点中高次谐波产生的实空间紧束缚模拟"
 type: "papers"
 created: "2026-08-28T12:19:26Z"
-updated: "2026-10-04T04:54:20Z"
+updated: "2026-10-22T18:56:25Z"
 tags: ["高次谐波", "量子点", "紧束缚模型", "实空间方法", "强场物理", "纳米尺度HHG"]
-related: ["2512.01399", "2607.16454", "Berry曲率", "Lewenstein模型", "MnPS3", "MnPS₃|WS₂ 反演破缺范德华异质结中的能谷极化、Rashba 相互作用与弱变磁性：论文精读", "Wannier函数", "arpes", "general-berry-mnps3-rashba-20260816", "尺度效应", "强场超快", "强场超快光学", "紧束缚TDDFT", "纳米结构高次谐波", "高次谐波产生"]
+related: ["2512.01399", "2607.16454", "Berry曲率", "Lewenstein模型", "MnPS3", "MnPS₃|WS₂ 反演破缺范德华异质结中的能谷极化、Rashba 相互作用与弱变磁性：论文精读", "Wannier函数", "arpes", "general-berry-mnps3-rashba-20260816", "尺度效应", "强场超快", "强场超快光学", "紧束缚TDDFT", "纳米结构高次谐波", "能谷电子学", "高次谐波产生"]
 source_raw: "2025-2512.01399-modeling-high-order-harmonic-generation-in-quantum-dots-usin.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -137,5 +137,6 @@ Memory已满，跳过记录。下面我直接输出结构化笔记。
 - [[强场超快光学]]
 - [[紧束缚TDDFT]]
 - [[纳米结构高次谐波]]
+- [[能谷电子学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "能谷贝里曲率偶极矩诱导的非线性能谷霍尔效应"
 type: "papers"
 created: "2026-10-05T04:53:07Z"
-updated: "2026-10-11T04:54:06Z"
+updated: "2026-10-22T18:56:52Z"
 tags: ["能谷电子学", "贝里曲率偶极矩", "非线性霍尔效应", "对称性分析", "第一性原理", "层状材料", "deepxiv-论文库", "深度解析"]
-related: ["2608.16020", "Floquet工程", "Valley Berry Curvature Dipole Induced Nonlinear Valley Hall Effect", "Valley Berry curvature dipole induced nonlinear valley Hall effect", "arpes", "交变磁体", "光致贝里曲率", "强场超快", "强场超快光学", "时间反演不变能谷", "能谷霍尔效应", "贝里曲率偶极矩(BCD)", "非线性霍尔效应", "高次谐波产生"]
+related: ["2608.16020", "Floquet工程", "Valley Berry Curvature Dipole Induced Nonlinear Valley Hall Effect", "Valley Berry curvature dipole induced nonlinear valley Hall effect", "arpes", "交变磁体", "光致贝里曲率", "强场超快", "强场超快光学", "时间反演不变能谷", "能谷电子学", "能谷霍尔效应", "贝里曲率偶极矩(BCD)", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2026-2609.29226-valley-berry-curvature-dipole-induced-nonlinear-va.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -151,6 +151,7 @@ agent 打 5 分的判断 (DC 输运, 无光场) 在字面上正确, 但低估了
 - [[强场超快]]
 - [[强场超快光学]]
 - [[时间反演不变能谷]]
+- [[能谷电子学]]
 - [[能谷霍尔效应]]
 - [[贝里曲率偶极矩(BCD)]]
 - [[非线性霍尔效应]]

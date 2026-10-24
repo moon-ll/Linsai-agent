@@ -2,9 +2,9 @@
 title: "2026-2607_25212-everything-is-a-spin-the-secret-lives-of-su-2"
 type: "papers"
 created: "2026-08-29T13:29:55Z"
-updated: "2026-09-28T05:00:08Z"
+updated: "2026-10-22T18:56:45Z"
 tags: []
-related: ["arpes", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
+related: ["arpes", "强场超快", "拓扑绝缘体", "能谷电子学", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.25212-everything-is-a-spin-the-secret-lives-of-su-2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,15 +87,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +104,14 @@ digest_level: "fulltext"
 **适用边界**：与本库 2026-260725212 键为同一综述的双蒸馏页，键不同须分别入台账；平衡态拓扑分类与静态响应为主（强场/光泵浦/阿秒实时改变或探测 winding number 未系统讨论）；单粒子图像（电子-电子关联/激子对 SU(2) 缠绕的修正未及）；高缠绕数斯格明子与室温小尺寸热稳定性有争议。
 **代表作**：Ghosh（SU(2) 拓扑电子学综述）。强场接口：HHG/阿秒脉冲在亚周期尺度追踪波函数相位与振幅演化，SU(2) 纹理的 Berry 相位/曲率/量子度规正是其敏感探测对象——石墨烯/莫尔 valley pseudospin、Weyl 贝里曲率单极子、磁性斯格明子实空间缠绕均为'强场驱动 + 量子几何'的直接接口。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

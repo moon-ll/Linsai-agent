@@ -2,9 +2,9 @@
 title: "2026-260807374-type-ii-mirror-chern-insulator-in-altermagnet"
 type: "papers"
 created: "2026-08-29T12:36:15Z"
-updated: "2026-09-28T05:00:10Z"
+updated: "2026-10-22T18:56:47Z"
 tags: []
-related: ["Chern数", "arpes", "强场超快", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "量子度规"]
+related: ["Chern数", "arpes", "强场超快", "拓扑绝缘体", "拓扑边缘态", "能谷电子学", "莫尔超晶格", "量子度规"]
 source_raw: "2026-260807374-type-ii-mirror-chern-insulator-in-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -93,17 +93,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Chern数]]
-- [[arpes]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[拓扑边缘态]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -124,3 +113,16 @@ digest_level: "fulltext"
 **适用边界**：DFT 为弱耦合近似（d = 3.5 Å），动量分离边缘口袋待 ARPES/STM 实验直接观察；纳米带理想计算未含杂质/缺陷/界面粗糙度对镜面本征值保护的影响；输运与器件物理（背散射/谷霍尔/非线性输运）未展开；有限温/超快强场响应未探索；本征 square-octagon 交变磁材料需系统搜索。
 **代表作**：Type-II Mirror Chern Insulator in Altermagnets（arXiv:260807374）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Chern数]]
+- [[arpes]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[拓扑边缘态]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2502_17095-sliding-ferroelectric-control-of-unconventional-magnetism-in"
 type: "papers"
 created: "2026-08-29T13:59:26Z"
-updated: "2026-09-28T04:58:41Z"
+updated: "2026-10-23T18:56:16Z"
 tags: []
-related: ["交变磁体", "光致反常霍尔效应", "强场超快", "莫尔超晶格"]
+related: ["交变磁体", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2502.17095-sliding-ferroelectric-control-of-unconventional-magnetism-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,14 +82,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[光致反常霍尔效应]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +100,13 @@ digest_level: "fulltext"
 **适用边界**：规则主要针对共线磁序（向非共线/非共面非常规磁体的推广需具体材料与更复杂磁群分析）；实际器件中滑移路径、缺陷、衬底约束对翻转阈值与稳定性的影响未探索（AgF₂ 势垒 17.1 meV/f.u. 较低、Fe₂MoSe₄ 极化 0.14 pC/m 较小）；磁光效应等其它自旋依赖性质的切换具体材料预测与定量响应未展开；AHE 与自旋劈裂的定量对应、噪声来源、温度与散射效应待澄清；AgF₂ 需 4% 双轴拉伸应变才能切换 AHE（局部应变/离子液体门等近实验可行方式开放）。
 **代表作**：Sliding ferroelectric control of unconventional magnetism in stacked bilayers（arXiv:2502.17095）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[光致反常霍尔效应]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

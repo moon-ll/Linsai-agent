@@ -2,9 +2,9 @@
 title: "2026-2605_03663-enhanced-valley-polarization-via-nonlinear-cascade"
 type: "papers"
 created: "2026-08-29T17:17:20Z"
-updated: "2026-09-28T04:59:45Z"
+updated: "2026-10-22T18:56:36Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学（valleytronics）/ 非线性手性光跃迁 / TMD 高能态量子几何"]
-related: ["Enhanced Valley Polarization via Nonlinear Cascaded Quantum-Geometric Selection Rules", "arpes", "pump-probe", "强场超快", "莫尔超晶格", "谷极化增强"]
+related: ["Enhanced Valley Polarization via Nonlinear Cascaded Quantum-Geometric Selection Rules", "arpes", "pump-probe", "强场超快", "能谷电子学", "莫尔超晶格", "谷极化增强"]
 source_raw: "2026-2605.03663-enhanced-valley-polarization-via-nonlinear-cascade.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -172,16 +172,6 @@ Gap: 现有能谷极化研究几乎全在线性光学和带边（VB→CB）跃�
 - [arXiv 2605.03663](https://arxiv.org/abs/2605.03663)
 - 导入自 hermes 深度分析（2026-09-04T15:00:37Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Enhanced Valley Polarization via Nonlinear Cascaded Quantum-Geometric Selection Rules]]
-- [[arpes]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[谷极化增强]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -199,3 +189,15 @@ Gap: 现有能谷极化研究几乎全在线性光学和带边（VB→CB）跃�
 **适用边界**：页面提取限方法框架（谷极化增强结果在正文）。
 **代表作**：本文（arXiv:2605.03663）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Enhanced Valley Polarization via Nonlinear Cascaded Quantum-Geometric Selection Rules]]
+- [[arpes]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[谷极化增强]]
+<!-- /linsai-wikilinks -->

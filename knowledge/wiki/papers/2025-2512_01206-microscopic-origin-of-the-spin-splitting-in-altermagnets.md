@@ -2,9 +2,9 @@
 title: "2025-2512_01206-microscopic-origin-of-the-spin-splitting-in-altermagnets"
 type: "papers"
 created: "2026-08-29T11:39:19Z"
-updated: "2026-09-28T04:59:14Z"
+updated: "2026-10-23T18:56:33Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.01206-microscopic-origin-of-the-spin-splitting-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -141,17 +141,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -162,3 +151,16 @@ digest_level: "fulltext"
 **适用边界**：页面提取限概念模型与 TB 开头（跃迁参数数值与材料验证在后续）；二维正方晶格最小模型。
 **代表作**：本文（arXiv:2512.01206）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2510_27089-time-resolved-photoemission-spectroscopy-of-quantum-material"
 type: "papers"
 created: "2026-08-29T05:14:42Z"
-updated: "2026-09-28T04:59:09Z"
+updated: "2026-10-23T18:56:31Z"
 tags: []
-related: ["2510.27089", "Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics", "arpes", "general-new-idea-20260822", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2510.27089", "Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics", "arpes", "general-new-idea-20260822", "光致相变", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "量子度规", "高次谐波产生"]
 source_raw: "2025-2510.27089-time-resolved-photoemission-spectroscopy-of-quantum-material.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -180,19 +180,6 @@ I(E,t) = ∫ D(E′) f(E′, Te, μ) G(E−E′, σ) dE′
 - [arXiv:2510.27089](https://arxiv.org/abs/2510.27089) ｜ Semantic Scholar: citationCount=2, referenceCount=204
 - 全文 PDF 已下载至本地：/tmp/2510.27089.pdf（57页），提取文本：/tmp/2510.27089.txt
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.27089]]
-- [[Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[拓扑绝缘体]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -210,3 +197,18 @@ I(E,t) = ∫ D(E′) f(E′, Te, μ) G(E−E′, σ) dE′
 **适用边界**：页面提取限装置配置（分辨率/数据质量在后续）；MLM 带宽限制探针谱宽。
 **代表作**：本文（arXiv:2510.27089）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.27089]]
+- [[Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[光致相变]]
+- [[拓扑绝缘体]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

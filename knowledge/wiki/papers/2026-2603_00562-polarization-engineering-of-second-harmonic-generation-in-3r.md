@@ -2,9 +2,9 @@
 title: "2026-2603_00562-polarization-engineering-of-second-harmonic-generation-in-3r"
 type: "papers"
 created: "2026-09-27T01:53:34Z"
-updated: "2026-10-10T10:54:39Z"
+updated: "2026-10-23T18:56:43Z"
 tags: []
-related: ["2603.00562", "general-mos2-20260905", "交变磁体", "固体高次谐波", "强场超快", "相位匹配", "莫尔超晶格"]
+related: ["2603.00562", "general-mos2-20260905", "二次谐波产生", "交变磁体", "固体高次谐波", "强场超快", "相位匹配", "莫尔超晶格"]
 source_raw: "2026-2603.00562-polarization-engineering-of-second-harmonic-generation-in-3r.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,6 +113,7 @@ digest_level: "fulltext"
 
 - [[2603.00562]]
 - [[general-mos2-20260905]]
+- [[二次谐波产生]]
 - [[交变磁体]]
 - [[固体高次谐波]]
 - [[强场超快]]

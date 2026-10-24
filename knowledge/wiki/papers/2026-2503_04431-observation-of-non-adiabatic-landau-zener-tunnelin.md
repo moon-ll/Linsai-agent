@@ -2,9 +2,9 @@
 title: "2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin"
 type: "papers"
 created: "2026-08-29T16:04:02Z"
-updated: "2026-09-28T04:59:23Z"
+updated: "2026-10-22T18:56:28Z"
 tags: []
-related: ["Observation of non-adiabatic Landau-Zener tunneling among Floquet states", "光波电子学", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2503.04431", "Observation of non-adiabatic Landau-Zener tunneling among Floquet states", "光波电子学", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2503.04431-observation-of-non-adiabatic-landau-zener-tunnelin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,15 +94,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Observation of non-adiabatic Landau-Zener tunneling among Floquet states]]
-- [[光波电子学]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -120,3 +111,14 @@ digest_level: "fulltext"
 **适用边界**：页面提取限实验方法（LZ 隧穿信号结果在正文）；Cu(111) 单体系；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2503.04431）；平台：匹兹堡大学超快光电子能谱实验室
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2503.04431]]
+- [[Observation of non-adiabatic Landau-Zener tunneling among Floquet states]]
+- [[光波电子学]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

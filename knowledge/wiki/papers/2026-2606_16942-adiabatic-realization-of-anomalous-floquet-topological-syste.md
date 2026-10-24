@@ -2,9 +2,9 @@
 title: "2026-2606_16942-adiabatic-realization-of-anomalous-floquet-topological-syste"
 type: "papers"
 created: "2026-08-29T05:07:53Z"
-updated: "2026-09-28T04:59:56Z"
+updated: "2026-10-23T18:56:56Z"
 tags: []
-related: ["2606.16942", "Adiabatic realization of anomalous Floquet topological systems", "Berry曲率", "Chern数", "key-transient-quantum-phase-optical-20260726", "强关联体系", "强场超快", "莫尔超晶格"]
+related: ["2606.16942", "Adiabatic realization of anomalous Floquet topological systems", "Berry曲率", "Chern数", "key-transient-quantum-phase-optical-20260726", "反常霍尔效应", "强关联体系", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2606.16942-adiabatic-realization-of-anomalous-floquet-topological-syste.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -228,18 +228,6 @@ Thouless提出的拓扑电荷泵（1D绝热循环驱动产生量子化输运）�
 **论文链接**: https://arxiv.org/abs/2606.16942  
 **HTML全文**: https://arxiv.org/html/2606.16942v1
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.16942]]
-- [[Adiabatic realization of anomalous Floquet topological systems]]
-- [[Berry曲率]]
-- [[Chern数]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -261,3 +249,17 @@ Thouless提出的拓扑电荷泵（1D绝热循环驱动产生量子化输运）�
 **适用边界**：实测微运动面积仅为理想值约 30%（相互作用/有限绝热性/第二带占据/囚禁势/成像误差贡献未拆解）；仅平均场量级相互作用（强关联区未及）；可控无序未实验引入（鲁棒性为数值结果）；蜂巢光晶格中性原子平台（向真实二维材料的慢驱动几何化协议迁移未验证）；Haldane 相窗口极窄实验上不可用。
 **代表作**：Asteria, Kosch, Zahn 等（Hamburg/MLU/Eckardt 组），arXiv:2606.16942 (2026)。核心思想：'慢驱动 + 参数空间几何绕数'替代高频拍频——强场/阿秒泵浦-探测可借鉴低频几何化驱动协议规避热化，以闭合轨迹电流提取 Floquet 绕数。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.16942]]
+- [[Adiabatic realization of anomalous Floquet topological systems]]
+- [[Berry曲率]]
+- [[Chern数]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[反常霍尔效应]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

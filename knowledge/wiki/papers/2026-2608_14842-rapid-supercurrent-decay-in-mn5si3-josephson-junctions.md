@@ -2,9 +2,9 @@
 title: "2026-2608_14842-rapid-supercurrent-decay-in-mn5si3-josephson-junctions"
 type: "papers"
 created: "2026-08-29T12:23:12Z"
-updated: "2026-09-28T05:00:14Z"
+updated: "2026-10-23T18:57:08Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2608.14842-rapid-supercurrent-decay-in-mn5si3-josephson-junctions.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,12 +84,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -107,3 +101,11 @@ digest_level: "fulltext"
 **适用边界**：未解析 0–π 转变（三因：缺单晶单畴势垒、磁相不确定、可测厚度窗口极窄 1–3.5 nm 且要求亚纳米控制）；超薄势垒磁结构未直接测量（需 XMCD/中子反射/洛伦兹电镜子器件内表征）；外延单晶势垒（固定晶轴-输运方向取向）是检验理论预言 0–π 振荡的关键下一步；自旋三重态通道（侧向结长程电流）未探索。
 **代表作**：arXiv:2608.14842（Mn₅Si₃ Josephson 结超流衰减）。强场接口：Ic 对势垒磁态高度敏感——'超快激光泵浦 + 直流/射频 Josephson 读出'混合方案可验证交变磁序的超快调控；THz 脉冲驱动 Mn₅Si₃ 自旋序非平衡相变时 Ic 变化可作时间分辨读出。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

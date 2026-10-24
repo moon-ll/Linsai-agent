@@ -2,9 +2,9 @@
 title: "2025-2510_03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb"
 type: "papers"
 created: "2026-09-26T11:33:38Z"
-updated: "2026-10-10T10:54:34Z"
+updated: "2026-10-23T18:56:28Z"
 tags: []
-related: ["2510.03759", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "量子度规"]
+related: ["2510.03759", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "量子度规"]
 source_raw: "2025-2510.03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,5 +98,6 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

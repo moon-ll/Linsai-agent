@@ -2,9 +2,9 @@
 title: "2025-2510_20237-electric-field-induced-berry-curvature-dipole-and-non-linear"
 type: "papers"
 created: "2026-09-27T00:38:52Z"
-updated: "2026-09-28T04:59:08Z"
+updated: "2026-10-23T18:56:29Z"
 tags: []
-related: ["2510.20237", "MnPS3", "交变磁体", "强场超快", "量子度规", "高次谐波产生"]
+related: ["2510.20237", "MnPS3", "交变磁体", "反常霍尔效应", "强场超快", "量子度规", "高次谐波产生"]
 source_raw: "2025-2510.20237-electric-field-induced-berry-curvature-dipole-and-non-linear.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,16 +121,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.20237]]
-- [[MnPS3]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -141,3 +131,15 @@ digest_level: "fulltext"
 **适用边界**：纯理论（解析+数值）；页面提取限方法框架（模型参数与数值在图注，本卡未全列）；弛豫时间近似。
 **代表作**：本文（arXiv:2510.20237）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.20237]]
+- [[MnPS3]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

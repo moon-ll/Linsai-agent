@@ -2,9 +2,9 @@
 title: "2025-2509_15604-spin-orbital-altermagnetism"
 type: "papers"
 created: "2026-09-26T12:57:34Z"
-updated: "2026-09-28T04:59:04Z"
+updated: "2026-10-23T18:56:27Z"
 tags: []
-related: ["2410.23513", "2503.10797", "MnPS3", "Spin-Orbital Altermagnetism", "arpes", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822", "交变磁体", "强关联体系", "强场超快", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2410.23513", "2503.10797", "MnPS3", "Spin-Orbital Altermagnetism", "arpes", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强关联体系", "强场超快", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.15604-spin-orbital-altermagnetism.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -183,25 +183,6 @@ $$\mathcal{H}_{MF}(\bm{k}) = \mathcal{H}_0(\bm{k})s_0 + \Delta_1\tau_0\sigma_z s
 
 8. **spin-orbital 锁定与超导、拓扑的关联**：spin-orbital AM 是否能诱导拓扑表面态或配对对称性破缺，是一个长远的开放问题。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.23513]]
-- [[2503.10797]]
-- [[MnPS3]]
-- [[Spin-Orbital Altermagnetism]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -222,3 +203,24 @@ $$\mathcal{H}_{MF}(\bm{k}) = \mathcal{H}_0(\bm{k})s_0 + \Delta_1\tau_0\sigma_z s
 **适用边界**：模型层面（双轨道 Hubbard 平均场，3d 候选材料 DFT 验证开放）；自旋电导与自旋分辨轨道极化均为理论提案无实验；O₁ 纹理相对 <1%（需高灵敏度）；外禀信号依赖 T_N 与 T_S 相对窗口；无序/涨落/超快动力学未涉及（光学探测空白）。
 **代表作**：Spin-Orbital Altermagnetism（Wang/Zhang/Zhang/Sun/Dagotto/Xu/Hu，PRL in press，本文，arXiv 2509.15604）；自旋-轨道纹理材料类从 4d-5d 扩展到 3d 化合物。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.23513]]
+- [[2503.10797]]
+- [[MnPS3]]
+- [[Spin-Orbital Altermagnetism]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_18052-electronic-reconstruction-at-the-quasicrystal-moiré-crossove"
 type: "papers"
 created: "2026-08-29T05:36:24Z"
-updated: "2026-09-28T05:00:16Z"
+updated: "2026-10-23T18:57:09Z"
 tags: []
-related: ["2608.18052", "general-moire-strong-field-probe-20260726", "光致反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2608.18052", "general-moire-strong-field-probe-20260726", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2608.18052-electronic-reconstruction-at-the-quasicrystal-moiré-crossove.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -170,16 +170,6 @@ merged_from: ["wiki/papers/2608.18052.md"]
 
 **来源**: Chang et al., arXiv:2608.18052 (2026), Phys. Rev. Lett. 137, 076301
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.18052]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[光致反常霍尔效应]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -199,3 +189,15 @@ merged_from: ["wiki/papers/2608.18052.md"]
 **适用边界**：四重 LL 序列无法被现有公度 TBG 纳米带计算完全解释（需准周期/近公度模型）；平带预言不能解释温度依赖异常退化（e-e 相互作用与 Umklapp 杂化的交织未解）；phason/phonon 介导耦合假说未验证；局域莫尔周期性（TEM 观察）与输运平均行为的定量关系未建立；角度参数空间集中在 29°（28–30° 连续演化未扫）。
 **代表作**：Chang, Garcia-Ruiz 等（成功大学/台大/NIMS），PRL 137, 076301 (2026)，Editors' Suggestion。强场接口：十二重对称 + Umklapp Dirac 锥副本提供多个 valley/Dirac 锥——强场驱动下可产生新 HHG 通道；~2 meV 层间耦合与强场超快脉冲电场（meV/Å 尺度）相当，少周期脉冲可直接驱动层间相干调制 LL 序列。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.18052]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[光致反常霍尔效应]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

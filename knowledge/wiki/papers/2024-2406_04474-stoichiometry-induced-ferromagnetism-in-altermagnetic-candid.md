@@ -2,9 +2,9 @@
 title: "2024-2406_04474-stoichiometry-induced-ferromagnetism-in-altermagnetic-candid"
 type: "papers"
 created: "2026-09-27T02:54:59Z"
-updated: "2026-09-28T04:58:22Z"
+updated: "2026-10-23T18:56:02Z"
 tags: []
-related: ["Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
+related: ["Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "反常霍尔效应", "强场超快"]
 source_raw: "2024-2406.04474-stoichiometry-induced-ferromagnetism-in-altermagnetic-candid.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -148,5 +148,6 @@ MBE 生长 MnTe/InP(111) 薄膜具有本征的弱铁磁矩，且本体呈金属�
 - [[Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

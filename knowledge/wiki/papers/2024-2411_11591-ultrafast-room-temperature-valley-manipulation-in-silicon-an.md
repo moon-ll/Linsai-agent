@@ -1,18 +1,17 @@
 ---
-
-
 title: "2024-2411_11591-ultrafast-room-temperature-valley-manipulation-in-silicon-an"
 type: "papers"
 created: "2026-09-27T00:09:04Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-22T18:56:14Z"
+tags: []
+related: ["能谷电子学"]
 source_raw: "2024-2411.11591-ultrafast-room-temperature-valley-manipulation-in-silicon-an.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 硅与金刚石中室温超快能谷操控
@@ -113,11 +112,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -136,3 +130,9 @@ _暂无关联概念_
 **适用边界**：场强窗口上限受损伤阈值、下限受声子能量要求；多声子支简化处理（纵/横声学+横光学）；室温热布居使声子吸收通道残留。
 **代表作**：本文（arXiv:2411.11591）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[能谷电子学]]
+<!-- /linsai-wikilinks -->

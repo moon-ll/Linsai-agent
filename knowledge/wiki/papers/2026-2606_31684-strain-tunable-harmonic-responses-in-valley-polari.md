@@ -2,9 +2,9 @@
 title: "2026-2606_31684-strain-tunable-harmonic-responses-in-valley-polari"
 type: "papers"
 created: "2026-08-29T17:54:04Z"
-updated: "2026-09-28T04:59:59Z"
+updated: "2026-10-23T18:57:00Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "量子度规"]
+related: ["二次谐波产生", "强场超快", "能谷电子学", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2606.31684-strain-tunable-harmonic-responses-in-valley-polari.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,13 +135,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -162,3 +155,13 @@ digest_level: "fulltext"
 **适用边界**：5 K、单一散射率的理想化计算（有限温度/杂质/电子-声子散射对线宽与幅度的影响未纳入）；Δ=0 孤立能谷极化（与电场偏置/应变的协同竞争未厘清）；仅二次谐波（HHG 扩展为论文末尾展望）；静态能谷极化模型（圆偏超快动态注入与退相干未及）；量子几何量与 χ⁽²⁾ 分量的显式映射未建立；无实验对比。
 **代表作**：arXiv 2606.31684（应变可调谐能谷极化 BLG 谐波响应）。核心卖点：应变符号翻转即 SHG 电流方向翻转（w ~ ±15 meV，0.1%–2% 应变）——机械-全光开关与能谷光电器件的具体设计参数。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[二次谐波产生]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

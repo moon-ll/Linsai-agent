@@ -2,9 +2,9 @@
 title: "Finite-Temperature Ferroelectric Phase Transitions from Machine-Learned Force Fields"
 type: "papers"
 created: "2026-10-18T04:52:33Z"
-updated: "2026-10-18T04:53:29Z"
+updated: "2026-10-23T18:56:30Z"
 tags: ["铁电相变", "机器学习力场", "BaTiO3", "PbTiO3", "从头算分子动力学", "密度泛函理论"]
-related: ["MLFF 在线训练", "PBEsol 泛函", "光致铁电相变", "强场超快", "强场驱动的瞬态量子相变"]
+related: ["MLFF 在线训练", "PBEsol 泛函", "光致铁电相变", "强场超快", "强场驱动的瞬态量子相变", "瞬态量子相变"]
 source_raw: "2025-2510.25439-finite-temperature-ferroelectric-phase-transitions-from-mach.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -52,15 +52,6 @@ review_status: "pending"
 - 关联提案：key-transient-quantum-phase-optical-20260726（NSFC-强场超快项目）
 - 未读论文，尚未取得正文 PDF，待进一步精读。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MLFF 在线训练]]
-- [[PBEsol 泛函]]
-- [[光致铁电相变]]
-- [[强场超快]]
-- [[强场驱动的瞬态量子相变]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -71,3 +62,14 @@ review_status: "pending"
 **适用边界**：摘要级；仅'定性'预测，转变温度与滞后的定量偏差未给；三方-四方相差异极小，0 K 训练能否抓住有限温显现的三方相精细势垒未展开；向非平衡/光场瞬态势能面推广的可行性未验证；与 shell-model 经验势的优势边界未明。
 **代表作**：arXiv:2510.25439（Eggestad et al., 2025）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MLFF 在线训练]]
+- [[PBEsol 泛函]]
+- [[光致铁电相变]]
+- [[强场超快]]
+- [[强场驱动的瞬态量子相变]]
+- [[瞬态量子相变]]
+<!-- /linsai-wikilinks -->

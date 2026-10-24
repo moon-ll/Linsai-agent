@@ -2,9 +2,9 @@
 title: "压缩光驱动高次谐波产生的非经典截止频率涨落"
 type: "papers"
 created: "2026-08-17T09:52:39Z"
-updated: "2026-10-17T10:54:07Z"
+updated: "2026-10-23T18:56:51Z"
 tags: ["squeezed-light", "高次谐波", "cutoff-fluctuations", "sub-SQL", "Heisenberg-witness", "quantum-enhanced-spectroscopy", "阿秒科学"]
-related: ["2602.13667", "2605.21925", "Moiré-strong-field-probe", "bright-squeezed-vacuum-driven-HHG", "general-bsv-driven-hhg-quantum-20260726", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "self-calibrating-quantum-metrology", "squeezing-transfer-in-nonlinear-processes", "相位匹配", "高次谐波产生"]
+related: ["2602.13667", "2605.21925", "BSV-driven HHG", "Moiré-strong-field-probe", "bright-squeezed-vacuum-driven-HHG", "general-bsv-driven-hhg-quantum-20260726", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "self-calibrating-quantum-metrology", "squeezing-transfer-in-nonlinear-processes", "相位匹配", "高次谐波产生"]
 source_raw: "2026-2605.21925-nonclassical-cutoff-fluctuations-in-squeezed-light-driven-hi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -154,6 +154,7 @@ Tsendsuren Khurelbaatar, R. T. Sang, Igor Litvinyuk（Griffith University 等，
 
 - [[2602.13667]]
 - [[2605.21925]]
+- [[BSV-driven HHG]]
 - [[Moiré-strong-field-probe]]
 - [[bright-squeezed-vacuum-driven-HHG]]
 - [[general-bsv-driven-hhg-quantum-20260726]]

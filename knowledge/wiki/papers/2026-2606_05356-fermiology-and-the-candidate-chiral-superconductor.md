@@ -2,9 +2,9 @@
 title: "2026-2606_05356-fermiology-and-the-candidate-chiral-superconductor"
 type: "papers"
 created: "2026-08-29T15:45:36Z"
-updated: "2026-09-28T04:59:53Z"
+updated: "2026-10-23T18:56:55Z"
 tags: []
-related: ["强场超快", "拓扑边缘态", "莫尔超晶格", "量子度规"]
+related: ["反常霍尔效应", "强场超快", "拓扑边缘态", "能谷电子学", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2606.05356-fermiology-and-the-candidate-chiral-superconductor.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,14 +98,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[拓扑边缘态]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -127,3 +119,14 @@ digest_level: "fulltext"
 **适用边界**：多音调态微观起源未定（能谷不平衡 IVC 或金属 Wigner 晶体+巡游载流子共存候选，需含相互作用/磁场/位移场的微观理论）；三度翘曲下非手性 f-wave 配对不能排除；强介观无序敏感；多音调区门压-密度线性关系可能失效（需电容法/光学独立密度标定）；SCHF/Landau 均为理论模拟非实验数据。
 **代表作**：Fermiology and the Candidate Chiral Superconductor in Rhombohedral Tetralayer Graphene（arXiv:2606.05356）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑边缘态]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2410_09677-optical-manifestations-of-quantum-geometry-in-electron-phono"
 type: "papers"
 created: "2026-09-27T02:06:31Z"
-updated: "2026-09-28T04:58:30Z"
+updated: "2026-10-23T18:56:08Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体", "电荷密度波", "莫尔超晶格"]
+related: ["反常霍尔效应", "强场超快", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "非线性霍尔效应"]
 source_raw: "2024-2410.09677-optical-manifestations-of-quantum-geometry-in-electron-phono.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,14 +109,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -137,3 +129,14 @@ digest_level: "fulltext"
 **适用边界**：绝热近似与一阶微扰内成立；纯理论工作（具体材料的第一性原理 EPC 量子几何计算未执行）；ballistic 机制搁置于补充材料（与 shift 机制的干涉竞争未展开）；声子线宽与温度对 25–40 meV sub-gap 共振可观测性的影响未系统讨论；EPC shift 矢量高阶效应仅在非中心对称体系出现（中心对称体系破缺激活待细化）；强场/非微扰 regime 完全开放。
 **代表作**：Optical Manifestations of Quantum Geometry in Electron-Phonon Coupling（arXiv:2410.09677）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

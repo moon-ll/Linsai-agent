@@ -1,20 +1,16 @@
 ---
-
 title: "脉冲型P表示：非经典光驱动量子动力学的高效计算框架"
 type: "papers"
 created: "2026-09-27T12:03:02Z"
-updated: "2026-09-27T12:03:02Z"
+updated: "2026-10-23T18:56:49Z"
 tags: ["量子光学", "非经典光", "量子动力学", "BSV-HHG", "计算方法", "P表示"]
-related: ["BSV驱动HHG", "P表示", "主方程", "压缩真空态", "强场超快"]
+related: ["BSV-driven HHG", "BSV驱动HHG", "P表示", "主方程", "压缩真空态", "强场超快"]
 source_raw: "2026-2604.22303-an-efficient-framework-for-quantum-dynamics-driven-by-noncla.md"
-auto_grown: true
-review_status: "pending"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 脉冲型P表示：非经典光驱动量子动力学的高效计算框架
@@ -56,15 +52,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-27T12:03:02Z
 - 关联项目：NSFC-强场超快；general-bsv-driven-hhg-quantum-20260726
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG]]
-- [[P表示]]
-- [[主方程]]
-- [[压缩真空态]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +62,14 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（arXiv:2604.22303）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-driven HHG]]
+- [[BSV驱动HHG]]
+- [[P表示]]
+- [[主方程]]
+- [[压缩真空态]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

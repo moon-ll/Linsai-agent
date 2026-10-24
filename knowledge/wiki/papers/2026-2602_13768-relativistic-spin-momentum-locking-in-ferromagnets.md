@@ -2,9 +2,9 @@
 title: "Relativistic spin-momentum locking in ferromagnets"
 type: "papers"
 created: "2026-09-29T18:51:20Z"
-updated: "2026-09-29T18:57:27Z"
+updated: "2026-10-23T18:56:42Z"
 tags: ["自旋-动量锁定", "铁磁体", "DFT计算", "d-wave/g-wave", "YVO3", "MnTe", "相对论效应", "反常霍尔"]
-related: ["Berry curvature", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "强场超快", "强场超快光学"]
+related: ["Berry curvature", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "反常霍尔效应", "强场超快", "强场超快光学"]
 source_raw: "2026-2602.13768-relativistic-spin-momentum-locking-in-ferromagnets.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -62,18 +62,6 @@ review_status: "pending"
 - arXiv ID：2602.13768
 - 已挂载提案：general-berry-mnps3-rashba-20260816（NSFC-强场超快）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature]]
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[反常霍尔效应]]
-- [[强场超快]]
-- [[强场超快光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +78,17 @@ review_status: "pending"
 **适用边界**：摘要字段为空（方法/数值/k 空间自旋纹理/Berry curvature 计算均缺失，需 PDF 后重写笔记）；'相对论'的精确含义（完整 SOC vs 标量相对论）未明；YVO₃ 的 T_N≈77 K 反铁磁与 ~114 K 结构相变下 DFT 磁基态选取未说明；自旋-动量锁定的非平衡寿命（超快可观测性）无时标估计。
 **代表作**：铁磁体自旋-动量锁定相对论起源（Gong/Fakhredine/Autieri，本文，arXiv 2602.13768，deepXiv 0.86）。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature]]
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[二次谐波产生]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

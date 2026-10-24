@@ -2,9 +2,9 @@
 title: "2024-2402_04995-observation-of-giant-spin-splitting-and-d-wave-spin-texture"
 type: "papers"
 created: "2026-08-29T05:02:11Z"
-updated: "2026-09-28T04:58:17Z"
+updated: "2026-10-23T18:55:58Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "量子度规"]
+related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快", "量子度规"]
 source_raw: "2024-2402.04995-observation-of-giant-spin-splitting-and-d-wave-spin-texture.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -112,6 +112,7 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

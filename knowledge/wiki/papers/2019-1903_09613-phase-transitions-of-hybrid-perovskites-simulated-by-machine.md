@@ -2,9 +2,9 @@
 title: "机器学习力场在线训练模拟杂化钙钛矿相变：MAPbI3 相变温度与 Landau 理论复现"
 type: "papers"
 created: "2026-10-18T12:02:23Z"
-updated: "2026-10-18T12:06:08Z"
+updated: "2026-10-23T18:55:50Z"
 tags: ["机器学习力场", "杂化钙钛矿", "MAPbI3", "相变", "贝叶斯推断", "分子动力学", "强场超快关联"]
-related: ["Landau 相变理论", "光致相变", "强场超快", "瞬态结构动力学", "第一性原理精度+大尺度MD"]
+related: ["Landau 相变理论", "光致相变", "强场超快", "瞬态结构动力学", "瞬态量子相变", "第一性原理精度+大尺度MD"]
 source_raw: "2019-1903.09613-phase-transitions-of-hybrid-perovskites-simulated-by-machine.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -49,15 +49,6 @@ review_status: "pending"
 - arXiv 编号：1903.09613
 - 关联项目：key-transient-quantum-phase-optical-20260726（瞬态量子相变光学）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Landau 相变理论]]
-- [[光致相变]]
-- [[强场超快]]
-- [[瞬态结构动力学]]
-- [[第一性原理精度+大尺度MD]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +66,14 @@ review_status: "pending"
 **适用边界**：平衡态经典 MD，强场激发后非平衡路径是否沿用 Landau 框架未涉及；训练集对高温立方相临界涨落构型的覆盖与临界点附近贝叶斯不确定性未披露；无激发态/电子-离子耦合机制（超快外推需扩展）；混合阳离子/卤素体系迁移性未验证。
 **代表作**：arXiv:1903.09613（Soederlind et al., 2019）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Landau 相变理论]]
+- [[光致相变]]
+- [[强场超快]]
+- [[瞬态结构动力学]]
+- [[瞬态量子相变]]
+- [[第一性原理精度+大尺度MD]]
+<!-- /linsai-wikilinks -->

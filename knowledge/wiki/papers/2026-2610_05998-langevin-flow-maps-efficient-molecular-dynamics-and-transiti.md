@@ -2,9 +2,9 @@
 title: "Langevin Flow Maps：高效分子动力学与过渡路径采样"
 type: "papers"
 created: "2026-10-18T10:52:53Z"
-updated: "2026-10-18T10:54:12Z"
+updated: "2026-10-23T18:57:11Z"
 tags: ["papers", "molecular-dynamics", "machine-learning-force-field", "langevin-dynamics", "transition-path-sampling", "ultrafast-dynamics"]
-related: ["强场分子动力学", "强场超快", "朗之万动力学", "机器学习力场", "过渡路径采样", "非绝热动力学"]
+related: ["强场分子动力学", "强场超快", "朗之万动力学", "机器学习力场", "瞬态量子相变", "过渡路径采样", "非绝热动力学"]
 source_raw: "2026-2610.05998-langevin-flow-maps-efficient-molecular-dynamics-and-transiti.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,16 +49,6 @@ review_status: "pending"
 - 原始材料：2026-2610.05998-langevin-flow-maps-efficient-molecular-dynamics-and-transiti.md
 - 蒸馏时间：2026-10-18T10:52:53Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场分子动力学]]
-- [[强场超快]]
-- [[朗之万动力学]]
-- [[机器学习力场]]
-- [[过渡路径采样]]
-- [[非绝热动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +65,15 @@ review_status: "pending"
 **适用边界**：题录级（has_pdf=false、作者署名模糊为'LFM group'、开源状态未知）；学到的 flow map 的能量/动量/温度守恒误差量级未界定；大步长对高频振动模（10–20 fs 周期）的 Nyquist 处理未说明；单势面随机朗之万框架，非绝热/多面扩展不显然；远离平衡的强场驱动系统外推风险最高。
 **代表作**：arXiv:2610.05998
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场分子动力学]]
+- [[强场超快]]
+- [[朗之万动力学]]
+- [[机器学习力场]]
+- [[瞬态量子相变]]
+- [[过渡路径采样]]
+- [[非绝热动力学]]
+<!-- /linsai-wikilinks -->

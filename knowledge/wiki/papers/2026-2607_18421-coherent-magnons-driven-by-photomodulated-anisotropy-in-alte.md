@@ -2,9 +2,9 @@
 title: "2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte"
 type: "papers"
 created: "2026-08-29T06:28:25Z"
-updated: "2026-09-28T05:00:07Z"
+updated: "2026-10-23T18:57:03Z"
 tags: []
-related: ["2607.18421", "arpes", "general-new-idea-20260822", "pump-probe", "强场超快", "莫尔超晶格"]
+related: ["2607.18421", "arpes", "general-new-idea-20260822", "pump-probe", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,16 +186,6 @@ Altermagnetism（交替磁性）是 2022 年后由 Šmejkal 等人确立的新�
 
 7. **理论挑战**：现有模型采用宏观自由能展开，对 δK₆ 的微观起源（电子激发、热效应、晶格畸变各贡献多少）需要 first-principles TDDFT + 声子耦合模拟，结合本实验的 K₆ 标定作为基准。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.18421]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -215,3 +205,15 @@ Altermagnetism（交替磁性）是 2022 年后由 Šmejkal 等人确立的新�
 **适用边界**：δK6 微观起源未验证（推测激光吸收非均匀 → εzz 应变经磁弹耦合增强 K6；需变偏振/波长/晶面泵浦 + 时间分辨衍射区分热应变/载流子屏蔽/自旋-声子耦合）；10 K 下 Ω(r)-φL(r) 无关联的深层原因（各位置 K2 来源：位错/晶畴/热历史）需与 Laue/EBSD/Raman 应力成像联用；700 nm 泵浦属热化-应力型机制（中红外/THz 共振驱动与阿秒探测为延伸）；SNR 与磁振子弛豫未量化。
 **代表作**：Huang, Kruppe, Regmi, Ghimire, Analytis, Orenstein（LBNL/UC Berkeley，arXiv:2607.18421）。强场接口：L 近乎自由 → 强场驱动下一个/几个光周期可大幅偏转；磁振子 10–30 GHz 处微波-THz 窗口可与腔 QED/超导比特耦合；K6 ≪ K2 意味着莫尔/纳米压印周期性应力场可编程 L 纹理 → 空间调制 AHE 与自旋劈裂。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2607.18421]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[pump-probe]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

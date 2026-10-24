@@ -2,9 +2,9 @@
 title: "2025-2510_22036-nonlinear-phononic-slidetronics"
 type: "papers"
 created: "2026-09-27T03:29:16Z"
-updated: "2026-09-28T10:52:49Z"
+updated: "2026-10-23T18:56:30Z"
 tags: []
-related: ["2510.22036", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2510.22036", "二次谐波产生", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2510.22036-nonlinear-phononic-slidetronics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,6 +140,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2510.22036]]
+- [[二次谐波产生]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[莫尔超晶格]]

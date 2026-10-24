@@ -2,9 +2,9 @@
 title: "2024-2405_18024-emergent-inhomogeneity-and-non-locality-in-a-graphene-field"
 type: "papers"
 created: "2026-08-29T09:47:03Z"
-updated: "2026-09-28T04:58:22Z"
+updated: "2026-10-23T18:56:02Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["二次谐波产生", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2405.18024-emergent-inhomogeneity-and-non-locality-in-a-graphene-field.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,6 +132,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[二次谐波产生]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

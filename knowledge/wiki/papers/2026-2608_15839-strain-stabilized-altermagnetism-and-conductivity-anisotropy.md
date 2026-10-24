@@ -2,9 +2,9 @@
 title: "2026-2608_15839-strain-stabilized-altermagnetism-and-conductivity-anisotropy"
 type: "papers"
 created: "2026-08-29T12:52:38Z"
-updated: "2026-09-28T05:00:15Z"
+updated: "2026-10-23T18:57:08Z"
 tags: []
-related: ["2608.15839", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.15839", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.15839-strain-stabilized-altermagnetism-and-conductivity-anisotropy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,20 +163,6 @@ merged_from: ["wiki/papers/2608.15839.md"]
 
 **来源**: Davoudiniya et al., arXiv:2608.15839v1 (2026-08-16)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.15839]]
-- [[arpes]]
-- [[dmft]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -194,3 +180,19 @@ merged_from: ["wiki/papers/2608.15839.md"]
 **适用边界**：静态平衡计算（光致应变/光泵浦声子的超快 AFM→AM 转变与恢复时间未研究）；PBE 未加 U（多体能隙重整化与动态关联需 DFT+U/DMFT/GW 重评——Cr/Co 掺杂实验有低温绝缘-金属转变）；零温 CRTA 输运（有限温度/缺陷/掺杂/晶界影响未知）；ε=0 附近 AFM-AM 能量差仅 17 meV（热涨落与熵可能显著改变相图）；应变稳定后反常霍尔/奈尔自旋-轨道矩/自旋霍尔电导未计算。
 **代表作**：Davoudiniya, Kennedy, Liu, Yin（Georgetown，arXiv:2608.15839）。强场接口：AM 相无 SOC 自旋劈裂 ~0.2 eV 与强场 HHG 能量尺度可比——偏振分辨 HHG/阿秒瞬态吸收读取应变诱导 AFM→AM 相变，把'电导率各向异性'拓展为'高次谐波各向异性'；光致应变/光泵声子可亚皮秒切换 AM 序（强场驱动量子相变）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.15839]]
+- [[arpes]]
+- [[dmft]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

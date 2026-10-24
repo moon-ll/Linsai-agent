@@ -2,9 +2,9 @@
 title: "2026-2605_23438-symmetry-protected-nodal-planes-and-accidental-nodal-surface"
 type: "papers"
 created: "2026-08-29T12:13:35Z"
-updated: "2026-09-28T04:59:48Z"
+updated: "2026-10-22T18:56:36Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2605.23438-symmetry-protected-nodal-planes-and-accidental-nodal-surface.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,15 +76,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +96,14 @@ digest_level: "fulltext"
 **适用边界**：p 波特征只在部分能带与部分费米能级出现、不跨全谱；中心对称体系 NP/ANS 数恒为偶数、非中心对称允许单个 ANS 移向区边界消失；球谐投影为提出的方法学（用于费米面分解）；自旋倾斜仅在 N∥y 时出现（沿 z 弱铁磁 + 沿 x 倾斜）；框架对 i 波、Dresselhaus、持久自旋螺旋体系的推广未完成。
 **代表作**：本页题录（arXiv 2605.23438，混合奇偶波 RSML 对称性分类）；上游：NiAs-MnTe p+d 波混合 RSML 工作、Šmejkal 交变磁分类。材料筛选判据：强场探测优先选非中心对称交变磁体并让 N 躺面内以诱导 p 波成分。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

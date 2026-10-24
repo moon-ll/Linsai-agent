@@ -2,9 +2,9 @@
 title: "2026-260722360-magnetic-proximity-induced-non-relativistic-v"
 type: "papers"
 created: "2026-08-29T13:03:46Z"
-updated: "2026-09-28T04:59:59Z"
+updated: "2026-10-22T18:56:41Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "量子度规"]
+related: ["强场超快", "能谷电子学", "莫尔超晶格", "量子度规"]
 source_raw: "2026-260722360-magnetic-proximity-induced-non-relativistic-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,6 +103,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[能谷电子学]]
 - [[莫尔超晶格]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

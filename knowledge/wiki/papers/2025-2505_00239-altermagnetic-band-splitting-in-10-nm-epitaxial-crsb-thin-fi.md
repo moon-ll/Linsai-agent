@@ -2,9 +2,9 @@
 title: "2025-2505_00239-altermagnetic-band-splitting-in-10-nm-epitaxial-crsb-thin-fi"
 type: "papers"
 created: "2026-08-29T04:49:34Z"
-updated: "2026-09-28T04:58:47Z"
+updated: "2026-10-23T18:56:19Z"
 tags: []
-related: ["2505.00239", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
+related: ["2505.00239", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
 source_raw: "2025-2505.00239-altermagnetic-band-splitting-in-10-nm-epitaxial-crsb-thin-fi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,6 +163,7 @@ merged_from: ["wiki/papers/2505.00239.md"]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]

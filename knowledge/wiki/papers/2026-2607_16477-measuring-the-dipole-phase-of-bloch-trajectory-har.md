@@ -2,9 +2,9 @@
 title: "2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har"
 type: "papers"
 created: "2026-08-29T17:10:45Z"
-updated: "2026-09-28T05:00:05Z"
+updated: "2026-10-22T18:56:44Z"
 tags: []
-related: ["2607.16477", "Berry曲率", "Krausz", "Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "三步模型", "固体高次谐波", "相位匹配", "莫尔超晶格", "量子度规"]
+related: ["2607.16477", "Berry曲率", "Krausz", "Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "三步模型", "固体高次谐波", "相位匹配", "能谷电子学", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2607.16477-measuring-the-dipole-phase-of-bloch-trajectory-har.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,21 +146,6 @@ Gap: 固体 HHG 中偶极相位(dipole phase)的强度依赖性是连接微观�
 - [arXiv 2607.16477](https://arxiv.org/abs/2607.16477)
 - 导入自 hermes 深度分析（2026-09-10T15:00:20Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.16477]]
-- [[Berry曲率]]
-- [[Krausz]]
-- [[Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[pump-probe]]
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -182,3 +167,20 @@ Gap: 固体 HHG 中偶极相位(dipole phase)的强度依赖性是连接微观�
 **适用边界**：多晶 ZnO 用正弦能带近似（忽略各向异性——单晶需 Γ-M/Γ-K 各向异性能带重估）；Bloch 振荡归因在多波长上未系统验证（800 nm 驱动覆盖更高阶、互补未做）；短波长极限（吸收长度 ≈ 膜厚）需重估传播与表面复合；样品厚度固定 50 nm（膜厚扫描解耦未做）。
 **代表作**：Awad, Späthe, Yadav 等 ELI-ALPS（arXiv:2607.16477）。意义：中红外固体 HHG 中 Bloch 振荡直接驱动谐波发射的首批相位级证据——与三步模型短/长轨迹并列的第三类微观贡献；单片干涉仪可迁移至能谷/拓扑材料的偶极相位-强度标度律测量。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2607.16477]]
+- [[Berry曲率]]
+- [[Krausz]]
+- [[Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[pump-probe]]
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[相位匹配]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

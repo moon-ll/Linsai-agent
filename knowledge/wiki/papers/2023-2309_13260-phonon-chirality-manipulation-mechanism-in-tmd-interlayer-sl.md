@@ -2,9 +2,9 @@
 title: "2023-2309_13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl"
 type: "papers"
 created: "2026-08-29T13:55:53Z"
-updated: "2026-09-28T04:58:14Z"
+updated: "2026-10-22T18:56:07Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["交变磁体", "强场超快", "莫尔超晶格", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,15 +132,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -161,3 +152,14 @@ digest_level: "fulltext"
 **适用边界**：谐近似/SCPH 层面（非谐、声子-声子散射、缺陷、层间无序未含）；±P 态 κ_xy 绝对值不完全相等的微观起源未厘清；实验验证待做（磁光克尔/圆偏拉曼/瞬态吸收）；普适性论证覆盖 D₃h 单层与中心对称 D₃d 体系（三层 PtSe₂ 例）；超快滑移翻转速度极限未研究。
 **代表作**：Phonon chirality manipulation mechanism in TMD interlayer-sliding ferroelectrics（arXiv:2309.13260）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[非线性霍尔效应]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

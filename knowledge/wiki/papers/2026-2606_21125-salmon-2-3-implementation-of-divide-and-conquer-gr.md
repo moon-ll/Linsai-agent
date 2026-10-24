@@ -2,9 +2,9 @@
 title: "2026-2606_21125-salmon-2-3-implementation-of-divide-and-conquer-gr"
 type: "papers"
 created: "2026-08-29T17:02:41Z"
-updated: "2026-09-28T04:59:57Z"
+updated: "2026-10-23T18:56:58Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "高次谐波产生"]
+related: ["光致相变", "强场超快", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2606.21125-salmon-2-3-implementation-of-divide-and-conquer-gr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,13 +79,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -106,3 +99,12 @@ digest_level: "fulltext"
 **适用边界**：无 k 点采样（Γ 点大周期体系 only，金属/莫尔需稠密 k 网格暂不可用）；矩形周期胞 + 规则网格片段分解假设（非正交胞/表面界面需更灵活划分）；DC-LCFO 最终全局对角化仍 O(N³)（仅执行一次，可用稀疏本征求解器移除）；纯 DC-DFT 初始态密度误差污染线性响应与 HHG 谱——定量强场研究应优先 fixed-density DC 或 DC-DFT→常规 DFT→TDDFT 三步；LDA + 模守恒赝势（杂化泛函/SOC/非共线磁性未及）。
 **代表作**：SALMON 2.3（arXiv 2606.21125）。强场接口：把实时 TDDFT 从几百原子推到数千原子的液体/非晶/莫尔模型——HHG 产额与相位在实验尺度体系模拟的前置工具。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[光致相变]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

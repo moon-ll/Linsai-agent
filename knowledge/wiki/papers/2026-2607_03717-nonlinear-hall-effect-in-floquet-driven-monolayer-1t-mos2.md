@@ -2,9 +2,9 @@
 title: "2026-2607_03717-nonlinear-hall-effect-in-floquet-driven-monolayer-1t-mos2"
 type: "papers"
 created: "2026-08-29T06:09:08Z"
-updated: "2026-09-28T05:00:01Z"
+updated: "2026-10-22T18:56:42Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "贝里联络"]
+related: ["强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "贝里联络", "非线性霍尔效应"]
 source_raw: "2026-2607.03717-nonlinear-hall-effect-in-floquet-driven-monolayer-1t-mos2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,15 +108,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-- [[贝里联络]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -137,3 +128,14 @@ digest_level: "fulltext"
 **适用边界**：单色连续光离共振 Floquet（飞秒脉冲包络瞬时响应与共振/强场非微扰区未含）；恒定 τ 近似（Kubo/Keldysh 定量无序/缺陷/电子-声子散射影响未做）；单一体系 1T′-MoS₂（2H-TMD、1T′-WTe₂、转角莫尔的 BCD 符号反转普适性与莫尔平带放大未验）；电子-电子相互作用、激子、磁序未含。
 **代表作**：Nonlinear Hall effect in Floquet-driven monolayer 1T′-MoS₂: 光控 Berry 曲率偶极与拓扑相变（arXiv:2607.03717）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[贝里联络]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "压磁诱导交变磁体对称性破缺的光谱指示器"
 type: "papers"
 created: "2026-08-28T12:01:58Z"
-updated: "2026-09-28T04:59:34Z"
+updated: "2026-10-22T18:56:32Z"
 tags: ["交变磁体", "压磁效应", "对称性破缺", "X射线吸收谱", "多极展开", "强场超快", "光谱指示器"]
-related: ["altermagnet序参量", "arpes", "g-wave磁序", "general-new-idea-20260822", "交变磁体", "多极矩展开", "强场超快", "强场驱动的对称性破缺", "泵浦-探测磁二色性", "自由电子激光", "超快磁光光谱"]
+related: ["altermagnet序参量", "arpes", "g-wave磁序", "general-new-idea-20260822", "交变磁体", "多极矩展开", "强场超快", "强场驱动的对称性破缺", "泵浦-探测磁二色性", "自由电子激光", "超快磁光光谱", "非线性霍尔效应"]
 source_raw: "2026-2603.09074-spectral-indicators-of-piezomagnetically-induced-symmetry-br.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -63,21 +63,6 @@ has_fulltext: true
 - 原始材料：2026-2603.09074-spectral-indicators-of-piezomagnetically-induced-symmetry-br.md
 - 蒸馏时间：2026-08-28T12:01:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[altermagnet序参量]]
-- [[arpes]]
-- [[g-wave磁序]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[多极矩展开]]
-- [[强场超快]]
-- [[强场驱动的对称性破缺]]
-- [[泵浦-探测磁二色性]]
-- [[自由电子激光]]
-- [[超快磁光光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +79,20 @@ has_fulltext: true
 **适用边界**：页面未给具体谱学判据公式与数值（多极展开需多少阶可靠区分 d/g-wave 未确认，强 SOC 体系高阶项混入风险）；交变磁体压磁系数通常很小、静态应变施加困难（光致应变全光驱动替代为开放方向）；g-wave 序参量的微观来源（非共面自旋/多轨道）与第一性原理交叉验证缺失；时间分辨（tr-XAS）下多极拟合的可靠性（信噪比瓶颈）未验证；与非线性霍尔等输运指纹的互校方案未给。
 **代表作**：Sasabe, Koizumi, Ishii 等，压磁诱导交变磁体对称性破缺的光谱指示器（arXiv:2603.09074，2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[altermagnet序参量]]
+- [[arpes]]
+- [[g-wave磁序]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[多极矩展开]]
+- [[强场超快]]
+- [[强场驱动的对称性破缺]]
+- [[泵浦-探测磁二色性]]
+- [[自由电子激光]]
+- [[超快磁光光谱]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

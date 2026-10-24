@@ -2,9 +2,9 @@
 title: "2026-260804269-magnetic-field-reorganization-of-electronic-s"
 type: "papers"
 created: "2026-08-29T14:46:53Z"
-updated: "2026-09-28T05:00:09Z"
+updated: "2026-10-23T18:57:04Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "贝里相位", "高次谐波产生"]
+related: ["反常霍尔效应", "强场超快", "能谷电子学", "莫尔超晶格", "贝里相位", "高次谐波产生"]
 source_raw: "2026-260804269-magnetic-field-reorganization-of-electronic-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,14 +82,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +100,14 @@ digest_level: "fulltext"
 **适用边界**：全部为静磁场输运（Lifshitz/MB 动力学的超快时间分辨未触及）；Berry 曲率与 OMM 由能带计算与输运符号反推（缺非线性光学独立探针定量验证）；QPLO 与 Brown–Zak 振荡（φ/φ0 = 1/q）/kagome 型 AB 干涉的 crossover 待角度/尺寸/门压精细扫描判明；仅 θ ≈ 0.86° 单一扭转角。
 **代表作**：arXiv:2608.04269（BLG/hBN 磁场重组莫尔费米学）。强场接口：K/K′ 能谷 OMM 与 Berry 曲率差异正是 valley-selective HHG 微观基础——圆偏少周期泵浦可读能谷依赖 Lifshitz/MB 边界；'光诱导磁击穿'平台：莫尔窄带尺度下强电场可在单周期内驱动电子跨越 MB 结。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

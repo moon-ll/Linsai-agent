@@ -2,9 +2,9 @@
 title: "2025-2511_08764-ultrafast-pulse-retrieval-from-partial-frog-traces-using-imp"
 type: "papers"
 created: "2026-08-29T03:45:13Z"
-updated: "2026-09-28T04:59:11Z"
+updated: "2026-10-23T18:56:32Z"
 tags: []
-related: ["2511.08764", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "啁啾脉冲放大", "强场超快", "瞬态吸收光谱", "阿秒条纹相机"]
+related: ["2511.08764", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "光致相变", "啁啾脉冲放大", "强场超快", "瞬态吸收光谱", "阿秒条纹相机"]
 source_raw: "2025-2511.08764-ultrafast-pulse-retrieval-from-partial-frog-traces-using-imp.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -145,18 +145,6 @@ FROG（Kane & Trebino 1993, JOSA B）通过自参考方案——脉冲分裂为�
 - [arXiv:2511.08764](https://arxiv.org/abs/2511.08764)（元数据与摘要，arXiv API）
 - [PDF v2 全文](https://arxiv.org/pdf/2511.08764v2)（18 页，PyMuPDF 提取 + 表格 OCR）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.08764]]
-- [[FROG]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[啁啾脉冲放大]]
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -174,3 +162,17 @@ FROG（Kane & Trebino 1993, JOSA B）通过自参考方案——脉冲分裂为�
 **适用边界**：页面提取限数据与模型清单（检索精度结论在后续）；合成脉冲族限四参数流形；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2511.08764）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.08764]]
+- [[FROG]]
+- [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[光致相变]]
+- [[啁啾脉冲放大]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2512_21609-entangled-moire-chern-insulator-in-rhombohedral-graphene"
 type: "papers"
 created: "2026-08-29T04:45:50Z"
-updated: "2026-09-28T04:59:17Z"
+updated: "2026-10-23T18:56:35Z"
 tags: []
-related: ["强场超快", "电荷密度波", "莫尔超晶格", "高次谐波产生"]
+related: ["反常霍尔效应", "强场超快", "电荷密度波", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2512.21609-entangled-moire-chern-insulator-in-rhombohedral-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,14 +68,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +85,13 @@ digest_level: "fulltext"
 **适用边界**：投影 8+8 带截断（更高带略去）；Hilbert/动量截断 6|q₁|/4.5|q₁|；页面提取限方法节（相图在结果）。
 **代表作**：本文（arXiv:2512.21609）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

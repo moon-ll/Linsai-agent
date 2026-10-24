@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2409_14855-nonlinear-field-dependence-of-hall-effect-and-high-mobility"
 type: "papers"
 created: "2026-09-26T22:31:53Z"
-updated: "2026-09-27T04:58:15Z"
+updated: "2026-10-23T18:56:12Z"
 tags: []
-related: ["arpes"]
+related: ["arpes", "反常霍尔效应"]
 source_raw: "2025-2409.14855-nonlinear-field-dependence-of-hall-effect-and-high-mobility.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # CrSb 交变磁单晶的霍尔非线性场依赖与高迁移率多载流子输运（深度阅读笔记）
@@ -111,11 +107,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -132,3 +123,10 @@ digest_level: "fulltext"
 **适用边界**：晶体尺寸小（亚毫米厚度）不利于面内大电流/光学实验；碘化学计量与温区稳定性决定重复性；页面提取限生长方法卡（输运/DFT 参数在后续小节）。
 **代表作**：本文（arXiv:2409.14855）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[反常霍尔效应]]
+<!-- /linsai-wikilinks -->

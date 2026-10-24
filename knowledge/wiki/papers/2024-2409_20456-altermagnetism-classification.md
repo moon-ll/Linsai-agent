@@ -2,9 +2,9 @@
 title: "2024-2409_20456-altermagnetism-classification"
 type: "papers"
 created: "2026-09-26T15:03:33Z"
-updated: "2026-09-28T04:58:29Z"
+updated: "2026-10-23T18:56:07Z"
 tags: []
-related: ["2409.20456", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "固体高次谐波", "强场超快", "莫尔超晶格"]
+related: ["2409.20456", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "固体高次谐波", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2409.20456-altermagnetism-classification.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,17 +81,6 @@ digest_level: "fulltext"
   - arXiv: 2409.20456；年份 2024
   - ⚠️ 元数据标注：frontmatter 中 authors 为 "Satoru Hayami et al."，但论文全文署名实为 **Sang-Wook Cheong 与 Fei-Ting Huang**（Rutgers University），以全文为准；DOI 字段为空（原文未提供）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2409.20456]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -112,3 +101,16 @@ digest_level: "fulltext"
 **适用边界**：非共线 M/S 型的严格证明未完成（'似乎依赖磁单胞'，开放严格化空间）；MPG 判据不完备——强/弱必须借助自旋旋转操作计数而非 MPG 本身（只用点群的筛选流程可能误判）；A 型 k-反对称劈裂与 Rashba 的关系未澄清（'sometimes Rashba-type but not always'）；电学可切换性仅被点名为 potential 待实验验证；静态对称性分类（动力学/光致响应未讨论）；作者元数据冲突（frontmatter 'Satoru Hayami et al.' vs 全文实为 Cheong & Huang，Rutgers）。
 **代表作**：Cheong & Huang, Altermagnetism Classification（arXiv:2409.20456，Rutgers University）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2409.20456]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

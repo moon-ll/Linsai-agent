@@ -2,9 +2,9 @@
 title: "2024-2408_10335-twist-programmable-superconductivity-in-spin-orbit-coupled-b"
 type: "papers"
 created: "2026-08-29T07:46:45Z"
-updated: "2026-09-28T04:58:27Z"
+updated: "2026-10-23T18:56:05Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "量子度规"]
+related: ["二次谐波产生", "强场超快", "强场超快光谱", "莫尔超晶格", "量子度规"]
 source_raw: "2024-2408.10335-twist-programmable-superconductivity-in-spin-orbit-coupled-b.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,7 +96,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[二次谐波产生]]
 - [[强场超快]]
+- [[强场超快光谱]]
 - [[莫尔超晶格]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

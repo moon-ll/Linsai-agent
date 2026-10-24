@@ -2,9 +2,9 @@
 title: "2026-2607_28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with"
 type: "papers"
 created: "2026-09-26T12:16:50Z"
-updated: "2026-09-28T18:53:56Z"
+updated: "2026-10-23T18:57:04Z"
 tags: []
-related: ["2607.28441", "arpes", "强场超快"]
+related: ["2607.28441", "arpes", "反常霍尔效应", "强场超快"]
 source_raw: "2026-2607.28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,5 +114,6 @@ digest_level: "fulltext"
 
 - [[2607.28441]]
 - [[arpes]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

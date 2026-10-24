@@ -2,9 +2,9 @@
 title: "2026-2607_22360-magnetic-proximity-induced-non-relativistic-valley"
 type: "papers"
 created: "2026-08-29T13:49:55Z"
-updated: "2026-09-28T18:53:56Z"
+updated: "2026-10-22T18:56:45Z"
 tags: []
-related: ["arpes", "强场超快", "莫尔超晶格", "谷极化增强"]
+related: ["arpes", "强场超快", "能谷电子学", "莫尔超晶格", "谷极化增强"]
 source_raw: "2026-2607.22360-magnetic-proximity-induced-non-relativistic-valley.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,6 +86,7 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[强场超快]]
+- [[能谷电子学]]
 - [[莫尔超晶格]]
 - [[谷极化增强]]
 <!-- /linsai-wikilinks -->

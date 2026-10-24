@@ -1,20 +1,16 @@
 ---
-
 title: "石墨烯谷极化的全电学方案——精读笔记"
 type: "papers"
 created: "2026-09-23T04:50:56Z"
-updated: "2026-09-26T04:58:40Z"
+updated: "2026-10-22T18:56:19Z"
 tags: ["石墨烯", "能谷电子学", "谷极化", "量子输运", "电极几何", "动量匹配"]
-related: ["Landauer-Büttiker 输运", "强场超快", "强场超快光学（潜在扩展）", "法布里-珀罗振荡", "谷间散射"]
+related: ["Landauer-Büttiker 输运", "强场超快", "强场超快光学（潜在扩展）", "法布里-珀罗振荡", "能谷电子学", "谷间散射"]
 source_raw: "2025-250402497-all-electrical-scheme-for-valley-polarization.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.6
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 石墨烯谷极化的全电学方案——精读笔记
@@ -60,15 +56,6 @@ review_status: "pending"
 - 原始材料：2025-250402497-all-electrical-scheme-for-valley-polarization.md
 - 蒸馏时间：2026-09-23T04:50:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Landauer-Büttiker 输运]]
-- [[强场超快]]
-- [[强场超快光学（潜在扩展）]]
-- [[法布里-珀罗振荡]]
-- [[谷间散射]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +66,14 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（71 行），无方法节与数值；不虚构参数。
 **代表作**：本文（arXiv:2504.02497）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Landauer-Büttiker 输运]]
+- [[强场超快]]
+- [[强场超快光学（潜在扩展）]]
+- [[法布里-珀罗振荡]]
+- [[能谷电子学]]
+- [[谷间散射]]
+<!-- /linsai-wikilinks -->

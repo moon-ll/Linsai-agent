@@ -2,9 +2,9 @@
 title: "2026-2403_02188-strain-induced-valley-transport-in-crbr-_3-wse-_2-"
 type: "papers"
 created: "2026-08-29T17:29:43Z"
-updated: "2026-09-28T04:59:19Z"
+updated: "2026-10-23T18:56:37Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格", "贝里联络", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["交变磁体", "反常霍尔效应", "强场超快", "能谷电子学", "莫尔超晶格", "贝里联络", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2403.02188-strain-induced-valley-transport-in-crbr-_3-wse-_2-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,16 +79,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -107,3 +97,16 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（谷输运结果在正文）；2×2 超胞引入的应变（3%/0.8%）为晶格匹配代价。
 **代表作**：本文（arXiv:2403.02188）；工具链：QE + Wannier90 + NanoTCAD ViDES
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

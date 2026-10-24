@@ -2,9 +2,9 @@
 title: "2026-2505_13415-optical-signatures-of-bulk-g-wave-altermagnetism-in-mnte"
 type: "papers"
 created: "2026-09-25T19:28:24Z"
-updated: "2026-09-28T04:59:24Z"
+updated: "2026-10-23T18:56:37Z"
 tags: []
-related: ["2505.13415", "arpes", "pump-probe", "强场超快", "莫尔超晶格"]
+related: ["2505.13415", "arpes", "pump-probe", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2505.13415-optical-signatures-of-bulk-g-wave-altermagnetism-in-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,15 +82,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）：Haag, Weber, Leckron, Šmejkal, Sinova, Schneider, "Signatures of bulk g-wave altermagnetism in optically excited α-MnTe", arXiv:2505.13415v2 [cond-mat.mtrl-sci] (2026)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2505.13415]]
-- [[arpes]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +99,14 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（S_exc 分解结果在正文）；速率方程限弱场微扰区。
 **代表作**：本文（arXiv:2505.13415）；工具链：ELK + LAPW
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2505.13415]]
+- [[arpes]]
+- [[pump-probe]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

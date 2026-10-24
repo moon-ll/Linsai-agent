@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_04984-berry-curvature-activation-by-orbital-flux-in-a-kagome-alter"
 type: "papers"
 created: "2026-09-27T00:40:34Z"
-updated: "2026-09-27T04:58:45Z"
+updated: "2026-10-23T18:56:55Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快"]
 source_raw: "2026-2606.04984-berry-curvature-activation-by-orbital-flux-in-a-kagome-alter.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Berry-Curvature Activation by Loop-Current Order in a Kagome Altermagnet（kagome 交变磁体中轨道通量激活贝里曲率）
@@ -123,14 +119,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -151,3 +139,13 @@ digest_level: "fulltext"
 **适用边界**：χ 为唯象对称破缺场，loop-current 序的形成未自洽计算（作者明确声明）、不可解释为外施均匀磁通；TC₂z 保护只在严格共面织构下成立（任何自旋倾斜 κ≠0 直接产生曲率热点）；最小模型仅 NN+NNN（真实轨道成分/多带效应未含）；霍尔响应对填充强依赖（需能带工程/栅压落窗）；动力学层面（强场下 TC₂z 瞬时破缺的实时演化）完全未触及。
 **代表作**：Bagheri Tagani & Autieri, arXiv:2606.04984 (2026)。核心结论：loop-current 是把'Hall 沉默'kagome 交变磁体激活为反常霍尔金属/带隙拓扑相的独立通道——强场驱动本身可扮演动力学版 χ（键上诱导电流/虚跃迁），为'强场读出隐藏拓扑'提供干净理论对照。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2606_17535-flat-band-stoner-instability-and-peierls-phase-ori"
 type: "papers"
 created: "2026-08-29T18:13:43Z"
-updated: "2026-09-28T04:59:56Z"
+updated: "2026-10-23T18:56:57Z"
 tags: []
-related: ["dmft", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["dmft", "反常霍尔效应", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.17535-flat-band-stoner-instability-and-peierls-phase-ori.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,14 +97,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[dmft]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -129,3 +121,13 @@ digest_level: "fulltext"
 **适用边界**：平衡/线性响应（强场驱动下瞬时调控 η、Berry 曲率分布与 TDAHE 滞后为开放）；两带投影+平均场为主（动量依赖 intervalley 交换的 sign-free QMC 待发展）；N=8 Chern 反转实验报道 ~0.4 T vs 两带模型预言 B_rev ~ m/g_orb ≈ 118 T（莫尔超晶格可能引入完全不同机制，未明）；N = 7→8 阈值的关键样品测试待做；莫尔 miniband DOS 增强 ~10² 的 T_c 提升与窗口扩大为预言。
 **代表作**：Flat-Band Stoner Instability and Peierls-Phase Origin of the Transdimensional Anomalous Hall Effect in Rhombohedral Graphite（arXiv:2606.17535）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[dmft]]
+- [[反常霍尔效应]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

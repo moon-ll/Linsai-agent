@@ -2,9 +2,9 @@
 title: "极化子介导的二维磁体各向异性交换"
 type: "papers"
 created: "2026-10-08T10:50:40Z"
-updated: "2026-10-08T10:54:45Z"
+updated: "2026-10-23T18:56:35Z"
 tags: ["MnPS3", "极化子", "各向异性交换", "DFT+U", "二维磁体", "强场超快"]
-related: ["Berry曲率", "MnPS3", "MnPS3单层", "Rashba自旋轨道耦合", "强场超快", "极化子", "非共线磁基态"]
+related: ["Berry曲率", "MnPS3", "MnPS3单层", "Rashba自旋轨道耦合", "二次谐波产生", "强场超快", "极化子", "非共线磁基态"]
 source_raw: "2025-rkgd-1qpj-polaron-mediated-anisotropic-exchange-in-two-dimensional-mag.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -62,17 +62,6 @@ review_status: "pending"
 - ArXiv ID：rkgd-1qpj
 - 蒸馏时间：2026-10-08T10:50:40Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[MnPS3单层]]
-- [[Rashba自旋轨道耦合]]
-- [[强场超快]]
-- [[极化子]]
-- [[非共线磁基态]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +79,16 @@ review_status: "pending"
 **适用边界**：页面自注摘要未给出交换常数 J、各向异性项 K/D、极化子束缚能等数值（不臆造，具体形式需回原文）；U = 5 eV 为常用值但极化子研究对 U 极敏感（是否做敏感性扫描未知）；3×3×1 超胞尺寸收敛性（周期镜像相互作用对束缚能的抬高）未说明；是否显式含 SOC、能否外推到多层/扭转异质结均开放。强场接口：光激发瞬时注入载流子 ≈ 亚周期尺度'造'极化子 → 交换各向异性瞬态重整，可用偏振依赖 SHG 或时域 Kerr 读出（静态理论—超快实验互补）。
 **代表作**：Wei et al., Polaron-mediated anisotropic exchange in two-dimensional magnets (MnPS3), 2025, DOI rkgd-1qpj
 *方法卡回补 2026-10-08*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[MnPS3单层]]
+- [[Rashba自旋轨道耦合]]
+- [[二次谐波产生]]
+- [[强场超快]]
+- [[极化子]]
+- [[非共线磁基态]]
+<!-- /linsai-wikilinks -->

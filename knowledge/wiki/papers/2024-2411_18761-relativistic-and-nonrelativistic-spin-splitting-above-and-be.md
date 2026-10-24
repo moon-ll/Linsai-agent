@@ -2,9 +2,9 @@
 title: "2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be"
 type: "papers"
 created: "2026-09-25T21:07:51Z"
-updated: "2026-10-03T18:53:59Z"
+updated: "2026-10-22T10:58:21Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2411.18761", "arpes", "交变磁体", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2411.18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,6 +94,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2411.18761]]
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]

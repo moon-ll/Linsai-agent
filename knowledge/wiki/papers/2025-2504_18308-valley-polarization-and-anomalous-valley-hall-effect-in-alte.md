@@ -2,9 +2,9 @@
 title: "2025-2504_18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte"
 type: "papers"
 created: "2026-09-26T21:35:38Z"
-updated: "2026-09-28T04:58:47Z"
+updated: "2026-10-23T18:56:19Z"
 tags: []
-related: ["MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "莫尔超晶格"]
+related: ["MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "莫尔超晶格"]
 source_raw: "2025-2504.18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,5 +142,6 @@ digest_level: "fulltext"
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

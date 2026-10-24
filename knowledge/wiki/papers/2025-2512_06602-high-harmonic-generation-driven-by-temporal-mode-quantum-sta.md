@@ -1,24 +1,18 @@
 ---
-
-
 title: "High-harmonic generation driven by temporal-mode quantum states of light"
 type: "papers"
 created: "2026-08-28T11:30:45Z"
-updated: "2026-09-26T04:59:14Z"
+updated: "2026-10-23T18:56:34Z"
 tags: ["高次谐波", "量子光", "时间模式", "半经典极限", "Husimi分布", "强场超快"]
-related: ["2512.06602", "BSV驱动HHG", "general-bsv-driven-hhg-quantum-20260726", "半经典极限", "强场超快", "相位匹配", "腔增强HHG", "量子优势强场过程", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.06602", "BSV-driven HHG", "BSV驱动HHG", "general-bsv-driven-hhg-quantum-20260726", "半经典极限", "强场超快", "相位匹配", "腔增强HHG", "量子优势强场过程", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.06602-high-harmonic-generation-driven-by-temporal-mode-quantum-sta.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.75
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:10Z"
 merged_from: ["wiki/papers/2512.06602.md"]
-
-
 ---
 
 # High-harmonic generation driven by temporal-mode quantum states of light
@@ -125,20 +119,6 @@ merged_from: ["wiki/papers/2512.06602.md"]
 - **方法论局限**：平均场近似在 N ≳ 10^4 时迹不守恒，说明该框架对宏观发射体（真实气体 HHG 实验）的定量可靠性需要包含偶极间量子关联与入射场中介的原子间相互作用来修复；模型原子为一维软库仑（氖 Ip 匹配），结论向真实原子/固体 HHG（用户课题关注的固体情形论文未涉及）外推需谨慎。
 - **对课题 general-bsv-driven-hhg-quantum 的直接启示**：该文是对“BSV 驱动 HHG 量子增强”叙事的重要反方/限定性证据——自由空间中 BSV 的产额增强与截止扩展是经典统计效应，任何“量子增强因子（QEF）”论证必须区分“强度分布加宽”与“真量子效应”，并把少光子（纳米腔）或输出场关联测量作为真量子信号的判据。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.06602]]
-- [[BSV驱动HHG]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[半经典极限]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[腔增强HHG]]
-- [[量子优势强场过程]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -155,3 +135,19 @@ merged_from: ["wiki/papers/2512.06602.md"]
 **适用边界**：对角近似（修正因子 C_ω 归并非对角贡献）；一维软库仑单电子模型；页面提取限方法框架（四态对比谱在结果）。
 **代表作**：本文（arXiv:2512.06602）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.06602]]
+- [[BSV-driven HHG]]
+- [[BSV驱动HHG]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[半经典极限]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[腔增强HHG]]
+- [[量子优势强场过程]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

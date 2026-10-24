@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2608_04875-large-nonlinear-hall-effect-in-strained-moiré-structures-hos"
 type: "papers"
 created: "2026-09-27T04:50:32Z"
-updated: "2026-09-27T04:58:48Z"
+updated: "2026-10-22T18:56:47Z"
 tags: []
-related: ["Berry曲率", "pump-probe", "强场超快"]
+related: ["Berry曲率", "pump-probe", "强场超快", "非线性霍尔效应"]
 source_raw: "2026-2608.04875-large-nonlinear-hall-effect-in-strained-moiré-structures-hos.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -63,13 +61,6 @@ digest_level: "abstract"
   - 原始材料：2026-2608.04875-large-nonlinear-hall-effect-in-strained-moiré-structures-hos.md
   - 蒸馏时间：2026-09-27T04:50:09Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +77,12 @@ digest_level: "abstract"
 **适用边界**：摘要级页面且具体材料体系/异质组合/应变量/温度范围/BCD 数值均未给出、实验还是理论为主未确认；'超过对称破缺 TMD'的定量倍数、与已有 BCD 材料（strained WTe₂/few-layer TMD）的绝对量级对比缺失；赝自旋-3/2 能带对 BCD 符号/量级的贡献与常规二能带模型的本质差异未明；热致贡献与非本征 BCD 贡献的实验分离方案及'低温拓扑判别'具体判据未给；时间分辨（超快）版本的可行性与非微扰 regime 行为未探讨。
 **代表作**：应变 moiré 结构中赝自旋-3/2 费米子的大非线性 Hall 效应（arXiv:2608.04875，2026，deepxiv 0.7）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

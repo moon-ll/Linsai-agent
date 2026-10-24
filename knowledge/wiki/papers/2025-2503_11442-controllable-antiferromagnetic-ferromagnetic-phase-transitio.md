@@ -2,9 +2,9 @@
 title: "2025-2503_11442-controllable-antiferromagnetic-ferromagnetic-phase-transitio"
 type: "papers"
 created: "2026-08-29T03:35:28Z"
-updated: "2026-09-28T04:58:43Z"
+updated: "2026-10-22T18:56:18Z"
 tags: []
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "能谷电子学", "莫尔超晶格"]
 source_raw: "2025-2503.11442-controllable-antiferromagnetic-ferromagnetic-phase-transitio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,5 +85,6 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[能谷电子学]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

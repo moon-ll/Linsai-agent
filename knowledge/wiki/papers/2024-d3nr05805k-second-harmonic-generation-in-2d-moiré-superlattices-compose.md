@@ -2,9 +2,9 @@
 title: "双层TMD莫尔超晶格中的二次谐波产生——第一性原理SHG计算精读"
 type: "papers"
 created: "2026-10-01T04:58:37Z"
-updated: "2026-10-10T10:54:27Z"
+updated: "2026-10-23T18:56:11Z"
 tags: ["二次谐波产生", "莫尔超晶格", "过渡金属硫族化合物", "第一性原理计算", "强场超快光学"]
-related: ["arpes", "general-mos2-20260905", "光学带隙", "层间耦合", "强场超快", "扭转角调控", "莫尔激子", "莫尔超晶格", "非线性光学磁化率", "高次谐波产生"]
+related: ["arpes", "general-mos2-20260905", "二次谐波产生", "光学带隙", "层间耦合", "强场超快", "扭转角调控", "莫尔激子", "莫尔超晶格", "非线性光学磁化率", "高次谐波产生"]
 source_raw: "2024-d3nr05805k-second-harmonic-generation-in-2d-moiré-superlattices-compose.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,6 +68,7 @@ review_status: "pending"
 
 - [[arpes]]
 - [[general-mos2-20260905]]
+- [[二次谐波产生]]
 - [[光学带隙]]
 - [[层间耦合]]
 - [[强场超快]]

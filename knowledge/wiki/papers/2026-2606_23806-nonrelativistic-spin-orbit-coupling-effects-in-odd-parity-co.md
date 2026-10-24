@@ -2,9 +2,9 @@
 title: "2026-2606_23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co"
 type: "papers"
 created: "2026-09-25T18:03:02Z"
-updated: "2026-09-28T04:59:57Z"
+updated: "2026-10-21T04:57:55Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快", "量子度规"]
+related: ["2606.23806", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "量子度规"]
 source_raw: "2026-2606.23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,13 +88,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +108,12 @@ digest_level: "fulltext"
 **适用边界**：圆偏振光诱导 OPAM 方案中 ⟨s_z(k)⟩≠0 的定量影响、非平衡驱动寿命与加热耗散未讨论；材料实现停留在理论（DFT 验证与 90° 自旋-晶格锁定堆叠的可控制备难度未评估）；有限温/无序/磁振子声子散射对 SEE 与拓扑超导相的稳健性未分析；非绝热/强场下的动力学切换（Néel 矢量翻转速率与自旋纹理重建时间尺度）完全未触及；子格环流序的微观来源（相互作用驱动 vs Floquet）待澄清。
 **代表作**：奇宇称共面磁体中的非相对论性自旋轨道耦合效应（arXiv:2606.23806）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.23806]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[强场超快]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

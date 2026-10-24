@@ -2,9 +2,9 @@
 title: "Orbital textures and evolution of correlated insulating state in monolayer 1T phase transition metal dichalcogenides"
 type: "papers"
 created: "2026-09-30T04:51:51Z"
-updated: "2026-09-30T04:58:29Z"
+updated: "2026-10-23T18:56:36Z"
 tags: ["1T-TMD", "Mott绝缘体", "ARPES", "Hubbard带", "轨道纹理", "强关联电子", "单层"]
-related: ["1T-NbSe2", "1T-TaS2", "1T-TaSe2", "Hubbard能带", "Mott相变", "arpes", "pump-probe", "强场超快", "强场超快泵浦-探测", "轨道选择性"]
+related: ["1T-NbSe2", "1T-TaS2", "1T-TaSe2", "Hubbard能带", "Mott相变", "arpes", "pump-probe", "光致相变", "强场超快", "强场超快泵浦-探测", "轨道选择性"]
 source_raw: "2025-s41467-025-59228-w-orbital-textures-and-evolution-of-correlated-insulating-stat.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -49,20 +49,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-30T04:51:51Z
 - 原始材料信息密度有限（仅摘要级：标题、期刊、作者、项目归属、一句话核心结论），具体能带数值、U/W 估计、温度点、拟合参数等细节需在阅读 PDF 后补充。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1T-NbSe2]]
-- [[1T-TaS2]]
-- [[1T-TaSe2]]
-- [[Hubbard能带]]
-- [[Mott相变]]
-- [[arpes]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[强场超快泵浦-探测]]
-- [[轨道选择性]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +65,19 @@ review_status: "pending"
 **适用边界**：摘要级信息（本页自注'具体能带数值/U-W 估计/温度点/拟合参数需阅读 PDF 后补充'），p-d 杂化强度定量、LHB 能量位置、p 态权重百分比未给；三体系间杂化强度梯度与 CDW 转变温度/Mott gap 的系统关联未知；稳态 ARPES 无动力学信息——p-d 杂化在光激发后多久被破坏（亚周期还是几飞秒）为核心待答问题；单层 vs 体材料维度效应、与转角 1T/2H 异质结关联态的物理起源同一性未讨论。
 **代表作**：Orbital textures and evolution of correlated insulating state in monolayer 1T phase transition metal dichalcogenides（偏振依赖 ARPES，Nature Communications, s41467-025-59228-w, 2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1T-NbSe2]]
+- [[1T-TaS2]]
+- [[1T-TaSe2]]
+- [[Hubbard能带]]
+- [[Mott相变]]
+- [[arpes]]
+- [[pump-probe]]
+- [[光致相变]]
+- [[强场超快]]
+- [[强场超快泵浦-探测]]
+- [[轨道选择性]]
+<!-- /linsai-wikilinks -->

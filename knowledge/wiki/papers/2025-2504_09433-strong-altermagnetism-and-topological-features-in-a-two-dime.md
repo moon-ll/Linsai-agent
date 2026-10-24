@@ -2,9 +2,9 @@
 title: "2025-2504_09433-strong-altermagnetism-and-topological-features-in-a-two-dime"
 type: "papers"
 created: "2026-08-29T05:05:20Z"
-updated: "2026-09-28T04:58:45Z"
+updated: "2026-10-23T18:56:18Z"
 tags: []
-related: ["Kubo公式", "arpes", "dmft", "pump-probe", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位"]
+related: ["Kubo公式", "arpes", "dmft", "pump-probe", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "贝里相位"]
 source_raw: "2025-2504.09433-strong-altermagnetism-and-topological-features-in-a-two-dime.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -171,6 +171,7 @@ digest_level: "fulltext"
 - [[dmft]]
 - [[pump-probe]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[贝里相位]]

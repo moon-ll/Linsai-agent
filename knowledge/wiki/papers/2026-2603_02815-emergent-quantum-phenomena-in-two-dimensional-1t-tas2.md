@@ -2,9 +2,9 @@
 title: "2026-2603_02815-emergent-quantum-phenomena-in-two-dimensional-1t-tas2"
 type: "papers"
 created: "2026-09-25T19:50:13Z"
-updated: "2026-09-28T04:59:33Z"
+updated: "2026-10-23T18:56:43Z"
 tags: []
-related: ["Emergent quantum phenomena in two-dimensional 1T-TaS2", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "强关联体系", "强场超快", "电荷密度波"]
+related: ["Emergent quantum phenomena in two-dimensional 1T-TaS2", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "二次谐波产生", "强关联体系", "强场超快", "电荷密度波"]
 source_raw: "2026-2603.02815-emergent-quantum-phenomena-in-two-dimensional-1t-tas2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -192,17 +192,6 @@ merged_from: ["wiki/papers/2603.02815.md"]
 
 **与本课题（moire 强场探针）关联**：该论文涉及 2D 极限的强关联系统与 Mott/CDW/超导相互纠缠，与 moire 强场探测课题的核心议题（强关联电子态的多体表征）有方法学互补性——尤其是 ARPES 中观测到的反常动量空间展宽与谱权重异常，可能为强场 HHG 探针在动量空间分辨率上的对比基准提供思路。但本文主体不涉及 moire 体系或高次谐波。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Emergent quantum phenomena in two-dimensional 1T-TaS2]]
-- [[arpes]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[pump-probe]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[电荷密度波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -213,3 +202,16 @@ merged_from: ["wiki/papers/2603.02815.md"]
 **适用边界**：综述性页面（各手段参数见引文原文）；无统一数值基准。
 **代表作**：本文（arXiv:2603.02815）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Emergent quantum phenomena in two-dimensional 1T-TaS2]]
+- [[arpes]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[pump-probe]]
+- [[二次谐波产生]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[电荷密度波]]
+<!-- /linsai-wikilinks -->

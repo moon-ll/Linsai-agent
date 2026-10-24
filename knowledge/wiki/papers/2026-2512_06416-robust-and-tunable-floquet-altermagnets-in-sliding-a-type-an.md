@@ -2,9 +2,9 @@
 title: "2026-2512_06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an"
 type: "papers"
 created: "2026-09-26T14:19:39Z"
-updated: "2026-10-03T18:54:03Z"
+updated: "2026-10-23T18:56:38Z"
 tags: []
-related: ["MnPS3", "交变磁体", "拓扑绝缘体", "量子度规"]
+related: ["MnPS3", "交变磁体", "反常霍尔效应", "拓扑绝缘体", "量子度规"]
 source_raw: "2026-2512.06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,6 +104,7 @@ digest_level: "fulltext"
 
 - [[MnPS3]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[拓扑绝缘体]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

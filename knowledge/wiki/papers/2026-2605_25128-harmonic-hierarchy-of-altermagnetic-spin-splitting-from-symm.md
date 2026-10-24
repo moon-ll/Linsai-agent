@@ -2,9 +2,9 @@
 title: "2026-2605_25128-harmonic-hierarchy-of-altermagnetic-spin-splitting-from-symm"
 type: "papers"
 created: "2026-08-29T08:29:54Z"
-updated: "2026-09-28T04:59:49Z"
+updated: "2026-10-23T18:56:52Z"
 tags: []
-related: ["2605.25128", "arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2605.25128", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "固体高次谐波", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.25128-harmonic-hierarchy-of-altermagnetic-spin-splitting-from-symm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,18 +137,6 @@ merged_from: ["wiki/papers/2605.25128.md"]
 
 **笔记文件**：/tmp/paper_2605_25128_full.txt（论文全文提取文本，可留存归档）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2605.25128]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -169,3 +157,17 @@ merged_from: ["wiki/papers/2605.25128.md"]
 **适用边界**：框架限于 2D 方晶格（sql，D4h），向三角/六角/Cairo 五角/三维及 i 波推广未完成；p4/mbm 型 g 波沿所有高对称线简并、仅一般 k 点劈裂，对实验 k 采样要求高；M-TCNX 系列为计算预测（合成与表征是关键缺口）；未给出劈裂幅度、Tc 等性能指标与 θ 的定量标度关系；基态电子结构为主，光激发/强场动力学需专门含时模拟。
 **代表作**：Che, Xu, Lv, Wu, Yang（中国科大），arXiv:2605.25128v2 (2026)，7 页。核心结论：波函数几何 → 轨道扇区 → 跃迁各向异性 → 谐波形式的完整层级；d 波=线性轨道交织、g 波=二次轨道交织，41 meV 可调劈裂提供强场光学探测起点。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2605.25128]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

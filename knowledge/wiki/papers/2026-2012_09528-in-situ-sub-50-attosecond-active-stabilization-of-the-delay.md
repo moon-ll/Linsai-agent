@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2012_09528-in-situ-sub-50-attosecond-active-stabilization-of-the-delay"
 type: "papers"
 created: "2026-08-29T04:38:05Z"
-updated: "2026-09-26T04:59:23Z"
+updated: "2026-10-23T18:56:36Z"
 tags: []
-related: ["2012.09528", "FROG", "general-attosecond-streaking-20260822", "pump-probe", "三步模型", "固体高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2012.09528", "FROG", "general-attosecond-streaking-20260822", "pump-probe", "三步模型", "二次谐波产生", "固体高次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2012.09528-in-situ-sub-50-attosecond-active-stabilization-of-the-delay.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:50Z"
 merged_from: ["wiki/papers/2012.09528.md"]
-
-
 ---
 
 # In situ sub-50 attosecond active stabilization of the delay between infrared and extreme ultraviolet light pulses (LIZARD)
@@ -255,18 +251,6 @@ IR 和 XUV 同时聚焦到 TOF-MBES 的灵敏区域。在激光修饰的电离�
 
 6. **热漂移补偿：** 对于需要更高重频激光的系统，镜面吸收热效应更剧烈，可能需要进一步优化反馈环路带宽或引入额外环境控制。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2012.09528]]
-- [[FROG]]
-- [[general-attosecond-streaking-20260822]]
-- [[pump-probe]]
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -283,3 +267,17 @@ IR 和 XUV 同时聚焦到 TOF-MBES 的灵敏区域。在激光修饰的电离�
 **适用边界**：页面提取限实验平台与 LIZARD 原理开头（稳定精度与测量结果在后续）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2012.09528）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2012.09528]]
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[pump-probe]]
+- [[三步模型]]
+- [[二次谐波产生]]
+- [[固体高次谐波]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2602_11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a"
 type: "papers"
 created: "2026-09-25T18:17:24Z"
-updated: "2026-09-29T10:58:19Z"
+updated: "2026-10-23T18:56:41Z"
 tags: []
-related: ["2511.02447", "2602.11645", "Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["2511.02447", "2602.11645", "Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快"]
 source_raw: "2026-2602.11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -162,5 +162,6 @@ merged_from: ["wiki/papers/2602.11645.md"]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

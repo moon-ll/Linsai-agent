@@ -139,13 +139,22 @@ def _check_already_done(target: Dict[str, Any], wtype: str) -> bool:
         wiki_p = KNOWLEDGE_DIR / "wiki" / "concepts" / f"{slug}.md"
         return wiki_p.exists()
     if wtype == "methods":
-        # target 含 method_name 或 page/raw_stem（v7.2.36 BUG-3 统一解析）
-        name = _method_target_name(target)
-        if not name:
+        # v7.2.43 语义对齐（用户裁决 2026-10-24「跟进待修项」，即 healthcheck
+        # 2026-10-21 00h 挂起的待人工裁决项）：methods worklist 条目指向
+        # **待补方法卡的论文页**（page），产出是往论文页追加方法卡
+        # （BACKFILL_MARKER 标记），不是新建 wiki/methods/<slug>.md。
+        # 幂等口径与 kb_methods_backfill._has_method_card 一致：
+        # 论文页含 BACKFILL_MARKER 即已消费。
+        page = target.get("page", "")
+        if not page:
             return False
-        slug = _to_method_slug(name)
-        wiki_p = KNOWLEDGE_DIR / "wiki" / "methods" / f"{slug}.md"
-        return wiki_p.exists()
+        wiki_p = KNOWLEDGE_DIR / "wiki" / "papers" / f"{page}.md"
+        if not wiki_p.exists():
+            return False
+        try:
+            return "<!-- methods-backfill:v1 -->" in wiki_p.read_text(encoding="utf-8")
+        except Exception:
+            return False
     return False
 
 
@@ -159,33 +168,12 @@ def _to_concept_slug(name: str) -> str:
 
 
 def _to_method_slug(name: str) -> str:
-    """方法页 slug 化：全小写、下划线分隔。"""
+    """方法名 slug 化（v7.2.43 起仅用于方法卡 method_name 展示，不再拼落盘路径）。"""
     import re
     s = name.lower()
     s = re.sub(r"[^\w一-鿿]+", "_", s)
     s = re.sub(r"_+", "_", s).strip("_")
     return s or "unknown-method"
-
-
-def _method_target_name(target: Dict[str, Any]) -> str:
-    """解析 methods worklist 条目的方法名（v7.2.36 BUG-3）。
-
-    `kb_methods_backfill.emit_worklist()` 实际发射的 target 字段是
-    `page` / `raw_stem` / `grade` / `fulltext` / `has_method_section` /
-    `priority_hint` / `source` / `prior_status` —— 指向"待补方法卡的论文页"，
-    **没有 `method_name` / `name`**。此前取值恒为 "" → slug 恒为
-    `unknown-method` → 20 条全部撞同一路径互相覆盖。
-
-    这里只解析真实方法名，取不到就返回 ""，由 `_consume_one` 跳过并留痕，
-    **不做 page/raw_stem 回退**——论文页词干当方法名会把 20 张垃圾页写进
-    wiki/methods 污染方法池。worklist 生产端与消费端的字段语义对齐属设计
-    变更，待人工裁决（见 healthcheck 2026-10-21 00h 报告）。
-    """
-    for key in ("method_name", "name"):
-        val = (target.get(key) or "").strip()
-        if val:
-            return val
-    return ""
 
 
 def _build_prompt(target: Dict[str, Any], wtype: str) -> str:
@@ -263,34 +251,55 @@ def _build_prompt(target: Dict[str, Any], wtype: str) -> str:
         return prompt
 
     if wtype == "methods":
-        name = _method_target_name(target)
-        slug = _to_method_slug(name)
-        page_ref = target.get("page") or target.get("raw_stem") or name
-        prompt = f"""你是 ZCode 自动化任务（kb_methods_backfill 方法卡 worker）。
+        # v7.2.43 语义对齐：target = 待补方法卡的论文页。worker 读论文页
+        # 正文 + raw 原文片段嵌入 prompt，LLM 输出 JSON card，由
+        # _consume_one 调 kb_methods_backfill._append_method_card 追加回论文页。
+        page = target.get("page", "")
+        raw_stem = target.get("raw_stem", "")
+        grade = target.get("grade", "?")
+        method_hint = (target.get("method_name") or target.get("name") or "").strip()
+        paper_text = ""
+        paper_p = KNOWLEDGE_DIR / "wiki" / "papers" / f"{page}.md"
+        if paper_p.exists():
+            try:
+                paper_text = paper_p.read_text(encoding="utf-8")[:3500]
+            except Exception:
+                paper_text = ""
+        raw_text = ""
+        if raw_stem:
+            raw_p = KNOWLEDGE_DIR / "raw" / "papers" / f"{raw_stem}.md"
+            if raw_p.exists():
+                try:
+                    raw_text = raw_p.read_text(encoding="utf-8")[:2500]
+                except Exception:
+                    raw_text = ""
+        prompt = f"""你是 ZCode 自动化任务（kb_methods_backfill 方法卡回补 worker）。
 
 ## 任务类型
 {cfg["task_note"]}
 
-## 输入参数
-- 方法名：{name}
-- 目标页面：knowledge/wiki/methods/{slug}.md
-- 来源论文页：knowledge/wiki/papers/{page_ref}.md
+## 输入
+- 论文页：knowledge/wiki/papers/{page}.md（方法卡将追加到此页）
+- raw 原文：{('knowledge/raw/papers/' + raw_stem + '.md') if raw_stem else '（无）'}
+- 优先级档：{grade}{'；方法名提示：' + method_hint if method_hint else ''}
 
-## 写作要求
-方法卡四要素（v7.0.5 标准）：
-- ## 原理（≥ 150 字）
-- ## 参数表（≥ 5 行 markdown 表格：参数名/典型值/单位/适用边界/出处）
-- ## 适用边界
-- ## 代表作（≥ 1 个 arxiv_id 引用）
+### 论文页正文（截断）
+{paper_text or '（论文页缺失——从 raw 原文独立撰写）'}
 
-### 质量门
-- 正文字数 ≥ 200 字
-- ≥ 1 个 markdown 表格（参数表）
-- ≥ 1 个 [[wikilink]]
-- frontmatter 含 source='manual' 或 'backfill'
+### raw 原文（截断）
+{raw_text or '（无原文）'}
+
+## 撰写要求（v7.0.5 四要素 + v7.1.3 林赛理解）
+- method_name：该方法的标准名称（英文缩写或中文名）
+- principle：方法原理（≥ 150 字，物理/数值机制层面的说明）
+- understanding：林赛理解（≥ 80 字——该方法在本项目 HHG/磁性课题语境中的角色与认知）
+- params：参数表 3-8 行，每行 {{"item": 参数名, "value": 数值+单位, "source": 出处（"本文"或 arXiv 号）}}；数值必须来自上方原文，不得编造
+- boundary：适用边界（一句）
+- representative：代表作（作者+期刊/arXiv 号，来自原文）
 
 ## 输出格式
-直接以 # 标题开始（**不含 frontmatter**，worker 落盘时注入 tags/type/source）。
+只输出一个 JSON 对象（可含 ```json 围栏），不要输出其他文字：
+{{"method_name": "...", "principle": "...", "understanding": "...", "params": [{{"item": "...", "value": "...", "source": "..."}}], "boundary": "...", "representative": "..."}}
 """
         return prompt
 
@@ -311,14 +320,6 @@ def _consume_one(target: Dict[str, Any], wtype: str) -> bool:
     """
     if _check_already_done(target, wtype):
         return True  # 已落盘视为成功（幂等）
-
-    # v7.2.36 BUG-3：methods worklist 条目无 method_name/name（生产端发射的是
-    # page/raw_stem 论文页词干）时跳过并留痕，避免全部条目挤向 unknown-method
-    # 同一路径互相覆盖（此前表现为 5 条全失败后 worklist 零推进）。
-    if wtype == "methods" and not _method_target_name(target):
-        _log(f"⚠ methods 条目缺 method_name/name（page={target.get('page', '')!r}），"
-             "字段语义待对齐，本条跳过")
-        return False
 
     prompt = _build_prompt(target, wtype)
     if not prompt:
@@ -387,19 +388,49 @@ def _consume_one(target: Dict[str, Any], wtype: str) -> bool:
             })
             return True
         if wtype == "methods":
-            from kb_wiki import save_wiki_page  # type: ignore
-            name = _method_target_name(target)
-            slug = _to_method_slug(name)
-            full = (
-                f"---\ntitle: {name}\n"
-                f"type: methods\ntags: [method, backfill]\n"
-                f"source: backfill\n---\n\n{body}"
+            # v7.2.43 语义对齐：body 是 JSON card（可含 ```json 围栏）。
+            # 解析后经 kb_methods_backfill._append_method_card 追加回论文页
+            # （该函数自带幂等：重跑先移除旧卡）+ 台账标 ok。
+            # 不走 kb_wiki 门面（_append_method_card 直接 page_path.write_text，
+            # 无需 _ensure_dirs 注入），无 BUG-5 类风险。
+            import json as _json
+            import re as _re
+            _m = _re.search(r"\{.*\}", body, _re.S)
+            if not _m:
+                _log("⚠ methods LLM 输出中未找到 JSON 对象")
+                return False
+            try:
+                card = _json.loads(_m.group(0))
+            except Exception as e:
+                _log(f"⚠ methods JSON card 解析失败: {e}")
+                return False
+            if not card.get("method_name") or not card.get("principle"):
+                _log("⚠ methods card 缺 method_name/principle，判失败")
+                return False
+            page = target.get("page", "")
+            if not page:
+                _log("⚠ methods 条目缺 page 字段")
+                return False
+            from kb_methods_backfill import (  # type: ignore
+                _append_method_card, _load_state, _save_state,
             )
-            # v7.2.36 修复 BUG-2：同 concepts，meta 形参缺失导致质量门控拦截
-            save_wiki_page(f"wiki/methods/{slug}.md", full, {
-                "title": name, "type": "methods",
-                "tags": ["method", "backfill"], "source": "backfill",
-            })
+            page_path = KNOWLEDGE_DIR / "wiki" / "papers" / f"{page}.md"
+            if not page_path.exists():
+                _log(f"⚠ 论文页不存在: {page_path}")
+                return False
+            _append_method_card(page_path, card)
+            # 台账标 ok（kb_methods_backfill 契约 L26-31；fail-open 不阻断）
+            try:
+                st = _load_state()
+                st.setdefault("pages", {})[page] = {
+                    "status": "ok",
+                    "grade": target.get("grade", "?"),
+                    "at": _now(),
+                    "via": "zcode_worker",
+                }
+                _save_state(st)
+            except Exception as e:
+                _log(f"⚠ methods 台账更新失败（卡已落盘，不阻断）: {e}")
             return True
     except Exception as e:
         _log(f"⚠ 落盘失败: {e}")

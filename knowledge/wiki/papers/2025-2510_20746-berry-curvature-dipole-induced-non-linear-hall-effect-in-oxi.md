@@ -2,9 +2,9 @@
 title: "2025-2510_20746-berry-curvature-dipole-induced-non-linear-hall-effect-in-oxi"
 type: "papers"
 created: "2026-09-26T23:05:52Z"
-updated: "2026-09-28T04:59:08Z"
+updated: "2026-10-22T18:56:24Z"
 tags: []
-related: ["莫尔超晶格", "量子度规"]
+related: ["莫尔超晶格", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2510.20746-berry-curvature-dipole-induced-non-linear-hall-effect-in-oxi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,12 +105,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -127,3 +121,11 @@ digest_level: "fulltext"
 **适用边界**：页面提取限计算设置表开头（超晶格体系与截断/k 网格被截断）；内禀 NLHE 限输运区（.extrinsic skatter 项未计）。
 **代表作**：本文（arXiv:2510.20746）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

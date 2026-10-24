@@ -2,9 +2,9 @@
 title: "2026-2602_19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant"
 type: "papers"
 created: "2026-08-29T02:51:52Z"
-updated: "2026-09-28T04:59:31Z"
+updated: "2026-10-23T18:56:42Z"
 tags: []
-related: ["2602.19734", "MnPS3", "Wannier函数", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2602.19734", "MnPS3", "Wannier函数", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "强场超快"]
 source_raw: "2026-2602.19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -184,17 +184,6 @@ merged_from: ["wiki/papers/2602.19734.md"]
 
 **备注**：本次阅读基于 arXiv 元数据 API + PDF 全文（15 页）提取，数值均直接取自正文。该论文支持课题中“扭转/对称性工程诱导 2D 交变磁性”的论证路线，其 SSG 对称性分析方法可直接借鉴到 MnPS3 体系的分析中。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2602.19734]]
-- [[MnPS3]]
-- [[Wannier函数]]
-- [[arpes]]
-- [[dmft]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -212,3 +201,16 @@ merged_from: ["wiki/papers/2602.19734.md"]
 **适用边界**：页面提取限方法节（T_N/自旋劈裂数值在结果）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2602.19734）；工具链：VASP+Wannier90+TB2J+VAMPIRE+SSG
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.19734]]
+- [[MnPS3]]
+- [[Wannier函数]]
+- [[arpes]]
+- [[dmft]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

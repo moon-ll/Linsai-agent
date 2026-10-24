@@ -2,9 +2,9 @@
 title: "Quantum geometry induced second harmonic generation"
 type: "papers"
 created: "2026-10-02T10:51:42Z"
-updated: "2026-10-03T10:55:25Z"
+updated: "2026-10-23T18:55:52Z"
 tags: ["papers", "SHG", "quantum-geometry", "shift-current", "injection-current", "nonlinear-optics"]
-related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "强场超快光学", "瞬态量子相变光学探测", "莫尔超晶格", "量子几何量与非线性响应"]
+related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "二次谐波产生", "强场超快", "强场超快光学", "瞬态量子相变", "瞬态量子相变光学探测", "莫尔超晶格", "量子几何量与非线性响应"]
 source_raw: "2021-2108.04082-quantum-geometry-induced-second-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,17 +47,6 @@ review_status: "pending"
 - 原始材料：2021-2108.04082-quantum-geometry-induced-second-harmonic-generation.md
 - 蒸馏时间：2026-10-02T10:51:42Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[瞬态量子相变光学探测]]
-- [[莫尔超晶格]]
-- [[量子几何量与非线性响应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +64,17 @@ review_status: "pending"
 **适用边界**：建立在微扰二阶响应框架下；强场非微扰 Floquet 区（场强接近带隙量级）的适用性未验证。摘要级无定量公式与材料参数；注入流/位移流/异常 SHG 的实验分离判据（偏振/对称性/温度/化学势依赖）页面未展开。
 **代表作**：Quantum geometry induced second harmonic generation, arXiv:2108.04082 (2021)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[pump-probe]]
+- [[二次谐波产生]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[瞬态量子相变]]
+- [[瞬态量子相变光学探测]]
+- [[莫尔超晶格]]
+- [[量子几何量与非线性响应]]
+<!-- /linsai-wikilinks -->

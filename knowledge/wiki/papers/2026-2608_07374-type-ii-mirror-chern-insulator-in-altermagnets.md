@@ -2,9 +2,9 @@
 title: "2026-2608_07374-type-ii-mirror-chern-insulator-in-altermagnets"
 type: "papers"
 created: "2026-08-29T13:32:13Z"
-updated: "2026-09-28T05:00:13Z"
+updated: "2026-10-22T18:56:48Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位"]
+related: ["arpes", "交变磁体", "强场超快", "能谷电子学", "莫尔超晶格", "贝里相位", "非线性霍尔效应"]
 source_raw: "2026-2608.07374-type-ii-mirror-chern-insulator-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,15 +76,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -103,3 +94,15 @@ digest_level: "fulltext"
 **适用边界**：type-II 边界态的动量/能量分离特征仍停留在模型与 DFT 预测（ARPES/STS/输运验证是关键下一步）；外场（层间距/门电压/应力/温度）驱动 C_M = 2↔0 相变的调控未量化；本征材料候选（应变 KRu₄O₈ 等）未实现；无序与有限温度稳定性未评估；高阶拓扑（hinge/corner 态）与非线性光响应未探。
 **代表作**：arXiv:2608.07374（type-II mirror Chern insulator in altermagnets）。强场接口：圆偏/线偏强激光可驱动 X/Y 能谷产生可区分 HHG、阿秒脉冲追踪能隙闭合-再打开的超快自旋/能谷动力学；超快光场或可瞬时调制交变磁交换场诱导 C_M = 2 → 0 非平衡拓扑转变。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

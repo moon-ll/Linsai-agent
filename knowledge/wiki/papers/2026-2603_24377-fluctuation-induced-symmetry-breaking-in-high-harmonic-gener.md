@@ -2,9 +2,9 @@
 title: "双圆量子光场HHG中的涨落致对称破缺与被禁谐波的压缩特征"
 type: "papers"
 created: "2026-08-17T09:59:25Z"
-updated: "2026-10-11T04:54:02Z"
+updated: "2026-10-23T18:56:46Z"
 tags: ["强场超快", "高次谐波", "量子光场", "双圆方案", "选择定则", "压缩光", "NSFC-强场超快"]
-related: ["2603.24377", "bicircular HHG", "general-bsv-driven-hhg-quantum-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "quantum optical HHG", "squeezed harmonic generation", "transient quantum phase optical readout", "vacuum fluctuation induced selection rule breaking", "强场超快"]
+related: ["2603.24377", "BSV-driven HHG", "bicircular HHG", "general-bsv-driven-hhg-quantum-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "quantum optical HHG", "squeezed harmonic generation", "transient quantum phase optical readout", "vacuum fluctuation induced selection rule breaking", "强场超快"]
 source_raw: "2026-2603.24377-fluctuation-induced-symmetry-breaking-in-high-harmonic-gener.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -127,6 +127,7 @@ merged_from: ["wiki/papers/2603.24377.md"]
 ## 关联概念
 
 - [[2603.24377]]
+- [[BSV-driven HHG]]
 - [[bicircular HHG]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[general-order-parameter-ultrafast-readout-20260727]]

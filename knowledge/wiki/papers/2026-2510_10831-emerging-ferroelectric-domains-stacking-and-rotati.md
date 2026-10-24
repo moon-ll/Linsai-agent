@@ -2,9 +2,9 @@
 title: "2026-2510_10831-emerging-ferroelectric-domains-stacking-and-rotati"
 type: "papers"
 created: "2026-08-29T16:43:46Z"
-updated: "2026-09-28T04:59:26Z"
+updated: "2026-10-23T18:56:38Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "量子度规"]
+related: ["反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2510.10831-emerging-ferroelectric-domains-stacking-and-rotati.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -75,13 +75,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -101,3 +94,12 @@ digest_level: "fulltext"
 **适用边界**：仅原子结构层面（无能带/激子/光学响应计算）；SW+KC 力场对极化与堆垛能量的精度受参数化限制（需 DFT/机器学习势交叉验证）；1° 步长（0.1°–1° 精细角度、畴壁运动与热涨落未及）；外场调控未涉及。
 **代表作**：MoS₂ 莫尔双层堆垛-扭转铁电畴相图（本文，deep-read）；实验对照 Weston 等 STEM 三角/六角畴观察。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

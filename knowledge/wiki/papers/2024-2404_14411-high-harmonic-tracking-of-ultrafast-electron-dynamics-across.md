@@ -2,9 +2,9 @@
 title: "2024-2404_14411-high-harmonic-tracking-of-ultrafast-electron-dynamics-across"
 type: "papers"
 created: "2026-08-29T05:44:01Z"
-updated: "2026-09-28T04:58:20Z"
+updated: "2026-10-23T18:56:00Z"
 tags: []
-related: ["2404.14411", "Berry曲率", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "强关联体系", "电荷密度波", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2404.14411", "Berry曲率", "general-quantum-geometry-inversion-20260726", "三步模型", "光致相变", "固体高次谐波", "强关联体系", "电荷密度波", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2404.14411-high-harmonic-tracking-of-ultrafast-electron-dynamics-across.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -277,6 +277,7 @@ Dziurawiec, M. et al. "High Harmonic Tracking of Ultrafast Electron Dynamics acr
 - [[Berry曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
+- [[光致相变]]
 - [[固体高次谐波]]
 - [[强关联体系]]
 - [[电荷密度波]]

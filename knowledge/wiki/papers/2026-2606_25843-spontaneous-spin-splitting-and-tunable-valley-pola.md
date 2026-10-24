@@ -2,9 +2,9 @@
 title: "2026-2606_25843-spontaneous-spin-splitting-and-tunable-valley-pola"
 type: "papers"
 created: "2026-08-29T16:55:59Z"
-updated: "2026-09-28T04:59:58Z"
+updated: "2026-10-23T18:56:59Z"
 tags: []
-related: ["密度泛函微扰理论", "莫尔超晶格"]
+related: ["反常霍尔效应", "密度泛函微扰理论", "能谷电子学", "莫尔超晶格"]
 source_raw: "2026-2606.25843-spontaneous-spin-splitting-and-tunable-valley-pola.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,12 +81,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[密度泛函微扰理论]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +102,12 @@ digest_level: "fulltext"
 **适用边界**：未直接给出 AHC 的 Kubo 数值（仅由 Berry 曲率差异推断，内禀/外禀/散射贡献未区分）；DFT+U/HSE06 静态近似（动态关联、激子效应对 1.5 eV 隙与 37.8 meV 谷极化的定量影响未知）；空穴掺杂在计算中靠改电子数（栅压/化学掺杂的实现与屏蔽未建模）；Néel 矢量翻转动力学与超快光学响应未探索；材料合成未验证。
 **代表作**：Lv, Li, Zhang, Dai, Li, Shao（arXiv 2606.25843）。核心定位：cFiM 比共线 AFM（PT 守恒禁 AVH）与 altermagnet（自旋相反子晶格仍由对称操作联系）对称约束更宽松——自旋劈裂 + 能谷极化 + AVH 可读出三者相容。强场接口：Néel 矢量方向决定贝利曲率谷分布 → 超快光学读出磁序的电学通道。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[密度泛函微扰理论]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2602_13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin"
 type: "papers"
 created: "2026-08-29T03:01:53Z"
-updated: "2026-09-28T04:59:31Z"
+updated: "2026-10-23T18:56:41Z"
 tags: []
-related: ["2602.13590", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2602.13590", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "非线性霍尔效应"]
 source_raw: "2026-2602.13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -196,18 +196,6 @@ merged_from: ["wiki/papers/2602.13590.md"]
 
 作者明确指出的局限与开放问题：(1) 多畴空间平均导致信号相消/模糊是当前最大实验瓶颈——需要微束/纳米束 ARPES（电子镜像校正谱仪已近 1 nm 分辨）与原位 sp-STM 联用，同时获取动量空间色散与实空间自旋织构；(2) RuO₂ 磁基态悬而未决，需对化学计量、应变、生长条件的系统性控制实验；(3) 应变/畴工程协同（压电衬底电控应变、异质结局域应变定义畴通路）指向高速高密度非易失存储，但尚在早期；(4) 超越交变磁的非常规磁体——p-wave 磁体（NiI₂ 绝缘体原型、Gd₃(Ru₁₋ₓRhₓ)₄Al₁₂ 巨 AHE、CeNiAsO）及 p-wave 磁体/s-wave 超导异质结（预期 0–π Andreev 束缚态与 Majorana 零模）是新兴前沿；(5) 非共面磁构型（C. Wu 与 S.C. Zhang 框架）大部分未探索。对本课题的提示：MnTe₂ 案例给出的“kz 依赖 SARPES 反转 + 温度穿越 T_N”判据，以及 CD-ARPES 通过临界温度上下信号出现/消失识别交变磁性（即使能带变化微小）的方法，可直接迁移到 MnPS3/Rashba 体系中区分交换劈裂与 SOC 劈裂；扭转 vdW 双层的普适对称性论证也提示了 MnPS3 双层工程的可能路线。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2602.13590]]
-- [[MnPS3]]
-- [[arpes]]
-- [[dmft]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -218,3 +206,18 @@ merged_from: ["wiki/papers/2602.13590.md"]
 **适用边界**：页面为方法学综述性质（无原创实验装置参数）；页面提取限方法论框架概述。
 **代表作**：本文（arXiv:2602.13590）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.13590]]
+- [[MnPS3]]
+- [[arpes]]
+- [[dmft]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

@@ -1,22 +1,16 @@
 ---
-
-
 title: "共线交变磁体中铁性八极序参量的非线性光学探测"
 type: "papers"
 created: "2026-08-28T12:04:56Z"
-updated: "2026-09-26T05:00:05Z"
+updated: "2026-10-23T18:56:57Z"
 tags: ["交变磁体", "八极序", "非线性光学", "二次谐波产生", "隐藏磁序", "强场超快"]
-related: ["2606.17848", "二次谐波产生(SHG)", "交变磁体", "交变磁体(altermagnet)", "八极矩序参量", "强场超快", "电极化非线性响应", "隐藏磁序的光学读出"]
+related: ["2606.17848", "二次谐波产生", "二次谐波产生(SHG)", "交变磁体", "交变磁体(altermagnet)", "八极矩序参量", "强场超快", "电极化非线性响应", "隐藏磁序的光学读出"]
 source_raw: "2026-2606.17848-nonlinear-optical-probing-of-ferroic-octupolar-order-paramet.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 共线交变磁体中铁性八极序序参量的非线性光学探测
@@ -75,18 +69,6 @@ review_status: "pending"
 - 原始材料：2026-2606.17848-nonlinear-optical-probing-of-ferroic-octupolar-order-paramet.md
 - 蒸馏时间：2026-08-28T12:04:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.17848]]
-- [[二次谐波产生(SHG)]]
-- [[交变磁体]]
-- [[交变磁体(altermagnet)]]
-- [[八极矩序参量]]
-- [[强场超快]]
-- [[电极化非线性响应]]
-- [[隐藏磁序的光学读出]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +87,17 @@ review_status: "pending"
 **适用边界**：八极畴实空间成像未给出（SHG 显微画畴图 + 外场翻转可钉死'ferroic'）；外场诱导畴反转（SHG 强度 vs 场的滞回线）是否观测到未确认——若无则为'对称性破缺有序态'而非严格'铁性'；T_N 数值未给；八极矩与 toroidal moment/anapole 在 SHG 上的区分需从张量分类核查；单一 SHG 张量元是否足以唯一标记八极矩（更高阶四波混频/THG 通道）待查。
 **代表作**：Usachev, Pisarev, Pavlov, 共线交变磁体中铁性八极序参量的非线性光学探测（arXiv:2606.17848，2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.17848]]
+- [[二次谐波产生]]
+- [[二次谐波产生(SHG)]]
+- [[交变磁体]]
+- [[交变磁体(altermagnet)]]
+- [[八极矩序参量]]
+- [[强场超快]]
+- [[电极化非线性响应]]
+- [[隐藏磁序的光学读出]]
+<!-- /linsai-wikilinks -->

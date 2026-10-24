@@ -2,9 +2,9 @@
 title: "2025-2509_07360-quantum-phases-in-twisted-homobilayer-transition-metal-dicha"
 type: "papers"
 created: "2026-09-26T23:26:40Z"
-updated: "2026-10-10T10:54:33Z"
+updated: "2026-10-23T18:56:26Z"
 tags: []
-related: ["2509.07360", "general-mos2-20260905", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2509.07360", "general-mos2-20260905", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2025-2509.07360-quantum-phases-in-twisted-homobilayer-transition-metal-dicha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -148,6 +148,7 @@ digest_level: "fulltext"
 
 - [[2509.07360]]
 - [[general-mos2-20260905]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子度规]]

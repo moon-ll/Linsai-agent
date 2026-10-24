@@ -2,9 +2,9 @@
 title: "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals"
 type: "papers"
 created: "2026-09-16T10:51:22Z"
-updated: "2026-09-29T10:58:22Z"
+updated: "2026-10-22T18:56:50Z"
 tags: ["拓扑半金属", "高次谐波产生", "双圆极化泵浦-探测", "手性动力学", "光波电子学", "亚周期动力学"]
-related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2608.16226", "2608.20306", "2609.06119", "Weyl 半金属", "arpes", "pump-probe", "structured light", "光波电子学", "双圆极化场（bicircular field）", "强场超快", "强场驱动 HHG", "手性量子动力学", "电子-空穴退相干", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2608.16226", "2608.20306", "2609.06119", "Weyl 半金属", "arpes", "pump-probe", "structured light", "光波电子学", "双圆极化场（bicircular field）", "强场超快", "强场驱动 HHG", "手性量子动力学", "电子-空穴退相干", "能谷电子学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.06119-helicity-engineered-nonlinear-optical-responses-in.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -140,6 +140,7 @@ Gap: 双色圆偏（bicircular）已在原子/气体/固体 HHG 中广泛用作�
 - [[强场驱动 HHG]]
 - [[手性量子动力学]]
 - [[电子-空穴退相干]]
+- [[能谷电子学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

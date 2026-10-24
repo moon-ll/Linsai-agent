@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2605_27543-atomic-scale-observation-of-symmetry-breaking-in-altermagnet"
 type: "papers"
 created: "2026-08-29T06:15:05Z"
-updated: "2026-09-26T04:59:58Z"
+updated: "2026-10-23T18:56:53Z"
 tags: []
-related: ["arpes", "强场超快", "高次谐波产生"]
+related: ["arpes", "二次谐波产生", "反常霍尔效应", "强场超快", "高次谐波产生"]
 source_raw: "2026-2605.27543-atomic-scale-observation-of-symmetry-breaking-in-altermagnet.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Atomic-Scale Observation of Symmetry Breaking in Altermagnetic MnTe
@@ -68,13 +64,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -97,3 +86,13 @@ digest_level: "fulltext"
 **适用边界**：全部表征为静态/准静态，无超快时间分辨；Cm 相的非相对论 s 波只能解释面内磁化——实验观测的沿 c 轴弱铁磁矩仍需 SOC 诱导倾斜解释；d 波与 s 波贡献尚未被实验独立分离定量；铁电-交变磁的电场可逆切换阈值与动力学未量化；MC 相（P2₁/m）杂质邻近层交变磁序被破坏的层间尺度仅给出定性描述。
 **代表作**：本页题录（arXiv 2605.27543，交变磁 MnTe 对称性破缺原子尺度观测）。对强场光谱的含义：本征反演破缺允许偶次谐波——MnTe 的 HHG 选择定则须按 Cmc21/Amm2/Cm 畴结构重估，偶/奇次比可作畴比例的原位读出量。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[二次谐波产生]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

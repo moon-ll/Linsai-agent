@@ -2,9 +2,9 @@
 title: "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula"
 type: "papers"
 created: "2026-09-26T13:56:47Z"
-updated: "2026-10-03T10:55:42Z"
+updated: "2026-10-23T18:57:13Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "拓扑绝缘体"]
+related: ["key-transient-quantum-phase-optical-20260726", "反常霍尔效应", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,13 +62,6 @@ digest_level: "abstract"
   - 原始材料：2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula.md
   - 蒸馏时间：2026-09-26T13:56:16Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +78,12 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'精读时必须逐项补齐，禁止沿用摘要模糊表述'），泵浦参数（波长/强度/脉宽）、测量手段（输运 vs 超快光谱）、Floquet 能隙大小、温度条件均未给出；Floquet 态寿命与退相干通道、瞬态控制时间窗口未知；观测的是输运响应还是真正拓扑不变量待确认；向关联体系（moiré）的推广与谷极化电流作为 HHG/瞬态吸收互补读出的可行性待评估。
 **代表作**：Optical control of electrons in a Floquet topological insulator（圆偏飞秒 × 石墨烯 Floquet 拓扑态，Nature Physics, s41567-026-03429-7, 2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+<!-- /linsai-wikilinks -->

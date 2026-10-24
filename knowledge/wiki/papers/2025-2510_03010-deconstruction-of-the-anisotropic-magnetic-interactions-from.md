@@ -1,18 +1,16 @@
 ---
-
 title: "2025-2510_03010-deconstruction-of-the-anisotropic-magnetic-interactions-from"
 type: "papers"
 created: "2026-09-26T04:57:38Z"
-updated: "2026-09-26T04:59:05Z"
+updated: "2026-10-22T18:56:23Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "强场超快"]
 source_raw: "2025-2510.03010-deconstruction-of-the-anisotropic-magnetic-interactions-from.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -68,13 +66,6 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-26T04:57:19Z
   - 备注：摘要级蒸馏（digest_level=abstract），置信度相应下调；建议排入全文精读队列。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +82,12 @@ digest_level: "abstract"
 **适用边界**：摘要级蒸馏（本页自注'仅基于一句话摘要、未读全文、引用前必须核对'），g 因子与交换各向异性具体数值、动量/偏振依赖均未给出、不虚构；是否含自旋轨道耦合及 Rashba 劈裂在自旋翻转跃迁中的体现待确认；与 DFT/HSE 带隙值的一致性、层数演化（少层器件）未查；自旋翻转跃迁的振子强度/偏振选择定则未给。
 **代表作**：从范德华反铁磁体中自旋纠缠光学激发解构各向异性磁相互作用（MnPS₃/NiPS₃ QSGW，arXiv:2510.03010，2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

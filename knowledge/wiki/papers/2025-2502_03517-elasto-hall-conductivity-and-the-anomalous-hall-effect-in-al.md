@@ -2,9 +2,9 @@
 title: "2025-2502_03517-elasto-hall-conductivity-and-the-anomalous-hall-effect-in-al"
 type: "papers"
 created: "2026-09-26T13:59:35Z"
-updated: "2026-09-28T04:58:40Z"
+updated: "2026-10-23T18:56:15Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "固体高次谐波", "固体高次谐波产生", "电荷密度波", "高次谐波产生"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "电荷密度波", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2025-2502.03517-elasto-hall-conductivity-and-the-anomalous-hall-effect-in-al.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,17 +68,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[电荷密度波]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -98,3 +87,17 @@ digest_level: "fulltext"
 **适用边界**：弹性霍尔电导尚未被实验直接测量；定量预言基于低能有效模型，真实材料（La₂O₃Mn₂Se₂ 族等）需第一性验证；模型简化 [H,σ_z]=0 使波函数畸变对压磁贡献消失，其他体系未必成立；'最优 e²/ℏ'是 N_z<N_c、Dirac 点主导区间结论，外推具体材料不得夸大；非弹性/交流应变响应、磁振子/声子通道、无序/有限温/多畴效应均未处理；立方系偶宇称时间反演奇序参量例外的对称性起源待深挖。
 **代表作**：Elasto-Hall 电导与交变磁体中的反常霍尔效应（arXiv:2502.03517，蒸馏自全文 deep-read）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[电荷密度波]]
+- [[非线性霍尔效应]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

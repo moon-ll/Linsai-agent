@@ -2,9 +2,9 @@
 title: "2026-2606_12353-gate-tunable-spin-valley-transport-via-carrier-vel"
 type: "papers"
 created: "2026-08-29T16:57:07Z"
-updated: "2026-09-28T04:59:55Z"
+updated: "2026-10-22T18:56:39Z"
 tags: []
-related: ["Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$", "强场超快", "莫尔超晶格", "贝里联络", "量子度规"]
+related: ["Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$", "强场超快", "能谷电子学", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2026-2606.12353-gate-tunable-spin-valley-transport-via-carrier-vel.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,15 +94,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -123,3 +114,14 @@ digest_level: "fulltext"
 **适用边界**：速度比为静态参数（飞秒动态调制/非平衡输运未做）；零温、干净、无限宽条带假设（声子/杂质/边界粗糙度对共振峰与极化度的抹平、弹道-扩散 crossover 未放松）；M_s/M_v 为唯象参数（真实磁性衬底/交变磁近邻未含）；Berry 曲率与量子度规隐含于色散但未显式计算其贡献；圆偏振光选择性激发未纳入。
 **代表作**：Gate-tunable spin-valley transport via carrier velocity in monolayer WSe₂（arXiv:2606.12353）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

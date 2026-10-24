@@ -1,22 +1,16 @@
 ---
-
-
 title: "磁性调控单层 WSe₂ 中的 Goos-Hänchen 位移与群延迟时间：论文精读笔记"
 type: "papers"
 created: "2026-08-15T21:33:36Z"
-updated: "2026-09-26T05:00:15Z"
+updated: "2026-10-22T18:56:43Z"
 tags: ["能谷电子学", "Goos-Hänchen位移", "群延迟时间", "WSe₂", "自旋-能谷锁定", "磁势垒", "2D材料输运"]
-related: ["2D材料超快动力学", "RABBITT", "Wigner时间延迟", "arpes", "general-quantum-geometry-inversion-20260726", "光致规范场", "贝里曲率", "量子几何反演"]
+related: ["2D材料超快动力学", "RABBITT", "Wigner时间延迟", "arpes", "general-quantum-geometry-inversion-20260726", "光致规范场", "能谷电子学", "贝里曲率", "量子几何反演"]
 source_raw: "2026-2607.08315-magnetic-control-of-goos-hänchen-shifts-and-group-.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # Magnetic control of Goos-Hänchen shifts and group delay time in monolayer WSe₂（arXiv:2607.08315）
@@ -68,18 +62,6 @@ review_status: "pending"
 - 原始材料：2026-2607.08315-magnetic-control-of-goos-hänchen-shifts-and-group-.md
 - 蒸馏时间：2026-08-15T21:33:36Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2D材料超快动力学]]
-- [[RABBITT]]
-- [[Wigner时间延迟]]
-- [[arpes]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[光致规范场]]
-- [[贝里曲率]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +72,17 @@ review_status: "pending"
 **适用边界**：题录级薄页（82 行、digest_level=none、deepxiv 0.5、纯理论数值工作），四维参数扫描的具体数值页面未给出、本卡不虚构；磁势垒对应实验磁场可行性未讨论；无序/声子/有限温度/退相干未含（共振振荡在实际器件中可能被洗掉）；单粒子 Dirac 图像与激子主导的光学响应的适用范围未界定；反常横向位移（Berry 曲率/side-jump 修正）是否包含未明。
 **代表作**：Fattasse, El Aitouni, Mekkaoui（arXiv 2607.08315）。强场接口：自旋-能谷分辨 GDT 本质是 Wigner 延迟（千阿秒–飞秒量级，trARPES/阿秒干涉原则上可测）；静态磁势垒可由圆偏光 Stark/Floquet 光致规范场替代 → 相干波包动力学问题。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2D材料超快动力学]]
+- [[RABBITT]]
+- [[Wigner时间延迟]]
+- [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[光致规范场]]
+- [[能谷电子学]]
+- [[贝里曲率]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

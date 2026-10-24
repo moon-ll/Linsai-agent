@@ -2,9 +2,9 @@
 title: "Symmetry-Engineered Nonlinear Hall Response and Optical Response in Strained Monolayer Janus AsTeBr"
 type: "papers"
 created: "2026-09-29T10:53:42Z"
-updated: "2026-10-03T10:55:40Z"
+updated: "2026-10-23T18:57:02Z"
 tags: ["Janus单层", "应变工程", "贝里曲率偶极", "非线性霍尔效应", "对称性破缺", "强场超快相关"]
-related: ["Janus材料", "key-transient-quantum-phase-optical-20260726", "对称性工程", "强场超快", "瞬态量子相干光学探测", "贝里曲率偶极", "非线性霍尔响应", "高次谐波产生"]
+related: ["Janus材料", "key-transient-quantum-phase-optical-20260726", "二次谐波产生", "对称性工程", "强场超快", "瞬态量子相干光学探测", "贝里曲率偶极", "非线性霍尔响应", "高次谐波产生"]
 source_raw: "2026-2607.17385-symmetry-engineered-nonlinear-hall-response-and-optical-resp.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -53,18 +53,6 @@ review_status: "pending"
 - 关联提案：key-transient-quantum-phase-optical-20260726
 - arXiv ID：2607.17385
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Janus材料]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[对称性工程]]
-- [[强场超快]]
-- [[瞬态量子相干光学探测]]
-- [[贝里曲率偶极]]
-- [[非线性霍尔响应]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +70,17 @@ review_status: "pending"
 **适用边界**：摘要级页面（digest_level=abstract），2% 最优值的物理起源（BCD 峰值/带隙闭合临界/应变诱导能带交叉）未明；温度与无序鲁棒性（衬底应力/热涨落稀释 C₁ 纯度、BCD 室温可观测性）未验证；'光学响应'具体指 SHG 还是线性吸收、SHG 张量与 BCD 的定量映射是否存在未确认；SOC 是否纳入计算未提及（Janus 体系 SOC 通常不可忽略）；平衡态响应为主、时间分辨 BCD 动力学与应变-退应变滞后效应未讨论；与少层 TMD/Dirac-Weyl 半金属既有 BCD 实验体系的迁移率/载流子寿命对比缺失。
 **代表作**：Symmetry-Engineered Nonlinear Hall Response and Optical Response in Strained Monolayer Janus AsTeBr（arXiv:2607.17385，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Janus材料]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[二次谐波产生]]
+- [[对称性工程]]
+- [[强场超快]]
+- [[瞬态量子相干光学探测]]
+- [[贝里曲率偶极]]
+- [[非线性霍尔响应]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

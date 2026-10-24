@@ -2,9 +2,9 @@
 title: "2025-2502_14128-nonlinear-optical-responses-and-quantum-geometric-phases-in"
 type: "papers"
 created: "2026-09-26T13:36:01Z"
-updated: "2026-09-28T04:58:41Z"
+updated: "2026-10-23T18:56:16Z"
 tags: []
-related: ["Berry曲率", "Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems", "RABBITT", "general-quantum-geometry-inversion-20260726", "强关联体系", "强场超快", "量子度规", "高次谐波产生"]
+related: ["Berry曲率", "Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems", "RABBITT", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "强关联体系", "强场超快", "量子度规", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2025-2502.14128-nonlinear-optical-responses-and-quantum-geometric-phases-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,18 +121,6 @@ I now have full information about the paper. Let me compile the structured notes
 
 — 完 —
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems]]
-- [[RABBITT]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -153,3 +141,18 @@ I now have full information about the paper. Let me compile the structured notes
 **适用边界**：数值验证仅 Lennard-Jones 简单体系（真实多带材料/紧束缚模型的 Ward 恒等式逐条检验与瞬子 HHG 公式第一性原理验证缺失）；全文公式多处 OCR 乱码（引用具体系数需回查 arXiv 原文）；碰撞积分几何修正为单圈（强关联/含散射 HHG 未处理）；基于 Keldysh 平衡/近平衡展开（Floquet 周期驱动兼容性未明确）；v1 尚未正式发表；瞬子 HHG 缺与 CrSb/MnTe 等交变磁 HHG 实验的直接比较。
 **代表作**：Wu & Li, Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems（arXiv:2502.14128）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems]]
+- [[RABBITT]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[二次谐波产生]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

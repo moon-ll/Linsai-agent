@@ -2,9 +2,9 @@
 title: "2026-2604_21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence"
 type: "papers"
 created: "2026-09-27T02:11:40Z"
-updated: "2026-09-29T18:57:28Z"
+updated: "2026-10-23T18:56:49Z"
 tags: []
-related: ["2604.21021", "Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "量子度规"]
+related: ["2604.21021", "Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "量子度规"]
 source_raw: "2026-2604.21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -162,5 +162,6 @@ merged_from: ["wiki/papers/2604.21021.md"]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

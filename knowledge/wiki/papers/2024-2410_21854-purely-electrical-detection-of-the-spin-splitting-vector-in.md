@@ -2,9 +2,9 @@
 title: "2024-2410_21854-purely-electrical-detection-of-the-spin-splitting-vector-in"
 type: "papers"
 created: "2026-08-30T04:50:37Z"
-updated: "2026-10-11T04:53:53Z"
+updated: "2026-10-23T18:56:08Z"
 tags: []
-related: ["2410.21854", "MnPS3", "交变磁体"]
+related: ["2410.21854", "MnPS3", "交变磁体", "反常霍尔效应"]
 source_raw: "2024-2410.21854-purely-electrical-detection-of-the-spin-splitting-vector-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -252,4 +252,5 @@ p 波磁体（动量依赖能带、零净磁化，时间反演对称性保持）
 - [[2410.21854]]
 - [[MnPS3]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 <!-- /linsai-wikilinks -->

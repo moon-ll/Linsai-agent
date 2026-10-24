@@ -2,9 +2,9 @@
 title: "2021-2112_01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr"
 type: "papers"
 created: "2026-08-29T08:06:49Z"
-updated: "2026-10-11T04:53:48Z"
+updated: "2026-10-23T18:55:52Z"
 tags: []
-related: ["2112.01745", "general-ssh-weyl-20260920", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2112.01745", "general-ssh-weyl-20260920", "交变磁体", "反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2112.01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -217,6 +217,7 @@ Dirac→Weyl 转变需破缺 IS 或 𝒯。拓扑绝缘体 HHG 实验已表明�
 - [[2112.01745]]
 - [[general-ssh-weyl-20260920]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]

@@ -2,9 +2,9 @@
 title: "2026-2607_02114-plaid-like-spin-splitting-and-chirality-of-magnon-bands-in-a"
 type: "papers"
 created: "2026-09-26T11:10:59Z"
-updated: "2026-09-28T05:00:01Z"
+updated: "2026-10-23T18:57:00Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2607.02114-plaid-like-spin-splitting-and-chirality-of-magnon-bands-in-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -74,12 +74,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -101,3 +95,11 @@ digest_level: "fulltext"
 **适用边界**：CW 稳态测量（手性磁振子寿命、超短脉冲激发非平衡动力学、THz 泵浦开关未触及）；Raman 强度不平衡受散射截面与 Raman 顶点结构影响（有限自旋极化是手性存在证据而非强度定量）；单晶仅 ~1 mm³（体探针受限、Raman 路线互补）；磁振子能带拓扑（spin-space group）未深入。
 **代表作**：arXiv 2607.02114（MnTe₂ 手性磁振子）。价值：无需中子/同步辐射的桌面光学路径读出非共线交错磁动量依赖自旋织构——RCD + 偏振图案旋转降低是 d 波交错磁序参量的光学指纹，可迁移至超快泵浦-探测读出方案。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2609_04883-spin-point-group-classification-of-multipoles-for-nonrelativ"
 type: "papers"
 created: "2026-09-25T18:10:12Z"
-updated: "2026-09-28T05:00:20Z"
+updated: "2026-10-23T18:57:10Z"
 tags: []
-related: ["MnPS3", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["MnPS3", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2609.04883-spin-point-group-classification-of-multipoles-for-nonrelativ.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,15 +95,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -124,3 +115,14 @@ digest_level: "fulltext"
 **适用边界**：仅非相对论极限（SOC 有限时活性多极从双轨到 MPG 单轨的连续演化与微扰修正未处理）；给出对称性允许性而非响应强度（真实 HHG 信号依赖能带细节/偶极矩阵元/动力学对称性）；仅覆盖非磁+共线 154 个（共面/非共面 SPG 及 598 中其余待续）；基于体相点群（表面/界面/莫尔对称性降低后需重推）；静态分类（强场超快激发下多极矩动力学未展开）。
 **代表作**：Ogawa & Hayami, 自旋点群下的多极矩完整分类：非相对论共线磁体的对称性语言（arXiv:2609.04883）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

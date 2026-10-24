@@ -2,9 +2,9 @@
 title: "2026-2606_15666-van-der-waals-engineering-of-valley-polarization-i"
 type: "papers"
 created: "2026-08-29T18:09:14Z"
-updated: "2026-09-28T04:59:55Z"
+updated: "2026-10-22T18:56:40Z"
 tags: []
-related: ["dmft", "交变磁体", "莫尔超晶格", "量子度规"]
+related: ["dmft", "交变磁体", "能谷电子学", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2606.15666-van-der-waals-engineering-of-valley-polarization-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,14 +83,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[dmft]]
-- [[交变磁体]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -112,3 +104,13 @@ digest_level: "fulltext"
 **适用边界**：纯第一性原理预测（V₂O₃/WSe₂ 堆垛无实验报道；二维 V₂O₃ 单层可控制备未验证）；38.61 T 等效磁场为定性度量（界面杂化改变轨道特征、不能套用 pristine WSe₂ 的 L_z）；U_eff=3.68 eV 单一取值（V₂O₃ 强关联基态的可靠性需 HSE06/GW/DMFT 对照）；带隙仅 0.03 eV（近半金属，室温开关比存疑）；能谷极化弛豫/超快动力学未涉及。
 **代表作**：本页题录（arXiv 2606.15666，V₂O₃ 磁近邻工程 WSe₂ 谷极化）。强场接口：零磁场下 K± 谷已劈裂 → 圆偏强场 HHG 中两谷阈值/相位/偶极选择定则不再简并，谐波产额不对称可全光学反演磁近邻有效场。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[dmft]]
+- [[交变磁体]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

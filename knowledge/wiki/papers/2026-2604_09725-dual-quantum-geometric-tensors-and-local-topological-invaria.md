@@ -2,9 +2,9 @@
 title: "2026-2604_09725-dual-quantum-geometric-tensors-and-local-topological-invaria"
 type: "papers"
 created: "2026-09-26T22:53:47Z"
-updated: "2026-09-28T10:52:54Z"
+updated: "2026-10-22T18:56:33Z"
 tags: []
-related: ["2604.09725", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2604.09725", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2604.09725-dual-quantum-geometric-tensors-and-local-topological-invaria.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,4 +146,5 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子度规]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

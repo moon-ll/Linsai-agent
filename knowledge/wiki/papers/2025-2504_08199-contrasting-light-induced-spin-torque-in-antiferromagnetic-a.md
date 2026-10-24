@@ -2,9 +2,9 @@
 title: "2025-2504_08199-contrasting-light-induced-spin-torque-in-antiferromagnetic-a"
 type: "papers"
 created: "2026-08-29T11:12:01Z"
-updated: "2026-10-04T04:54:17Z"
+updated: "2026-10-23T18:56:18Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "贝里联络", "量子度规"]
+related: ["反常霍尔效应", "强场超快", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2025-2504.08199-contrasting-light-induced-spin-torque-in-antiferromagnetic-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,6 +90,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[贝里联络]]

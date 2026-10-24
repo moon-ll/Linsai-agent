@@ -2,9 +2,9 @@
 title: "2025-2510_14899-electric-field-controlled-second-order-anomalous-hall-effect"
 type: "papers"
 created: "2026-09-27T00:26:58Z"
-updated: "2026-09-28T04:59:07Z"
+updated: "2026-10-23T18:56:29Z"
 tags: []
-related: ["2510.14899", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "量子度规"]
+related: ["2510.14899", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2510.14899-electric-field-controlled-second-order-anomalous-hall-effect.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,16 +104,6 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read），arXiv:2510.14899v1 [cond-mat.mes-hall]（2025-10-16）
   - ⚠ 元数据不一致（按纪律原样标注，不擅自修正）：frontmatter 记录作者为 "Srimayi Korrapati, Snehasish Nandy, et al."，但论文全文署名实为 **Arnob Mukherjee, Biplab Sanyal, Annica M. Black-Schaffer, Ankita Bhattacharya**（Uppsala University）；DOI 字段为空。笔记内容以全文为准。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.14899]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -130,3 +120,16 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法卡开头（参数与结果数值被截断）；半经典玻尔兹曼+量子几何张量框架；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2510.14899）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.14899]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

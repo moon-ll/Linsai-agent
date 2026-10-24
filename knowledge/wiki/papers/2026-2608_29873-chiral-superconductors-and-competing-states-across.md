@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2608_29873-chiral-superconductors-and-competing-states-across"
 type: "papers"
 created: "2026-09-05T04:51:29Z"
-updated: "2026-09-26T05:00:35Z"
+updated: "2026-10-22T18:56:49Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "能谷电子学"]
 source_raw: "2026-2608.29873-chiral-superconductors-and-competing-states-across.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -74,11 +72,6 @@ digest_level: "abstract"
   - 原始材料：2026-2608.29873-chiral-superconductors-and-competing-states-across.md
   - 蒸馏时间：2026-09-05T04:50:30Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +89,10 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'需读原文确认'），量子振荡测量温区、两个超导区具体 Tc 数值与磁场抑制标度均未给出、不虚构；有效质量'显著增强'为定性表述（是否逼近发散、平带模型定量拟合待正文）；微观配对机制（声子/密度波涨落/纯几何效应）无定论；手征性的实验签名（磁滞/Kerr 响应）未说明；Lifshitz 边界两侧动力学响应是否对称、慢动力学的非平衡直接观测为开放超快问题。
 **代表作**：手征超导体与菱方五层石墨烯 Lifshitz 相变附近的竞争态（arXiv:2608.29873，deepxiv 0.5）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[能谷电子学]]
+<!-- /linsai-wikilinks -->

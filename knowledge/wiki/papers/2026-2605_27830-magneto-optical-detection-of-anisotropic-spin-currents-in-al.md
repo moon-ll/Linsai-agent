@@ -2,9 +2,9 @@
 title: "2026-2605_27830-magneto-optical-detection-of-anisotropic-spin-currents-in-al"
 type: "papers"
 created: "2026-08-29T06:50:26Z"
-updated: "2026-09-28T04:59:50Z"
+updated: "2026-10-23T18:56:53Z"
 tags: []
-related: ["2605.27830", "Berry曲率", "Kubo公式", "Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2", "arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2605.27830", "Berry曲率", "Kubo公式", "Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2", "arpes", "general-new-idea-20260822", "二次谐波产生", "交变磁体", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场超快", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.27830-magneto-optical-detection-of-anisotropic-spin-currents-in-al.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,23 +146,6 @@ merged_from: ["wiki/papers/2605.27830.md"]
 
 来源：[arXiv:2605.27830](https://arxiv.org/abs/2605.27830) | 全文 PDF：https://arxiv.org/pdf/2605.27830（本地提取文本：/tmp/paper_2605.27830/fulltext.txt）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2605.27830]]
-- [[Berry曲率]]
-- [[Kubo公式]]
-- [[Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -184,3 +167,23 @@ merged_from: ["wiki/papers/2605.27830.md"]
 **适用边界**：MOKE 测量在 4 K（T_N ~500 K 的室温行为未测）；θ_SH 与 λ_s 存在权衡无法独立解耦；MOKE 角依赖偏离理想 cosθ（低对称面 + 有限 NA 混合）；未直接成像 Néel 序本身（ASSE 与应变纳米域共存为最自洽解释）；非磁 (101) 面 C₂v 禁止 Rashba 劈裂是该排除论证的前提。
 **代表作**：Lee et al.（首尔国立大学/Cornell/明尼苏达），arXiv:2605.27830 (2026)，45 页含 Methods。核心结论：电流沿 [010] 出平面自旋增强、沿 [1̄01] 抑制的方向选择性只能由 ASSE 解释；应变在'应已弛豫'的 12 nm 厚膜中以纳米畴持存。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2605.27830]]
+- [[Berry曲率]]
+- [[Kubo公式]]
+- [[Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[二次谐波产生]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

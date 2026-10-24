@@ -2,9 +2,9 @@
 title: "2024-2405_03557-description-of-two-dimensional-altermagnetism-categorization"
 type: "papers"
 created: "2026-09-26T13:34:42Z"
-updated: "2026-09-28T04:58:21Z"
+updated: "2026-10-23T18:56:01Z"
 tags: []
-related: ["2405.03557", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2405.03557", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2024-2405.03557-description-of-two-dimensional-altermagnetism-categorization.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,6 +101,7 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

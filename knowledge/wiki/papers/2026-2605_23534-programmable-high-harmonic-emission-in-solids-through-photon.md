@@ -2,9 +2,9 @@
 title: "固体中通过光子路径实现可编程高次谐波发射"
 type: "papers"
 created: "2026-08-28T10:45:30Z"
-updated: "2026-09-28T04:59:48Z"
+updated: "2026-10-22T18:56:36Z"
 tags: ["高次谐波", "固体HHG", "光子路径", "强场超快", "可编程发射", "能带工程"]
-related: ["2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo", "2605.23534", "2605.28236", "general-moire-strong-field-probe-20260726", "三步模型", "光子路径理论", "固体高次谐波", "强场超快", "相位匹配", "能带结构调控", "莫尔强场探测", "莫尔超晶格", "阿秒固体"]
+related: ["2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo", "2605.23534", "2605.28236", "general-moire-strong-field-probe-20260726", "三步模型", "光子路径理论", "固体高次谐波", "强场超快", "相位匹配", "能带结构调控", "能谷电子学", "莫尔强场探测", "莫尔超晶格", "阿秒固体"]
 source_raw: "2026-2605.23534-programmable-high-harmonic-emission-in-solids-through-photon.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -105,23 +105,6 @@ Gap：虽然已有大量工作展示了固体HHG的调制（双色彩、热载�
 - [arXiv 2605.23534](https://arxiv.org/abs/2605.23534)
 - 导入自 hermes 深度分析（2026-08-14T11:27:57Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo]]
-- [[2605.23534]]
-- [[2605.28236]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[三步模型]]
-- [[光子路径理论]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[能带结构调控]]
-- [[莫尔强场探测]]
-- [[莫尔超晶格]]
-- [[阿秒固体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -143,3 +126,22 @@ Gap：虽然已有大量工作展示了固体HHG的调制（双色彩、热载�
 **适用边界**：控制场为微扰量级（弱控制场假设下路径反相图像成立）；非 CEP 稳定配置；载流子诱导退相（T₂ 随载流子密度下降）在 Si 中压制路径复活实现稳健开关——退相主导时'路径编程'图像需谨慎；BaF₂ 中长寿命光学声子调制提供额外自由度但机制独立；q_eff 标度对量子光驱动（压缩态修正）尚未建立。
 **代表作**：van Essen, Cárdenas, Jiménez-Galán, Kraus, Silva 等（arXiv 2605.23534，hermes 深度分析导入）。核心结论：q_eff 是固体 HHG 调制的普适'编程参数'，参量/非参量相位通道可由调制对称性无需微观建模直接实验区分。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo]]
+- [[2605.23534]]
+- [[2605.28236]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[三步模型]]
+- [[光子路径理论]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[能带结构调控]]
+- [[能谷电子学]]
+- [[莫尔强场探测]]
+- [[莫尔超晶格]]
+- [[阿秒固体]]
+<!-- /linsai-wikilinks -->

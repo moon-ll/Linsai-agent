@@ -2,9 +2,9 @@
 title: "2021-1910_07893-observation-of-interband-collective-excitations-in-twisted-b"
 type: "papers"
 created: "2026-08-29T04:00:18Z"
-updated: "2026-09-28T04:58:09Z"
+updated: "2026-10-23T18:55:51Z"
 tags: []
-related: ["1910.07893", "2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to", "Chern数", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["1910.07893", "2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to", "Chern数", "general-moire-strong-field-probe-20260726", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2021-1910.07893-observation-of-interband-collective-excitations-in-twisted-b.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -299,6 +299,7 @@ merged_from: ["wiki/papers/1910.07893.md", "wiki/papers/2021-1910_07893-collecti
 - [[Chern数]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子度规]]

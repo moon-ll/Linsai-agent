@@ -2,9 +2,9 @@
 title: "Monkhorst-Pack k点与截断能收敛的高通量DFT标定及机器学习预测"
 type: "papers"
 created: "2026-10-08T18:50:54Z"
-updated: "2026-10-08T18:54:15Z"
+updated: "2026-10-23T18:55:49Z"
 tags: ["DFT收敛性", "k点网格", "截断能", "机器学习势", "高通量计算", "MPX3", "二维材料"]
-related: ["Berry曲率", "MnPS3", "MnPS3家族", "Monkhorst-Pack网格", "Rashba能带", "平面波截断能", "强场超快", "高通量DFT"]
+related: ["Berry曲率", "MnPS3", "MnPS3家族", "Monkhorst-Pack网格", "Rashba能带", "二次谐波产生", "平面波截断能", "强场超快", "高通量DFT"]
 source_raw: "2019-1809.01753-convergence-and-machine-learning-predictions-of-monkhorst-pa.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -55,18 +55,6 @@ review_status: "pending"
 - 作者/年份：Choudhary, Tavazza (2019)
 - 蒸馏时间：2026-10-08T18:50:54Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[MnPS3家族]]
-- [[Monkhorst-Pack网格]]
-- [[Rashba能带]]
-- [[平面波截断能]]
-- [[强场超快]]
-- [[高通量DFT]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +73,17 @@ review_status: "pending"
 **适用边界**：页面自注摘要为空、未读全文：具体收敛判据（总能量/力阈值）、ML 特征描述符类型、训练集是否覆盖磁性 2D 材料（自旋极化+SOC 下 k 点收敛行为可能不同）均未知；Rashba 劈裂为 meV 级敏感量，标准 meV/atom 收敛判据是否足够需另行评估；是否提供公开参数表/查询工具未确认。
 **代表作**：K. Choudhary, F. Tavazza (NIST), Convergence and machine learning predictions of Monkhorst-Pack k-points and plane-wave cut-off energy in DFT, arXiv:1809.01753 (2019)
 *方法卡回补 2026-10-08*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[MnPS3家族]]
+- [[Monkhorst-Pack网格]]
+- [[Rashba能带]]
+- [[二次谐波产生]]
+- [[平面波截断能]]
+- [[强场超快]]
+- [[高通量DFT]]
+<!-- /linsai-wikilinks -->

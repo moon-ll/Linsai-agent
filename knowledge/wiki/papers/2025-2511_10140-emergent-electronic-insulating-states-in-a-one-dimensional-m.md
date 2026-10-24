@@ -2,9 +2,9 @@
 title: "2025-2511_10140-emergent-electronic-insulating-states-in-a-one-dimensional-m"
 type: "papers"
 created: "2026-08-29T04:47:09Z"
-updated: "2026-09-28T04:59:11Z"
+updated: "2026-10-22T18:56:24Z"
 tags: []
-related: ["2511.10140", "Berry曲率", "Wannier函数", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.10140", "Berry曲率", "Wannier函数", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "能谷电子学", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.10140-emergent-electronic-insulating-states-in-a-one-dimensional-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -173,19 +173,6 @@ merged_from: ["wiki/papers/2511.10140.md"]
 
 **备注：** 本论文于2025年11月13日提交，与之高度相关的另一篇论文（arXiv:2511.12655，Chen et al.）于2025年11月16日提交，两项工作均使用CNT/hBN一维莫尔超晶格但侧重点不同（Bi et al.聚焦于绝缘态的涌现机制，Chen et al.聚焦于Luttinger液体物理的可调性），建议合并阅读以获得更完整的一维莫尔物理图景。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.10140]]
-- [[Berry曲率]]
-- [[Wannier函数]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -203,3 +190,18 @@ merged_from: ["wiki/papers/2511.10140.md"]
 **适用边界**：L_m~14 nm 为假设（非直接测量）；页面提取限方法节（绝缘态能标数值在结果）；控制器件 (16,16) 尺度不同（L~500 nm）。
 **代表作**：本文（arXiv:2511.10140）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.10140]]
+- [[Berry曲率]]
+- [[Wannier函数]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[电荷密度波]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

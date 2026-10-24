@@ -2,9 +2,9 @@
 title: "基于自旋空间群的磁性序统一对称性分类：共面偶波相的预言"
 type: "papers"
 created: "2026-10-01T04:57:03Z"
-updated: "2026-10-01T05:01:26Z"
+updated: "2026-10-23T18:56:34Z"
 tags: ["papers", "自旋空间群", "磁性对称性", "偶波磁相", "反铁磁", "MnPS3", "Berry曲率"]
-related: ["Berry曲率", "Berry曲率光学响应", "MnPS3", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "共面偶波磁相", "强场超快", "强场超快磁相变", "自旋空间群 SSG"]
+related: ["Berry曲率", "Berry曲率光学响应", "MnPS3", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "共面偶波磁相", "反常霍尔效应", "强场超快", "强场超快磁相变", "自旋空间群 SSG"]
 source_raw: "2025-2512.08901-a-unified-symmetry-classification-of-magnetic-orders-via-spi.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -62,19 +62,6 @@ review_status: "pending"
 - 关联提案：`general-berry-mnps3-rashba-20260816`
 - 蒸馏时间：2026-10-01T04:57:03Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Berry曲率光学响应]]
-- [[MnPS3]]
-- [[Rashba自旋轨道耦合]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[共面偶波磁相]]
-- [[强场超快]]
-- [[强场超快磁相变]]
-- [[自旋空间群 SSG]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +78,18 @@ review_status: "pending"
 **适用边界**：摘要级页面（digest_level=abstract），材料载体不明——共面偶波相是否已在已知材料中识别或仅纯理论预言未给；'偶波'的精确阶数（二阶 vs 四阶）与具体 SSG 表示的对应需正文确认；超快可及性（皮秒-飞秒诱导的相变势垒/寿命/相干性）未评估；与 Watanabe 等自旋空间群反常霍尔工作的呼应或分歧待核对；对 SOC 强度/维度/晶体场的依赖阈值未知。
 **代表作**：Xiao, Jiang 等, 基于自旋空间群的磁性序统一对称性分类：共面偶波相的预言（arXiv:2512.08901，2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Berry曲率光学响应]]
+- [[MnPS3]]
+- [[Rashba自旋轨道耦合]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[共面偶波磁相]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[强场超快磁相变]]
+- [[自旋空间群 SSG]]
+<!-- /linsai-wikilinks -->

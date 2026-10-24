@@ -2,9 +2,9 @@
 title: "2026-2601_10183-classification-and-design-of-two-dimensional-altermagnets"
 type: "papers"
 created: "2026-09-25T19:23:40Z"
-updated: "2026-09-28T04:59:28Z"
+updated: "2026-10-23T18:56:40Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "贝里联络", "量子度规", "高次谐波产生"]
+related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "贝里联络", "量子度规", "高次谐波产生"]
 source_raw: "2026-2601.10183-classification-and-design-of-two-dimensional-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,18 +95,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -123,3 +111,17 @@ digest_level: "fulltext"
 **适用边界**：综述+理论分类（无原创实验/数值计算）；忽略平移操作限非共线体系适用性；高通量结果依赖数据库质量。
 **代表作**：本文（arXiv:2601.10183）；工具链：四大数据库 + 无 SOC DFT 验证
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

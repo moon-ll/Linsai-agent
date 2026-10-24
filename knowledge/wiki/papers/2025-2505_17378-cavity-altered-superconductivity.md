@@ -2,9 +2,9 @@
 title: "Cavity-altered superconductivity"
 type: "papers"
 created: "2026-10-05T10:51:37Z"
-updated: "2026-10-05T10:55:13Z"
+updated: "2026-10-23T18:56:20Z"
 tags: ["腔量子电动力学", "强光-物质耦合", "超导", "hBN-双曲声子极化激元", "分子超导体", "超快光学", "近场光学"]
-related: ["BSV-HHG", "pump-probe", "光-物质强耦合", "声子极化激元", "强场超快", "强场驱动", "振动强耦合", "超流密度"]
+related: ["BSV-HHG", "BSV-driven HHG", "pump-probe", "光-物质强耦合", "声子极化激元", "强场超快", "强场驱动", "振动强耦合", "超流密度"]
 source_raw: "2025-2505.17378-cavity-altered-superconductivity.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,18 +51,6 @@ review_status: "pending"
 - arXiv ID：2505.17378
 - 蒸馏时间：2026-10-05T10:51:37Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV-HHG]]
-- [[pump-probe]]
-- [[光-物质强耦合]]
-- [[声子极化激元]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[振动强耦合]]
-- [[超流密度]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +69,17 @@ review_status: "pending"
 **适用边界**：摘要级：超流密度改变的方向与幅度、Tc 是否移动均未给出；热效应 vs 真空修饰（hBN 中红外吸收加热）待原位测温对照；hBN 极化激元穿透深度与分子超导相干长度的比较（长程 vs 界面局域）未判别；强场激发下腔修饰超导基态的鲁棒性为超快应用关键未知。
 **代表作**：Khan, Basov et al., Cavity-altered superconductivity, arXiv:2505.17378 (2025)
 *方法卡回补 2026-10-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-HHG]]
+- [[BSV-driven HHG]]
+- [[pump-probe]]
+- [[光-物质强耦合]]
+- [[声子极化激元]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[振动强耦合]]
+- [[超流密度]]
+<!-- /linsai-wikilinks -->

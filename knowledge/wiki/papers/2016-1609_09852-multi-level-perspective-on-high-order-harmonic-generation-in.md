@@ -2,9 +2,9 @@
 title: "2016-1609_09852-multi-level-perspective-on-high-order-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T18:10:34Z"
-updated: "2026-09-28T04:58:04Z"
+updated: "2026-10-21T18:54:54Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1609.09852", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1609.09852-multi-level-perspective-on-high-order-harmonic-generation-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -172,6 +172,7 @@ $$\tilde{\varepsilon}_n(t) = \varepsilon_n(k(t)) - \frac{1}{2}A^2(t), \quad k(t)
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1609.09852]]
 - [[三步模型]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]

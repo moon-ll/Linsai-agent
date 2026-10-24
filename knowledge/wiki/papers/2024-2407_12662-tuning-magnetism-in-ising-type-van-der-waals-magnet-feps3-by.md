@@ -2,9 +2,9 @@
 title: "2024-2407_12662-tuning-magnetism-in-ising-type-van-der-waals-magnet-feps3-by"
 type: "papers"
 created: "2026-08-29T02:10:05Z"
-updated: "2026-09-28T04:58:25Z"
+updated: "2026-10-23T18:56:04Z"
 tags: []
-related: ["MnPS3", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["MnPS3", "二次谐波产生", "强场超快", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-2407.12662-tuning-magnetism-in-ising-type-van-der-waals-magnet-feps3-by.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,7 +137,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[MnPS3]]
+- [[二次谐波产生]]
 - [[强场超快]]
 - [[莫尔超晶格]]
 - [[量子度规]]
+- [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

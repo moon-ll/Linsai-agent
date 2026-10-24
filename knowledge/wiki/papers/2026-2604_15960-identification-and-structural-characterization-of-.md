@@ -2,9 +2,9 @@
 title: "2026-2604_15960-identification-and-structural-characterization-of-"
 type: "papers"
 created: "2026-08-29T18:05:13Z"
-updated: "2026-09-28T04:59:41Z"
+updated: "2026-10-22T18:56:34Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["强场超快", "能谷电子学", "莫尔超晶格"]
 source_raw: "2026-2604.15960-identification-and-structural-characterization-of-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,12 +78,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -100,3 +94,11 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架（预测精度结果在正文）；合成图像与真实 CVD 样品的域差距。
 **代表作**：本文（arXiv:2604.15960）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

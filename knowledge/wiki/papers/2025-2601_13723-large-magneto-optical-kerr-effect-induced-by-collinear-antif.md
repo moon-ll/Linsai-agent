@@ -2,9 +2,9 @@
 title: "共线反铁磁序诱导的大磁光Kerr效应"
 type: "papers"
 created: "2026-10-16T04:58:28Z"
-updated: "2026-10-16T04:59:12Z"
+updated: "2026-10-23T18:56:35Z"
 tags: ["反铁磁", "磁光Kerr效应", "α-Fe2O3", "时间反演对称破缺", "强场超快", "光学读出"]
-related: ["Berry曲率", "MnPS3", "Rashba效应", "反铁磁自旋电子学", "强场超快", "时间分辨MOKE"]
+related: ["Berry曲率", "MnPS3", "Rashba效应", "光致相变", "反铁磁自旋电子学", "强场超快", "时间分辨MOKE"]
 source_raw: "2025-2601.13723-large-magneto-optical-kerr-effect-induced-by-collinear-antif.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -51,16 +51,6 @@ review_status: "pending"
 - arXiv ID：2601.13723
 - 蒸馏时间：2026-10-16T04:58:28Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[反铁磁自旋电子学]]
-- [[强场超快]]
-- [[时间分辨MOKE]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +67,15 @@ review_status: "pending"
 **适用边界**：摘要级；'巨大'的基准与 Kerr 角具体量级/波长依赖未给出；微观机制（d-d 跃迁 vs 电荷转移能带间贡献）需 DFT+SOC 配合；与 DM引起的弱铁磁通道的分辨在 Morin 转变附近尤其关键；Cr₂O₃/MnO/NiO 等体系的普适性未验证。
 **代表作**：arXiv:2601.13723
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[光致相变]]
+- [[反铁磁自旋电子学]]
+- [[强场超快]]
+- [[时间分辨MOKE]]
+<!-- /linsai-wikilinks -->

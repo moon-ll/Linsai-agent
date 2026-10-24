@@ -2,9 +2,9 @@
 title: "2026-2601_02481-an-altermagnetic-materials-library-in-intercalated-transitio"
 type: "papers"
 created: "2026-08-29T11:20:11Z"
-updated: "2026-09-28T04:59:27Z"
+updated: "2026-10-23T18:56:39Z"
 tags: []
-related: ["arpes", "dmft", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["arpes", "dmft", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2601.02481-an-altermagnetic-materials-library-in-intercalated-transitio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,16 +68,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[dmft]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +85,16 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（材料库筛选结果在正文）；PBE+U=3 eV 统一取值为妥协（部分材料 U=0 无磁矩）；对称性分析忽略 SOC。
 **代表作**：本文（arXiv:2601.02481）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[dmft]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

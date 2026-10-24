@@ -2,9 +2,9 @@
 title: "2025-2511_00979-intrinsic-moiré-higher-order-topology-beyond-effective-moiré"
 type: "papers"
 created: "2026-08-29T04:13:44Z"
-updated: "2026-09-28T04:59:09Z"
+updated: "2026-10-23T18:56:31Z"
 tags: []
-related: ["2511.00979", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.00979", "arpes", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.00979-intrinsic-moiré-higher-order-topology-beyond-effective-moiré.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -192,18 +192,6 @@ merged_from: ["wiki/papers/2511.00979.md"]
 
 **来源**：arXiv:2511.00979，https://arxiv.org/abs/2511.00979
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.00979]]
-- [[arpes]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -220,3 +208,17 @@ merged_from: ["wiki/papers/2511.00979.md"]
 **适用边界**：页面提取限方法开头（二维模型与 Wilson loop 细节在后续）；谐波莫尔势为理想化（真实应变/弛豫未含）。
 **代表作**：本文（arXiv:2511.00979）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.00979]]
+- [[arpes]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

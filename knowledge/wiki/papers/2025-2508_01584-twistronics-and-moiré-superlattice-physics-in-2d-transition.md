@@ -2,9 +2,9 @@
 title: "2025-2508_01584-twistronics-and-moiré-superlattice-physics-in-2d-transition"
 type: "papers"
 created: "2026-09-25T20:42:30Z"
-updated: "2026-09-28T04:58:58Z"
+updated: "2026-10-23T18:56:24Z"
 tags: []
-related: ["general-mos2-20260905", "强场超快", "莫尔超晶格", "贝里联络", "量子度规"]
+related: ["general-mos2-20260905", "反常霍尔效应", "强场超快", "莫尔超晶格", "贝里联络", "量子度规"]
 source_raw: "2025-2508.01584-twistronics-and-moiré-superlattice-physics-in-2d-transition.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,15 +80,6 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - 注：提供的全文在 §1.5 处截断，第 2–4 章内容仅目录可见，相关结论以目录级信息标注。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-mos2-20260905]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -109,3 +100,14 @@ digest_level: "fulltext"
 **适用边界**：全文在 §1.5 中部（Fig. 4(e) 附近）截断，第 2–4 章仅目录可见（莫尔激子/关联态/杂化空间量子几何/手性诱导时间反演偶霍尔/QAH 与 FQAH 各节定量结果未提取——建议补全后重蒸馏）；刚性莫尔 vs 重构莫尔的边界（θ ≈ 3–4° 仍可能重构）对小角极限外推是直接警示；p 波隧穿的'背景相干+相位→面内极化映射'预言可测但未充分实验验证；非阿贝尔任意子等关联-拓扑交织、应变工程系统化利用开放。
 **代表作**：Zhai, Yu & Yao, Twistronics 与二维过渡金属硫族化合物莫尔超晶格物理（arXiv:2508.01584，综述）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-mos2-20260905]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2511_10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i"
 type: "papers"
 created: "2026-08-29T05:33:34Z"
-updated: "2026-09-28T04:59:12Z"
+updated: "2026-10-23T18:56:32Z"
 tags: []
-related: ["2511.10471", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2511.10471", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2511.10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -225,17 +225,6 @@ NLAHE信号中存在skew scattering（α·σ_xx²项）和BCQ（β项）的竞�
 **文献来源：**  
 arXiv:2511.10471 | https://arxiv.org/abs/2511.10471
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.10471]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -253,3 +242,17 @@ arXiv:2511.10471 | https://arxiv.org/abs/2511.10471
 **适用边界**：标度律分解假设 skew/BCQ 两通道（其它机制混入会污染）；FIB 制样损伤层影响；页面提取限方法节（β/α 数值在结果）。
 **代表作**：本文（arXiv:2511.10471）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.10471]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2023-2301_02248-optical-control-of-slow-topological-electrons-in-moiré-syste"
 type: "papers"
 created: "2026-08-29T10:49:21Z"
-updated: "2026-09-28T04:58:12Z"
+updated: "2026-10-23T18:55:54Z"
 tags: []
-related: ["莫尔超晶格"]
+related: ["反常霍尔效应", "莫尔超晶格"]
 source_raw: "2023-2301.02248-optical-control-of-slow-topological-electrons-in-moiré-syste.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -138,5 +138,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[反常霍尔效应]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

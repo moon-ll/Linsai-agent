@@ -2,9 +2,9 @@
 title: "2026-2607_15009-ridge-spin-layer-coupling-and-emergent-ridgetronic"
 type: "papers"
 created: "2026-08-29T16:14:16Z"
-updated: "2026-09-28T05:00:05Z"
+updated: "2026-10-22T18:56:44Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格"]
+related: ["交变磁体", "强场超快", "能谷电子学", "莫尔超晶格"]
 source_raw: "2026-2607.15009-ridge-spin-layer-coupling-and-emergent-ridgetronic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,5 +131,6 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[能谷电子学]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

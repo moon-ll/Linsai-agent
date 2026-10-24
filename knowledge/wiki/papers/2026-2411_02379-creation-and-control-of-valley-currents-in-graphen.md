@@ -2,9 +2,9 @@
 title: "2026-2411_02379-creation-and-control-of-valley-currents-in-graphen"
 type: "papers"
 created: "2026-08-29T15:53:59Z"
-updated: "2026-09-28T04:59:22Z"
+updated: "2026-10-22T18:56:27Z"
 tags: ["深度解析", "高次谐波", "能谷电子学"]
-related: ["Creation and control of valley currents in graphene by few cycle light pulses", "arpes", "交变磁体", "光波电子学", "固体高次谐波", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生"]
+related: ["Creation and control of valley currents in graphene by few cycle light pulses", "arpes", "交变磁体", "光波电子学", "固体高次谐波", "强场超快", "拓扑绝缘体", "能谷电子学", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2411.02379-creation-and-control-of-valley-currents-in-graphen.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -282,19 +282,6 @@ THz 光波电子学 + 能谷控制 = 拍赫兹电子学核心。few-cycle CEP �
 - THz 泵浦-光学探测：追踪能谷电流的退相干动力学
 - 能谷 HHG：在 graphene/monolayer TMD 中，HHG 是否携带能谷选择性信息？
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Creation and control of valley currents in graphene by few cycle light pulses]]
-- [[arpes]]
-- [[交变磁体]]
-- [[光波电子学]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -311,3 +298,18 @@ THz 光波电子学 + 能谷控制 = 拍赫兹电子学核心。few-cycle CEP �
 **适用边界**：页面提取限模型开头（谷电流机制与数值在后续）；最近邻 TB 近似。
 **代表作**：本文（arXiv:2411.02379）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Creation and control of valley currents in graphene by few cycle light pulses]]
+- [[arpes]]
+- [[交变磁体]]
+- [[光波电子学]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2606_09127-symmetry-breaking-induced-spin-transport-and-magne"
 type: "papers"
 created: "2026-08-29T14:38:17Z"
-updated: "2026-09-28T04:59:54Z"
+updated: "2026-10-23T18:56:56Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.09127-symmetry-breaking-induced-spin-transport-and-magne.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -58,15 +58,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +78,14 @@ digest_level: "fulltext"
 **适用边界**：全部为静态计算（飞秒激发下自旋/谷极化弛豫、超快退磁未涉及）；仅高对称堆叠（转角莫尔未考虑）；5–6% 单轴应变实验实现需要柔性衬底/压电层；U_eff 选取对带边/自旋劈裂的定量影响需系统评估；材料可剥离性、化学稳定性与缺陷效应未验证。
 **代表作**：本页题录（arXiv 2606.09127，Ru₂MoSe₄ 对称破缺自旋输运与磁光调控）。强场接口：自旋-能谷锁定 + Berry 曲率圆二色 → HHG 偏振/产额可作无 SOC 交变磁体系的非接触自旋/能谷探针；飞秒应变/光致晶格激发可瞬时破缺 S4z。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

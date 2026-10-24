@@ -2,9 +2,9 @@
 title: "2026-2603_19737-magnon-driven-anomalous-hall-effect-in-altermagnets"
 type: "papers"
 created: "2026-09-25T21:27:07Z"
-updated: "2026-09-28T04:59:36Z"
+updated: "2026-10-23T18:56:45Z"
 tags: []
-related: ["Magnon-Driven Anomalous Hall Effect in Altermagnets", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["Magnon-Driven Anomalous Hall Effect in Altermagnets", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2603.19737-magnon-driven-anomalous-hall-effect-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,16 +130,6 @@ merged_from: ["wiki/papers/2603.19737.md"]
 - 论文 PDF：[https://arxiv.org/pdf/2603.19737](https://arxiv.org/pdf/2603.19737)
 - 论文 HTML：[https://arxiv.org/html/2603.19737v1](https://arxiv.org/html/2603.19737v1)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Magnon-Driven Anomalous Hall Effect in Altermagnets]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -161,3 +151,15 @@ merged_from: ["wiki/papers/2603.19737.md"]
 **适用边界**：实验实现未处理（固定手性磁振子的相干激发——自旋流注入/THz/圆偏泵浦——待验证）；最小模型无 first-principles 定量（χ̃ 绝对量级、温度依赖、无序、多带未含）；α_ij 一阶依赖 SOC（SOC 极弱体系信号过弱）；仅单频进动（宽带/脉冲瞬态响应、磁振子-电子 back-action 未涉及）；N̂ᵢ 线性耦合（多磁振子同时激发的高阶非线性未触及）。
 **代表作**：Liu, Gao & Niu, Magnon-Driven Anomalous Hall Effect in Altermagnets（arXiv:2603.19737）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Magnon-Driven Anomalous Hall Effect in Altermagnets]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

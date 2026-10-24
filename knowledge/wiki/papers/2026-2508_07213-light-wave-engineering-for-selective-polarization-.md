@@ -2,9 +2,9 @@
 title: "2026-2508_07213-light-wave-engineering-for-selective-polarization-"
 type: "papers"
 created: "2026-08-29T14:49:46Z"
-updated: "2026-09-28T04:59:25Z"
+updated: "2026-10-22T18:56:29Z"
 tags: ["深度解析", "高次谐波", "能谷电子学"]
-related: ["Berry曲率", "Light-Wave Engineering for Selective Polarization of a Single Q Valley in Transition Metal Dichalcogenides", "arpes", "光波电子学", "固体高次谐波", "强场超快", "高次谐波产生"]
+related: ["Berry曲率", "Light-Wave Engineering for Selective Polarization of a Single Q Valley in Transition Metal Dichalcogenides", "arpes", "光波电子学", "固体高次谐波", "强场超快", "能谷电子学", "高次谐波产生"]
 source_raw: "2026-2508.07213-light-wave-engineering-for-selective-polarization-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -155,17 +155,6 @@ Gap: TMD能谷电子学长期被限制在K/K'二能谷二进制范式——圆�
 - [arXiv 2508.07213](https://arxiv.org/abs/2508.07213)
 - 导入自 hermes 深度分析（2026-08-17T05:13:30Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Light-Wave Engineering for Selective Polarization of a Single Q Valley in Transition Metal Dichalcogenides]]
-- [[arpes]]
-- [[光波电子学]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -189,3 +178,16 @@ Gap: TMD能谷电子学长期被限制在K/K'二能谷二进制范式——圆�
 **适用边界**：纯理论方案，无实验验证；需低频 THz/中红外驱动场（800 nm Ti:Sa 不能直接充当动量平移场）；T_dri < 20 fs 非绝热极限下 LZT 残余布居（K/K'/M' 谷）；激子效应/多体关联/室温声子谷弛豫未含；简报 deepxiv 评分 0.25（相关性判断偏低，需自行评估跟踪价值）。
 **代表作**：Light-Wave Engineering for Selective Polarization of a Single Q Valley in Transition Metal Dichalcogenides（arXiv:2508.07213）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Light-Wave Engineering for Selective Polarization of a Single Q Valley in Transition Metal Dichalcogenides]]
+- [[arpes]]
+- [[光波电子学]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

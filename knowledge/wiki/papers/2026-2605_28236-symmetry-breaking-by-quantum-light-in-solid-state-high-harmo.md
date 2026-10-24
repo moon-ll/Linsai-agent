@@ -2,9 +2,9 @@
 title: "2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo"
 type: "papers"
 created: "2026-08-29T04:18:00Z"
-updated: "2026-09-28T04:59:50Z"
+updated: "2026-10-22T18:56:37Z"
 tags: []
-related: ["2605.23534", "2605.28236", "Symmetry breaking by quantum light in solid-state high-harmonic generation", "交变磁体", "位移电流", "固体中通过光子路径实现可编程高次谐波发射", "强场超快", "相位匹配", "莫尔超晶格", "量子度规"]
+related: ["2605.23534", "2605.28236", "Symmetry breaking by quantum light in solid-state high-harmonic generation", "交变磁体", "位移电流", "固体中通过光子路径实现可编程高次谐波发射", "强场超快", "相位匹配", "能谷电子学", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2605.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -134,20 +134,6 @@ Gap：固体HHG的对称性选择定则此前完全基于经典相干驱动场�
 - [arXiv 2605.28236](https://arxiv.org/abs/2605.28236)
 - 导入自 hermes 深度分析（2026-08-14T11:27:57Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2605.23534]]
-- [[2605.28236]]
-- [[Symmetry breaking by quantum light in solid-state high-harmonic generation]]
-- [[交变磁体]]
-- [[位移电流]]
-- [[固体中通过光子路径实现可编程高次谐波发射]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -170,3 +156,19 @@ Gap：固体HHG的对称性选择定则此前完全基于经典相干驱动场�
 **适用边界**：未含宏观传播/相位匹配效应；仅振幅压缩光（相位压缩、猫态、BSV 等未比较）；单粒子密度矩阵紧束缚（无电子关联/激子）；强压缩下 J∝α 线性标度破坏，可能偏离高斯 Wigner（负性未表征）；压缩光强度与固体损伤阈值的权衡未定量；λ=3200 nm 需多重 OPA 链，实验门槛高。
 **代表作**：Stammer, Gao, Granados 等（arXiv 2605.28236，hermes 深度分析导入；与 2605.23534 光子路径框架可对接）。核心结论：量子涨落是全光学对称性工程新维度—— squeezing 强度作为禁戒谐波通道的可调旋钮，阿秒脉冲列缩短 25%。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2605.23534]]
+- [[2605.28236]]
+- [[Symmetry breaking by quantum light in solid-state high-harmonic generation]]
+- [[交变磁体]]
+- [[位移电流]]
+- [[固体中通过光子路径实现可编程高次谐波发射]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

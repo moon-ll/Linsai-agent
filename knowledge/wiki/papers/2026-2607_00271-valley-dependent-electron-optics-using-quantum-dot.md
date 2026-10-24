@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：双层石墨烯量子点中的谷依赖电子光学"
 type: "papers"
 created: "2026-08-15T21:28:30Z"
-updated: "2026-09-26T05:00:11Z"
+updated: "2026-10-22T18:56:41Z"
 tags: ["论文精读", "能谷电子学", "双层石墨烯", "量子点", "电子光学", "谷极化"]
-related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "光波电子学", "反演对称性破缺", "固态高次谐波", "强场超快", "谷霍尔效应"]
+related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "光波电子学", "反演对称性破缺", "固态高次谐波", "强场超快", "能谷电子学", "谷霍尔效应"]
 source_raw: "2026-2607.00271-valley-dependent-electron-optics-using-quantum-dot.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读：双层石墨烯量子点中的谷依赖电子光学
@@ -29,17 +23,6 @@ review_status: "pending"
 
 从强场超快的视角，我最自然的联想是**时间维度**：这套器件目前是静态的，如果用相位稳定的太赫兹脉冲瞬时调制层间位移场（即瞬时调质量项的符号与大小），谷过滤器的"开关"就能进飞秒量级——本质上是光波函数门控的谷电子学。反过来，这些谷极化流也可以成为我们超快测量的对象：抽运-探测圆二色或克尔旋转读出谷布居，甚至用谷依赖的 HHG 作内禀探针。同时我要保持清醒：这是一篇
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry 曲率]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[光波电子学]]
-- [[反演对称性破缺]]
-- [[固态高次谐波]]
-- [[强场超快]]
-- [[谷霍尔效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -57,3 +40,16 @@ review_status: "pending"
 **适用边界**：静态器件方案（页面自注 deepxiv 0.5）；THz 脉冲瞬时调制层间位移场实现飞秒谷开关、谷极化流超快读出（抽运-探测圆二色/Kerr、谷依赖 HHG）为页面引申设想，非原文内容。
 **代表作**：Ildarabadi & Power, arXiv:2607.00271 (2026)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[光波电子学]]
+- [[反演对称性破缺]]
+- [[固态高次谐波]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[谷霍尔效应]]
+<!-- /linsai-wikilinks -->

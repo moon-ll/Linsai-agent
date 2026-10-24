@@ -2,9 +2,9 @@
 title: "2026-2606_27896-symmetry-selective-strain-control-of-spin-momentum"
 type: "papers"
 created: "2026-08-29T14:27:12Z"
-updated: "2026-10-03T10:55:39Z"
+updated: "2026-10-22T18:56:40Z"
 tags: []
-related: ["交变磁体", "强场超快", "自由电子激光", "莫尔超晶格"]
+related: ["交变磁体", "强场超快", "能谷电子学", "自由电子激光", "莫尔超晶格"]
 source_raw: "2026-2606.27896-symmetry-selective-strain-control-of-spin-momentum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -157,6 +157,7 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[强场超快]]
+- [[能谷电子学]]
 - [[自由电子激光]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

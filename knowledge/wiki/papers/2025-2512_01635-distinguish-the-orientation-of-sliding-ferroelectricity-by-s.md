@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：利用SHG干涉效应区分滑移铁电极化朝向"
 type: "papers"
 created: "2026-08-28T05:00:11Z"
-updated: "2026-09-26T04:59:13Z"
+updated: "2026-10-23T18:56:33Z"
 tags: ["SHG", "滑移铁电", "相位敏感探测", "二维材料", "非线性光学", "铁电极化"]
-related: ["Berry曲率", "MnPS3", "Rashba自旋劈裂", "二次谐波产生（SHG）", "干涉SHG/异差探测（I-SHG）", "强场THz驱动", "强场超快", "时间分辨SHG", "滑移铁电（sliding ferroelectricity）", "范德华层状材料"]
+related: ["Berry曲率", "MnPS3", "Rashba自旋劈裂", "二次谐波产生", "二次谐波产生（SHG）", "干涉SHG/异差探测（I-SHG）", "强场THz驱动", "强场超快", "时间分辨SHG", "滑移铁电（sliding ferroelectricity）", "范德华层状材料"]
 source_raw: "2025-2512.01635-distinguish-the-orientation-of-sliding-ferroelectricity-by-s.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读：利用SHG干涉效应区分滑移铁电极化朝向（arXiv:2512.01635, Fengfeng Ye et al., 2025）
@@ -49,20 +43,6 @@ review_status: "pending"
 - 静态判据能否推进到时间分辨？泵浦引起空气/样品折射率扰动会直接污染干涉相位，相位稳定性与去卷积方案是核心难点。
 - **绝对定标问题**：干涉相位给出的是相对符号；"哪边是上"仍依赖计算或已知参考。实验上能否形成一个自洽的绝对朝向
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba自旋劈裂]]
-- [[二次谐波产生（SHG）]]
-- [[干涉SHG/异差探测（I-SHG）]]
-- [[强场THz驱动]]
-- [[强场超快]]
-- [[时间分辨SHG]]
-- [[滑移铁电（sliding ferroelectricity）]]
-- [[范德华层状材料]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -74,3 +54,19 @@ review_status: "pending"
 **适用边界**：摘要级来源（digest 信息有限）：材料体系、参考 SHG 来源（玻璃片/石英参考板或双样品几何）、偏振与干涉几何、畴成像演示均待读全文核实；干涉相位给的是相对符号，绝对朝向仍依赖计算或已知参考；时间分辨化的核心难点是泵浦致折射率扰动污染干涉相位。
 **代表作**：Fengfeng Ye et al., arXiv:2512.01635 (2025)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba自旋劈裂]]
+- [[二次谐波产生]]
+- [[二次谐波产生（SHG）]]
+- [[干涉SHG/异差探测（I-SHG）]]
+- [[强场THz驱动]]
+- [[强场超快]]
+- [[时间分辨SHG]]
+- [[滑移铁电（sliding ferroelectricity）]]
+- [[范德华层状材料]]
+<!-- /linsai-wikilinks -->

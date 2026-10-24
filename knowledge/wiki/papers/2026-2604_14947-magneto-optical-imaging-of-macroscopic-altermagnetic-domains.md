@@ -2,9 +2,9 @@
 title: "2026-2604_14947-magneto-optical-imaging-of-macroscopic-altermagnetic-domains"
 type: "papers"
 created: "2026-08-29T10:20:51Z"
-updated: "2026-09-28T04:59:40Z"
+updated: "2026-10-23T18:56:48Z"
 tags: []
-related: ["2604.14947", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2604.14947", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2604.14947-magneto-optical-imaging-of-macroscopic-altermagnetic-domains.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,15 +121,6 @@ merged_from: ["wiki/papers/2604.14947.md"]
 ---
 来源：[arXiv:2604.14947](https://arxiv.org/abs/2604.14947)（全文 HTML 版，含 Methods 与补充材料 S1–S7、Table S1）；元数据经 arXiv API 核验。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.14947]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -147,3 +138,14 @@ merged_from: ["wiki/papers/2604.14947.md"]
 **适用边界**：页面提取限方法框架（畴成像/Kerr 角数值在结果）。
 **代表作**：本文（arXiv:2604.14947）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.14947]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2601_20695-quantum-control-of-hubbard-excitons"
 type: "papers"
 created: "2026-09-25T21:49:47Z"
-updated: "2026-09-28T10:52:52Z"
+updated: "2026-10-23T18:56:40Z"
 tags: []
-related: ["2601.20695", "交变磁体", "光致反常霍尔效应", "强关联体系", "拓扑绝缘体"]
+related: ["2601.20695", "交变磁体", "光致反常霍尔效应", "反常霍尔效应", "强关联体系", "拓扑绝缘体"]
 source_raw: "2026-2601.20695-quantum-control-of-hubbard-excitons.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -116,6 +116,7 @@ digest_level: "fulltext"
 - [[2601.20695]]
 - [[交变磁体]]
 - [[光致反常霍尔效应]]
+- [[反常霍尔效应]]
 - [[强关联体系]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

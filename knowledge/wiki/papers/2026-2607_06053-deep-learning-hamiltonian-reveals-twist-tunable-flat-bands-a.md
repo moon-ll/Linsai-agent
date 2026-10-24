@@ -2,9 +2,9 @@
 title: "2026-2607_06053-deep-learning-hamiltonian-reveals-twist-tunable-flat-bands-a"
 type: "papers"
 created: "2026-08-29T09:52:49Z"
-updated: "2026-09-28T05:00:02Z"
+updated: "2026-10-22T18:56:42Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "贝里联络"]
+related: ["强场超快", "强场超快光谱", "莫尔超晶格", "贝里联络"]
 source_raw: "2026-2607.06053-deep-learning-hamiltonian-reveals-twist-tunable-flat-bands-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -71,13 +71,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -98,3 +91,12 @@ digest_level: "fulltext"
 **适用边界**：固定层间距 3.2 Å 未含扭转原子弛豫/重构/极化涡旋；独立粒子响应（激子束缚、电-声耦合、有限温度寿命展宽未含——3.8 eV 附近 Ti 3d-O 2p 跃迁激子效应可能显著改谱）；最小转角 8.80° 未达魔角（亚 meV 平带的关联物理未及）；SHG/shift current 仅算到 22.62°（15° 以下近平带区未覆盖）；PBE 泛函（杂化/GW 未做）。
 **代表作**：arXiv 2607.06053（扭曲 SrTiO₃ 莫尔双层）。强场接口：DeepH-E3 哈密顿量可直接喂入 SBE/TDSE 强场动力学模拟——'近 DFT 精度 + 数千原子'的有效哈密顿量工厂；shift current 转角依赖（4→12.5 µA/V²）可用 THz 发射/光电流谱/偏振分辨 HHG 验证。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+<!-- /linsai-wikilinks -->

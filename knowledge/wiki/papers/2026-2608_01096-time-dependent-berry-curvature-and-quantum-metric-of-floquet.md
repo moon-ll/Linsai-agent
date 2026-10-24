@@ -2,9 +2,9 @@
 title: "2026-2608_01096-time-dependent-berry-curvature-and-quantum-metric-of-floquet"
 type: "papers"
 created: "2026-08-29T03:39:54Z"
-updated: "2026-09-28T05:00:10Z"
+updated: "2026-10-23T18:57:05Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "强场超快", "强场超快光谱", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.01096-time-dependent-berry-curvature-and-quantum-metric-of-floquet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,19 +122,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[拓扑边缘态]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -155,3 +142,19 @@ digest_level: "fulltext"
 **适用边界**：理想 Floquet 占据假设（实际开关过程/耗散/退相干致非理想占据，是实验观测量子化泵浦与消失响应的关键前提）；数值拓扑限于无内部对称性类（SOC、非厄米、关联驱动 Floquet 的含时几何张量待构造）；周期驱动框架（超短强场脉冲/阿秒瞬态场景需修正）；高阶非线性与 HHG 中的几何贡献未展开；有限温/开放系统耗散下几何演化开放。
 **代表作**：Time-dependent Berry curvature and quantum metric of Floquet-Bloch states（arXiv:2608.01096）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[拓扑绝缘体]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

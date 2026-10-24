@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2406_14133-beam-shaping-by-nonlinear-moiré-metasurfaces"
 type: "papers"
 created: "2026-08-29T11:06:23Z"
-updated: "2026-08-30T04:53:55Z"
+updated: "2026-10-23T18:56:03Z"
 tags: []
-related: ["相位匹配"]
+related: ["二次谐波产生", "相位匹配"]
 source_raw: "2024-2406.14133-beam-shaping-by-nonlinear-moiré-metasurfaces.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 非线性莫尔超表面的二次谐波束整形：动量转移与非线性光学耦合
@@ -114,11 +110,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -138,3 +129,10 @@ digest_level: "fulltext"
 **适用边界**：χ⁽²⁾ 二阶弱非线性飞秒泵浦（强场高阶非线性/HHG 扩展未做）；层间近场耦合、消逝波与非线性极化干涉缺定量模型（远场倒格矢叠加为唯象解释）；SHG 转换效率数值未给出（悬空双层额外散射吸收）；FIB+纳米操纵精度有限、通量低（晶圆级对准转移待发展）；转角为静态几何参数（LN 电光动态切换未实现）。
 **代表作**：Beam shaping by nonlinear moiré metasurfaces（arXiv:2406.14133）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[二次谐波产生]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

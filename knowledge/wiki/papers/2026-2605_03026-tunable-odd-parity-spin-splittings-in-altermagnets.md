@@ -2,9 +2,9 @@
 title: "2026-2605_03026-tunable-odd-parity-spin-splittings-in-altermagnets"
 type: "papers"
 created: "2026-08-29T06:58:01Z"
-updated: "2026-09-28T04:59:45Z"
+updated: "2026-10-23T18:56:50Z"
 tags: []
-related: ["2507.22884", "2605.03026", "arpes", "general-new-idea-20260822", "交变磁体", "反铁磁体中的Floquet自旋劈裂与自旋产生", "强场超快", "莫尔超晶格", "贝里相位"]
+related: ["2507.22884", "2605.03026", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "反铁磁体中的Floquet自旋劈裂与自旋产生", "强场超快", "强场超快光谱", "莫尔超晶格", "贝里相位"]
 source_raw: "2026-2605.03026-tunable-odd-parity-spin-splittings-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,19 +149,6 @@ merged_from: ["wiki/papers/2605.03026.md"]
 
 **来源**：[arXiv:2605.03026](https://arxiv.org/abs/2605.03026) | [PDF](https://arxiv.org/pdf/2605.03026) | [HTML 全文](https://arxiv.org/html/2605.03026v1)（本笔记基于 HTML 全文逐节阅读整理）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2507.22884]]
-- [[2605.03026]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[反铁磁体中的Floquet自旋劈裂与自旋产生]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -172,3 +159,19 @@ merged_from: ["wiki/papers/2605.03026.md"]
 **适用边界**：双色频率比锁定 2:1；线性偏振；四角 D₄h 体系为例。
 **代表作**：本文（arXiv:2605.03026）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2507.22884]]
+- [[2605.03026]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[反铁磁体中的Floquet自旋劈裂与自旋产生]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+<!-- /linsai-wikilinks -->

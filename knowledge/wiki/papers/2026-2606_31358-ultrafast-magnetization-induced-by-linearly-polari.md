@@ -2,9 +2,9 @@
 title: "2026-2606_31358-ultrafast-magnetization-induced-by-linearly-polari"
 type: "papers"
 created: "2026-08-29T17:20:55Z"
-updated: "2026-09-28T04:59:59Z"
+updated: "2026-10-23T18:57:00Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["MnPS3", "Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors", "交变磁体", "光波电子学", "强关联体系", "量子度规"]
+related: ["MnPS3", "Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors", "交变磁体", "光波电子学", "光致相变", "强关联体系", "量子度规"]
 source_raw: "2026-2606.31358-ultrafast-magnetization-induced-by-linearly-polari.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,16 +130,6 @@ Gap: 线偏振飞秒脉冲在非磁性半导体中诱导超快磁化此前被认
 - [arXiv 2606.31358](https://arxiv.org/abs/2606.31358)
 - 导入自 hermes 深度分析（2026-09-05T04:40:28Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors]]
-- [[交变磁体]]
-- [[光波电子学]]
-- [[强关联体系]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -161,3 +151,15 @@ Gap: 线偏振飞秒脉冲在非磁性半导体中诱导超快磁化此前被认
 **适用边界**：cDFT 准平衡占据近似（脉冲形状、载流子弛豫、电子-声子/电子-电子散射与退相干未含，开关速度与磁化寿命需 rt-TDDFT）；共线自旋近似（非共线/拓扑自旋织构未及）；固定 0.2 e/原胞单值（泵浦强度/光子能量阈值行为未扫）；撤光后的关闭与可逆性是器件化真正瓶颈；全部为理论预测、实验检测从未实现。
 **代表作**：arXiv 2606.31358（Marzari/Calandra 组方向，hermes 深度分析导入）。核心结论：线偏光致磁化在非磁性半导体中'极其普遍'（440/1700），非孤立个案——'大带边态密度 + 弱色散带 + 强交换'为设计准则，不需强 SOC 或螺旋度。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors]]
+- [[交变磁体]]
+- [[光波电子学]]
+- [[光致相变]]
+- [[强关联体系]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

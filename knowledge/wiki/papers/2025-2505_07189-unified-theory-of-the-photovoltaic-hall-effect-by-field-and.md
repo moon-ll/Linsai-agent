@@ -2,9 +2,9 @@
 title: "2025-2505_07189-unified-theory-of-the-photovoltaic-hall-effect-by-field-and"
 type: "papers"
 created: "2026-09-26T14:59:47Z"
-updated: "2026-09-28T04:58:48Z"
+updated: "2026-10-23T18:56:19Z"
 tags: []
-related: ["Berry曲率", "Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures", "key-transient-quantum-phase-optical-20260726", "交变磁体", "光致反常霍尔效应", "强关联体系", "莫尔超晶格"]
+related: ["Berry曲率", "Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures", "key-transient-quantum-phase-optical-20260726", "交变磁体", "光致反常霍尔效应", "反常霍尔效应", "强关联体系", "莫尔超晶格", "非线性霍尔效应"]
 source_raw: "2025-2505.07189-unified-theory-of-the-photovoltaic-hall-effect-by-field-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -157,17 +157,6 @@ merged_from: ["wiki/papers/2505.07189.md"]
 
 7. **与兄弟论文 arXiv:2505.06078 的分工**：作者在 v2 备注中指出，本论文专注于详细推导与物理讨论；最具代表性的应用结果集中于 Ref. [77]。读者应将两篇配合阅读以获得完整图景。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[交变磁体]]
-- [[光致反常霍尔效应]]
-- [[强关联体系]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -190,3 +179,17 @@ merged_from: ["wiki/papers/2505.07189.md"]
 **适用边界**：忽略散射（side jump/skew），适用短于载流子散射时间的超快尺度（THz 实验）；非磁性体系（磁性材料场致 CPGE 与本征 AHE 难区分）；单粒子近似；强场/近共振含时 E₀(t) 未覆盖；J_inj,ano 可作 E₀ 后置解释（光致 AHE 而非同时 CPGE）；主要应用结果在姊妹篇 arXiv:2505.06078，本篇为详细推导，引用需注意版本。
 **代表作**：Murotani, Fujimoto & Matsunaga, Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures（arXiv:2505.07189）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[交变磁体]]
+- [[光致反常霍尔效应]]
+- [[反常霍尔效应]]
+- [[强关联体系]]
+- [[莫尔超晶格]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2606_09622-evolution-of-terahertz-third-harmonic-response-acr"
 type: "papers"
 created: "2026-08-29T16:50:52Z"
-updated: "2026-09-28T04:59:54Z"
+updated: "2026-10-22T18:56:39Z"
 tags: ["deepxiv-论文库", "深度解析", "THz HHG / correlated materials (rare-earth nickelates)"]
-related: ["Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram", "arpes", "pump-probe", "强关联体系", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram", "arpes", "pump-probe", "强关联体系", "强场超快", "能谷电子学", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2606.09622-evolution-of-terahertz-third-harmonic-response-acr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -133,17 +133,6 @@ Gap: THz HHG studies so far concentrated on topological materials (graphene up t
 - [arXiv 2606.09622](https://arxiv.org/abs/2606.09622)
 - 导入自 hermes 深度分析（2026-09-16T15:00:51Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram]]
-- [[arpes]]
-- [[pump-probe]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -164,3 +153,16 @@ Gap: THz HHG studies so far concentrated on topological materials (graphene up t
 **适用边界**：仅测到三次谐波（5/7 阶及转换效率极限未探）；固定 0.3 THz 窄带驱动（频率/场强/脉宽依赖未系统化）；金属相理论为非相互作用近似（动态屏蔽/激子/电-声耦合未显式处理）；MIT 与磁转变同时发生使因果难剥离（需 Nd₀.₉₇Ce₀.₀₃NiO₃ 类电子掺杂样品分离自由度）；光掺杂增强 THG 停留在设想阶段。
 **代表作**：本页题录（arXiv 2606.09622，hermes 深度分析导入，镍酸盐相图 THz THG）。方法论要点：THG 为非线性汤姆森型自由载流子+关联非线性（非带间隧穿-复合 HHG），解读固体 HHG 数据时须区分。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram]]
+- [[arpes]]
+- [[pump-probe]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2603_16374-observation-of-a-reconstructed-chern-insulator-in-twisted-bi"
 type: "papers"
 created: "2026-08-29T03:57:02Z"
-updated: "2026-09-28T04:59:35Z"
+updated: "2026-10-23T18:56:45Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体", "电荷密度波"]
+related: ["反常霍尔效应", "强场超快", "强场超快光谱", "拓扑绝缘体", "电荷密度波"]
 source_raw: "2026-2603.16374-observation-of-a-reconstructed-chern-insulator-in-twisted-bi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,13 +76,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[电荷密度波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -101,3 +94,13 @@ digest_level: "fulltext"
 **适用边界**：ED 限有限尺寸（自发极化假设）；连续模型限低能。
 **代表作**：本文（arXiv:2603.16374）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[拓扑绝缘体]]
+- [[电荷密度波]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2508_14633-polaronic-effect-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-27T02:58:53Z"
-updated: "2026-10-04T04:54:19Z"
+updated: "2026-10-23T18:56:25Z"
 tags: []
-related: ["1902.04120", "2406.04114", "Polaronic Effect in High-Harmonic Generation", "SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率", "arpes", "general-ssh-weyl-20260920", "拓扑边缘态", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1902.04120", "2406.04114", "2508.14633", "Polaronic Effect in High-Harmonic Generation", "SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率", "arpes", "general-ssh-weyl-20260920", "拓扑边缘态", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.14633-polaronic-effect-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -175,6 +175,7 @@ merged_from: ["wiki/papers/2508.14633.md"]
 
 - [[1902.04120]]
 - [[2406.04114]]
+- [[2508.14633]]
 - [[Polaronic Effect in High-Harmonic Generation]]
 - [[SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率]]
 - [[arpes]]

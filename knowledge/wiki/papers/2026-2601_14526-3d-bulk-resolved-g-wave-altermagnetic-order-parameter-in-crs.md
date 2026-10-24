@@ -2,9 +2,9 @@
 title: "2026-2601_14526-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs"
 type: "papers"
 created: "2026-08-29T02:32:46Z"
-updated: "2026-09-28T04:59:29Z"
+updated: "2026-10-23T18:56:40Z"
 tags: []
-related: ["2601.14526", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2601.14526", "arpes", "general-new-idea-20260822", "交变磁体", "光致相变", "强场超快", "莫尔超晶格", "量子度规"]
 source_raw: "2026-2601.14526-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,17 +100,6 @@ merged_from: ["wiki/papers/2601.14526.md"]
 
 **与本课题（general-new-idea-20260822）的关联**：该文为 gap_identify 轮次中"g-wave superconductivity pairing symmetry / g-wave ultrafast dynamics probe"关键词命中的论文，确立了"g 波序参量"在磁性体系中的实验测绘范式——若您考虑将 g 波/交磁序参量引入强场超快探测（HHG 或阿秒读出），本文提供了体相基准对称性数据（Y₄⁻³、B₁g、Δ ≈ 25 meV、T_N ≈ 740 K）可直接作为正演模型的输入参数。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2601.14526]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -129,3 +118,16 @@ merged_from: ["wiki/papers/2601.14526.md"]
 **适用边界**：页面提取限方法节（g 波序参数/劈裂数值在结果）；SKEAF 偏移为拟合参数；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2601.14526）；装置：NHMFL 41.5 T + HLD 65 T；工具链：WIEN2k + PyFS + SKEAF
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2601.14526]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[光致相变]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

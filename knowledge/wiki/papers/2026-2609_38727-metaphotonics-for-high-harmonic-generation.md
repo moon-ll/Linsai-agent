@@ -2,9 +2,9 @@
 title: "2026-2609_38727-metaphotonics-for-high-harmonic-generation"
 type: "papers"
 created: "2026-10-14T04:57:55Z"
-updated: "2026-10-18T04:53:38Z"
+updated: "2026-10-23T18:57:11Z"
 tags: []
-related: ["2609.38727", "Corkum", "general-ssh-weyl-20260920", "三步模型", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生"]
+related: ["2609.38727", "Corkum", "general-ssh-weyl-20260920", "三步模型", "反常霍尔效应", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-2609.38727-metaphotonics-for-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -249,6 +249,7 @@ merged_from: ["wiki/papers/2609.38727.md"]
 - [[Corkum]]
 - [[general-ssh-weyl-20260920]]
 - [[三步模型]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[相位匹配]]
 - [[莫尔超晶格]]

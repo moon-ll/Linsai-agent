@@ -1,24 +1,18 @@
 ---
-
-
 title: "Multiphoton Fingerprints of Altermagnetic Spin Splittings"
 type: "papers"
 created: "2026-08-28T11:25:41Z"
-updated: "2026-09-26T05:00:09Z"
+updated: "2026-10-23T18:56:59Z"
 tags: ["交变磁体", "multiphoton", "nonlinear-optics", "spin-splitting", "symmetry-selection", "ultrafast-probe"]
-related: ["2606.27548", "MnPS3", "Rashba-spin-orbit", "d-wave-spin-splitting", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "order-parameter-readout", "polarization-resolved-NLO", "pump-probe", "two-photon-absorption", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["2606.27548", "MnPS3", "Rashba-spin-orbit", "d-wave-spin-splitting", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "order-parameter-readout", "polarization-resolved-NLO", "pump-probe", "two-photon-absorption", "交变磁体", "反常霍尔效应", "强场超快", "高次谐波产生"]
 source_raw: "2026-2606.27548-multiphoton-fingerprints-of-altermagnetic-spin-splittings.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:48Z"
 merged_from: ["wiki/papers/2606.27548.md"]
-
-
 ---
 
 # Multiphoton Fingerprints of Altermagnetic Spin Splittings
@@ -122,23 +116,6 @@ merged_from: ["wiki/papers/2606.27548.md"]
 
 **与本课题的关联**：该文为“序参量超快读出”提供了对称性层面的理论基石——证明交磁序参量的角谐波可通过偏振锁定的非线性通道被选择性读取；其 Discussion 中 HHG 作为互补探针的论断是“MPA 指纹 → 强场 HHG 读出”的直接理论桥梁，但强场、瞬态、材料特异性三方面均待填补。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.27548]]
-- [[MnPS3]]
-- [[Rashba-spin-orbit]]
-- [[d-wave-spin-splitting]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[order-parameter-readout]]
-- [[polarization-resolved-NLO]]
-- [[pump-probe]]
-- [[two-photon-absorption]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -158,3 +135,22 @@ merged_from: ["wiki/papers/2606.27548.md"]
 **适用边界**：纯理论短文（4 页 1 图，理想两带模型 + 无阻尼闭合解析式；线宽/温度/激发态寿命对 ω⁻² 标度可观测性的影响未讨论）；4PA/6PA 光强与灵敏度挑战未做定量可行性分析；与强场 HHG（SBE/TDDFT 非微扰区）的衔接停留在定性（微扰框架边界未划）；限于平面二维 + 偶极近似（三维/具体材料预言缺失）；时间分辨泵浦-探测版本未触及（超快读出的空白点）；反问题病态性（d 波与应变调制 s 波低阶相似）未评估。
 **代表作**：Ghorashi & Rappe（宾大，arXiv:2606.27548v1，2026-06-25）。核心价值：把'序参量对称性'转化为'可测频率标度 + 偏振通道选择'——单光子线性磁光在交变磁体中被禁戒，非线性通道是唯一的超快读出通道；HHG 作为互补探针的桥梁已给出但待强场化。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.27548]]
+- [[MnPS3]]
+- [[Rashba-spin-orbit]]
+- [[d-wave-spin-splitting]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[order-parameter-readout]]
+- [[polarization-resolved-NLO]]
+- [[pump-probe]]
+- [[two-photon-absorption]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

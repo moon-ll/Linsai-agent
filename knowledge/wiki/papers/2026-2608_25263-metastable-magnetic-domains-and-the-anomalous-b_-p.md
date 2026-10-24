@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_25263-metastable-magnetic-domains-and-the-anomalous-b_-p"
 type: "papers"
 created: "2026-08-29T13:28:21Z"
-updated: "2026-09-26T05:00:34Z"
+updated: "2026-10-23T18:57:10Z"
 tags: []
-related: ["强场超快"]
+related: ["反常霍尔效应", "强场超快", "能谷电子学"]
 source_raw: "2026-2608.25263-metastable-magnetic-domains-and-the-anomalous-b_-p.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Metastable magnetic domains and the anomalous $B_\parallel=0$ resistance peak in twisted double bilayer graphene
@@ -84,11 +80,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -106,3 +97,11 @@ digest_level: "fulltext"
 **适用边界**：轨道磁性畴未被扫描磁测量直接可视化（需扫描磁强计确认畴尺寸/取向/B∥ 历史）；电流依赖未系统测量（畴构型极不稳定）；微观理论（Hund 耦合 + Kane-Mele SOC + 交换的畴成核模型）缺定量理论；峰宽对应 Zeeman 能远小于 kBT（为何如此小能量决定畴壁输运未理解）；大 B∥（>175 mT）重现阈值是否与方向有关待验证；与其他莫尔体系（AB-BA tDBL、菱方多层）的对比未做。
 **代表作**：arXiv:2608.25263。强场接口：ferro-Josephson 效应核心是电流诱导自旋纹理进动 → Berry 曲率通量随时间变化——强场超快平台可产生远高于 DC 锁相的瞬态电流密度并用阿秒/飞秒脉冲探测畴壁光场驱动下的超快动力学（直接验证该机制）；t2+2 能谷极化与轨道磁性为'莫尔交变磁'理想载体——HHG/阿秒光谱捕捉能谷相干、Berry 曲率与自旋-能谷锁定的非线性光响应。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[能谷电子学]]
+<!-- /linsai-wikilinks -->

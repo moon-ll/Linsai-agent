@@ -2,9 +2,9 @@
 title: "2026-2603_00242-conductivity-scaling-of-the-anomalous-hall-effect-in-the-alt"
 type: "papers"
 created: "2026-09-27T03:04:59Z"
-updated: "2026-09-28T04:59:33Z"
+updated: "2026-10-23T18:56:42Z"
 tags: []
-related: ["Conductivity scaling of the anomalous Hall effect in the altermagnetic semiconductor α-MnTe", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["2603.00242", "Conductivity scaling of the anomalous Hall effect in the altermagnetic semiconductor α-MnTe", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快"]
 source_raw: "2026-2603.00242-conductivity-scaling-of-the-anomalous-hall-effect-in-the-alt.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,14 +110,6 @@ merged_from: ["wiki/papers/2603.00242.md"]
 ### 潜在研究方向（Future Directions）
 开放问题包括：跳跃标度律中缺陷态的具体角色、在更高品质/更低无序样品上验证标度外推、以及巨 AHE 与能带 Berry 曲率的定量对应。对读出课题的启示是：AHE 幅度受电导率（因而受缺陷与温度）调制，以霍尔信号做序参量读出时须对标度律导致的系统偏差建模。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Conductivity scaling of the anomalous Hall effect in the altermagnetic semiconductor α-MnTe]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -135,3 +127,14 @@ merged_from: ["wiki/papers/2603.00242.md"]
 **适用边界**：页面提取限方法与表征（AHE 标度数值在结果）；SrF₂ 衬底与 III-V 的区别为非热应变（RSM 证实）。
 **代表作**：本文（arXiv:2603.00242）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.00242]]
+- [[Conductivity scaling of the anomalous Hall effect in the altermagnetic semiconductor α-MnTe]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

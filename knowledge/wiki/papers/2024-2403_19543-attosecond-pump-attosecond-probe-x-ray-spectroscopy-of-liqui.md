@@ -2,9 +2,9 @@
 title: "Attosecond-pump attosecond-probe X射线光谱学对液态水的研究"
 type: "papers"
 created: "2026-10-12T18:53:27Z"
-updated: "2026-10-12T18:59:32Z"
+updated: "2026-10-22T18:56:09Z"
 tags: ["阿秒科学", "X射线光谱学", "XFEL", "液态水", "泵浦-探测", "强场超快", "深库论文"]
-related: ["XFEL同步脉冲对", "general-attosecond-streaking-20260822", "强场超快", "强场超快光谱学", "液态水电子动力学", "自由电子激光", "阿秒泵浦-阿秒探测"]
+related: ["XFEL同步脉冲对", "general-attosecond-streaking-20260822", "强场超快", "强场超快光谱", "强场超快光谱学", "液态水电子动力学", "自由电子激光", "阿秒泵浦-阿秒探测"]
 source_raw: "2024-2403.19543-attosecond-pump-attosecond-probe-x-ray-spectroscopy-of-liqui.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -58,17 +58,6 @@ review_status: "pending"
 - deepXiv 评分：0.86
 - 蒸馏时间：2026-10-12T18:53:27Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[XFEL同步脉冲对]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[强场超快光谱学]]
-- [[液态水电子动力学]]
-- [[自由电子激光]]
-- [[阿秒泵浦-阿秒探测]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +77,16 @@ review_status: "pending"
 **适用边界**：摘要级来源，脉冲对实际时间分辨率与 XFEL 时序抖动（亚百 as 同步难题）未给出；光谱读出类型（吸收 vs 发射/非弹性）未明（决定看空穴还是非占据态动力学）；液态水辐射损伤控制与重复率权衡未评估；氢键网络集体响应能否分辨未知；deepXiv 评分 0.86。
 **代表作**：S. Li, L. Lu, S. Bhattacharyya et al., arXiv:2403.19543 (2024), Attosecond-pump attosecond-probe X-ray spectroscopy of liquid water
 *方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[XFEL同步脉冲对]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[强场超快光谱学]]
+- [[液态水电子动力学]]
+- [[自由电子激光]]
+- [[阿秒泵浦-阿秒探测]]
+<!-- /linsai-wikilinks -->

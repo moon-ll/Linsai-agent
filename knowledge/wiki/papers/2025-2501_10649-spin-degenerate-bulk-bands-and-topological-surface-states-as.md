@@ -2,9 +2,9 @@
 title: "Spin-degenerate bulk bands and topological surface states in RuO2"
 type: "papers"
 created: "2026-10-06T04:52:04Z"
-updated: "2026-10-06T04:53:52Z"
+updated: "2026-10-23T18:56:14Z"
 tags: ["拓扑材料", "RuO2", "ARPES", "Dirac节点线", "altermagnetism", "强场超快"]
-related: ["Berry曲率", "arpes", "强场超快", "强场驱动的拓扑相变", "拓扑绝缘体", "拓扑表面态", "时间分辨ARPES", "自旋简并"]
+related: ["Berry曲率", "arpes", "反常霍尔效应", "强场超快", "强场驱动的拓扑相变", "拓扑绝缘体", "拓扑表面态", "时间分辨ARPES", "自旋简并"]
 source_raw: "2025-2501.10649-spin-degenerate-bulk-bands-and-topological-surface-states-as.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,18 +47,6 @@ RuO2的altermagnetic争议我一直有关注——2024年陆续有几篇理论�
 - 原始材料：2025-2501.10649-spin-degenerate-bulk-bands-and-topological-surface-states-as.md
 - 蒸馏时间：2026-10-06T04:52:04Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[arpes]]
-- [[强场超快]]
-- [[强场驱动的拓扑相变]]
-- [[拓扑绝缘体]]
-- [[拓扑表面态]]
-- [[时间分辨ARPES]]
-- [[自旋简并]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +65,17 @@ RuO2的altermagnetic争议我一直有关注——2024年陆续有几篇理论�
 **适用边界**：'自旋简并 bulk'是否排除所有磁有序（特定温度/磁畴结构）未详查；节点线表面态自旋纹理（spin-momentum locking）待确认；反常霍尔/自旋霍尔实验信号的来源成为新争议点；中心对称金属 bulk 无二阶非线性——拓扑表面态对强场 HHG 偏振/自旋分量的贡献与圆偏光诱导表面态瞬态自旋极化为开放方向。
 **代表作**：Spin-degenerate bulk bands and topological surface states in RuO2, arXiv:2501.10649 (2025)
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[arpes]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[强场驱动的拓扑相变]]
+- [[拓扑绝缘体]]
+- [[拓扑表面态]]
+- [[时间分辨ARPES]]
+- [[自旋简并]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Intrinsic Nonlinear Hall Effect 的量子几何分解：三贡献拆解与 PT 对称反铁磁中的新主导项"
 type: "papers"
 created: "2026-10-15T18:51:27Z"
-updated: "2026-10-18T04:53:28Z"
+updated: "2026-10-23T18:56:21Z"
 tags: ["非线性霍尔效应", "量子几何", "贝里曲率", "量子度规", "PT对称反铁磁", "强场光学潜在关联"]
-related: ["2506.17386", "PT对称拓扑材料", "arpes", "general-quantum-geometry-inversion-20260726", "二阶光学响应", "强场超快", "贝里曲率偶极", "量子几何反演", "量子度规", "高次谐波产生", "高次谐波产生中的量子几何"]
+related: ["2506.17386", "PT对称拓扑材料", "arpes", "general-quantum-geometry-inversion-20260726", "二阶光学响应", "反常霍尔效应", "强场超快", "贝里曲率偶极", "量子几何反演", "量子度规", "非线性霍尔效应", "高次谐波产生", "高次谐波产生中的量子几何"]
 source_raw: "2025-2506.17386-quantum-geometric-origin-of-the-intrinsic-nonlinear-hall-eff.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -116,10 +116,12 @@ Berry 曲率（虚部量子几何）已被用于解释反常霍尔效应，但�
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[二阶光学响应]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[贝里曲率偶极]]
 - [[量子几何反演]]
 - [[量子度规]]
+- [[非线性霍尔效应]]
 - [[高次谐波产生]]
 - [[高次谐波产生中的量子几何]]
 <!-- /linsai-wikilinks -->

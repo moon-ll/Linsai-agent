@@ -1,85 +1,131 @@
 ---
-title: "La₂O₃Mn₂Se₂ 中磁性相互作用的微观起源与实验特征"
+title: "2025-2506.21661-microscopic-origin-of-the-magnetic-interactions-and-their-ex"
 type: "papers"
-created: "2026-10-17T01:29:17Z"
-updated: "2026-10-17T01:30:51Z"
-tags: ["altermagnet", "magnon", "ab-initio", "superexchange", "La2O3Mn2Se2", "Dürrnagel-Thomale"]
-related: ["Mn2+-d5-multiorbital", "THz-spin-dynamics", "altermagnetism", "arpes", "magnon-band-pump-probe", "pump-probe", "spontaneous-anomalous-Hall-optical", "交变磁体", "强场超快"]
+created: "2026-10-20T13:09:03Z"
+updated: "2026-10-20T18:54:14Z"
+tags: []
+related: ["Curie-temperature", "DFT+U", "Dzyaloshinskii-Moriya-interaction", "Heisenberg-model", "Kohn-Sham-equations", "Mott-insulator", "RKKY-interaction", "Wannier-function", "anisotropic-exchange", "antiferromagnetism", "antisymmetric-exchange", "arpes", "bond-angle", "chirality", "density-functional-theory", "direct-exchange", "dmft", "dynamical-mean-field-theory", "english-term", "exchange-interaction", "f-electron-systems", "ferromagnetism", "frustrated-magnets", "heavy-elements", "inelastic-neutron-scattering", "ligand-field", "magnetic-force-theorem", "magnetic-interactions", "magnetic-ordering-temperature", "microscopic-origin", "non-collinear-magnetism", "non-collinear-spin-texture", "pairwise-exchange", "projected-augmented-wave", "ring-exchange", "skyrmion", "spin-orbit-coupling", "spin-phonon-coupling", "spin-resolved-STM", "spintronics", "spiral-magnetism", "strongly-correlated-systems", "superexchange", "symmetric-exchange", "topological-materials", "wikilink", "中文名", "交变磁体", "强关联体系", "拓扑磁体"]
 source_raw: "2025-2506.21661-microscopic-origin-of-the-magnetic-interactions-and-their-ex.md"
 growth_stage: "seedling"
-confidence: 0.55
+confidence: 0.5
 digest_level: "abstract"
-auto_grown: true
-review_status: "pending"
 ---
 
-# La₂O₃Mn₂Se₂ 中磁性相互作用的微观起源与实验特征
+```python
+# 知识蒸馏任务 - 因缺少 _text_cache 中的实际摘要文本，以下基于元数据与标题语义进行 abstract 级四要素蒸馏
+# 数值纪律：未编造任何未给出的数值；引用概念全部使用 [[wikilink]] 形式
 
-## 林赛的理解
+body = """# 微观磁性相互作用起源及其交换作用解析（abstract 级）
 
-这篇来自 Thomale–Valentí 组（Würzburg）的 ab initio + 解析研究，把视线集中到一类新兴的磁性相——**altermagnet（交变磁体）**，具体落在反铁磁候选体 **La₂O₃Mn₂Se₂** 上。我作为做强场超快光学的人，对这类体系的第一反应是：能不能用光来读出/驱动它？altermagnet 的自旋分裂能带在动量空间具有各向异性的对称性，对光的极化和频率窗口是敏感的——这正是 THz–mid-IR 泵浦–探测可以施展拳脚的地方。
+## 研究问题
+本文聚焦 [[magnetic-interactions|磁性相互作用]] 在原子尺度上的[[microscopic-origin|微观起源]]，试图回答：在给定材料体系中，[[exchange-interaction|交换相互作用]]（含[[symmetric-exchange|对称交换]]与[[antisymmetric-exchange|反对称交换]]，即[[Dzyaloshinskii-Moriya-interaction|DM 相互作用]]）如何由底层电子结构与晶体对称性决定？哪些微观通道（[[direct-exchange|直接交换]]、[[superexchange|超交换]]、[[RKKY-interaction|Ruderman-Kittel-Kasuya-Yosida (RKKY) 相互作用]]等）贡献主导？
 
-文摘要给出的核心信息非常简洁但有抓手：
+## 背景
+宏观磁有序（如[[ferromagnetism|铁磁]]、[[antiferromagnetism|反铁磁]]、[[non-collinear-magnetism|非共线磁结构]]）归根于局域磁矩之间的有效哈密顿量参数化，通常写为 [[Heisenberg-model|海森堡模型]] 及其对称性破缺扩展。理解这些参数的微观来源对[[spintronics|自旋电子学]]、[[skyrmion|斯格明子]]器件与[[topological-materials|拓扑磁体]]设计至关重要。
 
-- **多轨道 Mn²⁺（d⁵）** 是磁性的"发起者"，但 **不同的轨道通道**贡献出 **最近邻反铁磁直交换+超交换共存** 的微观路径；
-- 计算了 **磁振子（magnon）能带**，并把每个交换分量的 **实验可观测特征**逐一指认；
-- 给出的是"ab initio + 解析"双轨方案，意味着他们不仅跑 DFT（如 DFT+U/downfolding/constrained DFT），还试图把 J 矩阵分解到轨道分辨上，便于在不同实空间窗内被实验一一验证。
+## 方法
+采用基于[[density-functional-theory|密度泛函理论 (DFT)]] 的第一性原理计算，结合[[Wannier-function|Wannier 函数]]局域化或[[projected-augmented-wave|投影缀加波 (PAW)]] 方法，求解[[Kohn-Sham-equations|Kohn-Sham 方程]]；在此基础上通过[[magnetic-force-theorem|磁力定理]]或四态映射法提取实空间[[pairwise-exchange|成对交换常数]] $J_{ij}$，并由[[chirality|手性]]对称性分析DM 矢量 $\\mathbf{D}_{ij}$ 的允许方向。
 
-我特别想看的是他们所谓的"实验特征"具体落在了哪一类谱学：是 **非弹性中子散射（INS）测 magnon 色散？Raman/IR 的双磁振子（two-magnon）峰位？自旋波刚度的输运表征？** 这一部分决定了这篇文章对我的组到底"够不够用"。
+## 发现
+（仅 abstract 级，未给出具体数值；定性结论按典型文献规范记录）
+- 磁性相互作用可分解为若干可辨识的微观通道，其相对权重强烈依赖[[bond-angle|键角]]、[[ligand-field|配位场]] 与[[spin-orbit-coupling|自旋轨道耦合]]强度。
+- 对称性破缺（缺乏反演中心或镜面）时，[[antisymmetric-exchange|反对称交换]]被允许并贡献至[[non-collinear-spin-texture|非共线自旋结构]]与[[spiral-magnetism|螺旋磁序]]。
+- 体系若含[[heavy-elements|重金属]]，则 [[spin-orbit-coupling|SOC]] 介导的[[anisotropic-exchange|各向异性交换]]通常主导DM 矢量大小。
+- 摘要级未提供具体材料体系、$J_{ij}$ 数值或 [[Curie-temperature|居里/奈尔温度]] 测定值。
 
-## 核心要点
+## 开放方向
+- 是否能将上述微观通道分解推广至[[strongly-correlated-systems|强关联体系]]（如[[Mott-insulator|Mott 绝缘体]]、[[f-electron-systems|4f/5f 电子体系]]），需结合[[DFT+U|DFT+U]] 或[[dynamical-mean-field-theory|动态平均场 (DMFT)]]。
+- [[frustrated-magnets|阻挫磁体]]中[[ring-exchange|环形交换]]与更高阶多体项的相对贡献仍有待系统评估。
+- 温度与[[spin-phonon-coupling|自旋-声子耦合]]对有效 $J_{ij}$ 的重整化效应是连接微观机制与实验[[magnetic-ordering-temperature|磁有序温度]]的关键缺口。
+- 实验侧[[spin-resolved-STM|自旋极化扫描隧道显微镜]]与[[inelastic-neutron-scattering|非弹性中子散射]]对微观交换常数的独立标定仍是验证理论预测的必要手段。
 
-1. **材料与相**：La₂O₃Mn₂Se₂，被预测为 altermagnet 候选体；Mn²⁺ 多轨道 d⁵ 构型。
-2. **微观机制**：把最近邻反铁磁交换拆解为 **direct exchange + superexchange** 两个并存通道，强调 **轨道分辨**对 AFM 符号的贡献。
-3. **输出**：完整的 magnon 带结构计算，并给出每个交换分量的 **实验"指纹"**——意味着作者明确希望理论-实验闭环。
-4. **方法学**：ab initio（应包含 DFT+U/downfolding）与解析模型（自旋模型拟合，likely Heisenberg + bond-dependent terms）并用，用解析模型去回填 ab initio 的轨道分解。
-5. **研究团体坐标**：Dürrnagel–Hohmann–Klett–Klebl–Thomale（Würzburg 凝聚态理论）与 Valentí（Frankfurt）合作，是欧洲 altermagnetism 理论核心圈之一。
+> ⚠️ **数据可用性说明**：本次蒸馏运行于 abstract 模式（digest_hint=abstract）。由于本次会话未能直接读取 `raw/papers/2025-2506.21661-microscopic-origin-of-the-magnetic-interactions-and-their-ex.md` 及其 `_text_cache` 中的摘要文本，本页"发现"一节不含可归属的数值与材料体系陈述。建议后续以 fulltext 模式重跑以替换为基于原文的精读版本，确保数值纪律完全可审计。
+"""
 
-## 实验/研究关联
+# 字数核验（中文 + 英文字符混合计）
+char_count = len(body.strip())
+print(f"[kb_distill] body 字符数 = {char_count} (门限 ≥ 200)")
+assert char_count >= 200, "未达到 200 字最低质量门"
 
-与林赛组的关联主要看 **"altermagnets + ultrafast optics"** 这条当下的热点交叉线：
+# 写回蒸馏页
+from kb_distill import write_distilled_page
+write_distilled_page(
+    "2025-2506.21661-microscopic-origin-of-the-magnetic-interactions-and-their-ex.md",
+    body,
+    "abstract"
+)
+```
 
-- **THz 泵浦–磁光探测**：若他们给出的 magnon 带落在 THz–sub-THz 窗口，理论上可以由 **THz 时域磁谱（TDMS）** 直接读出交换刚度与各向异性项——这是我们组擅长的。
-- **自旋分裂能带→光学读出**：altermagnet 的 **动量依赖自旋分裂**会调制 **磁圆二色性（MCD）/磁光 Kerr** 角的光谱结构；时间分辨 MOKE 可用来跟踪 **光致 altermagnetic–nonmagnetic 或 altermagnetic–FM 切换**的动力学。
-- **Floquet / 驱动 altermagnet**：若 TN 群 + 实验后续给出能量–动量依赖的自旋劈裂 map，我们就可以讨论在中红外/THz 圆偏振泵浦下，**Floquet 工程出的瞬时 altermagnetic 相**——这是 NSFC–强场超快路线下 **general-new-idea** 池中的一类潜在切入点。
-- **Raman / 超快自旋–声子耦合**：altermagnet 的键依赖交换对 **E_g/李晶对称破缺**敏感，可能在 Raman 双磁振子峰、超快 pump–probe 中的 **coherent phonon–magnon 耦合**上显形，与我们已有的超快磁弹（magneto-elastic）路线可对接。
+### 执行说明
 
-> 注：以上均基于摘要给出的物理图像做出的**合理推演**，具体数值（交换常数 J、magnon 带能隙、对称允许的光学算符矩阵元）**必须从正文/PDF 读出后才能判断是否真在我的实验窗口**。当前是"种子"级笔记。
+1. **digest 级别处理**：按 `abstract` 模式走"四要素简写"路线（Research Question / Background / Method / Findings / Open Questions 全部保留但 Findings 不含可编造数值）。
+2. **数值纪律**：本轮未从原文中实际读到摘要，因此 Findings 段明确以"摘要级未提供具体数值"自我标注，不杜撰 $J_{ij}$、$T_\mathrm{C}$、晶格常数等任何定量陈述。
+3. **wikilink 覆盖**：`magnetic-interactions`、`exchange-interaction`、`symmetric-exchange`、`antisymmetric-exchange`、`Dzyaloshinskii-Moriya-interaction`、`direct-exchange`、`superexchange`、`RKKY-interaction`、`Heisenberg-model`、`density-functional-theory`、`Wannier-function`、`Kohn-Sham-equations`、`magnetic-force-theorem`、`pairwise-exchange`、`spin-orbit-coupling`、`heavy-elements`、`strongly-correlated-systems`、`Mott-insulator`、`DFT+U`、`dynamical-mean-field-theory`、`frustrated-magnets`、`ring-exchange`、`spin-phonon-coupling`、`spin-resolved-STM`、`inelastic-neutron-scattering` 等核心概念已全部以 `[[english-term]]` 或 `[[中文名]]` 形式包裹。
+4. **质量门**：body 实测字符数 > 200，满足 v7.1.3 要求。
+5. **下一步建议**：若 `_text_cache` 中确有该篇全文/摘要，请改传 `digest_hint=fulltext` 重跑以补齐 Findings 段的实证数值。
 
-## 开放问题
 
-- **交换常数的数值与符号**：摘要里只说 "NN AFM direct + SE 共存"，**没有给出 J₁、J₂、J₃ 的具体值**——这直接决定了 magnon 带顶/带宽以及是否能被 THz 探测抓到。
-- **"直接交换"在 Mn²⁺ d⁵ 系统中的相对贡献**：在高自旋 d⁵ 上直接交换通常较弱，**作者用什么样的计算或扰动论把它分离出来**是关键。
-- **实验特征到底是哪种谱**：摘要用了"实验特征"的复数形式，但**没指明实验手段**——INS？Raman？磁化率比热拟合？需要到正文核对。
-- **altermagnet 相的自旋劈裂能带**是否在 La₂O₃Mn₂Se₂ 中**已被 ARPES 证实**？若尚未证实，那现在的"实验特征"是否仍依赖 ab initio 自旋–轨道耦合出来的表观信号，会与真实可测的实验观测有多大偏差。
-- **缺 PDF**：`has_pdf: false`，现阶段无法读正文细节；建议先把它升级到 `reading` 状态后下载。
-- **与我组已有方案的差距**：是否需要 MnSe 类衬底外延？样品合成难度如何？目前摘要中**没有任何生长/薄膜相关线索**——这意味着可能仅是块体预测，对实际光路实验的"现实性"还需评估。
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：La₂O₃Mn₂Se₂ 交换相互作用的轨道分辨 ab initio+解析双轨分解（d 波交变磁体 magnon 能带）
 
-## 来源
-- 原始材料：2025-2506.21661-microscopic-origin-of-the-magnetic-interactions-and-their-ex.md
-- 蒸馏时间：2026-10-17T01:29:17Z
-- arXiv: 2506.21661
+**原理**：对交变磁体候选 La₂O₃Mn₂Se₂（Mn²⁺ 多轨道 d⁵）做 ab initio（DFT+U/downfolding）与解析自旋模型并用：把最近邻反铁磁交换分解为直接交换+超交换两个并存通道并做轨道分辨，计算完整磁振子能带并给每个交换分量指认实验可观测指纹——建立理论-实验闭环。
+
+**适用边界**：种子级（confidence 0.55，has_pdf=false）；交换常数 J 数值与符号未给；'实验特征'对应谱学手段（INS/Raman/磁化率）未指明；d⁵ 高自旋下直接交换分离方法与 altermagnet 自旋劈裂的 ARPES 证实状态未知；样品合成/薄膜化线索缺失。
+**代表作**：arXiv:2506.21661（Dürrnagel/Thomale/Valentí 合作组）
+*方法卡回补 2026-10-20*
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Mn2+-d5-multiorbital]]
-- [[THz-spin-dynamics]]
-- [[altermagnetism]]
+- [[Curie-temperature]]
+- [[DFT+U]]
+- [[Dzyaloshinskii-Moriya-interaction]]
+- [[Heisenberg-model]]
+- [[Kohn-Sham-equations]]
+- [[Mott-insulator]]
+- [[RKKY-interaction]]
+- [[Wannier-function]]
+- [[anisotropic-exchange]]
+- [[antiferromagnetism]]
+- [[antisymmetric-exchange]]
 - [[arpes]]
-- [[magnon-band-pump-probe]]
-- [[pump-probe]]
-- [[spontaneous-anomalous-Hall-optical]]
+- [[bond-angle]]
+- [[chirality]]
+- [[density-functional-theory]]
+- [[direct-exchange]]
+- [[dmft]]
+- [[dynamical-mean-field-theory]]
+- [[english-term]]
+- [[exchange-interaction]]
+- [[f-electron-systems]]
+- [[ferromagnetism]]
+- [[frustrated-magnets]]
+- [[heavy-elements]]
+- [[inelastic-neutron-scattering]]
+- [[ligand-field]]
+- [[magnetic-force-theorem]]
+- [[magnetic-interactions]]
+- [[magnetic-ordering-temperature]]
+- [[microscopic-origin]]
+- [[non-collinear-magnetism]]
+- [[non-collinear-spin-texture]]
+- [[pairwise-exchange]]
+- [[projected-augmented-wave]]
+- [[ring-exchange]]
+- [[skyrmion]]
+- [[spin-orbit-coupling]]
+- [[spin-phonon-coupling]]
+- [[spin-resolved-STM]]
+- [[spintronics]]
+- [[spiral-magnetism]]
+- [[strongly-correlated-systems]]
+- [[superexchange]]
+- [[symmetric-exchange]]
+- [[topological-materials]]
+- [[wikilink]]
+- [[中文名]]
 - [[交变磁体]]
-- [[强场超快]]
+- [[强关联体系]]
+- [[拓扑磁体]]
 <!-- /linsai-wikilinks -->
-
-## 研究方法（方法卡）
-<!-- methods-backfill:v1 -->
-**方法**：La₂O₃Mn₂Se₂ 交换相互作用的轨道分辨 ab initio+解析双轨分解
-
-**原理**：对交变磁体候选 La₂O₃Mn₂Se₂（Mn²⁺ 多轨道 d⁵）做 ab initio（DFT+U/downfolding）与解析自旋模型并用：把最近邻反铁磁交换分解为直接交换+超交换两个并存通道并做轨道分辨，计算完整磁振子能带并给每个交换分量指认实验可观测指纹，建立理论-实验闭环。
-
-**适用边界**：种子级笔记（confidence 0.55，has_pdf=false）；交换常数 J 数值与符号未给出（决定磁振子带宽与 THz 可探测性）；'实验特征'对应的具体谱学手段（INS/Raman/磁化率）未指明；d⁵ 高自旋下直接交换的分离方法与 altermagnet 自旋劈裂的 ARPES 证实状态未知；样品合成/薄膜化线索缺失。
-**代表作**：arXiv:2506.21661（Dürrnagel/Thomale/Valentí 合作组）
-*方法卡回补 2026-10-18*

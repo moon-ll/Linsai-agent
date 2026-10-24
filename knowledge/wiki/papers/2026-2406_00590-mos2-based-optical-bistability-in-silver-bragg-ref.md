@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2406_00590-mos2-based-optical-bistability-in-silver-bragg-ref"
 type: "papers"
 created: "2026-08-29T17:15:27Z"
-updated: "2026-09-26T04:59:24Z"
+updated: "2026-10-22T18:56:27Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "能谷电子学"]
 source_raw: "2026-2406.00590-mos2-based-optical-bistability-in-silver-bragg-ref.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -61,11 +57,6 @@ digest_level: "abstract"
   - 原始材料：2026-2406.00590-mos2-based-optical-bistability-in-silver-bragg-ref.md
   - 蒸馏时间：2026-08-29T17:15:06Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +67,10 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（68 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（arXiv:2406.00590）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[能谷电子学]]
+<!-- /linsai-wikilinks -->

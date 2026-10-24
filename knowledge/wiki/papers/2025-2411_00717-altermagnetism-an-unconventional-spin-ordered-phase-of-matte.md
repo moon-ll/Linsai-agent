@@ -1,22 +1,18 @@
 ---
-
 title: "Altermagnetism: an unconventional spin-ordered phase of matter — 精读笔记"
 type: "papers"
 created: "2026-09-03T04:51:54Z"
-updated: "2026-09-26T04:58:32Z"
+updated: "2026-10-23T18:56:12Z"
 tags: ["交变磁体", "spin-group-symmetry", "momentum-spin-splitting", "d-wave/g-wave/i-wave", "ultrafast-optics-候选", "NSFC-强场超快"]
-related: ["2411.00717", "Berry curvature", "Berry曲率", "MnPS3", "Rashba体系", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快磁光探测", "时间反演对称性破缺", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2411.00717", "Berry curvature", "Berry曲率", "MnPS3", "Rashba体系", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "光致相变", "强场超快", "强场超快磁光探测", "时间反演对称性破缺", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2411.00717-altermagnetism-an-unconventional-spin-ordered-phase-of-matte.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.6
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+digest_level: "abstract"
 updated_at: "2026-09-25T15:42:20Z"
 merged_from: ["wiki/papers/2411.00717.md"]
-
 ---
 
 # Altermagnetism: an unconventional spin-ordered phase of matter — 精读笔记
@@ -120,23 +116,6 @@ merged_from: ["wiki/papers/2411.00717.md"]
 
 **文件路径**：完整论文原文已保存至 `/Users/ll/.hermes/profiles/researcher/cache/web/arxiv.org-746ed5053c.md`，可按需重新翻阅中间被截断的章节（如 Sec.5-7）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2411.00717]]
-- [[Berry curvature]]
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba体系]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[强场超快磁光探测]]
-- [[时间反演对称性破缺]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -156,3 +135,22 @@ merged_from: ["wiki/papers/2411.00717.md"]
 **适用边界**：Perspective 综述（无原创计算）；非共线交变磁性微观机制与谱学特征未系统化；平衡态对称性分类（强场激发下 d/g/i 波是否保持/光致相变未触及）；SHG-MCD、四波混频、HHG 等二/三阶非线性磁光响应微观理论未系统化；i 波材料实现与 Mott 绝缘体 d 波信号待验证。
 **代表作**：Šmejkal, Jungwirth, Fernandes, Fradkin, MacDonald, Sinova et al., Altermagnetism: an unconventional spin-ordered phase of matter（arXiv:2411.00717）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2411.00717]]
+- [[Berry curvature]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba体系]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[光致相变]]
+- [[强场超快]]
+- [[强场超快磁光探测]]
+- [[时间反演对称性破缺]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

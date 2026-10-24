@@ -2,9 +2,9 @@
 title: "2025-2505_14589-interplay-between-altermagnetic-order-and-crystal-symmetry-p"
 type: "papers"
 created: "2026-09-27T03:14:06Z"
-updated: "2026-09-28T04:58:49Z"
+updated: "2026-10-23T18:56:20Z"
 tags: []
-related: ["2505.08675", "Interplay between altermagnetic order and crystal symmetry probed using magnetotransport in epitaxial altermagnet MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体"]
+related: ["2505.08675", "Interplay between altermagnetic order and crystal symmetry probed using magnetotransport in epitaxial altermagnet MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应"]
 source_raw: "2025-2505.14589-interplay-between-altermagnetic-order-and-crystal-symmetry-p.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -171,4 +171,5 @@ merged_from: ["wiki/papers/2505.14589.md"]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 <!-- /linsai-wikilinks -->
