@@ -93,6 +93,14 @@ def parse_frontmatter(text: str) -> Tuple[Dict[str, Any], str]:
                 meta[key] = int(val)
             else:
                 meta[key] = val.strip('"').strip("'")
+        # v7.2.45 修复：title 语义恒为字符串——纯数字 title（如 `title: 46`）
+        # 被类型推断成 int，消费方 kb_health_weekend._detect_duplicate_concepts
+        # 的 `page.get("title","").lower()` 直接抛 AttributeError，整条周末
+        # 反思链（kb_merge_duplicates → calibration → link_deep_review →
+        # taxonomy_apply）全部崩溃。仅对 title 字段收窄类型，其余数值字段
+        # （latest_round / settled_count 等）保持原推断不变。
+        if "title" in meta and not isinstance(meta["title"], str):
+            meta["title"] = str(meta["title"])
     return meta, body
 
 

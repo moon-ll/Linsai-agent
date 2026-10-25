@@ -1,5 +1,44 @@
 # 变更记录
 
+## v7.2.45 - 2026-10-25 BUG-10 修复：纯数字 title 致整条周末反思链崩溃
+
+本轮健康检查（2026-10-25 22h）第二层空窗轮 deep_scan v52 定位。
+
+- **BUG-10 根因**：文献正文里的引用角标 `[[46]]` 被 `kb_concepts_backfill`
+  的悬空 wikilink 扫描当成"缺失概念"，发射进 concepts 回填清单 →
+  ZCode worker 建出 `knowledge/wiki/concepts/46.md`，frontmatter 为
+  `title: 46`。`kb_text.parse_frontmatter` 对纯数字值做类型推断
+  （`^\d+$` → int），该页 title 被解析成 **int 46 而非字符串**。
+- **消费方崩溃**：`kb_health_weekend._detect_duplicate_concepts` 的
+  `page.get("title","").lower()` 与 `kb_merger.merge_related` 的
+  `primary_title.lower()` 均抛
+  `AttributeError: 'int' object has no attribute 'lower'`。
+- **运行时后果（实测）**：`lc-weekend-worker` 三次执行（10-25 09:40 /
+  10:00 / 10:20 BJT）全部 exit code 1；周末反思链
+  `reflection_kb_merge_duplicates` → `reflection_proposal_calibration`
+  → `reflection_link_deep_review` → `reflection_kb_taxonomy_apply`
+  **四个 job 全部卡 pending**，且 kb_merge_duplicates 的 repair_attempts
+  已打满 3/3（自愈能力耗尽）。
+- **修复（四处，收窄而非放宽）**：
+  1. `kb_text.parse_frontmatter` —— title 字段类型收窄为 str
+     （其余数值字段 latest_round / settled_count / confidence 的
+     类型推断保持不变，不做过度收窄）
+  2. `kb_health_weekend._detect_duplicate_concepts` —— 显式 `str()`
+  3. `kb_merger.merge_related` —— title 与 related 项统一 `str()`
+  4. `kb_concepts_backfill._is_noise_concept` —— 纯数字判为噪音
+     （关闭复发路径；清单中另有 3 条纯数字条目 `17` / `28` / `1` 一并清除）
+- **存量清理**：`knowledge/wiki/concepts/46.md` 备份至
+  `knowledge/trash/46.md.v7.2.45-bak` 后删除（该页仅被
+  `2025-2507_09234` 论文页的引用角标 `[[46]]` 引用，非真实概念节点）。
+- **验证**：新增 `scripts/tests/test_numeric_title_crash.py` 28 断言；
+  生产路径 `run_reflection_kb_merge_duplicates(dry_run=True)` 由
+  `success=False` 转为 **success=True**（merge groups 7 / merged 5 /
+  failed 0，paper_dedup groups 7 / merged 7 / failed 0）；
+  反向断言已执行（移除四处修复后单套件转红，`merge_related` 处精确
+  抛 AttributeError）；self_test **2577/2582**（基线 2548/2554 + 28
+  新增断言，失败套件为基线同族的 orphan 1 + token 冗余 4，**0 新增
+  关键失败**）；py_compile OK
+
 ## v7.2.44 - 2026-10-24 lc-zcode-worker 调度提速：每日 21:00 → 每 2 小时（用户裁决）
 
 - **用户裁决**（2026-10-24「每两小时跑吧」）：cron 从 `0 21 * * *` 改为

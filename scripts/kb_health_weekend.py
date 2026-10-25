@@ -96,7 +96,11 @@ def _detect_duplicate_concepts() -> List[Dict[str, Any]]:
 
     titles: Dict[str, List[str]] = {}
     for page in kb.list_wiki_pages():
-        title = page.get("title", "").lower().strip()
+        # v7.2.45 防御：title 可能来自非字符串 frontmatter 值（纯数字 title
+        # 曾被类型推断成 int），此处显式转字符串避免 .lower() 抛
+        # AttributeError 打断整条周末反思链。
+        raw_title = page.get("title", "")
+        title = str(raw_title).lower().strip()
         if not title:
             continue
         titles.setdefault(title, []).append(page.get("path", ""))

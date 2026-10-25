@@ -124,11 +124,18 @@ def pick_primary(paths: List[str], getter) -> str:
 def merge_related(primary_related: List[str], other_related: List[str],
                   primary_title: str, other_title: str) -> List[str]:
     """合并 related 边：并集去重，剔除互指与自指，保持主页面顺序在前。"""
-    merged = list(primary_related or [])
-    titles = {primary_title.lower(), other_title.lower()}
+    # v7.2.45 防御：title / related 项可能来自非字符串 frontmatter 值
+    # （纯数字 title 曾被类型推断成 int），统一转字符串避免 .lower() 抛
+    # AttributeError 打断整条周末反思链。
+    def _s(v: Any) -> str:
+        return str(v) if v is not None else ""
+
+    merged = [_s(r) for r in (primary_related or [])]
+    titles = {_s(primary_title).lower(), _s(other_title).lower()}
     for r in other_related or []:
-        if r and r not in merged and r.lower() not in titles:
-            merged.append(r)
+        rs = _s(r)
+        if rs and rs not in merged and rs.lower() not in titles:
+            merged.append(rs)
     return [r for r in merged if r and r.lower() not in titles]
 
 

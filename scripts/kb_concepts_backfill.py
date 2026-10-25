@@ -75,6 +75,8 @@ def _is_noise_concept(name: str) -> bool:
       5. 英文论文标题（西文长串 ≥4 空格，无中文）
       6. 中文论文标题（含「——」；或含「：/作为」且长度达标题量级）
       7. 同义变体经 CONCEPT_SYNONYMS 归一（在 scan 内处理）
+      8. 纯数字（v7.2.45）：文献引用角标 [[46]] 被误当概念建页，
+         frontmatter `title: 46` 经类型推断成 int，下游 .lower() 崩溃
     """
     if "论文精读" in name or name.startswith("NSFC-"):
         return True
@@ -92,6 +94,11 @@ def _is_noise_concept(name: str) -> bool:
         return True
     # 公式/数学符号噪音（Δ/2,f_k 之类）
     if re.match(r"^[Δ∂∫∇ΣΩ]", name):
+        return True
+    # v7.2.45：纯数字（引用角标 [[46]] / 数值 token）——不是概念。
+    # 建页后 frontmatter `title: 46` 被类型推断成 int，frontmatter 解析器
+    # 与 kb_health_weekend / kb_merger 的 .lower() 消费方直接崩。
+    if re.fullmatch(r"\d+(?:\.\d+)?", name):
         return True
     return False
 
