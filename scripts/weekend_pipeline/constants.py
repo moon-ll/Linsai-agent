@@ -83,6 +83,11 @@ RELIABILITY_UNVERIFIED = "unverified"
 # 默认最大重试次数
 MAX_JOB_ATTEMPTS = 3
 
+# v7.2.46：failed job 达修复上限后的自动解锁冷却时长（小时）。
+# 根因修复后需给足落地时间，避免短时间连环重置；与
+# lifecycle.utils.should_auto_unlock 的 cooldown_hours=24.0 同口径。
+AUTO_UNLOCK_COOLDOWN_HOURS = 24.0
+
 # stale 阈值：running 超过该秒数视为死锁
 STALE_RUNNING_SECONDS = 3600
 

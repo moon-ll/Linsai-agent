@@ -1,5 +1,85 @@
 # 变更记录
 
+## v7.2.46 - 2026-10-26 周末反思链永久死锁修复（repair_attempts 单向计数）
+
+本轮健康检查（2026-10-26 04h）第二层代码变更轮 deep_scan v52 定位。
+
+- **根因**：`repair_attempts` 是**单向计数器**——`reset_failed_job` 只做
+  `+= 1`，全库无任何路径能把它归零。于是当 job 的失败根因是**代码缺陷**
+  （而非瞬时超时）且该缺陷已被修复后，job 仍永久卡在 failed：
+  1. `executor.py:217-220` `repair_stale_and_failed` 的守卫
+     `repair_attempts < MAX_JOB_ATTEMPTS`（MAX=3）在 repair_attempts=3
+     时为假 → 不重试；
+  2. `executor.py:84-85` `_resolve_blocking_deps` 同一守卫 → 下游
+     pending job 全部阻塞；
+  3. `pipeline.py:194-204` `_reset_stage_for_new_week` 跨周重置只清
+     status/attempts、**不清 repair_attempts** → 跨周重跑仍带 3 →
+     再次失败 → 再次打满。
+- **运行时后果（实测）**：`reflection_kb_merge_duplicates` 因 BUG-10
+  （`'int' object has no attribute 'lower'`，代码已于 v7.2.45 修复）
+  于 2026-10-25T02:20:35Z 失败，repair_attempts 打满 3/3 → 下游
+  `reflection_proposal_calibration` → `reflection_link_deep_review` →
+  `reflection_kb_taxonomy_apply` → `reflection_panel_plan` **四个 job
+  永久 pending**，stage_status.reflection=failed。修复前实测三条自愈
+  路径全部空转：`repair_stale_and_failed` → `[]`；
+  `_resolve_blocking_deps` → `0`；`pick_next_job` → `None`。跨周重置
+  在 10-26 不触发（最新 finished_at 2026-10-25T02:20:35Z 晚于周六
+  锚点 2026-10-24T00:00 本地），即便 10-31 触发也不清
+  repair_attempts → **永久死锁**。
+- **修复（四处，最小化）**：
+  1. `executor.py` 新增 `should_auto_unlock_failed()` —— 与 proposal 级
+     `lifecycle.utils.should_auto_unlock`（v6.8.54/v6.9.49）**同构**
+     的逃生阀：failed 且 repair_attempts >= MAX 且 auto_unlock_count < 1
+     且失败超 24h；
+  2. `executor.py` 新增 `auto_unlock_failed_job()` —— 解锁时把
+     `repair_attempts` **归零**（根因已修复后应获完整新一轮配额），
+     status→pending / attempts→0 / 清 started_at·finished_at·
+     last_error / auto_unlock_count+1 / error_history 记事件（裁剪至
+     10 条）；
+  3. `executor.py` `_resolve_blocking_deps` 与 `repair_stale_and_failed`
+     各增一条自动解锁分支（`elif` 挂载，不改动既有 retry 分支语义）；
+  4. `pipeline.py` `_reset_stage_for_new_week` 跨周重置同步清
+     `repair_attempts`（v6.9.98 的「开新轮不清失败史」约定仅针对
+     `attempts`；`repair_attempts` 是配额计数器，与失败史语义不同，
+     必须清零否则跨周重跑必然再失败）。
+- **附带修复（P0-3 收窄版）**：`pipeline.py` `run_next` 在 worker 路径
+  补上 `repair_stale_and_failed` 调用 —— 原先 20 分钟 worker
+  （`lc-weekend-worker` → `weekend_pipeline.py --run-next`）只挑 job
+  不重试，failed 的叶子 job 永远不被重试。**只做失败 job 重试 +
+  自动解锁**，刻意**不含** `_verify_artifacts` / 跨周重置 / 模板同步
+  ——这三项在 worker 高频路径上会重置 done job（实测导致
+  `test_weekend_input_rounds` 回归：artifact 缺失检查把本轮 done job
+  重置为 pending，开轮链路断裂）。
+- **常量**：`constants.py` 新增 `AUTO_UNLOCK_COOLDOWN_HOURS = 24.0`
+  （与 proposal 级 cooldown 同口径）。
+- **验证**：新增 `scripts/tests/test_weekend_pipeline_deadlock.py`
+  **34 断言**（should_auto_unlock_failed 六场景 / 解锁归零 /
+  repair 自动解锁 / 冷却期反向断言 / 依赖链解锁 / pick_next_job
+  端到端解锁 / 跨周重置清 repair_attempts / 生产形状复现）；
+  **反向断言已执行**（移除四处修复点后单套件转红，精确抛
+  `IndexError: list index out of range` 于 repair 修复记录断言）；
+  生产 state **副本**实测：把 finished_at 推至 30h 前后，
+  `repair_stale_and_failed` → `[{'job_id': 'reflection_kb_merge_duplicates',
+  'action': 'auto_unlock (v7.2.46)'}]`，该 job failed→pending /
+  repair_attempts 3→0 / auto_unlock_count=1，
+  `pick_next_job(reflection)` → `reflection_kb_merge_duplicates`
+  （此前恒为 None），下游四 job 依赖链恢复可推进。
+  self_test **2611/2616**（基线 2577/2582 + 34 新增断言，失败套件
+  为基线同族的 orphan 1 + token 冗余 4，**0 新增关键失败**）；
+  py_compile OK。
+- **⚠ 遗留（本轮仅报告，未自动修复——需人工裁决）**：
+  - **P0-1 主链停摆 46.7h**：11/11 课题 `panel_review_requested=True`
+    （`panel_requested_by='manual-panel-round4-20261024'`，人工批量
+    操作），`micro_scheduler.py:1344-1353` 过滤后 `optimizing` 清空
+    → `return None` → 主链 0 派发；`_lifecycle.json` 停写于
+    2026-10-24T01:18:14Z，job 总量 816 零增长；**无任何 cron 执行
+    评审团**（`panel_review.py` 仅手工入口）；
+  - **P0-3 残余**：worker 路径仍不含跨周重置 / artifact 校验 / 模板
+    同步三项 stage 级自愈（本次刻意收窄以避免 done job 被高频重置），
+    这些仍只在入口 cron 与 lc-repair 周末分支生效；
+  - 上述两项的完整证据链见
+    `logs/healthchecks/healthcheck-2026-10-26-04h.md` §2.2-§2.3。
+
 ## v7.2.45 - 2026-10-25 BUG-10 修复：纯数字 title 致整条周末反思链崩溃
 
 本轮健康检查（2026-10-25 22h）第二层空窗轮 deep_scan v52 定位。

@@ -199,6 +199,14 @@ class WeekendPipeline:
                 job["finished_at"] = ""
                 job["last_error"] = ""
                 job["attempts"] = 0
+                # v7.2.46：跨周重置必须一并清 repair_attempts——它原本是
+                # 只增不减的单向计数器，上周失败打满 3/3 的 job 即使跨周
+                # 重置为 pending，重跑失败后 repair_attempts 仍是 3 →
+                # executor 的 `repair_attempts < MAX_JOB_ATTEMPTS` 守卫
+                # 立即为假 → 再次永久卡死（10-26 04h 健康检查 P0-2
+                # 实测：reflection_kb_merge_duplicates 10-25 失败打满
+                # 3/3，跨周重置后仍带 3，周末反思链四 job 永久 pending）。
+                job["repair_attempts"] = 0
                 if "result" in job:
                     del job["result"]
                 reset_count += 1
@@ -461,13 +469,27 @@ class WeekendPipeline:
             with file_lock("weekend-pipeline", blocking=False):
                 self.state = load_pipeline_state(self.state_path)
                 opened_round = None
+                repaired = None
                 if not dry_run:
+                    # v7.2.46（P0-3 收窄版）：worker 路径补齐**失败 job 重试**
+                    # 自愈——原先只有 lc-repair（周末模式）与入口 cron 触发
+                    # repair_stale_and_failed，20 分钟 worker 只挑 job 不重试，
+                    # failed 的叶子 job（无下游 pending 依赖）永远不被重试。
+                    # 此处只做「失败 job 重试 + 自动解锁」，**不含**
+                    # _verify_artifacts / 跨周重置 / 模板同步——那三项会
+                    # 在 worker 高频路径上重置 done job（实测导致
+                    # test_weekend_input_rounds 回归：artifact 缺失检查把
+                    # 本轮 done job 重置为 pending，开轮链路断裂）。
+                    # 自愈在锁内执行，落盘走 _save_unlocked（禁嵌套 flock）。
+                    repaired = repair_stale_and_failed(self.state)
                     opened_round = self._maybe_advance_input_round()
                 job = pick_next_job(self.state, stage=stage)
                 if not job:
                     result = {"success": True, "message": "没有可执行任务", "executed": 0}
                     if opened_round is not None:
                         result["opened_input_round"] = opened_round
+                    if repaired:
+                        result["repaired"] = repaired
                     return result
 
                 result = execute_job(self.state, job, self.handlers, dry_run=dry_run)
@@ -480,6 +502,7 @@ class WeekendPipeline:
                     "result": result,
                     "executed": 1,
                     **({"opened_input_round": opened_round} if opened_round is not None else {}),
+                    **({"repaired": repaired} if repaired else {}),
                 }
         except TimeoutError:
             return {

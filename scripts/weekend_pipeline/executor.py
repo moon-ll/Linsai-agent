@@ -9,6 +9,7 @@ from typing import Any, Callable, Dict, List, Optional
 from common import now_utc
 
 from .constants import (
+    AUTO_UNLOCK_COOLDOWN_HOURS,
     JOB_STATUS_DONE,
     JOB_STATUS_FAILED,
     JOB_STATUS_PENDING,
@@ -33,6 +34,90 @@ def _dt_from_iso(value: str) -> Optional[datetime]:
         return datetime.fromisoformat(value.replace("Z", "+00:00"))
     except Exception:
         return None
+
+
+def should_auto_unlock_failed(
+    job: Dict[str, Any],
+    now: Optional[datetime] = None,
+    cooldown_hours: float = AUTO_UNLOCK_COOLDOWN_HOURS,
+) -> bool:
+    """判断「修复系统已放弃」的 failed job 是否应自动解锁重跑。
+
+    v7.2.46 新增。背景（10-26 04h 健康检查 P0-2 实测）：
+        `repair_attempts` 是**单向计数器**——`reset_failed_job` 只做
+        `+= 1`，全库无任何路径能把它归零。于是当 job 的失败根因是
+        代码缺陷（而非瞬时超时）且该缺陷已被修复后，job 仍然永久卡在
+        failed：
+          - `repair_stale_and_failed` 条件 `repair_attempts < MAX_JOB_ATTEMPTS`
+            在 repair_attempts=3 时为假 → 不重试
+          - `_resolve_blocking_deps` 同一条件 → 下游 pending 全部阻塞
+          - `_reset_stage_for_new_week` 跨周重置只清 status/attempts，
+            **不清 repair_attempts** → 跨周重跑仍带 3 → 再次失败
+        实测后果：周末反思链 `reflection_kb_merge_duplicates`（BUG-10
+        `int` title 崩溃，代码已于 v7.2.45 修复）在 10-25 02:20 失败后
+        repair_attempts 打满 3/3，下游
+        `reflection_proposal_calibration` → `reflection_link_deep_review`
+        → `reflection_kb_taxonomy_apply` → `reflection_panel_plan`
+        四个 job 永久 pending，跨周重置在 10-26 不触发（最新 finished_at
+        2026-10-25T02:20:35Z 晚于周六锚点），即便 10-31 触发也不清
+        repair_attempts → **反思链永久死锁**。
+
+    与 `lifecycle.utils.should_auto_unlock` 同构的逃生阀策略（v6.8.54
+    为 proposal 级 job 引入，本函数为 weekend_pipeline job 引入）：
+        1. status == failed 且 repair_attempts >= MAX_JOB_ATTEMPTS
+           （修复系统已明确放弃；attempts 是否达上限不作为门槛，
+           与 v6.9.49 的死角修复同口径）
+        2. auto_unlock_count < 1（每个 job 终生至多自动解锁一次，
+           防止坏输入导致无限重试循环）
+        3. 最近一次失败距今超过 cooldown_hours（默认 24h，给根因修复
+           留出落地时间）
+
+    满足条件时解锁：status → pending、attempts → 0、清空
+    started_at/finished_at/last_error、auto_unlock_count += 1。
+    """
+    try:
+        if job.get("status") != JOB_STATUS_FAILED:
+            return False
+        if int(job.get("repair_attempts", 0)) < MAX_JOB_ATTEMPTS:
+            return False
+        if int(job.get("auto_unlock_count", 0)) >= 1:
+            return False
+        finished = str(job.get("finished_at") or "")
+        if not finished:
+            return False
+        fin_dt = datetime.fromisoformat(finished.replace("Z", "+00:00"))
+        now = now or datetime.now(timezone.utc)
+        age_h = (now - fin_dt).total_seconds() / 3600.0
+        if age_h < cooldown_hours:
+            return False
+        return True
+    except Exception:
+        return False
+
+
+def auto_unlock_failed_job(job: Dict[str, Any]) -> None:
+    """解锁一个已达修复上限的 failed job（调用前须过 should_auto_unlock_failed）。
+
+    解锁时把 repair_attempts 归零——这是「单向计数器」缺陷的正解：
+    根因已修复后，该 job 应获得完整的新一轮重试配额，而不是永久
+    被上一轮的失败史锁死。auto_unlock_count 保证终生只解锁一次。
+    """
+    job["status"] = JOB_STATUS_PENDING
+    job["attempts"] = 0
+    job["repair_attempts"] = 0
+    job["started_at"] = ""
+    job["finished_at"] = ""
+    job["last_error"] = ""
+    job["auto_unlock_count"] = int(job.get("auto_unlock_count", 0)) + 1
+    hist = job.get("error_history") or []
+    hist.append({
+        "at": now_utc(),
+        "error": "自动解锁(v7.2.46): 修复系统已放弃且失败超 "
+                 f"{AUTO_UNLOCK_COOLDOWN_HOURS:g}h，根因修复后重置重跑"
+                 f"（第{job['auto_unlock_count']}次/上限1）",
+        "attempts": 0,
+    })
+    job["error_history"] = hist[-10:]
 
 
 def is_stale(job: Dict[str, Any], stale_seconds: int = STALE_RUNNING_SECONDS) -> bool:
@@ -68,7 +153,15 @@ def _resolve_blocking_deps(state: Dict[str, Any], stage: Optional[str] = None) -
     且 repair_attempts < MAX_JOB_ATTEMPTS，则立即重置为 pending。
     确保"失败不跳过，必须先重试成功"的严格顺序语义。
 
-    返回修复的依赖数量。
+    v7.2.46：新增自动解锁分支——依赖失败已达修复上限
+    （repair_attempts >= MAX_JOB_ATTEMPTS）且失败超 24h 时，
+    走 should_auto_unlock_failed 逃生阀（与 proposal 级
+    lifecycle.utils.should_auto_unlock 同构），避免「根因已修复但
+    job 永久卡死致下游全部 pending」的终态（10-26 04h 健康检查
+    P0-2 实测：周末反思链四 job 永久阻塞）。
+
+    Returns:
+        修复的依赖数量。
     """
     jobs = state.get("jobs", [])
     resolved = 0
@@ -89,6 +182,16 @@ def _resolve_blocking_deps(state: Dict[str, Any], stage: Optional[str] = None) -
                         _log.info(
                             f"[weekend_pipeline] 依赖链修复: {dep_id} (failed→pending, "
                             f"repair_attempt {repair_attempts + 1}/{MAX_JOB_ATTEMPTS})"
+                        )
+                elif should_auto_unlock_failed(dep_job):
+                    auto_unlock_failed_job(dep_job)
+                    resolved += 1
+                    if _log:
+                        _log.info(
+                            f"[weekend_pipeline] 依赖链自动解锁(v7.2.46): {dep_id} "
+                            f"(failed→pending, repair_attempts 已达上限 "
+                            f"{MAX_JOB_ATTEMPTS}，失败超 "
+                            f"{AUTO_UNLOCK_COOLDOWN_HOURS:g}h)"
                         )
     return resolved
 
@@ -209,7 +312,12 @@ def run_pending_jobs(
 
 
 def repair_stale_and_failed(state: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """扫描并修复 stale running / 可重试 failed 任务。"""
+    """扫描并修复 stale running / 可重试 failed 任务。
+
+    v7.2.46：新增自动解锁分支——failed job 的 repair_attempts 已达
+    MAX_JOB_ATTEMPTS 且失败超 24h 时，走 should_auto_unlock_failed
+    逃生阀并归零 repair_attempts（根因已修复后应获得完整新一轮配额）。
+    """
     repaired = []
     for job in state.get("jobs", []):
         if is_stale(job):
@@ -218,4 +326,7 @@ def repair_stale_and_failed(state: Dict[str, Any]) -> List[Dict[str, Any]]:
         elif job.get("status") == JOB_STATUS_FAILED and job.get("repair_attempts", 0) < MAX_JOB_ATTEMPTS:
             reset_failed_job(job)
             repaired.append({"job_id": job["job_id"], "action": "retry", "repair_attempts": job.get("repair_attempts", 0)})
+        elif job.get("status") == JOB_STATUS_FAILED and should_auto_unlock_failed(job):
+            auto_unlock_failed_job(job)
+            repaired.append({"job_id": job["job_id"], "action": "auto_unlock (v7.2.46)"})
     return repaired
