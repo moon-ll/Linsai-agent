@@ -485,6 +485,17 @@ class WeekendPipeline:
                     opened_round = self._maybe_advance_input_round()
                 job = pick_next_job(self.state, stage=stage)
                 if not job:
+                    # v7.2.47：本轮自愈（repair_stale_and_failed）可能已把
+                    # failed job 重置为 pending / 自动解锁，但若解锁后的 job
+                    # 依赖仍不满足（如上游同样 failed 且未解锁），pick_next_job
+                    # 返回 None → 此处提前 return **不落盘** → 自愈结果全部
+                    # 丢失。后果（10-26 08h 健康检查 BUG-11 实测）：每个 tick
+                    # 重复做同样的解锁动作，auto_unlock_count 永远回到 None，
+                    # 「终生至多解锁一次」的守卫失效，repair_attempts 也永不
+                    # 落盘 → 计数恒不增长 → auto-unlock 逃生阀永不触发 →
+                    # 死锁修复形同虚设。必须在提前 return 前落盘自愈结果。
+                    if repaired:
+                        self._save_unlocked()
                     result = {"success": True, "message": "没有可执行任务", "executed": 0}
                     if opened_round is not None:
                         result["opened_input_round"] = opened_round

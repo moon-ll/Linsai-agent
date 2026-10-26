@@ -1,5 +1,61 @@
 # 变更记录
 
+## v7.2.47 - 2026-10-26 BUG-11 修复：run_next 自愈结果未落盘致 v7.2.46 死锁修复失效
+
+本轮健康检查（2026-10-26 08h）第二层代码变更轮 deep_scan v53 定位。
+
+- **根因**：v7.2.46 在 `run_next` 的 worker 路径新增了
+  `repair_stale_and_failed` 自愈（失败 job 重试 + 自动解锁），但
+  **自愈结果没有落盘**——`run_next` 在 `pick_next_job` 返回 None 时
+  **提前 `return`，跳过了 `self._save_unlocked()`**（落盘只在
+  `execute_job` 之后的路径上，见 `pipeline.py:506-509`）。
+  于是一个真实可触发的场景下，自愈全部作废：
+  1. `repair_stale_and_failed` 把已达上限且失败超 24h 的 job A
+     自动解锁为 pending（A 的上游 job B 同样 failed，但冷却期未到
+     → B 本轮不解锁）；
+  2. `pick_next_job` 遍历：A 虽已 pending 但 `depends_on` 含仍
+     failed 的 B → 依赖不满足 → 无 job 可执行 → 返回 None；
+  3. `run_next` 走「没有可执行任务」分支提前 return → **内存里的
+     解锁结果被丢弃，磁盘状态原封不动**。
+- **运行时铁证（隔离临时目录，生产 state 副本复现）**：连续 3 个
+  tick 实测，磁盘上 A 的 `status` 恒为 `failed`、`repair_attempts`
+  恒为 3、`auto_unlock_count` 恒为 `None`，而返回的 `repaired` 每次
+  都声称执行了 `auto_unlock`。后果有两层：
+  - `auto_unlock_count < 1` 这条「每个 job 终生至多自动解锁一次」
+    的守卫**完全失效**——磁盘上永远是 `None`，每个 tick 都重复解锁；
+  - `repair_attempts` 也永不落盘 → 计数恒不增长 → `should_auto_unlock_failed`
+    的「已达上限」前提靠内存状态才成立，而内存每个 tick 重新加载
+    → **v7.2.46 的 auto-unlock 逃生阀在真实链路上永不生效**，
+    P0-2「周末反思链永久死锁」的修复形同虚设。
+- **修复（最小化，一处）**：`pipeline.py` `run_next` 的「没有可执行
+  任务」分支，在 `repaired` 非空时先 `self._save_unlocked()` 落盘
+  自愈结果再 return。落盘走 `_save_unlocked`（调用方已持
+  `weekend-pipeline` 锁，嵌套同名 flock 会自死锁）。`dry_run` 语义
+  不变（dry-run 路径本就不执行自愈，`repaired` 恒为 None）。
+- **验证**：`scripts/tests/test_weekend_pipeline_deadlock.py` 34 → 39
+  断言（新增 `_test_run_next_persists_repair_when_no_job_runnable`：
+  构造「A 可解锁但依赖 B（B 冷却期未到）」场景，断言磁盘
+  `auto_unlock_count=1` / `repair_attempts=0` 已落盘，且第二 tick
+  不再重复解锁）。**反向断言已执行**：移除修复点后单套件
+  35/39，4 条失败精确命中「自愈结果必须落盘」「repair_attempts
+  必须归零并落盘」「不得被重复解锁」「第二 tick 不应再次执行
+  auto_unlock」，恢复 39/39。self_test **2616/2621**（基线
+  2611/2616 + 5 新增断言，失败套件为基线同族的 orphan 1 + token
+  冗余 4，**0 新增关键失败**）；py_compile OK。
+- **⚠ 遗留（仅报告，需人工裁决）**：
+  - **P0-1 主链停摆 50.9h**（较 04h 轮的 46.7h 继续恶化）：
+    11/11 课题 `panel_review_requested=True`
+    （`panel_requested_by='manual-panel-round4-20261024'`）→
+    `micro_scheduler.py:1344-1353` 过滤后 `optimizing` 清空 →
+    `return None` → 主链 0 派发；`_lifecycle.json` 停写于
+    2026-10-24T01:18:14Z，job 总量 816 零增长（连续两轮持平）；
+    4h 窗口「11 个平台期课题已转评审团，本轮跳过自动轮转」日志
+    **21 次**；**无任何 cron 执行评审团**（hermes cron 33 项中
+    panel/review 类条目 = 0）；
+  - **P0-3 残余**：worker 路径仍不含跨周重置 / artifact 校验 /
+    模板同步三项 stage 级自愈；
+  - 完整证据链见 `logs/healthchecks/healthcheck-2026-10-26-08h.md`。
+
 ## v7.2.46 - 2026-10-26 周末反思链永久死锁修复（repair_attempts 单向计数）
 
 本轮健康检查（2026-10-26 04h）第二层代码变更轮 deep_scan v52 定位。

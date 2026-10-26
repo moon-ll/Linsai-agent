@@ -33,6 +33,7 @@ test_weekend_pipeline_deadlock.py — 周末流水线「修复上限后永久死
 import sys
 import shutil
 import importlib
+import json
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -283,6 +284,85 @@ class WeekendPipelineDeadlockTests(TestSuite):
             "跨周后 repair_attempts 必须归零（v7.2.46 关键修复点）",
         )
 
+    def _test_run_next_persists_repair_when_no_job_runnable(self):
+        """v7.2.47：run_next 在「无可执行 job」时必须落盘自愈结果。
+
+        10-26 08h 健康检查 BUG-11 实测缺陷：v7.2.46 在 run_next 中新增
+        的 repair_stale_and_failed 自愈，若解锁后的 job 依赖仍不满足
+        （上游同样 failed 且未解锁），pick_next_job 返回 None → run_next
+        提前 return 且**不落盘** → 自愈结果全部丢失。后果：
+          - auto_unlock_count 恒为 None → 「终生至多解锁一次」守卫失效，
+            每个 tick 重复解锁
+          - repair_attempts 恒不增长 → auto-unlock 逃生阀永不触发
+            → v7.2.46 的死锁修复形同虚设
+        """
+        from weekend_pipeline.pipeline import WeekendPipeline
+
+        state_path = self.tmp_root / "memory" / "weekend-pipeline.json"
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+
+        now = datetime.now(timezone.utc)
+        # A：已达上限 + 超冷却期 → 本轮会被自动解锁；但依赖 B
+        # B：同样 failed 但冷却期未到 → 本轮不解锁 → A 仍不可执行
+        job_a = self._failed_job(
+            job_id="reflection_proposal_calibration",
+            step="proposal_calibration",
+            depends_on=["reflection_kb_merge_duplicates"],
+            finished_at=_iso(now - timedelta(hours=30)),
+        )
+        job_b = self._failed_job(
+            job_id="reflection_kb_merge_duplicates",
+            step="kb_merge_duplicates",
+            depends_on=[],
+            finished_at=_iso(now - timedelta(hours=1)),
+        )
+        state_path.write_text(
+            json.dumps(
+                {
+                    "jobs": [job_a, job_b],
+                    "stage_status": {"reflection": "failed"},
+                    "processed_sources": {},
+                    "input_round": {},
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+
+        pipe = WeekendPipeline(state_path=state_path)
+        res = pipe.run_next(stage="reflection")
+        self.assert_true(
+            bool(res.get("repaired")),
+            "本轮应产生自愈动作（auto_unlock）",
+        )
+
+        disk = json.loads(state_path.read_text(encoding="utf-8"))
+        disk_a = next(j for j in disk["jobs"] if j["job_id"] == "reflection_proposal_calibration")
+        self.assert_eq(
+            disk_a.get("auto_unlock_count"), 1,
+            "自愈结果必须落盘（auto_unlock_count=1）——否则每 tick 重复解锁，"
+            "「终生至多一次」守卫失效",
+        )
+        self.assert_eq(
+            disk_a.get("repair_attempts"), 0,
+            "解锁后 repair_attempts 必须归零并落盘",
+        )
+
+        # 第二次 tick：磁盘已记录 auto_unlock_count=1 → 不应再解锁
+        pipe2 = WeekendPipeline(state_path=state_path)
+        res2 = pipe2.run_next(stage="reflection")
+        disk2 = json.loads(state_path.read_text(encoding="utf-8"))
+        disk_a2 = next(j for j in disk2["jobs"] if j["job_id"] == "reflection_proposal_calibration")
+        self.assert_eq(
+            disk_a2.get("auto_unlock_count"), 1,
+            "已解锁过的 job 不得被重复解锁（守卫须真正生效）",
+        )
+        self.assert_true(
+            not any(r.get("action", "").startswith("auto_unlock")
+                    for r in (res2.get("repaired") or [])),
+            "第二 tick 不应再次执行 auto_unlock",
+        )
+
     def _test_production_deadlock_shape_unblocked(self):
         """生产实测形状复现：BUG-10 失败态（repair_attempts=3/3）应被解锁。
 
@@ -332,6 +412,7 @@ class WeekendPipelineDeadlockTests(TestSuite):
             self._test_resolve_blocking_deps_auto_unlocks()
             self._test_pick_next_job_unblocks_after_auto_unlock()
             self._test_cross_week_reset_clears_repair_attempts()
+            self._test_run_next_persists_repair_when_no_job_runnable()
             self._test_production_deadlock_shape_unblocked()
         finally:
             if getattr(self, "_owns_tmp", False):
