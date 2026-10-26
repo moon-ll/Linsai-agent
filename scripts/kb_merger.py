@@ -61,7 +61,21 @@ def _entity_key(stem: str) -> str:
     reports/general-moire-…、讨论-20260619-… vs 讨论-20260702-…。
     规则：按 "-" 取首段；首段纯字母（无数字，如 general/讨论）时再拼
     第二段——arXiv ID 首段含数字天然满足，模板组靠第二段区分。
+
+    v7.2.48：arXiv 论文页优先用 arxiv_id 作实体键（治 slug 代退化）。
+    旧规则对 slug 代命名 `2024-2406_14320-many-body-…` 取首段得
+    `2024`（纯年份），而蒸馏产出的 slug 代全部形如 `<年份>-<id>-<标题>`，
+    于是**同一年的所有论文页共用一个实体键** → 实体一致性守卫对
+    同年同名论文彻底失效 → kb_merge 把两篇不同论文并成一篇
+    （10-26 12h 健康检查实测：2406.14320 被并入 2407.16350，
+    两页原始笔记各自保留但语义已错位；全库另有 2 组同类潜伏）。
+    修复：文件名能解析出 arxiv_id 时直接以该 id 为实体键
+    （`extract_arxiv_id` 覆盖裸 id 代与 slug 代两种命名），
+    无法解析时才回退旧启发式（模板标题组不受影响）。
     """
+    aid = extract_arxiv_id(stem)
+    if aid:
+        return f"arxiv:{aid}"
     parts = stem.split("-")
     if len(parts) >= 2 and not any(c.isdigit() for c in parts[0]):
         return f"{parts[0]}-{parts[1]}"
@@ -309,13 +323,36 @@ def run_merge(max_pairs: int = MAX_PAIRS_PER_WEEK, dry_run: bool = False) -> Dic
 
 _BARE_ID_PAT = re.compile(r"^(\d{4}\.\d{4,5})(?:v\d+)?$")
 _SLUG_ID_PAT = re.compile(r"^\d{4}-(\d{4})[._](\d{4,5})(?:v\d+)?-")
+# v7.2.48：采集侧自 2026 起产出 `<年份>-<4位字母数字>-<4位字母数字>-<slug>`
+# 命名（deepxiv 论文库 id，如 `2026-9jcm-8gd8-rainbow-…`），与旧 slug 代
+# 同样带年份前缀 → 实体键若取年份会同样退化。
+_BARE_ALNUM_PAT = re.compile(r"^(\d{4}\.[a-z]{4}[a-z0-9]{4})(?:v\d+)?$")
+_SLUG_ALNUM_PAT = re.compile(r"^\d{4}-([a-z0-9]{4}-[a-z0-9]{4})(?:v\d+)?-")
+# v7.2.49：采集侧另有一代「紧凑序号」命名 `<年份>-<YYMM><NNNNN>-<slug>`
+# （如 `2026-260723652-carrier-envelope-…`），id 段为 9 位 = YYMM + 5 位
+# 序号，与 slug 代的 `<YYMM>_<NNNNN>` 落在同一 arxiv id 空间。
+_SLUG_COMPACT_PAT = re.compile(r"^\d{4}-(\d{4})(\d{5})-.+$")
+# v7.2.49：analyses/ 目录的 `<arxivid>-<slug>` 命名（裸 id 直接连 slug，
+# 无年份前缀）——同一 arxiv id 的另一种写法，须与裸 id 代归一到同一键。
+_BARE_SLUG_PAT = re.compile(r"^(\d{4}\.\d{4,5})-.+$")
 
 
 def extract_arxiv_id(stem: str) -> str:
     """从 wiki/papers 文件名 stem 提取 arXiv id，非 arXiv 命名返回空串。
 
-    兼容两代命名：裸 id `1006.1827` 与 slug 代 `2010-1006_1827-slug…`
-    （id 中的 `.` 在 slug 代写作 `_`，也兼容少数未替换的 `.` 变体）。
+    兼容各代命名（均归一到 `YYMM.NNNNN` 规范 id 形式）：
+    - 裸 id 代：`1006.1827`
+    - slug 代：`2010-1006_1827-slug…`（id 中的 `.` 写作 `_`，
+      也兼容少数未替换的 `.` 变体）
+    - 紧凑序号代：`2026-260723652-slug…`（9 位 = YYMM + 5 位序号）
+    - analyses 代：`1006.1827-slug…`（裸 id 直接连 slug）
+
+    v7.2.48：新增 arXiv 新式字母数字 id（`9jcm-8gd8`，采集侧命名
+    `<年份>-<id>-<slug>`）——这类 id 同样带年份前缀，若实体键取年份
+    会与旧 slug 代一样退化，故一并解析。
+
+    v7.2.49：补齐紧凑序号代与 analyses 代——两者此前解析失败回退到
+    年份首段，导致同一篇论文的两种命名被判为不同实体。
     """
     m = _BARE_ID_PAT.match(stem)
     if m:
@@ -323,6 +360,18 @@ def extract_arxiv_id(stem: str) -> str:
     m = _SLUG_ID_PAT.match(stem)
     if m:
         return f"{m.group(1)}.{m.group(2)}"
+    m = _BARE_ALNUM_PAT.match(stem)
+    if m:
+        return m.group(1)
+    m = _SLUG_ALNUM_PAT.match(stem)
+    if m:
+        return m.group(1)
+    m = _SLUG_COMPACT_PAT.match(stem)
+    if m:
+        return f"{m.group(1)}.{m.group(2)}"
+    m = _BARE_SLUG_PAT.match(stem)
+    if m:
+        return m.group(1)
     return ""
 
 

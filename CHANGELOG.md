@@ -1,5 +1,192 @@
 # 变更记录
 
+## v7.2.49 - 2026-10-26 BUG-12 落库 + 实体键归一化补全 + 测试临时目录泄漏修复
+
+本轮健康检查（2026-10-26 20h）第二层**代码变更轮**（工作区含上轮未提交的
+v7.2.48 变更）全路径追踪。
+
+### ① v7.2.48 落库（上轮修复本轮提交）
+
+上轮（10-26 16h）定位并修复的 BUG-12（两个共享状态文件的无锁读-改-写）
+**代码已写但未提交**——`git log --since="4 hours ago"` 为空而工作区有 6 个
+已改文件。本轮完成落库：
+- `lifecycle/utils.py` `_save_jobs()`：持 `file_lock("proposal-lifecycle")`
+  做锁内读-改-写 + 写入后 `updated_at` 回读校验（最多重试 3 次）；
+- `lifecycle/orchestrator.py` `_run_weekend_repair()` pipeline 段：持
+  `file_lock("weekend-pipeline")` 做锁内读-改-写，落盘走新增的
+  `weekend_pipeline.state.save_pipeline_state_unlocked()`；
+- 新增 `scripts/tests/test_concurrent_state_write.py`（16 断言，反向断言已执行）。
+
+**本轮新增复核（AST 精确扫描）**：11 个 `_save_jobs` 调用点（executor 3 /
+orchestrator 4 / micro_scheduler 2 / cli 1 / web_routes_system 1）**均不在
+`file_lock("proposal-lifecycle")` 上下文内** → 无同名 flock 嵌套自死锁风险。
+`_set_proposal_state` 内部调用链为 `[range, file_lock, _load_state,
+_save_state, ...]`，亦不调 `_save_jobs` → 两把锁互斥无环。
+锁持有时长实测 54ms（2.03MB `_lifecycle.json`，含 2 次读 + 1 次写）。
+
+### ② 🔴 BUG-13 修复：实体键归一化不完整 → 真重复漏合并（本轮新发现）
+
+**代码证据**：`kb_merger.py` `extract_arxiv_id()` 覆盖 4 种命名，但
+`wiki/papers/` 实际存在 **5 种**命名代际，第 4、5 种解析失败回退到
+年份首段：
+
+| 形态 | 样例 | v7.2.48 解析 | v7.2.49 |
+|------|------|--------------|---------|
+| A 裸 id | `2407.19609` | ✓ | ✓ |
+| B slug 代 | `2024-2406_14320-…` | ✓ | ✓ |
+| C 新式字母数字 | `2026-9jcm-8gd8-…` | ✓ | ✓ |
+| **D 紧凑序号代** | `2026-260723652-…` | ✗ 回退年份 `2026` | ✓ → `2607.23652` |
+| **E analyses 代** | `2407.19609-attosecond-…` | ✗ 回退 `2407.19609` | ✓ → `arxiv:2407.19609` |
+
+D 形态实测 59 个文件，**31 个与裸 id 文件并存**（同一 arxiv id 的双世代页）；
+C∩D 形态按 id 分组后 **40 组同 id**并存。E 形态 14 个文件全部在
+`projects/deepxiv-论文库/analyses/`。
+
+**运行时铁证（生产数据 before/after 对照）**：
+```
+标题分组路径可合并组：修复前 3 → 修复后（仅 v7.2.48）0 → 修复后（v7.2.49）3
+```
+- v7.2.48 单独上线时，3 组**真实误合并**被恢复识别
+  （mos2 `2406.14320`/`2407.16350`、weyl `2407.09700`/`2412.13311`、
+  rainbow `2403.05073`/`9jcm-8gd8`）——三者经 raw 源核对为**不同论文**
+  （作者不同：Gaarde/Yue vs Krakauer/Strubbe；Bharti&Dixit vs Nguyen；
+  Kheifets 组两种 id 写法）。但 v7.2.48 **同时误伤**：因 D/E 形态未解析，
+  同年论文页共用实体键 → 3 组真重复被一并排除，**可合并组从 3 降到 0**。
+- v7.2.49 补齐 D/E 后：3 组误合并重新被正确排除（守卫恢复），同时
+  **新增识别 3 组真重复**（`2603.25521`/`2310.07254`/`2507.10252`，
+  title 逐字一致，经 source_raw 核对确属同一论文）。
+- `detect_paper_generation_groups()`（按 arxiv id 分组的双世代检测）
+  修复后从 **0 组 → 58 组**（含 D 形态与裸 id 并存的 31 组）。
+
+**危害（具体可构造）**：真重复论文页长期不被合并 → 知识库同一篇论文
+两个页面并存 → 检索命中分裂、图谱边重复计数、方法卡/笔记双份漂移
+（如 `2407.16350` 页已带 `## 合并自「2407.16350」` 附录，正是历史误合并
+留下的错位内容）。
+
+**修复（最小化）**：`kb_merger.py` 增 `_SLUG_COMPACT_PAT`
+（`^\d{4}-(\d{4})(\d{5})-.+$` → `YYMM.NNNNN`）与 `_BARE_SLUG_PAT`
+（`^(\d{4}\.\d{4,5})-.+$`），接入 `extract_arxiv_id()`。
+
+**验证**：`test_kb_merger_dedup` 20 → **28 断言**（新增 D/E 归一 + 反例
+「不同 id 的同名论文实体键必须不同」+ 非 arXiv 命名不受影响）。
+**反向断言已执行**：移除 v7.2.49 两个解析分支 → 4 条失败精确命中
+「紧凑序号代解析为 YYMM.NNNNN」「紧凑序号代实体键取 arxiv id 而非年份」
+「analyses 代解析出 arxiv id」「analyses 代实体键与裸 id 代一致」；
+恢复 28/28。`kb_merger --self-check` 通过；`py_compile` OK。
+
+### ③ 🔴 BUG-14 修复：测试隔离目录泄漏 → 磁盘写满 238GB（本轮新发现）
+
+**现象**：本轮健康检查执行期间 Shell 工具全线崩溃
+（`IoError: No space left on device (os error 28)`），`df` 显示
+`/dev/disk3s1s1 460Gi 12Gi 117Mi 100%`。
+
+**根因（代码行级）**：`scripts/tests/test_runner.py` `_copy_essentials()`
+逐套件把 `knowledge/index.json`（**184MB**，倒排索引）复制进隔离根 →
+单套件隔离根 189MB。实测 15 个套件用 `create_isolated_env()` 建隔离根
+却**未在 teardown 中 rmtree**（`grep -L rmtree` 命中）→ 每次全量回归
+泄漏约 2.8GB，累积数百次 → **实测残留 238GB**（清理后磁盘从 100%
+恢复到 238Gi 可用）。
+
+**危害（具体可构造）**：① 磁盘写满 → 所有写操作失败（atomic write
+依赖 os.replace）→ 状态文件写不进去；② 本轮健康检查的 Shell/Exec
+工具全部崩溃，**检查任务自身无法执行**（这是本轮最直接的实际影响，
+且发生在报告落盘之前）；③ 系统级不可用风险。
+
+**修复（最小化，三处）**：
+1. `test_runner.py` `_copy_essentials()`：**不再复制 `index.json`**
+   （索引非测试必需——kb_index 缺失时按需重建，测试断言针对写入逻辑
+   而非索引存量；某套件确需索引应自建小样本）。单套件隔离根
+   **189MB → 13MB**（实测）。
+2. `test_runner.py`：新增全局回收表 `_ISOLATED_ENVS` +
+   `cleanup_isolated_envs()`，`create_isolated_env()` 登记，
+   `atexit` 兜底——即便套件自身忘记清理也会回收。
+3. `self_test.py`：全量回归结束后集中调用 `cleanup_isolated_envs()`。
+
+**验证**：全量回归后 `ls -d /var/folders/…/linsai_test_*` = **0 残留**
+（修复前同命令无法执行——磁盘已满）；`df` 保持 238Gi 可用。
+
+### 验证与基线
+
+- `python3 scripts/self_test.py --module` → **2651/2656**（v7.2.48 基线
+  2627/2632 + 8 新增断言；失败 5 项全为预存族：v7.2.4 orphan 1 +
+  v6.10.41 token 冗余 4，**0 新增关键失败**）；
+- `test_kb_merger_dedup` 28/28；`test_concurrent_state_write` 16/16；
+- `kb_merger --self-check` 通过；`py_compile` OK。
+
+### ⚠ 遗留（仅报告，需人工裁决）
+
+- **🔴 P0-1 主链停摆 58.7h**（第 4 轮，较 16h 轮 55.6h 继续恶化）：
+  11/11 课题 `panel_review_requested=True`（`panel_requested_by=
+  'manual-panel-round4-20261024'`）→ `micro_scheduler.py:1344-1353`
+  过滤后 `optimizing` 清空 → `return None` → 主链 0 派发；
+  job 总量 **816 连续四轮零增长**；hermes cron 33 项中 panel/review 类
+  条目 = **0**（评审团无调度宿主）。
+- **🟡 #9 input_pipeline_broken** count=271 age=203.3h，已远超 12 轮
+  human_queue 阈值，第 9 轮建议仍未写入。
+- **🟡 #8 queue_tail 判据虚设**（第 21 轮）：11 课题净工时全部 ≥48h
+  且 pending>0，但全部落入分支 5 降级为 queue_tail_warn → 0 stalled 告警。
+- **🟡 P0-3** worker 路径仍缺跨周重置 / artifact 校验 / 模板同步三项
+  stage 级自愈。
+- 完整证据链见 `logs/healthchecks/healthcheck-2026-10-26-20h.md`。
+
+## v7.2.48 - 2026-10-26 BUG-12 修复：共享状态文件并发丢更新（两处无锁读-改-写）
+
+本轮健康检查（2026-10-26 16h）第二层**空窗轮** deep_scan v54 存量关键路径深扫定位。
+
+- **根因（两处，同源）**：共享 JSON 状态文件存在**无锁读-改-写**
+  （read-modify-write）模式——写前不在锁内重读最新磁盘状态，
+  与并发写者交叉时用自己的旧快照覆盖对方的写入：
+  1. `research_proposals/_lifecycle.json`
+     —— `lifecycle/utils.py` 的 `_save_jobs()`：旧实现
+     「无锁读全量 state → 改一个 proposal 的 `pipeline_jobs` →
+     无锁写回全量 state」。并发写者（微调度器 worker 线程 /
+     per-proposal worker cron / Web 手工触发）在此窗口内写入的
+     **其它 proposal** 的 job 终态被**整份丢弃**；
+  2. `memory/weekend-pipeline.json`
+     —— `lifecycle/orchestrator.py` 的 `_run_weekend_repair()`
+     pipeline 段：旧实现「无锁读快照 → `repair_stale_and_failed`
+     改内存 → 无锁写回」。与 lc-weekend-worker（每 20 分钟持
+     `weekend-pipeline` 锁执行 job 并落盘终态）交叉时，worker
+     刚写入的 job 终态被覆盖。
+- **危害（具体可构造）**：job 终态从 `done` 回退 `pending`
+  → 该 job 被**重复执行**（整轮 LLM 重跑，结果被后续轮次覆盖）；
+  worker 新建的 job 直接从磁盘消失。在主链上表现为「某轮明明跑完
+  却再次排队」，浪费机时并污染轮次统计。
+- **修复（最小化，两处）**：
+  - `lifecycle/utils.py` `_save_jobs()`：改为持
+    `file_lock("proposal-lifecycle")` 做「锁内读-改-写」，
+    锁内重读最新磁盘状态后再写回；并加写入后校验
+    （`updated_at` 回读确认），最多重试 3 次。落盘走 `_save_state`
+    （其内部不加锁，避免嵌套同名 flock 自死锁）。
+  - `lifecycle/orchestrator.py` `_run_weekend_repair()` pipeline 段：
+    改为持 `file_lock("weekend-pipeline")` 做「锁内读-改-写」；
+    落盘走新增的 `weekend_pipeline.state.save_pipeline_state_unlocked()`
+    （调用方已持同名 flock，嵌套会自死锁）。
+- **验证**：新增 `scripts/tests/test_concurrent_state_write.py`
+  （16 断言）。**反向断言已执行**：
+  - 移除 `_save_jobs` 修复点 → 1 条失败精确命中
+    「`_save_jobs` 必须在持有 proposal-lifecycle 锁时读取 state」
+    （用 flock 探针直接断言核心不变式，不依赖线程调度时序，
+    无 flaky 风险）；
+  - 移除 orchestrator 修复点 → 1 条失败精确命中
+    「worker 新建的 job 不得从磁盘消失」，实测磁盘 job_id 列表中
+    worker 写入的 `J2` 被旧快照整份抹掉。
+  - 另含反向断言「旧实现（无锁读-改-写）应复现丢更新」——
+    证明测试能真正捕获该缺陷而非恒真断言。
+  - 修复后 16/16 全绿。py_compile OK。
+- **⚠ 遗留（仅报告，需人工裁决）**：
+  - **P0-1 主链停摆 55.2h**（较 08h 轮的 50.9h 继续恶化）：
+    11/11 课题 `panel_review_requested=True`（`panel_requested_by=
+    'manual-panel-round4-20261024'`）→ `micro_scheduler.py:1344-1353`
+    过滤后 `optimizing` 清空 → `return None` → 主链 0 派发；
+    `_lifecycle.json` 停写于 2026-10-24T01:18:14Z（age 55.2h），
+    job 总量 816 连续**三轮**零增长；4h 窗口「11 个平台期课题
+    已转评审团，本轮跳过自动轮转」日志 **6 次**；**hermes cron
+    33 项中 panel/review 类条目 = 0**（评审团无调度宿主）；
+  - **P0-3 残余**：worker 路径仍不含跨周重置 / artifact 校验 /
+    模板同步三项 stage 级自愈；
+  - 完整证据链见 `logs/healthchecks/healthcheck-2026-10-26-16h.md`。
+
 ## v7.2.47 - 2026-10-26 BUG-11 修复：run_next 自愈结果未落盘致 v7.2.46 死锁修复失效
 
 本轮健康检查（2026-10-26 08h）第二层代码变更轮 deep_scan v53 定位。

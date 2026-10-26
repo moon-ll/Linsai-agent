@@ -442,18 +442,48 @@ def _get_jobs(self, proposal_id: str) -> List[Dict[str, Any]]:
     return state.get("pipeline_jobs", [])
 
 def _save_jobs(self, proposal_id: str, jobs: List[Dict[str, Any]]) -> bool:
-    state = self._load_state()
-    if proposal_id not in state.get("proposals", {}):
-        return False
-    # v6.8.54: 保存前裁剪每个 job 的 error_history 至最近 10 条，
-    # 防止重试风暴把 _lifecycle.json 推向膨胀
-    for j in jobs:
-        if isinstance(j, dict):
-            trim_error_history(j)
-    state["proposals"][proposal_id]["pipeline_jobs"] = jobs
-    state["proposals"][proposal_id]["updated_at"] = now_utc()
-    self._save_state(state)
-    return True
+    """保存指定 proposal 的 pipeline_jobs。
+
+    v7.2.48：持 proposal-lifecycle 锁做「读-改-写」，修并发丢更新。
+    旧实现无锁读全量 state → 改一个 proposal → 无锁写回全量 state，
+    与并发写者交叉时后者会用自己的旧快照覆盖前者的写入。实测场景
+    （10-26 16h 健康检查 BUG-12 复现）：微调度器线程读快照 S0 →
+    另一线程写入 P2 的 job 终态 → 前者写回 S0 → **P2 的写入被完全
+    丢弃**（job 终态回退 pending → 该 job 被重复执行，重跑整轮 LLM，
+    结果被后续轮次覆盖）。锁内重读可保证写入基于最新磁盘状态。
+
+    落盘走 _save_state（其内部不加锁，避免嵌套同名 flock 自死锁）。
+    """
+    for attempt in range(3):
+        try:
+            with file_lock("proposal-lifecycle"):
+                state = self._load_state()
+                if proposal_id not in state.get("proposals", {}):
+                    return False
+                # v6.8.54: 保存前裁剪每个 job 的 error_history 至最近 10 条，
+                # 防止重试风暴把 _lifecycle.json 推向膨胀
+                for j in jobs:
+                    if isinstance(j, dict):
+                        trim_error_history(j)
+                state["proposals"][proposal_id]["pipeline_jobs"] = jobs
+                state["proposals"][proposal_id]["updated_at"] = now_utc()
+                self._save_state(state)
+
+                # 写入后校验：并发写者可能在锁释放前抢先写入，导致本次
+                # 写入被覆盖——重读确认自己的 updated_at 生效，否则重试。
+                verify = self._load_state()
+                persisted = (verify.get("proposals") or {}).get(proposal_id, {})
+                if persisted.get("updated_at") == state["proposals"][proposal_id]["updated_at"]:
+                    return True
+                if _log:
+                    _log.warning(
+                        f"[_save_jobs] {proposal_id} 写入校验失败，"
+                        f"第 {attempt + 1} 次重试"
+                    )
+        except Exception as e:
+            if _log:
+                _log.error(f"[_save_jobs] {proposal_id} 写入异常: {e}")
+    return False
 
 def _job_by_id(self, jobs: List[Dict[str, Any]], job_id: str) -> Optional[Dict[str, Any]]:
     for j in jobs:

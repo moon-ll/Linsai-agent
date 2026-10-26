@@ -125,7 +125,13 @@ def _copy_essentials(tmp_root: Path):
         shutil.copy(persona_src, tmp_root / "persona" / "lin-sai-persona.md")
 
     # 知识库索引（如有）
-    for fname in ["index.json", "aliases.json", "graph.json", "growth-log.json"]:
+    # v7.2.49：**不复制 index.json**。该文件当前已达 184MB（倒排索引），
+    # 每套件复制一次 → 单套件隔离根 189MB。15 个套件用 create_isolated_env
+    # 后未清理临时目录 → 累计泄漏 238GB，把磁盘写满（2026-10-26 20h 实测：
+    # 磁盘 100% / 剩 117Mi，导致本轮健康检查的 Shell 工具全线崩溃）。
+    # 索引并非测试必需——kb_index 在缺失时会按需重建，测试断言针对的是
+    # 写入逻辑而非索引存量。若某套件确需索引，自行构造小样本索引。
+    for fname in ["aliases.json", "graph.json", "growth-log.json"]:
         src = REAL_ROOT / "knowledge" / fname
         if src.exists():
             shutil.copy(src, tmp_root / "knowledge" / fname)
@@ -199,7 +205,41 @@ def create_isolated_env() -> Path:
     # （此前工作时段 file_lock("proposal-lifecycle") 与 lc-micro-scheduler 竞争，
     # 导致 test_round_complete_break 等测试挂起）。common.file_lock 读取此变量。
     os.environ["LINSAI_LOCK_DIR"] = str(tmp / "locks")
+    # v7.2.49：登记到全局回收表——即便套件自身忘记清理，进程退出/下一套件
+    # 启动时也会回收，避免临时目录无限堆积写满磁盘。
+    _ISOLATED_ENVS.append(tmp)
     return tmp
+
+
+# v7.2.49：隔离环境回收表 + 集中清理。
+# 缺陷：15 个套件用 create_isolated_env() 建隔离根但 teardown 未 rmtree，
+# 每次 self_test --module 泄漏约 15 × 189MB ≈ 2.8GB（index.json 已不再复制，
+# 单套件降至约 5MB）；累积数百次后磁盘写满（2026-10-26 20h 实测 238GB
+# / 磁盘 100% / 剩 117Mi，Shell 工具全线崩溃）。
+# 处置：create_isolated_env 登记 + 套件结束后集中回收 + 进程退出兜底。
+_ISOLATED_ENVS: List[Path] = []
+
+
+def cleanup_isolated_envs() -> int:
+    """回收本次进程创建的所有隔离环境目录，返回回收数量。
+
+    由 self_test 在全部套件结束后调用；同时注册 atexit 兜底，
+    覆盖「套件崩溃 / Ctrl-C / 异常退出」等未走到集中清理的路径。
+    """
+    import shutil
+    n = 0
+    while _ISOLATED_ENVS:
+        tmp = _ISOLATED_ENVS.pop()
+        try:
+            shutil.rmtree(tmp, ignore_errors=True)
+            n += 1
+        except Exception:
+            pass
+    return n
+
+
+import atexit  # noqa: E402  —— 放在此处以便 _ISOLATED_ENVS 已定义
+atexit.register(cleanup_isolated_envs)
 
 
 # patch 注册表（v6.9.54）：记录每个模块被 patch 前的原始属性值，

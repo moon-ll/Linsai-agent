@@ -7,7 +7,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 import hermes_bridge as hb
-from common import now_utc
+from common import file_lock, now_utc
 
 from proposal_lifecycle import DEFAULT_MAX_ROUNDS
 
@@ -32,7 +32,10 @@ from .utils import (
     should_auto_unlock,
 )
 
-from weekend_pipeline.state import load_pipeline_state, save_pipeline_state
+from weekend_pipeline.state import (
+    load_pipeline_state,
+    save_pipeline_state_unlocked,
+)
 from weekend_pipeline.executor import repair_stale_and_failed as repair_weekend_pipeline
 
 # v6.9.19: 周末阶段入口 cron 窗口（本地时间，与 lifecycle/controller.py
@@ -626,12 +629,21 @@ def _run_weekend_repair(
         _save_weekend_jobs(weekend_jobs)
 
     # v6.7.7: 同时扫描 weekend-pipeline.json 的 checkpoint job
+    # v7.2.48：改为「锁内读-改-写」。旧实现无锁读快照 → 改内存 → 无锁
+    # 写回全量 state，与并发 worker（lc-weekend-worker 每 20 分钟持锁
+    # 执行 job 并落盘终态）交叉时会用旧快照覆盖 worker 刚写入的终态。
+    # 实测场景（10-26 16h 健康检查 BUG-12 复现）：worker 锁内写
+    # J1=done → repair 用 S0 快照写回 → 磁盘 J1 回退 pending → 该 job
+    # 被重复执行（整轮 LLM 重跑），且 worker 新建的 J2 直接消失。
+    # 落盘走 save_pipeline_state_unlocked（调用方已持同名 flock，
+    # 嵌套会自死锁）。
     pipeline_repaired = []
     try:
-        pipeline_state = load_pipeline_state()
-        pipeline_repaired = repair_weekend_pipeline(pipeline_state)
-        if not dry_run:
-            save_pipeline_state(pipeline_state)
+        with file_lock("weekend-pipeline"):
+            pipeline_state = load_pipeline_state()
+            pipeline_repaired = repair_weekend_pipeline(pipeline_state)
+            if not dry_run:
+                save_pipeline_state_unlocked(pipeline_state)
     except Exception as e:
         if _log:
             _log.warning(f"扫描 weekend-pipeline.json 失败: {e}")

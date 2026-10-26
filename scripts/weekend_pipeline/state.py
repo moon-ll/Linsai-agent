@@ -47,6 +47,22 @@ def save_pipeline_state(data: Dict[str, Any], path: Optional[Path] = None) -> No
         save_json(path, data)
 
 
+def save_pipeline_state_unlocked(data: Dict[str, Any], path: Optional[Path] = None) -> None:
+    """在已持有 weekend-pipeline 锁的上下文中保存状态（v7.2.48）。
+
+    供「锁内读-改-写」场景使用：调用方已持同名 flock，嵌套同名
+    flock 会自死锁（POSIX flock 对同一 fd 重复加锁是升级而非阻塞，
+    但本模块每次 file_lock 都新开 fd → 同一进程内二次 flock 会
+    阻塞等待自己释放 → 死锁），故必须走本函数。
+
+    落盘仍用 save_json（原子写：tempfile + fsync + os.replace）。
+    """
+    path = path or PIPELINE_STATE_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data["updated_at"] = now_utc()
+    save_json(path, data)
+
+
 def ensure_pipeline_state(path: Optional[Path] = None) -> Dict[str, Any]:
     """确保状态文件存在并返回状态。"""
     path = path or PIPELINE_STATE_PATH

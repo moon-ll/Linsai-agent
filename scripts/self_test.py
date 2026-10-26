@@ -183,6 +183,19 @@ def run_tests(filters: Optional[List[str]] = None, web_ci: bool = False) -> Dict
                 except Exception as e:
                     print(f"⚠ 实例化 {attr_name} 失败: {e}")
 
+    # v7.2.49：集中回收本轮创建的隔离环境目录。
+    # 缺陷：15 个套件用 create_isolated_env() 建隔离根但未在 teardown 清理，
+    # 每次全量回归泄漏数十 MB～GB 到 /var/folders/…/T/，累积后写满磁盘
+    # （2026-10-26 20h 实测：238GB / 磁盘 100% / 剩 117Mi，Shell 工具
+    # 全线崩溃、健康检查无法执行）。此处按 finally 语义回收，atexit 兜底。
+    try:
+        from test_runner import cleanup_isolated_envs
+        _reclaimed = cleanup_isolated_envs()
+        if _reclaimed:
+            print(f"✓ 回收隔离环境目录 {_reclaimed} 个")
+    except Exception:
+        pass
+
     # 汇总
     total_passed = 0
     total_failed = 0
