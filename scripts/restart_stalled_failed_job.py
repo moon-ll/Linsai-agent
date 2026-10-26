@@ -177,10 +177,73 @@ def apply_restart(state: Dict[str, Any], target_pid: str, reason: str = "manual"
     }
 
 
-def persist_state(state: Dict[str, Any]) -> bool:
-    """原子写入 _lifecycle.json（通过 common.save_json）。"""
+def persist_state(
+    state: Dict[str, Any],
+    restarted_by_pid: Optional[Dict[str, List[str]]] = None,
+) -> bool:
+    """原子写入 _lifecycle.json（通过 common.save_json）。
+
+    v7.2.50（BUG-17）：改为**锁内读-改-写**。
+    旧实现「无锁读全量 state → 改一个 proposal 的 pipeline_jobs →
+    无锁写回全量 state」，与并发写者（`_save_jobs` / `_set_proposal_state`）
+    交叉时把对方的写入整份覆盖 → job 终态丢失（回退 pending → 被重复
+    执行，整轮 LLM 重跑）。与 BUG-12/15/16 同根因，本工具是
+    `_lifecycle.json` 上最后一条未纳入锁的写路径。
+
+    v7.2.51（BUG-18）：锁内重读本身还不够 —— 旧版把**快照里的全部 job**
+    合并回磁盘，等于用锁外旧快照覆盖并发写者刚写入的 job 终态
+    （实测：worker 把 J2 跑成 done，本工具落盘后 J2 回退 pending）。
+    现只把**本工具本次真正改动过的 job**（`restarted_by_pid` 记录的
+    job_id）合并回去，其余 job 一律保持磁盘版。
+    并追加终态守卫：磁盘上该 job 已不是 failed（worker 已接管/完成）
+    时不再回写，避免把已完成 job 打回 pending 造成 LLM 重跑。
+    """
     try:
-        save_json(LIFECYCLE_JSON, state)
+        with file_lock("proposal-lifecycle"):
+            # 锁内重读：基于最新磁盘状态重新施加本工具的改动，
+            # 避免用调用方持有的旧快照覆盖并发写者。
+            fresh = json.loads(LIFECYCLE_JSON.read_text(encoding="utf-8"))
+            fresh_props = fresh.get("proposals", {})
+            for pid, p_state in (state.get("proposals") or {}).items():
+                if pid not in fresh_props:
+                    continue
+                # 只把本工具真正改动过的 job 合并回去，其余字段保持磁盘版
+                jobs_new = p_state.get("pipeline_jobs")
+                jobs_old = fresh_props[pid].get("pipeline_jobs")
+                if jobs_new is None or jobs_old is None:
+                    continue
+                # v7.2.51：白名单 —— 本次真正改动过的 job_id
+                allowed = set((restarted_by_pid or {}).get(pid) or [])
+                old_by_id = {}
+                if isinstance(jobs_old, dict):
+                    old_by_id = dict(jobs_old)
+                else:
+                    old_by_id = {j.get("job_id"): j for j in jobs_old if isinstance(j, dict)}
+                changed = []
+                if isinstance(jobs_new, dict):
+                    changed = list(jobs_new.values())
+                else:
+                    changed = [j for j in jobs_new if isinstance(j, dict)]
+                for job in changed:
+                    jid = job.get("job_id")
+                    if not jid or jid not in old_by_id:
+                        continue
+                    # 未被本工具改动的 job → 保持磁盘版，不回写旧快照
+                    if jid not in allowed:
+                        continue
+                    # 终态守卫：磁盘上该 job 已不是 failed，说明 worker
+                    # 已接管或完成，不得再打回 pending（否则 LLM 重跑）
+                    if old_by_id[jid].get("status") != "failed":
+                        continue
+                    old_by_id[jid] = job
+                if isinstance(jobs_old, dict):
+                    fresh_props[pid]["pipeline_jobs"] = old_by_id
+                else:
+                    order = [j.get("job_id") for j in jobs_old if isinstance(j, dict)]
+                    fresh_props[pid]["pipeline_jobs"] = [
+                        old_by_id.get(jid, {}) for jid in order
+                    ]
+            save_json(LIFECYCLE_JSON, fresh)
         return True
     except Exception as e:
         print(f"✗ 写入失败: {e}")
@@ -240,7 +303,7 @@ def cmd_apply(proposal_id: str, reason: str) -> int:
         for sk in result.get("skipped", []):
             print(f"   跳过 {sk['job_id'][-50:]}: {sk['reason']}")
         return 0
-    if not persist_state(state):
+    if not persist_state(state, {proposal_id: restarted}):
         return 1
     log_action([{
         "proposal_id": proposal_id,
@@ -274,14 +337,17 @@ def cmd_apply_all(reason: str) -> int:
         by_pid.setdefault(s["proposal_id"], []).append(s)
 
     all_records = []
+    restarted_by_pid: Dict[str, List[str]] = {}
     for pid in by_pid:
         result = apply_restart(state, pid, reason=reason)
         if not result.get("success"):
             print(f"✗ {pid}: {result.get('error')}")
             continue
+        restarted = result.get("restarted", [])
+        restarted_by_pid[pid] = restarted
         all_records.append({
             "proposal_id": pid,
-            "restarted": result.get("restarted", []),
+            "restarted": restarted,
             "skipped": result.get("skipped", []),
             "reason": reason,
             "at": now_utc(),
@@ -291,7 +357,7 @@ def cmd_apply_all(reason: str) -> int:
         for sk in result.get("skipped", []):
             print(f"  ○ {pid} 跳过 {sk['job_id']}: {sk['reason']}")
 
-    if not persist_state(state):
+    if not persist_state(state, restarted_by_pid):
         return 1
     log_action(all_records)
     return 0

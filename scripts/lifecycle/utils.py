@@ -498,61 +498,74 @@ def archive_old_round_jobs(proposal_id: str, new_round: int) -> int:
     保留 new_round（刚完成/进行中），更早轮次的 job 全部移除。
     pipeline_jobs 可能是 dict 或 list 格式。
     返回清理的 job 数量。
+
+    v7.2.50（BUG-16）：改为**锁内读-改-写**。
+    旧实现「无锁读全量 state → 裁剪 → 无锁写回全量 state」与并发写者
+    （`_save_jobs` 写 job 终态 / `_set_proposal_state` 写状态字段）交叉时，
+    本函数用旧快照把对方的写入整份覆盖 → 刚写入的 job 终态回退 pending
+    → 被重复执行（整轮 LLM 重跑）。与 BUG-12 同根因，此前只修了
+    `_save_jobs` 一侧，archive 侧遗漏。
+    落盘走 save_json（原子写），锁内重读保证基于最新磁盘状态。
     """
     lifecycle_path = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
     if not lifecycle_path.exists():
         return 0
 
-    data = load_json(lifecycle_path)
-    proposals = data.get("proposals", {})
-    if proposal_id not in proposals:
-        return 0
+    with file_lock("proposal-lifecycle"):
+        data = load_json(lifecycle_path)
+        proposals = data.get("proposals", {})
+        if proposal_id not in proposals:
+            return 0
 
-    prop = proposals[proposal_id]
-    jobs_raw = prop.get("pipeline_jobs", {})
+        prop = proposals[proposal_id]
+        jobs_raw = prop.get("pipeline_jobs", {})
 
-    # v6.8.54: 被清理的旧轮次 job 先归档再丢弃（此前直接删除，
-    # error_history 证据丢失，违背"产出即资产"）
-    to_archive: List[Dict[str, Any]] = []
+        # v6.8.54: 被清理的旧轮次 job 先归档再丢弃（此前直接删除，
+        # error_history 证据丢失，违背"产出即资产"）
+        to_archive: List[Dict[str, Any]] = []
 
-    if isinstance(jobs_raw, dict):
-        active = {}
-        cleaned = 0
-        for job_id, job in jobs_raw.items():
-            if isinstance(job, dict):
-                r = job.get("round", 0)
-                if r < new_round:
-                    cleaned += 1
-                    to_archive.append(job)
-                else:
-                    active[job_id] = job
-        if cleaned > 0:
-            prop["pipeline_jobs"] = active
-    elif isinstance(jobs_raw, list):
-        active = []
-        cleaned = 0
-        for job in jobs_raw:
-            if isinstance(job, dict):
-                r = job.get("round", 0)
-                if r < new_round:
-                    cleaned += 1
-                    to_archive.append(job)
-                else:
-                    active.append(job)
-        if cleaned > 0:
-            prop["pipeline_jobs"] = active
-    else:
-        return 0
+        if isinstance(jobs_raw, dict):
+            active = {}
+            cleaned = 0
+            for job_id, job in jobs_raw.items():
+                if isinstance(job, dict):
+                    r = job.get("round", 0)
+                    if r < new_round:
+                        cleaned += 1
+                        to_archive.append(job)
+                    else:
+                        active[job_id] = job
+            if cleaned > 0:
+                prop["pipeline_jobs"] = active
+        elif isinstance(jobs_raw, list):
+            active = []
+            cleaned = 0
+            for job in jobs_raw:
+                if isinstance(job, dict):
+                    r = job.get("round", 0)
+                    if r < new_round:
+                        cleaned += 1
+                        to_archive.append(job)
+                    else:
+                        active.append(job)
+            if cleaned > 0:
+                prop["pipeline_jobs"] = active
+        else:
+            return 0
 
-    if cleaned == 0:
-        return 0
-    try:
-        append_archive_jobs(proposal_id, to_archive)
-    except Exception as e:
-        if _log:
-            _log.warning(f"归档旧轮次 job 失败（继续清理）: {e}")
+        if cleaned == 0:
+            return 0
 
-    save_json(lifecycle_path, data)
+        # 归档必须在写回 state 之前完成（append_archive_jobs 用独立锁
+        # lifecycle-archive，与 proposal-lifecycle 不冲突；写回 state 后
+        # 归档若失败则 job 证据仍在磁盘 active 区，不会丢失）
+        try:
+            append_archive_jobs(proposal_id, to_archive)
+        except Exception as e:
+            if _log:
+                _log.warning(f"归档旧轮次 job 失败（继续清理）: {e}")
+
+        save_json(lifecycle_path, data)
 
     if _log:
         _log.info(

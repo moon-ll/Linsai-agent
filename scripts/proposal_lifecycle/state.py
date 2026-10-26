@@ -49,18 +49,46 @@ class StateMixin:
         state = self._load_state()
         return state["proposals"].get(proposal_id)
 
-    def _set_proposal_state(self, proposal_id: str, data: Dict[str, Any]) -> bool:
+    def _set_proposal_state(
+        self,
+        proposal_id: str,
+        data: Dict[str, Any],
+        update_jobs: bool = False,
+    ) -> bool:
         """持久化单个 proposal 状态，返回是否成功。
 
         v6.7.1 修复：
         - 写入后重新读取校验，避免并发覆盖导致的状态丢失
         - 校验失败时最多重试 2 次
+
+        v7.2.50（BUG-15）：`pipeline_jobs` 默认不由本函数管辖。
+        旧实现整份替换 proposal 条目 → 把调用方**锁外旧快照**里的
+        pipeline_jobs 一并写回，与并发写者（`_save_jobs` / archive）交叉时
+        对方的 job 终态被整份丢弃（job 回退 pending → 被重复执行，整轮
+        LLM 重跑）。生产实测更严重的一环：monitor 步骤先
+        `archive_old_round_jobs` 从磁盘删除旧轮次 job，随后本函数用旧
+        快照把已归档的 job **复活**（实测 9 课题 251 条旧轮次 job 同时
+        存在于活链与归档文件，双重计数）。
+
+        现改为：锁内重读磁盘上的最新 pipeline_jobs 并保留（除非调用方
+        显式声明 `update_jobs=True`——如「审核退回清空旧 job」这类
+        确有改写意图的场景）。调用方传入的 `data` 通常来自
+        `_get_proposal_state()`，天然带着读快照时的 pipeline_jobs，
+        故不能用「key 是否存在」判断意图，必须用显式开关。
         """
         for attempt in range(3):
             try:
                 with file_lock("proposal-lifecycle"):
                     state = self._load_state()
-                    state["proposals"][proposal_id] = data
+                    # v7.2.50：pipeline_jobs 由 _save_jobs 独占写入，本函数
+                    # 默认不再回写调用方的旧快照，避免丢弃并发写者的终态。
+                    disk_prop = (state.get("proposals") or {}).get(proposal_id) or {}
+                    merged_prop = dict(data)
+                    if not update_jobs:
+                        disk_jobs = disk_prop.get("pipeline_jobs")
+                        if disk_jobs is not None:
+                            merged_prop["pipeline_jobs"] = disk_jobs
+                    state["proposals"][proposal_id] = merged_prop
                     self._save_state(state)
 
                     # 写入后校验：重新读取确认 proposal 数据已持久化

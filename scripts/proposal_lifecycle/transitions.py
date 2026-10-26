@@ -125,7 +125,10 @@ class TransitionsMixin:
                 if _log:
                     _log.warning(f"[{proposal_id}] 遍次归档/对比报告失败（不阻断退回）: {e}")
 
-        self._set_proposal_state(proposal_id, prop_state)
+        # v7.2.50（BUG-15）：退回路径显式改写 pipeline_jobs（上方已归档并
+        # 清空旧轮次 job），必须声明 update_jobs=True 才会真正落盘；
+        # 否则会被默认的「保留磁盘最新 pipeline_jobs」合并逻辑覆盖。
+        self._set_proposal_state(proposal_id, prop_state, update_jobs=True)
 
         if _log:
             _log.info(f"流转 {proposal_id}: {from_stage} → {to_stage} ({reason})")

@@ -150,11 +150,17 @@ class PassHistoryTests(TestSuite):
             "退回时应调用对比报告生成",
         )
         # 归档调用必须在 _set_proposal_state 之前（状态落盘含归档结果）
+        # v7.2.50：匹配放宽为前缀匹配——BUG-15 修复给退回路径的
+        # _set_proposal_state 加了 update_jobs=True 显式参数，原字面量
+        # 匹配 "self._set_proposal_state(proposal_id, prop_state)" 会
+        # 因括号不闭合而匹配不到 → 误报「归档丢失」。本断言要守的是
+        # **先后顺序**这个不变式，不是调用签名的字面形态。
         idx_archive = text.find("archive_pass_history(prop_state, reason=reason)")
-        idx_save = text.find("self._set_proposal_state(proposal_id, prop_state)")
+        idx_save = text.find("self._set_proposal_state(proposal_id, prop_state")
         self.assert_true(
             0 < idx_archive < idx_save,
             "归档须在状态落盘前执行（否则归档丢失）",
+            f"idx_archive={idx_archive}, idx_save={idx_save}",
         )
 
 

@@ -1,5 +1,128 @@
 # 变更记录
 
+## v7.2.51 - 2026-10-27 BUG-18 修复：重启工具落盘仍覆盖并发写者（v7.2.50 BUG-17 修复的残余缺陷）
+
+本轮健康检查（2026-10-27 04h）第二层**代码变更轮**（工作区含未提交的
+v7.2.50 变更）全路径追踪。
+
+### 根因
+
+v7.2.50 的 BUG-17 修复把 `restart_stalled_failed_job.persist_state()` 从
+「无锁读-改-写」改成了「锁内读-改-写」，**锁的层面修对了，但合并逻辑
+本身仍然是错的**：它把锁外旧快照里的**全部 job** 合并回磁盘，
+等于「用锁外旧快照覆盖并发写者刚写入的 job 终态」——只是把丢更新的
+窗口从「无锁」挪到了「锁内」，缺陷本身没有被消除。
+
+这与 BUG-15 的形态完全同构：`_set_proposal_state` 的问题正是
+「整份替换 proposal 条目 → 把快照里的 pipeline_jobs 一并写回」，
+v7.2.50 已用「默认不写 pipeline_jobs + `update_jobs=True` 显式开关」
+解决；但 BUG-17 只改了「加不加锁」，没改「合并什么」。
+
+### 运行时铁证（隔离目录确定性复现）
+
+```
+初始磁盘：P1 = [J1(failed/attempts=3/超24h), J2(pending)]
+1) 工具读快照 → apply_restart 重启 J1（快照 J2 仍为 pending）
+2) 并发写者（_save_jobs 语义）把 J2 跑完 → 磁盘 J2.status = done
+3) 工具落盘 persist_state(state)
+最终磁盘：[('J1','pending',0), ('J2','pending',0)]
+>>> 判定：J2 磁盘终态 'done' 是否被旧快照覆盖为 'pending'？是 —— BUG 仍在
+```
+
+危害与 BUG-12/15/16 同链：job 终态回退 `pending` → 该 job 被重复执行
+→ **整轮 LLM 重跑**（机时与配额直接损失）。
+
+### 修复
+
+`persist_state()` 新增 `restarted_by_pid` 参数（`{proposal_id: [job_id...]}`），
+由调用方（`cmd_apply` / `cmd_apply_all`）传入**本工具本次真正改动过的
+job_id 白名单**；落盘时：
+
+1. **白名单守卫** —— 不在白名单里的 job 一律保持磁盘版，不回写旧快照；
+2. **终态守卫** —— 白名单内的 job，若磁盘上已不是 `failed`（说明 worker
+   已接管或完成），不再回写，避免把已完成 job 打回 `pending`。
+
+### 验证
+
+- `test_proposal_state_merge.py` 11 → **16 断言**（新增
+  `_test_restart_tool_keeps_concurrent_job_state`）。
+- **反向断言已执行**：移除 v7.2.51 的两处守卫 → **精确 1 条转红**
+  （「并发写者写入的 J2 终态不得被本工具的旧快照覆盖回 pending」
+  期望 `'done'` 实际 `'pending'`）；恢复后 16/16。
+- `python3 -m py_compile` 通过。
+- self_test **2667/2672**（上轮 2662/2667 + 5 新断言），失败 5 项
+  全为预存族（orphan 1 + token 冗余 4），**0 新增关键失败**。
+
+## v7.2.50 - 2026-10-27 `_lifecycle.json` 三条未纳入锁的写路径（并发丢更新 + 已归档 job 复活）
+
+本轮健康检查（2026-10-27 00h）第二层**代码变更轮**（4h 内 1 commit v7.2.49）
+全路径追踪 + deep_scan v56 存量深扫。
+
+### 根因
+
+`_lifecycle.json` 是全链路共享状态文件。BUG-12（v7.2.48）已修 `_save_jobs`
+的无锁读-改-写，但**同一条文件上还有三条同根因的写路径未被覆盖**——
+它们都用「锁外读快照 → 改 → 无锁/整份写回」的形态，与并发写者交叉时
+把对方的写入整份丢弃。
+
+### ① 🔴 BUG-15 `_set_proposal_state` 整份替换 proposal 条目
+
+**代码证据**：`proposal_lifecycle/state.py` `_set_proposal_state()` 锁内
+`state["proposals"][proposal_id] = data` —— `data` 来自调用方**锁外**的
+`_get_proposal_state()` 快照，天然带着读快照时的 `pipeline_jobs`
+（`pipeline_jobs` 存在 proposal 条目内，实测 11 课题 50-84 条/课题）。
+
+**运行时铁证（生产数据）**：9 课题 `optimization_rounds` 之后仍有更早
+轮次的 job 残留，**合计 251 条，且 251/251 全部同时存在于
+`_lifecycle_archive.json`** → 即「已归档 job 被复活」，在活链与归档文件
+双重计数。
+
+**真实触发时序**（`lifecycle/executor.py` `_run_monitor_step`）：
+```
+L2318  prop_state = self._get_proposal_state(proposal_id)   ← 快照含旧轮次 job
+L2420  archive_old_round_jobs(proposal_id, rounds)          ← 从磁盘删除旧轮次 job
+L2428  self._set_proposal_state(proposal_id, prop_state)    ← 旧快照把 job 写回 → 复活
+```
+
+**修复**：`pipeline_jobs` 默认不由本函数管辖——锁内重读磁盘上的最新
+`pipeline_jobs` 并保留；确需改写时由调用方显式声明 `update_jobs=True`
+（仅「审核退回清空旧 job」一处，`transitions.py` 已同步）。
+
+### ② 🔴 BUG-16 `archive_old_round_jobs` 无锁读-改-写
+
+**代码证据**：`lifecycle/utils.py` `archive_old_round_jobs()` 无锁
+`load_json` → 裁剪 → `save_json` 写回全量 state，与 `_save_jobs` 交叉时
+用旧快照覆盖对方刚写入的 job 终态（job 回退 pending → 整轮 LLM 重跑）。
+
+**修复**：改为持 `file_lock("proposal-lifecycle")` 的锁内读-改-写。
+锁序 `proposal-lifecycle → lifecycle-archive`（`append_archive_jobs`
+用独立锁），AST 扫描确认无同名锁嵌套自死锁。
+
+### ③ 🔴 BUG-17 `restart_stalled_failed_job` 直接改写 pipeline_jobs
+
+**代码证据**：`restart_stalled_failed_job.py` `persist_state()` 无锁
+`save_json` 写回全量 state（调用方 `apply_restart` 改的是锁外快照），
+是 `_lifecycle.json` 上最后一条未纳入锁的写路径。
+
+**修复**：改为锁内读-改-写——锁内重读磁盘最新状态，只把本工具真正
+改动过的 job 合并回去，其余字段保持磁盘版。
+
+### 验证
+
+- 新增 `scripts/tests/test_proposal_state_merge.py`（11 断言）：
+  `_set_proposal_state` 保留磁盘 `pipeline_jobs` / `update_jobs=True`
+  显式路径仍生效 / 归档后 job 不复活 / archive 不覆盖并发写者 /
+  反向断言（旧实现必复现丢更新）。
+- **反向断言已执行**：移除 BUG-15 修复 → 2 条精确转红
+  （「并发写者写入的 job 终态不得被旧快照覆盖」实际 `running`、
+  「已归档的旧轮次 job 不得被复活」复活 6 条）；移除 BUG-16 修复 →
+  1 条精确转红（实际 `pending`）；恢复后 11/11。
+- `test_pass_history.py` 的「归档须在状态落盘前执行」断言改为前缀匹配
+  （BUG-15 修复给退回路径加了 `update_jobs=True` 参数，原字面量匹配会
+  误报；先后顺序不变式仍守得住——反向验证：把落盘移到归档之前仍转红）。
+- self_test **2662/2667**（上轮 2651/2656 + 新套件 11 断言），失败 5 项
+  全为预存族（orphan 1 + token 冗余 4），**0 新增关键失败**。
+
 ## v7.2.49 - 2026-10-26 BUG-12 落库 + 实体键归一化补全 + 测试临时目录泄漏修复
 
 本轮健康检查（2026-10-26 20h）第二层**代码变更轮**（工作区含上轮未提交的
