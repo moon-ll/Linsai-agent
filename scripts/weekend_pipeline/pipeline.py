@@ -446,6 +446,43 @@ class WeekendPipeline:
         else:
             set_stage_status(self.state, stage, JOB_STATUS_PENDING)
 
+    def _stage_heal_fingerprint(
+        self, state: Dict[str, Any], stage: Optional[str] = None
+    ) -> Dict[str, Dict[str, Any]]:
+        """取 job 的自愈敏感字段快照（v7.2.52 / BUG-19，v7.2.53 扩到全库）。
+
+        `_resolve_blocking_deps` 在自愈时改写 job 的 status / attempts /
+        repair_attempts / auto_unlock_count / last_error / started_at /
+        finished_at，但**不返回**自愈动作。调用方（run_stage）据此判断
+        「本轮是否发生了自愈」，从而决定要不要落盘。
+
+        只取自愈相关字段（不做全量序列化）——processed_sources 等大
+        字段每轮都变，会让指纹失去意义。
+
+        v7.2.53 修正（BUG-20）：指纹范围**不能**按 stage 收窄。
+        `pick_next_job(state, stage)` 的自愈动作有两条路径会改写
+        **stage 之外**的 job：
+          ① stale running 扫描**不看 stage**（executor.py:206-213）——
+             任意阶段的僵死 job 都会被标记 failed；
+          ② `_resolve_blocking_deps` 的 `stage` 过滤只作用于
+             **pending 的宿主 job**，但它修复的是该宿主的
+             `depends_on` 依赖——依赖可以属于别的阶段。
+        v7.2.52 用「阶段内指纹」比对，跨阶段自愈被完全漏检 →
+        自愈结果不落盘 → 每 tick 重复做同样的自愈 → 跨阶段僵死
+        job 永久卡在 running（磁盘上 attempts 永不增长）→
+        **周末管线永久死锁**（实测见 test_weekend_pipeline_deadlock
+        的 _test_run_stage_persists_cross_stage_heal）。
+        """
+        return {
+            j.get("job_id", ""): {
+                "status": j.get("status"),
+                "attempts": j.get("attempts"),
+                "repair_attempts": j.get("repair_attempts"),
+                "auto_unlock_count": j.get("auto_unlock_count"),
+            }
+            for j in state.get("jobs", [])
+        }
+
     def run_next(self, stage: Optional[str] = None, dry_run: bool = False) -> Dict[str, Any]:
         """执行下一个 pending 且依赖满足的任务。
 
@@ -547,8 +584,60 @@ class WeekendPipeline:
                 # 非 dry-run 每轮 reload，保证与其它进程（worker）协作推进。
                 if not dry_run or count == 0:
                     self.state = load_pipeline_state(self.state_path)
+                # v7.2.52（BUG-19）：pick_next_job 内部会通过
+                # _resolve_blocking_deps 执行自愈（失败 job 重试 /
+                # auto_unlock 逃生阀），且**不返回**自愈动作。本轮若无可
+                # 执行 job 就直接 break，旧版**不落盘** → 自愈结果全部丢失：
+                # auto_unlock_count 恒为 None（「终生至多解锁一次」守卫失效，
+                # 每 tick 重复解锁）、repair_attempts 恒不增长 →
+                # auto-unlock 逃生阀永不触发 → 周末反思链永久死锁。
+                #
+                # 该缺陷与 v7.2.47（BUG-11）同源，但修复只覆盖了 run_next
+                # 路径；run_stage（周末入口 cron / run-all 主路径）未修。
+                # 10-27 12h 健康检查 BUG-19 实测：同一份 state，run_next
+                # 落盘成功（auto_unlock_count=1 / repair_attempts=0），
+                # run_stage 落盘为空（failed/3/None）——两条路径两种结果。
+                #
+                # 修复：进 pick_next_job 前取自愈指纹，退出时比对，
+                # 有变化即落盘（落盘走 _save_unlocked，禁嵌套同名 flock
+                # 自死锁）。注意：函数末尾的「汇总阶段状态」块会
+                # **重新 load 磁盘状态**，故必须在此处（reload 之前）落盘，
+                # 否则自愈结果仍会被 reload 丢弃。
+                #
+                # v7.2.53（BUG-20）：指纹取**全库**而非本阶段——
+                # pick_next_job 的 stale running 扫描不看 stage，
+                # _resolve_blocking_deps 修复的是别阶段的依赖，
+                # 两者都会改写 stage 之外的 job（详见
+                # _stage_heal_fingerprint docstring）。
+                heal_fp_before = self._stage_heal_fingerprint(self.state)
                 job = pick_next_job(self.state, stage=stage)
                 if not job:
+                    # v7.2.52（BUG-19）：本轮无可执行 job，但 pick_next_job
+                    # 内部的 _resolve_blocking_deps 可能已执行自愈（失败 job
+                    # 重试 / auto_unlock 逃生阀）。旧版在此直接 break 且
+                    # **不落盘** → 自愈结果全部丢失：auto_unlock_count 恒为
+                    # None（「终生至多解锁一次」守卫失效，每 tick 重复解锁）、
+                    # repair_attempts 恒不增长 → auto-unlock 逃生阀永不触发
+                    # → 周末反思链永久死锁。
+                    #
+                    # 修复：比对自己愈敏感字段指纹，有变化即落盘。
+                    # 落盘走 _save_unlocked（禁嵌套同名 flock 自死锁）。
+                    # 注意：函数末尾的「汇总阶段状态」块会重新 load 磁盘状态，
+                    # 故必须在此处（reload 之前）落盘，否则自愈结果仍被丢弃。
+                    if not dry_run:
+                        heal_fp_after = self._stage_heal_fingerprint(self.state)
+                        if heal_fp_after != heal_fp_before:
+                            self._save_unlocked()
+                            if _log:
+                                changed = [
+                                    jid for jid, fp in heal_fp_after.items()
+                                    if heal_fp_before.get(jid) != fp
+                                ]
+                                _log.info(
+                                    f"[weekend_pipeline] 自愈结果落盘: "
+                                    f"{len(changed)} 个 job（{', '.join(changed[:3])}"
+                                    f"{' 等' if len(changed) > 3 else ''}）"
+                                )
                     break
                 if count == 0 and not dry_run:
                     set_stage_status(self.state, stage, JOB_STATUS_RUNNING)

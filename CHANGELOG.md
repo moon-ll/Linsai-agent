@@ -1,5 +1,155 @@
 # 变更记录
 
+## v7.2.53 - 2026-10-27 BUG-20 修复：自愈指纹按阶段收窄致跨阶段自愈不落盘（周末管线永久死锁）
+
+本轮健康检查（2026-10-27 20h）第二层**代码变更轮**（工作区含未提交的
+v7.2.52 半成品修复）全路径追踪 + **修复有效性复核**（改进项 i/j）。
+
+### 根因
+
+v7.2.52（BUG-19）用「自愈指纹」判定 `run_stage` 是否发生了自愈，
+但指纹**按 stage 收窄**（`_stage_heal_fingerprint(state, stage)` 只取
+本阶段 job）。而 `pick_next_job(state, stage)` 的两条自愈路径都会改写
+**stage 之外**的 job：
+
+1. **stale running 扫描不看 stage**（`executor.py:206-213`）——
+   任意阶段的僵死 job（running 超 `STALE_RUNNING_SECONDS=3600`）都会被
+   标记 failed；
+2. **`_resolve_blocking_deps` 的 stage 过滤只作用于 pending 的宿主 job**，
+   但它修复的是该宿主的 `depends_on` 依赖——**依赖可以属于别的阶段**。
+
+指纹漏检跨阶段自愈 → 自愈结果不落盘 → 每 tick 重复做同样的自愈
+→ 跨阶段僵死 job 在磁盘上 `attempts` 永不增长、`status` 永远是 running
+→ `pick_next_job` 每 tick 都认为有 running job 而直接返回 None
+→ **周末管线永久死锁**。
+
+这与 BUG-11/BUG-19 同源但更隐蔽：BUG-19 的触发形状是**同阶段**，
+本缺陷的触发形状是**跨阶段**——正是上轮改进项 (i)「代码变更轮固定做
+上一轮并发类修复的有效性复核」把它照出来的。
+
+### 运行时铁证（隔离目录确定性复现）
+
+```
+输入阶段一个 2h 未结束的 running job（僵死），run_stage 跑 reflection 阶段：
+  修复前（v7.2.52，阶段内指纹）：
+    tick 1~4  磁盘上 input_cluster_distill 恒为 (running, attempts=1)
+              → 4 次 tick 零进展，reflection 阶段 pending job 永不执行
+              → DEADLOCK（永久）
+  修复后（v7.2.53，全库指纹）：
+    tick 1    磁盘上 input_cluster_distill = (failed, attempts=2)  ← 落盘
+              跨阶段依赖解锁 auto_unlock_count=1 / repair_attempts=0 落盘
+```
+
+跨阶段依赖解锁场景对照：
+
+```
+run_stage("reflection") on 同一份 state：
+  修复前：input_cluster_distill auto_unlock_count=0 repair_attempts=3（自愈丢失）
+  run_next("reflection")：auto_unlock_count=1 repair_attempts=0（自愈落盘）
+  → 两条路径两种结果（同 BUG-19 症状，但跨阶段）
+```
+
+### 修复
+
+`_stage_heal_fingerprint` 指纹范围**扩到全库**（不再按 stage 过滤）：
+
+- 指纹只取自愈敏感字段（status / attempts / repair_attempts /
+  auto_unlock_count），不做全量序列化——`processed_sources` 等大
+  字段每轮都变，会让指纹失去意义；
+- 落盘点仍在 reload 之前（`run_stage` 末尾的「汇总阶段状态」块会
+  重新 `load_pipeline_state()`，晚于该点落盘仍会被丢弃）。
+
+### 验证
+
+- `test_weekend_pipeline_deadlock.py` 45 → **50 断言**（新增
+  `_test_run_stage_persists_cross_stage_heal` 与
+  `_test_run_stage_cross_stage_heal_not_repeated`）。
+- **反向断言已执行**（改进项 j：修复层与合并层分别验证）：把指纹
+  改回阶段内（v7.2.52 形态）→ **精确 5 条转红**：
+  - 「跨阶段僵死 job 的 stale→failed 转换必须落盘」期望 `failed` 实际 `running`
+  - 「跨阶段僵死 job 的 attempts 必须在磁盘上增长（1→2）」期望 2 实际 1
+  - 「跨阶段依赖的自动解锁必须落盘（auto_unlock_count=1）」期望 1 实际 0
+  - 「跨阶段依赖解锁后 repair_attempts 必须归零并落盘」期望 0 实际 3
+  - 「已解锁过的 job 不得被重复解锁（跨阶段路径同样须守卫生效）」期望 1 实际 0
+
+  恢复修复后 **50/50 全绿**。
+- `python3 -m py_compile` 通过。
+- self_test **2678/2683**（上轮 2673/2678 + 5 新断言），失败 5 项
+  全为预存族（orphan 路由 1 + token 冗余 4），**0 新增关键失败**。
+
+### 附带落库
+
+v7.2.52（BUG-19）随本轮一并落库（工作区未提交 → 已提交）。
+
+## v7.2.52 - 2026-10-27 BUG-19 修复：`run_stage` 路径自愈结果不落盘（周末反思链永久死锁）
+
+本轮健康检查（2026-10-27 16h）第二层**代码变更轮**（工作区含未提交的
+v7.2.52 半成品修复）全路径追踪。
+
+### 根因
+
+v7.2.47（BUG-11）修复了「无可执行 job 时自愈结果不落盘」，但**只覆盖了
+`run_next` 路径**（20 分钟 worker cron）；`run_stage`（周末入口 cron /
+run-all 主路径）未修。
+
+工作区 v7.2.52 引入 `_stage_heal_fingerprint()` 试图补上，但该函数
+**计算后从未被消费**——`heal_fp_before` 赋值后无任何读取，是一段死代码，
+缺陷原封不动地留着。
+
+具体形状：`run_stage` 中 `pick_next_job()` 内部的 `_resolve_blocking_deps()`
+会执行自愈（失败 job 重试 / auto_unlock 逃生阀），但 `run_stage` 在
+`if not job:` 分支里直接 `break` 且**不落盘**；更糟的是函数末尾的
+「汇总阶段状态」块会 `load_pipeline_state()` **重新加载磁盘状态**，
+把内存里刚发生的自愈全部丢弃。
+
+### 运行时铁证（隔离目录确定性复现）
+
+同一份 state（三节点链 G→F→P，G 终生不可解锁、F 可解锁但依赖 G、
+P 依赖 F），两条路径两种结果：
+
+```
+run_next 落盘：auto_unlock_count=1 / repair_attempts=0 / status=pending
+run_stage 落盘：auto_unlock_count=None / repair_attempts=3 / status=failed
+两路径一致 = False
+```
+
+### 危害
+
+1. `auto_unlock_count` 恒为 `None` → 「终生至多解锁一次」守卫失效
+   → **每 tick 重复解锁同一 job**；
+2. `repair_attempts` 恒不增长 → auto-unlock 逃生阀（失败超 24h 且
+   repair_attempts 打满）永不触发 → **周末反思链永久死锁**；
+3. 生产实测：`reflection_kb_merge_duplicates` 自 10-25 02:20 失败后
+   `status=failed / attempts=1 / repair_attempts=3 / auto_unlock_count`
+   **键缺失（None）**，age 54.4h——正是该缺陷的运行时指纹。
+
+### 修复
+
+`run_stage` 的 `if not job:` 分支补全指纹比对与落盘：
+
+- 进 `pick_next_job` 前取 `heal_fp_before` 指纹；
+- 退出时比对 `heal_fp_after`，有变化即 `_save_unlocked()` 落盘
+  （走 `_save_unlocked` 禁嵌套同名 `flock` 自死锁）；
+- **落盘点必须在此处**（reload 之前），否则末尾的 `load_pipeline_state()`
+  仍会把自愈结果丢弃；
+- dry-run 零落盘语义保持。
+
+### 验证
+
+- `test_weekend_pipeline_deadlock.py` 39 → **45 断言**（新增
+  `_test_run_stage_persists_heal_when_no_job_runnable` 与
+  `_test_run_stage_and_run_next_heal_consistent`，配套 `_write_bug19_state`
+  三节点场景 helper）。
+- **反向断言已执行**：移除本修复 → **精确 6 条转红**（核心断言
+  「run_stage 自愈结果必须落盘（auto_unlock_count=1）」期望 1 实际 0；
+  「解锁后 repair_attempts 必须归零」期望 0 实际 3；「解锁后 status 应为
+  pending」期望 pending 实际 failed；「两路径自愈结果必须一致」
+  run_stage=0 / run_next=1；「已解锁过的 job 不得被重复解锁」等）；
+  恢复修复后 **45/45 全绿**。
+- `python3 -m py_compile` 通过。
+- self_test **2673/2678**（上轮 2667/2672 + 6 新断言），失败 5 项
+  全为预存族（orphan 路由 1 + token 冗余 4），**0 新增关键失败**。
+
 ## v7.2.51 - 2026-10-27 BUG-18 修复：重启工具落盘仍覆盖并发写者（v7.2.50 BUG-17 修复的残余缺陷）
 
 本轮健康检查（2026-10-27 04h）第二层**代码变更轮**（工作区含未提交的

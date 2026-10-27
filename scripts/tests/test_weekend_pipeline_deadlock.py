@@ -363,6 +363,148 @@ class WeekendPipelineDeadlockTests(TestSuite):
             "第二 tick 不应再次执行 auto_unlock",
         )
 
+    def _test_run_stage_persists_heal_when_no_job_runnable(self):
+        """v7.2.52（BUG-19）：run_stage 在「无可执行 job」时必须落盘自愈结果。
+
+        10-27 16h 健康检查实测缺陷：v7.2.47 只修了 run_next 路径，
+        run_stage（周末入口 cron / run-all 主路径）未修——自愈发生
+        （_resolve_blocking_deps 解锁 failed 依赖）后 pick_next_job
+        返回 None，旧版直接 break 且**不落盘**，函数末尾「汇总阶段
+        状态」块又重新 load 磁盘状态 → 自愈结果被丢弃。后果与 BUG-11
+        同构：
+          - auto_unlock_count 恒为 None → 「终生至多解锁一次」守卫失效
+          - repair_attempts 恒不增长 → auto-unlock 逃生阀永不触发
+            → 周末反思链永久死锁
+
+        触发形状（三节点，均为 reflection 阶段）：
+          G（failed, auto_unlock_count=1 终生不可解锁）
+            └─ F（failed, repair_attempts=3 且失败超 24h → 本轮被解锁）
+                 └─ P（pending，依赖 F）
+        _resolve_blocking_deps 解锁 F（status→pending / repair_attempts→0
+        / auto_unlock_count→1），但 F 仍依赖未完成的 G → F 不可执行；
+        P 依赖未完成的 F → 不可执行 → pick_next_job 返回 None。
+
+        10-27 16h 隔离目录确定性复现：同一份 state，run_next 落盘成功
+        （auto_unlock_count=1 / repair_attempts=0），run_stage 落盘为空
+        （failed/3/None）——两条路径两种结果。
+        """
+        from weekend_pipeline.pipeline import WeekendPipeline
+
+        state_path = self.tmp_root / "memory" / "weekend-pipeline.json"
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        self._write_bug19_state(state_path)
+
+        pipe = WeekendPipeline(state_path=state_path)
+        pipe.run_stage("reflection")
+
+        disk = json.loads(state_path.read_text(encoding="utf-8"))
+        disk_f = next(j for j in disk["jobs"] if j["job_id"] == "reflection_kb_merge_duplicates")
+        self.assert_eq(
+            disk_f.get("auto_unlock_count"), 1,
+            "run_stage 自愈结果必须落盘（auto_unlock_count=1）——否则每 tick "
+            "重复解锁，「终生至多一次」守卫失效（BUG-19 核心断言）",
+        )
+        self.assert_eq(
+            disk_f.get("repair_attempts"), 0,
+            "解锁后 repair_attempts 必须归零并落盘",
+        )
+        self.assert_eq(
+            disk_f.get("status"), "pending",
+            "解锁后 status 应为 pending 并落盘",
+        )
+
+        # 第二次 tick：磁盘已记录 auto_unlock_count=1 → 不应再解锁
+        pipe2 = WeekendPipeline(state_path=state_path)
+        pipe2.run_stage("reflection")
+        disk2 = json.loads(state_path.read_text(encoding="utf-8"))
+        disk_f2 = next(j for j in disk2["jobs"] if j["job_id"] == "reflection_kb_merge_duplicates")
+        self.assert_eq(
+            disk_f2.get("auto_unlock_count"), 1,
+            "已解锁过的 job 不得被重复解锁（守卫须真正生效）",
+        )
+
+    def _test_run_stage_and_run_next_heal_consistent(self):
+        """v7.2.52（BUG-19）：run_stage 与 run_next 的自愈落盘结果必须一致。
+
+        10-27 16h 健康检查实测：同一份 state，run_next 落盘成功
+        （auto_unlock_count=1），run_stage 落盘为空（auto_unlock_count=None）
+        ——两条路径两种结果。本用例锁定该一致性。
+        """
+        from weekend_pipeline.pipeline import WeekendPipeline
+
+        state_path = self.tmp_root / "memory" / "weekend-pipeline.json"
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+
+        def _unlock_and_status():
+            disk = json.loads(state_path.read_text(encoding="utf-8"))
+            j = next(x for x in disk["jobs"] if x["job_id"] == "reflection_kb_merge_duplicates")
+            return j.get("auto_unlock_count"), j.get("status")
+
+        self._write_bug19_state(state_path)
+        WeekendPipeline(state_path=state_path).run_stage("reflection")
+        stage_count, stage_status = _unlock_and_status()
+
+        self._write_bug19_state(state_path)
+        WeekendPipeline(state_path=state_path).run_next(stage="reflection")
+        next_count, next_status = _unlock_and_status()
+
+        self.assert_eq(
+            stage_count, next_count,
+            f"run_stage 与 run_next 的自愈落盘结果必须一致"
+            f"（run_stage={stage_count} / run_next={next_count}）",
+        )
+        self.assert_eq(
+            stage_status, next_status,
+            f"两条路径的自愈后 status 必须一致"
+            f"（run_stage={stage_status} / run_next={next_status}）",
+        )
+
+    def _write_bug19_state(self, state_path):
+        """写入 BUG-19 触发形状的 state（三节点链，见用例 docstring）。"""
+        now = datetime.now(timezone.utc)
+        # G：failed + auto_unlock_count=1 → 终生不可解锁（依赖链上游永久卡死）
+        job_g = self._failed_job(
+            job_id="reflection_kb_deep_health",
+            step="kb_deep_health",
+            depends_on=[],
+            auto_unlock_count=1,
+            finished_at=_iso(now - timedelta(hours=30)),
+        )
+        # F：failed + repair_attempts=3 + 失败超 24h → 本轮被自动解锁
+        job_f = self._failed_job(
+            job_id="reflection_kb_merge_duplicates",
+            step="kb_merge_duplicates",
+            depends_on=["reflection_kb_deep_health"],
+            auto_unlock_count=0,
+            finished_at=_iso(now - timedelta(hours=30)),
+        )
+        # P：pending，依赖 F → F 未 done 前不可执行
+        job_p = {
+            "job_id": "reflection_proposal_calibration",
+            "stage": "reflection",
+            "step": "proposal_calibration",
+            "status": "pending",
+            "attempts": 0,
+            "repair_attempts": 0,
+            "auto_unlock_count": 0,
+            "started_at": "",
+            "finished_at": "",
+            "last_error": "",
+            "depends_on": ["reflection_kb_merge_duplicates"],
+        }
+        state_path.write_text(
+            json.dumps(
+                {
+                    "jobs": [job_g, job_f, job_p],
+                    "stage_status": {"reflection": "failed"},
+                    "processed_sources": {},
+                    "input_round": {},
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+
     def _test_production_deadlock_shape_unblocked(self):
         """生产实测形状复现：BUG-10 失败态（repair_attempts=3/3）应被解锁。
 
@@ -399,6 +541,129 @@ class WeekendPipelineDeadlockTests(TestSuite):
 
     # ------------------------------------------------------------------
 
+    def _test_run_stage_persists_cross_stage_heal(self):
+        """v7.2.53（BUG-20）：run_stage 必须落盘**跨阶段**的自愈结果。
+
+        10-27 20h 健康检查实测：v7.2.52 的指纹按 stage 收窄，但
+        `pick_next_job(state, stage)` 的两条自愈路径都会改写 stage
+        之外的 job：
+          ① stale running 扫描**不看 stage**（executor.py:206-213）
+          ② `_resolve_blocking_deps` 的 stage 过滤只作用于 pending 的
+             **宿主 job**，它修复的是该宿主的 depends_on 依赖——
+             依赖可以属于别的阶段
+
+        v7.2.52 指纹漏检跨阶段自愈 → 结果不落盘 → 每 tick 重复自愈
+        → 僵死 job 磁盘上 attempts 永不增长 → 永久死锁。
+
+        触发形状：input 阶段一个 2h 未结束的 running job（僵死），
+        run_stage 跑的是 reflection 阶段。
+        """
+        from weekend_pipeline.pipeline import WeekendPipeline
+
+        state_path = self.tmp_root / "memory" / "weekend-pipeline.json"
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+
+        def _write():
+            now = datetime.now(timezone.utc)
+            stale = {
+                "job_id": "input_cluster_distill", "stage": "input",
+                "step": "cluster_distill", "status": "running",
+                "attempts": 1, "repair_attempts": 0, "auto_unlock_count": 0,
+                "started_at": _iso(now - timedelta(hours=2)),
+                "finished_at": "", "last_error": "", "depends_on": [],
+            }
+            state_path.write_text(
+                json.dumps(
+                    {
+                        "jobs": [stale],
+                        "stage_status": {"input": "running", "reflection": "pending"},
+                        "processed_sources": {},
+                        "input_round": {},
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+        _write()
+        WeekendPipeline(state_path=state_path).run_stage("reflection")
+
+        disk = json.loads(state_path.read_text(encoding="utf-8"))
+        stale_disk = next(j for j in disk["jobs"] if j["job_id"] == "input_cluster_distill")
+        self.assert_eq(
+            stale_disk.get("status"), "failed",
+            "跨阶段僵死 job 的 stale→failed 转换必须落盘——否则磁盘上 "
+            "attempts 永不增长，pick_next_job 每 tick 看到它仍是 running → "
+            "整条链永久阻塞（BUG-20 核心断言）",
+        )
+        self.assert_eq(
+            stale_disk.get("attempts"), 2,
+            "跨阶段僵死 job 的 attempts 必须在磁盘上增长（1→2）",
+        )
+
+    def _test_run_stage_cross_stage_heal_not_repeated(self):
+        """v7.2.53（BUG-20）：跨阶段自愈落盘后不得被重复执行。
+
+        修复前：自愈结果不落盘 → 每 tick 重复解锁同一 job →
+        「终生至多解锁一次」守卫（auto_unlock_count）形同虚设。
+        """
+        from weekend_pipeline.pipeline import WeekendPipeline
+
+        state_path = self.tmp_root / "memory" / "weekend-pipeline.json"
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        now = datetime.now(timezone.utc)
+
+        # 跨阶段依赖：reflection 的 pending job 依赖 input 阶段的 failed job
+        failed_dep = self._failed_job(
+            job_id="input_cluster_distill",
+            stage="input",
+            step="cluster_distill",
+            repair_attempts=3,
+            auto_unlock_count=0,
+            finished_at=_iso(now - timedelta(hours=30)),
+        )
+        pending_host = {
+            "job_id": "reflection_kb_deep_health", "stage": "reflection",
+            "step": "kb_deep_health", "status": "pending", "attempts": 0,
+            "repair_attempts": 0, "auto_unlock_count": 0,
+            "started_at": "", "finished_at": "", "last_error": "",
+            "depends_on": ["input_cluster_distill"],
+        }
+        state_path.write_text(
+            json.dumps(
+                {
+                    "jobs": [failed_dep, pending_host],
+                    "stage_status": {"input": "failed", "reflection": "pending"},
+                    "processed_sources": {},
+                    "input_round": {},
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+
+        pipe = WeekendPipeline(state_path=state_path)
+        pipe.run_stage("reflection")
+        disk = json.loads(state_path.read_text(encoding="utf-8"))
+        dep_disk = next(j for j in disk["jobs"] if j["job_id"] == "input_cluster_distill")
+        self.assert_eq(
+            dep_disk.get("auto_unlock_count"), 1,
+            "跨阶段依赖的自动解锁必须落盘（auto_unlock_count=1）",
+        )
+        self.assert_eq(
+            dep_disk.get("repair_attempts"), 0,
+            "跨阶段依赖解锁后 repair_attempts 必须归零并落盘",
+        )
+
+        # 第二次 tick：磁盘已记录 auto_unlock_count=1 → 不得再解锁
+        WeekendPipeline(state_path=state_path).run_stage("reflection")
+        disk2 = json.loads(state_path.read_text(encoding="utf-8"))
+        dep_disk2 = next(j for j in disk2["jobs"] if j["job_id"] == "input_cluster_distill")
+        self.assert_eq(
+            dep_disk2.get("auto_unlock_count"), 1,
+            "已解锁过的 job 不得被重复解锁（跨阶段路径同样须守卫生效）",
+        )
+
     def run_tests(self):
         # 独立运行（__main__）时 test_runner 不调 setup，此处自建隔离环境
         if self.tmp_root is None:
@@ -413,6 +678,10 @@ class WeekendPipelineDeadlockTests(TestSuite):
             self._test_pick_next_job_unblocks_after_auto_unlock()
             self._test_cross_week_reset_clears_repair_attempts()
             self._test_run_next_persists_repair_when_no_job_runnable()
+            self._test_run_stage_persists_heal_when_no_job_runnable()
+            self._test_run_stage_and_run_next_heal_consistent()
+            self._test_run_stage_persists_cross_stage_heal()
+            self._test_run_stage_cross_stage_heal_not_repeated()
             self._test_production_deadlock_shape_unblocked()
         finally:
             if getattr(self, "_owns_tmp", False):
