@@ -1,5 +1,83 @@
 # 变更记录
 
+## v7.2.54 - 2026-10-29 BUG-21 修复：剥离 think 标签后为空仍被当成功记账（污染成功率 + 阻断 provider 降级）
+
+> 修复代码与测试由 2026-10-28 12h 轮产出（工作区未提交），本轮（2026-10-29 08h）
+> 完成独立复核 + 落库，并定位近三轮「报告/提交缺失」的同源根因（见文末 §落库根因）。
+
+### 根因
+
+`_call_api` 的空 content 判定（v6.10.9）发生在**剥离 think 标签之前**，
+只覆盖「原始 content 为空」。推理型模型（MiniMax-M3）把全部 `max_tokens`
+预算耗在 `<think>` 思考块、正文为空时，原始 content **非空** → v6.10.9 守卫
+不触发 → `call()` 剥离后为空串 → provider 链视作**成功**（不进 except 分支）
+→ **不降级** + step_usage 账本记 `success=True` 而 `output_chars=0`。
+
+### 运行时铁证（生产账本全库 6052 条）
+
+```
+success=True & output_chars==0 & prompt_chars>0 = 97 条
+  provider 分布：minimax 97 / model：MiniMax-M3 97 / kind：llm_router 97
+  completion_tokens 全部 = 4096（= max_tokens 上限 → 预算耗尽于思考阶段的指纹）
+  时间跨度：2026-09-27T18:46:36Z ~ 2026-10-28T02:04:06Z（按月：10 月 93 / 9 月 4）
+  prefer 分布：governance 55 / 无标签 26 / kb_distill 16
+  近 30 天按 prefer 的空成功率：governance 8.02% / 无标签 4.06% / kb_distill 2.70%
+  minimax provider 近 30 天 909 次调用中 94 次空成功 = 10.34%
+  7 天窗口 1039 条中 63 条空成功 → success_rate 虚高 6.06pp
+  同族核查：kind=hermes_agent 的空成功 = 0 条 → 缺陷面收敛在 llm_router 一处
+```
+
+### 修复
+
+`scripts/llm_router.py` `LLMProvider.call()`：剥离后为空即抛 `RuntimeError`
+→ 进入 router 的 `except Exception` 分支 → `failure_count += 1` → 自动降级
+到下一 provider，与 v6.10.9「空响应从静默成功变可重试失败」的设计意图一致。
+
+### 验证（改进项 i/o：正向 + 独立反向断言）
+
+- 正向：新测试套件 `scripts/tests/test_llm_router_think_only.py`（11 用例）单跑 11/11 通过
+- 独立复核（隔离目录 `/tmp/v63_iso`，**不复用上轮场景**）：
+  - 场景 C「正文 + 尾部 think 块」→ 返回 `'这是正文。'`（不误伤正常内容）
+  - 场景 D「CLI provider 返回纯 think」→ 抛错触发降级
+  - 场景 E「模式 B 降级链」→ 首 provider think-only → 降级到 e2 返回正文，
+    失败记账 1 条、`success=True & output_chars==0` **0 条**、e1.failure_count=1
+- 反向断言（回退守卫 → 期望转红）：`完成：通过 1，失败 10`（10/11 转红），
+  证明测试具判别力（非自证式通过）
+- 回归：`self_test --module` **2689/2694**（+11 通过 / 失败数不变 5，全为预存族）
+
+### 影响面
+
+`call_llm` 的 20 处消费点逐一核查：全部具备异常分支（`llm_gateway.llm_complete`
+/ `llm_chat`、`copilot_engine`、`learning_engine`、`executor`、`web_routes_*`
+/ `chat_archive` / `project_workflow` / `document_handler` / `memory_manager`），
+修复**不引入崩溃面**；且把「静默空成功」改为「显式可降级失败」对每条链路均为净改善
+（`learning_engine` 旧行为会把空串写进 wiki 页）。
+
+### 落库根因（本轮新发现，近三轮「报告/提交缺失」同源）
+
+`.gitignore` 同时含 `/logs/`（第 66 行）与 `healthcheck-*.md`（第 82 行），
+而**历史健康检查报告与 pointer 文件早已被跟踪**（`git ls-files logs/healthchecks/`
+19 个文件）→ `git add` 对 `logs/` 下**任何**路径（含已跟踪文件）均因 ignore 规则
+**报错退出（exit=1）**，只有 `git add -f` 才能 stage。
+
+实测：
+```
+$ git add logs/healthchecks/design-check-pointer.txt
+The following paths are ignored by one of your .gitignore files: logs
+hint: Use -f if you really want to add them.
+$ echo $?
+1
+$ git add -f logs/healthchecks/design-check-pointer.txt   # exit=0
+```
+
+→ 落库环节若用 `git add <path>`（不带 `-f`），会**静默跳过**（部分脚本/流程忽略
+非零退出码）→ 报告文件未入库、pointer 未更新、VERSION/CHANGELOG 未提交。
+这解释了 10-28 12h 轮（代码在、报告缺、commit 缺）与 10-29 04h 轮
+（报告写了但声称已落库、实际 VERSION 仍 7.2.53 且 0 commit）两个现象。
+
+**处置建议**（本轮已用 `git add -f` 正确落库）：后续健康检查落库一律使用
+`git add -f logs/healthchecks/...`，或改用 `git add -A --dry-run` 先验证。
+
 ## v7.2.53 - 2026-10-27 BUG-20 修复：自愈指纹按阶段收窄致跨阶段自愈不落盘（周末管线永久死锁）
 
 本轮健康检查（2026-10-27 20h）第二层**代码变更轮**（工作区含未提交的

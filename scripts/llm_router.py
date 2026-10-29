@@ -371,7 +371,20 @@ class LLMProvider:
             raw, usage = self._call_api(system_prompt, messages, timeout, max_tokens)
         else:
             raise ValueError(f"Unknown provider type: {self.type}")
-        return _strip_think_tags(raw), usage
+        # v7.2.54: 剥离 think 标签后为空 → 显式失败（可降级）。
+        # 背景：空 content 判定（v6.10.9）只覆盖「原始 content 为空」，发生在
+        # 剥离**之前**。推理型模型（MiniMax-M3 等）把全部 max_tokens 预算
+        # 耗在 <think> 思考块、content 剥离后为空串的形态被当成成功：
+        # 既不触发 provider 降级，又在 step_usage 账本记 success=True 而
+        # output_chars=0（10 月全库 97 条、全部 completion_tokens=4096，
+        # 7 天 success_rate 虚高 6.70pp）。此处抛错进入 router 的 except
+        # 分支 → failure_count+1 → 自动降级到下一 provider，与 v6.10.9
+        # 「空响应从静默成功变可重试失败」的设计意图一致。
+        cleaned = _strip_think_tags(raw)
+        if not (cleaned or "").strip():
+            raise RuntimeError(
+                "响应剥离 think 标签后为空（疑似 reasoning-only / 预算耗尽于思考阶段）")
+        return cleaned, usage
 
     # ---- CLI 调用 ----
 
