@@ -2,7 +2,7 @@
 title: "2026-2608_00488-correlated-insulator-moiré-bolometer"
 type: "papers"
 created: "2026-08-30T08:32:53Z"
-updated: "2026-10-29T04:55:31Z"
+updated: "2026-10-29T10:55:23Z"
 tags: []
 related: ["2608.00488", "A", "B", "general-moire-strong-field-probe-20260726", "强场超快", "阿秒瞬态吸收"]
 source_raw: "2026-2608.00488-correlated-insulator-moiré-bolometer.md"

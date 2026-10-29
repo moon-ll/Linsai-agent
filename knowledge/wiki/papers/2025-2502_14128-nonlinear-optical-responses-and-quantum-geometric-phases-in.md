@@ -2,7 +2,7 @@
 title: "2025-2502_14128-nonlinear-optical-responses-and-quantum-geometric-phases-in"
 type: "papers"
 created: "2026-09-26T13:36:01Z"
-updated: "2026-10-29T04:55:16Z"
+updated: "2026-10-29T10:55:13Z"
 tags: []
 related: ["A", "B", "Berry 曲率", "Berry曲率", "CrSb", "Nonlinear Optical Responses and Quantum Geometric Phases in Multiband Systems", "RABBIT", "RABBITT", "TDDFT", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "强关联体系", "强场超快", "强场驱动", "强场高次谐波", "量子几何", "量子几何张量", "量子度规", "非线性光学", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2025-2502.14128-nonlinear-optical-responses-and-quantum-geometric-phases-in.md"

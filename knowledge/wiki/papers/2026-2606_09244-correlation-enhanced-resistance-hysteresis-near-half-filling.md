@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-09-27T00:48:25Z"
 updated: "2026-10-26T18:55:12Z"
 tags: []
-related: ["20-22", "2606.09244", "强场泵浦-探测", "强场驱动", "范德华异质结", "莫尔超晶格", "量子几何"]
+related: ["谐波窗口（20-22 阶）", "2606.09244", "强场泵浦-探测", "强场驱动", "范德华异质结", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2606.09244-correlation-enhanced-resistance-hysteresis-near-half-filling.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,7 +130,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[20-22]]
+- [[谐波窗口（20-22 阶）]]
 - [[2606.09244]]
 - [[强场泵浦-探测]]
 - [[强场驱动]]

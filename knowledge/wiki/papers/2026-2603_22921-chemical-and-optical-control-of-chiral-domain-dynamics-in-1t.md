@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-09-26T23:45:14Z"
 updated: "2026-10-26T18:55:09Z"
 tags: []
-related: ["1-4", "TDDFT", "general-quantum-geometry-inversion-20260726", "光致相变", "含时密度泛函", "强场驱动", "相干声子", "自由电子激光", "谷极化", "量子几何", "高次谐波产生"]
+related: ["低阶谐波窗口（1-4 阶）", "TDDFT", "general-quantum-geometry-inversion-20260726", "光致相变", "含时密度泛函", "强场驱动", "相干声子", "自由电子激光", "谷极化", "量子几何", "高次谐波产生"]
 source_raw: "2026-2603.22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -148,7 +148,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[1-4]]
+- [[低阶谐波窗口（1-4 阶）]]
 - [[TDDFT]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[光致相变]]

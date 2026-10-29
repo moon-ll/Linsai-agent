@@ -2,7 +2,7 @@
 title: "2024-2403_13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel"
 type: "papers"
 created: "2026-09-27T02:29:44Z"
-updated: "2026-10-29T04:55:11Z"
+updated: "2026-10-29T10:55:09Z"
 tags: []
 related: ["2312.14174", "2407.05937", "2410.10189", "2503.09459", "A", "B", "Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2024-2403.13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel.md"

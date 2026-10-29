@@ -2,7 +2,7 @@
 title: "2024-2412_19158-nonlinear-piezomagnetic-effects-in-g-wave-altermagnets"
 type: "papers"
 created: "2026-08-30T04:51:13Z"
-updated: "2026-10-29T04:55:15Z"
+updated: "2026-10-29T10:55:12Z"
 tags: []
 related: ["18", "19", "2412.19158", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "自旋劈裂", "阿秒瞬态吸收"]
 source_raw: "2024-2412.19158-nonlinear-piezomagnetic-effects-in-g-wave-altermagnets.md"

@@ -2,9 +2,9 @@
 title: "Spin-dependent spectral weight in correlated Mott altermagnets"
 type: "papers"
 created: "2026-10-28T10:51:15Z"
-updated: "2026-10-29T07:37:53Z"
+updated: "2026-10-29T10:55:15Z"
 tags: ["莫特交错磁体", "强关联电子结构", "自旋依赖谱权重", "ARPES", "强场超快光学"]
-related: ["CrSb", "arpes", "交变磁体", "强关联体系", "强场超快", "强场超快光谱", "强场驱动", "能带劈裂与谱权重转移", "自旋分辨谱函数", "自旋劈裂", "莫特绝缘体"]
+related: ["2506.03261", "CrSb", "arpes", "交变磁体", "强关联体系", "强场超快", "强场超快光谱", "强场驱动", "能带劈裂与谱权重转移", "自旋分辨谱函数", "自旋劈裂", "莫特绝缘体"]
 source_raw: "2025-2506.03261-spin-dependent-spectral-weight-in-correlated-mott-altermagne.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -142,6 +142,7 @@ MnTe、CrSb 等弱关联金属/半导体中已直接观测到自旋分裂能带�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.03261]]
 - [[CrSb]]
 - [[arpes]]
 - [[交变磁体]]

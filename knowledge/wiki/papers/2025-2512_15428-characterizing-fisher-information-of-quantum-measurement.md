@@ -2,7 +2,7 @@
 title: "2025-2512_15428-characterizing-fisher-information-of-quantum-measurement"
 type: "papers"
 created: "2026-09-26T22:59:21Z"
-updated: "2026-10-29T04:55:23Z"
+updated: "2026-10-29T10:55:18Z"
 tags: []
 related: ["A", "B", "Berry 曲率", "多参数估计", "强场超快", "强场驱动", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2025-2512.15428-characterizing-fisher-information-of-quantum-measurement.md"

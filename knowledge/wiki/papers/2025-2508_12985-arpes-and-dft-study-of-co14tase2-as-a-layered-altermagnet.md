@@ -2,9 +2,9 @@
 title: "ARPES 与 DFT 研究 Co₁/₄TaSe₂：层状交错磁体与自旋劈裂基准"
 type: "papers"
 created: "2026-10-28T10:50:21Z"
-updated: "2026-10-29T07:37:53Z"
+updated: "2026-10-29T10:55:16Z"
 tags: ["ARPES", "DFT", "交错磁体", "Co₁/₄TaSe₂", "自旋劈裂"]
-related: ["CrSb", "arpes", "交变磁体", "光泵浦-探测", "强场超快", "强场超快光学", "自旋劈裂", "非平衡自旋动力学"]
+related: ["2508.12985", "CrSb", "arpes", "交变磁体", "光泵浦-探测", "强场超快", "强场超快光学", "自旋劈裂", "非平衡自旋动力学"]
 source_raw: "2025-2508.12985-arpes-and-dft-study-of-co14tase2-as-a-layered-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -154,6 +154,7 @@ Co磁矩（1.35 μ_B，低于高自旋预期 3 μ_B）的不完全恢复暗示 T
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2508.12985]]
 - [[CrSb]]
 - [[arpes]]
 - [[交变磁体]]

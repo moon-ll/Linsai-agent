@@ -2,9 +2,9 @@
 title: "arpes"
 type: "methods"
 created: "2026-09-11T16:41:26Z"
-updated: "2026-10-29T07:38:00Z"
+updated: "2026-10-29T10:55:33Z"
 tags: ["方法学", "type/method"]
-related: ["1T-TaS2 一级 CDW 相变中相干性的热滞坍缩", "1T-TaSe2 中 CDW 金属-绝缘畴的电子结构本质——triclinic 堆叠的关键角色", "2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be", "2025-2510_03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb", "2025-2512_24553-from-berry-curvature-to-quantum-metric-a-new-era-of-quantum", "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors", "2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin", "2405.12679", "2411.18205", "2411.18761", "2503.04431", "2503.16670", "2506.03251", "2507.14890", "2510.03759", "2511.01388", "2512.24553", "2603.16635", "2603.28725", "2609.07923", "2609.28293", "ARPES 与 DFT 研究 Co₁/₄TaSe₂：层状交错磁体与自旋劈裂基准", "CrSb", "Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference", "Floquet边带", "Observation of Floquet-induced gap in graphene", "Spin-dependent spectral weight in correlated Mott altermagnets", "Ultra-low-power electric-field control of altermagnetism in MnTe heterostructures（MnTe 异质结中的超低功耗电场调控交错磁性）", "Weyl半金属", "交变磁体", "拓扑表面态", "时间分辨ARPES", "时间反演对称性破缺", "自旋分辨ARPES", "自旋劈裂", "量子几何", "量子几何张量"]
+related: ["1T-TaS2 一级 CDW 相变中相干性的热滞坍缩", "1T-TaSe2 中 CDW 金属-绝缘畴的电子结构本质——triclinic 堆叠的关键角色", "2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be", "2025-2510_03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb", "2025-2512_24553-from-berry-curvature-to-quantum-metric-a-new-era-of-quantum", "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors", "2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin", "2405.12679", "2411.18205", "2411.18761", "2503.04431", "2503.16670", "2506.03251", "2506.03261", "2507.14890", "2508.12985", "2510.03759", "2511.01388", "2512.10405", "2512.24553", "2603.16635", "2603.28725", "2609.07923", "2609.28293", "ARPES 与 DFT 研究 Co₁/₄TaSe₂：层状交错磁体与自旋劈裂基准", "CrSb", "Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference", "Floquet边带", "Observation of Floquet-induced gap in graphene", "Spin-dependent spectral weight in correlated Mott altermagnets", "Ultra-low-power electric-field control of altermagnetism in MnTe heterostructures（MnTe 异质结中的超低功耗电场调控交错磁性）", "Weyl半金属", "交变磁体", "拓扑表面态", "时间分辨ARPES", "时间反演对称性破缺", "自旋分辨ARPES", "自旋劈裂", "量子几何", "量子几何张量"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -102,9 +102,12 @@ ARPES通过同时测量光发射电子的动能与出射角反推能量–动量
 - [[2503.04431]]
 - [[2503.16670]]
 - [[2506.03251]]
+- [[2506.03261]]
 - [[2507.14890]]
+- [[2508.12985]]
 - [[2510.03759]]
 - [[2511.01388]]
+- [[2512.10405]]
 - [[2512.24553]]
 - [[2603.16635]]
 - [[2603.28725]]

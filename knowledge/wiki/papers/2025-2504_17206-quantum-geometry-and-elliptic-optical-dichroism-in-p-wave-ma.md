@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-09-25T19:29:20Z"
 updated: "2026-10-26T18:54:52Z"
 tags: []
-related: ["1-4", "2024-2410_21854-purely-electrical-detection-of-the-spin-splitting-vector-in", "2410.21854", "2504.17206", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "反铁磁自旋电子学", "圆二色性", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规"]
+related: ["低阶谐波窗口（1-4 阶）", "2024-2410_21854-purely-electrical-detection-of-the-spin-splitting-vector-in", "2410.21854", "2504.17206", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "反铁磁自旋电子学", "圆二色性", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-2504.17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,7 +122,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[1-4]]
+- [[低阶谐波窗口（1-4 阶）]]
 - [[2024-2410_21854-purely-electrical-detection-of-the-spin-splitting-vector-in]]
 - [[2410.21854]]
 - [[2504.17206]]

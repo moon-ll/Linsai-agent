@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-09-25T18:17:24Z"
 updated: "2026-10-26T18:55:07Z"
 tags: []
-related: ["20-22", "2511.02447", "2602.11645", "Berry 曲率", "CrSb", "Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂"]
+related: ["谐波窗口（20-22 阶）", "2511.02447", "2602.11645", "Berry 曲率", "CrSb", "Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂"]
 source_raw: "2026-2602.11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -156,7 +156,7 @@ merged_from: ["wiki/papers/2602.11645.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[20-22]]
+- [[谐波窗口（20-22 阶）]]
 - [[2511.02447]]
 - [[2602.11645]]
 - [[Berry 曲率]]

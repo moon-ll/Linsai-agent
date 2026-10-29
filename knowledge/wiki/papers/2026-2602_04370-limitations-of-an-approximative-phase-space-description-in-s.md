@@ -2,7 +2,7 @@
 title: "2026-2602_04370-limitations-of-an-approximative-phase-space-description-in-s"
 type: "papers"
 created: "2026-09-26T22:13:25Z"
-updated: "2026-10-29T04:55:25Z"
+updated: "2026-10-29T10:55:20Z"
 tags: []
 related: ["18", "19", "2602.04370", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "亮压缩真空", "压缩态", "强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2026-2602.04370-limitations-of-an-approximative-phase-space-description-in-s.md"

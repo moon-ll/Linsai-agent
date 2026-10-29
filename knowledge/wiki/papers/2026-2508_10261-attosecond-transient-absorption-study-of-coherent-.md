@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-08-29T14:40:10Z"
 updated: "2026-10-26T18:55:06Z"
 tags: []
-related: ["20-22", "2508.10261", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "强场电离", "强场超快", "强场驱动", "相位匹配", "相干控制", "瞬态吸收光谱", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["谐波窗口（20-22 阶）", "2508.10261", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "强场电离", "强场超快", "强场驱动", "相位匹配", "相干控制", "瞬态吸收光谱", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2508.10261-attosecond-transient-absorption-study-of-coherent-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -203,7 +203,7 @@ merged_from: ["wiki/papers/2508.10261.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[20-22]]
+- [[谐波窗口（20-22 阶）]]
 - [[2508.10261]]
 - [[RABBIT]]
 - [[RABBITT]]

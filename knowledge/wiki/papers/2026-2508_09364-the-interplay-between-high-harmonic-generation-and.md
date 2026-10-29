@@ -2,7 +2,7 @@
 title: "2026-2508_09364-the-interplay-between-high-harmonic-generation-and"
 type: "papers"
 created: "2026-08-29T18:01:22Z"
-updated: "2026-10-29T04:55:24Z"
+updated: "2026-10-29T10:55:19Z"
 tags: []
 related: ["2508.09364", "A", "B", "交变磁体", "啁啾脉冲放大", "固体高次谐波", "强场超快", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2508.09364-the-interplay-between-high-harmonic-generation-and.md"

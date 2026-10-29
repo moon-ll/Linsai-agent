@@ -2,9 +2,9 @@
 title: "2024-2308_10799-valley-polarized-excitonic-mott-insulator-in-ws2wse2-moire-s"
 type: "papers"
 created: "2026-08-29T03:09:57Z"
-updated: "2026-10-29T04:55:09Z"
+updated: "2026-10-29T10:55:09Z"
 tags: []
-related: ["1-4", "2308.10799", "A", "B", "Berry 曲率", "DFT计算", "Mott绝缘体", "Mott转变", "general-moire-strong-field-probe-20260726", "光致相变", "强场超快", "强场超快光谱", "强场驱动", "莫尔超晶格", "谷极化", "谷极化增强", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
+related: ["低阶谐波窗口（1-4 阶）", "2308.10799", "A", "B", "Berry 曲率", "DFT计算", "Mott绝缘体", "Mott转变", "general-moire-strong-field-probe-20260726", "光致相变", "强场超快", "强场超快光谱", "强场驱动", "莫尔超晶格", "谷极化", "谷极化增强", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2308.10799-valley-polarized-excitonic-mott-insulator-in-ws2wse2-moire-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -191,7 +191,7 @@ merged_from: ["wiki/papers/2308.10799.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[1-4]]
+- [[低阶谐波窗口（1-4 阶）]]
 - [[2308.10799]]
 - [[A]]
 - [[B]]

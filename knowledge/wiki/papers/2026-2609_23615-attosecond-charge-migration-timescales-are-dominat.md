@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-10-22T04:50:18Z"
 updated: "2026-10-26T18:55:20Z"
 tags: ["阿秒科学", "电荷迁移", "强场超快光学", "TDDFT"]
-related: ["1-4", "2609.23615", "Krausz", "TDDFT", "强场电离", "强场超快", "电子关联", "空穴矩", "过渡偶极", "阿秒瞬态吸收", "阿秒超快动力学"]
+related: ["低阶谐波窗口（1-4 阶）", "2609.23615", "Krausz", "TDDFT", "强场电离", "强场超快", "电子关联", "空穴矩", "过渡偶极", "阿秒瞬态吸收", "阿秒超快动力学"]
 source_raw: "2026-2609.23615-attosecond-charge-migration-timescales-are-dominat.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -97,7 +97,7 @@ Gap: 电荷迁移 (CM) 自 Cederbaum-Zobeley 1999 以来被广泛认为是电子
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[1-4]]
+- [[低阶谐波窗口（1-4 阶）]]
 - [[2609.23615]]
 - [[Krausz]]
 - [[TDDFT]]

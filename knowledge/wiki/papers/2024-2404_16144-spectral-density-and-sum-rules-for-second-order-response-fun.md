@@ -2,7 +2,7 @@
 title: "2024-2404_16144-spectral-density-and-sum-rules-for-second-order-response-fun"
 type: "papers"
 created: "2026-09-26T15:22:54Z"
-updated: "2026-10-29T04:55:12Z"
+updated: "2026-10-29T10:55:10Z"
 tags: []
 related: ["2404.16144", "A", "B", "C", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "二次谐波产生(SHG)", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2024-2404.16144-spectral-density-and-sum-rules-for-second-order-response-fun.md"

@@ -2,7 +2,7 @@
 title: "2026-2503_17163-quantum-geometric-tensors-from-sub-bundle-geometry"
 type: "papers"
 created: "2026-09-26T20:57:59Z"
-updated: "2026-10-29T04:55:24Z"
+updated: "2026-10-29T10:55:19Z"
 tags: []
 related: ["2503.17163", "A", "B", "Berry 曲率", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量"]
 source_raw: "2026-2503.17163-quantum-geometric-tensors-from-sub-bundle-geometry.md"

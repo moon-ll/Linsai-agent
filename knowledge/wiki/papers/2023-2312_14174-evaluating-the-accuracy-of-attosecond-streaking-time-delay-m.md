@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-09-27T03:11:59Z"
 updated: "2026-10-26T18:54:40Z"
 tags: []
-related: ["12-16", "Evaluating the accuracy of attosecond streaking time-delay measurements", "general-attosecond-streaking-20260822", "层间耦合", "强场超快", "强场驱动", "阿秒条纹相机"]
+related: ["12-16 族半导体", "Evaluating the accuracy of attosecond streaking time-delay measurements", "general-attosecond-streaking-20260822", "层间耦合", "强场超快", "强场驱动", "阿秒条纹相机"]
 source_raw: "2023-2312.14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -179,7 +179,7 @@ BSCCO 超导层状晶体中的耦合约瑟夫森结堆垛可产生 THz 频段电
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[12-16]]
+- [[12-16 族半导体]]
 - [[Evaluating the accuracy of attosecond streaking time-delay measurements]]
 - [[general-attosecond-streaking-20260822]]
 - [[层间耦合]]

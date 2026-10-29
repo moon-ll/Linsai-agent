@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-10-12T18:54:04Z"
 updated: "2026-10-26T18:54:36Z"
 tags: ["高次谐波", "水窗波段", "中红外驱动", "阿秒科学", "软X射线"]
-related: ["20-22", "TW级激光", "中红外驱动HHG", "单发光谱", "强场超快", "水窗波段", "相位匹配", "阿秒脉冲", "高次谐波产生"]
+related: ["谐波窗口（20-22 阶）", "TW级激光", "中红外驱动HHG", "单发光谱", "强场超快", "水窗波段", "相位匹配", "阿秒脉冲", "高次谐波产生"]
 source_raw: "2020-2203.15136-high-efficiency-ultrafast-water-window-harmonic-generation-f.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -83,7 +83,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[20-22]]
+- [[谐波窗口（20-22 阶）]]
 - [[TW级激光]]
 - [[中红外驱动HHG]]
 - [[单发光谱]]

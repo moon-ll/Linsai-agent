@@ -2,7 +2,7 @@
 title: "2026-2606_30038-coherent-control-of-quantum-and-classical-correlat"
 type: "papers"
 created: "2026-08-29T15:14:47Z"
-updated: "2026-10-29T04:55:29Z"
+updated: "2026-10-29T10:55:22Z"
 tags: []
 related: ["A", "B", "Berry 曲率", "Coherent Control of Quantum and Classical Correlations in Photoionization", "强场超快", "强场驱动", "相干控制", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "阿秒瞬态吸收", "阿秒脉冲串"]
 source_raw: "2026-2606.30038-coherent-control-of-quantum-and-classical-correlat.md"

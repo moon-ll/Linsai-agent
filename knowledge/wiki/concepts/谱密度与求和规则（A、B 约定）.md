@@ -1,5 +1,5 @@
 ---
-title: "A,B"
+title: "谱密度与求和规则（A、B 约定）"
 type: "concepts"
 created: "2026-10-24T18:03:28Z"
 updated: "2026-10-25T18:55:45Z"
@@ -8,7 +8,7 @@ related: ["2404.16144", "Kubo 公式", "二阶非线性光学", "二阶非线性
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
-aliases: ["A", "B"]
+aliases: ["A", "B", "谱密度与求和规则（A、B 约定）"]
 ---
 
 # A、B：二阶响应的谱密度与求和规则

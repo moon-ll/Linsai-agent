@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-09-27T18:51:23Z"
 updated: "2026-10-26T18:54:52Z"
 tags: []
-related: ["1-4", "PINN（物理信息神经网络）", "TDSE", "pump-probe", "quantum metric", "强场超快", "强场驱动", "量子几何", "非线性光学"]
+related: ["低阶谐波窗口（1-4 阶）", "PINN（物理信息神经网络）", "TDSE", "pump-probe", "quantum metric", "强场超快", "强场驱动", "量子几何", "非线性光学"]
 source_raw: "2025-2505.03354-physics-informed-neural-networks-in-electromagnetic-and-nano.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -202,7 +202,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[1-4]]
+- [[低阶谐波窗口（1-4 阶）]]
 - [[PINN（物理信息神经网络）]]
 - [[TDSE]]
 - [[pump-probe]]

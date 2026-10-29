@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-08-29T08:35:38Z"
 updated: "2026-10-26T18:54:53Z"
 tags: []
-related: ["1-4", "圆二色性", "层间耦合", "强场电离", "强场超快", "强场驱动", "相位匹配", "量子几何", "阿秒科学", "非线性光学"]
+related: ["低阶谐波窗口（1-4 阶）", "圆二色性", "层间耦合", "强场电离", "强场超快", "强场驱动", "相位匹配", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2025-2506.20227-orbital-chiral-lasing-in-twisted-bilayer-metasurfaces.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,7 +115,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[1-4]]
+- [[低阶谐波窗口（1-4 阶）]]
 - [[圆二色性]]
 - [[层间耦合]]
 - [[强场电离]]

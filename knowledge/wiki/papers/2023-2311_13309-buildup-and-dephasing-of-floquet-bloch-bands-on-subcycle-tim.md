@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-08-29T04:56:57Z"
 updated: "2026-10-26T18:54:40Z"
 tags: []
-related: ["1-4", "2311.13309", "Berry曲率", "FROG", "Weyl半金属", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "自旋分辨ARPES", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["低阶谐波窗口（1-4 阶）", "2311.13309", "Berry曲率", "FROG", "Weyl半金属", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "自旋分辨ARPES", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -195,7 +195,7 @@ Floquet-Bloch 态被预言可承载异质量子相，能同时承载带内电流
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[1-4]]
+- [[低阶谐波窗口（1-4 阶）]]
 - [[2311.13309]]
 - [[Berry曲率]]
 - [[FROG]]

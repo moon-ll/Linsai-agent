@@ -2,7 +2,7 @@
 title: "Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji, Ueda, Han & Wörner (2024)"
 type: "papers"
 created: "2026-10-10T04:50:05Z"
-updated: "2026-10-29T04:55:13Z"
+updated: "2026-10-29T10:55:10Z"
 tags: ["强场超快", "阿秒物理", "Coulomb校正", "SFA", "连续态-连续态跃迁", "解析理论", "类氢原子"]
 related: ["2407.09662", "A", "B", "Coulomb correction", "Coulomb-Volkov approximation", "RABBIT", "TDSE", "TDSE benchmarking", "attosecond streaking", "general-attosecond-streaking-20260822", "strong-field approximation"]
 source_raw: "2024-2407.09662-analytical-expression-for-continuum-continuum-transition-amp.md"

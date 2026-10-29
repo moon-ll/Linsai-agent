@@ -2,9 +2,9 @@
 title: "CP2K 实时 TDDFT 中的从头 Hubbard 参数计算：能量依赖性与动态屏蔽"
 type: "papers"
 created: "2026-10-29T04:50:53Z"
-updated: "2026-10-29T04:55:27Z"
+updated: "2026-10-29T10:55:21Z"
 tags: ["实时TDDFT", "Hubbard参数", "ACBN0", "非平衡动力学", "强场超快光学"]
-related: ["TDDFT", "k点采样", "动态屏蔽", "强场超快", "强场驱动", "最小跟踪线性响应", "能量依赖 Hubbard U"]
+related: ["MnPS3", "TDDFT", "k点采样", "动态屏蔽", "强场超快", "强场驱动", "最小跟踪线性响应", "能量依赖 Hubbard U"]
 source_raw: "2026-2604.06927-development-of-ab-initio-hubbard-parameter-calculation-schem.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -79,17 +79,6 @@ review_status: "pending"
 - 原始材料：2026-2604.06927-development-of-ab-initio-hubbard-parameter-calculation-schem.md
 - 蒸馏时间：2026-10-29T04:50:53Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDDFT]]
-- [[k点采样]]
-- [[动态屏蔽]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[最小跟踪线性响应]]
-- [[能量依赖 Hubbard U]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +104,16 @@ review_status: "pending"
 **适用边界**：适用于周期性体系中局域 d/f 轨道 DFT+U 参数的从头计算及其实时演化跟踪；原文摘要级材料未提供任何数值基准、激光条件或实验对照，强场定量适用性尚未验证。
 **代表作**：本文（作者未署名，arXiv:2604.06927，2026）
 *方法卡回补 2026-10-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[TDDFT]]
+- [[k点采样]]
+- [[动态屏蔽]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[最小跟踪线性响应]]
+- [[能量依赖 Hubbard U]]
+<!-- /linsai-wikilinks -->

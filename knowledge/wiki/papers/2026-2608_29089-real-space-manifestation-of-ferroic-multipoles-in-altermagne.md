@@ -4,7 +4,7 @@ type: "papers"
 created: "2026-09-26T11:47:59Z"
 updated: "2026-10-26T18:55:18Z"
 tags: []
-related: ["1-4", "CrSb", "general-new-idea-20260822", "交变磁体", "强场超快", "自旋劈裂", "量子几何"]
+related: ["低阶谐波窗口（1-4 阶）", "CrSb", "general-new-idea-20260822", "交变磁体", "强场超快", "自旋劈裂", "量子几何"]
 source_raw: "2026-2608.29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,7 +91,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[1-4]]
+- [[低阶谐波窗口（1-4 阶）]]
 - [[CrSb]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]

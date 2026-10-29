@@ -2,7 +2,7 @@
 title: "2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros"
 type: "papers"
 created: "2026-09-25T18:12:21Z"
-updated: "2026-10-29T04:55:33Z"
+updated: "2026-10-29T10:55:25Z"
 tags: []
 related: ["2609.20085", "A", "B", "TDDFT", "TDSE", "Transient High-Harmonic Generation from Solids: From Spectroscopy and Control to Programmable Emission", "general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "三步模型", "含时密度泛函", "啁啾脉冲放大", "固体高次谐波", "固态高次谐波", "强关联体系", "强场驱动", "电荷密度波", "相位匹配", "相干声子", "贝里联络", "量子几何", "量子度规", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.20085-transient-high-harmonic-generation-from-solids-from-spectros.md"

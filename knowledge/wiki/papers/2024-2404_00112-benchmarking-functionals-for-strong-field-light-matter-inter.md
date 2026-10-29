@@ -2,9 +2,9 @@
 title: "强场光–物质相互作用中绝热 TDDFT 交换关联泛函的基准评测"
 type: "papers"
 created: "2026-10-28T18:51:47Z"
-updated: "2026-10-29T07:38:02Z"
+updated: "2026-10-29T10:55:09Z"
 tags: ["强场超快光学", "时变密度泛函理论", "高次谐波产生", "交换关联泛函"]
-related: ["2507.00526", "TDDFT", "general-quantum-geometry-inversion-20260726", "分子HHG", "含时密度泛函", "强场超快", "时变密度泛函理论", "泛函敏感性", "绝热TDDFT", "自相互作用校正", "量子几何", "量子几何反演", "面向阿秒物理的时变密度泛函理论技术综述：从气相到固体", "高次谐波产生"]
+related: ["2404.00112", "2505.09387", "2507.00526", "TDDFT", "general-quantum-geometry-inversion-20260726", "分子HHG", "含时密度泛函", "强场超快", "时变密度泛函理论", "泛函敏感性", "绝热TDDFT", "自相互作用校正", "量子几何", "量子几何反演", "面向阿秒物理的时变密度泛函理论技术综述：从气相到固体", "高次谐波产生"]
 source_raw: "2024-2404.00112-benchmarking-functionals-for-strong-field-light-matter-inter.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -136,6 +136,8 @@ SVD 使线性函数的 2-诱导范数（最大奇异值）与行空间、零空�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2404.00112]]
+- [[2505.09387]]
 - [[2507.00526]]
 - [[TDDFT]]
 - [[general-quantum-geometry-inversion-20260726]]
