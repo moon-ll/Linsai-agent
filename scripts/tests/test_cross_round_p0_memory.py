@@ -152,6 +152,62 @@ class CrossRoundP0MemoryTests(TestSuite):
         self.assert_in("临界问题A", writer_text, "writer 注入包含未解决 critical")
         self.assert_in("已解决问题C", writer_text, "writer 注入包含最近已解决问题（防横跳）")
 
+        # ---------- v7.2.56（#6 偏离修复）：critical 下限保护 ----------
+        # 场景 A：critical 15 条 + high 10 条 → critical 全量注入（>12 不截断），
+        # high 截断 12-15=0 条——旧平顶 [:12] 会丢 3 条 critical。
+        crit_entries = [
+            {"severity": "critical", "section": "rationale", "description": f"临界问题编号{i:02d}",
+             "first_seen_round": 1, "last_seen_round": 2, "round_resolved": None, "stale": False}
+            for i in range(15)
+        ]
+        high_entries = [
+            {"severity": "high", "section": "content", "description": f"高优问题编号{i:02d}",
+             "first_seen_round": 1, "last_seen_round": 2, "round_resolved": None, "stale": False}
+            for i in range(10)
+        ]
+        opt._state = {"open_critical_issues": crit_entries + high_entries}
+        text_a = opt._build_p0_memory_text("p1", exclude_resolved=True)
+        self.assert_in("临界问题编号14", text_a,
+                       "critical 超过 12 条时不得被平顶截断（下限保护）")
+        self.assert_true(
+            "高优问题编号00" not in text_a,
+            "critical 已占满 12 水位时 non-critical 截断为 0 条",
+        )
+
+        # 场景 B：critical 5 条 + high 20 条 → non-critical 截断 12-5=7 条
+        high20 = [
+            {"severity": "high", "section": "content", "description": f"高优问题编号{i:02d}",
+             "first_seen_round": 1, "last_seen_round": 2, "round_resolved": None, "stale": False}
+            for i in range(20)
+        ]
+        opt._state = {"open_critical_issues": crit_entries[:5] + high20}
+        text_b = opt._build_p0_memory_text("p1", exclude_resolved=True)
+        n_high = sum(1 for i in range(20) if f"高优问题编号{i:02d}" in text_b)
+        self.assert_eq(n_high, 7,
+                       f"non-critical 应按 12-critical 条数截断（期望 7 实得 {n_high}）")
+        self.assert_in("临界问题编号04", text_b, "critical 5 条全量注入")
+
+        # 场景 C：存储上限 40 的 critical 优先——45 条（crit 8 + high 37）时
+        # 旧排序（纯 last_seen）可能把 critical 挤出，新排序 critical 保底。
+        bulk = crit_entries[:8] + [
+            {"severity": "high", "section": "content", "description": f"近期高优{i:02d}",
+             "first_seen_round": 1, "last_seen_round": 9, "round_resolved": None, "stale": False}
+            for i in range(37)
+        ]
+        opt._state = {"open_critical_issues": []}
+        merged5 = opt._update_open_critical_issues(
+            "p1", [], current_round=9, focus_section_key="content")
+        opt._state = {"open_critical_issues": bulk}
+        # 直接验证排序函数行为：经 _update 合并后 critical 必须在保留集内
+        merged6 = opt._update_open_critical_issues(
+            "p1",
+            [{"severity": "high", "line": "驱动合并的当轮问题"}],
+            current_round=9, focus_section_key="content")
+        crit_kept = sum(1 for e in merged6 if e.get("severity") == "critical")
+        self.assert_eq(crit_kept, 8,
+                       f"40 上限裁剪不得丢 critical（期望保留 8 实得 {crit_kept}）")
+        self.assert_true(len(merged6) <= 40, "总条数仍受 40 上限约束")
+
         # ---------- 断裂点5：达标判定 P0 清零 ----------
         comp = self._comp
         # 5.1 5 模块全胜 + monitor 达标，但存在未解决 critical P0 → 不达标

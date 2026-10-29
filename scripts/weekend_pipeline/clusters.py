@@ -43,13 +43,22 @@ CLUSTER_CLOSED = "closed"    # 陈旧关闭（长期无新成员且未链接课�
 CLUSTER_DEFERRED = "deferred"  # v6.9.18：路由暂缓（不满足 new 门槛，继续积累）
 
 # 归簇参数（实测标定，见 _kw_similarity 注释）
-ASSIGN_SIM_THRESHOLD = 0.22       # 新摘要 vs 已有簇：超过即归入
-FORM_CLUSTER_SIM_THRESHOLD = 0.30  # orphans 互相之间：超过可聚团
-# v6.10.28: 防换皮查重独立阈值——原与聚团共用 0.30 过严：部分重叠但
+# v7.2.56（输入端熔断根因修复）双阈值数据标定：对真实孤儿池 200 条样本
+# 19900 对 item_similarity 全分布实测——均值 0.028 / 中位 0.011 / p99
+# 0.140 / p99.9 0.202 / max 0.440。旧阈值 FORM 0.30 / ASSIGN 0.22 在
+# 统计上不可达（≥0.30 对占比 0.005%，度数 ≥2 孤儿 0 条）——5 个周末
+# assigned=0 / new_clusters=0 / ideas=0 即 input_pipeline_broken 的直接
+# 根因。标定到 p99~p99.5 区间（0.15）：样本对通过率 0.68%、可成团种子
+# 58 条；配合 FORM_CLUSTER_DEDUP 0.45 查重 + MIN_CLUSTER_MEMBERS=3 +
+# topic_match 四重门槛（成员≥3 + LLM 知识卡 + 方向相关 + 相似度<0.50）
+# 防乱聚。
+ASSIGN_SIM_THRESHOLD = 0.15       # 新摘要 vs 已有簇：超过即归入
+FORM_CLUSTER_SIM_THRESHOLD = 0.15  # orphans 互相之间：超过可聚团
+# v6.10.28: 防换皮查重独立阈值——原与聚团共用过严：部分重叠但
 # 研究问题不同的合法新方向（如"超快光谱孤儿团 vs 已有 HHG 簇"共享
 # 泛词但核心词不同）被挡在簇外，09-19 实测 orphans 积压 567 条、
-# assigned=0 即源于此。聚团吸收仍 0.30，仅"与已有簇高度重合"（≥0.45）
-# 才拒开新簇。
+# assigned=0 即源于此。仅"与已有簇高度重合"（≥0.45）才拒开新簇；
+# 聚团阈值本身已由 v7.2.56 按实测分布另行标定（见上）。
 FORM_CLUSTER_DEDUP_THRESHOLD = 0.45
 # v6.10.28: 相似度摘要正文通道截断（三通道之一，见 summary_similarity）
 SUMMARY_TEXT_LIMIT = 500
@@ -517,8 +526,8 @@ def _absorb_member(cluster: Dict[str, Any], item: Dict[str, Any]) -> None:
         cluster["updated_at"] = now_utc()
 
 
-# v6.10.29: 领袖优先聚团规模防护——孤儿池超此规模退回首种子模式，
-# 防度数计算的 O(n²) 相似度成本失控（567 孤儿 ≈ 90s，可接受）
+# v6.10.29: 孤儿池规模防护上限（v7.2.56 起不再触发回退，保留常量供
+# 历史引用与监控对账；邻接表一次预计算后度数选取为查表 O(n)）
 MAX_LEADER_SEARCH = 800
 
 
@@ -544,45 +553,52 @@ def form_new_clusters(
     orphans: List[Dict[str, Any]] = registry.get("orphans", [])
     all_clusters = registry.get("clusters", [])
     formed: List[Dict[str, Any]] = []
-    remaining = list(orphans)
     deferred: List[Dict[str, Any]] = []  # 已当过种子或查重退回的，本轮不再当种子
     existing_ids = {c.get("cluster_id") for c in all_clusters}
+    if len(orphans) < min_members:
+        registry["orphans"] = list(orphans)
+        return formed
+
+    # ── 邻接表一次预计算（v7.2.56）──
+    n = len(orphans)
+    neighbors: List[set] = [set() for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1, n):
+            if item_similarity(orphans[i], orphans[j]) >= threshold:
+                neighbors[i].add(j)
+                neighbors[j].add(i)
+
+    remaining = set(range(n))  # 仍可当种子/被吸收的下标
+
+    def _degree(i: int) -> int:
+        return len(neighbors[i] & remaining)
 
     while len(remaining) >= min_members:
-        if len(remaining) > MAX_LEADER_SEARCH:
-            # 规模防护：首种子模式（原行为，O(n)）
-            seed = remaining.pop(0)
-            group = [seed] + [o for o in remaining if item_similarity(seed, o) >= threshold]
-            remaining = [o for o in remaining if item_similarity(seed, o) < threshold]
-        else:
-            # 领袖优先：度数最高者当种子（并列取先出现，确定性）
-            best_i, best_d = -1, -1
-            for i in range(len(remaining)):
-                d = sum(
-                    1 for j in range(len(remaining))
-                    if i != j and item_similarity(remaining[i], remaining[j]) >= threshold
-                )
-                if d > best_d:
-                    best_d, best_i = d, i
-            if best_d < min_members - 1:
-                # 最连通领袖都凑不满 3 篇 → 池内不存在可聚团，收尾
-                deferred.extend(remaining)
-                remaining = []
-                break
-            seed = remaining.pop(best_i)
-            # 组内生长：吸收与组内任一成员相似 ≥threshold 的 orphan 直至收敛
-            group = [seed]
-            changed = True
-            while changed:
-                changed = False
-                rest: List[Dict[str, Any]] = []
-                for o in remaining:
-                    if any(item_similarity(o, m) >= threshold for m in group):
-                        group.append(o)
-                        changed = True
-                    else:
-                        rest.append(o)
-                remaining = rest
+        # 领袖优先：度数最高者当种子（并列取先出现，确定性）
+        best_i, best_d = -1, -1
+        for i in sorted(remaining):
+            d = _degree(i)
+            if d > best_d:
+                best_i, best_d = i, d
+        if best_d < min_members - 1:
+            # 最连通领袖都凑不满 3 篇 → 池内不存在可聚团，收尾
+            deferred.extend(orphans[i] for i in remaining)
+            remaining = set()
+            break
+        seed = best_i
+        remaining.discard(seed)
+        # 组内生长：BFS 吸收与组内任一成员相邻的 orphan 直至收敛
+        group_idx = [seed]
+        frontier = [seed]
+        while frontier:
+            nxt = []
+            for g in frontier:
+                for cand in sorted(neighbors[g] & remaining):
+                    remaining.discard(cand)
+                    group_idx.append(cand)
+                    nxt.append(cand)
+            frontier = nxt
+        group = [orphans[i] for i in group_idx]
 
         if len(group) < min_members:
             # 单篇不成簇：本轮已试过 → deferred（不静默丢失）
@@ -633,7 +649,7 @@ def form_new_clusters(
         formed.append(cluster)
 
     # orphans 收敛为：剩余可聚项 + 本轮已试过种子的散料
-    registry["orphans"] = remaining + deferred
+    registry["orphans"] = [orphans[i] for i in sorted(remaining)] + deferred
     return formed
 
 

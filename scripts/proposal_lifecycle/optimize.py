@@ -2803,8 +2803,14 @@ class OptimizeMixin:
             if resolved is not None and (current_round - resolved) > MAX_P0_TRACK_ROUNDS:
                 entry["stale"] = True
 
-        # 5) 列表上限保护（最近 40 条，按 last_seen_round 降序保留）
-        merged.sort(key=lambda e: e.get("last_seen_round", 0), reverse=True)
+        # 5) 列表上限保护（最近 40 条，critical 优先 + last_seen_round 降序保留）。
+        # v7.2.56（#6 偏离修复，v6.10.2 候选优化合并）：旧排序只按 last_seen——
+        # 存量达 40 上限时 critical 条目会被新近的 high 挤出存储，跨轮 P0
+        # 记忆静默丢失（实测 4 课题有效 critical 14-20 条）。critical 优先
+        # 排序保证上限裁剪只作用于 non-critical。
+        merged.sort(key=lambda e: (
+            0 if (e.get("severity") or "").lower() == "critical" else 1,
+            -(e.get("last_seen_round", 0) or 0)))
         merged = merged[:40]
 
         prop_state["open_critical_issues"] = merged
@@ -2848,12 +2854,24 @@ class OptimizeMixin:
 
         unresolved = [e for e in entries
                       if e.get("round_resolved") is None and not e.get("stale") and not _is_noise(e)]
-        # 上限 12 条：critical 优先，其余按 last_seen 降序——P0 记忆是聚焦信号
-        # 不是全量账本（历史全量注入实测 6.4KB 且多为重复噪声，稀释 critic 注意力）
+        # v7.2.56（#6 偏离修复，v6.10.2 候选优化合并）：注入上限从平顶 [:12]
+        # 改为「critical 子集下限保护 + non-critical 动态截断」——
+        # ① critical 全量注入不设上限（实测 4 课题有效 critical 14-20 条，
+        #   平顶截断把 2-8 条 P0 挤出注入，修复信号静默丢失）；
+        # ② non-critical 截断 12 - critical 条数（注入总量维持 ~12 条聚焦
+        #   水位，P0 记忆是聚焦信号不是全量账本，历史全量注入实测 6.4KB
+        #   噪声稀释 critic 注意力）。
         unresolved.sort(key=lambda e: (
             0 if (e.get("severity") or "").lower() == "critical" else 1,
             -(e.get("last_seen_round", 0) or 0)))
-        unresolved = unresolved[:12]
+        crit_n = sum(
+            1 for e in unresolved
+            if (e.get("severity") or "").lower() == "critical")
+        non_crit = [e for e in unresolved
+                    if (e.get("severity") or "").lower() != "critical"]
+        unresolved = [e for e in unresolved
+                      if (e.get("severity") or "").lower() == "critical"] + \
+            non_crit[:max(0, 12 - crit_n)]
         if exclude_resolved:
             target = unresolved
         else:

@@ -622,16 +622,27 @@ class InputClusteringTests(TestSuite):
     # ------------------------------------------------------------------
 
     def _test_cluster_ids_unique(self):
-        """同批创建大量簇时 ID 不碰撞（旧 id(object()) seed 高频复用）。"""
+        """同批创建大量簇时 ID 不碰撞（旧 id(object()) seed 高频复用）。
+
+        v7.2.56 夹具修正：旧标题 "X study N" 跨组共享 study/摘要 模板词，
+        相似度 0.183 落入标定后阈值 0.15 内会并簇（期望 150 实得 50）。
+        改用跨组完全不相交词汇，仅保留组内同词。
+        """
         from weekend_pipeline import clusters as cl
 
         ids = set()
+        descs = {
+            "hhg": "nonlinear crystal response",
+            "attosecond": "vacuum birefringence probe",
+            "wigner": "electron localization imaging",
+        }
         for round_i in range(50):
             registry = {"clusters": [], "orphans": []}
             # 三组主题关键词完全不相交 → 各自成簇
             for g, base in enumerate(["hhg", "attosecond", "wigner"]):
                 cl.assign_summaries([
-                    self._mk_summary(f"paper:{round_i}-{g}-{k}", f"{base} study {k}",
+                    self._mk_summary(f"paper:{round_i}-{g}-{k}",
+                                     f"{descs[base]} {k}",
                                      [base, f"{base}core"])
                     for k in range(3)
                 ], registry)
@@ -1284,9 +1295,13 @@ class InputClusteringTests(TestSuite):
         self.assert_in("paper:new1", registry["clusters"][0]["member_source_ids"],
                        "linked 簇成员应增加")
 
-        # closed 簇不吸收
-        r2 = cl.assign_summaries([mk("paper:c1", "closed topic unrelated xyz",
-                                     ["unrelated"])], registry)
+        # closed 簇不吸收（v7.2.56 夹具修正：旧夹具 summary 与簇主题逐字
+        # 相同（0.172 ≥ 标定后阈值 0.15，被吸收是正确行为）；改用真正
+        # 不相交主题验证 closed/无关料路径）
+        r2 = cl.assign_summaries([{
+            "source_id": "paper:c1", "title": "closed topic unrelated xyz",
+            "summary": "拓扑绝缘体表面态 输运平衡 磁通涡旋",
+            "keywords": ["unrelated"]}], registry)
         self.assert_eq(len(r2["orphaned"]), 1, "无关料仍落孤儿池")
 
         # 成员上限：linked 簇吸满 30 后不再吸收
