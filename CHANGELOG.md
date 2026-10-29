@@ -1,5 +1,98 @@
 # 变更记录
 
+## v7.2.55 - 2026-10-29 待办批量处置：#8 判据虚设修复 + #9 熔断入队 + BUG-21 副作用治理
+
+> 用户指令「处理待办」。本轮覆盖 10-29 12h 健康检查全部挂起可执行项
+> （#8/#9/BUG-21 副作用/updated_at/基线过期）+ 主链停摆治理（评审团
+> 清账，见文末）。
+
+### ① #8 停滞判据虚设修复（rotation_stall，第 25 轮偏离闭环）
+
+`_classify_stall_kind` 分支 5 的 `is_queue_tail` 此前只写进 detail 无人
+消费——对 queue 头部课题也一律降级 `queue_tail_warn`（实测 11/11 全降级，
+其中 8/11 `is_queue_tail=False`，queue[0] 的 houston 158h 净工时停滞被
+低优先级 warn 掩盖，主链停摆 135h 无真告警）。
+
+修正（`lifecycle_monitor.py`）：
+- 队尾（后 1/3）→ 维持 `queue_tail`（正常排队）
+- 非队尾 + 全链 ≥24h（周末豁免口径）无 job 执行 → 新 kind
+  **`rotation_stall`** → 发真 stalled 告警（含 chain_frozen_hours）
+- 非队尾 + 链上仍有活动 → `queue_tail`（轮转推进中的正常等待）
+- 新增 `_chain_last_activity_age_h()`：数据源 system-kanban
+  execution_history 末条（与健康检查「主链停摆」同口径），mtime 键控
+  缓存 + 测试可注入 `{'age': x}`；`CHAIN_PROGRESS_WINDOW_H=24.0`
+- `_stall_remediation` 增 rotation_stall 处置建议（查评审团队列/微调度器）
+
+实测（修复当天）：全链冻结 87.7 净工时被正确识别；queue[0] 课题将从
+warn 升级为真 stalled 告警。
+
+### ② #9 输入端熔断入队（改进项 p：连续 13 轮「建议写入」永不落地闭环）
+
+`human_queue.py` 此前只聚合 6 类事项，`input_pipeline_broken` 无任何
+代码路径可写入队列（健康检查 13 轮「建议写入队列」因无派生类型而空转）。
+
+- 新增第七类 `input_broken`（`_pending_input_broken`）：与
+  lifecycle_monitor 同口径独立检测（最近 2 个 weekend-input/ideas-*.json
+  的 actions 均空）；等待时长以较旧文件名日期零点起算（当前实测 128h，
+  正确触发 72h escalate 催办）；恢复即自动退出，不依赖告警缓存过期
+- `WEEKEND_INPUT_DIR` 提为模块常量（测试可注入）
+- 顺手修复 escalate 顺序缺陷：strategy/cluster_stale 项并入在 escalate
+  计算之后，导致这两类**从未被催办**且 CLI 打印 KeyError——统一移到
+  全部类型并入后计算
+- monitor 催办标签表补 `input_broken: 输入端熔断`
+
+### ③ BUG-21 副作用治理（think-only 调用放大 + token 记账不可见）
+
+v7.2.54 把 think-only 从「静默成功」改为可降级失败后，路由层仍按普通
+错误在同 provider 重试 retry 次——同 prompt 同预算必然重演，单次调用
+放大为 N×(retry+1) 次空烧 token，且消耗的 token 在失败记账中不可见。
+
+- 新增专用异常 `ThinkOnlyResponseError`（`llm_router.py`）：携带本次
+  实际消耗的 usage
+- 模式 A/B 捕获该类型后**跳过同 provider 重试**直接切下一 provider
+  （放大上限从 N×(retry+1) 收敛到 N×1）；usage 随失败记账入 step_usage
+  账本，token 消耗可见
+
+### ④ 周末反思链存量验证（P0-2 收尾）
+
+`reflection_kb_merge_duplicates`（10-25 失败，`'int' object has no
+attribute 'lower'`，v7.2.45 已修 + v7.2.46/47/53 解锁链已修）：
+- dry-run + 真实执行双验证通过：**9 组论文双世代重复确定性合并、
+  7 处引用改写、零 LLM、零崩溃**
+- 存量 failed 状态留给 10-31 周六锚点跨周重置（设计路径，不做手工
+  状态手术）
+
+### ⑤ 杂项
+
+- `run_human_queue` 快照补 `updated_at`（与 generated_at 同值，健康检查
+  「无 updated_at 无法测新鲜度」闭环）
+- `healthcheck-prompt.md` self_test 基线 1328/1328 → **2701/2706**
+  （改进项 n，用户本轮授权统一更新；失败 5 项标注预存族构成）
+- 恢复 2 份误删健康检查报告（10-21 00h/04h）
+
+### 验证
+
+- `test_stall_classify.py`：13/13（原 10 用例补链态注入 + 新增 3 用例
+  覆盖 rotation_stall 三态）
+- `test_input_breaker.py`：15/15（原 6 场景 + 新增用例 7-9 覆盖入队/
+  退出/escalate 联动）
+- `test_llm_router_think_only.py`：15/15（v7.2.54 的 11 用例全保持 +
+  新增 7/8 用例：不重试计数断言 + usage 携带断言）
+- `human_queue --self-check` 通过；实跑快照 12 项（11 panel_request +
+  1 input_broken），CLI 打印不再 KeyError
+- 回归 `self_test --module`：**2701/2706**（+12 通过 / 5 失败全为预存族：
+  范本守门 1 + 备份权限 3 + token 冗余 1，与 v7.2.54 基线失败数持平）
+- 测试夹具零污染：`general-exclude-cap-20260101` 等隔离目录运行，真实
+  lifecycle 无残留（v7.2.27 守卫有效）
+
+### 主链停摆治理（并行执行中）
+
+- 评审团 `--run-all` 已启动（后台）：11 个 panel_request 中 9 个「无未
+  解决问题」待 `--finalize` 清标志，3 个有实质问题（houston 18 项 /
+  ssh-weyl 20 项 / order-param 10 项）真实评审；完成后自动轮转恢复
+- 251 条复活 job 与 #6 critical 过载（v6.10.2 候选优化涉字段语义变更）
+  仍需人工裁决，本轮不动
+
 ## v7.2.54 - 2026-10-29 BUG-21 修复：剥离 think 标签后为空仍被当成功记账（污染成功率 + 阻断 provider 降级）
 
 > 修复代码与测试由 2026-10-28 12h 轮产出（工作区未提交），本轮（2026-10-29 08h）

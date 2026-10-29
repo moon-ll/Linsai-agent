@@ -7,6 +7,9 @@
   - pending_review 课题 → 建议动作取自验收决策包预审（v6.9.0 R1）
   - drafts 课题        → 建议动作取自立项决策包推荐（v6.9.0 R4）
   - 负反馈告警课题     → 仅在自动清除已用尽后进入队列（v6.9.0 R2 降噪）
+  - 评审团请求（panel_request，v6.10.14）/ 策略（strategy，v6.9.58）
+    / 簇裁决（cluster_stale，v6.10.7）
+  - 输入端熔断（input_broken，v7.2.55——补齐 monitor 告警的队列来源）
 
 用法：
     python3 scripts/human_queue.py            # 聚合并打印
@@ -16,6 +19,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,6 +41,9 @@ except Exception:  # pragma: no cover
 
 HUMAN_QUEUE_PATH = MEMORY_DIR / "human-queue.json"
 """队列快照（控制台 /api/console/human-queue 与 monitor 共用）。"""
+
+WEEKEND_INPUT_DIR = MEMORY_DIR / "weekend-input"
+"""输入端周末产物目录（input_broken 检测数据源，测试可注入覆盖）。"""
 
 ESCALATE_AFTER_H = 72.0
 """催办阈值：等待超过 72 小时标记 escalate，由 monitor 飞书通知。"""
@@ -173,11 +181,6 @@ def collect_human_queue(
                 )
 
     items.sort(key=lambda i: (i.get("waiting_hours") or -1), reverse=True)
-    for item in items:
-        item["escalate"] = (
-            item.get("waiting_hours") is not None
-            and item.get("waiting_hours") >= escalate_after_h
-        )
 
     # v6.9.58 第四类：策略建议待人工确认——中高风险/非白名单键的
     # strategy_optimizer 建议此前只活在 dashboard JSON 里无人消费
@@ -187,6 +190,19 @@ def collect_human_queue(
     # v6.10.7 第五类：高相关待积累簇超 4 周未满员——stale 清理保护后
     # 转人工裁决（补检索凑第 3 篇 / 关闭），避免窄方向积累被自动作废
     items.extend(_pending_cluster_reviews(now))
+
+    # v7.2.55（健康检查改进项 p）第七类：输入端熔断——lifecycle_monitor
+    # 的 input_pipeline_broken 告警只走飞书去重缓存，队列无此类型来源，
+    # 连续 13 轮健康检查「建议写入队列」因无派生路径而永不落地。
+    items.extend(_pending_input_broken(now))
+
+    # v7.2.55: escalate 统一在全部类型并入后计算（此前 strategy /
+    # cluster_stale 项缺少 escalate 键，CLI 打印 KeyError、催办链漏判）
+    for item in items:
+        item["escalate"] = (
+            item.get("waiting_hours") is not None
+            and item.get("waiting_hours") >= escalate_after_h
+        )
 
     escalated = [i for i in items if i.get("escalate")]
     return {
@@ -202,9 +218,57 @@ def collect_human_queue(
             "strategy": sum(1 for i in items if i["type"] == "strategy"),
             "cluster_stale": sum(1 for i in items if i["type"] == "cluster_stale"),
             "panel_request": sum(1 for i in items if i["type"] == "panel_request"),
+            "input_broken": sum(1 for i in items if i["type"] == "input_broken"),
             "escalated": len(escalated),
         },
     }
+
+
+def _pending_input_broken(now: datetime) -> List[Dict[str, Any]]:
+    """v7.2.55: 输入端熔断入队（与 lifecycle_monitor 同口径独立检测）。
+
+    判据与 lifecycle_monitor._check_weekend_input 完全一致：最近 2 个
+    weekend-input/ideas-*.json 产物文件的 actions 均为空。等待时长以
+    较旧文件的文件名日期（ideas-YYYY-MM-DD）零点起算——恢复后最近一次
+    周末产物非空即自动退出队列，不依赖告警缓存过期。
+    """
+    items: List[Dict[str, Any]] = []
+    try:
+        files = sorted(WEEKEND_INPUT_DIR.glob("ideas-*.json"))
+        if len(files) < 2:
+            return items
+        recent = files[-2:]
+        counts = []
+        for f in recent:
+            try:
+                data = json.loads(f.read_text(encoding="utf-8"))
+                value = data.get("actions", data.get("ideas", []))
+                counts.append(len(value) if isinstance(value, list) else 0)
+            except Exception:
+                counts.append(0)
+        if not all(c == 0 for c in counts):
+            return items
+        waiting = _hours_since(_ideas_stem_to_iso(recent[0].stem), now)
+        items.append({
+            "type": "input_broken",
+            "proposal_id": "global:input-pipeline",
+            "title": "输入端熔断：连续周末零研究设想",
+            "waiting_hours": waiting,
+            "suggested_action": (
+                "检查 summarize 新料过滤与 compose 路由链路，或人工补检索投放"
+            ),
+            "detail": f"{recent[0].stem} / {recent[-1].stem} 两次周末运行零设想",
+        })
+    except Exception as exc:  # noqa: BLE001 —— 队列聚合不因单源失败而断
+        if _log:
+            _log.warning("输入端熔断检测失败: %s", exc)
+    return items
+
+
+def _ideas_stem_to_iso(stem: str) -> Optional[str]:
+    """ideas-YYYY-MM-DD → YYYY-MM-DDT00:00:00Z（等待时长起算锚点）。"""
+    m = re.match(r"^ideas-(\d{4}-\d{2}-\d{2})$", stem)
+    return f"{m.group(1)}T00:00:00Z" if m else None
 
 
 def _pending_cluster_reviews(now: datetime) -> List[Dict[str, Any]]:
@@ -355,6 +419,9 @@ def _pending_strategy_suggestions(now: datetime) -> List[Dict[str, Any]]:
 def run_human_queue(persist: bool = True) -> Dict[str, Any]:
     """聚合 + 持久化快照（monitor 与控制台共用）。"""
     result = collect_human_queue()
+    # v7.2.55: 快照补 updated_at（健康检查曾以「无 updated_at」无法测量
+    # 队列文件新鲜度；与 generated_at 同值，供消费方按统一键名读取）。
+    result["updated_at"] = result.get("generated_at") or now_utc()
     if persist:
         try:
             HUMAN_QUEUE_PATH.parent.mkdir(parents=True, exist_ok=True)

@@ -75,6 +75,23 @@ def _load_hermes_env_key(key: str) -> Optional[str]:
     return hermes_env.get(key)
 
 
+class ThinkOnlyResponseError(RuntimeError):
+    """v7.2.55: 剥离 think 标签后为空的专用异常（v7.2.54 修复的副作用治理）。
+
+    背景：v7.2.54 把该形态从「静默成功」改为显式可降级失败后，路由层
+    仍按普通错误在同 provider 上重试 retry 次——同 prompt 同预算必然
+    重演，单次调用被放大为 N×(retry+1) 次，且消耗的 token 在失败
+    记账中不可见（10 月实测：97 条空成功全部 completion_tokens=4096）。
+    路由层捕获本类型后：
+      ① 不在同 provider 上重试（直接切换下一 provider）；
+      ② 把 usage 并入失败记账，token 消耗可见。
+    """
+
+    def __init__(self, message: str, usage: Optional[Dict[str, Any]] = None):
+        super().__init__(message)
+        self.usage = usage
+
+
 def _strip_think_tags(text: str) -> str:
     """过滤掉 LLM 推理标签 <think>...</think> 及其内容。"""
     if not text:
@@ -382,8 +399,12 @@ class LLMProvider:
         # 「空响应从静默成功变可重试失败」的设计意图一致。
         cleaned = _strip_think_tags(raw)
         if not (cleaned or "").strip():
-            raise RuntimeError(
-                "响应剥离 think 标签后为空（疑似 reasoning-only / 预算耗尽于思考阶段）")
+            # v7.2.55: 改抛专用异常并携带 usage（同 provider 重试无意义，
+            # token 消耗须入失败账本可见）
+            raise ThinkOnlyResponseError(
+                "响应剥离 think 标签后为空（疑似 reasoning-only / 预算耗尽于思考阶段）",
+                usage=usage,
+            )
         return cleaned, usage
 
     # ---- CLI 调用 ----
@@ -631,6 +652,15 @@ class LLMRouter:
                         return result, usage, provider.name
                     except Exception as e:
                         provider.failure_count += 1
+                        # v7.2.55: think-only 失败同 provider 重试必然重演，
+                        # 跳过重试直接失败（强制指定模式无降级目标）
+                        if isinstance(e, ThinkOnlyResponseError):
+                            _record_llm_call(
+                                provider.name, prefer=prefer or "",
+                                success=False, usage=e.usage,
+                                error=f"think-only: {e}")
+                            raise RuntimeError(
+                                f"强制指定 Provider {provider.name} 失败: {e}")
                         if attempt < retry:
                             continue
                         raise RuntimeError(f"强制指定 Provider {provider.name} 失败: {e}")
@@ -708,6 +738,23 @@ class LLMRouter:
                                      success=False, error=last_error)
                 except Exception as e:
                     provider.failure_count += 1
+                    # v7.2.55（BUG-21 副作用治理）：think-only 失败不在同
+                    # provider 上重试——同 prompt 同预算必然重演，重试只会
+                    # 把单次调用放大为 N×(retry+1) 次空烧 token；直接切换
+                    # 下一 provider（不同模型可能非推理型）。usage 随失败
+                    # 记账入账本，token 消耗可见。
+                    if isinstance(e, ThinkOnlyResponseError):
+                        last_error = f"✗ {provider.name}: think-only（跳过重试切下一 provider）"
+                        if _log:
+                            _log.warning(
+                                f"Provider {provider.name} think-only 响应，"
+                                f"跳过同 provider 重试")
+                        print(last_error, file=sys.stderr)
+                        _record_llm_call(
+                            provider.name, prefer=prefer or "",
+                            success=False, usage=e.usage,
+                            error=f"think-only: {e}")
+                        break
                     last_error = f"✗ {provider.name}: {e}"
                     if _log:
                         _log.error(f"Provider {provider.name} 错误: {e}")

@@ -217,6 +217,56 @@ class LlmRouterThinkOnlyTests(TestSuite):
 
         self.assert_true(all_raised, "全部 provider think-only 时应整体失败而非返回空串")
 
+        # ── 7.（v7.2.55）think-only 不在同 provider 上重试 ────
+        # retry=1 时旧实现会对 think-only provider 调 2 次（同 prompt 同
+        # 预算必然重演，纯空烧 token）；新实现对 ThinkOnlyResponseError
+        # 直接 break 切下一 provider，单 provider 恰好 1 次调用。
+        call_counts = {"think": 0, "ok": 0}
+
+        def _fake_urlopen_count(req, timeout=None, context=None):
+            if "/v1-ok" in getattr(req, "full_url", ""):
+                call_counts["ok"] += 1
+                content = "计数正常正文"
+            else:
+                call_counts["think"] += 1
+                content = THINK_ONLY
+            body = json.dumps({
+                "choices": [{"message": {"content": content}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 32},
+            }).encode("utf-8")
+            return _FakeResp(body)
+
+        c1 = _make_api_provider("c-think", "http://127.0.0.1:9/v1-think", priority=1)
+        c2 = _make_api_provider("c-ok", "http://127.0.0.1:9/v1-ok", priority=2)
+        router3 = _make_router([c1, c2], retry=1)
+        llm_router.urllib.request.urlopen = _fake_urlopen_count
+        try:
+            text3, _, used3 = router3.call_llm(
+                "sys", [{"role": "user", "content": "u"}], timeout=5)
+        finally:
+            llm_router.urllib.request.urlopen = orig_urlopen
+
+        self.assert_eq(text3, "计数正常正文", "v7.2.55 场景下降级应成功")
+        self.assert_eq(call_counts["think"], 1,
+                       "think-only provider 应只被调 1 次（不重试），"
+                       f"实际 {call_counts['think']} 次")
+        self.assert_eq(call_counts["ok"], 1,
+                       f"成功 provider 应只被调 1 次，实际 {call_counts['ok']} 次")
+
+        # ── 8.（v7.2.55）ThinkOnlyResponseError 携带 usage ──
+        p_usage = _make_api_provider("u-think", "http://127.0.0.1:9/v1-think")
+        llm_router.urllib.request.urlopen = _fake_urlopen
+        carried = {}
+        try:
+            p_usage.call("sys", [{"role": "user", "content": "u"}], timeout=5)
+        except llm_router.ThinkOnlyResponseError as e:
+            carried = e.usage or {}
+        finally:
+            llm_router.urllib.request.urlopen = orig_urlopen
+
+        self.assert_eq(carried.get("completion_tokens"), 4096,
+                       "专用异常应携带本次实际消耗的 usage（token 可见）")
+
 
 if __name__ == "__main__":
     suite = LlmRouterThinkOnlyTests()

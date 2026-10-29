@@ -230,10 +230,14 @@ def test_berry_mnps3_real_case():
     p_real = lc["proposals"][pid]
     jobs = p_real["pipeline_jobs"]
 
-    kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=20)
-    print(f"  ✓ berry-mnps3-rashba 真实分类: kind={kind}, detail={detail}")
-    # r6-writer 是 pending（lc-repair 清了 attempts），所以要么 queue_tail，要么 blocked
-    assert kind in ("queue_tail", "blocked"), f"应=queue_tail 或 blocked: {kind}"
+    _pin_chain_age(1.0)
+    try:
+        kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=20)
+        print(f"  ✓ berry-mnps3-rashba 真实分类: kind={kind}, detail={detail}")
+        # r6-writer 是 pending（lc-repair 清了 attempts），所以要么 queue_tail，要么 blocked
+        assert kind in ("queue_tail", "blocked"), f"应=queue_tail 或 blocked: {kind}"
+    finally:
+        _unpin_chain()
 
 
 def test_serial_chain_not_blocked():
@@ -261,11 +265,13 @@ def test_serial_chain_not_blocked():
     ]
 
     _inject_queue_with_n_items(10, pid, pos=5)
+    _pin_chain_age(1.0)
     try:
         kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=3)
         assert kind == "queue_tail", f"串行链应=queue_tail 实得 {kind}: {detail}"
         print(f"  ✓ 串行链（0 failed + pending 依赖链）→ queue_tail（不误判 blocked）")
     finally:
+        _unpin_chain()
         _restore_queue()
 
 
@@ -312,13 +318,103 @@ def test_order_parameter_real_case():
         return
     jobs = p_real.get("pipeline_jobs", [])
     pending_n = sum(1 for j in jobs if j.get("status") == "pending")
-    kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=pending_n)
-    print(f"  ✓ order-parameter 真实分类: kind={kind}, detail={detail}")
-    # 0 failed + 依赖均存在于 job 集合 → queue_tail（等聚焦）
-    assert kind == "queue_tail", f"应=queue_tail 实得 {kind}: {detail}"
+    _pin_chain_age(1.0)
+    try:
+        kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=pending_n)
+        print(f"  ✓ order-parameter 真实分类: kind={kind}, detail={detail}")
+        # 0 failed + 依赖均存在于 job 集合 → queue_tail（等聚焦）
+        assert kind == "queue_tail", f"应=queue_tail 实得 {kind}: {detail}"
+    finally:
+        _unpin_chain()
 
 
 _QUEUE_BACKUP = None
+
+
+def _pin_chain_age(hours):
+    """v7.2.55: 注入全链活动缓存（hours=年龄小时数），绕过读盘。"""
+    lm._chain_activity_cache = {"age": hours}
+
+
+def _unpin_chain():
+    lm._chain_activity_cache = {}
+
+
+def test_rotation_stall_frozen_chain():
+    """v7.2.55（#8 判据虚设修复）：非队尾 + 全链冻结 ≥24h → rotation_stall 真告警。
+
+    修复前：is_queue_tail 只写不读，queue[0] 也一律降级 queue_tail_warn
+    （实测 houston 158h 净工时停滞被掩盖）。
+    """
+    pid = "test-rotation-stall"
+    jobs = make_jobs(n_done=10, n_pending=20, n_failed=0)
+    p = make_proposal(pid, jobs)
+    anomalies: List[Dict[str, Any]] = []
+
+    _inject_queue_with_n_items(10, pid, pos=0)
+    _pin_chain_age(100.0)
+    try:
+        kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=20)
+        assert kind == "rotation_stall", f"queue[0]+链冻结应=rotation_stall: {kind}"
+        assert detail["chain_frozen_hours"] == 100.0, f"detail 异常: {detail}"
+
+        _run_check(pid, p, jobs, anomalies)
+        kinds = [a.get("type") for a in anomalies]
+        assert "stalled" in kinds, f"rotation_stall 应触发 stalled: {kinds}"
+        a = next(a for a in anomalies if a.get("type") == "stalled")
+        assert a.get("subtype") == "rotation_stall", f"subtype 异常: {a}"
+        assert "queue_tail_warn" not in kinds, f"不应再降级 warn: {kinds}"
+        print("  ✓ queue[0] + 全链冻结 100h → stalled (rotation_stall)")
+    finally:
+        _unpin_chain()
+        _restore_queue()
+
+
+def test_nontail_active_chain_queue_tail():
+    """v7.2.55：非队尾 + 链上仍有活动（轮转推进中）→ queue_tail 正常等待。"""
+    pid = "test-nontail-active"
+    jobs = make_jobs(n_done=10, n_pending=20, n_failed=0)
+    p = make_proposal(pid, jobs)
+    anomalies: List[Dict[str, Any]] = []
+
+    _inject_queue_with_n_items(10, pid, pos=5)
+    _pin_chain_age(1.0)
+    try:
+        kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=20)
+        assert kind == "queue_tail", f"链活跃应=queue_tail: {kind}"
+        assert detail.get("is_queue_tail") is False, f"非队尾标记: {detail}"
+
+        _run_check(pid, p, jobs, anomalies)
+        kinds = [a.get("type") for a in anomalies]
+        assert "stalled" not in kinds, f"链活跃不应 stalled: {kinds}"
+        assert "queue_tail_warn" in kinds, f"应 queue_tail_warn: {kinds}"
+        print("  ✓ queue[5] + 链 1h 前有活动 → queue_tail_warn（正常等待）")
+    finally:
+        _unpin_chain()
+        _restore_queue()
+
+
+def test_tail_frozen_still_warn():
+    """v7.2.55：队尾课题即使全链冻结也维持 queue_tail（排队优先级本就最低）。"""
+    pid = "test-tail-frozen"
+    jobs = make_jobs(n_done=10, n_pending=20, n_failed=0)
+    p = make_proposal(pid, jobs)
+    anomalies: List[Dict[str, Any]] = []
+
+    _inject_queue_with_n_items(13, pid, pos=11)
+    _pin_chain_age(100.0)
+    try:
+        kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=20)
+        assert kind == "queue_tail", f"队尾应=queue_tail: {kind}"
+        assert detail.get("is_queue_tail") is True, f"队尾标记: {detail}"
+
+        _run_check(pid, p, jobs, anomalies)
+        kinds = [a.get("type") for a in anomalies]
+        assert "stalled" not in kinds and "queue_tail_warn" in kinds, kinds
+        print("  ✓ queue[11/13] + 链冻结 → queue_tail_warn（队尾不升级）")
+    finally:
+        _unpin_chain()
+        _restore_queue()
 
 
 def _inject_queue_with_n_items(n, pid, pos):
@@ -352,7 +448,7 @@ def _restore_queue():
 
 
 def main():
-    print("=== v7.2.6/v7.2.9: 停滞分类测试 ===\n")
+    print("=== v7.2.6/v7.2.9/v7.2.55: 停滞分类测试 ===\n")
     test_queue_tail_low_priority()
     test_job_stuck_subtype()
     test_blocked_subtype()
@@ -363,6 +459,9 @@ def main():
     test_serial_chain_not_blocked()
     test_truly_missing_dep_blocked()
     test_order_parameter_real_case()
+    test_rotation_stall_frozen_chain()
+    test_nontail_active_chain_queue_tail()
+    test_tail_frozen_still_warn()
     print("\n✓ 全部测试通过")
 
 

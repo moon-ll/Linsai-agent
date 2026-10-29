@@ -29,6 +29,7 @@ class InputBreakerTests(TestSuite):
         self.tmp_root = None
         self.monitor = None
         self._orig_root = None
+        self._hq_orig_dir = None
 
     def setup(self):
         self.tmp_root = create_isolated_env()
@@ -47,11 +48,21 @@ class InputBreakerTests(TestSuite):
             self.tmp_root / "memory" / "monitor-alert-cache.json"
         )
 
+        # v7.2.55：human_queue 侧 input_broken 检测共用本隔离目录
+        import human_queue
+        self._hq_orig_dir = human_queue.WEEKEND_INPUT_DIR
+        human_queue.WEEKEND_INPUT_DIR = (
+            self.tmp_root / "memory" / "weekend-input"
+        )
+
     def teardown(self):
         if self.tmp_root and self.tmp_root.exists():
             shutil.rmtree(self.tmp_root, ignore_errors=True)
         if self._orig_root is not None:
             self.monitor.PROJECT_ROOT = self._orig_root
+        if self._hq_orig_dir is not None:
+            import human_queue
+            human_queue.WEEKEND_INPUT_DIR = self._hq_orig_dir
 
     def _write_ideas(self, date: str, ideas) -> None:
         path = self.tmp_root / "memory" / "weekend-input" / f"ideas-{date}.json"
@@ -159,3 +170,35 @@ class InputBreakerTests(TestSuite):
             len(self._breaker_anomalies()), 1,
             "真实 schema 连续 2 次 actions 为空应触发",
         )
+
+        # ── 用例 7-9（v7.2.55 改进项 p）：human_queue 侧 input_broken 入队 ──
+        import human_queue
+        from datetime import datetime, timezone
+
+        # 用例 7：同口径（最近 2 文件 actions 均空）→ 入队 + 等待时长按较旧文件日期
+        items = human_queue._pending_input_broken(
+            datetime(2026, 8, 20, 12, 0, tzinfo=timezone.utc))
+        self.assert_eq(len(items), 1, "连续 2 次零设想应入队 input_broken")
+        if items:
+            self.assert_eq(items[0]["type"], "input_broken", "类型应为 input_broken")
+            # 较旧文件 2026-08-14 00:00Z → 2026-08-20 12:00Z = 156h
+            self.assert_eq(items[0]["waiting_hours"], 156.0, "等待时长应按较旧文件零点起算")
+            self.assert_in("2026-08-14", items[0]["detail"], "detail 应含较旧文件日期")
+
+        # 用例 8：最近一次 actions 非空 → 不入队（恢复即自动退出）
+        self._write_compose_output(
+            "2026-08-15",
+            [{"cluster_id": "cl_1", "action": "new", "result": {"success": True}}],
+        )
+        items = human_queue._pending_input_broken(
+            datetime(2026, 8, 20, 12, 0, tzinfo=timezone.utc))
+        self.assert_eq(len(items), 0, "最近一次产出非零不应入队")
+
+        # 用例 9：escalate 联动——等待 ≥72h 的 input_broken 在聚合结果中被催办
+        self._write_compose_output("2026-08-15", [])
+        result = human_queue.collect_human_queue(proposals={}, now=None)
+        broken = [i for i in result["items"] if i.get("type") == "input_broken"]
+        self.assert_eq(len(broken), 1, "聚合结果应含 input_broken 项")
+        if broken:
+            self.assert_true(broken[0]["escalate"], "等待超 72h 应标记 escalate")
+            self.assert_eq(result["summary"]["input_broken"], 1, "summary 应统计 input_broken")

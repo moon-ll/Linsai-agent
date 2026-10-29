@@ -483,16 +483,20 @@ def _check_proposal_stall(pid, p, jobs, total, done, anomalies):
 
 
 def _classify_stall_kind(pid, jobs, pending_count):
-    """v7.2.6: 把停滞归类为「queue_tail / job_stuck / blocked / idle」。
+    """v7.2.6: 把停滞归类为「queue_tail / job_stuck / blocked / idle / rotation_stall」。
 
-    返回 (kind, detail_dict)。kind ∈ {"queue_tail", "job_stuck", "blocked", "idle"}。
+    返回 (kind, detail_dict)。kind ∈ {"queue_tail", "job_stuck", "blocked",
+    "idle", "rotation_stall"}。
 
     判断逻辑（优先级从强到弱）：
       1. 有 failed 且 attempts>=MAX 且 finished>=24h → job_stuck（已用尽的死 job）
       2. 有 failed 但 attempts<MAX 或 finished<24h → blocked（上游失败阻塞）
       3. 无 failed 但 pending>0 且上游 done 链路有中断 → blocked（依赖解锁缺失）
       4. 无 failed 无 pending 但无新 job → idle（真空转，可能需 inspect）
-      5. 其它 → queue_tail（默认，排在 queue 末端属正常）
+      5. 在 queue 队尾（后 1/3）→ queue_tail（排队中，非真停滞）
+         非队尾 + 全链 ≥24h 无 job 执行 → rotation_stall（v7.2.55 调度级停滞）
+         非队尾 + 链上仍有活动 → queue_tail（轮转推进中的正常等待）
+         不在 queue 中 → blocked（上游调度未接管，v7.2.7）
     """
     failed_jobs = [j for j in jobs if j.get("status") == "failed"]
     pending_jobs = [j for j in jobs if j.get("status") == "pending"]
@@ -567,10 +571,34 @@ def _classify_stall_kind(pid, jobs, pending_count):
             "queue_total": queue_total,
         }
     is_tail = queue_index >= max(0, queue_total - max(2, queue_total // 3))
+    # v7.2.55（#8 判据虚设修复）：is_queue_tail 此前只写进 detail 无人消费，
+    # 分支对 queue 头部课题也一律降级 queue_tail_warn（实测 11/11 全降级，
+    # 其中 8/11 is_queue_tail=False——queue[0] 的 houston 158h 净工时停滞
+    # 被低优先级 warn 掩盖）。修正：仅队尾课题维持 queue_tail（正常排队）；
+    # 非队尾课题停滞时钟已触发时看全链推进——链上近 24h（周末豁免口径）
+    # 仍有 job 执行说明轮转在推进，非队尾等待属正常；链整体冻结则是调度
+    # 级停滞（rotation_stall），发真 stalled 告警。
+    if is_tail:
+        return ("queue_tail", {
+            "queue_index": queue_index,
+            "queue_total": queue_total,
+            "is_queue_tail": True,
+        })
+    chain_age = _chain_last_activity_age_h()
+    if chain_age is not None and chain_age >= CHAIN_PROGRESS_WINDOW_H:
+        return ("rotation_stall", {
+            "queue_index": queue_index,
+            "queue_total": queue_total,
+            "is_queue_tail": False,
+            "chain_frozen_hours": round(chain_age, 1),
+        })
     return ("queue_tail", {
         "queue_index": queue_index,
         "queue_total": queue_total,
-        "is_queue_tail": is_tail,
+        "is_queue_tail": False,
+        "chain_active_hours": (
+            round(chain_age, 1) if chain_age is not None else None
+        ),
     })
 
 
@@ -588,6 +616,47 @@ def _get_proposal_queue_position(pid):
         return -1, len(queue)
     except Exception:
         return -1, 0
+
+
+# v7.2.55（#8 判据虚设修复）：全链推进窗口——链上最近一次 job 执行距今
+# 超过该值即视为「轮转冻结」，非队尾课题的停滞不再降级为 queue_tail_warn。
+CHAIN_PROGRESS_WINDOW_H = 24.0
+
+_chain_activity_cache: Dict[str, Any] = {}
+"""全链活动缓存（mtime 键控，测试可注入 {'age': float} 覆盖）。"""
+
+
+def _chain_last_activity_age_h() -> Optional[float]:
+    """v7.2.55: 全链（所有课题）最近一次 job 执行距今小时数（周末豁免口径）。
+
+    数据源为 system-kanban.json 的 execution_history（微调度器主写，
+    与健康检查「主链停摆」同口径），取末条 at。无记录/解析失败返回
+    None（调用方按「无法判定」处理，不触发 rotation_stall）。
+    mtime 键控缓存避免 monitor 单轮 11 课题重复读文件；测试可直接
+    注入 _chain_activity_cache = {'age': x} 绕过读盘。
+    """
+    if "age" in _chain_activity_cache:
+        return _chain_activity_cache["age"]
+    try:
+        mtime = KANBAN_PATH.stat().st_mtime
+        cached = _chain_activity_cache.get("mtime")
+        if cached == mtime and "age_value" in _chain_activity_cache:
+            return _chain_activity_cache["age_value"]
+        history = load_json(KANBAN_PATH, default={}).get("execution_history", [])
+        last_at = history[-1].get("at", "") if history else ""
+        if not last_at:
+            _chain_activity_cache["mtime"] = mtime
+            _chain_activity_cache["age_value"] = None
+            return None
+        last_dt = datetime.fromisoformat(str(last_at).replace("Z", "+00:00"))
+        now = datetime.now(timezone.utc)
+        raw_h = (now - last_dt).total_seconds() / 3600.0
+        age = max(0.0, raw_h - _weekend_hours_between(last_dt, now))
+        _chain_activity_cache["mtime"] = mtime
+        _chain_activity_cache["age_value"] = round(age, 1)
+        return age
+    except Exception:
+        return None
 
 
 def _stall_remediation(kind, detail):
@@ -608,6 +677,12 @@ def _stall_remediation(kind, detail):
         return (
             "无 pending 无 failed 但停滞时钟触发——检查 proposal lifecycle "
             "完整性，必要时运行 scripts/rebuild_lifecycle.py --dry-run"
+        )
+    if kind == "rotation_stall":
+        frozen = detail.get("chain_frozen_hours", "?")
+        return (
+            f"全链约 {frozen}h（周末豁免口径）无 job 执行——先查评审团队列"
+            f"是否阻塞（panel_review --status），再查微调度器 cron 是否在跑"
         )
     return "运行 scripts/promote_proposal_to_focus.py 或人工 inspect。"
 
@@ -1313,6 +1388,8 @@ def run_monitor(dry_run: bool = False) -> Dict[str, Any]:
             "cluster_stale": "簇裁决",
             "panel_request": "评审团",
             "strategy": "策略",
+            # v7.2.55: 输入端熔断入队（改进项 p）后的催办标签
+            "input_broken": "输入端熔断",
         }
         for item in queue_result.get("items", []):
             if not item.get("escalate"):
