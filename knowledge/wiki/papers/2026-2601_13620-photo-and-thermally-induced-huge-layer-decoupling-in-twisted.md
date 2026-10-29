@@ -2,9 +2,9 @@
 title: "2026-2601_13620-photo-and-thermally-induced-huge-layer-decoupling-in-twisted"
 type: "papers"
 created: "2026-08-29T10:15:06Z"
-updated: "2026-09-28T04:59:29Z"
+updated: "2026-10-24T10:59:35Z"
 tags: []
-related: ["2601.13620", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "相位匹配", "莫尔超晶格", "高次谐波产生"]
+related: ["2601.13620", "Berry 曲率", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "电荷密度波", "相位匹配", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2601.13620-photo-and-thermally-induced-huge-layer-decoupling-in-twisted.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,17 +126,6 @@ merged_from: ["wiki/papers/2601.13620.md"]
 
 作者明确承认热致退耦的归因存在局限：当前对比的是 3R-like 扭转区与自然 2H 双层，实验本身无法区分该效应源于 3R 局域堆叠本身还是 tear-and-stack 制备方式，而块体 3R-WSe₂ 单晶不存在，故建议在 MoS₂ 中做天然 3R/2H 双层对照实验。现有结构精修只适用于完全弛豫的 AB/BA 区域，推广到更大扭转角、AA 畴及脊状畴界需要改进结构模型，这也是理解非简谐性如何随莫尔几何演化的关键。光致部分仍需改变光子能量与能量密度来甄别哪些激子态主导层间退耦；持续光照数天导致 AB/BA 畴不可逆无序化的“光致畴重构”机制完全未解。方法学上，作者展望将该 TEM 手段推广到滑移铁电、莫尔增强电荷密度波、光致铁磁等体系；对本课题（莫尔强场探测）的启示是：0.2 Å 量级的光致层间距调制意味着莫尔体系的层间自由度可在 ps 时间尺度被光场操控，但其对强场 HHG 信号的影响（带隙 ~100 meV 调制、层间杂化变化）尚未有任何实验或理论工作量化。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2601.13620]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -154,3 +143,22 @@ merged_from: ["wiki/papers/2601.13620.md"]
 **适用边界**：页面提取限方法节（层间解耦定量在结果）；暗场层析依赖 rod-like 散射近似；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2601.13620）；装置：Tecnai Femto 超快 TEM
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2601.13620]]
+- [[Berry 曲率]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷密度波]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -1,20 +1,18 @@
 ---
-
 title: "V合金化MoTe2的应变/电场可调谷极化：面向谷电子学应用的第一性原理研究"
 type: "papers"
 created: "2026-09-22T10:54:19Z"
-updated: "2026-09-26T05:00:01Z"
-tags: ["谷电子学", "TMD", "MoTe2", "磁性合金", "DFT", "强场调控", "HHG候选体系"]
-related: ["arpes", "二维材料HHG", "光场调控", "强场超快", "时间反演对称破缺", "能谷极化", "自旋-轨道耦合"]
+updated: "2026-10-27T18:55:43Z"
+tags: ["谷电子学", "TMD", "MoTe2", "磁性合金", "DFT", "强场调控", "HHG候选体系", "deepxiv-论文库", "深度解析", "valleytronics", "2D TMD", "ferrovalley", "alloy engineering"]
+related: ["DFT计算", "Strain- and Electric-Field-Tunable Valley Polarization in Mo0.75V0.25Te2 (Mo3VTe8)", "arpes", "二维材料HHG", "光场调控", "强场超快", "强场驱动", "时间分辨ARPES", "时间反演对称破缺", "能谷极化", "自旋-轨道耦合", "自旋劈裂", "谷极化"]
 source_raw: "2026-260619954-strain-and-electric-field-tunable-valley-pola.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
+updated_at: "2026-10-27T12:47:38Z"
+merged_from: ["wiki/papers/2606.19954.md"]
 ---
 
 # V合金化MoTe2的应变/电场可调谷极化：面向谷电子学应用的第一性原理研究
@@ -75,17 +73,6 @@ review_status: "pending"
 - 原始材料：2026-260619954-strain-and-electric-field-tunable-valley-pola.md
 - 蒸馏时间：2026-09-22T10:54:19Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[二维材料HHG]]
-- [[光场调控]]
-- [[强场超快]]
-- [[时间反演对称破缺]]
-- [[能谷极化]]
-- [[自旋-轨道耦合]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +92,86 @@ review_status: "pending"
 **适用边界**：摘要级来源薄卡（digest_level=abstract）：应变数值范围、V 磁矩方向/磁各向异性、居里温度、谷极化时间尺度页面均未给出，不虚构；DFT 可能为有序超胞而实际合金为随机替代（无序散射对谷相干长度的影响未评估）；中性体系计算（实验掺杂效应未含）；题目含 (Mo₃VTe₈) 提示可能为化学计量三元相而非真随机合金，需确认。
 **代表作**：本页题录（arXiv 2606.19954，V 合金化 MoTe₂ 谷极化第一性原理）。强场接口：78.2/132.8 meV 谷劈裂落在中红外-THz 强场能带工程甜区；无磁场要求使其成为 all-optical valley HHG 的天然候选。
 *方法卡回补 2026-09-28*
+
+
+## 合并自「Strain- and Electric-Field-Tunable Valley Polarization in Mo0.75V0.25Te2 (Mo3VTe8)」
+
+# Strain- and Electric-Field-Tunable Valley Polarization in Mo0.75V0.25Te2 (Mo3VTe8)
+
+**arXiv**: [2606.19954](https://arxiv.org/abs/2606.19954) | **方向**: valleytronics, 2D TMD, ferrovalley, alloy engineering, DFT
+
+## 深度解析
+
+### 研究问题（Research Question）
+
+Gap: pristine 2D TMDs (MoS2, WSe2, MoTe2, ...) preserve time-reversal symmetry so K+/K- valleys stay degenerate and no spontaneous valley polarization exists; breaking TRS by external field/magnetic proximity/optical Stark has caveats (weak coupling, structural perturbation, requires coherent drive). This paper puts MoTe2 into the ferrovalley family via 25% substitutional V (carries local 3d moment, breaks TRS, naturally couples to heavy-Te SOC) and climbs valley splitting to 78.2 meV (VB) / 37.3 meV (CB) intrinsically, then boosts via electric field to 132.8 meV and via biaxial strain to 160.8 meV. For valleytronics at room temperature the operating point is approaching kBT = 25.7 meV (sub-3x in VB even at zero field).
+
+### 研究背景（Background）
+
+Plausible candidate for valley-HHG measurements and for time-domain valleytronics. (1) For your ZnO HHG main line (sub-d band engineering, Berry curvature probe), the methodology here is parallel: compute Berry curvature, predict HHG polarization asymmetry. (2) For valley-HHG specifically, if Mo3VTe8 can be synthesized, the K+/K- ferrovalley ground state plus a strong-field driver could let you see HHG-side valley selection rules; your mid-IR + few-cycle plus the electro-tunability of valley polarization (0 to 132.8 meV by field) gives a four-knob phase space. (3) The recipe — break TRS locally with 3d metal, couple via heavy SOC host — translates straightforwardly to other 2D V/Mn/Cr-doped TMD predictions if you want to broaden the candidate pool. Practical caveat: synthesis is the bottleneck, all numbers here are theoretical, and route to room-temperature robust ferrovalley over 78 meV still needs experimental confirmation.
+
+### 研究方法（Methods）
+
+- Standardized recipe: non-collinear SOC-DFT (PBE+U-free here) + Phonopy finite-displacement stability check + Berry curvature flow combined for V-alloyed TMD evaluation.
+- Three-direction field scan (E_a, E_b, E_c at 0.1-0.5 V/Angstrom) plus biaxial strain sweep (1-6% comp and tensile) to map the full 4-knob tuning space (intrinsic, Ex, Ey, Ec, epsilon).
+- Use of MoTe2 as host (heavier than MoS2/MoSe2, larger SOC, larger intrinsic spin splitting 34.0 / 218.9 meV) chosen precisely because heavier chalcogen amplifies V-induced exchange coupling.
+
+### 主要发现与核心结论（Main Results）
+
+- Mo3VTe8 (Mo0.75V0.25Te2) dynamically stable: no imaginary phonon modes in Phonopy finite-displacement dispersion; negative formation energy from pristine + V-substituted total energies.
+- V substitution carries ~1.5 mu_B local moment, breaking TRS; combined with Te SOC gives spontaneous ferrovalley order: VB splitting 78.2 meV, CB splitting 37.3 meV at K+ vs K-.
+- Electric field: along c-axis (perpendicular to monolayer), VB valley splitting rises monotonically up to 132.8 meV at 0.5 V/Angstrom; a/b-axis fields yield smaller but still significant enhancement.
+- Biaxial strain: tensile strain increases VB splitting up to 160.8 meV; 2% compressive strain raises CB splitting to 54.4 meV — among the largest reported values in V-alloyed MoTe2.
+- Berry curvature Omega(k) = -Omega(-k) maintained, giving valley-contrasting transport; the language of anomalous valley Hall response is laid out, though explicit sigma_xy numerical values are not reported in main text.
+
+### 潜在研究方向（Future Directions）
+
+- Compute momentum-resolved Berry curvature Omega(k) and anomalous Hall conductivity sigma_xy numbers; the qualitative picture is in place, the quantitative AHC value is the figure-of-merit for device claims.
+- Experimental synthesis of monolayer Mo3VTe8; the 25% V substitution in 2D is at the limit of CVD solubility, likely needs MBE or low-T atomic-layer epitaxy + post-anneal.
+- Stability under realistic operation: finite-T Monte Carlo to check whether V clusters or phase separates at 300 K; STM/STEM corroboration.
+- Apply the same alloy recipe to MoS2, WSe2, MoSe2 host families (V substitution per host) and chart the resulting Berry-curvature distribution.
+
+### 来源
+
+- [arXiv 2606.19954](https://arxiv.org/abs/2606.19954)
+- 导入自 hermes 深度分析（2026-09-26T04:40:45Z）
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非共线 SOC-DFT + Phonopy 稳定性检验 + 贝里曲率流——V 合金化铁谷体 Mo0.75V0.25Te2（Mo3VTe8）的应变/电场可调谷极化（Islam 等）
+
+**原理**：铁谷体配方：用 25% 替换性 V（携带局域 3d 矩、破缺时间反演）掺入 MoTe₂ 宿主（重 Te 的强 SOC 放大 V 诱导交换耦合）——TRS 破缺与 SOC 天然耦合产生自发铁谷序，谷劈裂超越 kBT=25.7 meV 接近室温工作点；标准化流程：非共线 SOC-DFT（PBE，无 +U）+ Phonopy 有限位移动力学稳定性 + 贝里曲率计算联合评估；四旋钮调谐空间：本征、三方向电场（Ea/Eb/Ec）与双轴应变全扫描；贝里曲率 Ω(k) = −Ω(−k) 保持，给出谷对比输运语言。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 本征谷劈裂 | VB 78.2 meV / CB 37.3 meV（K+ vs K−） | 研究问题/主要发现 |
+| 电场调谐 | c 轴（面外）电场单调提升 VB 谷劈裂至 132.8 meV @ 0.5 V/Å；a/b 轴增强较小但仍显著；扫描范围 0.1–0.5 V/Å | 研究方法/主要发现 |
+| 应变调谐 | 双轴拉伸应变提升 VB 劈裂至 160.8 meV；2% 压应变提升 CB 劈裂至 54.4 meV（V 合金化 MoTe₂ 已报道最大值之一）；扫描范围 1–6% | 研究方法/主要发现 |
+| 局域磁矩 | V 替换携带 ~1.5 μB 局域矩（破缺 TRS） | 主要发现 |
+| 宿主选择依据 | MoTe₂ 本征自旋劈裂 34.0 / 218.9 meV——重硫族元素放大 V 诱导交换耦合 | 研究方法 |
+| 稳定性验证 | Phonopy 有限位移色散无虚频（动力学稳定）；相对 pristine + V 替换总能量形成能为负 | 主要发现 |
+
+**适用边界**：全部数值为理论预测（DFT），合成是瓶颈——25% V 替换在 2D 已达 CVD 固溶度极限，可能需 MBE 或低温原子层外延 + 退火；明确 AHC 数值 σ_xy 未报道（仅定性贝里曲率图像）——器件 claims 的 figure-of-merit 待算；有限温稳定性（300 K 下 V 团簇/相分离）未做 MC 检验；78 meV 以上室温稳健铁谷序需实验确认；建议扩展至 MoS₂/WSe₂/MoSe₂ 宿主族。
+**代表作**：Md. Mostaqul Islam 等, Strain- and Electric-Field-Tunable Valley Polarization in Mo0.75V0.25Te2 (Mo3VTe8)（arXiv:2606.19954，2026，hermes 深度解析入库）
+*方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[DFT计算]]
+- [[Strain- and Electric-Field-Tunable Valley Polarization in Mo0.75V0.25Te2 (Mo3VTe8)]]
+- [[arpes]]
+- [[二维材料HHG]]
+- [[光场调控]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[时间分辨ARPES]]
+- [[时间反演对称破缺]]
+- [[能谷极化]]
+- [[自旋-轨道耦合]]
+- [[自旋劈裂]]
+- [[谷极化]]
+<!-- /linsai-wikilinks -->

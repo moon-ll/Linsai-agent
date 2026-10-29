@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2022-2206_14299-resonant-two-photon-ionization-of-helium-atoms-studied-by-at"
 type: "papers"
 created: "2026-08-29T09:35:08Z"
-updated: "2026-09-26T04:58:01Z"
+updated: "2026-10-25T18:57:37Z"
 tags: []
-related: ["2206.14299", "VMI", "general-attosecond-streaking-20260822", "强场超快"]
+related: ["2206.14299", "RABBIT", "VMI", "general-attosecond-streaking-20260822", "quantum metric", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2022-2206.14299-resonant-two-photon-ionization-of-helium-atoms-studied-by-at.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.3389/fphy.2022.964586"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:51Z"
 merged_from: ["wiki/papers/2206.14299.md"]
-
-
-
 ---
 
 # 共振双光子电离氦原子的阿秒干涉研究
@@ -201,14 +195,6 @@ $\beta_2$ 和 $\beta_4$ 参数在共振态附近显著变化，表明 s 和 d �
 
 开放问题方面：多电子体系中电子关联效应对相位跳变的具体贡献机制尚需更深入的理论与实验研究；角分辨测量揭示的相位跳变对发射角的依赖关系表明，光电子波包的空间结构包含了丰富的动力学信息，这为在更广泛分子系统中重建三维电子波包提供了可能；共振双光子电离中的π相位跳变是否可作为特定对称性或电子结构的"指纹"用于其他系统的研究也有待探索。此外，将此类 RABBIT 干涉技术推广至分子系统或固体系统中的类似共振过程也是一个值得关注的方向。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2206.14299]]
-- [[VMI]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -229,3 +215,16 @@ $\beta_2$ 和 $\beta_4$ 参数在共振态附近显著变化，表明 s 和 d �
 **适用边界**：He 双电子简单体系（多电子原子/分子扩展为方向）；测量积分相位非实时波包演化（Wigner 延迟精确提取受 emission path 平滑相位限制）；VMI 与 MBES 在能量/角分辨间的权衡限制信息完整性；L>2 高角动量通道与非共线几何的完整理论未发展；椭圆偏振共振电离空白；固体推广（TMD/2D quantum geometry 对光电离相位的影响）为展望。
 **代表作**：Saha et al., arXiv:2206.14299, Frontiers in Physics (2022), DOI: 10.3389/fphy.2022.964586；关联课题 general-attosecond-streaking-20260822；rainbow RABBIT（高分辨前作）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2206.14299]]
+- [[RABBIT]]
+- [[VMI]]
+- [[general-attosecond-streaking-20260822]]
+- [[quantum metric]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

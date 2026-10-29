@@ -2,9 +2,9 @@
 title: "固体高次谐波产生的从头算多尺度模拟（Ab-initio multi-scale simulation of HHG in solids）"
 type: "papers"
 created: "2026-10-06T18:50:34Z"
-updated: "2026-10-06T18:54:19Z"
+updated: "2026-10-25T18:57:08Z"
 tags: ["HHG", "TDDFT", "多尺度模拟", "固体谐波", "从头算", "强场超快", "2017"]
-related: ["TDDFT微观响应", "介观传播效应", "固体高次谐波", "固体高次谐波产生", "多尺度耦合", "强场超快", "强场超快光学", "相位匹配", "高次谐波产生"]
+related: ["TDDFT", "TDDFT微观响应", "介观传播效应", "固体高次谐波", "固体高次谐波产生", "多尺度耦合", "强场超快", "强场超快光学", "相位匹配", "高次谐波产生"]
 source_raw: "2017-1705.10707-ab-initio-multi-scale-simulation-of-high-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -64,19 +64,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-06T18:50:34Z
 - 备注：原始材料仅含摘要级一行描述（"首次将TDDFT微观响应与介观传播效应结合，多尺度模拟固体高次谐波产生"），本笔记未引入未给出的数值与具体细节。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDDFT微观响应]]
-- [[介观传播效应]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[多尺度耦合]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +80,18 @@ review_status: "pending"
 **适用边界**：页面自注仅摘要级一行描述：材料体系、激光参数、谐波阶次、与实验的直接对比、计算成本均未获得；TDDFT+传播耦合的工程壁垒（时空尺度匹配、边界处理、源项外推）与 SBE 路线的边界待正文；moiré 体系可移植性未验证。
 **代表作**：Ab-initio multi-scale simulation of high-harmonic generation in solids, arXiv:1705.10707 (2017)
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[TDDFT微观响应]]
+- [[介观传播效应]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[多尺度耦合]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

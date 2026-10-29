@@ -2,9 +2,9 @@
 title: "2026-2604_23506-ultrafast-spectroscopy-and-role-of-interlayer-coupling-in-hi"
 type: "papers"
 created: "2026-08-29T10:23:49Z"
-updated: "2026-10-22T18:56:35Z"
+updated: "2026-10-25T19:03:22Z"
 tags: []
-related: ["2604.23506", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光谱", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.23506", "TDDFT", "固体高次谐波", "固体高次谐波产生", "层间耦合", "强场超快", "强场超快光谱", "强场驱动", "相干声子", "莫尔超晶格", "谷极化", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.23506-ultrafast-spectroscopy-and-role-of-interlayer-coupling-in-hi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -215,11 +215,17 @@ $$I^{(n)} \approx h_0^{(n)} + h_1^{(n)}t_z + h_2^{(n)}t_z^2 + h_3^{(n)}t_z^3 + h
 ## 关联概念
 
 - [[2604.23506]]
+- [[TDDFT]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[层间耦合]]
 - [[强场超快]]
 - [[强场超快光谱]]
+- [[强场驱动]]
+- [[相干声子]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

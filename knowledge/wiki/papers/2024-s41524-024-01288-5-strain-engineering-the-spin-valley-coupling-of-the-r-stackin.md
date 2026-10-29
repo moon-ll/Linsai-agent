@@ -2,9 +2,9 @@
 title: "应变调控 R-堆叠滑动铁电双层 2H-VX2 的自旋-能谷耦合"
 type: "papers"
 created: "2026-09-28T04:57:20Z"
-updated: "2026-09-28T04:58:35Z"
+updated: "2026-10-25T18:59:28Z"
 tags: ["应变工程", "自旋-能谷耦合", "滑动铁电", "2H-VX2", "多铁性", "Berry曲率", "反铁磁"]
-related: ["MnPS3", "MnPS3-Rashba提案", "R-堆叠滑动铁电", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "强场超快光学", "能谷电子学", "自旋-能谷锁定"]
+related: ["Berry 曲率", "MnPS3", "MnPS3-Rashba提案", "R-堆叠滑动铁电", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "强场超快光学", "强场驱动", "滑动铁电", "相干声子", "能谷极化", "能谷电子学", "自旋-能谷锁定", "谷极化"]
 source_raw: "2024-s41524-024-01288-5-strain-engineering-the-spin-valley-coupling-of-the-r-stackin.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -53,20 +53,6 @@ review_status: "pending"
 - 项目归属：NSFC-强场超快
 - 蒸馏时间：2026-09-28T04:57:20Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[MnPS3-Rashba提案]]
-- [[R-堆叠滑动铁电]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[能谷电子学]]
-- [[自旋-能谷锁定]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +69,24 @@ review_status: "pending"
 **适用边界**：摘要级页面且摘要为空（has_pdf: false），计算方法（DFT 能带 vs 有效 k·p/紧束缚模型）与应变量数值范围未给；'线性关系'的有效区间（小应变/小极化极限 vs 贯穿铁电饱和全程）未说明——强场瞬态大极化或进入非线性区；反铁磁序（THz-亚 THz 响应）与铁电滑动动力学（更高频）的耦合时间尺度图谱未给；X = S/Se/Te 的 SOC 强度与自旋-能谷劈裂量级差异未横向比较；VX₂（铁电+反铁磁多铁）与 MnPS₃（反铁磁无铁电）Berry 曲率来源不同，外推需谨慎。
 **代表作**：应变调控 R-堆叠滑动铁电双层 2H-VX₂ 的自旋-能谷耦合（npj Computational Materials, s41524-024-01288-5, 2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[MnPS3-Rashba提案]]
+- [[R-堆叠滑动铁电]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[滑动铁电]]
+- [[相干声子]]
+- [[能谷极化]]
+- [[能谷电子学]]
+- [[自旋-能谷锁定]]
+- [[谷极化]]
+<!-- /linsai-wikilinks -->

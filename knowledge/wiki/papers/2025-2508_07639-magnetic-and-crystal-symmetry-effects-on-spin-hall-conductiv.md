@@ -2,9 +2,9 @@
 title: "2025-2508_07639-magnetic-and-crystal-symmetry-effects-on-spin-hall-conductiv"
 type: "papers"
 created: "2026-09-25T19:17:57Z"
-updated: "2026-09-28T04:58:59Z"
+updated: "2026-10-26T10:57:34Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "CrSb", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2025-2508.07639-magnetic-and-crystal-symmetry-effects-on-spin-hall-conductiv.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -125,7 +125,13 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

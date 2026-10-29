@@ -2,9 +2,9 @@
 title: "2025-2512_01712-effects-of-zero-point-motion-in-the-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T04:09:37Z"
-updated: "2026-10-10T10:54:35Z"
+updated: "2026-10-25T19:01:38Z"
 tags: []
-related: ["2512.01712", "general-mos2-20260905", "固体高次谐波", "强场超快", "莫尔超晶格"]
+related: ["2512.01712", "TDDFT", "general-mos2-20260905", "固体高次谐波", "强场超快", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何"]
 source_raw: "2025-2512.01712-effects-of-zero-point-motion-in-the-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,8 +117,12 @@ merged_from: ["wiki/papers/2512.01712.md"]
 ## 关联概念
 
 - [[2512.01712]]
+- [[TDDFT]]
 - [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

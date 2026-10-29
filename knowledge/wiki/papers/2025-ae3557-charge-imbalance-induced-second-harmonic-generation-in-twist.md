@@ -2,9 +2,9 @@
 title: "Charge-imbalance-induced second harmonic generation in twisted graphene"
 type: "papers"
 created: "2026-10-01T10:50:18Z"
-updated: "2026-10-01T10:54:45Z"
+updated: "2026-10-25T19:01:58Z"
 tags: ["t(1+2)LG", "扭转石墨烯", "二次谐波产生", "电荷失衡", "范霍夫奇点", "反演对称性破缺", "非线性光学", "莫尔超晶格", "双光子共振"]
-related: ["强场超快", "强场超快光学", "扭转电子学", "极端非线性", "莫尔超晶格", "非线性χ(2)"]
+related: ["层间耦合", "强场超快", "强场超快光学", "强场驱动", "扭转电子学", "极端非线性", "莫尔超晶格", "非线性χ(2)", "非线性光学"]
 source_raw: "2025-ae3557-charge-imbalance-induced-second-harmonic-generation-in-twist.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,16 +49,6 @@ review_status: "pending"
 - 原始材料：2025-ae3557-charge-imbalance-induced-second-harmonic-generation-in-twist.md
 - 蒸馏时间：2026-10-01T10:50:18Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场超快光学]]
-- [[扭转电子学]]
-- [[极端非线性]]
-- [[莫尔超晶格]]
-- [[非线性χ(2)]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +65,17 @@ review_status: "pending"
 **适用边界**：扭转角依赖未明确给出（vHs 位置/强度高度依赖扭转角——χ⁽²⁾ 共振峰位随扭转角演化、魔角附近是否非单调未探）；层间电荷失衡的直接测量（STM/输运/红外光谱等多重证据）未确认（SHG 为 χ⁽²⁾ 体平均探针）；强场极限（>10¹⁰ V/cm 量级）下电荷失衡是否被光场动态重塑、高阶谐波在 vHs 附近是否出现类似增强未讨论；温度与掺杂调控（vHs 共振对费米能级极敏感——电荷中性点附近 SHG 开关？）未提；层间电荷失衡机制的普适性（扭转双层-双层石墨烯/扭转 TMD 同质结）未验证。
 **代表作**：Charge-imbalance-induced second harmonic generation in twisted graphene（t(1+2)LG，vHs 共振 χ⁽²⁾，doi:10.1088/ae3557，2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[扭转电子学]]
+- [[极端非线性]]
+- [[莫尔超晶格]]
+- [[非线性χ(2)]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

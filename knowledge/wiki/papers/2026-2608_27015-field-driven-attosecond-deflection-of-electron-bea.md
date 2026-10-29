@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_27015-field-driven-attosecond-deflection-of-electron-bea"
 type: "papers"
 created: "2026-08-29T13:26:58Z"
-updated: "2026-09-26T05:00:35Z"
+updated: "2026-10-25T19:05:01Z"
 tags: []
-related: ["Berry曲率", "pump-probe", "强场超快"]
+related: ["Berry曲率", "pump-probe", "强场超快", "强场驱动", "量子几何", "非线性光学"]
 source_raw: "2026-2608.27015-field-driven-attosecond-deflection-of-electron-bea.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Field-driven attosecond deflection of electron beams at the position of planar foils
@@ -108,13 +104,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -133,3 +122,14 @@ digest_level: "fulltext"
 **适用边界**：经典点粒子近似（无自由-自由跃迁、多光子吸收/发射、Kapitza-Dirac/ponderomotive 效应、电子-电子相互作用、空间电荷——更高能量/更强场下量子修正重要）；单色平面波光源（真实脉冲 CEP/脉宽/啁啾需相干叠加处理）；样品横向无限/厚度均匀/表面完美理想化；未直接计算衍射图像（仅偏转角，未与布拉格强度/德拜-沃勒因子/传递函数耦合）；非线性光学响应与损伤阈值未讨论；材料覆盖有限（无二维材料/莫尔异质结/磁性薄膜/超表面）。
 **代表作**：arXiv:2608.27015。强场接口：低偏转配置（30 nm Si₃N₄、p 偏振、θ_laser ≈ 58–59°、θ_foil ≈ 32–33°）可直接用于阿秒电子衍射实验设计（保持 E ≈ 0.87E₀ 同时束偏转 < 0.1 mrad）；'材料-厚度-偏振-角度'设计表帮助 pump-probe 几何中优先选择伪影最低参数窗口；s 偏振线性 α ∝ E_center 可发展为阿秒时间分辨局域电场探针；三波模型可集成到实验规划脚本快速权衡光子能量/倾角/厚度。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

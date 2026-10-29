@@ -2,9 +2,9 @@
 title: "2024-2410_10949-fractionalized-altermagnets-from-neighboring-and-altermagnet"
 type: "papers"
 created: "2026-08-29T04:24:22Z"
-updated: "2026-09-28T04:58:30Z"
+updated: "2026-10-26T10:56:51Z"
 tags: []
-related: ["2410.10949", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
+related: ["2410.10949", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2410.10949-fractionalized-altermagnets-from-neighboring-and-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -242,17 +242,6 @@ SB理论和SU(2)规范理论从两条独立路径得到了完全一致的**不�
 
 **自旋液体拓扑性质的进一步分类**：论文识别了Z₂和U(1)自旋液体，但未深入讨论其拓扑序的细节（如anyon激发谱、拓扑熵等），这部分有进一步拓展的空间。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.10949]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -272,3 +261,21 @@ SB理论和SU(2)规范理论从两条独立路径得到了完全一致的**不�
 **适用边界**：零温/低温平均场水平（有限温度拓扑序稳定性未明）；简化棋盘模型向真实材料（Mn₅Si₃/CsCr₃Sb₅ 多轨道+SOC）推广未做；vison 激发谱与探测方式未给；实验方案（量子振荡+自旋分辨 ARPES）可行性未定量讨论。
 **代表作**：分数化交变磁统一框架（本文，arXiv 2410.10949）；SB 理论与 SU(2) 规范理论 IGG 互证。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.10949]]
+- [[CrSb]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

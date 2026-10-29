@@ -2,9 +2,9 @@
 title: "2026-2604_26871-ballistic-exciton-flow-driven-by-intertwined-exciton-electro"
 type: "papers"
 created: "2026-09-25T20:08:18Z"
-updated: "2026-09-28T04:59:43Z"
+updated: "2026-10-25T19:03:24Z"
 tags: []
-related: ["Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice", "arpes", "general-mos2-20260905", "强关联体系", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规"]
+related: ["Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice", "Berry 曲率", "arpes", "general-mos2-20260905", "强关联体系", "强场超快", "强场驱动", "电荷密度波", "莫尔超晶格", "谷极化", "量子几何", "量子度规"]
 source_raw: "2026-2604.26871-ballistic-exciton-flow-driven-by-intertwined-exciton-electro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -171,18 +171,6 @@ merged_from: ["wiki/papers/2604.26871.md"]
 - Purdue University QuPIDC publications list（确认提交至 Nature Materials）
 -缓存文件：`/Users/ll/.hermes/profiles/researcher/cache/web/arxiv.org-64184271f0.md`（含正文 Methods、DMRG 细节、参考文献）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice]]
-- [[arpes]]
-- [[general-mos2-20260905]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -200,3 +188,20 @@ merged_from: ["wiki/papers/2604.26871.md"]
 **适用边界**：1D 模型（2D 修正缺失）；页面提取限方法框架（弹道流/纠缠结果在正文）。
 **代表作**：本文（arXiv:2604.26871）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Ballistic Exciton Flow Driven by Intertwined Exciton-Electron Orders in a Moiré Superlattice]]
+- [[Berry 曲率]]
+- [[arpes]]
+- [[general-mos2-20260905]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

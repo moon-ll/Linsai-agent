@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2602_09399-simulation-of-the-space-charge-limited-current-den"
 type: "papers"
 created: "2026-08-29T16:35:37Z"
-updated: "2026-09-26T04:59:35Z"
+updated: "2026-10-24T10:59:40Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "强场驱动", "量子几何"]
 source_raw: "2026-2602.09399-simulation-of-the-space-charge-limited-current-den.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 时间变分脉冲注入下空间电荷限制电流密度的 PIC 模拟
@@ -100,11 +96,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -122,3 +113,11 @@ digest_level: "fulltext"
 **适用边界**：1D PIC（多维效应缺失）；页面提取限方法节（SCL 电流密度标度公式在结果）。
 **代表作**：本文（arXiv:2602.09399）；工具：VORPAL 4.2
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

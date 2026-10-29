@@ -2,9 +2,9 @@
 title: "2026-2605_23253-attosecond-shaping-of-high-current-pulsed-electron"
 type: "papers"
 created: "2026-08-29T15:29:23Z"
-updated: "2026-09-28T04:59:48Z"
+updated: "2026-10-26T18:55:11Z"
 tags: []
-related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2605.03794", "2606.31573", "Attosecond shaping of high-current pulsed electron beams", "Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
+related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2605.03794", "2606.31573", "Attosecond shaping of high-current pulsed electron beams", "Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline", "交变磁体", "圆二色性", "强场超快", "强场驱动", "莫尔超晶格", "贝叶斯反演", "量子几何", "阿秒科学", "阿秒脉冲串", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
 source_raw: "2026-2605.23253-attosecond-shaping-of-high-current-pulsed-electron.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -199,19 +199,6 @@ Gap: 此前阿秒电子脉冲的演示(如 BaWa++ 等)都是亚相对论 30 keV 
 - [arXiv 2605.23253](https://arxiv.org/abs/2605.23253)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-]]
-- [[2605.03794]]
-- [[2606.31573]]
-- [[Attosecond shaping of high-current pulsed electron beams]]
-- [[Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波自旋流作为交变磁自旋群对称性的动力学探针]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -235,3 +222,23 @@ Gap: 此前阿秒电子脉冲的演示(如 BaWa++ 等)都是亚相对论 30 keV 
 **适用边界**：谱仪 3.2 eV 分辨率无法直接分辨光子阶边带，束团宽度靠模型拟合反演；能量-时间啁啾未直接测量（大展宽束的振幅高于无啁啾模拟，归因于光周期内瞬时展宽窄）；膜片激光热致曲率引入角度相关延迟偏移（|α_yz|>1 mrad 时约 0.2 fs）；每微脉冲仍近单电子，每微脉冲多电子需中红外/远红外驱动或预聚束/THz 单色器。
 **代表作**：RIKEN 自建 37-keV 束线（arXiv 2605.23253）；方案上游：Morimoto & Baum 双膜 ponderomotive 调制理论；同域：Priebe/Kozák TEM 阿秒脉冲串、硅介电激光加速器微束团。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-]]
+- [[2605.03794]]
+- [[2606.31573]]
+- [[Attosecond shaping of high-current pulsed electron beams]]
+- [[Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline]]
+- [[交变磁体]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[贝叶斯反演]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[阿秒脉冲串]]
+- [[高次谐波自旋流作为交变磁自旋群对称性的动力学探针]]
+<!-- /linsai-wikilinks -->

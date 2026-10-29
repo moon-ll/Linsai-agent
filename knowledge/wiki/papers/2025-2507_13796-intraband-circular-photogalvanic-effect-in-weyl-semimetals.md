@@ -2,9 +2,9 @@
 title: "Weyl 半金属中带内圆光电流效应：半经典与量子结果的系统性差异"
 type: "papers"
 created: "2026-10-14T05:01:16Z"
-updated: "2026-10-14T05:01:16Z"
+updated: "2026-10-26T04:57:44Z"
 tags: ["Weyl半金属", "CPGE", "Berry曲率偶极", "侧跃", "skew散射", "强场超快", "非线性光学", "拓扑半金属"]
-related: ["Berry曲率", "Berry曲率光学响应", "光场 Weyl 节点探测", "强场超快", "强场驱动拓扑态", "拓扑材料THz谱学", "非线性光电流"]
+related: ["Berry curvature dipole", "Berry 曲率", "Berry曲率", "Berry曲率光学响应", "Weyl semimetal", "光场 Weyl 节点探测", "强场超快", "强场驱动", "强场驱动拓扑态", "拓扑材料THz谱学", "非线性光学", "非线性光电流"]
 source_raw: "2025-2507.13796-intraband-circular-photogalvanic-effect-in-weyl-semimetals.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -57,17 +57,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-14T04:58:42Z
 - 元数据状态：摘要字段为空（abstract: ""），正文核心信息仅来自标题级描述与摘要笔记（"半经典理论含 Berry 曲率偶极、侧跃和 skew 散射……"），数值结果、图表、结论细节未给出，**待获取全文 PDF 后补全。**
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Berry曲率光学响应]]
-- [[光场 Weyl 节点探测]]
-- [[强场超快]]
-- [[强场驱动拓扑态]]
-- [[拓扑材料THz谱学]]
-- [[非线性光电流]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +76,20 @@ review_status: "pending"
 **适用边界**：摘要级来源（abstract 空），差异大小/化学势-弛豫时间-频率标度/物理来源均未给出；半经典崩溃 vs 量子驱动收敛的强场行为开放；侧跃与 skew 散射相对权重的解析可分辨标度未给；带间-带内过渡区（抽运频率接近 Weyl 节点分离能）有效性边界未定；倾斜参数 β 对差异的放大效应值得验证。
 **代表作**：Golub & Ivchenko, arXiv:2507.13796 (2025), Intraband circular photogalvanic effect in Weyl semimetals
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature dipole]]
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Berry曲率光学响应]]
+- [[Weyl semimetal]]
+- [[光场 Weyl 节点探测]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场驱动拓扑态]]
+- [[拓扑材料THz谱学]]
+- [[非线性光学]]
+- [[非线性光电流]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-PhysRevLett_133_163201-time-delays-as-attosecond-probe-of-interelectronic-coherence"
 type: "papers"
 created: "2026-09-26T21:20:34Z"
-updated: "2026-10-10T10:54:27Z"
+updated: "2026-10-25T18:59:23Z"
 tags: []
-related: ["RABBITT", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "强场电离", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-PhysRevLett.133.163201-time-delays-as-attosecond-probe-of-interelectronic-coherence.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,8 +90,11 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[RABBIT]]
 - [[RABBITT]]
+- [[TDSE]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场电离]]
 - [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

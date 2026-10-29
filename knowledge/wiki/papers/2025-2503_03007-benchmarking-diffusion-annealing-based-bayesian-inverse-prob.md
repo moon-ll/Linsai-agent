@@ -2,9 +2,9 @@
 title: "Benchmarking Diffusion Annealing-Based Bayesian Inverse Problem Solvers"
 type: "papers"
 created: "2026-10-06T10:52:44Z"
-updated: "2026-10-06T10:54:42Z"
+updated: "2026-10-25T18:59:58Z"
 tags: ["贝叶斯逆问题", "扩散模型先验", "相位恢复", "逆问题基准", "扩散退火"]
-related: ["BIPSDA算法", "FROG", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学中的相位检索", "扩散模型作为科学先验", "阿秒瞬态测量反演"]
+related: ["BIPSDA算法", "FROG", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "强场超快光学中的相位检索", "扩散模型作为科学先验", "载波包络相位", "阿秒瞬态吸收", "阿秒瞬态测量反演"]
 source_raw: "2025-2503.03007-benchmarking-diffusion-annealing-based-bayesian-inverse-prob.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -57,17 +57,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-06T10:52:44Z
 - 备注：原始材料仅提供摘要级元数据，正文细节（具体数值、baseline、消融）尚未获取，待补全。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BIPSDA算法]]
-- [[FROG]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-- [[强场超快光学中的相位检索]]
-- [[扩散模型作为科学先验]]
-- [[阿秒瞬态测量反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +74,18 @@ review_status: "pending"
 **适用边界**：页面自注原文摘要为空（confidence 0.4）：baseline 清单、消融、具体数值均未获取；扩散先验是否会把不物理高频纹理'幻觉'进阿秒数据（物理约束注入问题）、后验校准是否准确、计算成本与阿秒实验吞吐量匹配（批量/蒸馏）、三类基准迁移性分析均待正文。
 **代表作**：Crafts & Villa, Benchmarking Diffusion Annealing-Based Bayesian Inverse Problem Solvers, arXiv:2503.03007 (2025)
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BIPSDA算法]]
+- [[FROG]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学中的相位检索]]
+- [[扩散模型作为科学先验]]
+- [[载波包络相位]]
+- [[阿秒瞬态吸收]]
+- [[阿秒瞬态测量反演]]
+<!-- /linsai-wikilinks -->

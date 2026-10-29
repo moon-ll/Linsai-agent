@@ -2,9 +2,9 @@
 title: "Moiré拓扑与非共线自旋轨道耦合——扭曲结构中的拓扑平带"
 type: "papers"
 created: "2026-09-27T12:01:11Z"
-updated: "2026-10-10T10:54:45Z"
+updated: "2026-10-24T11:01:51Z"
 tags: ["moiré拓扑", "非共线SOC", "平带", "Type-II-SOC", "HgI2/PbI2", "强场超快"]
-related: ["Type-II自旋轨道耦合", "arpes", "general-mos2-20260905", "moiré平带", "强场超快", "强场驱动拓扑相变", "拓扑绝缘体", "非共线自旋纹理"]
+related: ["Type-II自旋轨道耦合", "arpes", "general-mos2-20260905", "moiré平带", "层间耦合", "强场超快", "强场驱动", "强场驱动拓扑相变", "拓扑绝缘体", "非共线自旋纹理"]
 source_raw: "2026-2609.10720-moiré-topology-in-twisted-structures-with-noncollinear-spin.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -73,7 +73,9 @@ digest_level: "abstract"
 - [[arpes]]
 - [[general-mos2-20260905]]
 - [[moiré平带]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[强场驱动拓扑相变]]
 - [[拓扑绝缘体]]
 - [[非共线自旋纹理]]

@@ -2,9 +2,9 @@
 title: "Many-body enhancement of high-harmonic generation in monolayer MoS2"
 type: "papers"
 created: "2026-10-21T04:52:48Z"
-updated: "2026-10-21T04:57:50Z"
+updated: "2026-10-26T04:57:09Z"
 tags: ["HHG", "MoS2", "2D材料", "多体物理", "贝里曲率", "激子", "TD-aGW", "NatCommun"]
-related: ["三步模型", "半导体Bloch方程", "反常速度偶极", "强场超快", "莫尔超晶格", "谷电子学", "过渡金属硫族化合物", "非平衡格林函数", "高次谐波产生"]
+related: ["TDDFT", "三步模型", "半导体Bloch方程", "反常速度", "反常速度偶极", "强场超快", "莫尔超晶格", "谷极化", "谷电子学", "过渡金属硫族化合物", "非平衡格林函数", "高次谐波产生"]
 source_raw: "2024-2406.14320-many-body-enhancement-of-high-harmonic-generation-in-monolay.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -62,19 +62,6 @@ review_status: "pending"
 - 原始材料：2024-2406.14320-many-body-enhancement-of-high-harmonic-generation-in-monolay.md
 - 蒸馏时间：
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[半导体Bloch方程]]
-- [[反常速度偶极]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[谷电子学]]
-- [[过渡金属硫族化合物]]
-- [[非平衡格林函数]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +72,20 @@ review_status: "pending"
 **适用边界**：题录级（摘要字段为空，谐波阶范围/增强倍数/驱动参数/Berry-exciton 相对权重均未给）；TD-aGW 计算成本 O(N⁶) 级向莫尔超晶格的可扩展性未知；TD-aGW 与 SBE 的失效区间对比、out-of-plane 远场耦合效率估算均待全文。
 **代表作**：arXiv:2406.14320（Lee/Yue/Gaarde 等，Nat. Commun.）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[三步模型]]
+- [[半导体Bloch方程]]
+- [[反常速度]]
+- [[反常速度偶极]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+- [[谷极化]]
+- [[谷电子学]]
+- [[过渡金属硫族化合物]]
+- [[非平衡格林函数]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

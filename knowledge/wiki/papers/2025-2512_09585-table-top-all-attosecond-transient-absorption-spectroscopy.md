@@ -2,9 +2,9 @@
 title: "2025-2512_09585-table-top-all-attosecond-transient-absorption-spectroscopy"
 type: "papers"
 created: "2026-08-29T14:50:43Z"
-updated: "2026-09-28T04:59:15Z"
+updated: "2026-10-26T04:58:02Z"
 tags: []
-related: ["2512.09585", "Table-top all-attosecond transient absorption spectroscopy", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "瞬态吸收光谱", "自由电子激光"]
+related: ["2512.09585", "Table-top all-attosecond transient absorption spectroscopy", "XUV吸收光谱", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "强场驱动", "瞬态吸收光谱", "自由电子激光", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-2512.09585-table-top-all-attosecond-transient-absorption-spectroscopy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -261,9 +261,14 @@ attosecond science自2000年代初诞生以来，绝大多数泵浦-探测实验
 
 - [[2512.09585]]
 - [[Table-top all-attosecond transient absorption spectroscopy]]
+- [[XUV吸收光谱]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[瞬态吸收光谱]]
 - [[自由电子激光]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "1T-TaS2中晶格熵重整化Mott能隙的从头算分子动力学研究"
 type: "papers"
 created: "2026-10-12T18:52:17Z"
-updated: "2026-10-17T10:53:44Z"
+updated: "2026-10-24T04:55:52Z"
 tags: ["Mott能隙", "CDW", "晶格熵", "1T-TaS2", "从头算分子动力学", "强场超快"]
-related: ["Mott绝缘体", "arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动的晶格激发", "泵浦-探测光谱", "电荷密度波", "量子度规", "非平衡态相变"]
+related: ["Mott绝缘体", "arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "强场驱动的晶格激发", "泵浦-探测光谱", "电荷密度波", "相干声子", "量子度规", "非平衡态相变"]
 source_raw: "2024-1908.04455-renormalization-of-the-mott-gap-by-lattice-entropy-the-case.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -80,9 +80,11 @@ review_status: "pending"
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[强场驱动的晶格激发]]
 - [[泵浦-探测光谱]]
 - [[电荷密度波]]
+- [[相干声子]]
 - [[量子度规]]
 - [[非平衡态相变]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Chiral magnetic excitations and domain textures of g-wave altermagnets"
 type: "papers"
 created: "2026-10-02T04:54:35Z"
-updated: "2026-10-02T05:12:05Z"
+updated: "2026-10-26T10:57:14Z"
 tags: ["altermagnet", "g-wave", "chiral-magnon", "CrSb", "MnTe", "domain-wall", "ultrafast-magnetics"]
-related: ["altermagnet分类学", "交变磁体", "序参量超快读出", "强场 THz泵浦", "强场超快", "手性磁振子"]
+related: ["CrSb", "altermagnet分类学", "交变磁体", "序参量超快读出", "强场 THz泵浦", "强场超快", "手性磁振子", "自旋劈裂"]
 source_raw: "2025-2504.05241-chiral-magnetic-excitations-and-domain-textures-of-g-wave-al.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -41,16 +41,6 @@ MnTe 作为易面 g 波原型，其各向异性"改变了"劈裂——这个改�
 - **量子化磁矩的光学读出**：`k` 无关的量子化磁矩意味着 THz 磁谱（探测超快频率的 Faraday / Kerr 旋转）应能看到两条正磁谱分别贡献一个分立的磁振幅——这与之前对 d 波 altermagnet 的预期（动量依赖、可被带间跃迁调制）完全不同。需重新评估我对 altermagnet 磁振子谱学普遍特征的既有图像。
 - **畴壁作为超快可控单元**：CrSb 畴壁带磁这一点，使畴壁从"被动物理对象"升级为"主动可写元件"。具体
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[altermagnet分类学]]
-- [[交变磁体]]
-- [[序参量超快读出]]
-- [[强场 THz泵浦]]
-- [[强场超快]]
-- [[手性磁振子]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -69,3 +59,16 @@ MnTe 作为易面 g 波原型，其各向异性"改变了"劈裂——这个改�
 **适用边界**：摘要级：MnTe 易面单轴各向异性'改变'劈裂的具体方式（压制/重分配/反转）待全文；普适特征量是标量还是矢量未明；畴壁净磁化的取向依赖定量关系未给出。
 **代表作**：Kravchuk et al., Chiral magnetic excitations and domain textures of g-wave altermagnets, arXiv:2504.05241 (2025)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[altermagnet分类学]]
+- [[交变磁体]]
+- [[序参量超快读出]]
+- [[强场 THz泵浦]]
+- [[强场超快]]
+- [[手性磁振子]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

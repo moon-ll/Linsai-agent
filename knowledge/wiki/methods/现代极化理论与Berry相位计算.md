@@ -2,9 +2,9 @@
 title: "现代极化理论/Berry相位极化计算"
 type: "methods"
 created: "2026-09-19T14:00:57Z"
-updated: "2026-09-28T04:57:59Z"
+updated: "2026-10-24T11:03:55Z"
 tags: ["方法学", "type/method"]
-related: ["2503.17163", "2604.19661", "Berry曲率", "量子度规"]
+related: ["2503.17163", "2604.19661", "Berry 曲率", "Berry曲率", "量子几何", "量子几何张量", "量子度规"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -50,6 +50,9 @@ settled_count: 2
 
 - [[2503.17163]]
 - [[2604.19661]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

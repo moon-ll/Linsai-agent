@@ -2,9 +2,9 @@
 title: "2026-2604_00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa"
 type: "papers"
 created: "2026-09-26T21:33:59Z"
-updated: "2026-09-28T04:59:38Z"
+updated: "2026-10-26T10:58:23Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "量子度规"]
+related: ["arpes", "交变磁体", "层间耦合", "强场超快", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2026-2604.00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,14 +89,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +105,17 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法卡开头（能带/MAE 数值在后续）。
 **代表作**：本文（arXiv:2604.00412）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[交变磁体]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

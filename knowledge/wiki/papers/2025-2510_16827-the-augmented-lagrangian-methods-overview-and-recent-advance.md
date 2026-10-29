@@ -2,9 +2,9 @@
 title: "2025-2510_16827-the-augmented-lagrangian-methods-overview-and-recent-advance"
 type: "papers"
 created: "2026-09-26T23:54:15Z"
-updated: "2026-10-17T10:53:59Z"
+updated: "2026-10-24T10:58:35Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "量子几何反演", "量子度规"]
+related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场驱动", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2025-2510.16827-the-augmented-lagrangian-methods-overview-and-recent-advance.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -123,7 +123,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

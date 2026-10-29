@@ -2,9 +2,9 @@
 title: "ACORN分类流水线的不确定度量化与传播"
 type: "papers"
 created: "2026-10-13T18:52:23Z"
-updated: "2026-10-13T18:52:58Z"
+updated: "2026-10-24T04:57:58Z"
 tags: ["不确定度传播", "分类流水线", "光谱pipeline", "ACORN", "误差分析"]
-related: ["general-mos2-20260905", "光谱误差传播", "多步数据处理", "强场超快", "强场超快测量链"]
+related: ["general-mos2-20260905", "光谱误差传播", "多步数据处理", "强场电离", "强场超快", "强场超快测量链"]
 source_raw: "2025-2508.16518-uncertainty-quantification-and-propagation-for-acorn-a-class.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -43,15 +43,6 @@ review_status: "pending"
 - 原始材料：2025-2508.16518-uncertainty-quantification-and-propagation-for-acorn-a-class.md
 - 蒸馏时间：2026-10-13T18:52:23Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-mos2-20260905]]
-- [[光谱误差传播]]
-- [[多步数据处理]]
-- [[强场超快]]
-- [[强场超快测量链]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -70,3 +61,14 @@ review_status: "pending"
 **适用边界**：摘要级来源（confidence 0.4），具体 UQ 方法论（蒙特卡洛/解析 Jacobian/贝叶斯神经网络/温度缩放）未给出；分类任务向回归/反演的推广代价与适用范围（线性近似是否够）待核验；与 UQpy/CHAOS-NN/BackPACK 对比缺失；多步 UQ 的计算开销（在线诊断友好性）未评估。
 **代表作**：arXiv:2508.16518 (2025), Uncertainty quantification and propagation for ACORN: a classification pipeline
 *方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-mos2-20260905]]
+- [[光谱误差传播]]
+- [[多步数据处理]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快测量链]]
+<!-- /linsai-wikilinks -->

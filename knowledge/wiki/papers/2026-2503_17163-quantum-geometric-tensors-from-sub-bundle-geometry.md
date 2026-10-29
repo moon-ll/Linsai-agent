@@ -2,9 +2,9 @@
 title: "2026-2503_17163-quantum-geometric-tensors-from-sub-bundle-geometry"
 type: "papers"
 created: "2026-09-26T20:57:59Z"
-updated: "2026-09-28T04:59:23Z"
+updated: "2026-10-29T04:55:24Z"
 tags: []
-related: ["2503.17163", "强场超快", "莫尔超晶格", "量子几何反演"]
+related: ["2503.17163", "A", "B", "Berry 曲率", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量"]
 source_raw: "2026-2503.17163-quantum-geometric-tensors-from-sub-bundle-geometry.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,14 +88,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2503.17163]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -116,3 +108,19 @@ digest_level: "fulltext"
 **适用边界**：联络不能任意选取（必须由物理问题决定——弯曲时空/双曲材料由 Levi-Civita 联络与自旋结构确定）；shape 算符微分需借助任一无挠联络作中间计算（最终结果与之无关）；量子度量诱导的 G_μν 仅正半定、非参数空间真度量（是 CP^{n−1} 上 Fubini-Study 度量）；静态/半经典背景（强场驱动含时几何、Floquet 几何下曲率项的形式与可观测性未解决）；不定度规（pseudo-Hermitian/PT 对称）体系的 QGT 物理诠释与测量方案缺乏；非恒定秩投影/无限维纤维/Kähler 结构联系待挖。
 **代表作**：Oancea, Mieling & Palumbo, Quantum geometric tensors from sub-bundle geometry（arXiv:2503.17163，Quantum）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2503.17163]]
+- [[A]]
+- [[B]]
+- [[Berry 曲率]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[量子几何张量]]
+<!-- /linsai-wikilinks -->

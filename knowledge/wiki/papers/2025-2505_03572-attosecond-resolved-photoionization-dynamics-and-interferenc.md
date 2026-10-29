@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2505_03572-attosecond-resolved-photoionization-dynamics-and-interferenc"
 type: "papers"
 created: "2026-08-29T06:29:16Z"
-updated: "2026-09-26T04:58:43Z"
+updated: "2026-10-26T04:57:38Z"
 tags: []
-related: ["2505.03572", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2505.03572", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "圆二色性", "强场电离", "强场驱动", "强场高次谐波", "相干控制", "载波包络相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.03572-attosecond-resolved-photoionization-dynamics-and-interferenc.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:36Z"
 merged_from: ["wiki/papers/2505.03572.md"]
-
-
 ---
 
 # Attosecond-Resolved Photoionization Dynamics and Interference-Enhanced Photoelectron Circular Dichroism in Chiral Molecules
@@ -192,15 +188,6 @@ $$\Delta\tau_{f/b} \approx M \sin(\delta_{22} - \delta_{32}) \frac{|\beta_{32}A_
 
 **5. 与其他手性探测技术的比较**：PECD与强场高次谐波产生（HHG）中的手性信号存在竞争关系，两种方法在灵敏度、能量范围和界面兼容性方面的相对优劣值得系统性评估。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2505.03572]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -220,3 +207,22 @@ $$\Delta\tau_{f/b} \approx M \sin(\delta_{22} - \delta_{32}) \frac{|\beta_{32}A_
 **适用边界**：模型手性势为参数化四核简化体系（非真实分子）；偶极近似与单活跃电子框架，不含多电子关联的显式处理；结果依赖 XUV/IR 旋向组合，向真实分子外推需重新参数化。
 **代表作**：本文（arXiv:2505.03572）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2505.03572]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[TDSE]]
+- [[general-attosecond-streaking-20260822]]
+- [[圆二色性]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[相干控制]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

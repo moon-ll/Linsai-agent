@@ -2,9 +2,9 @@
 title: "2024-2406_17845-quantum-metric-in-step-response"
 type: "papers"
 created: "2026-09-26T12:43:52Z"
-updated: "2026-10-17T10:53:46Z"
+updated: "2026-10-25T18:58:35Z"
 tags: []
-related: ["2406.17845", "general-quantum-geometry-inversion-20260726", "交变磁体", "量子度规"]
+related: ["2406.17845", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "quantum metric", "交变磁体", "强场驱动", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2024-2406.17845-quantum-metric-in-step-response.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,7 +102,13 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2406.17845]]
+- [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[quantum metric]]
 - [[交变磁体]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

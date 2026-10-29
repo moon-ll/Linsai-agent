@@ -2,9 +2,9 @@
 title: "用生成式扩散模型预测隐含波动率曲面"
 type: "papers"
 created: "2026-10-19T10:50:56Z"
-updated: "2026-10-19T10:53:26Z"
+updated: "2026-10-24T04:58:24Z"
 tags: ["扩散模型", "条件生成", "流形约束", "跨领域方法迁移", "DDPM"]
-related: ["AR-FF-OC 分组", "去噪扩散概率模型", "强场超快", "强场超快信号反演", "条件生成建模", "流形上的扩散过程"]
+related: ["AR-FF-OC 分组", "去噪扩散概率模型", "强场超快", "强场超快信号反演", "条件生成建模", "流形上的扩散过程", "阿秒瞬态吸收"]
 source_raw: "2025-2511.07571-forecasting-implied-volatility-surface-with-generative-diffu.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -91,16 +91,6 @@ $$
 - arxiv_id: 2511.07571
 - deepxiv 评分:0.83
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[AR-FF-OC 分组]]
-- [[去噪扩散概率模型]]
-- [[强场超快]]
-- [[强场超快信号反演]]
-- [[条件生成建模]]
-- [[流形上的扩散过程]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -111,3 +101,15 @@ $$
 **适用边界**：应用领域为量化金融（非物理），向强场反问题（相容麦克斯韦流形上的太赫兹场重建、单发谱重建两级先验）的迁移仅为页面作者'借壳'设想、未经实现验证；题录级（摘要极简：流形约束是硬投影还是软惩罚、classifier-free guidance 还是显式 conditional denoiser、DDPM/DDIM 与采样步数均未明）；与 SABR/Heston 经典基准的对比未给。
 **代表作**：arXiv:2511.07571（deepxiv 评分 0.83）
 *方法卡回补 2026-10-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[AR-FF-OC 分组]]
+- [[去噪扩散概率模型]]
+- [[强场超快]]
+- [[强场超快信号反演]]
+- [[条件生成建模]]
+- [[流形上的扩散过程]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

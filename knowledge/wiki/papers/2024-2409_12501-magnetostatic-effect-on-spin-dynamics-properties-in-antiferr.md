@@ -2,9 +2,9 @@
 title: "2024-2409_12501-magnetostatic-effect-on-spin-dynamics-properties-in-antiferr"
 type: "papers"
 created: "2026-08-29T08:15:33Z"
-updated: "2026-09-28T04:58:28Z"
+updated: "2026-10-25T18:58:53Z"
 tags: []
-related: ["2409.12501", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2409.12501", "Berry 曲率", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "强场驱动", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "阿秒科学"]
 source_raw: "2024-2409.12501-magnetostatic-effect-on-spin-dynamics-properties-in-antiferr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -176,17 +176,6 @@ merged_from: ["wiki/papers/2409.12501.md"]
 - 基于 CrSBr 的**自旋逻辑器件**和**磁子器件**设计需考虑磁静力效应对共振频率的调控，可作为片上 THz 振荡器的可调谐信号源
 - 偶极自旋波（BVMSW/FVMSW）的传播特性可用于开发**磁子晶体管**或**自旋波波导**
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2409.12501]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -212,3 +201,21 @@ merged_from: ["wiki/papers/2409.12501.md"]
 **适用边界**：适用于弱层间交换、强磁化的 vdW 反铁磁（CrSBr 类 A 型序）；退磁场不可忽略——忽略偶极相互作用会低估交换场约 13%（与 Ref.16 对比）；dipolar 模式对样品尺寸与 CPW 几何高度敏感，微纳化后色散改变；HE 增大或 Ms 减小时 dipolar 与面内模式频率差缩小。
 **代表作**：Xu et al., Magnetostatic effect on spin dynamics properties in antiferromagnetic vdW material CrSBr（arXiv:2409.12501）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2409.12501]]
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

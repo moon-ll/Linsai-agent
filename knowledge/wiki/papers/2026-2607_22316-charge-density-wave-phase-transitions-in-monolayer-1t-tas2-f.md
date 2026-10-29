@@ -2,9 +2,9 @@
 title: "单层1T-TaS2中电荷密度波相变的通用机器学习分子动力学研究"
 type: "papers"
 created: "2026-10-12T18:54:33Z"
-updated: "2026-10-18T04:53:35Z"
+updated: "2026-10-24T11:01:08Z"
 tags: ["CDW", "1T-TaS2", "MLIP", "分子动力学", "手性畴", "强场超快关联"]
-related: ["1T-TaS2", "2607.22316", "2608.02456", "Real-time dynamics of the two-step charge-density-wave transition in bulk 1T-TaS2 精读笔记", "arpes", "general-quantum-geometry-inversion-20260726", "光致相变", "强场超快", "手性CDW畴", "电荷密度波", "通用机器学习势"]
+related: ["1T-TaS2", "2607.22316", "2608.02456", "Real-time dynamics of the two-step charge-density-wave transition in bulk 1T-TaS2 精读笔记", "arpes", "general-quantum-geometry-inversion-20260726", "光致相变", "层间耦合", "强场超快", "手性CDW畴", "电荷密度波", "通用机器学习势", "量子几何"]
 source_raw: "2026-2607.22316-charge-density-wave-phase-transitions-in-monolayer-1t-tas2-f.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -128,8 +128,10 @@ UMA-s-1p1 在 DFT benchmark 上达到后续有限温度模拟所需精度；大�
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[光致相变]]
+- [[层间耦合]]
 - [[强场超快]]
 - [[手性CDW畴]]
 - [[电荷密度波]]
 - [[通用机器学习势]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

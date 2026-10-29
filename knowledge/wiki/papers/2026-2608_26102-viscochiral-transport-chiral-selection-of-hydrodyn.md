@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_26102-viscochiral-transport-chiral-selection-of-hydrodyn"
 type: "papers"
 created: "2026-08-30T08:34:15Z"
-updated: "2026-09-26T05:00:35Z"
+updated: "2026-10-25T19:05:00Z"
 tags: []
-related: ["强场超快"]
+related: ["Berry 曲率", "强场超快", "强场驱动", "能谷极化", "谷极化", "量子几何"]
 source_raw: "2026-2608.26102-viscochiral-transport-chiral-selection-of-hydrodyn.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 黏手性输运：Berry 曲率对流体动力学涡旋的手性选择
@@ -139,11 +135,6 @@ $$\frac{d}{dt}\int_D \omega^2 d^2r \approx \frac{\Delta\eta_H}{\rho}\left[\omega
 - 在小均匀梯度 $\partial_y \eta_H / \rho = C$ 下，将涡旋场 $\omega_0(r) = (\Omega/2\pi a^2)e^{-r^2/(2a^2)}$ 作 $C$ 阶微扰，得到涡旋中心位移 $x^* = -C\rho a^2/(2\mu)$。
 - 关键结论：**Hall 黏度梯度把所有涡旋（无论手性正负）都向同一方向推**——这正是右腔室涡旋被推入主通道并被破坏、左腔室涡旋存活
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -165,3 +156,14 @@ $$\frac{d}{dt}\int_D \omega^2 d^2r \approx \frac{\Delta\eta_H}{\rho}\left[\omega
 **适用边界**：不可压缩极限与稳态假设；无滑移边界 + 抛物线入口剖面；η_H 用非相互作用公式（主要结论声称对相互作用系统成立但未证）；低 γ 下相图对 Re 不敏感（高 Re 未验）；单一 tanh 畴壁剖面（任意形状未系统）；二维流体力学（3D 未含）。
 **代表作**：Panigrahi & Nazaryan, Viscochiral transport: chiral selection of hydrodynamic vortices by Berry curvature（arXiv:2608.26102）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[能谷极化]]
+- [[谷极化]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

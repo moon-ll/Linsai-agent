@@ -2,9 +2,9 @@
 title: "2025-2512_17797-kerr-induced-non-gaussianity-of-ultrafast-bright-squeezed-va"
 type: "papers"
 created: "2026-08-29T05:01:05Z"
-updated: "2026-09-28T04:59:16Z"
+updated: "2026-10-26T10:57:56Z"
 tags: []
-related: ["2512.17797", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2512.17797", "CEP稳定", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "压缩态", "强场电离", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2512.17797-kerr-induced-non-gaussianity-of-ultrafast-bright-squeezed-va.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,16 +115,6 @@ DOI/编号：arXiv:2512.17797v1
 
 附注：全文取自 arXiv 官方 HTML 版（CC BY 4.0），正文、Methods（7.1 克尔相互作用的量子/经典模拟、7.2 BSV 量子退相干）与全部图注均已核对；补充材料（SI Section 1 光子数统计）未随 HTML 公开，涉及处按正文转述。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.17797]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -142,3 +132,22 @@ DOI/编号：arXiv:2512.17797v1
 **适用边界**：Kerr 相空间剪切近似忽略高阶导数项；损耗后压缩热态分解为近似表示；页面提取限方法节（非高斯性度量结果在正文）。
 **代表作**：本文（arXiv:2512.17797）；工具：QuTiP
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.17797]]
+- [[CEP稳定]]
+- [[bright squeezed vacuum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

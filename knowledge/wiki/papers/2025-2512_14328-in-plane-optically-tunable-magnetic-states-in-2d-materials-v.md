@@ -2,9 +2,9 @@
 title: "In-plane optically tunable magnetic states in 2D materials via tailored femtosecond laser driving"
 type: "papers"
 created: "2026-10-10T10:52:11Z"
-updated: "2026-10-10T10:54:35Z"
+updated: "2026-10-26T10:57:53Z"
 tags: ["papers", "强场超快", "全光磁性", "TD-SDFT", "双色场", "SOC", "BiH", "2D磁性"]
-related: ["Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "光电流注入磁矩", "全光磁 switching", "反常霍尔效应", "强场超快"]
+related: ["Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "光-磁耦合", "光电流注入磁矩", "全光磁 switching", "反常霍尔效应", "强场超快", "自旋劈裂", "高次谐波光谱学"]
 source_raw: "2025-2512.14328-in-plane-optically-tunable-magnetic-states-in-2d-materials-v.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -51,17 +51,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-10T10:52:11Z
 - 关联 proposal：general-berry-mnps3-rashba-20260816
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba自旋轨道耦合]]
-- [[光电流注入磁矩]]
-- [[全光磁 switching]]
-- [[反常霍尔效应]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +69,18 @@ review_status: "pending"
 **适用边界**：摘要级来源，双色场具体频率/相位比、场强、脉宽数值未给出；'三维控制'的可逆性（无外场辅助 ≥360° 旋转）与电子-声子退相干约束待验证；SOC 处理层级（全相对论 vs Pauli 平均场）对 Bi 等 5d 重元素定量预言影响大；结论对 BiH 对称性的依赖使推广到 MnPS₃/CrI₃ 等体系需统一判据。
 **代表作**：Liu et al., arXiv:2512.14328 (2025), In-plane optically tunable magnetic states in 2D materials via tailored femtosecond laser driving
 *方法卡回补 2026-10-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba自旋轨道耦合]]
+- [[光-磁耦合]]
+- [[光电流注入磁矩]]
+- [[全光磁 switching]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[自旋劈裂]]
+- [[高次谐波光谱学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2610_05895-bifurcation-of-laser-dressed-band-extrema-in-solid"
 type: "papers"
 created: "2026-10-13T04:52:33Z"
-updated: "2026-10-13T04:54:45Z"
+updated: "2026-10-25T19:05:29Z"
 tags: []
-related: ["arpes"]
+related: ["TDDFT", "TDSE", "arpes", "quantum metric", "强场驱动", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2026-2610.05895-bifurcation-of-laser-dressed-band-extrema-in-solid.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -169,11 +169,6 @@ $$\tilde\Delta_{10}(K_t)=\tilde\Delta_{10}(k_0)\big[1+\delta\mathbf{k}_0\cdot\bo
 ## 来源
 - 蒸馏自全文（deep-read），arXiv:2610.05895v1 [physics.atom-ph] 5 Oct 2026；A. V. Flegel, Liang-Wen Pi, Liang-You Peng, M. V. Frolov（2026）。全文在后段被截断，方法卡与结论参照可见主体段落（Sec. I–III B 与 Fig.1–2 数据）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -196,3 +191,15 @@ $$\tilde\Delta_{10}(K_t)=\tilde\Delta_{10}(k_0)\big[1+\delta\mathbf{k}_0\cdot\bo
 **适用边界**：单电子近似 + velocity gauge + 偶极近似；数值演示仅 1D KP 模型，2D/3D 材料待扩展；横向分叉（Eq.45 违反）原文主动声明超出范围需全张量分析；绝热/瞬时表象不适用 few-cycle 包络剧烈变化区（W_nn' 非绝热耦合系统包含为下一层）；临界场 vs 材料损伤阈值的比较依材料而异需 TDDFT 定量；与 Berry curvature/quantum metric/Chern 数的耦合未纳入——莫尔 flat-band 区 F^(cr) 显著下降的定量化为最关键后续。
 **代表作**：A. V. Flegel, Liang-Wen Pi, Liang-You Peng & M. V. Frolov, arXiv:2610.05895 (2026), Bifurcation of laser-dressed band extrema in solids under intense low-frequency fields
 *方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[TDSE]]
+- [[arpes]]
+- [[quantum metric]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

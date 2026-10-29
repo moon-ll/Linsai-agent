@@ -1,20 +1,18 @@
 ---
-
 title: "亚波长双各向异性共振器中的非对称高次谐波产生——Lindsay精读笔记"
 type: "papers"
 created: "2026-08-31T04:51:05Z"
-updated: "2026-09-26T05:00:10Z"
-tags: ["固体HHG", "纳米光子学", "Mie共振", "方向选择性谐波", "双各向异性", "强场超快"]
-related: ["Mie模式杂化", "ZnO晶向依赖HHG", "亚波长模式体积", "几何不对称HHG调控", "固体HHG对称性选择定则", "强场超快", "高次谐波产生"]
+updated: "2026-10-27T18:55:48Z"
+tags: ["固体HHG", "纳米光子学", "Mie共振", "方向选择性谐波", "双各向异性", "强场超快", "deepxiv-论文库", "深度解析", "nanostructured-solid-HHG"]
+related: ["Asymmetric high-harmonic generation from subwavelength bianisotropic resonators", "Mie模式杂化", "ZnO晶向依赖HHG", "pump-probe", "亚波长模式体积", "几何不对称HHG调控", "固体HHG对称性选择定则", "强场超快", "高次谐波产生"]
 source_raw: "2026-260708715-asymmetric-high-harmonic-generation-from-subw.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
+updated_at: "2026-10-27T12:47:42Z"
+merged_from: ["wiki/papers/2607.08715.md"]
 ---
 
 # 亚波长双各向异性共振器中的非对称高次谐波产生
@@ -68,17 +66,6 @@ review_status: "pending"
 - 原始材料：2026-260708715-asymmetric-high-harmonic-generation-from-subw.md
 - 蒸馏时间：2026-08-31T04:51:05Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Mie模式杂化]]
-- [[ZnO晶向依赖HHG]]
-- [[亚波长模式体积]]
-- [[几何不对称HHG调控]]
-- [[固体HHG对称性选择定则]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +83,84 @@ review_status: "pending"
 **适用边界**：摘要级页面（digest_level=abstract），各谐波不对称比是否相同、驱动场强、共振器材料（Si/GaAs/TiO₂）未给出、不虚构；bianisotropic 响应的波长/偏振依赖（宽带还是共振窄带）未确认；0.03 λ³ 场增强能否使单纳米结构达到强场 HHG 阈值（~10¹³-10¹⁴ W/cm²）未验证；共振器内部 HHG 与体材料 HHG 双通道的区分方案（谐波偏振分辨）未给；方向选择性 HHG 的相位/啁啾信息未讨论。
 **代表作**：Mathews/Zentgraf 组，亚波长双各向异性共振器中的非对称高次谐波产生（arXiv:2607.08715，2026）
 *方法卡回补 2026-10-03*
+
+## 合并自「Asymmetric high-harmonic generation from subwavelength bianisotropic resonators」
+
+# Asymmetric high-harmonic generation from subwavelength bianisotropic resonators
+
+**arXiv**: [2607.08715](https://arxiv.org/abs/2607.08715) | **方向**: nanostructured-solid-HHG
+
+## 深度解析
+
+### 研究问题（Research Question）
+
+Direction-selective HHG from a SINGLE subwavelength dielectric resonator. Prior metasurface work achieved asymmetric low-order (2nd/3rd) harmonic generation via dipolar bianisotropy (Kruk 2022 NP, Boroviks 2023); this work extends multipolar bianisotropy into the quadrupolar regime and applies it to genuine HHG (3rd/5th/7th orders). The asymmetry is introduced by refractive-index contrast (Si vs Si3N4 identical-diameter disks) rather than geometric shape asymmetry - a cleaner knob. Establishes bianisotropic nanoresonators as a new platform for controlling both enhancement AND directionality of solid HHG at the generation stage, complementing prior wavefront/chirality control.
+
+### 研究背景（Background）
+
+Four concrete interfaces with LinSai work. (1) MECHANISM TRANSFER to bulk crystals: ZnO (wurtzite, non-centrosymmetric, LinSai core material) already generates even harmonics; an index/geometry asymmetry along propagation (e.g. wedge, graded composition, or heterostructure stack) could induce forward-backward HHG asymmetry in a bulk-like platform without full nanofabrication - testing whether multipolar bianisotropy is a resonator-only effect or a general symmetry tool. (2) DIRECTION x ANGULAR-MOMENTUM: LinSai does valley-HHG where selection is in angular-momentum (spin) space; this paper breaks symmetry in propagation-direction space. A chiral bianisotropic resonator on MoS2/WSe2 could control BOTH simultaneously - valley-selective AND direction-selective HHG - a genuinely new observable. (3) MACROSCOPIC COHERENCE / PHASE MATCHING: LinSai cares about macroscopic coherence conditions; quadrupolar emission has different phase-matching than dipolar - the forward/backward asymmetry here is essentially a microscopic analog of direction-dependent phase matching, and the E_1 multipole-coupling framework could inform how multi-polar HHG emission phases add coherently in extended media. (4) MID-IR CONSTRAINT MITIGATION: this work uses 3-4 um OPA pump (LinSai's broken supply chain) BUT the key enabler is resonant field enhancement (mode volume 0.03*lambda^3, 3.47x intensity enhancement) - the design principle 'use high-Q Mie/BIC resonance to lower the HHG threshold so that accessible 800 nm few-cycle can drive solid HHG in a nanostructure' is directly importable to LinSai's lab and sidesteps the mid-IR problem entirely (cf Zalogina/Kruk Sci Adv 2023).
+
+### 研究方法（Methods）
+
+- Refractive-index-induced bianisotropy (Si/Si3N4 same diameter, different n) instead of geometric shape asymmetry - cleaner symmetry argument, scalable to other bilayer material combos.
+- Single-resonator platform (28 um spacing, individually addressable by focused beam) rather than metasurface array - isolates the physics from inter-resonator lattice coupling, enables clean forward/backward comparison by physically flipping the sample.
+- Combined theoretical framework: exact multipole decomposition (Alaee-Rockstuhl-Corbaton beyond long-wavelength) + T-matrix formalism with C_inf_v symmetry analysis + E_1 irreducible representation classification -> explains why forward couples to quadrupole and backward to dipole via symmetry-allowed off-diagonal T-matrix couplings.
+- 2D contrast colormap encoding: hue = F/B ratio direction, saturation = total brightness F+B (gray = noise/noise disregarded) - elegantly handles the div-by-noise artifact in purely ratio-based maps.
+
+### 主要发现与核心结论（Main Results）
+
+- Single Si/Si3N4 bilayer cylindrical resonator (diameter 1.77-2.20 um, Si height 1.21 um, Si3N4 height 0.9 um, on sapphire) generates 3rd/5th/7th harmonics with pronounced forward-backward asymmetry under mid-IR pump (2550-4250 nm, 242 fs, 1.49 MHz).
+- Geometric volume 0.12*lambda^3, optical mode volume 0.03*lambda^3; max forward-to-backward near-field density ratio 6.75; incident 290 GW/cm^2 -> volume-averaged ~1 TW/cm^2, hotspot peak ~7.67 TW/cm^2.
+- Mechanism: structural inversion-symmetry breaking along propagation axis -> C_inf_v point group, E_1 irreducible representation -> T-matrix acquires symmetry-allowed off-diagonal couplings -> forward excitation couples to electric+ magnetic QUADRUPOLE Mie modes (higher Q, tighter confinement -> stronger HHG), backward excitation couples predominantly to magnetic DIPOLE.
+- Max F/B contrast: 3rd harmonic = 30 (diam 1780 nm, pump 3605 nm); 5th harmonic = 55 (diam 1950 nm, pump 3700 nm). Max B/F contrast: 3rd = 12 (diam 2140 nm, 3184 nm); 5th = 13.3 (diam 2060 nm, 3900 nm).
+- Only ODD harmonics observed (centrosymmetric bulk Si/Si3N4); 3rd-harmonic and 5th-harmonic maximum-forward regions do NOT coincide - attributed to different Mie resonance structure at harmonic wavelengths plus a-Si bandgap absorption affecting 5th more than 3rd.
+- 7th harmonic only observable at optimal resonance geometry (diam 2.1 um), otherwise below detection.
+
+### 潜在研究方向（Future Directions）
+
+- Extend to higher harmonic orders (beyond 7th) via higher-Q modes (quasi-BIC) or field-enhancement engineering - pathway to sub-wavelength EUV/attosecond directional sources.
+- Non-centrosymmetric resonator materials (GaAs, GaP, ZnO, LiNbO3) -> simultaneous odd+even harmonic directional control, richer symmetry breaking.
+- Time-resolved bianisotropic HHG: direction asymmetry vs pump-probe delay could reveal attosecond dynamics of multipole coupling.
+- Array the resonators into a metasurface -> directional EUV beam shaping, asymmetric image generation in HHG regime (extending Kruk 2022 NP from parametric to nonperturbative).
+- Dynamic/active control: embed phase-change (VO2, ref 25 already used for nonreciprocity) or electro-optic material -> switchable HHG directionality.
+- Combine bianisotropy (propagation-direction selection) with chirality (spin/angular-momentum selection) -> dual-axis selective HHG, potentially valley-resonant in chiral metasurfaces on TMD.
+
+### 来源
+
+- [arXiv 2607.08715](https://arxiv.org/abs/2607.08715)
+- 导入自 hermes 深度分析（2026-09-26T04:40:45Z）
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：折射率对比双各向异性（Si/Si₃N₄ 同直径）+ 单谐振器平台 + 多极分解（Alaee-Rockstuhl-Corbaton）+ T-matrix C∞v 对称分析 + E₁ 不可约表示分类（亚波长双各向异性谐振器的非对称 HHG）
+
+**原理**：单个亚波长介质谐振器的方向选择性 HHG——双各向异性由折射率对比（Si vs Si₃N₄ 同直径圆盘）而非几何形状不对称引入（更干净对称性论证）；机制——传播轴结构反演对称破缺 → C∞v 点群 E₁ 不可约表示 → T-matrix 获得对称允许非对角耦合 → 前向激发耦合到电磁四极 Mie 模（更高 Q、更紧束缚 → 更强 HHG）、后向激发主要耦合到磁偶极；仅观测到奇次谐波（中心对称体 Si/Si₃N₄）；3 次与 5 次谐波最大前向区不重合（归因于谐波波长处不同 Mie 共振结构 + a-Si 带隙吸收对 5 次影响更大）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 谐振器结构 | 直径 1.77–2.20 µm、Si 高 1.21 µm、Si₃N₄ 高 0.9 µm（蓝宝石衬底）；28 µm 间距单谐振器平台（逐一寻址、物理翻转样品实现干净前/后向对比） | 研究方法/主要发现 |
+| 泵浦参数 | 中红外 2550–4250 nm、242 fs、1.49 MHz | 主要发现 |
+| 场增强 | 几何体积 0.12λ³、光学模式体积 0.03λ³；近场密度前/后比最大 6.75；入射 290 GW/cm² → 体积平均 ~1 TW/cm²、热点峰值 ~7.67 TW/cm² | 主要发现 |
+| 方向对比度 | 3 次谐波 F/B 最大 30（直径 1780 nm、泵浦 3605 nm）；5 次 F/B 最大 55（1950 nm/3700 nm）；B/F 最大 12（2140 nm/3184 nm）与 13.3（2060 nm/3900 nm） | 主要发现 |
+| 7 次谐波 | 仅在最优共振几何（直径 2.1 µm）可观测，否则低于探测阈值 | 主要发现 |
+
+**适用边界**：仅奇次谐波（中心对称体 Si/Si₃N₄——非中心对称谐振器材料 GaAs/GaP/ZnO/LiNbO₃ 可同时奇偶谐波方向控制待做）；7 次谐波仅窄共振窗口可观测；更高阶（>7 次）需准 BIC 高 Q 模式或场增强工程；时分辨双各向异性 HHG（方向不对称 vs 泵浦-探测延迟揭示多极耦合阿秒动力学）开放；阵列化方向 EUV 束整形与动态主动控制（相变材料 VO₂/电光切换）开放；与手性（自旋/角动量选择）组合的双轴选择性 HHG 潜在但未演示。
+**代表作**：Mathew, Jangid, Aschwanden, Koppeler, Zentgraf & Kruk, Asymmetric high-harmonic generation from subwavelength bianisotropic resonators（arXiv:2607.08715）
+*方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Asymmetric high-harmonic generation from subwavelength bianisotropic resonators]]
+- [[Mie模式杂化]]
+- [[ZnO晶向依赖HHG]]
+- [[pump-probe]]
+- [[亚波长模式体积]]
+- [[几何不对称HHG调控]]
+- [[固体HHG对称性选择定则]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Pulse-duration-sensitive high harmonics in chiral topological Weyl semimetal RhSi"
 type: "papers"
 created: "2026-10-03T18:51:51Z"
-updated: "2026-10-10T10:54:40Z"
+updated: "2026-10-26T04:58:20Z"
 tags: ["HHG", "Weyl半金属", "RhSi", "TDDFT", "手性拓扑", "强场超快", "多带耦合"]
-related: ["Weyl半金属", "general-ssh-weyl-20260920", "多带耦合HHG", "强场超快", "手性拓扑材料", "脉冲持续时间依赖", "高次谐波产生"]
+related: ["Berry 曲率", "TDDFT", "Weyl semimetal", "Weyl半金属", "general-ssh-weyl-20260920", "含时密度泛函", "多带耦合HHG", "强场超快", "手性拓扑材料", "脉冲持续时间依赖", "高次谐波产生"]
 source_raw: "2026-2603.29641-pulse-duration-sensitive-high-harmonics-in-chiral-topologica.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -74,8 +74,12 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[TDDFT]]
+- [[Weyl semimetal]]
 - [[Weyl半金属]]
 - [[general-ssh-weyl-20260920]]
+- [[含时密度泛函]]
 - [[多带耦合HHG]]
 - [[强场超快]]
 - [[手性拓扑材料]]

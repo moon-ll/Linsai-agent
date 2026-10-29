@@ -2,9 +2,9 @@
 title: "On-the-fly Machine Learned Force Fields for Warm Dense Matter Simulations（温密物质在线机器学习力场模拟）"
 type: "papers"
 created: "2026-10-18T10:51:29Z"
-updated: "2026-10-18T10:54:04Z"
+updated: "2026-10-24T04:55:58Z"
 tags: ["机器学习力场", "温密物质", "分子动力学", "DFT", "贝叶斯线性回归", "强场模拟", "计算物理"]
-related: ["pump-probe", "从头算分子动力学", "机器学习势函数", "温密物质", "激光等离子体", "相位匹配", "高次谐波产生"]
+related: ["pump-probe", "从头算分子动力学", "强场电离", "机器学习势函数", "温密物质", "激光等离子体", "相位匹配", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2024-2402.13450-on-the-fly-machine-learned-force-fields-for-warm-dense-matte.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -60,17 +60,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-18T10:51:29Z
 - arXiv ID：2402.13450
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[从头算分子动力学]]
-- [[机器学习势函数]]
-- [[温密物质]]
-- [[激光等离子体]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +70,17 @@ review_status: "pending"
 **适用边界**：摘要级；是否显式处理激光场下的非平衡电子激发未明（否则仅为'被动冷却段'工具）；训练数据对 WDM 相空间的代表性、与 X 射线 Thomson 散射等实验的对比未给；可变氧化态/电离处理与高 Z 金属体系验证情况未知。
 **代表作**：arXiv:2402.13450
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[从头算分子动力学]]
+- [[强场电离]]
+- [[机器学习势函数]]
+- [[温密物质]]
+- [[激光等离子体]]
+- [[相位匹配]]
+- [[阿秒瞬态吸收]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

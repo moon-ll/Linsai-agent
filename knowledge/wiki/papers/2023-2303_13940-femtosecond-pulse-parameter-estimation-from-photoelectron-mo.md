@@ -2,9 +2,9 @@
 title: "Femtosecond pulse parameter estimation from photoelectron momenta using machine learning"
 type: "papers"
 created: "2026-10-15T18:54:31Z"
-updated: "2026-10-17T10:53:43Z"
+updated: "2026-10-25T18:57:46Z"
 tags: ["强场电离", "光电子动量谱", "机器学习", "CNN", "脉冲反演", "全息干涉", "深紫外-论文库"]
-related: ["FROG", "general-quantum-geometry-inversion-20260726", "光电子全息", "少周期脉冲重建", "强场电离脉冲诊断", "强场超快", "相位匹配", "量子几何反演"]
+related: ["FROG", "TDSE", "general-quantum-geometry-inversion-20260726", "光电子全息", "少周期脉冲重建", "强场电离", "强场电离脉冲诊断", "强场超快", "相位匹配", "载波包络相位", "量子几何", "量子几何反演"]
 source_raw: "2023-2303.13940-femtosecond-pulse-parameter-estimation-from-photoelectron-mo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -85,11 +85,15 @@ review_status: "pending"
 ## 关联概念
 
 - [[FROG]]
+- [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[光电子全息]]
 - [[少周期脉冲重建]]
+- [[强场电离]]
 - [[强场电离脉冲诊断]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

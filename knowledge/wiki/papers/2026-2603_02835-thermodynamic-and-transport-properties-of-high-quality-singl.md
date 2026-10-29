@@ -2,9 +2,9 @@
 title: "2026-2603_02835-thermodynamic-and-transport-properties-of-high-quality-singl"
 type: "papers"
 created: "2026-08-29T09:18:31Z"
-updated: "2026-09-28T04:59:34Z"
+updated: "2026-10-26T10:58:18Z"
 tags: []
-related: ["2603.02835", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2603.02835", "Berry 曲率", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2603.02835-thermodynamic-and-transport-properties-of-high-quality-singl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,16 +144,6 @@ CrSb 是一种高性能交变磁体（altermagnet），理论预测其具有巨�
 
 **来源**：arXiv:2603.02835v2, Phys. Rev. Materials 10, 063402 (2026)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.02835]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -172,3 +162,23 @@ CrSb 是一种高性能交变磁体（altermagnet），理论预测其具有巨�
 **适用边界**：页面提取限方法节（T_N/比热跳变等数值在结果）；自熔剂法条件为本组优化（跨炉移植需重调）。
 **代表作**：本文（arXiv:2603.02835）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.02835]]
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[范德华异质结]]
+- [[莫尔超晶格]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

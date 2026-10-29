@@ -2,9 +2,9 @@
 title: "2026-2606_11395-pulse-duration-scaling-of-ultrafast-laser-induced-damage-thr"
 type: "papers"
 created: "2026-08-29T11:29:59Z"
-updated: "2026-09-28T04:59:55Z"
+updated: "2026-10-24T11:00:36Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2606.11395-pulse-duration-scaling-of-ultrafast-laser-induced-damage-thr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,12 +68,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +87,12 @@ digest_level: "fulltext"
 **适用边界**：未含电子-晶格耦合与力学效应（双温模型待引入；10 fs 预测可能因多区域高压瞬态超过拉伸强度而略高估）；α 同时依赖带隙与结构场分布，跨材料/结构统一超快标度律难以建立（建议按损伤起始材料分类建表）；短脉冲宽带使热点弥散化的机制未定量；仅三种代表性设计、拓扑优化空间未探。
 **代表作**：Su & Chowdhury（arXiv 2606.11395，混合光栅脉宽标度）。应用接口：PW 级压缩光栅在不同脉宽下的安全注量评估（如 30 fs vs 100 fs）——HHG/中红外强场驱动链路的直接工程参考；FDTD+电离模型可迁移至光栅化/周期性样品的强场响应模拟。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

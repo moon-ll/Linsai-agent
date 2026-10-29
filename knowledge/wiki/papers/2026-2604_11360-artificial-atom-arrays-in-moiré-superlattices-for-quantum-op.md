@@ -2,9 +2,9 @@
 title: "2026-2604_11360-artificial-atom-arrays-in-moiré-superlattices-for-quantum-op"
 type: "papers"
 created: "2026-08-29T08:51:19Z"
-updated: "2026-09-28T04:59:40Z"
+updated: "2026-10-25T19:03:11Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2604.11360-artificial-atom-arrays-in-moiré-superlattices-for-quantum-op.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,12 +62,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +72,15 @@ digest_level: "fulltext"
 **适用边界**：页面为摘要级题录（70 行）；不虚构参数。
 **代表作**：本文（arXiv:2604.11360）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

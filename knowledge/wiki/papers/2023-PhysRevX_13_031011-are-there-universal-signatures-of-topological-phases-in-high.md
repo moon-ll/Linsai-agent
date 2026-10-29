@@ -2,9 +2,9 @@
 title: "HHG中拓扑相是否存在通用光谱签名？——TDDFT系统研究的否定回答"
 type: "papers"
 created: "2026-09-29T10:51:27Z"
-updated: "2026-10-03T10:55:26Z"
+updated: "2026-10-26T04:56:57Z"
 tags: ["高次谐波产生", "拓扑相变", "TDDFT", "强场超快", "光谱诊断"]
-related: ["key-transient-quantum-phase-optical-20260726", "含时密度泛函", "强关联体系", "强场超快", "拓扑物态", "拓扑绝缘体", "瞬态拓扑相干光谱", "高次谐波产生", "高次谐波产生 HHG"]
+related: ["Berry 曲率", "TDDFT", "key-transient-quantum-phase-optical-20260726", "含时密度泛函", "圆二色性", "强关联体系", "强场超快", "强场超快探测", "拓扑物态", "拓扑绝缘体", "瞬态拓扑相干光谱", "瞬态量子相位", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2023-PhysRevX.13.031011-are-there-universal-signatures-of-topological-phases-in-high.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -51,19 +51,6 @@ review_status: "pending"
 - 原始材料：2023-PhysRevX.13.031011-are-there-universal-signatures-of-topological-phases-in-high.md
 - 蒸馏时间：2026-09-29T10:51:27Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[含时密度泛函]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[拓扑物态]]
-- [[拓扑绝缘体]]
-- [[瞬态拓扑相干光谱]]
-- [[高次谐波产生]]
-- [[高次谐波产生 HHG]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +67,22 @@ review_status: "pending"
 **适用边界**：平衡态框架——瞬态（非平衡）拓扑相变与平衡态在 HHG 中的表现差异留待后续；材料家族内部是否有亚通用签名、轨道分辨/偏振分辨谐波能否提供非通用额外通道未充分讨论；多体效应（关联导致的拓扑相变）超出 TDDFT 描述能力、强关联体系结论是否成立存疑；与 Baykusheva/Plaja/Lemell 等声称'看到 HHG 拓扑信号'实验的冲突调和为值得追踪的文献清单；TDDFT + HHG 全电子计算建议找 ab initio 合作者做对照而非只做现象学解释。
 **代表作**：Neufeld, Hübener, Rubio 组, Are there universal signatures of topological phases in high-harmonic generation? Probably not.（TDDFT，PRX 13, 031011, 2023）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[TDDFT]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[含时密度泛函]]
+- [[圆二色性]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[拓扑物态]]
+- [[拓扑绝缘体]]
+- [[瞬态拓扑相干光谱]]
+- [[瞬态量子相位]]
+- [[高次谐波产生]]
+- [[高次谐波产生 HHG]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2506_10038-ambient-diffusion-omni-training-good-models-with-bad-data"
 type: "papers"
 created: "2026-09-26T13:21:00Z"
-updated: "2026-10-03T10:55:33Z"
+updated: "2026-10-25T19:00:28Z"
 tags: []
-related: ["2506.10038", "强场超快", "莫尔超晶格"]
+related: ["2506.10038", "TDSE", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2025-2506.10038-ambient-diffusion-omni-training-good-models-with-bad-data.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,6 +132,10 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2506.10038]]
+- [[TDSE]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Altermagnetic Weyl半金属CrSb表面拓扑能带的ARPES证据"
 type: "papers"
 created: "2026-10-11T12:00:53Z"
-updated: "2026-10-11T12:05:48Z"
+updated: "2026-10-26T10:57:02Z"
 tags: ["altermagnetism", "Weyl半金属", "拓扑表面态", "ARPES", "CrSb", "强场超快", "deepxiv"]
-related: ["Weyl半金属", "arpes", "general-order-parameter-ultrafast-readout-20260727", "g波自旋劈裂", "交变磁", "交变磁体", "序参量超快读取", "强场超快", "拓扑表面态", "超快磁有序探测"]
+related: ["CrSb", "Weyl semimetal", "Weyl半金属", "arpes", "general-order-parameter-ultrafast-readout-20260727", "g波自旋劈裂", "交变磁", "交变磁体", "序参量超快读取", "强场超快", "强场驱动", "拓扑表面态", "时间分辨ARPES", "自旋劈裂", "超快磁有序探测"]
 source_raw: "2025-2407.12603-signature-of-topological-surface-bands-in-altermagnetic-weyl.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -64,20 +64,6 @@ CrSb作为交变磁Weyl半金属被ARPES确认，这是把"交变磁"从理论�
 - 所属项目：NSFC-强场超快；候选提案 general-order-parameter-ultrafast-readout-20260727
 - 蒸馏时间：2026-10-11T12:00:53Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Weyl半金属]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[g波自旋劈裂]]
-- [[交变磁]]
-- [[交变磁体]]
-- [[序参量超快读取]]
-- [[强场超快]]
-- [[拓扑表面态]]
-- [[超快磁有序探测]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +82,23 @@ CrSb作为交变磁Weyl半金属被ARPES确认，这是把"交变磁"从理论�
 **适用边界**：摘要级来源，自旋劈裂能量/Weyl 节点位置与间距/表面态色散/奈尔温度均未给出；g 波劈裂振幅与符号的动量演化需 trARPES 类时间分辨手段才能读出（序参量超快读取提案的切入点）；强场驱动瞬时 Weyl 节点湮灭/产生的偏振-对称性匹配条件未验证。
 **代表作**：arXiv:2407.12603 (2025), Signature of topological surface bands in altermagnetic Weyl semimetal CrSb（score_deepxiv 0.86）
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[Weyl semimetal]]
+- [[Weyl半金属]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[g波自旋劈裂]]
+- [[交变磁]]
+- [[交变磁体]]
+- [[序参量超快读取]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑表面态]]
+- [[时间分辨ARPES]]
+- [[自旋劈裂]]
+- [[超快磁有序探测]]
+<!-- /linsai-wikilinks -->

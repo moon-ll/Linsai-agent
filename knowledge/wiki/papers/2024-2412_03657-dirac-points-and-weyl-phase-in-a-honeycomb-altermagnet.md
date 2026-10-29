@@ -2,9 +2,9 @@
 title: "蜂窝反铁磁体中的Dirac点与Weyl相"
 type: "papers"
 created: "2026-10-14T18:50:30Z"
-updated: "2026-10-14T18:52:48Z"
+updated: "2026-10-26T10:56:56Z"
 tags: ["altermagnet", "Dirac点", "Weyl节点", "拓扑相变", "手性边缘态", "霍尔响应", "无SOC自旋分裂", "强场超快关联"]
-related: ["Berry-phase", "MnPS3", "Rashba", "altermagnetism", "chiral-edge-states", "honeycomb-lattice", "pump-probe", "spontaneous-Hall-effect", "symmetry-protected-nodes", "强场超快"]
+related: ["Berry 曲率", "Berry-phase", "MnPS3", "Rashba", "altermagnetism", "chiral-edge-states", "honeycomb-lattice", "pump-probe", "spontaneous-Hall-effect", "symmetry-protected-nodes", "圆二色性", "强场超快", "强场超快探测", "自旋劈裂"]
 source_raw: "2024-2412.03657-dirac-points-and-weyl-phase-in-a-honeycomb-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,20 +68,6 @@ review_status: "pending"
 - 关联提案：`general-berry-mnps3-rashba-20260816`
 - 关联项目：NSFC-强场超快
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry-phase]]
-- [[MnPS3]]
-- [[Rashba]]
-- [[altermagnetism]]
-- [[chiral-edge-states]]
-- [[honeycomb-lattice]]
-- [[pump-probe]]
-- [[spontaneous-Hall-effect]]
-- [[symmetry-protected-nodes]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -101,3 +87,22 @@ review_status: "pending"
 **适用边界**：摘要级来源，d/g/i-wave 对称类未声明（决定 spin texture 角动量结构与 HHG 偏振指纹）；Dirac/Weyl 节点是共存还是参数调控转化未明；自发霍尔是 Berry curvature 主导还是其他机制未判；温度/无序稳定性与 Néel 温度以上行为未知；是否对应真实材料（或仅模型）未声明；PDF 未获取。
 **代表作**：Menghan Zhang et al., arXiv:2412.03657 (2024), Dirac points and Weyl phase in a honeycomb altermagnet
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry-phase]]
+- [[MnPS3]]
+- [[Rashba]]
+- [[altermagnetism]]
+- [[chiral-edge-states]]
+- [[honeycomb-lattice]]
+- [[pump-probe]]
+- [[spontaneous-Hall-effect]]
+- [[symmetry-protected-nodes]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2503_04373-self-consistent-tensor-network-method-for-correlated-super-m"
 type: "papers"
 created: "2026-09-26T12:12:18Z"
-updated: "2026-10-04T04:54:17Z"
+updated: "2026-10-24T10:57:31Z"
 tags: []
-related: ["2503.04373", "高次谐波产生"]
+related: ["2503.04373", "强场驱动", "量子几何", "高次谐波产生"]
 source_raw: "2025-2503.04373-self-consistent-tensor-network-method-for-correlated-super-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,5 +85,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2503.04373]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

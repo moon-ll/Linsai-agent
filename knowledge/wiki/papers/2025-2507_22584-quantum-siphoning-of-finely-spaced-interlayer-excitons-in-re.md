@@ -2,9 +2,9 @@
 title: "2025-2507_22584-quantum-siphoning-of-finely-spaced-interlayer-excitons-in-re"
 type: "papers"
 created: "2026-08-29T06:21:41Z"
-updated: "2026-10-23T18:56:23Z"
+updated: "2026-10-25T19:00:46Z"
 tags: []
-related: ["二次谐波产生", "光致相变", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["二次谐波产生", "光致相变", "强场泵浦-探测", "强场超快", "强场驱动", "莫尔超晶格", "谷极化", "赝磁场", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2507.22584-quantum-siphoning-of-finely-spaced-interlayer-excitons-in-re.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -157,7 +157,14 @@ digest_level: "fulltext"
 
 - [[二次谐波产生]]
 - [[光致相变]]
+- [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[赝磁场]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2510_08066-valley-polarization-of-graphene-via-the-saddle-point"
 type: "papers"
 created: "2026-09-27T00:02:44Z"
-updated: "2026-09-27T04:58:27Z"
+updated: "2026-10-25T19:01:15Z"
 tags: []
-related: ["强场超快"]
+related: ["TDDFT", "层间耦合", "强场超快", "强场驱动", "能谷极化", "谷极化", "赝磁场", "载波包络相位", "量子几何"]
 source_raw: "2025-2510.08066-valley-polarization-of-graphene-via-the-saddle-point.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 石墨烯鞍点谷极化：双频线偏振光脉冲驱动方案
@@ -109,11 +105,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -131,3 +122,17 @@ digest_level: "fulltext"
 **适用边界**：页面提取限脉冲方案与 TB 开头（TDDFT 参数与谷极化度数值在后续）；动量位移条件为最小振幅（更大振幅非理想回转）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2510.08066）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[能谷极化]]
+- [[谷极化]]
+- [[赝磁场]]
+- [[载波包络相位]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

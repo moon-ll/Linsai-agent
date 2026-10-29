@@ -1,27 +1,19 @@
 ---
-
-
-
 title: "Néel 自旋轨道矩驱动的反铁磁共振巨响应与谐波产生"
 type: "papers"
 created: "2026-08-28T12:16:59Z"
-updated: "2026-09-26T04:58:50Z"
+updated: "2026-10-26T18:54:54Z"
 tags: ["反铁磁自旋动力学", "Néel自旋轨道矩", "高次谐波", "非线性磁学", "超快磁光", "THz自旋电子学"]
-related: ["2506.22974", "Néel-torque NSOT", "general-new-idea-20260822", "交变磁体", "反铁磁共振AFMR", "强场THz驱动磁动力学", "磁高次谐波产生", "超快自旋泵浦", "高次谐波产生"]
+related: ["2506.22974", "5-11", "Berry 曲率", "Néel-torque NSOT", "general-new-idea-20260822", "交变磁体", "反铁磁共振AFMR", "层间耦合", "强场THz驱动", "强场THz驱动磁动力学", "强场驱动", "相干控制", "磁高次谐波产生", "自旋劈裂", "自旋泵浦", "超快自旋泵浦", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2506.22974-giant-response-and-harmonic-generation-in-néel-torque-antife.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
-aliases: ["10.1103/PhysRevLett.135.226702"]
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+aliases: ["10.1103/PhysRevLett.135.226702"]
 updated_at: "2026-09-25T15:42:44Z"
 merged_from: ["wiki/papers/2506.22974.md"]
-
-
-
 ---
 
 # Néel 自旋轨道矩驱动的反铁磁共振巨响应与谐波产生
@@ -118,19 +110,6 @@ merged_from: ["wiki/papers/2506.22974.md"]
 
 来源：[arXiv:2506.22974](https://arxiv.org/abs/2506.22974) | [Phys. Rev. Lett. 135, 226702 (2025)](https://doi.org/10.1103/PhysRevLett.135.226702)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2506.22974]]
-- [[Néel-torque NSOT]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[反铁磁共振AFMR]]
-- [[强场THz驱动磁动力学]]
-- [[磁高次谐波产生]]
-- [[超快自旋泵浦]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -152,3 +131,26 @@ merged_from: ["wiki/papers/2506.22974.md"]
 **适用边界**：纯理论工作（RKKY 双层与交叉阵列器件未实验验证）；弱扰动限制 |h| ≪ 0.18 T，强驱动下 Suhl 不稳定性规避与磁振子-磁振子散射未定量；谐波展开仅至三阶（更高阶与级联非线性未含）；T=0 极限（Néel 温度附近序参量涨落对增益的重整未处理）；PT 对称强 SOC 候选材料的 NSOT 强度定标是关键瓶颈；示例频率仅 ~0.1 THz。
 **代表作**：Deng & Cheng, Giant Response and Harmonic Generation in Néel-Torque Antiferromagnetic Resonance（arXiv:2506.22974, PRL 135, 226702）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2506.22974]]
+- [[5-11]]
+- [[Berry 曲率]]
+- [[Néel-torque NSOT]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[反铁磁共振AFMR]]
+- [[层间耦合]]
+- [[强场THz驱动]]
+- [[强场THz驱动磁动力学]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[磁高次谐波产生]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
+- [[超快自旋泵浦]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

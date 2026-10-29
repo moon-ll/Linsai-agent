@@ -2,9 +2,9 @@
 title: "2025-2507_15972-tunneling-driven-by-quantum-light-described-via-field-bohmia"
 type: "papers"
 created: "2026-08-29T05:30:13Z"
-updated: "2026-09-28T04:58:56Z"
+updated: "2026-10-25T19:00:45Z"
 tags: []
-related: ["Berry曲率", "三步模型", "莫尔超晶格", "量子度规", "隧穿时间"]
+related: ["Berry曲率", "三步模型", "亮压缩真空", "压缩真空态", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "隧穿时间"]
 source_raw: "2025-2507.15972-tunneling-driven-by-quantum-light-described-via-field-bohmia.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -165,7 +165,11 @@ BSV被分解为一束经典场实现，每束由确定的Bohmian轨迹X(t)表征
 
 - [[Berry曲率]]
 - [[三步模型]]
+- [[亮压缩真空]]
+- [[压缩真空态]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
 - [[隧穿时间]]
 <!-- /linsai-wikilinks -->

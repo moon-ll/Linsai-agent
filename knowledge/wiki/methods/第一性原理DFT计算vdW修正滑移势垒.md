@@ -2,9 +2,9 @@
 title: "第一性原理DFT计算（含vdW修正的滑移势垒与能带计算）"
 type: "methods"
 created: "2026-09-19T14:00:42Z"
-updated: "2026-09-25T15:54:11Z"
+updated: "2026-10-26T10:59:50Z"
 tags: ["方法学", "type/method"]
-related: []
+related: ["DFT计算", "层间耦合", "自旋劈裂"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -43,5 +43,7 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[DFT计算]]
+- [[层间耦合]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

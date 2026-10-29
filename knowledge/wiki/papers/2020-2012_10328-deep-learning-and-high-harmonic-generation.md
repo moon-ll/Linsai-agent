@@ -2,9 +2,9 @@
 title: "2020-2012_10328-deep-learning-and-high-harmonic-generation"
 type: "papers"
 created: "2026-09-19T04:56:03Z"
-updated: "2026-09-28T04:58:09Z"
+updated: "2026-10-25T18:57:24Z"
 tags: []
-related: ["2012.10328", "Corkum", "Krausz", "general-quantum-geometry-inversion-20260726", "三步模型", "强关联体系", "强场超快", "量子几何反演", "量子度规", "高次谐波产生"]
+related: ["2012.10328", "Corkum", "Krausz", "TDSE", "general-quantum-geometry-inversion-20260726", "quantum metric", "三步模型", "含时密度泛函", "强关联体系", "强场超快", "量子几何", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "2020-2012.10328-deep-learning-and-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -152,10 +152,14 @@ HHG 自 1977 年由 Burnett 等人首次观测以来（BALDIS 1977, PRL 系列�
 - [[2012.10328]]
 - [[Corkum]]
 - [[Krausz]]
+- [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[quantum metric]]
 - [[三步模型]]
+- [[含时密度泛函]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子度规]]
 - [[高次谐波产生]]

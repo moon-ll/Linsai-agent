@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-PhysRevB_110_115415-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr"
 type: "papers"
 created: "2026-09-25T18:52:13Z"
-updated: "2026-09-26T04:58:28Z"
+updated: "2026-10-26T10:56:59Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快", "高次谐波产生"]
+related: ["elliptical dichroism", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "高次谐波产生"]
 source_raw: "2024-PhysRevB.110.115415-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["PRB"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -65,13 +61,6 @@ digest_level: "abstract"
   - 原始材料：2024-PhysRevB.110.115415-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md
   - 蒸馏时间：2026-09-25T18:51:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +71,13 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（74 行），驱动参数与三效应的定量条件未给出。
 **代表作**：Mrudul et al., Phys. Rev. B 110, 115415 (2024)
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[elliptical dichroism]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

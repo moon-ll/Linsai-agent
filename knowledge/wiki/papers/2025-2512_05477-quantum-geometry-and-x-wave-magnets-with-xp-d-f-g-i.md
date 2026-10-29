@@ -2,9 +2,9 @@
 title: "2025-2512_05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i"
 type: "papers"
 created: "2026-09-25T21:32:24Z"
-updated: "2026-09-28T04:59:15Z"
+updated: "2026-10-26T10:57:52Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "强场超快", "量子度规"]
+related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "压缩态", "圆二色性", "强场超快", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-2512.05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,16 +81,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[位移电流]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -110,3 +100,20 @@ digest_level: "fulltext"
 **适用边界**：量子度规诱导的二阶非线性电导系数在四种推导途径间不一致（Luttinger-Kohn/波包动力学/量子动理学/内禀 Ohmic，式 133/135/136/137——作者明示仍有争论，审稿敏感引用须注明）；两能带探测死结（反常霍尔无法读 Néel 矢量为 two-band 层面结论，多能带/关联是否打开通道未讨论）；非厄米与密度矩阵几何停留形式层面（物理实现缺具体材料预言）；两能带公式要求 n(k) 至少两三个分量非零（真实多轨道材料定量精度未 benchmark）；纯平衡/微扰输运与几何理论（不含 HHG、不含强场非微扰动力学——定位为量子几何工具箱与交变磁体模型库）。
 **代表作**：Ezawa, 量子几何与 X 波磁体（X = p, d, f, g, i）（arXiv:2512.05477，东京大学）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[位移电流]]
+- [[压缩态]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

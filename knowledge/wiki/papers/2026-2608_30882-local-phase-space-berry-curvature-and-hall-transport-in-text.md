@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2608_30882-local-phase-space-berry-curvature-and-hall-transport-in-text"
 type: "papers"
 created: "2026-09-26T10:55:47Z"
-updated: "2026-09-26T10:57:19Z"
+updated: "2026-10-25T19:05:04Z"
 tags: []
-related: ["Berry曲率", "强场超快"]
+related: ["Berry curvature dipole", "Berry 曲率", "Berry曲率", "强场超快", "强场驱动"]
 source_raw: "2026-2608.30882-local-phase-space-berry-curvature-and-hall-transport-in-text.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -71,12 +69,6 @@ digest_level: "abstract"
   - 原始材料：2026-2608.30882-local-phase-space-berry-curvature-and-hall-transport-in-text.md
   - 蒸馏时间：2026-09-26T10:55:09Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +86,13 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（digest_level=abstract），混合 Berry 曲率的空间分辨分布、mini-Dirac cone Berry flux 与 twist/应变梯度的标度关系均未给出定量图像；原文为输运理论、未涉及光激发/超快动力学——向强场光学外推（HHG 偏振携带混合 Berry 签名）为本页笔记作者的推测、需谨慎标注；强场非线性区混合响应是否仍可分离、BCD 是否被场重正化、Floquet 化推广均开放。
 **代表作**：Local phase-space Berry curvature and Hall transport in textured twisted bilayer graphene（arXiv:2608.30882，2026，deepxiv）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature dipole]]
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[强场超快]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

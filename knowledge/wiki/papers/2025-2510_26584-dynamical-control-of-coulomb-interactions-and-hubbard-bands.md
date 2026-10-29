@@ -2,9 +2,9 @@
 title: "2025-2510_26584-dynamical-control-of-coulomb-interactions-and-hubbard-bands"
 type: "papers"
 created: "2026-09-26T15:13:40Z"
-updated: "2026-10-23T18:56:30Z"
+updated: "2026-10-25T19:01:23Z"
 tags: []
-related: ["Dynamical Control of Coulomb Interactions and Hubbard Bands in Monolayer 1T-TaS2", "Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "pump-probe", "光致相变", "电荷密度波", "莫尔超晶格"]
+related: ["Dynamical Control of Coulomb Interactions and Hubbard Bands in Monolayer 1T-TaS2", "Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "pump-probe", "光致相变", "层间耦合", "强场驱动", "强场高次谐波", "电荷密度波", "相干声子", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2025-2510.26584-dynamical-control-of-coulomb-interactions-and-hubbard-bands.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -169,6 +169,12 @@ I have the full paper. Now I'll compile the structured research notes covering a
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
 - [[光致相变]]
+- [[层间耦合]]
+- [[强场驱动]]
+- [[强场高次谐波]]
 - [[电荷密度波]]
+- [[相干声子]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

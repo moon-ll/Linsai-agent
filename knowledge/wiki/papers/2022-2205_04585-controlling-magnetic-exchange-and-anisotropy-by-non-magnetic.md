@@ -2,9 +2,9 @@
 title: "2022-2205_04585-controlling-magnetic-exchange-and-anisotropy-by-non-magnetic"
 type: "papers"
 created: "2026-08-29T02:42:30Z"
-updated: "2026-09-28T04:58:10Z"
+updated: "2026-10-24T10:55:50Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "量子度规"]
+related: ["Berry 曲率", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2022-2205.04585-controlling-magnetic-exchange-and-anisotropy-by-non-magnetic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,7 +115,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

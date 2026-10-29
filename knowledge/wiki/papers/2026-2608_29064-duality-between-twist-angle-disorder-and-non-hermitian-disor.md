@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_29064-duality-between-twist-angle-disorder-and-non-hermitian-disor"
 type: "papers"
 created: "2026-09-25T20:43:50Z"
-updated: "2026-09-27T04:58:49Z"
+updated: "2026-10-25T19:05:02Z"
 tags: []
-related: ["2512.02615", "Duality Between Twist-Angle Disorder and Non-Hermitian Disorder", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2512.02615", "Berry 曲率", "Duality Between Twist-Angle Disorder and Non-Hermitian Disorder", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "范德华异质结", "量子几何", "量子几何张量", "阿秒科学", "非线性光学"]
 source_raw: "2026-2608.29064-duality-between-twist-angle-disorder-and-non-hermitian-disor.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:59Z"
 merged_from: ["wiki/papers/2608.29064.md"]
-
-
 ---
 
 • # Twist-Angle 无序与非厄米无序的对偶性：莫尔体系中一种新形式无序的理论刻画
@@ -194,14 +190,6 @@ $$H = -\frac{\hbar^2 \mathbf{k}^2}{2m^*} + V(\mathbf{r})$$
 
 **对课题的启示**：该论文提示，在使用HHG/瞬态吸收作为moiré超晶格探针时，必须将**扭转角无序**作为一种独立的、具有方向性（6个对称轴）和非厄米性的噪声源来处理。这意味着基于moiré HHG反演得到的"扭转角精度"存在一个由该理论预测的本征下界，可能远高于传统估计。这一约束应当写入课题"研究方案"章节的误差分析部分。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.02615]]
-- [[Duality Between Twist-Angle Disorder and Non-Hermitian Disorder]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -221,3 +209,19 @@ $$H = -\frac{\hbar^2 \mathbf{k}^2}{2m^*} + V(\mathbf{r})$$
 **适用边界**：仅二阶 cumulant 展开（弱无序可控极限，非微扰后果未处理）；相互作用与无序交织（分数 Chern 绝缘体稳定性定量评估）留作 future studies；非晶畴形状普适类相同但算法未给；实验可检验性（STM/纳米输运观测热点）未讨论。
 **代表作**：转角无序-非厄米无序对偶（Wu & Ticea，浙大/Google Quantum AI，本文，arXiv 2608.29064）；挑战'无序总破坏拓扑'的默认假设。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.02615]]
+- [[Berry 曲率]]
+- [[Duality Between Twist-Angle Disorder and Non-Hermitian Disorder]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[范德华异质结]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

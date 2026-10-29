@@ -2,9 +2,9 @@
 title: "TD-SE-DD-RSH 方法推进 2D 材料激发态性质计算"
 type: "papers"
 created: "2026-10-17T18:52:18Z"
-updated: "2026-10-17T18:53:01Z"
+updated: "2026-10-25T19:00:22Z"
 tags: ["TD-DFT", "二硫化钼", "激子", "混合泛函", "强场超快", "moiré"]
-related: ["BSE@G0W0", "MBPT", "MoS2激子动力学", "TD-SE-DD-RSH", "二维材料光学响应", "强场超快"]
+related: ["BSE@G0W0", "MBPT", "MoS2激子动力学", "TD-SE-DD-RSH", "二维材料光学响应", "含时密度泛函", "强场超快"]
 source_raw: "2025-2505.17261-advancing-excited-state-properties-of-two-dimensional-materi.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -56,16 +56,6 @@ review_status: "pending"
 - arXiv ID：2505.17261
 - 蒸馏时间：2026-10-17T18:52:18Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSE@G0W0]]
-- [[MBPT]]
-- [[MoS2激子动力学]]
-- [[TD-SE-DD-RSH]]
-- [[二维材料光学响应]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +73,15 @@ review_status: "pending"
 **适用边界**：题录级（abstract 为空、has_pdf=false）；仅 MoS₂ 单点验证，层数/堆垛/异质结/合金覆盖范围不能推断；振子强度、激子-声子耦合、trion 位置、非绝热退相时间未核对；线性响应方法，强场非微扰响应（HHG/高阶极化率）适用性未验证；介电输入的构造方式（自洽 or 实验值）未明。
 **代表作**：arXiv:2505.17261
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSE@G0W0]]
+- [[MBPT]]
+- [[MoS2激子动力学]]
+- [[TD-SE-DD-RSH]]
+- [[二维材料光学响应]]
+- [[含时密度泛函]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

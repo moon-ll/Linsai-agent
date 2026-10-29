@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_17335-observation-of-a-mott-quantum-spin-hall-insulator-in-twisted"
 type: "papers"
 created: "2026-08-29T04:03:03Z"
-updated: "2026-09-26T04:58:45Z"
+updated: "2026-10-27T04:56:16Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学"]
 source_raw: "2025-2505.17335-observation-of-a-mott-quantum-spin-hall-insulator-in-twisted.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Secure Parsing and Serializing with Separation Logic Applied to CBOR, CDDL, and COSE
@@ -78,8 +74,28 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：N/A-回补失败-源数据不匹配
+
+**原理**：完整性校验未通过，无法生成方法卡：目标论文页声明的 source_raw 为 2025-2505.17335《Observation of a Mott quantum spin Hall insulator in twisted WSe2》（扭曲WSe₂中莫特量子自旋霍尔绝缘体的观测），但页内现有正文（含'林赛的理解'、研究方法等全部章节）实为另一篇形式化安全论文《Secure Parsing and Serializing with Separation Logic Applied to CBOR, CDDL, and COSE》的内容，二者主题完全无关，疑似流水线串页/正文污染；同时所提供的 raw 原文在标题处即被截断，不含任何实验方法、样品参数或数值结果。依据'参数数值必须来自原文、不得编造'的硬约束，principle 与 params 均无可依据文本，强行输出将向知识库注入错误内容。建议先修复该 wiki 页正文与 raw 的绑定、以完整全文重跑摘要生成后，再重新触发本回补任务。
+
+**林赛理解**：
+
+从元数据判断，该论文（莫尔超晶格中的关联拓扑态：半填充莫尔平带上的 Mott 量子自旋霍尔绝缘体）与我组莫尔材料强场/非线性光学探测方向直接相关，且已被 proposal general-moire-strong-field-probe-20260726 引用，属优先级 A 的合理回补对象。但当前输入中不存在可引用的论文正文，任何关于观测手段（输运/STM/光学）、能隙、转角、填充因子等方法学表述都将是无依据的编造，故本次拒绝回补并留待修复。
+
+**适用边界**：不适用：无可核验的原文数值，本卡不应写入知识库。
+**代表作**：Yifei Jin, Yaqi Ma, Aoqian Zhang et al., arXiv:2505.17335（仅题目/作者元数据可核验，方法细节因原文截断缺失）
+*方法卡回补 2026-10-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

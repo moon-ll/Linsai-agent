@@ -2,9 +2,9 @@
 title: "Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers"
 type: "papers"
 created: "2026-10-11T10:51:48Z"
-updated: "2026-10-11T10:53:32Z"
+updated: "2026-10-25T19:02:13Z"
 tags: ["attosecond-science", "HHG", "Yb-laser", "post-compression", "attosecond-streaking", "VMI", "isolated-attosecond-pulse"]
-related: ["VMI", "angle-resolved photoelectron spectroscopy", "attosecond streaking", "isolated attosecond pulse generation", "post-compression", "water-window / soft X-ray HHG"]
+related: ["VMI", "angle-resolved photoelectron spectroscopy", "attosecond streaking", "isolated attosecond pulse generation", "post-compression", "water-window / soft X-ray HHG", "孤立阿秒脉冲", "阿秒科学"]
 source_raw: "2026-2410.xxxxx-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -50,16 +50,6 @@ review_status: "pending"
 - 原始材料：2026-2410.xxxxx-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi.md
 - 蒸馏时间：2026-10-11T10:51:48Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[VMI]]
-- [[angle-resolved photoelectron spectroscopy]]
-- [[attosecond streaking]]
-- [[isolated attosecond pulse generation]]
-- [[post-compression]]
-- [[water-window / soft X-ray HHG]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +69,16 @@ review_status: "pending"
 **适用边界**：摘要级来源，重频/平均功率/光子通量分布（尤其 >280 eV 水窗段）未给出；18 as 为重建值，所用重建算法与对比度/门控消光比未披露；后压缩段基座/卫星脉冲可能劣化孤立性；TOF vs VMI 伪迹量化对比缺失；页面 arXiv ID 为占位符 2410.xxxxx（元数据未解析），引用时需先核实真实编号。
 **代表作**：arXiv:2410.xxxxx（占位 ID，待解析）, Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[VMI]]
+- [[angle-resolved photoelectron spectroscopy]]
+- [[attosecond streaking]]
+- [[isolated attosecond pulse generation]]
+- [[post-compression]]
+- [[water-window / soft X-ray HHG]]
+- [[孤立阿秒脉冲]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

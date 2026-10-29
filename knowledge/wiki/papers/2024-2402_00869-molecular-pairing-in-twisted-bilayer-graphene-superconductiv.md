@@ -2,9 +2,9 @@
 title: "2024-2402_00869-molecular-pairing-in-twisted-bilayer-graphene-superconductiv"
 type: "papers"
 created: "2026-08-29T09:13:49Z"
-updated: "2026-09-28T04:58:16Z"
+updated: "2026-10-24T10:56:13Z"
 tags: []
-related: ["2402.00869", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格"]
+related: ["2402.00869", "Berry 曲率", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2024-2402.00869-molecular-pairing-in-twisted-bilayer-graphene-superconductiv.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -243,9 +243,13 @@ merged_from: ["wiki/papers/2402.00869.md"]
 ## 关联概念
 
 - [[2402.00869]]
+- [[Berry 曲率]]
 - [[arpes]]
 - [[dmft]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

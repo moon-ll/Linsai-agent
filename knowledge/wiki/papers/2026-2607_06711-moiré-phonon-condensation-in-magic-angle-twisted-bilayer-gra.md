@@ -2,9 +2,9 @@
 title: "2026-2607_06711-moiré-phonon-condensation-in-magic-angle-twisted-bilayer-gra"
 type: "papers"
 created: "2026-09-26T10:56:58Z"
-updated: "2026-09-28T05:00:03Z"
+updated: "2026-10-25T19:04:12Z"
 tags: []
-related: ["强关联体系", "强场超快"]
+related: ["强关联体系", "强场超快", "强场超快探测"]
 source_raw: "2026-2607.06711-moiré-phonon-condensation-in-magic-angle-twisted-bilayer-gra.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,12 +60,6 @@ digest_level: "abstract"
   - 原始材料：2026-2607.06711-moiré-phonon-condensation-in-magic-angle-twisted-bilayer-gra.md
   - 蒸馏时间：2026-09-26T10:56:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强关联体系]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +76,11 @@ digest_level: "abstract"
 **适用边界**：摘要级元数据（本页自注'MPC 的计算方法需读全文确认'），计算方法（DFT 声子谱/有效连续介质模型）、温度/掺杂依赖未明；MPC 是基态性质还是有限温/掺杂下保持、稳定性边界未知；软模能量尺度（meV 量级？——决定 THz 激发可行性）未给；两个 A₁ 坐标与 MATBG 已知原子弛豫（层间滑移/A-A 堆垛区扩张）的对应关系需核对。
 **代表作**：Moiré Phonon Condensation in Magic-Angle Twisted Bilayer Graphene（arXiv:2607.06711，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场超快探测]]
+<!-- /linsai-wikilinks -->

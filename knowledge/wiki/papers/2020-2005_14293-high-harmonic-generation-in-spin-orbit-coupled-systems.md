@@ -2,9 +2,9 @@
 title: "自旋轨道耦合系统中的高次谐波产生"
 type: "papers"
 created: "2026-10-23T10:57:22Z"
-updated: "2026-10-23T10:59:29Z"
+updated: "2026-10-24T10:55:40Z"
 tags: ["强场超快光学", "高次谐波产生", "自旋轨道耦合", "Rashba-Dresselhaus", "选择定则"]
-related: ["Berry相位", "Dresselhaus模型", "Rashba模型", "强场超快", "相位匹配", "磁化与偏振依赖光谱", "自旋轨道耦合", "高次谐波产生"]
+related: ["Berry相位", "Dresselhaus模型", "Rashba模型", "强场超快", "强场驱动", "相位匹配", "相干控制", "磁化与偏振依赖光谱", "自旋轨道耦合", "高次谐波产生"]
 source_raw: "2020-2005.14293-high-harmonic-generation-in-spin-orbit-coupled-systems.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -83,18 +83,6 @@ review_status: "pending"
 - arXiv：2005.14293
 - 蒸馏时间：2026-10-23T10:57:22Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry相位]]
-- [[Dresselhaus模型]]
-- [[Rashba模型]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[磁化与偏振依赖光谱]]
-- [[自旋轨道耦合]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +93,18 @@ review_status: "pending"
 **适用边界**：摘要级（页面明示仅一句概括性摘要）：具体谐波阶次与通道约束、灵敏度/误差/参数反演论证、理论/数值/实验属性均未给出；磁化依赖需排除轨道磁矩/能带移动/相位匹配等替代解释。
 **代表作**：Lysne, Murakami, Schüler & Werner, High-harmonic generation in spin-orbit coupled systems（arXiv:2005.14293, 2020）
 *方法卡回补 2026-10-23*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry相位]]
+- [[Dresselhaus模型]]
+- [[Rashba模型]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[相干控制]]
+- [[磁化与偏振依赖光谱]]
+- [[自旋轨道耦合]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

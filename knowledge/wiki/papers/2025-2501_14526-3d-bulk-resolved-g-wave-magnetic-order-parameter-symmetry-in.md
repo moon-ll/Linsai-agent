@@ -2,9 +2,9 @@
 title: "CrSb 中体分辨 g 波磁性序参量对称性的三维确认"
 type: "papers"
 created: "2026-09-30T18:51:28Z"
-updated: "2026-10-10T10:54:29Z"
+updated: "2026-10-26T10:57:05Z"
 tags: ["altermagnet", "g-wave", "CrSb", "de Haas-van Alphen", "quantum oscillation", "强场超快", "序参量读出"]
-related: ["altermagnet", "arpes", "bulk-sensitive quantum oscillation", "g-wave order parameter", "general-order-parameter-ultrafast-readout-20260727", "hexagonal nodal plane", "spin-split Fermi surface", "ultrafast order parameter readout", "强场超快"]
+related: ["CrSb", "altermagnet", "arpes", "bulk-sensitive quantum oscillation", "g-wave order parameter", "general-order-parameter-ultrafast-readout-20260727", "hexagonal nodal plane", "spin-split Fermi surface", "ultrafast order parameter readout", "强场超快", "自旋劈裂"]
 source_raw: "2025-2501.14526-3d-bulk-resolved-g-wave-magnetic-order-parameter-symmetry-in.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -66,6 +66,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CrSb]]
 - [[altermagnet]]
 - [[arpes]]
 - [[bulk-sensitive quantum oscillation]]
@@ -75,4 +76,5 @@ review_status: "pending"
 - [[spin-split Fermi surface]]
 - [[ultrafast order parameter readout]]
 - [[强场超快]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

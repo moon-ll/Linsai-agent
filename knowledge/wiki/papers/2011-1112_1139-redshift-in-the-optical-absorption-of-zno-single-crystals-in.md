@@ -2,9 +2,9 @@
 title: "ZnO 单晶在中红外强场下的带边吸收红移（Ghimire et al., PRL 2011）"
 type: "papers"
 created: "2026-10-02T18:50:08Z"
-updated: "2026-10-23T18:55:48Z"
+updated: "2026-10-24T04:55:11Z"
 tags: ["papers", "强场物理", "固体高次谐波", "中红外驱动", "ZnO", "Wannier-Stark局域化", "奠基工作"]
-related: ["PRL-107-167407", "中红外驱动HHG", "光子辅助隧穿", "光致相变", "带边工程", "强场固体光学", "强场超快", "相位匹配"]
+related: ["PRL-107-167407", "中红外驱动HHG", "光子辅助隧穿", "光致相变", "带边工程", "强场固体光学", "强场超快", "强场驱动", "相位匹配", "阿秒瞬态吸收"]
 source_raw: "2011-1112.1139-redshift-in-the-optical-absorption-of-zno-single-crystals-in.md"
 growth_stage: "growing"
 confidence: 0.85
@@ -98,5 +98,7 @@ review_status: "pending"
 - [[带边工程]]
 - [[强场固体光学]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[相位匹配]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

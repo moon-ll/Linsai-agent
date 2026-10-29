@@ -2,9 +2,9 @@
 title: "2026-2606_05496-ideal-quantum-geometry-for-fractional-chern-insulators"
 type: "papers"
 created: "2026-09-26T10:53:31Z"
-updated: "2026-09-28T04:59:53Z"
+updated: "2026-10-24T11:00:33Z"
 tags: []
-related: ["Berry曲率", "强场超快", "量子几何反演", "量子度规", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "quantum metric", "强场超快", "强场驱动", "量子几何", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "2026-2606.05496-ideal-quantum-geometry-for-fractional-chern-insulators.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,15 +64,6 @@ digest_level: "abstract"
   - 原始材料：2026-2606.05496-ideal-quantum-geometry-for-fractional-chern-insulators.md
   - 蒸馏时间：2026-09-26T10:53:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[强场超快]]
-- [[量子几何反演]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +80,17 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'以框架性理解为主'），具体 moiré 平台/填充因子/数值或解析方法未给；迹条件'近似成立'的定量容差与 FCI 能隙-几何偏离度的标度关系未知；判据是否依赖特定 moiré 平台（转角 TMD vs 石墨烯基）未明；有限温度/有限相互作用强度下的预测效力（必要性 vs 充分性）未验证；量子度规与 Berry 曲率贡献在强场响应中如何分离是把理论转化为实验方案的关键瓶颈。
 **代表作**：Ideal Quantum Geometry for Fractional Chern Insulators（moiré 窄带，arXiv:2606.05496，2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[quantum metric]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

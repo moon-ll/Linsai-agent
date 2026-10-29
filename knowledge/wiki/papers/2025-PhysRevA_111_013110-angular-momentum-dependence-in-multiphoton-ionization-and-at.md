@@ -2,9 +2,9 @@
 title: "2025-PhysRevA_111_013110-angular-momentum-dependence-in-multiphoton-ionization-and-at"
 type: "papers"
 created: "2026-09-26T12:42:25Z"
-updated: "2026-10-10T10:54:36Z"
+updated: "2026-10-24T04:58:46Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "强场电离", "阿秒条纹相机"]
 source_raw: "2025-PhysRevA.111.013110-angular-momentum-dependence-in-multiphoton-ionization-and-at.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,5 +77,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-attosecond-streaking-20260822]]
+- [[强场电离]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

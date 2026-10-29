@@ -2,9 +2,9 @@
 title: "MnTe压力调控磁性的中子衍射研究：与超快光学调控的对话"
 type: "papers"
 created: "2026-09-29T04:50:07Z"
-updated: "2026-09-29T04:58:08Z"
+updated: "2026-10-26T10:57:58Z"
 tags: ["反铁磁", "MnTe", "压力调控", "中子衍射", "奈尔温度", "自旋电子学", "超快磁学"]
-related: ["altermagnet", "光致相变", "压力调控磁性", "反铁磁自旋电子学", "强场超快", "强场超快磁动力学"]
+related: ["altermagnet", "光致相变", "压力调控磁性", "反铁磁自旋电子学", "圆二色性", "强场超快", "强场超快磁动力学", "相干控制", "自旋劈裂", "超快自旋动力学"]
 source_raw: "2025-PhysRevB.112.014450-tuning-the-magnetic-properties-of-the-spin-split-antiferroma.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -47,16 +47,6 @@ MnTe近年来作为altermagnet候选体系引起了极大关注，它具有自�
 - 原始材料：2025-PhysRevB.112.014450-tuning-the-magnetic-properties-of-the-spin-split-antiferroma.md
 - 蒸馏时间：2026-09-29T04:50:07Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[altermagnet]]
-- [[光致相变]]
-- [[压力调控磁性]]
-- [[反铁磁自旋电子学]]
-- [[强场超快]]
-- [[强场超快磁动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -73,3 +63,18 @@ MnTe近年来作为altermagnet候选体系引起了极大关注，它具有自�
 **适用边界**：摘要级信息，压力范围与具体数值未给出；T_N 升高/磁矩减小的微观机制（交换积分增强/磁各向异性/自旋声子耦合）未定；中子给体平均磁矩，与局域位点实际磁矩的差异需 XMCD 等局域手段交叉验证。
 **代表作**：MnTe 原位高压中子衍射（本文，PRB 112, 014450）；为飞秒光激发'等效压力'对照实验提供准静态基线。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[altermagnet]]
+- [[光致相变]]
+- [[压力调控磁性]]
+- [[反铁磁自旋电子学]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[强场超快磁动力学]]
+- [[相干控制]]
+- [[自旋劈裂]]
+- [[超快自旋动力学]]
+<!-- /linsai-wikilinks -->

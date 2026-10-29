@@ -2,9 +2,9 @@
 title: "Probing Berry Phase Effect in Topological Surface States — 论文精读"
 type: "papers"
 created: "2026-10-14T04:53:27Z"
-updated: "2026-10-14T05:01:14Z"
+updated: "2026-10-24T10:57:05Z"
 tags: ["强场超快", "高次谐波", "拓扑表面态", "Berry相位", "双色HHG", "Weyl/Dirac", "NSFC-强场超快"]
-related: ["SSH Weyl模型", "arpes", "general-ssh-weyl-20260920", "偶次谐波产生机制", "强场超快", "拓扑光物质相互作用", "拓扑绝缘体", "电子-空穴准粒子动力学"]
+related: ["Berry 曲率", "SSH Weyl模型", "arpes", "general-ssh-weyl-20260920", "偶次谐波产生机制", "强场超快", "拓扑光物质相互作用", "拓扑绝缘体", "拓扑表面态", "电子-空穴准粒子动力学"]
 source_raw: "2024-2503.18092-probing-berry-phase-effect-in-topological-surface-states.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -57,18 +57,6 @@ Y. Bai 等人的这篇 PRL 把"几何相位"和"高次谐波"这两条原本有�
 - 原始文献：Bai et al., *Phys. Rev. Lett.* **133**, 243801 (2024)，arXiv:2503.18092
 - 蒸馏时间：2026-10-14T04:53:27Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[SSH Weyl模型]]
-- [[arpes]]
-- [[general-ssh-weyl-20260920]]
-- [[偶次谐波产生机制]]
-- [[强场超快]]
-- [[拓扑光物质相互作用]]
-- [[拓扑绝缘体]]
-- [[电子-空穴准粒子动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +76,18 @@ Y. Bai 等人的这篇 PRL 把"几何相位"和"高次谐波"这两条原本有�
 **适用边界**：摘要级来源，相位偏移具体数值/偶阶覆盖范围/符号是否随 Dirac 点手性改变未确认；体态贡献（普通极化电流偶次本底）扣除是否充分未知；ω/2ω 相对相位绝对测量精度构成系统误差天花板；SBE 中 Berry 项的实现层级（经验近似 vs 全 Berry 联络）需读正文；与 SHA Weyl 节点 Berry 偶极的数学同构性待论证。
 **代表作**：Y. Bai et al., Phys. Rev. Lett. 133, 243801 (2024), arXiv:2503.18092, Probing Berry phase effect in topological surface states
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[SSH Weyl模型]]
+- [[arpes]]
+- [[general-ssh-weyl-20260920]]
+- [[偶次谐波产生机制]]
+- [[强场超快]]
+- [[拓扑光物质相互作用]]
+- [[拓扑绝缘体]]
+- [[拓扑表面态]]
+- [[电子-空穴准粒子动力学]]
+<!-- /linsai-wikilinks -->

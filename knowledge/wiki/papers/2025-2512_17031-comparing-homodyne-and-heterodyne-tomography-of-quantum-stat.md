@@ -2,9 +2,9 @@
 title: "Comparing Homodyne and Heterodyne Tomography of Quantum States of Light"
 type: "papers"
 created: "2026-10-09T10:52:56Z"
-updated: "2026-10-09T10:53:31Z"
+updated: "2026-10-26T10:57:55Z"
 tags: ["quantum层析", "零差检测", "外差检测", "连续变量量子态", "非高斯态", "压缩态"]
-related: ["FROG", "外差层析", "强场超快", "连续变量量子态重构", "量子态层析", "零差层析"]
+related: ["FROG", "压缩态", "外差层析", "强场超快", "载波包络相位", "连续变量量子态重构", "量子态层析", "零差层析"]
 source_raw: "2025-2512.17031-comparing-homodyne-and-heterodyne-tomography-of-quantum-stat.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -50,16 +50,6 @@ review_status: "pending"
 - 原始材料：2025-2512.17031-comparing-homodyne-and-heterodyne-tomography-of-quantum-stat.md
 - 蒸馏时间：2026-10-09T10:52:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[外差层析]]
-- [[强场超快]]
-- [[连续变量量子态重构]]
-- [[量子态层析]]
-- [[零差层析]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +67,16 @@ review_status: "pending"
 **适用边界**：5 个数量级偏差的机制（联合 I/Q 采样 vs CRLB Fisher 信息矩阵估计问题）需正文判断；'非高斯态'具体所指（猫态叠加压缩真空 vs 纯光子数态）摘要不明；MSE 优势是否需相应更多测量次数（样本成本换算）未给；真实探测器噪声（效率/暗噪声/电子学）下优势是否保持未知；与 ML-QST '超 CRLB' 工作的统一解释待查。对强场超快的映射（FROG/SPIDER 方案选择 + 脉冲重建效率重估）为页面引申。
 **代表作**：Fernandes et al., Comparing Homodyne and Heterodyne Tomography of Quantum States of Light, arXiv:2512.17031 (2025)
 *方法卡回补 2026-10-09*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[压缩态]]
+- [[外差层析]]
+- [[强场超快]]
+- [[载波包络相位]]
+- [[连续变量量子态重构]]
+- [[量子态层析]]
+- [[零差层析]]
+<!-- /linsai-wikilinks -->

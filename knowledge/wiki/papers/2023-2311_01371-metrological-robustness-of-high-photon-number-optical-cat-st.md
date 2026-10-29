@@ -2,9 +2,9 @@
 title: "高光子数光学猫态的计量鲁棒性"
 type: "papers"
 created: "2026-10-15T18:53:49Z"
-updated: "2026-10-15T19:00:05Z"
+updated: "2026-10-24T10:56:05Z"
 tags: ["cat-states", "quantum-metrology", "QFI", "high-harmonic-generation", "homodyne-detection", "noise-robustness"]
-related: ["HHG-cat态", "光学猫态", "强场超快", "强场超快光学", "量子Fisher信息", "量子计量学", "高次谐波产生"]
+related: ["HHG-cat态", "光学猫态", "强场电离", "强场超快", "强场超快光学", "相干控制", "量子Fisher信息", "量子计量学", "阿秒科学", "高次谐波产生"]
 source_raw: "2023-2311.01371-metrological-robustness-of-high-photon-number-optical-cat-st.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,17 +55,6 @@ review_status: "pending"
 - 原始材料：2023-2311.01371-metrological-robustness-of-high-photon-number-optical-cat-st.md
 - 蒸馏时间：2026-10-15T18:53:49Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG-cat态]]
-- [[光学猫态]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[量子Fisher信息]]
-- [[量子计量学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +65,18 @@ review_status: "pending"
 **适用边界**：摘要级；HHG-cat 态精确数学定义与产生机制需回正文；'单光子级损耗'具体含义（损失率 vs 单步概率）未明；高光子数极限下奇/偶猫态退化为相干态的有效比较区间未定；真实 HHG 多模时空结构下表现未知。
 **代表作**：arXiv:2311.01371（Rajchel-Mieldzioć/Stammer/Lewenstein 等合作）
 *方法卡回补 2026-10-15*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[HHG-cat态]]
+- [[光学猫态]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相干控制]]
+- [[量子Fisher信息]]
+- [[量子计量学]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

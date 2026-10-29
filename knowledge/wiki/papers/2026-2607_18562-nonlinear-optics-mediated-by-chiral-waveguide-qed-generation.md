@@ -2,9 +2,9 @@
 title: "2026-2607_18562-nonlinear-optics-mediated-by-chiral-waveguide-qed-generation"
 type: "papers"
 created: "2026-08-29T10:55:32Z"
-updated: "2026-09-28T05:00:07Z"
+updated: "2026-10-26T10:58:56Z"
 tags: []
-related: ["强场超快", "相位匹配", "莫尔超晶格"]
+related: ["强场超快", "强场驱动", "相位匹配", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2607.18562-nonlinear-optics-mediated-by-chiral-waveguide-qed-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,13 +86,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +106,15 @@ digest_level: "fulltext"
 **适用边界**：全量子计算仅弱驱动（强驱动下 N_ph>2 多光子过程需多体散射理论或矩阵乘积态新方法）；有限耦合效率/退相干/噪声对 T_inc、g^(2)(0)、Wigner 负值的改变未量化；transmon 弱非谐性高激发态在较强驱动下的额外非线性通道与泄漏未含；未做完整双光子纠缠见证（纠缠熵/Hong-Ou-Mandel 干涉/Bell 违背待做）；多 transmon/非均匀失谐/时变驱动的高维参数空间开放。
 **代表作**：手性波导QED非线性光学：动量反关联光子对的产生（arXiv:2607.18562）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

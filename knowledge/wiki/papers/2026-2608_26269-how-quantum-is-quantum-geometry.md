@@ -2,9 +2,9 @@
 title: "How quantum is quantum geometry?"
 type: "papers"
 created: "2026-09-29T10:54:22Z"
-updated: "2026-10-03T10:55:41Z"
+updated: "2026-10-25T19:05:00Z"
 tags: ["quantum-geometry", "berry-curvature", "quantum-metric", "strong-field-optics", "topological-bands"]
-related: ["Berry curvature", "arpes", "high-harmonic generation", "key-transient-quantum-phase-optical-20260726", "pump-probe", "quantum metric", "quantum-geometric tensor", "strong-field ultrafast optics", "强场超快", "高次谐波产生"]
+related: ["Berry curvature", "Berry 曲率", "arpes", "high-harmonic generation", "key-transient-quantum-phase-optical-20260726", "pump-probe", "quantum metric", "quantum-geometric tensor", "strong-field ultrafast optics", "反常速度", "强场电离", "强场超快", "强场驱动", "瞬态量子相位", "量子几何", "量子几何张量", "高次谐波产生"]
 source_raw: "2026-2608.26269-how-quantum-is-quantum-geometry.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -96,20 +96,6 @@ Stern 和 von Oppen 这篇试图做的事，是把这些"量子几何"现象中�
 - 蒸馏时间：2026-09-29T10:54:22Z
 - 数据完整度提示：原始材料 abstract 字段为空，本笔记基于标题 + 一句中文摘要的合理推测，confidence 已降至 0.4；精读全文后需重写核心要点和批判性思考部分。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature]]
-- [[arpes]]
-- [[high-harmonic generation]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[pump-probe]]
-- [[quantum metric]]
-- [[quantum-geometric tensor]]
-- [[strong-field ultrafast optics]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -126,3 +112,25 @@ Stern 和 von Oppen 这篇试图做的事，是把这些"量子几何"现象中�
 **适用边界**：摘要级页面且 abstract 字段为空（本页自注'基于标题和一句中文摘要的合理推测，confidence 已降至 0.4'），经典模型具体形式（LLG 或经典自旋）、哪些效应被复现/证伪、可观测判据均未知、不虚构；Berry 曲率在反常霍尔/量子化霍尔中是量子化的，任何经典模型不可能复现——需区分'几何的量子化'与'几何的连续贡献'；经典磁矩模型可能只覆盖绝热跟随，而强场光学本质非绝热（few-cycle/阿秒脉冲），非绝热扩展未讨论。
 **代表作**：Stern & von Oppen, How quantum is quantum geometry?（arXiv:2608.26269，2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature]]
+- [[Berry 曲率]]
+- [[arpes]]
+- [[high-harmonic generation]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[pump-probe]]
+- [[quantum metric]]
+- [[quantum-geometric tensor]]
+- [[strong-field ultrafast optics]]
+- [[反常速度]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "核极化效应对固体高次谐波的影响——He et al., PRA 2024 精读笔记"
 type: "papers"
 created: "2026-10-04T04:51:43Z"
-updated: "2026-10-23T18:56:05Z"
+updated: "2026-10-25T18:58:45Z"
 tags: ["固体HHG", "TDDFT", "核极化", "多电子效应", "双色泵浦-探测", "内壳层电子"]
-related: ["BSV-driven HHG", "band-structure-valley驱动的HHG", "pump-probe", "固体HHG中的多轨道贡献", "固体高次谐波", "多电子动力学", "强场近似(SFA)的局限"]
+related: ["BSV-driven HHG", "TDDFT", "TDSE", "band-structure-valley驱动的HHG", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "固体HHG中的多轨道贡献", "固体高次谐波", "多电子动力学", "强场近似(SFA)的局限", "相干控制"]
 source_raw: "2024-2408.02310-laser-induced-core-polarization-effects-in-high-order-harmon.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -94,10 +94,14 @@ review_status: "pending"
 ## 关联概念
 
 - [[BSV-driven HHG]]
+- [[TDDFT]]
+- [[TDSE]]
 - [[band-structure-valley驱动的HHG]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[pump-probe]]
 - [[固体HHG中的多轨道贡献]]
 - [[固体高次谐波]]
 - [[多电子动力学]]
 - [[强场近似(SFA)的局限]]
+- [[相干控制]]
 <!-- /linsai-wikilinks -->

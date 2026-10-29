@@ -2,9 +2,9 @@
 title: "CrSBr中自旋手性驱动的二次谐波产生"
 type: "papers"
 created: "2026-10-02T05:05:22Z"
-updated: "2026-10-23T18:56:15Z"
+updated: "2026-10-26T04:57:29Z"
 tags: ["二次谐波产生", "二维磁体", "CrSBr", "自旋手性", "非线性光学读出", "磁有序"]
-related: ["general-order-parameter-ultrafast-readout-20260727", "pump-probe", "二次谐波产生", "反铁磁SHG", "强场超快", "矢量自旋手性", "磁序超快读出", "非线性磁光", "高次谐波产生"]
+related: ["CrSb", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "二次谐波产生", "反铁磁SHG", "圆二色性", "强场超快", "强场驱动", "矢量自旋手性", "磁序超快读出", "非线性光学", "非线性磁光", "高次谐波产生"]
 source_raw: "2025-2502.11050-spin-chirality-driven-second-harmonic-generation-in-two-dime.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -90,13 +90,17 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CrSb]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[pump-probe]]
 - [[二次谐波产生]]
 - [[反铁磁SHG]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[矢量自旋手性]]
 - [[磁序超快读出]]
+- [[非线性光学]]
 - [[非线性磁光]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

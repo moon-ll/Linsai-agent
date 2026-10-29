@@ -2,9 +2,9 @@
 title: "First-principles approach to ultrafast pump-probe spectroscopy in solids — 论文精读笔记"
 type: "papers"
 created: "2026-10-16T10:50:19Z"
-updated: "2026-10-16T10:54:28Z"
+updated: "2026-10-25T19:01:01Z"
 tags: ["第一性原理", "泵浦-探测", "超快光谱", "固体", "WSe2", "CsPbBr3", "TiO2", "deepxiv", "NSFC-强场超快"]
-related: ["attosecond streaking", "first-principles simulation", "pump-probe", "pump-probe spectroscopy", "strong-field ultrafast optics", "强场超快", "阿秒条纹"]
+related: ["TDDFT", "attosecond streaking", "first-principles simulation", "pump-probe", "pump-probe spectroscopy", "strong-field ultrafast optics", "含时密度泛函", "强场电离", "强场超快", "强场驱动", "阿秒条纹"]
 source_raw: "2025-2509.07612-first-principles-approach-to-ultrafast-pump-probe-spectrosco.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -66,17 +66,6 @@ review_status: "pending"
 - 原始材料：2025-2509.07612-first-principles-approach-to-ultrafast-pump-probe-spectrosco.md
 - 蒸馏时间：2026-10-16T10:50:19Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[attosecond streaking]]
-- [[first-principles simulation]]
-- [[pump-probe]]
-- [[pump-probe spectroscopy]]
-- [[strong-field ultrafast optics]]
-- [[强场超快]]
-- [[阿秒条纹]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +76,19 @@ review_status: "pending"
 **适用边界**：题录级页面（unseen/unread，核心算法层级 TDDFT vs MBPT 与电声耦合处理方式未明）；光谱范围/时间分辨率/激光参数/超胞规模等数值全部缺失；Keldysh γ≈1 强场区的适用性未验证；是否开源未确认。
 **代表作**：arXiv:2509.07612
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[attosecond streaking]]
+- [[first-principles simulation]]
+- [[pump-probe]]
+- [[pump-probe spectroscopy]]
+- [[strong-field ultrafast optics]]
+- [[含时密度泛函]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[阿秒条纹]]
+<!-- /linsai-wikilinks -->

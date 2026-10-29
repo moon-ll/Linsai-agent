@@ -2,9 +2,9 @@
 title: "亚周期时间尺度上 Floquet-Bloch 带的建立与失相"
 type: "papers"
 created: "2026-10-06T10:53:32Z"
-updated: "2026-10-06T10:54:41Z"
+updated: "2026-10-25T18:59:20Z"
 tags: ["tr-ARPES", "Floquet-Bloch带", "拓扑绝缘体", "亚周期动力学", "中红外强场", "超快电子学"]
-related: ["Floquet工程", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "亚周期时间分辨光发射谱", "强场超快", "强场驱动态", "拓扑绝缘体", "拓扑表面态"]
+related: ["Floquet工程", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "transient quantum phase", "亚周期时间分辨光发射谱", "强场超快", "强场驱动", "强场驱动态", "拓扑绝缘体", "拓扑表面态", "范德华异质结"]
 source_raw: "2024-2501.03798-build-up-and-dephasing-of-floquet-bloch-bands-on-subcycle-ti.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -69,19 +69,6 @@ review_status: "pending"
 - 关联项目：NSFC-强场超快、key-transient-quantum-phase-optical-20260726
 - 注：原始材料仅含摘要级元数据，具体数值（波长、脉宽、dephasing time 等）需查阅正文补充。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet工程]]
-- [[arpes]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[pump-probe]]
-- [[亚周期时间分辨光发射谱]]
-- [[强场超快]]
-- [[强场驱动态]]
-- [[拓扑绝缘体]]
-- [[拓扑表面态]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -100,3 +87,20 @@ review_status: "pending"
 **适用边界**：页面自注仅摘要级：中红外中心波长、脉宽、Floquet 复制带能量间隔、dephasing time 具体值均未给出；表面平均探针的空间均匀性（体态稀释）、dephasing 微观机制（e-e/e-ph/体态耦合相对贡献）、圆偏振推广（Floquet 拓扑绝缘体里程碑）、与 Kastl/Schwartz/Gedik 系列工作的相对贡献均需正文确认。
 **代表作**：Moe Ferm et al., Build-up and dephasing of Floquet-Bloch bands on subcycle timescales, arXiv:2501.03798 (2024)
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet工程]]
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[pump-probe]]
+- [[transient quantum phase]]
+- [[亚周期时间分辨光发射谱]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场驱动态]]
+- [[拓扑绝缘体]]
+- [[拓扑表面态]]
+- [[范德华异质结]]
+<!-- /linsai-wikilinks -->

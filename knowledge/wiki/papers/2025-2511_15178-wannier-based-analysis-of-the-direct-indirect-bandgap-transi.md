@@ -2,9 +2,9 @@
 title: "基于Wannier紧束缚模型分析MoS2层间堆叠诱导的直接-间接带隙转变"
 type: "papers"
 created: "2026-10-11T12:02:40Z"
-updated: "2026-10-11T12:05:51Z"
+updated: "2026-10-25T19:01:32Z"
 tags: ["MoS2", "Wannier紧束缚", "直接-间接带隙转变", "层间耦合", "TMD", "强场超快光学", "轨道层析"]
-related: ["Berry相位/谷极化", "key-transient-quantum-phase-optical-20260726", "强场高次谐波产生", "瞬态量子相位光学", "莫尔超晶格", "轨道层析成像", "过渡金属硫族化合物能带工程", "高次谐波产生"]
+related: ["Berry相位/谷极化", "key-transient-quantum-phase-optical-20260726", "层间耦合", "强场高次谐波", "强场高次谐波产生", "瞬态量子相位", "瞬态量子相位光学", "莫尔超晶格", "谷极化", "轨道层析成像", "过渡金属硫族化合物能带工程", "高次谐波产生"]
 source_raw: "2025-2511.15178-wannier-based-analysis-of-the-direct-indirect-bandgap-transi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -44,18 +44,6 @@ review_status: "pending"
 - 关联提案：key-transient-quantum-phase-optical-20260726
 - 蒸馏时间：2026-10-11T12:02:40Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry相位/谷极化]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场高次谐波产生]]
-- [[瞬态量子相位光学]]
-- [[莫尔超晶格]]
-- [[轨道层析成像]]
-- [[过渡金属硫族化合物能带工程]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +63,20 @@ review_status: "pending"
 **适用边界**：摘要级来源，扭转角与堆叠构型（2H/3R/T'）对耦合权重的影响未覆盖；Wannier 哈密顿量是否含自旋-轨道耦合未提（影响谷极化判读）；电声耦合与关联效应未处理；强场极限（Keldysh γ≈1）下 Wannier TB 作为低能等效哈密顿量的可靠性未验证。
 **代表作**：arXiv:2511.15178 (2025), Wannier-based analysis of the direct-indirect bandgap transition in stacked MoS2
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry相位/谷极化]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[层间耦合]]
+- [[强场高次谐波]]
+- [[强场高次谐波产生]]
+- [[瞬态量子相位]]
+- [[瞬态量子相位光学]]
+- [[莫尔超晶格]]
+- [[谷极化]]
+- [[轨道层析成像]]
+- [[过渡金属硫族化合物能带工程]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

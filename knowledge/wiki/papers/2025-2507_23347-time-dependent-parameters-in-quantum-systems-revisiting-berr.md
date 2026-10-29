@@ -2,9 +2,9 @@
 title: "2025-2507_23347-time-dependent-parameters-in-quantum-systems-revisiting-berr"
 type: "papers"
 created: "2026-09-26T22:25:31Z"
-updated: "2026-09-28T04:58:57Z"
+updated: "2026-10-24T10:58:12Z"
 tags: []
-related: ["交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
+related: ["Berry 曲率", "交变磁体", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2507.23347-time-dependent-parameters-in-quantum-systems-revisiting-berr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,9 +117,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

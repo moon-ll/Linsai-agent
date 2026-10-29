@@ -2,9 +2,9 @@
 title: "2025-2504_15672-quantum-metric-probed-by-nonlinear-optical-responses-in-2d-r"
 type: "papers"
 created: "2026-08-29T05:16:31Z"
-updated: "2026-09-28T04:58:46Z"
+updated: "2026-10-25T19:00:14Z"
 tags: []
-related: ["2504.15672", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "相位匹配", "莫尔超晶格"]
+related: ["2504.15672", "Berry 曲率", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "相位匹配", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2025-2504.15672-quantum-metric-probed-by-nonlinear-optical-responses-in-2d-r.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,10 +163,14 @@ merged_from: ["wiki/papers/2504.15672.md"]
 ## 关联概念
 
 - [[2504.15672]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

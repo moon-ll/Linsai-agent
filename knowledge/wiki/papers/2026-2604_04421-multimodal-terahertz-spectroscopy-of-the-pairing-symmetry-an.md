@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_04421-multimodal-terahertz-spectroscopy-of-the-pairing-symmetry-an"
 type: "papers"
 created: "2026-08-29T14:06:20Z"
-updated: "2026-09-12T04:55:59Z"
+updated: "2026-10-25T19:03:06Z"
 tags: []
-related: ["arpes"]
+related: ["arpes", "强场驱动", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2604.04421-multimodal-terahertz-spectroscopy-of-the-pairing-symmetry-an.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Multimodal Terahertz Spectroscopy of the Pairing Symmetry and Normal-State Pseudogap in (La,Pr)3Ni2O7 Films
@@ -74,11 +70,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +87,13 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（配对对称性结果在正文）；3 UC 薄膜的应变与缓冲层效应。
 **代表作**：本文（arXiv:2604.04421）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

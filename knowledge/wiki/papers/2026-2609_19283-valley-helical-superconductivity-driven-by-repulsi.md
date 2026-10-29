@@ -2,9 +2,9 @@
 title: "Valley-Helical Superconductivity Driven by Repulsion and Quantum Geometry"
 type: "papers"
 created: "2026-09-29T10:50:44Z"
-updated: "2026-10-22T18:56:51Z"
+updated: "2026-10-25T19:05:17Z"
 tags: ["能谷电子学", "超导", "量子几何", "菱方石墨烯", "Kohn-Luttinger", "拓扑", "deepxiv-论文库", "深度解析"]
-related: ["2403.14906", "2608.16020", "Berry曲率", "Floquet工程", "Kohn-Luttinger机制", "Valley-Helical Superconductivity Driven by Repulsion and Quantum Geometry: Applications to Time-Reversal Symmetric Rhombohedral Graphene", "圆偏振光泵浦", "强场超快", "强场超快光谱", "手性超导", "拓扑绝缘体", "能谷电子学", "莫尔超晶格", "贝里曲率"]
+related: ["2403.14906", "2608.16020", "Berry 曲率", "Berry曲率", "Floquet工程", "Kohn-Luttinger机制", "Valley-Helical Superconductivity Driven by Repulsion and Quantum Geometry: Applications to Time-Reversal Symmetric Rhombohedral Graphene", "圆偏振光泵浦", "强场超快", "强场超快光谱", "手性超导", "拓扑绝缘体", "相干控制", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "贝里曲率", "量子几何"]
 source_raw: "2026-2609.19283-valley-helical-superconductivity-driven-by-repulsi.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -142,6 +142,7 @@ agent 打 5 分 ('2D 量子材料多体, 非光驱动') 字面正确——本文
 
 - [[2403.14906]]
 - [[2608.16020]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Floquet工程]]
 - [[Kohn-Luttinger机制]]
@@ -151,7 +152,11 @@ agent 打 5 分 ('2D 量子材料多体, 非光驱动') 字面正确——本文
 - [[强场超快光谱]]
 - [[手性超导]]
 - [[拓扑绝缘体]]
+- [[相干控制]]
+- [[能谷极化]]
 - [[能谷电子学]]
 - [[莫尔超晶格]]
+- [[谷极化]]
 - [[贝里曲率]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

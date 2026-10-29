@@ -2,9 +2,9 @@
 title: "具有自旋-动量锁定电子的量子度规"
 type: "papers"
 created: "2026-10-15T18:52:42Z"
-updated: "2026-10-18T04:53:24Z"
+updated: "2026-10-24T10:56:34Z"
 tags: ["量子度规", "自旋-动量锁定", "LAO/STO界面", "非线性磁电阻", "量子几何", "强场超快"]
-related: ["111取向LAO/STO", "2407.06659", "2509.17135", "Probing the quantum metric of 3D topological insulators", "general-quantum-geometry-inversion-20260726", "pump-probe", "强场超快", "电场可调拓扑", "量子度规", "量子度规张量", "非线性霍尔效应"]
+related: ["111取向LAO/STO", "2407.06659", "2509.17135", "Berry 曲率", "Probing the quantum metric of 3D topological insulators", "general-quantum-geometry-inversion-20260726", "pump-probe", "quantum metric", "强场超快", "电场可调拓扑", "量子几何", "量子度规", "量子度规张量", "非线性霍尔效应"]
 source_raw: "2024-2407.06659-the-quantum-metric-of-electrons-with-spin-momentum-locking.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -118,11 +118,14 @@ merged_from: ["wiki/papers/2407.06659.md"]
 - [[111取向LAO/STO]]
 - [[2407.06659]]
 - [[2509.17135]]
+- [[Berry 曲率]]
 - [[Probing the quantum metric of 3D topological insulators]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[pump-probe]]
+- [[quantum metric]]
 - [[强场超快]]
 - [[电场可调拓扑]]
+- [[量子几何]]
 - [[量子度规]]
 - [[量子度规张量]]
 - [[非线性霍尔效应]]

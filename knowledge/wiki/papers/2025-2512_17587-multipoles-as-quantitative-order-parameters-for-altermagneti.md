@@ -2,9 +2,9 @@
 title: "2025-2512_17587-multipoles-as-quantitative-order-parameters-for-altermagneti"
 type: "papers"
 created: "2026-08-29T10:10:20Z"
-updated: "2026-09-28T04:59:16Z"
+updated: "2026-10-26T10:57:55Z"
 tags: []
-related: ["2512.17587", "Multipoles as quantitative order parameters for altermagnetic spin splitting", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位", "量子度规"]
+related: ["2512.17587", "Berry 曲率", "Multipoles as quantitative order parameters for altermagnetic spin splitting", "general-new-idea-20260822", "交变磁体", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2025-2512.17587-multipoles-as-quantitative-order-parameters-for-altermagneti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,18 +108,6 @@ merged_from: ["wiki/papers/2512.17587.md"]
 
 **备注**：全文 HTML 已存于本地 /tmp/paper_2512_17587.txt（约 84K 字符纯文本），如需引用具体公式编号（如式 6 约束 DFT、式 10 多极叠加）或某图（Fig. 2/11 诱导多极、Fig. 12 NRSS-多极标度关系）细节可进一步提取。该文与课题 general-new-idea-20260822 中"g-wave 序参量/交变磁 HHG 读出"方向直接相关——它表明 g 波交变磁性的三十二极序参量在定量上必须与八极等多分量混合处理。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.17587]]
-- [[Multipoles as quantitative order parameters for altermagnetic spin splitting]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -137,3 +125,21 @@ merged_from: ["wiki/papers/2512.17587.md"]
 **适用边界**：约束 DFT 的多极矩约束为纯电子手段（离子位移耦合另经 AMPLIMODES）；页面提取限方法节（NRSS 随多极矩变化曲线在结果）。
 **代表作**：本文（arXiv:2512.17587）；工具链：VASP + multipyles + AMPLIMODES
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.17587]]
+- [[Berry 曲率]]
+- [[Multipoles as quantitative order parameters for altermagnetic spin splitting]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[时间反演对称性破缺]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2407_03364-comment-on-charge-pumping-with-strong-spin-orbit-coupling-fe"
 type: "papers"
 created: "2026-08-29T09:06:05Z"
-updated: "2026-09-28T04:58:24Z"
+updated: "2026-10-25T18:58:37Z"
 tags: []
-related: ["2304.02619", "强场超快", "磁驱动高次谐波产生的标度律与自旋-轨道耦合体系", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2304.02619", "Berry 曲率", "强场超快", "强场驱动", "磁驱动高次谐波产生的标度律与自旋-轨道耦合体系", "莫尔超晶格", "量子几何", "量子几何张量", "量子输运", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.03364-comment-on-charge-pumping-with-strong-spin-orbit-coupling-fe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,16 +66,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2304.02619]]
-- [[强场超快]]
-- [[磁驱动高次谐波产生的标度律与自旋-轨道耦合体系]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +83,20 @@ digest_level: "fulltext"
 **适用边界**：评论文章（Comment）——只做批评与机制指认，未给出修正后的完整非线性理论（严格推导留待后续）；论证基于浸渐极限下的 Berry 曲率公式（Xiao-Chang-Niu RMP 2010 框架），浸渐近似本身在强场/快速进动极限的适用边界未讨论；数值非微扰验证（Tkwant 等含时量子输运工具对比线性/非线性电流）为建议方向、未执行；向非共线反铁磁纹理（无 SOC）与拓扑序体系的推广未做。
 **代表作**：Ly, Comment on 'Charge pumping with strong spin-orbit coupling: Fermi surface breathing, Berry curvature, and higher harmonic generation'（arXiv:2407.03364，2024，蒸馏自全文 deep-read）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2304.02619]]
+- [[Berry 曲率]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[磁驱动高次谐波产生的标度律与自旋-轨道耦合体系]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子输运]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

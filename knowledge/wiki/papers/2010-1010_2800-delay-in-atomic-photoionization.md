@@ -1,21 +1,17 @@
 ---
-
-
 title: "2010-1010_2800-delay-in-atomic-photoionization"
 type: "papers"
 created: "2026-08-29T18:03:35Z"
-updated: "2026-08-30T04:53:52Z"
+updated: "2026-10-25T18:56:59Z"
 tags: []
-related: ["阿秒条纹相机"]
+related: ["TDSE", "层间耦合", "强场驱动", "量子几何", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2010-1010.2800-delay-in-atomic-photoionization.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 原子光电离中的时间延迟：Ne 2s/2p 与稀有气体价层电离的 TDSE/RPAE 分析
@@ -58,11 +54,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +73,14 @@ digest_level: "fulltext"
 **适用边界**：剩余 ~10-12 as 缺口需在理论中显式包含探测 IR 场（激光修饰连续态/Coulomb-laser 耦合/不同亚壳层对 IR 场 streaking 响应差异）才能定量解释；TDSE 全场模拟（同时含 XUV+IR 直接复现实验）未做；'时间零点'的操作定义与 Wigner-Smith 时间延迟、真实电离启动时刻的关系待厘清；脉冲形状/带宽效应/非偶极修正的贡献未检验；向分子/团簇/凝聚相（莫尔材料）推广时多体关联/能带结构/量子几何相位带来新复杂性——简单 Wigner-Smith 解释可能失效；注：实验值为 Schultze 等 2010 报道，其独立电子模型仅给 4.0 as、含关联修正 6.4 as。
 **代表作**：原子光电离中的时间延迟：Ne 2s/2p 与稀有气体价层电离的 TDSE/RPAE 分析（arXiv:1010.2800，2010，蒸馏自全文 deep-read；实验对照为 Schultze 等 Nature 2010）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[层间耦合]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[阿秒条纹相机]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

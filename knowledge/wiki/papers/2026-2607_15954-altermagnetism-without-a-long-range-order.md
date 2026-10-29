@@ -1,20 +1,16 @@
 ---
-
 title: "无长程序下的交变磁性：自旋劈裂的动量依赖织构"
 type: "papers"
 created: "2026-09-02T10:52:22Z"
-updated: "2026-09-26T05:00:17Z"
+updated: "2026-10-26T10:58:54Z"
 tags: ["交变磁性", "自旋-轨道耦合", "动量依赖织构", "无长程序", "理论"]
-related: ["Altermagnetism", "Berry curvature", "MnPS3", "Momentum-dependent spin splitting", "Spin-orbit coupling", "Ultrafast spin dynamics", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快"]
+related: ["Altermagnetism", "Berry curvature", "Berry 曲率", "MnPS3", "Momentum-dependent spin splitting", "Spin-orbit coupling", "Ultrafast spin dynamics", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "自旋劈裂"]
 source_raw: "2026-2607.15954-altermagnetism-without-a-long-range-order.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.45
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 无长程序下的交变磁性：自旋劈裂的动量依赖织构
@@ -78,20 +74,6 @@ review_status: "pending"
 - 来源项目：NSFC-强场超快
 - 关联提案：general-berry-mnps3-rashba-20260816
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Altermagnetism]]
-- [[Berry curvature]]
-- [[MnPS3]]
-- [[Momentum-dependent spin splitting]]
-- [[Spin-orbit coupling]]
-- [[Ultrafast spin dynamics]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +90,20 @@ review_status: "pending"
 **适用边界**：摘要级页面且 abstract 字段为空（仅一句话 brief，本页自注 confidence 0.45），数学严格程度、对称性论证结构、可计算微观模型、具体材料/维度均未给出、不虚构；SOC 织构劈裂与真正 altermagnet 是否稳态不可分/仅动力学可区分未确认；温度/无序鲁棒性未知；是否与既有 altermagnetism 严格定义（自旋点群）冲突待厘清；score_deepxiv 0.62，需获取全文后升级评估。
 **代表作**：无长程序下的交变磁性：自旋劈裂的动量依赖织构（arXiv:2607.15954）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Altermagnetism]]
+- [[Berry curvature]]
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[Momentum-dependent spin splitting]]
+- [[Spin-orbit coupling]]
+- [[Ultrafast spin dynamics]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

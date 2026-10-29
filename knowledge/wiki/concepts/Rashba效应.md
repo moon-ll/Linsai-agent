@@ -2,9 +2,9 @@
 title: "Rashba效应"
 type: "concepts"
 created: "2026-10-22T13:02:35Z"
-updated: "2026-10-22T13:02:35Z"
+updated: "2026-10-26T10:59:53Z"
 tags: ["concept", "backfill"]
-related: ["Datta-Das自旋晶体管", "Dresselhaus效应", "Dzyaloshinskii-Moriya相互作用", "二维铁电性", "磁各向异性", "自旋轨道耦合", "铁电极化"]
+related: ["Datta-Das自旋晶体管", "Dresselhaus效应", "Dzyaloshinskii-Moriya相互作用", "二维铁电性", "磁各向异性", "自旋劈裂", "自旋轨道耦合", "铁电极化"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -51,6 +51,7 @@ $$H_R = \alpha_R(\hat{z}\times\mathbf{k})\cdot\boldsymbol{\sigma} = \alpha_R(k_y
 - [[Dzyaloshinskii-Moriya相互作用]]
 - [[二维铁电性]]
 - [[磁各向异性]]
+- [[自旋劈裂]]
 - [[自旋轨道耦合]]
 - [[铁电极化]]
 <!-- /linsai-wikilinks -->

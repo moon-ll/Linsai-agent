@@ -2,9 +2,9 @@
 title: "Orbital textures and evolution of correlated insulating state in monolayer 1T phase transition metal dichalcogenides"
 type: "papers"
 created: "2026-09-30T04:51:51Z"
-updated: "2026-10-23T18:56:36Z"
+updated: "2026-10-24T10:59:08Z"
 tags: ["1T-TMD", "Mott绝缘体", "ARPES", "Hubbard带", "轨道纹理", "强关联电子", "单层"]
-related: ["1T-NbSe2", "1T-TaS2", "1T-TaSe2", "Hubbard能带", "Mott相变", "arpes", "pump-probe", "光致相变", "强场超快", "强场超快泵浦-探测", "轨道选择性"]
+related: ["1T-NbSe2", "1T-TaS2", "1T-TaSe2", "Hubbard能带", "Mott相变", "arpes", "pump-probe", "光致相变", "层间耦合", "强场超快", "强场超快泵浦-探测", "轨道选择性"]
 source_raw: "2025-s41467-025-59228-w-orbital-textures-and-evolution-of-correlated-insulating-stat.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -77,6 +77,7 @@ review_status: "pending"
 - [[arpes]]
 - [[pump-probe]]
 - [[光致相变]]
+- [[层间耦合]]
 - [[强场超快]]
 - [[强场超快泵浦-探测]]
 - [[轨道选择性]]

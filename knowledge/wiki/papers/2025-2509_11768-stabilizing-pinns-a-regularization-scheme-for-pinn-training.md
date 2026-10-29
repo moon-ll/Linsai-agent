@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_11768-stabilizing-pinns-a-regularization-scheme-for-pinn-training"
 type: "papers"
 created: "2026-09-26T21:03:30Z"
-updated: "2026-09-27T04:58:25Z"
+updated: "2026-10-24T10:58:23Z"
 tags: []
-related: ["量子几何反演"]
+related: ["强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2025-2509.11768-stabilizing-pinns-a-regularization-scheme-for-pinn-training.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Stabilizing PINNs: 面向动力系统不稳定不动点的 PINN 训练正则化方案
@@ -82,11 +78,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -107,3 +98,11 @@ digest_level: "fulltext"
 **适用边界**：正则化不能完全消除收敛失效（许多失败可追溯到鞍点——稳定流形构成 separatrix，错误一侧初始化会被惩罚项推入排斥区）；轨迹经过不动点附近也诱发收敛问题（Lotka-Volterra 轨迹被 (1,1) 鞍点吸引）；PDE 扩展是自然下一步但非平凡（PDE 稳态解稳定性分析更复杂——静态平衡正则项被认为适用）；与序列/因果方法结合可绕开鞍点 separatrix（开放）；仅测试低维 1–2 维 ODE（高维/刚性系统表现未知）；最优超参仍依赖具体系统/IC/时长（系统化自适应调参未做）。
 **代表作**：Stabilizing PINNs: 面向动力系统不稳定不动点的 PINN 训练正则化方案（arXiv:2509.11768）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

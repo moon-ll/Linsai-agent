@@ -2,9 +2,9 @@
 title: "2026-2609_08104-tunable-topological-narrow-bands-in-twisted-bilayer-trilayer"
 type: "papers"
 created: "2026-09-26T15:04:45Z"
-updated: "2026-10-23T18:57:10Z"
+updated: "2026-10-26T04:59:03Z"
 tags: []
-related: ["反常霍尔效应", "强场超快"]
+related: ["Berry 曲率", "光致拓扑相变", "反常霍尔效应", "强场超快", "强场驱动", "谷极化", "量子几何"]
 source_raw: "2026-2609.08104-tunable-topological-narrow-bands-in-twisted-bilayer-trilayer.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,6 +96,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[光致拓扑相变]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[谷极化]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

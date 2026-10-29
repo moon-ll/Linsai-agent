@@ -2,9 +2,9 @@
 title: "2025-2510_03010-deconstruction-of-the-anisotropic-magnetic-interactions-from"
 type: "papers"
 created: "2026-09-26T04:57:38Z"
-updated: "2026-10-22T18:56:23Z"
+updated: "2026-10-26T04:57:53Z"
 tags: []
-related: ["MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "反铁磁超快动力学", "强场超快"]
 source_raw: "2025-2510.03010-deconstruction-of-the-anisotropic-magnetic-interactions-from.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,5 +89,6 @@ digest_level: "abstract"
 - [[MnPS3]]
 - [[Rashba效应]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[反铁磁超快动力学]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

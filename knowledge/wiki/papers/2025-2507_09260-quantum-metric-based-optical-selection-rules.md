@@ -2,9 +2,9 @@
 title: "量子度规光学选择定则（Quantum metric-based optical selection rules）"
 type: "papers"
 created: "2026-09-02T10:50:32Z"
-updated: "2026-09-28T04:58:55Z"
+updated: "2026-10-26T04:57:43Z"
 tags: ["量子度规", "光学选择定则", "能谷对比", "贝里曲率", "强场光学", "deepxiv"]
-related: ["Berry curvature", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "oscillator strength", "pump-probe", "quantum metric", "valley-selective excitation", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "能谷电子学", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry curvature", "Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "oscillator strength", "pump-probe", "quantum metric", "valley-selective excitation", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强关联体系", "强场超快", "能谷电子学", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.09260-quantum-metric-based-optical-selection-rules.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,27 +55,6 @@ digest_level: "abstract"
 - arXiv ID：2507.09260
 - 蒸馏时间：2026-09-02T10:50:32Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature]]
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[high-harmonic generation]]
-- [[oscillator strength]]
-- [[pump-probe]]
-- [[quantum metric]]
-- [[valley-selective excitation]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[能谷电子学]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +71,27 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'原始摘要未给出具体公式形式与适用能带类型'），g-振子强度对应的公式形式、适用能带类型（单带/两带/多带、布洛赫空间 vs Wannier 中心空间）需读正文确认；valley contrast ratio 的可计算度量与第一性算例（TMD/磁性 TMD）未给；与既有量子度规非线性响应理论（Morimoto-Gooch-Pesin、Haldane 型光电流）的关系（统一/重叠/新框架）未澄清；强场非微扰区间（Keldysh 隧穿+多光子混合）是否适用未讨论——若仅微扰框架成立则对阿秒 HHG 应用受限；时间分辨实验中的独有信号指纹未给。
 **代表作**：Quantum metric-based optical selection rules（arXiv:2507.09260，2025，deepxiv）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature]]
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[high-harmonic generation]]
+- [[oscillator strength]]
+- [[pump-probe]]
+- [[quantum metric]]
+- [[valley-selective excitation]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[圆二色性]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[能谷电子学]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2607_22532-supermoiré-trapped-quadrupolar-exciton"
 type: "papers"
 created: "2026-09-25T17:49:23Z"
-updated: "2026-09-28T10:52:51Z"
+updated: "2026-10-24T10:59:01Z"
 tags: []
-related: ["2607.22532", "强场超快"]
+related: ["2607.22532", "Berry 曲率", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2607.22532-supermoiré-trapped-quadrupolar-exciton.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,5 +122,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2607.22532]]
+- [[Berry 曲率]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

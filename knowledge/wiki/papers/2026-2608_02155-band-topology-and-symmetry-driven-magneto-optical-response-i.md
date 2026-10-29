@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：二维d波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应（Bagheri, Autieri, Brzezicki, 2026）"
 type: "papers"
 created: "2026-08-27T04:51:54Z"
-updated: "2026-09-26T05:00:24Z"
+updated: "2026-10-26T10:59:00Z"
 tags: ["交磁体", "交变磁体", "磁光响应", "交错自旋轨道耦合", "能带拓扑", "二维材料", "d波自旋劈裂", "对称性分析", "论文精读"]
-related: ["Berry曲率", "MnPS3", "Rashba效应", "克尔效应", "反常霍尔效应", "反铁磁超快动力学", "强场超快", "法拉第旋转"]
+related: ["Berry 曲率", "Berry曲率", "MnPS3", "Rashba效应", "克尔效应", "反常霍尔效应", "反铁磁超快动力学", "强场超快", "法拉第旋转", "自旋劈裂"]
 source_raw: "2026-2608.02155-band-topology-and-symmetry-driven-magneto-optical-response-i.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 二维d波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应
@@ -36,18 +30,6 @@ review_status: "pending"
 - **体系与模型**：建立含交错自旋轨道耦合的二维 d 波交磁体四带模型（双子格子 × 自旋），在 Néel 型交磁序基础上引入 SOC 项。
 - **d 波自旋劈裂**：交磁交换项产生沿 kx/ky 变号的自旋劈裂（d 波形式），无需净磁
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[克尔效应]]
-- [[反常霍尔效应]]
-- [[反铁磁超快动力学]]
-- [[强场超快]]
-- [[法拉第旋转]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -65,3 +47,18 @@ review_status: "pending"
 **适用边界**：页面自注：原始条目 abstract 为空、无 PDF，要点为从标题、一句话摘要和交磁体领域共识推断的框架，具体数值结论需拿到全文后核对；纯理论工作无实验。
 **代表作**：Bagheri, Autieri, Brzezicki, Band topology and symmetry-driven magneto-optical response in 2D d-wave altermagnets with staggered SOC, arXiv:2608.02155 (2026)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[克尔效应]]
+- [[反常霍尔效应]]
+- [[反铁磁超快动力学]]
+- [[强场超快]]
+- [[法拉第旋转]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "量子光驱动的高次谐波生成理论"
 type: "papers"
 created: "2026-09-29T04:56:51Z"
-updated: "2026-10-17T10:54:12Z"
+updated: "2026-10-25T19:05:42Z"
 tags: ["高次谐波", "量子光", "压缩真空", "非经典统计", "强场理论"]
-related: ["BSV驱动HHG", "general-quantum-geometry-inversion-20260726", "强场超快", "相干态对比", "超泊松光子统计", "量子驱动光强场物理"]
+related: ["BSV驱动HHG", "general-quantum-geometry-inversion-20260726", "亮压缩真空", "强场超快", "强场驱动", "明亮压缩真空", "相干态对比", "超泊松光子统计", "量子驱动光强场物理", "阿秒科学"]
 source_raw: "2026-PhysRevResearch.8.023326-theory-of-high-harmonic-generation-with-quantum-light.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -73,8 +73,12 @@ review_status: "pending"
 
 - [[BSV驱动HHG]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[亮压缩真空]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
 - [[相干态对比]]
 - [[超泊松光子统计]]
 - [[量子驱动光强场物理]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Loop-dependent entangling holonomies in localized topological quartets — 论文精读笔记"
 type: "papers"
 created: "2026-10-06T18:53:38Z"
-updated: "2026-10-17T10:54:06Z"
+updated: "2026-10-24T11:00:04Z"
 tags: ["papers", "quantum-geometry", "topological-phases", "geometric-phase", "entanglement-holonomy", "deepxiv-库"]
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "强场非绝热Berry相位", "拓扑泵浦", "量子几何反演", "阿秒调控的相位几何"]
+related: ["general-quantum-geometry-inversion-20260726", "quantum metric", "强场超快", "强场非绝热Berry相位", "强场驱动", "拓扑泵浦", "量子几何", "量子几何反演", "阿秒调控的相位几何"]
 source_raw: "2026-2604.11596-loop-dependent-entangling-holonomies-in-localized-topologica.md"
 growth_stage: "seedling"
 confidence: 0.35
@@ -80,9 +80,12 @@ review_status: "pending"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[quantum metric]]
 - [[强场超快]]
 - [[强场非绝热Berry相位]]
+- [[强场驱动]]
 - [[拓扑泵浦]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[阿秒调控的相位几何]]
 <!-- /linsai-wikilinks -->

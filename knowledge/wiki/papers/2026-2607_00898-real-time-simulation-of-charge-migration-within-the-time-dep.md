@@ -2,9 +2,9 @@
 title: "2026-2607_00898-real-time-simulation-of-charge-migration-within-the-time-dep"
 type: "papers"
 created: "2026-09-27T03:40:12Z"
-updated: "2026-09-28T18:53:55Z"
+updated: "2026-10-25T19:04:07Z"
 tags: []
-related: ["2607.00898", "自由电子激光"]
+related: ["2607.00898", "TDDFT", "强场电离", "强场驱动", "自由电子激光", "阿秒科学"]
 source_raw: "2026-2607.00898-real-time-simulation-of-charge-migration-within-the-time-dep.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,5 +131,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2607.00898]]
+- [[TDDFT]]
+- [[强场电离]]
+- [[强场驱动]]
 - [[自由电子激光]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

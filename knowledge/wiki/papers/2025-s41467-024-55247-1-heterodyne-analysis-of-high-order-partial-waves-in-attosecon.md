@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41467-024-55247-1-heterodyne-analysis-of-high-order-partial-waves-in-attosecon"
 type: "papers"
 created: "2026-09-25T21:22:46Z"
-updated: "2026-09-26T04:59:21Z"
+updated: "2026-10-25T19:02:01Z"
 tags: []
-related: ["RABBITT", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
+related: ["RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "强场电离", "阿秒条纹相机"]
 source_raw: "2025-s41467-024-55247-1-heterodyne-analysis-of-high-order-partial-waves-in-attosecon.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-024-55247"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -66,13 +62,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41467-024-55247-1-heterodyne-analysis-of-high-order-partial-waves-in-attosecon.md
   - 蒸馏时间：2026-09-25T21:22:17Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +78,14 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'判断基于摘要信息，精读原文后大概率要修正'），g0 干涉的具体提取流程、β 参数分解方法、实验还是理论为主均未给；少光子区 RABBITT 信噪比与边带干涉可见度、向多光子区的稳健性未评估；g0/s/d0 之外更高阶分波（f/i 波）能否同样提取或有系统性上限未知；向分子体系（分波混合与核运动纠缠）的推广未做；与单光子角分辨测量（i2PE/PECD 类）相比的通道选择性定量增益未给。
 **代表作**：Heterodyne analysis of high-order partial waves in attosecond photoionization of helium（RABBITT-HOP，Nature Communications, s41467-024-55247-1, 2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBIT]]
+- [[RABBITT]]
+- [[TDSE]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场电离]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

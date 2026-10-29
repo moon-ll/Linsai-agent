@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_15786-physics-informed-neural-networks-for-solving-saddl"
 type: "papers"
 created: "2026-09-03T04:50:36Z"
-updated: "2026-09-26T04:59:42Z"
+updated: "2026-10-24T10:59:52Z"
 tags: []
-related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2603.15786", "2605.03794", "三步模型", "物理信息神经网络（PINN）"]
+related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2603.15786", "2605.03794", "三步模型", "强场驱动", "物理信息神经网络（PINN）", "量子几何", "阿秒科学"]
 source_raw: "2026-2603.15786-physics-informed-neural-networks-for-solving-saddl.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:23Z"
 merged_from: ["wiki/papers/2603.15786.md"]
-
-
 ---
 
 # Physics-informed Neural Networks 求解强场 ATI 鞍点方程：方法、验证与限制
@@ -218,15 +214,6 @@ Gap: 强场半经典计算的核心瓶颈是 SFA（强场近似）/ KFR 鞍点�
 - [arXiv 2603.15786](https://arxiv.org/abs/2603.15786)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-]]
-- [[2603.15786]]
-- [[2605.03794]]
-- [[三步模型]]
-- [[物理信息神经网络（PINN）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -249,3 +236,16 @@ Gap: 强场半经典计算的核心瓶颈是 SFA（强场近似）/ KFR 鞍点�
 **适用边界**：仅覆盖 D-ATI（单 SPE，解'分得开'）；扩展到 rescattered ATI/HHG 需额外 recollision SPE，nearly coalescent saddles（鞍点趋同）破坏训练稳定性，需改架构（与 2605.03794 Picard-Lefschetz 互补）；SFA 忽略 Coulomb；NSDI 需两电子联合鞍点变量；窗口先验依赖 simple-man 模型实电离时刻估计。
 **代表作**：arXiv:2603.15786；互补方法 2605.03794（Picard-Lefschetz 焦散/灾变几何）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-]]
+- [[2603.15786]]
+- [[2605.03794]]
+- [[三步模型]]
+- [[强场驱动]]
+- [[物理信息神经网络（PINN）]]
+- [[量子几何]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

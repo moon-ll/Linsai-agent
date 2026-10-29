@@ -2,9 +2,9 @@
 title: "2023-2309_16313-strong-field-bloch-electron-interferometry-for-band-structur"
 type: "papers"
 created: "2026-08-29T07:35:10Z"
-updated: "2026-09-28T04:58:14Z"
+updated: "2026-10-25T18:57:52Z"
 tags: []
-related: ["2309.16313", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
+related: ["2309.16313", "Berry 曲率", "CEP稳定", "TDDFT", "TDSE", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "载波包络相位", "量子几何"]
 source_raw: "2023-2309.16313-strong-field-bloch-electron-interferometry-for-band-structur.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -209,9 +209,16 @@ merged_from: ["wiki/papers/2309.16313.md"]
 ## 关联概念
 
 - [[2309.16313]]
+- [[Berry 曲率]]
+- [[CEP稳定]]
+- [[TDDFT]]
+- [[TDSE]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

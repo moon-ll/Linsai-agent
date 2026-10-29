@@ -2,9 +2,9 @@
 title: "2026-2604_03482-learning-high-dimensional-quantum-entanglement-through-physi"
 type: "papers"
 created: "2026-08-29T07:52:05Z"
-updated: "2026-09-28T04:59:38Z"
+updated: "2026-10-26T10:58:23Z"
 tags: []
-related: ["强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TDSE", "亮压缩真空", "压缩态", "强场电离", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.03482-learning-high-dimensional-quantum-entanglement-through-physi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,16 +115,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -135,3 +125,22 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架开头（训练精度与泛化在后续）。
 **代表作**：本文（arXiv:2604.03482）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

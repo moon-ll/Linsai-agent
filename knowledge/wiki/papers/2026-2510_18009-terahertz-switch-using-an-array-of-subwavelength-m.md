@@ -2,9 +2,9 @@
 title: "2026-2510_18009-terahertz-switch-using-an-array-of-subwavelength-m"
 type: "papers"
 created: "2026-08-29T17:57:11Z"
-updated: "2026-10-22T18:56:30Z"
+updated: "2026-10-24T10:59:29Z"
 tags: []
-related: ["光波电子学", "强场超快", "莫尔超晶格", "非线性霍尔效应"]
+related: ["光波电子学", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性霍尔效应"]
 source_raw: "2026-2510.18009-terahertz-switch-using-an-array-of-subwavelength-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -75,7 +75,10 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[光波电子学]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

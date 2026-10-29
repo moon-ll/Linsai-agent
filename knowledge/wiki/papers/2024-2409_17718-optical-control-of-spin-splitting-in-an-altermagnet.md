@@ -1,24 +1,18 @@
 ---
-
-
 title: "交磁体中自旋劈裂的光学控制"
 type: "papers"
 created: "2026-08-28T10:31:32Z"
-updated: "2026-09-26T04:58:19Z"
+updated: "2026-10-26T10:56:50Z"
 tags: ["交磁体", "超快磁学", "光控自旋", "实时TDDFT", "强场超快"]
-related: ["2409.17718", "Berry曲率", "Berry曲率反常", "MnPS3", "Rashba自旋轨道耦合", "altermagnet交磁体", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "全光学开关", "强场超快", "自旋劈裂调控", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2409.17718", "Berry 曲率", "Berry曲率", "Berry曲率反常", "CrSb", "MnPS3", "Rashba自旋轨道耦合", "TDDFT", "altermagnet交磁体", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "光-磁耦合", "全光学开关", "含时密度泛函", "实时含时密度泛函理论", "强场泵浦-探测", "强场超快", "自旋劈裂", "自旋劈裂调控", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.17718-optical-control-of-spin-splitting-in-an-altermagnet.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:14Z"
 merged_from: ["wiki/papers/2409.17718.md"]
-
-
 ---
 
 # 交磁体中自旋劈裂的光学控制
@@ -165,25 +159,6 @@ Rajpurohit 等人用实时含时模拟（很可能是 rt-TDDFT 或类似的少�
 
 **来源**：arXiv:2409.17718v2, DOI: — ( preprint, 2024-09-26, updated 2026-02-02)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2409.17718]]
-- [[Berry曲率]]
-- [[Berry曲率反常]]
-- [[MnPS3]]
-- [[Rashba自旋轨道耦合]]
-- [[altermagnet交磁体]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[全光学开关]]
-- [[强场超快]]
-- [[自旋劈裂调控]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -202,3 +177,31 @@ Rajpurohit 等人用实时含时模拟（很可能是 rt-TDDFT 或类似的少�
 **适用边界**：模型参数取自锰氧化物/镍氧化物参考体系（Rajpurohit PRB 102, 2020）而非具体交变磁材料；单轨道 e_g 子空间（t₂g 积分掉）；绝热晶格经典处理。
 **代表作**：本文（arXiv:2409.17718）；参数基线：Rajpurohit et al., Phys. Rev. B 102 (2020)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2409.17718]]
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Berry曲率反常]]
+- [[CrSb]]
+- [[MnPS3]]
+- [[Rashba自旋轨道耦合]]
+- [[TDDFT]]
+- [[altermagnet交磁体]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[光-磁耦合]]
+- [[全光学开关]]
+- [[含时密度泛函]]
+- [[实时含时密度泛函理论]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[自旋劈裂]]
+- [[自旋劈裂调控]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2601_17201-remote-dispersion-scan-transformer-network-retrieval-of-ultr"
 type: "papers"
 created: "2026-08-29T13:57:35Z"
-updated: "2026-09-26T04:59:33Z"
+updated: "2026-10-24T10:59:37Z"
 tags: []
-related: ["2601.17201", "FROG", "general-attosecond-streaking-20260822", "强场超快", "相位匹配", "阿秒条纹相机"]
+related: ["2601.17201", "FROG", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "相位匹配", "相干控制", "阿秒条纹相机"]
 source_raw: "2026-2601.17201-remote-dispersion-scan-transformer-network-retrieval-of-ultr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:15Z"
 merged_from: ["wiki/papers/2601.17201.md"]
-
-
 ---
 
 • # Remote dispersion scan: transformer-network retrieval of ultrafast pulses after non-linear propagation
@@ -116,16 +112,6 @@ merged_from: ["wiki/papers/2601.17201.md"]
 
 **与课题的关联备注**（general-attosecond-streaking-20260822）：本文属于“深度学习 + 脉冲表征”路线（transformer 变体 d-scan），可作为阿秒条纹检索方法学的对比参照——它演示了 NN 检索可突破传统相位恢复的信息论直觉（在受限参数流形内），其 CI 自一致性指标设计对阿秒脉冲检索的置信度评估有借鉴价值；但其基频+SHG 输入方案针对驱动激光表征，不直接解决 streaking trace 中多电子壳层/偶极相位解耦问题。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2601.17201]]
-- [[FROG]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -143,3 +129,16 @@ merged_from: ["wiki/papers/2601.17201.md"]
 **适用边界**：训练数据完全由模拟产生（Luna.jl 物理近似）；双模传播近似（第三模 <5%）；网络泛化限于训练参数空间。
 **代表作**：本文（arXiv:2601.17201）；工具链：Amphos Yb + Luna.jl + Transformer
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2601.17201]]
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[相干控制]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

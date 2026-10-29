@@ -2,9 +2,9 @@
 title: "论文精读：反铁磁体中的磁振子谐波产生——对称性破缺丰富动力学对称性（arXiv:2604.06700）"
 type: "papers"
 created: "2026-08-15T20:14:38Z"
-updated: "2026-09-28T04:59:39Z"
+updated: "2026-10-26T04:58:22Z"
 tags: ["反铁磁", "磁振子", "非线性磁振子学", "高次谐波产生", "对称破缺", "选择定则", "超快磁学"]
-related: ["2604.06700", "Floquet驱动", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "交变磁体", "偶次谐波产生", "动力学对称性", "固体高次谐波", "固体高次谐波产生", "序参量超快读出", "强场超快", "拓扑磁体", "磁光二次谐波", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.06700", "CrSb", "Floquet驱动", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "交变磁体", "偶次谐波产生", "动力学对称性", "固体高次谐波", "固体高次谐波产生", "序参量超快读出", "强场超快", "拓扑磁体", "磁光二次谐波", "磁振子-声子耦合", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.06700-magnon-harmonic-generation-in-antiferromagnets-dynamical-sym.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -87,25 +87,6 @@ Yuto Jita, Minoru Kanega, Takumi Ogawa, Shunsuke C. Furuya, Masahiro Sato（2026
 
 如需我把这份笔记追加保存到课题目录 `~/Desktop/hermes_workspace/sandbox/...` 的某处，或与课题历史中的过往记录整合，告诉我路径。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.06700]]
-- [[Floquet驱动]]
-- [[NSFC-强场超快]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[交变磁体]]
-- [[偶次谐波产生]]
-- [[动力学对称性]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[序参量超快读出]]
-- [[强场超快]]
-- [[拓扑磁体]]
-- [[磁光二次谐波]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -122,3 +103,25 @@ Yuto Jita, Minoru Kanega, Takumi Ogawa, Shunsuke C. Furuya, Masahiro Sato（2026
 **适用边界**：页面提取限方法框架（谐波谱结果在正文）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2604.06700）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.06700]]
+- [[CrSb]]
+- [[Floquet驱动]]
+- [[NSFC-强场超快]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[交变磁体]]
+- [[偶次谐波产生]]
+- [[动力学对称性]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[序参量超快读出]]
+- [[强场超快]]
+- [[拓扑磁体]]
+- [[磁光二次谐波]]
+- [[磁振子-声子耦合]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2511_01246-local-thermodynamic-dos-measurement-and-twist-angle-mapping"
 type: "papers"
 created: "2026-09-25T19:56:31Z"
-updated: "2026-09-28T04:59:10Z"
+updated: "2026-10-26T18:54:58Z"
 tags: []
-related: ["Local thermodynamic DOS measurement and twist-angle mapping in graphene-hBN superlattices", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "相位匹配", "莫尔超晶格"]
+related: ["5-11", "Local thermodynamic DOS measurement and twist-angle mapping in graphene-hBN superlattices", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2511.01246-local-thermodynamic-dos-measurement-and-twist-angle-mapping.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,16 +137,6 @@ I now have the full paper content. Let me organize the structured notes per the 
 
 File reference：完整论文 PDF / 摘要已通过 web_extract 获取，原始链接 https://arxiv.org/abs/2511.01246。如需把笔记追加到 wiki（~/Desktop/hermes_workspace/knowledge_base/AI_wiki/）或同步到 DeepXiv 知识库，告诉我目标路径即可。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Local thermodynamic DOS measurement and twist-angle mapping in graphene-hBN superlattices]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -164,3 +154,17 @@ File reference：完整论文 PDF / 摘要已通过 web_extract 获取，原始�
 **适用边界**：AC 调制致峰展宽（灵敏度-分辨率权衡）；单栅耦合扫描（无独立 D 调控）；页面提取限方法节（局域 DOS 谱结果在正文）。
 **代表作**：本文（arXiv:2511.01246）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[5-11]]
+- [[Local thermodynamic DOS measurement and twist-angle mapping in graphene-hBN superlattices]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

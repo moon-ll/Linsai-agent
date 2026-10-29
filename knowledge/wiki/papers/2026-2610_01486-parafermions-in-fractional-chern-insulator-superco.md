@@ -2,9 +2,9 @@
 title: "分数陈绝缘体-超导体异质结中的 Parafermion：自旋极化的作用"
 type: "papers"
 created: "2026-10-10T18:51:37Z"
-updated: "2026-10-10T18:53:32Z"
+updated: "2026-10-25T19:05:28Z"
 tags: ["parafermion", "分数陈绝缘体", "分数量子反常霍尔", "MoTe2", "菱面体石墨烯", "拓扑序", "6π约瑟夫森效应", "能谷电子学"]
-related: ["Floquet拓扑态", "Halperin态", "Jain态", "circular-dichroism", "pump-probe", "分数量子霍尔", "强场超快", "强场驱动相变", "扭转MoTe2", "菱面体石墨烯"]
+related: ["Floquet拓扑态", "Halperin态", "Jain态", "circular-dichroism", "pump-probe", "分数量子霍尔", "强场超快", "强场驱动", "强场驱动相变", "扭转MoTe2", "能谷极化", "菱面体石墨烯", "谷极化"]
 source_raw: "2026-2610.01486-parafermions-in-fractional-chern-insulator-superco.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -57,20 +57,6 @@ review_status: "pending"
 - 原始材料：2026-2610.01486-parafermions-in-fractional-chern-insulator-superco.md
 - 蒸馏时间：2026-10-10T18:51:37Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet拓扑态]]
-- [[Halperin态]]
-- [[Jain态]]
-- [[circular-dichroism]]
-- [[pump-probe]]
-- [[分数量子霍尔]]
-- [[强场超快]]
-- [[强场驱动相变]]
-- [[扭转MoTe2]]
-- [[菱面体石墨烯]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +76,21 @@ review_status: "pending"
 **适用边界**：摘要级来源且为理论工作，无实验数值；7/25 临界比的实验可达性（栅压/介电调谐）文中未给估算；chiral p+ip/f+if 超导的现实材料选择受限；非平衡（光场驱动）下配对通道 relevance 未分析；6π 与传统马约拉纳 4π 的实验区分判据未给出。
 **代表作**：arXiv:2610.01486 (2026), Parafermions in fractional Chern insulator-superconductor heterostructures: the role of spin polarization
 *方法卡回补 2026-10-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet拓扑态]]
+- [[Halperin态]]
+- [[Jain态]]
+- [[circular-dichroism]]
+- [[pump-probe]]
+- [[分数量子霍尔]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场驱动相变]]
+- [[扭转MoTe2]]
+- [[能谷极化]]
+- [[菱面体石墨烯]]
+- [[谷极化]]
+<!-- /linsai-wikilinks -->

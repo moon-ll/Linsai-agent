@@ -2,9 +2,9 @@
 title: "2024-s41567-024-02659-x-high-harmonic-generation-by-a-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-09-26T12:11:01Z"
-updated: "2026-10-17T10:53:51Z"
+updated: "2026-10-26T04:57:23Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "量子几何反演", "量子度规", "高次谐波产生"]
+related: ["bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空", "固体高次谐波", "固体高次谐波产生", "强场超快", "量子几何", "量子几何反演", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2024-s41567-024-02659-x-high-harmonic-generation-by-a-bright-squeezed-vacuum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,12 +83,16 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[bright squeezed vacuum]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
+- [[亮压缩真空]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

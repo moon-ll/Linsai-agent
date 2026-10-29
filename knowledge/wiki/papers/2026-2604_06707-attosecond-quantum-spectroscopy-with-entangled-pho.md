@@ -2,9 +2,9 @@
 title: "论文精读：Attosecond quantum spectroscopy with entangled photon pairs"
 type: "papers"
 created: "2026-08-15T22:43:34Z"
-updated: "2026-10-23T18:56:47Z"
+updated: "2026-10-26T10:58:24Z"
 tags: ["论文精读", "attosecond-quantum-optics", "solid-HHG", "entangled-photon-pairs", "g2-correlation", "强场非平衡态动力学"]
-related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2026-2601_08671-attosecond-quantum-optics", "2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation", "2403.15337", "2604.06707", "2606.22714", "Attosecond quantum optics", "Attosecond quantum spectroscopy with entangled photon pairs", "BSV-driven HHG", "Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式", "亮压缩光", "强场超快", "量子几何反演", "量子增强光谱", "非平衡态动力学", "高次谐波产生", "高次谐波产生 (HHG)"]
+related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2026-2601_08671-attosecond-quantum-optics", "2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation", "2403.15337", "2604.06707", "2606.22714", "Attosecond quantum optics", "Attosecond quantum spectroscopy with entangled photon pairs", "BSV-driven HHG", "Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式", "bright squeezed vacuum", "transient quantum phase", "亮压缩光", "协方差矩阵", "压缩态", "强场超快", "量子几何", "量子几何反演", "量子增强光谱", "非平衡态动力学", "高次谐波产生", "高次谐波产生 (HHG)"]
 source_raw: "2026-2604.06707-attosecond-quantum-spectroscopy-with-entangled-pho.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -106,8 +106,13 @@ Directly relevant to Lin Sai's solid-HHG program on three fronts: (1) The non-mo
 - [[Attosecond quantum spectroscopy with entangled photon pairs]]
 - [[BSV-driven HHG]]
 - [[Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式]]
+- [[bright squeezed vacuum]]
+- [[transient quantum phase]]
 - [[亮压缩光]]
+- [[协方差矩阵]]
+- [[压缩态]]
 - [[强场超快]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子增强光谱]]
 - [[非平衡态动力学]]

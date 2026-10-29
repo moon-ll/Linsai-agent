@@ -2,9 +2,9 @@
 title: "Altermagnetic lifting of Kramers spin degeneracy"
 type: "papers"
 created: "2026-10-06T04:50:27Z"
-updated: "2026-10-06T10:54:40Z"
+updated: "2026-10-25T18:58:04Z"
 tags: ["altermagnetism", "Kramers-degeneracy", "ARPES", "MnTe", "ultrafast-spin", "strong-field-candidate"]
-related: ["Kramers-spin-degeneracy", "altermagnetic-order", "arpes", "general-new-idea-20260822", "spintronics", "strong-field-HHG", "ultrafast-magnetization-dynamics", "三步模型", "交变磁体", "强场超快"]
+related: ["CrSb", "Kramers-spin-degeneracy", "altermagnetic-order", "arpes", "general-new-idea-20260822", "spintronics", "strong-field-HHG", "ultrafast-magnetization-dynamics", "三步模型", "交变磁体", "强场超快", "强场驱动"]
 source_raw: "2024-2402.01613-altermagnetic-lifting-of-kramers-spin-degeneracy.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -81,6 +81,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CrSb]]
 - [[Kramers-spin-degeneracy]]
 - [[altermagnetic-order]]
 - [[arpes]]
@@ -91,4 +92,5 @@ review_status: "pending"
 - [[三步模型]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
 <!-- /linsai-wikilinks -->

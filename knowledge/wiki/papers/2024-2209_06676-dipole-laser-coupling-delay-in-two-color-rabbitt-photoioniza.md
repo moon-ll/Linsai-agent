@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2209_06676-dipole-laser-coupling-delay-in-two-color-rabbitt-photoioniza"
 type: "papers"
 created: "2026-08-29T10:25:48Z"
-updated: "2026-09-26T04:58:06Z"
+updated: "2026-10-25T18:57:58Z"
 tags: []
-related: ["2209.06676", "RABBITT", "general-attosecond-streaking-20260822"]
+related: ["2209.06676", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "强场驱动", "量子几何"]
 source_raw: "2024-2209.06676-dipole-laser-coupling-delay-in-two-color-rabbitt-photoioniza.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PhysRevA.109.013106"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:52Z"
 merged_from: ["wiki/papers/2209.06676.md"]
-
-
-
 ---
 
 # 偶极-激光耦合延迟在极性分子双色（RABBITT）光解中的额外贡献
@@ -132,13 +126,6 @@ RABBITT 技术自 Paul et al. 2001 用于阿秒脉冲表征以来，已发展为
 
 **与本课题关联**：本文是“streaking/RABBITT 检索中偶极相位与条纹解耦”问题的直接理论文献——它量化了偶极-激光耦合延迟 τ_dLC 的来源（初态 IR 缀饰）、给出其渐近闭式（= streaking 领域 Baggesen-Madsen 公式）并划定适用能区（>20 eV），对阿秒条纹多电子壳层/极性靶体系的检索误差建模有参考价值。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2209.06676]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -160,3 +147,14 @@ RABBITT 技术自 Paul et al. 2001 用于阿秒脉冲表征以来，已发展为
 **适用边界**：静态交换近似（多电子关联/autoionizing 共振未含，共振附近 τ_dLC 强放大）；渐近公式 <20 eV 失效（低能区各延迟分量不可分离、需整体多电子处理）；忽略 ac Stark 效应与目标极化；纯理论计算无实验验证；时间无关缀饰仅引入 J₀/J₁/J₂ 最简路径（更高阶被抑制）。
 **代表作**：Benda & Mašín, Dipole-laser coupling delay in two-color (RABBITT) photoionization of polar molecules（arXiv:2209.06676, PRA 109, 013106）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2209.06676]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

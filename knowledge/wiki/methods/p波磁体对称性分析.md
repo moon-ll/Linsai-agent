@@ -2,9 +2,9 @@
 title: "p波磁体的对称性分析"
 type: "methods"
 created: "2026-09-13T10:00:21Z"
-updated: "2026-09-26T05:03:16Z"
+updated: "2026-10-26T04:56:39Z"
 tags: ["方法学", "type/method"]
-related: ["2025-2504_17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma", "2026-2608_26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o", "2504.17206", "2608.26099"]
+related: ["2025-2504_17206-quantum-geometry-and-elliptic-optical-dichroism-in-p-wave-ma", "2026-2608_26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o", "2504.17206", "2608.26099", "圆二色性", "量子几何"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -41,4 +41,6 @@ settled_count: 1
 - [[2026-2608_26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o]]
 - [[2504.17206]]
 - [[2608.26099]]
+- [[圆二色性]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

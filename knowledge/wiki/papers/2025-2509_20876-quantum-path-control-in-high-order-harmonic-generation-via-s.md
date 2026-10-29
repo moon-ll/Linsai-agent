@@ -2,9 +2,9 @@
 title: "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s"
 type: "papers"
 created: "2026-08-29T03:49:05Z"
-updated: "2026-09-28T04:59:05Z"
+updated: "2026-10-26T10:57:40Z"
 tags: []
-related: ["2509.20876", "Berry曲率", "Corkum", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2509.20876", "Berry曲率", "Corkum", "TDSE", "bright squeezed vacuum", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "亮压缩真空", "压缩态", "孤立阿秒脉冲", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "量子几何张量", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.20876-quantum-path-control-in-high-order-harmonic-generation-via-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -210,12 +210,22 @@ HHG是产生阿秒脉冲的桌面级台式源，理论上由三步模型（Corku
 - [[2509.20876]]
 - [[Berry曲率]]
 - [[Corkum]]
+- [[TDSE]]
+- [[bright squeezed vacuum]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[三步模型]]
 - [[交变磁体]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

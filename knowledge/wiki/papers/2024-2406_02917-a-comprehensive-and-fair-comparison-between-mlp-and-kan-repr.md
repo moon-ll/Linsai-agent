@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2406_02917-a-comprehensive-and-fair-comparison-between-mlp-and-kan-repr"
 type: "papers"
 created: "2026-09-26T23:57:02Z"
-updated: "2026-09-27T04:58:06Z"
+updated: "2026-10-24T10:56:29Z"
 tags: []
-related: ["强场超快", "量子几何反演"]
+related: ["强场超快", "强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2024-2406.02917-a-comprehensive-and-fair-comparison-between-mlp-and-kan-repr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # KAN 与 MLP 在微分方程与算子网络中的全面 FAIR 对比（Shukla 等, 2024）
@@ -105,12 +101,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）（注：获取的全文在 §3.4 Navier–Stokes 中间截断，其后 UQ、DeepOKAN 算子任务与 IB 分析细节未含数值，相应结论按摘要级标注）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -129,3 +119,12 @@ digest_level: "fulltext"
 **适用边界**：vanilla PIKAN 单迭代 ~1586 ms 较 MLP 慢约三个量级且难 GPU 并行；k>6 或 n_l>5 时损失变 undefined；float32 下 loss landscape 出现空洞（双精度消失但成本升）；HcKAN/HNN 同架构同参数量训练不稳定，须 equation 10 修正 + 浅网络。
 **代表作**：Shukla et al. 2024（本文基准）；原始 KAN：Liu et al. 2024
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

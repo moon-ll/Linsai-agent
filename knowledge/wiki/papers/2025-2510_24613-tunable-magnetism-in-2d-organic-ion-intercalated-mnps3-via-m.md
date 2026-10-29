@@ -2,9 +2,9 @@
 title: "2025-2510_24613-tunable-magnetism-in-2d-organic-ion-intercalated-mnps3-via-m"
 type: "papers"
 created: "2026-08-29T03:20:40Z"
-updated: "2026-09-28T04:59:08Z"
+updated: "2026-10-24T10:58:38Z"
 tags: []
-related: ["2510.24613", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "贝里相位"]
+related: ["2510.24613", "MnPS3", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "强场驱动", "贝里相位", "量子几何"]
 source_raw: "2025-2510.24613-tunable-magnetism-in-2d-organic-ion-intercalated-mnps3-via-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,15 +129,6 @@ merged_from: ["wiki/papers/2510.24613.md"]
 
 （6）**其他金属磷硫属体系的横向推广**：本方法学（阳离子交换 + 客体分子调节缺陷）原则上可推广到 NiPS3、FePS3、CoPS3 等其他 MPX3 体系，以系统建立"3d 电子数 + 空位分布 + 磁性"的二维磁体材料库。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.24613]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[贝里相位]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -156,3 +147,16 @@ merged_from: ["wiki/papers/2510.24613.md"]
 **适用边界**：插层化学计量由 ICP/湿化学间接约束（Li 例的直接探测困难同此）；四种离子尺寸效应混合（分离单一变量难）；页面提取限方法节（T_c/磁滞数值在结果）。
 **代表作**：本文（arXiv:2510.24613）；线站：ALBA BOREAS
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.24613]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[贝里相位]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

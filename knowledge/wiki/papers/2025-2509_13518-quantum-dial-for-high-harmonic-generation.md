@@ -2,9 +2,9 @@
 title: "2025-2509_13518-quantum-dial-for-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T02:45:38Z"
-updated: "2026-10-17T10:53:58Z"
+updated: "2026-10-26T04:57:50Z"
 tags: []
-related: ["2509.13518", "Berry曲率", "Quantum Dial for High-Harmonic Generation", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "相位匹配", "莫尔超晶格", "量子度规"]
+related: ["2509.13518", "Berry 曲率", "Berry曲率", "Quantum Dial for High-Harmonic Generation", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "亮压缩真空", "固体高次谐波", "强场驱动", "明亮压缩真空", "相位匹配", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2509.13518-quantum-dial-for-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -208,11 +208,17 @@ K/K' 点的环形 BSV 响应暗示了动量空间非局域响应与量子度规�
 ## 关联概念
 
 - [[2509.13518]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Quantum Dial for High-Harmonic Generation]]
+- [[bright squeezed vacuum]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[亮压缩真空]]
 - [[固体高次谐波]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

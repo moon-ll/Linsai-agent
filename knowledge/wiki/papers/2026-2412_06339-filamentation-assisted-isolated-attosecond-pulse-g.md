@@ -2,9 +2,9 @@
 title: "2026-2412_06339-filamentation-assisted-isolated-attosecond-pulse-g"
 type: "papers"
 created: "2026-08-29T16:58:15Z"
-updated: "2026-09-28T04:59:22Z"
+updated: "2026-10-25T19:02:14Z"
 tags: []
-related: ["啁啾脉冲放大", "相位匹配", "量子度规", "阿秒条纹相机"]
+related: ["TDSE", "啁啾脉冲放大", "孤立阿秒脉冲", "强场电离", "强场驱动", "相位匹配", "量子几何", "量子度规", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2026-2412.06339-filamentation-assisted-isolated-attosecond-pulse-g.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -111,14 +111,6 @@ $$P_{cr} = 1.8962 \frac{\lambda^2}{4 \pi n_0 n_2}$$
 
 - 蒸馏自全文（deep-read），arXiv: 2412.06339，2026
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[啁啾脉冲放大]]
-- [[相位匹配]]
-- [[量子度规]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -136,3 +128,18 @@ $$P_{cr} = 1.8962 \frac{\lambda^2}{4 \pi n_0 n_2}$$
 **适用边界**：页面提取限装置与表征手段（脉冲/谐波谱结果在后续）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2412.06339）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[啁啾脉冲放大]]
+- [[孤立阿秒脉冲]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒条纹相机]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

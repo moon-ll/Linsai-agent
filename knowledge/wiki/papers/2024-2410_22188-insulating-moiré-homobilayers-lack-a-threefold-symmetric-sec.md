@@ -2,9 +2,9 @@
 title: "2024-2410_22188-insulating-moiré-homobilayers-lack-a-threefold-symmetric-sec"
 type: "papers"
 created: "2026-09-27T02:17:01Z"
-updated: "2026-10-23T18:56:09Z"
+updated: "2026-10-25T18:59:06Z"
 tags: []
-related: ["二次谐波产生", "量子度规"]
+related: ["二次谐波产生", "强场驱动", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2024-2410.22188-insulating-moiré-homobilayers-lack-a-threefold-symmetric-sec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,5 +124,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[二次谐波产生]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

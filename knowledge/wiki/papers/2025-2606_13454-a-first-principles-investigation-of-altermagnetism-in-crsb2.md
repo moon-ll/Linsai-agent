@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2606_13454-a-first-principles-investigation-of-altermagnetism-in-crsb2"
 type: "papers"
 created: "2026-09-26T13:12:58Z"
-updated: "2026-09-27T04:58:31Z"
+updated: "2026-10-25T19:01:51Z"
 tags: []
-related: ["A first-principles investigation of altermagnetism in CrSb2 under applied pressure", "general-order-parameter-ultrafast-readout-20260727", "强场超快"]
+related: ["A first-principles investigation of altermagnetism in CrSb2 under applied pressure", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2606.13454-a-first-principles-investigation-of-altermagnetism-in-crsb2.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:57Z"
 merged_from: ["wiki/papers/2606.13454.md"]
-
-
 ---
 
 • # 基于空间光子 Ising 机的平衡传播光学实现（Equilibrium Propagation 的 SPIM 混合光学-数字实现）
@@ -156,13 +152,6 @@ merged_from: ["wiki/papers/2606.13454.md"]
 
 **下游使用建议**：此论文与"阶参量超快读取"主线（CrSb/MnTe 反铁磁序）主题不符，建议作为"弱匹配/噪声结果"标记；若研究方案需引用"光学手段进行序参量读取"或"光-物质相互作用中的能量基方法"，可作为方法论参考，但不要作为强场超快光学阿秒方向的支撑文献。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[A first-principles investigation of altermagnetism in CrSb2 under applied pressure]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -180,3 +169,14 @@ merged_from: ["wiki/papers/2606.13454.md"]
 **适用边界**：±π/4 有限差分对应重标度耦合矩阵 J̃（对角重标度+非对角 √2 因子）——与精确规则不完全兼容（MNIST 验证不损害精度）；ξ 二值化；页面提取限方法节（Wine 精度在结果）。
 **代表作**：本文（arXiv:2606.13454）；硬件：Hamamatsu X15213S SLM + Basler CMOS
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[A first-principles investigation of altermagnetism in CrSb2 under applied pressure]]
+- [[CrSb]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

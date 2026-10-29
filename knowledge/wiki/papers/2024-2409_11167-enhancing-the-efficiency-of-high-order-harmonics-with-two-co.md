@@ -2,9 +2,9 @@
 title: "双色非共线波混频提升固态高次谐波效率"
 type: "papers"
 created: "2026-10-21T04:56:29Z"
-updated: "2026-10-21T04:57:50Z"
+updated: "2026-10-25T18:58:52Z"
 tags: ["高次谐波", "双色波混频", "非共线驱动", "固态XUV", "强场超快光学"]
-related: ["强场超快", "强场超快光学", "相干XUV源", "非线性光学", "高次谐波产生"]
+related: ["固态高次谐波", "强场超快", "强场超快光学", "强场驱动", "相干XUV源", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2409.11167-enhancing-the-efficiency-of-high-order-harmonics-with-two-co.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -90,15 +90,6 @@ review_status: "pending"
 - 期刊信息：Nature Communications（根据原始材料标注）
 - 蒸馏时间：2026-10-21T04:56:29Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场超快光学]]
-- [[相干XUV源]]
-- [[非线性光学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -109,3 +100,15 @@ review_status: "pending"
 **适用边界**：题录级（摘要字段为空，绝对转换效率/输入功率/波长/脉冲条件/增强倍数均未给）；相对提升不等于绝对性能领先；增强机制（场叠加/相位关系/局域场/非线性极化）未明；比较口径（输入能量/脉冲参数/收集几何）需严格核查；介质损伤/热效应/长期稳定性未评估。
 **代表作**：arXiv:2409.11167（Roscam Abbing 等，Nature Communications 2024）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[固态高次谐波]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[相干XUV源]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

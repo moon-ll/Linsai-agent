@@ -1,18 +1,17 @@
 ---
-
-
 title: "2013-1301_0771-quantum-interference-in-attosecond-transient-absorption-of-l"
 type: "papers"
 created: "2026-08-29T14:31:18Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-25T18:57:02Z"
+tags: []
+related: ["TDSE", "孤立阿秒脉冲", "强场驱动", "阿秒瞬态吸收"]
 source_raw: "2013-1301.0771-quantum-interference-in-attosecond-transient-absorption-of-l.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 # Quantum interference in attosecond transient absorption of laser-dressed helium atoms
@@ -103,11 +102,6 @@ $$\tilde{S}(\omega, t_d) = 2 \text{Im}[\tilde{d}(\omega)\tilde{E}^*(\omega)]$$
 
 - 蒸馏自全文（deep-read）：Shaohao Chen, Mengxi Wu, Mette B. Gaarde, Kenneth J. Schafer, "Quantum interference in attosecond transient absorption of laser-dressed helium atoms", *Physical Review A* (2013), arXiv:1301.0771
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -129,3 +123,12 @@ _暂无关联概念_
 **适用边界**：SAE 单电子近似（多电子效应/分子体系未系统研究）；线偏振场（圆/椭圆偏振 DAA 动力学未探讨）；瞬时 Stark 位移测量需电离限幅相互作用时长（长延迟区位移幅度∝θ_S/T₂ 受自然线宽限制≠瞬时值）；IR 强度窗口需精确控制（过低退相干不足/过高过度电离）。
 **代表作**：Chen/Wu/Gaarde/Schafer PRA (2013) arXiv:1301.0771；Chen PRA 86, 063408 (2012)；Chini PRL 109, 073601 (2012)（实验对照）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

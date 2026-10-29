@@ -2,9 +2,9 @@
 title: "2026-2603_28409-exciton-polariton-polariton-interactions-in-transition-metal"
 type: "papers"
 created: "2026-09-26T12:28:04Z"
-updated: "2026-10-10T10:54:40Z"
+updated: "2026-10-26T10:58:22Z"
 tags: []
-related: ["general-mos2-20260905", "交变磁体", "高次谐波产生"]
+related: ["general-mos2-20260905", "交变磁体", "强场驱动", "自旋劈裂", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2603.28409-exciton-polariton-polariton-interactions-in-transition-metal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,5 +95,9 @@ digest_level: "fulltext"
 
 - [[general-mos2-20260905]]
 - [[交变磁体]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[量子几何]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

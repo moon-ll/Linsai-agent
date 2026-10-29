@@ -2,9 +2,9 @@
 title: "Quantum criticality of bandwidth-controlled Mott transition"
 type: "papers"
 created: "2026-10-07T10:53:10Z"
-updated: "2026-10-07T10:55:46Z"
+updated: "2026-10-25T18:57:44Z"
 tags: ["Mott转变", "量子相变", "Hubbard模型", "变分蒙特卡洛", "带宽控制", "量子临界点", "强场超快关联"]
-related: ["arpes", "带宽控制Mott转变", "强场超快", "电荷/自旋通道分离", "磁量子临界点", "量子几何反演", "非平衡Mott转变"]
+related: ["Mott转变", "arpes", "带宽控制Mott转变", "强场超快", "时间分辨磁光克尔", "电荷/自旋通道分离", "磁量子临界点", "量子几何", "量子几何反演", "非平衡Mott转变"]
 source_raw: "2023-2302.14605-quantum-criticality-of-bandwidth-controlled-mott-transition.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -51,17 +51,6 @@ review_status: "pending"
 - 原始材料:2023-2302.14605-quantum-criticality-of-bandwidth-controlled-mott-transition.md
 - 蒸馏时间:2026-10-07T10:53:10Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[带宽控制Mott转变]]
-- [[强场超快]]
-- [[电荷/自旋通道分离]]
-- [[磁量子临界点]]
-- [[量子几何反演]]
-- [[非平衡Mott转变]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +69,18 @@ review_status: "pending"
 **适用边界**：VMC 受 trial wavefunction 选择限制，与 DQMC 小尺寸结果的一致性未验证；U_MQCP 为零温结果，有限温相图与初始温度位置决定淬火后非平衡动力学类别；'电荷通道不发散'是光滑还是有弱对数修正对光学测量重要；未涉及非平衡驱动（Kibble-Zurek 标度是否成立开放）；扭角摩尔/平带几何修正未讨论。
 **代表作**：T. Misawa et al., Quantum criticality of bandwidth-controlled Mott transition, arXiv:2302.14605 (2023)
 *方法卡回补 2026-10-07*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Mott转变]]
+- [[arpes]]
+- [[带宽控制Mott转变]]
+- [[强场超快]]
+- [[时间分辨磁光克尔]]
+- [[电荷/自旋通道分离]]
+- [[磁量子临界点]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[非平衡Mott转变]]
+<!-- /linsai-wikilinks -->

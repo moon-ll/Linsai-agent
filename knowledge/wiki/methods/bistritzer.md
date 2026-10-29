@@ -2,9 +2,9 @@
 title: "Bistritzer–MacDonald 层间耦合模型（指数衰减跳跃，含衰减长度参数）"
 type: "methods"
 created: "2026-10-17T23:41:17Z"
-updated: "2026-10-17T23:41:17Z"
+updated: "2026-10-24T11:03:49Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["层间耦合"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -37,5 +37,5 @@ Bistritzer–MacDonald 模型以随层间距离指数衰减的跳跃（含衰减
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[层间耦合]]
 <!-- /linsai-wikilinks -->

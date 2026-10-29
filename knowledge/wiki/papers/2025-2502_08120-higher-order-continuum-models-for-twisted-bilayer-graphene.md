@@ -2,9 +2,9 @@
 title: "2025-2502_08120-higher-order-continuum-models-for-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-08-29T04:32:05Z"
-updated: "2026-09-28T04:58:40Z"
+updated: "2026-10-24T10:57:25Z"
 tags: []
-related: ["2502.08120", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格"]
+related: ["2502.08120", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2502.08120-higher-order-continuum-models-for-twisted-bilayer-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -220,6 +220,9 @@ merged_from: ["wiki/papers/2502.08120.md"]
 
 - [[2502.08120]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

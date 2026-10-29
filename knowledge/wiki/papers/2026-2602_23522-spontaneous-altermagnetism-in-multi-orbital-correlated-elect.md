@@ -2,9 +2,9 @@
 title: "2026-2602_23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect"
 type: "papers"
 created: "2026-09-26T11:29:35Z"
-updated: "2026-09-28T04:59:32Z"
+updated: "2026-10-26T10:58:16Z"
 tags: []
-related: ["arpes", "强场超快", "莫尔超晶格"]
+related: ["CrSb", "arpes", "强场超快", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快磁光", "阿秒瞬态吸收"]
 source_raw: "2026-2602.23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -74,13 +74,6 @@ digest_level: "fulltext"
 
   > 说明：所提供全文在 §V.C"线性自旋-轨道波理论"对称性分析处被截断（对应 arXiv:2602.23522v1）。摘要及 §V 开头完整覆盖了截断之后的结论（杂化手性磁振子-轨道子模、轨道电导），笔记按此忠实转述，未对截断部分做超出原文的推断。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -102,3 +95,17 @@ digest_level: "fulltext"
 **适用边界**：自发交变磁目前无任何实验证据（LaVO₃ 类材料 ARPES/中子散射/共振 X 射线验证是首要开放问题）；热力学研究用半经典直积态近似（忽略纠缠，依赖 DMRG '量子涨落温和'前提）；二维长程序依赖 SOC 诱导 Ising 各向异性（论文自陈 Mermin-Wagner 限制）；S-L/S-τ 有效模型仅在大 U 极限严格；1/U³ 标度意味着强关联极限劈裂极小（真实材料可观测性需逐案评估）；ALM 向超导/拓扑态的耦合完全未探索；全文在 §V.C LSOWT 对称性分析处截断。
 **代表作**：自发交变磁性：多轨道关联电子系统中的新机制与手性磁振子（arXiv:2602.23522）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[arpes]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[范德华异质结]]
+- [[莫尔超晶格]]
+- [[超快磁光]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

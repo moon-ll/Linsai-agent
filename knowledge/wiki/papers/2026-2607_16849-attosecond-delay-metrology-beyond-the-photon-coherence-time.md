@@ -2,9 +2,9 @@
 title: "光谱分辨Hong-Ou-Mandel干涉实现超越光子相干时间的阿秒延迟计量"
 type: "papers"
 created: "2026-10-16T04:55:36Z"
-updated: "2026-10-16T04:59:14Z"
+updated: "2026-10-25T19:04:19Z"
 tags: ["阿秒计量", "Hong-Ou-Mandel干涉", "量子精密测量", "单次测量", "光谱分辨"]
-related: ["FROG", "HOM干涉", "attosecond streaking", "pump-probe", "强场电离时间延迟", "强场超快", "量子精度极限"]
+related: ["FROG", "HOM干涉", "RABBIT", "attosecond streaking", "pump-probe", "强场泵浦-探测", "强场电离", "强场电离时间延迟", "强场超快", "量子精度极限"]
 source_raw: "2026-2607.16849-attosecond-delay-metrology-beyond-the-photon-coherence-time.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -59,17 +59,6 @@ review_status: "pending"
 - 原始材料：2026-2607.16849-attosecond-delay-metrology-beyond-the-photon-coherence-time.md
 - 蒸馏时间：2026-10-16T04:37:36Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[HOM干涉]]
-- [[attosecond streaking]]
-- [[pump-probe]]
-- [[强场电离时间延迟]]
-- [[强场超快]]
-- [[量子精度极限]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +75,18 @@ review_status: "pending"
 **适用边界**：摘要级且 abstract 字段为空（20 as 的精确定义——统计不确定度还是含系统误差的总不确定度、'单次'口径均需正文）；光源大概率 SPDC 可见/近红外纠缠光子对，与 XUV 阿秒脉冲对接需频率变换；光谱仪分辨率对频域反演时域的瓶颈未评估；'quantum precision limit' 推导基础未明。
 **代表作**：arXiv:2607.16849（Zhang/Jordan/England/Tamma/Karimi/Sussman）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[HOM干涉]]
+- [[RABBIT]]
+- [[attosecond streaking]]
+- [[pump-probe]]
+- [[强场泵浦-探测]]
+- [[强场电离]]
+- [[强场电离时间延迟]]
+- [[强场超快]]
+- [[量子精度极限]]
+<!-- /linsai-wikilinks -->

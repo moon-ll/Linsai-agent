@@ -2,9 +2,9 @@
 title: "2026-s41586-026-10485-9-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu"
 type: "papers"
 created: "2026-09-26T14:30:20Z"
-updated: "2026-10-17T10:54:13Z"
+updated: "2026-10-26T04:59:14Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "亮压缩真空", "强场电离", "强场超快", "量子几何", "量子几何反演", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-s41586-026-10485-9-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,9 +78,14 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[bright squeezed vacuum]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[亮压缩真空]]
+- [[强场电离]]
 - [[强场超快]]
+- [[量子几何]]
 - [[量子几何反演]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

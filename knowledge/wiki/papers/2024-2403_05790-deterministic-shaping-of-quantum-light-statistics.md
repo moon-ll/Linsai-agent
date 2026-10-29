@@ -1,22 +1,16 @@
 ---
-
-
 title: "Deterministic Shaping of Quantum Light Statistics — Compton & Kuzyk (2024)"
 type: "papers"
 created: "2026-08-21T04:51:11Z"
-updated: "2026-09-26T04:58:09Z"
+updated: "2026-10-26T04:57:02Z"
 tags: ["quantum-light", "photon-statistics", "nonlinear-driving", "arxiv-2403.05790", "deepxiv-pool"]
-related: ["BSV-driven HHG", "general-bsv-driven-hhg-quantum-20260726", "nonlinear-optics", "quantum-state-engineering", "squeezed-light-driver", "强场超快", "相位匹配"]
+related: ["BSV-driven HHG", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "nonlinear-optics", "quantum-state-engineering", "squeezed-light-driver", "强场超快", "强场驱动", "相位匹配"]
 source_raw: "2024-2403.05790-deterministic-shaping-of-quantum-light-statistics.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
-has_fulltext: true
 confidence: 0.35
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # Deterministic Shaping of Quantum Light Statistics — Compton & Kuzyk (2024)
@@ -67,17 +61,6 @@ review_status: "pending"
 - arXiv ID：2403.05790
 - 备注：本笔记基于极稀疏原始材料（标题 + 一行摘要 + 元数据）生成，置信度与信息密度均较低，待获取 PDF 后重写。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV-driven HHG]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[nonlinear-optics]]
-- [[quantum-state-engineering]]
-- [[squeezed-light-driver]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +71,17 @@ review_status: "pending"
 **适用边界**：页面为摘要级精读（has_pdf=false，confidence 0.35），无正文公式与装置参数；整形在制备端还是演化端、可达分布集合（亚泊松/Fock/binomial/负二项）大小均未验证；不虚构参数。
 **代表作**：Compton & Kuzyk (2024)；正文 PDF 获取后更新
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-driven HHG]]
+- [[bright squeezed vacuum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[nonlinear-optics]]
+- [[quantum-state-engineering]]
+- [[squeezed-light-driver]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

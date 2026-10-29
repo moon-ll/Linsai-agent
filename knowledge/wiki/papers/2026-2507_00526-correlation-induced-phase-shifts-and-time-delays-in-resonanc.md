@@ -2,9 +2,9 @@
 title: "2026-2507_00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc"
 type: "papers"
 created: "2026-09-25T20:27:36Z"
-updated: "2026-09-28T04:59:24Z"
+updated: "2026-10-25T19:02:19Z"
 tags: []
-related: ["三步模型", "强关联体系", "相位匹配", "高次谐波产生"]
+related: ["RABBIT", "TDDFT", "TDSE", "三步模型", "强关联体系", "强场驱动", "相位匹配", "瞬态量子相位", "量子几何", "高次谐波产生"]
 source_raw: "2026-2507.00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,8 +100,14 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[RABBIT]]
+- [[TDDFT]]
+- [[TDSE]]
 - [[三步模型]]
 - [[强关联体系]]
+- [[强场驱动]]
 - [[相位匹配]]
+- [[瞬态量子相位]]
+- [[量子几何]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2405_16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic"
 type: "papers"
 created: "2026-08-29T08:17:19Z"
-updated: "2026-10-11T04:53:52Z"
+updated: "2026-10-26T04:57:07Z"
 tags: []
-related: ["2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica", "2402.12899", "2405.01351", "2405.16125", "Berry曲率", "Chern数", "Wannier函数", "general-ssh-weyl-20260920", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica", "2402.12899", "2405.01351", "2405.16125", "Berry曲率", "Chern数", "DFT计算", "TDSE", "Wannier函数", "Weyl semimetal", "Weyl半金属", "general-ssh-weyl-20260920", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2405.16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -176,13 +176,22 @@ TaAs（I41md，No.109，破缺 I）在 x 方向线偏振驱动下：x 方向出�
 - [[2405.16125]]
 - [[Berry曲率]]
 - [[Chern数]]
+- [[DFT计算]]
+- [[TDSE]]
 - [[Wannier函数]]
+- [[Weyl semimetal]]
+- [[Weyl半金属]]
 - [[general-ssh-weyl-20260920]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

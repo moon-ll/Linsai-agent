@@ -2,9 +2,9 @@
 title: "1965-PhysRev_138_B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri"
 type: "papers"
 created: "2026-09-26T13:39:37Z"
-updated: "2026-10-03T10:55:24Z"
+updated: "2026-10-25T18:56:55Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
+related: ["TDSE", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "瞬态量子相位", "阿秒科学"]
 source_raw: "1965-PhysRev.138.B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -58,12 +58,6 @@ digest_level: "abstract"
   - 原始材料：1965-PhysRev.138.B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri.md
   - 蒸馏时间：2026-09-26T13:39:04Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +74,14 @@ digest_level: "abstract"
 **适用边界**：摘要在原始材料中为空（本页自注'基于元数据与领域常识，精读全文前不宜作为引证依据'），具体 Floquet 哈密顿量构造、规范选择处理、高频极限讨论未核实；准能量本征值问题截断光子数后维度膨胀、强场区数值成本不低（现代直接 TDSE 数值积分已在多数实际计算中替代解析 Floquet 处理，但概念框架不可替代）；是否讨论了与高频展开（van Vleck/Magnus）的衔接未确认。
 **代表作**：J. H. Shirley, Solution of the Schrödinger Equation with a Hamiltonian Periodic in Time（Phys. Rev. 138, B979, 1965，Floquet 形式体系奠基）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场电离]]
+- [[强场超快]]
+- [[瞬态量子相位]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

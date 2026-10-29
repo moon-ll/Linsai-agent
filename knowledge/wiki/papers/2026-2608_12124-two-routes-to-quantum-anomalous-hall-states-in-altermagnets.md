@@ -2,9 +2,9 @@
 title: "2026-2608_12124-two-routes-to-quantum-anomalous-hall-states-in-altermagnets"
 type: "papers"
 created: "2026-08-29T13:44:44Z"
-updated: "2026-10-23T18:57:07Z"
+updated: "2026-10-29T04:55:31Z"
 tags: []
-related: ["交变磁体", "反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
+related: ["A", "B", "Berry 曲率", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2608.12124-two-routes-to-quantum-anomalous-hall-states-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,10 +146,17 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[A]]
+- [[B]]
+- [[Berry 曲率]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[时间反演对称性破缺]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

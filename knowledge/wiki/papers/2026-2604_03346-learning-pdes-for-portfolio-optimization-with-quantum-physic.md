@@ -2,9 +2,9 @@
 title: "2026-2604_03346-learning-pdes-for-portfolio-optimization-with-quantum-physic"
 type: "papers"
 created: "2026-09-26T15:16:56Z"
-updated: "2026-10-17T10:54:06Z"
+updated: "2026-10-24T10:59:59Z"
 tags: []
-related: ["2604.03346", "general-quantum-geometry-inversion-20260726", "强场超快", "物理信息神经网络（PINN）", "量子几何反演", "量子物理信息神经网络（QPINN）"]
+related: ["2604.03346", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "物理信息神经网络（PINN）", "量子几何", "量子几何反演", "量子物理信息神经网络（QPINN）"]
 source_raw: "2026-2604.03346-learning-pdes-for-portfolio-optimization-with-quantum-physic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,7 +103,9 @@ digest_level: "fulltext"
 - [[2604.03346]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[物理信息神经网络（PINN）]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子物理信息神经网络（QPINN）]]
 <!-- /linsai-wikilinks -->

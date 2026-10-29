@@ -2,9 +2,9 @@
 title: "2007-0707_4228-comparison-of-rabitt-and-frog-measurements-in-the-temporal-c"
 type: "papers"
 created: "2026-08-29T15:41:53Z"
-updated: "2026-09-28T04:58:01Z"
+updated: "2026-10-25T18:56:56Z"
 tags: []
-related: ["FROG", "RABBITT", "交变磁体", "相位匹配", "莫尔超晶格", "高次谐波产生"]
+related: ["FROG", "RABBIT", "RABBITT", "交变磁体", "孤立阿秒脉冲", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "阿秒脉冲串", "高次谐波产生"]
 source_raw: "2007-0707.4228-comparison-of-rabitt-and-frog-measurements-in-the-temporal-c.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,9 +84,14 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[FROG]]
+- [[RABBIT]]
 - [[RABBITT]]
 - [[交变磁体]]
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒脉冲串]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

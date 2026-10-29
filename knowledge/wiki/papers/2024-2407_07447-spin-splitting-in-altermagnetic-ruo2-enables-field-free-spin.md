@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2407_07447-spin-splitting-in-altermagnetic-ruo2-enables-field-free-spin"
 type: "papers"
 created: "2026-08-29T09:55:08Z"
-updated: "2026-09-26T04:58:14Z"
+updated: "2026-10-26T10:56:43Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "自旋劈裂"]
 source_raw: "2024-2407.07447-spin-splitting-in-altermagnetic-ruo2-enables-field-free-spin.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -57,11 +53,6 @@ digest_level: "abstract"
   - 原始材料：2024-2407.07447-spin-splitting-in-altermagnetic-ruo2-enables-field-free-spin.md
   - 蒸馏时间：2026-08-29T09:53:52Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +69,10 @@ digest_level: "abstract"
 **适用边界**：摘要级描述缺具体实验条件（薄膜厚度/温度/电流密度/测量几何）——可重复性与可迁移性待原文评估；ASSE 在飞秒泵浦后的弛豫时间未知（Néel 矢热涨落是否抹平自旋极化各向异性）；面外 z 极化自旋在 HHG 中对应的偏振选择定则需结合能带计算与对称性分析给出定量预测；无外场翻转的确定性是否依赖畴结构（单畴 vs 多畴 HHG 响应可能不同）为实验设计必分因素。
 **代表作**：Spin Splitting in Altermagnetic RuO₂ Enables Field-free Spin-Orbit Torque Switching via Dominant Out-of-Plane Spin Polarization（arXiv:2407.07447，2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

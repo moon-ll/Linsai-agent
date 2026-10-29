@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2411_11042-structured-squeezed-light-allows-for-high-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T03:15:12Z"
-updated: "2026-09-26T04:58:23Z"
+updated: "2026-10-26T10:56:54Z"
 tags: []
-related: ["RABBITT", "三步模型", "强场超快"]
+related: ["RABBIT", "RABBITT", "三步模型", "压缩态", "压缩真空态", "强场超快", "强场驱动", "载波包络相位", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2024-2411.11042-structured-squeezed-light-allows-for-high-harmonic-generatio.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 结构化压缩光使圆偏振几何下HHG成为可能：打破经典选择定则
@@ -198,13 +194,6 @@ $$|r, \alpha\rangle_\mu = \hat{D}_\mu(\alpha)\hat{S}_\mu(r)|0\rangle$$
 - ICFO – Institut de Ciencies Fotoniques, The Barcelona Institute of Science and Technology
 - First posted: 2024, this version: 2025-07-03
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-- [[三步模型]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -222,3 +211,19 @@ $$|r, \alpha\rangle_\mu = \hat{D}_\mu(\alpha)\hat{S}_\mu(r)|0\rangle$$
 **适用边界**：理论框架页面提取限形式体系节（数值演示参数未提取完整）；广义 P 表示的奇异性处理依赖具体积分路径；单模驱动近似。
 **代表作**：本文（arXiv:2411.11042）；方法基线：Gorlach et al.；Even Tzur et al.
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBIT]]
+- [[RABBITT]]
+- [[三步模型]]
+- [[压缩态]]
+- [[压缩真空态]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

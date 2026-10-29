@@ -2,9 +2,9 @@
 title: "Solving the inverse problem of X-ray absorption spectroscopy via physics-informed deep learning"
 type: "papers"
 created: "2026-10-08T18:53:07Z"
-updated: "2026-10-08T18:54:21Z"
+updated: "2026-10-24T04:59:34Z"
 tags: ["XAS", "physics-informed-deep-learning", "inverse-problem", "ultrafast-spectroscopy", "strong-field"]
-related: ["X射线吸收光谱", "强场超快", "强场超快诊断", "物理信息神经网络", "频域正则化"]
+related: ["X射线吸收光谱", "强场超快", "强场超快诊断", "物理信息神经网络", "阿秒瞬态吸收", "频域正则化"]
 source_raw: "2026-2603.27684-solving-the-inverse-problem-of-x-ray-absorption-spectroscopy.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,15 +53,6 @@ review_status: "pending"
 - 原始材料：2026-2603.27684-solving-the-inverse-problem-of-x-ray-absorption-spectroscopy.md
 - 蒸馏时间：2026-10-08T18:53:07Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[X射线吸收光谱]]
-- [[强场超快]]
-- [[强场超快诊断]]
-- [[物理信息神经网络]]
-- [[频域正则化]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +72,14 @@ review_status: "pending"
 **适用边界**：摘要级：物理信息嵌入方式（PINN/软惩罚/hybrid forward-solver）未透露；强场/高温/高电离态等分布外（OOD）泛化未评估（训练集为平缓演化体系）；不确定性量化（置信区间）未提；训练数据来自第一性原理/经验势会把生成端系统误差学进去；代码/权重开源情况未确认。
 **代表作**：Solving the inverse problem of X-ray absorption spectroscopy via physics-informed deep learning, arXiv:2603.27684 (2026)
 *方法卡回补 2026-10-08*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[X射线吸收光谱]]
+- [[强场超快]]
+- [[强场超快诊断]]
+- [[物理信息神经网络]]
+- [[阿秒瞬态吸收]]
+- [[频域正则化]]
+<!-- /linsai-wikilinks -->

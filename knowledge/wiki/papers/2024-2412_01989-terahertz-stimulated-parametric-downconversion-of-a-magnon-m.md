@@ -2,9 +2,9 @@
 title: "2024-2412_01989-terahertz-stimulated-parametric-downconversion-of-a-magnon-m"
 type: "papers"
 created: "2026-08-29T10:39:32Z"
-updated: "2026-09-28T04:58:33Z"
+updated: "2026-10-26T10:56:56Z"
 tags: []
-related: ["MnPS3", "贝里相位", "量子度规"]
+related: ["MnPS3", "压缩态", "强场驱动", "贝里相位", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2024-2412.01989-terahertz-stimulated-parametric-downconversion-of-a-magnon-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,6 +105,10 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[MnPS3]]
+- [[压缩态]]
+- [[强场驱动]]
 - [[贝里相位]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

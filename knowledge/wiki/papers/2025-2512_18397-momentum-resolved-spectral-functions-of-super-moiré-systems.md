@@ -2,9 +2,9 @@
 title: "2025-2512_18397-momentum-resolved-spectral-functions-of-super-moiré-systems"
 type: "papers"
 created: "2026-08-29T03:05:56Z"
-updated: "2026-09-28T04:59:17Z"
+updated: "2026-10-24T10:58:58Z"
 tags: []
-related: ["2512.18397", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "强场超快", "拓扑边缘态", "莫尔超晶格", "量子度规"]
+related: ["2512.18397", "Berry 曲率", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "quantum metric", "强场超快", "强场驱动", "拓扑边缘态", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2512.18397-momentum-resolved-spectral-functions-of-super-moiré-systems.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -201,18 +201,6 @@ Moiré 超晶格自石墨烯"魔角"发现以来，已成为研究强关联电�
 
 **来源:** [arXiv:2512.18397](https://arxiv.org/abs/2512.18397) — Moustaj et al., "Tensor network approach to momentum-resolved spectroscopy in non-periodic super-moiré systems", accepted for publication in *Physical Review Research*.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.18397]]
-- [[arpes]]
-- [[dmft]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[拓扑边缘态]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -223,3 +211,20 @@ Moiré 超晶格自石墨烯"魔角"发现以来，已成为研究强关联电�
 **适用边界**：页面提取限方法框架开头（谱函数算法与体系规模在后续）；MPO 键维压缩效率依赖低秩性。
 **代表作**：本文（arXiv:2512.18397）；工具链：QTCI + MPO 张量网络
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.18397]]
+- [[Berry 曲率]]
+- [[arpes]]
+- [[dmft]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[quantum metric]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑边缘态]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -1,20 +1,16 @@
 ---
-
 title: "同步泵浦OPO产生与探测压缩态：Cialdi等人(2025)"
 type: "papers"
 created: "2026-09-27T12:03:30Z"
-updated: "2026-09-27T12:03:54Z"
+updated: "2026-10-26T10:57:46Z"
 tags: ["压缩态", "同步泵浦OPO", "零差探测", "强场超快", "量子光源", "HHG"]
-related: ["BSV驱动HHG", "同步泵浦光学参量振荡器", "强场超快", "相位匹配", "脉冲压缩光", "自参考零拍探测", "阿秒条纹相机", "高次谐波相干态工程"]
+related: ["BSV驱动HHG", "bright squeezed vacuum", "压缩态", "同步泵浦光学参量振荡器", "强场超快", "相位匹配", "脉冲压缩光", "自参考零拍探测", "阿秒条纹相机", "阿秒科学", "高次谐波相干态工程"]
 source_raw: "2025-2510.26414-generation-and-detection-of-squeezed-states-via-a-synchronou.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 同步泵浦OPO产生与探测压缩态：Cialdi等人(2025)
@@ -57,18 +53,6 @@ review_status: "pending"
 - 原始材料：2025-2510.26414-generation-and-detection-of-squeezed-states-via-a-synchronou.md
 - 蒸馏时间：2026-09-27T12:03:30Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG]]
-- [[同步泵浦光学参量振荡器]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[脉冲压缩光]]
-- [[自参考零拍探测]]
-- [[阿秒条纹相机]]
-- [[高次谐波相干态工程]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +69,19 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（71 行），OPO 腺参数/损耗预算/压缩谱细节未给出；不虚构参数。
 **代表作**：Cialdi et al.（2025）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动HHG]]
+- [[bright squeezed vacuum]]
+- [[压缩态]]
+- [[同步泵浦光学参量振荡器]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[脉冲压缩光]]
+- [[自参考零拍探测]]
+- [[阿秒条纹相机]]
+- [[阿秒科学]]
+- [[高次谐波相干态工程]]
+<!-- /linsai-wikilinks -->

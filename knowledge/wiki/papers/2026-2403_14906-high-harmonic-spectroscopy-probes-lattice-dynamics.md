@@ -2,9 +2,9 @@
 title: "2026-2403_14906-high-harmonic-spectroscopy-probes-lattice-dynamics"
 type: "papers"
 created: "2026-08-29T17:59:38Z"
-updated: "2026-10-13T10:53:13Z"
+updated: "2026-10-25T19:02:07Z"
 tags: ["deepxiv-论文库", "深度解析", "HHG光谱学"]
-related: ["2026-2409_04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t", "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2403.14906", "2408.03105", "2409.04216", "2502.20564", "2608.18905", "High Harmonic Spectroscopy Probes Lattice Dynamics", "固体高次谐波", "固体高次谐波产生", "密度泛函微扰理论", "自由电子激光", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2409_04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t", "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2403.14906", "2408.03105", "2409.04216", "2502.20564", "2608.18905", "High Harmonic Spectroscopy Probes Lattice Dynamics", "固体高次谐波", "固体高次谐波产生", "密度泛函微扰理论", "强场驱动", "相干声子", "自由电子激光", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
 source_raw: "2026-2403.14906-high-harmonic-spectroscopy-probes-lattice-dynamics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -279,10 +279,14 @@ Gap: 固体中相干晶格振动的探测传统依赖时间分辨瞬态光谱 (�
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[密度泛函微扰理论]]
+- [[强场驱动]]
+- [[相干声子]]
 - [[自由电子激光]]
 - [[莫尔超晶格]]
 - [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
 - [[贝里相位]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
+- [[高次谐波光谱学]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2411_02311-observation-of-a-multimode-displaced-squeezed-state-in-high"
 type: "papers"
 created: "2026-08-29T06:48:38Z"
-updated: "2026-08-29T10:53:37Z"
+updated: "2026-10-26T10:56:53Z"
 tags: []
-related: ["高次谐波产生"]
+related: ["压缩态", "压缩真空态", "强场驱动", "量子几何", "高次谐波产生"]
 source_raw: "2024-2411.02311-observation-of-a-multimode-displaced-squeezed-state-in-high.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Observation of a Multimode Displaced Squeezed State in High-Harmonic Generation
@@ -99,11 +95,6 @@ HHG是一种非微扰频率上转换过程，可产生从近红外到极紫外�
 - arXiv:2411.02311v2 [quant-ph] 2024年12月9日
 - David Theidel et al., "Observation of a Multimode Displaced Squeezed State in High-Harmonic Generation"
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -122,3 +113,13 @@ HHG是一种非微扰频率上转换过程，可产生从近红外到极紫外�
 **适用边界**：SPAD 无光子数分辨（高阶统计经符合率间接重构）；多模分解依赖模拟模型假设（QuTiP 参数简并性）；CdTe 特定晶体取向。
 **代表作**：本文（arXiv:2411.02311）；模拟：QuTiP
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[压缩态]]
+- [[压缩真空态]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

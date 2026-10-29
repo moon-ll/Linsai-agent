@@ -2,9 +2,9 @@
 title: "2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time"
 type: "papers"
 created: "2026-08-29T10:24:51Z"
-updated: "2026-09-28T04:59:32Z"
+updated: "2026-10-25T19:02:45Z"
 tags: []
-related: ["2602.22137", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "量子度规", "高次谐波产生"]
+related: ["2602.22137", "CrSb", "FROG", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "强场驱动", "相干控制", "载波包络相位", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2026-2602.22137-spectral-phase-pulse-shaping-alters-photoionization-time.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -202,16 +202,6 @@ Fifth-order 脉冲（$\phi_5 = 5000$ a.u.）→ streaking shift = +1.24 a.u.
 完整论文 PDF：https://arxiv.org/pdf/2602.22137.pdf
 本地缓存路径：`/Users/ll/.hermes/profiles/researcher/cache/web/arxiv.org-c8e14abf98.md`（33,475 字符，可继续翻页读取中段实验细节与图表说明）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2602.22137]]
-- [[FROG]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -228,3 +218,21 @@ Fifth-order 脉冲（$\phi_5 = 5000$ a.u.）→ streaking shift = +1.24 a.u.
 **适用边界**：页面提取限方法框架（延迟变化数值在后续）；1D 模型；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2602.22137）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.22137]]
+- [[CrSb]]
+- [[FROG]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[TDSE]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

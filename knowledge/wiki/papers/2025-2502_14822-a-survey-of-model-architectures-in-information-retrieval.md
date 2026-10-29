@@ -2,9 +2,9 @@
 title: "信息检索模型架构综述——对强场超快光学文献检索与知识管理的启发"
 type: "papers"
 created: "2026-10-03T04:51:07Z"
-updated: "2026-10-03T04:53:52Z"
+updated: "2026-10-25T18:59:54Z"
 tags: ["信息检索", "深度学习", "Transformer", "文献管理", "综述"]
-related: ["LLM-based检索", "双编码器", "多向量表示", "强场超快", "跨编码器"]
+related: ["LLM-based检索", "TDSE", "双编码器", "多向量表示", "强场电离", "强场超快", "跨编码器"]
 source_raw: "2025-2502.14822-a-survey-of-model-architectures-in-information-retrieval.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -57,15 +57,6 @@ review_status: "pending"
 - 原始材料：2025-2502.14822-a-survey-of-model-architectures-in-information-retrieval.md
 - 蒸馏时间：2026-10-03T04:51:07Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[LLM-based检索]]
-- [[双编码器]]
-- [[多向量表示]]
-- [[强场超快]]
-- [[跨编码器]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +73,15 @@ review_status: "pending"
 **适用边界**：IR/NLP 领域综述、非物理方法（本页自注'不是直接同行文献'，confidence 0.4）；原始材料未给具体实验数值/性能指标/模型细节；三大架构的定量精度-效率对比、基准测试结果未展开；对强场超快领域的可借鉴性仅为组内知识管理工具设计层面的间接启发。
 **代表作**：A survey of model architectures in information retrieval（IR 架构综述，arXiv:2502.14822，2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[LLM-based检索]]
+- [[TDSE]]
+- [[双编码器]]
+- [[多向量表示]]
+- [[强场电离]]
+- [[强场超快]]
+- [[跨编码器]]
+<!-- /linsai-wikilinks -->

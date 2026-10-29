@@ -2,9 +2,9 @@
 title: "Slave-Rotor 和辅助链分析修正周期 Anderson 模型中的 Mott 转变"
 type: "papers"
 created: "2026-10-07T10:52:01Z"
-updated: "2026-10-17T10:54:11Z"
+updated: "2026-10-26T04:59:07Z"
 tags: ["Mott转变", "周期Anderson模型", "slave-rotor平均场", "强关联", "拓扑SSH模型", "强场超快"]
-related: ["Mott绝缘体-金属转变", "arpes", "dmft", "general-quantum-geometry-inversion-20260726", "光诱导相变", "强场超快", "强场驱动的相变", "量子几何/拓扑不变量"]
+related: ["Mott绝缘体", "Mott绝缘体-金属转变", "arpes", "dmft", "general-quantum-geometry-inversion-20260726", "光诱导相变", "强场超快", "强场驱动", "强场驱动的相变", "量子几何", "量子几何/拓扑不变量"]
 source_raw: "2026-2609.24315-slave-rotor-and-auxiliary-chain-analysis-of-the-mott-transit.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -90,12 +90,15 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Mott绝缘体]]
 - [[Mott绝缘体-金属转变]]
 - [[arpes]]
 - [[dmft]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[光诱导相变]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[强场驱动的相变]]
+- [[量子几何]]
 - [[量子几何/拓扑不变量]]
 <!-- /linsai-wikilinks -->

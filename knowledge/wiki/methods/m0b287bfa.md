@@ -2,9 +2,9 @@
 title: "磁点群/对称性分析"
 type: "methods"
 created: "2026-10-23T23:41:22Z"
-updated: "2026-10-23T23:41:22Z"
+updated: "2026-10-25T18:56:33Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["交变磁体", "磁点群对称性分析"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -37,5 +37,6 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[交变磁体]]
+- [[磁点群对称性分析]]
 <!-- /linsai-wikilinks -->

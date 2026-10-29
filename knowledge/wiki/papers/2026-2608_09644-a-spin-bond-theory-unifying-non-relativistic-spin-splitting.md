@@ -1,24 +1,18 @@
 ---
-
-
 title: "自旋键理论统一非相对论自旋劈裂与涌现自旋轨道织构"
 type: "papers"
 created: "2026-08-28T12:23:52Z"
-updated: "2026-09-26T05:00:28Z"
+updated: "2026-10-26T10:59:04Z"
 tags: ["自旋劈裂", "交变磁体", "p波磁体", "自旋织构", "SP-ARPES", "强场超快"]
-related: ["2608.09644", "HHG磁致二色性", "altermagnet", "arpes", "general-new-idea-20260822", "p-wave magnet", "pump-probe", "spin-bond operator", "time-resolved ARPES", "交变磁体", "强场超快", "高次谐波产生"]
+related: ["2608.09644", "CrSb", "HHG磁致二色性", "altermagnet", "arpes", "general-new-idea-20260822", "p-wave magnet", "pump-probe", "spin-bond operator", "time-resolved ARPES", "交变磁体", "强场超快", "强场驱动", "强场高次谐波", "自旋劈裂", "高次谐波产生"]
 source_raw: "2026-2608.09644-a-spin-bond-theory-unifying-non-relativistic-spin-splitting.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:58Z"
 merged_from: ["wiki/papers/2608.09644.md"]
-
-
 ---
 
 # 自旋键理论统一非相对论自旋劈裂与涌现自旋轨道织构
@@ -124,22 +118,6 @@ merged_from: ["wiki/papers/2608.09644.md"]
 
 全文笔记已存于 /tmp/paper_2608.09644.txt（HTML 转纯文本，含全部公式与补充材料）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.09644]]
-- [[HHG磁致二色性]]
-- [[altermagnet]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[p-wave magnet]]
-- [[pump-probe]]
-- [[spin-bond operator]]
-- [[time-resolved ARPES]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -159,3 +137,24 @@ merged_from: ["wiki/papers/2608.09644.md"]
 **适用边界**：EDSR Rabi 频率预测依赖唯象 α = 0.05 与标度外推（非从头算）；应变关断合成 SOC 是否降低电荷噪声敏感度未证明；理论基于双分格子 + 互易键 + 均匀共线交换四条件（非互易键/非共线倾角/三角格子推广未完成）；⟨s⊥⟩_even 指纹验证需自旋分辨且扇区分辨的 ARPES（MnTe/CrSb 之外无具体预言）；平衡态框架（强场动态版本的键算符演化开放）。
 **代表作**：Allende（智利 CEDENNA）& Otxoa（日立剑桥），arXiv:2608.09644。强场接口：⟨s⊥⟩_even 是纯对称性/输运探测不到的 spin-ARPES 指纹——HHG/圆二色能否分辨混合非对易扇区完全开放；p̂→û 对齐即关断混合项的几何机制提示 Floquet 式键工程实现阿秒时间尺度合成 SOC 开关。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.09644]]
+- [[CrSb]]
+- [[HHG磁致二色性]]
+- [[altermagnet]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[p-wave magnet]]
+- [[pump-probe]]
+- [[spin-bond operator]]
+- [[time-resolved ARPES]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[自旋劈裂]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

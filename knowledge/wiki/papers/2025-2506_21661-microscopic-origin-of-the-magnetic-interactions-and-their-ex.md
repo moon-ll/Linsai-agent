@@ -2,9 +2,9 @@
 title: "2025-2506.21661-microscopic-origin-of-the-magnetic-interactions-and-their-ex"
 type: "papers"
 created: "2026-10-20T13:09:03Z"
-updated: "2026-10-20T18:54:14Z"
+updated: "2026-10-26T10:57:25Z"
 tags: []
-related: ["Curie-temperature", "DFT+U", "Dzyaloshinskii-Moriya-interaction", "Heisenberg-model", "Kohn-Sham-equations", "Mott-insulator", "RKKY-interaction", "Wannier-function", "anisotropic-exchange", "antiferromagnetism", "antisymmetric-exchange", "arpes", "bond-angle", "chirality", "density-functional-theory", "direct-exchange", "dmft", "dynamical-mean-field-theory", "english-term", "exchange-interaction", "f-electron-systems", "ferromagnetism", "frustrated-magnets", "heavy-elements", "inelastic-neutron-scattering", "ligand-field", "magnetic-force-theorem", "magnetic-interactions", "magnetic-ordering-temperature", "microscopic-origin", "non-collinear-magnetism", "non-collinear-spin-texture", "pairwise-exchange", "projected-augmented-wave", "ring-exchange", "skyrmion", "spin-orbit-coupling", "spin-phonon-coupling", "spin-resolved-STM", "spintronics", "spiral-magnetism", "strongly-correlated-systems", "superexchange", "symmetric-exchange", "topological-materials", "wikilink", "中文名", "交变磁体", "强关联体系", "拓扑磁体"]
+related: ["Curie-temperature", "DFT+U", "Dzyaloshinskii-Moriya-interaction", "Heisenberg-model", "Kohn-Sham-equations", "Mott-insulator", "RKKY-interaction", "Wannier-function", "anisotropic-exchange", "antiferromagnetism", "antisymmetric-exchange", "arpes", "bond-angle", "chirality", "density-functional-theory", "direct-exchange", "dmft", "dynamical-mean-field-theory", "english-term", "exchange-interaction", "f-electron-systems", "ferromagnetism", "frustrated-magnets", "heavy-elements", "inelastic-neutron-scattering", "ligand-field", "magnetic-force-theorem", "magnetic-interactions", "magnetic-ordering-temperature", "microscopic-origin", "non-collinear-magnetism", "non-collinear-spin-texture", "pairwise-exchange", "projected-augmented-wave", "ring-exchange", "skyrmion", "spin-orbit-coupling", "spin-phonon-coupling", "spin-resolved-STM", "spintronics", "spiral-magnetism", "strongly-correlated-systems", "superexchange", "symmetric-exchange", "topological-materials", "wikilink", "中文名", "交变磁体", "强关联体系", "拓扑磁体", "自旋劈裂"]
 source_raw: "2025-2506.21661-microscopic-origin-of-the-magnetic-interactions-and-their-ex.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,4 +128,5 @@ write_distilled_page(
 - [[交变磁体]]
 - [[强关联体系]]
 - [[拓扑磁体]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

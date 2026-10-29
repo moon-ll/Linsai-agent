@@ -2,9 +2,9 @@
 title: "2024-2412_18088-origin-of-the-insulating-and-superconducting-phases-in-molec"
 type: "papers"
 created: "2026-09-26T22:50:09Z"
-updated: "2026-09-28T04:58:35Z"
+updated: "2026-10-25T18:59:19Z"
 tags: []
-related: ["dmft", "强场超快", "电荷密度波"]
+related: ["TDDFT", "dmft", "强场超快", "强场驱动", "电荷密度波", "量子几何"]
 source_raw: "2024-2412.18088-origin-of-the-insulating-and-superconducting-phases-in-molec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -141,7 +141,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDDFT]]
 - [[dmft]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[电荷密度波]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2604_19661-sliding-ferroelectricity-and-antiferromagnetic-coupling-in-v"
 type: "papers"
 created: "2026-09-25T17:52:08Z"
-updated: "2026-09-28T04:59:41Z"
+updated: "2026-10-26T10:58:26Z"
 tags: []
-related: ["MnPS3", "Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "量子度规"]
+related: ["MnPS3", "Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "谷极化", "量子几何", "量子度规"]
 source_raw: "2026-2604.19661-sliding-ferroelectricity-and-antiferromagnetic-coupling-in-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,17 +81,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -109,3 +98,19 @@ digest_level: "fulltext"
 **适用边界**：平均场 Hubbard 近似（涨落缺失）；实验路径为建议（未实际合成双层）；页面提取限方法框架。
 **代表作**：本文（arXiv:2604.19661）；工具链：VASP + SCAN + 平均场 Hubbard
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[谷极化]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Quantum geometry induced second harmonic generation"
 type: "papers"
 created: "2026-10-02T10:51:42Z"
-updated: "2026-10-23T18:55:52Z"
+updated: "2026-10-24T10:55:45Z"
 tags: ["papers", "SHG", "quantum-geometry", "shift-current", "injection-current", "nonlinear-optics"]
-related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "二次谐波产生", "强场超快", "强场超快光学", "瞬态量子相变", "瞬态量子相变光学探测", "莫尔超晶格", "量子几何量与非线性响应"]
+related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "二次谐波产生", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相变", "瞬态量子相变光学探测", "莫尔超晶格", "量子几何", "量子几何量与非线性响应"]
 source_raw: "2021-2108.04082-quantum-geometry-induced-second-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -73,8 +73,10 @@ review_status: "pending"
 - [[二次谐波产生]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[强场驱动]]
 - [[瞬态量子相变]]
 - [[瞬态量子相变光学探测]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子几何量与非线性响应]]
 <!-- /linsai-wikilinks -->

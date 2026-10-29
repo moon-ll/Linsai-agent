@@ -2,9 +2,9 @@
 title: "Full Minimal Coupling All-Electron Real-Time TDDFT for X-Ray-Matter Interactions"
 type: "papers"
 created: "2026-09-29T04:53:37Z"
-updated: "2026-09-29T04:58:10Z"
+updated: "2026-10-25T19:05:16Z"
 tags: ["RT-TDDFT", "minimal-coupling", "X-ray-matter-interaction", "FHI-aims", "all-electron", "non-perturbative", "vector-potential"]
-related: ["X射线超快动力学", "全电子TDDFT", "强场超快", "强场非微扰光物质相互作用", "矢势空间结构", "高次谐波产生"]
+related: ["TDDFT", "X射线超快动力学", "全电子TDDFT", "强场超快", "强场非微扰光物质相互作用", "矢势空间结构", "高次谐波产生"]
 source_raw: "2026-2609.16441-full-minimal-coupling-all-electron-real-time-tddft-for-x-ray.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -50,16 +50,6 @@ review_status: "pending"
 - 原始材料：2026-2609.16441-full-minimal-coupling-all-electron-real-time-tddft-for-x-ray.md
 - 蒸馏时间：2026-09-29T04:53:37Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[X射线超快动力学]]
-- [[全电子TDDFT]]
-- [[强场超快]]
-- [[强场非微扰光物质相互作用]]
-- [[矢势空间结构]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +66,15 @@ review_status: "pending"
 **适用边界**：摘要级信息：计算成本/scaling 与并行效率、规范选择与长时演化数值稳定性、XFEL 强度量级（10¹⁸–10²⁰ W/cm²）与实验的直接对比、多体方法（BSE/TDCI）接口均未给出；芯激发多重态结构可能需超越 TDDFT。
 **代表作**：FHI-aims 全极小耦合 RT-TDDFT（Kahaly et al.，本文）；填补'全极小耦合 + 全电子'组合空缺。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[X射线超快动力学]]
+- [[全电子TDDFT]]
+- [[强场超快]]
+- [[强场非微扰光物质相互作用]]
+- [[矢势空间结构]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

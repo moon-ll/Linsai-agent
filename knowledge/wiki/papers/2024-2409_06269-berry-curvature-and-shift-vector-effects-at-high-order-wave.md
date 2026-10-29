@@ -1,18 +1,17 @@
 ---
-
-
 title: "2024-2409_06269-berry-curvature-and-shift-vector-effects-at-high-order-wave"
 type: "papers"
 created: "2026-09-26T21:02:09Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-25T18:58:51Z"
+tags: []
+related: ["Berry 曲率", "反常速度", "强场驱动"]
 source_raw: "2024-2409.06269-berry-curvature-and-shift-vector-effects-at-high-order-wave.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 偏压双层石墨烯高阶混频中的 Berry 曲率与 shift vector 效应
@@ -31,11 +30,6 @@ related: []
   - 双色系综——高频分量（近红外到紫外域，χ₁ << 1）共振产生大初动量电子-空穴对、低频强场分量（中红外/THz 域，χ₂ ~ 1）加速载流子——的非微扰光学响应如何由能带拓扑（Berry 曲率）与带间跃迁的实空间极化（shift vector）共同决定？
   - 非正
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -55,3 +49,11 @@ _暂无关联概念_
 **适用边界**：digest_level=fulltext 但页面'研究问题'小节被截断；理论模型工作，具体谐波谱数值未在页面给出；鞍点方程 Eq. 23–25 细节需回原文。
 **代表作**：Berry curvature and shift vector effects at high-order wave mixing, arXiv:2409.06269 (2024)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[反常速度]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

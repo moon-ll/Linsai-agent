@@ -2,9 +2,9 @@
 title: "2023-2308_09612-constrained-bayesian-optimization-using-a-lagrange-multiplie"
 type: "papers"
 created: "2026-09-27T02:46:21Z"
-updated: "2026-09-28T04:58:14Z"
+updated: "2026-10-26T18:54:39Z"
 tags: []
-related: ["量子几何反演"]
+related: ["1-4", "强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2023-2308.09612-constrained-bayesian-optimization-using-a-lagrange-multiplie.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,5 +119,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1-4]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

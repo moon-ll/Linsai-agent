@@ -2,9 +2,9 @@
 title: "Quantum estimation in strong fields: in situ ponderomotive sensing"
 type: "papers"
 created: "2026-10-15T18:55:39Z"
-updated: "2026-10-15T19:00:04Z"
+updated: "2026-10-24T10:55:41Z"
 tags: ["strong-field-ionization", "quantum-Fisher-information", "classical-Fisher-information", "ponderomotive-sensing", "attosecond-science", "deepxiv-论文库"]
-related: ["Keldysh-Saddle", "VMI", "general-quantum-geometry-inversion-20260726", "intensity-calibration", "photoelectron-momentum-tomography", "quantum-metrology-in-strong-fields", "强场超快"]
+related: ["Keldysh-Saddle", "VMI", "general-quantum-geometry-inversion-20260726", "intensity-calibration", "photoelectron-momentum-tomography", "quantum-metrology-in-strong-fields", "强场电离", "强场超快", "阿秒科学"]
 source_raw: "2020-2008.10070-quantum-estimation-in-strong-fields-in-situ-ponderomotive-se.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,17 +59,6 @@ CFI 随脉冲时长按二次方标度，这一规律坦白讲我之前没有期�
 - 原始材料：2020-2008.10070-quantum-estimation-in-strong-fields-in-situ-ponderomotive-se.md
 - 蒸馏时间：2026-10-15T18:55:39Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Keldysh-Saddle]]
-- [[VMI]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[intensity-calibration]]
-- [[photoelectron-momentum-tomography]]
-- [[quantum-metrology-in-strong-fields]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +76,17 @@ CFI 随脉冲时长按二次方标度，这一规律坦白讲我之前没有期�
 **适用边界**：摘要级；QFI 可达性/最优 POVM 未定；T² 标度在少周期/椭圆偏振下成立条件未验证；有限统计与探测器噪声下的衰减未建模；与 ATI 位移/stereo-ATI/PROBE 的 head-to-head 基准未给出。
 **代表作**：arXiv:2008.10070（Pisanty）
 *方法卡回补 2026-10-15*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Keldysh-Saddle]]
+- [[VMI]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[intensity-calibration]]
+- [[photoelectron-momentum-tomography]]
+- [[quantum-metrology-in-strong-fields]]
+- [[强场电离]]
+- [[强场超快]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

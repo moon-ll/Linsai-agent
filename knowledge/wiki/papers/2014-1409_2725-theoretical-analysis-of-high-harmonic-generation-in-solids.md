@@ -2,9 +2,9 @@
 title: "固体高次谐波辐射的理论分析 (Vampa et al., PRL 2014)"
 type: "papers"
 created: "2026-10-02T18:53:19Z"
-updated: "2026-10-10T10:54:15Z"
+updated: "2026-10-25T18:57:04Z"
 tags: ["solid-HHG", "interband-current", "Keldysh-picture", "mid-IR", "Brabec-group", "PRL-2014"]
-related: ["1409.2725", "Corkum", "Keldysh tunneling", "attosecond solid dynamics", "general-mos2-20260905", "interband vs intraband", "key-transient-quantum-phase-optical-20260726", "solid HHG", "three-step model", "三步模型", "固体高次谐波", "强场超快", "高次谐波产生"]
+related: ["1409.2725", "Berry 曲率", "Corkum", "Keldysh tunneling", "attosecond solid dynamics", "general-mos2-20260905", "interband vs intraband", "key-transient-quantum-phase-optical-20260726", "solid HHG", "three-step model", "三步模型", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "阿秒科学", "高次谐波产生"]
 source_raw: "2014-1409.2725-theoretical-analysis-of-high-harmonic-generation-in-solids.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -165,6 +165,7 @@ merged_from: ["wiki/papers/1409.2725.md"]
 ## 关联概念
 
 - [[1409.2725]]
+- [[Berry 曲率]]
 - [[Corkum]]
 - [[Keldysh tunneling]]
 - [[attosecond solid dynamics]]
@@ -175,6 +176,8 @@ merged_from: ["wiki/papers/1409.2725.md"]
 - [[three-step model]]
 - [[三步模型]]
 - [[固体高次谐波]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

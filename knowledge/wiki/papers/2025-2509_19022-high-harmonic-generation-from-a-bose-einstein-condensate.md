@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_19022-high-harmonic-generation-from-a-bose-einstein-condensate"
 type: "papers"
 created: "2026-08-29T11:17:29Z"
-updated: "2026-09-26T04:59:03Z"
+updated: "2026-10-26T10:57:39Z"
 tags: []
-related: ["三步模型", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["三步模型", "压缩态", "压缩真空态", "强场超快", "强场驱动", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.19022-high-harmonic-generation-from-a-bose-einstein-condensate.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # High harmonic generation from a Bose-Einstein condensate
@@ -182,14 +178,6 @@ digest_level: "fulltext"
 - Philipp Stammer (ICFO & TU Wien)
 - 致谢：献给导师Maciej Lewenstein 70岁生日
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -206,3 +194,17 @@ digest_level: "fulltext"
 **适用边界**：理想非相互作用气体（相互作用 BEC 修正缺失）；页面提取限框架（HHG 谱结果在正文）；SFA 忽略质心运动。
 **代表作**：本文（arXiv:2509.19022）；理论基线：Lewenstein, You, Cooper, Burnett 1994
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[压缩态]]
+- [[压缩真空态]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

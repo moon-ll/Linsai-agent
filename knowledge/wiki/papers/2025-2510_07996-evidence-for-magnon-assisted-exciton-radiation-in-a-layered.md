@@ -2,9 +2,9 @@
 title: "2025-2510_07996-evidence-for-magnon-assisted-exciton-radiation-in-a-layered"
 type: "papers"
 created: "2026-08-29T04:04:33Z"
-updated: "2026-09-28T04:59:06Z"
+updated: "2026-10-26T04:57:54Z"
 tags: []
-related: ["交变磁体", "自由电子激光", "莫尔超晶格"]
+related: ["交变磁体", "强场驱动", "磁振子-声子耦合", "自由电子激光", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2025-2510.07996-evidence-for-magnon-assisted-exciton-radiation-in-a-layered.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -71,13 +71,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[自由电子激光]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +88,17 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（速率/寿命时间常数在结果）；合金对照的带隙/激子能量差异需分离；页面提取限方法框架。
 **代表作**：本文（arXiv:2510.07996）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场驱动]]
+- [[磁振子-声子耦合]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

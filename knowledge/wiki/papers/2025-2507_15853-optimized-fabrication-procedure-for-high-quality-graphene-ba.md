@@ -2,9 +2,9 @@
 title: "2025-2507_15853-optimized-fabrication-procedure-for-high-quality-graphene-ba"
 type: "papers"
 created: "2026-08-29T11:18:36Z"
-updated: "2026-09-28T04:58:56Z"
+updated: "2026-10-25T19:00:45Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "量子度规"]
+related: ["Berry 曲率", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2507.15853-optimized-fabrication-procedure-for-high-quality-graphene-ba.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,7 +84,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

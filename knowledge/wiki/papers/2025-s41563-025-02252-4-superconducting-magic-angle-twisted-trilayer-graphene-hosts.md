@@ -2,9 +2,9 @@
 title: "2025-s41563-025-02252-4-superconducting-magic-angle-twisted-trilayer-graphene-hosts"
 type: "papers"
 created: "2026-09-27T04:53:41Z"
-updated: "2026-09-28T04:59:19Z"
+updated: "2026-10-25T19:02:02Z"
 tags: []
-related: ["强关联体系", "强场超快"]
+related: ["强关联体系", "强场超快", "非线性光学"]
 source_raw: "2025-s41563-025-02252-4-superconducting-magic-angle-twisted-trilayer-graphene-hosts.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -65,12 +65,6 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-27T04:53:01Z
   - 备注：本次蒸馏基于摘要级元数据（标题 + 一句话 abstract），confidence 相应下调；具体数值与机制细节需阅读全文后补充修正。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强关联体系]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +81,11 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'先不脑补'），twiston/孤子导致的局域扭角涨落幅度、竞争磁性序的具体形式与填充窗口、局域 Tc 变化幅度均未给出；局域 Tc 变化是孤子/畴边界本征增强还是平均效应未区分；弛豫畴在 ns-ps 泵浦-探测窗口内是冻结背景还是可激发自由度完全未知（STM 静态测量）——属可做增量贡献的点；磁性序与超导竞争下泵浦淬灭/诱导相变的阈值判据会被非均匀性模糊。
 **代表作**：超导魔角三层石墨烯中的竞争磁性序与 moiré 非均匀性（MATTG STM 研究，Nature Materials, s41563-025-02252-4, 2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强关联体系]]
+- [[强场超快]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

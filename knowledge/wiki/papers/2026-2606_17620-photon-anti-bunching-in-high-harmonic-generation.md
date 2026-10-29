@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2606_17620-photon-anti-bunching-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T05:54:15Z"
-updated: "2026-09-26T05:00:05Z"
+updated: "2026-10-26T10:58:41Z"
 tags: []
-related: ["2504.13287", "2606.17620", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "强场超快", "高次谐波产生"]
+related: ["2504.13287", "2606.17620", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "压缩态", "强场超快", "强场驱动", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2606.17620-photon-anti-bunching-in-high-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:45Z"
 merged_from: ["wiki/papers/2606.17620.md"]
-
-
 ---
 
 # Photon anti-bunching in high harmonic generation
@@ -215,16 +211,6 @@ merged_from: ["wiki/papers/2606.17620.md"]
 
 注：论文正文数值取氢原子参数；引用文献均已在 References 核对。g⁽²⁾ 数值（5×10⁻³、3×10⁻³）与全部不等式已从 HTML 源码 alttext 字段恢复核实。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2504.13287]]
-- [[2606.17620]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[三步模型]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -243,3 +229,18 @@ merged_from: ["wiki/papers/2606.17620.md"]
 **适用边界**：g⁽²⁾(τ) 呈现在飞秒时间尺度（标准光电探测器无法分辨——实验验证需 fs 分辨关联测量如双光子干涉/符合方案，未给出可行协议）；单原子/少原子极限最显著（实际气体靶大 N 趋经典，固体/纳米结构体系未探）；纯理论预测；与亚泊松统计相关但不同（需完整 g⁽²⁾(τ) 才能判定反聚束）。
 **代表作**：Stammer, Rivera-Dean, Lewenstein（ICFO），arXiv:2606.17620 (2026)。意义：首次在 HHG 时间相关性中发现非经典性——把 Glauber 量子光学判据引入强场 HHG，为量子态工程（纠缠/压缩/cat 态）与 g⁽²⁾ 谐波诊断提供理论基石（与 BSV 驱动 HHG 课题直接互链）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2504.13287]]
+- [[2606.17620]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[三步模型]]
+- [[压缩态]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

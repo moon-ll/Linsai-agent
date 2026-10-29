@@ -2,9 +2,9 @@
 title: "Pupeikis 2024：激光驱动水窗软X射线能散射衍射"
 type: "papers"
 created: "2026-10-10T04:51:14Z"
-updated: "2026-10-10T10:54:24Z"
+updated: "2026-10-24T04:56:18Z"
 tags: ["强场超快", "高次谐波", "水窗", "软X射线衍射", "MIR-OPCPA", "能散射探测", "ETH-Keller组"]
-related: ["HHG-source", "MIR-driver-HHG", "attosecond-streaking", "general-attosecond-streaking-20260822", "kHz-OPCPA", "pump-probe", "time-resolved-diffraction", "water-window-XUV", "自由电子激光"]
+related: ["HHG-source", "MIR-driver-HHG", "attosecond-streaking", "general-attosecond-streaking-20260822", "kHz-OPCPA", "pump-probe", "time-resolved-diffraction", "water-window-XUV", "强场驱动", "自由电子激光", "阿秒瞬态吸收"]
 source_raw: "2024-2407.05964-ultrafast-energy-dispersive-soft-x-ray-diffraction-in-the-wa.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -81,5 +81,7 @@ review_status: "pending"
 - [[pump-probe]]
 - [[time-resolved-diffraction]]
 - [[water-window-XUV]]
+- [[强场驱动]]
 - [[自由电子激光]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

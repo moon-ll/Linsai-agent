@@ -2,9 +2,9 @@
 title: "2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s"
 type: "papers"
 created: "2026-09-26T13:04:37Z"
-updated: "2026-10-04T04:54:21Z"
+updated: "2026-10-26T10:57:59Z"
 tags: []
-related: ["RABBITT", "强场超快", "相位匹配", "量子几何反演"]
+related: ["RABBIT", "RABBITT", "压缩态", "孤立阿秒脉冲", "强场超快", "相位匹配", "量子几何", "量子几何反演", "阿秒科学"]
 source_raw: "2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,8 +78,13 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[RABBIT]]
 - [[RABBITT]]
+- [[压缩态]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[量子几何]]
 - [[量子几何反演]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

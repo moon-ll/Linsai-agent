@@ -2,9 +2,9 @@
 title: "拓扑高次谐波光谱学"
 type: "papers"
 created: "2026-10-08T18:51:18Z"
-updated: "2026-10-17T10:53:44Z"
+updated: "2026-10-26T04:56:59Z"
 tags: ["拓扑高次谐波", "高次谐波产生", "强场超快光学", "相对论性固体", "拓扑材料光谱学"]
-related: ["general-quantum-geometry-inversion-20260726", "强场相对论性固体HHG", "强场超快", "拓扑不变量光场探测", "拓扑绝缘体", "量子几何反演", "高次谐波光谱学"]
+related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "圆二色性", "强场相对论性固体HHG", "强场超快", "拓扑不变量光场探测", "拓扑绝缘体", "量子几何", "量子几何反演", "高次谐波光谱学"]
 source_raw: "2024-2401.01100-topological-high-harmonic-spectroscopy.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -77,11 +77,14 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[圆二色性]]
 - [[强场相对论性固体HHG]]
 - [[强场超快]]
 - [[拓扑不变量光场探测]]
 - [[拓扑绝缘体]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[高次谐波光谱学]]
 <!-- /linsai-wikilinks -->

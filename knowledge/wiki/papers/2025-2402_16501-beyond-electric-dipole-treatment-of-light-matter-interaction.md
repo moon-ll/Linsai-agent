@@ -2,9 +2,9 @@
 title: "超越电偶极近似：体硅中的非偶极高次谐波产生"
 type: "papers"
 created: "2026-10-21T18:50:49Z"
-updated: "2026-10-21T18:54:57Z"
+updated: "2026-10-25T18:59:34Z"
 tags: ["强场超快光学", "非线性光学", "非偶极响应", "高次谐波", "体材料硅"]
-related: ["体相非线性光学", "多极光—物质相互作用", "强场超快", "电偶极近似", "谐波产生阈值", "高次谐波产生"]
+related: ["体相非线性光学", "多极光—物质相互作用", "强场超快", "强场驱动", "电偶极近似", "谐波产生阈值", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2402.16501-beyond-electric-dipole-treatment-of-light-matter-interaction.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -77,16 +77,6 @@ review_status: "pending"
 - 原始材料：2025-2402.16501-beyond-electric-dipole-treatment-of-light-matter-interaction.md
 - 蒸馏时间：2026-10-21T18:50:49Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[体相非线性光学]]
-- [[多极光—物质相互作用]]
-- [[强场超快]]
-- [[电偶极近似]]
-- [[谐波产生阈值]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -97,3 +87,16 @@ review_status: "pending"
 **适用边界**：摘要级理论计算：谐波阶数/阈值数值/驱动条件/信噪比均未给出；通道微观来源（电四极/磁偶极/空间色散）未区分；传播与界面效应是否包含待核；实验可探测性与'横向非微扰'术语定义待全文确认。
 **代表作**：Beyond electric-dipole treatment: 非偶极高次谐波产生 in bulk silicon（arXiv:2402.16501）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[体相非线性光学]]
+- [[多极光—物质相互作用]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电偶极近似]]
+- [[谐波产生阈值]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

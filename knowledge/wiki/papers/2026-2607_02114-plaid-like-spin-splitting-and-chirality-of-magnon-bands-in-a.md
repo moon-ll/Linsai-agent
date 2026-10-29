@@ -2,9 +2,9 @@
 title: "2026-2607_02114-plaid-like-spin-splitting-and-chirality-of-magnon-bands-in-a"
 type: "papers"
 created: "2026-09-26T11:10:59Z"
-updated: "2026-10-23T18:57:00Z"
+updated: "2026-10-26T10:58:48Z"
 tags: []
-related: ["反常霍尔效应", "强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2607.02114-plaid-like-spin-splitting-and-chirality-of-magnon-bands-in-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,7 +99,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

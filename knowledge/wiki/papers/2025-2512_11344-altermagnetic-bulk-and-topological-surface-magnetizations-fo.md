@@ -2,9 +2,9 @@
 title: "2025-2512_11344-altermagnetic-bulk-and-topological-surface-magnetizations-fo"
 type: "papers"
 created: "2026-09-26T22:00:14Z"
-updated: "2026-10-23T18:56:34Z"
+updated: "2026-10-25T19:01:43Z"
 tags: []
-related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快"]
+related: ["Berry 曲率", "CrSb", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "拓扑表面态", "量子几何"]
 source_raw: "2025-2512.11344-altermagnetic-bulk-and-topological-surface-magnetizations-fo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -107,8 +107,13 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[arpes]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[拓扑表面态]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

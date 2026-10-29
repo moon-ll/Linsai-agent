@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2309_01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry"
 type: "papers"
 created: "2026-08-29T08:43:39Z"
-updated: "2026-09-26T04:58:04Z"
+updated: "2026-10-24T10:56:03Z"
 tags: []
-related: ["pump-probe", "三步模型", "固体高次谐波", "强场超快", "拓扑绝缘体"]
+related: ["pump-probe", "quantum metric", "三步模型", "固体高次谐波", "强场超快", "强场驱动", "拓扑绝缘体", "量子几何"]
 source_raw: "2023-2309.01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 低温固体高次谐波光谱仪：支撑强场超快测量新工具
@@ -187,15 +183,6 @@ $$E_g(T) = E_g(0\ \text{K}) - \frac{\alpha T^2}{T + \beta}$$
 - 发表日期：2023 年 9 月 11 日（初稿），2023 年 9 月 7 日（v2）
 - 机构：Friedrich Schiller University Jena（德国）+ UC Berkeley + Lawrence Berkeley National Laboratory
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -218,3 +205,16 @@ $$E_g(T) = E_g(0\ \text{K}) - \frac{\alpha T^2}{T + \beta}$$
 **适用边界**：有效最低温度约 16 K（超导转变等极低温相变需再加辐射屏蔽/优化振动隔离）；ZnO 不能作定量温度校准标准（作者自承：样品间系统偏差+D⁰X/FX 重叠，推荐单晶 ZnO）；标定实验未做偏振各向异性测量；1D 假设（100 fs/50 µm 焦斑）计算场强；Mott 微观动力学机制需更系统的强度-温度扫描；磁场整合未实现；pump-probe 接口预留未演示。
 **代表作**：Kohrell, Nebgen, Spies, ..., Zuerch（Jena+UC Berkeley+LBNL）arXiv:2309.01049v2；Ghimire 2011（sHHG 开山脉络）；关联莫尔/量子几何/拓扑材料低温相变方向
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[quantum metric]]
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

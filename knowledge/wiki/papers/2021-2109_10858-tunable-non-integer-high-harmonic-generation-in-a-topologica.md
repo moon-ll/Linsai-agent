@@ -2,9 +2,9 @@
 title: "可调非整数高次谐波产生于拓扑绝缘体"
 type: "papers"
 created: "2026-10-18T12:03:38Z"
-updated: "2026-10-18T12:06:09Z"
+updated: "2026-10-24T10:55:46Z"
 tags: ["拓扑绝缘体", "高次谐波产生", "Berry曲率", "载波包络相位", "Weyl/Dirac", "Bi2Te3"]
-related: ["Berry curvature signature", "CEP控制HHG", "Dirac费米子强场动力学", "拓扑绝缘体", "拓扑表面态HHG", "非整数谐波", "高次谐波产生"]
+related: ["Berry curvature signature", "CEP控制HHG", "Dirac费米子强场动力学", "拓扑绝缘体", "拓扑表面态", "拓扑表面态HHG", "非整数谐波", "高次谐波产生"]
 source_raw: "2021-2109.10858-tunable-non-integer-high-harmonic-generation-in-a-topologica.md"
 growth_stage: "growing"
 confidence: 0.72
@@ -72,17 +72,6 @@ Schmid、Huber 组的这篇工作是我在 Weyl/Dirac 体系强场 HHG 方向必
 - 关联提案：general-ssh-weyl-20260920
 - 发表信息：Nature 593, 385 (2021)；arXiv:2109.10858
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature signature]]
-- [[CEP控制HHG]]
-- [[Dirac费米子强场动力学]]
-- [[拓扑绝缘体]]
-- [[拓扑表面态HHG]]
-- [[非整数谐波]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +82,16 @@ Schmid、Huber 组的这篇工作是我在 Weyl/Dirac 体系强场 HHG 方向必
 **适用边界**：摘要级；'弹道+Berry curvature'归因与平庸机制（能带非抛物性/自相位调制）的区分证据强度需逐图比对；质量项 m≠0 的 Weyl 体系下 CEP 滑动是否保留是待验证的可证伪预言；少周期极限下才有效，多周期极限行为未知；表面态/体态对照测量未见报道。
 **代表作**：arXiv:2109.10858（Schmid et al., Nature 593, 385 (2021)）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature signature]]
+- [[CEP控制HHG]]
+- [[Dirac费米子强场动力学]]
+- [[拓扑绝缘体]]
+- [[拓扑表面态]]
+- [[拓扑表面态HHG]]
+- [[非整数谐波]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

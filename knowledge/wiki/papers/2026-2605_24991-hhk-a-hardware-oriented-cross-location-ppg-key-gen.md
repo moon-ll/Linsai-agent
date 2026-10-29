@@ -2,9 +2,9 @@
 title: "2026-2605_24991-hhk-a-hardware-oriented-cross-location-ppg-key-gen"
 type: "papers"
 created: "2026-08-29T16:49:56Z"
-updated: "2026-09-28T04:59:49Z"
+updated: "2026-10-24T11:00:24Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.24991-hhk-a-hardware-oriented-cross-location-ppg-key-gen.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -118,14 +118,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -147,3 +139,16 @@ digest_level: "fulltext"
 **适用边界**：野外 key agreement 51–70% 距实际部署仍有差距；sternum 通道被排除（运动下 beat 可见性不足）；LMS 自适应运动抵消反而增加 5–14 ms IBI 误差（线性相位失真损害 beat 检测）；安全分析不足（helper data 泄漏量、密钥熵、欺骗攻击鲁棒性、受试者间误匹配未量化）；单数据集单登山场景 16 人；仅 A–B 两节点（多节点群组密钥未讨论）。
 **代表作**：HHK: A Hardware-Oriented Cross-Location PPG Key Generation Architecture（arXiv:2605.24991）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

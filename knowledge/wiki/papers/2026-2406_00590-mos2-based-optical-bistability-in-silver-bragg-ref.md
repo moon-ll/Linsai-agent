@@ -2,9 +2,9 @@
 title: "2026-2406_00590-mos2-based-optical-bistability-in-silver-bragg-ref"
 type: "papers"
 created: "2026-08-29T17:15:27Z"
-updated: "2026-10-22T18:56:27Z"
+updated: "2026-10-25T19:02:09Z"
 tags: []
-related: ["强场超快", "能谷电子学"]
+related: ["强场电离", "强场超快", "强场驱动", "能谷电子学", "非线性光学"]
 source_raw: "2026-2406.00590-mos2-based-optical-bistability-in-silver-bragg-ref.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -71,6 +71,9 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场电离]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[能谷电子学]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

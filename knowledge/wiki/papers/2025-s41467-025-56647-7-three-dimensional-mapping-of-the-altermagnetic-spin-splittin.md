@@ -2,9 +2,9 @@
 title: "2025-s41467-025-56647-7-three-dimensional-mapping-of-the-altermagnetic-spin-splittin"
 type: "papers"
 created: "2026-09-26T11:05:06Z"
-updated: "2026-10-03T10:55:35Z"
+updated: "2026-10-26T10:58:00Z"
 tags: []
-related: ["arpes", "general-new-idea-20260822", "强场超快"]
+related: ["CrSb", "arpes", "general-new-idea-20260822", "强场超快", "自旋劈裂"]
 source_raw: "2025-s41467-025-56647-7-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -75,7 +75,9 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CrSb]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[强场超快]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "CrPS4 磁性光学直接探测（Fąs et al., 2024）"
 type: "papers"
 created: "2026-09-30T04:57:21Z"
-updated: "2026-09-30T04:58:26Z"
+updated: "2026-10-26T10:56:45Z"
 tags: ["反铁磁", "CrPS4", "层状磁体", "光学探测", "A型序", "MnPS3-对比", "Berry-曲率", "deepxiv"]
-related: ["Berry 曲率 Rashba", "MnPS3", "general-berry-mnps3-rashba-20260816", "光学磁探测", "层状反铁磁", "强场超快", "强场超快泵浦-探测"]
+related: ["Berry 曲率", "Berry 曲率 Rashba", "MnPS3", "general-berry-mnps3-rashba-20260816", "光学磁探测", "圆二色性", "层状反铁磁", "强场泵浦-探测", "强场超快", "强场超快泵浦-探测", "自旋劈裂"]
 source_raw: "2024-2407.17912-direct-optical-probing-of-the-magnetic-properties-of-the-lay.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -54,17 +54,6 @@ review_status: "pending"
 - 原始材料：2024-2407.17912-direct-optical-probing-of-the-magnetic-properties-of-the-lay.md
 - 蒸馏时间：2026-09-30T04:57:21Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry 曲率 Rashba]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[光学磁探测]]
-- [[层状反铁磁]]
-- [[强场超快]]
-- [[强场超快泵浦-探测]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +70,19 @@ review_status: "pending"
 **适用边界**：原始摘要为空（本页自注'红旗警示——任何引用具体数据/拟合/谱图都越界，精读 PDF 前不要当已知结论库用'），'Direct'的具体口径（MCD/MLD/反射或吸收谱 T_N 突变——对应不同可观测量与对称性约束）未确认；探测几何（面内易磁化面 vs 面外——结论不能直接外推）未明；是否触及 Rashba 自旋劈裂/Berry 曲率层（若否对 Berry-Rashba 提案价值停留在方法对比层面）待验证；是否含时间分辨数据未知。
 **代表作**：Fąs 等, Direct optical probing of the magnetic properties of the layered A-type antiferromagnet CrPS₄（arXiv:2407.17912，2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry 曲率 Rashba]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[光学磁探测]]
+- [[圆二色性]]
+- [[层状反铁磁]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场超快泵浦-探测]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

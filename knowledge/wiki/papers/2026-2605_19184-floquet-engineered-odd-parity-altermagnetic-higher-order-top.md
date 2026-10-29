@@ -2,9 +2,9 @@
 title: "2026-2605_19184-floquet-engineered-odd-parity-altermagnetic-higher-order-top"
 type: "papers"
 created: "2026-08-29T05:32:14Z"
-updated: "2026-09-28T04:59:47Z"
+updated: "2026-10-26T10:58:32Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体", "莫尔超晶格"]
+related: ["Berry 曲率", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "非线性光学"]
 source_raw: "2026-2605.19184-floquet-engineered-odd-parity-altermagnetic-higher-order-top.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,13 +88,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -117,3 +110,18 @@ digest_level: "fulltext"
 **适用边界**：高频非共振有效 Floquet：未含脉冲包络、退相干、电子-声子/电子-电子散射对角态寿命的影响；ℏω=9 eV 大于带宽为前提，共振区 Floquet 带交叉路径不适用；驱动后角态保护完全依赖 C₃（应变/衬底/缺陷会抹平）；未计算输运、Kerr、HHG 等可观测量；Cr₂CH₂ 合成与单层剥离可行性未验证；0.55 Å⁻¹ 对应光强阈值与热效应未讨论。
 **代表作**：本页题录（arXiv 2605.19184，Cr₂CH₂ Floquet 奇宇称交变磁高阶拓扑）；Floquet 能带实验上游：石墨烯反常霍尔、黑磷/Bi₂Se₃ Floquet-Bloch 带。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2020-2003_02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat"
 type: "papers"
 created: "2026-08-29T11:10:01Z"
-updated: "2026-09-28T04:58:07Z"
+updated: "2026-10-25T18:57:20Z"
 tags: []
-related: ["交变磁体", "莫尔超晶格"]
+related: ["Berry 曲率", "TDDFT", "交变磁体", "反常速度", "含时密度泛函", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2020-2003.02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,6 +113,13 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[TDDFT]]
 - [[交变磁体]]
+- [[反常速度]]
+- [[含时密度泛函]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

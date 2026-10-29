@@ -2,9 +2,9 @@
 title: "2023-2309_01021-higher-harmonic-generation-in-the-driven-mott-hubbard-model"
 type: "papers"
 created: "2026-08-29T05:11:51Z"
-updated: "2026-09-28T04:58:14Z"
+updated: "2026-10-24T10:56:03Z"
 tags: []
-related: ["2309.01021", "dmft", "general-quantum-geometry-inversion-20260726", "交变磁体", "强关联体系", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2309.01021", "Berry 曲率", "dmft", "general-quantum-geometry-inversion-20260726", "交变磁体", "强关联体系", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.01021-higher-harmonic-generation-in-the-driven-mott-hubbard-model.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -218,21 +218,6 @@ $$J(t) \approx 1.4\,\sqrt{\frac{U}{2T}\left(\frac{nqE_0\ell}{U}\right)^n \frac{1
 
 **来源**：Friedemann Queisser & Ralf Schützhold, *Higher-harmonic generation in the driven Mott-Hubbard model*, arXiv:2309.01021 (2023).
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2309.01021]]
-- [[dmft]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[交变磁体]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -252,3 +237,22 @@ $$J(t) \approx 1.4\,\sqrt{\frac{U}{2T}\left(\frac{nqE_0\ell}{U}\right)^n \frac{1
 **适用边界**：自旋无序 Mott 背景假设（磁序影响未处理）；绝热开场稳态（quench/预热处理未涉及）；未含耗散/退相位（e-ph/杂质）；解析结果限方晶格电场沿主轴（三角/蜂窝/莫尔的非平庸 Berry 曲率体系开放）；实验参数（1T-TaS₂ 等）是否落在 T/U≪1、qE₀ℓ/U≪1 区间待校验。
 **代表作**：Mott-Hubbard HHG 的 Floquet 关联函数方法（Queisser & Schützhold，HZDR/TU Dresden，本文，arXiv 2309.01021）；'ω=U/3 三倍频信号最强'指导中红外驱动源选择。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2309.01021]]
+- [[Berry 曲率]]
+- [[dmft]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[交变磁体]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

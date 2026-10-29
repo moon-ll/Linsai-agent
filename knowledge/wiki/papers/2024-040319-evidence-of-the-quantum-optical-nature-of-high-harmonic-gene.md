@@ -2,9 +2,9 @@
 title: "2024-040319-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene"
 type: "papers"
 created: "2026-09-26T23:41:07Z"
-updated: "2026-10-17T10:53:43Z"
+updated: "2026-10-25T18:57:56Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "量子几何", "量子几何反演", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-040319-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,10 +80,13 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[量子几何]]
 - [[量子几何反演]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "PINN视角求解量子电动力学的Dyson-Schwinger方程"
 type: "papers"
 created: "2026-10-09T04:50:56Z"
-updated: "2026-10-09T04:53:33Z"
+updated: "2026-10-24T04:56:57Z"
 tags: ["PINN", "Dyson-Schwinger方程", "QED", "强耦合", "反问题", "方法迁移"]
-related: ["PINN（物理信息神经网络）", "反演方法", "强场物理", "强场超快", "物理信息神经网络", "非微扰量子场论", "高次谐波产生"]
+related: ["PINN（物理信息神经网络）", "反演方法", "强场物理", "强场超快", "物理信息神经网络", "阿秒瞬态吸收", "非微扰量子场论", "高次谐波产生"]
 source_raw: "2025-2411.02177-physics-informed-neural-networks-viewpoint-for-solving-the-d.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,17 +49,6 @@ review_status: "pending"
 - 原始材料：2025-2411.02177-physics-informed-neural-networks-viewpoint-for-solving-the-d.md
 - 蒸馏时间：2026-10-09T04:50:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[PINN（物理信息神经网络）]]
-- [[反演方法]]
-- [[强场物理]]
-- [[强场超快]]
-- [[物理信息神经网络]]
-- [[非微扰量子场论]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +66,16 @@ review_status: "pending"
 **适用边界**：DSE 对截断方案（rainbow-ladder vs beyond）极度敏感——PINN'嵌入方程'是否仍对底层截断假设有依赖是可信度关键；PINN 训练区间外外推不可控（跨能标跑动耦合问题）；定态→含时迁移才是应用落地真正瓶颈；'首创'边界需核实（physics-informed ML for QFT 近年工作不少）；质量函数的不确定度估计未给。
 **代表作**：S. Terin, PINN viewpoint for solving the Dyson-Schwinger equation, arXiv:2411.02177 (2025)
 *方法卡回补 2026-10-09*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[PINN（物理信息神经网络）]]
+- [[反演方法]]
+- [[强场物理]]
+- [[强场超快]]
+- [[物理信息神经网络]]
+- [[阿秒瞬态吸收]]
+- [[非微扰量子场论]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

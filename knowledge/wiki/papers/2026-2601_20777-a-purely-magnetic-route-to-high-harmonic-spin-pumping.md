@@ -1,24 +1,18 @@
 ---
-
-
 title: "A Purely Magnetic Route to High-Harmonic Spin Pumping"
 type: "papers"
 created: "2026-08-28T10:32:40Z"
-updated: "2026-09-26T04:59:34Z"
+updated: "2026-10-25T19:02:36Z"
 tags: ["papers", "高次谐波", "spin-pumping", "ultrafast-magnetism", "strong-field-optics", "nonlinear-spin-response"]
-related: ["2601.20777", "arpes", "general-order-parameter-ultrafast-readout-20260727", "一般序参量超快读出", "交变磁体", "强场超快", "强场驱动磁化动力学", "自旋泵浦", "超快磁光", "高次谐波产生"]
+related: ["2601.20777", "arpes", "general-order-parameter-ultrafast-readout-20260727", "一般序参量超快读出", "交变磁体", "强场超快", "强场驱动", "强场驱动磁化动力学", "自旋泵浦", "超快磁光", "量子输运", "高次谐波产生"]
 source_raw: "2026-2601.20777-a-purely-magnetic-route-to-high-harmonic-spin-pumping.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:16Z"
 merged_from: ["wiki/papers/2601.20777.md"]
-
-
 ---
 
 # A Purely Magnetic Route to High-Harmonic Spin Pumping
@@ -188,20 +182,6 @@ Ly 等人提出的"purely magnetic route"如果真能做到，意思是：**让�
 
 **关键词：** spin pumping, high-harmonic generation, nonlinear spintronics, magnetic order, ultrafast transport
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2601.20777]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[一般序参量超快读出]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[强场驱动磁化动力学]]
-- [[自旋泵浦]]
-- [[超快磁光]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -218,3 +198,20 @@ Ly 等人提出的"purely magnetic route"如果真能做到，意思是：**让�
 **适用边界**：页面提取限方法框架（谐波强度/自旋流数值在正文）；1D 链模型；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2601.20777）；工具链：Kwant 非平衡量子输运
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2601.20777]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[一般序参量超快读出]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场驱动磁化动力学]]
+- [[自旋泵浦]]
+- [[超快磁光]]
+- [[量子输运]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

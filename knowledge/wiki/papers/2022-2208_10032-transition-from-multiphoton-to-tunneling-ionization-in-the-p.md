@@ -2,9 +2,9 @@
 title: "2022-2208_10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p"
 type: "papers"
 created: "2026-08-29T10:52:06Z"
-updated: "2026-09-28T04:58:11Z"
+updated: "2026-10-24T10:55:53Z"
 tags: []
-related: ["交变磁体", "固体高次谐波", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "量子度规"]
+related: ["交变磁体", "固体高次谐波", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2022-2208.10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -133,8 +133,10 @@ digest_level: "fulltext"
 
 - [[交变磁体]]
 - [[固体高次谐波]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

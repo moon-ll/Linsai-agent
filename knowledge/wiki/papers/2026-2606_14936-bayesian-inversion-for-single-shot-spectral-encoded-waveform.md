@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_14936-bayesian-inversion-for-single-shot-spectral-encoded-waveform"
 type: "papers"
 created: "2026-09-26T21:43:57Z"
-updated: "2026-09-27T04:58:45Z"
+updated: "2026-10-26T18:55:12Z"
 tags: []
-related: ["pump-probe", "强场超快"]
+related: ["pump-probe", "孤立阿秒脉冲", "强场超快", "强场驱动", "瞬态量子相位", "贝叶斯反演", "量子几何"]
 source_raw: "2026-2606.14936-bayesian-inversion-for-single-shot-spectral-encoded-waveform.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Bayesian 概率反演实现单次光谱编码波形重建（single-shot spectral-encoded waveform reconstruction）
@@ -128,12 +124,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -154,3 +144,15 @@ digest_level: "fulltext"
 **适用边界**：探测场经验参数化（PCA 90% 截断外涨落与群延迟标定误差传播进重建）；单次支与延迟线支非同一场直接采样（系统响应 H_SS/H_DL 差与背景双折射残余失配）；GP 核假设零频为中心高斯谱形态（强非对称谱需重设计核）；MAP+Laplace 假设单峰后验（多峰需 MALA）；NSP 50 mm 配置预测零点在测量带外（无法验证该点）。
 **代表作**：Kang & Underwood, Appl. Opt. (2026), arXiv:2606.14936。框架普适：一切'平方谱可观测量'结构的光谱编码模态（啁啾泵浦-探测、EO 谱解码、时间拉伸、CARS）均可在零附加硬件下软件层定量重建——含置信区间的单次相位恢复对阿秒/强场诊断是稀缺资产。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[孤立阿秒脉冲]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[贝叶斯反演]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Meylahn et al. (2026) — 色散对同步泵浦OPO压缩生成影响的实验研究"
 type: "papers"
 created: "2026-09-28T04:53:38Z"
-updated: "2026-09-28T04:59:32Z"
+updated: "2026-10-26T10:58:15Z"
 tags: ["SPOPO", "压缩态", "腔色散", "多模量子光学", "同步泵浦"]
-related: ["压缩态量子增强", "同步泵浦OPO", "多模压缩", "强场超快", "本振带宽", "相位匹配", "腔色散工程"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "压缩态", "压缩态量子增强", "同步泵浦OPO", "多模压缩", "强场超快", "本振带宽", "相位匹配", "腔色散工程"]
 source_raw: "2026-2602.22806-experimental-investigation-of-the-effect-of-dispersion-on-sq.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -48,17 +48,6 @@ review_status: "pending"
 - 原始材料：2026-2602.22806-experimental-investigation-of-the-effect-of-dispersion-on-sq.md
 - 蒸馏时间：2026-09-28T04:53:38Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[压缩态量子增强]]
-- [[同步泵浦OPO]]
-- [[多模压缩]]
-- [[强场超快]]
-- [[本振带宽]]
-- [[相位匹配]]
-- [[腔色散工程]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -69,3 +58,17 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（arXiv:2602.22806）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[压缩态]]
+- [[压缩态量子增强]]
+- [[同步泵浦OPO]]
+- [[多模压缩]]
+- [[强场超快]]
+- [[本振带宽]]
+- [[相位匹配]]
+- [[腔色散工程]]
+<!-- /linsai-wikilinks -->

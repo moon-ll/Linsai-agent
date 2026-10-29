@@ -2,9 +2,9 @@
 title: "Exploring the role of nonlocal Coulomb interactions in perovskite transition metal oxides — 精读笔记"
 type: "papers"
 created: "2026-10-07T04:53:05Z"
-updated: "2026-10-17T10:53:50Z"
+updated: "2026-10-25T18:59:29Z"
 tags: ["DFT+U+V", "钙钛矿过渡金属氧化物", "非局域库仑相互作用", "电子关联", "强场超快", "能带修正"]
-related: ["DFT+U", "arpes", "band gap correction", "d-orbital occupancy", "dmft", "general-quantum-geometry-inversion-20260726", "nonlocal Coulomb V", "transition metal oxides", "光场驱动d电子动力学", "强关联体系", "强场超快", "量子几何反演"]
+related: ["DFT+U", "TDDFT", "arpes", "band gap correction", "d-orbital occupancy", "dmft", "general-quantum-geometry-inversion-20260726", "nonlocal Coulomb V", "transition metal oxides", "光场驱动d电子动力学", "强关联体系", "强场电离", "强场超快", "强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2024-s41524-024-01454-9-exploring-the-role-of-nonlocal-coulomb-interactions-in-perov.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -82,6 +82,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[DFT+U]]
+- [[TDDFT]]
 - [[arpes]]
 - [[band gap correction]]
 - [[d-orbital occupancy]]
@@ -91,6 +92,9 @@ review_status: "pending"
 - [[transition metal oxides]]
 - [[光场驱动d电子动力学]]
 - [[强关联体系]]
+- [[强场电离]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "TMD 双层滑动势垒与电子结构的系统关联：DFT-D2 综述性研究"
 type: "papers"
 created: "2026-09-28T04:56:58Z"
-updated: "2026-09-28T04:59:11Z"
+updated: "2026-10-26T10:57:48Z"
 tags: ["TMD双层", "层间滑动", "DFT-D2", "范德华异质结", "能带结构", "强场超快关联"]
-related: ["Berry曲率", "Berry曲率堆垛调控", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "位移电流", "堆垛依赖电子结构", "层间滑移势垒", "强场超快", "强场高次谐波", "范德华层间耦合"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率堆垛调控", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "位移电流", "堆垛依赖电子结构", "层间滑移势垒", "层间耦合", "强场超快", "强场高次谐波", "自旋劈裂", "范德华层间耦合"]
 source_raw: "2025-2511.08324-sliding-properties-of-transition-metal-dichalcogenide-bilaye.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -69,22 +69,6 @@ review_status: "pending"
 - 原始材料：2025-2511.08324-sliding-properties-of-transition-metal-dichalcogenide-bilaye.md
 - 蒸馏时间：2026-09-28T04:56:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Berry曲率堆垛调控]]
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[位移电流]]
-- [[堆垛依赖电子结构]]
-- [[层间滑移势垒]]
-- [[强场超快]]
-- [[强场高次谐波]]
-- [[范德华层间耦合]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +79,23 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（87 行，核心要点明确未给定量结果），势垒高度/带隙数值不引用；DFT-D2 为成熟但较粗的色散方案。
 **代表作**：本文（arXiv:2511.08324）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Berry曲率堆垛调控]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[位移电流]]
+- [[堆垛依赖电子结构]]
+- [[层间滑移势垒]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场高次谐波]]
+- [[自旋劈裂]]
+- [[范德华层间耦合]]
+<!-- /linsai-wikilinks -->

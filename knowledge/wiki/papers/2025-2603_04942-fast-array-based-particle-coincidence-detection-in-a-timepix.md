@@ -2,9 +2,9 @@
 title: "TimePix3 阵列探测器用于 VMI 粒子符合与协方差测量"
 type: "papers"
 created: "2026-10-11T04:52:50Z"
-updated: "2026-10-11T04:54:00Z"
+updated: "2026-10-25T19:01:50Z"
 tags: ["papers", "强场超快", "attosecond-streaking", "VMI", "TimePix3", "符合测量", "协方差映射", "探测器"]
-related: ["Bucksbaum组", "VMI", "attosecond streaking", "general-attosecond-streaking-20260822", "recollision", "velocity map imaging", "协方差映射", "多粒子关联动力学", "强场超快", "非序列双电离"]
+related: ["Bucksbaum组", "VMI", "attosecond streaking", "general-attosecond-streaking-20260822", "recollision", "velocity map imaging", "协方差映射", "协方差矩阵", "多粒子关联动力学", "强场超快", "非序列双电离"]
 source_raw: "2025-2603.04942-fast-array-based-particle-coincidence-detection-in-a-timepix.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -89,20 +89,6 @@ review_status: "pending"
 
 > ⚠️ **保真度声明**：本笔记原始材料仅为论文标题 + 作者 + 一句中文摘要级概述。以上"核心要点 / 方法亮点 / 开放问题"中所有具体探测器参数、对比数值、性能基准、读出架构细节均为基于公开已知技术的合理推演（以 TimePix3 / Medipix 协作组公开规格为准），**并非来源于本文摘要**。请在拿到 PDF 后逐项核验、删改。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Bucksbaum组]]
-- [[VMI]]
-- [[attosecond streaking]]
-- [[general-attosecond-streaking-20260822]]
-- [[recollision]]
-- [[velocity map imaging]]
-- [[协方差映射]]
-- [[多粒子关联动力学]]
-- [[强场超快]]
-- [[非序列双电离]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -121,3 +107,19 @@ review_status: "pending"
 **适用边界**：摘要级来源且页面带保真度声明：死时间具体数值、阵列规模、位置/能量分辨、multi-hit 拆分方法、single-shot 能力等关键工程指标原文均未给出（页面中出现的具体数字系公开已知技术推演，非本文数据）；与 hex-anode/DLD 基线的定量 benchmark 未提供。
 **代表作**：Gabalski, Weckwerth, Cheng & Bucksbaum, arXiv:2603.04942 (2025), Fast array-based particle coincidence detection in a Timepix
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Bucksbaum组]]
+- [[VMI]]
+- [[attosecond streaking]]
+- [[general-attosecond-streaking-20260822]]
+- [[recollision]]
+- [[velocity map imaging]]
+- [[协方差映射]]
+- [[协方差矩阵]]
+- [[多粒子关联动力学]]
+- [[强场超快]]
+- [[非序列双电离]]
+<!-- /linsai-wikilinks -->

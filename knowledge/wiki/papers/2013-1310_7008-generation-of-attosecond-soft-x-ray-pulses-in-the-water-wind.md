@@ -2,9 +2,9 @@
 title: "Generation of attosecond soft X-ray pulses in the water window using few-cycle IR pulses"
 type: "papers"
 created: "2026-10-10T04:51:49Z"
-updated: "2026-10-11T04:53:47Z"
+updated: "2026-10-25T18:57:03Z"
 tags: ["阿秒科学", "高次谐波产生", "中红外驱动", "水窗", "CEP控制", "OPCPA", "BIBO"]
-related: ["1310.7008", "RABBITT", "general-attosecond-streaking-20260822", "少周期脉冲", "强场超快", "强场超快光学", "水窗软X射线", "相位匹配", "载波包络相位", "阿秒条纹相机", "阿秒脉冲产生", "高次谐波产生"]
+related: ["1310.7008", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "少周期脉冲", "强场超快", "强场超快光学", "水窗软X射线", "相位匹配", "载波包络相位", "阿秒条纹相机", "阿秒脉冲产生", "高次谐波产生"]
 source_raw: "2013-1310.7008-generation-of-attosecond-soft-x-ray-pulses-in-the-water-wind.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -159,8 +159,11 @@ Cooper 极小值最早由 J. W. Cooper（Phys. Rev. 128, 681, 1962）提出，�
 ## 关联概念
 
 - [[1310.7008]]
+- [[RABBIT]]
 - [[RABBITT]]
+- [[TDSE]]
 - [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
 - [[少周期脉冲]]
 - [[强场超快]]
 - [[强场超快光学]]

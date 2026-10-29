@@ -2,9 +2,9 @@
 title: "2024-PhysRevB_109_115102-observation-of-a-giant-band-splitting-in-altermagnetic-mnte"
 type: "papers"
 created: "2026-09-26T10:55:04Z"
-updated: "2026-10-03T10:55:29Z"
+updated: "2026-10-26T10:56:59Z"
 tags: []
-related: ["arpes", "general-new-idea-20260822", "强场超快"]
+related: ["arpes", "general-new-idea-20260822", "强场超快", "强场驱动", "自旋劈裂"]
 source_raw: "2024-PhysRevB.109.115102-observation-of-a-giant-band-splitting-in-altermagnetic-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -61,13 +61,6 @@ digest_level: "abstract"
   - 原始材料：2024-PhysRevB.109.115102-observation-of-a-giant-band-splitting-in-altermagnetic-mnte.md
   - 蒸馏时间：2026-09-26T10:54:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +77,13 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'0.8 eV 对应的具体能带、温度依赖、磁有序温区需读原文核实，不能先写进申请书'），劈裂出现在哪条能带/哪个动量区域、是否具有 d/g/i 波型节点结构未确认；劈裂温度依赖（磁有序温度以上是否消失——因果性判据）未知；样品磁结构（自旋取向/畴结构）确认方式未给；非相对论劈裂在超快时间尺度的响应（光退磁/相干自旋波激发下演化）为直接切入点但未涉。
 **代表作**：交错磁体 MnTe 中巨大能带劈裂的 ARPES 观测（六方 MnTe，PRB 109, 115102, 2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

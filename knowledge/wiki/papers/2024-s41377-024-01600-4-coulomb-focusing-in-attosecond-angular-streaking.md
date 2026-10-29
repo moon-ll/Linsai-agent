@@ -2,9 +2,9 @@
 title: "2024-s41377-024-01600-4-coulomb-focusing-in-attosecond-angular-streaking"
 type: "papers"
 created: "2026-09-26T14:40:20Z"
-updated: "2026-10-10T10:54:28Z"
+updated: "2026-10-24T04:56:50Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "隧穿时间"]
+related: ["general-attosecond-streaking-20260822", "强场电离", "隧穿时间"]
 source_raw: "2024-s41377-024-01600-4-coulomb-focusing-in-attosecond-angular-streaking.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,5 +78,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-attosecond-streaking-20260822]]
+- [[强场电离]]
 - [[隧穿时间]]
 <!-- /linsai-wikilinks -->

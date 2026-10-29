@@ -2,9 +2,9 @@
 title: "2026-2505_22392-weak-valley-layer-coupling-and-valley-polarization"
 type: "papers"
 created: "2026-08-29T15:43:42Z"
-updated: "2026-09-28T04:59:24Z"
+updated: "2026-10-26T10:58:03Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "强场超快", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何"]
 source_raw: "2026-2505.22392-weak-valley-layer-coupling-and-valley-polarization.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,12 +62,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +79,15 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（谷分裂/MAE 数值在结果）；单层+双层两种设定（层数效应部分覆盖）。
 **代表作**：本文（arXiv:2505.22392）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[强场超快]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[谷极化]]
+- [[谷霍尔效应]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

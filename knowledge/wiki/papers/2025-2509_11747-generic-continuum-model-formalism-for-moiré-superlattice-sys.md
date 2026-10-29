@@ -2,9 +2,9 @@
 title: "2025-2509_11747-generic-continuum-model-formalism-for-moiré-superlattice-sys"
 type: "papers"
 created: "2026-09-25T20:28:34Z"
-updated: "2026-10-23T18:56:27Z"
+updated: "2026-10-24T10:58:23Z"
 tags: []
-related: ["2509.11747", "Generic continuum model formalism for moiré superlattice systems", "dmft", "general-moire-strong-field-probe-20260726", "光致相变", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2509.11747", "Berry 曲率", "Generic continuum model formalism for moiré superlattice systems", "dmft", "general-moire-strong-field-probe-20260726", "光致相变", "反常霍尔效应", "强场超快", "强场驱动", "强场高次谐波", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-2509.11747-generic-continuum-model-formalism-for-moiré-superlattice-sys.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -196,12 +196,17 @@ Subject: developing a universal continuum model formalism for moiré superlattic
 ## 关联概念
 
 - [[2509.11747]]
+- [[Berry 曲率]]
 - [[Generic continuum model formalism for moiré superlattice systems]]
 - [[dmft]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[光致相变]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

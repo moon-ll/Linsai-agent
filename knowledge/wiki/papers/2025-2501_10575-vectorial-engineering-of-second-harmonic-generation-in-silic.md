@@ -2,9 +2,9 @@
 title: "2025-2501_10575-vectorial-engineering-of-second-harmonic-generation-in-silic"
 type: "papers"
 created: "2026-09-26T20:59:51Z"
-updated: "2026-10-23T18:56:13Z"
+updated: "2026-10-24T10:57:18Z"
 tags: []
-related: ["Vectorial engineering of second-harmonic generation in silicon-based waveguides integrated with 2D materials", "general-mos2-20260905", "二次谐波产生", "相位匹配", "莫尔超晶格"]
+related: ["Vectorial engineering of second-harmonic generation in silicon-based waveguides integrated with 2D materials", "general-mos2-20260905", "二次谐波产生", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2501.10575-vectorial-engineering-of-second-harmonic-generation-in-silic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,6 +143,8 @@ I now have comprehensive information to write the structured notes. Let me note 
 - [[Vectorial engineering of second-harmonic generation in silicon-based waveguides integrated with 2D materials]]
 - [[general-mos2-20260905]]
 - [[二次谐波产生]]
+- [[强场驱动]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2507_01906-attosecond-control-and-measurement-of-chiral-photoionisation"
 type: "papers"
 created: "2026-08-29T06:41:03Z"
-updated: "2026-09-28T04:58:54Z"
+updated: "2026-10-26T04:57:41Z"
 tags: []
-related: ["2507.01906", "COLTRIMS", "FROG", "Krausz", "general-attosecond-streaking-20260822", "莫尔超晶格", "高次谐波产生"]
+related: ["2507.01906", "CEP稳定", "COLTRIMS", "FROG", "Krausz", "RABBIT", "general-attosecond-streaking-20260822", "圆二色性", "强场驱动", "相干控制", "莫尔超晶格", "量子几何", "阿秒脉冲串", "高次谐波产生"]
 source_raw: "2025-2507.01906-attosecond-control-and-measurement-of-chiral-photoionisation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -179,10 +179,17 @@ merged_from: ["wiki/papers/2507.01906.md"]
 ## 关联概念
 
 - [[2507.01906]]
+- [[CEP稳定]]
 - [[COLTRIMS]]
 - [[FROG]]
 - [[Krausz]]
+- [[RABBIT]]
 - [[general-attosecond-streaking-20260822]]
+- [[圆二色性]]
+- [[强场驱动]]
+- [[相干控制]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒脉冲串]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

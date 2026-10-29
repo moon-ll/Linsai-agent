@@ -2,9 +2,9 @@
 title: "VMI"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-10-11T10:26:52Z"
+updated: "2026-10-26T04:56:36Z"
 tags: ["表征方法", "光电子", "动量成像", "type/method", "topic/HHG", "status/mature", "status/growing"]
-related: ["2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2604.06703", "COLTRIMS", "RABBITT"]
+related: ["2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2604.06703", "COLTRIMS", "RABBIT", "RABBITT", "strong-field-ionization", "强场电离"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -70,5 +70,8 @@ VMI 用静电透镜把光电子的初始速度映射到二维探测器位置，�
 - [[2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum]]
 - [[2604.06703]]
 - [[COLTRIMS]]
+- [[RABBIT]]
 - [[RABBITT]]
+- [[strong-field-ionization]]
+- [[强场电离]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2607_03908-surface-functionalization-enables-two-dimensional-altermagne"
 type: "papers"
 created: "2026-08-29T05:21:03Z"
-updated: "2026-09-28T05:00:01Z"
+updated: "2026-10-26T10:58:49Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["Berry 曲率", "CrSb", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "量子几何", "量子度规", "量子输运", "阿秒科学"]
 source_raw: "2026-2607.03908-surface-functionalization-enables-two-dimensional-altermagne.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,14 +80,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +100,20 @@ digest_level: "fulltext"
 **适用边界**：零温磁序输运模拟（有限温度奈尔矢量涨落与 T_N 是否维持器件工作未算）；Weyl 点/量子化自旋霍尔平台在 −0.5 eV 偏离费米面（门电压/掺杂/应力调至费米面未验证）；单面功能化实验可控性（双面/部分覆盖无序对 TMR 的统计影响未量化）；光/电/应力脉冲对交变磁序与 TMR 的动态调控未展开；材料合成未验证。
 **代表作**：arXiv 2607.03908（表面功能化二维交变磁 + 巨 TMR）。价值：交变磁材料池按需'写入'的化学路径 + MRAM 兼容 AMTJ 器件蓝图（Au/Fe₂Se₂H/GeF₄/Fe₂Se₂H/Au）——飞秒-阿秒时间尺度磁电阻读出/操控的候选探针。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[范德华异质结]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[量子输运]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

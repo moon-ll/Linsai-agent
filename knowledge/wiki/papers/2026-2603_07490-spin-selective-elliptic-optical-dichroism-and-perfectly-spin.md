@@ -2,9 +2,9 @@
 title: "2026-2603_07490-spin-selective-elliptic-optical-dichroism-and-perfectly-spin"
 type: "papers"
 created: "2026-08-30T08:27:18Z"
-updated: "2026-10-23T18:56:44Z"
+updated: "2026-10-29T04:55:26Z"
 tags: []
-related: ["2603.07490", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "拓扑绝缘体", "量子度规"]
+related: ["2603.07490", "A", "B", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "quantum metric", "交变磁体", "反常霍尔效应", "拓扑绝缘体", "自旋劈裂", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2026-2603.07490-spin-selective-elliptic-optical-dichroism-and-perfectly-spin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,10 +150,18 @@ merged_from: ["wiki/papers/2603.07490.md"]
 ## 关联概念
 
 - [[2603.07490]]
+- [[A]]
+- [[B]]
+- [[Berry 曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[quantum metric]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[拓扑绝缘体]]
+- [[自旋劈裂]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

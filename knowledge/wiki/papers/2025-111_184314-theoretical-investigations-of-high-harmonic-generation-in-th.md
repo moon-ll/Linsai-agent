@@ -2,9 +2,9 @@
 title: "Weyl半金属WP2中高次谐波产生的理论研究"
 type: "papers"
 created: "2026-10-14T04:52:33Z"
-updated: "2026-10-14T05:01:14Z"
+updated: "2026-10-26T18:54:48Z"
 tags: ["HHG", "Weyl半金属", "WP2", "强场超快", "半导体Bloch方程", "选择规则", "反常椭圆依赖", "PhysRevB"]
-related: ["NSFC-强场超快", "Wannier规范SBE", "Weyl半金属HHG", "general-ssh-weyl-20260920", "反常椭圆依赖", "强场超快", "拓扑绝缘体", "选择规则与拓扑", "高次谐波产生"]
+related: ["5-11", "NSFC-强场超快", "Wannier规范SBE", "Weyl semimetal", "Weyl半金属", "Weyl半金属HHG", "general-ssh-weyl-20260920", "半导体Bloch方程", "反常椭圆依赖", "强场超快", "强场驱动", "拓扑绝缘体", "选择规则与拓扑", "高次谐波产生"]
 source_raw: "2025-111.184314-theoretical-investigations-of-high-harmonic-generation-in-th.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -63,19 +63,6 @@ review_status: "pending"
 - 元数据可证实信息：*Phys. Rev. B* 111, 184314 (2025)；X. Li et al.；3D Weyl半金属WP₂；Wannier规范下SBE；标题/副题指向"HHG选择规则、机制、反常椭圆依赖"三维度
 - 元数据明示但暂未取得：abstract原文、PDF正文、具体数值结果与机制图
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[NSFC-强场超快]]
-- [[Wannier规范SBE]]
-- [[Weyl半金属HHG]]
-- [[general-ssh-weyl-20260920]]
-- [[反常椭圆依赖]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[选择规则与拓扑]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +83,22 @@ review_status: "pending"
 **适用边界**：PDF 未取得且 abstract 为空——最大阻塞；Wannier-gauge SBE 中 Berry connection A(k) 在 Weyl 节点附近非解析行为的数值处理是方法学关键测试点；WP₂ Weyl 节点对数量/位置/类型未确认；interband-intraband 占比随椭圆度变化未披露；arXiv 编号字段异常（'111.184314'）需复核。
 **代表作**：X. Li et al., Phys. Rev. B 111, 184314 (2025), Theoretical investigations of high harmonic generation in the Weyl semimetal WP2
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[5-11]]
+- [[NSFC-强场超快]]
+- [[Wannier规范SBE]]
+- [[Weyl semimetal]]
+- [[Weyl半金属]]
+- [[Weyl半金属HHG]]
+- [[general-ssh-weyl-20260920]]
+- [[半导体Bloch方程]]
+- [[反常椭圆依赖]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[选择规则与拓扑]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

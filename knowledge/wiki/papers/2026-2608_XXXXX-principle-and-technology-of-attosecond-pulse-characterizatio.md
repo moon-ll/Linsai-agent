@@ -2,9 +2,9 @@
 title: "2026-2608_XXXXX-principle-and-technology-of-attosecond-pulse-characterizatio"
 type: "papers"
 created: "2026-09-27T02:27:47Z"
-updated: "2026-10-10T10:54:45Z"
+updated: "2026-10-24T11:01:44Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2026-2608.XXXXX-principle-and-technology-of-attosecond-pulse-characterizatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,4 +84,5 @@ digest_level: "abstract"
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 - [[阿秒条纹相机]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

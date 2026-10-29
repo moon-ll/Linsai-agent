@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41467-025-65725-9-quantum-interference-and-occupation-control-in-high-harmonic"
 type: "papers"
 created: "2026-09-25T20:30:42Z"
-updated: "2026-09-26T04:59:21Z"
+updated: "2026-10-24T10:59:09Z"
 tags: []
-related: ["general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
+related: ["general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强场超快", "相干控制", "高次谐波产生"]
 source_raw: "2025-s41467-025-65725-9-quantum-interference-and-occupation-control-in-high-harmonic.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-025-65725"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -70,15 +66,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41467-025-65725-9-quantum-interference-and-occupation-control-in-high-harmonic.md
   - 蒸馏时间：2026-09-25T20:30:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-mos2-20260905]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +82,14 @@ digest_level: "abstract"
 **适用边界**：摘要级页面且 abstract 字段为空（本页自注'只有标题和一句话记录，所有具体数值、实验参数、光谱范围一律缺省'），布居操控具体手段（双色场/正交偏振双场/载流子注入）、调制深度、谐波级次范围均未给出、不虚构；干涉相位来源（谷间 vs 带内多轨迹）未确认；布居控制是否时间分辨证实未知；'布里渊区宽'的实验判据（全 BZ 拟合还是定性论证）未明；入库质量警报：deepxiv 0.92 高分但 abstract 为空、has_pdf=false，评分可能基于预印本记忆——需检查与预印本条目的重复记录，writer 引用前必须读全文回填。
 **代表作**：WS₂ 单层高次谐波产生中的量子干涉与布居控制（Nature Communications, s41467-025-65725-9, 2025；POSTECH × MPSD/Rubio 组）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-mos2-20260905]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[相干控制]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

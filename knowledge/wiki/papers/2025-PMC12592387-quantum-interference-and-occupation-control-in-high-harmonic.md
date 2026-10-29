@@ -2,9 +2,9 @@
 title: "单层WS2中高次谐波产生的量子干涉与占据控制"
 type: "papers"
 created: "2026-10-11T04:52:23Z"
-updated: "2026-10-11T10:53:32Z"
+updated: "2026-10-25T19:01:54Z"
 tags: ["高次谐波", "二维材料", "WS2", "量子干涉", "非微扰强场", "占据控制", "deepxiv-论文库"]
-related: ["HHG微扰-非微扰过渡", "Quantum interference and occupation control in high harmonic", "general-houston-kronig-penney-landau-zener-20261004", "二维材料高次谐波", "强场超快", "强场超快光学", "激子效应在HHG中的作用", "高次谐波产生"]
+related: ["HHG微扰-非微扰过渡", "Quantum interference and occupation control in high harmonic", "TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "二维材料高次谐波", "强场超快", "强场超快光学", "强场驱动", "激子效应在HHG中的作用", "高次谐波产生"]
 source_raw: "2025-PMC12592387-quantum-interference-and-occupation-control-in-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -97,10 +97,12 @@ review_status: "pending"
 
 - [[HHG微扰-非微扰过渡]]
 - [[Quantum interference and occupation control in high harmonic]]
+- [[TDDFT]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]
 - [[二维材料高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[强场驱动]]
 - [[激子效应在HHG中的作用]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

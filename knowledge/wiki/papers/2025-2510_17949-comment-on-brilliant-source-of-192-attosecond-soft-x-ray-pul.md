@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2510_17949-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul"
 type: "papers"
 created: "2026-08-29T04:22:59Z"
-updated: "2026-09-26T04:59:07Z"
+updated: "2026-10-25T19:01:19Z"
 tags: []
-related: ["2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul", "2510.04086", "2510.17949", "FROG", "general-attosecond-streaking-20260822", "强场超快"]
+related: ["2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul", "2510.04086", "2510.17949", "FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2510.17949-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:02Z"
 merged_from: ["wiki/papers/2510.17949.md"]
-
-
 ---
 
 • # Comment on 'Brilliant source of 19.2 attosecond soft X-ray pulses below the atomic unit of time'
@@ -129,16 +125,6 @@ merged_from: ["wiki/papers/2510.17949.md"]
 
 **附：被评论论文信息**（arXiv:2510.04086，Ardana-Lamas, Cousin, Lignieres, Biegert，ICFO，2025-10-05）：宣称 19.2 as 孤立软 X 射线脉冲，谱中心 243 eV、延伸至 390 eV、跨越碳 K 边（284 eV），总通量 4.8×10¹⁰ photons/s、碳 K 边 10% 带宽内 4.1×10⁹ photons/s，短于原子单位时间 24.2 as。该工作后发表于《Ultrafast Science》并获媒体广泛报道（人民网 2025-12-19 等）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul]]
-- [[2510.04086]]
-- [[2510.17949]]
-- [[FROG]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -159,3 +145,17 @@ merged_from: ["wiki/papers/2510.17949.md"]
 **适用边界**：评论性论文（文献对比+物理论证，无新独立实验数据；引用了作者团队未发表的氪对照测量）；结论限于氪靶/该数据集；'更合适靶材+金属滤片+Auger 联合反演+自相关表示多约束检索'等改进路线均为建议未验证。
 **代表作**：Meng Han（Comment）arXiv:2510.17949；被评论 Ardana-Lamas et al. arXiv:2510.04086；Cousin et al. PRX 2017；Zhao et al. PRApplied 13, 034043 (2020)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul]]
+- [[2510.04086]]
+- [[2510.17949]]
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

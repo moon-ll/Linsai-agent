@@ -2,9 +2,9 @@
 title: "交变磁性在磁壁纸群/磁空间群及非对称交变磁体中的完整目录"
 type: "papers"
 created: "2026-09-02T10:51:51Z"
-updated: "2026-10-23T18:57:01Z"
+updated: "2026-10-26T10:58:52Z"
 tags: ["交变磁性", "磁空间群", "非对称磁体", "对称性分类", "强场超快光学", "MnPS3相关"]
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "交变磁体", "交变磁体(altermagnet)", "反铁磁自旋电子学", "强场超快", "拓扑绝缘体", "磁壁纸群", "贝里曲率", "非对称交变磁", "非线性霍尔效应"]
+related: ["CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "交变磁体", "交变磁体(altermagnet)", "反铁磁自旋电子学", "强场泵浦-探测", "强场超快", "强场驱动", "拓扑绝缘体", "磁壁纸群", "自旋劈裂", "贝里曲率", "非对称交变磁", "非线性霍尔效应"]
 source_raw: "2026-2607.10857-catalog-of-altermagnetism-in-magnetic-wallpaperspace-groups.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -74,15 +74,19 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CrSb]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[二次谐波产生]]
 - [[交变磁体]]
 - [[交变磁体(altermagnet)]]
 - [[反铁磁自旋电子学]]
+- [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[磁壁纸群]]
+- [[自旋劈裂]]
 - [[贝里曲率]]
 - [[非对称交变磁]]
 - [[非线性霍尔效应]]

@@ -2,9 +2,9 @@
 title: "2025-s41598-025-17540-x-high-power-dual-swir-mir-opcpa-source-for-high-order-harmoni"
 type: "papers"
 created: "2026-09-26T21:18:52Z"
-updated: "2026-10-10T10:54:37Z"
+updated: "2026-10-24T04:58:51Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "高次谐波产生"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场电离", "强场超快", "高次谐波产生"]
 source_raw: "2025-s41598-025-17540-x-high-power-dual-swir-mir-opcpa-source-for-high-order-harmoni.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -75,6 +75,7 @@ digest_level: "abstract"
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[强场电离]]
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

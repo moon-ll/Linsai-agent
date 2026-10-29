@@ -2,9 +2,9 @@
 title: "Altermagnets versus Antiferromagnets"
 type: "papers"
 created: "2026-10-14T18:50:03Z"
-updated: "2026-10-14T18:52:51Z"
+updated: "2026-10-24T10:59:36Z"
 tags: ["altermagnet", "antiferromagnet", "berry-curvature", "symmetry-analysis", "weak-ferromagnet", "ultrafast-spintronics"]
-related: ["Berry curvature in momentum space", "MnPS3", "altermagnetic band structure", "symmetry-breaking in magnets", "ultrafast demagnetization", "强场超快"]
+related: ["Berry curvature in momentum space", "Berry 曲率", "MnPS3", "altermagnetic band structure", "symmetry-breaking in magnets", "ultrafast demagnetization", "强场超快", "强场驱动"]
 source_raw: "2026-2601.14878-altermagnets-versus-antiferromagnets.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -57,16 +57,6 @@ review_status: "pending"
 - 原始材料：2026-2601.14878-altermagnets-versus-antiferromagnets.md
 - 蒸馏时间：2026-10-14T18:50:03Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature in momentum space]]
-- [[MnPS3]]
-- [[altermagnetic band structure]]
-- [[symmetry-breaking in magnets]]
-- [[ultrafast demagnetization]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +76,16 @@ review_status: "pending"
 **适用边界**：摘要级来源（arXiv 编号 2601.14878 为 2026 格式需确认版本），无具体曲率数值或能带参数；亚铁磁态对称分类未展开；动力学无序（激光激发非平衡态）下判据是否成立未验证；静态唯象分析是否需扩展到含时 Floquet 框架未知；与 d/g/i-wave 磁对称分类的术语对应未统一。
 **代表作**：Mineev, arXiv:2601.14878 (2026), Altermagnets versus antiferromagnets
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature in momentum space]]
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[altermagnetic band structure]]
+- [[symmetry-breaking in magnets]]
+- [[ultrafast demagnetization]]
+- [[强场超快]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

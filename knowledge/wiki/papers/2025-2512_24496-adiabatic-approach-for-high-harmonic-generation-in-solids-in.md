@@ -2,9 +2,9 @@
 title: "2025-2512_24496-adiabatic-approach-for-high-harmonic-generation-in-solids-in"
 type: "papers"
 created: "2026-08-29T04:15:47Z"
-updated: "2026-09-28T04:59:18Z"
+updated: "2026-10-26T10:57:57Z"
 tags: []
-related: ["Corkum", "Krausz", "固体高次谐波", "固体高次谐波产生", "莫尔超晶格", "隧穿时间", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "Corkum", "Krausz", "TDDFT", "TDSE", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒科学", "隧穿时间", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.24496-adiabatic-approach-for-high-harmonic-generation-in-solids-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,18 +127,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[Krausz]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[莫尔超晶格]]
-- [[隧穿时间]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -155,3 +143,24 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架开头（Houston 系动力学方程与非绝热耦合在后续）；绝热近似在避免交叉处失效。
 **代表作**：本文（arXiv:2512.24496）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Corkum]]
+- [[Krausz]]
+- [[TDDFT]]
+- [[TDSE]]
+- [[含时密度泛函]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[隧穿时间]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

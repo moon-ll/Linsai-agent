@@ -2,9 +2,9 @@
 title: "2025-doi-10-1073-pnas-2405837122-instantaneous-response-and-quantum-geometry-of-insulators"
 type: "papers"
 created: "2026-09-26T22:38:27Z"
-updated: "2026-09-28T04:59:18Z"
+updated: "2026-10-24T10:59:05Z"
 tags: []
-related: ["强场超快", "量子几何反演", "量子度规"]
+related: ["quantum metric", "强场超快", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2025-doi-10-1073-pnas-2405837122-instantaneous-response-and-quantum-geometry-of-insulators.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -59,13 +59,6 @@ digest_level: "abstract"
   - 原始材料：2025-doi-10.1073-pnas-2405837122-instantaneous-response-and-quantum-geometry-of-insulators.md
   - 蒸馏时间：2026-09-26T22:37:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[量子几何反演]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +75,13 @@ digest_level: "abstract"
 **适用边界**：摘要级页面且 abstract 字段为空（本页自注'基于标题与一句中文标注的保守推断，凡未给出的数值/体系/实验方案一律不写入'），具体材料体系、推导框架（KP/有效哈密顿量/多体）、可验证数值预言均未知；测量方案是否依赖线性响应 regime 待验证（若仅限线性，强场反演需另行桥接）；与同组前导工作的对照未查；has_pdf: false 建议深度阅读流水线抓取全文升级 digest。
 **代表作**：Instantaneous response and quantum geometry of insulators（PNAS, doi:10.1073/pnas.2405837122, 2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[quantum metric]]
+- [[强场超快]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

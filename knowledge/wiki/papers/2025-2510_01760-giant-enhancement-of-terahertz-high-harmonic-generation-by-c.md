@@ -2,9 +2,9 @@
 title: "2025-2510_01760-giant-enhancement-of-terahertz-high-harmonic-generation-by-c"
 type: "papers"
 created: "2026-08-29T06:13:48Z"
-updated: "2026-09-28T04:59:06Z"
+updated: "2026-10-25T19:01:12Z"
 tags: []
-related: ["2510.01760", "general-ssh-weyl-20260920", "三步模型", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2510.01760", "Berry 曲率", "general-ssh-weyl-20260920", "三步模型", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "相干声子", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.01760-giant-enhancement-of-terahertz-high-harmonic-generation-by-c.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -164,11 +164,18 @@ merged_from: ["wiki/papers/2510.01760.md"]
 ## 关联概念
 
 - [[2510.01760]]
+- [[Berry 曲率]]
 - [[general-ssh-weyl-20260920]]
 - [[三步模型]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[拓扑表面态]]
+- [[相干声子]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2012-1201_5094-frontiers-of-atomic-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T16:40:11Z"
-updated: "2026-09-28T04:58:03Z"
+updated: "2026-10-26T04:56:47Z"
 tags: []
-related: ["Corkum", "Krausz", "三步模型", "强场超快", "相位匹配", "量子度规", "高次谐波产生"]
+related: ["Corkum", "Krausz", "TDSE", "quantum metric", "三步模型", "强场超快", "强场驱动", "相位匹配", "载波包络相位", "载波包络相位控制", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2012-1201.5094-frontiers-of-atomic-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -215,9 +215,16 @@ $$x = v_\perp \cdot \frac{2\pi}{\omega_L} = 30 \text{ a.u.}$$
 
 - [[Corkum]]
 - [[Krausz]]
+- [[TDSE]]
+- [[quantum metric]]
 - [[三步模型]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[相位匹配]]
+- [[载波包络相位]]
+- [[载波包络相位控制]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

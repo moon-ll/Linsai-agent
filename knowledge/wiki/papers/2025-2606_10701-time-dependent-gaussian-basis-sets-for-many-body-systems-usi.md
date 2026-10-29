@@ -2,9 +2,9 @@
 title: "Time-dependent Gaussian basis sets for many-body systems using Rothe's method: A mean-field study"
 type: "papers"
 created: "2026-09-29T04:54:00Z"
-updated: "2026-09-29T04:58:07Z"
+updated: "2026-10-25T19:01:51Z"
 tags: ["TDDFT", "HHG", "Gaussian-basis", "Rothe-method", "强场超快", "mean-field"]
-related: ["MnPS3", "Rothe离散化", "general-berry-mnps3-rashba-20260816", "三步模型", "含时密度泛函", "基组方法", "强场超快", "高次谐波产生"]
+related: ["Berry 曲率", "MnPS3", "Rothe离散化", "TDDFT", "TDSE", "general-berry-mnps3-rashba-20260816", "三步模型", "含时密度泛函", "基组方法", "强场电离", "强场超快", "高次谐波产生"]
 source_raw: "2025-2606.10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,18 +55,6 @@ Pedersen 等人 2025 年的这篇工作瞄上了一个我一直关心的痛点�
 - 原始材料：2025-2606.10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi.md
 - 蒸馏时间：2026-09-29T04:54:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[Rothe离散化]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[三步模型]]
-- [[含时密度泛函]]
-- [[基组方法]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +72,20 @@ Pedersen 等人 2025 年的这篇工作瞄上了一个我一直关心的痛点�
 **适用边界**：mean-field 层级不含电子关联动力学（double excitation/shake-up 需 CI/MCTDHF 层级）；高斯基中心静态还是动态自适应、Rothe 每步优化的具体形式、基组完备性系统误差均需查正文；驱动激光参数扫描范围未在摘要给出。
 **代表作**：Rothe + 高斯基 TDDFT（Pedersen et al. 2025，本文）；可作网格 TDDFT（OCTOPUS/GPAW 路线）的低成本替代方案评估。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[Rothe离散化]]
+- [[TDDFT]]
+- [[TDSE]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[三步模型]]
+- [[含时密度泛函]]
+- [[基组方法]]
+- [[强场电离]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

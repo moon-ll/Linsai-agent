@@ -1,22 +1,16 @@
 ---
-
-
 title: "纳米线阵列靶高效水窗X射线产生（Shou et al., Opt. Express 2020）精读笔记"
 type: "papers"
 created: "2026-08-15T23:17:54Z"
-updated: "2026-09-26T04:57:58Z"
+updated: "2026-10-24T04:55:27Z"
 tags: ["水窗X射线", "纳米线阵列靶", "飞秒激光", "激光等离子体相互作用", "能量转换效率", "PIC模拟"]
-related: ["X射线显微成像", "体加热机制", "强场超快", "新型靶设计", "激光驱动X射线源", "等离子体辐射冷却"]
+related: ["X射线显微成像", "体加热机制", "强场电离", "强场超快", "新型靶设计", "激光驱动X射线源", "等离子体辐射冷却"]
 source_raw: "2020-2012.08856-high-efficiency-water-window-x-ray-generation-from-nanowire-.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 纳米线阵列靶高效水窗X射线产生：飞秒激光辐照实验（arXiv:2012.08856）
@@ -59,16 +53,6 @@ review_status: "pending"
 - 原始材料：2020-2012.08856-high-efficiency-water-window-x-ray-generation-from-nanowire-.md
 - 蒸馏时间：2026-08-15T23:17:54Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[X射线显微成像]]
-- [[体加热机制]]
-- [[强场超快]]
-- [[新型靶设计]]
-- [[激光驱动X射线源]]
-- [[等离子体辐射冷却]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +72,15 @@ review_status: "pending"
 **适用边界**：强度标度未探明（10²⁰–10²¹ W/cm² 下体吸收与过热电子竞争未知）；线径/线间距/长径比系统扫描缺失；0.5%/sr 为立体角归一值，全空间积分总效率与各向同性未明确；每发摧毁一个靶（高重复频率需旋转靶轮/流态靶，碎屑污染未解）；体加热+冷却延长机制依赖模拟反推，缺热电子温度/密度演化独立原位诊断；辐射为不相干线辐射（成像需毛细管聚光/波带片，系统级亮度未讨论）——与 HHG 相干源互补而非竞争。
 **代表作**：Shou et al.（北大马文君/颜学庆组），Opt. Express 2020, arXiv:2012.08856；Au NWA 20% >1 keV 纪录（前作）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[X射线显微成像]]
+- [[体加热机制]]
+- [[强场电离]]
+- [[强场超快]]
+- [[新型靶设计]]
+- [[激光驱动X射线源]]
+- [[等离子体辐射冷却]]
+<!-- /linsai-wikilinks -->

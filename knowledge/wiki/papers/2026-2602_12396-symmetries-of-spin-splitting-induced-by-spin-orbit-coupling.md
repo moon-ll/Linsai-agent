@@ -2,9 +2,9 @@
 title: "非磁晶体中自旋轨道耦合诱导自旋劈裂的对称性分类"
 type: "papers"
 created: "2026-09-29T18:51:43Z"
-updated: "2026-09-29T18:57:27Z"
+updated: "2026-10-26T18:55:08Z"
 tags: ["自旋轨道耦合", "自旋劈裂", "点群对称性", "Rashba", "Dresselhaus", "Weyl", "Ising", "非磁晶体", "表示理论"]
-related: ["Berry曲率", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "光场调控自旋", "强场超快", "强场超快光学", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "光场调控自旋", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "高次谐波产生", "高次谐波产生(HHG)"]
 source_raw: "2026-2602.12396-symmetries-of-spin-splitting-induced-by-spin-orbit-coupling.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -57,19 +57,6 @@ review_status: "pending"
 - 作者: Fan Yang, Rafael M. Fernandes, Turan Birol (2026)
 - 蒸馏时间: 2026-09-29T18:51:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[光场调控自旋]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +73,22 @@ review_status: "pending"
 **适用边界**：摘要级页面且摘要为空（本页自注'四类枚举的具体判据、有效 k 幂次、对称性允许条件均需读全文确认'），每点群的允许不变量列表细节未给；基于单粒子 SOC 哈密顿量，电子关联（强关联 d 轨道体系、Hubbard U 与 SOC 竞争）如何修正分类未知；光场瞬态对称破缺下的'光致 Rashba'系数与瞬时电场振幅的非微扰标度律未讨论；节点湮灭/产生的拓扑相变动力学是否遵循类似通用分类未涉及；可机读 lookup table（喂给 SHG/ARPES 数据自动识别对称性）未建。
 **代表作**：Fan Yang, Rafael M. Fernandes, Turan Birol, Symmetries of spin splitting induced by spin-orbit coupling in non-magnetic crystals（arXiv:2602.12396，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[光场调控自旋]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[时间反演对称性破缺]]
+- [[自旋劈裂]]
+- [[高次谐波产生]]
+- [[高次谐波产生(HHG)]]
+<!-- /linsai-wikilinks -->

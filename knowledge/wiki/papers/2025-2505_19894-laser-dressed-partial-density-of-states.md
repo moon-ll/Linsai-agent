@@ -2,9 +2,9 @@
 title: "2025-2505_19894-laser-dressed-partial-density-of-states"
 type: "papers"
 created: "2026-09-26T22:06:00Z"
-updated: "2026-09-28T04:58:49Z"
+updated: "2026-10-24T04:57:32Z"
 tags: []
-related: ["2505.19894", "arpes", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
+related: ["2505.19894", "arpes", "交变磁体", "强场超快", "强场驱动", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2505.19894-laser-dressed-partial-density-of-states.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -136,6 +136,7 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "CrSb交变磁体中磁电阻与霍尔电阻率的标度行为"
 type: "papers"
 created: "2026-10-17T10:51:29Z"
-updated: "2026-10-17T10:53:49Z"
+updated: "2026-10-25T18:59:16Z"
 tags: ["交变磁体", "CrSb", "磁电阻", "霍尔效应", "多带输运", "标度行为", "深度Xiv"]
-related: ["交变磁体", "反常霍尔效应", "多带输运", "强场超快", "强场超快光学", "磁性材料超快动力学"]
+related: ["Berry 曲率", "CrSb", "交变磁体", "反常霍尔效应", "多带输运", "强场超快", "强场超快光学", "相干声子", "磁性材料超快动力学", "量子输运"]
 source_raw: "2024-2412.12263-scaling-behavior-of-magnetoresistance-and-hall-resistivity-i.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -48,16 +48,6 @@ review_status: "pending"
 - 原始材料：2024-2412.12263-scaling-behavior-of-magnetoresistance-and-hall-resistivity-i.md
 - 蒸馏时间：2026-10-17T10:51:29Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[反常霍尔效应]]
-- [[多带输运]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[磁性材料超快动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -68,3 +58,18 @@ review_status: "pending"
 **适用边界**：摘要级；'当前数据下排除本征贡献'不排除更精细 Berry 曲率计算+低温量子输运窗口改写结论；标度律在 MnTe/RuO₂ 等其他交变磁体家族中的普适性未验证；高场 Zeeman 劈裂与交变磁自旋分裂耦合的标度破缺未探讨；无时间分辨维度（多带响应与本征 AHE 的超快解耦为开放实验议题）。
 **代表作**：arXiv:2412.12263（中国计量大学/物理所/浙大合作）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[交变磁体]]
+- [[反常霍尔效应]]
+- [[多带输运]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相干声子]]
+- [[磁性材料超快动力学]]
+- [[量子输运]]
+<!-- /linsai-wikilinks -->

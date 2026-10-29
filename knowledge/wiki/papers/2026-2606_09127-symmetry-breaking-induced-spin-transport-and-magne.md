@@ -2,9 +2,9 @@
 title: "2026-2606_09127-symmetry-breaking-induced-spin-transport-and-magne"
 type: "papers"
 created: "2026-08-29T14:38:17Z"
-updated: "2026-10-23T18:56:56Z"
+updated: "2026-10-26T10:58:39Z"
 tags: []
-related: ["交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "交变磁体", "反常霍尔效应", "圆二色性", "层间耦合", "强场超快", "强场驱动", "能谷极化", "自旋劈裂", "莫尔超晶格", "谷极化", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.09127-symmetry-breaking-induced-spin-transport-and-magne.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,10 +82,19 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[圆二色性]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[能谷极化]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

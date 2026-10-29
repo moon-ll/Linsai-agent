@@ -2,9 +2,9 @@
 title: "Band splitting in the altermagnet CrSb (Mineev, PRB 2026)"
 type: "papers"
 created: "2026-09-27T10:54:32Z"
-updated: "2026-10-10T10:54:46Z"
+updated: "2026-10-25T19:05:40Z"
 tags: ["altermagnet", "CrSb", "spin-splitting", "magnetic-group-theory", "ultrafast-order-parameter-readout"]
-related: ["alternagnetism", "arpes", "general-order-parameter-ultrafast-readout", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "spin-group-symmetry", "ultrafast-magneto-optics", "交变磁体", "强场超快"]
+related: ["CrSb", "alternagnetism", "arpes", "general-order-parameter-ultrafast-readout", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "spin-group-symmetry", "ultrafast-magneto-optics", "交变磁体", "强场超快", "强场驱动", "非线性光学"]
 source_raw: "2026-PhysRevB.114.065130-band-splitting-in-the-altermagnet-crsb.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -71,6 +71,7 @@ Mineev 这篇文章我必须认真读。强场超快光学这一块，对 alterm
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CrSb]]
 - [[alternagnetism]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout]]
@@ -80,4 +81,6 @@ Mineev 这篇文章我必须认真读。强场超快光学这一块，对 alterm
 - [[ultrafast-magneto-optics]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

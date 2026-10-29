@@ -2,9 +2,9 @@
 title: "2026-2605_14745-quantum-monte-carlo-benchmarks-for-solids"
 type: "papers"
 created: "2026-09-27T03:46:46Z"
-updated: "2026-10-03T10:55:38Z"
+updated: "2026-10-24T11:00:18Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "交变磁体"]
+related: ["Berry 曲率", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场驱动"]
 source_raw: "2026-2605.14745-quantum-monte-carlo-benchmarks-for-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,6 +135,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
+- [[强场驱动]]
 <!-- /linsai-wikilinks -->

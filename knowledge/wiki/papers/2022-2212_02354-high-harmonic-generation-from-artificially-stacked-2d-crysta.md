@@ -2,9 +2,9 @@
 title: "2022-2212_02354-high-harmonic-generation-from-artificially-stacked-2d-crysta"
 type: "papers"
 created: "2026-08-29T08:09:55Z"
-updated: "2026-10-23T18:55:54Z"
+updated: "2026-10-25T18:57:40Z"
 tags: []
-related: ["2212.02354", "Berry曲率", "general-moire-strong-field-probe-20260726", "二次谐波产生", "强场超快", "拓扑边缘态", "相位匹配", "莫尔超晶格"]
+related: ["2212.02354", "Berry 曲率", "Berry曲率", "general-moire-strong-field-probe-20260726", "二次谐波产生", "孤立阿秒脉冲", "层间耦合", "强场超快", "强场驱动", "拓扑边缘态", "相位匹配", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2022-2212.02354-high-harmonic-generation-from-artificially-stacked-2d-crysta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,11 +132,17 @@ merged_from: ["wiki/papers/2212.02354.md"]
 ## 关联概念
 
 - [[2212.02354]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[二次谐波产生]]
+- [[孤立阿秒脉冲]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑边缘态]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

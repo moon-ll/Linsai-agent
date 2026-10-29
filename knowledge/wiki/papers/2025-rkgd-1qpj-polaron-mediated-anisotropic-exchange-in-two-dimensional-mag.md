@@ -2,9 +2,9 @@
 title: "极化子介导的二维磁体各向异性交换"
 type: "papers"
 created: "2026-10-08T10:50:40Z"
-updated: "2026-10-23T18:56:35Z"
+updated: "2026-10-26T04:58:07Z"
 tags: ["MnPS3", "极化子", "各向异性交换", "DFT+U", "二维磁体", "强场超快"]
-related: ["Berry曲率", "MnPS3", "MnPS3单层", "Rashba自旋轨道耦合", "二次谐波产生", "强场超快", "极化子", "非共线磁基态"]
+related: ["Berry 曲率", "Berry曲率", "MnPS3", "MnPS3单层", "Rashba自旋轨道耦合", "二次谐波产生", "圆二色性", "强场超快", "极化子", "非共线磁基态"]
 source_raw: "2025-rkgd-1qpj-polaron-mediated-anisotropic-exchange-in-two-dimensional-mag.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -83,11 +83,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[MnPS3]]
 - [[MnPS3单层]]
 - [[Rashba自旋轨道耦合]]
 - [[二次谐波产生]]
+- [[圆二色性]]
 - [[强场超快]]
 - [[极化子]]
 - [[非共线磁基态]]

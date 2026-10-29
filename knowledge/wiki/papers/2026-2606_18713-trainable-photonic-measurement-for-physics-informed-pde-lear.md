@@ -2,9 +2,9 @@
 title: "2026-2606_18713-trainable-photonic-measurement-for-physics-informed-pde-lear"
 type: "papers"
 created: "2026-09-26T13:44:18Z"
-updated: "2026-10-03T10:55:39Z"
+updated: "2026-10-24T11:00:41Z"
 tags: []
-related: ["2606.18713", "交变磁体"]
+related: ["2606.18713", "交变磁体", "强场驱动", "量子几何"]
 source_raw: "2026-2606.18713-trainable-photonic-measurement-for-physics-informed-pde-lear.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,4 +122,6 @@ digest_level: "fulltext"
 
 - [[2606.18713]]
 - [[交变磁体]]
+- [[强场驱动]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

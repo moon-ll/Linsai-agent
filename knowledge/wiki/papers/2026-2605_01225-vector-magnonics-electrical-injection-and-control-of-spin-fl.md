@@ -2,9 +2,9 @@
 title: "2026-2605_01225-vector-magnonics-electrical-injection-and-control-of-spin-fl"
 type: "papers"
 created: "2026-09-26T14:56:06Z"
-updated: "2026-09-28T04:59:44Z"
+updated: "2026-10-26T10:58:28Z"
 tags: []
-related: ["arpes", "交变磁体", "莫尔超晶格"]
+related: ["CrSb", "arpes", "交变磁体", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2605.01225-vector-magnonics-electrical-injection-and-control-of-spin-fl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -67,13 +67,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +85,15 @@ digest_level: "fulltext"
 **适用边界**：横向增强机制依赖最小正方格子模型的 J₂ ≠ J′₂——真实候选材料中声子/磁振子-磁振子散射及 Landau 阻尼的空间各向异性对两个数量级判据的鲁棒性需逐材料检验；τ_m 对两模取同值为简化假设（寿命差异会移动符号反转距离与判据比值）；判据基于扩散输运近源区，横向信号微米尺度可测性与逆自旋霍尔探测接口的信噪比未评估；完全未涉时间分辨（Néel 矢量翻转下矢量自旋流的瞬态响应、THz/光超快耦合为开放方向）；器件级布局与串扰未讨论。
 **代表作**：Vector Magnonics：交变磁体中磁振子自旋流的电学注入与矢量操控（磁振子密度矩阵量子动理学，arXiv:2605.01225，蒸馏自全文 deep-read）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

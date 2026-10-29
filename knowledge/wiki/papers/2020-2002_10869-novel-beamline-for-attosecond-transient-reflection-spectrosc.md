@@ -1,21 +1,17 @@
 ---
-
-
 title: "2020-2002_10869-novel-beamline-for-attosecond-transient-reflection-spectrosc"
 type: "papers"
 created: "2026-08-29T11:57:02Z"
-updated: "2026-08-30T04:53:53Z"
+updated: "2026-10-25T18:57:19Z"
 tags: []
-related: ["FROG", "RABBITT"]
+related: ["CEP稳定", "FROG", "RABBIT", "RABBITT", "强场驱动", "相干声子", "量子几何", "阿秒科学"]
 source_raw: "2020-2002.10869-novel-beamline-for-attosecond-transient-reflection-spectrosc.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Novel beamline for attosecond transient reflection spectroscopy in a sequential two-foci geometry
@@ -91,12 +87,6 @@ digest_level: "fulltext"
 - 蒸馏自全文（deep-read），arXiv:2002.10869，2020-02-25
 - Giacinto D. Lucarelli, Bruno Moio et al., Politecnico di Milano & IFN-CNR
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[RABBITT]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -119,3 +109,16 @@ digest_level: "fulltext"
 **适用边界**：仪器论文（方案与标定为主，物理结论限于 Ge M4,5 边定性动力学）；ATRS 仅演示单一材料单次实验；当前 600 g/mm 光栅色散限制了能量分辨率；IR 脉宽 <4 fs 可再提升时间分辨率但未实现；29–30 eV 快速振荡（泵浦-探测重叠区）未深入讨论；扩展到强关联/二维材料、偏振分辨、SAP-CEP 分辨校准均为展望；交变磁/莫尔方向未涉及。
 **代表作**：Lucarelli, Moio et al.（Politecnico di Milano & IFN-CNR）arXiv:2002.10869；Kaplan PRB 97 2018（ATRS 前作）；Locher RSI 85 013113（双焦点概念）；Schlaepfer OE 25 3646（传播相位标定）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CEP稳定]]
+- [[FROG]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[量子几何]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_15811-topological-altermagnetic-insulators"
 type: "papers"
 created: "2026-08-29T12:26:52Z"
-updated: "2026-10-23T18:57:08Z"
+updated: "2026-10-26T10:59:07Z"
 tags: []
-related: ["2608.15811", "Chern数", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "光致相变", "反常霍尔效应", "强场超快", "拓扑绝缘体", "电荷密度波", "莫尔超晶格"]
+related: ["2608.15811", "Berry 曲率", "Chern数", "CrSb", "Mott绝缘体", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "光致相变", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "电荷密度波", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2608.15811-topological-altermagnetic-insulators.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -209,14 +209,21 @@ TAI相可进一步推广至三维，文献[14]已指出可存在Weyl nodal loop�
 ## 关联概念
 
 - [[2608.15811]]
+- [[Berry 曲率]]
 - [[Chern数]]
+- [[CrSb]]
+- [[Mott绝缘体]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[光致相变]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[电荷密度波]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

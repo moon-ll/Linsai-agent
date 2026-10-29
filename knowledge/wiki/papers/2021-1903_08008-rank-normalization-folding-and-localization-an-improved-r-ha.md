@@ -2,15 +2,17 @@
 title: "Rank-normalization, folding, and localization: An improved R̂ for MCMC 收敛性诊断"
 type: "papers"
 created: "2026-10-20T04:50:27Z"
-updated: "2026-10-20T04:53:27Z"
+updated: "2026-10-26T18:54:37Z"
 tags: ["MCMC", "贝叶斯推断", "收敛性诊断", "R-hat", "统计方法"]
-related: ["1903.08008", "FROG", "MCMC convergence", "rank normalization", "split-R-hat", "强场超快", "贝叶斯参数估计"]
+related: ["1903.08008", "FROG", "MCMC convergence", "general-new-idea-20260822", "rank normalization", "split-R-hat", "强场电离", "强场超快", "贝叶斯参数估计", "贝叶斯反演"]
 source_raw: "2021-1903.08008-rank-normalization-folding-and-localization-an-improved-r-ha.md"
 growth_stage: "growing"
 confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-10-25T01:00:32Z"
+merged_from: ["wiki/papers/1903.08008.md"]
 ---
 
 # Rank-normalization, folding, and localization: An improved R̂ for assessing convergence of MCMC
@@ -56,17 +58,6 @@ review_status: "pending"
 - 原始材料：2021-1903.08008-rank-normalization-folding-and-localization-an-improved-r-ha.md
 - 蒸馏时间：2026-10-20T04:50:27Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1903.08008]]
-- [[FROG]]
-- [[MCMC convergence]]
-- [[rank normalization]]
-- [[split-R-hat]]
-- [[强场超快]]
-- [[贝叶斯参数估计]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +74,64 @@ review_status: "pending"
 **适用边界**：应用领域为计算统计（非物理），方法学借鉴卡；数十维联合后验跑链到 1.01 的 wall-clock 成本可能高一个量级（nuisance 参数可放松权衡）；低 ESS/少光子计数下 rank-normalization 分母稳定性待经验验证；有先验边界参数上 folding 的定义需展开；nested sampling 的对标诊断缺失。
 **代表作**：arXiv:1903.08008（Vehtari/Gelman/Simpson/Carpenter/Bürkner）
 *方法卡回补 2026-10-20*
+
+
+## 合并自「1903.08008」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-new-idea-20260822
+
+### Research Question
+论文核心问题是：经典 Gelman-Rubin R̂ 收敛诊断（1992）在链分布具重尾或链间方差异质时无法正确识别非收敛，如何修正才能对 MCMC 多链给出稳健、可比、可分解的收敛判据？作者提出基于秩归一化的新 R̂，并配套提出分位点局部效率与多链秩图替代 trace plot 的整套诊断工作流。
+
+### Background
+贝叶斯 MCMC 已成为高维后验推断的主力工具，但对"已收敛"几乎无可靠判据；Gelman 等 (1992) 的 R̂ 与 Brooks-Gelman 多进程图被广泛沿用近三十年，却对厚尾（无有限方差）、非平稳或方差漂移场景失灵。前人在 ESS（有效样本量）、IMSE、ChEES 等效率度量上已有探索，但与 R̂ 的耦合诊断尚缺统一方案；本文填补这一空白。
+
+### Methods
+方法分四步：(1) 对多链样本做 rank-based归一化并"折叠（folding）"处理非对称链尾；(3) 提出 local efficiency measures（如 Q5/Q50/Q95 的 bulk-ESS、tail-ESS）；(2) 引入 Monte Carlo standard error for quantiles；(4) 用 Cauchy（无限方差示例）与 Eight Schools（层次模型示例）做实证，并与传统 R̂ 对比。代码全部开源在 github.com/avehtari/rhat_ess，Stan 工具链直连。
+
+### Main Results
+论文给出明确判据：旧 R̂ 在 Cauchy 分布下经常 < 1.01 仍报告"未收敛"（表 x[5] Bulk_ESS=169, Tail_ESS=45 时 R̂=1.03），新 rank-normalized R̂ + bulk-ESS/tail-ESS 联合判据能识别此类厚尾慢混合；推荐实践阈值 R̂<1.01 且 bulk-ESS>400×链数；建议用 rank plot 完全替代 trace plot。正式发表于 Bayesian Analysis (2021) 16(3):667-718, DOI 10.1214/20-BA1221。
+
+### Future Directions
+作者明确指出开放问题：自动选择切分（split-R̂）的初值/随机种子对低维问题判据偏严；分位点 MCSE 在极小样本下偏乐观；目前没有针对 multimodal链的明确失效检测。该方法已嵌入 Stan/PyMC/ArviZ，但工业级多链并行监控、低秩近似（变分推断）下的适配仍是后续工作。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：秩归一化 R̂ 收敛诊断 + bulk/tail-ESS：MCMC 多链稳健收敛判据体系
+
+**原理**：修正经典 Gelman-Rubin R̂（1992）在重尾分布或链间方差异质时无法识别非收敛的缺陷：对多链样本做秩归一化并折叠（folding）处理非对称链尾，得到 rank-normalized R̂；配套 bulk-ESS/tail-ESS（Q5/Q50/Q95 分位点局部效率）与分位点 Monte Carlo 标准误。实证：旧 R̂ 在 Cauchy 分布下 Bulk_ESS=169/Tail_ESS=45 仍可能误报收敛，新判据（R̂<1.01 且 bulk-ESS>400×链数）能识别厚尾慢混合；rank plot 替代 trace plot。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 收敛阈值 | R̂ < 1.01 且 bulk-ESS > 400×链数 | Methods/主要发现与核心结论 |
+| 反例数据 | Cauchy 分布下 Bulk_ESS=169、Tail_ESS=45 时旧 R̂=1.03 仍误报 | 主要发现与核心结论 |
+| 方法步骤 | 秩归一化+折叠 → 局部效率度量 → 分位点 MCSE → rank plot | Methods |
+| 发表 | Bayesian Analysis 16(3):667-718 (2021), DOI 10.1214/20-BA1221 | 主要发现与核心结论 |
+
+**适用边界**：⚠️ 跨域论文（stat.ME 方法论）被深读链路挂入 NSFC-强场超快/general-new-idea-20260822——非强场光学方法，素材包引用需注明为 MCMC 诊断借鉴；split-R̂ 切分选择对低维问题判据偏严；分位点 MCSE 极小样本偏乐观；multimodal 链无明确失效检测；变分推断低秩近似适配未做。
+**代表作**：Vehtari, Gelman, Simpson, Carpenter & Bürkner, Bayesian Analysis 16(3):667-718 (2021), arXiv:1903.08008, Rank-normalization, folding, and localization: an improved R̂ for assessing convergence of MCMC
+*方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1903.08008]]
+- [[FROG]]
+- [[MCMC convergence]]
+- [[general-new-idea-20260822]]
+- [[rank normalization]]
+- [[split-R-hat]]
+- [[强场电离]]
+- [[强场超快]]
+- [[贝叶斯参数估计]]
+- [[贝叶斯反演]]
+<!-- /linsai-wikilinks -->

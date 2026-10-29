@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2607_06174-transmissive-extreme-ultraviolet-metagrating"
 type: "papers"
 created: "2026-08-29T16:46:18Z"
-updated: "2026-09-26T05:00:14Z"
+updated: "2026-10-26T04:58:44Z"
 tags: []
-related: ["高次谐波产生", "高次谐波产生（HHG）"]
+related: ["圆二色性", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.06174-transmissive-extreme-ultraviolet-metagrating.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 透射式极紫外 metagrating：首个宽带 EUV 超构光栅
@@ -123,12 +119,6 @@ Metagrating 的 +1st/+2nd 级次强度比为 **110**，sawtooth 光栅为 **40**
 
 - 蒸馏自全文（deep-read）：Kulter et al., "Transmissive extreme ultraviolet metagrating", arXiv: 2607.06174, 2026
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -148,3 +138,13 @@ Metagrating 的 +1st/+2nd 级次强度比为 **110**，sawtooth 光栅为 **40**
 **适用边界**：孔间距 120 nm > 设计波长 50 nm 引入次级光栅效应限制绝对效率（12.5% vs 15%）；>50 eV 相位调制退化为吸收调制；现有纳米加工无法实现 EUV 区基于复杂 pillar 形状的主动群延迟/GDD 控制；单发焦点稳定性、mm² 级大面积（EBL 可行、FIB 受写入时间与 ghosting 限制）属工程优化项。
 **代表作**：Kulter et al.（arXiv 2607.06174）。强场接口：compact 透射式色散元件替代掠入射单色仪简化泵浦-探测光路；s/p 差异 <1% 对 EUV 圆二色性（attosecond lock-in CD、MCD）是天然优势；HHG 驱动光谱验证范式可直接复用。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[圆二色性]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Floquet 自旋-反铁电相：共线反铁磁体中光致多铁序的浮现"
 type: "papers"
 created: "2026-10-07T18:53:09Z"
-updated: "2026-10-07T18:54:21Z"
+updated: "2026-10-24T11:01:53Z"
 tags: ["Floquet工程", "反铁磁多铁性", "MnPS3", "非常规磁性", "第一性原理", "强场超快"]
-related: ["Berry曲率", "Floquet工程", "MnPS3", "Rashba效应", "arpes", "pump-probe", "多铁性", "强场超快", "自旋分辨极化", "非线性霍尔效应"]
+related: ["Berry 曲率", "Berry曲率", "Floquet工程", "MnPS3", "Rashba效应", "arpes", "pump-probe", "多铁性", "强场超快", "强场驱动", "自旋分辨极化", "非线性霍尔效应"]
 source_raw: "2026-2609.16758-floquet-spin-antiferroelectric-phase-in-collinear-antiferrom.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -61,20 +61,6 @@ review_status: "pending"
 - 关联提案：general-berry-mnps3-rashba-20260816
 - 关联项目：NSFC-强场超快
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Floquet工程]]
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[arpes]]
-- [[pump-probe]]
-- [[多铁性]]
-- [[强场超快]]
-- [[自旋分辨极化]]
-- [[非线性霍尔效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +79,20 @@ review_status: "pending"
 **适用边界**：页面自注 abstract 缺失（confidence 0.55）：驱动频率/场强量级、自旋分辨的精确定义（是否 p 波极化序参量 P↑ = −P↓）、共存'非常规磁性'指代（非线性 Hall/自旋 Hall/磁手性）、Floquet 亚稳态的耗散与温度上限均未给出；与既有'光致 anomalous Hall in MnPS₃'理论的概念重叠区待划界；'实验可实现'缺强场超快实验端可观测信号论证。
 **代表作**：Wei et al., Floquet spin-antiferroelectric phase in collinear antiferromagnets, arXiv:2609.16758 (2026)；general-berry-mnps3-rashba 提案直接对标
 *方法卡回补 2026-10-07*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Floquet工程]]
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[arpes]]
+- [[pump-probe]]
+- [[多铁性]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋分辨极化]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

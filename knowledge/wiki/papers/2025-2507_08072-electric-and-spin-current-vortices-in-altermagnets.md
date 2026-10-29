@@ -2,9 +2,9 @@
 title: "2025-2507_08072-electric-and-spin-current-vortices-in-altermagnets"
 type: "papers"
 created: "2026-08-29T05:19:29Z"
-updated: "2026-10-23T18:56:22Z"
+updated: "2026-10-26T10:57:31Z"
 tags: []
-related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["Berry 曲率", "CrSb", "arpes", "交变磁体", "反常霍尔效应", "圆二色性", "强场超快", "强场驱动", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-2507.08072-electric-and-spin-current-vortices-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,10 +108,18 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[arpes]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

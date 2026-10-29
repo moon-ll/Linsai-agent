@@ -2,9 +2,9 @@
 title: "2026-2606_15666-van-der-waals-engineering-of-valley-polarization-i"
 type: "papers"
 created: "2026-08-29T18:09:14Z"
-updated: "2026-10-22T18:56:40Z"
+updated: "2026-10-25T19:03:50Z"
 tags: []
-related: ["dmft", "交变磁体", "能谷电子学", "莫尔超晶格", "量子度规"]
+related: ["dmft", "交变磁体", "强场驱动", "能谷极化", "能谷电子学", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2606.15666-van-der-waals-engineering-of-valley-polarization-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,7 +110,13 @@ digest_level: "fulltext"
 
 - [[dmft]]
 - [[交变磁体]]
+- [[强场驱动]]
+- [[能谷极化]]
 - [[能谷电子学]]
+- [[范德华异质结]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

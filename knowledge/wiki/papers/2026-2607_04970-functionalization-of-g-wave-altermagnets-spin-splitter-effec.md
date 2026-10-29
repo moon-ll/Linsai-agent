@@ -2,9 +2,9 @@
 title: "2026-2607_04970-functionalization-of-g-wave-altermagnets-spin-splitter-effec"
 type: "papers"
 created: "2026-08-29T11:56:03Z"
-updated: "2026-09-28T05:00:02Z"
+updated: "2026-10-26T10:58:49Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
+related: ["CrSb", "arpes", "交变磁体", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2607.04970-functionalization-of-g-wave-altermagnets-spin-splitter-effec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -67,16 +67,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +86,18 @@ digest_level: "fulltext"
 **适用边界**：零温 Kubo + 小 SOC（λ = 0.05t₁）+ 常数弛豫时间近似——强 SOC、电子-声子/杂质散射、有限温度下 SSE 角退化规律需更现实输运理论；过薄薄膜可能破坏体相序或引入表面重构，界面/衬底应变/缺陷影响未系统研究；外磁场实现单畴所需磁场大小、温度窗口、场冷历史依赖未计算；仅 CrSb/MnTe 型最小模型，具体材料表面取向/化学势/掺杂的定量影响待扩展；未测非线性响应与超快动力学（强场泵浦表面线性通道产生超快自旋流为开放问题）。
 **代表作**：Functionalization of g-wave altermagnets: spin-splitter effect enabled by surfaces（单轨道 TB + Kubo，arXiv:2607.04970，2026，蒸馏自全文 deep-read）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

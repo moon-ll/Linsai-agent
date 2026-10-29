@@ -2,9 +2,9 @@
 title: "Phase-Resolved Attoclock"
 type: "papers"
 created: "2026-10-16T04:57:54Z"
-updated: "2026-10-16T04:59:12Z"
+updated: "2026-10-25T19:01:55Z"
 tags: ["阿秒时钟", "强场电离", "载波包络相位", "椭圆偏振", "角条纹", "PRL"]
-related: ["attoclock", "carrier-envelope-phase", "elliptical-streaking", "strong-field-ionization", "tunneling-time", "强场超快", "波形控制", "隧穿时间"]
+related: ["TDSE", "attoclock", "carrier-envelope-phase", "elliptical-streaking", "strong-field-ionization", "tunneling-time", "强场超快", "波形控制", "载波包络相位", "隧穿时间"]
 source_raw: "2025-PhysRevLett.134.203201-phase-resolved-attoclock.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -55,18 +55,6 @@ Orunesajo 这篇 PRL 戳到了一个我组里反复讨论但一直没能漂亮�
 - 原始材料：2025-PhysRevLett.134.203201-phase-resolved-attoclock.md
 - 蒸馏时间：2026-10-16T04:57:54Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[attoclock]]
-- [[carrier-envelope-phase]]
-- [[elliptical-streaking]]
-- [[strong-field-ionization]]
-- [[tunneling-time]]
-- [[强场超快]]
-- [[波形控制]]
-- [[隧穿时间]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +65,18 @@ Orunesajo 这篇 PRL 戳到了一个我组里反复讨论但一直没能漂亮�
 **适用边界**：题录级页面（abstract 为空）；CEP 依赖幅度/椭圆度选择/统计精度未给出；椭偏度漂移与 CEP jitter 的混叠是否残留系统效应未知；多电子/非绝热区鲁棒性未验证；靶体系与激光参数需回 PRL 原文。
 **代表作**：Phys. Rev. Lett. 134, 203201（Orunesajo et al., 2025）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[attoclock]]
+- [[carrier-envelope-phase]]
+- [[elliptical-streaking]]
+- [[strong-field-ionization]]
+- [[tunneling-time]]
+- [[强场超快]]
+- [[波形控制]]
+- [[载波包络相位]]
+- [[隧穿时间]]
+<!-- /linsai-wikilinks -->

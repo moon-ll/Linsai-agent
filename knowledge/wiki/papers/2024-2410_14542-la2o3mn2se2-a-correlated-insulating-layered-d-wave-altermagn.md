@@ -2,9 +2,9 @@
 title: "La2O3Mn2Se2：一种关联绝缘层状d波型交磁体"
 type: "papers"
 created: "2026-10-17T18:50:14Z"
-updated: "2026-10-18T04:53:25Z"
+updated: "2026-10-26T10:56:52Z"
 tags: ["altermagnet", "d-wave", "Lieb-lattice", "强关联", "中子PDF", "自旋动量锁定", "2D磁有序"]
-related: ["2410.14542", "Lieb格子", "arpes", "dmft", "d波自旋分裂", "general-new-idea-20260822", "交变磁体", "交磁体(altermagnetism)", "奈尔温度以上磁涨落", "强场泵浦探测", "强场超快", "超快自旋操控"]
+related: ["2410.14542", "CrSb", "DFT计算", "Lieb格子", "arpes", "dmft", "d波自旋分裂", "general-new-idea-20260822", "交变磁体", "交磁体(altermagnetism)", "奈尔温度以上磁涨落", "强场泵浦探测", "强场超快", "自旋劈裂", "超快自旋操控"]
 source_raw: "2024-2410.14542-la2o3mn2se2-a-correlated-insulating-layered-d-wave-altermagn.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -106,6 +106,8 @@ DFT 计算显示无 SOC 时沿 $\Gamma$–$X$($Y$) 方向自旋分裂接近 0.7 
 ## 关联概念
 
 - [[2410.14542]]
+- [[CrSb]]
+- [[DFT计算]]
 - [[Lieb格子]]
 - [[arpes]]
 - [[dmft]]
@@ -116,5 +118,6 @@ DFT 计算显示无 SOC 时沿 $\Gamma$–$X$($Y$) 方向自旋分裂接近 0.7 
 - [[奈尔温度以上磁涨落]]
 - [[强场泵浦探测]]
 - [[强场超快]]
+- [[自旋劈裂]]
 - [[超快自旋操控]]
 <!-- /linsai-wikilinks -->

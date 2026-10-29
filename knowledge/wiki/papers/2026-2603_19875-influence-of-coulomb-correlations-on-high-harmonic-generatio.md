@@ -2,15 +2,17 @@
 title: "库仑关联对单层TMDC高次谐波生成的影响"
 type: "papers"
 created: "2026-10-23T04:53:37Z"
-updated: "2026-10-23T04:55:26Z"
+updated: "2026-10-25T19:02:57Z"
 tags: ["强场超快光学", "高次谐波生成", "库仑关联", "TMDC"]
-related: ["2603.19875", "dressed harmonics", "共振驱动", "单层MoS2", "强场超快", "第一性原理密度泛函理论"]
+related: ["2603.19875", "Wannier函数", "Weyl半金属", "dressed harmonics", "共振驱动", "单层MoS2", "反常速度", "强场超快", "拓扑绝缘体", "第一性原理密度泛函理论", "非线性光学"]
 source_raw: "2026-2603.19875-influence-of-coulomb-correlations-on-high-harmonic-generatio.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-10-25T01:00:42Z"
+merged_from: ["wiki/papers/2603.19875.md"]
 ---
 
 # 库仑关联对单层TMDC高次谐波生成的影响
@@ -61,16 +63,6 @@ review_status: "pending"
 - 原始材料：2026-2603.19875-influence-of-coulomb-correlations-on-high-harmonic-generatio.md
 - 蒸馏时间：2026-10-23T04:53:37Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.19875]]
-- [[dressed harmonics]]
-- [[共振驱动]]
-- [[单层MoS2]]
-- [[强场超快]]
-- [[第一性原理密度泛函理论]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +80,68 @@ review_status: "pending"
 **适用边界**：摘要级：关联的具体泛函/屏蔽/长程处理未给；两数量级增强对应的谐波阶次/场强/偏振与统计量定义未说明；dressed 谐波机制（相干耦合/瞬态布居/电荷转移）待分；衬底/缺陷/应变/多体屏蔽对预测的影响未评。
 **代表作**：Influence of Coulomb correlations on high harmonic generation in monolayer TMDC（arXiv:2603.19875, 2026）
 *方法卡回补 2026-10-23*
+
+## 合并自「2603.19875」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-mos2-20260905
+
+**Anatomy of the modern theory of orbital magnetism from first-principles: term-by-term analysis in the gauge-covariant formalism**
+*arXiv:2603.19875 [cond-mat.mes-hall]，2026年3月20日投稿(v1)、3月24日v2，作者：Hojun Lee, Insu Baek, Mirco Sastges, Yuriy Mokrousov, Hyun-Woo Lee, Dongwook Go；已被Phys. Rev. B接收（v3为接受版，36页，12图）*
+
+### 研究问题
+论文核心问题是：在第一性原理层面，对不同材料类别（d过渡金属、sp金属、过渡金属硫族化合物TMD），现代轨道磁化理论各项贡献——Wannier基的反常位置、反常速度、轨道角动量以及哈密顿量贡献——的相对大小与物理意义是什么？轨道磁化在多大程度上可简化为原子中心近似，以及Berry相位在轨道磁化中扮演何种角色？
+
+### 研究背景
+基于Berry相位的现代轨道磁化理论自提出以来，已被广泛用于解释固体中的轨道磁性；但其在实际Wannier基下各项贡献的分解，特别是不同材料电子轨道化学特征（局域d vs 巡游sp vs 强自旋-轨道耦合TMD）对结果的调制缺乏系统第一性原理对比。原子中心近似是简化计算常用路径，但其精度边界尚未在多类材料中同时量化。
+
+### 研究方法
+采用Lopez等[Phys. Rev. B 85, 014435 (2012)]提出的规范协变(gauge-covariant)形式化表述，使轨道磁化可在任意Wannier函数规范下受控计算且总和保持规范不变；对三类代表性材料（d金属、sp金属、TMD/1H-MoS₂）开展第一性原理计算，逐项分析反常位置、反常速度、轨道角动量、哈密顿量四类贡献，并与原子中心近似进行系统对比。
+
+### 主要发现与核心结论
+d过渡金属中，原子中心近似能捕获现代理论给出的绝大部分贡献，归因于d电子的高度局域性；5d金属相对3d金属偏离更大（5d电子更巡游）。sp金属呈现强烈偏离原子中心近似的行为，因为sp电子动能较大、巡游性强。在1H-MoS₂中，能谷处的轨道磁矩远超过d电子的原子极限值，这是因为直接带隙下价带与导带之间存在相干杂化（coherent hybridization），产生大的Berry相位贡献。该工作阐明了化学轨道特性与带结构的协同效应，凸显Berry相位在轨道磁性中的核心地位。
+
+### 潜在研究方向
+规范协变形式化方法可推广到磁性材料、强自旋-轨道耦合体系（拓扑绝缘体、Weyl半金属）以及动力学/非平衡轨道磁化；MoS₂能谷轨道磁矩反常增大是否在tBL-TMD的莫尔尺度重演值得探索；轨道磁化作为轨道电子学(orbitronics)核心可观测量的工程化（如电场调控、Berry相位增强）以及与轨道霍尔效应、自旋-轨道转矩的耦合是未来重点方向。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：现代轨道磁化理论的逐项解剖：规范协变形式下的材料类别对比（d 金属/sp 金属/TMD）
+
+**原理**：用 Lopez 等的规范协变（gauge-covariant）形式化使轨道磁化在任意 Wannier 规范下受控计算且规范不变；对三类材料（d 过渡金属、sp 金属、TMD/1H-MoS₂）逐项分解反常位置/反常速度/轨道角动量/哈密顿量四类贡献，并与原子中心近似系统对比。核心结论：d 金属原子中心近似捕获绝大部分（d 电子局域）；5d 偏离大于 3d（更巡游）；sp 金属强烈偏离（动能大巡游强）；1H-MoS₂ 能谷轨道磁矩远超 d 电子原子极限——直接带隙下价导带相干杂化产生大 Berry 相位贡献。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 理论框架 | 规范协变形式化（Lopez et al., PRB 85, 014435 (2012)） | 研究方法 |
+| 四类贡献 | 反常位置/反常速度/轨道角动量/哈密顿量（逐项分析） | 研究方法 |
+| 材料对比 | d 金属（原子中心近似好）/sp 金属（强烈偏离）/1H-MoS₂（能谷磁矩超原子极限） | 主要发现与核心结论 |
+| MoS₂ 机制 | 直接带隙价导带相干杂化 → 大 Berry 相位贡献 | 主要发现与核心结论 |
+| 发表 | Lee, Baek, Sastges, Mokrousov, Lee & Go, Phys. Rev. B（已接收，36 页 12 图） | 阅读笔记 |
+
+**适用边界**：第一性原理平衡态分析；磁性材料/强 SOC 体系（拓扑绝缘体/Weyl 半金属）与动力学/非平衡轨道磁化未涵盖；MoS₂ 能谷磁矩反常在 tBL-TMD 莫尔尺度的重演待探索；轨道磁化工程化（电场调控/Berry 相位增强）及与轨道霍尔/自旋-轨道转矩的耦合为未来方向。
+**代表作**：Hojun Lee, Insu Baek, Mirco Sastges, Yuriy Mokrousov, Hyun-Woo Lee & Dongwook Go, Phys. Rev. B (2026), arXiv:2603.19875, Anatomy of the modern theory of orbital magnetism from first-principles
+*方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.19875]]
+- [[Wannier函数]]
+- [[Weyl半金属]]
+- [[dressed harmonics]]
+- [[共振驱动]]
+- [[单层MoS2]]
+- [[反常速度]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[第一性原理密度泛函理论]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2609_09611-twist-and-strain-identification-in-moiré-heterostructures"
 type: "papers"
 created: "2026-09-25T18:23:59Z"
-updated: "2026-09-28T05:00:21Z"
+updated: "2026-10-24T11:01:51Z"
 tags: []
-related: ["Twist and strain identification in moiré heterostructures", "general-moire-strong-field-probe-20260726", "强场超快", "量子度规"]
+related: ["Berry 曲率", "Twist and strain identification in moiré heterostructures", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "强场高次谐波", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2609.09611-twist-and-strain-identification-in-moiré-heterostructures.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -175,14 +175,6 @@ I now have comprehensive information. Let me compile the structured research not
 
 (1) **解族收缩仍依赖额外假设**：最低弹性能法假设均匀弹性、忽略 moiré 胞内原子弛豫引起的非均匀应变，且只能给出"最可能"解而非唯一解；若样品存在预设的非均匀应力分布（如衬底诱导），该方法会失真。论文明确指出"shear solution in symmetric configuration ≠ shear solution in asymmetric configuration" 在大扭转角下差异会变大。(2) **电子结构法要求高质量 STS 数据**：低能 LDOS 指纹依赖 AA/AB 区可分辨的 van Hove 奇点；当 moiré 波长很大、态密度展宽严重、或温度较高时，LDOS 区分度下降，剪切与单轴解的电子谱可能"非常相似"（如 Sample 2 即为此情形）。(3) **多 moiré（高阶 moiré）和多层堆垃未充分讨论**：虽然论文提到 aligned 假设是一阶近似，并提示 Ref.[39] 给出一般描述，但对三层及以上的扭转-应变参数空间未做显式展开；埋层未分辨情形下如何唯一反演仍是开放问题。(4) **强场光学（高次谐波）探针的扩展空间**：本方法基于 STM/STS 的静态几何与电子结构，而当前领域正在发展用强场高次谐波（HHG）作为 moiré 体系扭转角的超快、非接触探针；将本框架的扭转-应变反演与高次谐波光谱（Berry 曲率、量子度规张量）的非平衡态响应结合，是值得探索的交叉方向。(5) **与量子度规反演课题（general-quantum-geometry-inversion）的耦合**：本方法提供的精确扭转-应变基态几何是后续 Berry 曲率/量子度规反演问题的输入；如何在扭转角与应变同时未知的情况下联合反演两类参数（基态几何 + 量子几何）是算法层面的开放问题。(6) **公度化（commensurate fitting）过程有偏差**：从任意实空间 moiré 几何反推的公度解会偏离初始 (θ, E) 值；论文给出"最近公度"程序但未量化系统偏差对电子结构的影响。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Twist and strain identification in moiré heterostructures]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -204,3 +196,17 @@ I now have comprehensive information. Let me compile the structured research not
 **适用边界**：假设单个莫尔胞内应变均匀、忽略原子弛豫（单轴解计入弛豫后可能坍缩为剪切解）；弹性能极小只是先验最可能（不能排除高弹性能真实构型）；LDOS 对照依赖 STS 分辨率与 AA/AB 区可分辨，埋层不可分辨的多层体系流程繁琐；以双层石墨烯为例（ν≈0.16 不可直接搬用其它材料）。
 **代表作**：扭曲应变双层石墨烯 TSBG 三样本分析（本文）；样本一对照 Huder et al. 2018 PRL。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Twist and strain identification in moiré heterostructures]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

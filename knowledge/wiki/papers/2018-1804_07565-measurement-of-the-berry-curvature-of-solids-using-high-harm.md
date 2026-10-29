@@ -2,9 +2,9 @@
 title: "高次谐波光谱测量固体 Berry 曲率（Luu & Wörner 2018）"
 type: "papers"
 created: "2026-10-02T18:51:09Z"
-updated: "2026-10-10T10:54:16Z"
+updated: "2026-10-24T04:55:18Z"
 tags: ["papers", "HHG", "Berry曲率", "固体高次谐波", "α-quartz", "反常速度", "强场超快"]
-related: ["Berry 曲率", "arpes", "general-mos2-20260905", "pump-probe", "三步模型", "偏振分辨HHG", "反常速度", "固体HHG", "强场超快", "拓扑能带探测", "高次谐波产生", "高次谐波产生 HHG"]
+related: ["Berry 曲率", "arpes", "general-mos2-20260905", "pump-probe", "三步模型", "偏振分辨HHG", "反常速度", "固体HHG", "强场超快", "强场驱动", "拓扑能带探测", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2018-1804.07565-measurement-of-the-berry-curvature-of-solids-using-high-harm.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -89,6 +89,7 @@ review_status: "pending"
 - [[反常速度]]
 - [[固体HHG]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑能带探测]]
 - [[高次谐波产生]]
 - [[高次谐波产生 HHG]]

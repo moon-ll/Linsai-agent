@@ -2,9 +2,9 @@
 title: "利用色散傅里叶变换探测超快脉冲的强度噪声"
 type: "papers"
 created: "2026-10-14T04:50:52Z"
-updated: "2026-10-14T05:01:15Z"
+updated: "2026-10-24T04:57:15Z"
 tags: ["色散傅里叶变换", "超快脉冲诊断", "强度噪声", "单次脉冲测量", "噪声标定"]
-related: ["general-mos2-20260905", "√N 标度律", "单次脉冲频谱测量", "强场超快", "强场超快光学噪声表征", "色散傅里叶变换 (DFT)"]
+related: ["general-mos2-20260905", "√N 标度律", "单次脉冲频谱测量", "强场电离", "强场超快", "强场超快光学噪声表征", "色散傅里叶变换 (DFT)", "阿秒瞬态吸收"]
 source_raw: "2025-2503.12646-probing-intensity-noise-in-ultrafast-pulses-using-the-disper.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,16 +49,6 @@ review_status: "pending"
 - arXiv ID：2503.12646
 - 蒸馏时间：2026-10-14T04:50:52Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-mos2-20260905]]
-- [[√N 标度律]]
-- [[单次脉冲频谱测量]]
-- [[强场超快]]
-- [[强场超快光学噪声表征]]
-- [[色散傅里叶变换 (DFT)]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +67,16 @@ review_status: "pending"
 **适用边界**：摘要级来源，N 的物理含义（累积脉冲数/频率 bin 数/像素数）未明确；平均场-噪声可分性在强非线性放大阶段（OPCPA 的 AM-PM 噪声耦合）可能失效；重频信息缺失（√N 实现依赖重频与累积时间）；与平衡探测方案的带宽/精度权衡未提及；探测器/色散非线性系统误差未评估。
 **代表作**：arXiv:2503.12646 (2025), Probing intensity noise in ultrafast pulses using the dispersive Fourier transform
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-mos2-20260905]]
+- [[√N 标度律]]
+- [[单次脉冲频谱测量]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学噪声表征]]
+- [[色散傅里叶变换 (DFT)]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Short-range order and local distortions in entropy stabilized oxides"
 type: "papers"
 created: "2026-10-18T12:02:50Z"
-updated: "2026-10-23T18:56:02Z"
+updated: "2026-10-24T10:56:28Z"
 tags: ["高熵氧化物", "短程有序", "局部畸变", "截断簇展开", "蒙特卡洛模拟退火", "结构表征"]
-related: ["光致相变", "光致结构相变", "强场超快", "强场超快动力学", "无序体系"]
+related: ["光致相变", "光致结构相变", "强场泵浦-探测", "强场超快", "强场超快动力学", "强场驱动", "无序体系"]
 source_raw: "2024-2406.01841-short-range-order-and-local-distortions-in-entropy-stabilize.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -66,7 +66,9 @@ review_status: "pending"
 
 - [[光致相变]]
 - [[光致结构相变]]
+- [[强场泵浦-探测]]
 - [[强场超快]]
 - [[强场超快动力学]]
+- [[强场驱动]]
 - [[无序体系]]
 <!-- /linsai-wikilinks -->

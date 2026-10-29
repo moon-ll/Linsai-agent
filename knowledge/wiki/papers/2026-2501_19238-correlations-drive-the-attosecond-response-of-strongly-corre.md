@@ -2,9 +2,9 @@
 title: "关联驱动强关联绝缘体的阿秒响应——NiO 中 Hubbard U 重整化的直接观测"
 type: "papers"
 created: "2026-09-30T10:51:24Z"
-updated: "2026-10-17T10:54:03Z"
+updated: "2026-10-25T19:02:15Z"
 tags: ["强场超快", "阿秒物理", "强关联体系", "TDDFT", "NiO", "Hubbard-U", "相关绝缘体", "deepxiv"]
-related: ["TDDFT+U 计算", "general-quantum-geometry-inversion-20260726", "光场驱动的电子关联淬灭", "强关联体系", "强关联材料的非平衡动力学", "强场超快", "量子几何反演", "阿秒瞬态吸收"]
+related: ["TDDFT", "TDDFT+U 计算", "general-quantum-geometry-inversion-20260726", "光场驱动的电子关联淬灭", "强关联体系", "强关联材料的非平衡动力学", "强场超快", "强场驱动", "载波包络相位", "量子几何", "量子几何反演", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2026-2501.19238-correlations-drive-the-attosecond-response-of-strongly-corre.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -83,12 +83,17 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDDFT]]
 - [[TDDFT+U 计算]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[光场驱动的电子关联淬灭]]
 - [[强关联体系]]
 - [[强关联材料的非平衡动力学]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[阿秒瞬态吸收]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

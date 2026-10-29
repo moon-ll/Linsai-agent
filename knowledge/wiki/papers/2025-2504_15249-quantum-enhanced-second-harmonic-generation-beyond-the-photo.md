@@ -2,9 +2,9 @@
 title: "2025-2504_15249-quantum-enhanced-second-harmonic-generation-beyond-the-photo"
 type: "papers"
 created: "2026-08-29T09:23:23Z"
-updated: "2026-10-23T18:56:18Z"
+updated: "2026-10-26T04:57:37Z"
 tags: []
-related: ["general-bsv-driven-hhg-quantum-20260726", "二次谐波产生", "强场超快", "相位匹配", "莫尔超晶格", "非线性霍尔效应", "高次谐波产生"]
+related: ["Berry 曲率", "general-bsv-driven-hhg-quantum-20260726", "二次谐波产生", "强场超快", "强场驱动", "时间反演对称性破缺", "相位匹配", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2025-2504.15249-quantum-enhanced-second-harmonic-generation-beyond-the-photo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,11 +143,17 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[二次谐波产生]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[时间反演对称性破缺]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[非线性光学]]
 - [[非线性霍尔效应]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

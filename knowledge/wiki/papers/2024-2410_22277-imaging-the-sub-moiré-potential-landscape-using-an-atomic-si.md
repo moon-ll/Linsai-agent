@@ -2,9 +2,9 @@
 title: "2024-2410_22277-imaging-the-sub-moiré-potential-landscape-using-an-atomic-si"
 type: "papers"
 created: "2026-09-27T02:40:14Z"
-updated: "2026-10-23T18:56:09Z"
+updated: "2026-10-25T18:59:07Z"
 tags: []
-related: ["Imaging the Sub-Moiré Potential Landscape using an Atomic Single Electron Transistor", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "拓扑边缘态", "莫尔超晶格"]
+related: ["Imaging the Sub-Moiré Potential Landscape using an Atomic Single Electron Transistor", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "强场超快探测", "强场驱动", "拓扑边缘态", "莫尔超晶格", "赝磁场", "量子几何"]
 source_raw: "2024-2410.22277-imaging-the-sub-moiré-potential-landscape-using-an-atomic-si.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,6 +149,10 @@ merged_from: ["wiki/papers/2410.22277.md"]
 - [[general-moire-strong-field-probe-20260726]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
 - [[拓扑边缘态]]
 - [[莫尔超晶格]]
+- [[赝磁场]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

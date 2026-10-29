@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_08022-provable-diffusion-posterior-sampling-for-bayesian-inversion"
 type: "papers"
 created: "2026-08-29T07:13:48Z"
-updated: "2026-09-26T04:59:15Z"
+updated: "2026-10-26T18:55:03Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "交变磁体", "强场超快"]
+related: ["Berry 曲率", "TDSE", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "强场驱动", "贝叶斯反演", "量子几何"]
 source_raw: "2025-2512.08022-provable-diffusion-posterior-sampling-for-bayesian-inversion.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Provable Diffusion Posterior Sampling for Bayesian Inversion
@@ -204,13 +200,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-moire-strong-field-probe-20260726]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -227,3 +216,16 @@ digest_level: "fulltext"
 **适用边界**：页面提取限前向过程开头（后验保证定理与实验在后续）；OU 前向为 VE 型设定（VP 推广未在此节）。
 **代表作**：本文（arXiv:2512.08022）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[TDSE]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[贝叶斯反演]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

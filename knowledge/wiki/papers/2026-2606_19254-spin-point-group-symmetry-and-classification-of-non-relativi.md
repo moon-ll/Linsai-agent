@@ -2,9 +2,9 @@
 title: "Spin Point Group Symmetry and Classification of Non-Relativistic Spin Splitting in Non-Collinear Magnets: High-Order Types l=5,7,9"
 type: "papers"
 created: "2026-10-01T04:55:09Z"
-updated: "2026-10-01T05:01:28Z"
+updated: "2026-10-26T10:58:42Z"
 tags: ["spin-point-group", "non-collinear-magnet", "spin-splitting", "STENSOR", "symmetry-classification", "MnPS3", "Rashba"]
-related: ["MnPS3", "Rashba-like splitting", "STENSOR", "arpes", "general-berry-mnps3-rashba-20260816", "non-collinear antiferromagnet", "non-relativistic spin splitting", "spin point group", "强场超快"]
+related: ["MnPS3", "Rashba-like splitting", "STENSOR", "arpes", "general-berry-mnps3-rashba-20260816", "non-collinear antiferromagnet", "non-relativistic spin splitting", "spin point group", "强场超快", "自旋劈裂"]
 source_raw: "2026-2606.19254-spin-point-group-symmetry-and-classification-of-non-relativi.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -61,19 +61,6 @@ review_status: "pending"
 - 项目归属：NSFC-强场超快
 - 蒸馏时间：2026-10-01T04:55:09Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[Rashba-like splitting]]
-- [[STENSOR]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[non-collinear antiferromagnet]]
-- [[non-relativistic spin splitting]]
-- [[spin point group]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +77,18 @@ review_status: "pending"
 **适用边界**：摘要级页面且 abstract 完全缺失（本页自注'任何具体数字和方程都不得外推'），枚举方法、l 的精确定义、对称性破缺引入方式均未给出、不虚构；'非相对论性'边界（能否真正剥离 SOC 给出纯交换贡献的分类）待正文；l=5,7,9 高阶多极项被低阶项压制、实测可分辨性存疑（缺可观测判据则实验指导价值有限）；1249 群清单与已有枚举（Litvin/Watanabe 表）的增量待交代；静态自旋点群框架向瞬态/含时驱动（Floquet 对称性）的延展为开放方向。
 **代表作**：Elcoro, Etxebarria, Pérez-Mato, Spin Point Group Symmetry and Classification of Non-Relativistic Spin Splitting in Non-Collinear Magnets: High-Order Types l=5,7,9（arXiv:2606.19254，2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[Rashba-like splitting]]
+- [[STENSOR]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[non-collinear antiferromagnet]]
+- [[non-relativistic spin splitting]]
+- [[spin point group]]
+- [[强场超快]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2607_06730-spin-orbit-magnetism-in-altermagnets"
 type: "papers"
 created: "2026-09-25T20:07:20Z"
-updated: "2026-09-28T05:00:03Z"
+updated: "2026-10-26T10:58:50Z"
 tags: []
-related: ["交变磁体", "莫尔超晶格", "量子度规"]
+related: ["Berry 曲率", "交变磁体", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "量子输运"]
 source_raw: "2026-2607.06730-spin-orbit-magnetism-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,13 +97,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -124,3 +117,17 @@ digest_level: "fulltext"
 **适用边界**：静态平衡性质（超快光致翻转动力学、Néel 弛豫时间、光场对 χ(θ,φ) 的时间调制完全未及）；零温对称性分类（有限温度自旋涨落影响未知）；共轴效应要求 N 严格沿 [110]（或偏移后 [100]/[010]），偏离高对称方向时共轴性退化未评估；RuO₂ 磁结构本身有争议（type III 著名候选）；二维极限与层间耦合未讨论。
 **代表作**：刘奇航组（SUSTech，arXiv 2607.06730）。可迁移：SOC 张量展开框架可直接换为含时矢势耦合分析 Floquet 诱导磁化的自旋/轨道阶数差异——圆偏强场可能在净磁矩极小时诱导可观轨道磁化（对称性可检验预言）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[交变磁体]]
+- [[层间耦合]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[量子输运]]
+<!-- /linsai-wikilinks -->

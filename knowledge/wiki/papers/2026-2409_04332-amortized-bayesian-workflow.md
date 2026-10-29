@@ -2,9 +2,9 @@
 title: "Amortized Bayesian Workflow"
 type: "papers"
 created: "2026-10-19T04:51:06Z"
-updated: "2026-10-19T04:53:19Z"
+updated: "2026-10-25T19:02:11Z"
 tags: ["贝叶斯推断", "摊销推理", "MCMC", "PSIS诊断", "自适应方法"]
-related: ["attosecond科学", "不确定性量化", "参数反演", "强场超快", "强场超快光学"]
+related: ["attosecond科学", "不确定性量化", "参数反演", "强场电离", "强场超快", "强场超快光学", "载波包络相位", "阿秒瞬态吸收"]
 source_raw: "2026-2409.04332-amortized-bayesian-workflow.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -59,15 +59,6 @@ review_status: "pending"
 - arXiv ID: 2409.04332
 - 备注：原文摘要字段为空，本笔记仅依据标题与单行核心描述提炼；confidence 设为 0.5，待获取全文后重审。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[attosecond科学]]
-- [[不确定性量化]]
-- [[参数反演]]
-- [[强场超快]]
-- [[强场超快光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +69,16 @@ review_status: "pending"
 **适用边界**：题录级（原文摘要为空，页面 confidence 0.5）；摊销网络类别（normalizing flow/cVAE/SBI）未明；PSIS 阈值设定方式（固定 Pareto-k 还是自适应）未知；高维多模态后验（多脉冲延迟+CEP 联合反演）下 Pareto 前沿是否成立未验证；训练成本与单次 MCMC 的 break-even 与开源情况未给；页面作者向强场反演的映射为外推假设。
 **代表作**：arXiv:2409.04332（Elsemüller et al.）
 *方法卡回补 2026-10-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[attosecond科学]]
+- [[不确定性量化]]
+- [[参数反演]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[载波包络相位]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

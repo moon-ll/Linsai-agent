@@ -2,9 +2,9 @@
 title: "黑磷中赝自旋选择的Floquet能带工程"
 type: "papers"
 created: "2026-10-04T12:05:09Z"
-updated: "2026-10-04T12:06:41Z"
+updated: "2026-10-24T04:55:41Z"
 tags: ["Floquet工程", "黑磷", "trARPES", "赝自旋", "光致能隙", "强场超快", "能带重整化"]
-related: ["Floquet能带工程", "arpes", "trARPES时间分辨", "动态能隙打开", "强场超快", "赝自旋选择性耦合", "近共振泵浦"]
+related: ["Floquet能带工程", "arpes", "trARPES时间分辨", "动态能隙打开", "强场超快", "强场驱动", "赝自旋选择性耦合", "近共振泵浦"]
 source_raw: "2023-2302.00604-pseudospin-selective-floquet-band-engineering-in-black-phosp.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -54,17 +54,6 @@ review_status: "pending"
 - arXiv ID：2302.00604
 - 关联提案：general-moire-strong-field-probe-20260726
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet能带工程]]
-- [[arpes]]
-- [[trARPES时间分辨]]
-- [[动态能隙打开]]
-- [[强场超快]]
-- [[赝自旋选择性耦合]]
-- [[近共振泵浦]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +70,16 @@ review_status: "pending"
 **适用边界**：'赝自旋选择'的微观机制（轨道/层/spin-orbit 子带——是否区分不同对称性不可约表示下的轨道）未明；动态能隙大小与位置（Γ 还是 Y/S 方向、是否 armchair 带边 anti-crossing）未给；'强'重整化的幅度相对裸带宽百分比及 pump fluence 饱和/阈值行为未给（判断是否进入 non-perturbative Floquet regime 的关键）；退相干时间尺度（动态能隙维持多久——是否进入强场相干驱动范畴而非热效应）未知；向少层黑磷/GeAs/其他各向异性 2D 材料的推广、moiré 系统中 moiré BZ 与赝自旋耦合的复杂化、理论对应（纯实验还是含紧束缚/k·p/Floquet-Bloch 模拟）均未确认。
 **代表作**：Zhou 等, 黑磷中赝自旋选择的 Floquet 能带工程（trARPES + 中红外近共振，arXiv:2302.00604，2023）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet能带工程]]
+- [[arpes]]
+- [[trARPES时间分辨]]
+- [[动态能隙打开]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[赝自旋选择性耦合]]
+- [[近共振泵浦]]
+<!-- /linsai-wikilinks -->

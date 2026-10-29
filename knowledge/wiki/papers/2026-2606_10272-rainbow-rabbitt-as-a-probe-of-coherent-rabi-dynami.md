@@ -1,24 +1,18 @@
 ---
-
-
 title: "Rainbow RABBITT 作为相干 Rabi 动力学探针——论文精读"
 type: "papers"
 created: "2026-08-15T23:42:26Z"
-updated: "2026-09-26T05:00:03Z"
+updated: "2026-10-25T19:03:48Z"
 tags: ["RABBITT", "阿秒科学", "Rabi振荡", "内边带相位", "共振缀饰", "波包干涉", "论文精读"]
-related: ["2606.10272", "COLTRIMS", "Fano共振", "RABBITT", "VMI", "rainbow-RABBITT", "光诱导结构", "缀饰态动力学", "锂原子2s→2p跃迁", "阿秒时间延迟", "阿秒脉冲串"]
+related: ["2606.10272", "COLTRIMS", "Fano共振", "RABBIT", "RABBITT", "TDSE", "VMI", "rainbow-RABBITT", "光诱导结构", "孤立阿秒脉冲", "缀饰态动力学", "锂原子2s→2p跃迁", "阿秒时间延迟", "阿秒脉冲串"]
 source_raw: "2026-2606.10272-rainbow-rabbitt-as-a-probe-of-coherent-rabi-dynami.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:44Z"
 merged_from: ["wiki/papers/2606.10272.md"]
-
-
 ---
 
 # Rainbow RABBITT 作为相干 Rabi 动力学探针——论文精读
@@ -90,21 +84,6 @@ Gap: RABBITT测的是边带积分相位, 其解释 (C = 谐波群延迟差 + Wig
 - [arXiv 2606.10272](https://arxiv.org/abs/2606.10272)
 - 导入自 hermes 深度分析（2026-09-15T15:00:17Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.10272]]
-- [[COLTRIMS]]
-- [[Fano共振]]
-- [[RABBITT]]
-- [[VMI]]
-- [[rainbow-RABBITT]]
-- [[光诱导结构]]
-- [[缀饰态动力学]]
-- [[锂原子2s→2p跃迁]]
-- [[阿秒时间延迟]]
-- [[阿秒脉冲串]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -126,3 +105,22 @@ Gap: RABBITT测的是边带积分相位, 其解释 (C = 谐波群延迟差 + Wig
 **适用边界**：SAE 单原子数值+RWA 解析（无宏观传播效应）；Li 模型势 2s-2p 能隙偏离实验 ~10%，失谐定量结论需真实能隙重标；恒定包络 RWA 解析（时变 Ω(t) 仅数值）；截面比解析假设（E^-9/2/E^-7/2）为渐近近似；无实验数据（冷 Li 磁光阱+阿秒束线在推进）。
 **代表作**：Serov & Kheifets arXiv:2606.10272；Kheifets PRA 2021（边带积分 ESB 相位前作）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.10272]]
+- [[COLTRIMS]]
+- [[Fano共振]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[TDSE]]
+- [[VMI]]
+- [[rainbow-RABBITT]]
+- [[光诱导结构]]
+- [[孤立阿秒脉冲]]
+- [[缀饰态动力学]]
+- [[锂原子2s→2p跃迁]]
+- [[阿秒时间延迟]]
+- [[阿秒脉冲串]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2607_27999-observation-of-moiré-time-crystal-in-floquet-driven-rydberg"
 type: "papers"
 created: "2026-09-26T23:29:14Z"
-updated: "2026-09-28T05:00:08Z"
+updated: "2026-10-24T05:00:44Z"
 tags: []
-related: ["2607.27999", "莫尔超晶格"]
+related: ["2607.27999", "强场驱动", "莫尔超晶格"]
 source_raw: "2026-2607.27999-observation-of-moiré-time-crystal-in-floquet-driven-rydberg.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,12 +110,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.27999]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -136,3 +130,11 @@ digest_level: "fulltext"
 **适用边界**：平均场近似依赖热运动抹掉原子间关联（冷原子阵列/低退相位体系失效）；MTC 清晰成相要求两驱动幅度近似相等（U₁=280/U₂=282 mV 最佳，强不对称衬比下降）；亚谐波判据依赖非线性相互作用（太弱时 f/2 分量不显著）；43 MHz 鲁棒区间与 EIT 线宽的关联是经验观察（微观机制待定量）；方波调制外的波形/准周期三频未探。
 **代表作**：Shi et al.（arXiv:2607.27999，MTC 首次实验观测）。概念接口：Δf 连续调谐 ↔ 莫尔转角连续调谐的映射是'莫尔概念普适性'的跨域证据；'双驱动竞争-参量共振-对称性破缺相图'三段论与强场多频/双色场调控 HHG 框架同构（能标差 6–8 个量级，定位为时间结构工程思想借鉴）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2607.27999]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

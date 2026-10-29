@@ -2,9 +2,9 @@
 title: "2025-2509_13916-inverse-design-of-amorphous-materials-with-targeted-properti"
 type: "papers"
 created: "2026-08-29T07:20:39Z"
-updated: "2026-09-28T04:59:03Z"
+updated: "2026-10-25T19:01:04Z"
 tags: []
-related: ["Inverse Design of Amorphous Materials with Targeted Properties", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["Inverse Design of Amorphous Materials with Targeted Properties", "TDDFT", "含时密度泛函", "强场超快", "强场驱动", "有限尺寸效应", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2509.13916-inverse-design-of-amorphous-materials-with-targeted-properti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,7 +100,13 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[Inverse Design of Amorphous Materials with Targeted Properties]]
+- [[TDDFT]]
+- [[含时密度泛函]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[有限尺寸效应]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

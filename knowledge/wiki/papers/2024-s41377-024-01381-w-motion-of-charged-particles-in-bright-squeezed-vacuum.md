@@ -2,9 +2,9 @@
 title: "2024-s41377-024-01381-w-motion-of-charged-particles-in-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-09-26T21:50:29Z"
-updated: "2026-10-17T10:53:50Z"
+updated: "2026-10-26T04:57:23Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "高次谐波产生"]
+related: ["bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "亮压缩真空", "压缩真空态", "强场超快", "强场高次谐波", "明亮压缩真空", "量子几何", "高次谐波产生"]
 source_raw: "2024-s41377-024-01381-w-motion-of-charged-particles-in-bright-squeezed-vacuum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,7 +87,13 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[bright squeezed vacuum]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[亮压缩真空]]
+- [[压缩真空态]]
 - [[强场超快]]
+- [[强场高次谐波]]
+- [[明亮压缩真空]]
+- [[量子几何]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

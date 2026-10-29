@@ -2,9 +2,9 @@
 title: "2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin"
 type: "papers"
 created: "2026-08-29T16:04:02Z"
-updated: "2026-10-22T18:56:28Z"
+updated: "2026-10-25T19:02:16Z"
 tags: []
-related: ["2503.04431", "Observation of non-adiabatic Landau-Zener tunneling among Floquet states", "光波电子学", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2503.04431", "Berry 曲率", "MnPS3", "Observation of non-adiabatic Landau-Zener tunneling among Floquet states", "arpes", "光波电子学", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "拓扑表面态", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2026-2503.04431-observation-of-non-adiabatic-landau-zener-tunnelin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-25T01:00:39Z"
+merged_from: ["wiki/papers/2503.04431.md"]
 ---
 
 • # Observation of non-adiabatic Landau-Zener tunneling among Floquet states
@@ -112,13 +114,72 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2503.04431）；平台：匹兹堡大学超快光电子能谱实验室
 *方法卡回补 2026-09-28*
 
+
+## 合并自「2503.04431」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-berry-mnps3-rashba-20260816
+
+Observation of non-adiabatic Landau-Zener tunneling among Floquet states — Yun Yen, Marcel Reutzel, Andi Li, Zehua Wang, Hrvoje Petek, Michael Schüler (PSI/EPFL, Göttingen/Marburg, Pittsburgh, Fribourg; arXiv 2025-03-06; Phys. Rev. X 16, 021004, published 2026-04-03)
+
+### 研究问题（Research Question）
+强场驱动下，光致 Floquet（ dressed）态的演化何时偏离微扰式的"绝热跟随"图像？作者追问：当驱动场强提高到使光-物质耦合本身成为非微扰量时，是否还能用 Floquet 工程这套准静态语言描述电子态的演化，还是必须引入非微扰的轨道间跃迁机制。核心目标是判定这一转变的物理图像，并在实时间尺度上直接分辨跃迁路径。
+
+### 研究背景（Background）
+Floquet 工程通过周期光场修饰能带、对称性与拓扑，是调控电子结构的重要范式；但 Floquet 态因强度低、易受散射与退相干、以及与激光辅助光电子发射（LAPE）的竞争而难以直接探测。此前工作（作者引用的 Ref. 12/13/14）已在 Cu(111) 用干涉式时间分辨多光子光电子谱（ITR-mPP）观察到 SS–IP1 二能级体系的 Autler-Townes（AT）分裂，但仅限于较低场强、停留在微扰修饰区。强场下光电子发射本身高度非线性，微扰与非线性多光子过程在频率与时间上重叠，使得常规泵浦-探测无法分离"电子耦合"与"光电子发射"两类贡献——这正是本文要解决的实验学障碍。
+
+### 研究方法（Methods）
+实验在匹兹堡大学自建 TR-ARPES 实验室进行：单晶 Cu(111) 在超高真空下反复溅射退火，用 Mach-Zehnder 干涉仪产生相位锁定脉冲对，20 fs（2.7 fs 载波周期）NOPA 脉冲，扫描延迟精度 50 as，s偏振、45° 入射，能量-动量谱由半球能量分析器以 100 as 步长记录。光子能量取 ω_p = 1.54 eV（约 SS–IP1 能隙的三分之一），在 Γ 点利用 IP1–SS 三光子共振实现四光子光发射（4PP）。理论用时域非平衡格林函数（td-NEGF）+ Chulkov 势一维实空间模型哈密顿量（速度规范最小耦合），可涵盖过阈光发射（ATP）与 LAPE；并辅以"瞬时 Floquet 态"（IFS）三点本征基展开，在每个 Floquet Brillouin 区以 Landau-Zener 转移矩阵描述布居转移（含 Stokes 相位与 Gamma 函数），对照连续正弦场下的 Floquet 准能量计算。
+
+### 主要发现与核心结论（Main Results）
+随场强增大，光谱发生明确的相变：场强 2.2 V/nm（实验估计值，理论对应 2 V/nm）时 2ω_p 相干分量的 Fourier 幅度呈现清晰的两重劈裂，即光-物质耦合 Floquet 态的 AT 分裂，且两个分支与驱动场同相振荡；场强提高到 3.2、3.7 V/nm（理论 3、4 V/nm）时，双峰劈裂偏离，谱中在两个 AT 侧峰之间长出一个占主导的中央峰，并相对侧峰出现明确的 π 相移——该相移是 LZ 跃迁的可观测指纹。机制上区分两种动力学：末态能量远离 Floquet 复制体（BZ5）时为 I 型绝热演化（IFS1/IFS2 简并但不解耦）；末态能量靠近时 IFS2 与 IFS3 形成两个避免交叉点（AC1/AC2），发生非绝热布居跳变。4PP 有限强度区的边界大致由 IFS3 与 IFS1/IFS2 的"接触点"勾画，与有效 Floquet 准能量给出的边界线一致；更强场增强准能量劈裂从而拓宽 4PP 范围。关键结论：非绝热 LZ 隧穿是强场非线性光-物质相互作用中非微扰响应的普遍特征，并可通过调谐双脉冲延迟主动控制，从而建立了"光的修饰启动 → 非微扰超快光波电子学 → 固体高次谐波产生"三者的直接联系。
+
+### 潜在研究方向（Future Directions）
+当前范式限制在闭式二能级 SS–IP1 平台与有限 Floquet 复制体数目内，且强场下光电子发射过程本身的非微扰性（ATP、LAPE 混合）使信号解读仍有歧义，需依赖 IFS 展开中"三态对角化"的绝热近似。可自然延伸的方向包括：向多能级、强关联或拓扑体系推广 LZ–Floquet 图景；将其与固体 HHG 中的 Bloch 振荡、Landau-Zener-Stückelberg-Majorana 干涉（石墨烯光波电流）及 Bloch 电子量子几何联系起来，用 IFS 语言解析真实时间动力学。作者亦指出，把相干动力学与热化/退相干竞争过程分离，是设计可用 Floquet 工程工作区的关键。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：ITR-mPP 观测 Floquet 态间非绝热 Landau-Zener 隧穿（Cu(111) SS–IP1 平台）
+
+**原理**：用 Mach-Zehnder 相位锁定脉冲对的干涉式时间分辨多光子光电子谱（ITR-mPP）在 Cu(111) Γ 点经 IP1–SS 三光子共振实现四光子发射，跟踪 2ω_p 相干分量的傅里叶幅度随场强演化：低场为 Autler-Townes 分裂（两分支与驱动同相），提高场强后 AT 双峰间长出占主导的中央峰并出现 π 相移——LZ 非绝热跃迁的可观测指纹；理论用时域非平衡格林函数 + 瞬时 Floquet 态（IFS）三态本征基展开，以含 Stokes 相位的 LZ 转移矩阵描述避免交叉点（AC1/AC2）布居跳变，区分 I 型绝热演化与 II 型非绝热隧穿；非绝热 LZ 隧穿可通过双脉冲延迟主动控制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 实验装置 | 自建 TR-ARPES：Mach-Zehnder 相位锁定脉冲对，20 fs NOPA（2.7 fs 载波周期），延迟扫描精度 50 as，s 偏振 45° 入射，谱以 100 as 步长记录 | 研究方法 |
+| 光子能量与共振 | ω_p = 1.54 eV（约 SS–IP1 能隙的三分之一），Γ 点三光子共振四光子发射（4PP） | 研究方法 |
+| AT 分裂阈值场强 | 2.2 V/nm（实验估计值，理论对应 2 V/nm） | 主要发现与核心结论 |
+| LZ 相移出现场强 | 3.2、3.7 V/nm（理论 3、4 V/nm） | 主要发现与核心结论 |
+| 理论框架 | td-NEGF + Chulkov 势一维实空间（速度规范最小耦合）；IFS 三态本征基 + LZ 转移矩阵（含 Stokes 相位与 Γ 函数） | 研究方法 |
+
+**适用边界**：限于闭式二能级 SS–IP1 平台与有限 Floquet 复制体数目；强场下 ATP/LAPE 混合使信号解读依赖 IFS 三态对角化的绝热近似；相干动力学与热化/退相干竞争的分离是 Floquet 工程工作区设计的关键遗留问题；多能级/强关联/拓扑推广待做。
+**代表作**：Yen, Reutzel, Li, Wang, Petek & Schüler, Observation of non-adiabatic Landau-Zener tunneling among Floquet states, Phys. Rev. X 16, 021004 (2026)（arXiv:2503.04431）
+*方法卡回补 2026-10-22*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2503.04431]]
+- [[Berry 曲率]]
+- [[MnPS3]]
 - [[Observation of non-adiabatic Landau-Zener tunneling among Floquet states]]
+- [[arpes]]
 - [[光波电子学]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[拓扑表面态]]
+- [[相干控制]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

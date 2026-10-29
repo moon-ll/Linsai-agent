@@ -2,9 +2,9 @@
 title: "2026-2606_15279-on-the-flow-of-electrically-charged-particles-in-a"
 type: "papers"
 created: "2026-08-29T16:28:12Z"
-updated: "2026-09-28T04:59:55Z"
+updated: "2026-10-25T19:03:50Z"
 tags: []
-related: ["交变磁体", "莫尔超晶格", "贝里相位"]
+related: ["交变磁体", "强场驱动", "相干声子", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2606.15279-on-the-flow-of-electrically-charged-particles-in-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,13 +87,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +106,17 @@ digest_level: "fulltext"
 **适用边界**：准静态电场假设（∇×E=0 无磁场——光波传播/反射/折射/高频电磁响应需与动态 Maxwell 耦合）；单种移动电荷（电子-空穴等离子体需扩展为两种以上）；超强激光/太赫兹场景磁场分量不可忽略（应回完整理论）；耗散本构仅一般形式（Ohm/Fourier/Darcy 定律与材料参数待参数化）；经典连续介质（能带结构/布洛赫振荡/带间相干/量子几何相位缺失——固体 HHG 与阿秒电荷迁移核心机制）；非线性强场解析/数值算例缺失；界面与异质结构边界条件未发展。
 **代表作**：Yang, 弹性固体中电荷载流子流动的连续介质理论（arXiv:2606.15279）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

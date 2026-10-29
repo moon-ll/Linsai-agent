@@ -2,9 +2,9 @@
 title: "2018-1812_09339-harmonic-generation-by-metal-nanostructures-optically-couple"
 type: "papers"
 created: "2026-08-29T15:22:39Z"
-updated: "2026-09-28T04:58:06Z"
+updated: "2026-10-26T04:56:49Z"
 tags: []
-related: ["1812.09339", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["1812.09339", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "圆二色性", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2018-1812.09339-harmonic-generation-by-metal-nanostructures-optically-couple.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -214,7 +214,11 @@ merged_from: ["wiki/papers/1812.09339.md"]
 - [[1812.09339]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[固体高次谐波]]
+- [[圆二色性]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "带内载流子动力学对二维材料光学性质的影响：I. 一般理论"
 type: "papers"
 created: "2026-10-07T10:54:52Z"
-updated: "2026-10-11T04:53:54Z"
+updated: "2026-10-26T10:57:04Z"
 tags: ["papers", "强场超快", "高次谐波", "半导体Bloch方程", "二维材料", "带内动力学"]
-related: ["2501.06885", "moiré强场探测", "二维材料强场响应", "半导体Bloch方程", "强场超快", "高次谐波产生"]
+related: ["2501.06885", "TDDFT", "moiré强场探测", "二维材料强场响应", "半导体Bloch方程", "强场超快", "非共振驱动", "高次谐波产生"]
 source_raw: "2025-2501.06885-the-impact-of-intraband-carrier-dynamics-on-the-optical-prop.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -112,9 +112,11 @@ The authors flag limitations of the perturbative expansion when the small parame
 ## 关联概念
 
 - [[2501.06885]]
+- [[TDDFT]]
 - [[moiré强场探测]]
 - [[二维材料强场响应]]
 - [[半导体Bloch方程]]
 - [[强场超快]]
+- [[非共振驱动]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

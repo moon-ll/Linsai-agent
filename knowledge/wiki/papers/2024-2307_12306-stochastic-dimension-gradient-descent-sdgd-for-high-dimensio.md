@@ -1,18 +1,16 @@
 ---
-
 title: "2024-2307_12306-stochastic-dimension-gradient-descent-sdgd-for-high-dimensio"
 type: "papers"
 created: "2026-09-19T04:52:39Z"
-updated: "2026-09-26T04:58:06Z"
+updated: "2026-10-24T04:55:53Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "强场驱动"]
 source_raw: "2024-2307.12306-stochastic-dimension-gradient-descent-sdgd-for-high-dimensio.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -58,11 +56,6 @@ digest_level: "abstract"
   - 原始材料：2024-2307.12306-stochastic-dimension-gradient-descent-sdgd-for-high-dimensio.md
   - 蒸馏时间：2026-09-19T04:52:08Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +72,10 @@ digest_level: "abstract"
 **适用边界**：题录级条目（abstract 为空、作者仅 et al.、DOI 缺失——本页自注'不能把 1000 维直接外推为任意强场高维问题都可用'），SDGD 的'dimension'具体含义（坐标块/随机坐标方向/隐层子空间/损失权重维度）未说明；1000 维求解达到的精度级别（定性/工程可用/与数值基线可比）未明；对高频振荡解/边界层/奇点/长时间积分的稳定性未知；相对标准 PINN/Adam-L-BFGS/深层 Ritz-Galerkin 的优势来源（随机维度采样/梯度方差降低/工程优化）未区分；强场问题特有的刚性时间尺度/守恒结构/远场边界条件/噪声数据是否被处理无证据。
 **代表作**：Stochastic Dimension Gradient Descent (SDGD) for high-dimensional PINNs（arXiv:2307.12306，2024，题录级）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

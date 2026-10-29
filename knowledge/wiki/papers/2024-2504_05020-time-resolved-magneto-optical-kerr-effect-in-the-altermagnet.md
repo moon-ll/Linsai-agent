@@ -1,20 +1,16 @@
 ---
-
 title: "Time-resolved magneto-optical Kerr effect in the altermagnet candidate MnTe"
 type: "papers"
 created: "2026-09-27T10:51:21Z"
-updated: "2026-09-27T10:54:53Z"
+updated: "2026-10-26T10:56:58Z"
 tags: ["papers", "altermagnet", "MnTe", "TR-MOKE", "ultrafast", "magnon-phonon coupling", "strong-field optics"]
-related: ["pump-probe", "交变磁体", "强场太赫兹驱动", "强场超快", "时间分辨磁光克尔效应", "磁振子-声子耦合", "超快磁化动力学"]
+related: ["CrSb", "pump-probe", "交变磁体", "强场太赫兹驱动", "强场超快", "强场驱动", "时间分辨磁光克尔", "时间分辨磁光克尔效应", "相干声子", "磁振子-声子耦合", "自旋劈裂", "超快磁化动力学"]
 source_raw: "2024-2504.05020-time-resolved-magneto-optical-kerr-effect-in-the-altermagnet.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.65
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Time-resolved magneto-optical Kerr effect in the altermagnet candidate MnTe
@@ -55,17 +51,6 @@ review_status: "pending"
 - 原始材料：2024-2504.05020-time-resolved-magneto-optical-kerr-effect-in-the-altermagnet.md
 - 蒸馏时间：2026-09-27T10:51:21Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[交变磁体]]
-- [[强场太赫兹驱动]]
-- [[强场超快]]
-- [[时间分辨磁光克尔效应]]
-- [[磁振子-声子耦合]]
-- [[超快磁化动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +68,20 @@ review_status: "pending"
 **适用边界**：摘要级页面（digest_level=abstract），55 GHz 磁振子 T_N 以上存活的微观起源（反铁磁涨落/交变磁短程关联/磁光信号温度漂移伪影）需变温变磁场细致 mapping；pump 强度提高或换强场 THz pump 时磁振子频率/衰减/耦合相位的场强演化与非线性区未扫；3.6/4.2 THz 光学声子的对称性归属（与 (111) 外延特定声子支的对应）未给；TR-MOKE 在补偿型磁体上的信号幅度与极向/面内解读争议未解；与 RuO₂/CrSb 等其他交变磁候选的 TR-MOKE/自旋共振对比（55 GHz 量级与耦合强度共性）未做。
 **代表作**：Gray 等, Time-resolved magneto-optical Kerr effect in the altermagnet candidate MnTe（TR-MOKE，MnTe/InP(111)，arXiv:2504.05020，2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[强场太赫兹驱动]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[时间分辨磁光克尔]]
+- [[时间分辨磁光克尔效应]]
+- [[相干声子]]
+- [[磁振子-声子耦合]]
+- [[自旋劈裂]]
+- [[超快磁化动力学]]
+<!-- /linsai-wikilinks -->

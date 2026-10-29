@@ -1,22 +1,16 @@
 ---
-
-
 title: "机器学习时间传播子加速 TDDFT 模拟（Shah & Cangi 2025）精读笔记"
 type: "papers"
 created: "2026-08-15T22:03:24Z"
-updated: "2026-09-26T04:58:58Z"
+updated: "2026-10-25T19:00:55Z"
 tags: ["RT-TDDFT", "机器学习传播子", "强场超快", "电子动力学", "Kohn-Sham", "计算加速"]
-related: ["Kohn-Sham时间演化", "RT-TDDFT", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "瞬态量子相变", "神经算子", "高次谐波"]
+related: ["Kohn-Sham时间演化", "RT-TDDFT", "TDDFT", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "瞬态量子相变", "神经算子", "高次谐波"]
 source_raw: "2025-2508.16554-machine-learning-time-propagators-for-time-dependent-density.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 机器学习时间传播子加速 TDDFT 模拟（Shah & Cangi 2025）
@@ -41,18 +35,6 @@ review_status: "pending"
 - 学的映射大概率是相邻时间步之间的状态演化，如 (ρ(t), 外场) → ρ(t+Δt)，或作用在 Kohn-Sham 轨道/密度矩阵上的传播算符
 - 若学习的是“含外场驱动”的传播子，则模型内化了激光—电子耦合，可对不同波形做快速响应
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Kohn-Sham时间演化]]
-- [[RT-TDDFT]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场电离]]
-- [[强场超快]]
-- [[瞬态量子相变]]
-- [[神经算子]]
-- [[高次谐波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -63,3 +45,17 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（55 行，Shah & Cangi 2025，deepxiv 评分 0.85），方法架构与基准数值未给出；不虚构参数。
 **代表作**：Shah & Cangi（arXiv:2508.16554，2025）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Kohn-Sham时间演化]]
+- [[RT-TDDFT]]
+- [[TDDFT]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场电离]]
+- [[强场超快]]
+- [[瞬态量子相变]]
+- [[神经算子]]
+- [[高次谐波]]
+<!-- /linsai-wikilinks -->

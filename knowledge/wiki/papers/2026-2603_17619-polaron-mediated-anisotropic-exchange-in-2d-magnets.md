@@ -2,9 +2,9 @@
 title: "2026-2603_17619-polaron-mediated-anisotropic-exchange-in-2d-magnets"
 type: "papers"
 created: "2026-09-26T14:02:41Z"
-updated: "2026-09-28T04:59:36Z"
+updated: "2026-10-24T10:59:52Z"
 tags: []
-related: ["MnPS3", "Polaron-mediated anisotropic exchange in 2D magnets", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
+related: ["MnPS3", "Polaron-mediated anisotropic exchange in 2D magnets", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "强场高次谐波", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2603.17619-polaron-mediated-anisotropic-exchange-in-2d-magnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -164,16 +164,6 @@ MnPS₃ 单层由 Mn²⁺ 构成六角晶格，每个 Mn 被六个 S 原子八�
 
 7. **与强场超快动力学的潜在关联**：在课题 general-berry-mnps3-rashba-20260816（涉及强场高次谐波与自旋电子学）的语境下，**极化子诱导的各向异性交换是否会在强光场驱动的 HHG 谱中留下可识别的"自旋翻转"印记**？这是一个跨尺度、跨领域的开放问题，可能成为连接本工作（稳态磁交换）与瞬态强场探测的桥梁。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[Polaron-mediated anisotropic exchange in 2D magnets]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -192,3 +182,17 @@ MnPS₃ 单层由 Mn²⁺ 构成六角晶格，每个 Mn 被六个 S 原子八�
 **适用边界**：页面提取限方法框架（各向异性交换物理结果在正文）；两步法极化子初始化依赖经验（大 U→正常 U 路径）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2603.17619）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[Polaron-mediated anisotropic exchange in 2D magnets]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

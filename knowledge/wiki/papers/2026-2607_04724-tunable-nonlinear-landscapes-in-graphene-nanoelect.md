@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：石墨烯纳机电系统中的可调非线性景观（整数高次谐波与声子频率梳）"
 type: "papers"
 created: "2026-08-15T21:29:27Z"
-updated: "2026-08-17T05:19:29Z"
+updated: "2026-10-24T11:00:54Z"
 tags: ["固体HHG", "石墨烯NEMS", "声子频率梳", "内共振", "非线性动力学", "对称性破缺", "周期倍化"]
-related: ["Duffing振子", "general-quantum-geometry-inversion-20260726", "偶次谐波与反演对称破缺", "光学频率梳", "固体高次谐波", "固体高次谐波产生", "截止定律", "高次谐波产生"]
+related: ["Duffing振子", "general-quantum-geometry-inversion-20260726", "偶次谐波与反演对称破缺", "光学频率梳", "固体高次谐波", "固体高次谐波产生", "截止定律", "量子几何", "高次谐波产生"]
 source_raw: "2026-2607.04724-tunable-nonlinear-landscapes-in-graphene-nanoelect.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读：石墨烯纳机电系统中的可调非线性景观（整数高次谐波与声子频率梳）
@@ -43,18 +37,6 @@ review_status: "pending"
   2. 更强驱动 → 谱线填满为**致密声子频率梳**（宽带梳源）；
   3. 再增强驱动 → **反向周期倍化转变**
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Duffing振子]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[偶次谐波与反演对称破缺]]
-- [[光学频率梳]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[截止定律]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -73,3 +55,17 @@ review_status: "pending"
 **适用边界**：属经典非线性振子动力学（Duffing 型级联），无强场 HHG 的平台/截止标度，高阶分量陡峭衰减——'高次谐波'术语勿与强场电子非微扰机制混用。页面自注无 PDF、deepxiv 评分 0.5：chaotic generator 说法与'反向周期倍化'方向（梳状态通常已准周期/混沌）需正文动力学诊断（Lyapunov 指数、相空间重构）核实。
 **代表作**：Tunable nonlinear landscapes in graphene nanoelectromechanical systems, arXiv:2607.04724 (2026)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Duffing振子]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[偶次谐波与反演对称破缺]]
+- [[光学频率梳]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[截止定律]]
+- [[量子几何]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

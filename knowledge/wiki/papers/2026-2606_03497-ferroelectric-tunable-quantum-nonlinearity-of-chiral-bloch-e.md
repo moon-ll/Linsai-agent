@@ -2,9 +2,9 @@
 title: "2026-2606_03497-ferroelectric-tunable-quantum-nonlinearity-of-chiral-bloch-e"
 type: "papers"
 created: "2026-08-29T10:43:26Z"
-updated: "2026-10-23T18:56:55Z"
+updated: "2026-10-24T11:00:32Z"
 tags: []
-related: ["二次谐波产生", "强场超快", "莫尔超晶格", "非线性霍尔效应", "高次谐波产生"]
+related: ["Berry 曲率", "二次谐波产生", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2026-2606.03497-ferroelectric-tunable-quantum-nonlinearity-of-chiral-bloch-e.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,9 +88,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[二次谐波产生]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[非线性霍尔效应]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

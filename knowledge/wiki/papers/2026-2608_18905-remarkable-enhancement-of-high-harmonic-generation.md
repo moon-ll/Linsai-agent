@@ -2,9 +2,9 @@
 title: "2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T12:10:31Z"
-updated: "2026-09-28T05:00:17Z"
+updated: "2026-10-25T19:04:56Z"
 tags: []
-related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe", "2608.18905", "Wannier函数", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "瞬态吸收光谱", "陆瑞芬", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe", "2608.18905", "DFT计算", "Wannier函数", "固体高次谐波", "固体高次谐波产生", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "瞬态吸收光谱", "量子几何", "阿秒瞬态吸收", "阿秒科学", "陆瑞芬", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.18905-remarkable-enhancement-of-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -272,21 +272,6 @@ Gap: 固体 HHG 的截止能量受材料光学损伤阈值限制 — 更高光�
 - [arXiv 2608.18905](https://arxiv.org/abs/2608.18905)
 - 导入自 hermes 深度分析（2026-08-23T04:40:07Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe]]
-- [[2608.18905]]
-- [[Wannier函数]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[瞬态吸收光谱]]
-- [[陆瑞芬]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -305,3 +290,26 @@ Gap: 固体 HHG 的截止能量受材料光学损伤阈值限制 — 更高光�
 **适用边界**：Wannier 有限子空间不含更高导带（预测保守，实际截止可能更高）；纯理论预测（DAC 中压力校准/激光对准/信号收集等实验挑战未解）；仅稳态 HHG 谱与激发后瞬时电子占据（压力对电-声耦合/载流子弛豫的超快动力学未探）；更高压力上限（500 GPa 损伤阈值 2.4×10¹³ W/cm²）是否存在极限截止未答。
 **代表作**：Wang et al.（南理工，arXiv:2608.18905）。强场接口：'压力诱导带隙展宽 → 损伤阈值提升 → 截止扩展'因果链可直接作为固体 HHG 实验设计理论依据；51.4 eV 截止覆盖部分 EUV（水窗仍有距离）；各向同性发射免晶体取向控制；压力调控可自然推广至莫尔体系（静水压调层间耦合与能带拓扑）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation-from-supe]]
+- [[2608.18905]]
+- [[DFT计算]]
+- [[Wannier函数]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[瞬态吸收光谱]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+- [[陆瑞芬]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

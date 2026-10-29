@@ -2,9 +2,9 @@
 title: "过渡金属硫族化合物中激子态的非线性光谱学"
 type: "papers"
 created: "2026-10-01T10:53:43Z"
-updated: "2026-10-01T10:54:45Z"
+updated: "2026-10-24T10:59:12Z"
 tags: ["TMDC", "SHG", "激子", "密度矩阵理论", "非线性光谱"]
-related: ["moiré强场探测", "二次谐波产生", "偏振指纹", "强场超快", "强场超快光学"]
+related: ["moiré强场探测", "二次谐波产生", "偏振指纹", "层间耦合", "强场超快", "强场超快光学"]
 source_raw: "2026-2109.11633-nonlinear-spectroscopy-of-excitonic-states-in-transition-met.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -46,15 +46,6 @@ review_status: "pending"
 - 原始材料：2026-2109.11633-nonlinear-spectroscopy-of-excitonic-states-in-transition-met.md
 - 蒸馏时间：2026-10-01T10:53:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[moiré强场探测]]
-- [[二次谐波产生]]
-- [[偏振指纹]]
-- [[强场超快]]
-- [[强场超快光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -72,3 +63,14 @@ review_status: "pending"
 **适用边界**：一句话摘要级元数据：能带模型精细度（K/K' 谷直接模型 vs 多带）、退相干参数 T₁/T₂ 数值、库仑修正高阶项均未给出；弱场线性响应区（是否触及饱和/高阶混合未明，对强场部分是方法迁移而非直接证据）；向 twisted TMDC 双层的推广未做；与四波混频/泵浦-探测/THG 的对比未给。
 **代表作**：TMDC 激子 SHG 偏振指纹密度矩阵理论（Perebeinos，本文，arXiv 2109.11633）；偏振图扫描步进与数据归一流程可直接借鉴。
 *方法卡回补 2026-10-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[moiré强场探测]]
+- [[二次谐波产生]]
+- [[偏振指纹]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

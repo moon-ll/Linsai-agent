@@ -2,9 +2,9 @@
 title: "扭转磁性范德华双层：交错磁性的理想平台"
 type: "papers"
 created: "2026-08-26T04:55:28Z"
-updated: "2026-10-22T18:56:10Z"
+updated: "2026-10-26T10:56:39Z"
 tags: ["papers", "交变磁体", "twisted-bilayer", "vdW", "2D-magnetism", "Berry曲率", "MnPS3", "strong-field-ultrafast"]
-related: ["Berry-curvature-optics", "HHG-in-magnetic-vdW", "MnPS3", "MnPS3-Rashba", "altermagnetism", "arpes", "general-berry-mnps3-rashba-20260816", "magnetic-symmetry-breaking", "pump-probe", "twisted-vdW-heterostructure", "强场超快", "拓扑绝缘体", "非线性霍尔效应"]
+related: ["Berry 曲率", "Berry-curvature-optics", "HHG-in-magnetic-vdW", "MnPS3", "MnPS3-Rashba", "altermagnetism", "arpes", "general-berry-mnps3-rashba-20260816", "magnetic-symmetry-breaking", "pump-probe", "twisted-vdW-heterostructure", "强场超快", "拓扑绝缘体", "自旋劈裂", "非线性光学", "非线性霍尔效应"]
 source_raw: "2024-2404.17146-twisted-magnetic-van-der-waals-bilayers-an-ideal-platform-fo.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -124,6 +124,7 @@ has_fulltext: true
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry-curvature-optics]]
 - [[HHG-in-magnetic-vdW]]
 - [[MnPS3]]
@@ -136,5 +137,7 @@ has_fulltext: true
 - [[twisted-vdW-heterostructure]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[自旋劈裂]]
+- [[非线性光学]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

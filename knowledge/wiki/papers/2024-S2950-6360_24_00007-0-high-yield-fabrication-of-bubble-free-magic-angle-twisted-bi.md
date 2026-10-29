@@ -1,18 +1,16 @@
 ---
-
 title: "2024-S2950-6360_24_00007-0-high-yield-fabrication-of-bubble-free-magic-angle-twisted-bi"
 type: "papers"
 created: "2026-09-27T04:52:49Z"
-updated: "2026-09-27T04:58:12Z"
+updated: "2026-10-25T18:59:24Z"
 tags: []
-related: ["强场超快"]
+related: ["层间耦合", "强场泵浦-探测", "强场超快", "强场驱动", "赝磁场"]
 source_raw: "2024-S2950-6360(24)00007-0-high-yield-fabrication-of-bubble-free-magic-angle-twisted-bi.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -69,11 +67,6 @@ digest_level: "abstract"
   - 原始材料：2024-S2950-6360(24)00007-0-high-yield-fabrication-of-bubble-free-magic-angle-twisted-bi.md
   - 蒸馏时间：2026-09-27T04:52:13Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +83,13 @@ digest_level: "abstract"
 **适用边界**：摘要级页面且 abstract 字段为空（本页自注'数字直接取自一行概述、未经全文核对'），协议关键工艺参数（转移温度/压力/衬底处理/气泡消除机制）一概不知；38% 的统计口径（全部尝试 vs 已成堆）未明；Δθ 的测量手段（μ-拉曼/输运推算/光学衬度）未确认；器件电学质量（迁移率/关联态）未在摘要级信息中出现；与 MIT/ETH 等组 MATBG 工艺的横向对比缺文献；向扭转 TMD/graphene-hBN 莫尔的可迁移性未确认。
 **代表作**：Díez-Mérida 等（LMU），High-yield fabrication of bubble-free magic-angle twisted bilayer graphene devices with high twist-angle homogeneity（Newton, S2950-6360(24)00007-0, 2024，deepxiv 0.85）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[层间耦合]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[赝磁场]]
+<!-- /linsai-wikilinks -->

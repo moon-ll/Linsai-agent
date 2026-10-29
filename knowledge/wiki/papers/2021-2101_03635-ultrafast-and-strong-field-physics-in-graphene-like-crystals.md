@@ -2,9 +2,9 @@
 title: "2021-2101_03635-ultrafast-and-strong-field-physics-in-graphene-like-crystals"
 type: "papers"
 created: "2026-08-29T07:17:40Z"
-updated: "2026-10-23T18:55:51Z"
+updated: "2026-10-25T18:57:26Z"
 tags: []
-related: ["Berry曲率", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "Berry曲率", "Weyl半金属", "反常速度", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "谷极化", "赝磁场", "载波包络相位", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2101.03635-ultrafast-and-strong-field-physics-in-graphene-like-crystals.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -125,13 +125,23 @@ $$H_0 = \begin{pmatrix} E_B & g(\mathbf{q}) \\ g^*(\mathbf{q}) & E_N \end{pmatri
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Weyl半金属]]
+- [[反常速度]]
 - [[反常霍尔效应]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[赝磁场]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

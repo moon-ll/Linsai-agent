@@ -1,22 +1,16 @@
 ---
-
-
 title: "插层TMD中g波交变磁性的电子与磁振子性质"
 type: "papers"
 created: "2026-08-28T12:08:56Z"
-updated: "2026-09-26T04:59:56Z"
+updated: "2026-10-26T18:55:11Z"
 tags: ["交变磁性", "过渡金属硫族化物", "磁振子", "超快光学", "g波对称性"]
-related: ["TMD异质结", "arpes", "交变磁体", "强场自旋动力学", "强场超快", "磁振子泵浦探测", "高次谐波产生"]
+related: ["TMD异质结", "arpes", "交变磁体", "强场自旋动力学", "强场超快", "磁振子泵浦探测", "自旋劈裂", "高次谐波产生", "高次谐波产生(HHG)"]
 source_raw: "2026-2605.19162-electronic-and-magnonic-properties-of-g-wave-altermagnetism.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 插层TMD中g波交变磁性的电子与磁振子性质
@@ -83,17 +77,6 @@ review_status: "pending"
 - 原始材料：2026-2605.19162-electronic-and-magnonic-properties-of-g-wave-altermagnetism.md
 - 蒸馏时间：2026-08-28T12:08:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TMD异质结]]
-- [[arpes]]
-- [[交变磁体]]
-- [[强场自旋动力学]]
-- [[强场超快]]
-- [[磁振子泵浦探测]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -104,3 +87,17 @@ review_status: "pending"
 **适用边界**：摘要级来源（页面 96 行、原文摘要缺失、deepxiv 0.52），页面未含任何具体数值参数（Tc、magnon 频率、劈裂幅度均无），本卡不虚构；插层原子种类与占据率可调 damping/g-factor 为定性论断；材料可生长性与实验验证状态待核。
 **代表作**：Li et al. (2026)，arXiv 2605.19162（插层 TMD g 波交变磁性）；对称性分类上游：Šmejkal et al. PRX 2022。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TMD异质结]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场自旋动力学]]
+- [[强场超快]]
+- [[磁振子泵浦探测]]
+- [[自旋劈裂]]
+- [[高次谐波产生]]
+- [[高次谐波产生(HHG)]]
+<!-- /linsai-wikilinks -->

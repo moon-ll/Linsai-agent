@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2604_12602-high-intensity-attosecond-beamline-for-xuv-pump-xu"
 type: "papers"
 created: "2026-08-29T17:12:43Z"
-updated: "2026-09-26T04:59:48Z"
+updated: "2026-10-25T19:03:12Z"
 tags: []
-related: ["VMI", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TDSE", "VMI", "孤立阿秒脉冲", "强场驱动", "相位匹配", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.12602-high-intensity-attosecond-beamline-for-xuv-pump-xu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # High intensity attosecond beamline for XUV pump–XUV probe measurements with photon energies up to 150 eV
@@ -136,14 +132,6 @@ digest_level: "fulltext"
 ## 来源
 - 蒸馏自全文（deep-read），arXiv:2604.12602，2026-04-15
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[VMI]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -161,3 +149,16 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（HHG 通量/截止在结果）。
 **代表作**：本文（arXiv:2604.12602）；装置：REAL Lab LWS-100（Umeå University）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[VMI]]
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

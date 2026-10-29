@@ -2,9 +2,9 @@
 title: "ELI ALPS SYLOS Compact 高强度阿秒光源：紧凑几何下的毫焦级 XUV 阿秒脉冲串"
 type: "papers"
 created: "2026-10-12T10:51:53Z"
-updated: "2026-10-18T04:53:31Z"
+updated: "2026-10-25T19:02:31Z"
 tags: ["阿秒光源", "高次谐波", "XUV", "ELI-ALPS", "紧凑几何", "泵浦-探测", "非阿秒非线性光学"]
-related: ["2601.09608", "RABBITT", "SYLOS Compact", "XUV-XUV泵浦-探测", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "相位匹配", "阿秒脉冲串", "非线性XUV光学", "高次谐波产生", "高次谐波产生 (HHG)"]
+related: ["2601.09608", "RABBIT", "RABBITT", "SYLOS Compact", "XUV-XUV泵浦-探测", "key-transient-quantum-phase-optical-20260726", "孤立阿秒脉冲", "强场超快", "强场超快光学", "相位匹配", "相干控制", "瞬态量子相位", "阿秒脉冲串", "非线性XUV光学", "非线性光学", "高次谐波产生", "高次谐波产生 (HHG)"]
 source_raw: "2026-2601.09608-a-high-intensity-attosecond-light-source-in-compact-geometry.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -137,15 +137,20 @@ merged_from: ["wiki/papers/2601.09608.md"]
 ## 关联概念
 
 - [[2601.09608]]
+- [[RABBIT]]
 - [[RABBITT]]
 - [[SYLOS Compact]]
 - [[XUV-XUV泵浦-探测]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[相位匹配]]
+- [[相干控制]]
+- [[瞬态量子相位]]
 - [[阿秒脉冲串]]
 - [[非线性XUV光学]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生 (HHG)]]
 <!-- /linsai-wikilinks -->

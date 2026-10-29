@@ -2,9 +2,9 @@
 title: "Photon Pathways and the Nonperturbative Scaling Law of High Harmonic Generation"
 type: "papers"
 created: "2026-10-21T10:54:34Z"
-updated: "2026-10-21T10:56:15Z"
+updated: "2026-10-24T04:55:51Z"
 tags: ["高次谐波产生", "强场超快光学", "光子路径", "非微扰标度律"]
-related: ["HHG", "场基模拟", "实验数据验证", "强场光学", "强场超快", "高次谐波产生"]
+related: ["HHG", "场基模拟", "实验数据验证", "强场光学", "强场超快", "强场驱动", "高次谐波产生"]
 source_raw: "2023-2407.20794-photon-pathways-and-the-nonperturbative-scaling-law-of-high.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -84,16 +84,6 @@ review_status: "pending"
 - arXiv：2407.20794
 - 蒸馏时间：2026-10-21T10:54:34Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG]]
-- [[场基模拟]]
-- [[实验数据验证]]
-- [[强场光学]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -104,3 +94,15 @@ review_status: "pending"
 **适用边界**：摘要级：标度律具体形式/变量/指数、适用参数区间、与半经典轨道或强场近似图像的对应关系均未给出，'与模拟实验吻合'的定量强度未核实。
 **代表作**：Photon Pathways and the Nonperturbative Scaling Law of High Harmonic Generation（arXiv:2407.20794, PRL）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[HHG]]
+- [[场基模拟]]
+- [[实验数据验证]]
+- [[强场光学]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

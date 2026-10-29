@@ -2,9 +2,9 @@
 title: "块体晶体中高次谐波辐射的观测"
 type: "papers"
 created: "2026-10-10T18:52:38Z"
-updated: "2026-10-10T18:53:25Z"
+updated: "2026-10-25T18:57:01Z"
 tags: ["高次谐波", "块体晶体", "Bloch振荡", "强场物理", "固体HHG", "ZnO", "PNAS级"]
-related: ["Houston函数", "Kronig-Penney模型", "Landau-Zener隧穿", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "半导体Bloch动力学", "固体高次谐波", "强场超快", "高次谐波产生"]
+related: ["Houston函数", "Kronig-Penney模型", "Landau-Zener隧穿", "TDSE", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "半导体Bloch动力学", "固体高次谐波", "强场超快", "强场驱动", "高次谐波产生"]
 source_raw: "2011-doi-10-1038-nphys1847-observation-of-high-order-harmonic-generation-in-a-bulk-crys.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -60,19 +60,6 @@ review_status: "pending"
 - 关联项目：NSFC-强场超快
 - 关联提案：general-houston-kronig-penney-landau-zener-20261004
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Houston函数]]
-- [[Kronig-Penney模型]]
-- [[Landau-Zener隧穿]]
-- [[general-houston-kronig-penney-landau-zener-20261004]]
-- [[三步模型]]
-- [[半导体Bloch动力学]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +79,19 @@ review_status: "pending"
 **适用边界**：摘要级来源，驱动波长/脉宽/晶体取向/温度/场强窗口等元数据缺失（原文摘要字段为空）；椭圆率依赖与温度/掺杂依赖未报告，机制归属（纯相干 Bloch 输运 vs 含散射退相干）待精读；线性截止标度的适用场强窗口未知。
 **代表作**：Ghimire et al., Nature Physics (2011), doi:10.1038/nphys1847, Observation of high-order harmonic generation in a bulk crystal
 *方法卡回补 2026-10-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Houston函数]]
+- [[Kronig-Penney模型]]
+- [[Landau-Zener隧穿]]
+- [[TDSE]]
+- [[general-houston-kronig-penney-landau-zener-20261004]]
+- [[三步模型]]
+- [[半导体Bloch动力学]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

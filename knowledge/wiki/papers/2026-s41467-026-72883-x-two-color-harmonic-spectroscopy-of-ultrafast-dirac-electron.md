@@ -2,9 +2,9 @@
 title: "双色谐波谱学探测超快狄拉克电子动力学"
 type: "papers"
 created: "2026-09-29T10:56:33Z"
-updated: "2026-09-29T10:58:23Z"
+updated: "2026-10-24T11:02:07Z"
 tags: ["双色HHG", "高次谐波", "狄拉克电子", "石墨烯", "强场超快光学", "非平衡动力学", "载流子饱和"]
-related: ["Dirac cone bandstructure", "high-harmonic spectroscopy in solids", "non-perturbative strong-field dynamics", "pump-probe", "two-color HHG spectroscopy", "三步模型", "强关联体系", "强场超快", "高次谐波产生"]
+related: ["Berry 曲率", "Dirac cone bandstructure", "high-harmonic spectroscopy in solids", "non-perturbative strong-field dynamics", "pump-probe", "two-color HHG spectroscopy", "三步模型", "强关联体系", "强场超快", "拓扑表面态", "高次谐波产生"]
 source_raw: "2026-s41467-026-72883-x-two-color-harmonic-spectroscopy-of-ultrafast-dirac-electron.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -60,19 +60,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-29T10:56:33Z
 - 备注：原始材料仅含摘要级元数据，数值/参数/详细结果待全文确认后回填。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Dirac cone bandstructure]]
-- [[high-harmonic spectroscopy in solids]]
-- [[non-perturbative strong-field dynamics]]
-- [[pump-probe]]
-- [[two-color HHG spectroscopy]]
-- [[三步模型]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +76,19 @@ review_status: "pending"
 **适用边界**：摘要级页面（本页自注'没有具体的波长、强度、谐波阶次、饱和阈值或拟合模型参数'），双色波长比/强度区间/偏振安排、饱和出现的谐波阶次范围均未给出；是否区分带内/带间贡献与通道间干涉分析未确认；'饱和'的微观起源（Pauli blocking/相空间填充/热效应/strong-field dressing 等效能隙）未知——哪些观测量能唯一区分这些机制未解决；拓扑表面态/准二维狄拉克体系/三维狄拉克半金属（Na₃Bi、Cd₃As₂）的推广未做；双色相位扫描重建亚周期轨迹、与 attosecond 瞬态吸收结合、向强关联体系移植均为开放方向。
 **代表作**：Technion 组, 双色谐波谱学探测超快狄拉克电子动力学（Nature Communications, s41467-026-72883-x, 2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Dirac cone bandstructure]]
+- [[high-harmonic spectroscopy in solids]]
+- [[non-perturbative strong-field dynamics]]
+- [[pump-probe]]
+- [[two-color HHG spectroscopy]]
+- [[三步模型]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[拓扑表面态]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

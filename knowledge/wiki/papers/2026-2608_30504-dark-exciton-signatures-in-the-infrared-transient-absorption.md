@@ -2,9 +2,9 @@
 title: "2026-2608_30504-dark-exciton-signatures-in-the-infrared-transient-absorption"
 type: "papers"
 created: "2026-09-26T21:06:04Z"
-updated: "2026-09-28T05:00:19Z"
+updated: "2026-10-26T10:59:10Z"
 tags: []
-related: ["Dark exciton signatures in the infrared transient absorption of MoS2 monolayer", "arpes", "general-mos2-20260905", "pump-probe", "电荷密度波", "莫尔超晶格"]
+related: ["Dark exciton signatures in the infrared transient absorption of MoS2 monolayer", "Mott绝缘体", "arpes", "general-mos2-20260905", "pump-probe", "强场驱动", "强场高次谐波", "电荷密度波", "自旋劈裂", "莫尔超晶格", "非线性光学"]
 source_raw: "2026-2608.30504-dark-exciton-signatures-in-the-infrared-transient-absorption.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -180,16 +180,6 @@ I have all the content I need. Now let me structure the research notes.
 - 实验暗激子劈裂：Robert et al. (2020) — A*/A 暗激子 14 meV 劈裂
 - 介电环境基准：Ugeda et al. (2014), Raja et al. (2017)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Dark exciton signatures in the infrared transient absorption of MoS2 monolayer]]
-- [[arpes]]
-- [[general-mos2-20260905]]
-- [[pump-probe]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -210,3 +200,19 @@ I have all the content I need. Now let me structure the research notes.
 **适用边界**：Boltzmann 准平衡布居近似（<1 ps 非平衡散射动力学未处理）；自由悬挂 vs 衬底介电屏蔽带来 ~50 meV 系统偏移；不含 trion/双激子等多体通道；DFT k 网格等细节页面未给出。
 **代表作**：MoS₂ 单层 exc-tr-abs 多谷重诠释（本文）；对照 Cha et al. 2016 实验。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Dark exciton signatures in the infrared transient absorption of MoS2 monolayer]]
+- [[Mott绝缘体]]
+- [[arpes]]
+- [[general-mos2-20260905]]
+- [[pump-probe]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[电荷密度波]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

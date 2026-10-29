@@ -1,22 +1,16 @@
 ---
-
-
 title: "Twisted Bilayer WSe₂ 中的多重量子自旋霍尔态与拓扑电流分流器"
 type: "papers"
 created: "2026-08-28T11:10:35Z"
-updated: "2026-09-26T04:58:56Z"
+updated: "2026-10-25T19:00:50Z"
 tags: ["papers", "moiré", "topology", "quantum-spin-Hall", "WSe2", "HHG-probe", "twisted-bilayer", "topological-current", "NSFC-强场超快"]
-related: ["HHG探测量子拓扑相", "dmft", "general-moire-strong-field-probe-20260726", "moiré平带拓扑态", "强场超快", "强场超快驱动拓扑相变", "拓扑绝缘体", "贝里曲率HHG读出"]
+related: ["Berry curvature dipole", "HHG探测量子拓扑相", "dmft", "general-moire-strong-field-probe-20260726", "moiré平带", "moiré平带拓扑态", "强场超快", "强场超快驱动拓扑相变", "强场驱动", "拓扑绝缘体", "自旋泵浦", "贝里曲率HHG读出"]
 source_raw: "2025-2508.05092-multiple-quantum-spin-hall-states-and-topological-current-di.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # Twisted Bilayer WSe₂ 中的多重量子自旋霍尔态与拓扑电流分流器
@@ -97,18 +91,6 @@ review_status: "pending"
 - 基金归属：NSFC-强场超快
 - 蒸馏置信度：0.55（理由：原始材料仅有标题+一行标注，无摘要/正文/图表，所有具体结论均为合理重建，须以 PDF 正式精读后校正）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG探测量子拓扑相]]
-- [[dmft]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[moiré平带拓扑态]]
-- [[强场超快]]
-- [[强场超快驱动拓扑相变]]
-- [[拓扑绝缘体]]
-- [[贝里曲率HHG读出]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -119,3 +101,20 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（111 行，无研究方法节），核心要点含推测成分（低能模型/Wilson loop 等为推测）；不虚构参数，需 PDF 核实。
 **代表作**：本文（arXiv:2508.05092）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature dipole]]
+- [[HHG探测量子拓扑相]]
+- [[dmft]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[moiré平带]]
+- [[moiré平带拓扑态]]
+- [[强场超快]]
+- [[强场超快驱动拓扑相变]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[自旋泵浦]]
+- [[贝里曲率HHG读出]]
+<!-- /linsai-wikilinks -->

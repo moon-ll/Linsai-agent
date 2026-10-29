@@ -2,9 +2,9 @@
 title: "2024-2411_XXXXX-covariance-analysis-of-impulsive-streaking"
 type: "papers"
 created: "2026-09-26T23:50:46Z"
-updated: "2026-10-10T10:54:26Z"
+updated: "2026-10-25T18:59:13Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "强场超快", "自由电子激光", "阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "强场超快", "自由电子激光", "载波包络相位", "阿秒条纹相机"]
 source_raw: "2024-2411.XXXXX-covariance-analysis-of-impulsive-streaking.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,5 +79,6 @@ digest_level: "abstract"
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 - [[自由电子激光]]
+- [[载波包络相位]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-s41467-024-47088-9-raman-time-delay-in-attosecond-transient-absorption-of-stron"
 type: "papers"
 created: "2026-09-26T22:10:07Z"
-updated: "2026-10-10T10:54:28Z"
+updated: "2026-10-24T04:56:50Z"
 tags: []
-related: ["general-attosecond-streaking-20260822"]
+related: ["general-attosecond-streaking-20260822", "强场电离", "阿秒瞬态吸收"]
 source_raw: "2024-s41467-024-47088-9-raman-time-delay-in-attosecond-transient-absorption-of-stron.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,4 +83,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-attosecond-streaking-20260822]]
+- [[强场电离]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

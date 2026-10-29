@@ -2,9 +2,9 @@
 title: "2026-2607_06520-multi-knob-switchable-chiral-superconductivity-qua"
 type: "papers"
 created: "2026-08-29T16:12:22Z"
-updated: "2026-09-28T05:00:03Z"
+updated: "2026-10-26T04:58:44Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "强场超快", "强场驱动", "时间反演对称性破缺", "能谷极化", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2607.06520-multi-knob-switchable-chiral-superconductivity-qua.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,12 +89,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +109,18 @@ digest_level: "fulltext"
 **适用边界**：序参量手性（p±ip 相位绕向）未直接测量（输运仅推断母相能谷极化；需 Josephson 干涉/SQUID/隧穿）；拓扑分类与 Majorana 畴壁模验证未做；微观配对机制（层间/层内配对、Berry 曲率贡献）不明；SC2 本质待研究（0.8 T 即被压制）；最小模型未含非线性轨道磁矩/Lifshitz 转变等修正；超快光学介入（非热驱动与读取）为展望。
 **代表作**：六层菱方石墨烯实验（arXiv 2607.06520，(n, D, H⊥) 三旋钮 CSC 四重态）。强场接口：QM-QM′ 切换伴随 Berry 曲率主导轨道磁化翻转——HHG/阿秒瞬态吸收可非接触表征两相非线性光学差异与同位旋重排时间尺度；split-gate 畴壁是 Majorana 平台。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[时间反演对称性破缺]]
+- [[能谷极化]]
+- [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

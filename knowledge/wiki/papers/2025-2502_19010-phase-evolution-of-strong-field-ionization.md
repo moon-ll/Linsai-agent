@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2502_19010-phase-evolution-of-strong-field-ionization"
 type: "papers"
 created: "2026-08-29T11:38:03Z"
-updated: "2026-09-26T04:58:36Z"
+updated: "2026-10-25T18:59:56Z"
 tags: []
-related: ["2502.19010", "RABBITT", "general-attosecond-streaking-20260822", "相位匹配", "瞬态吸收光谱"]
+related: ["2502.19010", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "quantum metric", "强场电离", "相位匹配", "瞬态吸收光谱", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-2502.19010-phase-evolution-of-strong-field-ionization.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PhysRevResearch.7.L022074"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:28Z"
 merged_from: ["wiki/papers/2502.19010.md"]
-
-
-
 ---
 
 # 强场电离的相位演化：氙4d-5p离子跃迁的阿秒瞬态吸收研究
@@ -178,15 +172,6 @@ d(τ) = z_ION(τ)e^(iφ_ION) + z_E1(τ)e^(iφ_E1) + z_E2(τ)e^(iφ_E2)
 
 **备注**：该文与课题 general-attosecond-streaking-20260822 的关联点在于——它处理的是泵浦-探测重叠区的相位提取问题，且证明线形拟合（Fano 幅相联合提取）可替代/补充传统条纹重构；其“复平面轨迹 + 多通道相干最小模型”的分析范式可迁移到 streaking 相位分离（原子相位 vs 脉冲啁啾）的失效边界分析。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2502.19010]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[相位匹配]]
-- [[瞬态吸收光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -204,3 +189,20 @@ d(τ) = z_ION(τ)e^(iφ_ION) + z_E1(τ)e^(iφ_E1) + z_E2(τ)e^(iφ_E2)
 **适用边界**：页面提取限方法框架（吸收谱计算式与 RMT 网格细节在后续小节）；ATAS 相位提取依赖线型拟合模型；Xe 单体系验证。
 **代表作**：本文（arXiv:2502.19010）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2502.19010]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[TDSE]]
+- [[general-attosecond-streaking-20260822]]
+- [[quantum metric]]
+- [[强场电离]]
+- [[相位匹配]]
+- [[瞬态吸收光谱]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

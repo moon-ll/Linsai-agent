@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2607_12754-twist-engineering-for-reconfigurable-optical-and-optoelectro"
 type: "papers"
 created: "2026-09-25T21:10:58Z"
-updated: "2026-09-27T04:58:47Z"
+updated: "2026-10-25T19:04:16Z"
 tags: []
-related: ["Twist Engineering for Reconfigurable Optical and Optoelectronic Devices", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["Twist Engineering for Reconfigurable Optical and Optoelectronic Devices", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "范德华异质结", "量子几何", "非线性光学"]
 source_raw: "2026-2607.12754-twist-engineering-for-reconfigurable-optical-and-optoelectro.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:58Z"
 merged_from: ["wiki/papers/2607.12754.md"]
-
-
 ---
 
 • # Twist Engineering for Reconfigurable Optical and Optoelectronic Devices
@@ -151,13 +147,6 @@ merged_from: ["wiki/papers/2607.12754.md"]
 
 <!-- methods-backfill:v1 -->
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Twist Engineering for Reconfigurable Optical and Optoelectronic Devices]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -177,3 +166,16 @@ merged_from: ["wiki/papers/2607.12754.md"]
 **适用边界**：精度-面积-速度不可能三角未解（无平台同时满足大面积+原子级精度+连续动态调谐）；界面清洁度是普遍瓶颈（MEMS 干法转移残留物）；QTM 可访问性障碍（复杂探针制备/专家操作）；AFM 串行性不兼容晶圆级集成；应变与扭转解耦非平凡（应变场工程内在同时调谐两者）；扭转长期稳定性（漂移）/反馈闭环集成/大规模良率未解决；扭转计量与强场驱动实验的结合（在位 SHG 标定+同器件 HHG 扫描）为综述明确空白。
 **代表作**：Huang/Helian/Jiang/…/Ma（新加坡 A*STAR/中科院上海光机所等 16 人）arXiv:2607.12754；Cao et al. 2018（魔角 MATBG 关联绝缘体/超导）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Twist Engineering for Reconfigurable Optical and Optoelectronic Devices]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[范德华异质结]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

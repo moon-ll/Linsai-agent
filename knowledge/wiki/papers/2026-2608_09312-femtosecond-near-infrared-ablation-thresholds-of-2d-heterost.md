@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：飞秒近红外二维异质结构的烧蚀阈值（h-BN 封装石墨烯与 TMD 单层）"
 type: "papers"
 created: "2026-08-16T14:04:47Z"
-updated: "2026-09-03T04:53:25Z"
+updated: "2026-10-24T11:01:26Z"
 tags: ["论文精读", "烧蚀阈值", "二维异质结构", "h-BN封装", "飞秒加工", "强场超快"]
-related: ["general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探针", "二维材料超快动力学", "强场样品损伤窗口", "量子几何反演", "阿秒器件加工", "高次谐波产生"]
+related: ["general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探针", "二维材料超快动力学", "强场样品损伤窗口", "强场驱动", "量子几何", "量子几何反演", "阿秒器件加工", "高次谐波产生"]
 source_raw: "2026-2608.09312-femtosecond-near-infrared-ablation-thresholds-of-2d-heterost.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 飞秒近红外二维异质结构烧蚀阈值：h-BN 封装石墨烯与 TMD 单层（Chen et al., 2026, arXiv:2608.09312）
@@ -58,18 +52,6 @@ h-BN 封装依赖性是我最关心的点。我们封装本来是为了空气稳
 
 - **单脉冲 ≠ 我们的工作条件**：
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-moire-strong-field-probe-20260726]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[moiré强场探针]]
-- [[二维材料超快动力学]]
-- [[强场样品损伤窗口]]
-- [[量子几何反演]]
-- [[阿秒器件加工]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +62,18 @@ h-BN 封装依赖性是我最关心的点。我们封装本来是为了空气稳
 **适用边界**：题录级薄页（72 行、摘要级自注'原文无 PDF、无具体数值'），各材料/条件具体阈值（mJ/cm² 量级）、波长标度斜率、阈值判据定义均待全文回填、不虚构；单脉冲条件与重复率实验的换算未讨论。
 **代表作**：arXiv:2608.09312。强场接口：莫尔强场探针/量子几何反演需接近 V/Å 近场——阈值给出可用通量上限与驱动波长权衡（800 nm vs 1.3–1.5 µm）；h-BN 全封装兼顾寿命与损伤容限，但界面热阻变化需在 HHG 产率解释中剔除热效应混淆；SiO₂/Si 阈值不能直接外推低荧光衬底。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-moire-strong-field-probe-20260726]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[moiré强场探针]]
+- [[二维材料超快动力学]]
+- [[强场样品损伤窗口]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[阿秒器件加工]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

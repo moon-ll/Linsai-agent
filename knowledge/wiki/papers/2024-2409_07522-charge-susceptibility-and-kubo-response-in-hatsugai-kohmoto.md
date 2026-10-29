@@ -2,9 +2,9 @@
 title: "Hatsugai-Kohmoto 类模型中的电荷磁化率与 Kubo 响应"
 type: "papers"
 created: "2026-09-30T10:52:33Z"
-updated: "2026-10-17T10:53:47Z"
+updated: "2026-10-24T10:56:44Z"
 tags: ["强关联", "Kubo响应", "Lindhard函数", "Hatsugai-Kohmoto", "Hubbard带", "等离子体色散", "DMFT", "电荷磁化率"]
-related: ["arpes", "dmft", "general-quantum-geometry-inversion-20260726", "pump-probe", "光导率", "强关联体系", "强场超快", "线性响应理论", "量子几何反演", "量子度规", "非平衡动力学"]
+related: ["Berry 曲率", "arpes", "dmft", "general-quantum-geometry-inversion-20260726", "pump-probe", "光导率", "强关联体系", "强场超快", "线性响应理论", "量子几何", "量子几何反演", "量子度规", "非平衡动力学"]
 source_raw: "2024-2409.07522-charge-susceptibility-and-kubo-response-in-hatsugai-kohmoto.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -71,6 +71,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[arpes]]
 - [[dmft]]
 - [[general-quantum-geometry-inversion-20260726]]
@@ -79,6 +80,7 @@ review_status: "pending"
 - [[强关联体系]]
 - [[强场超快]]
 - [[线性响应理论]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子度规]]
 - [[非平衡动力学]]

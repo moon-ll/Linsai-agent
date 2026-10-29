@@ -2,9 +2,9 @@
 title: "2026-2606_16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst"
 type: "papers"
 created: "2026-08-29T07:36:46Z"
-updated: "2026-09-28T04:59:55Z"
+updated: "2026-10-25T19:03:50Z"
 tags: []
-related: ["2606.16416", "general-moire-strong-field-probe-20260726", "位移电流", "强场超快", "莫尔超晶格"]
+related: ["2606.16416", "Berry 曲率", "TDDFT", "general-moire-strong-field-probe-20260726", "位移电流", "层间耦合", "强场超快", "强场驱动", "扭转电子学", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2606.16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,15 +142,6 @@ merged_from: ["wiki/papers/2606.16416.md"]
 
 附注：web_search 泛搜（mcp__MiniMax__web_search "arXiv 2606.16416"）返回的全是不相关论文，本笔记全部内容以 arXiv 官方 API 元数据与 arxiv.org/html/2606.16416v1 全文提取为准，无推测成分。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.16416]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[位移电流]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -171,3 +162,22 @@ merged_from: ["wiki/papers/2606.16416.md"]
 **适用边界**：忽略 SOC（对 MoS₂ 位移电流谱合理，推广到 WSe₂ 等强 SOC 体系未必）；单粒子线性响应（无激子效应；强场非微扰区未及）；TB 复现谱形与峰位为定性-半定量（DFT 双主峰在 TB 并为一宽峰）；刚性扭转几何（莫尔晶格弛豫/重构未计）；实际计算最大可公度角 21.787°，更小角度更大莫尔胞未触及；纯理论预言、无实验验证。
 **代表作**：Bagaglini, Tresca, Bisti, Profeta（拉奎拉大学 + CNR-SPIN），arXiv:2606.16416 (2026)。可迁移范式：'紧束缚 + WannierBerri 莫尔非线性光学'——本组莫尔强场 HHG 正演模型的候选计算路线。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.16416]]
+- [[Berry 曲率]]
+- [[TDDFT]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[位移电流]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[扭转电子学]]
+- [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

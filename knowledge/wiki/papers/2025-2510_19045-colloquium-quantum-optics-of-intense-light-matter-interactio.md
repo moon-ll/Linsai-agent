@@ -1,24 +1,18 @@
 ---
-
-
 title: "论文精读｜Colloquium：强场光-物质相互作用的量子光学"
 type: "papers"
 created: "2026-08-25T05:06:11Z"
-updated: "2026-09-26T04:59:07Z"
+updated: "2026-10-25T19:01:19Z"
 tags: ["强场物理", "量子光学", "高次谐波HHG", "亮压缩真空BSV", "非经典光", "综述精读"]
-related: ["2510.19045", "BSV驱动HHG", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "压缩态", "强场超快", "截止定律", "相位匹配", "谐波场非经典态", "量子探测", "阿秒脉冲"]
+related: ["2510.19045", "BSV驱动HHG", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亮压缩真空", "压缩态", "强场超快", "截止定律", "相位匹配", "谐波场非经典态", "量子探测", "阿秒科学", "阿秒脉冲", "非线性光学"]
 source_raw: "2025-2510.19045-colloquium-quantum-optics-of-intense-light-matter-interactio.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:02Z"
 merged_from: ["wiki/papers/2510.19045.md"]
-
-
 ---
 
 # 论文精读｜Colloquium：强场光-物质相互作用的量子光学
@@ -98,22 +92,6 @@ merged_from: ["wiki/papers/2510.19045.md"]
 ---
 备注：本篇为该课题的核心框架性综述（Lewenstein 组），其参考文献表（Gorlach 2023、Rasputnyi 2024、Lemieux 2025、Tzur 2025、Rivera-Dean 2025a、Even Tzur & Cohen 2024）与本课题已读论文高度重合，可作为 gap 分析时的“领域共识基线”。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.19045]]
-- [[BSV驱动HHG]]
-- [[Corkum]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[三步模型]]
-- [[压缩态]]
-- [[强场超快]]
-- [[截止定律]]
-- [[相位匹配]]
-- [[谐波场非经典态]]
-- [[量子探测]]
-- [[阿秒脉冲]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -130,3 +108,23 @@ merged_from: ["wiki/papers/2510.19045.md"]
 **适用边界**：综述性框架整理，无统一数值参数表；平均场（相干态映射）条件为基态损耗可忽略、忽略偶极关联；正 P 分解适用性依赖场态广义经典性。
 **代表作**：本文 Colloquium（arXiv:2510.19045）；正 P 框架：Drummond & Gardiner
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.19045]]
+- [[BSV驱动HHG]]
+- [[Corkum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[三步模型]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[强场超快]]
+- [[截止定律]]
+- [[相位匹配]]
+- [[谐波场非经典态]]
+- [[量子探测]]
+- [[阿秒科学]]
+- [[阿秒脉冲]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

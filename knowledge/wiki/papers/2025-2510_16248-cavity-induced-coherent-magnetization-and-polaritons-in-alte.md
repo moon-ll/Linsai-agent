@@ -2,9 +2,9 @@
 title: "腔诱导相干磁化与交变磁体中的极化子"
 type: "papers"
 created: "2026-10-01T04:57:53Z"
-updated: "2026-10-01T05:01:25Z"
+updated: "2026-10-26T10:57:44Z"
 tags: ["交变磁体", "腔QED", "强耦合", "极化子", "相干磁化", "强场超快"]
-related: ["MnPS3", "d波磁有序", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体altermagnet", "强场超快", "强耦合极化子", "相干自旋控制", "腔光力学"]
+related: ["Berry 曲率", "CrSb", "MnPS3", "d波磁有序", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体altermagnet", "圆二色性", "强场超快", "强耦合极化子", "相干自旋控制", "腔光力学", "自旋劈裂"]
 source_raw: "2025-2510.16248-cavity-induced-coherent-magnetization-and-polaritons-in-alte.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -53,19 +53,6 @@ deepxiv 给了 0.82 的高分，而且被 `general-berry-mnps3-rashba-20260816` 
 - 原始材料：2025-2510.16248-cavity-induced-coherent-magnetization-and-polaritons-in-alte.md
 - 蒸馏时间：2026-10-01T04:57:53Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[d波磁有序]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[交变磁体altermagnet]]
-- [[强场超快]]
-- [[强耦合极化子]]
-- [[相干自旋控制]]
-- [[腔光力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +69,21 @@ deepxiv 给了 0.82 的高分，而且被 `general-berry-mnps3-rashba-20260816` 
 **适用边界**：摘要级页面（digest_level=abstract），具体 2D 交变磁体材料未给（MnTe/CrSb 等 d-wave AM 家族候选待查）；稳态净磁化量级（与铁磁可比还是仅微扰）未知——决定磁存储/逻辑可用性；极化子本质（磁振子-光子 vs 激子-光子 vs 混合）未区分；强耦合对温度/腔品质因子 Q 的要求是否现实（交变磁体 T_N 有限）未评估；与 Floquet 工程（相干驱动稳态 vs 周期性对称破缺）的理论关系未厘清；光学/磁学读出方案（XMCD/MCD/拉曼选择定则）未提出。
 **代表作**：腔诱导相干磁化与交变磁体中的极化子（腔 QED × 2D d 波交变磁体，arXiv:2510.16248，2025，deepxiv 0.82）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[MnPS3]]
+- [[d波磁有序]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[交变磁体altermagnet]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[强耦合极化子]]
+- [[相干自旋控制]]
+- [[腔光力学]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

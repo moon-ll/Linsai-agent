@@ -1,18 +1,16 @@
 ---
-
 title: "2026-doi-10-1103-84vm-tvzm-physics-informed-time-series-analysis-with-kolmogorov-arnold"
 type: "papers"
 created: "2026-09-27T00:12:05Z"
-updated: "2026-09-27T04:58:52Z"
+updated: "2026-10-24T11:02:07Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["强场超快", "强场高次谐波", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-doi-10-1103-84vm-tvzm-physics-informed-time-series-analysis-with-kolmogorov-arnold.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -60,12 +58,6 @@ digest_level: "abstract"
   - 原始材料：2026-doi-10-1103-84vm-tvzm-physics-informed-time-series-analysis-with-kolmogorov-arnold.md
   - 蒸馏时间：2026-09-27T00:11:50Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +76,13 @@ digest_level: "abstract"
 **适用边界**：标题级信息（缺摘要正文）：精度指标、KAN 相对 MLP 的增益来源（结构 vs 约束）未做消融；自旋链为低维玩具模型，向更大希尔伯特空间的扩展性未知；不同随机种子/初态/噪声下物理损失的小样本稳定性未系统检验。
 **代表作**：自旋链 HHG KAN 代理模型（本文，摘要级）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场高次谐波]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

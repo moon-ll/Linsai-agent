@@ -2,9 +2,9 @@
 title: "SHG探测扭转角控制的TMD人工堆叠双层层间耦合"
 type: "papers"
 created: "2026-10-01T04:59:07Z"
-updated: "2026-10-01T05:01:22Z"
+updated: "2026-10-25T18:57:54Z"
 tags: ["SHG", "扭转电子学", "TMD双层", "层间耦合", "WSe2", "MoS2", "DFT"]
-related: ["二次谐波产生", "层间耦合", "强场超快", "扭转角依赖", "范德华异质结", "莫尔超晶格", "高次谐波产生"]
+related: ["DFT计算", "二次谐波产生", "层间耦合", "强场超快", "强场驱动", "扭转角依赖", "范德华异质结", "莫尔超晶格", "非线性光学", "高次谐波产生"]
 source_raw: "2023-doi-10-1021-acsnano-3c03795-probing-the-twist-controlled-interlayer-coupling-in-artifici.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,17 +51,6 @@ review_status: "pending"
 - 原始材料：2023-doi-10-1021-acsnano-3c03795-probing-the-twist-controlled-interlayer-coupling-in-artifici.md
 - 蒸馏时间：2026-10-01T04:59:07Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[二次谐波产生]]
-- [[层间耦合]]
-- [[强场超快]]
-- [[扭转角依赖]]
-- [[范德华异质结]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +68,18 @@ review_status: "pending"
 **适用边界**：原始摘要字段为空（扭转角扫描精度、SHG 波长选择、DFT 泛函与色散修正均未给出）；SHG 抑制的定量标定（阈值型还是连续型关系）未给；WSe₂/MoS₂ 全角度抑制的物理本质（层间电荷转移 vs 应变）未分辨；三层及更多层的相位叠加规则需专门建模。
 **代表作**：SHG 探针追踪扭转控制层间耦合（Yuan et al. 2023，本文，ACS Nano）；可扩展至强场 HHG 的层间干涉项与时间分辨维度。
 *方法卡回补 2026-10-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[DFT计算]]
+- [[二次谐波产生]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[扭转角依赖]]
+- [[范德华异质结]]
+- [[莫尔超晶格]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

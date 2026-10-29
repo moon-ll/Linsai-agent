@@ -2,16 +2,16 @@
 title: "统一Hamiltonian框架的rt-TDDFT"
 type: "methods"
 created: "2026-08-22T06:00:35Z"
-updated: "2026-10-23T23:42:04Z"
+updated: "2026-10-29T07:38:01Z"
 tags: []
-related: ["1711.05783", "1809.06264", "2024）", "2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr", "2025-2512_01712-effects-of-zero-point-motion-in-the-high-harmonic-generation", "2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma", "2109.07693", "2307.14090", "2401.09884", "2401.12929", "2407.16350", "2407.17917", "2505.19894", "2508.12563", "2510.15207", "2512.01712", "2603.05346", "2603.19875", "2604.25483", "2610.19967", "66", "Berry曲率", "Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）", "Many-body enhancement of high-harmonic generation in monolayer MoS2", "Nature 626", "Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids", "拓扑绝缘体", "激光驱动晶体中 interband Berry 相位的实验观测（Uzan-Narovlansky et al.", "相位匹配", "高次谐波产生"]
+related: ["1711.05783", "1809.06264", "2024）", "2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr", "2025-2512_01712-effects-of-zero-point-motion-in-the-high-harmonic-generation", "2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma", "2109.07693", "2304.09459", "2307.14090", "2401.09884", "2401.12929", "2407.16350", "2407.17917", "2505.19894", "2508.12563", "2510.15207", "2512.01712", "2603.05346", "2603.19875", "2604.25483", "2610.19967", "66", "Berry曲率", "CrSb", "Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）", "HHG in solids with and without topological edge states — Bauer & Hansen (2018)", "Many-body enhancement of high-harmonic generation in monolayer MoS2", "Nature 626", "Probing Phonon Dynamics and Electron-Phonon Coupling by High Harmonic Generation in Solids", "TDDFT", "TDSE", "Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids", "dmft", "nonlinear-optics", "含时密度泛函", "圆二色性", "实时含时密度泛函理论", "库仑关联对单层TMDC高次谐波生成的影响", "强场驱动", "拓扑绝缘体", "施主掺杂带隙材料中的高次谐波增强", "液态水中的高次谐波生成探测核量子涨落", "激光驱动晶体中 interband Berry 相位的实验观测（Uzan-Narovlansky et al.", "相位匹配", "谷极化", "载波包络相位", "非线性光学", "面向阿秒物理的时变密度泛函理论技术综述：从气相到固体", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
 source_reliability: "reliable"
 sources: ["{"title": "briefing-2026-08-02.md", "source_type": "briefing"}"]
-updated_at: "2026-10-23T23:42:04Z"
-settled_count: 31
+updated_at: "2026-10-25T14:22:10Z"
+settled_count: 40
 aliases: ["rt-TDDFT", "real-time TDDFT", "TDDFT", "time-dependent density functional theory", "含时密度泛函", "实时含时密度泛函"]
 ---
 
@@ -19,7 +19,7 @@ aliases: ["rt-TDDFT", "real-time TDDFT", "TDDFT", "time-dependent density functi
 
 ## 原理
 
-统一Hamiltonian框架的rt-TDDFT通过实时传播含时Kohn-Sham/TDSE方程追踪强场电子动力学【原有要点保留】，通道完备性要点依然成立——实时传播Kohn-Sham轨道直接给出含时宏观电流的傅里叶谱，带内与带间HHG发射通道同时天然包含而无需通道分离假设，与需人为分解电流通道的SBE/两带模型路线互补；Floquet拓扑分支——TDDFT含时模拟在双色（ω–2ω）圆偏振强场下第一性原理重现光修饰能带结构与光电子谱，把光致Floquet拓扑绝缘体态的亚周期响应拆分为Floquet杂化隙贡献与多光子边带贡献并予以区分，与既有Floquet-Bloch激光缀饰PDOS路线（瞬时成键分析）、拓扑诊断分支及谷电子学分支互补；本轮新增交错磁自旋动力学分支——RT-TDDFT直接模拟线偏激光脉冲下RuO2的飞秒级自旋动力学，给出光致净磁化随时间的完整演化与幅值（约0.2 μB/晶胞），把该框架从电荷/谐波动力学扩展至光致磁化的时域量化层（新分支为简报级证据未回原文；关联/退相/强场定量外推性未明）。
+统一Hamiltonian框架的rt-TDDFT通过实时传播含时Kohn-Sham/TDSE方程追踪强场电子动力学，通道完备性要点依然成立——实时传播Kohn-Sham轨道直接给出含时宏观电流的傅里叶谱，带内与带间HHG发射通道同时天然包含而无需通道分离假设（rt-TDDFT第一性原理同时含带内与带间电流，全谱量化键长-截止能量关系，避免紧束缚/两带模型对能带结构的简化误差）；Floquet拓扑分支——TDDFT含时模拟在双色（ω–2ω）圆偏振强场下第一性原理重现光修饰能带结构与光电子谱，区分Floquet杂化隙与多光子边带贡献；交错磁自旋动力学分支——RT-TDDFT直接模拟线偏激光脉冲下RuO2飞秒自旋动力学，给出光致净磁化约0.2 μB/晶胞；频率混合谱学分支——多外场实时TDSE/TDDFT传播为非微扰区非线性光学提供不依赖微扰展开的模拟框架；磁-晶格动力学分支——非共线自旋rt-TDDFT耦合核运动同时演化电子与晶格自由度，把超快退磁拆分为电子贡献与声子-自旋耦合贡献两阶段（前20 fs电子驱动）；对称性验证分支——RT-TDDFT在保持规范与体系对称性的前提下数值验证选择定则、谐波偏振分布与二色信号，桥接对称性理论与实验谐波谱；Maxwell-TDDFT全极小耦合分支——时域麦克斯韦方程与KS-TDDFT双向自洽耦合传播，以全最小耦合形式实现超越偶极近似的光-物质第一性原理动力学（周期体系KS含时传播，octopus类实空间实现）；键长-截止能量分支——各向同性应变调制键长，7.5%键长压缩使固体HHG截止能量提升近三分之一，机制为带隙展宽诱导带间截止能量增强；周期体系基准与多尺度缺失环节分支——周期体系rt-TDDFT直接积分时变KS方程为硅等晶体强场电子动力学与HHG谱的第一性原理基准，单胞微观响应需与宏观相位匹配/传播耦合方能复现实验峰结构；动态U(t)分支——时间依赖DFT+U（RT-TDDFT+U）揭示强场动力学中在位Hubbard U随屏蔽电子演化，非平衡模拟需动态更新在位关联参数而非取固定U；拓扑相HHG对比分支——实空间网格、绝热LDA的实时TDDFT直接模拟强场驱动的有限长一维离子链，给出拓扑与平庸两相完整谐波谱与产率差异；DMFT关联核分支（简报级）——将DFT+DMFT的含频局域自能映射为时间非局域TDDFT交换关联核，使实时传播在强场动力学中包含电子关联重整，而无关联核的TDDFT实时传播（BaTiO3强场电流/偶极HHG谱）作为对照基准时不出现超谐波，表明超谐波为关联诱导，与库仑关联离共振增强约两个数量级的证据共同指向绝热平均场核对关联敏感谱特征的系统缺失；激子HHG谱学分支（简报级）——TDDFT+长程修正交换关联核在一维模型固体中同时演化强场能带动力学与电子-空穴相互作用，重现强束缚激子并观测其对HHG谱的调制；声子动力学-电声耦合分支（简报级）——real-time TDDFT从第一性原理同时演化电子态与强场响应，无先验模型地给出固体HHG谱及其时间演化，用以以HHG探测声子动力学与电子-声子耦合；各向异性泛函-含时杂化分支（本轮新增，简报级）——针对二维材料体系的各向异性泛函在正确带隙与交换的基础上做含时DFT光学响应，为非线性/强场模拟提供一致的含时DFT框架，与长程修正XC核、动态U(t)、DMFT时间非局域核并列构成修正半局域绝热核带隙/交换误差的候选XC基础路径。
 
 ## 参数表
 
@@ -31,10 +31,16 @@ aliases: ["rt-TDDFT", "real-time TDDFT", "TDDFT", "time-dependent density functi
 | 材料体系（Floquet分支实验对标） | 外延单层石墨烯/碳化硅 | paper:2024-2407.17917 |
 | 库仑关联诱导的离共振HHG谱增强 | 约2个数量级（离共振条件下，含关联相对不含关联设置） | paper:2026-2603.19875-influence-of-coulomb-correlations-on-high-harmonic-generatio |
 | 光致净磁化幅值（线偏激光脉冲下RuO2飞秒自旋动力学模拟） | 约0.2 μB/晶胞 | paper:2025-2502.01258-magnetizing-altermagnets-by-ultrafast-asymmetric-spin-dynami |
+| 电子驱动退磁阶段时长（二维CrSBr磁-晶格动力学模拟） | 前20 fs | paper:2025-2506.05058-ultrafast-magneto-lattice-dynamics-in-two-dimensional-crsbr |
+| 键长压缩幅度（HHG截止能量调控，各向同性应变） | 7.5% | paper:2025-2508.12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr |
+| 键长压缩7.5%下HHG截止能量提升 | 近1/3（约三分之一） | paper:2025-2508.12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr |
+| 驱动激光波长（键长-截止分支） | 3000 nm（0.60 eV） | paper:2025-2508.12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr |
+| 驱动激光峰值强度（键长-截止分支） | 1.0 TW/cm²（真空取值，忽略表面反射，低于材料损伤阈值） | paper:2025-2508.12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr |
+| 激光脉宽（键长-截止分支） | 20 fs（sine平方包络FWHM，无载波包络相位） | paper:2025-2508.12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr |
 
 ## 适用边界
 
-Floquet TI分支仅在石墨烯单一材料、0.8/1.6 eV双色圆偏振实验条件下确证，其判据精度依赖绝热交换关联近似在Floquet态含时微扰谱中的可靠性（未回原文核验），向其他材料、强场极限、亚周期分辨量与含关联/退相效应外推未明；通道完备性要点仅简报级（arXiv:2008.07131），'无需通道分离假设'意味着谱中带内/带间贡献天然混合、逐谐波通道归因仍需额外分解分析；本轮新增交错磁自旋动力学分支亦仅简报级（arXiv:2502.01258），仅在RuO2、线偏激光脉冲条件下确证，净磁化幅值精度依赖自旋极化交换关联近似与自旋-轨道耦合的处理，向其他交错磁体、圆/椭圆偏振场及更强场极限的外推未明，且该分支尚未与拓扑诊断分支的强场HHG谱/偏振对比层衔接；其余边界保留（绝热平均场缺关联/退相、X射线波段需全极小耦合速度规范、宏观传播需TDDFT×麦克斯韦单向方程多尺度耦合、态密度路线依赖Floquet周期驱动与10–15光周期假设、核量子效应一/三维差异、缺陷/掺杂/异质界面等简报级分支泛函与外场参数未核验）。
+各向异性泛函-含时杂化分支仅简报级（arXiv:2504.01684），'正确带隙与交换基础上的一致含时DFT框架'仅在二维材料体系光学响应层面提出，其向强场非线性/HHG实时传播的实现细节、计算成本与定量外推未核验（但为PBE等半局域绝热核低估带隙的已知局限提供各向异性泛函/含时杂化这一候选XC修正路径，与长程修正XC核、动态U(t)、DMFT时间非局域核互补而组合相容性未明）；其余边界保留：DMFT关联核分支仅简报级（PhysRevB.110.205136），仅在BaTiO3体系与DMFT含频局域自能映射时间非局域XC核的框架下确证，超谐波为关联诱导意味着常规绝热/无关联XC核的rt-TDDFT原则上不能复现此类关联诱导谱特征，该映射的时间非局域核实现成本、收敛性与向其他材料/更强场极限外推未核验；Floquet TI分支仅在石墨烯单一材料、0.8/1.6 eV双色圆偏振实验条件下确证，其判据精度依赖绝热交换关联近似在Floquet态含时微扰谱中的可靠性，向其他材料、强场极限、亚周期分辨量与含关联/退相效应外推未明；通道完备性要点仅简报级（arXiv:2008.07131，由2508.12563回原文间接支撑），'无需通道分离假设'意味着谱中带内/带间贡献天然混合、逐谐波通道归因仍需额外分解分析；交错磁自旋动力学分支仅简报级（arXiv:2502.01258），仅在RuO2、线偏激光脉冲条件下确证，向其他交错磁体、圆/椭圆偏振场及更强场极限外推未明；频率混合谱学分支仅简报级（arXiv:2503.07095），仅在两束不同频率外场双场驱动条件下确证，向三场及以上多场混频与更强场极限外推未明；磁-晶格动力学分支仅简报级（arXiv:2506.05058），仅在二维CrSBr、非共线自旋与经典核运动（Ehrenfest类）条件下确证，向更长时标晶格热化/退相过程外推未明；对称性验证分支仅简报级（arXiv:2503.19433），数值验证精度依赖规范处理与体系对称性保持的实现细节，向对称性破缺体系与更强场极限外推未明（未回原文核验）；Maxwell-TDDFT全极小耦合分支仅简报级（arXiv:2409.08959），其计算成本、体系规模与向实验可对比宏观传播的外推边界未核验；键长-截止分支已回原文（arXiv:2508.12563），仅在体Si与立方相AlAs、3000 nm（0.60 eV）、1.0 TW/cm²、[111]偏振、20 fs脉宽条件下确证，PBE绝热泛函低估带隙（自相互作用与激子效应未含）、忽略自旋、晶格/杂质散射退相、载流子寿命、自聚焦与传播效应，'材料无关'的带隙展宽机制仅在两种闪锌矿原型材料验证，向其他晶系、强应变极限与更短波长驱动外推未明；综述证据（arXiv:2505.09387）指认单胞rt-TDDFT微观响应与实验峰结构间的缺失环节为宏观相位匹配/传播耦合，即单胞级谱不能直接对标实验峰结构，全极小耦合Maxwell-TDDFT为该方向的候选实现但其成本/规模/宏观外推未核验；动态U(t)分支仅简报级（arXiv:2604.06927），U随屏蔽电子演化、非平衡模拟需动态更新在位关联参数的结论仅在方法示意层面提出，动态U(t)方案的计算成本、收敛性与向具体材料定量的外推未核验，且DFT+U在位修正仍是静态泛函误差的局部修补而非系统关联处理；拓扑相HHG对比分支仅简报级（arXiv:1711.05783），仅在有限长一维离子链模型体系、实空间网格与绝热LDA近似下确证，绝热LDA缺关联/退相，一维模型体系向真实三维拓扑材料（如Bi2Se3等）的拓扑/平庸产率差异定量外推未核验；激子HHG谱学分支仅简报级（arXiv:2104.07366），仅在一维模型固体与长程修正交换关联核下确证，强束缚激子对HHG调制的定量结论向真实三维激子材料外推未核验，长程修正核的计算成本、收敛性及与其他含关联方案（DMFT时间非局域核、动态U(t)）的组合/相容性未明；声子动力学-电声耦合分支仅简报级（arXiv:2304.09459），以无先验模型HHG谱及其时间演化探测声子动力学与电声耦合的结论未回原文核验，其体系、外场参数、声子模式分辨与核运动处理细节及向定量电声耦合参数提取的外推未明；其余边界保留（绝热平均场缺关联/退相与激子效应——动态U(t)、DMFT映射时间非局域XC核、长程修正XC核与各向异性泛函/含时杂化为四条候选改进路径但均未核验、X射线波段需全极小耦合速度规范——现有全极小耦合Maxwell-TDDFT简报级实现支撑但未核验、态密度路线依赖Floquet周期驱动与10–15光周期假设、核量子效应一/三维差异、缺陷/掺杂/异质界面等简报级分支泛函与外场参数未核验）。
 
 ## 代表作
 
@@ -49,22 +55,6 @@ Floquet TI分支仅在石墨烯单一材料、0.8/1.6 eV双色圆偏振实验条
 
 ## 证据日志
 
-- 2026-10-04｜r56｜仅简报｜[paper:2018-1711.05783-high-harmonic-generation-in-solids-with-and-without-topologi] 含时密度泛函理论（一维实空间 TDDFT）：直接传播激光驱动下有限链的全非线性 Kohn-Sham 动力学并输出谐波谱，绕开微扰论与两带近似的局限。
-- 2026-10-04｜r56｜仅简报｜[paper:2026-260929284-strong-field-driven-non-linear-electron-dynam] real-time time-dependent density functional theory (RT-TDDFT)：实时传播含时Kohn-Sham轨道，直接模拟共轭分子在非微扰强场下的非线性电子动力学与强度依赖响应。
-- 2026-10-04｜r57｜回原文｜[paper:2026-2603.05346-pulse-duration-sensitive-high-harmonics-and-attosecond-local] 含时固体电子动力学模拟（TDDFT/半导体布洛赫方程/Houston基轨迹分析）：可复现脉宽敏感性与局部手性光起源，并分离带内电流、带间极化与量子相位的贡献。
-- 2026-10-04｜r57｜仅简报｜[paper:2024-2407.16350-many-body-enhancement-of-high-harmonic-generation-in-monolay] TDDFT绝热局域近似基线对比：独立粒子基线凸显缺失的激子增强，量化多体修正对谐波谱形与强度的影响。
-- 2026-10-04｜r58｜仅简报｜[paper:2026-2603.29641-pulse-duration-sensitive-high-harmonics-in-chiral-topologica] 含时密度泛函理论（TDDFT）：在第一性原理层面复现并解释RhSi的HHG截止扩展至43–59 eV，量化多带耦合的贡献。
-- 2026-10-09｜r61｜仅简报｜[paper:2026-qnxw-xh8m-phonon-induced-lattice-modulation-for-high-order-harmonic-ge] 固态HHG实时演化模拟（TDDFT或半导体布洛赫方程/Houston基，据摘要推断）：量化不同声子振幅与模式下谐波产率、截止阶次的系统变化。
-- 2026-10-10｜r65｜仅简报｜[paper:2024-2307.14090-observation-of-interband-berry-phase-in-laser-driven-crystal] 第一性原理含时模拟（TDDFT）：为实验重构的几何相位与谐波偏振结构提供无参数对照。
-- 2026-10-10｜r65｜仅简报｜[paper:2024-2409.10745-a-snapshot-of-time-dependent-density-functional-theory] 含时密度泛函理论（TDDFT, Runge-Gross/van Leeuwen框架）：本文厘清TDDFT作为含时多体电子动力学的精确原理框架，其全部精度瓶颈集中在交换关联近似上。
-- 2026-10-10｜r66｜仅简报｜[paper:2024-2409.04904-a-meta-generalized-gradient-approximation-based-time-depende] mBSE-f 核（修正 Bethe-Salpeter-TDDFT 核）：以静态余项 f 加裸交换核近似 BSE，在 TDDFT 框架内重现激子峰与局域场效应
-- 2026-10-10｜r66｜仅简报｜[paper:2024-2409.04904-a-meta-generalized-gradient-approximation-based-time-depende] TDDFT 线性响应光吸收：计算复介电函数与吸收谱的直接框架，可与实验光谱逐峰对比
-- 2026-10-10｜r67｜仅简报｜[paper:2022-2204.05290-enhanced-high-order-harmonics-through-periodicity-breaks-fro] 含时密度泛函理论（TDDFT）：在一维链上实时传播强场下电子动力学并计算谐波谱，是识别两种增强机制的基准工具。
-- 2026-10-10｜r67｜仅简报｜[paper:2021-2109.07693-high-order-harmonic-generation-in-semiconductors-driven-at-n] 含时密度泛函理论（td-Kohn-Shan传播）：为Si与金刚石HHG提供从头算谐波谱与能带分辨的强场载流子动力学，可直接对标简化模型。
-- 2026-10-10｜r67｜仅简报｜[paper:2024-2401.12929-unveiling-the-role-of-electron-phonon-scattering-in-dephasin] TDDFT（含时密度泛函理论）：提供无自由参数的完全相干 HHG 基准，证明纯相干动力学无法再现波长依赖的产率标度。
-- 2026-10-11｜r69｜回原文｜[paper:2025-2510.15207-solid-state-high-order-harmonic-generation-emerging-frontier] 含时密度泛函理论（TDDFT）：第一性原理验证谐波谱、偏振与材料依赖，校准紧束缚/二能级模型。
-- 2026-10-11｜r70｜仅简报｜[paper:2019-2603.21549-high-harmonic-generation-from-spin-polarised-defects-in-soli] 含时密度泛函理论（TDDFT）：在含缺陷超胞中传播 Kohn-Sham 态并计算强场偶极/电流，直接给出缺陷对 HHG 谱的调制。
-- 2026-10-11｜r73｜回原文｜[paper:2025-2506.10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi] TDHF/TDDFT 均场传播：在均场多体框架下验证方法对非微扰强场动力学的稳定性与收敛性。
 - 2026-10-11｜r73｜回原文｜[paper:2024-2408.10806-high-purity-valley-polarized-currents-induced-by-bichromatic] 实时含时密度泛函理论（real-time TDDFT）：第一性原理直接模拟双色强场下单层两谷的带间激发与谷分辨电流，给出谷极化纯度的定量结果。
 - 2026-10-16｜r74｜仅简报｜[paper:2024-1809.06264-enhanced-high-order-harmonic-generation-in-donor-doped-band] 含时密度泛函理论（TDDFT）：提供掺杂带隙材料中带隙内杂质态与全谐波谱的第一性原理模拟证据，是量化数个量级增强的核心工具。
 - 2026-10-17｜r75｜仅简报｜[paper:2026-aea1b4-high-harmonic-generation-in-topological-materials-a-comprehe] TDDFT第一性原理模拟：在Bi2Se3等拓扑绝缘体中实现表面态与体相谐波贡献的分离，是检验拓扑特异性的关键理论工具。
@@ -79,6 +69,22 @@ Floquet TI分支仅在石墨烯单一材料、0.8/1.6 eV双色圆偏振实验条
 - 2026-10-18｜r82｜回原文｜[paper:2024-2407.17917-optical-control-of-electrons-in-a-floquet-topological-insula] TDDFT含时密度泛函模拟：第一性原理重现光修饰能带与光电子谱，区分Floquet杂化隙与多光子边带的贡献
 - 2026-10-23｜r87｜仅简报｜[paper:2020-2008.07131-a-real-time-tddft-study-of-femtosecond-laser-driven-monolaye] 实时TDDFT（rt-TDDFT）传播Kohn-Sham轨道：直接给出含时宏观电流的傅里叶谱，同时包含带内与带间HHG通道而无需通道分离假设。
 - 2026-10-23｜r88｜仅简报｜[paper:2025-2502.01258-magnetizing-altermagnets-by-ultrafast-asymmetric-spin-dynami] 实时含时密度泛函理论（RT-TDDFT）：直接模拟线偏激光脉冲下RuO2的飞秒级自旋动力学，给出光致净磁化随时间的完整演化与幅值（约0.2 μB/晶胞）。
+- 2026-10-24｜r89｜仅简报｜[paper:2025-2503.07095-a-real-time-approach-to-frequency-mixing-spectroscopies-appl] 多外场实时TDSE/TDDFT传播：以两束不同频率外场直接驱动时域演化，为非微扰区非线性光学提供了不依赖微扰展开的模拟框架。
+- 2026-10-24｜r90｜仅简报｜[paper:2025-2506.05058-ultrafast-magneto-lattice-dynamics-in-two-dimensional-crsbr] 实时含时密度泛函理论（rt-TDDFT，非共线自旋）：给出时间分辨的磁矩与电子态演化，识别出前20 fs电子驱动退磁阶段的微观来源。
+- 2026-10-24｜r90｜仅简报｜[paper:2025-2506.05058-ultrafast-magneto-lattice-dynamics-in-two-dimensional-crsbr] 电子-离子耦合实时动力学（rt-TDDFT + 核运动）：同时演化电子与晶格自由度，从而把退磁拆分为电子贡献与声子-自旋耦合贡献两个阶段。
+- 2026-10-24｜r91｜仅简报｜[paper:2024-2409.08959-full-minimal-coupling-maxwell-tddft-an-ab-initio-framework-f] Maxwell-TDDFT 自洽耦合传播：时域麦克斯韦方程与 KS-TDDFT 双向耦合，首次以全最小耦合形式实现超越偶极的光-物质第一性原理动力学。
+- 2026-10-24｜r91｜仅简报｜[paper:2024-2409.08959-full-minimal-coupling-maxwell-tddft-an-ab-initio-framework-f] 周期体系 KS 含时传播（octopus 类实空间 TDDFT）：为固体强场响应提供可与解析模型对标的数值实现基础。
+- 2026-10-24｜r91｜仅简报｜[paper:2025-2503.19433-lights-symmetry-asymmetry-and-their-role-in-nonlinear-optics] 实时含时密度泛函理论（RT-TDDFT）模拟：在保持规范与体系对称性的前提下数值验证选择定则、谐波偏振分布与二色信号，桥接对称性理论与实验谐波谱。
+- 2026-10-24｜r91｜回原文｜[paper:2025-2508.12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr] 实时含时密度泛函理论（rt-TDDFT）：第一性原理同时包含带内与带间电流，全谱量化键长—截止能量关系，避免紧束缚/两带模型对能带结构的简化误差。
+- 2026-10-24｜r92｜仅简报｜[paper:2026-2604.06927-development-of-ab-initio-hubbard-parameter-calculation-schem] 时间依赖DFT+U（RT-TDDFT+U, U(t)）：揭示强场动力学中U随屏蔽电子演化，提示非平衡模拟需动态更新在位关联参数。
+- 2026-10-24｜r92｜仅简报｜[paper:2025-2505.09387-technical-review-time-dependent-density-functional-theory-fo] 实时含时密度泛函理论（real-time TDDFT）：周期体系下直接积分时变Kohn-Sham方程，给出硅等晶体强场电子动力学与HHG谱的第一性原理基准。
+- 2026-10-24｜r92｜仅简报｜[paper:2025-2505.09387-technical-review-time-dependent-density-functional-theory-fo] Maxwell-TDDFT多尺度传播耦合：本文指出的缺失环节：单胞微观响应需与宏观相位匹配/传播耦合才能复现实验峰结构，指明多尺度建模方向。
+- 2026-10-24｜r94｜仅简报｜[paper:2018-1711.05783-high-harmonic-generation-in-solids-with-and-without-topologi] 实时 TDDFT（实空间网格、绝热 LDA）：直接模拟强场驱动的有限长一维离子链，给出拓扑/平庸两相的完整谐波谱与产率差异。
+- 2026-10-25｜r95｜仅简报｜[paper:2024-PhysRevB.110.205136-correlation-induced-generation-of-superharmonics-in-the-high] TDDFT实时传播（固体HHG模拟）：实时演化强场驱动下BaTiO3的电流/偶极得到HHG谱，作为无关联核时的对照基准（此时不出现超谐波）。
+- 2026-10-25｜r95｜仅简报｜[paper:2024-PhysRevB.110.205136-correlation-induced-generation-of-superharmonics-in-the-high] DMFT自能导出的TDDFT交换关联核（DFT+DMFT→TDDFT映射）：将动力学平均场的含频局域自能映射为时间非局域XC核，使TDDFT在强场动力学中包含电子关联重整——本文核心技术。
+- 2026-10-25｜r96｜仅简报｜[paper:2024-2104.07366-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol] 含时密度泛函理论（TDDFT + 长程修正交换关联核）：在一维模型固体中同时演化强场能带动力学与电子-空穴相互作用，是重现强束缚激子并观测其对 HHG 调制的关键工具。
+- 2026-10-25｜r97｜仅简报｜[paper:2023-2304.09459-probing-phonon-dynamics-and-electron-phonon-coupling-by-high] 实时含时密度泛函理论（real-time TDDFT）：从第一性原理同时演化电子态与强场响应，无先验模型地给出固体HHG谱及其时间演化。
+- 2026-10-25｜r99｜仅简报｜[paper:2025-2504.01684-an-anisotropic-functional-for-two-dimensional-material-syste] TDDFT光学/含时杂化计算：在正确带隙与交换基础上做含时DFT光学响应，为非线性/强场模拟提供一致框架。
 
 <!-- /methods-settle:v1 -->
 
@@ -94,6 +100,7 @@ Floquet TI分支仅在石墨烯单一材料、0.8/1.6 eV双色圆偏振实验条
 - [[2025-2512_01712-effects-of-zero-point-motion-in-the-high-harmonic-generation]]
 - [[2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma]]
 - [[2109.07693]]
+- [[2304.09459]]
 - [[2307.14090]]
 - [[2401.09884]]
 - [[2401.12929]]
@@ -109,12 +116,30 @@ Floquet TI分支仅在石墨烯单一材料、0.8/1.6 eV双色圆偏振实验条
 - [[2610.19967]]
 - [[66]]
 - [[Berry曲率]]
+- [[CrSb]]
 - [[Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）]]
+- [[HHG in solids with and without topological edge states — Bauer & Hansen (2018)]]
 - [[Many-body enhancement of high-harmonic generation in monolayer MoS2]]
 - [[Nature 626]]
+- [[Probing Phonon Dynamics and Electron-Phonon Coupling by High Harmonic Generation in Solids]]
+- [[TDDFT]]
+- [[TDSE]]
 - [[Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids]]
+- [[dmft]]
+- [[nonlinear-optics]]
+- [[含时密度泛函]]
+- [[圆二色性]]
+- [[实时含时密度泛函理论]]
+- [[库仑关联对单层TMDC高次谐波生成的影响]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[施主掺杂带隙材料中的高次谐波增强]]
+- [[液态水中的高次谐波生成探测核量子涨落]]
 - [[激光驱动晶体中 interband Berry 相位的实验观测（Uzan-Narovlansky et al.]]
 - [[相位匹配]]
+- [[谷极化]]
+- [[载波包络相位]]
+- [[非线性光学]]
+- [[面向阿秒物理的时变密度泛函理论技术综述：从气相到固体]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o"
 type: "papers"
 created: "2026-09-27T00:19:26Z"
-updated: "2026-09-28T05:00:19Z"
+updated: "2026-10-24T11:01:39Z"
 tags: []
-related: ["2608.26099", "量子度规"]
+related: ["2608.26099", "Berry 曲率", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2026-2608.26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,12 +89,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.26099]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +109,14 @@ digest_level: "fulltext"
 **适用边界**：Hofstadter 家族内仅 q 被 4 整除时子格对称性在动量空间存活（更大 q 无闭式前景，候选应在其它二部格点体系寻找）；中间简并超带必须用非阿贝尔 QGT（退化 sector 含零模时阿贝尔分解不适用）；AIII 类在 E_F = 0 无 Chern 不变量（拓扑结论仅对占据最低带成立）；玻色 FCI 的解析理解未解决；曲率/度规起伏的物理后果（FCI 激发隙、量子几何界饱和度修正）未深挖。
 **代表作**：Tesfaye & Eckardt, 四分之一磁通 Harper-Hofstadter 模型的精确解析谱、本征态与量子几何（arXiv:2608.26099）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.26099]]
+- [[Berry 曲率]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

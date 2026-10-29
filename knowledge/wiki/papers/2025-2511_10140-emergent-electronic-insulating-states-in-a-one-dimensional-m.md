@@ -2,9 +2,9 @@
 title: "2025-2511_10140-emergent-electronic-insulating-states-in-a-one-dimensional-m"
 type: "papers"
 created: "2026-08-29T04:47:09Z"
-updated: "2026-10-22T18:56:24Z"
+updated: "2026-10-26T18:55:01Z"
 tags: []
-related: ["2511.10140", "Berry曲率", "Wannier函数", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "能谷电子学", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.10140", "5-11", "Berry曲率", "DFT计算", "Floquet能带工程", "Mott绝缘体", "Mott转变", "TMD异质结", "Wannier函数", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "强场高次谐波", "电荷密度波", "相干声子", "能谷电子学", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.10140-emergent-electronic-insulating-states-in-a-one-dimensional-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -195,13 +195,24 @@ merged_from: ["wiki/papers/2511.10140.md"]
 ## 关联概念
 
 - [[2511.10140]]
+- [[5-11]]
 - [[Berry曲率]]
+- [[DFT计算]]
+- [[Floquet能带工程]]
+- [[Mott绝缘体]]
+- [[Mott转变]]
+- [[TMD异质结]]
 - [[Wannier函数]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
 - [[电荷密度波]]
+- [[相干声子]]
 - [[能谷电子学]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

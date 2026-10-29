@@ -2,9 +2,9 @@
 title: "2026-2607_04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag"
 type: "papers"
 created: "2026-09-26T23:59:36Z"
-updated: "2026-10-22T18:56:42Z"
+updated: "2026-10-24T11:00:54Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
+related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2607.04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,9 +119,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

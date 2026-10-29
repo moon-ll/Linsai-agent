@@ -2,9 +2,9 @@
 title: "空间色散光伏效应作为量子几何张量的探针"
 type: "papers"
 created: "2026-10-14T10:52:44Z"
-updated: "2026-10-14T10:54:31Z"
+updated: "2026-10-26T18:55:20Z"
 tags: ["光伏效应", "量子几何张量", "量子度规", "Berry曲率", "MoTe2", "非线性光学", "中心对称晶体", "空间色散"]
-related: ["Berry curvature", "T'-MoTe2", "Weyl半金属", "photogalvanic effect", "pump-probe", "quantum geometric tensor", "quantum metric", "二阶非线性响应", "强场超快", "强场超快探测", "量子度规", "高次谐波产生"]
+related: ["Berry curvature", "Berry 曲率", "T'-MoTe2", "Weyl半金属", "photogalvanic effect", "pump-probe", "quantum geometric tensor", "quantum metric", "二阶非线性响应", "强场泵浦-探测", "强场超快", "强场超快探测", "强场驱动", "量子几何", "量子几何张量", "量子度规", "高次谐波产生", "高次谐波产生(HHG)"]
 source_raw: "2026-2609.38102-spatially-dispersive-photogalvanic-effects-as-a-probe-of-qua.md"
 growth_stage: "seedling"
 confidence: 0.55
@@ -60,22 +60,6 @@ review_status: "pending"
 - arXiv ID:2609.38102
 - 蒸馏时间:2026-10-14T10:52:44T
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature]]
-- [[T'-MoTe2]]
-- [[Weyl半金属]]
-- [[photogalvanic effect]]
-- [[pump-probe]]
-- [[quantum geometric tensor]]
-- [[quantum metric]]
-- [[二阶非线性响应]]
-- [[强场超快]]
-- [[强场超快探测]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +79,26 @@ review_status: "pending"
 **适用边界**：摘要级来源（confidence 0.55），空间色散 q 的阶次/响应函数显式形式/信号强度估算未给出；与 THz 发射、SHG-CD、shift current 等已有 QGT 测量法的信号大小与对称性要求对比缺失；T'-MoTe₂ 相变类型（结构/拓扑/CDW）与驱动手段未明；弱场二阶 vs 强场非微扰区的相干破坏差别为组内最关心的开放问题。
 **代表作**：arXiv:2609.38102 (2026), Spatially dispersive photogalvanic effects as a probe of quantum geometric tensor
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature]]
+- [[Berry 曲率]]
+- [[T'-MoTe2]]
+- [[Weyl半金属]]
+- [[photogalvanic effect]]
+- [[pump-probe]]
+- [[quantum geometric tensor]]
+- [[quantum metric]]
+- [[二阶非线性响应]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生(HHG)]]
+<!-- /linsai-wikilinks -->

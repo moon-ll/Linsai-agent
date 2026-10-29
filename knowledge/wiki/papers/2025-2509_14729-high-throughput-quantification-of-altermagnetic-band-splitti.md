@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_14729-high-throughput-quantification-of-altermagnetic-band-splitti"
 type: "papers"
 created: "2026-09-25T19:59:24Z"
-updated: "2026-09-26T04:59:02Z"
+updated: "2026-10-26T10:57:37Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["CrSb", "arpes", "交变磁体", "强场超快", "强场驱动", "自旋劈裂"]
 source_raw: "2025-2509.14729-high-throughput-quantification-of-altermagnetic-band-splitti.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 高通量定量筛选交变磁自旋劈裂材料
@@ -74,13 +70,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -98,3 +87,14 @@ digest_level: "fulltext"
 **适用边界**：不含 SOC 的非相对论基线（重元素化合物 SOC 可能改变结论）；强制共线化对非共线磁结构为近似；门槛 26 meV 对应室温的选择性约定。
 **代表作**：本文（arXiv:2509.14729）；工具链：amcheck + Spglib + VASP + httk
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

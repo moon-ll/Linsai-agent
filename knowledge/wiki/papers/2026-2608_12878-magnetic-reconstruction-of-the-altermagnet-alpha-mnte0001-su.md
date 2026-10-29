@@ -1,22 +1,16 @@
 ---
-
-
 title: "Magnetic reconstruction of the altermagnet alpha-MnTe(0001) surface driven by ligand holes"
 type: "papers"
 created: "2026-08-28T10:24:43Z"
-updated: "2026-09-26T05:00:29Z"
+updated: "2026-10-26T10:59:06Z"
 tags: ["交变磁体", "MnTe", "surface-magnetism", "magnetic-reconstruction", "first-principles", "ligand-hole", "ultrafast-magnetism"]
-related: ["altermagnetism", "arpes", "ligand-hole-mechanism", "pump-probe", "strong-field-optical-probe", "surface-magnetic-reconstruction", "ultrafast-order-parameter-readout", "强场超快"]
+related: ["TDDFT", "altermagnetism", "arpes", "ligand-hole-mechanism", "pump-probe", "strong-field-optical-probe", "surface-magnetic-reconstruction", "ultrafast-order-parameter-readout", "强场超快", "自旋劈裂"]
 source_raw: "2026-2608.12878-magnetic-reconstruction-of-the-altermagnet-alpha-mnte0001-su.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # Magnetic reconstruction of the altermagnet alpha-MnTe(0001) surface driven by ligand holes
@@ -57,18 +51,6 @@ review_status: "pending"
 - 原始材料：2026-2608.12878-magnetic-reconstruction-of-the-altermagnet-alpha-mnte0001-su.md
 - 蒸馏时间：2026-08-28T10:24:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[altermagnetism]]
-- [[arpes]]
-- [[ligand-hole-mechanism]]
-- [[pump-probe]]
-- [[strong-field-optical-probe]]
-- [[surface-magnetic-reconstruction]]
-- [[ultrafast-order-parameter-readout]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +61,18 @@ review_status: "pending"
 **适用边界**：题录级薄页（71 行、digest_level=none、confidence 0.65），DFT 泛函选择/铁磁层厚度剖面/表面磁性转变温度均未在页面给出、不虚构；若表面铁磁层真实存在，则 ARPES 自旋劈裂可能是表面铁磁 + 体相交变的混合信号、SHG（对 TRS 破缺最敏感）可能被铁磁终结层'欺骗'——交变磁实验文献的普遍隐忧；光激发下配体空穴瞬态重整能否翻转表面磁性（全光表面磁性开关）待非绝热 TDDFT 验算。
 **代表作**：Tanaka & Gohda（arXiv:2608.12878）。警示价值：几乎所有交变磁薄膜/异质结实验测的都是表面贡献占主导的响应——THz/mid-IR pump-probe 信号会有'铁磁先响应、交变磁后响应'的双时间常数结构，样品须显式表征表面终结层磁性（极化中子反射/磁二色性）；配体空穴可用 XUV transient absorption 时间分辨追踪。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[altermagnetism]]
+- [[arpes]]
+- [[ligand-hole-mechanism]]
+- [[pump-probe]]
+- [[strong-field-optical-probe]]
+- [[surface-magnetic-reconstruction]]
+- [[ultrafast-order-parameter-readout]]
+- [[强场超快]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

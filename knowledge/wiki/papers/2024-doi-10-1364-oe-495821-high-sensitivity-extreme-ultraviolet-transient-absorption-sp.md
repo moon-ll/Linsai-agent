@@ -2,9 +2,9 @@
 title: "2024-doi-10-1364-oe-495821-high-sensitivity-extreme-ultraviolet-transient-absorption-sp"
 type: "papers"
 created: "2026-09-26T21:45:56Z"
-updated: "2026-10-03T10:55:30Z"
+updated: "2026-10-24T10:57:07Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "瞬态吸收光谱", "自由电子激光"]
+related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "瞬态吸收光谱", "瞬态量子相位", "自由电子激光"]
 source_raw: "2024-doi-10-1364-oe-495821-high-sensitivity-extreme-ultraviolet-transient-absorption-sp.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,5 +87,6 @@ digest_level: "abstract"
 - [[pump-probe]]
 - [[强场超快]]
 - [[瞬态吸收光谱]]
+- [[瞬态量子相位]]
 - [[自由电子激光]]
 <!-- /linsai-wikilinks -->

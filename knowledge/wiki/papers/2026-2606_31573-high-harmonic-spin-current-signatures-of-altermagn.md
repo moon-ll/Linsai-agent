@@ -1,24 +1,18 @@
 ---
-
-
 title: "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"
 type: "papers"
 created: "2026-08-21T04:50:14Z"
-updated: "2026-09-26T05:00:09Z"
+updated: "2026-10-26T10:58:47Z"
 tags: ["高次谐波", "自旋流", "交变磁", "自旋群对称性", "HHG光谱学", "动力学选择定则"]
-related: ["2606.31573", "arpes", "交变磁态(altermagnet)", "强场超快", "强场超快光学", "电荷流谐波vs自旋流谐波", "自旋点群(SPG)", "自旋电子学动力学探测", "高次谐波选择定则"]
+related: ["2606.31573", "CrSb", "arpes", "quantum metric", "交变磁态(altermagnet)", "强场超快", "强场超快光学", "电荷流谐波vs自旋流谐波", "相干声子", "自旋劈裂", "自旋点群(SPG)", "自旋电子学动力学探测", "量子几何", "高次谐波选择定则"]
 source_raw: "2026-2606.31573-high-harmonic-spin-current-signatures-of-altermagn.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:49Z"
 merged_from: ["wiki/papers/2606.31573.md"]
-
-
 ---
 
 # 高次谐波自旋流作为交变磁自旋群对称性的动力学探针
@@ -158,19 +152,6 @@ This paper is directly relevant to Lin Sai's core interest in using HHG spectros
 - [arXiv 2606.31573](https://arxiv.org/abs/2606.31573)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.31573]]
-- [[arpes]]
-- [[交变磁态(altermagnet)]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[电荷流谐波vs自旋流谐波]]
-- [[自旋点群(SPG)]]
-- [[自旋电子学动力学探测]]
-- [[高次谐波选择定则]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -189,3 +170,22 @@ This paper is directly relevant to Lin Sai's core interest in using HHG spectros
 **适用边界**：weak-SOC 极限（SOC 强时 SPG 与磁性点群趋同、方法优势消失）；minimal D4h d 波模型（真实 RuO2/CrSb/MnTe 多带/SOC 修正/晶体破缺未验证）；自旋流谐波的探测方案未建立（需 altermagnet/强 SOC 金属界面的自旋-电荷转换张量理论，作者明示留作后续）；二元判据（无量化谐波强度比）；超快激发对 SPG 的瞬态破坏未探讨。
 **代表作**：自旋流 HHG 对称性探针理论（Mizuno，本文）；选择定则波长无关（800 nm 与中红外同样成立），可在 RuO2/Pt 反自旋霍尔几何检验 modulo-4 位移。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.31573]]
+- [[CrSb]]
+- [[arpes]]
+- [[quantum metric]]
+- [[交变磁态(altermagnet)]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[电荷流谐波vs自旋流谐波]]
+- [[相干声子]]
+- [[自旋劈裂]]
+- [[自旋点群(SPG)]]
+- [[自旋电子学动力学探测]]
+- [[量子几何]]
+- [[高次谐波选择定则]]
+<!-- /linsai-wikilinks -->

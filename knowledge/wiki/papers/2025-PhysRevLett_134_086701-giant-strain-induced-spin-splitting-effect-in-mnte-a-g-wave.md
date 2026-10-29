@@ -1,18 +1,16 @@
 ---
-
 title: "2025-PhysRevLett_134_086701-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave"
 type: "papers"
 created: "2026-09-25T18:49:23Z"
-updated: "2026-09-26T04:59:19Z"
+updated: "2026-10-26T10:57:59Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快"]
+related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "相干声子", "自旋劈裂"]
 source_raw: "2025-PhysRevLett.134.086701-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -61,14 +59,6 @@ digest_level: "abstract"
   - 原始材料：2025-PhysRevLett.134.086701-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave.md
   - 蒸馏时间：2026-09-25T18:49:09Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +75,14 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'不得据摘要外推'），劈裂具体量级（meV 还是 eV）、应变百分比、计算/实验手段（DFT/ARPES/输运）均未给出；应变诱导劈裂的时间尺度与可逆性（弹性可逆响应 vs 伴随结构相变）未知——决定能否超快开关；'电流无自旋极化'被打破的具体对称性破缺路径需正文厘清；皮秒应变脉冲/非平衡载流子条件下是否仍成立、是否被热涨落淹没未验证。
 **代表作**：Giant strain-induced spin splitting effect in MnTe: a g-wave altermagnetic semiconductor（PRL 134, 086701, 2025，deepxiv 0.93）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[相干声子]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

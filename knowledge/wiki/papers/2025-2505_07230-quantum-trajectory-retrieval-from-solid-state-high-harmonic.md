@@ -2,9 +2,9 @@
 title: "2025-2505_07230-quantum-trajectory-retrieval-from-solid-state-high-harmonic"
 type: "papers"
 created: "2026-08-29T06:04:16Z"
-updated: "2026-09-28T04:58:48Z"
+updated: "2026-10-25T19:00:19Z"
 tags: []
-related: ["强场超快", "瞬态吸收光谱", "莫尔超晶格", "贝里相位"]
+related: ["Berry 曲率", "强场超快", "强场驱动", "相干控制", "瞬态吸收光谱", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2025-2505.07230-quantum-trajectory-retrieval-from-solid-state-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,8 +124,13 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
 - [[瞬态吸收光谱]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

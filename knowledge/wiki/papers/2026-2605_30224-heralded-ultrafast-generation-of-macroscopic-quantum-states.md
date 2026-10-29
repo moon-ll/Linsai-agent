@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：BSV 单次正交分量测量 heralded 阿秒制备宏观物质量子态（Dicke 态）"
 type: "papers"
 created: "2026-08-16T13:41:32Z"
-updated: "2026-09-26T04:59:59Z"
+updated: "2026-10-25T19:03:38Z"
 tags: ["BSV", "Dicke态", "宏观量子态", "heralded态制备", "阿秒物理", "单次零拍探测", "测量背作用"]
-related: ["BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "测量诱导量子态制备", "超辐射", "量子光强场相互作用"]
+related: ["BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "强场超快", "明亮压缩真空", "测量诱导量子态制备", "超辐射", "量子光强场相互作用"]
 source_raw: "2026-2605.30224-heralded-ultrafast-generation-of-macroscopic-quantum-states.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读：BSV 单次正交分量测量 heralded 阿秒制备宏观物质量子态（Dicke 态）
@@ -58,17 +52,6 @@ review_status: "pending"
 ## 来源
 - 原始材料：2026-2605.30224-heralded-ultrafast-generation-of-macroscopic
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG]]
-- [[NSFC-强场超快]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[强场超快]]
-- [[测量诱导量子态制备]]
-- [[超辐射]]
-- [[量子光强场相互作用]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +62,17 @@ review_status: "pending"
 **适用边界**：页面为题录级薄页（作者自注'原文未读，基于标题+一句话摘要的最小重建'），无任何定量参数（成功率/保真度/BSV 能量/压缩量均缺），本卡不虚构；'阿秒制备'的严格定义、介质具体形态（原子系综/量子点/固体价带）、HHG 强电离工况下二能级描述适用性均未确定。
 **代表作**：本页题录（arXiv 2605.30224，BSV heralded 宏观量子态阿秒制备）。与 general-bsv-driven-hhg-quantum-20260726 课题直接互链：BSV 量子统计写入物质的主动制备端。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动HHG]]
+- [[NSFC-强场超快]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[亮压缩真空]]
+- [[强场超快]]
+- [[明亮压缩真空]]
+- [[测量诱导量子态制备]]
+- [[超辐射]]
+- [[量子光强场相互作用]]
+<!-- /linsai-wikilinks -->

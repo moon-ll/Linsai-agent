@@ -2,9 +2,9 @@
 title: "固体高次谐波产生的粒子与波动双视角（HUST综述）"
 type: "papers"
 created: "2026-10-04T04:50:12Z"
-updated: "2026-10-04T04:54:14Z"
+updated: "2026-10-25T18:57:49Z"
 tags: ["固体HHG", "综述", "重碰模型", "Huygens-Fresnel", "强场超快", "Rep. Prog. Phys."]
-related: ["Bragg散射", "pump-probe", "三步模型", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场近似", "电子-空穴重碰图像", "能带间与能带内谐波", "高次谐波产生"]
+related: ["Berry 曲率", "Bragg散射", "TDDFT", "pump-probe", "三步模型", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场近似", "电子-空穴重碰图像", "能带间与能带内谐波", "高次谐波产生"]
 source_raw: "2023-2306.10001-high-harmonic-generation-in-solids-particle-and-wave-perspec.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -50,21 +50,6 @@ review_status: "pending"
 - 原始材料：2023-2306.10001-high-harmonic-generation-in-solids-particle-and-wave-perspec.md
 - 蒸馏时间：2026-10-04T04:50:12Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Bragg散射]]
-- [[pump-probe]]
-- [[三步模型]]
-- [[固体HHG]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[强场近似]]
-- [[电子-空穴重碰图像]]
-- [[能带间与能带内谐波]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +67,21 @@ review_status: "pending"
 **适用边界**：两种图像在什么条件下预测相同/发散缺乏统一可计算判据（后续工作最有抓手处）；Huygens-Fresnel 框架'次波源'的精确定义（跃迁偶极矩/传播子/two-point correlation function？——不同选择直接改变谱预测）未完全收口；拓扑材料/非平庸 Berry 曲率体系的 HHG 是否波动图像仍是最佳语言未充分展开；与 Lewenstein 模型对应的固体严格可解 closed-form 解析缺位（图像层级进展、离定量预言有距离）；区分 interband/intraband 贡献的直接测量方案未形成黄金标准。
 **代表作**：兰鹏飞/陆培祥团队, 固体高次谐波产生的粒子与波动双视角（Rep. Prog. Phys. 综述；arXiv:2306.10001）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Bragg散射]]
+- [[TDDFT]]
+- [[pump-probe]]
+- [[三步模型]]
+- [[固体HHG]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[强场近似]]
+- [[电子-空穴重碰图像]]
+- [[能带间与能带内谐波]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

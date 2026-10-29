@@ -2,9 +2,9 @@
 title: "2024-2411_03137-review-advances-in-solid-state-high-harmonic-generation-from"
 type: "papers"
 created: "2026-09-27T18:50:43Z"
-updated: "2026-10-03T10:55:29Z"
+updated: "2026-10-24T10:56:56Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "强关联体系", "强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "强关联体系", "强场超快", "强场驱动", "瞬态量子相位", "量子几何"]
 source_raw: "2024-2411.03137-review-advances-in-solid-state-high-harmonic-generation-from.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -227,4 +227,7 @@ digest_level: "fulltext"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

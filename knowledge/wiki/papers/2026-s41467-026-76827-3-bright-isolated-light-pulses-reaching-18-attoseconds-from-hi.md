@@ -2,9 +2,9 @@
 title: "2026-s41467-026-76827-3-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi"
 type: "papers"
 created: "2026-09-26T23:37:22Z"
-updated: "2026-10-11T10:53:35Z"
+updated: "2026-10-25T19:05:48Z"
 tags: []
-related: ["Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers", "general-attosecond-streaking-20260822", "啁啾脉冲放大", "强场超快", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers", "general-attosecond-streaking-20260822", "啁啾脉冲放大", "孤立阿秒脉冲", "强场超快", "载波包络相位", "阿秒条纹相机", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-s41467-026-76827-3-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,8 +92,11 @@ digest_level: "abstract"
 - [[Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers]]
 - [[general-attosecond-streaking-20260822]]
 - [[啁啾脉冲放大]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[载波包络相位]]
 - [[阿秒条纹相机]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

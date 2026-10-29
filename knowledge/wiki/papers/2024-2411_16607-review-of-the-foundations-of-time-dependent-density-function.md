@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2411_16607-review-of-the-foundations-of-time-dependent-density-function"
 type: "papers"
 created: "2026-09-26T14:42:46Z"
-updated: "2026-09-27T04:58:10Z"
+updated: "2026-10-25T18:59:11Z"
 tags: []
-related: ["交变磁体", "强场超快", "高次谐波产生"]
+related: ["TDDFT", "交变磁体", "强场电离", "强场超快", "强场驱动", "量子几何", "高次谐波产生"]
 source_raw: "2024-2411.16607-review-of-the-foundations-of-time-dependent-density-function.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Review of the foundations of time-dependent density-functional theory（TDDFT 理论基础批判性综述）
@@ -83,13 +79,6 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read），arXiv:2411.16607v1；正文在"IV.C Time-dependent radical KS scheme"处截断，该节及第 V 节（总结）内容未能覆盖
   - 元数据疑点：frontmatter 作者（M. Ruggenthaler, D. Bauer）与全文署名（J. Schirmer）不一致，无法核实，已原样标注
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -100,3 +89,15 @@ digest_level: "fulltext"
 **适用边界**：纯理论批判分析（无数值演示）；rKS 方案为分析工具（非实用变分方案）；结论限绝热近似与非简并基态框架。
 **代表作**：本文（arXiv:2411.16607）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[交变磁体]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

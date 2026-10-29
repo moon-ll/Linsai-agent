@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-doi-10-1088-1674-1056-ae3474-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-09-25T21:13:15Z"
-updated: "2026-09-26T05:00:41Z"
+updated: "2026-10-25T19:05:45Z"
 tags: []
-related: ["FROG", "key-transient-quantum-phase-optical-20260726", "强场超快", "阿秒条纹相机"]
+related: ["FROG", "key-transient-quantum-phase-optical-20260726", "孤立阿秒脉冲", "强场超快", "瞬态量子相位", "阿秒条纹相机"]
 source_raw: "2026-doi-10-1088-1674-1056-ae3474-autocorrelation-based-convolutional-neural-network-for-recon.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.1088/1674-1056/ae3474"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -63,14 +59,6 @@ digest_level: "abstract"
   - 原始材料：2026-doi-10-1088-1674-1056-ae3474-autocorrelation-based-convolutional-neural-network-for-recon.md
   - 蒸馏时间：2026-09-25T21:12:50Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +76,14 @@ digest_level: "abstract"
 **适用边界**：摘要级信息：网络结构/训练数据规模/噪声模型细节未给出；自相关操作丢失的自由度（绝对相位、光谱绝对强度）如何补偿未说明；极低信噪比与不同光子能量/脉宽下的泛化能力待核实。
 **代表作**：Chinese Physics B 条纹谱重建（Hollm et al., 本文，摘要级）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[孤立阿秒脉冲]]
+- [[强场超快]]
+- [[瞬态量子相位]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

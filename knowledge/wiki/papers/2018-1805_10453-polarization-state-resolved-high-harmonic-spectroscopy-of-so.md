@@ -2,9 +2,9 @@
 title: "2018-1805_10453-polarization-state-resolved-high-harmonic-spectroscopy-of-so"
 type: "papers"
 created: "2026-08-29T16:48:10Z"
-updated: "2026-09-28T04:58:05Z"
+updated: "2026-10-25T18:57:10Z"
 tags: []
-related: ["dmft", "三步模型", "固体高次谐波", "莫尔超晶格"]
+related: ["TDDFT", "dmft", "quantum metric", "三步模型", "固体高次谐波", "孤立阿秒脉冲", "强场驱动", "莫尔超晶格", "谷极化", "量子几何"]
 source_raw: "2018-1805.10453-polarization-state-resolved-high-harmonic-spectroscopy-of-so.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -220,8 +220,14 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDDFT]]
 - [[dmft]]
+- [[quantum metric]]
 - [[三步模型]]
 - [[固体高次谐波]]
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

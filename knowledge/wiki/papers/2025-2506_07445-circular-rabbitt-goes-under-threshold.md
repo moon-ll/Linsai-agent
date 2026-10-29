@@ -2,9 +2,9 @@
 title: "2025-2506_07445-circular-rabbitt-goes-under-threshold"
 type: "papers"
 created: "2026-08-29T10:44:40Z"
-updated: "2026-10-10T10:54:32Z"
+updated: "2026-10-25T19:00:27Z"
 tags: []
-related: ["2506.07445", "Berry曲率", "RABBITT", "general-mos2-20260905", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2506.07445", "Berry曲率", "RABBIT", "RABBITT", "TDSE", "general-mos2-20260905", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "阿秒脉冲串", "高次谐波产生"]
 source_raw: "2025-2506.07445-circular-rabbitt-goes-under-threshold.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -218,9 +218,15 @@ cuRABBITT+彩虹分析实现在扩展光电子能量范围（~0-15 eV）内的�
 
 - [[2506.07445]]
 - [[Berry曲率]]
+- [[RABBIT]]
 - [[RABBITT]]
+- [[TDSE]]
 - [[general-mos2-20260905]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[阿秒脉冲串]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

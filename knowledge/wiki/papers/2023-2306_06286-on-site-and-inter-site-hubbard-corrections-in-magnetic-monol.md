@@ -2,9 +2,9 @@
 title: "FePS3/CrI3 中 Hubbard 修正的现场与跨场效应：Botti 2023 精读"
 type: "papers"
 created: "2026-09-29T04:51:35Z"
-updated: "2026-09-29T04:58:05Z"
+updated: "2026-10-26T10:56:31Z"
 tags: ["DFT+U+V", "2D磁性", "FePS3", "CrI3", "电子结构", "声子", "强场超快关联"]
-related: ["Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "dmft", "general-berry-mnps3-rashba-20260816", "反铁磁序", "强场超快", "磁振子-声子耦合", "超快退磁", "高次谐波产生", "高次谐波产生HHG"]
+related: ["Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "dmft", "general-berry-mnps3-rashba-20260816", "反铁磁序", "强场超快", "强场驱动", "相干声子", "磁振子-声子耦合", "自旋劈裂", "超快退磁", "高次谐波产生", "高次谐波产生HHG"]
 source_raw: "2023-2306.06286-on-site-and-inter-site-hubbard-corrections-in-magnetic-monol.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,21 +55,6 @@ review_status: "pending"
 - 关联项目：NSFC-强场超快；引用提案：general-berry-mnps3-rashba-20260816
 - 蒸馏时间：2026-09-29T04:51:35Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba自旋轨道耦合]]
-- [[dmft]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[反铁磁序]]
-- [[强场超快]]
-- [[磁振子-声子耦合]]
-- [[超快退磁]]
-- [[高次谐波产生]]
-- [[高次谐波产生HHG]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +71,22 @@ review_status: "pending"
 **适用边界**：最优 U、V 参数是否在不同磁相（顺磁↔有序）下保持不变未确认（强场实验恰在相变附近驱动，参数漂移需搞清）；是否含 SOC 结果未明（CrI₃ 中 I 的强 SOC 若未纳入，磁各向异性能与磁振子带可能出错）；声子谱对比是否区分磁振子-声子混合模式未确认；与 SCAN+rVV10、DFT+DMFT 等高级方法的基准对比缺失（可移植性待评估）。
 **代表作**：Botti 等, On-site and inter-site Hubbard corrections in magnetic monolayers（FePS₃/CrI₃，PBEsol+U+V，arXiv:2306.06286，2023）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba自旋轨道耦合]]
+- [[dmft]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[反铁磁序]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[磁振子-声子耦合]]
+- [[自旋劈裂]]
+- [[超快退磁]]
+- [[高次谐波产生]]
+- [[高次谐波产生HHG]]
+<!-- /linsai-wikilinks -->

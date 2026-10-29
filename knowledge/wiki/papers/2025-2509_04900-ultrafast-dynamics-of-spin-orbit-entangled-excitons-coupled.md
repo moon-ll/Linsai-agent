@@ -2,9 +2,9 @@
 title: "2025-2509_04900-ultrafast-dynamics-of-spin-orbit-entangled-excitons-coupled"
 type: "papers"
 created: "2026-09-25T20:17:26Z"
-updated: "2026-09-28T04:59:02Z"
+updated: "2026-10-24T10:58:21Z"
 tags: []
-related: ["2509.04900", "MnPS3", "general-berry-mnps3-rashba-20260816"]
+related: ["2509.04900", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "量子几何"]
 source_raw: "2025-2509.04900-ultrafast-dynamics-of-spin-orbit-entangled-excitons-coupled.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -118,4 +118,6 @@ digest_level: "fulltext"
 - [[2509.04900]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[强场驱动]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Odd-Parity Magnons：圆偏振光驱动反铁磁体中的奇宇称磁振子研究"
 type: "papers"
 created: "2026-10-16T10:51:02Z"
-updated: "2026-10-16T10:54:27Z"
+updated: "2026-10-26T04:57:40Z"
 tags: ["odd-parity-magnons", "反铁磁体", "MnPS3", "圆偏振光", "时间反演对称性破缺", "磁振子分裂", "f-wave", "强场超快", "deepxiv-论文库"]
-related: ["Berry 曲率", "MnPS3", "Rashba 效应", "pump-probe", "反铁磁自旋电子学", "圆偏振泵浦-探测", "强场超快", "拓扑绝缘体", "时间反演对称性", "磁振子能带拓扑"]
+related: ["Berry 曲率", "MnPS3", "Rashba 效应", "pump-probe", "反铁磁自旋电子学", "圆偏振泵浦-探测", "强场超快", "强场高次谐波", "拓扑绝缘体", "时间反演对称性", "时间反演对称性破缺", "磁振子能带拓扑", "赝磁场"]
 source_raw: "2025-2505.31411-odd-parity-magnons.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -111,20 +111,6 @@ review_status: "pending"
 - 关联提案：general-berry-mnps3-rashba-20260816
 - 蒸馏时间：2026-10-16T10:51:02Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry 曲率]]
-- [[MnPS3]]
-- [[Rashba 效应]]
-- [[pump-probe]]
-- [[反铁磁自旋电子学]]
-- [[圆偏振泵浦-探测]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[时间反演对称性]]
-- [[磁振子能带拓扑]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -135,3 +121,21 @@ review_status: "pending"
 **适用边界**：纯理论预言（无实验验证）；f-wave 分裂能标未估计（若仅 μeV 量级则现有 INS/RIXS 分辨率存疑）；驱动为 Floquet 稳态还是瞬态脉冲未定，加热效应未评估；单层 MnPS₃ 微观参数（Néel 温度/DM 相互作用）对奇宇称'纯度'的影响未明；Gilbert 衰减/耗散未考虑。
 **代表作**：arXiv:2505.31411
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[Rashba 效应]]
+- [[pump-probe]]
+- [[反铁磁自旋电子学]]
+- [[圆偏振泵浦-探测]]
+- [[强场超快]]
+- [[强场高次谐波]]
+- [[拓扑绝缘体]]
+- [[时间反演对称性]]
+- [[时间反演对称性破缺]]
+- [[磁振子能带拓扑]]
+- [[赝磁场]]
+<!-- /linsai-wikilinks -->

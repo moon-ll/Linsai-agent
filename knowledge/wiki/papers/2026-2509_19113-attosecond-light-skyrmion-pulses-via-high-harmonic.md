@@ -2,9 +2,9 @@
 title: "2026-2509_19113-attosecond-light-skyrmion-pulses-via-high-harmonic"
 type: "papers"
 created: "2026-08-29T17:45:48Z"
-updated: "2026-09-28T04:59:26Z"
+updated: "2026-10-25T19:02:25Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
-related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "2602.16454", "Attosecond Light Skyrmion Pulses via High Harmonic Generation", "Edge states and quantum optical high-harmonic generation from topological insulators", "强场超快", "相位匹配", "自由电子激光", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "2602.16454", "Attosecond Light Skyrmion Pulses via High Harmonic Generation", "Edge states and quantum optical high-harmonic generation from topological insulators", "quantum metric", "强场超快", "强场驱动", "相位匹配", "自由电子激光", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
 source_raw: "2026-2509.19113-attosecond-light-skyrmion-pulses-via-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -194,23 +194,6 @@ Gap: 光学 skyrmion (把场的空间域映射到偏振 Poincare 球的拓扑构
 - [arXiv 2509.19113](https://arxiv.org/abs/2509.19113)
 - 导入自 hermes 深度分析（2026-09-24T15:00:10Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon]]
-- [[2408.03105]]
-- [[2410.15503]]
-- [[2602.16454]]
-- [[Attosecond Light Skyrmion Pulses via High Harmonic Generation]]
-- [[Edge states and quantum optical high-harmonic generation from topological insulators]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[自由电子激光]]
-- [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
-- [[贝里相位]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -227,3 +210,26 @@ Gap: 光学 skyrmion (把场的空间域映射到偏振 Poincare 球的拓扑构
 **适用边界**：页面提取限方法框架开头（Skyrmion 拓扑特征数值在后续）；TSM 无限薄靶近似。
 **代表作**：本文（arXiv:2509.19113）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon]]
+- [[2408.03105]]
+- [[2410.15503]]
+- [[2602.16454]]
+- [[Attosecond Light Skyrmion Pulses via High Harmonic Generation]]
+- [[Edge states and quantum optical high-harmonic generation from topological insulators]]
+- [[quantum metric]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[自由电子激光]]
+- [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]
+- [[贝里相位]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+- [[高次谐波光谱学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2407_19421-improved-physics-informed-neural-network-in-mitigating-gradi"
 type: "papers"
 created: "2026-09-18T11:04:39Z"
-updated: "2026-10-03T04:53:51Z"
+updated: "2026-10-25T18:58:43Z"
 tags: []
-related: ["PINN（物理信息神经网络）", "general-quantum-geometry-inversion-20260726", "强场超快"]
+related: ["PINN（物理信息神经网络）", "TDSE", "general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2024-2407.19421-improved-physics-informed-neural-network-in-mitigating-gradi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -59,13 +59,6 @@ digest_level: "abstract"
   - 原始材料：2024-2407.19421-improved-physics-informed-neural-network-in-mitigating-gradi.md
   - 蒸馏时间：2026-09-18T11:04:05Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[PINN（物理信息神经网络）]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +75,12 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'仅一行结论性陈述，不足以支撑任何方法选型决策'），'I'的具体机制（自适应权重/梯度均衡/新激活函数/归一化）未给；测试的 PDE 与算例清单、误差范数与基线配置未明；'无额外开销'指训练还是推理成本、批量/网络规模/迭代数是否一致未说明；是否在高频振荡或刚性源项方程（强场 TDSE 类似物）上验证过未知；与 NTK 平衡/自适应损失权重等已有梯度修复路线的优劣未比较。
 **代表作**：I-PINN: Improved physics-informed neural network in mitigating gradient-related failures（arXiv:2407.19421，2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[PINN（物理信息神经网络）]]
+- [[TDSE]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

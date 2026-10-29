@@ -2,9 +2,9 @@
 title: "量子Fisher信息（QFI）分析"
 type: "methods"
 created: "2026-10-09T20:02:26Z"
-updated: "2026-10-10T03:21:56Z"
+updated: "2026-10-24T04:54:36Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["强场电离"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.5
@@ -41,5 +41,5 @@ QFI是信息论精度下界而非具体测量方案，实际方案须逼近该�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场电离]]
 <!-- /linsai-wikilinks -->

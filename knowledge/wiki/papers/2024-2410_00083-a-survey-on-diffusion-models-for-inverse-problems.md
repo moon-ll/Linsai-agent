@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2410_00083-a-survey-on-diffusion-models-for-inverse-problems"
 type: "papers"
 created: "2026-09-26T13:01:03Z"
-updated: "2026-09-27T04:58:08Z"
+updated: "2026-10-24T10:56:48Z"
 tags: []
-related: ["2410.00083"]
+related: ["2410.00083", "强场驱动", "量子几何"]
 source_raw: "2024-2410.00083-a-survey-on-diffusion-models-for-inverse-problems.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # A Survey on Diffusion Models for Inverse Problems — 扩散模型求解逆问题综述
@@ -93,11 +89,6 @@ digest_level: "fulltext"
   - arXiv:2410.00083v1 [cs.LG]（Daras et al. 2024，UT Austin / KAIST / Sony AI / Google）
   - 注：本次注入全文在 §3.1.2 后截断，§3.2–§3.5（变分推断、CSGM、渐近精确方法、潜空间专节）仅依据目录、表 1 与引言描述转述，未逐节深读。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.00083]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -114,3 +105,11 @@ digest_level: "fulltext"
 **适用边界**：综述性分类学（无统一数值基准表）；各方法近似式成立条件随测量算子性质而异（如 Score-SDE 要求 A 正交、DPS 首个支持非线性）。
 **代表作**：本文（arXiv:2410.00083）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.00083]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2023-2311_18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys"
 type: "papers"
 created: "2026-08-29T11:01:54Z"
-updated: "2026-09-28T04:58:15Z"
+updated: "2026-10-26T10:56:32Z"
 tags: []
-related: ["量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["圆二色性", "强场驱动", "自旋劈裂", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -111,7 +111,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[圆二色性]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

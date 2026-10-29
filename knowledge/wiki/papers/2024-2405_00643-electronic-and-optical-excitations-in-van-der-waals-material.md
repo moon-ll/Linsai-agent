@@ -2,9 +2,9 @@
 title: "Electronic and Optical Excitations in van der Waals Materials from a Non-Empirical Wannier-Localized Optimally-Tuned Screened Range-Separated Hybrid Functional"
 type: "papers"
 created: "2026-10-17T18:51:16Z"
-updated: "2026-10-17T18:52:59Z"
+updated: "2026-10-25T18:58:21Z"
 tags: ["vdW材料", "TDDFT", "GW-BSE", "杂化泛函", "2D材料电子结构", "NSFC-强场超快"]
-related: ["MBPT起点波函数", "arpes", "moire强场探测", "强场超快", "强场超快光学", "激发态理论", "范德瓦尔斯材料"]
+related: ["MBPT起点波函数", "TDDFT", "TDSE", "arpes", "moire强场探测", "强场电离", "强场超快", "强场超快光学", "激发态理论", "范德瓦尔斯材料"]
 source_raw: "2024-2405.00643-electronic-and-optical-excitations-in-van-der-waals-material.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -57,17 +57,6 @@ review_status: "pending"
 - arXiv 编号：2405.00643
 - 蒸馏时间：2026-10-17T18:51:16Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MBPT起点波函数]]
-- [[arpes]]
-- [[moire强场探测]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[激发态理论]]
-- [[范德瓦尔斯材料]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +73,18 @@ review_status: "pending"
 **适用边界**：线形一致非定量一致，0.1–2 eV 级偏差对激子束缚能等 0.1 eV 量级物理量可能掩盖论据；线性响应框架，强场 rt-TDDFT/非微扰过程适用性未验证；最优调谐对 moiré/异质结复杂介电环境的基准未说明；三体系均为强层内共价，软 vdW（磁性 vdW 等）外推无证据；缺与实验（EELS/ARPES/光吸收）的最终仲裁。
 **代表作**：arXiv:2405.00643
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MBPT起点波函数]]
+- [[TDDFT]]
+- [[TDSE]]
+- [[arpes]]
+- [[moire强场探测]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[激发态理论]]
+- [[范德瓦尔斯材料]]
+<!-- /linsai-wikilinks -->

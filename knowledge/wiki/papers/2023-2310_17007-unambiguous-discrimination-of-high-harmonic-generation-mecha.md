@@ -2,9 +2,9 @@
 title: "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha"
 type: "papers"
 created: "2026-08-29T08:54:19Z"
-updated: "2026-09-28T04:58:14Z"
+updated: "2026-10-26T18:54:40Z"
 tags: []
-related: ["2310.17007", "Berry曲率", "Wannier函数", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强关联体系", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2310.17007", "5-11", "Berry曲率", "Wannier函数", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2310.17007-unambiguous-discrimination-of-high-harmonic-generation-mecha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,20 +177,6 @@ I have the full paper content. Now let me compile the structured notes covering 
 - [30] Mathieu势模型
 - [32] **Wannier90**（最大局域化Wannier函数公开软件）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2310.17007]]
-- [[Berry曲率]]
-- [[Wannier函数]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强关联体系]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -209,3 +195,23 @@ I have the full paper content. Now let me compile the structured notes covering 
 **适用边界**：给定 ΔR 处两机制均显著时（最小带隙以下区域）方法失效；多导带接近/Landau-Zener 隧穿显著的复杂 BZ 区域待分析；Bragg 反射区的实空间图像未做；真实材料实验验证缺失。
 **代表作**：HHG 机制无歧义判别（Brown/Jiménez-Galán/Silva et al.，MBI，本文，arXiv 2310.17007v4）；规范不变的固体 HHG 机制分析标准工具。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2310.17007]]
+- [[5-11]]
+- [[Berry曲率]]
+- [[Wannier函数]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强关联体系]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

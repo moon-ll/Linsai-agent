@@ -2,9 +2,9 @@
 title: "2015-1502_07183-high-harmonic-generation-from-bloch-electrons-in-solids"
 type: "papers"
 created: "2026-08-29T16:22:00Z"
-updated: "2026-09-28T04:58:04Z"
+updated: "2026-10-25T18:57:05Z"
 tags: []
-related: ["固体高次谐波", "莫尔超晶格", "高次谐波产生"]
+related: ["TDSE", "固体高次谐波", "强场驱动", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2015-1502.07183-high-harmonic-generation-from-bloch-electrons-in-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,13 +88,6 @@ HHG 现象最早于 1987 年在惰性气体中发现，已成为阿秒脉冲产�
 
 - 蒸馏自全文（deep-read）：Wu, Ghimire, Reis, Schafer, Gaarde, "High harmonic generation from Bloch electrons in solids", Physical Review A (2015), arXiv:1502.07183
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +108,13 @@ HHG 现象最早于 1987 年在惰性气体中发现，已成为阿秒脉冲产�
 **适用边界**：单电子近似（电子-电子关联未含，SBE 方法含多电子效应可对照）；1D 模型（真实固体三维各向异性能带与横向动量未含）；Mathieu 势理想化（与实际晶体势有差距）；低强度对应 Bloch 频率与实验（10¹²–10¹⁴ W/cm²）有差距；更高强度第二/三平台实验验证、级联跃迁完整图像、真实材料（ZnO/GaSe）依赖性开放。
 **代表作**：Wu, Ghimire, Reis, Schafer & Gaarde, High harmonic generation from Bloch electrons in solids（arXiv:1502.07183, PRA 2015）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[固体高次谐波]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

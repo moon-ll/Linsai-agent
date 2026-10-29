@@ -2,9 +2,9 @@
 title: "2026-2605_31428-toroidal-pulse-enhanced-xuv-generation"
 type: "papers"
 created: "2026-08-29T16:40:55Z"
-updated: "2026-09-28T04:59:51Z"
+updated: "2026-10-25T19:03:40Z"
 tags: []
-related: ["Corkum", "交变磁体", "相位匹配", "自由电子激光", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "交变磁体", "孤立阿秒脉冲", "强场驱动", "相位匹配", "自由电子激光", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.31428-toroidal-pulse-enhanced-xuv-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,16 +101,6 @@ XUV辐射在阿秒科学中至关重要，但传统高次谐波产生（HHG）�
 ## 来源
 - 蒸馏自全文（deep-read）：arXiv:2605.31428, Lu Wang, Clément Lacoste, Paul Corkum et al., University of Ottawa, 2026
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[交变磁体]]
-- [[相位匹配]]
-- [[自由电子激光]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -131,3 +121,18 @@ XUV辐射在阿秒科学中至关重要，但传统高次谐波产生（HHG）�
 **适用边界**：纯理论计算（光学频率 toroidal pulse 的实验产生本身是近年挑战）；多电子累积辐射中相位匹配效应未含；束缚电子与自由电子动力学共存时 HHG 与 Thomson 机制的竞争/耦合未研究；辐射相干性与阿秒脉冲产生潜力未评估。
 **代表作**：Wang, Lacoste, Corkum et al., Toroidal Pulse 增强 XUV 产生（arXiv:2605.31428，Ottawa）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[交变磁体]]
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[自由电子激光]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

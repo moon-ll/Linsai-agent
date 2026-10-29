@@ -2,9 +2,9 @@
 title: "2026-2602_17035-weak-value-amplification-for-longitudinal-phase-measurements"
 type: "papers"
 created: "2026-09-25T18:58:55Z"
-updated: "2026-09-28T10:52:52Z"
+updated: "2026-10-24T10:59:43Z"
 tags: []
-related: ["2602.17035", "强场超快"]
+related: ["2602.17035", "强场超快", "量子几何"]
 source_raw: "2026-2602.17035-weak-value-amplification-for-longitudinal-phase-measurements.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -118,4 +118,5 @@ digest_level: "fulltext"
 
 - [[2602.17035]]
 - [[强场超快]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

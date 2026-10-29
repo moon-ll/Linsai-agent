@@ -2,9 +2,9 @@
 title: "2026-2506_XXXXX-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-09-26T13:11:26Z"
-updated: "2026-10-10T10:54:39Z"
+updated: "2026-10-24T10:59:23Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["general-attosecond-streaking-20260822", "强场超快", "相干控制", "阿秒条纹相机"]
 source_raw: "2026-2506.XXXXX-autocorrelation-based-convolutional-neural-network-for-recon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,5 +81,6 @@ digest_level: "abstract"
 
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[相干控制]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

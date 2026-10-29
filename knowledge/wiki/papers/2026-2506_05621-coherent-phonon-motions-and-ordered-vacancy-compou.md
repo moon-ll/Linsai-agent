@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2506_05621-coherent-phonon-motions-and-ordered-vacancy-compou"
 type: "papers"
 created: "2026-08-29T16:10:14Z"
-updated: "2026-08-30T04:53:58Z"
+updated: "2026-10-24T10:59:23Z"
 tags: []
-related: ["固体高次谐波", "瞬态吸收光谱", "高次谐波产生"]
+related: ["DFT计算", "固体高次谐波", "强场电离", "强场驱动", "相干声子", "瞬态吸收光谱", "量子几何", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2026-2506.05621-coherent-phonon-motions-and-ordered-vacancy-compou.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Coherent Phonon Motions and Ordered Vacancy Compound Mediated Quantum Path Interference in Cu-Poor CuInₓGa₍1₋ₓ₎Se₂ (CIGS) with Attosecond Transient Absorption
@@ -239,13 +235,6 @@ CIGS在串联太阳能电池和单结电池中都有重要应用前景。
 - 单位: UC Berkeley, Lawrence Berkeley National Lab, Lund University, Uppsala University
 - 发表状态: 2026年投稿，2025年8月更新
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固体高次谐波]]
-- [[瞬态吸收光谱]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -263,3 +252,17 @@ CIGS在串联太阳能电池和单结电池中都有重要应用前景。
 **适用边界**：页面提取限样品制备开头（声子运动结果在后续）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2506.05621）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[DFT计算]]
+- [[固体高次谐波]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[瞬态吸收光谱]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

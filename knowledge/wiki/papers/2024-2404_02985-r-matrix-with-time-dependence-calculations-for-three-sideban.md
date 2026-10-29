@@ -2,9 +2,9 @@
 title: "2024-2404_02985-r-matrix-with-time-dependence-calculations-for-three-sideban"
 type: "papers"
 created: "2026-09-26T22:11:29Z"
-updated: "2026-09-28T04:58:19Z"
+updated: "2026-10-25T18:58:16Z"
 tags: []
-related: ["R-matrix with time-dependence calculations for three-sideband RABBITT in helium", "RABBITT", "general-mos2-20260905", "阿秒延迟测量"]
+related: ["R-matrix with time-dependence calculations for three-sideband RABBITT in helium", "RABBIT", "RABBITT", "general-mos2-20260905", "强场驱动", "阿秒延迟测量", "阿秒脉冲串"]
 source_raw: "2024-2404.02985-r-matrix-with-time-dependence-calculations-for-three-sideban.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -172,7 +172,10 @@ RABBITT（Reconstruction of Attosecond Beating By Interference of Two-photon Tra
 ## 关联概念
 
 - [[R-matrix with time-dependence calculations for three-sideband RABBITT in helium]]
+- [[RABBIT]]
 - [[RABBITT]]
 - [[general-mos2-20260905]]
+- [[强场驱动]]
 - [[阿秒延迟测量]]
+- [[阿秒脉冲串]]
 <!-- /linsai-wikilinks -->

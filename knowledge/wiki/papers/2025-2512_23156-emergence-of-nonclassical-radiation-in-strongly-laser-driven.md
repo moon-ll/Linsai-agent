@@ -2,9 +2,9 @@
 title: "2025-2512_23156-emergence-of-nonclassical-radiation-in-strongly-laser-driven"
 type: "papers"
 created: "2026-09-27T03:03:11Z"
-updated: "2026-10-17T10:54:01Z"
+updated: "2026-10-26T10:57:56Z"
 tags: []
-related: ["Corkum", "Krausz", "general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "Krausz", "TDSE", "general-quantum-geometry-inversion-20260726", "压缩态", "强场超快", "强场驱动", "相位匹配", "自旋劈裂", "量子几何", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.23156-emergence-of-nonclassical-radiation-in-strongly-laser-driven.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -145,9 +145,14 @@ digest_level: "fulltext"
 
 - [[Corkum]]
 - [[Krausz]]
+- [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[压缩态]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[相位匹配]]
+- [[自旋劈裂]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

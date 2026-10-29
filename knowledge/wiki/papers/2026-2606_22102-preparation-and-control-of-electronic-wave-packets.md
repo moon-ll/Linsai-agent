@@ -2,9 +2,9 @@
 title: "2026-2606_22102-preparation-and-control-of-electronic-wave-packets"
 type: "papers"
 created: "2026-08-29T16:33:27Z"
-updated: "2026-09-28T04:59:57Z"
+updated: "2026-10-24T11:00:43Z"
 tags: []
-related: ["交变磁体", "自由电子激光", "莫尔超晶格"]
+related: ["交变磁体", "强场电离", "强场驱动", "自由电子激光", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2606.22102-preparation-and-control-of-electronic-wave-packets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -69,13 +69,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[自由电子激光]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +88,14 @@ digest_level: "fulltext"
 **适用边界**：核冻结 + 忽略结构量子涨落（含氢分子延长时间窗后需退相干）；密度矩阵截断二阶（价激发态布居被忽略，更强场需非微扰方法）；单一统一芯态衰变率 Γc 近似；从分子到凝聚态（固体/莫尔/交变磁）的拓展未做；差分密度与可测量（X 射线/电子衍射、光电子谱）的定量桥未建。
 **代表作**：Rossi 等（arXiv 2606.22102，XFEL 阿秒 X 射线电子波包制备）。强场接口：ISXRS 提供非电离通道的价波包制备，与 HHG 阿秒泵浦互补（降低电离本底）；内壳层边原子特异性泵浦可定向激发交变磁/莫尔体系的子晶格。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

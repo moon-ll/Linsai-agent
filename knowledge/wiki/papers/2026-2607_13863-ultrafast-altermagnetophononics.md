@@ -2,9 +2,9 @@
 title: "2026-2607_13863-ultrafast-altermagnetophononics"
 type: "papers"
 created: "2026-08-29T06:35:20Z"
-updated: "2026-09-28T05:00:05Z"
+updated: "2026-10-26T10:58:53Z"
 tags: []
-related: ["arpes", "强场超快", "莫尔超晶格", "阿秒条纹相机"]
+related: ["Berry 曲率", "CrSb", "arpes", "强场超快", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒条纹相机", "阿秒瞬态吸收"]
 source_raw: "2026-2607.13863-ultrafast-altermagnetophononics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,14 +113,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -140,3 +132,20 @@ digest_level: "fulltext"
 **适用边界**：纯理论预言（双色和频激发、A₂u+E₁u 组合、CrSb 可逆磁矩均待实验验证）；热效应与退相干时间未定量（实际可重复开关速度未知）；仅聚焦 Γ 点 ΔE（全布里渊区自旋纹理时间演化、Berry 曲率与反常霍尔动态未计算）；切换效率依赖耦合系数/阻尼/场强阈值（非绝热模拟未做）；cFiM 无净磁化，传统磁测量无法区分 AM 与 cFiM（需发展圆偏 HHG/自旋分辨 ARPES 等读出）。
 **代表作**：Ultrafast altermagnetophononics: 相干声子驱动的交错磁超快相变（arXiv:2607.13863）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[arpes]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒条纹相机]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

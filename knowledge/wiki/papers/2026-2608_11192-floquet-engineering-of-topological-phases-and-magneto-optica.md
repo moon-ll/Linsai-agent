@@ -2,9 +2,9 @@
 title: "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica"
 type: "papers"
 created: "2026-09-25T17:47:39Z"
-updated: "2026-10-23T18:57:07Z"
+updated: "2026-10-26T10:59:05Z"
 tags: []
-related: ["2608.11192", "pump-probe", "交变磁体", "反常霍尔效应", "强关联体系", "强场超快", "拓扑绝缘体"]
+related: ["2608.11192", "Berry 曲率", "pump-probe", "交变磁体", "反常霍尔效应", "层间耦合", "强关联体系", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何"]
 source_raw: "2026-2608.11192-floquet-engineering-of-topological-phases-and-magneto-optica.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,10 +115,15 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2608.11192]]
+- [[Berry 曲率]]
 - [[pump-probe]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[层间耦合]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[自旋劈裂]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

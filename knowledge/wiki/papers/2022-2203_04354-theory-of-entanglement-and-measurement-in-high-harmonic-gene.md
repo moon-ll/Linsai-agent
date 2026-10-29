@@ -1,21 +1,17 @@
 ---
-
-
 title: "2022-2203_04354-theory-of-entanglement-and-measurement-in-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T08:02:22Z"
-updated: "2026-09-26T04:58:00Z"
+updated: "2026-10-25T18:57:34Z"
 tags: []
-related: ["强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["后选择测量", "强场超快", "强场驱动", "相位匹配", "相干控制", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2203.04354-theory-of-entanglement-and-measurement-in-high-harmonic-gene.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 高次谐波产生中的纠缠与测量理论
@@ -139,14 +135,6 @@ $$|\Psi_\Omega\rangle = \sum_{q=2}^{N}\chi_q|0\rangle\otimes(q-2)|1_q\rangle\oti
 ## 来源
 - 蒸馏自全文（deep-read）： Philipp Stammer, "Theory of entanglement and measurement in high harmonic generation", arXiv:2203.04354v3, ICFO, 2022年12月12日
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -168,3 +156,17 @@ $$|\Psi_\Omega\rangle = \sum_{q=2}^{N}\chi_q|0\rangle\otimes(q-2)|1_q\rangle\oti
 **适用边界**：单活电子假设（原子间关联/多电子效应未含）；要求相位稳定激光源（驱动场需纯相干态描述）；部分场模检测导致不可避免的退相干与振幅衰减；相位匹配下多原子集体效应未处理；固体 HHG 扩展仅展望。
 **代表作**：Stammer, Theory of entanglement and measurement in high harmonic generation（arXiv:2203.04354）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[后选择测量]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[相干控制]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

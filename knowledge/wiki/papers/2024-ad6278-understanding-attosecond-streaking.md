@@ -2,9 +2,9 @@
 title: "阿秒条纹技术的系统性理解——Coulomb-Laser-Coupling 项与延迟分解"
 type: "papers"
 created: "2026-10-18T04:51:17Z"
-updated: "2026-10-18T04:53:26Z"
+updated: "2026-10-25T18:59:25Z"
 tags: ["attosecond-streaking", "Coulomb-laser-coupling", "time-delay", "strong-field-ionization", "review"]
-related: ["Coulomb-laser-coupling (CLC)", "streaking delay decomposition", "强场超快", "强场超快光学", "电离时间延迟", "阿秒条纹", "隧穿时间"]
+related: ["Coulomb-laser-coupling (CLC)", "TDDFT", "streaking delay decomposition", "强场超快", "强场超快光学", "电离时间延迟", "阿秒条纹", "隧穿时间"]
 source_raw: "2024-ad6278-understanding-attosecond-streaking.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -58,17 +58,6 @@ review_status: "pending"
 - arXiv id: ad6278（具体 arXiv 编号需在全文获取时核对）
 - 备注：当前仅有摘要级元数据，未获取正文与图表；上述笔记基于摘要描述的概念框架，不含具体数值。如需引用具体阈值、参数或案例，请回到原文核对。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Coulomb-laser-coupling (CLC)]]
-- [[streaking delay decomposition]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[电离时间延迟]]
-- [[阿秒条纹]]
-- [[隧穿时间]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +68,16 @@ review_status: "pending"
 **适用边界**：综述/教程性质（概念校准而非新数据）；摘要级无数值示例（分解失效的激光强度/靶原子阈值未给）；多电子关联体系中 CLC 可分性是否随靶变化未涉及；是否给出可操作的实验判据（trace 特征上判断不可分）待全文；arXiv 编号 ad6278 为入库代号需核对。
 **代表作**：arXiv:ad6278（Ortmann & Landsman，综述/tutorial）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Coulomb-laser-coupling (CLC)]]
+- [[TDDFT]]
+- [[streaking delay decomposition]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[电离时间延迟]]
+- [[阿秒条纹]]
+- [[隧穿时间]]
+<!-- /linsai-wikilinks -->

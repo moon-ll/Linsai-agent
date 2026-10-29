@@ -2,9 +2,9 @@
 title: "单轨道Hubbard模型中隐藏的Kondo晶格物理"
 type: "papers"
 created: "2026-10-07T04:52:11Z"
-updated: "2026-10-17T10:53:48Z"
+updated: "2026-10-25T18:59:04Z"
 tags: ["DMFT", "Hubbard模型", "Kondo晶格", "Mott转变", "强关联体系"]
-related: ["arpes", "dmft", "general-quantum-geometry-inversion-20260726", "强关联体系", "强关联金属相", "强场超快", "强场超快泵浦", "轨道选择性Mott转变", "量子几何反演"]
+related: ["Mott转变", "arpes", "dmft", "general-quantum-geometry-inversion-20260726", "强关联体系", "强关联金属相", "强场超快", "强场超快泵浦", "强场驱动", "轨道选择性Mott转变", "量子几何", "量子几何反演"]
 source_raw: "2024-2410.14583-hidden-kondo-lattice-physics-in-single-orbital-hubbard-model.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -71,6 +71,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Mott转变]]
 - [[arpes]]
 - [[dmft]]
 - [[general-quantum-geometry-inversion-20260726]]
@@ -78,6 +79,8 @@ review_status: "pending"
 - [[强关联金属相]]
 - [[强场超快]]
 - [[强场超快泵浦]]
+- [[强场驱动]]
 - [[轨道选择性Mott转变]]
+- [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

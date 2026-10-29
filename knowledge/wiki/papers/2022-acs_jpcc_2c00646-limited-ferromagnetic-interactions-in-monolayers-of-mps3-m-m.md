@@ -2,9 +2,9 @@
 title: "MPS3 (M = Mn, Ni) 单层中受限的铁磁相互作用"
 type: "papers"
 created: "2026-09-28T10:51:30Z"
-updated: "2026-09-28T10:52:47Z"
+updated: "2026-10-26T10:56:29Z"
 tags: ["MPS3", "2D磁性", "Wannier投影", "DFT", "单层极限", "强场超快", "Berry曲率"]
-related: ["MnPS3", "NiPS3", "Wannier紧束缚", "general-berry-mnps3-rashba-20260816", "三步模型", "反常Hall效应", "强关联体系", "强场HHG", "强场超快", "晶体场分裂"]
+related: ["Berry 曲率", "MnPS3", "NiPS3", "TDDFT", "Wannier紧束缚", "general-berry-mnps3-rashba-20260816", "三步模型", "反常Hall效应", "含时密度泛函", "层间耦合", "强关联体系", "强场HHG", "强场超快", "强场驱动", "晶体场分裂", "自旋劈裂"]
 source_raw: "2022-acs.jpcc.2c00646-limited-ferromagnetic-interactions-in-monolayers-of-mps3-m-m.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -57,20 +57,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-28T10:51:30Z
 - **可信度说明**：本次蒸馏基于摘要级元数据，原文摘要字段为空，正文仅含方法一行，因此数值性结论（如具体 J 值、晶体场 Δ 数值、磁各向异性能）一律未引入笔记，待调取全文 PDF 后补充
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[NiPS3]]
-- [[Wannier紧束缚]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[三步模型]]
-- [[反常Hall效应]]
-- [[强关联体系]]
-- [[强场HHG]]
-- [[强场超快]]
-- [[晶体场分裂]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +73,24 @@ review_status: "pending"
 **适用边界**：摘要级页面且摘要为空（本页自注'数值性结论一律未引入，待全文 PDF'），具体 J 值、晶体场 Δ 数值、磁各向异性能均未给；是否含 SOC 未确认（NiPS₃ d⁸ 各向异性磁响应可能不可忽略——Rashba 提案关键）；是否用 PBE+U/杂化泛函未明（纯 PBE 对 3d 强关联体系常不充分，U 取值显著影响参数）；'受限'的定量程度（单层 vs 块体 J 衰减比、临界厚度）未知；磁基态判据（能量比较 vs 自旋波色散）未明；层间应变/衬底效应未讨论。
 **代表作**：Limited ferromagnetic interactions in monolayers of MPS₃ (M = Mn, Ni)（PBE-DFT + Wannier 投影，J. Phys. Chem. C, acs.jpcc.2c00646, 2022）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[NiPS3]]
+- [[TDDFT]]
+- [[Wannier紧束缚]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[三步模型]]
+- [[反常Hall效应]]
+- [[含时密度泛函]]
+- [[层间耦合]]
+- [[强关联体系]]
+- [[强场HHG]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[晶体场分裂]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

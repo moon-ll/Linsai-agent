@@ -2,9 +2,9 @@
 title: "Two-Stage PINN+GMM 反演带跳变间断系数的 PDE 反问题"
 type: "papers"
 created: "2026-10-09T04:53:00Z"
-updated: "2026-10-17T10:53:58Z"
+updated: "2026-10-24T04:58:15Z"
 tags: ["PINN", "反问题", "跳变间断", "GMM", "BDMC", "深度学习", "PDE反演", "强场超快"]
-related: ["general-quantum-geometry-inversion-20260726", "分段参数识别", "强场电离阈值", "强场超快", "物理信息神经网络", "贝叶斯反演", "高次谐波重建"]
+related: ["general-quantum-geometry-inversion-20260726", "分段参数识别", "强场电离", "强场电离阈值", "强场超快", "物理信息神经网络", "贝叶斯反演", "高次谐波重建"]
 source_raw: "2025-2510.14656-inverse-problems-for-partial-differential-equations-with-jum.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -85,6 +85,7 @@ review_status: "pending"
 
 - [[general-quantum-geometry-inversion-20260726]]
 - [[分段参数识别]]
+- [[强场电离]]
 - [[强场电离阈值]]
 - [[强场超快]]
 - [[物理信息神经网络]]

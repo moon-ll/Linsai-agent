@@ -2,9 +2,9 @@
 title: "2024-2407_00974-strong-field-optical-hall-effect-in-2d-weyl-semimetal"
 type: "papers"
 created: "2026-08-29T10:31:58Z"
-updated: "2026-10-23T18:56:03Z"
+updated: "2026-10-25T18:58:36Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "位移电流", "反常霍尔效应", "带内/带间电流分解", "强场超快", "莫尔超晶格", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "TDDFT", "general-moire-strong-field-probe-20260726", "位移电流", "反常霍尔效应", "含时密度泛函", "带内/带间电流分解", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学", "非线性霍尔效应", "高次谐波产生", "高次谐波产生 HHG", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.00974-strong-field-optical-hall-effect-in-2d-weyl-semimetal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,13 +139,20 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[TDDFT]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[位移电流]]
 - [[反常霍尔效应]]
+- [[含时密度泛函]]
 - [[带内/带间电流分解]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 - [[非线性霍尔效应]]
 - [[高次谐波产生]]
+- [[高次谐波产生 HHG]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

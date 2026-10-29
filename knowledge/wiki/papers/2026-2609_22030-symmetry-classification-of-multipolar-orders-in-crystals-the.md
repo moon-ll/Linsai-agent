@@ -2,9 +2,9 @@
 title: "Symmetry Classification of Multipolar Orders in Crystals — 精读笔记"
 type: "papers"
 created: "2026-10-02T04:50:01Z"
-updated: "2026-10-02T05:12:10Z"
+updated: "2026-10-25T19:05:19Z"
 tags: ["多极子对称性", "多极展开", "交变磁体", "Web工具", "对称响应张量", "强场超快关联"]
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "related:altermagnet非线性响应", "related:toroidal dipole与HHG", "related:多极矩张量分解", "交变磁体", "强场超快", "相关:MagSymMultipoles工具", "高次谐波产生"]
+related: ["MnPS3", "TDDFT", "general-berry-mnps3-rashba-20260816", "pump-probe", "related:altermagnet非线性响应", "related:toroidal dipole与HHG", "related:多极矩张量分解", "交变磁体", "强场超快", "强场超快探测", "相关:MagSymMultipoles工具", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2609.22030-symmetry-classification-of-multipolar-orders-in-crystals-the.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -48,20 +48,6 @@ review_status: "pending"
 - 原始材料：2026-2609.22030-symmetry-classification-of-multipolar-orders-in-crystals-the.md
 - 蒸馏时间：2026-10-02T04:50:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[related:altermagnet非线性响应]]
-- [[related:toroidal dipole与HHG]]
-- [[related:多极矩张量分解]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[相关:MagSymMultipoles工具]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +64,21 @@ review_status: "pending"
 **适用边界**：框架似为静态/平衡态分类——强场超快中光场本身打破对称性（动态对称破缺/Floquet 工程出的 toroidal 偶极混合）是否仍可用该框架为开放问题；处理的响应阶次（线性/二阶/三阶）未明确给出；非共线磁结构（Mn₃IrSi 类）多极展开的完备性需看方法附录；微观多极密度与对称多极分类之间的对应（与 TDDFT/HHG 微观计算的桥梁）未直接给出；多极贡献接近简并级别时响应状态对微扰形式的依赖未量化。
 **代表作**：Braun & Meier, Symmetry Classification of Multipolar Orders in Crystals（笛卡尔多极分解 + MagSymMultipoles 工具，arXiv:2609.22030，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[TDDFT]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[related:altermagnet非线性响应]]
+- [[related:toroidal dipole与HHG]]
+- [[related:多极矩张量分解]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[相关:MagSymMultipoles工具]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

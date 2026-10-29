@@ -2,9 +2,9 @@
 title: "Tabletop Tunable Chiral Photonic Emitter Based on Two Planar Weyl Semimetals via High Harmonic Generation — 论文精读笔记"
 type: "papers"
 created: "2026-10-18T18:50:59Z"
-updated: "2026-10-18T18:53:42Z"
+updated: "2026-10-26T04:57:15Z"
 tags: ["HHG", "Weyl半金属", "手性光子学", "强场超快", "太赫兹", "桌面光源"]
-related: ["可调谐光源", "固体HHG", "强场超快", "手性光发射", "拓扑半金属光学响应", "相位匹配", "高次谐波产生"]
+related: ["Weyl semimetal", "可调谐光源", "固体HHG", "圆二色性", "强场超快", "手性光发射", "拓扑半金属光学响应", "相位匹配", "高次谐波产生"]
 source_raw: "2024-2408.13760-tabletop-tunable-chiral-photonic-emitter-based-on-two-planar.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -63,17 +63,6 @@ review_status: "pending"
 - 引用文献：Phys. Rev. Lett. **133**, 113804 (2024)
 - arXiv: 2408.13760
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[可调谐光源]]
-- [[固体HHG]]
-- [[强场超快]]
-- [[手性光发射]]
-- [[拓扑半金属光学响应]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +73,17 @@ review_status: "pending"
 **适用边界**：题录级（abstract 为空，confidence 0.55）；Weyl 半金属具体种类/晶体取向/板间距、可调谐的物理自由度均未给出；理论设计还是实验演示未明确（倾向理论稿，Weyl 样品生长是瓶颈）；手性度随谐波阶次的稳定性、转换效率与相干性等硬指标缺失；与石英/双折射晶体/非共线 HHG 等成熟 CPL 方案的对比未做。
 **代表作**：arXiv:2408.13760（Phys. Rev. Lett. 133, 113804 (2024)）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Weyl semimetal]]
+- [[可调谐光源]]
+- [[固体HHG]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[手性光发射]]
+- [[拓扑半金属光学响应]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

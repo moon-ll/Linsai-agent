@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2409_19895-fourier-domain-physics-informed-neural-network"
 type: "papers"
 created: "2026-08-29T05:28:07Z"
-updated: "2026-09-26T04:58:20Z"
+updated: "2026-10-25T18:58:56Z"
 tags: []
-related: ["FROG", "Fourier Domain Physics Informed Neural Network", "RABBITT", "强场超快", "物理信息神经网络（PINN）", "阿秒条纹相机"]
+related: ["Berry 曲率", "FROG", "Fourier Domain Physics Informed Neural Network", "RABBIT", "RABBITT", "强场泵浦-探测", "强场超快", "强场驱动", "物理信息神经网络（PINN）", "量子几何", "阿秒条纹相机", "非线性光学"]
 source_raw: "2024-2409.19895-fourier-domain-physics-informed-neural-network.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Fourier Domain Physics Informed Neural Network
@@ -98,16 +94,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[Fourier Domain Physics Informed Neural Network]]
-- [[RABBITT]]
-- [[强场超快]]
-- [[物理信息神经网络（PINN）]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -124,3 +110,20 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方程定义节（网络架构细节、训练超参与基准结果未提取完整）；GNLSE 近似限 >1 ps 脉冲。
 **代表作**：本文（arXiv:2409.19895）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[FROG]]
+- [[Fourier Domain Physics Informed Neural Network]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[物理信息神经网络（PINN）]]
+- [[量子几何]]
+- [[阿秒条纹相机]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

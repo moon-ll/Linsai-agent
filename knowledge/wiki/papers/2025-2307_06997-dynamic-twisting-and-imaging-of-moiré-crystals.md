@@ -2,9 +2,9 @@
 title: "2025-2307_06997-dynamic-twisting-and-imaging-of-moiré-crystals"
 type: "papers"
 created: "2026-09-25T19:26:35Z"
-updated: "2026-10-23T18:56:11Z"
+updated: "2026-10-25T18:59:33Z"
 tags: []
-related: ["Dynamic twisting and imaging of moiré crystals", "general-moire-strong-field-probe-20260726", "光致相变", "莫尔超晶格"]
+related: ["Dynamic twisting and imaging of moiré crystals", "general-moire-strong-field-probe-20260726", "光致相变", "强场驱动", "强场高次谐波", "范德华异质结", "莫尔超晶格", "赝磁场", "量子几何"]
 source_raw: "2025-2307.06997-dynamic-twisting-and-imaging-of-moiré-crystals.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,5 +150,10 @@ merged_from: ["wiki/papers/2307.06997.md"]
 - [[Dynamic twisting and imaging of moiré crystals]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[光致相变]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[范德华异质结]]
 - [[莫尔超晶格]]
+- [[赝磁场]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

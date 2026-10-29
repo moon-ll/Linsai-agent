@@ -2,9 +2,9 @@
 title: "2025-2502_02660-enhancing-the-hyperpolarizability-of-crystals-with-quantum-g"
 type: "papers"
 created: "2026-08-29T08:25:32Z"
-updated: "2026-09-28T04:58:40Z"
+updated: "2026-10-25T18:59:49Z"
 tags: []
-related: ["Chern数", "Wannier函数", "拓扑绝缘体", "莫尔超晶格"]
+related: ["Chern数", "SSH模型", "Wannier函数", "层间耦合", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "非线性光学"]
 source_raw: "2025-2502.02660-enhancing-the-hyperpolarizability-of-crystals-with-quantum-g.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,14 +64,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Chern数]]
-- [[Wannier函数]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +83,19 @@ digest_level: "fulltext"
 **适用边界**：聚焦 ω→0 静态极限与三阶响应——强场/阿秒含时高阶非线性（HHG、高次和频）中量子几何与 Berry 相位的角色未展开（延伸到阿秒科学的关键一步）；SSH + 独立粒子近似忽略 e-e 相互作用/激子/电-声耦合（实际 π 共轭聚合物中激子可能显著修正 χ⁽³⁸ 数值，需 GW/BSE/DMRG 交叉验证）；高维拓扑不变量（Chern 数/Euler 类）对多极极化率的定量下界待二维/三维验证；平带极限下度量下界饱和的材料工程问题开放；拓扑诱导量子晶格涨落（虚拟孤子-反孤子对）图像的超快实验观测未做。
 **代表作**：Enhancing the Hyperpolarizability of Crystals with Quantum Geometry（受应变 SSH 模型，聚乙炔/聚对苯撑/聚并五苯/石墨烯纳米带，arXiv:2502.02660，蒸馏自全文 deep-read）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Chern数]]
+- [[SSH模型]]
+- [[Wannier函数]]
+- [[层间耦合]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

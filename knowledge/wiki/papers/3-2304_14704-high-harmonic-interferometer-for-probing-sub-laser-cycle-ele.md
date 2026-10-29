@@ -1,21 +1,17 @@
 ---
-
-
 title: "3-2304_14704-high-harmonic-interferometer-for-probing-sub-laser-cycle-ele"
 type: "papers"
 created: "2026-08-29T06:01:14Z"
-updated: "2026-09-26T05:02:55Z"
+updated: "2026-10-26T04:59:56Z"
 tags: []
-related: ["强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "亚周期电子动力学", "强场超快", "强场驱动", "载波包络相位", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "3-2304.14704-high-harmonic-interferometer-for-probing-sub-laser-cycle-ele.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 高次谐波干涉仪：探测固体中亚激光周期电子动力学
@@ -226,13 +222,6 @@ Gabor 变换重建 HH 时间轮廓，实验与模拟良好一致，揭示了 WSe
 
 - 蒸馏自全文（deep-read）：K. Uchida and K. Tanaka, "High harmonic interferometer: For probing sub-laser-cycle electron dynamics in solids," arXiv:2304.14704 (2023), Department of Physics, Graduate School of Science, Kyoto University
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -251,3 +240,17 @@ Gabor 变换重建 HH 时间轮廓，实验与模拟良好一致，揭示了 WSe
 **适用边界**：第九谐波平均相位与两能级模拟有差异（体相 WSe₂ 的 HHG 机制可能由驱动电子-空穴对复合主导、需更实际能带模型）；干涉可见度受光谱分辨率与波前畸变限制；相位谱拟合需计入群延迟色散差/Gouy 相位/熔融石英厚度差 ~0.7 mm 等系统项。
 **代表作**：GaSe-WSe₂ HHG 干涉仪（本文）；对象为固体 Floquet 态激子动力学的亚周期测量。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[亚周期电子动力学]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

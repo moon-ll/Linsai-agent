@@ -2,9 +2,9 @@
 title: "2025-2507_02397-direct-reconstruction-of-terahertz-driven-subcycle-electron"
 type: "papers"
 created: "2026-09-26T14:25:32Z"
-updated: "2026-09-28T04:58:54Z"
+updated: "2026-10-25T19:00:37Z"
 tags: []
-related: ["2507.02673", "三步模型", "光波电子学", "强场超快", "阿秒条纹相机"]
+related: ["2507.02673", "三步模型", "光波电子学", "强场超快", "强场驱动", "瞬态量子相位", "载波包络相位", "量子几何", "阿秒条纹相机"]
 source_raw: "2025-2507.02397-direct-reconstruction-of-terahertz-driven-subcycle-electron.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,5 +100,9 @@ digest_level: "fulltext"
 - [[三步模型]]
 - [[光波电子学]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Corkum"
 type: "people"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-25T15:54:21Z"
+updated: "2026-10-25T18:55:44Z"
 tags: ["人物", "三步模型", "加拿大", "type/person", "status/mature"]
-related: ["三步模型", "高次谐波产生"]
+related: ["三步模型", "阿秒脉冲串", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -31,5 +31,6 @@ Corkum 是 HHG 领域的奠基人。他 1993 年提出的三步模型至今仍�
 ## 关联概念
 
 - [[三步模型]]
+- [[阿秒脉冲串]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2512_21609-entangled-moire-chern-insulator-in-rhombohedral-graphene"
 type: "papers"
 created: "2026-08-29T04:45:50Z"
-updated: "2026-10-23T18:56:35Z"
+updated: "2026-10-25T19:01:48Z"
 tags: []
-related: ["反常霍尔效应", "强场超快", "电荷密度波", "莫尔超晶格", "高次谐波产生"]
+related: ["Berry 曲率", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "电荷密度波", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "高次谐波产生"]
 source_raw: "2025-2512.21609-entangled-moire-chern-insulator-in-rhombohedral-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,9 +89,15 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[反常霍尔效应]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[电荷密度波]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

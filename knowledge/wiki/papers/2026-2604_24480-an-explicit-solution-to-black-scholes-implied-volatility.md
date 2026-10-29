@@ -2,9 +2,9 @@
 title: "Black-Scholes 隐含波动率的显式解"
 type: "papers"
 created: "2026-10-19T18:51:56Z"
-updated: "2026-10-19T18:54:13Z"
+updated: "2026-10-24T04:59:51Z"
 tags: ["数值反演", "闭式解", "金融数学", "机器精度", "方法论参考"]
-related: ["强场超快", "强场超快中的相位/脉冲重构", "迭代数值反演", "高精度算法"]
+related: ["强场电离", "强场超快", "强场超快中的相位/脉冲重构", "迭代数值反演", "阿秒瞬态吸收", "高精度算法"]
 source_raw: "2026-2604.24480-an-explicit-solution-to-black-scholes-implied-volatility.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -72,14 +72,6 @@ review_status: "pending"
 - arXiv ID：2604.24480
 - 蒸馏时间：2026-10-19T18:51:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场超快中的相位/脉冲重构]]
-- [[迭代数值反演]]
-- [[高精度算法]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +88,14 @@ review_status: "pending"
 **适用边界**：应用领域为金融数学（与强场无直接物理关联，页面自评 methodology-reference）；题录级（闭式公式的实际计算代价——特殊函数求值可能不比 Newton 步便宜、病态区（近到期/深虚值/负利率）稳定性、3.4 倍对照基准的公平性均未核验）；独立复现缺失（页面 confidence 0.4）。
 **代表作**：arXiv:2604.24480
 *方法卡回补 2026-10-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快中的相位/脉冲重构]]
+- [[迭代数值反演]]
+- [[阿秒瞬态吸收]]
+- [[高精度算法]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2509_08370-terahertz-nonlinear-response-in-cuprate-superconductors-and"
 type: "papers"
 created: "2026-09-26T23:50:07Z"
-updated: "2026-09-28T04:59:02Z"
+updated: "2026-10-25T19:01:02Z"
 tags: []
-related: ["强关联体系", "强场超快", "贝里联络", "量子度规"]
+related: ["三阶非线性响应", "强关联体系", "强场超快", "强场驱动", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2509.08370-terahertz-nonlinear-response-in-cuprate-superconductors-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,8 +109,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[三阶非线性响应]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[贝里联络]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

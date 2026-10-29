@@ -2,9 +2,9 @@
 title: "Hybrid Quantum-Classical Density Functional Theory: A Structured Framework — 论文精读笔记"
 type: "papers"
 created: "2026-10-13T18:50:18Z"
-updated: "2026-10-13T18:53:01Z"
+updated: "2026-10-25T19:03:30Z"
 tags: ["HQ-DFT", "quantum-computing", "DFT", "review", "strong-field-关联", "ultrafast-关联"]
-related: ["general-mos2-20260905", "hybrid-quantum-classical-algorithm", "time-dependent-DFT", "嵌入方法", "强场电离动力学", "强场超快", "阿秒电子动力学"]
+related: ["TDDFT", "general-mos2-20260905", "hybrid-quantum-classical-algorithm", "time-dependent-DFT", "含时密度泛函", "嵌入方法", "强场电离", "强场电离动力学", "强场超快", "阿秒电子动力学"]
 source_raw: "2026-2605.15979-hybrid-quantum-classical-density-functional-theory-a-structu.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -57,17 +57,6 @@ review_status: "pending"
 - arXiv ID：2605.15979（2026）
 - 评分：deepxiv 0.85，unread，pool，关联提案 `general-mos2-20260905`
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-mos2-20260905]]
-- [[hybrid-quantum-classical-algorithm]]
-- [[time-dependent-DFT]]
-- [[嵌入方法]]
-- [[强场电离动力学]]
-- [[强场超快]]
-- [[阿秒电子动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +76,18 @@ review_status: "pending"
 **适用边界**：原始摘要为空（confidence 0.55，关键细节待原文）；三维正交性假设存疑（实际三者耦合：embedding 决定量子子空间维度上限）；benchmark 是否覆盖强场/含时场景未知（基态分子优化 ≠ 强场含时优化）；NISQ 噪声对 SCF 收敛影响未触及；与 MPS/张量网络边界未划清；综述时效性 2-3 年需增补。
 **代表作**：arXiv:2605.15979 (2026), Hybrid Quantum-Classical Density Functional Theory: A Structured Framework
 *方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[general-mos2-20260905]]
+- [[hybrid-quantum-classical-algorithm]]
+- [[time-dependent-DFT]]
+- [[含时密度泛函]]
+- [[嵌入方法]]
+- [[强场电离]]
+- [[强场电离动力学]]
+- [[强场超快]]
+- [[阿秒电子动力学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2407_13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi"
 type: "papers"
 created: "2026-09-26T11:36:43Z"
-updated: "2026-10-23T18:56:04Z"
+updated: "2026-10-26T10:56:44Z"
 tags: []
-related: ["Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应"]
+related: ["Berry 曲率", "CrSb", "Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb", "Weyl semimetal", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场驱动", "拓扑表面态", "自旋劈裂", "量子几何"]
 source_raw: "2024-2407.13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -209,9 +209,16 @@ I have all the information needed. Let me now compile the structured research no
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb]]
+- [[Weyl semimetal]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[强场驱动]]
+- [[拓扑表面态]]
+- [[自旋劈裂]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

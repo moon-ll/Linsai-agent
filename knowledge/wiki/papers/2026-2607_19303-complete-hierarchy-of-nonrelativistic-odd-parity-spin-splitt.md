@@ -2,9 +2,9 @@
 title: "2026-2607_19303-complete-hierarchy-of-nonrelativistic-odd-parity-spin-splitt"
 type: "papers"
 created: "2026-09-25T20:53:19Z"
-updated: "2026-10-23T18:57:03Z"
+updated: "2026-10-26T10:58:56Z"
 tags: []
-related: ["2607.19303", "反常霍尔效应", "强场超快", "莫尔超晶格"]
+related: ["2607.19303", "反常霍尔效应", "强场超快", "强场驱动", "强场高次谐波", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2607.19303-complete-hierarchy-of-nonrelativistic-odd-parity-spin-splitt.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,5 +108,9 @@ digest_level: "fulltext"
 - [[2607.19303]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

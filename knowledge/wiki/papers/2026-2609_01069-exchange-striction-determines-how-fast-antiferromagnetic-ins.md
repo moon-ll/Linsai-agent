@@ -2,9 +2,9 @@
 title: "Exchange striction determines how fast antiferromagnetic insulators demagnetize"
 type: "papers"
 created: "2026-09-29T18:53:41Z"
-updated: "2026-09-29T18:57:30Z"
+updated: "2026-10-26T04:59:02Z"
 tags: ["papers", "ultrafast-magnetism", "antiferromagnetic-insulators", "exchange-striction", "strong-field-ultrafast", "phonon-driven-magnetism"]
-related: ["MnPS3", "antiferromagnetic-insulator", "coherent-phonon-control", "exchange-striction", "general-berry-mnps3-rashba-20260816", "phonon-magnon-coupling", "ultrafast-demagnetization", "强场超快"]
+related: ["Berry 曲率", "MnPS3", "antiferromagnetic-insulator", "coherent-phonon-control", "exchange-striction", "general-berry-mnps3-rashba-20260816", "phonon-magnon-coupling", "ultrafast-demagnetization", "圆二色性", "强场超快", "强场驱动", "相干声子"]
 source_raw: "2026-2609.01069-exchange-striction-determines-how-fast-antiferromagnetic-ins.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -50,18 +50,6 @@ review_status: "pending"
 - 原始材料：2026-2609.01069-exchange-striction-determines-how-fast-antiferromagnetic-ins.md
 - 蒸馏时间：2026-09-29T18:53:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[antiferromagnetic-insulator]]
-- [[coherent-phonon-control]]
-- [[exchange-striction]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[phonon-magnon-coupling]]
-- [[ultrafast-demagnetization]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +67,20 @@ review_status: "pending"
 **适用边界**：摘要级信息：dJ/du 的计算级别（GGA+U 静态 DFT 还是 constrained DFT）未明；单参数在 ps–ns 三量级跨度上只能预测量级（是否含二阶磁弹耦合未给）；T_N/spin-flop 场附近 dJ/du 是否发散/变号未讨论；对非共线 AF/阻挫体系的外推未验证；与 ab initio spin-lattice dynamics 的定位关系待核。
 **代表作**：exchange striction 预测超快退磁（本文，arXiv 2609.01069）；强场 THz/中红外相干声子驱动可人为放大该通道耦合强度。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[antiferromagnetic-insulator]]
+- [[coherent-phonon-control]]
+- [[exchange-striction]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[phonon-magnon-coupling]]
+- [[ultrafast-demagnetization]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干声子]]
+<!-- /linsai-wikilinks -->

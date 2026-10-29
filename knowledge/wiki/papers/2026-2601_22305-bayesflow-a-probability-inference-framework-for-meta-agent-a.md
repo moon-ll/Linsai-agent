@@ -2,9 +2,9 @@
 title: "BayesFlow：将自动工作流生成形式化为 Bayesian 后验采样的训练无关框架"
 type: "papers"
 created: "2026-10-19T10:52:17Z"
-updated: "2026-10-19T10:53:27Z"
+updated: "2026-10-25T19:02:37Z"
 tags: ["papers", "deepxiv-论文库", "AI-agent", "贝叶斯推断", "工作流生成", "训练无关方法"]
-related: ["look-ahead rollout", "元智能体", "强场超快", "自动工作流生成", "贝叶斯后验采样", "重要性加权"]
+related: ["TDSE", "look-ahead rollout", "元智能体", "强场超快", "自动工作流生成", "贝叶斯后验采样", "重要性加权"]
 source_raw: "2026-2601.22305-bayesflow-a-probability-inference-framework-for-meta-agent-a.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -64,16 +64,6 @@ review_status: "pending"
 - 关联项目：NSFC-强场超快
 - 备注：原始材料 abstract 字段为空、has_pdf=false，本笔记严格只基于摘要级元数据，未编造任何未给出的数值或实验设定。需在获取全文后复核"无需训练即超越 SOTA"的具体口径。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[look-ahead rollout]]
-- [[元智能体]]
-- [[强场超快]]
-- [[自动工作流生成]]
-- [[贝叶斯后验采样]]
-- [[重要性加权]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +74,15 @@ review_status: "pending"
 **适用边界**：题录级（abstract 为空、has_pdf=false）；'超越 SOTA'的评测口径（workflow benchmark vs LLM-agent 综合评测）未知；'零训练'是否依赖预训练模型待核；组合/树状工作流空间上后验采样的混合性未验证；开源与 task-agnostic 接口情况未知；页面作者向超快实验编排的映射为外推设想。
 **代表作**：arXiv:2601.22305（Yuan/Zhou/Xu, 2026）
 *方法卡回补 2026-10-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[look-ahead rollout]]
+- [[元智能体]]
+- [[强场超快]]
+- [[自动工作流生成]]
+- [[贝叶斯后验采样]]
+- [[重要性加权]]
+<!-- /linsai-wikilinks -->

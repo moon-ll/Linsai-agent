@@ -2,9 +2,9 @@
 title: "High-power attosecond X-ray free-electron lasers: physics and design strategy"
 type: "papers"
 created: "2026-10-16T04:54:00Z"
-updated: "2026-10-16T04:59:13Z"
+updated: "2026-10-25T19:03:17Z"
 tags: ["attosecond-science", "X-ray-FEL", "free-electron-laser", "strong-field", "ultrafast", "high-power-X-ray", "Shanghai-APSin", "DESY", "European-XFEL"]
-related: ["X-ray-source-design", "attosecond-pulse-generation", "attosecond-streaking", "pump-probe", "strong-field-ultrafast-optics", "强场超快", "自由电子激光"]
+related: ["X-ray-source-design", "attosecond-pulse-generation", "attosecond-streaking", "pump-probe", "strong-field-ultrafast", "strong-field-ultrafast-optics", "强场超快", "自由电子激光"]
 source_raw: "2026-2604.18447-high-power-attosecond-x-ray-free-electron-lasers-physics-and.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -53,17 +53,6 @@ review_status: "pending"
 - 原始材料：2026-2604.18447-high-power-attosecond-x-ray-free-electron-lasers-physics-and.md
 - 蒸馏时间：2026-10-16T04:54:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[X-ray-source-design]]
-- [[attosecond-pulse-generation]]
-- [[attosecond-streaking]]
-- [[pump-probe]]
-- [[strong-field-ultrafast-optics]]
-- [[强场超快]]
-- [[自由电子激光]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +63,16 @@ review_status: "pending"
 **适用边界**：题录级页面（abstract 为空，页面内容多基于领域经验推断）；'高功率'的定义口径（峰值 vs 平均亮度）、阿秒脉冲对比度与 SASE 噪声/seeding 方案、与 IR streaking 场的亚周期 jitter 控制、样品单发损伤阈值等关键设计参数均未披露。
 **代表作**：arXiv:2604.18447（Chenzhi Xu et al., 2026）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[X-ray-source-design]]
+- [[attosecond-pulse-generation]]
+- [[attosecond-streaking]]
+- [[pump-probe]]
+- [[strong-field-ultrafast]]
+- [[strong-field-ultrafast-optics]]
+- [[强场超快]]
+- [[自由电子激光]]
+<!-- /linsai-wikilinks -->

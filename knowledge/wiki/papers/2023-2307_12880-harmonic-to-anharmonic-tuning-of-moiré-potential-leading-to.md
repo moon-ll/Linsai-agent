@@ -2,9 +2,9 @@
 title: "Moiré势从谐振到非谐振的调控：WS2/WSe2异质结中的反常Stark效应与巨大偶极排斥"
 type: "papers"
 created: "2026-10-01T10:53:05Z"
-updated: "2026-10-11T04:53:49Z"
+updated: "2026-10-24T04:55:45Z"
 tags: ["moiré势", "范德华异质结", "WS2/WSe2", "Stark效应", "激子", "非谐振调控", "强场超快"]
-related: ["2307.12880", "general-mos2-20260905", "pump-probe", "偶极-偶极相互作用", "反常Stark位移", "强场探针", "强场超快", "扭转双层TMD", "相位匹配", "莫尔超晶格", "莫尔超晶格激子", "高次谐波产生"]
+related: ["2307.12880", "general-mos2-20260905", "pump-probe", "偶极-偶极相互作用", "反常Stark位移", "强场探针", "强场电离", "强场超快", "强场驱动", "扭转双层TMD", "相位匹配", "莫尔超晶格", "莫尔超晶格激子", "高次谐波产生"]
 source_raw: "2023-2307.12880-harmonic-to-anharmonic-tuning-of-moiré-potential-leading-to.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -140,7 +140,9 @@ merged_from: ["wiki/papers/2307.12880.md"]
 - [[偶极-偶极相互作用]]
 - [[反常Stark位移]]
 - [[强场探针]]
+- [[强场电离]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[扭转双层TMD]]
 - [[相位匹配]]
 - [[莫尔超晶格]]

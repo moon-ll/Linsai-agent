@@ -2,9 +2,9 @@
 title: "光-物质相互作用中时间反演对称性破缺的后果：Berry曲率、量子度量和非绝热运动"
 type: "papers"
 created: "2026-09-29T10:53:14Z"
-updated: "2026-10-03T10:55:25Z"
+updated: "2026-10-26T04:56:50Z"
 tags: ["时间反演对称性破缺", "Berry曲率", "量子度量", "二阶光学响应", "非绝热动力学", "强场超快"]
-related: ["Berry曲率", "key-transient-quantum-phase-optical-20260726", "光-物质耦合", "反局域化", "强场超快", "瞬态量子相干", "量子度量张量"]
+related: ["Berry 曲率", "Berry曲率", "key-transient-quantum-phase-optical-20260726", "quantum metric", "光-物质耦合", "反局域化", "强场超快", "强场驱动", "时间反演对称性破缺", "瞬态量子相干", "量子度量张量"]
 source_raw: "2020-PhysRevResearch.2.033100-consequences-of-time-reversal-symmetry-breaking-in-the-light.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -84,17 +84,6 @@ review_status: "pending"
 - 关联提案：key-transient-quantum-phase-optical-20260726
 - 期刊/编号：Physical Review Research 2, 033100 (2020)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[光-物质耦合]]
-- [[反局域化]]
-- [[强场超快]]
-- [[瞬态量子相干]]
-- [[量子度量张量]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -111,3 +100,19 @@ review_status: "pending"
 **适用边界**：摘要级页面且 abstract 字段为空、authors 仅 'et al.'、DOI 缺失（本页自注 confidence 0.5，'任何论断都应被视为推测'）；具体材料体系、数值结果、频率范围、实验验证均未给出、不虚构；'diabatic' 措辞（透热表象 vs 字面非绝热）需核对原文；三机制是否可独立调节/分离未确认；是否覆盖瞬态/泵浦-探测与强场条件未确认（强场标签可能是项目库自动归类）；二阶响应仅适用于反演破缺体系。
 **代表作**：光-物质相互作用中时间反演对称性破缺的后果（Physical Review Research 2, 033100, 2020）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[quantum metric]]
+- [[光-物质耦合]]
+- [[反局域化]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[时间反演对称性破缺]]
+- [[瞬态量子相干]]
+- [[量子度量张量]]
+<!-- /linsai-wikilinks -->

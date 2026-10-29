@@ -2,9 +2,9 @@
 title: "2018-1807_02961-high-harmonic-generation-from-few-layer-hexagonal-boron-nitr"
 type: "papers"
 created: "2026-08-29T17:48:22Z"
-updated: "2026-09-28T04:58:05Z"
+updated: "2026-10-26T04:56:49Z"
 tags: []
-related: ["Berry曲率", "三步模型", "截止定律", "莫尔超晶格", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "TDDFT", "三步模型", "含时密度泛函", "孤立阿秒脉冲", "层间耦合", "强场驱动", "截止定律", "时间反演对称性破缺", "有限尺寸效应", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2018-1807.02961-high-harmonic-generation-from-few-layer-hexagonal-boron-nitr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,9 +127,20 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率]]
+- [[TDDFT]]
 - [[三步模型]]
+- [[含时密度泛函]]
+- [[孤立阿秒脉冲]]
+- [[层间耦合]]
+- [[强场驱动]]
 - [[截止定律]]
+- [[时间反演对称性破缺]]
+- [[有限尺寸效应]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

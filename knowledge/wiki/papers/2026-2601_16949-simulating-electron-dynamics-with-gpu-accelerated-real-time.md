@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2601_16949-simulating-electron-dynamics-with-gpu-accelerated-real-time"
 type: "papers"
 created: "2026-09-26T12:47:01Z"
-updated: "2026-09-27T04:58:36Z"
+updated: "2026-10-25T19:02:34Z"
 tags: []
-related: ["Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation", "TDDFT", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场电离", "强场驱动", "相位匹配", "相干控制", "量子几何", "量子几何反演", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.16949-simulating-electron-dynamics-with-gpu-accelerated-real-time.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:54Z"
 merged_from: ["wiki/papers/2601.16949.md"]
-
-
 ---
 
 • # GPU 加速的实时间 Tamm-Dancoff 近似（RT-TDA）：强场中电子动力学模拟的新工具
@@ -135,17 +131,6 @@ RT-TDA 在 GPU 加速的量子化学软件包 TeraChem 中实现，其核心是�
 - **基矢与功能性选择**：当前在 LR-TDDFT 框架内调用绝热近似，未引入历史依赖的核函数；发展非绝热泛函以彻底消除 Rabi 振荡伪迹仍是 TDDFT 社区的开放问题。
 - **关于课题关联性**：原课题"key-transient-quantum-phase-optical"主要指向瞬态相位/相干性的实验测量与量子几何反演，RT-TDA 提供了分子尺度的瞬态电子结构模拟工具，但**不直接解决固体高次谐波中的瞬态 Berry 曲率或量子相重构问题**——该方向仍需结合 TDDFT 周期性边界条件 + 半导体 Bloch 方程或 RT-TDDFT 固体实现（OCTOPUS、Questaal 等）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[固体高次谐波]]
-- [[相位匹配]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -156,3 +141,22 @@ RT-TDA 在 GPU 加速的量子化学软件包 TeraChem 中实现，其核心是�
 **适用边界**：页面提取限方法框架（光谱基准与性能在后续）；TDA 限单激发（双激发态缺失）；绝热 f_xc 核近似。
 **代表作**：本文（arXiv:2601.16949）；平台：TeraChem GPU
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation]]
+- [[TDDFT]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[固体高次谐波]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[相干控制]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

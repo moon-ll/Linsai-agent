@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2510_04259-unleashing-hhg-efficiency-the-role-of-driving-pulse-duration"
 type: "papers"
 created: "2026-08-29T11:33:15Z"
-updated: "2026-09-26T04:59:05Z"
+updated: "2026-10-25T19:01:14Z"
 tags: []
-related: ["2510.04259", "general-new-idea-20260822", "交变磁体", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2510.04259", "general-new-idea-20260822", "交变磁体", "强场驱动", "相位匹配", "载波包络相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.04259-unleashing-hhg-efficiency-the-role-of-driving-pulse-duration.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:01Z"
 merged_from: ["wiki/papers/2510.04259.md"]
-
-
 ---
 
 # Unleashing HHG Efficiency: The Role of Driving Pulse Duration
@@ -149,16 +145,6 @@ HHG 是紧凑型高亮度 XUV/软 X-ray 相干光源的核心技术，其亮度�
 
 **与课题（general-new-idea-20260822）的关联提示**：本文是气相 HHG 中“多周期脉宽-效率标度”的定量参考——若课题涉及反铁磁体/交变磁体 HHG 中驱动波长与多周期共振增强的讨论（此前检索关键词：multicycle HHG resonance enhancement、HHG MnTe driving wavelength），本文提供的 τ⁻κ 标度框架与 CEP walk-off 判据可作为气体端对照，但固体 HHG 中相位匹配与吸收机制不同，迁移需谨慎。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.04259]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -176,3 +162,17 @@ HHG 是紧凑型高亮度 XUV/软 X-ray 相干光源的核心技术，其亮度�
 **适用边界**：页面提取限方法节（最优脉宽结论在结果）；ξ 判据为两类限制主导性的粗分；恒定相位匹配模型参数依赖气体/几何。
 **代表作**：本文（arXiv:2510.04259）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.04259]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

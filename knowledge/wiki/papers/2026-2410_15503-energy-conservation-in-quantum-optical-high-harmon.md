@@ -2,9 +2,9 @@
 title: "2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon"
 type: "papers"
 created: "2026-08-29T17:50:50Z"
-updated: "2026-09-28T04:59:21Z"
+updated: "2026-10-24T10:59:16Z"
 tags: []
-related: ["2410.15503", "Corkum", "Lewenstein模型", "量子度规"]
+related: ["2410.15503", "Corkum", "Lewenstein模型", "强场驱动", "量子几何", "量子度规"]
 source_raw: "2026-2410.15503-energy-conservation-in-quantum-optical-high-harmon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,14 +137,6 @@ bsv-driven-hhg-quantum 课题的理论支柱之一. (1) 课题核心是'量子�
 - [arXiv 2410.15503](https://arxiv.org/abs/2410.15503)
 - 导入自 hermes 深度分析（2026-08-24T04:40:07Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.15503]]
-- [[Corkum]]
-- [[Lewenstein模型]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -164,3 +156,14 @@ bsv-driven-hhg-quantum 课题的理论支柱之一. (1) 课题核心是'量子�
 **适用边界**：基于原子/气体 HHG 的相干态 formalism（固体能带结构、多体相互作用、量子几何扩展未做）；封闭系统图像（介质损耗/电离后子空间如何泄漏未含）；初始相干态光子数不确定，实验需在 N₀±ΔN 相邻子空间求和；高强度极限（基态 depletion、电子关联诱导纠缠与压缩）未纳入。
 **代表作**：Stammer, Energy conservation in quantum optical high harmonic generation（arXiv:2410.15503）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.15503]]
+- [[Corkum]]
+- [[Lewenstein模型]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

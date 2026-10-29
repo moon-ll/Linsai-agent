@@ -2,9 +2,9 @@
 title: "Quantum Geometry and Pair Breaking in Intra- and Intervalley Superconductivity of Rhombohedral Graphene"
 type: "papers"
 created: "2026-10-22T18:53:48Z"
-updated: "2026-10-22T18:56:53Z"
+updated: "2026-10-25T19:05:33Z"
 tags: ["论文精读", "能谷电子学", "量子几何", "超导配对"]
-related: ["Kohn–Luttinger机制", "强场超快", "强场超快光学", "手性p波超导", "谷内配对", "谷间配对", "配对破缺"]
+related: ["Kohn–Luttinger机制", "强场超快", "强场超快光学", "手性p波超导", "能谷极化", "谷内配对", "谷极化", "谷间配对", "配对破缺", "量子几何"]
 source_raw: "2026-2610.14480-quantum-geometry-and-pair-breaking-in-intra-and-in.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,17 +59,6 @@ review_status: "pending"
 - 当前输入仅为摘要级元数据且没有全文 PDF，无法检查 DFT 拟合质量、RPA 近似、配对相互作用投影细节及其误差范围。
 - 论文结论依赖 Kohn–Luttinger 弱耦合框架。其对真实菱
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Kohn–Luttinger机制]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[手性p波超导]]
-- [[谷内配对]]
-- [[谷间配对]]
-- [[配对破缺]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +69,18 @@ review_status: "pending"
 **适用边界**：平衡态线性化超导不稳定性分析（原文不含非平衡泵浦/超流密度/序参量动力学）；Kohn–Luttinger 弱耦合框架对真实菱方体系的适用性待检；摘要级未提供临界温度数值与 DFT/RPA 细节（页面明示）。
 **代表作**：Quantum Geometry and Pair Breaking in Intra- and Intervalley Superconductivity of Rhombohedral Graphene（arXiv:2610.14480, 2026）
 *方法卡回补 2026-10-22*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Kohn–Luttinger机制]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[手性p波超导]]
+- [[能谷极化]]
+- [[谷内配对]]
+- [[谷极化]]
+- [[谷间配对]]
+- [[配对破缺]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

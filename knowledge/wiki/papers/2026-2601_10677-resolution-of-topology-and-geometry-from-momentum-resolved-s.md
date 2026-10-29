@@ -2,9 +2,9 @@
 title: "2026-2601_10677-resolution-of-topology-and-geometry-from-momentum-resolved-s"
 type: "papers"
 created: "2026-09-25T20:04:16Z"
-updated: "2026-09-28T04:59:28Z"
+updated: "2026-10-26T10:58:06Z"
 tags: []
-related: ["2601.10677", "arpes", "莫尔超晶格", "贝里相位", "量子度规"]
+related: ["2601.10677", "arpes", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2026-2601.10677-resolution-of-topology-and-geometry-from-momentum-resolved-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,15 +103,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2601.10677]]
-- [[arpes]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -131,3 +122,18 @@ digest_level: "fulltext"
 **适用边界**：要求目标能带主导测量频率处谱权重（带间杂化严重体系如平带多带近简并的鲁棒性需定量评估）；no-rank-drop 条件在谱节点处失效（节点邻域几何提取需误差分析）；两探针协议对声子实现困难（无 SOC 电子能带与磁振子可行）；探针分辨几何≠体几何（局域畸变，N_p 增大收敛速率未定量）；针对平衡态（非平衡/光激发/Floquet 时间分辨版本未讨论）；ARPES 矩阵元效应（终态/表面势垒/非偶极修正）需实验对标；预印本未同行评审。
 **代表作**：Resolution of Topology and Geometry from Momentum-Resolved Spectroscopies（arXiv:2601.10677，方辰组）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2601.10677]]
+- [[arpes]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

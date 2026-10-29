@@ -2,9 +2,9 @@
 title: "2025-2505_08675-dominant-orbital-magnetization-in-the-prototypical-altermagn"
 type: "papers"
 created: "2026-09-25T21:11:43Z"
-updated: "2026-10-23T18:56:19Z"
+updated: "2026-10-26T10:57:18Z"
 tags: []
-related: ["2505.08675", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2505.08675", "Berry 曲率", "arpes", "交变磁体", "反常霍尔效应", "固态高次谐波", "强场超快", "强场驱动", "自旋劈裂", "超快磁光", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.08675-dominant-orbital-magnetization-in-the-prototypical-altermagn.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,10 +89,16 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2505.08675]]
+- [[Berry 曲率]]
 - [[arpes]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[固态高次谐波]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[超快磁光]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

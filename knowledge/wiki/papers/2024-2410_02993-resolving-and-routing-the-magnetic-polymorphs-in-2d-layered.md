@@ -2,9 +2,9 @@
 title: "Resolving and routing the magnetic polymorphs in 2D layered antiferromagnet"
 type: "papers"
 created: "2026-10-02T04:57:58Z"
-updated: "2026-10-10T10:54:25Z"
+updated: "2026-10-25T18:58:57Z"
 tags: ["papers", "second-harmonic-generation", "antiferromagnet", "2D-materials", "magnetic-polymorph", "order-parameter-readout"]
-related: ["complex antiferromagnetic textures", "general-order-parameter-ultrafast-readout-20260727", "layer-selective magnetic order", "phase-resolved SHG", "ultrafast optical readout", "强场超快"]
+related: ["complex antiferromagnetic textures", "general-order-parameter-ultrafast-readout-20260727", "layer-selective magnetic order", "phase-resolved SHG", "ultrafast optical readout", "层间耦合", "强场超快", "强场驱动", "非线性光学"]
 source_raw: "2024-2410.02993-resolving-and-routing-the-magnetic-polymorphs-in-2d-layered.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -83,5 +83,8 @@ review_status: "pending"
 - [[layer-selective magnetic order]]
 - [[phase-resolved SHG]]
 - [[ultrafast optical readout]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2023-2309_13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl"
 type: "papers"
 created: "2026-08-29T13:55:53Z"
-updated: "2026-10-22T18:56:07Z"
+updated: "2026-10-25T18:57:52Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "交变磁体", "强场泵浦-探测", "强场超快", "强场驱动", "强场高次谐波", "莫尔超晶格", "谷极化", "量子几何", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -156,9 +156,15 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[交变磁体]]
+- [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
 - [[非线性霍尔效应]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

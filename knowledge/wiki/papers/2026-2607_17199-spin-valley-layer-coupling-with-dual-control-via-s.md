@@ -2,9 +2,9 @@
 title: "2026-2607_17199-spin-valley-layer-coupling-with-dual-control-via-s"
 type: "papers"
 created: "2026-08-29T14:56:11Z"
-updated: "2026-10-23T18:57:02Z"
+updated: "2026-10-26T10:58:55Z"
 tags: []
-related: ["反常霍尔效应", "强场超快", "能谷电子学", "莫尔超晶格", "量子度规"]
+related: ["Berry 曲率", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "超快自旋动力学", "量子几何", "量子度规", "量子输运"]
 source_raw: "2026-2607.17199-spin-valley-layer-coupling-with-dual-control-via-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,9 +80,19 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[反常霍尔效应]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[能谷极化]]
 - [[能谷电子学]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[谷霍尔效应]]
+- [[超快自旋动力学]]
+- [[量子几何]]
 - [[量子度规]]
+- [[量子输运]]
 <!-- /linsai-wikilinks -->

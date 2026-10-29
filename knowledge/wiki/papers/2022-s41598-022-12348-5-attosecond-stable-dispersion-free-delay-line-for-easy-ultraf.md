@@ -2,9 +2,9 @@
 title: "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf"
 type: "papers"
 created: "2026-09-27T03:21:58Z"
-updated: "2026-10-17T10:53:42Z"
+updated: "2026-10-24T10:55:56Z"
 tags: []
-related: ["FROG", "general-quantum-geometry-inversion-20260726"]
+related: ["FROG", "general-quantum-geometry-inversion-20260726", "阿秒科学"]
 source_raw: "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,4 +84,5 @@ digest_level: "abstract"
 
 - [[FROG]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

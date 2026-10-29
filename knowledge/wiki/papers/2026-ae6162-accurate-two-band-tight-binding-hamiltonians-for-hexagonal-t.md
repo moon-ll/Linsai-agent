@@ -1,18 +1,16 @@
 ---
-
 title: "2026-ae6162-accurate-two-band-tight-binding-hamiltonians-for-hexagonal-t"
 type: "papers"
 created: "2026-09-26T10:56:01Z"
-updated: "2026-09-26T10:57:19Z"
+updated: "2026-10-24T11:02:06Z"
 tags: []
-related: ["Berry曲率", "强场超快", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "强场超快", "高次谐波产生"]
 source_raw: "2026-ae6162-accurate-two-band-tight-binding-hamiltonians-for-hexagonal-t.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -63,13 +61,6 @@ digest_level: "abstract"
   - 原始材料：2026-ae6162-accurate-two-band-tight-binding-hamiltonians-for-hexagonal-t.md
   - 蒸馏时间：2026-09-26T10:55:17Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +78,12 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（digest_level=abstract），14 阶拟合的'精度-简洁'权衡点（是否存在 5-7 阶中间解已能复现角分布主要特征）未给；拟合是全 BZ 均匀加权还是关键路径（Γ→K→M）加权未明——决定误差集中区域；两带模型对 TMD d 轨道贡献的等效处理及其对 Berry 曲率可观测量（圆偏振选择性）的影响未评估；是否开源（参数表/代码）未知。
 **代表作**：Ofer Neufeld, Accurate two-band tight-binding Hamiltonians for hexagonal two-dimensional materials（J. Phys. B 59, 095601, 2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

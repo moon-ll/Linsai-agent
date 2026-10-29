@@ -2,9 +2,9 @@
 title: "2026-2603_26000-modulating-nonlinear-optical-responses-in-3r-mos2-fabry-péro"
 type: "papers"
 created: "2026-09-26T14:20:50Z"
-updated: "2026-09-28T10:52:53Z"
+updated: "2026-10-25T19:03:00Z"
 tags: []
-related: ["2603.26000", "交变磁体", "强场超快", "相位匹配", "贝里联络"]
+related: ["2603.26000", "交变磁体", "强场超快", "强场驱动", "相位匹配", "贝里联络", "量子几何", "非线性光学"]
 source_raw: "2026-2603.26000-modulating-nonlinear-optical-responses-in-3r-mos2-fabry-péro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,6 +99,9 @@ digest_level: "fulltext"
 - [[2603.26000]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[相位匹配]]
 - [[贝里联络]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

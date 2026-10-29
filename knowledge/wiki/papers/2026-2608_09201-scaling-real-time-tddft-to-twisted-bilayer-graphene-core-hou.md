@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读 | Scaling Real-Time TDDFT to Twisted Bilayer Graphene: Core-Hour Benchmarks and Hybrid Tight-Binding Acceleration"
 type: "papers"
 created: "2026-08-15T21:19:45Z"
-updated: "2026-09-26T05:00:27Z"
+updated: "2026-10-25T19:04:44Z"
 tags: ["rt-TDDFT", "twisted-bilayer-graphene", "moire-超晶格", "tight-binding", "计算基准", "强场超快"]
-related: ["Scaling Real-Time TDDFT to Twisted Bilayer Graphene: Core-Hour Benchmarks and Hybrid Tight-Binding Acceleration", "TDDFT/TB杂交", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探针", "固体高次谐波", "多尺度模拟", "强场超快", "量子几何反演"]
+related: ["Scaling Real-Time TDDFT to Twisted Bilayer Graphene: Core-Hour Benchmarks and Hybrid Tight-Binding Acceleration", "TDDFT", "TDDFT/TB杂交", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探针", "固体高次谐波", "多尺度模拟", "强场超快", "量子几何", "量子几何反演"]
 source_raw: "2026-2608.09201-scaling-real-time-tddft-to-twisted-bilayer-graphene-core-hou.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读 | Scaling Real-Time TDDFT to Twisted Bilayer Graphene: Core-Hour Benchmarks and Hybrid Tight-Binding Acceleration
@@ -57,19 +51,6 @@ review_status: "pending"
 ### 批判性思考
 - 摘要未
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Scaling Real-Time TDDFT to Twisted Bilayer Graphene: Core-Hour Benchmarks and Hybrid Tight-Binding Acceleration]]
-- [[TDDFT/TB杂交]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[moiré强场探针]]
-- [[固体高次谐波]]
-- [[多尺度模拟]]
-- [[强场超快]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +61,19 @@ review_status: "pending"
 **适用边界**：题录级薄页（72 行、has_pdf: false、摘要级自注），杂交格式/场耦合方式/具体标度指数均未核实、不虚构；非共度准周期结构的超胞近似处理策略待全文；摘要未给出数值基准。
 **代表作**：arXiv:2608.09201。强场接口：机时标度数据界定 TBG 上固体 HHG/强场载流子动力学模拟的'成本墙'（哪些参数空间可纯 ab initio、哪些须降级 TB/k·p）；基准数据可校准自研 TB 强场传播代码（Peierls 替换方案）的适用边界——直接支撑 general-moire-strong-field-probe 的计算可行性论证。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Scaling Real-Time TDDFT to Twisted Bilayer Graphene: Core-Hour Benchmarks and Hybrid Tight-Binding Acceleration]]
+- [[TDDFT]]
+- [[TDDFT/TB杂交]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[moiré强场探针]]
+- [[固体高次谐波]]
+- [[多尺度模拟]]
+- [[强场超快]]
+- [[量子几何]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

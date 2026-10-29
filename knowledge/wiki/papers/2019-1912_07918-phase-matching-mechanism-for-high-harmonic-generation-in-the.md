@@ -2,9 +2,9 @@
 title: "少周期激光驱动的过驱动区高次谐波相位匹配机制（Schötz et al., 2019）"
 type: "papers"
 created: "2026-10-22T10:52:17Z"
-updated: "2026-10-22T10:58:18Z"
+updated: "2026-10-25T18:57:16Z"
 tags: ["强场超快光学", "高次谐波产生", "瞬态相位匹配", "孤立阿秒XUV", "少周期激光"]
-related: ["强场超快", "条纹测量", "氖气与氩气对比", "电离诱导相位匹配", "相位匹配", "过驱动高次谐波产生", "阿秒光源控制", "高次谐波产生"]
+related: ["孤立阿秒脉冲", "强场电离", "强场超快", "条纹测量", "氖气与氩气对比", "电离诱导相位匹配", "相位匹配", "载波包络相位", "过驱动高次谐波产生", "阿秒光源控制", "高次谐波产生"]
 source_raw: "2019-1912.07918-phase-matching-mechanism-for-high-harmonic-generation-in-the.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -87,18 +87,6 @@ review_status: "pending"
 - arXiv：1912.07918
 - 蒸馏时间：2026-10-22T10:52:17Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[条纹测量]]
-- [[氖气与氩气对比]]
-- [[电离诱导相位匹配]]
-- [[相位匹配]]
-- [[过驱动高次谐波产生]]
-- [[阿秒光源控制]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +103,19 @@ review_status: "pending"
 **适用边界**：摘要级：产额/带宽/脉宽/稳定性/重建误差未给出；瞬态相位匹配与瞬态强度门控、等离子体透射效应的证据链待全文拆分；机制普适性依赖气体种类、驱动强度/波长与波形；激光参数与气压未给。
 **代表作**：Schötz et al., Phase-matching mechanism for high-harmonic generation in the overdriven regime driven by few-cycle laser pulses（arXiv:1912.07918, 2019）
 *方法卡回补 2026-10-22*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[孤立阿秒脉冲]]
+- [[强场电离]]
+- [[强场超快]]
+- [[条纹测量]]
+- [[氖气与氩气对比]]
+- [[电离诱导相位匹配]]
+- [[相位匹配]]
+- [[载波包络相位]]
+- [[过驱动高次谐波产生]]
+- [[阿秒光源控制]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "QMT的首次直接测量：超导比特实验与Euler拓扑相变"
 type: "papers"
 created: "2026-10-11T18:52:04Z"
-updated: "2026-10-11T18:53:28Z"
+updated: "2026-10-24T04:55:22Z"
 tags: ["量子度量张量", "拓扑相变", "超导量子比特", "周期驱动", "sudden quench"]
-related: ["Berry曲率", "Euler示性数", "Floquet边带", "强场光学", "强场超快", "量子几何", "高次谐波产生"]
+related: ["Berry曲率", "Euler示性数", "Floquet边带", "quantum metric", "强场光学", "强场超快", "量子几何", "高次谐波产生"]
 source_raw: "2019-1906.01462-experimental-measurement-of-the-quantum-metric-tensor-and-re.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,17 +51,6 @@ review_status: "pending"
 - 原始材料：2019-1906.01462-experimental-measurement-of-the-quantum-metric-tensor-and-re.md
 - 蒸馏时间：2026-10-11T18:52:04Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Euler示性数]]
-- [[Floquet边带]]
-- [[强场光学]]
-- [[强场超快]]
-- [[量子几何]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +70,16 @@ review_status: "pending"
 **适用边界**：摘要级来源，具体 QMT 数值/驱动幅度未给出；二能级 toy model 向多带体系（non-Abelian 几何）的外推未解决；时间反演破缺（圆偏光/磁场）场景应转 Chern 数框架；弱驱动线性响应极限与非微扰强场 HHG 之间 QMT 是否被重整化是开放问题。
 **代表作**：Tan et al., arXiv:1906.01462 (2019), Experimental measurement of the quantum metric tensor and related topological phase transition
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Euler示性数]]
+- [[Floquet边带]]
+- [[quantum metric]]
+- [[强场光学]]
+- [[强场超快]]
+- [[量子几何]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

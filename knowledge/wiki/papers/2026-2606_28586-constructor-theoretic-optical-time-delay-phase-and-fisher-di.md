@@ -2,9 +2,9 @@
 title: "2026-2606_28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di"
 type: "papers"
 created: "2026-09-27T01:04:42Z"
-updated: "2026-10-17T10:54:08Z"
+updated: "2026-10-29T04:55:28Z"
 tags: []
-related: ["2606.28586", "RABBITT", "general-quantum-geometry-inversion-20260726", "贝里联络", "量子几何反演", "量子度规"]
+related: ["1-4", "2606.28586", "A", "B", "RABBIT", "RABBITT", "general-quantum-geometry-inversion-20260726", "强场驱动", "贝里联络", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2026-2606.28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,10 +122,16 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1-4]]
 - [[2606.28586]]
+- [[A]]
+- [[B]]
+- [[RABBIT]]
 - [[RABBITT]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场驱动]]
 - [[贝里联络]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

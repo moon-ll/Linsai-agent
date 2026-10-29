@@ -2,9 +2,9 @@
 title: "重构型光谱仪的分辨率与鲁棒性界限"
 type: "papers"
 created: "2026-09-30T18:50:51Z"
-updated: "2026-09-30T18:53:56Z"
+updated: "2026-10-24T04:58:41Z"
 tags: ["papers", "重构型光谱仪", "Fisher信息", "超分辨", "RMT", "计算光谱学", "噪声分析"]
-related: ["FROG", "Fisher信息度量", "压缩感知光谱重建", "强场超快", "计算光谱学", "超分辨光谱", "随机矩阵理论"]
+related: ["FROG", "Fisher信息度量", "压缩感知光谱重建", "强场超快", "计算光谱学", "超分辨光谱", "阿秒瞬态吸收", "随机矩阵理论"]
 source_raw: "2025-2512.20415-resolution-and-robustness-bounds-for-reconstructive-spectrom.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -47,17 +47,6 @@ review_status: "pending"
 - 原始材料：2025-2512.20415-resolution-and-robustness-bounds-for-reconstructive-spectrom.md
 - 蒸馏时间：2026-09-30T18:50:51Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[Fisher信息度量]]
-- [[压缩感知光谱重建]]
-- [[强场超快]]
-- [[计算光谱学]]
-- [[超分辨光谱]]
-- [[随机矩阵理论]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +64,16 @@ review_status: "pending"
 **适用边界**：摘要级信息（具体测试体系/量化误差未给出）：非高斯噪声与探测器量化效应下闭式界是否紧致未验证；聚焦一维光谱（时频联合二维推广未做）；光谱先验选取对界限松紧的影响、与 Cramér-Rao/Weiss-Weinstein 界的关系、通道间空间相关性均未处理。
 **代表作**：重构光谱仪分辨率-鲁棒性界（Gao et al.，本文，arXiv 2512.20415）；可作为阿秒/HHG 单发弱光光谱重建可行性的先验判据。
 *方法卡回补 2026-09-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[Fisher信息度量]]
+- [[压缩感知光谱重建]]
+- [[强场超快]]
+- [[计算光谱学]]
+- [[超分辨光谱]]
+- [[阿秒瞬态吸收]]
+- [[随机矩阵理论]]
+<!-- /linsai-wikilinks -->

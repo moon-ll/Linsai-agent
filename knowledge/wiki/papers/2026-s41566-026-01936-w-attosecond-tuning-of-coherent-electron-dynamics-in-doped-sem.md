@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-s41566-026-01936-w-attosecond-tuning-of-coherent-electron-dynamics-in-doped-sem"
 type: "papers"
 created: "2026-09-25T18:32:51Z"
-updated: "2026-09-26T05:00:42Z"
+updated: "2026-10-24T11:02:08Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "强场驱动", "阿秒科学"]
 source_raw: "2026-s41566-026-01936-w-attosecond-tuning-of-coherent-electron-dynamics-in-doped-sem.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41566-026-01936"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -67,12 +63,6 @@ digest_level: "abstract"
   - 原始材料：2026-s41566-026-01936-w-attosecond-tuning-of-coherent-electron-dynamics-in-doped-sem.md
   - 蒸馏时间：2026-09-25T18:32:24Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +81,12 @@ digest_level: "abstract"
 **适用边界**：摘要级一行描述：激光参数（波长/脉宽/强度）、ATRS 相位分辨方案、时序控制精度与动态范围均未给出；掺杂调控微观机制（载流子浓度/能带重整）未详；能否推广到 Si/III-V/二维材料存疑。
 **代表作**：掺杂 Ge ATRS 阿秒时序控制（Inzani et al., 本文，摘要级，Nat. Photonics）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

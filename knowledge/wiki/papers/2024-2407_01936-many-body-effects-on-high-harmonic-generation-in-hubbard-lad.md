@@ -2,9 +2,9 @@
 title: "2024-2407_01936-many-body-effects-on-high-harmonic-generation-in-hubbard-lad"
 type: "papers"
 created: "2026-09-26T10:52:55Z"
-updated: "2026-10-03T18:53:59Z"
+updated: "2026-10-24T10:56:32Z"
 tags: []
-related: ["2407.01936", "三步模型", "强关联体系", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2407.01936", "三步模型", "强关联体系", "强场驱动", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.01936-many-body-effects-on-high-harmonic-generation-in-hubbard-lad.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,6 +103,9 @@ digest_level: "fulltext"
 - [[2407.01936]]
 - [[三步模型]]
 - [[强关联体系]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

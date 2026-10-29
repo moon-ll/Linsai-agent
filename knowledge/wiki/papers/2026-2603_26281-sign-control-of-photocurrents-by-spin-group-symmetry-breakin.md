@@ -2,9 +2,9 @@
 title: "2026-2603_26281-sign-control-of-photocurrents-by-spin-group-symmetry-breakin"
 type: "papers"
 created: "2026-08-29T08:55:34Z"
-updated: "2026-09-28T04:59:37Z"
+updated: "2026-10-26T10:58:21Z"
 tags: []
-related: ["交变磁体", "位移电流", "强场超快", "莫尔超晶格"]
+related: ["交变磁体", "位移电流", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "载波包络相位", "量子几何", "非线性光学"]
 source_raw: "2026-2603.26281-sign-control-of-photocurrents-by-spin-group-symmetry-breakin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,14 +68,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[位移电流]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +84,18 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架（光电流符号切换结果在正文）；无 SOC 限共线交变磁定义域。
 **代表作**：本文（arXiv:2603.26281）；工具链：FPLO 22.02
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[位移电流]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[超快自旋动力学]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

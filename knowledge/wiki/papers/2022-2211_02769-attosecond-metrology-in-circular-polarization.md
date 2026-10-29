@@ -2,9 +2,9 @@
 title: "Attosecond metrology in circular polarization（圆偏振阿秒计量学）"
 type: "papers"
 created: "2026-10-16T04:56:38Z"
-updated: "2026-10-16T04:59:07Z"
+updated: "2026-10-26T04:56:54Z"
 tags: ["attosecond", "circular-polarization", "metrology", "chiral", "Ueda", "Wörner", "NSFC-强场超快"]
-related: ["RABBITT", "attosecond streaking", "chiral-sensitive measurement", "circularly-polarized HHG", "strong-field ultrafast optics", "强场超快"]
+related: ["RABBIT", "RABBITT", "attosecond streaking", "chiral-sensitive measurement", "circularly-polarized HHG", "strong-field ultrafast optics", "圆二色性", "强场电离", "强场超快"]
 source_raw: "2022-2211.02769-attosecond-metrology-in-circular-polarization.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -55,16 +55,6 @@ Wörner 组在 ETH Zürich 长期做分子坐标系阿秒动力学和手性分�
 - 提案引用：general-attosecond-streaking-20260822
 - 项目归属：NSFC-强场超快
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-- [[attosecond streaking]]
-- [[chiral-sensitive measurement]]
-- [[circularly-polarized HHG]]
-- [[strong-field ultrafast optics]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +65,17 @@ Wörner 组在 ETH Zürich 长期做分子坐标系阿秒动力学和手性分�
 **适用边界**：摘要级且元数据无 abstract/无 PDF（confidence 0.55）；'完整表征'的具体观测量（时间-能量-偏振联合分布还是脉冲形状+偏振态）、产生几何（bicircular 非共线 HHG 还是波片方案）、波段范围（EUV 还是水窗）均未披露，需全文回填。
 **代表作**：arXiv:2211.02769（Ueda/Wörner 及合作者）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBIT]]
+- [[RABBITT]]
+- [[attosecond streaking]]
+- [[chiral-sensitive measurement]]
+- [[circularly-polarized HHG]]
+- [[strong-field ultrafast optics]]
+- [[圆二色性]]
+- [[强场电离]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

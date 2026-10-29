@@ -2,9 +2,9 @@
 title: "表面态工程：非线性能荷与自旋光电流产生"
 type: "papers"
 created: "2026-10-23T10:58:18Z"
-updated: "2026-10-23T10:59:31Z"
+updated: "2026-10-25T19:00:03Z"
 tags: ["强场超快光学", "非线性光电流", "自旋轨道耦合", "表面态工程", "自旋—电荷转换"]
-related: ["Au(111)", "Rashba态", "强场超快", "界面电子态", "自旋光电流", "非线性光学响应"]
+related: ["Au(111)", "Rashba态", "强场超快", "强场驱动", "界面电子态", "自旋光电流", "非线性光学", "非线性光学响应"]
 source_raw: "2025-2503.14360-surface-state-engineering-for-nonlinear-charge-and-spin-phot.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -92,16 +92,6 @@ Rashba 型表面态为研究自旋轨道耦合、光场诱导的自旋结构变�
 - 原始材料：2025-2503.14360-surface-state-engineering-for-nonlinear-charge-and-spin-phot.md
 -
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Au(111)]]
-- [[Rashba态]]
-- [[强场超快]]
-- [[界面电子态]]
-- [[自旋光电流]]
-- [[非线性光学响应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -112,3 +102,16 @@ Rashba 型表面态为研究自旋轨道耦合、光场诱导的自旋结构变�
 **适用边界**：题录级（页面明示仅一句摘要式描述，无摘要全文/PDF）：非线性阶数与对称性条件未定义；'显著贡献'的参照对象未说明；表面态-输运因果链与超快探测证据不足。
 **代表作**：Surface state engineering for nonlinear charge and spin photocurrent generation（arXiv:2503.14360, 2025）
 *方法卡回补 2026-10-23*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Au(111)]]
+- [[Rashba态]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[界面电子态]]
+- [[自旋光电流]]
+- [[非线性光学]]
+- [[非线性光学响应]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2502_19365-quantum-geometric-moment-encodes-stacking-order-of-moiré-mat"
 type: "papers"
 created: "2026-08-29T08:27:36Z"
-updated: "2026-09-28T04:58:41Z"
+updated: "2026-10-24T10:57:29Z"
 tags: []
-related: ["强场超快", "量子度规"]
+related: ["强场超快", "强场驱动", "量子几何", "量子度规"]
 source_raw: "2025-2502.19365-quantum-geometric-moment-encodes-stacking-order-of-moiré-mat.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,5 +100,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

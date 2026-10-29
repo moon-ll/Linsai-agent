@@ -2,9 +2,9 @@
 title: "2026-2608_15953-electrically-switchable-spintronics-in-a-multiferroic-alterm"
 type: "papers"
 created: "2026-08-29T12:16:35Z"
-updated: "2026-10-23T18:57:08Z"
+updated: "2026-10-26T10:59:08Z"
 tags: []
-related: ["2608.15953", "general-order-parameter-ultrafast-readout-20260727", "二次谐波产生", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.15953", "Berry 曲率", "general-order-parameter-ultrafast-readout-20260727", "二次谐波产生", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.15953-electrically-switchable-spintronics-in-a-multiferroic-alterm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -272,12 +272,19 @@ $$H = H_t + H_J + H_V + H_{pol}$$
 ## 关联概念
 
 - [[2608.15953]]
+- [[Berry 曲率]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[二次谐波产生]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
 - [[莫尔超晶格]]
+- [[超快自旋动力学]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -1,20 +1,16 @@
 ---
-
 title: "Fingerprints of Excitonic Collective Modes in the Two-Dimensional Electron Gas"
 type: "papers"
 created: "2026-09-27T12:01:45Z"
-updated: "2026-09-27T12:03:57Z"
+updated: "2026-10-25T19:05:13Z"
 tags: ["2DEG", "TDDFT", "collective-modes", "loss-function", "Friedel-oscillations", "exciton"]
-related: ["强场超快", "强场驱动", "等离激元", "超快光谱学", "集体激发"]
+related: ["DFT计算", "TDDFT", "强场超快", "强场驱动", "等离激元", "超快光谱学", "集体激发"]
 source_raw: "2026-2609.11138-fingerprints-of-excitonic-collective-modes-in-the-two-dimens.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Fingerprints of Excitonic Collective Modes in the Two-Dimensional Electron Gas
@@ -63,15 +59,6 @@ review_status: "pending"
 - 原始材料：2026-2609.11138-fingerprints-of-excitonic-collective-modes-in-the-two-dimens.md
 - 蒸馏时间：2026-09-27T12:01:45Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场驱动]]
-- [[等离激元]]
-- [[超快光谱学]]
-- [[集体激发]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +76,15 @@ review_status: "pending"
 **适用边界**：摘要级信息：rs 密度参数、介电环境、交换关联泛函均未给出，激子模式能量位置与可观测性无法评估；有限温度与耗散未说明；与真实 2DEG 体系（GaAs 异质结等）的对比缺失。
 **代表作**：2D 均匀电子气 TDDFT 模型（本文，摘要级）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[DFT计算]]
+- [[TDDFT]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[等离激元]]
+- [[超快光谱学]]
+- [[集体激发]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula"
 type: "papers"
 created: "2026-09-26T13:56:47Z"
-updated: "2026-10-23T18:57:13Z"
+updated: "2026-10-25T19:05:49Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "反常霍尔效应", "强场超快", "拓扑绝缘体"]
+related: ["key-transient-quantum-phase-optical-20260726", "反常霍尔效应", "强场超快", "拓扑绝缘体", "谷极化"]
 source_raw: "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,4 +86,5 @@ digest_level: "abstract"
 - [[反常霍尔效应]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[谷极化]]
 <!-- /linsai-wikilinks -->

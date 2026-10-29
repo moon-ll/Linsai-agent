@@ -2,9 +2,9 @@
 title: "2025-2509_12872-attosecond-resolved-probing-of-recolliding-electron-wave-pac"
 type: "papers"
 created: "2026-08-29T04:41:03Z"
-updated: "2026-09-28T04:59:03Z"
+updated: "2026-10-25T19:01:04Z"
 tags: []
-related: ["2509.12872", "general-moire-strong-field-probe-20260726", "pump-probe", "强场超快", "相位匹配", "莫尔超晶格", "贝里相位", "量子度规"]
+related: ["2509.12872", "TDDFT", "general-moire-strong-field-probe-20260726", "pump-probe", "含时密度泛函", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "贝里相位", "超快自旋动力学", "量子几何", "量子度规", "阿秒脉冲串", "高次谐波光谱学"]
 source_raw: "2025-2509.12872-attosecond-resolved-probing-of-recolliding-electron-wave-pac.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -263,11 +263,18 @@ merged_from: ["wiki/papers/2509.12872.md"]
 ## 关联概念
 
 - [[2509.12872]]
+- [[TDDFT]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[pump-probe]]
+- [[含时密度泛函]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[超快自旋动力学]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒脉冲串]]
+- [[高次谐波光谱学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Codimension-controlled universality of quantum Fisher information at topological band-touching transitions"
 type: "papers"
 created: "2026-10-16T10:51:58Z"
-updated: "2026-10-16T10:54:30Z"
+updated: "2026-10-26T10:58:23Z"
 tags: ["量子Fisher信息", "拓扑相变", "能带接触", "普适类", "余维", "强场超快", "瞬态拓扑"]
-related: ["Berry曲率", "Chern绝缘体", "SSH模型", "Weyl半金属", "key-transient-quantum-phase-optical-20260726", "圆偏HHG", "强场超快", "瞬态拓扑相变", "量子计量学"]
+related: ["Berry 曲率", "Berry曲率", "Chern绝缘体", "SSH模型", "Weyl半金属", "key-transient-quantum-phase-optical-20260726", "压缩态", "圆二色性", "圆偏HHG", "强场超快", "强场驱动", "瞬态拓扑相变", "量子计量学"]
 source_raw: "2026-2604.01515-codimension-controlled-universality-of-quantum-fisher-inform.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -54,19 +54,6 @@ review_status: "pending"
 - 原始材料：2026-2604.01515-codimension-controlled-universality-of-quantum-fisher-inform.md
 - 蒸馏时间：2026-10-16T10:51:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Chern绝缘体]]
-- [[SSH模型]]
-- [[Weyl半金属]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[圆偏HHG]]
-- [[强场超快]]
-- [[瞬态拓扑相变]]
-- [[量子计量学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +64,21 @@ review_status: "pending"
 **适用边界**：题录级（一句话摘要，标度指数/发散函数形式未给）；结论基于平衡无相互作用能带模型，Floquet 驱动/强关联下余维判据是否成立未验证；QFI 非直接可观测量，固态强场体系的探针态与光学代理量（HHG 产额-QFI 映射）缺失；作者/DOI 元数据不全。
 **代表作**：arXiv:2604.01515（2026）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Chern绝缘体]]
+- [[SSH模型]]
+- [[Weyl半金属]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[压缩态]]
+- [[圆二色性]]
+- [[圆偏HHG]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[瞬态拓扑相变]]
+- [[量子计量学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Decomposition of the transition phase in multi-sideband schemes for reconstruction of attosecond beating by interference of two-photon transitions"
 type: "papers"
 created: "2026-10-22T10:55:41Z"
-updated: "2026-10-22T10:58:18Z"
+updated: "2026-10-25T18:57:23Z"
 tags: ["强场超快光学", "阿秒光学", "RABBITT", "跃迁相位", "多边带方案"]
-related: ["RABBITT", "双光子跃迁干涉", "强场超快", "渐近近似", "相位重建", "阿秒拍频重建", "高阶跃迁"]
+related: ["RABBIT", "RABBITT", "双光子跃迁干涉", "强场超快", "渐近近似", "相位重建", "阿秒拍频重建", "高阶跃迁"]
 source_raw: "2020-2011.02989-decomposition-of-the-transition-phase-in-multi-sideband-sche.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -54,17 +54,6 @@ review_status: "pending"
 - **对后续实验的可转化启发**：可在多边带 RABBITT 数据中比较不同阶数、不同边带组合和不同相位模型的一致性，并用独立的时间尺度诊断检验高阶通道是否被正确识别。
 - **与林赛现有工作的具体重合度**：材料没有提供林赛的具体实验装置、脉冲条件或已发表结果，因此这里只能建立方法论层面的关联，不能据此声称本文与林赛已有工作
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-- [[双光子跃迁干涉]]
-- [[强场超快]]
-- [[渐近近似]]
-- [[相位重建]]
-- [[阿秒拍频重建]]
-- [[高阶跃迁]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +64,16 @@ review_status: "pending"
 **适用边界**：题录级来源（页面明示证据边界：仅文献元数据+一句方向性概述）；具体模型形式、适用范围、定量结论与实验验证均未给出。
 **代表作**：Decomposition of the transition phase in multi-sideband schemes for reconstruction of attosecond beating by interference of two-photon transitions（arXiv:2011.02989）
 *方法卡回补 2026-10-22*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBIT]]
+- [[RABBITT]]
+- [[双光子跃迁干涉]]
+- [[强场超快]]
+- [[渐近近似]]
+- [[相位重建]]
+- [[阿秒拍频重建]]
+- [[高阶跃迁]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2505_00897-physics-informed-neural-network-driven-sparse-field-discreti"
 type: "papers"
 created: "2026-09-26T23:12:38Z"
-updated: "2026-10-17T10:53:54Z"
+updated: "2026-10-24T10:57:44Z"
 tags: []
-related: ["2505.00897", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
+related: ["2505.00897", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "量子几何", "量子几何反演", "量子几何张量"]
 source_raw: "2025-2505.00897-physics-informed-neural-network-driven-sparse-field-discreti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,5 +121,8 @@ digest_level: "fulltext"
 - [[2505.00897]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子几何反演]]
+- [[量子几何张量]]
 <!-- /linsai-wikilinks -->

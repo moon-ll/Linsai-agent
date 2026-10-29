@@ -2,9 +2,9 @@
 title: "2025-2506_07703-d-wave-flat-fermi-surface-in-altermagnets-enables-maximum-ch"
 type: "papers"
 created: "2026-08-29T12:50:36Z"
-updated: "2026-09-28T04:58:51Z"
+updated: "2026-10-26T10:57:22Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["Berry 曲率", "arpes", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学"]
 source_raw: "2025-2506.07703-d-wave-flat-fermi-surface-in-altermagnets-enables-maximum-ch.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,9 +76,14 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

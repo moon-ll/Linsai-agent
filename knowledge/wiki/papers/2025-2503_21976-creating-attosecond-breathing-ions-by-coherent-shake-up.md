@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_21976-creating-attosecond-breathing-ions-by-coherent-shake-up"
 type: "papers"
 created: "2026-09-26T21:18:15Z"
-updated: "2026-09-27T04:58:18Z"
+updated: "2026-10-24T10:57:36Z"
 tags: []
-related: ["2503.21976", "COLTRIMS", "Krausz", "强场超快"]
+related: ["2503.21976", "COLTRIMS", "Krausz", "强场超快", "强场驱动", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2025-2503.21976-creating-attosecond-breathing-ions-by-coherent-shake-up.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Creating attosecond breathing ions by coherent shake-up
@@ -100,14 +96,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2503.21976]]
-- [[COLTRIMS]]
-- [[Krausz]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -125,3 +113,15 @@ digest_level: "fulltext"
 **适用边界**：剔除 3h2p 的近似（重关联离子态缺失）；CAP 修正是数值补偿（非严格）；页面提取限方法卡（呼吸动力学数值在结果节）。
 **代表作**：本文（arXiv:2503.21976）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2503.21976]]
+- [[COLTRIMS]]
+- [[Krausz]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

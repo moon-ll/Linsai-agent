@@ -2,9 +2,9 @@
 title: "纠缠拓扑不变量（Entangling Topological Invariants）"
 type: "papers"
 created: "2026-10-06T18:52:03Z"
-updated: "2026-10-06T18:54:25Z"
+updated: "2026-10-24T11:01:21Z"
 tags: ["拓扑不变量", "纠缠", "Chern类", "多体物理", "量子测量"]
-related: ["COLTRIMS", "Floquet拓扑相", "强场电离", "强场超快", "拓扑光子学", "高次谐波产生"]
+related: ["Berry 曲率", "COLTRIMS", "Floquet拓扑相", "强场电离", "强场超快", "强场驱动", "拓扑光子学", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2026-2608.03634-entangling-topological-invariants.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -67,16 +67,6 @@ review_status: "pending"
 - arXiv ID：2608.03634
 - 备注：原始材料仅有摘要级描述，无 PDF，未读全文；笔记中的实验关联与开放问题均为基于摘要信息的推断性内容，需待全文核验。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[COLTRIMS]]
-- [[Floquet拓扑相]]
-- [[强场电离]]
-- [[强场超快]]
-- [[拓扑光子学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +84,17 @@ review_status: "pending"
 **适用边界**：页面自注：仅有摘要级描述无 PDF，实验关联与开放问题均为推断性内容待全文核验；Chern 类约减的具体阶数、玻色/费米分别讨论、可计算 toy model 均未获得；理论数学物理框架，非可立刻实验化方案。
 **代表作**：K. Ikeda, Y. Oz, Entangling Topological Invariants, arXiv:2608.03634 (2026)
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[COLTRIMS]]
+- [[Floquet拓扑相]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑光子学]]
+- [[阿秒瞬态吸收]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

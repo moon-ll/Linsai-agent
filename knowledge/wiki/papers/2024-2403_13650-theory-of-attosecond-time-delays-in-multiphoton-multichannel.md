@@ -2,9 +2,9 @@
 title: "2024-2403_13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel"
 type: "papers"
 created: "2026-09-27T02:29:44Z"
-updated: "2026-09-28T04:58:18Z"
+updated: "2026-10-29T04:55:11Z"
 tags: []
-related: ["2312.14174", "2407.05937", "2410.10189", "2503.09459", "Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization", "general-attosecond-streaking-20260822", "强场超快"]
+related: ["2312.14174", "2407.05937", "2410.10189", "2503.09459", "A", "B", "Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2024-2403.13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -172,6 +172,31 @@ merged_from: ["wiki/papers/2403.13650.md"]
 
 **给课题管的处理建议**：将 2403.13650 从 general-attosecond-streaking-20260822 的文献池移除；同批次（2026-09-18 direct_fallback）检出的 2503.09459、2410.10189、2407.05937、2312.14174 建议逐一核对分类号后再入库。需要我现在核查这几篇的相关性吗？
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Hua恒等式约化的除环函数恒等式分类法（特征2情形）
+
+**原理**：在非交换除环 D（char D = 2）上刻画满足 f(x) = xⁿ g(x⁻¹) 的加性映射对 (f, g)。机制链条为：先用归约引理（Lemma 2.1）将一般 (f, g) 情形统一约化为 f = g；再将加性映射作用于 Hua 恒等式 a + aba = (a⁻¹ + (b⁻¹ + a)⁻¹)⁻¹ 两端，把含逆元的函数方程转化为可展开的代数关系（特征2下减号即加号，配套变体用于 Theorem 1.4）；计算主轴是交换元 a, b（ab = ba）上的关键递推式 f(a²b) = ((1+ab)ⁿ + (ab)ⁿ + 1) f(a) + aⁿ f(b)，随后用 Vandermonde 论证分离系数并按指数 n 分情形讨论，最终得 Theorem 1.5 完整分类：n = 2 时 f = g 且 f(x) = x f(1)；n ≠ 2 时仅有零解 f = g = 0。
+
+**林赛理解**：
+
+必须先声明：本条目是典型的元数据-全文错位样本——元数据标注为 Dahlström et al. 的阿秒多通道时间延迟理论，实际全文是 Eroğlu-Lee-Lin 的特征2除环函数恒等式纯数学论文，对本项目 HHG/磁性/阿秒条纹课题没有任何直接方法可用性。其仅存的价值在知识库治理层面（标题-arXiv编号-作者三方对账的错误案例，可反哺 literature_service 抓取校验逻辑）以及抽象方法学类比（Hua 恒等式约化与例外情形分类在精神上同构于理论物理的对称性约化）。不应计入课题文献支撑，建议标记 misimport 并人工复核去留。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 除环特征数 | char D = 2 | 本文 (arXiv:2403.13650) |
+| 例外指数情形 | n = 2（解为 f = g 且 f(x) = x f(1)） | 本文 (arXiv:2403.13650) |
+| n ≠ 2 情形解 | f = 0, g = 0（仅零解） | 本文 (arXiv:2403.13650) |
+| Hua 恒等式（约化引擎） | a + aba = (a⁻¹ + (b⁻¹ + a)⁻¹)⁻¹ | 本文 (arXiv:2403.13650) |
+| 关键递推式 (Lemma 2.2, Eq.(2)) | f(a²b) = ((1+ab)ⁿ + (ab)ⁿ + 1) f(a) + aⁿ f(b)，要求 ab = ba | 本文 (arXiv:2403.13650) |
+
+**适用边界**：仅适用于特征 2 非交换除环上加性映射函数恒等式的纯代数分类证明，与 HHG/磁性/阿秒条纹等物理体系无任何参数或方法接口（属元数据错位条目，不应进入课题方法池）。
+**代表作**：Eroğlu, Lee & Lin, arXiv:2403.13650（实际全文：Certain Functional Identities on Division Rings of Characteristic Two；注：条目元数据误标为 Dahlström et al. 的 Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization）
+*方法卡回补 2026-10-24*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -179,7 +204,11 @@ merged_from: ["wiki/papers/2403.13650.md"]
 - [[2407.05937]]
 - [[2410.10189]]
 - [[2503.09459]]
+- [[A]]
+- [[B]]
 - [[Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Chern junctions in Moiré-Patterned Graphene/PbI2"
 type: "papers"
 created: "2026-08-29T07:58:29Z"
-updated: "2026-09-28T04:58:58Z"
+updated: "2026-10-26T10:57:34Z"
 tags: ["deepxiv-论文库"]
-related: ["2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "量子度规"]
+related: ["2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2", "Berry 曲率", "压缩态", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "谷极化", "贝里相位", "量子几何", "量子度规", "量子输运"]
 source_raw: "2025-2508.04935-chern-junctions-in-moiré-patterned-graphenepbi2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,9 +149,16 @@ PbI₂ 是一种层状宽带隙半导体（带隙 2.1–2.6 eV），因含重原
 ## 关联概念
 
 - [[2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2]]
+- [[Berry 曲率]]
+- [[压缩态]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]
+- [[谷极化]]
 - [[贝里相位]]
+- [[量子几何]]
 - [[量子度规]]
+- [[量子输运]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2505_04837-photoionization-time-delays-probe-electron-correlations"
 type: "papers"
 created: "2026-09-26T11:45:32Z"
-updated: "2026-10-10T10:54:31Z"
+updated: "2026-10-25T19:00:17Z"
 tags: []
-related: ["2505.04837", "RABBITT", "general-attosecond-streaking-20260822", "阿秒延迟测量"]
+related: ["2505.04837", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "强场泵浦-探测", "强场电离", "强场驱动", "量子几何", "阿秒延迟测量"]
 source_raw: "2025-2505.04837-photoionization-time-delays-probe-electron-correlations.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,7 +95,12 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2505.04837]]
+- [[RABBIT]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场泵浦-探测]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[阿秒延迟测量]]
 <!-- /linsai-wikilinks -->

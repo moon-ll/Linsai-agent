@@ -2,9 +2,9 @@
 title: "2026-2607_04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s"
 type: "papers"
 created: "2026-08-30T08:32:20Z"
-updated: "2026-10-23T18:57:00Z"
+updated: "2026-10-29T04:55:30Z"
 tags: []
-related: ["2602.20862", "2606.21281", "2606.31867", "2607.04946", "Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "光致反常霍尔效应", "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化", "反常霍尔效应", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
+related: ["2602.20862", "2606.21281", "2606.31867", "2607.04946", "A", "B", "Berry 曲率", "Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "光致反常霍尔效应", "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波光谱学"]
 source_raw: "2026-2607.04946-chirped-floquet-linear-drives-activate-forbidden-charge-to-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -195,6 +195,9 @@ Edelstein 效应（Edelstein 1990；自旋电流效应 Ganichev 2002）是现代
 - [[2606.21281]]
 - [[2606.31867]]
 - [[2607.04946]]
+- [[A]]
+- [[B]]
+- [[Berry 曲率]]
 - [[Floquet诱导的二维d波交磁体各向异性磁阻与反常霍尔效应（Rashba自旋轨道耦合）精读笔记]]
 - [[MnPS3]]
 - [[arpes]]
@@ -204,7 +207,12 @@ Edelstein 效应（Edelstein 1990；自旋电流效应 Ganichev 2002）是现代
 - [[光致反常霍尔效应]]
 - [[双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化]]
 - [[反常霍尔效应]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
+- [[高次谐波光谱学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2511_02447-non-altermagnetic-spin-texture-in-mnte"
 type: "papers"
 created: "2026-08-29T06:43:03Z"
-updated: "2026-09-28T04:59:10Z"
+updated: "2026-10-26T18:54:59Z"
 tags: []
-related: ["2511.02447", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "强场超快", "量子度规"]
+related: ["2511.02447", "5-11", "Berry 曲率", "CrSb", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2025-2511.02447-non-altermagnetic-spin-texture-in-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -198,17 +198,6 @@ merged_from: ["wiki/papers/2511.02447.md"]
 - 全文未涉及温度依赖（仅 SQUID 表征），未讨论 Néel 温度（86 K for MnTe）附近的自旋纹理演化；
 - 对 CrSb 的对比仅引用文献 Ref. 40，未做独立 SARPES 验证。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.02447]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -227,3 +216,22 @@ merged_from: ["wiki/papers/2511.02447.md"]
 **适用边界**：自旋极化单次积分 4 h（统计有限）；页面提取限方法节（自旋织构结论在正文）；双束线截面/能量差异需交叉标定。
 **代表作**：本文（arXiv:2511.02447）；束线：SSRF BL09U + SOLARIS URANOS
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.02447]]
+- [[5-11]]
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

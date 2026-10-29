@@ -2,9 +2,9 @@
 title: "2026-2607_00285-x-ray-coherent-attosecond-pulse-pair-spectroscopy"
 type: "papers"
 created: "2026-08-29T17:33:51Z"
-updated: "2026-09-28T05:00:00Z"
+updated: "2026-10-24T11:00:51Z"
 tags: []
-related: ["pump-probe", "交变磁体", "莫尔超晶格", "量子几何反演"]
+related: ["Berry 曲率", "pump-probe", "交变磁体", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "阿秒科学"]
 source_raw: "2026-2607.00285-x-ray-coherent-attosecond-pulse-pair-spectroscopy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,14 +92,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[交变磁体]]
-- [[莫尔超晶格]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -119,3 +111,16 @@ digest_level: "fulltext"
 **适用边界**：SASE 双尖峰间隔不可控——时间延迟与 fringe 间距逐 shot 随机、需大数据集统计（启发式选峰可用比例低，机器学习替代是实用化关键）；空束验证为主（真实样品反演模型未建）；相位灵敏/吸收灵敏失衡；极端泵浦强度（10¹⁹–10²⁰ W/cm²）的非线性背景与空间不均匀性待区分；更短延迟需重元素 L 线增益介质（未验证）。
 **代表作**：SACLA 实验（arXiv 2607.00285，X-CAPPS）。意义：现有 XFEL 设施无需改装即可进入 ~500 as–5 fs 硬 X 射线 probe-probe 窗口；相位灵敏度适合探测自旋-轨道耦合/Berry 曲率引起的超快相位演化（交变磁/拓扑材料接口）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

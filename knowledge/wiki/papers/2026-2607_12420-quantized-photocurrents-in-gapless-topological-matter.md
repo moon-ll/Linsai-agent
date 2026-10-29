@@ -2,9 +2,9 @@
 title: "Quantized Photocurrents in Gapless Topological Matter（2607.12420）精读笔记"
 type: "papers"
 created: "2026-10-14T10:51:45Z"
-updated: "2026-10-14T10:54:30Z"
+updated: "2026-10-24T11:01:00Z"
 tags: ["拓扑材料", "圆光电流效应CPGE", "Berry单极子", "Weyl半金属", "强场超快"]
-related: ["Berry曲率", "Berry曲率拓扑响应", "CPGE量子化", "RhSi家族", "强场超快", "非中心对称立方相"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率拓扑响应", "CPGE量子化", "RhSi家族", "强场超快", "非中心对称立方相"]
 source_raw: "2026-2607.12420-quantized-photocurrents-in-gapless-topological-matter.md"
 growth_stage: "seedling"
 confidence: 0.55
@@ -65,16 +65,6 @@ review_status: "pending"
 - 原始材料：2026-2607.12420-quantized-photocurrents-in-gapless-topological-matter.md
 - 蒸馏时间：2026-10-14T10:51:45Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Berry曲率拓扑响应]]
-- [[CPGE量子化]]
-- [[RhSi家族]]
-- [[强场超快]]
-- [[非中心对称立方相]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +83,15 @@ review_status: "pending"
 **适用边界**：摘要级来源（confidence 0.55），平台强度具体数值（±e/±2e）与实验误差未给出；cutoff 位置与 Weyl 节点 BZ 位置的 1:1 对应未验证；强场（MV/cm）极限下去量子化临界场为组内原创空间；多节点相干下平台坍缩/分裂未研究；gapless vs 掺杂致隙后的稳健性未处理。
 **代表作**：arXiv:2607.12420 (2026), Quantized photocurrents in gapless topological matter
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Berry曲率拓扑响应]]
+- [[CPGE量子化]]
+- [[RhSi家族]]
+- [[强场超快]]
+- [[非中心对称立方相]]
+<!-- /linsai-wikilinks -->

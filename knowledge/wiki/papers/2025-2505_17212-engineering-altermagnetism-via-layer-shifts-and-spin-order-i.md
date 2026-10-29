@@ -2,9 +2,9 @@
 title: "2025-2505_17212-engineering-altermagnetism-via-layer-shifts-and-spin-order-i"
 type: "papers"
 created: "2026-09-25T18:57:17Z"
-updated: "2026-09-28T04:58:49Z"
+updated: "2026-10-26T10:57:19Z"
 tags: []
-related: ["2505.17212", "arpes", "莫尔超晶格", "量子度规"]
+related: ["2505.17212", "Berry 曲率", "arpes", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2505.17212-engineering-altermagnetism-via-layer-shifts-and-spin-order-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -123,7 +123,12 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2505.17212]]
+- [[Berry 曲率]]
 - [[arpes]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

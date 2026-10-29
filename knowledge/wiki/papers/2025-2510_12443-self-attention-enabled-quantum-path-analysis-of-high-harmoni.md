@@ -2,9 +2,9 @@
 title: "2025-2510_12443-self-attention-enabled-quantum-path-analysis-of-high-harmoni"
 type: "papers"
 created: "2026-08-29T03:49:59Z"
-updated: "2026-10-11T04:53:58Z"
+updated: "2026-10-25T19:01:16Z"
 tags: []
-related: ["2510.12443", "general-mos2-20260905"]
+related: ["2510.12443", "Berry 曲率", "TDDFT", "TDSE", "general-mos2-20260905", "强场驱动", "量子几何", "量子几何张量", "阿秒瞬态吸收"]
 source_raw: "2025-2510.12443-self-attention-enabled-quantum-path-analysis-of-high-harmoni.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -251,5 +251,12 @@ Transformer 重建揭示了原始 TDSE 光谱中**被压制但存在的偶阶谐
 ## 关联概念
 
 - [[2510.12443]]
+- [[Berry 曲率]]
+- [[TDDFT]]
+- [[TDSE]]
 - [[general-mos2-20260905]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

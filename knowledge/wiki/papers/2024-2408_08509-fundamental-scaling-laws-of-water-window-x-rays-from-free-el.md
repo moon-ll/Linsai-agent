@@ -2,9 +2,9 @@
 title: "Fundamental scaling laws of water window X-rays from free electron-driven van der Waals structures"
 type: "papers"
 created: "2026-10-10T10:51:01Z"
-updated: "2026-10-10T10:54:24Z"
+updated: "2026-10-24T10:56:40Z"
 tags: ["水窗X射线", "范德华材料", "自由电子驱动", "HHG互补", "阿秒科学"]
-related: ["general-attosecond-streaking-20260822", "强场超快"]
+related: ["general-attosecond-streaking-20260822", "强场电离", "强场超快", "阿秒科学"]
 source_raw: "2024-2408.08509-fundamental-scaling-laws-of-water-window-x-rays-from-free-el.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -56,12 +56,6 @@ review_status: "pending"
 - 原始材料：2024-2408.08509-fundamental-scaling-laws-of-water-window-x-rays-from-free-el.md
 - 蒸馏时间：2026-10-10T10:51:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +73,12 @@ review_status: "pending"
 **适用边界**：摘要级来源，产额数量级、电子能量/电流密度、时间结构（能否达阿秒量级）均未给出；标度律具体函数形式（幂律抑或复杂依赖）与主导标度变量需读全文；与 HHG 的互补关系目前为定性论述。
 **代表作**：arXiv:2408.08509 (2024), Fundamental scaling laws of water window X-rays from free electron-driven van der Waals structures
 *方法卡回补 2026-10-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-attosecond-streaking-20260822]]
+- [[强场电离]]
+- [[强场超快]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

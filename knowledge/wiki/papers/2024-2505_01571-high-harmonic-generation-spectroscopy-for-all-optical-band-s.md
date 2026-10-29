@@ -1,18 +1,17 @@
 ---
-
-
 title: "2024-2505_01571-high-harmonic-generation-spectroscopy-for-all-optical-band-s"
 type: "papers"
 created: "2026-09-26T15:15:12Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-24T10:57:06Z"
+tags: []
+related: ["强场驱动", "量子几何"]
 source_raw: "2024-2505.01571-high-harmonic-generation-spectroscopy-for-all-optical-band-s.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # PainFormer: 基于多任务学习的视觉基础模型用于自动疼痛评估
@@ -97,5 +96,6 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场驱动]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

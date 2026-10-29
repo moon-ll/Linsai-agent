@@ -2,9 +2,9 @@
 title: "Enhancing Deep Hedging of Options with Implied Volatility Surface Feedback Information"
 type: "papers"
 created: "2026-10-18T18:52:39Z"
-updated: "2026-10-18T18:53:42Z"
+updated: "2026-10-25T18:58:44Z"
 tags: ["deep强化学习", "动态对冲", "隐含波动率曲面", "反馈信息嵌入", "跨域方法迁移"]
-related: ["代理模型+反馈回路", "在线自适应控制", "强场超快", "强场超快中的实时决策类比", "数据驱动逆问题"]
+related: ["代理模型+反馈回路", "在线自适应控制", "强场超快", "强场超快中的实时决策类比", "数据驱动逆问题", "载波包络相位"]
 source_raw: "2024-2407.21138-enhancing-deep-hedging-of-options-with-implied-volatility-su.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -47,15 +47,6 @@ review_status: "pending"
 - 原始材料：2024-2407.21138-enhancing-deep-hedging-of-options-with-implied-volatility-su.md
 - 蒸馏时间：2026-10-18T18:52:39Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[代理模型+反馈回路]]
-- [[在线自适应控制]]
-- [[强场超快]]
-- [[强场超快中的实时决策类比]]
-- [[数据驱动逆问题]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -66,3 +57,14 @@ review_status: "pending"
 **适用边界**：应用领域为金融工程（非物理），向强场实验（隐含可观测量反馈驱动 RL 控制脉冲/CEP 参数）的迁移仅为页面作者类比、未经实现验证；题录级（损益/误差指标未给）；IV 反馈增益来源（真实未来信息 vs 高维特征鲁棒性）消融未做；可解释性归因未做；shot-to-shot 实时可计算性是迁移硬约束。
 **代表作**：arXiv:2407.21138
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[代理模型+反馈回路]]
+- [[在线自适应控制]]
+- [[强场超快]]
+- [[强场超快中的实时决策类比]]
+- [[数据驱动逆问题]]
+- [[载波包络相位]]
+<!-- /linsai-wikilinks -->

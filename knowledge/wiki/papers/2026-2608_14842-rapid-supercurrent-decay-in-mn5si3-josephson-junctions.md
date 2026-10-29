@@ -2,9 +2,9 @@
 title: "2026-2608_14842-rapid-supercurrent-decay-in-mn5si3-josephson-junctions"
 type: "papers"
 created: "2026-08-29T12:23:12Z"
-updated: "2026-10-23T18:57:08Z"
+updated: "2026-10-25T19:04:49Z"
 tags: []
-related: ["反常霍尔效应", "强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "CrSb", "反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2608.14842-rapid-supercurrent-decay-in-mn5si3-josephson-junctions.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,7 +105,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2606_06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s"
 type: "papers"
 created: "2026-08-29T11:59:33Z"
-updated: "2026-10-23T18:56:56Z"
+updated: "2026-10-25T19:03:46Z"
 tags: []
-related: ["Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes", "arpes", "general-moire-strong-field-probe-20260726", "二次谐波产生", "固体高次谐波", "强场超快", "莫尔超晶格"]
+related: ["Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes", "arpes", "general-moire-strong-field-probe-20260726", "二次谐波产生", "固体高次谐波", "层间剪切模", "强场超快", "强场驱动", "相干声子", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "阿秒科学", "非线性光学"]
 source_raw: "2026-2606.06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,6 +132,13 @@ digest_level: "fulltext"
 - [[general-moire-strong-field-probe-20260726]]
 - [[二次谐波产生]]
 - [[固体高次谐波]]
+- [[层间剪切模]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[相干声子]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

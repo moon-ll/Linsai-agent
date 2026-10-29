@@ -1,21 +1,17 @@
 ---
-
-
 title: "2014-1401_4101-generation-of-bright-phase-matched-circularly-polarized-extreme-ultrav"
 type: "papers"
 created: "2026-09-20T10:54:48Z"
-updated: "2026-09-26T04:57:54Z"
+updated: "2026-10-25T18:57:04Z"
 tags: []
-related: ["三步模型", "强场超快", "相位匹配"]
+related: ["三步模型", "孤立阿秒脉冲", "强场电离", "强场超快", "相位匹配"]
 source_raw: "2014-1401.4101-generation-of-bright-phase-matched-circularly-polarized-extreme-ultrav.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["Nat.Photonics"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -66,13 +62,6 @@ digest_level: "abstract"
   - 原始材料：2014-1401.4101-generation-of-bright-phase-matched-circularly-polarized-extreme-ultrav.md
   - 蒸馏时间：2026-09-20T10:54:11Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +78,13 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'基于标题与领域共识的定性概括，原文未附摘要'），具体光子能量范围、谐波阶次细节、产额数值、实测圆偏振度均未提供、需补读原文核对；bicircular HHG 的微观图像是纯三步模型推广还是含多轨道/多电子贡献仍有争议；固体介质中 bicircular 构型的相位匹配与选择定则是否成立为本组可切入空白；螺旋阿秒脉冲列到孤立脉冲的载波包络锁定问题当时未解决。
 **代表作**：Kfir 等（JILA，Kapteyn-Murnane 组），Generation of bright phase-matched circularly polarized extreme ultraviolet high harmonics（Nat. Photonics，arXiv:1401.4101，2014）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[孤立阿秒脉冲]]
+- [[强场电离]]
+- [[强场超快]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

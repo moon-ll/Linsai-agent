@@ -1,27 +1,19 @@
 ---
-
-
-
 title: "MnTe 交变磁体中的磁输运演化与非线性霍尔效应"
 type: "papers"
 created: "2026-08-28T11:23:52Z"
-updated: "2026-09-26T05:00:28Z"
+updated: "2026-10-26T10:59:04Z"
 tags: ["交变磁体", "非线性霍尔效应", "磁输运", "MnTe", "强场超快", "反常霍尔"]
-related: ["2608.09371", "arpes", "general-new-idea-20260822", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁序 altermagnetism", "反常霍尔效应", "强场太赫兹", "强场超快", "磁光泵浦-探测", "非线性霍尔效应", "高次谐波产生"]
+related: ["2608.09371", "Berry curvature dipole", "Berry 曲率", "CrSb", "arpes", "general-new-idea-20260822", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁序 altermagnetism", "反常霍尔效应", "强场太赫兹", "强场超快", "时间反演对称性破缺", "磁光泵浦-探测", "自旋劈裂", "超快自旋动力学", "非线性霍尔效应", "高次谐波产生", "高次谐波产生 (HHG)", "高次谐波光谱学"]
 source_raw: "2026-2608.09371-magnetotransport-evolution-and-nonlinear-hall-effect-in-alte.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.55
-aliases: ["10.15302/frontphys.2027.025204"]
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+aliases: ["10.15302/frontphys.2027.025204"]
 updated_at: "2026-09-25T15:43:58Z"
 merged_from: ["wiki/papers/2608.09371.md"]
-
-
-
 ---
 
 # MnTe 交变磁体中的磁输运演化与非线性霍尔效应
@@ -177,22 +169,6 @@ HTML 版本不可用,但 PDF 内容已足够完整。现在我已收集到充分
 
 该论文**直接相关性中等偏弱**: 课题关注 MnTe 的高次谐波产生 (HHG) 与光学非线性,而本论文聚焦 MnTe 的直流磁输运 (AMR/PHE/非线性霍尔效应)。但二者共享同一材料体系 (α-MnTe) 与同一物理核心 (d-wave 交错自旋劈裂 + SOC),可作为**关联背景文献**支持后续 HHG 章节中关于 MnTe 自旋结构与 SOC 作用的论证,尤其是提供 MnTe 输运层面的 d-wave 各向异性定量证据。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.09371]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[交变磁序 altermagnetism]]
-- [[反常霍尔效应]]
-- [[强场太赫兹]]
-- [[强场超快]]
-- [[磁光泵浦-探测]]
-- [[非线性霍尔效应]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -210,3 +186,28 @@ HTML 版本不可用,但 PDF 内容已足够完整。现在我已收集到充分
 **适用边界**：SOC 与本征无序对高阶谐波的具体贡献未定量区分（需可控掺杂/外延异质结）；4/6 重谐波微观来源（费米面形状直接反映 vs SOC 诱导多带散射）未澄清；非线性霍尔是否与 d 波交错劈裂直接关联（Berry curvature dipole 机制？）需第一性原理 + Berry 曲率计算；'本征无序'的具体类型（化学计量偏离/磁性无序/电荷涨落）缺 STEM 或中子表征佐证；温度窗口对室温应用的覆盖未评。
 **代表作**：Zhou, Xue, Li 等（中山大学/上海科技大学，arXiv:2608.09371，Frontiers of Physics 2026）。强场接口：非线性霍尔 ↔ Berry 偶极矩——光激发可瞬态改变 Berry 分布，'光控拓扑输运'路径；超快 THz-TDS 提取 Hall 电导高频响应与直流非线性霍尔互补；强场激光能否在飞秒尺度把系统在输运 regime 间切换是值得追问的实验问题（general-order-parameter-ultrafast-readout 候选体系）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.09371]]
+- [[Berry curvature dipole]]
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[交变磁序 altermagnetism]]
+- [[反常霍尔效应]]
+- [[强场太赫兹]]
+- [[强场超快]]
+- [[时间反演对称性破缺]]
+- [[磁光泵浦-探测]]
+- [[自旋劈裂]]
+- [[超快自旋动力学]]
+- [[非线性霍尔效应]]
+- [[高次谐波产生]]
+- [[高次谐波产生 (HHG)]]
+- [[高次谐波光谱学]]
+<!-- /linsai-wikilinks -->

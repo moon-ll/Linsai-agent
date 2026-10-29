@@ -2,9 +2,9 @@
 title: "2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i"
 type: "papers"
 created: "2026-09-27T00:43:12Z"
-updated: "2026-10-23T18:57:03Z"
+updated: "2026-10-25T19:04:23Z"
 tags: []
-related: ["2607.19937", "general-mos2-20260905", "二次谐波产生", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2607.19937", "general-mos2-20260905", "二次谐波产生", "交变磁体", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2607.19937-symmetry-based-design-rules-for-second-harmonic-generation-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -172,6 +172,10 @@ merged_from: ["wiki/papers/2607.19937.md"]
 - [[general-mos2-20260905]]
 - [[二次谐波产生]]
 - [[交变磁体]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

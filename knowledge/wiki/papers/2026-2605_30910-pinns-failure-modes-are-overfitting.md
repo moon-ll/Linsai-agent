@@ -2,9 +2,9 @@
 title: "2026-2605_30910-pinns-failure-modes-are-overfitting"
 type: "papers"
 created: "2026-09-26T23:46:35Z"
-updated: "2026-10-17T10:54:08Z"
+updated: "2026-10-24T11:00:28Z"
 tags: []
-related: ["2605.30910", "general-quantum-geometry-inversion-20260726", "量子几何反演"]
+related: ["2605.30910", "general-quantum-geometry-inversion-20260726", "强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2026-2605.30910-pinns-failure-modes-are-overfitting.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,5 +122,7 @@ digest_level: "fulltext"
 
 - [[2605.30910]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

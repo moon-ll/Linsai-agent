@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2502_09897-artificial-intelligence-in-spectroscopy-advancing-chemistry"
 type: "papers"
 created: "2026-09-26T14:26:44Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-25T18:59:51Z"
+tags: []
+related: ["TDDFT", "量子几何"]
 source_raw: "2025-2502.09897-artificial-intelligence-in-spectroscopy-advancing-chemistry.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # AI in Spectroscopy: 从预测到生成——光谱机器学习（SpectraML）统一综述
@@ -74,11 +73,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +83,10 @@ _暂无关联概念_
 **适用边界**：综述分类学（无统一数值基准）；AI 方法泛化性与可解释性为领域公认瓶颈。
 **代表作**：本文（arXiv:2502.09897）；仓库：MINE-Lab-ND/SpectrumML_Survey_Papers
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

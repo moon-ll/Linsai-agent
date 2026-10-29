@@ -2,9 +2,9 @@
 title: "2026-2603_16635-discerning-ground-state-and-photoemission-induced-spin-textu"
 type: "papers"
 created: "2026-09-27T02:24:30Z"
-updated: "2026-10-23T18:56:45Z"
+updated: "2026-10-26T10:58:20Z"
 tags: []
-related: ["2603.16635", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "波荡器"]
+related: ["2603.16635", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "波荡器", "自旋劈裂"]
 source_raw: "2026-2603.16635-discerning-ground-state-and-photoemission-induced-spin-textu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -170,4 +170,5 @@ digest_level: "fulltext"
 - [[反常霍尔效应]]
 - [[强场超快]]
 - [[波荡器]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

@@ -2,15 +2,17 @@
 title: "Quantum tomography of bright squeezed vacuum via strong-field ionization"
 type: "papers"
 created: "2026-10-22T04:53:38Z"
-updated: "2026-10-22T04:55:46Z"
-tags: ["强场超快光学", "量子光学", "压缩真空", "量子态层析", "光电子动力学"]
-related: ["Wigner函数", "亚周期电子动力学", "光子数符合测量", "强场电离", "强场超快", "量子光场控制"]
+updated: "2026-10-26T10:59:16Z"
+tags: ["强场超快光学", "量子光学", "压缩真空", "量子态层析", "光电子动力学", "deepxiv-论文库", "深度解析", "量子光学 × 强场物理 / 明亮压缩真空(BSV)/ subcycle 电子动力学 / 量子态层析"]
+related: ["2511.18362", "2604.06703", "2604.06707", "2604.13485", "2607.06395", "BSV-driven HHG", "COLTRIMS", "Wigner函数", "bright squeezed vacuum", "三步模型", "亚周期电子动力学", "亮压缩真空", "光子数符合测量", "刘运全", "压缩态", "强场电离", "强场超快", "明亮压缩真空", "量子光场控制", "阿秒科学"]
 source_raw: "2026-2610.16077-quantum-tomography-of-bright-squeezed-vacuum-via-s.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-10-25T01:00:45Z"
+merged_from: ["wiki/papers/2610.16077.md"]
 ---
 
 # Quantum tomography of bright squeezed vacuum via strong-field ionization
@@ -77,16 +79,6 @@ review_status: "pending"
 - 作者：Peizeng Li、Xiaoxiao Long、Haodong Liu
 - 蒸馏时间：2026-10-22T04:53:38Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Wigner函数]]
-- [[亚周期电子动力学]]
-- [[光子数符合测量]]
-- [[强场电离]]
-- [[强场超快]]
-- [[量子光场控制]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -97,3 +89,95 @@ review_status: "pending"
 **适用边界**：摘要级：Wigner 重建可靠性与误差预算未给出；需与同二阶统计的经典噪声光场对照才能确立量子优势；压缩涨落/相干波动/探测器噪声的分离、从氙推广到其它体系或 HHG 的可扩展性待验证。
 **代表作**：Li, Long & Liu, Quantum tomography of bright squeezed vacuum via strong-field ionization（arXiv:2610.16077, 2026）
 *方法卡回补 2026-10-22*
+
+## 合并自「Quantum tomography of bright squeezed vacuum via strong-field ionization」
+
+# Quantum tomography of bright squeezed vacuum via strong-field ionization
+
+**arXiv**: [2610.16077](https://arxiv.org/abs/2610.16077) | **方向**: 量子光学 × 强场物理 / 明亮压缩真空(BSV)/ subcycle 电子动力学 / 量子态层析
+
+## 深度解析
+
+### 研究问题（Research Question）
+
+Gap: 强场电离与阿秒科学长期在半经典框架内工作(把相干态光场视作确定波形),BSV 这类宏观量子光场虽已被引入(HHG 实验已演示其量子统计可转移到高次谐波),但一个根本问题未解:零均值的 BSV 场能否以及如何调制亚周期隧穿波包(对电离过程而言),并反过来从电子可观测量(动量分布、计数统计、能谱)中重构光场本身的 Wigner 函数——即'量子光场'是否可被电子作为 phase-sensitive tomography 探针。前序工作(Heimerl 2024/2025 金属针尖、Liu 等 2026 原子体系)展示了 BSV-only 驱动下电子统计、动量全息结构、能量谱的变化,但缺少独立相干态参考,无法分辨不同相位投影的贡献,更没解决 in-situ 量子态重构。Contributions: 北大刘运全组(与同组前期 2604.06703、2604.06707 BSV-HHG 一脉相承)用 800 nm 线性偏振相干态场 + 1600 nm BSV 场(零均值,仅作为量子微扰)相位相关混合,首次在原子 Xe 上实现 BSV 量子统计到 subcycle 隧穿波包的可控映射;提出'Coulomb-corrected quantum-optical strong-field approximation (Q-CCSFA)'理论,定量重现 800+1600 nm 混合场的 PMD、计数统计、能谱;通过连续 ϕ_rel 扫描 + shot-resolved BSV 强度切片,从相敏动量 ⟨p_z⟩(ϕ_rel, I_α) 出发在宏观场近似下重构了 BSV 的 Wigner 函数(Husimi Q 与 Wigner 在宏观场极限下重合),得到沿压缩正交分量为 δ 函数、沿反压缩正交分量为有限宽的相位空间图像——实验与 Q-CCSFA 模拟一致。这是首次'用强场电离作 BSV Wigner 函数的层析读出'。
+
+### 研究背景（Background）
+
+与林赛课题的关联分四条。(1) 对量子光学驱动 HHG 课题(课题 B/D 跨方向)的最直接技术输入:此工作与其同组 2604.06707(BSV-driven HHG)及 2604.06703(BSV-only 强场电离)构成完整三部曲,把'量子光场 → 强场过程 → 量子光场可读出'的闭环打通;若林赛做 BSV-driven HHG,需要把电离端(本工作)与谐波端(2604.06707)联动理解,例如把 Q-CCSFA 的 saddle-point 框架扩展到 HHG 的三步模型,可推预言'量子光场在每个亚周期电子轨迹上的涨落权重',这与简报库中 2511.18362 量子光阿秒光谱、2604.13485 量子噪声阿秒读取、2607.06395 阿秒 BSV 度量等并行——四篇形成一个'量子光场 + 阿秒科学'的密集子域,林赛若计划进此区,需把这四篇同时纳入 reading list。(2) 强场物理传统内的方法迁移:刘运全组继承 Keldysh-SFA-Coulomb 修正-Popruzhenko 2008 谱系,本工作把 Coulomb-corrected SFA 推广到量子光场(Q-CCSFA)——这是一种'把经典场近似中所有经典量替换为量子期望'的最小修改方案,符合林赛'先做最小扩展再做大修改'的方法学原则;若林赛考虑把 BSV 引入自己的体系,可按 Q-CCSFA 路线先在原子/简单带系统试算,再扩展到固体能带。(3) 弱关联(实验警戒):此工作所给 g⁽²⁾ 比值(1.049-1.066)与 5% 阈值的线性移动幅度都较小,实验需要单发 shot-by-shot 同步记录 I_α、ϕ_rel、PMD——这意味着对实验基础设施(高重频 BSV 源、相位锁定、COLTRIMS)的依赖极重;林赛若想在自己实验室复现,需要先评估 BSV 源(高增益 SPDC 阈值约 10⁴ 光子/模)的可达性——这是'方法可迁移性'的物理-工程限制。(4) 人物与谱系:刘运全(北大)是简报库中活跃人物,2604.06707、2604.06703、2604.06707 同组出品,北大物理学院在强场物理-阿秒科学有完整链(彭练矛/龚旗煌等);同期 Kienberger-coles 派(Heimerl)是 BSV-driven 针尖发射的另支,Stammer-Lewenstein 派(2607.06395)与 Even Tzur 派(2511.18362)做量子光场-阿秒理论——林赛若引用此工作,需明确自己站在哪一支:实验上偏刘-北大系,理论上偏 Stammer/Lewenstein 系。Limit:本工作完全在原子体系(Xe),未触及能带/晶体/凝聚态;若林赛要把 BSV 调到固体 HHG 上,需要新的 saddle-point 框架(Bloch 加速、SBE-on-Bloch)而不是 Q-CCSFA;另外,BSV 的宏观场近似在 10¹² 量级、10 fs 脉冲下成立,若换到固体 HHG 常用 ~10¹⁴ W/cm²、亚 10 fs 中红外,需要重新评估。
+
+### 研究方法（Methods）
+
+- 相位相关 coherent+BSV 混合驱动:用 800 nm 相干态(I=5.7×10¹³ W/cm²)作'电离时钟'定义 subcycle 时间基准,用 1600 nm BSV(零均值,⟨I⟩=3.5×10¹² W/cm²,有效单模 K_eff=1.02,g⁽²⁾=2.55 接近单模 BSV 极限 3)作量子微扰,楔形对精细控制 ϕ_rel。COLTRIMS 单发记录 BSV 强度 I_α、相对相位 ϕ_rel、光电子动量,实现'shot-by-shot 相位分辨'——这是突破 BSV-only 实验盲点的关键工程。
+- Q-CCSFA(量子光学 + Coulomb-corrected SFA):把传统 Popruzhenko 强场近似扩展到量子光场驱动,在 subcycle 通道的复 saddle-point 框架内自然包含 BSV 涨落;保留 Coulomb 修正使低能结构(holographic spider-like、动量近零区)与实验可比。提供与 Lennart/below-the-barrier corrections 兼容的理论接口,区别于纯光学的 QED-SFA。
+- momentum-resolved 形状相关 C_shape(p):把 BSV 强度涨落与归一化 PMD 之间在每个动量 bin 上的协方差与各自标准差相比,得到一个二维地图——它把'涨落如何分配到动量空间'可视化,这是比总计数涨落更精细的 fingerprint,直接读出 BSV 涨落对隧穿波包动量相位的偏好。
+- Wigner 函数的电子读出:把⟨p_z⟩(ϕ_rel, I_α) 切片的正弦拟合相位偏移与 I_α 转换的场幅配对,在 (α_x, α_y) 平面重建相位空间图像——这是首次实现用强场电离作 BSV Wigner 函数的相位敏感读出,属于'电子作 quantum light 计量工具'的新范式。
+
+### 主要发现与核心结论（Main Results）
+
+- 亚周期 saddle-point 重塑的相位选择性:800 nm 单独驱动下四个 subcycle 电离通道(两个光学周期内)在 saddle-point 时间 t_s = t_r + i t_i 上各占其位。引入 1600 nm BSV 后,BSV 零均值场不改变平均电场,但其量子涨落在 ϕ_rel=-π/2 时使第 1、3 个 saddle 受相似调制、第 2、4 个受显著不同调制(相邻半周期电离通道被显著差异化重塑);ϕ_rel=0 时第 1、2 通道受几乎相同的调制;ϕ_rel=π/2 时第 1、3 通道受更强调制——BSV 涨落对 subcycle 波包的调制是相位选择的、可逆的。Q-CCSFA 通过复 saddle-point 方程自然包含 Coulomb 修正,定量重现此调制模式。
+- PMD 的相位选择性不对称:在三个代表性相对相位 ϕ_1=1.12π、ϕ_2=0.62π、ϕ_3=0.12π 下,实验 PMD 表现出强烈的'上/下半平面'不对称:ϕ_1 时主要发射在上半平面、ϕ_2 上下近平衡、ϕ_3 转移到下半平面。引入了动量分辨形状相关 C_shape(p) = Cov[I_α, F_α(p)]/(σ_{I_α} σ_{F_α}(p))——它识别归一化 PMD 中哪些动量区随 BSV 强度涨落而增强(正相关)/削弱(负相关)。ϕ_1 时正相关集中上半平面、ϕ_3 转移到下半、ϕ_2 时中央向大动量再分布——BSV 涨落调制电子动量分布是 phase-selective,而不只是洗掉 holographic 干涉(spider-like 结构在相关图上仍清晰)。
+- 光电子数统计的二阶相关 g⁽²⁾ 的相位翻转:在每个 ϕ_rel 窗内分别累计 PMD 上半/下半光电子数,得到归一化分布 P_up(N_e) 与 P_low(N_e)。ϕ_1 时上半天线有更明显的高产额长尾,g⁽²⁾_up=1.065 > g⁽²⁾_low=1.050;ϕ_2 时两者几乎相等(g⁽²⁾ 均 1.057);ϕ_3 时趋势反转,g⁽²⁾_low=1.066 > g⁽²⁾_up=1.049。非线性强场电离把驱动场的量子统计性质编码到 phase-selective 光电子数分布里——这是量子光场→物质信息传递的第二个独立通道(动量是第一个)。
+- 能谱 5% 阈值的强度依赖:把每个 BSV 强度切片 I_α 下的光电子能谱按其最大值归一化,定义 5% 阈值为谱的高能尾端操作化量度。随 I_α 增长,5% 阈值向高能单调移动,Q-CCSFA 模拟(c,d 两图)重现此趋势。能谱是 PMD、计数统计之外的第三个互补可观测量,共同验证 BSV 量子涨落在隧穿波包形成中的角色。
+- Wigner 函数重构的关键步骤:沿 z 偏振轴连续扫 ϕ_rel,记录 p_z;⟨p_z⟩(ϕ_rel, I_α) 在每个 I_α 切片下呈正弦振荡,提取相位偏移作为角坐标;以最低强度切片为参考,各切片的相位差给出相对角坐标;径向坐标直接由 I_α 转换到对应场幅,统计权重由测得 BSV 强度分布给出。重构出的 (α_x, α_y) 平面 Husimi Q 分布沿压缩正交方向近似 δ 函数、沿反压缩正交方向呈有限宽,经反演对称补完另一半——实验图(c)与 Q-CCSFA 模拟图(d)在形状与展宽上一致。在宏观场极限下 Husimi Q 与 Wigner 函数趋向相同极限形式,故此图像操作等价于 Wigner 函数。
+- Q-CCSFA 理论的验证:Popruzhenko 2008 经典 Coulomb-corrected 强场近似被推广到量子光场驱动——把电离振幅写成 subcycle 通道的复 saddle-point 求和,各通道权重由 BSV 涨落决定,Continuum 阶段保留 Coulomb 修正。Q-CCSFA 在所有三个相对相位上重现 PMD 不对称、C_shape 相关图、g⁽²⁾ 上下翻转、5% 阈值的 I_α 依赖、Wigner 重构——为实验提供完整理论骨架,也为后续纳入多模式/多光子分辨提供扩展接口。
+
+### 潜在研究方向（Future Directions）
+
+- 拓展到多模式/多光子分辨:作者明示当前实验 Keff=1.02 近似单模,光场 Wigner 沿压缩正交近似 δ 函数;若引入多模 BSV 或更复杂的非经典态(Schrödinger cat、GKP 等),需要纳入动量方差/协方差与高阶矩作为附加读出可观测量——文中引用 Stammer 等 2607.06395 已在做相应理论,这与量子光学计量学对接。
+- Wigner 重构的精度边界:沿压缩正交方向目前以反压缩正交方向十分之一宽度作可视化处理(避免 δ 函数的数值奇异性),需要更稳健的算法把压缩方向的真实宽度提取出来;实验上 800+1600 nm 波长选择、相对强度比(13:1)影响 Q-CCSFA 精度,可系统扫描强度比寻找最敏感参数区。
+- 从电离到 HHG 的统一读出:本组同时在做 BSV-driven HHG(同期 2604.06707、Wang 等 2026),其谐波统计已显示光子数涨落与 g⁽²⁾ 改变;若把电离 PMD + 计数统计 + 能谱 + HHG 统计 联合起来,有可能得到 BSV Wigner 的'全维度'读出——这是'量子光场计量'多通道一致的工程化。
+- 原子/分子/团簇的体系扩展:Xe 是好的第一站但中性大原子近似;若改到小分子(N₂、O₂、CO₂)或多电子原子,关联电子/分子取向可能提供新调制通道;近阈下能谱与 BSV 涨落耦合尤其值得探索。
+- 金属针尖 + BSV 的工作(Heimerl 2025 Nat. Phys. 21)用 BSV-only 在针尖实现强场发射,与本工作 coherent+BSV 互补——若把两者合并为'相干态参考 + BSV 在纳米结构'的混合,可能打开纳米尺度量子光场计量新窗口。
+
+### 来源
+
+- [arXiv 2610.16077](https://arxiv.org/abs/2610.16077)
+- 导入自 hermes 深度分析（2026-10-14T15:00:27Z）
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：强场电离量子层析：相干+BSV 混合场驱动 Xe 重构亮压缩真空 Wigner 函数（Q-CCSFA）
+
+**原理**：用 800 nm 相干态（I=5.7×10¹³ W/cm²，'电离时钟'）+ 1600 nm BSV（零均值，⟨I⟩=3.5×10¹²，K_eff=1.02，g⁽²⁾=2.55 近单模极限 3）相位相关混合驱动 Xe，COLTRIMS 单发记录 BSV 强度 I_α/相对相位 ϕ_rel/光电子动量，实现 shot-by-shot 相位分辨；提出 Q-CCSFA（量子光学 + Coulomb-corrected SFA，Popruzhenko 2008 谱系推广到量子光场）定量重现 PMD 不对称、动量分辨形状相关 C_shape(p)、上下半平面光电子数 g⁽²⁾ 相位翻转、能谱 5% 阈值 I_α 依赖；沿 z 连续扫 ϕ_rel 从 ⟨p_z⟩(ϕ_rel,I_α) 正弦拟合相位偏移出发重构 BSV 的 Wigner 函数（Husimi Q，宏观场极限下与 Wigner 重合）——压缩正交分量近似 δ 函数、反压缩正交有限宽。首次实现'强场电离作 BSV Wigner 函数的层析读出'。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 混合驱动 | 800 nm 相干态 5.7×10¹³ W/cm² + 1600 nm BSV 3.5×10¹² W/cm²（零均值） | 研究方法（Methods） |
+| BSV 统计 | 有效单模 K_eff=1.02，g⁽²⁾=2.55（单模极限 3） | 研究方法（Methods） |
+| 亚周期调制 | 四个 saddle-point 通道的调制随 ϕ_rel 选择性且可逆（ϕ=-π/2/0/+π/2 三种模式） | 主要发现与核心结论 |
+| 计数统计翻转 | ϕ₁ 时 g⁽²⁾_up=1.065 > g⁽²⁻_low=1.050；ϕ₃ 时反转 g⁽²⁾_low=1.066 > g⁽²⁾_up=1.049 | 主要发现与核心结论 |
+| Wigner 重构 | (α_x,α_y) 相位空间：压缩正交 ~δ 函数、反压缩正交有限宽（实验与 Q-CCSFA 一致） | 主要发现与核心结论 |
+| 诊断量 | 动量分辨形状相关 C_shape(p)=Cov[I_α,F_α(p)]/(σ_I σ_F) | 研究方法（Methods） |
+
+**适用边界**：完全在原子体系（Xe），未触及能带/凝聚态——固体 HHG 需新 saddle-point 框架（Bloch 加速/SBE-on-Bloch）；宏观场近似在 10¹² 量级 10 fs 成立，换 ~10¹⁴ W/cm² 亚 10 fs 中红外需重新评估；K_eff≈1.02 近单模，多模/非经典态（cat/GKP）需纳入高阶矩读出；压缩正交真实宽度提取需更稳健算法；实验依赖高重频 BSV 源（高增益 SPDC 阈值 ~10⁴ 光子/模）+ 相位锁定 + COLTRIMS 基础设施。
+**代表作**：Peizeng Li, Xiaoxiao Long, ..., Chuan Cheng & Yunquan Liu (北大), arXiv:2610.16077 (2026), Quantum tomography of bright squeezed vacuum via strong-field ionization
+*方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.18362]]
+- [[2604.06703]]
+- [[2604.06707]]
+- [[2604.13485]]
+- [[2607.06395]]
+- [[BSV-driven HHG]]
+- [[COLTRIMS]]
+- [[Wigner函数]]
+- [[bright squeezed vacuum]]
+- [[三步模型]]
+- [[亚周期电子动力学]]
+- [[亮压缩真空]]
+- [[光子数符合测量]]
+- [[刘运全]]
+- [[压缩态]]
+- [[强场电离]]
+- [[强场超快]]
+- [[明亮压缩真空]]
+- [[量子光场控制]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2411_02379-creation-and-control-of-valley-currents-in-graphen"
 type: "papers"
 created: "2026-08-29T15:53:59Z"
-updated: "2026-10-22T18:56:27Z"
+updated: "2026-10-26T10:58:01Z"
 tags: ["深度解析", "高次谐波", "能谷电子学"]
-related: ["Creation and control of valley currents in graphene by few cycle light pulses", "arpes", "交变磁体", "光波电子学", "固体高次谐波", "强场超快", "拓扑绝缘体", "能谷电子学", "莫尔超晶格", "高次谐波产生"]
+related: ["Creation and control of valley currents in graphene by few cycle light pulses", "arpes", "交变磁体", "光波电子学", "固体高次谐波", "强场超快", "强场驱动", "拓扑绝缘体", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "载波包络相位", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2411.02379-creation-and-control-of-valley-currents-in-graphen.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -308,8 +308,15 @@ THz 光波电子学 + 能谷控制 = 拍赫兹电子学核心。few-cycle CEP �
 - [[光波电子学]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[能谷极化]]
 - [[能谷电子学]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

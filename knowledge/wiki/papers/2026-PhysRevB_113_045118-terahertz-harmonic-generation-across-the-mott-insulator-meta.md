@@ -2,9 +2,9 @@
 title: "Terahertz harmonic generation across the Mott insulator-metal transition"
 type: "papers"
 created: "2026-09-29T10:57:12Z"
-updated: "2026-09-29T10:58:22Z"
+updated: "2026-10-25T19:05:39Z"
 tags: ["THz-HHG", "强关联体系", "Mott相变", "稀土镍酸盐", "集体模式诊断", "三次谐波"]
-related: ["THz非线性光谱", "arpes", "低能集体激发", "强关联材料非线性响应", "强场超快", "强场超快光学", "瞬态量子相变"]
+related: ["Berry 曲率", "THz非线性光谱", "arpes", "transient quantum phase", "低能集体激发", "强关联材料非线性响应", "强场超快", "强场超快光学", "瞬态量子相变"]
 source_raw: "2026-PhysRevB.113.045118-terahertz-harmonic-generation-across-the-mott-insulator-meta.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -47,17 +47,6 @@ review_status: "pending"
 - 原始材料：2026-PhysRevB.113.045118-terahertz-harmonic-generation-across-the-mott-insulator-meta.md
 - 蒸馏时间：2026-09-29T10:57:12Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[THz非线性光谱]]
-- [[arpes]]
-- [[低能集体激发]]
-- [[强关联材料非线性响应]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[瞬态量子相变]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +65,17 @@ review_status: "pending"
 **适用边界**：页面自注'原始摘要为空'：材料组分、实验温度范围、THz 场强、是否时间分辨/仅频域 3ω 均未给出，不做推断。3ω 信号中单粒子带间响应、集体模式、声子贡献的模型分离方法页面未涉及。
 **代表作**：Terahertz harmonic generation across the Mott insulator-metal transition, Phys. Rev. B 113, 045118 (2026)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[THz非线性光谱]]
+- [[arpes]]
+- [[transient quantum phase]]
+- [[低能集体激发]]
+- [[强关联材料非线性响应]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[瞬态量子相变]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Magic-angle 石墨烯超晶格半填充处的关联绝缘行为"
 type: "papers"
 created: "2026-10-20T18:51:48Z"
-updated: "2026-10-20T18:54:10Z"
+updated: "2026-10-24T04:55:18Z"
 tags: ["莫尔材料", "Magic-angle 石墨烯", "关联绝缘态", "强场超快光学"]
-related: ["HHG 莫尔探测", "平带电子关联", "强场调控", "强场超快", "莫尔超晶格", "高次谐波产生"]
+related: ["HHG 莫尔探测", "平带电子关联", "强场调控", "强场超快", "强场驱动", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2018-1802.00553-correlated-insulator-behaviour-at-half-filling-in-magic-angl.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -84,16 +84,6 @@ review_status: "pending"
 - 原始材料：2018-1802.00553-correlated-insulator-behaviour-at-half-filling-in-magic-angl.md
 - 蒸馏时间：2026-10-20T18:51:48Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG 莫尔探测]]
-- [[平带电子关联]]
-- [[强场调控]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -104,3 +94,15 @@ review_status: "pending"
 **适用边界**：题录级（仅一句结论性摘要，实验方法/温度/磁场条件/理论对照均缺）；'Mott-like'的机制界定需填充/温度/无序依赖进一步区分；强场 HHG 探测属后续方向而非本文已完成内容；magic-angle 平台的强场实验可行性（均匀性/损伤容忍/信噪比）未评估。
 **代表作**：arXiv:1802.00553（Cao et al., 2018，moiré 强关联奠基文献之一）
 *方法卡回补 2026-10-20*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[HHG 莫尔探测]]
+- [[平带电子关联]]
+- [[强场调控]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

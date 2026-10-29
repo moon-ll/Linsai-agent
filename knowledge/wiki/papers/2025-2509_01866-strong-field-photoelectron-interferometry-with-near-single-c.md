@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2509_01866-strong-field-photoelectron-interferometry-with-near-single-c"
 type: "papers"
 created: "2026-08-29T11:34:32Z"
-updated: "2026-09-26T04:59:00Z"
+updated: "2026-10-25T19:00:58Z"
 tags: []
-related: ["2509.01866", "FROG", "Strong-Field Photoelectron Interferometry with Near-Single-Cycle Yb Lasers", "VMI", "general-attosecond-streaking-20260822", "波形控制"]
+related: ["2509.01866", "FROG", "Strong-Field Photoelectron Interferometry with Near-Single-Cycle Yb Lasers", "TDDFT", "TDSE", "VMI", "general-attosecond-streaking-20260822", "层间耦合", "强场电离", "强场驱动", "波形控制", "超快自旋动力学", "载波包络相位", "量子几何"]
 source_raw: "2025-2509.01866-strong-field-photoelectron-interferometry-with-near-single-c.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:55Z"
 merged_from: ["wiki/papers/2509.01866.md"]
-
-
 ---
 
 • # 用近单周期 Yb 激光实现强场光电子干涉
@@ -176,16 +172,6 @@ merged_from: ["wiki/papers/2509.01866.md"]
 
 笔记要点已基于 arXiv v2 全文（HTML 版正文 109–151 行）核对，图 1–4 图注均纳入归纳。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2509.01866]]
-- [[FROG]]
-- [[Strong-Field Photoelectron Interferometry with Near-Single-Cycle Yb Lasers]]
-- [[VMI]]
-- [[general-attosecond-streaking-20260822]]
-- [[波形控制]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -203,3 +189,22 @@ merged_from: ["wiki/papers/2509.01866.md"]
 **适用边界**：页面提取限装置方法（干涉图案解译在结果）；VMI 投影损失一维动量信息；CEP 楔片调谐范围有限。
 **代表作**：本文（arXiv:2509.01866）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2509.01866]]
+- [[FROG]]
+- [[Strong-Field Photoelectron Interferometry with Near-Single-Cycle Yb Lasers]]
+- [[TDDFT]]
+- [[TDSE]]
+- [[VMI]]
+- [[general-attosecond-streaking-20260822]]
+- [[层间耦合]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[波形控制]]
+- [[超快自旋动力学]]
+- [[载波包络相位]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

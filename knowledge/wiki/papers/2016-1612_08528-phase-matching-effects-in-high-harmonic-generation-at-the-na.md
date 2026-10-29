@@ -2,9 +2,9 @@
 title: "2016-1612_08528-phase-matching-effects-in-high-harmonic-generation-at-the-na"
 type: "papers"
 created: "2026-08-29T14:57:55Z"
-updated: "2026-09-28T04:58:05Z"
+updated: "2026-10-25T18:57:07Z"
 tags: []
-related: ["Berry曲率", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "TDSE", "孤立阿秒脉冲", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1612.08528-phase-matching-effects-in-high-harmonic-generation-at-the-na.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -250,8 +250,12 @@ HHG 的非微扰特性使电子波包获得与作用量成正比的量子相位�
 ## 关联概念
 
 - [[Berry曲率]]
+- [[TDSE]]
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

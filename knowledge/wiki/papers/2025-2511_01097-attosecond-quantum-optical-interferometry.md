@@ -2,9 +2,9 @@
 title: "2025-2511_01097-attosecond-quantum-optical-interferometry"
 type: "papers"
 created: "2026-08-29T03:28:29Z"
-updated: "2026-09-28T04:59:10Z"
+updated: "2026-10-26T18:54:58Z"
 tags: []
-related: ["2511.01097", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强关联体系", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.01097", "5-11", "bright squeezed vacuum", "key-transient-quantum-phase-optical-20260726", "交变磁体", "压缩态", "强关联体系", "强场超快", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.01097-attosecond-quantum-optical-interferometry.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -286,17 +286,6 @@ AQI 与超快光谱的泵浦-探测本质自然契合，未来可发展为 **极
 
 如果你没有看到完整内容，请告知，我可以重新发送。另外，如果你需要把这篇论文整合进课题 `key-transient-quantum-phase-optical-20260726` 的缺口分析或讨论中，随时告诉我。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2511.01097]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[交变磁体]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -313,3 +302,20 @@ AQI 与超快光谱的泵浦-探测本质自然契合，未来可发展为 **极
 **适用边界**：页面提取限框架开头（干涉可观测量与结果在后续）；低损耗近似；正-P 奇异性处理。
 **代表作**：本文（arXiv:2511.01097）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2511.01097]]
+- [[5-11]]
+- [[bright squeezed vacuum]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[交变磁体]]
+- [[压缩态]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

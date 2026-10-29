@@ -2,9 +2,9 @@
 title: "M谷扭转IVB族过渡金属二硫属化物的莫尔能带理论"
 type: "papers"
 created: "2026-10-20T18:53:15Z"
-updated: "2026-10-20T18:54:13Z"
+updated: "2026-10-24T04:56:57Z"
 tags: ["莫尔材料", "IVB族TMD", "M谷电子学", "强关联拓扑", "强场超快光学"]
-related: ["强场超快", "扭转双层", "莫尔能带理论", "谷选择光场", "超快光谱", "量子模拟"]
+related: ["强场超快", "强场驱动", "扭转双层", "莫尔能带理论", "谷选择光场", "超快光谱", "量子模拟"]
 source_raw: "2025-2411.18828-moiré-band-theory-for-m-valley-twisted-transition-metal-dich.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -77,16 +77,6 @@ review_status: "pending"
 - 原始材料：2025-2411.18828-moiré-band-theory-for-m-valley-twisted-transition-metal-dich.md
 - 蒸馏时间：2026-10-20T18:53:15Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[扭转双层]]
-- [[莫尔能带理论]]
-- [[谷选择光场]]
-- [[超快光谱]]
-- [[量子模拟]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -97,3 +87,15 @@ review_status: "pending"
 **适用边界**：题录级（具体 Hamiltonian/可检验定量结果/量子态/参数区间均未给）；Zr/Hf/Sn 基 MX₂ 候选相的 M 谷扭转结构稳定性未验证；强关联与拓扑耦合的相图/边界态未给；M 谷态的光学选择性与相干时间、强场非平衡量子模拟环节均待正文验证；年份标注 2025 与 arXiv 编号 2411 需核对。
 **代表作**：arXiv:2411.18828
 *方法卡回补 2026-10-20*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场驱动]]
+- [[扭转双层]]
+- [[莫尔能带理论]]
+- [[谷选择光场]]
+- [[超快光谱]]
+- [[量子模拟]]
+<!-- /linsai-wikilinks -->

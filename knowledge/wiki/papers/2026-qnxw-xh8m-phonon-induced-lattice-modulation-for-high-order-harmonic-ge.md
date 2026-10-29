@@ -2,9 +2,9 @@
 title: "Phonon-induced lattice modulation for HHG in bulk solids: ZnO"
 type: "papers"
 created: "2026-10-15T18:53:14Z"
-updated: "2026-10-17T10:54:12Z"
+updated: "2026-10-25T19:05:47Z"
 tags: ["HHG", "solid-state-HHG", "phonon-engineering", "Berry-curvature", "ZnO", "strong-field-ultrafast", "quantum-geometry"]
-related: ["Berry 曲率重塑", "general-quantum-geometry-inversion-20260726", "三步模型", "固体高次谐波", "声子-电子耦合", "强场超快", "强场超快光学", "晶格畸变", "量子几何反演", "高次谐波产生"]
+related: ["Berry 曲率", "Berry 曲率重塑", "TDDFT", "general-quantum-geometry-inversion-20260726", "quantum metric", "三步模型", "含时密度泛函", "固体高次谐波", "声子-电子耦合", "强场超快", "强场超快光学", "强场驱动", "晶格畸变", "相干声子", "量子几何", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-qnxw-xh8m-phonon-induced-lattice-modulation-for-high-order-harmonic-ge.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -72,14 +72,21 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry 曲率重塑]]
+- [[TDDFT]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[quantum metric]]
 - [[三步模型]]
+- [[含时密度泛函]]
 - [[固体高次谐波]]
 - [[声子-电子耦合]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[强场驱动]]
 - [[晶格畸变]]
+- [[相干声子]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

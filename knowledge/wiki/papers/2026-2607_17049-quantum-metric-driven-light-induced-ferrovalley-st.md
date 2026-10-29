@@ -2,9 +2,9 @@
 title: "量子度规驱动的 d 波交变磁体光致铁谷态——论文精读"
 type: "papers"
 created: "2026-08-15T21:15:56Z"
-updated: "2026-09-28T05:00:06Z"
+updated: "2026-10-24T11:01:04Z"
 tags: ["量子度规", "Floquet工程", "交变磁体", "铁谷态", "能谷电子学", "泵浦-探测", "论文精读"]
-related: ["arpes", "general-quantum-geometry-inversion-20260726", "quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "自旋分辨ARPES", "量子几何张量", "量子度规", "非共振驱动", "高次谐波产生"]
+related: ["Berry 曲率", "arpes", "general-quantum-geometry-inversion-20260726", "quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "自旋分辨ARPES", "量子几何", "量子几何张量", "量子度规", "非共振驱动", "高次谐波产生"]
 source_raw: "2026-2607.17049-quantum-metric-driven-light-induced-ferrovalley-st.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,20 +49,6 @@ has_fulltext: true
 - **信息完备性存疑**：deepxiv 评分仅 0.5，TL;DR 被截断、无 AI 评价、无 PDF——目前只有摘要级信息，解析公式的具体形式、材料候选、参数窗口均未知，结论可信度需拿到全文核验后再升级 confidence。
 - **定量窗口缺失**：所需光强、失谐量、能谷带隙差的量级均未给出。若关闭带隙
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[quantum-geometry-inversion-20260726]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[自旋分辨ARPES]]
-- [[量子几何张量]]
-- [[量子度规]]
-- [[非共振驱动]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +66,20 @@ has_fulltext: true
 **适用边界**：deepxiv 评分仅 0.5、TL;DR 被截断、无 PDF（本页自注'只有摘要级信息，解析公式具体形式/材料候选/参数窗口均未知，结论可信度需拿到全文核验后再升级 confidence'），所需光强/失谐量/能谷带隙差量级均未给出；若关闭带隙则方案失效（截断处未读完）；d 波交变磁体样品生长与自旋分辨 ARPES 谷分辨能力需外部合作（瓶颈）。
 **代表作**：量子度规驱动的 d 波交变磁体光致铁谷态（实哈密顿量 + 非共振 Floquet，arXiv:2607.17049，2026，deepxiv 0.5）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[arpes]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[quantum-geometry-inversion-20260726]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[自旋分辨ARPES]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+- [[非共振驱动]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "MnPSe3-xSx中磁与晶格激发互作及多相变涌现——论文精读笔记"
 type: "papers"
 created: "2026-10-14T10:53:48Z"
-updated: "2026-10-14T10:54:24Z"
+updated: "2026-10-24T10:56:23Z"
 tags: ["Raman散射", "自旋-声子耦合", "MnPSe3-xSx", "磁激发", "相变", "强场超快关联"]
-related: ["Berry曲率", "MnPS3", "Rashba效应", "arpes", "二磁振子-声子杂化", "反铁磁序", "强场超快", "强场驱动相变"]
+related: ["Berry曲率", "MnPS3", "Rashba效应", "arpes", "二磁振子-声子杂化", "反铁磁序", "强场泵浦-探测", "强场超快", "强场驱动", "强场驱动相变"]
 source_raw: "2024-2404.11099-interplay-between-magnetic-and-lattice-excitations-and-emerg.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -54,18 +54,6 @@ review_status: "pending"
 - arXiv ID: 2404.11099
 - 蒸馏时间：2026-10-14T10:53:48Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[arpes]]
-- [[二磁振子-声子杂化]]
-- [[反铁磁序]]
-- [[强场超快]]
-- [[强场驱动相变]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +73,18 @@ review_status: "pending"
 **适用边界**：摘要级来源，三组分磁交换常数数值未给出；杂化弱化机制（磁振子展宽失谐 vs 自旋-声子耦合常数削弱）待判；多相变本质（结构/磁/耦合诱导）需读全文；Se→Te 或加压下的耦合演化未探索；强场非线性驱动下杂化的阈值与饱和行为未触及——为强场泵浦-探测可独家贡献方向。
 **代表作**：Kumar et al., arXiv:2404.11099 (2024), Interplay between magnetic and lattice excitations and emergent multiple phase transitions in MnPSe3-xSx
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[arpes]]
+- [[二磁振子-声子杂化]]
+- [[反铁磁序]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场驱动相变]]
+<!-- /linsai-wikilinks -->

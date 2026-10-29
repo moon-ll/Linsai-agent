@@ -2,9 +2,9 @@
 title: "2026-2603_17329-time-resolving-the-birth-of-photoelectrons-in-stro"
 type: "papers"
 created: "2026-08-29T15:12:20Z"
-updated: "2026-09-28T04:59:36Z"
+updated: "2026-10-25T19:02:55Z"
 tags: []
-related: ["2603.17329", "RABBITT", "general-attosecond-streaking-20260822", "自由电子激光", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2603.17329", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场电离", "强场驱动", "自由电子激光", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2603.17329-time-resolving-the-birth-of-photoelectrons-in-stro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -192,17 +192,6 @@ IAP 参数：E₀ = 0.01 或 0.015 a.u.，ω₀ = 0.88 或 1.2 a.u.，τ_E = 15�
 
 **来源**: arXiv:2603.17329 (刘昆陇, 田亦电, 李鹏程), https://arxiv.org/abs/2603.17329
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.17329]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[自由电子激光]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -213,3 +202,21 @@ IAP 参数：E₀ = 0.01 或 0.015 a.u.，ω₀ = 0.88 或 1.2 a.u.，τ_E = 15�
 **适用边界**：页面提取限理论框架与数值方法开头（数值参数与结果在后续）。
 **代表作**：本文（arXiv:2603.17329）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.17329]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[TDSE]]
+- [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[自由电子激光]]
+- [[量子几何]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

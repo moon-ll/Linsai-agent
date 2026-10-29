@@ -2,9 +2,9 @@
 title: "rabi-oscillation"
 type: "methods"
 created: "2026-10-17T10:27:02Z"
-updated: "2026-10-17T10:53:39Z"
+updated: "2026-10-25T18:56:36Z"
 tags: ["方法学", "#type/method"]
-related: ["2603.19875", "高次谐波产生"]
+related: ["2603.19875", "库仑关联对单层TMDC高次谐波生成的影响", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -37,5 +37,6 @@ aliases: ["Rabi oscillation", "Rabi frequency", "Rabi", "拉比振荡", "喇比�
 ## 关联概念
 
 - [[2603.19875]]
+- [[库仑关联对单层TMDC高次谐波生成的影响]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

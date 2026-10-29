@@ -2,9 +2,9 @@
 title: "轨道 Hatsugai-Kohmoto 模型中的动力学谱权重转移"
 type: "papers"
 created: "2026-09-30T10:51:50Z"
-updated: "2026-10-23T18:56:03Z"
+updated: "2026-10-26T04:57:09Z"
 tags: ["papers", "Mott绝缘体", "Hatsugai-Kohmoto模型", "谱权重转移", "强关联", "可解模型"]
-related: ["Hubbard带间混合", "arpes", "dmft", "general-quantum-geometry-inversion-20260726", "pump-probe", "光致相变", "动力学谱权重转移", "强场超快", "掺杂Mott绝缘体", "轨道自由度", "量子几何反演"]
+related: ["Hubbard带间混合", "Mott绝缘体", "arpes", "dmft", "general-quantum-geometry-inversion-20260726", "pump-probe", "光致相变", "动力学谱权重转移", "强场超快", "掺杂Mott绝缘体", "轨道自由度", "量子几何", "量子几何反演"]
 source_raw: "2024-2406.17846-dynamical-spectral-weight-transfer-in-the-orbital-hk-model.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -68,6 +68,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Hubbard带间混合]]
+- [[Mott绝缘体]]
 - [[arpes]]
 - [[dmft]]
 - [[general-quantum-geometry-inversion-20260726]]
@@ -77,5 +78,6 @@ review_status: "pending"
 - [[强场超快]]
 - [[掺杂Mott绝缘体]]
 - [[轨道自由度]]
+- [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

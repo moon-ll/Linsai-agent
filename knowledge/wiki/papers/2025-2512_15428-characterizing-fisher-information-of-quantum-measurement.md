@@ -2,9 +2,9 @@
 title: "2025-2512_15428-characterizing-fisher-information-of-quantum-measurement"
 type: "papers"
 created: "2026-09-26T22:59:21Z"
-updated: "2026-09-28T04:59:15Z"
+updated: "2026-10-29T04:55:23Z"
 tags: []
-related: ["强场超快", "量子几何反演", "量子度规"]
+related: ["A", "B", "Berry 曲率", "多参数估计", "强场超快", "强场驱动", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2025-2512.15428-characterizing-fisher-information-of-quantum-measurement.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,13 +79,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[量子几何反演]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +98,17 @@ digest_level: "fulltext"
 **适用边界**：多参数推广是最有前景方向但未处理（测量不相容/参数权衡/广义 Fisher 界为核心问题）；先验信息质量的影响（参考态 ρ 不精确或有偏）未展开；限于单参数/full-rank 参考态/有限维（rank-deficient/无限维/有限统计样本复杂度未处理）；谱条件给出选 POVM 的原则性判据（本征矢对齐）但系统化构造满足条件的 POVM 仍是开放工程问题。
 **代表作**：Characterizing Fisher information of quantum measurement：框架算符谱表征下的经典/量子 Fisher 信息比率（arXiv:2512.15428）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[A]]
+- [[B]]
+- [[Berry 曲率]]
+- [[多参数估计]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

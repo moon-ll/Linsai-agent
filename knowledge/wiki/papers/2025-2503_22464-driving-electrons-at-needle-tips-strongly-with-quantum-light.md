@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2503_22464-driving-electrons-at-needle-tips-strongly-with-quantum-light"
 type: "papers"
 created: "2026-08-29T04:21:44Z"
-updated: "2026-09-26T04:58:40Z"
+updated: "2026-10-25T19:00:06Z"
 tags: []
-related: ["2503.22464", "Corkum", "Krausz", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "强场超快"]
+related: ["2503.22464", "Corkum", "Krausz", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亮压缩真空", "强场超快", "强场驱动", "明亮压缩真空", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2025-2503.22464-driving-electrons-at-needle-tips-strongly-with-quantum-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1038/s41567-025-03087-1"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:32Z"
 merged_from: ["wiki/papers/2503.22464.md"]
-
-
-
 ---
 
 • # Driving electrons at needle tips strongly with quantum light
@@ -139,16 +133,6 @@ merged_from: ["wiki/papers/2503.22464.md"]
 - [arXiv:2503.22464（全文 HTML）](https://arxiv.org/html/2503.22464v1)
 - DOI: [10.1038/s41567-025-03087-1](https://doi.org/10.1038/s41567-025-03087-1)（Nature Physics）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2503.22464]]
-- [[Corkum]]
-- [[Krausz]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[三步模型]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -167,3 +151,21 @@ merged_from: ["wiki/papers/2503.22464.md"]
 **适用边界**：单电子近似（多电子空间电荷效应缺失）；针尖场增强几何敏感；0.22 电子/脉冲的低计数统计限制单发谱分辨。
 **代表作**：本文（arXiv:2503.22464）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2503.22464]]
+- [[Corkum]]
+- [[Krausz]]
+- [[TDSE]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[三步模型]]
+- [[亮压缩真空]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Chiral High-Harmonic Generation via Subcycle Symmetry Engineering — 论文精读"
 type: "papers"
 created: "2026-09-29T10:55:27Z"
-updated: "2026-10-03T10:55:41Z"
+updated: "2026-10-24T11:02:04Z"
 tags: ["高次谐波", "手性HHG", "亚周期对称性", "双色场", "Berry相位", "量子几何", "Bi2Se3", "强场超快"]
-related: ["key-transient-quantum-phase-optical-20260726", "亚周期对称性破缺", "带间Berry相位", "强场超快", "拓扑绝缘体", "椭圆度全光控制", "相位锁定双色场", "跃迁偶极相位", "量子几何HHG"]
+related: ["key-transient-quantum-phase-optical-20260726", "亚周期对称性破缺", "带间Berry相位", "强场超快", "拓扑绝缘体", "拓扑表面态", "椭圆度全光控制", "相位锁定双色场", "瞬态量子相位", "跃迁偶极相位", "量子几何", "量子几何HHG"]
 source_raw: "2026-PhysRevLett.137.116905-chiral-high-harmonic-generation-via-subcycle-symmetry-engine.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -66,19 +66,6 @@ review_status: "pending"
 - 原始材料：2026-PhysRevLett.137.116905-chiral-high-harmonic-generation-via-subcycle-symmetry-engine.md
 - 蒸馏时间：2026-09-29T10:55:27Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[亚周期对称性破缺]]
-- [[带间Berry相位]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[椭圆度全光控制]]
-- [[相位锁定双色场]]
-- [[跃迁偶极相位]]
-- [[量子几何HHG]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +83,20 @@ review_status: "pending"
 **适用边界**：摘要级页面（digest_level=abstract），'确定性'指每周期确定产出还是阶次可分辨手性未明；可实现椭圆度数值范围未给；与传统圆偏振驱动方案在手性纯度/谐波产额/光斑均匀性上的对比数据未给；Bi₂Se₃ 拓扑表面态是否必要（换普通 Berry 响应强的中心对称材料是否仍有效）未确认——关系方法可推广性；亚周期窗口导致的谐波脉冲时域结构差异未讨论；气体靶与 2D 拓扑材料（TMD K/K' 谷）推广为开放方向。
 **代表作**：Ya Bai 等, Chiral High-Harmonic Generation via Subcycle Symmetry Engineering（PRL 137, 116905, 2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[亚周期对称性破缺]]
+- [[带间Berry相位]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[拓扑表面态]]
+- [[椭圆度全光控制]]
+- [[相位锁定双色场]]
+- [[瞬态量子相位]]
+- [[跃迁偶极相位]]
+- [[量子几何]]
+- [[量子几何HHG]]
+<!-- /linsai-wikilinks -->

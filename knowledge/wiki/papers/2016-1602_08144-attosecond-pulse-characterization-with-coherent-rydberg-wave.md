@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2016-1602_08144-attosecond-pulse-characterization-with-coherent-rydberg-wave"
 type: "papers"
 created: "2026-08-29T16:13:13Z"
-updated: "2026-09-26T04:57:55Z"
+updated: "2026-10-25T18:57:06Z"
 tags: []
-related: ["1602.08144", "FROG", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1602.08144", "FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场电离", "强场驱动", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1602.08144-attosecond-pulse-characterization-with-coherent-rydberg-wave.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PhysRevA.94.013411"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:48Z"
 merged_from: ["wiki/papers/1602.08144.md"]
-
-
-
 ---
 
 # 用相干里德伯波包表征阿秒脉冲
@@ -162,15 +156,6 @@ merged_from: ["wiki/papers/1602.08144.md"]
 
 **与课题的关联**：该论文对 general-attosecond-streaking-20260822 课题至关重要——它提出了一种**不依赖偶极相位的阿秒脉冲表征新范式**，直接针对 Cousin 2017 (PRX 7, 041030) 之后水窗能区多通道电离导致 FROG-CRAB 失效的核心痛点，给出了"球对称母离子 + 角积分"消除末态散射相位的可操作路径，是后续所有讨论 attosecond streaking 在水窗/多电子条件下局限性的论文的标杆性参考文献。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1602.08144]]
-- [[FROG]]
-- [[general-attosecond-streaking-20260822]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -205,3 +190,18 @@ merged_from: ["wiki/papers/1602.08144.md"]
 **适用边界**：要求母离子球对称（如碱金属阳离子）以保证角度积分消除偶极相位；实验需先制备相干里德伯波包且对 τ 时间零点标定要求高；极端关联体系（如 3d 过渡金属）未验证；RPAE 仍有约 6 as 常数中心延迟需绝对定标。
 **代表作**：Pabst & Dahlström, 2016（Phys. Rev. A 94, 013411；arXiv:1602.08144）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1602.08144]]
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

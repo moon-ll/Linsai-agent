@@ -2,9 +2,9 @@
 title: "Interband Berry phase in laser-driven crystals — Uzan-Narovlansky et al., Nature 626, 66 (2024)"
 type: "papers"
 created: "2026-09-30T04:50:43Z"
-updated: "2026-10-03T10:55:31Z"
+updated: "2026-10-25T18:59:30Z"
 tags: ["Berry-phase", "HHG", "attosecond", "strong-field", "topological-bands", "α-quartz"]
-related: ["HHG as Berry-phase probe", "attosecond interferometry", "interband Berry phase", "internal k-space interferometer", "key-transient-quantum-phase-optical-20260726", "trivial-insulator Berry curvature", "强场超快"]
+related: ["Berry 曲率", "HHG as Berry-phase probe", "TDDFT", "attosecond interferometry", "interband Berry phase", "internal k-space interferometer", "key-transient-quantum-phase-optical-20260726", "trivial-insulator Berry curvature", "强场超快", "瞬态量子相位", "载波包络相位"]
 source_raw: "2024-s41586-023-06828-5-observation-of-interband-berry-phase-in-laser-driven-crystal.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -50,17 +50,6 @@ review_status: "pending"
 - 原始材料：2024-s41586-023-06828-5-observation-of-interband-berry-phase-in-laser-driven-crystal.md
 - 蒸馏时间：2026-09-30T04:50:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG as Berry-phase probe]]
-- [[attosecond interferometry]]
-- [[interband Berry phase]]
-- [[internal k-space interferometer]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[trivial-insulator Berry curvature]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +67,19 @@ review_status: "pending"
 **适用边界**：干涉仪'两臂'的具体定义（哪次带间跃迁对应分束/合束、亚周期完成的严格图示）需 SI 核对；带间 Berry phase 与 dynamical phase 的实验解耦（几何部分 vs 动力学部分分离、是否依赖 CEP 控制）未明；trivial insulator 中测到的几何量是曲率的时间积分/线积分还是等效量、'interband Berry phase'命名与 Zak phase/dynamical phase 的术语区分需后续厘清；可推广性（是否对所有直接带隙 + 显著带间偶极矩绝缘体普适——任何中红外 HHG 实验理论上都含此'暗信号'）为潜在检索方向。
 **代表作**：Uzan-Narovlansky 等（Dudovich 组 + Smirnova/Ivanov/Jiménez-Galán），Interband Berry phase in laser-driven crystals（α-quartz，Nature 626, 66–71, 2024；s41586-023-06828-5）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[HHG as Berry-phase probe]]
+- [[TDDFT]]
+- [[attosecond interferometry]]
+- [[interband Berry phase]]
+- [[internal k-space interferometer]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[trivial-insulator Berry curvature]]
+- [[强场超快]]
+- [[瞬态量子相位]]
+- [[载波包络相位]]
+<!-- /linsai-wikilinks -->

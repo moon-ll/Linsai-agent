@@ -2,9 +2,9 @@
 title: "Direct Observation of Spontaneous H-Phase Nucleation and Growth in Monolayer MoS2 via MLFF-MD — 论文精读"
 type: "papers"
 created: "2026-10-18T10:53:24Z"
-updated: "2026-10-18T10:54:10Z"
+updated: "2026-10-25T19:03:22Z"
 tags: ["相变", "MoS2", "机器学习力场", "MD模拟", "成核动力学", "强场超快关联"]
-related: ["MLFF-MD", "TMD相工程", "arpes", "光致相变", "强场超快", "瞬态量子相变", "硫原子迁移"]
+related: ["MLFF-MD", "TMD相工程", "arpes", "transient quantum phase", "光致相变", "强场超快", "瞬态量子相变", "硫原子迁移"]
 source_raw: "2026-2604.24209-direct-observation-of-spontaneous-h-phase-nucleation-and-gro.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -63,17 +63,6 @@ review_status: "pending"
 - 关联提案：key-transient-quantum-phase-optical-20260726
 - 关联项目：NSFC-强场超快
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MLFF-MD]]
-- [[TMD相工程]]
-- [[arpes]]
-- [[光致相变]]
-- [[强场超快]]
-- [[瞬态量子相变]]
-- [[硫原子迁移]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +79,16 @@ review_status: "pending"
 **适用边界**：平衡态模拟，与光致相变的远离平衡过程不可直接等同（更适合作势能面与最低能量成核机制的基准而非超快过程复现）；能量势垒数值/临界核尺寸/体系规模/时长未给出；力场对激发态/带电缺陷构型覆盖未知；'首次直接观测'需与原位 TEM/4D-STEM 对照核实。
 **代表作**：arXiv:2604.24209
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MLFF-MD]]
+- [[TMD相工程]]
+- [[arpes]]
+- [[transient quantum phase]]
+- [[光致相变]]
+- [[强场超快]]
+- [[瞬态量子相变]]
+- [[硫原子迁移]]
+<!-- /linsai-wikilinks -->

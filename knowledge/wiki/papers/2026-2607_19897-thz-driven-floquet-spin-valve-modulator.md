@@ -2,9 +2,9 @@
 title: "2026-2607_19897-thz-driven-floquet-spin-valve-modulator"
 type: "papers"
 created: "2026-09-26T11:57:18Z"
-updated: "2026-09-28T05:00:07Z"
+updated: "2026-10-26T10:58:57Z"
 tags: []
-related: ["MnPS3", "THz-Driven Floquet Spin Valve-Modulator", "general-berry-mnps3-rashba-20260816", "强关联体系", "强场超快", "拓扑绝缘体"]
+related: ["MnPS3", "THz-Driven Floquet Spin Valve-Modulator", "general-berry-mnps3-rashba-20260816", "强关联体系", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何"]
 source_raw: "2026-2607.19897-thz-driven-floquet-spin-valve-modulator.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -158,16 +158,6 @@ merged_from: ["wiki/papers/2607.19897.md"]
 - 本论文与课题 general-berry-mnps3-rashba-20260816（涉及 MnPS3 与 Rashba 自旋轨道耦合及磁性材料动力学）的主题相关性：两者共享"THz 场驱动 Rashba 自旋调控"这一核心物理图像，但本论文聚焦于 InGaAs 半导体量子环（弱关联体系），而课题更关注反铁磁范德瓦尔斯材料（强关联体系）。可作为 Rashba 自旋电子学的非磁性对照参考。  
 - 同行评述意见（来自 pith.science）已纳入"潜在研究方向"部分以保持学术中立。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[THz-Driven Floquet Spin Valve-Modulator]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -186,3 +176,17 @@ merged_from: ["wiki/papers/2607.19897.md"]
 **适用边界**：重要争议（pith.science 同行评述 2026-08-01，须如实记录）：① Eq. (77) 与 Eq. (B5) 互斥（Δθn 是否强度依赖——两式无法同时成立）；② Eq. (B5) 数值自洽性（A=3.5 处直接求值 Δθ(0) ≈ −0.75 rad 而非 −7π，静态极化应为 P ≈ −0.73 与'基线 +0.96'不符）；③ Δθ 两种定义（复相位差 vs 臂间相位差之差）被混淆；④ 量级问题（I 0→71.5 W/cm² 时 Δθ(I) 仅变 ~0.2 rad，不足以把 P 从 +0.96 反转到 −1）；Sec. V 的 SNR 数值在截断文本中缺失；强场区（K→EF）Bragg 反射/Floquet 带开启未探；D'yakonov-Perel' 自旋弛豫与渡越时间竞争未量化；ℱ = 120 对无序/制备误差的敏感性未解。
 **代表作**：Nazmitdinov（JINR，arXiv:2607.19897）。可复用概念（与争议区分引用）：ponderomotive 势 K = e²E0²/16m*ω² 与 HHG 电子缀饰态物理同源；'快驱动折叠为静止有效势'的论证语言；拓扑/运动学/动力学三因子分解（Eq. 20）是几何相位 × Floquet 调制的理论模板。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[THz-Driven Floquet Spin Valve-Modulator]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[自旋劈裂]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

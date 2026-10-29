@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2608_29653-generation-of-isolated-collimated-polarized-γ-ray-"
 type: "papers"
 created: "2026-09-04T10:52:18Z"
-updated: "2026-09-26T05:00:35Z"
+updated: "2026-10-24T11:01:42Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "阿秒科学"]
 source_raw: "2026-2608.29653-generation-of-isolated-collimated-polarized-γ-ray-.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -70,11 +68,6 @@ digest_level: "abstract"
   - 原始材料：2026-2608.29653-generation-of-isolated-collimated-polarized-γ-ray-.md
   - 蒸馏时间：2026-09-04T10:51:34Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +84,10 @@ digest_level: "abstract"
 **适用边界**：题录级薄页（77 行、digest_level=abstract、deepxiv 0.5、TL;DR 截断），转换效率/光子产额/能谱分布未在页面披露；'鲁棒性'具体扰动窗口未知；STOV 高对比度/时空奇点品质在 10²¹ W/cm² 级的制备与诊断是实现端最大隐藏成本；偏振度定义（空间平均 vs 单发）需核对；精读原文前不宜作为立项依据直接引用。
 **代表作**：arXiv:2608.29653（STOV 驱动 γ 射线，摘要级薄卡）。强场接口：STOV 时空奇点作为电子俘获器——结构光调控相对论电子动力学的范例；NCS 与激光对撞几何、偏振可控辐射属同一物理家族；偏振度 >60% 对偏振分辨探测方案有参考价值；3D 自旋分辨 PIC 是评估类似方案的标配（2D 不足以支撑偏振度结论）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

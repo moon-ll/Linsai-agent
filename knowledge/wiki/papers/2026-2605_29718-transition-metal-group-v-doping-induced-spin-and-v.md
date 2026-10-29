@@ -2,9 +2,9 @@
 title: "2026-2605_29718-transition-metal-group-v-doping-induced-spin-and-v"
 type: "papers"
 created: "2026-08-29T15:01:55Z"
-updated: "2026-10-22T18:56:37Z"
+updated: "2026-10-26T04:58:32Z"
 tags: []
-related: ["2605.29718", "Transition metal (group V) doping induced spin and valley polarization in MoS2 monolayer", "密度泛函微扰理论", "强场超快", "相位匹配", "能谷电子学", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2605.29718", "DFT计算", "TDDFT", "Transition metal (group V) doping induced spin and valley polarization in MoS2 monolayer", "圆二色性", "密度泛函微扰理论", "强场超快", "强场驱动", "相位匹配", "能谷极化", "能谷电子学", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.29718-transition-metal-group-v-doping-induced-spin-and-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -178,12 +178,21 @@ V-MoS₂为林赛研究组提供了关键的『功能性MoS₂』平台：其121
 ## 关联概念
 
 - [[2605.29718]]
+- [[DFT计算]]
+- [[TDDFT]]
 - [[Transition metal (group V) doping induced spin and valley polarization in MoS2 monolayer]]
+- [[圆二色性]]
 - [[密度泛函微扰理论]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[相位匹配]]
+- [[能谷极化]]
 - [[能谷电子学]]
+- [[范德华异质结]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

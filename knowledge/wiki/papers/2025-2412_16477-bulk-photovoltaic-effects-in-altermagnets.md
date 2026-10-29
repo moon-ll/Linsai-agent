@@ -2,9 +2,9 @@
 title: "Altermagnets中的体光伏效应"
 type: "papers"
 created: "2026-09-02T10:50:58Z"
-updated: "2026-09-28T04:58:37Z"
+updated: "2026-10-26T10:57:03Z"
 tags: ["交变磁体", "体光伏效应", "非线性光学", "Néel矢量", "Rashba", "d波对称"]
-related: ["Berry curvature", "Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "交变磁体", "位移电流", "强场超快", "强场超快光学"]
+related: ["Berry curvature", "Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "交变磁体", "位移电流", "强场超快", "强场超快光学", "相干声子", "自旋劈裂", "非线性光学"]
 source_raw: "2025-2412.16477-bulk-photovoltaic-effects-in-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -49,20 +49,6 @@ Ezawa这篇文章把我一直关注的两个线索巧妙地缝在了一起：**B
 - 原始材料：2025-2412.16477-bulk-photovoltaic-effects-in-altermagnets.md
 - 蒸馏时间：2026-09-02T10:50:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature]]
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba自旋轨道耦合]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[二次谐波产生]]
-- [[交变磁体]]
-- [[位移电流]]
-- [[强场超快]]
-- [[强场超快光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +65,21 @@ Ezawa这篇文章把我一直关注的两个线索巧妙地缝在了一起：**B
 **适用边界**：摘要级信息无数值量级（典型实验条件 mW CW/MHz 飞秒下光电流密度是否可测未给）；主导机制（shift current vs injection current——两者超快时间行为完全不同）未区分；Néel 矢量被飞秒脉冲光致振荡时 BPVE 信号的时间调制（时间分辨 BPVE 方向）未讨论；温度窗口（理论框架是否依赖低温近似——RuO₂/MnTe 等候选 T_N 差异大）未确认；altermagnet 独有贡献相对传统非磁性 Rashba 体系 BPVE（Weyl/Dirac 半金属大量文献）的新意需正文对比；候选材料清单未提供。
 **代表作**：Ezawa, Bulk photovoltaic effects in altermagnets（d 波交变磁体 + Rashba SOC，arXiv:2412.16477，2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba自旋轨道耦合]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[二次谐波产生]]
+- [[交变磁体]]
+- [[位移电流]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相干声子]]
+- [[自旋劈裂]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

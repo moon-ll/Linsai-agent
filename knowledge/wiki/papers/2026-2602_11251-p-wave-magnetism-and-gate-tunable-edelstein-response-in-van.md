@@ -2,9 +2,9 @@
 title: "2026-2602_11251-p-wave-magnetism-and-gate-tunable-edelstein-response-in-van"
 type: "papers"
 created: "2026-09-26T22:07:52Z"
-updated: "2026-09-28T04:59:31Z"
+updated: "2026-10-26T10:58:10Z"
 tags: []
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
+related: ["Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2602.11251-p-wave-magnetism-and-gate-tunable-edelstein-response-in-van.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,17 +89,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -120,3 +109,21 @@ digest_level: "fulltext"
 **适用边界**：相图以 T/t 无量纲给出（GdTe₃ sAFM 转变仅 ~7 K，p 波正交相的实际工作温区与热稳定性未讨论——实验首要问题）；SW 变换积分掉磁性层（层内磁序动力学/涨落/Mermin-Wagner 未处理）；RKKY 相消依赖理想半平移堆叠（转角无序/莫尔周期下 Q·δ=π/2 的维持未定量分析）；Edelstein 测量方案未具体化（信号 ∝ τ_sc，依赖界面质量）；静态直流响应（光致载流子注入等效改变填充的超快磁相变、非线性 Edelstein 效应完全空白）。
 **代表作**：p 波磁性与范德瓦尔斯异质结中门压可调的 Edelstein 响应（arXiv:2602.11251）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2502_17095-sliding-ferroelectric-control-of-unconventional-magnetism-in"
 type: "papers"
 created: "2026-08-29T13:59:26Z"
-updated: "2026-10-23T18:56:16Z"
+updated: "2026-10-26T10:57:08Z"
 tags: []
-related: ["交变磁体", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "交变磁体", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2025-2502.17095-sliding-ferroelectric-control-of-unconventional-magnetism-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,9 +104,14 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[交变磁体]]
 - [[光致反常霍尔效应]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

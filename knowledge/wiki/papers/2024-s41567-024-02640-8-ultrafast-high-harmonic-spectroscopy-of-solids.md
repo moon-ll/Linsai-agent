@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids"
 type: "papers"
 created: "2026-09-27T04:54:31Z"
-updated: "2026-09-27T04:58:14Z"
+updated: "2026-10-25T18:59:30Z"
 tags: []
-related: ["Berry曲率", "arpes", "固体高次谐波", "强场超快"]
+related: ["Berry 曲率", "Berry曲率", "arpes", "固体高次谐波", "强场超快", "高次谐波光谱学"]
 source_raw: "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41567-024-02640"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -70,14 +66,6 @@ digest_level: "abstract"
   - 原始材料：2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids.md
   - 蒸馏时间：2026-09-27T04:53:52Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[arpes]]
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +83,14 @@ digest_level: "abstract"
 **适用边界**：摘要级页面且原文摘要为空（本页自注'具体论证和数值以通读原文为准'），章节结构、实验体系清单、对 SBE/Wannier 模型的取舍均未确认；关联材料 HHG 的讨论深度与观测量-物理量对应表待查；Berry 曲率贡献的定量（非定性）分离方案是否给出待核；2024 年后转角体系/激子 HHG 新进展需另行补链；has_pdf: false。
 **代表作**：Heide, Kobayashi, Haque, Ghimire, Ultrafast high-harmonic Spectroscopy of Solids（Nature Physics 20, 1546-1557, 2024，综述）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[arpes]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[高次谐波光谱学]]
+<!-- /linsai-wikilinks -->

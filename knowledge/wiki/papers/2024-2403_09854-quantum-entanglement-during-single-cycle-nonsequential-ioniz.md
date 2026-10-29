@@ -1,24 +1,18 @@
 ---
-
-
 title: "单周期非顺序电离过程中的量子纠缠"
 type: "papers"
 created: "2026-08-28T12:40:32Z"
-updated: "2026-09-26T04:58:09Z"
+updated: "2026-10-25T18:58:12Z"
 tags: ["非顺序双电离", "量子纠缠", "单周期脉冲", "重碰撞", "强场超快", "氦原子", "电子关联"]
-related: ["2403.09854", "COLTRIMS", "attosecond-streaking", "electron-electron-correlation", "few-cycle-pulse", "general-attosecond-streaking-20260822", "nonsequential-double-ionization", "recollision-physics", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2403.09854", "COLTRIMS", "TDSE", "attosecond-streaking", "electron-electron-correlation", "few-cycle-pulse", "general-attosecond-streaking-20260822", "nonsequential-double-ionization", "recollision-physics", "三步模型", "载波包络相位", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2403.09854-quantum-entanglement-during-single-cycle-nonsequential-ioniz.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:00Z"
 merged_from: ["wiki/papers/2403.09854.md"]
-
-
 ---
 
 # 单周期非顺序电离过程中的量子纠缠
@@ -122,21 +116,6 @@ merged_from: ["wiki/papers/2403.09854.md"]
 
 ---
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2403.09854]]
-- [[COLTRIMS]]
-- [[attosecond-streaking]]
-- [[electron-electron-correlation]]
-- [[few-cycle-pulse]]
-- [[general-attosecond-streaking-20260822]]
-- [[nonsequential-double-ionization]]
-- [[recollision-physics]]
-- [[三步模型]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -155,3 +134,21 @@ merged_from: ["wiki/papers/2403.09854.md"]
 **适用边界**：一维对齐近似（忽略电子横向维度与完整库仑关联）；软化库仑势参数经验选取；单活跃电子近似不适用（双电离需双电子全维）。
 **代表作**：本文（arXiv:2403.09854）；纠缠度量定义：Grobe et al.
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2403.09854]]
+- [[COLTRIMS]]
+- [[TDSE]]
+- [[attosecond-streaking]]
+- [[electron-electron-correlation]]
+- [[few-cycle-pulse]]
+- [[general-attosecond-streaking-20260822]]
+- [[nonsequential-double-ionization]]
+- [[recollision-physics]]
+- [[三步模型]]
+- [[载波包络相位]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

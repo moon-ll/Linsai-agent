@@ -2,9 +2,9 @@
 title: "固体中圆偏振场驱动高次谐波产生：量子轨迹视角"
 type: "papers"
 created: "2026-10-04T04:51:08Z"
-updated: "2026-10-23T18:55:48Z"
+updated: "2026-10-25T18:57:11Z"
 tags: ["固体HHG", "圆偏振", "倒易空间轨迹", "量子轨迹", "椭偏依赖"]
-related: ["BSV-driven HHG", "三步模型", "倒易空间轨迹RST", "四步模型", "固体高次谐波", "圆偏振驱动HHG", "强场超快", "高次谐波产生"]
+related: ["BSV-driven HHG", "TDDFT", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "倒易空间轨迹RST", "四步模型", "固体高次谐波", "圆偏振驱动HHG", "强场超快", "高次谐波产生"]
 source_raw: "2018-1805.12370-high-harmonic-generation-with-circularly-polarized-fields-in.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -75,6 +75,8 @@ review_status: "pending"
 ## 关联概念
 
 - [[BSV-driven HHG]]
+- [[TDDFT]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
 - [[三步模型]]
 - [[倒易空间轨迹RST]]
 - [[四步模型]]

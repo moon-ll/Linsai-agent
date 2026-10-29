@@ -2,9 +2,9 @@
 title: "2025-2504_11778-spectroscopic-evidence-for-possible-quantum-spin-liquid-beha"
 type: "papers"
 created: "2026-09-25T19:43:23Z"
-updated: "2026-09-28T04:58:45Z"
+updated: "2026-10-26T10:57:15Z"
 tags: []
-related: ["Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波"]
+related: ["Mott绝缘体", "Mott转变", "Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator", "arpes", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场超快探测", "强场驱动", "电荷密度波", "自旋劈裂", "量子几何"]
 source_raw: "2025-2504.11778-spectroscopic-evidence-for-possible-quantum-spin-liquid-beha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -162,9 +162,16 @@ merged_from: ["wiki/papers/2504.11778.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Mott绝缘体]]
+- [[Mott转变]]
 - [[Spectroscopic Evidence for Possible Quantum Spin Liquid Behavior in a Two-Dimensional Mott Insulator]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
 - [[电荷密度波]]
+- [[自旋劈裂]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

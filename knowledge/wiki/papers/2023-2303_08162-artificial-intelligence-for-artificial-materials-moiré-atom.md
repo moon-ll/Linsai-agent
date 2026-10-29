@@ -2,9 +2,9 @@
 title: "Artificial intelligence for artificial materials: moiré atom（精读笔记）"
 type: "papers"
 created: "2026-09-13T12:04:04Z"
-updated: "2026-09-28T04:58:13Z"
+updated: "2026-10-25T18:57:45Z"
 tags: ["moiré", "神经网络量子态", "多体电子", "Wigner分子", "强关联", "强场超快"]
-related: ["2303.08162", "Wigner crystallization", "general-moire-strong-field-probe-20260726", "moiré atom", "强场探测多体态", "强场超快", "强库仑相互作用", "电荷密度波", "莫尔超晶格", "费米子神经网络"]
+related: ["2303.08162", "Berry 曲率", "TDDFT", "Wigner crystallization", "general-moire-strong-field-probe-20260726", "moiré atom", "强场探测多体态", "强场超快", "强场高次谐波", "强库仑相互作用", "电荷密度波", "范德华异质结", "莫尔超晶格", "费米子神经网络"]
 source_raw: "2023-2303.08162-artificial-intelligence-for-artificial-materials-moiré-atom.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -103,20 +103,6 @@ I have enough information to provide a comprehensive analysis. The paper is abou
 3. **方法拓展**：将 2D fermionic neural network 推广到**激发态、含自旋-轨道耦合**、**扭转角连续扫描**（而非固定 φ=30°）、**掺杂/缺陷** 等场景；可与 DMRG、张量网络结合降低大尺度 n 的计算成本。
 4. **开放问题**：Wigner 分子在有限温度、有限驱动场下的稳定性；壳层结构在强激光下是否会熔化或转变为 Floquet 态；三角各向异性对 HHG 偏振依赖（椭圆度响应）的定量影响——这些都未被本论文触及，是连接"基态莫尔多体"与"强场莫尔探针"的关键空白。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2303.08162]]
-- [[Wigner crystallization]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[moiré atom]]
-- [[强场探测多体态]]
-- [[强场超快]]
-- [[强库仑相互作用]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[费米子神经网络]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -137,3 +123,22 @@ I have enough information to provide a comprehensive analysis. The paper is abou
 **适用边界**：原始材料仅摘要级（具体网络架构改造形式、库仑强度单位、扭转角/介电环境参数待核 PDF）；仅基态（无动力学——强场探针需含时神经量子态等后续工作）；固定 φ=30°（扭转角连续扫描未做）；不含 SOC/掺杂/缺陷；有限温度与驱动场下 Wigner 分子稳定性未触及。
 **代表作**：Luo, Reddy, Devakul & Fu, Artificial intelligence for artificial materials: moiré atom（arXiv:2303.08162）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2303.08162]]
+- [[Berry 曲率]]
+- [[TDDFT]]
+- [[Wigner crystallization]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[moiré atom]]
+- [[强场探测多体态]]
+- [[强场超快]]
+- [[强场高次谐波]]
+- [[强库仑相互作用]]
+- [[电荷密度波]]
+- [[范德华异质结]]
+- [[莫尔超晶格]]
+- [[费米子神经网络]]
+<!-- /linsai-wikilinks -->

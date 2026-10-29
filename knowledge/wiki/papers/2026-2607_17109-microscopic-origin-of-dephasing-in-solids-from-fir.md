@@ -2,9 +2,9 @@
 title: "2026-2607_17109-microscopic-origin-of-dephasing-in-solids-from-fir"
 type: "papers"
 created: "2026-08-29T16:32:23Z"
-updated: "2026-09-28T05:00:06Z"
+updated: "2026-10-25T19:04:19Z"
 tags: ["deepxiv-论文库", "深度解析", "第一性原理计算 / 固体 HHG 理论 / 电子-声子退相干微观机制"]
-related: ["2607.23652", "CEP调控固体高次谐波的轨道角动量", "Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions", "固体高次谐波", "强关联体系", "强场超快", "相位匹配", "莫尔超晶格", "贝里联络", "量子度规"]
+related: ["2607.23652", "CEP调控固体高次谐波的轨道角动量", "DFT计算", "Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions", "TDDFT", "Weyl半金属", "半导体Bloch方程", "固体高次谐波", "强关联体系", "强场超快", "强场驱动", "拓扑表面态", "相位匹配", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波光谱学"]
 source_raw: "2026-2607.17109-microscopic-origin-of-dephasing-in-solids-from-fir.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,20 +144,6 @@ merged_from: ["wiki/papers/2607.17109.md"]
 - [arXiv 2607.17109](https://arxiv.org/abs/2607.17109)
 - 导入自 hermes 深度分析（2026-09-03T15:00:41Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.23652]]
-- [[CEP调控固体高次谐波的轨道角动量]]
-- [[Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions]]
-- [[固体高次谐波]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -178,3 +164,28 @@ merged_from: ["wiki/papers/2607.17109.md"]
 **适用边界**：仅分离静态晶格无序（显式声子动力学的额外退相/弛豫通道未含）；超胞尺寸/k 采样/轨道数收敛到实验可观测量的条件未系统报告（金刚石 HHG 未报更小超胞收敛）；从框架提取可比较退相时间/谱宽/HHG 产额的实验定量接口待建；电子-声子无序对 HHG 相位/椭偏/取向依赖未讨论；对强关联/莫尔/交变磁材料适用性未验证（4×4×4 规模需 Fugaku 级 HPC）。
 **代表作**：arXiv 2607.17109（SALMON rt-TDDFT + Williams-Lax + unfolding）。理论迁移：SBE 中把 T2 项替换为 unfolding 导出的 nk 非马尔可夫动力学——HHG 模拟退相不再可调参数而从材料声子无序自然导出；对角主导结论可能改写'coherence 时间标定电子退相干'的实验解读。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2607.23652]]
+- [[CEP调控固体高次谐波的轨道角动量]]
+- [[DFT计算]]
+- [[Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions]]
+- [[TDDFT]]
+- [[Weyl半金属]]
+- [[半导体Bloch方程]]
+- [[固体高次谐波]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑表面态]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
+- [[高次谐波光谱学]]
+<!-- /linsai-wikilinks -->

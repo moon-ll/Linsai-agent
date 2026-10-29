@@ -2,9 +2,9 @@
 title: "2024-2404_01325-phase-matching-of-high-harmonic-generation-in-the-soft-and-h"
 type: "papers"
 created: "2026-08-29T14:28:54Z"
-updated: "2026-09-28T04:58:19Z"
+updated: "2026-10-24T10:56:21Z"
 tags: []
-related: ["三步模型", "相位匹配", "量子度规"]
+related: ["三步模型", "强场驱动", "相位匹配", "量子几何", "量子度规"]
 source_raw: "2024-2404.01325-phase-matching-of-high-harmonic-generation-in-the-soft-and-h.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -240,6 +240,8 @@ He无内层壳层吸收，在~870 eV（Ne的L边）和~250 eV（Ar的L边）以�
 ## 关联概念
 
 - [[三步模型]]
+- [[强场驱动]]
 - [[相位匹配]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

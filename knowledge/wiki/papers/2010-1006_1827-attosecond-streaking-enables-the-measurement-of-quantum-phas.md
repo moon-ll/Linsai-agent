@@ -2,9 +2,9 @@
 title: "2010-1006_1827-attosecond-streaking-enables-the-measurement-of-quantum-phas"
 type: "papers"
 created: "2026-08-29T10:15:59Z"
-updated: "2026-09-28T04:58:02Z"
+updated: "2026-10-25T18:56:58Z"
 tags: []
-related: ["1006.1827", "FROG", "Krausz", "general-attosecond-streaking-20260822", "强场超快", "莫尔超晶格", "高次谐波产生"]
+related: ["1006.1827", "CEP稳定", "FROG", "Krausz", "general-attosecond-streaking-20260822", "强场电离", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
 source_raw: "2010-1006.1827-attosecond-streaking-enables-the-measurement-of-quantum-phas.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -211,10 +211,16 @@ merged_from: ["wiki/papers/1006.1827.md"]
 ## 关联概念
 
 - [[1006.1827]]
+- [[CEP稳定]]
 - [[FROG]]
 - [[Krausz]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场电离]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

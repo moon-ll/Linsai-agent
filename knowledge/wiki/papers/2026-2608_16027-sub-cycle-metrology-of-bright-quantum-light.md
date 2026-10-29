@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_16027-sub-cycle-metrology-of-bright-quantum-light"
 type: "papers"
 created: "2026-08-29T13:48:14Z"
-updated: "2026-09-26T05:00:31Z"
+updated: "2026-10-26T10:59:08Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
-related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2410.15503", "Corkum", "Sub-cycle metrology of bright quantum light", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2410.15503", "Corkum", "Sub-cycle metrology of bright quantum light", "bright squeezed vacuum", "亮压缩真空", "压缩态", "压缩真空态", "固体高次谐波", "固体高次谐波产生", "强场电离", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "载波包络相位", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2608.16027-sub-cycle-metrology-of-bright-quantum-light.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:01Z"
 merged_from: ["wiki/papers/2608.16027.md"]
-
-
 ---
 
 • # Sub-cycle metrology of bright quantum light：基于固体 TIPTOE 的亮压缩真空亚周期电场测量与量子随机数生成
@@ -109,19 +105,6 @@ Gap: 量子光学的测量协议返回周期平均信息 — 场量子化发生�
 - [arXiv 2608.16027](https://arxiv.org/abs/2608.16027)
 - 导入自 hermes 深度分析（2026-08-24T04:40:07Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon]]
-- [[2410.15503]]
-- [[Corkum]]
-- [[Sub-cycle metrology of bright quantum light]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -139,3 +122,28 @@ Gap: 量子光学的测量协议返回周期平均信息 — 场量子化发生�
 **适用边界**：未标定每发载波包络相位、仅测一个正交分量（双正交分量同时测量需电光采样或改进 TIPTOE 几何）；1.6 µm 驱动（可见/紫外/XUV 拓展未做）；QRNG 速率'可达 PHz'为外推（当前受探测器限制）；WS 分解基于低增益 SPDC 哈密顿量（高增益修正/实验不完美致偏差）；绝对相位未标定导致 π 符号不确定性。
 **代表作**：Corkum/Villeneuve/Vampa（NRC JASLab）+ Lundeam（arXiv:2608.16027）。强场接口：BSV 时域表征（burst 结构 + 相位翻转 + 二维相干函数）正是量子光驱动 HHG 建模所需的输入态参数——BSV-HHG 实验或理论的必引驱动场表征基准；TIPTOE 与阿秒 streaking 同属一个工具族；'阿秒计量 × 量子光学'交叉的标志性合作（NRC + Lundeen direct measurement）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon]]
+- [[2410.15503]]
+- [[Corkum]]
+- [[Sub-cycle metrology of bright quantum light]]
+- [[bright squeezed vacuum]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[压缩真空态]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
+- [[相位匹配]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

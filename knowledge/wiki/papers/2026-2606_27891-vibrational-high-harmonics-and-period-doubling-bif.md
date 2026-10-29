@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：振动高次谐波与倍周期分岔的时间分辨电子衍射探测（arXiv:2606.27891）"
 type: "papers"
 created: "2026-08-15T21:10:59Z"
-updated: "2026-09-03T04:53:25Z"
+updated: "2026-10-24T11:00:46Z"
 tags: ["UTEM", "电子衍射", "非线性动力学", "纳米机械振子", "倍周期分岔", "文献误标警示"]
-related: ["Duffing振子", "HHG光谱学", "event-based探测", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探测", "三步模型", "泵浦-探测", "量子几何反演"]
+related: ["Duffing振子", "HHG光谱学", "event-based探测", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探测", "三步模型", "强场驱动", "泵浦-探测", "相干声子", "量子几何", "量子几何反演"]
 source_raw: "2026-2606.27891-vibrational-high-harmonics-and-period-doubling-bif.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读：振动高次谐波与倍周期分岔的时间分辨电子衍射探测
@@ -63,19 +57,6 @@ review_status: "pending"
 - 原始材料：2026-2606.27891-vibrational-high-harmonics-and-period-doubling-bif.md
 - 蒸馏时间：2026-08-15T21:10:59Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Duffing振子]]
-- [[HHG光谱学]]
-- [[event-based探测]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[moiré强场探测]]
-- [[三步模型]]
-- [[泵浦-探测]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +74,20 @@ review_status: "pending"
 **适用边界**：题录/精读级薄页（78 行，摘要级理解 + 批判性标注，'vibrational harmonics'为纳米机械振动谐波而非强场 HHG——文献池误标案例）；5 ns 时间分辨远慢于 fs 电子动力学；演示体系为硅膜体材料（单层二维材料衍射强度未验证）；'原子尺度'外推隔衍射强度/计数统计/样品稳定性三道坎；分岔态对驱动参数敏感（同步抖动与相位锁定可重复性未表征）。
 **代表作**：arXiv 2606.27891（蒸馏 2026-08-15，论文精读笔记，deepxiv 相关性 0.5）。方法学借鉴：event-based 探测 + 梯度敏感标度可作莫尔/二维膜强场驱动下结构响应的互补读出；'驱动强度阶梯 × 非线性响应分类'设计可搬到强场扫描实验。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Duffing振子]]
+- [[HHG光谱学]]
+- [[event-based探测]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[moiré强场探测]]
+- [[三步模型]]
+- [[强场驱动]]
+- [[泵浦-探测]]
+- [[相干声子]]
+- [[量子几何]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

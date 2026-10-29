@@ -2,9 +2,9 @@
 title: "Rainbow retrieval of atomic time delays in attosecond streaking"
 type: "papers"
 created: "2026-10-07T18:51:29Z"
-updated: "2026-10-10T10:54:38Z"
+updated: "2026-10-25T19:02:07Z"
 tags: ["阿秒条纹", "光电离时间延迟", "rainbow方法", "Cooper极小", "巨共振", "强场超快"]
-related: ["FROG", "RABBITT", "Wigner延迟", "catastrophe optics", "general-attosecond-streaking-20260822", "光电离相位提取", "宽带少周期阿秒脉冲", "阿秒条纹术"]
+related: ["FROG", "RABBIT", "RABBITT", "Wigner延迟", "catastrophe optics", "general-attosecond-streaking-20260822", "光电离相位提取", "宽带少周期阿秒脉冲", "阿秒条纹术"]
 source_raw: "2026-2403.05073-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -73,6 +73,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[FROG]]
+- [[RABBIT]]
 - [[RABBITT]]
 - [[Wigner延迟]]
 - [[catastrophe optics]]

@@ -2,9 +2,9 @@
 title: "Generation of bright quantum high-order harmonic driven by combined coherent and bright squeezed vacuum light"
 type: "papers"
 created: "2026-10-14T10:50:48Z"
-updated: "2026-10-14T10:54:28Z"
+updated: "2026-10-25T19:02:10Z"
 tags: ["量子HHG", "BSV", "宏观传播", "Kr原子", "相干-压缩真空混合驱动"]
-related: ["bright squeezed vacuum", "g²关联", "quantum high-harmonic generation", "宏观相位匹配", "强场超快", "强场近似", "相位匹配"]
+related: ["bright squeezed vacuum", "g²关联", "quantum high-harmonic generation", "亮压缩真空", "宏观相位匹配", "强场超快", "强场近似", "相位匹配"]
 source_raw: "2026-2407.20941-generation-of-bright-quantum-high-order-harmonic-driven-by-c.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -63,17 +63,6 @@ review_status: "pending"
 - arXiv ID：2407.20941
 - 注意：原始材料仅含摘要级元数据，本文涉及的具体数值、阶次、压缩参量、亮度对比结论均需调取全文（arXiv:2407.20941）核实
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[bright squeezed vacuum]]
-- [[g²关联]]
-- [[quantum high-harmonic generation]]
-- [[宏观相位匹配]]
-- [[强场超快]]
-- [[强场近似]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +82,16 @@ review_status: "pending"
 **适用边界**：标题级信息（原始摘要缺失），BSV brightness 能否让宏观产额超过等强度经典光（同强度对照缺失）是最常被质疑点；g⁽²⁾ 或更高阶关联对 build-up 的影响是否显式包含未明；Kr 在 BSV 强度可比相干分量时是否仍处微扰图景关系理论自洽；可实验验证方案（HBT-like 远场/谐波压缩度检测）未给出；多模结构对相位匹配窗口的展宽/收窄待追问。
 **代表作**：arXiv:2407.20941 (2026), Generation of bright quantum high-order harmonic driven by combined coherent and bright squeezed vacuum light
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[bright squeezed vacuum]]
+- [[g²关联]]
+- [[quantum high-harmonic generation]]
+- [[亮压缩真空]]
+- [[宏观相位匹配]]
+- [[强场超快]]
+- [[强场近似]]
+- [[相位匹配]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "扭曲半导体中拓扑 Moiré 能带的分类目录"
 type: "papers"
 created: "2026-09-27T12:00:50Z"
-updated: "2026-10-10T10:54:44Z"
+updated: "2026-10-24T05:00:42Z"
 tags: ["moiré", "拓扑能带", "扭曲半导体", "强场超快", "twisted-semiconductor"]
-related: ["Berry 曲率", "general-mos2-20260905", "固体高次谐波", "强场超快", "拓扑电子学", "莫尔超晶格"]
+related: ["Berry 曲率", "general-mos2-20260905", "固体高次谐波", "强场超快", "强场驱动", "拓扑电子学", "莫尔超晶格"]
 source_raw: "2026-2607.25172-a-catalogue-of-topological-moiré-bands-in-twisted-semiconduc.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -85,6 +85,7 @@ digest_level: "abstract"
 - [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑电子学]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

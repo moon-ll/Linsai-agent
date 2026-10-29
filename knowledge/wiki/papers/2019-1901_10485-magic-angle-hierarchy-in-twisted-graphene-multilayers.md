@@ -2,9 +2,9 @@
 title: "Magic Angle Hierarchy in Twisted Graphene Multilayers（扭曲石墨烯多层中的魔角层级）"
 type: "papers"
 created: "2026-10-02T05:08:31Z"
-updated: "2026-10-02T05:12:01Z"
+updated: "2026-10-24T10:55:35Z"
 tags: ["扭曲多层石墨烯", "魔角", "莫尔超晶格", "平带", "能带层级", "凝聚态理论"]
-related: ["arpes", "dmft", "pump-probe", "平带工程", "强场响应", "强场超快", "莫尔K点狄拉克色散", "莫尔超晶格", "高次谐波产生", "魔角石墨烯"]
+related: ["Berry 曲率", "arpes", "dmft", "pump-probe", "平带工程", "强场响应", "强场超快", "强场驱动", "莫尔K点狄拉克色散", "莫尔超晶格", "高次谐波产生", "魔角石墨烯"]
 source_raw: "2019-1901.10485-magic-angle-hierarchy-in-twisted-graphene-multilayers.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -60,20 +60,6 @@ review_status: "pending"
 - 原始材料：2019-1901.10485-magic-angle-hierarchy-in-twisted-graphene-multilayers.md
 - 蒸馏时间：2026-10-02T05:08:31Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[dmft]]
-- [[pump-probe]]
-- [[平带工程]]
-- [[强场响应]]
-- [[强场超快]]
-- [[莫尔K点狄拉克色散]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[魔角石墨烯]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +76,20 @@ review_status: "pending"
 **适用边界**：理论模型（交替扭转几何、解析莫尔超晶格），真实样品的弛豫/应变/晶界与有限温度下层级的存活度未评估；平带-狄拉克带杂化间隙大小未知（杂化会否破坏层级序列纯度、'平带是否真正平'的关键）；强场下多狄拉克锥间相干演化与 Floquet 拓扑相未讨论；黄金比例这类近无理数比的深层结构（数论/准晶关联）缺物理解释；n≥3 超导 Tc 与双层的对比实验数据稀缺。
 **代表作**：Khalaf 等, Magic Angle Hierarchy in Twisted Graphene Multilayers（arXiv:1901.10485，2019）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[arpes]]
+- [[dmft]]
+- [[pump-probe]]
+- [[平带工程]]
+- [[强场响应]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔K点狄拉克色散]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[魔角石墨烯]]
+<!-- /linsai-wikilinks -->

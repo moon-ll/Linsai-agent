@@ -2,9 +2,9 @@
 title: "《Control of quantum phenomena: Past, present, and future》精读：量子控制综述与强场超快光学研究议程"
 type: "papers"
 created: "2026-10-23T18:54:30Z"
-updated: "2026-10-23T18:55:47Z"
+updated: "2026-10-24T10:55:22Z"
 tags: ["量子控制", "强场超快光学", "综述论文"]
-related: ["BSV 驱动", "强场超快", "超快脉冲整形", "量子相干控制", "高次谐波产生"]
+related: ["BSV 驱动", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "强场驱动", "相干控制", "超快脉冲整形", "量子相干控制", "高次谐波产生"]
 source_raw: "2010-0912.5121-control-of-quantum-phenomena-past-present-and-future.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -84,15 +84,6 @@ review_status: "pending"
 - 预期效应对应哪个可观测量；
 -
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV 驱动]]
-- [[强场超快]]
-- [[超快脉冲整形]]
-- [[量子相干控制]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -103,3 +94,16 @@ review_status: "pending"
 **适用边界**：题录级（页面明示无摘要/DOI/PDF）；2010 年时间截点不覆盖此后强场超快与脉冲整形进展；被引 1300+ 不替代内容核验；对强场提案仅作背景与问题清单定位。
 **代表作**：Brif, Chakrabarti & Rabitz, Control of quantum phenomena: Past, present, and future（arXiv:0912.5121, 2010）
 *方法卡回补 2026-10-23*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV 驱动]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[超快脉冲整形]]
+- [[量子相干控制]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

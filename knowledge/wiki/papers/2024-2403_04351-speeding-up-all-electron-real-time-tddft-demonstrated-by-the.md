@@ -2,9 +2,9 @@
 title: "2024-2403_04351-speeding-up-all-electron-real-time-tddft-demonstrated-by-the"
 type: "papers"
 created: "2026-08-29T06:12:35Z"
-updated: "2026-10-22T18:56:08Z"
+updated: "2026-10-26T04:57:02Z"
 tags: []
-related: ["2403.04351", "general-moire-strong-field-probe-20260726", "强场超快", "能谷电子学", "莫尔超晶格", "高次谐波产生"]
+related: ["2403.04351", "DFT计算", "TDDFT", "general-moire-strong-field-probe-20260726", "含时密度泛函", "实时含时密度泛函理论", "强场超快", "强场驱动", "强场高次谐波", "相干控制", "能谷电子学", "范德华异质结", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2403.04351-speeding-up-all-electron-real-time-tddft-demonstrated-by-the.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -223,9 +223,20 @@ merged_from: ["wiki/papers/2403.04351.md"]
 ## 关联概念
 
 - [[2403.04351]]
+- [[DFT计算]]
+- [[TDDFT]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[含时密度泛函]]
+- [[实时含时密度泛函理论]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[相干控制]]
 - [[能谷电子学]]
+- [[范德华异质结]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

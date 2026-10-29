@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41598-025-88665-2-a-theoretical-prediction-for-generating-isolated-attosecond"
 type: "papers"
 created: "2026-08-29T18:26:40Z"
-updated: "2026-09-26T04:59:22Z"
+updated: "2026-10-25T19:02:04Z"
 tags: []
-related: ["强场超快", "相位匹配", "阿秒条纹相机", "高次谐波产生"]
+related: ["孤立阿秒脉冲", "强场超快", "相位匹配", "载波包络相位", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2025-s41598-025-88665-2-a-theoretical-prediction-for-generating-isolated-attosecond.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41598-025-88665"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -59,14 +55,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41598-025-88665-2-a-theoretical-prediction-for-generating-isolated-attosecond.md
   - 蒸馏时间：2026-08-30T18:26:24Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[相位匹配]]
-- [[阿秒条纹相机]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +65,14 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（69 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（Scientific Reports，DOI 10.1038/s41598-025-88665-2）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[孤立阿秒脉冲]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[载波包络相位]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

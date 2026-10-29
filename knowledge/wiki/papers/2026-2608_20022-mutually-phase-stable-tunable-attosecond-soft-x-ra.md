@@ -2,9 +2,9 @@
 title: "2026-2608_20022-mutually-phase-stable-tunable-attosecond-soft-x-ra"
 type: "papers"
 created: "2026-08-29T12:32:09Z"
-updated: "2026-09-28T05:00:17Z"
+updated: "2026-10-25T19:04:56Z"
 tags: []
-related: ["Corkum", "FROG", "Krausz", "RABBITT", "强场超快", "自由电子激光", "莫尔超晶格", "量子度规"]
+related: ["Corkum", "FROG", "Krausz", "RABBIT", "RABBITT", "孤立阿秒脉冲", "强场超快", "强场驱动", "相干控制", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学"]
 source_raw: "2026-2608.20022-mutually-phase-stable-tunable-attosecond-soft-x-ra.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,18 +113,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[FROG]]
-- [[Krausz]]
-- [[RABBITT]]
-- [[强场超快]]
-- [[自由电子激光]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -146,3 +134,22 @@ digest_level: "fulltext"
 **适用边界**：适用于能量分离 few–10 eV、延迟 sub-fs–few fs 的相干控制参数区（与分子 C/O/N 芯-价共振匹配）；1 fs 附加延迟使总能量从 >30 µJ 降至 ~20 µJ；shot noise 导致的相位涨落需靠 shot 筛选压制。
 **代表作**：LCLS-II 级联微聚束软 X 射线锁相双脉冲（本文）；角条纹+协方差方法可迁移至 HHG 双脉冲/泵浦-探测延迟标定。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[FROG]]
+- [[Krausz]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[孤立阿秒脉冲]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

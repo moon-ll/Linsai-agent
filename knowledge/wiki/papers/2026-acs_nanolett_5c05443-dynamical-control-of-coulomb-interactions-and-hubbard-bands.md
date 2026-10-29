@@ -2,9 +2,9 @@
 title: "Dynamical Control of Coulomb Interactions and Hubbard Bands in Monolayer 1T-TaS2"
 type: "papers"
 created: "2026-09-30T04:53:07Z"
-updated: "2026-10-04T04:54:26Z"
+updated: "2026-10-24T11:02:06Z"
 tags: ["papers", "1T-TaS2", "CDW", "Hubbard", "DFT+DMFT", "cRPA", "强场超快", "相干声子驱动"]
-related: ["CDW 振幅模", "Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2", "Hubbard U 调控", "arpes", "dmft", "pump-probe", "time-resolved ARPES", "强场超快", "强场驱动的电子关联", "相干声子"]
+related: ["CDW 振幅模", "Dynamical control of Coulomb interactions and Hubbard bands in monolayer 1T-TaS2", "Hubbard U 调控", "arpes", "dmft", "pump-probe", "time-resolved ARPES", "层间耦合", "强场泵浦-探测", "强场超快", "强场驱动", "强场驱动的电子关联", "相干声子"]
 source_raw: "2026-acs.nanolett.5c05443-dynamical-control-of-coulomb-interactions-and-hubbard-bands.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -85,7 +85,10 @@ review_status: "pending"
 - [[dmft]]
 - [[pump-probe]]
 - [[time-resolved ARPES]]
+- [[层间耦合]]
+- [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[强场驱动的电子关联]]
 - [[相干声子]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Li掺杂α-MnTe中巡游电子-局域磁矩相互作用的证据"
 type: "papers"
 created: "2026-10-12T04:50:27Z"
-updated: "2026-10-12T04:53:45Z"
+updated: "2026-10-26T04:58:00Z"
 tags: ["磁振子", "巡游电子-局域磁矩耦合", "反铁磁半导体", "中子散射", "ARPES", "α-MnTe", "强场超快", "deepxiv-论文库"]
-related: ["THz场驱动磁有序", "arpes", "general-new-idea-20260822", "光掺杂/光注入载流子", "反铁磁自旋动力学", "强场超快", "时间分辨磁振子谱学"]
+related: ["THz场驱动磁有序", "arpes", "general-new-idea-20260822", "光掺杂/光注入载流子", "反铁磁自旋动力学", "反铁磁自旋电子学", "强场THz驱动", "强场超快", "时间分辨磁振子谱学"]
 source_raw: "2025-2512.00747-evidence-for-itinerant-electron-local-moment-interaction-in.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,17 +55,6 @@ review_status: "pending"
 - 原始材料：2025-2512.00747-evidence-for-itinerant-electron-local-moment-interaction-in.md
 - 蒸馏时间：2026-10-12T04:50:27Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[THz场驱动磁有序]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[光掺杂/光注入载流子]]
-- [[反铁磁自旋动力学]]
-- [[强场超快]]
-- [[时间分辨磁振子谱学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +73,17 @@ review_status: "pending"
 **适用边界**：摘要级来源，Li 浓度-寿命系统数据与耦合常数估计均未给出；能带变化'有限'的定量程度未明（能否在动力学分析中安全视作不变待核）；寿命缩短的能量阈值（全布里渊区 vs 高能区以上）与温度依赖（T_N 上/下）缺失；α-MnTe 本征自旋-声子耦合与声子介导间接过程的排除未确认。
 **代表作**：Mazzone et al., arXiv:2512.00747 (2025), Evidence for itinerant electron-local moment interaction in Li-doped α-MnTe
 *方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[THz场驱动磁有序]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[光掺杂/光注入载流子]]
+- [[反铁磁自旋动力学]]
+- [[反铁磁自旋电子学]]
+- [[强场THz驱动]]
+- [[强场超快]]
+- [[时间分辨磁振子谱学]]
+<!-- /linsai-wikilinks -->

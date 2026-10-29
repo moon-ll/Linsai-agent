@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2406_10443-attosecond-pulse-synthesis-from-high-order-harmonic-generati"
 type: "papers"
 created: "2026-08-29T04:32:58Z"
-updated: "2026-08-29T04:55:28Z"
+updated: "2026-10-26T10:56:42Z"
 tags: []
-related: ["相位匹配", "高次谐波产生"]
+related: ["TDSE", "亮压缩真空", "压缩态", "强场驱动", "明亮压缩真空", "相位匹配", "相干控制", "量子几何", "阿秒脉冲合成", "高次谐波产生"]
 source_raw: "2024-2406.10443-attosecond-pulse-synthesis-from-high-order-harmonic-generati.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 压缩光驱动下高次谐波产生的阿秒脉冲合成
@@ -80,12 +76,6 @@ HHG产生的宽光谱（从极紫外到软X射线）理论上可用于合成阿�
 
 - 蒸馏自全文（deep-read）：arXiv:2406.10443v1, Wang & Lai & Liu, 2024
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -104,3 +94,18 @@ HHG产生的宽光谱（从极紫外到软X射线）理论上可用于合成阿�
 **适用边界**：一维单活跃电子近似；正 P 表示的抽样噪声随压缩度增长；压缩统计向多模真实压缩光外推受限。
 **代表作**：本文（arXiv:2406.10443）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
+- [[相位匹配]]
+- [[相干控制]]
+- [[量子几何]]
+- [[阿秒脉冲合成]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

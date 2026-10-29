@@ -2,9 +2,9 @@
 title: "2026-2605_31263-valley-polarized-orbital-and-spin-magnetism-induce"
 type: "papers"
 created: "2026-08-29T16:09:00Z"
-updated: "2026-10-22T18:56:37Z"
+updated: "2026-10-25T19:03:39Z"
 tags: []
-related: ["Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors", "光波电子学", "能谷电子学", "莫尔超晶格", "高次谐波产生"]
+related: ["Berry 曲率", "TDDFT", "Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors", "光波电子学", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "载波包络相位", "量子几何", "高次谐波产生"]
 source_raw: "2026-2605.31263-valley-polarized-orbital-and-spin-magnetism-induce.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -190,9 +190,16 @@ Gap：此前的逆法拉第效应（IFE）研究主要集中在金属体系，�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[TDDFT]]
 - [[Valley-polarized Orbital and Spin Magnetism Induced by Femtosecond Optical Pulses in Two-Dimensional Semiconductors]]
 - [[光波电子学]]
+- [[强场驱动]]
+- [[能谷极化]]
 - [[能谷电子学]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2510_08018-twist-tuned-exchange-and-hysteresis-in-a-bilayer-van-der-waa"
 type: "papers"
 created: "2026-09-25T19:58:06Z"
-updated: "2026-09-28T04:59:07Z"
+updated: "2026-10-25T19:01:15Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
+related: ["CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2510.08018-twist-tuned-exchange-and-hysteresis-in-a-bilayer-van-der-waa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,14 +84,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -102,3 +94,15 @@ digest_level: "fulltext"
 **适用边界**：重建卡：原卡被 wikilinks 重建抹除，本卡仅据上批提取要点重建，扭角-交换耦合数值待原文重读补全。
 **代表作**：本文（arXiv:2510.08018）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

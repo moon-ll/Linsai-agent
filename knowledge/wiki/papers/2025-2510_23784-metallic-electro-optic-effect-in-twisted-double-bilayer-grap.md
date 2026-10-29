@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2510_23784-metallic-electro-optic-effect-in-twisted-double-bilayer-grap"
 type: "papers"
 created: "2026-08-29T07:39:53Z"
-updated: "2026-09-26T04:59:08Z"
+updated: "2026-10-26T04:57:56Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["Berry 曲率", "交变磁体", "圆二色性", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2510.23784-metallic-electro-optic-effect-in-twisted-double-bilayer-grap.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Metallic Electro-Optic Effect in Twisted Double-Bilayer Graphene
@@ -74,12 +70,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -97,3 +87,14 @@ digest_level: "fulltext"
 **适用边界**：BM 模型限小角单粒子可靠区；忽略屏蔽效应；页面提取限方法节（椭圆率结果在正文）。
 **代表作**：本文（arXiv:2510.23784）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[交变磁体]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

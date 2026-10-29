@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41566-025-01700-6-attosecond-virtual-charge-dynamics-in-dielectrics"
 type: "papers"
 created: "2026-09-26T04:55:31Z"
-updated: "2026-09-26T04:59:22Z"
+updated: "2026-10-24T10:59:10Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "强场驱动", "瞬态量子相位", "阿秒科学"]
 source_raw: "2025-s41566-025-01700-6-attosecond-virtual-charge-dynamics-in-dielectrics.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41566-025-01700"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -65,13 +61,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41566-025-01700-6-attosecond-virtual-charge-dynamics-in-dielectrics.md
   - 蒸馏时间：2026-09-26T04:54:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +77,14 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'仅有摘要级信息'），泵浦-探测构型、驱动强度、光子能量范围、时间分辨率数值均未给出——与典型强场实验（TW/cm² 量级）的可比性未评估；'绝热性受影响'的定量判据（可测延迟/畸变 vs 非绝热度量）需全文确认；虚带间效应的窗口边界（哪个失谐/强度下重新可忽略）未画出——建模取舍关键；结论对其它宽带隙晶体（MgO/SiO₂）的可推广性未知；可嵌入瞬态相位模型的极化响应表达式/拟合参数待读全文。
 **代表作**：Inzani 等, Attosecond virtual charge dynamics in dielectrics（单晶金刚石，Nature Photonics, s41566-025-01700-6, 2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

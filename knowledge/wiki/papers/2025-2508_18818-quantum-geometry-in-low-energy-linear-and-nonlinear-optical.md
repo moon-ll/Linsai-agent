@@ -2,9 +2,9 @@
 title: "2025-2508_18818-quantum-geometry-in-low-energy-linear-and-nonlinear-optical"
 type: "papers"
 created: "2026-08-29T02:56:12Z"
-updated: "2026-10-23T18:56:26Z"
+updated: "2026-10-26T10:57:35Z"
 tags: []
-related: ["2508.18818", "Berry曲率", "MnPS3", "Wannier函数", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "反常霍尔效应", "莫尔超晶格", "量子度规"]
+related: ["2508.18818", "Berry 曲率", "Berry曲率", "DFT计算", "MnPS3", "Rashba自旋劈裂", "Wannier函数", "Weyl半金属", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "quantum metric", "交变磁体", "反常霍尔效应", "强场驱动", "强场高次谐波", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2508.18818-quantum-geometry-in-low-energy-linear-and-nonlinear-optical.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -183,14 +183,26 @@ merged_from: ["wiki/papers/2508.18818.md"]
 ## 关联概念
 
 - [[2508.18818]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
+- [[DFT计算]]
 - [[MnPS3]]
+- [[Rashba自旋劈裂]]
 - [[Wannier函数]]
+- [[Weyl半金属]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[quantum metric]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[时间反演对称性破缺]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

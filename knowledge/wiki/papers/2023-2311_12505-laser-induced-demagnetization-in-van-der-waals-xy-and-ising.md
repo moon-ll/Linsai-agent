@@ -2,9 +2,9 @@
 title: "2023-2311_12505-laser-induced-demagnetization-in-van-der-waals-xy-and-ising"
 type: "papers"
 created: "2026-09-26T14:12:06Z"
-updated: "2026-09-28T04:58:15Z"
+updated: "2026-10-24T10:56:05Z"
 tags: []
-related: ["Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2023-2311.12505-laser-induced-demagnetization-in-van-der-waals-xy-and-ising.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -205,10 +205,13 @@ MPS₃（M=Mn, Fe, Co, Ni）家族是研究 2D 磁性的范德华基准体系，
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

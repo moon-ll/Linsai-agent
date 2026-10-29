@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2609_09287-two-magnon-response-from-light-scattering-in-altermagnets"
 type: "papers"
 created: "2026-09-26T21:28:08Z"
-updated: "2026-09-27T04:58:51Z"
+updated: "2026-10-26T10:59:12Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快"]
+related: ["CrSb", "arpes", "交变磁体", "圆二色性", "强场超快", "强场驱动", "自旋劈裂"]
 source_raw: "2026-2609.09287-two-magnon-response-from-light-scattering-in-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 双磁振子光散射响应中的交变磁性光谱指纹
@@ -110,13 +106,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -136,3 +125,15 @@ digest_level: "fulltext"
 **适用边界**：S=1/2 二维 d 波 Lieb 晶格模型，g/i 波劈裂与真实材料（MnTe/CrSb 类）的系数 8SZ_Δ 与 2.17 需逐项重算；零温绝缘体、不含电子-空穴通道与自旋-轨道耦合；相互作用把高能谱重转移低能使高能肩实验上较弱；泵浦后非平衡条件下两条本征能量标度的瞬态演化是理论空白。
 **代表作**：Lieb 晶格 d 波交变磁双磁振子响应（本文）；与此前 tensor-network 及连续相似变换计算的 (π/2,π/2) 劈裂一致并首次澄清对称性起源。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[arpes]]
+- [[交变磁体]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

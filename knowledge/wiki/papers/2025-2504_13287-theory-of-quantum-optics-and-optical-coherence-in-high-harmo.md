@@ -2,9 +2,9 @@
 title: "2025-2504_13287-theory-of-quantum-optics-and-optical-coherence-in-high-harmo"
 type: "papers"
 created: "2026-08-29T03:07:59Z"
-updated: "2026-09-28T04:58:46Z"
+updated: "2026-10-26T10:57:15Z"
 tags: []
-related: ["2504.13287", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2504.13287", "交变磁体", "压缩态", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.13287-theory-of-quantum-optics-and-optical-coherence-in-high-harmo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -201,19 +201,6 @@ $$g^{(2)}(0) < 1$$
 - Philipp Stammer, Javier Rivera-Dean, Maciej Lewenstein
 - ICFO-Institut de Ciencies Fotoniques, The Barcelona Institute of Science and Technology; Atominstitut, TU Wien; ICREA
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2504.13287]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -232,3 +219,21 @@ $$g^{(2)}(0) < 1$$
 **适用边界**：原子气体靶（固体推广未做）；半经典近似忽略场对物质的回馈；反聚束的实验验证需单原子/少原子极限（现有 HHG 实验多为多原子）；开放问题：少原子→多原子关联函数演化与相干-非相干分解对介质参数的依赖。
 **代表作**：HHG 量子光学场关联函数理论（本文，arXiv 2504.13287）；Glauber 相干性理论 × HHG 的系统融合，首个 HHG 反聚束预言。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2504.13287]]
+- [[交变磁体]]
+- [[压缩态]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas"
 type: "papers"
 created: "2026-09-27T00:11:36Z"
-updated: "2026-10-17T10:53:50Z"
+updated: "2026-10-25T18:59:27Z"
 tags: []
-related: ["FROG", "RABBITT", "general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["FROG", "RABBIT", "RABBITT", "general-quantum-geometry-inversion-20260726", "孤立阿秒脉冲", "强场超快", "相位匹配", "阿秒科学", "高次谐波产生"]
 source_raw: "2024-s41377-024-01564-5-isolated-attosecond-pulse-generation-in-a-semi-infinite-gas.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,9 +84,12 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[FROG]]
+- [[RABBIT]]
 - [[RABBITT]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

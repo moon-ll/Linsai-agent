@@ -2,9 +2,9 @@
 title: "2025-2504_04004-slide-and-twist-manipulating-polarization-in-multilayer-hexa"
 type: "papers"
 created: "2026-09-26T22:19:51Z"
-updated: "2026-09-28T04:58:44Z"
+updated: "2026-10-25T19:00:10Z"
 tags: []
-related: ["2504.04004", "交变磁体", "莫尔超晶格"]
+related: ["2504.04004", "交变磁体", "层间耦合", "强场驱动", "滑动铁电", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2504.04004-slide-and-twist-manipulating-polarization-in-multilayer-hexa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -154,5 +154,9 @@ digest_level: "fulltext"
 
 - [[2504.04004]]
 - [[交变磁体]]
+- [[层间耦合]]
+- [[强场驱动]]
+- [[滑动铁电]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

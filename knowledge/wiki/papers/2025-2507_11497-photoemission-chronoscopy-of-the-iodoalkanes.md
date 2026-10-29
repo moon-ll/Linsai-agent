@@ -1,24 +1,18 @@
 ---
-
-
 title: "碘代烷烃的光发射计时学（Photoemission Chronoscopy of the Iodoalkanes）"
 type: "papers"
 created: "2026-08-28T11:49:35Z"
-updated: "2026-09-26T04:58:53Z"
+updated: "2026-10-25T19:00:43Z"
 tags: ["阿秒科学", "photoemission-chronoscopy", "molecular-photoionization", "iodoalkanes", "Wigner-delay", "spin-orbit-coupling", "deepxiv-论文库"]
-related: ["2507.11497", "RABBIT", "attosecond-streaking", "general-attosecond-streaking-20260822", "molecular-alignment", "photoionization-time-delay", "spin-orbit-splitting", "strong-field-ultrafast", "强场超快", "波形控制", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2507.11497", "RABBIT", "TDDFT", "TDSE", "attosecond-streaking", "general-attosecond-streaking-20260822", "molecular-alignment", "photoionization-time-delay", "spin-orbit-splitting", "strong-field-ultrafast", "强场电离", "强场超快", "波形控制", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.11497-photoemission-chronoscopy-of-the-iodoalkanes.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.3
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:47Z"
 merged_from: ["wiki/papers/2507.11497.md"]
-
-
 ---
 
 # 碘代烷烃的光发射计时学
@@ -203,23 +197,6 @@ merged_from: ["wiki/papers/2507.11497.md"]
 - 关键对比实验：Ossiander et al., Nature 561, 374 (2018); Biswas et al., Nat. Phys. 16, 778 (2020); Riemensberger et al., PRL 123, 176801 (2019)
 - 理论工具：Pi & Landsman, Appl. Sci. 8, 322 (2018); Mašín et al., CPC 249, 107092 (2020)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2507.11497]]
-- [[RABBIT]]
-- [[attosecond-streaking]]
-- [[general-attosecond-streaking-20260822]]
-- [[molecular-alignment]]
-- [[photoionization-time-delay]]
-- [[spin-orbit-splitting]]
-- [[strong-field-ultrafast]]
-- [[强场超快]]
-- [[波形控制]]
-- [[阿秒条纹相机]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -237,3 +214,24 @@ merged_from: ["wiki/papers/2507.11497.md"]
 **适用边界**：页面提取限装置节（三组能量数值/分子延迟结果在后续）；分子取向平均；TOF 接受角限制角分辨。
 **代表作**：本文（arXiv:2507.11497）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2507.11497]]
+- [[RABBIT]]
+- [[TDDFT]]
+- [[TDSE]]
+- [[attosecond-streaking]]
+- [[general-attosecond-streaking-20260822]]
+- [[molecular-alignment]]
+- [[photoionization-time-delay]]
+- [[spin-orbit-splitting]]
+- [[strong-field-ultrafast]]
+- [[强场电离]]
+- [[强场超快]]
+- [[波形控制]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

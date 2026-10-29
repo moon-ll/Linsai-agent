@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2402_03018-tracing-d-d-transitions-in-feps3-on-ultrafast-time-scales"
 type: "papers"
 created: "2026-09-26T21:57:50Z"
-updated: "2026-09-27T04:58:03Z"
+updated: "2026-10-25T18:58:05Z"
 tags: []
-related: ["MnPS3", "Tracing d-d transitions in FePS3 on ultrafast time scales", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["MnPS3", "Tracing d-d transitions in FePS3 on ultrafast time scales", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "层间耦合", "强场超快", "强场驱动", "超快磁光"]
 source_raw: "2024-2402.03018-tracing-d-d-transitions-in-feps3-on-ultrafast-time-scales.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:43Z"
 merged_from: ["wiki/papers/2402.03018.md"]
-
-
 ---
 
 • # Tracing d-d transitions in FePS3 on ultrafast time scales (Nitschke et al., 2024)
@@ -188,16 +184,6 @@ TMPS₃ 家族 (Mn/Fe/Co/NiPS₃) 是 2D 范德华反铁磁体,d 电子局域在
 
 **对本课题意义**: 该论文虽不是 MnPS₃ 直接研究,但**方法学意义重大**——为 TMPS₃ 家族 d-d 动力学的 trARPES 测量确立先例。λ_SOC(Fe²⁺)=14.04 meV、1.27 ps 自旋翻转时间、VBM 附近 973 fs 热化时间均可作为 Mn²⁺/Ni²⁺ 类比的基准数据。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[Tracing d-d transitions in FePS3 on ultrafast time scales]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -217,3 +203,17 @@ TMPS₃ 家族 (Mn/Fe/Co/NiPS₃) 是 2D 范德华反铁磁体,d 电子局域在
 **适用边界**：~50 fs 时间分辨限制更早退相干通道；动量指纹归属依赖共振能量选择的单色性；d–d 跃迁多重态归属结合配位场理论解释（非独立测量）。
 **代表作**：本文（arXiv:2402.03018）；装置：KREIOS 4.5 动量显微镜
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[Tracing d-d transitions in FePS3 on ultrafast time scales]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[超快磁光]]
+<!-- /linsai-wikilinks -->

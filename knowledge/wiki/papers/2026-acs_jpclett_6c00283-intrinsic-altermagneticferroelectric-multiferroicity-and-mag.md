@@ -2,9 +2,9 @@
 title: "Intrinsic Altermagnetic–Ferroelectric Multiferroicity and Magnetoelectric Coupling in Reversed Transition-Metal Bromides"
 type: "papers"
 created: "2026-09-29T04:51:09Z"
-updated: "2026-09-29T10:58:23Z"
+updated: "2026-10-26T10:59:17Z"
 tags: ["altermagnetism", "sliding-ferroelectricity", "multiferroics", "magnetoelectric-coupling", "2D-magnets", "NiBr2", "MnBr2", "spin-space-group", "layer-engineering"]
-related: ["2D van der Waals magnets", "Berry curvature", "MnPS3", "altermagnet", "arpes", "general-berry-mnps3-rashba-20260816", "magnetoelectric coupling", "sliding ferroelectricity", "spin space group symmetry", "ultrafast spin dynamics", "强场超快", "自旋空间群对称性分析"]
+related: ["2D van der Waals magnets", "Berry curvature", "Berry 曲率", "MnPS3", "altermagnet", "arpes", "general-berry-mnps3-rashba-20260816", "magnetoelectric coupling", "sliding ferroelectricity", "spin space group symmetry", "ultrafast spin dynamics", "圆二色性", "强场超快", "滑动铁电", "相干声子", "相干控制", "自旋劈裂", "自旋空间群对称性分析", "非线性光学"]
 source_raw: "2026-acs.jpclett.6c00283-intrinsic-altermagneticferroelectric-multiferroicity-and-mag.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -86,6 +86,7 @@ review_status: "pending"
 
 - [[2D van der Waals magnets]]
 - [[Berry curvature]]
+- [[Berry 曲率]]
 - [[MnPS3]]
 - [[altermagnet]]
 - [[arpes]]
@@ -94,6 +95,12 @@ review_status: "pending"
 - [[sliding ferroelectricity]]
 - [[spin space group symmetry]]
 - [[ultrafast spin dynamics]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[滑动铁电]]
+- [[相干声子]]
+- [[相干控制]]
+- [[自旋劈裂]]
 - [[自旋空间群对称性分析]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

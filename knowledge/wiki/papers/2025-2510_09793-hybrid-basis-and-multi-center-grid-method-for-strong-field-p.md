@@ -1,22 +1,16 @@
 ---
-
-
 title: "Hybrid basis and multi-center grid method for strong-field processes 精读笔记"
 type: "papers"
 created: "2026-08-28T12:27:13Z"
-updated: "2026-08-29T04:55:33Z"
+updated: "2026-10-25T19:01:15Z"
 tags: ["强场电离", "TDSE数值方法", "FEDVR", "混合基组", "多中心网格", "阿秒条纹", "Argenti组"]
-related: ["ab-initio-TDSE", "attosecond-streaking-retrieval", "channel-decomposition", "forward-model", "general-attosecond-streaking-20260822", "multi-channel-ionization"]
+related: ["TDDFT", "TDSE", "ab-initio-TDSE", "attosecond-streaking-retrieval", "channel-decomposition", "forward-model", "general-attosecond-streaking-20260822", "multi-channel-ionization"]
 source_raw: "2025-2510.09793-hybrid-basis-and-multi-center-grid-method-for-strong-field-p.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # Hybrid basis and multi-center grid method for strong-field processes 精读笔记
@@ -62,16 +56,6 @@ review_status: "pending"
 - 原始材料：2025-2510.09793-hybrid-basis-and-multi-center-grid-method-for-strong-field-p.md
 - 蒸馏时间：2026-08-28T12:27:13Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[ab-initio-TDSE]]
-- [[attosecond-streaking-retrieval]]
-- [[channel-decomposition]]
-- [[forward-model]]
-- [[general-attosecond-streaking-20260822]]
-- [[multi-channel-ionization]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +66,16 @@ review_status: "pending"
 **适用边界**：页面为摘要级精读（74 行，无研究方法节），网格参数与收敛数据未给出；多电子实现为框架声明；不虚构参数。
 **代表作**：本文（arXiv:2510.09793）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[TDSE]]
+- [[ab-initio-TDSE]]
+- [[attosecond-streaking-retrieval]]
+- [[channel-decomposition]]
+- [[forward-model]]
+- [[general-attosecond-streaking-20260822]]
+- [[multi-channel-ionization]]
+<!-- /linsai-wikilinks -->

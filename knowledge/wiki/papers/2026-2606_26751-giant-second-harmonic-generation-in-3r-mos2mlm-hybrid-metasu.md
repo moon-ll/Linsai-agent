@@ -2,9 +2,9 @@
 title: "2026-2606_26751-giant-second-harmonic-generation-in-3r-mos2mlm-hybrid-metasu"
 type: "papers"
 created: "2026-09-26T13:42:31Z"
-updated: "2026-09-28T04:59:58Z"
+updated: "2026-10-24T11:00:46Z"
 tags: []
-related: ["2503.20161", "Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities", "general-mos2-20260905", "强场超快", "相位匹配", "莫尔超晶格"]
+related: ["2503.20161", "Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities", "general-mos2-20260905", "层间耦合", "强场超快", "强场驱动", "强场高次谐波", "相位匹配", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2606.26751-giant-second-harmonic-generation-in-3r-mos2mlm-hybrid-metasu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -152,16 +152,6 @@ I have all I need. Now let me write the structured note.
 
 **简要批注**：本论文与本课题"general-mos2-20260905"（扭转 MoS₂ 强场 HHG）方向不同——它面向低强度连续波二次谐波而非强场高次谐波。但 3R 相 MoS₂ 的 SHG 选律（C₃ 对称性、SHG 张量元素）与 HHG 的 C₃ 选择规则属于同一物理根基，可作为低阶基准验证高阶 HHG 实验中"对称性破缺+堆垛"的关键效应。引用源：arXiv:2606.26751，O. A. M. Abdelraouf, 2026-06-25。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2503.20161]]
-- [[Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities]]
-- [[general-mos2-20260905]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -182,3 +172,18 @@ I have all I need. Now let me write the structured note.
 **适用边界**：全文仿真口径（无实验实现；制备形貌偏差、3R-MoS₂ 层数不均、界面质量影响未知）；SHG 忽略 pump depletion（小信号近似，强转换/三阶过程未检验）；标量 χ_eff⁽²⁾ 近似（3R-MoS₂ 完整张量/晶体取向/激子色散依赖未建模）；非线性指标仅用于筛选与数据增强（损失未直接回传——可微 FDTD/伴随法是改进方向）；短波长 3R-MoS₂ 吸收增强与高 Q 的权衡未解决；元数据不完整（单作者、无 DOI）。
 **代表作**：Abdelraouf（A*STAR，arXiv:2606.26751，2026-06-25）。3R 相堆叠工程破反演 → 体效应 χ⁽²⁾；方法学可迁移至强场领域'目标光谱 ↔ 纳米结构'逆向设计（局域场增强/HHG 准相位匹配超构表面；η ∝ Q_ω²Q_qω|Λ|² 标度律对谐波模同样适用）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2503.20161]]
+- [[Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities]]
+- [[general-mos2-20260905]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

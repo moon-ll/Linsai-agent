@@ -2,9 +2,9 @@
 title: "2025-2506_22856-experimental-cross-sections-for-k-shell-ionization-by-electr"
 type: "papers"
 created: "2026-08-29T05:35:12Z"
-updated: "2026-09-28T04:58:53Z"
+updated: "2026-10-24T10:58:02Z"
 tags: []
-related: ["2506.22856", "general-attosecond-streaking-20260822", "强场超快", "莫尔超晶格"]
+related: ["2506.22856", "general-attosecond-streaking-20260822", "强场泵浦-探测", "强场电离", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2025-2506.22856-experimental-cross-sections-for-k-shell-ionization-by-electr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -244,14 +244,6 @@ K壳层电离截面σ_K是原子物理、等离子体物理和辐射物理中的
 
 **注：** 本篇论文属于原子碰撞物理领域，与课题"general-attosecond-streaking"（阿秒条纹技术）在物理问题上没有直接关联。arXiv ID 2506.22856 的编号与课题关键词的表面匹配属于巧合。如需继续调研阿秒条纹方向的相关论文，请告知。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2506.22856]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -271,3 +263,17 @@ K壳层电离截面σ_K是原子物理、等离子体物理和辐射物理中的
 **适用边界**：2020 年后无新实验数据；轻元素 ωK 是最大不确定源（需独立测定或不依赖 ωK 的绝对测量）；厚靶积分-微分法的直线轨迹假设待严格评估；单一解析参数化描述 σK(Z,E) 仍困难；向飞秒-阿秒/非微扰强场区外推是开放方向。
 **代表作**：K 壳层电离截面数据库（本文，arXiv 2506.22856）；强场 HHG 靶材电离估算与传播模拟的输入基准。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2506.22856]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场泵浦-探测]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

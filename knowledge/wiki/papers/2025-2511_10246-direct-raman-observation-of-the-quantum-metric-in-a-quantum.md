@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2511_10246-direct-raman-observation-of-the-quantum-metric-in-a-quantum"
 type: "papers"
 created: "2026-09-26T12:39:42Z"
-updated: "2026-09-27T04:58:29Z"
+updated: "2026-10-24T10:58:44Z"
 tags: []
-related: ["pump-probe", "强场超快"]
+related: ["Berry 曲率", "pump-probe", "quantum metric", "强场超快", "强场驱动", "量子几何", "量子几何张量"]
 source_raw: "2025-2511.10246-direct-raman-observation-of-the-quantum-metric-in-a-quantum.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Direct Raman observation of the quantum metric in a quantum magnet
@@ -83,12 +79,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -109,3 +99,15 @@ digest_level: "fulltext"
 **适用边界**：二次律普适性边界未知（是否仅适用单一能量标度极限；γ 的材料普适性/与能隙曲率的函数关系）；全部测量为静态 CW 拉曼（量子度量与曲率的超快动力学分解——泵浦后 δω_c(t) vs Δω(t) 完全未触及）；平台迁移（other magnets/multiferroics/moiré systems）中 δω_c-(Δω)² 关系是否成立未知；仅能测度量的场致改变 δg′_e（绝对量子度量 g′_e(0) 静态不可见）；高场区（远超 8 T）与场致量子相变附近二次律未检验；强关联极限下单能量标度近似失效。
 **代表作**：Direct Raman observation of the quantum metric in a quantum magnet（arXiv:2511.10246）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[pump-probe]]
+- [[quantum metric]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何张量]]
+<!-- /linsai-wikilinks -->

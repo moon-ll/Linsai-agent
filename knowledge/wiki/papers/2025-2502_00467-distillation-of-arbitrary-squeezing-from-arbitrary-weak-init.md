@@ -2,9 +2,9 @@
 title: "任意弱初始压缩到任意强压缩的蒸馏"
 type: "papers"
 created: "2026-10-15T18:56:26Z"
-updated: "2026-10-17T10:53:52Z"
+updated: "2026-10-26T10:57:07Z"
 tags: ["papers", "压缩态", "量子态工程", "Gaussification", "光子扣除", "CV量子光学", "强场超快"]
-related: ["general-quantum-geometry-inversion-20260726", "光子扣除协议", "分束器网络", "压缩真空态", "强场超快", "强场量子光学", "连续变量量子信息", "量子几何反演", "高斯化迭代"]
+related: ["general-quantum-geometry-inversion-20260726", "光子扣除协议", "分束器网络", "压缩态", "压缩真空态", "强场超快", "强场量子光学", "连续变量量子信息", "量子几何", "量子几何反演", "高斯化迭代"]
 source_raw: "2025-2502.00467-distillation-of-arbitrary-squeezing-from-arbitrary-weak-init.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -87,10 +87,12 @@ review_status: "pending"
 - [[general-quantum-geometry-inversion-20260726]]
 - [[光子扣除协议]]
 - [[分束器网络]]
+- [[压缩态]]
 - [[压缩真空态]]
 - [[强场超快]]
 - [[强场量子光学]]
 - [[连续变量量子信息]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[高斯化迭代]]
 <!-- /linsai-wikilinks -->

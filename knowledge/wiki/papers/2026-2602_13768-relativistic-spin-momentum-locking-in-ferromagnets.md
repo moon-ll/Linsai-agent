@@ -2,9 +2,9 @@
 title: "Relativistic spin-momentum locking in ferromagnets"
 type: "papers"
 created: "2026-09-29T18:51:20Z"
-updated: "2026-10-23T18:56:42Z"
+updated: "2026-10-26T10:58:12Z"
 tags: ["自旋-动量锁定", "铁磁体", "DFT计算", "d-wave/g-wave", "YVO3", "MnTe", "相对论效应", "反常霍尔"]
-related: ["Berry curvature", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "反常霍尔效应", "强场超快", "强场超快光学"]
+related: ["Berry curvature", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "反常霍尔效应", "强场超快", "强场超快光学", "相干声子", "自旋劈裂", "自旋泵浦", "超快磁光"]
 source_raw: "2026-2602.13768-relativistic-spin-momentum-locking-in-ferromagnets.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -91,4 +91,8 @@ review_status: "pending"
 - [[反常霍尔效应]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[相干声子]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
+- [[超快磁光]]
 <!-- /linsai-wikilinks -->

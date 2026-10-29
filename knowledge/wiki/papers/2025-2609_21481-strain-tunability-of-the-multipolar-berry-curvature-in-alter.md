@@ -1,20 +1,16 @@
 ---
-
 title: "应变可调谐的交变磁体MnTe中多极Berry曲率"
 type: "papers"
 created: "2026-09-27T10:51:59Z"
-updated: "2026-09-27T10:54:55Z"
+updated: "2026-10-26T10:57:57Z"
 tags: ["altermagnet", "Berry-curvature", "strain-tuning", "piezo-Hall", "MnTe", "DFT", "交变磁体", "霍尔效应"]
-related: ["Berry曲率", "交变磁体", "交变磁性", "压电霍尔效应", "反常霍尔效应", "多极Berry曲率", "强场超快", "非互易光学响应"]
+related: ["Berry 曲率", "Berry曲率", "CrSb", "DFT计算", "交变磁体", "交变磁性", "压电霍尔效应", "反常霍尔效应", "圆二色性", "多极Berry曲率", "强场超快", "时间反演对称性破缺", "相干声子", "自旋劈裂", "非互易光学响应"]
 source_raw: "2025-2609.21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 应变可调谐的交变磁体MnTe中多极Berry曲率
@@ -58,18 +54,6 @@ review_status: "pending"
 - 原始材料：2025-2609.21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter.md
 - 蒸馏时间：2026-09-27T10:51:59Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[交变磁体]]
-- [[交变磁性]]
-- [[压电霍尔效应]]
-- [[反常霍尔效应]]
-- [[多极Berry曲率]]
-- [[强场超快]]
-- [[非互易光学响应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +70,23 @@ review_status: "pending"
 **适用边界**：摘要级页面（digest_level=abstract），多极 vs 偶极贡献的实验分离方式未明（若依赖对称性分解，超快解读时受时间反演破缺混淆需小心）；临界应变的时间等价物（对应多强的光场/声子激发）未估算；动力学尺度'压电霍尔'（皮秒声子振荡周期性调制 Berry 曲率并被光学读出）可行性未验证；对反常能斯特/磁光 Kerr/磁圆二色/非互易折射的联动影响未知；可推广性（所有 d-wave 劈裂交变磁体？）未确认；DFT 多极项按对称性展开的具体细节（是否只含最低阶八极/四极）需读原文核对。
 **代表作**：应变可调谐的交变磁体 MnTe 中多极 Berry 曲率（压电霍尔效应，DFT + 输运，arXiv:2609.21481，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[CrSb]]
+- [[DFT计算]]
+- [[交变磁体]]
+- [[交变磁性]]
+- [[压电霍尔效应]]
+- [[反常霍尔效应]]
+- [[圆二色性]]
+- [[多极Berry曲率]]
+- [[强场超快]]
+- [[时间反演对称性破缺]]
+- [[相干声子]]
+- [[自旋劈裂]]
+- [[非互易光学响应]]
+<!-- /linsai-wikilinks -->

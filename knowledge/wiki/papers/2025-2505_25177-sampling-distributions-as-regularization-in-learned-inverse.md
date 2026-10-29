@@ -2,9 +2,9 @@
 title: "2025-2505_25177-sampling-distributions-as-regularization-in-learned-inverse"
 type: "papers"
 created: "2026-09-26T14:18:11Z"
-updated: "2026-10-17T10:53:55Z"
+updated: "2026-10-24T10:57:53Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何", "量子几何反演"]
 source_raw: "2025-2505.25177-sampling-distributions-as-regularization-in-learned-inverse.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,5 +82,6 @@ digest_level: "abstract"
 
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
+- [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

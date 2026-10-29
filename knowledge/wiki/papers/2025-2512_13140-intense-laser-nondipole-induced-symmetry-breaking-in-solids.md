@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2512_13140-intense-laser-nondipole-induced-symmetry-breaking-in-solids"
 type: "papers"
 created: "2026-08-29T05:38:56Z"
-updated: "2026-09-26T04:59:15Z"
+updated: "2026-10-26T04:58:03Z"
 tags: []
-related: ["2512.13140", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.13140", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场驱动", "时间反演对称性破缺", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.13140-intense-laser-nondipole-induced-symmetry-breaking-in-solids.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:11Z"
 merged_from: ["wiki/papers/2512.13140.md"]
-
-
 ---
 
 • # 强激光非偶极子项诱导的固体对称性破缺
@@ -140,16 +136,6 @@ merged_from: ["wiki/papers/2512.13140.md"]
 
 5. **与其他拓扑探针的结合**：ND诱导的椭圆度可与现有的圆二色HHG（Chacón 2020）和阿秒瞬态吸收（ATAS）等技术结合，形成多维度的拓扑相鉴别体系。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.13140]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -167,3 +153,19 @@ merged_from: ["wiki/papers/2512.13140.md"]
 **适用边界**：ND 项取磁场 leading-order（A^T 一阶）；2D 六角模型（石墨烯/hBN/Kane-Mele）；τ=2 fs 唯象退相干。
 **代表作**：本文（arXiv:2512.13140）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.13140]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[圆二色性]]
+- [[强场驱动]]
+- [[时间反演对称性破缺]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

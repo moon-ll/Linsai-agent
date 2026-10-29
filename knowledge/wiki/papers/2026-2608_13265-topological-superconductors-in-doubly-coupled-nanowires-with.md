@@ -2,9 +2,9 @@
 title: "2026-2608_13265-topological-superconductors-in-doubly-coupled-nanowires-with"
 type: "papers"
 created: "2026-08-29T12:34:30Z"
-updated: "2026-09-28T05:00:14Z"
+updated: "2026-10-26T10:59:06Z"
 tags: []
-related: ["强场超快", "量子度规"]
+related: ["Berry 曲率", "强场超快", "强场驱动", "有限尺寸效应", "自旋劈裂", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2608.13265-topological-superconductors-in-doubly-coupled-nanowires-with.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,12 +84,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -107,3 +101,16 @@ digest_level: "fulltext"
 **适用边界**：纯理论（材料组合/proximity 强度/界面无序/有限尺寸效应未评估）；MZM 与平庸 Andreev bound states 的区分实验未设计；φ/t0 实时调控（门电压/磁通/应变）决定能否编织；非相互作用假设（强关联/库仑阻塞未含）；工作温度须远小于体能隙（临界温度未评）。
 **代表作**：arXiv:2608.13265（交错磁 + s 波超导双纳米线拓扑超导）。强场接口：交错磁 d 波自旋纹理 + BDI 缠绕数/4π Josephson 动力学根植于 Berry 相位——飞秒脉冲激发非平衡自旋极化可用时间分辨 Kerr/HHG 偏振读出；阿秒泵浦参数 quench 探测 MZM 重组与振荡。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[有限尺寸效应]]
+- [[自旋劈裂]]
+- [[量子几何]]
+- [[量子度规]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

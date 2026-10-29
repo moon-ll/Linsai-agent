@@ -2,9 +2,9 @@
 title: "DFT+U 第一性原理能带计算（含自旋轨道耦合）"
 type: "methods"
 created: "2026-10-16T16:46:33Z"
-updated: "2026-10-18T18:53:38Z"
+updated: "2026-10-26T10:59:45Z"
 tags: ["方法学", "#type/method"]
-related: ["2512.23904"]
+related: ["2512.23904", "竞争性反铁磁相：多铁性纤锌矿过渡金属硫族化合物", "自旋劈裂"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -38,4 +38,6 @@ settled_count: 1
 ## 关联概念
 
 - [[2512.23904]]
+- [[竞争性反铁磁相：多铁性纤锌矿过渡金属硫族化合物]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

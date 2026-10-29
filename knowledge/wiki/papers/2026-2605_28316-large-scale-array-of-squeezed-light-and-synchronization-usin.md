@@ -2,9 +2,9 @@
 title: "2026-2605_28316-large-scale-array-of-squeezed-light-and-synchronization-usin"
 type: "papers"
 created: "2026-08-29T13:54:07Z"
-updated: "2026-09-28T04:59:50Z"
+updated: "2026-10-26T10:58:37Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "压缩态", "孤立阿秒脉冲", "强场电离", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2605.28316-large-scale-array-of-squeezed-light-and-synchronization-usin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,12 +84,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -112,3 +106,18 @@ digest_level: "fulltext"
 **适用边界**：当前通道间并非量子关联（多体纠缠需后续线性光学处理）；自发辐射噪声模糊噪声椭圆取向、动态相位锁定未直接观测；压缩水平受有限光学深度与石蜡涂层温度上限（67 °C）限制；简化主方程模型与实验有定量偏差（功率/偏振不均匀、损耗、探测效率未计入）。
 **代表作**：本页题录（arXiv 2605.28316，单原子气室 30 路压缩光阵列与同步）。对强场多束驱动的启示：全局耗散耦合稳定各路驱动光相对相位、降低阿秒脉冲链抖动。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[压缩态]]
+- [[孤立阿秒脉冲]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

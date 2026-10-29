@@ -2,9 +2,9 @@
 title: "2025-2510_16993-coherent-terahertz-control-of-metastable-magnetization-in-fe"
 type: "papers"
 created: "2026-09-25T20:36:03Z"
-updated: "2026-09-28T04:59:08Z"
+updated: "2026-10-26T10:57:45Z"
 tags: []
-related: ["Coherent terahertz control of metastable magnetization in FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
+related: ["Coherent terahertz control of metastable magnetization in FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "相干控制", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2510.16993-coherent-terahertz-control-of-metastable-magnetization-in-fe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,15 +115,6 @@ merged_from: ["wiki/papers/2510.16993.md"]
 
 论文明确指出若干**未解决的开放问题与未来方向**：(1) **体系外推**：相干控制协议能否推广到MPS₃家族其他成员（MnPS₃、NiPS₃）？——MnPS₃是面外易轴的Heisenberg型反铁磁体（与FePS₃的Ising型不同），其IR-Raman声子耦合结构、自旋-晶格通道强度尚未系统标定；NiPS₃的XXZ型各向异性是否允许类似的THz相干磁化工程？这是本课题MnPS₃-Rashba主题最直接的相关外推方向；(2) **Rashba/Dresselhaus自旋劈裂的相干调控**：THz驱动的晶格位移如果打破反演对称性或调制自旋-轨道耦合通道，则有望动态调控MPS₃异质结（如MnPS₃/bilayer graphene、MnPS₃/TMD）的Rashba型NRSS（非相对论自旋劈裂）——这直接连接本课题的Berry curvature/Rashba研究主线；(3) **非易失性与器件化**：论文强调"非易失、按需、飞秒时间尺度"的磁化操控对下一代光电子超快计算至关重要，但目前毫秒寿命仍远长于时钟周期，需要探索如何把亚稳态"读出"为电信号（如隧穿磁阻、自旋霍尔）以构建完整功能器件；(4) **多模式扩展**：当前只演示了一个Raman模的控制，多模耦合（多个IR模同时驱动）能否实现磁化矢量的方向性控制（不仅z分量，还包括面内分量）？以及临界涨落在相干控制中的角色是否可被主动利用作为放大机制？这些是从单一模到多模、从标量到矢量、从被动到主动的关键扩展路径。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Coherent terahertz control of metastable magnetization in FePS3]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -142,3 +133,17 @@ merged_from: ["wiki/papers/2510.16993.md"]
 **适用边界**：唯象耦合谐振子模型（g 耦合系数拟合）；MC 模拟 20×20 超胞限尺寸；页面提取限方法节（亚稳态数值在结果）。
 **代表作**：本文（arXiv:2510.16993）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Coherent terahertz control of metastable magnetization in FePS3]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

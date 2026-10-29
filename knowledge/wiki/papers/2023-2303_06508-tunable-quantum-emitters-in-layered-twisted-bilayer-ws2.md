@@ -2,9 +2,9 @@
 title: "2023-2303_06508-tunable-quantum-emitters-in-layered-twisted-bilayer-ws2"
 type: "papers"
 created: "2026-09-27T03:33:25Z"
-updated: "2026-09-28T04:58:12Z"
+updated: "2026-10-25T18:57:45Z"
 tags: []
-related: ["Tunable Quantum Emitters in Layered Twisted Bilayer WS2", "general-mos2-20260905", "相位匹配"]
+related: ["Tunable Quantum Emitters in Layered Twisted Bilayer WS2", "general-mos2-20260905", "层间耦合", "强场驱动", "相位匹配", "量子几何", "非线性光学"]
 source_raw: "2023-2303.06508-tunable-quantum-emitters-in-layered-twisted-bilayer-ws2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -145,5 +145,9 @@ merged_from: ["wiki/papers/2303.06508.md"]
 
 - [[Tunable Quantum Emitters in Layered Twisted Bilayer WS2]]
 - [[general-mos2-20260905]]
+- [[层间耦合]]
+- [[强场驱动]]
 - [[相位匹配]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

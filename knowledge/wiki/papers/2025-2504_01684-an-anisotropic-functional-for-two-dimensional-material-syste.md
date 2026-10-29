@@ -2,9 +2,9 @@
 title: "An anisotropic functional for two-dimensional material systems"
 type: "papers"
 created: "2026-10-17T18:51:42Z"
-updated: "2026-10-17T18:53:01Z"
+updated: "2026-10-25T19:00:08Z"
 tags: ["DFT泛函", "2D材料", "准粒子带隙", "Koopmans定理", "GW", "TDDFT", "强场光学", "Moiré"]
-related: ["2D材料准粒子修正", "Moiré强场探测", "TDDFT光学起点", "arpes", "各向异性屏蔽交换", "广义Koopmans定理", "强场超快"]
+related: ["2D材料准粒子修正", "Moiré强场探测", "TDDFT", "TDDFT光学起点", "arpes", "各向异性屏蔽交换", "广义Koopmans定理", "强场电离", "强场超快"]
 source_raw: "2025-2504.01684-an-anisotropic-functional-for-two-dimensional-material-syste.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -46,17 +46,6 @@ review_status: "pending"
 - 原始材料：2025-2504.01684-an-anisotropic-functional-for-two-dimensional-material-syste.md
 - 蒸馏时间：2026-10-17T18:51:42Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2D材料准粒子修正]]
-- [[Moiré强场探测]]
-- [[TDDFT光学起点]]
-- [[arpes]]
-- [[各向异性屏蔽交换]]
-- [[广义Koopmans定理]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -67,3 +56,17 @@ review_status: "pending"
 **适用边界**：题录级（abstract/关键数值/测试体系清单均缺）；'满足 Koopmans'对导带/价带绝对位置、激子与 2D 极化子效应的充分性未验证；各向异性参数的确定方式（经验拟合 vs 第一性原理导出）与向扭转多层迁移的标定需求未明；GW 起点依赖消除程度需 benchmark；强场电离阈值之上的非微扰区未触及。
 **代表作**：arXiv:2504.01684
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2D材料准粒子修正]]
+- [[Moiré强场探测]]
+- [[TDDFT]]
+- [[TDDFT光学起点]]
+- [[arpes]]
+- [[各向异性屏蔽交换]]
+- [[广义Koopmans定理]]
+- [[强场电离]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

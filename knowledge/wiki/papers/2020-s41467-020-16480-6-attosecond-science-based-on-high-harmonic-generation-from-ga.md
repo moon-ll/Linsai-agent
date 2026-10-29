@@ -2,9 +2,9 @@
 title: "Attosecond science based on high harmonic generation from gases and solids（精读笔记）"
 type: "papers"
 created: "2026-10-10T04:52:28Z"
-updated: "2026-10-10T10:54:18Z"
+updated: "2026-10-25T18:57:24Z"
 tags: ["papers", "attosecond", "HHG", "water-window", "streaking", "charge-migration", "gating", "solid-HHG"]
-related: ["attosecond-streaking", "charge-migration-dynamics", "general-attosecond-streaking-20260822", "high-harmonic-generation", "isolated-attosecond-pulse", "mid-IR-driving", "water-window-XUV", "强场超快", "相位匹配"]
+related: ["attosecond-streaking", "charge-migration-dynamics", "general-attosecond-streaking-20260822", "high-harmonic-generation", "isolated-attosecond-pulse", "mid-IR-driving", "water-window-XUV", "孤立阿秒脉冲", "强场超快", "相位匹配"]
 source_raw: "2020-s41467-020-16480-6-attosecond-science-based-on-high-harmonic-generation-from-ga.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -82,6 +82,7 @@ review_status: "pending"
 - [[isolated-attosecond-pulse]]
 - [[mid-IR-driving]]
 - [[water-window-XUV]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

@@ -1,18 +1,16 @@
 ---
-
 title: "2026-sciadv_adz5621-isostructural-electronic-transition-in-mos2-probed-by-solid"
 type: "papers"
 created: "2026-09-25T20:51:37Z"
-updated: "2026-09-26T05:00:43Z"
+updated: "2026-10-25T19:05:51Z"
 tags: []
-related: ["general-mos2-20260905", "强场超快", "相位匹配"]
+related: ["general-mos2-20260905", "固态高次谐波", "强场超快", "相位匹配", "非线性光学", "高次谐波光谱学"]
 source_raw: "2026-sciadv.adz5621-isostructural-electronic-transition-in-mos2-probed-by-solid.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -63,13 +61,6 @@ digest_level: "abstract"
   - 原始材料：2026-sciadv.adz5621-isostructural-electronic-transition-in-mos2-probed-by-solid.md
   - 蒸馏时间：2026-09-25T20:51:08Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-mos2-20260905]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +78,14 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（has_pdf: false，本页自注'不宜在申请书中引用具体数值细节'），相变判定（15 GPa）是连续变化还是突变未明；30° 旋转是所有级次谐波一致行为还是个别级次（全局电子重构 vs 局部通道竞争）待确认；sHHG 对等结构相变特别敏感的物理机制（谷间散射/激子共振移动/带隙压力系数变化）需甄别；相变可逆性/迟滞/温度依赖未知；DAC 环境对驱动光通量与相位匹配的限制使谐波产额大幅压缩——信噪比与数据质量控制方式待关注。
 **代表作**：Nebgen, Lee, Spies, Sterbentz, Schwartz, Smith, Qiu, Zuerch, MoS₂ 等结构电子相变的固态高次谐波光谱探测（DAC 内 sHHG，Science Advances, adz5621, 2026，deepxiv 0.91）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-mos2-20260905]]
+- [[固态高次谐波]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[非线性光学]]
+- [[高次谐波光谱学]]
+<!-- /linsai-wikilinks -->

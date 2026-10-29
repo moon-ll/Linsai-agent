@@ -2,9 +2,9 @@
 title: "后压缩 Yb 激光驱动高次谐波产生达到 18 as 的明亮孤立光脉冲"
 type: "papers"
 created: "2026-10-22T10:56:57Z"
-updated: "2026-10-22T10:58:25Z"
+updated: "2026-10-25T19:03:22Z"
 tags: ["强场超快光学", "高次谐波发生", "孤立阿秒脉冲", "软X射线", "Yb激光"]
-related: ["强场光学", "强场超快", "相位匹配", "超快泵浦-探测", "软X射线光源", "阿秒科学", "高次谐波产生", "高重复频率激光"]
+related: ["孤立阿秒脉冲", "强场光学", "强场超快", "强场驱动", "相位匹配", "超快泵浦-探测", "软X射线光源", "阿秒科学", "阿秒脉冲串", "高次谐波产生", "高重复频率激光"]
 source_raw: "2026-2604.24614-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -98,18 +98,6 @@ review_status: "pending"
 - 在达到 18 as 后，亮度与脉冲时长之间的权衡是否清晰？如果压缩导致通量下降，通量是否仍满足具体实验需求？
 - 该亮度与 10 k
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场光学]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[超快泵浦-探测]]
-- [[软X射线光源]]
-- [[阿秒科学]]
-- [[高次谐波产生]]
-- [[高重复频率激光]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -129,3 +117,19 @@ review_status: "pending"
 **适用边界**：摘要级：18 as 的测量方法与不确定度、孤立性判据（前驱/拖尾水平）、通量定义（积分/平均/峰值）与标定均未给出；压缩伴随的强度损失/带宽限制/稳定性代价未说明；作者仅标注 Han group (Kansas State)。
 **代表作**：Bright isolated light pulses reaching 18 attoseconds from high-harmonic generation driven by post-compressed Yb lasers（arXiv:2604.24614, 2026）
 *方法卡回补 2026-10-22*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[孤立阿秒脉冲]]
+- [[强场光学]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[超快泵浦-探测]]
+- [[软X射线光源]]
+- [[阿秒科学]]
+- [[阿秒脉冲串]]
+- [[高次谐波产生]]
+- [[高重复频率激光]]
+<!-- /linsai-wikilinks -->

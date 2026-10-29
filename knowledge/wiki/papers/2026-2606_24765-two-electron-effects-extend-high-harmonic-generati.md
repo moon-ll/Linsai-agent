@@ -2,9 +2,9 @@
 title: "2026-2606_24765-two-electron-effects-extend-high-harmonic-generati"
 type: "papers"
 created: "2026-08-29T14:45:11Z"
-updated: "2026-09-28T04:59:58Z"
+updated: "2026-10-25T19:03:58Z"
 tags: []
-related: ["2606.24765", "Two-Electron Effects Extend High-Harmonic Generation into the keV Regime", "general-quantum-geometry-inversion-20260726", "三步模型", "啁啾脉冲放大", "强场超快", "相位匹配", "莫尔超晶格", "贝里联络"]
+related: ["2606.24765", "TDSE", "Two-Electron Effects Extend High-Harmonic Generation into the keV Regime", "general-quantum-geometry-inversion-20260726", "三步模型", "啁啾脉冲放大", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "贝里联络", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2026-2606.24765-two-electron-effects-extend-high-harmonic-generati.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -184,19 +184,6 @@ Gap: HHG领域三十年来建立在单活性电子 (SAE) 3.17Up cutoff图像上,
 - [arXiv 2606.24765](https://arxiv.org/abs/2606.24765)
 - 导入自 hermes 深度分析（2026-09-15T15:00:17Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.24765]]
-- [[Two-Electron Effects Extend High-Harmonic Generation into the keV Regime]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[三步模型]]
-- [[啁啾脉冲放大]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -216,3 +203,22 @@ Gap: HHG领域三十年来建立在单活性电子 (SAE) 3.17Up cutoff图像上,
 **适用边界**：连续态矩阵元用平面波近似（非精确散射态）；忽略连续态电子-电子关联传播（量子几何效应未计入）；亚阿秒脉冲重构基于平坦相位（实际 Be/Al 滤片有色散）；一维 TDSE 对比（三维效应未知）；单原子理论、无宏观传播/吸收；线极化 only（椭圆极化/结构光增强未探）。
 **代表作**：McSweeney, Marchisio, Rivera-Dean, Stammer, Tzallas, Ciappina, Lewenstein（arXiv:2606.24765，2026）。实验推动：Wang et al.（Optica 2023/Nat. Photon. 2026）He 中 280 eV 扩展平台。强场接口：>10¹⁵ W/cm² 惰性气体 HHG 进 keV 区需计入双电子通道；多通道 SFA 推广的边界声明范式（哪些是领头阶、哪些被丢弃）值得对照。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.24765]]
+- [[TDSE]]
+- [[Two-Electron Effects Extend High-Harmonic Generation into the keV Regime]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[三步模型]]
+- [[啁啾脉冲放大]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

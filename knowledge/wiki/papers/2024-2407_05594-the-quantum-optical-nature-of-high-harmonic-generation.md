@@ -2,9 +2,9 @@
 title: "2024-2407_05594-the-quantum-optical-nature-of-high-harmonic-generation"
 type: "papers"
 created: "2026-10-21T18:53:23Z"
-updated: "2026-10-21T18:54:56Z"
+updated: "2026-10-25T18:58:37Z"
 tags: []
-related: ["强场超快", "高次谐波产生"]
+related: ["强场超快", "强场驱动", "相干控制", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2407.05594-the-quantum-optical-nature-of-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,12 +76,6 @@ digest_level: "abstract"
 - 文献：P. Stammer、J. Rivera-Dean 等，*The quantum-optical nature of high harmonic generation*，2024，arXiv:2407.05594
 - 蒸馏时间：2026-10-21T18:52:57Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +86,13 @@ digest_level: "abstract"
 **适用边界**：摘要级：量子化框架（驱动场/介质响应/发射过程）、量子梳与频率梳模式的对应、非经典统计与纠缠的具体形式及观测量均未给出；对带宽/损耗/相位扰动的稳健性待核；'证明/预言'应视为论文主张。
 **代表作**：Stammer, Rivera-Dean et al., The quantum-optical nature of high harmonic generation（arXiv:2407.05594, 2024）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

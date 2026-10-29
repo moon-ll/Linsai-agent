@@ -2,9 +2,9 @@
 title: "2025-2510_25214-moiré-enabled-optical-vortex-with-tunable-topological-charge"
 type: "papers"
 created: "2026-09-26T14:58:07Z"
-updated: "2026-09-28T04:59:08Z"
+updated: "2026-10-25T19:01:22Z"
 tags: []
-related: ["Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "贝里相位"]
+related: ["Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals", "general-moire-strong-field-probe-20260726", "层间耦合", "强场电离", "强场超快", "强场驱动", "强场高次谐波", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2025-2510.25214-moiré-enabled-optical-vortex-with-tunable-topological-charge.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -169,7 +169,13 @@ merged_from: ["wiki/papers/2510.25214.md"]
 
 - [[Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[层间耦合]]
+- [[强场电离]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

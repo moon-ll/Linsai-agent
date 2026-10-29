@@ -1,18 +1,16 @@
 ---
-
 title: "2025-jeos20250042-control-of-high-harmonic-generation-in-mixed-gaseous-media"
 type: "papers"
 created: "2026-09-19T04:51:21Z"
-updated: "2026-09-26T04:59:20Z"
+updated: "2026-10-24T10:59:06Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-jeos20250042-control-of-high-harmonic-generation-in-mixed-gaseous-media.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -65,15 +63,6 @@ digest_level: "abstract"
   - 原始材料：2025-jeos20250042-control-of-high-harmonic-generation-in-mixed-gaseous-media.md
   - 蒸馏时间：2026-09-19T04:50:52Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -84,3 +73,14 @@ digest_level: "abstract"
 
 **适用边界**：摘要级来源：DOI/作者/摘要正文/实验与数值细节全部缺失（仅题目+一句话摘要），气体组合、带宽增益数值、转换效率代价、双喷嘴间距稳定性均待全文；是否实验为主或模拟为主未确认；与啁啾补偿/双色场/多喷射整形等既有带宽操控手段的边际增益未比较。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

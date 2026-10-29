@@ -2,9 +2,9 @@
 title: "PSIS-LOO（Pareto 平滑重要性抽样留一交叉验证）"
 type: "methods"
 created: "2026-10-18T03:25:55Z"
-updated: "2026-10-18T04:53:55Z"
+updated: "2026-10-25T18:56:35Z"
 tags: ["方法学", "#type/method"]
-related: ["2402.08151"]
+related: ["2402.08151", "Perturbative adaptive importance sampling for Bayesian LOO cross-validation"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -38,4 +38,5 @@ PSIS-LOO 用 Pareto 平滑重要性抽样从单次后验拟合中估计留一交
 ## 关联概念
 
 - [[2402.08151]]
+- [[Perturbative adaptive importance sampling for Bayesian LOO cross-validation]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2506_01861-proximity-induced-rashba-spin-orbit-interaction-in-bamno3kta"
 type: "papers"
 created: "2026-09-26T23:48:26Z"
-updated: "2026-09-28T04:58:50Z"
+updated: "2026-10-26T10:57:21Z"
 tags: []
-related: ["强场超快", "贝里相位"]
+related: ["Berry 曲率", "反铁磁自旋电子学", "强场超快", "强场超快探测", "强场驱动", "有限尺寸效应", "自旋劈裂", "自旋泵浦", "贝里相位", "量子几何"]
 source_raw: "2025-2506.01861-proximity-induced-rashba-spin-orbit-interaction-in-bamno3kta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,6 +129,14 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[反铁磁自旋电子学]]
 - [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[有限尺寸效应]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
 - [[贝里相位]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

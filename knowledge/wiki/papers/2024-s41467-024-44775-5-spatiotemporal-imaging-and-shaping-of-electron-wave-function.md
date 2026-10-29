@@ -2,9 +2,9 @@
 title: "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function"
 type: "papers"
 created: "2026-09-27T02:36:29Z"
-updated: "2026-10-17T10:53:50Z"
+updated: "2026-10-24T10:57:09Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
+related: ["general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "相干控制", "量子几何", "量子几何反演", "阿秒科学"]
 source_raw: "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -93,6 +93,10 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场电离]]
 - [[强场超快]]
+- [[相干控制]]
+- [[量子几何]]
 - [[量子几何反演]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

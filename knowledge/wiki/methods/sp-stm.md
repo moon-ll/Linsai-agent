@@ -2,9 +2,9 @@
 title: "自旋极化扫描隧道显微镜（SP-STM）准粒子干涉成像"
 type: "methods"
 created: "2026-10-11T06:41:42Z"
-updated: "2026-10-11T10:53:27Z"
+updated: "2026-10-24T11:03:53Z"
 tags: ["方法学", "#type/method"]
-related: ["拓扑绝缘体", "量子度规"]
+related: ["拓扑绝缘体", "量子几何", "量子几何张量", "量子度规"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -39,5 +39,7 @@ settled_count: 1
 ## 关联概念
 
 - [[拓扑绝缘体]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

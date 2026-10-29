@@ -2,9 +2,9 @@
 title: "第一性原理紧束缚方法在ARPES模拟中的应用：光-物质规范选取与干涉效应的重要性"
 type: "papers"
 created: "2026-10-14T04:51:33Z"
-updated: "2026-10-14T05:01:12Z"
+updated: "2026-10-24T10:56:15Z"
 tags: ["ARPES", "紧束缚", "第一性原理", "光-物质规范", "干涉效应", "强场超快", "能带重建"]
-related: ["MoS2能带", "arpes", "general-mos2-20260905", "光电子能谱", "周期势干涉", "强场超快", "紧束缚近似", "规范选择"]
+related: ["MoS2能带", "arpes", "general-mos2-20260905", "光电子能谱", "周期势干涉", "强场泵浦-探测", "强场超快", "紧束缚近似", "规范选择"]
 source_raw: "2024-2402.14496-first-principle-tight-binding-approach-to-angle-resolved-pho.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -51,18 +51,6 @@ review_status: "pending"
 - 原始材料：2024-2402.14496-first-principle-tight-binding-approach-to-angle-resolved-pho.md
 - 蒸馏时间：2026-10-14T04:51:33Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MoS2能带]]
-- [[arpes]]
-- [[general-mos2-20260905]]
-- [[光电子能谱]]
-- [[周期势干涉]]
-- [[强场超快]]
-- [[紧束缚近似]]
-- [[规范选择]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +70,17 @@ review_status: "pending"
 **适用边界**：摘要级来源，多光子/非线性 ARPES 下的规范依赖未确认；tr-ARPES 时间窗口中干涉项的时间依赖（泵浦诱导相干放大/抑制）未知；TB 参数化策略的误差传递路径与矩阵元基组敏感性未讨论；与含时 TB 路线的规范自洽性缺对比基准；MoS₂/2D 材料算例有无未确认。
 **代表作**：arXiv:2402.14496 (2024), First-principle tight-binding approach to angle-resolved photoemission spectroscopy
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MoS2能带]]
+- [[arpes]]
+- [[general-mos2-20260905]]
+- [[光电子能谱]]
+- [[周期势干涉]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[紧束缚近似]]
+- [[规范选择]]
+<!-- /linsai-wikilinks -->

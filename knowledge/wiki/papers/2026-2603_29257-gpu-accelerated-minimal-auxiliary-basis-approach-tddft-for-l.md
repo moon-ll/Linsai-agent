@@ -2,9 +2,9 @@
 title: "GPU加速的极小辅助基组TDDFT方法用于大有机分子"
 type: "papers"
 created: "2026-09-13T12:04:23Z"
-updated: "2026-09-28T04:59:37Z"
+updated: "2026-10-25T19:03:03Z"
 tags: ["TDDFT", "GPU加速", "辅助基组", "计算化学", "GPU4PySCF", "大体系电子结构"]
-related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2024-2403_03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe", "2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res", "2302.04127", "2403.03620", "2504.02567", "2505.01188", "2603.29257", "2607.11300", "PySCF生态", "TDDFT实时演化", "general-moire-strong-field-probe-20260726", "强场超快", "强场超快光学", "电子动力学模拟", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2024-2403_03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe", "2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res", "2302.04127", "2403.03620", "2504.02567", "2505.01188", "2603.29257", "2607.11300", "DFT计算", "PySCF生态", "TDDFT", "TDDFT实时演化", "general-moire-strong-field-probe-20260726", "含时密度泛函", "强场电离", "强场超快", "强场超快光学", "强场高次谐波", "电子动力学模拟", "莫尔超晶格", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2603.29257-gpu-accelerated-minimal-auxiliary-basis-approach-tddft-for-l.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -115,28 +115,6 @@ merged_from: ["wiki/papers/2603.29257.md"]
 
 请告知下一步如何处理。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri]]
-- [[2024-2403_03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe]]
-- [[2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res]]
-- [[2302.04127]]
-- [[2403.03620]]
-- [[2504.02567]]
-- [[2505.01188]]
-- [[2603.29257]]
-- [[2607.11300]]
-- [[PySCF生态]]
-- [[TDDFT实时演化]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[电子动力学模拟]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -154,3 +132,32 @@ merged_from: ["wiki/papers/2603.29257.md"]
 **适用边界**：摘要级页面（abstract 字段为空），加速倍数、基组选择、内存占用、可处理电子数上限等关键数值未给出、不虚构；极小辅助基组的拟合误差未量化——强场问题中态的相对位置与偶极矩比总能敏感，误差 >0.1 eV 会直接影响 HHG 谱与电离率可信度；摘要措辞偏向线性响应 TDDFT，实时演化（RT-TDDFT）接口是否存在需验证；强关联/近简并态精度与 SOC 扩展均未讨论。
 **代表作**：Zhou, Wu, Li, Wei, Fan, Ju, Sun, Gao, GPU Accelerated Minimal Auxiliary Basis Approach TDDFT for Large Organic Molecules（arXiv:2603.29257）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri]]
+- [[2024-2403_03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe]]
+- [[2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res]]
+- [[2302.04127]]
+- [[2403.03620]]
+- [[2504.02567]]
+- [[2505.01188]]
+- [[2603.29257]]
+- [[2607.11300]]
+- [[DFT计算]]
+- [[PySCF生态]]
+- [[TDDFT]]
+- [[TDDFT实时演化]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[含时密度泛函]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场高次谐波]]
+- [[电子动力学模拟]]
+- [[莫尔超晶格]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

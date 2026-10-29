@@ -2,9 +2,9 @@
 title: "2026-2603_29342-layer-selective-hydrogenation-and-proton-transport-in-twiste"
 type: "papers"
 created: "2026-09-27T00:31:19Z"
-updated: "2026-09-28T04:59:38Z"
+updated: "2026-10-24T10:59:57Z"
 tags: []
-related: ["Layer-selective hydrogenation and proton transport in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["Layer-selective hydrogenation and proton transport in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2603.29342-layer-selective-hydrogenation-and-proton-transport-in-twiste.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -178,15 +178,6 @@ merged_from: ["wiki/papers/2603.29342.md"]
 
 **与课题主线（HHG 强场探测 moiré）的关联**：本文提供了一条"moiré 体系的电荷/化学调控"对照视角——区别于该课题主线（HIGHG 反演 Berry curvature / 势函数），本工作展示了电化学手段在 moiré 体系中独立调控层电荷密度的能力，可作为"如何独立探测单层性质"的实验方法学参考。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Layer-selective hydrogenation and proton transport in twisted bilayer graphene]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -197,3 +188,17 @@ merged_from: ["wiki/papers/2603.29342.md"]
 **适用边界**：页面提取限方法卡框架开头（详细参数表在后续）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2603.29342）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Layer-selective hydrogenation and proton transport in twisted bilayer graphene]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

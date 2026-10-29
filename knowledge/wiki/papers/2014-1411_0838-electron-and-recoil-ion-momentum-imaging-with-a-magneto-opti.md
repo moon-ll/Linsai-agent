@@ -2,9 +2,9 @@
 title: "2014-1411_0838-electron-and-recoil-ion-momentum-imaging-with-a-magneto-opti"
 type: "papers"
 created: "2026-08-29T15:55:05Z"
-updated: "2026-09-28T04:58:04Z"
+updated: "2026-10-24T10:55:28Z"
 tags: []
-related: ["COLTRIMS", "VMI", "强场超快", "莫尔超晶格"]
+related: ["COLTRIMS", "VMI", "强场电离", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2014-1411.0838-electron-and-recoil-ion-momentum-imaging-with-a-magneto-opti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -118,6 +118,9 @@ digest_level: "fulltext"
 
 - [[COLTRIMS]]
 - [[VMI]]
+- [[强场电离]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

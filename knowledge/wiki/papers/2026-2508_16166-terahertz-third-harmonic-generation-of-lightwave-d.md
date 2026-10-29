@@ -2,9 +2,9 @@
 title: "2026-2508_16166-terahertz-third-harmonic-generation-of-lightwave-d"
 type: "papers"
 created: "2026-08-29T15:56:20Z"
-updated: "2026-09-28T04:59:25Z"
+updated: "2026-10-25T19:02:23Z"
 tags: []
-related: ["2508.16166", "Berry曲率", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2508.16166", "Berry 曲率", "Berry曲率", "交变磁体", "强场超快", "强场驱动", "拓扑绝缘体", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2508.16166-terahertz-third-harmonic-generation-of-lightwave-d.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -159,18 +159,6 @@ Gap: Weyl 半金属的非线性光学响应研究集中在 mid-IR/near-IR (0.1-1
 - [arXiv 2508.16166](https://arxiv.org/abs/2508.16166)
 - 导入自 hermes 深度分析（2026-09-22T15:00:07Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2508.16166]]
-- [[Berry曲率]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -188,3 +176,22 @@ Gap: Weyl 半金属的非线性光学响应研究集中在 mid-IR/near-IR (0.1-1
 **适用边界**：页面提取限方法节（THG 效率数值在结果）；22 nm 薄膜厚度限制吸收长度。
 **代表作**：本文（arXiv:2508.16166）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2508.16166]]
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[相干控制]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

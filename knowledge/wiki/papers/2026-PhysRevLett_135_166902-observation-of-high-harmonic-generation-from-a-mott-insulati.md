@@ -2,9 +2,9 @@
 title: "Mott绝缘铜氧化物中高次谐波产生的观测"
 type: "papers"
 created: "2026-09-28T04:55:43Z"
-updated: "2026-09-28T05:00:22Z"
+updated: "2026-10-25T19:05:40Z"
 tags: ["HHG", "Mott绝缘体", "强场超快", "Hubbard模型", "多体效应", "铜氧化物"]
-related: ["Berry曲率", "Hubbard模型精确对角化", "Mott绝缘体", "强关联体系", "强场moiré探测", "强场多体物理", "强场超快", "高次谐波产生"]
+related: ["Berry曲率", "Hubbard模型精确对角化", "Mott绝缘体", "TDDFT", "半导体Bloch方程", "强关联体系", "强场moiré探测", "强场多体物理", "强场超快", "有限尺寸效应", "高次谐波产生"]
 source_raw: "2026-PhysRevLett.135.166902-observation-of-high-harmonic-generation-from-a-mott-insulati.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -47,18 +47,6 @@ review_status: "pending"
 - 原始材料：2026-PhysRevLett.135.166902-observation-of-high-harmonic-generation-from-a-mott-insulati.md
 - 蒸馏时间：2026-09-28T04:55:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Hubbard模型精确对角化]]
-- [[Mott绝缘体]]
-- [[强关联体系]]
-- [[强场moiré探测]]
-- [[强场多体物理]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +64,19 @@ review_status: "pending"
 **适用边界**：摘要级信息：谐波阶次/截止能量/驱动波长场强、ED 格点规模与 U/t 取值均未给出；'Mott 起源谐波'与残留金属畴/表面态贡献的区分、温度依赖（跨 T_Néel）等可信度关键项均为开放问题。
 **代表作**：Mott 绝缘铜氧化物 HHG（本文，摘要级，PRL 135, 166902，Caltech Guo & Hsieh）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Hubbard模型精确对角化]]
+- [[Mott绝缘体]]
+- [[TDDFT]]
+- [[半导体Bloch方程]]
+- [[强关联体系]]
+- [[强场moiré探测]]
+- [[强场多体物理]]
+- [[强场超快]]
+- [[有限尺寸效应]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

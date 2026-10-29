@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_24971-empirical-bayes-unfolding-of-γ-ray-spectra"
 type: "papers"
 created: "2026-09-27T02:04:31Z"
-updated: "2026-09-27T04:58:45Z"
+updated: "2026-10-25T19:03:59Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "时间分辨磁光克尔"]
 source_raw: "2026-2606.24971-empirical-bayes-unfolding-of-γ-ray-spectra.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Empirical-Bayes Unfolding of γ-ray Spectra
@@ -94,11 +90,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -120,3 +111,10 @@ digest_level: "fulltext"
 **适用边界**：一维独立 unfolding 忽略 Ex 方向涂抹（二维耦合反演未解）；η 报告不消除病态性本身（µ 空间高频本质不可恢复）；RL 参考的先验设定不确定性刻意不传播（必要近似，靠敏感性分析覆盖）；完全贝叶斯超先验方案采样不可靠（弱识别方向，尤其类 δ 窄峰）；低统计区后验由先验主导。
 **代表作**：Mjøs et al.（Oslo 组，arXiv:2606.24971，2026）。可迁移骨架：泊松计数 + 响应矩阵 + 非负约束的病态反演 = HHG 谱反卷积/streaking 反演/磁光谱 unfold 的同构问题——'分辨率尺度报告'与'联合 ON/OFF 似然'两条设计可直接搬用。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[时间分辨磁光克尔]]
+<!-- /linsai-wikilinks -->

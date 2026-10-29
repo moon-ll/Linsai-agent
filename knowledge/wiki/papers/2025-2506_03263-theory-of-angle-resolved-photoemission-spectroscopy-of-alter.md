@@ -2,9 +2,9 @@
 title: "Altermagnetic Mott 绝缘体的角分辨光电子能谱理论"
 type: "papers"
 created: "2026-09-29T18:55:09Z"
-updated: "2026-09-29T18:57:25Z"
+updated: "2026-10-26T10:57:21Z"
 tags: ["交变磁", "Mott绝缘体", "ARPES", "张量网络", "准粒子重整化", "强关联"]
-related: ["Mott物理", "arpes", "pump-probe", "交变磁性", "强场超快", "强场驱动相变", "时间分辨ARPES", "泵浦-探测能谱"]
+related: ["Mott物理", "arpes", "pump-probe", "交变磁性", "强场超快", "强场驱动", "强场驱动相变", "时间分辨ARPES", "泵浦-探测能谱", "自旋劈裂"]
 source_raw: "2025-2506.03263-theory-of-angle-resolved-photoemission-spectroscopy-of-alter.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -64,18 +64,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-29T18:55:09Z
 - 备注：原始材料仅提供摘要级描述，本文笔记中所有超出"准粒子带宽因反铁磁背景强重整化"这一句的事实陈述均明确标注为推测或开放问题；未编造任何具体数值、对称类标识或作者署名。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Mott物理]]
-- [[arpes]]
-- [[pump-probe]]
-- [[交变磁性]]
-- [[强场超快]]
-- [[强场驱动相变]]
-- [[时间分辨ARPES]]
-- [[泵浦-探测能谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +80,18 @@ review_status: "pending"
 **适用边界**：摘要级页面且摘要非常短（本页自注'所有超出核心预言一句的事实陈述均为推测或开放问题，未编造数值/对称类/作者'），带宽压缩比、准粒子权重 Z 数值、进入重整化 regime 的 U/t 阈值未给；交变磁对称类（d-wave/g-wave/i-wave）归属未明；张量网络在二维反铁磁背景上的有限尺寸/键维误差未知；温度/相变标度（Mott vs 交变磁转变）未讨论；平衡态理论无光子-电子顶点修正——pump-probe 对照需非平衡 Keldysh + 同样多体基态另行建模。
 **代表作**：Altermagnetic Mott 绝缘体的角分辨光电子能谱理论（arXiv:2506.03263，2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Mott物理]]
+- [[arpes]]
+- [[pump-probe]]
+- [[交变磁性]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场驱动相变]]
+- [[时间分辨ARPES]]
+- [[泵浦-探测能谱]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

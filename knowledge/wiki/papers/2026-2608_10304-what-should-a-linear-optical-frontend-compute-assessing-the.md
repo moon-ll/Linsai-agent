@@ -2,9 +2,9 @@
 title: "What should a linear optical frontend compute? — Assessing meta-optics, nonlocality, and coherence in hybrid inference"
 type: "papers"
 created: "2026-10-14T18:51:01Z"
-updated: "2026-10-14T18:52:53Z"
+updated: "2026-10-25T19:04:46Z"
 tags: ["papers", "optical-computing", "meta-optics", "coherence", "hybrid-inference", "NSFC-强场超快"]
-related: ["Bhattacharyya距离", "光学前端预处理", "强场测量中的光学预处理", "强场超快", "相干信息", "训练-free可分性指标", "非局域性"]
+related: ["Bhattacharyya距离", "光学前端预处理", "强场测量中的光学预处理", "强场电离", "强场超快", "强场驱动", "相干信息", "相干控制", "训练-free可分性指标", "阿秒脉冲合成", "非局域性"]
 source_raw: "2026-2608.10304-what-should-a-linear-optical-frontend-compute-assessing-the.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -53,17 +53,6 @@ review_status: "pending"
 - arXiv ID：2608.10304
 - 项目归属：NSFC-强场超快
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Bhattacharyya距离]]
-- [[光学前端预处理]]
-- [[强场测量中的光学预处理]]
-- [[强场超快]]
-- [[相干信息]]
-- [[训练-free可分性指标]]
-- [[非局域性]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +71,19 @@ review_status: "pending"
 **适用边界**：摘要级来源（confidence 0.5，关键公式/数值案例/对比架构未给），Bhattacharyya 对非高斯强场末态是否仍为紧上界未知；部分相干（时间+空间）下的贡献占比未说明；强场驱动下超表面损伤阈值（TW/cm²）为应用硬约束；低光子数非高斯噪声下指标预测力需重校验。
 **代表作**：arXiv:2608.10304 (2026), What should a linear optical frontend compute? Assessing meta-optics, nonlocality, and coherence in hybrid inference
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Bhattacharyya距离]]
+- [[光学前端预处理]]
+- [[强场测量中的光学预处理]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干信息]]
+- [[相干控制]]
+- [[训练-free可分性指标]]
+- [[阿秒脉冲合成]]
+- [[非局域性]]
+<!-- /linsai-wikilinks -->

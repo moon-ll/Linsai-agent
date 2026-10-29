@@ -2,9 +2,9 @@
 title: "2024-2406_08263-electrically-tunable-and-enhanced-nonlinearity-of-moiré-exci"
 type: "papers"
 created: "2026-08-29T10:52:21Z"
-updated: "2026-09-28T04:58:23Z"
+updated: "2026-10-25T18:58:32Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2024-2406.08263-electrically-tunable-and-enhanced-nonlinearity-of-moiré-exci.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -159,12 +159,6 @@ $$H_{xp} = \omega_c c^\dagger_0 c_0 + \sum_{\bar\alpha}(E^{\bar\alpha}_\sigma + 
 1. **非平衡动力学**：极化激元在强飞秒激发下的相干弛豫、激子-激子散射瞬态。
 2. **强场极限**：当激发强度进入 g_X·n²·X 与 Rabi 劈裂可比时，会进入**量子极化激元区**——文中明确指出
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -186,3 +180,14 @@ $$H_{xp} = \omega_c c^\dagger_0 c_0 + \sum_{\bar\alpha}(E^{\bar\alpha}_\sigma + 
 **适用边界**：仅 Q̄=0 弹性散射与 1s 态低密度极限（2s/2p/非弹性/有限 Q̄ 未含）；intra-valley 散射（inter-valley 未含）；Γ 附近层间跳跃取常数近似；Bose 化近似在近 Mott 高密度区失效；未含温度/无序/声子展宽；代表性 TMD 参数化，具体材料对实验对比需 case-by-case。
 **代表作**：Electrically tunable and enhanced nonlinearity of moiré exciton-polaritons（arXiv:2406.08263）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

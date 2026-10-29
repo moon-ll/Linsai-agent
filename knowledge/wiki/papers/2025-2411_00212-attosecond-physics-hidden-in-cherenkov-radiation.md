@@ -2,9 +2,9 @@
 title: "Attosecond physics hidden in Cherenkov radiation"
 type: "papers"
 created: "2026-10-16T04:52:15Z"
-updated: "2026-10-16T04:59:09Z"
+updated: "2026-10-25T18:59:39Z"
 tags: ["阿秒物理", "切伦科夫辐射", "强场超快", "电子-光子耦合", "attosecond"]
-related: ["attosecond-streaking", "dielectric-optics", "strong-field-ionization", "transition-radiation", "强场超快"]
+related: ["attosecond-streaking", "dielectric-optics", "strong-field-ionization", "transition-radiation", "强场电离", "强场超快", "非线性光学"]
 source_raw: "2025-2411.00212-attosecond-physics-hidden-in-cherenkov-radiation.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -62,15 +62,6 @@ review_status: "pending"
 - arXiv ID：2411.00212
 - 入库评分：deepxiv 0.82（较高，但因摘要缺失本笔记 confidence 单独压低至 0.3）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[attosecond-streaking]]
-- [[dielectric-optics]]
-- [[strong-field-ionization]]
-- [[transition-radiation]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +72,15 @@ review_status: "pending"
 **适用边界**：信息缺口极大（页面 confidence 0.3，无摘要/无作者/无方法细节）；所有'方法亮点'均为页面作者的推测而非论文内容；正文获取前不作为证据链引用；需先确认期刊发表状态与后续评论。
 **代表作**：arXiv:2411.00212
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[attosecond-streaking]]
+- [[dielectric-optics]]
+- [[strong-field-ionization]]
+- [[transition-radiation]]
+- [[强场电离]]
+- [[强场超快]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

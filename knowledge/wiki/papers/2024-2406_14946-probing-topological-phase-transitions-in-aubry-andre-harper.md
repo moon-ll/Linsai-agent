@@ -2,9 +2,9 @@
 title: "Probing topological phase transitions in Aubry-André-Harper model via high-harmonic generation — 精读笔记"
 type: "papers"
 created: "2026-10-03T18:53:23Z"
-updated: "2026-10-10T10:54:23Z"
+updated: "2026-10-24T10:56:31Z"
 tags: ["高次谐波", "拓扑相变", "AAH模型", "全光探测", "强场超快", "凝聚态-HHG"]
-related: ["Aubry-André-Harper模型", "SSH模型", "Weyl半金属-HHG", "general-ssh-weyl-20260920", "强场超快", "拓扑相变的全光探测", "高次谐波产生"]
+related: ["Aubry-André-Harper模型", "SSH模型", "Weyl半金属", "Weyl半金属-HHG", "general-ssh-weyl-20260920", "强场超快", "拓扑相变的全光探测", "高次谐波产生"]
 source_raw: "2024-2406.14946-probing-topological-phase-transitions-in-aubry-andre-harper.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -69,6 +69,7 @@ review_status: "pending"
 
 - [[Aubry-André-Harper模型]]
 - [[SSH模型]]
+- [[Weyl半金属]]
 - [[Weyl半金属-HHG]]
 - [[general-ssh-weyl-20260920]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "2026-2606_26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y"
 type: "papers"
 created: "2026-08-30T08:31:08Z"
-updated: "2026-10-23T18:56:59Z"
+updated: "2026-10-26T10:58:45Z"
 tags: []
-related: ["交变磁体", "反常霍尔效应", "强场超快", "拓扑绝缘体"]
+related: ["Berry 曲率", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "阿秒瞬态吸收", "非共振驱动"]
 source_raw: "2026-2606.26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,8 +135,13 @@ CPL 通过 [H^{(-1)}, H^{(+1)}]/Ω 协生分量打破静态交变磁的"时间�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[自旋劈裂]]
+- [[阿秒瞬态吸收]]
+- [[非共振驱动]]
 <!-- /linsai-wikilinks -->

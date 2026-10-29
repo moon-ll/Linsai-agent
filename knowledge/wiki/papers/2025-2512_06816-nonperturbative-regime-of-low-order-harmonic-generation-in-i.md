@@ -1,22 +1,16 @@
 ---
-
-
 title: "强激光低阶谐波产生的非微扰区域（Bondarenko & Strelkov 2025）"
 type: "papers"
 created: "2026-08-28T12:00:03Z"
-updated: "2026-09-26T04:59:15Z"
+updated: "2026-10-25T19:01:40Z"
 tags: ["强场物理", "高次谐波产生", "低阶谐波", "非微扰光学", "TDSE数值模拟", "nsfc-强场超快"]
-related: ["3D TDSE", "general-new-idea-20260822", "nonperturbative nonlinear optics", "低频强激光", "强场超快", "微扰论失效阈值", "高次谐波产生"]
+related: ["3D TDSE", "TDSE", "general-new-idea-20260822", "nonperturbative nonlinear optics", "低频强激光", "孤立阿秒脉冲", "强场超快", "微扰论失效阈值", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2512.06816-nonperturbative-regime-of-low-order-harmonic-generation-in-i.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
-has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 强激光低阶谐波产生的非微扰区域
@@ -69,17 +63,6 @@ Strelkov 组一直擅长用数值方法啃硬骨头，从 3D TDSE 出发不假�
 - 原始材料：2025-2512.06816-nonperturbative-regime-of-low-order-harmonic-generation-in-i.md
 - 蒸馏时间：2026-08-28T12:00:03Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[3D TDSE]]
-- [[general-new-idea-20260822]]
-- [[nonperturbative nonlinear optics]]
-- [[低频强激光]]
-- [[强场超快]]
-- [[微扰论失效阈值]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +79,18 @@ Strelkov 组一直擅长用数值方法啃硬骨头，从 3D TDSE 出发不假�
 **适用边界**：页面为摘要级题录（82 行），原子体系/波长/谐波阶次细节未给出；阈值依赖所给参数；不虚构参数。
 **代表作**：本文（arXiv:2512.06816）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[3D TDSE]]
+- [[TDSE]]
+- [[general-new-idea-20260822]]
+- [[nonperturbative nonlinear optics]]
+- [[低频强激光]]
+- [[孤立阿秒脉冲]]
+- [[强场超快]]
+- [[微扰论失效阈值]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

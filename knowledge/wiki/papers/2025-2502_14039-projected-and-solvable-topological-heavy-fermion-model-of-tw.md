@@ -2,9 +2,9 @@
 title: "魔角石墨烯的投影可解拓扑重费米子模型"
 type: "papers"
 created: "2026-10-21T10:50:35Z"
-updated: "2026-10-21T10:56:17Z"
+updated: "2026-10-24T10:57:27Z"
 tags: ["魔角石墨烯", "重费米子模型", "拓扑能带", "Hubbard-I近似", "强关联平带", "moiré体系", "强场超快可探测"]
-related: ["Hubbard-I自能", "arpes", "moiré强场泵浦探测", "平带拓扑态", "强场超快", "重费米子类比", "魔角石墨烯关联绝缘体"]
+related: ["Hubbard-I自能", "arpes", "moiré强场泵浦探测", "平带拓扑态", "强场超快", "强场驱动", "强场高次谐波", "重费米子类比", "阿秒瞬态吸收", "魔角石墨烯关联绝缘体"]
 source_raw: "2025-2502.14039-projected-and-solvable-topological-heavy-fermion-model-of-tw.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -52,17 +52,6 @@ review_status: "pending"
 - ArXiv ID：2502.14039
 - 已关联项目：NSFC-强场超快 / general-moire-strong-field-probe-20260726
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Hubbard-I自能]]
-- [[arpes]]
-- [[moiré强场泵浦探测]]
-- [[平带拓扑态]]
-- [[强场超快]]
-- [[重费米子类比]]
-- [[魔角石墨烯关联绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +68,18 @@ review_status: "pending"
 **适用边界**：摘要级且为平衡态近似：具体 Chern 数/Wilson loop 数值、U₁ 与 Δ 的第一性原理数值能标、非平衡强场驱动下的适用性、不同填充（ν=-2/-3/-4）稳定性差异均未给出。
 **代表作**：Projected and solvable topological heavy-fermion model of twisted bilayer graphene（arXiv:2502.14039, Hu/Song/Bernevig）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Hubbard-I自能]]
+- [[arpes]]
+- [[moiré强场泵浦探测]]
+- [[平带拓扑态]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[重费米子类比]]
+- [[阿秒瞬态吸收]]
+- [[魔角石墨烯关联绝缘体]]
+<!-- /linsai-wikilinks -->

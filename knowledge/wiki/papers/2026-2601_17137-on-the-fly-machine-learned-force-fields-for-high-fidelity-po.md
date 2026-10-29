@@ -2,9 +2,9 @@
 title: "OTF-MLFF for Polymer Glass Transition — 论文精读笔记"
 type: "papers"
 created: "2026-10-18T10:52:02Z"
-updated: "2026-10-18T10:54:09Z"
+updated: "2026-10-25T19:02:35Z"
 tags: ["机器学习力场", "聚合物", "玻璃化转变", "AIMD", "OTF-MLFF", "材料模拟"]
-related: ["少样本机器学习", "强场超快", "强场超快动力学", "第一性原理分子动力学", "聚合物光学材料"]
+related: ["transient quantum phase", "少样本机器学习", "强场电离", "强场超快", "强场超快动力学", "第一性原理分子动力学", "聚合物光学材料"]
 source_raw: "2026-2601.17137-on-the-fly-machine-learned-force-fields-for-high-fidelity-po.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -65,15 +65,6 @@ review_status: "pending"
 - 原始材料：2026-2601.17137-on-the-fly-machine-learned-force-fields-for-high-fidelity-po.md
 - 蒸馏时间：2026-10-18T10:52:02Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[少样本机器学习]]
-- [[强场超快]]
-- [[强场超快动力学]]
-- [[第一性原理分子动力学]]
-- [[聚合物光学材料]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +83,15 @@ review_status: "pending"
 **适用边界**：玻璃化转变为近平衡慢过程，强场远离平衡轨迹（电离/激发态）上的精度未验证，激发态训练集构建是空白；罕见事件（成核临界涨落/多电离通道）覆盖能力未明；12 种样本基数偏小，'高度一致'缺 MAE/RMSE 量化；加速比对照基准（wall-clock vs CPU-hour）与势函数/AIMD 级别的公开情况未披露。
 **代表作**：arXiv:2601.17137
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[transient quantum phase]]
+- [[少样本机器学习]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快动力学]]
+- [[第一性原理分子动力学]]
+- [[聚合物光学材料]]
+<!-- /linsai-wikilinks -->

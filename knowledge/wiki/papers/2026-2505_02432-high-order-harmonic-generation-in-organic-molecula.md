@@ -2,9 +2,9 @@
 title: "2026-2505_02432-high-order-harmonic-generation-in-organic-molecula"
 type: "papers"
 created: "2026-08-29T18:16:20Z"
-updated: "2026-09-28T04:59:24Z"
+updated: "2026-10-24T10:59:22Z"
 tags: []
-related: ["拓扑绝缘体", "量子度规", "高次谐波产生"]
+related: ["强场驱动", "拓扑绝缘体", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2026-2505.02432-high-order-harmonic-generation-in-organic-molecula.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,13 +137,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）：Wiechmann, F.-E., Schöpa, S., Bielke, L., Rindelhardt, S., Patchkovskii, S., Morales, F., Richter, M., Bauer, D., Fennel, F. "High-Order Harmonic Generation in Organic Molecular Crystals." arXiv:2505.02432 (2026).
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[拓扑绝缘体]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -160,3 +153,13 @@ digest_level: "fulltext"
 **适用边界**：页面提取限实验体系表格（分子种类/溶剂/谐波谱在后续）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2505.02432）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[量子几何]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

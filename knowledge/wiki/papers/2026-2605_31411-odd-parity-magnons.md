@@ -2,9 +2,9 @@
 title: "奇宇称磁振子（Odd-Parity Magnons）"
 type: "papers"
 created: "2026-10-07T18:52:15Z"
-updated: "2026-10-07T18:54:19Z"
+updated: "2026-10-25T19:03:40Z"
 tags: ["奇宇称磁振子", "共线反铁磁", "MnPS3", "拓扑磁振子", "自旋点群分类", "圆偏振光驱动"]
-related: ["Berry相位", "MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "强场超快", "热霍尔电导", "超快磁光泵浦"]
+related: ["Berry 曲率", "Berry相位", "MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "扭转电子学", "时间分辨磁光克尔", "热霍尔电导", "超快磁光", "超快磁光泵浦"]
 source_raw: "2026-2605.31411-odd-parity-magnons.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -55,17 +55,6 @@ MnPS₃ 作为代表性候选材料这一点再次确认了它的战略地位—
 - 蒸馏时间：2026-10-07T18:52:15Z
 - arXiv ID：2605.31411（标题：Odd-Parity Magnons；作者：T. Zhang et al.，2026）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry相位]]
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[热霍尔电导]]
-- [[超快磁光泵浦]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +73,20 @@ MnPS₃ 作为代表性候选材料这一点再次确认了它的战略地位—
 **适用边界**：摘要级（confidence 0.5）：p/f 波能隙大小、热霍尔跳变量级、相变温度、双层堆叠方式均未给出；奇宇称磁振子的实验可观测通道（光学吸收/RIXS/拉曼/中子）待澄清；与既有 honeycomb 磁体拓扑磁振子工作（CrI₃/MnPS₃）的正交或包含关系需通读全文。
 **代表作**：T. Zhang et al., Odd-Parity Magnons, arXiv:2605.31411 (2026)
 *方法卡回补 2026-10-07*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry相位]]
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[扭转电子学]]
+- [[时间分辨磁光克尔]]
+- [[热霍尔电导]]
+- [[超快磁光]]
+- [[超快磁光泵浦]]
+<!-- /linsai-wikilinks -->

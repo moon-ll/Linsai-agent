@@ -2,9 +2,9 @@
 title: "2026-2609_02340-room-temperature-local-strain-control-of-moiré-excitons-in-m"
 type: "papers"
 created: "2026-09-25T17:53:47Z"
-updated: "2026-09-28T05:00:19Z"
+updated: "2026-10-25T19:05:08Z"
 tags: []
-related: ["general-mos2-20260905", "莫尔超晶格"]
+related: ["general-mos2-20260905", "强场泵浦-探测", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2609.02340-room-temperature-local-strain-control-of-moiré-excitons-in-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,5 +102,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[general-mos2-20260905]]
+- [[强场泵浦-探测]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

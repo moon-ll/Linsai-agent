@@ -2,9 +2,9 @@
 title: "2026-2606_06389-revealing-quantum-geometry-effects-in-magic-angle-twisted-bi"
 type: "papers"
 created: "2026-09-27T00:44:53Z"
-updated: "2026-10-23T18:56:56Z"
+updated: "2026-10-25T19:03:46Z"
 tags: []
-related: ["2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i", "2607.19937", "Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect", "general-mos2-20260905", "交变磁体", "位移电流", "反常霍尔效应", "强关联体系", "强场超快", "电荷密度波"]
+related: ["2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i", "2607.19937", "Berry 曲率", "Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect", "general-mos2-20260905", "交变磁体", "位移电流", "反常速度", "反常霍尔效应", "强关联体系", "强场泵浦-探测", "强场超快", "强场驱动", "电荷密度波", "能谷极化", "范德华异质结", "谷极化", "量子几何", "非线性光学"]
 source_raw: "2026-2606.06389-revealing-quantum-geometry-effects-in-magic-angle-twisted-bi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,12 +177,21 @@ merged_from: ["wiki/papers/2606.06389.md"]
 
 - [[2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i]]
 - [[2607.19937]]
+- [[Berry 曲率]]
 - [[Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect]]
 - [[general-mos2-20260905]]
 - [[交变磁体]]
 - [[位移电流]]
+- [[反常速度]]
 - [[反常霍尔效应]]
 - [[强关联体系]]
+- [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[电荷密度波]]
+- [[能谷极化]]
+- [[范德华异质结]]
+- [[谷极化]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "20量子比特复杂态重构——MPS变分ansatz的量子态层析"
 type: "papers"
 created: "2026-10-07T04:50:52Z"
-updated: "2026-10-17T10:53:42Z"
+updated: "2026-10-24T10:55:52Z"
 tags: ["量子态层析", "矩阵积态", "变分ansatz", "俘获离子", "量子模拟器", "量子几何反演"]
-related: ["MPS表示", "general-quantum-geometry-inversion-20260726", "变分量子算法", "强场超快", "强场超快测量", "量子几何反演", "量子几何反演-20260726", "量子态重构"]
+related: ["MPS表示", "general-quantum-geometry-inversion-20260726", "变分量子算法", "强场超快", "强场超快测量", "量子几何", "量子几何反演", "量子几何反演-20260726", "量子态重构", "阿秒瞬态吸收"]
 source_raw: "2022-2208.04862-reconstructing-complex-states-of-a-20-qubit-quantum-simulato.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -74,7 +74,9 @@ review_status: "pending"
 - [[变分量子算法]]
 - [[强场超快]]
 - [[强场超快测量]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子几何反演-20260726]]
 - [[量子态重构]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

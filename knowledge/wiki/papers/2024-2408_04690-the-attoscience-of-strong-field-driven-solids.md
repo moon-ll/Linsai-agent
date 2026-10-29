@@ -2,9 +2,9 @@
 title: "The attoscience of strong-field-driven solids：固体强场驱动材料的阿秒科学"
 type: "papers"
 created: "2026-10-21T04:54:39Z"
-updated: "2026-10-21T04:57:50Z"
+updated: "2026-10-24T10:56:39Z"
 tags: ["强场超快光学", "固体强场阿秒科学", "HHG", "ATAS/ATRS"]
-related: ["ATAS/ATRS", "HHG", "固体强场阿秒科学", "强场超快", "理论—实验统一", "超快光学"]
+related: ["ATAS/ATRS", "HHG", "固体强场阿秒科学", "强场超快", "强场驱动", "理论—实验统一", "超快光学", "阿秒科学"]
 source_raw: "2024-2408.04690-the-attoscience-of-strong-field-driven-solids.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -112,16 +112,6 @@ review_status: "pending"
 - 作者：原始元数据仅记录为 `K. K. et al.`，信息不完整
 - 蒸馏时间：2026-10-21T04:54:39Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[ATAS/ATRS]]
-- [[HHG]]
-- [[固体强场阿秒科学]]
-- [[强场超快]]
-- [[理论—实验统一]]
-- [[超快光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -132,3 +122,16 @@ review_status: "pending"
 **适用边界**：题录级（摘要正文/DOI/完整作者缺失）；'关系'不等于'等价'，两种信号的物理来源/分辨率/理论描述需全文核验；'统一'需明确可观测量定义与可检验跨信号预测，否则停留在概念组织层面；Perspective 不能替代原始实验论文的具体论证。
 **代表作**：arXiv:2408.04690（Nature Reviews Physics Perspective）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[ATAS/ATRS]]
+- [[HHG]]
+- [[固体强场阿秒科学]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[理论—实验统一]]
+- [[超快光学]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

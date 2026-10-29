@@ -1,22 +1,16 @@
 ---
-
-
 title: "ABACUS中数值原子轨道RT-TDDFT的统一异构实现"
 type: "papers"
 created: "2026-08-16T14:15:36Z"
-updated: "2026-09-26T04:59:43Z"
+updated: "2026-10-25T19:02:58Z"
 tags: ["RT-TDDFT", "ABACUS", "GPU加速", "数值原子轨道", "第一性原理", "异构计算", "强场超快"]
-related: ["ABACUS", "GPU加速", "TDDFT", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "固体高次谐波产生", "实时含时密度泛函理论", "强场动力学", "强场超快", "数值原子轨道基组", "高次谐波产生"]
+related: ["ABACUS", "GPU加速", "TDDFT", "key-transient-quantum-phase-optical-20260726", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "实时含时密度泛函理论", "强场动力学", "强场超快", "数值原子轨道基组", "瞬态量子相位", "高次谐波产生"]
 source_raw: "2026-2603.21835-a-unified-heterogeneous-implementation-of-numerical-atomic-o.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # ABACUS中数值原子轨道RT-TDDFT的统一异构实现
@@ -53,21 +47,6 @@ review_status: "pending"
 - 原始材料：2026-2603.21835-a-unified-heterogeneous-implementation-of-numerical-atomic-o.md
 - 蒸馏时间：2026-08-16T14:15:36Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[ABACUS]]
-- [[GPU加速]]
-- [[TDDFT]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[实时含时密度泛函理论]]
-- [[强场动力学]]
-- [[强场超快]]
-- [[数值原子轨道基组]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +57,21 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（70 行，无研究方法节），性能数据与验证体系未给出；不虚构参数。
 **代表作**：本文（arXiv:2603.21835）；平台：ABACUS
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[ABACUS]]
+- [[GPU加速]]
+- [[TDDFT]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[含时密度泛函]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[实时含时密度泛函理论]]
+- [[强场动力学]]
+- [[强场超快]]
+- [[数值原子轨道基组]]
+- [[瞬态量子相位]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

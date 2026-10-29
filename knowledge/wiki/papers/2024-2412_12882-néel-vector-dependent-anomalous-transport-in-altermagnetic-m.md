@@ -2,9 +2,9 @@
 title: "2024-2412_12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m"
 type: "papers"
 created: "2026-09-27T01:51:40Z"
-updated: "2026-10-23T18:56:10Z"
+updated: "2026-10-26T10:56:57Z"
 tags: []
-related: ["2412.12882", "Kubo公式", "Néel vector-dependent anomalous transport in altermagnetic metal CrSb", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "反常霍尔效应"]
+related: ["2412.12882", "Berry 曲率", "CrSb", "Kubo公式", "Néel vector-dependent anomalous transport in altermagnetic metal CrSb", "TDDFT", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "反常霍尔效应", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2024-2412.12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,10 +177,16 @@ merged_from: ["wiki/papers/2412.12882.md"]
 ## 关联概念
 
 - [[2412.12882]]
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[Kubo公式]]
 - [[Néel vector-dependent anomalous transport in altermagnetic metal CrSb]]
+- [[TDDFT]]
 - [[arpes]]
 - [[dmft]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[反常霍尔效应]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

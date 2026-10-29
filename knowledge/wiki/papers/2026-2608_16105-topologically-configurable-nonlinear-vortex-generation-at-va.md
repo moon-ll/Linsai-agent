@@ -2,9 +2,9 @@
 title: "2026-2608_16105-topologically-configurable-nonlinear-vortex-generation-at-va"
 type: "papers"
 created: "2026-08-29T06:47:44Z"
-updated: "2026-09-28T05:00:16Z"
+updated: "2026-10-25T19:04:52Z"
 tags: []
-related: ["2608.16105", "general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "莫尔超晶格", "贝里相位", "贝里联络"]
+related: ["2608.16105", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "相位匹配", "范德华异质结", "莫尔超晶格", "贝里相位", "贝里联络", "量子几何", "非线性光学"]
 source_raw: "2026-2608.16105-topologically-configurable-nonlinear-vortex-generation-at-va.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -196,17 +196,6 @@ merged_from: ["wiki/papers/2608.16105.md"]
 
 **来源**: arXiv:2608.16105, *Topologically Configurable Nonlinear Vortex Generation at van der Waals Heterostructures*, Wang et al. (2026).
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.16105]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-- [[贝里联络]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -225,3 +214,20 @@ merged_from: ["wiki/papers/2608.16105.md"]
 **适用边界**：实测纯度（54.7%/42%）距理论上限（84%/73%）有差距（角向分段数/振幅均匀性/堆垛缺陷）；人工堆垛逐片转移重复性与均匀性受限（确定性生长/大面积干法转移是晶圆级关键）；仅 3R-MoS₂ 同质结构 + 1240 nm SHG（强场少周期 HHG-OAM、莫尔异质结推广、量子信息单光子模式纯度均为展望）；线性/非线性几何相位的统一描述未建立。
 **代表作**：Wang, Wan, Wang 等（南理工/华中科大/武汉理工，arXiv:2608.16105）。强场接口：转角 3R-MoS₂ 在材料层面编码几何相位——基频换少周期强场可实现无外部螺旋相位元件的阿秒/HHG 涡旋源（简化光路 + 提高损伤阈值）；角缺陷离散相位梯度是研究局域场增强与 Berry 相位耦合的模型体系；σ⁻→σ⁺ 偏振翻转让手性/交变磁 vdW 材料引入同样几何可研究自旋-轨道-角动量非线性转换。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.16105]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[范德华异质结]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[贝里联络]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

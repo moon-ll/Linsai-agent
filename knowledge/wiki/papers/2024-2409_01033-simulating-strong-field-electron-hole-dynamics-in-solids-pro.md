@@ -2,9 +2,9 @@
 title: "2024-2409_01033-simulating-strong-field-electron-hole-dynamics-in-solids-pro"
 type: "papers"
 created: "2026-08-29T04:43:37Z"
-updated: "2026-09-28T04:58:27Z"
+updated: "2026-10-26T04:57:15Z"
 tags: []
-related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2302.04127", "2409.01033", "arpes", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "瞬态吸收光谱", "自由电子激光", "莫尔超晶格", "贝里联络", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2302.04127", "2409.01033", "TDDFT", "TDSE", "arpes", "general-moire-strong-field-probe-20260726", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "圆二色性", "层间耦合", "强场超快", "强场驱动", "有限尺寸效应", "瞬态吸收光谱", "自由电子激光", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.01033-simulating-strong-field-electron-hole-dynamics-in-solids-pro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -182,16 +182,26 @@ merged_from: ["wiki/papers/2409.01033.md"]
 - [[2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri]]
 - [[2302.04127]]
 - [[2409.01033]]
+- [[TDDFT]]
+- [[TDSE]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[含时密度泛函]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[圆二色性]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[有限尺寸效应]]
 - [[瞬态吸收光谱]]
 - [[自由电子激光]]
 - [[莫尔超晶格]]
 - [[贝里联络]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

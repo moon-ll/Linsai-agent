@@ -2,9 +2,9 @@
 title: "HHG 光谱学原理与理论模型"
 type: "reviews"
 created: "2026-05-19T00:00:00Z"
-updated: "2026-09-26T05:03:09Z"
+updated: "2026-10-25T18:55:43Z"
 tags: ["高次谐波", "综述", "理论", "type/report", "topic/HHG", "status/mature"]
-related: ["Corkum", "Lewenstein模型", "RABBITT", "三步模型", "截止定律", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "Lewenstein模型", "RABBIT", "RABBITT", "TDSE", "三步模型", "截止定律", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -152,10 +152,13 @@ $$E_{\text{cutoff}} \approx E_g + 2U_p$$
 
 - [[Corkum]]
 - [[Lewenstein模型]]
+- [[RABBIT]]
 - [[RABBITT]]
+- [[TDSE]]
 - [[三步模型]]
 - [[截止定律]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
+- [[高次谐波光谱学]]
 <!-- /linsai-wikilinks -->

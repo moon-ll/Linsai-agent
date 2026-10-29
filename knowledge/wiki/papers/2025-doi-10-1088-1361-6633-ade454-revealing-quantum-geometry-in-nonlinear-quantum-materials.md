@@ -2,9 +2,9 @@
 title: "2025-doi-10-1088-1361-6633-ade454-revealing-quantum-geometry-in-nonlinear-quantum-materials"
 type: "papers"
 created: "2026-09-25T19:21:10Z"
-updated: "2026-09-28T04:59:19Z"
+updated: "2026-10-25T19:01:59Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "贝里联络", "量子度规"]
+related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "范德华异质结", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-doi-10-1088-1361-6633-ade454-revealing-quantum-geometry-in-nonlinear-quantum-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -56,15 +56,6 @@ digest_level: "abstract"
   - 原始材料：2025-doi-10.1088-1361-6633-ade454-revealing-quantum-geometry-in-nonlinear-quantum-materials.md
   - 蒸馏时间：2026-09-25T19:20:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-quantum-geometry-inversion-20260726]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[贝里联络]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +72,16 @@ digest_level: "abstract"
 **适用边界**：题录 + 一句话摘要级（本页自注'方向性综述的入口卡片'），综述覆盖的具体材料族、是否包含实验例证、强场/隧穿极限下量子几何适用边界是否严格推导（还是仅微扰展开）均需读全文；可用于 HHG 谱反演几何量的具体实验协议（材料候选/偏振构型）未确认；几何贡献最显著的材料族（多层/低对称/范德华异质结？）待核。
 **代表作**：Jiang, Holder, Yan, Revealing quantum geometry in nonlinear quantum materials（Rep. Prog. Phys., doi:10.1088/1361-6633/ade454, 2025，综述，deepxiv 0.94）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[范德华异质结]]
+- [[贝里联络]]
+- [[量子几何]]
+- [[量子度规]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

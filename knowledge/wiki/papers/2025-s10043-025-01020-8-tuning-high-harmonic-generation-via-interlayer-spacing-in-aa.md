@@ -2,9 +2,9 @@
 title: "Tuning high-harmonic generation via interlayer spacing in AA-stacking bilayer MoS2"
 type: "papers"
 created: "2026-10-23T04:52:43Z"
-updated: "2026-10-23T04:55:25Z"
+updated: "2026-10-24T10:59:07Z"
 tags: ["高次谐波产生", "量子干涉", "AA堆叠双层MoS2", "强场超快光学"]
-related: ["二维材料HHG", "多带SBE模型", "层间距调控", "强场超快", "高次谐波产生"]
+related: ["二维材料HHG", "多带SBE模型", "层间距调控", "强场超快", "相干控制", "高次谐波产生"]
 source_raw: "2025-s10043-025-01020-8-tuning-high-harmonic-generation-via-interlayer-spacing-in-aa.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,15 +51,6 @@ review_status: "pending"
 - **从器件结构到光学性能：** 对我的研究方向而言，层间距提供了一个不同于激光脉宽、偏振和强度调制的材料设计入口，适合纳入二维材料HHG光源的方案筛选。
 - **量子干涉的可观测性：** 谐波谱极小值可能为层间电子动力学和强场相干过程提供可测的光谱指纹；这一思路可与强场超快光学中的相干控制和问题诊断
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[二维材料HHG]]
-- [[多带SBE模型]]
-- [[层间距调控]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -70,3 +61,14 @@ review_status: "pending"
 **适用边界**：摘要级（页面明示仅一句结论性摘要）：层间距与干涉极小的定量规律、涉及谐波阶次、驱动条件稳定性未给；层间距变化是否伴随其它电子结构变化未区分；理论/实验属性未标明；正文在实验关联节中途截断。
 **代表作**：Tuning high-harmonic generation via interlayer spacing in AA-stacking bilayer MoS2（Sci. Rep. 2025）
 *方法卡回补 2026-10-23*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[二维材料HHG]]
+- [[多带SBE模型]]
+- [[层间距调控]]
+- [[强场超快]]
+- [[相干控制]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "高谐波产生自旋极化缺陷成像（Chacón et al., 2019）"
 type: "papers"
 created: "2026-10-12T04:51:45Z"
-updated: "2026-10-12T04:53:41Z"
+updated: "2026-10-25T18:57:17Z"
 tags: ["高谐波产生", "自旋极化缺陷", "h-BN", "TDDFT", "缺陷成像", "强场超快"]
-related: ["general-houston-kronig-penney-landau-zener-20261004", "六方氮化硼(h-BN)", "密度泛函理论含时演化(TDDFT)", "强场超快", "强场超快光学", "缺陷工程", "自旋极化", "高次谐波产生", "高谐波产生(HHG)"]
+related: ["TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "六方氮化硼(h-BN)", "密度泛函理论含时演化(TDDFT)", "强场超快", "强场超快光学", "强场驱动", "缺陷工程", "自旋极化", "高次谐波产生", "高谐波产生(HHG)"]
 source_raw: "2019-2603.21549-high-harmonic-generation-from-spin-polarised-defects-in-soli.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,19 +59,6 @@ review_status: "pending"
 - 原始材料：2019-2603.21549-high-harmonic-generation-from-spin-polarised-defects-in-soli.md
 - 蒸馏时间：2026-10-12T04:51:45Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-houston-kronig-penney-landau-zener-20261004]]
-- [[六方氮化硼(h-BN)]]
-- [[密度泛函理论含时演化(TDDFT)]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[缺陷工程]]
-- [[自旋极化]]
-- [[高次谐波产生]]
-- [[高谐波产生(HHG)]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +78,19 @@ review_status: "pending"
 **适用边界**：摘要级来源，产额变化幅度/偏振旋转角数值未给出；自旋通道差异的微观起源（带结构 vs 跃迁偶极 vs 局域场增强）未判明；实验可行性取决于 h-BN 中可控浓度自旋极化空位的制备（辐照/蚀刻法成熟度未知）；缺陷局域态退相干与多体效应在 TDDFT 中的处理程度未明。⚠️ 元数据异常：标题称 Chacón et al. 2019 工作，但 stem 含 arXiv ID 2603.21549（2026 世代），引用前需回源核实真实编号。
 **代表作**：Chacón et al. (2019)（arXiv 编号待核，页面 stem 记 2603.21549）, High harmonic generation from spin-polarised defects in solids
 *方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[general-houston-kronig-penney-landau-zener-20261004]]
+- [[六方氮化硼(h-BN)]]
+- [[密度泛函理论含时演化(TDDFT)]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[缺陷工程]]
+- [[自旋极化]]
+- [[高次谐波产生]]
+- [[高谐波产生(HHG)]]
+<!-- /linsai-wikilinks -->

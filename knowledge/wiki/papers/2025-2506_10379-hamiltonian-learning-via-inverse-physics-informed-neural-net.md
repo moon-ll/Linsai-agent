@@ -2,9 +2,9 @@
 title: "Hamiltonian learning via inverse physics-informed neural networks"
 type: "papers"
 created: "2026-10-09T10:52:35Z"
-updated: "2026-10-17T10:53:55Z"
+updated: "2026-10-25T19:00:28Z"
 tags: ["逆问题", "物理信息神经网络", "哈密顿量学习", "量子动力学重建", "强场超快"]
-related: ["2506.10379", "DNN-HL基线", "Schrödinger方程反演", "attosecond测量反演", "general-quantum-geometry-inversion", "general-quantum-geometry-inversion-20260726", "inverse-PINN", "强场超快", "量子几何反演"]
+related: ["2506.10379", "DNN-HL基线", "Schrödinger方程反演", "TDSE", "attosecond测量反演", "general-quantum-geometry-inversion", "general-quantum-geometry-inversion-20260726", "inverse-PINN", "强场超快", "量子几何", "量子几何反演"]
 source_raw: "2025-2506.10379-hamiltonian-learning-via-inverse-physics-informed-neural-net.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -109,10 +109,12 @@ iPINN-HL 在多个场景中精度与资源效率均优于 DNN-HL 基线；在某
 - [[2506.10379]]
 - [[DNN-HL基线]]
 - [[Schrödinger方程反演]]
+- [[TDSE]]
 - [[attosecond测量反演]]
 - [[general-quantum-geometry-inversion]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[inverse-PINN]]
 - [[强场超快]]
+- [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

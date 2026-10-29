@@ -2,9 +2,9 @@
 title: "2026-2605_25953-berry-curvature-driven-transport-in-silicon-compatible-alter"
 type: "papers"
 created: "2026-09-27T02:35:36Z"
-updated: "2026-10-23T18:56:53Z"
+updated: "2026-10-26T10:58:34Z"
 tags: []
-related: ["2602.11645", "Berry Curvature Driven Transport in Silicon-Compatible Altermagnetic α-MnTe Thin Films", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "量子度规"]
+related: ["2602.11645", "Berry Curvature Driven Transport in Silicon-Compatible Altermagnetic α-MnTe Thin Films", "Berry 曲率", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2605.25953-berry-curvature-driven-transport-in-silicon-compatible-alter.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,8 +177,12 @@ merged_from: ["wiki/papers/2605.25953.md"]
 
 - [[2602.11645]]
 - [[Berry Curvature Driven Transport in Silicon-Compatible Altermagnetic α-MnTe Thin Films]]
+- [[Berry 曲率]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

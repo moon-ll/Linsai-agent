@@ -2,9 +2,9 @@
 title: "2026-2407_19609-attosecond-transient-grating-spectroscopy-with-nea"
 type: "papers"
 created: "2026-08-29T17:36:56Z"
-updated: "2026-09-28T04:59:20Z"
+updated: "2026-10-25T19:02:09Z"
 tags: ["深度解析", "高次谐波", "阿秒科学"]
-related: ["Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe", "固体高次谐波", "电荷密度波", "瞬态吸收光谱", "量子度规", "高次谐波产生"]
+related: ["Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe", "固体高次谐波", "强场驱动", "电荷密度波", "相干声子", "瞬态吸收光谱", "谷极化", "量子几何", "量子度规", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2407.19609-attosecond-transient-grating-spectroscopy-with-nea.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -189,16 +189,6 @@ merged_from: ["wiki/papers/2407.19609.md"]
 - [arXiv 2407.19609](https://arxiv.org/abs/2407.19609)
 - 导入自 hermes 深度分析（2026-08-17T05:13:30Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe]]
-- [[固体高次谐波]]
-- [[电荷密度波]]
-- [[瞬态吸收光谱]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -217,3 +207,20 @@ merged_from: ["wiki/papers/2407.19609.md"]
 **适用边界**：页面提取限装置方法（ATGS 信号解译在结果）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2407.19609）；平台：UC Berkeley tabletop
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe]]
+- [[固体高次谐波]]
+- [[强场驱动]]
+- [[电荷密度波]]
+- [[相干声子]]
+- [[瞬态吸收光谱]]
+- [[谷极化]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

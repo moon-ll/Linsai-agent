@@ -1,25 +1,19 @@
 ---
-
-
 title: "Bright Squeezed Vacuum at Increasing Brightness — 精读笔记"
 type: "papers"
 created: "2026-09-08T10:51:26Z"
-updated: "2026-09-26T04:57:57Z"
+updated: "2026-10-26T10:56:25Z"
 tags: ["BSV", "高增益PDC", "Schmidt模", "角分布", "强场超快关联", "量子光学"]
-related: ["1905.10109", "Schmidt decomposition", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "high-gain regime", "parametric down-conversion", "quantum geometry inversion", "固体高次谐波", "固体高次谐波产生", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1905.10109", "Schmidt decomposition", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "high-gain regime", "parametric down-conversion", "quantum geometry inversion", "亮压缩真空", "压缩态", "压缩真空态", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "量子几何", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-1905.10109-properties-of-bright-squeezed-vacuum-at-increasing-brightnes.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+digest_level: "abstract"
 updated_at: "2026-09-25T15:41:48Z"
 merged_from: ["wiki/papers/1905.10109.md"]
-
-
 ---
 
 # Bright Squeezed Vacuum at Increasing Brightness — 精读笔记
@@ -129,24 +123,6 @@ BSV是一种非经典宏观光态，可通过高增益参量下转换（PDC）�
 
 **来源**：arXiv:1905.10109v2, Phys. Rev. Research 2, 013371 (2020)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1905.10109]]
-- [[Schmidt decomposition]]
-- [[bright squeezed vacuum]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[high-gain regime]]
-- [[parametric down-conversion]]
-- [[quantum geometry inversion]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -167,3 +143,28 @@ BSV是一种非经典宏观光态，可通过高增益参量下转换（PDC）�
 **适用边界**：空间维度理论（频谱维度推广为展望）；Kerr 附加相位已观测但建模粗糙；频率-角度耦合/横向泵浦/非理想相位匹配未含；无频谱 Schmidt 模演化数据；BSV 强场驱动 HHG（量子光驱动强场过程）应用为关联展望，本工作未实际计算——光子数密度差 10^6–10^8 量级，Schmidt 框架能否同构平移到强场端是笔记中标注的开放判断；与实验对照限于本组数据。
 **代表作**：Sharapova et al., PRR 2, 013371 (2020)；Chekhova 组高增益 PDC 系列；关联课题 general-quantum-geometry-inversion-20260726
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1905.10109]]
+- [[Schmidt decomposition]]
+- [[bright squeezed vacuum]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[high-gain regime]]
+- [[parametric down-conversion]]
+- [[quantum geometry inversion]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[压缩真空态]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

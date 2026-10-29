@@ -2,9 +2,9 @@
 title: "2024-240703189-origin-of-anomalous-magnetotransport-in-kagom"
 type: "papers"
 created: "2026-09-18T04:51:37Z"
-updated: "2026-09-28T04:58:23Z"
+updated: "2026-10-24T04:56:17Z"
 tags: []
-related: ["光波电子学", "强场超快", "电荷密度波"]
+related: ["光波电子学", "强场超快", "强场驱动", "电荷密度波", "相干声子"]
 source_raw: "2024-240703189-origin-of-anomalous-magnetotransport-in-kagom.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,13 +60,6 @@ digest_level: "abstract"
   - 原始材料：2024-240703189-origin-of-anomalous-magnetotransport-in-kagom.md
   - 蒸馏时间：2026-09-18T04:51:06Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[光波电子学]]
-- [[强场超快]]
-- [[电荷密度波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +76,13 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'精读全文后需回填'），费米面计算细节、Hall 系数定量温度依赖曲线未给；若反常可完全由费米面几何解释，此前手性 CDW 实验证据的取舍清单未给出；凹六角形费米面片对光场的响应（超快信号中'平庸几何 vs 真实序'的混淆判据）未涉及；极化中子散射/磁圆二色谱在 AV₃Sb₅ 上的可行性仅提出方向未做分析。
 **代表作**：AV₃Sb₅ 反常磁输运的费米面几何起源（多带费米学输运理论，arXiv:2407.03189，2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[光波电子学]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷密度波]]
+- [[相干声子]]
+<!-- /linsai-wikilinks -->

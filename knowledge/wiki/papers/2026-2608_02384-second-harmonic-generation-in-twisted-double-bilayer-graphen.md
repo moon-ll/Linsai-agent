@@ -2,9 +2,9 @@
 title: "2026-2608_02384-second-harmonic-generation-in-twisted-double-bilayer-graphen"
 type: "papers"
 created: "2026-09-25T19:01:16Z"
-updated: "2026-10-23T18:57:06Z"
+updated: "2026-10-26T10:59:01Z"
 tags: []
-related: ["2608.02384", "general-moire-strong-field-probe-20260726", "二次谐波产生", "交变磁体", "位移电流", "莫尔超晶格"]
+related: ["2608.02384", "general-moire-strong-field-probe-20260726", "二次谐波产生", "交变磁体", "位移电流", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2608.02384-second-harmonic-generation-in-twisted-double-bilayer-graphen.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -156,5 +156,12 @@ TBDG 在小扭转角下形成莫尔平带并承载关联拓扑相，但其在非
 - [[二次谐波产生]]
 - [[交变磁体]]
 - [[位移电流]]
+- [[层间耦合]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

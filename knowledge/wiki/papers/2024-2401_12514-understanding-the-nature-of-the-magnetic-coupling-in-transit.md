@@ -2,9 +2,9 @@
 title: "2024-2401_12514-understanding-the-nature-of-the-magnetic-coupling-in-transit"
 type: "papers"
 created: "2026-09-26T23:09:11Z"
-updated: "2026-10-23T18:55:58Z"
+updated: "2026-10-24T10:56:12Z"
 tags: []
-related: ["反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
+related: ["反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2401.12514-understanding-the-nature-of-the-magnetic-coupling-in-transit.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,6 +143,9 @@ digest_level: "fulltext"
 
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[拓扑表面态]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

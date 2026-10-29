@@ -2,9 +2,9 @@
 title: "论文精读：双层石墨烯量子点中的谷依赖电子光学"
 type: "papers"
 created: "2026-08-15T21:28:30Z"
-updated: "2026-10-22T18:56:41Z"
+updated: "2026-10-25T19:04:06Z"
 tags: ["论文精读", "能谷电子学", "双层石墨烯", "量子点", "电子光学", "谷极化"]
-related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "光波电子学", "反演对称性破缺", "固态高次谐波", "强场超快", "能谷电子学", "谷霍尔效应"]
+related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "光波电子学", "反演对称性破缺", "固态高次谐波", "强场超快", "能谷电子学", "谷极化", "谷霍尔效应"]
 source_raw: "2026-2607.00271-valley-dependent-electron-optics-using-quantum-dot.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,5 +51,6 @@ has_fulltext: true
 - [[固态高次谐波]]
 - [[强场超快]]
 - [[能谷电子学]]
+- [[谷极化]]
 - [[谷霍尔效应]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Bayesian Inference of Composition-Dependent Phase Diagrams"
 type: "papers"
 created: "2026-10-06T04:52:34Z"
-updated: "2026-10-06T04:53:51Z"
+updated: "2026-10-25T18:57:50Z"
 tags: ["papers", "bayesian-inference", "phase-diagram", "molecular-dynamics", "uncertainty-quantification", "PRB"]
-related: ["arpes", "bayesian-inference", "不确定性量化", "强场超快", "强场超快相变", "材料基因组", "贝叶斯反演"]
+related: ["TDDFT", "arpes", "bayesian-inference", "不确定性量化", "强场超快", "强场超快相变", "强场驱动", "材料基因组", "贝叶斯反演"]
 source_raw: "2023-2309.01271-bayesian-inference-of-composition-dependent-phase-diagrams.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,17 +53,6 @@ review_status: "pending"
 - 原始材料：2023-2309.01271-bayesian-inference-of-composition-dependent-phase-diagrams.md
 - 蒸馏时间：2026-10-06T04:52:34Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[bayesian-inference]]
-- [[不确定性量化]]
-- [[强场超快]]
-- [[强场超快相变]]
-- [[材料基因组]]
-- [[贝叶斯反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +71,17 @@ review_status: "pending"
 **适用边界**：平衡态相图框架——扩展到强场驱动非平衡/瞬态相变需含时含场先验模型；贝叶斯对先验敏感需 sensitivity analysis；MTP 训练 + MD 采样 + 反演的完整计算成本与在线更新能力未知；无实验约束区间的后验回到先验（外推可信度边界需刻画）；激光加热温度梯度 vs 均匀温度假设的系统偏差待处理。
 **代表作**：Miryashkin et al. (Shapeev 组), Bayesian Inference of Composition-Dependent Phase Diagrams, PRB 108, 174103 (2023), arXiv:2309.01271
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[arpes]]
+- [[bayesian-inference]]
+- [[不确定性量化]]
+- [[强场超快]]
+- [[强场超快相变]]
+- [[强场驱动]]
+- [[材料基因组]]
+- [[贝叶斯反演]]
+<!-- /linsai-wikilinks -->

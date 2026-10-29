@@ -2,9 +2,9 @@
 title: "2025-2511_21094-directional-loss-of-contrast-by-dephasing-in-temporal-double"
 type: "papers"
 created: "2026-08-29T11:16:30Z"
-updated: "2026-09-28T04:59:13Z"
+updated: "2026-10-25T19:01:35Z"
 tags: []
-related: ["FROG", "交变磁体", "固体高次谐波", "强场超快", "莫尔超晶格", "阿秒条纹相机"]
+related: ["Berry 曲率", "FROG", "TDSE", "交变磁体", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快探测", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒条纹相机", "阿秒脉冲合成"]
 source_raw: "2025-2511.21094-directional-loss-of-contrast-by-dephasing-in-temporal-double.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,16 +100,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -131,3 +121,22 @@ digest_level: "fulltext"
 **适用边界**：纯理论/模拟（实验需合成 CRCP 阿秒脉冲 + 可控 CEP 单周期 IR 场）；激光近似下无系统-光纠缠（dephasing→decoherence 过渡需引入光场量子涨落/量子光学环境）；多电子原子、分子取向、固体/莫尔/交变磁体系的退相位行为未展示；方向性 dephasing 对 FROG-CRAB 类重构误差预算的影响待量化。
 **代表作**：Directional loss of contrast by dephasing in temporal double-slit interferometry（arXiv:2511.21094）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[FROG]]
+- [[TDSE]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[孤立阿秒脉冲]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[阿秒条纹相机]]
+- [[阿秒脉冲合成]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2509_21303-topological-nontrivial-berry-phase-in-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:40:18Z"
-updated: "2026-09-28T04:59:05Z"
+updated: "2026-10-26T10:57:40Z"
 tags: []
-related: ["2509.21303", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "拓扑绝缘体", "贝里相位", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2509.21303", "Berry 曲率", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "强场驱动", "拓扑绝缘体", "能谷极化", "自旋劈裂", "谷极化", "贝里相位", "量子几何", "量子度规", "量子输运", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.21303-topological-nontrivial-berry-phase-in-altermagnet-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -214,14 +214,22 @@ CrSb 具有六方 NiAs 型结构（空间群 P63/mmc），是典型的 g 波交�
 ## 关联概念
 
 - [[2509.21303]]
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[能谷极化]]
+- [[自旋劈裂]]
+- [[谷极化]]
 - [[贝里相位]]
+- [[量子几何]]
 - [[量子度规]]
+- [[量子输运]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

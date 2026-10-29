@@ -2,9 +2,9 @@
 title: "2025-2502_11967-floquet-topological-state-induced-by-light-driven-band-inver"
 type: "papers"
 created: "2026-09-25T20:46:43Z"
-updated: "2026-10-23T18:56:15Z"
+updated: "2026-10-24T10:57:26Z"
 tags: []
-related: ["2502.11967", "arpes", "key-transient-quantum-phase-optical-20260726", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "拓扑绝缘体", "贝里联络"]
+related: ["2502.11967", "arpes", "key-transient-quantum-phase-optical-20260726", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "贝里联络", "量子几何"]
 source_raw: "2025-2502.11967-floquet-topological-state-induced-by-light-driven-band-inver.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,6 +105,8 @@ digest_level: "fulltext"
 - [[光致反常霍尔效应]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[贝里联络]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

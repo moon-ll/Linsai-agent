@@ -2,9 +2,9 @@
 title: "2024-2408_16926-crystal-symmetries-and-harmonic-generation-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:42:56Z"
-updated: "2026-09-28T04:58:27Z"
+updated: "2026-10-24T10:56:42Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "量子度规"]
+related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2024-2408.16926-crystal-symmetries-and-harmonic-generation-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,6 +79,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

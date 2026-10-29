@@ -2,9 +2,9 @@
 title: "2026-2603_19619-realizing-giant-valley-polarization-effect-based-on-monolaye"
 type: "papers"
 created: "2026-08-29T07:27:42Z"
-updated: "2026-09-28T04:59:36Z"
+updated: "2026-10-26T10:58:20Z"
 tags: []
-related: ["交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["Berry 曲率", "交变磁体", "强场超快", "强场驱动", "能谷极化", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "超快自旋动力学", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2026-2603.19619-realizing-giant-valley-polarization-effect-based-on-monolaye.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,14 +126,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -151,3 +143,21 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架（巨谷极化数值在结果）。
 **代表作**：本文（arXiv:2506.19619）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[能谷极化]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[谷极化]]
+- [[谷霍尔效应]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

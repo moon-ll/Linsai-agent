@@ -2,9 +2,9 @@
 title: "2026-2608_25121-carrier-resolved-attosecond-valley-polarimetry-of-"
 type: "papers"
 created: "2026-08-29T13:05:19Z"
-updated: "2026-10-22T18:56:49Z"
+updated: "2026-10-26T04:59:00Z"
 tags: []
-related: ["2608.25121", "能谷电子学", "自由电子激光", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2608.25121", "Berry 曲率", "quantum metric", "圆二色性", "强场驱动", "能谷电子学", "自由电子激光", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2608.25121-carrier-resolved-attosecond-valley-polarimetry-of-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -255,9 +255,17 @@ Gap: valleytronics 的写（resonant circular excitation、sub-cycle 场裁剪�
 ## 关联概念
 
 - [[2608.25121]]
+- [[Berry 曲率]]
+- [[quantum metric]]
+- [[圆二色性]]
+- [[强场驱动]]
 - [[能谷电子学]]
 - [[自由电子激光]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

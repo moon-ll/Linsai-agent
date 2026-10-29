@@ -1,24 +1,18 @@
 ---
-
-
 title: "论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）"
 type: "papers"
 created: "2026-08-15T20:23:33Z"
-updated: "2026-09-26T04:58:36Z"
+updated: "2026-10-25T18:59:52Z"
 tags: ["高次谐波", "固体高次谐波", "量子光学驱动", "BSV", "ZnO", "P表示", "截止频率扩展"]
-related: ["2502.11803", "Glauber-Sudarshan-P表示", "NSFC-强场超快", "bright-squeezed-vacuum", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "半导体布洛赫方程", "固体高次谐波", "带内HHG", "强场超快", "量子光驱动的高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2502.11803", "Glauber-Sudarshan-P表示", "NSFC-强场超快", "TDDFT", "bright-squeezed-vacuum", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空", "半导体布洛赫方程", "固体高次谐波", "带内HHG", "强场超快", "量子光驱动的高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2502.11803-high-harmonic-generation-in-a-crystal-driven-by-quantum-ligh.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:27Z"
 merged_from: ["wiki/papers/2502.11803.md"]
-
-
 ---
 
 # 论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）
@@ -125,24 +119,6 @@ Fock态和BSV场使用APP近似处理，其准确性在附录A中讨论。对于
 
 **理论局限性**：APP近似对Fock态和BSV场是必要的简化，其在某些物理情景下可能失效；本工作的 intraband-only 模型忽略了 band-to-band 隧穿过程，与实际实验条件（尤其是高强度驱动场下）的对应关系需要进一步检验；分析中假设了adiabatic包络演化，对超短脉冲的适用性有待探讨。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2502.11803]]
-- [[Glauber-Sudarshan-P表示]]
-- [[NSFC-强场超快]]
-- [[bright-squeezed-vacuum]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[三步模型]]
-- [[半导体布洛赫方程]]
-- [[固体高次谐波]]
-- [[带内HHG]]
-- [[强场超快]]
-- [[量子光驱动的高次谐波产生]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -160,3 +136,24 @@ Fock态和BSV场使用APP近似处理，其准确性在附录A中讨论。对于
 **适用边界**：APP 近似仅在大光子数极限（低光子数 Fock/BSV 需谨慎）；一维单带链模型；Floquet 解析限无包络极限。
 **代表作**：本文（arXiv:2502.11803）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2502.11803]]
+- [[Glauber-Sudarshan-P表示]]
+- [[NSFC-强场超快]]
+- [[TDDFT]]
+- [[bright-squeezed-vacuum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[三步模型]]
+- [[亮压缩真空]]
+- [[半导体布洛赫方程]]
+- [[固体高次谐波]]
+- [[带内HHG]]
+- [[强场超快]]
+- [[量子光驱动的高次谐波产生]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

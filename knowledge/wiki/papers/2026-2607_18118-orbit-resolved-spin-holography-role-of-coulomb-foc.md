@@ -2,9 +2,9 @@
 title: "2026-2607_18118-orbit-resolved-spin-holography-role-of-coulomb-foc"
 type: "papers"
 created: "2026-08-29T16:02:54Z"
-updated: "2026-09-28T05:00:06Z"
+updated: "2026-10-25T19:04:21Z"
 tags: []
-related: ["交变磁体", "相位匹配", "量子度规", "高次谐波产生"]
+related: ["TDSE", "交变磁体", "强场电离", "强场驱动", "相位匹配", "载波包络相位", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2026-2607.18118-orbit-resolved-spin-holography-role-of-coulomb-foc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,14 +140,6 @@ CQSFA 复现了主导符号模式和数条主要TDSE条纹分支，而SFA缺乏�
 - 机构：上海交通大学暗物质物理国家重点实验室、Tsung-Dao Lee研究所、UCL物理与天文系
 - 日期：2026年7月21日
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[相位匹配]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -167,3 +159,17 @@ CQSFA 复现了主导符号模式和数条主要TDSE条纹分支，而SFA缺乏�
 **适用边界**：库仑聚焦归因未隔离（两靶还在束缚轨道/偶极矩阵元/短程势上不同，需受控势参数扫描唯一归因）；单一活电子处理 j = 3/2 流形 + 线偏少周期场；忽略连续区 SOC 与自旋进动；动量分辨自旋探测的统计量/自旋偏振计效率/CEP 与焦点体积平均等实验因素未量化；分子体系拓展需多中心势与分子 SOC 处理。
 **代表作**：Chen, Li, Liu, He, Figueira de Morisson Faria, He（上海交大/UCL，arXiv:2607.18118）。强场接口：偏转 vs 前向散射轨迹竞争与 HHG 效率调控同源；自旋纹理条纹符号变化可能携带量子几何信息——QPM 框架可移植到自旋分辨的强场相位测量。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[交变磁体]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

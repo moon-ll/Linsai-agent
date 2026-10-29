@@ -2,9 +2,9 @@
 title: "通过应变追踪挫败Mott绝缘体相图中的自旋能隙"
 type: "papers"
 created: "2026-10-05T10:52:34Z"
-updated: "2026-10-05T10:55:11Z"
+updated: "2026-10-26T04:56:55Z"
 tags: ["挫败磁体", "Mott绝缘体", "κ-BEDT-TTF", "价键固体", "自旋能隙", "应变调控", "强关联电子", "非常规超导"]
-related: ["Mott转变", "光致相变", "强关联体系", "强场超快", "强场超快光谱", "自旋液体", "非常规超导"]
+related: ["Mott绝缘体", "Mott转变", "光致相变", "强关联体系", "强场电离", "强场超快", "强场超快光谱", "自旋液体", "非常规超导"]
 source_raw: "2023-2209.07639-chasing-the-spin-gap-through-the-phase-diagram-of-a-frustrat.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -58,17 +58,6 @@ review_status: "pending"
 - 原始材料：2023-2209.07639-chasing-the-spin-gap-through-the-phase-diagram-of-a-frustrat.md
 - 蒸馏时间：2026-10-05T10:52:34Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Mott转变]]
-- [[光致相变]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[强场超快光谱]]
-- [[自旋液体]]
-- [[非常规超导]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +76,17 @@ review_status: "pending"
 **适用边界**：摘要级：应变均匀性、相纯度、化学压/外延压力是否分离未给出；6 K VBS 归因的晶格/二聚化序参量硬证据待正文；VBS 与超导是竞争还是嵌套（母相）关系未判别；飞秒-皮秒尺度强场能否'瞬时'推体系到 VBS 相为开放的非平衡问题。
 **代表作**：Miksch et al., Chasing the spin gap through the phase diagram of a frustrated Mott insulator, arXiv:2209.07639 (2023)
 *方法卡回补 2026-10-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Mott绝缘体]]
+- [[Mott转变]]
+- [[光致相变]]
+- [[强关联体系]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[自旋液体]]
+- [[非常规超导]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "重访量子最优控制理论：经典解的新洞见"
 type: "papers"
 created: "2026-10-23T18:51:03Z"
-updated: "2026-10-23T18:55:55Z"
+updated: "2026-10-24T10:56:02Z"
 tags: ["量子最优控制", "强场超快光学", "脉冲整形"]
-related: ["BSV驱动HHG", "强场超快", "极值函数不连续性", "经典解与解族", "连续解集"]
+related: ["BSV驱动HHG", "强场超快", "极值函数不连续性", "相干控制", "经典解与解族", "连续解集"]
 source_raw: "2023-2307.16724-revisiting-quantum-optimal-control-theory-new-insights-for-t.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -90,15 +90,6 @@ review_status: "pending"
 3. 新的连续解集是否仍优化同一个原始目标，还是对应修改后的问题？
 4. 不连续解支与连续解族
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG]]
-- [[强场超快]]
-- [[极值函数不连续性]]
-- [[经典解与解族]]
-- [[连续解集]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -109,3 +100,14 @@ review_status: "pending"
 **适用边界**：摘要级：不连续性关于哪个变量（控制参数/边界/时间/解支标签）未辨明；新连续解集是否优化同一原始目标待确认；数学连续性≠实验鲁棒性（噪声/带宽/动态范围需另行评估）；无算法比较或统计证据。
 **代表作**：Revisiting quantum optimal control theory: New insights for the classical solutions（arXiv:2307.16724, 2023）
 *方法卡回补 2026-10-23*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动HHG]]
+- [[强场超快]]
+- [[极值函数不连续性]]
+- [[相干控制]]
+- [[经典解与解族]]
+- [[连续解集]]
+<!-- /linsai-wikilinks -->

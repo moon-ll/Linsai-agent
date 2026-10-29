@@ -2,9 +2,9 @@
 title: "Attosecond transient absorption spectroscopy in monolayer hexagonal boron nitride"
 type: "papers"
 created: "2026-10-16T04:54:33Z"
-updated: "2026-10-16T04:59:10Z"
+updated: "2026-10-25T19:00:20Z"
 tags: ["papers", "attosecond", "ATAS", "hBN", "2D-materials", "TDDFT", "Berry-connection", "strong-field-ultrafast"]
-related: ["2D-material-coherent-control", "Berry-phase-in-strong-field", "TDDFT-simulation", "attosecond-transient-absorption", "强场超快"]
+related: ["2D-material-coherent-control", "Berry 曲率", "Berry-phase-in-strong-field", "TDDFT", "TDDFT-simulation", "attosecond-transient-absorption", "强场电离", "强场超快", "阿秒瞬态吸收"]
 source_raw: "2025-2505.10813-attosecond-transient-absorption-spectroscopy-in-monolayer-he.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -69,15 +69,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-16T04:54:33Z
 - 置信度说明：本笔记仅基于标题与极简摘要，所有具体物理结论均未给出；置信度 0.55 为"值得跟踪但需回读全文"。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2D-material-coherent-control]]
-- [[Berry-phase-in-strong-field]]
-- [[TDDFT-simulation]]
-- [[attosecond-transient-absorption]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +79,17 @@ review_status: "pending"
 **适用边界**：题录级页面（原始材料未给出任何数值结果，页面自评 confidence 0.55）；Berry 连接项在 TBDME 中的具体形式与相对量级、高对称点分辨能力、TDDFT 绝热近似对非绝热 Berry 演化的适用性、TBDME 是否含退相干均需正文；B/N K-edge 需软 X 射线阿秒源，实验对照缺失。
 **代表作**：arXiv:2505.10813
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2D-material-coherent-control]]
+- [[Berry 曲率]]
+- [[Berry-phase-in-strong-field]]
+- [[TDDFT]]
+- [[TDDFT-simulation]]
+- [[attosecond-transient-absorption]]
+- [[强场电离]]
+- [[强场超快]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

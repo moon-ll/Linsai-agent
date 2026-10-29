@@ -2,9 +2,9 @@
 title: "Engineering altermagnetic symmetry to enable anomalous Hall response in Cr_{1-x}Mn_xSb"
 type: "papers"
 created: "2026-10-02T04:59:25Z"
-updated: "2026-10-02T05:12:07Z"
+updated: "2026-10-26T10:58:08Z"
 tags: ["altermagnet", "CrSb", "Mn-substitution", "anomalous-Hall", "magnetic-phase-diagram", "spin-flip", "epitaxial-thin-film"]
-related: ["altermagnetism", "general-order-parameter-ultrafast-readout", "pump-probe", "spin-split band", "strong-field ultrafast pump-probe", "交变磁体", "强场超快"]
+related: ["CrSb", "altermagnetism", "general-order-parameter-ultrafast-readout", "pump-probe", "spin-split band", "strong-field ultrafast pump-probe", "交变磁体", "强场超快", "强场驱动", "自旋劈裂"]
 source_raw: "2026-2602.06173-engineering-altermagnetic-symmetry-to-enable-anomalous-hall.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -48,17 +48,6 @@ review_status: "pending"
 - 原始材料：2026-2602.06173-engineering-altermagnetic-symmetry-to-enable-anomalous-hall.md
 - 蒸馏时间：2026-10-02T04:59:25Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[altermagnetism]]
-- [[general-order-parameter-ultrafast-readout]]
-- [[pump-probe]]
-- [[spin-split band]]
-- [[strong-field ultrafast pump-probe]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +65,18 @@ review_status: "pending"
 **适用边界**：Mn 替代打开的具体对称性（镜面/旋转破坏 vs d-wave nodal direction 改变）未给；AHE 稳定的 x 范围与临界 x_c（相变式 vs crossover）未定；自旋翻转测量给出的是 staggered 还是 net magnetization 未明（区分真 altermagnetic AHE 与寄生铁磁贡献的关键）；载流子浓度/迁移率/AMR 数据缺失（pump fluence 估算必要输入）；AHE 是 intrinsic（Berry curvature）还是 extrinsic（skew/side-jump）主导未回答。
 **代表作**：(Cr,Mn)Sb 交变磁对称性工程 AHE（Fischer/Odenbreit/Gomonay，本文，arXiv 2602.06173）；AHE 的 σ_xy(t) 可作交变磁序参量的电学可读代理。
 *方法卡回补 2026-10-02*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[altermagnetism]]
+- [[general-order-parameter-ultrafast-readout]]
+- [[pump-probe]]
+- [[spin-split band]]
+- [[strong-field ultrafast pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

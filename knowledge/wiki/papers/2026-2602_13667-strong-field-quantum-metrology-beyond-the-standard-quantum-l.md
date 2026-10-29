@@ -1,24 +1,18 @@
 ---
-
-
 title: "强场量子计量超越标准量子极限"
 type: "papers"
 created: "2026-08-26T04:52:41Z"
-updated: "2026-09-26T04:59:36Z"
+updated: "2026-10-26T10:58:12Z"
 tags: ["强场物理", "量子计量学", "量子光", "标准量子极限", "高次谐波", "BSV"]
-related: ["2602.13667", "BSV驱动HHG", "COLTRIMS", "Corkum", "general-bsv-driven-hhg-quantum-20260726", "压缩态光场", "强场电离计量", "强场超快", "强度相关量子计量", "高次谐波产生"]
+related: ["2602.13667", "BSV驱动HHG", "COLTRIMS", "Corkum", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "协方差矩阵", "压缩态", "压缩态光场", "强场电离", "强场电离计量", "强场超快", "强度相关量子计量", "明亮压缩真空", "相干控制", "高次谐波产生"]
 source_raw: "2026-2602.13667-strong-field-quantum-metrology-beyond-the-standard-quantum-l.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:17Z"
 merged_from: ["wiki/papers/2602.13667.md"]
-
-
 ---
 
 # 强场量子计量超越标准量子极限
@@ -124,20 +118,6 @@ merged_from: ["wiki/papers/2602.13667.md"]
 
 **开放方向**：(1) 作者提出的 **Attosecond Quantum Tomography**——用隧穿尾暗端口原位、免参考地重建强量子光的 Wigner 分布，目前只是概念框架，无实验演示；(2) 通过剪裁高功率激光光子统计在“结构成像”与“量子传感”两种模式间切换，实现极端强度下的量子增强测量与相干控制；(3) 对本课题（BSV 驱动 HHG）的直接启示：本文给出了 Wigner 抽样 + 非相干系综平均这一把量子统计映射到强场观测量的标准方法学，以及“场强涨落→作用量涨落→观测量噪声”的定量链条（e^{2r}、λ⁴ 标度），可作为 BSV 光子数分布（而非高斯压缩态）驱动固体 HHG 正演模型的理论模板；暗端口/CFI 分析框架也可移植为 BSV-HHG 中“量子增强因子”的严格定义候选。**(4) 值得追踪的后续**：同一作者组若将 QO-SFA 推广到 BSV（非高斯、光子数分布为热噪声调制的多模态）与固体靶，将与用户课题直接竞争/互补。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2602.13667]]
-- [[BSV驱动HHG]]
-- [[COLTRIMS]]
-- [[Corkum]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[压缩态光场]]
-- [[强场电离计量]]
-- [[强场超快]]
-- [[强度相关量子计量]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -154,3 +134,25 @@ merged_from: ["wiki/papers/2602.13667.md"]
 **适用边界**：页面提取限方法框架（CFI/计量精度数值在结果）；Wigner 抽样统计收敛限样本数。
 **代表作**：本文（arXiv:2602.13667）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.13667]]
+- [[BSV驱动HHG]]
+- [[COLTRIMS]]
+- [[Corkum]]
+- [[bright squeezed vacuum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[亮压缩真空]]
+- [[协方差矩阵]]
+- [[压缩态]]
+- [[压缩态光场]]
+- [[强场电离]]
+- [[强场电离计量]]
+- [[强场超快]]
+- [[强度相关量子计量]]
+- [[明亮压缩真空]]
+- [[相干控制]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2602_03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu"
 type: "papers"
 created: "2026-09-26T15:24:25Z"
-updated: "2026-10-17T10:54:04Z"
+updated: "2026-10-25T19:02:38Z"
 tags: []
-related: ["Corkum", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演"]
+related: ["Corkum", "TDSE", "general-quantum-geometry-inversion-20260726", "孤立阿秒脉冲", "强场超快", "强场驱动", "量子几何", "量子几何反演", "阿秒科学", "高次谐波光谱学"]
 source_raw: "2026-2602.03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,7 +96,13 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[Corkum]]
+- [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子几何反演]]
+- [[阿秒科学]]
+- [[高次谐波光谱学]]
 <!-- /linsai-wikilinks -->

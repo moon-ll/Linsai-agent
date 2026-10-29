@@ -1,24 +1,18 @@
 ---
-
-
 title: "GASFIR：强场电离率的通用近似器——精读笔记"
 type: "papers"
 created: "2026-08-28T12:44:15Z"
-updated: "2026-09-26T04:58:51Z"
+updated: "2026-10-25T19:00:38Z"
 tags: ["强场电离", "亚光周期动力学", "阿秒物理", "电离率近似", "机器学习近似器", "ADK/PPT对比", "attosecond-streaking"]
-related: ["2507.03996", "ADK-PPT-comparison", "arpes", "attosecond-streaking-proposal", "general-approximator", "general-attosecond-streaking-20260822", "strong-field-ionization", "sub-cycle-dynamics", "三步模型", "强场超快"]
+related: ["2507.03996", "ADK-PPT-comparison", "DFT计算", "TDDFT", "TDSE", "arpes", "attosecond-streaking-proposal", "general-approximator", "general-attosecond-streaking-20260822", "strong-field-ionization", "sub-cycle-dynamics", "三步模型", "含时密度泛函", "强场电离", "强场超快"]
 source_raw: "2025-2507.03996-a-general-approximator-for-strong-field-ionization-rates.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.55
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:45Z"
 merged_from: ["wiki/papers/2507.03996.md"]
-
-
 ---
 
 # GASFIR：强场电离率的通用近似器——精读笔记
@@ -168,20 +162,6 @@ GASFIR直击固体HHG三步模型的电离步：三步模型的第一步（电�
 - [arXiv 2507.03996](https://arxiv.org/abs/2507.03996)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2507.03996]]
-- [[ADK-PPT-comparison]]
-- [[arpes]]
-- [[attosecond-streaking-proposal]]
-- [[general-approximator]]
-- [[general-attosecond-streaking-20260822]]
-- [[strong-field-ionization]]
-- [[sub-cycle-dynamics]]
-- [[三步模型]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -192,3 +172,23 @@ GASFIR直击固体HHG三步模型的电离步：三步模型的第一步（电�
 **适用边界**：页面提取限方法范式（4 参数拟合值与验证体系在正文）；高斯近似源自氢 1s（其它体系外推）；时间域反演对场采样率有要求。
 **代表作**：本文（arXiv:2507.03996）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2507.03996]]
+- [[ADK-PPT-comparison]]
+- [[DFT计算]]
+- [[TDDFT]]
+- [[TDSE]]
+- [[arpes]]
+- [[attosecond-streaking-proposal]]
+- [[general-approximator]]
+- [[general-attosecond-streaking-20260822]]
+- [[strong-field-ionization]]
+- [[sub-cycle-dynamics]]
+- [[三步模型]]
+- [[含时密度泛函]]
+- [[强场电离]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

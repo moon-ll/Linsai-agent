@@ -2,9 +2,9 @@
 title: "Dingle温度"
 type: "concepts"
 created: "2026-09-27T12:39:55Z"
-updated: "2026-09-28T04:57:54Z"
+updated: "2026-10-24T11:03:18Z"
 tags: ["量子振荡", "散射", "电子寿命"]
-related: ["Berry曲率", "Lifshitz-Kosevich公式", "三步模型", "交变磁体", "高次谐波产生"]
+related: ["Berry曲率", "Lifshitz-Kosevich公式", "三步模型", "交变磁体", "量子几何", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -53,5 +53,6 @@ Dingle temperature 的核心原理与直觉锚点，配合 [[高次谐波产生]
 - [[Lifshitz-Kosevich公式]]
 - [[三步模型]]
 - [[交变磁体]]
+- [[量子几何]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2603_20849-breakdown-of-topological-inheritance-and-twist-induced-quant"
 type: "papers"
 created: "2026-08-30T08:28:15Z"
-updated: "2026-09-28T04:59:36Z"
+updated: "2026-10-25T19:02:57Z"
 tags: []
-related: ["2603.20849", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波", "莫尔超晶格", "量子度规"]
+related: ["2603.20849", "Berry 曲率", "general-moire-strong-field-probe-20260726", "quantum metric", "层间耦合", "强场超快", "强场超快探测", "电荷密度波", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2026-2603.20849-breakdown-of-topological-inheritance-and-twist-induced-quant.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -184,16 +184,6 @@ $$H = H^{(t)}_{0, \theta_c/2} + H^{(b)}_{0, -\theta_c/2} + t_z \sum_{\alpha\in t
 
 **与本课题（莫尔强场探测）的关联提示**：本文给出“Floquet/激光调控层间耦合 t_z → 开关莫尔平带拓扑”的明确理论方案（波导激光，引用 Vogl–Fiete 系列 PRB），是莫尔材料强场光调控方向的直接理论支撑文献，可作为立项依据中“层间耦合作为可调参量”的机制引用；但其光场参数（波导、频率、场强）仅停留在定性层面，尚无强场 HHG 探测量子几何层面的工作——该缺口与记忆中已识别的“莫尔超晶格强场探测”缺口一致。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.20849]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -213,3 +203,20 @@ $$H = H^{(t)}_{0, \theta_c/2} + H^{(b)}_{0, -\theta_c/2} + t_z \sum_{\alpha\in t
 **适用边界**：topological inheritance 原则失效的条件（t_z~单层带隙）限定了传统连续模型失效、需全 TB 框架的适用域；Floquet 工程的实验验证缺失；单层 2×2 CDW 序可能非真实基态；手性/堆叠自由度对拓扑遗传性的影响未讨论。
 **代表作**：拓扑遗传性破缺与 Floquet 开关（本文，arXiv 2603.20849，tb-LCK）；普适机制：层间耦合 t_z 与单层带隙的尺度竞争决定遗传性成立/崩塌。
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.20849]]
+- [[Berry 曲率]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[quantum metric]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

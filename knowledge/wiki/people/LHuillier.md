@@ -2,9 +2,9 @@
 title: "LHuillier"
 type: "people"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-25T15:54:22Z"
+updated: "2026-10-25T18:55:44Z"
 tags: ["人物", "HHG理论", "瑞典", "诺贝尔", "type/person", "status/mature"]
-related: ["Krausz", "相位匹配", "高次谐波产生"]
+related: ["Krausz", "相位匹配", "阿秒脉冲串", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.95
@@ -32,5 +32,6 @@ L'Huillier 是 HHG 理论的奠基者之一，瑞典隆德大学。她建立了 
 
 - [[Krausz]]
 - [[相位匹配]]
+- [[阿秒脉冲串]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

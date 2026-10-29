@@ -1,24 +1,18 @@
 ---
-
-
 title: "Altermagnetism of ultrathin CrSb slabs"
 type: "papers"
 created: "2026-08-28T11:17:28Z"
-updated: "2026-09-26T04:59:04Z"
+updated: "2026-10-25T19:01:11Z"
 tags: ["交变磁体", "CrSb", "ultrathin slabs", "first-principles", "strong-field-relevant", "ultrafast-readout-candidate"]
-related: ["2510.00985", "altermagnetic order parameter", "arpes", "exchange splitting", "general-order-parameter-ultrafast-readout-20260727", "strong-field induced spin dynamics", "ultrafast magneto-optical readout", "交变磁体", "强场超快"]
+related: ["2510.00985", "CrSb", "altermagnetic order parameter", "arpes", "exchange splitting", "general-order-parameter-ultrafast-readout-20260727", "strong-field induced spin dynamics", "ultrafast magneto-optical readout", "交变磁体", "强场超快", "强场驱动"]
 source_raw: "2025-2510.00985-altermagnetism-of-ultrathin-crsb-slabs.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:00Z"
 merged_from: ["wiki/papers/2510.00985.md"]
-
-
 ---
 
 # Altermagnetism of ultrathin CrSb slabs
@@ -127,19 +121,6 @@ CrSb结晶为六方NiAs型结构（空间群P63/mmc），沿c轴呈反平行自�
 
 **DMI与应变工程**：Sim等人的工作表明CrSb中DMI在无应变时禁止，但在破缺C₃旋转对称性的应变下可出现有限DMI，应变工程可能是调控交变磁序的另一途径。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.00985]]
-- [[altermagnetic order parameter]]
-- [[arpes]]
-- [[exchange splitting]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[strong-field induced spin dynamics]]
-- [[ultrafast magneto-optical readout]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -156,3 +137,19 @@ CrSb结晶为六方NiAs型结构（空间群P63/mmc），沿c轴呈反平行自�
 **适用边界**：页面提取限方法节（层厚依赖劈裂数值在结果）；PBE 无 U（CrSb 惯例）；页面提取限方法框架。
 **代表作**：本文（arXiv:2510.00985）；工具链：VASP + Wannier90 + TB2J
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.00985]]
+- [[CrSb]]
+- [[altermagnetic order parameter]]
+- [[arpes]]
+- [[exchange splitting]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[strong-field induced spin dynamics]]
+- [[ultrafast magneto-optical readout]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

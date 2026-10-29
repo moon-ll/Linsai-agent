@@ -2,9 +2,9 @@
 title: "2024-2411_08160-ultrafast-electron-dynamics-in-altermagnetic-materials"
 type: "papers"
 created: "2026-08-29T04:36:38Z"
-updated: "2026-09-28T04:58:32Z"
+updated: "2026-10-26T10:56:53Z"
 tags: []
-related: ["2411.08160", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2411.08160", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反铁磁自旋电子学", "强场超快", "强场驱动", "时间分辨磁光克尔", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学"]
 source_raw: "2024-2411.08160-ultrafast-electron-dynamics-in-altermagnetic-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -158,6 +158,13 @@ merged_from: ["wiki/papers/2411.08160.md"]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[反铁磁自旋电子学]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[时间分辨磁光克尔]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

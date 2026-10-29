@@ -2,9 +2,9 @@
 title: "Convergence and machine learning predictions of Monkhorst-Pack k-points and plane-wave cut-off in high-throughput DFT calculations"
 type: "papers"
 created: "2026-09-28T10:52:16Z"
-updated: "2026-09-28T10:52:46Z"
+updated: "2026-10-26T10:56:26Z"
 tags: ["DFT", "高吞吐量计算", "机器学习", "k-point收敛", "截断能", "磁性材料", "MnPS3", "Berry曲率"]
-related: ["MnPS3", "MnPS3 Rashba自旋电子学", "Monkhorst-Pack k-points", "general-berry-mnps3-rashba-20260816", "pump-probe", "平面波截断能", "强场超快", "磁性材料收敛性", "高吞吐量DFT"]
+related: ["Berry 曲率", "MnPS3", "MnPS3 Rashba自旋电子学", "Monkhorst-Pack k-points", "general-berry-mnps3-rashba-20260816", "pump-probe", "平面波截断能", "强场超快", "磁性材料收敛性", "自旋劈裂", "高吞吐量DFT"]
 source_raw: "2020-PMC7066999-convergence-and-machine-learning-predictions-of-monkhorst-pa.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,19 +47,6 @@ review_status: "pending"
 - 关联提案：general-berry-mnps3-rashba-20260816
 - 蒸馏时间：2026-09-28T10:52:16Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[MnPS3 Rashba自旋电子学]]
-- [[Monkhorst-Pack k-points]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[平面波截断能]]
-- [[强场超快]]
-- [[磁性材料收敛性]]
-- [[高吞吐量DFT]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -70,3 +57,19 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（62 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（PMC7066999）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[MnPS3 Rashba自旋电子学]]
+- [[Monkhorst-Pack k-points]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[平面波截断能]]
+- [[强场超快]]
+- [[磁性材料收敛性]]
+- [[自旋劈裂]]
+- [[高吞吐量DFT]]
+<!-- /linsai-wikilinks -->

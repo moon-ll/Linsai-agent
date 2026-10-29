@@ -2,9 +2,9 @@
 title: "2018-1806_11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca"
 type: "papers"
 created: "2026-08-29T16:19:27Z"
-updated: "2026-10-03T10:55:24Z"
+updated: "2026-10-26T04:56:49Z"
 tags: []
-related: ["Berry曲率", "Chern数", "强场超快", "拓扑绝缘体", "量子度规", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "Chern数", "quantum metric", "光致拓扑相变", "反常速度", "强场超快", "强场驱动", "拓扑绝缘体", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2018-1806.11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -133,10 +133,16 @@ $$TS_\rho(N\omega) = 2[|\rho_{cc,top}(N\omega)| - |\rho_{cc,triv}(N\omega)|] / [
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Chern数]]
+- [[quantum metric]]
+- [[光致拓扑相变]]
+- [[反常速度]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[量子几何]]
 - [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

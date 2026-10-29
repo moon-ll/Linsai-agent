@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2608_16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli"
 type: "papers"
 created: "2026-09-27T03:30:29Z"
-updated: "2026-09-27T04:58:31Z"
+updated: "2026-10-24T10:59:02Z"
 tags: []
-related: ["Coherent phonon control beyond amplitude saturation in a sliding ferroelectric", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["Coherent phonon control beyond amplitude saturation in a sliding ferroelectric", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2608.16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # LLM 驱动的网络安全仿真环境生成与对抗评估：方法、基准与效率分析
@@ -150,4 +146,33 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：范例式 LLM 生成 + 拓扑强化校验（LLM 驱动 NASim YAML 仿真环境生成管线）
+
+**原理**：以自然语言需求 + 文档链接为输入，用 LLM 合成 NASim 兼容的 YAML 网络配置（子网划分、6×6 邻接拓扑矩阵、防火墙白名单、漏洞利用与提权向量、主机画像）。核心是两种生成范式对比下的闭环校验机制：范例式（Approach 2）以静态、已验证的 golden 参考 YAML 为起点做上下文引导编辑/扩展，保持邻接-防火墙-服务-漏洞间的一致关系绑定；候选经'拓扑强化校验'逐项过滤——校验邻接矩阵正确性、防火墙双向规则一致性、漏洞定义与进程映射，再经 NASim 仿真器试加载，通过者存入 golden 池、失败者直接丢弃，从机制上杜绝多轮对话式修补引入噪声上下文导致的 memorize after debugging 陷阱。25 次独立生成试验中，范例式 70% 无需人工调试即有效，显著高于模板填充式（40%）与仅提示式（55%），失败主因从语法/缺键错误转为邻接矩阵不完整等关系型依赖问题。
+
+**林赛理解**：
+
+该方法属网络安全（cs.CR）领域，与本项目 HHG/磁性/强场超快课题无任何物理接口——本条目系 deepxiv 标签误收的串库论文，frontmatter 标题（sliding ferroelectric）与实际全文（Kampakis et al. LLM 网络安全仿真）完全不符，按纪律以实际全文为准、元数据保持原样待勘误。仅方法论层面可迁移：'静态已验证 golden 参考资产 + 严格自动拒绝的闭环过滤'优于会话内多轮口头修补，这与 hermes 管线 skill 资产维护哲学高度同构，可作跨域工程经验备查；无任何物理光路/计算参数素材价值，建议 quarantine 治理。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 范例式生成（Approach 2）有效率 | 70%（无需人工调试） | 本文 |
+| 仅提示式生成有效率 | 55% | 本文 |
+| 模板式生成（Approach 1）有效率 | 40% | 本文 |
+| 独立生成试验次数 | 25 次 | 本文 |
+| 示例漏洞利用定义 e_ssh | prob 0.8, cost 1, access user | 本文 |
+| 示例提权向量 pe_iis | prob 0.9, cost 1, access root | 本文 |
+| episode 步数上限 step_limit | 1000 | 本文 |
+| RL 攻击基线算法 | Double Q-learning + 优先经验回放（PER） | 本文 |
+
+**适用边界**：仅适用于固定仿真器 schema（NASim YAML）下的结构化配置自动生成，其 70% 有效率依赖静态 golden 样本池与 schema 稳定性，不可外推至物理光路/计算物理参数生成或开放域任务。
+**代表作**：Kampakis et al., arXiv:2608.16422 (cs.CR, 2026-08-18)
+*方法卡回补 2026-10-24*

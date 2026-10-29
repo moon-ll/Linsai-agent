@@ -2,9 +2,9 @@
 title: "2025-2509_07360-quantum-phases-in-twisted-homobilayer-transition-metal-dicha"
 type: "papers"
 created: "2026-09-26T23:26:40Z"
-updated: "2026-10-23T18:56:26Z"
+updated: "2026-10-26T10:57:35Z"
 tags: []
-related: ["2509.07360", "general-mos2-20260905", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2509.07360", "general-mos2-20260905", "压缩态", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2509.07360-quantum-phases-in-twisted-homobilayer-transition-metal-dicha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -148,8 +148,15 @@ digest_level: "fulltext"
 
 - [[2509.07360]]
 - [[general-mos2-20260905]]
+- [[压缩态]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

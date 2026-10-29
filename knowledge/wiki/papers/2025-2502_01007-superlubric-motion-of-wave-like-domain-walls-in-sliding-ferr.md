@@ -2,9 +2,9 @@
 title: "2025-2502_01007-superlubric-motion-of-wave-like-domain-walls-in-sliding-ferr"
 type: "papers"
 created: "2026-09-26T12:18:06Z"
-updated: "2026-10-03T18:54:00Z"
+updated: "2026-10-25T18:59:48Z"
 tags: []
-related: ["2502.01007", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格"]
+related: ["2502.01007", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "滑动铁电", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2502.01007-superlubric-motion-of-wave-like-domain-walls-in-sliding-ferr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,8 +103,12 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2502.01007]]
+- [[Berry 曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[滑动铁电]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

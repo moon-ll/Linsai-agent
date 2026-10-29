@@ -1,21 +1,17 @@
 ---
-
-
 title: "2013-1302_4495-time-delay-in-valence-shell-photoionization-of-noble-gas-ato"
 type: "papers"
 created: "2026-08-29T15:58:58Z"
-updated: "2026-09-26T04:57:54Z"
+updated: "2026-10-24T10:55:26Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "强场驱动", "量子几何", "阿秒科学"]
 source_raw: "2013-1302.4495-time-delay-in-valence-shell-photoionization-of-noble-gas-ato.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Time delay in valence shell photoionization of noble gas atoms
@@ -80,11 +76,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +96,12 @@ digest_level: "fulltext"
 **适用边界**：RPA 仅含成对电子-空穴虚激发（双空穴-单电子混合用实验电离势 phenomenological 替代；MCHF close-coupling/R-matrix 更可靠但未做）；非相对论（Kr/Xe 的 Dirac-RPAE 待发展）；Ne 2p/2s 理论仍只有实验值一半（系统误差或 streaking 模拟精度未澄清）；自电离窄共振分辨不开；双电子过程（shake-up/双电离）排除在 scope 外。
 **代表作**：Kheifets arXiv:1302.4495；Schultze 2010 / Klünder 2012 / Guénot（实验）；Sodemann & Fu（对照）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

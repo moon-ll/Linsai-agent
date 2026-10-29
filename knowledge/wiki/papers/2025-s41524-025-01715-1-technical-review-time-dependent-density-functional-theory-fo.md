@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41524-025-01715-1-technical-review-time-dependent-density-functional-theory-fo"
 type: "papers"
 created: "2026-09-25T18:08:58Z"
-updated: "2026-09-26T04:59:22Z"
+updated: "2026-10-26T10:58:00Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快"]
+related: ["RABBIT", "TDDFT", "key-transient-quantum-phase-optical-20260726", "strong-field ultrafast optics", "含时密度泛函", "固体高次谐波", "强场超快", "强场驱动", "瞬态量子相位", "非线性光学"]
 source_raw: "2025-s41524-025-01715-1-technical-review-time-dependent-density-functional-theory-fo.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41524-025-01715"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -68,13 +64,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41524-025-01715-1-technical-review-time-dependent-density-functional-theory-fo.md
   - 蒸馏时间：2026-09-25T18:08:13Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +74,18 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（77 行，综述类无方法节）；不虚构细节，待精读后升级。
 **代表作**：本文（npj Computational Materials，DOI 10.1038/s41524-025-01715-1）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBIT]]
+- [[TDDFT]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[strong-field ultrafast optics]]
+- [[含时密度泛函]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

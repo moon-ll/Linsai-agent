@@ -2,9 +2,9 @@
 title: "高次谐波光谱学探测Weyl半金属中光致非线性各向异性反常Hall效应"
 type: "papers"
 created: "2026-10-01T04:51:07Z"
-updated: "2026-10-01T05:01:22Z"
+updated: "2026-10-25T18:57:41Z"
 tags: ["HHG", "Weyl半金属", "Berry曲率", "反常Hall效应", "拓扑", "强场超快"]
-related: ["Berry曲率", "Berry曲率拓扑探测", "Weyl半金属", "光致反常电流", "强场超快", "时间反演对称性破缺", "高次谐波光谱学"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率拓扑探测", "TDDFT", "Weyl半金属", "光致反常电流", "反常速度", "强场超快", "时间反演对称性破缺", "非线性光学", "高次谐波光谱学"]
 source_raw: "2022-PhysRevB.105.155140-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -52,17 +52,6 @@ review_status: "pending"
 - 原始材料：2022-PhysRevB.105.155140-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr.md
 - 蒸馏时间：2026-10-01T04:51:07Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Berry曲率拓扑探测]]
-- [[Weyl半金属]]
-- [[光致反常电流]]
-- [[强场超快]]
-- [[时间反演对称性破缺]]
-- [[高次谐波光谱学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +68,19 @@ review_status: "pending"
 **适用边界**：摘要级信息（本页自注'数值细节需拿到全文后补全'），具体材料体系（Co₃Sn₂S₂/Mn₃Sn 等候选）、激光参数、谐波阶次范围、偏振依赖定量结果均未给；'异常奇次谐波'与常规电极化奇次谐波的实验区分判据（偏振角度节点结构 vs 磁场对比）未明；多 Weyl 节点真实材料与单节点模型的偏差（节点分离/倾斜/间距参数映射）未讨论；偏振 vs 椭偏依赖 vs 强度依赖的多参量联合分析是否更稳健未评估；向非线性 Kerr/NMR-like 拓扑信号等其他拓扑响应的推广（统一'非线性拓扑光谱学'框架？）为开放方向。
 **代表作**：Bharti, Mrudul, Dixit, 高次谐波光谱学探测 Weyl 半金属中光致非线性各向异性反常 Hall 效应（PRB 105, 155140, 2022，deepxiv 0.85）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Berry曲率拓扑探测]]
+- [[TDDFT]]
+- [[Weyl半金属]]
+- [[光致反常电流]]
+- [[反常速度]]
+- [[强场超快]]
+- [[时间反演对称性破缺]]
+- [[非线性光学]]
+- [[高次谐波光谱学]]
+<!-- /linsai-wikilinks -->

@@ -2,15 +2,15 @@
 title: "固体高次谐波产生"
 type: "concepts"
 created: "2026-08-15T14:15:08Z"
-updated: "2026-09-28T04:57:55Z"
+updated: "2026-10-25T18:55:56Z"
 tags: ["solid-HHG", "强场物理", "凝聚态非线性光学", "带内电流", "带间极化", "TDDFT", "半导体布洛赫方程"]
-related: ["Berry曲率", "Berry曲率与谷极化", "Houston基底SBE", "三步模型", "固体高次谐波", "实时TDDFT", "椭圆度分辨光谱", "气相HHG三步模型", "莫尔超晶格", "阿秒偶极相位测量", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率与谷极化", "Houston基底SBE", "TDDFT", "三步模型", "固体高次谐波", "实时TDDFT", "层间耦合", "强场驱动", "椭圆度分辨光谱", "气相HHG三步模型", "莫尔超晶格", "谷极化", "阿秒偶极相位测量", "高次谐波产生"]
 source_raw: "solid-HHG-by-material-system.md"
 growth_stage: "mature"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-aliases: ["sHHG", "solid state HHG", "solid-state HHG", "solid-state-HHG", "固体HHG", "固体高次谐波"]
+aliases: ["sHHG", "solid state HHG", "solid-state HHG", "solid-state-HHG", "固体HHG", "固体高次谐波", "固体高次谐波__Solid_high-order_harmonics"]
 ---
 
 # 固体高次谐波产生
@@ -80,15 +80,20 @@ $$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率与谷极化]]
 - [[Houston基底SBE]]
+- [[TDDFT]]
 - [[三步模型]]
 - [[固体高次谐波]]
 - [[实时TDDFT]]
+- [[层间耦合]]
+- [[强场驱动]]
 - [[椭圆度分辨光谱]]
 - [[气相HHG三步模型]]
 - [[莫尔超晶格]]
+- [[谷极化]]
 - [[阿秒偶极相位测量]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

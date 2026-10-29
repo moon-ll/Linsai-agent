@@ -2,9 +2,9 @@
 title: "2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi"
 type: "papers"
 created: "2026-08-29T12:17:52Z"
-updated: "2026-09-29T10:58:21Z"
+updated: "2026-10-25T19:04:53Z"
 tags: []
-related: ["2608.16226", "2608.20306", "Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization", "Wannier函数", "三步模型", "密度泛函微扰理论", "强关联体系", "莫尔超晶格", "量子度规"]
+related: ["2608.16226", "2608.20306", "Berry 曲率", "Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization", "TDDFT", "Wannier函数", "三步模型", "密度泛函微扰理论", "强关联体系", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2608.16226-efficient-nonequilibrium-electron-dynamics-from-fi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -159,11 +159,18 @@ Gap: 固体 HHG 的绝大多数 ab-initio 模拟停留在独立粒子近似（IP
 
 - [[2608.16226]]
 - [[2608.20306]]
+- [[Berry 曲率]]
 - [[Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization]]
+- [[TDDFT]]
 - [[Wannier函数]]
 - [[三步模型]]
 - [[密度泛函微扰理论]]
 - [[强关联体系]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒科学]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

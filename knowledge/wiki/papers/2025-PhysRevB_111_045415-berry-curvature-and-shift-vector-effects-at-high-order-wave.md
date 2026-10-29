@@ -2,9 +2,9 @@
 title: "Berry curvature与shift vector效应在偏置双层石墨烯高阶波混频中的角色"
 type: "papers"
 created: "2026-09-29T10:52:29Z"
-updated: "2026-09-29T10:58:18Z"
+updated: "2026-10-25T19:01:54Z"
 tags: ["HHG", "Berry-curvature", "shift-vector", "bilayer-graphene", "high-order-wave-mixing", "solid-state-HHG"]
-related: ["Berry曲率", "interband/intraband通道", "双层石墨烯", "固态HHG", "强场超快", "强场超快光学", "莫尔超晶格", "贝里曲率", "量子度规", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "interband/intraband通道", "quantum metric", "半导体Bloch方程", "双层石墨烯", "反常速度", "固态HHG", "强场超快", "强场超快光学", "瞬态量子相位", "莫尔超晶格", "贝里曲率", "量子度规", "高次谐波产生"]
 source_raw: "2025-PhysRevB.111.045415-berry-curvature-and-shift-vector-effects-at-high-order-wave.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -57,20 +57,6 @@ review_status: "pending"
 - 原始材料：2025-PhysRevB.111.045415-berry-curvature-and-shift-vector-effects-at-high-order-wave.md
 - 蒸馏时间：2026-09-29T10:52:29Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[interband/intraband通道]]
-- [[双层石墨烯]]
-- [[固态HHG]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[莫尔超晶格]]
-- [[贝里曲率]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +73,23 @@ review_status: "pending"
 **适用边界**：摘要级页面（digest_level=abstract），谐波阶次范围、典型场强参数、微扰 vs 深强场 regime 未明；是否给出椭圆偏振依赖（判断 interband/intraband 的常用诊断）未确认；shift vector 与 Berry 曲率的竞争/合作在哪些谐波阶次/场强区间最显著未给；shift vector 是否对应量子度规贡献的标准定义待厘清；温度/退相干效应未纳入（室温下退相干压制 interband 相干性影响可观测性）；多周期驱动下 shift vector 的累积效应（vs CW 极限）未讨论。
 **代表作**：Avetissian 组, Berry curvature and shift vector effects at high-order wave mixing in biased bilayer graphene（PRB 111, 045415, 2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[interband/intraband通道]]
+- [[quantum metric]]
+- [[半导体Bloch方程]]
+- [[双层石墨烯]]
+- [[反常速度]]
+- [[固态HHG]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[瞬态量子相位]]
+- [[莫尔超晶格]]
+- [[贝里曲率]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

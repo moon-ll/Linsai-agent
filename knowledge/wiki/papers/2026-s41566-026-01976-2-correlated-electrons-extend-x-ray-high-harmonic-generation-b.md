@@ -2,9 +2,9 @@
 title: "关联电子将X射线高次谐波产生推过单电子极限"
 type: "papers"
 created: "2026-09-29T10:55:50Z"
-updated: "2026-10-03T10:55:42Z"
+updated: "2026-10-25T19:05:49Z"
 tags: ["高次谐波产生", "强场物理", "X射线光源", "关联电子效应", "水窗波段", "UV驱动HHG"]
-related: ["Corkum", "key-transient-quantum-phase-optical-20260726", "三步模型", "多电子关联动力学", "孤立阿秒脉冲", "强场超快", "瞬态量子相位光学", "自由电子激光", "非微扰强场理论", "高次谐波产生", "高次谐波切割定律"]
+related: ["Berry 曲率", "Corkum", "TDSE", "key-transient-quantum-phase-optical-20260726", "三步模型", "多电子关联动力学", "孤立阿秒脉冲", "强场超快", "瞬态量子相位", "瞬态量子相位光学", "自由电子激光", "阿秒科学", "阿秒脉冲合成", "非微扰强场理论", "高次谐波产生", "高次谐波切割定律"]
 source_raw: "2026-s41566-026-01976-2-correlated-electrons-extend-x-ray-high-harmonic-generation-b.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -77,14 +77,19 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Corkum]]
+- [[TDSE]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[三步模型]]
 - [[多电子关联动力学]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[瞬态量子相位]]
 - [[瞬态量子相位光学]]
 - [[自由电子激光]]
+- [[阿秒科学]]
+- [[阿秒脉冲合成]]
 - [[非微扰强场理论]]
 - [[高次谐波产生]]
 - [[高次谐波切割定律]]

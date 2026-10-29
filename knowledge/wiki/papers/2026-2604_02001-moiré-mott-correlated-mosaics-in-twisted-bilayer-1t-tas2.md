@@ -2,9 +2,9 @@
 title: "2026-2604_02001-moiré-mott-correlated-mosaics-in-twisted-bilayer-1t-tas2"
 type: "papers"
 created: "2026-09-25T17:51:06Z"
-updated: "2026-09-28T04:59:38Z"
+updated: "2026-10-25T19:03:04Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["TDDFT", "层间耦合", "强场超快", "强场驱动", "范德华异质结", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2604.02001-moiré-mott-correlated-mosaics-in-twisted-bilayer-1t-tas2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,12 +88,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +109,16 @@ digest_level: "fulltext"
 **适用边界**：平均场 ansatz 给出对称破缺磁基态（无法捕捉量子自旋液体或有限温顺磁莫特态——需张量网络或辅助费米子近似）；SOC 被明确排除（强各向异性可能使基态变为层间更共线反铁磁；SOC+非共线磁经 inverse Dzyaloshinskii-Moriya 诱导铁电极化为独立方向）；原子弛豫未显式处理（以整体改变 t⊥ 函数近似，莫尔内弛豫空间变化需弛豫结构验证）；偏压下 L 位能隙闭合-重开的输运/超导邻近效应待实验；Kagome/maple-leaf 阻挫几何能否稳定自旋液体需超越平均场确认。
 **代表作**：莫尔莫特镶嵌相关绝缘态：扭转双层 1T-TaS₂（arXiv:2604.02001）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[范德华异质结]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2018-1808_04690-algorithms-and-image-formation-in-orbital-tomography"
 type: "papers"
 created: "2026-08-29T16:42:15Z"
-updated: "2026-09-28T04:58:06Z"
+updated: "2026-10-24T10:55:33Z"
 tags: []
-related: ["arpes", "pump-probe", "莫尔超晶格"]
+related: ["arpes", "pump-probe", "层间耦合", "强场电离", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2018-1808.04690-algorithms-and-image-formation-in-orbital-tomography.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -203,5 +203,9 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[pump-probe]]
+- [[层间耦合]]
+- [[强场电离]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

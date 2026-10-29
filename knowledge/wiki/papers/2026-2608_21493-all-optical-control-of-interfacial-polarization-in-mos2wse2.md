@@ -2,9 +2,9 @@
 title: "All-Optical Control of Interfacial Polarization in MoS2/WSe2 Heterobilayers via Strong-Field HHG"
 type: "papers"
 created: "2026-10-20T04:51:56Z"
-updated: "2026-10-20T04:53:34Z"
+updated: "2026-10-26T04:58:59Z"
 tags: ["papers", "强场超快", "HHG", "MoS2/WSe2", "异质结", "RT-TDDFT", "界面极化"]
-related: ["强场超快", "强场驱动电荷转移", "晶格应变调控", "范德华异质双层", "高次谐波产生"]
+related: ["TDDFT", "含时密度泛函", "实时含时密度泛函理论", "强场超快", "强场驱动", "强场驱动电荷转移", "晶格应变调控", "范德华异质双层", "高次谐波产生"]
 source_raw: "2026-2608.21493-all-optical-control-of-interfacial-polarization-in-mos2wse2.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -71,15 +71,6 @@ review_status: "pending"
 - arXiv ID：2608.21493
 - 蒸馏时间：2026-10-20T04:51:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场驱动电荷转移]]
-- [[晶格应变调控]]
-- [[范德华异质双层]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +87,17 @@ review_status: "pending"
 **适用边界**：摘要级（激光参数/'持久'极化寿命/crossover 场强阈值/应变具体条件均未给）；4× 放大的机制归因（轨道重叠/能带对齐/极化增强）需 DFT 佐证；type-I 系统的推广与温度效应未知；实验复现依赖 SHG/THz-emission 时域互补验证与应变平台合作。
 **代表作**：arXiv:2608.21493（纳入 general-mos2-20260905 提案）
 *方法卡回补 2026-10-20*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[含时密度泛函]]
+- [[实时含时密度泛函理论]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场驱动电荷转移]]
+- [[晶格应变调控]]
+- [[范德华异质双层]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

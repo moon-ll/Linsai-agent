@@ -2,9 +2,9 @@
 title: "反铁磁 CrSb 中非化学计量比对结构、输运与磁性的影响"
 type: "papers"
 created: "2026-10-11T12:01:27Z"
-updated: "2026-10-11T12:05:51Z"
+updated: "2026-10-26T10:57:58Z"
 tags: ["altermagnet", "CrSb", "off-stoichiometry", "ultrafast-magnetism", "order-parameter-readout"]
-related: ["altermagnetism", "arpes", "general-order-parameter-ultrafast-readout-20260727", "interstitial-defects", "non-equilibrium-order-parameter", "strong-field-THz-driving", "强场超快"]
+related: ["CrSb", "altermagnetism", "arpes", "general-order-parameter-ultrafast-readout-20260727", "interstitial-defects", "non-equilibrium-order-parameter", "strong-field-THz-driving", "强场超快", "自旋劈裂"]
 source_raw: "2025-650551-effect-of-off-stoichiometry-on-structural-transport-and-magn.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -47,17 +47,6 @@ review_status: "pending"
 - 关联项目：NSFC-强场超快
 - arXiv ID：650551
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[altermagnetism]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[interstitial-defects]]
-- [[non-equilibrium-order-parameter]]
-- [[strong-field-THz-driving]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +66,17 @@ review_status: "pending"
 **适用边界**：摘要级来源，温度区间/磁场范围/能隙数值/结构精修数据均未给出；2d 间隙 Cr 的浓度阈值（团簇主导磁响应的起始化学比）未知；低自旋团簇的飞秒-皮秒稳定性与强场 THz 可翻转性未测——泵浦-探测样品批次筛选前必须预表征化学比与无序度。
 **代表作**：DESY team (2025), Effect of off-stoichiometry on structural, transport and magnetic properties of altermagnetic CrSb（页面条目 650551）
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[altermagnetism]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[interstitial-defects]]
+- [[non-equilibrium-order-parameter]]
+- [[strong-field-THz-driving]]
+- [[强场超快]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

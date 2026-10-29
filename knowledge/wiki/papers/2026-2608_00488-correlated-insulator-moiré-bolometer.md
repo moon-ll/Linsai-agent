@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2608_00488-correlated-insulator-moiré-bolometer"
 type: "papers"
 created: "2026-08-30T08:32:53Z"
-updated: "2026-09-26T05:00:23Z"
+updated: "2026-10-29T04:55:31Z"
 tags: []
-related: ["2608.00488", "general-moire-strong-field-probe-20260726", "强场超快"]
+related: ["2608.00488", "A", "B", "general-moire-strong-field-probe-20260726", "强场超快", "阿秒瞬态吸收"]
 source_raw: "2026-2608.00488-correlated-insulator-moiré-bolometer.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:56Z"
 merged_from: ["wiki/papers/2608.00488.md"]
-
-
 ---
 
 # 魔角石墨烯关联绝缘相的远红外/THz 测辐射热计机制
@@ -143,13 +139,6 @@ merged_from: ["wiki/papers/2608.00488.md"]
 
 **全文缓存**：/tmp/paper_2608.pdf（正文+SI 完整PDF，25.5MB）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.00488]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -168,3 +157,14 @@ merged_from: ["wiki/papers/2608.00488.md"]
 **适用边界**：interband + ultrafast thermalization 与直接带内吸收两种微观路径均可解释 bolometric 信号（未区分）；NEP 与动态范围估算依赖平衡态 dV/dI 与热导提取（SI 口径）；外禀响应率受天线耦合限制；更大磁场/更低温度区间未扫；未展示时间分辨（崩塌动力学时标未测）。
 **代表作**：Elesin, Shilov, Kravtsov 等（新加坡国立，arXiv:2608.00488，37 页 20 图）。意义：首次用关联多体序本身（而非超导态或单粒子吸收）做 bolometer——'光子只需去稳定多体序'的响应原理；对莫尔强场探针课题：CI 的 THz 光致熔化是探测关联序参量的直接通道，双调制锁相 + Johnson 噪声测温的 UQ 流程可复用。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.00488]]
+- [[A]]
+- [[B]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

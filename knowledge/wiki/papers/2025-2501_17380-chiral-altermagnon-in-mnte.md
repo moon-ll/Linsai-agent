@@ -2,9 +2,9 @@
 title: "2025-2501_17380-chiral-altermagnon-in-mnte"
 type: "papers"
 created: "2026-08-29T03:17:30Z"
-updated: "2026-09-28T04:58:39Z"
+updated: "2026-10-26T10:57:06Z"
 tags: []
-related: ["2501.17380", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "贝里相位"]
+related: ["2501.17380", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "圆二色性", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "非线性光学"]
 source_raw: "2025-2501.17380-chiral-altermagnon-in-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,10 +127,17 @@ merged_from: ["wiki/papers/2501.17380.md"]
 ## 关联概念
 
 - [[2501.17380]]
+- [[CrSb]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

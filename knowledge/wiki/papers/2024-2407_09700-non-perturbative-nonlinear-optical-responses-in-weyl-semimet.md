@@ -2,9 +2,9 @@
 title: "Non-perturbative nonlinear optical responses in Weyl semimetals"
 type: "papers"
 created: "2026-10-18T18:51:37Z"
-updated: "2026-10-18T18:53:42Z"
+updated: "2026-10-26T04:57:10Z"
 tags: ["Weyl半金属", "高次谐波产生", "非微扰非线性光学", "强场超快", "type-II Weyl", "能带倾斜", "能带劈裂"]
-related: ["Weyl半金属", "type-II Weyl半金属", "三步模型", "偶次谐波", "反演对称性破缺", "强场超快", "能带工程", "非微扰HHG", "高次谐波产生"]
+related: ["TDSE", "Weyl semimetal", "Weyl半金属", "type-II Weyl半金属", "三步模型", "偶次谐波", "反演对称性破缺", "强场超快", "能带工程", "非微扰HHG", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2407.09700-non-perturbative-nonlinear-optical-responses-in-weyl-semimet.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -42,19 +42,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-18T18:51:37Z
 - 原始文献：Amar Bharti, Gopal Dixit, *Appl. Phys. Lett.* 125, 051104 (2024); arXiv:2407.09700
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Weyl半金属]]
-- [[type-II Weyl半金属]]
-- [[三步模型]]
-- [[偶次谐波]]
-- [[反演对称性破缺]]
-- [[强场超快]]
-- [[能带工程]]
-- [[非微扰HHG]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -65,3 +52,20 @@ review_status: "pending"
 **适用边界**：题录级（has_pdf=false、abstract 空）；type-II 增强幅度对场强/波长/节点间距/倾斜度的依赖与最优倾斜角未给出；偶次通道的带内 vs 带间归属未区分（椭圆/取向依赖可检验）；退相/散射/有限温多体效应未考虑；已发表于 Appl. Phys. Lett. 125, 051104 (2024)。
 **代表作**：arXiv:2407.09700（Bharti & Dixit, APL 125, 051104 (2024)）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[Weyl semimetal]]
+- [[Weyl半金属]]
+- [[type-II Weyl半金属]]
+- [[三步模型]]
+- [[偶次谐波]]
+- [[反演对称性破缺]]
+- [[强场超快]]
+- [[能带工程]]
+- [[非微扰HHG]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

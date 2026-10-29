@@ -2,9 +2,9 @@
 title: "🗺️ 论文库地图"
 type: "papers"
 created: "2026-09-25T15:55:16Z"
-updated: "2026-10-23T18:57:30Z"
+updated: "2026-10-29T04:55:40Z"
 tags: ["MOC", "论文库"]
-related: ["2025-2508_01975-diffusion-models-for-inverse-problems", "2026）", "All-In-All-Out Pyrochlore Iridates as Noncollinear Spin-Orbit Coupled Counterparts of Altermagnets", "All-electrical scheme for valley polarization in graphene", "Altermagnets中的自旋-轨道磁性", "Anisotropic light-electron-phonon coupling and ultrafast carrier separation in ferroelectric BaTiO3", "Autieri", "BSV驱动高次谐波产生中的传播效应——传播框架、相干长度极限与超Poisson光子统计保持", "Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式", "Bright isolated light pulses reaching 18 attoseconds from HHG driven by post-compressed Yb lasers", "Brzezicki", "Core-Level Spectroscopy Decodes Bond-Alternation Dynamics of Cyclo[18]Carbon", "Generation of isolated white-light attosecond pulses in solids", "MOC-HHG", "Magnetic reconstruction of the altermagnet alpha-MnTe(0001) surface driven by ligand holes", "Multiphoton Fingerprints of Altermagnetic Spin Splittings", "Noncollinear phase-matching of high harmonic generation in solids", "Two-magnon response from light scattering in altermagnets", "Valley polarization dynamics of photoinjected carriers at the band edge in room-temperature silicon studied by terahertz polarimetry", "W-PhysFNO: 高保真高次谐波代理建模——傅里叶神经算子结合高频加权损失", "_pdf-library", "briefing-index", "偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）", "拓扑边缘态", "拓扑边缘态的偶次谐波辐射——扩展SSH模型中的高次谐波选择规则", "精读笔记：电动虹膜主动调控发散高次谐波的XUV光子通量与谱分辨率——平面刻线反射光栅谱仪", "论文精读：二维d波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应（Bagheri", "论文精读：二维d波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应（Bagheri, Autieri, Brzezicki, 2026）", "高次谐波产生", "🗺️ HHG 知识地图"]
+related: ["2025-2508_01975-diffusion-models-for-inverse-problems", "2026）", "Active Control of Extreme Ultraviolet Photon Flux and Resolution with a Plane Ruled Reflection Grating Spectrometer that Measures Diverging High-Harmonics", "All-In-All-Out Pyrochlore Iridates as Noncollinear Spin-Orbit Coupled Counterparts of Altermagnets", "Altermagnets中的自旋-轨道磁性", "Anisotropic light-electron-phonon coupling and ultrafast carrier separation in ferroelectric BaTiO3", "Autieri", "BSV驱动高次谐波产生中的传播效应——传播框架、相干长度极限与超Poisson光子统计保持", "Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式", "Bright isolated light pulses reaching 18 attoseconds from HHG driven by post-compressed Yb lasers", "Brzezicki", "Core-Level Spectroscopy Decodes Bond-Alternation Dynamics of Cyclo[18]Carbon", "Generation of isolated white-light attosecond pulses in solids", "MOC-HHG", "Magnetic reconstruction of the altermagnet alpha-MnTe(0001) surface driven by ligand holes", "Multiphoton Fingerprints of Altermagnetic Spin Splittings", "Noncollinear phase-matching of high harmonic generation in solids", "SSH模型", "Two-magnon response from light scattering in altermagnets", "W-PhysFNO: 高保真高次谐波代理建模——傅里叶神经算子结合高频加权损失", "_pdf-library", "briefing-index", "bright squeezed vacuum", "偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）", "室温硅带边光注入载流子的谷极化动力学：THz 偏振测量研究", "拓扑边缘态", "拓扑边缘态的偶次谐波辐射——扩展SSH模型中的高次谐波选择规则", "石墨烯谷极化的全电学方案——精读笔记", "论文精读：二维d波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应（Bagheri", "论文精读：二维d波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应（Bagheri, Autieri, Brzezicki, 2026）", "谷极化", "高次谐波产生", "🗺️ HHG 知识地图"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.9
@@ -64,8 +64,8 @@ review_status: "pending"
 ## 最近入库（前 20）
 - [[2025-2508_01975-diffusion-models-for-inverse-problems]]
 - [[Anisotropic light-electron-phonon coupling and ultrafast carrier separation in ferroelectric BaTiO3]]
-- [[All-electrical scheme for valley polarization in graphene]]
-- [[Valley polarization dynamics of photoinjected carriers at the band edge in room-temperature silicon studied by terahertz polarimetry]]
+- [[石墨烯谷极化的全电学方案——精读笔记]]
+- [[室温硅带边光注入载流子的谷极化动力学：THz 偏振测量研究]]
 - [[Noncollinear phase-matching of high harmonic generation in solids]]
 - [[Bright isolated light pulses reaching 18 attoseconds from HHG driven by post-compressed Yb lasers]]
 - [[BSV驱动高次谐波产生中的传播效应——传播框架、相干长度极限与超Poisson光子统计保持]]
@@ -76,9 +76,9 @@ review_status: "pending"
 - [[拓扑边缘态的偶次谐波辐射——扩展SSH模型中的高次谐波选择规则]]
 - [[Magnetic reconstruction of the altermagnet alpha-MnTe(0001) surface driven by ligand holes]]
 - [[论文精读：二维d波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应（Bagheri, Autieri, Brzezicki, 2026）]]
-- [[精读笔记：电动虹膜主动调控发散高次谐波的XUV光子通量与谱分辨率——平面刻线反射光栅谱仪]]
+- [[Active Control of Extreme Ultraviolet Photon Flux and Resolution with a Plane Ruled Reflection Grating Spectrometer that Measures Diverging High-Harmonics]]
 - [[Altermagnets中的自旋-轨道磁性]]
-- [[偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）]]
+- [[偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）]]
 - [[Multiphoton Fingerprints of Altermagnetic Spin Splittings]]
 - [[Bright Squeezed Vacuum驱动HHG中高斯纠缠与非高斯性的涌现——XUV量子资源的新范式]]
 - [[All-In-All-Out Pyrochlore Iridates as Noncollinear Spin-Orbit Coupled Counterparts of Altermagnets]]
@@ -91,8 +91,8 @@ review_status: "pending"
 
 - [[2025-2508_01975-diffusion-models-for-inverse-problems]]
 - [[2026）]]
+- [[Active Control of Extreme Ultraviolet Photon Flux and Resolution with a Plane Ruled Reflection Grating Spectrometer that Measures Diverging High-Harmonics]]
 - [[All-In-All-Out Pyrochlore Iridates as Noncollinear Spin-Orbit Coupled Counterparts of Altermagnets]]
-- [[All-electrical scheme for valley polarization in graphene]]
 - [[Altermagnets中的自旋-轨道磁性]]
 - [[Anisotropic light-electron-phonon coupling and ultrafast carrier separation in ferroelectric BaTiO3]]
 - [[Autieri]]
@@ -106,17 +106,20 @@ review_status: "pending"
 - [[Magnetic reconstruction of the altermagnet alpha-MnTe(0001) surface driven by ligand holes]]
 - [[Multiphoton Fingerprints of Altermagnetic Spin Splittings]]
 - [[Noncollinear phase-matching of high harmonic generation in solids]]
+- [[SSH模型]]
 - [[Two-magnon response from light scattering in altermagnets]]
-- [[Valley polarization dynamics of photoinjected carriers at the band edge in room-temperature silicon studied by terahertz polarimetry]]
 - [[W-PhysFNO: 高保真高次谐波代理建模——傅里叶神经算子结合高频加权损失]]
 - [[_pdf-library]]
 - [[briefing-index]]
-- [[偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）]]
+- [[bright squeezed vacuum]]
+- [[偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）]]
+- [[室温硅带边光注入载流子的谷极化动力学：THz 偏振测量研究]]
 - [[拓扑边缘态]]
 - [[拓扑边缘态的偶次谐波辐射——扩展SSH模型中的高次谐波选择规则]]
-- [[精读笔记：电动虹膜主动调控发散高次谐波的XUV光子通量与谱分辨率——平面刻线反射光栅谱仪]]
+- [[石墨烯谷极化的全电学方案——精读笔记]]
 - [[论文精读：二维d波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应（Bagheri]]
 - [[论文精读：二维d波交磁体中交错自旋轨道耦合驱动的能带拓扑与磁光响应（Bagheri, Autieri, Brzezicki, 2026）]]
+- [[谷极化]]
 - [[高次谐波产生]]
 - [[🗺️ HHG 知识地图]]
 <!-- /linsai-wikilinks -->

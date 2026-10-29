@@ -2,9 +2,9 @@
 title: "2026-2606_02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro"
 type: "papers"
 created: "2026-08-29T07:00:18Z"
-updated: "2026-09-28T04:59:52Z"
+updated: "2026-10-26T10:58:38Z"
 tags: []
-related: ["arpes", "dmft", "强场超快", "莫尔超晶格"]
+related: ["CrSb", "arpes", "dmft", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2606.02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -72,14 +72,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[dmft]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -100,3 +92,17 @@ digest_level: "fulltext"
 **适用边界**：单粒子 DFT+U 只是局域 4f 的代理模型（Kondo 共振与频率依赖自旋劈裂谱函数需 DMFT）；实验动量分辨 ~0.003 Å⁻¹ 与有限 MDC 线宽使 ~5 meV 劈裂处于检测边缘（'未观测到'≠'不存在'）；表面态（Γ̄ 附近内层结构）与体信号需区分；宏观磁致各向异性（输运报道）与微观单粒子劈裂的关系仍开放。
 **代表作**：本页题录（arXiv 2606.02422，CeNiAsO 重费米子 p 波交磁 ARPES）。对强场探针的含义：平衡态巡游劈裂被关联压制 → 超快光泵浦调控 Kondo 屏蔽/c-f 杂化可能是放大此类信号的路径。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[arpes]]
+- [[dmft]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

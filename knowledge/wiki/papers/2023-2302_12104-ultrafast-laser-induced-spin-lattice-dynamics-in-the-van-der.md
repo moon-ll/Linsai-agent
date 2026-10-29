@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2023-2302_12104-ultrafast-laser-induced-spin-lattice-dynamics-in-the-van-der"
 type: "papers"
 created: "2026-09-26T22:40:07Z"
-updated: "2026-09-27T04:58:00Z"
+updated: "2026-10-24T10:55:58Z"
 tags: []
-related: ["MnPS3", "Ultrafast laser-induced spin-lattice dynamics in the van der Waals antiferromagnet CoPS3", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体"]
+related: ["MnPS3", "Ultrafast laser-induced spin-lattice dynamics in the van der Waals antiferromagnet CoPS3", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "反铁磁自旋电子学", "层间耦合", "强场驱动", "相干声子", "量子几何"]
 source_raw: "2023-2302.12104-ultrafast-laser-induced-spin-lattice-dynamics-in-the-van-der.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1063/5.0146128"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:42Z"
 merged_from: ["wiki/papers/2302.12104.md"]
-
-
-
 ---
 
 • # CoPS3 中超快激光诱导的自旋-晶格动力学（Khusyainov et al., 2023）
@@ -165,15 +159,6 @@ CoPS3 的 MLD 高达 30%，几乎是 FePS3 同类最大值的 10 倍，归因于
 
 笔记已保存到：/Users/ll/Desktop/hermes_workspace/sandbox/research-notes/general-berry-mnps3-rashba-20260816/2302.12104_notes.md
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[Ultrafast laser-induced spin-lattice dynamics in the van der Waals antiferromagnet CoPS3]]
-- [[dmft]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -195,3 +180,18 @@ CoPS3 的 MLD 高达 30%，几乎是 FePS3 同类最大值的 10 倍，归因于
 **适用边界**：理论要求相干自旋动力学 l 被激发但实验未观测到（与磁同构的 NiPS₃/MnPS₃ 已有观测反差——首要开放问题，建议时域 THz 光谱澄清）；U、β 在 0.87 eV 最大化的微观起源未定标；MLD 伴生线性双折射压低偏振旋转测量效率（30% MLD 仅对应约 13° 旋转）；体材料堆叠层沿 a 轴位移破坏单层六重对称——T_N 以上 MLD 不完全消失（单层可消除）；二温度模型仅适用无自由电子绝缘体（金属自由电子另提两个量级）；强磁致伸缩体系 MLD 未必严格 ∝L²；Kitaev 相互作用是否参与未确认。
 **代表作**：Khusyainov et al., APL Materials 11, 071104 (2023), arXiv:2302.12104（Radboud 主导）；Zhang et al., Nano Lett. 21, 6938 (2021)（XPS₃ 家族 MLD）；Disa et al., Nat. Phys. 16, 937 (2020)（红外共振驱动声子范式）；关联课题 general-berry-mnps3-rashba-20260816
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[Ultrafast laser-induced spin-lattice dynamics in the van der Waals antiferromagnet CoPS3]]
+- [[dmft]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[反铁磁自旋电子学]]
+- [[层间耦合]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

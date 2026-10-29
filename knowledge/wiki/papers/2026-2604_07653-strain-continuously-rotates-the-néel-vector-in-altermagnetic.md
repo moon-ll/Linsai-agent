@@ -2,9 +2,9 @@
 title: "应变连续旋转反铁磁MnTe中的Néel矢量"
 type: "papers"
 created: "2026-10-11T18:53:05Z"
-updated: "2026-10-12T04:53:46Z"
+updated: "2026-10-26T10:58:24Z"
 tags: ["反铁磁", "altern磁体", "MnTe", "应变调控", "Néel矢量", "磁光测量", "强场超快"]
-related: ["alternmagnetism", "magneto-optical Kerr effect", "spin-orbit torque", "strain engineering", "ultrafast spin dynamics", "交变磁体", "强场超快"]
+related: ["alternmagnetism", "magneto-optical Kerr effect", "spin-orbit torque", "strain engineering", "ultrafast spin dynamics", "交变磁体", "圆二色性", "强场超快", "相干声子", "自旋劈裂", "非线性光学"]
 source_raw: "2026-2604.07653-strain-continuously-rotates-the-néel-vector-in-altermagnetic.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -83,5 +83,9 @@ review_status: "pending"
 - [[strain engineering]]
 - [[ultrafast spin dynamics]]
 - [[交变磁体]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[相干声子]]
+- [[自旋劈裂]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

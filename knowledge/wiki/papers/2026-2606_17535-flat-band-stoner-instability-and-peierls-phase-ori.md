@@ -2,9 +2,9 @@
 title: "2026-2606_17535-flat-band-stoner-instability-and-peierls-phase-ori"
 type: "papers"
 created: "2026-08-29T18:13:43Z"
-updated: "2026-10-23T18:56:57Z"
+updated: "2026-10-25T19:03:52Z"
 tags: []
-related: ["dmft", "反常霍尔效应", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "dmft", "反常霍尔效应", "强场驱动", "能谷极化", "莫尔超晶格", "谷极化", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.17535-flat-band-stoner-instability-and-peierls-phase-ori.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -125,9 +125,14 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[dmft]]
 - [[反常霍尔效应]]
+- [[强场驱动]]
+- [[能谷极化]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

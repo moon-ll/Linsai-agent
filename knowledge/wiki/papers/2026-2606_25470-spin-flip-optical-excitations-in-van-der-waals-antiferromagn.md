@@ -2,9 +2,9 @@
 title: "CrPS4 中自旋翻转光激发：双轴反铁磁结构中的线性 Zeeman 劈裂"
 type: "papers"
 created: "2026-09-30T10:50:37Z"
-updated: "2026-09-30T10:53:22Z"
+updated: "2026-10-26T04:58:39Z"
 tags: ["反铁磁", "范德华磁体", "自旋翻转", "光学激发", "CrPS4", "Zeeman劈裂"]
-related: ["MnPS3", "NSFC-强场超快", "general-berry-mnps3-rashba-20260816", "光致自旋动力学", "双轴反铁磁", "强场超快", "强场超快光学", "范德华磁性"]
+related: ["MnPS3", "NSFC-强场超快", "general-berry-mnps3-rashba-20260816", "光致自旋动力学", "双轴反铁磁", "圆二色性", "强场超快", "强场超快光学", "范德华磁性"]
 source_raw: "2026-2606.25470-spin-flip-optical-excitations-in-van-der-waals-antiferromagn.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -58,18 +58,6 @@ review_status: "pending"
 - 原始材料：2026-2606.25470-spin-flip-optical-excitations-in-van-der-waals-antiferromagn.md
 - 蒸馏时间：2026-09-30T10:50:37Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[NSFC-强场超快]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[光致自旋动力学]]
-- [[双轴反铁磁]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[范德华磁性]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +75,17 @@ review_status: "pending"
 **适用边界**：摘要级 metadata：温度/磁场范围/激光波长/激发功率/层数均未给出；'线性劈裂⇒双轴'判据的充分性存疑（线性系数受 g 因子、各向异性场 H_A、交换场 H_E 复杂组合控制，是否对已知单轴 AFM 做对照未核实）；光学'自旋翻转'可能混合激子-磁振子束缚态/单磁振子/双磁振子成分（偏振/磁场极化依赖分离未见）；激发机制大概率为弱场单光子/近共振，与非微扰强场路线机制不同（引用时须区分）。
 **代表作**：CrPS₄ 自旋翻转光激发线性 Zeeman 劈裂（本文，arXiv 2606.25470，摘要级）；与 MnPS₃（Mn²⁺ 3d⁵ S=5/2 弱 SOC）构成 Cr³⁺ 3d³ S=3/2 强 SOC 的跨材料对照对。
 *方法卡回补 2026-09-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[NSFC-强场超快]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[光致自旋动力学]]
+- [[双轴反铁磁]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[范德华磁性]]
+<!-- /linsai-wikilinks -->

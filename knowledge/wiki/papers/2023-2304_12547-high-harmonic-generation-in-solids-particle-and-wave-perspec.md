@@ -1,21 +1,17 @@
 ---
-
-
 title: "2023-2304_12547-high-harmonic-generation-in-solids-particle-and-wave-perspec"
 type: "papers"
 created: "2026-08-29T15:41:07Z"
-updated: "2026-09-26T04:58:03Z"
+updated: "2026-10-24T10:56:00Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "强场超快"]
+related: ["三步模型", "固体高次谐波", "强场超快", "强场驱动", "阿秒科学"]
 source_raw: "2023-2304.12547-high-harmonic-generation-in-solids-particle-and-wave-perspec.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -59,13 +55,6 @@ digest_level: "abstract"
   - 原始材料：2023-2304.12547-high-harmonic-generation-in-solids-particle-and-wave-perspec.md
   - 蒸馏时间：2026-08-29T15:40:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +71,13 @@ digest_level: "abstract"
 **适用边界**：理论综述（摘要级页面），Huygens-Fresnel 波动图像在具体材料体系/实验观测量上的系统定量方法论是否形成未确认；粒子图像 vs 波动图像的适用参数区间（波长/强度/能带结构切换边界）未给；带间电流主导论断的普适性（特定波段/材料是否需重新审视）未验证。
 **代表作**：华科陆培祥团队, 固体高次谐波：粒子图像与波动观点（理论综述，arXiv:2304.12547，2023）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

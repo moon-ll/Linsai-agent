@@ -1,24 +1,18 @@
 ---
-
-
 title: "精读笔记：Mott绝缘体量子光学HHG中激子增强的压缩光产生（Lange, Hansen & Madsen, arXiv:2503.15932）"
 type: "papers"
 created: "2026-08-15T20:24:38Z"
-updated: "2026-09-26T04:58:39Z"
+updated: "2026-10-26T10:57:12Z"
 tags: ["高次谐波", "squeezed-light", "Mott-insulator", "exciton", "quantum-optics", "强场超快", "非经典光"]
-related: ["2503.15932", "BSV驱动HHG", "Hubbard模型", "doublon-holon动力学", "general-quantum-geometry-inversion-20260726", "关联电子体系", "压缩态测量", "固态HHG"]
+related: ["2503.15932", "BSV驱动HHG", "Hubbard模型", "bright squeezed vacuum", "doublon-holon动力学", "general-quantum-geometry-inversion-20260726", "关联电子体系", "压缩态", "压缩态测量", "固态HHG", "有限尺寸效应"]
 source_raw: "2025-2503.15932-excitonic-enhancement-of-squeezed-light-in-quantum-optical-h.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:30Z"
 merged_from: ["wiki/papers/2503.15932.md"]
-
-
 ---
 
 # 精读笔记：Excitonic Enhancement of Squeezed Light in Quantum-Optical High-Harmonic Generation from a Mott Insulator
@@ -106,18 +100,6 @@ merged_from: ["wiki/papers/2503.15932.md"]
 
 **来源**: arXiv:2503.15932, Lange, Hansen & Madsen (Aarhus University, 2025)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2503.15932]]
-- [[BSV驱动HHG]]
-- [[Hubbard模型]]
-- [[doublon-holon动力学]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[关联电子体系]]
-- [[压缩态测量]]
-- [[固态HHG]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -137,3 +119,19 @@ merged_from: ["wiki/papers/2503.15932.md"]
 **适用边界**：L=8 小系统（压缩强度远小于千原子相干假设值）；⚠️ 原始材料为存根条目，部分内容基于 Madsen 组系列工作推断（具体参数需核原文）；1D 理想化模型（3D 真实材料如 Ni 链/Kitaev 模型推广未做）；相干态驱动（BSV 驱动增强未做）；激子-光子纠缠品质未量化。
 **代表作**：Lange, Hansen & Madsen, Excitonic Enhancement of Squeezed Light in Quantum-Optical High-Harmonic Generation From a Mott Insulator（arXiv:2503.15932）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2503.15932]]
+- [[BSV驱动HHG]]
+- [[Hubbard模型]]
+- [[bright squeezed vacuum]]
+- [[doublon-holon动力学]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[关联电子体系]]
+- [[压缩态]]
+- [[压缩态测量]]
+- [[固态HHG]]
+- [[有限尺寸效应]]
+<!-- /linsai-wikilinks -->

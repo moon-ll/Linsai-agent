@@ -2,9 +2,9 @@
 title: "2024-2412_08881-ultrafast-quantum-light-uncertainty-dynamics-in-real-time"
 type: "papers"
 created: "2026-08-29T05:50:27Z"
-updated: "2026-09-28T04:58:34Z"
+updated: "2026-10-29T04:55:14Z"
 tags: []
-related: ["波形控制", "相位匹配", "莫尔超晶格", "量子度规"]
+related: ["A", "B", "亮压缩真空", "压缩态", "强场驱动", "明亮压缩真空", "波形控制", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学"]
 source_raw: "2024-2412.08881-ultrafast-quantum-light-uncertainty-dynamics-in-real-time.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,8 +109,17 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[A]]
+- [[B]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
 - [[波形控制]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

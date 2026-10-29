@@ -2,9 +2,9 @@
 title: "2024-2411_11591-ultrafast-room-temperature-valley-manipulation-in-silicon-an"
 type: "papers"
 created: "2026-09-27T00:09:04Z"
-updated: "2026-10-22T18:56:14Z"
+updated: "2026-10-25T18:59:10Z"
 tags: []
-related: ["能谷电子学"]
+related: ["强场驱动", "能谷极化", "能谷电子学", "谷极化", "量子几何"]
 source_raw: "2024-2411.11591-ultrafast-room-temperature-valley-manipulation-in-silicon-an.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -134,5 +134,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场驱动]]
+- [[能谷极化]]
 - [[能谷电子学]]
+- [[谷极化]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2602_22599-ab-initio-study-of-high-harmonic-generation-from-fullerenes"
 type: "papers"
 created: "2026-09-26T11:47:00Z"
-updated: "2026-09-28T10:52:52Z"
+updated: "2026-10-25T19:02:46Z"
 tags: []
-related: ["2602.22599", "三步模型", "强关联体系", "高次谐波产生"]
+related: ["2602.22599", "TDDFT", "三步模型", "含时密度泛函", "强关联体系", "强场驱动", "量子几何", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2602.22599-ab-initio-study-of-high-harmonic-generation-from-fullerenes.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,7 +88,13 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2602.22599]]
+- [[TDDFT]]
 - [[三步模型]]
+- [[含时密度泛函]]
 - [[强关联体系]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

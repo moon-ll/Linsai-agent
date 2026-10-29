@@ -1,20 +1,16 @@
 ---
-
 title: "α-MnTe中飞秒激光诱导的电荷-晶格-自旋协同超快开关"
 type: "papers"
 created: "2026-09-27T10:50:59Z"
-updated: "2026-09-27T10:54:54Z"
+updated: "2026-10-26T10:57:36Z"
 tags: ["altermagnet", "MnTe", "ultrafast-switching", "time-resolved-birefringence", "ultrafast-magnetism", "cooperative-order", "NSFC-强场超快"]
-related: ["pump-probe", "交变磁体", "光致相变", "强场超快", "强场超快光学", "时间分辨双折射", "时间分辨反射率", "超快自旋动力学"]
+related: ["pump-probe", "交变磁体", "光致相变", "强场电离", "强场超快", "强场超快光学", "时间分辨双折射", "时间分辨反射率", "自旋劈裂", "超快自旋动力学"]
 source_raw: "2025-2509.11722-ultrafast-cooperative-electronic-structural-and-magnetic-swi.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # α-MnTe中飞秒激光诱导的电荷-晶格-自旋协同超快开关
@@ -56,18 +52,6 @@ review_status: "pending"
 - 原始材料：2025-2509.11722-ultrafast-cooperative-electronic-structural-and-magnetic-swi.md
 - 蒸馏时间：2026-09-27T10:50:59Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[交变磁体]]
-- [[光致相变]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[时间分辨双折射]]
-- [[时间分辨反射率]]
-- [[超快自旋动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +62,18 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（70 行），激光波长/脉宽/通量均未给出（摘要仅推测近红外 ~50 fs 量级）；不虚构参数。
 **代表作**：本文（arXiv:2509.11722）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[交变磁体]]
+- [[光致相变]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[时间分辨双折射]]
+- [[时间分辨反射率]]
+- [[自旋劈裂]]
+- [[超快自旋动力学]]
+<!-- /linsai-wikilinks -->

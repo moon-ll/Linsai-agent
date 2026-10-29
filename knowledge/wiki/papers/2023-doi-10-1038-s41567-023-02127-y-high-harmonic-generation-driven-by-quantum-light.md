@@ -2,9 +2,9 @@
 title: "2023-doi-10-1038-s41567-023-02127-y-high-harmonic-generation-driven-by-quantum-light"
 type: "papers"
 created: "2026-09-26T15:08:24Z"
-updated: "2026-10-17T10:53:43Z"
+updated: "2026-10-26T10:56:33Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "压缩态", "强场超快", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2023-doi-10-1038-s41567-023-02127-y-high-harmonic-generation-driven-by-quantum-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,6 +77,9 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[压缩态]]
 - [[强场超快]]
+- [[量子几何]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field"
 type: "papers"
 created: "2026-10-20T10:52:22Z"
-updated: "2026-10-20T10:54:52Z"
+updated: "2026-10-25T18:57:28Z"
 tags: ["强场超快光学", "高次谐波产生", "莫尔材料", "双层石墨烯"]
-related: ["全光学表征", "去相干时间 T2", "层间跃迁衰减长度", "强场超快", "莫尔材料强场探测", "高次谐波产生"]
+related: ["全光学表征", "去相干时间 T2", "层间耦合", "层间跃迁衰减长度", "强场超快", "强场超快探测", "莫尔材料强场探测", "高次谐波产生"]
 source_raw: "2021-2104.03311-high-order-harmonic-generation-from-twisted-bilayer-graphene.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -85,16 +85,6 @@ review_status: "pending"
 - 原始材料：2021-2104.03311-high-order-harmonic-generation-from-twisted-bilayer-graphene.md
 - 蒸馏时间：2026-10-20T10:52:22Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[全光学表征]]
-- [[去相干时间 T2]]
-- [[层间跃迁衰减长度]]
-- [[强场超快]]
-- [[莫尔材料强场探测]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +95,16 @@ review_status: "pending"
 **适用边界**：纯理论模拟（无实验验证）；紧束缚模型具体形式/层间跃迁参数/激光条件/谐波阶数未给；层间跃迁衰减长度与 T₂ 的唯一可辨识性未证明（二者对观测量的影响可能相似）；真实 tBLG 的无序/有限尺寸/衬底影响待评估；角度特征约 10° 的物理含义（角度变量定义与扫描范围）需核对。
 **代表作**：arXiv:2104.03311
 *方法卡回补 2026-10-20*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[全光学表征]]
+- [[去相干时间 T2]]
+- [[层间耦合]]
+- [[层间跃迁衰减长度]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[莫尔材料强场探测]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

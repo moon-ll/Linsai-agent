@@ -2,9 +2,9 @@
 title: "贝叶斯工作流在意外险风险证券化中的应用——一篇方法论文献的笔记"
 type: "papers"
 created: "2026-10-18T18:52:12Z"
-updated: "2026-10-18T18:53:42Z"
+updated: "2026-10-26T18:54:46Z"
 tags: ["贝叶斯工作流", "SBC校准", "方法论", "统计推断", "跨学科启发"]
-related: ["先验预测检验", "基于模拟的校准（SBC）", "强场实验的不确定性传播", "强场超快", "贝叶斯工作流（Gelman-Vehtari）"]
+related: ["TDSE", "先验预测检验", "基于模拟的校准（SBC）", "强场实验的不确定性传播", "强场超快", "贝叶斯反演", "贝叶斯工作流（Gelman-Vehtari）"]
 source_raw: "2024-2407.14666-a-bayesian-workflow-for-securitizing-casualty-insurance-risk.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -54,15 +54,6 @@ review_status: "pending"
 - 原始材料：2024-2407.14666-a-bayesian-workflow-for-securitizing-casualty-insurance-risk.md
 - 蒸馏时间：2026-10-18T18:52:12Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[先验预测检验]]
-- [[基于模拟的校准（SBC）]]
-- [[强场实验的不确定性传播]]
-- [[强场超快]]
-- [[贝叶斯工作流（Gelman-Vehtari）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -73,3 +64,15 @@ review_status: "pending"
 **适用边界**：应用领域为保险精算而非物理——迁移到强场数据反演（TDSE/SFA 拟合的 SBC 自检、实验前先验预测预演）仅是页面作者的方法学类比，未经实现验证；摘要级（先验族/似然/损失函数设定未读）；SBC 对哪些参数最敏感未明；代码可得性未确认。
 **代表作**：arXiv:2407.14666（Klein et al., 2024）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[先验预测检验]]
+- [[基于模拟的校准（SBC）]]
+- [[强场实验的不确定性传播]]
+- [[强场超快]]
+- [[贝叶斯反演]]
+- [[贝叶斯工作流（Gelman-Vehtari）]]
+<!-- /linsai-wikilinks -->

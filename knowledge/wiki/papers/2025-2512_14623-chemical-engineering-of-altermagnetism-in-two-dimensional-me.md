@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2512_14623-chemical-engineering-of-altermagnetism-in-two-dimensional-me"
 type: "papers"
 created: "2026-08-29T02:21:07Z"
-updated: "2026-09-12T04:55:57Z"
+updated: "2026-10-26T10:57:54Z"
 tags: []
-related: ["arpes"]
+related: ["arpes", "强场驱动", "磁振子-声子耦合", "自旋劈裂", "超快自旋动力学", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-2512.14623-chemical-engineering-of-altermagnetism-in-two-dimensional-me.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Chemical Engineering of Altermagnetism in Two-Dimensional Metal-Organic Frameworks：二维金属有机框架中交变磁性的化学工程
@@ -117,11 +113,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -139,3 +130,16 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法链（各 MOF 化学方案 results 在正文）；六链计算量大（每配体系重复）；Boltzmann 单一 τ=10 fs 近似。
 **代表作**：本文（arXiv:2512.14623）；工具链：VASP+HSE06+SIESTA+TB2J+Gaussian09+ phonopy/AIMD
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[强场驱动]]
+- [[磁振子-声子耦合]]
+- [[自旋劈裂]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

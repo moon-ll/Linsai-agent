@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2509_12483-benchmarking-physics-informed-neural-networks-and-boundary-e"
 type: "papers"
 created: "2026-09-27T01:02:47Z"
-updated: "2026-09-27T04:58:26Z"
+updated: "2026-10-24T10:58:24Z"
 tags: []
-related: ["强场超快", "相位匹配"]
+related: ["强场超快", "强场驱动", "相位匹配", "量子几何"]
 source_raw: "2025-2509.12483-benchmarking-physics-informed-neural-networks-and-boundary-e.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # PINN 与边界元方法在波散射问题上的基准对比：精度–效率权衡
@@ -91,12 +87,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +103,12 @@ digest_level: "fulltext"
 **适用边界**：精度受边界离散密度控制；页面提取限 BEM 卡（PINN 侧配置在后续小节）；无界域散射为 BEM 天然优势域。
 **代表作**：本文（arXiv:2509.12483）；BEM 基线：Kirkup (2016)；Chandler-Wilde et al. (2007/2012)
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

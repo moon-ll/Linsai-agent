@@ -2,9 +2,9 @@
 title: "2024-doi-10-1364-oe-581998-neural-network-assisted-denoising-in-attosecond-transient-ab"
 type: "papers"
 created: "2026-09-26T14:21:38Z"
-updated: "2026-10-03T10:55:30Z"
+updated: "2026-10-24T10:57:08Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "瞬态吸收光谱"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "瞬态吸收光谱", "瞬态量子相位", "阿秒瞬态吸收"]
 source_raw: "2024-doi-10-1364-oe-581998-neural-network-assisted-denoising-in-attosecond-transient-ab.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,4 +77,6 @@ digest_level: "abstract"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]
 - [[瞬态吸收光谱]]
+- [[瞬态量子相位]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

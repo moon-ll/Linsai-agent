@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2603_01315-intermodal-entanglement-in-a-quantum-optical-model-of-hhg-du"
 type: "papers"
 created: "2026-09-18T10:51:50Z"
-updated: "2026-09-26T04:59:40Z"
+updated: "2026-10-26T10:58:17Z"
 tags: []
-related: ["2603.01315", "general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "量子几何反演", "高次谐波产生"]
+related: ["2603.01315", "Berry 曲率", "TDDFT", "general-quantum-geometry-inversion-20260726", "压缩态", "强场电离", "强场超快", "相位匹配", "量子几何", "量子几何反演", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2603.01315-intermodal-entanglement-in-a-quantum-optical-model-of-hhg-du.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["10.48550/arXiv.2603.01315"]
 digest_level: "abstract"
 updated_at: "2026-09-25T15:43:21Z"
 merged_from: ["wiki/papers/2603.01315.md"]
-
-
 ---
 
 • ---
@@ -140,16 +136,6 @@ HHG 不仅用于产生阿秒脉冲，也被视为产生具有复杂量子特性�
 - **意义**：为阿秒量子光源、基于测量的量子计算提供普适理论基础
 - **局限**：仅二阶微扰、材料细节忽略、与实验定量比对尚未完成
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.01315]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -160,3 +146,20 @@ HHG 不仅用于产生阿秒脉冲，也被视为产生具有复杂量子特性�
 **适用边界**：页面提取限方法框架（纠缠度数值在结果）；χ_n 简化不含微观机制；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2603.01315）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.01315]]
+- [[Berry 曲率]]
+- [[TDDFT]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[压缩态]]
+- [[强场电离]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

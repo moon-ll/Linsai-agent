@@ -1,10 +1,10 @@
 ---
 title: "高次谐波产生中半经典图像的局限"
-type: "paperscreated: \\\"2026-10-21T18:54:19Z"
+type: "paperscreated: \\\\\"2026-10-21T18:54:19Z"
 created: "2026-10-21T18:54:55Z"
-updated: "2026-10-21T18:54:55Z"
+updated: "2026-10-24T04:55:46Z"
 tags: ["高次谐波产生", "强场超快光学", "半经典模型", "量子修正"]
-related: ["HHG三步模型", "SFA框架", "三步模型", "强场光学", "强场超快", "超快光学", "高次谐波产生"]
+related: ["HHG三步模型", "SFA框架", "三步模型", "强场光学", "强场超快", "强场驱动", "超快光学", "高次谐波产生"]
 source_raw: "2023-2308.15087-on-the-limitations-of-the-semi-classical-picture-in-high-har.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,17 +70,6 @@ review_status: "pending"
 - 原始材料：2023-2308.15087-on-the-limitations-of-the-semi-classical-picture-in-high-har.md
 - 蒸馏时间：2026-10-21T18:54:19Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG三步模型]]
-- [[SFA框架]]
-- [[三步模型]]
-- [[强场光学]]
-- [[强场超快]]
-- [[超快光学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +80,16 @@ review_status: "pending"
 **适用边界**：摘要级信息：具体针对的量子效应环节（波包/相互作用时间/轨迹分离/相干性）、修正幅度与参数区间均未给出；'局限'不等于模型失效，评价应落到具体可观测量。
 **代表作**：On the limitations of the semi-classical picture in HHG（arXiv:2308.15087）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[HHG三步模型]]
+- [[SFA框架]]
+- [[三步模型]]
+- [[强场光学]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[超快光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

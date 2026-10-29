@@ -2,9 +2,9 @@
 title: "Orientation-dependent high harmonic generation in ZnO"
 type: "papers"
 created: "2026-10-11T04:51:14Z"
-updated: "2026-10-11T04:54:06Z"
+updated: "2026-10-25T19:05:44Z"
 tags: ["HHG", "ZnO", "晶体取向依赖", "中红外驱动", "多带各向异性", "ELI-ALPS"]
-related: ["general-houston-kronig-penney-landau-zener-20261004", "中红外强场驱动", "固体高次谐波", "固体高次谐波产生", "多带效应", "晶体取向依赖 HHG", "高次谐波产生"]
+related: ["Berry 曲率", "TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "中红外强场驱动", "固体高次谐波", "固体高次谐波产生", "多带效应", "强场驱动", "晶体取向依赖 HHG", "高次谐波产生"]
 source_raw: "2026-doi-10-1007-s00340-026-08680-7-orientation-dependent-high-harmonic-generation-in-zno.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -56,17 +56,6 @@ review_status: "pending"
 - 原始材料：2026-doi-10-1007-s00340-026-08680-7-orientation-dependent-high-harmonic-generation-in-zno.md
 - 蒸馏时间：2026-10-11T04:51:14Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-houston-kronig-penney-landau-zener-20261004]]
-- [[中红外强场驱动]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[多带效应]]
-- [[晶体取向依赖 HHG]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +75,18 @@ review_status: "pending"
 **适用边界**：摘要级来源，驱动场强/谐波阶范围未给出；四重归因是否唯一未排除（表面-体贡献相消、切变分量、椭偏选择定则等替代解释）；(0001) 极性面的表面态贡献是否受控未披露；理论计算是否含 SOC/杂化泛函未明，'六角预言'本身可能跑偏。
 **代表作**：ELI-ALPS team, Applied Physics B (2026), doi:10.1007/s00340-026-08680-7, Orientation-dependent high harmonic generation in ZnO
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[TDDFT]]
+- [[general-houston-kronig-penney-landau-zener-20261004]]
+- [[中红外强场驱动]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[多带效应]]
+- [[强场驱动]]
+- [[晶体取向依赖 HHG]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

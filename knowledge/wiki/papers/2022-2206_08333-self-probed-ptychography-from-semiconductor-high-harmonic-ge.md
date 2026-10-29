@@ -2,9 +2,9 @@
 title: "2022-2206_08333-self-probed-ptychography-from-semiconductor-high-harmonic-ge"
 type: "papers"
 created: "2026-09-27T03:06:00Z"
-updated: "2026-10-23T18:55:54Z"
+updated: "2026-10-25T18:57:36Z"
 tags: []
-related: ["光致相变", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "贝里联络", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["transient quantum phase", "光致相变", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "莫尔超晶格", "贝里联络", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.08333-self-probed-ptychography-from-semiconductor-high-harmonic-ge.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,12 +117,15 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[transient quantum phase]]
 - [[光致相变]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
 - [[贝里联络]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

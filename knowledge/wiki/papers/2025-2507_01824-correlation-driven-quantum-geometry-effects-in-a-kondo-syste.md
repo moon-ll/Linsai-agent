@@ -2,9 +2,9 @@
 title: "关联驱动的Kondo体系中量子几何效应"
 type: "papers"
 created: "2026-10-15T04:53:10Z"
-updated: "2026-10-17T10:53:57Z"
+updated: "2026-10-24T10:58:04Z"
 tags: ["Kondo晶格", "量子度规", "三阶非线性输运", "关联电子", "量子几何", "反铁磁", "FeTe"]
-related: ["general-quantum-geometry-inversion-20260726", "关联驱动量子几何", "反铁磁FeTe", "强场超快", "量子几何反演", "量子度规", "量子度规四极矩", "非线性霍尔效应"]
+related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "关联驱动量子几何", "反铁磁FeTe", "强场超快", "强场驱动", "量子几何", "量子几何反演", "量子度规", "量子度规四极矩", "阿秒瞬态吸收", "非线性霍尔效应"]
 source_raw: "2025-2507.01824-correlation-driven-quantum-geometry-effects-in-a-kondo-syste.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -82,12 +82,16 @@ Liu 等人 2025 年这篇工作（arXiv:2507.01824）正好落在我最近集中
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[关联驱动量子几何]]
 - [[反铁磁FeTe]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子度规]]
 - [[量子度规四极矩]]
+- [[阿秒瞬态吸收]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

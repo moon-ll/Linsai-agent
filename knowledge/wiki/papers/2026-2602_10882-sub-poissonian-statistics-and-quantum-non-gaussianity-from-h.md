@@ -2,9 +2,9 @@
 title: "2026-2602_10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h"
 type: "papers"
 created: "2026-09-26T11:08:16Z"
-updated: "2026-09-28T04:59:31Z"
+updated: "2026-10-25T19:02:40Z"
 tags: []
-related: ["强场超快", "量子几何反演", "量子度规", "高次谐波产生"]
+related: ["压缩真空态", "层间耦合", "强场超快", "强场驱动", "量子几何", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "2026-2602.10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,7 +128,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[压缩真空态]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子度规]]
 - [[高次谐波产生]]

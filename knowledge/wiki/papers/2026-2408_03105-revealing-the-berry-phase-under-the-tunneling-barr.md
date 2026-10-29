@@ -2,9 +2,9 @@
 title: "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）"
 type: "papers"
 created: "2026-08-15T19:01:20Z"
-updated: "2026-09-28T04:59:20Z"
+updated: "2026-10-25T19:02:10Z"
 tags: ["HHG光谱学", "贝里相位", "固态强场物理", "隧穿动力学", "非厄米系统", "双色场调控", "阿秒计量"]
-related: ["2408.03105", "2606.02238", "2608.16020", "Berry curvature", "Revealing the Berry phase under the tunneling barrier", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "general-bsv-driven-hhg-quantum-20260726", "non-Hermitian topology", "quantum metric", "solid-state HHG", "two-color field control", "三步模型", "强场超快", "拓扑绝缘体", "有限动量电子位置理论", "波形控制", "规范不变性", "超越局域 Berry 几何：第一性原理有限动量电子位置理论", "量子度规", "隧穿时间"]
+related: ["2408.03105", "2606.02238", "2608.16020", "Berry curvature", "Berry 曲率", "Revealing the Berry phase under the tunneling barrier", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "TDDFT", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "non-Hermitian topology", "quantum metric", "solid-state HHG", "two-color field control", "三步模型", "强场超快", "拓扑绝缘体", "有限动量电子位置理论", "波形控制", "规范不变性", "超越局域 Berry 几何：第一性原理有限动量电子位置理论", "量子几何", "量子度规", "阿秒脉冲串", "隧穿时间"]
 source_raw: "2026-2408.03105-revealing-the-berry-phase-under-the-tunneling-barr.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -127,6 +127,17 @@ Gap: Berry 相位通常在闭合回路实参数空间中定义(实数值), 开�
 - [arXiv 2408.03105](https://arxiv.org/abs/2408.03105)
 - 导入自 hermes 深度分析（2026-09-10T04:40:51Z）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：隧穿势垒下 Berry 相位的揭示：双色场势垒调制术（I_sum 探虚扰动 + H14/H11 比值 + 角×延迟 2D 谱）
+
+**原理**：双色场势垒调制术：基频+SH 双色延迟扫描以阿秒精度操纵隧穿势垒高度，谐波振荡直接读出势垒调制虚分量；相邻奇偶谐波求和 I_sum∝σ_i(τ)（归一化+去 DC）直接测虚 Berry 相位抑制/放大（无需波包层析）；谐波段比值 H14/H11 消公共因子得 tanh(γ_i^B) 型纯几何量；晶体旋转×双色延迟二维扫描分辨几何量的动量空间各向异性。核心：开放系统复几何相位——虚分量规范无关（无需闭合回路）、对 Berry 曲率与量子度规均有贡献。
+
+**适用边界**：页面提取限方法与结论概览（详细模拟参数在原文）。
+**代表作**：本文（arXiv:2408.03105）
+*方法卡回补 2026-09-28*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -134,8 +145,11 @@ Gap: Berry 相位通常在闭合回路实参数空间中定义(实数值), 开�
 - [[2606.02238]]
 - [[2608.16020]]
 - [[Berry curvature]]
+- [[Berry 曲率]]
 - [[Revealing the Berry phase under the tunneling barrier]]
 - [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
+- [[TDDFT]]
+- [[TDSE]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[non-Hermitian topology]]
 - [[quantum metric]]
@@ -148,16 +162,8 @@ Gap: Berry 相位通常在闭合回路实参数空间中定义(实数值), 开�
 - [[波形控制]]
 - [[规范不变性]]
 - [[超越局域 Berry 几何：第一性原理有限动量电子位置理论]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒脉冲串]]
 - [[隧穿时间]]
 <!-- /linsai-wikilinks -->
-
-## 研究方法（方法卡）
-<!-- methods-backfill:v1 -->
-**方法**：隧穿势垒下 Berry 相位的揭示：双色场势垒调制术（I_sum 探虚扰动 + H14/H11 比值 + 角×延迟 2D 谱）
-
-**原理**：双色场势垒调制术：基频+SH 双色延迟扫描以阿秒精度操纵隧穿势垒高度，谐波振荡直接读出势垒调制虚分量；相邻奇偶谐波求和 I_sum∝σ_i(τ)（归一化+去 DC）直接测虚 Berry 相位抑制/放大（无需波包层析）；谐波段比值 H14/H11 消公共因子得 tanh(γ_i^B) 型纯几何量；晶体旋转×双色延迟二维扫描分辨几何量的动量空间各向异性。核心：开放系统复几何相位——虚分量规范无关（无需闭合回路）、对 Berry 曲率与量子度规均有贡献。
-
-**适用边界**：页面提取限方法与结论概览（详细模拟参数在原文）。
-**代表作**：本文（arXiv:2408.03105）
-*方法卡回补 2026-09-28*

@@ -2,9 +2,9 @@
 title: "FROG"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-10-17T06:44:51Z"
+updated: "2026-10-26T04:56:35Z"
 tags: ["表征方法", "阿秒", "频率分辨", "type/method", "topic/HHG", "status/mature"]
-related: ["2104.07687", "2312.14174", "2410.10189", "RABBITT"]
+related: ["2104.07687", "2312.14174", "2410.10189", "One decade of quantum optimal control in the chopped random basis：CRAB量子最优控制十年综述", "RABBIT", "RABBITT", "孤立阿秒脉冲"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -69,5 +69,8 @@ FROG-CRAB（Complete Reconstruction of Attosecond Burst）是把传统 FROG 技�
 - [[2104.07687]]
 - [[2312.14174]]
 - [[2410.10189]]
+- [[One decade of quantum optimal control in the chopped random basis：CRAB量子最优控制十年综述]]
+- [[RABBIT]]
 - [[RABBITT]]
+- [[孤立阿秒脉冲]]
 <!-- /linsai-wikilinks -->

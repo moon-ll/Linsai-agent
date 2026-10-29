@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2406_22234-fine-tuned-machine-learned-interatomic-potentials-for-struct"
 type: "papers"
 created: "2026-09-27T03:14:55Z"
-updated: "2026-09-27T04:58:15Z"
+updated: "2026-10-25T18:59:36Z"
 tags: []
-related: ["2406.22234", "强场超快"]
+related: ["2406.22234", "TDDFT", "强场超快", "强场超快探测"]
 source_raw: "2025-2406.22234-fine-tuned-machine-learned-interatomic-potentials-for-struct.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -65,12 +61,6 @@ digest_level: "abstract"
   - 原始材料：2025-2406.22234-fine-tuned-machine-learned-interatomic-potentials-for-struct.md
   - 蒸馏时间：2026-09-27T03:14:21Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2406.22234]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +77,12 @@ digest_level: "abstract"
 **适用边界**：微调训练集规模、覆盖堆垛构型范围未给（对强关联区域如魔角 TBG 的 ABC/ABA 畴壁分布是否充分覆盖需确认）；振动性质的具体精度（声子谱/拉曼活性）未交代；向其他扭转角/体系免重训的可迁移性未知（能否进入常态化工作流的关键）；微调工程成本（所需 DFT 参考数据量）未给。
 **代表作**：Fine-Tuned Machine-Learned Interatomic Potentials for Structural and Vibrational Properties of Twisted 2D Materials（arXiv:2406.22234，2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2406.22234]]
+- [[TDDFT]]
+- [[强场超快]]
+- [[强场超快探测]]
+<!-- /linsai-wikilinks -->

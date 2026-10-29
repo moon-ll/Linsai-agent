@@ -2,9 +2,9 @@
 title: "2025-2511_01094-exposing-altermagnetism-through-momentum-density-spectroscop"
 type: "papers"
 created: "2026-08-29T07:02:50Z"
-updated: "2026-09-28T04:59:09Z"
+updated: "2026-10-26T10:57:46Z"
 tags: []
-related: ["arpes", "pump-probe", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "CrSb", "arpes", "pump-probe", "交变磁体", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.01094-exposing-altermagnetism-through-momentum-density-spectroscop.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,17 +126,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -154,3 +143,22 @@ digest_level: "fulltext"
 **适用边界**：无 SOC 为刻意选择（交变磁定义域）；RuO₂ 的 U/AMF 与 MnTe 的 U/FLL 为诱导磁态所用（材料依赖）；页面提取限方法节（动量密度结果在正文）。
 **代表作**：本文（arXiv:2511.01094）；工具链：ELK（APW+lo）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[arpes]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[时间反演对称性破缺]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2023-2305_08345-exciton-enhanced-spontaneous-parametric-down-conversion-in-t"
 type: "papers"
 created: "2026-08-29T12:28:47Z"
-updated: "2026-09-28T04:58:13Z"
+updated: "2026-10-25T18:57:48Z"
 tags: []
-related: ["交变磁体", "强场超快", "相位匹配", "莫尔超晶格", "量子度规"]
+related: ["交变磁体", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2023-2305.08345-exciton-enhanced-spontaneous-parametric-down-conversion-in-t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -70,15 +70,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -98,3 +89,16 @@ digest_level: "fulltext"
 **适用边界**：基于二阶微扰理论，超强泵浦下多光子 SPDC/激子-激子湮灭/俄歇等非微扰效应未考虑；纠缠质量（保真度/亮度/光谱纯度）受材料吸收、相位匹配残余、声子退相位影响，文中仅算 |χ⁽²⁾_xyy| 随 Δω 变化；双激子共振（~4.5 eV）需实验验证（泵浦调谐 + 产率定量）；层厚/介电环境/衬底对激子结合能与 χ⁽²⁾ 的影响未系统研究；频率域稳态计算，瞬态泵浦-探测下激子布居/退相干/热效应未涉；f_S 与贝里曲率/量子度规的解析联系未建立。
 **代表作**：Exciton-Enhanced Spontaneous Parametric Down-Conversion in Two-Dimensional Crystals（NbOI₂/NbOCl₂，GW-BSE，arXiv:2305.08345，蒸馏自全文 deep-read）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

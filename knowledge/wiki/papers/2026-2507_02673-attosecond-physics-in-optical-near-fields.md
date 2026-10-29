@@ -2,9 +2,9 @@
 title: "光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）"
 type: "papers"
 created: "2026-08-15T20:10:17Z"
-updated: "2026-10-03T10:55:36Z"
+updated: "2026-10-25T19:02:20Z"
 tags: ["阿秒物理", "光学近场", "CEP", "皮赫兹电子学", "NILES", "纳米结构", "强场电离", "电子动力学", "论文精读"]
-related: ["2507.02673", "CEP 稳定与标记", "Corkum", "FROG", "NILES", "attosecond streaking", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "三步模型与背散射", "固体高次谐波", "有质动力加速", "超快电子源", "隧穿出射初条件"]
+related: ["2507.02673", "CEP 稳定与标记", "CEP稳定", "Corkum", "CrSb", "FROG", "NILES", "TDSE", "attosecond streaking", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "三步模型与背散射", "固体高次谐波", "强场高次谐波", "有质动力加速", "超快电子源", "载波包络相位", "阿秒科学", "隧穿出射初条件"]
 source_raw: "2026-2507.02673-attosecond-physics-in-optical-near-fields.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -180,15 +180,21 @@ memory 记录提到" Rost arXiv 2507.02673 altermagnet HHG "，但实际该论�
 
 - [[2507.02673]]
 - [[CEP 稳定与标记]]
+- [[CEP稳定]]
 - [[Corkum]]
+- [[CrSb]]
 - [[FROG]]
 - [[NILES]]
+- [[TDSE]]
 - [[attosecond streaking]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[三步模型]]
 - [[三步模型与背散射]]
 - [[固体高次谐波]]
+- [[强场高次谐波]]
 - [[有质动力加速]]
 - [[超快电子源]]
+- [[载波包络相位]]
+- [[阿秒科学]]
 - [[隧穿出射初条件]]
 <!-- /linsai-wikilinks -->

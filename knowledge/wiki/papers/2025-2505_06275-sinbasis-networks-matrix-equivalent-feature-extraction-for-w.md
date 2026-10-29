@@ -1,24 +1,18 @@
 ---
-
-
 title: "SinBasis Networks：面向类波光学光谱图的矩阵等价特征提取——论文精读笔记"
 type: "papers"
 created: "2026-08-15T22:00:35Z"
-updated: "2026-09-26T04:58:43Z"
+updated: "2026-10-25T19:00:18Z"
 tags: ["阿秒条纹", "神经网络", "光谱图特征提取", "相位恢复", "深度学习", "强场超快"]
-related: ["2505.06275", "FROG", "FROG-CRAB", "RABBITT", "VTGPA", "general-attosecond-streaking-20260822", "key-transient-quantum-phase-optical-20260726", "强场超快", "相位恢复算法", "瞬态量子相位光学", "阿秒条纹谱重建"]
+related: ["2505.06275", "FROG", "FROG-CRAB", "RABBIT", "RABBITT", "TDSE", "VTGPA", "general-attosecond-streaking-20260822", "key-transient-quantum-phase-optical-20260726", "强场超快", "相位恢复算法", "瞬态量子相位", "瞬态量子相位光学", "阿秒条纹谱重建", "阿秒科学"]
 source_raw: "2025-2505.06275-sinbasis-networks-matrix-equivalent-feature-extraction-for-w.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:36Z"
 merged_from: ["wiki/papers/2505.06275.md"]
-
-
 ---
 
 # SinBasis Networks: Matrix-Equivalent Feature Extraction for Wave-Like Optical Spectrograms
@@ -103,21 +97,6 @@ merged_from: ["wiki/papers/2505.06275.md"]
 
 笔记文件已存于 /tmp/paper_2505/paper.txt（全文纯文本，966 行），如需转存到课题知识库目录可告知路径。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2505.06275]]
-- [[FROG]]
-- [[FROG-CRAB]]
-- [[RABBITT]]
-- [[VTGPA]]
-- [[general-attosecond-streaking-20260822]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-- [[相位恢复算法]]
-- [[瞬态量子相位光学]]
-- [[阿秒条纹谱重建]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -138,3 +117,23 @@ merged_from: ["wiki/papers/2505.06275.md"]
 **适用边界**：span 稳定性而非严格平移不变性（softmax 使注意力保持数据依赖）；Th.2 逼近误差为渐近阶，实际增益依赖谱图条纹周期与网络深度；阿秒谱图标签来自 TDSE 正演，实验谱的仪器展宽/噪声域外推未验证。
 **代表作**：本文（arXiv:2505.06275）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2505.06275]]
+- [[FROG]]
+- [[FROG-CRAB]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[TDSE]]
+- [[VTGPA]]
+- [[general-attosecond-streaking-20260822]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[相位恢复算法]]
+- [[瞬态量子相位]]
+- [[瞬态量子相位光学]]
+- [[阿秒条纹谱重建]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

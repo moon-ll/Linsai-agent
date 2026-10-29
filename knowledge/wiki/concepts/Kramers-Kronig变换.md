@@ -2,9 +2,9 @@
 title: "Kramers-Kronig变换"
 type: "concepts"
 created: "2026-09-27T12:39:56Z"
-updated: "2026-09-28T04:57:54Z"
+updated: "2026-10-24T11:03:19Z"
 tags: ["色散关系", "因果性", "线性响应"]
-related: ["Berry曲率", "Kubo公式", "三步模型", "交变磁体", "瞬态吸收光谱", "高次谐波产生"]
+related: ["Berry曲率", "Kubo公式", "三步模型", "交变磁体", "瞬态吸收光谱", "量子几何", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -54,5 +54,6 @@ Kramers-Kronig transform 的核心原理与直觉锚点，配合 [[高次谐波�
 - [[三步模型]]
 - [[交变磁体]]
 - [[瞬态吸收光谱]]
+- [[量子几何]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

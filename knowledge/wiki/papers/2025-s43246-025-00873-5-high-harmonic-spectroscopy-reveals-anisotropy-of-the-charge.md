@@ -2,9 +2,9 @@
 title: "2025-s43246-025-00873-5-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge"
 type: "papers"
 created: "2026-09-25T17:56:01Z"
-updated: "2026-09-28T04:59:19Z"
+updated: "2026-10-25T19:02:04Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "电荷密度波", "贝里联络"]
+related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "电荷密度波", "贝里联络", "量子几何", "高次谐波光谱学"]
 source_raw: "2025-s43246-025-00873-5-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -61,15 +61,6 @@ digest_level: "abstract"
   - 原始材料：2025-s43246-025-00873-5-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge.md
   - 蒸馏时间：2026-09-25T17:55:30Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-quantum-geometry-inversion-20260726]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[贝里联络]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +71,15 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（72 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（npj 系列期刊，DOI 10.1038/s43246-025-00873-5）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[电荷密度波]]
+- [[贝里联络]]
+- [[量子几何]]
+- [[高次谐波光谱学]]
+<!-- /linsai-wikilinks -->

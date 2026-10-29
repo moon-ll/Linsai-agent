@@ -1,20 +1,18 @@
 ---
-
 title: "2026-2605_03958-fisher-informational-time-a-causal-geometric-framework-for-e"
 type: "papers"
 created: "2026-09-20T04:53:31Z"
-updated: "2026-09-26T04:59:54Z"
+updated: "2026-10-26T04:58:29Z"
 tags: []
-related: ["2505.05323", "2605.03958", "Berry曲率", "general-quantum-geometry-inversion-20260726", "强场超快", "量子几何反演", "高次谐波产生"]
+related: ["2505.05323", "2605.03958", "Berry曲率", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场高次谐波", "量子几何", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2605.03958-fisher-informational-time-a-causal-geometric-framework-for-e.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
 updated_at: "2026-09-25T15:43:36Z"
 merged_from: ["wiki/papers/2605.03958.md"]
-
 ---
 
 • ---
@@ -167,17 +165,6 @@ No prior context. Let me write the structured research note now based on the pap
 
 **说明**：本笔记基于 arXiv 摘要页与 HTML v1 版本检索，未获取 v2完整正文。论文 v2.0（2026-08-24）的具体修订（强化数学表述、区分经典/QFI、添加三个示例）已纳入，但部分证明细节未完整提取。如需验证 Λ_F 的具体公式形式或与 HHG 反演的精确对接，建议直接查阅 PDF 原文第 5、8 节。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2505.05323]]
-- [[2605.03958]]
-- [[Berry曲率]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -197,3 +184,19 @@ No prior context. Let me write the structured research note now based on the pap
 **适用边界**：摘要级来源（v2 正文部分证明细节未完整提取，公式核对应查原文第 5、8 节）；纯概念框架无实验数据；强场非微扰区（Keldysh ~1）可区分性结构未刻画；相对论时间膨胀/引力红移未纳入；混合态与非幺正演化（强场电离开放动力学）待处理。
 **代表作**：Sumaya-Martínez, Fisher-Informational Time: A Causal-Geometric Framework for Emergent Clock Time（arXiv:2605.03958）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2505.05323]]
+- [[2605.03958]]
+- [[Berry曲率]]
+- [[bright squeezed vacuum]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场高次谐波]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2017-1710_02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att"
 type: "papers"
 created: "2026-08-29T16:44:59Z"
-updated: "2026-09-26T04:57:55Z"
+updated: "2026-10-24T10:55:31Z"
 tags: []
-related: ["1710.02208", "FROG", "general-attosecond-streaking-20260822", "三步模型", "相位匹配", "高次谐波产生"]
+related: ["1710.02208", "FROG", "general-attosecond-streaking-20260822", "三步模型", "强场驱动", "相位匹配", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2017-1710.02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:48Z"
 merged_from: ["wiki/papers/1710.02208.md"]
-
-
 ---
 
 # 水窗区阿秒条纹：新 regime 下阿秒脉冲表征的开创性工作
@@ -240,16 +236,6 @@ merged_from: ["wiki/papers/1710.02208.md"]
 
 **应用拓展方向：** 水窗波段阿秒脉冲与元素选择性结合，可在生物样品（water window 内水对 X 射线透明）的原位超快动力学研究中发挥独特优势；结合高次谐波产生的相位匹配控制，有望实现 few-ten-attosecond 脉冲的稳定产生与可靠表征。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1710.02208]]
-- [[FROG]]
-- [[general-attosecond-streaking-20260822]]
-- [[三步模型]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -278,3 +264,17 @@ merged_from: ["wiki/papers/1710.02208.md"]
 **适用边界**：带宽 >60 eV 且条纹场 10^11 W/cm² 时 FROGCRAB/LSGPA 均失效，需条纹位移与带宽量级相当（~10^12 W/cm²）；CMA 在超宽带下逼近极限；>200 eV 的 attochirp 补偿用传统材料方案（Zr/Al/Ne）不可行。
 **代表作**：Cousin et al., 2017, Physical Review X 7, 041030 (arXiv:1710.02208)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1710.02208]]
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[三步模型]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

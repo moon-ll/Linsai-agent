@@ -2,9 +2,9 @@
 title: "Option-Implied Signals and Crash Risk: Predictability and Machine-Learning Evidence from U.S. Equity Options, 2015-2026"
 type: "papers"
 created: "2026-10-19T18:51:14Z"
-updated: "2026-10-19T18:54:15Z"
+updated: "2026-10-24T11:01:40Z"
 tags: ["crash-risk", "options", "implied-volatility", "smirk", "machine-learning", "predictability", "deepxiv-论文库"]
-related: ["ML-feature-engineering", "macro-regime-dependence", "signal-predictability", "强场超快", "相位匹配"]
+related: ["ML-feature-engineering", "macro-regime-dependence", "signal-predictability", "强场超快", "相位匹配", "相干控制", "阿秒科学"]
 source_raw: "2026-2608.26115-option-implied-signals-and-crash-risk-predictability-and-mac.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -68,4 +68,6 @@ review_status: "pending"
 - [[signal-predictability]]
 - [[强场超快]]
 - [[相位匹配]]
+- [[相干控制]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "阿秒非共线四波混频测量Ne内价层光学禁戒态自电离寿命"
 type: "papers"
 created: "2026-10-12T04:52:15Z"
-updated: "2026-10-12T04:53:41Z"
+updated: "2026-10-24T10:55:57Z"
 tags: ["attosecond", "four-wave-mixing", "autoionization", "Ne", "inner-valence", "ultrafast-optics", "Leone-group"]
-related: ["attosecond-noncollinear-FWM", "general-attosecond-streaking-20260822", "光学禁戒态探测", "内价层电子态动力学", "强场超快", "强场超快光谱", "相位匹配", "自电离寿命时域测量"]
+related: ["attosecond-noncollinear-FWM", "general-attosecond-streaking-20260822", "光学禁戒态探测", "内价层电子态动力学", "强场电离", "强场超快", "强场超快光谱", "相位匹配", "相干控制", "自电离寿命时域测量"]
 source_raw: "2023-2212.14443-measuring-autoionization-decay-lifetimes-of-optically-forbid.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -56,18 +56,6 @@ review_status: "pending"
 - 原始材料：2023-2212.14443-measuring-autoionization-decay-lifetimes-of-optically-forbid.md
 - 蒸馏时间：2026-10-12T04:52:15Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[attosecond-noncollinear-FWM]]
-- [[general-attosecond-streaking-20260822]]
-- [[光学禁戒态探测]]
-- [[内价层电子态动力学]]
-- [[强场超快]]
-- [[强场超快光谱]]
-- [[相位匹配]]
-- [[自电离寿命时域测量]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +75,18 @@ review_status: "pending"
 **适用边界**：摘要级来源，非共线角/脉宽/能量分辨率未给出；7 fs 寿命与典型 isolated attosecond pulse 脉宽同量级，IRF 去卷积方式与拟合误差需读全文核实；禁戒态经 FWM 布居的具体微扰路径（中间虚态 vs 两步过程）未明；相邻 np 态量子拍可能干扰寿命提取；理论（ATOMIC 代码）作用是态识别而非寿命预测。
 **代表作**：Puskar, Lin, Gaynor, Schuchter, Chattopadhyay, Fidler, Keenan, Marante, Argenti, Neumark & Leone, arXiv:2212.14443, Measuring autoionization decay lifetimes of optically forbidden states in Ne
 *方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[attosecond-noncollinear-FWM]]
+- [[general-attosecond-streaking-20260822]]
+- [[光学禁戒态探测]]
+- [[内价层电子态动力学]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[相位匹配]]
+- [[相干控制]]
+- [[自电离寿命时域测量]]
+<!-- /linsai-wikilinks -->

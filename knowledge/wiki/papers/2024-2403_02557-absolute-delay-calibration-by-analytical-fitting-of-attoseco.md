@@ -2,9 +2,9 @@
 title: "阿秒条纹测量的绝对延迟校准：rACE 解析拟合方法"
 type: "papers"
 created: "2026-10-22T10:53:47Z"
-updated: "2026-10-22T10:58:19Z"
+updated: "2026-10-24T04:56:00Z"
 tags: ["阿秒条纹", "绝对延迟校准", "时域啁啾", "强场超快光学"]
-related: ["rACE", "强场超快", "解析拟合", "阿秒条纹光谱", "飞秒泵浦—探测"]
+related: ["rACE", "强场电离", "强场超快", "解析拟合", "阿秒条纹光谱", "飞秒泵浦—探测"]
 source_raw: "2024-2403.02557-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -81,15 +81,6 @@ review_status: "pending"
 - arXiv：2403.02557
 - 蒸馏时间：2026-10-22T10:53:47Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[rACE]]
-- [[强场超快]]
-- [[解析拟合]]
-- [[阿秒条纹光谱]]
-- [[飞秒泵浦—探测]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -106,3 +97,14 @@ review_status: "pending"
 **适用边界**：摘要级：'优于原子时间单位'的定义未给；解析模型对条纹噪声、计数统计、能量分辨率、啁啾符号与复杂波形的敏感性、系统误差（机械延迟/探测器响应/能量零点）的分界待全文。
 **代表作**：Inzani, Di Palo, Dolso, Nisoli & Lucchini, Absolute delay calibration by analytical fitting of attosecond streaking measurements（arXiv:2403.02557, 2024）
 *方法卡回补 2026-10-22*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[rACE]]
+- [[强场电离]]
+- [[强场超快]]
+- [[解析拟合]]
+- [[阿秒条纹光谱]]
+- [[飞秒泵浦—探测]]
+<!-- /linsai-wikilinks -->

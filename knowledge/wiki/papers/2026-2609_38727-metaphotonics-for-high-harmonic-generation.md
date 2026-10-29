@@ -2,9 +2,9 @@
 title: "2026-2609_38727-metaphotonics-for-high-harmonic-generation"
 type: "papers"
 created: "2026-10-14T04:57:55Z"
-updated: "2026-10-23T18:57:11Z"
+updated: "2026-10-26T04:59:09Z"
 tags: []
-related: ["2609.38727", "Corkum", "general-ssh-weyl-20260920", "三步模型", "反常霍尔效应", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生"]
+related: ["2609.38727", "Berry 曲率", "Corkum", "TDDFT", "Weyl semimetal", "general-ssh-weyl-20260920", "三步模型", "反常霍尔效应", "含时密度泛函", "强场超快", "强场驱动", "强场高次谐波", "相位匹配", "莫尔超晶格", "谷极化", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2609.38727-metaphotonics-for-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -246,12 +246,21 @@ merged_from: ["wiki/papers/2609.38727.md"]
 ## 关联概念
 
 - [[2609.38727]]
+- [[Berry 曲率]]
 - [[Corkum]]
+- [[TDDFT]]
+- [[Weyl semimetal]]
 - [[general-ssh-weyl-20260920]]
 - [[三步模型]]
 - [[反常霍尔效应]]
+- [[含时密度泛函]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

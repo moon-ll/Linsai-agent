@@ -2,9 +2,9 @@
 title: "2023-doi-10-1364-josab-40-10-2536-deep-learning-for-isolated-attosecond-pulse-reconstruction-w"
 type: "papers"
 created: "2026-09-27T02:00:40Z"
-updated: "2026-10-03T10:55:26Z"
+updated: "2026-10-25T18:57:55Z"
 tags: []
-related: ["FROG", "key-transient-quantum-phase-optical-20260726", "强场超快"]
+related: ["FROG", "key-transient-quantum-phase-optical-20260726", "孤立阿秒脉冲", "强场超快"]
 source_raw: "2023-doi-10-1364-josab-40-10-2536-deep-learning-for-isolated-attosecond-pulse-reconstruction-w.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,5 +85,6 @@ digest_level: "abstract"
 
 - [[FROG]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

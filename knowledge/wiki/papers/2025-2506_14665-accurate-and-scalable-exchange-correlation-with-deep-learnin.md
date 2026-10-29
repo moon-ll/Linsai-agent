@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_14665-accurate-and-scalable-exchange-correlation-with-deep-learnin"
 type: "papers"
 created: "2026-09-26T23:36:54Z"
-updated: "2026-09-27T04:58:21Z"
+updated: "2026-10-25T19:00:31Z"
 tags: []
-related: ["2506.14665", "强场超快"]
+related: ["2506.14665", "TDDFT", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2506.14665-accurate-and-scalable-exchange-correlation-with-deep-learnin.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Skala：基于深度学习的精确可扩展交换关联泛函（arXiv:2506.14665）
@@ -113,12 +109,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2506.14665]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -129,3 +119,13 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法卡开头（架构/训练配置截断）；约束满足为设计目标；非局域性经网格特征间接引入。
 **代表作**：本文（arXiv:2506.14665）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2506.14665]]
+- [[TDDFT]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

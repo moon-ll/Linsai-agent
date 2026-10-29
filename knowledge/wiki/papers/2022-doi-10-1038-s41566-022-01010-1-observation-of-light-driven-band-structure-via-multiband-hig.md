@@ -2,9 +2,9 @@
 title: "Observation of light-driven band structure via multiband high-harmonic spectroscopy"
 type: "papers"
 created: "2026-10-11T04:51:46Z"
-updated: "2026-10-11T04:53:49Z"
+updated: "2026-10-25T18:57:41Z"
 tags: ["双色HHG", "光诱导能带结构", "多带高次谐波", "Floquet工程", "亚周期动力学", "Landau-Zener"]
-related: ["Floquet能带工程", "Kronig-Penney-Landau-Zener方案", "arpes", "亚周期能带探测", "多带高次谐波光谱", "强场驱动相干控制", "高次谐波产生"]
+related: ["Floquet能带工程", "Kronig-Penney-Landau-Zener方案", "RABBIT", "arpes", "亚周期能带探测", "多带高次谐波光谱", "强场驱动", "强场驱动相干控制", "相干控制", "高次谐波产生"]
 source_raw: "2022-doi-10-1038-s41566-022-01010-1-observation-of-light-driven-band-structure-via-multiband-hig.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -56,17 +56,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-11T04:51:46Z
 - 备注：源材料为元数据级摘要，未含正文细节；具体材料体系、场强阈值、光谱判据等细节需调阅原文 PDF（当前 has_pdf=false）后方可补全笔记。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet能带工程]]
-- [[Kronig-Penney-Landau-Zener方案]]
-- [[arpes]]
-- [[亚周期能带探测]]
-- [[多带高次谐波光谱]]
-- [[强场驱动相干控制]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +75,18 @@ review_status: "pending"
 **适用边界**：摘要级来源且原文 PDF 未入库，材料体系/驱动波长/场强阈值/判据光谱特征均未给出；能隙闭合判据是否唯一、Floquet 准能 vs 瞬时本征能的区分、退相干处理、三带以上可扩展性均未明确；与 tr-ARPES 的交叉验证缺位。
 **代表作**：Uzan-Narovlansky et al., Nature Photonics (2022), doi:10.1038/s41566-022-01010-1, Observation of light-driven band structure via multiband high-harmonic spectroscopy
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet能带工程]]
+- [[Kronig-Penney-Landau-Zener方案]]
+- [[RABBIT]]
+- [[arpes]]
+- [[亚周期能带探测]]
+- [[多带高次谐波光谱]]
+- [[强场驱动]]
+- [[强场驱动相干控制]]
+- [[相干控制]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

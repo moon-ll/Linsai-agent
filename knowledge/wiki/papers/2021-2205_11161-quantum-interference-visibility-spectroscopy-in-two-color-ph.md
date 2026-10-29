@@ -2,9 +2,9 @@
 title: "钨针尖双色光电发射中的量子干涉可见度谱学"
 type: "papers"
 created: "2026-10-15T18:58:08Z"
-updated: "2026-10-15T19:00:05Z"
+updated: "2026-10-24T10:55:48Z"
 tags: ["双色光电发射", "量子干涉可见度", "钨针尖", "强场超快", "纳米尖端场发射", "Hommelhoff组"]
-related: ["BSV驱动的HHG量子调控", "ω-2ω相位探测", "双色场光电发射干涉", "可见度谱学", "强场超快", "纳米尖端强场物理"]
+related: ["BSV驱动的HHG量子调控", "general-bsv-driven-hhg-quantum-20260726", "ω-2ω相位探测", "双色场光电发射干涉", "可见度谱学", "强场超快", "纳米尖端强场物理"]
 source_raw: "2021-2205.11161-quantum-interference-visibility-spectroscopy-in-two-color-ph.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -52,16 +52,6 @@ review_status: "pending"
 - arXiv: 2205.11161
 - 项目关联：NSFC-强场超快；用于 general-bsv-driven-hhg-quantum-20260726 提案
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动的HHG量子调控]]
-- [[ω-2ω相位探测]]
-- [[双色场光电发射干涉]]
-- [[可见度谱学]]
-- [[强场超快]]
-- [[纳米尖端强场物理]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +69,15 @@ review_status: "pending"
 **适用边界**：摘要级；剩余约 10% 可见度损失的来源（热散射/表面态/相位抖动）未定量分解；稳态测量，fs 时间分辨版未做；初态能带复杂，与气体双色 ATI 可见度 30–70% 的对照机制未定。
 **代表作**：arXiv:2205.11161（Li/Pan/Dienstbier/Hommelhoff）
 *方法卡回补 2026-10-15*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动的HHG量子调控]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[ω-2ω相位探测]]
+- [[双色场光电发射干涉]]
+- [[可见度谱学]]
+- [[强场超快]]
+- [[纳米尖端强场物理]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2410_01287-superluminal-spacetime-boundary-time-reflection-and-quantum"
 type: "papers"
 created: "2026-08-29T11:57:51Z"
-updated: "2026-09-28T04:58:29Z"
+updated: "2026-10-24T10:56:49Z"
 tags: []
-related: ["莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2410.01287-superluminal-spacetime-boundary-time-reflection-and-quantum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,7 +115,9 @@ $$\langle \mathcal{N}_k \rangle = \langle 0|e^{iH_{int}t}a_k^\dagger a_k e^{-iH_
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

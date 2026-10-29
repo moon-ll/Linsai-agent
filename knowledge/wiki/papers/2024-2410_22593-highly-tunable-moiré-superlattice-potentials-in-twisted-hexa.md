@@ -2,9 +2,9 @@
 title: "2024-2410_22593-highly-tunable-moiré-superlattice-potentials-in-twisted-hexa"
 type: "papers"
 created: "2026-08-29T11:22:08Z"
-updated: "2026-09-28T04:58:31Z"
+updated: "2026-10-25T18:59:07Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "阿秒条纹相机"]
+related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒条纹相机", "非线性光学"]
 source_raw: "2024-2410.22593-highly-tunable-moiré-superlattice-potentials-in-twisted-hexa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,6 +135,10 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[阿秒条纹相机]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

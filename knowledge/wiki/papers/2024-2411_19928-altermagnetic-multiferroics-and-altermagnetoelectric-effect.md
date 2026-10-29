@@ -1,22 +1,16 @@
 ---
-
-
 title: "交磁多铁性与交磁电效应（Altermagnetic Multiferroics and Altermagnetoelectric Effect）精读笔记"
 type: "papers"
 created: "2026-08-27T04:50:08Z"
-updated: "2026-09-26T04:58:24Z"
+updated: "2026-10-26T10:56:55Z"
 tags: ["交变磁体", "multiferroics", "magnetoelectric-effect", "强场超快", "太赫兹操控", "Néel矢量电场翻转"]
-related: ["Berry曲率", "MnPS3", "Rashba", "general-berry-mnps3-rashba-20260816", "强场THz脉冲", "强场超快", "自旋劈裂能带", "非线性磁电耦合"]
+related: ["Berry曲率", "MnPS3", "Rashba", "general-berry-mnps3-rashba-20260816", "强场THz脉冲", "强场超快", "自旋劈裂", "自旋劈裂能带", "非线性磁电耦合"]
 source_raw: "2024-2411.19928-altermagnetic-multiferroics-and-altermagnetoelectric-effect.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 交磁多铁性与交磁电效应（Altermagnetic Multiferroics and Altermagnetoelectric Effect）
@@ -41,18 +35,6 @@ review_status: "pending"
 
 - **与 MnPS3 提案直接挂钩（general-berry-mnps3-rashba-20260816）**：MnPS3 母相含 PT 对称、能带自旋简并，是常规 AFM 而非交磁体。本文提示一条对称性工程路线：通过面内应变、插层或铁电近邻层破坏 PT，可能在 MnPS3 异质结中诱导交磁
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场THz脉冲]]
-- [[强场超快]]
-- [[自旋劈裂能带]]
-- [[非线性磁电耦合]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -71,3 +53,17 @@ review_status: "pending"
 **适用边界**：页面自注：原始记录仅一句话摘要（status: unseen, has_pdf: false），部分要点为基于领域背景的合理重构、置信度中等，需逐条全文核对；材料预言（钙钛矿氧化物类候选）原文标注'待全文核对，勿引用'。
 **代表作**：Altermagnetic multiferroics and altermagnetoelectric effect, arXiv:2411.19928 (2024)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场THz脉冲]]
+- [[强场超快]]
+- [[自旋劈裂]]
+- [[自旋劈裂能带]]
+- [[非线性磁电耦合]]
+<!-- /linsai-wikilinks -->

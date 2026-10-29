@@ -2,9 +2,9 @@
 title: "2024-2412_01716-extreme-ultraviolet-spatiotemporal-vortices-via-high-harmoni"
 type: "papers"
 created: "2026-08-29T12:19:35Z"
-updated: "2026-09-28T04:58:33Z"
+updated: "2026-10-25T18:59:14Z"
 tags: []
-related: ["RABBITT", "相位匹配", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["RABBIT", "RABBITT", "强场驱动", "相位匹配", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2412.01716-extreme-ultraviolet-spatiotemporal-vortices-via-high-harmoni.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,9 +124,13 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[RABBIT]]
 - [[RABBITT]]
+- [[强场驱动]]
 - [[相位匹配]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

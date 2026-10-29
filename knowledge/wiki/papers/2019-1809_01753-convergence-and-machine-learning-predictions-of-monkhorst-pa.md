@@ -2,9 +2,9 @@
 title: "Monkhorst-Pack k点与截断能收敛的高通量DFT标定及机器学习预测"
 type: "papers"
 created: "2026-10-08T18:50:54Z"
-updated: "2026-10-23T18:55:49Z"
+updated: "2026-10-26T10:56:24Z"
 tags: ["DFT收敛性", "k点网格", "截断能", "机器学习势", "高通量计算", "MPX3", "二维材料"]
-related: ["Berry曲率", "MnPS3", "MnPS3家族", "Monkhorst-Pack网格", "Rashba能带", "二次谐波产生", "平面波截断能", "强场超快", "高通量DFT"]
+related: ["Berry曲率", "DFT计算", "MnPS3", "MnPS3家族", "Monkhorst-Pack网格", "Rashba能带", "二次谐波产生", "平面波截断能", "强场超快", "自旋劈裂", "非线性光学", "高通量DFT"]
 source_raw: "2019-1809.01753-convergence-and-machine-learning-predictions-of-monkhorst-pa.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -78,6 +78,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Berry曲率]]
+- [[DFT计算]]
 - [[MnPS3]]
 - [[MnPS3家族]]
 - [[Monkhorst-Pack网格]]
@@ -85,5 +86,7 @@ review_status: "pending"
 - [[二次谐波产生]]
 - [[平面波截断能]]
 - [[强场超快]]
+- [[自旋劈裂]]
+- [[非线性光学]]
 - [[高通量DFT]]
 <!-- /linsai-wikilinks -->

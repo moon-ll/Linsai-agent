@@ -2,9 +2,9 @@
 title: "Ultrafast Magneto-Optical Fingerprints of Altermagnetism in MnTe"
 type: "papers"
 created: "2026-09-28T18:53:04Z"
-updated: "2026-09-28T18:53:58Z"
+updated: "2026-10-26T10:59:17Z"
 tags: ["altermagnetism", "ultrafast-magneto-optics", "pump-probe", "MnTe", "Kerr-effect", "Voigt-effect", "PRL"]
-related: ["MnPS3", "MnTe时间分辨磁光", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "交变磁性", "强场超快", "强场超快磁光探测", "瞬态磁光指纹"]
+related: ["Berry 曲率", "MnPS3", "MnTe时间分辨磁光", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "交变磁性", "强场超快", "强场超快磁光探测", "强场驱动", "瞬态磁光指纹", "自旋劈裂", "超快磁光", "非线性光学"]
 source_raw: "2026-PhysRevLett.136.256702-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -50,19 +50,6 @@ review_status: "pending"
 - 原始材料：2026-PhysRevLett.136.256702-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in.md
 - 蒸馏时间：2026-09-28T18:53:04Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[MnTe时间分辨磁光]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[交变磁性]]
-- [[强场超快]]
-- [[强场超快磁光探测]]
-- [[瞬态磁光指纹]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +67,22 @@ review_status: "pending"
 **适用边界**：摘要级信息：泵浦波长/通量、Kerr/Voigt 相对时间演化与时间常数、温度依赖均未给出；磁光信号机制（亚稳相变/热退磁恢复/相干自旋声子激发）不可判；'共存指纹'的判据特异性（充分还是必要条件）未确立；强场区二阶磁光贡献是否已分离未知。
 **代表作**：MnTe 交变磁瞬态磁光指纹（本文，摘要级，PRL 136, 256702）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[MnTe时间分辨磁光]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[交变磁性]]
+- [[强场超快]]
+- [[强场超快磁光探测]]
+- [[强场驱动]]
+- [[瞬态磁光指纹]]
+- [[自旋劈裂]]
+- [[超快磁光]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

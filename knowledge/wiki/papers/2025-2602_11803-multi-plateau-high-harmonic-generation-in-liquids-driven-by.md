@@ -2,9 +2,9 @@
 title: "多平台高次谐波在液体中的产生——离位复合机制"
 type: "papers"
 created: "2026-10-10T10:53:26Z"
-updated: "2026-10-10T10:54:36Z"
+updated: "2026-10-25T19:01:50Z"
 tags: ["HHG", "液体HHG", "多平台", "离位复合", "电子-空穴波包", "强场超快", "deepxiv"]
-related: ["三步模型", "多平台截止", "强场电离", "强场超快", "液体相位匹配", "电子波包离域化", "相位匹配", "高次谐波产生"]
+related: ["TDDFT", "三步模型", "多平台截止", "强场电离", "强场超快", "强场驱动", "液体相位匹配", "电子波包离域化", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2602.11803-multi-plateau-high-harmonic-generation-in-liquids-driven-by.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -54,18 +54,6 @@ review_status: "pending"
 - 原始材料：2025-2602.11803-multi-plateau-high-harmonic-generation-in-liquids-driven-by.md
 - 蒸馏时间：2026-10-10T10:53:26Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[多平台截止]]
-- [[强场电离]]
-- [[强场超快]]
-- [[液体相位匹配]]
-- [[电子波包离域化]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +71,18 @@ review_status: "pending"
 **适用边界**：摘要级来源，驱动波长/强度/脉宽未给出；第二平台截止能量标度律（是否遵类 IP + n·U_p）未给出；离位复合机制与相位匹配伪影/集体介电响应的判别（椭偏扫描、非极性液体对照）尚待验证；液体 HHG 信号弱、背景散射大，需警惕荧光污染。
 **代表作**：Mondal et al., arXiv:2602.11803, Multi-plateau high harmonic generation in liquids
 *方法卡回补 2026-10-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[三步模型]]
+- [[多平台截止]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[液体相位匹配]]
+- [[电子波包离域化]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

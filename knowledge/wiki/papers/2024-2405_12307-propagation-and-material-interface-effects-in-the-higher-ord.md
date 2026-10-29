@@ -2,9 +2,9 @@
 title: "传播与材料界面效应对固态样品高次谐波辐射的影响"
 type: "papers"
 created: "2026-10-12T04:51:04Z"
-updated: "2026-10-12T04:53:42Z"
+updated: "2026-10-25T18:58:24Z"
 tags: ["高次谐波", "固体HHG", "传播效应", "Fresnel反射", "强场超快", "Kolesik"]
-related: ["Fresnel反射", "Kronig-Penney势", "Landau-Zener跃迁", "general-houston-kronig-penney-landau-zener-20261004", "传播相位", "固体高次谐波", "固体高次谐波光谱学", "强场超快", "时空分辨数值模拟"]
+related: ["Fresnel反射", "Kronig-Penney势", "Landau-Zener跃迁", "general-houston-kronig-penney-landau-zener-20261004", "传播相位", "固体高次谐波", "固体高次谐波光谱学", "强场超快", "时空分辨数值模拟", "载波包络相位", "高次谐波光谱学"]
 source_raw: "2024-2405.12307-propagation-and-material-interface-effects-in-the-higher-ord.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -80,19 +80,6 @@ review_status: "pending"
 - 关联项目：general-houston-kronig-penney-landau-zener-20261004
 - 状态备注：原文献 PDF 缺失（has_pdf: false），本笔记基于元数据 + 摘要级信息撰写，待全文校准。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Fresnel反射]]
-- [[Kronig-Penney势]]
-- [[Landau-Zener跃迁]]
-- [[general-houston-kronig-penney-landau-zener-20261004]]
-- [[传播相位]]
-- [[固体高次谐波]]
-- [[固体高次谐波光谱学]]
-- [[强场超快]]
-- [[时空分辨数值模拟]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -111,3 +98,19 @@ review_status: "pending"
 **适用边界**：摘要级来源且 PDF 缺失，材料类型/厚度范围/干涉特征尺度等均未给出；宽禁带绝缘体与半导体的传播效应差异巨大，单一材料结论推广性存疑；深度贡献的相位关系与频谱指纹未披露；'反常偏振/椭偏依赖'是否会被错误归因到微观源项，需对照模拟校准解析模型中的传播相位项。
 **代表作**：M. Kolesik, arXiv:2405.12307 (2024), Propagation and material interface effects in the higher-order harmonic radiation from solid samples
 *方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Fresnel反射]]
+- [[Kronig-Penney势]]
+- [[Landau-Zener跃迁]]
+- [[general-houston-kronig-penney-landau-zener-20261004]]
+- [[传播相位]]
+- [[固体高次谐波]]
+- [[固体高次谐波光谱学]]
+- [[强场超快]]
+- [[时空分辨数值模拟]]
+- [[载波包络相位]]
+- [[高次谐波光谱学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "共线交变磁体中铁性八极序参量的非线性光学探测"
 type: "papers"
 created: "2026-08-28T12:04:56Z"
-updated: "2026-10-23T18:56:57Z"
+updated: "2026-10-26T10:58:42Z"
 tags: ["交变磁体", "八极序", "非线性光学", "二次谐波产生", "隐藏磁序", "强场超快"]
-related: ["2606.17848", "二次谐波产生", "二次谐波产生(SHG)", "交变磁体", "交变磁体(altermagnet)", "八极矩序参量", "强场超快", "电极化非线性响应", "隐藏磁序的光学读出"]
+related: ["2606.17848", "二次谐波产生", "二次谐波产生(SHG)", "交变磁体", "交变磁体(altermagnet)", "八极矩序参量", "强场超快", "强场驱动", "电极化非线性响应", "自旋劈裂", "隐藏磁序的光学读出", "非线性光学"]
 source_raw: "2026-2606.17848-nonlinear-optical-probing-of-ferroic-octupolar-order-paramet.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -98,6 +98,9 @@ has_fulltext: true
 - [[交变磁体(altermagnet)]]
 - [[八极矩序参量]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[电极化非线性响应]]
+- [[自旋劈裂]]
 - [[隐藏磁序的光学读出]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

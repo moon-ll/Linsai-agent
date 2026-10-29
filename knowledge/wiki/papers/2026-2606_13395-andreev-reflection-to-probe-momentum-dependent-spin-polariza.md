@@ -2,9 +2,9 @@
 title: "2026-2606_13395-andreev-reflection-to-probe-momentum-dependent-spin-polariza"
 type: "papers"
 created: "2026-08-29T06:53:34Z"
-updated: "2026-09-28T04:59:55Z"
+updated: "2026-10-26T10:58:40Z"
 tags: []
-related: ["2606.13395", "Wannier函数", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["2606.13395", "CrSb", "Wannier函数", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2606.13395-andreev-reflection-to-probe-momentum-dependent-spin-polariza.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,17 +106,6 @@ merged_from: ["wiki/papers/2606.13395.md"]
 
 **与课题关联提示**（general-new-idea-20260822 / 序参量读出方向）：本文提供了一种全新（2026年6月）的交变磁体序参量——动量依赖自旋极化 P_k——的局域读出范式（超导界面 AR 谱 + 250 nm 级空间分辨）。它与前期调研中 CrSb 的 HHG/非线性光学读出路线形成互补：AR 是平衡态/基态探测且需超导界面与 0.3–1.5 K 低温，而 HHG 是飞秒时间分辨的全光学探测——两者对“畴壁中序参量如何随时间崩塌与恢复”这一共同问题可能形成静态-动态互补测量链。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.13395]]
-- [[Wannier函数]]
-- [[arpes]]
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -138,3 +127,20 @@ merged_from: ["wiki/papers/2606.13395.md"]
 **适用边界**：极化三分法边界：偶宇称磁体 P_AR = P_k，奇宇称（p 波）磁体 P_AR = 0 但 AR 仍可发生——方法不适用于奇宇称交变磁体的定量测量；计算与实验的 15–25% 差距缺现实界面模型；仅三个主晶面、静态平衡态（时间分辨未及）；需超导界面 + 0.3–1.5 K 低温（与 HHG 全光学路线形成静态-动态互补而非替代）；原始数据未公开（复现受限）。
 **代表作**：Zhang, Luo, Yang 等（浙江大学关联物质中心 + 上海科技大学），arXiv:2606.13395 (2026)，7 页。方法谱系：Soulen 1998 / Strijkers 2001 铁磁 PCS + Mazin 1999 弹道公式向交变磁体的首次推广。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.13395]]
+- [[CrSb]]
+- [[Wannier函数]]
+- [[arpes]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

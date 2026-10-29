@@ -2,9 +2,9 @@
 title: "从条件态层析到从未存在态的层析（Schnabel 组）"
 type: "papers"
 created: "2026-10-09T18:52:14Z"
-updated: "2026-10-17T10:53:52Z"
+updated: "2026-10-26T10:57:04Z"
 tags: ["quantum-tomography", "猫态", "零差探测", "Q函数", "Schnabel组", "强场超快"]
-related: ["2501.09424", "2506.10483", "2512.08540", "Time-domain field correlation measurements enable tomography of highly multimode quantum states of light", "Wigner层析", "general-quantum-geometry-inversion-20260726", "双拷贝方法", "强场超快", "条件态测量", "薛定谔猫态", "通过不平衡双零差检测实现对压缩光的可调谐被动压缩", "量子几何反演", "量子态重构"]
+related: ["2501.09424", "2506.10483", "2512.08540", "Time-domain field correlation measurements enable tomography of highly multimode quantum states of light", "Wigner层析", "general-quantum-geometry-inversion-20260726", "压缩态", "双拷贝方法", "强场超快", "条件态测量", "薛定谔猫态", "通过不平衡双零差检测实现对压缩光的可调谐被动压缩", "量子几何", "量子几何反演", "量子几何张量", "量子态重构", "阿秒科学"]
 source_raw: "2025-2501.09424-from-tomography-of-conditional-states-to-tomography-of-state.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -127,11 +127,15 @@ Schnabel 组在压缩光和宏观猫态实验上做了很多年，Q 函数零差
 - [[Time-domain field correlation measurements enable tomography of highly multimode quantum states of light]]
 - [[Wigner层析]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[压缩态]]
 - [[双拷贝方法]]
 - [[强场超快]]
 - [[条件态测量]]
 - [[薛定谔猫态]]
 - [[通过不平衡双零差检测实现对压缩光的可调谐被动压缩]]
+- [[量子几何]]
 - [[量子几何反演]]
+- [[量子几何张量]]
 - [[量子态重构]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

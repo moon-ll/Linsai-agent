@@ -2,9 +2,9 @@
 title: "Phonon-Bottleneck-Governed Ultrafast Hot-Carrier Super-Diffusion in Transition Metal Dichalcogenides"
 type: "papers"
 created: "2026-10-20T18:50:11Z"
-updated: "2026-10-20T18:54:20Z"
+updated: "2026-10-25T19:05:13Z"
 tags: ["论文精读", "过渡金属二硫族化合物", "太赫兹片上采样", "声子瓶颈", "热载流子", "强场超快光学"]
-related: ["MoS2/Au异质结构", "MoSe2/Ag异质结构", "声子瓶颈", "太赫兹片上采样", "强场超快", "欧姆接触", "热载流子超扩散"]
+related: ["MoS2/Au异质结构", "MoSe2/Ag异质结构", "声子瓶颈", "太赫兹片上采样", "强场超快", "欧姆接触", "热载流子超扩散", "非线性光学"]
 source_raw: "2026-2609.10500-phonon-bottleneck-governed-ultrafast-hot-carrier-super-diffu.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -40,17 +40,6 @@ review_status: "pending"
 1. **太赫兹片上采样**  
    将太赫兹探测与片上器件结构结合，为观察皮秒尺度的非
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MoS2/Au异质结构]]
-- [[MoSe2/Ag异质结构]]
-- [[声子瓶颈]]
-- [[太赫兹片上采样]]
-- [[强场超快]]
-- [[欧姆接触]]
-- [[热载流子超扩散]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -68,3 +57,16 @@ review_status: "pending"
 **适用边界**：摘要级（扩散系数/载流子浓度/温度依赖未给）；寿命提取方式、接触界面参与弛豫的程度、声子瓶颈与超扩散之间的因果证据充分性需核实；未涉及强场/非线性光学测量。
 **代表作**：arXiv:2609.10500
 *方法卡回补 2026-10-20*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MoS2/Au异质结构]]
+- [[MoSe2/Ag异质结构]]
+- [[声子瓶颈]]
+- [[太赫兹片上采样]]
+- [[强场超快]]
+- [[欧姆接触]]
+- [[热载流子超扩散]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

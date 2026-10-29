@@ -2,9 +2,9 @@
 title: "Electronic Raman scattering in the 2D antiferromagnet NiPS3"
 type: "papers"
 created: "2026-09-28T10:51:08Z"
-updated: "2026-09-28T10:52:47Z"
+updated: "2026-10-24T10:55:43Z"
 tags: ["NiPS3", "2D反铁磁体", "拉曼散射", "自旋极化DFT", "强场超快"]
-related: ["Berry-MnPS3-Rashba提案", "MnPS3", "NiPS3锯齿型反铁磁序", "general-berry-mnps3-rashba-20260816", "强场超快", "电子拉曼散射"]
+related: ["Berry 曲率", "Berry-MnPS3-Rashba提案", "MnPS3", "NiPS3锯齿型反铁磁序", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "强场驱动", "电子拉曼散射"]
 source_raw: "2021-1841496-electronic-raman-scattering-in-the-2d-antiferromagnet-nips3.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -59,16 +59,6 @@ review_status: "pending"
 - 原始材料：2021-1841496-electronic-raman-scattering-in-the-2d-antiferromagnet-nips3.md
 - 蒸馏时间：2026-09-28T10:51:08Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry-MnPS3-Rashba提案]]
-- [[MnPS3]]
-- [[NiPS3锯齿型反铁磁序]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[电子拉曼散射]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +69,17 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（71 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（arXiv:1841496）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry-MnPS3-Rashba提案]]
+- [[MnPS3]]
+- [[NiPS3锯齿型反铁磁序]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电子拉曼散射]]
+<!-- /linsai-wikilinks -->

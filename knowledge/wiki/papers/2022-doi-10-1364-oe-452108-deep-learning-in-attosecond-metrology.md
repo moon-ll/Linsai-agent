@@ -2,9 +2,9 @@
 title: "2022-doi-10-1364-oe-452108-deep-learning-in-attosecond-metrology"
 type: "papers"
 created: "2026-09-27T00:33:48Z"
-updated: "2026-10-03T10:55:26Z"
+updated: "2026-10-25T18:57:42Z"
 tags: []
-related: ["FROG", "key-transient-quantum-phase-optical-20260726", "固体高次谐波"]
+related: ["FROG", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "瞬态量子相位", "载波包络相位"]
 source_raw: "2022-doi-10-1364-oe-452108-deep-learning-in-attosecond-metrology.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,4 +88,6 @@ digest_level: "abstract"
 - [[FROG]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[固体高次谐波]]
+- [[瞬态量子相位]]
+- [[载波包络相位]]
 <!-- /linsai-wikilinks -->

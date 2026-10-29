@@ -1,22 +1,16 @@
 ---
-
-
 title: "Robust Spin Splitting and Strain-Controlled Optical Response in Monolayer CrC2N4 — 论文精读"
 type: "papers"
 created: "2026-08-15T19:15:01Z"
-updated: "2026-09-26T05:00:05Z"
+updated: "2026-10-26T10:58:41Z"
 tags: ["能谷电子学", "二维材料", "应变工程", "自旋轨道耦合", "第一性原理", "Berry曲率", "CrC2N4"]
-related: ["GW-BSE", "强场超快", "时间分辨Kerr/Faraday旋转", "激子效应", "相干声子驱动应变", "谷动力学", "高次谐波产生"]
+related: ["Berry 曲率", "GW-BSE", "含时密度泛函", "强场超快", "时间分辨Kerr/Faraday旋转", "激子效应", "相干声子", "相干声子驱动应变", "自旋劈裂", "谷动力学", "谷极化", "高次谐波产生"]
 source_raw: "2026-2606.17329-robust-spin-splitting-and-strain-controlled-optica.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # Robust Spin Splitting and Strain-Controlled Optical Response in Monolayer CrC2N4 — 论文精读
@@ -70,17 +64,6 @@ review_status: "pending"
 - 原始材料：2026-2606.17329-robust-spin-splitting-and-strain-controlled-optica.md
 - 蒸馏时间：2026-08-15T19:15:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[GW-BSE]]
-- [[强场超快]]
-- [[时间分辨Kerr/Faraday旋转]]
-- [[激子效应]]
-- [[相干声子驱动应变]]
-- [[谷动力学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +82,20 @@ review_status: "pending"
 **适用边界**：简报级来源（无 PDF、deepxiv 0.5），结论引用需降权；摘要内部直接/间接带隙表述矛盾（硬伤级疑问，第一优先核对项）；无激子修正（PBE 级光学红移与带隙定量可靠性存疑，2D 激子束缚能常达数百 meV）；磁性基态未交代（Cr 体系若铁磁/反铁磁则时间反演破缺，51.9 meV 属 SOC 还是交换劈裂未澄清）；仅线性光学（无强场/非线性内容）；合成路径与谷极化寿命未知。
 **代表作**：Samrat, Chowdhury & Wang（arXiv 2606.17329，hermes 简报导入，蒸馏 2026-08-15）。定位：'值得跟踪、暂不投入'的靶材池文献——若单层样品合成或需应变依赖 HHG 理论合作时作出发点。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[GW-BSE]]
+- [[含时密度泛函]]
+- [[强场超快]]
+- [[时间分辨Kerr/Faraday旋转]]
+- [[激子效应]]
+- [[相干声子]]
+- [[相干声子驱动应变]]
+- [[自旋劈裂]]
+- [[谷动力学]]
+- [[谷极化]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

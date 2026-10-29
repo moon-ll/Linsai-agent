@@ -2,9 +2,9 @@
 title: "bayes_spec: 基于贝叶斯MCMC的天体光谱线建模框架"
 type: "papers"
 created: "2026-10-05T18:53:50Z"
-updated: "2026-10-05T18:54:50Z"
+updated: "2026-10-25T18:59:07Z"
 tags: ["贝叶斯推断", "MCMC", "PyMC", "光谱学", "参数估计", "跨领域方法迁移"]
-related: ["PyMC概率编程", "光谱参数推断", "强场超快", "用户自定义先验模型", "相位匹配", "贝叶斯光谱反演", "跨学科统计推断框架", "高次谐波产生"]
+related: ["PyMC概率编程", "TDSE", "光谱参数推断", "协方差矩阵", "强场电离", "强场超快", "用户自定义先验模型", "相位匹配", "贝叶斯光谱反演", "跨学科统计推断框架", "高次谐波产生"]
 source_raw: "2024-2411.00924-bayes_spec-a-bayesian-spectral-line-modeling-framework-for-a.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -66,18 +66,6 @@ review_status: "pending"
 - arXiv ID: 2411.00924
 - 蒸馏时间：2026-10-05T18:53:50Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[PyMC概率编程]]
-- [[光谱参数推断]]
-- [[强场超快]]
-- [[用户自定义先验模型]]
-- [[相位匹配]]
-- [[贝叶斯光谱反演]]
-- [[跨学科统计推断框架]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +84,19 @@ review_status: "pending"
 **适用边界**：页面自注：仅有摘要级信息（has_pdf=false），实际演示复杂度、计算成本与可扩展性（昂贵似然的 surrogate/emulation 支持）、后验诊断工具（R-hat/ESS/WAIC）、与 emcee/Pyro/NumPyro/Stan 的对比均未知；跨学科迁移陷阱——强场单发实验的复杂噪声结构要求似然评估加速到与采样器匹配；似然错误时贝叶斯给'自信的错误'。
 **代表作**：bayes_spec: a Bayesian spectral line modeling framework, arXiv:2411.00924 (2024)
 *方法卡回补 2026-10-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[PyMC概率编程]]
+- [[TDSE]]
+- [[光谱参数推断]]
+- [[协方差矩阵]]
+- [[强场电离]]
+- [[强场超快]]
+- [[用户自定义先验模型]]
+- [[相位匹配]]
+- [[贝叶斯光谱反演]]
+- [[跨学科统计推断框架]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

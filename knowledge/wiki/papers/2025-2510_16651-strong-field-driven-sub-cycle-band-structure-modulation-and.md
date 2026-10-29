@@ -1,22 +1,16 @@
 ---
-
-
 title: "强场驱动的子周期能带结构调制与退相干控制（Strong-field Driven Sub-cycle Band Structure Modulation and Dephasing Control）"
 type: "papers"
 created: "2026-08-15T20:35:52Z"
-updated: "2026-09-26T04:59:06Z"
+updated: "2026-10-24T10:58:34Z"
 tags: ["强场超快光学", "固体HHG", "退相干时间", "子周期动力学", "MgO", "能带调制", "深阅读候选"]
-related: ["BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "动力学Stark效应", "半导体布洛赫方程SBE", "强场超快", "阿秒瞬态吸收"]
+related: ["BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "动力学Stark效应", "半导体布洛赫方程SBE", "强场超快", "强场驱动", "相干控制", "阿秒瞬态吸收"]
 source_raw: "2025-2510.16651-strong-field-driven-sub-cycle-band-structure-modulation-and.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 强场驱动的子周期能带结构调制与退相干控制
@@ -68,17 +62,6 @@ review_status: "pending"
 - 蒸馏时间：2026-08-15T20:35:52Z
 - 注：原始条目无摘要、无 PDF，本笔记部分内容基于标题、一句话摘要与领域知识推断，置信度受限，待全文阅读后更新。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG]]
-- [[NSFC-强场超快]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[动力学Stark效应]]
-- [[半导体布洛赫方程SBE]]
-- [[强场超快]]
-- [[阿秒瞬态吸收]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -95,3 +78,17 @@ review_status: "pending"
 **适用边界**：摘要级页面且无摘要无 PDF（本页自注'部分推断基于标题与领域常识，待验证'），'场可观测量'具体指什么（谐波相位/瞬态吸收边移动）、提取链条是否依赖特定电流机制假设（免于循环论证？）、退相干微观机制归属（载流子-载流子/声子/杂质散射）、场强波长偏振依赖均未给出、不虚构；子周期能带调制与多体效应的解耦是否干净（MgO 强场接近损伤阈值、激发密度污染）存疑；单一材料外推性（SiO₂/ZnO/二维）未知；BSV 随机场下提取方法是否成立为提案切入的开放问题。
 **代表作**：Walz, Kumar, Sharifi Olounabadi, Zhong, Zimmerman, Pandey, Liu, Tan, Shivaram, 强场驱动的子周期能带结构调制与退相干控制（arXiv:2510.16651，2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动HHG]]
+- [[NSFC-强场超快]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[动力学Stark效应]]
+- [[半导体布洛赫方程SBE]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

@@ -1,24 +1,18 @@
 ---
-
-
 title: "阿秒条纹与瞬态吸收谱联用观测激发态偶极跃迁的相对符号"
 type: "papers"
 created: "2026-08-28T12:36:14Z"
-updated: "2026-09-26T04:58:08Z"
+updated: "2026-10-25T18:58:09Z"
 tags: ["阿秒条纹", "瞬态吸收谱", "激发态偶极矩", "相位计量", "强场超快", "attosecond-streaking"]
-related: ["2403.02853", "RABBITT", "attosecond-streaking", "excited-state-dynamics", "general-attosecond-streaking-20260822", "phase-retrieval", "strong-field-ionization", "transient-absorption", "强场超快", "瞬态吸收光谱"]
+related: ["2403.02853", "RABBIT", "RABBITT", "TDSE", "attosecond-streaking", "excited-state-dynamics", "general-attosecond-streaking-20260822", "phase-retrieval", "strong-field-ionization", "transient-absorption", "强场电离", "强场超快", "瞬态吸收光谱", "载波包络相位", "阿秒瞬态吸收"]
 source_raw: "2024-2403.02853-observing-the-relative-sign-of-excited-state-dipole-transiti.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:41:58Z"
 merged_from: ["wiki/papers/2403.02853.md"]
-
-
 ---
 
 # 阿秒条纹与瞬态吸收谱联用观测激发态偶极跃迁的相对符号
@@ -112,20 +106,6 @@ merged_from: ["wiki/papers/2403.02853.md"]
 
 论文在结尾指出，该方法的核心优势在于能够**充分利用态分辨的瞬态吸收光谱中的相位信息**，而此前这些信息因缺乏绝对时间标定而难以提取。开放问题包括：（1）该方法能否推广至更复杂的多电子原子或分子体系，获取更多跃迁通道的相对符号信息；（2）能否结合RABBITT等其他阿秒计量技术实现更高精度或不同维度的测量；（3）少能级模型的近似（连续谱简化为~21 eV宽的短寿命态）在更强场条件下的有效性需要进一步验证。此外，实验装置中气体喷嘴阵列的设计为同时满足ATAS和streaking不同气压需求提供了通用方案，可供其他需要多技术耦合的实验参考。**对电子动力学实验中绝对时间校准的重要性**也提示了未来发展更鲁棒的单发时间诊断技术的需求。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2403.02853]]
-- [[RABBITT]]
-- [[attosecond-streaking]]
-- [[excited-state-dynamics]]
-- [[general-attosecond-streaking-20260822]]
-- [[phase-retrieval]]
-- [[strong-field-ionization]]
-- [[transient-absorption]]
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -144,3 +124,23 @@ merged_from: ["wiki/papers/2403.02853.md"]
 **适用边界**：少能级截断（更高 Rydberg/双激子通道缺失）；ePIE 重建对条纹谱信噪比敏感；吸收与条纹几何共靶但气压梯度分布影响路径积分。
 **代表作**：本文（arXiv:2403.02853）；装置：Max-Planck 核物理研究所
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2403.02853]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[TDSE]]
+- [[attosecond-streaking]]
+- [[excited-state-dynamics]]
+- [[general-attosecond-streaking-20260822]]
+- [[phase-retrieval]]
+- [[strong-field-ionization]]
+- [[transient-absorption]]
+- [[强场电离]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
+- [[载波包络相位]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

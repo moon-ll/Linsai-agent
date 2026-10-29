@@ -2,9 +2,9 @@
 title: "2026-2605_15541-quantum-geometry-driven-nonlinear-spin-currents-in-floquet-n"
 type: "papers"
 created: "2026-08-30T08:28:51Z"
-updated: "2026-09-28T04:59:46Z"
+updated: "2026-10-26T10:58:31Z"
 tags: []
-related: ["2605.15541", "Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "强场超快", "量子度规"]
+related: ["2605.15541", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "quantum metric", "交变磁体", "位移电流", "反常速度", "强场超快", "强场驱动", "自旋劈裂", "谷霍尔效应", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2026-2605.15541-quantum-geometry-driven-nonlinear-spin-currents-in-floquet-n.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,19 +150,6 @@ $$\sigma^{i\mu\nu}_\alpha=\int_k f_k\bigl(\Gamma^{i\mu\nu}_{\rm geom}+\Gamma^{i\
 
 笔记要点：这是2026年5月的新论文（非旧文献），与课题 general-berry-mnps3-rashba-20260816 的“研究方案”环节高度相关——它把量子几何三分解（度规/曲率/联络偶极）从光学响应搬到了自旋输运，并证明偏振可严格反转自旋流方向。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2605.15541]]
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[位移电流]]
-- [[强场超快]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -184,3 +171,27 @@ $$\sigma^{i\mu\nu}_\alpha=\int_k f_k\bigl(\Gamma^{i\mu\nu}_{\rm geom}+\Gamma^{i\
 **适用边界**：纯理论工作（无实验数据，实验建议 RuO₂/Permalloy 异质结 + 飞秒激光 + 时间分辨 THz 发射谱）；仅 intrinsic τ-无关贡献，排除 Eτ 乘积与外禀散射；高频非共振近似忽略共振吸收与加热；线隙须由驱动诱导打开，无能隙节点体系不能直接套用；下带因寿命短被忽略，飞秒瞬态驱动下相干叠加可能产生可观修正；数值仅覆盖 θ=π/4、2D、z 极化自旋流。
 **代表作**：Chen & Zhu（同济），arXiv:2605.15541 (2026)，PRL 格式 9 页含附录 A/B 完整推导。核心结论：量子度规主导四类自旋电导分量（总响应与 Γ_geom 完美贴合），光场偏振 φ 使 σ^xxx_z 与 σ^xyy_z 严格符号反转。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2605.15541]]
+- [[Berry curvature dipole]]
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[quantum metric]]
+- [[交变磁体]]
+- [[位移电流]]
+- [[反常速度]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[谷霍尔效应]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

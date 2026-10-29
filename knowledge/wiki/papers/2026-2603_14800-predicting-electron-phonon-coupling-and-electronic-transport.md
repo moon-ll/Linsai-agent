@@ -2,9 +2,9 @@
 title: "2026-2603_14800-predicting-electron-phonon-coupling-and-electronic-transport"
 type: "papers"
 created: "2026-09-26T21:07:57Z"
-updated: "2026-09-28T04:59:35Z"
+updated: "2026-10-25T19:02:54Z"
 tags: []
-related: ["Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene", "dmft", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快"]
+related: ["Berry 曲率", "Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene", "dmft", "general-moire-strong-field-probe-20260726", "quantum metric", "强关联体系", "强场超快", "强场超快探测", "强场驱动", "强场高次谐波", "量子几何"]
 source_raw: "2026-2603.14800-predicting-electron-phonon-coupling-and-electronic-transport.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,15 +124,6 @@ I have sufficient information. Now I'll compose the structured notes.
 - 与强场/moiré-HHG 课题的潜在连接：能标坍缩预言可能为强场高次谐波实验提供新视角——小角 TBG 平带如何被强场驱动、Berry 曲率/quantum metric 随 θ 变化的反问题精度，本文的"电输运反问题可被第一性原理校准"方法学可借鉴到 HHG 反演中作为可扩展的"原子级正向模型"基础。
 - 开放问题：(1) Holstein vs Peierls 在 1.6° 附近的相对权重？(2) acoustic vs optical phonon 对电阻率贡献随 θ 如何再分配？(3) 与超导、共振散射等其他相干通道的耦合能否在同一框架下统一处理？
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene]]
-- [[dmft]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强关联体系]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -143,3 +134,19 @@ I have sufficient information. Now I'll compose the structured notes.
 **适用边界**：页面提取限方法框架（TBG e-ph 耦合与输运数值在后续）；短程近似（极性材料需另加 Fröhlich 项）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2603.14800）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene]]
+- [[dmft]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[quantum metric]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

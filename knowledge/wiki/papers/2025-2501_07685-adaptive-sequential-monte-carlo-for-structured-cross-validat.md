@@ -2,9 +2,9 @@
 title: "Adaptive sequential Monte Carlo for structured cross validation in Bayesian hierarchical models"
 type: "papers"
 created: "2026-10-19T04:51:44Z"
-updated: "2026-10-19T04:53:16Z"
+updated: "2026-10-24T04:56:59Z"
 tags: ["贝叶斯层次模型", "序贯蒙特卡洛", "交叉验证", "自适应方法", "留出验证"]
-related: ["LOO-CV", "SMC", "后验路径构造", "层次贝叶斯推断", "强场超快"]
+related: ["LOO-CV", "SMC", "后验路径构造", "层次贝叶斯推断", "强场电离", "强场超快", "阿秒瞬态吸收"]
 source_raw: "2025-2501.07685-adaptive-sequential-monte-carlo-for-structured-cross-validat.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,15 +59,6 @@ review_status: "pending"
 - 原始材料：2025-2501.07685-adaptive-sequential-monte-carlo-for-structured-cross-validat.md
 - 蒸馏时间：2026-10-19T04:51:44Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[LOO-CV]]
-- [[SMC]]
-- [[后验路径构造]]
-- [[层次贝叶斯推断]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +69,15 @@ review_status: "pending"
 **适用边界**：应用领域为计算统计（非物理），向强场谱反演（日间漂移随机效应+LGO 稳健性检验）的迁移仅为页面作者类比；题录级（粒子数/维度基准、自适应准则的驱动方式未给）；重尾/多峰后验下粒子数是否够用未验证；非嵌套/树状分组覆盖未知；与 PSIS-LOO 的精度/成本 trade-off 需正文。
 **代表作**：arXiv:2501.07685（Toner et al., 2025）
 *方法卡回补 2026-10-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[LOO-CV]]
+- [[SMC]]
+- [[后验路径构造]]
+- [[层次贝叶斯推断]]
+- [[强场电离]]
+- [[强场超快]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

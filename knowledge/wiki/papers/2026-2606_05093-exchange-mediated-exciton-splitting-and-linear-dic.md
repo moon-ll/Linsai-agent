@@ -2,9 +2,9 @@
 title: "2026-2606_05093-exchange-mediated-exciton-splitting-and-linear-dic"
 type: "papers"
 created: "2026-08-29T17:44:49Z"
-updated: "2026-10-22T18:56:39Z"
+updated: "2026-10-25T19:03:44Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学"]
-related: ["Exchange-mediated exciton splitting and linear dichroism in monolayer transition metal dichalcogenide induced by ferroelectric substrates", "pump-probe", "强场超快", "能谷电子学", "莫尔超晶格"]
+related: ["Exchange-mediated exciton splitting and linear dichroism in monolayer transition metal dichalcogenide induced by ferroelectric substrates", "pump-probe", "含时密度泛函", "强场超快", "强场驱动", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "非线性光学"]
 source_raw: "2026-2606.05093-exchange-mediated-exciton-splitting-and-linear-dic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -235,7 +235,12 @@ agent 打 5 分 ('2D 激子物理, 非光驱动') 的判断不准确——本文
 
 - [[Exchange-mediated exciton splitting and linear dichroism in monolayer transition metal dichalcogenide induced by ferroelectric substrates]]
 - [[pump-probe]]
+- [[含时密度泛函]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[能谷电子学]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

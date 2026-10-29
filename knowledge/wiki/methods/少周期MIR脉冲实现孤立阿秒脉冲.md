@@ -2,9 +2,9 @@
 title: "少周期MIR脉冲实现孤立阿秒脉冲"
 type: "methods"
 created: "2026-09-19T06:00:51Z"
-updated: "2026-10-04T04:54:35Z"
+updated: "2026-10-25T18:56:39Z"
 tags: []
-related: ["CEP门控", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["CEP门控", "固体高次谐波", "固体高次谐波产生", "孤立阿秒脉冲", "载波包络相位", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -32,5 +32,7 @@ merged_from: ["wiki/concepts/少周期MIR脉冲实现孤立阿秒脉冲.md"]
 - [[CEP门控]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[孤立阿秒脉冲]]
+- [[载波包络相位]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Sign-resolved nanoscale readout and control of hidden antiferromagnetic spin order"
 type: "papers"
 created: "2026-09-29T18:56:16Z"
-updated: "2026-10-23T18:56:49Z"
+updated: "2026-10-25T19:03:20Z"
 tags: ["反铁磁", "非线性光学", "Néel矢量", "光学反常霍尔效应", "畴读出", "强场超快"]
-related: ["PT对称反铁磁体", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "光致Néel矢量探测", "光致相变", "反常霍尔效应", "强场超快", "超快磁成像", "隐藏序参量读出", "非线性霍尔效应"]
+related: ["Berry curvature dipole", "PT对称反铁磁体", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "光致Néel矢量探测", "光致相变", "反常霍尔效应", "反铁磁自旋电子学", "强场超快", "超快磁成像", "隐藏序参量读出", "非线性光学", "非线性霍尔效应"]
 source_raw: "2026-2604.21802-sign-resolved-nanoscale-readout-and-control-of-hidden-antife.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -72,14 +72,17 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry curvature dipole]]
 - [[PT对称反铁磁体]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[pump-probe]]
 - [[光致Néel矢量探测]]
 - [[光致相变]]
 - [[反常霍尔效应]]
+- [[反铁磁自旋电子学]]
 - [[强场超快]]
 - [[超快磁成像]]
 - [[隐藏序参量读出]]
+- [[非线性光学]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

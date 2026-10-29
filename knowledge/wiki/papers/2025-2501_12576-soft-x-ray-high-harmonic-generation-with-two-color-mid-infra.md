@@ -2,9 +2,9 @@
 title: "Soft X-ray high harmonic generation with two-color mid-infrared fields"
 type: "papers"
 created: "2026-09-29T04:57:21Z"
-updated: "2026-10-10T10:54:29Z"
+updated: "2026-10-24T10:57:18Z"
 tags: ["高次谐波", "软X射线", "水窗", "双色场", "中红外驱动", "阿秒光源"]
-related: ["general-attosecond-streaking-20260822", "中红外驱动HHG", "双色场增强", "强场超快", "水窗阿秒源", "相位匹配", "自由电子激光", "高次谐波产生", "高次谐波产生 (HHG)"]
+related: ["general-attosecond-streaking-20260822", "中红外驱动HHG", "双色场增强", "强场超快", "水窗阿秒源", "相位匹配", "自由电子激光", "阿秒科学", "高次谐波产生", "高次谐波产生 (HHG)"]
 source_raw: "2025-2501.12576-soft-x-ray-high-harmonic-generation-with-two-color-mid-infra.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -84,6 +84,7 @@ review_status: "pending"
 - [[水窗阿秒源]]
 - [[相位匹配]]
 - [[自由电子激光]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 - [[高次谐波产生 (HHG)]]
 <!-- /linsai-wikilinks -->

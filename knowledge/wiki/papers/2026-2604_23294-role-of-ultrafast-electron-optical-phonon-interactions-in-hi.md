@@ -1,24 +1,18 @@
 ---
-
-
 title: "超快电子-光学声子相互作用在石墨烯高次谐波产生中的作用（论文精读）"
 type: "papers"
 created: "2026-08-16T14:17:20Z"
-updated: "2026-09-26T04:59:51Z"
+updated: "2026-10-25T19:03:21Z"
 tags: ["高次谐波产生", "石墨烯", "电子-声子耦合", "固体HHG", "强场超快光学", "论文精读", "预印本"]
-related: ["2604.23294", "NSFC-强场超快", "半导体布洛赫方程", "强场超快", "相干声子动力学", "瞬态量子相位光学", "退相干与相干性", "高次谐波产生"]
+related: ["2604.23294", "NSFC-强场超快", "TDDFT", "Weyl半金属", "半导体Bloch方程", "半导体布洛赫方程", "强场超快", "相干声子", "相干声子动力学", "瞬态量子相位", "瞬态量子相位光学", "退相干与相干性", "高次谐波产生"]
 source_raw: "2026-2604.23294-role-of-ultrafast-electron-optical-phonon-interactions-in-hi.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:34Z"
 merged_from: ["wiki/papers/2604.23294.md"]
-
-
 ---
 
 # 超快电子-光学声子相互作用在石墨烯高次谐波产生中的作用（论文精读）
@@ -73,18 +67,6 @@ merged_from: ["wiki/papers/2604.23294.md"]
 - [arXiv 2604.23294](https://arxiv.org/abs/2604.23294)
 - 导入自 hermes 深度分析（2026-08-14T11:27:56Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.23294]]
-- [[NSFC-强场超快]]
-- [[半导体布洛赫方程]]
-- [[强场超快]]
-- [[相干声子动力学]]
-- [[瞬态量子相位光学]]
-- [[退相干与相干性]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -104,3 +86,21 @@ merged_from: ["wiki/papers/2604.23294.md"]
 **适用边界**：两带紧束缚 + 一阶 hopping 指数近似；仅 Γ 点 LO/TO 声子（K 点/声学支/泵浦诱导高占据未含）；限于石墨烯（gapped hexagonal 固体如 MoS2/WSe2 中 Berry 相位非 ±π 时 scrambling 强度待确认）；2600 nm 结果在 800 nm 驱动下需重估波长标度。
 **代表作**：石墨烯声子相位扰乱 HHG 抑制（本文）；T2(e-ph)≈5.7 fs 应作为强场 HHG 模拟现象学退相干参数的物理基准（替代文献常用 20 fs）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.23294]]
+- [[NSFC-强场超快]]
+- [[TDDFT]]
+- [[Weyl半金属]]
+- [[半导体Bloch方程]]
+- [[半导体布洛赫方程]]
+- [[强场超快]]
+- [[相干声子]]
+- [[相干声子动力学]]
+- [[瞬态量子相位]]
+- [[瞬态量子相位光学]]
+- [[退相干与相干性]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -1,22 +1,16 @@
 ---
-
-
 title: "H₂⁺ 高次谐波生成的量子光学分析——论文精读"
 type: "papers"
 created: "2026-08-28T11:29:35Z"
-updated: "2026-09-26T04:58:03Z"
+updated: "2026-10-26T10:56:31Z"
 tags: ["高次谐波", "量子光学", "分子HHG", "量子信息", "双中心干涉", "纠缠光子"]
-related: ["BSV驱动HHG", "HHG量子化", "Schmidt数", "general-bsv-driven-hhg-quantum-20260726", "分子轨道层析", "协方差矩阵", "双中心干涉", "强场超快"]
+related: ["BSV驱动HHG", "HHG量子化", "Schmidt数", "general-bsv-driven-hhg-quantum-20260726", "分子轨道层析", "协方差矩阵", "压缩态", "双中心干涉", "强场超快"]
 source_raw: "2023-2307.12381-quantum-optical-analysis-of-high-order-harmonic-generation-i.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # H₂⁺ 高次谐波生成的量子光学分析——论文精读
@@ -97,18 +91,6 @@ review_status: "pending"
 - arXiv 编号：2307.12381
 - 蒸馏时间：2026-08-28T11:29:35Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG]]
-- [[HHG量子化]]
-- [[Schmidt数]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[分子轨道层析]]
-- [[协方差矩阵]]
-- [[双中心干涉]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -126,3 +108,17 @@ review_status: "pending"
 **适用边界**：单电子假设（H₂⁺ 仅 1 电子），多电子效应与关联缺失，推广到中性分子需 CIS/CASSCF 级别；核固定近似（Born-Oppenheimer + 固定 R）忽略振动/解离动力学；g⁽²⁾_ij 跨模式测量需多频段探测器同时工作，目前无实验组做到（attosecond 计量学估计还需 5-10 年）；所计算的 Schmidt 纠缠是辐射场内部模式纠缠（谐波阶之间），与外部系统的'有用'纠缠价值尚未对齐。
 **代表作**：Rivera-Dean 等（含 Ciappina, Pisanty, Tzallas, Lewenstein），H₂⁺ 高次谐波生成的量子光学分析（arXiv:2307.12381）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动HHG]]
+- [[HHG量子化]]
+- [[Schmidt数]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[分子轨道层析]]
+- [[协方差矩阵]]
+- [[压缩态]]
+- [[双中心干涉]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

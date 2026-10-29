@@ -2,9 +2,9 @@
 title: "通过周期性破缺增强高次谐波：从背散射到杂质态"
 type: "papers"
 created: "2026-10-13T04:53:57Z"
-updated: "2026-10-13T04:54:37Z"
+updated: "2026-10-25T18:57:35Z"
 tags: ["papers", "HHG", "TDDFT", "周期性破缺", "杂质态", "强场超快", "deepxiv-论文库"]
-related: ["TDDFT 模拟", "key-transient-quantum-phase-optical-20260726", "三步模型", "周期性破缺增强机制", "强场超快", "杂质态隧穿", "瞬时量子相位光学", "背散射机制", "高次谐波产生", "高次谐波产生 HHG"]
+related: ["TDDFT", "TDDFT 模拟", "key-transient-quantum-phase-optical-20260726", "三步模型", "含时密度泛函", "周期性破缺增强机制", "强场超快", "强场驱动", "杂质态隧穿", "瞬时量子相位光学", "背散射机制", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2022-2204.05290-enhanced-high-order-harmonics-through-periodicity-breaks-fro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,20 +77,6 @@ review_status: "pending"
 - 关联提案：key-transient-quantum-phase-optical-20260726
 - 状态：未读（`read_status: unread`，`has_pdf: false`，需补抓全文）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDDFT 模拟]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[三步模型]]
-- [[周期性破缺增强机制]]
-- [[强场超快]]
-- [[杂质态隧穿]]
-- [[瞬时量子相位光学]]
-- [[背散射机制]]
-- [[高次谐波产生]]
-- [[高次谐波产生 HHG]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -110,3 +96,21 @@ review_status: "pending"
 **适用边界**：标题级信息（摘要/正文未获取），增强倍数/激光参数/链势形（Hubbard vs 紧束缚）等数值均未给出；1D 模型向真实材料（量子线/线缺陷）的对应未验证；与双光束/椭偏/轨道对称性破缺等增强手段的正交性或可叠加性未知；TDDFT 泛函依赖与交换关联伪影未讨论；2026-08 更新内容需对照原版。
 **代表作**：arXiv:2204.05290 (2022, v2026-08), Enhanced high-order harmonics through periodicity breaks: from backscattering to impurity states
 *方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[TDDFT 模拟]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[三步模型]]
+- [[含时密度泛函]]
+- [[周期性破缺增强机制]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[杂质态隧穿]]
+- [[瞬时量子相位光学]]
+- [[背散射机制]]
+- [[高次谐波产生]]
+- [[高次谐波产生 HHG]]
+<!-- /linsai-wikilinks -->

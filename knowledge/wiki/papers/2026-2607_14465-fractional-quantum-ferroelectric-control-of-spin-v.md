@@ -2,9 +2,9 @@
 title: "2026-2607_14465-fractional-quantum-ferroelectric-control-of-spin-v"
 type: "papers"
 created: "2026-08-29T16:48:56Z"
-updated: "2026-09-28T05:00:05Z"
+updated: "2026-10-26T10:58:53Z"
 tags: []
-related: ["Berry曲率", "Kubo公式", "交变磁体", "强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "Berry曲率", "Kubo公式", "交变磁体", "强场超快", "强场驱动", "能谷极化", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何"]
 source_raw: "2026-2607.14465-fractional-quantum-ferroelectric-control-of-spin-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,9 +88,16 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Kubo公式]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[能谷极化]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[谷霍尔效应]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

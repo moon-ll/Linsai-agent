@@ -1,24 +1,18 @@
 ---
-
-
 title: "Erasing photons from bright squeezed vacuum light via above-threshold ionization（论文精读）"
 type: "papers"
 created: "2026-08-25T04:58:13Z"
-updated: "2026-09-26T05:00:00Z"
+updated: "2026-10-26T04:58:33Z"
 tags: ["BSV", "阈上电离", "强场物理", "非经典光", "光子擦除", "量子强场光学", "论文精读"]
-related: ["2605.31160", "BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "光子扣除态", "光子数统计", "强场超快", "明亮压缩真空", "量子轨迹"]
+related: ["2605.31160", "BSV驱动HHG", "NSFC-强场超快", "TDSE", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "光子扣除态", "光子数统计", "强场电离", "强场超快", "明亮压缩真空", "量子轨迹"]
 source_raw: "2026-2605.31160-erasing-photons-from-bright-squeezed-vacuum-light-via-above.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:42Z"
 merged_from: ["wiki/papers/2605.31160.md"]
-
-
 ---
 
 # Erasing photons from bright squeezed vacuum light via above-threshold ionization（论文精读）
@@ -59,19 +53,6 @@ merged_from: ["wiki/papers/2605.31160.md"]
 ## 潜在研究方向（Future Directions）
 理论局限：相干态格点+重标度会系统性低估态的真实宏观性（真实 α~10⁶ vs 计算 α~10，干涉结构变宽变钝）；替代方案（对相空间做有效压缩的 Ref.[90] 方法）只对高斯不变量精确，无法恢复真实相空间结构；作者指出基于 ATI 环的有限 Gauss 分解和围道形变技术是两条有前景的精确化路线。模型简化：仅处理单色、线偏振、直接 ATI（无再散射）；再散射、双色/结构化驱动场、椭圆度等可作为进一步剪裁 heralded 态的控制参量，完全未探索。实验挑战：SPDC 产生的 BSV 是宽带多模（非单模），需光谱/空间滤波压缩 Schmidt 模式数——已有实验支持近单模可行性；更大的瓶颈在表征：高光子数区标准量子光学层析不可行，可能出路是非线性频率变换的间接表征、以及“相干场+BSV 双色驱动 HHG”的阿秒 homodyne 类比方案，但目前均非完整层析，定量 Bell 检验的实验落地仍是开放问题。此外 CHSH 值为受限优化（X₁=0）下的下界，更普适测量策略可能提升违反量。对本课题（BSV 驱动 HHG/固体强场）的直接启示：本文给出 BSV+强场非线性→宏观非经典光态的完整理论链路，其光电子 heralding 框架可平行移植到 BSV 驱动固体 HHG 的量子态工程论证中。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2605.31160]]
-- [[BSV驱动HHG]]
-- [[NSFC-强场超快]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[光子扣除态]]
-- [[光子数统计]]
-- [[强场超快]]
-- [[明亮压缩真空]]
-- [[量子轨迹]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +73,21 @@ merged_from: ["wiki/papers/2605.31160.md"]
 **适用边界**：噪声鲁棒性强各向异性：σ_∥（沿偏振）增大迅速摧毁 Wigner 负性与 Bell 违反、σ_⊥ 几乎无影响；相干态格点 + 重标度系统性低估宏观性（真实 α~10⁶ vs 计算 α~10）；仅单色线偏振直接 ATI（再散射/双色/椭圆度未探索）；SPDC 产生的 BSV 为宽带多模，需滤波压缩 Schmidt 模式数；高光子数区标准量子层析不可行（表征是实验瓶颈）；CHSH 值为 X₁=0 受限优化下界。
 **代表作**：Rivera-Dean et al.（UCL/Oxford/Perimeter/ICFO/KCL），arXiv:2605.31160 (2026)，31 页 + SM。核心结论：ATI 是'大规模光子减除'，强场过程可到达传统量子光学无法触及的大猫态区间。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2605.31160]]
+- [[BSV驱动HHG]]
+- [[NSFC-强场超快]]
+- [[TDSE]]
+- [[bright squeezed vacuum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[亮压缩真空]]
+- [[光子扣除态]]
+- [[光子数统计]]
+- [[强场电离]]
+- [[强场超快]]
+- [[明亮压缩真空]]
+- [[量子轨迹]]
+<!-- /linsai-wikilinks -->

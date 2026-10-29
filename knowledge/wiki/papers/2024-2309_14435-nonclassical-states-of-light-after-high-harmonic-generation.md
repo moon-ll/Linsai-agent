@@ -2,9 +2,9 @@
 title: "2024-2309_14435-nonclassical-states-of-light-after-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T14:34:04Z"
-updated: "2026-10-17T10:53:44Z"
+updated: "2026-10-24T10:56:10Z"
 tags: []
-related: ["2309.14435", "general-quantum-geometry-inversion-20260726", "量子几何反演", "高次谐波产生"]
+related: ["2309.14435", "general-quantum-geometry-inversion-20260726", "强场驱动", "量子几何", "量子几何反演", "阿秒科学", "高次谐波产生"]
 source_raw: "2024-2309.14435-nonclassical-states-of-light-after-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,6 +100,9 @@ digest_level: "fulltext"
 
 - [[2309.14435]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子几何反演]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

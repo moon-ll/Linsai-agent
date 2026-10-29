@@ -2,9 +2,9 @@
 title: "共线反铁磁与交变磁体中自旋流的调控"
 type: "papers"
 created: "2026-10-17T10:52:22Z"
-updated: "2026-10-17T10:54:00Z"
+updated: "2026-10-25T19:01:39Z"
 tags: ["自旋点群", "反铁磁", "交变磁体", "自旋流", "磁电耦合", "压磁耦合", "强场超快"]
-related: ["THz驱动的磁有序调控", "pump-probe", "交变磁体", "交变磁体(altermagnet)", "强场超快", "电荷-自旋转换", "自旋点群对称性", "非微扰自旋动力学", "高阶反铁磁"]
+related: ["THz驱动的磁有序调控", "pump-probe", "交变磁体", "交变磁体(altermagnet)", "反铁磁自旋电子学", "强场超快", "强场驱动", "电荷-自旋转换", "相干声子", "自旋泵浦", "自旋点群对称性", "非微扰自旋动力学", "非线性光学", "高阶反铁磁"]
 source_raw: "2025-2512.03654-tuning-spin-currents-in-collinear-antiferromagnets-and-alter.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -55,19 +55,6 @@ review_status: "pending"
 - 原始材料：2025-2512.03654-tuning-spin-currents-in-collinear-antiferromagnets-and-alter.md
 - 蒸馏时间：2026-10-17T10:52:22Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[THz驱动的磁有序调控]]
-- [[pump-probe]]
-- [[交变磁体]]
-- [[交变磁体(altermagnet)]]
-- [[强场超快]]
-- [[电荷-自旋转换]]
-- [[自旋点群对称性]]
-- [[非微扰自旋动力学]]
-- [[高阶反铁磁]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +71,22 @@ review_status: "pending"
 **适用边界**：题录级；100% 效率的定义口径（单通道？零温极限？耗散处理？）未明；耦合常数大小与可观测自旋流密度未给；高阶反铁磁的具体材料与合成状态未列；静态对称性分析，强场超快泵浦下动态点群对选择定则的解禁/收紧未协调。
 **代表作**：arXiv:2512.03654
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[THz驱动的磁有序调控]]
+- [[pump-probe]]
+- [[交变磁体]]
+- [[交变磁体(altermagnet)]]
+- [[反铁磁自旋电子学]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷-自旋转换]]
+- [[相干声子]]
+- [[自旋泵浦]]
+- [[自旋点群对称性]]
+- [[非微扰自旋动力学]]
+- [[非线性光学]]
+- [[高阶反铁磁]]
+<!-- /linsai-wikilinks -->

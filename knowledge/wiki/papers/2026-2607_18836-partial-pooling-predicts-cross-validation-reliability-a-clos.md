@@ -2,13 +2,13 @@
 title: "Partial Pooling 预测交叉验证可靠性：层次 LOO 的闭式分流与 Rao-Blackwell 修复"
 type: "papers"
 created: "2026-10-19T18:50:34Z"
-updated: "2026-10-19T18:50:34Z"
+updated: "2026-10-24T05:00:39Z"
 tags: ["贝叶斯推断", "层次模型", "PSIS-LOO", "模型选择", "交叉验证", "GLMM"]
-related: ["PSIS-LOO 可靠性", "Rao-Blackwell 边际化", "层次贝叶斯工作流", "结构杠杆", "部分池化"]
+related: ["PSIS-LOO 可靠性", "Rao-Blackwell 边际化", "层次贝叶斯工作流", "强场电离", "结构杠杆", "部分池化", "阿秒瞬态吸收"]
 source_raw: "2026-2607.18836-partial-pooling-predicts-cross-validation-reliability-a-clos.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.65
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -44,15 +44,6 @@ review_status: "pending"
 - 原始材料：2026-2607.18836-partial-pooling-predicts-cross-validation-reliability-a-clos.md
 - 蒸馏时间：2026-10-19T18:50:34Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[PSIS-LOO 可靠性]]
-- [[Rao-Blackwell 边际化]]
-- [[层次贝叶斯工作流]]
-- [[结构杠杆]]
-- [[部分池化]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -69,3 +60,15 @@ review_status: "pending"
 **适用边界**：应用领域为计算统计（非物理）；AUC 的 precision/recall 平衡与阈值选择未给；结构杠杆的具体构造与小样本（<30 shots）稳定性未明；Rao-Blackwell 修复是否同时给出有效后验方差未确认；非高斯 GLMM（Poisson/重尾似然）下成立性待验。
 **代表作**：arXiv:2607.18836
 *方法卡回补 2026-10-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[PSIS-LOO 可靠性]]
+- [[Rao-Blackwell 边际化]]
+- [[层次贝叶斯工作流]]
+- [[强场电离]]
+- [[结构杠杆]]
+- [[部分池化]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

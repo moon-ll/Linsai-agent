@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-08-29T03:04:17Z"
-updated: "2026-09-26T04:59:46Z"
+updated: "2026-10-26T10:58:24Z"
 tags: []
-related: ["2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids", "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s", "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter", "2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2408.07577", "2502.11803", "2503.08052", "2509.20876", "2511.18362", "2604.06703", "COLTRIMS", "FROG", "general-bsv-driven-hhg-quantum-20260726", "激发态原子HHG后压缩态光的产生", "相位匹配", "论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids", "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s", "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter", "2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2408.07577", "2502.11803", "2503.08052", "2509.20876", "2511.18362", "2604.06703", "COLTRIMS", "FROG", "TDSE", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "协方差矩阵", "压缩态", "压缩真空态", "强场电离", "强场驱动", "激发态原子HHG后压缩态光的产生", "相位匹配", "论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:27Z"
 merged_from: ["wiki/papers/2604.06703.md"]
-
-
 ---
 
 # Strong-field ionization of atoms with bright squeezed vacuum light
@@ -254,29 +250,6 @@ I now have comprehensive information. Let me compile the structured notes.
 
 **全文关键引用（节选自参考文献 [1]–[48]）**：Keldysh 1965 (γ 框架); AGOSTINI et al., PRL 42, 1127 (1979) — ATI 起点; HUISMANS et al., Science 331, 61 (2011) — Photoelectron Holography; BIAN et al., PRA 84, 043420 (2011) — sub-cycle 中红外全息; KORNEV et al., PRL 108, 223601 (2012) — 干涉地毯; LI et al., PRL 112, 113002 (2014) — QTMC (本文理论基线); EVEN TZUR et al., Nat. Photon. 17, 501 (2023) — PFS; GORLACH et al., Nat. Phys. 19, 1689 (2023) — BSV-HHG 标度律; HEIMERL et al., Nat. Phys. 20, 945 (2024) 与 21, 1899 (2025) — BSV 金属针尖电子发射; LEMIEUX, Nat. Photon. 19, 150 (2025) — BSV 双色 HHG 边带; FANG et al., PRL 130, 253201 (2023) — 量子光驱动氢原子强场电离（本文直接同组前身工作）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids]]
-- [[2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s]]
-- [[2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter]]
-- [[2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum]]
-- [[2403.15337]]
-- [[2408.07577]]
-- [[2502.11803]]
-- [[2503.08052]]
-- [[2509.20876]]
-- [[2511.18362]]
-- [[2604.06703]]
-- [[COLTRIMS]]
-- [[FROG]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[激发态原子HHG后压缩态光的产生]]
-- [[相位匹配]]
-- [[论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -294,3 +267,37 @@ I now have comprehensive information. Let me compile the structured notes.
 **适用边界**：页面提取限方法节（电离率标度结果在正文）。
 **代表作**：本文（arXiv:2604.06703）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids]]
+- [[2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s]]
+- [[2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter]]
+- [[2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum]]
+- [[2403.15337]]
+- [[2408.07577]]
+- [[2502.11803]]
+- [[2503.08052]]
+- [[2509.20876]]
+- [[2511.18362]]
+- [[2604.06703]]
+- [[COLTRIMS]]
+- [[FROG]]
+- [[TDSE]]
+- [[bright squeezed vacuum]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[亮压缩真空]]
+- [[协方差矩阵]]
+- [[压缩态]]
+- [[压缩真空态]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[激发态原子HHG后压缩态光的产生]]
+- [[相位匹配]]
+- [[论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

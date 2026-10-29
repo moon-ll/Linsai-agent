@@ -1,18 +1,16 @@
 ---
-
 title: "2024-2407_05091-theory-of-rashba-splitting-in-quantum-well-states"
 type: "papers"
 created: "2026-09-26T10:50:56Z"
-updated: "2026-09-26T10:57:14Z"
+updated: "2026-10-26T10:56:43Z"
 tags: []
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "高次谐波产生"]
+related: ["Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场电离", "强场超快", "强场驱动", "自旋劈裂", "高次谐波产生"]
 source_raw: "2024-2407.05091-theory-of-rashba-splitting-in-quantum-well-states.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -63,15 +61,6 @@ digest_level: "abstract"
   - 原始材料：2024-2407.05091-theory-of-rashba-splitting-in-quantum-well-states.md
   - 蒸馏时间：2026-09-26T10:50:33Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +77,17 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'具体推导路线和数值对比尚未核实'），紧束缚保留哪些轨道、表面反演破缺的处理方式需读全文；Ag/Au(111) 验证的定量精度（与 DFT/实验 ARPES 劈裂量的对比程度）未给；一维推导向二维表面态推广时 α_R 的形式与符号变化需小心；与强场 HHG 计算管线的参数落地接口未明确。
 **代表作**：Ishida 等, Theory of Rashba splitting in quantum well states（Ag/Au(111)，arXiv:2407.05091，2024）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

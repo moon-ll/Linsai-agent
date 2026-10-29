@@ -2,9 +2,9 @@
 title: "2024-2409_20456-altermagnetism-classification"
 type: "papers"
 created: "2026-09-26T15:03:33Z"
-updated: "2026-10-23T18:56:07Z"
+updated: "2026-10-26T10:56:50Z"
 tags: []
-related: ["2409.20456", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "固体高次谐波", "强场超快", "莫尔超晶格"]
+related: ["2409.20456", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "固体高次谐波", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2024-2409.20456-altermagnetism-classification.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,11 +106,16 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2409.20456]]
+- [[Berry 曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

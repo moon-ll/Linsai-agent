@@ -2,9 +2,9 @@
 title: "2025-2512_17046-attosecond-control-of-squeezed-light"
 type: "papers"
 created: "2026-08-29T03:58:32Z"
-updated: "2026-09-28T04:59:16Z"
+updated: "2026-10-26T10:57:55Z"
 tags: []
-related: ["2026-2601_08671-attosecond-quantum-optics", "Attosecond quantum optics", "强场超快", "相位匹配", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2601_08671-attosecond-quantum-optics", "Attosecond quantum optics", "bright squeezed vacuum", "协方差矩阵", "压缩态", "强场超快", "强场驱动", "相位匹配", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.17046-attosecond-control-of-squeezed-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -170,17 +170,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）：Zimmerman et al., "Attosecond Control of Squeezed Light", arXiv:2512.17046v2 [quant-ph], 25 Aug 2026
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2601_08671-attosecond-quantum-optics]]
-- [[Attosecond quantum optics]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -198,3 +187,21 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法开头（阿秒控制结果与压缩度在后续）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2512.17046）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2601_08671-attosecond-quantum-optics]]
+- [[Attosecond quantum optics]]
+- [[bright squeezed vacuum]]
+- [[协方差矩阵]]
+- [[压缩态]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[量子度规]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

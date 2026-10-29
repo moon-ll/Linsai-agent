@@ -2,9 +2,9 @@
 title: "1T-TaS2 纳米晶体中超冷 NCCDW 亚稳态的微观结构起源"
 type: "papers"
 created: "2026-09-30T04:51:28Z"
-updated: "2026-09-30T04:58:32Z"
+updated: "2026-10-25T19:05:50Z"
 tags: ["CDW", "1T-TaS2", "亚稳相", "XRD", "TEM", "纳米畴", "超快光学潜在靶材"]
-related: ["Mott转变", "pump-probe", "亚稳态相变", "强场超快", "强场超快光谱", "电荷密度波", "纳米限域CDW"]
+related: ["Mott转变", "pump-probe", "亚稳态相变", "强场泵浦-探测", "强场超快", "强场超快光谱", "强场超快探测", "强场驱动", "电荷密度波", "纳米限域CDW"]
 source_raw: "2026-s41598-026-42525-9-microscopic-insight-into-the-origin-of-super-cooled-nccdw-st.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,17 +47,6 @@ review_status: "pending"
 - 原始材料：2026-s41598-026-42525-9-microscopic-insight-into-the-origin-of-super-cooled-nccdw-st.md
 - 蒸馏时间：2026-09-30T04:51:28Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Mott转变]]
-- [[pump-probe]]
-- [[亚稳态相变]]
-- [[强场超快]]
-- [[强场超快光谱]]
-- [[电荷密度波]]
-- [[纳米限域CDW]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +65,18 @@ review_status: "pending"
 **适用边界**：摘要级：CCDW 纳米畴典型尺寸/密度及与冷却速率的关系、块体 1T-TaS₂ 对照、时间分辨（ps-fs）响应均未给出。结论限定于纳米晶体体系，向块体推广需谨慎。
 **代表作**：Chatzigiannakis 团队, Scientific Reports (2026), s41598-026-42525-9
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Mott转变]]
+- [[pump-probe]]
+- [[亚稳态相变]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[电荷密度波]]
+- [[纳米限域CDW]]
+<!-- /linsai-wikilinks -->

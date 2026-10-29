@@ -2,9 +2,9 @@
 title: "Non-resonant Coherent Amplitude Transfer in Attosecond Four-Wave Mixing Spectroscopy of Argon Rydberg Wavepackets"
 type: "papers"
 created: "2026-10-11T10:51:16Z"
-updated: "2026-10-11T10:53:31Z"
+updated: "2026-10-24T10:58:05Z"
 tags: ["attosecond", "four-wave-mixing", "Rydberg-wavepacket", "autoionizing-states", "coherent-control", "argon", "dark-states"]
-related: ["Rydberg波包动力学", "attosecond-FWM", "general-attosecond-streaking-20260822", "强场超快", "暗态", "相干振幅转移", "自电离态", "量子拍频"]
+related: ["Rydberg波包动力学", "attosecond-FWM", "general-attosecond-streaking-20260822", "强场超快", "暗态", "相干振幅转移", "相干控制", "自电离态", "量子拍频"]
 source_raw: "2025-2507.03845-non-resonant-coherent-amplitude-transfer-in-attosecond-four.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -51,18 +51,6 @@ review_status: "pending"
 - 原始材料：2025-2507.03845-non-resonant-coherent-amplitude-transfer-in-attosecond-four.md
 - 蒸馏时间：2026-10-11T10:51:16Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Rydberg波包动力学]]
-- [[attosecond-FWM]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[暗态]]
-- [[相干振幅转移]]
-- [[自电离态]]
-- [[量子拍频]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +69,17 @@ review_status: "pending"
 **适用边界**：摘要级来源，阿秒脉冲对参数（脉宽/间隔/偏振）、拍频频率、暗态通道相对权重均未给出；'non-resonant'的确切含义（远离单一共振 vs 相对主对角线通道）待正文；多里德堡态耦合网络图像向分子体系的外推未讨论；只考虑主共振通道的拟合会低估信号复杂性。
 **代表作**：Fidler et al., arXiv:2507.03845 (2025), Non-resonant Coherent Amplitude Transfer in Attosecond Four-Wave Mixing Spectroscopy of Argon Rydberg Wavepackets
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Rydberg波包动力学]]
+- [[attosecond-FWM]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[暗态]]
+- [[相干振幅转移]]
+- [[相干控制]]
+- [[自电离态]]
+- [[量子拍频]]
+<!-- /linsai-wikilinks -->

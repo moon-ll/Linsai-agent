@@ -1,20 +1,18 @@
 ---
-
 title: "2024-2403_2853-complete-reconstruction-of-ultra-broadband-isolated-attoseco"
 type: "papers"
 created: "2026-08-29T04:35:30Z"
-updated: "2026-09-26T04:58:10Z"
+updated: "2026-10-25T18:58:15Z"
 tags: []
-related: ["2403.02853", "2403.2853", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "瞬态吸收光谱", "阿秒条纹与瞬态吸收谱联用观测激发态偶极跃迁的相对符号", "阿秒条纹相机"]
+related: ["2403.02853", "2403.2853", "FROG", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "瞬态吸收光谱", "阿秒条纹与瞬态吸收谱联用观测激发态偶极跃迁的相对符号", "阿秒条纹相机", "阿秒瞬态吸收"]
 source_raw: "2024-2403.2853-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
 updated_at: "2026-09-25T15:42:01Z"
 merged_from: ["wiki/papers/2403.2853.md"]
-
 ---
 
 • ---
@@ -116,19 +114,6 @@ merged_from: ["wiki/papers/2403.2853.md"]
 - 瞬态吸收谱中共振态的**非对称线形（asymmetric lineshape）** 引入的相位变化需要在更宽积分窗口下进行系统表征，以明确测量灵敏度的极限；
 - 绝对相位校准对超快光谱学的普遍意义——是否可成为其他瞬态测量技术（瞬态反射、X射线光谱等）的通用内标方法。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2403.02853]]
-- [[2403.2853]]
-- [[FROG]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-- [[阿秒条纹与瞬态吸收谱联用观测激发态偶极跃迁的相对符号]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -147,3 +132,20 @@ merged_from: ["wiki/papers/2403.2853.md"]
 **适用边界**：基于电偶极近似（更强 NIR 下非偶极效应边界待探）；气相原子演示，向固体能带间偶极符号测量推广为开放；合并页注记：本页同时承载两项工作——本卡主体（偶极符号测量，arXiv:2403.02853 深读笔记）与摘要级 VTGPA + 精确光致电离矩阵元 + 有限收集角平均的孤立阿秒脉冲完整重建（arXiv:2403.2853，Lucchini 组），两者 ID 相近致合并。
 **代表作**：Hu et al. (MPI Kernphysik), arXiv:2403.02853 (2024)；合并页另含 arXiv:2403.2853（VTGPA 重建）
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2403.02853]]
+- [[2403.2853]]
+- [[FROG]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
+- [[强场超快]]
+- [[瞬态吸收光谱]]
+- [[阿秒条纹与瞬态吸收谱联用观测激发态偶极跃迁的相对符号]]
+- [[阿秒条纹相机]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

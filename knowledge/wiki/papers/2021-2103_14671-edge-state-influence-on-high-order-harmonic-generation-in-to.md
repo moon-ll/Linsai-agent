@@ -2,9 +2,9 @@
 title: "Edge-state influence on high-order harmonic generation in topological nanoribbons"
 type: "papers"
 created: "2026-10-02T10:52:57Z"
-updated: "2026-10-10T10:54:18Z"
+updated: "2026-10-26T04:56:51Z"
 tags: ["高次谐波", "边缘态", "紧束缚模型", "拓扑纳米带", "SSH", "强场超快"]
-related: ["2103.14671", "general-ssh-weyl-20260920", "强场超快", "拓扑光子学", "拓扑泵浦", "拓扑绝缘体", "边缘态-体态耦合", "高次谐波产生", "高次谐波光谱"]
+related: ["2103.14671", "Berry 曲率", "general-ssh-weyl-20260920", "圆二色性", "强场超快", "拓扑光子学", "拓扑泵浦", "拓扑绝缘体", "边缘态-体态耦合", "非线性光学", "高次谐波产生", "高次谐波光谱"]
 source_raw: "2021-2103.14671-edge-state-influence-on-high-order-harmonic-generation-in-to.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -100,12 +100,15 @@ Jürß 与 Bauer 这篇 2021 年的工作直指一个我一直在思考的问题
 ## 关联概念
 
 - [[2103.14671]]
+- [[Berry 曲率]]
 - [[general-ssh-weyl-20260920]]
+- [[圆二色性]]
 - [[强场超快]]
 - [[拓扑光子学]]
 - [[拓扑泵浦]]
 - [[拓扑绝缘体]]
 - [[边缘态-体态耦合]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波光谱]]
 <!-- /linsai-wikilinks -->

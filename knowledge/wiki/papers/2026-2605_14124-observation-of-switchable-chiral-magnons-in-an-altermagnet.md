@@ -2,9 +2,9 @@
 title: "2026-2605_14124-observation-of-switchable-chiral-magnons-in-an-altermagnet"
 type: "papers"
 created: "2026-09-26T12:59:21Z"
-updated: "2026-09-28T18:53:54Z"
+updated: "2026-10-26T10:58:30Z"
 tags: []
-related: ["2605.14124", "arpes", "交变磁体", "强场超快", "拓扑边缘态"]
+related: ["2605.14124", "arpes", "交变磁体", "强场超快", "强场驱动", "拓扑边缘态", "自旋劈裂", "非线性光学"]
 source_raw: "2026-2605.14124-observation-of-switchable-chiral-magnons-in-an-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,5 +103,8 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑边缘态]]
+- [[自旋劈裂]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

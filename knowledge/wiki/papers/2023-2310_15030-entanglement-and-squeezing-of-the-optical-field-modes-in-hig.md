@@ -2,9 +2,9 @@
 title: "Entanglement and Squeezing of the Optical Field Modes in High Harmonic Generation"
 type: "papers"
 created: "2026-10-01T04:50:23Z"
-updated: "2026-10-01T05:01:22Z"
+updated: "2026-10-26T10:56:32Z"
 tags: ["HHG", "quantum-optics", "squeezing", "entanglement", "CEP-control", "attosecond"]
-related: ["偶极关联", "基态耗尽", "强场超快", "载波包络相位", "量子光场态", "高次谐波产生"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "偶极关联", "压缩态", "基态耗尽", "强场电离", "强场超快", "强场驱动", "载波包络相位", "量子光场态", "高次谐波产生"]
 source_raw: "2023-2310.15030-entanglement-and-squeezing-of-the-optical-field-modes-in-hig.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,16 +47,6 @@ review_status: "pending"
 - 原始材料：2023-2310.15030-entanglement-and-squeezing-of-the-optical-field-modes-in-hig.md
 - 蒸馏时间：2026-10-01T04:50:23Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[偶极关联]]
-- [[基态耗尽]]
-- [[强场超快]]
-- [[载波包络相位]]
-- [[量子光场态]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +64,18 @@ review_status: "pending"
 **适用边界**：摘要级页面（digest_level=abstract）：压缩量级估计、少周期 vs 多周期极限的脉冲长度依赖、基态耗尽与偶极关联的相对贡献均未给出，不做外推。CEP 调控在多周期极限下会被平均，结论高度依赖少周期驱动。
 **代表作**：Stammer et al., Entanglement and Squeezing of the Optical Field Modes in High Harmonic Generation, arXiv:2310.15030 (2023)；与 Lewenstein 团队 HHG 量子光场描述脉络（Stammer/Rivera-Dean/Maxwell）一致
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[偶极关联]]
+- [[压缩态]]
+- [[基态耗尽]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[载波包络相位]]
+- [[量子光场态]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2503_02469-theory-of-photocurrent-and-high-harmonic-generation-with-chi"
 type: "papers"
 created: "2026-08-29T05:09:27Z"
-updated: "2026-09-28T04:58:42Z"
+updated: "2026-10-25T18:59:57Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "arpes", "交变磁体", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.02469-theory-of-photocurrent-and-high-harmonic-generation-with-chi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,18 +85,6 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）  
     Yuya Ominato, Masahito Mochizuki, *Theory of Photocurrent and High-Harmonic Generation with Chiral Fermions*, arXiv:2503.02469 (2025).
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -116,3 +104,20 @@ digest_level: "fulltext"
 **适用边界**：忽略自旋-轨道耦合（定性图像应不变，定量修正待算）；唯象耗散 γ/β（实际 e-ph/e-e 散射与有限温需更微观多体耗散理论）；仅 CoSi（RhSi/MnSi 等其他 B20 与不同 N 重螺旋轴体系验证待做）；高阶项导致符号反转与微扰破裂的微观通道（带内/带间、Floquet 能带交叉、多光子共振）分解待细挖；量子几何印记（谐波相位对贝里相依赖）值得探索。
 **代表作**：Ominato & Mochizuki, Theory of Photocurrent and High-Harmonic Generation with Chiral Fermions（arXiv:2503.02469）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[量子几何]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2504_12298-projectively-implemented-altermagnetism-in-an-exactly-solvab"
 type: "papers"
 created: "2026-08-30T04:52:46Z"
-updated: "2026-09-26T04:58:41Z"
+updated: "2026-10-26T10:57:15Z"
 tags: []
-related: ["交变磁体"]
+related: ["Berry 曲率", "交变磁体", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2025-2504.12298-projectively-implemented-altermagnetism-in-an-exactly-solvab.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 可严格求解量子自旋液体中投影实现的交变磁性：分数化"大自旋劈裂对称补偿磁体"新机理
@@ -44,11 +40,6 @@ digest_level: "fulltext"
 - **Kugel–Khomskii 自旋–轨道模型**（[27], [28]）与 **Kitaev 型轨道耦合**（[32]–[36]）：提供了可严格求解的母模型，本文起点 $H_J$ 即此类模型。
 - **分数化轨道 altermagnet 的近期先驱**：Sobral、Mandal、Scheurer（[
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -67,3 +58,13 @@ digest_level: "fulltext"
 **适用边界**：理论工作（可严格求解模型），材料实现未涉及；页面内容在'研究背景'文献列表处截断，AM⋆ 的完整定义与可观测量详细论述需回正文。
 **代表作**：Projectively implemented altermagnetism in an exactly solvable model, arXiv:2504.12298 (2025)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[交变磁体]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

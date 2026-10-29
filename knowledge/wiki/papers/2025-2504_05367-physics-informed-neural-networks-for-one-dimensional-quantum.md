@@ -2,13 +2,13 @@
 title: "PINN求解一维量子阱问题的论文精读"
 type: "papers"
 created: "2026-10-09T04:50:24Z"
-updated: "2026-10-09T04:50:24Z"
+updated: "2026-10-24T04:57:21Z"
 tags: ["PINN", "量子阱", "本征问题", "逆问题方法论", "deepxiv-论文库"]
-related: ["一维薛定谔方程", "势能反演", "强场电离", "物理信息神经网络"]
+related: ["一维薛定谔方程", "势能反演", "强场电离", "物理信息神经网络", "阿秒瞬态吸收"]
 source_raw: "2025-2504.05367-physics-informed-neural-networks-for-one-dimensional-quantum.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -54,14 +54,6 @@ review_status: "pending"
 - 原始材料：2025-2504.05367-physics-informed-neural-networks-for-one-dimensional-quantum.md
 - 蒸馏时间：2026-10-09T04:50:24Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[一维薛定谔方程]]
-- [[势能反演]]
-- [[强场电离]]
-- [[物理信息神经网络]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +71,13 @@ review_status: "pending"
 **适用边界**：教学性短文（无新算法）：多激发态扩展（简并/近简并需正交性约束）未讨论；E_θ 与 ψ_θ 联合优化的局部极小/对称性破缺问题未分析；单位制未交代；逆向 PINN（势函数为网络输出）是否构成反演最简原型为开放问题。
 **代表作**：S. Sarkar, PINN for one-dimensional quantum well problems, arXiv:2504.05367 (2025)
 *方法卡回补 2026-10-09*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[一维薛定谔方程]]
+- [[势能反演]]
+- [[强场电离]]
+- [[物理信息神经网络]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

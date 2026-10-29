@@ -2,9 +2,9 @@
 title: "2026-2605_25128-harmonic-hierarchy-of-altermagnetic-spin-splitting-from-symm"
 type: "papers"
 created: "2026-08-29T08:29:54Z"
-updated: "2026-10-23T18:56:52Z"
+updated: "2026-10-26T10:58:34Z"
 tags: []
-related: ["2605.25128", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "固体高次谐波", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2605.25128", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "固体高次谐波", "层间耦合", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "阿秒科学", "非线性光学"]
 source_raw: "2026-2605.25128-harmonic-hierarchy-of-altermagnetic-spin-splitting-from-symm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -167,7 +167,14 @@ merged_from: ["wiki/papers/2605.25128.md"]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[固体高次谐波]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

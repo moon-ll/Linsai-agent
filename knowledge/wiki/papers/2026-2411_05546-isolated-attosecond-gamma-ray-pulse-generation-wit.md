@@ -2,9 +2,9 @@
 title: "2026-2411_05546-isolated-attosecond-gamma-ray-pulse-generation-wit"
 type: "papers"
 created: "2026-08-29T17:04:34Z"
-updated: "2026-09-28T04:59:22Z"
+updated: "2026-10-25T19:02:13Z"
 tags: []
-related: ["莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["孤立阿秒脉冲", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2411.05546-isolated-attosecond-gamma-ray-pulse-generation-wit.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -70,13 +70,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +87,15 @@ digest_level: "fulltext"
 **适用边界**：PIC 模拟（无实验验证）；页面提取限方法节（伽马脉冲参数在结果）；宏粒子数限制统计精度。
 **代表作**：本文（arXiv:2411.05546）；模拟：EPOCH
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

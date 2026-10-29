@@ -2,9 +2,9 @@
 title: "菱方多层石墨烯中的拓扑频率转换"
 type: "papers"
 created: "2026-10-13T10:51:55Z"
-updated: "2026-10-13T10:53:09Z"
+updated: "2026-10-25T18:58:13Z"
 tags: ["拓扑光子学", "石墨烯", "贝里曲率", "非线性光学", "频率转换", "菱方堆垛"]
-related: ["Bernal双层石墨烯", "general-mos2-20260905", "强场超快", "强场超快光学", "贝里曲率", "量子化非线性响应", "高次谐波产生"]
+related: ["Bernal双层石墨烯", "Berry 曲率", "general-mos2-20260905", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "贝里曲率", "量子化非线性响应", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2403.09935-topological-frequency-conversion-in-rhombohedral-multilayer.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -60,17 +60,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-13T10:51:55Z
 - arXiv: [2403.09935](https://arxiv.org/abs/2403.09935)（需要全文阅读以补充具体数值与论证）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Bernal双层石墨烯]]
-- [[general-mos2-20260905]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[贝里曲率]]
-- [[量子化非线性响应]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +79,19 @@ review_status: "pending"
 **适用边界**：原始摘要为空，量化的具体定义（χ⁽²⁾/χ⁽³⁾ 值 vs 转换效率平台）、频段（THz/中红外/可见）、实验 vs 纯理论均未确认；标题 'rhombohedral multilayer' 与描述 'Bernal bilayer' 存在堆垛术语张力（3R=ABC vs AB）待正文澄清；强场极限下量子化是否被 Floquet/Landau-Zener 破坏或重整为开放拓展方向。
 **代表作**：Lantagne-Hurtubise et al., arXiv:2403.09935, Topological frequency conversion in rhombohedral multilayer graphene
 *方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Bernal双层石墨烯]]
+- [[Berry 曲率]]
+- [[general-mos2-20260905]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[贝里曲率]]
+- [[量子化非线性响应]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2023-2312_14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m"
 type: "papers"
 created: "2026-09-27T03:11:59Z"
-updated: "2026-09-28T04:58:15Z"
+updated: "2026-10-26T18:54:40Z"
 tags: []
-related: ["Evaluating the accuracy of attosecond streaking time-delay measurements", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["12-16", "Evaluating the accuracy of attosecond streaking time-delay measurements", "general-attosecond-streaking-20260822", "层间耦合", "强场超快", "强场驱动", "阿秒条纹相机"]
 source_raw: "2023-2312.14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -157,14 +157,6 @@ BSCCO 超导层状晶体中的耦合约瑟夫森结堆垛可产生 THz 频段电
 
 需要我把这篇笔记并入课题文献库，或对某个维度（如 NDR 唯象模型细节、Fig. 2–7 参数）做进一步展开吗？
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Evaluating the accuracy of attosecond streaking time-delay measurements]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -183,3 +175,15 @@ BSCCO 超导层状晶体中的耦合约瑟夫森结堆垛可产生 THz 频段电
 **适用边界**：NDR 为唯象高斯参数化非微观理论；强耦合（β_L=10）结论不适用弱耦合极限外推；√β_L 指数依赖机制未解析；与本组 HHG/阿秒主线无直接技术接口（价值在非线性振荡器-腔耦合的通用动力学直觉）。元数据错配注记：frontmatter 标题'阿秒条纹时间延迟精度评估'（Kasmi 2023）与实际全文（Physica C 2014 约瑟夫森结）不符，卡按实际全文撰写。
 **代表作**：N. F. Pedersen, G. Filatrella, V. Pierro, M. P. Sørensen, Negative differential resistance in Josephson junctions coupled to a cavity, Physica C (2014), DOI 10.1016/j.physc.2014.02.025
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[12-16]]
+- [[Evaluating the accuracy of attosecond streaking time-delay measurements]]
+- [[general-attosecond-streaking-20260822]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

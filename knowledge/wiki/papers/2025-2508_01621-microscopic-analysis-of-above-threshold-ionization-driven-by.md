@@ -1,22 +1,16 @@
 ---
-
-
 title: "压缩光驱动的阈上电离微观分析"
 type: "papers"
 created: "2026-08-21T04:50:52Z"
-updated: "2026-08-21T04:50:52Z"
+updated: "2026-10-25T19:00:48Z"
 tags: ["ATI", "压缩光", "强场电离", "光子统计", "量子光场强场物理"]
-related: ["BSV驱动HHG", "量子光场调控电离", "阈上电离", "非经典光场与强场物理"]
+related: ["BSV驱动HHG", "亮压缩真空", "强场电离", "明亮压缩真空", "量子光场调控电离", "阈上电离", "非经典光场与强场物理"]
 source_raw: "2025-2508.01621-microscopic-analysis-of-above-threshold-ionization-driven-by.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 压缩光驱动的阈上电离微观分析
@@ -64,14 +58,6 @@ review_status: "pending"
 - 蒸馏时间：2026-08-21T04:50:52Z
 - ArXiv ID: 2508.01621
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG]]
-- [[量子光场调控电离]]
-- [[阈上电离]]
-- [[非经典光场与强场物理]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +74,15 @@ review_status: "pending"
 **适用边界**：压缩度与 ATI 谱特征的定量关系（某阶 ATI 峰展宽与压缩参数的解析映射）是否给出待确认；实际 BSV 为多模压缩光，多模关联对 ATI 谱解读的影响未处理；多电子关联效应（He 等）未明确包含；量子 SFA 与 Floquet 理论的边界（何时需全量子处理 vs 经典涨落近似够用）未划定；ATI 谱统计涨落特征对实验噪声的鲁棒性未评估；压缩光源驱动 ATI 的强度需求（高增益参量下转换/压缩真空聚焦）工程门槛高。
 **代表作**：Rivera-Dean 等, 压缩光驱动的阈上电离微观分析（量子化 SFA，arXiv:2508.01621，2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动HHG]]
+- [[亮压缩真空]]
+- [[强场电离]]
+- [[明亮压缩真空]]
+- [[量子光场调控电离]]
+- [[阈上电离]]
+- [[非经典光场与强场物理]]
+<!-- /linsai-wikilinks -->

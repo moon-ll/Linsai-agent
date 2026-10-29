@@ -2,9 +2,9 @@
 title: "2026-2603_08203-large-differential-attosecond-delays-in-solid-stat"
 type: "papers"
 created: "2026-08-29T15:40:33Z"
-updated: "2026-09-28T04:59:34Z"
+updated: "2026-10-25T19:02:53Z"
 tags: []
-related: ["2603.08203", "Large differential attosecond delays in solid state photoemission", "RABBITT", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "莫尔超晶格", "阿秒延迟测量", "阿秒条纹相机", "高次谐波产生"]
+related: ["2603.08203", "Berry 曲率", "Large differential attosecond delays in solid state photoemission", "RABBIT", "RABBITT", "固体高次谐波", "固体高次谐波产生", "强场驱动", "拓扑绝缘体", "拓扑表面态", "莫尔超晶格", "量子几何", "阿秒延迟测量", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2026-2603.08203-large-differential-attosecond-delays-in-solid-stat.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -154,20 +154,6 @@ Three concrete physical interfaces to Lin Sai's program. (1) Final-state continu
 - [arXiv 2603.08203](https://arxiv.org/abs/2603.08203)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2603.08203]]
-- [[Large differential attosecond delays in solid state photoemission]]
-- [[RABBITT]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-- [[阿秒延迟测量]]
-- [[阿秒条纹相机]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -186,3 +172,23 @@ Three concrete physical interfaces to Lin Sai's program. (1) Final-state continu
 **适用边界**：OSTEWS 理论依赖单步模型近似；V_opt 两个值的不确定度（329/165 as 差异反映光学势敏感性）；页面提取限方法节（大差分延迟数值在结果）。
 **代表作**：本文（arXiv:2603.08203）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2603.08203]]
+- [[Berry 曲率]]
+- [[Large differential attosecond delays in solid state photoemission]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[拓扑表面态]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒延迟测量]]
+- [[阿秒条纹相机]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne"
 type: "papers"
 created: "2026-09-26T11:47:59Z"
-updated: "2026-10-03T10:55:41Z"
+updated: "2026-10-26T18:55:18Z"
 tags: []
-related: ["general-new-idea-20260822", "交变磁体", "强场超快"]
+related: ["1-4", "CrSb", "general-new-idea-20260822", "交变磁体", "强场超快", "自旋劈裂", "量子几何"]
 source_raw: "2026-2608.29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -69,13 +69,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-new-idea-20260822]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +87,15 @@ digest_level: "fulltext"
 **适用边界**：P₂,₋₂ 与 P₄,₋₂ 未完全区分（需 l>1 反射，D3 衍射仪无法测到）；m_x/m_y 非共线多极本实验不敏感（需极化非弹性中子散射）；F 密度 p_z 样特征为定性解读（P₂₀ 仅 0.0033(5) µB）；奇数反射 χ²/N_peak ≈ 5.8 偏高——消光/多重散射系统误差未完全建模；偶数反射统计量小（57 个）；单畴化率 98%/86% 残余畴贡献是系统误差来源；静态序参量成像，多极序涨落/磁振子-多极耦合/TN 附近温度依赖未触及。
 **代表作**：Real-space manifestation of ferroic multipoles in altermagnetic MnF₂（ILL D3 极化中子衍射 + MEM + CRYSPY 多极精修，arXiv:2608.29089，蒸馏自全文 deep-read）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1-4]]
+- [[CrSb]]
+- [[general-new-idea-20260822]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[自旋劈裂]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

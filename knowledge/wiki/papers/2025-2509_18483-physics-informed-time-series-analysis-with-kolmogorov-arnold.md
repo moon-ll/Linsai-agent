@@ -2,9 +2,9 @@
 title: "KAN-Ehrenfest 方法用于 HHG 时间序列的物理约束分析"
 type: "papers"
 created: "2026-08-28T11:10:16Z"
-updated: "2026-09-28T04:59:04Z"
+updated: "2026-10-25T19:01:07Z"
 tags: ["强场超快", "高次谐波", "物理约束神经网络", "KAN", "Ehrenfest动力学", "时间序列分析", "参数反演"]
-related: ["2509.18483", "TDSE", "general-moire-strong-field-probe-20260726", "参数提取", "强关联体系", "强场超快", "强场近似", "物理信息神经网络", "物理信息神经网络（PINN）", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2509.18483", "TDSE", "general-moire-strong-field-probe-20260726", "参数提取", "层间耦合", "强关联体系", "强场超快", "强场近似", "物理信息神经网络", "物理信息神经网络（PINN）", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生", "高次谐波产生 HHG", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.18483-physics-informed-time-series-analysis-with-kolmogorov-arnold.md"
 growth_stage: "growing"
 confidence: 0.78
@@ -144,22 +144,6 @@ Now I have comprehensive information from the paper. Let me compile the structur
 
 5. **在线/实时预测**: Chain of KANs 的因果分解在在线部署和实时应用中有潜力，但论文未讨论计算延迟和实时性需求，未来可结合实际控制场景进行部署研究。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2509.18483]]
-- [[TDSE]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[参数提取]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[强场近似]]
-- [[物理信息神经网络]]
-- [[物理信息神经网络（PINN）]]
-- [[阿秒科学]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -182,3 +166,23 @@ Now I have comprehensive information from the paper. Let me compile the structur
 **适用边界**：完全基于 iTEBD 数值模拟数据，真实实验噪声未验证；正文对象是一维 Ising 磁化动力学（HHG 仅引言应用叙事，迁移到连续能谱+Maxwell 耦合的真实 HHG 尚有距离）；强关联/双电离下单粒子 Ehrenfest 期望值失效；时序外推能力未 benchmark；3D/多电子扩展的参数量与训练时间 scaling 未给出。
 **代表作**：Sen et al., Physics-informed time series analysis with Kolmogorov-Arnold Networks under Ehrenfest constraints（arXiv:2509.18483）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2509.18483]]
+- [[TDSE]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[参数提取]]
+- [[层间耦合]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场近似]]
+- [[物理信息神经网络]]
+- [[物理信息神经网络（PINN）]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生 HHG]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

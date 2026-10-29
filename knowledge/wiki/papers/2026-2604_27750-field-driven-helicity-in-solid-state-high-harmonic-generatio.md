@@ -2,9 +2,9 @@
 title: "2026-2604_27750-field-driven-helicity-in-solid-state-high-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T03:13:05Z"
-updated: "2026-09-28T04:59:43Z"
+updated: "2026-10-24T11:00:13Z"
 tags: []
-related: ["2604.27750", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "相位匹配", "莫尔超晶格", "贝里联络", "高次谐波产生"]
+related: ["2604.27750", "Berry 曲率", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "强场驱动", "拓扑表面态", "相位匹配", "莫尔超晶格", "贝里联络", "量子几何", "量子几何张量", "高次谐波产生"]
 source_raw: "2026-2604.27750-field-driven-helicity-in-solid-state-high-harmonic-generatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -271,12 +271,17 @@ merged_from: ["wiki/papers/2604.27750.md"]
 ## 关联概念
 
 - [[2604.27750]]
+- [[Berry 曲率]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[拓扑表面态]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
 - [[贝里联络]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Attosecond quantum optical interferometry（阿秒量子光学干涉测量）"
 type: "papers"
 created: "2026-09-29T10:57:35Z"
-updated: "2026-10-03T10:55:42Z"
+updated: "2026-10-24T11:02:05Z"
 tags: ["deepxiv-论文库", "NSFC-强场超快", "阿秒物理", "量子光学", "双色场", "高次谐波", "光子统计"]
-related: ["key-transient-quantum-phase-optical-20260726", "双色场相位控制", "强场超快", "强场超快光学", "相空间工程", "瞬态量子相位", "阿秒谐波量子态工程"]
+related: ["key-transient-quantum-phase-optical-20260726", "双色场相位控制", "强场超快", "强场超快光学", "相空间工程", "瞬态量子相位", "阿秒科学", "阿秒谐波量子态工程"]
 source_raw: "2026-Rivera-Dean-Rep.Prog.Phys.89.047901-attosecond-quantum-optical-interferometry.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -80,5 +80,6 @@ review_status: "pending"
 - [[强场超快光学]]
 - [[相空间工程]]
 - [[瞬态量子相位]]
+- [[阿秒科学]]
 - [[阿秒谐波量子态工程]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Mott-Hubbard 体系的二维基态映射：柔性场效应器件中的实验实现"
 type: "papers"
 created: "2026-10-05T10:54:15Z"
-updated: "2026-10-05T10:55:10Z"
+updated: "2026-10-25T18:57:14Z"
 tags: ["Mott绝缘体", "强关联电子", "场效应器件", "相图", "有机导体", "Hubbard模型"]
-related: ["BSV-driven HHG", "Mott转变动力学", "dmft", "pump-probe", "光场诱导相变", "强关联体系", "强场超快", "强场超快光谱"]
+related: ["BSV-driven HHG", "Mott转变", "Mott转变动力学", "dmft", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "光场诱导相变", "强关联体系", "强场超快", "强场超快光谱", "阿秒瞬态吸收"]
 source_raw: "2019-1905.04402-two-dimensional-ground-state-mapping-of-a-mott-hubbard-syste.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -50,18 +50,6 @@ review_status: "pending"
 - 原始材料：2019-1905.04402-two-dimensional-ground-state-mapping-of-a-mott-hubbard-syste.md
 - 蒸馏时间：2026-10-05T10:54:15Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV-driven HHG]]
-- [[Mott转变动力学]]
-- [[dmft]]
-- [[pump-probe]]
-- [[光场诱导相变]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[强场超快光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +68,19 @@ review_status: "pending"
 **适用边界**：页面自警：'首次'的具体定义（参数独立性/覆盖度）需核对；EDLT 填充调控范围有限（每分子 < 0.1 e⁻ 量级）对相界分辨率的限制；纯平衡态 mapping（动态维度缺失）；离子液体栅极飞秒-皮秒响应速度是否够快决定能否进入超快实验；有机体系强场损伤阈值/电离阈值基础数据缺乏。
 **代表作**：Kawasugi et al. (Yamamoto 组), Two-dimensional ground-state mapping of a Mott-Hubbard system in a flexible field-effect device, arXiv:1905.04402 (2019)
 *方法卡回补 2026-10-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-driven HHG]]
+- [[Mott转变]]
+- [[Mott转变动力学]]
+- [[dmft]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[pump-probe]]
+- [[光场诱导相变]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

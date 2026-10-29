@@ -2,9 +2,9 @@
 title: "2025-2511_04899-review-of-the-tight-binding-method-applicable-to-the-propert"
 type: "papers"
 created: "2026-08-29T03:30:37Z"
-updated: "2026-10-23T18:56:31Z"
+updated: "2026-10-25T19:01:26Z"
 tags: []
-related: ["2511.04899", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "莫尔超晶格", "贝里相位", "量子度规", "非线性霍尔效应"]
+related: ["2511.04899", "Berry 曲率", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "含时密度泛函", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "贝里相位", "量子几何", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2511.04899-review-of-the-tight-binding-method-applicable-to-the-propert.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -316,11 +316,16 @@ merged_from: ["wiki/papers/2511.04899.md"]
 ## 关联概念
 
 - [[2511.04899]]
+- [[Berry 曲率]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[反常霍尔效应]]
+- [[含时密度泛函]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[量子几何]]
 - [[量子度规]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

@@ -1,20 +1,16 @@
 ---
-
 title: "Core-Level Spectroscopy Decodes Bond-Alternation Dynamics of Cyclo[18]Carbon"
 type: "papers"
 created: "2026-09-16T10:51:46Z"
-updated: "2026-09-25T15:54:07Z"
+updated: "2026-10-24T05:01:15Z"
 tags: ["HHG光谱学", "core-level spectroscopy", "cyclo[18]carbon", "bond-alternation", "NEXAFS", "强场超快", "阿秒科学"]
-related: ["attosecond transient absorption", "bond-length alternation", "core-level spectroscopy", "cyclo[18]carbon", "time-resolved X-ray spectroscopy", "高次谐波产生"]
+related: ["attosecond transient absorption", "bond-length alternation", "core-level spectroscopy", "cyclo[18]carbon", "time-resolved X-ray spectroscopy", "强场电离", "高次谐波产生"]
 source_raw: "2026-2609.06916-core-level-spectroscopy-decodes-bond-alternation-d.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Core-Level Spectroscopy Decodes Bond-Alternation Dynamics of Cyclo[18]Carbon
@@ -69,16 +65,6 @@ review_status: "pending"
 - 原始材料：2026-2609.06916-core-level-spectroscopy-decodes-bond-alternation-d.md
 - 蒸馏时间：2026-09-16T10:51:46Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[attosecond transient absorption]]
-- [[bond-length alternation]]
-- [[core-level spectroscopy]]
-- [[cyclo[18]carbon]]
-- [[time-resolved X-ray spectroscopy]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -97,3 +83,15 @@ review_status: "pending"
 **适用边界**：摘要级信息，泛函/基组具体设置未给出；core-hole 寿命（数 fs）与 BLA 振动周期的竞争未量化；0.9 eV 泛函系统差使定量反演前需先做方法基准；C18 气相密度是 ATAS 实验工程难题。
 **代表作**：cyclo[18]carbon 双势阱体系（本文，摘要级）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[attosecond transient absorption]]
+- [[bond-length alternation]]
+- [[core-level spectroscopy]]
+- [[cyclo[18]carbon]]
+- [[time-resolved X-ray spectroscopy]]
+- [[强场电离]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -1,25 +1,19 @@
 ---
-
-
 title: "Shot-noise-limited few-cycle mid-infrared frequency comb with attosecond phase stability"
 type: "papers"
 created: "2026-09-04T04:53:18Z"
-updated: "2026-09-26T05:00:36Z"
+updated: "2026-10-25T19:05:06Z"
 tags: ["中红外频率梳", "少周期脉冲", "载波包络相位稳定", "散粒噪声极限", "Cr:ZnS激光器", "阿秒科学", "deepxiv-论文库", "深度解析"]
-related: ["2606.02238", "CEP稳定", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "光梳精密计量", "少周期中红外驱动源", "强场超快", "强场超快光学", "波形控制", "高次谐波产生"]
+related: ["2606.02238", "CEP稳定", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "光梳精密计量", "孤立阿秒脉冲", "少周期中红外驱动源", "强场超快", "强场超快光学", "强场驱动", "波形控制", "相干控制", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2609.01359-shot-noise-limited-few-cycle-mid-infrared-frequenc.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+digest_level: "abstract"
 updated_at: "2026-09-25T15:44:07Z"
 merged_from: ["wiki/papers/2609.01359.md"]
-
-
 ---
 
 # Shot-noise-limited few-cycle mid-infrared frequency comb with attosecond phase stability
@@ -117,19 +111,6 @@ Gap: 在中红外波段同时实现亚周期波形控制(attosecond 精度) + sh
 - [arXiv 2609.01359](https://arxiv.org/abs/2609.01359)
 - 导入自 hermes 深度分析（2026-09-11T04:40:21Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.02238]]
-- [[CEP稳定]]
-- [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
-- [[光梳精密计量]]
-- [[少周期中红外驱动源]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[波形控制]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -150,3 +131,21 @@ Gap: 在中红外波段同时实现亚周期波形控制(attosecond 精度) + sh
 **适用边界**：摘要级未给出 EDF 泵浦低噪声的具体实现、压缩与展宽介质方案；脉冲能量 nJ 级不足以直接驱动强场实验（需后置放大）；25 MHz 高重频对部分阿秒实验过高；散粒噪声极限判定基准（探测前/后）未说明。
 **代表作**：Cr:ZnS + 低噪声 EDFA 中红外全稳定光梳（本文）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.02238]]
+- [[CEP稳定]]
+- [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
+- [[光梳精密计量]]
+- [[孤立阿秒脉冲]]
+- [[少周期中红外驱动源]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[波形控制]]
+- [[相干控制]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

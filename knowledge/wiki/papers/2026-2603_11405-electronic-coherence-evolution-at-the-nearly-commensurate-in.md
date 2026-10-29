@@ -2,9 +2,9 @@
 title: "Electronic Coherence Evolution at the Nearly Commensurate-Incommensurate CDW Boundary of 1T-TaS2"
 type: "papers"
 created: "2026-10-12T18:51:05Z"
-updated: "2026-10-17T10:54:05Z"
+updated: "2026-10-24T10:59:50Z"
 tags: ["CDW", "1T-TaS2", "ARPES", "强关联", "相变", "近公度-非公度"]
-related: ["arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "动量分辨电子结构", "强场超快", "强场超快光谱", "电荷密度波", "电荷密度波动力学", "量子几何反常"]
+related: ["arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "动量分辨电子结构", "强场超快", "强场超快光谱", "电荷密度波", "电荷密度波动力学", "量子几何", "量子几何反常"]
 source_raw: "2026-2603.11405-electronic-coherence-evolution-at-the-nearly-commensurate-in.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -58,5 +58,6 @@ review_status: "pending"
 - [[强场超快光谱]]
 - [[电荷密度波]]
 - [[电荷密度波动力学]]
+- [[量子几何]]
 - [[量子几何反常]]
 <!-- /linsai-wikilinks -->

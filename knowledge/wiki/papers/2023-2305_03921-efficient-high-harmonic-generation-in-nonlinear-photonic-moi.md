@@ -2,9 +2,9 @@
 title: "2023-2305_03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi"
 type: "papers"
 created: "2026-08-29T11:51:19Z"
-updated: "2026-10-23T18:55:55Z"
+updated: "2026-10-25T18:57:47Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "二次谐波产生", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "general-moire-strong-field-probe-20260726", "二次谐波产生", "强场电离", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2305.03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -123,12 +123,17 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[二次谐波产生]]
+- [[强场电离]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

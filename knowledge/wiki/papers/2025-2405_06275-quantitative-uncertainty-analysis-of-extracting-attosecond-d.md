@@ -2,9 +2,9 @@
 title: "RABBIT迹线中阿秒时延提取的定量不确定度分析"
 type: "papers"
 created: "2026-10-12T04:52:54Z"
-updated: "2026-10-12T04:53:43Z"
+updated: "2026-10-25T18:59:35Z"
 tags: ["RABBIT", "阿秒时延", "不确定度分析", "光谱重叠", "最小二乘拟合", "Ji-Wörner"]
-related: ["RABBIT-spectrogram", "attosecond-delay-extraction", "general-attosecond-streaking-20260822", "global-fit-vs-complex-fit", "spectral-overlap-correction", "误差传播"]
+related: ["RABBIT", "RABBIT-spectrogram", "attosecond-delay-extraction", "general-attosecond-streaking-20260822", "global-fit-vs-complex-fit", "spectral-overlap-correction", "协方差矩阵", "误差传播"]
 source_raw: "2025-2405.06275-quantitative-uncertainty-analysis-of-extracting-attosecond-d.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,16 +49,6 @@ review_status: "pending"
 - 原始材料:2025-2405.06275-quantitative-uncertainty-analysis-of-extracting-attosecond-d.md
 - 蒸馏时间:2026-10-12T04:52:54Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBIT-spectrogram]]
-- [[attosecond-delay-extraction]]
-- [[general-attosecond-streaking-20260822]]
-- [[global-fit-vs-complex-fit]]
-- [[spectral-overlap-correction]]
-- [[误差传播]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +67,16 @@ review_status: "pending"
 **适用边界**：摘要级来源，'重叠程度'的具体度量（谱尾积分 vs 包络相关系数）未给出；假定噪声为高斯白噪声（已知协方差），shot-to-shot 强度涨落是否在框架内未确认；只处理统计不确定度，AC-Stark 移位/Coulomb-laser coupling 等系统性偏差未纳入；双色相对相位抖动与 XUV-IR 时序抖动是否进入误差传播未知。
 **代表作**：Ji & Wörner, arXiv:2405.06275, Quantitative uncertainty analysis of extracting attosecond delays from RABBIT traces
 *方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBIT]]
+- [[RABBIT-spectrogram]]
+- [[attosecond-delay-extraction]]
+- [[general-attosecond-streaking-20260822]]
+- [[global-fit-vs-complex-fit]]
+- [[spectral-overlap-correction]]
+- [[协方差矩阵]]
+- [[误差传播]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2409_07872-thz-second-and-third-harmonic-generation-in-pdcoo2-thin-film"
 type: "papers"
 created: "2026-08-29T10:46:11Z"
-updated: "2026-09-28T04:58:27Z"
+updated: "2026-10-25T18:58:51Z"
 tags: []
-related: ["交变磁体", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["交变磁体", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2409.07872-thz-second-and-third-harmonic-generation-in-pdcoo2-thin-film.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -118,7 +118,11 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[交变磁体]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

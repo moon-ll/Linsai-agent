@@ -1,24 +1,18 @@
 ---
-
-
 title: "Attosecond Access to the Quantum Noise of Light — 精读笔记"
 type: "papers"
 created: "2026-08-28T11:48:25Z"
-updated: "2026-09-27T04:58:42Z"
+updated: "2026-10-26T10:58:25Z"
 tags: ["强场超快", "阿秒计量", "压缩光", "量子光场表征", "亚周期分辨"]
-related: ["2026-2601_08671-attosecond-quantum-optics", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2026-2607_06395-attosecond-metrology-of-bright-quantum-light", "2601.08671", "2604.06703", "2604.13485", "2607.06395", "Attosecond quantum optics", "attosecond streaking", "bright squeezed vacuum", "general-attosecond-streaking-20260822", "general-bsv-driven-hhg-quantum-20260726", "squeezed light in strong-field physics", "sub-cycle quantum metrology", "强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2601_08671-attosecond-quantum-optics", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2026-2607_06395-attosecond-metrology-of-bright-quantum-light", "2601.08671", "2604.06703", "2604.13485", "2607.06395", "Attosecond quantum optics", "TDSE", "attosecond streaking", "bright squeezed vacuum", "general-attosecond-streaking-20260822", "general-bsv-driven-hhg-quantum-20260726", "squeezed light in strong-field physics", "strong-field-ionization", "sub-cycle quantum metrology", "亮压缩真空", "压缩态", "强场电离", "强场超快", "明亮压缩真空", "相位匹配", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.13485-attosecond-access-to-the-quantum-noise-of-light.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:43:31Z"
 merged_from: ["wiki/papers/2604.13485.md"]
-
-
 ---
 
 # Attosecond Access to the Quantum Noise of Light — 精读笔记
@@ -131,28 +125,6 @@ merged_from: ["wiki/papers/2604.13485.md"]
 - [Nature Physics (s41567-024-02659-x)](https://www.nature.com/articles/s41567-024-02659-x) - 高次谐波 by a bright squeezed vacuum（先前理论）
 - [Nature Physics (hb54zn)](https://doi.org/hb54zn) - Nonlinear atomic tunnelling boosted by BSV（先前实验）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2601_08671-attosecond-quantum-optics]]
-- [[2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum]]
-- [[2026-2607_06395-attosecond-metrology-of-bright-quantum-light]]
-- [[2601.08671]]
-- [[2604.06703]]
-- [[2604.13485]]
-- [[2607.06395]]
-- [[Attosecond quantum optics]]
-- [[attosecond streaking]]
-- [[bright squeezed vacuum]]
-- [[general-attosecond-streaking-20260822]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[squeezed light in strong-field physics]]
-- [[sub-cycle quantum metrology]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -169,3 +141,33 @@ merged_from: ["wiki/papers/2604.13485.md"]
 **适用边界**：页面提取限理论核心（实验协议参数细节未给全）；一维氢模型验证（多电子体系推广待验）。
 **代表作**：本文（arXiv:2604.13485）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2601_08671-attosecond-quantum-optics]]
+- [[2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum]]
+- [[2026-2607_06395-attosecond-metrology-of-bright-quantum-light]]
+- [[2601.08671]]
+- [[2604.06703]]
+- [[2604.13485]]
+- [[2607.06395]]
+- [[Attosecond quantum optics]]
+- [[TDSE]]
+- [[attosecond streaking]]
+- [[bright squeezed vacuum]]
+- [[general-attosecond-streaking-20260822]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[squeezed light in strong-field physics]]
+- [[strong-field-ionization]]
+- [[sub-cycle quantum metrology]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[强场电离]]
+- [[强场超快]]
+- [[明亮压缩真空]]
+- [[相位匹配]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

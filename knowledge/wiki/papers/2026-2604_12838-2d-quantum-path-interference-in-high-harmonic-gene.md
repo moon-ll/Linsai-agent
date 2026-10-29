@@ -1,27 +1,19 @@
 ---
-
-
-
 title: "高度双色场驱动的二维量子路径干涉（2D-QPI）HHG —— arXiv:2604.12838 精读"
 type: "papers"
 created: "2026-08-15T19:20:54Z"
-updated: "2026-09-26T04:59:48Z"
+updated: "2026-10-25T19:03:13Z"
 tags: ["高次谐波", "双色场", "量子路径干涉", "阿秒电子动力学", "强场物理", "论文精读"]
-related: ["2604.12838", "general-quantum-geometry-inversion-20260726", "动力学对称性", "强场近似(SFA)", "正交偏振双色场", "相位匹配", "量子几何反演", "量子轨道/鞍点理论", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.12838", "TDSE", "general-quantum-geometry-inversion-20260726", "动力学对称性", "强场近似(SFA)", "正交偏振双色场", "相位匹配", "量子几何", "量子几何反演", "量子轨道/鞍点理论", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.12838-2d-quantum-path-interference-in-high-harmonic-gene.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
-aliases: ["10.1088/1367-2630/ae9176"]
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+aliases: ["10.1088/1367-2630/ae9176"]
 updated_at: "2026-09-25T15:43:30Z"
 merged_from: ["wiki/papers/2604.12838.md"]
-
-
-
 ---
 
 # 高度双色场驱动的二维量子路径干涉（2D-QPI）HHG —— arXiv:2604.12838 精读
@@ -121,20 +113,6 @@ HHG 产生阿秒 XUV 脉冲，其亚周期时域结构由驱动激光场决定�
 
 6. **与固体 HHG 量子几何反演的潜在联系**（与本课题相关）：本文处理的是气相原子在二维平面上的轨道结构；将其鞍点分类、流形相交判据推广到**能带色散 + Berry 联络**的固体 SBE（半导体 Bloch 方程）框架，从而把 2D-QPI 推广为"2D 量子几何反演"，是值得探索的交叉方向——这恰好呼应了本课题 general-quantum-geometry-inversion-20260726 的核心议题。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.12838]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[动力学对称性]]
-- [[强场近似(SFA)]]
-- [[正交偏振双色场]]
-- [[相位匹配]]
-- [[量子几何反演]]
-- [[量子轨道/鞍点理论]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -152,3 +130,20 @@ HHG 产生阿秒 XUV 脉冲，其亚周期时域结构由驱动激光场决定�
 **适用边界**：页面提取限方法框架（2D 量子路径干涉结果在后续）。
 **代表作**：本文（arXiv:2604.12838）；装置：ELI Beamlines L1 Allegra
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.12838]]
+- [[TDSE]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[动力学对称性]]
+- [[强场近似(SFA)]]
+- [[正交偏振双色场]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[量子轨道/鞍点理论]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

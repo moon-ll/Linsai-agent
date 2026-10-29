@@ -2,9 +2,9 @@
 title: "2026-2608_24984-high-harmonic-fingerprints-of-sharp-spin-twists-in-a-chiral"
 type: "papers"
 created: "2026-08-29T10:50:59Z"
-updated: "2026-09-28T05:00:18Z"
+updated: "2026-10-24T11:01:38Z"
 tags: []
-related: ["2608.24984", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "拓扑绝缘体", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.24984", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "贝里相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.24984-high-harmonic-fingerprints-of-sharp-spin-twists-in-a-chiral.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -252,19 +252,6 @@ Skyrmion crystal 结合了 CSL 的 hopping 调制通道和标量手性态的 Ber
 - 领域：cond-mat.str-el / mes-hall / optics
 - 提交：2026年8月25日 | 9页，6图
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.24984]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[贝里相位]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -283,3 +270,21 @@ Skyrmion crystal 结合了 CSL 的 hopping 调制通道和标量手性态的 Ber
 **适用边界**：自旋冻结假设（Ṡi = 0——自旋未冻结时 hopping 调制与集体 CSL magnon 模式耦合未考虑）；自相似 family 将卷绕集中在固定磁 period 内（实际材料中 soliton 间距增大但核心宽度保持——稀释孤子极限 scaling 可能不同 W_hop ∝ L^(−1/2)）；半填充 majority sector 的带内/带间干涉图像（较大带隙内填充可能适用带间复合图像）；二维推广（skyrmion crystal 结合 hopping 调制 + Berry 曲率通道）为展望。
 **代表作**：Ono（东北大学，arXiv:2608.24984）。强场接口：HHG 探测自旋纹理的新通道（hopping 调制，与 Berry 曲率通道互补）——CSL 本身是交变磁的宏观量子态、方法可推广到其他交变磁结构；莫尔体系中 hopping 振幅的周期性空间调制普遍存在——HHG 对此类调制高度敏感（12 个数量级动态范围）为'用 HHG 探测莫尔量子几何结构'提供理论依据；联合测量谐波阶数/驱动振幅/频率/相对相位可从信号提取 L 和局域扭曲 profile。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.24984]]
+- [[Berry 曲率]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[贝里相位]]
+- [[量子几何]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "自旋群对称性判据与非传统磁性"
 type: "papers"
 created: "2026-10-01T04:56:12Z"
-updated: "2026-10-23T18:56:44Z"
+updated: "2026-10-24T10:59:49Z"
 tags: ["自旋空间群", "非传统磁性", "对称性分类", "OPM", "EPM", "Berry相关候选材料"]
-related: ["Berry曲率", "Berry曲率与反常霍尔效应", "MnPS3", "MnPS3 / 反铁磁Rashba体系", "general-berry-mnps3-rashba-20260816", "偶/奇字称磁性 (even/odd parity magnetism)", "反常霍尔效应", "强场超快", "自旋空间群 (spin space group)"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率与反常霍尔效应", "MnPS3", "MnPS3 / 反铁磁Rashba体系", "general-berry-mnps3-rashba-20260816", "偶/奇字称磁性 (even/odd parity magnetism)", "反常霍尔效应", "强场超快", "自旋空间群 (spin space group)"]
 source_raw: "2026-2603.07643-spin-group-symmetry-criteria-for-unconventional-magnetism.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -80,6 +80,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率与反常霍尔效应]]
 - [[MnPS3]]

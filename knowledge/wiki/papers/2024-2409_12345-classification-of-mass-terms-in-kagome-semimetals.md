@@ -2,9 +2,9 @@
 title: "Classification of mass terms in kagome semimetals"
 type: "papers"
 created: "2026-10-18T12:05:29Z"
-updated: "2026-10-23T18:56:06Z"
+updated: "2026-10-24T04:56:29Z"
 tags: ["kagome-semimetal", "mass-term-classification", "topological-insulator", "Dirac-point", "band-gap", "strong-field", "ultrafast"]
-related: ["Floquet-engineering", "arpes", "collective-instability", "floquet-engineering", "kagome-1/3-filling", "photoinduced-topology", "strong-field-band-control", "光致相变", "强场超快", "拓扑绝缘体"]
+related: ["Floquet-engineering", "arpes", "collective-instability", "floquet-engineering", "kagome-1/3-filling", "photoinduced-topology", "strong-field-band-control", "光致相变", "强场超快", "强场驱动", "拓扑绝缘体"]
 source_raw: "2024-2409.12345-classification-of-mass-terms-in-kagome-semimetals.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -74,5 +74,6 @@ review_status: "pending"
 - [[strong-field-band-control]]
 - [[光致相变]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 <!-- /linsai-wikilinks -->

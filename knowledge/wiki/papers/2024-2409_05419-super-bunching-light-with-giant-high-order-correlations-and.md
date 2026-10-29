@@ -2,9 +2,9 @@
 title: "2024-2409_05419-super-bunching-light-with-giant-high-order-correlations-and"
 type: "papers"
 created: "2026-08-29T11:48:59Z"
-updated: "2026-09-28T04:58:27Z"
+updated: "2026-10-26T04:57:16Z"
 tags: []
-related: ["强场超快", "相位匹配", "莫尔超晶格"]
+related: ["bright squeezed vacuum", "亮压缩真空", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "超快磁光", "量子几何", "量子几何张量", "阿秒脉冲串", "非线性光学"]
 source_raw: "2024-2409.05419-super-bunching-light-with-giant-high-order-correlations-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,7 +109,15 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[bright squeezed vacuum]]
+- [[亮压缩真空]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[超快磁光]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒脉冲串]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2512_20507-magneto-moiré-excitons-in-twisted-bilayer-crsbr"
 type: "papers"
 created: "2026-08-29T09:12:01Z"
-updated: "2026-09-28T04:59:17Z"
+updated: "2026-10-26T10:57:56Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快", "莫尔超晶格"]
+related: ["CrSb", "general-moire-strong-field-probe-20260726", "固体高次谐波", "层间耦合", "强场超快", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快磁光", "量子几何", "非线性光学"]
 source_raw: "2025-2512.20507-magneto-moiré-excitons-in-twisted-bilayer-crsbr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,14 +95,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-moire-strong-field-probe-20260726]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -120,3 +112,20 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（磁-莫尔激子数值在结果）；双层转移的扭转角均匀性；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2512.20507）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[固体高次谐波]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[范德华异质结]]
+- [[莫尔超晶格]]
+- [[超快磁光]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

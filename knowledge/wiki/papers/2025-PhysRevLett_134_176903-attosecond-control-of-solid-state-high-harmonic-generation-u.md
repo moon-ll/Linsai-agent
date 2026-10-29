@@ -2,9 +2,9 @@
 title: "ω-3ω 双色场对固体高次谐波产生的阿秒控制"
 type: "papers"
 created: "2026-10-01T04:54:34Z"
-updated: "2026-10-01T10:54:45Z"
+updated: "2026-10-24T10:59:03Z"
 tags: ["固体高次谐波", "双色场整形", "ω-3ω", "阿秒控制", "中红外", "晶体硅", "强场隧穿"]
-related: ["carrier population vs HHG yield", "solid-state HHG", "sub-cycle control", "two-color field shaping", "固体高次谐波", "固体高次谐波产生", "波形控制", "隧穿电离-谐波产额解耦", "高次谐波产生"]
+related: ["Berry 曲率", "carrier population vs HHG yield", "solid-state HHG", "sub-cycle control", "two-color field shaping", "固体高次谐波", "固体高次谐波产生", "波形控制", "隧穿电离-谐波产额解耦", "高次谐波产生"]
 source_raw: "2025-PhysRevLett.134.176903-attosecond-control-of-solid-state-high-harmonic-generation-u.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -74,6 +74,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[carrier population vs HHG yield]]
 - [[solid-state HHG]]
 - [[sub-cycle control]]

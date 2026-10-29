@@ -2,9 +2,9 @@
 title: "拓扑表面态的高次谐波产生"
 type: "papers"
 created: "2026-10-18T12:04:26Z"
-updated: "2026-10-18T12:06:09Z"
+updated: "2026-10-24T10:55:41Z"
 tags: ["高次谐波产生", "拓扑表面态", "强场超快光学", "全光探测拓扑相变"]
-related: ["BiSbTeSe2 (BSTS)", "arpes", "偶次谐波", "固体HHG光谱学", "强场超快", "拓扑相变探测", "拓扑绝缘体", "高次谐波产生"]
+related: ["BiSbTeSe2 (BSTS)", "arpes", "偶次谐波", "固体HHG光谱学", "强场超快", "拓扑相变探测", "拓扑绝缘体", "拓扑表面态", "高次谐波产生"]
 source_raw: "2020-2009.10378-high-harmonic-generation-from-topological-surface-states.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,18 +59,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-18T12:04:26Z
 - 备注：原始材料仅含摘要级元数据，具体数值、谐波阶次、激光参数、相变扫描方式等细节需查阅论文正文/补充材料补全。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BiSbTeSe2 (BSTS)]]
-- [[arpes]]
-- [[偶次谐波]]
-- [[固体HHG光谱学]]
-- [[强场超快]]
-- [[拓扑相变探测]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +69,17 @@ review_status: "pending"
 **适用边界**：摘要级；偶次谐波中体态/TSS 贡献比例与谐波阶次依赖未拆分；拓扑相变的扫描方式（掺杂/厚度/其他参数）未披露；驱动激光参数未给出；自旋-动量锁定与椭偏率依赖的直接证据待正文。
 **代表作**：arXiv:2009.10378（Bai et al., Nature Physics 17, 263 (2021)）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BiSbTeSe2 (BSTS)]]
+- [[arpes]]
+- [[偶次谐波]]
+- [[固体HHG光谱学]]
+- [[强场超快]]
+- [[拓扑相变探测]]
+- [[拓扑绝缘体]]
+- [[拓扑表面态]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

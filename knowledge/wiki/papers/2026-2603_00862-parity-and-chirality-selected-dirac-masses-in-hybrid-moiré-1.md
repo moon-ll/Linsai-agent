@@ -2,9 +2,9 @@
 title: "Parity- and Chirality-Selected Dirac Masses in Hybrid Moiré--1D Superlattices"
 type: "papers"
 created: "2026-09-13T12:01:19Z"
-updated: "2026-09-28T04:59:33Z"
+updated: "2026-10-24T04:59:25Z"
 tags: ["moiré", "Dirac-mass", "chirality", "strong-field-probe", "1D-superlattice"]
-related: ["general-moire-strong-field-probe-20260726", "强场超快", "电荷中性Dirac点", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波宇称选择"]
+related: ["general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "电荷中性Dirac点", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波宇称选择"]
 source_raw: "2026-2603.00862-parity-and-chirality-selected-dirac-masses-in-hybrid-moiré-1.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -57,17 +57,6 @@ digest_level: "abstract"
 - 作者：Hanzhou Tan, Pilkyung Moon (2026)
 - 关联提案：general-moire-strong-field-probe-20260726
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[电荷中性Dirac点]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-- [[高次谐波宇称选择]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +73,16 @@ digest_level: "abstract"
 **适用边界**：摘要级页面且 abstract 字段为空（本页自注'仅基于标题和一句话摘要重构，只能作为读论文的预设假设清单'，confidence 0.4，score_deepxiv 0.5、unseen、has_pdf false），具体材料体系（graphene/h-BN 类、TMD 同/异质结、twisted quasi-1D）、质量项物理来源（Haldane 型/子格势差型/valley-Zeeman 型）、'电学调控 Dirac 共振'的具体机制（门压/位移场/面内电流）均未给出；是否有可观测的电学/光学信号预测未确认；'奇偶谐波傅里叶宇称'是作者主动关联还是服务方二次解读待核——决定能否直接引用为强场论据。
 **代表作**：Hanzhou Tan, Pilkyung Moon, Parity- and Chirality-Selected Dirac Masses in Hybrid Moiré–1D Superlattices（arXiv:2603.00862，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷中性Dirac点]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+- [[高次谐波宇称选择]]
+<!-- /linsai-wikilinks -->

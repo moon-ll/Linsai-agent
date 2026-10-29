@@ -1,22 +1,16 @@
 ---
-
-
 title: "交变磁高阶拓扑绝缘体中的纯自旋体光伏效应——论文精读笔记"
 type: "papers"
 created: "2026-08-28T12:06:09Z"
-updated: "2026-09-26T05:00:18Z"
+updated: "2026-10-25T19:04:22Z"
 tags: ["交变磁", "高阶拓扑绝缘体", "体光伏效应", "纯自旋流", "非线性光学", "二阶响应"]
-related: ["altermagnetism", "arpes", "bulk photovoltaic effect", "higher-order topology", "nonlinear Hall effect", "pump-probe", "spin current generation", "交变磁体", "强场超快", "拓扑绝缘体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TDDFT", "altermagnetism", "arpes", "bulk photovoltaic effect", "higher-order topology", "nonlinear Hall effect", "pump-probe", "spin current generation", "交变磁体", "强场超快", "拓扑绝缘体", "自旋泵浦", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.19018-pure-spin-bulk-photovoltaic-effect-in-an-altermagnetic-highe.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 交变磁高阶拓扑绝缘体中的纯自旋体光伏效应——论文精读笔记
@@ -57,22 +51,6 @@ review_status: "pending"
 - arXiv ID：2607.19018
 - 蒸馏时间：2026-08-28T12:06:09Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[altermagnetism]]
-- [[arpes]]
-- [[bulk photovoltaic effect]]
-- [[higher-order topology]]
-- [[nonlinear Hall effect]]
-- [[pump-probe]]
-- [[spin current generation]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +67,23 @@ review_status: "pending"
 **适用边界**：理论预言（无公开 PDF/无具体材料指认），实际晶体不可能完美对称——杂质/缺陷/有限温度引入的弱电荷 BPVE 的容忍范围需估算；高阶拓扑与 altermagnetism 共存的晶体对称性/磁性点群条件未给详尽群论分析；角态存在的 ARPES 实验证据缺失（否则仅是'可能'）；三阶（2ω 附近）纯自旋非线性磁光效应未预言；强场（接近/超过能隙少周期脉冲）下 BPVE 静态假设失效，需非微扰 Floquet/TDDFT 重评估；与光学自旋泵浦机制的严格区分未做。
 **代表作**：Sibgat Ulah, Ankan Bhattacharyya, Manisha Thakurathi, 交变磁高阶拓扑绝缘体中的纯自旋体光伏效应（arXiv:2607.19018，2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[altermagnetism]]
+- [[arpes]]
+- [[bulk photovoltaic effect]]
+- [[higher-order topology]]
+- [[nonlinear Hall effect]]
+- [[pump-probe]]
+- [[spin current generation]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+- [[自旋泵浦]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

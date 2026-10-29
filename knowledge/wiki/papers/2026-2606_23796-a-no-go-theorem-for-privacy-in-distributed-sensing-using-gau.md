@@ -1,22 +1,16 @@
 ---
-
-
 title: "A no-go theorem for privacy in distributed sensing using Gaussian states"
 type: "papers"
 created: "2026-08-15T22:40:01Z"
-updated: "2026-09-26T05:00:07Z"
+updated: "2026-10-24T11:00:44Z"
 tags: ["quantum-sensing", "gaussian-states", "no-go-theorem", "distributed-sensing", "continuous-variable", "论文精读"]
-related: ["key-transient-quantum-phase-optical-20260726", "压缩态", "多参数估计", "强场超快", "纠缠资源态", "连续变量量子计量", "量子网络隐私", "非高斯资源"]
+related: ["key-transient-quantum-phase-optical-20260726", "压缩态", "多参数估计", "强场超快", "强场驱动", "瞬态量子相位", "纠缠资源态", "连续变量量子计量", "量子网络隐私", "非高斯资源"]
 source_raw: "2026-2606.23796-a-no-go-theorem-for-privacy-in-distributed-sensing-using-gau.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # A no-go theorem for privacy in distributed sensing using Gaussian states
@@ -56,18 +50,6 @@ no-go 定理的方法论价值也值得我借鉴：明确刻画资源理论的�
 - 原始材料：2026-2606.23796-a-no-go-theorem-for-privacy-in-distributed-sensing-using-gau.md
 - 蒸馏时间：2026-08-15T22:40:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[压缩态]]
-- [[多参数估计]]
-- [[强场超快]]
-- [[纠缠资源态]]
-- [[连续变量量子计量]]
-- [[量子网络隐私]]
-- [[非高斯资源]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +60,18 @@ no-go 定理的方法论价值也值得我借鉴：明确刻画资源理论的�
 **适用边界**：题录级来源薄卡（原始 abstract 为空、无 PDF，70 行），定理证明结构/隐私的信息论定义/网络模型（星型 vs 链型）/有损信道处理均未核实，本卡不虚构细节；对非高斯资源的破解条件、信道损耗影响、混合 DV-CV 方案均属开放问题。
 **代表作**：Markham 组（arXiv 2606.23796，蒸馏 2026-08-15）。写作层面警示：多站点纠缠相位测量方案不能在高斯框架下同时声称测量增强与隐私性；强场非经典光源（HHG/多光子电离）恰是潜在的非高斯出口。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[压缩态]]
+- [[多参数估计]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[纠缠资源态]]
+- [[连续变量量子计量]]
+- [[量子网络隐私]]
+- [[非高斯资源]]
+<!-- /linsai-wikilinks -->

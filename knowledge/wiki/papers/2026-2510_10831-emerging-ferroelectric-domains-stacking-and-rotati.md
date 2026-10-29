@@ -2,9 +2,9 @@
 title: "2026-2510_10831-emerging-ferroelectric-domains-stacking-and-rotati"
 type: "papers"
 created: "2026-08-29T16:43:46Z"
-updated: "2026-10-23T18:56:38Z"
+updated: "2026-10-25T19:02:26Z"
 tags: []
-related: ["反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2510.10831-emerging-ferroelectric-domains-stacking-and-rotati.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,6 +100,10 @@ digest_level: "fulltext"
 
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒科学]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

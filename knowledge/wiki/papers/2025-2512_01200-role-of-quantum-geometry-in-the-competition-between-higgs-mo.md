@@ -2,9 +2,9 @@
 title: "2025-2512_01200-role-of-quantum-geometry-in-the-competition-between-higgs-mo"
 type: "papers"
 created: "2026-08-30T08:26:39Z"
-updated: "2026-09-28T10:52:50Z"
+updated: "2026-10-25T19:01:36Z"
 tags: []
-related: ["2512.01200", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2512.01200", "Berry 曲率", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "quantum metric", "强场超快", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2512.01200-role-of-quantum-geometry-in-the-competition-between-higgs-mo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -209,10 +209,14 @@ I now have comprehensive content. Let me organize the structured notes.
 ## 关联概念
 
 - [[2512.01200]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[quantum metric]]
 - [[强场超快]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

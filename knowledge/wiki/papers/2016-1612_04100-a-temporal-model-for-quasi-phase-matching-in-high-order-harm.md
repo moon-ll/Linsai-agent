@@ -1,21 +1,17 @@
 ---
-
-
 title: "2016-1612_04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm"
 type: "papers"
 created: "2026-08-29T16:15:09Z"
-updated: "2026-08-30T04:53:53Z"
+updated: "2026-10-25T18:57:07Z"
 tags: []
-related: ["相位匹配"]
+related: ["强场驱动", "相位匹配", "相干控制", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2016-1612.04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 时间域准相位匹配高次谐波生成模型
@@ -102,11 +98,6 @@ HHG 是强场非线性光学过程，可在 EUV/X 波长区产生相干辐射，
 
 - 蒸馏自全文（deep-read）：Y. Tao, S. J. Goh, H. M. J. Bastiaens, P. J. M. van der Slot, S. G. Biedron, S. V. Milton, K.-J. Boller, "A temporal model for quasi-phase matching in high-order harmonic generation," *Optics Express* **24**, 1612.04100 (2016).
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -127,3 +118,14 @@ HHG 是强场非线性光学过程，可在 EUV/X 波长区产生相干辐射，
 **适用边界**：1D 时间依赖模型（横向密度分布与聚焦 2D/3D 效应未含）；K_QPM 固定（气体密度分布无法飞秒调节，QPM 仅在脉冲内短时间隔近似满足）；多射流方案的时空调制为展望；'前沿优先'预测待多射流气体簇实验验证；更高阶（q > 41，<19 nm）策略待优化。
 **代表作**：Tao et al., A temporal model for quasi-phase matching in high-order harmonic generation（arXiv:1612.04100, Optics Express）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场驱动]]
+- [[相位匹配]]
+- [[相干控制]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

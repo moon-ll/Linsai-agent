@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2505_09237-berry-curvature-driven-circular-high-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T05:47:59Z"
-updated: "2026-09-26T04:58:44Z"
+updated: "2026-10-25T19:00:20Z"
 tags: []
-related: ["强场超快", "拓扑绝缘体", "高次谐波产生"]
+related: ["Berry 曲率", "MnPS3", "TDDFT", "反常速度", "含时密度泛函", "强场超快", "强场驱动", "拓扑绝缘体", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2505.09237-berry-curvature-driven-circular-high-harmonic-generation-in.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Berry Curvature-Driven Circular High-Harmonic Generation in Sliding Ferroelectric Bilayers
@@ -99,10 +95,44 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：TDDFT 圆偏振高次谐波模拟（Berry 曲率螺旋度映射）
+
+**原理**：含时密度泛函理论（TDDFT）在强激光场下实时求解单电子含时 Kohn–Sham 方程，演化滑移铁电双层中的电子密度、含时偶极与跃迁电流，再对含时偶极/电流做傅里叶变换获得高次谐波谱及其偏振态。由于滑移铁电双层破缺了反演对称，层间锁定（layer-locked）的 Berry 曲率在带间跃迁中通过反常速度注入非共面电流分量，使左旋与右旋圆偏振谐波分量的产率不对称，从而产生强圆偏振高次谐波；谐波的螺旋度与动量空间中 Berry 曲率的分布（符号及层锁定方向）直接对应，据此可实现铁电极化方向的无接触全光学读出。
+
+**林赛理解**：
+
+在本项目（强场超快/贝里曲率调控课题）中，该工作是'用圆偏振 HHG 螺旋度反演量子几何量'的范式案例：其'谐波螺旋度直接映射层锁定 Berry 曲率'的思想可迁移到 MnPS3/Rashba 体系（对应提案 general-berry-mnps3-rashba-20260816）的圆偏振 HHG 探测方案设计，作为无接触判读极化/层极性的实验思路。但必须警示：本库 raw 全文与元数据严重不符（实为 Jolissaint 关于 Haagerup 性质的算子代数论文），全文中无任何 TDDFT 数值细节可抽取，本卡仅基于摘要与元数据构建，待原文回补后需复核更新。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模拟方法 | TDDFT 含时密度泛函模拟 | 本文 |
+| 结构条件 | 反演对称破缺的滑移铁电双层 | 本文 |
+| 谐波偏振态 | 强圆偏振高次谐波 | 本文 |
+| 螺旋度映射对象 | 直接映射层锁定 Berry 曲率分布 | 本文 |
+| 应用输出 | 铁电极化的无接触光学读出 | 本文 |
+| 文献标识 | arXiv:2505.09237（2025） | 2505.09237 |
+
+**适用边界**：仅适用于反演对称破缺且 Berry 曲率呈层锁定分布的二维滑移铁电体系的圆偏振 HHG 机理模拟与极化判读；对反演对称完好或 Berry 曲率可忽略的体系，该圆偏振螺旋度读出方案失效。
+**代表作**：Lin Q., He B., Petrov D., Bauer D., arXiv:2505.09237 (2025)
+*方法卡回补 2026-10-24*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[TDDFT]]
+- [[反常速度]]
+- [[含时密度泛函]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[量子几何]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

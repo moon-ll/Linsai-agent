@@ -2,9 +2,9 @@
 title: "2026-2608_03551-emergence-and-detection-of-surface-altermagnetism-in-kv2se2o"
 type: "papers"
 created: "2026-08-29T02:25:44Z"
-updated: "2026-09-28T05:00:12Z"
+updated: "2026-10-26T10:59:02Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["CrSb", "arpes", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2026-2608.03551-emergence-and-detection-of-surface-altermagnetism-in-kv2se2o.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,15 +92,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -120,3 +111,19 @@ digest_level: "fulltext"
 **适用边界**：表面交变磁性对台阶敏感（磁畴/台面条件不满足时地平均削弱信号）；零温 + 常数 τ 近似（τ 取 10–100 fs；有限温与电-声/电-磁振子散射未讨论）；自旋极化建立/退相干/弛豫时间无数据（稳态输运概念推向超快泵浦-探测是开放）；异质结探测（逆自旋霍尔）的界面质量/自旋注入效率/扩散长度需独立测量；零 SOC 极限行为未拆解。
 **代表作**：arXiv:2608.03551（KV₂Se₂O 表面交变磁性 + 非线性 Edelstein）。强场接口：强场 THz 脉冲直接诱导 δs_oop ∝ E² 瞬态自旋密度——超快'读写'交变磁序探针；KV₂Se₂O 室温金属磁体可直接接入强场 HHG/THz 自旋泵浦平台，VO vs SeK 终止面为样品工程首批变量。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
+- [[莫尔超晶格]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

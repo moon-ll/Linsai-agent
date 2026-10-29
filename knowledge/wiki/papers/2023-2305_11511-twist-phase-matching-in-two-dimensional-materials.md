@@ -2,9 +2,9 @@
 title: "Twist-phase-matching in two-dimensional materials"
 type: "papers"
 created: "2026-10-04T10:50:07Z"
-updated: "2026-10-10T10:54:20Z"
+updated: "2026-10-25T18:57:48Z"
 tags: ["twist-phase-matching", "second-harmonic-generation", "rhombohedral-BN", "2D-materials", "polarization-control", "NSFC-强场超快"]
-related: ["general-mos2-20260905", "nonlinear-frequency-conversion", "phase-matching", "strong-field-ultrafast-optics", "van-der-Waals-heterostructures", "强场超快", "相位匹配"]
+related: ["general-mos2-20260905", "nonlinear-frequency-conversion", "phase-matching", "strong-field-ultrafast", "strong-field-ultrafast-optics", "van-der-Waals-heterostructures", "强场超快", "强场驱动", "扭转电子学", "相位匹配", "载波包络相位"]
 source_raw: "2023-2305.11511-twist-phase-matching-in-two-dimensional-materials.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,8 +70,12 @@ review_status: "pending"
 - [[general-mos2-20260905]]
 - [[nonlinear-frequency-conversion]]
 - [[phase-matching]]
+- [[strong-field-ultrafast]]
 - [[strong-field-ultrafast-optics]]
 - [[van-der-Waals-heterostructures]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[扭转电子学]]
 - [[相位匹配]]
+- [[载波包络相位]]
 <!-- /linsai-wikilinks -->

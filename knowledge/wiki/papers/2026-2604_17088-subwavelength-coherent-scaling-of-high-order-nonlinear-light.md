@@ -2,9 +2,9 @@
 title: "2026-2604_17088-subwavelength-coherent-scaling-of-high-order-nonlinear-light"
 type: "papers"
 created: "2026-08-29T10:27:30Z"
-updated: "2026-09-28T04:59:41Z"
+updated: "2026-10-25T19:03:17Z"
 tags: []
-related: ["2604.17088", "相位匹配", "莫尔超晶格", "量子度规"]
+related: ["2604.17088", "层间耦合", "强场泵浦-探测", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2604.17088-subwavelength-coherent-scaling-of-high-order-nonlinear-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -211,14 +211,6 @@ merged_from: ["wiki/papers/2604.17088.md"]
 - [arXiv 2604.17088](https://arxiv.org/abs/2604.17088)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.17088]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -235,3 +227,17 @@ merged_from: ["wiki/papers/2604.17088.md"]
 **适用边界**：页面提取限材料与制备（非线性标度结果在正文）；PVP 间隔层的介电屏蔽不完全消除。
 **代表作**：本文（arXiv:2604.17088）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.17088]]
+- [[层间耦合]]
+- [[强场泵浦-探测]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

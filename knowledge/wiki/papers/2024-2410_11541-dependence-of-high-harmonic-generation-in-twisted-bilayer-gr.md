@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2410_11541-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr"
 type: "papers"
 created: "2026-09-25T21:53:28Z"
-updated: "2026-09-26T04:58:22Z"
+updated: "2026-10-25T18:59:02Z"
 tags: []
-related: ["2410.11541", "dmft", "交变磁体"]
+related: ["2410.11541", "dmft", "交变磁体", "强场驱动", "量子几何", "量子输运"]
 source_raw: "2024-2410.11541-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Grassmann 时间演化矩阵乘积算符（GTEMPO）：费米子开放量子系统路径积分的张量网络精确求解方法
@@ -78,13 +74,6 @@ digest_level: "fulltext"
   - ⚠️ 元数据与正文不一致：frontmatter 标题标注为 "Dependence of high-harmonic generation in twisted bilayer graphene on laser pulse ellipticity"（M. S. Mrudul, 2024），但实际提供的全文为 Xiansong Xu、Chu Guo、Ruofan Chen 的 "Grassmann Time-Evolving Matrix Product Operators: an Efficient Numerical Approach for Fermionic Path Integral Simulations"（arXiv:2410.11541v1 [cond-mat.str-el]，Dated: 16 October 2024）。arXiv 号与正文一致，判断标题/作者元数据为导入时错配，本笔记以实际正文为准。
   - 收到的正文在 §VII A.2（影响泛函构造）处截断，数值基准章节未覆盖，相关定量结论仅引用摘要与正文可见部分。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.11541]]
-- [[dmft]]
-- [[交变磁体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -101,3 +90,14 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架节（TBG HHG 数值参数在结果节）；SMPO 键维增长来自 MPS 相加（长时间动力学仍受压缩效率限制）；偶宇称构造依赖 K/I 偶宇称性质。
 **代表作**：本文（arXiv:2410.11541）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.11541]]
+- [[dmft]]
+- [[交变磁体]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子输运]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Deep moiré potentials in twisted transition metal dichalcogenide bilayers"
 type: "papers"
 created: "2026-10-02T10:50:55Z"
-updated: "2026-10-02T10:54:28Z"
+updated: "2026-10-24T04:55:29Z"
 tags: ["莫尔超晶格", "扭转双层TMD", "STM测量", "能带调控", "强场超快"]
-related: ["WSe2/MoSe2异质结", "arpes", "pump-probe", "层间耦合", "强场超快", "扭转电子学", "莫尔势深度", "莫尔超晶格", "高次谐波产生"]
+related: ["WSe2/MoSe2异质结", "arpes", "pump-probe", "层间耦合", "强场电离", "强场超快", "强场驱动", "扭转电子学", "莫尔势深度", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2021-2008.07696-deep-moiré-potentials-in-twisted-transition-metal-dichalcoge.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,19 +59,6 @@ review_status: "pending"
 - 原始材料：2021-2008.07696-deep-moiré-potentials-in-twisted-transition-metal-dichalcoge.md
 - 蒸馏时间：2026-10-02T10:50:55Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[WSe2/MoSe2异质结]]
-- [[arpes]]
-- [[pump-probe]]
-- [[层间耦合]]
-- [[强场超快]]
-- [[扭转电子学]]
-- [[莫尔势深度]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +76,19 @@ review_status: "pending"
 **适用边界**：摘要级信息无法判断势的具体形状（方形势阱/抛物线/三角形）与对称性——决定态密度与跃迁偶极矩空间分布进而影响 HHG 选律；是否展示势深随扭转角的系统性变化未确认；300 meV 为基态测量还是含激发态贡献未知；STM 测量的是 LDOS 积分，tip-induced 效应与能带弯曲扣除情况未知；势增强的微观机制（piezoelectric 效应/晶格弛豫电荷重分布/激子绝缘相）未说明；R 堆叠对比缺失；STM 稳态测量无时间尺度信息。
 **代表作**：Deep moiré potentials in twisted transition metal dichalcogenide bilayers（STM，WSe₂/MoSe₂ H 堆叠，Nature Physics，arXiv:2008.07696，2021）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[WSe2/MoSe2异质结]]
+- [[arpes]]
+- [[pump-probe]]
+- [[层间耦合]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[扭转电子学]]
+- [[莫尔势深度]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

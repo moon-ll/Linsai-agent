@@ -2,9 +2,9 @@
 title: "Berry 曲率偶极（BCD）分析"
 type: "methods"
 created: "2026-10-04T10:21:49Z"
-updated: "2026-10-04T10:53:56Z"
+updated: "2026-10-24T11:03:49Z"
 tags: ["方法学", "#type/method"]
-related: ["2505.16999", "2603.29106"]
+related: ["2505.16999", "2603.29106", "Berry 曲率"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -39,4 +39,5 @@ BCD 仅在空间反演破缺（时间反演可保持）的体系中非零，温�
 
 - [[2505.16999]]
 - [[2603.29106]]
+- [[Berry 曲率]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2511_04284-general-properties-of-the-rabbitt-at-parity-mixing-condition"
 type: "papers"
 created: "2026-08-29T10:59:14Z"
-updated: "2026-09-28T04:59:10Z"
+updated: "2026-10-26T18:54:59Z"
 tags: []
-related: ["2511.04284", "FROG", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "量子度规"]
+related: ["2511.04284", "5-11", "FROG", "RABBIT", "RABBITT", "TDSE", "VMI", "general-attosecond-streaking-20260822", "圆二色性", "强场电离", "强场驱动", "量子几何", "量子度规"]
 source_raw: "2025-2511.04284-general-properties-of-the-rabbitt-at-parity-mixing-condition.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -202,9 +202,16 @@ merged_from: ["wiki/papers/2511.04284.md"]
 ## 关联概念
 
 - [[2511.04284]]
+- [[5-11]]
 - [[FROG]]
+- [[RABBIT]]
 - [[RABBITT]]
+- [[TDSE]]
 - [[VMI]]
 - [[general-attosecond-streaking-20260822]]
+- [[圆二色性]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

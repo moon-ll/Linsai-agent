@@ -1,21 +1,17 @@
 ---
-
-
 title: "2015-1502_07422-spectrally-resolved-spatiotemporal-features-of-quantum-paths"
 type: "papers"
 created: "2026-08-29T15:06:21Z"
-updated: "2026-09-26T04:57:54Z"
+updated: "2026-10-26T04:56:48Z"
 tags: []
-related: ["三步模型", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["quantum metric", "三步模型", "亚周期电子动力学", "孤立阿秒脉冲", "强场驱动", "相位匹配", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2015-1502.07422-spectrally-resolved-spatiotemporal-features-of-quantum-paths.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 谱分辨量子路径高次谐波产生的空时特征
@@ -193,14 +189,6 @@ $$\omega_q(t) = q\omega_0 + \alpha_j^q \frac{\partial I(t)}{\partial t}$$
 
 - 蒸馏自全文（deep-read）：He, L., Lan, P., Zhang, Q., Zhai, C., Wang, F., Shi, W., & Lu, P. (2015). *Spectrally resolved spatiotemporal features of quantum paths in high-order harmonic generation*. Physical Review A, 91, 023839. (arXiv: 1502.07422)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -222,3 +210,17 @@ $$\omega_q(t) = q\omega_0 + \alpha_j^q \frac{\partial I(t)}{\partial t}$$
 **适用边界**：强度估算不确定度高达 20%（CCD 焦斑+功率计组合限制）；2 mm 气池/35 torr 单一条件（参数空间扫描有限）；QPI 与瞬态相位匹配的定量分离判据依赖模拟-实验迭代（独立标定缺失）；单原子 SFA 近似（电子关联/Coulomb 修正未含）。
 **代表作**：arXiv:1502.07422；Varjú J. Mod. Opt.（attochirp 半经典）；Dickinson PRL（瞬态相位匹配理论）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[quantum metric]]
+- [[三步模型]]
+- [[亚周期电子动力学]]
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

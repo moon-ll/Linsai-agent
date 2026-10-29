@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2505_08930-petahertz-bandwidth-spectral-combs-from-the-amplif"
 type: "papers"
 created: "2026-08-29T15:51:22Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-24T10:59:22Z"
+tags: []
+related: ["强场驱动", "量子几何"]
 source_raw: "2026-2505.08930-petahertz-bandwidth-spectral-combs-from-the-amplif.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 # 碰撞等离子体X射线激光的放大自发辐射产生拍赫兹带宽光谱梳
@@ -123,11 +122,6 @@ Stark调制的常数分量使增益谱中心相对于未扰动跃迁频率发生
 
 - 蒸馏自全文（deep-read）：Khairulin I R, Antonov V A, Morskov I D, Ryabikin M Yu. "Petahertz-bandwidth spectral combs from the amplified spontaneous emission of a collisional plasma-based x-ray laser." arXiv:2505.08930, 2026.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -151,3 +145,10 @@ _暂无关联概念_
 **适用边界**：解析解假设粒子数差不变（忽略增益饱和与谱分量耦合，数值解示强调制下最强分量受抑）；实际等离子体时空非均匀（边缘 Ne 0.7–1.5×10²⁰ cm⁻³、增益 40–70 cm⁻¹）与均匀假设偏差；IR 场振幅空间不变假设在强场等离子体色散下可能失效；反转维持要求 IR timing 精控；纯理论，种子注入/实验同步/相位稳定性未验证。
 **代表作**：Khairulin/Antonov/Morskov/Ryabikin arXiv:2505.08930
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2410_10189-complete-temporal-characterization-of-isolating-water-window"
 type: "papers"
 created: "2026-09-26T22:29:11Z"
-updated: "2026-09-27T04:58:09Z"
+updated: "2026-10-24T10:56:52Z"
 tags: []
-related: ["2312.14174", "2403.13650", "2407.05937", "2503.09459", "Complete temporal characterization of isolating water window attosecond pulses", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["2312.14174", "2403.13650", "2407.05937", "2503.09459", "Complete temporal characterization of isolating water window attosecond pulses", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何", "阿秒条纹相机"]
 source_raw: "2024-2410.10189-complete-temporal-characterization-of-isolating-water-window.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:46Z"
 merged_from: ["wiki/papers/2410.10189.md"]
-
-
 ---
 
 • # Strong Composition of XOR and a Random Function：面向更深公式深度下界的强组合通信复杂度分析
@@ -133,5 +129,7 @@ merged_from: ["wiki/papers/2410.10189.md"]
 - [[Complete temporal characterization of isolating water window attosecond pulses]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Machine Learning Reconstruction of High-Dimensional Electronic Structure from Angle-Resolved Photoemission Spectroscopy"
 type: "papers"
 created: "2026-10-13T18:51:50Z"
-updated: "2026-10-13T18:53:00Z"
+updated: "2026-10-24T04:59:30Z"
 tags: ["ARPES", "machine-learning", "electronic-structure", "strong-field-connection", "nickelates", "manganites"]
-related: ["arpes", "general-mos2-20260905", "pump-probe", "强关联体系", "强场超快", "强场超快泵浦-探测", "深度学习重建", "瞬态吸收光谱", "角度分辨光电子能谱", "费米面拓扑", "高维电子参数提取"]
+related: ["arpes", "general-mos2-20260905", "pump-probe", "强关联体系", "强场电离", "强场超快", "强场超快泵浦-探测", "深度学习重建", "瞬态吸收光谱", "角度分辨光电子能谱", "费米面拓扑", "高维电子参数提取"]
 source_raw: "2026-2603.16725-machine-learning-reconstruction-of-high-dimensional-electron.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -58,21 +58,6 @@ review_status: "pending"
 - 原始材料：2026-2603.16725-machine-learning-reconstruction-of-high-dimensional-electron.md
 - 蒸馏时间：2026-10-13T18:51:50Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[general-mos2-20260905]]
-- [[pump-probe]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[强场超快泵浦-探测]]
-- [[深度学习重建]]
-- [[瞬态吸收光谱]]
-- [[角度分辨光电子能谱]]
-- [[费米面拓扑]]
-- [[高维电子参数提取]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +76,20 @@ review_status: "pending"
 **适用边界**：摘要级来源，网络架构（CNN/Transformer/GNN/等变网络）、训练数据来源（自洽拟合/DFT/实验）、置信区间估计均未披露；强关联体系多体参数（Hubbard U/J）是否嵌入未明；tr-ARPES 瞬态适用性（时间维非平衡分布、需重训练）为开放问题；pump-induced state 训练数据是 ML-ARPES 文献普遍缺口。
 **代表作**：arXiv:2603.16725 (2026), Machine learning reconstruction of high-dimensional electronic structure from angle-resolved photoemission spectroscopy
 *方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[general-mos2-20260905]]
+- [[pump-probe]]
+- [[强关联体系]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快泵浦-探测]]
+- [[深度学习重建]]
+- [[瞬态吸收光谱]]
+- [[角度分辨光电子能谱]]
+- [[费米面拓扑]]
+- [[高维电子参数提取]]
+<!-- /linsai-wikilinks -->

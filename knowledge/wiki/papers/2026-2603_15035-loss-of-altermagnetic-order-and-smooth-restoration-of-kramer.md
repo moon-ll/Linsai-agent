@@ -2,9 +2,9 @@
 title: "2026-2603_15035-loss-of-altermagnetic-order-and-smooth-restoration-of-kramer"
 type: "papers"
 created: "2026-09-25T21:39:56Z"
-updated: "2026-09-28T10:52:53Z"
+updated: "2026-10-26T10:58:19Z"
 tags: []
-related: ["2511.16086", "2603.15035", "arpes", "dmft", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
+related: ["2511.16086", "2603.15035", "CrSb", "arpes", "dmft", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2026-2603.15035-loss-of-altermagnetic-order-and-smooth-restoration-of-kramer.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,10 +106,14 @@ digest_level: "fulltext"
 
 - [[2511.16086]]
 - [[2603.15035]]
+- [[CrSb]]
 - [[arpes]]
 - [[dmft]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

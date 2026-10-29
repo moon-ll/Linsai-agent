@@ -2,9 +2,9 @@
 title: "2018-1712_08441-attosecond-coherent-control-of-free-electron-wave-functions-using-semi"
 type: "papers"
 created: "2026-09-20T10:55:31Z"
-updated: "2026-09-28T04:58:05Z"
+updated: "2026-10-24T10:55:31Z"
 tags: []
-related: ["自由电子激光"]
+related: ["强场驱动", "相干控制", "自由电子激光"]
 source_raw: "2018-1712.08441-attosecond-coherent-control-of-free-electron-wave-functions-using-semi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,5 +80,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[强场驱动]]
+- [[相干控制]]
 - [[自由电子激光]]
 <!-- /linsai-wikilinks -->

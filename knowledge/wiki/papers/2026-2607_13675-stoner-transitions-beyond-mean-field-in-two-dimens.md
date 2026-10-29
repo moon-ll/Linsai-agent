@@ -2,9 +2,9 @@
 title: "超越平均场的二维电子体系 Stoner 相变：图解蒙特卡洛研究（精读）"
 type: "papers"
 created: "2026-08-15T21:34:21Z"
-updated: "2026-09-28T05:00:04Z"
+updated: "2026-10-25T19:04:16Z"
 tags: ["Stoner相变", "图解蒙特卡洛", "能谷电子学", "二维电子体系", "平均场之外", "铁磁序", "能谷极化"]
-related: ["general-order-parameter-ultrafast-readout-20260727", "general-quantum-geometry-inversion-20260726", "低维电子气", "强场超快", "梯形近似", "能谷极化", "超快序参量读出", "量子几何反演", "量子度规"]
+related: ["Berry 曲率", "general-order-parameter-ultrafast-readout-20260727", "general-quantum-geometry-inversion-20260726", "低维电子气", "强场超快", "强场驱动", "梯形近似", "能谷极化", "谷极化", "超快序参量读出", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2026-2607.13675-stoner-transitions-beyond-mean-field-in-two-dimens.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -54,19 +54,6 @@ has_fulltext: true
 - 原始材料：2026-2607.13675-stoner-transitions-beyond-mean-field-in-two-dimens.md
 - 蒸馏时间：2026-08-15T21:34:21Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[低维电子气]]
-- [[强场超快]]
-- [[梯形近似]]
-- [[能谷极化]]
-- [[超快序参量读出]]
-- [[量子几何反演]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +72,21 @@ has_fulltext: true
 **适用边界**：全部结论基于平衡态——非热分布/Floquet 修饰下的 Stoner 判据修正为空白（强场驱动有效相互作用重整化是否造出平衡态不存在的路径待跟进）；单能谷'动量转移截断'向真实器件屏蔽长度/栅距的定量映射未给（无材料级参数）；低密度对数奇异区间内无序与有限温度的截断效应强度未知（'相变被抹掉'与'被无序弄脏'的区分）；理论未给光学/能谷探测的可观测预言（二色性幅度/序参量密度标度）；图解蒙特卡洛符号问题与误差棒到相边界的传播未量化；能谷 Berry 曲率/量子几何是否回馈影响相变本身未讨论。
 **代表作**：Yueh-Chen Lee, Nikolay P. Prokof'ev, Andrey V. Chubukov, 超越平均场的二维电子体系 Stoner 相变：图解蒙特卡洛研究（arXiv:2607.13675，2026，蒸馏自全文 deep-read）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[低维电子气]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[梯形近似]]
+- [[能谷极化]]
+- [[谷极化]]
+- [[超快序参量读出]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

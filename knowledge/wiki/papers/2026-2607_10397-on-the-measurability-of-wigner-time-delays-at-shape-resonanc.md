@@ -2,9 +2,9 @@
 title: "2026-2607_10397-on-the-measurability-of-wigner-time-delays-at-shape-resonanc"
 type: "papers"
 created: "2026-08-29T11:27:44Z"
-updated: "2026-09-28T05:00:04Z"
+updated: "2026-10-25T19:04:14Z"
 tags: []
-related: ["2607.10397", "arpes", "pump-probe", "莫尔超晶格", "阿秒条纹相机"]
+related: ["2607.10397", "RABBIT", "TDSE", "arpes", "pump-probe", "强场驱动", "莫尔超晶格", "量子几何", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2026-2607.10397-on-the-measurability-of-wigner-time-delays-at-shape-resonanc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -161,15 +161,6 @@ Two-sided relevance. (1) Methodological reference: in your solid-attosecond/atto
 - [arXiv 2607.10397](https://arxiv.org/abs/2607.10397)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.10397]]
-- [[arpes]]
-- [[pump-probe]]
-- [[莫尔超晶格]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -195,3 +186,18 @@ Two-sided relevance. (1) Methodological reference: in your solid-attosecond/atto
 **适用边界**：固定核近似忽略 Jahn-Teller/pseudo-Jahn-Teller 非绝热振动；<5 eV 区 c-c 延迟非完全消失（剩余偶极-IR 耦合重新引入）；偏离偏振轴出射时多 partial-wave 干涉使测量延迟 ≠ Wigner 延迟（方向选择是必要条件）；实验瓶颈为负离子束密度；O 1s 空穴 Auger 衰变未纳入。
 **代表作**：On the measurability of Wigner time delays at shape resonances in photodetachment of polyatomic anions（arXiv:2607.10397）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2607.10397]]
+- [[RABBIT]]
+- [[TDSE]]
+- [[arpes]]
+- [[pump-probe]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒条纹相机]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

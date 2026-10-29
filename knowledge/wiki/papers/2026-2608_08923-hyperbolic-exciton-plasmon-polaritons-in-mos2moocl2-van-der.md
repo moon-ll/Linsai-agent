@@ -2,9 +2,9 @@
 title: "Hyperbolic exciton-plasmon polaritons in MoS2/MoOCl2 van der Waals heterostructures"
 type: "papers"
 created: "2026-09-30T18:53:06Z"
-updated: "2026-09-30T18:53:58Z"
+updated: "2026-10-25T19:04:43Z"
 tags: ["极化子", "范德华异质结", "MoS2", "MoOCl2", "双曲色散", "强耦合"]
-related: ["arpes", "反交叉", "强场超快", "激子-等离子体强耦合", "面内波矢调控"]
+related: ["arpes", "反交叉", "强场泵浦-探测", "强场超快", "强场驱动", "激子-等离子体强耦合", "范德华异质结", "面内波矢调控"]
 source_raw: "2026-2608.08923-hyperbolic-exciton-plasmon-polaritons-in-mos2moocl2-van-der.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,15 +53,6 @@ review_status: "pending"
 - 原始材料：2026-2608.08923-hyperbolic-exciton-plasmon-polaritons-in-mos2moocl2-van-der.md
 - 蒸馏时间：2026-09-30T18:53:06Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[反交叉]]
-- [[强场超快]]
-- [[激子-等离子体强耦合]]
-- [[面内波矢调控]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +70,16 @@ review_status: "pending"
 **适用边界**：预测性工作（理论/实验属性未明，方法学需从正文确认：DFT + 电磁学/BSE？）；双曲色散的直接观测（s-SNOM/动量分辨 EELS）指纹未给；g 数值是耦合后分裂还是裸 Rabi 频率待确认；A/B 激子是否正交解耦（能否用独立双能级模型）未明；室温激子-声子散射对三支极化子可分辨性的影响未提及；超快实验需覆盖 ~16 THz 拍频（对应 g≈64 meV）。
 **代表作**：MoS₂/MoOCl₂ 双曲激子-等离子体极化子（本文，arXiv 2608.08923）。
 *方法卡回补 2026-09-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[反交叉]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[激子-等离子体强耦合]]
+- [[范德华异质结]]
+- [[面内波矢调控]]
+<!-- /linsai-wikilinks -->

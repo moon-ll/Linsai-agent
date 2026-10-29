@@ -2,9 +2,9 @@
 title: "CsV3Sb5 的电子结构、Z2 不变量与量子振荡：第一性原理研究"
 type: "papers"
 created: "2026-10-01T04:51:58Z"
-updated: "2026-10-01T05:01:23Z"
+updated: "2026-10-24T10:56:53Z"
 tags: ["kagome", "CsV3Sb5", "Z2-invariants", "CDW", "DFT", "topological-materials", "quantum-oscillation"]
-related: ["arpes", "光致拓扑相变", "强场超快", "强场超快光谱", "强拓扑绝缘体", "拓扑绝缘体", "电荷密度波", "电荷密度波动力学"]
+related: ["arpes", "光致拓扑相变", "强场超快", "强场超快光谱", "强场高次谐波", "强拓扑绝缘体", "拓扑绝缘体", "电荷密度波", "电荷密度波动力学", "相干声子"]
 source_raw: "2024-2410.13162-first-principles-study-of-the-electronic-structure-z2-invari.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -51,18 +51,6 @@ review_status: "pending"
 - 作者：D. P. Rai 等
 - 蒸馏时间：2026-10-01T04:51:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[光致拓扑相变]]
-- [[强场超快]]
-- [[强场超快光谱]]
-- [[强拓扑绝缘体]]
-- [[拓扑绝缘体]]
-- [[电荷密度波]]
-- [[电荷密度波动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +68,18 @@ review_status: "pending"
 **适用边界**：摘要级信息（DFT 泛函与软件栈未明示，Z₂ 计算是否含 SOC 未说明——Sb 重元素 SOC 不可省且 (1;000) 在 SOC 框架下才有意义）；量子振荡一致的具体频率/面积未给；2×2×1 可能非真实基态（文献支持 2×2×2 三维序）；Z₂ 对 CDW 畴/手性的敏感性未讨论（影响光致畴操控可重复性）。
 **代表作**：CsV₃Sb₅ DFT 静态指纹（Rai et al.，本文，arXiv 2410.13162）；M/L 软模为强场相干声子激发的首选靶点。
 *方法卡回补 2026-10-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[光致拓扑相变]]
+- [[强场超快]]
+- [[强场超快光谱]]
+- [[强场高次谐波]]
+- [[强拓扑绝缘体]]
+- [[拓扑绝缘体]]
+- [[电荷密度波]]
+- [[电荷密度波动力学]]
+- [[相干声子]]
+<!-- /linsai-wikilinks -->

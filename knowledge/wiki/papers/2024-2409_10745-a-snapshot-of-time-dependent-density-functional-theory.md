@@ -2,9 +2,9 @@
 title: "A Snapshot of Time-Dependent Density-Functional Theory"
 type: "papers"
 created: "2026-10-14T04:52:04Z"
-updated: "2026-10-14T05:01:13Z"
+updated: "2026-10-26T04:57:16Z"
 tags: ["TDDFT", "强场物理", "含时密度泛函", "综述", "基准测试", "非绝热效应"]
-related: ["MoS2强场动力学", "NSFC-强场超快", "general-mos2-20260905", "含时密度泛函理论", "强场激光-物质相互作用", "强场超快", "非绝热交换关联泛函"]
+related: ["MoS2强场动力学", "NSFC-强场超快", "TDDFT", "general-mos2-20260905", "亚周期电子动力学", "含时密度泛函", "含时密度泛函理论", "强场激光-物质相互作用", "强场超快", "非绝热交换关联泛函"]
 source_raw: "2024-2409.10745-a-snapshot-of-time-dependent-density-functional-theory.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -70,17 +70,6 @@ review_status: "pending"
 - arXiv: 2409.10745
 - 关联项目：NSFC-强场超快 / general-mos2-20260905
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MoS2强场动力学]]
-- [[NSFC-强场超快]]
-- [[general-mos2-20260905]]
-- [[含时密度泛函理论]]
-- [[强场激光-物质相互作用]]
-- [[强场超快]]
-- [[非绝热交换关联泛函]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -100,3 +89,18 @@ review_status: "pending"
 **适用边界**：摘要级来源，是否给出强场场景下的具体泛函推荐未确认；非绝热 XC 核对实空间 rt-TDDFT 的数值友好性未知；baseline 是否含 2D 材料/层状半导体待核；综述不给单一最优泛函，组内仍需自建强场 benchmark。
 **代表作**：arXiv:2409.10745 (2024), A Snapshot of Time-Dependent Density-Functional Theory
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MoS2强场动力学]]
+- [[NSFC-强场超快]]
+- [[TDDFT]]
+- [[general-mos2-20260905]]
+- [[亚周期电子动力学]]
+- [[含时密度泛函]]
+- [[含时密度泛函理论]]
+- [[强场激光-物质相互作用]]
+- [[强场超快]]
+- [[非绝热交换关联泛函]]
+<!-- /linsai-wikilinks -->

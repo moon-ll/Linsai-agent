@@ -2,9 +2,9 @@
 title: "2025-2502_09848-pump-intensity-scaling-of-two-photon-absorption-and-photon-s"
 type: "papers"
 created: "2026-08-29T08:37:17Z"
-updated: "2026-09-28T04:58:40Z"
+updated: "2026-10-26T04:57:29Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["bright squeezed vacuum", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2025-2502.09848-pump-intensity-scaling-of-two-photon-absorption-and-photon-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,6 +135,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[bright squeezed vacuum]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2512_16892-machine-learning-assisted-high-throughput-prediction-of-moir"
 type: "papers"
 created: "2026-08-29T06:52:26Z"
-updated: "2026-09-28T04:59:16Z"
+updated: "2026-10-25T19:01:45Z"
 tags: []
-related: ["2512.16892", "arpes", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2512.16892", "arpes", "general-moire-strong-field-probe-20260726", "层间耦合", "强关联体系", "强场超快", "强场超快探测", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2512.16892-machine-learning-assisted-high-throughput-prediction-of-moir.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,17 +121,6 @@ merged_from: ["wiki/papers/2512.16892.md"]
 - 当前方法聚焦单粒子态密度，可扩展至关联电子物性的ML预测（如 Hubbard U、电子-声子耦合）。
 - 筛选出的新材料候选需进一步通过实验验证扭转角制备可行性。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.16892]]
-- [[arpes]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -150,3 +139,20 @@ merged_from: ["wiki/papers/2512.16892.md"]
 **适用边界**：随机森林限 100 点训练（小样本）；局部位型近似忽略长程应变与弛豫；页面提取限方法节（莫尔磁性结果在正文）。
 **代表作**：本文（arXiv:2512.16892）；工具链：Wannier90 + PyBinding + KPM
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.16892]]
+- [[arpes]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[层间耦合]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

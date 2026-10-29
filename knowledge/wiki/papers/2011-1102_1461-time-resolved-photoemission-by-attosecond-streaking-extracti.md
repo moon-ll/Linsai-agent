@@ -2,9 +2,9 @@
 title: "2011-1102_1461-time-resolved-photoemission-by-attosecond-streaking-extracti"
 type: "papers"
 created: "2026-08-29T16:17:09Z"
-updated: "2026-09-28T04:58:03Z"
+updated: "2026-10-25T18:57:00Z"
 tags: []
-related: ["pump-probe", "莫尔超晶格"]
+related: ["TDSE", "pump-probe", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2011-1102.1461-time-resolved-photoemission-by-attosecond-streaking-extracti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,6 +142,10 @@ $$\mathbf{p}_f(\tau)\approx\mathbf{p}_0-\alpha\cdot\mathbf{A}_{IR}(\tau+t_S)$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDSE]]
 - [[pump-probe]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

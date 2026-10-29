@@ -2,9 +2,9 @@
 title: "Training-set-free 两阶段深度学习用于光谱数据去噪"
 type: "papers"
 created: "2026-10-13T18:51:25Z"
-updated: "2026-10-13T18:52:55Z"
+updated: "2026-10-24T10:56:17Z"
 tags: ["深度学习", "去噪", "ARPES", "无监督学习", "主成分分析", "光谱学"]
-related: ["ARPES去噪", "MoS2能带", "arpes", "general-mos2-20260905", "pump-probe", "主成分追踪", "强场超快", "无监督深度学习", "瞬态吸收光谱"]
+related: ["ARPES去噪", "MoS2能带", "arpes", "general-mos2-20260905", "pump-probe", "主成分追踪", "强场超快", "强场高次谐波", "无监督深度学习", "瞬态吸收光谱"]
 source_raw: "2024-2402.18830-training-set-free-two-stage-deep-learning-for-spectroscopic.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,19 +49,6 @@ review_status: "pending"
 - 原始材料：2024-2402.18830-training-set-free-two-stage-deep-learning-for-spectroscopic.md
 - 蒸馏时间：2026-10-13T18:51:25Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[ARPES去噪]]
-- [[MoS2能带]]
-- [[arpes]]
-- [[general-mos2-20260905]]
-- [[pump-probe]]
-- [[主成分追踪]]
-- [[强场超快]]
-- [[无监督深度学习]]
-- [[瞬态吸收光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +68,18 @@ review_status: "pending"
 **适用边界**：摘要级来源，PCA 先验在极高噪声/偏离严格低秩（多体卫星峰、非平衡占据）下的有效性边界未验证；向 pump-probe 三维数据 I(k,ω,t) 的推广中时间维非平稳性可能是硬伤；相比 NMF/矩阵补全的'深度学习'增量需精读确认；代码开源与否未知；去噪结果是否保留可解释物理量（色散曲率/准粒子寿命）未说明。
 **代表作**：arXiv:2402.18830 (2024), Training-set-free two-stage deep learning for spectroscopic data denoising
 *方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[ARPES去噪]]
+- [[MoS2能带]]
+- [[arpes]]
+- [[general-mos2-20260905]]
+- [[pump-probe]]
+- [[主成分追踪]]
+- [[强场超快]]
+- [[强场高次谐波]]
+- [[无监督深度学习]]
+- [[瞬态吸收光谱]]
+<!-- /linsai-wikilinks -->

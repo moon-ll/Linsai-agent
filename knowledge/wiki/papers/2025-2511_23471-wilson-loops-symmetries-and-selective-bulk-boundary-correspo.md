@@ -2,9 +2,9 @@
 title: "2025-2511_23471-wilson-loops-symmetries-and-selective-bulk-boundary-correspo"
 type: "papers"
 created: "2026-09-27T00:36:44Z"
-updated: "2026-10-03T10:55:35Z"
+updated: "2026-10-25T19:01:36Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "拓扑绝缘体", "莫尔超晶格"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2025-2511.23471-wilson-loops-symmetries-and-selective-bulk-boundary-correspo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -133,6 +133,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

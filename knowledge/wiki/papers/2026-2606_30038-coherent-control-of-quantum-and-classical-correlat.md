@@ -2,9 +2,9 @@
 title: "2026-2606_30038-coherent-control-of-quantum-and-classical-correlat"
 type: "papers"
 created: "2026-08-29T15:14:47Z"
-updated: "2026-09-28T04:59:58Z"
+updated: "2026-10-29T04:55:29Z"
 tags: []
-related: ["Coherent Control of Quantum and Classical Correlations in Photoionization", "强场超快", "莫尔超晶格", "量子几何反演", "量子度规"]
+related: ["A", "B", "Berry 曲率", "Coherent Control of Quantum and Classical Correlations in Photoionization", "强场超快", "强场驱动", "相干控制", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "阿秒瞬态吸收", "阿秒脉冲串"]
 source_raw: "2026-2606.30038-coherent-control-of-quantum-and-classical-correlat.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,15 +99,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Coherent Control of Quantum and Classical Correlations in Photoionization]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子几何反演]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -128,3 +119,22 @@ digest_level: "fulltext"
 **适用边界**：氦两能级离子模型（多电子/分子/固态与莫尔体系的推广未做）；环境退相干建模为近似（非重叠波包 + 相位求迹）；纯理论（实验验证需 FERMI 类 seeded FEL 或桌面 HHG 阿秒脉冲串 + 离子-电子符合测量，未给出方案细节）；纠缠度量限于二体纯态/条件化混合态框架；量子态层析与 Bell 检验未实施。
 **代表作**：arXiv 2606.30038（光致电离量子与经典关联的相干控制）。核心资产：振幅纠缠 S_η 是'抽象 Schmidt 纠缠 → 符合探测可读取布居关联'的桥梁；HHG 阿秒脉冲序列天然相位可调，是雕刻电子-离子纠缠的理想工具。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[A]]
+- [[B]]
+- [[Berry 曲率]]
+- [[Coherent Control of Quantum and Classical Correlations in Photoionization]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[量子几何张量]]
+- [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[阿秒脉冲串]]
+<!-- /linsai-wikilinks -->

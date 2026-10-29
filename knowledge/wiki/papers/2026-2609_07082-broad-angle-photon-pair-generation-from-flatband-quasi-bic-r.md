@@ -2,9 +2,9 @@
 title: "2026-2609_07082-broad-angle-photon-pair-generation-from-flatband-quasi-bic-r"
 type: "papers"
 created: "2026-09-26T23:43:36Z"
-updated: "2026-09-28T05:00:21Z"
+updated: "2026-10-25T19:05:11Z"
 tags: []
-related: ["Broad-angle photon-pair generation from flatband quasi-BIC resonant 3R-MoS2 metasurfaces", "general-mos2-20260905", "交变磁体", "相位匹配", "莫尔超晶格"]
+related: ["Broad-angle photon-pair generation from flatband quasi-BIC resonant 3R-MoS2 metasurfaces", "general-mos2-20260905", "交变磁体", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2609.07082-broad-angle-photon-pair-generation-from-flatband-quasi-bic-r.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,15 +149,6 @@ merged_from: ["wiki/papers/2609.07082.md"]
 - **非线性极化率张量**：3R-MoS₂ 的 SHG 极化选择与"准 BIC 增强 χ⁽²⁾"的方法论对 HHG 中 Berry 偶极矩、shift current 等二阶非线性响应研究有方法学借鉴价值；
 - **范德华超表面的可调性**：MoS₂ 平台为课题组研究扭转角/twist angle 与非线性光学响应提供了实验候选体系。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Broad-angle photon-pair generation from flatband quasi-BIC resonant 3R-MoS2 metasurfaces]]
-- [[general-mos2-20260905]]
-- [[交变磁体]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -178,3 +169,16 @@ merged_from: ["wiki/papers/2609.07082.md"]
 **适用边界**：全部为全波数值仿真、无实验验证（数据不公开）；y 偏振选择性使输出为非纠缠 co-polarized |VV⟩ 态；有效宽角范围实质约 ±5°；平带窗口限于 |kx,y|≤0.2 rad/μm；谱锁定保护波长但不保护产额（对泵浦稳定性要求苛刻）。
 **代表作**：3R-MoS₂ 平带准 BIC 超表面（本文，数值设计）；上游 Peng et al. Nat. Photonics 19, 1376 (2025)、Fan et al. Nano Lett. 25, 11844 (2025)。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Broad-angle photon-pair generation from flatband quasi-BIC resonant 3R-MoS2 metasurfaces]]
+- [[general-mos2-20260905]]
+- [[交变磁体]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

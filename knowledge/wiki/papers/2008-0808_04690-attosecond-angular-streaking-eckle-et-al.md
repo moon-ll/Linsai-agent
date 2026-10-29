@@ -2,9 +2,9 @@
 title: "Attosecond Angular Streaking — Eckle et al. (2008)"
 type: "papers"
 created: "2026-10-16T04:57:21Z"
-updated: "2026-10-16T04:59:06Z"
+updated: "2026-10-25T18:56:57Z"
 tags: ["阿秒科学", "强场电离", "角条纹-ATTOCLOCK", "隧穿电离", "时间标定"]
-related: ["attoclock方法", "强场超快", "强场近似（SFA）", "椭圆偏振少周期脉冲", "阿秒计量学", "隧穿延迟", "隧穿时间"]
+related: ["attoclock方法", "强场超快", "强场近似（SFA）", "椭圆偏振少周期脉冲", "载波包络相位", "阿秒计量学", "隧穿延迟", "隧穿时间"]
 source_raw: "2008-0808.04690-attosecond-angular-streaking-eckle-et-al.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,17 +53,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-16T04:57:21Z
 - 涉及提案线索：`general-attosecond-streaking-20260822`
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[attoclock方法]]
-- [[强场超快]]
-- [[强场近似（SFA）]]
-- [[椭圆偏振少周期脉冲]]
-- [[阿秒计量学]]
-- [[隧穿延迟]]
-- [[隧穿时间]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +70,16 @@ review_status: "pending"
 **适用边界**：摘要级；数据采集设置（气体靶/压力/椭圆率取值）与系统误差分析页面未给出；角-时映射在椭圆偏振下非线性（等时线非等角间距），精确折算需解析场反演；对 CEP 高阶项（chirp）敏感性未讨论；'24 as 定位精度'与'200 as 分辨率'概念不同不可混用。
 **代表作**：arXiv:0808.04690（Eckle et al., 2008）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[attoclock方法]]
+- [[强场超快]]
+- [[强场近似（SFA）]]
+- [[椭圆偏振少周期脉冲]]
+- [[载波包络相位]]
+- [[阿秒计量学]]
+- [[隧穿延迟]]
+- [[隧穿时间]]
+<!-- /linsai-wikilinks -->

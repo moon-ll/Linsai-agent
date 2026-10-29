@@ -2,9 +2,9 @@
 title: "Physics-Informed Super-Resolution Diffusion for 6D Phase Space Diagnostics"
 type: "papers"
 created: "2026-10-07T18:50:45Z"
-updated: "2026-10-11T04:53:54Z"
+updated: "2026-10-24T04:56:59Z"
 tags: ["物理信息机器学习", "扩散模型", "VAE", "束流诊断", "逆问题", "6D相空间", "虚拟诊断"]
-related: ["2501.04305", "FROG", "key-transient-quantum-phase-optical-20260726", "强场激光-物质相互作用", "强场超快", "束流物理", "激光等离子体加速", "生成式模型", "自由电子激光", "逆问题求解"]
+related: ["2501.04305", "FROG", "key-transient-quantum-phase-optical-20260726", "强场激光-物质相互作用", "强场电离", "强场超快", "强场驱动", "束流物理", "激光等离子体加速", "生成式模型", "自由电子激光", "逆问题求解"]
 source_raw: "2025-2501.04305-physics-informed-super-resolution-diffusion-for-6d-phase-spa.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -128,7 +128,9 @@ merged_from: ["wiki/papers/2501.04305.md"]
 - [[FROG]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场激光-物质相互作用]]
+- [[强场电离]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[束流物理]]
 - [[激光等离子体加速]]
 - [[生成式模型]]

@@ -2,9 +2,9 @@
 title: "2026-2603_20832-orientation-dependent-ion-acceleration-from-laser-"
 type: "papers"
 created: "2026-08-29T17:25:31Z"
-updated: "2026-09-28T04:59:36Z"
+updated: "2026-10-25T19:02:57Z"
 tags: []
-related: ["交变磁体", "强场超快", "相位匹配", "莫尔超晶格"]
+related: ["交变磁体", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "载波包络相位"]
 source_raw: "2026-2603.20832-orientation-dependent-ion-acceleration-from-laser-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -93,14 +93,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -119,3 +111,14 @@ digest_level: "fulltext"
 **适用边界**：3D PIC 模拟（无实验验证于本节）；倍增因子 10⁶ 稀有事件统计估计；关闭碰撞电离（仅场致电离）。
 **代表作**：本文（arXiv:2603.20832）；模拟：Smilei
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[载波包络相位]]
+<!-- /linsai-wikilinks -->

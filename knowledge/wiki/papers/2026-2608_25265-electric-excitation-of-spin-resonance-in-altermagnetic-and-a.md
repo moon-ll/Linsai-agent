@@ -1,20 +1,16 @@
 ---
-
 title: "交变磁与反铁磁导体中自旋共振的电激发"
 type: "papers"
 created: "2026-09-03T04:51:15Z"
-updated: "2026-09-26T05:00:34Z"
+updated: "2026-10-24T11:01:39Z"
 tags: ["交变磁", "反铁磁", "自旋共振", "电激发", "自旋动力学", "深Xiv"]
-related: ["MnPS3", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体（altermagnet）", "强场超快", "强场超快光学探测", "自旋劈裂", "自旋动力学诊断"]
+related: ["MnPS3", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体（altermagnet）", "强场超快", "强场超快光学探测", "相干控制", "自旋劈裂", "自旋动力学诊断"]
 source_raw: "2026-2608.25265-electric-excitation-of-spin-resonance-in-altermagnetic-and-a.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 交变磁与反铁磁导体中自旋共振的电激发
@@ -57,19 +53,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-03T04:51:15Z
 - 关联提案脉络：`general-berry-mnps3-rashba-20260816`
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[Rashba自旋轨道耦合]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[交变磁体（altermagnet）]]
-- [[强场超快]]
-- [[强场超快光学探测]]
-- [[自旋劈裂]]
-- [[自旋动力学诊断]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +69,18 @@ review_status: "pending"
 **适用边界**：摘要级页面且摘要极短（本页自注'断言式表述缺乏机制图像，读全文前不下结论性判断'），共振频率量级、自旋劈裂能隙大小、适用材料类别（RuO₂/MnTe 类候选）均未给；'独特实验签名'的具体物理量（电导张量非对角项/SHG/自旋极化率）未指明；电激发是否要求特定方向（d 波节点方向）及是否依赖材料本身 SOC 强度未明；相对 FMR/AFMR 磁激发通道的选择性强度未评估；纯理论还是含实验预言未确认；'诊断 vs 控制'（强场 THz 电场能否相干驱动自旋进动）未区分。
 **代表作**：交变磁与反铁磁导体中自旋共振的电激发（arXiv:2608.25265，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[Rashba自旋轨道耦合]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[交变磁体（altermagnet）]]
+- [[强场超快]]
+- [[强场超快光学探测]]
+- [[相干控制]]
+- [[自旋劈裂]]
+- [[自旋动力学诊断]]
+<!-- /linsai-wikilinks -->

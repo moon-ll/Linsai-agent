@@ -2,9 +2,9 @@
 title: "2025-2511_20398-real-space-imaging-of-moiré-confined-excitons-in-twisted-bil"
 type: "papers"
 created: "2026-09-25T19:19:18Z"
-updated: "2026-10-23T18:56:33Z"
+updated: "2026-10-25T19:01:34Z"
 tags: []
-related: ["2511.20398", "BSV-driven HHG", "交变磁体", "莫尔超晶格"]
+related: ["2511.20398", "BSV-driven HHG", "交变磁体", "层间耦合", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2025-2511.20398-real-space-imaging-of-moiré-confined-excitons-in-twisted-bil.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,5 +101,10 @@ digest_level: "fulltext"
 - [[2511.20398]]
 - [[BSV-driven HHG]]
 - [[交变磁体]]
+- [[层间耦合]]
+- [[强场电离]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

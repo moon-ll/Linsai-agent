@@ -1,18 +1,16 @@
 ---
-
 title: "2026-2602_02692-straintronics-and-twistronics-in-bilayer-graphene"
 type: "papers"
 created: "2026-09-26T10:54:18Z"
-updated: "2026-09-26T10:57:17Z"
+updated: "2026-10-25T19:02:38Z"
 tags: []
-related: ["强场超快"]
+related: ["层间耦合", "强场超快", "强场超快探测", "强场驱动", "扭转电子学", "谷极化", "量子几何", "量子几何张量"]
 source_raw: "2026-2602.02692-straintronics-and-twistronics-in-bilayer-graphene.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -65,11 +63,6 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-26T10:53:41Z
   - 备注：原始记录 abstract 字段为空，正文仅含一句话中文概述；本笔记未含任何未经原始材料支持的数值或细节。confidence 降至 0.5，建议补读全文后升级。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +83,16 @@ digest_level: "abstract"
 **适用边界**：适用：双层石墨烯/类魔角体系的连续可调相图绘制；不适用：单层（无双旋转自由度）；应变与旋转的极限值受衬底/封装限制。
 **代表作**：作者 2026 (arXiv:2602.02692) — 系统展示应变+旋转双自由度调控双层石墨烯的量子几何与关联态。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[扭转电子学]]
+- [[谷极化]]
+- [[量子几何]]
+- [[量子几何张量]]
+<!-- /linsai-wikilinks -->

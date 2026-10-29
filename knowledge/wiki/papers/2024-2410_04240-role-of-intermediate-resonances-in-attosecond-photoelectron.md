@@ -1,24 +1,18 @@
 ---
-
-
 title: "中间共振态在氖阿秒光电离干涉中的角色"
 type: "papers"
 created: "2026-08-28T12:28:43Z"
-updated: "2026-09-26T04:58:20Z"
+updated: "2026-10-25T18:58:58Z"
 tags: ["阿秒计量学", "RABBITT", "光电离干涉", "共振效应", "通道耦合", "氩/氖"]
-related: ["2410.04240", "FROG", "RABBITT", "RABBITT-phase-extraction", "attosecond-streaking", "deepxiv-论文库", "general-attosecond-streaking-20260822", "intermediate-resonances", "ionization-channel-coupling"]
+related: ["2410.04240", "FROG", "RABBIT", "RABBITT", "RABBITT-phase-extraction", "attosecond-streaking", "deepxiv-论文库", "general-attosecond-streaking-20260822", "intermediate-resonances", "ionization-channel-coupling"]
 source_raw: "2024-2410.04240-role-of-intermediate-resonances-in-attosecond-photoelectron.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:16Z"
 merged_from: ["wiki/papers/2410.04240.md"]
-
-
 ---
 
 # 中间共振态在氖阿秒光电离干涉中的角色
@@ -113,19 +107,6 @@ RABBIT 技术自 2001 年（Paul et al., Science 292, 1689）演示以来，是�
 
 **与本课题（general-attosecond-streaking-20260822）的关联**：本文属于 RABBIT（APT+IR 双色干涉）而非单阿秒脉冲条纹，但同属阿秒光电子干涉计量家族；其核心贡献——中间共振印加大相位、破坏平滑相位假设、角分布（分波通道）强烈受共振调制——直接对应条纹/RABBIT 重构中“多通道+共振导致检索误差”的关键失效机制，可为重构算法的共振区误差建模与波长调谐验证策略提供实验-理论联合基准。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.04240]]
-- [[FROG]]
-- [[RABBITT]]
-- [[RABBITT-phase-extraction]]
-- [[attosecond-streaking]]
-- [[deepxiv-论文库]]
-- [[general-attosecond-streaking-20260822]]
-- [[intermediate-resonances]]
-- [[ionization-channel-coupling]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -144,3 +125,18 @@ RABBIT 技术自 2001 年（Paul et al., Science 292, 1689）演示以来，是�
 **适用边界**：Burke-Taylor 双态离子模型为近似（更多离子态缺失）；PT 限微扰强度；三模型差值归因（Stark 位移等）依赖谱学模型统一假设。
 **代表作**：本文（arXiv:2410.04240）；工具链：RMT + BSR B-spline R-matrix + MCHF
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.04240]]
+- [[FROG]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[RABBITT-phase-extraction]]
+- [[attosecond-streaking]]
+- [[deepxiv-论文库]]
+- [[general-attosecond-streaking-20260822]]
+- [[intermediate-resonances]]
+- [[ionization-channel-coupling]]
+<!-- /linsai-wikilinks -->

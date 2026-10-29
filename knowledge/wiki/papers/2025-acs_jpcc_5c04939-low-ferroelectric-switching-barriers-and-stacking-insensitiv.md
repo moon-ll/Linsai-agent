@@ -2,9 +2,9 @@
 title: "CrX2双层中低滑动铁电势垒与堆叠不敏感电子结构——弱层间耦合的作用"
 type: "papers"
 created: "2026-09-28T10:50:24Z"
-updated: "2026-09-28T10:52:51Z"
+updated: "2026-10-26T10:57:59Z"
 tags: ["铁电", "二维材料", "CrX2", "滑动铁电", "层间耦合", "DFT", "范德华异质结"]
-related: ["MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "弱层间耦合", "强场超快", "强场超快光学", "滑动铁电", "轨道杂化"]
+related: ["MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "层间耦合", "弱层间耦合", "强场电离", "强场超快", "强场超快光学", "滑动铁电", "自旋劈裂", "轨道杂化", "非线性光学"]
 source_raw: "2025-acs.jpcc.5c04939-low-ferroelectric-switching-barriers-and-stacking-insensitiv.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -58,18 +58,6 @@ review_status: "pending"
 - arXiv ID：acs.jpcc.5c04939（实际上为 J. Phys. Chem. C 期刊 DOI 样式，需在导入时核实期刊归属）
 - **数据完整度警示**：原文 abstract 为空，正文仅一行；具体方法、能带图、势垒路径、磁基态均未在元数据中给出，笔记中的细节推断均已显式标注。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[弱层间耦合]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[滑动铁电]]
-- [[轨道杂化]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +68,20 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（72 行，无研究方法节）；不虚构参数。
 **代表作**：本文（J. Phys. Chem. C，DOI 10.1021/acs.jpcc.5c04939）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[层间耦合]]
+- [[弱层间耦合]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[滑动铁电]]
+- [[自旋劈裂]]
+- [[轨道杂化]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

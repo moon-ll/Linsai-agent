@@ -2,9 +2,9 @@
 title: "谐波产生过程中共振介质的大规模纠缠明亮光态生成"
 type: "papers"
 created: "2026-10-21T18:53:37Z"
-updated: "2026-10-21T18:54:55Z"
+updated: "2026-10-24T04:55:55Z"
 tags: ["量子光学", "谐波产生", "纠缠光场", "共振介质"]
-related: ["强场超快", "强场超快光学", "纠缠验证", "量子态工程", "非线性光学", "高次谐波产生"]
+related: ["强场超快", "强场超快光学", "强场驱动", "纠缠验证", "量子态工程", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2401.02817-generation-of-massively-entangled-bright-states-of-light-dur.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -89,16 +89,6 @@ review_status: "pending"
 - arXiv：2401.02817
 - 蒸馏时间：2026-10-21T18:53:37Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场超快光学]]
-- [[纠缠验证]]
-- [[量子态工程]]
-- [[非线性光学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -109,3 +99,15 @@ review_status: "pending"
 **适用边界**：摘要级：'大规模'的纠缠维度/模式数定义、'明亮态'的操作性定义、纠缠验证判据均未给出；共振条件/耗散/相位失配对纠缠的影响、强场短脉冲下可实现性待全文核实。
 **代表作**：Yi, Babushkin, Smirnova & Ivanov, Generation of massively entangled bright states of light during harmonic generation in resonant media（arXiv:2401.02817, 2024）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[纠缠验证]]
+- [[量子态工程]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

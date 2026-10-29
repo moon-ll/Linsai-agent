@@ -2,9 +2,9 @@
 title: "2025-2504_14758-unveiling-fine-structure-and-energy-driven-transition-of-pho"
 type: "papers"
 created: "2026-08-29T06:10:59Z"
-updated: "2026-09-28T04:58:46Z"
+updated: "2026-10-26T04:57:37Z"
 tags: []
-related: ["2504.14758", "arpes", "general-attosecond-streaking-20260822", "固体高次谐波", "莫尔超晶格", "高次谐波产生"]
+related: ["2504.14758", "arpes", "general-attosecond-streaking-20260822", "固体高次谐波", "圆二色性", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "高次谐波产生"]
 source_raw: "2025-2504.14758-unveiling-fine-structure-and-energy-driven-transition-of-pho.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -254,6 +254,11 @@ Kikuchi 衍射首先由 Kikuchi（1928）在电子显微镜中发现，长期用
 - [[arpes]]
 - [[general-attosecond-streaking-20260822]]
 - [[固体高次谐波]]
+- [[圆二色性]]
+- [[强场电离]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

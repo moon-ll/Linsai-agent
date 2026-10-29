@@ -2,9 +2,9 @@
 title: "强场超快带内跃迁驱动的去磁化"
 type: "papers"
 created: "2026-10-02T10:53:41Z"
-updated: "2026-10-10T10:54:21Z"
+updated: "2026-10-25T18:58:02Z"
 tags: ["超快去磁化", "带内跃迁", "TD-Liouville", "速度规范", "TDDFT", "铁磁金属", "强场超快"]
-related: ["Fe/Co/Ni磁性金属", "general-mos2-20260905", "带内跃迁 (intraband transitions)", "强场超快", "晶体动量空间漂移导数", "速度规范 vs 长度规范", "飞秒激光驱动的自旋动力学"]
+related: ["Fe/Co/Ni磁性金属", "TDDFT", "general-mos2-20260905", "带内跃迁 (intraband transitions)", "强场超快", "晶体动量空间漂移导数", "速度规范 vs 长度规范", "飞秒激光驱动的自旋动力学"]
 source_raw: "2024-2401.00099-strong-ultrafast-demagnetization-due-to-the-intraband-transi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,6 +70,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Fe/Co/Ni磁性金属]]
+- [[TDDFT]]
 - [[general-mos2-20260905]]
 - [[带内跃迁 (intraband transitions)]]
 - [[强场超快]]

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2409_02500-geometry-of-chiral-temporal-structures-i-physical-effects"
 type: "papers"
 created: "2026-09-26T22:15:03Z"
-updated: "2026-09-27T04:58:07Z"
+updated: "2026-10-25T18:58:49Z"
 tags: []
-related: ["pump-probe", "强场超快"]
+related: ["Berry 曲率", "TDSE", "pump-probe", "强场超快", "瞬态量子相位", "量子几何"]
 source_raw: "2024-2409.02500-geometry-of-chiral-temporal-structures-i-physical-effects.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 手性时序结构的几何 I：物理效应（Geometry of chiral temporal structures I: Physical effects）
@@ -98,12 +94,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -122,3 +112,14 @@ digest_level: "fulltext"
 **适用边界**：单活性电子+电偶极近似；微扰双光子展开（强场非微扰区失效）；手性分子模型化（构型坐标限定 LUMO/LUMO+1 子空间）。
 **代表作**：本文（arXiv:2409.02500），手性时间结构系列 I
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[TDSE]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[瞬态量子相位]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

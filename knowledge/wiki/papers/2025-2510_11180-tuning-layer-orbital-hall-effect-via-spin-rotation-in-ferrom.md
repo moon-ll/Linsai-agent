@@ -2,9 +2,9 @@
 title: "Tuning Layer Orbital Hall Effect via Spin Rotation in Ferromagnetic TMDs（Lee 2025，PRB 112）精读"
 type: "papers"
 created: "2026-10-14T04:54:43Z"
-updated: "2026-10-14T05:01:17Z"
+updated: "2026-10-24T10:58:32Z"
 tags: ["轨道霍尔效应", "Berry曲率", "量子反常霍尔绝缘体", "二维铁磁TMD", "谷物理", "自旋-轨道耦合", "强场超快关联"]
-related: ["Layer-Resolved Berry Curvature", "Magnetic Proximity / Exchange Splitting", "OAM-Pumped Ultrafast Current", "Orbital Hall Effect", "pump-probe", "强场超快"]
+related: ["Berry 曲率", "Layer-Resolved Berry Curvature", "Magnetic Proximity / Exchange Splitting", "OAM-Pumped Ultrafast Current", "Orbital Hall Effect", "pump-probe", "强场超快"]
 source_raw: "2025-2510.11180-tuning-layer-orbital-hall-effect-via-spin-rotation-in-ferrom.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -66,16 +66,6 @@ review_status: "pending"
 - 原始来源：Phys. Rev. B 112 (2025)，arXiv: 2510.11180，Lee Jongjun M.
 - 蒸馏时间：2026-10-14T04:54:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Layer-Resolved Berry Curvature]]
-- [[Magnetic Proximity / Exchange Splitting]]
-- [[OAM-Pumped Ultrafast Current]]
-- [[Orbital Hall Effect]]
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +86,15 @@ review_status: "pending"
 **适用边界**：摘要级来源（一句话摘要），Kubo 形式/SOC 修正泛函/无序温度效应/OHE 数值量级均未给出；AA/AB '正交分解'是否仅是层间反演破缺的语言包装待对称性论证核对；'自旋决定 Berry 曲率符号'的普适性（弱磁矩/强 SOC 极限）未验证；热扰动/光致热化对 OHE 衰减的影响未考虑。
 **代表作**：Lee Jongjun M., Phys. Rev. B 112 (2025), arXiv:2510.11180, Tuning layer orbital Hall effect via spin rotation in ferromagnetic TMDs
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Layer-Resolved Berry Curvature]]
+- [[Magnetic Proximity / Exchange Splitting]]
+- [[OAM-Pumped Ultrafast Current]]
+- [[Orbital Hall Effect]]
+- [[pump-probe]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

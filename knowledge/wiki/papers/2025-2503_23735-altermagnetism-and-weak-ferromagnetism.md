@@ -2,9 +2,9 @@
 title: "Altermagnetism and Weak Ferromagnetism"
 type: "papers"
 created: "2026-10-17T10:51:59Z"
-updated: "2026-10-17T10:53:54Z"
+updated: "2026-10-26T10:57:13Z"
 tags: ["altermagnetism", "weak-ferromagnetism", "spin-splitting", "pseudomagnetism", "anomalous-hall-effect", "La2CuO4", "first-principles"]
-related: ["arpes", "压磁性", "反常霍尔效应", "反铁磁超快操控", "强场超快", "自旋分裂"]
+related: ["Berry 曲率", "arpes", "压磁性", "反常霍尔效应", "反铁磁超快操控", "强场超快", "相干声子", "自旋分裂", "自旋劈裂", "超快自旋动力学", "非线性光学"]
 source_raw: "2025-2503.23735-altermagnetism-and-weak-ferromagnetism.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -54,16 +54,6 @@ review_status: "pending"
 - 原始材料：2025-2503.23735-altermagnetism-and-weak-ferromagnetism.md
 - 蒸馏时间：2026-10-17T10:51:59Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[压磁性]]
-- [[反常霍尔效应]]
-- [[反铁磁超快操控]]
-- [[强场超快]]
-- [[自旋分裂]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +64,19 @@ review_status: "pending"
 **适用边界**：摘要级；La₂CuO₄ 模型中弱铁磁畸变（CuO₆ 倾斜 DM 相互作用）的处理自洽性待核；spin splitting 是否给出 k-resolved 能带结构（与 ARPES 直接比较的前提）未明；压力/应变依赖与外延应变外推、SOC 强度对压磁性的影响未涉及；磁序光场翻转/淬灭的强度/频率窗口无理论估计。
 **代表作**：arXiv:2503.23735（Solovyev/Nikolaev/Tanaka）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[arpes]]
+- [[压磁性]]
+- [[反常霍尔效应]]
+- [[反铁磁超快操控]]
+- [[强场超快]]
+- [[相干声子]]
+- [[自旋分裂]]
+- [[自旋劈裂]]
+- [[超快自旋动力学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

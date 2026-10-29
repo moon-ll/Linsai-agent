@@ -2,9 +2,9 @@
 title: "2022-2203_10253-high-harmonic-spectroscopy-of-two-dimensional-materials"
 type: "papers"
 created: "2026-08-29T14:51:46Z"
-updated: "2026-10-23T18:55:53Z"
+updated: "2026-10-25T18:57:34Z"
 tags: []
-related: ["Corkum", "三步模型", "光致相变", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "Corkum", "TDDFT", "三步模型", "光致相变", "层间耦合", "强场驱动", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
 source_raw: "2022-2203.10253-high-harmonic-spectroscopy-of-two-dimensional-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -170,11 +170,19 @@ HHG 现象最早由 Ferray 等人在 1988 年于惰性气体中观察到，产�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Corkum]]
+- [[TDDFT]]
 - [[三步模型]]
 - [[光致相变]]
+- [[层间耦合]]
+- [[强场驱动]]
+- [[范德华异质结]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
 - [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
+- [[高次谐波光谱学]]
 <!-- /linsai-wikilinks -->

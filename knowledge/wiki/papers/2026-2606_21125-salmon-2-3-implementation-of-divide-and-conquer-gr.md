@@ -2,9 +2,9 @@
 title: "2026-2606_21125-salmon-2-3-implementation-of-divide-and-conquer-gr"
 type: "papers"
 created: "2026-08-29T17:02:41Z"
-updated: "2026-10-23T18:56:58Z"
+updated: "2026-10-25T19:03:55Z"
 tags: []
-related: ["光致相变", "强场超快", "莫尔超晶格", "高次谐波产生"]
+related: ["Berry 曲率", "TDDFT", "光致相变", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2026-2606.21125-salmon-2-3-implementation-of-divide-and-conquer-gr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,8 +103,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[TDDFT]]
 - [[光致相变]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

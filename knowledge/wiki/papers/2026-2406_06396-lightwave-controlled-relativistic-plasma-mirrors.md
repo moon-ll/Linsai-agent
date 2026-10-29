@@ -2,9 +2,9 @@
 title: "2026-2406_06396-lightwave-controlled-relativistic-plasma-mirrors"
 type: "papers"
 created: "2026-08-29T16:25:26Z"
-updated: "2026-09-28T04:59:20Z"
+updated: "2026-10-25T19:02:09Z"
 tags: []
-related: ["Lightwave-controlled relativistic plasma mirrors", "pump-probe", "三步模型", "强场超快", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Lightwave-controlled relativistic plasma mirrors", "pump-probe", "三步模型", "孤立阿秒脉冲", "强场电离", "强场超快", "强场驱动", "相干控制", "载波包络相位", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2406.06396-lightwave-controlled-relativistic-plasma-mirrors.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -202,17 +202,6 @@ CEP 依赖性可通过三步过程理解：
 
 - 蒸馏自全文（deep-read）：Marie Ouillé, Jaismeen Kaur, Zhao Cheng, Stefan Haessler, Rodrigo Lopez-Martens, "Lightwave-controlled relativistic plasma mirrors", arXiv:2406.06396v3, 2026
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Lightwave-controlled relativistic plasma mirrors]]
-- [[pump-probe]]
-- [[三步模型]]
-- [[强场超快]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -229,3 +218,21 @@ CEP 依赖性可通过三步过程理解：
 **适用边界**：页面提取限激光系统节（等离子体镜结果在后续）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2406.06396）；装置：LOA Salle Noire
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Lightwave-controlled relativistic plasma mirrors]]
+- [[pump-probe]]
+- [[三步模型]]
+- [[孤立阿秒脉冲]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[量子度规]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

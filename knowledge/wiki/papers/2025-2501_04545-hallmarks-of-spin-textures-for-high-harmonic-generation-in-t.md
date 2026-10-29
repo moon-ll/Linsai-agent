@@ -1,24 +1,18 @@
 ---
-
-
 title: "自旋纹理在二维材料高次谐波产生中的特征指纹"
 type: "papers"
 created: "2026-08-28T11:22:51Z"
-updated: "2026-09-26T04:58:33Z"
+updated: "2026-10-25T18:59:42Z"
 tags: ["高次谐波产生", "自旋纹理", "二维材料", "贝里曲率", "交变磁体", "强场超快探测"]
-related: ["2501.04545", "Berry曲率", "HHG自旋指纹", "general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "moiré强场探针", "交变磁体", "交变磁体HHG", "序参量超快读出", "拓扑绝缘体", "贝里曲率非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2501.04545", "Berry 曲率", "Berry曲率", "HHG自旋指纹", "general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "moiré强场探针", "交变磁体", "交变磁体HHG", "层间耦合", "序参量超快读出", "拓扑绝缘体", "贝里曲率非线性光学", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2501.04545-hallmarks-of-spin-textures-for-high-harmonic-generation-in-t.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:23Z"
 merged_from: ["wiki/papers/2501.04545.md"]
-
-
 ---
 
 # 自旋纹理在二维材料高次谐波产生中的特征指纹
@@ -133,23 +127,6 @@ merged_from: ["wiki/papers/2501.04545.md"]
 
 **7. 从二维到三维的推广**：Selection rules在二维体系推导，三维体系中的体态贡献、表面态与体态的干涉效应在真实材料（如Bi$_2$Se$_3$拓扑绝缘体）中可能主导HHG光谱，需在薄膜厚标定下验证理论预测的普适性。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2501.04545]]
-- [[Berry曲率]]
-- [[HHG自旋指纹]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[moiré强场探针]]
-- [[交变磁体]]
-- [[交变磁体HHG]]
-- [[序参量超快读出]]
-- [[拓扑绝缘体]]
-- [[贝里曲率非线性光学]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -171,3 +148,25 @@ merged_from: ["wiki/papers/2501.04545.md"]
 **适用边界**：数值计算忽略散射、假设无限弛豫时间；模型参数参考实验值但缺与具体材料的系统对比；C₂ 破缺而 Ω=0 的多带代数结构未系统分类；与 altermagnet（RuO₂ 薄膜）的联系为猜测性、无具体数值预测；选择定则在二维体系推导（三维体态/表面干涉未含）。
 **代表作**：Gabriele, Ortix, Cuoco & Forte, Hallmarks of spin textures for high-harmonic generation in two-dimensional materials（arXiv:2501.04545, PRB 112, 155421）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2501.04545]]
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[HHG自旋指纹]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[moiré强场探针]]
+- [[交变磁体]]
+- [[交变磁体HHG]]
+- [[层间耦合]]
+- [[序参量超快读出]]
+- [[拓扑绝缘体]]
+- [[贝里曲率非线性光学]]
+- [[量子几何]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

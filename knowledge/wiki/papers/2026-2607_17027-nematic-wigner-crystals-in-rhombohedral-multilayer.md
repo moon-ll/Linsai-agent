@@ -2,9 +2,9 @@
 title: "2026-2607_17027-nematic-wigner-crystals-in-rhombohedral-multilayer"
 type: "papers"
 created: "2026-08-29T17:13:43Z"
-updated: "2026-09-28T05:00:05Z"
+updated: "2026-10-25T19:04:19Z"
 tags: []
-related: ["强场超快", "贝里相位", "量子度规"]
+related: ["层间耦合", "强场超快", "强场驱动", "能谷极化", "谷极化", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2026-2607.17027-nematic-wigner-crystals-in-rhombohedral-multilayer.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -74,13 +74,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[贝里相位]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -100,3 +93,16 @@ digest_level: "fulltext"
 **适用边界**：无序未考虑（安德森固体 vs 真维格纳固体的区分、杂质对 nWC 取向钉扎）；零温局域稳定性（温度/量子涨落/非线性光场熔解未及）；单粒子图像为主（三叶费米面-量子几何-位移场的解析理解待建）；不稳定 nWC 指向的配对 WC/条纹相竞争未展开；实验识别依赖 STM 各向异性电荷分布或'向日葵'角度分辨输运退钉扎测量（未实现）。
 **代表作**：arXiv 2607.17027（R4G 向列维格纳晶体理论）。强场接口：偏振方向可调强场驱动 nWC 读高次谐波产率易轴/难轴依赖——非热读取向列序与能谷极化；THz 退钉扎与光致熔解的阿秒追踪为自然延伸。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[能谷极化]]
+- [[谷极化]]
+- [[贝里相位]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

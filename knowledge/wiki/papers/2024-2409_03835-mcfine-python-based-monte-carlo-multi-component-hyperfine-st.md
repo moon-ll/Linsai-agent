@@ -2,9 +2,9 @@
 title: "McFine: Python-based Monte-Carlo 多组分超精细结构拟合"
 type: "papers"
 created: "2026-10-05T18:52:51Z"
-updated: "2026-10-22T18:56:13Z"
+updated: "2026-10-24T04:56:27Z"
 tags: ["光谱拟合", "MCMC", "超精细结构", "多组分", "Python工具", "跨学科方法"]
-related: ["MCMC采样方法", "多组分谱线分解", "强场超快", "强场超快光谱", "贝叶斯光谱反演", "辐射转移模型", "高次谐波产生"]
+related: ["MCMC采样方法", "多组分谱线分解", "强场电离", "强场超快", "强场超快光谱", "贝叶斯光谱反演", "辐射转移模型", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2024-2409.03835-mcfine-python-based-monte-carlo-multi-component-hyperfine-st.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -110,9 +110,11 @@ review_status: "pending"
 
 - [[MCMC采样方法]]
 - [[多组分谱线分解]]
+- [[强场电离]]
 - [[强场超快]]
 - [[强场超快光谱]]
 - [[贝叶斯光谱反演]]
 - [[辐射转移模型]]
+- [[阿秒瞬态吸收]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Symmetry-Engineered Nonlinear Hall Response and Optical Response in Strained Monolayer Janus AsTeBr"
 type: "papers"
 created: "2026-09-29T10:53:42Z"
-updated: "2026-10-23T18:57:02Z"
+updated: "2026-10-25T19:04:20Z"
 tags: ["Janus单层", "应变工程", "贝里曲率偶极", "非线性霍尔效应", "对称性破缺", "强场超快相关"]
-related: ["Janus材料", "key-transient-quantum-phase-optical-20260726", "二次谐波产生", "对称性工程", "强场超快", "瞬态量子相干光学探测", "贝里曲率偶极", "非线性霍尔响应", "高次谐波产生"]
+related: ["Berry curvature dipole", "Janus材料", "key-transient-quantum-phase-optical-20260726", "二次谐波产生", "对称性工程", "强场超快", "强场驱动", "相干声子", "瞬态量子相干光学探测", "贝里曲率偶极", "非线性光学", "非线性霍尔响应", "高次谐波产生"]
 source_raw: "2026-2607.17385-symmetry-engineered-nonlinear-hall-response-and-optical-resp.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -74,13 +74,17 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry curvature dipole]]
 - [[Janus材料]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[二次谐波产生]]
 - [[对称性工程]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[相干声子]]
 - [[瞬态量子相干光学探测]]
 - [[贝里曲率偶极]]
+- [[非线性光学]]
 - [[非线性霍尔响应]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

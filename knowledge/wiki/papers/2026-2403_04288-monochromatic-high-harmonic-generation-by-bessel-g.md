@@ -2,9 +2,9 @@
 title: "2026-2403_04288-monochromatic-high-harmonic-generation-by-bessel-g"
 type: "papers"
 created: "2026-08-29T15:03:39Z"
-updated: "2026-09-28T04:59:19Z"
+updated: "2026-10-24T10:59:13Z"
 tags: []
-related: ["交变磁体", "相位匹配", "莫尔超晶格", "高次谐波产生"]
+related: ["交变磁体", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2026-2403.04288-monochromatic-high-harmonic-generation-by-bessel-g.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,14 +106,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -130,3 +122,14 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法开头（气体周期参数与单色性结果在后续）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2403.04288）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

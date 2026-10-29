@@ -2,9 +2,9 @@
 title: "双频驱动绕过共面反铁磁体自旋劈裂宇称限制"
 type: "papers"
 created: "2026-09-29T04:52:30Z"
-updated: "2026-09-29T04:58:10Z"
+updated: "2026-10-26T10:58:58Z"
 tags: ["Floquet工程", "反铁磁自旋电子学", "双频驱动", "Berry曲率", "MnPS3候选体系", "宇称选择定则"]
-related: ["MnPS3", "Rashba型自旋劈裂", "arpes", "general-berry-mnps3-rashba-20260816", "共面反铁磁体自旋劈裂", "双色场Floquet调控", "宇称禁戒解除", "强场超快"]
+related: ["Berry 曲率", "MnPS3", "Rashba型自旋劈裂", "arpes", "general-berry-mnps3-rashba-20260816", "共面反铁磁体自旋劈裂", "双色场Floquet调控", "宇称禁戒解除", "强场超快", "自旋劈裂", "自旋泵浦", "非线性光学"]
 source_raw: "2026-2607.27335-parity-selective-spin-splitting-in-coplanar-antiferromagnets.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -108,18 +108,6 @@ Yarmohammadi 他们这一招关键在 **ω–nω 双频驱动打破了单频情�
 - 关联 proposal：general-berry-mnps3-rashba-20260816
 - 评分（deepxiv）：0.96
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[Rashba型自旋劈裂]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[共面反铁磁体自旋劈裂]]
-- [[双色场Floquet调控]]
-- [[宇称禁戒解除]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -136,3 +124,20 @@ Yarmohammadi 他们这一招关键在 **ω–nω 双频驱动打破了单频情�
 **适用边界**：摘要级页面且 abstract 字段为空（本页自注'严格基于一句话做精读'），具体材料体系、驱动场强、微扰阶数、是否含 SOC 均未给出、不虚构；'非对称自旋结构'是动量空间劈裂还是实空间密度非对称未区分；n 的取值决定微扰阶数与适用区间（仅 n=2 则可推广性存疑）；理想共面 AFM 模型与 MnPS3 类 zigzag Ising-like 真实磁基态的对应需小心处理；Floquet 加热效应在 AFM 自旋波 gap（THz-meV 尺度）下预期可容忍但未定量。
 **代表作**：Yarmohammadi 等，双频驱动绕过共面反铁磁体自旋劈裂宇称限制（arXiv:2607.27335，deepxiv 评分 0.96）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[Rashba型自旋劈裂]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[共面反铁磁体自旋劈裂]]
+- [[双色场Floquet调控]]
+- [[宇称禁戒解除]]
+- [[强场超快]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

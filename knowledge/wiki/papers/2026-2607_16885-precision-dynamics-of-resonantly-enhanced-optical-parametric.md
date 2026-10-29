@@ -2,9 +2,9 @@
 title: "Precision dynamics of resonantly enhanced optical parametric amplifiers —— 论文精读笔记"
 type: "papers"
 created: "2026-09-28T04:54:07Z"
-updated: "2026-09-28T05:00:05Z"
+updated: "2026-10-26T10:58:55Z"
 tags: ["腔增强OPO", "光学参量放大", "压缩光", "精密动力学", "引力波", "强场超快"]
-related: ["BSV-driven HHG", "光学参量振荡器(OPO)", "压缩态光场", "强场超快", "相位匹配", "腔增强技术", "自由光谱区"]
+related: ["BSV-driven HHG", "general-bsv-driven-hhg-quantum-20260726", "光学参量振荡器(OPO)", "压缩态", "压缩态光场", "强场超快", "相位匹配", "腔增强技术", "自由光谱区"]
 source_raw: "2026-2607.16885-precision-dynamics-of-resonantly-enhanced-optical-parametric.md"
 growth_stage: "seedling"
 confidence: 0.45
@@ -68,17 +68,6 @@ LIGO 要求压缩光在音频带（10 Hz – 10 kHz）噪声抑制达到十几 d
 - 蒸馏时间：2026-09-28T04:54:07Z
 - 备注：原始材料未提供 abstract 字段，未提供 PDF；如需实质精读请回到 arXiv 拉全文。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV-driven HHG]]
-- [[光学参量振荡器(OPO)]]
-- [[压缩态光场]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[腔增强技术]]
-- [[自由光谱区]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +78,17 @@ LIGO 要求压缩光在音频带（10 Hz – 10 kHz）噪声抑制达到十几 d
 **适用边界**：题录级薄页（摘要级元数据、abstract 为空、unread、confidence 0.45），'中等衰减率'参数边界、FSR 修正公式形式、是否依赖稳态 CW 泵浦、有无实验数据均未核实、本卡不虚构；对脉冲泵浦（飞秒 BSV 场景）的外推性开放。
 **代表作**：Evan D. Hall（LIGO，arXiv 2607.16885，2026）。对 BSV 驱动 HHG 课题的警示：从脉冲 BSV 频谱反推高次谐波量子态时，OPA/OPO 腔传递函数的未计及结构（FSR 附近频响）会污染光子统计反演——量子统计建模前须先核。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-driven HHG]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[光学参量振荡器(OPO)]]
+- [[压缩态]]
+- [[压缩态光场]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[腔增强技术]]
+- [[自由光谱区]]
+<!-- /linsai-wikilinks -->

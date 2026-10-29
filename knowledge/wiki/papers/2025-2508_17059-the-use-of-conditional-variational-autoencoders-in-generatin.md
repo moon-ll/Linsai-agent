@@ -2,9 +2,9 @@
 title: "2025-2508_17059-the-use-of-conditional-variational-autoencoders-in-generatin"
 type: "papers"
 created: "2026-09-26T13:53:12Z"
-updated: "2026-10-03T10:55:33Z"
+updated: "2026-10-26T18:54:56Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "截止定律"]
+related: ["TDSE", "key-transient-quantum-phase-optical-20260726", "强场超快", "截止定律", "贝叶斯反演", "载波包络相位", "量子几何"]
 source_raw: "2025-2508.17059-the-use-of-conditional-variational-autoencoders-in-generatin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,7 +101,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDSE]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]
 - [[截止定律]]
+- [[贝叶斯反演]]
+- [[载波包络相位]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2410_07341-control-of-chirality-and-directionality-of-nonlinear-metasur"
 type: "papers"
 created: "2026-08-29T11:28:45Z"
-updated: "2026-10-23T18:56:08Z"
+updated: "2026-10-25T18:59:00Z"
 tags: []
-related: ["Berry曲率", "二次谐波产生", "强场超快", "相位匹配", "莫尔超晶格", "贝里相位"]
+related: ["Berry曲率", "二次谐波产生", "层间耦合", "强场超快", "强场驱动", "扭转电子学", "相位匹配", "莫尔超晶格", "谷极化", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2024-2410.07341-control-of-chirality-and-directionality-of-nonlinear-metasur.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,8 +92,14 @@ digest_level: "fulltext"
 
 - [[Berry曲率]]
 - [[二次谐波产生]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[扭转电子学]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[谷极化]]
 - [[贝里相位]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

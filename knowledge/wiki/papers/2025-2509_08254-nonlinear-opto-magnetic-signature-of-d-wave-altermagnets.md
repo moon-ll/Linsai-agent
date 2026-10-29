@@ -2,9 +2,9 @@
 title: "2025-2509_08254-nonlinear-opto-magnetic-signature-of-d-wave-altermagnets"
 type: "papers"
 created: "2026-08-29T02:22:07Z"
-updated: "2026-09-28T04:59:02Z"
+updated: "2026-10-26T10:57:36Z"
 tags: []
-related: ["2509.08254", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "莫尔超晶格", "贝里相位"]
+related: ["2509.08254", "CrSb", "HHG选择定则", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2025-2509.08254-nonlinear-opto-magnetic-signature-of-d-wave-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,10 +121,16 @@ merged_from: ["wiki/papers/2509.08254.md"]
 ## 关联概念
 
 - [[2509.08254]]
+- [[CrSb]]
+- [[HHG选择定则]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

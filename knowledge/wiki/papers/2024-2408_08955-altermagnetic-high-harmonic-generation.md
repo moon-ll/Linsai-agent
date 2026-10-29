@@ -1,22 +1,16 @@
 ---
-
-
 title: "交变磁性高次谐波产生（Altermagnetic High Harmonic Generation）精读笔记"
 type: "papers"
 created: "2026-08-15T20:44:23Z"
-updated: "2026-09-26T04:58:17Z"
+updated: "2026-10-26T10:56:48Z"
 tags: ["交变磁性", "高次谐波产生", "固体HHG", "超快自旋电子学", "非线性光学", "序参量超快读出"]
-related: ["2408.08955", "Altermagnetic high harmonic generation", "altermagnetism", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反铁磁超快动力学", "固体高次谐波", "对称性选择定则", "广义序参量读出方案", "强场超快", "自旋分辨光谱", "高次谐波产生"]
+related: ["2408.08955", "Altermagnetic high harmonic generation", "CrSb", "altermagnetism", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反铁磁超快动力学", "固体高次谐波", "对称性选择定则", "广义序参量读出方案", "强场超快", "自旋分辨光谱", "自旋劈裂", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2408.08955-altermagnetic-high-harmonic-generation.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 交变磁性高次谐波产生（Altermagnetic High Harmonic Generation）精读笔记
@@ -61,22 +55,6 @@ review_status: "pending"
 - 原始材料：2024-2408.08955-altermagnetic-high-harmonic-generation.md
 - 蒸馏时间：2026-08-15T20:44:23Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2408.08955]]
-- [[Altermagnetic high harmonic generation]]
-- [[altermagnetism]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[反铁磁超快动力学]]
-- [[固体高次谐波]]
-- [[对称性选择定则]]
-- [[广义序参量读出方案]]
-- [[强场超快]]
-- [[自旋分辨光谱]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +71,23 @@ review_status: "pending"
 **适用边界**：摘要级页面（本页自注'方法亮点部分有推测成分，待全文核实'），信号量级、驱动参数预言、候选材料清单均未给出、不虚构；自旋依赖结构是偏振/螺旋度可分还是仅理论电流分解可分未确认（决定实验可行性）；很可能为静态单时刻响应预言，HHG 读出超快退磁/自旋翻转/序参量重建的动力学空白；HHG 阈值场强下交变磁序的热载荷/相变/损伤稳健性未知；谱结构与其他对称破缺相（弱铁磁分量/结构不对称）的混淆需排除性对照。
 **代表作**：Leeb, Šmejkal, Werner 等, Altermagnetic High Harmonic Generation（arXiv:2408.08955，2024，deepxiv 0.95）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2408.08955]]
+- [[Altermagnetic high harmonic generation]]
+- [[CrSb]]
+- [[altermagnetism]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[反铁磁超快动力学]]
+- [[固体高次谐波]]
+- [[对称性选择定则]]
+- [[广义序参量读出方案]]
+- [[强场超快]]
+- [[自旋分辨光谱]]
+- [[自旋劈裂]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "强场超快脉冲下的共振X射线散射理论"
 type: "papers"
 created: "2026-08-28T12:37:50Z"
-updated: "2026-09-28T04:58:23Z"
+updated: "2026-10-25T18:58:35Z"
 tags: ["共振X射线散射", "含时薛定谔方程", "XFEL", "强场理论", "弹性-荧光干涉", "阿秒科学"]
-related: ["2406.1962", "FROG", "Rayleigh-Raman干涉", "TDSE", "attosecond streaking", "core-hole dynamics", "general-attosecond-streaking-20260822", "resonant scattering", "强场超快", "自由电子激光", "高次谐波产生"]
+related: ["2406.1962", "FROG", "Rayleigh-Raman干涉", "TDDFT", "TDSE", "attosecond streaking", "core-hole dynamics", "general-attosecond-streaking-20260822", "resonant scattering", "强场电离", "强场超快", "自由电子激光", "高次谐波产生"]
 source_raw: "2024-2406.1962-theory-of-resonant-x-ray-scattering-with-ultrafast-intense-p.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -203,11 +203,13 @@ X射线自由电子激光（XFEL）的发展使得产生能量高达数百微焦
 - [[2406.1962]]
 - [[FROG]]
 - [[Rayleigh-Raman干涉]]
+- [[TDDFT]]
 - [[TDSE]]
 - [[attosecond streaking]]
 - [[core-hole dynamics]]
 - [[general-attosecond-streaking-20260822]]
 - [[resonant scattering]]
+- [[强场电离]]
 - [[强场超快]]
 - [[自由电子激光]]
 - [[高次谐波产生]]

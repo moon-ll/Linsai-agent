@@ -1,20 +1,16 @@
 ---
-
 title: "Strain 作为交变磁体 CrSb 中的拓扑选择器"
 type: "papers"
 created: "2026-09-27T10:52:20Z"
-updated: "2026-09-27T10:54:56Z"
+updated: "2026-10-25T19:02:33Z"
 tags: ["交变磁体", "拓扑半金属", "应变工程", "Weyl/Dirac/三重态费米子", "强场超快光学", "DFT-U计算"]
-related: ["Weyl semimetal", "altermagnetism", "arpes", "general-order-parameter-ultrafast-readout-20260727", "strain-engineering", "ultrafast topological readout", "交变磁体", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "CrSb", "Weyl semimetal", "altermagnetism", "arpes", "general-order-parameter-ultrafast-readout-20260727", "strain-engineering", "ultrafast topological readout", "交变磁体", "强场超快", "强场超快探测", "强场高次谐波", "相干声子", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.15916-strain-as-a-topological-selector-in-altermagnetic-crsb.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Strain 作为交变磁体 CrSb 中的拓扑选择器
@@ -55,20 +51,6 @@ review_status: "pending"
 - arXiv: 2601.15916（Giri, Ganguli, 2026）
 - 蒸馏时间：2026-09-27T10:52:20Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Weyl semimetal]]
-- [[altermagnetism]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[strain-engineering]]
-- [[ultrafast topological readout]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +61,24 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（arXiv:2601.15916）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[Weyl semimetal]]
+- [[altermagnetism]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[strain-engineering]]
+- [[ultrafast topological readout]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[强场高次谐波]]
+- [[相干声子]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

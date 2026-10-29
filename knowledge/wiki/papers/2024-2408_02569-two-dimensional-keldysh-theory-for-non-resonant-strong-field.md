@@ -2,9 +2,9 @@
 title: "2024-2408_02569-two-dimensional-keldysh-theory-for-non-resonant-strong-field"
 type: "papers"
 created: "2026-08-29T06:07:12Z"
-updated: "2026-09-28T04:58:26Z"
+updated: "2026-10-26T10:56:46Z"
 tags: []
-related: ["2408.02569", "general-quantum-geometry-inversion-20260726", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["2408.02569", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2024-2408.02569-two-dimensional-keldysh-theory-for-non-resonant-strong-field.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,16 +130,6 @@ merged_from: ["wiki/papers/2408.02569.md"]
 
 论文指出了多项开放问题和潜在改进方向。首先，在理论精度方面，作者承认二维 Keldysh 公式仍有提升空间——可引入两个鞍点干涉效应（已在 3D KLD 中被证明能改善带边附近的双光子预测）、对电离振幅进行数值评估（避免鞍点和小动量近似），以及使用更真实的能带结构替代 Kane 或抛物线色散。其次，论文的计算未考虑自旋简并（spin degeneracy）的全处理，虽然对 MoS₂ 使用了 2× 的谷简并度因子，但对自旋劈裂的处理仍有简化。更广泛地说，该理论目前仅适用于法向入射和线性极化光的情形，对斜入射或椭圆极化的推广尚需进一步工作。在物理机制层面，作者注意到二维与三维速率比在通道关闭处出现的尖峰（spikes）其衰减行为尚缺乏完整理解，值得未来深入研究。最后，从应用角度看，该理论框架有望广泛应用于强场-二维材料相互作用的各类现象，包括但不限于二维材料中的 HHG、光场驱动的隧穿、谷极化超快操控以及二维材料的激光损伤阈值工程。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2408.02569]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -161,3 +151,20 @@ merged_from: ["wiki/papers/2408.02569.md"]
 **适用边界**：鞍点近似忽略双鞍点干涉（带边附近 MPI 高估）；小动量近似；Kane/抛物色散（真实能带可减小远离带边低估）；不含激子与库仑相互作用（共振/近带边区显著）；仅法向入射线偏振（斜入射/椭偏/谷自旋选择定则未含）；自旋劈裂简化处理。
 **代表作**：Her et al., Two-dimensional Keldysh theory for non-resonant strong-field ionization of monolayer 2D materials（arXiv:2408.02569）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2408.02569]]
+- [[Berry 曲率]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

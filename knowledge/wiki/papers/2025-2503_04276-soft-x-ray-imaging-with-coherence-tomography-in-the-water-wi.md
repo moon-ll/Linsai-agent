@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2503_04276-soft-x-ray-imaging-with-coherence-tomography-in-the-water-wi"
 type: "papers"
 created: "2026-08-29T13:33:52Z"
-updated: "2026-09-26T04:58:37Z"
+updated: "2026-10-24T10:57:30Z"
 tags: []
-related: ["强场超快"]
+related: ["层间耦合", "强场超快", "强场驱动"]
 source_raw: "2025-2503.04276-soft-x-ray-imaging-with-coherence-tomography-in-the-water-wi.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # Soft X-ray imaging with coherence tomography in the water window spectral range using high-harmonic generation
@@ -142,11 +138,6 @@ HHG 已成为出色的 EUV（极紫外）纳米尺度成像光源，具备高空
 ## 来源
 - 蒸馏自全文（deep-read），arXiv:2503.04276v1，2025-03-06
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -165,3 +156,11 @@ HHG 已成为出色的 EUV（极紫外）纳米尺度成像光源，具备高空
 **适用边界**：页面提取限源与样品节（成像重建算法与分辨率数值在后续小节）；无限薄近似类简化视断层模型适用性；水窗通量仍限短曝光。
 **代表作**：本文（arXiv:2503.04276）；激光链：TRUMPF Dira 500-10 + Fastlite OPCPA
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

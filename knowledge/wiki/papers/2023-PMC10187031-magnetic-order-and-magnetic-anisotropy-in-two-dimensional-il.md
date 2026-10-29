@@ -2,9 +2,9 @@
 title: "Magnetic order and magnetic anisotropy in two-dimensional ilmenenes"
 type: "papers"
 created: "2026-09-28T18:52:45Z"
-updated: "2026-09-28T18:53:49Z"
+updated: "2026-10-25T18:57:54Z"
 tags: ["2D磁体", "反铁磁半导体", "磁各向异性", "DFT计算", "ilmenene"]
-related: ["Berry曲率", "MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "强场超快自旋动力学"]
+related: ["Berry 曲率", "Berry曲率", "MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "强场超快自旋动力学", "强场驱动", "超快自旋动力学"]
 source_raw: "2023-PMC10187031-magnetic-order-and-magnetic-anisotropy-in-two-dimensional-il.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -53,17 +53,6 @@ review_status: "pending"
 - 原始材料：2023-PMC10187031-magnetic-order-and-magnetic-anisotropy-in-two-dimensional-il.md
 - 蒸馏时间：2026-09-28T18:52:45Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[强场超快自旋动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +69,18 @@ review_status: "pending"
 **适用边界**：摘要级信息（abstract 为空）：MAE 数值、磁矩、奈尔温度、易轴方向、是否含 SOC、k 收敛测试均不可得，不虚构；800 eV + 4×4×1 偏粗设置，MAE 类计算通常需更密 k 采样。
 **代表作**：2D ilmenenes 磁性 DFT（本文，摘要级，PMC10187031）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[强场超快自旋动力学]]
+- [[强场驱动]]
+- [[超快自旋动力学]]
+<!-- /linsai-wikilinks -->

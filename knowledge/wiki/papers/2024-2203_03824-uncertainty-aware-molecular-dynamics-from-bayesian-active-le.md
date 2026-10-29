@@ -2,9 +2,9 @@
 title: "SiC 的不确定性感知分子动力学：贝叶斯主动学习捕获闪锌矿→岩盐相变"
 type: "papers"
 created: "2026-10-18T12:01:01Z"
-updated: "2026-10-23T18:55:56Z"
+updated: "2026-10-25T18:57:57Z"
 tags: ["贝叶斯力场", "主动学习", "SiC", "高压相变", "热输运", "原子簇展开", "稀疏高斯过程", "deepxiv-论文库"]
-related: ["不确定性量化", "强场超快", "机器学习势函数", "瞬态量子相变", "瞬态量子相变光学", "高压凝聚态"]
+related: ["TDDFT", "不确定性量化", "强场超快", "机器学习势函数", "瞬态量子相变", "瞬态量子相变光学", "高压凝聚态"]
 source_raw: "2024-2203.03824-uncertainty-aware-molecular-dynamics-from-bayesian-active-le.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -69,6 +69,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDDFT]]
 - [[不确定性量化]]
 - [[强场超快]]
 - [[机器学习势函数]]

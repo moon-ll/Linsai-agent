@@ -1,25 +1,19 @@
 ---
-
-
 title: "Complex-gate all-optical frequency-resolved optical gating for ultrabroadband isolated attosecond pulse characterization"
 type: "papers"
 created: "2026-09-04T04:53:47Z"
-updated: "2026-09-26T05:00:36Z"
+updated: "2026-10-25T19:05:04Z"
 tags: ["阿秒科学", "FROG", "强场近似", "高次谐波", "中红外驱动", "孤立阿秒脉冲", "脉冲表征"]
-related: ["2608.30516", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "三步模型", "亚周期驱动", "全光学频率分辨光学开关", "强场近似", "电离诱导幅度调制", "阿秒啁啾", "高次谐波产生"]
+related: ["2608.30516", "FROG", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "三步模型", "亚周期驱动", "全光学频率分辨光学开关", "孤立阿秒脉冲", "强场近似", "电离诱导幅度调制", "阿秒啁啾", "阿秒科学", "阿秒脉冲串", "高次谐波产生"]
 source_raw: "2026-2608.30516-complex-gate-all-optical-frequency-resolved-optica.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
+digest_level: "abstract"
 updated_at: "2026-09-25T15:44:07Z"
 merged_from: ["wiki/papers/2608.30516.md"]
-
-
 ---
 
 # Complex-gate all-optical frequency-resolved optical gating for ultrabroadband isolated attosecond pulse characterization
@@ -120,21 +114,6 @@ merged_from: ["wiki/papers/2608.30516.md"]
 
 **来源**：[arXiv:2608.30516 — Complex-gate all-optical frequency-resolved optical gating for ultrabroadband isolated attosecond pulse characterization](https://arxiv.org/abs/2608.30516)，Xia, Nishimiya, Dong, Fu, Takahashi，提交于 2026-08-31（RIKEN / 日本 MEXT Q-LEAP 资助）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.30516]]
-- [[FROG]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[三步模型]]
-- [[亚周期驱动]]
-- [[全光学频率分辨光学开关]]
-- [[强场近似]]
-- [[电离诱导幅度调制]]
-- [[阿秒啁啾]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -155,3 +134,23 @@ merged_from: ["wiki/papers/2608.30516.md"]
 **适用边界**：整体建立在 SFA 上（忽略库仑势、激发态贡献、多电子关联）；复值门反演的唯一性未评估（无广义交叉验证/bootstrapping）；幅度调制与电离耗尽的区分未明确；atto-chirp 的 intrinsic vs macroscopic 来源未分离。
 **代表作**：RIKEN 2.26 µm 氩气 AO-FROG 实验（本文）；方法原型 Okino et al. 2020 AO-FROG。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.30516]]
+- [[FROG]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[三步模型]]
+- [[亚周期驱动]]
+- [[全光学频率分辨光学开关]]
+- [[孤立阿秒脉冲]]
+- [[强场近似]]
+- [[电离诱导幅度调制]]
+- [[阿秒啁啾]]
+- [[阿秒科学]]
+- [[阿秒脉冲串]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

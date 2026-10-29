@@ -2,9 +2,9 @@
 title: "Many-body enhancement of high-harmonic generation in monolayer MoS2"
 type: "papers"
 created: "2026-10-04T10:51:30Z"
-updated: "2026-10-11T04:53:52Z"
+updated: "2026-10-26T04:57:11Z"
 tags: ["high-harmonic-generation", "MoS2", "many-body-physics", "excitonic-effects", "Berry-curvature", "TD-aGW", "strong-field-ultrafast", "2D-materials"]
-related: ["2407.16350", "2D-material-HHG", "Berry-curvature-anomalous-velocity", "even-harmonic-generation", "exciton-HHG-coupling", "general-mos2-20260905", "non-equilibrium-Green-function", "sub-cycle-dynamics", "强场超快", "高次谐波产生"]
+related: ["2407.16350", "2D-material-HHG", "Berry 曲率", "Berry-curvature-anomalous-velocity", "TDDFT", "even-harmonic-generation", "exciton-HHG-coupling", "general-mos2-20260905", "non-equilibrium-Green-function", "sub-cycle-dynamics", "反常速度", "含时密度泛函", "强场超快", "高次谐波产生"]
 source_raw: "2024-2407.16350-many-body-enhancement-of-high-harmonic-generation-in-monolay.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -100,12 +100,16 @@ BCS理论自提出以来，许多实验尝试用连续辐照提升临界电流�
 
 - [[2407.16350]]
 - [[2D-material-HHG]]
+- [[Berry 曲率]]
 - [[Berry-curvature-anomalous-velocity]]
+- [[TDDFT]]
 - [[even-harmonic-generation]]
 - [[exciton-HHG-coupling]]
 - [[general-mos2-20260905]]
 - [[non-equilibrium-Green-function]]
 - [[sub-cycle-dynamics]]
+- [[反常速度]]
+- [[含时密度泛函]]
 - [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

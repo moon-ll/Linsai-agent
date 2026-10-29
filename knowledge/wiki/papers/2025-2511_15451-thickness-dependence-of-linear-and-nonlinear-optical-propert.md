@@ -2,9 +2,9 @@
 title: "3R-MoS₂ 多层膜线性与非线性光学性质的厚度依赖"
 type: "papers"
 created: "2026-10-23T04:54:07Z"
-updated: "2026-10-23T04:55:24Z"
+updated: "2026-10-25T19:01:33Z"
 tags: ["3R-MoS₂", "非线性光学", "二次谐波", "三次谐波", "厚度测量"]
-related: ["二维材料", "强场超快", "强场超快光学", "法布里-珀罗干涉", "相位匹配"]
+related: ["二维材料", "强场超快", "强场超快光学", "法布里-珀罗干涉", "相位匹配", "非线性光学"]
 source_raw: "2025-2511.15451-thickness-dependence-of-linear-and-nonlinear-optical-propert.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -89,15 +89,6 @@ review_status: "pending"
 - 原始材料：2025-2511.15451-thickness-dependence-of-linear-and-nonlinear-optical-propert.md
 - 蒸馏时间：2026-10-23T04:54:07Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[二维材料]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[法布里-珀罗干涉]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -114,3 +105,14 @@ review_status: "pending"
 **适用边界**：摘要级：峰位对波长/偏振/入射角/基底的依赖未给；谐波增强需区分本征 χ⁽²⁾/χ⁽³⁾ 变化与 F-P 腔相干因子；无损判据的检测极限/分辨率/重复性未验证；强场激发下的热效应与损伤未评估。
 **代表作**：3R-MoS₂ 多层膜线性与非线性光学性质的厚度依赖（arXiv:2511.15451, 2025）
 *方法卡回补 2026-10-23*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[二维材料]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[法布里-珀罗干涉]]
+- [[相位匹配]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

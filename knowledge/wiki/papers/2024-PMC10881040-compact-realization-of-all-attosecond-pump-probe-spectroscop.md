@@ -2,9 +2,9 @@
 title: "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop"
 type: "papers"
 created: "2026-09-27T00:32:08Z"
-updated: "2026-10-17T10:53:49Z"
+updated: "2026-10-24T10:57:06Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "general-quantum-geometry-inversion-20260726", "pump-probe", "强场超快", "自由电子激光", "量子几何反演", "高次谐波产生"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "general-quantum-geometry-inversion-20260726", "pump-probe", "强场超快", "自由电子激光", "量子几何", "量子几何反演", "阿秒科学", "高次谐波产生"]
 source_raw: "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,6 +83,8 @@ digest_level: "abstract"
 - [[pump-probe]]
 - [[强场超快]]
 - [[自由电子激光]]
+- [[量子几何]]
 - [[量子几何反演]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

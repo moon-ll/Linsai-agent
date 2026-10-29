@@ -2,9 +2,9 @@
 title: "Circular phonon dichroism in d-wave altermagnets"
 type: "papers"
 created: "2026-09-29T18:55:31Z"
-updated: "2026-10-10T10:54:43Z"
+updated: "2026-10-26T10:58:57Z"
 tags: ["altermagnet", "phonon-dichroism", "Néel-vector-readout", "2D-magnetism", "ultrafast-probe"]
-related: ["Néel-order", "altermagnetism", "circular-dichroism", "finite-momentum-phonon", "general-order-parameter-ultrafast-readout-20260727", "nonlinear-optics", "ultrafast-magnetism", "交变磁体", "强场超快", "自由电子激光"]
+related: ["Néel-order", "altermagnetism", "circular-dichroism", "finite-momentum-phonon", "general-order-parameter-ultrafast-readout-20260727", "nonlinear-optics", "ultrafast-magnetism", "交变磁体", "圆二色性", "强场超快", "强场驱动", "磁振子-声子耦合", "自旋劈裂", "自由电子激光"]
 source_raw: "2026-2607.21221-circular-phonon-dichroism-in-d-wave-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -75,6 +75,10 @@ review_status: "pending"
 - [[nonlinear-optics]]
 - [[ultrafast-magnetism]]
 - [[交变磁体]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[磁振子-声子耦合]]
+- [[自旋劈裂]]
 - [[自由电子激光]]
 <!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_06051-disentangling-high-harmonic-generation-from-surfac"
 type: "papers"
 created: "2026-08-29T16:07:48Z"
-updated: "2026-09-26T04:59:46Z"
+updated: "2026-10-26T04:58:22Z"
 tags: []
-related: ["2602.16454", "2604.06051", "Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator", "Edge states and quantum optical high-harmonic generation from topological insulators", "MnPS3", "强场超快", "拓扑绝缘体"]
+related: ["2602.16454", "2604.06051", "Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator", "Edge states and quantum optical high-harmonic generation from topological insulators", "MnPS3", "Weyl semimetal", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2026-2604.06051-disentangling-high-harmonic-generation-from-surfac.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:27Z"
 merged_from: ["wiki/papers/2604.06051.md"]
-
-
 ---
 
 # Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator
@@ -185,17 +181,6 @@ Gap: 3D 拓扑绝缘体(TI)体绝缘但表面导电(拓扑表面态 TSS), HHG �
 - [arXiv 2604.06051](https://arxiv.org/abs/2604.06051)
 - 导入自 hermes 深度分析（2026-08-24T04:40:07Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2602.16454]]
-- [[2604.06051]]
-- [[Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator]]
-- [[Edge states and quantum optical high-harmonic generation from topological insulators]]
-- [[MnPS3]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -213,3 +198,21 @@ Gap: 3D 拓扑绝缘体(TI)体绝缘但表面导电(拓扑表面态 TSS), HHG �
 **适用边界**：页面提取限样品与装置（体/表面解离结果在正文）。
 **代表作**：本文（arXiv:2604.06051）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.16454]]
+- [[2604.06051]]
+- [[Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator]]
+- [[Edge states and quantum optical high-harmonic generation from topological insulators]]
+- [[MnPS3]]
+- [[Weyl semimetal]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[拓扑表面态]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

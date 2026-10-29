@@ -2,9 +2,9 @@
 title: "Layer thickness dependent band gap of MBE grown single- to few-layer MoS2"
 type: "papers"
 created: "2026-10-11T12:03:56Z"
-updated: "2026-10-11T12:05:52Z"
+updated: "2026-10-24T11:00:17Z"
 tags: ["papers", "MoS2", "MBE", "STM/STS", "band-gap-engineering", "2D-semiconductor", "deepxiv-论文库"]
-related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "层间耦合", "强场超快"]
 source_raw: "2026-2605.13637-layer-thickness-dependent-band-gap-of-mbe-grown-single-to-fe.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -50,12 +50,6 @@ review_status: "pending"
 - arXiv ID：2605.13637
 - 蒸馏时间：2026-10-11T12:03:56Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +70,11 @@ review_status: "pending"
 **适用边界**：摘要级来源，2/3/4 层逐层数值、K/Γ 分裂能、dI/dV 谱条件（温度/偏压）未给出；'5 层 < 体相'反常的原因（衬底电荷转移 vs STS 表观带隙偏差）未判；STS 准粒子带隙与光学带隙差即激子结合能，用于 HHG 阈值模拟时须区分；金属衬底结论向绝缘衬底的可转移性未讨论；score_deepxiv 0.91。
 **代表作**：arXiv:2605.13637 (2026), Layer thickness dependent band gap of MBE grown single- to few-layer MoS2
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[层间耦合]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

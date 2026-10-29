@@ -2,9 +2,9 @@
 title: "2024-2410_02973-resolving-polarization-switching-pathways-of-sliding-ferroel"
 type: "papers"
 created: "2026-08-29T12:03:15Z"
-updated: "2026-09-28T04:58:29Z"
+updated: "2026-10-25T18:58:57Z"
 tags: []
-related: ["莫尔超晶格", "贝里相位"]
+related: ["层间耦合", "强场驱动", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2024-2410.02973-resolving-polarization-switching-pathways-of-sliding-ferroel.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -125,6 +125,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[层间耦合]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

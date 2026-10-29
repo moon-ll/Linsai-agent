@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_18439-coherent-control-of-interlayer-sliding-via-light-induced-she"
 type: "papers"
 created: "2026-08-29T08:12:55Z"
-updated: "2026-09-26T04:58:49Z"
+updated: "2026-10-24T10:58:00Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "相干控制"]
 source_raw: "2025-2506.18439-coherent-control-of-interlayer-sliding-via-light-induced-she.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -59,11 +55,6 @@ digest_level: "abstract"
   - 原始材料：2025-2506.18439-coherent-control-of-interlayer-sliding-via-light-induced-she.md
   - 蒸馏时间：2026-08-29T08:11:51Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -74,3 +65,10 @@ digest_level: "abstract"
 
 **适用边界**：摘要级来源（digest_level=abstract）：材料体系、THz 脉冲参数（中心频率/脉宽/能量密度/偏振）、翻转比例与循环稳定性均未知，需读全文补齐；剪切声子驱动机制归属（位移型/Raman 型/非谐耦合型）未定。不为凑格式虚构参数。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[相干控制]]
+<!-- /linsai-wikilinks -->

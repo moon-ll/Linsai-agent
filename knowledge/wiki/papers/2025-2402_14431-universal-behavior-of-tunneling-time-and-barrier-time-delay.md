@@ -2,9 +2,9 @@
 title: "阿秒时钟中隧穿时间普适行为与势垒时间延迟的去耦"
 type: "papers"
 created: "2026-10-16T04:52:53Z"
-updated: "2026-10-16T04:59:09Z"
+updated: "2026-10-24T04:56:53Z"
 tags: ["attoclock", "tunneling-time", "strong-field-ionization", "attosecond", "barrier-time-delay", "deepxiv"]
-related: ["ADK理论", "Keldysh参数", "attoclock-角度偏移", "barrier-suppression-ionization", "streaking-类技术", "强场电离隧穿时间辩论", "强场超快", "隧穿时间"]
+related: ["ADK理论", "Keldysh参数", "attoclock-角度偏移", "barrier-suppression-ionization", "streaking-类技术", "强场电离", "强场电离隧穿时间辩论", "强场超快", "隧穿时间"]
 source_raw: "2025-2402.14431-universal-behavior-of-tunneling-time-and-barrier-time-delay.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -54,18 +54,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-16T04:52:53Z
 - **待办**：abstract 缺失、PDF 未抓到；需补充全文后重写"核心要点"小节，并复核数值与公式引用。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[ADK理论]]
-- [[Keldysh参数]]
-- [[attoclock-角度偏移]]
-- [[barrier-suppression-ionization]]
-- [[streaking-类技术]]
-- [[强场电离隧穿时间辩论]]
-- [[强场超快]]
-- [[隧穿时间]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +64,17 @@ review_status: "pending"
 **适用边界**：题录级页面（abstract 为空、has_pdf=false）；去耦的具体可观测量、普适性的体系范围（单电子 vs 分子/多电子）、与近圆偏振配置的绑定关系、与 EWM 相位时间框架的关系均未披露；蒸馏时不得基于标题外推数值。
 **代表作**：arXiv:2402.14431（Pi et al., 2025）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[ADK理论]]
+- [[Keldysh参数]]
+- [[attoclock-角度偏移]]
+- [[barrier-suppression-ionization]]
+- [[streaking-类技术]]
+- [[强场电离]]
+- [[强场电离隧穿时间辩论]]
+- [[强场超快]]
+- [[隧穿时间]]
+<!-- /linsai-wikilinks -->

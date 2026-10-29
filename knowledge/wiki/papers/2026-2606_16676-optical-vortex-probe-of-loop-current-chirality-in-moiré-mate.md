@@ -2,9 +2,9 @@
 title: "2026-2606_16676-optical-vortex-probe-of-loop-current-chirality-in-moiré-mate"
 type: "papers"
 created: "2026-08-29T07:23:18Z"
-updated: "2026-09-28T04:59:56Z"
+updated: "2026-10-25T19:03:51Z"
 tags: []
-related: ["2606.16676", "general-moire-strong-field-probe-20260726", "强场超快", "莫尔超晶格", "量子度规", "阿秒条纹相机"]
+related: ["2606.16676", "Berry 曲率", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒条纹相机", "非线性光学"]
 source_raw: "2026-2606.16676-optical-vortex-probe-of-loop-current-chirality-in-moiré-mate.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,16 +151,6 @@ merged_from: ["wiki/papers/2606.16676.md"]
 
 **与本课题（莫尔强场探测）的关联**：该文属于莫尔对称性分辨光学探测的理论前沿，与 2026-08-27 检索批次（2606.16676 出现于“moire superlattice strong field”立项依据检索）直接对应；其“OAM 通道选择定则 + 锁相分离内禀/外禀”方案可作为莫尔材料非线性光学探针设计的候选技术路线之一。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2606.16676]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -180,3 +170,18 @@ merged_from: ["wiki/papers/2606.16676.md"]
 **适用边界**：纯理论提案（无数值验证或实验数据）；BM 模型最可靠 θ≲2°（更大角度高阶莫尔耦合重整 Φ_△ 具体形式）；时间反演保持下手性为谷对比、等谷占据净手性为零；信号量级挑战严峻（10⁻⁴ 腰斑 × 10⁻²–10⁻¹ 畴退相干叠加）；跨扭转角绝对比较不可行（能带重构改光学矩阵元），须同器件固定 θ 调载流子密度/位移场；二阶直流光电流 only（时间分辨/HHG 推广未做）。
 **代表作**：Yokoshi & Kato（大阪都立大学/分子科学研究所），arXiv:2606.16676 (2026)，8 页。可迁移资产：OAM 选择定则 m=−Δℓ 可推广至 C_n 对称莫尔与 HHG 角动量通道设计；3ν/2ν 双通道锁相为应变赝信号排除的标准流程。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2606.16676]]
+- [[Berry 曲率]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒条纹相机]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

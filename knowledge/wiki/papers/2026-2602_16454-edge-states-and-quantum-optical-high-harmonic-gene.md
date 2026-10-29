@@ -1,24 +1,18 @@
 ---
-
-
 title: "Edge states and quantum optical high-harmonic generation from topological insulators"
 type: "papers"
 created: "2026-08-15T19:28:03Z"
-updated: "2026-09-26T04:59:37Z"
+updated: "2026-10-24T04:59:20Z"
 tags: ["高次谐波", "强场量子光学", "拓扑绝缘体", "SSH模型", "压缩态", "边缘态", "固体HHG", "非经典光"]
-related: ["2602.16454", "Edge states and quantum optical high-harmonic generation from topological insulators", "general-bsv-driven-hhg-quantum-20260726", "光场压缩", "固体高次谐波", "强场超快", "拓扑光子学", "拓扑绝缘体", "有限尺寸效应", "贝里曲率与HHG"]
+related: ["2602.16454", "Edge states and quantum optical high-harmonic generation from topological insulators", "general-bsv-driven-hhg-quantum-20260726", "光场压缩", "固体高次谐波", "强场超快", "强场驱动", "拓扑光子学", "拓扑绝缘体", "有限尺寸效应", "贝里曲率与HHG"]
 source_raw: "2026-2602.16454-edge-states-and-quantum-optical-high-harmonic-gene.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-08-16T05:52:50Z"
 merged_from: ["wiki/papers/2602.16454.md"]
-
-
 ---
 
 • # Edge states and quantum optical high-harmonic generation from topological insulators
@@ -88,20 +82,6 @@ merged_from: ["wiki/papers/2602.16454.md"]
   - 原始材料 B：2602.16454（被并入页面，含项目引用背景）
   - 蒸馏时间：2026-08-15T19:28:03Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2602.16454]]
-- [[Edge states and quantum optical high-harmonic generation from topological insulators]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[光场压缩]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[拓扑光子学]]
-- [[拓扑绝缘体]]
-- [[有限尺寸效应]]
-- [[贝里曲率与HHG]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -112,3 +92,19 @@ merged_from: ["wiki/papers/2602.16454.md"]
 **适用边界**：页面为摘要级题录（104 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（arXiv:2602.16454）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.16454]]
+- [[Edge states and quantum optical high-harmonic generation from topological insulators]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[光场压缩]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑光子学]]
+- [[拓扑绝缘体]]
+- [[有限尺寸效应]]
+- [[贝里曲率与HHG]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr"
 type: "papers"
 created: "2026-08-29T05:42:55Z"
-updated: "2026-09-28T04:58:59Z"
+updated: "2026-10-26T04:57:47Z"
 tags: []
-related: ["2508.12563", "Berry曲率", "general-bsv-driven-hhg-quantum-20260726", "固体高次谐波", "固体高次谐波产生", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.12563", "Berry曲率", "DFT计算", "TDDFT", "general-bsv-driven-hhg-quantum-20260726", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "孤立阿秒脉冲", "实时含时密度泛函理论", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -185,12 +185,20 @@ HHG是阿秒科学的基石，可产生孤立阿秒脉冲（IAP）用于探测�
 
 - [[2508.12563]]
 - [[Berry曲率]]
+- [[DFT计算]]
+- [[TDDFT]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
+- [[含时密度泛函]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
+- [[孤立阿秒脉冲]]
+- [[实时含时密度泛函理论]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

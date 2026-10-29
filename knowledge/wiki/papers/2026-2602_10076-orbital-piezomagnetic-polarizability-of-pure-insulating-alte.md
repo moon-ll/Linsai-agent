@@ -2,9 +2,9 @@
 title: "2026-2602_10076-orbital-piezomagnetic-polarizability-of-pure-insulating-alte"
 type: "papers"
 created: "2026-09-26T11:40:19Z"
-updated: "2026-09-28T04:59:31Z"
+updated: "2026-10-26T10:58:10Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2026-2602.10076-orbital-piezomagnetic-polarizability-of-pure-insulating-alte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,16 +91,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -121,3 +111,20 @@ digest_level: "fulltext"
 **适用边界**：轨道磁化公式隐含零 Chern 数绝缘体（rutile 与八面体旋转模型 N_z→0 时 BZ 边界四重简并无法保持带隙，不能外推到弱磁序极限）；自旋磁化完全未覆盖（金属交变磁体自旋+轨道联合响应待后续）；d 波需各向异性应变工程、g 波需双应变分量调控（实验要求高）；三个模型均为最小紧束缚（具体材料 DFT/多轨道定量与筛选未做）；静态线性/非线性响应（含时应变驱动的轨道磁化动力学、弹性霍尔含频版本未研究）；混合交变磁体未讨论。
 **代表作**：二维纯绝缘交变磁体的轨道压磁极化率（arXiv:2602.10076）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

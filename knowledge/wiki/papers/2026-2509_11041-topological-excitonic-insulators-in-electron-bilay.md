@@ -2,9 +2,9 @@
 title: "2026-2509_11041-topological-excitonic-insulators-in-electron-bilay"
 type: "papers"
 created: "2026-08-29T16:29:08Z"
-updated: "2026-10-23T18:56:38Z"
+updated: "2026-10-24T10:59:26Z"
 tags: []
-related: ["反常霍尔效应", "强场超快", "莫尔超晶格", "贝里相位", "量子度规"]
+related: ["反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "贝里相位", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2509.11041-topological-excitonic-insulators-in-electron-bilay.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,7 +94,10 @@ digest_level: "fulltext"
 
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "The 'Big Three' of Scientific Information：A comparative bibliometric review of Web of Science, Scopus, and OpenAlex"
 type: "papers"
 created: "2026-10-11T10:50:42Z"
-updated: "2026-10-11T10:53:33Z"
+updated: "2026-10-24T04:59:15Z"
 tags: ["文献计量学", "系统性综述", "数据库选择", "OpenAlex", "Scopus", "Web of Science"]
-related: ["NSFC-强场超快项目调研", "attosecond 文献覆盖", "general-attosecond-streaking-20260822", "强场超快", "强场超快光学文献检索", "系统综述方法学", "阿秒条纹相机"]
+related: ["NSFC-强场超快项目调研", "attosecond 文献覆盖", "general-attosecond-streaking-20260822", "强场电离", "强场超快", "强场超快光学文献检索", "系统综述方法学", "阿秒条纹相机"]
 source_raw: "2026-2601.21908-the-big-three-of-scientific-information-a-comparative-biblio.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -61,17 +61,6 @@ review_status: "pending"
 - 原始材料：2026-2601.21908-the-big-three-of-scientific-information-a-comparative-biblio.md
 - 蒸馏时间：2026-10-11T10:50:42Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[NSFC-强场超快项目调研]]
-- [[attosecond 文献覆盖]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[强场超快光学文献检索]]
-- [[系统综述方法学]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +79,16 @@ review_status: "pending"
 **适用边界**：摘要级来源，零具体数值（覆盖期刊数/记录数差异/查全查准指标均未给出，页面明确警告不臆造）；分学科（物理/光学）子集表现、会议论文与预印本处理策略、OpenAlex 元数据错误率量化均需读全文；'哪一家最好'的单一结论是否存在未确认。
 **代表作**：Torres-Salinas et al. (2026), arXiv:2601.21908, The 'Big Three' of Scientific Information: A comparative bibliometric review of Web of Science, Scopus, and OpenAlex
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[NSFC-强场超快项目调研]]
+- [[attosecond 文献覆盖]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学文献检索]]
+- [[系统综述方法学]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

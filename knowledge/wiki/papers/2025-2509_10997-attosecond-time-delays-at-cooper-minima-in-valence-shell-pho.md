@@ -2,9 +2,9 @@
 title: "2025-2509_10997-attosecond-time-delays-at-cooper-minima-in-valence-shell-pho"
 type: "papers"
 created: "2026-08-29T09:30:50Z"
-updated: "2026-09-28T04:59:02Z"
+updated: "2026-10-24T10:58:23Z"
 tags: []
-related: ["2509.10997", "general-attosecond-streaking-20260822", "强场超快", "莫尔超晶格", "贝里相位", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2509.10997", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "阿秒条纹相机", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.10997-attosecond-time-delays-at-cooper-minima-in-valence-shell-pho.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -157,18 +157,6 @@ Cooper 极小是 20 世纪中叶发现的光电离截面近阈值深谷现象（
 
 笔记已按五维度整理完毕。需要我把这份笔记追加到课题 `general-attosecond-streaking-20260822` 的文献库（lit_read 记录）中，或继续读下一篇论文吗？
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2509.10997]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-- [[阿秒条纹相机]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -190,3 +178,20 @@ Cooper 极小是 20 世纪中叶发现的光电离截面近阈值深谷现象（
 **适用边界**：RRPA 向开壳层 AMA 的改造（价占据数与直接势减半）无文献配方、结果需谨慎；MPM 单通道模型不能纠缠 Ep₁/₂-Ep₃/₂ 通道相位；近阈值库仑相位使数值相位偏离 CM 行为；CM 处截面极小实验难；历史实验受碱金属二聚体污染；弱场单光子区域（强场/HHG 拓展未展开）。
 **代表作**：Singor et al., Attosecond Time Delays at Cooper Minima in Valence-Shell Photoionization of Alkali and Alkaline-Earth Atoms（arXiv:2509.10997, PRA 112, 063104）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2509.10997]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒条纹相机]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

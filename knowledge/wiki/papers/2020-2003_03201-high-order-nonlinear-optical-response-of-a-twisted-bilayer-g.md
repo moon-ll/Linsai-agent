@@ -2,9 +2,9 @@
 title: "High-order nonlinear optical response of a twisted bilayer graphene"
 type: "papers"
 created: "2026-10-20T10:53:43Z"
-updated: "2026-10-20T10:54:51Z"
+updated: "2026-10-25T18:57:20Z"
 tags: ["双层扭转石墨烯", "高阶非线性光学", "谐波选择定则", "强场超快光学"]
-related: ["动力学对称性", "强场光探针", "强场超快", "莫尔材料", "高次谐波产生"]
+related: ["动力学对称性", "强场光探针", "强场超快", "强场超快探测", "莫尔材料", "非线性光学", "高次谐波产生"]
 source_raw: "2020-2003.03201-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -64,15 +64,6 @@ review_status: "pending"
 - 原始材料：2020-2003.03201-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g.md
 - 蒸馏时间：2026-10-20T10:53:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[动力学对称性]]
-- [[强场光探针]]
-- [[强场超快]]
-- [[莫尔材料]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +74,15 @@ review_status: "pending"
 **适用边界**：纯理论（摘要级，非微扰计算的具体模型/数值实现/收敛条件未给）；对称性选择规则只判通道是否允许、不给出谐波振幅/相位/偏振依赖与实验可探测性；'动力学 C₂ᵧ'的准确含义（平衡态对称性 vs Floquet 选择定则）需回全文核验；21.79° 特殊性对公度角的依赖与偏离后 6m±2 通道演化未知。
 **代表作**：arXiv:2003.03201
 *方法卡回补 2026-10-20*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[动力学对称性]]
+- [[强场光探针]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[莫尔材料]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

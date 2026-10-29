@@ -1,20 +1,16 @@
 ---
-
 title: "Valley control by linearly polarized laser pulses"
 type: "papers"
 created: "2026-09-12T04:51:41Z"
-updated: "2026-09-26T04:58:00Z"
+updated: "2026-10-25T18:57:35Z"
 tags: ["能谷操控", "线偏振光", "镜面对称性破缺", "强场超快", "固态高次谐波", "二维材料"]
-related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "固体高次谐波", "固体高次谐波产生", "圆偏振选择性激发", "强场超快", "晶体对称性与非线性响应", "瞬态量子相变", "能谷电子学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TDDFT", "key-transient-quantum-phase-optical-20260726", "pump-probe", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "圆偏振选择性激发", "强场超快", "强场驱动", "晶体对称性与非线性响应", "瞬态量子相变", "能谷极化", "能谷电子学", "谷极化", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2203.14286-valley-control-by-linearly-polarized-laser-pulses.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.55
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Valley control by linearly polarized laser pulses
@@ -61,21 +57,6 @@ Sharma、Elliott、Shallcross 这个组合让我特别留意——他们此前�
 - 关联项目：NSFC-强场超快
 - 蒸馏时间：2026-09-12T04:51:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[pump-probe]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[圆偏振选择性激发]]
-- [[强场超快]]
-- [[晶体对称性与非线性响应]]
-- [[瞬态量子相变]]
-- [[能谷电子学]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +74,24 @@ Sharma、Elliott、Shallcross 这个组合让我特别留意——他们此前�
 **适用边界**：摘要级薄卡：材料体系未明（TMD/双层石墨烯/体材料？）；镜面对称破缺的具体机制未明（CEP 不对称包络/动态 Stark/预激发声子激子？）；能谷极化度定量值、极化寿命（谷间散射弛豫）、强场 vs 弱场适用区间均未给出；与既有双圆偏振 pump-probe 实验迹象的关系待正文确认。
 **代表作**：Sharma, Elliott, Shallcross, arXiv:2203.14286；关联课题 key-transient-quantum-phase-optical-20260726
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[pump-probe]]
+- [[含时密度泛函]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[圆偏振选择性激发]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[晶体对称性与非线性响应]]
+- [[瞬态量子相变]]
+- [[能谷极化]]
+- [[能谷电子学]]
+- [[谷极化]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

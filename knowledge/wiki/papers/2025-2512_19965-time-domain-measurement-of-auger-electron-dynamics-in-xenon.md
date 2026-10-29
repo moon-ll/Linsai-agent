@@ -2,9 +2,9 @@
 title: "2025-2512_19965-time-domain-measurement-of-auger-electron-dynamics-in-xenon"
 type: "papers"
 created: "2026-08-29T11:22:58Z"
-updated: "2026-09-28T04:59:17Z"
+updated: "2026-10-25T19:01:47Z"
 tags: []
-related: ["2512.19965", "FROG", "VMI", "general-attosecond-streaking-20260822", "强场超快", "自由电子激光"]
+related: ["2512.19965", "CEP稳定", "FROG", "VMI", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "相干控制", "自由电子激光", "阿秒科学"]
 source_raw: "2025-2512.19965-time-domain-measurement-of-auger-electron-dynamics-in-xenon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -167,16 +167,6 @@ I have enough information to write a comprehensive structured note. Let me organ
 
 **来源**：arXiv:2512.19965 — *Time-domain measurement of Auger electron dynamics in xenon atoms after giant resonant photoionization* (Hasan, Gao, Liang et al., K-State / MPIK / ETH / NTHU, 2025-12-23)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2512.19965]]
-- [[FROG]]
-- [[VMI]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[自由电子激光]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -194,3 +184,18 @@ I have enough information to write a comprehensive structured note. Let me organ
 **适用边界**：页面提取限装置（Auger 动力学时间常数在结果）；角度积分窗口选择影响 streaking 相位提取。
 **代表作**：本文（arXiv:2512.19965）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2512.19965]]
+- [[CEP稳定]]
+- [[FROG]]
+- [[VMI]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[自由电子激光]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

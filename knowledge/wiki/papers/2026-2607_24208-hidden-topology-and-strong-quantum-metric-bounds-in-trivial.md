@@ -2,9 +2,9 @@
 title: "Hidden topology and strong quantum metric bounds in trivial systems"
 type: "papers"
 created: "2026-10-06T18:31:54Z"
-updated: "2026-10-17T10:54:09Z"
+updated: "2026-10-26T04:58:48Z"
 tags: ["quantum-geometry", "quantum-metric", "topology", "dimensional-reduction", "Wannier-bands", "strong-field-relevant"]
-related: ["Chern-number", "Wannier-localization", "general-quantum-geometry-inversion-20260726", "hidden-topology", "quantum-metric-integral", "winding-number", "强场超快", "量子几何反演", "量子度量下界"]
+related: ["Chern-number", "Wannier-localization", "general-quantum-geometry-inversion-20260726", "hidden-topology", "quantum metric", "quantum-metric-integral", "winding-number", "圆二色性", "强场超快", "强场驱动", "量子几何", "量子几何反演", "量子度量下界"]
 source_raw: "2026-2607.24208-hidden-topology-and-strong-quantum-metric-bounds-in-trivial.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -79,9 +79,13 @@ review_status: "pending"
 - [[Wannier-localization]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[hidden-topology]]
+- [[quantum metric]]
 - [[quantum-metric-integral]]
 - [[winding-number]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子度量下界]]
 <!-- /linsai-wikilinks -->

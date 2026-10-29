@@ -2,9 +2,9 @@
 title: "2025-2511_00712-ferroelectricity-driven-altermagnetism-in-two-dimensional-va"
 type: "papers"
 created: "2026-08-29T02:47:29Z"
-updated: "2026-10-23T18:56:31Z"
+updated: "2026-10-26T18:54:58Z"
 tags: []
-related: ["2511.00712", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "反常霍尔效应", "莫尔超晶格"]
+related: ["2511.00712", "5-11", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "反常霍尔效应", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2511.00712-ferroelectricity-driven-altermagnetism-in-two-dimensional-va.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,10 +177,16 @@ merged_from: ["wiki/papers/2511.00712.md"]
 ## 关联概念
 
 - [[2511.00712]]
+- [[5-11]]
+- [[Berry 曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[位移电流]]
 - [[反常霍尔效应]]
+- [[层间耦合]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

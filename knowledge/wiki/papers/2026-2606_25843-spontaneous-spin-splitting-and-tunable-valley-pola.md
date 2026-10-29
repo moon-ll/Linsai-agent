@@ -2,9 +2,9 @@
 title: "2026-2606_25843-spontaneous-spin-splitting-and-tunable-valley-pola"
 type: "papers"
 created: "2026-08-29T16:55:59Z"
-updated: "2026-10-23T18:56:59Z"
+updated: "2026-10-26T10:58:45Z"
 tags: []
-related: ["反常霍尔效应", "密度泛函微扰理论", "能谷电子学", "莫尔超晶格"]
+related: ["Berry 曲率", "反常霍尔效应", "密度泛函微扰理论", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "超快自旋动力学", "量子几何", "非线性光学"]
 source_raw: "2026-2606.25843-spontaneous-spin-splitting-and-tunable-valley-pola.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,8 +106,17 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[反常霍尔效应]]
 - [[密度泛函微扰理论]]
+- [[强场驱动]]
+- [[能谷极化]]
 - [[能谷电子学]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[谷霍尔效应]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

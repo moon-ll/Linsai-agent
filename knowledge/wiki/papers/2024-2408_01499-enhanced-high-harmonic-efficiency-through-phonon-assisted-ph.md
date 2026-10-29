@@ -2,9 +2,9 @@
 title: "通过声子辅助光掺杂效应增强高次谐波效率"
 type: "papers"
 created: "2026-10-21T04:53:49Z"
-updated: "2026-10-21T04:57:50Z"
+updated: "2026-10-25T18:58:45Z"
 tags: ["高次谐波产生", "声子辅助光掺杂", "TO声子", "hBN", "TDDFT"]
-related: ["光生载流子", "强场超快", "时间依赖密度泛函理论", "晶格—电子耦合", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TDDFT", "光生载流子", "强场超快", "强场驱动", "时间依赖密度泛函理论", "晶格—电子耦合", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2408.01499-enhanced-high-harmonic-efficiency-through-phonon-assisted-ph.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -76,16 +76,6 @@ review_status: "pending"
 - 原始材料：`2024-2408.01499-enhanced-high-harmonic-efficiency-through-phonon-assisted-ph.md`
 - 蒸馏时间：2026-10-21T04:53:49Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[光生载流子]]
-- [[强场超快]]
-- [[时间依赖密度泛函理论]]
-- [[晶格—电子耦合]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -102,3 +92,16 @@ review_status: "pending"
 **适用边界**：摘要级（计算模型/驱动条件/谐波范围/效率定义未给）；'约 20 倍'适用的谐波阶数与条件范围未明；声子辅助过程与电子加热/离子运动的因果拆分待做；跨材料/取向/厚度可迁移性未建立；实验交叉检验缺失。
 **代表作**：arXiv:2408.01499
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[光生载流子]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[时间依赖密度泛函理论]]
+- [[晶格—电子耦合]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

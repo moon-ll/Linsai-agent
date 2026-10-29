@@ -2,9 +2,9 @@
 title: "Magic-Angle Graphene Superlattices 中的非常规超导（1802.00652）"
 type: "papers"
 created: "2026-10-20T18:52:36Z"
-updated: "2026-10-20T18:54:10Z"
+updated: "2026-10-24T04:55:18Z"
 tags: ["moiré", "magic-angle-TBG", "unconventional-SC", "强关联", "强场超快"]
-related: ["moiré-strong-field-probe", "强场超快", "扭曲双层石墨烯", "非常规超导"]
+related: ["moiré-strong-field-probe", "强场超快", "强场驱动", "扭曲双层石墨烯", "非常规超导"]
 source_raw: "2018-1802.00652-unconventional-superconductivity-in-magic-angle-graphene-sup.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -60,14 +60,6 @@ review_status: "pending"
 - 项目归属：NSFC-强场超快
 - arXiv ID：1802.00652（PDF 尚未归档，has_pdf=false；精读前需要补读原文与 SI）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[moiré-strong-field-probe]]
-- [[强场超快]]
-- [[扭曲双层石墨烯]]
-- [[非常规超导]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +76,13 @@ review_status: "pending"
 **适用边界**：题录级（能隙对称性/隧穿谱/上临界场/比热跳变均缺，'非常规'措辞需避免过强解读）；1.7 K 依赖器件质量与扭角精度（早期各组重复性参差）；MATBG 超流刚度较弱，强场光学信噪比是实际瓶颈；配对对称性判别是强场超快光学可做出独立贡献的窗口。
 **代表作**：arXiv:1802.00652（Cao et al., 2018，moiré 超导奠基文献）
 *方法卡回补 2026-10-20*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[moiré-strong-field-probe]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[扭曲双层石墨烯]]
+- [[非常规超导]]
+<!-- /linsai-wikilinks -->

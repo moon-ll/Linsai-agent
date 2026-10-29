@@ -2,9 +2,9 @@
 title: "2026-2601_02913-strain-engineering-of-intrinsic-anomalous-hall-and-nernst-ef"
 type: "papers"
 created: "2026-08-29T05:59:30Z"
-updated: "2026-10-23T18:56:39Z"
+updated: "2026-10-26T10:58:05Z"
 tags: []
-related: ["2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter", "2509.21481", "2601.02913", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格"]
+related: ["2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter", "2509.21481", "2601.02913", "Berry 曲率", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2601.02913-strain-engineering-of-intrinsic-anomalous-hall-and-nernst-ef.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,10 +151,16 @@ merged_from: ["wiki/papers/2601.02913.md"]
 - [[2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter]]
 - [[2509.21481]]
 - [[2601.02913]]
+- [[Berry 曲率]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

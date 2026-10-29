@@ -2,9 +2,9 @@
 title: "3R-stacked过渡金属二硫化物非局域超构表面用于高效二次谐波产生"
 type: "papers"
 created: "2026-09-30T18:52:12Z"
-updated: "2026-10-10T10:54:37Z"
+updated: "2026-10-24T04:58:51Z"
 tags: ["papers", "nonlinear-optics", "second-harmonic-generation", "metasurface", "transition-metal-dichalcogenide", "3R-stacking", "nonlocal-response"]
-related: ["TMD非线性", "general-mos2-20260905", "二次谐波产生", "强场超快", "强场超快光学", "相位匹配", "非局域超构表面", "高次谐波产生"]
+related: ["TMD非线性", "general-mos2-20260905", "二次谐波产生", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "非局域超构表面", "高次谐波产生"]
 source_raw: "2025-s41566-025-01781-3-3r-stacked-transition-metal-dichalcogenide-non-local-metasur.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -87,6 +87,7 @@ review_status: "pending"
 - [[二次谐波产生]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[强场驱动]]
 - [[相位匹配]]
 - [[非局域超构表面]]
 - [[高次谐波产生]]

@@ -2,9 +2,9 @@
 title: "Spontaneous Stabilization of a Hidden-Phase-Like Metallic State in 1T-TaS2"
 type: "papers"
 created: "2026-10-12T18:50:33Z"
-updated: "2026-10-23T18:56:52Z"
+updated: "2026-10-24T11:00:23Z"
 tags: ["1T-TaS2", "隐藏相", "CDW", "ARPES", "准粒子相干性", "非平衡相变", "强场超快"]
-related: ["1T-TaS2 相图", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "光致相变", "光致隐藏相", "强场超快", "泵浦-探测能带重整化", "电荷密度波", "电荷密度波相干性"]
+related: ["1T-TaS2 相图", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "光致相变", "光致隐藏相", "强场超快", "强场驱动", "泵浦-探测能带重整化", "电荷密度波", "电荷密度波相干性", "量子几何"]
 source_raw: "2026-2605.22292-spontaneous-stabilization-of-a-hidden-phase-like-metallic-st.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -82,7 +82,9 @@ review_status: "pending"
 - [[光致相变]]
 - [[光致隐藏相]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[泵浦-探测能带重整化]]
 - [[电荷密度波]]
 - [[电荷密度波相干性]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

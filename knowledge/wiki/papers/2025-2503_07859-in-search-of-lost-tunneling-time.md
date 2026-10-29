@@ -2,9 +2,9 @@
 title: "In Search Of Lost Tunneling Time"
 type: "papers"
 created: "2026-10-16T04:53:23Z"
-updated: "2026-10-16T04:59:09Z"
+updated: "2026-10-24T10:57:32Z"
 tags: ["tunneling-time", "attoclock", "weak-value", "strong-field-ionization", "attosecond"]
-related: ["attoclock", "attosecond-streaking", "strong-field-ionization", "tunneling-time", "weak-measurement", "强场超快", "隧穿时间"]
+related: ["attoclock", "attosecond-streaking", "strong-field-ionization", "tunneling-time", "weak-measurement", "强场电离", "强场超快", "阿秒科学", "隧穿时间"]
 source_raw: "2025-2503.07859-in-search-of-lost-tunneling-time.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -54,17 +54,6 @@ review_status: "pending"
 - 年份：2025
 - deepXiv 评分：0.85
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[attoclock]]
-- [[attosecond-streaking]]
-- [[strong-field-ionization]]
-- [[tunneling-time]]
-- [[weak-measurement]]
-- [[强场超快]]
-- [[隧穿时间]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +64,17 @@ review_status: "pending"
 **适用边界**：一维模型结论向真实三维库仑势+散射的移植程度未明；弱值依赖 pre/post-selection，attoclock 协议中 post-selection 窗口（动量/角度）的选择会使'隧穿时间'随之变化；长程库仑尾下弱值数学良定义性存疑；对 streaking 数据处理中零时刻误差棒定义的反馈属方法论迁移问题。
 **代表作**：arXiv:2503.07859（Maier/Patchkovskii/Ivanov/Smirnova, 2025）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[attoclock]]
+- [[attosecond-streaking]]
+- [[strong-field-ionization]]
+- [[tunneling-time]]
+- [[weak-measurement]]
+- [[强场电离]]
+- [[强场超快]]
+- [[阿秒科学]]
+- [[隧穿时间]]
+<!-- /linsai-wikilinks -->

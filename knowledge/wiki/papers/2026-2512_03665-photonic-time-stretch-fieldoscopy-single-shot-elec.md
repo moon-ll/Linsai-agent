@@ -2,9 +2,9 @@
 title: "2026-2512_03665-photonic-time-stretch-fieldoscopy-single-shot-elec"
 type: "papers"
 created: "2026-08-29T14:53:09Z"
-updated: "2026-09-28T04:59:27Z"
+updated: "2026-10-25T19:02:27Z"
 tags: []
-related: ["Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth", "pump-probe", "固体高次谐波", "强场超快", "相位匹配", "莫尔超晶格", "高次谐波产生"]
+related: ["Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth", "pump-probe", "固体高次谐波", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2512.03665-photonic-time-stretch-fieldoscopy-single-shot-elec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -183,17 +183,6 @@ merged_from: ["wiki/papers/2512.03665.md"]
 - [arXiv 2512.03665](https://arxiv.org/abs/2512.03665)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth]]
-- [[pump-probe]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -212,3 +201,19 @@ merged_from: ["wiki/papers/2512.03665.md"]
 **适用边界**：数值模拟（无实验验证于本节）；时间透镜条件 D_s=−D_f 为理想匹配（实际系统存在偏差）。
 **代表作**：本文（arXiv:2512.03665）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth]]
+- [[pump-probe]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

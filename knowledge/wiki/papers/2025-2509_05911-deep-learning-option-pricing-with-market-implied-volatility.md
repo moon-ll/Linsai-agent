@@ -2,9 +2,9 @@
 title: "Deep Learning Option Pricing with Market Implied Volatility Surfaces"
 type: "papers"
 created: "2026-10-19T04:52:37Z"
-updated: "2026-10-19T04:53:17Z"
+updated: "2026-10-25T19:01:00Z"
 tags: ["deeplearning", "期权定价", "隐含波动率", "VAE", "降维", "跨领域借鉴"]
-related: ["强场超快", "潜空间表征", "联合训练多任务网络", "高维数据压缩"]
+related: ["TDDFT", "TDSE", "强场电离", "强场超快", "潜空间表征", "联合训练多任务网络", "阿秒瞬态吸收", "高维数据压缩"]
 source_raw: "2025-2509.05911-deep-learning-option-pricing-with-market-implied-volatility.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -50,14 +50,6 @@ review_status: "pending"
 - 原始材料：2025-2509.05911-deep-learning-option-pricing-with-market-implied-volatility.md
 - 蒸馏时间：2026-10-19T04:52:37Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[潜空间表征]]
-- [[联合训练多任务网络]]
-- [[高维数据压缩]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +66,16 @@ review_status: "pending"
 **适用边界**：应用领域为金融工程（非物理），向强场谱数据（瞬态吸收/streaking trace 低维潜空间+多观测联合回归）的迁移仅为页面作者类比；题录级（abstract 为空，训练/测试误差与 BS 基准改善幅度未给）；10 维是否过参数化无消融；美式期权端到端定价器的训练标签来源未明；光学移植取决于大规模标注成本或物理一致性损失替代。
 **代表作**：arXiv:2509.05911
 *方法卡回补 2026-10-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[TDSE]]
+- [[强场电离]]
+- [[强场超快]]
+- [[潜空间表征]]
+- [[联合训练多任务网络]]
+- [[阿秒瞬态吸收]]
+- [[高维数据压缩]]
+<!-- /linsai-wikilinks -->

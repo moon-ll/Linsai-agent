@@ -2,9 +2,9 @@
 title: "2026-2605_20869-the-topography-trap-sifting-interlayer-excitons-from-strain"
 type: "papers"
 created: "2026-09-26T13:17:27Z"
-updated: "2026-09-28T04:59:47Z"
+updated: "2026-10-24T11:00:21Z"
 tags: []
-related: ["Many-body enhancement of high-harmonic generation in monolayer MoS2", "The Topography Trap: Sifting Interlayer Excitons from Strain-Related Artifacts in Real-World 2D Heterostructures", "general-mos2-20260905", "强场超快", "莫尔超晶格"]
+related: ["Many-body enhancement of high-harmonic generation in monolayer MoS2", "The Topography Trap: Sifting Interlayer Excitons from Strain-Related Artifacts in Real-World 2D Heterostructures", "general-mos2-20260905", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2605.20869-the-topography-trap-sifting-interlayer-excitons-from-strain.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -145,15 +145,6 @@ merged_from: ["wiki/papers/2605.20869.md"]
 
 **说明**：检索过程中发现 Google Scholar 第一条命中的"Many-body enhancement of HHG in monolayer MoS₂"（Nature Communications 15, 50534 (2024)）与本 arXiv ID 2605.20869 无关——后者对应 "The Topography Trap"。已在上面以 arXiv 实际内容为准完成笔记，未混入 Nature Communications 论文的 HHG 物理结论，避免张冠李戴。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Many-body enhancement of high-harmonic generation in monolayer MoS2]]
-- [[The Topography Trap: Sifting Interlayer Excitons from Strain-Related Artifacts in Real-World 2D Heterostructures]]
-- [[general-mos2-20260905]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -175,3 +166,16 @@ merged_from: ["wiki/papers/2605.20869.md"]
 **适用边界**：三步协议仅给'IX 兼容'而非确证（需寿命/Stark/g 因子金标准升格）；200 meV 阈值依赖气泡应变速率与底物粘附；详检体系仅 MoS₂-MoSe₂ 与 MoS₂-WSe₂（WS₂-WSe₂ 等同类争议待检）；TEPL 20 nm 未必分辨莫尔周期（几-十几 nm）。
 **代表作**：Hernández López et al., The Topography Trap: Sifting Interlayer Excitons from Strain-Related Artifacts in Real-World 2D Heterostructures（arXiv:2605.20869）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Many-body enhancement of high-harmonic generation in monolayer MoS2]]
+- [[The Topography Trap: Sifting Interlayer Excitons from Strain-Related Artifacts in Real-World 2D Heterostructures]]
+- [[general-mos2-20260905]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

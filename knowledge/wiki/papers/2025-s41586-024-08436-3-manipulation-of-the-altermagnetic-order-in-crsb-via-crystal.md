@@ -2,9 +2,9 @@
 title: "2025-s41586-024-08436-3-manipulation-of-the-altermagnetic-order-in-crsb-via-crystal"
 type: "papers"
 created: "2026-09-25T18:06:27Z"
-updated: "2026-10-23T18:56:36Z"
+updated: "2026-10-26T10:58:01Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快"]
+related: ["Berry 曲率", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "自旋劈裂", "自旋泵浦", "超快磁光"]
 source_raw: "2025-s41586-024-08436-3-manipulation-of-the-altermagnetic-order-in-crsb-via-crystal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,8 +82,13 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
+- [[超快磁光]]
 <!-- /linsai-wikilinks -->

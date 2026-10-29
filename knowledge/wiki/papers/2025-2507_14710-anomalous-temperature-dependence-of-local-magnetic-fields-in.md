@@ -2,9 +2,9 @@
 title: "2025-2507_14710-anomalous-temperature-dependence-of-local-magnetic-fields-in"
 type: "papers"
 created: "2026-09-26T12:23:14Z"
-updated: "2026-10-23T18:56:22Z"
+updated: "2026-10-26T10:57:31Z"
 tags: []
-related: ["arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2507.14710-anomalous-temperature-dependence-of-local-magnetic-fields-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,10 +97,14 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

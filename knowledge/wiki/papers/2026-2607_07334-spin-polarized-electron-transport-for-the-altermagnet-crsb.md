@@ -2,9 +2,9 @@
 title: "2026-2607_07334-spin-polarized-electron-transport-for-the-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:44:52Z"
-updated: "2026-10-23T18:57:01Z"
+updated: "2026-10-26T10:58:51Z"
 tags: []
-related: ["2606.31573", "2607.07334", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规", "非线性霍尔效应", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
+related: ["2606.31573", "2607.07334", "Berry 曲率", "CrSb", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "拓扑表面态", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "非线性霍尔效应", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
 source_raw: "2026-2607.07334-spin-polarized-electron-transport-for-the-altermagnet-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,12 +140,19 @@ merged_from: ["wiki/papers/2607.07334.md"]
 
 - [[2606.31573]]
 - [[2607.07334]]
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[拓扑表面态]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[超快自旋动力学]]
+- [[量子几何]]
 - [[量子度规]]
 - [[非线性霍尔效应]]
 - [[高次谐波自旋流作为交变磁自旋群对称性的动力学探针]]

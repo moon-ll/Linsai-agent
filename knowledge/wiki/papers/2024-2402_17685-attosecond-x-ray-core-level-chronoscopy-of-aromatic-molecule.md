@@ -2,15 +2,17 @@
 title: "Attosecond X-ray Core-level Chronoscopy of Aromatic Molecules"
 type: "papers"
 created: "2026-10-19T18:52:44Z"
-updated: "2026-10-19T18:54:08Z"
+updated: "2026-10-25T18:58:09Z"
 tags: ["attosecond", "X-ray", "core-level", "photoionization-delay", "shape-resonance", "LCLS", "aromatic-molecules", "streaking-chronoscopy"]
-related: ["2402.17685", "attosecond-streaking", "core-level-clock", "molecular-orbital-imaging", "shape-resonance", "strong-field-ionization", "强场超快", "自由电子激光"]
+related: ["2402.17685", "TDDFT", "attosecond-streaking", "core-level-clock", "general-attosecond-streaking-20260822", "molecular-orbital-imaging", "shape-resonance", "strong-field-ionization", "强场电离", "强场超快", "自由电子激光"]
 source_raw: "2024-2402.17685-attosecond-x-ray-core-level-chronoscopy-of-aromatic-molecule.md"
 growth_stage: "growing"
 confidence: 0.5
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-10-25T01:00:35Z"
+merged_from: ["wiki/papers/2402.17685.md"]
 ---
 
 # Attosecond X-ray Core-level Chronoscopy of Aromatic Molecules
@@ -53,18 +55,6 @@ review_status: "pending"
 - 原始材料：2024-2402.17685-attosecond-x-ray-core-level-chronoscopy-of-aromatic-molecule.md
 - 蒸馏时间：2026-10-19T18:52:44Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2402.17685]]
-- [[attosecond-streaking]]
-- [[core-level-clock]]
-- [[molecular-orbital-imaging]]
-- [[shape-resonance]]
-- [[strong-field-ionization]]
-- [[强场超快]]
-- [[自由电子激光]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +72,70 @@ review_status: "pending"
 **适用边界**：题录级（has_pdf=false，confidence 0.5）；机制唯一性未定（多通道干涉/核运动 vibronic/Auger 寿命贡献）；N-1s vs C-1s 时延参考零点定义（绝对量还是相对量）未明；脉冲长度/streaking 波长/能标定等实验细节未核验；向含氧/含硫杂环的普适性未测。
 **代表作**：arXiv:2402.17685（LCLS 合作组）
 *方法卡回补 2026-10-19*
+
+
+## 合并自「2402.17685」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-attosecond-streaking-20260822
+
+标题：Attosecond X-ray Core-level Chronoscopy of Aromatic Molecules  
+作者：Jia-Bao Ji, Zhaoheng Guo, Taran Driver, Cynthia S. Trevisan, David Cesar, Xinxin Cheng, Joseph Duris, Paris L. Franz, James Glownia, Xiaochun Gong, Daniel Hammerland, Meng Han, Saijoscha Heck, Matthias Hoffmann, Andrei Kamalov 等（LCLS 合作组，含 Stanford、LBNL、IT Division at LBNL 等）；v1 提交于2024-02-27，v4 修订于2025-05-27。
+
+### 研究问题（Research Question）
+论文旨在把"阿秒计时学"（attosecond chronoscopy）从价电子域推进到 X 射线核心能级域，验证核心能级测量能否破解价壳层谱的拥塞与空间离域两大瓶颈，并利用元素与位点特异性揭示芳香氮杂环分子中阿秒电子散射—捕获的动力学规律。
+
+### 研究背景（Background）
+阿秒光致电离延迟已成为探测物质结构与电子动力学的前沿手段，但此前所有时间分辨光电子测量都局限在极紫外（≤120 eV），无法触及原子核心能级。自由电子激光（FEL）XLEAP 技术提供了 X 射线阿秒脉冲；而阿秒角条纹技术（circularly-polarized IR 角条纹）解决了 FEL—激光脉冲之间的时序抖动瓶颈，使 X 射线阿秒测量成为现实。该工作正是首个把该能力应用到多原子复杂分子的案例。
+
+### 研究方法（Methods）
+利用 LCLS 产生刚好超过氮 K 边（≈405 eV）的阿秒 X 射线脉冲，结合圆极化 IR 角条纹技术做时序控制；选取吡啶（pyridine, C₂ᵥ）、嘧啶（pyrimidine, C₂ᵥ）与均三嗪（s-triazine, D₃ₕ）三种氮杂苯系列为研究对象；用 C-1s 光电子（动能>110 eV，光电离延迟≲5 as）作为自参考基准，测量 N-1s 的绝对光电离延迟；与 LBNL 团队做的态-of-the-art 核心能级光电离计算（含 Kapur-Peierls 态、势垒穿透、部分波耦合分析）对照。
+
+### 主要发现与核心结论（Main Results）
+N-1s 光电离延迟最大可达 ≈300 as（接近氮 K 边阈值），随动能增加整体下降但在阈值上方 3–15 eV 出现局域极大；延迟随氮原子数（pyridine → pyrimidine → s-triazine）系统性增大；理论识别出每个分子中存在两个主导 shape resonance，证实光电子在分子平面内被囚禁；提出两条新机制：(i) 电负性更高的官能团（C-H → N）增加势垒高度，增强捕获；(ii) 分子骨架对称性提高（C₂ᵥ → D₃ₕ）抑制高 L 部分波与低 L 部分波之间的耦合，延长高 L 囚禁态寿命。
+
+### 潜在研究方向（Future Directions）
+未来将把核心能级阿秒计时学推广到生物分子（嘧啶本身就是胸腺嘧啶/胞嘧啶/尿嘧啶的核苷酸骨架）与有机光电分子；核心能级谱"原子般简单"的特征将进一步打开阿秒电荷迁移、电荷转移、聚合物与有机半导体动力学的研究通道；XLEAP+角条纹的时间精度与 FEL 通量提升仍是工程层面的开放问题。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：X 射线核能级阿秒计时学：圆偏 IR 角条纹测氮杂环分子 N-1s 光电离延迟
+
+**原理**：把阿秒计时学从价电子域推进到 X 射线核能级域：LCLS（XLEAP）产生刚好超过氮 K 边（≈405 eV）的阿秒 X 射线脉冲，结合圆偏振 IR 角条纹（attosecond angular streaking）克服 FEL-激光时序抖动瓶颈；以 C-1s 光电子（动能>110 eV，延迟≲5 as）作自参考基准，测 N-1s 绝对光电离延迟。核心发现：N-1s 延迟最大 ≈300 as（近 K 边阈值），阈值上方 3–15 eV 出现局域极大；延迟随氮原子数系统增大；识别出每分子两个主导 shape resonance（光电子在分子平面内被囚禁）；新机制：(i) 电负性官能团升高势垒增强捕获，(ii) 骨架对称性提高抑制高/低 L 部分波耦合延长囚禁寿命。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| X 射线光子能量 | ≈405 eV（氮 K 边略上方，LCLS XLEAP 阿秒脉冲） | 研究方法（Methods） |
+| 自参考基准 | C-1s 光电子（动能 >110 eV，光电离延迟 ≲5 as） | 研究方法（Methods） |
+| N-1s 最大延迟 | ≈300 as（近阈值） | 主要发现与核心结论 |
+| 共振结构 | 阈值上方 3–15 eV 局域极大；每分子两个 shape resonance | 主要发现与核心结论 |
+| 分子系列 | 吡啶/嘧啶/均三嗪（C₂ᵥ/C₂ᵥ/D₃ₕ） | 研究方法（Methods） |
+| 理论对照 | 核心能级光电离计算（Kapur-Peierls 态、势垒穿透、部分波耦合） | 研究方法（Methods） |
+
+**适用边界**：XLEAP+角条纹的时间精度与 FEL 通量提升仍是工程开放问题；分子取向平均下的角条纹重建假设定标性（非单分子取向分辨）需读正文；两机制（电负性/对称性）为定性规律，无定量分离；推广到生物分子与有机半导体是计划方向而非本文结果。
+**代表作**：Ji, Guo, Driver, ... (LCLS 合作组), arXiv:2402.17685 (v4 2025-05), Attosecond X-ray Core-level Chronoscopy of Aromatic Molecules
+*方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2402.17685]]
+- [[TDDFT]]
+- [[attosecond-streaking]]
+- [[core-level-clock]]
+- [[general-attosecond-streaking-20260822]]
+- [[molecular-orbital-imaging]]
+- [[shape-resonance]]
+- [[strong-field-ionization]]
+- [[强场电离]]
+- [[强场超快]]
+- [[自由电子激光]]
+<!-- /linsai-wikilinks -->

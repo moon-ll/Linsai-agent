@@ -2,9 +2,9 @@
 title: "群速度色散对同步泵浦OPO中多模脉冲压缩光生成的影响"
 type: "papers"
 created: "2026-09-28T04:53:06Z"
-updated: "2026-09-28T04:58:25Z"
+updated: "2026-10-24T10:56:37Z"
 tags: ["OPO", "压缩光", "群速度色散", "脉冲量子光学", "同步泵浦", "强场超快"]
-related: ["BSV驱动HHG量子增强", "同步泵浦光学参量振荡器SPOPO", "多模压缩光", "强场超快", "腔内群速度色散", "超模耦合"]
+related: ["BSV驱动HHG量子增强", "general-bsv-driven-hhg-quantum-20260726", "同步泵浦光学参量振荡器SPOPO", "多模压缩光", "强场超快", "强场驱动", "腔内群速度色散", "超模耦合"]
 source_raw: "2024-2407.18826-effect-of-group-velocity-dispersion-on-the-generation-of-mul.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -56,16 +56,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-28T04:53:06Z
 - arXiv ID：2407.18826（2024，Meylahn et al.）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG量子增强]]
-- [[同步泵浦光学参量振荡器SPOPO]]
-- [[多模压缩光]]
-- [[强场超快]]
-- [[腔内群速度色散]]
-- [[超模耦合]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +66,16 @@ review_status: "pending"
 **适用边界**：页面为摘要级精读（68 行，无研究方法节），数值结果与理论推导细节未给出；不虚构参数。
 **代表作**：本文（arXiv:2407.18826）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动HHG量子增强]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[同步泵浦光学参量振荡器SPOPO]]
+- [[多模压缩光]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[腔内群速度色散]]
+- [[超模耦合]]
+<!-- /linsai-wikilinks -->

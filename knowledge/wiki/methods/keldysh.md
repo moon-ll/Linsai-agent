@@ -2,9 +2,9 @@
 title: "Keldysh 参数判据（隧穿极限）"
 type: "methods"
 created: "2026-10-11T14:03:29Z"
-updated: "2026-10-11T18:53:38Z"
+updated: "2026-10-24T04:54:37Z"
 tags: ["方法学", "#type/method"]
-related: ["1409.2725"]
+related: ["1409.2725", "强场电离"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -45,4 +45,5 @@ Keldysh 参数 γ（随场强增大、频率降低而减小）区分强场电离
 ## 关联概念
 
 - [[1409.2725]]
+- [[强场电离]]
 <!-- /linsai-wikilinks -->

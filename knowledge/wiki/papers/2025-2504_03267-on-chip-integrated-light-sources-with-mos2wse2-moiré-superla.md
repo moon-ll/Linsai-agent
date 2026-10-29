@@ -2,9 +2,9 @@
 title: "MoS2/WSe2 莫尔超晶格电信波段片上集成光源"
 type: "papers"
 created: "2026-10-20T04:50:51Z"
-updated: "2026-10-20T04:53:29Z"
+updated: "2026-10-25T19:00:09Z"
 tags: ["强场超快光学", "二维材料", "莫尔超晶格", "片上光源", "电信波段"]
-related: ["MoS2/WSe2 异质结", "强场超快", "强场超快光学", "片上集成光子学", "电信波段光源", "莫尔超晶格"]
+related: ["MoS2/WSe2 异质结", "层间耦合", "强场超快", "强场超快光学", "片上集成光子学", "电信波段光源", "莫尔超晶格", "非线性光学"]
 source_raw: "2025-2504.03267-on-chip-integrated-light-sources-with-mos2wse2-moiré-superla.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -105,16 +105,6 @@ review_status: "pending"
 - 原始材料：2025-2504.03267-on-chip-integrated-light-sources-with-mos2wse2-moiré-superla.md
 - 蒸馏时间：2026-10-20T04:50:51Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MoS2/WSe2 异质结]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[片上集成光子学]]
-- [[电信波段光源]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -131,3 +121,16 @@ review_status: "pending"
 **适用边界**：题录级（器件结构/制备工艺/激发条件/发光微观起源/集成损耗均未给）；与 MoTe₂ 单层的'更强'对比条件是否一致未知；功率/量子效率/线宽/偏振/载流子寿命等强场适用性指标全部缺失；强场超快性能是待验证问题而非已证明能力。
 **代表作**：arXiv:2504.03267
 *方法卡回补 2026-10-20*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MoS2/WSe2 异质结]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[片上集成光子学]]
+- [[电信波段光源]]
+- [[莫尔超晶格]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

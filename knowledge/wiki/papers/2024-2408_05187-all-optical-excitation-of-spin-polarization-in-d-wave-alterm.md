@@ -2,9 +2,9 @@
 title: "2024-2408_05187-all-optical-excitation-of-spin-polarization-in-d-wave-alterm"
 type: "papers"
 created: "2026-08-29T03:24:01Z"
-updated: "2026-10-23T18:56:05Z"
+updated: "2026-10-26T10:56:47Z"
 tags: []
-related: ["2408.05187", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2408.05187", "Berry 曲率", "CrSb", "DFT计算", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "反常霍尔效应", "强场电离", "强场超快", "强场驱动", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "贝里相位", "超快磁光", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2408.05187-all-optical-excitation-of-spin-polarization-in-d-wave-alterm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -248,6 +248,9 @@ merged_from: ["wiki/papers/2408.05187.md"]
 ## 关联概念
 
 - [[2408.05187]]
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[DFT计算]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
@@ -255,9 +258,15 @@ merged_from: ["wiki/papers/2408.05187.md"]
 - [[pump-probe]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[强场电离]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[超快磁光]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

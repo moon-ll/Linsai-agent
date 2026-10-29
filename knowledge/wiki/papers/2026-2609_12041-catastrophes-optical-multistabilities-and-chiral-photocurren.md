@@ -2,9 +2,9 @@
 title: "Catastrophes, Optical Multistabilities, and Chiral Photocurrent Hysteresis in Driven Weyl Semimetals"
 type: "papers"
 created: "2026-10-14T05:00:28Z"
-updated: "2026-10-14T05:01:20Z"
+updated: "2026-10-26T04:59:04Z"
 tags: ["Weyl半金属", "光学双稳态", "手性光电流", "滞后", "非线性屏蔽", "强场超快", "NSFC-强场超快"]
-related: ["pump-probe", "倾斜Weyl节点", "光学双稳态", "强场超快", "手性光电流", "时间反演对称性破缺", "螺旋度选择性", "非线性局域场屏蔽"]
+related: ["Weyl semimetal", "pump-probe", "倾斜Weyl节点", "光学双稳态", "强场超快", "强场驱动", "手性光电流", "时间反演对称性破缺", "螺旋度选择性", "非线性光学", "非线性局域场屏蔽"]
 source_raw: "2026-2609.12041-catastrophes-optical-multistabilities-and-chiral-photocurren.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -53,18 +53,6 @@ review_status: "pending"
 - 原始材料：2026-2609.12041-catastrophes-optical-multistabilities-and-chiral-photocurren.md
 - 蒸馏时间：2026-10-14T05:00:28Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[倾斜Weyl节点]]
-- [[光学双稳态]]
-- [[强场超快]]
-- [[手性光电流]]
-- [[时间反演对称性破缺]]
-- [[螺旋度选择性]]
-- [[非线性局域场屏蔽]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +72,19 @@ review_status: "pending"
 **适用边界**：摘要级来源（confidence 0.55），双稳态尺度（介观 domain vs 均匀体）与近场/远场区分未明；滞后开关速度的物理起源（plasmon 寿命 vs e-e 散射）未知；TW/cm² 强场下多光子/Floquet 激发对双稳结构的改变未评估；螺旋度选择性的连续可调 vs 开关式未判；与 Floquet-Weyl 文献的概念区分待理；临界强度/频率/温度数值缺失。
 **代表作**：arXiv:2609.12041 (2026), Catastrophes, optical multistabilities, and chiral photocurrent hysteresis in driven Weyl semimetals
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Weyl semimetal]]
+- [[pump-probe]]
+- [[倾斜Weyl节点]]
+- [[光学双稳态]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[手性光电流]]
+- [[时间反演对称性破缺]]
+- [[螺旋度选择性]]
+- [[非线性光学]]
+- [[非线性局域场屏蔽]]
+<!-- /linsai-wikilinks -->

@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2410_15404-continuous-relativistic-high-harmonic-generation-f"
 type: "papers"
 created: "2026-08-29T17:47:10Z"
-updated: "2026-09-26T04:59:25Z"
+updated: "2026-10-25T19:02:12Z"
 tags: []
-related: ["2410.15404", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2410.15404", "FROG", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2410.15404-continuous-relativistic-high-harmonic-generation-f.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:18Z"
 merged_from: ["wiki/papers/2410.15404.md"]
-
-
 ---
 
 # 连续相对论高次谐波产生：kHz 液膜等离子体镜
@@ -195,16 +191,6 @@ HHG 从等离子体镜（plasma mirror）是产生高强度孤立阿秒脉冲（
 
 **Note**: This paper (2410.15404) is about **plasma-mirror HHG**, not strictly "attosecond streaking retrieval." In the课题 context of "general-attosecond-streaking-20260822," this paper is relevant because the kHz liquid-sheet source it demonstrates is a key enabling platform for **high-statistics attosecond streaking measurements** and **streaking retrieval reproducibility studies** (the paper explicitly mentions streaking experiments as a target application enabled by its source).
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.15404]]
-- [[FROG]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -222,3 +208,18 @@ HHG 从等离子体镜（plasma mirror）是产生高强度孤立阿秒脉冲（
 **适用边界**：页面提取限实验平台与液膜靶制备开头（HHG 谱结果在后续）；液膜靶稳定性限制数据采集。
 **代表作**：本文（arXiv:2410.15404）；装置：LOA Salle Noire
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.15404]]
+- [[FROG]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

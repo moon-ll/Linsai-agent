@@ -2,9 +2,9 @@
 title: "Spin high-harmonic generation through terahertz laser-driven phonons"
 type: "papers"
 created: "2026-10-09T10:50:18Z"
-updated: "2026-10-17T10:53:45Z"
+updated: "2026-10-25T18:58:17Z"
 tags: ["HHG", "terahertz", "phonon", "spin", "quantum-magnet", "强场超快", "solid-HHG", "spin-phonon-coupling"]
-related: ["THz泵浦", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "固体HHG", "固体高次谐波", "强场超快", "磁声子", "自旋-声子耦合", "量子几何反演", "量子磁体", "高次谐波产生"]
+related: ["TDDFT", "THz泵浦", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "固体HHG", "固体高次谐波", "强场超快", "强场驱动", "相干控制", "磁声子", "自旋-声子耦合", "量子几何", "量子几何反演", "量子磁体", "高次谐波产生"]
 source_raw: "2024-2404.05830-spin-high-harmonic-generation-through-terahertz-laser-driven.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -90,6 +90,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDDFT]]
 - [[THz泵浦]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
@@ -97,8 +98,11 @@ review_status: "pending"
 - [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
 - [[磁声子]]
 - [[自旋-声子耦合]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[量子磁体]]
 - [[高次谐波产生]]

@@ -2,9 +2,9 @@
 title: "2023-doi-10-1088-1367-2630-acf4b8-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st"
 type: "papers"
 created: "2026-09-27T02:37:03Z"
-updated: "2026-10-10T10:54:21Z"
+updated: "2026-10-25T18:57:55Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "阿秒条纹相机"]
 source_raw: "2023-doi-10-1088-1367-2630-acf4b8-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,6 +79,7 @@ digest_level: "abstract"
 
 - [[FROG]]
 - [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

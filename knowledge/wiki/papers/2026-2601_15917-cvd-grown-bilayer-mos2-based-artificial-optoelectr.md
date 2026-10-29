@@ -2,9 +2,9 @@
 title: "2026-2601_15917-cvd-grown-bilayer-mos2-based-artificial-optoelectr"
 type: "papers"
 created: "2026-08-29T16:01:32Z"
-updated: "2026-10-22T18:56:30Z"
+updated: "2026-10-25T19:02:34Z"
 tags: []
-related: ["强场超快", "能谷电子学", "莫尔超晶格"]
+related: ["Berry 曲率", "强场超快", "强场驱动", "能谷电子学", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2601.15917-cvd-grown-bilayer-mos2-based-artificial-optoelectr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,7 +121,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[能谷电子学]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

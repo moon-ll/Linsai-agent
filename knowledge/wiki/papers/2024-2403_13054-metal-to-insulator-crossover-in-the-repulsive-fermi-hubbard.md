@@ -1,18 +1,17 @@
 ---
-
-
 title: "2024-2403_13054-metal-to-insulator-crossover-in-the-repulsive-fermi-hubbard"
 type: "papers"
 created: "2026-09-27T02:20:35Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-24T10:56:20Z"
+tags: []
+related: ["强场驱动", "量子几何"]
 source_raw: "2024-2403.13054-metal-to-insulator-crossover-in-the-repulsive-fermi-hubbard.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # Metal to insulator crossover in the repulsive Fermi Hubbard model probed by static correlations
@@ -90,11 +89,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +107,10 @@ _暂无关联概念_
 **适用边界**：仅适用符号问题可忽略的参数区（有限温有限格点）；温度需满足相干长度 < 系统尺寸；DQMC 无符号问题仅限半填充对称情形。
 **代表作**：本文（arXiv:2403.13054）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

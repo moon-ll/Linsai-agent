@@ -2,9 +2,9 @@
 title: "2025-2503_21238-hot-electron-injection-induced-symmetry-breaking-in-bilayer"
 type: "papers"
 created: "2026-09-26T22:02:58Z"
-updated: "2026-10-23T18:56:17Z"
+updated: "2026-10-29T04:55:17Z"
 tags: []
-related: ["二次谐波产生", "量子度规"]
+related: ["26", "27", "二次谐波产生", "二次谐波产生(SHG)", "强场驱动", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2503.21238-hot-electron-injection-induced-symmetry-breaking-in-bilayer.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,6 +121,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[26]]
+- [[27]]
 - [[二次谐波产生]]
+- [[二次谐波产生(SHG)]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2512_03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded"
 type: "papers"
 created: "2026-09-26T22:05:01Z"
-updated: "2026-09-28T04:59:14Z"
+updated: "2026-10-24T10:58:51Z"
 tags: []
-related: ["强关联体系", "自由电子激光", "莫尔超晶格", "贝里相位"]
+related: ["强关联体系", "强场驱动", "相干声子", "自由电子激光", "莫尔超晶格", "贝里相位", "量子几何"]
 source_raw: "2025-2512.03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,14 +135,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强关联体系]]
-- [[自由电子激光]]
-- [[莫尔超晶格]]
-- [[贝里相位]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -160,3 +152,15 @@ digest_level: "fulltext"
 **适用边界**：页面提取限装置配置（共振模式识别与机制在后续）；ΔR/R 读出限 (ab) 拉曼活性模式。
 **代表作**：本文（arXiv:2512.03691）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强关联体系]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[贝里相位]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

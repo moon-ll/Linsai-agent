@@ -2,9 +2,9 @@
 title: "Nonclassical light generation and control from laser-driven semiconductor intraband excitations"
 type: "papers"
 created: "2026-10-16T10:52:49Z"
-updated: "2026-10-16T10:54:25Z"
+updated: "2026-10-25T18:57:58Z"
 tags: ["半导体HHG", "量子光学", "Bloch电流", "非经典光", "强场超快", "模式纠缠"]
-related: ["BSV驱动HHG量子描述", "半导体高次谐波产生", "强场量子光学", "非经典光场", "高次谐波产生"]
+related: ["BSV驱动HHG量子描述", "general-bsv-driven-hhg-quantum-20260726", "半导体高次谐波产生", "强场量子光学", "非线性光学", "非经典光场", "高次谐波产生"]
 source_raw: "2024-2211.06177-nonclassical-light-generation-and-control-from-laser-driven.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -52,15 +52,6 @@ review_status: "pending"
 - 原始材料：2024-2211.06177-nonclassical-light-generation-and-control-from-laser-driven.md
 - 蒸馏时间：2026-10-16T10:52:49Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG量子描述]]
-- [[半导体高次谐波产生]]
-- [[强场量子光学]]
-- [[非经典光场]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -71,3 +62,15 @@ review_status: "pending"
 **适用边界**：纯理论/建模；材料模型（Kane/紧束缚/多带）与驱动强度区间未披露；模式纠缠的模式基底选择歧义（频率/偏振/OAM 同时出现时）未澄清；仅 intraband 通道，与通常占主导的 interband 极化电流在量子层面的相干叠加关系未处理；双光子符合等实验验证缺失。
 **代表作**：arXiv:2211.06177（Gonoskov/Sondenheimer et al.）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动HHG量子描述]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[半导体高次谐波产生]]
+- [[强场量子光学]]
+- [[非线性光学]]
+- [[非经典光场]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -1,18 +1,16 @@
 ---
-
 title: "2024-PhysRevB_110_035405-moiré-excitons-in-biased-twisted-bilayer-graphene-under-a-se"
 type: "papers"
 created: "2026-09-27T04:51:13Z"
-updated: "2026-09-27T04:58:12Z"
+updated: "2026-10-25T18:59:22Z"
 tags: []
-related: ["强场超快"]
+related: ["半导体Bloch方程", "强场超快", "强场驱动"]
 source_raw: "2024-PhysRevB.110.035405-moiré-excitons-in-biased-twisted-bilayer-graphene-under-a-se.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -62,11 +60,6 @@ digest_level: "abstract"
   - 原始材料：2024-PhysRevB.110.035405-moiré-excitons-in-biased-twisted-bilayer-graphene-under-a-se.md
   - 蒸馏时间：2026-09-27T04:50:44Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +70,11 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（69 行），无量化数据与计算参数；SBE 具体截断/基底未给出。
 **代表作**：Duarte et al., Phys. Rev. B 110, 035405 (2024)
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[半导体Bloch方程]]
+- [[强场超快]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

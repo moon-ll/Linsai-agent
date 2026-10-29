@@ -2,9 +2,9 @@
 title: "带隙石墨烯中的高次谐波产生及其椭圆度"
 type: "papers"
 created: "2026-10-14T04:58:10Z"
-updated: "2026-10-14T05:01:15Z"
+updated: "2026-10-25T19:00:15Z"
 tags: ["HHG", "石墨烯", "紧束缚密度矩阵", "电子-空穴相干", "caustic效应", "椭圆度", "deepxiv-论文库", "NSFC-强场超快"]
-related: ["Weyl/SSH系统HHG", "带隙石墨烯HHG", "强场超快", "强场超快光学", "电子-空穴相干时间T2", "长/短轨迹收敛", "高次谐波产生"]
+related: ["TDDFT", "Weyl/SSH系统HHG", "带隙石墨烯HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "电子-空穴相干时间T2", "长/短轨迹收敛", "高次谐波产生"]
 source_raw: "2025-2504.17335-high-order-harmonic-generation-and-its-ellipticity-in-gapped.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -60,17 +60,6 @@ review_status: "pending"
 - arXiv ID: 2504.17335
 - 提案归属：general-ssh-weyl-20260920, NSFC-强场超快
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Weyl/SSH系统HHG]]
-- [[带隙石墨烯HHG]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[电子-空穴相干时间T2]]
-- [[长/短轨迹收敛]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +79,18 @@ review_status: "pending"
 **适用边界**：原始摘要为空（abstract 字段空），能隙/激光参数/谐波阶次/T₂ 数值均缺失；caustic 判据（Gabor 时频 vs 群延迟奇点）未明；T₂ 引入方式（Lindblad vs 唯象衰减）与动量依赖性未知；caustic 与多通道干涉解释在此简单体系简并（区分证据待查）；椭圆度信号的实验可测性（衬底/带隙打开方式耦合）未评估。
 **代表作**：Liu et al., arXiv:2504.17335 (2025), High-order harmonic generation and its ellipticity in gapped graphene
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[Weyl/SSH系统HHG]]
+- [[带隙石墨烯HHG]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[拓扑表面态]]
+- [[电子-空穴相干时间T2]]
+- [[长/短轨迹收敛]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

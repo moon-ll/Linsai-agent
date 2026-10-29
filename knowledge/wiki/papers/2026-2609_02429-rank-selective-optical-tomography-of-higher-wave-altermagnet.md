@@ -2,9 +2,9 @@
 title: "2026-2609_02429-rank-selective-optical-tomography-of-higher-wave-altermagnet"
 type: "papers"
 created: "2026-09-27T02:49:17Z"
-updated: "2026-09-28T05:00:19Z"
+updated: "2026-10-26T10:59:12Z"
 tags: []
-related: ["2609.02429", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "量子度规"]
+related: ["2609.02429", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2609.02429-rank-selective-optical-tomography-of-higher-wave-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,15 +110,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2609.02429]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -138,3 +129,18 @@ digest_level: "fulltext"
 **适用边界**：幂次判据固定领头允许阶而非谱权重（C_ℓ 可被附加对称性/偶然零点压低）；i 波受 (q/k₀)⁴ 惩罚、需近场增强补偿；SOC 激活的低秩张量属材料依赖背景，需逐材料磁点群甄别；MnTe 未计算有限 q 光学系数本身；SM 中 DFT 参数（k 网格/U 值）在给定全文内截断不可核实。
 **代表作**：MnTe g 波 DFT 验证（本文）；微观基准为秩纯 Dirac 模型 + 有限 q 位移态响应（Ward 恒等式精确满足）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2609.02429]]
+- [[CrSb]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[圆二色性]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

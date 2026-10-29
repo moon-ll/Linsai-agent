@@ -2,9 +2,9 @@
 title: "2025-2511_08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in"
 type: "papers"
 created: "2026-09-27T02:33:43Z"
-updated: "2026-09-28T04:59:11Z"
+updated: "2026-10-25T19:01:27Z"
 tags: []
-related: ["Berry曲率", "Carrier-envelope phase control of ultrafast photocurrents in layered MoS2", "general-mos2-20260905", "莫尔超晶格", "贝里联络", "量子度规"]
+related: ["Berry曲率", "Carrier-envelope phase control of ultrafast photocurrents in layered MoS2", "general-mos2-20260905", "强场驱动", "相干控制", "莫尔超晶格", "贝里联络", "载波包络相位", "量子几何", "量子度规"]
 source_raw: "2025-2511.08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,16 +139,6 @@ CEP敏感电流控制已在块体介质、半导体和石墨烯中被广泛报�
 ### 潜在研究方向（Future Directions）
 未来工作需将弱场结论向强场隧穿/再碰撞区间延伸；探索双层反演对称恢复对CEP二次谐波电流通道的淬灭效应；研究自旋-能谷耦合下CEP对自旋极化电流的选择性；并把CEP光电流与高次谐波（HHG）发射的Berry曲率探测耦合，构建更完备的电场敏感MoS₂光电子学-路径调控元件。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Carrier-envelope phase control of ultrafast photocurrents in layered MoS2]]
-- [[general-mos2-20260905]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -165,3 +155,18 @@ CEP敏感电流控制已在块体介质、半导体和石墨烯中被广泛报�
 **适用边界**：页面提取限装置表开头（驱动波长/强度/材料体系在后续表）；时间积分测量丢失单发信息。
 **代表作**：本文（arXiv:2511.08148）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry曲率]]
+- [[Carrier-envelope phase control of ultrafast photocurrents in layered MoS2]]
+- [[general-mos2-20260905]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

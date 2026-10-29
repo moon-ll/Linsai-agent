@@ -2,9 +2,9 @@
 title: "Tunable HHG from solid ZnO fiber thin film"
 type: "papers"
 created: "2026-10-21T10:51:13Z"
-updated: "2026-10-21T10:56:16Z"
+updated: "2026-10-25T18:59:39Z"
 tags: ["高次谐波产生", "ZnO薄膜", "光纤集成", "中红外强场光学", "超快光学"]
-related: ["中红外驱动", "光纤端面非线性光学", "固态高次谐波产生", "强场超快", "相位匹配", "集成化超快光源", "高次谐波产生"]
+related: ["中红外驱动", "光纤端面非线性光学", "固态高次谐波", "固态高次谐波产生", "强场超快", "相位匹配", "集成化超快光源", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2410.02854-tunable-hhg-from-solid-zno-fiber-thin-film.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -83,17 +83,6 @@ review_status: "pending"
 - 原始材料：2025-2410.02854-tunable-hhg-from-solid-zno-fiber-thin-film.md
 - 蒸馏时间：2026-10-21T10:51:13Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[中红外驱动]]
-- [[光纤端面非线性光学]]
-- [[固态高次谐波产生]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[集成化超快光源]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -111,3 +100,17 @@ review_status: "pending"
 **适用边界**：摘要级：调谐变量与机制、转换效率/输出功率、薄膜厚度与溅射工艺、驱动脉宽能量偏振均未给出；端面局域场增强与热效应待全文核实。
 **代表作**：Tunable HHG from solid ZnO fiber thin film（arXiv:2410.02854）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[中红外驱动]]
+- [[光纤端面非线性光学]]
+- [[固态高次谐波]]
+- [[固态高次谐波产生]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[集成化超快光源]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

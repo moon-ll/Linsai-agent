@@ -2,9 +2,9 @@
 title: "2024-2404_20388-quantum-optical-signatures-of-band-topology-in-solid-state-h"
 type: "papers"
 created: "2026-08-29T06:05:06Z"
-updated: "2026-09-28T04:58:20Z"
+updated: "2026-10-25T18:58:21Z"
 tags: []
-related: ["Quantum Optical Signatures of Band Topology in Solid-State High Harmonics", "general-moire-strong-field-probe-20260726", "固体高次谐波", "强场超快", "莫尔超晶格", "贝里联络", "高次谐波产生"]
+related: ["Quantum Optical Signatures of Band Topology in Solid-State High Harmonics", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固态高次谐波", "强场超快", "强场超快探测", "强场驱动", "莫尔超晶格", "贝里联络", "高次谐波产生"]
 source_raw: "2024-2404.20388-quantum-optical-signatures-of-band-topology-in-solid-state-h.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -57,17 +57,6 @@ digest_level: "abstract"
   - 原始材料：2024-2404.20388-quantum-optical-signatures-of-band-topology-in-solid-state-h.md
   - 蒸馏时间：2026-08-29T06:04:22Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Quantum Optical Signatures of Band Topology in Solid-State High Harmonics]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[贝里联络]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +73,18 @@ digest_level: "abstract"
 **适用边界**：原始材料仅含标题与元数据、缺摘要 DOI 与全文（本页自注'无法确认具体模型体系与拓扑不变量映射关系'），模型体系（紧束缚/SBE/全量子光学模拟）、'量子光学特征'具体所指（谐波场压缩/反聚束/纠缠/驱动-谐波量子关联）、拓扑指纹对无序/温度/退相干/有限脉冲包络的鲁棒性均未确认；与已有 HHG 探测贝里曲率/陈数方案相比的不可替代优势未明；实验探测方案（单光子计数/符合测量/同差外差）未给。
 **代表作**：Denis Ilin, Alexander S. Solntsev, Ivan Iorsh, Quantum Optical Signatures of Band Topology in Solid-State High Harmonics（arXiv:2404.20388，2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Quantum Optical Signatures of Band Topology in Solid-State High Harmonics]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[固体高次谐波]]
+- [[固态高次谐波]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[贝里联络]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

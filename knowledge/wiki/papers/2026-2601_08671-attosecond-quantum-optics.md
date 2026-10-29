@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2601_08671-attosecond-quantum-optics"
 type: "papers"
 created: "2026-08-29T02:49:57Z"
-updated: "2026-09-27T04:58:36Z"
+updated: "2026-10-29T04:55:25Z"
 tags: ["deepxiv-论文库", "深度解析", "Attosecond quantum optics / petahertz optoelectronics"]
-related: ["Attosecond quantum optics", "交变磁体", "相位匹配", "阿秒条纹相机", "高次谐波产生"]
+related: ["A", "Attosecond quantum optics", "B", "bright squeezed vacuum", "交变磁体", "亮压缩真空", "压缩态", "孤立阿秒脉冲", "强场驱动", "明亮压缩真空", "相位匹配", "量子几何", "阿秒条纹相机", "阿秒脉冲合成", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2026-2601.08671-attosecond-quantum-optics.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:54Z"
 merged_from: ["wiki/papers/2601.08671.md"]
-
-
 ---
 
 • # Attosecond quantum optics
@@ -123,15 +119,6 @@ This paper lands directly inside three of Linsai's active frontiers. (1) Solid-s
 - [arXiv 2601.08671](https://arxiv.org/abs/2601.08671)
 - 导入自 hermes 深度分析（2026-09-26T04:40:42Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Attosecond quantum optics]]
-- [[交变磁体]]
-- [[相位匹配]]
-- [[阿秒条纹相机]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -150,3 +137,24 @@ This paper lands directly inside three of Linsai's active frontiers. (1) Solid-s
 **适用边界**：有效单模 Wigner 重建为拟合近似；T-window 模型为唯象拟合；正交分量选择依赖三束几何稳定性；拍赫兹晶体管读出需功率对照实验分离噪声来源。
 **代表作**：本文（arXiv:2601.08671）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[A]]
+- [[Attosecond quantum optics]]
+- [[B]]
+- [[bright squeezed vacuum]]
+- [[交变磁体]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[阿秒条纹相机]]
+- [[阿秒脉冲合成]]
+- [[高次谐波产生]]
+- [[高次谐波产生 HHG]]
+<!-- /linsai-wikilinks -->

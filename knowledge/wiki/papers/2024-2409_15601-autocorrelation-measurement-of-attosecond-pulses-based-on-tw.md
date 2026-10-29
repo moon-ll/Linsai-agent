@@ -1,23 +1,19 @@
 ---
-
-
 title: "2024-2409_15601-autocorrelation-measurement-of-attosecond-pulses-based-on-tw"
 type: "papers"
 created: "2026-08-29T09:10:02Z"
-updated: "2026-09-26T04:58:19Z"
+updated: "2026-10-25T18:58:55Z"
 tags: []
-related: ["2409.15601", "FROG", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["2409.15601", "FROG", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场驱动", "载波包络相位", "量子几何", "阿秒条纹相机", "阿秒脉冲串"]
 source_raw: "2024-2409.15601-autocorrelation-measurement-of-attosecond-pulses-based-on-tw.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:13Z"
 merged_from: ["wiki/papers/2409.15601.md"]
-
-
 ---
 
 # 基于双光子双电离的阿秒脉冲自相关测量
@@ -197,16 +193,6 @@ TPDI 概率随双脉冲时间延迟变化呈**干涉自相关（IAC）曲线**�
 
 **备注**：本文是 general-attosecond-streaking-20260822 课题“研究方案”章节 lit_search 检索到的候选文献之一，定位为“自相关型阿秒脉冲表征”的代表性理论方案，与 streaking 交叉相关路线形成方法论对照。全文文本已存至 /tmp/paper_2409_15601.txt 备查。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2409.15601]]
-- [[FROG]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -224,3 +210,21 @@ TPDI 概率随双脉冲时间延迟变化呈**干涉自相关（IAC）曲线**�
 **适用边界**：页面提取限理论框架节（具体数值未给）；双脉冲相同假设（异色扩展缺失）；TDPT 与 TDSE 一致性限微扰强度区。
 **代表作**：本文（arXiv:2409.15601）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2409.15601]]
+- [[FROG]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[TDSE]]
+- [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[阿秒条纹相机]]
+- [[阿秒脉冲串]]
+<!-- /linsai-wikilinks -->

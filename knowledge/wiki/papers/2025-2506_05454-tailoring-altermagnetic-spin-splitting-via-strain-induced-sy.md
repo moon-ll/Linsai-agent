@@ -2,9 +2,9 @@
 title: "Strain-Tailored Altermagnetic Spin Splitting in CrSb (arXiv:2506.05454)"
 type: "papers"
 created: "2026-09-27T10:53:49Z"
-updated: "2026-10-10T10:54:32Z"
+updated: "2026-10-26T10:57:21Z"
 tags: ["altermagnetism", "CrSb", "strain-engineering", "spin-splitting", "symmetry-lowering", "强场超快", "deepxiv-论文库"]
-related: ["altermagnet", "arpes", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "spin-splitting", "strain control", "symmetry engineering", "ultrafast order parameter readout", "交变磁体", "强场超快"]
+related: ["CrSb", "altermagnet", "arpes", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "spin-splitting", "strain control", "symmetry engineering", "ultrafast order parameter readout", "交变磁体", "强场超快", "相干声子", "自旋劈裂"]
 source_raw: "2025-2506.05454-tailoring-altermagnetic-spin-splitting-via-strain-induced-sy.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -91,6 +91,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CrSb]]
 - [[altermagnet]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
@@ -101,4 +102,6 @@ digest_level: "abstract"
 - [[ultrafast order parameter readout]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[相干声子]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

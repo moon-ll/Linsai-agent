@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2024-2405_17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit"
 type: "papers"
 created: "2026-08-29T11:36:13Z"
-updated: "2026-08-30T04:53:55Z"
+updated: "2026-10-25T18:58:28Z"
 tags: []
-related: ["RABBITT"]
+related: ["RABBIT", "RABBITT", "强场驱动", "阿秒科学"]
 source_raw: "2024-2405.17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.48550/arXiv.2405.17949"]
 digest_level: "fulltext"
-
-
-
 ---
 
 # 激光驱动半导体产生的VUV阿秒脉冲用于 Cs 原子超快电离动力学的追踪
@@ -135,11 +129,6 @@ digest_level: "fulltext"
 
 - 蒸馏自全文（deep-read）：Nayak, A. et al. "Attosecond spectroscopy using vacuum-ultraviolet pulses emitted from laser-driven semiconductors." arXiv:2405.17949 (2024). DOI: 10.48550/arXiv.2405.17949
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -176,3 +165,12 @@ digest_level: "fulltext"
 **适用边界**：适用于低电离势（IP 为 few eV 量级）且高极化率的原子/分子体系；dressing 场太弱无法诱发连续区非线性跃迁（无 sideband/streaking），发射时间只能重建脉冲形状、不能给出与驱动激光的绝对同步（含未定加性常数）。
 **代表作**：Nayak, A. et al. 2024 (arXiv:2405.17949)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBIT]]
+- [[RABBITT]]
+- [[强场驱动]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

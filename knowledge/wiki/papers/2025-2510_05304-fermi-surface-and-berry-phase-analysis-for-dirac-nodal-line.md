@@ -2,9 +2,9 @@
 title: "SrGa2/BaGa2 Dirac节线半金属的Fermi面与Berry相位——一篇方法论警示论文"
 type: "papers"
 created: "2026-10-11T12:03:16Z"
-updated: "2026-10-11T12:05:50Z"
+updated: "2026-10-26T10:57:43Z"
 tags: ["papers", "Dirac节线半金属", "Berry相位", "Lifshitz-Kosevich拟合", "SrGa2", "BaGa2", "拓扑量子振荡", "方法论"]
-related: ["Berry curvature probing", "DFT+量子振荡联合方法", "High-order harmonic generation in solids", "Landé g-factor", "Nodal line semimetal", "Strong-field ultrafast optics", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快"]
+related: ["Berry curvature probing", "Berry 曲率", "DFT+量子振荡联合方法", "High-order harmonic generation in solids", "Landé g-factor", "Nodal line semimetal", "Strong-field ultrafast optics", "arpes", "key-transient-quantum-phase-optical-20260726", "strong-field ultrafast optics", "强场超快", "强场驱动"]
 source_raw: "2025-2510.05304-fermi-surface-and-berry-phase-analysis-for-dirac-nodal-line.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -51,19 +51,6 @@ review_status: "pending"
 - 关联提案：key-transient-quantum-phase-optical-20260726
 - 备注：摘要级元数据，未给出具体拟合参数、温度、振荡频率等定量细节，本笔记不做编造。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry curvature probing]]
-- [[DFT+量子振荡联合方法]]
-- [[High-order harmonic generation in solids]]
-- [[Landé g-factor]]
-- [[Nodal line semimetal]]
-- [[Strong-field ultrafast optics]]
-- [[arpes]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +69,20 @@ review_status: "pending"
 **适用边界**：摘要级来源，拟合参数/温度/振荡频率等定量细节未给出；简并的严重性随频率/温度范围与体系（节线多极值截面）的变化未量化；时间分辨手段能否避开静态拟合简并未验证；节线受非对称性保护的条件需精读。
 **代表作**：arXiv:2510.05304 (2025), Fermi surface and Berry phase analysis for Dirac nodal line semimetals SrGa2/BaGa2
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry curvature probing]]
+- [[Berry 曲率]]
+- [[DFT+量子振荡联合方法]]
+- [[High-order harmonic generation in solids]]
+- [[Landé g-factor]]
+- [[Nodal line semimetal]]
+- [[Strong-field ultrafast optics]]
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[strong-field ultrafast optics]]
+- [[强场超快]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

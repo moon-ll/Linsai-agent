@@ -2,9 +2,9 @@
 title: "偏振/手性分辨谐波探测"
 type: "methods"
 created: "2026-10-04T06:42:42Z"
-updated: "2026-10-04T10:53:57Z"
+updated: "2026-10-25T18:56:34Z"
 tags: ["方法学", "#type/method"]
-related: ["2603.05346"]
+related: ["2603.05346", "DFT计算", "TDDFT", "Weyl半金属"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.6
@@ -40,4 +40,7 @@ settled_count: 1
 ## 关联概念
 
 - [[2603.05346]]
+- [[DFT计算]]
+- [[TDDFT]]
+- [[Weyl半金属]]
 <!-- /linsai-wikilinks -->

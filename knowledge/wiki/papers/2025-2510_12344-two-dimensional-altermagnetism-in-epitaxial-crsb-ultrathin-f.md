@@ -2,9 +2,9 @@
 title: "2025-2510_12344-two-dimensional-altermagnetism-in-epitaxial-crsb-ultrathin-f"
 type: "papers"
 created: "2026-08-29T08:46:51Z"
-updated: "2026-09-28T04:59:07Z"
+updated: "2026-10-26T10:57:44Z"
 tags: []
-related: ["2510.12344", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2510.12344", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "层间耦合", "强场超快", "强场驱动", "拓扑表面态", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.12344-two-dimensional-altermagnetism-in-epitaxial-crsb-ultrathin-f.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,19 +132,6 @@ merged_from: ["wiki/papers/2510.12344.md"]
 
 5. **超快光学探测**：可结合本文的磁性结构表征，探索用高次谐波产生（HHG）或阿秒瞬态吸收谱（ATAS）进行超快动力学测量的可行性。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.12344]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -162,3 +149,25 @@ merged_from: ["wiki/papers/2510.12344.md"]
 **适用边界**：页面提取限方法节（二维交变磁关键数值在结果）；Bi₂Te₃ 衬底界面态与 CrSb 本征态的分离依赖 QPI 分析；U=3.5 eV 经验取值。
 **代表作**：本文（arXiv:2510.12344）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.12344]]
+- [[CrSb]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑表面态]]
+- [[时间反演对称性破缺]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

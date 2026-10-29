@@ -2,9 +2,9 @@
 title: "反康普顿散射成像二维反铁磁Néel矢量"
 type: "papers"
 created: "2026-09-29T18:55:55Z"
-updated: "2026-09-29T18:57:29Z"
+updated: "2026-10-24T05:00:43Z"
 tags: ["反铁磁", "Néel矢量", "Compton散射", "二维磁体", "MnPS3", "磁序成像", "强场超快"]
-related: ["MnPS3", "pump-probe", "二维范德华磁体", "光-磁耦合", "反铁磁序参量超快读出", "强场超快"]
+related: ["MnPS3", "pump-probe", "二维范德华磁体", "光-磁耦合", "反铁磁序参量超快读出", "强场超快", "强场驱动"]
 source_raw: "2026-2607.25418-imaging-the-néel-vector-in-two-dimensional-antiferromagnets.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,16 +51,6 @@ review_status: "pending"
 - 原始材料：2026-2607.25418-imaging-the-néel-vector-in-two-dimensional-antiferromagnets.md
 - 蒸馏时间：2026-09-29T18:55:55Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[pump-probe]]
-- [[二维范德华磁体]]
-- [[光-磁耦合]]
-- [[反铁磁序参量超快读出]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +68,15 @@ review_status: "pending"
 **适用边界**：基态/静态层面成像（时间分辨未演示，需激光驱动 X 射线源做 pump-probe）；antisymmetric 分量比对称分量小一个量级以上、2D 样品信号弱（厚度/通量/积分时间要求未量化）；其它磁空间群（zigzag/stripe/120°）的散射张量结构需逐材料拟合；非平衡序（强场 canting/瞬态 FM-like 态）下的干净性未验证。
 **代表作**：反康普顿散射 Néel 矢量成像（本文，arXiv 2607.25418，2D MnPS₃）。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[pump-probe]]
+- [[二维范德华磁体]]
+- [[光-磁耦合]]
+- [[反铁磁序参量超快读出]]
+- [[强场超快]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

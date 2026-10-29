@@ -2,9 +2,9 @@
 title: "四阶与六阶非线性自旋电流整流——3D h-wave/j-wave 奇宇称磁体"
 type: "papers"
 created: "2026-09-29T18:52:21Z"
-updated: "2026-09-29T18:57:27Z"
+updated: "2026-10-24T10:59:55Z"
 tags: ["非线性自旋输运", "奇宇称磁体", "整流效应", "FeSe", "Ezawa", "deepxiv-论文库"]
-related: ["Berry曲率", "Berry曲率非线性霍尔", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "反常霍尔效应", "反铁磁自旋电子学", "强场THz泵浦", "强场超快"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率非线性霍尔", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "反常霍尔效应", "反铁磁自旋电子学", "强场THz泵浦", "强场超快"]
 source_raw: "2026-2603.23915-fourth-order-and-six-order-nonlinear-spin-current-rectifier.md"
 growth_stage: "seedling"
 confidence: 0.35
@@ -50,20 +50,6 @@ Ezawa 这篇延续他近两年对"非传统磁体对称性分类"的系统化路
 - 原始材料：2026-2603.23915-fourth-order-and-six-order-nonlinear-spin-current-rectifier.md
 - 蒸馏时间：2026-09-29T18:52:21Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Berry曲率非线性霍尔]]
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[反常霍尔效应]]
-- [[反铁磁自旋电子学]]
-- [[强场THz泵浦]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +66,19 @@ Ezawa 这篇延续他近两年对"非传统磁体对称性分类"的系统化路
 **适用边界**：页面自注'abstract 为空，一切只能基于 pipeline 一句总结 + Ezawa 组工作风格推演，置信度很低'（confidence 0.35），核心公式、整流系数数值、对称性选择定则均未拿到；h-wave 磁在 FeSe 中的序参量形式、与向列序/条纹反铁磁序的关系未明；4 阶与 6 阶响应的实验区分方案未给；h-wave 磁是基态自发破缺还是需掺杂/应变/外场稳定未知；FeSe 超导转变（bulk ~9 K/薄膜 ~65 K）附近高阶自旋整流信号被压制还是放大、与超导序参量的耦合未讨论。
 **代表作**：Ezawa, 四阶与六阶非线性自旋电流整流——3D h-wave/j-wave 奇宇称磁体（arXiv:2603.23915，2026，低置信度）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Berry曲率非线性霍尔]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[反常霍尔效应]]
+- [[反铁磁自旋电子学]]
+- [[强场THz泵浦]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

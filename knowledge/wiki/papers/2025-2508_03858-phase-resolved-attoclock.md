@@ -2,9 +2,9 @@
 title: "2025-2508_03858-phase-resolved-attoclock"
 type: "papers"
 created: "2026-09-26T22:36:08Z"
-updated: "2026-10-16T04:59:10Z"
+updated: "2026-10-24T10:58:14Z"
 tags: []
-related: ["2508.03858", "Phase-Resolved Attoclock", "general-attosecond-streaking-20260822", "强场超快"]
+related: ["2508.03858", "Phase-Resolved Attoclock", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2508.03858-phase-resolved-attoclock.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,4 +89,6 @@ digest_level: "fulltext"
 - [[Phase-Resolved Attoclock]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

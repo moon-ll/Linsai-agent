@@ -2,9 +2,9 @@
 title: "2024-2406_13109-photon-statistics-from-non-hermitian-floquet-theory-high-har"
 type: "papers"
 created: "2026-08-29T06:36:51Z"
-updated: "2026-09-28T04:58:23Z"
+updated: "2026-10-25T18:58:34Z"
 tags: []
-related: ["莫尔超晶格", "量子度规"]
+related: ["强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2024-2406.13109-photon-statistics-from-non-hermitian-floquet-theory-high-har.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,12 +95,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -120,3 +114,15 @@ digest_level: "fulltext"
 **适用边界**：'完全相等'仅在单共振 Floquet 近似成立（真实实验基态布居多个激发共振态，多共振干涉对 P(N_IR) 的修正需定量估计）；1D 单电子模型势（推广到 3D 多电子 Ar/Xe 含关联待做）；假设吸收光子数远小于脉冲总光子数且包络支持大量光学周期（少周期脉冲下绝热近似失效，CEP 影响未研究）；HHG/ATI 奇偶竞争随强度波长的完整相图未给；Wigner 型涨落归因混沌动力学但缺定量判据。
 **代表作**：Photon Statistics from Non-Hermitian Floquet Theory: HHG and ATI Spectra Detected via IR Detectors（arXiv:2406.13109）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_18945-flat-and-topological-floquet-minibands-from-patterned-light"
 type: "papers"
 created: "2026-09-25T20:58:05Z"
-updated: "2026-09-28T18:53:57Z"
+updated: "2026-10-26T04:58:57Z"
 tags: []
-related: ["2608.18945", "arpes", "莫尔超晶格", "量子度规"]
+related: ["2608.18945", "arpes", "圆二色性", "层间耦合", "强场泵浦-探测", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2608.18945-flat-and-topological-floquet-minibands-from-patterned-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,6 +106,12 @@ digest_level: "fulltext"
 
 - [[2608.18945]]
 - [[arpes]]
+- [[圆二色性]]
+- [[层间耦合]]
+- [[强场泵浦-探测]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

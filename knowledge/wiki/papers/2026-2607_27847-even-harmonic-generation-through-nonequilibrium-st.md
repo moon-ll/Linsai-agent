@@ -2,17 +2,17 @@
 title: "偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）"
 type: "papers"
 created: "2026-08-15T23:14:39Z"
-updated: "2026-10-22T18:56:46Z"
-tags: ["固体HHG", "偶次谐波", "对称性破缺", "开放量子系统", "Lindblad主方程", "非平衡稳态"]
-related: ["2607.27847", "HHG选择定则", "SSH模型", "general-bsv-driven-hhg-quantum-20260726", "相位匹配", "超快非线性光谱", "输运电流探测", "非线性霍尔效应", "驱动-耗散系统", "高次谐波产生", "高次谐波产生（HHG）"]
+updated: "2026-10-27T18:55:57Z"
+tags: ["固体HHG", "偶次谐波", "对称性破缺", "开放量子系统", "Lindblad主方程", "非平衡稳态", "高次谐波", "SSH模型", "输运电流", "论文精读"]
+related: ["2607.27847", "Berry 曲率", "HHG选择定则", "SSH模型", "TDDFT", "general-bsv-driven-hhg-quantum-20260726", "偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）", "光波电子学", "协方差矩阵", "固体高次谐波", "圆二色性", "强场驱动", "相位匹配", "耗散动力学", "超快非线性光谱", "输运电流探测", "量子输运", "非线性光学", "非线性霍尔效应", "驱动-耗散系统", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.27847-even-harmonic-generation-through-nonequilibrium-st.md"
 growth_stage: "mature"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
-updated_at: "2026-09-25T15:43:55Z"
-merged_from: ["wiki/papers/2607.27847.md"]
+updated_at: "2026-10-27T12:47:47Z"
+merged_from: ["wiki/papers/2607.27847.md", "wiki/papers/2026-260727847-even-harmonic-generation-through-nonequilibri.md"]
 ---
 
 # 偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）
@@ -122,16 +122,56 @@ I have all the content needed. Now I'll compile the structured notes.
 **代表作**：Jangjan, Kashef, Pooyan, Scheel, Bauer（arXiv:2607.27847，2026-07-30，13 页）。强场接口：中心对称样品的偶次峰判源清单应加入'非平衡稳态'一项（光泵浦载流子输运态/接触电流态）；偶次谐波强度-电流映射若定量成立即为飞秒尺度全光学电流探针（petahertz electronics 方向）。
 *方法卡回补 2026-09-28*
 
+
+## 合并自「偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）」
+
+# 偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）
+
+## 林赛的理解
+
+我做了这么多年强场 HHG，“中心对称体系只辐射奇次谐波”这条选择定则几乎是我给学生讲谐波平台的第一课。以往要看到偶次谐波，无非三条路：结构性破缺（表面、异质结）、外加静态场（DC 场 / EFISH）、或者用双色场主动改造驱动场的对称性。Jangjan、Bauer 等人这篇给出了我此前没有认真想过的第四条路：完全不动哈密顿量，只靠耗散，用 source/sink 两个 reservoir 把系统泵入一个携带有限直流的非平衡稳态（NESS），此时破坏反演对称的不是 H，而是稳态密度矩阵本身，偶次谐波就从稳态里“长”出来。
+
+关键的 conceptual move 是把对称性的操作定义从 Hamiltonian 层面挪到了 density matrix 层面：对称性破缺可以是耗散涌现的，而不必写
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：非平衡稳态对称性破缺产生偶次谐波（Lindblad NESS 机制）
+
+**原理**：完全不动哈密顿量、仅靠耗散产生偶次谐波——区别于结构破缺/外加静态场/双色场的第四条路。核心机制：source/sink 两个 reservoir 把系统泵入携带有限直流的非平衡稳态（NESS），破坏反演对称的不是 H 而是稳态密度矩阵本身，偶次谐波从稳态'长'出来；概念要点是把对称性的操作定义从 Hamiltonian 层面挪到 density matrix 层面（SSH 模型 + Lindblad 主方程演示）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 机制 | source/sink 双 reservoir 泵浦 NESS（携带有限直流） | 林赛的理解 |
+| 模型平台 | SSH 模型 + Lindblad 主方程 | 标签/林赛的理解 |
+
+**适用边界**：摘要级精读页，理解小节被截断；具体模型参数与谐波阶数未获得；耗散工程的实际实验实现路径未给出。
+**代表作**：Jangjan, Bauer et al., Even-harmonic generation through nonequilibrium steady-state symmetry breaking, arXiv:2607.27847 (2026)
+*方法卡回补 2026-10-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2607.27847]]
+- [[Berry 曲率]]
 - [[HHG选择定则]]
 - [[SSH模型]]
+- [[TDDFT]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
+- [[偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）]]
+- [[光波电子学]]
+- [[协方差矩阵]]
+- [[固体高次谐波]]
+- [[圆二色性]]
+- [[强场驱动]]
 - [[相位匹配]]
+- [[耗散动力学]]
 - [[超快非线性光谱]]
 - [[输运电流探测]]
+- [[量子输运]]
+- [[非线性光学]]
 - [[非线性霍尔效应]]
 - [[驱动-耗散系统]]
 - [[高次谐波产生]]

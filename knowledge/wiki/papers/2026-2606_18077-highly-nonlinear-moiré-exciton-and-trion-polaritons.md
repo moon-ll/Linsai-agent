@@ -2,9 +2,9 @@
 title: "2026-2606_18077-highly-nonlinear-moiré-exciton-and-trion-polaritons"
 type: "papers"
 created: "2026-08-29T07:56:37Z"
-updated: "2026-09-28T04:59:56Z"
+updated: "2026-10-25T19:03:53Z"
 tags: []
-related: ["general-moire-strong-field-probe-20260726", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "阿秒条纹相机"]
+related: ["Berry 曲率", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "量子度规", "阿秒条纹相机", "非线性光学"]
 source_raw: "2026-2606.18077-highly-nonlinear-moiré-exciton-and-trion-polaritons.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,16 +109,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -140,3 +130,21 @@ digest_level: "fulltext"
 **适用边界**：仅稳态/准稳态谱学（1 ps 脉冲、80 MHz）——无飞秒时间分辨（trion 形成/屏蔽弛豫/相干寿命未测）；102 µm 为特定拟合模型的'名义'值（弹道/扩散/漂移贡献未区分，受光斑尺寸与声子散射影响）；临界密度处的二阶非线性发散预言未系统验证（样品掺杂不均使临界密度位置漂移）；相位匹配、损伤阈值、偏振选择定则等强场应用参数完全未探。
 **代表作**：本页题录（arXiv 2606.18077，hermes 深度分析导入，莫尔激子-trion 极化子强非线性）。上游：Ray 等无电子捕获效应（ref 25）、Zhang 等未掺杂莫尔激子极化子 g~6 µeV·µm²（ref 28）。强场接口：电学可调大非线性 + 长程传播 → 强场泵浦/HHG 探测莫尔关联态的具体材料平台与量化指标。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+- [[阿秒条纹相机]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

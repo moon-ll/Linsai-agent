@@ -2,9 +2,9 @@
 title: "2025-2508_01975-diffusion-models-for-inverse-problems"
 type: "papers"
 created: "2026-09-25T18:36:26Z"
-updated: "2026-09-28T04:58:58Z"
+updated: "2026-10-24T10:58:13Z"
 tags: []
-related: ["2025-2508_01975-fourier-neural-operators-for-fast-simulation-and-inverse-des", "2508.01975", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "莫尔超晶格"]
+related: ["2025-2508_01975-fourier-neural-operators-for-fast-simulation-and-inverse-des", "2508.01975", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场驱动", "瞬态量子相位", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2508.01975-diffusion-models-for-inverse-problems.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,16 +139,6 @@ merged_from: ["wiki/papers/2025-2508_01975-fourier-neural-operators-for-fast-sim
   ## 来源
   - 蒸馏自全文（deep-read）：arXiv:2508.01975v1 [cs.LG]，2025-08-04（正文截断于 Sec. 5.1 中段）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2025-2508_01975-fourier-neural-operators-for-fast-simulation-and-inverse-des]]
-- [[2508.01975]]
-- [[arpes]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -169,3 +159,17 @@ merged_from: ["wiki/papers/2025-2508_01975-fourier-neural-operators-for-fast-sim
 **适用边界**：DPS 误差界仅高斯测量下可控（DMAP 指出其行为更接近 MAP 而非后验采样）；SMC 粒子数大时昂贵、DAPS 用算力换稳定；训练分布与测量分布失配的性能退化缺量化；时间线止于 2025 年中（flow/DiT 适配快速演化）；全部以成像为战场，谱学/时间序列反演的适配（噪声日程、score 架构、数据一致性形式）基本空白。
 **代表作**：Chung, Kim & Ye, Diffusion Models for Inverse Problems: 从后验采样到盲问题与文本调控的系统综述（arXiv:2508.01975）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2025-2508_01975-fourier-neural-operators-for-fast-simulation-and-inverse-des]]
+- [[2508.01975]]
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

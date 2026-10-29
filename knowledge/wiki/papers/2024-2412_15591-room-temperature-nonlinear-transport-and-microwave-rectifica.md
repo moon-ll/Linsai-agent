@@ -2,9 +2,9 @@
 title: "MnBi2Te4薄膜的室温非线性输运与微波整流效应"
 type: "papers"
 created: "2026-10-15T04:52:34Z"
-updated: "2026-10-17T10:53:49Z"
+updated: "2026-10-25T18:59:18Z"
 tags: ["反铁磁拓扑材料", "非线性输运", "微波整流", "自旋轨道散射", "MBE薄膜", "MnBi2Te4"]
-related: ["general-quantum-geometry-inversion-20260726", "反铁磁自旋电子学", "射频整流探测", "强场超快", "强场超快光学", "拓扑绝缘体", "量子几何非线性", "非线性霍尔效应"]
+related: ["general-quantum-geometry-inversion-20260726", "quantum metric", "反铁磁自旋电子学", "射频整流探测", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "量子几何", "量子几何非线性", "量子输运", "非线性霍尔效应"]
 source_raw: "2024-2412.15591-room-temperature-nonlinear-transport-and-microwave-rectifica.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -71,11 +71,15 @@ review_status: "pending"
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]
+- [[quantum metric]]
 - [[反铁磁自旋电子学]]
 - [[射频整流探测]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[量子几何]]
 - [[量子几何非线性]]
+- [[量子输运]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

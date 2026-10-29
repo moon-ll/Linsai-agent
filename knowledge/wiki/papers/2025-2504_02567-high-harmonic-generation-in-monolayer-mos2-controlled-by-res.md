@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res"
 type: "papers"
 created: "2026-08-29T09:36:25Z"
-updated: "2026-09-26T04:58:40Z"
+updated: "2026-10-25T19:00:09Z"
 tags: []
-related: ["2504.02567", "High harmonic generation in monolayer MoS2 controlled by resonant and near-resonant pulses on ultrashort time scales", "arpes", "pump-probe", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2504.02567", "Berry 曲率", "CEP稳定", "High harmonic generation in monolayer MoS2 controlled by resonant and near-resonant pulses on ultrashort time scales", "arpes", "pump-probe", "半导体Bloch方程", "强场驱动", "拓扑表面态", "相干声子", "谷极化", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:33Z"
 merged_from: ["wiki/papers/2504.02567.md"]
-
-
 ---
 
 # High harmonic generation in monolayer MoS₂ controlled by resonant and near-resonant pulses on ultrashort time scales
@@ -157,16 +153,6 @@ Gap: 此前固体HHG调制工作（ZnO、MoS₂）多聚焦于近红外驱动+�
 - [arXiv 2504.02567](https://arxiv.org/abs/2504.02567)
 - 导入自 hermes 深度分析（2026-08-17T05:13:30Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2504.02567]]
-- [[High harmonic generation in monolayer MoS2 controlled by resonant and near-resonant pulses on ultrashort time scales]]
-- [[arpes]]
-- [[pump-probe]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -185,3 +171,24 @@ Gap: 此前固体HHG调制工作（ZnO、MoS₂）多聚焦于近红外驱动+�
 **适用边界**：页面提取限方法节（共振增强倍数在结果）；带隙 ~1.8 eV 直接带隙假设；k·p 七带近似的激子参数取自文献。
 **代表作**：本文（arXiv:2504.02567）；激光链：Pharos SP-6W + NOPA + DFG
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2504.02567]]
+- [[Berry 曲率]]
+- [[CEP稳定]]
+- [[High harmonic generation in monolayer MoS2 controlled by resonant and near-resonant pulses on ultrashort time scales]]
+- [[arpes]]
+- [[pump-probe]]
+- [[半导体Bloch方程]]
+- [[强场驱动]]
+- [[拓扑表面态]]
+- [[相干声子]]
+- [[谷极化]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

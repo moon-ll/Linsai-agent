@@ -1,23 +1,19 @@
 ---
-
-
 title: "2026-2604_23441-disentangling-the-effect-of-ionic-coupling-and-multiple-inte"
 type: "papers"
 created: "2026-08-29T11:03:39Z"
-updated: "2026-09-26T04:59:52Z"
+updated: "2026-10-25T19:03:21Z"
 tags: []
-related: ["2604.23441", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "高次谐波产生"]
+related: ["2604.23441", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "相干控制", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2604.23441-disentangling-the-effect-of-ionic-coupling-and-multiple-inte.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:34Z"
 merged_from: ["wiki/papers/2604.23441.md"]
-
-
 ---
 
 # 解纠缠离子耦合与多干涉项对阿秒分子干涉测量的影响
@@ -255,15 +251,6 @@ arXiv:2604.23441 的核心问题是：在双色（XUV+IR）阿秒干涉计量学
 
 第五，方法论外推。本工作的"路径解耦"思路是否可推广到非分子体系（如固体中的激子-自由电子耦合、量子点中的多体态）？论文把这一前景作为方法学遗产明确指出，但具体可迁移的判据仍是开放问题。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.23441]]
-- [[RABBITT]]
-- [[general-attosecond-streaking-20260822]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -274,3 +261,18 @@ arXiv:2604.23441 的核心问题是：在双色（XUV+IR）阿秒干涉计量学
 **适用边界**：页面提取限方法框架开头（解离通道分析在后续）。
 **代表作**：本文（arXiv:2604.23441）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.23441]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

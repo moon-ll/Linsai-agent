@@ -2,9 +2,9 @@
 title: "LiF 中核心激子动力学的极化分辨阿秒瞬态吸收谱研究"
 type: "papers"
 created: "2026-10-16T04:55:04Z"
-updated: "2026-10-16T04:59:09Z"
+updated: "2026-10-25T18:59:47Z"
 tags: ["阿秒瞬态吸收", "核心激子", "LiF", "极化分辨", "Li-K边", "强场超快"]
-related: ["LiF", "attosecond-transient-absorption", "core-exciton", "polarization-control", "pump-probe", "solid-state-attosecond", "强场超快", "莫尔超晶格"]
+related: ["LiF", "TDDFT", "attosecond-transient-absorption", "core-exciton", "polarization-control", "pump-probe", "solid-state-attosecond", "强场超快", "相干控制", "莫尔超晶格", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-2501.18083-polarization-resolved-core-exciton-dynamics-in-lif-using-att.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -81,18 +81,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-16T04:55:04Z
 - 备注：原始元数据 abstract 为空、has_pdf=false，核心要点 4 中的具体数值无法填充；待 PDF 获取后回填并提升 confidence。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[LiF]]
-- [[attosecond-transient-absorption]]
-- [[core-exciton]]
-- [[polarization-control]]
-- [[pump-probe]]
-- [[solid-state-attosecond]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -103,3 +91,20 @@ review_status: "pending"
 **适用边界**：题录级页面（abstract 为空，页面 confidence 0.3）；中心能量/激子寿命/偏振对比度等数值全部未给定；极化分辨的实现方式（样品旋转 vs 偏振旋转阿秒脉冲 vs 双通道探测）未披露；核心激子对称性指认与 IR 耦合机制待正文。
 **代表作**：arXiv:2501.18083（Gannan et al., 2025）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[LiF]]
+- [[TDDFT]]
+- [[attosecond-transient-absorption]]
+- [[core-exciton]]
+- [[polarization-control]]
+- [[pump-probe]]
+- [[solid-state-attosecond]]
+- [[强场超快]]
+- [[相干控制]]
+- [[莫尔超晶格]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

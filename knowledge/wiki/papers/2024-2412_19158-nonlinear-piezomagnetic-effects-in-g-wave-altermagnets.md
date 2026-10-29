@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2412_19158-nonlinear-piezomagnetic-effects-in-g-wave-altermagnets"
 type: "papers"
 created: "2026-08-30T04:51:13Z"
-updated: "2026-09-26T04:58:26Z"
+updated: "2026-10-29T04:55:15Z"
 tags: []
-related: ["2412.19158", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体"]
+related: ["18", "19", "2412.19158", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "自旋劈裂", "阿秒瞬态吸收"]
 source_raw: "2024-2412.19158-nonlinear-piezomagnetic-effects-in-g-wave-altermagnets.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.7566/JPSJ.94.063704"]
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:23Z"
 merged_from: ["wiki/papers/2412.19158.md"]
-
-
-
 ---
 
 # Nonlinear Piezomagnetic Effects in g-wave Altermagnets
@@ -191,14 +185,6 @@ Fig. 4 显示 p4mm 在 `sin 2θ = 0`、p4gm 在 `sin 4θ = 0` 处磁化为零，
 
 来源：[arXiv:2412.19158](https://arxiv.org/abs/2412.19158) | [JPSJ 94, 063704 (2025)](https://doi.org/10.7566/JPSJ.94.063704) | [HTML 全文](https://arxiv.org/html/2412.19158v2)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2412.19158]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -216,3 +202,17 @@ Fig. 4 显示 p4mm 在 `sin 2θ = 0`、p4gm 在 `sin 4θ = 0` 处磁化为零，
 **适用边界**：页面提取限模型设定节（压磁响应数值在结果节）；无 SOC 近似（自旋取向无关性为该近似结论）；现象学 TB 参数非特定材料拟合。
 **代表作**：本文（arXiv:2412.19158）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[18]]
+- [[19]]
+- [[2412.19158]]
+- [[CrSb]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[自旋劈裂]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

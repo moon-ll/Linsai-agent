@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-s41467-026-75173-8-propagation-effects-in-high-harmonic-generation-media-driven"
 type: "papers"
 created: "2026-09-25T18:38:48Z"
-updated: "2026-09-26T05:00:41Z"
+updated: "2026-10-25T19:05:48Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "亮压缩真空", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2026-s41467-026-75173-8-propagation-effects-in-high-harmonic-generation-media-driven.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-026-75173"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -68,14 +64,6 @@ digest_level: "abstract"
   - 原始材料：2026-s41467-026-75173-8-propagation-effects-in-high-harmonic-generation-media-driven.md
   - 蒸馏时间：2026-09-25T18:38:32Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +80,13 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（digest_level=abstract），具体数值窗口未给出、不虚构；全量子传播框架的近似层级（逐模式传播+模间耦合 vs 统计输运）需读原文；电离损耗与 BSV 多模结构的耦合机制（模式选择性衰减 vs 等效整体退相干——两者对输出统计影响定性不同）未区分；与经典 HHG 相位匹配限制的相对权重未量化；向固体介质的推广（传播/重吸收机制不同）开放；参数窗口是否在现有 BSV 光源（低重频、峰值强度受限）可达范围内未评估。
 **代表作**：BSV 驱动高次谐波产生介质中的传播效应（Nature Communications, s41467-026-75173-8, 2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[亮压缩真空]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

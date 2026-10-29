@@ -2,9 +2,9 @@
 title: "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化"
 type: "papers"
 created: "2026-08-28T12:50:05Z"
-updated: "2026-10-18T04:53:34Z"
+updated: "2026-10-25T19:04:03Z"
 tags: ["Floquet工程", "交变磁体", "Edelstein效应", "双色调驱动", "自旋电子学", "强场超快光学"]
-related: ["2409.11487", "2501.04545", "2606.31867", "Floquet拓扑态", "Floquet边带", "MnPS3", "Rashba-Edelstein极化", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体altermagnet", "双色场驱动", "强场超快", "拓扑绝缘体", "自旋群对称性"]
+related: ["2409.11487", "2501.04545", "2606.31867", "Berry 曲率", "CrSb", "Floquet拓扑态", "Floquet边带", "MnPS3", "Rashba-Edelstein极化", "TDDFT", "TDSE", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体altermagnet", "双色场驱动", "反铁磁自旋电子学", "强场泵浦-探测", "强场超快", "强场驱动", "拓扑绝缘体", "自旋泵浦", "自旋群对称性"]
 source_raw: "2026-2606.31867-giant-perpendicular-edelstein-polarization-in-2d-compensated.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -155,15 +155,23 @@ merged_from: ["wiki/papers/2606.31867.md"]
 - [[2409.11487]]
 - [[2501.04545]]
 - [[2606.31867]]
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[Floquet拓扑态]]
 - [[Floquet边带]]
 - [[MnPS3]]
 - [[Rashba-Edelstein极化]]
+- [[TDDFT]]
+- [[TDSE]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[交变磁体altermagnet]]
 - [[双色场驱动]]
+- [[反铁磁自旋电子学]]
+- [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[自旋泵浦]]
 - [[自旋群对称性]]
 <!-- /linsai-wikilinks -->

@@ -2,15 +2,17 @@
 title: "二维交变磁体中的隐藏自旋-谷霍尔效应与门控可切换电霍尔效应"
 type: "papers"
 created: "2026-10-22T04:54:36Z"
-updated: "2026-10-22T04:55:45Z"
-tags: ["交变磁体", "能谷电子学", "自旋-谷霍尔效应", "磁光读出"]
-related: ["Kerr 旋转", "交变磁体", "对称性分类", "强场超快", "强场超快光学", "电霍尔效应", "自旋-谷-层耦合"]
+updated: "2026-10-27T18:56:36Z"
+tags: ["交变磁体", "能谷电子学", "自旋-谷霍尔效应", "磁光读出", "交错磁体", "自旋-能谷霍尔效应", "强场超快光学"]
+related: ["Hidden Spin-Valley Hall Effect and Gate-Switchable Electric Hall Effect in 2D Altermagnets（隐藏自旋-能谷霍尔效应与二维交错磁体中的栅控可切换电霍尔效应）", "Kerr 旋转", "交变磁体", "对称性分类", "强场超快", "强场超快光学", "栅控电霍尔效应", "电霍尔效应", "磁光读出", "能谷输运", "自旋-能谷-层耦合", "自旋-谷-层耦合", "谷霍尔效应"]
 source_raw: "2026-261015630-hidden-spin-valley-hall-effect-and-gate-switc.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-10-27T12:48:19Z"
+merged_from: ["wiki/papers/2026-2610_15630-hidden-spin-valley-hall-effect-and-gate-switchable.md"]
 ---
 
 # 二维交变磁体中的隐藏自旋-谷霍尔效应与门控可切换电霍尔效应
@@ -92,17 +94,6 @@ review_status: "pending"
 - 原始材料：2026-261015630-hidden-spin-valley-hall-effect-and-gate-switc.md
 - 蒸馏时间：2026-10-22T04:54:36Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Kerr 旋转]]
-- [[交变磁体]]
-- [[对称性分类]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[电霍尔效应]]
-- [[自旋-谷-层耦合]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -120,3 +111,26 @@ review_status: "pending"
 **适用边界**：摘要级第一性原理预测：158→32 为理论允许性地图，不等于材料已实现或可承受实验门控；Kerr>1 mrad 非实验测量值；EHE-Kerr 同步反号需实验排除其它磁光贡献；Ca(CoN)₂ 家族无同等门控结果不宜外推。
 **代表作**：二维交变磁体中的隐藏自旋-谷霍尔效应与门控可切换电霍尔效应（arXiv:2610.15630, 2026）
 *方法卡回补 2026-10-22*
+
+
+## 合并自「Hidden Spin-Valley Hall Effect and Gate-Switchable Electric Hall Effect in 2D Altermagnets（隐藏自旋-能谷霍尔效应与二维交错磁体中的栅控可切换电霍尔效应）」
+
+# Hidden Spin-Valley Hall Effect and Gate-S
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Hidden Spin-Valley Hall Effect and Gate-Switchable Electric Hall Effect in 2D Altermagnets（隐藏自旋-能谷霍尔效应与二维交错磁体中的栅控可切换电霍尔效应）]]
+- [[Kerr 旋转]]
+- [[交变磁体]]
+- [[对称性分类]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[栅控电霍尔效应]]
+- [[电霍尔效应]]
+- [[磁光读出]]
+- [[能谷输运]]
+- [[自旋-能谷-层耦合]]
+- [[自旋-谷-层耦合]]
+- [[谷霍尔效应]]
+<!-- /linsai-wikilinks -->

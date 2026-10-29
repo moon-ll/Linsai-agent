@@ -2,9 +2,9 @@
 title: "2024-2402_02372-high-harmonic-generation-from-engineered-graphene-for-polari"
 type: "papers"
 created: "2026-09-26T23:58:04Z"
-updated: "2026-09-28T04:58:16Z"
+updated: "2026-10-25T18:58:05Z"
 tags: []
-related: ["2402.02372", "量子度规"]
+related: ["2402.02372", "Berry 曲率", "孤立阿秒脉冲", "强场驱动", "赝磁场", "量子几何", "量子度规"]
 source_raw: "2024-2402.02372-high-harmonic-generation-from-engineered-graphene-for-polari.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -138,5 +138,10 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2402.02372]]
+- [[Berry 曲率]]
+- [[孤立阿秒脉冲]]
+- [[强场驱动]]
+- [[赝磁场]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

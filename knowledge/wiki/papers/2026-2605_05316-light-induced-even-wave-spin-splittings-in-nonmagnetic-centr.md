@@ -2,9 +2,9 @@
 title: "2026-2605_05316-light-induced-even-wave-spin-splittings-in-nonmagnetic-centr"
 type: "papers"
 created: "2026-08-29T14:10:06Z"
-updated: "2026-09-28T04:59:46Z"
+updated: "2026-10-26T10:58:30Z"
 tags: []
-related: ["arpes", "交变磁体", "强场超快", "电荷密度波", "莫尔超晶格"]
+related: ["Berry 曲率", "arpes", "交变磁体", "强场超快", "强场驱动", "电荷密度波", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2605.05316-light-induced-even-wave-spin-splittings-in-nonmagnetic-centr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,15 +115,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -134,3 +125,19 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架（光致劈裂数值在后续）。
 **代表作**：本文（arXiv:2605.05316）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[arpes]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷密度波]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

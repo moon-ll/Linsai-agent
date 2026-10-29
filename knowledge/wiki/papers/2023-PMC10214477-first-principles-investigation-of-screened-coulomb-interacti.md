@@ -2,9 +2,9 @@
 title: "2023-PMC10214477-first-principles-investigation-of-screened-coulomb-interacti"
 type: "papers"
 created: "2026-09-27T04:56:09Z"
-updated: "2026-09-28T04:58:15Z"
+updated: "2026-10-24T04:55:51Z"
 tags: []
-related: ["dmft", "强场超快", "电荷密度波"]
+related: ["dmft", "强场超快", "强场驱动", "电荷密度波"]
 source_raw: "2023-PMC10214477-first-principles-investigation-of-screened-coulomb-interacti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -56,13 +56,6 @@ digest_level: "abstract"
   - 原始材料：2023-PMC10214477-first-principles-investigation-of-screened-coulomb-interacti.md
   - 蒸馏时间：2026-09-27T04:55:42Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[dmft]]
-- [[强场超快]]
-- [[电荷密度波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +74,12 @@ digest_level: "abstract"
 **适用边界**：页面自注'论文摘要原文缺失（abstract 为空）'：U/V 具体取值、谱函数、带隙修正幅度均未给出，不做推断。cRPA 在 CCDW 对称性破缺背景下 Wannier 基组选择对 U/V 提取鲁棒性的影响、GW+EDMFT 对费米面嵌套图像的修正，均需回原文确认。
 **代表作**：Kim, Jeong & Han, First principles investigation of screened Coulomb interaction and electronic structure of low-temperature phase TaS2 (2023), PMC10214477
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[dmft]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷密度波]]
+<!-- /linsai-wikilinks -->

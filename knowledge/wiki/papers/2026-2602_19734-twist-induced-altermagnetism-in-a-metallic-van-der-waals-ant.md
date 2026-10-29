@@ -2,9 +2,9 @@
 title: "2026-2602_19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant"
 type: "papers"
 created: "2026-08-29T02:51:52Z"
-updated: "2026-10-23T18:56:42Z"
+updated: "2026-10-26T10:58:13Z"
 tags: []
-related: ["2602.19734", "MnPS3", "Wannier函数", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "强场超快"]
+related: ["2602.19734", "Berry 曲率", "CrSb", "MnPS3", "Wannier函数", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "扭转电子学", "自旋劈裂", "超快自旋动力学", "量子几何"]
 source_raw: "2026-2602.19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -206,11 +206,19 @@ merged_from: ["wiki/papers/2602.19734.md"]
 ## 关联概念
 
 - [[2602.19734]]
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[MnPS3]]
 - [[Wannier函数]]
 - [[arpes]]
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[反常霍尔效应]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[扭转电子学]]
+- [[自旋劈裂]]
+- [[超快自旋动力学]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

@@ -1,24 +1,18 @@
 ---
-
-
 title: "Attoquants：阿秒脉冲的量子光学新范式——无需模式锁定的纠缠态方案"
 type: "papers"
 created: "2026-08-28T11:41:24Z"
-updated: "2026-09-26T05:00:31Z"
+updated: "2026-10-26T10:59:09Z"
 tags: ["阿秒科学", "高次谐波产生", "量子光学", "多模纠缠", "模式锁定"]
-related: ["2608.17854", "HHG", "Wigner function", "attosecond pulse train", "entangled coherent states", "mode-locking", "multi-atom HHG", "强场超快", "相位匹配"]
+related: ["2608.17854", "HHG", "RABBIT", "TDDFT", "TDSE", "Wigner function", "attosecond pulse train", "bright squeezed vacuum", "entangled coherent states", "mode-locking", "multi-atom HHG", "压缩态", "强场超快", "相位匹配", "阿秒科学", "阿秒脉冲串", "阿秒脉冲合成"]
 source_raw: "2026-2608.17854-a-quantum-optical-concept-of-attosecond-pulses-the.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:44:02Z"
 merged_from: ["wiki/papers/2608.17854.md"]
-
-
 ---
 
 # Attoquants：阿秒脉冲的量子光学新范式
@@ -141,19 +135,6 @@ Gap: 阿秒脉冲串的经典图像要求高次谐波间相位锁定（mode-lock
 - [arXiv 2608.17854](https://arxiv.org/abs/2608.17854)
 - 导入自 hermes 深度分析（2026-09-02T15:00:15Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.17854]]
-- [[HHG]]
-- [[Wigner function]]
-- [[attosecond pulse train]]
-- [[entangled coherent states]]
-- [[mode-locking]]
-- [[multi-atom HHG]]
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -172,3 +153,25 @@ Gap: 阿秒脉冲串的经典图像要求高次谐波间相位锁定（mode-lock
 **适用边界**：纯理论/概念工作（多原子唯象起源 Section 5 明言是唯象类比而非推导——从多电子 TDDFT/多体 TDSE 严格证明 attoquant 涌现条件完全开放）；permanent 计算 #P 难（复杂度至少随模数指数，M 大时闭式仅特殊构型可得——数值探索需 Ryser/BBFG 算法）；作者前期结果 2018/2019 才首次进同行评审（采纳框架价值时应与'已实验确立'明确区分）；纯 attoquant 需要后选择（具体测量算符与样本量是下一步理论）；XUV 频段单光子探测器效率是态层析的实验瓶颈。
 **代表作**：Varró & Gombkötő（匈牙利 Wigner RCP/ELTE，arXiv:2608.17854）。强场接口：attoquant 是 HHG 发射端量子态分类的新坐标系——与 BSV/压缩态驱动端（Rasputnyi Nat. Phys. 2024）合起来构成'全量子 HHG 链路'（多色驱动可直入形式体系）；固体 HHG 中发射体变为晶格元胞——不可分辨性在晶体平移对称下天然更强（格点本来就不可标记），布洛赫态语言的置换对称纠缠是可能的原创切入点。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.17854]]
+- [[HHG]]
+- [[RABBIT]]
+- [[TDDFT]]
+- [[TDSE]]
+- [[Wigner function]]
+- [[attosecond pulse train]]
+- [[bright squeezed vacuum]]
+- [[entangled coherent states]]
+- [[mode-locking]]
+- [[multi-atom HHG]]
+- [[压缩态]]
+- [[强场超快]]
+- [[相位匹配]]
+- [[阿秒科学]]
+- [[阿秒脉冲串]]
+- [[阿秒脉冲合成]]
+<!-- /linsai-wikilinks -->

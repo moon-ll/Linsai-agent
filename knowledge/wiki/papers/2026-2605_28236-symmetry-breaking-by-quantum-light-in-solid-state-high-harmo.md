@@ -2,9 +2,9 @@
 title: "2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo"
 type: "papers"
 created: "2026-08-29T04:18:00Z"
-updated: "2026-10-22T18:56:37Z"
+updated: "2026-10-26T10:58:36Z"
 tags: []
-related: ["2605.23534", "2605.28236", "Symmetry breaking by quantum light in solid-state high-harmonic generation", "交变磁体", "位移电流", "固体中通过光子路径实现可编程高次谐波发射", "强场超快", "相位匹配", "能谷电子学", "莫尔超晶格", "量子度规"]
+related: ["2605.23534", "2605.28236", "Berry 曲率", "Symmetry breaking by quantum light in solid-state high-harmonic generation", "bright squeezed vacuum", "交变磁体", "位移电流", "压缩态", "压缩态光场", "固体中通过光子路径实现可编程高次谐波发射", "孤立阿秒脉冲", "强场超快", "强场驱动", "相位匹配", "能谷电子学", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "阿秒脉冲合成", "非线性光学"]
 source_raw: "2026-2605.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -162,13 +162,24 @@ Gap：固体HHG的对称性选择定则此前完全基于经典相干驱动场�
 
 - [[2605.23534]]
 - [[2605.28236]]
+- [[Berry 曲率]]
 - [[Symmetry breaking by quantum light in solid-state high-harmonic generation]]
+- [[bright squeezed vacuum]]
 - [[交变磁体]]
 - [[位移电流]]
+- [[压缩态]]
+- [[压缩态光场]]
 - [[固体中通过光子路径实现可编程高次谐波发射]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[相位匹配]]
 - [[能谷电子学]]
 - [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒科学]]
+- [[阿秒脉冲合成]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

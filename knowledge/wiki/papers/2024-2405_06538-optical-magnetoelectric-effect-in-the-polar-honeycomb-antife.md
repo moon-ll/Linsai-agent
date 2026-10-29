@@ -2,9 +2,9 @@
 title: "Optical magnetoelectric effect in the polar honeycomb antiferromagnet Fe2Mo3O8"
 type: "papers"
 created: "2026-10-10T10:52:42Z"
-updated: "2026-10-10T10:54:22Z"
+updated: "2026-10-25T18:58:23Z"
 tags: ["papers", "magnetoelectric", "THz-spectroscopy", "antiferromagnet", "honeycomb-lattice", "non-reciprocal-dichroism", "single-ion-model", "deepxiv"]
-related: ["MnPS3", "MnPS3类蜂窝磁体", "THz超快泵浦-探测", "pump-probe", "单离子有效哈密顿", "多铁性与磁电耦合", "强场超快", "极性反铁磁体", "贝里曲率光学", "非互易方向二向色性(NMFDD)"]
+related: ["MnPS3", "MnPS3类蜂窝磁体", "TDDFT", "THz超快泵浦-探测", "pump-probe", "单离子有效哈密顿", "多铁性与磁电耦合", "强场超快", "极性反铁磁体", "贝里曲率光学", "超快磁光", "非互易方向二向色性(NMFDD)"]
 source_raw: "2024-2405.06538-optical-magnetoelectric-effect-in-the-polar-honeycomb-antife.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -55,20 +55,6 @@ Vasin, Strinic, Schilberth et al., arXiv:2405.06538 (2024)
 - arXiv：2405.06538
 - 蒸馏时间：2026-10-10T10:52:42Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[MnPS3类蜂窝磁体]]
-- [[THz超快泵浦-探测]]
-- [[pump-probe]]
-- [[单离子有效哈密顿]]
-- [[多铁性与磁电耦合]]
-- [[强场超快]]
-- [[极性反铁磁体]]
-- [[贝里曲率光学]]
-- [[非互易方向二向色性(NMFDD)]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +74,20 @@ Vasin, Strinic, Schilberth et al., arXiv:2405.06538 (2024)
 **适用边界**：摘要级来源，温度/场强/频率等具体数值未给出，需回原 PDF 核对；单离子模型对 electromagnon 与磁振子-声子混合模的区分度有限；THz 泵浦-探测动力学切片本文未涉及（稳态线性光学）。
 **代表作**：Vasin, Strinic, Schilberth et al., arXiv:2405.06538 (2024), Optical magnetoelectric effect in the polar honeycomb antiferromagnet Fe2Mo3O8
 *方法卡回补 2026-10-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[MnPS3类蜂窝磁体]]
+- [[TDDFT]]
+- [[THz超快泵浦-探测]]
+- [[pump-probe]]
+- [[单离子有效哈密顿]]
+- [[多铁性与磁电耦合]]
+- [[强场超快]]
+- [[极性反铁磁体]]
+- [[贝里曲率光学]]
+- [[超快磁光]]
+- [[非互易方向二向色性(NMFDD)]]
+<!-- /linsai-wikilinks -->

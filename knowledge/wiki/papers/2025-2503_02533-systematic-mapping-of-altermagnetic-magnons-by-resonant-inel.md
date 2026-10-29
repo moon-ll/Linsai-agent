@@ -2,9 +2,9 @@
 title: "系统化映射交变磁体的磁振子：圆偏振共振非弹性 X 射线的圆二色方法"
 type: "papers"
 created: "2026-10-08T10:53:34Z"
-updated: "2026-10-11T04:53:55Z"
+updated: "2026-10-26T10:57:09Z"
 tags: ["交变磁体", "RIXS", "圆二色", "磁振子", "反铁磁畴", "CrSb", "强场超快"]
-related: ["2503.02533", "Néel 矢量", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "反铁磁畴读出", "序参量超快读出", "强场超快", "手性磁振子", "自由电子激光"]
+related: ["2503.02533", "CrSb", "Néel 矢量", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "反铁磁畴读出", "圆二色性", "序参量超快读出", "强场超快", "手性磁振子", "自旋劈裂", "自由电子激光"]
 source_raw: "2025-2503.02533-systematic-mapping-of-altermagnetic-magnons-by-resonant-inel.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -107,13 +107,16 @@ merged_from: ["wiki/papers/2503.02533.md"]
 ## 关联概念
 
 - [[2503.02533]]
+- [[CrSb]]
 - [[Néel 矢量]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[pump-probe]]
 - [[交变磁体]]
 - [[反铁磁畴读出]]
+- [[圆二色性]]
 - [[序参量超快读出]]
 - [[强场超快]]
 - [[手性磁振子]]
+- [[自旋劈裂]]
 - [[自由电子激光]]
 <!-- /linsai-wikilinks -->

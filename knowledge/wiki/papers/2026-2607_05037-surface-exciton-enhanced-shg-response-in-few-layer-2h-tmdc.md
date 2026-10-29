@@ -2,9 +2,9 @@
 title: "2026-2607_05037-surface-exciton-enhanced-shg-response-in-few-layer-2h-tmdc"
 type: "papers"
 created: "2026-09-26T23:16:09Z"
-updated: "2026-09-28T18:53:56Z"
+updated: "2026-10-25T19:04:10Z"
 tags: []
-related: ["2607.05037", "莫尔超晶格"]
+related: ["2607.05037", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2607.05037-surface-exciton-enhanced-shg-response-in-few-layer-2h-tmdc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,5 +124,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2607.05037]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2512_04503-sub-cycle-pulse-control-of-holographic-and-non-holographic-e"
 type: "papers"
 created: "2026-09-26T13:30:31Z"
-updated: "2026-09-28T04:59:15Z"
+updated: "2026-10-26T04:58:01Z"
 tags: []
-related: ["莫尔超晶格"]
+related: ["TDSE", "亚周期电子动力学", "强场电离", "强场驱动", "瞬态量子相位", "莫尔超晶格", "载波包络相位", "量子几何"]
 source_raw: "2025-2512.04503-sub-cycle-pulse-control-of-holographic-and-non-holographic-e.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,11 +76,6 @@ digest_level: "fulltext"
   - arXiv: 2512.04503（2025，RIKEN Center for Advanced Photonics）
   - 元数据标注：frontmatter 记录的作者（X. Gong 等）与全文署名（Rambabu Rajpoot, Eiji J. Takahashi）不一致，以全文署名为准；DOI 与 abstract 字段为空，保持原样。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -98,3 +93,16 @@ digest_level: "fulltext"
 **适用边界**：SAE 近似；CTM 忽略库仑势；SCPB 为束模型精确解（实际聚焦几何近似）。
 **代表作**：本文（arXiv:2512.04503）；工具：Qprop
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[亚周期电子动力学]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

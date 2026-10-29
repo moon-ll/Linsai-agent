@@ -2,9 +2,9 @@
 title: "2025-PhysRevLett_134_106403-framework-to-measure-quantum-metric-from-step-response"
 type: "papers"
 created: "2026-09-25T20:35:12Z"
-updated: "2026-09-28T04:59:18Z"
+updated: "2026-10-26T04:58:06Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "量子度规"]
+related: ["general-quantum-geometry-inversion-20260726", "quantum metric", "圆二色性", "强场泵浦-探测", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-PhysRevLett.134.106403-framework-to-measure-quantum-metric-from-step-response.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -59,12 +59,6 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-26T00:00:00Z
   - 说明：本次蒸馏仅基于题录与一句话概述（原始元数据中 abstract 为空），未含具体数值与推导细节；标注的推测性内容待精读原文后复核修正。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-quantum-geometry-inversion-20260726]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +75,16 @@ digest_level: "abstract"
 **适用边界**：题录级页面且摘要字段为空（本页自注'推测性内容待精读原文后复核修正'），阶跃电场的幅度/上升沿/频谱覆盖要求在典型凝聚态样品上是否可达未验；弛豫函数 → 量子度规反演对噪声/耗散/相互作用的敏感度未知；与极化率/圆二色性/非线性霍尔类间接测量的信噪比与样品适用范围对比缺失；是否适用于非平衡或强场驱动状态（决定对超快方向的价值上限）未确认。
 **代表作**：Nishchhal Verma, Raquel Queiroz, Framework to Measure Quantum Metric from Step Response（PRL 134, 106403, 2025，deepxiv 0.92）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[quantum metric]]
+- [[圆二色性]]
+- [[强场泵浦-探测]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

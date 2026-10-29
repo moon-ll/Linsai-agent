@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-s41586-026-10902-z-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs"
 type: "papers"
 created: "2026-09-25T18:41:03Z"
-updated: "2026-09-26T05:00:42Z"
+updated: "2026-10-26T10:59:18Z"
 tags: []
-related: ["交变磁体", "强场超快"]
+related: ["CrSb", "交变磁体", "强场超快", "强场超快探测", "强场驱动", "自旋劈裂", "非线性光学"]
 source_raw: "2026-s41586-026-10902-z-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41586-026-10902"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -62,12 +58,6 @@ digest_level: "abstract"
   - 原始材料：2026-s41586-026-10902-z-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs.md
   - 蒸馏时间：2026-09-25T18:40:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +74,15 @@ digest_level: "abstract"
 **适用边界**：摘要级元数据（本页自注'读全文时需补全'），实验条件（温度、场强范围、自旋劈裂数值）未给出；g-wave 序参量被飞秒激光扰动后的恢复动力学时间尺度与对称性保持行为未知；能否用 HHG 偏振依赖/动量分辨谐波谱直接验证 Y₄⁻³ 角结构（而非依赖静磁场量子振荡）为候选方向；g-wave 相对其他角动量序参量在输运/自旋流效率上的定性差异未比较；交变磁自旋劈裂驱动的非线性光学响应（光伏/磁光增强）作为超快探测通道未评估。
 **代表作**：3D bulk-resolved g-wave altermagnetic order parameter in CrSb（dHvA 量子振荡，Nature, s41586-026-10902-z, 2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2022-s41467-021-26772-0-strong-field-coherent-control-of-isolated-attosecond-pulse-g"
 type: "papers"
 created: "2026-09-27T03:13:00Z"
-updated: "2026-10-17T10:53:42Z"
+updated: "2026-10-25T18:57:42Z"
 tags: []
-related: ["FROG", "general-quantum-geometry-inversion-20260726", "强场超快", "波形控制", "相位匹配", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "general-quantum-geometry-inversion-20260726", "孤立阿秒脉冲", "强场超快", "强场驱动", "波形控制", "相位匹配", "相干控制", "载波包络相位", "量子几何", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-s41467-021-26772-0-strong-field-coherent-control-of-isolated-attosecond-pulse-g.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,9 +90,14 @@ digest_level: "abstract"
 
 - [[FROG]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[波形控制]]
 - [[相位匹配]]
+- [[相干控制]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[量子几何反演]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

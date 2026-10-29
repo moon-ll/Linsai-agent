@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover"
 type: "papers"
 created: "2026-09-27T00:12:35Z"
-updated: "2026-09-27T04:58:33Z"
+updated: "2026-10-24T04:58:50Z"
 tags: []
-related: ["强场超快", "瞬态吸收光谱"]
+related: ["强场电离", "强场超快", "强场驱动", "瞬态吸收光谱", "阿秒瞬态吸收"]
 source_raw: "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-025-62162"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -61,12 +57,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover.md
   - 蒸馏时间：2026-09-27T00:12:19Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[瞬态吸收光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +73,13 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'具体是哪个电子态对、哪个跃迁偶极被追踪需读全文确认'），CF₃I⁺ 中涉及的电子态（A/B/C 态）与态交叉对称性、'二阶态交叉'相对普通圆锥交叉的推广定义未明；1.46 fs 是纯电子动力学还是含核自由度混合时间尺度未知；XUV 探测的跃迁偶极演化与电荷局域度的对应方式未给；延迟对官能团的依赖（换成其他卤代烷是否系统可变）未测；强场电离制备阳离子的相干性对观测延迟的贡献未分离。
 **代表作**：Attosecond spectroscopy of molecular charge transfer uncovers a 1.5-fs delay in population transfer（CF₃I⁺ XUV-ATAS，Nature Communications, s41467-025-62162-6, 2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[瞬态吸收光谱]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

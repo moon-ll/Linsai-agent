@@ -2,9 +2,9 @@
 title: "Non-perturbative nonlinear optical responses in Weyl semimetals"
 type: "papers"
 created: "2026-10-14T04:59:20Z"
-updated: "2026-10-14T05:01:13Z"
+updated: "2026-10-26T04:57:21Z"
 tags: ["Weyl半金属", "高次谐波产生", "非微扰非线性光学", "拓扑材料", "强场超快"]
-related: ["HHG in topological semimetals", "tilt-induced symmetry breaking in HHG", "type-II Weyl semimetal", "强场超快", "高次谐波产生"]
+related: ["HHG in topological semimetals", "TDSE", "Weyl semimetal", "tilt-induced symmetry breaking in HHG", "type-II Weyl semimetal", "强场超快", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2412.13311-non-perturbative-nonlinear-optical-responses-in-weyl-semimet.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -49,15 +49,6 @@ review_status: "pending"
 - 原始材料：2024-2412.13311-non-perturbative-nonlinear-optical-responses-in-weyl-semimet.md
 - 蒸馏时间：2026-10-14T04:59:20Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG in topological semimetals]]
-- [[tilt-induced symmetry breaking in HHG]]
-- [[type-II Weyl semimetal]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +68,16 @@ review_status: "pending"
 **适用边界**：摘要级来源，增强因子/倾斜角依赖曲线未给出；倾斜与能隙是简单叠加还是干涉效应未判明；理论方法（k·p vs 紧束缚、SBE vs TDSE）与激光参数未披露；解禁偶次谐波在真实材料中被体相/表面/多光子背景淹没的风险未评估；与 TaAs/CoSi 实验的交叉比对待做。
 **代表作**：Nguyen et al., arXiv:2412.13311 (2024), Non-perturbative nonlinear optical responses in Weyl semimetals
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[HHG in topological semimetals]]
+- [[TDSE]]
+- [[Weyl semimetal]]
+- [[tilt-induced symmetry breaking in HHG]]
+- [[type-II Weyl semimetal]]
+- [[强场超快]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

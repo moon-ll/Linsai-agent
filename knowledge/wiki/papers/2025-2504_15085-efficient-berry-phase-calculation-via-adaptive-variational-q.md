@@ -1,20 +1,16 @@
 ---
-
 title: "Efficient Berry phase calculation via adaptive variational quantum computing approach"
 type: "papers"
 created: "2026-09-11T04:52:12Z"
-updated: "2026-09-11T04:53:45Z"
+updated: "2026-10-24T10:57:42Z"
 tags: ["deepxiv-论文库", "Berry相位", "变分量子计算", "多体系统", "Fermi-Hubbard模型"]
-related: ["Berry相位", "key-transient-quantum-phase-optical-20260726", "变分量子本征求解器", "多体拓扑", "强场超快", "瞬态量子相位光学"]
+related: ["Berry相位", "key-transient-quantum-phase-optical-20260726", "变分量子本征求解器", "多体拓扑", "强场超快", "强场驱动", "相干控制", "瞬态量子相位", "瞬态量子相位光学"]
 source_raw: "2025-2504.15085-efficient-berry-phase-calculation-via-adaptive-variational-q.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.4
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # Efficient Berry phase calculation via adaptive variational quantum computing approach
@@ -53,16 +49,6 @@ review_status: "pending"
 - 蒸馏时间：2026-09-11T04:52:12Z
 - 备注：原始元数据中 abstract 字段为空，笔记仅依据标题与一句描述展开；正文中任何未在元数据出现的数值、方法细节均为合理推断，已在文中标注，待获取 PDF 后修订。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry相位]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[变分量子本征求解器]]
-- [[多体拓扑]]
-- [[强场超快]]
-- [[瞬态量子相位光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +65,17 @@ review_status: "pending"
 **适用边界**：摘要级页面且 abstract 字段为空（本页自注'任何未在元数据出现的数值/方法细节均为合理推断待修订'，confidence 0.4），adaptive VQE 的精度-电路深度权衡、是 projected/VQE 衍生还是 ADAPT-VQE 类动态增长 ansatz 未确认；平衡态零温凝聚态模型——向时间依赖含驱动场情形的外推（强场社区最关心的）未做；测量开销（相对标准 trotter 演化减少的读出次数——NISQ 落地关键）未量化；去相干与噪声未讨论。
 **代表作**：Chang K.-W. 等, Efficient Berry phase calculation via adaptive variational quantum computing approach（adaptive VQE，arXiv:2504.15085，2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry相位]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[变分量子本征求解器]]
+- [[多体拓扑]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[瞬态量子相位]]
+- [[瞬态量子相位光学]]
+<!-- /linsai-wikilinks -->

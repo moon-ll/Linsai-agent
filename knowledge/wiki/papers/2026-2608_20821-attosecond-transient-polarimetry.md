@@ -1,24 +1,18 @@
 ---
-
-
 title: "Attosecond Transient Polarimetry (eDATAS)"
 type: "papers"
 created: "2026-08-28T11:59:43Z"
-updated: "2026-09-26T05:00:33Z"
+updated: "2026-10-26T04:58:58Z"
 tags: ["阿秒科学", "瞬态吸收光谱", "偏振测量", "椭偏二色性", "XUV偏振诊断"]
-related: ["2608.20821", "Attosecond Transient Polarimetry", "Krausz", "XUV polarization metrology", "attosecond transient absorption spectroscopy", "elliptical dichroism", "helium autoionization", "瞬态吸收光谱"]
+related: ["2608.20821", "Attosecond Transient Polarimetry", "Krausz", "XUV polarization metrology", "attosecond transient absorption spectroscopy", "elliptical dichroism", "helium autoionization", "圆二色性", "瞬态吸收光谱", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2026-2608.20821-attosecond-transient-polarimetry.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:44:05Z"
 merged_from: ["wiki/papers/2608.20821.md"]
-
-
 ---
 
 # Attosecond Transient Polarimetry (eDATAS) — 论文精读笔记
@@ -124,18 +118,6 @@ Gap: cDATAS(circular-dichroic ATAS)与 lDATAS(linear-dichroic ATAS)各自覆盖�
 - [arXiv 2608.20821](https://arxiv.org/abs/2608.20821)
 - 导入自 hermes 深度分析（2026-09-13T15:00:46Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2608.20821]]
-- [[Attosecond Transient Polarimetry]]
-- [[Krausz]]
-- [[XUV polarization metrology]]
-- [[attosecond transient absorption spectroscopy]]
-- [[elliptical dichroism]]
-- [[helium autoionization]]
-- [[瞬态吸收光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -154,3 +136,19 @@ Gap: cDATAS(circular-dichroic ATAS)与 lDATAS(linear-dichroic ATAS)各自覆盖�
 **适用边界**：微扰论框架（NIR 强到场时高阶通道不再受选择定则'干净'约束——ε 与 θ 交叉耦合项是否出现待验）；XUV 椭偏器宽带色散（阿秒宽带 >30 eV 使椭偏器波长依赖——形式因子需逐能量标定或联合反演）；偶极近似（磁偶极/多极跃迁不在覆盖范围——移植到固体时需重新推导）；反射奇项 sin(2ΔΨ) 在原子气为零（手性介质/SOC 系统/取向分子中存活——ultrafast symmetry-breaking 探针的入口）。
 **代表作**：arXiv:2608.20821。强场接口：eDATAS 的形式因子语言是从发射谱反推偏振选择定则的天然工具（与 chiral HHG 的拓扑-手性耦合在吸收端的谱学版本）；把 cDATAS/lDATAS 统一重构分析代码；反射奇项 → ultrafast magnetometry 与 ultrafast chirality 接口；固体 ATAS 移植时把暗态替换为能带耦合通道——为固体阿秒动力学加对称性维度。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2608.20821]]
+- [[Attosecond Transient Polarimetry]]
+- [[Krausz]]
+- [[XUV polarization metrology]]
+- [[attosecond transient absorption spectroscopy]]
+- [[elliptical dichroism]]
+- [[helium autoionization]]
+- [[圆二色性]]
+- [[瞬态吸收光谱]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Krausz"
 type: "people"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-09-25T15:54:22Z"
+updated: "2026-10-25T18:55:44Z"
 tags: ["人物", "阿秒科学", "慕尼黑", "诺贝尔", "type/person", "status/mature", "status/growing"]
-related: ["RABBITT", "高次谐波产生"]
+related: ["RABBIT", "RABBITT", "孤立阿秒脉冲", "阿秒科学", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.95
@@ -30,6 +30,9 @@ Krausz 是阿秒科学的先驱，也是我博士期间的导师级人物（慕�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[RABBIT]]
 - [[RABBITT]]
+- [[孤立阿秒脉冲]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

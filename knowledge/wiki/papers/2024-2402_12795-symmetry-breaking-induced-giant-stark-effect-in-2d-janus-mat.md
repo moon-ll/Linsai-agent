@@ -2,9 +2,9 @@
 title: "2D Janus Sn2SbAs 中的对称性破缺诱导巨型 Stark 效应"
 type: "papers"
 created: "2026-10-01T10:52:20Z"
-updated: "2026-10-01T10:54:42Z"
+updated: "2026-10-24T10:56:14Z"
 tags: ["Janus-材料", "Stark-效应", "DFT", "强场调控", "二维材料", "对称性破缺"]
-related: ["Janus monolayers", "bandgap engineering", "giant Stark effect", "strong-field probe of moiré", "强场超快"]
+related: ["Janus monolayers", "bandgap engineering", "giant Stark effect", "strong-field probe of moiré", "层间耦合", "强场超快"]
 source_raw: "2024-2402.12795-symmetry-breaking-induced-giant-stark-effect-in-2d-janus-mat.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -53,15 +53,6 @@ review_status: "pending"
 - 原始材料：2024-2402.12795-symmetry-breaking-induced-giant-stark-effect-in-2d-janus-mat.md
 - 蒸馏时间：2026-10-01T10:52:20Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Janus monolayers]]
-- [[bandgap engineering]]
-- [[giant Stark effect]]
-- [[strong-field probe of moiré]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +71,14 @@ review_status: "pending"
 **适用边界**：摘要级元数据（DFT 具体泛函/赝势/k 网格/SOC 是否纳入均未给出——Sn/Sb 重元素 SOC 不可忽略）；134 meV 变化发生在 Γ 点还是间接带隙整体移动未明；±0.30 V/Å 外更大电场是否保持线性（或出现高阶/场致电离）未验证；Stark 系数张量形式（dE_g/dF）未给出；与已有 Janus（MoSSe/WSSe）的 Stark 系数对比缺失；光激发态的 Stark 响应未涉及。
 **代表作**：Janus Sn₂SbAs 巨型 Stark 效应（Lu et al. 2024，本文，arXiv 2402.12795）；与 moiré/异质结堆叠叠加时对称性破缺来源可能产生非平凡 Stark 张量。
 *方法卡回补 2026-10-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Janus monolayers]]
+- [[bandgap engineering]]
+- [[giant Stark effect]]
+- [[strong-field probe of moiré]]
+- [[层间耦合]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

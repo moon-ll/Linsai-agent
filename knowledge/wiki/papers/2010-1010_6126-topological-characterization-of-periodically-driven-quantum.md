@@ -2,9 +2,9 @@
 title: "Floquet拓扑分类的开创性工作——Kitagawa et al. 2010"
 type: "papers"
 created: "2026-09-17T10:54:31Z"
-updated: "2026-09-28T04:58:02Z"
+updated: "2026-10-25T18:56:59Z"
 tags: ["Floquet拓扑", "周期驱动量子系统", "Chern数", "非平衡拓扑相", "奠基论文"]
-related: ["1010.6126", "Chern数", "Floquet理论", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "拓扑不变量", "拓扑绝缘体", "高次谐波产生", "高次谐波产生中的拓扑效应"]
+related: ["1010.6126", "Chern数", "Floquet理论", "arpes", "key-transient-quantum-phase-optical-20260726", "transient quantum phase", "强场电离", "强场超快", "强场超快光学", "强场驱动", "拓扑不变量", "拓扑绝缘体", "阿秒科学", "高次谐波产生", "高次谐波产生中的拓扑效应"]
 source_raw: "2010-1010.6126-topological-characterization-of-periodically-driven-quantum.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -153,21 +153,6 @@ I have comprehensive content for the paper. Now I'll write the structured notes.
 
 笔记采用五维结构（研究问题/背景/方法/结果/未来方向），每维 3 句以上实质内容；明确标注了该论文在课题中的角色（理论源头而非直接实验依据），并指出框架在固体 HHG 实验中的三个主要适用性局限（高频近似失效、多带耦合、非绝热修正）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1010.6126]]
-- [[Chern数]]
-- [[Floquet理论]]
-- [[arpes]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[拓扑不变量]]
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-- [[高次谐波产生中的拓扑效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -188,3 +173,23 @@ I have comprehensive content for the paper. Now I'll write the structured notes.
 **适用边界**：单粒子无相互作用（多体 Floquet-Hubbard 分类未建立）；m 维低能子空间展开要求驱动不激发带外——强场 HHG 多带耦合下不严格；高频近似在固体 HHG（ℏω~1.5 eV vs 带隙~1 eV 量级相近）不成立；ν₁ 是周期末不变量 ≠ 任意时刻瞬时 Chern 数（transient 推广属后续工作）；无序平均破坏 winding-可观测量映射；耗散开放系统未含。
 **代表作**：Kitagawa, Berg, Rudner & Demler, Topological characterization of periodically driven quantum systems（arXiv:1010.6126, PRB 82, 235114）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1010.6126]]
+- [[Chern数]]
+- [[Floquet理论]]
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[transient quantum phase]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[拓扑不变量]]
+- [[拓扑绝缘体]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生中的拓扑效应]]
+<!-- /linsai-wikilinks -->

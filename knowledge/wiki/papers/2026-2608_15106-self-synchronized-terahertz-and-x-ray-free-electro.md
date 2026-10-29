@@ -2,9 +2,9 @@
 title: "2026-2608_15106-self-synchronized-terahertz-and-x-ray-free-electro"
 type: "papers"
 created: "2026-08-29T13:42:14Z"
-updated: "2026-09-28T05:00:15Z"
+updated: "2026-10-25T19:04:49Z"
 tags: ["deepxiv-论文库", "深度解析", "强场非平衡态动力学"]
-related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2606.02238", "2608.18905", "Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "波荡器", "自由电子激光", "莫尔超晶格", "量子度规"]
+related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2606.02238", "2608.18905", "Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "强场驱动", "波荡器", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "阿秒脉冲串"]
 source_raw: "2026-2608.15106-self-synchronized-terahertz-and-x-ray-free-electro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,19 +142,6 @@ Gap: THz + X 射线 FEL 泵浦-探测实验需要严格的时间同步, 但现�
 - [arXiv 2608.15106](https://arxiv.org/abs/2608.15106)
 - 导入自 hermes 深度分析（2026-08-23T04:40:07Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation]]
-- [[2606.02238]]
-- [[2608.18905]]
-- [[Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam]]
-- [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
-- [[波荡器]]
-- [[自由电子激光]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -173,3 +160,20 @@ Gap: THz + X 射线 FEL 泵浦-探测实验需要严格的时间同步, 但现�
 **适用边界**：更低 THz 频率需更深初始能量调制（可能降低 X 射线功率）；当前 X 射线脉冲自然领先 THz（THz 泵浦/X 射线探测需引入多层膜延迟线）；X 射线子脉冲由独立 SASE 噪声建立、相位随机（发间抖动，需种子 FEL 锁相）；单发多时间点采样需校准子脉冲能量/相位/延迟稳定性；材料体系的探测几何/损伤阈值/信号强度未评估。
 **代表作**：上海 SXFEL 团队（arXiv:2608.15106）。强场接口：60 MV/cm 级窄带可调 THz 可共振驱动晶格振动/自旋进动/极化序——交变磁超快操控新入口；X 射线脉冲串单发多时间点采样对不可逆过程（强场损伤/相变）独特；jitter-free 特性消除时间重建主要系统误差（Berry 相位测量的 THz+X 射线双色 HHG 干涉可直接受益）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation]]
+- [[2606.02238]]
+- [[2608.18905]]
+- [[Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam]]
+- [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
+- [[强场驱动]]
+- [[波荡器]]
+- [[自由电子激光]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒脉冲串]]
+<!-- /linsai-wikilinks -->

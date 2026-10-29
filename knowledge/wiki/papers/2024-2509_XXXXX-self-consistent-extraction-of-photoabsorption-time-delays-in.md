@@ -2,9 +2,9 @@
 title: "2024-2509_XXXXX-self-consistent-extraction-of-photoabsorption-time-delays-in"
 type: "papers"
 created: "2026-09-27T02:30:25Z"
-updated: "2026-10-10T10:54:26Z"
+updated: "2026-10-25T18:59:21Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["TDSE", "general-attosecond-streaking-20260822", "强场电离", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2509.XXXXX-self-consistent-extraction-of-photoabsorption-time-delays-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,7 +83,9 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDSE]]
 - [[general-attosecond-streaking-20260822]]
+- [[强场电离]]
 - [[强场超快]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

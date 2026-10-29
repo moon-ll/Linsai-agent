@@ -2,9 +2,9 @@
 title: "2025-2505_22536-quantum-engineering-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T02:34:18Z"
-updated: "2026-09-28T04:58:49Z"
+updated: "2026-10-26T10:57:20Z"
 tags: []
-related: ["2505.22536", "Quantum engineering of high harmonic generation", "三步模型", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2505.22536", "Quantum engineering of high harmonic generation", "三步模型", "亮压缩真空", "压缩态", "压缩真空态", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.22536-quantum-engineering-of-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -245,10 +245,17 @@ QSHHG 本质上是强场过程，与我们关注的强场驱动 HHG 直接接口
 - [[2505.22536]]
 - [[Quantum engineering of high harmonic generation]]
 - [[三步模型]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[压缩真空态]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

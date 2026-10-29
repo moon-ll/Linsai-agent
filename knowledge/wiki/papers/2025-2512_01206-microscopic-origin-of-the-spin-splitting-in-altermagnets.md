@@ -2,9 +2,9 @@
 title: "2025-2512_01206-microscopic-origin-of-the-spin-splitting-in-altermagnets"
 type: "papers"
 created: "2026-08-29T11:39:19Z"
-updated: "2026-10-23T18:56:33Z"
+updated: "2026-10-26T10:57:52Z"
 tags: []
-related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "贝里相位", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.01206-microscopic-origin-of-the-spin-splitting-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -155,12 +155,16 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[arpes]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

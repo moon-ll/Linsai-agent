@@ -1,23 +1,17 @@
 ---
-
-
 title: "滑移铁电体的超快开关路径：从第一性原理到拍赫兹逻辑（arXiv:2507.04513 精读笔记）"
 type: "papers"
 created: "2026-08-27T05:02:12Z"
-updated: "2026-09-26T04:58:51Z"
+updated: "2026-10-26T10:57:30Z"
 tags: ["sliding-ferroelectrics", "NEB", "ultrafast-switching", "coherent-phonon", "strong-field-optics", "2D-materials", "petahertz-logic"]
-related: ["MnPS3", "MnPS3-Berry-Rashba提案", "general-berry-mnps3-rashba-20260816", "层间剪切模", "强场超快", "强场超快光学", "波形控制", "波形整形光场", "相干声子驱动"]
+related: ["Berry 曲率", "MnPS3", "MnPS3-Berry-Rashba提案", "TDDFT", "general-berry-mnps3-rashba-20260816", "层间剪切模", "强场超快", "强场超快光学", "强场驱动", "波形控制", "波形整形光场", "相干声子", "相干声子驱动", "相干控制", "自旋劈裂", "非共振驱动"]
 source_raw: "2025-2507.04513-ultrafast-switching-pathways-in-sliding-ferroelectrics-from.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
-has_fulltext: true
 confidence: 0.7
-growth_status: "growing"
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
+growth_status: "growing"
 ---
 
 # 滑移铁电体的超快开关路径：从第一性原理到拍赫兹逻辑（arXiv:2507.04513 精读笔记）
@@ -63,19 +57,6 @@ review_status: "pending"
 - 蒸馏时间：2026-08-27T05:02:12Z
 - 备注：基于摘要级材料精读（score_deepxiv: 0.82，状态 pool/unread），待全文复核；已关联提案 general-berry-mnps3-rashba-20260816。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[MnPS3-Berry-Rashba提案]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[层间剪切模]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[波形控制]]
-- [[波形整形光场]]
-- [[相干声子驱动]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +67,24 @@ review_status: "pending"
 **适用边界**：页面为摘要级精读（78 行，无研究方法节），NEB 势垒数值与光场整形方案未给出；'亚 100 fs'为基于势垒景观的推断。
 **代表作**：本文（arXiv:2507.04513）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[MnPS3-Berry-Rashba提案]]
+- [[TDDFT]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[层间剪切模]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[波形控制]]
+- [[波形整形光场]]
+- [[相干声子]]
+- [[相干声子驱动]]
+- [[相干控制]]
+- [[自旋劈裂]]
+- [[非共振驱动]]
+<!-- /linsai-wikilinks -->

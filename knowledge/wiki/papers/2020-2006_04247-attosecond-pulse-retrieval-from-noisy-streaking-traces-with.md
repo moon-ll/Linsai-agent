@@ -2,9 +2,9 @@
 title: "2020-2006_04247-attosecond-pulse-retrieval-from-noisy-streaking-traces-with"
 type: "papers"
 created: "2026-08-29T06:19:46Z"
-updated: "2026-09-28T04:58:08Z"
+updated: "2026-10-25T18:57:22Z"
 tags: []
-related: ["2006.04247", "FROG", "general-attosecond-streaking-20260822", "强关联体系", "强场超快", "阿秒条纹相机"]
+related: ["2006.04247", "FROG", "TDSE", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强关联体系", "强场超快", "强场驱动", "量子几何", "阿秒条纹相机"]
 source_raw: "2020-2006.04247-attosecond-pulse-retrieval-from-noisy-streaking-traces-with.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -195,8 +195,12 @@ merged_from: ["wiki/papers/2006.04247.md"]
 
 - [[2006.04247]]
 - [[FROG]]
+- [[TDSE]]
 - [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

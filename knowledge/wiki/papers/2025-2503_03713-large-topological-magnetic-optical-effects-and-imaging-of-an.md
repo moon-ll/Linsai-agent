@@ -2,9 +2,9 @@
 title: "Large Topological Magnetic Optical Effects and Imaging of Antiferromagnetic Octupole Domains of an Altermagnet-like Weyl Semimetal"
 type: "papers"
 created: "2026-09-30T04:55:15Z"
-updated: "2026-10-10T10:54:30Z"
+updated: "2026-10-26T04:57:32Z"
 tags: ["Weyl半金属", "拓扑磁光效应", "反铁磁八极畴", "烧绿石铱酸盐", "Berry曲率", "强场超快关联"]
-related: ["Berry曲率", "Weyl节点Berry曲率", "altermagnet", "general-ssh-weyl-20260920", "pump-probe", "反铁磁畴成像", "强场超快", "拓扑磁光Kerr效应", "磁圆二色性"]
+related: ["Berry 曲率", "Berry曲率", "CrSb", "Weyl semimetal", "Weyl节点Berry曲率", "altermagnet", "general-ssh-weyl-20260920", "pump-probe", "反铁磁畴成像", "反铁磁自旋电子学", "圆二色性", "强场超快", "强场高次谐波", "拓扑磁光Kerr效应", "磁圆二色性"]
 source_raw: "2025-2503.03713-large-topological-magnetic-optical-effects-and-imaging-of-an.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -78,13 +78,19 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率]]
+- [[CrSb]]
+- [[Weyl semimetal]]
 - [[Weyl节点Berry曲率]]
 - [[altermagnet]]
 - [[general-ssh-weyl-20260920]]
 - [[pump-probe]]
 - [[反铁磁畴成像]]
+- [[反铁磁自旋电子学]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[强场高次谐波]]
 - [[拓扑磁光Kerr效应]]
 - [[磁圆二色性]]
 <!-- /linsai-wikilinks -->

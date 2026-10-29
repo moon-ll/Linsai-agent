@@ -1,24 +1,18 @@
 ---
-
-
 title: "论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses"
 type: "papers"
 created: "2026-08-15T20:39:38Z"
-updated: "2026-09-26T04:58:35Z"
+updated: "2026-10-29T04:55:16Z"
 tags: ["论文精读", "高次谐波", "BSV", "明亮压缩真空", "阿秒脉冲", "量子层析", "量子HHG"]
-related: ["2502.09427", "BSV驱动HHG", "Measuring and controlling the birth of quantum attosecond pulses", "Wigner函数层析", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亚周期相干控制", "序参量超快读出", "量子HHG理论", "非经典光"]
+related: ["2502.09427", "A", "B", "BSV驱动HHG", "Measuring and controlling the birth of quantum attosecond pulses", "Wigner函数层析", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亚周期相干控制", "亮压缩真空", "压缩态", "序参量超快读出", "明亮压缩真空", "相干控制", "量子HHG理论", "阿秒科学", "非经典光"]
 source_raw: "2025-2502.09427-measuring-and-controlling-the-birth-of-quantum-attosecond-pu.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:26Z"
 merged_from: ["wiki/papers/2502.09427.md"]
-
-
 ---
 
 # 论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses
@@ -97,20 +91,6 @@ XUV波段首次量子态层析（Fig. 4c,d）：谐波14.5的正交分量 X_φ �
 
 来源：arXiv:2502.09427 [physics.optics]，https://arxiv.org/abs/2502.09427
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2502.09427]]
-- [[BSV驱动HHG]]
-- [[Measuring and controlling the birth of quantum attosecond pulses]]
-- [[Wigner函数层析]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[三步模型]]
-- [[亚周期相干控制]]
-- [[序参量超快读出]]
-- [[量子HHG理论]]
-- [[非经典光]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -127,3 +107,25 @@ XUV波段首次量子态层析（Fig. 4c,d）：谐波14.5的正交分量 X_φ �
 **适用边界**：重建依赖公式 (1) 的微扰假设（σ 小量）；BSV 场的模式数与压缩度未在本节给出；Wigner 重建的 Radon 采样密度限制分辨率。
 **代表作**：本文（arXiv:2502.09427）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2502.09427]]
+- [[A]]
+- [[B]]
+- [[BSV驱动HHG]]
+- [[Measuring and controlling the birth of quantum attosecond pulses]]
+- [[Wigner函数层析]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[三步模型]]
+- [[亚周期相干控制]]
+- [[亮压缩真空]]
+- [[压缩态]]
+- [[序参量超快读出]]
+- [[明亮压缩真空]]
+- [[相干控制]]
+- [[量子HHG理论]]
+- [[阿秒科学]]
+- [[非经典光]]
+<!-- /linsai-wikilinks -->

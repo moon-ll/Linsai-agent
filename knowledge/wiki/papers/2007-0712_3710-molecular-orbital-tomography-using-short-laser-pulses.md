@@ -2,9 +2,9 @@
 title: "2007-0712_3710-molecular-orbital-tomography-using-short-laser-pulses"
 type: "papers"
 created: "2026-08-29T14:30:24Z"
-updated: "2026-09-28T04:58:02Z"
+updated: "2026-10-25T18:56:56Z"
 tags: []
-related: ["Corkum", "三步模型", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "Corkum", "TDSE", "三步模型", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "强场驱动", "载波包络相位", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2007-0712.3710-molecular-orbital-tomography-using-short-laser-pulses.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,12 +126,17 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Corkum]]
+- [[TDSE]]
 - [[三步模型]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[载波包络相位]]
+- [[量子几何]]
 - [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

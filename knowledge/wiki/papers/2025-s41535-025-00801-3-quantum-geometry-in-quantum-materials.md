@@ -2,9 +2,9 @@
 title: "Quantum geometry in quantum materials — 量子几何张量在量子材料中的光学与物性综述"
 type: "papers"
 created: "2026-09-29T10:55:00Z"
-updated: "2026-10-22T18:56:26Z"
+updated: "2026-10-25T19:02:02Z"
 tags: ["量子几何张量", "量子材料", "教学综述", "强场光学", "超快动力学", "非平庸能带", "几何贡献"]
-related: ["Berry curvature", "arpes", "flat-band superconductivity", "high-harmonic generation", "nonlinear optical response", "pump-probe", "quantum metric", "transient quantum phase", "强场超快", "量子度规", "非线性霍尔效应"]
+related: ["Berry curvature", "Berry 曲率", "arpes", "flat-band superconductivity", "high-harmonic generation", "nonlinear optical response", "pump-probe", "quantum metric", "transient quantum phase", "强场超快", "量子几何", "量子几何张量", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-s41535-025-00801-3-quantum-geometry-in-quantum-materials.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -70,6 +70,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Berry curvature]]
+- [[Berry 曲率]]
 - [[arpes]]
 - [[flat-band superconductivity]]
 - [[high-harmonic generation]]
@@ -78,6 +79,9 @@ review_status: "pending"
 - [[quantum metric]]
 - [[transient quantum phase]]
 - [[强场超快]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

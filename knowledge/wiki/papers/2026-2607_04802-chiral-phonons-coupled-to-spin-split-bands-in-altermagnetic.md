@@ -2,9 +2,9 @@
 title: "手性声子与交变磁体中自旋劈裂能带的耦合——CrSb 与 MnTe 的第一性原理研究"
 type: "papers"
 created: "2026-08-28T11:21:52Z"
-updated: "2026-09-28T05:00:02Z"
+updated: "2026-10-26T10:58:49Z"
 tags: ["交变磁体", "手性声子", "自旋劈裂", "CrSb", "MnTe", "第一性原理", "f波对称性", "超快声子动力学"]
-related: ["2607.04802", "arpes", "f波各向异性自旋劈裂", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁体 altermagnetism", "圆偏振光泵浦-探测", "密度泛函微扰理论", "强场太赫兹/中红外驱动相干声子", "强场超快", "手性声子 chiral phonon", "自旋-声子耦合"]
+related: ["2607.04802", "CrSb", "arpes", "f波各向异性自旋劈裂", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁体 altermagnetism", "圆二色性", "圆偏振光泵浦-探测", "密度泛函微扰理论", "强场太赫兹/中红外驱动相干声子", "强场超快", "强场高次谐波", "手性声子 chiral phonon", "相干声子", "磁振子-声子耦合", "自旋-声子耦合", "自旋劈裂"]
 source_raw: "2026-2607.04802-chiral-phonons-coupled-to-spin-split-bands-in-altermagnetic.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -172,22 +172,6 @@ merged_from: ["wiki/papers/2607.04802.md"]
 
 **来源**: arXiv:2607.04802 (https://arxiv.org/abs/2607.04802), 审稿参见 Pith Science (https://pith.science/paper/2607.04802), Emergent Mind (https://www.emergentmind.com/papers/2607.04802)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2607.04802]]
-- [[arpes]]
-- [[f波各向异性自旋劈裂]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[交变磁体 altermagnetism]]
-- [[圆偏振光泵浦-探测]]
-- [[密度泛函微扰理论]]
-- [[强场太赫兹/中红外驱动相干声子]]
-- [[强场超快]]
-- [[手性声子 chiral phonon]]
-- [[自旋-声子耦合]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -207,3 +191,26 @@ merged_from: ["wiki/papers/2607.04802.md"]
 **适用边界**：frozen-phonon 位移含 Sb 面内圆运动 + Cr 线位移，电子响应可能部分源于线性分量而非纯手性（Pith 审稿平台质疑，未隔离）；零温计算（有限温度对手性与电-声耦合影响未评）；仅 CrSb/MnTe 两体系（推广未探）；~0.1 eV 声子诱导隙在 −0.5 eV 量级能量处的 ARPES 可观测性待实验；手性声子退相干时间未给出（TR-SHG 振荡窗口取决于此）。
 **代表作**：Consiglio, Ünzelmann, Panaccione, Di Sante（CNR-IOM/维尔茨堡/博洛尼亚），arXiv:2607.04802。强场接口：圆偏泵浦-探测读 f 波调制 SHG 各向异性、强场 THz 直接踢出相干手性声子（若 5–20 meV 窗口）、HHG 角动量结构区分 f 波 vs d 波序。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2607.04802]]
+- [[CrSb]]
+- [[arpes]]
+- [[f波各向异性自旋劈裂]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[交变磁体 altermagnetism]]
+- [[圆二色性]]
+- [[圆偏振光泵浦-探测]]
+- [[密度泛函微扰理论]]
+- [[强场太赫兹/中红外驱动相干声子]]
+- [[强场超快]]
+- [[强场高次谐波]]
+- [[手性声子 chiral phonon]]
+- [[相干声子]]
+- [[磁振子-声子耦合]]
+- [[自旋-声子耦合]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

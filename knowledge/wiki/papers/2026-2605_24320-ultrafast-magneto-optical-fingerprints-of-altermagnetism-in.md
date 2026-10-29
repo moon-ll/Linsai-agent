@@ -2,9 +2,9 @@
 title: "2026-2605_24320-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in"
 type: "papers"
 created: "2026-08-29T04:34:53Z"
-updated: "2026-10-23T18:56:52Z"
+updated: "2026-10-26T10:58:33Z"
 tags: []
-related: ["2605.24320", "Berry曲率", "Ultrafast Magneto-Optical Fingerprints of Altermagnetism in MnTe", "Wannier函数", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "光致相变", "反常霍尔效应", "莫尔超晶格", "贝里相位", "量子度规"]
+related: ["2605.24320", "Berry 曲率", "Berry曲率", "CrSb", "DFT计算", "Ultrafast Magneto-Optical Fingerprints of Altermagnetism in MnTe", "Wannier函数", "arpes", "general-order-parameter-ultrafast-readout-20260727", "quantum metric", "交变磁体", "光致相变", "反常霍尔效应", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "贝里相位", "超快磁光", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2026-2605.24320-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,15 +186,25 @@ MOVE信号源于对角光学电导率分量σ_xx − σ_yy的不等价性，该�
 ## 关联概念
 
 - [[2605.24320]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
+- [[CrSb]]
+- [[DFT计算]]
 - [[Ultrafast Magneto-Optical Fingerprints of Altermagnetism in MnTe]]
 - [[Wannier函数]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[quantum metric]]
 - [[交变磁体]]
 - [[光致相变]]
 - [[反常霍尔效应]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[超快磁光]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

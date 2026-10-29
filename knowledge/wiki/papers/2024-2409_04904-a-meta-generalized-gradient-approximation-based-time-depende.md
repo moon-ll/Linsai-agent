@@ -2,9 +2,9 @@
 title: "metaGGA-mBSE-f：面向固体光学性质的高效第一性原理方法"
 type: "papers"
 created: "2026-10-13T10:52:34Z"
-updated: "2026-10-13T10:53:10Z"
+updated: "2026-10-25T18:58:50Z"
 tags: ["metaGGA", "BSE", "光学性质", "第一性原理", "固体材料", "MoS2", "hBN", "GW-BSE", "DDH杂化泛函"]
-related: ["Bethe-Salpeter方程", "GW近似", "general-mos2-20260905", "介电函数", "固体高次谐波", "强场超快", "强场超快光学"]
+related: ["Bethe-Salpeter方程", "GW近似", "TDDFT", "general-mos2-20260905", "介电函数", "固体高次谐波", "强场超快", "强场超快光学", "范德华异质结"]
 source_raw: "2024-2409.04904-a-meta-generalized-gradient-approximation-based-time-depende.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -52,17 +52,6 @@ review_status: "pending"
 - 原始材料：2024-2409.04904-a-meta-generalized-gradient-approximation-based-time-depende.md
 - 蒸馏时间：2026-10-13T10:52:34Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Bethe-Salpeter方程]]
-- [[GW近似]]
-- [[general-mos2-20260905]]
-- [[介电函数]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[强场超快光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +71,17 @@ review_status: "pending"
 **适用边界**：摘要级来源，与 GW-BSE/实验吸收谱的具体偏差（MAE）未给出；'接近 GW-BSE'的耗时基准含义不明（GW 步骤 vs BSE 步骤）；0.5–5 eV 与 >10 eV 强场相关窗口的可靠性未验证；MoS₂ 层数依赖未覆盖；BSE 求解形式（Tamm-Dancoff vs 完整）与是否基于 SCAN 系 metaGGA 未明；代码可用性与输出接口未知。
 **代表作**：arXiv:2409.04904 (2024), A meta-generalized gradient approximation based time-dependent approach for optical properties of solids
 *方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Bethe-Salpeter方程]]
+- [[GW近似]]
+- [[TDDFT]]
+- [[general-mos2-20260905]]
+- [[介电函数]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[范德华异质结]]
+<!-- /linsai-wikilinks -->

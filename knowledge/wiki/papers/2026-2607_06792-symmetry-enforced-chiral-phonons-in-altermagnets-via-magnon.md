@@ -2,9 +2,9 @@
 title: "2026-2607_06792-symmetry-enforced-chiral-phonons-in-altermagnets-via-magnon"
 type: "papers"
 created: "2026-09-26T14:44:32Z"
-updated: "2026-09-28T05:00:03Z"
+updated: "2026-10-26T10:58:50Z"
 tags: []
-related: ["MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "莫尔超晶格"]
+related: ["Berry 曲率", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场驱动", "磁振子-声子耦合", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2607.06792-symmetry-enforced-chiral-phonons-in-altermagnets-via-magnon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,14 +84,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -111,3 +103,19 @@ digest_level: "fulltext"
 **适用边界**：交变磁 SLC 印刻的 g 波 PAM 纹理尚无实验验证（非弹性 X 射线散射动量分辨 ±120° 扇区反号可行）；g 波对称性在线性响应电流中不可见（周期至多 π——需发展非线性 Nernst/热输运理论）；CrSb 为 g 波原型（RuO₂ 等其他候选 d/i 波对称性筛查待做）；杂化隙 11 meV 使输运修正仅在 100 K 以上显著（低温 SLC 微弱限制器件温区）；平衡态与线性输运（THz/红外泵浦下磁振子-极化激元相干动力学、声子 Barnett 类磁序反转通道未涉及）；动量选择性激发破缺总 PAM 抵消未讨论。
 **代表作**：对称性强制的手性声子：交变磁体中磁振子-声子耦合诱导的 CrSb g-波声子角动量纹理（arXiv:2607.06792）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[圆二色性]]
+- [[强场驱动]]
+- [[磁振子-声子耦合]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

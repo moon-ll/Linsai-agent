@@ -2,9 +2,9 @@
 title: "Ubiquitous van der Waals altermagnetism with sliding/moire ferroelectricity"
 type: "papers"
 created: "2026-09-29T04:50:46Z"
-updated: "2026-09-29T04:58:08Z"
+updated: "2026-10-26T10:58:00Z"
 tags: ["交变磁性", "滑动铁电性", "范德华材料", "第一性原理", "反平行堆叠"]
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "摩尔铁电", "滑动铁电", "高次谐波产生"]
+related: ["Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场超快", "强场超快光学", "摩尔铁电", "滑动铁电", "自旋劈裂", "超快磁光", "高次谐波产生"]
 source_raw: "2025-s11433-025-2698-5-ubiquitous-van-der-waals-altermagnetism-with-slidingmoire-fe.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -59,21 +59,6 @@ review_status: "pending"
 - 关联提案：`general-berry-mnps3-rashba-20260816`
 - 备注：摘要级元数据，无 PDF 附件；如需精读建议优先获取正文以核验材料体系、计算细节及光学响应相关结果。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[摩尔铁电]]
-- [[滑动铁电]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +75,23 @@ review_status: "pending"
 **适用边界**：摘要级信息：具体材料体系、计算细节、光学响应函数均未给出；'ubiquitous'的统计可信度需核验（是否仅少数案例展示）；反平行磁性堆叠通常为亚稳态（能量与铁磁堆叠差异小，磁性基态选取与稳定性验证待查）；纯理论预言、无实验跟进；动态耦合（滑动翻转时间尺度）缺失。
 **代表作**：vdW 多层滑动铁电-交变磁共存预言（Sheng et al. 2025，SCPMA，摘要级）。
 *方法卡回补 2026-09-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[摩尔铁电]]
+- [[滑动铁电]]
+- [[自旋劈裂]]
+- [[超快磁光]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

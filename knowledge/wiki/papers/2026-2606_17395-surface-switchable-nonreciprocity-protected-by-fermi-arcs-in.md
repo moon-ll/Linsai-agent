@@ -2,9 +2,9 @@
 title: "Weyl半金属TaAs中Fermi弧保护的表面可切换非互易性"
 type: "papers"
 created: "2026-10-03T18:52:37Z"
-updated: "2026-10-23T18:56:57Z"
+updated: "2026-10-26T04:58:35Z"
 tags: ["Weyl半金属", "TaAs", "Fermi弧", "非互易性", "表面态", "非线性响应", "聚焦离子束", "强场超快", "室温非线性电子学"]
-related: ["Berry曲率", "Weyl节点", "general-ssh-weyl-20260920", "二次谐波产生", "强场超快", "强场驱动", "拓扑表面态", "超快泵浦-探测", "非互易输运", "非线性光学"]
+related: ["Berry 曲率", "Berry曲率", "Weyl半金属", "Weyl节点", "general-ssh-weyl-20260920", "二次谐波产生", "强场THz驱动", "强场超快", "强场驱动", "拓扑表面态", "超快泵浦-探测", "非互易输运", "非线性光学"]
 source_raw: "2026-2606.17395-surface-switchable-nonreciprocity-protected-by-fermi-arcs-in.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -76,10 +76,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Weyl半金属]]
 - [[Weyl节点]]
 - [[general-ssh-weyl-20260920]]
 - [[二次谐波产生]]
+- [[强场THz驱动]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[拓扑表面态]]

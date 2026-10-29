@@ -2,9 +2,9 @@
 title: "2021-2408_09364-high-order-harmonic-generation-from-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-27T03:39:13Z"
-updated: "2026-10-20T10:54:52Z"
+updated: "2026-10-24T10:55:49Z"
 tags: []
-related: ["2408.09364", "High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field", "三步模型"]
+related: ["2408.09364", "High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field", "三步模型", "强场驱动", "量子几何"]
 source_raw: "2021-2408.09364-high-order-harmonic-generation-from-twisted-bilayer-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,13 +95,6 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - ⚠️ 全文与 frontmatter 元数据不匹配：全文为李平《Birth-Death Processes are Time-Changed Feller's Brownian Motions》（arXiv:2408.09364v2 [math.PR]，2025-07-25，署名单位 LMNS, Fudan University，受 NSFC No. 11931004 和 12371144 资助）；frontmetadata 题名为 Chen et al., Phys. Rev. A 104, 033113 (2021)，无法核实，保持原样标注
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2408.09364]]
-- [[High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field]]
-- [[三步模型]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -126,3 +119,13 @@ digest_level: "fulltext"
 **适用边界**：适用于在给定 tBLG Bloch 能带与周期激光驱动下计算高次谐波响应，但当前摘要不足以确定弛豫处理、参数化方式及数值离散的有效边界。
 **代表作**：Chen et al., Physical Review A 104, 033113 (2021)；raw 标为 arXiv:2408.09364，但该编号与所附全文存在疑似错配。
 *方法卡回补 2026-10-24*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2408.09364]]
+- [[High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field]]
+- [[三步模型]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

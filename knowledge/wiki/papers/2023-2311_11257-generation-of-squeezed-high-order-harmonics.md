@@ -1,23 +1,19 @@
 ---
-
-
 title: "2023-2311_11257-generation-of-squeezed-high-order-harmonics"
 type: "papers"
 created: "2026-08-29T02:30:05Z"
-updated: "2026-09-26T04:58:05Z"
+updated: "2026-10-25T18:57:53Z"
 tags: []
-related: ["2311.11257", "general-quantum-geometry-inversion-20260726", "三步模型", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2311.11257", "TDSE", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空", "强场驱动", "明亮压缩真空", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.11257-generation-of-squeezed-high-order-harmonics.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:56Z"
 merged_from: ["wiki/papers/2311.11257.md"]
-
-
 ---
 
 # 生成挤压高次谐波
@@ -182,15 +178,6 @@ HHG 是强场物理与阿秒科学的核心现象，自 1987 年首次观测以�
 
 6. **阿秒时标低于散粒噪声计量学**：若实验上能实现压缩 XUV 谐波，则光谱学、阿秒泵-探测将进入 sub-shot-noise 区间，相对精度不再受标准量子极限约束——具体应用领域（单分子手性、瞬态拓扑态等）尚未被系统研究。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2311.11257]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[三步模型]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -209,3 +196,20 @@ HHG 是强场物理与阿秒科学的核心现象，自 1987 年首次观测以�
 **适用边界**：假设泵浦不被 HHG 消耗（准概率分布时间独立）；忽略量子相位因子（P_ω 相位在采样区平坦——|α−β|≫1 的强压缩区失效，可能引入干涉修正）；'相干驱动映射为相干谐波'假设在发射体关联时可能失效（多电子/固体多体 HHG 未探）；忽略光子发射反冲、相互作用时间远短于自发辐射假设；实验验证缺失（BSV 达 10¹⁴ W/cm² 可达性、XUV 量子态测量技术均为挑战）；液体/固体/等离子体 HHG 推广未做。
 **代表作**：Even Tzur, Birk, Gorlach, Kaminer, Krüger, Cohen（Technion），Phys. Rev. Research 6, 033079 (2024), arXiv:2311.11257；Gorlach Nat. Phys. 2023（BSV 截止延展前作）；关联课题 general-quantum-geometry-inversion-20260726
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2311.11257]]
+- [[TDSE]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[三步模型]]
+- [[亮压缩真空]]
+- [[强场驱动]]
+- [[明亮压缩真空]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

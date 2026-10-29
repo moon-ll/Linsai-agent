@@ -2,9 +2,9 @@
 title: "2026-2605_20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye"
 type: "papers"
 created: "2026-08-30T08:29:59Z"
-updated: "2026-09-28T04:59:47Z"
+updated: "2026-10-26T10:58:32Z"
 tags: []
-related: ["2605.20067", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
+related: ["2605.20067", "MnPS3", "general-berry-mnps3-rashba-20260816", "协方差矩阵", "压缩态", "强场超快", "强场驱动", "拓扑绝缘体", "磁振子-声子耦合", "莫尔超晶格"]
 source_raw: "2026-2605.20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,16 +114,6 @@ merged_from: ["wiki/papers/2605.20067.md"]
 4. **层间堆叠与磁场方向依赖**：所有测量均在 Faraday几何（磁场沿自旋方向与光传播方向），其他几何与扭转异质结构（堆叠序对 C2/m 对称性的影响）下的 TWM 选择规则与奇偶性是待探索方向。
 5. **DFG/SFG 通道材料普适性**：其它磁振子-声子 polaron 体系（如 NiPS₃、MnPS₃）的非线性 TWM 是否展现类似的强非线性、能否通过离子掺杂或应变调控耦合强度，尚未系统研究。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2605.20067]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -147,3 +137,18 @@ merged_from: ["wiki/papers/2605.20067.md"]
 **适用边界**：探测通道依赖 AFM 序的线性双折射（顺磁相不适用）；二阶磁振子响应的归因依赖 FePS₃ 中 DMI 被晶体对称性禁戒这一前提；当前参数下双模压缩效应温和、需窄带 THz 源增强；磁场仅 Faraday 几何；理论为最小两模模型（magnon + Ph3），未纳入全部集体模态。
 **代表作**：Li, Li, Lin et al.（南京大学等），arXiv:2605.20067 (2026)。核心结论：0.45 THz DFG 模式温度依赖锁定 ω_Mag−ω_Ph3、场强二次方标度确认二阶非线性；仅 X²_a X_b 项即可重现全部八条通路特征。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2605.20067]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[协方差矩阵]]
+- [[压缩态]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[磁振子-声子耦合]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

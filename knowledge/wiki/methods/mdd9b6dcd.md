@@ -2,9 +2,9 @@
 title: "带内/带间电流分解"
 type: "methods"
 created: "2026-10-03T14:02:10Z"
-updated: "2026-10-18T04:53:54Z"
+updated: "2026-10-25T18:56:34Z"
 tags: ["方法学", "#type/method"]
-related: ["1907.11134", "Ciappina", "High-harmonic generation in solids (Navarrete", "Thumm 2019)", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
+related: ["1907.11134", "Ciappina", "High-harmonic generation in solids (Navarrete", "TDDFT", "Thumm 2019)", "固体高次谐波", "固体高次谐波产生", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -40,6 +40,7 @@ settled_count: 1
 - [[1907.11134]]
 - [[Ciappina]]
 - [[High-harmonic generation in solids (Navarrete]]
+- [[TDDFT]]
 - [[Thumm 2019)]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]

@@ -1,22 +1,16 @@
 ---
-
-
 title: "The Quantum Split-Step Fourier Algorithm for Nonlinear Optical Waveguides — 论文精读"
 type: "papers"
 created: "2026-08-28T11:36:33Z"
-updated: "2026-09-26T05:00:08Z"
+updated: "2026-10-25T19:03:58Z"
 tags: ["量子光学", "分步傅里叶", "NLSE", "Bogoliubov变换", "压缩光", "超连续谱", "量子涨落", "强场超快"]
-related: ["Bogoliubov transformation", "HHG quantum optics", "Williamson decomposition", "general-bsv-driven-hhg-quantum-20260726", "multimode squeezing", "nonlinear Schrödinger equation", "split-step Fourier method", "强场超快"]
+related: ["Bogoliubov transformation", "HHG quantum optics", "Williamson decomposition", "general-bsv-driven-hhg-quantum-20260726", "multimode squeezing", "nonlinear Schrödinger equation", "split-step Fourier method", "协方差矩阵", "强场超快"]
 source_raw: "2026-2606.24643-the-quantum-split-step-fourier-algorithm-for-nonlinear-optic.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.65
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # The Quantum Split-Step Fourier Algorithm for Nonlinear Optical Waveguides
@@ -70,18 +64,6 @@ review_status: "pending"
 - 原始材料：2026-2606.24643-the-quantum-split-step-fourier-algorithm-for-nonlinear-optic.md
 - 蒸馏时间：2026-08-28T11:36:33Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Bogoliubov transformation]]
-- [[HHG quantum optics]]
-- [[Williamson decomposition]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[multimode squeezing]]
-- [[nonlinear Schrödinger equation]]
-- [[split-step Fourier method]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +81,17 @@ review_status: "pending"
 **适用边界**：O(N²) 存储与计算在 N~10⁴ 时吃力（是否用 low-rank/randomized SVD 未在摘要说明）；'低维 Williamson 模'的普适性未知（强场极限高阶 Kerr/等离子体/自陡峭下是否崩塌待查）；高斯态近似 ⇒ Wigner 恒正（光子数大/强耗散/强非高斯区如 HHG cutoff 的预测边界未定）；与 stochastic SSF（P⁺ 表示）/truncated Wigner 方法的相对优劣未比较；低维模的实验判据需 homodyne/双 LO 协方差干涉测量。
 **代表作**：Biancalana（arXiv 2606.24643，蒸馏 2026-08-28）。强场接口：HHG/BSI 光子关联的前向模拟方案（从真空涨落直接传播预言 g⁽²⁾/协方差频段）；超连续谱本身可能是天然宽带多模压缩源（已有经典 SCG 数据值得回查）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Bogoliubov transformation]]
+- [[HHG quantum optics]]
+- [[Williamson decomposition]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[multimode squeezing]]
+- [[nonlinear Schrödinger equation]]
+- [[split-step Fourier method]]
+- [[协方差矩阵]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

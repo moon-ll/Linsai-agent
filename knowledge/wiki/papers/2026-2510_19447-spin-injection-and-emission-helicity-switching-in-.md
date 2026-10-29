@@ -2,9 +2,9 @@
 title: "2026-2510_19447-spin-injection-and-emission-helicity-switching-in-"
 type: "papers"
 created: "2026-08-29T17:32:47Z"
-updated: "2026-09-28T04:59:27Z"
+updated: "2026-10-26T04:58:12Z"
 tags: []
-related: ["莫尔超晶格", "量子度规", "高次谐波产生"]
+related: ["圆二色性", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2026-2510.19447-spin-injection-and-emission-helicity-switching-in-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,13 +100,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[莫尔超晶格]]
-- [[量子度规]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -117,3 +110,14 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法框架（螺旋度切换效率数值在结果）；DFT 未明确泛函/截断细节。
 **代表作**：本文（arXiv:2510.19447）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[圆二色性]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

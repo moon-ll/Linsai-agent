@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：No-Go Theorems for Quantum Transport Metrics from Fixed Cost Operators（arXiv:2607.28358）"
 type: "papers"
 created: "2026-08-15T22:37:05Z"
-updated: "2026-09-26T05:00:20Z"
+updated: "2026-10-25T19:04:28Z"
 tags: ["量子最优传输", "no-go定理", "量子输运度量", "论文精读", "强场超快"]
-related: ["Wasserstein距离", "key-transient-quantum-phase-optical-20260726", "强场超快", "电荷迁移", "瞬态量子相位", "量子可训练性", "量子态度量"]
+related: ["Wasserstein距离", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场驱动", "电荷迁移", "瞬态量子相位", "量子可训练性", "量子态度量", "量子输运"]
 source_raw: "2026-2607.28358-no-go-theorems-for-quantum-transport-metrics-from-fixed-cost.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # No-Go Theorems for Quantum Transport Metrics from Fixed Cost Operators
@@ -59,17 +53,6 @@ review_status: "pending"
 - 论文：Minbo Gao, Zhengfeng Ji, Tianshi Yu, *No-Go Theorems for Quantum Transport Metrics from Fixed Cost Operators*, arXiv:2607.28358 (2026)
 - 蒸馏时间：2026-08-15T22:37:05Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Wasserstein距离]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-- [[电荷迁移]]
-- [[瞬态量子相位]]
-- [[量子可训练性]]
-- [[量子态度量]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +69,17 @@ review_status: "pending"
 **适用边界**：页面自注'abstract 为空仅有标题与一句话摘要，领域常识推断部分均已标注'（has_pdf: false），no-go 禁掉的确切性质组合（推断：度量性/凸性/经典极限一致性/张量积可加性/可计算性中若干项互斥）未确认——最高优先级核实项；适用范围（qubit/有限维 vs 连续变量无穷维——电子波包属后者）未明；绕行方向（态依赖代价/Wigner-Husimi 相空间先经典化再 OT/Bures-Fubini-Study 几何度量）是否落在 no-go 约束之外待验证。
 **代表作**：Minbo Gao, Zhengfeng Ji, Tianshi Yu, No-Go Theorems for Quantum Transport Metrics from Fixed Cost Operators（arXiv:2607.28358，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Wasserstein距离]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷迁移]]
+- [[瞬态量子相位]]
+- [[量子可训练性]]
+- [[量子态度量]]
+- [[量子输运]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s41586-024-08234-x-nanoscale-imaging-and-control-of-altermagnetism-in-mnte"
 type: "papers"
 created: "2026-09-25T21:02:32Z"
-updated: "2026-09-26T04:58:31Z"
+updated: "2026-10-26T10:57:01Z"
 tags: []
-related: ["general-new-idea-20260822", "固体高次谐波", "强场超快"]
+related: ["general-new-idea-20260822", "反铁磁自旋电子学", "固体高次谐波", "强场超快", "时间反演对称性破缺", "自旋劈裂", "超快磁光", "超快自旋动力学"]
 source_raw: "2024-s41586-024-08234-x-nanoscale-imaging-and-control-of-altermagnetism-in-mnte.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41586-024-08234"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -65,13 +61,6 @@ digest_level: "abstract"
   - 原始材料：2024-s41586-024-08234-x-nanoscale-imaging-and-control-of-altermagnetism-in-mnte.md
   - 蒸馏时间：2026-09-25T21:02:14Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-new-idea-20260822]]
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +77,16 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'引用具体数字前需回查原文'），空间分辨率数值、温度、畴操控具体手段（电流/应力？）与泵浦手段均未给出；交变磁畴的超快动力学时间尺度空白（本文为静态/准静态成像）；g-wave 自旋极化的光学指纹（超快法拉第/克尔角依赖能否去同步辐射读出）未验证；畴操控速度上限能否进入超快 regime 未知；交变磁序破缺对称性与固体 HHG 偏振选择定则的关系待理论估计。
 **代表作**：Amin, Dal Din, Šmejkal, Jungwirth, Wadley 等, Nanoscale imaging and control of altermagnetism in MnTe（XMCD/XMLD + PEEM，Nature, s41586-024-08234-x, 2024）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-new-idea-20260822]]
+- [[反铁磁自旋电子学]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[时间反演对称性破缺]]
+- [[自旋劈裂]]
+- [[超快磁光]]
+- [[超快自旋动力学]]
+<!-- /linsai-wikilinks -->

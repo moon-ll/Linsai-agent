@@ -2,9 +2,9 @@
 title: "2026-2604_27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon"
 type: "papers"
 created: "2026-08-29T03:47:45Z"
-updated: "2026-09-28T04:59:43Z"
+updated: "2026-10-25T19:03:24Z"
 tags: []
-related: ["2604.27342", "MnPS3", "general-berry-mnps3-rashba-20260816", "莫尔超晶格"]
+related: ["2604.27342", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "相干声子", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2604.27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,14 +135,6 @@ merged_from: ["wiki/papers/2604.27342.md"]
 ---
 **与课题 general-berry-mnps3-rashba-20260816 的关联**：本文直接回答了“滑移铁电超快翻转时间尺度”（ps 级、非热、电机耦合主导）和“翻转阈值电场”（理想晶格 ~1.5 V/Å，实验更低）两个此前识别的文献缺口，可作为滑移铁电动力学部分的方法学基准（MACE+EGCNN+路径积分极化的耦合框架值得移植到 MnPS₃ 类磁性 vdW 体系）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2604.27342]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -161,3 +153,18 @@ merged_from: ["wiki/papers/2604.27342.md"]
 **适用边界**：页面提取限方法框架（开关时间/极化翻转结果在正文）；MLIP 精调限 h-BN 体系。
 **代表作**：本文（arXiv:2604.27342）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2604.27342]]
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2502_11452-photoinduced-twist-and-untwist-of-moiré-superlattices-in-tmd"
 type: "papers"
 created: "2026-08-29T05:25:53Z"
-updated: "2026-10-23T18:56:15Z"
+updated: "2026-10-25T18:59:52Z"
 tags: []
-related: ["2502.11452", "arpes", "general-moire-strong-field-probe-20260726", "二次谐波产生", "反常霍尔效应", "固体高次谐波", "强场超快", "莫尔超晶格"]
+related: ["2502.11452", "arpes", "general-moire-strong-field-probe-20260726", "二次谐波产生", "反常霍尔效应", "固体高次谐波", "层间耦合", "强场超快", "强场驱动", "相干声子", "莫尔超晶格", "载波包络相位", "量子几何", "量子几何张量"]
 source_raw: "2025-2502.11452-photoinduced-twist-and-untwist-of-moiré-superlattices-in-tmd.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,6 +113,12 @@ merged_from: ["wiki/papers/2502.11452.md"]
 - [[二次谐波产生]]
 - [[反常霍尔效应]]
 - [[固体高次谐波]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[相干声子]]
 - [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[量子几何张量]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2405_00927-high-repetition-rate-ultrafast-electron-diffractio"
 type: "papers"
 created: "2026-08-29T17:38:44Z"
-updated: "2026-09-28T04:59:20Z"
+updated: "2026-10-25T19:02:09Z"
 tags: []
-related: ["啁啾脉冲放大", "莫尔超晶格", "量子度规"]
+related: ["啁啾脉冲放大", "强场电离", "强场驱动", "相干声子", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规"]
 source_raw: "2026-2405.00927-high-repetition-rate-ultrafast-electron-diffractio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,13 +105,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[啁啾脉冲放大]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -130,3 +123,16 @@ digest_level: "fulltext"
 **适用边界**：RF 微波腔与主动同步未启用（本工作无时间压缩）；30 kHz 重频下空间电荷效应限制最短脉宽；页面提取限装置节（衍射结果在正文）。
 **代表作**：本文（arXiv:2405.00927）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[啁啾脉冲放大]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[莫尔超晶格]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

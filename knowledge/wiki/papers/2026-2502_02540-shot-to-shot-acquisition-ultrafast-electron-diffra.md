@@ -2,9 +2,9 @@
 title: "2026-2502_02540-shot-to-shot-acquisition-ultrafast-electron-diffra"
 type: "papers"
 created: "2026-08-29T15:38:20Z"
-updated: "2026-09-28T04:59:22Z"
+updated: "2026-10-24T10:59:19Z"
 tags: []
-related: ["Shot-to-shot acquisition ultrafast electron diffraction", "arpes", "pump-probe", "强场超快", "电荷密度波", "莫尔超晶格", "阿秒条纹相机"]
+related: ["Berry 曲率", "Shot-to-shot acquisition ultrafast electron diffraction", "arpes", "pump-probe", "强场电离", "强场超快", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2026-2502.02540-shot-to-shot-acquisition-ultrafast-electron-diffra.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,17 +84,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Shot-to-shot acquisition ultrafast electron diffraction]]
-- [[arpes]]
-- [[pump-probe]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[莫尔超晶格]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +102,20 @@ digest_level: "fulltext"
 **适用边界**：页面提取限方法节（衍射结果在正文）；40 keV 低能限制穿透深度。
 **代表作**：本文（arXiv:2502.02540）；装置：EPFL UED
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Shot-to-shot acquisition ultrafast electron diffraction]]
+- [[arpes]]
+- [[pump-probe]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷密度波]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒条纹相机]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

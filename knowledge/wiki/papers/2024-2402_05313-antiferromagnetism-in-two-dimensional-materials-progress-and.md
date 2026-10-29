@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2402_05313-antiferromagnetism-in-two-dimensional-materials-progress-and"
 type: "papers"
 created: "2026-09-26T21:41:02Z"
-updated: "2026-09-27T04:58:03Z"
+updated: "2026-10-26T10:56:35Z"
 tags: []
-related: ["Antiferromagnetism in two-dimensional materials: progress and computational challenges", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["Antiferromagnetism in two-dimensional materials: progress and computational challenges", "CrSb", "MnPS3", "TDDFT", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "quantum metric", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2024-2402.05313-antiferromagnetism-in-two-dimensional-materials-progress-and.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1088/2053-1583/ad4ef1"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:43Z"
 merged_from: ["wiki/papers/2402.05313.md"]
-
-
-
 ---
 
 • # 二维材料反铁磁性：进展与计算挑战（Olsen 2024 综述蒸馏笔记）
@@ -239,9 +233,16 @@ merged_from: ["wiki/papers/2402.05313.md"]
 ## 关联概念
 
 - [[Antiferromagnetism in two-dimensional materials: progress and computational challenges]]
+- [[CrSb]]
 - [[MnPS3]]
+- [[TDDFT]]
 - [[arpes]]
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[quantum metric]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

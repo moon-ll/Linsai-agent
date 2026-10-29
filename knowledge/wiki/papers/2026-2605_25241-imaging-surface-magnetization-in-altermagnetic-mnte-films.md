@@ -2,9 +2,9 @@
 title: "2026-2605_25241-imaging-surface-magnetization-in-altermagnetic-mnte-films"
 type: "papers"
 created: "2026-08-29T08:50:13Z"
-updated: "2026-10-23T18:56:53Z"
+updated: "2026-10-26T10:58:34Z"
 tags: []
-related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快"]
+related: ["Berry 曲率", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2026-2605.25241-imaging-surface-magnetization-in-altermagnetic-mnte-films.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,8 +113,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[arpes]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

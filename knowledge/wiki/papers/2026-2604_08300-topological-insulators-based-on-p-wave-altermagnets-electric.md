@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2604_08300-topological-insulators-based-on-p-wave-altermagnets-electric"
 type: "papers"
 created: "2026-09-26T14:31:21Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-26T04:58:25Z"
+tags: []
+related: ["圆二色性", "强场驱动", "量子几何"]
 source_raw: "2026-2604.08300-topological-insulators-based-on-p-wave-altermagnets-electric.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 纯电学驱动等离激元隧道结的手性发光：单粒子级自旋-轨道角动量锁定的纳米光源
@@ -73,5 +72,7 @@ related: []
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[圆二色性]]
+- [[强场驱动]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

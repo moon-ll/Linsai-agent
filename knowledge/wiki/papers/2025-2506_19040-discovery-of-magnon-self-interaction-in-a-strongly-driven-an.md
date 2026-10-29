@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_19040-discovery-of-magnon-self-interaction-in-a-strongly-driven-an"
 type: "papers"
 created: "2026-08-30T04:53:45Z"
-updated: "2026-08-30T04:53:56Z"
+updated: "2026-10-24T10:58:00Z"
 tags: []
-related: ["拓扑绝缘体", "高次谐波产生"]
+related: ["强场驱动", "拓扑绝缘体", "相干控制", "量子几何", "高次谐波产生"]
 source_raw: "2025-2506.19040-discovery-of-magnon-self-interaction-in-a-strongly-driven-an.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # YFeO₃ 中强场驱动磁振子自相互作用的发现——从微扰到非微扰磁振子非线性的过渡
@@ -121,12 +117,6 @@ digest_level: "fulltext"
 
 - 微扰预言：非重相位峰 [Ω'_qFM, nΩ'_qFM]（n ≥ 2）涉及 2n−1 场相互作用，标度 ∝ H^(2n−1)_THz；重相位峰 [Ω'_qFM, −nΩ'_qFM] 涉及 2n+1 场相互作用，标度 ∝ H^(2
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[拓扑绝缘体]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -145,3 +135,13 @@ digest_level: "fulltext"
 **适用边界**：增强场为模拟分布；页面提取限方法节；强场极限适用边界即发现内容本身。
 **代表作**：本文（arXiv:2506.19040）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[相干控制]]
+- [[量子几何]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

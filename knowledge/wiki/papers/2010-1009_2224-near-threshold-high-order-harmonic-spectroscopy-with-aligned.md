@@ -1,24 +1,18 @@
 ---
-
-
-
 title: "2010-1009_2224-near-threshold-high-order-harmonic-spectroscopy-with-aligned"
 type: "papers"
 created: "2026-08-29T16:38:17Z"
-updated: "2026-08-30T04:53:52Z"
+updated: "2026-10-25T18:56:59Z"
 tags: []
-related: ["Corkum", "三步模型", "高次谐波产生"]
+related: ["Corkum", "TDSE", "三步模型", "强场驱动", "量子几何", "高次谐波产生"]
 source_raw: "2010-1009.2224-near-threshold-high-order-harmonic-spectroscopy-with-aligned.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PhysRevLett.105.143904"]
 digest_level: "fulltext"
-
-
-
 ---
 
 # 近阈高次谐波谱与对准分子的研究
@@ -146,13 +140,6 @@ digest_level: "fulltext"
 - arXiv: 1009.2224v1 [physics.atom-ph] 12 Sep 2010
 - DOI: 10.1103/PhysRevLett.105.143904
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[三步模型]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -172,3 +159,14 @@ digest_level: "fulltext"
 **适用边界**：CTMC 半经典（Coulomb 势近阈不可忽略，量子描述待发展）；1D 有效核电荷标度氢原子近似（N₂）；椭圆度中间值机制归属依赖共振对称性论证；Bohmian 轨迹与 CTMC 短轨迹对应关系未建立；推广到多轨道复杂分子/固体未做。
 **代表作**：Soifer/Botheron/…/Dudovich PRL 105, 143904 (2010)；Yost et al.（Xe below-threshold 先导）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[TDSE]]
+- [[三步模型]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

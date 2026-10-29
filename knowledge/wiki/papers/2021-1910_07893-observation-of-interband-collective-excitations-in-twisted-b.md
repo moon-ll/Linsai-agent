@@ -2,9 +2,9 @@
 title: "2021-1910_07893-observation-of-interband-collective-excitations-in-twisted-b"
 type: "papers"
 created: "2026-08-29T04:00:18Z"
-updated: "2026-10-23T18:55:51Z"
+updated: "2026-10-25T18:57:25Z"
 tags: []
-related: ["1910.07893", "2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to", "Chern数", "general-moire-strong-field-probe-20260726", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["1910.07893", "2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to", "Chern数", "general-moire-strong-field-probe-20260726", "交变磁体", "反常霍尔效应", "层间耦合", "强场泵浦-探测", "强场超快", "强场驱动", "扭转双层TMD", "莫尔超晶格", "赝磁场", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2021-1910.07893-observation-of-interband-collective-excitations-in-twisted-b.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -300,7 +300,15 @@ merged_from: ["wiki/papers/1910.07893.md", "wiki/papers/2021-1910_07893-collecti
 - [[general-moire-strong-field-probe-20260726]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[层间耦合]]
+- [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[扭转双层TMD]]
 - [[莫尔超晶格]]
+- [[赝磁场]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

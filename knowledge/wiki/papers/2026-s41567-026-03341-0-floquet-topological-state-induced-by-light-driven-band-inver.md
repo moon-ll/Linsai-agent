@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-s41567-026-03341-0-floquet-topological-state-induced-by-light-driven-band-inver"
 type: "papers"
 created: "2026-09-26T04:57:10Z"
-updated: "2026-09-26T05:00:42Z"
+updated: "2026-10-24T05:01:33Z"
 tags: []
-related: ["arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "拓扑绝缘体"]
+related: ["arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场驱动", "拓扑绝缘体"]
 source_raw: "2026-s41567-026-03341-0-floquet-topological-state-induced-by-light-driven-band-inver.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41567-026-03341"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -66,14 +62,6 @@ digest_level: "abstract"
   - 原始材料：2026-s41567-026-03341-0-floquet-topological-state-induced-by-light-driven-band-inver.md
   - 蒸馏时间：2026-09-26T04:56:51Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +78,13 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'无全文无具体数值，任何具体数值不凭记忆补'），瞬态拓扑态寿命与退相干通道、光参量（波长/通量/偏振）可控调谐性均未给出；band inversion 判定是直接谱学证据还是 ARPES/TR-ARPES 线型拟合推断未确认（是否存在平庸态拟合出类似线型的简并解释）；强场驱动的非热效应（激子/极化子重整化）对拓扑判读的干扰未评估；向其他半导体推广的判据（材料参数偶然窗口 vs 普适机制）未明；探测手段（预期时间分辨 ARPES 类）需对标。
 **代表作**：光驱动能带反转诱导 SnTe 中的 Floquet 拓扑态（Nature Physics, s41567-026-03341-0, 2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+<!-- /linsai-wikilinks -->

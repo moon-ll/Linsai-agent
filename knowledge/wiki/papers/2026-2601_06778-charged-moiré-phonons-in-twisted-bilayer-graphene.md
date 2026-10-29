@@ -2,9 +2,9 @@
 title: "2026-2601_06778-charged-moiré-phonons-in-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-26T12:41:52Z"
-updated: "2026-09-28T04:59:28Z"
+updated: "2026-10-24T10:59:32Z"
 tags: []
-related: ["Charged moiré phonons in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快", "电荷密度波"]
+related: ["Berry 曲率", "Charged moiré phonons in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "电荷密度波", "量子几何"]
 source_raw: "2026-2601.06778-charged-moiré-phonons-in-twisted-bilayer-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -174,14 +174,6 @@ merged_from: ["wiki/papers/2601.06778.md"]
 
 5. **遗留开放问题**：(a) 计算基于线性阶弛豫近似（u₀ ≪ |Qₙ|⁻¹），对极小角度（< 1°）强弛豫是否仍准确待验证；(b) 假设 γ ∝ θ⁻³ 的微观来源需进一步研究；(c) 包含 Coulomb 相互作用、特别是 magic angle 关联绝缘态中的 Hubbard 修正对 phason 充电的影响尚未涉及——这关系到是否可作为关联相的"光学探针"；(d) 拓扑超导/手征超导等新相（Holleis 2025 Nat Phys、Choi 2025 Nature、Han 2025 Nature、Guo 2025 Nature）出现时，phason 的 fingerprint 如何变化未探讨；(e) 与 HHG 在 MATBG 中平带导致奇次谐波压制 [High-Harmonic Generation with a twist, Research Square 2023] 的对比研究——phason 与电子耦合是否在 HHG 谱中留下可识别特征，是连接这两个独立 moiré 谱学方向的潜在桥梁。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Charged moiré phonons in twisted bilayer graphene]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强场超快]]
-- [[电荷密度波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -198,3 +190,15 @@ merged_from: ["wiki/papers/2601.06778.md"]
 **适用边界**：页面提取限方法框架开头（声子-电子耦合结果在后续）；仅保 u₀ 线性阶（弛豫位移 << |Q_n|⁻¹ 尺度）；页面提取不完整处不虚构。
 **代表作**：本文（arXiv:2601.06778）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Charged moiré phonons in twisted bilayer graphene]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷密度波]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2503_04943-revealing-quantum-geometry-in-nonlinear-quantum-materials"
 type: "papers"
 created: "2026-09-25T18:59:45Z"
-updated: "2026-10-23T18:56:16Z"
+updated: "2026-10-29T04:55:17Z"
 tags: []
-related: ["2503.04943", "Revealing Quantum Geometry in Nonlinear Quantum Materials", "key-transient-quantum-phase-optical-20260726", "交变磁体", "位移电流", "反常霍尔效应", "拓扑绝缘体", "莫尔超晶格", "量子度规", "非线性霍尔效应"]
+related: ["2503.04943", "A", "B", "Berry curvature dipole", "Berry 曲率", "Revealing Quantum Geometry in Nonlinear Quantum Materials", "key-transient-quantum-phase-optical-20260726", "quantum metric", "交变磁体", "亮压缩真空", "位移电流", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "范德华异质结", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2503.04943-revealing-quantum-geometry-in-nonlinear-quantum-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -201,13 +201,24 @@ merged_from: ["wiki/papers/2503.04943.md"]
 ## 关联概念
 
 - [[2503.04943]]
+- [[A]]
+- [[B]]
+- [[Berry curvature dipole]]
+- [[Berry 曲率]]
 - [[Revealing Quantum Geometry in Nonlinear Quantum Materials]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[quantum metric]]
 - [[交变磁体]]
+- [[亮压缩真空]]
 - [[位移电流]]
 - [[反常霍尔效应]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[范德华异质结]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

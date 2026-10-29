@@ -2,9 +2,9 @@
 title: "2025-2508_17594-tomographic-reconstruction-of-free-electron-quantum-states"
 type: "papers"
 created: "2026-08-29T09:16:15Z"
-updated: "2026-09-28T04:59:00Z"
+updated: "2026-10-26T18:54:56Z"
 tags: []
-related: ["2508.17594", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "莫尔超晶格"]
+related: ["2508.17594", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场电离", "强场驱动", "莫尔超晶格", "贝叶斯反演", "量子几何"]
 source_raw: "2025-2508.17594-tomographic-reconstruction-of-free-electron-quantum-states.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -134,8 +134,13 @@ merged_from: ["wiki/papers/2508.17594.md"]
 ## 关联概念
 
 - [[2508.17594]]
+- [[CrSb]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[固体高次谐波]]
+- [[强场电离]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[贝叶斯反演]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

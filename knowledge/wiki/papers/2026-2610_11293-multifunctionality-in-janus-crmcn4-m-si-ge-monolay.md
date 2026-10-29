@@ -2,9 +2,9 @@
 title: "Janus CrMCN4 (M = Si/Ge) 单层的多功能性与林赛视角下的强场/超快关联"
 type: "papers"
 created: "2026-10-16T04:50:24Z"
-updated: "2026-10-16T04:59:16Z"
+updated: "2026-10-26T04:59:11Z"
 tags: ["能谷电子学", "Janus-二维材料", "第一性原理", "压电响应", "光催化", "Berry-曲率"]
-related: ["pump-probe", "应变工程", "强场超快", "强场高次谐波", "水分解光催化", "能谷极化超快控制", "自旋-能谷耦合"]
+related: ["Berry 曲率", "pump-probe", "圆二色性", "应变工程", "强场超快", "强场驱动", "强场高次谐波", "水分解光催化", "能谷极化", "能谷极化超快控制", "自旋-能谷耦合", "谷极化"]
 source_raw: "2026-2610.11293-multifunctionality-in-janus-crmcn4-m-si-ge-monolay.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -59,17 +59,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-16T04:50:24Z
 - arXiv: 2610.11293 (Abir, Shapon, Pallab, 2026)
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[应变工程]]
-- [[强场超快]]
-- [[强场高次谐波]]
-- [[水分解光催化]]
-- [[能谷极化超快控制]]
-- [[自旋-能谷耦合]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +78,20 @@ review_status: "pending"
 **适用边界**：摘要级计算研究；直接→间接转变的临界应变点未给出；Cr 基体系磁基态收敛性存疑（摘要称非磁性但 Cr 为磁性 3d 元素，需 DFT+U/GW 校验带隙）；未给载流子迁移率/寿命/激子结合能；强场时间尺度 valley 动力学未涉及。
 **代表作**：arXiv:2610.11293（Abir/Shapon/Pallab, 2026）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[pump-probe]]
+- [[圆二色性]]
+- [[应变工程]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[水分解光催化]]
+- [[能谷极化]]
+- [[能谷极化超快控制]]
+- [[自旋-能谷耦合]]
+- [[谷极化]]
+<!-- /linsai-wikilinks -->

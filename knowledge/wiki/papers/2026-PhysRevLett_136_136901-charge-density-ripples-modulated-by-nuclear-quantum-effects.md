@@ -2,9 +2,9 @@
 title: "2026-PhysRevLett_136_136901-charge-density-ripples-modulated-by-nuclear-quantum-effects"
 type: "papers"
 created: "2026-09-26T12:24:01Z"
-updated: "2026-10-10T10:54:46Z"
+updated: "2026-10-24T11:02:03Z"
 tags: []
-related: ["general-mos2-20260905", "固体高次谐波", "强场超快"]
+related: ["Berry 曲率", "general-mos2-20260905", "固体高次谐波", "强场超快", "相干声子"]
 source_raw: "2026-PhysRevLett.136.136901-charge-density-ripples-modulated-by-nuclear-quantum-effects.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,7 +79,9 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[相干声子]]
 <!-- /linsai-wikilinks -->

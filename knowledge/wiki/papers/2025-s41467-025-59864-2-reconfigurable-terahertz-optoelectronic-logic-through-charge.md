@@ -2,9 +2,9 @@
 title: "2025-s41467-025-59864-2-reconfigurable-terahertz-optoelectronic-logic-through-charge"
 type: "papers"
 created: "2026-09-27T04:55:30Z"
-updated: "2026-10-23T18:56:36Z"
+updated: "2026-10-24T10:59:08Z"
 tags: []
-related: ["光致相变", "强场超快", "强场超快光谱", "电荷密度波"]
+related: ["光致相变", "强场泵浦-探测", "强场超快", "强场超快光谱", "电荷密度波"]
 source_raw: "2025-s41467-025-59864-2-reconfigurable-terahertz-optoelectronic-logic-through-charge.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,6 +82,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[光致相变]]
+- [[强场泵浦-探测]]
 - [[强场超快]]
 - [[强场超快光谱]]
 - [[电荷密度波]]

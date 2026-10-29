@@ -2,9 +2,9 @@
 title: "Attosecond Delays in X-ray Molecular Ionization — 论文精读笔记"
 type: "papers"
 created: "2026-09-12T04:53:19Z"
-updated: "2026-10-10T10:54:22Z"
+updated: "2026-10-24T10:56:14Z"
 tags: ["阿秒科学", "X射线电离", "分子电离", "时间延迟", "瞬态相位", "强场超快"]
-related: ["2402.12764", "RABBIT", "RABBITT", "VMI", "XUV/X射线电离", "attosecond delay", "attosecond streaking", "general-attosecond-streaking-20260822", "key-transient-quantum-phase-optical-20260726", "分子阿秒动力学", "强场超快", "瞬态量子相位", "自由电子激光"]
+related: ["2402.12764", "RABBIT", "RABBITT", "VMI", "XUV/X射线电离", "attosecond delay", "attosecond streaking", "general-attosecond-streaking-20260822", "key-transient-quantum-phase-optical-20260726", "分子阿秒动力学", "强场电离", "强场超快", "瞬态量子相位", "自由电子激光", "阿秒科学"]
 source_raw: "2024-2402.12764-attosecond-delays-in-x-ray-molecular-ionization.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -146,7 +146,9 @@ merged_from: ["wiki/papers/2402.12764.md"]
 - [[general-attosecond-streaking-20260822]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[分子阿秒动力学]]
+- [[强场电离]]
 - [[强场超快]]
 - [[瞬态量子相位]]
 - [[自由电子激光]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

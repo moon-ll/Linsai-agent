@@ -1,22 +1,16 @@
 ---
-
-
 title: "量子纠错与量子达尔文主义的精确权衡：一个信息论 No-Go 定理"
 type: "papers"
 created: "2026-08-15T22:34:00Z"
-updated: "2026-09-26T05:00:25Z"
+updated: "2026-10-25T19:04:39Z"
 tags: ["quantum-darwinism", "quantum-error-correction", "decoherence", "no-go-theorem", "information-theory", "system-environment-interaction", "deepxiv-论文库"]
-related: ["key-transient-quantum-phase-optical-20260726", "knill-laflamme条件", "互信息冗余编码", "强场超快", "瞬态量子相位测量", "系统-环境信息流", "退相干与指针态", "量子纠错", "量子达尔文主义"]
+related: ["key-transient-quantum-phase-optical-20260726", "knill-laflamme条件", "互信息冗余编码", "孤立阿秒脉冲", "强场电离", "强场超快", "强场驱动", "瞬态量子相位", "瞬态量子相位测量", "系统-环境信息流", "退相干与指针态", "量子纠错", "量子达尔文主义", "阿秒瞬态吸收"]
 source_raw: "2026-2608.03944-exact-tradeoff-between-quantum-error-correction-and-quantum.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 量子纠错与量子达尔文主义的精确权衡：一个信息论 No-Go 定理
@@ -60,19 +54,6 @@ review_status: "pending"
 - 文献：Maity, A., Onggadinata, K., Koh, T. S. (2026). *Exact Tradeoff Between Quantum Error Correction and Quantum Darwinism: An Information-Theoretic No-Go Theorem*. arXiv:2608.03944
 - 蒸馏时间：2026-08-15T22:34:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[knill-laflamme条件]]
-- [[互信息冗余编码]]
-- [[强场超快]]
-- [[瞬态量子相位测量]]
-- [[系统-环境信息流]]
-- [[退相干与指针态]]
-- [[量子纠错]]
-- [[量子达尔文主义]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +70,22 @@ review_status: "pending"
 **适用边界**：页面自注'尚未获取全文（has_pdf: false），基于标题与一句话摘要的预读，细节为合理推断'，权衡的严格数学形式（量子相干信息/信道容量）、环境碎片数与碎片大小的标度行为未确认；是否依赖 Markovian 假设未知——强场再碰撞的相干环境反馈（非单向信息流）是否构成漏洞或推广方向为开放问题；部分纠错 + 部分 Darwinism 的'混合区'解析边界未给；'强/弱 Darwinism'区分未说明；HHG 平台谱作为冗余编码的实验检验方案未构造。
 **代表作**：Maity, Onggadinata, Koh, Exact Tradeoff Between Quantum Error Correction and Quantum Darwinism: An Information-Theoretic No-Go Theorem（arXiv:2608.03944，2026）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[knill-laflamme条件]]
+- [[互信息冗余编码]]
+- [[孤立阿秒脉冲]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[瞬态量子相位测量]]
+- [[系统-环境信息流]]
+- [[退相干与指针态]]
+- [[量子纠错]]
+- [[量子达尔文主义]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_01782-non-linear-spin-current-in-the-surface-states-of-topological"
 type: "papers"
 created: "2026-09-26T22:18:41Z"
-updated: "2026-10-23T18:57:05Z"
+updated: "2026-10-26T18:55:16Z"
 tags: []
-related: ["2608.01782", "交变磁体", "反常霍尔效应", "强场超快", "拓扑绝缘体", "量子度规"]
+related: ["1-4", "2608.01782", "Berry curvature dipole", "Berry 曲率", "quantum metric", "交变磁体", "反常霍尔效应", "强场超快", "拓扑绝缘体", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2608.01782-non-linear-spin-current-in-the-surface-states-of-topological.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,10 +129,16 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1-4]]
 - [[2608.01782]]
+- [[Berry curvature dipole]]
+- [[Berry 曲率]]
+- [[quantum metric]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
 - [[拓扑绝缘体]]
+- [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

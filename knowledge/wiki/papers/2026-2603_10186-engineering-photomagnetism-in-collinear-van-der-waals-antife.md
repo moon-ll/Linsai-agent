@@ -2,9 +2,9 @@
 title: "2026-2603_10186-engineering-photomagnetism-in-collinear-van-der-waals-antife"
 type: "papers"
 created: "2026-09-26T11:37:53Z"
-updated: "2026-09-28T10:52:53Z"
+updated: "2026-10-24T10:59:50Z"
 tags: []
-related: ["2603.10186", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快"]
+related: ["2603.10186", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2026-2603.10186-engineering-photomagnetism-in-collinear-van-der-waals-antife.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,4 +119,6 @@ digest_level: "fulltext"
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

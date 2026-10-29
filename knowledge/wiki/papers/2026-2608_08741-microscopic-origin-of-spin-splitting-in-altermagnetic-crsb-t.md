@@ -2,9 +2,9 @@
 title: "Altermagnetic CrSb 薄膜自旋劈裂的微观起源"
 type: "papers"
 created: "2026-09-29T18:54:04Z"
-updated: "2026-10-03T10:55:40Z"
+updated: "2026-10-26T10:59:03Z"
 tags: ["altermagnet", "CrSb", "spin-splitting", "DFT", "thin-film", "surface-orientation", "强场超快"]
-related: ["CrSb", "altermagnetism", "arpes", "first-principles", "general-new-idea-20260822", "spin-splitting", "surface anisotropy", "强场超快"]
+related: ["CrSb", "altermagnetism", "arpes", "first-principles", "general-new-idea-20260822", "spin-splitting", "surface anisotropy", "强场超快", "强场驱动", "自旋劈裂"]
 source_raw: "2026-2608.08741-microscopic-origin-of-spin-splitting-in-altermagnetic-crsb-t.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -82,4 +82,6 @@ review_status: "pending"
 - [[spin-splitting]]
 - [[surface anisotropy]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

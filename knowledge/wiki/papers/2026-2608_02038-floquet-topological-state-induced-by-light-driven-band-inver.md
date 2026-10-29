@@ -2,9 +2,9 @@
 title: "2026-2608_02038-floquet-topological-state-induced-by-light-driven-band-inver"
 type: "papers"
 created: "2026-09-25T18:38:20Z"
-updated: "2026-09-28T05:00:11Z"
+updated: "2026-10-25T19:04:34Z"
 tags: []
-related: ["Floquet topological state induced by light-driven band inversion in SnTe", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "莫尔超晶格"]
+related: ["Floquet topological state induced by light-driven band inversion in SnTe", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "强场驱动", "瞬态量子相位", "瞬态量子相位测量", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2026-2608.02038-floquet-topological-state-induced-by-light-driven-band-inver.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -153,15 +153,6 @@ I have the paper's abstract and metadata. Note: this paper is about quantum Gibb
   3. 该方法能否被推广到开放量子系统模拟、量子非平衡态制备（这才是与本课题"瞬态量子相位"更相关但仍偏远的领域）？
 - 与本课题的潜在联系：本文虽属 quant-ph，但其中"利用弱测量 / 准频率分布监测收敛"的思路，对本课题中可能涉及的"光学瞬态量子相位测量"中的诊断与统计推断有方法论启发——但严格意义上不属于强场超快光学或阿秒科学领域。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet topological state induced by light-driven band inversion in SnTe]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -180,3 +171,18 @@ I have the paper's abstract and metadata. Note: this paper is about quantum Gibb
 **适用边界**：不适用于 Ding et al. 的 KMS-sampler 设置；仅认证所选容差下的监控平衡约束，非全局混合或所有观测量收敛的有限时间证书；尺寸标度空白（止于 n ≤ 7）；Theorem 1 依赖 Gaussian 滤波 + 幺正 1-design 均匀先验（非均匀局域跃迁族未解）；归一化分布下的重构理论缺失；高 β 临界慢化未压力测试。与本页 frontmatter 标题（'Floquet topological state induced by light-driven band inversion in SnTe'）不一致——实际内容为量子 Gibbs 采样器收敛监控（quant-ph），元数据疑似管线抓取错位，以实际全文为准。
 **代表作**：arXiv:2608.02038（2026-08-03）。方法论借鉴：'平衡对称性 = 收敛指纹 + 零额外测量'的设计原则与强场实验判断泵浦瞬态态是否弛豫回平衡的逻辑同构——'用制备过程自带数据诊断收敛'可用于 Floquet 工程非平衡制备验证；属背景支撑级文献。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet topological state induced by light-driven band inversion in SnTe]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[瞬态量子相位测量]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Altermagnetism Produces Pair Emission and Absorption from Dark Excitons and Magnons in La2O3Mn2Se2"
 type: "papers"
 created: "2026-10-17T04:54:05Z"
-updated: "2026-10-19T04:53:22Z"
+updated: "2026-10-26T10:59:15Z"
 tags: ["altermagnetism", "dark-exciton", "magnon", "antiferromagnet", "ultrafast-spectroscopy", "strong-field-optics"]
-related: ["La2O3Mn2Se2", "altermagnetic order", "exciton-magnon coupling", "pump-probe", "pump-probe spectroscopy", "spin correlation function", "交变磁体", "强场超快"]
+related: ["La2O3Mn2Se2", "TDDFT", "altermagnetic order", "exciton-magnon coupling", "pump-probe", "pump-probe spectroscopy", "spin correlation function", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "非线性光学"]
 source_raw: "2026-2609.36128-altermagnetism-produces-pair-emission-and-absorption-from-da.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -77,6 +77,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[La2O3Mn2Se2]]
+- [[TDDFT]]
 - [[altermagnetic order]]
 - [[exciton-magnon coupling]]
 - [[pump-probe]]
@@ -84,4 +85,7 @@ review_status: "pending"
 - [[spin correlation function]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

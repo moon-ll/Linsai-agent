@@ -2,9 +2,9 @@
 title: "SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率"
 type: "papers"
 created: "2026-10-02T05:10:34Z"
-updated: "2026-10-23T18:55:49Z"
+updated: "2026-10-26T10:56:24Z"
 tags: ["高次谐波", "强场超快", "拓扑物理", "SSH模型", "边缘态", "Bauer", "deep-read"]
-related: ["1902.04120", "2406.04114", "2508.14633", "2508.15631", "Berry曲率", "Su-Schrieffer-Heeger模型", "Weyl半金属", "general-ssh-weyl-20260920", "带隙以下谐波", "强场超快", "拓扑绝缘体", "拓扑边缘态", "量子度规", "高次谐波产生", "高次谐波产生(HHG)"]
+related: ["1902.04120", "2406.04114", "2508.14633", "2508.15631", "Berry曲率", "DFT计算", "HHG选择定则", "SSH模型", "Su-Schrieffer-Heeger模型", "TDDFT", "TDSE", "Weyl半金属", "general-ssh-weyl-20260920", "带隙以下谐波", "强场超快", "拓扑绝缘体", "拓扑边缘态", "量子度规", "高次谐波产生", "高次谐波产生(HHG)"]
 source_raw: "2018-1902.04120-high-harmonic-generation-in-su-schrieffer-heeger-chains.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -110,7 +110,12 @@ merged_from: ["wiki/papers/1902.04120.md"]
 - [[2508.14633]]
 - [[2508.15631]]
 - [[Berry曲率]]
+- [[DFT计算]]
+- [[HHG选择定则]]
+- [[SSH模型]]
 - [[Su-Schrieffer-Heeger模型]]
+- [[TDDFT]]
+- [[TDSE]]
 - [[Weyl半金属]]
 - [[general-ssh-weyl-20260920]]
 - [[带隙以下谐波]]

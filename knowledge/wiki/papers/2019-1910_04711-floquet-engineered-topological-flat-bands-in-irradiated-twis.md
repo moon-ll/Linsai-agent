@@ -2,9 +2,9 @@
 title: "2019-1910_04711-floquet-engineered-topological-flat-bands-in-irradiated-twis"
 type: "papers"
 created: "2026-08-29T11:08:19Z"
-updated: "2026-09-28T04:58:06Z"
+updated: "2026-10-26T04:56:49Z"
 tags: []
-related: ["强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "圆二色性", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2019-1910.04711-floquet-engineered-topological-flat-bands-in-irradiated-twis.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,6 +105,13 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[圆二色性]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

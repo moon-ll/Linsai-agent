@@ -2,9 +2,9 @@
 title: "Generation of isolated white-light attosecond pulses in solids"
 type: "papers"
 created: "2026-10-10T18:50:14Z"
-updated: "2026-10-11T04:54:01Z"
+updated: "2026-10-25T19:02:05Z"
 tags: ["solid-state HHG", "isolated attosecond pulse", "white-light", "saddle-point analysis", "deepxiv-论文库"]
-related: ["1112.3273", "general-attosecond-streaking-20260822", "general-mos2-20260905", "固体HHG", "固体高次谐波", "固体高次谐波产生", "孤立阿秒脉冲", "强场超快", "高次谐波", "高次谐波产生"]
+related: ["1112.3273", "TDSE", "general-attosecond-streaking-20260822", "general-mos2-20260905", "固体HHG", "固体高次谐波", "固体高次谐波产生", "孤立阿秒脉冲", "强场超快", "阿秒科学", "高次谐波", "高次谐波产生"]
 source_raw: "2026-1112.3273-generation-of-isolated-white-light-attosecond-pulses-in-soli.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -238,6 +238,7 @@ e-e CLC 项是来自出射通道中电子-电子-激光耦合的反向作用。�
 ## 关联概念
 
 - [[1112.3273]]
+- [[TDSE]]
 - [[general-attosecond-streaking-20260822]]
 - [[general-mos2-20260905]]
 - [[固体HHG]]
@@ -245,6 +246,7 @@ e-e CLC 项是来自出射通道中电子-电子-激光耦合的反向作用。�
 - [[固体高次谐波产生]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[阿秒科学]]
 - [[高次谐波]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

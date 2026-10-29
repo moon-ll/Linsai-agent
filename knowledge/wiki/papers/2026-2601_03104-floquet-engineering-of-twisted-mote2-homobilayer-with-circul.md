@@ -2,9 +2,9 @@
 title: "Floquet 工程调控扭转 MoTe₂ 同质双层的圆偏振光诱导谷拓扑相变"
 type: "papers"
 created: "2026-10-15T18:57:12Z"
-updated: "2026-10-15T19:00:10Z"
+updated: "2026-10-25T19:02:29Z"
 tags: ["Floquet工程", "扭转MoTe2", "谷拓扑", "圆偏振光", "强场超快", "moiré强场探测"]
-related: ["Berry曲率", "Floquet能带工程", "floquet-engineering", "圆偏振光驱动的Berry曲率", "强场moiré探测", "强场超快", "扭转双层 TMDC", "谷极化与拓扑相变"]
+related: ["Berry 曲率", "Berry曲率", "Floquet能带工程", "floquet-engineering", "圆偏振光驱动的Berry曲率", "强场moiré探测", "强场超快", "强场驱动", "扭转双层 TMDC", "谷极化", "谷极化与拓扑相变"]
 source_raw: "2026-2601.03104-floquet-engineering-of-twisted-mote2-homobilayer-with-circul.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -59,18 +59,6 @@ review_status: "pending"
 - 原始材料：2026-2601.03104-floquet-engineering-of-twisted-mote2-homobilayer-with-circul.md
 - 蒸馏时间：2026-10-15T18:57:12Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Floquet能带工程]]
-- [[floquet-engineering]]
-- [[圆偏振光驱动的Berry曲率]]
-- [[强场moiré探测]]
-- [[强场超快]]
-- [[扭转双层 TMDC]]
-- [[谷极化与拓扑相变]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +69,19 @@ review_status: "pending"
 **适用边界**：摘要级且 abstract 字段为空（扭转角/堆叠/驱动频率/强度均未给出）；导带贡献的物理机制（曲率投影/虚拟跃迁/边带跨越带隙）未明；与 magic angle 附近关联相的相互作用未知；是否含实验数据未确认。
 **代表作**：arXiv:2601.03104
 *方法卡回补 2026-10-15*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Floquet能带工程]]
+- [[floquet-engineering]]
+- [[圆偏振光驱动的Berry曲率]]
+- [[强场moiré探测]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[扭转双层 TMDC]]
+- [[谷极化]]
+- [[谷极化与拓扑相变]]
+<!-- /linsai-wikilinks -->

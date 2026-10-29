@@ -2,9 +2,9 @@
 title: "滑动双层石墨烯Lifshitz转变的高次谐波指纹（HHG in sliding bilayer graphene with Lifshitz transition）"
 type: "papers"
 created: "2026-09-28T04:56:06Z"
-updated: "2026-09-28T05:00:22Z"
+updated: "2026-10-25T19:05:39Z"
 tags: ["高次谐波生成", "Lifshitz转变", "双层石墨烯", "moiré体系", "第一性原理", "对称性"]
-related: ["arpes", "moiré强场探测", "各向异性高次谐波", "扭转双层石墨烯HHG", "相位匹配", "费米面拓扑转变的光学指纹"]
+related: ["TDDFT", "arpes", "moiré强场探测", "各向异性高次谐波", "层间耦合", "扭转双层石墨烯HHG", "相位匹配", "费米面拓扑转变的光学指纹"]
 source_raw: "2026-J. Phys. B: At. Mol. Opt. Phys. 59 155602-high-harmonic-generation-in-sliding-bilayer-graphene-with-li.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -66,16 +66,6 @@ review_status: "pending"
 - 原始材料：2026-J. Phys. B: At. Mol. Opt. Phys. 59 155602-high-harmonic-generation-in-sliding-bilayer-graphene-with-li.md
 - 蒸馏时间：2026-09-28T04:56:06Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[moiré强场探测]]
-- [[各向异性高次谐波]]
-- [[扭转双层石墨烯HHG]]
-- [[相位匹配]]
-- [[费米面拓扑转变的光学指纹]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +83,16 @@ review_status: "pending"
 **适用边界**：摘要级信息，页面明确声明不替作者编造数值——驱动波长/场强/谐波阶次/滑移矢量位置均待原文确认；HHG 具体计算方法（DFT+TDDFT 或 SBE）摘要未明示；纯理论谱常高估高阶产额（缺传播/相位匹配）。
 **代表作**：滑动双层石墨烯 HHG 理论（本文，摘要级，J. Phys. B 59, 155602）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[arpes]]
+- [[moiré强场探测]]
+- [[各向异性高次谐波]]
+- [[层间耦合]]
+- [[扭转双层石墨烯HHG]]
+- [[相位匹配]]
+- [[费米面拓扑转变的光学指纹]]
+<!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2412_04934-rational-control-of-magnonic-and-electronic-band-splittings"
 type: "papers"
 created: "2026-09-26T22:48:10Z"
-updated: "2026-09-27T04:58:10Z"
+updated: "2026-10-26T10:56:56Z"
 tags: []
-related: ["MnPS3", "交变磁体", "强场超快"]
+related: ["MnPS3", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "超快磁光", "量子几何"]
 source_raw: "2024-2412.04934-rational-control-of-magnonic-and-electronic-band-splittings.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Rational Control of Magnonic and Electronic Band Splittings：声子模畸变调控 MnF₂ 的磁振子与电子自旋劈裂
@@ -76,13 +72,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -101,3 +90,15 @@ digest_level: "fulltext"
 **适用边界**：Born–Oppenheimer 近似（讨论静态畸变对能带的影响，非动力学磁振子-声子杂化反交叉）；DFT 细节在补充材料；MnF₂ 的 J₇ 远弱于 RuO₂（巡游磁性差异）。
 **代表作**：本文（arXiv:2412.04934）；工具链：DFT+U + Phonopy + 多极计算
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[超快磁光]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

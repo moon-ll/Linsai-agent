@@ -1,23 +1,19 @@
 ---
-
-
 title: "2025-2505_14621-strong-field-control-of-stacking-order-in-2d-materials-via-c"
 type: "papers"
 created: "2026-08-29T04:29:31Z"
-updated: "2026-09-26T04:58:44Z"
+updated: "2026-10-24T10:57:50Z"
 tags: []
-related: ["2025-2504_15672-quantum-metric-probed-by-nonlinear-optical-responses-in-2d-r", "2025-2504_18845-readout-of-band-topology-via-high-order-harmonic-spectroscop", "2025-2506_10245-sliding-ferroelectric-switching-dynamics-in-bilayer-hexagona", "2503.21782", "2504.15672", "2504.18845", "2505.14621", "2506.10245", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "论文精读：铁电双层中的超快层间滑移动力学（arXiv:2503.21782）"]
+related: ["2025-2504_15672-quantum-metric-probed-by-nonlinear-optical-responses-in-2d-r", "2025-2504_18845-readout-of-band-topology-via-high-order-harmonic-spectroscop", "2025-2506_10245-sliding-ferroelectric-switching-dynamics-in-bilayer-hexagona", "2503.21782", "2504.15672", "2504.18845", "2505.14621", "2506.10245", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "相干声子", "论文精读：铁电双层中的超快层间滑移动力学（arXiv:2503.21782）", "量子几何"]
 source_raw: "2025-2505.14621-strong-field-control-of-stacking-order-in-2d-materials-via-c.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:38Z"
 merged_from: ["wiki/papers/2505.14621.md"]
-
-
 ---
 
 • 你提供的【论文全文】与元数据标题不匹配，无法按要求从“强场超快光学 PI 视角”蒸馏。
@@ -94,8 +90,12 @@ arXiv:2505.14621 是一篇**计算机视觉论文**（Harvard 的课程报告，
 - [[2504.18845]]
 - [[2505.14621]]
 - [[2506.10245]]
+- [[Berry 曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[相干声子]]
 - [[论文精读：铁电双层中的超快层间滑移动力学（arXiv:2503.21782）]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

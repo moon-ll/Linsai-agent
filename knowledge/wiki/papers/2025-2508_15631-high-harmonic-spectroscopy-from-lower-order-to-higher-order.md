@@ -2,9 +2,9 @@
 title: "2025-2508_15631-high-harmonic-spectroscopy-from-lower-order-to-higher-order"
 type: "papers"
 created: "2026-08-29T08:05:11Z"
-updated: "2026-09-28T04:58:59Z"
+updated: "2026-10-26T10:57:35Z"
 tags: []
-related: ["2508.15631", "High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators", "arpes", "general-ssh-weyl-20260920", "pump-probe", "交变磁体", "固体高次谐波", "强场超快", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.15631", "Berry 曲率", "High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators", "TDDFT", "arpes", "general-ssh-weyl-20260920", "pump-probe", "交变磁体", "含时密度泛函", "固体高次谐波", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "拓扑边缘态", "有限尺寸效应", "自旋劈裂", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.15631-high-harmonic-spectroscopy-from-lower-order-to-higher-order.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -335,16 +335,25 @@ Gap:此前关于 HHG 是否能普适地编码拓扑信息存在激烈争论—�
 ## 关联概念
 
 - [[2508.15631]]
+- [[Berry 曲率]]
 - [[High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators]]
+- [[TDDFT]]
 - [[arpes]]
 - [[general-ssh-weyl-20260920]]
 - [[pump-probe]]
 - [[交变磁体]]
+- [[含时密度泛函]]
 - [[固体高次谐波]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[拓扑表面态]]
 - [[拓扑边缘态]]
+- [[有限尺寸效应]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

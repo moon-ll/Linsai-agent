@@ -2,9 +2,9 @@
 title: "Single-crystalline CrSb(0001) thin films grown by dc magnetron co-sputtering"
 type: "papers"
 created: "2026-10-02T04:53:48Z"
-updated: "2026-10-10T10:54:30Z"
+updated: "2026-10-26T04:57:31Z"
 tags: ["CrSb", "薄膜生长", "磁控溅射", "拓扑材料", "强场超快", "深xiv-论文库"]
-related: ["CrSb拓扑态", "PtSb缓冲层", "SrF2衬底", "arpes", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "序参量超快读出", "强场超快", "强场高次谐波", "超快动力学", "高次谐波产生"]
+related: ["Berry 曲率", "CrSb", "CrSb拓扑态", "PtSb缓冲层", "SrF2衬底", "arpes", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "圆二色性", "序参量超快读出", "强场泵浦-探测", "强场超快", "强场驱动", "强场高次谐波", "拓扑表面态", "超快动力学", "高次谐波产生"]
 source_raw: "2025-2502.21113-single-crystalline-crsb0001-thin-films-grown-by-dc-magnetron.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -62,15 +62,21 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[CrSb拓扑态]]
 - [[PtSb缓冲层]]
 - [[SrF2衬底]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[固体高次谐波]]
+- [[圆二色性]]
 - [[序参量超快读出]]
+- [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[强场高次谐波]]
+- [[拓扑表面态]]
 - [[超快动力学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

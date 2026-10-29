@@ -2,9 +2,9 @@
 title: "2025-2506_01527-electronic-structure-reorganization-in-mps3-via-d-shell-sele"
 type: "papers"
 created: "2026-08-29T04:52:41Z"
-updated: "2026-09-28T04:58:50Z"
+updated: "2026-10-26T10:57:21Z"
 tags: []
-related: ["arpes", "dmft", "强关联体系", "强场超快", "贝里相位"]
+related: ["arpes", "dmft", "强关联体系", "强场超快", "强场驱动", "自旋劈裂", "贝里相位", "超快自旋动力学", "量子几何"]
 source_raw: "2025-2506.01527-electronic-structure-reorganization-in-mps3-via-d-shell-sele.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,5 +110,9 @@ digest_level: "fulltext"
 - [[dmft]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[贝里相位]]
+- [[超快自旋动力学]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

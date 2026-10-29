@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_20227-orbital-chiral-lasing-in-twisted-bilayer-metasurfaces"
 type: "papers"
 created: "2026-08-29T08:35:38Z"
-updated: "2026-09-26T04:58:49Z"
+updated: "2026-10-26T18:54:53Z"
 tags: []
-related: ["强场超快", "相位匹配"]
+related: ["1-4", "圆二色性", "层间耦合", "强场电离", "强场超快", "强场驱动", "相位匹配", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2025-2506.20227-orbital-chiral-lasing-in-twisted-bilayer-metasurfaces.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 扭曲双层超表面中的轨道手性激光
@@ -98,12 +94,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[相位匹配]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -121,3 +111,18 @@ digest_level: "fulltext"
 **适用边界**：4 模式截断；键合对准精度限制莫尔均匀性；页面提取限方法节。
 **代表作**：本文（arXiv:2506.20227）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1-4]]
+- [[圆二色性]]
+- [[层间耦合]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

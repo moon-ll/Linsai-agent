@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-2506_08190-quantum-noise-in-a-squeezed-light-enhanced-multiparameter-qu"
 type: "papers"
 created: "2026-09-25T20:47:31Z"
-updated: "2026-09-26T04:58:47Z"
+updated: "2026-10-26T10:57:23Z"
 tags: []
-related: ["强场超快"]
+related: ["压缩态", "多参数估计", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2506.08190-quantum-noise-in-a-squeezed-light-enhanced-multiparameter-qu.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # 量子噪声在压缩光增强的多参数量子传感器中的行为（Sierant et al. 2025, arXiv:2506.08190）
@@ -94,11 +90,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -117,3 +108,13 @@ digest_level: "fulltext"
 **适用边界**：MBA 旋钮图像限小倾角解析区；压缩退化受原子散射限制；双参数联测依赖 Bell-Bloom 同步精度。
 **代表作**：本文（arXiv:2506.08190）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[压缩态]]
+- [[多参数估计]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：No-Collapse Accurate Quantum Feedback Control via Conditional State Tomography（条件态层析实现无坍缩量子反馈控制）"
 type: "papers"
 created: "2026-08-15T22:29:10Z"
-updated: "2026-09-26T04:58:02Z"
+updated: "2026-10-25T18:57:43Z"
 tags: ["论文精读", "量子反馈控制", "条件态层析", "弱测量", "测量反作用", "测量噪声", "量子态估计"]
-related: ["key-transient-quantum-phase-optical-20260726", "弱测量与量子轨迹", "强场波包动力学", "强场超快", "相干控制", "瞬态量子相位", "量子层析", "闭环学习控制"]
+related: ["key-transient-quantum-phase-optical-20260726", "弱测量与量子轨迹", "强场波包动力学", "强场超快", "强场驱动", "相干控制", "瞬态量子相位", "瞬态量子相位测量", "量子层析", "闭环学习控制"]
 source_raw: "2023-2301.07254-no-collapse-accurate-quantum-feedback-control-via-conditiona.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读：No-Collapse Accurate Quantum Feedback Control via Conditional State Tomography
@@ -46,18 +40,6 @@ Borah 和 Sarma 的思路是：不去做投影式的“强问询”，而是从�
 - **测量噪声问题**：我们光电子能谱、谐波谱里的散粒噪声和探测器噪声直接限制瞬态推断精度，该文的噪声鲁棒估计思路可以直接借鉴到我们的相位重构流程。
 - **NSFC-强场超快项目**：作为“从开环相干控制走向测量反馈控制”的文献支撑点，论证
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[弱测量与量子轨迹]]
-- [[强场波包动力学]]
-- [[强场超快]]
-- [[相干控制]]
-- [[瞬态量子相位]]
-- [[量子层析]]
-- [[闭环学习控制]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +56,18 @@ Borah 和 Sarma 的思路是：不去做投影式的“强问询”，而是从�
 **适用边界**：摘要级薄卡（页面明确自注外推内容不可作为最终引用依据）：推断框架（量子轨迹/随机主方程）待核验；噪声处理的具体机制（滤波/贝叶斯更新/极大似然重构）未明；'精确'的量化指标（保真度/控制误差界）待全文确认；'无坍缩'判据（探测占比小到什么程度可视为无坍缩）需定量化。
 **代表作**：Borah & Sarma, arXiv:2301.07254 (2023)；关联课题 key-transient-quantum-phase-optical-20260726（抗噪相位重构算法理论模板）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[弱测量与量子轨迹]]
+- [[强场波包动力学]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[瞬态量子相位]]
+- [[瞬态量子相位测量]]
+- [[量子层析]]
+- [[闭环学习控制]]
+<!-- /linsai-wikilinks -->

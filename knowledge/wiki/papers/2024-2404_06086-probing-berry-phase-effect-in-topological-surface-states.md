@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：Probing Berry phase effect in topological surface states (arXiv:2404.06086)"
 type: "papers"
 created: "2026-08-15T22:21:17Z"
-updated: "2026-09-26T04:58:10Z"
+updated: "2026-10-24T10:56:22Z"
 tags: ["拓扑表面态", "Berry相位", "强场超快光学", "全光读取", "固体HHG", "论文精读"]
-related: ["Probing Berry phase effect in topological surface states", "arpes", "key-transient-quantum-phase-optical-20260726", "半导体布洛赫方程", "强场超快", "拓扑绝缘体", "瞬态量子相位光学", "贝里曲率", "高次谐波产生"]
+related: ["Probing Berry phase effect in topological surface states", "arpes", "key-transient-quantum-phase-optical-20260726", "半导体布洛赫方程", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "瞬态量子相位", "瞬态量子相位光学", "贝里曲率", "量子几何", "高次谐波产生"]
 source_raw: "2024-2404.06086-probing-berry-phase-effect-in-topological-surface-states.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读：Probing Berry phase effect in topological surface states
@@ -53,19 +47,6 @@ review_status: "pending"
   - 下一步实验方向：用泵浦（静电场、应力、载流子注入）调制 Dirac 锥状态，观察全光 Berry 相位指纹是否随之演化——这就把静态读出推进到**瞬态拓扑**，正是提案标题里 "transient" 的落点。
   - 体系选择上可与本组积累的二维材料强场实验打通：Bi2Se3/Bi2Te3 薄膜
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Probing Berry phase effect in topological surface states]]
-- [[arpes]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[半导体布洛赫方程]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[瞬态量子相位光学]]
-- [[贝里曲率]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +63,21 @@ review_status: "pending"
 **适用边界**：标题 + 一句摘要（has_pdf: false，本页自注'摘要内容与领域推断的混合，推断处已标注待核对'），具体观测量（谐波谱相位/干涉结构 vs 偏振依赖非线性信号）为推断待核对；表面信号从体态背景剥离的方法未明（退相干/宏观传播/体态背景任何一项都能抹掉相位指纹）；强场 k 轨迹探针路径的定量重构方案未给；泵浦调制 Dirac 锥状态观察指纹演化的瞬态拓扑实验未做。
 **代表作**：Probing Berry phase effect in topological surface states（全光 Berry 相位探测，arXiv:2404.06086，2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Probing Berry phase effect in topological surface states]]
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[半导体布洛赫方程]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[拓扑表面态]]
+- [[瞬态量子相位]]
+- [[瞬态量子相位光学]]
+- [[贝里曲率]]
+- [[量子几何]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

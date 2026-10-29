@@ -2,9 +2,9 @@
 title: "2025-2506_22860-symmetry-microscopy-and-spectroscopy-signatures-of-altermagn"
 type: "papers"
 created: "2026-09-27T01:09:02Z"
-updated: "2026-10-23T18:56:22Z"
+updated: "2026-10-26T10:57:27Z"
 tags: []
-related: ["2506.22860", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "莫尔超晶格", "贝里相位"]
+related: ["2506.22860", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2025-2506.22860-symmetry-microscopy-and-spectroscopy-signatures-of-altermagn.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -112,12 +112,17 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2506.22860]]
+- [[CrSb]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

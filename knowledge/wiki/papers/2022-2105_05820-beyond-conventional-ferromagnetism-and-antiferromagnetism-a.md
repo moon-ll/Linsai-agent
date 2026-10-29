@@ -2,9 +2,9 @@
 title: "2022-2105_05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a"
 type: "papers"
 created: "2026-09-26T23:52:25Z"
-updated: "2026-10-10T10:54:19Z"
+updated: "2026-10-26T10:56:28Z"
 tags: []
-related: ["2105.05820", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "拓扑绝缘体", "贝里联络"]
+related: ["2105.05820", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "贝里联络", "超快自旋动力学", "量子几何", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2022-2105.05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,9 +106,16 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2105.05820]]
+- [[CrSb]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[自旋劈裂]]
 - [[贝里联络]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[阿秒瞬态吸收]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

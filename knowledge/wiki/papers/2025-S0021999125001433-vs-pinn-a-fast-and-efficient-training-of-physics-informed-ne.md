@@ -1,18 +1,16 @@
 ---
-
 title: "2025-S0021999125001433-vs-pinn-a-fast-and-efficient-training-of-physics-informed-ne"
 type: "papers"
 created: "2026-09-19T04:53:11Z"
-updated: "2026-09-26T04:59:19Z"
+updated: "2026-10-25T19:01:56Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快"]
+related: ["TDSE", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动"]
 source_raw: "2025-S0021999125001433-vs-pinn-a-fast-and-efficient-training-of-physics-informed-ne.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -61,12 +59,6 @@ digest_level: "abstract"
   - 原始材料：2025-S0021999125001433-vs-pinn-a-fast-and-efficient-training-of-physics-informed-ne.md
   - 蒸馏时间：2026-09-19T04:52:47Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +75,12 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（本页自注'unseen/unread、关联判断需精读后修正'），变尺度的具体实现（固定坐标变换/可学习可逆变换/逐层自适应缩放）、与 Fourier features/谱方法预处理的本质差异未给；基准问题（波动方程/对流占优）与相对标准 PINN/XPINN/Fourier-features PINN 的定量提升未给；对高频振荡解（Volkov 波函数型行为）是否有效或仅空间尖锐梯度有优势未知；额外超参数负担未评估。
 **代表作**：VS-PINN: A fast and efficient training of physics-informed neural networks（JCP, S0021999125001433, 2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

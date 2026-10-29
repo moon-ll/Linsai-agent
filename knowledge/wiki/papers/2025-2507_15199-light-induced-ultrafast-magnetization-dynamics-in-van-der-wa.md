@@ -1,22 +1,16 @@
 ---
-
-
 title: "CrSBr 中光致超快磁化动力学：局域磁矩与电荷流中的偶次/奇次高次谐波（TDDFT 理论）"
 type: "papers"
 created: "2026-08-28T11:16:31Z"
-updated: "2026-09-26T04:58:53Z"
+updated: "2026-10-26T04:57:45Z"
 tags: ["高次谐波", "TDDFT", "CrSBr", "范德华反铁磁体", "磁化动力学", "强场超快", "自旋-电荷耦合"]
-related: ["TDDFT", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "反铁磁体", "强场超快", "磁化超快动力学", "自旋电流", "范德华磁体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["CrSb", "TDDFT", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "反铁磁体", "含时密度泛函", "实时含时密度泛函理论", "强场超快", "强场驱动", "磁化超快动力学", "自旋电流", "范德华磁体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.15199-light-induced-ultrafast-magnetization-dynamics-in-van-der-wa.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # CrSBr 中光致超快磁化动力学：局域磁矩与电荷流中的偶次/奇次高次谐波（TDDFT 理论）
@@ -83,21 +77,6 @@ review_status: "pending"
 - DeepXiv 评分：0.72
 - 关联 proposal：general-order-parameter-ultrafast-readout-20260727
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDDFT]]
-- [[arpes]]
-- [[dmft]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[反铁磁体]]
-- [[强场超快]]
-- [[磁化超快动力学]]
-- [[自旋电流]]
-- [[范德华磁体]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +87,23 @@ review_status: "pending"
 **适用边界**：页面为摘要级精读（100 行，无研究方法节），TDDFT 计算参数与关键发现数值未给出；不虚构参数。
 **代表作**：本文（arXiv:2507.15199）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[TDDFT]]
+- [[arpes]]
+- [[dmft]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[反铁磁体]]
+- [[含时密度泛函]]
+- [[实时含时密度泛函理论]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[磁化超快动力学]]
+- [[自旋电流]]
+- [[范德华磁体]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

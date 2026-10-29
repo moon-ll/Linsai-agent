@@ -2,9 +2,9 @@
 title: "2026-2609_06480-quantum-optics-of-harmonic-generation-in-the-strongly-driven"
 type: "papers"
 created: "2026-09-26T11:09:25Z"
-updated: "2026-10-03T10:55:41Z"
+updated: "2026-10-25T19:05:11Z"
 tags: []
-related: ["2512.03987", "key-transient-quantum-phase-optical-20260726", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.03987", "TDSE", "key-transient-quantum-phase-optical-20260726", "强场驱动", "瞬态量子相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.06480-quantum-optics-of-harmonic-generation-in-the-strongly-driven.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,7 +102,11 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2512.03987]]
+- [[TDSE]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[强场驱动]]
+- [[瞬态量子相位]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

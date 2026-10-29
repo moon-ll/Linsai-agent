@@ -2,9 +2,9 @@
 title: "2026-2609_17500-visualizing-berry-curvature-in-a-floquet-chern-insulator"
 type: "papers"
 created: "2026-09-27T00:04:41Z"
-updated: "2026-10-23T18:57:11Z"
+updated: "2026-10-26T04:59:05Z"
 tags: []
-related: ["2609.17500", "Berry曲率", "MnPS3", "Visualizing Berry curvature in a Floquet-Chern insulator", "arpes", "circular-dichroism", "general-berry-mnps3-rashba-20260816", "general-mos2-20260905", "pump-probe", "交变磁体", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "拓扑绝缘体", "莫尔超晶格", "量子度规"]
+related: ["2609.17500", "Berry 曲率", "Berry曲率", "MnPS3", "Visualizing Berry curvature in a Floquet-Chern insulator", "arpes", "circular-dichroism", "general-berry-mnps3-rashba-20260816", "general-mos2-20260905", "pump-probe", "交变磁体", "光致反常霍尔效应", "反常霍尔效应", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "时间反演对称性破缺", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2609.17500-visualizing-berry-curvature-in-a-floquet-chern-insulator.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -204,6 +204,7 @@ Berry 曲率作为 Bloch 波函数的动量空间几何量，其积分给出 Che
 ## 关联概念
 
 - [[2609.17500]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[MnPS3]]
 - [[Visualizing Berry curvature in a Floquet-Chern insulator]]
@@ -215,8 +216,12 @@ Berry 曲率作为 Bloch 波函数的动量空间几何量，其积分给出 Che
 - [[交变磁体]]
 - [[光致反常霍尔效应]]
 - [[反常霍尔效应]]
+- [[圆二色性]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[时间反演对称性破缺]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

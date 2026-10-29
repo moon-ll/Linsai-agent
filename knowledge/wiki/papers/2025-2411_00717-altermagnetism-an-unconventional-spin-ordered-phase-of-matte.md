@@ -2,9 +2,9 @@
 title: "Altermagnetism: an unconventional spin-ordered phase of matter — 精读笔记"
 type: "papers"
 created: "2026-09-03T04:51:54Z"
-updated: "2026-10-23T18:56:12Z"
+updated: "2026-10-26T10:57:03Z"
 tags: ["交变磁体", "spin-group-symmetry", "momentum-spin-splitting", "d-wave/g-wave/i-wave", "ultrafast-optics-候选", "NSFC-强场超快"]
-related: ["2411.00717", "Berry curvature", "Berry曲率", "MnPS3", "Rashba体系", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "光致相变", "强场超快", "强场超快磁光探测", "时间反演对称性破缺", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2411.00717", "Berry curvature", "Berry曲率", "CrSb", "MnPS3", "Rashba体系", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "光致相变", "反铁磁自旋电子学", "圆二色性", "强场超快", "强场超快磁光探测", "强场驱动", "时间反演对称性破缺", "滑动铁电", "自旋劈裂", "自旋泵浦", "超快磁光", "超快自旋动力学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2411.00717-altermagnetism-an-unconventional-spin-ordered-phase-of-matte.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -142,15 +142,25 @@ merged_from: ["wiki/papers/2411.00717.md"]
 - [[2411.00717]]
 - [[Berry curvature]]
 - [[Berry曲率]]
+- [[CrSb]]
 - [[MnPS3]]
 - [[Rashba体系]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[光致相变]]
+- [[反铁磁自旋电子学]]
+- [[圆二色性]]
 - [[强场超快]]
 - [[强场超快磁光探测]]
+- [[强场驱动]]
 - [[时间反演对称性破缺]]
+- [[滑动铁电]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
+- [[超快磁光]]
+- [[超快自旋动力学]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

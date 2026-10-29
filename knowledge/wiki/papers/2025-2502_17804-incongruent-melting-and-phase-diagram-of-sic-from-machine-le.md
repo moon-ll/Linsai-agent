@@ -2,9 +2,9 @@
 title: "SiC 的非一致熔化与相图：基于机器学习分子动力学"
 type: "papers"
 created: "2026-10-18T10:50:49Z"
-updated: "2026-10-18T10:54:06Z"
+updated: "2026-10-24T10:57:28Z"
 tags: ["SiC", "机器学习分子动力学", "FLARE-BFF", "高压相图", "非一致熔化", "强场超快"]
-related: ["FLARE 力场", "两相共存模拟", "宽禁带半导体动力学", "强场超快", "激光诱导相变", "瞬态量子相变"]
+related: ["FLARE 力场", "两相共存模拟", "宽禁带半导体动力学", "强场泵浦-探测", "强场超快", "强场驱动", "激光诱导相变", "相干声子", "瞬态量子相变"]
 source_raw: "2025-2502.17804-incongruent-melting-and-phase-diagram-of-sic-from-machine-le.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -47,16 +47,6 @@ review_status: "pending"
 - 原始材料：2025-2502.17804-incongruent-melting-and-phase-diagram-of-sic-from-machine-le.md
 - 蒸馏时间：2026-10-18T10:50:49Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FLARE 力场]]
-- [[两相共存模拟]]
-- [[宽禁带半导体动力学]]
-- [[强场超快]]
-- [[激光诱导相变]]
-- [[瞬态量子相变]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -67,3 +57,17 @@ review_status: "pending"
 **适用边界**：题录级（研究的温压区间上限、势函数 RMSE 与 AIMD 对比未给出）；与 DAC/冲击波实验相边界的系统对照未确认；非一致熔化的分解产物与微观机制（Si-Si/C-C 键竞争）未明；常压 MLMD 向激光驱动非平衡态的外推需电子温度/双温度扩展。
 **代表作**：arXiv:2502.17804（2025）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FLARE 力场]]
+- [[两相共存模拟]]
+- [[宽禁带半导体动力学]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[激光诱导相变]]
+- [[相干声子]]
+- [[瞬态量子相变]]
+<!-- /linsai-wikilinks -->

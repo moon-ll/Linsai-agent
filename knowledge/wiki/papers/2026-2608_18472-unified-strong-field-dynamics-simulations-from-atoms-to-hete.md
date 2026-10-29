@@ -2,9 +2,9 @@
 title: "2026-2608_18472-unified-strong-field-dynamics-simulations-from-atoms-to-hete"
 type: "papers"
 created: "2026-09-26T13:38:50Z"
-updated: "2026-09-28T05:00:17Z"
+updated: "2026-10-25T19:04:55Z"
 tags: []
-related: ["莫尔超晶格", "量子度规"]
+related: ["TDSE", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2608.18472-unified-strong-field-dynamics-simulations-from-atoms-to-hete.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -73,12 +73,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -97,3 +91,14 @@ digest_level: "fulltext"
 **适用边界**：时间传播引擎仅 CPU 优化（GPU 卸载只覆盖静态本征求解）；SAE 近似（多电子效应未含）；Born-Oppenheimer 核固定；强扩展在 ~10⁶ DOF/256 核处显现（65%）；BDD 是有效质量近似层面处理——与真实能带结构（非抛物线、量子几何/贝利曲率）的衔接是后续入口（莫尔体系空间调制质量剖面正是 PDM 问题）；CAP 吸收边界的系统比较未展开。
 **代表作**：arXiv:2608.18472（PETSc/SLEPc/PetIGA 生态开源）。强场接口：引言明确点名莫尔异质结电子-空穴动力学为目标版图——莫尔层间/空间调制质量剖面天然是 PDM 问题，是把莫尔强场探针从模型哈密顿量推进到自洽 BDD-TDSE 的可行路径；J_intra/J_inter/J_bc 三分量分解直接对应固体 HHG 带间-带内机制判别的单粒子基准。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

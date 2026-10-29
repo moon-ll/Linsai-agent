@@ -2,9 +2,9 @@
 title: "2014-1401_4050-molecular-orbital-tomography-beyond-the-plane-wave-approxima"
 type: "papers"
 created: "2026-08-29T16:05:19Z"
-updated: "2026-09-28T04:58:04Z"
+updated: "2026-10-26T04:56:48Z"
 tags: []
-related: ["RABBITT", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["RABBIT", "RABBITT", "交变磁体", "强场超快", "强场驱动", "时间反演对称性破缺", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2014-1401.4050-molecular-orbital-tomography-beyond-the-plane-wave-approxima.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,16 +101,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -130,3 +120,19 @@ digest_level: "fulltext"
 **适用边界**：TCC 仅适用双中心分子（非对称分子、周期性固体如莫尔/层状交变磁材料需新连续态构造）；偶极相位经 RABBITT 等测量恢复（相位误差与连续态模型的耦合待实验标定）；刻意用 1200 nm 低强抑制多电子干涉（复杂体系/更强场下多轨道相干贡献未解）；S 矩阵构造依赖先验连续态猜测（机器学习/自洽迭代减少依赖为开放问题）。
 **代表作**：Molecular orbital tomography beyond the plane wave approximation（arXiv:1401.4050）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBIT]]
+- [[RABBITT]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[时间反演对称性破缺]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

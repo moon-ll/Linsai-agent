@@ -1,24 +1,18 @@
 ---
-
-
 title: "亚周期相位匹配效应对短阿秒脉冲串的影响 — 论文精读笔记"
 type: "papers"
 created: "2026-08-16T13:19:07Z"
-updated: "2026-09-26T04:59:29Z"
+updated: "2026-10-25T19:02:21Z"
 tags: ["高次谐波", "阿秒脉冲串", "相位匹配", "CEP", "激光辅助电离", "宏观传播效应", "论文精读"]
-related: ["2507.06386", "Corkum", "FROG", "general-attosecond-streaking-20260822", "三步模型", "少周期驱动场", "相位匹配", "载波包络相位控制", "阿秒啁啾", "阿秒条纹测量", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2507.06386", "CEP稳定", "Corkum", "FROG", "RABBIT", "TDSE", "general-attosecond-streaking-20260822", "三步模型", "孤立阿秒脉冲", "少周期驱动场", "相位匹配", "载波包络相位", "载波包络相位控制", "阿秒啁啾", "阿秒条纹测量", "阿秒脉冲串", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2507.06386-subcycle-phase-matching-effects-in-short-attosecon.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
+has_fulltext: true
 updated_at: "2026-09-25T15:42:46Z"
 merged_from: ["wiki/papers/2507.06386.md"]
-
-
 ---
 
 # 亚周期相位匹配效应对短阿秒脉冲串的影响 — 论文精读笔记
@@ -131,22 +125,6 @@ merged_from: ["wiki/papers/2507.06386.md"]
 
 5. **与其他阿秒表征方法的联合**：FROG-CRAB、RABBIT、PROOP等方法各有优缺点，本工作表明短脉冲串的复杂时频结构需要结合多种方法（rePIE + VTGPA）才能准确重建，未来可探索与神经网络等快速算法的结合。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2507.06386]]
-- [[Corkum]]
-- [[FROG]]
-- [[general-attosecond-streaking-20260822]]
-- [[三步模型]]
-- [[少周期驱动场]]
-- [[相位匹配]]
-- [[载波包络相位控制]]
-- [[阿秒啁啾]]
-- [[阿秒条纹测量]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 <!-- methods-backfill:v1 -->
 
 ## 研究方法（方法卡）
@@ -169,3 +147,26 @@ merged_from: ["wiki/papers/2507.06386.md"]
 **适用边界**：一维解析模型不含三维时空耦合（Gouy 相位/束腰演化）；聚焦低能 XUV（<30 eV），水窗波段多壳层电离需新表征策略；脉冲串体制（2-3 脉冲），孤立阿秒脉冲的亚周期相位匹配直接表征未解决；光电子谱反演相位匹配演化的唯一性/稳定性未验证；deepxiv 评分仅 0.5、AI 评价为空，部分判断基于摘要级信息。
 **代表作**：Ouahioune/Martín-Hernández/Hoff 等（Lund/Salamanca/Milano）arXiv:2507.06386，Ultrafast Science 2025
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2507.06386]]
+- [[CEP稳定]]
+- [[Corkum]]
+- [[FROG]]
+- [[RABBIT]]
+- [[TDSE]]
+- [[general-attosecond-streaking-20260822]]
+- [[三步模型]]
+- [[孤立阿秒脉冲]]
+- [[少周期驱动场]]
+- [[相位匹配]]
+- [[载波包络相位]]
+- [[载波包络相位控制]]
+- [[阿秒啁啾]]
+- [[阿秒条纹测量]]
+- [[阿秒脉冲串]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

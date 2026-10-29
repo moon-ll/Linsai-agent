@@ -2,9 +2,9 @@
 title: "2025-2502_08811-continuous-rainbow-rabbitt-investigation-of-resonant-states"
 type: "papers"
 created: "2026-08-29T12:07:32Z"
-updated: "2026-10-10T10:54:29Z"
+updated: "2026-10-25T18:59:50Z"
 tags: []
-related: ["2025-2506_07445-circular-rabbitt-goes-under-threshold", "2502.08811", "2506.07445", "RABBITT", "arpes", "general-mos2-20260905", "强场超快", "莫尔超晶格"]
+related: ["2025-2506_07445-circular-rabbitt-goes-under-threshold", "2502.08811", "2506.07445", "RABBIT", "RABBITT", "TDSE", "arpes", "general-mos2-20260905", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒脉冲串"]
 source_raw: "2025-2502.08811-continuous-rainbow-rabbitt-investigation-of-resonant-states.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -221,9 +221,14 @@ RABBITT 传统方法（Klünder 2011）将整个 SB 当作一个整体求相位�
 - [[2025-2506_07445-circular-rabbitt-goes-under-threshold]]
 - [[2502.08811]]
 - [[2506.07445]]
+- [[RABBIT]]
 - [[RABBITT]]
+- [[TDSE]]
 - [[arpes]]
 - [[general-mos2-20260905]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒脉冲串]]
 <!-- /linsai-wikilinks -->

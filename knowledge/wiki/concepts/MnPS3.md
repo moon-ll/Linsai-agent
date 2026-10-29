@@ -2,9 +2,9 @@
 title: "MnPS3"
 type: "concepts"
 created: "2026-09-25T15:51:19Z"
-updated: "2026-09-26T05:03:10Z"
+updated: "2026-10-26T10:59:52Z"
 tags: ["MnPS3", "二维磁性", "MPX3"]
-related: ["Berry曲率", "交变磁体"]
+related: ["Berry 曲率", "Berry曲率", "交变磁体", "自旋劈裂"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -22,6 +22,8 @@ berry-mnps3-rashba 课题的靶向材料（Rashba 型自旋劈裂与 Berry 曲�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[交变磁体]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "手性液晶介导的单层 WSe2 室温谷相干（arXiv:2607.01098 精读）"
 type: "papers"
 created: "2026-08-15T21:42:47Z"
-updated: "2026-09-28T05:00:00Z"
+updated: "2026-10-24T11:00:52Z"
 tags: ["能谷电子学", "谷相干", "单层WSe2", "手性液晶", "自旋角动量翻转", "Berry曲率", "光子环境工程", "室温量子相干"]
-related: ["TMD单层激子", "general-quantum-geometry-inversion-20260726", "手性光子环境", "谷选择规则", "量子几何操控", "量子度规"]
+related: ["Berry 曲率", "TMD单层激子", "general-quantum-geometry-inversion-20260726", "手性光子环境", "谷选择规则", "量子几何", "量子几何操控", "量子度规"]
 source_raw: "2026-2607.01098-room-temperature-valley-coherence-in-monolayer-wse.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -28,16 +28,6 @@ has_fulltext: true
 - **谷相干定义**：K 与 K' 两个不等价动量谷激子的相位相干叠加，量子信息可编码于相对谷相位。
 - **机制**：
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TMD单层激子]]
-- [[general-quantum-geometry-inversion-20260726]]
-- [[手性光子环境]]
-- [[谷选择规则]]
-- [[量子几何操控]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -54,3 +44,16 @@ has_fulltext: true
 **适用边界**：页面为截断的精读笔记（正文止于'机制'节）；现象演示阶段：无谷相干度、退相干时间 T2、耦合强度的定量数据；'相干叠加 vs 偏振漏检'的排除手段（液晶反射本身改变偏振基）未说明——摘要级信息从简，不虚构参数。
 **代表作**：手性液晶介导 WSe₂ 室温谷相干（本文，现象演示级，deepxiv 0.5）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[TMD单层激子]]
+- [[general-quantum-geometry-inversion-20260726]]
+- [[手性光子环境]]
+- [[谷选择规则]]
+- [[量子几何]]
+- [[量子几何操控]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

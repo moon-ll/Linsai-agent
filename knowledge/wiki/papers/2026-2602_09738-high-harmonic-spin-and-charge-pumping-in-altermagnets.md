@@ -2,9 +2,9 @@
 title: "2026-2602_09738-high-harmonic-spin-and-charge-pumping-in-altermagnets"
 type: "papers"
 created: "2026-08-29T02:39:43Z"
-updated: "2026-09-28T04:59:30Z"
+updated: "2026-10-26T10:58:09Z"
 tags: []
-related: ["2602.09738", "Berry曲率", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2602.09738", "Berry曲率", "DFT计算", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "自旋泵浦", "量子几何", "量子度规", "量子输运", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2602.09738-high-harmonic-spin-and-charge-pumping-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -156,19 +156,6 @@ DC自旋流分量随交变磁体参数 γ_J 增加而显著增强（在低J区�
 
 **理论模型的完善**：当前单轨道模型已捕捉核心物理，但多轨道效应、温度依赖、缺陷散射等因素尚未考虑；与实验材料的精确DFT计算结合将是下一步理论方向。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2602.09738]]
-- [[Berry曲率]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[三步模型]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[量子度规]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -192,3 +179,24 @@ DC自旋流分量随交变磁体参数 γ_J 增加而显著增强（在低J区�
 **适用边界**：完全忽略相对论 SOC（残余 SOC 与自旋翻转散射对低阶谐波/选择定则的修正未验证）；单终端几何电荷守恒禁止稳态 DC 电荷流（需多端逆自旋霍尔/逆 Edelstein 探测）；θ=π/2 大角进动实验实现困难（需 STT/自旋霍尔纳米振荡器）；单轨道模型（多轨道/温度/缺陷未含）；非单调频率依赖是本效应指纹；过大的 γ_J 或 J 因磁隙增大抑制传播模。
 **代表作**：Ly, High-Harmonic Spin and Charge Pumping in Altermagnets（arXiv:2602.09738）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.09738]]
+- [[Berry曲率]]
+- [[DFT计算]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[三步模型]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
+- [[量子几何]]
+- [[量子度规]]
+- [[量子输运]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

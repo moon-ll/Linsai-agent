@@ -2,9 +2,9 @@
 title: "2024-2411_19897-input-output-optics-as-a-causal-time-series-mapping-a-genera"
 type: "papers"
 created: "2026-09-26T14:32:35Z"
-updated: "2026-09-28T04:58:33Z"
+updated: "2026-10-24T10:56:59Z"
 tags: []
-related: ["强场超快", "自由电子激光", "贝里联络", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "强场驱动", "自由电子激光", "贝里联络", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2411.19897-input-output-optics-as-a-causal-time-series-mapping-a-genera.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,8 +100,10 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场驱动]]
 - [[自由电子激光]]
 - [[贝里联络]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -1,18 +1,17 @@
 ---
-
-
 title: "2025-2505_10630-how-many-measurements-are-enough-bayesian-recovery-in-invers"
 type: "papers"
 created: "2026-09-26T23:00:17Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-24T10:57:48Z"
+tags: []
+related: ["强场驱动", "量子几何"]
 source_raw: "2025-2505.10630-how-many-measurements-are-enough-bayesian-recovery-in-invers.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # How many measurements are enough? Bayesian recovery in inverse problems with general distributions（贝叶斯逆问题样本复杂度：一般分布下的恢复保证）
@@ -106,11 +105,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -130,3 +124,10 @@ _暂无关联概念_
 **适用边界**：噪声需有密度（主要技术性假设）；集中条件只在差集 D 上成立；一般情形 m 不显式出现（经集中界衰减间接体现）。
 **代表作**：本文（arXiv:2505.10630）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

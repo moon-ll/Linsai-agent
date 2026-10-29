@@ -2,9 +2,9 @@
 title: "2025-acsphotonics_5c00410-attosecond-pulses-from-a-solid-driven-by-a-synthesized-two-c"
 type: "papers"
 created: "2026-09-26T20:55:46Z"
-updated: "2026-10-10T10:54:36Z"
+updated: "2026-10-25T19:01:57Z"
 tags: []
-related: ["general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "瞬态量子相位", "阿秒科学"]
 source_raw: "2025-acsphotonics.5c00410-attosecond-pulses-from-a-solid-driven-by-a-synthesized-two-c.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,5 +77,8 @@ digest_level: "abstract"
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[固体高次谐波]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[瞬态量子相位]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2503_00469-extracting-rabbitt-like-phase-information-from-time-dependen"
 type: "papers"
 created: "2026-08-29T12:00:27Z"
-updated: "2026-09-28T04:58:42Z"
+updated: "2026-10-25T18:59:57Z"
 tags: []
-related: ["2503.00469", "RABBITT", "key-transient-quantum-phase-optical-20260726", "瞬态吸收光谱", "量子度规"]
+related: ["2503.00469", "Berry 曲率", "RABBIT", "RABBITT", "TDSE", "key-transient-quantum-phase-optical-20260726", "孤立阿秒脉冲", "瞬态吸收光谱", "量子几何", "量子度规", "阿秒瞬态吸收", "阿秒科学", "阿秒脉冲串"]
 source_raw: "2025-2503.00469-extracting-rabbitt-like-phase-information-from-time-dependen.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -154,8 +154,16 @@ merged_from: ["wiki/papers/2503.00469.md"]
 ## 关联概念
 
 - [[2503.00469]]
+- [[Berry 曲率]]
+- [[RABBIT]]
 - [[RABBITT]]
+- [[TDSE]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[孤立阿秒脉冲]]
 - [[瞬态吸收光谱]]
+- [[量子几何]]
 - [[量子度规]]
+- [[阿秒瞬态吸收]]
+- [[阿秒科学]]
+- [[阿秒脉冲串]]
 <!-- /linsai-wikilinks -->

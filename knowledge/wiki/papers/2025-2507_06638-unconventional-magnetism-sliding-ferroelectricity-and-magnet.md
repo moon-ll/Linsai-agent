@@ -2,9 +2,9 @@
 title: "2025-2507_06638-unconventional-magnetism-sliding-ferroelectricity-and-magnet"
 type: "papers"
 created: "2026-08-29T12:56:50Z"
-updated: "2026-10-23T18:56:22Z"
+updated: "2026-10-26T10:57:31Z"
 tags: []
-related: ["arpes", "交变磁体", "反常霍尔效应", "强场超快", "自旋空间群对称性分析", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "CrSb", "arpes", "交变磁体", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "强场高次谐波", "自旋劈裂", "自旋空间群对称性分析", "莫尔超晶格", "谷极化", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.06638-unconventional-magnetism-sliding-ferroelectricity-and-magnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,12 +126,20 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[CrSb]]
 - [[arpes]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[自旋劈裂]]
 - [[自旋空间群对称性分析]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

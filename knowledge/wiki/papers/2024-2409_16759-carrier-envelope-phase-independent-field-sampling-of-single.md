@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2409_16759-carrier-envelope-phase-independent-field-sampling-of-single"
 type: "papers"
 created: "2026-08-29T07:29:51Z"
-updated: "2026-09-26T04:58:19Z"
+updated: "2026-10-25T18:58:55Z"
 tags: []
-related: ["Corkum", "Krausz", "强场超快", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["CEP稳定", "Corkum", "Krausz", "强场超快", "强场驱动", "载波包络相位", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.16759-carrier-envelope-phase-independent-field-sampling-of-single.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 # 同色阿秒条纹实现CEP无关的单周期瞬态场采样
@@ -167,15 +163,6 @@ HAS方法具有成为**紧凑型光场计量设备**的潜力，可直接用于�
 - 蒸馏自全文（deep-read）：H. Y. Kim, Z. Pi, E. Goulielmakis, "Carrier-envelope-phase-independent field sampling of single-cycle transients using Homochromatic Attosecond Streaking", arXiv:2409.16759, University of Rostock, 2024
 - 引文：Kim et al. (2023) Nature 613, 662–666 — HAS物理基础；Wirth et al. (2011) Science 334, 195 — 合成光瞬态；Krausz & Ivanov (2009) Rev Mod Phys 81, 163–234 — 阿秒物理综述；Corkum (1993) Phys Rev Lett 71 — 再碰撞模型；Lewenstein et al. (1994) Phys Rev A 49, 2117 — HHG理论
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[Krausz]]
-- [[强场超快]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -193,3 +180,19 @@ HAS方法具有成为**紧凑型光场计量设备**的潜力，可直接用于�
 **适用边界**：页面为数据来源与装置概述（重建算法与采样精度数值未提取完整）；gate 强度上限（不电离）与调制灵敏度下限构成工作窗口；针尖场增强几何敏感。
 **代表作**：本文（arXiv:2409.16759）；数据来源：Rostock 大学 Goulielmakis 组 2024 原位测量
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CEP稳定]]
+- [[Corkum]]
+- [[Krausz]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[载波包络相位]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

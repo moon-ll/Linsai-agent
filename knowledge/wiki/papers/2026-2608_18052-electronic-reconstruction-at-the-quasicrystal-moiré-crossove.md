@@ -2,9 +2,9 @@
 title: "2026-2608_18052-electronic-reconstruction-at-the-quasicrystal-moiré-crossove"
 type: "papers"
 created: "2026-08-29T05:36:24Z"
-updated: "2026-10-23T18:57:09Z"
+updated: "2026-10-25T19:04:54Z"
 tags: []
-related: ["2608.18052", "general-moire-strong-field-probe-20260726", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["2608.18052", "Berry 曲率", "general-moire-strong-field-probe-20260726", "光致反常霍尔效应", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "量子输运", "阿秒瞬态吸收"]
 source_raw: "2026-2608.18052-electronic-reconstruction-at-the-quasicrystal-moiré-crossove.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -194,10 +194,16 @@ merged_from: ["wiki/papers/2608.18052.md"]
 ## 关联概念
 
 - [[2608.18052]]
+- [[Berry 曲率]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[光致反常霍尔效应]]
 - [[反常霍尔效应]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
+- [[量子输运]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

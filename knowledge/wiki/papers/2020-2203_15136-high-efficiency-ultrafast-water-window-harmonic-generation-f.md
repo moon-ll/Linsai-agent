@@ -2,9 +2,9 @@
 title: "高效率超快水窗谐波产生用于单发软X射线光谱学"
 type: "papers"
 created: "2026-10-12T18:54:04Z"
-updated: "2026-10-12T18:59:30Z"
+updated: "2026-10-26T18:54:36Z"
 tags: ["高次谐波", "水窗波段", "中红外驱动", "阿秒科学", "软X射线"]
-related: ["TW级激光", "中红外驱动HHG", "单发光谱", "强场超快", "水窗波段", "相位匹配", "阿秒脉冲", "高次谐波产生"]
+related: ["20-22", "TW级激光", "中红外驱动HHG", "单发光谱", "强场超快", "水窗波段", "相位匹配", "阿秒脉冲", "高次谐波产生"]
 source_raw: "2020-2203.15136-high-efficiency-ultrafast-water-window-harmonic-generation-f.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -60,18 +60,6 @@ review_status: "pending"
 - 原始材料：2020-2203.15136-high-efficiency-ultrafast-water-window-harmonic-generation-f.md
 - 蒸馏时间：2026-10-12T18:54:04Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TW级激光]]
-- [[中红外驱动HHG]]
-- [[单发光谱]]
-- [[强场超快]]
-- [[水窗波段]]
-- [[相位匹配]]
-- [[阿秒脉冲]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +79,17 @@ review_status: "pending"
 **适用边界**：摘要级来源，相位匹配细节（气体/cell/波导）、重频与平均功率、光束质量/脉宽/带宽均未给出；TW 级中红外复现门槛高（焦斑/波前质量要求）；单发光谱的样品损伤/饱和限制未评估；与 XFEL（μJ–mJ 级）的单发能力差距仍大但 HHG 桌面化/同步精度优势保留。
 **代表作**：Fu, Nishimura, Suda, Midorikawa (RIKEN), Shao, Lan (华中科技大学) & Takahashi, arXiv:2203.15136 (2022), High-efficiency ultrafast water-window harmonic generation for single-shot soft X-ray spectroscopy
 *方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[20-22]]
+- [[TW级激光]]
+- [[中红外驱动HHG]]
+- [[单发光谱]]
+- [[强场超快]]
+- [[水窗波段]]
+- [[相位匹配]]
+- [[阿秒脉冲]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

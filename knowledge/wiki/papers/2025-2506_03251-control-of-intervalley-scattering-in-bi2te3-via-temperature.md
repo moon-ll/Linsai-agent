@@ -2,9 +2,9 @@
 title: "2025-2506_03251-control-of-intervalley-scattering-in-bi2te3-via-temperature"
 type: "papers"
 created: "2026-09-26T12:08:26Z"
-updated: "2026-09-28T04:58:50Z"
+updated: "2026-10-24T10:57:54Z"
 tags: []
-related: ["2506.03251", "arpes", "拓扑绝缘体"]
+related: ["2506.03251", "arpes", "强场驱动", "拓扑绝缘体", "量子几何"]
 source_raw: "2025-2506.03251-control-of-intervalley-scattering-in-bi2te3-via-temperature.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -93,5 +93,7 @@ digest_level: "fulltext"
 
 - [[2506.03251]]
 - [[arpes]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

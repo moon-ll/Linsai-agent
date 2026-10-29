@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2025-2503_09459-attosecond-photoionization-delays-of-xenon-4d-subshell"
 type: "papers"
 created: "2026-09-25T18:20:50Z"
-updated: "2026-09-27T04:58:17Z"
+updated: "2026-10-24T10:57:33Z"
 tags: []
-related: ["Attosecond Photoionization Delays of Xenon 4d Subshell", "FROG", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
+related: ["Attosecond Photoionization Delays of Xenon 4d Subshell", "FROG", "general-attosecond-streaking-20260822", "强场驱动", "量子几何", "阿秒条纹相机"]
 source_raw: "2025-2503.09459-attosecond-photoionization-delays-of-xenon-4d-subshell.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/b74j-xxv2"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:48Z"
 merged_from: ["wiki/papers/2503.09459.md"]
-
-
-
 ---
 
 • # 系统误差检测的纠缠与纯度探测（量子层析视角）
@@ -151,14 +145,6 @@ merged_from: ["wiki/papers/2503.09459.md"]
 ══════════════════════════════════════════════
 备注：arXiv HTML 版将公式内具体数值（如各临界纯度、置信度阈值）渲染为 MathJax 而未进入提取文本，笔记中所有定性结论均直接来自全文，凡数字缺失处已明确标注，未做任何补造。如需精确数值，建议核对 PDF（https://arxiv.org/pdf/2503.09459v2）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Attosecond Photoionization Delays of Xenon 4d Subshell]]
-- [[FROG]]
-- [[general-attosecond-streaking-20260822]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -177,3 +163,14 @@ merged_from: ["wiki/papers/2503.09459.md"]
 **适用边界**：假设局域不关联误差（关联串扰未处理）；两个单比特误差可相互抵消形成盲区（纠缠态也不足以检测）；方法只报误差存在不能定位出错比特；n 比特精确优化按 4ⁿ 指数标度需近似方案。元数据错配注记：frontmatter 标题'Xe 4d 亚壳层阿秒光电离延迟'与实际全文（quant-ph 系统误差检测，PRA 2026）不符，卡按实际全文撰写；双估计子+Bernstein 界可类比移植到阿秒条纹重建的系统失真判别（页面引申）。
 **代表作**：J. Freund, ..., R. Trotta, O. Gühne, Phys. Rev. A 113, 022422 (2026), arXiv:2503.09459
 *方法卡回补 2026-10-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Attosecond Photoionization Delays of Xenon 4d Subshell]]
+- [[FROG]]
+- [[general-attosecond-streaking-20260822]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

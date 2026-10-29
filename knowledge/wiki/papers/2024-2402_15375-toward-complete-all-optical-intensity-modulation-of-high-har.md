@@ -1,22 +1,16 @@
 ---
-
-
 title: "Towards Complete All-Optical Intensity Modulation of HHG from Solids — van Essen & Kraus 组笔记"
 type: "papers"
 created: "2026-08-28T10:26:04Z"
-updated: "2026-09-26T04:58:08Z"
+updated: "2026-10-25T18:58:07Z"
 tags: ["高次谐波", "固体HHG", "all-optical-control", "强场超快", "阿秒科学", "Kraus组"]
-related: ["general-order-parameter-ultrafast-readout-20260727", "全光强度调制", "半导体超分辨成像", "双色场调控", "固体高次谐波", "固体高次谐波产生", "序参量超快读出", "高次谐波产生"]
+related: ["TDDFT", "general-order-parameter-ultrafast-readout-20260727", "全光强度调制", "半导体超分辨成像", "双色场调控", "固体高次谐波", "固体高次谐波产生", "序参量超快读出", "高次谐波产生"]
 source_raw: "2024-2402.15375-toward-complete-all-optical-intensity-modulation-of-high-har.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.45
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # Towards Complete All-Optical Intensity Modulation of HHG from Solds
@@ -79,18 +73,6 @@ review_status: "pending"
 - 蒸馏时间：2026-08-28T10:26:04Z
 - 备注：raw 材料仅含一句话摘要与元数据，正文未入库。下次处理前需先抓 arXiv 原文 PDF（2402.15375）补全 `has_pdf` 与正文。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[全光强度调制]]
-- [[半导体超分辨成像]]
-- [[双色场调控]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[序参量超快读出]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -107,3 +89,17 @@ review_status: "pending"
 **适用边界**：薄页面——raw 材料仅一句话摘要、正文未下载（has_pdf: false，本页自注'信息密度警告'）；双色场 ω+2ω 驱动-控制分离路线是笔记作者的推断、非原文确认，不写为事实参数；'完全'的定义域（强度/偏振/波长/时序四维度覆盖范围）、调制深度与本底噪声比、interband/intraband 机制归属、时间分辨性能均需读原文核对；'半导体超分辨成像'指近场成像还是 strain mapping 未明确。
 **代表作**：van Essen & Kraus 组，Towards Complete All-Optical Intensity Modulation of HHG from Solids（arXiv:2402.15375，2024）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[全光强度调制]]
+- [[半导体超分辨成像]]
+- [[双色场调控]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[序参量超快读出]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

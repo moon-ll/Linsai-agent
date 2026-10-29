@@ -2,9 +2,9 @@
 title: "2025-2512_05127-bayesian-optimization-and-convolutional-neural-networks-for"
 type: "papers"
 created: "2026-08-29T10:16:50Z"
-updated: "2026-09-28T04:59:15Z"
+updated: "2026-10-25T19:01:40Z"
 tags: []
-related: ["三步模型", "强场超快", "莫尔超晶格"]
+related: ["三步模型", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "非线性光学"]
 source_raw: "2025-2512.05127-bayesian-optimization-and-convolutional-neural-networks-for.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,13 +104,6 @@ MAE = 0.1208 表示预测 Zernike 系数与真值平均相差约 0.12（归一�
 
 - 蒸馏自全文（deep-read）：Guilherme Grancho D. Fernandes et al., "Bayesian Optimization and Convolutional Neural Networks for Zernike-Based Wavefront Correction in High Harmonic Generation", arXiv:2512.05127v1, 2025/11/23
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -128,3 +121,16 @@ MAE = 0.1208 表示预测 Zernike 系数与真值平均相差约 0.12（归一�
 **适用边界**：页面提取限方法节（优化增益倍数在结果）；Zernike 五模式截断；初版简化装置与主实验的差异需对齐。
 **代表作**：本文（arXiv:2512.05127）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒科学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

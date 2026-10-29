@@ -1,20 +1,16 @@
 ---
-
 title: "单层石墨烯偶分母分数量子霍尔态的能谷极化依赖"
 type: "papers"
 created: "2026-09-11T10:51:29Z"
-updated: "2026-09-26T05:00:38Z"
+updated: "2026-10-25T19:05:09Z"
 tags: ["能谷电子学", "分数量子霍尔效应", "石墨烯", "SU(4)对称性", "谷极化"]
-related: ["Chern-Simons框架", "偶分母FQH态", "复合费米子理论", "强场超快", "强场近红外驱动", "超快谷极化动力学", "高次谐波产生"]
+related: ["Chern-Simons框架", "偶分母FQH态", "复合费米子理论", "强场超快", "强场近红外驱动", "能谷极化", "谷极化", "超快谷极化动力学", "高次谐波产生"]
 source_raw: "2026-2609.02976-valley-polarization-dependence-of-candidate-even-d.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
+digest_level: "abstract"
 ---
 
 # 单层石墨烯偶分母分数量子霍尔态的能谷极化依赖
@@ -52,17 +48,6 @@ review_status: "pending"
 - 原始材料：2026-2609.02976-valley-polarization-dependence-of-candidate-even-d.md
 - 蒸馏时间：2026-09-11T10:51:29Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Chern-Simons框架]]
-- [[偶分母FQH态]]
-- [[复合费米子理论]]
-- [[强场超快]]
-- [[强场近红外驱动]]
-- [[超快谷极化动力学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +64,17 @@ review_status: "pending"
 **适用边界**：结论在'受限变分族内'得出（本页作者坦承）——多组分关联态优于 CF-FS 是否对变分基扩展（其他多分量 CF 态/parton 态/非变分精确对角化）依然成立未知；缺乏与具体输运/热力学实验数据的定量对照（ν=1/2 与 1/4 的纵向电阻极小/激活能是否真指向多组分关联液体未验证）；近似 SU(4) 的破缺项（晶格效应/衬底谷间散射/面内磁场）对极化扇区能量排序的改变未系统讨论；未给出数值能量差与相图边界。
 **代表作**：单层石墨烯偶分母分数量子霍尔态的能谷极化依赖（SU(4) CS-CF 变分，arXiv:2609.02976，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Chern-Simons框架]]
+- [[偶分母FQH态]]
+- [[复合费米子理论]]
+- [[强场超快]]
+- [[强场近红外驱动]]
+- [[能谷极化]]
+- [[谷极化]]
+- [[超快谷极化动力学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

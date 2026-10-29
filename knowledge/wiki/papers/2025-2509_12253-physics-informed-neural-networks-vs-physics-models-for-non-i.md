@@ -1,18 +1,16 @@
 ---
-
 title: "2025-2509_12253-physics-informed-neural-networks-vs-physics-models-for-non-i"
 type: "papers"
 created: "2026-09-18T11:03:09Z"
-updated: "2026-09-26T04:59:01Z"
+updated: "2026-10-25T19:01:03Z"
 tags: []
-related: ["强场超快", "物理信息神经网络（PINN）"]
+related: ["TDSE", "强场超快", "物理信息神经网络（PINN）"]
 source_raw: "2025-2509.12253-physics-informed-neural-networks-vs-physics-models-for-non-i.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -60,12 +58,6 @@ digest_level: "abstract"
   - 原始材料：2025-2509.12253-physics-informed-neural-networks-vs-physics-models-for-non-i.md
   - 蒸馏时间：2026-09-18T11:02:38Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[物理信息神经网络（PINN）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +74,11 @@ digest_level: "abstract"
 **适用边界**：原始摘要仅一条结论句，数据规模/采集条件、PINN 架构与训练配置、两模型误差统计显著性、失败归因分析均缺——结论可迁移性受限；PINN 是否在更干净受控数据上反超、物理模型+神经网络残差校正的混合方案表现如何未回答（混合方案恰是更值得试的路线）；score_deepxiv 0.6 建议可暂缓精读。
 **代表作**：Physics-Informed Neural Networks vs. Physics Models for Non-Invasive Glucose Monitoring（arXiv:2509.12253，2025，deepxiv 0.6）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[强场超快]]
+- [[物理信息神经网络（PINN）]]
+<!-- /linsai-wikilinks -->

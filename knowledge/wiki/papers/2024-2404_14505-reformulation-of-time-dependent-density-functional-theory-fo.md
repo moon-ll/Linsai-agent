@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-2404_14505-reformulation-of-time-dependent-density-functional-theory-fo"
 type: "papers"
 created: "2026-09-27T00:15:59Z"
-updated: "2026-09-27T04:58:04Z"
+updated: "2026-10-25T18:58:19Z"
 tags: []
-related: ["2404.14505", "强场超快"]
+related: ["2404.14505", "TDDFT", "TDSE", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2024-2404.14505-reformulation-of-time-dependent-density-functional-theory-fo.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Reformulation of Time-Dependent Density Functional Theory for Non-Perturbative Dynamics: The Rabi Oscillation Problem Resolved
@@ -119,12 +115,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2404.14505]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -142,3 +132,14 @@ digest_level: "fulltext"
 **适用边界**：仅适用共振/近共振驱动（宽带强场需 M 过多而不可行）；激发态-激发态跃迁密度依赖二次响应精度（辅助波函数法为近似）；远离基态密度的强激发超出 xc 近似域。
 **代表作**：本文（arXiv:2404.14505）；辅助波函数法：Ou et al., JCP 142, 064114 (2015)
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2404.14505]]
+- [[TDDFT]]
+- [[TDSE]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

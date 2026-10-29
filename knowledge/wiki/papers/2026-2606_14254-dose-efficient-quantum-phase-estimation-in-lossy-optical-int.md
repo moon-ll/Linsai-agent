@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2606_14254-dose-efficient-quantum-phase-estimation-in-lossy-optical-int"
 type: "papers"
 created: "2026-08-29T09:04:34Z"
-updated: "2026-09-26T05:00:04Z"
+updated: "2026-10-26T10:58:40Z"
 tags: []
-related: ["强场超快"]
+related: ["压缩态", "强场超快", "强场驱动", "量子几何", "量子几何张量"]
 source_raw: "2026-2606.14254-dose-efficient-quantum-phase-estimation-in-lossy-optical-int.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # Dose-efficient Quantum Phase Estimation in Lossy Optical Interferometry
@@ -94,11 +90,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -118,3 +109,13 @@ digest_level: "fulltext"
 **适用边界**：局部估计体制（需先验解决 2π/N 相位模糊；全局估计未解）；实验采用每轮相同控制 T_k=T（逐轮优化未做）；单相位估计（多参数/成像未及）；实际工作点偏离最优 φ=0（ξ_CS 为保守下界）；非线性晶体级样品模拟、非真实光敏样品。
 **代表作**：Yu et al.（arXiv 2606.14254，损耗干涉仪剂量高效相位估计）。强场接口：QFI per dose 作为样品损伤约束下的实验设计指标——低重复率/损伤阈值敏感的超快探测（阿秒 streaking、莫尔关联态泵浦）可借用多通/控制增强序列思想。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[压缩态]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[量子几何张量]]
+<!-- /linsai-wikilinks -->

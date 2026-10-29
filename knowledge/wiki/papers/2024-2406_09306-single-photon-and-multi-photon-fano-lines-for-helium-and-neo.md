@@ -2,9 +2,9 @@
 title: "Single-photon and multi-photon Fano lines for helium and neon using tRecX-haCC"
 type: "papers"
 created: "2026-10-18T04:52:10Z"
-updated: "2026-10-18T04:53:23Z"
+updated: "2026-10-25T18:58:32Z"
 tags: ["Fano共振", "双激发态", "多光子过程", "tRecX-haCC", "强场超快", "阿秒科学"]
-related: ["Fano线型q参数", "RABBITT", "tRecX数值方法", "双激发态", "多光子电离", "强场超快", "阿秒条纹"]
+related: ["Fano线型q参数", "RABBIT", "RABBITT", "TDSE", "tRecX数值方法", "双激发态", "多光子电离", "强场电离", "强场超快", "阿秒条纹", "阿秒瞬态吸收"]
 source_raw: "2024-2406.09306-single-photon-and-multi-photon-fano-lines-for-helium-and-neo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -54,17 +54,6 @@ review_status: "pending"
 - 关联项目：NSFC-强场超快；关联提案：general-attosecond-streaking-20260822
 - 备注：摘要字段为空，本文精读需进一步调阅 arXiv 全文以获取具体数值。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Fano线型q参数]]
-- [[RABBITT]]
-- [[tRecX数值方法]]
-- [[双激发态]]
-- [[多光子电离]]
-- [[强场超快]]
-- [[阿秒条纹]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +64,19 @@ review_status: "pending"
 **适用边界**：摘要字段为空（q 偏移的具体数值/方向/强度依赖未给）；He 与 Ne 的定量差异未披露；通道关闭效应下 q 的行为、阿秒宽带覆盖多共振的相干叠加未处理；对 Ar/Kr/Xe 的推广未涉及。
 **代表作**：arXiv:2406.09306（Serov et al.）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Fano线型q参数]]
+- [[RABBIT]]
+- [[RABBITT]]
+- [[TDSE]]
+- [[tRecX数值方法]]
+- [[双激发态]]
+- [[多光子电离]]
+- [[强场电离]]
+- [[强场超快]]
+- [[阿秒条纹]]
+- [[阿秒瞬态吸收]]
+<!-- /linsai-wikilinks -->

@@ -1,22 +1,16 @@
 ---
-
-
 title: "论文精读：非线性康普顿散射的时频分析——基于联合概率分布"
 type: "papers"
 created: "2026-08-15T19:19:03Z"
-updated: "2026-08-17T05:19:29Z"
+updated: "2026-10-25T19:03:45Z"
 tags: ["非线性康普顿散射", "SFQED", "时频分析", "联合概率分布", "载波包络相位", "ponderomotive红移", "子谐波结构"]
-related: ["CEP与偏振调控", "FROG", "Wigner分布与Husimi分布", "全光学诊断", "强场非平衡态动力学", "辐射反作用", "非线性汤姆逊散射"]
+related: ["CEP与偏振调控", "FROG", "Wigner分布与Husimi分布", "全光学诊断", "强场非平衡态动力学", "载波包络相位", "辐射反作用", "非线性汤姆逊散射"]
 source_raw: "2026-2606.05203-time-frequency-analysis-of-nonlinear-compton-scatt.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "mature"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 论文精读：非线性康普顿散射的时频分析——基于联合概率分布
@@ -62,17 +56,6 @@ review_status: "pending"
 - 原始材料：2026-2606.05203-time-frequency-analysis-of-nonlinear-compton-scatt.md
 - 蒸馏时间：2026-08-15T19:19:03Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[CEP与偏振调控]]
-- [[FROG]]
-- [[Wigner分布与Husimi分布]]
-- [[全光学诊断]]
-- [[强场非平衡态动力学]]
-- [[辐射反作用]]
-- [[非线性汤姆逊散射]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +77,16 @@ review_status: "pending"
 **适用边界**：适用：SFQED 框架内的辐射场全光学在位诊断；不适用：经典辐射主导区（低 a₀）；非负 JD 牺牲部分时间分辨率换取可解释性。
 **代表作**：作者 2026 (arXiv:2606.05203) — 把时频分析从信号处理工具提升为 SFQED 框架内的理论构造。
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CEP与偏振调控]]
+- [[FROG]]
+- [[Wigner分布与Husimi分布]]
+- [[全光学诊断]]
+- [[强场非平衡态动力学]]
+- [[载波包络相位]]
+- [[辐射反作用]]
+- [[非线性汤姆逊散射]]
+<!-- /linsai-wikilinks -->

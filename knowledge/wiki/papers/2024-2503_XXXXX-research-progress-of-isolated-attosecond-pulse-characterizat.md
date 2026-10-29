@@ -2,9 +2,9 @@
 title: "2024-2503_XXXXX-research-progress-of-isolated-attosecond-pulse-characterizat"
 type: "papers"
 created: "2026-09-26T21:04:29Z"
-updated: "2026-10-10T10:54:26Z"
+updated: "2026-10-25T18:59:20Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "载波包络相位", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2024-2503.XXXXX-research-progress-of-isolated-attosecond-pulse-characterizat.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,6 +92,9 @@ digest_level: "abstract"
 
 - [[FROG]]
 - [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[载波包络相位]]
 - [[阿秒条纹相机]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

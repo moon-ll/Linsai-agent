@@ -2,9 +2,9 @@
 title: "2025-2507_03675-wavefunction-textures-in-twisted-bilayer-graphene-from-first"
 type: "papers"
 created: "2026-08-29T09:02:58Z"
-updated: "2026-10-23T18:56:22Z"
+updated: "2026-10-25T19:00:38Z"
 tags: []
-related: ["dmft", "反常霍尔效应", "强场超快", "莫尔超晶格", "量子度规"]
+related: ["dmft", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "超快磁光", "量子几何", "量子度规"]
 source_raw: "2025-2507.03675-wavefunction-textures-in-twisted-bilayer-graphene-from-first.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,7 +124,11 @@ digest_level: "fulltext"
 
 - [[dmft]]
 - [[反常霍尔效应]]
+- [[层间耦合]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[超快磁光]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

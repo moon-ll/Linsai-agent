@@ -2,9 +2,9 @@
 title: "Layer-Selective Proximity Symmetry Breaking Enables Anomalous and Nonlinear Hall Responses in 1H-TMD Metals"
 type: "papers"
 created: "2026-10-15T04:50:40Z"
-updated: "2026-10-15T04:54:09Z"
+updated: "2026-10-24T04:59:32Z"
 tags: ["1H-NbX2", "金属TMD", "层选择性磁邻近", "Berry曲率偶极子", "非线性Hall效应", "对称性破缺", "强场超快"]
-related: ["1H相TMD金属", "Berry曲率", "Berry曲率偶极子", "D3h对称性破缺", "MnPS3", "arpes", "层选择性邻近", "强场超快", "电荷密度波", "非线性霍尔效应"]
+related: ["1H相TMD金属", "Berry曲率", "Berry曲率偶极子", "D3h对称性破缺", "MnPS3", "arpes", "层选择性邻近", "强场超快", "强场驱动", "电荷密度波", "非线性霍尔效应"]
 source_raw: "2026-2603.24019-layer-selective-proximity-symmetry-breaking-enables-anomalou.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -53,20 +53,6 @@ review_status: "pending"
 - arXiv ID：2603.24019
 - 原始材料状态：abstract 字段为空，has_pdf=false，仅有标题与一句话核心结论可用；笔记中所有数值与具体细节均严格限定在原始材料给出的"10⁻²量级"以内，未做外推。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1H相TMD金属]]
-- [[Berry曲率]]
-- [[Berry曲率偶极子]]
-- [[D3h对称性破缺]]
-- [[MnPS3]]
-- [[arpes]]
-- [[层选择性邻近]]
-- [[强场超快]]
-- [[电荷密度波]]
-- [[非线性霍尔效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +69,19 @@ review_status: "pending"
 **适用边界**：摘要级且原始 abstract 字段为空；邻近源材料身份、层数/堆垛/温度窗口、具体降至点群（镜像是否保留）均未披露；与 CDW/超导涨落的耦合未知。
 **代表作**：arXiv:2603.24019
 *方法卡回补 2026-10-15*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1H相TMD金属]]
+- [[Berry曲率]]
+- [[Berry曲率偶极子]]
+- [[D3h对称性破缺]]
+- [[MnPS3]]
+- [[arpes]]
+- [[层选择性邻近]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[电荷密度波]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

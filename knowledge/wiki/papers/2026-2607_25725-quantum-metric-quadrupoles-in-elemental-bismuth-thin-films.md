@@ -2,9 +2,9 @@
 title: "2026-2607_25725-quantum-metric-quadrupoles-in-elemental-bismuth-thin-films"
 type: "papers"
 created: "2026-08-29T08:22:39Z"
-updated: "2026-10-22T18:56:45Z"
+updated: "2026-10-25T19:04:26Z"
 tags: []
-related: ["2607.25725", "Berry曲率", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场超快", "拓扑绝缘体", "相位匹配", "莫尔超晶格", "量子度规", "非线性霍尔效应", "高次谐波产生"]
+related: ["2607.25725", "Berry 曲率", "Berry曲率", "general-quantum-geometry-inversion-20260726", "quantum metric", "交变磁体", "固态高次谐波", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "相位匹配", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2026-2607.25725-quantum-metric-quadrupoles-in-elemental-bismuth-thin-films.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -250,13 +250,20 @@ merged_from: ["wiki/papers/2607.25725.md"]
 ## 关联概念
 
 - [[2607.25725]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[quantum metric]]
 - [[交变磁体]]
+- [[固态高次谐波]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[拓扑表面态]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
 - [[非线性霍尔效应]]
 - [[高次谐波产生]]

@@ -2,9 +2,9 @@
 title: "2025-2512_20253-quantum-geometric-tensor-in-the-wild-resolving-stokes-phenom"
 type: "papers"
 created: "2026-09-26T11:25:16Z"
-updated: "2026-10-17T10:54:01Z"
+updated: "2026-10-24T10:58:58Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "莫尔超晶格", "量子几何反演"]
+related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量"]
 source_raw: "2025-2512.20253-quantum-geometric-tensor-in-the-wild-resolving-stokes-phenom.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,7 +104,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[强场驱动]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子几何反演]]
+- [[量子几何张量]]
 <!-- /linsai-wikilinks -->

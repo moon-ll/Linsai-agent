@@ -2,9 +2,9 @@
 title: "Repulsion-Driven p-ip 超导：单能谷 Dirac 费米子的拓扑超导相（基于 DMRG）"
 type: "papers"
 created: "2026-10-05T04:51:29Z"
-updated: "2026-10-05T04:54:53Z"
+updated: "2026-10-25T19:05:24Z"
 tags: ["拓扑超导", "能谷电子学", "量子几何", "DMRG", "菱面体石墨烯", "p-ip超导", "反常霍尔金属", "配对密度波"]
-related: ["Floquet 拓扑态", "arpes", "强场超快", "强场超快光学", "时间分辨 ARPES", "电荷密度波", "相干控制", "菱面体石墨烯", "量子几何与超导"]
+related: ["Floquet 拓扑态", "arpes", "quantum metric", "强场泵浦-探测", "强场超快", "强场超快光学", "强场高次谐波", "时间分辨 ARPES", "电荷密度波", "相干控制", "能谷极化", "菱面体石墨烯", "谷极化", "量子几何", "量子几何与超导"]
 source_raw: "2026-2609.30365-repulsion-driven-p-i-p-superconductivity-in-a-sing.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -82,19 +82,6 @@ arXiv: 2609.30365 | 作者: Cesar A. Gallegos, Omid Tavakol, Christopher Yang | 
 - 蒸馏时间：2026-10-05T04:51:29Z
 - 备注：原始材料仅有摘要级元数据（TL;DR + 摘要正文），未给出能标、相图、临界耦合等数值细节；笔记中所有物理结论均严格来自摘要原文，未做外推。若后续获取正文 PDF，需对"开放问题"与"批判性思考"两节做实质更新。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet 拓扑态]]
-- [[arpes]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[时间分辨 ARPES]]
-- [[电荷密度波]]
-- [[相干控制]]
-- [[菱面体石墨烯]]
-- [[量子几何与超导]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +100,23 @@ arXiv: 2609.30365 | 作者: Cesar A. Gallegos, Omid Tavakol, Christopher Yang | 
 **适用边界**：页面自注：原始材料仅摘要级（TL;DR + 摘要），能标、临界耦合强度、相图宽度均未给出；圆柱宽度 8 对拓扑序判定偏小；零温 DMRG 与强场非平衡实验（飞秒-皮秒尺度）之间的桥接未解决；spinless 假设下真实材料自旋-轨道耦合/自旋-能谷锁定的影响待查；应作'理论预言 + 实验路线图'读而非已证平台。
 **代表作**：C. A. Gallegos, O. Tavakol, C. Yang, arXiv:2609.30365 (2026)
 *方法卡回补 2026-10-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet 拓扑态]]
+- [[arpes]]
+- [[quantum metric]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场高次谐波]]
+- [[时间分辨 ARPES]]
+- [[电荷密度波]]
+- [[相干控制]]
+- [[能谷极化]]
+- [[菱面体石墨烯]]
+- [[谷极化]]
+- [[量子几何]]
+- [[量子几何与超导]]
+<!-- /linsai-wikilinks -->

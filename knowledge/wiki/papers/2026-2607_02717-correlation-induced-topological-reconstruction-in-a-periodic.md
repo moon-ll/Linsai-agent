@@ -2,9 +2,9 @@
 title: "2026-2607_02717-correlation-induced-topological-reconstruction-in-a-periodic"
 type: "papers"
 created: "2026-09-25T21:06:57Z"
-updated: "2026-09-28T05:00:01Z"
+updated: "2026-10-24T11:00:53Z"
 tags: []
-related: ["Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator", "arpes", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "拓扑绝缘体", "莫尔超晶格"]
+related: ["Berry 曲率", "Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator", "arpes", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2607.02717-correlation-induced-topological-reconstruction-in-a-periodic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,17 +139,6 @@ Kagome Mott 绝缘体中周期驱动引起的关联诱导拓扑重构
 
 文件已生成于 `/Users/ll/.hermes/profiles/researcher/cache/web/pith.science-445364daa3.md`，含完整论文 metadata 与 62 篇参考文献列表，可供下游参考。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator]]
-- [[arpes]]
-- [[general-moire-strong-field-probe-20260726]]
-- [[强关联体系]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -171,3 +160,18 @@ Kagome Mott 绝缘体中周期驱动引起的关联诱导拓扑重构
 **适用边界**：零温 + prethermal 假设（加热时间尺度未定量）；1/Ω² 及以上忽略（ℏΩ~U 中间频区未触及）；六站点团簇乘积态 ansatz 可能人为放大双通道不等重整化（需更大团簇/DMRG 检验）；半满（部分填充分数化/FCI 未开展）；纯基态预言，非平衡淬火与 HHG 谱重构指纹等动力学探测缺位。
 **代表作**：Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator（arXiv:2607.02717）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator]]
+- [[arpes]]
+- [[general-moire-strong-field-probe-20260726]]
+- [[强关联体系]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑绝缘体]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

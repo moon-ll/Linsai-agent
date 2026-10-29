@@ -2,9 +2,9 @@
 title: "AXE: 用全数据后验方差-协方差近似交叉验证均值估计（贝叶斯层次回归）"
 type: "papers"
 created: "2026-10-18T18:53:08Z"
-updated: "2026-10-18T18:53:42Z"
+updated: "2026-10-25T18:58:43Z"
 tags: ["Bayesian-inference", "hierarchical-model", "cross-validation", "LOO-CV", "variance-covariance", "computational-statistics", "potential-method"]
-related: ["多条件数据联合拟合", "强场实验不确定性量化", "强场超快", "方差-协方差矩阵", "留一交叉验证(LOO-CV)", "贝叶斯层次回归"]
+related: ["协方差矩阵", "多条件数据联合拟合", "强场实验不确定性量化", "强场超快", "方差-协方差矩阵", "留一交叉验证(LOO-CV)", "贝叶斯层次回归"]
 source_raw: "2024-2407.19779-approximate-cross-validated-mean-estimates-for-bayesian-hier.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -62,16 +62,6 @@ review_status: "pending"
 - arXiv: 2407.19779
 - 蒸馏时间：2026-10-18T18:53:08Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[多条件数据联合拟合]]
-- [[强场实验不确定性量化]]
-- [[强场超快]]
-- [[方差-协方差矩阵]]
-- [[留一交叉验证(LOO-CV)]]
-- [[贝叶斯层次回归]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +72,15 @@ review_status: "pending"
 **适用边界**：应用领域为计算统计（非物理），向强场多条件谱联合拟合（ATI 光强依赖/椭偏率扫描层次拟合）的迁移仅为页面作者类比、未经实现验证；题录级（has_pdf=false）；嵌套/平衡结构下偏差可控性、与 PSIS-LOO 的精度差距、非高斯后验（Horseshoe 先验等）下成立性均未验证；小样本/离群 fold 的 silent failure（过于乐观估计）风险未评估；开源实现与 Python 栈兼容性未确认。
 **代表作**：arXiv:2407.19779（Hajjem et al., 2024）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[协方差矩阵]]
+- [[多条件数据联合拟合]]
+- [[强场实验不确定性量化]]
+- [[强场超快]]
+- [[方差-协方差矩阵]]
+- [[留一交叉验证(LOO-CV)]]
+- [[贝叶斯层次回归]]
+<!-- /linsai-wikilinks -->

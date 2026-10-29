@@ -1,21 +1,17 @@
 ---
-
-
 title: "2025-s41535-025-00784-1-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear"
 type: "papers"
 created: "2026-09-25T21:02:03Z"
-updated: "2026-09-26T04:59:22Z"
+updated: "2026-10-26T10:58:01Z"
 tags: []
-related: ["arpes", "强场超快"]
+related: ["arpes", "圆二色性", "强场超快", "自旋劈裂"]
 source_raw: "2025-s41535-025-00784-1-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41535-025-00784"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -70,12 +66,6 @@ digest_level: "abstract"
   - 原始材料：2025-s41535-025-00784-1-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear.md
   - 蒸馏时间：2026-09-25T21:01:40Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -93,3 +83,12 @@ digest_level: "abstract"
 **适用边界**：摘要级页面且 abstract 为空（本页自注'严格限于摘要级信息，不做数值补全'），劈裂定量尺度、模型维度、紧束缚参数均未给出、不虚构；最小模型只含 Γ/A 点，远离两点的动量区域（费米面实际穿越位置）由什么补足未说明；SOC 主导为计算结论、缺自旋分辨 ARPES/圆二色等独立实验验证；静态哈密顿量不含磁振子涨落与劈裂能带耦合（超快读出机制设计的缺口）；超快光场临时破缺非对称对称性时是否出现对称性禁止的瞬态通道为开放推导分支。
 **代表作**：Takahashi, Huang, Yu, Zang, 非对称共线反铁磁体 MnTe 的对称性与最小哈密顿量（npj Computational Materials, s41535-025-00784-1, 2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[圆二色性]]
+- [[强场超快]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

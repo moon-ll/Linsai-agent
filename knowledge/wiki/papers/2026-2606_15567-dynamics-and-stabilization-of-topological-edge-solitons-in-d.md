@@ -2,9 +2,9 @@
 title: "驱动-阻尼非线性SSH晶格中拓扑边缘孤子的动力学与稳定化"
 type: "papers"
 created: "2026-10-01T18:52:32Z"
-updated: "2026-10-10T10:54:41Z"
+updated: "2026-10-24T11:00:38Z"
 tags: ["拓扑光子学", "SSH模型", "边缘孤子", "非线性动力学", "耗散系统", "参数驱动"]
-related: ["Weyl半金属提案", "general-ssh-weyl-20260920", "强场超快", "强场超快光学", "拓扑边缘态", "耗散孤子稳定化", "非线性SSH晶格"]
+related: ["SSH模型", "Weyl半金属", "Weyl半金属提案", "general-ssh-weyl-20260920", "强场超快", "强场超快光学", "强场驱动", "拓扑边缘态", "耗散孤子稳定化", "非线性SSH晶格"]
 source_raw: "2026-2606.15567-dynamics-and-stabilization-of-topological-edge-solitons-in-d.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -71,10 +71,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[SSH模型]]
+- [[Weyl半金属]]
 - [[Weyl半金属提案]]
 - [[general-ssh-weyl-20260920]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[强场驱动]]
 - [[拓扑边缘态]]
 - [[耗散孤子稳定化]]
 - [[非线性SSH晶格]]

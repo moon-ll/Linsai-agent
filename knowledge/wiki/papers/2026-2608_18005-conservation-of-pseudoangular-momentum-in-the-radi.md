@@ -1,22 +1,16 @@
 ---
-
-
 title: "伪角动量守恒与能谷极化表面晶格共振——Khorasani et al. (2026)"
 type: "papers"
 created: "2026-08-28T11:43:11Z"
-updated: "2026-09-12T10:56:08Z"
+updated: "2026-10-26T04:58:57Z"
 tags: ["能谷电子学", "表面晶格共振", "伪角动量", "纳米光子学", "手性光场", "元表面", "对称性破缺", "光物质相互作用"]
-related: ["pump-probe", "对称性选择耦合", "强场超快", "手性近场", "能谷霍尔效应", "角动量守恒"]
+related: ["pump-probe", "圆二色性", "对称性选择耦合", "强场超快", "强场驱动", "手性近场", "能谷极化", "能谷霍尔效应", "角动量守恒", "谷极化", "谷霍尔效应"]
 source_raw: "2026-2608.18005-conservation-of-pseudoangular-momentum-in-the-radi.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 伪角动量守恒与能谷极化表面晶格共振
@@ -79,16 +73,6 @@ review_status: "pending"
 - 原始材料：2026-2608.18005-conservation-of-pseudoangular-momentum-in-the-radi.md
 - 蒸馏时间：2026-08-28T11:43:11Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[对称性选择耦合]]
-- [[强场超快]]
-- [[手性近场]]
-- [[能谷霍尔效应]]
-- [[角动量守恒]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +83,19 @@ review_status: "pending"
 **适用边界**：题录级薄页（91 行、digest_level=none），具体阵列几何/共振频率/耦合强度数值未载、不虚构；SLR 集体相干寿命 ps 量级 vs 能谷退极化 fs-ps（超快窗口内 PAM 选择性是否保持待 pump-probe 回答）；强场极限（>10¹² W/cm² 光学烧蚀破坏阵列对称性）是工程边界；XUV/软 X 射线波段与 sub-nm 量子隧穿区的 PAM 守恒边界条件未探；磁光/时间调制背景（互易性破坏）下 PAM 让位于何种拓扑荷未解。
 **代表作**：arXiv:2608.18005（SLR 赝角动量守恒）。强场接口：强场下 SLR 集体等离激元进入非线性/强饱和 regime 时 PAM 守恒律是否仍成立；OAM 驱动 HHG + PAM 选择性耦合若移植到 XUV 可成'能谷-涡旋-阿秒'三轴联合新自由度；角动量工程化元表面可作强场靶（近场增强 + 对称性筛选双重作用）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[圆二色性]]
+- [[对称性选择耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[手性近场]]
+- [[能谷极化]]
+- [[能谷霍尔效应]]
+- [[角动量守恒]]
+- [[谷极化]]
+- [[谷霍尔效应]]
+<!-- /linsai-wikilinks -->

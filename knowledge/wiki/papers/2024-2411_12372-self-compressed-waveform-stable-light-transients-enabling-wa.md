@@ -2,9 +2,9 @@
 title: "Self-compressed waveform-stable light transients enabling water-window attosecond spectroscopy"
 type: "papers"
 created: "2026-10-10T18:50:57Z"
-updated: "2026-10-10T18:53:27Z"
+updated: "2026-10-25T18:59:10Z"
 tags: ["attosecond-science", "HHG", "soft-X-ray", "water-window", "self-compression", "waveform-stability", "transient-absorption"]
-related: ["强场超快", "强场超快光学", "水窗波段", "相位匹配", "瞬态吸收光谱", "自压缩技术", "自由电子激光", "载波包络相位稳定", "高次谐波产生"]
+related: ["RABBIT", "强场超快", "强场超快光学", "水窗波段", "相位匹配", "瞬态吸收光谱", "自压缩技术", "自由电子激光", "载波包络相位", "载波包络相位稳定", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2024-2411.12372-self-compressed-waveform-stable-light-transients-enabling-wa.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -60,19 +60,6 @@ review_status: "pending"
 - 原始材料：2024-2411.12372-self-compressed-waveform-stable-light-transients-enabling-wa.md
 - 蒸馏时间：2026-10-10T18:50:57Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场超快光学]]
-- [[水窗波段]]
-- [[相位匹配]]
-- [[瞬态吸收光谱]]
-- [[自压缩技术]]
-- [[自由电子激光]]
-- [[载波包络相位稳定]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +78,20 @@ review_status: "pending"
 **适用边界**：摘要级来源，自压缩实现路径（空心光纤/波导/薄片/多通池）、脉冲能量、重频、残余 CEP 抖动、HHG 转换效率均未给出；驱动波长（近红外 vs 中红外）未明，影响与 280–530 eV 严格水窗定义的衔接；瞬态吸收样品与读出的动力学时间常数需读正文。
 **代表作**：arXiv:2411.12372 (2024), Self-compressed waveform-stable light transients enabling water-window attosecond spectroscopy
 *方法卡回补 2026-10-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBIT]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[水窗波段]]
+- [[相位匹配]]
+- [[瞬态吸收光谱]]
+- [[自压缩技术]]
+- [[自由电子激光]]
+- [[载波包络相位]]
+- [[载波包络相位稳定]]
+- [[阿秒瞬态吸收]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

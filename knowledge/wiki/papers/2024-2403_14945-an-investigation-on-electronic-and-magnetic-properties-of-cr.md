@@ -2,9 +2,9 @@
 title: "Cr取代MoS2单层及多层的电子与磁学性质——杂化泛函计算"
 type: "papers"
 created: "2026-10-11T12:02:03Z"
-updated: "2026-10-11T12:05:47Z"
+updated: "2026-10-25T18:58:14Z"
 tags: ["MoS2", "杂化泛函", "层数依赖", "带隙", "直接-间接转变", "Cr掺杂", "TMDC"]
-related: ["HSE06", "arpes", "key-transient-quantum-phase-optical-20260726", "二硫化钼", "层状材料", "强场超快", "强场超快光学", "瞬态量子相变"]
+related: ["DFT计算", "HSE06", "arpes", "key-transient-quantum-phase-optical-20260726", "二硫化钼", "层状材料", "强场超快", "强场超快光学", "瞬态量子相变", "谷极化"]
 source_raw: "2024-2403.14945-an-investigation-on-electronic-and-magnetic-properties-of-cr.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -46,18 +46,6 @@ review_status: "pending"
 - arxiv_id: 2403.14945
 - 蒸馏时间：2026-10-11T12:02:03Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HSE06]]
-- [[arpes]]
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[二硫化钼]]
-- [[层状材料]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[瞬态量子相变]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +67,18 @@ review_status: "pending"
 **适用边界**：摘要级来源，Cr 浓度/占位（Mo 位 vs S 位）/磁耦合方式/总磁矩均未给出；是否含自旋-轨道耦合未提（对 K 点自旋-谷锁定至关重要）；是否计算光学吸收谱未知；2H/3R 堆叠构型未指明。
 **代表作**：arXiv:2403.14945 (2024), An investigation on electronic and magnetic properties of Cr-substituted MoS2 monolayer and multilayers
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[DFT计算]]
+- [[HSE06]]
+- [[arpes]]
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[二硫化钼]]
+- [[层状材料]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[瞬态量子相变]]
+- [[谷极化]]
+<!-- /linsai-wikilinks -->

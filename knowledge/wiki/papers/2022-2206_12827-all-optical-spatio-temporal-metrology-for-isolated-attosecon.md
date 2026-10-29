@@ -2,9 +2,9 @@
 title: "2022-2206_12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon"
 type: "papers"
 created: "2026-08-29T12:09:28Z"
-updated: "2026-09-28T04:58:11Z"
+updated: "2026-10-25T18:57:37Z"
 tags: []
-related: ["Berry曲率", "FROG", "RABBITT", "强场超快", "相位匹配", "莫尔超晶格", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "FROG", "RABBIT", "RABBITT", "孤立阿秒脉冲", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -234,10 +234,14 @@ HHG产生过程中，电子在能带中的动力学编码了能带结构信息�
 
 - [[Berry曲率]]
 - [[FROG]]
+- [[RABBIT]]
 - [[RABBITT]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[量子度规]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

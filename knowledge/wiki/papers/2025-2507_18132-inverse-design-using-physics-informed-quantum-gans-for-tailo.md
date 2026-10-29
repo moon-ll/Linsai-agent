@@ -1,18 +1,16 @@
 ---
-
 title: "2025-2507_18132-inverse-design-using-physics-informed-quantum-gans-for-tailo"
 type: "papers"
 created: "2026-09-18T11:03:57Z"
-updated: "2026-09-26T04:58:54Z"
+updated: "2026-10-25T19:00:46Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "物理信息神经网络（PINN）"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "物理信息神经网络（PINN）", "量子几何", "非线性光学"]
 source_raw: "2025-2507.18132-inverse-design-using-physics-informed-quantum-gans-for-tailo.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -73,13 +71,6 @@ digest_level: "abstract"
   - 原始材料：2025-2507.18132-inverse-design-using-physics-informed-quantum-gans-for-tailo.md
   - 蒸馏时间：2026-09-18T11:03:18Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-quantum-geometry-inversion-20260726]]
-- [[强场超快]]
-- [[物理信息神经网络（PINN）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +81,13 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（82 行，无研究方法节），网络架构、训练细节与验证体系未给出；不虚构参数。
 **代表作**：Warrier et al.（arXiv:2507.18132，2025）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-quantum-geometry-inversion-20260726]]
+- [[强场超快]]
+- [[物理信息神经网络（PINN）]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

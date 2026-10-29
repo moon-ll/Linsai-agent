@@ -2,9 +2,9 @@
 title: "2026-2602_14663-pseudo-differential-enhanced-physics-informed-neural-network"
 type: "papers"
 created: "2026-09-26T15:07:54Z"
-updated: "2026-09-28T04:59:31Z"
+updated: "2026-10-24T10:59:42Z"
 tags: []
-related: ["强场超快", "莫尔超晶格", "量子几何反演"]
+related: ["Berry 曲率", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演"]
 source_raw: "2026-2602.14663-pseudo-differential-enhanced-physics-informed-neural-network.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,13 +82,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[量子几何反演]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +101,14 @@ digest_level: "fulltext"
 **适用边界**：网格束缚是 FFT 路线主要陷阱（Monte Carlo 路线保网格不变但需大 batch，与梯度增强'低数据 regime 最佳'立场矛盾）；边界发散与模截断两难（截断过狠削弱抗谱偏差效果，阈值选取缺理论指导）；奇异性敏感（三角域 Burgers 激波 rift 处失败概率可能高于纯物理损失——逐案例排查）；谱预条件框架 mostly theoretical 无系统实验；NTK 理论依赖周期域/tanh 激活/常系数假设（Gan et al. 2025 特征值衰减大体不受微分算子影响的结论与本工作张力待调和）；quantile τ 经验范围无理论推导。
 **代表作**：Pseudo-differential-enhanced physics-informed neural networks（arXiv:2602.14663）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何反演]]
+<!-- /linsai-wikilinks -->

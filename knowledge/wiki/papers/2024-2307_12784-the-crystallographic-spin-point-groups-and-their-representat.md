@@ -2,9 +2,9 @@
 title: "晶体学自旋点群及其表示——论文精读笔记"
 type: "papers"
 created: "2026-10-02T04:51:24Z"
-updated: "2026-10-02T05:12:02Z"
+updated: "2026-10-25T18:58:00Z"
 tags: ["晶体学自旋点群", "磁对称性", "群表示论", "共表示", "弱自旋轨道耦合"]
-related: ["SHG磁对称诊断", "pump-probe", "spingroup-protected magnetic phase", "强场超快", "磁性点群", "超快磁光", "非线性光学选择定则"]
+related: ["SHG磁对称诊断", "pump-probe", "spingroup-protected magnetic phase", "强场超快", "强场驱动", "磁性点群", "超快磁光", "超快自旋动力学", "非线性光学", "非线性光学选择定则"]
 source_raw: "2024-2307.12784-the-crystallographic-spin-point-groups-and-their-representat.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,17 +49,6 @@ review_status: "pending"
 - 原始材料：2024-2307.12784-the-crystallographic-spin-point-groups-and-their-representat.md
 - 蒸馏时间：2026-10-02T04:51:24Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[SHG磁对称诊断]]
-- [[pump-probe]]
-- [[spingroup-protected magnetic phase]]
-- [[强场超快]]
-- [[磁性点群]]
-- [[超快磁光]]
-- [[非线性光学选择定则]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +65,18 @@ review_status: "pending"
 **适用边界**：群论只给允许/禁止、不给动力学强度（跃迁偶极矩/自旋-光耦合系数仍需电子结构计算，与磁性+无 SOC 第一性原理的对接为下一步）；晶格动力学自由度缺席（自旋-声子耦合/超快磁弹效应如何放入同一形式未解）；亚 ps 时间尺度上实验区分不同 corep 的对称性取决于 TR-SHG/THG 分辨率与张量结构差异（文章不直接回答）；Floquet/瞬态对称破缺下自旋点群是否需推广为'含时自旋点群'为开放问题；598 群完整表格到自动化 API（Python 对称分析软件包）的距离待缩短。
 **代表作**：晶体学自旋点群及其表示——598 群不可约共表示完备分类（弱 SOC 极限形式化奠基，arXiv:2307.12784，2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[SHG磁对称诊断]]
+- [[pump-probe]]
+- [[spingroup-protected magnetic phase]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[磁性点群]]
+- [[超快磁光]]
+- [[超快自旋动力学]]
+- [[非线性光学]]
+- [[非线性光学选择定则]]
+<!-- /linsai-wikilinks -->

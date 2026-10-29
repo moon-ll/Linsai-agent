@@ -2,9 +2,9 @@
 title: "2026-2605_26706-nonlinear-breit-wheeler-process-driven-by-intense-squeezed-l"
 type: "papers"
 created: "2026-08-29T10:01:40Z"
-updated: "2026-09-28T04:59:49Z"
+updated: "2026-10-26T10:58:35Z"
 tags: []
-related: ["相位匹配", "莫尔超晶格", "量子度规"]
+related: ["压缩态", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2605.26706-nonlinear-breit-wheeler-process-driven-by-intense-squeezed-l.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,13 +80,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[相位匹配]]
-- [[莫尔超晶格]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +101,14 @@ digest_level: "fulltext"
 **适用边界**：Husimi Q 平均在宏观光子数、弱压缩、系综平均可观测量下有效——丢弃相干分量间量子相干、算符序效应与时间/相位关联未计入；单色平面波背景（无脉冲包络/聚焦几何/CEP）；实验可达性受限：明亮压缩光强度约 10¹²–10¹³ W/cm²，远低于强场 QED 对产生所需，参数应视为长期目标；低阶通道可及时（n≤5）总产额对 ρ 敏感度弱——多通道重叠越强压缩效应越显著。
 **代表作**：本页题录（arXiv 2605.26706，强压缩光 NBW）；谱系：SLAC E-144（46.6 GeV，~10¹⁸ W/cm²）首测 NBW；压缩光 ATI/NSDI/HHG/非线性 Compton 前作。方法论可迁移：Monte Carlo-Husimi Q 框架可直接用于压缩场驱动的强场电子动力学模拟。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[压缩态]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

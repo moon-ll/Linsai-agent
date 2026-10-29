@@ -2,13 +2,13 @@
 title: "TRIPROBE：超越分类层面的任务可分性探针用于可解释AI"
 type: "papers"
 created: "2026-10-14T18:52:11Z"
-updated: "2026-10-14T18:52:11Z"
+updated: "2026-10-24T11:01:53Z"
 tags: ["XAI", "多任务学习", "探针方法", "Fisher判别比", "深度学习可解释性"]
-related: ["任务可分性度量", "多任务学习表征瓶颈", "最大Fisher判别比"]
+related: ["任务可分性度量", "多任务学习表征瓶颈", "强场电离", "最大Fisher判别比", "相干控制"]
 source_raw: "2026-2609.18525-triprobe-probing-task-separability-beyond-classification-for.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.5
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -48,13 +48,6 @@ review_status: "pending"
 - 原始材料：2026-2609.18525-triprobe-probing-task-separability-beyond-classification-for.md
 - 蒸馏时间：2026-10-14T18:52:11Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[任务可分性度量]]
-- [[多任务学习表征瓶颈]]
-- [[最大Fisher判别比]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -73,3 +66,13 @@ review_status: "pending"
 **适用边界**：摘要级来源（score_deepxiv 仅 0.62，建议先核方法严谨性），连续型回归任务中'类'的定义策略未明；高维（64–512 维）类别不平衡下 Fisher 比鲁棒性未知；瓶颈（层级纵向）与冲突（任务横向）是否同一 Fisher 比可同时诊断未澄清；'幅度可分'与'相位可分'的区分能力未验证。
 **代表作**：arXiv:2609.18525 (2026), TRIPROBE: probing task separability beyond classification for interpretable AI
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[任务可分性度量]]
+- [[多任务学习表征瓶颈]]
+- [[强场电离]]
+- [[最大Fisher判别比]]
+- [[相干控制]]
+<!-- /linsai-wikilinks -->

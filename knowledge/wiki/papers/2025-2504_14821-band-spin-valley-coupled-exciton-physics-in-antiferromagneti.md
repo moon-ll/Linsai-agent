@@ -2,9 +2,9 @@
 title: "2025-2504_14821-band-spin-valley-coupled-exciton-physics-in-antiferromagneti"
 type: "papers"
 created: "2026-09-26T12:54:07Z"
-updated: "2026-09-28T04:58:46Z"
+updated: "2026-10-26T10:57:16Z"
 tags: []
-related: ["2609.01844", "Band-spin-valley coupled exciton physics in antiferromagnetic MnPS3", "Berry曲率", "Bethe-Salpeter方程", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快", "莫尔超晶格"]
+related: ["2609.01844", "Band-spin-valley coupled exciton physics in antiferromagnetic MnPS3", "Berry曲率", "Bethe-Salpeter方程", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快", "强场驱动", "相干声子", "相干控制", "能谷极化", "自旋劈裂", "莫尔超晶格", "谷极化", "量子几何", "非线性光学"]
 source_raw: "2025-2504.14821-band-spin-valley-coupled-exciton-physics-in-antiferromagneti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -249,5 +249,13 @@ MnPS₃属于**层状过渡金属磷硫属化合物 MPX₃（M=Mn/Ni/Fe, X=S/Se�
 - [[交变磁体]]
 - [[对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[相干控制]]
+- [[能谷极化]]
+- [[自旋劈裂]]
 - [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

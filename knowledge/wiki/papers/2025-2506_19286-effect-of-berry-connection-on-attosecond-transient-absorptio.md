@@ -2,9 +2,9 @@
 title: "2025-2506_19286-effect-of-berry-connection-on-attosecond-transient-absorptio"
 type: "papers"
 created: "2026-09-25T20:56:27Z"
-updated: "2026-10-23T18:56:21Z"
+updated: "2026-10-24T10:58:00Z"
 tags: []
-related: ["2506.19286", "key-transient-quantum-phase-optical-20260726", "交变磁体", "反常霍尔效应", "瞬态吸收光谱", "莫尔超晶格", "量子度规"]
+related: ["2506.19286", "Berry 曲率", "key-transient-quantum-phase-optical-20260726", "交变磁体", "反常霍尔效应", "强场驱动", "瞬态吸收光谱", "瞬态量子相位", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2025-2506.19286-effect-of-berry-connection-on-attosecond-transient-absorptio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,10 +105,16 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2506.19286]]
+- [[Berry 曲率]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[强场驱动]]
 - [[瞬态吸收光谱]]
+- [[瞬态量子相位]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

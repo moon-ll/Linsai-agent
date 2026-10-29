@@ -1,26 +1,20 @@
 ---
-
-
-
 title: "2024-2402_17041-distinct-optical-excitation-mechanisms-of-a-coherent-magnon"
 type: "papers"
 created: "2026-09-26T23:10:06Z"
-updated: "2026-09-27T04:58:03Z"
+updated: "2026-10-26T10:56:36Z"
 tags: []
-related: ["Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet", "MnPS3", "general-berry-mnps3-rashba-20260816"]
+related: ["Berry 曲率", "CrSb", "Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "滑动铁电", "相干声子", "自旋劈裂", "量子几何"]
 source_raw: "2024-2402.17041-distinct-optical-excitation-mechanisms-of-a-coherent-magnon.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 aliases: ["10.1103/PhysRevLett.134.066903"]
 digest_level: "fulltext"
 updated_at: "2026-09-27T01:00:43Z"
 merged_from: ["wiki/papers/2402.17041.md"]
-
-
-
 ---
 
 • # NiPS₃ 相干磁振子的两种不同光激发机制：太赫兹发射光谱学证据
@@ -165,13 +159,6 @@ I now have a comprehensive understanding of the paper. Let me write the structur
 
 5. **实验极限**：泵浦能量上限 1.05 eV（OPA 限制）未能越过 d–d 跃迁更高能侧；0.3 THz 模式在 THz 发射几何中信号接近探测极限，需要更高灵敏度或正入射配置；泵浦带宽 ~26 meV 远大于临界能量差 ~7 meV，限制了模式切换的"纯净度"，未来可借助更窄带宽脉冲直接验证过渡区。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -190,3 +177,18 @@ I now have a comprehensive understanding of the paper. Let me write the structur
 **适用边界**：最大泵浦能量 1.05 eV 无法泵到 d-d 跃迁以上（共振区外推受限）；共振区初始瞬态表面光整流需剔除；0.3 THz 面外模因发射几何（面内敏感）接近探测限。
 **代表作**：本文（arXiv:2402.17041）；平衡态对照：Ref [27]（SNU/Baldini 组）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场驱动]]
+- [[滑动铁电]]
+- [[相干声子]]
+- [[自旋劈裂]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

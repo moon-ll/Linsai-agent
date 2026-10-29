@@ -2,9 +2,9 @@
 title: "2026-2601_19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by"
 type: "papers"
 created: "2026-08-29T04:28:44Z"
-updated: "2026-09-28T04:59:30Z"
+updated: "2026-10-26T10:58:07Z"
 tags: []
-related: ["2601.19105", "Lifshitz-Kosevich公式", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生"]
+related: ["2601.19105", "Berry 曲率", "CrSb", "DFT计算", "Lifshitz-Kosevich公式", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场驱动", "强场高次谐波", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2601.19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,18 +143,6 @@ merged_from: ["wiki/papers/2601.19105.md"]
 
 **开放问题方面**：磁通量breakdown（MB）轨道是否在CrSb中发生仍待确定；CrSb的超快非线性光学响应（HHG）尚未被系统研究——作为原型altermagnet，其高次谐波产生可能携带d波自旋劈裂的指纹信息，这正是用户研究领域（固体强场高次谐波）的重要前沿；不同U值和能带位移对费米面拓扑的定量影响需要进一步厘清；交变磁体在强场下的非平衡动力学行为（如超快自旋劈裂的坍缩/恢复）亦是有待探索的方向。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2601.19105]]
-- [[Lifshitz-Kosevich公式]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -173,3 +161,26 @@ merged_from: ["wiki/papers/2601.19105.md"]
 **适用边界**：U=0.03 Ry 极小值（近纯 GGA 但保留收敛性）；能带偏移为拟合参数；页面提取限方法节（自旋劈裂数值在结果）。
 **代表作**：本文（arXiv:2601.19105）；装置：NHMFL 41.5 T + NIMS 20 T；工具链：Wien2k + Wannier90
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2601.19105]]
+- [[Berry 曲率]]
+- [[CrSb]]
+- [[DFT计算]]
+- [[Lifshitz-Kosevich公式]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[强场高次谐波]]
+- [[时间反演对称性破缺]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[超快自旋动力学]]
+- [[量子几何]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

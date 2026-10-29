@@ -2,9 +2,9 @@
 title: "大自旋分裂金属反铁磁体：机器学习设计规则的启示"
 type: "papers"
 created: "2026-10-17T04:54:31Z"
-updated: "2026-10-17T04:56:31Z"
+updated: "2026-10-26T10:59:13Z"
 tags: ["反铁磁体", "Heusler化合物", "高通量DFT", "可解释ML", "强场超快", "自旋电子学"]
-related: ["arpes", "d波反铁磁", "可解释梯度提升", "四方Heusler", "强场自旋动力学", "强场超快", "泵浦-探测光谱"]
+related: ["CrSb", "arpes", "d波反铁磁", "可解释梯度提升", "四方Heusler", "强场泵浦-探测", "强场自旋动力学", "强场超快", "时间分辨ARPES", "泵浦-探测光谱", "自旋劈裂"]
 source_raw: "2026-2609.14051-large-spin-splitting-metallic-altermagnets-from-machine-lear.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,17 +53,6 @@ review_status: "pending"
 - 原始材料：2026-2609.14051-large-spin-splitting-metallic-altermagnets-from-machine-lear.md
 - 蒸馏时间：2026-10-17T04:54:31Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[d波反铁磁]]
-- [[可解释梯度提升]]
-- [[四方Heusler]]
-- [[强场自旋动力学]]
-- [[强场超快]]
-- [[泵浦-探测光谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +63,19 @@ review_status: "pending"
 **适用边界**：摘要级（Néel 温度、分裂能绝对值、d 波对称性瓣数均未给出）；'超过 CrSb'为相对比较，统一方案下 CrSb 是否被低估未评估；可解释模型对训练集外体系（非 Heusler）的外推鲁棒性与训练-测试分割策略未披露；无薄膜/单晶实验验证，生长窗口需自摸索。
 **代表作**：arXiv:2609.14051
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[arpes]]
+- [[d波反铁磁]]
+- [[可解释梯度提升]]
+- [[四方Heusler]]
+- [[强场泵浦-探测]]
+- [[强场自旋动力学]]
+- [[强场超快]]
+- [[时间分辨ARPES]]
+- [[泵浦-探测光谱]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "扭转范德华晶体中高次谐波生成的相位匹配"
 type: "papers"
 created: "2026-10-04T04:53:01Z"
-updated: "2026-10-22T18:56:23Z"
+updated: "2026-10-25T19:01:18Z"
 tags: ["高次谐波", "相位匹配", "扭转范德华晶体", "Pancharatnam-Berry相位", "hBN", "圆偏振HHG", "强场超快"]
-related: ["2510.16672", "berry-phase-photonics", "circularly-polarized-extreme-ultraviolet", "general-mos2-20260905", "high-harmonic-generation", "strong-field-ultrafast", "twisted-vdw-heterostructures", "强场超快", "相位匹配", "非线性霍尔效应"]
+related: ["2510.16672", "Berry 曲率", "berry-phase-photonics", "circularly-polarized-extreme-ultraviolet", "general-mos2-20260905", "high-harmonic-generation", "strong-field-ultrafast", "twisted-vdw-heterostructures", "孤立阿秒脉冲", "强场超快", "扭转电子学", "相位匹配", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2510.16672-phase-matching-of-high-harmonic-generation-in-twisted-van-de.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -134,13 +134,17 @@ merged_from: ["wiki/papers/2510.16672.md"]
 ## 关联概念
 
 - [[2510.16672]]
+- [[Berry 曲率]]
 - [[berry-phase-photonics]]
 - [[circularly-polarized-extreme-ultraviolet]]
 - [[general-mos2-20260905]]
 - [[high-harmonic-generation]]
 - [[strong-field-ultrafast]]
 - [[twisted-vdw-heterostructures]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[扭转电子学]]
 - [[相位匹配]]
+- [[非线性光学]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2609_01844-symmetry-selective-nonrelativistic-spin-splitting-in-antifer"
 type: "papers"
 created: "2026-09-26T11:49:46Z"
-updated: "2026-09-27T04:58:50Z"
+updated: "2026-10-26T10:59:11Z"
 tags: []
-related: ["2510.00605", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快"]
+related: ["2510.00605", "Berry 曲率", "MnPS3", "TDDFT", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快探测", "强场驱动", "相干声子", "自旋劈裂", "量子几何"]
 source_raw: "2026-2609.01844-symmetry-selective-nonrelativistic-spin-splitting-in-antifer.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # THz 相干声子在反铁磁 MnPS₃ 中动态诱导对称选择性非相对论自旋劈裂
@@ -77,16 +73,6 @@ digest_level: "fulltext"
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.00605]]
-- [[MnPS3]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[交变磁体]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -106,3 +92,21 @@ digest_level: "fulltext"
 **适用边界**：全部为冻结声子静态计算，真实相干驱动下的含时演化（退相干、非谐、热化）未处理，'劈裂以声子频率振荡'是预期而非计算结果；振幅 0.05 Å 为共振 THz 驱动可达量级的外推；判据针对共线 AFM 且要求 PT 可被 Γ 点 IR 声子破缺的体系。
 **代表作**：MnPS₃ THz 声子工程 NRSS 预言（本文）；对照同组时分辨 SHG-RA 实验（arXiv:2510.00605，~4.5 THz）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.00605]]
+- [[Berry 曲率]]
+- [[MnPS3]]
+- [[TDDFT]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[自旋劈裂]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

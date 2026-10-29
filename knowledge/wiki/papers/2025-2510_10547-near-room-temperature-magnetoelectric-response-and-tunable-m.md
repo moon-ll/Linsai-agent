@@ -2,9 +2,9 @@
 title: "1T-CrTe2 近室温磁电响应与可调磁各向异性"
 type: "papers"
 created: "2026-09-28T18:52:13Z"
-updated: "2026-09-28T18:53:51Z"
+updated: "2026-10-24T10:58:31Z"
 tags: ["二维磁体", "CrTe2", "磁电响应", "磁各向异性", "DFT+U", "强场超快", "近室温铁磁"]
-related: ["Berry曲率", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "光磁调控", "各向异性泵浦", "强场超快", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "光磁调控", "各向异性泵浦", "强场超快", "高次谐波产生"]
 source_raw: "2025-2510.10547-near-room-temperature-magnetoelectric-response-and-tunable-m.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -75,20 +75,6 @@ review_status: "pending"
 3. **单层 vs 块体**：1T-CrTe2 单层是否仍保持本征铁磁？层数依赖性
 4. **实验佐证**：
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[arpes]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[pump-probe]]
-- [[光磁调控]]
-- [[各向异性泵浦]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -106,3 +92,19 @@ review_status: "pending"
 **适用边界**：摘要级信息（abstract 为空）：居里温度具体数值、磁电系数 α、磁矩、单层/块体差异均不可得，不虚构；vdW-D2 为旧版校正（主流 D3(BJ)）；MAE <1 meV/f.u. 对 U/k 网格/SOC 实现敏感；'near room temperature'是否真达 ~300 K 待全文核实。
 **代表作**：单层 1T-CrTe₂ 磁电响应 DFT+U（本文，摘要级）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[arpes]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[pump-probe]]
+- [[光磁调控]]
+- [[各向异性泵浦]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

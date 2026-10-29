@@ -2,9 +2,9 @@
 title: "Physics Informed Deep Learning (Part I): Raissi 等 PINN 原始论文精读"
 type: "papers"
 created: "2026-10-09T10:51:04Z"
-updated: "2026-10-17T10:53:40Z"
+updated: "2026-10-25T18:57:09Z"
 tags: ["PINN", "深度学习", "非线性PDE", "Schrödinger方程", "数据驱动求解"]
-related: ["Maxwell方程求解", "general-quantum-geometry-inversion-20260726", "强场TDSE求解", "强场超快", "物理信息神经网络", "物理信息神经网络（PINN）", "逆问题", "高次谐波产生"]
+related: ["Maxwell方程求解", "TDSE", "general-quantum-geometry-inversion-20260726", "强场TDSE求解", "强场电离", "强场超快", "物理信息神经网络", "物理信息神经网络（PINN）", "逆问题", "高次谐波产生"]
 source_raw: "2017-1711.10561-physics-informed-deep-learning-part-i-data-driven-solutions.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -91,8 +91,10 @@ review_status: "pending"
 ## 关联概念
 
 - [[Maxwell方程求解]]
+- [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场TDSE求解]]
+- [[强场电离]]
 - [[强场超快]]
 - [[物理信息神经网络]]
 - [[物理信息神经网络（PINN）]]

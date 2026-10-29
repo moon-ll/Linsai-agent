@@ -1,18 +1,17 @@
 ---
-
-
 title: "2026-2609_03519-non-resonant-impulsively-stimulated-raman-scattering-by-a-te"
 type: "papers"
 created: "2026-09-25T20:34:48Z"
-growth_stage: "seedling"
-has_fulltext: true
+updated: "2026-10-25T19:05:09Z"
+tags: []
+related: ["层间剪切模", "强场驱动", "相干声子", "相干控制", "量子几何"]
 source_raw: "2026-2609.03519-non-resonant-impulsively-stimulated-raman-scattering-by-a-te.md"
+growth_stage: "seedling"
+confidence: 0.5
+has_fulltext: true
 auto_grown: true
 review_status: "pending"
 digest_level: "fulltext"
-related: []
-
-
 ---
 
 • # 太赫兹场非共振脉冲受激拉曼散射：1T-TaS2 案例研究
@@ -70,11 +69,6 @@ related: []
   ## 来源
   - 蒸馏自全文（deep-read）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-_暂无关联概念_
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +88,13 @@ _暂无关联概念_
 **适用边界**：侧峰机制为作者自认的推测（'we speculate'）；滑动 CDW 单光子通道未排除（退钉扎阈值低于 20 kV/cm）；Eg 模激发依赖大 NA（~0.45）离面场分量的粗略几何解释；机制缺基于 Raman 张量的微观理论定量拟合。
 **代表作**：1T-TaS₂ c-CDW（本文）；机制上溯金刚石 THz 双光子激发声子（Maehrlein et al., PRL 119, 127402 (2017)）与 FePS₃ 7.5 THz 声子（Nature 636, 609 (2024)）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[层间剪切模]]
+- [[强场驱动]]
+- [[相干声子]]
+- [[相干控制]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

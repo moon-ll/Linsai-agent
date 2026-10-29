@@ -2,9 +2,9 @@
 title: "倾斜Weyl半金属中的高次谐波产生"
 type: "papers"
 created: "2026-10-14T04:59:52Z"
-updated: "2026-10-14T05:01:11Z"
+updated: "2026-10-26T04:56:54Z"
 tags: ["HHG", "Weyl半金属", "TDDFT", "拓扑材料", "强场超快"]
-related: ["DC电流响应", "type-II Weyl半金属", "偶次谐波", "双曲电子袋", "圆偏振选择性", "强场超快", "高次谐波产生"]
+related: ["Berry 曲率", "DC电流响应", "DFT计算", "TDDFT", "Weyl semimetal", "Weyl半金属", "type-II Weyl半金属", "偶次谐波", "半导体Bloch方程", "双曲电子袋", "圆偏振选择性", "强场超快", "高次谐波产生"]
 source_raw: "2022-2205.06616-high-order-harmonic-generations-in-tilted-weyl-semimetals.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -50,17 +50,6 @@ review_status: "pending"
 ## 来源
 - 原始材料：2022-2205.06616-high-order-harmonic-generations-in-tilted-w
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[DC电流响应]]
-- [[type-II Weyl半金属]]
-- [[偶次谐波]]
-- [[双曲电子袋]]
-- [[圆偏振选择性]]
-- [[强场超快]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +69,21 @@ review_status: "pending"
 **适用边界**：摘要级来源，驱动参数/谐波阶次数值未给出；双曲袋与倾斜度是耦合变量（应变/掺杂解耦是实验验证核心难题）；圆偏振选择性的微观起源（Berry 曲率 vs 非对称填充）未判明；温度/散射/多体效应处理程度未披露；实验候选 WTe₂/MoTe₂/LaAlGe/PtSn₄ 为外推联想。
 **代表作**：An et al., arXiv:2205.06616 (2022), High-order harmonic generations in tilted Weyl semimetals
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[DC电流响应]]
+- [[DFT计算]]
+- [[TDDFT]]
+- [[Weyl semimetal]]
+- [[Weyl半金属]]
+- [[type-II Weyl半金属]]
+- [[偶次谐波]]
+- [[半导体Bloch方程]]
+- [[双曲电子袋]]
+- [[圆偏振选择性]]
+- [[强场超快]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

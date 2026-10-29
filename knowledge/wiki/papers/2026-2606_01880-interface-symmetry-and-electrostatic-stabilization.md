@@ -2,9 +2,9 @@
 title: "2026-2606_01880-interface-symmetry-and-electrostatic-stabilization"
 type: "papers"
 created: "2026-08-29T17:55:38Z"
-updated: "2026-09-28T04:59:52Z"
+updated: "2026-10-26T10:58:37Z"
 tags: []
-related: ["Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics", "位移电流", "密度泛函微扰理论", "强场超快", "莫尔超晶格"]
+related: ["Berry 曲率", "Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics", "Rashba自旋劈裂", "TMD异质结", "位移电流", "密度泛函微扰理论", "层间耦合", "强场超快", "强场驱动", "时间反演对称性破缺", "能谷极化", "自旋劈裂", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "非线性光学"]
 source_raw: "2026-2606.01880-interface-symmetry-and-electrostatic-stabilization.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,15 +151,6 @@ Janus MoSSe/WSSe异质双层为林赛固体HHG研究提供了极具前景的新�
 - [arXiv 2606.01880](https://arxiv.org/abs/2606.01880)
 - 导入自 hermes 深度分析（2026-08-08T16:23:45Z）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics]]
-- [[位移电流]]
-- [[密度泛函微扰理论]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -182,3 +173,25 @@ Janus MoSSe/WSSe异质双层为林赛固体HHG研究提供了极具前景的新�
 **适用边界**：未含激子与电子-空穴相互作用（对光学谱与能谷动力学起决定作用）；未做有限温度/声子散射/衬底封装效应；无缺陷、边缘、界面无序的扰动分析；电输运与迁移率预测未经实验验证；Berry 曲率与量子几何响应（非线性霍尔、位移电流）明确留作后续方向。
 **代表作**：本页题录（arXiv 2606.01880，Janus 异质双层应变容限压电学，hermes 深度分析导入）。强场接口：内禀面外偶极（µ 至 0.34 D）永久破反演允许偶阶谐波；平行/反平行构型可作 HHG 界面电场依赖的实验/对照对。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics]]
+- [[Rashba自旋劈裂]]
+- [[TMD异质结]]
+- [[位移电流]]
+- [[密度泛函微扰理论]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[时间反演对称性破缺]]
+- [[能谷极化]]
+- [[自旋劈裂]]
+- [[范德华异质结]]
+- [[莫尔超晶格]]
+- [[谷极化]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

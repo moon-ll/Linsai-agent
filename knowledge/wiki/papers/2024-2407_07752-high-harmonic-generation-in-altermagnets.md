@@ -2,9 +2,9 @@
 title: "2024-2407_07752-high-harmonic-generation-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:51:36Z"
-updated: "2026-09-28T04:58:24Z"
+updated: "2026-10-26T10:56:44Z"
 tags: []
-related: ["2407.07752", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2407.07752", "general-order-parameter-ultrafast-readout-20260727", "quantum metric", "三步模型", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.07752-high-harmonic-generation-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -189,10 +189,17 @@ merged_from: ["wiki/papers/2407.07752.md"]
 
 - [[2407.07752]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[quantum metric]]
 - [[三步模型]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[自旋泵浦]]
 - [[莫尔超晶格]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

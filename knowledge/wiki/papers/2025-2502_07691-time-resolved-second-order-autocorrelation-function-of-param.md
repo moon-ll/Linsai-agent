@@ -2,13 +2,13 @@
 title: "PDC 时间分辨二阶自相关函数测量"
 type: "papers"
 created: "2026-10-04T04:52:14Z"
-updated: "2026-10-04T04:52:14Z"
+updated: "2026-10-24T10:57:24Z"
 tags: ["papers", "parametric-down-conversion", "autocorrelation", "time-magnification", "photon-statistics", "g2-measurement"]
-related: ["BSV-driven-HHG", "heralded-photon", "quantum-correlation", "time-stretch"]
+related: ["BSV-driven-HHG", "general-bsv-driven-hhg-quantum-20260726", "heralded-photon", "quantum-correlation", "time-stretch"]
 source_raw: "2025-2502.07691-time-resolved-second-order-autocorrelation-function-of-param.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -57,14 +57,6 @@ review_status: "pending"
 - arXiv: 2502.07691
 - 蒸馏时间：2026-10-04T04:52:14Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV-driven-HHG]]
-- [[heralded-photon]]
-- [[quantum-correlation]]
-- [[time-stretch]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +73,13 @@ review_status: "pending"
 **适用边界**：heralded 群聚峰是预言还是已观测待正文确认（摘要用'predicts'）；K = (g_int⁽²⁾−1)⁻¹ 来自 PDC Schmidt 模式分解假设（双光束多模纠缠标准形式）——向 HHG 多通道多自由度耦合辐射的移植需自验证；时间放大的带宽-保真度折衷（不同放大倍率下 g⁽²⁾(τ) 失真程度）未给；与 g⁽²⁾(0) ≈ 1+1/K 标准极限的关系（g_int⁽²⁾ 是否为 ⟨:n²:⟩/⟨n⟩² 积分形式）需确认避免误读。
 **代表作**：PDC 时间分辨二阶自相关函数测量（时间放大 + 模式数反演，arXiv:2502.07691，2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-driven-HHG]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[heralded-photon]]
+- [[quantum-correlation]]
+- [[time-stretch]]
+<!-- /linsai-wikilinks -->

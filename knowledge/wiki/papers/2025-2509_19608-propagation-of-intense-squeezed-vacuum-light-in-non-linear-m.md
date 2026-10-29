@@ -2,9 +2,9 @@
 title: "2025-2509_19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m"
 type: "papers"
 created: "2026-09-25T21:03:54Z"
-updated: "2026-09-28T04:59:05Z"
+updated: "2026-10-26T10:57:39Z"
 tags: []
-related: ["强关联体系", "高次谐波产生"]
+related: ["TDSE", "亮压缩真空", "压缩态", "强关联体系", "强场电离", "强场驱动", "量子几何", "阿秒科学", "阿秒脉冲合成", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2509.19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,6 +99,15 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDSE]]
+- [[亮压缩真空]]
+- [[压缩态]]
 - [[强关联体系]]
+- [[强场电离]]
+- [[强场驱动]]
+- [[量子几何]]
+- [[阿秒科学]]
+- [[阿秒脉冲合成]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

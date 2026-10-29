@@ -1,21 +1,17 @@
 ---
-
-
 title: "2026-2608_09127-inverse-problems-in-high-harmonic-generation-a-rank-deficien"
 type: "papers"
 created: "2026-08-29T04:54:02Z"
-updated: "2026-09-26T05:00:27Z"
+updated: "2026-10-24T11:01:24Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "强场驱动", "量子几何"]
 source_raw: "2026-2608.09127-inverse-problems-in-high-harmonic-generation-a-rank-deficien.md"
+growth_stage: "seedling"
+confidence: 0.5
 auto_grown: true
 review_status: "pending"
-growth_stage: "seedling"
 has_fulltext: true
-confidence: 0.5
 digest_level: "fulltext"
-
-
 ---
 
 • # High Fidelity Capture, Reconstruction, and Transfer of Human Demonstrations for Robot-Assisted Bathing
@@ -73,4 +69,28 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：最优秩截断-SVD正则化（Truncated-SVD Regularization with Optimal Rank Selection）
+
+**原理**：将谐波数据反演表述为有限维逆问题 Ax=b，其中前向响应算子 A 综合编码高次谐波谱、条纹或层析数据对偶极振幅与相位的约束。由于探测器的有限带宽、灵敏度以及不同谐波阶次之间的信息冗余，参数空间的有效维数仅随谐波阶次对数增长，表现为可用秩低于名义参数维数；若直接求逆或使用伪逆，小奇异值对应的弱约束方向会显著放大噪声。对 A 作奇异值分解并仅保留前 k_opt 个奇异方向，即可抑制不稳定分量，同时把秩亏问题转化为受控的低维正则化问题。最优秩选择用于在数据拟合能力与逆算子稳定性之间取得平衡，从而实现对条纹谱或层析谱中亚周期偶极动力学及高次谐波发射机制的稳定反演。
+
+**林赛理解**：
+
+该方法在强场 HHG 与磁性课题中的价值，是把“数据越多、参数越多”的直觉改写为“有效独立约束增长很慢”的秩亏图景。高次谐波虽然提供额外的频率采样，但并未同比增加独立结构信息；因此联合反演若不控制秩，会把探测噪声误判为真实的偶极相位、振幅或磁化相关动力学。截断-SVD可作为结构性先验，限定真正可辨识的响应子空间，再与磁性可观测量或对称性约束交叉验证。其核心认知是：提升反演精度不应只追求更高奇异值对应的细节，而应先判断这些方向是否被数据可靠支撑。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 有效参数维数 d_eff | O(log n_h)（无量纲；原文仅给出对数增长关系，未给出比例系数与常数） | 2608.09127 |
+| 谐波阶次 n_h | 1…n_h（阶次；给定原文节选未报告具体阶次上限） | 2608.09127 |
+| 最优截断秩 k_opt | 1…k_opt 个奇异方向（个；k_opt 由最优秩选择确定，原文节选未给出具体数值） | 2608.09127 |
+
+**适用边界**：适用于高次谐波条纹或层析反演中前向响应明显秩亏、弱奇异值会放大噪声且可借助最优秩规则确定截断范围的线性或局部线性逆问题。
+**代表作**：M. Ivanov, J. M. Dahlström, S. Patchkovskii, arXiv:2608.09127 (2026)
+*方法卡回补 2026-10-25*
