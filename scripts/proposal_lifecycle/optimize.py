@@ -2224,6 +2224,15 @@ class OptimizeMixin:
         if _recurrence_block:
             prompt += _recurrence_block
 
+        # v7.2.67: PaperQA2 式证据协议注入——scheme/references/full_review 轮
+        # 把「检索-取证-挂引用」变成写作前置纪律（rationale/content 轮返回
+        # 空串避免 prompt 膨胀；enforcement 既有：critic references 轮三池
+        # 红线 + params 口径校验，本块补生成端源头）。
+        _evidence_block = self._build_evidence_protocol_block(
+            proposal_id, prop_dir, section_key)
+        if _evidence_block:
+            prompt += _evidence_block
+
         # v6.8.18: 注入 agent 分数反馈
         _writer_score_feedback = self._load_agent_score_feedback("writer")
         if _writer_score_feedback:
@@ -2986,6 +2995,197 @@ class OptimizeMixin:
             f"  2. 修复必须覆盖全部受影响位置（全稿 grep 同型表述），不得只改聚焦段\n"
             f"  3. 输出「问题→根因→修复位置清单」对照表，供下轮 critic 逐项核销\n"
         )
+
+    def _build_evidence_protocol_block(
+        self,
+        proposal_id: str,
+        prop_dir: Optional[Path],
+        section_key: str,
+    ) -> str:
+        """v7.2.67: PaperQA2 式证据协议块（写作前置纪律注入，零 LLM）。
+
+        对标 PaperQA2「Paper Search → Gather Evidence → Generate Answer」
+        三段式——每个论断强制挂检索证据的引用。本系统素材断链实证：
+        kb-methods-pack 从不进 writer prompt、2200+ 页知识库对 writer
+        只以 3 页 ×400 字 digest 入场、gap=0 短路后 writer 零新文献。
+        本块把「检索-取证-挂引用」变成写作前置纪律，补生成端源头
+        （enforcement 既有：critic references 轮三池红线 + params 口径校验）。
+
+        证据池探测（存在的才列，路径相对课题目录）：
+          - 02_literature/targeted-research/lit-gap-*.md（mtime 最新 1 份）
+          - 02_literature/reading-notes.md
+          - 02_literature/candidates.bib（或 candidates-*.bib；实际布局中
+            多源检索 BibTeX 副产物落在 targeted-research/ 下，一并回退探测）
+          - 03_method/kb-methods-pack.md
+          - 03_method/method-manual.md
+          - 04_proposal/params.json
+
+        章节适配：
+          - rationale/content → 空串（该两轮以论证结构为主，避免 prompt 膨胀）
+          - scheme → 完整四条纪律 + 方法参数溯源附加要求
+          - references → 完整四条纪律 + 逐字段对照三池誊写附加要求
+          - full_review → 精简版（仅前两条纪律，控骨架轮 prompt 体量）
+          - 证据池全空 → 精简协议（禁新增无出处论断），不抛异常
+
+        零 LLM：纯文件系统探测 + 文本拼装；任何异常 fail-open 返回空串。
+        """
+        try:
+            # 章节适配第一道闸：论证结构为主的章节不注入（避免 prompt 膨胀）
+            if section_key in ("rationale", "content"):
+                return ""
+
+            if prop_dir is None:
+                prop_dir = self._find_proposal_dir(proposal_id)
+            if prop_dir is None or not Path(prop_dir).exists():
+                prop_dir = None
+
+            def _mtime(p: Path) -> float:
+                try:
+                    return p.stat().st_mtime
+                except OSError:
+                    return 0.0
+
+            # 证据池清单：按固定优先级探测，存在的才列
+            sources: List[str] = []
+            if prop_dir is not None:
+                lit_root = prop_dir / "02_literature"
+                lit_dir = lit_root / "targeted-research"
+                # 1) 最新定向检索报告（lit-gap-*.md，取 mtime 最新 1 份）
+                try:
+                    lit_gaps = sorted(
+                        lit_dir.glob("lit-gap-*.md"),
+                        key=_mtime, reverse=True,
+                    )
+                except OSError:
+                    lit_gaps = []
+                if lit_gaps:
+                    try:
+                        sources.append(str(lit_gaps[0].relative_to(prop_dir)))
+                    except ValueError:
+                        sources.append(str(lit_gaps[0]))
+                # 2) 已核实文献阅读笔记
+                if (lit_root / "reading-notes.md").exists():
+                    sources.append("02_literature/reading-notes.md")
+                # 3) 候选文献 BibTeX：candidates.bib 精确名优先，
+                #    回退 candidates-*.bib（02_literature/ 与 targeted-research/
+                #    两处布局都探测，各取最新 1 份）
+                bib_rel = ""
+                if (lit_root / "candidates.bib").exists():
+                    bib_rel = "02_literature/candidates.bib"
+                else:
+                    cands = sorted(
+                        lit_root.glob("candidates-*.bib"),
+                        key=_mtime, reverse=True,
+                    )
+                    if not cands:
+                        cands = sorted(
+                            lit_dir.glob("candidates-*.bib"),
+                            key=_mtime, reverse=True,
+                        )
+                    if cands:
+                        try:
+                            bib_rel = str(cands[0].relative_to(prop_dir))
+                        except ValueError:
+                            bib_rel = str(cands[0])
+                if bib_rel:
+                    sources.append(bib_rel)
+                # 4-6) 方法卡素材包 / 方法学手册 / 数值口径表
+                for rel in (
+                    "03_method/kb-methods-pack.md",
+                    "03_method/method-manual.md",
+                    "04_proposal/params.json",
+                ):
+                    if (prop_dir / rel).exists():
+                        sources.append(rel)
+
+            # 证据池说明表（按路径尾部匹配，供清单行展示）
+            _desc_rules = (
+                ("lit-gap-", "定向检索报告（最新一份）"),
+                ("reading-notes.md", "已核实文献阅读笔记"),
+                ("candidates", "候选文献标准 BibTeX 条目"),
+                ("kb-methods-pack.md", "知识库方法卡素材包"),
+                ("method-manual.md", "课题方法学手册（单一真相源）"),
+                ("params.json", "数值/机制口径表（canonical）"),
+            )
+
+            def _desc(rel: str) -> str:
+                for key, text in _desc_rules:
+                    if key in rel:
+                        return text
+                return "证据源"
+
+            # 证据池全空：精简协议（禁新增无出处论断），不崩
+            if not sources:
+                return (
+                    "\n\n【证据池协议（精简版：当前课题证据池为空，v7.2.67）】\n"
+                    "未检出任何证据池文件（定向检索报告/阅读笔记/BibTeX/"
+                    "方法卡素材包/方法学手册/口径表）。本轮纪律：\n"
+                    "  ① 不得新增无出处支撑的数值/机制表述/方法参数/文献条目；\n"
+                    "  ② 确属方案设定且暂无文献出处的论断，明确标注"
+                    "「方案设定值（待标定）」，\n"
+                    "     不得凭记忆转录文献内容（杜撰红线）。\n"
+                )
+
+            pool_lines = "\n".join(
+                f"  {i}. {rel} —— {_desc(rel)}"
+                for i, rel in enumerate(sources, 1)
+            )
+
+            if section_key == "full_review":
+                # full_review 精简版：只给前两条纪律（控骨架轮 prompt 体量）
+                return (
+                    "\n\n【证据池协议（PaperQA2 式写作前置纪律·精简版，v7.2.67）】\n"
+                    f"课题目录：{prop_dir}\n"
+                    "证据池清单（已确认存在，路径相对课题目录）：\n"
+                    f"{pool_lines}\n"
+                    "核心纪律：\n"
+                    "  ① 写作前必须逐一读取上列存在的证据源；读不到的不得凭印象引用。\n"
+                    "  ② 每个新增数值/机制表述/方法参数必须挂 [N] 引用，且该条目"
+                    "须在证据池中有出处记录；\n"
+                    "     池中无出处的论断要么删除，要么明确标注"
+                    "「方案设定值（待标定）」。\n"
+                )
+
+            # scheme / references / 其余轮：完整四条纪律 + 轮次附加要求
+            if section_key == "scheme":
+                extra = (
+                    "本轮为 scheme 轮附加要求（方法参数溯源）：研究方案涉及的"
+                    "激光参数（波长/脉宽/光强）、材料参数（厚度/带隙/载流子"
+                    "密度）、数值模拟设置（网格/边界/收敛判据）等，必须逐一"
+                    "溯源到证据池（方法卡素材包/方法学手册/检索报告）中的"
+                    "出处记录，无出处的按纪律②处理。\n"
+                )
+            elif section_key == "references":
+                extra = (
+                    "本轮为 references 轮附加要求（逐字段对照三池誊写）：每条"
+                    "文献条目（作者链/标题/期刊/卷期页/DOI/arXiv ID）必须"
+                    "逐字段对照证据池中的 lit-gap 检索结果、candidates "
+                    "BibTeX、reading-notes 三池真实记录誊写；池中无对应记录"
+                    "的条目一律不得写入（宁可少一条，不可编一条）。\n"
+                )
+            else:
+                extra = ""
+
+            return (
+                "\n\n【证据池协议（PaperQA2 式写作前置纪律，v7.2.67）】\n"
+                f"课题目录：{prop_dir}\n"
+                "证据池清单（已确认存在，路径相对课题目录，动笔前逐一读取）：\n"
+                f"{pool_lines}\n"
+                "核心纪律（违反按 rigor 清单③文献支撑真实 critical 计）：\n"
+                "  ① 写作前必须逐一读取上列存在的证据源；读不到的不得凭印象引用。\n"
+                "  ② 每个新增数值/机制表述/方法参数必须挂 [N] 引用，且该条目"
+                "须在证据池中有出处记录；\n"
+                "     池中无出处的论断要么删除，要么明确标注"
+                "「方案设定值（待标定）」。\n"
+                "  ③ 不得从记忆转录文献内容（作者链/标题/期刊/卷期页/DOI/"
+                "参数/结论）——杜撰红线。\n"
+                "  ④ 与 params.json 口径表冲突的表述以 canonical 条目为准，"
+                "不得另立口径。\n"
+                f"{extra}"
+            )
+        except Exception:
+            # fail-open：协议块是纪律增强，任何异常不应阻断 writer 派活
+            return ""
 
 
 # ---------------------------------------------------------------------------
