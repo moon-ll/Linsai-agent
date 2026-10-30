@@ -527,6 +527,14 @@ class OptimizeMixin:
             issues = self._extract_issues(critic_result)
         weakest_dim = self._get_weakest_dimension(dim_scores)
 
+        # v7.2.61: cap 前原始分留痕——四层天花板（表达 ceiling / references
+        # 2 维重算 / 综合分 cap / 锚点绑定）把分数压进 0.74-0.85 窄带，但
+        # score_history 此前只记 cap 后值，原始分只存在于 critic 报告文件。
+        # 补记 score_raw + cap_applied，使验收判据与审计无需重读报告即可
+        # 还原真值（瓶颈诊断 2026-10-30 P0 建议 3）。
+        score_raw = round(float(score_after), 4)
+        cap_applied = []
+
         # v6.8.7: 程序化天花板强制执行——表达质量得分不得超过 AI 检测产出的天花板
         if ai_check and "expression" in dim_scores:
             ceiling = ai_check.get("ceiling", 1.0)
@@ -537,6 +545,7 @@ class OptimizeMixin:
                         f"强制 cap 至 {ceiling:.2f}"
                     )
                 dim_scores["expression"] = ceiling
+                cap_applied.append("expression_ceiling")
                 # 重新计算综合分
                 score_after = self._recalculate_score(dim_scores, project_type)
 
@@ -547,6 +556,7 @@ class OptimizeMixin:
             ref_dims = {k: v for k, v in dim_scores.items() if k in ("rigor", "completeness") and v > 0}
             if ref_dims:
                 score_after = sum(ref_dims.values()) / len(ref_dims)
+                cap_applied.append("references_2d_recalc")
                 if _log:
                     _log.info(f"[{proposal_id}] references 评审专用计分: {score_after:.2f} (dims={ref_dims})")
 
@@ -573,6 +583,7 @@ class OptimizeMixin:
                         f"（AI天花板={ai_ceiling:.2f}），强制 cap"
                     )
                 score_after = overall_ceiling
+                cap_applied.append(f"overall_ceiling:{overall_ceiling:.2f}")
 
         # v6.9.25: 锚点对比结论与评分档位强制绑定——范本锚点成为分数锚
         # v6.9.28: ①移至 references 专用计分之后（原顺序在前者的赋值下被覆盖，
@@ -582,9 +593,12 @@ class OptimizeMixin:
         anchor_conclusion = ""
         if section_key_for_check != "references":
             anchor_conclusion = self._extract_anchor_conclusion(critic_text)
+            _pre_anchor_score = score_after
             score_after = self._apply_anchor_conclusion_binding(
                 proposal_id, critic_text, dim_scores, score_after, project_type
             )
+            if score_after != _pre_anchor_score:
+                cap_applied.append("anchor_binding")
 
         # v6.8.8: 评审报告完整性验证——anti_superficial_review.programmatic_validation
         report_invalid_reason = ""
@@ -637,6 +651,9 @@ class OptimizeMixin:
         prop_state["score_history"].append({
             "round": current_round + 1,
             "score": score_after,
+            # v7.2.61: cap 前原始分与 cap 链留痕（审计与验收判据用）
+            "score_raw": score_raw,
+            "cap_applied": cap_applied,
             "dim_scores": dim_scores,  # P0-2
             "weakest_dim": weakest_dim,  # P0-2
             "focus_section": section_key,  # P1-1

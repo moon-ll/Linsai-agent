@@ -104,6 +104,15 @@ def check_consistency(prop_dir: Path, data: Dict[str, Any]) -> Dict[str, Any]:
                 texts[fname] = f.read_text(encoding="utf-8", errors="ignore")
             except Exception:
                 texts[fname] = ""
+    # v7.2.61: 覆盖面扩展到设想文件——mos2 实证：00_research_idea.md L35
+    # 残留被封禁的「单构型…约一个量级」表述整整未被查出（registry 只扫
+    # 5 个 section 文件）。设想文件与 sections 一样是口径一致性的守护面。
+    idea_file = prop_dir / "00_research_idea.md"
+    if idea_file.exists():
+        try:
+            texts["00_research_idea.md"] = idea_file.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            texts["00_research_idea.md"] = ""
 
     conflicts: List[Dict[str, Any]] = []
     checked = 0

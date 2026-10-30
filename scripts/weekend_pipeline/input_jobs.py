@@ -1396,13 +1396,32 @@ def _write_supplementary_sources(
         existing = load_json(out, default={}) or {}
         merged: List[Dict[str, Any]] = []
         merged_sids = set()
+        merged_fps = set()
         for e in (existing.get("entries") or []) + entries:
-            sid = e.get("source_id", "")
-            if not sid or sid in merged_sids:
+            if not isinstance(e, dict):
                 continue
-            merged_sids.add(sid)
+            sid = e.get("source_id", "")
+            if sid:
+                if sid in merged_sids:
+                    continue
+                merged_sids.add(sid)
+            else:
+                # v7.2.59 BUG-23 修复：无 source_id 的条目来自**其它写方**
+                # （writer 的「引用回录」口径：ref_number/doi/arxiv/
+                # bibliographic_entry），既不能按 source_id 去重，也不能
+                # 丢弃——丢弃即静默丢失检索池元数据（10-30 实测 ssh-weyl
+                # 14 条回录含 16 个 DOI 标识符被吞，其中 14 条参考文献
+                # 失去溯源依据）。退化为按内容指纹去重以保幂等。
+                fp = json.dumps(e, ensure_ascii=False, sort_keys=True)
+                if fp in merged_fps:
+                    continue
+                merged_fps.add(fp)
             merged.append(e)
         cluster_ids = list(existing.get("clusters") or [])
+        # 既有 cluster_id 保留为来源记录（旧文件无 clusters 字段时）
+        prev_cid = existing.get("cluster_id", "")
+        if prev_cid and prev_cid not in cluster_ids:
+            cluster_ids.insert(0, prev_cid)
         cid = cluster.get("cluster_id", "")
         if cid and cid not in cluster_ids:
             cluster_ids.append(cid)
@@ -1412,6 +1431,10 @@ def _write_supplementary_sources(
             "clusters": cluster_ids,
             "entries": merged,
         }
+        # 保留其它写方的顶层字段（如 description 溯源说明）
+        for k, v in existing.items():
+            if k not in payload and k not in ("entries", "cluster_id", "clusters"):
+                payload[k] = v
         save_json(out, payload)
         return True
     except Exception as e:

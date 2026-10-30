@@ -2,9 +2,9 @@
 title: "氦中 shake-up 电离的角分辨时间延迟"
 type: "papers"
 created: "2026-10-29T10:50:45Z"
-updated: "2026-10-29T10:55:07Z"
+updated: "2026-10-29T18:56:07Z"
 tags: ["强场超快光学", "阿秒物理", "RABBITT", "�原子", "shake-up电离"]
-related: ["IR强场", "RABBIT", "RABBITT", "光电子—束缚电子偶极耦合", "强场超快", "时间延迟可加性", "角分辨RABBITT", "角分辨时间延迟", "阿秒延迟测量"]
+related: ["IR强场", "RABBIT", "RABBITT", "光电子—束缚电子偶极耦合", "强场超快", "时间延迟可加性", "角分辨RABBITT", "角分辨时间延迟", "阿秒延迟测量", "阿秒脉冲串"]
 source_raw: "2020-2005.12654-angle-resolved-time-delays-for-shake-up-ionization-of-helium.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -73,6 +73,32 @@ review_status: "pending"
 - 论文：Donsa, Ederer, Pazourek, Burgdoerfer, Brezinova, “Angle-resolved time delays for shake-up ionization of helium” (2020)
 - arXiv：2005.12654
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：角分辨RABBITT（Angle-resolved RABBITT）
+
+**原理**：RABBITT（双光子跃迁干涉重建阿秒拍频）将阿秒脉冲串（奇次谐波）与弱 IR 探测场共同作用于原子：第 2q+1 与 2q+3 次谐波电离的电子路径各吸收/发射一个 IR 光子汇入同一边带，两条量子路径的干涉使边带产率随 XUV–IR 相对延迟以两倍 IR 频率振荡，振荡相位直接给出该跃迁的群延迟（类 Wigner 时间延迟）。角分辨版本进一步按光电子发射角逐角度提取边带振荡相位，得到随角度变化的原子延迟，原则上可分解为 EWS 单光子电离延迟与连续态—连续态跃迁延迟等分项。在氦 shake-up 通道中，出射光电子与高极化率束缚电子在 IR 场中的偶极耦合引入额外的角度依赖相位贡献，使角分辨时间延迟被显著放大，但总延迟仍满足可加性规则、可按分项延迟求和分解。
+
+**林赛理解**：
+
+在我的强场超快/HHG 课题语境中，角分辨 RABBITT 是把阿秒时间信息与电子发射方向绑定起来的标准探针：它允许把总延迟拆解为电离延迟、连续态—连续态延迟与光电子—束缚电子场驱动耦合贡献，从而用电子谱反演多体电子动力学。该文显示耦合放大与可加性可以共存，支持我们在 streaking/RABBITT 方案设计中继续采用分项延迟建模，并把发射角作为识别电子关联机制、区分系统性角度偏差与真实动力学的控制维度；但推广到更强场或其他体系前必须回到完整数据与误差分析。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 研究对象 | 氦原子（He）shake-up 电离通道 | 本文 |
+| 测量方案 | 角分辨 RABBITT（按发射角提取边带干涉相位） | 本文 |
+| 延迟放大机制 | 光电子与高极化率束缚电子在 IR 场中的偶极耦合 | 本文 |
+| 核心观测量 | 角分辨时间延迟（随发射角变化的群延迟） | 本文 |
+| 检验的分解规则 | 时间延迟可加性规则 | 本文 |
+| 定量数值（延迟量级/放大倍数/脉冲参数/角度范围） | 摘要级材料未提供，待全文核验后回补 | 本文 |
+
+**适用边界**：仅适用于弱 XUV+IR 微扰区、以角分辨边带干涉提取群延迟的氦 shake-up 通道分析；其偶极耦合放大与可加性结论只在该文研究的角度与场强条件下验证，未经更强场、更宽角度范围或其他原子/分子体系检验。
+**代表作**：Donsa, Ederer, Pazourek, Burgdoerfer, Brezinova, "Angle-resolved time delays for shake-up ionization of helium", arXiv:2005.12654 (2020)
+*方法卡回补 2026-10-29*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -85,4 +111,5 @@ review_status: "pending"
 - [[角分辨RABBITT]]
 - [[角分辨时间延迟]]
 - [[阿秒延迟测量]]
+- [[阿秒脉冲串]]
 <!-- /linsai-wikilinks -->

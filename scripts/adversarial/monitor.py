@@ -161,7 +161,6 @@ def build_monitor_prompt(
         prev_hint = f"\n【writer 修改前申请书】{prev_draft_path}"
     else:
         prev_hint = ""
-    dim_str = "、".join(f"{k}={v:.2f}" for k, v in dim_scores.items())
     if standards_path is None:
         standards_path = adversarial_governance.STANDARDS_PATH
     standards_rel = str(standards_path.relative_to(adversarial_governance.PROJECT_ROOT))
@@ -184,8 +183,12 @@ def build_monitor_prompt(
         f"【critic 评审报告】{critic_report_path}\n"
         f"【writer 修改后申请书】{current_draft_path}"
         f"{prev_hint}\n\n"
-        f"已知 critic 给出的本轮评分：综合 {score_after:.2f}，维度：{dim_str}\n"
-        f"writer 修改前综合评分：{score_before:.2f}\n\n"
+        # v7.2.61 盲评化：删除「已知 critic 评分 / writer 修改前评分」注入。
+        # 依据：LLM-judge 自偏好/锚定研究（Wataoka 2024 等）+ 实测 monitor
+        # 与 critic 相关性 r≈0——先看 critic 分再打分会引入锚定偏差，破坏
+        # monitor 作为「唯一测得到 cap 之上质量」信号的独立性。
+        f"（盲评模式 v7.2.61：不提供 critic 分数，请完全独立打分，"
+        f"评分口径不设程序天花板约束。）\n\n"
         f"{_skill_block}\n"
         f"请执行：\n"
         f"1. 独立阅读当前申请书，按 NSFC 标准给出本轮聚焦章节的综合评分（0-1）和 4 维度分数。\n"

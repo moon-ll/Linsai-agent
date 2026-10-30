@@ -2,9 +2,9 @@
 title: "Attosecond correlation interferometry"
 type: "papers"
 created: "2026-10-08T04:52:19Z"
-updated: "2026-10-26T10:59:16Z"
+updated: "2026-10-30T10:54:55Z"
 tags: ["阿秒科学", "高次谐波", "量子光学", "压缩真空", "关联测量", "干涉计量", "deepxiv-论文库", "深度解析", "量子光学驱动 HHG / 阿秒量子光学 / 关联阿秒脉冲"]
-related: ["2511.18362", "2604.06707", "Krausz", "RABBIT", "RABBITT", "shot-resolved协方差测量", "三步模型", "亮压缩真空", "偶次谐波干涉", "协方差矩阵", "压缩态", "双模明亮压缩真空驱动HHG", "强场超快", "明亮压缩真空", "量子阿秒科学", "阿秒科学", "阿秒脉冲串", "高次谐波产生"]
+related: ["2511.18362", "2604.06707", "2609.37838", "Krausz", "RABBIT", "RABBITT", "shot-resolved协方差测量", "三步模型", "亮压缩真空", "偶次谐波干涉", "协方差矩阵", "压缩态", "双模明亮压缩真空驱动HHG", "强场超快", "明亮压缩真空", "量子阿秒科学", "阿秒科学", "阿秒脉冲串", "高次谐波产生"]
 source_raw: "2026-2609.37838-attosecond-correlation-interferometry.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -147,6 +147,7 @@ Gap: 光学关联测量已进入 X 射线区 (HBT, ghost imaging) 和飞秒区, 
 
 - [[2511.18362]]
 - [[2604.06707]]
+- [[2609.37838]]
 - [[Krausz]]
 - [[RABBIT]]
 - [[RABBITT]]

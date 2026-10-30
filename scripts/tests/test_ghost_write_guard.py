@@ -169,6 +169,18 @@ class GhostWriteGuardTests(TestSuite):
         for _n, _s in list(WEEKEND_INPUT_ANCHOR_CRONS) + list(WEEKEND_INPUT_NIGHT_CRONS):
             sample_crons.append(_cron(_n, _s, now_iso))
 
+        # v7.2.60 BUG-24 修复：拓扑对账要求样本覆盖 CRON_MANIFEST 全部条目，
+        # 缺一条即先返回 cron_missing，stale 分支永不可达 → 本用例必失败。
+        # 历次同类故障（v6.9.98 周末组 / v7.2.26 补录 / v7.2.57 评审团宿主）
+        # 均因手工补样本漏项；此处改为按清单自动补齐，避免再次漂移。
+        from lifecycle.cron_manifest import CRON_MANIFEST
+        _have = {c["name"] for c in sample_crons}
+        for _n, _spec in CRON_MANIFEST.items():
+            if _n in _have:
+                continue
+            _sched = _spec.get("schedule") or "0 9 * * 1"
+            sample_crons.append(_cron(_n, _sched, now_iso))
+
         captured = {}
 
         def fake_cron_list_profile(profile):

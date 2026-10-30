@@ -1,5 +1,308 @@
 # 变更记录
 
+## v7.2.62 - 2026-10-30 口径统一：申请人无关化设计决策固化（D1）——撤销研究基础章注入提示与 PI 档案机制
+
+> 用户确认：课题库产出申请人无关的研究方案，聚焦课题本身。
+> 该设计自 v6.9.64 scope_exclusion 起即已生效，但 v7.2.61 的三处新内容违反了它。
+
+### 改动一：决策包提示换口径（review_dossier.py）
+
+- v7.2.61 新增的「⚠ 已知共同缺口：研究基础/工作条件章需人工注入——验收时请确认该章已补」
+  改为「ℹ 设计说明：按设计排除（申请人无关化，scope_exclusion v6.9.64）——非缺口，无需注入，验收不检查该章」。
+- 决策包每轮不再向用户催收该章。
+
+### 改动二：PI 档案机制停用（memory/config/pi-profile/）
+
+- v7.2.61 交付物「PI 档案模板（一次填写全课题复用，自动生成研究基础章草稿）」与设计相悖，停用。
+- README.md 顶部加 ⛔ 停用声明；profile.json `_说明` 同步改写。
+- 该机制无代码钩子（grep 零引用，「填完触发生成」仅为 README 承诺），停用无需拆代码。
+- 空模板保留，供未来若用户显式发起真实 NSFC 申报时参考。
+
+### 改动三：设计决策固化（AGENTS.md 新增「核心设计决策」节 D1）
+
+- 课题库申请人无关化写入 AGENTS.md（最高优先级参考），明确：排除章节清单、
+  统一口径（任何组件不得列为缺陷/提示注入/计入验收）、v7.2.61 相悖内容已撤销、
+  未来转向真实申报须用户显式发起。
+
+### 改动四：诊断报告更正（memory/bottleneck-diagnosis-2026-10-30.md）
+
+- 头部加「设计更正」块：本文「研究基础章缺失=最大共同缺口」判定不成立，其余结论不受影响。
+- 5 处行内标注（§1.1 ssh-weyl 行 / 共性 B 类段 / 0-2 建议 / 1-7 建议 / 六问之 6）。
+- 影响：诊断报告的「0 课题通过验收」三死锁归因不变，但「B 类缺口」一项从死锁归因中移除——
+  ssh-weyl 等 5 份「小修后可交」课题距完成比原诊断更近。
+
+### 与既有口径的一致性
+
+- nsfc-standards.json scope_exclusion v6.9.64（不撰写不评审）、proposal_writer.py 六章节结构、
+  optimize.py 范围排除注入、section_hygiene 孤儿章节存档——均与 D1 一致，未改动。
+- feedback-standards.json 的 section 枚举含「研究基础」仅为问题归属字段，无害，未改动。
+
+### 验证
+
+- python3 -m py_compile scripts/review_dossier.py ✓
+- scripts/review_dossier.py --self-check ✓（新判据 6 场景 + 换轨守卫 3 断言 + 端到端）
+- 全库 grep「研究基础」复核：仅剩设计声明/更正标注/合法排除口径，无「缺口/需注入」残留。
+
+## v7.2.61 - 2026-10-30 验收判据换轨第一批：活口径预审 + 账本销账治理 + 盲评化 + 标题回填
+
+> 承接《全链路瓶颈诊断报告》（memory/bottleneck-diagnosis-2026-10-30.md）定案 2
+> 灰度第一批。核心目标：终结「3 个月 0 验收通过」的死锁——瓶颈不在写作端，
+> 在「评分不可信不可达 + 账本不销账 + 人工通道死代码」。
+
+### 改动一：预审换轨 monitor 活口径（review_dossier.py）
+
+- `compute_pre_review`：monitor_history 末条 `high_issues_after` 为活口径主锚
+  ——活口径 ≥3 才 reject，1-2 为 attention，0 且 monitor ≥0.80 + 可执行性
+  ≥0.75 才 approve_lean。账本（open_critical_issues）降级为参考明细。
+- 依据：ssh-weyl monitor 0.91/可执行性 0.88，账本挂 14+1 条陈账（修复经
+  评审团/R9 处置等渠道绕过 critic 轮，round_resolved 永不更新），旧规则
+  按陈账判 reject_lean → can_adopt 恒 False → 一键采纳上线以来零触发。
+- 无 monitor 活口径的老课题走原账本规则（含 critical 判 reject 补强）。
+- **can_adopt 守卫换轨**：approve_lean + monitor ≥0.80 + 可执行性 ≥0.75
+  （旧 0.85 分数线退役——四层 cap 下数学不可达，P0-2 实证 213 轮 ≥0.86 为 0 次）。
+- 决策包新增：未解决问题 Top8 明细表（级别/章节/轮次/描述）、账本 vs
+  活口径差异说明、研究基础章人工注入提示。
+
+### 改动二：quality_warning 无限追加修复（executor.py + review_dossier.py）
+
+- 守卫警告改覆盖式（保留非守卫历史行 + 本轮最新结果，整行去重）——旧版
+  12 次 writer job 堆 24 行重复，决策包全量粘贴后用户看到同两行警告 ×12。
+- 决策包渲染层二次去重；存量 11 课题 state 内重复行一次性清理。
+
+### 改动三：score_raw / cap_applied 留痕（optimize.py）
+
+- score_history 每条补记 cap 前原始分与 cap 链（expression_ceiling /
+  references_2d_recalc / overall_ceiling:x.xx / anchor_binding）——此前
+  原始分只存在于 critic 报告文件，审计需逐份重读。
+
+### 改动四：monitor 盲评化（adversarial/monitor.py）
+
+- prompt 删除「已知 critic 评分 / writer 修改前评分」注入——LLM-judge
+  自偏好研究（Wataoka 2024）+ 实测 monitor-critic 相关性 r≈0 证明先看
+  critic 分再打分引入锚定偏差，破坏 monitor 作为唯一 cap 之上信号的独立性。
+
+### 改动五：标题提取器三层兜底 + 存量回填（metadata.py）
+
+- 提取顺序：draft 整行加粗（修正：旧版任何 ** 开头行都当标题，正文段首
+  加粗会污染——回填实测 4 课题被污染后已清理）→ idea-dossier「立项
+  决策包 · X」→ research_idea「## 标题」→ brief 课题名称。
+- 提取成功且 state.title 为空时回写 state。存量回填：10/11 活跃课题
+  title=None → 全部就位（attosecond 69 天占位符终结）。
+
+### 改动六：params_registry 覆盖面扩展（lifecycle/params_registry.py）
+
+- 口径一致性 grep 从 5 个 section 文件扩到 00_research_idea.md——mos2
+  实证 idea 文件残留被封禁表述而 registry 查不到。
+
+### 改动七：Web review-adopt 守卫同步（web_routes_system.py）
+
+- state 决策包摘要补存 monitor_score / executability_score（缺字段会致
+  守卫恒 False）；旧摘要缺字段时现场重生成再判；文案同步新门槛。
+
+### 内容修复：ssh-weyl（唯一 pending_review 课题）
+
+- scheme.md L11 与 full_review.md L29 引用错挂 [21,30] → [20,29]
+  （[20]=You ZnO 各向异性 / [29]=Jessen HHG-PL，[21]=Ciappina 综述 /
+  [30]=McPherson 气相 1987 均错）。
+- [9] Bauer & Hansen 作者序经 APS 官方核验**正确不修**（外部检索实证
+  Bauer 一作，纠正精读 agent 的误报）。
+- 决策包按新判据重生成：reject_lean → attention（活口径高危 2，账本
+  15 条陈账明细披露）。
+
+### 交付物
+
+- PI 档案模板：memory/config/pi-profile/{README.md,profile.json}——
+  研究基础章「一次填写全课题复用」的载体（11/11 课题共同 B 类缺口）。
+
+### 验证
+
+- review_dossier --self-check ✓（新判据 6 场景 + 换轨守卫 3 断言 + 端到端）
+- 受影响测试套件：test_panel_auto_adopt / test_auto_acceptance /
+  test_acceptance_line_promotion（24/24）/ test_params_registry（24/24）/
+  test_quality_ceiling_convergence（16/16）/ test_monitor_cron_stale ✓
+- python3 -m py_compile scripts/*.py 全绿；全量 --module 回归见提交附注。
+
+## v7.2.60 - 2026-10-30 BUG-24 修复：cron 拓扑对账与测试样本漂移致 stale 分支永不可达
+
+> 承接 healthcheck v68 轮第一层基线核对（self_test 失败族归因）发现的
+> 回归缺陷——v7.2.57 引入 cron 清单条目后，测试样本未同步。
+
+### 根因
+
+`lifecycle_monitor._check_cron_status()` 的执行顺序是**先拓扑对账、
+后 stale 检测**：
+
+1. `validate_cron_topology(crons)` 对照 `CRON_MANIFEST` 逐条对账，
+   任一条目缺失即返回 `{"type": "cron_missing", ...}` 并**提前返回**；
+2. 仅当拓扑零漂移时，才继续走 stale 陈旧度检测分支。
+
+`scripts/tests/test_ghost_write_guard.py::_test_cron_stale_field_name_compat`
+的 cron 样本是**手工枚举**的硬编码列表。v7.2.57（commit `aeb4d976`）把
+`lc-panel-review` 加入 `CRON_MANIFEST`（清单 22 → 23 条），但未同步该
+测试样本 → 样本覆盖缺口 → 拓扑对账先返回 `cron_missing` → stale 分支
+永不可达 → 用例必失败。
+
+**这不是 flaky，是确定性回归**：与「全量运行顺序污染」无关，单跑同样失败。
+
+### 归因证据（独立复核脚本，非复用提交者逻辑）
+
+```
+manifest 条目数 = 23
+测试样本 cron 数 = 23
+样本缺失的 manifest 条目 = ['lc-panel-review']
+
+问① 现状（不修改任何文件）
+  _check_cron_status() → type=cron_missing
+  message=生命周期 cron 缺失: lc-panel-review
+  断言「应为 cron_stale」→ ✗ 失败（与全量实测一致）
+
+问② 反向断言（临时从 CRON_MANIFEST 移除 lc-panel-review）
+  _check_cron_status() → type=cron_stale
+  stale=['lc-micro-scheduler (8h 未执行)']
+  断言「应为 cron_stale」→ ✓ 转绿（确认为 manifest/样本不同步所致）
+
+问③ 归因核对
+  aeb4d976^ 中含 'lc-panel-review'：否
+  aeb4d976  中含 'lc-panel-review'：否 ← 清单条目由 constants 动态注册
+  aeb4d976  中测试样本含 'lc-panel-review'：否
+  v7.2.57 之前：manifest 全部条目均被样本覆盖 → 无 cron_missing → 用例通过
+```
+
+同族故障史（同一根因，已三次复发）：
+
+| 版本 | 触发 | 修复方式 |
+|------|------|----------|
+| v6.9.98 | 周末输入链多轮化 cron 组入册 | 手工补样本 |
+| v7.2.26 | 补录 cron 清单条目 | 手工补样本 |
+| v7.2.57 | 评审团宿主 `lc-panel-review` 入册 | **漏补 → 本缺陷** |
+
+### 修复
+
+不再手工枚举样本，改为**按 `CRON_MANIFEST` 自动补齐缺口**：
+
+```python
+from lifecycle.cron_manifest import CRON_MANIFEST
+_have = {c["name"] for c in sample_crons}
+for _n, _spec in CRON_MANIFEST.items():
+    if _n in _have:
+        continue
+    _sched = _spec.get("schedule") or "0 9 * * 1"
+    sample_crons.append(_cron(_n, _sched, now_iso))
+```
+
+后续任何 cron 清单增删都无需再改本测试——结构性消除复发路径。
+
+### 验证
+
+- 修复后全量回归 **2728/2732**（修复前 2727/2732，**+1 通过、0 新增失败**）
+- 剩余 4 项失败为预存族：think-only ×3 + token 冗余 ×1（与本改动无关，
+  与 v7.2.57 CHANGELOG 记录口径一致）
+- **反向断言转红**：临时移除修复 → 该用例复现失败（2727/2732，
+  `✗ 幽灵写入与 cron 字段兼容测试`）→ 恢复修复 → 全绿
+- 定向复验：样本条数 24 / manifest 23 条 / 覆盖缺口 `[]` →
+  `_check_cron_status()` 返回 `cron_stale` 且 stale 含 `lc-micro-scheduler`
+
+### 影响面
+
+- 仅测试代码，**不触及任何生产路径**（`lifecycle_monitor` / `cron_manifest`
+  未改动）
+- 该用例此前持续失败，会掩盖「cron 字段名兼容」这一真实保护能力的失效信号
+
+## v7.2.59 - 2026-10-30 BUG-23 修复：同日同课题「其它写方」条目被合并逻辑丢弃
+
+> 承接 healthcheck v68 轮代码变更轮复核（v7.2.57 / v7.2.58 全路径追踪
+> + 存量深扫）发现的检索池静默数据丢失缺陷。
+
+### 根因
+
+v7.2.58（BUG-22）把 `_write_supplementary_sources` 从「整文件覆盖」改为
+「读旧文件 → 按 `source_id` 去重合并 → 整文件回写」。但该实现**丢弃所有
+没有 `source_id` 的条目**：
+
+```python
+sid = e.get("source_id", "")
+if not sid or sid in merged_sids:
+    continue        # ← 无 source_id 的条目在此被静默丢弃
+```
+
+而 `supplementary-sources-{date}.json` 并非周末流水线的**独占**文件——
+**同一课题同一天**还有第二个写方：writer 的「引用回录」（依据 critic
+意见把已核真的文献元数据回录检索池）。该口径条目 schema 为
+`ref_number / doi / arxiv / title / bibliographic_entry`，**没有
+`source_id`**（它不是簇成员，不是检索池语料条目）。
+
+### 触发场景（可构造，且今晚即会触发）
+
+1. writer 在 references 轮回录元数据 → 写入当日
+   `supplementary-sources-2026-10-30.json`（无 `source_id` 条目）
+2. `lc-weekend-worker`（`*/20 * * * 6,0`）或 `lc-weekend-input-n1`
+   在 `2026-10-31T00:00 / 00:30`（BJT）触发 `cluster_assign` 的
+   orphan-route 直连通道 → 同课题同日写同一文件名
+3. 合并逻辑把步骤 1 的全部条目丢弃 → **检索池元数据静默丢失**
+
+**生产实证**（ssh-weyl 课题，第 8 轮 references 修订）：
+
+```
+research_proposals/pending_review/general-ssh-weyl-20260920/
+  02_literature/supplementary-sources-2026-10-30.json
+  → entries=14，全部无 source_id（ref_number/doi/arxiv/bibliographic_entry）
+  → 含 16 个 DOI/arXiv 标识符
+```
+
+全库 64 个 supplementary 文件中，**仅此 1 个**为其它写方口径（其余 63
+个均为流水线 `source_id` 口径）——即该文件正是本缺陷的待触发靶点。
+
+**独立复现**（隔离目录 + 真实生产 schema + 真实挂载函数）：
+
+```
+STEP1 agent file entries = 5
+STEP2 after pipeline write: entries = 2
+  agent entries survived = 0        ← 5 条全丢
+  pipeline entries present = 2
+结论: ❌ 丢失 5 条（16 个 DOI 标识符）
+```
+
+**检索池影响实测**（以 ssh-weyl 真实目录为准，覆盖前后对比）：
+
+```
+检索池标识符: 现状=198 覆盖后=182 丢失=16
+受影响参考文献编号: [2,3,4,10,20,24,26,28,29,30,31,32,34,35] 共 14 条
+```
+
+这 14 条正是 `05_review/critic-round-8-references.md` 中 critic 要求
+「回录检索池补溯源链」的条目——即**回录动作本身会被吞掉**，导致下一轮
+来源校验（`_collect_reference_ids` 可信池）把它们误判为「凭记忆引用 /
+虚构风险」，重复触发本轮 critic 的同一问题。
+
+### 修复
+
+`_write_supplementary_sources` 的合并逻辑改为**双通道去重**：
+
+- 有 `source_id` → 按 `source_id` 去重（v7.2.58 语义不变）
+- 无 `source_id`（其它写方口径）→ **保留**，按条目内容指纹
+  （`json.dumps(sort_keys=True)`）去重以保幂等，不再丢弃
+- 顶层字段保留：其它写方的 `description`（溯源说明）等字段透传
+- `cluster_id` 兼容：旧文件无 `clusters` 字段时，其 `cluster_id` 保留
+  为首个来源记录
+
+### 影响面
+
+- **本缺陷已处于待触发状态**：ssh-weyl 的 14 条回录条目当前仍在磁盘
+  （尚未被覆盖），今晚 `lc-weekend-worker` 触发即会触发（orphan 池中
+  对 ssh-weyl 可路由条目实测 12 条，阈值 0.25 + 方向闸通过）
+- 历史生产数据未发生丢失（审计 64 个文件：**同日同课题多写方落盘
+  仅 1 例**，即 ssh-weyl 当日；无「已被覆盖」的既成事实）
+- 修复后合并结果 7 条（5 条其它写方 + 2 条流水线），标识符 0 丢失
+
+### 验证
+
+- `test_orphan_route` 新增 §6 BUG-23 回归用例（其它写方 5 条必须保留
+  + 流水线 2 条必须保留 + 总数 7 + `description` 透传 + 重复写入幂等）
+- **反向断言**：临时还原 v7.2.58 丢弃行为 → 新用例转红 **3 项**
+  （期望 5 实际 0 / 期望 7 实际 2 / 期望 7 实际 2），恢复修复 → 全绿
+- 定向复现脚本复验：覆盖后 entries=7，agent 条目存活 5/5，
+  `clusters=['references-round8-recall-2026-10-30','orphan-route-2026-10-30']`
+
 ## v7.2.58 - 2026-10-30 BUG-22 修复：同日多次挂载补充信息源被整文件覆盖
 
 > 承接 healthcheck v67 轮代码变更轮复核（v7.2.56 / v7.2.57 全路径

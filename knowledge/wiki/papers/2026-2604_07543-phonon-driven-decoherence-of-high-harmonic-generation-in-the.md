@@ -2,9 +2,9 @@
 title: "2026-2604_07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the"
 type: "papers"
 created: "2026-08-29T03:54:32Z"
-updated: "2026-10-26T04:58:24Z"
+updated: "2026-10-30T04:55:37Z"
 tags: ["深度解析", "高次谐波"]
-related: ["Berry 曲率", "Mott绝缘体", "Phonon-driven decoherence of high-harmonic generation in the solid-state", "TDDFT", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "强场超快光谱", "强场驱动", "相位匹配", "相干声子", "相干控制", "能谷电子学", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.07543", "Berry 曲率", "Mott绝缘体", "Phonon-driven decoherence of high-harmonic generation in the solid-state", "TDDFT", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "强场超快光谱", "强场驱动", "相位匹配", "相干声子", "相干控制", "能谷电子学", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -152,6 +152,7 @@ merged_from: ["wiki/papers/2604.07543.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.07543]]
 - [[Berry 曲率]]
 - [[Mott绝缘体]]
 - [[Phonon-driven decoherence of high-harmonic generation in the solid-state]]

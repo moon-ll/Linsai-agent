@@ -67,6 +67,17 @@ APPROVE_SCORE_GATE = 0.85
 注意：自动达标晋级门槛（DEFAULT_SCORE_THRESHOLD）为 0.90，达到即自动
 晋级；0.85 是"人工可快速采纳"的宽松线，低于它的任何课题都值得细读。"""
 
+# v7.2.61 判据换轨（瓶颈诊断 2026-10-30 定案 2 灰度）：绝对分数线从
+# 一键采纳守卫退役，改为「问题活口径 + monitor 独立分 + 可执行性」双门。
+# 依据：0.9 免检线 3 个月 0 触发（四层 cap 下数学不可达）、账本
+# open_critical_issues 修复不销账（ssh-weyl monitor 0.91 被陈账判
+# reject_lean）、monitor 与 critic 相关性 r≈0。
+MONITOR_ADOPT_GATE = 0.80
+"""一键采纳的 monitor 独立分门槛（活口径信号，不受程序 cap）。"""
+
+EXECUTABILITY_ADOPT_GATE = 0.75
+"""一键采纳的可执行性门槛（monitor v7.2.0 口径：≥0.75 表示可直接执行）。"""
+
 REJECT_SCORE_GATE = 0.75
 """预审退回线：最新评分低于此值直接建议 reject_lean。"""
 
@@ -97,7 +108,23 @@ def compute_pre_review(
 ) -> Dict[str, Any]:
     """规则预审：approve_lean / attention / reject_lean + 依据。
 
-    判定顺序（先命中先返回）：
+    v7.2.61 判据换轨（灰度第一批）：**monitor 活口径优先**。
+
+    背景：账本 open_critical_issues 只在 critic 轮维护——评审团/manual
+    修订/R9 处置等修复渠道绕过 critic 轮，修复不销账（实测 ssh-weyl
+    monitor 活口径高危 2、账本挂 14+1 条全部陈账，预审被陈账误判
+    reject_lean）。故当 monitor_history 存在时，以 monitor 末条
+    high_issues_after 为活口径主锚，账本降级为参考明细（供人工核验）。
+
+    判定顺序（monitor 活口径存在时）：
+      1. 活口径高危 >= 3 → reject_lean
+      2. 活口径高危 1-2 → attention（附账本差异说明）
+      3. 存在近 2 轮内未销账 critical → attention（保守）
+      4. monitor 独立分 >= 0.80 且可执行性 >= 0.75 且活口径高危 0
+         → approve_lean
+      5. 其余 → attention
+
+    无 monitor 活口径时回退旧账本规则（先命中先返回）：
       1. 存在未解决高危问题 → reject_lean
       2. 通过模块数 <= 2 → reject_lean
       3. 无 monitor 评分 → attention
@@ -118,6 +145,7 @@ def compute_pre_review(
         if isinstance(i, dict) and not i.get("stale") and not i.get("round_resolved")
     ]
     high_issues = [i for i in unresolved if str(i.get("severity", "")) == "high"]
+    critical_issues = [i for i in unresolved if str(i.get("severity", "")) == "critical"]
     last_score = prop_state.get("last_monitor_score")
     if last_score is None and history:
         # v6.10.27: 回退取最近一条章节 4 维口径分（排除 references 2 维
@@ -128,17 +156,40 @@ def compute_pre_review(
                 last_score = h.get("score")
                 break
 
+    # v7.2.61: monitor 活口径（末条 monitor_history）
+    monitor_hist = prop_state.get("monitor_history") or []
+    last_mon = (
+        monitor_hist[-1]
+        if monitor_hist and isinstance(monitor_hist[-1], dict)
+        else {}
+    )
+    live_high = last_mon.get("high_issues_after")
+    live_high = int(live_high) if isinstance(live_high, (int, float)) else None
+    monitor_exec = last_mon.get("executability_score")
+    monitor_exec = float(monitor_exec) if isinstance(monitor_exec, (int, float)) else None
+    rounds = int(prop_state.get("optimization_rounds", 0) or 0)
+    recent_critical = [
+        i
+        for i in critical_issues
+        if (i.get("last_seen_round") or 0) >= rounds - 1
+    ]
+
     metrics = {
         "passed_modules": passed_count,
         "total_modules": len(SECTION_ORDER),
         "unresolved_issues": len(unresolved),
         "high_issues": len(high_issues),
+        "critical_issues": len(critical_issues),
         "last_score": last_score,
         "quality_warning": prop_state.get("quality_warning"),
-        "rounds": prop_state.get("optimization_rounds", 0),
+        "rounds": rounds,
         # v6.10.3 F2: 晋级方式标注——escape_* 为逃生阀晋级（非真达标），
         # all_sections_passed 为全模块对抗胜利晋级。决策包据此提示人工。
         "promotion_kind": prop_state.get("promotion_kind", ""),
+        # v7.2.61: 活口径信号（供前端/审计区分账本口径与 monitor 口径）
+        "live_high": live_high,
+        "live_high_round": last_mon.get("round"),
+        "monitor_executability": monitor_exec,
     }
 
     _PROMOTION_KIND_CN = {
@@ -156,50 +207,137 @@ def compute_pre_review(
         # 逃生阀晋级时把晋级方式写进 reasons 首位（不改 verdict 规则，
         # 仅为人工提供"这不是达标晋级"的显式信号）
         reasons.insert(0, f"晋级方式：{_PROMOTION_KIND_CN[_pk]}")
-    if high_issues:
-        verdict = VERDICT_REJECT
-        reasons.append(f"存在 {len(high_issues)} 个未解决高危问题")
-    elif passed_count <= 2:
-        verdict = VERDICT_REJECT
-        reasons.append(f"仅通过 {passed_count}/{len(SECTION_ORDER)} 模块")
-    elif last_score is None:
-        verdict = VERDICT_ATTENTION
-        reasons.append("缺少 monitor 独立评分")
-    elif prop_state.get("quality_warning"):
-        verdict = VERDICT_ATTENTION
-        reasons.append(f"带质量警告晋级：{prop_state['quality_warning'][:80]}")
-    elif float(last_score) < reject_gate:
-        verdict = VERDICT_REJECT
-        reasons.append(f"最新评分 {float(last_score):.2f} 低于门槛 {reject_gate}")
-    elif (
-        passed_count == len(SECTION_ORDER)
-        and not unresolved
-        and float(last_score) >= approve_gate
-    ):
-        verdict = VERDICT_APPROVE
-        reasons.append(
-            f"5/5 模块通过，无未解决问题，评分 {float(last_score):.2f} >= {approve_gate}"
-        )
-    else:
-        verdict = VERDICT_ATTENTION
-        reasons.append(
-            f"通过 {passed_count}/{len(SECTION_ORDER)} 模块，"
-            f"评分 {float(last_score):.2f}，需人工裁量"
-        )
 
+    if live_high is not None:
+        # v7.2.61 主路径：monitor 活口径优先
+        if live_high >= 3:
+            verdict = VERDICT_REJECT
+            reasons.append(
+                f"monitor 活口径高危 {live_high}（R{last_mon.get('round', '?')}）"
+            )
+        elif live_high >= 1:
+            verdict = VERDICT_ATTENTION
+            reasons.append(
+                f"monitor 活口径高危 {live_high}（R{last_mon.get('round', '?')}），需人工裁量"
+            )
+        elif recent_critical:
+            verdict = VERDICT_ATTENTION
+            reasons.append(
+                f"活口径高危 0，但账本存在近 2 轮内 critical "
+                f"{len(recent_critical)} 条未销账，保守转人工核验"
+            )
+        elif critical_issues:
+            verdict = VERDICT_ATTENTION
+            reasons.append(
+                f"活口径高危 0，但账本存在陈年 critical {len(critical_issues)} 条，请人工核验明细"
+            )
+        else:
+            _mon_ok = last_score is not None and float(last_score) >= MONITOR_ADOPT_GATE
+            _exec_ok = monitor_exec is not None and monitor_exec >= EXECUTABILITY_ADOPT_GATE
+            if _mon_ok and _exec_ok:
+                verdict = VERDICT_APPROVE
+                reasons.append(
+                    f"活口径高危 0，monitor 独立分 {float(last_score):.2f} ≥ "
+                    f"{MONITOR_ADOPT_GATE}，可执行性 {monitor_exec:.2f} ≥ "
+                    f"{EXECUTABILITY_ADOPT_GATE}"
+                )
+            else:
+                verdict = VERDICT_ATTENTION
+                _why = []
+                if not _mon_ok:
+                    _why.append(
+                        f"monitor 独立分 {float(last_score):.2f} < {MONITOR_ADOPT_GATE}"
+                        if last_score is not None
+                        else "缺少 monitor 独立分"
+                    )
+                if not _exec_ok:
+                    _why.append(
+                        f"可执行性 {monitor_exec:.2f} < {EXECUTABILITY_ADOPT_GATE}"
+                        if monitor_exec is not None
+                        else "缺少可执行性评分"
+                    )
+                reasons.append("活口径高危 0，但" + "、".join(_why))
+        if len(unresolved) > (live_high or 0) + 2:
+            reasons.append(
+                f"账本未销账 {len(unresolved)} 条（high {len(high_issues)} + "
+                f"critical {len(critical_issues)}）——多为评审团/人工修订等修复"
+                "渠道绕过 critic 轮所致，明细见下表，请以 monitor 活口径为准复核"
+            )
+    else:
+        # 回退路径：无 monitor 活口径（老课题/monitor 缺失）——沿用旧账本规则
+        if high_issues:
+            verdict = VERDICT_REJECT
+            reasons.append(f"存在 {len(high_issues)} 个未解决高危问题")
+        elif critical_issues:
+            verdict = VERDICT_REJECT
+            reasons.append(f"存在 {len(critical_issues)} 个未解决 critical 问题")
+        elif passed_count <= 2:
+            verdict = VERDICT_REJECT
+            reasons.append(f"仅通过 {passed_count}/{len(SECTION_ORDER)} 模块")
+        elif last_score is None:
+            verdict = VERDICT_ATTENTION
+            reasons.append("缺少 monitor 独立评分")
+        elif prop_state.get("quality_warning"):
+            verdict = VERDICT_ATTENTION
+            reasons.append(f"带质量警告晋级：{prop_state['quality_warning'][:80]}")
+        elif float(last_score) < reject_gate:
+            verdict = VERDICT_REJECT
+            reasons.append(f"最新评分 {float(last_score):.2f} 低于门槛 {reject_gate}")
+        elif (
+            passed_count == len(SECTION_ORDER)
+            and not unresolved
+            and float(last_score) >= approve_gate
+        ):
+            verdict = VERDICT_APPROVE
+            reasons.append(
+                f"5/5 模块通过，无未解决问题，评分 {float(last_score):.2f} >= {approve_gate}"
+            )
+        else:
+            verdict = VERDICT_ATTENTION
+            reasons.append(
+                f"通过 {passed_count}/{len(SECTION_ORDER)} 模块，"
+                f"评分 {float(last_score):.2f}，需人工裁量"
+            )
+
+    metrics["unresolved_detail"] = [
+        {
+            "severity": str(i.get("severity", "")),
+            "section": str(i.get("section", "")),
+            "last_seen_round": i.get("last_seen_round"),
+            "description": (i.get("description") or "")[:120],
+        }
+        for i in unresolved[:8]
+    ]
     return {"verdict": verdict, "reasons": reasons, "metrics": metrics}
 
 
 def can_adopt_pre_review(dossier: Optional[Dict[str, Any]]) -> bool:
-    """一键采纳守卫：决策包存在、预审 approve_lean、分数达标。"""
+    """一键采纳守卫（v7.2.61 换轨）。
+
+    旧门：approve_lean 且 last_score >= 0.85（分数制）——上线以来零触发
+    （死代码），因 0.85+ 分被程序 cap 结构性锁死。
+    新门：approve_lean 且 monitor 独立分 >= 0.80 且可执行性 >= 0.75
+    （活口径双门，与 compute_pre_review 主路径一致）。
+    """
     if not dossier:
         return False
     if dossier.get("pre_review_verdict") != VERDICT_APPROVE:
         return False
+    monitor_score = dossier.get("monitor_score", dossier.get("last_score"))
     try:
-        return float(dossier.get("last_score") or 0.0) >= APPROVE_SCORE_GATE
+        monitor_score = float(monitor_score or 0.0)
     except (TypeError, ValueError):
         return False
+    if monitor_score < MONITOR_ADOPT_GATE:
+        return False
+    exec_score = dossier.get("executability_score")
+    if exec_score is None:
+        return False
+    try:
+        exec_score = float(exec_score)
+    except (TypeError, ValueError):
+        return False
+    return exec_score >= EXECUTABILITY_ADOPT_GATE
 
 
 # ---------------------------------------------------------------------------
@@ -286,14 +424,18 @@ def generate_review_dossier(
             "pre_review_verdict": pre["verdict"],
             "pre_review_reasons": pre["reasons"],
             "last_score": pre["metrics"]["last_score"],
+            # v7.2.61: 活口径双门字段（can_adopt_pre_review 消费）
+            "monitor_score": pre["metrics"]["last_score"],
+            "executability_score": pre["metrics"].get("monitor_executability"),
             "metrics": pre["metrics"],
             "diff": diff,
             "references": refs_summary,
-            "can_adopt": (
-                pre["verdict"] == VERDICT_APPROVE
-                and pre["metrics"]["last_score"] is not None
-                and float(pre["metrics"]["last_score"]) >= APPROVE_SCORE_GATE
-            ),
+            "can_adopt": can_adopt_pre_review({
+                "pre_review_verdict": pre["verdict"],
+                "last_score": pre["metrics"]["last_score"],
+                "monitor_score": pre["metrics"]["last_score"],
+                "executability_score": pre["metrics"].get("monitor_executability"),
+            }),
         }
 
         md_path = _write_dossier_markdown(prop_dir, dossier, prop_state, history, refs_summary)
@@ -343,7 +485,8 @@ def _write_dossier_markdown(
     if dossier["can_adopt"]:
         lines.append("")
         lines.append(
-            f"> 分数 {float(dossier['last_score']):.2f} ≥ {APPROVE_SCORE_GATE}，"
+            f"> monitor 独立分 {float(dossier['last_score']):.2f} ≥ {MONITOR_ADOPT_GATE}，"
+            f"可执行性 ≥ {EXECUTABILITY_ADOPT_GATE}，活口径高危 0——"
             "支持控制台「一键采纳预审」。"
         )
     lines.append("")
@@ -366,6 +509,41 @@ def _write_dossier_markdown(
     lines.append(
         f"通过 **{m['passed_modules']}/{m['total_modules']}** · 未解决问题 "
         f"**{m['unresolved_issues']}**（高危 {m['high_issues']}）"
+        + (
+            f" · monitor 活口径高危 **{m['live_high']}**（R{m.get('live_high_round', '?')}）"
+            if m.get("live_high") is not None
+            else ""
+        )
+    )
+    # v7.2.61: 未解决问题明细（此前只有计数无明细——用户无从判断"高危"
+    # 是学术错误还是风格债，30 分钟决策不可能完成）
+    detail = m.get("unresolved_detail") or []
+    if detail:
+        lines.append("")
+        lines.append("### 未解决问题明细（Top8，请逐条核验是否已被后续修复）")
+        lines.append("")
+        lines.append("| 级别 | 章节 | 最近轮 | 描述 |")
+        lines.append("|---|---|---|---|")
+        for it in detail:
+            desc = str(it.get("description", "")).replace("|", "\\|")
+            lines.append(
+                f"| {it.get('severity', '?')} | {it.get('section', '?')} | "
+                f"R{it.get('last_seen_round', '?')} | {desc} |"
+            )
+        if m.get("live_high") is not None and m.get("live_high") < m.get("high_issues", 0):
+            lines.append("")
+            lines.append(
+                "> 注：monitor 活口径高危数低于账本计数——账本条目可能已被"
+                "评审团/人工修订修复但未销账，请以正文实际情况为准。"
+            )
+    # v7.2.62: 申请人无关化设计声明（替代 v7.2.61 的「缺口提示」口径）
+    # 用户设计决策（与 nsfc-standards.json scope_exclusion v6.9.64 一致）：
+    # 课题库产出申请人无关的研究方案，研究基础/工作条件章按设计排除，
+    # 不列为缺陷、不提示注入、不计入验收完整性判据。
+    lines.append("")
+    lines.append(
+        "> ℹ 设计说明：研究基础/工作条件章按设计排除（申请人无关化，"
+        "scope_exclusion v6.9.64）——非缺口，无需注入，验收不检查该章。"
     )
     lines.append("")
     lines.append("## 分数曲线")
@@ -403,10 +581,19 @@ def _write_dossier_markdown(
         lines.append("- 无 references 校验记录")
     warning = prop_state.get("quality_warning")
     if warning:
+        # v7.2.61: 渲染前整行去重——旧版 executor 无限追加导致同两行守卫
+        # 警告在决策包里重复 12 遍（ssh-weyl 实测）
+        _seen_lines: set = set()
+        _deduped: List[str] = []
+        for ln in str(warning).splitlines():
+            if ln.strip() and ln not in _seen_lines:
+                _seen_lines.add(ln)
+                _deduped.append(ln)
         lines.append("")
         lines.append("## 质量警告")
         lines.append("")
-        lines.append(f"> {warning}")
+        for ln in _deduped:
+            lines.append(f"> {ln}")
     lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
@@ -426,6 +613,11 @@ def _record_dossier_in_state(proposal_id: str, dossier: Dict[str, Any]) -> None:
             "pre_review_verdict": dossier["pre_review_verdict"],
             "pre_review_reasons": dossier["pre_review_reasons"],
             "last_score": dossier["last_score"],
+            # v7.2.61: 活口径双门字段——Web review-adopt 守卫
+            # （can_adopt_pre_review）从 state 摘要读取，缺这两字段会
+            # 恒 False（一键采纳永久死锁）。
+            "monitor_score": dossier.get("monitor_score"),
+            "executability_score": dossier.get("executability_score"),
             "can_adopt": dossier["can_adopt"],
             "path": dossier.get("path"),
         }
@@ -467,8 +659,9 @@ def dossier_context_for_session(proposal_id: str, max_chars: int = 2400) -> str:
         parts.append(f"最新 monitor 评分：{float(summary['last_score']):.2f}")
     if summary.get("can_adopt"):
         parts.append(
-            "该课题满足「一键采纳预审」条件（approve_lean 且分数 ≥ "
-            f"{APPROVE_SCORE_GATE}），可在全链路页一键通过，或在此讨论后给结论。"
+            "该课题满足「一键采纳预审」条件（approve_lean 且 monitor 独立分 ≥ "
+            f"{MONITOR_ADOPT_GATE} 且可执行性 ≥ {EXECUTABILITY_ADOPT_GATE}），"
+            "可在全链路页一键通过，或在此讨论后给结论。"
         )
     text = "\n".join(parts)
     return text[:max_chars]
@@ -482,7 +675,7 @@ def dossier_context_for_session(proposal_id: str, max_chars: int = 2400) -> str:
 def _self_check() -> None:
     import tempfile
 
-    # 1. 预审规则
+    # 1. 预审规则（v7.2.61：monitor 活口径优先 + 无 monitor 回退旧账本规则）
     base_state = {
         "score_history": [
             {"round": 1, "focus_section": s, "score": 0.86, "section_passed": True}
@@ -492,31 +685,81 @@ def _self_check() -> None:
         "last_monitor_score": 0.88,
         "optimization_rounds": 5,
     }
-    pre = compute_pre_review(base_state)
+
+    # 1a. monitor 活口径主路径：高危 0 + 分与可执行性达标 → approve
+    live = dict(base_state)
+    live["monitor_history"] = [
+        {"round": 5, "high_issues_after": 0, "executability_score": 0.82}
+    ]
+    pre = compute_pre_review(live)
     assert pre["verdict"] == VERDICT_APPROVE, pre
     assert pre["metrics"]["passed_modules"] == 5
+    assert pre["metrics"]["live_high"] == 0
 
-    # 高危问题 → reject
-    bad = dict(base_state)
-    bad["open_critical_issues"] = [{"severity": "high"}]
-    assert compute_pre_review(bad)["verdict"] == VERDICT_REJECT
+    # 1b. 活口径高危 1-2 → attention（不再被陈账判 reject）
+    live2 = dict(live)
+    live2["monitor_history"] = [
+        {"round": 8, "high_issues_after": 2, "executability_score": 0.88}
+    ]
+    live2["open_critical_issues"] = [{"severity": "high", "last_seen_round": 8}] * 14
+    live2["optimization_rounds"] = 8
+    pre2 = compute_pre_review(live2)
+    assert pre2["verdict"] == VERDICT_ATTENTION, pre2
+    assert any("账本未销账" in r for r in pre2["reasons"]), pre2
+    assert len(pre2["metrics"]["unresolved_detail"]) == 8
 
-    # 仅 2 模块通过 → reject
+    # 1c. 活口径高危 >= 3 → reject
+    live3 = dict(live)
+    live3["monitor_history"] = [{"round": 5, "high_issues_after": 4}]
+    assert compute_pre_review(live3)["verdict"] == VERDICT_REJECT
+
+    # 1d. 活口径 0 但近轮 critical 未销账 → attention（保守）
+    live4 = dict(live)
+    live4["open_critical_issues"] = [
+        {"severity": "critical", "last_seen_round": 5}
+    ]
+    live4["optimization_rounds"] = 5
+    assert compute_pre_review(live4)["verdict"] == VERDICT_ATTENTION
+
+    # 1e. 活口径 0 但可执行性缺失 → attention
+    live5 = dict(live)
+    live5["monitor_history"] = [{"round": 5, "high_issues_after": 0}]
+    assert compute_pre_review(live5)["verdict"] == VERDICT_ATTENTION
+
+    # 1f. 无 monitor 活口径 → 回退旧账本规则
+    fallback = dict(base_state)
+    fallback["open_critical_issues"] = [{"severity": "high"}]
+    assert compute_pre_review(fallback)["verdict"] == VERDICT_REJECT
+
     few = dict(base_state)
     few["score_history"] = base_state["score_history"][:2]
     assert compute_pre_review(few)["verdict"] == VERDICT_REJECT
 
-    # 质量警告 → attention
     warn = dict(base_state)
     warn["quality_warning"] = "达到最大轮数8（已通过2/5模块）"
     assert compute_pre_review(warn)["verdict"] == VERDICT_ATTENTION
 
-    # 2. 采纳守卫
+    # 2. 采纳守卫（v7.2.61 换轨：monitor 分 + 可执行性双门）
     assert can_adopt_pre_review(
-        {"pre_review_verdict": VERDICT_APPROVE, "last_score": 0.86}
+        {
+            "pre_review_verdict": VERDICT_APPROVE,
+            "monitor_score": 0.86,
+            "executability_score": 0.80,
+        }
     )
     assert not can_adopt_pre_review(
-        {"pre_review_verdict": VERDICT_APPROVE, "last_score": 0.80}
+        {
+            "pre_review_verdict": VERDICT_APPROVE,
+            "monitor_score": 0.86,
+            "executability_score": 0.70,
+        }
+    )
+    assert not can_adopt_pre_review(
+        {
+            "pre_review_verdict": VERDICT_APPROVE,
+            "monitor_score": 0.78,
+            "executability_score": 0.90,
+        }
     )
     assert not can_adopt_pre_review(None)
 
@@ -530,7 +773,17 @@ def _self_check() -> None:
         (pdir / "proposal-draft.md").write_text(
             "第二轮内容\n" * 12, encoding="utf-8"
         )
-        state = {"proposals": {pid: dict(base_state, title="测试课题")}}
+        state = {
+            "proposals": {
+                pid: dict(
+                    base_state,
+                    title="测试课题",
+                    monitor_history=[
+                        {"round": 5, "high_issues_after": 0, "executability_score": 0.82}
+                    ],
+                )
+            }
+        }
         save_json(root / "_lifecycle.json", state)
 
         result = generate_review_dossier(pid, proposals_root=root, update_state=False)

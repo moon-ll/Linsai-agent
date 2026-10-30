@@ -1457,8 +1457,23 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
             try:
                 _ps = self._get_proposal_state(proposal_id) or {}
                 _existing = _ps.get("quality_warning") or ""
-                _combined = "\n".join([_existing] + _warnings) if _existing else "\n".join(_warnings)
-                _ps["quality_warning"] = _combined
+                # v7.2.61: 守卫警告改为「当前状态覆盖式」——守卫每次 writer job
+                # 都会重跑，其结果代表当前状态而非历史。旧版无限追加导致
+                # ssh-weyl 的 quality_warning 堆积 24 行重复噪音（决策包全量
+                # 粘贴后用户看到同两行警告 ×12）。现只保留非守卫类历史警告
+                # （如逃生阀晋级警告）+ 本轮最新守卫结果，且整行去重。
+                _guard_prefixes = ("KB引用", "6章节缺")
+                _kept = [
+                    ln for ln in _existing.splitlines()
+                    if ln.strip() and not ln.strip().startswith(_guard_prefixes)
+                ]
+                _seen: set = set()
+                _merged: list = []
+                for ln in _kept + _warnings:
+                    if ln not in _seen:
+                        _seen.add(ln)
+                        _merged.append(ln)
+                _ps["quality_warning"] = "\n".join(_merged)
                 self._set_proposal_state(proposal_id, _ps)
             except Exception:
                 pass

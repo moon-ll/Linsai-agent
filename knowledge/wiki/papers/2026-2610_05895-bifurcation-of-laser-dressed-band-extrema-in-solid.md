@@ -2,13 +2,15 @@
 title: "2026-2610_05895-bifurcation-of-laser-dressed-band-extrema-in-solid"
 type: "papers"
 created: "2026-10-13T04:52:33Z"
-updated: "2026-10-25T19:05:29Z"
-tags: []
-related: ["TDDFT", "TDSE", "arpes", "quantum metric", "强场驱动", "量子几何", "阿秒瞬态吸收"]
+updated: "2026-10-30T10:54:55Z"
+tags: ["deepxiv-论文库", "深度解析", "强场非平衡态动力学"]
+related: ["Bifurcation of laser-dressed band extrema in solids under intense low-frequency fields", "TDDFT", "TDSE", "arpes", "pump-probe", "quantum metric", "强场驱动", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2026-2610.05895-bifurcation-of-laser-dressed-band-extrema-in-solid.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "fulltext"
+updated_at: "2026-10-30T09:35:18Z"
+merged_from: ["wiki/papers/2610.05895.md"]
 ---
 
 # 强场激光 dressed 带极值的分叉：Bifurcation of laser-dressed band extrema in solids under intense low-frequency fields
@@ -192,12 +194,63 @@ $$\tilde\Delta_{10}(K_t)=\tilde\Delta_{10}(k_0)\big[1+\delta\mathbf{k}_0\cdot\bo
 **代表作**：A. V. Flegel, Liang-Wen Pi, Liang-You Peng & M. V. Frolov, arXiv:2610.05895 (2026), Bifurcation of laser-dressed band extrema in solids under intense low-frequency fields
 *方法卡回补 2026-10-13*
 
+
+## 合并自「Bifurcation of laser-dressed band extrema in solids under intense low-frequency fields」
+
+# Bifurcation of laser-dressed band extrema in solids under intense low-frequency fields
+
+**arXiv**: [2610.05895](https://arxiv.org/abs/2610.05895) | **方向**: 强场非平衡态动力学
+
+## 深度解析
+
+### 研究问题（Research Question）
+
+Shows that an intense low-frequency field does not merely shift a crystal band gap (dynamic Stark) but can qualitatively change the extremal structure of the dressed gap: at a critical field the single symmetric minimum at a high-symmetry point bifurcates into two symmetry-related minima separated by a local maximum. The quartic normal-form analysis cleanly separates a homogeneous Stark term from a field-modified band-curvature term, with the latter driving the bifurcation. This is upstream theory for solid HHG: the instantaneous dressed-band geometry sets the stage for any subsequent trajectory or interband-current calculation.
+
+### 研究背景（Background）
+
+This is the cleanest available statement of how strong dressing reshapes band geometry before any HHG trajectory picture is even invoked - the upstream input to project A's semiclassical stage. Project A treats the band structure as static along the trajectory; this paper shows that at intense low-frequency drive the dressed-gap extrema themselves bifurcate, which invalidates fixed-band semiclassical elements precisely in the k-region where the saddle-point actions are evaluated. Two specific hooks: (1) the bifurcation critical field defines a regime boundary - below it the static-band assumption is defensible, above it sigma_solid needs dressed-band actions; (2) the van Hove feature above the absorption edge is a direct optical observable of the bifurcation, offering an independent calibration of where a given experiment sits relative to the critical field. Together with 2610.35646 (plasma-side time-varying medium) this maps the two ways the medium can stop being static: electronic-population evolution (TCO) versus dressed-band-geometry bifurcation (low-frequency intense drive).
+
+### 研究方法（Methods）
+
+Instantaneous laser-dressed basis from nonperturbative diagonalization of the multiband crystal Hamiltonian; quartic normal-form expansion of the dressed gap at high-symmetry points; Stark/curvature decomposition of the quadratic coefficient
+
+### 主要发现与核心结论（Main Results）
+
+- Laser-dressed gap near a high-symmetry point admits a quartic normal form; its quadratic coefficient changes sign at a critical field strength, signaling a pitchfork-type bifurcation of the gap minimum
+- Microscopic decomposition: quadratic part = homogeneous Stark contribution + field-modified band-curvature contribution from multiband redistribution of interband polarizations - the curvature term dominates and drives the bifurcation (not the Stark shift itself)
+- Kronig-Penney demonstration: bifurcation occurs at multiple high-symmetry points and for different interband gaps, suggesting it is generic to periodic systems rather than model-specific
+- Spectroscopic consequence: the split extrema add a field-induced van Hove singularity above the absorption edge in the interband susceptibility - an observable that reflects instantaneous dressed-gap geometry without requiring a dynamical treatment of interband transitions
+- Formalism relies only on discrete translational symmetry, so it applies to any spatially periodic system under strong low-frequency drive
+
+### 潜在研究方向（Future Directions）
+
+Quantitative location of the bifurcation critical field for real materials (the Kronig-Penney demonstration is generic but not material-specific); consequences of split extrema for HHG interband currents and Berry-connection integrals along field-driven k-paths through the bifurcated region; possible pump-probe signature of the extra van Hove feature
+
+### 来源
+
+- [arXiv 2610.05895](https://arxiv.org/abs/2610.05895)
+- 导入自 hermes 深度分析（2026-10-30T04:40:24Z）
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：强低频场下激光修饰带隙极值的分岔理论（四次正规形式）
+
+**原理**：强低频场不只是移动带隙（动态 Stark）而是定性改变修饰带隙极值结构：临界场强下高对称点的单一对称极小分岔为两个对称相关极小——四次正规形式把均匀 Stark 项与场修饰带曲率项干净分离，曲率项主导并驱动分岔；Kronig-Penney 演示分岔在多个高对称点/不同带隙出现，具周期系统普适性。强场修饰带几何是 HHG 半经典轨迹的上游输入。
+
+**适用边界**：Kronig-Penney 演示具普适性但非材料特异（真实材料临界场定位未做）；分岔后区域对 HHG 带间电流/Berry 联络积分的影响待量化；仅依赖离散平移对称性（适用任意空间周期系统）。
+**代表作**：Flegel, Pi, Peng, Frolov, Bifurcation of laser-dressed band extrema in solids under intense low-frequency fields, arXiv:2610.05895 (2026)
+*方法卡回补 2026-10-30*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Bifurcation of laser-dressed band extrema in solids under intense low-frequency fields]]
 - [[TDDFT]]
 - [[TDSE]]
 - [[arpes]]
+- [[pump-probe]]
 - [[quantum metric]]
 - [[强场驱动]]
 - [[量子几何]]

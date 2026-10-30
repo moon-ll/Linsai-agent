@@ -2,9 +2,9 @@
 title: "2026-2607_17109-microscopic-origin-of-dephasing-in-solids-from-fir"
 type: "papers"
 created: "2026-08-29T16:32:23Z"
-updated: "2026-10-25T19:04:19Z"
+updated: "2026-10-30T04:55:41Z"
 tags: ["deepxiv-论文库", "深度解析", "第一性原理计算 / 固体 HHG 理论 / 电子-声子退相干微观机制"]
-related: ["2607.23652", "CEP调控固体高次谐波的轨道角动量", "DFT计算", "Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions", "TDDFT", "Weyl半金属", "半导体Bloch方程", "固体高次谐波", "强关联体系", "强场超快", "强场驱动", "拓扑表面态", "相位匹配", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波光谱学"]
+related: ["2604.07543", "2607.23652", "CEP调控固体高次谐波的轨道角动量", "DFT计算", "Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions", "TDDFT", "Weyl半金属", "半导体Bloch方程", "固体高次谐波", "强关联体系", "强场超快", "强场驱动", "拓扑表面态", "相位匹配", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波光谱学"]
 source_raw: "2026-2607.17109-microscopic-origin-of-dephasing-in-solids-from-fir.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -168,6 +168,7 @@ merged_from: ["wiki/papers/2607.17109.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.07543]]
 - [[2607.23652]]
 - [[CEP调控固体高次谐波的轨道角动量]]
 - [[DFT计算]]

@@ -723,21 +723,49 @@ class SystemRoutesMixin:
                     dossier = {
                         "pre_review_verdict": dossier.get("pre_review_verdict"),
                         "last_score": dossier.get("last_score"),
+                        "monitor_score": dossier.get("monitor_score"),
+                        "executability_score": dossier.get("executability_score"),
                         "can_adopt": dossier.get("can_adopt"),
                     }
             if not dossier:
                 self._send_json({"error": "无验收决策包，请先打开审核会话人工验收"}, 400)
                 return
             if not can_adopt_pre_review(dossier):
-                self._send_json(
-                    {
-                        "error": "预审未达一键采纳条件（需 approve_lean 且分数 ≥ 0.85）",
-                        "pre_review_verdict": dossier.get("pre_review_verdict"),
-                        "last_score": dossier.get("last_score"),
-                    },
-                    400,
-                )
-                return
+                # v7.2.61: 旧存量决策包摘要缺活口径字段 → 现场重生成一次再判
+                regen = generate_review_dossier(proposal_id)
+                if regen.get("success"):
+                    regen_state = {
+                        "pre_review_verdict": regen.get("pre_review_verdict"),
+                        "last_score": regen.get("last_score"),
+                        "monitor_score": regen.get("monitor_score"),
+                        "executability_score": regen.get("executability_score"),
+                        "can_adopt": regen.get("can_adopt"),
+                    }
+                    if can_adopt_pre_review(regen_state):
+                        dossier = regen_state
+                    else:
+                        self._send_json(
+                            {
+                                "error": (
+                                    "预审未达一键采纳条件（需 approve_lean 且 monitor "
+                                    "独立分 ≥ 0.80 且可执行性 ≥ 0.75 且活口径高危 0）"
+                                ),
+                                "pre_review_verdict": regen.get("pre_review_verdict"),
+                                "last_score": regen.get("last_score"),
+                            },
+                            400,
+                        )
+                        return
+                else:
+                    self._send_json(
+                        {
+                            "error": "预审未达一键采纳条件（决策包生成失败，请人工验收）",
+                            "pre_review_verdict": dossier.get("pre_review_verdict"),
+                            "last_score": dossier.get("last_score"),
+                        },
+                        400,
+                    )
+                    return
 
             result = lc.archive_proposal(
                 proposal_id, "一键采纳预审（approve_lean）", "approve"

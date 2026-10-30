@@ -113,20 +113,39 @@ class ReviewDossierTests(TestSuite):
             pre["metrics"]["unresolved_issues"], 0, "已解决问题不应计入未解决"
         )
 
-        # ── 用例 7：一键采纳守卫（分数门槛） ──
+        # ── 用例 7：一键采纳守卫（v7.2.61 换轨：monitor ≥0.80 + 可执行性 ≥0.75 双门） ──
         self.assert_eq(
             can_adopt_pre_review(
-                {"pre_review_verdict": VERDICT_APPROVE, "last_score": APPROVE_SCORE_GATE}
+                {
+                    "pre_review_verdict": VERDICT_APPROVE,
+                    "monitor_score": 0.86,
+                    "executability_score": 0.80,
+                }
             ),
             True,
-            "approve_lean + 0.85 应允许采纳",
+            "approve_lean + monitor≥0.80 + 可执行性≥0.75 应允许采纳",
         )
         self.assert_eq(
             can_adopt_pre_review(
-                {"pre_review_verdict": VERDICT_APPROVE, "last_score": 0.84}
+                {
+                    "pre_review_verdict": VERDICT_APPROVE,
+                    "monitor_score": 0.86,
+                    "executability_score": 0.70,
+                }
             ),
             False,
-            "低于门槛不应允许采纳",
+            "可执行性不足不应允许采纳",
+        )
+        self.assert_eq(
+            can_adopt_pre_review(
+                {
+                    "pre_review_verdict": VERDICT_APPROVE,
+                    "monitor_score": 0.78,
+                    "executability_score": 0.90,
+                }
+            ),
+            False,
+            "monitor 独立分不足不应允许采纳",
         )
         self.assert_eq(can_adopt_pre_review(None), False, "无决策包不应允许采纳")
         self.assert_eq(
@@ -164,7 +183,18 @@ class ReviewDossierTests(TestSuite):
             self.assert_eq(diff["added_lines"], 14, "新增行数应为 14")
             self.assert_eq(diff["removed_lines"], 10, "删除行数应为 10")
 
-            state = {"proposals": {pid: dict(base, title="决策包端到端")}}
+            # v7.2.61: 附 monitor 活口径（新门需要可执行性字段）
+            state = {
+                "proposals": {
+                    pid: dict(
+                        base,
+                        title="决策包端到端",
+                        monitor_history=[
+                            {"round": 1, "high_issues_after": 0, "executability_score": 0.82}
+                        ],
+                    )
+                }
+            }
             from common import save_json
 
             save_json(root / "_lifecycle.json", state)

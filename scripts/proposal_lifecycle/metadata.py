@@ -45,6 +45,15 @@ class MetadataMixin:
         # 与待人工队列只能显示 ID（09-20 批 7 个新课题实测全部占位）
         if not title or title == "（待生成）":
             title = str(prop_state.get("title") or "")
+        # v7.2.61: 提取到有效标题但 state 无标题 → 回写 state（10/12 课题
+        # title=None 实证：register 不存标题且无管线回填，待人工队列与
+        # 看板只能显示 ID）。失败不阻塞 brief 更新。
+        if title and title != "（待生成）" and not (prop_state.get("title") or "").strip():
+            try:
+                prop_state["title"] = title
+                self._set_proposal_state(proposal_id, prop_state)
+            except Exception:
+                pass
         core_questions = self._extract_core_questions(prop_dir)
         innovations = self._extract_innovations(prop_dir)
 
@@ -152,34 +161,90 @@ class MetadataMixin:
         return {"success": True, "path": str(brief_path.relative_to(_pl.PROJECT_ROOT))}
 
     def _extract_proposal_title(self, prop_dir: Path) -> str:
-        """从申请书或课题说明中提取标题。"""
-        # 优先从申请书提取
+        """从申请书或课题说明中提取标题。
+
+        v7.2.61 提取顺序（可靠性递减）：
+          1. proposal-draft.md 的整行加粗标题（**标题**，全行仅一个加粗块）
+          2. 00_idea-dossier.md 首行「# 立项决策包 · <标题>」
+          3. 00_research_idea.md「## 标题」节的下一非空行
+          4. 00_proposal-brief.md「**课题名称**：XXX」（派生文件，放最后）
+
+        v7.2.61 修正：旧版 draft 分支匹配任何以 ** 开头的行——正文加粗
+        段首（如「**立项依据→研究内容**：§1.5 …」）会被当标题提取（回填
+        实测污染 4 课题）。现要求整行恰好是一个加粗块，且候选值不含
+        §/→/** 等正文特征。
+        """
+        def _valid_title(cand: str) -> bool:
+            cand = (cand or "").strip().strip("*").strip()
+            if not (8 < len(cand) < 200):
+                return False
+            if "（待" in cand or cand == "（待生成）":
+                return False
+            # 正文特征拒绝：段首加粗/跨章指针/章节号不是标题
+            if any(mark in cand for mark in ("§", "→", "**", "\n")):
+                return False
+            return True
+
+        # 1) draft 整行加粗标题
         proposal_path = prop_dir / "04_proposal" / "proposal-draft.md"
         if proposal_path.exists():
             try:
                 content = proposal_path.read_text(encoding="utf-8")
                 for line in content.split("\n"):
-                    if line.strip().startswith("**") and "课题名称" not in line:
-                        # 提取 **标题** 格式
-                        title = line.strip().strip("*").strip()
-                        if len(title) > 5 and len(title) < 200:
-                            return title
-                    if "## 课题名称" in line:
-                        # 下一行可能是标题
-                        continue
+                    s = line.strip()
+                    if (
+                        s.startswith("**")
+                        and s.endswith("**")
+                        and len(s) > 4
+                        and "课题名称" not in s
+                        and "：" not in s[:-2]
+                    ):
+                        cand = s[2:-2].strip()
+                        if _valid_title(cand):
+                            return cand
             except Exception:
                 pass
 
-        # 从 brief 提取
+        # 2) idea-dossier 首行「# 立项决策包 · <标题>」
+        idea_dossier = prop_dir / "00_idea-dossier.md"
+        if idea_dossier.exists():
+            try:
+                first = idea_dossier.read_text(encoding="utf-8").split("\n", 1)[0].strip()
+                if first.startswith("#") and "·" in first:
+                    cand = first.split("·", 1)[1].strip().strip("# ").strip()
+                    if _valid_title(cand):
+                        return cand
+            except Exception:
+                pass
+
+        # 3) research_idea「## 标题」节
+        idea_path = prop_dir / "00_research_idea.md"
+        if idea_path.exists():
+            try:
+                lines = idea_path.read_text(encoding="utf-8").splitlines()
+                for idx, line in enumerate(lines):
+                    if line.strip().startswith("## 标题"):
+                        for nxt in lines[idx + 1 : idx + 4]:
+                            s = nxt.strip()
+                            if s.startswith("#"):
+                                break
+                            if not s:
+                                continue
+                            if _valid_title(s):
+                                return s.strip("*").strip()
+                        break
+            except Exception:
+                pass
+
+        # 4) brief「**课题名称**：XXX」（派生文件，兜底）
         brief_path = prop_dir / "00_proposal-brief.md"
         if brief_path.exists():
             try:
                 content = brief_path.read_text(encoding="utf-8")
                 for line in content.split("\n"):
                     if "课题名称" in line and "**" in line:
-                        # 提取 **课题名称**：XXX
                         parts = line.split("：", 1)
-                        if len(parts) > 1:
+                        if len(parts) > 1 and _valid_title(parts[1]):
                             return parts[1].strip().strip("*").strip()
             except Exception:
                 pass

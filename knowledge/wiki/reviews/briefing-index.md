@@ -1,23 +1,13 @@
----
-title: "briefing-index"
-type: "concepts"
-created: "2026-10-29T04:54:50Z"
-updated: "2026-10-29T04:54:50Z"
-tags: []
-related: ["5-11", "briefing-2026-05-09", "briefing-2026-05-11", "briefing-2026-05-13", "briefing-2026-05-14", "briefing-2026-05-16", "briefing-2026-05-17", "briefing-2026-05-18", "briefing-2026-05-19", "briefing-2026-05-20", "briefing-2026-05-21", "briefing-2026-05-22", "briefing-2026-05-23", "briefing-2026-05-24", "briefing-2026-05-26", "briefing-2026-05-27", "briefing-2026-05-28", "briefing-2026-05-29", "briefing-2026-05-30", "briefing-2026-05-31", "briefing-2026-06-01", "briefing-2026-06-03", "briefing-2026-06-04", "briefing-2026-06-08", "briefing-2026-07-17", "briefing-2026-07-18", "briefing-2026-07-19", "briefing-2026-07-20", "briefing-2026-07-21", "briefing-2026-07-22", "briefing-2026-07-23", "briefing-2026-07-24", "briefing-2026-07-25", "briefing-2026-07-26", "briefing-2026-07-27", "briefing-2026-07-28", "briefing-2026-07-30", "briefing-2026-07-31", "briefing-2026-08-01", "briefing-2026-08-02", "briefing-2026-08-03", "briefing-2026-08-04", "briefing-2026-08-05", "briefing-2026-08-06", "briefing-2026-08-08", "briefing-2026-08-09", "briefing-2026-08-10", "briefing-2026-08-11", "briefing-2026-08-12", "briefing-2026-08-13", "briefing-2026-08-14", "briefing-2026-08-15", "briefing-2026-08-17", "briefing-2026-08-21", "briefing-2026-08-22", "briefing-2026-08-23", "briefing-2026-08-27", "briefing-2026-08-28", "briefing-2026-08-29", "briefing-2026-08-30", "briefing-2026-09-02", "briefing-2026-09-03", "briefing-2026-09-04", "briefing-2026-09-05", "briefing-2026-09-06", "briefing-2026-09-07", "briefing-2026-09-08", "briefing-2026-09-09", "briefing-2026-09-10", "briefing-2026-09-11", "briefing-2026-09-12", "briefing-2026-09-13", "briefing-2026-09-14", "briefing-2026-09-15", "briefing-2026-09-16", "briefing-2026-09-17", "briefing-2026-09-18", "briefing-2026-09-19", "briefing-2026-09-20", "briefing-2026-09-21", "briefing-2026-09-22", "briefing-2026-09-23", "briefing-2026-09-24", "briefing-2026-09-25", "briefing-2026-09-26", "briefing-2026-09-27", "briefing-2026-09-28", "briefing-2026-09-29", "briefing-2026-09-30", "briefing-2026-10-01", "briefing-2026-10-02", "briefing-2026-10-03", "briefing-2026-10-04", "briefing-2026-10-05", "briefing-2026-10-06", "briefing-2026-10-07", "briefing-2026-10-08", "briefing-2026-10-09", "briefing-2026-10-10", "briefing-2026-10-11", "briefing-2026-10-12", "briefing-2026-10-13", "briefing-2026-10-14", "briefing-2026-10-15", "briefing-2026-10-16", "briefing-2026-10-17", "briefing-2026-10-18", "briefing-2026-10-19", "briefing-2026-10-20", "briefing-2026-10-21", "briefing-2026-10-22", "briefing-2026-10-23", "briefing-2026-10-24", "briefing-2026-10-25", "briefing-2026-10-26", "briefing-2026-10-27", "briefing-2026-10-28"]
-source_raw: ""
-growth_stage: "seedling"
-confidence: 0.5
----
-
 # 文献简报索引
 
-> 最后更新：2026-10-29T04:40:50Z
+> 最后更新：2026-10-30T15:00:52Z
 
-共 **116** 篇简报。
+共 **118** 篇简报。
 
 | 日期 | 简报 |
 |------|------|
+| 2026-10-30 | [[briefing-2026-10-30]] |
+| 2026-10-29 | [[briefing-2026-10-29]] |
 | 2026-10-28 | [[briefing-2026-10-28]] |
 | 2026-10-27 | [[briefing-2026-10-27]] |
 | 2026-10-26 | [[briefing-2026-10-26]] |
@@ -134,125 +124,3 @@ confidence: 0.5
 | 2026-05-13 | [[briefing-2026-05-13]] | 5 |
 | 2026-05-11 | [[briefing-2026-05-11]] | 3 |
 | 2026-05-09 | [[briefing-2026-05-09]] | 10 |
-
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[5-11]]
-- [[briefing-2026-05-09]]
-- [[briefing-2026-05-11]]
-- [[briefing-2026-05-13]]
-- [[briefing-2026-05-14]]
-- [[briefing-2026-05-16]]
-- [[briefing-2026-05-17]]
-- [[briefing-2026-05-18]]
-- [[briefing-2026-05-19]]
-- [[briefing-2026-05-20]]
-- [[briefing-2026-05-21]]
-- [[briefing-2026-05-22]]
-- [[briefing-2026-05-23]]
-- [[briefing-2026-05-24]]
-- [[briefing-2026-05-26]]
-- [[briefing-2026-05-27]]
-- [[briefing-2026-05-28]]
-- [[briefing-2026-05-29]]
-- [[briefing-2026-05-30]]
-- [[briefing-2026-05-31]]
-- [[briefing-2026-06-01]]
-- [[briefing-2026-06-03]]
-- [[briefing-2026-06-04]]
-- [[briefing-2026-06-08]]
-- [[briefing-2026-07-17]]
-- [[briefing-2026-07-18]]
-- [[briefing-2026-07-19]]
-- [[briefing-2026-07-20]]
-- [[briefing-2026-07-21]]
-- [[briefing-2026-07-22]]
-- [[briefing-2026-07-23]]
-- [[briefing-2026-07-24]]
-- [[briefing-2026-07-25]]
-- [[briefing-2026-07-26]]
-- [[briefing-2026-07-27]]
-- [[briefing-2026-07-28]]
-- [[briefing-2026-07-30]]
-- [[briefing-2026-07-31]]
-- [[briefing-2026-08-01]]
-- [[briefing-2026-08-02]]
-- [[briefing-2026-08-03]]
-- [[briefing-2026-08-04]]
-- [[briefing-2026-08-05]]
-- [[briefing-2026-08-06]]
-- [[briefing-2026-08-08]]
-- [[briefing-2026-08-09]]
-- [[briefing-2026-08-10]]
-- [[briefing-2026-08-11]]
-- [[briefing-2026-08-12]]
-- [[briefing-2026-08-13]]
-- [[briefing-2026-08-14]]
-- [[briefing-2026-08-15]]
-- [[briefing-2026-08-17]]
-- [[briefing-2026-08-21]]
-- [[briefing-2026-08-22]]
-- [[briefing-2026-08-23]]
-- [[briefing-2026-08-27]]
-- [[briefing-2026-08-28]]
-- [[briefing-2026-08-29]]
-- [[briefing-2026-08-30]]
-- [[briefing-2026-09-02]]
-- [[briefing-2026-09-03]]
-- [[briefing-2026-09-04]]
-- [[briefing-2026-09-05]]
-- [[briefing-2026-09-06]]
-- [[briefing-2026-09-07]]
-- [[briefing-2026-09-08]]
-- [[briefing-2026-09-09]]
-- [[briefing-2026-09-10]]
-- [[briefing-2026-09-11]]
-- [[briefing-2026-09-12]]
-- [[briefing-2026-09-13]]
-- [[briefing-2026-09-14]]
-- [[briefing-2026-09-15]]
-- [[briefing-2026-09-16]]
-- [[briefing-2026-09-17]]
-- [[briefing-2026-09-18]]
-- [[briefing-2026-09-19]]
-- [[briefing-2026-09-20]]
-- [[briefing-2026-09-21]]
-- [[briefing-2026-09-22]]
-- [[briefing-2026-09-23]]
-- [[briefing-2026-09-24]]
-- [[briefing-2026-09-25]]
-- [[briefing-2026-09-26]]
-- [[briefing-2026-09-27]]
-- [[briefing-2026-09-28]]
-- [[briefing-2026-09-29]]
-- [[briefing-2026-09-30]]
-- [[briefing-2026-10-01]]
-- [[briefing-2026-10-02]]
-- [[briefing-2026-10-03]]
-- [[briefing-2026-10-04]]
-- [[briefing-2026-10-05]]
-- [[briefing-2026-10-06]]
-- [[briefing-2026-10-07]]
-- [[briefing-2026-10-08]]
-- [[briefing-2026-10-09]]
-- [[briefing-2026-10-10]]
-- [[briefing-2026-10-11]]
-- [[briefing-2026-10-12]]
-- [[briefing-2026-10-13]]
-- [[briefing-2026-10-14]]
-- [[briefing-2026-10-15]]
-- [[briefing-2026-10-16]]
-- [[briefing-2026-10-17]]
-- [[briefing-2026-10-18]]
-- [[briefing-2026-10-19]]
-- [[briefing-2026-10-20]]
-- [[briefing-2026-10-21]]
-- [[briefing-2026-10-22]]
-- [[briefing-2026-10-23]]
-- [[briefing-2026-10-24]]
-- [[briefing-2026-10-25]]
-- [[briefing-2026-10-26]]
-- [[briefing-2026-10-27]]
-- [[briefing-2026-10-28]]
-<!-- /linsai-wikilinks -->

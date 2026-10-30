@@ -263,6 +263,95 @@ class OrphanRouteTests(TestSuite):
         finally:
             _shutil.rmtree(_tmp, ignore_errors=True)
 
+        # ============================================================
+        # 6. v7.2.59 BUG-23：同日同课题「其它写方」条目不得被吞
+        # ============================================================
+        # 场景：writer 的「引用回录」口径条目（ref_number/doi/arxiv/
+        # bibliographic_entry，无 source_id）与周末流水线挂载条目写入
+        # **同一个** supplementary-sources-{date}.json。v7.2.58 的合并
+        # 实现按 source_id 去重 → 无 source_id 的回录条目被整批丢弃 →
+        # 检索池元数据静默丢失（实测 ssh-weyl 14 条回录 / 16 个 DOI
+        # 标识符被吞，其中 14 条参考文献失去溯源依据）。
+        _tmp2 = Path(_tempfile.mkdtemp(prefix="orphan_other_writer_"))
+        try:
+            _prop2 = _tmp2 / "optimizing" / "general-bug23"
+            (_prop2 / "02_literature").mkdir(parents=True)
+            _out2 = (_prop2 / "02_literature"
+                     / f"supplementary-sources-{_ij.now_utc()[:10]}.json")
+
+            # 先写入「其它写方」的引用回录条目（无 source_id）
+            _other_entries = [
+                {
+                    "ref_number": n,
+                    "doi": f"10.1103/PhysRevLett.113.0739{n:02d}",
+                    "arxiv": None,
+                    "title": f"Paper {n}",
+                    "bibliographic_entry": f"G. Vampa, C. R. McDonald, Paper {n}",
+                }
+                for n in (2, 3, 4, 10, 20)
+            ]
+            _out2.write_text(_json.dumps({
+                "proposal_id": "general-bug23",
+                "cluster_id": "references-round8-recall-2026-10-30",
+                "description": "第 8 轮评审要求的引用回录",
+                "entries": _other_entries,
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            # 周末流水线同课题同日挂载 2 条
+            _orig_find2 = _PL._find_proposal_dir
+            _PL._find_proposal_dir = lambda self, pid: _prop2
+            try:
+                for i in range(2):
+                    _ij._write_supplementary_sources(
+                        "general-bug23",
+                        {
+                            "cluster_id": "orphan-route-2026-10-30",
+                            "member_summaries": [{
+                                "source_id": f"paper:bug23-{i}",
+                                "title": f"P{i}", "summary": "s", "path": "p.md",
+                            }],
+                        },
+                        {},
+                    )
+            finally:
+                _PL._find_proposal_dir = _orig_find2
+
+            _data3 = _json.loads(_out2.read_text(encoding="utf-8"))
+            _ents3 = _data3.get("entries") or []
+            _other_kept = [e for e in _ents3 if "ref_number" in e]
+            _pipe_kept = [e for e in _ents3 if e.get("source_id")]
+            self.assert_eq(len(_other_kept), 5,
+                           "其它写方的 5 条引用回录条目不得被吞（BUG-23）")
+            self.assert_eq(len(_pipe_kept), 2,
+                           "流水线挂载的 2 条 source_id 条目应保留")
+            self.assert_eq(len(_ents3), 7, "合并后总条目应为 7 条")
+            self.assert_eq(_data3.get("description"),
+                           "第 8 轮评审要求的引用回录",
+                           "其它写方的顶层字段应保留")
+
+            # 幂等：同一条回录条目重复写入不产生重复
+            _orig_find2 = _PL._find_proposal_dir
+            _PL._find_proposal_dir = lambda self, pid: _prop2
+            try:
+                _ij._write_supplementary_sources(
+                    "general-bug23",
+                    {
+                        "cluster_id": "orphan-route-2026-10-30",
+                        "member_summaries": [{
+                            "source_id": "paper:bug23-0",
+                            "title": "P0", "summary": "s", "path": "p.md",
+                        }],
+                    },
+                    {},
+                )
+            finally:
+                _PL._find_proposal_dir = _orig_find2
+            _data4 = _json.loads(_out2.read_text(encoding="utf-8"))
+            self.assert_eq(len(_data4.get("entries") or []), 7,
+                           "重复写入不产生重复条目（内容指纹去重幂等）")
+        finally:
+            _shutil.rmtree(_tmp2, ignore_errors=True)
+
 
 def main() -> None:
     suite = OrphanRouteTests()
