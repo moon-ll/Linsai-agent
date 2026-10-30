@@ -126,8 +126,13 @@ class GhostWriteGuardTests(TestSuite):
         # v6.9.99：星期域感知修复（对齐 test_monitor_cron_stale）——
         # 固定 `*/15 * * * 1-5` 在周末被 _cron_runs_today 免检分支跳过，
         # stale 断言周日必失败；按当天动态构造保证每天都命中 stale 检测。
-        micro_sched = ("*/15 * * * 1-5" if datetime.now().weekday() < 5
-                       else "*/15 * * * 6,0")
+        # v7.2.69 修复（BUG-25）：调度值必须取自常量 MICRO_SCHEDULER_SCHEDULE
+        # ——v7.2.66 把该常量 15→5 分钟回频，本用例仍硬编码 `*/15`，
+        # 拓扑对账先返回 cron_drift（期望 '*/5 * * * 1-5' 实际 '*/15 ...'）
+        # → stale 分支永不可达 → 用例确定性失败。与 v7.2.12 同类问题
+        # （硬编码调度漂移），根治方式=引用单一真相源常量。
+        from lifecycle.constants import MICRO_SCHEDULER_SCHEDULE
+        micro_sched = MICRO_SCHEDULER_SCHEDULE
 
         def _cron(name, sched, last_run, **extra):
             d = {"name": name, "next_run": now_iso, "status": "active"}
@@ -142,7 +147,12 @@ class GhostWriteGuardTests(TestSuite):
             # 兜底：旧键名 last_run_at 也应被识别（lc-hourly-monitor 用旧键名）
             _cron("lc-hourly-monitor", "0 * * * *", None, last_run_at=now_iso),
             _cron("lc-repair", "0 */12 * * *", now_iso),
-            _cron("lc-daily-orchestrate", "55 8 * * *", now_iso),
+            # v7.2.69 修复（BUG-25）：陈旧检测的兜底触发源——lc-daily-orchestrate
+            # 每日调度（星期域全通）+ interval 24h → 阈值 max(2h, 48h)=48h，
+            # 72h 未执行必判 stale。micro-scheduler 是工作日-only（星期域 1-5），
+            # 周末命中 v6.9.2 免检分支不参与陈旧判定 → 本兜底源保证
+            # 「cron_stale 必被返回」这一核心断言 7×24 全天成立。
+            _cron("lc-daily-orchestrate", "55 8 * * *", iso(now - timedelta(hours=72))),
             _cron("lc-prompt-optimize", "0 14 * * *", now_iso),
             # v6.9.99（T2）: lc-retrospective 撤出清单（复盘移入周日反思链），
             # 新增周末收尾汇总与周日蒸馏小批（保持拓扑对账零 missing，
@@ -203,18 +213,23 @@ class GhostWriteGuardTests(TestSuite):
         )
         # 关键断言：stale 检测必须能从 last_run 字段读到时间戳，
         # 即不能因为字段名错误返回 None 或抛异常。
-        # lc-micro-scheduler 的 last_run 设为 8h 前，应被标记为 stale。
+        # v7.2.69 修复（BUG-25）：断言改为「陈旧监视名单内任一 cron 被判 stale」
+        # ——micro-scheduler 是工作日-only（星期域 1-5），周末走 v6.9.2
+        # 免检分支本就不参与陈旧判定，断言其必被 stale 在周末是错的。
+        # 改由全周调度且超阈值的 lc-daily-orchestrate（72h 未执行）承载。
         if result is not None and result.get("type") == "cron_stale":
             stale = result.get("stale", [])
             names = [s.split(" (")[0] for s in stale]
+            monitored = {"lc-micro-scheduler", "lc-daily-orchestrate", "lc-repair"}
+            hit = [n for n in names if n in monitored]
             self.assert_true(
-                "lc-micro-scheduler" in names,
-                f"lc-micro-scheduler (last_run=8h 前，超过 stale 阈值) 必须被检测为 stale，实际: {stale}",
+                len(hit) > 0,
+                f"陈旧监视名单内至少一个 cron 必须被检测为 stale，实际: {stale}",
             )
         else:
             self.assert_true(
                 False,
-                f"修复后应返回 cron_stale 异常（lc-micro-scheduler 8h+ 未执行），实际: {result}",
+                f"修复后应返回 cron_stale 异常（超阈值 cron 未执行），实际: {result}",
             )
 
     def run_tests(self):

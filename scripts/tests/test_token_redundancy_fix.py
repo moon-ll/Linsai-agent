@@ -89,8 +89,11 @@ class TokenRedundancyFixTests(TestSuite):
             agent_called.append(1)
             return {"success": False, "output": "", "error": "不应被调用", "elapsed_s": 0}
 
-        with patch.object(hermes_memory, "_run_hermes_agent", _spy_agent), \
-             patch.object(hermes_memory, "_write_memory", lambda *a, **kw: True):
+        # v7.2.69 修复（BUG-26）：patch 目标改为 executor 模块自身
+        # （见 _test_lit_read_merged_session 处的说明：v7.2.2 把这两个符号
+        # 提升到 executor 模块级，patch hermes_memory 不再影响 executor）。
+        with patch.object(self.exec_mod, "_run_hermes_agent", _spy_agent), \
+             patch.object(self.exec_mod, "_write_memory", lambda *a, **kw: True):
             result = self.exec_mod._run_lit_search_step(
                 c, pid, {"round": 8, "section_key": "scheme"})
 
@@ -142,8 +145,11 @@ class TokenRedundancyFixTests(TestSuite):
         fake_svc._get_exclude_ids.return_value = set()
         fake_svc._parse_researcher_output.return_value = []
 
-        with patch.object(hermes_memory, "_run_hermes_agent", _capture_agent), \
-             patch.object(hermes_memory, "_write_memory", lambda *a, **kw: True), \
+        # v7.2.69 修复（BUG-26）：patch 目标改为 executor 模块自身
+        # （见 _test_lit_read_merged_session 处的说明：v7.2.2 把这两个符号
+        # 提升到 executor 模块级，patch hermes_memory 不再影响 executor）。
+        with patch.object(self.exec_mod, "_run_hermes_agent", _capture_agent), \
+             patch.object(self.exec_mod, "_write_memory", lambda *a, **kw: True), \
              patch.object(literature_service, "LiteratureService", MagicMock(return_value=fake_svc)), \
              patch.object(external_fetcher, "search_academic", lambda *a, **kw: []):
             result = self.exec_mod._run_lit_search_step(
@@ -260,8 +266,14 @@ class TokenRedundancyFixTests(TestSuite):
         fake_svc._update_read_status.return_value = True
         fake_svc.read.return_value = {"content": "降级直读内容" * 10}
 
-        with patch.object(hermes_memory, "_run_hermes_agent", _merged_agent), \
-             patch.object(hermes_memory, "_write_memory", lambda *a, **kw: True), \
+        # v7.2.69 修复（BUG-26）：patch 目标改为 executor 模块自身——
+        # v7.2.2 把 _run_hermes_agent/_write_memory 提升到 executor 模块级
+        # （from hermes_memory import ... 一次性绑定），此后 patch hermes_memory
+        # 模块属性不再影响 executor 内的引用 → mock 失效 → 真实 agent loop
+        # 被派发（每次 360s 超时）→ 4 条断言全败。patch 被调用方模块而非
+        # 定义方模块才生效。
+        with patch.object(self.exec_mod, "_run_hermes_agent", _merged_agent), \
+             patch.object(self.exec_mod, "_write_memory", lambda *a, **kw: True), \
              patch.object(literature_service, "LiteratureService", MagicMock(return_value=fake_svc)):
             result = self.exec_mod._run_lit_read_step(
                 c, pid, {"round": 8, "section_key": "content"})

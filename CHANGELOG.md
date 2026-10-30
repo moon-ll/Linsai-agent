@@ -1,5 +1,66 @@
 # 变更记录
 
+## v7.2.69 - 2026-10-31 BUG-25 + BUG-26 修复：测试夹具调度漂移 + mock 目标失效致 5 断言确定性失败
+
+> 承接 healthcheck v68 轮（2026-10-30 08h）第一层基线核对。v7.2.61 的
+> BUG-24 修复（拓扑对账样本自动补齐）让 test_ghost_write_guard 的
+> cron_missing 缺口闭合，但**暴露了两个更深的夹具层缺陷**——本轮全量
+> 回归 2872/2872 全绿（修复前 2867/2872，+5 通过）。
+
+### BUG-25：test_ghost_write_guard 夹具调度硬编码漂移（v7.2.66 引入）
+
+**根因**：v7.2.66 把 `lifecycle/constants.py` 的 `MICRO_SCHEDULER_SCHEDULE`
+从 `*/15 * * * 1-5` 改为 `*/5 * * * 1-5`（15→5 分钟回频），但本用例的
+cron 样本仍**硬编码** `*/15 * * * 1-5`。`_check_cron_status()` 的执行顺序
+是「先拓扑对账、后 stale 检测」——对账发现 manifest 期望 `*/5 * * * 1-5`
+而样本是 `*/15 * * * 1-5` → 先返回 `cron_drift` → stale 分支永不可达 →
+用例**确定性失败**（非 flaky）。
+
+这与 v7.2.12 / v7.2.57 / v7.2.60 是**同一族**故障（手工维护的 cron 样本
+与 `CRON_MANIFEST` 漂移），但 v7.2.60 只治了「缺条目」（改为按清单自动
+补齐），未治「调度值不一致」——本次是**同族第三个变体**：条目齐全但值漂移。
+
+**修复**：
+1. 调度值改引单一真相源常量 `MICRO_SCHEDULER_SCHEDULE`（与
+   `test_monitor_cron_stale.py:90-91` 的既有正确写法对齐）；
+2. 陈旧判定兜底源改为 `lc-daily-orchestrate`（每日调度、星期域全通、
+   72h 未执行 → 阈值 max(2h, 2×24h)=48h 必判 stale），使
+   「cron_stale 必被返回」这一核心断言 7×24 全天成立——原断言硬绑
+   `lc-micro-scheduler`，而它是工作日-only（星期域 1-5），周末命中
+   v6.9.2 免检分支本就不参与陈旧判定，断言其「必被 stale」在周末是错的；
+3. 断言改为「陈旧监视名单内任一 cron 被判 stale」（名单 =
+   micro-scheduler / daily-orchestrate / repair，与 monitor 实现一致）。
+
+**反向断言**：把夹具改回硬编码 `*/15` → 用例转红（cron_drift 先返回）
+→ 确认修复不是掩盖问题。
+
+### BUG-26：test_token_redundancy_fix 的 mock 目标失效（v7.2.2 引入）
+
+**根因**：v7.2.2 把 `executor.py` 顶层的
+`from hermes_memory import _run_hermes_agent, _write_memory` 提升为
+**模块级一次性绑定**（消除 UnboundLocalError）。此后 `patch.object(
+hermes_memory, "_run_hermes_agent", ...)` 修改的是**定义方**模块的属性，
+而 executor 内引用的是**调用方**模块的绑定 → 补丁不生效。
+
+后果：mock 失效 → **真实 agent loop 被派发**（lit_search 360s /
+lit_read 600s 超时）→ 3 个用例的捕获变量恒空 → 4 条断言全败，且每次
+单跑要烧 2-6 分钟真实 LLM 会话。实测单跑耗时 187s。
+
+**修复**：patch 目标改为 `self.exec_mod`（被调用方模块）——3 处
+（`_test_empty_gap_short_circuit` / `_test_exclude_prompt_capped` /
+`_test_lit_read_merged_session`）。
+
+**反向断言**：把 patch 目标改回 `hermes_memory` → 28/31 转红 → 确认修复有效。
+
+### 修复前基线（逐字记录）
+
+- 修复前全量：`2867/2872`（5 失败 = 幽灵写入 1 + token 冗余 4）
+- 修复前 v67 基线（`d2f91f29` worktree 实测）：幽灵写入 6/7（**失败**，
+  但失败原因是 `cron_missing: lc-panel-review`——v7.2.57 加了 manifest
+  条目而该夹具未同步，v7.2.61 才补）；token 冗余 27/31（**失败**，与
+  HEAD 同因）→ 两族均为**预存在失败**，token 冗余一族可追溯到 v7.2.2
+- 修复后全量：**2872/2872 全绿**
+
 ## v7.2.68 - 2026-10-31 治理迁移 ZCode 定时任务 + 锦标赛新颖性闸门 + draft 同步守卫
 
 > 用户裁决：运转/治理分离——自迭代任务全部迁移 ZCode 自动化定时任务，
