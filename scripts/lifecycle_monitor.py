@@ -606,11 +606,24 @@ def _get_proposal_queue_position(pid):
     """v7.2.6: 读 memory/lifecycle-focus.json，返回 (queue_index, queue_total)。
 
     queue_index=-1 表示 proposal 不在 queue 中（不在 optimizing 或刚退出）。
+
+    v7.2.70 修复：轮转队列改读 `queue_full`（完整候补名单）而非 `queue`。
+    v7.2.66 引入 WIP 硬窗口后，`queue` 只保留前 MAX_ROTATION_WIP=3 个课题，
+    其余候选课题被放进 `queue_full` 候补（pull-based 语义：成员晋级/归档/
+    冻结后窗口自动下移）。旧实现只读 `queue` → 窗口外课题一律返回
+    queue_index=-1 → `_classify_stall_kind` 分支 5 判为「不在 focus queue
+    中，上游调度未接管」= blocked（真停滞）→ 正常候补课题被误发 stalled
+    告警。实测（10-31 04h）：7 个 optimizing 课题中 4 个候补课题被判
+    blocked；houston 的 stalled 告警即由此误判产生（实际只是 WIP 窗口外
+    候补，其 r3-references-writer 依赖已满足可立即执行）。
+    改读 `queue_full` 后，队尾判定（后 1/3）基于完整名单，恢复「候补 =
+    排队中（非真停滞）」的原设计语义。
     """
     try:
         from common import load_json
         focus = load_json(PROJECT_ROOT / "memory" / "lifecycle-focus.json", default={})
-        queue = focus.get("queue", []) or []
+        # 优先用完整候补名单；无该键时回退到旧 queue 键（兼容 v7.2.66 之前的数据）
+        queue = focus.get("queue_full") or focus.get("queue") or []
         if pid in queue:
             return queue.index(pid), len(queue)
         return -1, len(queue)

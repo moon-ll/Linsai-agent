@@ -417,8 +417,82 @@ def test_tail_frozen_still_warn():
         _restore_queue()
 
 
+def _inject_wip_window(n_window: int, n_full: int, pid, full_pos: int):
+    """临时把 lifecycle-focus.json 改成 v7.2.66 的 WIP 硬窗口形态。
+
+    v7.2.66 起 `_sync_queue` 双键维护：`queue_full` = 完整候补名单，
+    `queue` = 前 MAX_ROTATION_WIP 个（WIP 硬窗口）。monitor 的队列位置
+    解析必须以 `queue_full` 为准，否则窗口外候补课题会被判 blocked
+    （真停滞）——见 v7.2.70 修复。
+    """
+    global _QUEUE_BACKUP
+    from pathlib import Path as P
+    from common import load_json, save_json
+
+    focus_path = P(__file__).resolve().parent.parent.parent / "memory" / "lifecycle-focus.json"
+    if not focus_path.exists():
+        return
+
+    focus = load_json(focus_path, default={})
+    _QUEUE_BACKUP = dict(focus)
+    full = [f"filler-full-{i}" for i in range(n_full)]
+    if 0 <= full_pos < n_full:
+        full[full_pos] = pid
+    focus["queue_full"] = full
+    focus["queue"] = full[:n_window]
+    save_json(focus_path, focus)
+
+
+def test_wip_window_candidate_not_blocked():
+    """v7.2.70 回归：WIP 窗口外的候补课题不得被判 blocked（真停滞）。
+
+    场景（2026-10-31 04h 实测）：v7.2.66 组合手术引入 WIP 硬窗口
+    （MAX_ROTATION_WIP=3）后，monitor 的 `_get_proposal_queue_position`
+    仍只读 `queue` → 7 个 optimizing 课题中 4 个候补（queue_full 内
+    但超出 WIP 窗口）返回 queue_index=-1 → `_classify_stall_kind`
+    分支 5 判为「不在 focus queue 中，上游调度未接管」= blocked →
+    误发 stalled 真停滞告警（houston 即因此被判 120h 真停滞，
+    而其 r3-references-writer 依赖已满足可立即执行）。
+
+    断言：改读 queue_full 后，窗口外候补课题应判 queue_tail
+    （排队中，非真停滞），不产生 stalled 告警。
+    """
+    pid = "test-wip-candidate"
+    jobs = make_jobs(n_done=10, n_pending=20, n_failed=0)
+    p = make_proposal(pid, jobs)
+    anomalies: List[Dict[str, Any]] = []
+
+    # WIP 窗口 = 3，完整候补名单 = 7，本课题在候补名单第 4 位（窗口外）
+    _inject_wip_window(n_window=3, n_full=7, pid=pid, full_pos=4)
+    _pin_chain_age(1.0)
+    try:
+        idx, total = lm._get_proposal_queue_position(pid)
+        assert idx == 4, f"应读到 queue_full 中的位置 4: {idx}"
+        assert total == 7, f"queue_total 应以 queue_full 为准 = 7: {total}"
+
+        kind, detail = lm._classify_stall_kind(pid, jobs, pending_count=20)
+        assert kind == "queue_tail", f"WIP 窗口外候补应=queue_tail: {kind}"
+        assert detail.get("is_queue_tail") is False, f"非队尾标记: {detail}"
+
+        _run_check(pid, p, jobs, anomalies)
+        kinds = [a.get("type") for a in anomalies]
+        assert "stalled" not in kinds, f"WIP 窗口外候补不应发 stalled: {kinds}"
+        assert "queue_tail_warn" in kinds, f"应 queue_tail_warn: {kinds}"
+        print("  ✓ WIP 窗口外候补（queue_full[4]/7）→ queue_tail_warn（非真停滞）")
+    finally:
+        _unpin_chain()
+        _restore_queue()
+
+
 def _inject_queue_with_n_items(n, pid, pos):
-    """临时把 lifecycle-focus.json 的 queue 改成 n 个 proposal，pid 在 pos。"""
+    """临时把 lifecycle-focus.json 的 queue 改成 n 个 proposal，pid 在 pos。
+
+    v7.2.70：生产形态自 v7.2.66 起双键维护（`queue_full` = 完整候补名单，
+    `queue` = 前 MAX_ROTATION_WIP 个）。monitor 的队列位置解析以
+    `queue_full` 为准，故夹具必须同时写两个键，否则残留的生产
+    `queue_full` 会让注入的 pid 查不到位置 → 误判 blocked。
+    （与 v68 BUG-25 同族的「夹具未跟随生产形态漂移」。）
+    """
     global _QUEUE_BACKUP
     from pathlib import Path as P
     from common import load_json, save_json
@@ -433,6 +507,7 @@ def _inject_queue_with_n_items(n, pid, pos):
     if 0 <= pos < n:
         new_queue[pos] = pid
     focus["queue"] = new_queue
+    focus["queue_full"] = list(new_queue)
     save_json(focus_path, focus)
 
 
@@ -462,6 +537,7 @@ def main():
     test_rotation_stall_frozen_chain()
     test_nontail_active_chain_queue_tail()
     test_tail_frozen_still_warn()
+    test_wip_window_candidate_not_blocked()
     print("\n✓ 全部测试通过")
 
 

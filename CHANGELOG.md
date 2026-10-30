@@ -1,5 +1,92 @@
 # 变更记录
 
+## v7.2.70 - 2026-10-31 BUG-27 修复：WIP 硬窗口后 monitor 读错队列键，候补课题被误判真停滞
+
+> 承接 healthcheck v69 轮（2026-10-31 04h）第二层存量深扫（deep_scan v69
+> 焦点①/②）。本轮回归 2881/2881 全绿（修复前 2872/2872，+9 通过）。
+
+### BUG-27：monitor 只读 `queue` 未读 `queue_full`，WIP 窗口外候补课题被误判 blocked（真停滞）
+
+**根因**：v7.2.66（组合手术）引入轮转 **WIP 硬窗口**
+（`micro_scheduler.py:185` `MAX_ROTATION_WIP = 3`），`_sync_queue` 自此
+**双键维护**轮转名单：
+
+- `queue_full` = 完整候补名单（全部 optimizing 课题）；
+- `queue` = 前 3 个（WIP 硬窗口），其余候补排队等待「成员晋级/归档/冻结
+  后窗口自动下移」的 pull-based 推进。
+
+但 `lifecycle_monitor.py` 的 `_get_proposal_queue_position()` 仍只读
+`queue`：
+
+```python
+queue = focus.get("queue", []) or []      # ← 只看 WIP 窗口
+if pid in queue:
+    return queue.index(pid), len(queue)
+return -1, len(queue)                      # ← 窗口外候补一律返回 -1
+```
+
+`queue_index == -1` 会命中 `_classify_stall_kind()` 的分支 5
+（`lifecycle_monitor.py:565-572`）：
+
+> 「proposal 不在 focus queue 中，上游调度未接管」→ 返回 **`blocked`**
+> → 发**真停滞** `stalled` 告警。
+
+该分支本是 v7.2.6/v7.2.7 为「课题已退出 optimizing 但仍被监控」设计的
+真停滞信号；v7.2.66 之后它被复用到了「WIP 窗口外候补」这一**完全正常**
+的轮转排队状态上 → **正常候补被误报为链路阻塞**。
+
+**运行时实测（10-31 04h，隔离目录 + 真实生产数据）**：7 个 optimizing
+课题中 **4 个候补课题被判 `blocked`**（moire / berry / attosecond /
+houston），修复后全部回到 `queue_tail`（排队中，非真停滞）。
+
+**实际影响**：本轮看板 3 条 OPEN 告警中的
+`stalled:general-houston-kronig-penney-landau-zener-20261004`
+（count=8，真停滞 120h，blocked 口径）即由此误判产生——该课题的
+`r3-references-writer` 依赖（`r3-references-critic` = done）**已满足、
+可立即执行**，并非真停滞。误报会持续消耗人工裁决注意力，并掩盖真正的
+停滞事件（`queue_tail_warn` 与 `stalled` 语义被混用）。
+
+**修复**（`scripts/lifecycle_monitor.py:605-631`）：队列位置解析改为
+**优先读 `queue_full`**（完整候补名单），无该键时回退旧 `queue` 键
+（兼容 v7.2.66 之前的数据）。队尾判定（后 1/3）随之基于完整名单，
+恢复「候补 = 排队中（非真停滞）」的原设计语义。
+
+**回归测试**：
+
+1. 新增 `scripts/tests/test_stall_queue_window.py`（TestSuite 风格，
+   **纳入 `self_test --module` 全量回归**）——9 条断言覆盖：位置解析
+   以 `queue_full` 为准 / WIP 窗口外候补判 `queue_tail` / 完整链路
+   `_check_proposal_stall` 不发 `stalled` / **真 failed 阻塞仍判
+   `blocked`（防过度修复）** / 无 `queue_full` 键时回退旧 `queue` 键；
+2. `scripts/tests/test_stall_classify.py` 新增
+   `test_wip_window_candidate_not_blocked()`（独立脚本风格，14/14 通过），
+   并修正 `_inject_queue_with_n_items()` 夹具**同时写两个键**
+   （此前只写 `queue`，残留的生产 `queue_full` 会让注入的 pid 查不到
+   位置 → 误判 blocked）——与 v7.2.69 BUG-25 同族的「夹具未跟随生产
+   形态漂移」。
+
+**反向断言**：把 monitor 改回只读 `queue` → 新套件 9 条中 **6 条转红**
+（位置 -1 / queue_total 3 / 分类 blocked / 告警类型 stalled）→ 恢复
+修复 → 9/9 全绿，确认修复不是掩盖问题。
+
+**顺带发现（🟡 仅报告）**：`test_stall_classify.py` 是全库**唯一**的
+独立脚本风格测试文件（无 `TestSuite` 子类），**不被 `self_test
+--module` 纳入**——其 14 条断言在主回归中零覆盖。停滞分类是 monitor
+的核心判据，该盲区已存在多轮。本轮为 BUG-27 另建 TestSuite 风格
+套件（`test_stall_queue_window.py`）确保新修复受主回归保护；原脚本
+的纳入需人工裁决（改动其结构会触及既有 14 条断言）。
+
+### 本轮其它结论（仅报告，未修复）
+
+- deep_scan v69 焦点①「patch 定义方而非调用方」全库面扫：生产代码
+  已无「模块级 `from X import Y` + 测试 patch 定义方」的失效组合
+  （`literature_service.LiteratureService` 等全部为**函数内** from-import
+  → patch 有效），BUG-26 同族无第二例。
+- deep_scan v69 焦点②「cron 夹具同族面扫」：`test_cron_stale_weekend_grace.py`
+  虽硬编码 `*/15 * * * 1-5`，但**同步写回 manifest**（drift 不会触发）
+  且不依赖具体调度值；`test_monitor_cron_stale.py` / `test_ghost_write_guard.py`
+  已引常量。**无第二例**。
+
 ## v7.2.69 - 2026-10-31 BUG-25 + BUG-26 修复：测试夹具调度漂移 + mock 目标失效致 5 断言确定性失败
 
 > 承接 healthcheck v68 轮（2026-10-30 08h）第一层基线核对。v7.2.61 的
