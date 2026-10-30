@@ -182,6 +182,8 @@ def _save_focus_state(state: Dict[str, Any]) -> None:
         save_json(FOCUS_STATE_PATH, state)
 
 
+MAX_ROTATION_WIP = 3  # v7.2.66 定案4：轮转 WIP 硬上限（pull-based，出尽进）
+
 def _sync_queue(state: Dict[str, Any], optimizing: List[Dict[str, Any]]) -> List[str]:
     """同步队列与 optimizing 列表。
 
@@ -192,31 +194,39 @@ def _sync_queue(state: Dict[str, Any], optimizing: List[Dict[str, Any]]) -> List
     - 若 queue 为空，用 optimizing 顺序初始化。
     """
     opt_ids = [p["proposal_id"] for p in optimizing]
-    queue = state.get("queue", [])
+    # v7.2.66: 冻结过滤（定案 4）——scheduler_frozen 的课题不参与轮转
+    # （pull-based：解冻只需清标志，_sync_queue 下个 tick 自动召回）
+    frozen = {p["proposal_id"] for p in optimizing if p.get("scheduler_frozen")}
+    queue = state.get("queue_full") or state.get("queue", [])
 
-    # 移除已不在 optimizing 中的 proposal
-    queue = [pid for pid in queue if pid in opt_ids]
+    # 移除已不在 optimizing 中（或已冻结）的 proposal
+    queue = [pid for pid in queue if pid in opt_ids and pid not in frozen]
 
     # 追加新增 proposal
     for pid in opt_ids:
-        if pid not in queue:
+        if pid not in queue and pid not in frozen:
             queue.append(pid)
 
     # 若 queue 为空则用 optimizing 初始化
     if not queue:
-        queue = list(opt_ids)
+        queue = [pid for pid in opt_ids if pid not in frozen]
 
-    state["queue"] = queue
-    return queue
+    # v7.2.66: WIP 硬窗口（定案 4）——轮转只看前 MAX_ROTATION_WIP 个，
+    # 其余在 queue_full 中候补；成员晋级/归档/冻结后窗口自动下移。
+    # 治的是 10 课题全冷轮转（5.5 天/课题才轮到 + 每轮轮转税 25-35%）。
+    state["queue_full"] = queue
+    state["queue"] = queue[:MAX_ROTATION_WIP]
+    return state["queue"]
 
 
 def _move_to_queue_end(state: Dict[str, Any], proposal_id: str) -> None:
-    """将完成的 proposal 移动到队列末尾。"""
-    queue = state.get("queue", [])
-    if proposal_id in queue:
-        queue.remove(proposal_id)
-        queue.append(proposal_id)
-    state["queue"] = queue
+    """将完成的 proposal 移动到队列末尾（v7.2.66: 窗口与候补单同步轮转）。"""
+    for key in ("queue", "queue_full"):
+        queue = state.get(key, [])
+        if proposal_id in queue:
+            queue.remove(proposal_id)
+            queue.append(proposal_id)
+        state[key] = queue
 
 
 def _continuous_rotate_after_round(state: Dict[str, Any], focus_pid: str,
@@ -1866,6 +1876,15 @@ def run_micro_scheduler(self, max_jobs: int = 1, time_limit_s: int = 240) -> Dic
         report_path = _generate_round_report(self, focus_pid, current_round)
         if report_path:
             generated_reports.append(report_path)
+        # v7.2.66: 首轮完成 → 大纲检查点入待人工队列（仅一次）
+        if current_round == 1:
+            try:
+                _ps = self._get_proposal_state(focus_pid) or {}
+                if not _ps.get("outline_checkpoint_sent"):
+                    _ps["outline_checkpoint_sent"] = True
+                    self._set_proposal_state(focus_pid, _ps)
+            except Exception:
+                pass
         # v6.8.33: 轮次已完成分支同样同步知识库（与 :1383 的 job 执行路径对齐，补 GAP）
         _sync_proposal_to_kb(focus_pid)
         # 检查是否达标，达标则 transition 到 pending_review
@@ -1928,8 +1947,20 @@ def run_micro_scheduler(self, max_jobs: int = 1, time_limit_s: int = 240) -> Dic
             _log.warning(f"[micro-scheduler] 熔断器状态读取异常，按正常派发: {e}")
         cb_allow_dispatch = None
 
+    # v7.2.66: 短步分级派发——实测 44% 的 job 运行 <60s（lit_note p50=1s、
+    # gap_identify 15s、lit_search 46s）却独占整个 tick；v7.1.7 的 15 分钟
+    # tick 下每轮 1.75h 机时摊成 6.5h 墙钟（占空比 27%，吞吐腰斩第一因）。
+    # 现 cron 回 5 分钟 + 短步不占长步名额：长步（critic/writer 主链）每
+    # tick 仍至多 max_jobs 个，短步在剩余时间窗内连续消化（防失控上限 5）。
+    SHORT_SCHEDULER_STEPS = {"lit_note", "gap_identify", "lit_search", "update_vision"}
+    long_done = 0
+    jobs_done = 0
+    _spin_guard = 0
     with file_lock("lifecycle-micro-scheduler"):
-        for _ in range(max_jobs):
+        while long_done < max_jobs and jobs_done < max_jobs + 5:
+            if _spin_guard > 20:
+                break
+            _spin_guard += 1
             if time.time() - started_at > time_limit_s:
                 if _log:
                     _log.info("微调度器达到时间上限，退出")
@@ -1955,6 +1986,10 @@ def run_micro_scheduler(self, max_jobs: int = 1, time_limit_s: int = 240) -> Dic
                     continue
 
                 result = self.execute_job(refreshed)
+                # v7.2.66 分级计数：短步不占长步名额
+                jobs_done += 1
+                if (refreshed.get("step") or "") not in SHORT_SCHEDULER_STEPS:
+                    long_done += 1
 
                 # v6.8.50: 回报熔断器——连续 api_error 触发熔断后立即停止本轮派发
                 # v6.9.66: 按 step 传 job_kind——长输出主链（critic/writer/

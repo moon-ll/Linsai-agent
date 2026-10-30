@@ -515,18 +515,22 @@ class LLMProvider:
                 data = json.loads(resp.read().decode("utf-8"))
                 msg = (data.get("choices") or [{}])[0].get("message") or {}
                 text = msg.get("content")
+                # v7.2.66: usage 提前取——空响应的 token 消耗也必须入失败账本
+                usage = data.get("usage")
                 # v6.10.9: 空 content 显式失败——思考型模型可能把内容放
-                # reasoning_content 而 content 为空、或服务端间歇性空输出
-                # （实测 09-12/13 glm 连续 10+ 次 200-OK-空串，gateway 报
-                # 成功后调用方 JSON 解析必败且不触发 provider 降级）。此处
-                # 抛错进入 router 的 except 分支 → failure_count+1 → 自动
-                # 降级到下一 provider，空响应从"静默成功"变"可重试失败"。
+                # reasoning_content 而 content 为空、或服务端间歇性空输出。
+                # v7.2.66: 升级为 ThinkOnlyResponseError 专用通道——10 月
+                # 实测 glm 空响应 218 次/7 天（finish_reason=length，推理
+                # 吃光预算），旧版抛普通 RuntimeError 被同 provider 无脑
+                # 重试放大（同 prompt 同预算必然重演）。接入 v7.2.55 通道：
+                # ① 跳过同 provider 重试直接降级；② usage 入失败记账。
                 if not (text or "").strip():
                     finish = (data.get("choices") or [{}])[0].get("finish_reason", "")
-                    raise RuntimeError(
+                    raise ThinkOnlyResponseError(
                         f"API 返回空 content（finish_reason={finish or 'unknown'}，"
-                        f"疑似 reasoning-only/服务端空输出）")
-                usage = data.get("usage")
+                        f"疑似 reasoning-only/服务端空输出）",
+                        usage=usage,
+                    )
                 return text, usage
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8")

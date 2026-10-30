@@ -128,7 +128,14 @@ def phase_worklist(digest: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def phase_ledger(benchmark: Dict[str, Any], worklist: Dict[str, Any]) -> Dict[str, Any]:
-    """D 相：台账骨架——记录本次会话结论；试点状态机后续版本扩展。"""
+    """D 相：台账——记录会话结论 + 试点状态机（v7.2.66 扩展）。
+
+    试点状态机（环② A/B 门，DGM 式准入）：
+      pending → piloting（基准门绿 + 指定试点课题）→ adopted / rolled_back
+      规则：① 基准门红时禁止进入 piloting；② 试点记录绑定 proposal 与
+      起始轮，供后续按「同类问题消长」裁决；③ 全程零自动应用——
+      prompt_optimizer 污染 SOUL（净 -27 分）的教训制度化。
+    """
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     with file_lock("self-optimize-ledger"):
         ledger = load_json(LEDGER_PATH, default={"sessions": [], "pilots": []})
@@ -138,9 +145,38 @@ def phase_ledger(benchmark: Dict[str, Any], worklist: Dict[str, Any]) -> Dict[st
             "worklist_added": worklist.get("added"),
         })
         ledger["sessions"] = ledger["sessions"][-90:]
+        # 状态机迁移：pending 项在基准门绿时可被外部（ZCode/人工）标记
+        # piloting——此处只做守卫校验，不做自动晋升。
+        for pilot in ledger.get("pilots", []):
+            if pilot.get("status") == "piloting" and not benchmark.get("gate"):
+                pilot["status"] = "rolled_back"
+                pilot["reason"] = "基准门转红，自动回滚试点"
         ledger["updated_at"] = now_utc()
         save_json(LEDGER_PATH, ledger)
     return {"recorded": True}
+
+
+def promote_pilot(source: str, action: str, proposal_id: str, round_start: int) -> Dict[str, Any]:
+    """CLI/外部入口：把 worklist 提案晋升为试点（基准门守卫内建）。"""
+    bench = phase_benchmark()
+    if not bench.get("gate"):
+        return {"success": False, "error": "基准门未过，禁止试点"}
+    with file_lock("self-optimize-ledger"):
+        ledger = load_json(LEDGER_PATH, default={"sessions": [], "pilots": []})
+        ledger.setdefault("pilots", []).append({
+            "source": source, "action": action,
+            "proposal_id": proposal_id, "round_start": round_start,
+            "status": "piloting", "at": now_utc(),
+        })
+        save_json(LEDGER_PATH, ledger)
+    with file_lock("self-optimize-worklist"):
+        wl = load_json(WORKLIST_PATH, default={"items": []})
+        for it in wl["items"]:
+            if it.get("source") == source and it.get("action") == action \
+                    and it.get("status") == "pending":
+                it["status"] = "piloting"
+        save_json(WORKLIST_PATH, wl)
+    return {"success": True}
 
 
 def run_daily() -> Dict[str, Any]:

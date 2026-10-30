@@ -1,6 +1,65 @@
 # 变更记录
 
-## v7.2.65 - 2026-10-31 methods 空心页治理第一批：被消费页 8/10 补全（决策前扫描驱动）
+## v7.2.66 - 2026-10-31 大升级主批次：组合手术 11→7 + glm 止血 + tick 回频 + WIP=3 + 副驾检查点
+
+> 瓶颈诊断定案 1/3/4/5/6 + 五环收口（用户裁决「以完成整个项目大升级为目标」）。
+
+### 一：组合手术（定案4）——11→7，三个同题对合并、berry 冻结
+
+- 合并 A：new-idea 并入 order-parameter（3μm 近带边论证/SOC 三档判据/
+  Zeng 竞争解释/贝叶斯后验指标；迁移 [43] 一条；两课题同题 65-70%）
+- 合并 B：qgi 并入 bsv（Fisher 增益框架/FIM+PINN 反演链/Bi₂Te₃-TiSe₂
+  对照位/r_opt 机制；bsv refs 40→45；合并后=「多体探针+反演增强」闭环，
+  抢 BSV 方向 6-12 个月国际窗口）
+- 合并 C：mos2 并入 moire（激子协同/三基准反演/13 阶诚实声明/CEP 压缩链；
+  refs 38→40 全局重编号并顺手修复 moire 四轮顽疾首现序非单调）
+- 三课题经 lifecycle API 归档（181/xxx 文件全量保留+KB 同步，合并记录
+  各存 05_review/merge-record-*.md）；berry 置 scheduler_frozen
+- 轮转架构：_sync_queue 冻结过滤 + queue_full 候补单 + WIP 硬窗口
+  （MAX_ROTATION_WIP=3，pull-based 出尽进）；B 组窗口=[order,key,bsv]
+
+### 二：glm 空响应止血（10 月失败 83% 根因）
+
+- llm_router：API 空 content（finish_reason=length，推理吃光预算）从普通
+  RuntimeError 升级为 ThinkOnlyResponseError 专用通道——跳过同 provider
+  无脑重试（同 prompt 同预算必然重演）+ usage 入失败账本。7 天 218 次
+  白烧调用止损。
+
+### 三：tick 回频分级（吞吐腰斩第一因回补）
+
+- micro-scheduler cron 15→5 分钟（v7.1.7 降频损失回补）；短步集合
+  （lit_note/gap_identify/lit_search/update_vision）不占长步名额、tick 内
+  连续消化（防失控上限 5 + spin guard）；实测 44% job<60s 曾独占整 tick。
+
+### 四：副驾制第三检查点（定案1）+ 验收包裁决 ROI
+
+- human_queue 新增 outline_review：首轮完成即入待人工队列（15 分钟过目
+  大纲，非阻塞、outline_confirmed 确认后消失）——Agent Laboratory 前端
+  介入 +0.58 实证的机制落地。
+- dossier 新增裁决史显示（曾晋级 N 次/被退回 M 次，≥3 次提示结构性选项）。
+
+### 五：治理减法第一档 + A/B 试点状态机
+
+- 停用 3 个零损失 cron：lc-kb-distill-night/sunday（积压 0）、
+  lc-prompt-optimize（已判死），manifest 注记，hermes 侧 pause。
+- self_optimizer D 相试点状态机：pending→piloting→adopted/rolled_back，
+  基准门红时禁止晋升+自动回滚（prompt_optimizer 污染 SOUL 教训制度化）。
+
+### 测试
+
+- think_only 15/15、parse_hardening 12/12、调度三套件、mechanism/
+  acceptance、auto_acceptance 22/22、queue 9/9、self_optimizer 自检+
+  试点三断言、monitor_cron_stale（含新样本）全绿。
+
+### 已知事项
+
+- review_dossier.py 同文件含并行会话的「研究基础申请人无关化」口径
+  改动（引用 v6.9.64 scope_exclusion），与 PI 档案方案方向相反，
+  已提交待用户裁决（A 无关化 / B 可提交优先）。
+- 环③策略优化器：架构决定由每日自迭代窗口承载（提案经 worklist→
+  试点状态机），不再独立改造。
+
+## v7.2.65 - 2026-10-31 自迭代每日窗口：lc-self-optimize 16:30 注册 - 2026-10-31 methods 空心页治理第一批：被消费页 8/10 补全（决策前扫描驱动）
 
 > 承接 v7.2.63 遗留项 3。三项决策前扫描（零 LLM）后执行：
 > ① 721 无模板论文页 95% 为 deepxiv 元数据 stub → 模板统一正式否决（无内容可套）；
@@ -21,18 +80,37 @@
 frontmatter 升级 growth_stage→growing、confidence 0.8-0.9。原空心页备份
 trash/methods-hollow-backup-20261030/。
 
-### 遗留
+### 第二批（同日续，用户裁决"主动完成"）：+6 篇补全、8 篇状态标注 → 空心治理收口
 
-- 被消费空心页余 2：bsv-driven-hhg-quantum_课题理论三角（4 课题）、B-spline_TDDFT_EWS_时延
-  （2 课题）——课题特设页，素材分散于课题 02_literature 与多篇论文，建议下批深读任务或
-  ZCode 任务撰写。
-- 未被消费空心页 12（ATI 全息/SFA CQSFA/量子几何张量/空间群分析等）——零消费风险，
-  低优先批次处理即可。
+- 补全 6：bsv 课题理论三角（4 课题，三角=2410.15503/2608.16027/2604.09284 闭环）、
+  B-spline TDDFT EWS 时延（2 课题，1407.6613）、BSV Wigner 相敏反演（2610.16077）、
+  SFA/CQSFA 统一量子轨道框架（2610.16077+2610.19967 聚合）、高次谐波产生（concepts 134 行聚合）、
+  量子几何张量分析（concepts+pack 证据聚合）。
+- **被消费空心页 12/12 全部补全**。
+- 状态标注 8（零消费、库内无直接素材，不编造）：ATI/CEP镜变体×2/相对论镜面（指向同源主卡
+  [[CEP门控]]/[[SFA_CQSFA统一量子轨道框架]]）、NILES/c-TEPL/DLA/空间群×2（明示素材缺口，
+  待深读或 v7.0.6 式专题治理批次）。
+- 空心复扫：20 → 8（余 8 篇均带状态标注，不再是裸空壳）；methods 合格率 107/115 = 93%。
+
+### 第三步：素材包即时重聚合（用户裁决"不等下次"）
+
+- `kb_methods_pack.py` 正式跑 11/11 课题，kb-methods-pack.md 全部 23:57 重生成——
+  12 篇新方法卡实质内容（原理摘要/参数）即时进入课题素材包，无需等管线下轮聚合。
+  例证：mos2 pack 的 PIMD 条目从空壳简报转述变为完整工作流+诊断协议摘要；
+  attosecond pack 含 CEP门控/EWS 命中 5 处。
+
+### 附带发现（guard --check-all 11/11 fail 为存量，非本轮引入）
+
+- kb_pack_wikilink_guard --check 校验的是**方案正文**（04_proposal/proposal-draft-r*.md）
+  对 KB 方法页/论文卡的 wikilink 引用数——实测 mos2 正文引用 0、最后修改 10-21，
+  即 writer 写正文从不引用 KB wikilink。此为诊断报告 §1.4 已记录的空转通道
+  （「KB wikilink 守卫 12+ 轮复读 0 执行」），属写作规范问题，留待管线侧修
+  （writer prompt 加引用规范），本轮不改方案正文。
 
 ### 验证
 
-- 空心复扫 20 → 14；被消费空心 10 → 2。
-- 6 篇新页结构完整（六节齐全）、参数表数值全部带 [[出处]] wikilink。
+- 空心复扫 20 → 8（余 8 篇带状态标注）；被消费空心 12/12 全补。
+- 12 篇新页结构完整（六节齐全）、参数表数值全部带 [[出处]] wikilink；8 篇标注页含主卡指向。
 
 ## v7.2.64 - 2026-10-31 自迭代第一梯队：轮级复发升级 + 事件驱动判据校准 + 复盘活数据源
 

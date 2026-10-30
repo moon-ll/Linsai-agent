@@ -633,6 +633,15 @@ def _write_dossier_markdown(
         "> ℹ 设计说明：研究基础/工作条件章按设计排除（申请人无关化，"
         "scope_exclusion v6.9.64）——非缺口，无需注入，验收不检查该章。"
     )
+    _sb = m.get("sent_back_count", 0)
+    _pa = m.get("promotion_attempts", 0)
+    if _pa or _sb:
+        lines.append("")
+        lines.append(
+            f"> 🔁 裁决史：曾晋级 {_pa} 次、被退回 {_sb} 次"
+            + ("——多次退回后分数仍平台化时，请考虑结构性重写/合并/换题选项"
+               if _sb >= 3 else "")
+        )
     lines.append("")
     lines.append("## 分数曲线")
     lines.append("")

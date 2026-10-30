@@ -126,6 +126,7 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
     # v7.1.5: 凌晨 02:50 第三档（追赶档）——承接早高峰前的积压，消化昨
     # 日漏网与新进料；与 12:50/18:50/周日20:00 形成 4 时段蒸馏节奏。
     "lc-kb-distill-night": {
+        # v7.2.66 治理减法第一档暂停（积压 0，12:50 主档足够消化日增；恢复：hermes cron resume
         "schedule": "50 2 * * *",
         "category": "framework",
         "purpose": "每日 02:50 知识库蒸馏第三档（--auto，凌晨追赶档）",

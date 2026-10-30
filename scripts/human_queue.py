@@ -123,6 +123,25 @@ def collect_human_queue(
                 }
             )
 
+        # v7.2.66 定案1 三检查点副驾制——大纲检查点（15 分钟级）：
+        # 首轮优化完成后课题的方向/大纲交用户过目（Agent Laboratory 实证
+        # 前端人工介入优于全自动 +0.58/10；本系统唯一非空转裁决=方向修正
+        # berry 案例）。非阻塞：课题继续轮转，用户反馈经 06_feedback 回注；
+        # outline_confirmed=True 后不再出现。
+        elif status == "optimizing" and ps.get("optimization_rounds", 0) >= 1 \
+                and not ps.get("outline_confirmed") \
+                and not ps.get("outline_checkpoint_sent"):
+            items.append(
+                {
+                    "type": "outline_review",
+                    "proposal_id": pid,
+                    "title": ps.get("title", pid),
+                    "waiting_hours": _hours_since(ps.get("updated_at"), now),
+                    "suggested_action": "15 分钟过目大纲与关键判据（方向纠偏成本最低的时刻），可回复意见或确认",
+                    "rounds": ps.get("optimization_rounds", 0),
+                }
+            )
+
         elif status == "drafts":
             waiting = _hours_since(ps.get("created_at") or ps.get("updated_at"), now)
             idea = ps.get("idea_dossier") or {}
@@ -218,6 +237,7 @@ def collect_human_queue(
             "strategy": sum(1 for i in items if i["type"] == "strategy"),
             "cluster_stale": sum(1 for i in items if i["type"] == "cluster_stale"),
             "panel_request": sum(1 for i in items if i["type"] == "panel_request"),
+            "outline_review": sum(1 for i in items if i["type"] == "outline_review"),
             "input_broken": sum(1 for i in items if i["type"] == "input_broken"),
             "escalated": len(escalated),
         },

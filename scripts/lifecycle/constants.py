@@ -100,7 +100,7 @@ MAX_IDEA_REVIEW_ATTEMPTS = 3       # 最多迭代修复次数
 
 # 微调度器 cron 名称与默认调度（每 15 分钟）
 MICRO_SCHEDULER_NAME = "lc-micro-scheduler"
-MICRO_SCHEDULER_SCHEDULE = "*/15 * * * 1-5"  # 工作日每 15 分钟一次
+MICRO_SCHEDULER_SCHEDULE = "*/5 * * * 1-5"  # v7.2.66: 15→5 分钟回频（短步分级后占空比回升，回补 v7.1.7 降频的吞吐损失）
 
 # prompt 自动优化与复盘 cron 表达式
 DEFAULT_PROMPT_OPTIMIZE_SCHEDULE = "0 14 * * *"  # 每天 14:00（工作日时段间隙）
