@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""自迭代每日编排器（v7.2.65，lc-self-optimize 16:30）。
+
+架构依据（用户裁决 2026-10-31 + 外部对标 DGM/DSPy/Voyager）：主链只留
+只读观测与 prompt 注入（复发升级/校准采样）；一切「变异」（prompt/skill/
+调度/门槛）集中到本窗口，过三道闸：基准门 → 单课题试点 → 台账采纳/回滚。
+本版实现 A/B/C/D 四相的确定性骨架，零 LLM、零自动应用。
+
+四相：
+  A 摘要：retrospective 活账本五指标 + 判据校准审计 + glm 空响应计数
+  B 基准门：关键回归套件全绿才允许任何变异进入试点（DGM 式准入）
+  C 提案：⚠ 指标 → memory/self-optimize/worklist.json（ZCode/人工消费，
+    v7.0.7 先例：升级类任务由 ZCode 执行，不自动 apply）
+  D 台账：adoption-ledger.json 试点/采纳/回滚状态机（本版建骨架）
+
+用法：
+    python3 scripts/self_optimizer.py --run          # 每日 16:30 cron 入口
+    python3 scripts/self_optimizer.py --self-check
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Dict, List
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from common import file_lock, load_json, now_utc, save_json  # noqa: E402
+from paths import PROJECT_ROOT  # noqa: E402
+
+REPORT_DIR = PROJECT_ROOT / "memory" / "self-optimize"
+WORKLIST_PATH = REPORT_DIR / "worklist.json"
+LEDGER_PATH = REPORT_DIR / "adoption-ledger.json"
+
+# 基准门套件（全绿 = 变异准入前提；控制在 ~5 分钟内）
+BENCHMARK_SUITES: List[List[str]] = [
+    [sys.executable, str(SCRIPTS_DIR / "review_dossier.py"), "--self-check"],
+    [sys.executable, str(SCRIPTS_DIR / "tests" / "test_params_registry.py")],
+    [sys.executable, str(SCRIPTS_DIR / "tests" / "test_retrospective_live.py")],
+    [sys.executable, str(SCRIPTS_DIR / "tests" / "test_auto_acceptance.py")],
+]
+
+
+def phase_digest() -> Dict[str, Any]:
+    """A 相：汇集活账本指标 + 判据校准审计（只读）。"""
+    out: Dict[str, Any] = {}
+    try:
+        from retrospective import _analyze_live_ledgers
+        out["live"] = _analyze_live_ledgers(period_days=7)
+    except Exception as exc:
+        out["live"] = {"error": str(exc)}
+    try:
+        from review_dossier import audit_criteria_calibration
+        out["calibration"] = audit_criteria_calibration()
+    except Exception as exc:
+        out["calibration"] = {"error": str(exc)}
+    return out
+
+
+def phase_benchmark() -> Dict[str, Any]:
+    """B 相：基准门。任一套件失败 → gate=False（本日禁止一切变异试点）。"""
+    results = []
+    gate = True
+    for cmd in BENCHMARK_SUITES:
+        try:
+            proc = subprocess.run(
+                cmd, capture_output=True, text=True, timeout=600, cwd=str(PROJECT_ROOT))
+            ok = proc.returncode == 0
+        except Exception as exc:
+            ok, proc = False, None
+            results.append({"cmd": cmd[-1], "ok": False, "error": str(exc)})
+            gate = False
+            continue
+        results.append({"cmd": cmd[-1], "ok": ok})
+        gate = gate and ok
+    return {"gate": gate, "suites": results}
+
+
+def _worklist_items(digest: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """C 相：由 ⚠ 指标确定性生成提案条目（不自动应用）。"""
+    items: List[Dict[str, Any]] = []
+
+    def add(source: str, action: str, detail: str) -> None:
+        items.append({"source": source, "action": action, "detail": detail,
+                      "raised_at": now_utc(), "status": "pending"})
+
+    live = (digest.get("live") or {})
+    call = live.get("call_health") or {}
+    if call.get("failure_rate") is not None and call["failure_rate"] > 0.15:
+        add("call_health", "排查 llm_router 降级链",
+            f"失败率 {call['failure_rate']:.1%} 超阈值 15%；TOP 失败 {call.get('top_failures')}")
+    bug = live.get("bug_velocity") or {}
+    if bug.get("bug_velocity_per_day") is not None and bug["bug_velocity_per_day"] > 0.5:
+        add("bug_velocity", "复杂度预算复核",
+            f"BUG 速率 {bug['bug_velocity_per_day']:.2f}/天 超阈值 0.5；近 7 天 {bug.get('bugs_fixed_in_period')} 个")
+    cal = digest.get("calibration") or {}
+    if cal.get("status") == "recalibrate":
+        add("criteria_calibration", "判据重校评估",
+            cal.get("suggestion", ""))
+    return items
+
+
+def phase_worklist(digest: Dict[str, Any]) -> Dict[str, Any]:
+    """C 相：worklist 追加去重（按 source+action 签名）。"""
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    with file_lock("self-optimize-worklist"):
+        data = load_json(WORKLIST_PATH, default={"items": []})
+        existing = {
+            f"{i.get('source')}|{i.get('action')}"
+            for i in data.get("items", []) if i.get("status") == "pending"
+        }
+        added = 0
+        for item in _worklist_items(digest):
+            sig = f"{item['source']}|{item['action']}"
+            if sig not in existing:
+                data["items"].append(item)
+                existing.add(sig)
+                added += 1
+        data["updated_at"] = now_utc()
+        save_json(WORKLIST_PATH, data)
+    return {"added": added, "total_pending":
+            len([i for i in load_json(WORKLIST_PATH, default={"items": []})["items"]
+                 if i.get("status") == "pending"])}
+
+
+def phase_ledger(benchmark: Dict[str, Any], worklist: Dict[str, Any]) -> Dict[str, Any]:
+    """D 相：台账骨架——记录本次会话结论；试点状态机后续版本扩展。"""
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    with file_lock("self-optimize-ledger"):
+        ledger = load_json(LEDGER_PATH, default={"sessions": [], "pilots": []})
+        ledger["sessions"].append({
+            "at": now_utc(),
+            "benchmark_gate": benchmark.get("gate"),
+            "worklist_added": worklist.get("added"),
+        })
+        ledger["sessions"] = ledger["sessions"][-90:]
+        ledger["updated_at"] = now_utc()
+        save_json(LEDGER_PATH, ledger)
+    return {"recorded": True}
+
+
+def run_daily() -> Dict[str, Any]:
+    digest = phase_digest()
+    benchmark = phase_benchmark()
+    worklist = phase_worklist(digest) if benchmark.get("gate") else {"added": 0, "skipped": "基准门未过，本日不发提案"}
+    phase_ledger(benchmark, worklist)
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    report = REPORT_DIR / f"daily-{now_utc()[:10]}.md"
+    lines = [f"# 自迭代日报 {now_utc()[:10]}", "",
+             f"- 基准门：{'✓ 绿' if benchmark.get('gate') else '✗ 红（禁止变异试点）'}",
+             f"- 提案新增：{worklist.get('added', 0)} 条（待消费 {worklist.get('total_pending', '?')}）",
+             f"- 判据校准：{(digest.get('calibration') or {}).get('status', '?')}",
+             "", "## 活指标速览", ""]
+    for key, val in (digest.get("live") or {}).items():
+        lines.append(f"- {key}: {val}")
+    report.write_text("\n".join(lines), encoding="utf-8")
+    return {"benchmark": benchmark.get("gate"), "report": str(report), "worklist": worklist}
+
+
+def _self_check() -> None:
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        global WORKLIST_PATH, LEDGER_PATH, REPORT_DIR
+        old_w, old_l, old_r = WORKLIST_PATH, LEDGER_PATH, REPORT_DIR
+        WORKLIST_PATH = Path(td) / "worklist.json"
+        LEDGER_PATH = Path(td) / "ledger.json"
+        REPORT_DIR = Path(td)
+        digest = {"live": {"call_health": {"failure_rate": 0.243,
+                                           "top_failures": [["glm:空响应", 218]]},
+                           "bug_velocity": {"bug_velocity_per_day": 1.57, "bugs_fixed_in_period": 11}},
+                  "calibration": {"status": "insufficient_samples"}}
+        w1 = phase_worklist(digest)
+        w2 = phase_worklist(digest)  # 幂等：同签名不重复入列
+        assert w1["added"] == 2 and w2["added"] == 0, (w1, w2)
+        phase_ledger({"gate": True}, w1)
+        assert (Path(td) / "ledger.json").exists()
+        WORKLIST_PATH, LEDGER_PATH, REPORT_DIR = old_w, old_l, old_r
+    print("✓ self_optimizer 自检通过")
+
+
+if __name__ == "__main__":
+    if "--self-check" in sys.argv:
+        _self_check()
+    elif "--run" in sys.argv:
+        import json
+        print(json.dumps(run_daily(), ensure_ascii=False, indent=2, default=str))
+    else:
+        print(__doc__)

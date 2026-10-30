@@ -85,6 +85,16 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
     # retrospective.run_retrospective 由周日反思链内 reflection_link_deep_review
     # job 复用执行（报告落 memory/weekend-reflection/link-deep-review-{date}.md），
     # 周一独立 cron 不再需要。残留实例由 monitor 对账外的手工/安装清理移除。
+    # v7.2.65: 自迭代每日窗口（用户裁决 10-31）——16:30 为全周唯一无固定
+    # 任务碰撞槽位（工作日 13-18 设计空窗内、避开周六 14:00 weekend-output
+    # 与 18:50 蒸馏）。编排：活指标摘要→基准门→提案 worklist→台账；
+    # 零 LLM、零自动应用（变异须经基准门+试点+台账三闸，DGM 式准入）。
+    "lc-self-optimize": {
+        "schedule": "30 16 * * *",
+        "category": "framework",
+        "purpose": "每日 16:30 自迭代窗口：self_optimizer 四相（摘要/基准门/提案/台账）",
+        "depends": [],
+    },
     "lc-daily-backup": {
         "schedule": "0 13 * * *",
         "category": "framework",
