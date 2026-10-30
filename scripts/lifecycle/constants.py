@@ -130,6 +130,16 @@ DAILY_BACKUP_CRON_NAME = "lc-daily-backup"
 DAILY_SYNC_SCHEDULE = "0 23 * * *"  # 每天 23:00
 DAILY_SYNC_CRON_NAME = "lc-daily-sync"
 
+# 评审团 cron 宿主（v7.2.57）：每天 10:00 跑 panel_review --run-all。
+# 背景（P0-1 根因残余）：panel_review_requested 标志由 monitor 设置后，
+# 此前无任何 cron 调度宿主消费——11/11 课题同时带标志时主链自动轮转
+# 冻结 126h，只能靠人工 --run-all 或健康检查轮救火（10-29 终结的 P0-1
+# 停摆即此形态）。队列空时 --run-all 秒退零成本；10:00 在 lc-daily-
+# orchestrate（08:55）入队之后、lc-kb-sync（12:40）之前，最坏卡滞
+# 从"无限期"收敛到 24h。
+PANEL_REVIEW_CRON_NAME = "lc-panel-review"
+DEFAULT_PANEL_REVIEW_SCHEDULE = "0 10 * * *"  # 每天 10:00
+
 # stale 阈值：running 超过该秒数视为死锁
 # v6.8.3-fix9: 从 3600s 降低到 1800s（30min）。
 # critic/writer 的 timeout 见下方分级常量（900/1200s），正常执行最长 ~12min。

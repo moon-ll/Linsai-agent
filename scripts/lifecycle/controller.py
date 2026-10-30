@@ -253,6 +253,17 @@ python3 scripts/sync_engine.py
 exit 0
 """.format(project=project)
 
+        # v7.2.57 评审团宿主：消费 panel_review_requested 队列（P0-1 停摆
+        # 根因残余——此前无 cron 宿主，标志积压时主链自动轮转冻结）。
+        # 不用 set -e：panel_review --run-all 逐课题容错（v7.2.57），
+        # python 退出码不阻断收尾。
+        panel_review = """#!/bin/bash
+cd {project}
+# v7.2.57 每天 10:00 评审团队列消费（队列空时零成本退出）
+python3 scripts/panel_review.py --run-all
+exit 0
+""".format(project=project)
+
         return {
             "orchestrate": _write_wrapper_script("lc_orchestrate.sh", orchestrate),
             "repair": _write_wrapper_script("lc_repair.sh", repair),
@@ -271,6 +282,8 @@ exit 0
             "kb_distill": _write_wrapper_script("lc_kb_distill.sh", kb_distill),
             "daily_backup": _write_wrapper_script("lc_daily_backup.sh", daily_backup),
             "daily_sync": _write_wrapper_script("lc_daily_sync.sh", daily_sync),
+            # v7.2.57: 评审团宿主 wrapper（setup_cron_framework 消费）
+            "panel_review": _write_wrapper_script("lc_panel_review.sh", panel_review),
         }
 
     def _worker_script_for_proposal(self, proposal_id: str) -> Path:

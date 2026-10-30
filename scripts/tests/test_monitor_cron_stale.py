@@ -95,6 +95,8 @@ class MonitorCronStaleTests(TestSuite):
             # 与 cron_manifest 清单一致（否则拓扑对账报 missing）
             from lifecycle.constants import (
                 DEFAULT_WEEKEND_INPUT_SCHEDULE,
+                PANEL_REVIEW_CRON_NAME,
+                DEFAULT_PANEL_REVIEW_SCHEDULE,
                 WEEKEND_INPUT_ANCHOR_CRONS,
                 WEEKEND_INPUT_CRON_NAME,
                 WEEKEND_INPUT_NIGHT_CRONS,
@@ -115,6 +117,8 @@ class MonitorCronStaleTests(TestSuite):
                 "lc-kb-distill-sunday": "0 20 * * 0",  # v6.9.99（T2）
                 "lc-daily-backup": "0 13 * * *",  # v6.9.54 新增，纳入拓扑清单
                 "lc-weekend-summary": "0 22 * * 0",  # v6.9.99（T2）
+                # v7.2.57: 评审团宿主入册（否则拓扑对账报 missing）
+                PANEL_REVIEW_CRON_NAME: DEFAULT_PANEL_REVIEW_SCHEDULE,
                 WEEKEND_INPUT_CRON_NAME: DEFAULT_WEEKEND_INPUT_SCHEDULE,
             }
             for _n, _s in list(WEEKEND_INPUT_ANCHOR_CRONS) + list(WEEKEND_INPUT_NIGHT_CRONS):

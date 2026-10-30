@@ -22,7 +22,7 @@ from __future__ import annotations
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from common import file_lock, load_json, now_utc, save_json
 from paths import PROJECT_ROOT
@@ -226,13 +226,20 @@ def cluster_similarity(a: Dict[str, Any], b: Dict[str, Any]) -> float:
 
 
 # v7.2.4: orphan → 现有课题直连路由参数（不经簇的补充通道）
-ORPHAN_ROUTE_SIM_THRESHOLD = 0.35
+# v7.2.57: 0.35 → 0.25——按真实分布重标定（与 v7.2.56 聚类阈值同方法论）。
+ORPHAN_ROUTE_SIM_THRESHOLD = 0.25
 """orphan vs 课题文本路由线。口径 = 0.6×关键词命中率 + 0.4×正文 overlap：
 
 关键词命中率（主信号，可解释）＝ orphan 关键词中其全部 2-gram/整词
 都出现在课题设想文本里的比例；正文 overlap ＝ orphan 摘要 token 落在
-课题文本中的比例（min 集合分母）。命中 50% 关键词 + 正文 0.13 →
-0.35 过线。首版标定值，观察 2 周的 routed/remaining 比例后调参。"""
+课题文本中的比例（min 集合分母）。
+
+v7.2.57 标定依据：首版 0.35 落在真实分布远端统计不可达——917 孤儿 ×
+11 课题实测每孤儿最高分分布 max=0.359 / p99=0.331 / p95=0.288 / p85
+≈0.25 / 中位 0.183，≥0.35 仅 1 条（0.1%），通道连续多周零路由（10-29
+健康检查 #9 残余项实测）。下调至 0.25（p85 区间）后过线 135 条，其中
+86% 同时通过方向词表+核心范式双命中（input_jobs 侧 route_filter 前置
+过滤，与 _new_gates 同口径），叠加每课题周上限 5 条防灌水。"""
 
 ORPHAN_ROUTE_MAX_PER_PROPOSAL = 5
 """每课题每周挂载上限（防灌水：低分长尾大量涌入会稀释课题视野）。"""
@@ -285,6 +292,7 @@ def route_orphans_to_proposals(
     proposal_texts: Dict[str, str],
     threshold: float = ORPHAN_ROUTE_SIM_THRESHOLD,
     max_per_proposal: int = ORPHAN_ROUTE_MAX_PER_PROPOSAL,
+    route_filter: Optional[Callable[[Dict[str, Any]], bool]] = None,
 ) -> Dict[str, Any]:
     """orphan 池直连现有课题（v7.2.4）——不经簇的补充路由。
 
@@ -294,11 +302,18 @@ def route_orphans_to_proposals(
     的 orphan 挂载为课题 supplementary 信息源并移出池子（挂载动作由
     调用方 input_jobs 执行——本函数只做匹配与池操作，保持纯函数可测）。
 
+    v7.2.57: 新增 route_filter 前置过滤——阈值只保证"与某课题文本相
+    似"，不保证"方向在射程内"（实测过线条目中 14% 双命中不过）。
+    调用方传入方向闸（scope_hit + core_theme_hit，与 _new_gates 同
+    口径）双重把关；filter 拒绝的 orphan 一律留池（不移出，继续等待
+    聚簇或超龄清理），不产生路由记录。
+
     Args:
         registry: 簇注册表（orphans 原地更新：命中项移除，余者保留）
         proposal_texts: {proposal_id: 设想文本}
         threshold: 路由线（ORPHAN_ROUTE_SIM_THRESHOLD）
         max_per_proposal: 每课题本周挂载上限
+        route_filter: 可选方向闸（入参 orphan 条目，True 才允许路由）
 
     Returns:
         {"routed": [{"source_id", "proposal_id", "score"}...],
@@ -311,7 +326,7 @@ def route_orphans_to_proposals(
     for o in orphans:
         sid = o.get("source_id", "")
         best_pid, best_score = None, 0.0
-        if sid and proposal_texts:
+        if sid and proposal_texts and (route_filter is None or route_filter(o)):
             for pid, text in proposal_texts.items():
                 if per_proposal.get(pid, 0) >= max_per_proposal:
                     continue

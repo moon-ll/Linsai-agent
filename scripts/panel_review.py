@@ -630,8 +630,18 @@ def main() -> None:
     if args.run_all:
         for e in panel_queue():
             print(f"=== {e['proposal_id']} ===", flush=True)
-            r = run_panel(e["proposal_id"], dry_run=args.dry_run)
-            print(json.dumps(r, ensure_ascii=False), flush=True)
+            # v7.2.57: 逐课题容错——单课题评审中途异常不得中断队列其余
+            # 课题（cron 宿主 lc-panel-review 无人值守消费，中断即复现
+            # P0-1"标志积压无消费者"形态）
+            try:
+                r = run_panel(e["proposal_id"], dry_run=args.dry_run)
+                print(json.dumps(r, ensure_ascii=False), flush=True)
+            except Exception as exc:  # noqa: BLE001
+                print(json.dumps({
+                    "success": False,
+                    "proposal_id": e["proposal_id"],
+                    "error": f"评审团运行异常（跳过继续队列）: {exc}",
+                }, ensure_ascii=False), flush=True)
         return
     parser.print_help()
 

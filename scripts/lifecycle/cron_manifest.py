@@ -27,6 +27,7 @@ from .constants import (
     DEFAULT_KB_DISTILL_SCHEDULE,
     DEFAULT_KB_SYNC_SCHEDULE,
     DEFAULT_ORCHESTRATE_SCHEDULE,
+    DEFAULT_PANEL_REVIEW_SCHEDULE,
     DEFAULT_PROMPT_OPTIMIZE_SCHEDULE,
     DEFAULT_REPAIR_SCHEDULE,
     DEFAULT_WEEKEND_INPUT_SCHEDULE,
@@ -36,6 +37,7 @@ from .constants import (
     KB_DISTILL_SUNDAY_SCHEDULE,
     KB_SYNC_CRON_NAME,
     MICRO_SCHEDULER_SCHEDULE,  # v7.2.1: 启用 lc-micro-scheduler 漂移检测
+    PANEL_REVIEW_CRON_NAME,  # v7.2.57: 评审团宿主
     WEEKEND_INPUT_ANCHOR_CRONS,
     WEEKEND_INPUT_CRON_NAME,
     WEEKEND_INPUT_NIGHT_CRONS,
@@ -146,6 +148,15 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
         "schedule": MICRO_SCHEDULER_SCHEDULE,
         "category": "scheduler",
         "purpose": "微调度器：时段内派发 job、清理 stale、维护看板",
+        "depends": ["lc-daily-orchestrate"],
+    },
+    PANEL_REVIEW_CRON_NAME: {
+        # v7.2.57: 评审团宿主——此前 panel/review 类 cron 为 0，
+        # panel_review_requested 标志积压无人消费致主链轮转冻结
+        # （P0-1 停摆 126h 的根因残余）。队列空时 --run-all 秒退。
+        "schedule": DEFAULT_PANEL_REVIEW_SCHEDULE,
+        "category": "framework",
+        "purpose": "每日 10:00 评审团队列消费：三角色评审+writer 深度修改+critic 验收",
         "depends": ["lc-daily-orchestrate"],
     },
 }

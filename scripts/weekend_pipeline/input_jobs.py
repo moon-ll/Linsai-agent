@@ -536,10 +536,29 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
     # 超线挂载 supplementary 并移出池；挂载失败回池（不丢数据）。
     orphan_route = {"routed": [], "candidates": 0, "remaining": 0, "mounted": 0}
     try:
-        from .clusters import route_orphans_to_proposals
+        from .clusters import SUMMARY_TEXT_LIMIT, route_orphans_to_proposals
         proposal_texts = _collect_proposal_texts()
         if proposal_texts:
-            orphan_route = route_orphans_to_proposals(registry, proposal_texts)
+            # v7.2.57: 方向前置闸——阈值 0.25（v7.2.57 标定）只保证与某课题
+            # 文本相似，不保证方向在射程内（实测过线 135 条中 14% 双命中
+            # 不过）。与 _new_gates 同口径（scope_hit 方向词表 + core_theme_hit
+            # 核心范式），被拒条目留池继续积累，不入路由。
+            from .sources import core_theme_hit, load_scope_terms, scope_hit
+
+            _scope_terms = load_scope_terms()
+
+            def _orphan_direction_gate(o: Dict[str, Any]) -> bool:
+                text = " ".join([
+                    str(o.get("title") or ""),
+                    str(o.get("summary") or "")[:SUMMARY_TEXT_LIMIT],
+                    " ".join(o.get("keywords") or []),
+                ])
+                return (scope_hit(text, _scope_terms) is not None
+                        and core_theme_hit(text) is not None)
+
+            orphan_route = route_orphans_to_proposals(
+                registry, proposal_texts, route_filter=_orphan_direction_gate,
+            )
             orphan_route["mounted"] = 0
             for r in orphan_route.get("routed", []):
                 entry = r.get("entry") or {}

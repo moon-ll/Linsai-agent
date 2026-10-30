@@ -10,8 +10,10 @@ from paths import PROJECT_ROOT
 
 from .constants import (
     DEFAULT_ORCHESTRATE_SCHEDULE,
+    DEFAULT_PANEL_REVIEW_SCHEDULE,
     DEFAULT_PROMPT_OPTIMIZE_SCHEDULE,
     DEFAULT_REPAIR_SCHEDULE,
+    PANEL_REVIEW_CRON_NAME,
     DEFAULT_KB_SYNC_SCHEDULE,
     KB_SYNC_CRON_NAME,
     DEFAULT_KB_DISTILL_SCHEDULE,
@@ -128,6 +130,8 @@ def cleanup_cron_duplicates(
             # 安装器已补，重复实例检测需同步覆盖
             DAILY_BACKUP_CRON_NAME,
             DAILY_SYNC_CRON_NAME,
+            # v7.2.57：评审团宿主纳入去重清单（安装器已补）
+            PANEL_REVIEW_CRON_NAME,
         ]
     removed: List[Dict[str, str]] = []
     # 按 name 分组
@@ -204,6 +208,15 @@ def setup_cron_framework(
         schedule=repair_schedule,
     )
 
+    # v7.2.57 评审团宿主 cron——消费 panel_review_requested 队列。
+    # P0-1 停摆根因残余：此前 panel/review 类 cron 为 0，标志积压时
+    # 主链自动轮转冻结（10-29 实测 11/11 课题带标志卡 126h）。
+    panel = _cron_create_idempotent(
+        script_name="lc_panel_review.sh",
+        name=PANEL_REVIEW_CRON_NAME,
+        schedule=DEFAULT_PANEL_REVIEW_SCHEDULE,
+    )
+
     # 全局微调度器 cron（每 15 分钟执行一个 job）
     micro = self.schedule_micro_scheduler()
 
@@ -214,10 +227,12 @@ def setup_cron_framework(
     orch_now = self.run_orchestrator()
 
     result = {
-        "success": orch.get("success") and rep.get("success") and micro.get("success"),
+        "success": (orch.get("success") and rep.get("success")
+                    and panel.get("success") and micro.get("success")),
         "removed_old": removed,
         "orchestrate": orch,
         "repair": rep,
+        "panel_review": panel,
         "micro_scheduler": micro,
         "paused_workers": pause_res.get("paused", []),
         "first_orchestrate": orch_now,
