@@ -1388,8 +1388,31 @@ def _write_supplementary_sources(
         if not entries:
             return False
         out = lit_dir / f"supplementary-sources-{now_utc()[:10]}.json"
-        save_json(out, {"proposal_id": proposal_id, "cluster_id": cluster.get("cluster_id", ""),
-                        "entries": entries})
+        # v7.2.58 BUG-22 修复：同日多簇/多 orphan 挂载同一课题时，
+        # 旧实现整文件覆盖（同日同名文件 → 后写覆盖先写），实测
+        # orphan-route 单次路由 30 条只剩 1 条（29 条静默丢失）。
+        # 改为「读旧文件 → 按 source_id 去重合并 → 整文件回写」，
+        # 保留旧 entries 的 cluster_id 来源信息（clusters 列表）。
+        existing = load_json(out, default={}) or {}
+        merged: List[Dict[str, Any]] = []
+        merged_sids = set()
+        for e in (existing.get("entries") or []) + entries:
+            sid = e.get("source_id", "")
+            if not sid or sid in merged_sids:
+                continue
+            merged_sids.add(sid)
+            merged.append(e)
+        cluster_ids = list(existing.get("clusters") or [])
+        cid = cluster.get("cluster_id", "")
+        if cid and cid not in cluster_ids:
+            cluster_ids.append(cid)
+        payload = {
+            "proposal_id": proposal_id,
+            "cluster_id": cluster_ids[0] if cluster_ids else "",
+            "clusters": cluster_ids,
+            "entries": merged,
+        }
+        save_json(out, payload)
         return True
     except Exception as e:
         if _log:

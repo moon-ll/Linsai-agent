@@ -1,5 +1,67 @@
 # 变更记录
 
+## v7.2.58 - 2026-10-30 BUG-22 修复：同日多次挂载补充信息源被整文件覆盖
+
+> 承接 healthcheck v67 轮代码变更轮复核（v7.2.56 / v7.2.57 全路径
+> 追踪 + 存量深扫）发现的静默数据丢失缺陷。
+
+### 根因
+
+`weekend_pipeline/input_jobs.py::_write_supplementary_sources` 以
+**「课题 + 日期」单键**落盘 `supplementary-sources-{date}.json`，但每次
+调用都 `save_json` **整文件覆盖**。同日同一课题被多次挂载时，后写覆盖
+先写，前次条目静默消失。
+
+### 触发场景（可构造，v7.2.57 落地后必然发生）
+
+`run_input_cluster_assign` 的 orphan-route 直连通道对每课题最多路由
+5 条 orphan（`ORPHAN_ROUTE_MAX_PER_PROPOSAL`），并对**每条** orphan
+单独调用一次 `_write_supplementary_sources`（伪簇 `orphan-route-{date}`）。
+5 条写入同名文件 → 只剩最后 1 条。
+
+**独立复现**（隔离目录 + 真实生产孤儿池 + 真实路由 + 真实挂载函数）：
+
+```
+路由结果 routed = 30（6 课题 × 每课题 5 条饱和）
+落盘文件数: 1 ['supplementary-sources-2026-10-30.json']
+   entries=1
+磁盘实际保留条目数: 1 | 路由声明 routed: 30
+结论: ❌ 丢失 29 条
+```
+
+即 v7.2.57 把通道从 0 条打通到 30 条/周的同时，把「29/30 条静默丢失」
+一并激活。丢失的条目已从 orphan 池移除（`route_orphans_to_proposals`
+先 `registry["orphans"] = keep`），**池内也不复存在** → 双重丢失。
+
+### 修复
+
+`_write_supplementary_sources` 改为「读旧文件 → 按 `source_id` 去重
+合并 → 整文件回写」：
+
+- 保留旧 entries，新增 `clusters` 字段记录当日全部来源簇 id（旧的
+  单值 `cluster_id` 保留为兼容字段，取首个）
+- 同一 `source_id` 重复挂载幂等（不产生重复条目）
+- 不改调用方语义，`_write_supplementary_sources` 仍返回 bool
+
+### 影响面
+
+- 历史生产数据未发生覆盖（审计 62 个 supplementary 文件：**同日同课题
+  多簇落盘 0 例**）——因旧阈值 0.35 下通道连续多周零路由，orphan-route
+  伪簇文件仅 8 个且每个对应课题当日仅 1 次挂载
+- 影响面限于 v7.2.57 之后的 orphan-route 通道与同日多簇 expansion/merge
+  通道；`optimize.py` 的可信池（`02_literature/` 全量 rglob）本身按文件
+  扫描，合并后条目全部可见
+
+### 验证
+
+- `test_orphan_route` 新增 §5 BUG-22 回归用例（同日 5 次挂载 entries
+  必须为 5 + 重复 source_id 幂等）
+- **反向断言**：临时还原旧覆盖行为 → 新用例转红 3 项（实际 1 ≠ 期望 5），
+  恢复修复版本 → 全绿
+- `python3 scripts/self_test.py --module` 回归 **2722/2727**（较修复前
+  2714/2719 **+8 通过、0 新增失败**，5 失败为预存族：think-only 3 +
+  幽灵写入 1 + token 冗余 1）
+
 ## v7.2.57 - 2026-10-30 输入端闸门 C 标定 + 评审团 cron 宿主
 
 > 用户指令「修复」（承接 10-29 全面诊断的 4 项建议：优先项闸门 C

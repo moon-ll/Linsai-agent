@@ -195,6 +195,74 @@ class OrphanRouteTests(TestSuite):
         self.assert_true("route_filter=_orphan_direction_gate" in src,
                          "路由调用挂接方向闸")
 
+        # ============================================================
+        # 5. v7.2.58 BUG-22：同日多次挂载不得覆盖丢条目
+        # ============================================================
+        # 5a. 同一课题同日挂载 5 条 → 磁盘 entries 必须是 5 条
+        #     （旧实现整文件覆盖：只剩最后 1 条，实测 orphan-route
+        #      单次路由 30 条丢 29 条）
+        import json as _json
+        import shutil as _shutil
+        import tempfile as _tempfile
+
+        from weekend_pipeline import input_jobs as _ij
+        from proposal_lifecycle import ProposalLifecycle as _PL
+
+        _tmp = Path(_tempfile.mkdtemp(prefix="orphan_mount_merge_"))
+        try:
+            _prop = _tmp / "optimizing" / "general-bug22"
+            (_prop / "02_literature").mkdir(parents=True)
+            _orig_find = _PL._find_proposal_dir
+            _PL._find_proposal_dir = lambda self, pid: _prop
+            try:
+                for i in range(5):
+                    _ok = _ij._write_supplementary_sources(
+                        "general-bug22",
+                        {
+                            "cluster_id": f"orphan-route-2026-10-30",
+                            "member_summaries": [{
+                                "source_id": f"paper:bug22-{i}",
+                                "title": f"T{i}", "summary": "s", "path": "p.md",
+                            }],
+                        },
+                        {},
+                    )
+                    self.assert_true(_ok, f"第 {i + 1} 次挂载应成功")
+            finally:
+                _PL._find_proposal_dir = _orig_find
+
+            _out = (_prop / "02_literature"
+                    / f"supplementary-sources-{_ij.now_utc()[:10]}.json")
+            _data = _json.loads(_out.read_text(encoding="utf-8"))
+            _sids = [e.get("source_id") for e in (_data.get("entries") or [])]
+            self.assert_eq(len(_sids), 5, "同日 5 次挂载后 entries 应为 5 条（不覆盖）")
+            self.assert_eq(sorted(_sids),
+                           [f"paper:bug22-{i}" for i in range(5)],
+                           "5 条 source_id 全部保留")
+
+            # 5b. 幂等：同一 source_id 重复挂载不产生重复条目
+            _orig_find = _PL._find_proposal_dir
+            _PL._find_proposal_dir = lambda self, pid: _prop
+            try:
+                _ij._write_supplementary_sources(
+                    "general-bug22",
+                    {
+                        "cluster_id": "orphan-route-2026-10-30",
+                        "member_summaries": [{
+                            "source_id": "paper:bug22-0",
+                            "title": "T0", "summary": "s", "path": "p.md",
+                        }],
+                    },
+                    {},
+                )
+            finally:
+                _PL._find_proposal_dir = _orig_find
+            _data2 = _json.loads(_out.read_text(encoding="utf-8"))
+            self.assert_eq(len(_data2.get("entries") or []), 5,
+                           "重复 source_id 不应新增条目（按 source_id 去重）")
+        finally:
+            _shutil.rmtree(_tmp, ignore_errors=True)
+
 
 def main() -> None:
     suite = OrphanRouteTests()
