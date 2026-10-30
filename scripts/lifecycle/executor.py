@@ -1430,6 +1430,24 @@ def _run_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
     if not writer_result.get("success"):
         return {"success": False, "error": writer_result.get("error", "writer 失败")}
 
+    # v7.2.67: draft 同步守卫——sections 任一文件比 proposal-draft.md 新则
+    # 立即重组（修 A 类缺陷：mos2 曾 draft 3GV/m vs sections 6.1GV/m 失同步、
+    # attosecond 检索截止日期两版；下游若读 draft 而非 sections，已修复的
+    # 错误会复活）。零 LLM。
+    try:
+        from proposal_sections import ProposalSections as _PS
+        _draft = prop_dir / "04_proposal" / "proposal-draft.md"
+        _sec_dir = prop_dir / "04_proposal" / "sections"
+        if _sec_dir.exists():
+            _newest_sec = max(f.stat().st_mtime for f in _sec_dir.glob("*.md"))
+            if (not _draft.exists()) or (_draft.stat().st_mtime < _newest_sec):
+                _PS(prop_dir / "04_proposal").assemble_draft()
+                if _log:
+                    _log.info(f"[{proposal_id}] draft 落后于 sections，已自动重组")
+    except Exception as _e:
+        if _log:
+            _log.debug(f"[{proposal_id}] draft 同步守卫异常（fail-open）: {_e}")
+
     # v7.2.32: 写后质量门——KB 引用守卫（v7.2.30 wikilink 节点格式）
     # + 6 章节硬模板守卫（v7.2.30 structure_guard）。
     # 任何 fail 不阻断当前 job（fail-open 原则），仅入 prop_state.quality_warning

@@ -790,6 +790,14 @@ NEW_WEEKLY_QUOTA = 2
 # merge/expansion 信息注入，不满足则 defer 继续积累）
 NEW_MIN_MEMBERS = 3
 
+# v7.2.67: 锦标赛制新颖性终审参数。Jaccard 词袋相似度无区分度实证
+# （「结构压缩调控 HHG」vs「MoS₂ HHG 调控」= 0.01、order↔new 同题
+# 65-70% 未检出），词袋分数不配做同质性终审。对标 Google AI
+# co-scientist 的 Elo 锦标赛：Jaccard 只做预筛（省调用），同质性
+# 终审交给 pairwise LLM 对比仲裁（一次调用裁一个课题对）。
+TOURNAMENT_TOP_K = 5
+TOURNAMENT_VERDICTS = ("同质", "正交", "互补")
+
 # v6.9.18 补：运维簇识别词（路由前置过滤）。08-16 复跑实测运维简报
 # 簇（"每日简报/hermes-briefing"）知识卡含个别领域词可过方向关，
 # LLM 仲裁无 reject 选项只能判 new——注册了运维课题。
@@ -882,15 +890,11 @@ def _new_gates(
     # 簇 gap 完整且具体）。研究缺口说不清的簇不足以支撑开题。
     if not str(cluster.get("research_gap") or "").strip():
         return False, "知识卡缺 research_gap（研究缺口不明，不足以支撑开题）"
-    # 与现有课题的重叠检查（hold 线对齐 idea_generator 口径）
-    try:
-        from idea_generator import IDEA_HOLD_SIMILARITY
-    except Exception:
-        IDEA_HOLD_SIMILARITY = 0.50
-    for p in proposals:
-        if _jaccard_similarity(cluster_text, p["title"] + " " + p["text"]) >= IDEA_HOLD_SIMILARITY:
-            return False, f"与现有课题 {p['proposal_id']} 高度重叠"
-    return True, "成员/知识卡/方向/范式/体系/缺口/重叠/配额八关全过"
+    # v7.2.67: 重叠关前移至 _tournament_novelty_gate（Jaccard 预筛 +
+    # pairwise LLM 锦标赛终审）——词袋 ≥0.50 直接判同质降级 merge（旧
+    # 口径是 defer 闷着），其余交给 LLM 三判仲裁；在 run_input_topic_match
+    # 的 new 分支先于本门槛执行，走到这里时同质性已被终审排除。
+    return True, "成员/知识卡/方向/范式/体系/缺口/配额七关全过（重叠关已前移锦标赛终审）"
 
 
 def _defer_signal(reason: str) -> str:
@@ -969,6 +973,7 @@ def run_input_topic_match(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
         # 几行成本可忽略，截断漏检代价是整个重复课题。
 
         action, target_id, reason = None, None, ""
+        merge_target = None  # v7.2.67: 锦标赛降级时的同质课题标注
         best = scored[0] if scored else None
         if best and best["score"] >= 0.35:
             # 高置信重合：archived 课题 → expansion（文献挂载），
@@ -982,20 +987,43 @@ def run_input_topic_match(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
             # 中低置信：LLM 仲裁（top-3 候选一起判断，概念级重合）
             action, target_id, reason = _llm_arbitrate_cluster(c, scored)
             if action == "new":
-                # LLM 判新也要过门槛（弱簇/离题/配额尽 → defer）
-                ok, gate_reason = _new_gates(c, proposals, scope_terms, quota_left)
-                if ok:
-                    quota_left -= 1
-                    reason = f"{reason}；{gate_reason}"
+                # v7.2.67 锦标赛制新颖性终审：Jaccard 词袋分数测不出
+                # 同机制不同术语的同质题（order↔new 同题 65-70% 未检
+                # 出），pairwise LLM 仲裁做终审。任一判「同质」→ new
+                # 降级走既有 merge 路径（archived 同质课题挂文献为
+                # expansion），不占 new 配额。
+                t_action, t_target, t_reason = _tournament_novelty_gate(c, proposals)
+                if t_action == "merge":
+                    t_status = next(
+                        (p["status"] for p in proposals if p.get("proposal_id") == t_target),
+                        None,
+                    )
+                    if t_status == "archived":
+                        action, target_id = "expansion", t_target
+                    else:
+                        action, target_id = "merge", t_target
+                    merge_target = t_target
+                    reason = f"锦标赛终审判同质，new 降级：{t_reason}"
                 else:
-                    action, target_id = "defer", None
-                    reason = f"new 门槛未过：{gate_reason}"
+                    # LLM 判新也要过门槛（弱簇/离题/配额尽 → defer）
+                    ok, gate_reason = _new_gates(c, proposals, scope_terms, quota_left)
+                    if ok:
+                        quota_left -= 1
+                        # t_reason 并入 reason：锦标赛结论（N 对全部正交/
+                        # 互补 或 fail-open 回退）随路由落盘，可观测
+                        reason = f"{reason}；{gate_reason}；{t_reason}"
+                    else:
+                        action, target_id = "defer", None
+                        reason = f"new 门槛未过：{gate_reason}"
 
         routes.append({
             "cluster_id": c["cluster_id"],
             "cluster_title": c.get("title", ""),
             "action": action or "new",
             "target_id": target_id,
+            # v7.2.67: 锦标赛判同质降级时标注 merge_target（观测用，
+            # compose 仍按 action/target_id 走既有落地路径）
+            "merge_target": merge_target,
             "reason": reason,
             "signal": _defer_signal(reason) if (action or "new") == "defer" else None,
             "members": len(c.get("member_source_ids", [])),
@@ -1096,6 +1124,151 @@ def _llm_arbitrate_cluster(
             target = None
         return action, target, verdict.get("reason", "LLM 仲裁")
     return "new", None, "LLM 仲裁失败，按新课题处理"
+
+
+# ---------------------------------------------------------------------------
+# v7.2.67: 锦标赛制新颖性终审（new 动作闸门）
+# ---------------------------------------------------------------------------
+
+
+def _tournament_pairwise_verdict(
+    candidate_text: str,
+    proposal_id: str,
+    proposal_text: str,
+    timeout: int = 90,
+) -> Optional[Dict[str, str]]:
+    """单课题对 pairwise 仲裁（一次调用只裁一对，控制成本）。
+
+    通过 llm_gateway（_llm_json → llm_complete，prefer="weekend_input"）
+    调 LLM，要求输出三判 JSON。本函数不做任何判定兜底——LLM 不可用/
+    调用失败/输出不合法一律返回 None，fail-open 决策交给调用方。
+
+    Returns:
+        {"verdict": "同质|正交|互补", "reason": "..."}；失败 → None。
+    """
+    if not is_llm_available():
+        return None
+    system = (
+        "你是林赛，负责新研究课题立项前的新颖性终审（锦标赛制 pairwise 对比仲裁）。\n"
+        "给定候选新课题与一个现有课题的核心设想文本，从科学问题、研究方法、"
+        "材料体系三个维度判断二者关系，三选一：\n"
+        "同质 = 研究问题/方法/材料体系实质重叠，二者都立项会在评审时自撞"
+        "（同一创新点撞车）；\n"
+        "正交 = 研究问题与方法均不重叠，相互独立；\n"
+        "互补 = 有可挂靠的信息源交集（同领域文献/共用技术），但科学问题"
+        "独立成立，不构成评审自撞。\n"
+        "判定纪律：词面相似不等于同质——不同术语可指同一机制，相同术语"
+        "可指不同问题，以三个维度的实质重叠为准。\n"
+        '只输出 JSON：{"verdict": "同质|正交|互补", "reason": "一句话依据"}，'
+        "verdict 必须是三值之一。"
+    )
+    user = (
+        f"【候选新课题（知识簇设想）】\n{(candidate_text or '')[:600]}\n\n"
+        f"【现有课题 {proposal_id}】\n{(proposal_text or '')[:600]}\n\n"
+        "判断两个设想的关系并输出 JSON。"
+    )
+    verdict = _llm_json(system, user, timeout=timeout)
+    if isinstance(verdict, dict) and verdict.get("verdict") in TOURNAMENT_VERDICTS:
+        return {"verdict": verdict["verdict"], "reason": str(verdict.get("reason", ""))[:200]}
+    return None
+
+
+def _tournament_novelty_gate_for_texts(
+    candidate_text: str,
+    proposals: List[Dict[str, Any]],
+) -> tuple:
+    """锦标赛制新颖性闸门（通用引擎，v7.2.67）。
+
+    流程：
+        1. Jaccard 预筛：与全部现有课题打分取 top-TOURNAMENT_TOP_K 最相
+           似候选（预筛省调用）；最高分 ≥ 0.50（IDEA_HOLD_SIMILARITY 口
+           径）→ 直接判同质，不调 LLM。
+        2. 锦标赛：对每个候选做 pairwise LLM 仲裁（三判：同质/正交/互
+           补），任一「同质」→ new 降级 merge（目标=该课题）；全部
+           「正交/互补」→ 放行 new。
+        3. fail-open：LLM 不可用/单对仲裁失败 → 记 warning 并按旧
+           Jaccard 判定该对（预筛已保证 < 0.50 → 不重叠），不阻塞周末
+           流水线。
+
+    Args:
+        candidate_text: 候选新课题的核心设想文本。
+        proposals: [{"proposal_id", "status", "text"}] 形式的现有课题。
+
+    Returns:
+        (action, merge_target_id, reason)：action ∈ ("new", "merge")。
+    """
+    if not proposals:
+        return "new", None, "无现有课题，天然新颖"
+    try:
+        from idea_generator import IDEA_HOLD_SIMILARITY
+    except Exception:
+        IDEA_HOLD_SIMILARITY = 0.50
+    scored = sorted(
+        (
+            {"proposal": p, "score": _jaccard_similarity(candidate_text, p.get("text", ""))}
+            for p in proposals
+        ),
+        key=lambda x: x["score"],
+        reverse=True,
+    )[:TOURNAMENT_TOP_K]
+    best = scored[0]
+    # 预筛硬线：≥ hold 线无需 LLM，直接同质（省调用 + 保留旧口径阈值）
+    if best["score"] >= IDEA_HOLD_SIMILARITY:
+        return "merge", best["proposal"].get("proposal_id"), (
+            f"Jaccard {best['score']:.2f} ≥ {IDEA_HOLD_SIMILARITY}，"
+            f"预筛直接判同质（未调 LLM）"
+        )
+    # 锦标赛：逐对 pairwise 仲裁（一次调用只裁一对）
+    if not is_llm_available():
+        if _log:
+            _log.warning("锦标赛仲裁 LLM 不可用，回退旧 Jaccard 判定（fail-open 不阻塞流水线）")
+        return "new", None, "锦标赛 LLM 不可用，回退旧 Jaccard 判定（top 候选全部 < 0.50，放行）"
+    judged = 0
+    for s in scored:
+        verdict = _tournament_pairwise_verdict(candidate_text, s["proposal"].get("proposal_id", "?"), s["proposal"].get("text", ""))
+        if verdict is None:
+            if _log:
+                _log.warning(
+                    f"锦标赛 pairwise 仲裁失败（vs {s['proposal'].get('proposal_id')}），"
+                    f"该对回退 Jaccard {s['score']:.2f} 判定（fail-open）"
+                )
+            continue
+        judged += 1
+        if verdict["verdict"] == "同质":
+            return "merge", s["proposal"].get("proposal_id"), (
+                f"pairwise 仲裁判同质（vs {s['proposal'].get('proposal_id')}，"
+                f"Jaccard {s['score']:.2f}）：{verdict['reason']}"
+            )
+    if judged == 0:
+        return "new", None, "锦标赛仲裁全部失败，回退旧 Jaccard 判定（top 候选全部 < 0.50，放行）"
+    return "new", None, f"锦标赛 {judged} 对全部正交/互补，新颖性终审通过"
+
+
+def _tournament_novelty_gate(
+    cluster: Dict[str, Any],
+    proposals: List[Dict[str, Any]],
+) -> tuple:
+    """簇版锦标赛闸门（topic_match 的 new 动作终审入口，v7.2.67）。
+
+    组装知识簇设想文本（title+summary+keywords）与全阶段课题清单
+    （text = title + 简报文本），交通用引擎 _tournament_novelty_gate_for_texts。
+
+    Returns:
+        (action, merge_target_id, reason)：action ∈ ("new", "merge")。
+    """
+    cluster_text = " ".join([
+        cluster.get("title", ""), cluster.get("summary", ""),
+        " ".join(cluster.get("keywords", [])),
+    ])
+    shaped = [
+        {
+            "proposal_id": p.get("proposal_id", ""),
+            "status": p.get("status", ""),
+            "text": f"{p.get('title', '')} {p.get('text', '')}",
+        }
+        for p in proposals
+    ]
+    return _tournament_novelty_gate_for_texts(cluster_text, shaped)
 
 
 def _group_merge_routes(

@@ -85,6 +85,9 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
     # retrospective.run_retrospective 由周日反思链内 reflection_link_deep_review
     # job 复用执行（报告落 memory/weekend-reflection/link-deep-review-{date}.md），
     # 周一独立 cron 不再需要。残留实例由 monitor 对账外的手工/安装清理移除。
+    # v7.2.67 迁移：治理全部转 ZCode 定时任务（运转/治理分离，用户裁决
+    # 10-31）——本 cron 已 pause，确定性四相由 ZCode 每日治理会话（16:40）
+    # 驱动 self_optimizer.py --run 执行，智能实施由该会话完成。
     # v7.2.65: 自迭代每日窗口（用户裁决 10-31）——16:30 为全周唯一无固定
     # 任务碰撞槽位（工作日 13-18 设计空窗内、避开周六 14:00 weekend-output
     # 与 18:50 蒸馏）。编排：活指标摘要→基准门→提案 worklist→台账；

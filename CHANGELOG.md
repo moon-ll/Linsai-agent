@@ -1,6 +1,38 @@
 # 变更记录
 
-## v7.2.66 - 2026-10-31 大升级主批次：组合手术 11→7 + glm 止血 + tick 回频 + WIP=3 + 副驾检查点
+## v7.2.68 - 2026-10-31 治理迁移 ZCode 定时任务 + 锦标赛新颖性闸门 + draft 同步守卫
+
+> 用户裁决：运转/治理分离——自迭代任务全部迁移 ZCode 自动化定时任务，
+> 项目侧只保留课题生产线运转。
+
+- **治理迁移**：ZCode 每日治理会话注册（16:40，含周日深度审计分支：全量
+  回归/拓扑对账/减法复核/课题速览）；hermes lc-self-optimize pause（确定性
+  四相由 ZCode 会话驱动 self_optimizer.py），manifest 迁移注记。会话纪律
+  写死：基准门红不实施、禁动调度核心、禁未试点 prompt 变更、禁 add -A。
+- **锦标赛新颖性闸门**（对标 AI co-scientist Elo 锦标赛）：topic_match
+  new 动作与 recommend_activation 接入 pairwise LLM 仲裁（同质/正交/互补
+  三判，Jaccard 预筛 top-5 省调用，≥0.50 硬线不调 LLM），任一同质→降级
+  merge/expansion 且不占 new 配额；双层 fail-open 回退旧判定。治词袋
+  0.01 无区分度与 order↔new 65-70% 漏检。test_tournament_novelty 48/48，
+  七套件零回归（input_clustering 151/151 等）。
+- **draft 同步守卫**（executor 写后链）：sections 任一文件新于
+  proposal-draft.md 即自动重组（修 mos2 3GV/m、attosecond 日期两版类
+  失同步——下游读 draft 时已修复错误会复活）。
+
+## v7.2.67 - 2026-10-31 PaperQA2 式证据协议写作通道（commit a98a0e34）
+
+> 对标 PaperQA2（Paper Search→Gather Evidence→Generate Answer，论断
+> 强制挂检索证据引用）：writer 写作前置取证纪律，治素材断链（kb-methods-
+  pack 从不进 prompt、2200+ 页知识库仅 3×400 字 digest 入场）。
+
+- optimize.py 新增 `_build_evidence_protocol_block`：scheme/references/
+  full_review 轮注入证据池协议（证据源逐一探测列路径 + 四条纪律：动笔
+  前必读/新增论断必须挂池内出处或标「方案设定值」/禁记忆转录/冲突以
+  canonical 为准；references 轮叠加逐字段对照三池誊写）。rationale/
+  content 轮不注入防 prompt 膨胀。test_evidence_protocol 39/39，
+  auto_acceptance 22/22 零回归。
+
+## v7.2.66 - 2026-10-31 大升级主批次：组合手术 11→7 + glm 止血 + tick 回频 + WIP=3 + 副驾检查点 - 2026-10-31 大升级主批次：组合手术 11→7 + glm 止血 + tick 回频 + WIP=3 + 副驾检查点
 
 > 瓶颈诊断定案 1/3/4/5/6 + 五环收口（用户裁决「以完成整个项目大升级为目标」）。
 

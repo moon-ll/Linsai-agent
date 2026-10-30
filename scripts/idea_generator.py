@@ -600,6 +600,70 @@ def recommend_activation(
     )
 
 
+def recommend_activation_tournament(
+    idea: Dict[str, Any],
+    comparisons: List[Dict[str, Any]],
+    hold_line: float = IDEA_HOLD_SIMILARITY,
+    novel_line: float = SIMILARITY_NEW_THRESHOLD,
+) -> Tuple[str, str, Optional[str]]:
+    """v7.2.67 锦标赛制新颖性核查（recommend_activation 的 LLM 终审版）。
+
+    三档语义（hold/merge考察/activate）与 recommend_activation 对齐：
+    - top 相似度 ≥ hold 线 → hold（数值硬线，不调 LLM）；
+    - hold 线以下进入锦标赛：top-5 Jaccard 候选逐对 pairwise LLM 仲裁
+      （引擎复用 weekend_pipeline.input_jobs，与 topic_match 的 new 动作
+      闸门同一套三判口径），任一判「同质」→ activate 降级 merge考察
+      （tournament_target=该课题）；全部「正交/互补」→ 维持数值档
+      （novel 线以上 merge考察 / 以下 activate）；
+    - LLM 失败 fail-open 回退纯数值判定（recommend_activation）。
+
+    Returns:
+        (recommendation, reason, tournament_target)。tournament_target
+        为判同质的课题 id，未降级时为 None。
+    """
+    if not comparisons:
+        return "activate", "当前无现有课题，天然新颖", None
+    top = comparisons[0]
+    top_sim = float(top.get("similarity", 0.0))
+    if top_sim >= hold_line:
+        return (
+            "hold",
+            f"与现有课题相似度 {top_sim:.2f} ≥ {hold_line}，高度重叠",
+            None,
+        )
+    # 锦标赛终审（< hold 线才做）。pairwise 引擎来自 weekend_pipeline.
+    # input_jobs，函数内延迟导入——input_jobs 对本模块也是函数内导入
+    # （IDEA_HOLD_SIMILARITY），双向延迟避免顶层循环导入。
+    action, target_id, t_reason = "new", None, ""
+    try:
+        from weekend_pipeline.input_jobs import _tournament_novelty_gate_for_texts
+        idea_text = " ".join(
+            [idea.get("title", ""), idea.get("background", ""), " ".join(idea.get("keywords", []))]
+        )
+        shaped = [
+            {
+                "proposal_id": c.get("proposal_id", ""),
+                "status": c.get("status", ""),
+                "text": f"{c.get('title', '')} {c.get('brief', '')}",
+            }
+            for c in comparisons
+        ]
+        action, target_id, t_reason = _tournament_novelty_gate_for_texts(idea_text, shaped)
+    except Exception as exc:
+        _log_warn(f"锦标赛新颖性核查异常，回退数值判定: {exc}")
+    if action == "merge" and target_id:
+        return (
+            "merge考察",
+            f"锦标赛 pairwise 仲裁判同质（vs {target_id}）：{t_reason}，建议先考察融合",
+            target_id,
+        )
+    # 全正交/互补或 fail-open 回退：维持纯数值档
+    recommendation, reason = recommend_activation(
+        top_sim, hold_line=hold_line, novel_line=novel_line
+    )
+    return recommendation, reason, None
+
+
 def generate_idea_dossier(
     idea: Dict[str, Any],
     comparisons: List[Dict[str, Any]],
@@ -619,7 +683,15 @@ def generate_idea_dossier(
     top = comparisons[0] if comparisons else None
     top_sim = float(top["similarity"]) if top else 0.0
 
-    recommendation, rec_reason = recommend_activation(top_sim)
+    # v7.2.67: 锦标赛制新颖性核查——Jaccard 词袋分数无区分度（同题不同
+    # 术语 65-70% 未检出），activate 判定前插 pairwise LLM 锦标赛终审
+    # （任一同质 → activate 降级 merge考察）；异常回退纯数值判定。
+    tournament_target = None
+    try:
+        recommendation, rec_reason, tournament_target = recommend_activation_tournament(idea, comparisons)
+    except Exception as exc:
+        _log_warn(f"锦标赛新颖性核查失败，回退数值判定: {exc}")
+        recommendation, rec_reason = recommend_activation(top_sim)
     if top and recommendation != "activate":
         rec_reason = f"与现有课题 {top['proposal_id']}：{rec_reason}"
 
@@ -637,6 +709,9 @@ def generate_idea_dossier(
         "recommendation": recommendation,
         "recommendation_reason": rec_reason,
     }
+    # v7.2.67: 锦标赛判同质降级时记录目标课题（观测/回溯用）
+    if tournament_target:
+        dossier["tournament_merge_target"] = tournament_target
 
     # 写入决策包文件
     lc = ProposalLifecycle()
@@ -652,6 +727,14 @@ def generate_idea_dossier(
             "",
             f"**{recommendation}** — {rec_reason}",
             "",
+        ]
+        if tournament_target:
+            lines += [
+                f"- 锦标赛终审（v7.2.67）：与现有课题 {tournament_target} 判同质，"
+                "activate 已降级 merge考察",
+                "",
+            ]
+        lines += [
             "## 新颖性（vs 现有课题）",
             "",
         ]
