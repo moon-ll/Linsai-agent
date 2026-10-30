@@ -5,12 +5,16 @@
 从问题聚类、修复有效性、Agent 表现趋势、系统健康趋势等维度输出结构化复盘报告。
 
 数据源:
-- memory/debug-journal.json — debug 条目（问题、修复、标签）
+- memory/debug-journal.json — debug 条目（问题、修复、标签）【历史死源：2026-09-02 后零新增】
 - memory/system-kanban.json — 执行历史与失败记录
 - memory/agent-scores.json — writer/critic 分数与奖惩记录
 - memory/tuning-log.json — 已有调优记录
 - memory/weekend-reflection/ — 周末反思产出（patterns、next_actions、健康报告）
 - memory/weekend-input/ — 周末输入端产出（ideas、decisions、directions）
+- 【v7.2.62 活数据源】memory/usage/step-usage-YYYY-MM.jsonl — LLM 调用账本（月分片 JSONL）
+- 【v7.2.62 活数据源】research_proposals/_lifecycle.json — 课题评分/未决问题/轮次时间戳
+- 【v7.2.62 活数据源】CHANGELOG.md — 版本头 + BUG-Nn 编号（BUG 速率口径）
+- 【v7.2.62 活数据源】memory/system-kanban.json — execution_history（机时经济学）
 
 输出: memory/retrospective-YYYY-MM-DD.md
 
@@ -27,6 +31,8 @@ import argparse
 import json
 import re
 import sys
+import tempfile
+import time
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -45,6 +51,17 @@ AGENT_SCORES_PATH = MEMORY_DIR / "agent-scores.json"
 TUNING_LOG_PATH = MEMORY_DIR / "tuning-log.json"
 WEEKEND_REFLECTION_DIR = MEMORY_DIR / "weekend-reflection"
 WEEKEND_INPUT_DIR = MEMORY_DIR / "weekend-input"
+
+# v7.2.62 活账本数据源（retrospective 活数据源重建）
+USAGE_DIR = MEMORY_DIR / "usage"
+LIFECYCLE_PATH = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
+CHANGELOG_PATH = PROJECT_ROOT / "CHANGELOG.md"
+
+# v7.2.62 活账本阈值（超限触发 ⚠ 并生成行动建议）
+LIVE_THRESHOLD_CALL_FAIL_PCT = 15.0   # 调用失败率 > 15% → ⚠
+LIVE_THRESHOLD_BUG_PER_DAY = 0.5      # BUG 修复速率 > 0.5 个/天 → ⚠
+LIVE_THRESHOLD_WHACK_PCT = 30.0       # 打地鼠率 > 30% → ⚠
+LIVE_THRESHOLD_CAP_SHAVE = 0.02       # cap 平均削幅 > 0.02 → ⚠
 
 
 # ─────────────────────────────────────────────
@@ -471,13 +488,690 @@ def _analyze_system_health(exec_history: List[Dict], cutoff: Optional[datetime])
     }
 
 
+# ─────────────────────────────────────────────
+# 活账本分析（v7.2.62）
+#
+# 背景：原三个数据源中 memory/debug-journal.json 已死（2026-09-02 后零新增），
+# 连续数周报告输出「debug 条目总数：0」。本模块改读四类活数据源：
+#   1. memory/usage/step-usage-YYYY-MM.jsonl — LLM 调用账本（月分片 JSONL，
+#      实测字段：ts/kind/name/provider/model/success/error/elapsed_s 等）
+#   2. research_proposals/_lifecycle.json — 课题生命周期（score_history /
+#      open_critical_issues；score_raw、recurrence_count 为 v7.2.62 新字段）
+#   3. CHANGELOG.md — 版本头 `## vX.Y.Z - 日期 描述` + BUG-Nn 编号
+#   4. memory/system-kanban.json — execution_history
+# 全部计算确定性零 LLM，缺字段/缺文件 fail-open（返回带 warning 的空结构）。
+# ─────────────────────────────────────────────
+
+# CHANGELOG 版本头：## v7.2.62 - 2026-10-30 描述文字
+_CHANGELOG_VERSION_RE = re.compile(r"^##\s+v\d+(?:\.\d+)+\s+-\s+(\d{4}-\d{2}-\d{2})\s*(.*)$")
+# BUG 编号：BUG-24（正文与版本头均可能出现）
+_BUG_ID_RE = re.compile(r"BUG-(\d+)")
+
+
+def _classify_usage_error(error: str) -> str:
+    """把 step_usage 的 error 文本归一为短类别（超时/限流/服务端/客户端/原文截断）。
+
+    实测失败样本：
+    - '✗ minimax: The read operation timed out' → 超时
+    - '✗ minimax: API HTTP 429: {...rate_limit_error...}' → HTTP 429 限流
+    - '✗ minimax: API HTTP 529: {...overloaded_error...}' → HTTP 5xx 服务端
+    - '✗ glm: API 返回空 content（finish_...' → API 空响应（实测 TOP 失败模式，218 次/7 天）
+    - 'hermes agent 超时（30s）' → 超时
+    """
+    e = (error or "").strip()
+    if not e:
+        return "未知错误"
+    if "timed out" in e or "超时" in e:
+        return "超时"
+    if "HTTP 429" in e or "rate_limit" in e:
+        return "HTTP 429 限流"
+    if "HTTP 5" in e:
+        return "HTTP 5xx 服务端"
+    if "HTTP 4" in e:
+        return "HTTP 4xx 客户端"
+    if "空 content" in e or "empty" in e.lower():
+        return "API 空响应"
+    return e[:30] + "…" if len(e) > 30 else e
+
+
+def _step_usage_month_files(usage_dir: Path, now: datetime) -> List[Path]:
+    """当月 + 上月的 step_usage 分片路径（按 now 推导，供测试注入固定时间）。"""
+    files = []
+    for offset in (0, 1):
+        month = now - timedelta(days=31 * offset)
+        files.append(usage_dir / f"step-usage-{month.strftime('%Y-%m')}.jsonl")
+    return files
+
+
+def _analyze_call_health(
+    usage_dir: Path, cutoff: Optional[datetime], now: datetime
+) -> Tuple[Dict, List[str]]:
+    """调用健康：当月+上月 step_usage JSONL 流式逐行统计。
+
+    返回 (指标, warnings)。字段口径按实测 JSONL（kind/name 组合充当 step 标签，
+    账本无独立 step 字段）。坏行计数跳过，不中断。
+    """
+    warnings: List[str] = []
+    total = failed = timeout_count = parse_errors = 0
+    fail_counter: Counter = Counter()
+    files_read: List[str] = []
+
+    for path in _step_usage_month_files(usage_dir, now):
+        if not path.exists():
+            continue
+        files_read.append(path.name)
+        try:
+            with path.open("r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        entry = json.loads(line)
+                    except Exception:
+                        parse_errors += 1
+                        continue
+                    if not isinstance(entry, dict):
+                        parse_errors += 1
+                        continue
+                    ts = _parse_timestamp(str(entry.get("ts", "")))
+                    if cutoff is not None and (ts is None or ts < cutoff):
+                        continue
+                    total += 1
+                    if not entry.get("success", True):
+                        failed += 1
+                        step_label = f"{entry.get('kind', 'unknown')}:{entry.get('name', 'unknown')}"
+                        err_cls = _classify_usage_error(str(entry.get("error", "")))
+                        if err_cls == "超时":
+                            timeout_count += 1
+                        fail_counter[(step_label, err_cls)] += 1
+        except Exception as exc:
+            warnings.append(f"step_usage 分片读取失败 {path.name}：{exc}")
+
+    if not files_read:
+        warnings.append(f"step_usage 当月/上月分片均不存在（{usage_dir}）")
+    if parse_errors:
+        warnings.append(f"step_usage 有 {parse_errors} 行无法解析（已跳过）")
+
+    top_failures = [
+        {"step": k[0], "error": k[1], "count": v}
+        for k, v in fail_counter.most_common(3)
+    ]
+    rate = round(failed / total * 100, 1) if total else 0.0
+    return {
+        "files_read": files_read,
+        "total_calls": total,
+        "failed_calls": failed,
+        "failure_rate": rate,
+        "top_failures": top_failures,
+        "timeout_failures": timeout_count,
+    }, warnings
+
+
+def _analyze_bug_velocity(
+    changelog_path: Path, cutoff: Optional[datetime], period_days: int
+) -> Tuple[Dict, List[str]]:
+    """BUG 速率：解析 CHANGELOG 版本头 + BUG-Nn 编号。
+
+    口径（确定性，CHANGELOG 为唯一线索源）：
+    - 修复 = 某版本头同时含 'BUG-N' 与 '修复'（CHANGELOG 倒序，取最新满足者）；
+    - 引入线索 = BUG-N 在 CHANGELOG 任意位置（含更早版本正文）的最早出现日期；
+    - 引入-修复间隔可考 = 引入线索与修复日期均存在且间隔 ≥ 0 天。
+    """
+    warnings: List[str] = []
+    bug_first_seen: Dict[str, datetime] = {}
+    bug_fixed_at: Dict[str, datetime] = {}
+    versions_total = 0
+    versions_in_period = 0
+
+    if not changelog_path.exists():
+        warnings.append(f"CHANGELOG 不存在：{changelog_path}")
+    else:
+        v_date: Optional[datetime] = None  # 当前行所属版本日期（正文提及归属用）
+        try:
+            with changelog_path.open("r", encoding="utf-8") as f:
+                for line in f:
+                    stripped = line.strip()
+                    m = _CHANGELOG_VERSION_RE.match(stripped)
+                    if m:
+                        versions_total += 1
+                        try:
+                            v_date = datetime.strptime(
+                                m.group(1), "%Y-%m-%d"
+                            ).replace(tzinfo=timezone.utc)
+                        except ValueError:
+                            v_date = None
+                        if v_date is not None and (cutoff is None or v_date >= cutoff):
+                            versions_in_period += 1
+                        header_rest = m.group(2)
+                        if v_date is not None:
+                            for bug_id in _BUG_ID_RE.findall(header_rest):
+                                if bug_id not in bug_first_seen or (
+                                    v_date < bug_first_seen[bug_id]
+                                ):
+                                    bug_first_seen[bug_id] = v_date
+                                if "修复" in header_rest and bug_id not in bug_fixed_at:
+                                    bug_fixed_at[bug_id] = v_date
+                        continue
+                    # 版本正文内的 BUG 提及也算引入线索（需归属当前版本日期）
+                    if m is None:
+                        # 用最近的版本日期归属（首个版本头之前的行忽略）
+                        for bug_id in _BUG_ID_RE.findall(stripped):
+                            if bug_id in bug_first_seen:
+                                if v_date is not None and v_date < bug_first_seen[bug_id]:
+                                    bug_first_seen[bug_id] = v_date
+                            else:
+                                if v_date is not None:
+                                    bug_first_seen[bug_id] = v_date
+        except Exception as exc:
+            warnings.append(f"CHANGELOG 读取失败：{exc}")
+
+    fixed_in_period = {
+        b: d for b, d in bug_fixed_at.items() if cutoff is None or d >= cutoff
+    }
+    intervals: List[Tuple[str, int]] = []
+    for bug_id, fix_d in fixed_in_period.items():
+        seen_d = bug_first_seen.get(bug_id)
+        if seen_d is not None and fix_d >= seen_d:
+            intervals.append((bug_id, (fix_d - seen_d).days))
+
+    velocity = (
+        round(len(fixed_in_period) / period_days, 3) if period_days > 0 else 0.0
+    )
+    avg_interval = (
+        round(sum(i for _, i in intervals) / len(intervals), 1) if intervals else None
+    )
+    return {
+        "bugs_fixed_in_period": len(fixed_in_period),
+        "bug_ids": sorted(fixed_in_period.keys(), key=lambda x: int(x)),
+        "bug_velocity_per_day": velocity,
+        "interval_known": len(intervals),
+        "avg_interval_days": avg_interval,
+        "interval_details": [
+            {"bug": b, "days": d} for b, d in sorted(intervals, key=lambda x: -x[1])[:5]
+        ],
+        "versions_in_period": versions_in_period,
+        "versions_total": versions_total,
+    }, warnings
+
+
+def _analyze_whack_a_mole(lifecycle: Dict) -> Dict:
+    """打地鼠率：open_critical_issues 中 recurrence_count≥1 的条目占比。
+
+    recurrence_count 为 v7.2.62 新字段，历史条目缺失时按 0 处理并在 note 注明
+    「该指标自 v7.2.62 起累积」（全量口径，不分周期——issue 无时间戳字段）。
+    """
+    total = recurrent = missing_field = 0
+    recurrences: List[Dict] = []
+    for pid, p in lifecycle.get("proposals", {}).items():
+        if not isinstance(p, dict):
+            continue
+        for issue in p.get("open_critical_issues", []) or []:
+            if not isinstance(issue, dict):
+                continue
+            total += 1
+            if "recurrence_count" not in issue:
+                missing_field += 1
+            try:
+                rc = int(issue.get("recurrence_count", 0) or 0)
+            except (TypeError, ValueError):
+                rc = 0
+            if rc >= 1:
+                recurrent += 1
+                desc = str(issue.get("description", "")).strip().replace("\n", " ")
+                if len(desc) > 48:
+                    desc = desc[:48] + "…"
+                recurrences.append({
+                    "proposal": pid,
+                    "description": desc or f"{pid} 未命名问题",
+                    "count": rc,
+                })
+    recurrences.sort(key=lambda x: -x["count"])
+    rate = round(recurrent / total * 100, 1) if total else 0.0
+    note = ""
+    if missing_field > 0:
+        note = (
+            f"该指标自 v7.2.62 起累积：{missing_field} 条历史条目无 "
+            f"recurrence_count 字段，按 0 处理"
+        )
+    return {
+        "total_issues": total,
+        "recurrent_issues": recurrent,
+        "rate_pct": rate,
+        "top_recurrences": recurrences[:3],
+        "missing_field_count": missing_field,
+        "note": note,
+    }
+
+
+def _is_num(v: Any) -> bool:
+    """数值判定（排除 bool——bool 是 int 子类）。"""
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _analyze_cap_shaving(lifecycle: Dict) -> Dict:
+    """cap 削幅：score_history 中含 score_raw 字段条目的封顶削减统计。
+
+    削幅定义 = score_raw − score（原始分高于封顶后得分，正值表示被削）。
+    贴顶分布 = score 恰为 0.75/0.80/0.85（容差 1e-6）的条数。
+    无 score_raw 的条目（v7.2.62 前历史）跳过并注明覆盖率。全量口径。
+    """
+    total_entries = eligible = capped = 0
+    shave_sum = 0.0
+    cap_hits = {"0.75": 0, "0.80": 0, "0.85": 0}
+
+    for p in lifecycle.get("proposals", {}).values():
+        if not isinstance(p, dict):
+            continue
+        for s in p.get("score_history", []) or []:
+            if not isinstance(s, dict):
+                continue
+            total_entries += 1
+            raw = s.get("score_raw")
+            score = s.get("score")
+            if not _is_num(raw) or not _is_num(score):
+                continue
+            eligible += 1
+            shave = float(raw) - float(score)
+            shave_sum += shave
+            if shave > 1e-9 or s.get("cap_applied") is True:
+                capped += 1
+            for cv in (0.75, 0.80, 0.85):
+                if abs(float(score) - cv) < 1e-6:
+                    cap_hits[f"{cv:.2f}"] += 1
+
+    avg_shave = round(shave_sum / eligible, 4) if eligible else 0.0
+    capped_ratio = round(capped / eligible * 100, 1) if eligible else 0.0
+    coverage = round(eligible / total_entries * 100, 1) if total_entries else 0.0
+    note = ""
+    if eligible == 0 and total_entries > 0:
+        note = (
+            f"score_history 共 {total_entries} 条均无 score_raw 字段"
+            f"（v7.2.62 新字段，等待生产者写入），本指标暂不可考"
+        )
+    return {
+        "total_score_history": total_entries,
+        "eligible": eligible,
+        "coverage_pct": coverage,
+        "avg_shave": avg_shave,
+        "capped_count": capped,
+        "capped_ratio_pct": capped_ratio,
+        "cap_hits": cap_hits,
+        "note": note,
+    }
+
+
+def _analyze_machine_hours(
+    lifecycle: Dict, kanban: Dict, cutoff: Optional[datetime], period_days: int
+) -> Dict:
+    """机时经济学：周期内新增评分轮次 / 活跃课题数 / 日均轮次（+看板执行事件）。"""
+    rounds = 0
+    active_pids = set()
+    for pid, p in lifecycle.get("proposals", {}).items():
+        if not isinstance(p, dict):
+            continue
+        for s in p.get("score_history", []) or []:
+            if not isinstance(s, dict):
+                continue
+            at = _parse_timestamp(str(s.get("at", "")))
+            if at is None:
+                continue
+            if cutoff is not None and at < cutoff:
+                continue
+            rounds += 1
+            active_pids.add(pid)
+
+    kanban_events = 0
+    kanban_pids = set()
+    for h in kanban.get("execution_history", []) or []:
+        if not isinstance(h, dict):
+            continue
+        at = _parse_timestamp(str(h.get("at", "")))
+        if at is None:
+            continue
+        if cutoff is not None and at < cutoff:
+            continue
+        kanban_events += 1
+        pid = h.get("proposal_id", "")
+        if pid:
+            kanban_pids.add(pid)
+
+    daily = round(rounds / period_days, 2) if period_days > 0 else 0.0
+    return {
+        "rounds_in_period": rounds,
+        "active_proposals": len(active_pids),
+        "daily_rounds": daily,
+        "kanban_exec_events": kanban_events,
+        "kanban_active_proposals": len(kanban_pids),
+    }
+
+
+def _load_lifecycle(lifecycle_path: Path, warnings: List[str]) -> Dict:
+    """加载 _lifecycle.json（约 1.9MB）。
+
+    实测该文件由多个 worker cron 并发原子替换写入，读取时存在瞬时不一致窗口
+    （本机 2026-10-30 实测偶发 JSONDecodeError，重读即成功），故解析失败时
+    短暂重试 3 次，仍失败则 fail-open 返回空 dict 并记 warning。
+    """
+    if not lifecycle_path.exists():
+        warnings.append(f"_lifecycle.json 不存在：{lifecycle_path}")
+        return {}
+    for attempt in range(3):
+        try:
+            return json.loads(lifecycle_path.read_text(encoding="utf-8"))
+        except Exception:
+            if attempt < 2:
+                time.sleep(0.1)
+                continue
+    warnings.append("_lifecycle.json 解析失败（并发写入窗口或格式异常），生命周期侧指标降级")
+    return {}
+
+
+def _empty_call_health() -> Dict:
+    return {
+        "files_read": [],
+        "total_calls": 0,
+        "failed_calls": 0,
+        "failure_rate": 0.0,
+        "top_failures": [],
+        "timeout_failures": 0,
+    }
+
+
+def _empty_bug_velocity() -> Dict:
+    return {
+        "bugs_fixed_in_period": 0,
+        "bug_ids": [],
+        "bug_velocity_per_day": 0.0,
+        "interval_known": 0,
+        "avg_interval_days": None,
+        "interval_details": [],
+        "versions_in_period": 0,
+        "versions_total": 0,
+    }
+
+
+def _evaluate_live_thresholds(live: Dict) -> List[Dict]:
+    """阈值判定（四项）：失败率>15%、bug>0.5/天、打地鼠>30%、cap 削幅>0.02 → ⚠。
+
+    每项附 advice 文本，供 _generate_action_suggestions 生成具体动作建议。
+    """
+    ch = live.get("call_health", {}) or {}
+    top = ch.get("top_failures", [])
+    top_str = (
+        "、".join(f"{t['step']}（{t['error']}）×{t['count']}" for t in top[:3]) or "无失败记录"
+    )
+    bv = live.get("bug_velocity", {}) or {}
+    wa = live.get("whack_a_mole", {}) or {}
+    wa_top = wa.get("top_recurrences", [])
+    wa_top_str = (
+        "、".join(f"{r['description']}（×{r['count']}）" for r in wa_top[:3]) or "无复发记录"
+    )
+    cs = live.get("cap_shaving", {}) or {}
+
+    rate = ch.get("failure_rate", 0.0) or 0.0
+    velocity = bv.get("bug_velocity_per_day", 0.0) or 0.0
+    whack = wa.get("rate_pct", 0.0) or 0.0
+    shave = cs.get("avg_shave", 0.0) or 0.0
+
+    return [
+        {
+            "key": "call_fail_rate",
+            "label": "调用失败率",
+            "value": f"{rate}%",
+            "value_num": rate,
+            "threshold": "> 15%",
+            "warn": bool(rate > LIVE_THRESHOLD_CALL_FAIL_PCT),
+            "advice": (
+                f"step_usage 失败 TOP3：{top_str}；超时类失败 "
+                f"{ch.get('timeout_failures', 0)} 次。建议核查 llm_gateway 降级链与"
+                f"超时/重试参数，优先处理高频失败组合。"
+            ),
+        },
+        {
+            "key": "bug_velocity",
+            "label": "BUG 修复速率",
+            "value": f"{velocity}/天",
+            "value_num": velocity,
+            "threshold": "> 0.5/天",
+            "warn": bool(velocity > LIVE_THRESHOLD_BUG_PER_DAY),
+            "advice": (
+                f"近 {live.get('period_days', 0)} 天修复 "
+                f"{bv.get('bugs_fixed_in_period', 0)} 个 BUG（引入-修复间隔可考 "
+                f"{bv.get('interval_known', 0)} 个）。修复速率超阈值通常意味着近期"
+                f"改动引入回归潮，建议放慢合入节奏并补针对性回归测试。"
+            ),
+        },
+        {
+            "key": "whack_rate",
+            "label": "打地鼠率",
+            "value": f"{whack}%",
+            "value_num": whack,
+            "threshold": "> 30%",
+            "warn": bool(whack > LIVE_THRESHOLD_WHACK_PCT),
+            "advice": (
+                f"open_critical_issues 复发 {wa.get('recurrent_issues', 0)}/"
+                f"{wa.get('total_issues', 0)}，复发 TOP：{wa_top_str}。"
+                f"按轮修复未触根因，建议对高频复发问题升级为系统性整改。"
+            ),
+        },
+        {
+            "key": "cap_shave",
+            "label": "cap 平均削幅",
+            "value": f"{shave:+.4f}",
+            "value_num": shave,
+            "threshold": "> 0.02",
+            "warn": bool(shave > LIVE_THRESHOLD_CAP_SHAVE),
+            "advice": (
+                f"可考条目 {cs.get('eligible', 0)}/{cs.get('total_score_history', 0)}"
+                f"（覆盖率 {cs.get('coverage_pct', 0)}%），被 cap 占比 "
+                f"{cs.get('capped_ratio_pct', 0)}%。削幅偏大说明评审原始分与封顶值"
+                f"差距扩大，建议核查 critic 评分锚点是否漂移。"
+            ),
+        },
+    ]
+
+
+def _analyze_live_ledgers(
+    period_days: int,
+    usage_dir: Optional[Path] = None,
+    lifecycle_path: Optional[Path] = None,
+    changelog_path: Optional[Path] = None,
+    kanban_path: Optional[Path] = None,
+    now: Optional[datetime] = None,
+) -> Dict:
+    """活账本分析（v7.2.62，确定性零 LLM）：五组指标 + 阈值判定。
+
+    指标组：
+      ① call_health  调用健康（当月+上月 step_usage JSONL 流式）
+      ② bug_velocity BUG 速率（CHANGELOG 版本头 + BUG-Nn）
+      ③ whack_a_mole 打地鼠率（open_critical_issues recurrence_count）
+      ④ cap_shaving  cap 削幅（score_history score_raw）
+      ⑤ machine_hours 机时经济学（score_history.at + kanban execution_history）
+
+    Args:
+        period_days: 统计窗口天数；usage_dir/lifecycle_path/changelog_path/
+            kanban_path/now 均可注入（测试用 tempfile 构造迷你数据），缺省读真实路径。
+
+    Returns:
+        带 warnings 的完整指标 dict；任一子源缺失/损坏均 fail-open 降级，绝不抛异常。
+    """
+    now = now or datetime.now(timezone.utc)
+    usage_dir = usage_dir or USAGE_DIR
+    lifecycle_path = lifecycle_path or LIFECYCLE_PATH
+    changelog_path = changelog_path or CHANGELOG_PATH
+    kanban_path = kanban_path or SYSTEM_KANBAN_PATH
+    cutoff = now - timedelta(days=period_days) if period_days and period_days > 0 else None
+
+    result: Dict[str, Any] = {
+        "version": "v7.2.62",
+        "period_days": period_days,
+        "cutoff": cutoff.strftime("%Y-%m-%dT%H:%M:%SZ") if cutoff else "",
+        "warnings": [],
+    }
+
+    # ① 调用健康
+    try:
+        call_health, w = _analyze_call_health(usage_dir, cutoff, now)
+        result["call_health"] = call_health
+        result["warnings"].extend(w)
+    except Exception as exc:
+        result["call_health"] = _empty_call_health()
+        result["warnings"].append(f"调用健康分析异常：{exc}")
+
+    # ② BUG 速率
+    try:
+        bug, w = _analyze_bug_velocity(changelog_path, cutoff, period_days)
+        result["bug_velocity"] = bug
+        result["warnings"].extend(w)
+    except Exception as exc:
+        result["bug_velocity"] = _empty_bug_velocity()
+        result["warnings"].append(f"BUG 速率分析异常：{exc}")
+
+    # ③④⑤ 生命周期侧（共用一次加载）
+    lifecycle = _load_lifecycle(lifecycle_path, result["warnings"])
+    try:
+        result["whack_a_mole"] = _analyze_whack_a_mole(lifecycle)
+    except Exception as exc:
+        result["whack_a_mole"] = {
+            "total_issues": 0, "recurrent_issues": 0, "rate_pct": 0.0,
+            "top_recurrences": [], "missing_field_count": 0, "note": "",
+        }
+        result["warnings"].append(f"打地鼠率分析异常：{exc}")
+    try:
+        result["cap_shaving"] = _analyze_cap_shaving(lifecycle)
+    except Exception as exc:
+        result["cap_shaving"] = {
+            "total_score_history": 0, "eligible": 0, "coverage_pct": 0.0,
+            "avg_shave": 0.0, "capped_count": 0, "capped_ratio_pct": 0.0,
+            "cap_hits": {"0.75": 0, "0.80": 0, "0.85": 0}, "note": "",
+        }
+        result["warnings"].append(f"cap 削幅分析异常：{exc}")
+
+    kanban = _load_json(kanban_path, {}) if kanban_path.exists() else {}
+    if not kanban:
+        result["warnings"].append(f"system-kanban.json 缺失或为空：{kanban_path}")
+    try:
+        result["machine_hours"] = _analyze_machine_hours(lifecycle, kanban, cutoff, period_days)
+    except Exception as exc:
+        result["machine_hours"] = {
+            "rounds_in_period": 0, "active_proposals": 0, "daily_rounds": 0.0,
+            "kanban_exec_events": 0, "kanban_active_proposals": 0,
+        }
+        result["warnings"].append(f"机时经济学分析异常：{exc}")
+
+    # 阈值判定（供格式化与建议生成共用）
+    result["thresholds"] = _evaluate_live_thresholds(result)
+    return result
+
+
+def _format_live_section(live: Dict) -> List[str]:
+    """输出「## 活账本指标（v7.2.62）」markdown 小节（每指标一行结论 + 阈值判断）。"""
+    lines = ["## 活账本指标（v7.2.62）", ""]
+    if not live:
+        lines.append("活账本数据不可用。")
+        lines.append("")
+        return lines
+
+    lines.append(
+        "> 数据源：memory/usage/step-usage-*.jsonl + research_proposals/_lifecycle.json"
+        " + CHANGELOG.md + system-kanban.json（确定性零 LLM）"
+    )
+    lines.append("")
+
+    warn_by_key = {c["key"]: c["warn"] for c in live.get("thresholds", [])}
+
+    def _mark(key: str) -> str:
+        return "⚠" if warn_by_key.get(key) else "✓"
+
+    # ① 调用健康
+    ch = live.get("call_health", {}) or {}
+    lines.append(
+        f"- **调用健康** {_mark('call_fail_rate')}：总调用 {ch.get('total_calls', 0)} 次 | "
+        f"失败 {ch.get('failed_calls', 0)} 次 | 失败率 {ch.get('failure_rate', 0)}%"
+        f"（阈值 >15%）| 超时类失败 {ch.get('timeout_failures', 0)} 次"
+    )
+    top = ch.get("top_failures", [])
+    if top:
+        top_str = "；".join(f"{t['step']}（{t['error']}）×{t['count']}" for t in top)
+        lines.append(f"  - 失败 TOP3：{top_str}")
+
+    # ② BUG 速率
+    bv = live.get("bug_velocity", {}) or {}
+    interval_str = (
+        f" | 平均间隔 {bv.get('avg_interval_days')} 天" if bv.get("avg_interval_days") is not None else ""
+    )
+    lines.append(
+        f"- **BUG 速率** {_mark('bug_velocity')}：近 {live.get('period_days', 0)} 天修复 "
+        f"{bv.get('bugs_fixed_in_period', 0)} 个（{bv.get('bug_velocity_per_day', 0)}/天，"
+        f"阈值 >0.5/天）| 引入-修复间隔可考 {bv.get('interval_known', 0)} 个{interval_str} | "
+        f"同期发版 {bv.get('versions_in_period', 0)} 个"
+    )
+
+    # ③ 打地鼠率
+    wa = live.get("whack_a_mole", {}) or {}
+    wa_line = (
+        f"- **打地鼠率** {_mark('whack_rate')}：复发条目 "
+        f"{wa.get('recurrent_issues', 0)}/{wa.get('total_issues', 0)} = "
+        f"{wa.get('rate_pct', 0)}%（阈值 >30%，全量口径）"
+    )
+    if wa.get("note"):
+        wa_line += f" | 注：{wa['note']}"
+    lines.append(wa_line)
+    top_r = wa.get("top_recurrences", [])
+    if top_r:
+        lines.append(
+            "  - 复发 TOP3："
+            + "；".join(f"{r['description']}（×{r['count']}）" for r in top_r)
+        )
+
+    # ④ cap 削幅
+    cs = live.get("cap_shaving", {}) or {}
+    hits = cs.get("cap_hits", {}) or {}
+    cs_line = (
+        f"- **cap 削幅** {_mark('cap_shave')}：可考条目 {cs.get('eligible', 0)}/"
+        f"{cs.get('total_score_history', 0)}（覆盖率 {cs.get('coverage_pct', 0)}%）| "
+        f"平均削幅 {cs.get('avg_shave', 0.0):+.4f}（score_raw−score，阈值 >0.02）| "
+        f"被 cap 占比 {cs.get('capped_ratio_pct', 0)}% | 贴顶分布 "
+        f"0.75×{hits.get('0.75', 0)} / 0.80×{hits.get('0.80', 0)} / 0.85×{hits.get('0.85', 0)}"
+    )
+    if cs.get("note"):
+        cs_line += f" | 注：{cs['note']}"
+    lines.append(cs_line)
+
+    # ⑤ 机时经济学（无阈值，仅观测）
+    mh = live.get("machine_hours", {}) or {}
+    lines.append(
+        f"- **机时经济学**：周期内新增评分轮次 {mh.get('rounds_in_period', 0)} | "
+        f"活跃课题 {mh.get('active_proposals', 0)} 个 | "
+        f"日均轮次 {mh.get('daily_rounds', 0)} | "
+        f"看板执行事件 {mh.get('kanban_exec_events', 0)} 条"
+        f"（覆盖 {mh.get('kanban_active_proposals', 0)} 课题）"
+    )
+
+    warnings = live.get("warnings", [])
+    if warnings:
+        lines.append("")
+        lines.append("**数据源告警**：")
+        for w in warnings:
+            lines.append(f"- ⚠ {w}")
+
+    lines.append("")
+    return lines
+
+
 def _generate_action_suggestions(
     clustering: Dict,
     fix_eff: Dict,
     agent_trends: Dict,
     health: Dict,
+    live: Optional[Dict] = None,
 ) -> List[Dict]:
-    """基于以上分析生成具体的行动建议。"""
+    """基于以上分析生成具体的行动建议。
+
+    v7.2.62：新增 live 参数（活账本指标），每个触发 ⚠ 阈值的指标
+    生成一条具体动作建议（格式与既有建议条目对齐）。
+    """
     suggestions = []
 
     # 1. 从重复出现的问题模式中生成建议
@@ -565,6 +1259,22 @@ def _generate_action_suggestions(
                 ),
             })
 
+    # 6. 活账本阈值建议（v7.2.62）：每个触发 ⚠ 的指标生成一条具体动作
+    if live:
+        for check in live.get("thresholds", []):
+            if not check.get("warn"):
+                continue
+            suggestions.append({
+                "priority": "high",
+                "type": "活账本治理",
+                "category": check.get("label", "活账本指标"),
+                "description": (
+                    f"活账本指标「{check.get('label')}」= {check.get('value')}"
+                    f"（阈值 {check.get('threshold')}）触发 ⚠。"
+                    f"{check.get('advice', '建议结合活账本小节明细定位根因。')}"
+                ),
+            })
+
     # 按优先级排序
     priority_order = {"high": 0, "medium": 1, "low": 2}
     suggestions.sort(key=lambda x: priority_order.get(x["priority"], 99))
@@ -586,8 +1296,13 @@ def _format_report(
     suggestions: List[Dict],
     tuning_log: List,
     weekend_analysis: Optional[Dict] = None,
+    live: Optional[Dict] = None,
 ) -> str:
-    """格式化 Markdown 复盘报告。"""
+    """格式化 Markdown 复盘报告。
+
+    v7.2.62：新增 live 参数（活账本指标），在「1. 问题聚类」之后
+    插入「## 活账本指标（v7.2.62）」小节（编号小节保持原序不动）。
+    """
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     period_desc = f"最近 {period_str}" if period_str != "all" else "全部数据"
     cutoff_desc = cutoff.strftime("%Y-%m-%d %H:%M UTC") if cutoff else "无限制"
@@ -624,6 +1339,10 @@ def _format_report(
         entries_str = ", ".join(t["entries"][:3])
         lines.append(f"| {t['tag']} | {t['count']} | {entries_str} |")
     lines.append("")
+
+    # ── 活账本指标（v7.2.62，插在问题聚类之后）──
+    if live is not None:
+        lines.extend(_format_live_section(live))
 
     # ── 2. 修复有效性 ──
     lines.append("## 2. 修复有效性")
@@ -852,7 +1571,13 @@ def run_retrospective(period_str: str = "7d", output_path: Optional[Path] = None
     fix_eff = _analyze_fix_effectiveness(entries, exec_history, cutoff)
     agent_trends = _analyze_agent_trends(agent_scores, cutoff)
     health = _analyze_system_health(exec_history, cutoff)
-    suggestions = _generate_action_suggestions(clustering, fix_eff, agent_trends, health)
+
+    # v7.2.62 活账本分析：死数据源（debug-journal 停更）之外的实时指标
+    m_pd = re.match(r"^(\d+)d$", period_str)
+    period_days = int(m_pd.group(1)) if m_pd else 3650  # 'all'/异常值按 10 年窗口
+    live = _analyze_live_ledgers(period_days)
+
+    suggestions = _generate_action_suggestions(clustering, fix_eff, agent_trends, health, live)
 
     # 合并周末反思的行动建议
     for item in weekend_analysis.get("actionable_items", []):
@@ -867,7 +1592,7 @@ def run_retrospective(period_str: str = "7d", output_path: Optional[Path] = None
     report_md = _format_report(
         period_str, cutoff, clustering, fix_eff,
         agent_trends, health, suggestions, tuning_log,
-        weekend_analysis,
+        weekend_analysis, live,
     )
 
     # 写入文件
@@ -881,6 +1606,14 @@ def run_retrospective(period_str: str = "7d", output_path: Optional[Path] = None
     print(f"  debug 条目：{clustering['total_filtered']}")
     print(f"  执行任务数：{health['total_jobs']}")
     print(f"  成功率：{health['success_rate']}%")
+    print(
+        f"  活账本：调用 {live.get('call_health', {}).get('total_calls', 0)} 次"
+        f"（失败率 {live.get('call_health', {}).get('failure_rate', 0)}%）| "
+        f"BUG {live.get('bug_velocity', {}).get('bug_velocity_per_day', 0)}/天 | "
+        f"打地鼠率 {live.get('whack_a_mole', {}).get('rate_pct', 0)}% | "
+        f"cap 削幅 {live.get('cap_shaving', {}).get('avg_shave', 0.0):+.4f} | "
+        f"周期轮次 {live.get('machine_hours', {}).get('rounds_in_period', 0)}"
+    )
     print(f"  行动建议：{len(suggestions)} 条")
 
     # v6.9.0 R5: 复盘时自动应用低风险策略建议（白名单 + 单向 + 去重）
@@ -983,7 +1716,8 @@ def _self_check() -> None:
     )
     print(f"  ✓ 行动建议生成正常（{len(suggestions)} 条）")
 
-    # 6. 报告生成测试
+    # 6. 报告生成测试（v7.2.62 起携带活账本小节）
+    live = _analyze_live_ledgers(7)
     report_md = _format_report(
         "1d",
         datetime.now(timezone.utc) - timedelta(days=1),
@@ -994,12 +1728,116 @@ def _self_check() -> None:
         health,
         suggestions,
         [],
+        None,
+        live,
     )
     assert "# 复盘报告" in report_md
     assert "## 1. 问题聚类" in report_md
+    assert "## 活账本指标（v7.2.62）" in report_md
     assert "## 6. 周末反思整合" in report_md
     assert "## 7. 行动建议" in report_md
-    print("  ✓ 报告格式正确（7 个章节完整）")
+    # 小节插入位置：问题聚类之后、修复有效性之前
+    assert (report_md.index("## 1. 问题聚类")
+            < report_md.index("## 活账本指标（v7.2.62）")
+            < report_md.index("## 2. 修复有效性"))
+    print("  ✓ 报告格式正确（7 个章节 + 活账本小节完整）")
+
+    # 7. 活账本分析测试（v7.2.62，tempfile 迷你数据覆盖各分支）
+    with tempfile.TemporaryDirectory() as td:
+        tdp = Path(td)
+        now_fixed = datetime(2026, 10, 30, 12, 0, 0, tzinfo=timezone.utc)
+
+        usage_dir = tdp / "usage"
+        usage_dir.mkdir()
+        rows = [
+            {"ts": "2026-10-28T00:00:00Z", "kind": "llm_router", "name": "minimax",
+             "success": True, "error": ""},
+            {"ts": "2026-10-28T01:00:00Z", "kind": "llm_router", "name": "minimax",
+             "success": False, "error": "✗ minimax: The read operation timed out"},
+            {"ts": "2026-10-28T02:00:00Z", "kind": "llm_router", "name": "glm",
+             "success": False, "error": "✗ glm: API HTTP 429: rate_limit_error"},
+            # 周期外条目（cutoff 2026-10-23）应被过滤
+            {"ts": "2026-09-05T00:00:00Z", "kind": "llm_router", "name": "glm",
+             "success": False, "error": "✗ glm: 老失败"},
+            "这不是 JSON 的坏行",
+        ]
+        oct_lines = "\n".join(
+            json.dumps(r, ensure_ascii=False) if isinstance(r, dict) else r for r in rows
+        ) + "\n"
+        (usage_dir / "step-usage-2026-10.jsonl").write_text(oct_lines, encoding="utf-8")
+        (usage_dir / "step-usage-2026-09.jsonl").write_text(
+            json.dumps({"ts": "2026-09-05T00:00:00Z", "kind": "llm_router",
+                        "name": "glm", "success": True}, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+        lifecycle = {"proposals": {
+            "p1": {
+                "score_history": [
+                    {"round": 1, "score": 0.75, "score_raw": 0.80,
+                     "at": "2026-10-29T00:00:00Z"},
+                    {"round": 2, "score": 0.79, "at": "2026-10-29T06:00:00Z"},
+                ],
+                "open_critical_issues": [
+                    {"severity": "high", "description": "复发问题甲", "recurrence_count": 3},
+                    {"severity": "medium", "description": "历史问题乙"},
+                ],
+            },
+        }}
+        (tdp / "_lifecycle.json").write_text(
+            json.dumps(lifecycle, ensure_ascii=False), encoding="utf-8")
+        (tdp / "CHANGELOG.md").write_text(
+            "# 变更记录\n\n## v7.2.62 - 2026-10-29 BUG-9 修复：演示修复头\n\n"
+            "## v7.2.61 - 2026-10-20 隐患记录\n\n正文提到 BUG-9 的引入线索。\n",
+            encoding="utf-8",
+        )
+        (tdp / "kanban.json").write_text(json.dumps(
+            {"execution_history": [
+                {"at": "2026-10-29T08:00:00Z", "proposal_id": "p1",
+                 "step": "writer", "success": True},
+            ]}, ensure_ascii=False), encoding="utf-8")
+
+        live_mini = _analyze_live_ledgers(
+            7, usage_dir=usage_dir, lifecycle_path=tdp / "_lifecycle.json",
+            changelog_path=tdp / "CHANGELOG.md", kanban_path=tdp / "kanban.json",
+            now=now_fixed,
+        )
+        ch = live_mini["call_health"]
+        assert ch["total_calls"] == 3, f"周期内调用数应为 3，实际 {ch['total_calls']}"
+        assert ch["failed_calls"] == 2
+        assert ch["timeout_failures"] == 1
+        assert ch["top_failures"][0]["error"] == "超时"
+        bv = live_mini["bug_velocity"]
+        assert bv["bugs_fixed_in_period"] == 1
+        assert bv["interval_known"] == 1, "BUG-9 首见 10-20、修复 10-29，间隔应可考"
+        wa = live_mini["whack_a_mole"]
+        assert wa["total_issues"] == 2 and wa["recurrent_issues"] == 1
+        assert wa["missing_field_count"] == 1 and "v7.2.62" in wa["note"]
+        cs = live_mini["cap_shaving"]
+        assert cs["eligible"] == 1 and abs(cs["avg_shave"] - 0.05) < 1e-9
+        assert cs["cap_hits"]["0.75"] == 1
+        mh = live_mini["machine_hours"]
+        assert mh["rounds_in_period"] == 2 and mh["active_proposals"] == 1
+        assert mh["kanban_exec_events"] == 1
+        # 阈值触发：失败率 66.7%>15% 与打地鼠 50%>30% 应为 ⚠
+        warn_keys = {c["key"] for c in live_mini["thresholds"] if c["warn"]}
+        assert "call_fail_rate" in warn_keys and "whack_rate" in warn_keys
+        sec = _format_live_section(live_mini)
+        assert any(l.startswith("## 活账本指标（v7.2.62）") for l in sec)
+        assert any("⚠" in l for l in sec)
+        print("  ✓ 活账本分析正常（迷你数据五组指标 + 阈值分支覆盖）")
+
+        # 8. 活账本缺文件 fail-open：绝不崩溃，返回 warnings
+        live_missing = _analyze_live_ledgers(
+            7, usage_dir=tdp / "nope-usage", lifecycle_path=tdp / "nope-lc.json",
+            changelog_path=tdp / "nope-cl.md", kanban_path=tdp / "nope-kb.json",
+            now=now_fixed,
+        )
+        assert live_missing["warnings"], "缺文件场景必须产生 warnings"
+        assert live_missing["call_health"]["total_calls"] == 0
+        assert live_missing["whack_a_mole"]["total_issues"] == 0
+        assert _format_live_section(live_missing), "缺文件时格式化小节仍应可输出"
+        print("  ✓ 活账本缺文件 fail-open 正常")
 
     print("=== 通过 ===")
 

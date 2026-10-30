@@ -2216,6 +2216,13 @@ class OptimizeMixin:
                 + "即使该问题归属章节不是本轮聚焦章节，只要严重影响质量，也应一并修复。\n"
                 + "状态为'已解决'的问题请保持现状，不要为了改而改导致质量回退。\n"
             )
+        # v7.2.62: 复发问题升级通道（自迭代环②快速路径，每轮生效）——
+        # 曾被标记解决又被复见的问题 = 修复动作引入新伤的打地鼠签名。
+        # 旧升级通道需「连续两轮 monitor 负 delta」才触发（周级延迟），
+        # 本通道由问题账本的 recurrence_count 直接驱动（轮级延迟）。
+        _recurrence_block = self._build_recurrence_escalation_text(proposal_id)
+        if _recurrence_block:
+            prompt += _recurrence_block
 
         # v6.8.18: 注入 agent 分数反馈
         _writer_score_feedback = self._load_agent_score_feedback("writer")
@@ -2784,6 +2791,12 @@ class OptimizeMixin:
                 continue
             sig = (entry.get("section", ""), (entry.get("severity") or "").lower(), self._issue_similarity_key(entry.get("description", "")))
             if sig in current_sigs:
+                # v7.2.62: 复发追踪（自迭代环②快速路径）——曾被标记解决
+                # 的问题再次出现 = writer「改一崩二」打地鼠签名（实测新增
+                # 问题 54% 由修复动作引入）。逐条计数，供轮间升级通道
+                # 直接注入 writer prompt（无需等连续两轮负 delta）。
+                if entry.get("round_resolved") is not None:
+                    entry["recurrence_count"] = int(entry.get("recurrence_count", 0) or 0) + 1
                 # 本轮仍出现 → 更新 last_seen，清除 resolved（若曾被误标记）
                 entry["last_seen_round"] = current_round
                 entry["round_resolved"] = None
@@ -2858,6 +2871,9 @@ class OptimizeMixin:
 
         exclude_resolved=True（critic 用）：只列出仍未解决（round_resolved is None）的 P0。
         exclude_resolved=False（writer 用）：列出全部未解决 + 最近已解决的问题。
+
+        v7.2.62: 未解决列表排序加入复发计数优先——复发问题（曾解决
+        后又被复见）排在同 severity 首位，避免被截断挤出注入。
         """
         entries = self._load_open_critical_issues(proposal_id)
         if not entries:
@@ -2880,6 +2896,7 @@ class OptimizeMixin:
         #   噪声稀释 critic 注意力）。
         unresolved.sort(key=lambda e: (
             0 if (e.get("severity") or "").lower() == "critical" else 1,
+            -int(e.get("recurrence_count", 0) or 0),
             -(e.get("last_seen_round", 0) or 0)))
         crit_n = sum(
             1 for e in unresolved
@@ -2919,6 +2936,55 @@ class OptimizeMixin:
             f"\n\n【历史遗留问题记忆（跨轮持久化，必须逐条核对）】\n"
             f"以下问题是此前多轮对抗评审中反复/遗留的 P0 级问题，请务必处理：\n"
             f"{block}\n"
+        )
+
+    def _build_recurrence_escalation_text(self, proposal_id: str) -> str:
+        """v7.2.62: 复发问题升级块（自迭代环②快速路径）。
+
+        从问题账本筛出 recurrence_count ≥ 1 且当前未解决/未陈化的条目
+        ——「曾被 critic 标记解决、后续轮次又复现」即 writer 修复动作
+        引入新伤的打地鼠签名（全库实证：新增问题 54% 属此类）。
+
+        与旧顽固升级块（_build_writer_escalation_block，需连续两轮
+        monitor 负 delta，周级延迟）互补：本通道由账本直接驱动，
+        每个轮次边界自动生效（轮级延迟），是大模型节拍的自迭代通道。
+
+        零 LLM：纯账本读取 + 文本拼装。
+        """
+        try:
+            entries = self._load_open_critical_issues(proposal_id) or []
+        except Exception:
+            return ""
+        recurred = [
+            e for e in entries
+            if isinstance(e, dict)
+            and int(e.get("recurrence_count", 0) or 0) >= 1
+            and e.get("round_resolved") is None
+            and not e.get("stale")
+        ]
+        if not recurred:
+            return ""
+        recurred.sort(key=lambda e: (-int(e.get("recurrence_count", 0) or 0),
+                                     0 if (e.get("severity") or "").lower() == "critical" else 1))
+        recurred = recurred[:8]
+        lines = []
+        for e in recurred:
+            sev = (e.get("severity") or "high").lower()
+            lines.append(
+                f"- [{sev}] 章节={e.get('section', '?')} "
+                f"复发 {int(e.get('recurrence_count', 0) or 0)} 次："
+                f"{str(e.get('description', ''))[:120]}"
+            )
+        block = "\n".join(lines)
+        return (
+            f"\n\n【复发问题升级令（打地鼠拦截，最高优先级）】\n"
+            f"以下问题曾在本课题被标记\"已解决\"后又重新出现——这是修复动作"
+            f"本身引入新伤的签名（改一崩二）。本轮禁止再走\"局部补丁\"路线：\n"
+            f"{block}\n"
+            f"执行要求：\n"
+            f"  1. 对每条复发问题，先定位上一轮修复动作本身错在哪里（而非表面症状）\n"
+            f"  2. 修复必须覆盖全部受影响位置（全稿 grep 同型表述），不得只改聚焦段\n"
+            f"  3. 输出「问题→根因→修复位置清单」对照表，供下轮 critic 逐项核销\n"
         )
 
 

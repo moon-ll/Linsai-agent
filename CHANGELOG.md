@@ -1,5 +1,96 @@
 # 变更记录
 
+## v7.2.64 - 2026-10-31 自迭代第一梯队：轮级复发升级 + 事件驱动判据校准 + 复盘活数据源
+
+> 承接瓶颈诊断定案与外部对标（DGM/Voyager/DSPy/Reflexion）：自迭代的正确
+> 节拍是「每轮」与「每个事件」，不是每周/每月。本版三个机制全部按大模型
+> 节拍设计，零新增 cron（挂既有轮次边界与验收事件）。
+
+### 一：复发追踪 + 轮间升级令（optimize.py，自迭代环②快速路径）
+
+- `_update_open_critical_issues`：曾被标记 round_resolved 又复现的条目自动
+  计数 `recurrence_count`——「修复动作引入新伤」的打地鼠签名（全库实证
+  新增问题 54% 属此类）。
+- 新增 `_build_recurrence_escalation_text`：复发条目在下一轮 writer prompt
+  注入「复发问题升级令」（根因定位 + 全稿 grep 修复 + 核销对照表）；
+  `_build_p0_memory_text` 排序把复发条目置顶。
+- 延迟对比：旧顽固升级通道需连续两轮 monitor 负 delta（约一周）；新通道
+  由账本直接驱动，下一轮次边界即生效（约数小时）。
+
+### 二：判据自校准环（review_dossier.py + web_routes_system.py，环④事件驱动版）
+
+- `record_criteria_calibration`：用户每次 review-verdict / 一键采纳落地即
+  记校准样本（机器预审 vs 真实决定），fail-open 不阻断验收。
+- `audit_criteria_calibration` + `--audit-calibration` CLI：≥5 样本出一致率，
+  <70% 自动建议重校门槛（attention 语义=交人工裁量不算错）。
+- 防线目标：v7.2.61 换上的活口径判据同样可能被博弈，唯一检验是与用户
+  ground truth 的一致率。
+
+### 三：复盘活数据源重建（retrospective.py，环①；1036→1958 行）
+
+- 旧三数据源已死（debug-journal 最后更新 09-02，连续数周「debug 条目:0」）。
+- 新增五个活账本分析器（全部确定性零 LLM、fail-open）：调用健康
+  （step_usage 双月分片流式）/ BUG 速率（CHANGELOG 谱系）/ 打地鼠率
+  （recurrence_count，自本版起累积）/ cap 削幅（score_raw，自本版起累积）/
+  机时经济学（轮次+看板事件）；四项阈值 ⚠ 自动生成「活账本治理」行动建议。
+- 真实数据首跑（7d）：调用失败率 24.3% ⚠、BUG 速率 1.57/天 ⚠；**量化出
+  新异常：glm「API 空响应」218 次占失败 83%**（llm_router 降级链排查转
+  下版）。
+- 兼容处理：step_usage 实际字段 kind:name 组合、_lifecycle.json 并发写
+  窗口 3 次重试、新字段覆盖率 0% 时降级注明不误报。
+
+### 测试
+
+- 新增 test_retrospective_live.py 52/52（8 组：统计/解析/缺字段兼容/
+  阈值触发/坏文件不崩/报告接入冒烟）
+- 冒烟：复发计数/升级块/空态三组 ✓、校准审计 5 样本 80% ✓
+- 回归：review_dossier 自检 ✓、test_auto_acceptance 22/22、
+  test_optimize_dimension_scores / test_ai_pattern_anchor_binding ✓、
+  test_weekend_maintenance 81/81、test_monitor_cron_stale 等关联套件 ✓
+- 已知预存在：test_ghost_write_guard 套件在 HEAD 即存在 AttributeError
+  （调用不存在的 run 方法），与本版无关，待修。
+
+## v7.2.63 - 2026-10-30 知识库整理：入口口径校正 + 去重收尾 + MOC 修复
+
+> 用户要求：确认信息提取丰度与层次布局合理，方便信息输出使用。
+
+### 改动一：入口文件口径校正（Home.md / README.md）
+
+- Home.md 统计从 v7.0.7 旧值（概念 52/方法 62/论文 2121/PDF 1291）更新为 2026-10-30 实查
+  （concepts 237 / methods 115 / papers 2985 存活口径 / pdfs 1361·6.8G / reviews 126），
+  并补方法卡台账口径（ok 2187 / no_method 806，覆盖率 73%）。
+- README.md 结构树重写：修正 raw/projects/ 旧描述（课题库实为顶层 research_proposals/，
+  knowledge 侧仅 wiki/projects/ 同步视图）；补 mocs/templates/trash 层；3 处旧口径同步修正。
+
+### 改动二：papers 去重收尾（9 个异常命名页）
+
+- 8 个 `___`/`-`- 损坏命名重复页（规范名版均存在且更完整）→ 移 trash/papers-dedup-20261030/。
+- 1 个无冲突坏名（2406_06396）→ 重命名为 arXiv 规范名。papers 坏命名清零。
+- papers/MOC.md frontmatter related 字段污染（自动生成页名杂讯）→ 清空（导航入口正文已有）。
+
+### 改动三：MOC 修复（wiki/mocs/ 7 张）
+
+- 7 个 epoch 时间戳（1970-01-01）→ 文件实际 mtime。
+- 4 张缺总入口的 MOC（强场物理/能谷电子学/量子光学/非线性光学）补
+  [[🗺️ 论文库地图]] + [[Home]] 双入口，7 张统一。
+
+### 改动四：垃圾清理
+
+- 删除 _trash-20260925/（1.9M，9-25 清理备份残留）、_quarantine-20260925/（4 文件）。
+  均被 git-ignore、主文件健在、一个月未触碰。
+
+### 遗留（待用户裁决的大项，本次不动）
+
+1. papers 1446 篇（48%）无标准模板（新模板 563 + 旧模板 984 + 无模板 1446）——统一需 LLM 逐篇，建议走管线任务。
+2. 1086 篇旧式长 slug 命名与 arXiv 规范名并存——重命名有 wikilink 断链风险，需全库引用扫描后统一。
+3. 方法卡 no_method 806 篇 / methods 空心页 ~20 篇——已有正规管道 kb_methods_backfill.py --worklist 持续补全。
+4. index.json（BM25 全文索引）188MB——2026-10-30T15:01Z 活索引非膨胀，体量随 papers 自然增长，仅监控。
+
+### 验证
+
+- papers 坏命名 0；MOC 缺入口 0、epoch 时间戳 0；垃圾目录 0。
+- Home.md/README.md 新口径生效；全部修改文件 UTF-8 完整。
+
 ## v7.2.62 - 2026-10-30 口径统一：申请人无关化设计决策固化（D1）——撤销研究基础章注入提示与 PI 档案机制
 
 > 用户确认：课题库产出申请人无关的研究方案，聚焦课题本身。
@@ -11,12 +102,13 @@
   改为「ℹ 设计说明：按设计排除（申请人无关化，scope_exclusion v6.9.64）——非缺口，无需注入，验收不检查该章」。
 - 决策包每轮不再向用户催收该章。
 
-### 改动二：PI 档案机制停用（memory/config/pi-profile/）
+### 改动二：PI 档案机制彻底移除（原 memory/config/pi-profile/）
 
-- v7.2.61 交付物「PI 档案模板（一次填写全课题复用，自动生成研究基础章草稿）」与设计相悖，停用。
-- README.md 顶部加 ⛔ 停用声明；profile.json `_说明` 同步改写。
-- 该机制无代码钩子（grep 零引用，「填完触发生成」仅为 README 承诺），停用无需拆代码。
-- 空模板保留，供未来若用户显式发起真实 NSFC 申报时参考。
+- v7.2.61 交付物「PI 档案模板（一次填写全课题复用，自动生成研究基础章草稿）」与设计相悖，移除。
+- 整目录（README.md + profile.json 空模板）已删除；模板结构描述见 v7.2.61 条目，需要时可依此重建。
+- 该机制无代码钩子（grep 零引用，「填完触发生成」仅为 README 承诺），移除无需拆代码。
+- 存量决策包同步清理：ssh-weyl 05_review/review-dossier.md 中的旧「已知共同缺口」提示
+  已替换为设计声明（其余课题决策包为按轮生成，下轮自动使用新文案）。
 
 ### 改动三：设计决策固化（AGENTS.md 新增「核心设计决策」节 D1）
 
@@ -41,7 +133,9 @@
 
 - python3 -m py_compile scripts/review_dossier.py ✓
 - scripts/review_dossier.py --self-check ✓（新判据 6 场景 + 换轨守卫 3 断言 + 端到端）
-- 全库 grep「研究基础」复核：仅剩设计声明/更正标注/合法排除口径，无「缺口/需注入」残留。
+- 全库 grep「研究基础/人工注入/已知共同缺口/pi-profile」复核：代码与活口径文件零残留，
+  仅剩设计声明/更正标注/合法排除口径/CHANGELOG 历史条目。
+- memory/config/pi-profile/ 目录不存在 ✓；ssh-weyl 存量决策包提示已换口径 ✓。
 
 ## v7.2.61 - 2026-10-30 验收判据换轨第一批：活口径预审 + 账本销账治理 + 盲评化 + 标题回填
 

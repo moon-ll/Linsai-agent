@@ -341,6 +341,94 @@ def can_adopt_pre_review(dossier: Optional[Dict[str, Any]]) -> bool:
 
 
 # ---------------------------------------------------------------------------
+# v7.2.62 环④：判据自校准（事件驱动——用户裁决落地即记样本）
+# ---------------------------------------------------------------------------
+
+CALIBRATION_PATH = PROJECT_ROOT / "memory" / "criteria-calibration.json"
+CALIBRATION_MIN_SAMPLES = 5
+CALIBRATION_ALERT_RATE = 0.70
+
+
+def record_criteria_calibration(
+    proposal_id: str, dossier_verdict: str, user_decision: str
+) -> None:
+    """用户裁决落地时记录校准样本（机器预审 vs 真实决定）。
+
+    自迭代的 ground truth 通道：预审判据（活口径双门）是否可信，唯一
+    检验是它与用户真实决定的一致率。旧设计按月审计（人类节拍）；改为
+    事件驱动——每次 review-verdict / review-adopt 落地即追加样本，
+    攒满 CALIBRATION_MIN_SAMPLES 条即可出审计结论（大模型节拍）。
+    fail-open：记录失败绝不阻断验收流程。
+    """
+    try:
+        from common import file_lock
+
+        with file_lock("criteria-calibration"):
+            data = load_json(CALIBRATION_PATH, default={"samples": []})
+            data.setdefault("samples", []).append({
+                "at": now_utc(),
+                "proposal_id": proposal_id,
+                "dossier_verdict": dossier_verdict,
+                # approve / reject / pause（与 review-verdict 语义对齐）
+                "user_decision": user_decision,
+            })
+            data["updated_at"] = now_utc()
+            save_json(CALIBRATION_PATH, data)
+    except Exception as exc:  # pragma: no cover
+        if _log:
+            _log.warning(f"[{proposal_id}] 判据校准样本记录失败: {exc}")
+
+
+def audit_criteria_calibration() -> Dict[str, Any]:
+    """审计机器预审与用户裁决的一致率；不达线则给出重校建议。
+
+    判定矩阵（attention=交人工裁量，用户任意决定均不算预审错）：
+      - attention ↔ 任意           → 一致
+      - approve_lean ↔ approve     → 一致
+      - reject_lean ↔ reject       → 一致
+      - approve_lean ↔ reject / reject_lean ↔ approve → 硬错
+    """
+    data = load_json(CALIBRATION_PATH, default={"samples": []})
+    samples = data.get("samples") or []
+    n = len(samples)
+    result: Dict[str, Any] = {"n": n, "agreement_rate": None,
+                              "status": "insufficient_samples",
+                              "mismatches": [], "suggestion": ""}
+    if n < CALIBRATION_MIN_SAMPLES:
+        result["suggestion"] = f"样本不足（{n}/{CALIBRATION_MIN_SAMPLES}），继续积累"
+        return result
+    agree = 0
+    for s in samples:
+        dv = str(s.get("dossier_verdict", ""))
+        ud = str(s.get("user_decision", ""))
+        if dv == VERDICT_ATTENTION or (
+            (dv == VERDICT_APPROVE and ud == "approve")
+            or (dv == VERDICT_REJECT and ud == "reject")
+            or (dv not in (VERDICT_APPROVE, VERDICT_REJECT) and ud == "pause")
+        ):
+            agree += 1
+        else:
+            result["mismatches"].append({
+                "at": s.get("at"),
+                "proposal_id": s.get("proposal_id"),
+                "dossier_verdict": dv,
+                "user_decision": ud,
+            })
+    rate = agree / n
+    result["agreement_rate"] = round(rate, 3)
+    if rate >= CALIBRATION_ALERT_RATE:
+        result["status"] = "healthy"
+    else:
+        result["status"] = "recalibrate"
+        result["suggestion"] = (
+            f"一致率 {rate:.0%} < {CALIBRATION_ALERT_RATE:.0%}（n={n}）——判据已被"
+            "博弈或漂移，建议重校 MONITOR_ADOPT_GATE / EXECUTABILITY_ADOPT_GATE"
+            "或活口径高危阈值；硬错样本见 mismatches"
+        )
+    return result
+
+
+# ---------------------------------------------------------------------------
 # diff 摘要
 # ---------------------------------------------------------------------------
 
@@ -807,11 +895,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="验收决策包生成器")
     parser.add_argument("--generate", metavar="ID", help="为指定课题生成决策包")
     parser.add_argument("--summary", metavar="ID", help="读取决策包摘要")
+    parser.add_argument(
+        "--audit-calibration", action="store_true",
+        help="v7.2.62 环④：审计机器预审与用户裁决一致率")
     parser.add_argument("--self-check", action="store_true", help="运行自检")
     args = parser.parse_args()
 
     if args.self_check:
         _self_check()
+        return
+    if args.audit_calibration:
+        import json as _json
+        print(_json.dumps(audit_criteria_calibration(), ensure_ascii=False, indent=2))
         return
     if args.generate:
         result = generate_review_dossier(args.generate)

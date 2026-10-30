@@ -703,7 +703,7 @@ class SystemRoutesMixin:
         proposal_id = kwargs.get("proposal_id")
         try:
             from proposal_lifecycle import ProposalLifecycle
-            from review_dossier import can_adopt_pre_review, generate_review_dossier
+            from review_dossier import can_adopt_pre_review, generate_review_dossier, record_criteria_calibration
 
             lc = ProposalLifecycle()
             prop_state = lc._get_proposal_state(proposal_id)
@@ -770,6 +770,11 @@ class SystemRoutesMixin:
             result = lc.archive_proposal(
                 proposal_id, "一键采纳预审（approve_lean）", "approve"
             )
+            # v7.2.62 环④：一键采纳同样记校准样本（approve_lean↔approve 一致样本）
+            try:
+                record_criteria_calibration(proposal_id, "approve_lean", "approve")
+            except Exception:
+                pass
             # 记录采纳审计
             try:
                 from common import now_utc
@@ -862,6 +867,18 @@ class SystemRoutesMixin:
                 self._send_json({"status": "ok", "action": "optimizing", "data": result})
             else:  # pause
                 self._send_json({"status": "ok", "action": "paused", "message": "已暂停，保持待审核状态"})
+            # v7.2.62 环④：用户裁决落地即记判据校准样本（fail-open，
+            # 绝不阻断验收流程）——机器预审 vs 真实决定的一致率审计源
+            try:
+                from review_dossier import (
+                    get_dossier_summary,
+                    record_criteria_calibration,
+                )
+                _dv = (get_dossier_summary(proposal_id) or {}).get("pre_review_verdict", "")
+                if _dv:
+                    record_criteria_calibration(proposal_id, _dv, verdict)
+            except Exception:
+                pass
         except Exception as e:
             self._send_json({"error": str(e)}, 500)
 
