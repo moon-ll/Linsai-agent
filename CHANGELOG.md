@@ -1,5 +1,109 @@
 # 变更记录
 
+## v7.2.73 - 2026-10-31 BUG-33 修复：锚集 pairwise 归一化方向反转 + v7.2.72 测试用例语义更正
+
+> 承接 healthcheck v72 轮（2026-10-31 16h）。本轮回归 2908/2908 → **2913/2913
+> 全绿**（+5 通过，0 新增失败）。
+
+### 背景
+
+healthcheck v72 轮复核 v7.2.72 的锚集修复有效性时，沿「交换顺序双跑 →
+归一化 → 保守取弱」这条链路继续深挖，发现 v7.2.69 上线、v7.2.72 修复过
+的 `pairwise_compare` 里还有**第四个缺陷**：归一化方向反转。该缺陷是
+v7.2.72 三处修复都未触及的**独立缺陷**，且 v7.2.72 新增的测试用例
+恰好把它**固化**成了「期望行为」。
+
+### BUG-33：`a_is_ours` 恒为 True → 交换顺序双跑的归一化方向反转
+
+**根因**（`scripts/anchor_corpus.py`）：
+
+```python
+for order in (("A", ours_text, "B", anchor_text), ("A", anchor_text, "B", ours_text)):
+    ...
+    a_is_ours = order[0] == "A"      # ← 恒为 True
+    elif (v == "A更强") == a_is_ours:
+```
+
+两轮迭代的 `order` 元组**第一项都是字符串 `"A"`**——第 2 轮只是把
+anchor_text 和 ours_text 对调了槽位，位置标签没跟着变。于是
+`a_is_ours = order[0] == "A"` 在**两轮都是 True**，第 2 轮的归一化
+被系统性反转。
+
+**两重危害**：
+
+1. **「我方更强」这一最有价值的结论永远无法产出**。
+   真实 LLM 判定「我方更强」时，第 1 轮（A=我方）判「A更强」→
+   归一化为 `ours_stronger`；第 2 轮（A=锚点）判「B更强」（B=我方，
+   语义仍是「我方强」）→ 因 `a_is_ours` 恒 True 被归一化为
+   `anchor_stronger`。两轮结论不一致 → 触发「双跑不一致 → 保守取弱」
+   → **最终恒为 `anchor_stronger`**。治 Goodhart 的锚集反而**系统性
+   低估我方**。
+2. **位置偏置检出能力反向失效**。
+   双跑设计的核心用途是检出「LLM 总是偏爱 A 槽」这种位置偏置。
+   恒判「A更强」的偏置 LLM 在缺陷实现下被归一化成 `ours_stronger`
+   —— 恰好把要防的情况断言成了正面结论。
+
+**实测**（`pairwise_compare` 打桩，真实数据路径）：
+
+| 场景 | 期望 verdict | 修复前实测 | 修复后实测 |
+|---|---|---|---|
+| 无位置偏置，LLM 判定「我方更强」 | ours_stronger | **anchor_stronger** ✗ | ours_stronger ✓ |
+| 无位置偏置，LLM 判定「锚点更强」 | anchor_stronger | anchor_stronger ✓ | anchor_stronger ✓ |
+| 位置偏置（恒判「A更强」） | anchor_stronger | **ours_stronger** ✗ | anchor_stronger ✓ |
+| 恒判「相当」 | comparable | comparable ✓ | comparable ✓ |
+
+**修复**：把「A 槽是我方」从位置字符串反推改为**显式传布尔量**：
+
+```python
+for a_is_ours, a_text, b_text in ((True, ours_text, anchor_text),
+                                  (False, anchor_text, ours_text)):
+    ...
+    user_prompt=f"【A】\n{a_text[:6000]}\n\n【B】\n{b_text[:6000]}\n\n..."
+```
+
+### 连带更正：v7.2.72 测试用例固化的是错误语义
+
+v7.2.72 的 `test_anchor_corpus.py` 用「**固定返回 `{"verdict": "A更强"}`**」
+的打桩来模拟 LLM，并断言结果为 `ours_stronger`。但那个打桩模拟的是
+**恒判 A 强的位置偏置 LLM**（两轮的 A 槽内容不同却返回同一 verdict），
+不是「无位置偏置地判定我方更强」。因此该用例实际断言的是
+「位置偏置被判为 ours_stronger」——**恰好是 BUG-33 的错误行为**。
+
+本轮新增 `_patch_llm_slot_aware()` 打桩（按 A 槽真实身份给 verdict），
+把 case 1 / 1b 的打桩改为无偏置语义，并新增 4 条 BUG-33 专项断言：
+
+- 无偏置判定「我方更强」→ `ours_stronger`
+- 无偏置判定「锚点更强」→ `anchor_stronger`
+- 位置偏置（恒判 A强）→ `anchor_stronger`（检出偏置并保守取弱）
+- 恒判「相当」→ `comparable`
+
+**反向断言**：把修复改回旧形态（3 处）→ 19 条断言中 **3 条转红**
+（"无位置偏置时判定「我方更强」应归一化为 ours_stronger" /
+"LLM 两轮都判定「我方更强」时应归一化为 ours_stronger" /
+"恒判「A更强」的位置偏置 LLM 应被双跑检出并保守取弱"）；
+恢复修复 → 19/19 全绿。
+
+### 运行时影响
+
+当前 `references/anchors/` 不存在、`load_anchors()` 返回 0，锚集链路
+仍处「无数据」状态，故本缺陷**尚未产生实际误判**（与 BUG-30/31/32
+叠加时整条链路本就 100% 失效）。本修复的价值在于：**一旦用户投喂真实
+中标标书，锚集对比的方向就是对的**——否则会把「我方更强」如实报成
+「锚点更强」，反而强化了机器分漂移的问题。
+
+**同族面扫**：`grep -rn 'order\[0\] ==\|== "A"\|a_is_ours' scripts/` 全库
+仅 2 处命中，均在 `anchor_corpus.py` 本函数内，**无第二例**。
+
+### 本轮未修复项（仅报告，待人工裁决）
+
+- 锚集无入库入口（`--ingest` 未挂 cron，`references/anchors/` 不存在）
+- `compare_proposal` 只比 rationale / scheme（申请书五模块中的 content /
+  full_review / references 未纳入锚集对比）
+- 看板告警 message 不刷新（`_persist_alerts` 对已存在 open key 只更新
+  `last_seen`/`count`，存量文案永久停在首次出现时）
+
+healthcheck v72 轮报告：logs/healthchecks/healthcheck-2026-10-31-16h.md
+
 ## v7.2.72 - 2026-10-31 BUG-30/31/32 修复：锚集校准库三处静默失效 + 锚集数据入库防护
 
 > 承接 healthcheck v71 轮（2026-10-31 12h）。本轮回归 2894/2894 → **2908/2908

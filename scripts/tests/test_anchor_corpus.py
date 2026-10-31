@@ -85,11 +85,39 @@ class AnchorCorpusTests(TestSuite):
         sys.modules["llm_gateway"] = fake
         return calls
 
+    def _patch_llm_slot_aware(self, judge):
+        """按 A 槽真实身份打桩：judge(a_is_ours) -> "A更强"|"B更强"|"相当"。
+
+        用于验证 BUG-33：交换顺序双跑的归一化方向必须跟随 A 槽身份，
+        而不是固定把 A 槽当成「我方」。
+        """
+        seen = []
+
+        def llm_complete(system_prompt, user_prompt, timeout=90, prefer=None):
+            a_is_ours = user_prompt.startswith("【A】\n我方")
+            seen.append(a_is_ours)
+            verdict = judge(a_is_ours)
+            return True, json.dumps(
+                {"verdict": verdict, "gap_points": ["差距点1"]}, ensure_ascii=False
+            ), {"provider": "glm"}
+
+        fake = types.ModuleType("llm_gateway")
+        fake.llm_complete = llm_complete
+        sys.modules["llm_gateway"] = fake
+        return seen
+
     # ── 用例 ──────────────────────────────────────────────
 
     def run_tests(self):
         # 1. BUG-32：pairwise_compare 正确解包 llm_complete 三元组
-        calls = self._patch_llm('{"verdict": "A更强", "gap_points": ["差距点1"]}')
+        #    打桩改为「A 槽身份感知」：模拟**无位置偏置**的 LLM——
+        #    第 1 轮 A 槽=我方 → 判 A更强；第 2 轮 A 槽=锚点 → 判 B更强
+        #    （B=我方，仍是我方更强）。
+        #    v7.2.72 原用例用「固定返回 A更强」的打桩，那模拟的是
+        #    **恒判 A 强的位置偏置 LLM**，却断言 ours_stronger——
+        #    实际是在固化 BUG-33 的错误归一化（见 1d）。
+        seen = self._patch_llm_slot_aware(
+            lambda a_is_ours: "A更强" if a_is_ours else "B更强")
         r = self.ac.pairwise_compare("我方正文", "锚点正文", "rationale")
         self.assert_true(
             r is not None,
@@ -99,21 +127,22 @@ class AnchorCorpusTests(TestSuite):
         )
         self.assert_eq(
             (r or {}).get("verdict"), "ours_stronger",
-            "A=我方 且 verdict=A更强 应归一化为 ours_stronger",
+            "无位置偏置时判定「我方更强」应归一化为 ours_stronger",
             "交换顺序双跑的存在意义就是消除位置偏差，归一化必须正确",
         )
         self.assert_eq(
-            len(calls), 2,
+            len(seen), 2,
             "pairwise_compare 应交换顺序双跑（防位置偏差）",
             "只跑一次则位置偏差无法消除",
         )
 
         # 1b. BUG-32：verdict=B更强 时归一化为 anchor_stronger
-        self._patch_llm('{"verdict": "B更强", "gap_points": ["锚点强"]}')
+        self._patch_llm_slot_aware(
+            lambda a_is_ours: "B更强" if a_is_ours else "A更强")
         r2 = self.ac.pairwise_compare("我方正文", "锚点正文", "rationale")
         self.assert_eq(
             (r2 or {}).get("verdict"), "anchor_stronger",
-            "A=我方 且 verdict=B更强 应归一化为 anchor_stronger",
+            "无位置偏置时判定「锚点更强」应归一化为 anchor_stronger",
             "归一化方向反了会把锚点优势算成我方优势",
         )
 
@@ -126,6 +155,51 @@ class AnchorCorpusTests(TestSuite):
             r3, None,
             "LLM 失败时应返回 None 而非抛异常",
             "对比失败必须降级为「无结论」，不能中断决策包生成",
+        )
+
+        # 1d. BUG-33：交换顺序双跑的归一化方向必须跟随 A 槽真实身份
+        #     旧版两轮都用 ("A", ...) 开头，靠 `order[0] == "A"` 反推
+        #     「A 槽是我方」→ 第 2 轮（A 槽=锚点）恒判错 → 「我方更强」
+        #     这一最有价值的结论永远无法产出，且位置偏置检出反向失效。
+        seen = self._patch_llm_slot_aware(
+            lambda a_is_ours: "A更强" if a_is_ours else "B更强")
+        r_ours = self.ac.pairwise_compare("我方正文", "锚点正文", "rationale")
+        self.assert_eq(
+            seen, [True, False],
+            "双跑两轮应分别把「我方」和「锚点」放进 A 槽",
+            "交换顺序失效则位置偏差无法消除",
+        )
+        self.assert_eq(
+            (r_ours or {}).get("verdict"), "ours_stronger",
+            "LLM 两轮都判定「我方更强」时应归一化为 ours_stronger",
+            "归一化方向反了会把「我方更强」报成「锚点更强」——"
+            "治 Goodhart 的锚集反而系统性低估我方（BUG-33）",
+        )
+
+        seen = self._patch_llm_slot_aware(
+            lambda a_is_ours: "B更强" if a_is_ours else "A更强")
+        r_anchor = self.ac.pairwise_compare("我方正文", "锚点正文", "rationale")
+        self.assert_eq(
+            (r_anchor or {}).get("verdict"), "anchor_stronger",
+            "LLM 两轮都判定「锚点更强」时应归一化为 anchor_stronger",
+            "锚点优势必须如实上报（BUG-33）",
+        )
+
+        seen = self._patch_llm_slot_aware(lambda a_is_ours: "A更强")
+        r_biased = self.ac.pairwise_compare("我方正文", "锚点正文", "rationale")
+        self.assert_eq(
+            (r_biased or {}).get("verdict"), "anchor_stronger",
+            "恒判「A更强」的位置偏置 LLM 应被双跑检出并保守取弱",
+            "位置偏置若被断言成「我方更强」，双跑设计完全失效——"
+            "它要防的正是这种情况（BUG-33）",
+        )
+
+        seen = self._patch_llm_slot_aware(lambda a_is_ours: "相当")
+        r_equal = self.ac.pairwise_compare("我方正文", "锚点正文", "rationale")
+        self.assert_eq(
+            (r_equal or {}).get("verdict"), "comparable",
+            "两轮都判定「相当」应归一化为 comparable",
+            "「相当」是锚集对比的常见结论，归一化路径也须正确",
         )
 
         # 2. BUG-30：docx 抽文本必须保留段落换行 → 三模块切分生效

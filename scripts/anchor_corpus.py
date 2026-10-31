@@ -218,7 +218,18 @@ def pairwise_compare(ours_text: str, anchor_text: str, module: str) -> Optional[
         "。verdict 以论证密度/数值链可溯源性/创新点实质为准，不受篇幅与文采影响。"
     )
     results = []
-    for order in (("A", ours_text, "B", anchor_text), ("A", anchor_text, "B", ours_text)):
+    # v7.2.73 修复（BUG-33）：归一化方向反转。
+    # 旧版两轮都用 ("A", ...) 开头，靠 `order[0] == "A"` 判定「A 槽是我方」——
+    # 但第 2 轮 A 槽装的是**锚点**，`a_is_ours` 恒为 True → 第 2 轮的
+    # 「B更强」（B=我方）被反向归一化成 anchor_stronger。后果：
+    #   ① LLM 判定「我方更强」时，两轮归一化结果不一致 → 保守取弱 →
+    #      最终恒为 anchor_stronger（「我方更强」这一最有价值的结论**永远
+    #      无法产出**）；
+    #   ② 位置偏置检出能力反向失效——恒判「A更强」的偏置 LLM 被归一化为
+    #      「我方更强」，恰好把双跑设计要防的情况断言成了正面结论。
+    # 修复：显式传 `a_is_ours` 布尔量，不再从位置字符串反推。
+    for a_is_ours, a_text, b_text in ((True, ours_text, anchor_text),
+                                      (False, anchor_text, ours_text)):
         try:
             # v7.2.72 修复（BUG-32）：`llm_complete` 返回三元组
             # `(ok, text, meta)`——旧版把整个三元组当字符串塞进
@@ -229,7 +240,7 @@ def pairwise_compare(ours_text: str, anchor_text: str, module: str) -> Optional[
             # 结果仍为 None）。改为正确解包三元组。
             ok, text, _meta = llm_complete(
                 system_prompt=sys_p,
-                user_prompt=f"【A】\n{order[1][:6000]}\n\n【B】\n{order[3][:6000]}\n\n"
+                user_prompt=f"【A】\n{a_text[:6000]}\n\n【B】\n{b_text[:6000]}\n\n"
                             f"对比模块：{module}。输出 JSON。",
                 prefer="governance", timeout=90)
             if not ok or not (text or "").strip():
@@ -241,7 +252,6 @@ def pairwise_compare(ours_text: str, anchor_text: str, module: str) -> Optional[
             v = data.get("verdict", "")
             if v in ("A更强", "B更强", "相当"):
                 # 归一化到「我方视角」
-                a_is_ours = order[0] == "A"
                 if v == "相当":
                     results.append(("comparable", data.get("gap_points", [])))
                 elif (v == "A更强") == a_is_ours:
