@@ -15,6 +15,9 @@
 /tasks/*/
 /references/papers/*
 /references/notes/*
+# v7.2.72: 锚集（真实中标本子）——用户提供的未公开标书原文 + 抽取文本 + 索引
+# 属用户私有数据，与 papers/notes 同级保护，绝不入库
+/references/anchors/*
 
 
 # LLM API 配置（含敏感凭据）

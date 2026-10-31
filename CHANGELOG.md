@@ -1,5 +1,115 @@
 # 变更记录
 
+## v7.2.72 - 2026-10-31 BUG-30/31/32 修复：锚集校准库三处静默失效 + 锚集数据入库防护
+
+> 承接 healthcheck v71 轮（2026-10-31 12h）。本轮回归 2894/2894 → **2908/2908
+> 全绿**（+14 通过，0 新增失败）。
+
+### 背景
+
+v7.2.69 上线 `scripts/anchor_corpus.py`（锚集＝真实获资助项目书校准库，
+治 Goodhart 的非漂移锚），并在 `review_dossier.generate_review_dossier`
+里挂上 pairwise 对比。健康检查 v71 轮深扫该 commit 的完整执行路径时，
+发现**三个缺陷叠加导致整条锚集链路 100% 失效**——且全部是静默失败，
+不产生任何日志或告警。
+
+### BUG-32：`pairwise_compare` 消费 `llm_complete` 返回值错误 → 每次对比都静默失败
+
+**根因**：`llm_complete` 的契约是返回三元组 `(ok, text, meta)`
+（见 `llm_gateway.py:152-173`）。`anchor_corpus.py` 的旧版把**整个三元组**
+当字符串塞进 `re.search(r"\{.*\}", raw)`：
+
+```python
+raw = llm_complete(...)                      # raw = (True, '{...}', {...})
+data = json.loads(re.search(r"\{.*\}", raw or "", re.S).group(0))
+```
+
+`re.search` 对 tuple 抛 `TypeError: expected string or bytes-like object`
+→ 被外层 `except Exception: continue` 吞掉 → **两次交换顺序对比全部丢弃**
+→ `results` 为空 → `pairwise_compare` 恒返回 `None`。
+
+**危害**：这是「治 Goodhart 的根本手段」的核心函数。LLM 返回完全合法的
+JSON 时结果仍是 `None`，锚集对比 100% 静默失效——决策包里永远不会出现
+锚点结论，而监控侧毫无感知。
+
+**修复**：正确解包三元组，并显式判 `ok` / 空文本 / 无 JSON 片段三种降级。
+
+### BUG-30：docx 抽文本丢段落换行 → docx 锚点切出 0 个模块
+
+**根因**：`_extract_text` 的 docx 分支用 `re.sub(r"<[^>]+>", "", xml)`
+直接剥标签，段落之间**没有换行**。而 `_split_modules` 的标题正则用 `^`
+（`re.M` 行首锚定）匹配：
+
+```python
+rx = re.compile(rf"^[#\s（(一二三四五六七八九十0-9、.（）()]*{pat}", re.M)
+```
+
+段落被连成一坨后，除首段外全部匹配不到。
+
+**实测**（真实 docx 结构：`国家自然科学基金项目申请书 / 立项依据 / 正文 /
+研究内容 / 正文 / 研究方案 / 正文`）：
+
+| 形态 | 修复前 | 修复后 |
+|---|---|---|
+| 抽文本含换行 | ✗ False | ✓ True |
+| 切出模块 | ✗ `{}`（0 个） | ✓ `{rationale, content, scheme}` |
+
+**危害**：真实中标申请书是 docx 形态 → 该形态锚点永远无法参与对比。
+
+**修复**：剥标签前先把 `</w:p>` / `<w:br/>` 还原成换行。
+
+### BUG-31：PDF 锚点恒抽不出文本 → PDF 锚点被 ingest 直接跳过
+
+**根因**：PDF 分支只依赖**本进程** pdfminer，而本环境系统 python3 无
+pdfminer（`ModuleNotFoundError`）、`pdftotext` 也未安装 → `except
+ImportError: return ""` → 恒返回空串 → `ingest()` 的 `if not text.strip()`
+把 PDF 锚点**直接跳过**。
+
+**实测**：项目真实 PDF `knowledge/raw/pdfs/0707_4192.pdf` 修复前抽出
+**0 字符**；同一文件走项目既有 venv pypdf 抽取器可抽出 **18107 字符**。
+
+**修复**：改为三级降级，复用项目既有抽取链路——① venv 解释器 +
+`deepxiv_knowledge/pypdf_extract_local.py`（项目既有首选，与
+`pdf_manager._extract_text_deepxiv` 同款策略）② 本进程 pdfminer
+③ 系统 `pdftotext`。
+
+### 数据安全：`references/anchors/` 未被 gitignore
+
+锚集目录存放**用户提供的未公开中标标书原文 + 抽取文本 + 索引**，与
+`references/papers/`、`references/notes/` 同属用户私有数据，但
+`.gitignore` 只忽略了前两者 → `git add -A` 会把未公开标书原文提交进
+版本库。
+
+**修复**：`.gitignore` 新增 `/references/anchors/*`。
+
+### 回归测试
+
+新增 `scripts/tests/test_anchor_corpus.py`（TestSuite 风格，纳入
+`self_test --module`），**14 条断言**覆盖：pairwise 三元组解包（含
+ours_stronger / anchor_stronger 双归一化方向 + LLM 失败降级）/
+docx 换行保留 + 三模块切分 / 真实 PDF 抽取 / ingest 端到端入库与模块索引。
+
+**反向断言**：把三处修复改回旧版形态 → **14 条中 10 条转红**；恢复修复
+→ 14/14 全绿，确认测试确实覆盖缺陷而非掩盖问题。
+
+### 同族面扫（无第二例）
+
+全库 `llm_complete` / `llm_chat` 调用点逐条核对返回值解包——
+`literature_service`（2 处）、`panel_review`、`kb_distill`（2 处）、
+`kb_merger`、`weekend_pipeline/input_jobs`、`zcode_worker` 共 9 处**全部**
+正确解包为 `(ok, text, meta)`。**无第二例**。
+
+### 本轮未修复项（仅报告，待人工裁决）
+
+- **锚集无入库入口**：v7.2.69 的 `--ingest` 需手工执行，未挂 cron，
+  `references/anchors/` 当前不存在（`load_anchors()` 返回 0）→ 锚集
+  链路仍处「无数据」状态。本轮只修「有数据时能否正确工作」，不擅自
+  改动入库策略（需用户决定投喂哪些标书）。
+- **`compare_proposal` 只比 `rationale` / `scheme`**：申请书五模块中
+  `content` / `full_review` / `references` 未纳入锚集对比。
+
+healthcheck v71 轮报告：logs/healthchecks/healthcheck-2026-10-31-12h.md
+
 ## v7.2.71 - 2026-10-31 BUG-28 + BUG-29 修复：人工提升路径双处失效 + 版本号倒退
 
 > 承接 healthcheck v70 轮（2026-10-31 08h）。本轮回归 2881/2881 → **2894/2894

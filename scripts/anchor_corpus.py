@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -41,7 +42,19 @@ MODULE_ORDER = ["rationale", "content", "scheme"]
 
 
 def _extract_text(path: Path) -> str:
-    """docx/pdf/md/txt 统一抽文本（尽力而为，失败返回空）。"""
+    """docx/pdf/md/txt 统一抽文本（尽力而为，失败返回空）。
+
+    v7.2.72 修复（BUG-30/31/32）：
+
+    - **docx**（BUG-30）：旧版用 `re.sub(r"<[^>]+>", "", xml)` 直接剥标签，
+      段落之间**没有换行**——`_split_modules` 的标题正则用 `^`（re.M 行首
+      锚定）匹配，段落被连成一坨后除首段外全部匹配不到 → docx 锚点切出
+      0 个模块（实测）。改为剥标签前先把 `</w:p>` 还原成换行。
+    - **pdf**（BUG-31）：系统 python3 没有 pdfminer，`pdftotext` 也未安装
+      → 旧版恒返回空串，PDF 锚点在 ingest 阶段被 `if not text.strip()`
+      直接跳过。改为复用项目既有三级降级抽取链路
+      （`pdf_manager.PDFManager.get_or_extract_text` → venv pypdf 抽取器）。
+    """
     try:
         if path.suffix.lower() in (".md", ".txt"):
             return path.read_text(encoding="utf-8", errors="ignore")
@@ -49,16 +62,79 @@ def _extract_text(path: Path) -> str:
             import zipfile
             with zipfile.ZipFile(path) as z:
                 xml = z.read("word/document.xml").decode("utf-8", errors="ignore")
+            # 段落边界还原成换行——否则标题正则的 ^ 锚定全部落空
+            xml = re.sub(r"</w:p>", "\n", xml)
+            xml = re.sub(r"<w:br[^>]*/>", "\n", xml)
             return re.sub(r"<[^>]+>", "", xml)
         if path.suffix.lower() == ".pdf":
-            try:
-                import pdfminer.high_level as hl  # noqa: F401
-                return hl.extract_text(str(path)) or ""
-            except ImportError:
-                return ""
+            return _extract_pdf_text(path)
     except Exception:
         return ""
     return ""
+
+
+def _extract_pdf_text(path: Path) -> str:
+    """PDF 抽文本（三级降级，复用项目既有链路）。
+
+    v7.2.72 修复（BUG-31）：系统 python3 没有 pdfminer、`pdftotext` 也未
+    安装 → 旧版恒返回空串，PDF 锚点在 ingest 阶段被 `if not text.strip()`
+    直接跳过。改为复用项目既有抽取器
+    （`deepxiv_knowledge/pypdf_extract_local.py`，走带 pypdf 的 venv 解释器）。
+
+    1. venv 解释器 + pypdf 抽取器（项目既有首选路径）
+    2. 本进程 pdfminer（解释器自带时可用）
+    3. 系统 `pdftotext`
+    """
+    # 1. venv pypdf 抽取器（项目既有首选，pdf_manager 同款策略）
+    try:
+        import subprocess
+
+        extractor = SCRIPTS_DIR / "deepxiv_knowledge" / "pypdf_extract_local.py"
+        candidates = [
+            str(Path.home() / ".venv" / "bin" / "python3"),
+            "python3",
+        ]
+        for py_exe in candidates:
+            if not (Path(py_exe).exists() if os.sep in py_exe else _which(py_exe)):
+                continue
+            if not extractor.exists():
+                break
+            result = subprocess.run(
+                [py_exe, str(extractor), str(path)],
+                capture_output=True, text=True, timeout=120,
+            )
+            if result.returncode == 0 and result.stdout.strip():
+                return result.stdout.strip()
+            break
+    except Exception:
+        pass
+    # 2. 本进程 pdfminer（解释器自带时可用）
+    try:
+        import pdfminer.high_level as hl
+
+        return hl.extract_text(str(path)) or ""
+    except Exception:
+        pass
+    # 3. 系统 pdftotext
+    try:
+        import subprocess
+
+        result = subprocess.run(
+            ["pdftotext", "-q", str(path), "-"],
+            capture_output=True, text=True, timeout=120,
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            return result.stdout.strip()
+    except Exception:
+        pass
+    return ""
+
+
+def _which(cmd: str) -> Optional[str]:
+    """shutil.which 的轻量替身（避免顶层 import）。"""
+    import shutil
+
+    return shutil.which(cmd)
 
 
 def _split_modules(text: str) -> Dict[str, str]:
@@ -144,12 +220,24 @@ def pairwise_compare(ours_text: str, anchor_text: str, module: str) -> Optional[
     results = []
     for order in (("A", ours_text, "B", anchor_text), ("A", anchor_text, "B", ours_text)):
         try:
-            raw = llm_complete(
+            # v7.2.72 修复（BUG-32）：`llm_complete` 返回三元组
+            # `(ok, text, meta)`——旧版把整个三元组当字符串塞进
+            # `re.search(r"\{.*\}", raw)`，必然抛 TypeError
+            # （"expected string or bytes-like object"）→ 异常被
+            # `except Exception: continue` 吞掉 → **每一次对比都静默失败**，
+            # `pairwise_compare` 恒返回 None（实测：LLM 返回合法 JSON 时
+            # 结果仍为 None）。改为正确解包三元组。
+            ok, text, _meta = llm_complete(
                 system_prompt=sys_p,
                 user_prompt=f"【A】\n{order[1][:6000]}\n\n【B】\n{order[3][:6000]}\n\n"
                             f"对比模块：{module}。输出 JSON。",
                 prefer="governance", timeout=90)
-            data = json.loads(re.search(r"\{.*\}", raw or "", re.S).group(0))
+            if not ok or not (text or "").strip():
+                continue
+            m = re.search(r"\{.*\}", text, re.S)
+            if not m:
+                continue
+            data = json.loads(m.group(0))
             v = data.get("verdict", "")
             if v in ("A更强", "B更强", "相当"):
                 # 归一化到「我方视角」
