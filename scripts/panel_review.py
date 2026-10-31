@@ -182,6 +182,117 @@ def _build_issue_block(issues: List[Dict[str, Any]]) -> str:
 
 
 # ─────────────────────────────────────────────
+# v7.2.79 (C1/C2): findings 结构化聚合 + verify 结构化判定
+# （契约定义见 quality-review skill 六/七节；解析失败一律 fail-open
+#   退回 v6 自由文本行为，不阻塞评审团流程）
+# ─────────────────────────────────────────────
+
+_FINDING_ROW_RX = re.compile(
+    r"^\|\s*P(\d+)\s*\|\s*(critical|high|medium|low)\s*\|"
+    r"\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|",
+    re.IGNORECASE | re.MULTILINE,
+)
+"""skill 六节 findings 输出契约：| P<序号> | severity | 位置 | 问题 | 建议 |"""
+
+_VERIFY_ROW_RX = re.compile(
+    r"^\|\s*([LC]\d+)\s*\|\s*(critical|high|medium|low)\s*\|"
+    r"\s*(已解决|部分|未解决)\s*\|\s*([^|]*)\s*\|",
+    re.MULTILINE,
+)
+"""skill 七节 verify 核销表契约：| 条目号 | 级别 | 判定 | 证据 |"""
+
+_SEV_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+
+
+def _parse_finding_rows(findings: Dict[str, str]) -> List[Dict[str, str]]:
+    """解析三角色 findings 中的结构化新发现条目（skill 六节契约）。"""
+    rows: List[Dict[str, str]] = []
+    for role, text in (findings or {}).items():
+        if not text:
+            continue
+        for m in _FINDING_ROW_RX.finditer(text):
+            rows.append({
+                "role": role,
+                "severity": m.group(2).lower(),
+                "location": m.group(3).strip(),
+                "issue": m.group(4).strip(),
+                "advice": m.group(5).strip(),
+            })
+    return rows
+
+
+def _aggregate_table(findings: Dict[str, str]) -> str:
+    """聚合条目表（跨角色去重、severity 置顶排序）；无条目返回空串。
+
+    去重指纹 = 位置前 20 字 + 问题前 24 字（同一问题多角色重复报告
+    合并为一条，来源列保留首报角色）。
+    """
+    rows = _parse_finding_rows(findings)
+    if not rows:
+        return ""
+    rows.sort(key=lambda r: _SEV_ORDER.get(r["severity"], 2))
+    seen = set()
+    lines = [
+        "【聚合条目表（跨角色去重合并，critical/high 置顶；writer 逐条处置）】",
+        "| # | 严重级 | 位置 | 问题 | 修改建议 | 来源 |",
+        "|---|--------|------|------|----------|------|",
+    ]
+    n = 0
+    for r in rows:
+        fp = (r["location"][:20], r["issue"][:24])
+        if fp in seen:
+            continue
+        seen.add(fp)
+        n += 1
+        lines.append(
+            f"| C{n} | {r['severity']} | {r['location']} | {r['issue']} "
+            f"| {r['advice']} | {r['role']} |")
+    return "\n".join(lines)
+
+
+def _aggregate_findings(findings: Dict[str, str]) -> str:
+    """writer 输入聚合（C1）：聚合表优先，附各角色原文细节。
+
+    解析不出任何结构化条目时 fail-open 退回 v6 原文拼接行为。
+    """
+    table = _aggregate_table(findings)
+    tail = "\n\n---\n\n".join(
+        f"## {role} 核查发现（原文）\n{f[:6000]}"
+        for role, f in (findings or {}).items() if f)
+    if not table:
+        return "\n\n---\n\n".join(
+            f"## {role} 核查发现\n{f}" for role, f in (findings or {}).items() if f)
+    return table + "\n\n" + tail
+
+
+def _parse_verify_verdict(verify_text: str, issue_block: str) -> str:
+    """verify 结构化判定（C2）：核销表解析优先，fail-open 退回总结行。
+
+    历史问题（L<序号>）severity 从 issue_block 反解（"1. [CRITICAL] …"）；
+    聚合条目（C<序号>）级别取核销表第二列。任一 critical/high 未解决
+    → 需返工；解析不出核销表行 → 退回「复核结论: 通过」字符串比对
+    （v6 行为，需返工为保守默认）。
+    """
+    text = verify_text or ""
+    summary = "通过" if "复核结论: 通过" in text else "需返工"
+    rows = _VERIFY_ROW_RX.findall(text)
+    if not rows:
+        return summary
+    sev_by_id: Dict[str, str] = {}
+    for i, line in enumerate((issue_block or "").splitlines(), 1):
+        m = re.match(rf"{i}\.\s*\[(\w+)\]", line.strip())
+        if m:
+            sev_by_id[f"L{i}"] = m.group(1).lower()
+    for rid, sev, status, _ev in rows:
+        if status != "未解决":
+            continue
+        eff_sev = sev_by_id.get(rid) or sev.lower()
+        if eff_sev in ("critical", "high"):
+            return "需返工"
+    return "通过"
+
+
+# ─────────────────────────────────────────────
 # hermes 调用
 # ─────────────────────────────────────────────
 
@@ -430,8 +541,10 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
         return result
 
     # ── 阶段 B：writer 一次性深度修改 ──
-    combined = "\n\n---\n\n".join(
-        f"## {role} 核查发现\n{findings[role]}" for role, f in findings.items() if f)
+    # v7.2.79 (C1): findings 聚合去重——结构化条目表置顶（critical/high
+    # 前置、跨角色同题合并），附各角色原文细节；解析失败退回原文拼接。
+    # 替代 v6 的 20000 字符自由文本拼接（弱聚合易诱发"改一崩二"）。
+    combined = _aggregate_findings(findings)
     sections = ["rationale", "content", "scheme", "full_review", "references"]
     sec_list = "\n".join(f"- {prop_dir}/04_proposal/sections/{s}.md" for s in sections)
     mod_report = panel_dir / "panel-writer-modification-report.md"
@@ -450,8 +563,8 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
         f"【课题】{proposal_id}\n【章节文件】\n{sec_list}\n\n"
         f"{writer_skill}\n"
         f"【核查发现汇总】\n{combined[:20000]}\n\n"
-        f"【执行】逐条处置核查发现（critical/high 必修），直接编辑对应"
-        f"章节文件修复；修完后把修改报告写入 {mod_report}（逐条记录"
+        f"【执行】逐条处置核查发现（先处理聚合条目表，critical/high 必修），"
+        f"直接编辑对应章节文件修复；修完后把修改报告写入 {mod_report}（逐条记录"
         f"格式见上方 skill 注入块·writer 深度修改纪律）。"
     )
     t0 = time.time()
@@ -545,6 +658,8 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
 
     # ── 阶段 C：critic 收尾复核（只验清单） ──
     verify_file = panel_dir / "panel-verify-report.md"
+    # v7.2.79 (C2): verify 靶子扩为全量条目（历史 L 条目 + 聚合 C 条目）
+    agg_table = _aggregate_table(findings)
     # v7.2.77: 复核判定格式沉淀至七节；一之二（v7.2.17）的意见映射
     # 编号/已修复项不重复扣分纪律同步约束收尾复核。
     verify_skill = ""
@@ -559,15 +674,18 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
         f"你是评审团收尾复核员。对照问题清单核查修改后的申请书（只验清单，不做全量评审）。\n\n"
         f"【章节文件】\n{sec_list}\n\n"
         f"{verify_skill}\n"
-        f"【原问题清单】\n{issue_block[:12000]}\n\n"
-        f"【修改报告】\n{(mod_report.read_text(encoding='utf-8') if mod_report.exists() else '（缺失）')[:6000]}\n\n"
+        f"【原问题清单（条目号 L<序号>，见行首编号）】\n{issue_block[:12000]}\n\n"
+        + (f"【新发现聚合条目（条目号 C<序号>，须一并核销）】\n"
+           f"{agg_table[:6000]}\n\n" if agg_table else "")
+        + f"【修改报告】\n{(mod_report.read_text(encoding='utf-8') if mod_report.exists() else '（缺失）')[:6000]}\n\n"
         + (f"【口径落盘校验靶子】落盘后零 LLM 校验发现 {params_conflict_n} 处"
            f"旧值/旧表述残留（05_review/params-conflicts.json），逐条核对当前"
            f"文本：已清→给依据；仍残留→判未解决。\n\n" if params_conflict_n else "")
-        + f"【输出】写入 {verify_file}：逐条判定 已解决/部分/未解决 + 文本证据"
-        f"（以修改后的磁盘文本为准，已修复项不重复计为未解决）；"
+        + f"【输出】写入 {verify_file}：按 skill 注入块·verify 收尾判定的核销表"
+        f"格式逐条判定（| 条目号 | 级别 | 已解决/部分/未解决 | 文本证据 |，"
+        f"以修改后的磁盘文本为准，已修复项不重复计为未解决）；"
         f"末行给总结行：`复核结论: 通过`（全部解决或带合理豁免）或 "
-        f"`复核结论: 需返工`（任一 critical 未解决，判定标准见 skill 注入块）。"
+        f"`复核结论: 需返工`（任一 critical/high 未解决，判定标准见 skill 注入块）。"
     )
     vout = _run_hermes("critic", verify_prompt, timeout=PANEL_TIMEOUT)
     if vout:
@@ -577,7 +695,15 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
         result["success"] = False
         result["error"] = "收尾复核因 429 失败（writer 修改已保留，重跑将直接进入复核）"
         return result
-    verdict = "通过" if (vout and "复核结论: 通过" in vout) else "需返工"
+    # v7.2.79 (C2): 结构化核销判定——核销表解析（critical/high 未解决数）
+    # 优先，解析失败退回总结行字符串比对（v6 行为）
+    verify_text = vout
+    if not verify_text and verify_file.exists():
+        try:
+            verify_text = verify_file.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            verify_text = ""
+    verdict = _parse_verify_verdict(verify_text, issue_block)
     result["stages"]["verify"] = verdict
     result["success"] = True
     result["verdict"] = verdict

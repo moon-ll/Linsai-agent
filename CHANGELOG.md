@@ -1,5 +1,39 @@
 # 变更记录
 
+## v7.2.79 - 2026-11-01 评审团 skill 化对齐（三）：结构化契约（findings 聚合 + verify 结构化判定）
+
+> 批三（P2-C1/C2），接 v7.2.78，评审团对齐三部曲收官。借鉴 PoLL（结构化
+> 条目 + 固定聚合规则优于自由文本拼接）与 v7.2.17 一之二·4 意见映射纪律。
+
+### 改动一：findings 聚合去重（C1）
+
+- writer 输入从 v6 的 20000 字符三角色自由文本拼接（弱聚合，易诱发
+  "改一崩二"）改为两级结构：**聚合条目表置顶**（按 skill 六节契约解析
+  `| P<序号> | severity | 位置 | 问题 | 建议 |`，跨角色同题去重——
+  位置前 20 字 + 问题前 24 字指纹合并，critical/high 置顶重编号 C1..，
+  来源列保留首报角色）+ 各角色原文细节（各截 6000 字符）。
+- fail-open：三角色均未产出结构化条目时退回 v6 原文拼接行为。
+
+### 改动二：verify 结构化判定（C2）
+
+- verify 靶子扩为全量条目：历史问题（L<序号>，severity 从 issue_block
+  反解）+ 新发现聚合条目（C<序号>）。
+- 核销表契约入 skill 七节：`| 条目号 | 级别 | 已解决/部分/未解决 | 证据 |`；
+  `_parse_verify_verdict` 解析核销表——任一 critical/high 未解决 →
+  需返工（表格优先于总结行，防"格式合规但实质未修"）；解析不出核销表
+  行 fail-open 退回 v6「复核结论: 通过」字符串比对（需返工保守默认）。
+- skill 七节判定线同步从"任一 critical"升级为"任一 critical/high"
+  （与 `_has_unresolved_critical` 晋级守卫口径一致）。
+
+### 验证
+
+- 新增 `scripts/tests/test_panel_v7279.py` 19/19（契约解析/去重/置顶/
+  四分支判定/fail-open/源码接线/skill 契约同步守卫）。
+- 回归：test_panel_v7277 24/24、test_panel_v7278 23/23、
+  test_panel_review_request 41/41、test_panel_review_v718 33/33、
+  test_panel_auto_adopt 34/34、test_skill_integration 80/80、
+  test_anchor_corpus 通过、test_ai_pattern_anchor_binding 13/13。
+
 ## v7.2.78 - 2026-11-01 评审团 skill 化对齐（二）：机制接入（钩子链/口径表/锚集守卫）
 
 > 批二（P0-A3 + P1-B1/B4），接 v7.2.77。核心：评审团 writer 此前直接编辑
