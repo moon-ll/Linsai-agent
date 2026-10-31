@@ -90,9 +90,15 @@ def _worklist_items(digest: Dict[str, Any]) -> List[Dict[str, Any]]:
 
     live = (digest.get("live") or {})
     call = live.get("call_health") or {}
-    if call.get("failure_rate") is not None and call["failure_rate"] > 0.15:
-        add("call_health", "排查 llm_router 降级链",
-            f"失败率 {call['failure_rate']:.1%} 超阈值 15%；TOP 失败 {call.get('top_failures')}")
+    _fr = call.get("failure_rate")
+    # v7.2.70: 失败率口径兼容——retrospective 存的是百分数（24.3），
+    # 防御性归一：>1 视为已是百分数，否则视为分数×100。旧版对 24.3
+    # 再做 .1% 换算 → 工单详情显示 "2430.0%"（显示 bug）。
+    if _fr is not None:
+        _pct = _fr if _fr > 1 else _fr * 100
+        if _pct > 15:
+            add("call_health", "排查 llm_router 降级链",
+                f"失败率 {_pct:.1f}% 超阈值 15%；TOP 失败 {call.get('top_failures')}")
     bug = live.get("bug_velocity") or {}
     if bug.get("bug_velocity_per_day") is not None and bug["bug_velocity_per_day"] > 0.5:
         add("bug_velocity", "复杂度预算复核",
