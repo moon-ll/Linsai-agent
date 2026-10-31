@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.2.75 - 2026-11-01 锚集激活：范本并入 + 定位修复 + 首次真实 pairwise 跑通
+
+- ingest 自动并入 references/nsfc-templates/*-正文.md（用户 8 月提供的 3 份
+  真实成功范本=第一代范本锚，此前检索漏报致锚集空转——已纠正）。
+- 修复 pending_review 课题解析到 optimizing 残留路径致 compare 静默 None；
+  自检隔离与 parsed 目录 parents 修复。
+- 首次真实锚集对比跑通：ssh-weyl rationale vs 面上范本 → **ours_stronger**
+  （差距点：证据链密度/数值锚定/尖锐问题界定；评审并发现范本自身引文占位
+  符）；降级链实战验证（glm think-only 跳过重试→minimax 429→fallback 接管）。
+- ssh-weyl 决策包已含「锚集对比」小节。
+
 ## v7.2.74 - 2026-10-31 ZCode 每日治理：失败率显示单位修复 + glm 止血实证 + BUG 速率爆发归因
 
 > 首次 ZCode 每日治理会话（16:40，运转/治理分离架构）。基准门绿。

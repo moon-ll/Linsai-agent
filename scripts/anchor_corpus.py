@@ -154,24 +154,40 @@ def _split_modules(text: str) -> Dict[str, str]:
     return modules
 
 
-def ingest() -> Dict[str, Any]:
-    """解析 references/anchors/ 全部文档入锚点库。"""
-    ANCHOR_DIR.mkdir(parents=True, exist_ok=True)
+def ingest(source_dir: Optional[Path] = None) -> Dict[str, Any]:
+    """解析锚点文档入库。
+
+    v7.2.75: 默认扫 references/anchors/（专用收料位）；另自动并入
+    references/nsfc-templates/*-正文.md——用户提供的 3 份真实成功范本
+    （面上/青年/原创探索，8 月入库、nsfc-standards style_benchmark 即
+    提炼自此），它们就是锚集的第一批成员。
+    """
+    sources = [source_dir] if source_dir else [ANCHOR_DIR]
+    if not source_dir:
+        tmpl = PROJECT_ROOT / "references" / "nsfc-templates"
+        if tmpl.exists():
+            sources.append(tmpl)
     db: Dict[str, Any] = {"anchors": [], "updated_at": now_utc()}
-    for f in sorted(ANCHOR_DIR.iterdir()):
-        if f.name.startswith(".") or f.name == ANCHOR_DB.name:
+    seen = set()
+    for src in sources:
+        if not src or not src.exists():
             continue
-        text = _extract_text(f)
-        if not text.strip():
-            continue
-        modules = _split_modules(text)
-        db["anchors"].append({
-            "file": f.name,
-            "chars": len(text),
-            "modules": {k: len(v) for k, v in modules.items()},
-            # 正文存旁文件，db 只存索引（避免 db 膨胀）
-            "text_path": _save_text(f.name, text, modules),
-        })
+        for f in sorted(src.iterdir()):
+            if f.name in seen:
+                continue
+            seen.add(f.name)
+            if f.name.startswith(".") or f.name == ANCHOR_DB.name or not f.is_file():
+                continue
+            text = _extract_text(f)
+            if not text.strip():
+                continue
+            modules = _split_modules(text)
+            db["anchors"].append({
+                "file": f.name,
+                "chars": len(text),
+                "modules": {k: len(v) for k, v in modules.items()},
+                "text_path": _save_text(f.name, text, modules),
+            })
     db["updated_at"] = now_utc()
     (ANCHOR_DIR / "anchor-db.json").write_text(
         json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -180,7 +196,7 @@ def ingest() -> Dict[str, Any]:
 
 def _save_text(name: str, text: str, modules: Dict[str, str]) -> str:
     outdir = ANCHOR_DIR / "parsed"
-    outdir.mkdir(exist_ok=True)
+    outdir.mkdir(parents=True, exist_ok=True)
     stem = re.sub(r"[^\w.-]", "_", name)
     (outdir / f"{stem}.json").write_text(
         json.dumps({"full": text[:60000], "modules": modules},
@@ -282,13 +298,18 @@ def compare_proposal(proposal_id: str, module: str = "rationale") -> Optional[Di
     anchors = load_anchors()
     if not anchors:
         return None
-    from lifecycle.utils import find_proposal_dir
-    prop_dir = find_proposal_dir(proposal_id, PROJECT_ROOT / "research_proposals")
+    # v7.2.75: 显式逐阶段定位——find_proposal_dir 对 pending_review 课题
+    # 解析到 optimizing 残留路径（sections 不存在→静默 None，实测 ssh-weyl）
+    root = PROJECT_ROOT / "research_proposals"
+    prop_dir = None
+    for stage in ("optimizing", "pending_review", "archived"):
+        cand = root / stage / proposal_id
+        if (cand / "04_proposal" / "sections" / f"{module}.md").exists():
+            prop_dir = cand
+            break
     if prop_dir is None:
         return None
     sec = prop_dir / "04_proposal" / "sections" / f"{module}.md"
-    if not sec.exists():
-        return None
     ours = sec.read_text(encoding="utf-8")
     per_anchor = []
     final = None
@@ -317,12 +338,12 @@ def _self_check() -> None:
         (ANCHOR_DIR / "a.md").write_text(
             "# 立项依据\n\n锚点论证。" * 50 + "\n# 研究内容\n\n锚点内容。\n# 研究方案\n\n锚点方案。",
             encoding="utf-8")
-        db = ingest()
+        db = ingest(Path(td))  # 显式单源，隔离真实范本目录
         assert len(db["anchors"]) == 1 and "rationale" in db["anchors"][0]["modules"], db
         assert len(load_anchors()) == 1
         # 空 txt 不入库
         (ANCHOR_DIR / "empty.txt").write_text("", encoding="utf-8")
-        db = ingest()
+        db = ingest(Path(td))
         assert len(db["anchors"]) == 1
         # pairwise 归一化逻辑（mock 三态）
         ANCHOR_DIR = old
