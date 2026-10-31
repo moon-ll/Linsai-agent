@@ -449,7 +449,8 @@ def _check_proposal_stall(pid, p, jobs, total, done, anomalies):
                     f"课题 {pid[:40]} 排队中（queue[{extra.get('queue_index', '-')}]/"
                     f"{extra.get('queue_total', '-')}），"
                     f"{done}/{total} job 完成，{int(effective_h)}h 净工时未执行。"
-                    f"非真停滞：若需优先处理可使用 scripts/promote_proposal_to_focus.py。"
+                    f"非真停滞：若需优先处理可使用 scripts/promote_proposal_to_focus.py "
+                    f"apply --proposal {pid}。"
                 ),
             })
             return
@@ -621,9 +622,10 @@ def _get_proposal_queue_position(pid):
     """
     try:
         from common import load_json
+        from rotation_queue import get_rotation_queue
         focus = load_json(PROJECT_ROOT / "memory" / "lifecycle-focus.json", default={})
-        # 优先用完整候补名单；无该键时回退到旧 queue 键（兼容 v7.2.66 之前的数据）
-        queue = focus.get("queue_full") or focus.get("queue") or []
+        # v7.2.71: 经共享 helper 取完整候补名单（无 queue_full 键时回退旧 queue 键）
+        queue = get_rotation_queue(focus)
         if pid in queue:
             return queue.index(pid), len(queue)
         return -1, len(queue)
@@ -697,7 +699,7 @@ def _stall_remediation(kind, detail):
             f"全链约 {frozen}h（周末豁免口径）无 job 执行——先查评审团队列"
             f"是否阻塞（panel_review --status），再查微调度器 cron 是否在跑"
         )
-    return "运行 scripts/promote_proposal_to_focus.py 或人工 inspect。"
+    return "运行 scripts/promote_proposal_to_focus.py apply --proposal <id> 或人工 inspect。"
 
 
 

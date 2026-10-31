@@ -1,5 +1,99 @@
 # 变更记录
 
+## v7.2.71 - 2026-10-31 BUG-28 + BUG-29 修复：人工提升路径双处失效 + 版本号倒退
+
+> 承接 healthcheck v70 轮（2026-10-31 08h）。本轮回归 2881/2881 → **2894/2894
+> 全绿**（+13 通过，0 新增失败）。
+
+### BUG-28：人工提升工具只读 `queue`，WIP 窗口外候补无法提升 + 提升被下一 tick 静默还原
+
+**根因**：v7.2.66 引入轮转 WIP 硬窗口（`MAX_ROTATION_WIP = 3`）后，
+`micro_scheduler._sync_queue` **双键维护**轮转名单：
+
+- `queue_full` = 完整候补名单（全部 optimizing 课题）
+- `queue` = 前 3 个（WIP 硬窗口），其余候补等待 pull-based 推进
+
+v7.2.70 修了 monitor 侧（`_get_proposal_queue_position` 改读 `queue_full`），
+但 `promote_proposal_to_focus.py` 仍只读只写 `queue` —— 与修复前的 monitor
+**完全同构**。后果是 monitor 告警文案指向的处置手段本身失效。
+
+**场景 A（提升被拒）**：WIP 窗口外的候补课题（`queue_tail_warn` 告警正是
+指向它们）根本不在 `queue` 里 → `✗ proposal 不在 queue 中`，人工**无法
+干预轮转**。
+
+**场景 B（提升被静默还原）**：窗口内课题提升后只改了 `queue`，下一个 tick
+的 `_sync_queue` 以 `queue_full` 为准重建 `queue` → **人工提升丢失**。
+
+**次生缺陷**：脚本只改 `last_proposal_index`，但下一 tick 的
+`_rebalance_index()` 是按 **`last_proposal_id`** 在队列中定位的 → 即使
+队列顺序保住了，聚焦仍落在旧课题上。
+
+**修复**：
+
+1. 新增 [scripts/rotation_queue.py](scripts/rotation_queue.py) —— 轮转双键的
+   跨模块单一真相源（`get_rotation_queue()` / `set_rotation_queue()`）。
+   **独立零依赖模块而非 `lifecycle/` 包成员**：`lifecycle/__init__.py`
+   `from .controller import ...` 会连带拉起 `proposal_lifecycle` 全链，人工
+   干预工具只需「读写轮转名单」，不应为此付出全链导入代价（首版放包内即
+   触发 `ModuleNotFoundError: No module named 'proposal_lifecycle'`）。
+2. `promote_proposal_to_focus.py` 改经 helper 读写双键 + 同步校准
+   `last_proposal_id`。
+3. `micro_scheduler._sync_queue` 改经 `set_rotation_queue` 统一写双键。
+4. `lifecycle_monitor._get_proposal_queue_position` 改经 `get_rotation_queue`。
+5. 修 monitor 告警文案与脚本 docstring 的 **CLI 用法错误**（原写
+   `--dry-run` / `--proposal <id>`，实际是子命令 `dry-run` /
+   `apply --proposal <id>`；实测 `--dry-run` 报 `unrecognized arguments`）。
+
+**回归测试**：新增 `scripts/tests/test_promote_rotation_window.py`
+（TestSuite 风格，纳入 `self_test --module`）13 条断言 —— helper 双键一致性
+/ 场景 A 窗口外可提升 / 场景 B 经 `_sync_queue` 重建不还原 /
+`last_proposal_id` 校准 / 旧数据形态回退 / 真实链路
+`_focus_proposal_for_slot` 实际聚焦被提升课题。
+
+**反向断言**：把 promote 改回只读 `queue` + 不写 `queue_full` + 不更新
+`last_proposal_id` → **13 条中 7 条转红** → 恢复修复 → 13/13 全绿，确认
+修复不是掩盖问题。
+
+**同族面扫（无第二例）**：`queue` 双键的其它消费者仅 `micro_scheduler`
+内部 6 处（轮转内部语义，正确）；`patch.object(定义方)` 失效 mock
+（BUG-26 同族）与 cron 夹具硬编码漂移（BUG-25 同族）全库均无第二例。
+
+### BUG-29：版本号从 7.2.70 倒退到 7.2.69，违反版本单调性纪律
+
+**根因**：commit `1a76dcbc`（v7.2.69 锚集基建，08:34:29）的 VERSION diff 是
+**`7.2.70` → `7.2.69`** —— 在 BUG-27 修复（commit `37bf8a04`，04:22:31，
+VERSION=7.2.70）之后又把版本号写回了 7.2.69。该 commit 也**完全未写
+CHANGELOG**。
+
+**违反**：`AGENTS.md` §版本号规范「MAJOR 发布后沿新主线递增，**不得回退旧
+minor 线**……提交前以 CHANGELOG 最新条目为对账基准，新版本号必须严格大于
+全部历史条目」。
+
+**实际影响**：`VERSION`（7.2.69）< `CHANGELOG` 首条（v7.2.70）→ 版本三元组
+不自洽；`GET /api/version`（`web_routes_system.py:174-184`）直接读 VERSION
+→ 前端显示版本号比实际代码旧；`upgrade.py` 的 `run_migration()` 用
+`new_version == current` 判断「版本未变化」→ 版本倒退会让升级器误判。
+
+**修复**：VERSION 提升至 **7.2.71**（严格大于全部历史条目）。
+
+### 🟢 历史 🔴 消解：P0-2 周末反思链死锁
+
+`reflection_kb_merge_duplicates` 现 status=**done**、auto_unlock_count=**1**、
+repair_attempts=**0**、finished_at=2026-10-30T16:21:03Z（age 8.2h）→
+v7.2.70 的 `auto_unlock_count` 落盘修复实际生效，v69 轮记录的「键缺失 →
+恒判可解锁 → 解锁后不落盘 → 磁盘恒为 3/缺失」闭环**已打通**。
+
+（`#11` KB 健康评分三维度仍滞留在 health_updated_at=2026-10-25T01:00:25Z
+age 143.6h —— `reflection_health_check` 未随 10-30 重跑刷新，第 N+5 轮
+偏离维持，仅报告不自动修复。）
+
+### 历史补记：v7.2.69 锚集基建（补写 CHANGELOG）
+
+commit `1a76dcbc` 引入 `scripts/anchor_corpus.py`（真实中标本子校准库：
+解析/分段/交换双跑 pairwise + 决策包自动对比，无锚集零成本跳过）+
+`scripts/review_dossier.py` 决策包自动对比接线。该 commit 未写 CHANGELOG，
+本轮补记以恢复变更记录的完整性。
+
 ## v7.2.70 - 2026-10-31 BUG-27 修复：WIP 硬窗口后 monitor 读错队列键，候补课题被误判真停滞
 
 > 承接 healthcheck v69 轮（2026-10-31 04h）第二层存量深扫（deep_scan v69

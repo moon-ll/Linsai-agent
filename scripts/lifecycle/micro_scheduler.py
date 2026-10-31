@@ -45,6 +45,15 @@ from .constants import (
 )
 from .utils import _is_stale, _make_job_id
 
+# v7.2.71: 轮转双键的跨模块单一真相源（独立零依赖模块，避免 import
+# lifecycle 包时连带拉起 proposal_lifecycle 全链）
+from rotation_queue import (
+    MAX_ROTATION_WIP,
+    ROTATION_QUEUE_KEY,
+    get_rotation_queue,
+    set_rotation_queue,
+)
+
 def _section_mean_score(prop_state: Dict[str, Any], round_num: int) -> Optional[float]:
     """v6.10.27: 轮次章节 4 维口径均值（排除 references 2 维收尾分）。
 
@@ -182,8 +191,6 @@ def _save_focus_state(state: Dict[str, Any]) -> None:
         save_json(FOCUS_STATE_PATH, state)
 
 
-MAX_ROTATION_WIP = 3  # v7.2.66 定案4：轮转 WIP 硬上限（pull-based，出尽进）
-
 def _sync_queue(state: Dict[str, Any], optimizing: List[Dict[str, Any]]) -> List[str]:
     """同步队列与 optimizing 列表。
 
@@ -197,7 +204,7 @@ def _sync_queue(state: Dict[str, Any], optimizing: List[Dict[str, Any]]) -> List
     # v7.2.66: 冻结过滤（定案 4）——scheduler_frozen 的课题不参与轮转
     # （pull-based：解冻只需清标志，_sync_queue 下个 tick 自动召回）
     frozen = {p["proposal_id"] for p in optimizing if p.get("scheduler_frozen")}
-    queue = state.get("queue_full") or state.get("queue", [])
+    queue = get_rotation_queue(state)
 
     # 移除已不在 optimizing 中（或已冻结）的 proposal
     queue = [pid for pid in queue if pid in opt_ids and pid not in frozen]
@@ -214,9 +221,9 @@ def _sync_queue(state: Dict[str, Any], optimizing: List[Dict[str, Any]]) -> List
     # v7.2.66: WIP 硬窗口（定案 4）——轮转只看前 MAX_ROTATION_WIP 个，
     # 其余在 queue_full 中候补；成员晋级/归档/冻结后窗口自动下移。
     # 治的是 10 课题全冷轮转（5.5 天/课题才轮到 + 每轮轮转税 25-35%）。
-    state["queue_full"] = queue
-    state["queue"] = queue[:MAX_ROTATION_WIP]
-    return state["queue"]
+    # v7.2.71: 经 set_rotation_queue 统一写双键（人工提升也走同一路径）。
+    set_rotation_queue(state, queue)
+    return state[ROTATION_QUEUE_KEY]
 
 
 def _move_to_queue_end(state: Dict[str, Any], proposal_id: str) -> None:
