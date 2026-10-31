@@ -1,5 +1,49 @@
 # 变更记录
 
+## v7.2.78 - 2026-11-01 评审团 skill 化对齐（二）：机制接入（钩子链/口径表/锚集守卫）
+
+> 批二（P0-A3 + P1-B1/B4），接 v7.2.77。核心：评审团 writer 此前直接编辑
+> 章节文件完全绕过常规链路落盘钩子（七环），深度修改恰是"改一崩二"高发
+> 操作却零设防——本条接入三环，全部 fail-open 不阻塞评审团流程。
+
+### 改动一：writer 落盘钩子链（阶段 B+，对齐 executor 七环中的三环）
+
+- ① draft 同步守卫（v7.2.67 同款）：sections 任一文件比 proposal-draft.md
+  新则自动重组，防下游读 draft 复活旧错；
+- ② 口径落盘校验（v7.2.13 同款）：`run_check_and_persist` grep 全章节
+  stale_patterns，冲突写 05_review/params-conflicts.json（下轮 critic/
+  monitor 既有消费链），并注入阶段 C 复核靶子（critic 收尾逐条核对
+  已清/仍残留）；
+- ③ AI 模式写后自检门轻量版（v7.2.19 同口径）：零 LLM 超长句计数
+  （>120 字，nsfc-writing 四节红线，与 executor 自检门同阈值），超标
+  触发一次「仅修句」补丁会话（600s，红线禁改技术内容/数值/公式/引用
+  编号），补丁后复检记录。
+- 缓存命中场景同样执行（三环幂等）。
+
+### 改动二：口径表注入三角色（对齐常规链路 v7.2.13/v7.2.19）
+
+- `_params_supplement_block`：canonical 口径表（含机制表述双类）注入
+  三角色 prompt + params-conflicts.json 上轮残留作待清项（逐条核对
+  当前文本是否已清）。与常规链路同源 lifecycle.params_registry，
+  fail-open 无表零注入。
+
+### 改动三：自动晋级守卫加锚集联动（治 Goodhart 的非漂移锚前移）
+
+- 新增 `_anchor_gate`：评审团复核通过后、自动晋级 pending_review 前，
+  对 rationale/scheme 两模块跑 `anchor_corpus.compare_proposal`（与
+  review_dossier 同源：交换双跑防位置偏差、双跑不一致保守取弱）；
+  任一模块最严 verdict=anchor_stronger → 挂起转人工（不晋级），写
+  06_panel/panel-anchor-verdict.md + prop_state.panel_anchor_hold；
+  无锚集/异常 fail-open 放行（零成本）。
+
+### 验证
+
+- 新增 `scripts/tests/test_panel_v7278.py` 23/23（长句计数/口径块/
+  锚集 gate 四分支 mock/源码接线守卫）。
+- 回归：test_panel_v7277 24/24、test_panel_review_request 41/41、
+  test_panel_review_v718 33/33、test_panel_auto_adopt 34/34、
+  test_skill_integration 80/80。
+
 ## v7.2.77 - 2026-11-01 评审团 skill 化对齐（一）：双通道收敛 + 编排契约沉淀
 
 > 用户裁决（评审团对齐诊断）：① 双轨语义冲突收敛方向 = 脚本 agent 编排定为

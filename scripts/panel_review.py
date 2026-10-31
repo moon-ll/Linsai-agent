@@ -254,7 +254,8 @@ def _role_skill_block(role: str) -> str:
 
 
 def _role_review_prompt(role: str, proposal_id: str, prop_dir: Path,
-                        issue_block: str) -> str:
+                        issue_block: str,
+                        params_supplement: str = "") -> str:
     sections = ["rationale", "content", "scheme", "full_review", "references"]
     sec_files = "\n".join(
         f"- {prop_dir}/04_proposal/sections/{s}.md" for s in sections)
@@ -266,6 +267,7 @@ def _role_review_prompt(role: str, proposal_id: str, prop_dir: Path,
         f"（researcher 不评文风；critic 不重复科学性判断；reviewer 给"
         f"修改优先级）；输出格式按 skill 注入块·「findings 输出契约」。\n\n"
         f"{_role_skill_block(role)}\n"
+        f"{params_supplement}\n"
         f"【课题】{proposal_id}\n"
         f"【章节文件】\n{sec_files}\n\n"
         f"【历史遗留问题清单（核查靶子，逐条核对当前文本是否仍存在）】\n{issue_block}\n\n"
@@ -281,6 +283,102 @@ def _role_review_prompt(role: str, proposal_id: str, prop_dir: Path,
     )
 
 
+def _params_supplement_block(prop_dir: Path) -> str:
+    """v7.2.78 (B1): 评审团口径注入块——canonical 口径表 + 待清项。
+
+    与常规链路同源（lifecycle.params_registry，单一真相源）：口径表块
+    注入三角色（口径一致性是 reviewer「指标口径一致」、researcher 数值
+    核查、critic 表述一致的共同核查面）；params-conflicts.json 若有
+    上轮残留，作为待清项一并注入。fail-open：无表返回空串。
+    """
+    parts: List[str] = []
+    try:
+        from lifecycle.params_registry import load_params, format_params_block
+        data = load_params(prop_dir)
+        if data:
+            parts.append(format_params_block(data))
+            pc_file = prop_dir / "05_review" / "params-conflicts.json"
+            if pc_file.exists():
+                pc = json.loads(pc_file.read_text(encoding="utf-8"))
+                conflicts = pc.get("conflicts") or []
+                if conflicts:
+                    lines = [
+                        "\n【口径待清项（上轮落盘校验发现的旧值/旧表述残留，"
+                        "评审时逐条核对当前文本是否已清）】",
+                    ]
+                    for c in conflicts[:10]:
+                        hits = ", ".join(
+                            f"{h.get('section', '?')}×{h.get('count', 0)}"
+                            for h in (c.get("hits") or []))
+                        lines.append(
+                            f"- {c.get('key', '?')}：canonical="
+                            f"{c.get('canonical', '')}，残留命中 {hits or '（见 json）'}")
+                    parts.append("\n".join(lines) + "\n")
+    except Exception as e:
+        if _log:
+            _log.debug(f"[panel] 口径注入块构建失败（fail-open）: {e}")
+    return "\n".join(parts)
+
+
+LONG_SENTENCE_THRESHOLD = 120
+"""超长句阈值——nsfc-writing 四节句长红线（中位约 56 字、超 120 字必拆），
+与 executor 写后自检门（v7.2.19）同口径。"""
+
+
+def _count_long_sentences(prop_dir: Path) -> int:
+    """v7.2.78 (A3): 零 LLM 超长句计数（评审团写后自检门轻量版）。
+
+    executor 自检门依赖写前 baseline 判回弹；评审团 writer 改动面覆盖
+    全部章节且无统一 baseline，这里做绝对计数（按句切分、剥 markdown
+    标记后 >120 字计 1）。只覆盖正文三章（rationale/content/scheme），
+    与 executor 自检门同口径。
+    """
+    total = 0
+    sec_dir = prop_dir / "04_proposal" / "sections"
+    for name in ("rationale.md", "content.md", "scheme.md"):
+        f = sec_dir / name
+        if not f.exists():
+            continue
+        try:
+            text = f.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            continue
+        for sent in re.split(r"[。！？；!?;]", text):
+            stripped = re.sub(r"[#*`>\-\|\s\[\]()（）\"'“”‘’]", "", sent)
+            if len(stripped) > LONG_SENTENCE_THRESHOLD:
+                total += 1
+    return total
+
+
+def _anchor_gate(proposal_id: str) -> str:
+    """v7.2.78 (B4): 自动晋级前的锚集 pairwise 守卫。
+
+    对 rationale/scheme 两模块跑 anchor_corpus.compare_proposal（与
+    review_dossier 同源：交换双跑防位置偏差、双跑不一致保守取弱）；
+    任一模块最严 verdict=anchor_stronger → 返回挂起原因（不自动晋级，
+    留人工裁决——机器分可漂移，真实中标本子不会）；无锚集/解析失败/
+    异常一律返回空串放行（fail-open，无锚集零成本）。
+    """
+    try:
+        from anchor_corpus import compare_proposal
+        held = []
+        for module in ("rationale", "scheme"):
+            r = compare_proposal(proposal_id, module=module)
+            if not r:
+                continue
+            final = r.get("final") or {}
+            if final.get("verdict") == "anchor_stronger":
+                anchor_name = Path(str(final.get("anchor", "?"))).stem
+                gaps = "; ".join(str(g) for g in (final.get("gap_points") or [])[:2])
+                held.append(f"{module} 不及锚点 {anchor_name}" + (f"（{gaps}）" if gaps else ""))
+        if held:
+            return "；".join(held)
+    except Exception as e:
+        if _log:
+            _log.debug(f"[{proposal_id}] 锚集守卫异常（fail-open 放行）: {e}")
+    return ""
+
+
 def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
     """对一个课题执行完整评审团流程。"""
     prop_dir = _proposal_dir(proposal_id)
@@ -293,8 +391,12 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
     if not issues:
         return {"success": True, "message": "无未解决问题，无需评审团", "proposal_id": proposal_id}
     issue_block = _build_issue_block(issues)
+    # v7.2.78 (B1): 口径表 + 待清项注入三角色（与常规链路同源）
+    params_supp = _params_supplement_block(prop_dir)
     result: Dict[str, Any] = {"proposal_id": proposal_id, "issues": len(issues),
                               "stages": {}}
+    if params_supp:
+        result["params_injected"] = True
 
     # ── 阶段 A：三角色独立评审 ──
     findings = {}
@@ -308,8 +410,10 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
             result["stages"][f"review_{role}"] = "dry_run"
             continue
         t0 = time.time()
-        out = _run_hermes(role, _role_review_prompt(role, proposal_id, prop_dir, issue_block),
-                          timeout=PANEL_TIMEOUT)
+        out = _run_hermes(role, _role_review_prompt(
+            role, proposal_id, prop_dir, issue_block,
+            params_supplement=params_supp),
+            timeout=PANEL_TIMEOUT)
         if out:
             out_file.write_text(out, encoding="utf-8")
             findings[role] = out
@@ -369,6 +473,76 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
             result["error"] = "writer 深度修改失败"
             return result
 
+    # ── 阶段 B+：writer 落盘钩子链（v7.2.78 A3）──
+    # 评审团 writer 直接编辑章节文件，此前完全绕过常规链路的 executor
+    # 落盘钩子（七环）——深度修改恰是"改一崩二"高发操作。此处接入三环
+    # （全部 fail-open 不阻塞评审团流程；缓存命中场景同样执行，三环幂等）：
+    # ① draft 同步守卫（v7.2.67 同款）② 口径落盘校验（v7.2.13 同款，
+    #   冲突写 05_review/params-conflicts.json 并注入阶段 C 复核靶子）
+    # ③ AI 模式写后自检门轻量版（v7.2.19 同口径：超长句 >120 字触发一次
+    #   仅修句补丁，红线禁改技术内容）
+    post_hook = {}
+    try:
+        from proposal_sections import ProposalSections as _PS
+        _sec_dir = prop_dir / "04_proposal" / "sections"
+        _draft = prop_dir / "04_proposal" / "proposal-draft.md"
+        if _sec_dir.exists():
+            _newest = max(f.stat().st_mtime for f in _sec_dir.glob("*.md"))
+            if (not _draft.exists()) or (_draft.stat().st_mtime < _newest):
+                _PS(prop_dir / "04_proposal").assemble_draft()
+                post_hook["draft_resync"] = True
+                if _log:
+                    _log.info(f"[{proposal_id}] 评审团钩子：draft 落后于 sections，已重组")
+    except Exception as e:
+        if _log:
+            _log.debug(f"[{proposal_id}] 评审团钩子 draft 同步异常（fail-open）: {e}")
+
+    params_conflict_n = 0
+    try:
+        from lifecycle.params_registry import load_params as _lp, run_check_and_persist
+        if _lp(prop_dir) is not None:
+            _pc = run_check_and_persist(prop_dir)
+            params_conflict_n = len(_pc.get("conflicts") or [])
+            if params_conflict_n:
+                post_hook["params_conflicts"] = params_conflict_n
+                if _log:
+                    _log.warning(
+                        f"[{proposal_id}] 评审团钩子口径校验："
+                        f"{params_conflict_n} 个旧值/旧表述残留"
+                        f"（详见 05_review/params-conflicts.json，注入复核靶子）")
+    except Exception as e:
+        if _log:
+            _log.debug(f"[{proposal_id}] 评审团钩子口径校验异常（fail-open）: {e}")
+
+    try:
+        _long_n = _count_long_sentences(prop_dir)
+        if _long_n > 0:
+            if _log:
+                _log.warning(
+                    f"[{proposal_id}] 评审团写后自检门触发：超长句 {_long_n} 处"
+                    f"（> {LONG_SENTENCE_THRESHOLD} 字），发起仅修句补丁")
+            _fix_prompt = (
+                f"评审团 writer 刚深度修改过本申请书，落盘自检发现 {_long_n} 处"
+                f"超过 {LONG_SENTENCE_THRESHOLD} 字的超长句"
+                f"（文件：{prop_dir}/04_proposal/sections/ 下 rationale.md / "
+                f"content.md / scheme.md）。\n"
+                f"仅做拆句与衔接修复：把超长句按语义拆为 ≤100 字短句，"
+                f"用内容驱动衔接（禁用「进而/据此/综上」等死板关联词）。\n"
+                f"红线：禁止改动任何技术内容、数值、公式、引用编号与章节结构；"
+                f"禁止引入新术语。\n"
+                f"修复后直接写回原文件，只输出一行完成说明。"
+            )
+            _patch = _run_hermes("writer", _fix_prompt, timeout=600)
+            _recheck_n = _count_long_sentences(prop_dir) if _patch else _long_n
+            post_hook["long_sentences"] = f"{_long_n}→{_recheck_n}"
+            if _log:
+                _log.info(f"[{proposal_id}] 评审团修句补丁完成：超长句 {_long_n}→{_recheck_n}")
+    except Exception as e:
+        if _log:
+            _log.warning(f"[{proposal_id}] 评审团写后自检门异常（fail-open）: {e}")
+    if post_hook:
+        result["post_hooks"] = post_hook
+
     # ── 阶段 C：critic 收尾复核（只验清单） ──
     verify_file = panel_dir / "panel-verify-report.md"
     # v7.2.77: 复核判定格式沉淀至七节；一之二（v7.2.17）的意见映射
@@ -387,7 +561,10 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
         f"{verify_skill}\n"
         f"【原问题清单】\n{issue_block[:12000]}\n\n"
         f"【修改报告】\n{(mod_report.read_text(encoding='utf-8') if mod_report.exists() else '（缺失）')[:6000]}\n\n"
-        f"【输出】写入 {verify_file}：逐条判定 已解决/部分/未解决 + 文本证据"
+        + (f"【口径落盘校验靶子】落盘后零 LLM 校验发现 {params_conflict_n} 处"
+           f"旧值/旧表述残留（05_review/params-conflicts.json），逐条核对当前"
+           f"文本：已清→给依据；仍残留→判未解决。\n\n" if params_conflict_n else "")
+        + f"【输出】写入 {verify_file}：逐条判定 已解决/部分/未解决 + 文本证据"
         f"（以修改后的磁盘文本为准，已修复项不重复计为未解决）；"
         f"末行给总结行：`复核结论: 通过`（全部解决或带合理豁免）或 "
         f"`复核结论: 需返工`（任一 critical 未解决，判定标准见 skill 注入块）。"
@@ -435,7 +612,7 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
                 if prop_state_now.get("status") == "optimizing":
                     cfg = _panel_auto_adopt_config()
                     if cfg.get("enabled", True):
-                        # 晋级前守卫（零 LLM）——存在未解决高危不晋级
+                        # 晋级前守卫 1（零 LLM）——存在未解决高危不晋级
                         if _has_unresolved_critical(prop_state_now):
                             result["auto_promote"] = "skipped_unresolved_critical"
                             result["auto_promote_reason"] = "存在未解决 high/critical 问题，留在 optimizing 继续改"
@@ -445,11 +622,36 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
                                     f"不自动晋级（留在 optimizing 继续改）"
                                 )
                         else:
-                            tr = lc.transition(
-                                proposal_id, "pending_review",
-                                reason="评审团复核通过自动晋级（v7.2.0 否决窗口开启）",
-                            )
-                            result["auto_promote"] = "pending_review" if tr.get("success") else f"failed: {tr.get('error', '')[:80]}"
+                            # 晋级前守卫 2（v7.2.78 B4）——锚集 pairwise
+                            # 对比真实范本，落败（anchor_stronger）挂起转
+                            # 人工：机器分可漂移，真实中标本子不会（治
+                            # Goodhart，与 review_dossier 锚集对比同源）。
+                            anchor_hold = _anchor_gate(proposal_id)
+                            if anchor_hold:
+                                result["auto_promote"] = "held_anchor_stronger"
+                                result["auto_promote_reason"] = anchor_hold
+                                try:
+                                    (panel_dir / "panel-anchor-verdict.md").write_text(
+                                        f"# 锚集守卫挂起自动晋级（v7.2.78）\n\n"
+                                        f"评审团复核通过，但锚集 pairwise 对比落败，"
+                                        f"不自动晋级，留人工裁决：\n\n{anchor_hold}\n",
+                                        encoding="utf-8")
+                                    hold_state = lc._get_proposal_state(proposal_id) or {}
+                                    hold_state["panel_anchor_hold"] = anchor_hold[:200]
+                                    hold_state["panel_anchor_hold_at"] = now_utc()
+                                    lc._set_proposal_state(proposal_id, hold_state)
+                                except Exception:
+                                    pass
+                                if _log:
+                                    _log.warning(
+                                        f"[{proposal_id}] 评审团通过但锚集对比落败，"
+                                        f"挂起自动晋级转人工: {anchor_hold}")
+                            else:
+                                tr = lc.transition(
+                                    proposal_id, "pending_review",
+                                    reason="评审团复核通过自动晋级（v7.2.0 否决窗口开启）",
+                                )
+                                result["auto_promote"] = "pending_review" if tr.get("success") else f"failed: {tr.get('error', '')[:80]}"
                             if tr.get("success"):
                                 # 晋级后生成验收决策包 + 记录窗口起点（目录已移动，
                                 # find_proposal_dir 解析新位置）
