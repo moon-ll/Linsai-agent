@@ -1,5 +1,78 @@
 # 变更记录
 
+## v7.2.77 - 2026-11-01 评审团 skill 化对齐（一）：双通道收敛 + 编排契约沉淀
+
+> 用户裁决（评审团对齐诊断）：① 双轨语义冲突收敛方向 = 脚本 agent 编排定为
+> 无人值守正轨（引擎亲审降为会话人工模式）；② 实施范围 = P0+P1+P2 全量，
+> 本条为批一（P0 架构对齐），批二机制接入 / 批三结构化契约随后。
+
+### 改动一：quality-review 第五节收敛为「评审团双通道」
+
+- 原「评审团直接亲审模式（v6.10.55，不调外部 LLM）」与 v7.2.57 起 cron
+  `lc-panel-review` 每日 10:00 跑 `panel_review.py --run-all`（agent 编排）
+  语义冲突，同一队列两条相反执行语义并存。
+- 改写为双通道声明：脚本编排 = 无人值守正轨（hermes 三角色，429 降级
+  llm_gateway panel 链）；引擎亲审 = 会话人工模式（硬骨头/用户明示）。
+  触发条件、五步流程、下游状态机两通道共用，评审标准统一出自本 skill。
+
+### 改动二：评审团编排契约沉淀进 skill（六、七节新增）
+
+- 新增六节「评审团角色与findings契约」：三角色定点核查职责（原
+  panel_review.py 硬编码 role_brief）+ findings 输出契约（新增结构化
+  表格行格式 `| P<序号> | severity | 位置 | 问题 | 建议 |`，为批三聚合
+  去重铺路）。
+- 新增七节「评审团修改与复核纪律」：writer 修改纪律升级为三源逐字段
+  对照零容忍红线（lit-gap-*.md / candidates-*.bib / reading-notes，
+  对齐 optimize.py v7.2.19 `_refs_discipline`，批二口径表纪律一并写入）+
+  评委与 writer 异源纪律（PoLL 自偏好启示）+ verify 收尾判定格式。
+- 脚本只留流程编排：`_role_review_prompt` role_brief 三句、writer 修改
+  要求、verify 判定格式三段硬编码删除，改经 skill_loader 注入。
+
+### 改动三：skill 注入矩阵扩展
+
+- researcher（原零注入）→ 四节评审纪律 + 六节；critic → 同 researcher +
+  nsfc-writing 十节（保留）；reviewer → 一节 + **一之二（v7.2.17 分数
+  锚点校准纪律，意见映射编号/已修复项不重复扣分同样约束评审团）** +
+  四节 + 六节（注入块 2543 字符，预算 4096 内）。
+- verify 收尾复核 prompt 注入一之二 + 七节。
+
+### 验证
+
+- 新增 `scripts/tests/test_panel_v7277.py` 24/24 通过（双通道收敛守卫 +
+  六/七节内容守卫 + 注入矩阵 + 旧硬编码删除守卫）。
+- 回归：test_panel_review_request 41/41、test_panel_review_v718 33/33、
+  test_panel_auto_adopt 34/34、test_skill_integration 80/80。
+
+## v7.2.76 - 2026-11-01 ssh-weyl 冲线收尾：[19] 已刊更新 + 账本陈账核验记录
+
+> 用户授权主动推进。目标：终结「3 个月 0 验收」——ssh-weyl 是 monitor 0.91/可执行性 0.88
+> 双过线的最近课题，阻塞点只剩活口径 2 条高危（= monitor R8 下轮建议 ①②）。
+
+### 改动一：[19] Lorenzo 已刊更新（monitor 已核真 DOI）
+
+- references.md + proposal-draft.md 条目头：预印本 → 已刊（DOI: 10.1103/7zjc-4b4r；
+  预印本第二版 2026-05-24）。
+- 「以正式发表（版本）为准」对冲句 5 处全量收敛（含 00_research_idea ×2）。
+- Lorenzo[19] 上下文「（预印本）」标注 6 处清除；其他文献真实预印本标注未动。
+- sections 与 proposal-draft 同步，合计 23 处替换；对冲/标注残留均 0。
+
+### 改动二：核验记录（05_review/verification-20261101.md）
+
+- 账本 15 条（high14+critical1）逐条核验：全部已在 round-9 及之前修复——按 critic 口径
+  独立重测（超长句 0/自指 0/导航 0/critical 数值链自洽/MgO 已改写），账本为陈账。
+- monitor 建议 ①content L25 复述：核实 round-9 已修；②[19]：本轮完成；③截断待 monitor 确认。
+- scheme 现存 4 处「超长句」为 LaTeX 公式行程序误报（附证据）。
+
+### 预期链路
+
+monitor 复测（cron 自然触发）→ 活口径高危归零 → 预审 approve_lean → can_adopt 解锁
+（0.91/0.88 均超 0.80/0.75 门槛）→ 研究基础章按 D1 不需要 → **首个课题具备验收通过条件**。
+
+### 验证
+
+- 对冲残留 0、Lorenzo 预印本标注残留 0、DOI 已入条目（6 文件独立 grep）。
+- 其余文献（[7][8][12][13][20] 等）预印本标注未受影响。
+
 ## v7.2.75 - 2026-11-01 锚集激活：范本并入 + 定位修复 + 首次真实 pairwise 跑通
 
 - ingest 自动并入 references/nsfc-templates/*-正文.md（用户 8 月提供的 3 份

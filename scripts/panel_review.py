@@ -5,12 +5,13 @@
 "逃生阀晋级→reject_lean→人工退回"循环的主体，自动优化边际收益趋零，
 需要**脱离常规 writer-critic 循环**的多角色深度修改后才能定稿。
 
-评审团模式演进（v6.10.55 用户指令）：评审团由协作引擎**直接亲审**——
-不调 hermes agent、不调外部 LLM。五步流程与纪律见
-`.hermes/skills/quality-review/SKILL.md` 第五节。本脚本保留为：
-    - --status/--finalize/--dry-run 仍可用；
-    - --run 的 agent 编排路径保留但默认不使用（引擎亲审在会话内完成，
-      产物同落 06_panel/，下游 clear_panel_request 兼容）。
+双通道定位（v7.2.77 用户裁决，收敛 v6.10.55 与 v7.2.57 的语义冲突）：
+本脚本的 agent 编排路径是评审团**无人值守正轨**（cron lc-panel-review
+每日 10:00 消费队列）；引擎亲审降为会话人工模式（硬骨头/用户明示）。
+五步流程与评审标准单一真相源见
+`.hermes/skills/quality-review/SKILL.md` 第五~七节——本脚本只做流程
+编排，三角色职责/findings 输出契约（六节）、writer 修改纪律/verify
+判定格式（七节）均经 skill_loader 注入。
 
 用法示例：
     python3 scripts/panel_review.py --status                    # 查看队列
@@ -223,20 +224,30 @@ def _run_hermes(role: str, prompt: str, timeout: int = PANEL_TIMEOUT) -> Optiona
 def _role_skill_block(role: str) -> str:
     """v7.0.4: 按角色注入 skill 标准（评审团与常规链路共用真相源）。
 
-    reviewer → quality-review 一节（四维锚点）+ 四节（评审纪律）；
-    critic → nsfc-writing 十节（critic 检查项，风格维度扣分依据）；
-    researcher 不注入（科学内容核查无对应 skill 节）。fail-open。
+    v7.2.77: role_brief/findings 输出契约沉淀至 quality-review 六节、
+    修改纪律沉淀至七节——脚本不再硬编码评审方法论。注入矩阵：
+    researcher → 四节（评审纪律）+ 六节（职责/契约）；
+    critic → 同 researcher + nsfc-writing 十节（风格红线）；
+    reviewer → 一节（四维锚点）+ 一之二（v7.2.17 校准纪律，意见映射
+    编号/已修复项不重复扣分同样约束评审团）+ 四节 + 六节。fail-open。
     """
     try:
         from skill_loader import inject_block
-        if role == "reviewer":
-            return inject_block(
-                "quality-review", ["一、四维锚点评审法", "四、评审纪律"],
-                note="评审标准")
+        _qr = ["四、评审纪律", "六、评审团角色与findings契约"]
+        if role == "researcher":
+            return inject_block("quality-review", _qr,
+                                note="评审纪律与角色职责/输出契约")
         if role == "critic":
-            return inject_block(
+            return inject_block("quality-review", _qr,
+                                note="评审纪律与角色职责/输出契约"
+                                ) + inject_block(
                 "nsfc-writing", ["十、critic 检查项"],
                 note="风格红线扣分依据")
+        if role == "reviewer":
+            return inject_block(
+                "quality-review",
+                ["一、四维锚点评审法", "一之二、分数锚点校准纪律"] + _qr,
+                note="评审标准")
     except Exception:
         pass
     return ""
@@ -247,15 +258,13 @@ def _role_review_prompt(role: str, proposal_id: str, prop_dir: Path,
     sections = ["rationale", "content", "scheme", "full_review", "references"]
     sec_files = "\n".join(
         f"- {prop_dir}/04_proposal/sections/{s}.md" for s in sections)
-    role_brief = {
-        "researcher": "科学内容审稿人：核查科学论证的准确性、文献引用真实性（抽查 DOI/arXiv 元数据）、方法与结论的支撑度。不要评论文风。",
-        "critic": "表达红线审稿人：核查超长句、自引用、模板句式、冗余修饰等 AI 写作模式与叙事红线。不重复科学性判断。",
-        "reviewer": "评审标准审稿人：对照 NSFC 面上项目评审要点（科学问题聚焦、指标口径一致、方案-指标闭环、国内现状表述），给出修改优先级。",
-    }[role]
     out_file = f"{prop_dir}/{PANEL_DIRNAME}/panel-{role}-findings.md"
     return (
         f"你是评审团成员，对申请书做**定点核查**（不是全量重评审）。\n\n"
-        f"【你的角色】{role_brief}\n\n"
+        f"【你的角色】{role}——职责边界以下方 skill 注入块·「三角色定点"
+        f"核查职责」中 {role} 条目为准：只负责该条目范围，不越界"
+        f"（researcher 不评文风；critic 不重复科学性判断；reviewer 给"
+        f"修改优先级）；输出格式按 skill 注入块·「findings 输出契约」。\n\n"
         f"{_role_skill_block(role)}\n"
         f"【课题】{proposal_id}\n"
         f"【章节文件】\n{sec_files}\n\n"
@@ -267,7 +276,7 @@ def _role_review_prompt(role: str, proposal_id: str, prop_dir: Path,
         f"【输出】写入 {out_file}，格式：\n"
         f"# 评审团定点核查（{role}）\n\n"
         f"## 遗留问题核对\n| # | 状态 | 当前文本证据 | 修改建议 |\n\n"
-        f"## 新发现问题\n（无则写'无'）\n\n"
+        f"## 新发现问题\n（无则写'无'；有条目按 skill 注入块·findings 输出契约的表格行格式）\n\n"
         f"## 汇总\n待修/已解决条数按核对结果填写"
     )
 
@@ -322,19 +331,24 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
     sections = ["rationale", "content", "scheme", "full_review", "references"]
     sec_list = "\n".join(f"- {prop_dir}/04_proposal/sections/{s}.md" for s in sections)
     mod_report = panel_dir / "panel-writer-modification-report.md"
+    # v7.2.77: 修改纪律沉淀至 quality-review 七节（引用三源对照零容忍
+    # 红线/口径表一致/处置取值/异源纪律），脚本只注入不再硬编码。
+    writer_skill = ""
+    try:
+        from skill_loader import inject_block as _ib
+        writer_skill = _ib("quality-review", ["七、评审团修改与复核纪律"],
+                           note="修改纪律（强制执行）")
+    except Exception:
+        pass
     writer_prompt = (
         f"你是评审团修改执行者。以下是一份申请书的多角色定点核查发现，"
         f"请做**一次性深度修改**并输出修改报告。\n\n"
         f"【课题】{proposal_id}\n【章节文件】\n{sec_list}\n\n"
+        f"{writer_skill}\n"
         f"【核查发现汇总】\n{combined[:20000]}\n\n"
-        f"【修改要求】\n"
-        f"1. 逐条处置：直接编辑对应章节文件修复（critical/high 必修；"
-        f"medium/low 酌情；不适用的标注理由）。\n"
-        f"2. 数值/引用类修改必须以核实过的来源为准，禁止凭记忆改写。\n"
-        f"3. 修完后把修改报告写入 {mod_report}，格式：\n"
-        f"# 评审团深度修改报告\n\n"
-        f"| # | 问题 | 处置 | 修改位置 | 说明 |\n"
-        f"（处置取值：已修 / 部分修改 / 不适用+理由）"
+        f"【执行】逐条处置核查发现（critical/high 必修），直接编辑对应"
+        f"章节文件修复；修完后把修改报告写入 {mod_report}（逐条记录"
+        f"格式见上方 skill 注入块·writer 深度修改纪律）。"
     )
     t0 = time.time()
     # v6.10.46: 产物缓存——修改报告已完整（>3KB 且非错误残留）则跳过 writer
@@ -357,13 +371,26 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
 
     # ── 阶段 C：critic 收尾复核（只验清单） ──
     verify_file = panel_dir / "panel-verify-report.md"
+    # v7.2.77: 复核判定格式沉淀至七节；一之二（v7.2.17）的意见映射
+    # 编号/已修复项不重复扣分纪律同步约束收尾复核。
+    verify_skill = ""
+    try:
+        from skill_loader import inject_block as _vb
+        verify_skill = _vb("quality-review",
+                           ["一之二、分数锚点校准纪律", "七、评审团修改与复核纪律"],
+                           note="收尾复核判定纪律（强制执行）")
+    except Exception:
+        pass
     verify_prompt = (
         f"你是评审团收尾复核员。对照问题清单核查修改后的申请书（只验清单，不做全量评审）。\n\n"
         f"【章节文件】\n{sec_list}\n\n"
+        f"{verify_skill}\n"
         f"【原问题清单】\n{issue_block[:12000]}\n\n"
         f"【修改报告】\n{(mod_report.read_text(encoding='utf-8') if mod_report.exists() else '（缺失）')[:6000]}\n\n"
-        f"【输出】写入 {verify_file}：逐条判定 已解决/部分/未解决 + 文本证据；"
-        f"末尾给总结行：`复核结论: 通过`（全部解决或带合理豁免）或 `复核结论: 需返工`（critical 未解决）。"
+        f"【输出】写入 {verify_file}：逐条判定 已解决/部分/未解决 + 文本证据"
+        f"（以修改后的磁盘文本为准，已修复项不重复计为未解决）；"
+        f"末行给总结行：`复核结论: 通过`（全部解决或带合理豁免）或 "
+        f"`复核结论: 需返工`（任一 critical 未解决，判定标准见 skill 注入块）。"
     )
     vout = _run_hermes("critic", verify_prompt, timeout=PANEL_TIMEOUT)
     if vout:
