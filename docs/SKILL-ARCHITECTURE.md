@@ -72,8 +72,11 @@ skill 层（单一真相源）      .hermes/skills/<name>/SKILL.md
    成立）；hermes_pipeline 经 `get_stage_skills()` 消费。
 2. **消费方扩充**（skill 有节无消费方修复）：
    - `adversarial/monitor.py` → quality-review 二/四节（串通检测+评审纪律）
-   - `panel_review.py` → reviewer 角色注 quality-review 一/四节、critic
-     角色注 nsfc-writing 十节（评审团与常规链路共用真相源）
+   - `panel_review.py` → researcher/critic 角色注 quality-review 四+六节、
+     critic 另注 nsfc-writing 十节、reviewer 角色注 quality-review
+     一+一之二+四+六节、writer 阶段注七节、verify 阶段注一之二+七节
+     （v7.2.77-79：role_brief/修改纪律/判定格式沉淀至 skill 六/七节，
+     脚本只留流程编排；评审团与常规链路共用真相源）
    - `kb_distill.py` → literature-reading 二/四节（五要素蒸馏标准；skill
      二节措辞已与 kb_distill 实际契约对齐——审计发现收编时五要素名称走样）
 3. **真相源收敛**：nsfc-standards.json `writing_style_rules` 文字条目
