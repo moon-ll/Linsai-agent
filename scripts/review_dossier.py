@@ -490,6 +490,18 @@ def generate_review_dossier(
             return {"success": False, "error": "proposal_not_found"}
 
         pre = compute_pre_review(prop_state)
+        # v7.2.69: 锚集对比（真实中标本子 pairwise，治 Goodhart 的非漂移锚）——
+        # 无锚集（references/anchors/ 未入库）时静默跳过，零成本
+        try:
+            from anchor_corpus import compare_proposal, load_anchors
+            if load_anchors() and prop_state.get("status") == "pending_review":
+                _cmp = {m: compare_proposal(proposal_id, m)
+                        for m in ("rationale", "scheme")}
+                _cmp = {k: v for k, v in _cmp.items() if v}
+            else:
+                _cmp = {}
+        except Exception:
+            _cmp = {}
         prop_dir = find_proposal_dir(proposal_id, root)
         diff = summarize_draft_diff(prop_dir)
         history = prop_state.get("score_history") or []
@@ -518,6 +530,7 @@ def generate_review_dossier(
             "metrics": pre["metrics"],
             "diff": diff,
             "references": refs_summary,
+            "anchor_comparison": _cmp or None,
             "can_adopt": can_adopt_pre_review({
                 "pre_review_verdict": pre["verdict"],
                 "last_score": pre["metrics"]["last_score"],
@@ -676,6 +689,18 @@ def _write_dossier_markdown(
         )
     else:
         lines.append("- 无 references 校验记录")
+    anchor = dossier.get("anchor_comparison") or {}
+    if anchor:
+        _V = {"ours_stronger": "我方更强", "comparable": "相当", "anchor_stronger": "锚点更强"}
+        lines.append("")
+        lines.append("## 锚集对比（vs 真实中标本子，交换顺序双跑）")
+        for mod, r in anchor.items():
+            f = r.get("final") or {}
+            lines.append(
+                f"- {SECTION_NAMES.get(mod, mod)} vs {f.get('anchor', '?')}："
+                f"**{_V.get(f.get('verdict'), '？')}**")
+            for g in (f.get("gap_points") or [])[:3]:
+                lines.append(f"  - 差距点：{g}")
     warning = prop_state.get("quality_warning")
     if warning:
         # v7.2.61: 渲染前整行去重——旧版 executor 无限追加导致同两行守卫
