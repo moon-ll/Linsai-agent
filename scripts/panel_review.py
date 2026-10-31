@@ -499,9 +499,13 @@ def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
     panel_dir.mkdir(parents=True, exist_ok=True)
 
     issues = _load_open_issues(proposal_id)
-    if not issues:
-        return {"success": True, "message": "无未解决问题，无需评审团", "proposal_id": proposal_id}
     issue_block = _build_issue_block(issues)
+    # v7.2.80: 允许零未解决问题课题进入主动深审——v7.1.8 已声明"评审团
+    # 主动做质量提升型深度修改"意图（panel_queue 路径 2 无 issues 也入队），
+    # 但此处早退使 r3 触发/显式指定的干净课题白跑返回，实现未跟上声明。
+    # cron 消费不受影响：queue 路径 1 仍要求 issues 非空，路径 2 依赖
+    # panel_flag（评审完成后清除）；仅显式 --run 指定的干净课题会真跑。
+    issue_block = issue_block if issue_block else "（无历史遗留问题，本轮以主动深审为主：按角色职责发现新问题）"
     # v7.2.78 (B1): 口径表 + 待清项注入三角色（与常规链路同源）
     params_supp = _params_supplement_block(prop_dir)
     result: Dict[str, Any] = {"proposal_id": proposal_id, "issues": len(issues),
