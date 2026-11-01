@@ -49,20 +49,20 @@ class PanelV7276Tests(TestSuite):
         skill_text = load_skill("quality-review")
 
         # ================================================================
-        # 1. 第五节收敛为双通道
+        # 1. 第五节为执行者无关流程契约（v7.2.81 修正 v7.2.77 双通道表述）
         # ================================================================
-        sec5 = extract_section(skill_text, "五、评审团双通道")
+        sec5 = extract_section(skill_text, "五、评审团 = 执行者无关的流程契约")
         self.assert_true(
-            "第五节标题收敛为「评审团双通道」",
-            bool(sec5),
+            "第五节声明评审团为执行者无关流程契约（不绑定模型）",
+            bool(sec5) and "不绑定任何模型" in sec5,
         )
         self.assert_true(
-            "第五节声明脚本编排为无人值守正轨（v7.2.77 用户裁决）",
-            "脚本编排通道（无人值守正轨" in sec5 and "lc-panel-review" in sec5,
+            "第五节声明引擎亲审为正轨",
+            "引擎亲审（正轨" in sec5,
         )
         self.assert_true(
-            "第五节保留引擎亲审为会话人工模式",
-            "引擎亲审通道" in sec5,
+            "第五节将脚本 hermes 编排降为托底执行器（预审性质）",
+            "无人值守托底执行器" in sec5 and "自动化预审" in sec5,
         )
         self.assert_true(
             "旧「直接亲审模式」单轨标题已移除",
@@ -161,8 +161,8 @@ class PanelV7276Tests(TestSuite):
             "【修改要求】" not in panel_src,
         )
         self.assert_true(
-            "docstring 声明双通道正轨（v7.2.77）",
-            "v7.2.77" in panel_src and "无人值守正轨" in panel_src,
+            "docstring 声明执行者无关契约与托底定位（v7.2.81）",
+            "v7.2.81" in panel_src and "托底执行器" in panel_src,
         )
         self.assert_true(
             "writer/verify 阶段 prompt 走 skill 注入（inject_block 调用存在）",

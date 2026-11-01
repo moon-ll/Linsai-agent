@@ -5,13 +5,14 @@
 "逃生阀晋级→reject_lean→人工退回"循环的主体，自动优化边际收益趋零，
 需要**脱离常规 writer-critic 循环**的多角色深度修改后才能定稿。
 
-双通道定位（v7.2.77 用户裁决，收敛 v6.10.55 与 v7.2.57 的语义冲突）：
-本脚本的 agent 编排路径是评审团**无人值守正轨**（cron lc-panel-review
-每日 10:00 消费队列）；引擎亲审降为会话人工模式（硬骨头/用户明示）。
-五步流程与评审标准单一真相源见
-`.hermes/skills/quality-review/SKILL.md` 第五~七节——本脚本只做流程
-编排，三角色职责/findings 输出契约（六节）、writer 修改纪律/verify
-判定格式（七节）均经 skill_loader 注入。
+双通道定位（v7.2.81 用户裁决，修正 v7.2.77）：评审团 = 执行者无关的
+流程契约（quality-review skill 第五~七节），评审员 = 发起评审的 agent
+本身（引擎亲审为正轨，不绑内置模型）。本脚本的 hermes 编排路径降为
+**无人值守托底执行器**（cron lc-panel-review 无会话 agent 在场时），
+产出属自动化预审性质——重要课题定谳仍须引擎亲审复核。五步流程与
+评审标准单一真相源见 skill 第五~七节——本脚本只做流程编排，三角色
+职责/findings 输出契约（六节）、writer 修改纪律/verify 判定格式
+（七节）均经 skill_loader 注入。
 
 用法示例：
     python3 scripts/panel_review.py --status                    # 查看队列
