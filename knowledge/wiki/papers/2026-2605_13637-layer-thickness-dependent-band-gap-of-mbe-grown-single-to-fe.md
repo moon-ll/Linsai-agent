@@ -2,9 +2,9 @@
 title: "Layer thickness dependent band gap of MBE grown single- to few-layer MoS2"
 type: "papers"
 created: "2026-10-11T12:03:56Z"
-updated: "2026-10-24T11:00:17Z"
+updated: "2026-10-31T11:50:11Z"
 tags: ["papers", "MoS2", "MBE", "STM/STS", "band-gap-engineering", "2D-semiconductor", "deepxiv-论文库"]
-related: ["key-transient-quantum-phase-optical-20260726", "层间耦合", "强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "层间耦合", "强场超快", "强场超快光学"]
 source_raw: "2026-2605.13637-layer-thickness-dependent-band-gap-of-mbe-grown-single-to-fe.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -77,4 +77,5 @@ review_status: "pending"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 <!-- /linsai-wikilinks -->

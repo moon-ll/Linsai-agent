@@ -2,9 +2,9 @@
 title: "2025-2512_20507-magneto-moiré-excitons-in-twisted-bilayer-crsbr"
 type: "papers"
 created: "2026-08-29T09:12:01Z"
-updated: "2026-10-26T10:57:56Z"
+updated: "2026-10-31T11:47:35Z"
 tags: []
-related: ["CrSb", "general-moire-strong-field-probe-20260726", "固体高次谐波", "层间耦合", "强场超快", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快磁光", "量子几何", "非线性光学"]
+related: ["CrSb", "general-moire-strong-field-probe-20260726", "固体高次谐波", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快磁光", "量子几何", "非线性光学"]
 source_raw: "2025-2512.20507-magneto-moiré-excitons-in-twisted-bilayer-crsbr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,6 +121,7 @@ digest_level: "fulltext"
 - [[固体高次谐波]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[范德华异质结]]

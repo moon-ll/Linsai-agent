@@ -2,9 +2,9 @@
 title: "2025-2506_09317-engineering-topological-phase-transitions-via-sliding-ferroe"
 type: "papers"
 created: "2026-09-26T14:17:30Z"
-updated: "2026-10-26T10:57:23Z"
+updated: "2026-10-31T11:45:27Z"
 tags: []
-related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "滑动铁电", "自旋劈裂", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "滑动铁电", "自旋劈裂", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2506.09317-engineering-topological-phase-transitions-via-sliding-ferroe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,6 +106,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]

@@ -2,9 +2,9 @@
 title: "ACORN分类流水线的不确定度量化与传播"
 type: "papers"
 created: "2026-10-13T18:52:23Z"
-updated: "2026-10-24T04:57:58Z"
+updated: "2026-10-31T11:46:10Z"
 tags: ["不确定度传播", "分类流水线", "光谱pipeline", "ACORN", "误差分析"]
-related: ["general-mos2-20260905", "光谱误差传播", "多步数据处理", "强场电离", "强场超快", "强场超快测量链"]
+related: ["general-mos2-20260905", "光谱误差传播", "多步数据处理", "强场电离", "强场超快", "强场超快光学", "强场超快测量链"]
 source_raw: "2025-2508.16518-uncertainty-quantification-and-propagation-for-acorn-a-class.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -70,5 +70,6 @@ review_status: "pending"
 - [[多步数据处理]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快测量链]]
 <!-- /linsai-wikilinks -->

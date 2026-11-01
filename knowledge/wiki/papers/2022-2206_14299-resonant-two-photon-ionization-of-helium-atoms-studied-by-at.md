@@ -2,9 +2,9 @@
 title: "2022-2206_14299-resonant-two-photon-ionization-of-helium-atoms-studied-by-at"
 type: "papers"
 created: "2026-08-29T09:35:08Z"
-updated: "2026-10-25T18:57:37Z"
+updated: "2026-10-31T11:40:58Z"
 tags: []
-related: ["2206.14299", "RABBIT", "VMI", "general-attosecond-streaking-20260822", "quantum metric", "强场超快", "强场驱动", "量子几何"]
+related: ["2206.14299", "Berry", "Han", "RABBIT", "VMI", "general-attosecond-streaking-20260822", "quantum metric", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2022-2206.14299-resonant-two-photon-ionization-of-helium-atoms-studied-by-at.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -220,11 +220,14 @@ $\beta_2$ 和 $\beta_4$ 参数在共振态附近显著变化，表明 s 和 d �
 ## 关联概念
 
 - [[2206.14299]]
+- [[Berry]]
+- [[Han]]
 - [[RABBIT]]
 - [[VMI]]
 - [[general-attosecond-streaking-20260822]]
 - [[quantum metric]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

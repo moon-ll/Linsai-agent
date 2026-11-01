@@ -2,9 +2,9 @@
 title: "2020-2006_09376-visualization-of-two-dimensional-transition-dipole-moment-te"
 type: "papers"
 created: "2026-08-29T10:41:48Z"
-updated: "2026-10-25T18:57:22Z"
+updated: "2026-10-31T11:40:30Z"
 tags: []
-related: ["quantum metric", "三步模型", "层间耦合", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
+related: ["Berry", "Ghimire", "Ghimire 等人", "Uchida", "quantum metric", "三步模型", "层间耦合", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2020-2006.09376-visualization-of-two-dimensional-transition-dipole-moment-te.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -271,6 +271,10 @@ $$\mathbf{D}_{cv}^*(\mathbf{k}_r) \propto \mathbf{j}_{er}(\omega) / (\alpha(\the
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
+- [[Ghimire]]
+- [[Ghimire 等人]]
+- [[Uchida]]
 - [[quantum metric]]
 - [[三步模型]]
 - [[层间耦合]]

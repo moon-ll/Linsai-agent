@@ -2,9 +2,9 @@
 title: "反铁磁体自旋翻转场以上的磁滞回线（CoO）"
 type: "papers"
 created: "2026-10-02T05:00:17Z"
-updated: "2026-10-02T05:12:02Z"
+updated: "2026-10-31T11:40:41Z"
 tags: ["反铁磁", "自旋翻转", "磁晶各向异性", "CoO", "磁滞回线", "强场超快"]
-related: ["pump-probe", "交换场 H_E", "反铁磁序参量超快读出", "各向异性场 H_A", "强场超快", "自旋翻转场 H_SF"]
+related: ["pump-probe", "交换场 H_E", "反铁磁序参量超快读出", "各向异性场 H_A", "强场超快", "强场超快光学", "自旋翻转场 H_SF"]
 source_raw: "2021-2109.00093-antiferromagnetic-hysteresis-above-the-spin-flop-field.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -46,16 +46,6 @@ review_status: "pending"
 - 原始材料：2021-2109.00093-antiferromagnetic-hysteresis-above-the-spin-flop-field.md
 - 蒸馏时间：2026-10-02T05:00:17Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[交换场 H_E]]
-- [[反铁磁序参量超快读出]]
-- [[各向异性场 H_A]]
-- [[强场超快]]
-- [[自旋翻转场 H_SF]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +64,15 @@ review_status: "pending"
 **适用边界**：摘要级：具体测量手段（磁化/SQUID/磁光）、H_A(H) 函数形式（线性/平方/标度关系）、双轴反铁磁普适性均未给出。飞秒-皮秒尺度 H_A 能否跟上瞬态磁场本工作无法回答——超快窗口下常数 H_A 近似是否重新成立待验证。
 **代表作**：Grzybowski et al., Antiferromagnetic hysteresis above the spin-flop field, arXiv:2109.00093 (2021)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[交换场 H_E]]
+- [[反铁磁序参量超快读出]]
+- [[各向异性场 H_A]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[自旋翻转场 H_SF]]
+<!-- /linsai-wikilinks -->

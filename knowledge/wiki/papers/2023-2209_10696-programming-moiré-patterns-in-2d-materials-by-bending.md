@@ -2,9 +2,9 @@
 title: "2023-2209_10696-programming-moiré-patterns-in-2d-materials-by-bending"
 type: "papers"
 created: "2026-09-27T04:52:01Z"
-updated: "2026-10-24T04:55:40Z"
+updated: "2026-10-31T11:41:06Z"
 tags: []
-related: ["强场超快", "强场驱动", "莫尔超晶格"]
+related: ["强场超快", "强场超快光学", "强场驱动", "莫尔超晶格"]
 source_raw: "2023-2209.10696-programming-moiré-patterns-in-2d-materials-by-bending.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,6 +84,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

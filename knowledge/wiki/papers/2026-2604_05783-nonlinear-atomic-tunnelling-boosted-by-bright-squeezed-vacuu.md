@@ -2,9 +2,9 @@
 title: "2026-2604_05783-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu"
 type: "papers"
 created: "2026-08-29T02:29:10Z"
-updated: "2026-10-26T04:58:21Z"
+updated: "2026-10-31T11:49:36Z"
 tags: []
-related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2604.05783", "BSV-driven HHG", "Berry 曲率", "COLTRIMS", "Nonlinear atomic tunnelling boosted by bright squeezed vacuum", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "孤立阿秒脉冲", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2604.05783", "BSV-driven HHG", "Berry", "Berry 曲率", "COLTRIMS", "Han", "Jiang", "Nonlinear atomic tunnelling boosted by bright squeezed vacuum", "Rasputnyi", "Wang", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "明亮压缩真空", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.05783-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -179,14 +179,20 @@ Excellent context. Now I have everything needed for a comprehensive deep read. L
 - [[2403.15337]]
 - [[2604.05783]]
 - [[BSV-driven HHG]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[COLTRIMS]]
+- [[Han]]
+- [[Jiang]]
 - [[Nonlinear atomic tunnelling boosted by bright squeezed vacuum]]
+- [[Rasputnyi]]
+- [[Wang]]
 - [[bright squeezed vacuum]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[亮压缩真空]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[明亮压缩真空]]
 - [[相位匹配]]

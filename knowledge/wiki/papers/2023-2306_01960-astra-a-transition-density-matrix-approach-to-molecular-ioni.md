@@ -2,9 +2,9 @@
 title: "ASTRA：基于跃迁密度矩阵的分子电离方法"
 type: "papers"
 created: "2026-10-29T04:53:28Z"
-updated: "2026-10-29T04:55:08Z"
+updated: "2026-10-31T11:41:13Z"
 tags: ["分子电离", "强场超快光学", "阿秒动力学", "多通道耦合"]
-related: ["分子多通道动力学", "强场电离", "强场超快", "强场驱动", "离子态对称性", "跃迁密度矩阵", "近程耦合"]
+related: ["分子多通道动力学", "强场电离", "强场超快", "强场超快光学", "强场驱动", "离子态对称性", "跃迁密度矩阵", "近程耦合"]
 source_raw: "2023-2306.01960-astra-a-transition-density-matrix-approach-to-molecular-ioni.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,17 +75,6 @@ review_status: "pending"
 - arXiv：2306.01960
 - 蒸馏时间：2026-10-29T04:53:28Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[分子多通道动力学]]
-- [[强场电离]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[离子态对称性]]
-- [[跃迁密度矩阵]]
-- [[近程耦合]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -112,3 +101,16 @@ review_status: "pending"
 **适用边界**：定位为分子多通道电离与阿秒动力学的理论方法框架；因当前材料仅摘要级、无数值算例，其适用体系、场强区间与计算规模边界尚未确认，不能外推到具体定量预测能力。
 **代表作**：Randazzo, Marante, Chattopadhyay, Schneider, Olsen et al., arXiv:2306.01960（2023）
 *方法卡回补 2026-10-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[分子多通道动力学]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[离子态对称性]]
+- [[跃迁密度矩阵]]
+- [[近程耦合]]
+<!-- /linsai-wikilinks -->

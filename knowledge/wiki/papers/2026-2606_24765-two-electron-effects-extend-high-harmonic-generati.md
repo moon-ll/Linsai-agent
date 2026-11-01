@@ -2,9 +2,9 @@
 title: "2026-2606_24765-two-electron-effects-extend-high-harmonic-generati"
 type: "papers"
 created: "2026-08-29T14:45:11Z"
-updated: "2026-10-25T19:03:58Z"
+updated: "2026-10-31T12:59:12Z"
 tags: []
-related: ["2606.24765", "TDSE", "Two-Electron Effects Extend High-Harmonic Generation into the keV Regime", "general-quantum-geometry-inversion-20260726", "三步模型", "啁啾脉冲放大", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "贝里联络", "载波包络相位", "量子几何", "阿秒科学"]
+related: ["2606.24765", "Ciappina", "Lewenstein", "Stammer", "TDSE", "Two-Electron Effects Extend High-Harmonic Generation into the keV Regime", "Wang", "general-quantum-geometry-inversion-20260726", "三步模型", "啁啾脉冲放大", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "莫尔超晶格", "贝里联络", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2026-2606.24765-two-electron-effects-extend-high-harmonic-generati.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -208,12 +208,17 @@ Gap: HHG领域三十年来建立在单活性电子 (SAE) 3.17Up cutoff图像上,
 ## 关联概念
 
 - [[2606.24765]]
+- [[Ciappina]]
+- [[Lewenstein]]
+- [[Stammer]]
 - [[TDSE]]
 - [[Two-Electron Effects Extend High-Harmonic Generation into the keV Regime]]
+- [[Wang]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
 - [[啁啾脉冲放大]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[莫尔超晶格]]

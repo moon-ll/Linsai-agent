@@ -2,9 +2,9 @@
 title: "CrPS4 动量分辨电子结构与轨道杂化（ARPES + DFT+U）"
 type: "papers"
 created: "2026-09-30T04:57:59Z"
-updated: "2026-10-26T10:57:51Z"
+updated: "2026-10-31T11:47:12Z"
 tags: ["ARPES", "CrPS4", "层状反铁磁体", "轨道杂化", "强场超快", "deepxiv-论文库"]
-related: ["Berry 曲率", "MnPS3", "Rashba 自旋劈裂", "arpes", "general-berry-mnps3-rashba-20260816", "光-磁耦合", "光致相变", "反铁磁自旋电子学", "强场超快", "强场驱动", "相干声子", "相干控制", "自旋劈裂", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "MnPS3", "Rashba 自旋劈裂", "arpes", "general-berry-mnps3-rashba-20260816", "光-磁耦合", "光致相变", "反铁磁自旋电子学", "强场超快", "强场超快光学", "强场驱动", "相干声子", "相干控制", "自旋劈裂", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.17403-momentum-resolved-electronic-structure-and-orbital-hybridiza.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -88,6 +88,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[Rashba 自旋劈裂]]
@@ -97,9 +98,11 @@ review_status: "pending"
 - [[光致相变]]
 - [[反铁磁自旋电子学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相干声子]]
 - [[相干控制]]
 - [[自旋劈裂]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

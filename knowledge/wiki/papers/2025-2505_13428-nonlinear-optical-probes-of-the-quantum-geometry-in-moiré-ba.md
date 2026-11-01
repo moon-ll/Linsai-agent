@@ -2,9 +2,9 @@
 title: "2025-2505_13428-nonlinear-optical-probes-of-the-quantum-geometry-in-moiré-ba"
 type: "papers"
 created: "2026-08-29T08:33:22Z"
-updated: "2026-10-25T19:00:21Z"
+updated: "2026-10-31T11:45:12Z"
 tags: []
-related: ["强场超快", "强场驱动", "量子几何", "阿秒科学", "非线性光学"]
+related: ["强场超快", "强场超快光学", "强场驱动", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2025-2505.13428-nonlinear-optical-probes-of-the-quantum-geometry-in-moiré-ba.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,6 +89,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 - [[阿秒科学]]

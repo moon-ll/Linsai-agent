@@ -2,9 +2,9 @@
 title: "Magic-angle 石墨烯超晶格半填充处的关联绝缘行为"
 type: "papers"
 created: "2026-10-20T18:51:48Z"
-updated: "2026-10-24T04:55:18Z"
+updated: "2026-10-31T11:40:10Z"
 tags: ["莫尔材料", "Magic-angle 石墨烯", "关联绝缘态", "强场超快光学"]
-related: ["HHG 莫尔探测", "平带电子关联", "强场调控", "强场超快", "强场驱动", "莫尔超晶格", "高次谐波产生"]
+related: ["HHG 莫尔探测", "平带电子关联", "强场调控", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2018-1802.00553-correlated-insulator-behaviour-at-half-filling-in-magic-angl.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -102,7 +102,9 @@ review_status: "pending"
 - [[平带电子关联]]
 - [[强场调控]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

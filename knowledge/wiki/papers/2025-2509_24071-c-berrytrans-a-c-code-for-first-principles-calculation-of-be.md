@@ -2,9 +2,9 @@
 title: "2025-2509_24071-c-berrytrans-a-c-code-for-first-principles-calculation-of-be"
 type: "papers"
 created: "2026-09-26T21:42:54Z"
-updated: "2026-10-26T10:57:41Z"
+updated: "2026-10-31T11:46:31Z"
 tags: []
-related: ["Berry 曲率", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
+related: ["Berry", "Berry 曲率", "Gao", "Han", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2025-2509.24071-c-berrytrans-a-c-code-for-first-principles-calculation-of-be.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,7 +131,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Gao]]
+- [[Han]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]
 - [[强场驱动]]

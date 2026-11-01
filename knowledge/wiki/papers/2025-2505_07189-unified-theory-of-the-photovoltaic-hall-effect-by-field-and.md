@@ -2,9 +2,9 @@
 title: "2025-2505_07189-unified-theory-of-the-photovoltaic-hall-effect-by-field-and"
 type: "papers"
 created: "2026-09-26T14:59:47Z"
-updated: "2026-10-26T04:57:38Z"
+updated: "2026-10-31T11:45:08Z"
 tags: []
-related: ["Berry 曲率", "Berry曲率", "TDDFT", "Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures", "key-transient-quantum-phase-optical-20260726", "三阶非线性响应", "交变磁体", "光致反常霍尔效应", "光致拓扑相变", "反常速度", "反常霍尔效应", "圆二色性", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性霍尔效应"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "TDDFT", "Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures", "key-transient-quantum-phase-optical-20260726", "三阶非线性响应", "交变磁体", "光致反常霍尔效应", "光致拓扑相变", "反常速度", "反常霍尔效应", "圆二色性", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性霍尔效应"]
 source_raw: "2025-2505.07189-unified-theory-of-the-photovoltaic-hall-effect-by-field-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -183,6 +183,7 @@ merged_from: ["wiki/papers/2505.07189.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[TDDFT]]

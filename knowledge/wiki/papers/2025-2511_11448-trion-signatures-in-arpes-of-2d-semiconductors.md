@@ -2,9 +2,9 @@
 title: "二维半导体 ARPES 中的带电激子（Trion）特征"
 type: "papers"
 created: "2026-10-28T04:50:30Z"
-updated: "2026-10-28T04:56:17Z"
+updated: "2026-10-31T11:47:06Z"
 tags: ["二维半导体", "ARPES", "带电激子", "强场超快光学", "谱峰提取"]
-related: ["arpes", "峰提取精度", "强场光谱分析", "强场超快", "激子—带电激子动力学", "激子背景分离", "能量—动量谱"]
+related: ["arpes", "峰提取精度", "强场光谱分析", "强场超快", "强场超快光学", "激子—带电激子动力学", "激子背景分离", "能量—动量谱"]
 source_raw: "2025-2511.11448-trion-signatures-in-arpes-of-2d-semiconductors.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -58,17 +58,6 @@ review_status: "pending"
 |---|---|---|
 | 静态
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[峰提取精度]]
-- [[强场光谱分析]]
-- [[强场超快]]
-- [[激子—带电激子动力学]]
-- [[激子背景分离]]
-- [[能量—动量谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +83,16 @@ review_status: "pending"
 **适用边界**：仅适用于二维半导体（时间分辨）ARPES 能量—动量谱中 trion 谱峰的理论识别与激子背景分离，不能外推为强场光学响应或体相材料的 trion 动力学结论，且当前依据仅为摘要级信息、不含定量参数。
 **代表作**：Meneghini, Lowe, Perea-Causin, Bange, Bennecke, Reutzel et al., arXiv:2511.11448 (2025)
 *方法卡回补 2026-10-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[峰提取精度]]
+- [[强场光谱分析]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[激子—带电激子动力学]]
+- [[激子背景分离]]
+- [[能量—动量谱]]
+<!-- /linsai-wikilinks -->

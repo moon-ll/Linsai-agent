@@ -2,9 +2,9 @@
 title: "菱方多层石墨烯中的拓扑频率转换"
 type: "papers"
 created: "2026-10-13T10:51:55Z"
-updated: "2026-10-25T18:58:13Z"
+updated: "2026-10-31T11:42:01Z"
 tags: ["拓扑光子学", "石墨烯", "贝里曲率", "非线性光学", "频率转换", "菱方堆垛"]
-related: ["Bernal双层石墨烯", "Berry 曲率", "general-mos2-20260905", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "贝里曲率", "量子化非线性响应", "非线性光学", "高次谐波产生"]
+related: ["Bernal双层石墨烯", "Berry", "Berry 曲率", "general-mos2-20260905", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "贝里曲率", "量子化非线性响应", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2403.09935-topological-frequency-conversion-in-rhombohedral-multilayer.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -84,6 +84,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Bernal双层石墨烯]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[general-mos2-20260905]]
 - [[层间耦合]]

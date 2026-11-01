@@ -2,9 +2,9 @@
 title: "Hybrid basis and multi-center grid method for strong-field processes 精读笔记"
 type: "papers"
 created: "2026-08-28T12:27:13Z"
-updated: "2026-10-25T19:01:15Z"
+updated: "2026-10-31T11:46:40Z"
 tags: ["强场电离", "TDSE数值方法", "FEDVR", "混合基组", "多中心网格", "阿秒条纹", "Argenti组"]
-related: ["TDDFT", "TDSE", "ab-initio-TDSE", "attosecond-streaking-retrieval", "channel-decomposition", "forward-model", "general-attosecond-streaking-20260822", "multi-channel-ionization"]
+related: ["Han", "TDDFT", "TDSE", "ab-initio-TDSE", "attosecond-streaking-retrieval", "channel-decomposition", "forward-model", "general-attosecond-streaking-20260822", "multi-channel-ionization"]
 source_raw: "2025-2510.09793-hybrid-basis-and-multi-center-grid-method-for-strong-field-p.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -70,6 +70,7 @@ has_fulltext: true
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[TDDFT]]
 - [[TDSE]]
 - [[ab-initio-TDSE]]

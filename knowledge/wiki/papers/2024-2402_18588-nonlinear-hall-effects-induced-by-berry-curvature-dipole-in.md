@@ -2,9 +2,9 @@
 title: "Nonlinear Hall Effects Induced by Berry Curvature Dipole in CuPb9(PO4)6O (LK-99)"
 type: "papers"
 created: "2026-10-15T10:53:21Z"
-updated: "2026-10-24T10:56:16Z"
+updated: "2026-10-31T11:41:55Z"
 tags: ["LK-99", "Berry curvature dipole", "nonlinear Hall effect", "Weyl semimetal", "quantum geometry", "strong-field ultrafast", "THz"]
-related: ["Berry curvature dipole", "Weyl point", "general-quantum-geometry-inversion-20260726", "nonlinear Hall transport", "quantum geometry inversion", "spin-orbit coupling", "strong-field THz driving", "位移电流", "强场超快", "量子几何"]
+related: ["Berry", "Berry curvature dipole", "Weyl point", "general-quantum-geometry-inversion-20260726", "nonlinear Hall transport", "quantum geometry inversion", "spin-orbit coupling", "strong-field THz driving", "位移电流", "强场超快", "强场超快光学", "量子几何"]
 source_raw: "2024-2402.18588-nonlinear-hall-effects-induced-by-berry-curvature-dipole-in.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -75,6 +75,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Weyl point]]
 - [[general-quantum-geometry-inversion-20260726]]
@@ -84,5 +85,6 @@ review_status: "pending"
 - [[strong-field THz driving]]
 - [[位移电流]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

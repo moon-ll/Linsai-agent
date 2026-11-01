@@ -2,9 +2,9 @@
 title: "纳米尺寸拓扑绝缘体中偶极跃迁的圆二色性"
 type: "papers"
 created: "2026-10-24T18:52:11Z"
-updated: "2026-10-26T18:54:48Z"
+updated: "2026-10-31T11:43:53Z"
 tags: ["拓扑绝缘体", "圆二色性", "高次谐波产生", "强场超快光学"]
-related: ["5-11", "Chern数", "Chern数符号", "HHG椭圆率", "circular-dichroism", "偶极跃迁", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "磁约束陷阱", "高次谐波产生"]
+related: ["5-11", "Chern数", "Chern数符号", "HHG椭圆率", "circular-dichroism", "偶极跃迁", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "磁约束陷阱", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-111.085107-circular-dichroism-of-the-dipole-transition-in-nanosized-top.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -87,8 +87,10 @@ review_status: "pending"
 - [[偶极跃迁]]
 - [[圆二色性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[磁约束陷阱]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

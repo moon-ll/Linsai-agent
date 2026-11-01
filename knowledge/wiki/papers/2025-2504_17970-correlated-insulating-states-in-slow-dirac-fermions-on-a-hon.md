@@ -2,9 +2,9 @@
 title: "2025-2504_17970-correlated-insulating-states-in-slow-dirac-fermions-on-a-hon"
 type: "papers"
 created: "2026-08-29T08:31:35Z"
-updated: "2026-10-26T10:57:17Z"
+updated: "2026-10-31T11:45:03Z"
 tags: []
-related: ["光致相变", "压缩态", "层间耦合", "强场泵浦-探测", "强场超快", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
+related: ["Han", "光致相变", "压缩态", "层间耦合", "强场泵浦-探测", "强场超快", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2504.17970-correlated-insulating-states-in-slow-dirac-fermions-on-a-hon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,6 +128,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[光致相变]]
 - [[压缩态]]
 - [[层间耦合]]

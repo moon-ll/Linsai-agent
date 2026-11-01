@@ -2,9 +2,9 @@
 title: "quantum metric"
 type: "concepts"
 created: "2026-10-24T04:08:02Z"
-updated: "2026-10-24T04:55:02Z"
+updated: "2026-10-31T11:38:51Z"
 tags: ["concept", "backfill"]
-related: ["Berry 曲率", "Bures 度规", "Fubini–Study 度规", "光学选择定则", "拓扑不变量", "能带结构", "量子几何", "量子几何张量", "量子度规", "隧穿效应", "非线性霍尔效应"]
+related: ["Berry", "Berry 曲率", "Bures 度规", "Fubini–Study 度规", "光学选择定则", "拓扑不变量", "能带结构", "量子几何", "量子几何张量", "量子度规", "隧穿效应", "非线性霍尔效应"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -75,6 +75,7 @@ P_{\mathbf{k}}=\sum_n\lvert u_n(\mathbf{k})\rangle\langle u_n(\mathbf{k})\rvert
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Bures 度规]]
 - [[Fubini–Study 度规]]

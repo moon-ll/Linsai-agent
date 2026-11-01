@@ -2,9 +2,9 @@
 title: "2025-2606_13454-a-first-principles-investigation-of-altermagnetism-in-crsb2"
 type: "papers"
 created: "2026-09-26T13:12:58Z"
-updated: "2026-10-25T19:01:51Z"
+updated: "2026-10-31T11:47:41Z"
 tags: []
-related: ["A first-principles investigation of altermagnetism in CrSb2 under applied pressure", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "量子几何"]
+related: ["A first-principles investigation of altermagnetism in CrSb2 under applied pressure", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2025-2606.13454-a-first-principles-investigation-of-altermagnetism-in-crsb2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,6 +177,7 @@ merged_from: ["wiki/papers/2606.13454.md"]
 - [[CrSb]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

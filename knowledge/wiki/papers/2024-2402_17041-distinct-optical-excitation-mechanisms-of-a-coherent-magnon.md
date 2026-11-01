@@ -2,9 +2,9 @@
 title: "2024-2402_17041-distinct-optical-excitation-mechanisms-of-a-coherent-magnon"
 type: "papers"
 created: "2026-09-26T23:10:06Z"
-updated: "2026-10-26T10:56:36Z"
+updated: "2026-10-31T11:41:54Z"
 tags: []
-related: ["Berry 曲率", "CrSb", "Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "滑动铁电", "相干声子", "自旋劈裂", "量子几何"]
+related: ["Berry", "Berry 曲率", "CrSb", "Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet", "Han", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "滑动铁电", "相干声子", "自旋劈裂", "量子几何"]
 source_raw: "2024-2402.17041-distinct-optical-excitation-mechanisms-of-a-coherent-magnon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -181,9 +181,11 @@ I now have a comprehensive understanding of the paper. Let me write the structur
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[Distinct Optical Excitation Mechanisms of a Coherent Magnon in a van der Waals Antiferromagnet]]
+- [[Han]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场驱动]]

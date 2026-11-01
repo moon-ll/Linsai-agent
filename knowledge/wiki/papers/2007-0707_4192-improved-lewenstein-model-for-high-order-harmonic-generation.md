@@ -2,9 +2,9 @@
 title: "2007-0707_4192-improved-lewenstein-model-for-high-order-harmonic-generation"
 type: "papers"
 created: "2026-08-29T15:11:23Z"
-updated: "2026-10-25T18:56:56Z"
+updated: "2026-10-31T11:39:49Z"
 tags: []
-related: ["Corkum", "TDSE", "三步模型", "交变磁体", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "Lewenstein", "TDSE", "三步模型", "交变磁体", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2007-0707.4192-improved-lewenstein-model-for-high-order-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,6 +109,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[Corkum]]
+- [[Lewenstein]]
 - [[TDSE]]
 - [[三步模型]]
 - [[交变磁体]]

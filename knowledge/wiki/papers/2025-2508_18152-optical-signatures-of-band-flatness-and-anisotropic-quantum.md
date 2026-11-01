@@ -2,9 +2,9 @@
 title: "2025-2508_18152-optical-signatures-of-band-flatness-and-anisotropic-quantum"
 type: "papers"
 created: "2026-09-26T15:20:59Z"
-updated: "2026-10-24T10:58:18Z"
+updated: "2026-10-31T11:46:11Z"
 tags: []
-related: ["Berry 曲率", "arpes", "general-mos2-20260905", "pump-probe", "quantum metric", "反常霍尔效应", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量"]
+related: ["Berry", "Berry 曲率", "Chiu", "arpes", "general-mos2-20260905", "pump-probe", "quantum metric", "反常霍尔效应", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量"]
 source_raw: "2025-2508.18152-optical-signatures-of-band-flatness-and-anisotropic-quantum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,7 +102,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Chiu]]
 - [[arpes]]
 - [[general-mos2-20260905]]
 - [[pump-probe]]

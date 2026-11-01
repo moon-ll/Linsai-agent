@@ -2,9 +2,9 @@
 title: "CrX2双层中低滑动铁电势垒与堆叠不敏感电子结构——弱层间耦合的作用"
 type: "papers"
 created: "2026-09-28T10:50:24Z"
-updated: "2026-10-26T10:57:59Z"
+updated: "2026-10-31T11:47:49Z"
 tags: ["铁电", "二维材料", "CrX2", "滑动铁电", "层间耦合", "DFT", "范德华异质结"]
-related: ["MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "层间耦合", "弱层间耦合", "强场电离", "强场超快", "强场超快光学", "滑动铁电", "自旋劈裂", "轨道杂化", "非线性光学"]
+related: ["Berry", "MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "层间耦合", "弱层间耦合", "强场电离", "强场超快", "强场超快光学", "滑动铁电", "自旋劈裂", "轨道杂化", "非线性光学"]
 source_raw: "2025-acs.jpcc.5c04939-low-ferroelectric-switching-barriers-and-stacking-insensitiv.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -72,6 +72,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[MnPS3]]
 - [[Rashba效应]]
 - [[general-berry-mnps3-rashba-20260816]]

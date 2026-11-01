@@ -2,9 +2,9 @@
 title: "The Quantum Split-Step Fourier Algorithm for Nonlinear Optical Waveguides — 论文精读"
 type: "papers"
 created: "2026-08-28T11:36:33Z"
-updated: "2026-10-25T19:03:58Z"
+updated: "2026-10-31T12:59:12Z"
 tags: ["量子光学", "分步傅里叶", "NLSE", "Bogoliubov变换", "压缩光", "超连续谱", "量子涨落", "强场超快"]
-related: ["Bogoliubov transformation", "HHG quantum optics", "Williamson decomposition", "general-bsv-driven-hhg-quantum-20260726", "multimode squeezing", "nonlinear Schrödinger equation", "split-step Fourier method", "协方差矩阵", "强场超快"]
+related: ["Bogoliubov transformation", "HHG quantum optics", "Han", "Williamson decomposition", "general-bsv-driven-hhg-quantum-20260726", "multimode squeezing", "nonlinear Schrödinger equation", "split-step Fourier method", "协方差矩阵", "强场超快"]
 source_raw: "2026-2606.24643-the-quantum-split-step-fourier-algorithm-for-nonlinear-optic.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -87,6 +87,7 @@ has_fulltext: true
 
 - [[Bogoliubov transformation]]
 - [[HHG quantum optics]]
+- [[Han]]
 - [[Williamson decomposition]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[multimode squeezing]]

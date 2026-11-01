@@ -2,9 +2,9 @@
 title: "非晶固体中的高次谐波产生（High-harmonic generation in amorphous solids）"
 type: "papers"
 created: "2026-10-23T04:50:56Z"
-updated: "2026-10-25T18:57:08Z"
+updated: "2026-10-31T11:40:06Z"
 tags: ["强场超快光学", "高次谐波产生", "非晶固体", "无序材料"]
-related: ["1705.07854", "强场超快", "强场超快光学", "强场驱动", "长程周期性", "非晶固体", "高次谐波产生"]
+related: ["1705.07854", "Ghimire", "general-ssh-weyl-20260920", "强场超快", "强场超快光学", "强场驱动", "长程周期性", "非晶固体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2017-1705.07854-high-harmonic-generation-in-amorphous-solids.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -77,10 +77,13 @@ merged_from: ["wiki/papers/1705.07854.md"]
 ## 关联概念
 
 - [[1705.07854]]
+- [[Ghimire]]
+- [[general-ssh-weyl-20260920]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
 - [[长程周期性]]
 - [[非晶固体]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

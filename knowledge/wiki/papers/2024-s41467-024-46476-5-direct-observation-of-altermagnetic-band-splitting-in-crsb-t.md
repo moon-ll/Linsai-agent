@@ -2,9 +2,9 @@
 title: "2024-s41467-024-46476-5-direct-observation-of-altermagnetic-band-splitting-in-crsb-t"
 type: "papers"
 created: "2026-09-26T21:32:24Z"
-updated: "2026-10-26T10:57:00Z"
+updated: "2026-10-31T11:43:46Z"
 tags: []
-related: ["CrSb", "arpes", "general-new-idea-20260822", "强场超快", "自旋劈裂", "超快自旋动力学"]
+related: ["CrSb", "arpes", "general-new-idea-20260822", "Šmejkal 等人", "强场超快", "强场超快光学", "自旋劈裂", "超快自旋动力学"]
 source_raw: "2024-s41467-024-46476-5-direct-observation-of-altermagnetic-band-splitting-in-crsb-t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,7 +84,9 @@ digest_level: "abstract"
 - [[CrSb]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
+- [[Šmejkal 等人]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋劈裂]]
 - [[超快自旋动力学]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "光-物质相互作用中时间反演对称性破缺的后果：Berry曲率、量子度量和非绝热运动"
 type: "papers"
 created: "2026-09-29T10:53:14Z"
-updated: "2026-10-26T04:56:50Z"
+updated: "2026-10-31T11:40:34Z"
 tags: ["时间反演对称性破缺", "Berry曲率", "量子度量", "二阶光学响应", "非绝热动力学", "强场超快"]
-related: ["Berry 曲率", "Berry曲率", "key-transient-quantum-phase-optical-20260726", "quantum metric", "光-物质耦合", "反局域化", "强场超快", "强场驱动", "时间反演对称性破缺", "瞬态量子相干", "量子度量张量"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "key-transient-quantum-phase-optical-20260726", "quantum metric", "光-物质耦合", "反局域化", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "瞬态量子相干", "量子度量张量"]
 source_raw: "2020-PhysRevResearch.2.033100-consequences-of-time-reversal-symmetry-breaking-in-the-light.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -104,6 +104,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[key-transient-quantum-phase-optical-20260726]]
@@ -111,6 +112,7 @@ review_status: "pending"
 - [[光-物质耦合]]
 - [[反局域化]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[时间反演对称性破缺]]
 - [[瞬态量子相干]]

@@ -2,9 +2,9 @@
 title: "氦中 shake-up 电离的角分辨时间延迟"
 type: "papers"
 created: "2026-10-29T10:50:45Z"
-updated: "2026-10-29T18:56:07Z"
+updated: "2026-10-31T11:40:28Z"
 tags: ["强场超快光学", "阿秒物理", "RABBITT", "�原子", "shake-up电离"]
-related: ["IR强场", "RABBIT", "RABBITT", "光电子—束缚电子偶极耦合", "强场超快", "时间延迟可加性", "角分辨RABBITT", "角分辨时间延迟", "阿秒延迟测量", "阿秒脉冲串"]
+related: ["IR强场", "RABBIT", "RABBITT", "光电子—束缚电子偶极耦合", "强场超快", "强场超快光学", "时间延迟可加性", "角分辨RABBITT", "角分辨时间延迟", "阿秒延迟测量", "阿秒脉冲串"]
 source_raw: "2020-2005.12654-angle-resolved-time-delays-for-shake-up-ionization-of-helium.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -107,6 +107,7 @@ review_status: "pending"
 - [[RABBITT]]
 - [[光电子—束缚电子偶极耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[时间延迟可加性]]
 - [[角分辨RABBITT]]
 - [[角分辨时间延迟]]

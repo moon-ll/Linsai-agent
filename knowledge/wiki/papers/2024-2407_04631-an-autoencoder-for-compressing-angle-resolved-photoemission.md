@@ -2,9 +2,9 @@
 title: "ARPESNet：用自编码器压缩角分辨光电子能谱数据"
 type: "papers"
 created: "2026-10-13T18:50:52Z"
-updated: "2026-10-13T18:52:56Z"
+updated: "2026-10-31T11:42:33Z"
 tags: ["ARPES", "自编码器", "数据压缩", "k-means聚类", "深度学习", "光谱数据处理"]
-related: ["DCT压缩基线", "arpes", "general-mos2-20260905", "强场超快", "强场超快光谱", "拓扑绝缘体", "自编码器数据压缩", "角分辨光电子能谱"]
+related: ["DCT压缩基线", "arpes", "general-mos2-20260905", "强场超快", "强场超快光学", "强场超快光谱", "拓扑绝缘体", "自编码器数据压缩", "角分辨光电子能谱"]
 source_raw: "2024-2407.04631-an-autoencoder-for-compressing-angle-resolved-photoemission.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -56,18 +56,6 @@ review_status: "pending"
 - arXiv: 2407.04631
 - 摘要原文（来自原始材料）："ARPESNet自编码器用于ARPES数据高效压缩与k-means聚类分析，在高压缩比下保持聚类质量优于DCT基线"
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[DCT压缩基线]]
-- [[arpes]]
-- [[general-mos2-20260905]]
-- [[强场超快]]
-- [[强场超快光谱]]
-- [[拓扑绝缘体]]
-- [[自编码器数据压缩]]
-- [[角分辨光电子能谱]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +75,17 @@ review_status: "pending"
 **适用边界**：摘要级来源（极短），架构（卷积/Transformer/MLP）、瓶颈维度、损失函数、训练数据规模与来源均未给出；低压缩比下 DCT 是否已够用未比较；聚类质量度量（轮廓系数/ARI）与物理相对应性未披露；跨材料泛化性与 PCA/t-SNE/UMAP 对比缺失。
 **代表作**：Steinn Ymir Agustsson et al., arXiv:2407.04631 (2024), ARPESNet: an autoencoder for compressing angle-resolved photoemission spectroscopy data
 *方法卡回补 2026-10-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[DCT压缩基线]]
+- [[arpes]]
+- [[general-mos2-20260905]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场超快光谱]]
+- [[拓扑绝缘体]]
+- [[自编码器数据压缩]]
+- [[角分辨光电子能谱]]
+<!-- /linsai-wikilinks -->

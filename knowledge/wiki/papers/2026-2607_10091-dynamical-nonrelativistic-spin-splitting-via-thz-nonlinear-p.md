@@ -2,9 +2,9 @@
 title: "2026-2607_10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p"
 type: "papers"
 created: "2026-09-26T20:44:31Z"
-updated: "2026-10-26T10:58:51Z"
+updated: "2026-10-31T12:59:27Z"
 tags: []
-related: ["2607.10091", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "密度泛函微扰理论", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
+related: ["2607.10091", "Berry", "Berry 曲率", "MnPS3", "Wang", "general-berry-mnps3-rashba-20260816", "交变磁性（altermagnetism）", "密度泛函微扰理论", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2026-2607.10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -157,11 +157,15 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2607.10091]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
+- [[Wang]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁性（altermagnetism）]]
 - [[密度泛函微扰理论]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[量子几何]]

@@ -2,9 +2,9 @@
 title: "Spin Current Generation Controlled by the Néel State in a Compensated Ferrimagnet"
 type: "papers"
 created: "2026-10-25T10:53:48Z"
-updated: "2026-10-26T10:57:30Z"
+updated: "2026-10-31T11:45:46Z"
 tags: ["补偿亚铁磁", "Néel态", "自旋Seebeck效应", "自旋泵浦", "自旋流", "强场超快光学"]
-related: ["Néel态切换", "光学控制磁性态", "各向同性自旋劈裂", "强场超快", "自旋Seebeck效应", "自旋劈裂", "自旋泵浦", "补偿亚铁磁/正常金属结"]
+related: ["Néel态切换", "光学控制磁性态", "各向同性自旋劈裂", "强场超快", "强场超快光学", "自旋Seebeck效应", "自旋劈裂", "自旋泵浦", "补偿亚铁磁/正常金属结"]
 source_raw: "2025-2507.05618-spin-current-generation-controlled-by-the-néel-state-in-a-co.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -48,6 +48,7 @@ review_status: "pending"
 - [[光学控制磁性态]]
 - [[各向同性自旋劈裂]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋Seebeck效应]]
 - [[自旋劈裂]]
 - [[自旋泵浦]]

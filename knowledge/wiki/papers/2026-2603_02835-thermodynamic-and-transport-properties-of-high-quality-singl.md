@@ -2,9 +2,9 @@
 title: "2026-2603_02835-thermodynamic-and-transport-properties-of-high-quality-singl"
 type: "papers"
 created: "2026-08-29T09:18:31Z"
-updated: "2026-10-26T10:58:18Z"
+updated: "2026-10-31T11:49:10Z"
 tags: []
-related: ["2603.02835", "Berry 曲率", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
+related: ["2603.02835", "Berry", "Berry 曲率", "CrSb", "Han", "Ikeda", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2603.02835-thermodynamic-and-transport-properties-of-high-quality-singl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -167,11 +167,15 @@ CrSb 是一种高性能交变磁体（altermagnet），理论预测其具有巨�
 ## 关联概念
 
 - [[2603.02835]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
+- [[Han]]
+- [[Ikeda]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[范德华异质结]]

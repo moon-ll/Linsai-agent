@@ -2,9 +2,9 @@
 title: "晶体固体中保持多尺度动力学对称性的高次谐波自旋—轨道角动量生成"
 type: "papers"
 created: "2026-10-24T04:51:58Z"
-updated: "2026-10-25T18:59:21Z"
+updated: "2026-10-31T11:43:38Z"
 tags: ["强场超快光学", "固态高次谐波", "轨道角动量", "自旋—轨道耦合", "晶体对称性", "动力学对称性"]
-related: ["BSV-driven HHG", "BSV驱动HHG", "固态HHG", "固态高次谐波", "多尺度动力学对称性", "强场超快", "自旋—轨道角动量调控", "贝塞尔涡旋光", "高次谐波产生"]
+related: ["BSV-driven HHG", "BSV驱动HHG", "固态HHG", "固态高次谐波", "多尺度动力学对称性", "强场超快", "强场超快光学", "自旋—轨道角动量调控", "贝塞尔涡旋光", "高次谐波产生"]
 source_raw: "2024-2606.07921-high-harmonic-spin-orbit-angular-momentum-generation-in-crys.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -97,6 +97,7 @@ review_status: "pending"
 - [[固态高次谐波]]
 - [[多尺度动力学对称性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋—轨道角动量调控]]
 - [[贝塞尔涡旋光]]
 - [[高次谐波产生]]

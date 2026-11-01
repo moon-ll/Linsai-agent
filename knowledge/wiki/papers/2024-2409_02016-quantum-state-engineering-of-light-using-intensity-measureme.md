@@ -1,22 +1,16 @@
 ---
-
-
 title: "用强度测量与后选择实现光的量子态工程"
 type: "papers"
 created: "2026-08-28T11:28:00Z"
-updated: "2026-09-26T04:58:17Z"
+updated: "2026-10-31T11:42:56Z"
 tags: ["量子态工程", "猫态", "后选择", "强场物理", "量子光", "光强测量"]
-related: ["BSV-driven HHG", "general-bsv-driven-hhg-quantum-20260726", "光学猫态制备", "后选择测量", "强场超快", "强场量子光学"]
+related: ["BSV-driven HHG", "Lewenstein", "Stammer", "general-bsv-driven-hhg-quantum-20260726", "光学猫态制备", "后选择测量", "强场超快", "强场量子光学"]
 source_raw: "2024-2409.02016-quantum-state-engineering-of-light-using-intensity-measureme.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 用强度测量与后选择实现光的量子态工程
@@ -61,16 +55,6 @@ review_status: "pending"
 - 项目归属：NSFC-强场超快
 - 蒸馏时间：2026-08-28T11:28:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV-driven HHG]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[光学猫态制备]]
-- [[后选择测量]]
-- [[强场超快]]
-- [[强场量子光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +65,16 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（73 行，无研究方法节、无摘要正文与 DOI），具体测量方案、重构算法与验证体系均未给出；不虚构参数。
 **代表作**：待补全原始出处后精读更新
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-driven HHG]]
+- [[Lewenstein]]
+- [[Stammer]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[光学猫态制备]]
+- [[后选择测量]]
+- [[强场超快]]
+- [[强场量子光学]]
+<!-- /linsai-wikilinks -->

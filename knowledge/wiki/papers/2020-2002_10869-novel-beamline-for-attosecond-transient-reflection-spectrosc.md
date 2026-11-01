@@ -2,9 +2,9 @@
 title: "2020-2002_10869-novel-beamline-for-attosecond-transient-reflection-spectrosc"
 type: "papers"
 created: "2026-08-29T11:57:02Z"
-updated: "2026-10-25T18:57:19Z"
+updated: "2026-10-31T05:34:39Z"
 tags: []
-related: ["CEP稳定", "FROG", "RABBIT", "RABBITT", "强场驱动", "相干声子", "量子几何", "阿秒科学"]
+related: ["CEP稳定", "FROG", "PLAN", "RABBIT", "RABBITT", "强场驱动", "相干声子", "量子几何", "阿秒科学"]
 source_raw: "2020-2002.10869-novel-beamline-for-attosecond-transient-reflection-spectrosc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,6 +115,7 @@ digest_level: "fulltext"
 
 - [[CEP稳定]]
 - [[FROG]]
+- [[PLAN]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[强场驱动]]

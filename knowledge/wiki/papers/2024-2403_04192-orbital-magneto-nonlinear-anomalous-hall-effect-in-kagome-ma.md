@@ -2,9 +2,9 @@
 title: "2024-2403_04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma"
 type: "papers"
 created: "2026-09-26T11:32:34Z"
-updated: "2026-10-25T18:58:10Z"
+updated: "2026-10-31T11:41:57Z"
 tags: []
-related: ["2403.04192", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "反常速度", "反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性霍尔效应"]
+related: ["2403.04192", "Berry", "Berry 曲率", "Gao", "Sodemann", "Wang", "Yan", "general-quantum-geometry-inversion-20260726", "反常速度", "反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-2403.04192-orbital-magneto-nonlinear-anomalous-hall-effect-in-kagome-ma.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,7 +151,12 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2403.04192]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Gao]]
+- [[Sodemann]]
+- [[Wang]]
+- [[Yan]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[反常速度]]
 - [[反常霍尔效应]]

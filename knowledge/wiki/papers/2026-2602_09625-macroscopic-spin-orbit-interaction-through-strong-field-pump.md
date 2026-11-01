@@ -2,9 +2,9 @@
 title: "宏观自旋-轨道耦合：通过强场泵浦非均匀对齐分子集合体"
 type: "papers"
 created: "2026-10-15T18:57:41Z"
-updated: "2026-10-15T19:00:11Z"
+updated: "2026-10-31T11:48:49Z"
 tags: ["强场物理", "高次谐波", "分子对齐", "轨道角动量", "自旋-轨道耦合", "deepxiv"]
-related: ["HHG-OAM", "pump-probe", "光场自旋-轨道耦合", "分子系综强场响应", "强场分子对准", "强场超快", "莫尔超晶格"]
+related: ["Berry", "HHG-OAM", "pump-probe", "光场自旋-轨道耦合", "分子系综强场响应", "强场分子对准", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2602.09625-macroscopic-spin-orbit-interaction-through-strong-field-pump.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -56,17 +56,6 @@ review_status: "pending"
 - 关联提案：general-moire-strong-field-probe-20260726
 - 关联项目：NSFC-强场超快
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG-OAM]]
-- [[pump-probe]]
-- [[光场自旋-轨道耦合]]
-- [[分子系综强场响应]]
-- [[强场分子对准]]
-- [[强场超快]]
-- [[莫尔超晶格]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +66,16 @@ review_status: "pending"
 **适用边界**：摘要级且 abstract 为空（谐波阶数/OAM 拓扑荷/效率/对准程度均未知）；'宏观 SOC'是等效哈密顿量还是光场现象未分辨；径向对齐实现方案未知；与手性 HHG 的区别未辨明。
 **代表作**：arXiv:2602.09625
 *方法卡回补 2026-10-15*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[HHG-OAM]]
+- [[pump-probe]]
+- [[光场自旋-轨道耦合]]
+- [[分子系综强场响应]]
+- [[强场分子对准]]
+- [[强场超快]]
+- [[莫尔超晶格]]
+<!-- /linsai-wikilinks -->

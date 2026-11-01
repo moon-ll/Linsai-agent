@@ -2,9 +2,9 @@
 title: "2026-2606_31684-strain-tunable-harmonic-responses-in-valley-polari"
 type: "papers"
 created: "2026-08-29T17:54:04Z"
-updated: "2026-10-25T19:04:03Z"
+updated: "2026-10-31T12:59:27Z"
 tags: []
-related: ["Berry 曲率", "二次谐波产生", "层间耦合", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
+related: ["Berry", "Berry 曲率", "二次谐波产生", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2606.31684-strain-tunable-harmonic-responses-in-valley-polari.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -159,10 +159,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[二次谐波产生]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[能谷极化]]
 - [[能谷电子学]]

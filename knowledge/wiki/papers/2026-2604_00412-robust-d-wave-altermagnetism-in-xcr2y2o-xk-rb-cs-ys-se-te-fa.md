@@ -2,9 +2,9 @@
 title: "2026-2604_00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa"
 type: "papers"
 created: "2026-09-26T21:33:59Z"
-updated: "2026-10-26T10:58:23Z"
+updated: "2026-10-31T11:49:33Z"
 tags: []
-related: ["arpes", "交变磁体", "层间耦合", "强场超快", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规"]
+related: ["arpes", "交变磁体", "交变磁性（altermagnetism）", "层间耦合", "强场超快", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2026-2604.00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -111,6 +111,7 @@ digest_level: "fulltext"
 
 - [[arpes]]
 - [[交变磁体]]
+- [[交变磁性（altermagnetism）]]
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场驱动]]

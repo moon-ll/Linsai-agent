@@ -2,9 +2,9 @@
 title: "2026-2410_06032-formation-and-controlling-of-optical-hopfions-in-h"
 type: "papers"
 created: "2026-08-29T17:56:20Z"
-updated: "2026-10-24T10:59:16Z"
+updated: "2026-10-31T11:48:10Z"
 tags: []
-related: ["2410.06032", "Berry 曲率", "Formation and Controlling of Optical Hopfions in High Harmonic Generation", "光波电子学", "强场驱动", "能谷电子学", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2410.06032", "Berry", "Berry 曲率", "Formation and Controlling of Optical Hopfions in High Harmonic Generation", "光波电子学", "强场驱动", "能谷电子学", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2410.06032-formation-and-controlling-of-optical-hopfions-in-h.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -178,6 +178,7 @@ merged_from: ["wiki/papers/2410.06032.md"]
 ## 关联概念
 
 - [[2410.06032]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Formation and Controlling of Optical Hopfions in High Harmonic Generation]]
 - [[光波电子学]]

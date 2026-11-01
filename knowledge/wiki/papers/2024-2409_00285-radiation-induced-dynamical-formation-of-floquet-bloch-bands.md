@@ -2,9 +2,9 @@
 title: "辐射诱导的Floquet-Bloch带在Dirac哈密顿量中的动力学形成"
 type: "papers"
 created: "2026-09-29T18:50:11Z"
-updated: "2026-10-24T10:56:42Z"
+updated: "2026-10-31T11:42:55Z"
 tags: ["Floquet物理", "Dirac材料", "TR-ARPES", "强场超快", "拓扑表面态", "非周期驱动"]
-related: ["Bi2Se3拓扑表面态", "Dirac哈密顿量", "Floquet-Bloch带", "arpes", "key-transient-quantum-phase-optical-20260726", "t-t'方法", "强场泵浦-探测", "强场超快", "强场驱动", "强场高次谐波", "拓扑绝缘体", "拓扑表面态", "时间分辨ARPES", "瞬态量子相变", "高次谐波产生"]
+related: ["Bi2Se3拓扑表面态", "Dirac哈密顿量", "Floquet-Bloch带", "arpes", "key-transient-quantum-phase-optical-20260726", "t-t'方法", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "拓扑绝缘体", "拓扑表面态", "时间分辨ARPES", "瞬态量子相变", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.00285-radiation-induced-dynamical-formation-of-floquet-bloch-bands.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -75,6 +75,7 @@ review_status: "pending"
 - [[t-t'方法]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[强场高次谐波]]
 - [[拓扑绝缘体]]
@@ -82,4 +83,5 @@ review_status: "pending"
 - [[时间分辨ARPES]]
 - [[瞬态量子相变]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

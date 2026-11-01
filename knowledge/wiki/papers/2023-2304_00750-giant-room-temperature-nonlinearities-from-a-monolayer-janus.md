@@ -2,9 +2,9 @@
 title: "2023-2304_00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus"
 type: "papers"
 created: "2026-08-29T09:37:40Z"
-updated: "2026-10-25T18:57:47Z"
+updated: "2026-10-31T11:41:11Z"
 tags: []
-related: ["Berry 曲率", "Berry曲率", "Wannier函数", "Weyl半金属", "二次谐波产生", "光波电子学", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "Wannier函数", "Weyl半金属", "二次谐波产生", "光波电子学", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2023-2304.00750-giant-room-temperature-nonlinearities-from-a-monolayer-janus.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,6 +95,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Wannier函数]]
@@ -103,6 +104,7 @@ digest_level: "fulltext"
 - [[光波电子学]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[量子几何]]

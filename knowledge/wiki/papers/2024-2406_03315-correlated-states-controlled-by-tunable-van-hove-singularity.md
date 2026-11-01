@@ -2,9 +2,9 @@
 title: "可调范霍夫奇点控制的莫尔 WSe₂ 关联电子态"
 type: "papers"
 created: "2026-10-25T12:09:44Z"
-updated: "2026-10-25T18:58:29Z"
+updated: "2026-10-31T11:42:25Z"
 tags: ["莫尔材料", "范霍夫奇点", "关联电子态", "Stoner铁磁性", "Chern绝缘体", "强场超快光学"]
-related: ["Chern绝缘体", "Stoner铁磁体", "强场光学", "强场超快", "范霍夫奇点穿越费米面", "莫尔填充"]
+related: ["Chern绝缘体", "Stoner铁磁体", "强场光学", "强场超快", "强场超快光学", "范霍夫奇点穿越费米面", "莫尔填充"]
 source_raw: "2024-2406.03315-correlated-states-controlled-by-tunable-van-hove-singularity.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -90,6 +90,7 @@ review_status: "pending"
 - [[Stoner铁磁体]]
 - [[强场光学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[范霍夫奇点穿越费米面]]
 - [[莫尔填充]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2508_17240-tunable-valley-polarization-and-anomalous-hall-eff"
 type: "papers"
 created: "2026-08-29T18:07:52Z"
-updated: "2026-10-25T19:02:24Z"
+updated: "2026-10-31T11:48:25Z"
 tags: []
-related: ["Berry 曲率", "位移电流", "反常速度", "反常霍尔效应", "强场泵浦-探测", "强场驱动", "莫尔超晶格", "谷极化", "贝里联络", "量子几何", "量子输运", "非线性光学"]
+related: ["Berry", "Berry 曲率", "位移电流", "反常速度", "反常霍尔效应", "强场泵浦-探测", "强场驱动", "莫尔超晶格", "谷极化", "贝里联络", "量子几何", "量子输运", "非线性光学"]
 source_raw: "2026-2508.17240-tunable-valley-polarization-and-anomalous-hall-eff.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -187,6 +187,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[位移电流]]
 - [[反常速度]]

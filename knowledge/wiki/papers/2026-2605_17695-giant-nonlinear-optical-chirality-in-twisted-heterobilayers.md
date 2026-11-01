@@ -2,9 +2,9 @@
 title: "2026-2605_17695-giant-nonlinear-optical-chirality-in-twisted-heterobilayers"
 type: "papers"
 created: "2026-08-29T10:36:00Z"
-updated: "2026-10-26T04:58:30Z"
+updated: "2026-10-31T11:50:14Z"
 tags: []
-related: ["Berry 曲率", "圆二色性", "层间耦合", "强场超快", "强场驱动", "范德华异质结", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Aversa", "Berry", "Berry 曲率", "Sipe", "圆二色性", "层间耦合", "强场超快", "强场驱动", "范德华异质结", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.17695-giant-nonlinear-optical-chirality-in-twisted-heterobilayers.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -173,7 +173,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Aversa]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Sipe]]
 - [[圆二色性]]
 - [[层间耦合]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "Severi-Brauer方案上的量子纠缠几何：Azumaya代数的子系统约化"
 type: "papers"
 created: "2026-10-07T10:51:00Z"
-updated: "2026-10-24T10:59:35Z"
+updated: "2026-10-31T11:48:39Z"
 tags: ["algebraic-geometry", "quantum-entanglement", "azumaya-algebra", "severi-brauer", "deepxiv", "量子几何反演", "强场超快候选"]
-related: ["Azumaya代数", "Severi-Brauer方案", "general-quantum-geometry-inversion-20260726", "子系统约化", "强场电离", "强场超快", "量子几何", "量子几何反演", "量子纠缠几何"]
+related: ["Azumaya代数", "Berry", "Ikeda", "Severi-Brauer方案", "general-quantum-geometry-inversion-20260726", "子系统约化", "强场电离", "强场超快", "强场超快光学", "量子几何", "量子几何反演", "量子纠缠几何"]
 source_raw: "2026-2601.13764-quantum-entanglement-geometry-on-severi-brauer-schemes-subsy.md"
 growth_stage: "growing"
 confidence: 0.3
@@ -80,11 +80,14 @@ review_status: "pending"
 ## 关联概念
 
 - [[Azumaya代数]]
+- [[Berry]]
+- [[Ikeda]]
 - [[Severi-Brauer方案]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[子系统约化]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[量子几何]]
 - [[量子几何反演]]
 - [[量子纠缠几何]]

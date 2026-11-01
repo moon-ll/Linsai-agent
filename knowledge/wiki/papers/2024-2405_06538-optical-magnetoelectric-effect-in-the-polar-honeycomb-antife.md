@@ -2,9 +2,9 @@
 title: "Optical magnetoelectric effect in the polar honeycomb antiferromagnet Fe2Mo3O8"
 type: "papers"
 created: "2026-10-10T10:52:42Z"
-updated: "2026-10-25T18:58:23Z"
+updated: "2026-10-31T11:42:15Z"
 tags: ["papers", "magnetoelectric", "THz-spectroscopy", "antiferromagnet", "honeycomb-lattice", "non-reciprocal-dichroism", "single-ion-model", "deepxiv"]
-related: ["MnPS3", "MnPS3类蜂窝磁体", "TDDFT", "THz超快泵浦-探测", "pump-probe", "单离子有效哈密顿", "多铁性与磁电耦合", "强场超快", "极性反铁磁体", "贝里曲率光学", "超快磁光", "非互易方向二向色性(NMFDD)"]
+related: ["Berry", "MnPS3", "MnPS3类蜂窝磁体", "TDDFT", "THz超快泵浦-探测", "pump-probe", "单离子有效哈密顿", "多铁性与磁电耦合", "强场超快", "强场超快光学", "极性反铁磁体", "贝里曲率光学", "超快磁光", "非互易方向二向色性(NMFDD)"]
 source_raw: "2024-2405.06538-optical-magnetoelectric-effect-in-the-polar-honeycomb-antife.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -78,6 +78,7 @@ Vasin, Strinic, Schilberth et al., arXiv:2405.06538 (2024)
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[MnPS3]]
 - [[MnPS3类蜂窝磁体]]
 - [[TDDFT]]
@@ -86,6 +87,7 @@ Vasin, Strinic, Schilberth et al., arXiv:2405.06538 (2024)
 - [[单离子有效哈密顿]]
 - [[多铁性与磁电耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[极性反铁磁体]]
 - [[贝里曲率光学]]
 - [[超快磁光]]

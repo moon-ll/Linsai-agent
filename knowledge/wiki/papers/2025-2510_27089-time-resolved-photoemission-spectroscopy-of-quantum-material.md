@@ -2,9 +2,9 @@
 title: "2025-2510_27089-time-resolved-photoemission-spectroscopy-of-quantum-material"
 type: "papers"
 created: "2026-08-29T05:14:42Z"
-updated: "2026-10-24T10:58:39Z"
+updated: "2026-10-31T11:46:55Z"
 tags: []
-related: ["2510.27089", "Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics", "arpes", "general-new-idea-20260822", "光致相变", "强场驱动", "拓扑绝缘体", "电荷密度波", "相干声子", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "高次谐波产生"]
+related: ["2510.27089", "Berry", "Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics", "arpes", "general-new-idea-20260822", "光致相变", "强场驱动", "拓扑绝缘体", "电荷密度波", "相干声子", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "高次谐波产生"]
 source_raw: "2025-2510.27089-time-resolved-photoemission-spectroscopy-of-quantum-material.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -202,6 +202,7 @@ I(E,t) = ∫ D(E′) f(E′, Te, μ) G(E−E′, σ) dE′
 ## 关联概念
 
 - [[2510.27089]]
+- [[Berry]]
 - [[Time-Resolved Photoemission Spectroscopy of Quantum Materials Using High Harmonic Generation: Probing Electron-Phonon Interactions and Non-Equilibrium Dynamics]]
 - [[arpes]]
 - [[general-new-idea-20260822]]

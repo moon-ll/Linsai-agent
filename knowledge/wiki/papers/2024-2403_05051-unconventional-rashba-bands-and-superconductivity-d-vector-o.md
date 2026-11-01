@@ -2,9 +2,9 @@
 title: "Unconventional Rashba bands and superconductivity: d-vector orientation parallel or perpendicular to g-vector"
 type: "papers"
 created: "2026-10-27T10:55:23Z"
-updated: "2026-10-27T10:56:28Z"
+updated: "2026-10-31T11:41:58Z"
 tags: ["Rashba能带", "三重态配对", "拓扑超导", "手性p波", "强场超快光学"]
-related: ["Berry 曲率", "Berry曲率", "MnPS3", "Rashba自旋–轨道耦合", "d–g矢量取向", "强场超快", "自旋泵浦", "非常规超导", "非平衡超导", "非线性光学"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "MnPS3", "Rashba自旋–轨道耦合", "d–g矢量取向", "强场超快", "强场超快光学", "自旋泵浦", "非常规超导", "非平衡超导", "非线性光学"]
 source_raw: "2024-2403.05051-unconventional-rashba-bands-and-superconductivity-d-vector-o.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -107,20 +107,6 @@ review_status: "pending"
 
 - 原始材料：2024-2403.05051-unconventional-rashba-bands-and-superconductivity
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry 曲率]]
-- [[Berry曲率]]
-- [[MnPS3]]
-- [[Rashba自旋–轨道耦合]]
-- [[d–g矢量取向]]
-- [[强场超快]]
-- [[自旋泵浦]]
-- [[非常规超导]]
-- [[非平衡超导]]
-- [[非线性光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -131,3 +117,20 @@ review_status: "pending"
 **适用边界**：摘要级：非常规 Rashba 模型形式/配对相互作用选择规则未给；拓扑态稳定性与相图缺失；d-g 两取向与拓扑不变量/手性的对应未澄清；平衡态结论不等同于强场非平衡响应；MnPS₃ 仅概念关联无具体计算（无 PDF）。
 **代表作**：Unconventional Rashba bands and superconductivity: d-vector orientation parallel or perpendicular to g-vector, arXiv:2403.05051
 *方法卡回补 2026-10-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[MnPS3]]
+- [[Rashba自旋–轨道耦合]]
+- [[d–g矢量取向]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[自旋泵浦]]
+- [[非常规超导]]
+- [[非平衡超导]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "压磁诱导交变磁体对称性破缺的光谱指示器"
 type: "papers"
 created: "2026-08-28T12:01:58Z"
-updated: "2026-10-25T19:02:53Z"
+updated: "2026-10-31T11:49:14Z"
 tags: ["交变磁体", "压磁效应", "对称性破缺", "X射线吸收谱", "多极展开", "强场超快", "光谱指示器"]
-related: ["altermagnet序参量", "arpes", "g-wave磁序", "general-new-idea-20260822", "交变磁体", "多极矩展开", "强场超快", "强场驱动", "强场驱动的对称性破缺", "泵浦-探测磁二色性", "自由电子激光", "超快磁光", "超快磁光光谱", "非线性霍尔效应"]
+related: ["altermagnet序参量", "arpes", "g-wave磁序", "general-new-idea-20260822", "交变磁体", "多极矩展开", "强场超快", "强场超快光学", "强场驱动", "强场驱动的对称性破缺", "泵浦-探测磁二色性", "自由电子激光", "超快磁光", "超快磁光光谱", "非线性霍尔效应"]
 source_raw: "2026-2603.09074-spectral-indicators-of-piezomagnetically-induced-symmetry-br.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -90,6 +90,7 @@ has_fulltext: true
 - [[交变磁体]]
 - [[多极矩展开]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[强场驱动的对称性破缺]]
 - [[泵浦-探测磁二色性]]

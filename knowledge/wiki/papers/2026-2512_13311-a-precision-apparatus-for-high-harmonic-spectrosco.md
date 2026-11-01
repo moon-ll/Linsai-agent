@@ -2,9 +2,9 @@
 title: "2026-2512_13311-a-precision-apparatus-for-high-harmonic-spectrosco"
 type: "papers"
 created: "2026-08-29T16:36:49Z"
-updated: "2026-10-25T19:02:27Z"
+updated: "2026-10-31T11:48:31Z"
 tags: []
-related: ["2512.13311", "2608.20306", "Berry 曲率", "FROG", "Krausz", "TDDFT", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "层间耦合", "强场驱动", "拓扑绝缘体", "相干控制", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "高次谐波产生"]
+related: ["2512.13311", "2608.20306", "Berry", "Berry 曲率", "FROG", "Ghimire", "Ghimire 等人", "Han", "Krausz", "Luu", "TDDFT", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "层间耦合", "强场驱动", "拓扑绝缘体", "相干控制", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2026-2512.13311-a-precision-apparatus-for-high-harmonic-spectrosco.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -255,9 +255,14 @@ Gap: 固体 HHG 已被证明能编码带结构、多带耦合、Berry 曲率与�
 
 - [[2512.13311]]
 - [[2608.20306]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[FROG]]
+- [[Ghimire]]
+- [[Ghimire 等人]]
+- [[Han]]
 - [[Krausz]]
+- [[Luu]]
 - [[TDDFT]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[固体高次谐波]]

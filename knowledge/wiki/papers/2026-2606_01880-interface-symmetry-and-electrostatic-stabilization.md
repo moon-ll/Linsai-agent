@@ -2,9 +2,9 @@
 title: "2026-2606_01880-interface-symmetry-and-electrostatic-stabilization"
 type: "papers"
 created: "2026-08-29T17:55:38Z"
-updated: "2026-10-26T10:58:37Z"
+updated: "2026-10-31T11:50:35Z"
 tags: []
-related: ["Berry 曲率", "Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics", "Rashba自旋劈裂", "TMD异质结", "位移电流", "密度泛函微扰理论", "层间耦合", "强场超快", "强场驱动", "时间反演对称性破缺", "能谷极化", "自旋劈裂", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "非线性光学"]
+related: ["Berry", "Berry 曲率", "Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics", "Rashba自旋劈裂", "TMD异质结", "位移电流", "密度泛函微扰理论", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "能谷极化", "自旋劈裂", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "非线性光学"]
 source_raw: "2026-2606.01880-interface-symmetry-and-electrostatic-stabilization.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,6 +177,7 @@ Janus MoSSe/WSSe异质双层为林赛固体HHG研究提供了极具前景的新�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Interface Symmetry and Electrostatic Stabilization of Strain-Resilient Janus Heterobilayers for Flexible Piezotronics]]
 - [[Rashba自旋劈裂]]
@@ -185,6 +186,7 @@ Janus MoSSe/WSSe异质双层为林赛固体HHG研究提供了极具前景的新�
 - [[密度泛函微扰理论]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[时间反演对称性破缺]]
 - [[能谷极化]]

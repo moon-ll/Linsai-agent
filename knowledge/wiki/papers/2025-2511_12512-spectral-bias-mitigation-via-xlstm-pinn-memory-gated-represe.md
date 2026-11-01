@@ -2,9 +2,9 @@
 title: "xLSTM-PINN 通过记忆门控缓解频谱偏差：面向物理信息学习的记忆门控表征精炼"
 type: "papers"
 created: "2026-09-24T04:50:46Z"
-updated: "2026-10-25T19:01:30Z"
+updated: "2026-10-31T11:47:08Z"
 tags: ["PINN", "xLSTM", "频谱偏差", "深度学习", "物理信息神经网络"]
-related: ["2511.12512", "Berry曲率", "TDSE", "general-quantum-geometry-inversion-20260726", "xLSTM", "强场电离", "强场超快", "物理信息神经网络", "物理信息神经网络（PINN）", "记忆门控", "量子几何", "量子几何反演", "量子度规", "阿秒瞬态吸收", "频谱偏差", "高次谐波产生", "高次谐波产生（HHG）", "高频分量学习"]
+related: ["2511.12512", "Berry", "Berry曲率", "TDSE", "general-quantum-geometry-inversion-20260726", "xLSTM", "强场电离", "强场超快", "物理信息神经网络", "物理信息神经网络（PINN）", "记忆门控", "量子几何", "量子几何反演", "量子度规", "阿秒瞬态吸收", "频谱偏差", "高次谐波产生", "高次谐波产生（HHG）", "高频分量学习"]
 source_raw: "2025-2511.12512-spectral-bias-mitigation-via-xlstm-pinn-memory-gated-represe.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -129,6 +129,7 @@ PINN（Raissi et al. 2019）将物理方程嵌入损失函数后，训练过程�
 ## 关联概念
 
 - [[2511.12512]]
+- [[Berry]]
 - [[Berry曲率]]
 - [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]

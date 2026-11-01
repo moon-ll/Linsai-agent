@@ -20,7 +20,7 @@ import json
 import os
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List, Set, Tuple
 
 import common as _cms
 from paths import GRAPH_PATH, ALIASES_PATH
@@ -216,6 +216,80 @@ def add_graph_edge(from_node: str, to_node: str, relation: str = "related") -> N
         if not exists:
             graph["edges"].append({"from": from_node, "to": to_node, "relation": relation})
             _save_graph(graph)
+
+
+def update_graph_nodes_batch(nodes: List[Tuple[str, str, str, str]]) -> int:
+    """批量更新知识图谱节点（v7.2.75）。
+
+    与 `add_graph_edges_batch` 同理：`update_graph_node` 每次都要读全量
+    5.1MB graph.json 再原子写回（实测 0.085s/次），批量补边 758 页时
+    就是 758 次全量重写。
+
+    Args:
+        nodes: (title, wiki_type, path, growth_stage) 四元组序列。
+
+    Returns:
+        实际写入的节点数。
+    """
+    if not nodes:
+        return 0
+    with _graph_file_lock():
+        graph = _load_graph()
+        added = 0
+        for title, wiki_type, path, growth_stage in nodes:
+            # 与 update_graph_node 同款污染防御
+            if not isinstance(title, str) or "\\\\\\" in title or not title.strip():
+                continue
+            graph["nodes"][title] = {
+                "type": wiki_type,
+                "path": path,
+                "growth_stage": growth_stage,
+            }
+            added += 1
+        if added:
+            _save_graph(graph)
+        return added
+
+
+def add_graph_edges_batch(pairs: List[Tuple[str, str, str]]) -> int:
+    """批量添加知识图谱边（v7.2.75）。
+
+    背景：单条 `add_graph_edge` 每次都要「读全量 graph.json → 改 → 原子写
+    全量」，graph.json 已达 5.1MB / 28531 边 → 单次实测 0.085s。kb_linker
+    的 apply 路径按 related 条数逐条调用（实测 1478 条边 → 126s 纯图谱
+    写），叠加每页一次 growth-log 全量重写（10.1MB → 0.18s/页 × 758 页
+    = 136s），使 lc-kb-distill-pm 的补边阶段逼近 cron 3600s 硬超时
+    （实测 2026-10-31 18:50 档 last_status=error）。
+
+    本接口一次读入图谱 → 批量去重追加 → 一次原子写 → 一次 fsync，
+    把 N 次「读-改-写」降为 1 次。
+
+    Args:
+        pairs: (from_node, to_node, relation) 三元组序列。
+
+    Returns:
+        实际新增的边数。
+    """
+    if not pairs:
+        return 0
+    with _graph_file_lock():
+        graph = _load_graph()
+        existing = set(
+            (e.get("from"), e.get("to"), e.get("relation"))
+            for e in graph["edges"]
+        )
+        added = 0
+        for from_node, to_node, relation in pairs:
+            key = (from_node, to_node, relation)
+            if key in existing:
+                continue
+            graph["edges"].append({"from": from_node, "to": to_node,
+                                   "relation": relation})
+            existing.add(key)
+            added += 1
+        if added:
+            _save_graph(graph)
+        return added
 
 
 def get_related_concepts(title: str, depth: int = 1) -> List[Dict[str, Any]]:

@@ -2,9 +2,9 @@
 title: "2026-2607_06053-deep-learning-hamiltonian-reveals-twist-tunable-flat-bands-a"
 type: "papers"
 created: "2026-08-29T09:52:49Z"
-updated: "2026-10-26T10:58:50Z"
+updated: "2026-10-31T12:59:27Z"
 tags: []
-related: ["Berry 曲率", "TDSE", "层间耦合", "强场超快", "强场超快光谱", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里联络", "载波包络相位", "量子几何", "非线性光学"]
+related: ["Berry", "Berry 曲率", "TDSE", "层间耦合", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里联络", "载波包络相位", "量子几何", "非线性光学"]
 source_raw: "2026-2607.06053-deep-learning-hamiltonian-reveals-twist-tunable-flat-bands-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,10 +95,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[TDSE]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光谱]]
 - [[强场驱动]]
 - [[自旋劈裂]]

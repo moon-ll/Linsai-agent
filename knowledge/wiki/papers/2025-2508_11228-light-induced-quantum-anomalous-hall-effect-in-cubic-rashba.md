@@ -2,9 +2,9 @@
 title: "2025-2508_11228-light-induced-quantum-anomalous-hall-effect-in-cubic-rashba"
 type: "papers"
 created: "2026-08-29T05:41:05Z"
-updated: "2026-10-24T10:58:16Z"
+updated: "2026-10-31T11:46:05Z"
 tags: []
-related: ["Berry 曲率", "quantum metric", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "阿秒条纹相机"]
+related: ["Berry", "Berry 曲率", "quantum metric", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "阿秒条纹相机"]
 source_raw: "2025-2508.11228-light-induced-quantum-anomalous-hall-effect-in-cubic-rashba.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -118,11 +118,13 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[quantum metric]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]

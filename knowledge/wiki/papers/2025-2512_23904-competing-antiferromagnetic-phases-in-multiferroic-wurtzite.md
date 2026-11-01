@@ -2,9 +2,9 @@
 title: "竞争性反铁磁相：多铁性纤锌矿过渡金属硫族化合物"
 type: "papers"
 created: "2026-10-25T12:06:24Z"
-updated: "2026-10-26T10:57:57Z"
+updated: "2026-10-31T11:47:37Z"
 tags: ["多铁性", "反铁磁", "Altermagnetism", "强场超快光学"]
-related: ["2512.23904", "Cr 掺杂", "MnPS3", "g 波 Altermagnetism", "强场超快", "纤锌矿 MnX", "自旋劈裂", "超快磁动力学", "铁电极化切换", "非相对论自旋劈裂"]
+related: ["2512.23904", "Berry", "Cr 掺杂", "MnPS3", "g 波 Altermagnetism", "强场超快", "强场超快光学", "纤锌矿 MnX", "自旋劈裂", "超快磁动力学", "铁电极化切换", "非相对论自旋劈裂"]
 source_raw: "2025-2512.23904-competing-antiferromagnetic-phases-in-multiferroic-wurtzite.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -111,10 +111,12 @@ VASP + Quantum ESPRESSO 双代码交叉验证，PBE 泛函 + PAW（VASP）/ ONCV
 ## 关联概念
 
 - [[2512.23904]]
+- [[Berry]]
 - [[Cr 掺杂]]
 - [[MnPS3]]
 - [[g 波 Altermagnetism]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[纤锌矿 MnX]]
 - [[自旋劈裂]]
 - [[超快磁动力学]]

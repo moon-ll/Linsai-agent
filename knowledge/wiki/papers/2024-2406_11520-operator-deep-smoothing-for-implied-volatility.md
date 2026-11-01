@@ -2,9 +2,9 @@
 title: "Operator Deep Smoothing for Implied Volatility"
 type: "papers"
 created: "2026-10-20T04:50:05Z"
-updated: "2026-10-25T18:58:33Z"
+updated: "2026-10-31T11:42:29Z"
 tags: ["papers", "neural-operator", "deep-smoothing", "inverse-problem", "constraint-aware-learning"]
-related: ["2406.11520", "general-new-idea-20260822", "图神经算子(GNO)", "强场电离", "强场超快", "强场超快光学中的PDE反问题", "无套利约束", "物理约束的神经网络", "算子学习"]
+related: ["2406.11520", "general-new-idea-20260822", "图神经算子(GNO)", "强场电离", "强场超快", "强场超快光学", "强场超快光学中的PDE反问题", "无套利约束", "物理约束的神经网络", "算子学习"]
 source_raw: "2024-2406.11520-operator-deep-smoothing-for-implied-volatility.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -126,6 +126,7 @@ merged_from: ["wiki/papers/2406.11520.md"]
 - [[图神经算子(GNO)]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光学中的PDE反问题]]
 - [[无套利约束]]
 - [[物理约束的神经网络]]

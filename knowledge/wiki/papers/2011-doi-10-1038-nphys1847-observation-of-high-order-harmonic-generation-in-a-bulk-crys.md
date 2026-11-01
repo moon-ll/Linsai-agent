@@ -2,9 +2,9 @@
 title: "块体晶体中高次谐波辐射的观测"
 type: "papers"
 created: "2026-10-10T18:52:38Z"
-updated: "2026-10-25T18:57:01Z"
+updated: "2026-10-31T11:39:54Z"
 tags: ["高次谐波", "块体晶体", "Bloch振荡", "强场物理", "固体HHG", "ZnO", "PNAS级"]
-related: ["Houston函数", "Kronig-Penney模型", "Landau-Zener隧穿", "TDSE", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "半导体Bloch动力学", "固体高次谐波", "强场超快", "强场驱动", "高次谐波产生"]
+related: ["Berry", "Ghimire", "Houston函数", "Kronig-Penney模型", "Landau-Zener隧穿", "Luu", "TDSE", "Vampa", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "半导体Bloch动力学", "固体高次谐波", "强场超快", "强场驱动", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2011-doi-10-1038-nphys1847-observation-of-high-order-harmonic-generation-in-a-bulk-crys.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -83,10 +83,14 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
+- [[Ghimire]]
 - [[Houston函数]]
 - [[Kronig-Penney模型]]
 - [[Landau-Zener隧穿]]
+- [[Luu]]
 - [[TDSE]]
+- [[Vampa]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]
 - [[三步模型]]
 - [[半导体Bloch动力学]]
@@ -94,4 +98,5 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场驱动]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2603_14800-predicting-electron-phonon-coupling-and-electronic-transport"
 type: "papers"
 created: "2026-09-26T21:07:57Z"
-updated: "2026-10-25T19:02:54Z"
+updated: "2026-10-31T11:49:18Z"
 tags: []
-related: ["Berry 曲率", "Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene", "dmft", "general-moire-strong-field-probe-20260726", "quantum metric", "强关联体系", "强场超快", "强场超快探测", "强场驱动", "强场高次谐波", "量子几何"]
+related: ["Berry", "Berry 曲率", "Gao", "PLAN", "Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene", "dmft", "general-moire-strong-field-probe-20260726", "quantum metric", "强关联体系", "强场超快", "强场超快探测", "强场驱动", "强场高次谐波", "量子几何"]
 source_raw: "2026-2603.14800-predicting-electron-phonon-coupling-and-electronic-transport.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -138,7 +138,10 @@ I have sufficient information. Now I'll compose the structured notes.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Gao]]
+- [[PLAN]]
 - [[Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene]]
 - [[dmft]]
 - [[general-moire-strong-field-probe-20260726]]

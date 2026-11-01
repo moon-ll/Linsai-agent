@@ -2,9 +2,9 @@
 title: "Colossal Terahertz Magnetoresistance from Magnetic Polarons in EuZn2P2：论文精读"
 type: "papers"
 created: "2026-10-30T10:50:19Z"
-updated: "2026-10-30T10:54:51Z"
+updated: "2026-10-31T11:49:24Z"
 tags: ["磁极化子", "太赫兹磁阻", "太赫兹光谱", "强场超快光学"]
-related: ["Berry效应", "MnPS3", "Rashba效应", "太赫兹光谱探针", "强场超快", "强场超快光谱", "磁极化子磁输运"]
+related: ["Berry", "Berry效应", "MnPS3", "Rashba效应", "太赫兹光谱探针", "强场超快", "强场超快光学", "强场超快光谱", "磁极化子磁输运"]
 source_raw: "2026-2603.21423-colossal-terahertz-magnetoresistance-from-magnetic-polarons.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,17 +75,6 @@ review_status: "pending"
 - 原始材料：2026-2603.21423-colossal-terahertz-magnetoresistance-from-magnetic-polarons.md
 - 蒸馏时间：2026-10-30T10:50:19Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry效应]]
-- [[MnPS3]]
-- [[Rashba效应]]
-- [[太赫兹光谱探针]]
-- [[强场超快]]
-- [[强场超快光谱]]
-- [[磁极化子磁输运]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -102,3 +91,17 @@ review_status: "pending"
 **适用边界**：题录级：磁阻的磁场/温度/样品条件与定义基准未给；1.5 THz 是峰值还是工作点不明；磁极化子微观机制（自旋-载流子散射/局域磁序/复合准粒子）未定位；与其他磁性准粒子效应的区分待建；无 PDF/DOI。
 **代表作**：Marulanda et al., Colossal Terahertz Magnetoresistance from Magnetic Polarons in EuZn₂P₂, arXiv:2603.21423 (2026)
 *方法卡回补 2026-10-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[Berry效应]]
+- [[MnPS3]]
+- [[Rashba效应]]
+- [[太赫兹光谱探针]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场超快光谱]]
+- [[磁极化子磁输运]]
+<!-- /linsai-wikilinks -->

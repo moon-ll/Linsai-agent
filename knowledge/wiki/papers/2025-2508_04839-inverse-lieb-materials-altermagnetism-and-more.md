@@ -2,9 +2,9 @@
 title: "Inverse Lieb Materials: Altermagnetism and More"
 type: "papers"
 created: "2026-10-17T01:29:57Z"
-updated: "2026-10-26T10:57:33Z"
+updated: "2026-10-31T11:46:01Z"
 tags: ["反铁磁", "交替磁体", "Lieb格子", "DFT计算", "强场超快"]
-related: ["arpes", "general-new-idea-20260822", "交变磁体", "交替磁性", "强场超快", "自旋劈裂", "自旋电子学", "超快磁学", "逆Lieb格子"]
+related: ["arpes", "general-new-idea-20260822", "交变磁体", "交替磁性", "强场超快", "强场超快光学", "自旋劈裂", "自旋电子学", "超快磁学", "逆Lieb格子"]
 source_raw: "2025-2508.04839-inverse-lieb-materials-altermagnetism-and-more.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -76,6 +76,7 @@ review_status: "pending"
 - [[交变磁体]]
 - [[交替磁性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋劈裂]]
 - [[自旋电子学]]
 - [[超快磁学]]

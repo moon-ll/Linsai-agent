@@ -2,9 +2,9 @@
 title: "TMD双层异质结的G0W0-BSE带对齐重整化（MoSe2/WS2从II型到I型）"
 type: "papers"
 created: "2026-10-08T04:51:31Z"
-updated: "2026-10-25T18:59:43Z"
+updated: "2026-10-31T11:44:08Z"
 tags: ["TMD异质结", "MoSe2/WS2", "G0W0-BSE", "带对齐", "太阳能/光催化", "强场超快关联"]
-related: ["Berry 曲率", "TDDFT", "Type-II异质结电荷分离", "arpes", "general-mos2-20260905", "多体微扰理论", "强场超快", "强场高次谐波", "强场高次谐波产生（TMD）", "激子动力学", "阿秒瞬态吸收", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "TDDFT", "Type-II异质结电荷分离", "arpes", "general-mos2-20260905", "多体微扰理论", "强场超快", "强场高次谐波", "强场高次谐波产生（TMD）", "激子动力学", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2025-2501.08138-two-dimensional-transition-metal-dichalcogenides-based-bilay.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -74,6 +74,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[TDDFT]]
 - [[Type-II异质结电荷分离]]

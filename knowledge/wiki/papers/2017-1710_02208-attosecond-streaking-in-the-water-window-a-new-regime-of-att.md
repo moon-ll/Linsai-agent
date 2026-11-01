@@ -2,9 +2,9 @@
 title: "2017-1710_02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att"
 type: "papers"
 created: "2026-08-29T16:44:59Z"
-updated: "2026-10-24T10:55:31Z"
+updated: "2026-10-31T11:40:08Z"
 tags: []
-related: ["1710.02208", "FROG", "general-attosecond-streaking-20260822", "三步模型", "强场驱动", "相位匹配", "量子几何", "阿秒科学", "高次谐波产生"]
+related: ["1710.02208", "FROG", "Han", "general-attosecond-streaking-20260822", "三步模型", "强场驱动", "相位匹配", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2017-1710.02208-attosecond-streaking-in-the-water-window-a-new-regime-of-att.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -270,6 +270,7 @@ merged_from: ["wiki/papers/1710.02208.md"]
 
 - [[1710.02208]]
 - [[FROG]]
+- [[Han]]
 - [[general-attosecond-streaking-20260822]]
 - [[三步模型]]
 - [[强场驱动]]

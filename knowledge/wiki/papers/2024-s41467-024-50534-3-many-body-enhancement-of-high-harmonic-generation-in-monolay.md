@@ -2,9 +2,9 @@
 title: "2024-s41467-024-50534-3-many-body-enhancement-of-high-harmonic-generation-in-monolay"
 type: "papers"
 created: "2026-09-25T18:53:03Z"
-updated: "2026-10-24T10:57:10Z"
+updated: "2026-10-31T11:43:47Z"
 tags: []
-related: ["Berry 曲率", "Berry曲率", "Many-body enhancement of high-harmonic generation in monolayer MoS2", "general-mos2-20260905", "固体高次谐波", "强场超快", "强场驱动"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "Han", "Many-body enhancement of high-harmonic generation in monolayer MoS2", "general-mos2-20260905", "固体高次谐波", "强场超快", "强场驱动"]
 source_raw: "2024-s41467-024-50534-3-many-body-enhancement-of-high-harmonic-generation-in-monolay.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,8 +86,10 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Han]]
 - [[Many-body enhancement of high-harmonic generation in monolayer MoS2]]
 - [[general-mos2-20260905]]
 - [[固体高次谐波]]

@@ -2,9 +2,9 @@
 title: "论文精读：振动高次谐波与倍周期分岔的时间分辨电子衍射探测（arXiv:2606.27891）"
 type: "papers"
 created: "2026-08-15T21:10:59Z"
-updated: "2026-10-30T04:55:40Z"
+updated: "2026-10-31T12:59:12Z"
 tags: ["UTEM", "电子衍射", "非线性动力学", "纳米机械振子", "倍周期分岔", "文献误标警示", "deepxiv-论文库", "深度解析", "非线性动力学/超快电子衍射"]
-related: ["Duffing振子", "HHG光谱学", "Vibrational high-harmonics and period-doubling bifurcation probed by time-resolved electron diffraction", "event-based探测", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探测", "三步模型", "强场驱动", "泵浦-探测", "相干声子", "量子几何", "量子几何反演"]
+related: ["Duffing振子", "HHG光谱学", "Han", "Vibrational high-harmonics and period-doubling bifurcation probed by time-resolved electron diffraction", "event-based探测", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "moiré强场探测", "三步模型", "强场驱动", "泵浦-探测", "相干声子", "量子几何", "量子几何反演"]
 source_raw: "2026-2606.27891-vibrational-high-harmonics-and-period-doubling-bif.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -149,6 +149,7 @@ Gap: 纳米机械振荡器的非线性动力学 (Duffing, 模式耦合, 倍周�
 
 - [[Duffing振子]]
 - [[HHG光谱学]]
+- [[Han]]
 - [[Vibrational high-harmonics and period-doubling bifurcation probed by time-resolved electron diffraction]]
 - [[event-based探测]]
 - [[general-moire-strong-field-probe-20260726]]

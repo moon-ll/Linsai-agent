@@ -2,9 +2,9 @@
 title: "LiF 中核心激子动力学的极化分辨阿秒瞬态吸收谱研究"
 type: "papers"
 created: "2026-10-16T04:55:04Z"
-updated: "2026-10-25T18:59:47Z"
+updated: "2026-10-31T11:44:16Z"
 tags: ["阿秒瞬态吸收", "核心激子", "LiF", "极化分辨", "Li-K边", "强场超快"]
-related: ["LiF", "TDDFT", "attosecond-transient-absorption", "core-exciton", "polarization-control", "pump-probe", "solid-state-attosecond", "强场超快", "相干控制", "莫尔超晶格", "阿秒瞬态吸收", "阿秒科学"]
+related: ["LiF", "TDDFT", "attosecond-transient-absorption", "core-exciton", "polarization-control", "pump-probe", "solid-state-attosecond", "强场超快", "强场超快光学", "相干控制", "莫尔超晶格", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-2501.18083-polarization-resolved-core-exciton-dynamics-in-lif-using-att.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -103,6 +103,7 @@ review_status: "pending"
 - [[pump-probe]]
 - [[solid-state-attosecond]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相干控制]]
 - [[莫尔超晶格]]
 - [[阿秒瞬态吸收]]

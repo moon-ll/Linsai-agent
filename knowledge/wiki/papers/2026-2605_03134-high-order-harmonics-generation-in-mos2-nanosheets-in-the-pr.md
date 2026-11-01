@@ -2,9 +2,9 @@
 title: "2026-2605_03134-high-order-harmonics-generation-in-mos2-nanosheets-in-the-pr"
 type: "papers"
 created: "2026-09-26T21:45:07Z"
-updated: "2026-10-24T11:00:15Z"
+updated: "2026-10-31T11:50:07Z"
 tags: []
-related: ["general-mos2-20260905", "强场超快", "强场驱动", "量子几何"]
+related: ["Han", "general-mos2-20260905", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2026-2605.03134-high-order-harmonics-generation-in-mos2-nanosheets-in-the-pr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -133,6 +133,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[general-mos2-20260905]]
 - [[强场超快]]
 - [[强场驱动]]

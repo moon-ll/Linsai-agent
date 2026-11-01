@@ -2,9 +2,9 @@
 title: "2026-2605_21231-destructive-interference-of-second-harmonic-generation-in-aa"
 type: "papers"
 created: "2026-09-26T15:09:32Z"
-updated: "2026-10-25T19:03:32Z"
+updated: "2026-10-31T11:50:18Z"
 tags: []
-related: ["2605.21231", "Berry 曲率", "层间耦合", "强场驱动", "莫尔超晶格", "赝磁场", "量子几何", "量子度规", "非线性光学"]
+related: ["2605.21231", "Berry", "Berry 曲率", "层间耦合", "强场驱动", "莫尔超晶格", "赝磁场", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2605.21231-destructive-interference-of-second-harmonic-generation-in-aa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,6 +95,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2605.21231]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[层间耦合]]
 - [[强场驱动]]

@@ -2,9 +2,9 @@
 title: "魔角双方烯中与重电子共舞的莫尔光学声子"
 type: "papers"
 created: "2026-10-25T18:53:25Z"
-updated: "2026-10-26T04:57:00Z"
+updated: "2026-10-31T11:41:48Z"
 tags: ["莫尔材料", "电子—声子耦合", "强场超快光学"]
-related: ["2304.09459", "2401.12929", "2402.11824", "Probing Phonon Dynamics and Electron-Phonon Coupling by High Harmonic Generation in Solids", "arpes", "平带重电子", "强场超快", "强场驱动", "扩展Holstein模型", "莫尔光学声子", "量子几何", "魔角双层石墨烯"]
+related: ["2304.09459", "2401.12929", "2402.11824", "Probing Phonon Dynamics and Electron-Phonon Coupling by High Harmonic Generation in Solids", "Wang", "arpes", "平带重电子", "强场超快", "强场超快光学", "强场驱动", "扩展Holstein模型", "莫尔光学声子", "量子几何", "魔角双层石墨烯"]
 source_raw: "2024-2402.11824-moiré-optical-phonons-dancing-with-heavy-electrons-in-magic.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -160,9 +160,11 @@ merged_from: ["wiki/papers/2402.11824.md"]
 - [[2401.12929]]
 - [[2402.11824]]
 - [[Probing Phonon Dynamics and Electron-Phonon Coupling by High Harmonic Generation in Solids]]
+- [[Wang]]
 - [[arpes]]
 - [[平带重电子]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[扩展Holstein模型]]
 - [[莫尔光学声子]]

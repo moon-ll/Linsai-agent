@@ -2,9 +2,9 @@
 title: "量子度量非线性霍尔效应在拓扑反铁磁异质结中的观测（精读笔记）"
 type: "papers"
 created: "2026-10-03T10:53:08Z"
-updated: "2026-10-25T18:57:48Z"
+updated: "2026-10-31T11:41:14Z"
 tags: ["quantum-metric", "nonlinear-hall", "antiferromagnet", "MnBi2Te4", "topological-heterostructure", "PT-symmetry", "quantum-geometry", "强场超快关联"]
-related: ["2306.09575", "Berry curvature dipole", "Berry 曲率", "MnBi2Te4家族", "PT对称反铁磁", "general-quantum-geometry-inversion-20260726", "quantum metric", "反常霍尔效应", "强场超快", "拓扑绝缘体", "范德华异质结", "量子几何", "量子几何反演", "量子几何反演方案", "量子度量偶极子", "非线性霍尔效应"]
+related: ["2306.09575", "Berry", "Berry curvature dipole", "Berry 曲率", "Gao", "MnBi2Te4家族", "PT对称反铁磁", "general-quantum-geometry-inversion-20260726", "quantum metric", "反常霍尔效应", "强场超快", "强场超快光学", "拓扑绝缘体", "范德华异质结", "量子几何", "量子几何反演", "量子几何反演方案", "量子度量偶极子", "非线性霍尔效应"]
 source_raw: "2023-2306.09575-quantum-metric-nonlinear-hall-effect-in-a-topological-antife.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -110,14 +110,17 @@ merged_from: ["wiki/papers/2306.09575.md"]
 ## 关联概念
 
 - [[2306.09575]]
+- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
+- [[Gao]]
 - [[MnBi2Te4家族]]
 - [[PT对称反铁磁]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[quantum metric]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[拓扑绝缘体]]
 - [[范德华异质结]]
 - [[量子几何]]

@@ -2,9 +2,9 @@
 title: "Attosecond-pump attosecond-probe X射线光谱学对液态水的研究"
 type: "papers"
 created: "2026-10-12T18:53:27Z"
-updated: "2026-10-24T10:56:21Z"
+updated: "2026-10-31T11:42:03Z"
 tags: ["阿秒科学", "X射线光谱学", "XFEL", "液态水", "泵浦-探测", "强场超快", "深库论文"]
-related: ["XFEL同步脉冲对", "general-attosecond-streaking-20260822", "强场电离", "强场超快", "强场超快光谱", "强场超快光谱学", "液态水电子动力学", "相干控制", "自由电子激光", "阿秒泵浦-阿秒探测", "阿秒科学"]
+related: ["XFEL同步脉冲对", "general-attosecond-streaking-20260822", "强场电离", "强场超快", "强场超快光学", "强场超快光谱", "强场超快光谱学", "液态水电子动力学", "相干控制", "自由电子激光", "阿秒泵浦-阿秒探测", "阿秒科学"]
 source_raw: "2024-2403.19543-attosecond-pump-attosecond-probe-x-ray-spectroscopy-of-liqui.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -85,6 +85,7 @@ review_status: "pending"
 - [[general-attosecond-streaking-20260822]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光谱]]
 - [[强场超快光谱学]]
 - [[液态水电子动力学]]

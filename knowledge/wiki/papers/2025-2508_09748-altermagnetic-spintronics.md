@@ -2,9 +2,9 @@
 title: "Altermagnetic spintronics"
 type: "papers"
 created: "2026-10-26T10:55:19Z"
-updated: "2026-10-26T10:57:34Z"
+updated: "2026-10-31T11:46:04Z"
 tags: ["交变磁", "自旋电子学", "太赫兹动力学", "强场超快光学"]
-related: ["ARPES", "arpes", "交变磁体", "巨磁阻", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋-轨道转矩", "铁电与超导兼容性"]
+related: ["ARPES", "arpes", "交变磁体", "巨磁阻", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "自旋-轨道转矩", "铁电与超导兼容性"]
 source_raw: "2025-2508.09748-altermagnetic-spintronics.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -67,19 +67,6 @@ review_status: "pending"
 - 综述同时覆盖多类交变磁体系，其结论在多大程度上能够跨越不同 d/g/i 波材料成立，是需要逐篇核对原始研究的关键问题。
 - 巨磁阻与自旋-轨道转
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[ARPES]]
-- [[arpes]]
-- [[交变磁体]]
-- [[巨磁阻]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[时间反演对称性破缺]]
-- [[自旋-轨道转矩]]
-- [[铁电与超导兼容性]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +77,18 @@ review_status: "pending"
 **适用边界**：摘要级综述（无 PDF）：各机制论证深度与证据覆盖待核；'THz 动力学可扩展器件优势'为摘要判断；跨 d/g/i 波材料的结论普适性需逐篇核对；正文尾部截断。
 **代表作**：Altermagnetic spintronics（综述）, arXiv:2508.09748 (2025)
 *方法卡回补 2026-10-26*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[ARPES]]
+- [[arpes]]
+- [[交变磁体]]
+- [[巨磁阻]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[时间反演对称性破缺]]
+- [[自旋-轨道转矩]]
+- [[铁电与超导兼容性]]
+<!-- /linsai-wikilinks -->

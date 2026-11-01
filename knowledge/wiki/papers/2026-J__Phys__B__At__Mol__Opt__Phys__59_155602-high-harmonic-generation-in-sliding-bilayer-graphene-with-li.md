@@ -2,9 +2,9 @@
 title: "滑动双层石墨烯Lifshitz转变的高次谐波指纹（HHG in sliding bilayer graphene with Lifshitz transition）"
 type: "papers"
 created: "2026-09-28T04:56:06Z"
-updated: "2026-10-25T19:05:39Z"
+updated: "2026-10-31T05:35:35Z"
 tags: ["高次谐波生成", "Lifshitz转变", "双层石墨烯", "moiré体系", "第一性原理", "对称性"]
-related: ["TDDFT", "arpes", "moiré强场探测", "各向异性高次谐波", "层间耦合", "扭转双层石墨烯HHG", "相位匹配", "费米面拓扑转变的光学指纹"]
+related: ["PLAN", "TDDFT", "arpes", "moiré强场探测", "各向异性高次谐波", "层间耦合", "扭转双层石墨烯HHG", "相位匹配", "费米面拓扑转变的光学指纹"]
 source_raw: "2026-J. Phys. B: At. Mol. Opt. Phys. 59 155602-high-harmonic-generation-in-sliding-bilayer-graphene-with-li.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -87,6 +87,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[PLAN]]
 - [[TDDFT]]
 - [[arpes]]
 - [[moiré强场探测]]

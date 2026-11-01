@@ -2,9 +2,9 @@
 title: "2026-2603_08203-large-differential-attosecond-delays-in-solid-stat"
 type: "papers"
 created: "2026-08-29T15:40:33Z"
-updated: "2026-10-25T19:02:53Z"
+updated: "2026-10-31T11:49:14Z"
 tags: []
-related: ["2603.08203", "Berry 曲率", "Large differential attosecond delays in solid state photoemission", "RABBIT", "RABBITT", "固体高次谐波", "固体高次谐波产生", "强场驱动", "拓扑绝缘体", "拓扑表面态", "莫尔超晶格", "量子几何", "阿秒延迟测量", "阿秒条纹相机", "高次谐波产生"]
+related: ["2603.08203", "Berry", "Berry 曲率", "Han", "Large differential attosecond delays in solid state photoemission", "PLAN", "RABBIT", "RABBITT", "固体高次谐波", "固体高次谐波产生", "强场驱动", "拓扑绝缘体", "拓扑表面态", "莫尔超晶格", "量子几何", "阿秒延迟测量", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2026-2603.08203-large-differential-attosecond-delays-in-solid-stat.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,8 +177,11 @@ Three concrete physical interfaces to Lin Sai's program. (1) Final-state continu
 ## 关联概念
 
 - [[2603.08203]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[Large differential attosecond delays in solid state photoemission]]
+- [[PLAN]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[固体高次谐波]]

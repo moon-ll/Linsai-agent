@@ -2,9 +2,9 @@
 title: "1T-CrTe2 近室温磁电响应与可调磁各向异性"
 type: "papers"
 created: "2026-09-28T18:52:13Z"
-updated: "2026-10-24T10:58:31Z"
+updated: "2026-10-31T11:46:40Z"
 tags: ["二维磁体", "CrTe2", "磁电响应", "磁各向异性", "DFT+U", "强场超快", "近室温铁磁"]
-related: ["Berry 曲率", "Berry曲率", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "光磁调控", "各向异性泵浦", "强场超快", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "光磁调控", "各向异性泵浦", "强场超快", "强场超快光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.10547-near-room-temperature-magnetoelectric-response-and-tunable-m.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -96,6 +96,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[MnPS3]]
@@ -106,5 +107,7 @@ review_status: "pending"
 - [[光磁调控]]
 - [[各向异性泵浦]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

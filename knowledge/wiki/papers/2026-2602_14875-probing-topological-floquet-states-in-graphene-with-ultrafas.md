@@ -2,9 +2,9 @@
 title: "2026-2602_14875-probing-topological-floquet-states-in-graphene-with-ultrafas"
 type: "papers"
 created: "2026-09-26T04:56:41Z"
-updated: "2026-10-11T04:54:02Z"
+updated: "2026-10-31T11:48:57Z"
 tags: []
-related: ["2025-2507_03791-floquet-engineering-unveiled-by-high-harmonic-generation", "2507.03791", "2602.14875", "arpes", "floquet-engineering", "key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "拓扑绝缘体", "拓扑边缘态"]
+related: ["2025-2507_03791-floquet-engineering-unveiled-by-high-harmonic-generation", "2507.03791", "2602.14875", "arpes", "floquet-engineering", "key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "强场超快光学", "拓扑绝缘体", "拓扑边缘态"]
 source_raw: "2026-2602.14875-probing-topological-floquet-states-in-graphene-with-ultrafas.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,6 +140,7 @@ Floquet 调控带拓扑是超快量子材料科学的核心议题。既有探针
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[拓扑绝缘体]]
 - [[拓扑边缘态]]
 <!-- /linsai-wikilinks -->

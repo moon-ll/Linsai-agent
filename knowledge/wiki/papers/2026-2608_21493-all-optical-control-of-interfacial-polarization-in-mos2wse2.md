@@ -2,9 +2,9 @@
 title: "All-Optical Control of Interfacial Polarization in MoS2/WSe2 Heterobilayers via Strong-Field HHG"
 type: "papers"
 created: "2026-10-20T04:51:56Z"
-updated: "2026-10-26T04:58:59Z"
+updated: "2026-10-31T05:35:31Z"
 tags: ["papers", "强场超快", "HHG", "MoS2/WSe2", "异质结", "RT-TDDFT", "界面极化"]
-related: ["TDDFT", "含时密度泛函", "实时含时密度泛函理论", "强场超快", "强场驱动", "强场驱动电荷转移", "晶格应变调控", "范德华异质双层", "高次谐波产生"]
+related: ["PLAN", "TDDFT", "含时密度泛函", "实时含时密度泛函理论", "强场超快", "强场驱动", "强场驱动电荷转移", "晶格应变调控", "范德华异质双层", "高次谐波产生"]
 source_raw: "2026-2608.21493-all-optical-control-of-interfacial-polarization-in-mos2wse2.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -91,6 +91,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[PLAN]]
 - [[TDDFT]]
 - [[含时密度泛函]]
 - [[实时含时密度泛函理论]]

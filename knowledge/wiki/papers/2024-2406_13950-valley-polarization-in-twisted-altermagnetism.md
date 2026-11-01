@@ -2,9 +2,9 @@
 title: "2024-2406_13950-valley-polarization-in-twisted-altermagnetism"
 type: "papers"
 created: "2026-08-29T07:50:16Z"
-updated: "2026-10-26T10:56:43Z"
+updated: "2026-10-31T11:42:29Z"
 tags: []
-related: ["二次谐波产生", "交变磁体", "层间耦合", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "贝里相位", "量子几何", "非线性光学"]
+related: ["Berry", "二次谐波产生", "交变磁体", "交变磁性（altermagnetism）", "层间耦合", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2024-2406.13950-valley-polarization-in-twisted-altermagnetism.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,8 +96,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[二次谐波产生]]
 - [[交变磁体]]
+- [[交变磁性（altermagnetism）]]
 - [[层间耦合]]
 - [[强场驱动]]
 - [[能谷极化]]

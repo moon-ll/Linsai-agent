@@ -2,9 +2,9 @@
 title: "2026-260914993-1d-interface-induced-real-space-berry-curvatu"
 type: "papers"
 created: "2026-09-26T10:52:49Z"
-updated: "2026-10-27T18:56:24Z"
+updated: "2026-10-31T05:35:31Z"
 tags: []
-related: ["1D Interface-Induced Real-Space Berry Curvature Gradient", "1D Interface-Induced Real-Space Berry Curvature Gradient Encoded in SpinValley-Coupled Nonlinear Photocurrent in Lateral Heterostructure", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "光波电子学", "圆二色性", "层间耦合", "强场超快", "强场驱动", "谷极化", "量子几何", "非线性光学"]
+related: ["1D Interface-Induced Real-Space Berry Curvature Gradient", "1D Interface-Induced Real-Space Berry Curvature Gradient Encoded in SpinValley-Coupled Nonlinear Photocurrent in Lateral Heterostructure", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "MnPS3", "PLAN", "general-berry-mnps3-rashba-20260816", "光波电子学", "圆二色性", "层间耦合", "强场超快", "强场驱动", "谷极化", "量子几何", "非线性光学"]
 source_raw: "2026-260914993-1d-interface-induced-real-space-berry-curvatu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -201,6 +201,7 @@ agent 打 5 分 ('非光驱动') 的判断部分错误——本文是圆偏振�
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[MnPS3]]
+- [[PLAN]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[光波电子学]]
 - [[圆二色性]]

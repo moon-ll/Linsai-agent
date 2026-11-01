@@ -2,9 +2,9 @@
 title: "The attoscience of strong-field-driven solids：固体强场驱动材料的阿秒科学"
 type: "papers"
 created: "2026-10-21T04:54:39Z"
-updated: "2026-10-24T10:56:39Z"
+updated: "2026-10-31T11:42:50Z"
 tags: ["强场超快光学", "固体强场阿秒科学", "HHG", "ATAS/ATRS"]
-related: ["ATAS/ATRS", "HHG", "固体强场阿秒科学", "强场超快", "强场驱动", "理论—实验统一", "超快光学", "阿秒科学"]
+related: ["ATAS/ATRS", "HHG", "固体强场阿秒科学", "强场超快", "强场超快光学", "强场驱动", "理论—实验统一", "超快光学", "阿秒科学"]
 source_raw: "2024-2408.04690-the-attoscience-of-strong-field-driven-solids.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -130,6 +130,7 @@ review_status: "pending"
 - [[HHG]]
 - [[固体强场阿秒科学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[理论—实验统一]]
 - [[超快光学]]

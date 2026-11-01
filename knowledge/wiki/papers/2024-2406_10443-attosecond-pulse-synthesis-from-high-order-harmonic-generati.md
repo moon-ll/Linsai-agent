@@ -2,9 +2,9 @@
 title: "2024-2406_10443-attosecond-pulse-synthesis-from-high-order-harmonic-generati"
 type: "papers"
 created: "2026-08-29T04:32:58Z"
-updated: "2026-10-26T10:56:42Z"
+updated: "2026-10-31T11:42:28Z"
 tags: []
-related: ["TDSE", "亮压缩真空", "压缩态", "强场驱动", "明亮压缩真空", "相位匹配", "相干控制", "量子几何", "阿秒脉冲合成", "高次谐波产生"]
+related: ["TDSE", "Wang", "亮压缩真空", "压缩态", "强场驱动", "明亮压缩真空", "相位匹配", "相干控制", "量子几何", "阿秒脉冲合成", "高次谐波产生"]
 source_raw: "2024-2406.10443-attosecond-pulse-synthesis-from-high-order-harmonic-generati.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,6 +99,7 @@ HHG产生的宽光谱（从极紫外到软X射线）理论上可用于合成阿�
 ## 关联概念
 
 - [[TDSE]]
+- [[Wang]]
 - [[亮压缩真空]]
 - [[压缩态]]
 - [[强场驱动]]

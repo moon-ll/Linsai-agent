@@ -2,9 +2,9 @@
 title: "Berry 曲率"
 type: "concepts"
 created: "2026-10-24T06:01:49Z"
-updated: "2026-10-26T04:55:49Z"
+updated: "2026-10-31T11:38:17Z"
 tags: ["concept", "backfill"]
-related: ["arpes", "半经典运动方程", "反常速度", "反常霍尔效应", "圆二色性", "外尔半金属", "角分辨光电子能谱", "谷电子学", "贝里相位", "赝磁场", "陈数", "陈绝缘体"]
+related: ["Berry", "arpes", "半经典运动方程", "反常速度", "反常霍尔效应", "圆二色性", "外尔半金属", "角分辨光电子能谱", "谷电子学", "贝里相位", "赝磁场", "陈数", "陈绝缘体"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -44,6 +44,7 @@ $$\dot{\mathbf{r}} = \frac{1}{\hbar}\nabla_{\mathbf{k}}\varepsilon_n - \dot{\mat
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[arpes]]
 - [[半经典运动方程]]
 - [[反常速度]]

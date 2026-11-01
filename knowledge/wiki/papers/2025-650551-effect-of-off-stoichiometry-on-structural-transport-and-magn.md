@@ -2,9 +2,9 @@
 title: "反铁磁 CrSb 中非化学计量比对结构、输运与磁性的影响"
 type: "papers"
 created: "2026-10-11T12:01:27Z"
-updated: "2026-10-26T10:57:58Z"
+updated: "2026-10-31T11:47:44Z"
 tags: ["altermagnet", "CrSb", "off-stoichiometry", "ultrafast-magnetism", "order-parameter-readout"]
-related: ["CrSb", "altermagnetism", "arpes", "general-order-parameter-ultrafast-readout-20260727", "interstitial-defects", "non-equilibrium-order-parameter", "strong-field-THz-driving", "强场超快", "自旋劈裂"]
+related: ["CrSb", "altermagnetism", "arpes", "general-order-parameter-ultrafast-readout-20260727", "interstitial-defects", "non-equilibrium-order-parameter", "strong-field-THz-driving", "强场超快", "强场超快光学", "自旋劈裂"]
 source_raw: "2025-650551-effect-of-off-stoichiometry-on-structural-transport-and-magn.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -78,5 +78,6 @@ review_status: "pending"
 - [[non-equilibrium-order-parameter]]
 - [[strong-field-THz-driving]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "moiré平带"
 type: "concepts"
 created: "2026-10-25T06:04:50Z"
-updated: "2026-10-25T18:55:54Z"
+updated: "2026-10-31T11:38:46Z"
 tags: ["concept", "backfill"]
-related: ["Berry 曲率", "moiré超晶格", "分数陈绝缘体", "平带", "扭角电子学", "量子几何", "量子几何张量", "量子度规", "魔角石墨烯"]
+related: ["Berry", "Berry 曲率", "Han", "moiré超晶格", "分数陈绝缘体", "平带", "扭角电子学", "量子几何", "量子几何张量", "量子度规", "魔角石墨烯"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -52,7 +52,9 @@ moiré 平带的形成机理可用连续模型（continuum model）描述：两�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[moiré超晶格]]
 - [[分数陈绝缘体]]
 - [[平带]]

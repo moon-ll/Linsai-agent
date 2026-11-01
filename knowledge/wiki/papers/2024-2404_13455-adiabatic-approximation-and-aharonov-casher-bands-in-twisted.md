@@ -2,9 +2,9 @@
 title: "绝热近似与扭转同质双层TMD中的Aharonov-Casher能带"
 type: "papers"
 created: "2026-10-04T18:51:46Z"
-updated: "2026-10-26T04:57:04Z"
+updated: "2026-10-31T11:42:10Z"
 tags: ["扭转同质双层TMD", "莫尔系统", "Aharonov-Casher", "绝热近似", "量子几何", "分数陈绝缘体", "强场超快候选"]
-related: ["2404.13455", "Berry 曲率", "Berry曲率", "quantum metric", "圆二色性", "层间耦合", "强场超快", "强场超快探测", "强场高次谐波", "拓扑相变", "相位匹配", "莫尔平带", "莫尔超晶格", "量子几何", "量子度规", "高次谐波谱学"]
+related: ["2404.13455", "Berry", "Berry 曲率", "Berry曲率", "quantum metric", "圆二色性", "层间耦合", "强场超快", "强场超快光学", "强场超快探测", "强场高次谐波", "拓扑相变", "相位匹配", "莫尔平带", "莫尔超晶格", "量子几何", "量子度规", "高次谐波谱学"]
 source_raw: "2024-2404.13455-adiabatic-approximation-and-aharonov-casher-bands-in-twisted.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -103,12 +103,14 @@ merged_from: ["wiki/papers/2404.13455.md"]
 ## 关联概念
 
 - [[2404.13455]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[quantum metric]]
 - [[圆二色性]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快探测]]
 - [[强场高次谐波]]
 - [[拓扑相变]]

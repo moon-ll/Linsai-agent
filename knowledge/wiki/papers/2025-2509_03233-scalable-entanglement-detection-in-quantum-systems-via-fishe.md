@@ -2,9 +2,9 @@
 title: "Scalable Entanglement Detection in Quantum Systems via Fisher Linear Discriminant Analysis"
 type: "papers"
 created: "2026-10-14T18:51:41Z"
-updated: "2026-10-14T18:52:50Z"
+updated: "2026-10-31T11:46:15Z"
 tags: ["纠缠检测", "Fisher判别分析", "量子态分类", "机器学习-量子"]
-related: ["MnPS3", "强场超快", "强场超快中的量子纠缠", "经典统计方法在量子信息中的应用", "高维量子态层析替代方案"]
+related: ["Berry", "MnPS3", "强场超快", "强场超快中的量子纠缠", "强场超快光学", "经典统计方法在量子信息中的应用", "高维量子态层析替代方案"]
 source_raw: "2025-2509.03233-scalable-entanglement-detection-in-quantum-systems-via-fishe.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -46,15 +46,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-14T18:51:41Z
 - 关联元数据提示：被提案 general-berry-mnps3-rashba-20260816 引用，方向标签为 NSFC-强场超快
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[强场超快]]
-- [[强场超快中的量子纠缠]]
-- [[经典统计方法在量子信息中的应用]]
-- [[高维量子态层析替代方案]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -73,3 +64,15 @@ review_status: "pending"
 **适用边界**：摘要级来源（confidence 0.4），训练/测试精度数值未给；训练集构造（Haar 随机采样 vs 物理实验态分布）未明——真实阿秒实验几乎无可靠纠缠标签样本；FLDA 投影方向的物理意义（是否等价线性纠缠目击者）未澄清；非高斯非平稳噪声下协方差假设鲁棒性未知。
 **代表作**：Mahdian, arXiv:2509.03233 (2025), Scalable entanglement detection in quantum systems via Fisher linear discriminant analysis
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[MnPS3]]
+- [[强场超快]]
+- [[强场超快中的量子纠缠]]
+- [[强场超快光学]]
+- [[经典统计方法在量子信息中的应用]]
+- [[高维量子态层析替代方案]]
+<!-- /linsai-wikilinks -->

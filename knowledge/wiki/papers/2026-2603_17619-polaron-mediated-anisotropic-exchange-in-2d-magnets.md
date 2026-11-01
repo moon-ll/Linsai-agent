@@ -2,9 +2,9 @@
 title: "2026-2603_17619-polaron-mediated-anisotropic-exchange-in-2d-magnets"
 type: "papers"
 created: "2026-09-26T14:02:41Z"
-updated: "2026-10-24T10:59:52Z"
+updated: "2026-10-31T11:49:21Z"
 tags: []
-related: ["MnPS3", "Polaron-mediated anisotropic exchange in 2D magnets", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "强场高次谐波", "莫尔超晶格", "量子几何"]
+related: ["Berry", "Han", "MnPS3", "Polaron-mediated anisotropic exchange in 2D magnets", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "强场高次谐波", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2603.17619-polaron-mediated-anisotropic-exchange-in-2d-magnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,6 +186,8 @@ MnPS₃ 单层由 Mn²⁺ 构成六角晶格，每个 Mn 被六个 S 原子八�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
+- [[Han]]
 - [[MnPS3]]
 - [[Polaron-mediated anisotropic exchange in 2D magnets]]
 - [[arpes]]

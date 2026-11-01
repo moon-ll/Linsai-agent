@@ -2,9 +2,9 @@
 title: "偏振门控与 TDDFT 模拟控制 MoSe₂ 中的孤立阿秒脉冲"
 type: "papers"
 created: "2026-10-24T04:53:41Z"
-updated: "2026-10-25T19:02:03Z"
+updated: "2026-10-31T11:48:01Z"
 tags: ["强场超快光学", "阿秒脉冲", "二维材料", "偏振门控", "实时TDDFT"]
-related: ["MoSe₂", "TDDFT", "偏振门控", "含时密度泛函", "孤立阿秒脉冲", "实时含时密度泛函理论", "强场超快", "高次谐波产生"]
+related: ["MoSe₂", "TDDFT", "偏振门控", "含时密度泛函", "孤立阿秒脉冲", "实时含时密度泛函理论", "强场超快", "强场超快光学", "高次谐波产生"]
 source_raw: "2025-s41598-025-24538-y-controlling-isolated-attosecond-pulse-generation-in-mose2-us.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -139,5 +139,6 @@ Octopus 实时 TDDFT 可以在时间域直接追踪材料对强光场的响应�
 - [[孤立阿秒脉冲]]
 - [[实时含时密度泛函理论]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2511_13114-orthogonal-attosecond-control-of-solid-state-harmonics-by-op"
 type: "papers"
 created: "2026-08-29T08:41:56Z"
-updated: "2026-10-26T18:55:01Z"
+updated: "2026-10-31T11:47:08Z"
 tags: []
-related: ["2511.13114", "5-11", "Berry 曲率", "TDDFT", "key-transient-quantum-phase-optical-20260726", "反常速度", "含时密度泛函", "孤立阿秒脉冲", "实时含时密度泛函理论", "强场超快", "强场驱动", "相干控制", "莫尔超晶格", "谷霍尔效应", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.13114", "5-11", "Berry", "Berry 曲率", "Jiang", "TDDFT", "Yan", "key-transient-quantum-phase-optical-20260726", "反常速度", "含时密度泛函", "孤立阿秒脉冲", "实时含时密度泛函理论", "强场超快", "强场超快光学", "强场驱动", "相干控制", "莫尔超晶格", "谷霍尔效应", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.13114-orthogonal-attosecond-control-of-solid-state-harmonics-by-op.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -196,14 +196,18 @@ merged_from: ["wiki/papers/2511.13114.md"]
 
 - [[2511.13114]]
 - [[5-11]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Jiang]]
 - [[TDDFT]]
+- [[Yan]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[反常速度]]
 - [[含时密度泛函]]
 - [[孤立阿秒脉冲]]
 - [[实时含时密度泛函理论]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相干控制]]
 - [[莫尔超晶格]]

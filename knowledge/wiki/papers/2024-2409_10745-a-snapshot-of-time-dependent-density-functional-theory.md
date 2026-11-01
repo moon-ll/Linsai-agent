@@ -2,9 +2,9 @@
 title: "A Snapshot of Time-Dependent Density-Functional Theory"
 type: "papers"
 created: "2026-10-14T04:52:04Z"
-updated: "2026-10-26T04:57:16Z"
+updated: "2026-10-31T11:43:00Z"
 tags: ["TDDFT", "强场物理", "含时密度泛函", "综述", "基准测试", "非绝热效应"]
-related: ["MoS2强场动力学", "NSFC-强场超快", "TDDFT", "general-mos2-20260905", "亚周期电子动力学", "含时密度泛函", "含时密度泛函理论", "强场激光-物质相互作用", "强场超快", "非绝热交换关联泛函"]
+related: ["Berry", "MoS2强场动力学", "NSFC-强场超快", "TDDFT", "general-mos2-20260905", "亚周期电子动力学", "含时密度泛函", "含时密度泛函理论", "强场激光-物质相互作用", "强场超快", "强场超快光学", "非绝热交换关联泛函"]
 source_raw: "2024-2409.10745-a-snapshot-of-time-dependent-density-functional-theory.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -93,6 +93,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[MoS2强场动力学]]
 - [[NSFC-强场超快]]
 - [[TDDFT]]
@@ -102,5 +103,6 @@ review_status: "pending"
 - [[含时密度泛函理论]]
 - [[强场激光-物质相互作用]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[非绝热交换关联泛函]]
 <!-- /linsai-wikilinks -->

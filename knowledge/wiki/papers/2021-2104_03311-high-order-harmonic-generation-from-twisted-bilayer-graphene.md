@@ -2,9 +2,9 @@
 title: "High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field"
 type: "papers"
 created: "2026-10-20T10:52:22Z"
-updated: "2026-10-25T18:57:28Z"
+updated: "2026-10-31T11:40:39Z"
 tags: ["强场超快光学", "高次谐波产生", "莫尔材料", "双层石墨烯"]
-related: ["全光学表征", "去相干时间 T2", "层间耦合", "层间跃迁衰减长度", "强场超快", "强场超快探测", "莫尔材料强场探测", "高次谐波产生"]
+related: ["全光学表征", "去相干时间 T2", "层间耦合", "层间跃迁衰减长度", "强场超快", "强场超快光学", "强场超快探测", "莫尔材料强场探测", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2104.03311-high-order-harmonic-generation-from-twisted-bilayer-graphene.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -104,7 +104,9 @@ review_status: "pending"
 - [[层间耦合]]
 - [[层间跃迁衰减长度]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快探测]]
 - [[莫尔材料强场探测]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

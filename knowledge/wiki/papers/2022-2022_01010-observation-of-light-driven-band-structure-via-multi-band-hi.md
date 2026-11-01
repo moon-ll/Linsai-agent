@@ -2,9 +2,9 @@
 title: "Observation of light driven band structure via multi-band high harmonic spectroscopy"
 type: "papers"
 created: "2026-10-17T01:27:57Z"
-updated: "2026-10-17T01:30:48Z"
+updated: "2026-10-31T11:40:50Z"
 tags: ["high-harmonic-spectroscopy", "light-induced-band-structure", "semiconductor-bloch-equations", "Wannier-function", "DFT", "MgO", "strong-field-ultrafast"]
-related: ["Dressed band structure probe", "Floquet band engineering", "Kronig-Penney light-driven bands", "Multi-band HHG in solids", "general-houston-kronig-penney-landau-zener-20261004", "强场超快"]
+related: ["Berry", "Dressed band structure probe", "Floquet band engineering", "Kronig-Penney light-driven bands", "Multi-band HHG in solids", "general-houston-kronig-penney-landau-zener-20261004", "强场超快"]
 source_raw: "2022-2022.01010-observation-of-light-driven-band-structure-via-multi-band-hi.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -54,6 +54,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Dressed band structure probe]]
 - [[Floquet band engineering]]
 - [[Kronig-Penney light-driven bands]]

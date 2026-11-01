@@ -2,9 +2,9 @@
 title: "SHG探测扭转角控制的TMD人工堆叠双层层间耦合"
 type: "papers"
 created: "2026-10-01T04:59:07Z"
-updated: "2026-10-25T18:57:54Z"
+updated: "2026-10-31T11:41:30Z"
 tags: ["SHG", "扭转电子学", "TMD双层", "层间耦合", "WSe2", "MoS2", "DFT"]
-related: ["DFT计算", "二次谐波产生", "层间耦合", "强场超快", "强场驱动", "扭转角依赖", "范德华异质结", "莫尔超晶格", "非线性光学", "高次谐波产生"]
+related: ["DFT计算", "二次谐波产生", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "扭转角依赖", "范德华异质结", "莫尔超晶格", "非线性光学", "高次谐波产生"]
 source_raw: "2023-doi-10-1021-acsnano-3c03795-probing-the-twist-controlled-interlayer-coupling-in-artifici.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -76,6 +76,7 @@ review_status: "pending"
 - [[二次谐波产生]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[扭转角依赖]]
 - [[范德华异质结]]

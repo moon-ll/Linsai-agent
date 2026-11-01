@@ -2,9 +2,9 @@
 title: "2014-1401_4050-molecular-orbital-tomography-beyond-the-plane-wave-approxima"
 type: "papers"
 created: "2026-08-29T16:05:19Z"
-updated: "2026-10-26T04:56:48Z"
+updated: "2026-10-31T11:39:59Z"
 tags: []
-related: ["RABBIT", "RABBITT", "交变磁体", "强场超快", "强场驱动", "时间反演对称性破缺", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["PLAN", "RABBIT", "RABBITT", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2014-1401.4050-molecular-orbital-tomography-beyond-the-plane-wave-approxima.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,10 +124,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[PLAN]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[时间反演对称性破缺]]
 - [[莫尔超晶格]]

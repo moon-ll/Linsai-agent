@@ -2,9 +2,9 @@
 title: "2025-2505_17212-engineering-altermagnetism-via-layer-shifts-and-spin-order-i"
 type: "papers"
 created: "2026-09-25T18:57:17Z"
-updated: "2026-10-26T10:57:19Z"
+updated: "2026-10-31T11:45:15Z"
 tags: []
-related: ["2505.17212", "Berry 曲率", "arpes", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
+related: ["2505.17212", "Berry", "Berry 曲率", "Han", "PLAN", "arpes", "交变磁性（altermagnetism）", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2505.17212-engineering-altermagnetism-via-layer-shifts-and-spin-order-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,12 +119,35 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2505.17212）；分类体系：Zeng et al. spin-Laue
 *方法卡回补 2026-09-28*
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双层 MnPS₃ 层间堆垛-自旋序联合工程交变磁性（AA/AA′ 分数平移扫描 + spin-Laue 对称性分类）
+
+**原理**：对双层 MnPS₃（每单胞 4 个 Mn 位，平行 ↑↓/↑↓ 与反平行 ↑↓/↓↑ 两种层间共线排列）系统扫描堆垛：从 AA（直接堆叠）与 AA′（z→−z 反演 + 竖直平移 τz）基元出发，对每层施加面内分数平移矢量 t 扫描能量景观；DFT 自旋分辨本征值全部从完全弛豫结构（力 <10⁻³ eV/Å）导出并与磁空间群标签交叉验证；对称性框架用 spin-Laue 形式化（[R_spatial∥S_spin] 复合操作 + 反幺正 PT），区分 Type II AFM / Type III AM / Quasi-AM（SST-4）；定量观测量：占据带平均自旋劈裂函数 δE(k)=(1/N)Σₙ[E_up−E_dn] 在致密 k 网格插值成二维劈裂纹理图，能带路径含 K、K′、K′′ 三个不等价 K 点分辨 k 空间各向异性。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 堆垛基元 | AA（平衡层间距 d）与 AA′（反演 + τz 平移）+ 面内分数平移 t 扫描 | §堆垛构造 |
+| DFT 收敛 | 完全弛豫结构，力收敛 <10⁻³ eV/Å，严格对称性容差 | §第一性原理 |
+| 观测量 | δE(k) 占据带平均自旋劈裂（致密 k 网格插值）；路径含 K/K′/K′′ | §可观测量 |
+
+**适用边界**：层间共线磁排列假设（非共线/倾斜 Néel 矢未扫）；spin-Laue 分类对弛豫结构敏感（须严格对称性容差）；能量景观扫描限于面内平移（层间距离/扭转未独立扫）。
+**代表作**：本文（arXiv:2505.17212）；分类体系：Zeng et al. spin-Laue（MSG 编号 Ref [13]）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2505.17212]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
+- [[PLAN]]
 - [[arpes]]
+- [[交变磁性（altermagnetism）]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[莫尔超晶格]]

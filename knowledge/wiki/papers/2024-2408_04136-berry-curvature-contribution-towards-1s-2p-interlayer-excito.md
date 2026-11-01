@@ -2,9 +2,9 @@
 title: "R-WSe₂/MoSe₂ 异质双层中 1s–2p 层间激子超快跃迁的贝里曲率贡献"
 type: "papers"
 created: "2026-10-26T04:52:29Z"
-updated: "2026-10-26T10:56:47Z"
+updated: "2026-10-31T11:42:49Z"
 tags: ["贝里曲率", "层间激子", "莫尔异质结", "超快光学", "光跃迁选择定则"]
-related: ["1s–2p层间激子", "2408.04136", "Berry 曲率", "Berry曲率", "R型堆叠WSe₂/MoSe₂", "arpes", "反常速度", "层间耦合", "强场超快", "强场超快光学", "扭转角依赖", "相干控制", "莫尔电子学"]
+related: ["1s–2p层间激子", "2408.04136", "Berry", "Berry 曲率", "Berry曲率", "Han", "R型堆叠WSe₂/MoSe₂", "arpes", "反常速度", "层间耦合", "强场超快", "强场超快光学", "扭转角依赖", "相干控制", "莫尔电子学"]
 source_raw: "2024-2408.04136-berry-curvature-contribution-towards-1s-2p-interlayer-excito.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -159,8 +159,10 @@ TMD 单层中 2p+ 与 2p- 暗态间的 10–20 meV 自发分裂已被证实为 B
 
 - [[1s–2p层间激子]]
 - [[2408.04136]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Han]]
 - [[R型堆叠WSe₂/MoSe₂]]
 - [[arpes]]
 - [[反常速度]]

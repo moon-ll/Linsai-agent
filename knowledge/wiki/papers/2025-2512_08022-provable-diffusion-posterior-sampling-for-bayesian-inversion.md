@@ -2,9 +2,9 @@
 title: "2025-2512_08022-provable-diffusion-posterior-sampling-for-bayesian-inversion"
 type: "papers"
 created: "2026-08-29T07:13:48Z"
-updated: "2026-10-26T18:55:03Z"
+updated: "2026-10-31T11:47:23Z"
 tags: []
-related: ["Berry 曲率", "TDSE", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "强场驱动", "贝叶斯反演", "量子几何"]
+related: ["Berry", "Berry 曲率", "Lange", "TDSE", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "贝叶斯反演", "量子几何"]
 source_raw: "2025-2512.08022-provable-diffusion-posterior-sampling-for-bayesian-inversion.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -220,11 +220,14 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Lange]]
 - [[TDSE]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[贝叶斯反演]]
 - [[量子几何]]

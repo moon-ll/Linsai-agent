@@ -2,9 +2,9 @@
 title: "Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation — 论文精读笔记"
 type: "papers"
 created: "2026-09-28T04:51:00Z"
-updated: "2026-10-27T18:55:45Z"
+updated: "2026-10-31T11:50:34Z"
 tags: ["papers", "密度矩阵动理学", "带间相干", "反常霍尔", "非交叉近似", "强场超快", "固体HHG", "能谷电子学", "量子动理学", "反常霍尔效应", "多带输运", "无序散射", "贝里曲率"]
-related: ["Berry 曲率", "Berry曲率", "Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation", "Keldysh形式", "Keldysh形式体系", "length gauge", "pump-probe", "交叉散射图", "交叉无序散射", "半导体Bloch方程", "反常霍尔效应", "反常霍尔电导", "固体高次谐波", "固体高次谐波产生", "带间相干", "强场超快", "强场驱动", "能谷电子学", "贝里曲率", "非平衡密度矩阵", "非线性光学", "高次谐波产生"]
+related: ["Aversa", "Berry", "Berry 曲率", "Berry曲率", "Gao", "Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation", "Keldysh形式", "Keldysh形式体系", "Sipe", "Wang", "length gauge", "pump-probe", "交叉散射图", "交叉无序散射", "半导体Bloch方程", "反常霍尔效应", "反常霍尔电导", "固体高次谐波", "固体高次谐波产生", "带间相干", "强场超快", "强场超快光学", "强场驱动", "能谷电子学", "贝里曲率", "非平衡密度矩阵", "非线性光学", "高次谐波产生"]
 source_raw: "2026-260628809-inter-band-coherence-effects-in-disordered-cr.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -283,11 +283,16 @@ Gap: 密度矩阵动理学方程(DMKE)是非平衡带间动力学(反常霍尔/�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Aversa]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Gao]]
 - [[Inter-band coherence effects in disordered crystals: beyond the non-crossing approximation]]
 - [[Keldysh形式]]
 - [[Keldysh形式体系]]
+- [[Sipe]]
+- [[Wang]]
 - [[length gauge]]
 - [[pump-probe]]
 - [[交叉散射图]]
@@ -299,6 +304,7 @@ Gap: 密度矩阵动理学方程(DMKE)是非平衡带间动力学(反常霍尔/�
 - [[固体高次谐波产生]]
 - [[带间相干]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[能谷电子学]]
 - [[贝里曲率]]

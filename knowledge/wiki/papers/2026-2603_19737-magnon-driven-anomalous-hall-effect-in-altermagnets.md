@@ -2,9 +2,9 @@
 title: "2026-2603_19737-magnon-driven-anomalous-hall-effect-in-altermagnets"
 type: "papers"
 created: "2026-09-25T21:27:07Z"
-updated: "2026-10-26T10:58:20Z"
+updated: "2026-10-31T11:49:22Z"
 tags: []
-related: ["Berry 曲率", "CrSb", "Magnon-Driven Anomalous Hall Effect in Altermagnets", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学"]
+related: ["Berry", "Berry 曲率", "CrSb", "Gao", "Magnon-Driven Anomalous Hall Effect in Altermagnets", "PLAN", "Yan", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学"]
 source_raw: "2026-2603.19737-magnon-driven-anomalous-hall-effect-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -155,14 +155,19 @@ merged_from: ["wiki/papers/2603.19737.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
+- [[Gao]]
 - [[Magnon-Driven Anomalous Hall Effect in Altermagnets]]
+- [[PLAN]]
+- [[Yan]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[pump-probe]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[莫尔超晶格]]

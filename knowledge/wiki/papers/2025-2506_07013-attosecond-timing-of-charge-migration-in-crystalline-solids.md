@@ -2,9 +2,9 @@
 title: "2025-2506_07013-attosecond-timing-of-charge-migration-in-crystalline-solids"
 type: "papers"
 created: "2026-08-29T07:43:16Z"
-updated: "2026-10-24T10:57:55Z"
+updated: "2026-10-31T11:45:24Z"
 tags: []
-related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒条纹相机"]
+related: ["Han", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒条纹相机"]
 source_raw: "2025-2506.07013-attosecond-timing-of-charge-migration-in-crystalline-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -214,16 +214,6 @@ digest_level: "fulltext"
 
   - 蒸馏自全文（deep-read）：arXiv:2506.07013v1 [cs.CV], *UNO: Unified Self-Supervised Monocular Odometry for Platform-Agnostic Deployment*.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场驱动]]
-- [[莫尔超晶格]]
-- [[量子几何]]
-- [[量子几何张量]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -246,3 +236,16 @@ digest_level: "fulltext"
 **适用边界**：适用于可由阿秒脉冲激发、能够产生可分辨电荷瞬态响应并具备驱动载波定相信息的晶体体系，不能直接外推到无明显电荷重排或时间分辨率不足的非晶、液态及强耗散体系。
 **代表作**：S. Hu, J. Chen, et al., arXiv:2506.07013（2025）
 *方法卡回补 2026-10-24*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Han]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

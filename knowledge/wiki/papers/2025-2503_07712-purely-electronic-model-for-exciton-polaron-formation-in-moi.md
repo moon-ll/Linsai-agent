@@ -2,9 +2,9 @@
 title: "纯电子模型揭示莫尔异质结构中的激子-极化子形成与有效质量重整化"
 type: "papers"
 created: "2026-10-25T18:54:10Z"
-updated: "2026-10-25T19:00:01Z"
+updated: "2026-10-31T11:44:40Z"
 tags: ["莫尔异质结构", "激子-极化子", "有效质量重整化", "强场超快光学"]
-related: ["临界填充", "强场超快", "强场超快探测", "强场驱动", "电子填充", "相干声子", "符号反转", "超快光学探测"]
+related: ["临界填充", "强场超快", "强场超快光学", "强场超快探测", "强场驱动", "电子填充", "相干声子", "符号反转", "超快光学探测"]
 source_raw: "2025-2503.07712-purely-electronic-model-for-exciton-polaron-formation-in-moi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -105,18 +105,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-25T18:54:10Z
 - 论文：A. Camacho-Guardian et al., “Purely Electronic Model for Exciton-Polaron Formation in
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[临界填充]]
-- [[强场超快]]
-- [[强场超快探测]]
-- [[强场驱动]]
-- [[电子填充]]
-- [[相干声子]]
-- [[符号反转]]
-- [[超快光学探测]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -127,3 +115,17 @@ review_status: "pending"
 **适用边界**：摘要级：临界填充位置与适用材料未给；模型哈密顿量/参数化/数值实现未明；符号反转微观机制（色散曲率 vs 定义本身）未展开；平衡/准静态结果不等于强场动力学有效理论；与光学可观测量的映射待建立（原文无 PDF/摘要全文，不补写数值）。
 **代表作**：A. Camacho-Guardian et al., Purely Electronic Model for Exciton-Polaron Formation in Moiré heterostructures, arXiv:2503.07712 (2025)
 *方法卡回补 2026-10-25*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[临界填充]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场超快探测]]
+- [[强场驱动]]
+- [[电子填充]]
+- [[相干声子]]
+- [[符号反转]]
+- [[超快光学探测]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Generation of bright quantum high-order harmonic driven by combined coherent and bright squeezed vacuum light"
 type: "papers"
 created: "2026-10-14T10:50:48Z"
-updated: "2026-10-25T19:02:10Z"
+updated: "2026-10-31T11:48:08Z"
 tags: ["量子HHG", "BSV", "宏观传播", "Kr原子", "相干-压缩真空混合驱动"]
-related: ["bright squeezed vacuum", "g²关联", "quantum high-harmonic generation", "亮压缩真空", "宏观相位匹配", "强场超快", "强场近似", "相位匹配"]
+related: ["bright squeezed vacuum", "general-ssh-weyl-20260920", "g²关联", "quantum high-harmonic generation", "亮压缩真空", "宏观相位匹配", "强场超快", "强场超快光学", "强场近似", "相位匹配"]
 source_raw: "2026-2407.20941-generation-of-bright-quantum-high-order-harmonic-driven-by-c.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -87,11 +87,13 @@ review_status: "pending"
 ## 关联概念
 
 - [[bright squeezed vacuum]]
+- [[general-ssh-weyl-20260920]]
 - [[g²关联]]
 - [[quantum high-harmonic generation]]
 - [[亮压缩真空]]
 - [[宏观相位匹配]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场近似]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "CrSb"
 type: "concepts"
 created: "2026-10-24T20:02:39Z"
-updated: "2026-10-26T10:59:51Z"
+updated: "2026-10-31T11:38:19Z"
 tags: ["concept", "backfill"]
-related: ["交变磁体", "自旋劈裂"]
+related: ["交变磁体", "交变磁性（altermagnetism）", "自旋劈裂"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -27,5 +27,6 @@ CrSb 的核心物理在于**晶体对称性与反铁磁序协同产生的时间�
 ## 关联概念
 
 - [[交变磁体]]
+- [[交变磁性（altermagnetism）]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

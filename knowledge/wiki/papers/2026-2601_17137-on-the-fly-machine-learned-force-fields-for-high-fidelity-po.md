@@ -2,9 +2,9 @@
 title: "OTF-MLFF for Polymer Glass Transition — 论文精读笔记"
 type: "papers"
 created: "2026-10-18T10:52:02Z"
-updated: "2026-10-25T19:02:35Z"
+updated: "2026-10-31T11:48:43Z"
 tags: ["机器学习力场", "聚合物", "玻璃化转变", "AIMD", "OTF-MLFF", "材料模拟"]
-related: ["transient quantum phase", "少样本机器学习", "强场电离", "强场超快", "强场超快动力学", "第一性原理分子动力学", "聚合物光学材料"]
+related: ["transient quantum phase", "少样本机器学习", "强场电离", "强场超快", "强场超快光学", "强场超快动力学", "第一性原理分子动力学", "聚合物光学材料"]
 source_raw: "2026-2601.17137-on-the-fly-machine-learned-force-fields-for-high-fidelity-po.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -91,6 +91,7 @@ review_status: "pending"
 - [[少样本机器学习]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快动力学]]
 - [[第一性原理分子动力学]]
 - [[聚合物光学材料]]

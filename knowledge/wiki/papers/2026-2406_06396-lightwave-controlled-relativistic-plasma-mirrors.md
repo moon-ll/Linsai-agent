@@ -2,9 +2,9 @@
 title: "2026-2406_06396-lightwave-controlled-relativistic-plasma-mirrors"
 type: "papers"
 created: "2026-08-29T16:25:26Z"
-updated: "2026-10-25T19:02:09Z"
+updated: "2026-10-31T05:35:12Z"
 tags: []
-related: ["Lightwave-controlled relativistic plasma mirrors", "pump-probe", "三步模型", "孤立阿秒脉冲", "强场电离", "强场超快", "强场驱动", "相干控制", "载波包络相位", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2406.06396 | Lightwave-controlled relativistic plasma mirrors", "Lightwave-controlled relativistic plasma mirrors", "pump-probe", "三步模型", "孤立阿秒脉冲", "强场电离", "强场超快", "强场驱动", "相干控制", "载波包络相位", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2406.06396-lightwave-controlled-relativistic-plasma-mirrors.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-10-30T16:21:00Z"
+merged_from: ["wiki/papers/2406.06396.md"]
 ---
 
 # Lightwave-controlled relativistic plasma mirrors
@@ -219,9 +221,15 @@ CEP 依赖性可通过三步过程理解：
 **代表作**：本文（arXiv:2406.06396）；装置：LOA Salle Noire
 *方法卡回补 2026-09-28*
 
+
+## 合并自「2406.06396 | Lightwave-controlled relativistic plasma mirrors」
+
+来源未列出
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2406.06396 | Lightwave-controlled relativistic plasma mirrors]]
 - [[Lightwave-controlled relativistic plasma mirrors]]
 - [[pump-probe]]
 - [[三步模型]]

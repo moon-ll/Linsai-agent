@@ -2,9 +2,9 @@
 title: "2026-2601_13620-photo-and-thermally-induced-huge-layer-decoupling-in-twisted"
 type: "papers"
 created: "2026-08-29T10:15:06Z"
-updated: "2026-10-24T10:59:35Z"
+updated: "2026-10-31T11:48:39Z"
 tags: []
-related: ["2601.13620", "Berry 曲率", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "电荷密度波", "相位匹配", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
+related: ["2601.13620", "Berry", "Berry 曲率", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "相位匹配", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2601.13620-photo-and-thermally-induced-huge-layer-decoupling-in-twisted.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -148,10 +148,12 @@ merged_from: ["wiki/papers/2601.13620.md"]
 ## 关联概念
 
 - [[2601.13620]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[电荷密度波]]
 - [[相位匹配]]

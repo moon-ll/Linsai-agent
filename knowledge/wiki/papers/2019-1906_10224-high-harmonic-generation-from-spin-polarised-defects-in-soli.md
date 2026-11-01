@@ -2,9 +2,9 @@
 title: "2019-1906_10224-high-harmonic-generation-from-spin-polarised-defects-in-soli"
 type: "papers"
 created: "2026-08-29T14:36:49Z"
-updated: "2026-10-25T18:57:14Z"
+updated: "2026-10-31T11:40:18Z"
 tags: []
-related: ["Corkum", "TDDFT", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "Ghimire", "Ghimire 等人", "PLAN", "TDDFT", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2019-1906.10224-high-harmonic-generation-from-spin-polarised-defects-in-soli.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -167,8 +167,12 @@ V_N（single donor，带 +1 µ_B 磁矩）：
 ## 关联概念
 
 - [[Corkum]]
+- [[Ghimire]]
+- [[Ghimire 等人]]
+- [[PLAN]]
 - [[TDDFT]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[量子几何]]

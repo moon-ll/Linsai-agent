@@ -2,9 +2,9 @@
 title: "非均匀激光场驱动掺杂半导体中的高次谐波产生"
 type: "papers"
 created: "2026-10-24T10:50:19Z"
-updated: "2026-10-25T18:59:26Z"
+updated: "2026-10-31T11:43:45Z"
 tags: ["高次谐波产生", "掺杂半导体", "强场超快光学"]
-related: ["TDSE", "含时薛定谔方程", "强场超快", "掺杂调控", "谐波强度调控", "非均匀激光场", "高次谐波产生"]
+related: ["TDSE", "含时薛定谔方程", "强场超快", "强场超快光学", "掺杂调控", "谐波强度调控", "非均匀激光场", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-s00340-024-08251-8-high-order-harmonic-generation-in-a-doped-semiconductor-by-i.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -92,8 +92,10 @@ review_status: "pending"
 - [[TDSE]]
 - [[含时薛定谔方程]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[掺杂调控]]
 - [[谐波强度调控]]
 - [[非均匀激光场]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

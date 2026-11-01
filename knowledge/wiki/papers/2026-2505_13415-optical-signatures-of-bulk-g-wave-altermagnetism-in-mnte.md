@@ -2,9 +2,9 @@
 title: "2026-2505_13415-optical-signatures-of-bulk-g-wave-altermagnetism-in-mnte"
 type: "papers"
 created: "2026-09-25T19:28:24Z"
-updated: "2026-10-26T10:58:03Z"
+updated: "2026-10-31T11:48:19Z"
 tags: []
-related: ["2505.13415", "CrSb", "TDDFT", "arpes", "pump-probe", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格"]
+related: ["2505.13415", "CrSb", "TDDFT", "arpes", "pump-probe", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格"]
 source_raw: "2026-2505.13415-optical-signatures-of-bulk-g-wave-altermagnetism-in-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,6 +110,7 @@ digest_level: "fulltext"
 - [[pump-probe]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[莫尔超晶格]]

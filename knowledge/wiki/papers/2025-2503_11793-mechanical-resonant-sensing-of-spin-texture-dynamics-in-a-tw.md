@@ -2,9 +2,9 @@
 title: "2025-2503_11793-mechanical-resonant-sensing-of-spin-texture-dynamics-in-a-tw"
 type: "papers"
 created: "2026-09-26T14:48:51Z"
-updated: "2026-10-24T10:57:34Z"
+updated: "2026-10-31T11:44:44Z"
 tags: []
-related: ["MnPS3", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
+related: ["Berry", "Han", "MnPS3", "Wang", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2503.11793-mechanical-resonant-sensing-of-spin-texture-dynamics-in-a-tw.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,7 +97,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
+- [[Han]]
 - [[MnPS3]]
+- [[Wang]]
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场驱动]]

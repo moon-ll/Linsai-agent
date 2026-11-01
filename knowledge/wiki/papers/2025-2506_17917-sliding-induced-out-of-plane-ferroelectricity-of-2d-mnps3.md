@@ -2,9 +2,9 @@
 title: "2025-2506_17917-sliding-induced-out-of-plane-ferroelectricity-of-2d-mnps3"
 type: "papers"
 created: "2026-09-26T13:02:29Z"
-updated: "2026-10-24T10:58:00Z"
+updated: "2026-10-31T11:45:32Z"
 tags: []
-related: ["MnPS3", "强场超快", "强场驱动", "量子几何"]
+related: ["MnPS3", "PLAN", "Sala", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2025-2506.17917-sliding-induced-out-of-plane-ferroelectricity-of-2d-mnps3.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,7 +89,10 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[MnPS3]]
+- [[PLAN]]
+- [[Sala]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

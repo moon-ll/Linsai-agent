@@ -2,9 +2,9 @@
 title: "2024-2403_19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-"
 type: "papers"
 created: "2026-08-29T15:52:53Z"
-updated: "2026-10-26T04:57:04Z"
+updated: "2026-10-31T11:42:02Z"
 tags: []
-related: ["2403.19535", "Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "Bright coherent ultrahigh harmonics in the keV X-ray regime", "Krausz", "三步模型", "啁啾脉冲放大", "圆二色性", "孤立阿秒脉冲", "强场超快", "强场驱动", "相位匹配", "量子几何", "阿秒瞬态吸收", "阿秒科学", "非线性光学"]
+related: ["2403.19535", "Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "Bright coherent ultrahigh harmonics in the keV X-ray regime", "Han", "Krausz", "三步模型", "啁啾脉冲放大", "圆二色性", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "量子几何", "阿秒瞬态吸收", "阿秒科学", "非线性光学"]
 source_raw: "2024-2403.19535-bright-coherent-ultrahigh-harmonics-in-the-kev-x-ray-regime-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -265,12 +265,14 @@ Gap: 2012年前HHG被限制在EUV区(<150 eV), Ti:Sapphire驱动的~100阶非线
 - [[2403.19535]]
 - [[Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers]]
 - [[Bright coherent ultrahigh harmonics in the keV X-ray regime]]
+- [[Han]]
 - [[Krausz]]
 - [[三步模型]]
 - [[啁啾脉冲放大]]
 - [[圆二色性]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[量子几何]]

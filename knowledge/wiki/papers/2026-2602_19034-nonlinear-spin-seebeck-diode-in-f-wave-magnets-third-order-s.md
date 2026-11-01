@@ -1,22 +1,16 @@
 ---
-
-
 title: "f-wave 磁体中的非线性自旋 Seebeck 二极管、g-wave 磁体中的三阶自旋 Nernst 效应与 i-wave altermagnets 中的自旋 Nernst 效应"
 type: "papers"
 created: "2026-08-28T12:10:39Z"
-updated: "2026-09-26T04:59:37Z"
+updated: "2026-10-31T11:48:59Z"
 tags: ["非线性自旋输运", "自旋 Seebeck 效应", "自旋 Nernst 效应", "高阶磁有序", "强场超快光学"]
-related: ["f-wave 磁性", "g-wave 磁性", "i-wave altermagnet", "三阶自旋 Nernst 效应", "强场超快", "自旋输运对称性", "超快热输运", "非线性自旋二极管", "高场磁光探测"]
+related: ["f-wave 磁性", "g-wave 磁性", "i-wave altermagnet", "三阶自旋 Nernst 效应", "强场超快", "强场超快光学", "自旋输运对称性", "超快热输运", "非线性自旋二极管", "高场磁光探测"]
 source_raw: "2026-2602.19034-nonlinear-spin-seebeck-diode-in-f-wave-magnets-third-order-s.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.45
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # f-wave、g-wave 与 i-wave 磁序中的非线性自旋输运
@@ -111,19 +105,6 @@ i-wave 部分提供了一个重要对照：它可以帮助区分“普通自旋 
 
 - 信号是否在特定晶向出现或消失
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[f-wave 磁性]]
-- [[g-wave 磁性]]
-- [[i-wave altermagnet]]
-- [[三阶自旋 Nernst 效应]]
-- [[强场超快]]
-- [[自旋输运对称性]]
-- [[超快热输运]]
-- [[非线性自旋二极管]]
-- [[高场磁光探测]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -140,3 +121,18 @@ i-wave 部分提供了一个重要对照：它可以帮助区分“普通自旋 
 **适用边界**：薄页面——原始材料仅题名加一句摘要性描述（本页自注'部分基于题名与摘要的概念性重构'），无公式、数值与具体材料；二极管信号的体效应/界面热不对称/磁畴/接触电阻起源未区分；三阶项与温度致材料参数变化、热膨胀的实验分离方案未给；i-wave 体系材料实现未指认。
 **代表作**：f-wave 磁体中的非线性自旋 Seebeck 二极管、g-wave 磁体中的三阶自旋 Nernst 效应与 i-wave altermagnets 中的自旋 Nernst 效应（arXiv:2602.19034）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[f-wave 磁性]]
+- [[g-wave 磁性]]
+- [[i-wave altermagnet]]
+- [[三阶自旋 Nernst 效应]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[自旋输运对称性]]
+- [[超快热输运]]
+- [[非线性自旋二极管]]
+- [[高场磁光探测]]
+<!-- /linsai-wikilinks -->

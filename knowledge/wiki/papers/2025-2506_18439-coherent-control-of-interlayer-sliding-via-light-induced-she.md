@@ -2,9 +2,9 @@
 title: "2025-2506_18439-coherent-control-of-interlayer-sliding-via-light-induced-she"
 type: "papers"
 created: "2026-08-29T08:12:55Z"
-updated: "2026-10-24T10:58:00Z"
+updated: "2026-10-31T11:45:33Z"
 tags: []
-related: ["强场超快", "相干控制"]
+related: ["Berry", "强场超快", "强场超快光学", "相干控制"]
 source_raw: "2025-2506.18439-coherent-control-of-interlayer-sliding-via-light-induced-she.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -69,6 +69,8 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相干控制]]
 <!-- /linsai-wikilinks -->

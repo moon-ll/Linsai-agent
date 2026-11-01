@@ -2,9 +2,9 @@
 title: "Attosecond physics hidden in Cherenkov radiation"
 type: "papers"
 created: "2026-10-16T04:52:15Z"
-updated: "2026-10-25T18:59:39Z"
+updated: "2026-10-31T11:44:02Z"
 tags: ["阿秒物理", "切伦科夫辐射", "强场超快", "电子-光子耦合", "attosecond"]
-related: ["attosecond-streaking", "dielectric-optics", "strong-field-ionization", "transition-radiation", "强场电离", "强场超快", "非线性光学"]
+related: ["attosecond-streaking", "dielectric-optics", "strong-field-ionization", "transition-radiation", "强场电离", "强场超快", "强场超快光学", "非线性光学"]
 source_raw: "2025-2411.00212-attosecond-physics-hidden-in-cherenkov-radiation.md"
 growth_stage: "seedling"
 confidence: 0.3
@@ -82,5 +82,6 @@ review_status: "pending"
 - [[transition-radiation]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->

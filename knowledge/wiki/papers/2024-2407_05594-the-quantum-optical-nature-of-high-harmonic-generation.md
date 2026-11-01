@@ -2,9 +2,9 @@
 title: "2024-2407_05594-the-quantum-optical-nature-of-high-harmonic-generation"
 type: "papers"
 created: "2026-10-21T18:53:23Z"
-updated: "2026-10-25T18:58:37Z"
+updated: "2026-10-31T11:42:34Z"
 tags: []
-related: ["强场超快", "强场驱动", "相干控制", "非线性光学", "高次谐波产生"]
+related: ["Stammer", "强场超快", "强场超快光学", "强场驱动", "相干控制", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2407.05594-the-quantum-optical-nature-of-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,7 +90,9 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Stammer]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相干控制]]
 - [[非线性光学]]

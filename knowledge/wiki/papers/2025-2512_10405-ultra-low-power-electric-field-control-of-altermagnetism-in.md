@@ -2,9 +2,9 @@
 title: "Ultra-low-power electric-field control of altermagnetism in MnTe heterostructures（MnTe 异质结中的超低功耗电场调控交错磁性）"
 type: "papers"
 created: "2026-10-28T04:54:50Z"
-updated: "2026-10-29T10:55:18Z"
+updated: "2026-10-31T11:47:25Z"
 tags: ["交错磁性", "MnTe异质结", "电场调控", "应变介导耦合", "ARPES", "强场超快光学"]
-related: ["2512.10405", "ARPES自旋劈裂", "MnTe/PMN-PT异质结", "arpes", "交变磁体", "交错磁性", "光控磁序", "压电应变调控", "奈尔温度", "强场超快", "自旋劈裂"]
+related: ["2512.10405", "ARPES自旋劈裂", "MnTe/PMN-PT异质结", "Yan", "arpes", "交变磁体", "交错磁性", "光控磁序", "压电应变调控", "奈尔温度", "强场超快", "强场超快光学", "自旋劈裂"]
 source_raw: "2025-2512.10405-ultra-low-power-electric-field-control-of-altermagnetism-in.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -155,6 +155,7 @@ MnTe 是目前交变磁性 ARPES 证据最扎实的材料之一，但已有工�
 - [[2512.10405]]
 - [[ARPES自旋劈裂]]
 - [[MnTe/PMN-PT异质结]]
+- [[Yan]]
 - [[arpes]]
 - [[交变磁体]]
 - [[交错磁性]]
@@ -162,5 +163,6 @@ MnTe 是目前交变磁性 ARPES 证据最扎实的材料之一，但已有工�
 - [[压电应变调控]]
 - [[奈尔温度]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

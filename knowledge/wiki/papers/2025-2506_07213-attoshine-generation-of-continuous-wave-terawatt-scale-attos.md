@@ -2,9 +2,9 @@
 title: "2025-2506_07213-attoshine-generation-of-continuous-wave-terawatt-scale-attos"
 type: "papers"
 created: "2026-08-29T05:37:50Z"
-updated: "2026-10-24T10:57:55Z"
+updated: "2026-10-31T11:45:25Z"
 tags: []
-related: ["强场超快", "强场驱动", "自由电子激光", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Han", "Yan", "强场超快", "强场超快光学", "强场驱动", "自由电子激光", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.07213-attoshine-generation-of-continuous-wave-terawatt-scale-attos.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -241,7 +241,10 @@ $$E_z(z) = -\frac{1}{2\pi\epsilon_0\gamma^2}\left(\ln\frac{b}{a} + \frac{1}{2}\r
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
+- [[Yan]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自由电子激光]]
 - [[量子几何]]

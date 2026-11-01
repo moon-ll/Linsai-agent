@@ -2,9 +2,9 @@
 title: "Terahertz photogalvanics in twisted bilayer graphene close to the second magic angle"
 type: "papers"
 created: "2026-10-02T05:06:28Z"
-updated: "2026-10-02T05:12:02Z"
+updated: "2026-10-31T11:40:29Z"
 tags: ["扭转双层石墨烯", "太赫兹", "光电流/光伏效应", "魔角", "对称性破缺", "莫尔超晶格"]
-related: ["photogalvanic effect", "point group symmetry breaking", "second magic angle", "twisted TMD homobilayers", "强场超快"]
+related: ["photogalvanic effect", "point group symmetry breaking", "second magic angle", "twisted TMD homobilayers", "强场超快", "强场超快光学"]
 source_raw: "2020-2006.08324-terahertz-photogalvanics-in-twisted-bilayer-graphene-close-t.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -56,15 +56,6 @@ review_status: "pending"
 - arXiv ID：2006.08324（Otteneder et al., 2020）
 - 原始材料中 abstract 字段为空，本笔记所写细节均严格限于元数据中明确给出的角度（0.6°）、方法（THz 光电流）、结论（点群降到最低、与小角 TMD 类似）以及标题所反映的"第二魔角"语境；未给出具体数值与未给出的实验细节均未编造。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[photogalvanic effect]]
-- [[point group symmetry breaking]]
-- [[second magic angle]]
-- [[twisted TMD homobilayers]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +72,14 @@ review_status: "pending"
 **适用边界**：摘要级元数据且 abstract 为空（本页自注'细节均严格限于元数据明确给出的角度/方法/结论，未编造'），0.6° 是精确魔角还是附近（偏离鲁棒性——'魔角物理 vs 莫尔对称性'边界）待核；测温条件（正常态还是已入关联相）未知；'点群降到最低'具体到 C₁ 还是 C₂/C₃ 中间态需电流张量对称性分析区分；THz 光电流对界面/衬底/接触电极不对称敏感——本征莫尔堆垛对称 vs 外禀因素的排除（flip sample/交换电极对照）需看正文；第二魔角平带宽度/关联能隙与第一魔角不同、机制不能直接外推；deepxiv 0.68、中等优先级。
 **代表作**：Otteneder 等, Terahertz photogalvanics in twisted bilayer graphene close to the second magic angle（THz 光电流，arXiv:2006.08324，2020）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[photogalvanic effect]]
+- [[point group symmetry breaking]]
+- [[second magic angle]]
+- [[twisted TMD homobilayers]]
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

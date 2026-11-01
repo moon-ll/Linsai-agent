@@ -2,9 +2,9 @@
 title: "Deep moiré potentials in twisted transition metal dichalcogenide bilayers"
 type: "papers"
 created: "2026-10-02T10:50:55Z"
-updated: "2026-10-24T04:55:29Z"
+updated: "2026-10-31T11:40:37Z"
 tags: ["莫尔超晶格", "扭转双层TMD", "STM测量", "能带调控", "强场超快"]
-related: ["WSe2/MoSe2异质结", "arpes", "pump-probe", "层间耦合", "强场电离", "强场超快", "强场驱动", "扭转电子学", "莫尔势深度", "莫尔超晶格", "高次谐波产生"]
+related: ["WSe2/MoSe2异质结", "arpes", "pump-probe", "层间耦合", "强场电离", "强场超快", "强场超快光学", "强场驱动", "扭转电子学", "莫尔势深度", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2021-2008.07696-deep-moiré-potentials-in-twisted-transition-metal-dichalcoge.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -86,6 +86,7 @@ review_status: "pending"
 - [[层间耦合]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[扭转电子学]]
 - [[莫尔势深度]]

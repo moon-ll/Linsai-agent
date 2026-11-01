@@ -2,9 +2,9 @@
 title: "2025-PhysRevLett_134_106403-framework-to-measure-quantum-metric-from-step-response"
 type: "papers"
 created: "2026-09-25T20:35:12Z"
-updated: "2026-10-26T04:58:06Z"
+updated: "2026-10-31T11:47:47Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "quantum metric", "圆二色性", "强场泵浦-探测", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
+related: ["Queiroz", "Verma", "general-quantum-geometry-inversion-20260726", "quantum metric", "圆二色性", "强场泵浦-探测", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-PhysRevLett.134.106403-framework-to-measure-quantum-metric-from-step-response.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,6 +79,8 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Queiroz]]
+- [[Verma]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[quantum metric]]
 - [[圆二色性]]

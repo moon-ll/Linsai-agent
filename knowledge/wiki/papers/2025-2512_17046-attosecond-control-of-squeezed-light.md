@@ -2,9 +2,9 @@
 title: "2025-2512_17046-attosecond-control-of-squeezed-light"
 type: "papers"
 created: "2026-08-29T03:58:32Z"
-updated: "2026-10-26T10:57:55Z"
+updated: "2026-10-31T11:47:31Z"
 tags: []
-related: ["2026-2601_08671-attosecond-quantum-optics", "Attosecond quantum optics", "bright squeezed vacuum", "协方差矩阵", "压缩态", "强场超快", "强场驱动", "相位匹配", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2601_08671-attosecond-quantum-optics", "Attosecond quantum optics", "Berry", "bright squeezed vacuum", "协方差矩阵", "压缩态", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.17046-attosecond-control-of-squeezed-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -193,10 +193,12 @@ digest_level: "fulltext"
 
 - [[2026-2601_08671-attosecond-quantum-optics]]
 - [[Attosecond quantum optics]]
+- [[Berry]]
 - [[bright squeezed vacuum]]
 - [[协方差矩阵]]
 - [[压缩态]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[量子几何]]

@@ -2,9 +2,9 @@
 title: "A no-go theorem for privacy in distributed sensing using Gaussian states"
 type: "papers"
 created: "2026-08-15T22:40:01Z"
-updated: "2026-10-24T11:00:44Z"
+updated: "2026-10-31T12:59:12Z"
 tags: ["quantum-sensing", "gaussian-states", "no-go-theorem", "distributed-sensing", "continuous-variable", "论文精读"]
-related: ["key-transient-quantum-phase-optical-20260726", "压缩态", "多参数估计", "强场超快", "强场驱动", "瞬态量子相位", "纠缠资源态", "连续变量量子计量", "量子网络隐私", "非高斯资源"]
+related: ["key-transient-quantum-phase-optical-20260726", "压缩态", "多参数估计", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位", "纠缠资源态", "连续变量量子计量", "量子网络隐私", "非高斯资源"]
 source_raw: "2026-2606.23796-a-no-go-theorem-for-privacy-in-distributed-sensing-using-gau.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,6 +68,7 @@ no-go 定理的方法论价值也值得我借鉴：明确刻画资源理论的�
 - [[压缩态]]
 - [[多参数估计]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[瞬态量子相位]]
 - [[纠缠资源态]]

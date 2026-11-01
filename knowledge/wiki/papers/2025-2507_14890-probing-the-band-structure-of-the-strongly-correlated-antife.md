@@ -2,9 +2,9 @@
 title: "2025-2507_14890-probing-the-band-structure-of-the-strongly-correlated-antife"
 type: "papers"
 created: "2026-09-25T21:47:38Z"
-updated: "2026-10-26T04:57:44Z"
+updated: "2026-10-31T11:45:51Z"
 tags: []
-related: ["Berry 曲率", "MnPS3", "Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强关联体系", "强场驱动", "磁振子-声子耦合", "量子几何"]
+related: ["Berry", "Berry 曲率", "MnPS3", "Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "强关联体系", "强场驱动", "磁振子-声子耦合", "量子几何"]
 source_raw: "2025-2507.14890-probing-the-band-structure-of-the-strongly-correlated-antife.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -164,6 +164,7 @@ T_N 附近的临界 ARPES（当前仅 45 K / 220 K 两点）——补足磁涨�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[Probing the band structure of the strongly correlated antiferromagnet NiPS3 across its phase transition]]

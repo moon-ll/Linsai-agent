@@ -2,9 +2,9 @@
 title: "2025-2505_24124-symmetry-breaking-magneto-optical-effects-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:32:12Z"
-updated: "2026-10-26T10:57:20Z"
+updated: "2026-10-31T11:45:20Z"
 tags: []
-related: ["2505.24124", "Berry 曲率", "CrSb", "TDDFT", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场泵浦-探测", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "阿秒科学", "高次谐波产生"]
+related: ["2505.24124", "Berry", "Berry 曲率", "CrSb", "TDDFT", "arpes", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal 等人", "交变磁体", "反常霍尔效应", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2025-2505.24124-symmetry-breaking-magneto-optical-effects-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -183,19 +183,41 @@ CrSb 体材在应变前因多重广义镜像对称性（含磁镜像、滑移镜
 **代表作**：本文（arXiv:2505.24124）；工具链：Quantum ESPRESSO + Yambo
 *方法卡回补 2026-09-28*
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：交变磁体对称性破缺磁光效应计算（Kubo 电导率 + BSE 激子 + 应变晶体场分析）
+
+**原理**：含 SOC 独立粒子近似下用 Kubo 型光学电导率公式算磁光响应（能量展宽 η=0.1 eV），介电函数 ε=δ+i(4π/ω)σ，极向 MOKE 由 θ_K+iη_K=−ε_xy/[(ε_xx−1)√ε_xx] 得；晶体场模型解释应变下自旋相反子晶格 d 轨道（d_z²、d_xz/d_yz）反向能级移动 → d–d 跃迁能量自旋通道去简并 → 吸收劈裂与 MOKE 峰位移动；第一性原理：Quantum ESPRESSO DFT+U（PBE + 优化守恒 Vanderbilt 赝势）基态，Yambo 算光学性质——半导体单层 V₂Se₂O 计入 BSE 激子效应（刚性剪刀 2.0 eV），金属性 CrSb 体相不计激子；应变方式：V₂Se₂O 沿 y 轴单轴（ϵ=−Δa/a，含 −3% 拉应变），CrSb 沿 [111]（c 向 [110] 倾斜，φ 90°→87° 步长 1°）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 展宽/剪刀 | η=0.1 eV；V₂Se₂O 刚性剪刀 2.0 eV + BSE 激子；CrSb 无 BSE | §理论 |
+| 材料体系 | 单层 V₂Se₂O（自旋群 |C₂||C₄z|，Néel 矢沿 z）；CrSb 体相（P6₃/mmc，Néel 矢 [001]）；补充 MnTe 体相（Néel 矢 [110]） | §材料 |
+| 应变 | V₂Se₂O 沿 y 单轴 ϵ=−Δa/a（正压负拉，含 −3%）；CrSb c 与 a/b 夹角 φ 90°→87°，步长 1° | §应变 |
+
+**适用边界**：独立粒子近似 + BSE 仅对半导体体系（金属激子效应缺失）；刚性剪刀修正忽略激子重整化的能量依赖；应变步长 1° 限制连续调谐分辨；磁光响应对展宽参数 η=0.1 eV 敏感。
+**代表作**：本文（arXiv:2505.24124）；工具链：Quantum ESPRESSO + Yambo
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2505.24124]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[TDDFT]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[Šmejkal 等人]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[莫尔超晶格]]

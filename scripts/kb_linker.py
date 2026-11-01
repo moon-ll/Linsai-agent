@@ -143,6 +143,91 @@ def apply_related(path: str, new_related: List[str]) -> bool:
     return True
 
 
+def apply_related_batch(items: List[Tuple[str, List[str]]]) -> int:
+    """批量写入 related（v7.2.75）。
+
+    背景：`apply_related` 每页做三件重活——
+      1. `save_wiki_page` → 内部逐条 `add_graph_edge`（每条都要读全量
+         5.1MB graph.json 再原子写回，实测 0.085s/条）
+      2. `save_wiki_page` → `log_growth` → growth-log 全量重写
+         （10.1MB / 38168 条，实测 0.18s/页）
+      3. `save_wiki_page` → `_inject_wikilinks` 重新解析 frontmatter
+    实测 758 页 × 平均 2 条 related 的补边批次里，图谱写 + growth-log
+    写合计 >250s，是 lc-kb-distill-pm 逼近 cron 3600s 硬超时的主要
+    成本之一（实测 2026-10-31 18:50 档 last_status=error）。
+
+    本接口把图谱写合并为 **1 次**（`add_graph_edges_batch`），
+    growth-log 写合并为 **1 次**（批量追加）。
+
+    Args:
+        items: (页面相对路径, 新增 related 标题列表) 序列。
+
+    Returns:
+        实际写入的页面数。
+    """
+    if not items:
+        return 0
+
+    import sys
+    sys.path.insert(0, str(SCRIPTS_DIR))
+    from knowledge_base import get_wiki_page, save_wiki_page
+    from kb_graph import add_graph_edges_batch, update_graph_nodes_batch
+    from kb_wiki import _now_utc
+    import knowledge_base as _kb
+
+    edge_pairs: List[Tuple[str, str, str]] = []
+    node_pairs: List[Tuple[str, str, str, str]] = []
+    written = 0
+    for path, new_related in items:
+        if not new_related:
+            continue
+        page = get_wiki_page(path)
+        if not page:
+            continue
+        fm = page.get("frontmatter", {})
+        existing = fm.get("related", [])
+        if isinstance(existing, str):
+            existing = [existing]
+        fm["related"] = existing + new_related
+        body = page.get("body", "")
+        # defer_graph / defer_growth_log：图谱与生长日志统一在批末补写
+        save_wiki_page(path, body, fm,
+                       defer_graph=True, defer_growth_log=True)
+        title = fm.get("title", "")
+        wiki_type = fm.get("type", "concepts")
+        growth_stage = fm.get("growth_stage", "growing")
+        if title:
+            node_pairs.append((title, wiki_type, str(path), growth_stage))
+        for target in new_related:
+            edge_pairs.append((title, target, "related"))
+        written += 1
+
+    # 图谱：节点与边各一次读-改-写（替代逐页逐条全量重写）
+    if node_pairs:
+        update_graph_nodes_batch(node_pairs)
+    if edge_pairs:
+        add_graph_edges_batch(edge_pairs)
+
+    # growth-log：批量追加一次（替代每页一次全量重写）
+    if written and _kb.log_growth:
+        try:
+            log = _kb._load_growth_log()
+            ts = _now_utc()
+            for path, _ in items:
+                log.append({
+                    "timestamp": ts,
+                    "action": "link",
+                    "target": path,
+                    "trigger": "auto",
+                    "reason": "kb_linker 批量补边",
+                })
+            _kb._save_growth_log(log)
+        except Exception:
+            pass  # 日志失败不阻塞补边
+
+    return written
+
+
 def scan_all(apply: bool = False) -> Dict[str, List[str]]:
     """扫描全部 wiki 页面，发现或应用 related 关联。
 
@@ -159,6 +244,7 @@ def scan_all(apply: bool = False) -> Dict[str, List[str]]:
     all_titles = _load_all_titles()
     pages = list_wiki_pages()
     results = {}
+    pending_items: List[Tuple[str, List[str]]] = []
 
     for page in pages:
         path = page.get("path", "")
@@ -168,7 +254,13 @@ def scan_all(apply: bool = False) -> Dict[str, List[str]]:
         if new_related:
             results[path] = new_related
             if apply:
-                apply_related(path, new_related)
+                pending_items.append((path, new_related))
+
+    # v7.2.75：apply 走批量路径——图谱写 + growth-log 写各合并为 1 次，
+    # 避免逐页逐边重复全量重写 5.1MB graph.json / 10.1MB growth-log.json
+    # （实测这是 lc-kb-distill-pm 逼近 cron 3600s 硬超时的主因）。
+    if apply and pending_items:
+        apply_related_batch(pending_items)
 
     return results
 

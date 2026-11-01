@@ -2,9 +2,9 @@
 title: "2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica"
 type: "papers"
 created: "2026-08-29T06:23:49Z"
-updated: "2026-10-26T04:57:06Z"
+updated: "2026-10-31T11:42:14Z"
 tags: []
-related: ["2024-2405_16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic", "2402.12899", "2405.01351", "2405.16125", "Berry 曲率", "High harmonic generation from electrons moving in topological spin textures", "general-ssh-weyl-20260920", "反常速度", "反常霍尔效应", "强场超快", "强场超快光谱", "强场驱动", "拓扑绝缘体", "时间反演对称性破缺", "莫尔超晶格", "量子几何"]
+related: ["2024-2405_16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic", "2402.12899", "2405.01351", "2405.16125", "Berry", "Berry 曲率", "High harmonic generation from electrons moving in topological spin textures", "general-ssh-weyl-20260920", "反常速度", "反常霍尔效应", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "拓扑绝缘体", "时间反演对称性破缺", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2405.01351-high-harmonic-generation-from-electrons-moving-in-topologica.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -218,12 +218,14 @@ HHG 已被证明可重建能带结构及 Berry 曲率表征的几何结构，但
 - [[2402.12899]]
 - [[2405.01351]]
 - [[2405.16125]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[High harmonic generation from electrons moving in topological spin textures]]
 - [[general-ssh-weyl-20260920]]
 - [[反常速度]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光谱]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]

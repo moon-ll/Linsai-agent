@@ -2,9 +2,9 @@
 title: "2026-2601_22019-intrinsic-nonlinear-gyrotropic-magnetic-effect-governed-by-s"
 type: "papers"
 created: "2026-09-26T13:08:11Z"
-updated: "2026-10-26T10:58:08Z"
+updated: "2026-10-31T11:48:46Z"
 tags: []
-related: ["Berry 曲率", "二次谐波产生", "交变磁体", "位移电流", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "时间反演对称性破缺", "自旋劈裂", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
+related: ["Berry", "Berry 曲率", "二次谐波产生", "交变磁体", "位移电流", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "时间反演对称性破缺", "自旋劈裂", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2601.22019-intrinsic-nonlinear-gyrotropic-magnetic-effect-governed-by-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,6 +126,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[二次谐波产生]]
 - [[交变磁体]]

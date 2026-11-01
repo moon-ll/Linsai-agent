@@ -2,9 +2,9 @@
 title: "2025-2511_12372-generation-of-bright-and-controllable-isolated-attosecond-x"
 type: "papers"
 created: "2026-09-27T03:00:56Z"
-updated: "2026-10-25T19:01:29Z"
+updated: "2026-10-31T11:47:07Z"
 tags: []
-related: ["2511.12372", "Generation of Bright and Controllable Isolated Attosecond X-Ray Pulses from Synchronized Mid-Infrared and Ultra-short Ultraviolet Laser Fields", "Krausz", "TDSE", "arpes", "general-mos2-20260905", "三步模型", "孤立阿秒脉冲", "强场超快", "强场驱动", "相位匹配", "量子几何", "阿秒科学"]
+related: ["2511.12372", "Generation of Bright and Controllable Isolated Attosecond X-Ray Pulses from Synchronized Mid-Infrared and Ultra-short Ultraviolet Laser Fields", "Krausz", "Lewenstein", "TDSE", "arpes", "general-mos2-20260905", "三步模型", "孤立阿秒脉冲", "强场超快", "强场驱动", "相位匹配", "量子几何", "阿秒科学"]
 source_raw: "2025-2511.12372-generation-of-bright-and-controllable-isolated-attosecond-x.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -156,6 +156,7 @@ MIR+UV双色方案可同时获得亮度提升、孤立性增强（单脉冲而�
 - [[2511.12372]]
 - [[Generation of Bright and Controllable Isolated Attosecond X-Ray Pulses from Synchronized Mid-Infrared and Ultra-short Ultraviolet Laser Fields]]
 - [[Krausz]]
+- [[Lewenstein]]
 - [[TDSE]]
 - [[arpes]]
 - [[general-mos2-20260905]]

@@ -2,9 +2,9 @@
 title: "2025-2505_08103-chiral-split-magnons-in-metallic-g-wave-altermagnets-insight"
 type: "papers"
 created: "2026-09-26T10:48:54Z"
-updated: "2026-10-26T10:57:17Z"
+updated: "2026-10-31T05:34:58Z"
 tags: []
-related: ["Chiral split magnons in metallic g-wave altermagnets: Insights from many-body perturbation theory", "CrSb", "TDDFT", "arpes", "general-new-idea-20260822", "交变磁体", "含时密度泛函", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["Chiral split magnons in metallic g-wave altermagnets: Insights from many-body perturbation theory", "CrSb", "PLAN", "TDDFT", "arpes", "general-new-idea-20260822", "交变磁体", "含时密度泛函", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2505.08103-chiral-split-magnons-in-metallic-g-wave-altermagnets-insight.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -192,6 +192,7 @@ merged_from: ["wiki/papers/2505.08103.md"]
 
 - [[Chiral split magnons in metallic g-wave altermagnets: Insights from many-body perturbation theory]]
 - [[CrSb]]
+- [[PLAN]]
 - [[TDDFT]]
 - [[arpes]]
 - [[general-new-idea-20260822]]

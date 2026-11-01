@@ -1,23 +1,17 @@
 ---
-
-
 title: "Compact, intense attosecond sources driven by hollow Gaussian beams"
 type: "papers"
 created: "2026-08-29T17:09:18Z"
-updated: "2026-09-26T04:59:28Z"
+updated: "2026-10-31T11:48:21Z"
 tags: ["HGB", "高次谐波", "阿秒脉冲", "离轴泵浦", "色散补偿", "台式阿秒源"]
-related: ["光束整形", "强场物理", "强场超快", "汤姆逊散射", "相位匹配", "阿秒科学", "高次谐波产生"]
+related: ["光束整形", "强场物理", "强场超快", "强场超快光学", "汤姆逊散射", "相位匹配", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2507.04550-compact-intense-attosecond-sources-driven-by-hollo.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.7
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
+digest_level: "abstract"
 ---
 
 # Compact, intense attosecond sources driven by hollow Gaussian beams
@@ -58,17 +52,6 @@ review_status: "pending"
 - 原始材料：2026-2507.04550-compact-intense-attosecond-sources-driven-by-hollo.md
 - 蒸馏时间：2026-08-29T17:09:18Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[光束整形]]
-- [[强场物理]]
-- [[强场超快]]
-- [[汤姆逊散射]]
-- [[相位匹配]]
-- [[阿秒科学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +62,16 @@ review_status: "pending"
 **适用边界**：页面为摘要级题录（71 行，无研究方法节）；不虚构参数，待精读后升级。
 **代表作**：本文（arXiv:2507.04550）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[光束整形]]
+- [[强场物理]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[汤姆逊散射]]
+- [[相位匹配]]
+- [[阿秒科学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

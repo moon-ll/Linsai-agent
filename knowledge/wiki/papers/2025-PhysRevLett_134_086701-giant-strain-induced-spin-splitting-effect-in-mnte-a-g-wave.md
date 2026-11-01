@@ -2,9 +2,9 @@
 title: "2025-PhysRevLett_134_086701-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave"
 type: "papers"
 created: "2026-09-25T18:49:23Z"
-updated: "2026-10-26T10:57:59Z"
+updated: "2026-10-31T11:47:46Z"
 tags: []
-related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "相干声子", "自旋劈裂"]
+related: ["arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场超快光学", "相干声子", "自旋劈裂"]
 source_raw: "2025-PhysRevLett.134.086701-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,6 +83,7 @@ digest_level: "abstract"
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相干声子]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

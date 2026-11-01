@@ -2,9 +2,9 @@
 title: "2026-2025_16672-high-harmonic-generation-in-two-dimensional-semiconductors"
 type: "papers"
 created: "2026-09-26T12:28:50Z"
-updated: "2026-10-25T19:02:06Z"
+updated: "2026-10-31T11:48:04Z"
 tags: []
-related: ["2025.16672", "general-mos2-20260905", "强场超快", "非线性光学", "高次谐波产生"]
+related: ["2025.16672", "general-mos2-20260905", "强场超快", "强场超快光学", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2025.16672-high-harmonic-generation-in-two-dimensional-semiconductors.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,6 +80,7 @@ digest_level: "abstract"
 - [[2025.16672]]
 - [[general-mos2-20260905]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

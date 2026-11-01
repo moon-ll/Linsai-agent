@@ -2,9 +2,9 @@
 title: "2025-2510_22036-nonlinear-phononic-slidetronics"
 type: "papers"
 created: "2026-09-27T03:29:16Z"
-updated: "2026-10-25T19:01:20Z"
+updated: "2026-10-31T11:46:50Z"
 tags: []
-related: ["2510.22036", "二次谐波产生", "交变磁体", "层间剪切模", "层间耦合", "强场超快", "强场驱动", "滑动铁电", "相干声子", "莫尔超晶格", "量子几何"]
+related: ["2510.22036", "Gao", "Han", "Wang", "Yan", "二次谐波产生", "交变磁体", "层间剪切模", "层间耦合", "强场超快", "强场驱动", "滑动铁电", "相干声子", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2510.22036-nonlinear-phononic-slidetronics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,6 +140,10 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2510.22036]]
+- [[Gao]]
+- [[Han]]
+- [[Wang]]
+- [[Yan]]
 - [[二次谐波产生]]
 - [[交变磁体]]
 - [[层间剪切模]]

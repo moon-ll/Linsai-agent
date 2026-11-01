@@ -2,9 +2,9 @@
 title: "CrSb(110)薄片中的反常横向响应与多场铁反铁磁-铁电阀值效应"
 type: "papers"
 created: "2026-09-27T10:54:10Z"
-updated: "2026-10-26T10:58:52Z"
+updated: "2026-10-31T13:01:34Z"
 tags: ["CrSb", "反铁磁", "反常霍尔效应", "MOKE", "多场调控", "自旋劈裂", "DFT+NEGF", "强场超快候选"]
-related: ["CrSb", "general-order-parameter-ultrafast-readout-20260727", "反常横向输运", "反常霍尔效应", "强场超快", "相干声子", "磁光克尔效应", "自旋-电荷-轨道耦合阀值", "自旋劈裂", "铁反铁磁体(altermagnet)", "高Tc反铁磁"]
+related: ["CrSb", "general-order-parameter-ultrafast-readout-20260727", "反常横向输运", "反常霍尔效应", "强场超快", "强场超快光学", "相干声子", "磁光克尔效应", "自旋-电荷-轨道耦合阀值", "自旋劈裂", "铁反铁磁体(altermagnet)", "高Tc反铁磁"]
 source_raw: "2026-2607.11222-anomalous-transverse-response-and-multi-field-ferrialtermagn.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -103,6 +103,7 @@ digest_level: "abstract"
 - [[反常横向输运]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相干声子]]
 - [[磁光克尔效应]]
 - [[自旋-电荷-轨道耦合阀值]]

@@ -2,9 +2,9 @@
 title: "Time-resolved magneto-optical Kerr effect in the altermagnet candidate MnTe"
 type: "papers"
 created: "2026-09-27T10:51:21Z"
-updated: "2026-10-26T10:56:58Z"
+updated: "2026-10-31T11:43:37Z"
 tags: ["papers", "altermagnet", "MnTe", "TR-MOKE", "ultrafast", "magnon-phonon coupling", "strong-field optics"]
-related: ["CrSb", "pump-probe", "交变磁体", "强场太赫兹驱动", "强场超快", "强场驱动", "时间分辨磁光克尔", "时间分辨磁光克尔效应", "相干声子", "磁振子-声子耦合", "自旋劈裂", "超快磁化动力学"]
+related: ["CrSb", "pump-probe", "交变磁体", "强场太赫兹驱动", "强场超快", "强场超快光学", "强场驱动", "时间分辨磁光克尔", "时间分辨磁光克尔效应", "相干声子", "磁振子-声子耦合", "自旋劈裂", "超快磁化动力学"]
 source_raw: "2024-2504.05020-time-resolved-magneto-optical-kerr-effect-in-the-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -77,6 +77,7 @@ digest_level: "abstract"
 - [[交变磁体]]
 - [[强场太赫兹驱动]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[时间分辨磁光克尔]]
 - [[时间分辨磁光克尔效应]]

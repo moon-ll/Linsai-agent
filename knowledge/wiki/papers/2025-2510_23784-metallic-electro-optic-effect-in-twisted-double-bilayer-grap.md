@@ -2,9 +2,9 @@
 title: "2025-2510_23784-metallic-electro-optic-effect-in-twisted-double-bilayer-grap"
 type: "papers"
 created: "2026-08-29T07:39:53Z"
-updated: "2026-10-26T04:57:56Z"
+updated: "2026-10-31T11:46:52Z"
 tags: []
-related: ["Berry 曲率", "交变磁体", "圆二色性", "强场超快", "强场驱动", "量子几何"]
+related: ["Berry", "Berry 曲率", "交变磁体", "圆二色性", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2510.23784-metallic-electro-optic-effect-in-twisted-double-bilayer-grap.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,6 +91,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[交变磁体]]
 - [[圆二色性]]

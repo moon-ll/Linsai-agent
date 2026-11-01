@@ -2,9 +2,9 @@
 title: "2024-2410_19655-the-advantages-of-polarization-control-in-rabbitt"
 type: "papers"
 created: "2026-08-29T12:25:28Z"
-updated: "2026-10-25T18:59:05Z"
+updated: "2026-10-31T11:43:18Z"
 tags: []
-related: ["2410.19655", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "相位匹配", "自由电子激光", "量子几何", "阿秒科学"]
+related: ["2410.19655", "Han", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "相位匹配", "自由电子激光", "量子几何", "阿秒科学"]
 source_raw: "2024-2410.19655-the-advantages-of-polarization-control-in-rabbitt.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -301,6 +301,7 @@ RABBITT 是阿秒科学中通过 XUV+IR 双光子干涉重建阿秒脉冲链时�
 ## 关联概念
 
 - [[2410.19655]]
+- [[Han]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDSE]]

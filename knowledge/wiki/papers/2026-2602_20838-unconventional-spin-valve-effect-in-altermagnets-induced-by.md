@@ -2,9 +2,9 @@
 title: "交错磁体中由 Rashba 自旋轨道耦合与三重态超导诱导的非传统自旋阀效应"
 type: "papers"
 created: "2026-10-27T10:50:56Z"
-updated: "2026-10-27T10:56:37Z"
+updated: "2026-10-31T11:49:00Z"
 tags: ["强场超快光学", "交错磁体", "Rashba自旋轨道耦合", "三重态超导", "自旋阀效应"]
-related: ["强场超快", "自旋劈裂", "自旋选择输运", "超导配对对称性", "超快光学调控", "非平衡自旋动力学"]
+related: ["强场超快", "强场超快光学", "自旋劈裂", "自旋选择输运", "超导配对对称性", "超快光学调控", "非平衡自旋动力学"]
 source_raw: "2026-2602.20838-unconventional-spin-valve-effect-in-altermagnets-induced-by.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -45,16 +45,6 @@ review_status: "pending"
 
 其关键方法思路是利用 Rashba 耦合产生动量依赖的自旋劈裂，并将其转换为可测量的自旋阀响应。这使界面自旋轨道耦合不再只是能带或态密度的静态特征，而成为
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[自旋劈裂]]
-- [[自旋选择输运]]
-- [[超导配对对称性]]
-- [[超快光学调控]]
-- [[非平衡自旋动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -65,3 +55,15 @@ review_status: "pending"
 **适用边界**：摘要级且正文截断（方法亮点第 2 条中断）：器件参数/输运计算细节未给；三重态配对对称性的电学辨识判据未展开；强场调控属待验证设想（无 PDF）。
 **代表作**：Unconventional spin valve effect in altermagnets induced by Rashba spin–orbit coupling and triplet superconductivity, arXiv:2602.20838 (2026)
 *方法卡回补 2026-10-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场超快光学]]
+- [[自旋劈裂]]
+- [[自旋选择输运]]
+- [[超导配对对称性]]
+- [[超快光学调控]]
+- [[非平衡自旋动力学]]
+<!-- /linsai-wikilinks -->

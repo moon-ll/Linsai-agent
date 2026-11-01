@@ -2,9 +2,9 @@
 title: "2026-2604_27864-second-harmonic-generation-and-third-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T04:26:40Z"
-updated: "2026-10-25T19:03:24Z"
+updated: "2026-10-31T11:50:03Z"
 tags: []
-related: ["2604.27864", "Second harmonic generation and third harmonic generation in topological insulator-based van der Waals metamaterials", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "能谷电子学", "莫尔超晶格", "量子几何", "量子度规", "阿秒脉冲串", "非线性光学", "高次谐波产生"]
+related: ["2604.27864", "Han", "Second harmonic generation and third harmonic generation in topological insulator-based van der Waals metamaterials", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "能谷电子学", "莫尔超晶格", "量子几何", "量子度规", "阿秒脉冲串", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2604.27864-second-harmonic-generation-and-third-harmonic-generation-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,6 +177,7 @@ merged_from: ["wiki/papers/2604.27864.md"]
 ## 关联概念
 
 - [[2604.27864]]
+- [[Han]]
 - [[Second harmonic generation and third harmonic generation in topological insulator-based van der Waals metamaterials]]
 - [[层间耦合]]
 - [[强场超快]]

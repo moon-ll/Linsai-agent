@@ -2,9 +2,9 @@
 title: "有限体系高次谐波产生中的关联效应"
 type: "papers"
 created: "2026-10-26T18:53:42Z"
-updated: "2026-10-26T18:54:38Z"
+updated: "2026-10-31T11:40:52Z"
 tags: ["强场超快光学", "高次谐波产生", "Hubbard模型", "电子关联", "有限尺寸效应"]
-related: ["Mott极限", "强场超快", "有限体系HHG", "有限尺寸效应", "电子关联", "谐波谱增强", "量子几何", "量子几何反演", "高次谐波产生"]
+related: ["Mott极限", "强场超快", "强场超快光学", "有限体系HHG", "有限尺寸效应", "电子关联", "谐波谱增强", "量子几何", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2201.06879-correlation-effects-in-high-harmonic-generation-from-finite.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -73,19 +73,6 @@ review_status: "pending"
 - 论文：A. Yamada et al., *Correlation effects in high-harmonic generation from finite systems*, arXiv:2201.06879, 2022
 - 蒸馏时间：2026-10-26T18:53:42Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Mott极限]]
-- [[强场超快]]
-- [[有限体系HHG]]
-- [[有限尺寸效应]]
-- [[电子关联]]
-- [[谐波谱增强]]
-- [[量子几何]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -102,3 +89,19 @@ review_status: "pending"
 **适用边界**：摘要级：增强的归一化基准/绝对产额未给；U~0.8t₀ 阈值普适性待核（晶格/填充/驱动依赖未明）；关联增强微观过程与相位/时间结构影响未涉及；有限尺寸收敛性需跨尺寸验证（无 PDF）。
 **代表作**：A. Yamada et al., Correlation effects in high harmonic generation from finite systems, arXiv:2201.06879 (2022)
 *方法卡回补 2026-10-26*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Mott极限]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[有限体系HHG]]
+- [[有限尺寸效应]]
+- [[电子关联]]
+- [[谐波谱增强]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

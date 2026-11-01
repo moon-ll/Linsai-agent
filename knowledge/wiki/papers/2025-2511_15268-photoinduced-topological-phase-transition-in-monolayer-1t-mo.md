@@ -2,9 +2,9 @@
 title: "2025-2511_15268-photoinduced-topological-phase-transition-in-monolayer-1t-mo"
 type: "papers"
 created: "2026-09-26T14:28:24Z"
-updated: "2026-10-26T04:58:00Z"
+updated: "2026-10-31T11:47:10Z"
 tags: []
-related: ["Berry 曲率", "general-mos2-20260905", "交变磁体", "光致拓扑相变", "圆二色性", "强场超快", "强场驱动", "电荷密度波", "谷极化", "量子几何", "量子几何张量", "量子度规"]
+related: ["Berry", "Berry 曲率", "Han", "general-mos2-20260905", "交变磁体", "光致拓扑相变", "圆二色性", "强场超快", "强场驱动", "电荷密度波", "谷极化", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-2511.15268-photoinduced-topological-phase-transition-in-monolayer-1t-mo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,7 +90,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[general-mos2-20260905]]
 - [[交变磁体]]
 - [[光致拓扑相变]]

@@ -2,9 +2,9 @@
 title: "2025-2503_21698-anisotropic-light-tailored-rkky-interaction-in-two-dimension"
 type: "papers"
 created: "2026-09-27T02:08:26Z"
-updated: "2026-10-26T10:57:12Z"
+updated: "2026-10-31T11:44:49Z"
 tags: []
-related: ["2602.20862", "Anisotropic light-tailored RKKY interaction in two-dimensional d-wave altermagnets", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
+related: ["2602.20862", "Anisotropic light-tailored RKKY interaction in two-dimensional d-wave altermagnets", "Berry", "Berry 曲率", "Han", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2025-2503.21698-anisotropic-light-tailored-rkky-interaction-in-two-dimension.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -148,7 +148,9 @@ RKKY在磁性杂质应用中构成干扰，但现有调控手段（电场、应�
 
 - [[2602.20862]]
 - [[Anisotropic light-tailored RKKY interaction in two-dimensional d-wave altermagnets]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]

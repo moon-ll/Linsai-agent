@@ -2,9 +2,9 @@
 title: "论文精读：No-Go Theorems for Quantum Transport Metrics from Fixed Cost Operators（arXiv:2607.28358）"
 type: "papers"
 created: "2026-08-15T22:37:05Z"
-updated: "2026-10-25T19:04:28Z"
+updated: "2026-10-31T13:01:34Z"
 tags: ["量子最优传输", "no-go定理", "量子输运度量", "论文精读", "强场超快"]
-related: ["Wasserstein距离", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场驱动", "电荷迁移", "瞬态量子相位", "量子可训练性", "量子态度量", "量子输运"]
+related: ["Gao", "Wasserstein距离", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场驱动", "电荷迁移", "瞬态量子相位", "量子可训练性", "量子态度量", "量子输运"]
 source_raw: "2026-2607.28358-no-go-theorems-for-quantum-transport-metrics-from-fixed-cost.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -73,6 +73,7 @@ has_fulltext: true
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Gao]]
 - [[Wasserstein距离]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]

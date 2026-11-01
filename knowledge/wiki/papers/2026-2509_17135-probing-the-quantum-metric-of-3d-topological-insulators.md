@@ -2,9 +2,9 @@
 title: "Probing the quantum metric of 3D topological insulators"
 type: "papers"
 created: "2026-10-15T18:52:03Z"
-updated: "2026-10-25T19:02:24Z"
+updated: "2026-10-31T11:48:26Z"
 tags: ["量子度规", "三维拓扑绝缘体", "非线性磁电阻", "量子几何", "输运测量", "Sb2Te3"]
-related: ["2407.06659", "2509.17135", "Berry 曲率", "Berry曲率", "general-quantum-geometry-inversion-20260726", "quantum metric", "具有自旋-动量锁定电子的量子度规", "强场超快", "强场驱动", "强场驱动拓扑相变", "拓扑绝缘体", "拓扑表面态", "时间分辨量子度量学", "量子几何", "量子几何反演", "量子度规", "非线性光学", "非线性光学响应", "非线性霍尔效应"]
+related: ["2407.06659", "2509.17135", "Berry", "Berry 曲率", "Berry曲率", "Sala", "general-quantum-geometry-inversion-20260726", "quantum metric", "具有自旋-动量锁定电子的量子度规", "强场超快", "强场超快光学", "强场驱动", "强场驱动拓扑相变", "拓扑绝缘体", "拓扑表面态", "时间分辨量子度量学", "量子几何", "量子几何反演", "量子度规", "非线性光学", "非线性光学响应", "非线性霍尔效应"]
 source_raw: "2026-2509.17135-probing-the-quantum-metric-of-3d-topological-insulators.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -122,12 +122,15 @@ merged_from: ["wiki/papers/2509.17135.md"]
 
 - [[2407.06659]]
 - [[2509.17135]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Sala]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[quantum metric]]
 - [[具有自旋-动量锁定电子的量子度规]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[强场驱动拓扑相变]]
 - [[拓扑绝缘体]]

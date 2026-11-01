@@ -2,9 +2,9 @@
 title: "2021-2112_01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr"
 type: "papers"
 created: "2026-08-29T08:06:49Z"
-updated: "2026-10-26T04:56:53Z"
+updated: "2026-10-31T11:40:46Z"
 tags: []
-related: ["2112.01745", "Berry 曲率", "Weyl semimetal", "general-ssh-weyl-20260920", "交变磁体", "反常速度", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "时间反演对称性破缺", "莫尔超晶格", "载波包络相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
+related: ["2112.01745", "Berry", "Berry 曲率", "Luu", "Weyl semimetal", "general-ssh-weyl-20260920", "交变磁体", "反常速度", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "时间反演对称性破缺", "莫尔超晶格", "载波包络相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
 source_raw: "2021-2112.01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -215,13 +215,16 @@ Dirac→Weyl 转变需破缺 IS 或 𝒯。拓扑绝缘体 HHG 实验已表明�
 ## 关联概念
 
 - [[2112.01745]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Luu]]
 - [[Weyl semimetal]]
 - [[general-ssh-weyl-20260920]]
 - [[交变磁体]]
 - [[反常速度]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[拓扑表面态]]

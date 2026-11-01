@@ -2,9 +2,9 @@
 title: "2025-2506_13890-spin-currents-in-rashba-altermagnets-from-equilibrium-to-non"
 type: "papers"
 created: "2026-09-26T23:14:30Z"
-updated: "2026-10-26T10:57:24Z"
+updated: "2026-10-31T11:45:30Z"
 tags: []
-related: ["Berry 曲率", "MnPS3", "交变磁体", "反常速度", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规", "非线性光学"]
+related: ["Berry", "Berry 曲率", "MnPS3", "交变磁体", "反常速度", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2506.13890-spin-currents-in-rashba-altermagnets-from-equilibrium-to-non.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,6 +127,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[交变磁体]]

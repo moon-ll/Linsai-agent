@@ -2,9 +2,9 @@
 title: "Interband Berry phase in laser-driven crystals — Uzan-Narovlansky et al., Nature 626, 66 (2024)"
 type: "papers"
 created: "2026-09-30T04:50:43Z"
-updated: "2026-10-25T18:59:30Z"
+updated: "2026-10-31T11:43:51Z"
 tags: ["Berry-phase", "HHG", "attosecond", "strong-field", "topological-bands", "α-quartz"]
-related: ["Berry 曲率", "HHG as Berry-phase probe", "TDDFT", "attosecond interferometry", "interband Berry phase", "internal k-space interferometer", "key-transient-quantum-phase-optical-20260726", "trivial-insulator Berry curvature", "强场超快", "瞬态量子相位", "载波包络相位"]
+related: ["Berry", "Berry 曲率", "HHG as Berry-phase probe", "Han", "TDDFT", "attosecond interferometry", "interband Berry phase", "internal k-space interferometer", "key-transient-quantum-phase-optical-20260726", "trivial-insulator Berry curvature", "强场超快", "强场超快光学", "瞬态量子相位", "载波包络相位"]
 source_raw: "2024-s41586-023-06828-5-observation-of-interband-berry-phase-in-laser-driven-crystal.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -71,8 +71,10 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[HHG as Berry-phase probe]]
+- [[Han]]
 - [[TDDFT]]
 - [[attosecond interferometry]]
 - [[interband Berry phase]]
@@ -80,6 +82,7 @@ review_status: "pending"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[trivial-insulator Berry curvature]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[瞬态量子相位]]
 - [[载波包络相位]]
 <!-- /linsai-wikilinks -->

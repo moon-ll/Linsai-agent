@@ -2,9 +2,9 @@
 title: "Multiplet-Selective Photoelectron Diffraction from an Altermagnet"
 type: "papers"
 created: "2026-09-29T18:54:25Z"
-updated: "2026-09-29T18:57:28Z"
+updated: "2026-10-31T11:50:32Z"
 tags: ["papers", "altermagnet", "photoelectron-diffraction", "multiplet", "CrSb", "strong-field-adjacent"]
-related: ["CrSb", "altermagnetism", "arpes", "multiplet-resolved PES", "photoelectron diffraction", "real-space magnetic imaging", "交变磁体", "强场超快", "自由电子激光"]
+related: ["CrSb", "altermagnetism", "arpes", "multiplet-resolved PES", "photoelectron diffraction", "real-space magnetic imaging", "交变磁体", "强场超快", "强场超快光学", "自由电子激光"]
 source_raw: "2026-2605.31531-multiplet-selective-photoelectron-diffraction-from-an-alterm.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -47,19 +47,6 @@ review_status: "pending"
 - 原始材料：2026-2605.31531-multiplet-selective-photoelectron-diffraction-from-an-alterm.md
 - 蒸馏时间：2026-09-29T18:54:25Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[CrSb]]
-- [[altermagnetism]]
-- [[arpes]]
-- [[multiplet-resolved PES]]
-- [[photoelectron diffraction]]
-- [[real-space magnetic imaging]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[自由电子激光]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +63,18 @@ review_status: "pending"
 **适用边界**：纯理论计算（has_pdf: false、unread/pool），30–50% 不对称度的实验可观测性（收集立体角/样品取向畴分布/终态寿命展宽下的信号保持）未评估；多电子通道的时间动力学（强场激发/时间分辨泵浦-探测下 Y₁±¹ 通道的退相干与关联）为强场超快切入空白；对其他交变磁体系（RuO₂/MnTe）的普适性未验证；30–50% 不对称度中纯磁序 vs 晶体场对称性的贡献分解未给出；强场多光子内壳层电离下多电子分辨 PED 不对称度是否保持/被相干增强为 follow-up 思路。
 **代表作**：Multiplet-Selective Photoelectron Diffraction from an Altermagnet（CrSb，Cr 3p PED 理论计算，arXiv:2605.31531，2026）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[altermagnetism]]
+- [[arpes]]
+- [[multiplet-resolved PES]]
+- [[photoelectron diffraction]]
+- [[real-space magnetic imaging]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[自由电子激光]]
+<!-- /linsai-wikilinks -->

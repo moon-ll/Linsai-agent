@@ -2,9 +2,9 @@
 title: "Effect of Strain on the Band Gap of Monolayer MoS2"
 type: "papers"
 created: "2026-10-12T10:50:56Z"
-updated: "2026-10-25T18:58:31Z"
+updated: "2026-10-31T11:42:27Z"
 tags: ["TMD", "MoS2", "应变工程", "带隙调控", "第一性原理", "NSFC-强场超快"]
-related: ["2406.06020", "MoS2单层", "TDDFT", "TDSE", "key-transient-quantum-phase-optical-20260726", "半导体-金属转变", "应变工程", "强场超快", "强场驱动", "直接-间接带隙转变", "瞬态量子相位", "范德华异质结", "高次谐波产生"]
+related: ["2406.06020", "Han", "MoS2单层", "TDDFT", "TDSE", "key-transient-quantum-phase-optical-20260726", "半导体-金属转变", "应变工程", "强场超快", "强场超快光学", "强场驱动", "直接-间接带隙转变", "瞬态量子相位", "范德华异质结", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2406.06020-effect-of-strain-on-the-band-gap-of-monolayer-mos2.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -137,6 +137,7 @@ merged_from: ["wiki/papers/2406.06020.md"]
 ## 关联概念
 
 - [[2406.06020]]
+- [[Han]]
 - [[MoS2单层]]
 - [[TDDFT]]
 - [[TDSE]]
@@ -144,9 +145,11 @@ merged_from: ["wiki/papers/2406.06020.md"]
 - [[半导体-金属转变]]
 - [[应变工程]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[直接-间接带隙转变]]
 - [[瞬态量子相位]]
 - [[范德华异质结]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

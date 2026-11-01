@@ -2,9 +2,9 @@
 title: "SnS2 静电掺杂增强非线性光学吸收（Adv. Optical Mater. 2025）"
 type: "papers"
 created: "2026-09-30T04:54:08Z"
-updated: "2026-10-25T19:01:57Z"
+updated: "2026-10-31T11:47:49Z"
 tags: ["SnS2", "二维材料", "非线性吸收", "静电掺杂", "H离子插层", "饱和吸收", "多光子吸收", "光学神经网络"]
-related: ["arpes", "二维半导体非线性", "光学限幅与调制", "强场超快", "强场超快光学", "强场驱动", "电学可调非线性", "非线性光学"]
+related: ["Han", "arpes", "二维半导体非线性", "光学限幅与调制", "强场超快", "强场超快光学", "强场驱动", "电学可调非线性", "非线性光学"]
 source_raw: "2025-adom.202502300-enhancing-nonlinear-optical-absorption-in-sns2-through-elect.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -106,6 +106,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[arpes]]
 - [[二维半导体非线性]]
 - [[光学限幅与调制]]

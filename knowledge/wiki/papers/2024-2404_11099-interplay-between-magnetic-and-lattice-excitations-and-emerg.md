@@ -2,9 +2,9 @@
 title: "MnPSe3-xSx中磁与晶格激发互作及多相变涌现——论文精读笔记"
 type: "papers"
 created: "2026-10-14T10:53:48Z"
-updated: "2026-10-24T10:56:23Z"
+updated: "2026-10-31T11:42:09Z"
 tags: ["Raman散射", "自旋-声子耦合", "MnPSe3-xSx", "磁激发", "相变", "强场超快关联"]
-related: ["Berry曲率", "MnPS3", "Rashba效应", "arpes", "二磁振子-声子杂化", "反铁磁序", "强场泵浦-探测", "强场超快", "强场驱动", "强场驱动相变"]
+related: ["Berry", "Berry曲率", "MnPS3", "Rashba效应", "arpes", "二磁振子-声子杂化", "反铁磁序", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "强场驱动相变"]
 source_raw: "2024-2404.11099-interplay-between-magnetic-and-lattice-excitations-and-emerg.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -77,6 +77,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[MnPS3]]
 - [[Rashba效应]]
@@ -85,6 +86,7 @@ review_status: "pending"
 - [[反铁磁序]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[强场驱动相变]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "HHG in solids with and without topological edge states — Bauer & Hansen (2018)"
 type: "papers"
 created: "2026-10-04T18:50:18Z"
-updated: "2026-10-25T18:57:10Z"
+updated: "2026-10-31T11:40:09Z"
 tags: ["HHG", "拓扑", "TDDFT", "一维链", "边缘态", "强场超快", "相干干涉"]
-related: ["1711.05783", "SSH模型", "TDDFT", "general-ssh-weyl-20260920", "含时密度泛函", "强场电离", "强场超快", "强场高次谐波", "拓扑边态", "拓扑边缘态", "次带隙谐波", "相消干涉", "高次谐波产生"]
+related: ["1711.05783", "Ghimire", "Han", "SSH模型", "TDDFT", "general-ssh-weyl-20260920", "含时密度泛函", "强场电离", "强场超快", "强场高次谐波", "拓扑边态", "拓扑边缘态", "次带隙谐波", "相消干涉", "高次谐波产生"]
 source_raw: "2018-1711.05783-high-harmonic-generation-in-solids-with-and-without-topologi.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -121,6 +121,8 @@ High-harmonic generation in solids with and without topological edge states — 
 ## 关联概念
 
 - [[1711.05783]]
+- [[Ghimire]]
+- [[Han]]
 - [[SSH模型]]
 - [[TDDFT]]
 - [[general-ssh-weyl-20260920]]

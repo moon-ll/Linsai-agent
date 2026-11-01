@@ -2,9 +2,9 @@
 title: "Phonon-enhanced optical spin-conductivity and spin-splitter effect in altermagnets"
 type: "papers"
 created: "2026-09-28T04:56:37Z"
-updated: "2026-10-26T10:57:28Z"
+updated: "2026-10-31T11:45:43Z"
 tags: ["altermagnet", "spin-conductivity", "electron-phonon-coupling", "Holstein-model", "spin-splitter", "ultrafast-spintronics"]
-related: ["CrSb", "Holstein model", "MnPS3", "altermagnetism", "electron-phonon coupling", "general-berry-mnps3-rashba-20260816", "optical-spin-conductivity", "pump-probe", "spin-splitter effect", "tight-binding", "交变磁体", "强场超快", "相干声子", "自旋劈裂"]
+related: ["Berry", "CrSb", "Han", "Holstein model", "MnPS3", "altermagnetism", "electron-phonon coupling", "general-berry-mnps3-rashba-20260816", "optical-spin-conductivity", "pump-probe", "spin-splitter effect", "tight-binding", "交变磁体", "强场超快", "强场超快光学", "相干声子", "自旋劈裂"]
 source_raw: "2025-2507.03571-phonon-enhanced-optical-spin-conductivity-and-spin-splitter.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -62,7 +62,9 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[CrSb]]
+- [[Han]]
 - [[Holstein model]]
 - [[MnPS3]]
 - [[altermagnetism]]
@@ -74,6 +76,7 @@ review_status: "pending"
 - [[tight-binding]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相干声子]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

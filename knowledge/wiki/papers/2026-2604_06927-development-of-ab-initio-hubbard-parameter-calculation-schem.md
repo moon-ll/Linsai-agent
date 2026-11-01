@@ -2,9 +2,9 @@
 title: "CP2K 实时 TDDFT 中的从头 Hubbard 参数计算：能量依赖性与动态屏蔽"
 type: "papers"
 created: "2026-10-29T04:50:53Z"
-updated: "2026-10-29T10:55:21Z"
+updated: "2026-10-31T11:49:39Z"
 tags: ["实时TDDFT", "Hubbard参数", "ACBN0", "非平衡动力学", "强场超快光学"]
-related: ["MnPS3", "TDDFT", "k点采样", "动态屏蔽", "强场超快", "强场驱动", "最小跟踪线性响应", "能量依赖 Hubbard U"]
+related: ["MnPS3", "TDDFT", "k点采样", "动态屏蔽", "强场超快", "强场超快光学", "强场驱动", "最小跟踪线性响应", "能量依赖 Hubbard U"]
 source_raw: "2026-2604.06927-development-of-ab-initio-hubbard-parameter-calculation-schem.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -113,6 +113,7 @@ review_status: "pending"
 - [[k点采样]]
 - [[动态屏蔽]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[最小跟踪线性响应]]
 - [[能量依赖 Hubbard U]]

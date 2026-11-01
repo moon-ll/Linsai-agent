@@ -2,9 +2,9 @@
 title: "2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum"
 type: "papers"
 created: "2026-08-29T16:16:16Z"
-updated: "2026-10-25T18:56:58Z"
+updated: "2026-10-31T11:39:52Z"
 tags: []
-related: ["1005.1253", "COLTRIMS", "Krausz", "TDSE", "pump-probe", "三步模型", "强场驱动", "载波包络相位", "量子几何", "阿秒科学", "高次谐波产生"]
+related: ["1005.1253", "COLTRIMS", "Krausz", "TDSE", "general-ssh-weyl-20260920", "pump-probe", "三步模型", "强场驱动", "载波包络相位", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2010-1005.1253-electronic-correlations-in-double-ionization-of-atoms-in-pum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -287,6 +287,7 @@ merged_from: ["wiki/papers/1005.1253.md"]
 - [[COLTRIMS]]
 - [[Krausz]]
 - [[TDSE]]
+- [[general-ssh-weyl-20260920]]
 - [[pump-probe]]
 - [[三步模型]]
 - [[强场驱动]]

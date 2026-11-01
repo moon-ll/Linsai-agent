@@ -2,9 +2,9 @@
 title: "BayesFlow：将自动工作流生成形式化为 Bayesian 后验采样的训练无关框架"
 type: "papers"
 created: "2026-10-19T10:52:17Z"
-updated: "2026-10-25T19:02:37Z"
+updated: "2026-10-31T11:48:46Z"
 tags: ["papers", "deepxiv-论文库", "AI-agent", "贝叶斯推断", "工作流生成", "训练无关方法"]
-related: ["TDSE", "look-ahead rollout", "元智能体", "强场超快", "自动工作流生成", "贝叶斯后验采样", "重要性加权"]
+related: ["PLAN", "TDSE", "look-ahead rollout", "元智能体", "强场超快", "强场超快光学", "自动工作流生成", "贝叶斯后验采样", "重要性加权"]
 source_raw: "2026-2601.22305-bayesflow-a-probability-inference-framework-for-meta-agent-a.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -78,10 +78,12 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[PLAN]]
 - [[TDSE]]
 - [[look-ahead rollout]]
 - [[元智能体]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自动工作流生成]]
 - [[贝叶斯后验采样]]
 - [[重要性加权]]

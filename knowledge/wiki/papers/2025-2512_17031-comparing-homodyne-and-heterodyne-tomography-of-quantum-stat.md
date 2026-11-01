@@ -2,9 +2,9 @@
 title: "Comparing Homodyne and Heterodyne Tomography of Quantum States of Light"
 type: "papers"
 created: "2026-10-09T10:52:56Z"
-updated: "2026-10-26T10:57:55Z"
+updated: "2026-10-31T11:47:31Z"
 tags: ["quantum层析", "零差检测", "外差检测", "连续变量量子态", "非高斯态", "压缩态"]
-related: ["FROG", "压缩态", "外差层析", "强场超快", "载波包络相位", "连续变量量子态重构", "量子态层析", "零差层析"]
+related: ["FROG", "压缩态", "外差层析", "强场超快", "强场超快光学", "载波包络相位", "连续变量量子态重构", "量子态层析", "零差层析"]
 source_raw: "2025-2512.17031-comparing-homodyne-and-heterodyne-tomography-of-quantum-stat.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,6 +75,7 @@ review_status: "pending"
 - [[压缩态]]
 - [[外差层析]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[载波包络相位]]
 - [[连续变量量子态重构]]
 - [[量子态层析]]

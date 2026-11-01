@@ -2,9 +2,9 @@
 title: "Nonadiabatic TDDFT at the Cost of ALDA — Ullrich & Tokatly (2019)"
 type: "papers"
 created: "2026-10-02T05:07:31Z"
-updated: "2026-10-25T18:57:15Z"
+updated: "2026-10-31T11:40:20Z"
 tags: ["TDDFT", "非绝热交换关联核", "强场超快", "计算效率", "OMXC"]
-related: ["ALDA", "TDDFT", "强场电离", "强场超快", "阻尼振子模型", "频率依赖XC核", "高次谐波"]
+related: ["ALDA", "Berry", "TDDFT", "强场电离", "强场超快", "阻尼振子模型", "频率依赖XC核", "高次谐波"]
 source_raw: "2019-1908.10941-nonadiabatic-time-dependent-density-functional-theory-at-the.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -77,6 +77,7 @@ Ullrich–Tokatly 提出的思路是：**既然 ALDA 的计算成本本质上由
 ## 关联概念
 
 - [[ALDA]]
+- [[Berry]]
 - [[TDDFT]]
 - [[强场电离]]
 - [[强场超快]]

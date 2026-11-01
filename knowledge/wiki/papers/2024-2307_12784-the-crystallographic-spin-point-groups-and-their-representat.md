@@ -2,9 +2,9 @@
 title: "晶体学自旋点群及其表示——论文精读笔记"
 type: "papers"
 created: "2026-10-02T04:51:24Z"
-updated: "2026-10-25T18:58:00Z"
+updated: "2026-10-31T11:41:38Z"
 tags: ["晶体学自旋点群", "磁对称性", "群表示论", "共表示", "弱自旋轨道耦合"]
-related: ["SHG磁对称诊断", "pump-probe", "spingroup-protected magnetic phase", "强场超快", "强场驱动", "磁性点群", "超快磁光", "超快自旋动力学", "非线性光学", "非线性光学选择定则"]
+related: ["SHG磁对称诊断", "pump-probe", "spingroup-protected magnetic phase", "强场超快", "强场超快光学", "强场驱动", "磁性点群", "超快磁光", "超快自旋动力学", "非线性光学", "非线性光学选择定则"]
 source_raw: "2024-2307.12784-the-crystallographic-spin-point-groups-and-their-representat.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -73,6 +73,7 @@ review_status: "pending"
 - [[pump-probe]]
 - [[spingroup-protected magnetic phase]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[磁性点群]]
 - [[超快磁光]]

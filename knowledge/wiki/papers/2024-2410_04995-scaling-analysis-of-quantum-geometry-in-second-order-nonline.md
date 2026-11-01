@@ -2,9 +2,9 @@
 title: "2024-2410_04995-scaling-analysis-of-quantum-geometry-in-second-order-nonline"
 type: "papers"
 created: "2026-09-25T20:25:05Z"
-updated: "2026-10-25T18:58:59Z"
+updated: "2026-10-31T11:43:10Z"
 tags: []
-related: ["2410.04995", "general-quantum-geometry-inversion-20260726", "反常霍尔效应", "强场电离", "贝里联络", "量子几何", "量子几何反演", "非线性光学", "非线性霍尔效应"]
+related: ["2410.04995", "Gao", "Sodemann", "Wang", "general-quantum-geometry-inversion-20260726", "反常霍尔效应", "强场电离", "贝里联络", "量子几何", "量子几何反演", "非线性光学", "非线性霍尔效应"]
 source_raw: "2024-2410.04995-scaling-analysis-of-quantum-geometry-in-second-order-nonline.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,6 +104,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2410.04995]]
+- [[Gao]]
+- [[Sodemann]]
+- [[Wang]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[反常霍尔效应]]
 - [[强场电离]]

@@ -2,9 +2,9 @@
 title: "Adaptive sequential Monte Carlo for structured cross validation in Bayesian hierarchical models"
 type: "papers"
 created: "2026-10-19T04:51:44Z"
-updated: "2026-10-24T04:56:59Z"
+updated: "2026-10-31T11:44:08Z"
 tags: ["贝叶斯层次模型", "序贯蒙特卡洛", "交叉验证", "自适应方法", "留出验证"]
-related: ["LOO-CV", "SMC", "后验路径构造", "层次贝叶斯推断", "强场电离", "强场超快", "阿秒瞬态吸收"]
+related: ["LOO-CV", "SMC", "后验路径构造", "层次贝叶斯推断", "强场电离", "强场超快", "强场超快光学", "阿秒瞬态吸收"]
 source_raw: "2025-2501.07685-adaptive-sequential-monte-carlo-for-structured-cross-validat.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -79,5 +79,6 @@ review_status: "pending"
 - [[层次贝叶斯推断]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

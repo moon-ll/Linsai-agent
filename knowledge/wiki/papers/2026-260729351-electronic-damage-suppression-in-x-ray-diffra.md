@@ -2,9 +2,9 @@
 title: "2026-260729351-electronic-damage-suppression-in-x-ray-diffra"
 type: "papers"
 created: "2026-08-29T12:42:26Z"
-updated: "2026-10-27T18:55:52Z"
+updated: "2026-10-31T12:59:27Z"
 tags: []
-related: ["2026-2607_29351-electronic-damage-suppression-in-x-ray-diffraction", "强场超快", "强场驱动", "自由电子激光", "莫尔超晶格", "量子几何", "阿秒科学"]
+related: ["2026-2607_29351-electronic-damage-suppression-in-x-ray-diffraction", "强场超快", "强场超快光学", "强场驱动", "自由电子激光", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2026-260729351-electronic-damage-suppression-in-x-ray-diffra.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -190,6 +190,7 @@ merged_from: ["wiki/papers/2026-2607_29351-electronic-damage-suppression-in-x-ra
 
 - [[2026-2607_29351-electronic-damage-suppression-in-x-ray-diffraction]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自由电子激光]]
 - [[莫尔超晶格]]

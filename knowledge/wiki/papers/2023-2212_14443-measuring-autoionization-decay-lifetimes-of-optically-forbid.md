@@ -2,9 +2,9 @@
 title: "阿秒非共线四波混频测量Ne内价层光学禁戒态自电离寿命"
 type: "papers"
 created: "2026-10-12T04:52:15Z"
-updated: "2026-10-24T10:55:57Z"
+updated: "2026-10-31T11:41:07Z"
 tags: ["attosecond", "four-wave-mixing", "autoionization", "Ne", "inner-valence", "ultrafast-optics", "Leone-group"]
-related: ["attosecond-noncollinear-FWM", "general-attosecond-streaking-20260822", "光学禁戒态探测", "内价层电子态动力学", "强场电离", "强场超快", "强场超快光谱", "相位匹配", "相干控制", "自电离寿命时域测量"]
+related: ["attosecond-noncollinear-FWM", "general-attosecond-streaking-20260822", "光学禁戒态探测", "内价层电子态动力学", "强场电离", "强场超快", "强场超快光学", "强场超快光谱", "相位匹配", "相干控制", "自电离寿命时域测量"]
 source_raw: "2023-2212.14443-measuring-autoionization-decay-lifetimes-of-optically-forbid.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -85,6 +85,7 @@ review_status: "pending"
 - [[内价层电子态动力学]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光谱]]
 - [[相位匹配]]
 - [[相干控制]]

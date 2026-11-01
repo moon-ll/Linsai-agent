@@ -2,9 +2,9 @@
 title: "亚毫米气体约束下高次谐波产生工程化——挑战少周期对截止能量扩展的必要性"
 type: "papers"
 created: "2026-10-14T04:56:19Z"
-updated: "2026-10-14T05:01:16Z"
+updated: "2026-10-31T11:46:39Z"
 tags: ["HHG", "气体约束", "截止能量", "少周期", "强场超快", "deepxiv"]
-related: ["亚毫米尺度", "少周期驱动", "强场超快", "气体介质工程", "相位匹配", "高次谐波产生", "高次谐波截止能量扩展"]
+related: ["general-ssh-weyl-20260920", "亚毫米尺度", "少周期驱动", "强场超快", "气体介质工程", "相位匹配", "高次谐波产生", "高次谐波截止能量扩展"]
 source_raw: "2025-2510.09496-engineering-high-order-harmonic-generation-through-gas-confi.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -57,17 +57,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-14T04:56:19Z
 - 关联项目：NSFC-强场超快；general-ssh-weyl-20260920 提案
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[亚毫米尺度]]
-- [[少周期驱动]]
-- [[强场超快]]
-- [[气体介质工程]]
-- [[相位匹配]]
-- [[高次谐波产生]]
-- [[高次谐波截止能量扩展]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -87,3 +76,16 @@ review_status: "pending"
 **适用边界**：摘要级信息极有限（无 abstract/作者/DOI），气体种类/气压/相位匹配机制（梯度气压 vs 波导 vs 长度恰等于相干长度）均未给出；>200 eV 处的光子通量/转换效率未知；CEP 稳定性需求未报告；结论独立性建议先抓全文核对原始数据。
 **代表作**：arXiv:2510.09496 (2025), Engineering high-order harmonic generation through gas confinement
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-ssh-weyl-20260920]]
+- [[亚毫米尺度]]
+- [[少周期驱动]]
+- [[强场超快]]
+- [[气体介质工程]]
+- [[相位匹配]]
+- [[高次谐波产生]]
+- [[高次谐波截止能量扩展]]
+<!-- /linsai-wikilinks -->

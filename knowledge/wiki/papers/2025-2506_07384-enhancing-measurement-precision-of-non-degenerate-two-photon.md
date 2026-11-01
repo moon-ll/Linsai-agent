@@ -2,9 +2,9 @@
 title: "2025-2506_07384-enhancing-measurement-precision-of-non-degenerate-two-photon"
 type: "papers"
 created: "2026-08-29T07:08:31Z"
-updated: "2026-10-26T10:57:22Z"
+updated: "2026-10-31T11:45:25Z"
 tags: []
-related: ["2506.07384", "general-bsv-driven-hhg-quantum-20260726", "压缩态", "强场超快", "强场超快光谱", "强场驱动", "量子几何", "非线性光学"]
+related: ["2506.07384", "Han", "Yan", "general-bsv-driven-hhg-quantum-20260726", "压缩态", "强场超快", "强场超快光谱", "强场驱动", "量子几何", "非线性光学"]
 source_raw: "2025-2506.07384-enhancing-measurement-precision-of-non-degenerate-two-photon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -198,6 +198,8 @@ TPA 自 Göppert-Mayer 1931 年提出、1961 年 Kaiser-Garrett 实验证实以�
 ## 关联概念
 
 - [[2506.07384]]
+- [[Han]]
+- [[Yan]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[压缩态]]
 - [[强场超快]]

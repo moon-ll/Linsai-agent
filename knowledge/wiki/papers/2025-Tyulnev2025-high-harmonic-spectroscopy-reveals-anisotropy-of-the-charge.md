@@ -2,9 +2,9 @@
 title: "高次谐波光谱揭示 TiSe₂ 电荷密度波相变的各向异性"
 type: "papers"
 created: "2026-10-26T18:52:58Z"
-updated: "2026-10-26T18:55:04Z"
+updated: "2026-10-31T11:47:48Z"
 tags: ["强场超快光学", "高次谐波光谱", "电荷密度波", "各向异性", "TiSe2"]
-related: ["偏振分辨高次谐波", "强场超快", "强场高次谐波", "激子机制", "电子-声子机制", "电荷密度波", "电荷密度波相变", "量子几何", "量子几何反演", "高次谐波产生"]
+related: ["Tyulnev", "偏振分辨高次谐波", "强场超快", "强场超快光学", "强场高次谐波", "激子机制", "电子-声子机制", "电荷密度波", "电荷密度波相变", "量子几何", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-Tyulnev2025-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,20 +75,6 @@ review_status: "pending"
 - arXiv 标识：Tyulnev2025
 - 蒸馏时间：2026-10-26T18:52:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[偏振分辨高次谐波]]
-- [[强场超快]]
-- [[强场高次谐波]]
-- [[激子机制]]
-- [[电子-声子机制]]
-- [[电荷密度波]]
-- [[电荷密度波相变]]
-- [[量子几何]]
-- [[量子几何反演]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -106,3 +92,21 @@ review_status: "pending"
 **适用边界**：摘要级：各向异性微观来源（序参量 vs 激子/电声耦合/散射通道）未判定；谐波区间/偏振扫描方式/各向异性定量定义与误差分析未给；基底与样品取向等系统效应排除方案待核（无 PDF）。
 **代表作**：I. Tyulnev et al., High harmonic spectroscopy reveals anisotropy of the CDW phase transition in TiSe₂ (2025)
 *方法卡回补 2026-10-26*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Tyulnev]]
+- [[偏振分辨高次谐波]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场高次谐波]]
+- [[激子机制]]
+- [[电子-声子机制]]
+- [[电荷密度波]]
+- [[电荷密度波相变]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

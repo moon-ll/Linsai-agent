@@ -2,9 +2,9 @@
 title: "Berry curvature与shift vector效应在偏置双层石墨烯高阶波混频中的角色"
 type: "papers"
 created: "2026-09-29T10:52:29Z"
-updated: "2026-10-25T19:01:54Z"
+updated: "2026-10-31T11:47:45Z"
 tags: ["HHG", "Berry-curvature", "shift-vector", "bilayer-graphene", "high-order-wave-mixing", "solid-state-HHG"]
-related: ["Berry 曲率", "Berry曲率", "interband/intraband通道", "quantum metric", "半导体Bloch方程", "双层石墨烯", "反常速度", "固态HHG", "强场超快", "强场超快光学", "瞬态量子相位", "莫尔超晶格", "贝里曲率", "量子度规", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "interband/intraband通道", "quantum metric", "半导体Bloch方程", "双层石墨烯", "反常速度", "固态HHG", "强场超快", "强场超快光学", "瞬态量子相位", "莫尔超晶格", "贝里曲率", "量子度规", "高次谐波产生"]
 source_raw: "2025-PhysRevB.111.045415-berry-curvature-and-shift-vector-effects-at-high-order-wave.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -77,6 +77,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[interband/intraband通道]]

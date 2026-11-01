@@ -2,9 +2,9 @@
 title: "Janus CrMCN4 (M = Si/Ge) 单层的多功能性与林赛视角下的强场/超快关联"
 type: "papers"
 created: "2026-10-16T04:50:24Z"
-updated: "2026-10-26T04:59:11Z"
+updated: "2026-10-31T05:35:33Z"
 tags: ["能谷电子学", "Janus-二维材料", "第一性原理", "压电响应", "光催化", "Berry-曲率"]
-related: ["Berry 曲率", "pump-probe", "圆二色性", "应变工程", "强场超快", "强场驱动", "强场高次谐波", "水分解光催化", "能谷极化", "能谷极化超快控制", "自旋-能谷耦合", "谷极化"]
+related: ["Berry 曲率", "PLAN", "pump-probe", "圆二色性", "应变工程", "强场超快", "强场驱动", "强场高次谐波", "水分解光催化", "能谷极化", "能谷极化超快控制", "自旋-能谷耦合", "谷极化"]
 source_raw: "2026-2610.11293-multifunctionality-in-janus-crmcn4-m-si-ge-monolay.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -83,6 +83,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Berry 曲率]]
+- [[PLAN]]
 - [[pump-probe]]
 - [[圆二色性]]
 - [[应变工程]]

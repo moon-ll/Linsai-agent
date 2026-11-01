@@ -2,9 +2,9 @@
 title: "2025-s41598-025-92900-1-physics-informed-neural-networks-with-hybrid-kolmogorov-arno"
 type: "papers"
 created: "2026-09-26T21:30:47Z"
-updated: "2026-10-25T19:02:04Z"
+updated: "2026-10-31T11:48:02Z"
 tags: []
-related: ["TDSE", "TDSE求解器", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "量子几何", "量子几何反演"]
+related: ["Han", "TDSE", "TDSE求解器", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场超快光学", "量子几何", "量子几何反演"]
 source_raw: "2025-s41598-025-92900-1-physics-informed-neural-networks-with-hybrid-kolmogorov-arno.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,11 +82,13 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[TDSE]]
 - [[TDSE求解器]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

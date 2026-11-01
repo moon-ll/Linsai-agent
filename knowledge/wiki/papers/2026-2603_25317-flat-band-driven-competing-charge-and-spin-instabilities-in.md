@@ -2,9 +2,9 @@
 title: "2026-2603_25317-flat-band-driven-competing-charge-and-spin-instabilities-in"
 type: "papers"
 created: "2026-09-25T17:59:35Z"
-updated: "2026-10-25T19:03:00Z"
+updated: "2026-10-31T11:49:28Z"
 tags: []
-related: ["2603.25317", "CrSb", "交变磁体", "强场超快", "强场驱动", "电荷密度波", "相干声子"]
+related: ["2603.25317", "CrSb", "Han", "交变磁体", "强场超快", "强场驱动", "电荷密度波", "相干声子"]
 source_raw: "2026-2603.25317-flat-band-driven-competing-charge-and-spin-instabilities-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,6 +114,7 @@ digest_level: "fulltext"
 
 - [[2603.25317]]
 - [[CrSb]]
+- [[Han]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[强场驱动]]

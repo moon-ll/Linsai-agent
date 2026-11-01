@@ -2,9 +2,9 @@
 title: "应变可调谐的交变磁体MnTe中多极Berry曲率"
 type: "papers"
 created: "2026-09-27T10:51:59Z"
-updated: "2026-10-26T10:57:57Z"
+updated: "2026-10-31T11:47:43Z"
 tags: ["altermagnet", "Berry-curvature", "strain-tuning", "piezo-Hall", "MnTe", "DFT", "交变磁体", "霍尔效应"]
-related: ["Berry 曲率", "Berry曲率", "CrSb", "DFT计算", "交变磁体", "交变磁性", "压电霍尔效应", "反常霍尔效应", "圆二色性", "多极Berry曲率", "强场超快", "时间反演对称性破缺", "相干声子", "自旋劈裂", "非互易光学响应"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "CrSb", "DFT计算", "交变磁体", "交变磁性", "压电霍尔效应", "反常霍尔效应", "圆二色性", "多极Berry曲率", "强场超快", "强场超快光学", "时间反演对称性破缺", "相干声子", "自旋劈裂", "非互易光学响应"]
 source_raw: "2025-2609.21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -74,6 +74,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[CrSb]]
@@ -85,6 +86,7 @@ digest_level: "abstract"
 - [[圆二色性]]
 - [[多极Berry曲率]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[时间反演对称性破缺]]
 - [[相干声子]]
 - [[自旋劈裂]]

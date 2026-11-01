@@ -2,9 +2,9 @@
 title: "纯静电莫尔势中的受限三子与 Mott–Wigner 态"
 type: "papers"
 created: "2026-10-26T10:50:20Z"
-updated: "2026-10-26T10:56:46Z"
+updated: "2026-10-31T11:42:44Z"
 tags: ["莫尔材料", "三子", "Mott–Wigner态", "强场超快光学"]
-related: ["2407.20905", "强场调控", "强场超快", "纯静电莫尔势", "超快光学", "量子限域"]
+related: ["2407.20905", "强场调控", "强场超快", "强场超快光学", "纯静电莫尔势", "超快光学", "量子限域"]
 source_raw: "2024-2407.20905-confined-trions-and-mott-wigner-states-in-a-purely-electrost.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -73,16 +73,6 @@ review_status: "pending"
 - arXiv：2407.20905
 - 蒸馏时间：2026-10-26T10:50:20Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2407.20905]]
-- [[强场调控]]
-- [[强场超快]]
-- [[纯静电莫尔势]]
-- [[超快光学]]
-- [[量子限域]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +89,15 @@ review_status: "pending"
 **适用边界**：摘要级：三子结合能原文记作'3~3 meV'（表达歧义，不采信）；势幅度测量技术与空间轮廓未给；Mott–Wigner 态判据/填充条件未明；'增强'缺比较基线；强场耦合自由度与时间尺度未涉及。
 **代表作**：M. Brotons-Gisbert et al., Confined Trions and Mott-Wigner States in a Purely Electrostatic Moiré Potential, arXiv:2407.20905 (2024)
 *方法卡回补 2026-10-26*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2407.20905]]
+- [[强场调控]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[纯静电莫尔势]]
+- [[超快光学]]
+- [[量子限域]]
+<!-- /linsai-wikilinks -->

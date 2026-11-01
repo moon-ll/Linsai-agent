@@ -2,9 +2,9 @@
 title: "2023-2207_06711-attosecond-magnetization-dynamics-in-non-magnetic-materials"
 type: "papers"
 created: "2026-08-29T03:55:42Z"
-updated: "2026-10-26T10:56:30Z"
+updated: "2026-10-31T11:41:06Z"
 tags: []
-related: ["2207.06711", "DFT计算", "Mott绝缘体", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "相干控制", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非共振驱动", "非线性光学", "高次谐波产生", "高次谐波光谱学"]
+related: ["2207.06711", "DFT计算", "Han", "Mott绝缘体", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相干控制", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非共振驱动", "非线性光学", "高次谐波产生", "高次谐波光谱学"]
 source_raw: "2023-2207.06711-attosecond-magnetization-dynamics-in-non-magnetic-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -315,12 +315,14 @@ $$\mathbf{A}(t) = f(t)cE_0/\omega \sin(\omega t)\hat{\mathbf{e}}$$
 
 - [[2207.06711]]
 - [[DFT计算]]
+- [[Han]]
 - [[Mott绝缘体]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[圆二色性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[相干控制]]

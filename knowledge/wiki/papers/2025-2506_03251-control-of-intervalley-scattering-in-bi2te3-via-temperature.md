@@ -97,3 +97,21 @@ digest_level: "fulltext"
 - [[拓扑绝缘体]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Bi₂Te₃ 谷间散射温度调控的 TR-ARPES 测量（MIR 泵浦 6 eV 探测 + 动量分辨动力学 Monte Carlo）
+
+**原理**：Bridgman 法 p 掺杂 Bi₂Te₃ 单晶；TR-ARPES（ALLS 实验室）：100 fs p 偏振 MIR 泵浦（300 meV）+ 6 eV s 偏振探测，SPECS ASTRAIOS 190 分析器（能量分辨 15 meV，时间分辨 300 fs），泵浦通量 ~21 µJ/cm²，−10 V 偏压扩角接收；补充实验（UBC）：6.2 eV 探测/1.55 eV 泵浦，DA30L，10 K；温度序列 30/70/120/180 K 沿 Γ–M，EDC/MDC 提取能带与动力学，线性二色性 ILD∝I_k−I_−k 分析积累强度对称性与轨道属性；理论：动量分辨动力学 Monte Carlo toy-model，费米黄金规则跃迁几率（含声子吸收/发射 + Bose-Einstein 分布），光学声子中心 ~4 meV 带宽 ±3 meV，常数矩阵元 g₀（CB→TSS 取 g₀/2 计入自旋极化），仅用 ~16 meV 的 Γ 点 CB 极小值位移区分 30 K 与 180 K 两套能带。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| TR-ARPES 主 | MIR 300 meV/100 fs p 偏振泵浦，~21 µJ/cm²；6 eV s 偏振探测；分辨 15 meV/300 fs；−10 V 偏压 | §主实验 |
+| 温度序列 | 30 / 70 / 120 / 180 K，沿 Γ–M 方向 | §测量 |
+| KMC 参数 | 光学声子 ~4 meV（±3 meV 带宽）；CB→TSS 矩阵元 g₀/2；Γ 点 CB 位移 ~16 meV（30 K vs 180 K） | §理论 |
+
+**适用边界**：KMC 为 toy-model（常数矩阵元、单光学声子支）；温度效应仅经 CB 极小值位移进入能带（声子重整化未显式建模）；MIR 泵浦近共振条件限激发通道选择性。
+**代表作**：本文（arXiv:2506.03251）；KMC 参考精神：Sobota et al.、Na et al.
+*方法卡回补 2026-09-27*

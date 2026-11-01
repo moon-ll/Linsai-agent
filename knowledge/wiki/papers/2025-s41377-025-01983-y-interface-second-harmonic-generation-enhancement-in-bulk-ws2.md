@@ -2,9 +2,9 @@
 title: "界面二次谐波增强：WS₂/MoS₂ 异质双层范德华纳米天线"
 type: "papers"
 created: "2026-10-25T18:50:59Z"
-updated: "2026-10-25T19:02:00Z"
+updated: "2026-10-31T11:47:55Z"
 tags: ["WS₂/MoS₂异质结构", "二次谐波产生", "纳米天线", "激子共振", "anapole态"]
-related: ["二次谐波产生", "强场超快", "强场超快光学", "界面非线性光学", "范德华异质结", "非线性光学", "非线性光学探针"]
+related: ["Han", "二次谐波产生", "强场超快", "强场超快光学", "界面非线性光学", "范德华异质结", "非线性光学", "非线性光学探针"]
 source_raw: "2025-s41377-025-01983-y-interface-second-harmonic-generation-enhancement-in-bulk-ws2.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -84,17 +84,6 @@ review_status: "pending"
 - 文献标识：s41377-025-01983-y
 - 证据边界：本笔记仅依据摘要级元数据提炼，原材料未附 PDF，尚未核对全文实验细节与补充信息。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[二次谐波产生]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[界面非线性光学]]
-- [[范德华异质结]]
-- [[非线性光学]]
-- [[非线性光学探针]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -112,3 +101,16 @@ review_status: "pending"
 **适用边界**：摘要级：增强基准未明；转换效率定义与测量条件待核；界面增强 vs 整体天线场放大需空间分辨拆分；强场适用性（损伤阈值/饱和）未验证。
 **代表作**：Tognazzi et al., Interface SHG enhancement in bulk WS₂/MoS₂ hetero-bilayer vdW nanoantennas, Light Sci. Appl. 14 (2025)
 *方法卡回补 2026-10-25*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Han]]
+- [[二次谐波产生]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[界面非线性光学]]
+- [[范德华异质结]]
+- [[非线性光学]]
+- [[非线性光学探针]]
+<!-- /linsai-wikilinks -->

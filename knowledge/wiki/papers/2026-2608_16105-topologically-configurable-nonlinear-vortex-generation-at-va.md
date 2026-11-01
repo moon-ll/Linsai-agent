@@ -2,9 +2,9 @@
 title: "2026-2608_16105-topologically-configurable-nonlinear-vortex-generation-at-va"
 type: "papers"
 created: "2026-08-29T06:47:44Z"
-updated: "2026-10-25T19:04:52Z"
+updated: "2026-10-31T05:35:30Z"
 tags: []
-related: ["2608.16105", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "相位匹配", "范德华异质结", "莫尔超晶格", "贝里相位", "贝里联络", "量子几何", "非线性光学"]
+related: ["2608.16105", "PLAN", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "相位匹配", "范德华异质结", "莫尔超晶格", "贝里相位", "贝里联络", "量子几何", "非线性光学"]
 source_raw: "2026-2608.16105-topologically-configurable-nonlinear-vortex-generation-at-va.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -219,6 +219,7 @@ merged_from: ["wiki/papers/2608.16105.md"]
 ## 关联概念
 
 - [[2608.16105]]
+- [[PLAN]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[层间耦合]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "半导体Bloch方程"
 type: "concepts"
 created: "2026-10-25T02:04:06Z"
-updated: "2026-10-25T18:56:00Z"
+updated: "2026-10-31T11:39:03Z"
 tags: ["concept", "backfill"]
-related: ["光学Bloch方程", "反常速度", "密度矩阵", "激子", "谷极化", "贝里曲率", "退相干"]
+related: ["Berry", "Han", "光学Bloch方程", "反常速度", "密度矩阵", "激子", "谷极化", "贝里曲率", "退相干"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -56,6 +56,8 @@ aliases: ["半导体Bloch方程"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
+- [[Han]]
 - [[光学Bloch方程]]
 - [[反常速度]]
 - [[密度矩阵]]

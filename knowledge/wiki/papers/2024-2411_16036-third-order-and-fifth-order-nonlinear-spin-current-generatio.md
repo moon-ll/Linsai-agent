@@ -2,9 +2,9 @@
 title: "2024-2411_16036-third-order-and-fifth-order-nonlinear-spin-current-generatio"
 type: "papers"
 created: "2026-09-26T22:56:21Z"
-updated: "2026-10-26T10:56:54Z"
+updated: "2026-10-31T11:43:26Z"
 tags: []
-related: ["Berry 曲率", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性霍尔效应"]
+related: ["Berry", "Berry 曲率", "CrSb", "Sodemann", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-2411.16036-third-order-and-fifth-order-nonlinear-spin-current-generatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,8 +135,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
+- [[Sodemann]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "2014-1412_1300-high-order-harmonic-spectroscopy-for-molecular-imaging-of-po"
 type: "papers"
 created: "2026-08-29T17:35:31Z"
-updated: "2026-10-25T18:57:05Z"
+updated: "2026-10-31T11:40:01Z"
 tags: []
-related: ["Corkum", "RABBIT", "三步模型", "含时密度泛函", "强场超快", "强场驱动", "截止定律", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "RABBIT", "三步模型", "含时密度泛函", "强场超快", "强场超快光学", "强场驱动", "截止定律", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2014-1412.1300-high-order-harmonic-spectroscopy-for-molecular-imaging-of-po.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -157,6 +157,7 @@ digest_level: "fulltext"
 - [[三步模型]]
 - [[含时密度泛函]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[截止定律]]
 - [[莫尔超晶格]]

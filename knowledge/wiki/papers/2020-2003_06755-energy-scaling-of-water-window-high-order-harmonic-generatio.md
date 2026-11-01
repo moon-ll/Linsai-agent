@@ -2,9 +2,9 @@
 title: "2020-2003_06755-energy-scaling-of-water-window-high-order-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T17:24:37Z"
-updated: "2026-10-25T18:57:21Z"
+updated: "2026-10-31T11:40:26Z"
 tags: []
-related: ["Berry曲率", "Corkum", "交变磁体", "孤立阿秒脉冲", "相位匹配", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
+related: ["Berry", "Berry曲率", "Corkum", "Lewenstein", "交变磁体", "孤立阿秒脉冲", "相位匹配", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2020-2003.06755-energy-scaling-of-water-window-high-order-harmonic-generatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -296,8 +296,10 @@ HHG过程采用**强场近似（SFA）**模型结合三维Maxwell波动方程求
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[Corkum]]
+- [[Lewenstein]]
 - [[交变磁体]]
 - [[孤立阿秒脉冲]]
 - [[相位匹配]]

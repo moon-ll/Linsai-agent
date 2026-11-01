@@ -2,9 +2,9 @@
 title: "交错磁性、Kagome 平带与 Weyl 费米子态：磁插层过渡金属二硫族化物研究精读"
 type: "papers"
 created: "2026-10-29T18:55:00Z"
-updated: "2026-10-29T18:56:15Z"
+updated: "2026-10-31T11:46:50Z"
 tags: ["交错磁性", "Kagome 平带", "Weyl 费米子", "第一性原理", "过渡金属二硫族化物", "强场超快光学"]
-related: ["Berry 曲率", "强场超快", "强场超快光学", "拓扑磁体", "磁插层材料", "超快磁动力学", "非线性光学"]
+related: ["Berry", "Berry 曲率", "强场超快", "强场超快光学", "拓扑磁体", "磁插层材料", "超快磁动力学", "非线性光学"]
 source_raw: "2025-2510.21968-altermagnetism-kagome-flat-band-and-weyl-fermion-states-in-m.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -52,17 +52,6 @@ review_status: "pending"
 2. **非平衡磁动力学**：强光场可能破坏或恢复交错磁序，并同时改变平带占据、Weyl 节点附近的载流子分布和 Berry 曲率。
 3. **拓扑态的光场调控**：若这些材料具有合适的对称性和低损耗，周期驱动可能
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry 曲率]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[拓扑磁体]]
-- [[磁插层材料]]
-- [[超快磁动力学]]
-- [[非线性光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +68,16 @@ review_status: "pending"
 **适用边界**：摘要级且正文截断：光学函数/Berry 曲率计算/泵浦参数/时间分辨信号未给；光学联系为研究假设非已证结论；周期驱动调控可行性未评估（无 PDF）。
 **代表作**：Altermagnetism, kagome flat band and Weyl fermion states in magnetic intercalated TMDs, arXiv:2510.21968 (2025)
 *方法卡回补 2026-10-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[Berry 曲率]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[拓扑磁体]]
+- [[磁插层材料]]
+- [[超快磁动力学]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

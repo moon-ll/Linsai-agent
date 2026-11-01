@@ -2,9 +2,9 @@
 title: "量子最优控制：实践考量与多样化方法"
 type: "papers"
 created: "2026-10-23T18:53:31Z"
-updated: "2026-10-23T18:55:53Z"
+updated: "2026-10-31T11:40:56Z"
 tags: ["量子最优控制", "强场超快光学", "超快光学控制"]
-related: ["优化算法", "强场超快", "量子态制备", "高次谐波产生"]
+related: ["优化算法", "强场超快", "强场超快光学", "量子态制备", "高次谐波产生"]
 source_raw: "2022-2205.15574-quantum-optimal-control-practical-aspects-and-diverse-method.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -98,14 +98,6 @@ review_status: "pending"
 - 年份：2022
 - 蒸馏时间：2026-10-23T18:53:31Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[优化算法]]
-- [[强场超快]]
-- [[量子态制备]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -116,3 +108,13 @@ review_status: "pending"
 **适用边界**：摘要级：各方法的定量优劣、选择准则、收敛保证、噪声/约束/测量反馈如何进入优化流程均未给出；'最优'依赖目标函数与约束集合，理论保真度与实验性能不等价。
 **代表作**：Quantum Optimal Control: Practical Aspects and Diverse Methods（arXiv:2205.15574, 2022）
 *方法卡回补 2026-10-23*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[优化算法]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[量子态制备]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

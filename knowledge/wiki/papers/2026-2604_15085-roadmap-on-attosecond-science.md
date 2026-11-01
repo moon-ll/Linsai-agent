@@ -2,9 +2,9 @@
 title: "2026-2604_15085-roadmap-on-attosecond-science"
 type: "papers"
 created: "2026-08-29T15:09:00Z"
-updated: "2026-10-25T19:03:16Z"
+updated: "2026-10-31T11:49:50Z"
 tags: []
-related: ["2604.15085", "Krausz", "Roadmap on Attosecond Science", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场驱动", "相位匹配", "载波包络相位", "量子几何", "量子度规", "阿秒延迟测量", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.15085", "Han", "Krausz", "Roadmap on Attosecond Science", "Vampa", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "载波包络相位", "量子几何", "量子度规", "阿秒延迟测量", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.15085-roadmap-on-attosecond-science.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -215,11 +215,14 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2604.15085]]
+- [[Han]]
 - [[Krausz]]
 - [[Roadmap on Attosecond Science]]
+- [[Vampa]]
 - [[固体高次谐波]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[载波包络相位]]

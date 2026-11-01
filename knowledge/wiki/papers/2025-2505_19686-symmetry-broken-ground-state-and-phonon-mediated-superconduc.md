@@ -2,9 +2,9 @@
 title: "CsV3Sb5 对称破缺基态与声子介导超导"
 type: "papers"
 created: "2026-10-01T04:53:15Z"
-updated: "2026-10-24T04:57:32Z"
+updated: "2026-10-31T11:45:18Z"
 tags: ["Kagome", "CsV3Sb5", "CDW", "声子介导超导", "非简谐声子", "第一性原理", "强场超快关联"]
-related: ["general-ssh-weyl-20260920", "光致相变", "强场超快", "强场驱动", "电荷密度波", "电荷密度波(CDW)", "相干声子", "超导泵浦探测", "非简谐声子动力学"]
+related: ["general-ssh-weyl-20260920", "光致相变", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "电荷密度波(CDW)", "相干声子", "超导泵浦探测", "非简谐声子动力学"]
 source_raw: "2025-2505.19686-symmetry-broken-ground-state-and-phonon-mediated-superconduc.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -71,6 +71,7 @@ review_status: "pending"
 - [[general-ssh-weyl-20260920]]
 - [[光致相变]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[电荷密度波]]
 - [[电荷密度波(CDW)]]

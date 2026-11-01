@@ -2,9 +2,9 @@
 title: "2025-2509_01866-strong-field-photoelectron-interferometry-with-near-single-c"
 type: "papers"
 created: "2026-08-29T11:34:32Z"
-updated: "2026-10-25T19:00:58Z"
+updated: "2026-10-31T11:46:13Z"
 tags: []
-related: ["2509.01866", "FROG", "Strong-Field Photoelectron Interferometry with Near-Single-Cycle Yb Lasers", "TDDFT", "TDSE", "VMI", "general-attosecond-streaking-20260822", "层间耦合", "强场电离", "强场驱动", "波形控制", "超快自旋动力学", "载波包络相位", "量子几何"]
+related: ["2509.01866", "Berry", "FROG", "Gao", "Han", "Khurelbaatar", "Strong-Field Photoelectron Interferometry with Near-Single-Cycle Yb Lasers", "TDDFT", "TDSE", "VMI", "general-attosecond-streaking-20260822", "层间耦合", "强场电离", "强场驱动", "波形控制", "超快自旋动力学", "载波包络相位", "量子几何"]
 source_raw: "2025-2509.01866-strong-field-photoelectron-interferometry-with-near-single-c.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -194,7 +194,11 @@ merged_from: ["wiki/papers/2509.01866.md"]
 ## 关联概念
 
 - [[2509.01866]]
+- [[Berry]]
 - [[FROG]]
+- [[Gao]]
+- [[Han]]
+- [[Khurelbaatar]]
 - [[Strong-Field Photoelectron Interferometry with Near-Single-Cycle Yb Lasers]]
 - [[TDDFT]]
 - [[TDSE]]

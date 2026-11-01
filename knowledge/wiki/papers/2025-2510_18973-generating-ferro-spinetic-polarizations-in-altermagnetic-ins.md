@@ -2,9 +2,9 @@
 title: "交变磁绝缘体中的铁自旋化极化：多体耦合与可开关自旋积累"
 type: "papers"
 created: "2026-10-30T04:54:25Z"
-updated: "2026-10-30T04:55:34Z"
+updated: "2026-10-31T11:46:47Z"
 tags: ["交变磁绝缘体", "自旋积累", "多体模型", "强场超快光学"]
-related: ["交变磁体", "强场光学控制", "强场超快", "电荷极化", "自旋位移极化", "自旋积累", "铁性极化"]
+related: ["交变磁体", "强场光学控制", "强场超快", "强场超快光学", "电荷极化", "自旋位移极化", "自旋积累", "铁性极化"]
 source_raw: "2025-2510.18973-generating-ferro-spinetic-polarizations-in-altermagnetic-ins.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -87,17 +87,6 @@ review_status: "pending"
 - 原始材料：2025-2510.18973-generating-ferro-spinetic-polarizations-in-altermagnetic-ins.md
 - 蒸馏时间：2026-10-30T04:54:25Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交变磁体]]
-- [[强场光学控制]]
-- [[强场超快]]
-- [[电荷极化]]
-- [[自旋位移极化]]
-- [[自旋积累]]
-- [[铁性极化]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -108,3 +97,16 @@ review_status: "pending"
 **适用边界**：摘要级：哈密顿量/相互作用/维度/序参量定义未给；ferro-spinetic 严格定义与铁性双稳态条件待澄清；开关机制（外场切换/相变/畴壁）不明；光学可寻址性（耦合矩阵元/对称性匹配/写入时间）待验证；无 PDF。
 **代表作**：Generating ferro-spinetic polarizations in altermagnetic insulators, arXiv:2510.18973 (2025)
 *方法卡回补 2026-10-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交变磁体]]
+- [[强场光学控制]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[电荷极化]]
+- [[自旋位移极化]]
+- [[自旋积累]]
+- [[铁性极化]]
+<!-- /linsai-wikilinks -->

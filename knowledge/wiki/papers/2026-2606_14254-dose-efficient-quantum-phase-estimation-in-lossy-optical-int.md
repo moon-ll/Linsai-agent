@@ -2,9 +2,9 @@
 title: "2026-2606_14254-dose-efficient-quantum-phase-estimation-in-lossy-optical-int"
 type: "papers"
 created: "2026-08-29T09:04:34Z"
-updated: "2026-10-26T10:58:40Z"
+updated: "2026-10-31T12:58:02Z"
 tags: []
-related: ["压缩态", "强场超快", "强场驱动", "量子几何", "量子几何张量"]
+related: ["压缩态", "强场超快", "强场超快光学", "强场驱动", "量子几何", "量子几何张量"]
 source_raw: "2026-2606.14254-dose-efficient-quantum-phase-estimation-in-lossy-optical-int.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,6 +115,7 @@ digest_level: "fulltext"
 
 - [[压缩态]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 - [[量子几何张量]]

@@ -2,9 +2,9 @@
 title: "2024-2407_07447-spin-splitting-in-altermagnetic-ruo2-enables-field-free-spin"
 type: "papers"
 created: "2026-08-29T09:55:08Z"
-updated: "2026-10-26T10:56:43Z"
+updated: "2026-10-31T11:42:35Z"
 tags: []
-related: ["强场超快", "自旋劈裂"]
+related: ["PLAN", "强场超快", "强场超快光学", "自旋劈裂"]
 source_raw: "2024-2407.07447-spin-splitting-in-altermagnetic-ruo2-enables-field-free-spin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -73,6 +73,8 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[PLAN]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

@@ -1,22 +1,18 @@
 ---
-
 title: "Ne 2p 光电离中 E1-E2 非偶极不对称性的共振增强"
 type: "papers"
 created: "2026-09-10T10:55:09Z"
-updated: "2026-09-26T04:58:20Z"
+updated: "2026-10-31T11:43:08Z"
 tags: ["nondipole", "E1-E2-interference", "photoelectron-asymmetry", "Ne-2p", "resonance-enhancement", "atomic-photoionization", "attosecond-relevant"]
-related: ["2410.02869", "COLTRIMS", "E1-E2混合跃迁", "VMI", "arpes", "attosecond-streaking", "general-attosecond-streaking-20260822", "nondipole-photoionization", "photoelectron-momentum-distribution"]
+related: ["2410.02869", "COLTRIMS", "E1-E2混合跃迁", "Han", "VMI", "arpes", "attosecond-streaking", "general-attosecond-streaking-20260822", "nondipole-photoionization", "photoelectron-momentum-distribution"]
 source_raw: "2024-2410.02869-on-resonance-enhancement-of-e1-e2-nondipole-photoelectron-as.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
 confidence: 0.55
-digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+digest_level: "abstract"
 updated_at: "2026-09-25T15:42:16Z"
 merged_from: ["wiki/papers/2410.02869.md"]
-
 ---
 
 # Ne 2p 光电离中 E1-E2 非偶极不对称性的共振增强
@@ -128,19 +124,6 @@ merged_from: ["wiki/papers/2410.02869.md"]
 
 **完成状态**: 论文信息已通过 arXiv 摘要 + HTML 全文两个独立来源核实，已交付五维度结构化笔记。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2410.02869]]
-- [[COLTRIMS]]
-- [[E1-E2混合跃迁]]
-- [[VMI]]
-- [[arpes]]
-- [[attosecond-streaking]]
-- [[general-attosecond-streaking-20260822]]
-- [[nondipole-photoionization]]
-- [[photoelectron-momentum-distribution]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -158,3 +141,18 @@ merged_from: ["wiki/papers/2410.02869.md"]
 **适用边界**：RPAE 单活跃电子框架（更高级关联缺失）；高斯展宽参数为实验条件模拟假设；原子单位下截面绝对标定依赖矩阵元精度。
 **代表作**：本文（arXiv:2410.02869）
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2410.02869]]
+- [[COLTRIMS]]
+- [[E1-E2混合跃迁]]
+- [[Han]]
+- [[VMI]]
+- [[arpes]]
+- [[attosecond-streaking]]
+- [[general-attosecond-streaking-20260822]]
+- [[nondipole-photoionization]]
+- [[photoelectron-momentum-distribution]]
+<!-- /linsai-wikilinks -->

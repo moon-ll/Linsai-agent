@@ -2,9 +2,9 @@
 title: "2026-2604_22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i"
 type: "papers"
 created: "2026-09-27T02:43:50Z"
-updated: "2026-10-25T19:03:20Z"
+updated: "2026-10-31T11:49:57Z"
 tags: []
-related: ["2604.22343", "Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides", "general-moire-strong-field-probe-20260726", "强场驱动", "有限尺寸效应", "莫尔超晶格"]
+related: ["2604.22343", "Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides", "Yan", "general-moire-strong-field-probe-20260726", "强场驱动", "有限尺寸效应", "莫尔超晶格"]
 source_raw: "2026-2604.22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -154,6 +154,7 @@ merged_from: ["wiki/papers/2604.22343.md"]
 
 - [[2604.22343]]
 - [[Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides]]
+- [[Yan]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场驱动]]
 - [[有限尺寸效应]]

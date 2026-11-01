@@ -2,9 +2,9 @@
 title: "2024-2409_16759-carrier-envelope-phase-independent-field-sampling-of-single"
 type: "papers"
 created: "2026-08-29T07:29:51Z"
-updated: "2026-10-25T18:58:55Z"
+updated: "2026-10-31T11:43:05Z"
 tags: []
-related: ["CEP稳定", "Corkum", "Krausz", "强场超快", "强场驱动", "载波包络相位", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["CEP稳定", "Corkum", "Krausz", "Lewenstein", "强场超快", "强场超快光学", "强场驱动", "载波包络相位", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.16759-carrier-envelope-phase-independent-field-sampling-of-single.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -187,7 +187,9 @@ HAS方法具有成为**紧凑型光场计量设备**的潜力，可直接用于�
 - [[CEP稳定]]
 - [[Corkum]]
 - [[Krausz]]
+- [[Lewenstein]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[载波包络相位]]
 - [[量子几何]]

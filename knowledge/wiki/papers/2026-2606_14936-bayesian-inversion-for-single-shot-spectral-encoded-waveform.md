@@ -2,9 +2,9 @@
 title: "2026-2606_14936-bayesian-inversion-for-single-shot-spectral-encoded-waveform"
 type: "papers"
 created: "2026-09-26T21:43:57Z"
-updated: "2026-10-26T18:55:12Z"
+updated: "2026-10-31T12:58:02Z"
 tags: []
-related: ["pump-probe", "孤立阿秒脉冲", "强场超快", "强场驱动", "瞬态量子相位", "贝叶斯反演", "量子几何"]
+related: ["Han", "Jiang", "pump-probe", "孤立阿秒脉冲", "强场超快", "强场驱动", "瞬态量子相位", "贝叶斯反演", "量子几何"]
 source_raw: "2026-2606.14936-bayesian-inversion-for-single-shot-spectral-encoded-waveform.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -148,6 +148,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
+- [[Jiang]]
 - [[pump-probe]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]

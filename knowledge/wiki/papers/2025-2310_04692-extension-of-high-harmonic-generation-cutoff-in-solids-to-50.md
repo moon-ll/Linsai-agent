@@ -2,9 +2,9 @@
 title: "固体高次谐波截止能拓展至50 eV：MgO中的新纪录"
 type: "papers"
 created: "2026-10-14T04:54:07Z"
-updated: "2026-10-14T05:01:14Z"
+updated: "2026-10-31T11:43:56Z"
 tags: ["固体高次谐波", "HHG截止能", "MgO", "宽禁带材料", "强场超快"]
-related: ["MgO", "固体HHG", "固体高次谐波", "宽禁带半导体", "强场超快", "强场驱动", "相位匹配", "高次谐波截止能扩展"]
+related: ["MgO", "general-ssh-weyl-20260920", "固体HHG", "固体高次谐波", "宽禁带半导体", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "高次谐波截止能扩展"]
 source_raw: "2025-2310.04692-extension-of-high-harmonic-generation-cutoff-in-solids-to-50.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -52,18 +52,6 @@ review_status: "pending"
 - 关联提案：general-ssh-weyl-20260920
 - 关联项目：NSFC-强场超快
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MgO]]
-- [[固体HHG]]
-- [[固体高次谐波]]
-- [[宽禁带半导体]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[相位匹配]]
-- [[高次谐波截止能扩展]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +71,18 @@ review_status: "pending"
 **适用边界**：Optics Letters 短文，interband vs intraband 主导机制未讨论；31 次谐波转换效率与实用产额未给；MgO 各向同性对偏振选择定则的影响未分析；按 cutoff~Ip+3.17Up 经验律的理论极限值得建模；BN/LiF 等其它宽带隙材料可行性未探索。
 **代表作**：Uzan-Narovlansky et al., Optics Letters 50, 1492 (2025), arXiv:2310.04692, Extension of high harmonic generation cutoff in solids to 50 eV
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MgO]]
+- [[general-ssh-weyl-20260920]]
+- [[固体HHG]]
+- [[固体高次谐波]]
+- [[宽禁带半导体]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[高次谐波截止能扩展]]
+<!-- /linsai-wikilinks -->

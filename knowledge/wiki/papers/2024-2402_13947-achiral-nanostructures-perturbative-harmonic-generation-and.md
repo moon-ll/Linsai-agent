@@ -2,9 +2,9 @@
 title: "Achiral nanostructures：涡旋与矢量光束下的微扰谐波产生与二色性"
 type: "papers"
 created: "2026-10-25T10:50:51Z"
-updated: "2026-10-26T04:57:01Z"
+updated: "2026-10-31T11:41:51Z"
 tags: ["强场超快光学", "非线性圆二色性", "高次谐波产生", "手性纳米结构", "结构化光"]
-related: ["2402.13947", "HHG-CD", "光诱导手性", "圆二色性", "对称性选择定则", "强场超快", "涡旋光束", "矢量光束", "高次谐波产生"]
+related: ["2402.13947", "HHG-CD", "general-ssh-weyl-20260920", "光诱导手性", "圆二色性", "对称性选择定则", "强场超快", "强场超快光学", "涡旋光束", "矢量光束", "高次谐波产生"]
 source_raw: "2024-2402.13947-achiral-nanostructures-perturbative-harmonic-generation-and.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,10 +70,12 @@ Symmetry-based perturbative multipolar expansion: incident vor
 
 - [[2402.13947]]
 - [[HHG-CD]]
+- [[general-ssh-weyl-20260920]]
 - [[光诱导手性]]
 - [[圆二色性]]
 - [[对称性选择定则]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[涡旋光束]]
 - [[矢量光束]]
 - [[高次谐波产生]]

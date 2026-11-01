@@ -2,9 +2,9 @@
 title: "2D Janus Sn2SbAs 中的对称性破缺诱导巨型 Stark 效应"
 type: "papers"
 created: "2026-10-01T10:52:20Z"
-updated: "2026-10-24T10:56:14Z"
+updated: "2026-10-31T11:41:49Z"
 tags: ["Janus-材料", "Stark-效应", "DFT", "强场调控", "二维材料", "对称性破缺"]
-related: ["Janus monolayers", "bandgap engineering", "giant Stark effect", "strong-field probe of moiré", "层间耦合", "强场超快"]
+related: ["Janus monolayers", "bandgap engineering", "giant Stark effect", "strong-field probe of moiré", "层间耦合", "强场超快", "强场超快光学"]
 source_raw: "2024-2402.12795-symmetry-breaking-induced-giant-stark-effect-in-2d-janus-mat.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -81,4 +81,5 @@ review_status: "pending"
 - [[strong-field probe of moiré]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 <!-- /linsai-wikilinks -->

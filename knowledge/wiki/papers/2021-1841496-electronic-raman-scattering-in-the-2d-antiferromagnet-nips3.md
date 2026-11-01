@@ -2,9 +2,9 @@
 title: "Electronic Raman scattering in the 2D antiferromagnet NiPS3"
 type: "papers"
 created: "2026-09-28T10:51:08Z"
-updated: "2026-10-24T10:55:43Z"
+updated: "2026-10-31T11:40:36Z"
 tags: ["NiPS3", "2D反铁磁体", "拉曼散射", "自旋极化DFT", "强场超快"]
-related: ["Berry 曲率", "Berry-MnPS3-Rashba提案", "MnPS3", "NiPS3锯齿型反铁磁序", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "强场驱动", "电子拉曼散射"]
+related: ["Berry", "Berry 曲率", "Berry-MnPS3-Rashba提案", "MnPS3", "NiPS3锯齿型反铁磁序", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "电子拉曼散射"]
 source_raw: "2021-1841496-electronic-raman-scattering-in-the-2d-antiferromagnet-nips3.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -73,6 +73,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry-MnPS3-Rashba提案]]
 - [[MnPS3]]
@@ -80,6 +81,7 @@ review_status: "pending"
 - [[general-berry-mnps3-rashba-20260816]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[电子拉曼散射]]
 <!-- /linsai-wikilinks -->

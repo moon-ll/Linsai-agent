@@ -2,9 +2,9 @@
 title: "化学模型X射线汤姆逊散射与Bethe f求和规则的协调"
 type: "papers"
 created: "2026-09-29T04:56:17Z"
-updated: "2026-10-22T18:56:45Z"
+updated: "2026-10-31T13:01:34Z"
 tags: ["X射线汤姆逊散射", "Bethe-f求和规则", "化学模型", "稠密等离子体", "强场诊断", "求和规则"]
-related: ["Warm Dense Matter", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光谱", "强场超快光谱学", "求和规则在天体物理与实验室等离子体中的应用", "稠密物质光学性质"]
+related: ["Warm Dense Matter", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "强场超快光谱", "强场超快光谱学", "求和规则在天体物理与实验室等离子体中的应用", "稠密物质光学性质"]
 source_raw: "2026-2607.25481-reconciling-chemical-models-of-x-ray-thomson-scattering-with.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -77,6 +77,7 @@ review_status: "pending"
 - [[Warm Dense Matter]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光谱]]
 - [[强场超快光谱学]]
 - [[求和规则在天体物理与实验室等离子体中的应用]]

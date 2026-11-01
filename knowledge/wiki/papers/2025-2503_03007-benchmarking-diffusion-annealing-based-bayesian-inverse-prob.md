@@ -2,9 +2,9 @@
 title: "Benchmarking Diffusion Annealing-Based Bayesian Inverse Problem Solvers"
 type: "papers"
 created: "2026-10-06T10:52:44Z"
-updated: "2026-10-25T18:59:58Z"
+updated: "2026-10-31T11:44:34Z"
 tags: ["贝叶斯逆问题", "扩散模型先验", "相位恢复", "逆问题基准", "扩散退火"]
-related: ["BIPSDA算法", "FROG", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "强场超快光学中的相位检索", "扩散模型作为科学先验", "载波包络相位", "阿秒瞬态吸收", "阿秒瞬态测量反演"]
+related: ["BIPSDA算法", "FROG", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "强场超快光学", "强场超快光学中的相位检索", "扩散模型作为科学先验", "载波包络相位", "阿秒瞬态吸收", "阿秒瞬态测量反演"]
 source_raw: "2025-2503.03007-benchmarking-diffusion-annealing-based-bayesian-inverse-prob.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -83,6 +83,7 @@ review_status: "pending"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光学中的相位检索]]
 - [[扩散模型作为科学先验]]
 - [[载波包络相位]]

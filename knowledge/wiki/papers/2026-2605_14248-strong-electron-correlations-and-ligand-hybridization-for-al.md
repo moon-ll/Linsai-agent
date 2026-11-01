@@ -2,9 +2,9 @@
 title: "2026-2605_14248-strong-electron-correlations-and-ligand-hybridization-for-al"
 type: "papers"
 created: "2026-08-29T07:58:23Z"
-updated: "2026-10-26T10:58:31Z"
+updated: "2026-10-31T11:50:12Z"
 tags: []
-related: ["Berry 曲率", "arpes", "dmft", "交变磁体", "层间耦合", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "量子几何", "量子度规"]
+related: ["Berry", "Berry 曲率", "arpes", "dmft", "交变磁体", "交变磁性（altermagnetism）", "层间耦合", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2605.14248-strong-electron-correlations-and-ligand-hybridization-for-al.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,10 +79,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[dmft]]
 - [[交变磁体]]
+- [[交变磁性（altermagnetism）]]
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场驱动]]

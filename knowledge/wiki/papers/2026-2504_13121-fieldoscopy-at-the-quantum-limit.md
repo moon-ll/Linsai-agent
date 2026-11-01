@@ -2,9 +2,9 @@
 title: "2026-2504_13121-fieldoscopy-at-the-quantum-limit"
 type: "papers"
 created: "2026-08-29T17:42:01Z"
-updated: "2026-10-25T19:02:18Z"
+updated: "2026-10-31T11:48:18Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "Fieldoscopy at the Quantum Limit", "光波电子学", "强场超快", "强场驱动", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "载波包络相位", "量子几何", "阿秒科学"]
+related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "Berry", "Fieldoscopy at the Quantum Limit", "Stammer", "光波电子学", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2026-2504.13121-fieldoscopy-at-the-quantum-limit.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -170,9 +170,12 @@ Gap: Fieldoscopy(直接电场采样)已进入 PHz 亚周期领域,但传统方�
 - [[2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon]]
 - [[2408.03105]]
 - [[2410.15503]]
+- [[Berry]]
 - [[Fieldoscopy at the Quantum Limit]]
+- [[Stammer]]
 - [[光波电子学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）]]

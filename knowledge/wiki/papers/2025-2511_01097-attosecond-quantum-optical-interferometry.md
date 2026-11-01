@@ -2,9 +2,9 @@
 title: "2025-2511_01097-attosecond-quantum-optical-interferometry"
 type: "papers"
 created: "2026-08-29T03:28:29Z"
-updated: "2026-10-26T18:54:58Z"
+updated: "2026-10-31T11:46:57Z"
 tags: []
-related: ["2511.01097", "5-11", "bright squeezed vacuum", "key-transient-quantum-phase-optical-20260726", "交变磁体", "压缩态", "强关联体系", "强场超快", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2511.01097", "5-11", "Lewenstein", "Stammer", "bright squeezed vacuum", "key-transient-quantum-phase-optical-20260726", "交变磁体", "压缩态", "强关联体系", "强场超快", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.01097-attosecond-quantum-optical-interferometry.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -308,6 +308,8 @@ AQI 与超快光谱的泵浦-探测本质自然契合，未来可发展为 **极
 
 - [[2511.01097]]
 - [[5-11]]
+- [[Lewenstein]]
+- [[Stammer]]
 - [[bright squeezed vacuum]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]

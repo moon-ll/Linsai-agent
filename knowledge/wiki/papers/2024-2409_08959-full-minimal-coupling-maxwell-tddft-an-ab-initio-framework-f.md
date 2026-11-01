@@ -2,9 +2,9 @@
 title: "Full minimal coupling Maxwell-TDDFT：超越偶极近似的从头算光—物质框架"
 type: "papers"
 created: "2026-10-29T18:50:55Z"
-updated: "2026-10-29T18:56:10Z"
+updated: "2026-10-31T11:42:59Z"
 tags: ["Maxwell-TDDFT", "强场超快光学", "高次谐波", "光—物质耦合"]
-related: ["TDDFT", "偶极近似", "强场超快", "时间依赖密度泛函理论", "最小耦合", "非线性光学"]
+related: ["TDDFT", "偶极近似", "强场超快", "强场超快光学", "时间依赖密度泛函理论", "最小耦合", "非线性光学"]
 source_raw: "2024-2409.08959-full-minimal-coupling-maxwell-tddft-an-ab-initio-framework-f.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -21,16 +21,6 @@ review_status: "pending"
 
 我将它理解为一篇“方法基准”论文，而不是对某个具体
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDDFT]]
-- [[偶极近似]]
-- [[强场超快]]
-- [[时间依赖密度泛函理论]]
-- [[最小耦合]]
-- [[非线性光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -41,3 +31,15 @@ review_status: "pending"
 **适用边界**：摘要级且正文截断（'方法基准论文'一句中断）：框架数值实现/计算成本/基准体系与验证结果全部未给（无 PDF）。
 **代表作**：Full minimal coupling Maxwell-TDDFT: an ab initio framework beyond the dipole approximation, arXiv:2409.08959 (2024)
 *方法卡回补 2026-10-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[偶极近似]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[时间依赖密度泛函理论]]
+- [[最小耦合]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

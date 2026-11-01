@@ -2,9 +2,9 @@
 title: "阿秒条纹与瞬态吸收谱联用观测激发态偶极跃迁的相对符号"
 type: "papers"
 created: "2026-08-28T12:36:14Z"
-updated: "2026-10-25T18:58:09Z"
+updated: "2026-10-31T11:41:56Z"
 tags: ["阿秒条纹", "瞬态吸收谱", "激发态偶极矩", "相位计量", "强场超快", "attosecond-streaking"]
-related: ["2403.02853", "RABBIT", "RABBITT", "TDSE", "attosecond-streaking", "excited-state-dynamics", "general-attosecond-streaking-20260822", "phase-retrieval", "strong-field-ionization", "transient-absorption", "强场电离", "强场超快", "瞬态吸收光谱", "载波包络相位", "阿秒瞬态吸收"]
+related: ["2403.02853", "Heide", "PLAN", "RABBIT", "RABBITT", "TDSE", "attosecond-streaking", "excited-state-dynamics", "general-attosecond-streaking-20260822", "phase-retrieval", "strong-field-ionization", "transient-absorption", "强场电离", "强场超快", "瞬态吸收光谱", "载波包络相位", "阿秒瞬态吸收"]
 source_raw: "2024-2403.02853-observing-the-relative-sign-of-excited-state-dipole-transiti.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -129,6 +129,8 @@ merged_from: ["wiki/papers/2403.02853.md"]
 ## 关联概念
 
 - [[2403.02853]]
+- [[Heide]]
+- [[PLAN]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDSE]]

@@ -2,9 +2,9 @@
 title: "2026-2502_06318-disorder-induced-symmetry-breaking-in-moiré-bands-of-margina"
 type: "papers"
 created: "2026-09-26T15:12:11Z"
-updated: "2026-10-24T10:59:20Z"
+updated: "2026-10-31T11:48:15Z"
 tags: []
-related: ["general-mos2-20260905", "强场超快", "强场驱动", "相位匹配", "量子几何"]
+related: ["general-mos2-20260905", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "量子几何"]
 source_raw: "2026-2502.06318-disorder-induced-symmetry-breaking-in-moiré-bands-of-margina.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,6 +82,7 @@ digest_level: "fulltext"
 
 - [[general-mos2-20260905]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[量子几何]]

@@ -2,9 +2,9 @@
 title: "论文精读：单色量子光驱动产生圆极化高次谐波（Petrovic, Stammer & Lewenstein 2026）"
 type: "papers"
 created: "2026-08-15T18:46:40Z"
-updated: "2026-10-26T10:58:05Z"
+updated: "2026-10-31T11:48:33Z"
 tags: ["高次谐波产生", "量子光学", "压缩态光场", "椭圆偏振", "非经典光", "强场物理"]
-related: ["2504.13287", "2601.01611", "Berry 曲率", "Generation of circular polarized high-order harmonics from single color quantum light", "Krausz", "TDDFT", "三步模型", "光子统计与Mandel参数", "光波电子学", "压缩态", "双色谱驱动圆极化HHG", "相位匹配", "量子化驱动场HHG"]
+related: ["2504.13287", "2601.01611", "Berry", "Berry 曲率", "Generation of circular polarized high-order harmonics from single color quantum light", "Krausz", "Lewenstein", "Rasputnyi", "Stammer", "TDDFT", "三步模型", "光子统计与Mandel参数", "光波电子学", "压缩态", "双色谱驱动圆极化HHG", "相位匹配", "量子化驱动场HHG"]
 source_raw: "2026-2601.01611-generation-of-circular-polarized-high-order-harmon.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -125,9 +125,13 @@ Gap: 圆偏振经典驱动下 HHG 被三步模型的选择定则禁戒(1993 Budi
 
 - [[2504.13287]]
 - [[2601.01611]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Generation of circular polarized high-order harmonics from single color quantum light]]
 - [[Krausz]]
+- [[Lewenstein]]
+- [[Rasputnyi]]
+- [[Stammer]]
 - [[TDDFT]]
 - [[三步模型]]
 - [[光子统计与Mandel参数]]

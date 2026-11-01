@@ -2,9 +2,9 @@
 title: "MnPS3电子、光学与结构性质：先进光谱与理论研究"
 type: "papers"
 created: "2026-09-28T10:50:49Z"
-updated: "2026-10-25T19:01:58Z"
+updated: "2026-10-31T11:47:50Z"
 tags: ["MnPS3", "DFT+U", "光学跃迁", "反常霍尔/贝里曲率", "强场超快"]
-related: ["DFT计算", "MnPS3", "TDDFT", "arpes", "general-berry-mnps3-rashba-20260816", "光电子能谱", "反常贝里曲率", "强关联体系", "强场超快", "过渡金属硫代磷酸盐", "非线性光学"]
+related: ["Berry", "DFT计算", "MnPS3", "TDDFT", "arpes", "general-berry-mnps3-rashba-20260816", "光电子能谱", "反常贝里曲率", "强关联体系", "强场超快", "强场超快光学", "过渡金属硫代磷酸盐", "非线性光学"]
 source_raw: "2025-d5tc00322a-electronic-optical-and-structural-properties-of-mnps3-advanc.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -64,6 +64,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[DFT计算]]
 - [[MnPS3]]
 - [[TDDFT]]
@@ -73,6 +74,7 @@ review_status: "pending"
 - [[反常贝里曲率]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[过渡金属硫代磷酸盐]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->

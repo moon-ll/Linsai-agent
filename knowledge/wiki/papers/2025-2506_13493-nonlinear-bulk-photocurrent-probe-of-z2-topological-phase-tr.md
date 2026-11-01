@@ -2,9 +2,9 @@
 title: "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr"
 type: "papers"
 created: "2026-09-27T02:41:29Z"
-updated: "2026-10-25T19:00:30Z"
+updated: "2026-10-31T11:45:30Z"
 tags: []
-related: ["2506.13493", "Berry 曲率", "arpes", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "交变磁体", "强关联体系", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学"]
+related: ["2506.13493", "Berry", "Berry 曲率", "Han", "Heide", "Sipe", "Wang", "Yan", "arpes", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "交变磁体", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2506.13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,13 +114,20 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2506.13493]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
+- [[Heide]]
+- [[Sipe]]
+- [[Wang]]
+- [[Yan]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[二次谐波产生]]
 - [[交变磁体]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]

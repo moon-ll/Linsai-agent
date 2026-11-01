@@ -1,18 +1,16 @@
 ---
-
 title: "2025-2503_15882-optical-control-of-the-moiré-twist-angle"
 type: "papers"
 created: "2026-09-26T10:56:32Z"
-updated: "2026-09-26T10:57:15Z"
+updated: "2026-10-31T11:44:46Z"
 tags: []
-related: ["pump-probe", "强场超快"]
+related: ["Han", "pump-probe", "强场超快", "强场超快光学"]
 source_raw: "2025-2503.15882-optical-control-of-the-moiré-twist-angle.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -65,12 +63,6 @@ digest_level: "abstract"
   - 原始材料：2025-2503.15882-optical-control-of-the-moiré-twist-angle.md
   - 蒸馏时间：2026-09-26T10:55:58Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +73,12 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（73 行），光场参数、扭矩标定与角分辨精度均未给出；不虚构参数。
 **代表作**：本文（arXiv:2503.15882）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Han]]
+- [[pump-probe]]
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Attosecond quantum optics"
 type: "concepts"
 created: "2026-10-24T02:08:17Z"
-updated: "2026-10-25T18:55:46Z"
+updated: "2026-10-31T11:38:15Z"
 tags: ["concept", "backfill"]
-related: ["2026-2601_08671-attosecond-quantum-optics", "2026-2604_06707-attosecond-quantum-spectroscopy-with-entangl", "2604.06707", "孤立阿秒脉冲", "强场电离", "强场高次谐波", "强场高次谐波产生", "泵浦-探测光谱", "电子谱学", "相干控制", "纠缠光子对", "超快光谱学", "载波—包络相位稳定", "量子光学", "高次谐波产生"]
+related: ["2026-2601_08671-attosecond-quantum-optics", "2026-2604_06707-attosecond-quantum-spectroscopy-with-entangl", "2604.06707", "孤立阿秒脉冲", "强场电离", "强场高次谐波", "强场高次谐波产生", "泵浦-探测光谱", "电子谱学", "相干控制", "纠缠光子对", "超快光谱学", "载波—包络相位稳定", "量子光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -71,4 +71,5 @@ aliases: ["Attosecond quantum optics"]
 - [[载波—包络相位稳定]]
 - [[量子光学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

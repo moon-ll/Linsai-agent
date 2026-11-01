@@ -2,9 +2,9 @@
 title: "2026-2605_23438-symmetry-protected-nodal-planes-and-accidental-nodal-surface"
 type: "papers"
 created: "2026-08-29T12:13:35Z"
-updated: "2026-10-26T10:58:33Z"
+updated: "2026-10-31T11:50:20Z"
 tags: []
-related: ["Berry 曲率", "CrSb", "arpes", "交变磁体", "层间耦合", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应"]
+related: ["Berry", "Berry 曲率", "CrSb", "PLAN", "arpes", "交变磁体", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2026-2605.23438-symmetry-protected-nodal-planes-and-accidental-nodal-surface.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,12 +100,15 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
+- [[PLAN]]
 - [[arpes]]
 - [[交变磁体]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[莫尔超晶格]]

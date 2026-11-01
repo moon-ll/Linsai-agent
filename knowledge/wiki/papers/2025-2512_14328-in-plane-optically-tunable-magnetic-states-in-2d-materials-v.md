@@ -2,9 +2,9 @@
 title: "In-plane optically tunable magnetic states in 2D materials via tailored femtosecond laser driving"
 type: "papers"
 created: "2026-10-10T10:52:11Z"
-updated: "2026-10-26T10:57:53Z"
+updated: "2026-10-31T11:47:28Z"
 tags: ["papers", "强场超快", "全光磁性", "TD-SDFT", "双色场", "SOC", "BiH", "2D磁性"]
-related: ["Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "光-磁耦合", "光电流注入磁矩", "全光磁 switching", "反常霍尔效应", "强场超快", "自旋劈裂", "高次谐波光谱学"]
+related: ["Berry", "Berry曲率", "MnPS3", "PLAN", "Rashba自旋轨道耦合", "光-磁耦合", "光电流注入磁矩", "全光磁 switching", "反常霍尔效应", "强场超快", "强场超快光学", "自旋劈裂", "高次谐波光谱学"]
 source_raw: "2025-2512.14328-in-plane-optically-tunable-magnetic-states-in-2d-materials-v.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,14 +73,17 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[MnPS3]]
+- [[PLAN]]
 - [[Rashba自旋轨道耦合]]
 - [[光-磁耦合]]
 - [[光电流注入磁矩]]
 - [[全光磁 switching]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋劈裂]]
 - [[高次谐波光谱学]]
 <!-- /linsai-wikilinks -->

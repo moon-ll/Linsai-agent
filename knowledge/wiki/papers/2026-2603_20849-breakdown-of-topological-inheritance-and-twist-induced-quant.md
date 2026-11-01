@@ -2,9 +2,9 @@
 title: "2026-2603_20849-breakdown-of-topological-inheritance-and-twist-induced-quant"
 type: "papers"
 created: "2026-08-30T08:28:15Z"
-updated: "2026-10-25T19:02:57Z"
+updated: "2026-10-31T11:49:24Z"
 tags: []
-related: ["2603.20849", "Berry 曲率", "general-moire-strong-field-probe-20260726", "quantum metric", "层间耦合", "强场超快", "强场超快探测", "电荷密度波", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规"]
+related: ["2603.20849", "Berry", "Berry 曲率", "general-moire-strong-field-probe-20260726", "quantum metric", "层间耦合", "强场超快", "强场超快探测", "电荷密度波", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2026-2603.20849-breakdown-of-topological-inheritance-and-twist-induced-quant.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -208,6 +208,7 @@ $$H = H^{(t)}_{0, \theta_c/2} + H^{(b)}_{0, -\theta_c/2} + t_z \sum_{\alpha\in t
 ## 关联概念
 
 - [[2603.20849]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[quantum metric]]

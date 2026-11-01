@@ -2,9 +2,9 @@
 title: "Generation of high-order harmonics and attosecond pulses in the water window via nonlinear propagation of a few-cycle laser pulse"
 type: "papers"
 created: "2026-10-10T10:51:37Z"
-updated: "2026-10-25T18:57:55Z"
+updated: "2026-10-31T11:41:31Z"
 tags: ["高次谐波", "阿秒脉冲", "水窗", "少周期脉冲", "CEP稳定", "非线性传播", "Kerr自聚焦"]
-related: ["中红外驱动HHG", "孤立阿秒脉冲", "孤立阿秒脉冲产生", "强场超快", "强场超快光学", "波导/气室相位匹配", "相位匹配"]
+related: ["Han", "中红外驱动HHG", "孤立阿秒脉冲", "孤立阿秒脉冲产生", "强场超快", "强场超快光学", "波导/气室相位匹配", "相位匹配"]
 source_raw: "2023-oe-31-20-32488-generation-of-high-order-harmonics-and-attosecond-pulses-in.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,6 +73,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[中红外驱动HHG]]
 - [[孤立阿秒脉冲]]
 - [[孤立阿秒脉冲产生]]

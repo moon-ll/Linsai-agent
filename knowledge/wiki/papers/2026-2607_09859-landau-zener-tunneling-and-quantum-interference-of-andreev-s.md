@@ -2,9 +2,9 @@
 title: "Landau–Zener 隧穿与 Andreev 态的量子干涉"
 type: "papers"
 created: "2026-10-27T18:51:30Z"
-updated: "2026-10-27T18:55:54Z"
+updated: "2026-10-31T12:59:27Z"
 tags: ["Andreev态", "Landau-Zener隧穿", "量子干涉", "开放量子系统", "强场超快"]
-related: ["Berry相位", "MnPS3", "Rashba体系", "强场超快", "强场驱动", "相干控制", "耗散与退相干", "非幺正时间演化", "非绝热量子动力学"]
+related: ["Berry", "Berry相位", "MnPS3", "Rashba体系", "强场超快", "强场超快光学", "强场驱动", "相干控制", "耗散与退相干", "非幺正时间演化", "非绝热量子动力学"]
 source_raw: "2026-2607.09859-landau-zener-tunneling-and-quantum-interference-of-andreev-s.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -86,19 +86,6 @@ review_status: "pending"
 - 当前阅读状态：未阅读；摘要信息有限且无 PDF
 - 蒸馏时间：2026-10-27T18:51:30Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry相位]]
-- [[MnPS3]]
-- [[Rashba体系]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[相干控制]]
-- [[耗散与退相干]]
-- [[非幺正时间演化]]
-- [[非绝热量子动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -124,3 +111,19 @@ review_status: "pending"
 **适用边界**：适用于偏压驱动、粒子–空穴叠加与耗散/退相干均不可忽略的超导亚能隙 Andreev 系统的隧穿与干涉分析；对可作封闭幺正处理的单粒子二能级问题不适用（标准 LZ 公式即可）。
 **代表作**：本文：Landau-Zener tunneling and quantum interference of Andreev states，arXiv:2607.09859（2026；原文未给出作者名，仅 et al.）
 *方法卡回补 2026-10-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[Berry相位]]
+- [[MnPS3]]
+- [[Rashba体系]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[相干控制]]
+- [[耗散与退相干]]
+- [[非幺正时间演化]]
+- [[非绝热量子动力学]]
+<!-- /linsai-wikilinks -->

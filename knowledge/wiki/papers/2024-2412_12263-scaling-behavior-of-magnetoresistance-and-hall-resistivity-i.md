@@ -2,9 +2,9 @@
 title: "CrSb交变磁体中磁电阻与霍尔电阻率的标度行为"
 type: "papers"
 created: "2026-10-17T10:51:29Z"
-updated: "2026-10-25T18:59:16Z"
+updated: "2026-10-31T11:43:32Z"
 tags: ["交变磁体", "CrSb", "磁电阻", "霍尔效应", "多带输运", "标度行为", "深度Xiv"]
-related: ["Berry 曲率", "CrSb", "交变磁体", "反常霍尔效应", "多带输运", "强场超快", "强场超快光学", "相干声子", "磁性材料超快动力学", "量子输运"]
+related: ["Berry", "Berry 曲率", "CrSb", "交变磁体", "反常霍尔效应", "多带输运", "强场超快", "强场超快光学", "相干声子", "磁性材料超快动力学", "量子输运"]
 source_raw: "2024-2412.12263-scaling-behavior-of-magnetoresistance-and-hall-resistivity-i.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -62,6 +62,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[交变磁体]]

@@ -2,9 +2,9 @@
 title: "2025-2501_16741-quantum-geometric-origin-of-strain-tunable-giant-second-harm"
 type: "papers"
 created: "2026-08-30T04:52:09Z"
-updated: "2026-10-26T10:57:06Z"
+updated: "2026-10-31T11:44:15Z"
 tags: []
-related: ["2501.16741", "Berry curvature dipole", "MnPS3", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822", "quantum metric", "二次谐波产生", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
+related: ["2501.16741", "Berry", "Berry curvature dipole", "MnPS3", "Wang", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822", "quantum metric", "二次谐波产生", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2025-2501.16741-quantum-geometric-origin-of-strain-tunable-giant-second-harm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,8 +163,10 @@ merged_from: ["wiki/papers/2501.16741.md"]
 ## 关联概念
 
 - [[2501.16741]]
+- [[Berry]]
 - [[Berry curvature dipole]]
 - [[MnPS3]]
+- [[Wang]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[general-new-idea-20260822]]
 - [[quantum metric]]

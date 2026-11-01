@@ -2,9 +2,9 @@
 title: "混合几何自适应MCMC在高阶Ising模型贝叶斯推断中的应用"
 type: "papers"
 created: "2026-10-06T10:50:22Z"
-updated: "2026-10-25T18:58:17Z"
+updated: "2026-10-31T11:42:06Z"
 tags: ["MCMC", "贝叶斯推断", "Ising模型", "高阶相互作用", "黎曼流形HMC", "自适应采样", "方法论迁移"]
-related: ["2404.05671", "2506.18802", "TDSE", "Trans-dimensional Hamiltonian 模型选择与参数估计笔记", "bayesian-inference", "general-new-idea-20260822", "强场物理中的统计推断", "强场电离", "强场超快", "瞬态吸收光谱", "贝叶斯反演", "超快光学参数提取", "载波包络相位", "阿秒瞬态吸收", "马尔可夫链蒙特卡洛"]
+related: ["2404.05671", "2506.18802", "TDSE", "Trans-dimensional Hamiltonian 模型选择与参数估计笔记", "bayesian-inference", "general-new-idea-20260822", "强场物理中的统计推断", "强场电离", "强场超快", "强场超快光学", "瞬态吸收光谱", "贝叶斯反演", "超快光学参数提取", "载波包络相位", "阿秒瞬态吸收", "马尔可夫链蒙特卡洛"]
 source_raw: "2024-2404.05671-hybrid-geometry-adaptive-mcmc-for-bayesian-inference-in-high.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -118,6 +118,7 @@ merged_from: ["wiki/papers/2404.05671.md"]
 - [[强场物理中的统计推断]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[瞬态吸收光谱]]
 - [[贝叶斯反演]]
 - [[超快光学参数提取]]

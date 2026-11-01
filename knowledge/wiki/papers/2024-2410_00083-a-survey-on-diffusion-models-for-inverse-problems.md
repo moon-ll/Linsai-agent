@@ -2,9 +2,9 @@
 title: "2024-2410_00083-a-survey-on-diffusion-models-for-inverse-problems"
 type: "papers"
 created: "2026-09-26T13:01:03Z"
-updated: "2026-10-24T10:56:48Z"
+updated: "2026-10-31T11:43:07Z"
 tags: []
-related: ["2410.00083", "强场驱动", "量子几何"]
+related: ["2410.00083", "Han", "强场驱动", "量子几何"]
 source_raw: "2024-2410.00083-a-survey-on-diffusion-models-for-inverse-problems.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,6 +110,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2410.00083]]
+- [[Han]]
 - [[强场驱动]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

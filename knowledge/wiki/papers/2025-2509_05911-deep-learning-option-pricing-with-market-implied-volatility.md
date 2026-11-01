@@ -2,9 +2,9 @@
 title: "Deep Learning Option Pricing with Market Implied Volatility Surfaces"
 type: "papers"
 created: "2026-10-19T04:52:37Z"
-updated: "2026-10-25T19:01:00Z"
+updated: "2026-10-31T11:46:17Z"
 tags: ["deeplearning", "期权定价", "隐含波动率", "VAE", "降维", "跨领域借鉴"]
-related: ["TDDFT", "TDSE", "强场电离", "强场超快", "潜空间表征", "联合训练多任务网络", "阿秒瞬态吸收", "高维数据压缩"]
+related: ["Aversa", "TDDFT", "TDSE", "强场电离", "强场超快", "强场超快光学", "潜空间表征", "联合训练多任务网络", "阿秒瞬态吸收", "高维数据压缩"]
 source_raw: "2025-2509.05911-deep-learning-option-pricing-with-market-implied-volatility.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -70,10 +70,12 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Aversa]]
 - [[TDDFT]]
 - [[TDSE]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[潜空间表征]]
 - [[联合训练多任务网络]]
 - [[阿秒瞬态吸收]]

@@ -2,9 +2,9 @@
 title: "2020-2008_03619-generation-of-even-and-odd-high-harmonics-in-resonant-metasu"
 type: "papers"
 created: "2026-08-29T15:19:04Z"
-updated: "2026-10-25T18:57:23Z"
+updated: "2026-10-31T11:40:30Z"
 tags: []
-related: ["Berry 曲率", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Berry 曲率", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2008.03619-generation-of-even-and-odd-high-harmonics-in-resonant-metasu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -111,6 +111,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[强场驱动]]
 - [[莫尔超晶格]]

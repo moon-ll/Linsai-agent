@@ -2,9 +2,9 @@
 title: "2024-2404_05474-photon-bunching-in-high-harmonic-emission-controlled-by-quan"
 type: "papers"
 created: "2026-08-29T06:26:13Z"
-updated: "2026-10-26T10:56:38Z"
+updated: "2026-10-31T11:42:05Z"
 tags: []
-related: ["2311.11257", "2404.05474", "Corkum", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "压缩态", "压缩真空态", "强场电离", "强场驱动", "明亮压缩真空", "相干控制", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2311.11257", "2404.05474", "Corkum", "Ghimire", "Gorlach", "Stammer", "Vampa", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "压缩态", "压缩真空态", "强场电离", "强场驱动", "明亮压缩真空", "相干控制", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2404.05474-photon-bunching-in-high-harmonic-emission-controlled-by-quan.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -299,6 +299,10 @@ $$\Delta X_{Y}^2 = 1 + 2M_{sb}^2(|f \cosh r - g e^{i\phi} \sinh r|^2 \pm \Re[fg]
 - [[2311.11257]]
 - [[2404.05474]]
 - [[Corkum]]
+- [[Ghimire]]
+- [[Gorlach]]
+- [[Stammer]]
+- [[Vampa]]
 - [[bright squeezed vacuum]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[亮压缩真空]]

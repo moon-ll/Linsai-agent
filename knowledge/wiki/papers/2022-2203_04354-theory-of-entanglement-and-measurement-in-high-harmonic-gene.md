@@ -2,9 +2,9 @@
 title: "2022-2203_04354-theory-of-entanglement-and-measurement-in-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T08:02:22Z"
-updated: "2026-10-25T18:57:34Z"
+updated: "2026-10-31T11:40:52Z"
 tags: []
-related: ["后选择测量", "强场超快", "强场驱动", "相位匹配", "相干控制", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Lewenstein", "Stammer", "后选择测量", "强场超快", "强场驱动", "相位匹配", "相干控制", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2203.04354-theory-of-entanglement-and-measurement-in-high-harmonic-gene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -160,6 +160,8 @@ $$|\Psi_\Omega\rangle = \sum_{q=2}^{N}\chi_q|0\rangle\otimes(q-2)|1_q\rangle\oti
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Lewenstein]]
+- [[Stammer]]
 - [[后选择测量]]
 - [[强场超快]]
 - [[强场驱动]]

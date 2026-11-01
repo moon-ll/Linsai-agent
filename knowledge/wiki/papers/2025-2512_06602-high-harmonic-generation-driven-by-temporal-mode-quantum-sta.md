@@ -2,9 +2,9 @@
 title: "High-harmonic generation driven by temporal-mode quantum states of light"
 type: "papers"
 created: "2026-08-28T11:30:45Z"
-updated: "2026-10-26T04:58:02Z"
+updated: "2026-10-31T11:47:22Z"
 tags: ["高次谐波", "量子光", "时间模式", "半经典极限", "Husimi分布", "强场超快"]
-related: ["2512.06602", "BSV-driven HHG", "BSV驱动HHG", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "半经典极限", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "相干控制", "腔增强HHG", "量子优势强场过程", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.06602", "BSV-driven HHG", "BSV驱动HHG", "Ciappina", "Gorlach", "Gothelf", "Han", "Lewenstein", "PLAN", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "半经典极限", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "相干控制", "腔增强HHG", "量子优势强场过程", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.06602-high-harmonic-generation-driven-by-temporal-mode-quantum-sta.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -142,6 +142,12 @@ merged_from: ["wiki/papers/2512.06602.md"]
 - [[2512.06602]]
 - [[BSV-driven HHG]]
 - [[BSV驱动HHG]]
+- [[Ciappina]]
+- [[Gorlach]]
+- [[Gothelf]]
+- [[Han]]
+- [[Lewenstein]]
+- [[PLAN]]
 - [[bright squeezed vacuum]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[亮压缩真空]]

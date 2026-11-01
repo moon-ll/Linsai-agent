@@ -2,9 +2,9 @@
 title: "掺杂体系中固态高次谐波生成对激光场强的依赖"
 type: "papers"
 created: "2026-10-24T04:52:57Z"
-updated: "2026-10-25T18:57:59Z"
+updated: "2026-10-31T11:41:37Z"
 tags: ["固态高次谐波", "掺杂系统", "强场超快光学", "TDSE", "激光场强依赖性"]
-related: ["2304.11661", "2510.12443", "2511.14678", "Berry 曲率", "TDSE", "general-houston-kronig-penney-landau-zener-20261004", "含时薛定谔方程", "固态HHG", "固态高次谐波", "场强阈值", "强场超快", "掺杂增强"]
+related: ["2304.11661", "2510.12443", "2511.14678", "Berry", "Berry 曲率", "Ghimire", "TDSE", "general-houston-kronig-penney-landau-zener-20261004", "含时薛定谔方程", "固态HHG", "固态高次谐波", "场强阈值", "强场超快", "强场超快光学", "掺杂增强"]
 source_raw: "2024-2304.11661-laser-field-strength-dependence-of-solid-high-harmonic-gener.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -148,7 +148,9 @@ merged_from: ["wiki/papers/2304.11661.md"]
 - [[2304.11661]]
 - [[2510.12443]]
 - [[2511.14678]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Ghimire]]
 - [[TDSE]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]
 - [[含时薛定谔方程]]
@@ -156,5 +158,6 @@ merged_from: ["wiki/papers/2304.11661.md"]
 - [[固态高次谐波]]
 - [[场强阈值]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[掺杂增强]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids"
 type: "papers"
 created: "2026-09-27T04:54:31Z"
-updated: "2026-10-25T18:59:30Z"
+updated: "2026-10-31T11:43:50Z"
 tags: []
-related: ["Berry 曲率", "Berry曲率", "arpes", "固体高次谐波", "强场超快", "高次谐波光谱学"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "Ghimire", "Heide", "arpes", "固体高次谐波", "强场超快", "高次谐波光谱学"]
 source_raw: "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,8 +87,11 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Ghimire]]
+- [[Heide]]
 - [[arpes]]
 - [[固体高次谐波]]
 - [[强场超快]]

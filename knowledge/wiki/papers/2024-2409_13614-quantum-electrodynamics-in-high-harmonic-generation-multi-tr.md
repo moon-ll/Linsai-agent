@@ -2,9 +2,9 @@
 title: "2024-2409_13614-quantum-electrodynamics-in-high-harmonic-generation-multi-tr"
 type: "papers"
 created: "2026-09-26T14:35:47Z"
-updated: "2026-10-25T18:58:54Z"
+updated: "2026-10-31T11:43:02Z"
 tags: []
-related: ["Corkum", "Krausz", "TDSE", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空", "强场驱动", "明亮压缩真空", "量子几何", "量子几何反演", "量子几何张量"]
+related: ["Corkum", "Gorlach", "Heide", "Krausz", "Lewenstein", "Rasputnyi", "Stammer", "TDSE", "Wang", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空", "强场驱动", "明亮压缩真空", "量子几何", "量子几何反演", "量子几何张量"]
 source_raw: "2024-2409.13614-quantum-electrodynamics-in-high-harmonic-generation-multi-tr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,8 +109,14 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[Corkum]]
+- [[Gorlach]]
+- [[Heide]]
 - [[Krausz]]
+- [[Lewenstein]]
+- [[Rasputnyi]]
+- [[Stammer]]
 - [[TDSE]]
+- [[Wang]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[三步模型]]
 - [[亮压缩真空]]

@@ -140,3 +140,22 @@ digest_level: "fulltext"
 - [[莫尔超晶格]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：激光修饰部分态密度（laser-dressed PDOS）：Floquet-Bloch 态的位点/轨道分辨含时谱分解
+
+**原理**：在 Floquet-Bloch 形式体系下把 Floquet-Bloch 态替换为其 muffin-tin 局域部分 φ^MT_nk(r_α)（(L)APW+lo 基组 Kohn-Sham 轨道在原子 α MT 球内的实球谐展开成分），代入激光修饰 DOS 谱函数定义，得位点/轨道分辨的含时 PDOS；线性偏振驱动下时间反演对称性限定展开式只含奇数阶 sin(µΩt) 与偶数阶 cos(µΩt)：零阶=时间平均 PDOS，µ≥1 项=时间依赖部分，其傅里叶分量与电子密度振荡及微观光学响应各阶一一对应；时间依赖部分源于 Floquet 副本间占据概率干涉项，谱位置在主峰 E_ik 与 sideband E_ik+µΩ 的中点。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 计算代码 | Exciting Code，(L)APW+lo 方法 | §4.1 |
+| 泛函/修正 | GGA-PBE；scissors 修正 DFT 带隙 0.77 eV → 实验值约 3.4 eV（GW 导带 DOS 仅差能量平移佐证 scissors 合理性） | §4.1 |
+| 展宽 | Gaussian broadening 0.27 eV | §4.1 |
+| 演示体系 | 纤锌矿 ZnO；驱动 1.55 eV / 5×10¹² W/cm²，偏振沿晶体 z 轴 | §2.2 |
+
+**适用边界**：scissors 修正为刚性平移近似（GW 验证限导带 DOS 平移不变性）；MT 球内局域成分限定 PDOS 分辨（间隙区不贡献）；演示体系限 ZnO 与低于带隙驱动（Zener 型） regime。
+**代表作**：本文（arXiv:2505.19894）；计算平台：Exciting Code
+*方法卡回补 2026-09-27*

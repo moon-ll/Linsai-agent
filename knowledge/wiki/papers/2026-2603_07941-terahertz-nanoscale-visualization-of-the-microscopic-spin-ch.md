@@ -2,9 +2,9 @@
 title: "太赫兹纳米尺度成像：巨磁阻转变的微观自旋—电荷架构"
 type: "papers"
 created: "2026-10-30T10:52:10Z"
-updated: "2026-10-30T10:54:50Z"
+updated: "2026-10-31T11:49:13Z"
 tags: ["太赫兹纳米成像", "自旋—电荷耦合", "巨磁阻", "THz-sSNOM", "强场超快光学"]
-related: ["多尺度相变", "孤立自旋翻转", "强场超快", "扫描近场显微", "林赛", "钙钛矿PCMO"]
+related: ["多尺度相变", "孤立自旋翻转", "强场超快", "强场超快光学", "扫描近场显微", "林赛", "钙钛矿PCMO"]
 source_raw: "2026-2603.07941-terahertz-nanoscale-visualization-of-the-microscopic-spin-ch.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -72,16 +72,6 @@ review_status: "pending"
 - arXiv：2603.07941
 - 蒸馏时间：2026-10-30T10:52:10Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[多尺度相变]]
-- [[孤立自旋翻转]]
-- [[强场超快]]
-- [[扫描近场显微]]
-- [[林赛]]
-- [[钙钛矿PCMO]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +89,15 @@ review_status: "pending"
 **适用边界**：摘要级：自旋翻转点与导电区的因果角色（成核中心 vs 伴随现象）未厘清；动力学时间顺序缺失；磁场/温度依赖与统计可靠性未给；THz-sSNOM 分辨率与探测深度需核实；无 DOI/PDF。
 **代表作**：Haeuser et al., THz-nanoscale visualization of the microscopic spin-charge architecture of colossal magnetoresistive switching, arXiv:2603.07941 (2026)
 *方法卡回补 2026-10-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[多尺度相变]]
+- [[孤立自旋翻转]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[扫描近场显微]]
+- [[林赛]]
+- [[钙钛矿PCMO]]
+<!-- /linsai-wikilinks -->

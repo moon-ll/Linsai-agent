@@ -2,9 +2,9 @@
 title: "Many-body enhancement of high-harmonic generation in monolayer MoS2"
 type: "papers"
 created: "2026-10-21T04:52:48Z"
-updated: "2026-10-26T04:57:09Z"
+updated: "2026-10-31T11:42:30Z"
 tags: ["HHG", "MoS2", "2D材料", "多体物理", "贝里曲率", "激子", "TD-aGW", "NatCommun"]
-related: ["TDDFT", "三步模型", "半导体Bloch方程", "反常速度", "反常速度偶极", "强场超快", "莫尔超晶格", "谷极化", "谷电子学", "过渡金属硫族化合物", "非平衡格林函数", "高次谐波产生"]
+related: ["Berry", "Han", "PLAN", "TDDFT", "三步模型", "半导体Bloch方程", "反常速度", "反常速度偶极", "强场超快", "强场超快光学", "莫尔超晶格", "谷极化", "谷电子学", "过渡金属硫族化合物", "非平衡格林函数", "高次谐波产生"]
 source_raw: "2024-2406.14320-many-body-enhancement-of-high-harmonic-generation-in-monolay.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -76,12 +76,16 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
+- [[Han]]
+- [[PLAN]]
 - [[TDDFT]]
 - [[三步模型]]
 - [[半导体Bloch方程]]
 - [[反常速度]]
 - [[反常速度偶极]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[莫尔超晶格]]
 - [[谷极化]]
 - [[谷电子学]]

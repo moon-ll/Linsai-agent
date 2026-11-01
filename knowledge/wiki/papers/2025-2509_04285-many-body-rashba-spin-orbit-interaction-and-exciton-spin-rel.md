@@ -2,9 +2,9 @@
 title: "Many-Body Rashba Spin-Orbit Interaction and Exciton Spin Relaxation in Atomically Thin Semiconductor Structures"
 type: "papers"
 created: "2026-10-24T04:50:26Z"
-updated: "2026-10-24T04:58:01Z"
+updated: "2026-10-31T11:46:16Z"
 tags: ["强场超快光学", "Rashba自旋轨道耦合", "激子自旋弛豫", "单层TMD", "MoSe2", "多体量子动力学"]
-related: ["二维半导体光场调控", "亚皮秒自旋动力学", "介观多体Rashba模型", "单层MoSe2激子", "强场超快"]
+related: ["二维半导体光场调控", "亚皮秒自旋动力学", "介观多体Rashba模型", "单层MoSe2激子", "强场超快", "强场超快光学"]
 source_raw: "2025-2509.04285-many-body-rashba-spin-orbit-interaction-and-exciton-spin-rel.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -80,15 +80,6 @@ review_status: "pending"
 - 原始材料：2025-2509.04285-many-body-rashba-spin-orbit-interaction-and-exciton-spin-rel.md
 - 蒸馏时间：2026-10-24T04:50:26Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[二维半导体光场调控]]
-- [[亚皮秒自旋动力学]]
-- [[介观多体Rashba模型]]
-- [[单层MoSe2激子]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +96,14 @@ review_status: "pending"
 **适用边界**：题录级（仅题目+一句结果概述）：亚皮秒对应纵向弛豫/横向相干/有效衰减时间的哪种定义未明；多体项相对单激子 Rashba 模型的改进需模型对照；强场下 Rashba 通道与加热/态填充/屏蔽的区分是实验辨识关键；结果不宜外推至所有 TMD。
 **代表作**：Many-body Rashba spin-orbit interaction and exciton spin relaxation in atomically thin semiconductors（arXiv:2509.04285, 2025）
 *方法卡回补 2026-10-24*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[二维半导体光场调控]]
+- [[亚皮秒自旋动力学]]
+- [[介观多体Rashba模型]]
+- [[单层MoSe2激子]]
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

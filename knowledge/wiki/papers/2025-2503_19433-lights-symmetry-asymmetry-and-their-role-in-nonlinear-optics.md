@@ -2,9 +2,9 @@
 title: "光的对称性、非对称性及其在非线性光学与超快现象中的作用"
 type: "papers"
 created: "2026-10-29T10:54:10Z"
-updated: "2026-10-29T18:56:12Z"
+updated: "2026-10-31T11:44:47Z"
 tags: ["强场超快光学", "非线性光学", "对称性", "选择定则", "超快现象"]
-related: ["nonlinear-optics", "固体高次谐波", "守恒律", "对称性破缺", "强场超快", "强场驱动", "瞬态量子相位", "选择定则", "非线性光学", "非线性响应"]
+related: ["nonlinear-optics", "固体高次谐波", "守恒律", "对称性破缺", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位", "选择定则", "非线性光学", "非线性响应"]
 source_raw: "2025-2503.19433-lights-symmetry-asymmetry-and-their-role-in-nonlinear-optics.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -124,6 +124,7 @@ review_status: "pending"
 - [[守恒律]]
 - [[对称性破缺]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[瞬态量子相位]]
 - [[选择定则]]

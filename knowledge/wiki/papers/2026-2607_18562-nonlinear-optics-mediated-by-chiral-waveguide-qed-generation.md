@@ -2,9 +2,9 @@
 title: "2026-2607_18562-nonlinear-optics-mediated-by-chiral-waveguide-qed-generation"
 type: "papers"
 created: "2026-08-29T10:55:32Z"
-updated: "2026-10-26T10:58:56Z"
+updated: "2026-10-31T13:01:34Z"
 tags: []
-related: ["强场超快", "强场驱动", "相位匹配", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
+related: ["强场超快", "强场超快光学", "强场驱动", "相位匹配", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2607.18562-nonlinear-optics-mediated-by-chiral-waveguide-qed-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -111,6 +111,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[自旋劈裂]]

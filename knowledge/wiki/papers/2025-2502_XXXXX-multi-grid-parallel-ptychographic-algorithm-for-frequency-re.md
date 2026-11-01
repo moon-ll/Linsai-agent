@@ -2,9 +2,9 @@
 title: "2025-2502_XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re"
 type: "papers"
 created: "2026-09-26T23:22:55Z"
-updated: "2026-10-10T10:54:30Z"
+updated: "2026-10-31T11:44:33Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "强场超快"]
+related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "强场超快光学"]
 source_raw: "2025-2502.XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,4 +77,5 @@ digest_level: "abstract"
 - [[FROG]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[强场超快光学]]
 <!-- /linsai-wikilinks -->

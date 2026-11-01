@@ -2,9 +2,9 @@
 title: "2025-s41566-024-01556-2-attosecond-transient-interferometry"
 type: "papers"
 created: "2026-09-26T22:54:29Z"
-updated: "2026-10-25T19:02:02Z"
+updated: "2026-10-31T11:47:59Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "强场驱动", "瞬态量子相位", "载波包络相位", "量子几何", "量子几何反演", "阿秒瞬态吸收"]
+related: ["general-quantum-geometry-inversion-20260726", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位", "载波包络相位", "量子几何", "量子几何反演", "阿秒瞬态吸收"]
 source_raw: "2025-s41566-024-01556-2-attosecond-transient-interferometry.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,6 +82,7 @@ digest_level: "abstract"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[瞬态量子相位]]
 - [[载波包络相位]]

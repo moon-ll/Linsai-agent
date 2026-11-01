@@ -2,9 +2,9 @@
 title: "2026-2505_17898-in-plane-polarization-induced-ferroelectrovalley-c"
 type: "papers"
 created: "2026-08-29T17:05:35Z"
-updated: "2026-10-26T04:58:11Z"
+updated: "2026-10-31T11:48:20Z"
 tags: []
-related: ["Berry 曲率", "位移电流", "圆二色性", "密度泛函微扰理论", "强场超快", "强场驱动", "瞬态吸收光谱", "能谷极化", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "阿秒瞬态吸收"]
+related: ["Berry", "Berry 曲率", "PLAN", "位移电流", "圆二色性", "密度泛函微扰理论", "强场超快", "强场超快光学", "强场驱动", "瞬态吸收光谱", "能谷极化", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2026-2505.17898-in-plane-polarization-induced-ferroelectrovalley-c.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,11 +92,14 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[PLAN]]
 - [[位移电流]]
 - [[圆二色性]]
 - [[密度泛函微扰理论]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[瞬态吸收光谱]]
 - [[能谷极化]]

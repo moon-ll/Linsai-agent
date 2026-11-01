@@ -2,9 +2,9 @@
 title: "2025-2512_17587-multipoles-as-quantitative-order-parameters-for-altermagneti"
 type: "papers"
 created: "2026-08-29T10:10:20Z"
-updated: "2026-10-26T10:57:55Z"
+updated: "2026-10-31T11:47:32Z"
 tags: []
-related: ["2512.17587", "Berry 曲率", "Multipoles as quantitative order parameters for altermagnetic spin splitting", "general-new-idea-20260822", "交变磁体", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
+related: ["2512.17587", "Berry", "Berry 曲率", "Multipoles as quantitative order parameters for altermagnetic spin splitting", "general-new-idea-20260822", "交变磁体", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2025-2512.17587-multipoles-as-quantitative-order-parameters-for-altermagneti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,6 +130,7 @@ merged_from: ["wiki/papers/2512.17587.md"]
 ## 关联概念
 
 - [[2512.17587]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Multipoles as quantitative order parameters for altermagnetic spin splitting]]
 - [[general-new-idea-20260822]]

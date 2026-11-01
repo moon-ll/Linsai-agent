@@ -2,9 +2,9 @@
 title: "2025-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti"
 type: "papers"
 created: "2026-09-20T10:56:55Z"
-updated: "2026-10-26T10:57:02Z"
+updated: "2026-10-31T11:44:01Z"
 tags: ["THz-HHG", "Mott-transition", "RNiO3", "强场超快", "量子材料", "高次谐波"]
-related: ["2024-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-meta", "2410.01424", "BSV-driven HHG", "BSV驱动HHG", "Berry 曲率", "Mott绝缘体", "Mott绝缘体-金属转变", "Terahertz harmonic generation across the Mott insulator-metal transition", "dmft", "general-bsv-driven-hhg-quantum-20260726", "交变磁体", "光波电子学", "固体高次谐波", "强关联体系", "强场超快", "强场超快探测", "强场驱动", "电荷密度波", "电荷密度波动力学", "自旋-电荷耦合", "自旋劈裂", "轨道-电荷耦合", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2024-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-meta", "2410.01424", "BSV-driven HHG", "BSV驱动HHG", "Berry", "Berry 曲率", "Han", "Mott绝缘体", "Mott绝缘体-金属转变", "Terahertz harmonic generation across the Mott insulator-metal transition", "Uchida", "dmft", "general-bsv-driven-hhg-quantum-20260726", "交变磁体", "光波电子学", "固体高次谐波", "强关联体系", "强场超快", "强场超快光学", "强场超快探测", "强场驱动", "电荷密度波", "电荷密度波动力学", "自旋-电荷耦合", "自旋劈裂", "轨道-电荷耦合", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2410.01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -246,10 +246,13 @@ merged_from: ["wiki/papers/2024-2410_01424-terahertz-harmonic-generation-across-
 - [[2410.01424]]
 - [[BSV-driven HHG]]
 - [[BSV驱动HHG]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[Mott绝缘体]]
 - [[Mott绝缘体-金属转变]]
 - [[Terahertz harmonic generation across the Mott insulator-metal transition]]
+- [[Uchida]]
 - [[dmft]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[交变磁体]]
@@ -257,6 +260,7 @@ merged_from: ["wiki/papers/2024-2410_01424-terahertz-harmonic-generation-across-
 - [[固体高次谐波]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快探测]]
 - [[强场驱动]]
 - [[电荷密度波]]

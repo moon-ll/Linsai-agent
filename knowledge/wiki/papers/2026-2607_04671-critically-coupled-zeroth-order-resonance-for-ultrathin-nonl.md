@@ -2,9 +2,9 @@
 title: "2026-2607_04671-critically-coupled-zeroth-order-resonance-for-ultrathin-nonl"
 type: "papers"
 created: "2026-09-26T20:47:20Z"
-updated: "2026-10-24T11:00:53Z"
+updated: "2026-10-31T05:35:24Z"
 tags: []
-related: ["general-mos2-20260905", "强场驱动", "相位匹配", "量子几何"]
+related: ["PLAN", "general-mos2-20260905", "强场驱动", "相位匹配", "量子几何"]
 source_raw: "2026-2607.04671-critically-coupled-zeroth-order-resonance-for-ultrathin-nonl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,6 +140,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[PLAN]]
 - [[general-mos2-20260905]]
 - [[强场驱动]]
 - [[相位匹配]]

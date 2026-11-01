@@ -2,9 +2,9 @@
 title: "A real-time approach to frequency-mixing spectroscopies: application to sum and difference frequency generation in two-dimensional crystals"
 type: "papers"
 created: "2026-10-30T10:53:01Z"
-updated: "2026-10-30T10:54:46Z"
+updated: "2026-10-31T11:44:38Z"
 tags: ["论文精读", "强场超快光学", "非线性响应", "频率混合光谱", "二维材料"]
-related: ["TDSE", "三阶非线性响应", "二维晶体", "和频产生", "多外场动力学", "实时TDSE", "差频产生", "强场超快", "强场驱动", "相干控制", "非线性光学", "非线性响应函数"]
+related: ["TDSE", "三阶非线性响应", "二维晶体", "和频产生", "多外场动力学", "实时TDSE", "差频产生", "强场超快", "强场超快光学", "强场驱动", "相干控制", "非线性光学", "非线性响应函数"]
 source_raw: "2025-2503.07095-a-real-time-approach-to-frequency-mixing-spectroscopies-appl.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -79,6 +79,17 @@ h-BN 和单层 MoS₂ 提供了具有代表性的二维材料应用场景。选�
 - 原始材料：2025-2503.07095-a-real-time-approach-to-frequency-mixing-spectroscopies-appl.md
 - 蒸馏时间：2026-10-30T10:53:01Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：多外场实时 TDSE 提取频率混合非线性响应的实时框架（SFG/DFG，二维晶体）
+
+**原理**：从多外场条件下的实时含时薛定谔方程出发直接提取非线性响应函数，统一计算二维晶体的和频产生（SFG）与差频产生（DFG）谱——把频率混合谱从预设响应函数后处理转为实时动力学的直接输出，并声称可扩展至三阶非线性响应；应用对象为单层 h-BN 与 MoS₂。
+
+**适用边界**：摘要级：响应函数定义/非线性极化-矩阵元映射/傅里叶约定/误差分析未给；三阶扩展是否完成数值实现与收敛测试待核；多场高阶计算成本未评估；强场非微扰区有效性未验证；局域场/激子/电声耦合等材料效应待辨析。
+**代表作**：A real-time approach to frequency-mixing spectroscopies: SFG and DFG in two-dimensional crystals, arXiv:2503.07095 (2025)
+*方法卡回补 2026-10-30*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -90,18 +101,9 @@ h-BN 和单层 MoS₂ 提供了具有代表性的二维材料应用场景。选�
 - [[实时TDSE]]
 - [[差频产生]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相干控制]]
 - [[非线性光学]]
 - [[非线性响应函数]]
 <!-- /linsai-wikilinks -->
-
-## 研究方法（方法卡）
-<!-- methods-backfill:v1 -->
-**方法**：多外场实时 TDSE 提取频率混合非线性响应的实时框架（SFG/DFG，二维晶体）
-
-**原理**：从多外场条件下的实时含时薛定谔方程出发直接提取非线性响应函数，统一计算二维晶体的和频产生（SFG）与差频产生（DFG）谱——把频率混合谱从预设响应函数后处理转为实时动力学的直接输出，并声称可扩展至三阶非线性响应；应用对象为单层 h-BN 与 MoS₂。
-
-**适用边界**：摘要级：响应函数定义/非线性极化-矩阵元映射/傅里叶约定/误差分析未给；三阶扩展是否完成数值实现与收敛测试待核；多场高阶计算成本未评估；强场非微扰区有效性未验证；局域场/激子/电声耦合等材料效应待辨析。
-**代表作**：A real-time approach to frequency-mixing spectroscopies: SFG and DFG in two-dimensional crystals, arXiv:2503.07095 (2025)
-*方法卡回补 2026-10-30*

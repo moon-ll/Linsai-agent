@@ -2,9 +2,9 @@
 title: "Strain 作为交变磁体 CrSb 中的拓扑选择器"
 type: "papers"
 created: "2026-09-27T10:52:20Z"
-updated: "2026-10-25T19:02:33Z"
+updated: "2026-10-31T11:48:41Z"
 tags: ["交变磁体", "拓扑半金属", "应变工程", "Weyl/Dirac/三重态费米子", "强场超快光学", "DFT-U计算"]
-related: ["Berry 曲率", "CrSb", "Weyl semimetal", "altermagnetism", "arpes", "general-order-parameter-ultrafast-readout-20260727", "strain-engineering", "ultrafast topological readout", "交变磁体", "强场超快", "强场超快探测", "强场高次谐波", "相干声子", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Berry 曲率", "CrSb", "Weyl semimetal", "altermagnetism", "arpes", "general-order-parameter-ultrafast-readout-20260727", "strain-engineering", "ultrafast topological readout", "交变磁体", "强场超快", "强场超快探测", "强场高次谐波", "相干声子", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.15916-strain-as-a-topological-selector-in-altermagnetic-crsb.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -65,6 +65,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[Weyl semimetal]]

@@ -2,9 +2,9 @@
 title: "体绝缘拓扑绝缘体 BiSbTe1.25Se1.75 中由拓扑表面态主导的二次谐波产生"
 type: "papers"
 created: "2026-10-24T18:52:47Z"
-updated: "2026-10-25T18:59:32Z"
+updated: "2026-10-31T11:43:54Z"
 tags: ["拓扑绝缘体", "二次谐波产生", "强场超快光学", "非线性极化率"]
-related: ["二次谐波产生", "二阶非线性极化率", "圆偏振光", "强场超快", "拓扑绝缘体", "拓扑表面态", "时间反演对称性破缺", "非线性光学"]
+related: ["二次谐波产生", "二阶非线性极化率", "圆偏振光", "强场超快", "强场超快光学", "拓扑绝缘体", "拓扑表面态", "时间反演对称性破缺", "非线性光学"]
 source_raw: "2025-1nbk-9khj-topological-surface-states-dominated-second-harmonic-generat.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -97,6 +97,7 @@ review_status: "pending"
 - [[二阶非线性极化率]]
 - [[圆偏振光]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[拓扑绝缘体]]
 - [[拓扑表面态]]
 - [[时间反演对称性破缺]]

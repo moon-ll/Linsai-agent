@@ -2,9 +2,9 @@
 title: "2024-2410_04978-correlation-driven-charge-migration-triggered-by-infrared-mu"
 type: "papers"
 created: "2026-09-27T03:45:37Z"
-updated: "2026-10-26T04:57:18Z"
+updated: "2026-10-31T11:43:10Z"
 tags: []
-related: ["2410.04978", "TDDFT", "transient quantum phase", "含时密度泛函", "实时含时密度泛函理论", "强场电离", "强场驱动", "相干控制", "瞬态量子相位", "自由电子激光", "载波包络相位", "量子几何"]
+related: ["2410.04978", "Heide", "TDDFT", "transient quantum phase", "含时密度泛函", "实时含时密度泛函理论", "强场电离", "强场驱动", "相干控制", "瞬态量子相位", "自由电子激光", "载波包络相位", "量子几何"]
 source_raw: "2024-2410.04978-correlation-driven-charge-migration-triggered-by-infrared-mu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,6 +113,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2410.04978]]
+- [[Heide]]
 - [[TDDFT]]
 - [[transient quantum phase]]
 - [[含时密度泛函]]

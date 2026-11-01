@@ -1,22 +1,16 @@
 ---
-
-
 title: "量子光HHG的近似层级：Fermi-Hubbard模型研究（Lange & Madsen 2024）精读笔记"
 type: "papers"
 created: "2026-08-25T05:05:01Z"
-updated: "2026-09-09T04:55:53Z"
+updated: "2026-10-31T11:43:18Z"
 tags: ["高次谐波", "量子光学", "费米-哈伯德模型", "固体HHG", "BSV", "非经典光", "近似方法层级", "论文精读"]
-related: ["BSV驱动HHG量子化正演模型", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "半导体布洛赫方程", "固体高次谐波", "输入-输出理论", "高次谐波产生", "高次谐波产生的量子光学理论"]
+related: ["BSV驱动HHG量子化正演模型", "Lange", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "半导体布洛赫方程", "固体高次谐波", "输入-输出理论", "高次谐波产生", "高次谐波产生的量子光学理论"]
 source_raw: "2024-2410.19533-hierarchy-of-approximations-for-describing-quantum-light-fro.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "growing"
-has_fulltext: true
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
-
-
+has_fulltext: true
 ---
 
 # 量子光HHG的近似层级：Fermi-Hubbard模型研究（Lange & Madsen 2024）精读笔记
@@ -27,18 +21,6 @@ review_status: "pending"
 
 Madsen 组从气体 HHG 的量子光学理论起家（输入-输出框架、谐波间量子关联），这次把工具搬到 Fermi-Hubb
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV驱动HHG量子化正演模型]]
-- [[general-bsv-driven-hhg-quantum-20260726]]
-- [[亮压缩真空]]
-- [[半导体布洛赫方程]]
-- [[固体高次谐波]]
-- [[输入-输出理论]]
-- [[高次谐波产生]]
-- [[高次谐波产生的量子光学理论]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -56,3 +38,17 @@ Madsen 组从气体 HHG 的量子光学理论起家（输入-输出框架、谐�
 **适用边界**：页面'林赛的理解'小节在'搬到 Fermi-Hubb'处截断，具体近似层级划分与结论未获得；BSV 提案正演模型选型的直接方法学依据。
 **代表作**：Lange & Madsen, Hierarchy of approximations for describing quantum light from high-harmonic generation, arXiv:2410.19533 (2024)
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV驱动HHG量子化正演模型]]
+- [[Lange]]
+- [[general-bsv-driven-hhg-quantum-20260726]]
+- [[亮压缩真空]]
+- [[半导体布洛赫方程]]
+- [[固体高次谐波]]
+- [[输入-输出理论]]
+- [[高次谐波产生]]
+- [[高次谐波产生的量子光学理论]]
+<!-- /linsai-wikilinks -->

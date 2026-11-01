@@ -2,9 +2,9 @@
 title: "d 波交变磁体中各向异性光场调制的能带结构与自旋极化探索"
 type: "papers"
 created: "2026-10-03T18:50:42Z"
-updated: "2026-10-26T10:58:22Z"
+updated: "2026-10-31T11:49:30Z"
 tags: ["d波交变磁体", "Edelstein效应", "Berry曲率", "光场能带调控", "Floquet工程"]
-related: ["2603.29106", "Berry 曲率", "CrSb", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "交变磁性", "强场超快", "强场超快光学", "拓扑响应", "时间分辨磁光克尔", "电荷-自旋转换", "能带工程", "自旋劈裂", "超快磁光"]
+related: ["2603.29106", "Berry", "Berry 曲率", "CrSb", "PLAN", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "交变磁性", "强场超快", "强场超快光学", "拓扑响应", "时间分辨磁光克尔", "电荷-自旋转换", "能带工程", "自旋劈裂", "超快磁光"]
 source_raw: "2026-2603.29106-exploring-non-trivial-band-structure-and-spin-polarizations.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -119,8 +119,10 @@ Altermagnetism 是 Šmejkal 等 2020 年提出的新磁相：净磁化为零但�
 ## 关联概念
 
 - [[2603.29106]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
+- [[PLAN]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[pump-probe]]

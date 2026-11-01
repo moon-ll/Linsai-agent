@@ -2,9 +2,9 @@
 title: "2025-2506_05230-tensor-network-method-for-real-space-topology-in-quasicrysta"
 type: "papers"
 created: "2026-09-25T19:14:53Z"
-updated: "2026-10-25T19:00:25Z"
+updated: "2026-10-31T11:45:24Z"
 tags: []
-related: ["2503.04373", "Berry 曲率", "Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites", "TDDFT", "Tensor network method for real-space topology in quasicrystal Chern mosaics", "general-moire-strong-field-probe-20260726", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
+related: ["2503.04373", "Berry", "Berry 曲率", "Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites", "TDDFT", "Tensor network method for real-space topology in quasicrystal Chern mosaics", "general-moire-strong-field-probe-20260726", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-2506.05230-tensor-network-method-for-real-space-topology-in-quasicrysta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,10 +137,30 @@ I have enough material. Now let me synthesize the structured note.
 **代表作**：本文（arXiv:2506.05230）；QTCI：Núñez Fernández 2022、Ritter 2024
 *方法卡回补 2026-09-28*
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：实空间拓扑的张量网络方法（赝自旋链 MPO + Chebyshev 密度矩阵 + 淬灭位置算符 Chern marker，亿级格点）
+
+**原理**：三步路线：① 把含 2^L 格点的单粒子紧束缚哈密顿量重新解释为 L 个赝自旋辅助链的多体算符，写成键维度有限的 MPO——常数/周期结构精确构造，空间调制结构用 QTCI（quantics tensor cross interpolation，二进制坐标编码 + 低秩张量插值）从 B_n(i)=H_{i,i+n} 恢复，二维体系折叠为周期性断开的 1D 链；② 密度矩阵 P̂=∫δ(ω−H)dω 经 Chebyshev 递推 T_n=2xT_{n−1}−T_{n−2} 在 MPO 层面直接展开，内存随体系尺寸仅对数增长；③ 淬灭位置算符技巧：Bianco-Resta 公式的 X̂/Ŷ 先以目标格点为中心再做有界化近似 X̂≈Λsin(X̂/Λ)（Λ=10a）抑制键维度爆炸，得局部 Chern marker C(r)=4πIm⟨r|P̂X̂P̂Ŷ−P̂ŶP̂X̂|r⟩ 逐格点提取；模型体系：π-flux 方格子（最近邻 t + 次近邻虚跃迁 it₂，C=sign(t₂)），对 t₂ 施加空间余弦调制构造 C4/C8/C10 对称与准晶拓扑畴。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 模型参数 | t₂^(0)=0.2t，V₀=1/2；n=4 对应 C8、n=5 对应 C10 对称调制 | §模型体系 |
+| 调制周期 | Fig.2 约 80 原子周期（|q_i|=2π/80），拓扑畴宽约 40 原子；Fig.3 取 1080 原子周期 | §模型体系 |
+| 规模 | 对称调制 N≈1.6×10⁷ 格点；准晶 N≈10⁶（C8）与 2.68×10⁸（C10）；Λ=10a | §结果 |
+
+**适用边界**：淬灭近似（sin 有界化 + 中心截断）在远离目标格点处失真，逐格点重算成本高；Chebyshev 截断阶 N_C 与谱分辨率折中；QTCI 拟合精度依赖被插值函数低秩性；方法限零温投影算符（有限温需推广）。
+**代表作**：本文（arXiv:2506.05230）；QTCI：Núñez Fernández 2022、Ritter 2024
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2503.04373]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites]]
 - [[TDDFT]]

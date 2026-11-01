@@ -2,9 +2,9 @@
 title: "共线反铁磁序诱导的大磁光Kerr效应"
 type: "papers"
 created: "2026-10-16T04:58:28Z"
-updated: "2026-10-26T10:57:57Z"
+updated: "2026-10-31T11:47:39Z"
 tags: ["反铁磁", "磁光Kerr效应", "α-Fe2O3", "时间反演对称破缺", "强场超快", "光学读出"]
-related: ["Berry曲率", "MnPS3", "Rashba效应", "光致相变", "反铁磁自旋电子学", "强场超快", "强场驱动", "时间分辨MOKE", "相干声子", "相干控制", "自旋劈裂", "非线性光学"]
+related: ["Berry", "Berry曲率", "MnPS3", "Rashba效应", "光致相变", "反铁磁自旋电子学", "强场超快", "强场超快光学", "强场驱动", "时间分辨MOKE", "相干声子", "相干控制", "自旋劈裂", "非线性光学"]
 source_raw: "2025-2601.13723-large-magneto-optical-kerr-effect-induced-by-collinear-antif.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -71,12 +71,14 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[MnPS3]]
 - [[Rashba效应]]
 - [[光致相变]]
 - [[反铁磁自旋电子学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[时间分辨MOKE]]
 - [[相干声子]]

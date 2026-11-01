@@ -2,9 +2,9 @@
 title: "2025-2505_22761-a-comprehensive-analysis-of-pinns-variants-applications-and"
 type: "papers"
 created: "2026-09-18T11:05:12Z"
-updated: "2026-10-24T04:57:33Z"
+updated: "2026-10-31T11:45:19Z"
 tags: []
-related: ["PINN（物理信息神经网络）", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快"]
+related: ["PINN（物理信息神经网络）", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场超快光学"]
 source_raw: "2025-2505.22761-a-comprehensive-analysis-of-pinns-variants-applications-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,4 +82,5 @@ digest_level: "abstract"
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 <!-- /linsai-wikilinks -->

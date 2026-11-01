@@ -2,9 +2,9 @@
 title: "碘代烷烃的光发射计时学（Photoemission Chronoscopy of the Iodoalkanes）"
 type: "papers"
 created: "2026-08-28T11:49:35Z"
-updated: "2026-10-25T19:00:43Z"
+updated: "2026-10-31T11:45:50Z"
 tags: ["阿秒科学", "photoemission-chronoscopy", "molecular-photoionization", "iodoalkanes", "Wigner-delay", "spin-orbit-coupling", "deepxiv-论文库"]
-related: ["2507.11497", "RABBIT", "TDDFT", "TDSE", "attosecond-streaking", "general-attosecond-streaking-20260822", "molecular-alignment", "photoionization-time-delay", "spin-orbit-splitting", "strong-field-ultrafast", "强场电离", "强场超快", "波形控制", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2507.11497", "Han", "RABBIT", "TDDFT", "TDSE", "attosecond-streaking", "general-attosecond-streaking-20260822", "molecular-alignment", "photoionization-time-delay", "spin-orbit-splitting", "strong-field-ultrafast", "强场电离", "强场超快", "波形控制", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.11497-photoemission-chronoscopy-of-the-iodoalkanes.md"
 growth_stage: "growing"
 confidence: 0.3
@@ -219,6 +219,7 @@ merged_from: ["wiki/papers/2507.11497.md"]
 ## 关联概念
 
 - [[2507.11497]]
+- [[Han]]
 - [[RABBIT]]
 - [[TDDFT]]
 - [[TDSE]]

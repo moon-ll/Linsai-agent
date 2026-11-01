@@ -2,9 +2,9 @@
 title: "2022-2211_03188-high-harmonic-generation-driven-by-quantum-light"
 type: "papers"
 created: "2026-08-29T03:02:39Z"
-updated: "2026-10-26T10:56:29Z"
+updated: "2026-10-31T11:41:02Z"
 tags: []
-related: ["2211.03188", "Corkum", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亮压缩真空", "压缩态", "压缩真空态", "强场驱动", "截止定律", "明亮压缩真空", "相位匹配", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非线性光学", "高次谐波产生"]
+related: ["2211.03188", "Corkum", "Gorlach", "Lewenstein", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亮压缩真空", "压缩态", "压缩真空态", "强场驱动", "截止定律", "明亮压缩真空", "相位匹配", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2022-2211.03188-high-harmonic-generation-driven-by-quantum-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -198,6 +198,8 @@ HHG是强激光与物质相互作用中的极端非线性过程，可产生高�
 
 - [[2211.03188]]
 - [[Corkum]]
+- [[Gorlach]]
+- [[Lewenstein]]
 - [[TDSE]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[三步模型]]

@@ -2,9 +2,9 @@
 title: "2024-2410_02002-exploring-the-equivalence-of-causality-based-and-quantum-mec"
 type: "papers"
 created: "2026-09-26T13:58:31Z"
-updated: "2026-10-25T18:58:57Z"
+updated: "2026-10-31T11:43:07Z"
 tags: []
-related: ["2410.02002", "TDSE", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "交变磁体", "强场超快", "强场驱动", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学"]
+related: ["2410.02002", "Han", "TDSE", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2024-2410.02002-exploring-the-equivalence-of-causality-based-and-quantum-mec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,11 +104,13 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2410.02002]]
+- [[Han]]
 - [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[二次谐波产生]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[贝里联络]]

@@ -2,9 +2,9 @@
 title: "2026-2601_12743-twisting-harmonics-transfer-of-orbital-angular-mom"
 type: "papers"
 created: "2026-08-29T15:25:16Z"
-updated: "2026-10-25T19:02:33Z"
+updated: "2026-10-31T11:48:38Z"
 tags: []
-related: ["2601.12743", "FROG", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "莫尔超晶格", "谷极化", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2601.12743", "Berry", "FROG", "Gao", "Han", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "莫尔超晶格", "谷极化", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.12743-twisting-harmonics-transfer-of-orbital-angular-mom.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -153,11 +153,15 @@ HHG 是相干的非线性非微扰过程，能量守恒与偶极动力学使发�
 ## 关联概念
 
 - [[2601.12743]]
+- [[Berry]]
 - [[FROG]]
+- [[Gao]]
+- [[Han]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[拓扑表面态]]

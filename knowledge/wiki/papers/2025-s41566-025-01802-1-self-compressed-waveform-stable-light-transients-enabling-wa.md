@@ -2,9 +2,9 @@
 title: "2025-s41566-025-01802-1-self-compressed-waveform-stable-light-transients-enabling-wa"
 type: "papers"
 created: "2026-09-26T20:56:18Z"
-updated: "2026-10-25T19:02:03Z"
+updated: "2026-10-31T11:48:00Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "瞬态吸收光谱", "阿秒条纹相机", "阿秒瞬态吸收", "阿秒科学"]
+related: ["Han", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场超快光学", "瞬态吸收光谱", "阿秒条纹相机", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-s41566-025-01802-1-self-compressed-waveform-stable-light-transients-enabling-wa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,9 +80,11 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[general-attosecond-streaking-20260822]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[瞬态吸收光谱]]
 - [[阿秒条纹相机]]
 - [[阿秒瞬态吸收]]

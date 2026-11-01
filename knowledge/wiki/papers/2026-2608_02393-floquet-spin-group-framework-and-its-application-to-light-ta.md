@@ -2,9 +2,9 @@
 title: "2026-2608_02393-floquet-spin-group-framework-and-its-application-to-light-ta"
 type: "papers"
 created: "2026-08-29T05:23:56Z"
-updated: "2026-10-26T10:59:01Z"
+updated: "2026-10-31T05:35:27Z"
 tags: []
-related: ["2607.19303", "2608.02393", "Berry curvature dipole", "Berry 曲率", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "共线磁体中非相对论奇宇称自旋劈裂的完整分波谱系", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非共振驱动", "非线性光学", "高次谐波产生"]
+related: ["2607.19303", "2608.02393", "Berry curvature dipole", "Berry 曲率", "PLAN", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "共线磁体中非相对论奇宇称自旋劈裂的完整分波谱系", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非共振驱动", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2608.02393-floquet-spin-group-framework-and-its-application-to-light-ta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,6 +177,7 @@ merged_from: ["wiki/papers/2608.02393.md"]
 - [[2608.02393]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
+- [[PLAN]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[pump-probe]]

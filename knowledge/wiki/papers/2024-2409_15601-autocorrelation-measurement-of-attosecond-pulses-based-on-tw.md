@@ -2,9 +2,9 @@
 title: "2024-2409_15601-autocorrelation-measurement-of-attosecond-pulses-based-on-tw"
 type: "papers"
 created: "2026-08-29T09:10:02Z"
-updated: "2026-10-25T18:58:55Z"
+updated: "2026-10-31T11:43:04Z"
 tags: []
-related: ["2409.15601", "FROG", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场驱动", "载波包络相位", "量子几何", "阿秒条纹相机", "阿秒脉冲串"]
+related: ["2409.15601", "FROG", "Gao", "RABBIT", "RABBITT", "TDSE", "Wang", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场驱动", "载波包络相位", "量子几何", "阿秒条纹相机", "阿秒脉冲串"]
 source_raw: "2024-2409.15601-autocorrelation-measurement-of-attosecond-pulses-based-on-tw.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -216,9 +216,11 @@ TPDI 概率随双脉冲时间延迟变化呈**干涉自相关（IAC）曲线**�
 
 - [[2409.15601]]
 - [[FROG]]
+- [[Gao]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDSE]]
+- [[Wang]]
 - [[general-attosecond-streaking-20260822]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "2026-2602_22578-symmetry-enforced-agreement-of-kohn-sham-and-many-body-berry"
 type: "papers"
 created: "2026-09-26T22:16:52Z"
-updated: "2026-10-24T10:59:44Z"
+updated: "2026-10-31T11:49:03Z"
 tags: []
-related: ["2602.22578", "Berry 曲率", "key-transient-quantum-phase-optical-20260726", "强场驱动", "量子几何"]
+related: ["2602.22578", "Berry", "Berry 曲率", "Han", "key-transient-quantum-phase-optical-20260726", "强场驱动", "量子几何"]
 source_raw: "2026-2602.22578-symmetry-enforced-agreement-of-kohn-sham-and-many-body-berry.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,7 +115,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2602.22578]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场驱动]]
 - [[量子几何]]

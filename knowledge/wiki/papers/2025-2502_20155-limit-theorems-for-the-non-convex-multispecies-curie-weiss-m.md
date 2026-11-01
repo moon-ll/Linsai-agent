@@ -2,9 +2,9 @@
 title: "非凸多物种Curie-Weiss模型的极限定理"
 type: "papers"
 created: "2026-10-19T10:51:35Z"
-updated: "2026-10-24T04:57:09Z"
+updated: "2026-10-31T11:44:32Z"
 tags: ["Curie-Weiss模型", "中心极限定理", "非凸统计物理", "插值方法"]
-related: ["Ising模型", "mean-field理论", "多体统计", "强场电离", "强场超快", "热力学极限", "阿秒瞬态吸收"]
+related: ["Ising模型", "mean-field理论", "多体统计", "强场电离", "强场超快", "强场超快光学", "热力学极限", "阿秒瞬态吸收"]
 source_raw: "2025-2502.20155-limit-theorems-for-the-non-convex-multispecies-curie-weiss-m.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -56,6 +56,7 @@ review_status: "pending"
 - [[多体统计]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[热力学极限]]
 - [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

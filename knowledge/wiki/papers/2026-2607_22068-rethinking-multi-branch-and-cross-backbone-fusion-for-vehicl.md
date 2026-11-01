@@ -2,9 +2,9 @@
 title: "Rethinking Multi-Branch and Cross-Backbone Fusion for Vehicle Re-Identification in the Foundation-Model Era"
 type: "papers"
 created: "2026-10-03T04:51:51Z"
-updated: "2026-10-10T10:54:43Z"
+updated: "2026-10-31T13:01:34Z"
 tags: ["vehicle-reid", "multi-branch-fusion", "DINOv3", "foundation-model", "cross-backbone", "CNN-Transformer"]
-related: ["DINOv3预训练", "general-attosecond-streaking-20260822", "基础模型时代", "多分支架构", "强场超快", "跨骨干网络融合", "重识别"]
+related: ["DINOv3预训练", "general-attosecond-streaking-20260822", "基础模型时代", "多分支架构", "强场超快", "强场超快光学", "跨骨干网络融合", "重识别"]
 source_raw: "2026-2607.22068-rethinking-multi-branch-and-cross-backbone-fusion-for-vehicl.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -61,6 +61,7 @@ review_status: "pending"
 - [[基础模型时代]]
 - [[多分支架构]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[跨骨干网络融合]]
 - [[重识别]]
 <!-- /linsai-wikilinks -->

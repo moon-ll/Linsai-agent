@@ -2,9 +2,9 @@
 title: "波动率曲面与方差期限结构的联合校准 (Joint calibration of the volatility surface and variance term structure)"
 type: "papers"
 created: "2026-10-19T10:50:22Z"
-updated: "2026-10-19T10:53:26Z"
+updated: "2026-10-31T11:46:19Z"
 tags: ["联合校准", "波动率曲面", "方差期限结构", "正则化", "逆问题", "跨学科借鉴"]
-related: ["强场反演多目标联合重建", "强场超快", "时频联合表征", "正则化惩罚函数设计"]
+related: ["强场反演多目标联合重建", "强场超快", "强场超快光学", "时频联合表征", "正则化惩罚函数设计"]
 source_raw: "2025-2509.08096-joint-calibration-of-the-volatility-surface-and-variance-ter.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -60,14 +60,6 @@ review_status: "pending"
 - 作者/年份：Yoo, 2025
 - 蒸馏时间：2026-10-19T10:50:22Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场反演多目标联合重建]]
-- [[强场超快]]
-- [[时频联合表征]]
-- [[正则化惩罚函数设计]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +70,13 @@ review_status: "pending"
 **适用边界**：应用领域为金融衍生品定价（非物理）；题录级（随机模型类型、期限结构参考数据来源、罚项数学形式、优化器与收敛性分析均未给）；IV 曲面与期限结构的冗余/冲突及过约束退化未分析；向强场多观测联合反演（能谱+偏振/角分布）的移植需先做数值对照与分辨率矩阵分析。
 **代表作**：arXiv:2509.08096（Yoo, 2025）
 *方法卡回补 2026-10-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场反演多目标联合重建]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[时频联合表征]]
+- [[正则化惩罚函数设计]]
+<!-- /linsai-wikilinks -->

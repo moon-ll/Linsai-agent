@@ -2,9 +2,9 @@
 title: "2025-2506_14215-isostructural-electronic-transition-in-mos2-probed-by-solid"
 type: "papers"
 created: "2026-08-29T08:48:17Z"
-updated: "2026-10-26T10:57:24Z"
+updated: "2026-10-31T11:45:31Z"
 tags: []
-related: ["2506.14215", "CrSb", "DFT计算", "GW近似", "arpes", "general-moire-strong-field-probe-20260726", "general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "层间耦合", "强关联体系", "强场超快", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "贝里相位", "贝里联络", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["2506.14215", "CrSb", "DFT计算", "GW近似", "Han", "arpes", "general-moire-strong-field-probe-20260726", "general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "层间耦合", "强关联体系", "强场超快", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "贝里相位", "贝里联络", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2506.14215-isostructural-electronic-transition-in-mos2-probed-by-solid.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -251,6 +251,7 @@ merged_from: ["wiki/papers/2506.14215.md"]
 - [[CrSb]]
 - [[DFT计算]]
 - [[GW近似]]
+- [[Han]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[general-mos2-20260905]]

@@ -2,9 +2,9 @@
 title: "2025-2510_16993-coherent-terahertz-control-of-metastable-magnetization-in-fe"
 type: "papers"
 created: "2026-09-25T20:36:03Z"
-updated: "2026-10-26T10:57:45Z"
+updated: "2026-10-31T11:46:46Z"
 tags: []
-related: ["Coherent terahertz control of metastable magnetization in FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "相干控制", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["Berry", "Coherent terahertz control of metastable magnetization in FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "相干控制", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2510.16993-coherent-terahertz-control-of-metastable-magnetization-in-fe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,6 +137,7 @@ merged_from: ["wiki/papers/2510.16993.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Coherent terahertz control of metastable magnetization in FePS3]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]

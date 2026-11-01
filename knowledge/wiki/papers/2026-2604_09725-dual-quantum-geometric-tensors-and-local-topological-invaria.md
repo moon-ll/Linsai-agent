@@ -2,9 +2,9 @@
 title: "2026-2604_09725-dual-quantum-geometric-tensors-and-local-topological-invaria"
 type: "papers"
 created: "2026-09-26T22:53:47Z"
-updated: "2026-10-24T11:00:03Z"
+updated: "2026-10-31T11:49:42Z"
 tags: []
-related: ["2604.09725", "Berry 曲率", "交变磁体", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
+related: ["2604.09725", "Berry", "Berry 曲率", "交变磁体", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2604.09725-dual-quantum-geometric-tensors-and-local-topological-invaria.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,6 +142,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2604.09725]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[交变磁体]]
 - [[强场超快]]

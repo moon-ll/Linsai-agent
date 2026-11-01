@@ -2,9 +2,9 @@
 title: "2025-2509_04869-reduced-density-matrix-description-of-high-harmonic-generati"
 type: "papers"
 created: "2026-08-29T09:31:50Z"
-updated: "2026-10-25T19:01:00Z"
+updated: "2026-10-31T11:46:16Z"
 tags: []
-related: ["2509.04869", "Corkum", "RABBIT", "RABBITT", "TDDFT", "general-new-idea-20260822", "三步模型", "强关联体系", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "量子度规"]
+related: ["2509.04869", "Baykusheva", "Corkum", "Ghimire", "Lewenstein", "RABBIT", "RABBITT", "Silva", "TDDFT", "general-new-idea-20260822", "三步模型", "强关联体系", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2509.04869-reduced-density-matrix-description-of-high-harmonic-generati.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -230,9 +230,13 @@ HHG 自 1987/1988 年在原子蒸气中首次观测以来，一直以单活跃�
 ## 关联概念
 
 - [[2509.04869]]
+- [[Baykusheva]]
 - [[Corkum]]
+- [[Ghimire]]
+- [[Lewenstein]]
 - [[RABBIT]]
 - [[RABBITT]]
+- [[Silva]]
 - [[TDDFT]]
 - [[general-new-idea-20260822]]
 - [[三步模型]]

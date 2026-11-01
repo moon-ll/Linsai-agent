@@ -2,9 +2,9 @@
 title: "2026-2512_19412-sculpting-ultrafast-mid-infrared-light-for-solid-s"
 type: "papers"
 created: "2026-08-29T17:09:06Z"
-updated: "2026-10-25T19:02:28Z"
+updated: "2026-10-31T11:48:32Z"
 tags: []
-related: ["2512.19412", "Berry曲率", "CrSb", "FROG", "TDDFT", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "相位匹配", "瞬态吸收光谱", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.19412", "Berry", "Berry曲率", "CrSb", "FROG", "Gao", "Han", "TDDFT", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "瞬态吸收光谱", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2512.19412-sculpting-ultrafast-mid-infrared-light-for-solid-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -295,14 +295,18 @@ I have enough content. Let me compile the structured notes.
 ## 关联概念
 
 - [[2512.19412]]
+- [[Berry]]
 - [[Berry曲率]]
 - [[CrSb]]
 - [[FROG]]
+- [[Gao]]
+- [[Han]]
 - [[TDDFT]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[瞬态吸收光谱]]

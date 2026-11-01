@@ -2,9 +2,9 @@
 title: "阿秒条纹测量的绝对延迟校准：rACE 解析拟合方法"
 type: "papers"
 created: "2026-10-22T10:53:47Z"
-updated: "2026-10-24T04:56:00Z"
+updated: "2026-10-31T11:41:55Z"
 tags: ["阿秒条纹", "绝对延迟校准", "时域啁啾", "强场超快光学"]
-related: ["rACE", "强场电离", "强场超快", "解析拟合", "阿秒条纹光谱", "飞秒泵浦—探测"]
+related: ["rACE", "强场电离", "强场超快", "强场超快光学", "解析拟合", "阿秒条纹光谱", "飞秒泵浦—探测"]
 source_raw: "2024-2403.02557-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -104,6 +104,7 @@ review_status: "pending"
 - [[rACE]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[解析拟合]]
 - [[阿秒条纹光谱]]
 - [[飞秒泵浦—探测]]

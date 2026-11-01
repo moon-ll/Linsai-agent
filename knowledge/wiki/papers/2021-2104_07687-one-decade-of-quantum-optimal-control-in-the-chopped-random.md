@@ -2,9 +2,9 @@
 title: "One decade of quantum optimal control in the chopped random basis：CRAB量子最优控制十年综述"
 type: "papers"
 created: "2026-10-25T04:50:58Z"
-updated: "2026-10-26T04:56:52Z"
+updated: "2026-10-31T11:40:40Z"
 tags: ["量子最优控制", "CRAB", "强场超快光学", "论文精读"]
-related: ["2104.07687", "chopped random basis", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "强场量子动力学", "相干控制", "超快光学相干控制"]
+related: ["2104.07687", "chopped random basis", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "强场超快光学", "强场量子动力学", "相干控制", "超快光学相干控制"]
 source_raw: "2021-2104.07687-one-decade-of-quantum-optimal-control-in-the-chopped-random.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -189,6 +189,7 @@ CRAB 在十年应用中展现了三个核心结论：(1) 即使在强约束下�
 - [[chopped random basis]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场量子动力学]]
 - [[相干控制]]
 - [[超快光学相干控制]]

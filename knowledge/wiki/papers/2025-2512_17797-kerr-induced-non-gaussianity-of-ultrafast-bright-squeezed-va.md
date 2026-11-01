@@ -2,9 +2,9 @@
 title: "2025-2512_17797-kerr-induced-non-gaussianity-of-ultrafast-bright-squeezed-va"
 type: "papers"
 created: "2026-08-29T05:01:05Z"
-updated: "2026-10-26T10:57:56Z"
+updated: "2026-10-31T11:47:32Z"
 tags: []
-related: ["2512.17797", "CEP稳定", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "压缩态", "强场电离", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
+related: ["2512.17797", "CEP稳定", "Lange", "Rasputnyi", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "压缩态", "强场电离", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2512.17797-kerr-induced-non-gaussianity-of-ultrafast-bright-squeezed-va.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -138,6 +138,8 @@ DOI/编号：arXiv:2512.17797v1
 
 - [[2512.17797]]
 - [[CEP稳定]]
+- [[Lange]]
+- [[Rasputnyi]]
 - [[bright squeezed vacuum]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[亮压缩真空]]

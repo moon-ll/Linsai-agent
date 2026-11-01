@@ -2,9 +2,9 @@
 title: "2026-2607_17027-nematic-wigner-crystals-in-rhombohedral-multilayer"
 type: "papers"
 created: "2026-08-29T17:13:43Z"
-updated: "2026-10-25T19:04:19Z"
+updated: "2026-10-31T13:01:34Z"
 tags: []
-related: ["层间耦合", "强场超快", "强场驱动", "能谷极化", "谷极化", "贝里相位", "量子几何", "量子度规"]
+related: ["层间耦合", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "谷极化", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2026-2607.17027-nematic-wigner-crystals-in-rhombohedral-multilayer.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,6 +99,7 @@ digest_level: "fulltext"
 
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[能谷极化]]
 - [[谷极化]]

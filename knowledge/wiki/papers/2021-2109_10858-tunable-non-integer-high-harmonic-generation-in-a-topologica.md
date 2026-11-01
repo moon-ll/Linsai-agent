@@ -2,9 +2,9 @@
 title: "可调非整数高次谐波产生于拓扑绝缘体"
 type: "papers"
 created: "2026-10-18T12:03:38Z"
-updated: "2026-10-24T10:55:46Z"
+updated: "2026-10-31T11:40:43Z"
 tags: ["拓扑绝缘体", "高次谐波产生", "Berry曲率", "载波包络相位", "Weyl/Dirac", "Bi2Te3"]
-related: ["Berry curvature signature", "CEP控制HHG", "Dirac费米子强场动力学", "拓扑绝缘体", "拓扑表面态", "拓扑表面态HHG", "非整数谐波", "高次谐波产生"]
+related: ["Berry", "Berry curvature signature", "CEP控制HHG", "Dirac费米子强场动力学", "general-ssh-weyl-20260920", "拓扑绝缘体", "拓扑表面态", "拓扑表面态HHG", "非整数谐波", "高次谐波产生"]
 source_raw: "2021-2109.10858-tunable-non-integer-high-harmonic-generation-in-a-topologica.md"
 growth_stage: "growing"
 confidence: 0.72
@@ -86,9 +86,11 @@ Schmid、Huber 组的这篇工作是我在 Weyl/Dirac 体系强场 HHG 方向必
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry curvature signature]]
 - [[CEP控制HHG]]
 - [[Dirac费米子强场动力学]]
+- [[general-ssh-weyl-20260920]]
 - [[拓扑绝缘体]]
 - [[拓扑表面态]]
 - [[拓扑表面态HHG]]

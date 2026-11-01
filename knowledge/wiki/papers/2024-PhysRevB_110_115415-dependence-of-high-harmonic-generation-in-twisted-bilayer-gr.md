@@ -2,9 +2,9 @@
 title: "2024-PhysRevB_110_115415-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr"
 type: "papers"
 created: "2026-09-25T18:52:13Z"
-updated: "2026-10-26T10:56:59Z"
+updated: "2026-10-31T11:43:40Z"
 tags: []
-related: ["elliptical dichroism", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "高次谐波产生"]
+related: ["Han", "elliptical dichroism", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "高次谐波产生"]
 source_raw: "2024-PhysRevB.110.115415-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -75,6 +75,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[elliptical dichroism]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[层间耦合]]

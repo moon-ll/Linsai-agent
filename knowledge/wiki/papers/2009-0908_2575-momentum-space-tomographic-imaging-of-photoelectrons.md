@@ -2,9 +2,9 @@
 title: "2009-0908_2575-momentum-space-tomographic-imaging-of-photoelectrons"
 type: "papers"
 created: "2026-08-29T16:30:03Z"
-updated: "2026-10-24T10:55:22Z"
+updated: "2026-10-31T11:39:51Z"
 tags: []
-related: ["Berry 曲率", "Corkum", "VMI", "arpes", "交变磁体", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
+related: ["Berry", "Berry 曲率", "Corkum", "VMI", "arpes", "交变磁体", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2009-0908.2575-momentum-space-tomographic-imaging-of-photoelectrons.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,6 +95,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Corkum]]
 - [[VMI]]

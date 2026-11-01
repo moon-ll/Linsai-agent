@@ -2,9 +2,9 @@
 title: "强耦合 Rashba 系统的相图：CeRh2As2 式场致宇称切换"
 type: "papers"
 created: "2026-10-27T18:50:04Z"
-updated: "2026-10-27T18:55:16Z"
+updated: "2026-10-31T11:42:17Z"
 tags: ["Rashba系统", "强耦合", "宇称切换", "CeRh2As2", "t-J模型"]
-related: ["Floquet相变", "光致相变", "双层量子系统", "奇宇称态", "层间耦合", "强场超快", "强场超快光学", "自旋轨道耦合", "非线性光学"]
+related: ["Berry", "Floquet相变", "光致相变", "双层量子系统", "奇宇称态", "层间耦合", "强场超快", "强场超快光学", "自旋轨道耦合", "非线性光学"]
 source_raw: "2024-2405.09015-phase-diagram-of-strongly-coupled-rashba-systems.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -88,19 +88,6 @@ review_status: "pending"
 - arXiv 编号：2405.09015
 - 蒸馏时间：2026-10-27T18:50:04Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet相变]]
-- [[光致相变]]
-- [[双层量子系统]]
-- [[奇宇称态]]
-- [[层间耦合]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[自旋轨道耦合]]
-- [[非线性光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -126,3 +113,18 @@ review_status: "pending"
 **适用边界**：适用于强关联、Rashba SOC 显著的准二维/双层局域配对体系（CeRh2As2 式）的平衡或准静态相图刻画，不直接适用于弱关联体系、长程库仑主导情形或含 Floquet 加热的非平衡强场问题。
 **代表作**：Phase diagram of strongly-coupled Rashba systems, arXiv:2405.09015 (2024)
 *方法卡回补 2026-10-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[Floquet相变]]
+- [[光致相变]]
+- [[双层量子系统]]
+- [[奇宇称态]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[自旋轨道耦合]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

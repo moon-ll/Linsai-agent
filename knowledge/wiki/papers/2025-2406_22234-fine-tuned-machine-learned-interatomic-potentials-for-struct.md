@@ -2,9 +2,9 @@
 title: "2025-2406_22234-fine-tuned-machine-learned-interatomic-potentials-for-struct"
 type: "papers"
 created: "2026-09-27T03:14:55Z"
-updated: "2026-10-25T18:59:36Z"
+updated: "2026-10-31T11:43:59Z"
 tags: []
-related: ["2406.22234", "TDDFT", "强场超快", "强场超快探测"]
+related: ["2406.22234", "TDDFT", "强场超快", "强场超快光学", "强场超快探测"]
 source_raw: "2025-2406.22234-fine-tuned-machine-learned-interatomic-potentials-for-struct.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,5 +84,6 @@ digest_level: "abstract"
 - [[2406.22234]]
 - [[TDDFT]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快探测]]
 <!-- /linsai-wikilinks -->

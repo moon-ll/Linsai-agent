@@ -2,9 +2,9 @@
 title: "2026-2409_07921-controlled-growth-of-large-area-bilayer-mos-_2-fil"
 type: "papers"
 created: "2026-08-29T17:18:25Z"
-updated: "2026-10-25T19:02:12Z"
+updated: "2026-10-31T11:48:10Z"
 tags: []
-related: ["层间耦合", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["Han", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2409.07921-controlled-growth-of-large-area-bilayer-mos-_2-fil.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,8 +87,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[能谷极化]]
 - [[能谷电子学]]

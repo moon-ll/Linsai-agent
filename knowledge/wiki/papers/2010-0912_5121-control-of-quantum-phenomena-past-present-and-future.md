@@ -2,9 +2,9 @@
 title: "《Control of quantum phenomena: Past, present, and future》精读：量子控制综述与强场超快光学研究议程"
 type: "papers"
 created: "2026-10-23T18:54:30Z"
-updated: "2026-10-24T10:55:22Z"
+updated: "2026-10-31T11:39:51Z"
 tags: ["量子控制", "强场超快光学", "综述论文"]
-related: ["BSV 驱动", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "强场驱动", "相干控制", "超快脉冲整形", "量子相干控制", "高次谐波产生"]
+related: ["BSV 驱动", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "强场超快光学", "强场驱动", "相干控制", "超快脉冲整形", "量子相干控制", "高次谐波产生"]
 source_raw: "2010-0912.5121-control-of-quantum-phenomena-past-present-and-future.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -101,6 +101,7 @@ review_status: "pending"
 - [[BSV 驱动]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相干控制]]
 - [[超快脉冲整形]]

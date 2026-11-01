@@ -2,9 +2,9 @@
 title: "2026-2605_31428-toroidal-pulse-enhanced-xuv-generation"
 type: "papers"
 created: "2026-08-29T16:40:55Z"
-updated: "2026-10-25T19:03:40Z"
+updated: "2026-10-31T11:50:31Z"
 tags: []
-related: ["Corkum", "交变磁体", "孤立阿秒脉冲", "强场驱动", "相位匹配", "自由电子激光", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Corkum", "Wang", "交变磁体", "孤立阿秒脉冲", "强场驱动", "相位匹配", "自由电子激光", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.31428-toroidal-pulse-enhanced-xuv-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,6 +126,7 @@ XUV辐射在阿秒科学中至关重要，但传统高次谐波产生（HHG）�
 ## 关联概念
 
 - [[Corkum]]
+- [[Wang]]
 - [[交变磁体]]
 - [[孤立阿秒脉冲]]
 - [[强场驱动]]

@@ -2,9 +2,9 @@
 title: "2024-2406_08263-electrically-tunable-and-enhanced-nonlinearity-of-moiré-exci"
 type: "papers"
 created: "2026-08-29T10:52:21Z"
-updated: "2026-10-25T18:58:32Z"
+updated: "2026-10-31T11:42:27Z"
 tags: []
-related: ["Berry 曲率", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
+related: ["Berry", "Berry 曲率", "Han", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2024-2406.08263-electrically-tunable-and-enhanced-nonlinearity-of-moiré-exci.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -184,7 +184,9 @@ $$H_{xp} = \omega_c c^\dagger_0 c_0 + \sum_{\bar\alpha}(E^{\bar\alpha}_\sigma + 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[莫尔超晶格]]

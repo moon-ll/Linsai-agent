@@ -2,9 +2,9 @@
 title: "2024-s41567-024-02678-8-measurements-of-the-quantum-geometric-tensor-in-solids"
 type: "papers"
 created: "2026-09-26T21:13:23Z"
-updated: "2026-10-26T10:57:00Z"
+updated: "2026-10-31T11:43:51Z"
 tags: []
-related: ["Berry 曲率", "Berry曲率", "arpes", "general-quantum-geometry-inversion-20260726", "位移电流", "固体高次谐波", "强场超快", "自旋分辨ARPES", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "arpes", "general-quantum-geometry-inversion-20260726", "位移电流", "固体高次谐波", "强场超快", "强场超快光学", "自旋分辨ARPES", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2024-s41567-024-02678-8-measurements-of-the-quantum-geometric-tensor-in-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,6 +79,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[arpes]]
@@ -86,6 +87,7 @@ digest_level: "abstract"
 - [[位移电流]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋分辨ARPES]]
 - [[量子几何]]
 - [[量子几何张量]]

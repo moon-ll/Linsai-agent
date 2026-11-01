@@ -2,9 +2,9 @@
 title: "2024-2405_17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit"
 type: "papers"
 created: "2026-08-29T11:36:13Z"
-updated: "2026-10-25T18:58:28Z"
+updated: "2026-10-31T11:42:23Z"
 tags: []
-related: ["RABBIT", "RABBITT", "强场驱动", "阿秒科学"]
+related: ["Ghimire", "Ghimire 等人", "RABBIT", "RABBITT", "Vampa", "强场驱动", "阿秒科学"]
 source_raw: "2024-2405.17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -169,8 +169,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Ghimire]]
+- [[Ghimire 等人]]
 - [[RABBIT]]
 - [[RABBITT]]
+- [[Vampa]]
 - [[强场驱动]]
 - [[阿秒科学]]
 <!-- /linsai-wikilinks -->

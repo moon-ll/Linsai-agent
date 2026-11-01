@@ -2,9 +2,9 @@
 title: "Spin-degenerate bulk bands and topological surface states in RuO2"
 type: "papers"
 created: "2026-10-06T04:52:04Z"
-updated: "2026-10-26T10:57:05Z"
+updated: "2026-10-31T11:44:11Z"
 tags: ["拓扑材料", "RuO2", "ARPES", "Dirac节点线", "altermagnetism", "强场超快"]
-related: ["Berry曲率", "arpes", "反常霍尔效应", "强场超快", "强场驱动", "强场驱动的拓扑相变", "强场高次谐波", "拓扑绝缘体", "拓扑表面态", "时间分辨ARPES", "自旋劈裂", "自旋简并"]
+related: ["Berry", "Berry曲率", "arpes", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "强场驱动的拓扑相变", "强场高次谐波", "拓扑绝缘体", "拓扑表面态", "时间分辨ARPES", "自旋劈裂", "自旋简并"]
 source_raw: "2025-2501.10649-spin-degenerate-bulk-bands-and-topological-surface-states-as.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -69,10 +69,12 @@ RuO2的altermagnetic争议我一直有关注——2024年陆续有几篇理论�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[arpes]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[强场驱动的拓扑相变]]
 - [[强场高次谐波]]

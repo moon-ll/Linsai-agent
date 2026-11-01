@@ -2,9 +2,9 @@
 title: "strong-field-ultrafast"
 type: "concepts"
 created: "2026-10-24T18:06:51Z"
-updated: "2026-10-25T18:55:57Z"
+updated: "2026-10-31T11:38:58Z"
 tags: ["concept", "backfill"]
-related: ["Corkum", "Krausz", "RABBIT", "RABBITT", "attosecond-streaking", "high-harmonic-generation", "keldysh-parameter", "phase-matching", "photoemission-time-delay", "three-step-model", "tunnel-ionization", "三步模型", "孤立阿秒脉冲", "强场超快", "强场驱动", "截止定律", "相位匹配", "阿秒脉冲串", "高次谐波产生"]
+related: ["Corkum", "Krausz", "RABBIT", "RABBITT", "attosecond-streaking", "high-harmonic-generation", "keldysh-parameter", "phase-matching", "photoemission-time-delay", "three-step-model", "tunnel-ionization", "三步模型", "孤立阿秒脉冲", "强场超快", "强场驱动", "截止定律", "相位匹配", "阿秒脉冲串", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,4 +64,5 @@ aliases: ["strong-field-ultrafast"]
 - [[相位匹配]]
 - [[阿秒脉冲串]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

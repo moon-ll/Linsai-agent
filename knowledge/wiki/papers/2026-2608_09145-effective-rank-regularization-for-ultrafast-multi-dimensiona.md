@@ -2,9 +2,9 @@
 title: "2026-2608_09145-effective-rank-regularization-for-ultrafast-multi-dimensiona"
 type: "papers"
 created: "2026-08-29T06:18:15Z"
-updated: "2026-10-24T11:01:25Z"
+updated: "2026-10-31T05:35:29Z"
 tags: []
-related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
+related: ["PLAN", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2608.09145-effective-rank-regularization-for-ultrafast-multi-dimensiona.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,6 +102,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[PLAN]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[莫尔超晶格]]

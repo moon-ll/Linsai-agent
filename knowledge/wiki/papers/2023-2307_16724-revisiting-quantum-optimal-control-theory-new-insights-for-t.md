@@ -2,9 +2,9 @@
 title: "重访量子最优控制理论：经典解的新洞见"
 type: "papers"
 created: "2026-10-23T18:51:03Z"
-updated: "2026-10-24T10:56:02Z"
+updated: "2026-10-31T11:41:18Z"
 tags: ["量子最优控制", "强场超快光学", "脉冲整形"]
-related: ["BSV驱动HHG", "强场超快", "极值函数不连续性", "相干控制", "经典解与解族", "连续解集"]
+related: ["BSV驱动HHG", "强场超快", "强场超快光学", "极值函数不连续性", "相干控制", "经典解与解族", "连续解集"]
 source_raw: "2023-2307.16724-revisiting-quantum-optimal-control-theory-new-insights-for-t.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -106,6 +106,7 @@ review_status: "pending"
 
 - [[BSV驱动HHG]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[极值函数不连续性]]
 - [[相干控制]]
 - [[经典解与解族]]

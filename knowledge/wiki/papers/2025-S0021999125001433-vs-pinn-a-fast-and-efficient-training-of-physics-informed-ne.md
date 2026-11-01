@@ -2,9 +2,9 @@
 title: "2025-S0021999125001433-vs-pinn-a-fast-and-efficient-training-of-physics-informed-ne"
 type: "papers"
 created: "2026-09-19T04:53:11Z"
-updated: "2026-10-25T19:01:56Z"
+updated: "2026-10-31T11:47:48Z"
 tags: []
-related: ["TDSE", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动"]
+related: ["TDSE", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "强场驱动"]
 source_raw: "2025-S0021999125001433-vs-pinn-a-fast-and-efficient-training-of-physics-informed-ne.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,5 +82,6 @@ digest_level: "abstract"
 - [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 <!-- /linsai-wikilinks -->

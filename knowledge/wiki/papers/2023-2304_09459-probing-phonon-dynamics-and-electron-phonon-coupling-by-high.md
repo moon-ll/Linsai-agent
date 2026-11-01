@@ -2,9 +2,9 @@
 title: "Probing Phonon Dynamics and Electron-Phonon Coupling by High Harmonic Generation in Solids"
 type: "papers"
 created: "2026-10-25T18:52:49Z"
-updated: "2026-10-26T04:56:56Z"
+updated: "2026-10-31T11:41:11Z"
 tags: ["高次谐波产生", "电子-声子耦合", "声子动力学", "强场超快光学"]
-related: ["2304.09459", "HHG谱学", "TDDFT", "arpes", "全光探针", "含时密度泛函", "强场超快", "强场驱动", "晶格动力学", "模式分辨探测", "莫尔超晶格", "高次谐波产生"]
+related: ["2304.09459", "HHG谱学", "TDDFT", "arpes", "全光探针", "含时密度泛函", "强场超快", "强场超快光学", "强场驱动", "晶格动力学", "模式分辨探测", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2304.09459-probing-phonon-dynamics-and-electron-phonon-coupling-by-high.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -131,9 +131,11 @@ merged_from: ["wiki/papers/2304.09459.md"]
 - [[全光探针]]
 - [[含时密度泛函]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[晶格动力学]]
 - [[模式分辨探测]]
 - [[莫尔超晶格]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Decomposition of the transition phase in multi-sideband schemes for reconstruction of attosecond beating by interference of two-photon transitions"
 type: "papers"
 created: "2026-10-22T10:55:41Z"
-updated: "2026-10-25T18:57:23Z"
+updated: "2026-10-31T11:40:31Z"
 tags: ["强场超快光学", "阿秒光学", "RABBITT", "跃迁相位", "多边带方案"]
-related: ["RABBIT", "RABBITT", "双光子跃迁干涉", "强场超快", "渐近近似", "相位重建", "阿秒拍频重建", "高阶跃迁"]
+related: ["RABBIT", "RABBITT", "双光子跃迁干涉", "强场超快", "强场超快光学", "渐近近似", "相位重建", "阿秒拍频重建", "高阶跃迁"]
 source_raw: "2020-2011.02989-decomposition-of-the-transition-phase-in-multi-sideband-sche.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -72,6 +72,7 @@ review_status: "pending"
 - [[RABBITT]]
 - [[双光子跃迁干涉]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[渐近近似]]
 - [[相位重建]]
 - [[阿秒拍频重建]]

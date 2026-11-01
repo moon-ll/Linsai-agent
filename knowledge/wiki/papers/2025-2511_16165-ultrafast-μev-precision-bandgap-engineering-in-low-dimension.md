@@ -2,9 +2,9 @@
 title: "2025-2511_16165-ultrafast-μev-precision-bandgap-engineering-in-low-dimension"
 type: "papers"
 created: "2026-08-29T09:57:03Z"
-updated: "2026-10-25T19:01:34Z"
+updated: "2026-10-31T11:47:11Z"
 tags: []
-related: ["Berry曲率", "DFT计算", "pump-probe", "强场超快", "强场驱动", "扭转双层TMD", "拓扑绝缘体", "拓扑边缘态", "相位匹配", "相干声子", "相干控制", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生"]
+related: ["Berry", "Berry曲率", "DFT计算", "pump-probe", "强场超快", "强场超快光学", "强场驱动", "扭转双层TMD", "拓扑绝缘体", "拓扑边缘态", "相位匹配", "相干声子", "相干控制", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2511.16165-ultrafast-μev-precision-bandgap-engineering-in-low-dimension.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,10 +103,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[DFT计算]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[扭转双层TMD]]
 - [[拓扑绝缘体]]

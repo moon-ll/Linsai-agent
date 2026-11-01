@@ -132,7 +132,9 @@ def list_wiki_pages(wiki_type: Optional[str] = None) -> List[Dict[str, Any]]:
 
 
 def save_wiki_page(rel_path: str, content: str, meta: Optional[Dict[str, Any]] = None,
-                   append: bool = False) -> str:
+                   append: bool = False,
+                   defer_graph: bool = False,
+                   defer_growth_log: bool = False) -> str:
     """保存 wiki 页面。
 
     Args:
@@ -142,6 +144,12 @@ def save_wiki_page(rel_path: str, content: str, meta: Optional[Dict[str, Any]] =
         meta: frontmatter 数据（如页面已存在则合并更新）
         append: 为 True 时在现有内容后追加；
                 content 为空且 append=False 时视为"仅更新 meta"，保留现有正文（v6.8.51）
+        defer_graph: v7.2.75 新增。为 True 时**不写图谱**（节点/边），
+                     交由调用方用 `kb_graph.add_graph_edges_batch` /
+                     `update_graph_node` 批量补写。批量补边场景下，
+                     逐页逐边写 5.1MB graph.json 是主要耗时来源。
+        defer_growth_log: v7.2.75 新增。为 True 时**不写 growth-log**，
+                     交由调用方批量追加（10.1MB 全量重写 × 每页一次）。
 
     Returns:
         保存的文件路径（相对 knowledge/）
@@ -230,7 +238,7 @@ def save_wiki_page(rel_path: str, content: str, meta: Optional[Dict[str, Any]] =
 
     fm, _ = parse_frontmatter(final_text)
     title = fm.get("title", "")
-    if title:
+    if title and not defer_graph:
         wiki_type = fm.get("type", "concepts")
         growth_stage = fm.get("growth_stage", "growing")
         update_graph_node(title, wiki_type, str(rel_path), growth_stage)
@@ -250,7 +258,8 @@ def save_wiki_page(rel_path: str, content: str, meta: Optional[Dict[str, Any]] =
     # v6.8.51: 门面统一写生长日志——此前 log_growth 只在对话成长路径
     # （apply_growth）调用，活跃的 lit_search/修复脚本等门面写入全部
     # 不落日志，导致 growth-log 断流两个月、week_new 恒为 0（仪表盘失真）。
-    if log_growth:
+    # v7.2.75: defer_growth_log=True 时交由调用方批量追加。
+    if log_growth and not defer_growth_log:
         try:
             log_growth(
                 "create" if not _existed_before else "update",

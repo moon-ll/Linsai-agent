@@ -2,9 +2,9 @@
 title: "固体高次谐波截止频率在MgO中拓展至50 eV"
 type: "papers"
 created: "2026-10-17T01:28:33Z"
-updated: "2026-10-17T01:30:53Z"
+updated: "2026-10-31T11:47:43Z"
 tags: ["固体HHG", "MgO", "截止频率拓展", "宽禁带绝缘体", "深紫外相干源"]
-related: ["Houston直接跃迁模型", "Kronig-Penney能带", "Landau-Zener隧穿", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "固体高次谐波", "固体高次谐波产生", "宽带隙绝缘体HHG", "强场超快", "相位匹配", "相位匹配与再吸收", "高次谐波产生"]
+related: ["Houston直接跃迁模型", "Kronig-Penney能带", "Landau-Zener隧穿", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "固体高次谐波", "固体高次谐波产生", "宽带隙绝缘体HHG", "强场超快", "强场超快光学", "相位匹配", "相位匹配与再吸收", "高次谐波产生"]
 source_raw: "2025-50-5-1492-extension-of-high-harmonic-generation-cutoff-in-solids-to-50.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -64,22 +64,6 @@ review_status: "pending"
 - deepXiv 评分：0.86
 - 当前状态：unseen / unread / pool（待精读）
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Houston直接跃迁模型]]
-- [[Kronig-Penney能带]]
-- [[Landau-Zener隧穿]]
-- [[general-houston-kronig-penney-landau-zener-20261004]]
-- [[三步模型]]
-- [[固体高次谐波]]
-- [[固体高次谐波产生]]
-- [[宽带隙绝缘体HHG]]
-- [[强场超快]]
-- [[相位匹配]]
-- [[相位匹配与再吸收]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -97,3 +81,21 @@ review_status: "pending"
 **适用边界**：题录级（abstract 为空，confidence 0.45；驱动波长/脉宽/场强/晶向均缺）；'非平凡场强依赖'需排除相位匹配传播效应伪象；'最高纪录'的前纪录数值未给；与 Houston/K-P/L-Z 框架的关联目前仅标签级；MgO 杂质/缺陷对再吸收边的样品间波动未评估。
 **代表作**：arXiv:50-5-1492 入库编号（Allegre et al., 2025；标准 arXiv 号待溯源）
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Houston直接跃迁模型]]
+- [[Kronig-Penney能带]]
+- [[Landau-Zener隧穿]]
+- [[general-houston-kronig-penney-landau-zener-20261004]]
+- [[三步模型]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
+- [[宽带隙绝缘体HHG]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相位匹配]]
+- [[相位匹配与再吸收]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

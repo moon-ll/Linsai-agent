@@ -2,9 +2,9 @@
 title: "Nonequilibrium Photocarrier and Phonon Dynamics from First Principles: a Unified Wannier Framework"
 type: "papers"
 created: "2026-10-20T04:52:17Z"
-updated: "2026-10-20T04:53:31Z"
+updated: "2026-10-31T11:47:24Z"
 tags: ["强场超快光学", "第一性原理", "Wannier框架", "光载流子动力学", "声子动力学"]
-related: ["TDDFT", "强场超快", "相干原子运动", "超快光学", "非平衡载流子-声子耦合"]
+related: ["TDDFT", "强场超快", "强场超快光学", "相干原子运动", "超快光学", "非平衡载流子-声子耦合"]
 source_raw: "2025-2512.08618-nonequilibrium-photocarrier-and-phonon-dynamics-from-first-p.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -42,15 +42,6 @@ review_status: "pending"
 
 - **统一动力学视角：** 将多个电子和晶格散射通道放在同一 Wannier 框架
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDDFT]]
-- [[强场超快]]
-- [[相干原子运动]]
-- [[超快光学]]
-- [[非平衡载流子-声子耦合]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -61,3 +52,14 @@ review_status: "pending"
 **适用边界**：题录级（具体材料体系/激发条件/数值结果/实验对比均未给）；是否已针对强场、非线性激发或具体超快光学实验验证未知——应视为方法学进展而非已确认的强场动力学结论。
 **代表作**：arXiv:2512.08618
 *方法卡回补 2026-10-20*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相干原子运动]]
+- [[超快光学]]
+- [[非平衡载流子-声子耦合]]
+<!-- /linsai-wikilinks -->

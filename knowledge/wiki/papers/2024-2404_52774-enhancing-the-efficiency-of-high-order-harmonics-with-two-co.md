@@ -2,9 +2,9 @@
 title: "双色非共线波混频在熔融石英中增强高次谐波效率"
 type: "papers"
 created: "2026-10-12T18:57:17Z"
-updated: "2026-10-12T18:59:33Z"
+updated: "2026-10-31T11:42:13Z"
 tags: ["高次谐波", "固体HHG", "双色场", "非共线波混频", "熔融石英", "XUV相干源"]
-related: ["三步模型", "双色场增强", "固体高次谐波", "强场超快", "强场超快光学", "相位匹配", "紧凑型相干源", "非共线几何", "高次谐波产生"]
+related: ["Ghimire", "Ghimire 等人", "Han", "Lange", "Vampa", "三步模型", "双色场增强", "固体高次谐波", "强场超快", "强场超快光学", "相位匹配", "紧凑型相干源", "非共线几何", "高次谐波产生"]
 source_raw: "2024-2404.52774-enhancing-the-efficiency-of-high-order-harmonics-with-two-co.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -86,19 +86,6 @@ review_status: "pending"
 - arXiv ID：2404.52774
 - 蒸馏时间：2026-10-12T18:57:17Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[三步模型]]
-- [[双色场增强]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[相位匹配]]
-- [[紧凑型相干源]]
-- [[非共线几何]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -118,3 +105,22 @@ review_status: "pending"
 **适用边界**：标题级信息（无摘要），谐波阶数/绝对效率/波长配比/非共线角度/偏振配置（平行 vs 正交）均未给出；非晶介质微观归因（bulk vs 表面/界面、interband vs intraband）比晶体更困难；'紧凑型相干源'标签存在 PR 风险（工程化/稳定性/束流质量门槛未过）；需与气体 HHG 及商业化 XUV 源做绝对赛道对比；⚠️ arXiv ID 2404.52774 序列号超出常规月度区间，引用前需核实真实编号。
 **代表作**：Klemtsov et al. (2024), Enhancing the efficiency of high-order harmonics with two-color non-collinear wave mixing in fused silica（arXiv 2404.52774，编号待核）
 *方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Ghimire]]
+- [[Ghimire 等人]]
+- [[Han]]
+- [[Lange]]
+- [[Vampa]]
+- [[三步模型]]
+- [[双色场增强]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相位匹配]]
+- [[紧凑型相干源]]
+- [[非共线几何]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

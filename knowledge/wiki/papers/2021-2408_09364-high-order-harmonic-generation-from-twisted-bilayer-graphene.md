@@ -2,9 +2,9 @@
 title: "2021-2408_09364-high-order-harmonic-generation-from-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-27T03:39:13Z"
-updated: "2026-10-24T10:55:49Z"
+updated: "2026-10-31T11:40:49Z"
 tags: []
-related: ["2408.09364", "High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field", "三步模型", "强场驱动", "量子几何"]
+related: ["2408.09364", "Han", "High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field", "Ikeda", "Wang", "Yan", "三步模型", "强场驱动", "量子几何"]
 source_raw: "2021-2408.09364-high-order-harmonic-generation-from-twisted-bilayer-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,7 +124,11 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2408.09364]]
+- [[Han]]
 - [[High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field]]
+- [[Ikeda]]
+- [[Wang]]
+- [[Yan]]
 - [[三步模型]]
 - [[强场驱动]]
 - [[量子几何]]

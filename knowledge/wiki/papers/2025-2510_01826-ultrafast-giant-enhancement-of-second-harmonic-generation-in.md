@@ -2,9 +2,9 @@
 title: "Ultrafast giant enhancement of second harmonic generation in a strongly correlated cobaltite"
 type: "papers"
 created: "2026-09-12T04:54:41Z"
-updated: "2026-10-25T19:01:12Z"
+updated: "2026-10-31T11:46:34Z"
 tags: ["papers", "ultrafast-optics", "second-harmonic-generation", "strongly-correlated", "cobaltite", "photoinduced-phase", "time-resolved"]
-related: ["key-transient-quantum-phase-optical-20260726", "二次谐波产生", "二次谐波产生(SHG)", "光致瞬态相变", "强关联电子体系", "强场超快", "强场高次谐波", "时间分辨非线性光学", "相干声子", "瞬态量子相变", "超快泵浦-探测", "非线性光学"]
+related: ["Han", "key-transient-quantum-phase-optical-20260726", "二次谐波产生", "二次谐波产生(SHG)", "光致瞬态相变", "强关联电子体系", "强场超快", "强场高次谐波", "时间分辨非线性光学", "相干声子", "瞬态量子相变", "超快泵浦-探测", "非线性光学"]
 source_raw: "2025-2510.01826-ultrafast-giant-enhancement-of-second-harmonic-generation-in.md"
 growth_stage: "seedling"
 confidence: 0.45
@@ -74,6 +74,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[二次谐波产生]]
 - [[二次谐波产生(SHG)]]

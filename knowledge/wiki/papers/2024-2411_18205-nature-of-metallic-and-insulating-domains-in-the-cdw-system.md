@@ -2,9 +2,9 @@
 title: "1T-TaSe2 中 CDW 金属-绝缘畴的电子结构本质——triclinic 堆叠的关键角色"
 type: "papers"
 created: "2026-10-12T18:52:51Z"
-updated: "2026-10-26T04:57:19Z"
+updated: "2026-10-31T11:43:27Z"
 tags: ["CDW", "1T-TaSe2", "ARPES", "DFT", "金属-绝缘畴", "triclinic堆叠", "强场超快候选体系", "量子几何反演"]
-related: ["2411.18205", "DFT计算", "Mott绝缘体", "Wannier函数", "arpes", "dmft", "general-quantum-geometry-inversion-20260726", "key-transient-quantum-phase-optical-20260726", "pump-probe", "trARPES", "光致相变", "强场泵浦-探测", "强场超快", "强场超快光谱", "强场驱动", "时间分辨ARPES", "电荷密度波", "量子几何", "量子几何反演", "量子度规", "金属-绝缘转变", "高次谐波光谱学"]
+related: ["2411.18205", "DFT计算", "Mott绝缘体", "Wannier函数", "arpes", "dmft", "general-quantum-geometry-inversion-20260726", "key-transient-quantum-phase-optical-20260726", "pump-probe", "trARPES", "光致相变", "强场泵浦-探测", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "时间分辨ARPES", "电荷密度波", "量子几何", "量子几何反演", "量子度规", "金属-绝缘转变", "高次谐波光谱学"]
 source_raw: "2024-2411.18205-nature-of-metallic-and-insulating-domains-in-the-cdw-system.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -181,6 +181,7 @@ DFT+DMFT的slab计算显示：当顶部一层从AC平移到AA堆垛时，垂直�
 - [[光致相变]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光谱]]
 - [[强场驱动]]
 - [[时间分辨ARPES]]

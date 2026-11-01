@@ -2,9 +2,9 @@
 title: "双层 CrSBr 中软磁子的自旋—热电特征"
 type: "papers"
 created: "2026-10-30T10:53:49Z"
-updated: "2026-10-30T10:54:52Z"
+updated: "2026-10-31T11:50:15Z"
 tags: ["强场超快光学", "磁子学", "自旋热电", "CrSBr"]
-related: ["CrSb", "三轴磁各向异性", "场致磁化子软化", "强场磁调控", "强场超快", "热自旋 Seebeck 效应", "软磁子"]
+related: ["CrSb", "三轴磁各向异性", "场致磁化子软化", "强场磁调控", "强场超快", "强场超快光学", "热自旋 Seebeck 效应", "软磁子"]
 source_raw: "2026-2605.18478-spin-caloritronic-signatures-of-soft-magnons-in-bilayer-crsb.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -77,17 +77,6 @@ review_status: "pending"
 - 原始材料：2026-2605.18478-spin-caloritronic-signatures-of-soft-magnons-in-bilayer-crsb.md
 - 蒸馏时间：2026-10-30T10:53:49Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[CrSb]]
-- [[三轴磁各向异性]]
-- [[场致磁化子软化]]
-- [[强场磁调控]]
-- [[强场超快]]
-- [[热自旋 Seebeck 效应]]
-- [[软磁子]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -98,3 +87,16 @@ review_status: "pending"
 **适用边界**：题录级：软化点发散的截止机制（有限寿命/阻尼/模式杂化）未给；Seebeck 峰唯一归因需对照体系排除；临界场/软化顺序/峰位场规律未提供；平衡结论向超快非平衡的延伸待验证；无 PDF/DOI。
 **代表作**：Spin caloritronic signatures of soft magnons in bilayer CrSBr, arXiv:2605.18478 (2026)
 *方法卡回补 2026-10-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[三轴磁各向异性]]
+- [[场致磁化子软化]]
+- [[强场磁调控]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[热自旋 Seebeck 效应]]
+- [[软磁子]]
+<!-- /linsai-wikilinks -->

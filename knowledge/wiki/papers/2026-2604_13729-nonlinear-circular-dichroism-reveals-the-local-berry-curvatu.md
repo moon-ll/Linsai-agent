@@ -2,9 +2,9 @@
 title: "论文精读：Nonlinear Circular Dichroism Reveals the Local Berry Curvature（非线性圆二色揭示局域贝里曲率）"
 type: "papers"
 created: "2026-08-28T05:18:48Z"
-updated: "2026-10-25T19:03:14Z"
+updated: "2026-10-31T11:49:48Z"
 tags: ["高次谐波", "贝里曲率", "非线性圆二色", "固体HHG", "超快光谱", "拓扑物态探针"]
-related: ["2604.13729", "Berry 曲率", "MnPS3", "Rashba自旋轨道耦合", "arpes", "general-berry-mnps3-rashba-20260816", "协方差矩阵", "反常速度", "反常霍尔效应", "固体高次谐波", "固体高次谐波谱学", "圆二色性", "强场驱动", "贝里曲率", "量子几何", "量子几何张量", "量子度规", "非线性光学", "非线性霍尔效应", "高次谐波光谱学"]
+related: ["2604.13729", "Berry", "Berry 曲率", "MnPS3", "Rashba自旋轨道耦合", "Sodemann", "Tyulnev", "Wang", "arpes", "general-berry-mnps3-rashba-20260816", "协方差矩阵", "反常速度", "反常霍尔效应", "固体高次谐波", "固体高次谐波谱学", "圆二色性", "强场驱动", "贝里曲率", "量子几何", "量子几何张量", "量子度规", "非线性光学", "非线性霍尔效应", "高次谐波光谱学"]
 source_raw: "2026-2604.13729-nonlinear-circular-dichroism-reveals-the-local-berry-curvatu.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -106,9 +106,13 @@ merged_from: ["wiki/papers/2604.13729.md"]
 ## 关联概念
 
 - [[2604.13729]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[Rashba自旋轨道耦合]]
+- [[Sodemann]]
+- [[Tyulnev]]
+- [[Wang]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[协方差矩阵]]

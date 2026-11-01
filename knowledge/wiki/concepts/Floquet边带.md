@@ -2,9 +2,9 @@
 title: "Floquet边带"
 type: "concepts"
 created: "2026-09-27T12:39:57Z"
-updated: "2026-10-25T18:55:50Z"
+updated: "2026-10-31T11:38:21Z"
 tags: ["Floquet", "周期驱动", "光子边带"]
-related: ["Berry曲率", "Floquet工程化", "TDDFT", "三步模型", "交变磁体", "统一Hamiltonian框架的rt-TDDFT", "量子几何", "高次谐波产生"]
+related: ["Berry", "Berry曲率", "Floquet工程化", "TDDFT", "三步模型", "交变磁体", "统一Hamiltonian框架的rt-TDDFT", "量子几何", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -49,6 +49,7 @@ Floquet sideband 的核心原理与直觉锚点，配合 [[高次谐波产生]] 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[Floquet工程化]]
 - [[TDDFT]]

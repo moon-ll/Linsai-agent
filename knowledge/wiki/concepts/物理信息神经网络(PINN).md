@@ -2,9 +2,9 @@
 title: "物理信息神经网络（PINN）"
 type: "concepts"
 created: "2026-10-22T13:01:29Z"
-updated: "2026-10-22T18:56:03Z"
+updated: "2026-10-31T11:39:15Z"
 tags: ["concept", "backfill"]
-related: ["2511.12512", "Kolmogorov-Arnold 网络", "偏微分方程数值求解", "傅里叶神经算子", "深度算子学习", "自动微分", "逆向设计", "量子机器学习"]
+related: ["2511.12512", "Kolmogorov-Arnold 网络", "Wang", "偏微分方程数值求解", "傅里叶神经算子", "深度算子学习", "自动微分", "逆向设计", "量子机器学习"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,6 +62,7 @@ $$\mathcal{L} = \mathcal{L}_{data} + \lambda_1 \mathcal{L}_{PDE} + \lambda_2 \ma
 
 - [[2511.12512]]
 - [[Kolmogorov-Arnold 网络]]
+- [[Wang]]
 - [[偏微分方程数值求解]]
 - [[傅里叶神经算子]]
 - [[深度算子学习]]

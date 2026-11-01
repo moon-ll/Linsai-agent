@@ -2,9 +2,9 @@
 title: "声子辅助光致掺杂增强高次谐波效率"
 type: "papers"
 created: "2026-10-24T10:52:27Z"
-updated: "2026-10-25T18:59:29Z"
+updated: "2026-10-31T11:43:48Z"
 tags: ["高次谐波", "声子辅助光致掺杂", "TDDFT", "hBN"]
-related: ["TDDFT", "光致载流子", "强场超快", "强场超快光学", "电子—晶格耦合", "高次谐波产生"]
+related: ["Han", "TDDFT", "光致载流子", "强场超快", "强场超快光学", "电子—晶格耦合", "高次谐波产生"]
 source_raw: "2024-s41524-024-01399-z-enhanced-high-harmonic-efficiency-through-phonon-assisted-ph.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -91,6 +91,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[TDDFT]]
 - [[光致载流子]]
 - [[强场超快]]

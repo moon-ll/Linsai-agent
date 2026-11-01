@@ -2,9 +2,9 @@
 title: "2022-2212_02157-field-driven-attosecond-photoinjection-dynamics-in-semicondu"
 type: "papers"
 created: "2026-08-29T11:44:17Z"
-updated: "2026-10-26T10:56:29Z"
+updated: "2026-10-31T11:41:03Z"
 tags: []
-related: ["TDDFT", "quantum metric", "交变磁体", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "孤立阿秒脉冲", "实时含时密度泛函理论", "强场超快", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "谷极化", "超快自旋动力学", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Han", "TDDFT", "quantum metric", "交变磁体", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "孤立阿秒脉冲", "实时含时密度泛函理论", "强场超快", "强场超快光学", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "谷极化", "超快自旋动力学", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2212.02157-field-driven-attosecond-photoinjection-dynamics-in-semicondu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -268,6 +268,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[TDDFT]]
 - [[quantum metric]]
 - [[交变磁体]]
@@ -277,6 +278,7 @@ digest_level: "fulltext"
 - [[孤立阿秒脉冲]]
 - [[实时含时密度泛函理论]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相干声子]]
 - [[自旋劈裂]]

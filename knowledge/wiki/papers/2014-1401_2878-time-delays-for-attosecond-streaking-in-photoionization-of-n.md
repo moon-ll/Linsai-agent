@@ -2,9 +2,9 @@
 title: "2014-1401_2878-time-delays-for-attosecond-streaking-in-photoionization-of-n"
 type: "papers"
 created: "2026-08-29T15:48:21Z"
-updated: "2026-10-25T18:57:03Z"
+updated: "2026-10-31T11:39:58Z"
 tags: []
-related: ["1112.3273", "1401.2878", "Generation of isolated white-light attosecond pulses in solids", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场驱动", "量子几何"]
+related: ["1112.3273", "1401.2878", "Generation of isolated white-light attosecond pulses in solids", "Han", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2014-1401.2878-time-delays-for-attosecond-streaking-in-photoionization-of-n.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -228,12 +228,14 @@ Schultze 2010 是 streaking 测得 attosecond 时间延迟的里程碑实验，�
 - [[1112.3273]]
 - [[1401.2878]]
 - [[Generation of isolated white-light attosecond pulses in solids]]
+- [[Han]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDSE]]
 - [[general-attosecond-streaking-20260822]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

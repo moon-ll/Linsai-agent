@@ -2,9 +2,9 @@
 title: "2026-2606_16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst"
 type: "papers"
 created: "2026-08-29T07:36:46Z"
-updated: "2026-10-25T19:03:50Z"
+updated: "2026-10-31T12:58:03Z"
 tags: []
-related: ["2606.16416", "Berry 曲率", "TDDFT", "general-moire-strong-field-probe-20260726", "位移电流", "层间耦合", "强场超快", "强场驱动", "扭转电子学", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收", "非线性光学"]
+related: ["2606.16416", "Berry", "Berry 曲率", "TDDFT", "general-moire-strong-field-probe-20260726", "位移电流", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "扭转电子学", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2606.16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -167,12 +167,14 @@ merged_from: ["wiki/papers/2606.16416.md"]
 ## 关联概念
 
 - [[2606.16416]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[TDDFT]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[位移电流]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[扭转电子学]]
 - [[莫尔超晶格]]

@@ -2,9 +2,9 @@
 title: "2026-2508_07213-light-wave-engineering-for-selective-polarization-"
 type: "papers"
 created: "2026-08-29T14:49:46Z"
-updated: "2026-10-26T04:58:11Z"
+updated: "2026-10-31T11:48:23Z"
 tags: ["深度解析", "高次谐波", "能谷电子学"]
-related: ["Berry曲率", "Light-Wave Engineering for Selective Polarization of a Single Q Valley in Transition Metal Dichalcogenides", "arpes", "光波电子学", "固体高次谐波", "圆二色性", "强场超快", "时间分辨ARPES", "相干控制", "能谷电子学", "谷极化", "高次谐波产生"]
+related: ["Berry", "Berry曲率", "Light-Wave Engineering for Selective Polarization of a Single Q Valley in Transition Metal Dichalcogenides", "Tyulnev", "arpes", "光波电子学", "固体高次谐波", "圆二色性", "强场超快", "时间分辨ARPES", "相干控制", "能谷电子学", "谷极化", "高次谐波产生"]
 source_raw: "2026-2508.07213-light-wave-engineering-for-selective-polarization-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -182,8 +182,10 @@ Gap: TMD能谷电子学长期被限制在K/K'二能谷二进制范式——圆�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[Light-Wave Engineering for Selective Polarization of a Single Q Valley in Transition Metal Dichalcogenides]]
+- [[Tyulnev]]
 - [[arpes]]
 - [[光波电子学]]
 - [[固体高次谐波]]

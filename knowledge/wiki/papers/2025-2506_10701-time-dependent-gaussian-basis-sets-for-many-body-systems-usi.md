@@ -2,9 +2,9 @@
 title: "2025-2506_10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi"
 type: "papers"
 created: "2026-09-27T00:54:19Z"
-updated: "2026-10-25T19:00:30Z"
+updated: "2026-10-31T11:45:29Z"
 tags: []
-related: ["TDDFT", "TDSE", "强关联体系", "强场电离", "强场驱动", "量子几何"]
+related: ["Han", "TDDFT", "TDSE", "强关联体系", "强场电离", "强场驱动", "量子几何"]
 source_raw: "2025-2506.10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,6 +143,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[TDDFT]]
 - [[TDSE]]
 - [[强关联体系]]

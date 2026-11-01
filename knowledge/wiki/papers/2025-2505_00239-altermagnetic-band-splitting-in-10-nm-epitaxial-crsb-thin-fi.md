@@ -2,9 +2,9 @@
 title: "2025-2505_00239-altermagnetic-band-splitting-in-10-nm-epitaxial-crsb-thin-fi"
 type: "papers"
 created: "2026-08-29T04:49:34Z"
-updated: "2026-10-26T10:57:17Z"
+updated: "2026-10-31T11:45:05Z"
 tags: []
-related: ["2505.00239", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "反铁磁自旋电子学", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
+related: ["2505.00239", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "反铁磁自旋电子学", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2025-2505.00239-altermagnetic-band-splitting-in-10-nm-epitaxial-crsb-thin-fi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -167,6 +167,7 @@ merged_from: ["wiki/papers/2505.00239.md"]
 - [[反常霍尔效应]]
 - [[反铁磁自旋电子学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[自旋劈裂]]

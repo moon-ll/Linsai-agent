@@ -2,9 +2,9 @@
 title: "Nonrelativistic Functional Properties in Collinear Antiferromagnets Based on Multipole Representation Theory"
 type: "papers"
 created: "2026-10-01T18:53:17Z"
-updated: "2026-10-01T18:54:16Z"
+updated: "2026-10-31T11:47:20Z"
 tags: ["反铁磁", "多极表示理论", "自旋点群", "非相对论响应", "MnPS3", "无SOC功能响应"]
-related: ["Berry连接反铁磁", "MnPS3", "general-berry-mnps3-rashba-20260816", "共线反铁磁体", "多极矩", "强场超快", "强场超快光场调控反铁磁序", "自旋点群对称性", "非相对论反常输运"]
+related: ["Berry", "Berry连接反铁磁", "MnPS3", "general-berry-mnps3-rashba-20260816", "共线反铁磁体", "多极矩", "强场超快", "强场超快光场调控反铁磁序", "自旋点群对称性", "非相对论反常输运"]
 source_raw: "2025-2512.03657-nonrelativistic-functional-properties-in-collinear-antiferro.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -56,19 +56,6 @@ review_status: "pending"
 - 原始材料：2025-2512.03657-nonrelativistic-functional-properties-in-collinear-antiferro.md
 - 蒸馏时间：2026-10-01T18:53:17Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry连接反铁磁]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[共线反铁磁体]]
-- [[多极矩]]
-- [[强场超快]]
-- [[强场超快光场调控反铁磁序]]
-- [[自旋点群对称性]]
-- [[非相对论反常输运]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +72,18 @@ review_status: "pending"
 **适用边界**：摘要级元数据（本页自注'已知骨架与待补全内容分开标清，不脑补'），具体多极-响应对应表、反铁磁空间群列表、数值响应大小、响应函数类型（输运/光学/磁化率）均未给出；MnPS₃ 在分类中的具体归属（磁点群/母多极）未知；与 altermagnet 功能响应的包含/相交/互斥关系未明；纯理论框架无 DFT/光学实验对应；强场 pump 后序参量压制下非相对论通道的残余信号时间常数（从 SOC 通道剥离的实验可行性）未评估。
 **代表作**：Ogawa & Hayami, Nonrelativistic Functional Properties in Collinear Antiferromagnets Based on Multipole Representation Theory（JPSJ 2026；arXiv:2512.03657）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[Berry连接反铁磁]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[共线反铁磁体]]
+- [[多极矩]]
+- [[强场超快]]
+- [[强场超快光场调控反铁磁序]]
+- [[自旋点群对称性]]
+- [[非相对论反常输运]]
+<!-- /linsai-wikilinks -->

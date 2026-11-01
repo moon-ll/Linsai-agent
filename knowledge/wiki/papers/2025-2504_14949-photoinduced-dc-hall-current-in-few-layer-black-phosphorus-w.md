@@ -1,18 +1,16 @@
 ---
-
 title: "2025-2504_14949-photoinduced-dc-hall-current-in-few-layer-black-phosphorus-w"
 type: "papers"
 created: "2026-09-26T04:56:01Z"
-updated: "2026-09-26T04:58:42Z"
+updated: "2026-10-31T11:45:00Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学"]
 source_raw: "2025-2504.14949-photoinduced-dc-hall-current-in-few-layer-black-phosphorus-w.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -74,12 +72,6 @@ digest_level: "abstract"
   - 原始材料：2025-2504.14949-photoinduced-dc-hall-current-in-few-layer-black-phosphorus-w.md
   - 蒸馏时间：2026-09-26T04:55:40Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +88,11 @@ digest_level: "abstract"
 **适用边界**：摘要级页面（abstract 为空、仅一句话中文概括、has_pdf: false，本页自注'所有机制层面描述基于标题+摘要句常识推断'），驱动光场参数（频率/强度/偏振度）、Dirac 相实现的层数与栅压条件、霍尔电流定量预测均未给出、不虚构；摘要明确'理论上预测'——无实验验证，引用时须标注理论地位；黑磷空气稳定性差、层数控制难，实验可达性需自行评估；直流霍尔读出需加工器件、对超快时域分辨不友好（本质是连续光驱动稳态而非瞬态探测）。
 **代表作**：Pertsova 等, 少层黑磷中门可调 Floquet 隙的光致直流霍尔电流（arXiv:2504.14949，2025）
 *方法卡回补 2026-10-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

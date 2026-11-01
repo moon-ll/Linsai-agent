@@ -2,9 +2,9 @@
 title: "腔内电子强耦合下的高次谐波产生：含时QED/量子化学联合研究"
 type: "papers"
 created: "2026-08-28T11:35:00Z"
-updated: "2026-10-25T19:00:46Z"
+updated: "2026-10-31T11:45:55Z"
 tags: ["papers", "polaritonic-HHG", "QED-chemistry", "Pauli-Fierz", "cavity-QED", "强场超快", "BSV-driven-HHG"]
-related: ["2507.21687", "BSV-driven HHG", "Berry 曲率", "Corkum", "Pauli-Fierz 哈密顿量", "QED-TD-CI", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空", "亮压缩真空驱动 HHG", "强场 HHG", "强场超快", "强场驱动", "腔内极化子化学", "量子几何", "量子几何反演", "阿秒科学", "高次谐波产生"]
+related: ["2507.21687", "BSV-driven HHG", "Berry", "Berry 曲率", "Corkum", "Han", "Pauli-Fierz 哈密顿量", "QED-TD-CI", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空", "亮压缩真空驱动 HHG", "强场 HHG", "强场超快", "强场驱动", "腔内极化子化学", "量子几何", "量子几何反演", "阿秒科学", "高次谐波产生"]
 source_raw: "2025-2507.21687-high-harmonic-generation-under-electronic-strong-coupling-a.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -154,8 +154,10 @@ HHG 是阿秒科学的核心过程（2023 诺奖背景），其截止满足 Cork
 
 - [[2507.21687]]
 - [[BSV-driven HHG]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Corkum]]
+- [[Han]]
 - [[Pauli-Fierz 哈密顿量]]
 - [[QED-TD-CI]]
 - [[TDSE]]

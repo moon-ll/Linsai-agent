@@ -2,9 +2,9 @@
 title: "V2Se2O 家族反铁磁体的现实紧束缚模型（论文精读）"
 type: "papers"
 created: "2026-10-17T04:55:08Z"
-updated: "2026-10-26T10:58:09Z"
+updated: "2026-10-31T11:48:49Z"
 tags: ["altermagnet", "tight-binding", "V2Se2O", "d-wave AF", "spin-momentum locking", "第一性原理"]
-related: ["TDSE", "tight-binding-model", "交变磁体", "压电磁霍尔效应", "反铁磁自旋电子学", "强场超快", "强场超快光谱", "强场驱动", "紧束缚建模", "自旋劈裂"]
+related: ["Gao", "TDSE", "tight-binding-model", "交变磁体", "压电磁霍尔效应", "反铁磁自旋电子学", "强场超快", "强场超快光谱", "强场驱动", "紧束缚建模", "自旋劈裂"]
 source_raw: "2026-2602.09465-realistic-tight-binding-model-for-v2se2o-family-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -72,6 +72,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Gao]]
 - [[TDSE]]
 - [[tight-binding-model]]
 - [[交变磁体]]

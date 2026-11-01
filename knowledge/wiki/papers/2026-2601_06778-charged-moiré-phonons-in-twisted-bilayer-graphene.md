@@ -2,9 +2,9 @@
 title: "2026-2601_06778-charged-moiré-phonons-in-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-26T12:41:52Z"
-updated: "2026-10-24T10:59:32Z"
+updated: "2026-10-31T11:48:35Z"
 tags: []
-related: ["Berry 曲率", "Charged moiré phonons in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "电荷密度波", "量子几何"]
+related: ["Berry", "Berry 曲率", "Charged moiré phonons in twisted bilayer graphene", "Han", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "电荷密度波", "量子几何"]
 source_raw: "2026-2601.06778-charged-moiré-phonons-in-twisted-bilayer-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -194,8 +194,10 @@ merged_from: ["wiki/papers/2601.06778.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Charged moiré phonons in twisted bilayer graphene]]
+- [[Han]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
 - [[强场驱动]]

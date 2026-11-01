@@ -2,9 +2,9 @@
 title: "2026-2607_14459-interlayer-sliding-direction-as-a-symmetry-selecto"
 type: "papers"
 created: "2026-08-29T17:43:48Z"
-updated: "2026-10-26T10:58:53Z"
+updated: "2026-10-31T13:01:34Z"
 tags: []
-related: ["Berry 曲率", "Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "quantum metric", "反常霍尔效应", "反铁磁自旋电子学", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "量子几何反演", "量子度规", "非线性光学", "非线性霍尔效应"]
+related: ["Berry", "Berry 曲率", "Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects", "general-moire-strong-field-probe-20260726", "general-quantum-geometry-inversion-20260726", "quantum metric", "反常霍尔效应", "反铁磁自旋电子学", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "量子几何反演", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2026-2607.14459-interlayer-sliding-direction-as-a-symmetry-selecto.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,6 +143,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Interlayer sliding direction as a symmetry selector in altermagnetic bilayer Fe2WS4: Switchable anomalous Hall and anomalous valley Hall effects]]
 - [[general-moire-strong-field-probe-20260726]]
@@ -151,6 +152,7 @@ digest_level: "fulltext"
 - [[反常霍尔效应]]
 - [[反铁磁自旋电子学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[能谷极化]]
 - [[能谷电子学]]

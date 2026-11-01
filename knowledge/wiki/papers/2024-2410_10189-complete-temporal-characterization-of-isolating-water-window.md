@@ -2,9 +2,9 @@
 title: "2024-2410_10189-complete-temporal-characterization-of-isolating-water-window"
 type: "papers"
 created: "2026-09-26T22:29:11Z"
-updated: "2026-10-24T10:56:52Z"
+updated: "2026-10-31T11:43:12Z"
 tags: []
-related: ["2312.14174", "2403.13650", "2407.05937", "2503.09459", "Complete temporal characterization of isolating water window attosecond pulses", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何", "阿秒条纹相机"]
+related: ["2312.14174", "2403.13650", "2407.05937", "2503.09459", "Complete temporal characterization of isolating water window attosecond pulses", "Han", "general-attosecond-streaking-20260822", "强场超快", "强场超快光学", "强场驱动", "量子几何", "阿秒条纹相机"]
 source_raw: "2024-2410.10189-complete-temporal-characterization-of-isolating-water-window.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,8 +127,10 @@ merged_from: ["wiki/papers/2410.10189.md"]
 - [[2407.05937]]
 - [[2503.09459]]
 - [[Complete temporal characterization of isolating water window attosecond pulses]]
+- [[Han]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 - [[阿秒条纹相机]]

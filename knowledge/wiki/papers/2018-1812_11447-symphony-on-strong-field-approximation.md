@@ -2,9 +2,9 @@
 title: "2018-1812_11447-symphony-on-strong-field-approximation"
 type: "papers"
 created: "2026-08-29T14:35:00Z"
-updated: "2026-10-25T18:57:12Z"
+updated: "2026-10-31T11:40:14Z"
 tags: []
-related: ["Berry曲率", "Corkum", "TDSE", "三步模型", "反常霍尔效应", "孤立阿秒脉冲", "强场电离", "截止定律", "拓扑绝缘体", "相位匹配", "相干控制", "自由电子激光", "量子几何", "量子度规", "高次谐波产生"]
+related: ["Berry", "Berry曲率", "Corkum", "Lewenstein", "TDSE", "三步模型", "反常霍尔效应", "孤立阿秒脉冲", "强场电离", "截止定律", "拓扑绝缘体", "相位匹配", "相干控制", "自由电子激光", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2018-1812.11447-symphony-on-strong-field-approximation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -299,8 +299,10 @@ $$E_{cutoff} = I_p + 3.2 U_p$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[Corkum]]
+- [[Lewenstein]]
 - [[TDSE]]
 - [[三步模型]]
 - [[反常霍尔效应]]

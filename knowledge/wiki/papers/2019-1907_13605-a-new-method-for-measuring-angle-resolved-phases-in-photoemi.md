@@ -2,9 +2,9 @@
 title: "A new method for measuring angle-resolved phases in photoemission：双频 XUV 角分辨光电离相位测量"
 type: "papers"
 created: "2026-10-29T10:51:41Z"
-updated: "2026-10-29T10:55:06Z"
+updated: "2026-10-31T11:40:20Z"
 tags: ["强场超快光学", "阿秒光电子学", "角分辨光电离", "XUV干涉"]
-related: ["光电子振幅相位", "分波分析", "强场超快", "相位锁定光源", "相干控制", "自由电子激光", "阿秒条纹测量", "高次谐波产生"]
+related: ["光电子振幅相位", "分波分析", "强场超快", "强场超快光学", "相位锁定光源", "相干控制", "自由电子激光", "阿秒条纹测量", "高次谐波产生"]
 source_raw: "2019-1907.13605-a-new-method-for-measuring-angle-resolved-phases-in-photoemi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -95,18 +95,6 @@ review_status: "pending"
 - arXiv：1907.13605
 - 蒸馏时间：
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[光电子振幅相位]]
-- [[分波分析]]
-- [[强场超快]]
-- [[相位锁定光源]]
-- [[相干控制]]
-- [[自由电子激光]]
-- [[阿秒条纹测量]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -132,3 +120,17 @@ review_status: "pending"
 **适用边界**：适用于具备相位锁定双频 XUV FEL 光源、且光电子终态可作分波展开的原子/分子光电离体系；摘要级材料未提供实验验证与定量性能数据，不宜外推至固体、液体等复杂样品。
 **代表作**：You, Ueda, Gryzlova, Grum-Grzhimailo, Popova et al., arXiv:1907.13605 (2019)
 *方法卡回补 2026-10-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[光电子振幅相位]]
+- [[分波分析]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相位锁定光源]]
+- [[相干控制]]
+- [[自由电子激光]]
+- [[阿秒条纹测量]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

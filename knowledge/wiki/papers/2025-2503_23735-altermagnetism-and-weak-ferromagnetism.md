@@ -2,9 +2,9 @@
 title: "Altermagnetism and Weak Ferromagnetism"
 type: "papers"
 created: "2026-10-17T10:51:59Z"
-updated: "2026-10-26T10:57:13Z"
+updated: "2026-10-31T11:44:52Z"
 tags: ["altermagnetism", "weak-ferromagnetism", "spin-splitting", "pseudomagnetism", "anomalous-hall-effect", "La2CuO4", "first-principles"]
-related: ["Berry 曲率", "arpes", "压磁性", "反常霍尔效应", "反铁磁超快操控", "强场超快", "相干声子", "自旋分裂", "自旋劈裂", "超快自旋动力学", "非线性光学"]
+related: ["Berry", "Berry 曲率", "arpes", "压磁性", "反常霍尔效应", "反铁磁超快操控", "强场超快", "强场超快光学", "相干声子", "自旋分裂", "自旋劈裂", "超快自旋动力学", "非线性光学"]
 source_raw: "2025-2503.23735-altermagnetism-and-weak-ferromagnetism.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -68,12 +68,14 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[压磁性]]
 - [[反常霍尔效应]]
 - [[反铁磁超快操控]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相干声子]]
 - [[自旋分裂]]
 - [[自旋劈裂]]

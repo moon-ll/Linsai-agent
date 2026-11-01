@@ -2,9 +2,9 @@
 title: "2024-S2950-6360_24_00007-0-high-yield-fabrication-of-bubble-free-magic-angle-twisted-bi"
 type: "papers"
 created: "2026-09-27T04:52:49Z"
-updated: "2026-10-25T18:59:24Z"
+updated: "2026-10-31T11:43:42Z"
 tags: []
-related: ["层间耦合", "强场泵浦-探测", "强场超快", "强场驱动", "赝磁场"]
+related: ["层间耦合", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "赝磁场"]
 source_raw: "2024-S2950-6360(24)00007-0-high-yield-fabrication-of-bubble-free-magic-angle-twisted-bi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,6 +90,7 @@ digest_level: "abstract"
 - [[层间耦合]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[赝磁场]]
 <!-- /linsai-wikilinks -->

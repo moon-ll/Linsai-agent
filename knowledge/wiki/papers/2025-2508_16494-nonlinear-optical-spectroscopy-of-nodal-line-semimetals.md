@@ -2,9 +2,9 @@
 title: "Nodal-Line Semimetals 的非线性光学谱学：NbSi_xTe_2 二维节线半金属的 HHG 理论"
 type: "papers"
 created: "2026-09-30T04:54:52Z"
-updated: "2026-10-25T19:00:54Z"
+updated: "2026-10-31T11:46:10Z"
 tags: ["HHG", "节线半金属", "对称性", "偶次谐波", "NSFC-强场超快", "general-ssh-weyl"]
-related: ["2508.16494", "MnPS3", "Weyl/Dirac 半金属 HHG", "general-ssh-weyl-20260920", "强场超快", "晶体对称性与谐波选择定则", "滑移镜面对称性", "载波包络相位", "间带-带内机制分解", "非线性光学", "高次谐波产生"]
+related: ["2508.16494", "Berry", "MnPS3", "Weyl/Dirac 半金属 HHG", "general-ssh-weyl-20260920", "强场超快", "晶体对称性与谐波选择定则", "滑移镜面对称性", "载波包络相位", "间带-带内机制分解", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2508.16494-nonlinear-optical-spectroscopy-of-nodal-line-semimetals.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -122,6 +122,7 @@ merged_from: ["wiki/papers/2508.16494.md"]
 ## 关联概念
 
 - [[2508.16494]]
+- [[Berry]]
 - [[MnPS3]]
 - [[Weyl/Dirac 半金属 HHG]]
 - [[general-ssh-weyl-20260920]]

@@ -2,9 +2,9 @@
 title: "bayes_spec: 基于贝叶斯MCMC的天体光谱线建模框架"
 type: "papers"
 created: "2026-10-05T18:53:50Z"
-updated: "2026-10-25T18:59:07Z"
+updated: "2026-10-31T11:43:21Z"
 tags: ["贝叶斯推断", "MCMC", "PyMC", "光谱学", "参数估计", "跨领域方法迁移"]
-related: ["PyMC概率编程", "TDSE", "光谱参数推断", "协方差矩阵", "强场电离", "强场超快", "用户自定义先验模型", "相位匹配", "贝叶斯光谱反演", "跨学科统计推断框架", "高次谐波产生"]
+related: ["PyMC概率编程", "TDSE", "光谱参数推断", "协方差矩阵", "强场电离", "强场超快", "强场超快光学", "用户自定义先验模型", "相位匹配", "贝叶斯光谱反演", "跨学科统计推断框架", "高次谐波产生"]
 source_raw: "2024-2411.00924-bayes_spec-a-bayesian-spectral-line-modeling-framework-for-a.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -94,6 +94,7 @@ review_status: "pending"
 - [[协方差矩阵]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[用户自定义先验模型]]
 - [[相位匹配]]
 - [[贝叶斯光谱反演]]

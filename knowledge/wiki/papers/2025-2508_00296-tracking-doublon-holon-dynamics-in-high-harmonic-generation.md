@@ -2,9 +2,9 @@
 title: "2025-2508_00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-25T19:27:26Z"
-updated: "2026-10-25T19:00:47Z"
+updated: "2026-10-31T11:45:57Z"
 tags: []
-related: ["2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution", "2508.00296", "Berry 曲率", "dmft", "三步模型", "三阶非线性响应", "交变磁体", "强关联体系", "强场驱动", "量子几何", "量子几何反演", "量子度规"]
+related: ["2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution", "2508.00296", "Berry", "Berry 曲率", "dmft", "三步模型", "三阶非线性响应", "交变磁体", "强关联体系", "强场驱动", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2025-2508.00296-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -173,6 +173,7 @@ merged_from: ["wiki/papers/2025-2508_00296-high-harmonic-generation-reflecting-t
 
 - [[2025-2508_00296-high-harmonic-generation-reflecting-the-sub-cycle-evolution]]
 - [[2508.00296]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[dmft]]
 - [[三步模型]]

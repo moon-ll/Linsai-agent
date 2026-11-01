@@ -2,9 +2,9 @@
 title: "2026-2508_16166-terahertz-third-harmonic-generation-of-lightwave-d"
 type: "papers"
 created: "2026-08-29T15:56:20Z"
-updated: "2026-10-25T19:02:23Z"
+updated: "2026-10-31T11:48:25Z"
 tags: []
-related: ["2508.16166", "Berry 曲率", "Berry曲率", "交变磁体", "强场超快", "强场驱动", "拓扑绝缘体", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
+related: ["2508.16166", "Berry", "Berry 曲率", "Berry曲率", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2508.16166-terahertz-third-harmonic-generation-of-lightwave-d.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -181,10 +181,12 @@ Gap: Weyl 半金属的非线性光学响应研究集中在 mid-IR/near-IR (0.1-1
 ## 关联概念
 
 - [[2508.16166]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[相干控制]]

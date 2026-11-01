@@ -2,9 +2,9 @@
 title: "Entanglement and Squeezing of the Optical Field Modes in High Harmonic Generation"
 type: "papers"
 created: "2026-10-01T04:50:23Z"
-updated: "2026-10-26T10:56:32Z"
+updated: "2026-10-31T11:41:24Z"
 tags: ["HHG", "quantum-optics", "squeezing", "entanglement", "CEP-control", "attosecond"]
-related: ["general-bsv-driven-hhg-quantum-20260726", "偶极关联", "压缩态", "基态耗尽", "强场电离", "强场超快", "强场驱动", "载波包络相位", "量子光场态", "高次谐波产生"]
+related: ["Lewenstein", "Stammer", "general-bsv-driven-hhg-quantum-20260726", "偶极关联", "压缩态", "基态耗尽", "强场电离", "强场超快", "强场驱动", "载波包络相位", "量子光场态", "高次谐波产生"]
 source_raw: "2023-2310.15030-entanglement-and-squeezing-of-the-optical-field-modes-in-hig.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,6 +68,8 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Lewenstein]]
+- [[Stammer]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[偶极关联]]
 - [[压缩态]]

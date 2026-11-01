@@ -2,9 +2,9 @@
 title: "Robust Spin Splitting and Strain-Controlled Optical Response in Monolayer CrC2N4 — 论文精读"
 type: "papers"
 created: "2026-08-15T19:15:01Z"
-updated: "2026-10-26T10:58:41Z"
+updated: "2026-10-31T12:59:12Z"
 tags: ["能谷电子学", "二维材料", "应变工程", "自旋轨道耦合", "第一性原理", "Berry曲率", "CrC2N4"]
-related: ["Berry 曲率", "GW-BSE", "含时密度泛函", "强场超快", "时间分辨Kerr/Faraday旋转", "激子效应", "相干声子", "相干声子驱动应变", "自旋劈裂", "谷动力学", "谷极化", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "Chowdhury", "GW-BSE", "Wang", "含时密度泛函", "强场超快", "时间分辨Kerr/Faraday旋转", "激子效应", "相干声子", "相干声子驱动应变", "自旋劈裂", "谷动力学", "谷极化", "高次谐波产生"]
 source_raw: "2026-2606.17329-robust-spin-splitting-and-strain-controlled-optica.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -86,8 +86,11 @@ has_fulltext: true
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Chowdhury]]
 - [[GW-BSE]]
+- [[Wang]]
 - [[含时密度泛函]]
 - [[强场超快]]
 - [[时间分辨Kerr/Faraday旋转]]

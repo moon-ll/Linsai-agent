@@ -2,9 +2,9 @@
 title: "非磁晶体中自旋轨道耦合诱导自旋劈裂的对称性分类"
 type: "papers"
 created: "2026-09-29T18:51:43Z"
-updated: "2026-10-26T18:55:08Z"
+updated: "2026-10-31T11:48:52Z"
 tags: ["自旋轨道耦合", "自旋劈裂", "点群对称性", "Rashba", "Dresselhaus", "Weyl", "Ising", "非磁晶体", "表示理论"]
-related: ["Berry 曲率", "Berry曲率", "MnPS3", "Rashba效应", "arpes", "general-berry-mnps3-rashba-20260816", "光场调控自旋", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "高次谐波产生", "高次谐波产生(HHG)"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "MnPS3", "Rashba效应", "Yan", "arpes", "general-berry-mnps3-rashba-20260816", "光场调控自旋", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "高次谐波产生", "高次谐波产生(HHG)"]
 source_raw: "2026-2602.12396-symmetries-of-spin-splitting-induced-by-spin-orbit-coupling.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -77,10 +77,12 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[MnPS3]]
 - [[Rashba效应]]
+- [[Yan]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[光场调控自旋]]

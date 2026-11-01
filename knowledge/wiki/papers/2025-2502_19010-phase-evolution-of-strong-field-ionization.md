@@ -2,9 +2,9 @@
 title: "2025-2502_19010-phase-evolution-of-strong-field-ionization"
 type: "papers"
 created: "2026-08-29T11:38:03Z"
-updated: "2026-10-25T18:59:56Z"
+updated: "2026-10-31T11:44:30Z"
 tags: []
-related: ["2502.19010", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "quantum metric", "强场电离", "相位匹配", "瞬态吸收光谱", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
+related: ["2502.19010", "Berry", "Heide", "PLAN", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "quantum metric", "强场电离", "相位匹配", "瞬态吸收光谱", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-2502.19010-phase-evolution-of-strong-field-ionization.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -194,6 +194,9 @@ d(τ) = z_ION(τ)e^(iφ_ION) + z_E1(τ)e^(iφ_E1) + z_E2(τ)e^(iφ_E2)
 ## 关联概念
 
 - [[2502.19010]]
+- [[Berry]]
+- [[Heide]]
+- [[PLAN]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDSE]]

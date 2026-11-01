@@ -2,9 +2,9 @@
 title: "MnTe 的磁热效应：altermagnetic 态中的自旋轨道耦合诱导自旋极化"
 type: "papers"
 created: "2026-10-25T10:52:57Z"
-updated: "2026-10-26T10:57:42Z"
+updated: "2026-10-31T11:46:35Z"
 tags: ["MnTe", "磁热效应", "altermagnetism", "自旋轨道耦合", "自旋极化", "强场超快光学"]
-related: ["2510.02777", "Néel 温度", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "反铁磁序", "强场超快", "磁热响应", "自旋劈裂", "自旋轨道耦合", "超快磁动力学"]
+related: ["2510.02777", "Néel 温度", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性（altermagnetism）", "反常霍尔效应", "反铁磁序", "强场超快", "强场超快光学", "磁热响应", "自旋劈裂", "自旋轨道耦合", "超快磁动力学"]
 source_raw: "2025-2510.02777-magnetocaloric-effect-for-the-altermagnetic-candidate-mnte.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -172,9 +172,11 @@ merged_from: ["wiki/papers/2510.02777.md"]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[交变磁性（altermagnetism）]]
 - [[反常霍尔效应]]
 - [[反铁磁序]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[磁热响应]]
 - [[自旋劈裂]]
 - [[自旋轨道耦合]]

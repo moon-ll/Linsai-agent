@@ -2,9 +2,9 @@
 title: "High Harmonic Generation in Monolayer and Bilayer of Transition Metal Dichalcogenide"
 type: "papers"
 created: "2026-10-18T04:50:52Z"
-updated: "2026-10-26T04:56:53Z"
+updated: "2026-10-31T11:40:45Z"
 tags: ["HHG", "TMDC", "MoS2", "Berry-curvature", "valley", "tight-binding", "mid-IR", "strong-field"]
-related: ["2111.10986", "Berry 曲率", "TDDFT", "固体高次谐波", "圆二色性", "层间耦合", "强场超快", "强场超快光学", "拓扑绝缘体", "能谷电子学", "莫尔超晶格", "贝里相位", "过渡金属硫族化合物", "非线性光学", "高次谐波产生"]
+related: ["2111.10986", "Berry", "Berry 曲率", "Ghimire", "Ghimire 等人", "Han", "INDEX", "PLAN", "TDDFT", "Yoshikawa", "固体高次谐波", "圆二色性", "层间耦合", "强场超快", "强场超快光学", "拓扑绝缘体", "能谷电子学", "莫尔超晶格", "贝里相位", "过渡金属硫族化合物", "非线性光学", "高次谐波产生"]
 source_raw: "2021-2111.10986-high-harmonic-generation-in-monolayer-and-bilayer-of-transit.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -166,8 +166,15 @@ i ∂ρ̂(k,t)/∂t = [Ĥ(k,t), ρ̂(k,t)] − i[D̂₂, ρ̂(k,t)]
 ## 关联概念
 
 - [[2111.10986]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Ghimire]]
+- [[Ghimire 等人]]
+- [[Han]]
+- [[INDEX]]
+- [[PLAN]]
 - [[TDDFT]]
+- [[Yoshikawa]]
 - [[固体高次谐波]]
 - [[圆二色性]]
 - [[层间耦合]]

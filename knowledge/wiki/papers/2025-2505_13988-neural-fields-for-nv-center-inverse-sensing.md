@@ -2,9 +2,9 @@
 title: "2025-2505_13988-neural-fields-for-nv-center-inverse-sensing"
 type: "papers"
 created: "2026-09-26T22:09:25Z"
-updated: "2026-10-24T10:57:49Z"
+updated: "2026-10-31T11:45:12Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "量子几何", "量子几何反演"]
+related: ["Yan", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "量子几何", "量子几何反演"]
 source_raw: "2025-2505.13988-neural-fields-for-nv-center-inverse-sensing.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,8 +100,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Yan]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

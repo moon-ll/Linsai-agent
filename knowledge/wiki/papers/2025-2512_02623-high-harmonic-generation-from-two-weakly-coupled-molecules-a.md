@@ -2,9 +2,9 @@
 title: "弱耦合双分子的高次谐波产生：简单紧束缚模型"
 type: "papers"
 created: "2026-10-24T10:53:21Z"
-updated: "2026-10-24T10:58:51Z"
+updated: "2026-10-31T11:47:19Z"
 tags: ["高次谐波产生", "强场超快光学", "紧束缚模型", "弱耦合分子", "偏振依赖"]
-related: ["HHG偏振调控", "分子内与分子间耦合", "强场超快", "强场超快光学", "谐波峰级数", "高次谐波产生"]
+related: ["HHG偏振调控", "分子内与分子间耦合", "强场超快", "强场超快光学", "谐波峰级数", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.02623-high-harmonic-generation-from-two-weakly-coupled-molecules-a.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -100,16 +100,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-24T10:53:21Z
 - 证据范围：当前仅有标题、元数据及一句摘要级说明；未提供全文 PDF、正式摘要、方程、图表或定量结果。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG偏振调控]]
-- [[分子内与分子间耦合]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[谐波峰级数]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -120,3 +110,15 @@ review_status: "pending"
 **适用边界**：摘要级（页面明示仅一句说明）：紧束缚参数化/基组/驱动场未给；'峰值翻转'的具体定义与谐波范围未明；弱耦合的量化边界、双分子模型向分子晶体的外推、核运动与耗散处理均待全文。
 **代表作**：Wiechmann et al., High-harmonic generation from two weakly coupled molecules: a simple tight-binding model（arXiv:2512.02623, 2025）
 *方法卡回补 2026-10-24*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[HHG偏振调控]]
+- [[分子内与分子间耦合]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[谐波峰级数]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

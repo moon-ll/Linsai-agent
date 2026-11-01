@@ -2,9 +2,9 @@
 title: "2025-2608_16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli"
 type: "papers"
 created: "2026-09-27T03:30:29Z"
-updated: "2026-10-24T10:59:02Z"
+updated: "2026-10-31T11:47:42Z"
 tags: []
-related: ["Coherent phonon control beyond amplitude saturation in a sliding ferroelectric", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "量子几何"]
+related: ["Berry", "Coherent phonon control beyond amplitude saturation in a sliding ferroelectric", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2025-2608.16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,16 +139,6 @@ digest_level: "fulltext"
   - 实际全文：Kampakis, Rovai, Charalambides, Mourouzis, Hicks, "Proving the Utility of Large Language Models in Cybersecurity Simulations: A Comprehensive Examination", arXiv:2608.16422v1 [cs.CR], 2026-08-17/18
   - ⚠ frontmatter 的 title/abstract 与全文不符（串号），本笔记以实际全文内容为准；元数据未核实处按原样保留并标注
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Coherent phonon control beyond amplitude saturation in a sliding ferroelectric]]
-- [[MnPS3]]
-- [[general-berry-mnps3-rashba-20260816]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[量子几何]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -176,3 +166,16 @@ digest_level: "fulltext"
 **适用边界**：仅适用于固定仿真器 schema（NASim YAML）下的结构化配置自动生成，其 70% 有效率依赖静态 golden 样本池与 schema 稳定性，不可外推至物理光路/计算物理参数生成或开放域任务。
 **代表作**：Kampakis et al., arXiv:2608.16422 (cs.CR, 2026-08-18)
 *方法卡回补 2026-10-24*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[Coherent phonon control beyond amplitude saturation in a sliding ferroelectric]]
+- [[MnPS3]]
+- [[general-berry-mnps3-rashba-20260816]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

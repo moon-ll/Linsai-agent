@@ -2,9 +2,9 @@
 title: "2016-1604_03732-sub-cycle-control-of-terahertz-high-harmonic-generation-by-d"
 type: "papers"
 created: "2026-08-29T11:52:41Z"
-updated: "2026-10-25T18:57:06Z"
+updated: "2026-10-31T11:40:04Z"
 tags: []
-related: ["Berry 曲率", "孤立阿秒脉冲", "强场驱动", "范德华异质结", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规"]
+related: ["Berry", "Berry 曲率", "Ghimire", "孤立阿秒脉冲", "强场驱动", "范德华异质结", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规"]
 source_raw: "2016-1604.03732-sub-cycle-control-of-terahertz-high-harmonic-generation-by-d.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,7 +108,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Ghimire]]
 - [[孤立阿秒脉冲]]
 - [[强场驱动]]
 - [[范德华异质结]]

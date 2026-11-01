@@ -2,9 +2,9 @@
 title: "阿秒时钟中隧穿时间普适行为与势垒时间延迟的去耦"
 type: "papers"
 created: "2026-10-16T04:52:53Z"
-updated: "2026-10-24T04:56:53Z"
+updated: "2026-10-31T11:43:57Z"
 tags: ["attoclock", "tunneling-time", "strong-field-ionization", "attosecond", "barrier-time-delay", "deepxiv"]
-related: ["ADK理论", "Keldysh参数", "attoclock-角度偏移", "barrier-suppression-ionization", "streaking-类技术", "强场电离", "强场电离隧穿时间辩论", "强场超快", "隧穿时间"]
+related: ["ADK理论", "Aversa", "Keldysh参数", "attoclock-角度偏移", "barrier-suppression-ionization", "streaking-类技术", "强场电离", "强场电离隧穿时间辩论", "强场超快", "阿秒时钟", "隧穿时间"]
 source_raw: "2025-2402.14431-universal-behavior-of-tunneling-time-and-barrier-time-delay.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -69,6 +69,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[ADK理论]]
+- [[Aversa]]
 - [[Keldysh参数]]
 - [[attoclock-角度偏移]]
 - [[barrier-suppression-ionization]]
@@ -76,5 +77,6 @@ review_status: "pending"
 - [[强场电离]]
 - [[强场电离隧穿时间辩论]]
 - [[强场超快]]
+- [[阿秒时钟]]
 - [[隧穿时间]]
 <!-- /linsai-wikilinks -->

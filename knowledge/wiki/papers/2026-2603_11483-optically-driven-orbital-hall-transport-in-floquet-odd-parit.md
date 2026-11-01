@@ -2,9 +2,9 @@
 title: "2026-2603_11483-optically-driven-orbital-hall-transport-in-floquet-odd-parit"
 type: "papers"
 created: "2026-09-26T23:01:25Z"
-updated: "2026-10-26T10:58:19Z"
+updated: "2026-10-31T11:49:17Z"
 tags: []
-related: ["Berry 曲率", "arpes", "交变磁体", "光致拓扑相变", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何"]
+related: ["Berry", "Berry 曲率", "arpes", "交变磁体", "光致拓扑相变", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何"]
 source_raw: "2026-2603.11483-optically-driven-orbital-hall-transport-in-floquet-odd-parit.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,6 +105,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[交变磁体]]

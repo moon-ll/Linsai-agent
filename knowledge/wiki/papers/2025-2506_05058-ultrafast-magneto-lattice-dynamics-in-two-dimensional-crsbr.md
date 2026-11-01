@@ -2,9 +2,9 @@
 title: "强场太赫兹驱动二维 CrSBr 的超快磁—晶格动力学"
 type: "papers"
 created: "2026-10-30T10:51:12Z"
-updated: "2026-10-30T10:54:47Z"
+updated: "2026-10-31T11:45:23Z"
 tags: ["强场超快光学", "太赫兹", "CrSBr", "超快退磁", "磁—晶格耦合", "rt-TDDFT"]
-related: ["CrSb", "TDDFT", "二维磁性", "太赫兹场驱动", "实时时域密度泛函理论", "强场超快", "波形控制", "自旋—声子耦合", "超快退磁"]
+related: ["CrSb", "TDDFT", "二维磁性", "太赫兹场驱动", "实时时域密度泛函理论", "强场超快", "强场超快光学", "波形控制", "自旋—声子耦合", "超快退磁"]
 source_raw: "2025-2506.05058-ultrafast-magneto-lattice-dynamics-in-two-dimensional-crsbr.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -74,19 +74,6 @@ review_status: "pending"
 
 - 当前输入只有摘要级元
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[CrSb]]
-- [[TDDFT]]
-- [[二维磁性]]
-- [[太赫兹场驱动]]
-- [[实时时域密度泛函理论]]
-- [[强场超快]]
-- [[波形控制]]
-- [[自旋—声子耦合]]
-- [[超快退磁]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -104,3 +91,18 @@ review_status: "pending"
 **适用边界**：摘要级且正文截断：THz 频率/波形/偏振/强度如何重塑两阶段未给；215% 的归一化基准与符号约定未明；单层结论的多层/衬底/温度可迁移性未验证。
 **代表作**：Ultrafast magneto-lattice dynamics in two-dimensional CrSBr under strong THz driving, arXiv:2506.05058 (2025)
 *方法卡回补 2026-10-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[CrSb]]
+- [[TDDFT]]
+- [[二维磁性]]
+- [[太赫兹场驱动]]
+- [[实时时域密度泛函理论]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[波形控制]]
+- [[自旋—声子耦合]]
+- [[超快退磁]]
+<!-- /linsai-wikilinks -->

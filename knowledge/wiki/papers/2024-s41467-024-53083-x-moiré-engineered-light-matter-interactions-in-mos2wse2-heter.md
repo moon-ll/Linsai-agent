@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s41467-024-53083-x-moiré-engineered-light-matter-interactions-in-mos2wse2-heter"
 type: "papers"
 created: "2026-09-26T21:22:52Z"
-updated: "2026-09-27T04:58:14Z"
+updated: "2026-10-31T11:43:48Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "强场超快光学"]
 source_raw: "2024-s41467-024-53083-x-moiré-engineered-light-matter-interactions-in-mos2wse2-heter.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-024-53083"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -58,11 +54,6 @@ digest_level: "abstract"
   - 原始材料：2024-s41467-024-53083-x-moiré-engineered-light-matter-interactions-in-mos2wse2-heter.md
   - 蒸馏时间：2026-09-26T21:22:21Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +70,10 @@ digest_level: "abstract"
 **适用边界**：题录级 + 一句话结论（本页自注'高价值线索而非已核验精读'），寿命数值、局域化证据类型、Q 值、阈值功率密度、泵浦条件与测量波长均未给；寿命延长的参考基线（无局域样品/体相/裸激子辐射寿命）、阈值降低的对照（无 moiré 局域同腔样品/不同扭转角/无腔微片）未明；局域化是否引入更强无序/应变/电荷 puddle 涨落影响线宽与相干性未知；强场超快泵浦下是否仍保持可用寿命与局域化未验证；真实 moiré 俘获与非势阱相关发光增强的区分（偏振/时间分辨/近场光谱）未做。
 **代表作**：Moiré-engineered light-matter interactions in MoS₂/WSe₂ heterobilayers at room temperature（Nature Communications, s41467-024-53083-x, 2024）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

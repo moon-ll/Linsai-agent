@@ -2,9 +2,9 @@
 title: "25 W少周期2.2 µm OPCPA驱动的水窗软X射线源（100 kHz）"
 type: "papers"
 created: "2026-10-12T18:55:37Z"
-updated: "2026-10-25T18:57:19Z"
+updated: "2026-10-31T11:40:24Z"
 tags: ["OPCPA", "中红外驱动", "水窗软X射线", "高重频阿秒", "HHG", "少周期"]
-related: ["1910.03236", "CEP稳定", "COLTRIMS", "FROG", "RABBIT", "general-attosecond-streaking-20260822", "中红外OPCPA", "啁啾脉冲放大", "孤子自压缩", "孤立阿秒脉冲", "强场超快", "强场驱动", "水窗光谱学", "相位匹配", "载波包络相位", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生", "高重频阿秒光源"]
+related: ["1910.03236", "CEP稳定", "COLTRIMS", "FROG", "RABBIT", "general-attosecond-streaking-20260822", "中红外OPCPA", "啁啾脉冲放大", "孤子自压缩", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "水窗光谱学", "相位匹配", "载波包络相位", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）", "高重频阿秒光源"]
 source_raw: "2020-1910.03236-water-window-soft-x-ray-source-enabled-by-a-25-w-few-cycle-2.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -190,6 +190,7 @@ I have sufficient information to create the structured notes. Let me compile the
 - [[孤子自压缩]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[水窗光谱学]]
 - [[相位匹配]]
@@ -197,5 +198,6 @@ I have sufficient information to create the structured notes. Let me compile the
 - [[阿秒瞬态吸收]]
 - [[阿秒科学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 - [[高重频阿秒光源]]
 <!-- /linsai-wikilinks -->

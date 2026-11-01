@@ -2,9 +2,9 @@
 title: "2025-doi-10-1073-pnas-2405837122-instantaneous-response-and-quantum-geometry-of-insulators"
 type: "papers"
 created: "2026-09-26T22:38:27Z"
-updated: "2026-10-24T10:59:05Z"
+updated: "2026-10-31T11:47:51Z"
 tags: []
-related: ["quantum metric", "强场超快", "量子几何", "量子几何反演", "量子度规"]
+related: ["quantum metric", "强场超快", "强场超快光学", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2025-doi-10-1073-pnas-2405837122-instantaneous-response-and-quantum-geometry-of-insulators.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,6 +81,7 @@ digest_level: "abstract"
 
 - [[quantum metric]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[量子几何]]
 - [[量子几何反演]]
 - [[量子度规]]

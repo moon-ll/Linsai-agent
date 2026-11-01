@@ -2,9 +2,9 @@
 title: "Magnetization symmetry for the MnTe altermagnetic candidate：MnTe 候选反铁磁体的磁化对称性"
 type: "papers"
 created: "2026-10-25T10:51:59Z"
-updated: "2026-10-25T18:59:53Z"
+updated: "2026-10-31T11:44:25Z"
 tags: ["MnTe", "altermagnetism", "磁化对称性", "角依赖测量", "强场超快光学"]
-related: ["光磁调控", "强场磁化", "强场超快", "易轴占据", "磁各向异性", "超快光学响应"]
+related: ["光磁调控", "强场磁化", "强场超快", "强场超快光学", "易轴占据", "磁各向异性", "超快光学响应"]
 source_raw: "2025-2502.11876-magnetization-symmetry-for-the-mnte-altermagnetic-candidate.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -110,6 +110,7 @@ review_status: "pending"
 - [[光磁调控]]
 - [[强场磁化]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[易轴占据]]
 - [[磁各向异性]]
 - [[超快光学响应]]

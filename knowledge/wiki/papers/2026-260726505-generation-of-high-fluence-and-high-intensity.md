@@ -2,9 +2,9 @@
 title: "2026-260726505-generation-of-high-fluence-and-high-intensity"
 type: "papers"
 created: "2026-08-29T13:00:52Z"
-updated: "2026-10-27T18:55:51Z"
+updated: "2026-10-31T12:59:27Z"
 tags: []
-related: ["2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line", "2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard", "2505.06865", "2607.26505", "FROG", "圆二色性", "强场超快", "强场驱动", "波荡器", "电荷密度波", "相干控制", "自由电子激光", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "阿秒科学", "非线性光学"]
+related: ["2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line", "2026-2607_26505-generation-of-high-fluence-and-high-intensity-hard", "2505.06865", "2607.26505", "FROG", "Yan", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "波荡器", "电荷密度波", "相干控制", "自由电子激光", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "阿秒科学", "非线性光学"]
 source_raw: "2026-260726505-generation-of-high-fluence-and-high-intensity.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -360,8 +360,10 @@ Gap: 硬 X 射线区阿秒脉冲此前脉冲能量停留在几十 µJ 以下, �
 - [[2505.06865]]
 - [[2607.26505]]
 - [[FROG]]
+- [[Yan]]
 - [[圆二色性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[波荡器]]
 - [[电荷密度波]]

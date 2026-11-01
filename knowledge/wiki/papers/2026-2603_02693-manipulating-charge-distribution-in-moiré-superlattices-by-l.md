@@ -2,9 +2,9 @@
 title: "2026-2603_02693-manipulating-charge-distribution-in-moiré-superlattices-by-l"
 type: "papers"
 created: "2026-08-29T04:48:20Z"
-updated: "2026-10-25T19:02:50Z"
+updated: "2026-10-31T11:49:09Z"
 tags: []
-related: ["2603.02693", "Berry 曲率", "general-moire-strong-field-probe-20260726", "quantum metric", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "电荷密度波", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学"]
+related: ["2603.02693", "Berry", "Berry 曲率", "Wang", "general-moire-strong-field-probe-20260726", "quantum metric", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2603.02693-manipulating-charge-distribution-in-moiré-superlattices-by-l.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -181,12 +181,15 @@ merged_from: ["wiki/papers/2603.02693.md"]
 ## 关联概念
 
 - [[2603.02693]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Wang]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[quantum metric]]
 - [[反常霍尔效应]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[电荷密度波]]
 - [[莫尔超晶格]]

@@ -2,9 +2,9 @@
 title: "拓扑绝缘体中的角度依赖高次谐波产生"
 type: "papers"
 created: "2026-10-24T10:54:39Z"
-updated: "2026-10-25T18:57:56Z"
+updated: "2026-10-31T11:41:32Z"
 tags: ["拓扑绝缘体", "高次谐波产生", "强场超快光学", "角度依赖性"]
-related: ["强场超快", "拓扑物性探测", "拓扑绝缘体", "角度分辨测量", "谐波差分信号", "非线性光学", "非线性光学响应", "高次谐波产生"]
+related: ["强场超快", "强场超快光学", "拓扑物性探测", "拓扑绝缘体", "角度分辨测量", "谐波差分信号", "非线性光学", "非线性光学响应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-109.043102-angle-dependent-high-order-harmonic-generation-in-a-topologi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -81,6 +81,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场超快光学]]
 - [[拓扑物性探测]]
 - [[拓扑绝缘体]]
 - [[角度分辨测量]]
@@ -88,4 +89,5 @@ review_status: "pending"
 - [[非线性光学]]
 - [[非线性光学响应]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

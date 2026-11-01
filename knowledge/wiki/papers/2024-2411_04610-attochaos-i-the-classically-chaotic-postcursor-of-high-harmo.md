@@ -2,9 +2,9 @@
 title: "Attochaos I：高次谐波产生中的经典混沌后效"
 type: "papers"
 created: "2026-10-21T18:52:08Z"
-updated: "2026-10-21T18:54:57Z"
+updated: "2026-10-31T11:43:23Z"
 tags: ["高次谐波产生", "强场超快光学", "经典混沌", "三步模型", "库仑势"]
-related: ["HHG光谱", "三步模型", "半经典动力学", "强场光场调控", "强场超快", "混沌诊断", "高次谐波产生"]
+related: ["HHG光谱", "三步模型", "半经典动力学", "强场光场调控", "强场超快", "强场超快光学", "混沌诊断", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2411.04610-attochaos-i-the-classically-chaotic-postcursor-of-high-harmo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -84,17 +84,6 @@ review_status: "pending"
 5. **标题中的“Attochaos”不应被直接视为阿秒实验测量。**  
    现有材料没有提供时间分辨测量、阿秒脉冲或直接
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG光谱]]
-- [[三步模型]]
-- [[半经典动力学]]
-- [[强场光场调控]]
-- [[强场超快]]
-- [[混沌诊断]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +94,17 @@ review_status: "pending"
 **适用边界**：摘要级：Lyapunov 指数/混沌判据/轨迹统计等诊断量、混沌对谱形影响的方向与幅度均未给出；库仑势为理想化假设（多电子/短波修正稳健性待核）；经典混沌到量子光谱的映射需处理轨迹相干性；'Attochaos'不等于已有阿秒测量。
 **代表作**：Attochaos I: the classically chaotic postcursor of high harmonic generation（arXiv:2411.04610, 2024）
 *方法卡回补 2026-10-21*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[HHG光谱]]
+- [[三步模型]]
+- [[半经典动力学]]
+- [[强场光场调控]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[混沌诊断]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

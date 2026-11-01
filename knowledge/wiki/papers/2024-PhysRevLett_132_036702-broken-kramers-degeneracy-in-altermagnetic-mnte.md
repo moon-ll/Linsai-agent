@@ -2,9 +2,9 @@
 title: "2024-PhysRevLett_132_036702-broken-kramers-degeneracy-in-altermagnetic-mnte"
 type: "papers"
 created: "2026-09-26T13:31:22Z"
-updated: "2026-10-26T10:56:59Z"
+updated: "2026-10-31T11:43:40Z"
 tags: []
-related: ["CrSb", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "时间反演对称性破缺", "自旋劈裂", "自由电子激光"]
+related: ["CrSb", "arpes", "general-new-idea-20260822", "交变磁体", "交变磁性（altermagnetism）", "强场超快", "时间反演对称性破缺", "自旋劈裂", "自由电子激光"]
 source_raw: "2024-PhysRevLett.132.036702-broken-kramers-degeneracy-in-altermagnetic-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,6 +83,7 @@ digest_level: "abstract"
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
+- [[交变磁性（altermagnetism）]]
 - [[强场超快]]
 - [[时间反演对称性破缺]]
 - [[自旋劈裂]]

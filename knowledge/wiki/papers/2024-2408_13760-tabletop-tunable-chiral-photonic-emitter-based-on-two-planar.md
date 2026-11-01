@@ -2,9 +2,9 @@
 title: "Tabletop Tunable Chiral Photonic Emitter Based on Two Planar Weyl Semimetals via High Harmonic Generation — 论文精读笔记"
 type: "papers"
 created: "2026-10-18T18:50:59Z"
-updated: "2026-10-26T04:57:15Z"
+updated: "2026-10-31T11:42:54Z"
 tags: ["HHG", "Weyl半金属", "手性光子学", "强场超快", "太赫兹", "桌面光源"]
-related: ["Weyl semimetal", "可调谐光源", "固体HHG", "圆二色性", "强场超快", "手性光发射", "拓扑半金属光学响应", "相位匹配", "高次谐波产生"]
+related: ["PLAN", "Weyl semimetal", "general-ssh-weyl-20260920", "可调谐光源", "固体HHG", "圆二色性", "强场超快", "强场超快光学", "手性光发射", "拓扑半金属光学响应", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2408.13760-tabletop-tunable-chiral-photonic-emitter-based-on-two-planar.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -77,13 +77,17 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[PLAN]]
 - [[Weyl semimetal]]
+- [[general-ssh-weyl-20260920]]
 - [[可调谐光源]]
 - [[固体HHG]]
 - [[圆二色性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[手性光发射]]
 - [[拓扑半金属光学响应]]
 - [[相位匹配]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

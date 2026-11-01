@@ -2,9 +2,9 @@
 title: "Excitonic effects on high-harmonic generation in Mott insulators"
 type: "papers"
 created: "2026-10-26T18:51:20Z"
-updated: "2026-10-26T18:54:39Z"
+updated: "2026-10-31T11:40:54Z"
 tags: ["强场超快光学", "高次谐波产生", "莫特绝缘体", "激子", "Stark振荡"]
-related: ["HHG", "强关联体系", "强关联多体动力学", "强场电离", "强场超快", "强场驱动", "束缚态效应", "林赛的研究方向", "激子效应", "相干控制", "高次谐波产生"]
+related: ["HHG", "强关联体系", "强关联多体动力学", "强场电离", "强场超快", "强场超快光学", "强场驱动", "束缚态效应", "林赛的研究方向", "激子效应", "相干控制", "高次谐波产生"]
 source_raw: "2022-2205.06390-excitonic-effects-on-high-harmonic-generation-in-mott-insula.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -77,21 +77,6 @@ review_status: "pending"
 - 论文：Y. Murakami 等，*Excitonic effects on high-harmonic generation in Mott insulators*，2022，arXiv:2205.06390
 - 蒸馏时间：2026-10-26T18:51:20Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG]]
-- [[强关联体系]]
-- [[强关联多体动力学]]
-- [[强场电离]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[束缚态效应]]
-- [[林赛的研究方向]]
-- [[激子效应]]
-- [[相干控制]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -102,3 +87,20 @@ review_status: "pending"
 **适用边界**：摘要级：模型参数/脉冲条件/谐波范围/数值收敛未给；'直接证据'限于模型计算非实验观测；两种结构是否同一微观机制待对照计算；一维模型向真实材料（多维/有限温/耗散）可迁移性未建立（无 PDF）。
 **代表作**：Y. Murakami et al., Excitonic effects on high-harmonic generation in Mott insulators, arXiv:2205.06390 (2022)
 *方法卡回补 2026-10-26*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[HHG]]
+- [[强关联体系]]
+- [[强关联多体动力学]]
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[束缚态效应]]
+- [[林赛的研究方向]]
+- [[激子效应]]
+- [[相干控制]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

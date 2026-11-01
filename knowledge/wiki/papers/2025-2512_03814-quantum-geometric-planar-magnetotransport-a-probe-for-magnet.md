@@ -2,9 +2,9 @@
 title: "量子几何平面磁输运：交替磁体磁几何的探测手段"
 type: "papers"
 created: "2026-10-15T18:50:51Z"
-updated: "2026-10-24T10:58:51Z"
+updated: "2026-10-31T11:47:21Z"
 tags: ["交替磁体", "量子几何输运", "平面磁电阻", "非互易响应", "对称性破缺", "面内磁场"]
-related: ["CnT-symmetry", "altermagnet", "general-quantum-geometry-inversion-20260726", "nonreciprocal-transport", "planar-magnetoresistance", "pump-probe", "quantum metric", "quantum-geometry-inversion", "强场超快", "量子几何", "量子度规"]
+related: ["Berry", "CnT-symmetry", "PLAN", "altermagnet", "general-quantum-geometry-inversion-20260726", "nonreciprocal-transport", "planar-magnetoresistance", "pump-probe", "quantum metric", "quantum-geometry-inversion", "强场超快", "强场超快光学", "量子几何", "量子度规"]
 source_raw: "2025-2512.03814-quantum-geometric-planar-magnetotransport-a-probe-for-magnet.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -66,7 +66,9 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[CnT-symmetry]]
+- [[PLAN]]
 - [[altermagnet]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[nonreciprocal-transport]]
@@ -75,6 +77,7 @@ review_status: "pending"
 - [[quantum metric]]
 - [[quantum-geometry-inversion]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

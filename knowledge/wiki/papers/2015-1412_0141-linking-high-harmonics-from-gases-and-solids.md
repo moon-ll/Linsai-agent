@@ -2,9 +2,9 @@
 title: "Linking high harmonics from gases and solids"
 type: "papers"
 created: "2026-10-03T04:50:36Z"
-updated: "2026-10-24T10:55:28Z"
+updated: "2026-10-31T11:40:01Z"
 tags: ["HHG", "强场超快", "固体高次谐波", "气体高次谐波", "统一描述", "Vampa", "Corkum"]
-related: ["Berry 曲率", "Corkum", "MoS2谐波", "general-mos2-20260905", "三步模型", "固体HHG机制", "强场超快", "强场近似", "气体HHG半经典三步模型", "能带结构与谐波发射"]
+related: ["Berry", "Berry 曲率", "Corkum", "Ghimire", "MoS2谐波", "Vampa", "Vampa 等", "general-mos2-20260905", "三步模型", "固体HHG机制", "强场超快", "强场近似", "气体HHG半经典三步模型", "能带结构与谐波发射"]
 source_raw: "2015-1412.0141-linking-high-harmonics-from-gases-and-solids.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -74,9 +74,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Corkum]]
+- [[Ghimire]]
 - [[MoS2谐波]]
+- [[Vampa]]
+- [[Vampa 等]]
 - [[general-mos2-20260905]]
 - [[三步模型]]
 - [[固体HHG机制]]

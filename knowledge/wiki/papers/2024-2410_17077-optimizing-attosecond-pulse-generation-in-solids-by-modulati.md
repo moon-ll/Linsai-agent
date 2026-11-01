@@ -2,9 +2,9 @@
 title: "单色激光场调控固体电子动力学以优化阿秒脉冲产生"
 type: "papers"
 created: "2026-10-29T10:52:53Z"
-updated: "2026-10-30T04:55:29Z"
+updated: "2026-10-31T11:43:16Z"
 tags: ["固态高次谐波", "阿秒脉冲", "矢势调控", "hBN", "二维材料"]
-related: ["2410.17077", "MnPS3", "TDDFT", "固态高次谐波", "强场超快", "强场超快光学", "强场驱动", "电子动力学调控", "矢量势", "脉冲压缩", "载波包络相位", "载波频率控制", "阿秒科学", "高次谐波产生"]
+related: ["2410.17077", "Berry", "Han", "MnPS3", "TDDFT", "固态高次谐波", "强场超快", "强场超快光学", "强场驱动", "电子动力学调控", "矢量势", "脉冲压缩", "载波包络相位", "载波频率控制", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2410.17077-optimizing-attosecond-pulse-generation-in-solids-by-modulati.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -182,6 +182,8 @@ Xinyuan Zhang, Shiqi Hu, Mengxue Guan, Sheng Meng（2024-10-22，v2 2025-02-24�
 ## 关联概念
 
 - [[2410.17077]]
+- [[Berry]]
+- [[Han]]
 - [[MnPS3]]
 - [[TDDFT]]
 - [[固态高次谐波]]
@@ -195,4 +197,5 @@ Xinyuan Zhang, Shiqi Hu, Mengxue Guan, Sheng Meng（2024-10-22，v2 2025-02-24�
 - [[载波频率控制]]
 - [[阿秒科学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

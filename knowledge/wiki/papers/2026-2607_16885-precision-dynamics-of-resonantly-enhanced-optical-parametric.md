@@ -2,9 +2,9 @@
 title: "Precision dynamics of resonantly enhanced optical parametric amplifiers —— 论文精读笔记"
 type: "papers"
 created: "2026-09-28T04:54:07Z"
-updated: "2026-10-26T10:58:55Z"
+updated: "2026-10-31T13:01:34Z"
 tags: ["腔增强OPO", "光学参量放大", "压缩光", "精密动力学", "引力波", "强场超快"]
-related: ["BSV-driven HHG", "general-bsv-driven-hhg-quantum-20260726", "光学参量振荡器(OPO)", "压缩态", "压缩态光场", "强场超快", "相位匹配", "腔增强技术", "自由光谱区"]
+related: ["BSV-driven HHG", "Han", "general-bsv-driven-hhg-quantum-20260726", "光学参量振荡器(OPO)", "压缩态", "压缩态光场", "强场超快", "相位匹配", "腔增强技术", "自由光谱区"]
 source_raw: "2026-2607.16885-precision-dynamics-of-resonantly-enhanced-optical-parametric.md"
 growth_stage: "seedling"
 confidence: 0.45
@@ -83,6 +83,7 @@ LIGO 要求压缩光在音频带（10 Hz – 10 kHz）噪声抑制达到十几 d
 ## 关联概念
 
 - [[BSV-driven HHG]]
+- [[Han]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[光学参量振荡器(OPO)]]
 - [[压缩态]]

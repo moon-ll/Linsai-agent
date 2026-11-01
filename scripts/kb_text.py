@@ -60,6 +60,44 @@ _STOPWORDS: Set[str] = {
 _FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.DOTALL)
 
 
+def _parse_list_value(inner: str) -> List[str]:
+    """解析 frontmatter 行内数组的值（v7.2.75）。
+
+    背景（BUG-37）：原实现用 `inner.split(",")` 切分，**引号内的逗号也被切**。
+    形如 `related: ["固体高次谐波辐射的理论分析 (Vampa et al., PRL 2014)"]`
+    被切成 2 项 `'固体高次谐波辐射的理论分析 (Vampa et al.'` + `'PRL 2014)'`，
+    写回时 `build_frontmatter` 再拼回去就变成两个独立标签
+    （`"固体高次谐波辐射的理论分析 (Vampa et al."` + `"PRL 2014)"`）——
+    **每次 save_wiki_page 都永久切割一次**，且 `discover_related` 的
+    「related 已含该标题」判定永远不成立 → kb_linker 反复尝试补同一条边
+    → 补边不收敛。
+
+    改为：先按引号边界切分，只有引号外的逗号才是分隔符。
+    """
+    items: List[str] = []
+    buf = ""
+    quote = ""
+    for ch in inner:
+        if quote:
+            if ch == quote:
+                quote = ""
+            buf += ch
+            continue
+        if ch in ('"', "'"):
+            quote = ch
+            buf += ch
+            continue
+        if ch == ",":
+            if buf.strip():
+                items.append(buf.strip().strip('"').strip("'"))
+            buf = ""
+            continue
+        buf += ch
+    if buf.strip():
+        items.append(buf.strip().strip('"').strip("'"))
+    return items
+
+
 def parse_frontmatter(text: str) -> Tuple[Dict[str, Any], str]:
     """解析 Markdown 文件的 YAML frontmatter。
 
@@ -83,8 +121,7 @@ def parse_frontmatter(text: str) -> Tuple[Dict[str, Any], str]:
             # 简单类型推断
             if val.startswith("[") and val.endswith("]"):
                 # 数组：["a", "b"] 或 [a, b]
-                inner = val[1:-1]
-                meta[key] = [x.strip().strip('"').strip("'") for x in inner.split(",") if x.strip()]
+                meta[key] = _parse_list_value(val[1:-1])
             elif val.lower() in ("true", "false"):
                 meta[key] = val.lower() == "true"
             elif re.match(r"^\d+\.\d+$", val):

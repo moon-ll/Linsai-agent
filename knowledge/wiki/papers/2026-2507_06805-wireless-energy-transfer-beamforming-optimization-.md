@@ -2,9 +2,9 @@
 title: "2026-2507_06805-wireless-energy-transfer-beamforming-optimization-"
 type: "papers"
 created: "2026-09-26T04:53:19Z"
-updated: "2026-10-27T18:55:34Z"
+updated: "2026-10-31T11:48:23Z"
 tags: []
-related: ["2025-250706805-wireless-energy-transfer-beamforming-optimiza", "光波电子学", "强场超快", "强场驱动", "量子几何"]
+related: ["2025-250706805-wireless-energy-transfer-beamforming-optimiza", "光波电子学", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2026-2507.06805-wireless-energy-transfer-beamforming-optimization-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -210,6 +210,7 @@ merged_from: ["wiki/papers/2025-250706805-wireless-energy-transfer-beamforming-o
 - [[2025-250706805-wireless-energy-transfer-beamforming-optimiza]]
 - [[光波电子学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

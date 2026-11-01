@@ -2,9 +2,9 @@
 title: "2025-2509_17043-direct-measurement-of-the-quantum-geometric-tensor-in-pseudo"
 type: "papers"
 created: "2026-09-26T11:06:28Z"
-updated: "2026-10-24T10:58:25Z"
+updated: "2026-10-31T11:46:26Z"
 tags: []
-related: ["2509.17043", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "非线性霍尔效应"]
+related: ["2509.17043", "Berry", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2509.17043-direct-measurement-of-the-quantum-geometric-tensor-in-pseudo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,6 +90,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2509.17043]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场驱动]]

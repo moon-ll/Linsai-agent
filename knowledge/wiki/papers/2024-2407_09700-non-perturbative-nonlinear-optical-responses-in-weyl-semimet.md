@@ -2,9 +2,9 @@
 title: "Non-perturbative nonlinear optical responses in Weyl semimetals"
 type: "papers"
 created: "2026-10-18T18:51:37Z"
-updated: "2026-10-26T04:57:10Z"
+updated: "2026-10-31T11:42:38Z"
 tags: ["Weyl半金属", "高次谐波产生", "非微扰非线性光学", "强场超快", "type-II Weyl", "能带倾斜", "能带劈裂"]
-related: ["TDSE", "Weyl semimetal", "Weyl半金属", "type-II Weyl半金属", "三步模型", "偶次谐波", "反演对称性破缺", "强场超快", "能带工程", "非微扰HHG", "非线性光学", "高次谐波产生"]
+related: ["TDSE", "Weyl semimetal", "Weyl半金属", "general-ssh-weyl-20260920", "type-II Weyl半金属", "三步模型", "偶次谐波", "反演对称性破缺", "强场超快", "强场超快光学", "能带工程", "非微扰HHG", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.09700-non-perturbative-nonlinear-optical-responses-in-weyl-semimet.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,13 +59,16 @@ review_status: "pending"
 - [[TDSE]]
 - [[Weyl semimetal]]
 - [[Weyl半金属]]
+- [[general-ssh-weyl-20260920]]
 - [[type-II Weyl半金属]]
 - [[三步模型]]
 - [[偶次谐波]]
 - [[反演对称性破缺]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[能带工程]]
 - [[非微扰HHG]]
 - [[非线性光学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

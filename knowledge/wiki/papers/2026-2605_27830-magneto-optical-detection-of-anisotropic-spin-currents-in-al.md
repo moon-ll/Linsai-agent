@@ -2,9 +2,9 @@
 title: "2026-2605_27830-magneto-optical-detection-of-anisotropic-spin-currents-in-al"
 type: "papers"
 created: "2026-08-29T06:50:26Z"
-updated: "2026-10-26T10:58:36Z"
+updated: "2026-10-31T11:50:25Z"
 tags: []
-related: ["2605.27830", "Berry曲率", "CrSb", "Kubo公式", "Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2", "arpes", "general-new-idea-20260822", "二次谐波产生", "交变磁体", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "自旋劈裂", "自旋泵浦", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2605.27830", "Berry", "Berry曲率", "CrSb", "Han", "Kubo公式", "Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2", "Yan", "arpes", "general-new-idea-20260822", "二次谐波产生", "交变磁体", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "自旋泵浦", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.27830-magneto-optical-detection-of-anisotropic-spin-currents-in-al.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -172,10 +172,13 @@ merged_from: ["wiki/papers/2605.27830.md"]
 ## 关联概念
 
 - [[2605.27830]]
+- [[Berry]]
 - [[Berry曲率]]
 - [[CrSb]]
+- [[Han]]
 - [[Kubo公式]]
 - [[Magneto-Optical Detection of Anisotropic Spin Currents in Altermagnetic RuO2]]
+- [[Yan]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[二次谐波产生]]
@@ -184,6 +187,7 @@ merged_from: ["wiki/papers/2605.27830.md"]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[自旋泵浦]]

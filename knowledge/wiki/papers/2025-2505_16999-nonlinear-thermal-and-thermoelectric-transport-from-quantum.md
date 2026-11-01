@@ -2,9 +2,9 @@
 title: "量子几何驱动的非线性热与热电输运"
 type: "papers"
 created: "2026-10-03T10:54:10Z"
-updated: "2026-10-24T10:57:50Z"
+updated: "2026-10-31T11:45:15Z"
 tags: ["量子几何", "非线性输运", "Berry曲率偶极", "量子度量偶极", "热电响应", "过渡金属硫族化合物", "拓扑半金属", "NSFC-强场超快"]
-related: ["2505.16999", "Berry curvature dipole", "Berry 曲率", "TMD", "general-quantum-geometry-inversion-20260726", "nonlinear Hall effect", "nonlinear thermoelectric", "quantum metric", "quantum metric dipole", "topological semimetal", "强场电离", "强场超快", "强场驱动", "电荷密度波", "相干声子", "超快光泵浦", "量子几何", "量子几何反演", "量子几何张量", "非线性霍尔效应"]
+related: ["2505.16999", "Berry", "Berry curvature dipole", "Berry 曲率", "TMD", "general-quantum-geometry-inversion-20260726", "nonlinear Hall effect", "nonlinear thermoelectric", "quantum metric", "quantum metric dipole", "topological semimetal", "强场电离", "强场超快", "强场驱动", "电荷密度波", "相干声子", "超快光泵浦", "量子几何", "量子几何反演", "量子几何张量", "非线性霍尔效应"]
 source_raw: "2025-2505.16999-nonlinear-thermal-and-thermoelectric-transport-from-quantum.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -104,6 +104,7 @@ merged_from: ["wiki/papers/2505.16999.md"]
 ## 关联概念
 
 - [[2505.16999]]
+- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
 - [[TMD]]

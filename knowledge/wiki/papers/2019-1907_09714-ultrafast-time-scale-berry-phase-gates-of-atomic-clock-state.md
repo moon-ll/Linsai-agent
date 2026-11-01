@@ -2,9 +2,9 @@
 title: "2019-1907_09714-ultrafast-time-scale-berry-phase-gates-of-atomic-clock-state"
 type: "papers"
 created: "2026-08-29T10:08:28Z"
-updated: "2026-10-25T18:57:15Z"
+updated: "2026-10-31T11:40:19Z"
 tags: []
-related: ["quantum metric", "强场超快", "强场驱动", "莫尔超晶格", "贝里相位", "载波包络相位", "量子几何", "高次谐波产生"]
+related: ["Berry", "quantum metric", "强场超快", "强场驱动", "莫尔超晶格", "贝里相位", "载波包络相位", "量子几何", "高次谐波产生"]
 source_raw: "2019-1907.09714-ultrafast-time-scale-berry-phase-gates-of-atomic-clock-state.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -145,6 +145,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[quantum metric]]
 - [[强场超快]]
 - [[强场驱动]]

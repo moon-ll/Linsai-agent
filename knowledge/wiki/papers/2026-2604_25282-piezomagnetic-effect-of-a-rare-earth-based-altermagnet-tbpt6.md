@@ -2,9 +2,9 @@
 title: "2026-2604_25282-piezomagnetic-effect-of-a-rare-earth-based-altermagnet-tbpt6"
 type: "papers"
 created: "2026-09-26T11:19:12Z"
-updated: "2026-10-26T10:58:28Z"
+updated: "2026-10-31T11:50:01Z"
 tags: []
-related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
+related: ["Berry", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2026-2604.25282-piezomagnetic-effect-of-a-rare-earth-based-altermagnet-tbpt6.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,6 +96,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]

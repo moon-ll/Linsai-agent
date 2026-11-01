@@ -2,9 +2,9 @@
 title: "Magic-Angle Graphene Superlattices 中的非常规超导（1802.00652）"
 type: "papers"
 created: "2026-10-20T18:52:36Z"
-updated: "2026-10-24T04:55:18Z"
+updated: "2026-10-31T11:40:10Z"
 tags: ["moiré", "magic-angle-TBG", "unconventional-SC", "强关联", "强场超快"]
-related: ["moiré-strong-field-probe", "强场超快", "强场驱动", "扭曲双层石墨烯", "非常规超导"]
+related: ["moiré-strong-field-probe", "强场超快", "强场超快光学", "强场驱动", "扭曲双层石墨烯", "非常规超导"]
 source_raw: "2018-1802.00652-unconventional-superconductivity-in-magic-angle-graphene-sup.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -82,6 +82,7 @@ review_status: "pending"
 
 - [[moiré-strong-field-probe]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[扭曲双层石墨烯]]
 - [[非常规超导]]

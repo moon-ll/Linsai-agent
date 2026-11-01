@@ -2,9 +2,9 @@
 title: "量子技术中的量子最优控制：欧洲研究现状、愿景与路线图"
 type: "papers"
 created: "2026-10-23T18:52:17Z"
-updated: "2026-10-23T18:55:53Z"
+updated: "2026-10-31T11:40:56Z"
 tags: ["量子最优控制", "开放量子系统", "量子技术路线图", "强场超快光学"]
-related: ["BSV-driven HHG", "开放量子系统", "强场超快", "强场超快光学", "量子最优控制", "高次谐波产生"]
+related: ["BSV-driven HHG", "Han", "开放量子系统", "强场超快", "强场超快光学", "量子最优控制", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2205.12110-quantum-optimal-control-in-quantum-technologies-strategic-re.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -84,16 +84,6 @@ review_status: "pending"
 - 原始材料：2022-2205.12110-quantum-optimal-control-in-quantum-technologies-strategic-re.md
 - 论文：*Quantum optimal control in quantum technologies. Strategic report on current
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[BSV-driven HHG]]
-- [[开放量子系统]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[量子最优控制]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -104,3 +94,16 @@ review_status: "pending"
 **适用边界**：战略报告（非单一算法/实验论文）：无具体算法/平台/数值指标可提取；经典波形优化与量子最优控制不能简单等同（后者涉及态空间/过程保真度/纠缠资源）；可执行性需检查路线图是否分解为可验证里程碑。
 **代表作**：Quantum optimal control in quantum technologies: Strategic report on current status, visions and goals（arXiv:2205.12110, 2022）
 *方法卡回补 2026-10-23*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[BSV-driven HHG]]
+- [[Han]]
+- [[开放量子系统]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[量子最优控制]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

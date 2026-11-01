@@ -2,9 +2,9 @@
 title: "2026-2602_20862-efficient-two-color-floquet-control-of-the-rkky-interaction"
 type: "papers"
 created: "2026-09-27T02:03:33Z"
-updated: "2026-10-26T10:58:13Z"
+updated: "2026-10-31T11:49:01Z"
 tags: []
-related: ["2503.21698", "2602.20862", "Berry 曲率", "Efficient two-color Floquet control of the RKKY interaction in altermagnets", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
+related: ["2503.21698", "2602.20862", "Berry", "Berry 曲率", "Efficient two-color Floquet control of the RKKY interaction in altermagnets", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2602.20862-efficient-two-color-floquet-control-of-the-rkky-interaction.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,6 +144,7 @@ RKKY相互作用决定磁性杂质的间接耦合，是限制qubit、自旋电�
 
 - [[2503.21698]]
 - [[2602.20862]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Efficient two-color Floquet control of the RKKY interaction in altermagnets]]
 - [[MnPS3]]

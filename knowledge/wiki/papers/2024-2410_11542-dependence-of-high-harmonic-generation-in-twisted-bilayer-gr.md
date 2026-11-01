@@ -2,9 +2,9 @@
 title: "扭曲双层石墨烯中高次谐波产生的激光椭圆率依赖"
 type: "papers"
 created: "2026-10-04T10:52:02Z"
-updated: "2026-10-26T10:56:51Z"
+updated: "2026-10-31T11:43:14Z"
 tags: ["高次谐波产生", "扭曲双层石墨烯", "椭圆率依赖", "高次谐波光谱学", "堆垛构型", "强场超快"]
-related: ["2410.11542", "2604.11984", "Berry 曲率", "Berry曲率", "TDDFT", "ellipticity-resolved HHG", "general-mos2-20260905", "moiré平带", "stack-fault identification", "twisted bilayer graphene", "压缩态", "固体高次谐波", "层间耦合", "强场固体HHG", "强场超快", "载波包络相位", "高次谐波产生"]
+related: ["2410.11542", "2604.11984", "Berry", "Berry 曲率", "Berry曲率", "TDDFT", "ellipticity-resolved HHG", "general-mos2-20260905", "moiré平带", "stack-fault identification", "twisted bilayer graphene", "压缩态", "固体高次谐波", "层间耦合", "强场固体HHG", "强场超快", "载波包络相位", "高次谐波产生"]
 source_raw: "2024-2410.11542-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md"
 growth_stage: "complete"
 confidence: 0.6
@@ -126,6 +126,7 @@ merged_from: ["wiki/papers/2410.11542.md"]
 
 - [[2410.11542]]
 - [[2604.11984]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[TDDFT]]

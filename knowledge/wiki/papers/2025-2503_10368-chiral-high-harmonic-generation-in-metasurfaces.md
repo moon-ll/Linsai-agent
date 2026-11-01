@@ -2,9 +2,9 @@
 title: "超表面中的手性高次谐波产生"
 type: "papers"
 created: "2026-10-28T04:54:00Z"
-updated: "2026-10-28T04:56:12Z"
+updated: "2026-10-31T11:44:42Z"
 tags: ["手性高次谐波", "超表面", "强场超快光学", "阿秒光学", "极紫外"]
-related: ["固态高次谐波", "固态高次谐波源", "强场时序控制", "强场超快", "手性极紫外", "纳米谐振器阵列", "高次谐波产生"]
+related: ["固态高次谐波", "固态高次谐波源", "强场时序控制", "强场超快", "强场超快光学", "手性极紫外", "纳米谐振器阵列", "高次谐波产生"]
 source_raw: "2025-2503.10368-chiral-high-harmonic-generation-in-metasurfaces.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -129,17 +129,6 @@ review_status: "pending"
 - 蒸馏时间：2026-10-28T04:54:00Z
 - 证据边界：当前仅有摘要级元数据，机制与定量结论待全文核验。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[固态高次谐波]]
-- [[固态高次谐波源]]
-- [[强场时序控制]]
-- [[强场超快]]
-- [[手性极紫外]]
-- [[纳米谐振器阵列]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -165,3 +154,16 @@ review_status: "pending"
 **适用边界**：适用于纳米结构固态谐波源与手性极紫外/阿秒方向的平台与机制调研；因现有材料仅摘要级、缺少谐波阶数、转换效率、手性指标与时间域表征数据，不可用于具体时序提取方案论证或定量性能对比。
 **代表作**：Piyush Jangid, Maria Antonietta Vincenti, Luca Carletti, Anton Rudenko, Yuri Kivshar, Sergey Kruk, "Chiral high-harmonic generation in metasurfaces" (2025), arXiv:2503.10368
 *方法卡回补 2026-10-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[固态高次谐波]]
+- [[固态高次谐波源]]
+- [[强场时序控制]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[手性极紫外]]
+- [[纳米谐振器阵列]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

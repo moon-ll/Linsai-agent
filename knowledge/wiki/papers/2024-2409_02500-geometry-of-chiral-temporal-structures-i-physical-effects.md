@@ -2,9 +2,9 @@
 title: "2024-2409_02500-geometry-of-chiral-temporal-structures-i-physical-effects"
 type: "papers"
 created: "2026-09-26T22:15:03Z"
-updated: "2026-10-25T18:58:49Z"
+updated: "2026-10-31T11:42:57Z"
 tags: []
-related: ["Berry 曲率", "TDSE", "pump-probe", "强场超快", "瞬态量子相位", "量子几何"]
+related: ["Berry", "Berry 曲率", "TDSE", "pump-probe", "强场超快", "瞬态量子相位", "量子几何"]
 source_raw: "2024-2409.02500-geometry-of-chiral-temporal-structures-i-physical-effects.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -116,6 +116,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[TDSE]]
 - [[pump-probe]]

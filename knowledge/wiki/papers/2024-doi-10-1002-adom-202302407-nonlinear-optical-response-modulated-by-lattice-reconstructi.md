@@ -2,9 +2,9 @@
 title: "小角扭转双层MoS₂中晶格重建调制非线性光学响应"
 type: "papers"
 created: "2026-10-01T04:59:35Z"
-updated: "2026-10-25T18:59:25Z"
+updated: "2026-10-31T11:43:43Z"
 tags: ["非线性光学", "SHG", "扭转双层", "MoS2", "晶格重建", "带嵌套", "激子"]
-related: ["arpes", "二次谐波产生", "光致相变", "固态高次谐波", "强场超快", "强场超快光学", "强场驱动", "范德华异质结", "莫尔超晶格", "非线性光学", "高次谐波产生"]
+related: ["arpes", "二次谐波产生", "光致相变", "固态高次谐波", "强场超快", "强场超快光学", "强场驱动", "范德华异质结", "莫尔超晶格", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-doi-10-1002-adom-202302407-nonlinear-optical-response-modulated-by-lattice-reconstructi.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -89,4 +89,5 @@ review_status: "pending"
 - [[莫尔超晶格]]
 - [[非线性光学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

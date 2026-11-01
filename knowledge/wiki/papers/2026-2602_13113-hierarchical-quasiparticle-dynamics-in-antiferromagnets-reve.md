@@ -2,9 +2,9 @@
 title: "2026-2602_13113-hierarchical-quasiparticle-dynamics-in-antiferromagnets-reve"
 type: "papers"
 created: "2026-09-25T21:38:27Z"
-updated: "2026-10-26T10:58:11Z"
+updated: "2026-10-31T11:48:53Z"
 tags: []
-related: ["Berry 曲率", "Hierarchical quasiparticle dynamics in antiferromagnets revealed by time- and momentum-resolved X-ray scattering", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "光致相变", "强场超快", "强场驱动", "拓扑绝缘体", "滑动铁电", "相干控制", "磁振子-声子耦合", "自旋劈裂", "量子几何", "非线性光学"]
+related: ["Berry", "Berry 曲率", "Han", "Hierarchical quasiparticle dynamics in antiferromagnets revealed by time- and momentum-resolved X-ray scattering", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "光致相变", "强场超快", "强场驱动", "拓扑绝缘体", "滑动铁电", "相干控制", "磁振子-声子耦合", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2026-2602.13113-hierarchical-quasiparticle-dynamics-in-antiferromagnets-reve.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -232,7 +232,9 @@ CuO 是单斜晶系（C2/c）共线反铁磁电荷转移绝缘体，存在 ~1.3 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[Hierarchical quasiparticle dynamics in antiferromagnets revealed by time- and momentum-resolved X-ray scattering]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]

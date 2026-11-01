@@ -2,9 +2,9 @@
 title: "High-order harmonic generation in solids: A unifying approach — 精读笔记"
 type: "papers"
 created: "2026-10-11T04:50:46Z"
-updated: "2026-10-11T04:53:47Z"
+updated: "2026-10-31T11:40:06Z"
 tags: ["HHG", "固体高次谐波", "半导体Bloch方程", "多带动力学", "Vampa组", "NSFC-强场超快"]
-related: ["Corkum", "Kronig-Penney模型", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "半导体Bloch方程", "多带耦合", "太赫兹驱动HHG", "带间-带内干涉"]
+related: ["Corkum", "Ghimire", "Kronig-Penney模型", "Vampa", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "半导体Bloch方程", "多带耦合", "太赫兹驱动HHG", "带间-带内干涉"]
 source_raw: "2016-doi-10-1103-physrevb-94-115164-high-order-harmonic-generation-in-solids-a-unifying-approach.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,18 +53,6 @@ Vampa 这篇 PRB 2016 一直在我桌上躺了几年，今天重新翻出来细�
 - DOI：[10.1103/PhysRevB.94.115164](https://doi.org/10.1103/PhysRevB.94.115164)
 - 蒸馏时间：2026-10-11T04:50:46Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[Kronig-Penney模型]]
-- [[general-houston-kronig-penney-landau-zener-20261004]]
-- [[三步模型]]
-- [[半导体Bloch方程]]
-- [[多带耦合]]
-- [[太赫兹驱动HHG]]
-- [[带间-带内干涉]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -83,3 +71,18 @@ Vampa 这篇 PRB 2016 一直在我桌上躺了几年，今天重新翻出来细�
 **适用边界**：摘要级来源，截止阶数/驱动场强/弛豫时间等数值未给出；多带 SBE 计算受 n×n 密度矩阵随 k 演化的可计算性限制（价/导带数截断未披露）；直接/间接路径干涉缺解析 closed-form 刻画；作为 Houston–Kronig-Penney–Landau-Zener 简化模型的高保真对照基准使用。
 **代表作**：Vampa, McDonald, Orlando, Klug, Corkum & Brabec, Phys. Rev. B 94, 115164 (2016), doi:10.1103/PhysRevB.94.115164
 *方法卡回补 2026-10-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Corkum]]
+- [[Ghimire]]
+- [[Kronig-Penney模型]]
+- [[Vampa]]
+- [[general-houston-kronig-penney-landau-zener-20261004]]
+- [[三步模型]]
+- [[半导体Bloch方程]]
+- [[多带耦合]]
+- [[太赫兹驱动HHG]]
+- [[带间-带内干涉]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2025-2511_08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in"
 type: "papers"
 created: "2026-09-27T02:33:43Z"
-updated: "2026-10-25T19:01:27Z"
+updated: "2026-10-31T11:47:02Z"
 tags: []
-related: ["Berry曲率", "Carrier-envelope phase control of ultrafast photocurrents in layered MoS2", "general-mos2-20260905", "强场驱动", "相干控制", "莫尔超晶格", "贝里联络", "载波包络相位", "量子几何", "量子度规"]
+related: ["Berry", "Berry曲率", "Carrier-envelope phase control of ultrafast photocurrents in layered MoS2", "Heide", "Lange", "general-mos2-20260905", "强场驱动", "相干控制", "莫尔超晶格", "贝里联络", "载波包络相位", "量子几何", "量子度规"]
 source_raw: "2025-2511.08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -159,8 +159,11 @@ CEP敏感电流控制已在块体介质、半导体和石墨烯中被广泛报�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[Carrier-envelope phase control of ultrafast photocurrents in layered MoS2]]
+- [[Heide]]
+- [[Lange]]
 - [[general-mos2-20260905]]
 - [[强场驱动]]
 - [[相干控制]]

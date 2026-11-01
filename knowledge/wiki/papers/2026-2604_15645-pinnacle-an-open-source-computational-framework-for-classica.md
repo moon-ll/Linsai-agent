@@ -2,9 +2,9 @@
 title: "2026-2604_15645-pinnacle-an-open-source-computational-framework-for-classica"
 type: "papers"
 created: "2026-09-25T21:29:27Z"
-updated: "2026-10-24T11:00:07Z"
+updated: "2026-10-31T11:49:50Z"
 tags: []
-related: ["2604.15645", "强场超快", "强场驱动", "量子几何"]
+related: ["2604.15645", "Wang", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2026-2604.15645-pinnacle-an-open-source-computational-framework-for-classica.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,7 +95,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2604.15645]]
+- [[Wang]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

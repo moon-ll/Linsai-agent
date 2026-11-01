@@ -2,9 +2,9 @@
 title: "strong-field ultrafast optics"
 type: "concepts"
 created: "2026-10-26T10:07:38Z"
-updated: "2026-10-26T10:59:54Z"
+updated: "2026-10-31T11:38:57Z"
 tags: ["concept", "backfill"]
-related: ["2026-2608_26269-how-quantum-is-quantum-geometry", "2026-260931534-generation-of-10-tw-attosecond-x-ray-pulses-i", "Berry curvature", "Berry 曲率", "Corkum", "Krausz", "X-ray free-electron laser", "attosecond pulse", "high harmonic generation", "quantum geometry", "strong-field approximation", "tunneling ionization", "三步模型", "亚周期电子动力学", "强场超快", "强场驱动", "自由电子激光", "量子几何", "量子度规", "阿秒脉冲串", "非线性光学", "高次谐波产生"]
+related: ["2026-2608_26269-how-quantum-is-quantum-geometry", "2026-260931534-generation-of-10-tw-attosecond-x-ray-pulses-i", "Berry", "Berry curvature", "Berry 曲率", "Corkum", "Krausz", "X-ray free-electron laser", "attosecond pulse", "high harmonic generation", "quantum geometry", "strong-field approximation", "tunneling ionization", "三步模型", "亚周期电子动力学", "强场超快", "强场超快光学", "强场驱动", "自由电子激光", "量子几何", "量子度规", "阿秒脉冲串", "非线性光学", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -47,6 +47,7 @@ aliases: ["strong-field ultrafast optics"]
 
 - [[2026-2608_26269-how-quantum-is-quantum-geometry]]
 - [[2026-260931534-generation-of-10-tw-attosecond-x-ray-pulses-i]]
+- [[Berry]]
 - [[Berry curvature]]
 - [[Berry 曲率]]
 - [[Corkum]]
@@ -60,6 +61,7 @@ aliases: ["strong-field ultrafast optics"]
 - [[三步模型]]
 - [[亚周期电子动力学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自由电子激光]]
 - [[量子几何]]

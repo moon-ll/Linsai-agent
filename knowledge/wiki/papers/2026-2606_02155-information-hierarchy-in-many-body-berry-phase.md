@@ -2,9 +2,9 @@
 title: "多体Berry相位中的信息层级（Information Hierarchy in Many-Body Berry Phase）"
 type: "papers"
 created: "2026-10-11T12:04:09Z"
-updated: "2026-10-24T11:00:31Z"
+updated: "2026-10-31T11:50:36Z"
 tags: ["many-body-Berry-phase", "Resta-formula", "information-hierarchy", "topological-quantum-phase", "transient-quantum-phase", "deepxiv-论文库"]
-related: ["Berry phase", "Chern数", "Resta polarization", "arpes", "density correlator cumulant", "key-transient-quantum-phase-optical-20260726", "quantum holonomy", "transient topological phase detection", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位"]
+related: ["Berry", "Berry phase", "Chern数", "Resta polarization", "arpes", "density correlator cumulant", "key-transient-quantum-phase-optical-20260726", "quantum holonomy", "transient topological phase detection", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位"]
 source_raw: "2026-2606.02155-information-hierarchy-in-many-body-berry-phase.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -72,6 +72,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry phase]]
 - [[Chern数]]
 - [[Resta polarization]]

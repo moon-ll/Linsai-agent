@@ -2,9 +2,9 @@
 title: "Semiconductor Wannier Equations: 实时实空间的晶体非线性光学响应方法"
 type: "papers"
 created: "2026-08-28T10:49:23Z"
-updated: "2026-10-25T19:01:21Z"
+updated: "2026-10-31T11:46:51Z"
 tags: ["半导体Wannier方程", "非线性光学", "实时实空间方法", "强场超快", "晶体光学响应", "WSL/Moiré潜在相关"]
-related: ["2510.22064", "TDDFT", "TDDFT方法对比", "Wannier函数", "Wannier函数基组", "general-houston-kronig-penney-landau-zener-20261004", "general-moire-strong-field-probe-20260726", "moiré强场探测", "quantum metric", "半导体布洛赫方程", "反常速度", "强场超快", "强场近似", "相干控制", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["2510.22064", "Berry", "Han", "TDDFT", "TDDFT方法对比", "Wannier函数", "Wannier函数基组", "general-houston-kronig-penney-landau-zener-20261004", "general-moire-strong-field-probe-20260726", "moiré强场探测", "quantum metric", "半导体布洛赫方程", "反常速度", "强场超快", "强场超快光学", "强场近似", "相干控制", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2510.22064-semiconductor-wannier-equations-a-real-time-real-space-appro.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -143,6 +143,8 @@ merged_from: ["wiki/papers/2510.22064.md"]
 ## 关联概念
 
 - [[2510.22064]]
+- [[Berry]]
+- [[Han]]
 - [[TDDFT]]
 - [[TDDFT方法对比]]
 - [[Wannier函数]]
@@ -154,6 +156,7 @@ merged_from: ["wiki/papers/2510.22064.md"]
 - [[半导体布洛赫方程]]
 - [[反常速度]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场近似]]
 - [[相干控制]]
 - [[量子几何]]

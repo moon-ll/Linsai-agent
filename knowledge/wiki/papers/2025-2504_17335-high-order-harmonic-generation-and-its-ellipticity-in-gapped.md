@@ -2,9 +2,9 @@
 title: "带隙石墨烯中的高次谐波产生及其椭圆度"
 type: "papers"
 created: "2026-10-14T04:58:10Z"
-updated: "2026-10-25T19:00:15Z"
+updated: "2026-10-31T11:45:03Z"
 tags: ["HHG", "石墨烯", "紧束缚密度矩阵", "电子-空穴相干", "caustic效应", "椭圆度", "deepxiv-论文库", "NSFC-强场超快"]
-related: ["TDDFT", "Weyl/SSH系统HHG", "带隙石墨烯HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "电子-空穴相干时间T2", "长/短轨迹收敛", "高次谐波产生"]
+related: ["Ciappina", "TDDFT", "Weyl/SSH系统HHG", "general-ssh-weyl-20260920", "带隙石墨烯HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "电子-空穴相干时间T2", "长/短轨迹收敛", "高次谐波产生"]
 source_raw: "2025-2504.17335-high-order-harmonic-generation-and-its-ellipticity-in-gapped.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -83,8 +83,10 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Ciappina]]
 - [[TDDFT]]
 - [[Weyl/SSH系统HHG]]
+- [[general-ssh-weyl-20260920]]
 - [[带隙石墨烯HHG]]
 - [[强场超快]]
 - [[强场超快光学]]

@@ -2,9 +2,9 @@
 title: "HHG选择定则"
 type: "concepts"
 created: "2026-10-26T06:03:34Z"
-updated: "2026-10-26T10:59:52Z"
+updated: "2026-10-31T11:38:22Z"
 tags: ["concept", "backfill"]
-related: ["2607.27847", "Berry 曲率", "HHG三步模型", "三步模型", "双色场", "反演对称性破缺", "非平衡输运", "高次谐波产生"]
+related: ["2607.27847", "Berry", "Berry 曲率", "HHG三步模型", "三步模型", "双色场", "反演对称性破缺", "非平衡输运", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -51,6 +51,7 @@ HHG选择定则（High Harmonic Generation Selection Rules）指高次谐波产�
 ## 关联概念
 
 - [[2607.27847]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[HHG三步模型]]
 - [[三步模型]]

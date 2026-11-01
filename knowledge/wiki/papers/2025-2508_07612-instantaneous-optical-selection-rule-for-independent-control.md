@@ -2,9 +2,9 @@
 title: "2025-2508_07612-instantaneous-optical-selection-rule-for-independent-control"
 type: "papers"
 created: "2026-09-26T22:34:53Z"
-updated: "2026-10-26T04:57:46Z"
+updated: "2026-10-31T11:46:02Z"
 tags: []
-related: ["2412.19612", "key-transient-quantum-phase-optical-20260726", "圆二色性", "强场驱动", "谷极化", "量子几何", "阿秒瞬态吸收"]
+related: ["2412.19612", "Berry", "key-transient-quantum-phase-optical-20260726", "圆二色性", "强场驱动", "谷极化", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2025-2508.07612-instantaneous-optical-selection-rule-for-independent-control.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,6 +104,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2412.19612]]
+- [[Berry]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[圆二色性]]
 - [[强场驱动]]

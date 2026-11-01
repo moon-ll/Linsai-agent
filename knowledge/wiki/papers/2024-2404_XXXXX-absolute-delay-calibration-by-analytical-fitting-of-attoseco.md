@@ -2,9 +2,9 @@
 title: "2024-2404_XXXXX-absolute-delay-calibration-by-analytical-fitting-of-attoseco"
 type: "papers"
 created: "2026-09-26T21:51:05Z"
-updated: "2026-10-10T10:54:22Z"
+updated: "2026-10-31T11:42:14Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "pump-probe", "强场超快"]
+related: ["general-attosecond-streaking-20260822", "pump-probe", "强场超快", "强场超快光学"]
 source_raw: "2024-2404.XXXXX-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -70,4 +70,5 @@ digest_level: "abstract"
 - [[general-attosecond-streaking-20260822]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[强场超快光学]]
 <!-- /linsai-wikilinks -->

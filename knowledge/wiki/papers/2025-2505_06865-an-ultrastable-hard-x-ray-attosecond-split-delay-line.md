@@ -2,9 +2,9 @@
 title: "2025-2505_06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line"
 type: "papers"
 created: "2026-09-27T01:56:34Z"
-updated: "2026-10-24T10:57:46Z"
+updated: "2026-10-31T11:45:07Z"
 tags: []
-related: ["2505.06865", "Krausz", "强场超快", "强场驱动", "量子几何", "阿秒科学"]
+related: ["2505.06865", "Krausz", "Yan", "强场超快", "强场驱动", "量子几何", "阿秒科学"]
 source_raw: "2025-2505.06865-an-ultrastable-hard-x-ray-attosecond-split-delay-line.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,6 +143,7 @@ digest_level: "fulltext"
 
 - [[2505.06865]]
 - [[Krausz]]
+- [[Yan]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[量子几何]]

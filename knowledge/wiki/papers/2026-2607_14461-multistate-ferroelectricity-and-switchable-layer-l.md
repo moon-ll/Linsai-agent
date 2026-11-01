@@ -2,9 +2,9 @@
 title: "2026-2607_14461-multistate-ferroelectricity-and-switchable-layer-l"
 type: "papers"
 created: "2026-08-29T15:31:50Z"
-updated: "2026-10-26T04:58:46Z"
+updated: "2026-10-31T13:01:34Z"
 tags: []
-related: ["Berry 曲率", "强场超快", "强场驱动", "相干声子", "能谷电子学", "谷霍尔效应"]
+related: ["Berry", "Berry 曲率", "强场超快", "强场超快光学", "强场驱动", "相干声子", "能谷电子学", "谷霍尔效应"]
 source_raw: "2026-2607.14461-multistate-ferroelectricity-and-switchable-layer-l.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,8 +77,10 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相干声子]]
 - [[能谷电子学]]

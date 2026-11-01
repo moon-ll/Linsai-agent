@@ -2,9 +2,9 @@
 title: "2013-1307_7987-giant-faraday-rotation-induced-by-berry-phase-in-bilayer-gra"
 type: "papers"
 created: "2026-08-29T10:22:07Z"
-updated: "2026-10-25T18:57:02Z"
+updated: "2026-10-31T11:39:57Z"
 tags: []
-related: ["Berry 曲率", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
+related: ["Berry", "Berry 曲率", "Yan", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2013-1307.7987-giant-faraday-rotation-induced-by-berry-phase-in-bilayer-gra.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,8 +109,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Yan]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]

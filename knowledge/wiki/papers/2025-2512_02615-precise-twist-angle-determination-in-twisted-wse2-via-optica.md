@@ -2,9 +2,9 @@
 title: "2025-2512_02615-precise-twist-angle-determination-in-twisted-wse2-via-optica"
 type: "papers"
 created: "2026-09-25T20:22:53Z"
-updated: "2026-10-25T19:01:38Z"
+updated: "2026-10-31T11:47:18Z"
 tags: []
-related: ["2512.02615", "Berry 曲率", "Precise Twist Angle Determination in twisted WSe2 via Optical Moiré Phonons", "general-moire-strong-field-probe-20260726", "pump-probe", "层间耦合", "强场超快", "强场驱动", "强场高次谐波", "扭转电子学", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
+related: ["2512.02615", "Berry", "Berry 曲率", "Precise Twist Angle Determination in twisted WSe2 via Optical Moiré Phonons", "general-moire-strong-field-probe-20260726", "pump-probe", "层间耦合", "强场超快", "强场驱动", "强场高次谐波", "扭转电子学", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2512.02615-precise-twist-angle-determination-in-twisted-wse2-via-optica.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,6 +186,7 @@ I have enough information from these sources to produce a structured analysis. T
 ## 关联概念
 
 - [[2512.02615]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Precise Twist Angle Determination in twisted WSe2 via Optical Moiré Phonons]]
 - [[general-moire-strong-field-probe-20260726]]

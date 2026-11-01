@@ -2,9 +2,9 @@
 title: "2026-2608_27015-field-driven-attosecond-deflection-of-electron-bea"
 type: "papers"
 created: "2026-08-29T13:26:58Z"
-updated: "2026-10-25T19:05:01Z"
+updated: "2026-10-31T05:35:31Z"
 tags: []
-related: ["Berry曲率", "pump-probe", "强场超快", "强场驱动", "量子几何", "非线性光学"]
+related: ["Berry曲率", "PLAN", "pump-probe", "强场超快", "强场驱动", "量子几何", "非线性光学"]
 source_raw: "2026-2608.27015-field-driven-attosecond-deflection-of-electron-bea.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,6 +127,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[Berry曲率]]
+- [[PLAN]]
 - [[pump-probe]]
 - [[强场超快]]
 - [[强场驱动]]

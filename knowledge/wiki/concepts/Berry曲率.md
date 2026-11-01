@@ -2,9 +2,9 @@
 title: "Berry曲率"
 type: "concepts"
 created: "2026-09-25T15:51:19Z"
-updated: "2026-10-26T04:55:49Z"
+updated: "2026-10-31T11:38:18Z"
 tags: ["Berry曲率", "拓扑物态", "量子几何"]
-related: ["位移电流", "反常速度", "反常霍尔效应", "圆二色性", "拓扑绝缘体", "量子几何", "量子几何反演", "非线性光学", "高次谐波产生"]
+related: ["Berry", "位移电流", "反常速度", "反常霍尔效应", "圆二色性", "拓扑绝缘体", "量子几何", "量子几何反演", "非线性光学", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -22,6 +22,7 @@ aliases: ["Berry curvature", "Berry-curvature", "贝里曲率"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[位移电流]]
 - [[反常速度]]
 - [[反常霍尔效应]]

@@ -2,9 +2,9 @@
 title: "TaIrTe4 中室温本征非线性平面霍尔效应"
 type: "papers"
 created: "2026-10-03T04:52:38Z"
-updated: "2026-10-25T19:00:32Z"
+updated: "2026-10-31T11:45:32Z"
 tags: ["拓扑半金属", "非线性霍尔效应", "Berry联络极化率", "量子几何", "室温量子效应"]
-related: ["Berry 曲率", "Berry联络极化率偶极张量", "TaIrTe4拓扑半金属", "general-quantum-geometry-inversion-20260726", "pump-probe", "强场超快", "强场非线性光学", "强场驱动", "本征量子几何", "量子几何", "量子几何反演", "量子几何张量", "非线性光学", "非线性平面霍尔效应", "非线性霍尔效应"]
+related: ["Berry", "Berry 曲率", "Berry联络极化率偶极张量", "PLAN", "TaIrTe4拓扑半金属", "general-quantum-geometry-inversion-20260726", "pump-probe", "强场超快", "强场超快光学", "强场非线性光学", "强场驱动", "本征量子几何", "量子几何", "量子几何反演", "量子几何张量", "非线性光学", "非线性平面霍尔效应", "非线性霍尔效应"]
 source_raw: "2025-2506.17730-room-temperature-intrinsic-nonlinear-planar-hall-effect-in-t.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,12 +70,15 @@ TaIrTe4 是 Type-II Weyl/拓扑半金属家族里的成员，其低对称点群�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry联络极化率偶极张量]]
+- [[PLAN]]
 - [[TaIrTe4拓扑半金属]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场非线性光学]]
 - [[强场驱动]]
 - [[本征量子几何]]

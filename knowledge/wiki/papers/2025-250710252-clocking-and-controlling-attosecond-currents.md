@@ -2,9 +2,9 @@
 title: "Clocking and controlling attosecond currents in a scanning tunnelling microscope"
 type: "papers"
 created: "2026-09-28T04:51:26Z"
-updated: "2026-10-27T12:47:30Z"
+updated: "2026-10-31T11:45:40Z"
 tags: ["阿秒科学", "STM", "双色场波形工程", "非绝热隧穿", "皮塔赫兹电子学"]
-related: ["CEP稳定", "STM-光场耦合", "TDDFT", "TDSE", "光波电子学", "固体高次谐波", "强场电离", "强场超快", "波形工程", "波形控制", "相干控制", "阿秒电流计量", "阿秒科学", "隧穿时间", "非绝热隧穿"]
+related: ["CEP稳定", "STM-光场耦合", "TDDFT", "TDSE", "光波电子学", "固体高次谐波", "强场电离", "强场超快", "强场超快光学", "波形工程", "波形控制", "相干控制", "阿秒电流计量", "阿秒科学", "隧穿时间", "非绝热隧穿"]
 source_raw: "2025-250710252-clocking-and-controlling-attosecond-currents.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -186,6 +186,7 @@ merged_from: ["wiki/papers/2507.10252.md"]
 - [[固体高次谐波]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[波形工程]]
 - [[波形控制]]
 - [[相干控制]]

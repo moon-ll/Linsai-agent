@@ -2,9 +2,9 @@
 title: "2025-2507_18019-occupation-driven-emission-asynchronous-as-a-fundamental-con"
 type: "papers"
 created: "2026-08-29T11:13:48Z"
-updated: "2026-10-26T04:57:45Z"
+updated: "2026-10-31T11:45:53Z"
 tags: []
-related: ["2507.18019", "Berry 曲率", "Berry曲率", "TDDFT", "arpes", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "孤立阿秒脉冲", "实时含时密度泛函理论", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2507.18019", "Berry", "Berry 曲率", "Berry曲率", "Ghimire", "TDDFT", "Wang", "arpes", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "孤立阿秒脉冲", "实时含时密度泛函理论", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.18019-occupation-driven-emission-asynchronous-as-a-fundamental-con.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -175,9 +175,12 @@ merged_from: ["wiki/papers/2507.18019.md"]
 ## 关联概念
 
 - [[2507.18019]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Ghimire]]
 - [[TDDFT]]
+- [[Wang]]
 - [[arpes]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[general-quantum-geometry-inversion-20260726]]

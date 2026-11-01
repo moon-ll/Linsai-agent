@@ -2,9 +2,9 @@
 title: "Ultrafast giant enhancement of second harmonic generation through level occupation engineering"
 type: "papers"
 created: "2026-09-12T04:54:15Z"
-updated: "2026-10-25T18:59:14Z"
+updated: "2026-10-31T11:43:29Z"
 tags: ["二次谐波", "强场超快", "能级占据工程", "非线性光学瞬态调控", "光致激发"]
-related: ["2412.02991", "key-transient-quantum-phase-optical-20260726", "level occupation engineering", "pump-probe", "transient SHG", "transient quantum phase", "二次谐波产生", "强场泵浦-探测", "强场电离", "强场瞬态非线性", "强场超快", "相干控制", "瞬态量子相位", "非线性光学"]
+related: ["2412.02991", "Han", "PLAN", "key-transient-quantum-phase-optical-20260726", "level occupation engineering", "pump-probe", "transient SHG", "transient quantum phase", "二次谐波产生", "强场泵浦-探测", "强场电离", "强场瞬态非线性", "强场超快", "强场超快光学", "相干控制", "瞬态量子相位", "非线性光学"]
 source_raw: "2024-2412.02991-ultrafast-giant-enhancement-of-second-harmonic-generation-th.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -109,6 +109,8 @@ merged_from: ["wiki/papers/2412.02991.md"]
 ## 关联概念
 
 - [[2412.02991]]
+- [[Han]]
+- [[PLAN]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[level occupation engineering]]
 - [[pump-probe]]
@@ -119,6 +121,7 @@ merged_from: ["wiki/papers/2412.02991.md"]
 - [[强场电离]]
 - [[强场瞬态非线性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相干控制]]
 - [[瞬态量子相位]]
 - [[非线性光学]]

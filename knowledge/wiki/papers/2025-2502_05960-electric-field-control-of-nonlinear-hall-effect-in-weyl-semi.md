@@ -2,9 +2,9 @@
 title: "电场调控 Weyl 半金属 TaIrTe₄ 中的非线性霍尔效应"
 type: "papers"
 created: "2026-10-03T10:51:24Z"
-updated: "2026-10-25T18:59:49Z"
+updated: "2026-10-31T11:44:20Z"
 tags: ["Weyl半金属", "非线性霍尔效应", "Berry曲率偶极", "电场调控", "量子几何"]
-related: ["Berry 曲率", "Berry曲率", "Berry曲率偶极", "Weyl半金属", "Weyl半金属TaIrTe4", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "量子几何", "量子几何反演", "非线性光学", "非线性霍尔效应"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "Berry曲率偶极", "Weyl半金属", "Weyl半金属TaIrTe4", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "量子几何", "量子几何反演", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2502.05960-electric-field-control-of-nonlinear-hall-effect-in-weyl-semi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -69,6 +69,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率偶极]]

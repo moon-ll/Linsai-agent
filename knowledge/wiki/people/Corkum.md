@@ -2,13 +2,15 @@
 title: "Corkum"
 type: "people"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-10-25T18:55:44Z"
+updated: "2026-10-31T06:11:58Z"
 tags: ["人物", "三步模型", "加拿大", "type/person", "status/mature"]
 related: ["三步模型", "阿秒脉冲串", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
 aliases: ["Paul-Corkum", "科克姆"]
+source_reliability: "reliable"
+sources: ["{"title": "general-quantum-geometry-inversion-20260726", "source_type": "archived_proposal"}"]
 ---
 
 # Paul Corkum
@@ -26,6 +28,10 @@ Corkum 是 HHG 领域的奠基人。他 1993 年提出的三步模型至今仍�
 ## 来源
 
 - `hhg-teams-report.md`；三步模型原始文献 PRL 71, 1994
+
+
+
+---
 
 <!-- linsai-wikilinks -->
 ## 关联概念

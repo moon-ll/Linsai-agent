@@ -2,9 +2,9 @@
 title: "2026-2607_19483-optical-magnetic-switching-in-odd-parity-magnets-with-spin-o"
 type: "papers"
 created: "2026-09-25T20:50:56Z"
-updated: "2026-10-26T10:58:57Z"
+updated: "2026-10-31T13:01:34Z"
 tags: []
-related: ["Berry 曲率", "Chern数", "MnPS3", "Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling", "general-berry-mnps3-rashba-20260816", "pump-probe", "光致反常霍尔效应", "反常霍尔效应", "反铁磁自旋电子学", "强场驱动", "拓扑绝缘体", "自旋劈裂", "超快磁光", "量子几何", "量子几何张量", "非线性光学"]
+related: ["Berry", "Berry 曲率", "Chern数", "MnPS3", "Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling", "Wang", "general-berry-mnps3-rashba-20260816", "pump-probe", "光致反常霍尔效应", "反常霍尔效应", "反铁磁自旋电子学", "强场驱动", "拓扑绝缘体", "自旋劈裂", "超快磁光", "量子几何", "量子几何张量", "非线性光学"]
 source_raw: "2026-2607.19483-optical-magnetic-switching-in-odd-parity-magnets-with-spin-o.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -154,10 +154,12 @@ merged_from: ["wiki/papers/2607.19483.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Chern数]]
 - [[MnPS3]]
 - [[Optical Magnetic Switching in Odd-Parity Magnets with Spin-Orbit Coupling]]
+- [[Wang]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
 - [[光致反常霍尔效应]]

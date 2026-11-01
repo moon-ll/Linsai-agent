@@ -2,9 +2,9 @@
 title: "格林函数零点及其拓扑的杂质谱学签名（Setty et al., 2026）"
 type: "papers"
 created: "2026-09-30T10:51:01Z"
-updated: "2026-10-26T10:58:15Z"
+updated: "2026-10-31T11:49:05Z"
 tags: ["格林函数零点", "莫特拓扑", "杂质谱学", "1D Hubbard模型", "zeron激发", "拓扑探针", "强场关联"]
-related: ["general-quantum-geometry-inversion-20260726", "pump-probe", "quantum metric", "zeron激发", "强场电离", "强场超快", "强场超快光谱", "强场驱动", "杂质谱学", "格林函数零点（GFZ）", "自旋劈裂", "莫特绝缘体拓扑", "高次谐波拓扑探测"]
+related: ["Berry", "Wang", "general-quantum-geometry-inversion-20260726", "pump-probe", "quantum metric", "zeron激发", "强场电离", "强场超快", "强场超快光谱", "强场驱动", "杂质谱学", "格林函数零点（GFZ）", "自旋劈裂", "莫特绝缘体拓扑", "高次谐波拓扑探测"]
 source_raw: "2026-2602.23477-signatures-of-greens-function-zeros-and-their-topology-using.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,6 +73,8 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
+- [[Wang]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[pump-probe]]
 - [[quantum metric]]

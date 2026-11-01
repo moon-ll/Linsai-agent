@@ -2,9 +2,9 @@
 title: "High-order nonlinear optical response of a twisted bilayer graphene"
 type: "papers"
 created: "2026-10-20T10:53:43Z"
-updated: "2026-10-25T18:57:20Z"
+updated: "2026-10-31T11:40:25Z"
 tags: ["双层扭转石墨烯", "高阶非线性光学", "谐波选择定则", "强场超快光学"]
-related: ["动力学对称性", "强场光探针", "强场超快", "强场超快探测", "莫尔材料", "非线性光学", "高次谐波产生"]
+related: ["动力学对称性", "强场光探针", "强场超快", "强场超快光学", "强场超快探测", "莫尔材料", "非线性光学", "高次谐波产生"]
 source_raw: "2020-2003.03201-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -81,6 +81,7 @@ review_status: "pending"
 - [[动力学对称性]]
 - [[强场光探针]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快探测]]
 - [[莫尔材料]]
 - [[非线性光学]]

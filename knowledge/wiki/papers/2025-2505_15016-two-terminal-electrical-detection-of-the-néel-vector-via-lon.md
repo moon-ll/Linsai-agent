@@ -2,9 +2,9 @@
 title: "通过纵向反铁磁非互易输运实现奈尔矢量的两端电学读取"
 type: "papers"
 created: "2026-10-15T10:51:55Z"
-updated: "2026-10-24T10:57:50Z"
+updated: "2026-10-31T11:45:14Z"
 tags: ["反铁磁", "奈尔矢量", "量子度规偶极", "非互易输运", "两端器件", "MnS", "CuMnAs", "强场超快"]
-related: ["general-quantum-geometry-inversion-20260726", "quantum metric", "反铁磁超快动力学", "强场自旋切换", "强场超快", "量子几何", "量子几何反转", "量子度规", "量子度规偶极"]
+related: ["Berry", "general-quantum-geometry-inversion-20260726", "quantum metric", "反铁磁超快动力学", "强场自旋切换", "强场超快", "强场超快光学", "量子几何", "量子几何反转", "量子度规", "量子度规偶极"]
 source_raw: "2025-2505.15016-two-terminal-electrical-detection-of-the-néel-vector-via-lon.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -68,11 +68,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[quantum metric]]
 - [[反铁磁超快动力学]]
 - [[强场自旋切换]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[量子几何]]
 - [[量子几何反转]]
 - [[量子度规]]

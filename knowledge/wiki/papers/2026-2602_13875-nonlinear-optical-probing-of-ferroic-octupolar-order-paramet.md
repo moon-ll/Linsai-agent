@@ -2,9 +2,9 @@
 title: "CoF₂ 交变磁中铁性八极序参数的非线性光学探测"
 type: "papers"
 created: "2026-10-26T18:50:31Z"
-updated: "2026-10-26T18:55:08Z"
+updated: "2026-10-31T11:48:56Z"
 tags: ["非线性光学", "二倍频发生", "铁性八极序", "交变磁", "CoF2", "强场超快光学"]
-related: ["八极序参数", "反演对称性", "强场超快", "超快磁性动力学", "非线性光学", "非线性光学探针"]
+related: ["八极序参数", "反演对称性", "强场超快", "强场超快光学", "超快磁性动力学", "非线性光学", "非线性光学探针"]
 source_raw: "2026-2602.13875-nonlinear-optical-probing-of-ferroic-octupolar-order-paramet.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,16 +59,6 @@ review_status: "pending"
 5. 铁性八极序能否在外场下发生可控切换？如果可以，强场与序参数之间的耦合形式及响应时间是什么？
 6. 在超快泵浦条件下，如何区分真实的八极序衰减、晶格响应、磁
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[八极序参数]]
-- [[反演对称性]]
-- [[强场超快]]
-- [[超快磁性动力学]]
-- [[非线性光学]]
-- [[非线性光学探针]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +75,15 @@ review_status: "pending"
 **适用边界**：摘要级：SHG 强度/偏振依赖与八极矩的定量标定未建立；序参数取向/符号区分需相位敏感测量；表面/界面/畴平均效应排除待核；强场切换与超快动力学未涉及（静态温变 SHG）；正文尾部截断。
 **代表作**：Nonlinear optical probing of ferroic octupolar order parameter in altermagnetic CoF₂, arXiv:2602.13875 (2026)
 *方法卡回补 2026-10-26*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[八极序参数]]
+- [[反演对称性]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[超快磁性动力学]]
+- [[非线性光学]]
+- [[非线性光学探针]]
+<!-- /linsai-wikilinks -->

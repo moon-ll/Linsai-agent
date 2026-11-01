@@ -2,9 +2,9 @@
 title: "sub-cycle-dynamics"
 type: "concepts"
 created: "2026-10-26T02:02:25Z"
-updated: "2026-10-26T04:55:54Z"
+updated: "2026-10-31T11:38:58Z"
 tags: ["concept", "backfill"]
-related: ["2025-2507_03996-a-general-approximator-for-strong-field-ioni", "2407.16350", "2507.03996", "Corkum", "Krausz", "RABBIT", "RABBITT", "TDDFT", "attochirp", "attosecond-physics", "high-harmonic-generation", "strong-field-ionization", "three-step-model", "三步模型", "强场电离", "截止定律", "阿秒瞬态吸收", "高次谐波产生"]
+related: ["2025-2507_03996-a-general-approximator-for-strong-field-ioni", "2407.16350", "2507.03996", "Corkum", "Krausz", "Lewenstein", "RABBIT", "RABBITT", "TDDFT", "attochirp", "attosecond-physics", "high-harmonic-generation", "strong-field-ionization", "three-step-model", "三步模型", "强场电离", "截止定律", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -55,6 +55,7 @@ aliases: ["sub-cycle-dynamics"]
 - [[2507.03996]]
 - [[Corkum]]
 - [[Krausz]]
+- [[Lewenstein]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDDFT]]
@@ -68,4 +69,5 @@ aliases: ["sub-cycle-dynamics"]
 - [[截止定律]]
 - [[阿秒瞬态吸收]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

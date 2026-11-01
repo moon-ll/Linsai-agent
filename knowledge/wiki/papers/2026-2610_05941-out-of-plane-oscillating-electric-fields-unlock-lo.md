@@ -2,9 +2,9 @@
 title: "面外振荡电场在准二维 AgCrSe2 中解锁低温非平衡超离子态"
 type: "papers"
 created: "2026-10-12T18:56:47Z"
-updated: "2026-10-12T18:59:40Z"
+updated: "2026-10-31T05:35:33Z"
 tags: ["强场非平衡态动力学", "超离子导体", "振荡电场驱动", "准二维材料", "MLMD模拟"]
-related: ["AgCrSe2", "Floquet工程", "THz驱动离子动力学", "光致相变", "动态无序", "强场超快"]
+related: ["AgCrSe2", "Floquet工程", "PLAN", "THz驱动离子动力学", "光致相变", "动态无序", "强场超快"]
 source_raw: "2026-2610.05941-out-of-plane-oscillating-electric-fields-unlock-lo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -67,16 +67,6 @@ review_status: "pending"
 - 原始材料：2026-2610.05941-out-of-plane-oscillating-electric-fields-unlock-lo.md
 - 蒸馏时间：2026-10-12T18:56:47Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[AgCrSe2]]
-- [[Floquet工程]]
-- [[THz驱动离子动力学]]
-- [[光致相变]]
-- [[动态无序]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +86,15 @@ review_status: "pending"
 **适用边界**：摘要级来源，场幅具体范围未给出（MLMD 训练分布外推风险未判）；平衡相电导率基准缺失（1.7 S/cm 增强幅度待核）；面外场实验可达性需 s 偏振斜入射或近场增强（自由空间正入射不可行）；'动态无序'与真正随机无序的区分（相干集体运动/Floquet 声子态可能）未定；电子结构耦合通道（Cr d 电子响应调制 Ag⁺ 势能面）被省略。
 **代表作**：Li, Yang & Meng, arXiv:2610.05941 (2026), Out-of-plane oscillating electric fields unlock low-temperature nonequilibrium superionic state in quasi-2D AgCrSe2
 *方法卡回补 2026-10-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[AgCrSe2]]
+- [[Floquet工程]]
+- [[PLAN]]
+- [[THz驱动离子动力学]]
+- [[光致相变]]
+- [[动态无序]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

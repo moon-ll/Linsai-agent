@@ -2,9 +2,9 @@
 title: "2026-2602_22463-quantitative-study-of-many-body-effects-including-the-three"
 type: "papers"
 created: "2026-09-26T21:24:23Z"
-updated: "2026-10-26T10:58:14Z"
+updated: "2026-10-31T11:49:02Z"
 tags: []
-related: ["2602.22463", "TDDFT", "二次谐波产生", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
+related: ["2602.22463", "Berry", "TDDFT", "二次谐波产生", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2602.22463-quantitative-study-of-many-body-effects-including-the-three.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,6 +131,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2602.22463]]
+- [[Berry]]
 - [[TDDFT]]
 - [[二次谐波产生]]
 - [[强场驱动]]

@@ -2,9 +2,9 @@
 title: "Quantum-geometric shift of quasiequilibrium: Origin of nonreciprocal current driven by quantum-metric dipole"
 type: "papers"
 created: "2026-10-03T10:50:30Z"
-updated: "2026-10-25T19:04:07Z"
+updated: "2026-10-31T12:59:27Z"
 tags: ["quantum-geometry", "quantum-metric", "nonreciprocal-current", "nonreciprocal-transport", "nonequilibrium-green-function", "gauge-invariance", "strong-field", "ultrafast"]
-related: ["Berry 曲率", "Berry-curvature", "TDDFT", "length-gauge", "non-equilibrium-green-function", "nonreciprocal-transport", "quantum metric", "quantum-metric-dipole", "quasi-equilibrium-distribution", "velocity-gauge", "反常速度", "强场超快", "量子几何", "量子度规"]
+related: ["Berry", "Berry 曲率", "Berry-curvature", "TDDFT", "length-gauge", "non-equilibrium-green-function", "nonreciprocal-transport", "quantum metric", "quantum-metric-dipole", "quasi-equilibrium-distribution", "velocity-gauge", "反常速度", "强场超快", "强场超快光学", "量子几何", "量子度规"]
 source_raw: "2026-2607.02100-quantum-geometric-shift-of-quasiequilibrium-origin-of-nonrec.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -68,6 +68,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry-curvature]]
 - [[TDDFT]]
@@ -80,6 +81,7 @@ review_status: "pending"
 - [[velocity-gauge]]
 - [[反常速度]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

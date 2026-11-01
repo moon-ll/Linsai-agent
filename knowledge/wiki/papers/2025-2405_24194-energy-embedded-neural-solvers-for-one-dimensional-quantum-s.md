@@ -2,9 +2,9 @@
 title: "Energy-Embedded Neural Solvers for One-Dimensional Quantum Systems"
 type: "papers"
 created: "2026-10-08T18:53:47Z"
-updated: "2026-10-25T18:59:35Z"
+updated: "2026-10-31T11:43:58Z"
 tags: ["PINN", "量子系统求解", "神经网络", "薛定谔方程", "能量嵌入"]
-related: ["PINN（物理信息神经网络）", "TDSE", "general-quantum-geometry-inversion-20260726", "一维量子系统", "强场电离", "强场超快", "强场超快动力学", "本征值问题", "物理信息神经网络", "量子几何", "量子几何反演"]
+related: ["PINN（物理信息神经网络）", "TDSE", "general-quantum-geometry-inversion-20260726", "一维量子系统", "强场电离", "强场超快", "强场超快光学", "强场超快动力学", "本征值问题", "物理信息神经网络", "量子几何", "量子几何反演"]
 source_raw: "2025-2405.24194-energy-embedded-neural-solvers-for-one-dimensional-quantum-s.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -80,6 +80,7 @@ review_status: "pending"
 - [[一维量子系统]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快动力学]]
 - [[本征值问题]]
 - [[物理信息神经网络]]

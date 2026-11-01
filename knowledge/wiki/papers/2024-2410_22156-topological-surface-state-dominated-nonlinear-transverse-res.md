@@ -2,9 +2,9 @@
 title: "2024-2410_22156-topological-surface-state-dominated-nonlinear-transverse-res"
 type: "papers"
 created: "2026-09-27T02:53:59Z"
-updated: "2026-10-25T18:59:06Z"
+updated: "2026-10-31T11:43:19Z"
 tags: []
-related: ["2410.22156", "arpes", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "交变磁体", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "非线性光学", "非线性霍尔效应"]
+related: ["2410.22156", "Sodemann", "arpes", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "交变磁体", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "非线性光学", "非线性霍尔效应"]
 source_raw: "2024-2410.22156-topological-surface-state-dominated-nonlinear-transverse-res.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,6 +142,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2410.22156]]
+- [[Sodemann]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[二次谐波产生]]

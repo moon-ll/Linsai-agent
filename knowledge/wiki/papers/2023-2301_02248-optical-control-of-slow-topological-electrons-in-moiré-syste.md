@@ -2,9 +2,9 @@
 title: "2023-2301_02248-optical-control-of-slow-topological-electrons-in-moiré-syste"
 type: "papers"
 created: "2026-08-29T10:49:21Z"
-updated: "2026-10-26T04:56:56Z"
+updated: "2026-10-31T11:41:07Z"
 tags: []
-related: ["Berry 曲率", "反常霍尔效应", "圆二色性", "强场驱动", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收"]
+related: ["Berry", "Berry 曲率", "反常霍尔效应", "圆二色性", "强场驱动", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2023-2301.02248-optical-control-of-slow-topological-electrons-in-moiré-syste.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -138,6 +138,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[反常霍尔效应]]
 - [[圆二色性]]

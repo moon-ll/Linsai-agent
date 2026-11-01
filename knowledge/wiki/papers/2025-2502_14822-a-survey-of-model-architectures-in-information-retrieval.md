@@ -2,9 +2,9 @@
 title: "信息检索模型架构综述——对强场超快光学文献检索与知识管理的启发"
 type: "papers"
 created: "2026-10-03T04:51:07Z"
-updated: "2026-10-25T18:59:54Z"
+updated: "2026-10-31T11:44:27Z"
 tags: ["信息检索", "深度学习", "Transformer", "文献管理", "综述"]
-related: ["LLM-based检索", "TDSE", "双编码器", "多向量表示", "强场电离", "强场超快", "跨编码器"]
+related: ["LLM-based检索", "TDSE", "双编码器", "多向量表示", "强场电离", "强场超快", "强场超快光学", "跨编码器"]
 source_raw: "2025-2502.14822-a-survey-of-model-architectures-in-information-retrieval.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -83,5 +83,6 @@ review_status: "pending"
 - [[多向量表示]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[跨编码器]]
 <!-- /linsai-wikilinks -->

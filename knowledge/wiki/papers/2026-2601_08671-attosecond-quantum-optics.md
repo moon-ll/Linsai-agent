@@ -2,9 +2,9 @@
 title: "2026-2601_08671-attosecond-quantum-optics"
 type: "papers"
 created: "2026-08-29T02:49:57Z"
-updated: "2026-10-29T10:55:19Z"
+updated: "2026-10-31T11:48:37Z"
 tags: ["deepxiv-论文库", "深度解析", "Attosecond quantum optics / petahertz optoelectronics"]
-related: ["A", "Attosecond quantum optics", "B", "bright squeezed vacuum", "交变磁体", "亮压缩真空", "压缩态", "孤立阿秒脉冲", "强场驱动", "明亮压缩真空", "相位匹配", "量子几何", "阿秒条纹相机", "阿秒脉冲合成", "高次谐波产生", "高次谐波产生 HHG"]
+related: ["A", "Attosecond quantum optics", "B", "Berry", "Gorlach", "Han", "Lewenstein", "Rasputnyi", "Stammer", "bright squeezed vacuum", "交变磁体", "亮压缩真空", "压缩态", "孤立阿秒脉冲", "强场驱动", "明亮压缩真空", "相位匹配", "量子几何", "阿秒条纹相机", "阿秒脉冲合成", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2026-2601.08671-attosecond-quantum-optics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,6 +144,12 @@ This paper lands directly inside three of Linsai's active frontiers. (1) Solid-s
 - [[A]]
 - [[Attosecond quantum optics]]
 - [[B]]
+- [[Berry]]
+- [[Gorlach]]
+- [[Han]]
+- [[Lewenstein]]
+- [[Rasputnyi]]
+- [[Stammer]]
 - [[bright squeezed vacuum]]
 - [[交变磁体]]
 - [[亮压缩真空]]

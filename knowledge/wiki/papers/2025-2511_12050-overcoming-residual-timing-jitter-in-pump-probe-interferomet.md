@@ -2,9 +2,9 @@
 title: "2025-2511_12050-overcoming-residual-timing-jitter-in-pump-probe-interferomet"
 type: "papers"
 created: "2026-09-26T21:31:37Z"
-updated: "2026-10-25T19:01:29Z"
+updated: "2026-10-31T11:47:07Z"
 tags: []
-related: ["2511.12050", "RABBIT", "后选择测量", "强场超快", "强场驱动", "瞬态量子相位", "量子几何", "阿秒延迟测量", "阿秒条纹相机", "阿秒科学"]
+related: ["2511.12050", "Han", "RABBIT", "后选择测量", "强场超快", "强场驱动", "瞬态量子相位", "量子几何", "阿秒延迟测量", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2025-2511.12050-overcoming-residual-timing-jitter-in-pump-probe-interferomet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -136,6 +136,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2511.12050]]
+- [[Han]]
 - [[RABBIT]]
 - [[后选择测量]]
 - [[强场超快]]

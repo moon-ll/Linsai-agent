@@ -2,9 +2,9 @@
 title: "2026-2605_27543-atomic-scale-observation-of-symmetry-breaking-in-altermagnet"
 type: "papers"
 created: "2026-08-29T06:15:05Z"
-updated: "2026-10-26T10:58:35Z"
+updated: "2026-10-31T11:50:24Z"
 tags: []
-related: ["arpes", "二次谐波产生", "反常霍尔效应", "强场超快", "强场驱动", "强场高次谐波", "自旋劈裂", "量子几何", "高次谐波产生"]
+related: ["Han", "arpes", "二次谐波产生", "反常霍尔效应", "强场超快", "强场驱动", "强场高次谐波", "自旋劈裂", "量子几何", "高次谐波产生"]
 source_raw: "2026-2605.27543-atomic-scale-observation-of-symmetry-breaking-in-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,6 +90,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[arpes]]
 - [[二次谐波产生]]
 - [[反常霍尔效应]]

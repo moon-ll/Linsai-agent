@@ -2,9 +2,9 @@
 title: "Attosecond Angular Streaking — Eckle et al. (2008)"
 type: "papers"
 created: "2026-10-16T04:57:21Z"
-updated: "2026-10-25T18:56:57Z"
+updated: "2026-10-31T11:39:50Z"
 tags: ["阿秒科学", "强场电离", "角条纹-ATTOCLOCK", "隧穿电离", "时间标定"]
-related: ["attoclock方法", "强场超快", "强场近似（SFA）", "椭圆偏振少周期脉冲", "载波包络相位", "阿秒计量学", "隧穿延迟", "隧穿时间"]
+related: ["attoclock方法", "强场超快", "强场近似（SFA）", "椭圆偏振少周期脉冲", "载波包络相位", "阿秒时钟", "阿秒计量学", "隧穿延迟", "隧穿时间"]
 source_raw: "2008-0808.04690-attosecond-angular-streaking-eckle-et-al.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -79,6 +79,7 @@ review_status: "pending"
 - [[强场近似（SFA）]]
 - [[椭圆偏振少周期脉冲]]
 - [[载波包络相位]]
+- [[阿秒时钟]]
 - [[阿秒计量学]]
 - [[隧穿延迟]]
 - [[隧穿时间]]

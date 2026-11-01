@@ -2,9 +2,9 @@
 title: "2025-2505_03572-attosecond-resolved-photoionization-dynamics-and-interferenc"
 type: "papers"
 created: "2026-08-29T06:29:16Z"
-updated: "2026-10-26T04:57:38Z"
+updated: "2026-10-31T11:45:06Z"
 tags: []
-related: ["2505.03572", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "圆二色性", "强场电离", "强场驱动", "强场高次谐波", "相干控制", "载波包络相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2505.03572", "Han", "RABBIT", "RABBITT", "TDSE", "Yan", "general-attosecond-streaking-20260822", "圆二色性", "强场电离", "强场驱动", "强场高次谐波", "相干控制", "载波包络相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.03572-attosecond-resolved-photoionization-dynamics-and-interferenc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -212,9 +212,11 @@ $$\Delta\tau_{f/b} \approx M \sin(\delta_{22} - \delta_{32}) \frac{|\beta_{32}A_
 ## 关联概念
 
 - [[2505.03572]]
+- [[Han]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDSE]]
+- [[Yan]]
 - [[general-attosecond-streaking-20260822]]
 - [[圆二色性]]
 - [[强场电离]]

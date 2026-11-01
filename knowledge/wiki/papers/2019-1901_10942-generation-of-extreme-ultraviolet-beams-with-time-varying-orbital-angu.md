@@ -2,9 +2,9 @@
 title: "2019-1901_10942-generation-of-extreme-ultraviolet-beams-with-time-varying-orbital-angu"
 type: "papers"
 created: "2026-09-20T12:01:09Z"
-updated: "2026-09-28T04:58:06Z"
+updated: "2026-10-31T11:40:16Z"
 tags: []
-related: ["强场超快", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["强场超快", "强场超快光学", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2019-1901.10942-generation-of-extreme-ultraviolet-beams-with-time-varying-orbital-angu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,6 +77,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]

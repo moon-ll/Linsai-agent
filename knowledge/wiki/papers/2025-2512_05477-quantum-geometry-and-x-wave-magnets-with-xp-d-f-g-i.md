@@ -2,9 +2,9 @@
 title: "2025-2512_05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i"
 type: "papers"
 created: "2026-09-25T21:32:24Z"
-updated: "2026-10-26T10:57:52Z"
+updated: "2026-10-31T11:47:22Z"
 tags: []
-related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "压缩态", "圆二色性", "强场超快", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
+related: ["Berry", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "位移电流", "压缩态", "圆二色性", "强场超快", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-2512.05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,6 +104,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]

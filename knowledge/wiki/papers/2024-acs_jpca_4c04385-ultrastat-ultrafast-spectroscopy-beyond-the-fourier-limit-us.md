@@ -2,9 +2,9 @@
 title: "2024-acs_jpca_4c04385-ultrastat-ultrafast-spectroscopy-beyond-the-fourier-limit-us"
 type: "papers"
 created: "2026-09-27T00:34:31Z"
-updated: "2026-10-24T10:57:07Z"
+updated: "2026-10-31T11:43:42Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "瞬态量子相位"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "瞬态量子相位"]
 source_raw: "2024-acs.jpca.4c04385-ultrastat-ultrafast-spectroscopy-beyond-the-fourier-limit-us.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,5 +78,6 @@ digest_level: "abstract"
 
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[瞬态量子相位]]
 <!-- /linsai-wikilinks -->

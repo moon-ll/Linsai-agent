@@ -2,9 +2,9 @@
 title: "2026-2605_20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye"
 type: "papers"
 created: "2026-08-30T08:29:59Z"
-updated: "2026-10-26T10:58:32Z"
+updated: "2026-10-31T11:50:17Z"
 tags: []
-related: ["2605.20067", "MnPS3", "general-berry-mnps3-rashba-20260816", "协方差矩阵", "压缩态", "强场超快", "强场驱动", "拓扑绝缘体", "磁振子-声子耦合", "莫尔超晶格"]
+related: ["2605.20067", "Berry", "Han", "MnPS3", "Wang", "general-berry-mnps3-rashba-20260816", "协方差矩阵", "压缩态", "强场超快", "强场驱动", "拓扑绝缘体", "磁振子-声子耦合", "莫尔超晶格"]
 source_raw: "2026-2605.20067-coherent-terahertz-magnon-phonon-three-wave-mixing-in-a-laye.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,7 +142,10 @@ merged_from: ["wiki/papers/2605.20067.md"]
 ## 关联概念
 
 - [[2605.20067]]
+- [[Berry]]
+- [[Han]]
 - [[MnPS3]]
+- [[Wang]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[协方差矩阵]]
 - [[压缩态]]

@@ -2,9 +2,9 @@
 title: "2025-2512_14623-chemical-engineering-of-altermagnetism-in-two-dimensional-me"
 type: "papers"
 created: "2026-08-29T02:21:07Z"
-updated: "2026-10-26T10:57:54Z"
+updated: "2026-10-31T11:47:28Z"
 tags: []
-related: ["arpes", "强场驱动", "磁振子-声子耦合", "自旋劈裂", "超快自旋动力学", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
+related: ["arpes", "交变磁性（altermagnetism）", "强场驱动", "磁振子-声子耦合", "自旋劈裂", "超快自旋动力学", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-2512.14623-chemical-engineering-of-altermagnetism-in-two-dimensional-me.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -135,6 +135,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[arpes]]
+- [[交变磁性（altermagnetism）]]
 - [[强场驱动]]
 - [[磁振子-声子耦合]]
 - [[自旋劈裂]]

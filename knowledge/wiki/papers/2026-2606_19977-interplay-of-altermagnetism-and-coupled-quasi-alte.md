@@ -2,9 +2,9 @@
 title: "滑移二维正方晶格中交变磁性与耦合准交变磁性态的互作（arXiv:2606.19977）"
 type: "papers"
 created: "2026-08-15T21:07:05Z"
-updated: "2026-10-26T10:58:43Z"
+updated: "2026-10-31T12:59:12Z"
 tags: ["交变磁体", "准交变磁性", "NRSS", "层间滑移", "能谷电子学", "二维磁性材料", "第一性原理", "相干声子调控"]
-related: ["Janus Mn2WS2Se2", "Mn2WS4", "arpes", "general-quantum-geometry-inversion-20260726", "moiré堆叠工程", "type-IV自旋劈裂", "圆二色性", "层间剪切模", "强场超快", "强场驱动", "相干声子", "磁性高次谐波", "能谷极化", "自旋劈裂", "自旋织构", "谷极化", "超快自旋动力学", "量子几何", "量子几何反演", "量子几何反演提案", "量子度规", "非线性光学"]
+related: ["Janus Mn2WS2Se2", "Mn2WS4", "arpes", "general-quantum-geometry-inversion-20260726", "moiré堆叠工程", "type-IV自旋劈裂", "圆二色性", "层间剪切模", "强场超快", "强场超快光学", "强场驱动", "相干声子", "磁性高次谐波", "能谷极化", "自旋劈裂", "自旋织构", "谷极化", "超快自旋动力学", "量子几何", "量子几何反演", "量子几何反演提案", "量子度规", "非线性光学"]
 source_raw: "2026-2606.19977-interplay-of-altermagnetism-and-coupled-quasi-alte.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -78,6 +78,7 @@ has_fulltext: true
 - [[圆二色性]]
 - [[层间剪切模]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相干声子]]
 - [[磁性高次谐波]]

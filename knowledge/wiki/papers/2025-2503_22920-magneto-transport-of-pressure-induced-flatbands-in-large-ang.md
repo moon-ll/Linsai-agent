@@ -2,9 +2,9 @@
 title: "Magneto transport of pressure induced flatbands in large angle twisted bilayer graphene"
 type: "papers"
 created: "2026-10-25T12:10:36Z"
-updated: "2026-10-25T19:00:06Z"
+updated: "2026-10-31T11:44:51Z"
 tags: ["大转角双层石墨烯", "压力调控", "平带", "Hofstadter谱", "量子霍尔效应", "莫尔材料"]
-related: ["压力调控", "层间耦合", "强场超快", "强磁场", "拓扑相", "莫尔材料", "超快光学探测", "量子输运"]
+related: ["压力调控", "层间耦合", "强场超快", "强场超快光学", "强磁场", "拓扑相", "莫尔材料", "超快光学探测", "量子输运"]
 source_raw: "2025-2503.22920-magneto-transport-of-pressure-induced-flatbands-in-large-ang.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -107,6 +107,7 @@ Hofstadter 谱和整数量子霍尔效应可作为强场光学实验的物态标
 - [[压力调控]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强磁场]]
 - [[拓扑相]]
 - [[莫尔材料]]

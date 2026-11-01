@@ -2,9 +2,9 @@
 title: "高次谐波光谱探测固体中的强束缚激子"
 type: "papers"
 created: "2026-10-26T18:52:01Z"
-updated: "2026-10-26T18:54:41Z"
+updated: "2026-10-31T11:41:35Z"
 tags: ["强场超快光学", "高次谐波光谱", "强束缚激子", "一维固体模拟", "激子布居读出"]
-related: ["从头算固体模拟", "强场超快", "激子布居动力学", "量子几何", "量子几何反演", "非线性光谱读出", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["从头算固体模拟", "强场超快", "强场超快光学", "激子布居动力学", "量子几何", "量子几何反演", "非线性光谱读出", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2104.07366-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -64,18 +64,6 @@ review_status: "pending"
 - 原始材料：2024-2104.07366-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md
 - A. T. Strand et al.,
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[从头算固体模拟]]
-- [[强场超快]]
-- [[激子布居动力学]]
-- [[量子几何]]
-- [[量子几何反演]]
-- [[非线性光谱读出]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +80,17 @@ review_status: "pending"
 **适用边界**：摘要级：一维从头算模拟，实验未验证；标度律适用区间与参数敏感性未给；需排除自由载流子/谐波重叠/边界效应对边带的贡献；布居反推唯一性待检验；元数据年份 2024 与 arXiv 2104 编号矛盾需回源核对；正文尾部截断（作者列表不完整）。
 **代表作**：A. T. Strand et al., High harmonic spectroscopy of strongly bound excitons in solids, arXiv:2104.07366
 *方法卡回补 2026-10-26*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[从头算固体模拟]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[激子布居动力学]]
+- [[量子几何]]
+- [[量子几何反演]]
+- [[非线性光谱读出]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

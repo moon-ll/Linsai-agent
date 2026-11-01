@@ -2,9 +2,9 @@
 title: "Chern数"
 type: "concepts"
 created: "2026-09-27T12:39:52Z"
-updated: "2026-10-24T11:03:18Z"
+updated: "2026-10-31T11:38:19Z"
 tags: ["拓扑", "陈绝缘体", "整数拓扑"]
-related: ["Berry曲率", "三步模型", "交变磁体", "拓扑绝缘体", "贝里联络", "量子几何", "高次谐波产生"]
+related: ["Berry", "Berry曲率", "三步模型", "交变磁体", "拓扑绝缘体", "贝里联络", "量子几何", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -49,6 +49,7 @@ Chern number 的核心原理与直觉锚点，配合 [[高次谐波产生]] 等�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
 - [[三步模型]]
 - [[交变磁体]]

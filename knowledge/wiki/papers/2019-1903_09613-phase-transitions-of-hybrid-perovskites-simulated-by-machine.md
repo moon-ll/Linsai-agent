@@ -2,9 +2,9 @@
 title: "机器学习力场在线训练模拟杂化钙钛矿相变：MAPbI3 相变温度与 Landau 理论复现"
 type: "papers"
 created: "2026-10-18T12:02:23Z"
-updated: "2026-10-24T04:55:21Z"
+updated: "2026-10-31T11:40:17Z"
 tags: ["机器学习力场", "杂化钙钛矿", "MAPbI3", "相变", "贝叶斯推断", "分子动力学", "强场超快关联"]
-related: ["Landau 相变理论", "光致相变", "强场超快", "强场驱动", "瞬态结构动力学", "瞬态量子相变", "第一性原理精度+大尺度MD"]
+related: ["Landau 相变理论", "光致相变", "强场超快", "强场超快光学", "强场驱动", "瞬态结构动力学", "瞬态量子相变", "第一性原理精度+大尺度MD"]
 source_raw: "2019-1903.09613-phase-transitions-of-hybrid-perovskites-simulated-by-machine.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,6 +73,7 @@ review_status: "pending"
 - [[Landau 相变理论]]
 - [[光致相变]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[瞬态结构动力学]]
 - [[瞬态量子相变]]

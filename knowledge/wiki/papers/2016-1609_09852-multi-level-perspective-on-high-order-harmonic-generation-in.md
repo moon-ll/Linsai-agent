@@ -2,9 +2,9 @@
 title: "2016-1609_09852-multi-level-perspective-on-high-order-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T18:10:34Z"
-updated: "2026-10-25T18:57:07Z"
+updated: "2026-10-31T11:40:04Z"
 tags: []
-related: ["1609.09852", "TDSE", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1609.09852", "Berry", "Ndabashimiye", "TDSE", "Vampa", "Vampa 等", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1609.09852-multi-level-perspective-on-high-order-harmonic-generation-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -222,7 +222,11 @@ Vampa 等提出的实空间三步图像（电子—空穴对被场拉开、穿�
 ## 关联概念
 
 - [[1609.09852]]
+- [[Berry]]
+- [[Ndabashimiye]]
 - [[TDSE]]
+- [[Vampa]]
+- [[Vampa 等]]
 - [[三步模型]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]

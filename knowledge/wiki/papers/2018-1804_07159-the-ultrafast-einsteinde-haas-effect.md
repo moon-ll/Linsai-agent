@@ -1,18 +1,16 @@
 ---
-
 title: "2018-1804_07159-the-ultrafast-einsteinde-haas-effect"
 type: "papers"
 created: "2026-09-20T10:56:09Z"
-updated: "2026-09-26T04:57:55Z"
+updated: "2026-10-31T11:40:10Z"
 tags: []
-related: ["pump-probe", "强场超快"]
+related: ["pump-probe", "强场超快", "强场超快光学"]
 source_raw: "2018-1804.07159-the-ultrafast-einsteinde-haas-effect.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -62,12 +60,6 @@ digest_level: "abstract"
   - 蒸馏时间：2026-09-20T10:55:39Z
   - 备注：原始材料仅有元数据、无摘要，本笔记为骨架级占位，待补全文后深化。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[pump-probe]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +76,11 @@ digest_level: "abstract"
 **适用边界**：页面自注'原始材料只有标题和元数据、摘要为空、未拿到正文，本笔记为骨架级占位'，具体数值、样品体系、时间分辨手段均缺（'测到了 X 皮秒响应'之类说法属编造，未写）；角动量转移各环节（自旋→轨道→晶格→整体转动）的时标分配未探；样品力学边界条件（悬浮/固定/薄膜衬底）对 EdH 信号的限制、磁化弛豫与机械振荡的相干耦合是否观测到，均待全文。
 **代表作**：The ultrafast Einstein–de Haas effect（arXiv:1804.07159，2018，骨架级占位条目）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[pump-probe]]
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

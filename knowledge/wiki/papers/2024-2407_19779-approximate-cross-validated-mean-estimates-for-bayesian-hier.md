@@ -2,9 +2,9 @@
 title: "AXE: 用全数据后验方差-协方差近似交叉验证均值估计（贝叶斯层次回归）"
 type: "papers"
 created: "2026-10-18T18:53:08Z"
-updated: "2026-10-25T18:58:43Z"
+updated: "2026-10-31T11:42:43Z"
 tags: ["Bayesian-inference", "hierarchical-model", "cross-validation", "LOO-CV", "variance-covariance", "computational-statistics", "potential-method"]
-related: ["协方差矩阵", "多条件数据联合拟合", "强场实验不确定性量化", "强场超快", "方差-协方差矩阵", "留一交叉验证(LOO-CV)", "贝叶斯层次回归"]
+related: ["协方差矩阵", "多条件数据联合拟合", "强场实验不确定性量化", "强场超快", "强场超快光学", "方差-协方差矩阵", "留一交叉验证(LOO-CV)", "贝叶斯层次回归"]
 source_raw: "2024-2407.19779-approximate-cross-validated-mean-estimates-for-bayesian-hier.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -80,6 +80,7 @@ review_status: "pending"
 - [[多条件数据联合拟合]]
 - [[强场实验不确定性量化]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[方差-协方差矩阵]]
 - [[留一交叉验证(LOO-CV)]]
 - [[贝叶斯层次回归]]

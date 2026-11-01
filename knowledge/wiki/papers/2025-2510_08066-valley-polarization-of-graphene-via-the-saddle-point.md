@@ -2,9 +2,9 @@
 title: "2025-2510_08066-valley-polarization-of-graphene-via-the-saddle-point"
 type: "papers"
 created: "2026-09-27T00:02:44Z"
-updated: "2026-10-25T19:01:15Z"
+updated: "2026-10-31T11:46:39Z"
 tags: []
-related: ["TDDFT", "层间耦合", "强场超快", "强场驱动", "能谷极化", "谷极化", "赝磁场", "载波包络相位", "量子几何"]
+related: ["Lange", "TDDFT", "层间耦合", "强场超快", "强场驱动", "能谷极化", "谷极化", "赝磁场", "载波包络相位", "量子几何"]
 source_raw: "2025-2510.08066-valley-polarization-of-graphene-via-the-saddle-point.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,6 +126,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Lange]]
 - [[TDDFT]]
 - [[层间耦合]]
 - [[强场超快]]

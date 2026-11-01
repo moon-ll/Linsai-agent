@@ -2,9 +2,9 @@
 title: "Tuning high-harmonic generation via interlayer spacing in AA-stacking bilayer MoS2"
 type: "papers"
 created: "2026-10-23T04:52:43Z"
-updated: "2026-10-24T10:59:07Z"
+updated: "2026-10-31T11:47:54Z"
 tags: ["高次谐波产生", "量子干涉", "AA堆叠双层MoS2", "强场超快光学"]
-related: ["二维材料HHG", "多带SBE模型", "层间距调控", "强场超快", "相干控制", "高次谐波产生"]
+related: ["二维材料HHG", "多带SBE模型", "层间距调控", "强场超快", "强场超快光学", "相干控制", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-s10043-025-01020-8-tuning-high-harmonic-generation-via-interlayer-spacing-in-aa.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -69,6 +69,8 @@ review_status: "pending"
 - [[多带SBE模型]]
 - [[层间距调控]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相干控制]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

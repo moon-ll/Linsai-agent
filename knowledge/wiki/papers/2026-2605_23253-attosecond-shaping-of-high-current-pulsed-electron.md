@@ -2,9 +2,9 @@
 title: "2026-2605_23253-attosecond-shaping-of-high-current-pulsed-electron"
 type: "papers"
 created: "2026-08-29T15:29:23Z"
-updated: "2026-10-26T18:55:11Z"
+updated: "2026-10-31T11:50:20Z"
 tags: []
-related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2605.03794", "2606.31573", "Attosecond shaping of high-current pulsed electron beams", "Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline", "交变磁体", "圆二色性", "强场超快", "强场驱动", "莫尔超晶格", "贝叶斯反演", "量子几何", "阿秒科学", "阿秒脉冲串", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
+related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2605.03794", "2606.31573", "Attosecond shaping of high-current pulsed electron beams", "Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline", "Mizuno", "交变磁体", "圆二色性", "强场超快", "强场驱动", "莫尔超晶格", "贝叶斯反演", "量子几何", "阿秒科学", "阿秒脉冲串", "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"]
 source_raw: "2026-2605.23253-attosecond-shaping-of-high-current-pulsed-electron.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -231,6 +231,7 @@ Gap: 此前阿秒电子脉冲的演示(如 BaWa++ 等)都是亚相对论 30 keV 
 - [[2606.31573]]
 - [[Attosecond shaping of high-current pulsed electron beams]]
 - [[Attosecond shaping of high-current pulsed electron beams in a home-built 37-keV beamline]]
+- [[Mizuno]]
 - [[交变磁体]]
 - [[圆二色性]]
 - [[强场超快]]

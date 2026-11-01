@@ -2,9 +2,9 @@
 title: "2026-2510_16546-high-harmonic-generation-light-source-with-polariz"
 type: "papers"
 created: "2026-08-29T14:20:31Z"
-updated: "2026-10-27T18:55:36Z"
+updated: "2026-10-31T11:48:29Z"
 tags: []
-related: ["2025-251016546-high-harmonic-generation-light-source-with-po", "2510.16546", "Berry 曲率", "arpes", "强场驱动", "拓扑绝缘体", "相位匹配", "量子几何", "量子几何反演", "量子几何张量"]
+related: ["2025-251016546-high-harmonic-generation-light-source-with-po", "2510.16546", "Berry", "Berry 曲率", "arpes", "强场驱动", "拓扑绝缘体", "相位匹配", "量子几何", "量子几何反演", "量子几何张量"]
 source_raw: "2026-2510.16546-high-harmonic-generation-light-source-with-polariz.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -334,6 +334,7 @@ TrARPES 的 HHG 探针两个关键参数长期未被系统优化：束斑尺寸�
 
 - [[2025-251016546-high-harmonic-generation-light-source-with-po]]
 - [[2510.16546]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[强场驱动]]

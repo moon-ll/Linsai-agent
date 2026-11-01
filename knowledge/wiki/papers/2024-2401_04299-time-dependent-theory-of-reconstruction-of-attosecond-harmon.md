@@ -2,9 +2,9 @@
 title: "多光子跃迁干涉下阿秒谐波拍频重建的时域理论"
 type: "papers"
 created: "2026-10-28T18:53:09Z"
-updated: "2026-10-29T04:55:10Z"
+updated: "2026-10-31T11:41:43Z"
 tags: ["强场超快光学", "阿秒物理", "RABBIT", "多光子跃迁", "时域理论"]
-related: ["RABBIT", "RABBIT 重建", "TDSE", "半经典鞍点近似", "多光子干涉", "强场超快", "阿秒脉冲串", "阿秒谐波拍频"]
+related: ["RABBIT", "RABBIT 重建", "TDSE", "半经典鞍点近似", "多光子干涉", "强场超快", "强场超快光学", "阿秒脉冲串", "阿秒谐波拍频"]
 source_raw: "2024-2401.04299-time-dependent-theory-of-reconstruction-of-attosecond-harmon.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -108,6 +108,7 @@ review_status: "pending"
 - [[半经典鞍点近似]]
 - [[多光子干涉]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[阿秒脉冲串]]
 - [[阿秒谐波拍频]]
 <!-- /linsai-wikilinks -->

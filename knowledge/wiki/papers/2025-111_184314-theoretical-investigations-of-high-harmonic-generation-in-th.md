@@ -2,9 +2,9 @@
 title: "Weyl半金属WP2中高次谐波产生的理论研究"
 type: "papers"
 created: "2026-10-14T04:52:33Z"
-updated: "2026-10-26T18:54:48Z"
+updated: "2026-10-31T11:43:53Z"
 tags: ["HHG", "Weyl半金属", "WP2", "强场超快", "半导体Bloch方程", "选择规则", "反常椭圆依赖", "PhysRevB"]
-related: ["5-11", "NSFC-强场超快", "Wannier规范SBE", "Weyl semimetal", "Weyl半金属", "Weyl半金属HHG", "general-ssh-weyl-20260920", "半导体Bloch方程", "反常椭圆依赖", "强场超快", "强场驱动", "拓扑绝缘体", "选择规则与拓扑", "高次谐波产生"]
+related: ["5-11", "Berry", "Luu", "NSFC-强场超快", "Wannier规范SBE", "Weyl semimetal", "Weyl半金属", "Weyl半金属HHG", "general-ssh-weyl-20260920", "半导体Bloch方程", "反常椭圆依赖", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "选择规则与拓扑", "高次谐波产生"]
 source_raw: "2025-111.184314-theoretical-investigations-of-high-harmonic-generation-in-th.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -88,6 +88,8 @@ review_status: "pending"
 ## 关联概念
 
 - [[5-11]]
+- [[Berry]]
+- [[Luu]]
 - [[NSFC-强场超快]]
 - [[Wannier规范SBE]]
 - [[Weyl semimetal]]
@@ -97,6 +99,7 @@ review_status: "pending"
 - [[半导体Bloch方程]]
 - [[反常椭圆依赖]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[选择规则与拓扑]]

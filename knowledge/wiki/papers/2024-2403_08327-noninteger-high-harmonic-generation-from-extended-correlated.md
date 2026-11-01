@@ -2,9 +2,9 @@
 title: "非整数高次谐波产生——扩展关联体系中的 Fermi-Hubbard 视角"
 type: "papers"
 created: "2026-08-28T10:37:51Z"
-updated: "2026-10-25T18:58:11Z"
+updated: "2026-10-31T11:41:59Z"
 tags: ["高次谐波", "非整数谐波", "Fermi-Hubbard模型", "强关联体系", "固体HHG", "量子几何", "阿秒科学", "强场超快"]
-related: ["2403.08327", "Floquet理论", "Mott绝缘体", "TDDFT", "TDSE", "general-quantum-geometry-inversion-20260726", "关联电子HHG", "动态对称性破缺", "强关联体系", "强场超快", "有限尺寸效应", "能带重构", "贝里联络", "量子几何", "量子几何反演", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学", "高次谐波选律"]
+related: ["2403.08327", "Berry", "Floquet理论", "Ghimire", "Ghimire 等人", "Han", "Lange", "Mott绝缘体", "Silva", "TDDFT", "TDSE", "Vampa", "general-quantum-geometry-inversion-20260726", "关联电子HHG", "动态对称性破缺", "强关联体系", "强场超快", "有限尺寸效应", "能带重构", "贝里联络", "量子几何", "量子几何反演", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学", "高次谐波选律"]
 source_raw: "2024-2403.08327-noninteger-high-harmonic-generation-from-extended-correlated.md"
 growth_stage: "growing"
 confidence: 0.72
@@ -152,10 +152,17 @@ merged_from: ["wiki/papers/2403.08327.md"]
 ## 关联概念
 
 - [[2403.08327]]
+- [[Berry]]
 - [[Floquet理论]]
+- [[Ghimire]]
+- [[Ghimire 等人]]
+- [[Han]]
+- [[Lange]]
 - [[Mott绝缘体]]
+- [[Silva]]
 - [[TDDFT]]
 - [[TDSE]]
+- [[Vampa]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[关联电子HHG]]
 - [[动态对称性破缺]]

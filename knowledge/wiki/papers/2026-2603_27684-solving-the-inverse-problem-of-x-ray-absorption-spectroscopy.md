@@ -2,9 +2,9 @@
 title: "Solving the inverse problem of X-ray absorption spectroscopy via physics-informed deep learning"
 type: "papers"
 created: "2026-10-08T18:53:07Z"
-updated: "2026-10-24T04:59:34Z"
+updated: "2026-10-31T11:49:29Z"
 tags: ["XAS", "physics-informed-deep-learning", "inverse-problem", "ultrafast-spectroscopy", "strong-field"]
-related: ["X射线吸收光谱", "强场超快", "强场超快诊断", "物理信息神经网络", "阿秒瞬态吸收", "频域正则化"]
+related: ["X射线吸收光谱", "强场超快", "强场超快光学", "强场超快诊断", "物理信息神经网络", "阿秒瞬态吸收", "频域正则化"]
 source_raw: "2026-2603.27684-solving-the-inverse-problem-of-x-ray-absorption-spectroscopy.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -78,6 +78,7 @@ review_status: "pending"
 
 - [[X射线吸收光谱]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快诊断]]
 - [[物理信息神经网络]]
 - [[阿秒瞬态吸收]]

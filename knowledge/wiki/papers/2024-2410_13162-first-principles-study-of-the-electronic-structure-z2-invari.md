@@ -2,9 +2,9 @@
 title: "CsV3Sb5 的电子结构、Z2 不变量与量子振荡：第一性原理研究"
 type: "papers"
 created: "2026-10-01T04:51:58Z"
-updated: "2026-10-24T10:56:53Z"
+updated: "2026-10-31T11:43:14Z"
 tags: ["kagome", "CsV3Sb5", "Z2-invariants", "CDW", "DFT", "topological-materials", "quantum-oscillation"]
-related: ["arpes", "光致拓扑相变", "强场超快", "强场超快光谱", "强场高次谐波", "强拓扑绝缘体", "拓扑绝缘体", "电荷密度波", "电荷密度波动力学", "相干声子"]
+related: ["arpes", "光致拓扑相变", "强场超快", "强场超快光学", "强场超快光谱", "强场高次谐波", "强拓扑绝缘体", "拓扑绝缘体", "电荷密度波", "电荷密度波动力学", "相干声子"]
 source_raw: "2024-2410.13162-first-principles-study-of-the-electronic-structure-z2-invari.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -75,6 +75,7 @@ review_status: "pending"
 - [[arpes]]
 - [[光致拓扑相变]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光谱]]
 - [[强场高次谐波]]
 - [[强拓扑绝缘体]]

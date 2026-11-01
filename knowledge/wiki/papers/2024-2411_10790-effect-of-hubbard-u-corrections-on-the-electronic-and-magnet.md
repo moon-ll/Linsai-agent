@@ -2,9 +2,9 @@
 title: "2024-2411_10790-effect-of-hubbard-u-corrections-on-the-electronic-and-magnet"
 type: "papers"
 created: "2026-09-25T19:37:09Z"
-updated: "2026-10-26T10:56:54Z"
+updated: "2026-10-31T11:43:24Z"
 tags: []
-related: ["2609.01844", "CrSb", "Effect of Hubbard U corrections on the electronic and magnetic properties of 2D materials: A high-throughput study", "MnPS3", "TDDFT", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格"]
+related: ["2609.01844", "Berry", "CrSb", "Effect of Hubbard U corrections on the electronic and magnetic properties of 2D materials: A high-throughput study", "MnPS3", "TDDFT", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "强场超快", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格"]
 source_raw: "2024-2411.10790-effect-of-hubbard-u-corrections-on-the-electronic-and-magnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -191,6 +191,7 @@ merged_from: ["wiki/papers/2411.10790.md"]
 ## 关联概念
 
 - [[2609.01844]]
+- [[Berry]]
 - [[CrSb]]
 - [[Effect of Hubbard U corrections on the electronic and magnetic properties of 2D materials: A high-throughput study]]
 - [[MnPS3]]

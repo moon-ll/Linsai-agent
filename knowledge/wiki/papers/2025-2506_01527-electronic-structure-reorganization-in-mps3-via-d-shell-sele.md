@@ -2,9 +2,9 @@
 title: "2025-2506_01527-electronic-structure-reorganization-in-mps3-via-d-shell-sele"
 type: "papers"
 created: "2026-08-29T04:52:41Z"
-updated: "2026-10-26T10:57:21Z"
+updated: "2026-10-31T11:45:22Z"
 tags: []
-related: ["arpes", "dmft", "强关联体系", "强场超快", "强场驱动", "自旋劈裂", "贝里相位", "超快自旋动力学", "量子几何"]
+related: ["arpes", "dmft", "交变磁性（altermagnetism）", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "贝里相位", "超快自旋动力学", "量子几何"]
 source_raw: "2025-2506.01527-electronic-structure-reorganization-in-mps3-via-d-shell-sele.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,13 +103,34 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2506.01527）；工具链：VASP + SPECS Phoibos 150 / Kreios 150
 *方法卡回补 2026-09-28*
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：碱金属插层 MPS₃ 电子结构重构的三角验证（XPS + ARPES/动量显微镜 + DFT+U 非磁近似）
+
+**原理**：实验-理论三角验证：① 化学气相输运/商业 MPS₃ 单晶 UHV 胶带剥离（<1×10⁻⁹ mbar），SAES 碱金属源沉积 Li/Cs（~1×10⁻⁸ mbar，8.5 A 加热）；② XPS（SPECS Phoibos 150，单色 Al Kα 1486.8 eV，Au(111) 费米边标定，Gauss-Lorentz 比 0.3 + Shirley 背景 Voigt 拟合）跟踪 d 壳层选择重构的化学位移；③ ARPES/动量显微镜（Kreios 150 + He Iα 21.22 eV / fs-XUV 26.4 eV 第 10 谐波，p 偏振，300 K 顺磁相，±2.2 Å⁻¹）测能带重构；④ DFT+U（VASP，PAW/PBE，Fe 1.9/Ni 4.5/Co 4.6/Mn 5.0 eV 由能带比对确定，非磁 NM 近似）+ TS 范德华修正，2×2×2 超胞 Li 插层形成能与 Bader 电荷（FePS₃ −1.39、NiPS₃ −2.07、CoPS₃ −3.71、MnPS₃ −1.49 eV；Li→CoPS₃ 转移 ~0.89 e）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| XPS | Al Kα 1486.8 eV，束斑 2 mm，12.1 kV/111 W；Voigt（GL 比 0.3）+ Shirley 背景 | §XPS |
+| ARPES/MM | He Iα 21.22 eV / XUV H10 26.4 eV，p 偏振，300 K；动量范围 ±2.2 Å⁻¹ | §ARPES |
+| DFT+U | U：Fe 1.9 / Ni 4.5 / Co 4.6 / Mn 5.0 eV；截断 600 eV；收敛 10⁻⁵ eV；6×6×6 k 网格；真空 15 Å；NM 近似；力 <0.001 eV/Å | §DFT |
+
+**适用边界**：非磁（NM）近似忽略反铁磁序对插层电子结构的贡献；U 值由能带经验比对确定；碱金属沉积量控制依赖源电流经验标定（表面均匀性未独立表征）。
+**代表作**：本文（arXiv:2506.01527）；工具链：VASP + SPECS Phoibos 150 / Kreios 150
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[arpes]]
 - [[dmft]]
+- [[交变磁性（altermagnetism）]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[贝里相位]]

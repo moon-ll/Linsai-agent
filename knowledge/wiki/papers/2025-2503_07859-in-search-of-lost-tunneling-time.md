@@ -2,9 +2,9 @@
 title: "In Search Of Lost Tunneling Time"
 type: "papers"
 created: "2026-10-16T04:53:23Z"
-updated: "2026-10-24T10:57:32Z"
+updated: "2026-10-31T11:44:40Z"
 tags: ["tunneling-time", "attoclock", "weak-value", "strong-field-ionization", "attosecond"]
-related: ["attoclock", "attosecond-streaking", "strong-field-ionization", "tunneling-time", "weak-measurement", "强场电离", "强场超快", "阿秒科学", "隧穿时间"]
+related: ["attoclock", "attosecond-streaking", "strong-field-ionization", "tunneling-time", "weak-measurement", "强场电离", "强场超快", "强场超快光学", "阿秒时钟", "阿秒科学", "隧穿时间"]
 source_raw: "2025-2503.07859-in-search-of-lost-tunneling-time.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,6 +75,8 @@ review_status: "pending"
 - [[weak-measurement]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
+- [[阿秒时钟]]
 - [[阿秒科学]]
 - [[隧穿时间]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2407_03364-comment-on-charge-pumping-with-strong-spin-orbit-coupling-fe"
 type: "papers"
 created: "2026-08-29T09:06:05Z"
-updated: "2026-10-25T18:58:37Z"
+updated: "2026-10-31T11:42:33Z"
 tags: []
-related: ["2304.02619", "Berry 曲率", "强场超快", "强场驱动", "磁驱动高次谐波产生的标度律与自旋-轨道耦合体系", "莫尔超晶格", "量子几何", "量子几何张量", "量子输运", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2304.02619", "Berry", "Berry 曲率", "Han", "强场超快", "强场驱动", "磁驱动高次谐波产生的标度律与自旋-轨道耦合体系", "莫尔超晶格", "量子几何", "量子几何张量", "量子输运", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.03364-comment-on-charge-pumping-with-strong-spin-orbit-coupling-fe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,7 +88,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2304.02619]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[磁驱动高次谐波产生的标度律与自旋-轨道耦合体系]]

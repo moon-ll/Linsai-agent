@@ -2,9 +2,9 @@
 title: "2025-2511_02447-non-altermagnetic-spin-texture-in-mnte"
 type: "papers"
 created: "2026-08-29T06:43:03Z"
-updated: "2026-10-26T18:54:59Z"
+updated: "2026-10-31T11:46:59Z"
 tags: []
-related: ["2511.02447", "5-11", "Berry 曲率", "CrSb", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规"]
+related: ["2511.02447", "5-11", "Berry", "Berry 曲率", "CrSb", "PLAN", "arpes", "general-new-idea-20260822", "pump-probe", "Šmejkal 等人", "交变磁体", "交变磁性（altermagnetism）", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2025-2511.02447-non-altermagnetic-spin-texture-in-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -222,13 +222,18 @@ merged_from: ["wiki/papers/2511.02447.md"]
 
 - [[2511.02447]]
 - [[5-11]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
+- [[PLAN]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[pump-probe]]
+- [[Šmejkal 等人]]
 - [[交变磁体]]
+- [[交变磁性（altermagnetism）]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[超快自旋动力学]]

@@ -2,9 +2,9 @@
 title: "2025-2505_22883-spectrally-resolved-higher-order-photon-statistics-of-sponta"
 type: "papers"
 created: "2026-08-29T05:10:48Z"
-updated: "2026-10-25T19:00:23Z"
+updated: "2026-10-31T11:45:19Z"
 tags: []
-related: ["2505.22883", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "亮压缩真空", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "阿秒科学"]
+related: ["2505.22883", "Han", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "亮压缩真空", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2025-2505.22883-spectrally-resolved-higher-order-photon-statistics-of-sponta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -147,10 +147,30 @@ merged_from: ["wiki/papers/2505.22883.md"]
 **代表作**：本文（arXiv:2505.22883）；效率标定参考：Rockovich arXiv:2401.02319
 *方法卡回补 2026-09-28*
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：自发参量下转换光谱分辨高阶光子统计（波长×功率×符合窗三维扫描 + 探测器网络概率修正）
+
+**原理**：400 nm 泵浦（Ti:Sapph 倍频，250 kHz/270 fs）聚焦入 1 mm β-BBO（Type-I e→o+o 非共线）产生简并点 800 nm 光子对；信号臂经光谱仪（50 线/mm 光栅、50 µm 狭缝）选频后耦合进四探测器 GRIN 多模光纤 HBT 干涉仪符合计数（TCSPC 时间标记，事后改符合窗）；系统探测效率 η_setup=12±2% 用理论信号速率结合实测事件标定；APD 无光子数分辨，用 3 个 50:50 分束器四级探测器网络的量子概率修正（A₂=0.25、A₃=0.0625、A₄≈0.0156）把 n=1+,2+,3+ 事件反演为真实 n=1,2,3 概率；分布用 Poisson、负二项（热态）及卷积三种模型拟合（至 n=8），按负二项参数算 ⟨n⟩=r(1−p)/p。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 泵浦 | 400 nm，250 kHz，270 fs；焦点束腰 Wp=146±3 µm FWHM；收集束腰 Ws=189±10 µm | §装置 |
+| 参数扫描 | 10 个波长 783–819 nm（步长 4 nm）× 4 泵浦功率（56–156 nJ：14/25/33/39 mW）× 符合窗 Δτ 0.165–0.823 ns | §扫描 |
+| 探测效率 | η_setup = 12±2%（APD 800 nm QE ~7%，780–820 nm 波动 ±1%） | §标定 |
+
+**适用边界**：光谱分辨与通量折中（50 µm 狭缝）；APD 非光子数分辨需分束器网络反演（引入 Aₙ 修正误差）；分布拟合至 n=8，更高光子数截断；泵浦功率扫描范围限弱增益区。
+**代表作**：本文（arXiv:2505.22883）；效率标定参考：Rockovich arXiv:2401.02319
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2505.22883]]
+- [[Han]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[pump-probe]]
 - [[亮压缩真空]]

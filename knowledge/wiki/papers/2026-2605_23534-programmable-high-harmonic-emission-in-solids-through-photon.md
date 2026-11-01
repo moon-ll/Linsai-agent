@@ -2,9 +2,9 @@
 title: "固体中通过光子路径实现可编程高次谐波发射"
 type: "papers"
 created: "2026-08-28T10:45:30Z"
-updated: "2026-10-26T10:58:33Z"
+updated: "2026-10-31T11:50:21Z"
 tags: ["高次谐波", "固体HHG", "光子路径", "强场超快", "可编程发射", "能带工程"]
-related: ["2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo", "2605.23534", "2605.28236", "CEP稳定", "general-moire-strong-field-probe-20260726", "三步模型", "光子路径理论", "压缩态", "固体高次谐波", "强场超快", "相位匹配", "能带结构调控", "能谷电子学", "莫尔强场探测", "莫尔超晶格", "阿秒固体"]
+related: ["2026-2605_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo", "2605.23534", "2605.28236", "CEP稳定", "Ghimire", "Han", "Silva", "general-moire-strong-field-probe-20260726", "三步模型", "光子路径理论", "压缩态", "固体高次谐波", "强场超快", "相位匹配", "能带结构调控", "能谷电子学", "莫尔强场探测", "莫尔超晶格", "阿秒固体"]
 source_raw: "2026-2605.23534-programmable-high-harmonic-emission-in-solids-through-photon.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -134,6 +134,9 @@ Gap：虽然已有大量工作展示了固体HHG的调制（双色彩、热载�
 - [[2605.23534]]
 - [[2605.28236]]
 - [[CEP稳定]]
+- [[Ghimire]]
+- [[Han]]
+- [[Silva]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[三步模型]]
 - [[光子路径理论]]

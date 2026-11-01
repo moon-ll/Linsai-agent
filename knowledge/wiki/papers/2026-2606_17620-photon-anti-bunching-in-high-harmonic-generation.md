@@ -2,9 +2,9 @@
 title: "2026-2606_17620-photon-anti-bunching-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T05:54:15Z"
-updated: "2026-10-26T10:58:41Z"
+updated: "2026-10-31T12:59:12Z"
 tags: []
-related: ["2504.13287", "2606.17620", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "压缩态", "强场超快", "强场驱动", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["2504.13287", "2606.17620", "Gorlach", "Heide", "Lewenstein", "Stammer", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "压缩态", "强场超快", "强场驱动", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2606.17620-photon-anti-bunching-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -235,6 +235,10 @@ merged_from: ["wiki/papers/2606.17620.md"]
 
 - [[2504.13287]]
 - [[2606.17620]]
+- [[Gorlach]]
+- [[Heide]]
+- [[Lewenstein]]
+- [[Stammer]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[三步模型]]
 - [[压缩态]]

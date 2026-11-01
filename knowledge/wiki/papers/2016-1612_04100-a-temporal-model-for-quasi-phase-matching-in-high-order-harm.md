@@ -2,9 +2,9 @@
 title: "2016-1612_04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm"
 type: "papers"
 created: "2026-08-29T16:15:09Z"
-updated: "2026-10-25T18:57:07Z"
+updated: "2026-10-31T11:40:05Z"
 tags: []
-related: ["强场驱动", "相位匹配", "相干控制", "量子几何", "阿秒科学", "非线性光学"]
+related: ["Lewenstein", "强场驱动", "相位匹配", "相干控制", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2016-1612.04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,6 +122,7 @@ HHG 是强场非线性光学过程，可在 EUV/X 波长区产生相干辐射，
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Lewenstein]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[相干控制]]

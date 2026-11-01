@@ -2,9 +2,9 @@
 title: "2024-2404_05020-time-resolved-magneto-optical-effects-in-the-altermagnet-can"
 type: "papers"
 created: "2026-08-29T05:13:24Z"
-updated: "2026-10-26T10:56:38Z"
+updated: "2026-10-31T11:42:05Z"
 tags: []
-related: ["2404.05020", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快磁光", "超快自旋动力学", "量子几何", "量子几何张量"]
+related: ["2404.05020", "Han", "PLAN", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快磁光", "超快自旋动力学", "量子几何", "量子几何张量"]
 source_raw: "2024-2404.05020-time-resolved-magneto-optical-effects-in-the-altermagnet-can.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -168,6 +168,8 @@ merged_from: ["wiki/papers/2404.05020.md"]
 ## 关联概念
 
 - [[2404.05020]]
+- [[Han]]
+- [[PLAN]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[pump-probe]]

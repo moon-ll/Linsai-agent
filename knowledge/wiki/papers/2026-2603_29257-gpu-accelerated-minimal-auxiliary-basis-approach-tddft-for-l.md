@@ -2,9 +2,9 @@
 title: "GPU加速的极小辅助基组TDDFT方法用于大有机分子"
 type: "papers"
 created: "2026-09-13T12:04:23Z"
-updated: "2026-10-25T19:03:03Z"
+updated: "2026-10-31T11:49:31Z"
 tags: ["TDDFT", "GPU加速", "辅助基组", "计算化学", "GPU4PySCF", "大体系电子结构"]
-related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2024-2403_03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe", "2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res", "2302.04127", "2403.03620", "2504.02567", "2505.01188", "2603.29257", "2607.11300", "DFT计算", "PySCF生态", "TDDFT", "TDDFT实时演化", "general-moire-strong-field-probe-20260726", "含时密度泛函", "强场电离", "强场超快", "强场超快光学", "强场高次谐波", "电子动力学模拟", "莫尔超晶格", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2024-2403_03620-fast-spectroscopic-imaging-using-extreme-ultraviolet-interfe", "2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res", "2302.04127", "2403.03620", "2504.02567", "2505.01188", "2603.29257", "2607.11300", "DFT计算", "Gao", "PySCF生态", "TDDFT", "TDDFT实时演化", "Yan", "general-moire-strong-field-probe-20260726", "含时密度泛函", "强场电离", "强场超快", "强场超快光学", "强场高次谐波", "电子动力学模拟", "莫尔超晶格", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2603.29257-gpu-accelerated-minimal-auxiliary-basis-approach-tddft-for-l.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -146,9 +146,11 @@ merged_from: ["wiki/papers/2603.29257.md"]
 - [[2603.29257]]
 - [[2607.11300]]
 - [[DFT计算]]
+- [[Gao]]
 - [[PySCF生态]]
 - [[TDDFT]]
 - [[TDDFT实时演化]]
+- [[Yan]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[含时密度泛函]]
 - [[强场电离]]

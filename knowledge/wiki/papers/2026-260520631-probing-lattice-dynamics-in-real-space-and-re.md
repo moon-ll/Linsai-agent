@@ -2,9 +2,9 @@
 title: "Probing Lattice Dynamics in Real-Space and Real-Time — 固体HHG中的声子边带与模式全参数表征"
 type: "papers"
 created: "2026-09-23T04:50:28Z"
-updated: "2026-10-27T18:55:40Z"
+updated: "2026-10-31T11:50:03Z"
 tags: ["固体HHG", "高次谐波光谱学", "相干声子", "石墨烯", "声子边带", "晶格动力学", "电声耦合", "声子手性"]
-related: ["Berry 曲率", "Berry曲率", "Probing Lattice Dynamics in Real-Space and Real-Time", "arpes", "含时密度泛函", "固体HHG谱解释", "固体高次谐波", "声子手性", "层间耦合", "强场超快", "手性谐波光谱", "晶格动力学", "电声耦合反演", "电荷密度波", "相干声子", "石墨烯", "高次谐波光谱学"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "Probing Lattice Dynamics in Real-Space and Real-Time", "arpes", "含时密度泛函", "固体HHG谱解释", "固体高次谐波", "声子手性", "层间耦合", "强场超快", "强场超快光学", "手性谐波光谱", "晶格动力学", "电声耦合反演", "电荷密度波", "相干声子", "石墨烯", "高次谐波光谱学"]
 source_raw: "2026-260520631-probing-lattice-dynamics-in-real-space-and-re.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -181,6 +181,7 @@ merged_from: ["wiki/papers/2605.20631.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Probing Lattice Dynamics in Real-Space and Real-Time]]
@@ -191,6 +192,7 @@ merged_from: ["wiki/papers/2605.20631.md"]
 - [[声子手性]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[手性谐波光谱]]
 - [[晶格动力学]]
 - [[电声耦合反演]]

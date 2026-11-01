@@ -2,9 +2,9 @@
 title: "单层过渡金属硫族化合物的超快多脉冲烧蚀与缺陷生成"
 type: "papers"
 created: "2026-10-07T18:50:13Z"
-updated: "2026-10-25T18:57:31Z"
+updated: "2026-10-31T11:40:46Z"
 tags: ["强场超快", "飞秒烧蚀", "TMDC", "多脉冲累积效应", "缺陷工程"]
-related: ["2112.10743", "MoS2", "WS2", "亚烧蚀损伤", "单脉冲烧蚀阈值", "强场超快", "莫尔探针", "莫尔超晶格", "非线性光学"]
+related: ["2112.10743", "Han", "MoS2", "WS2", "亚烧蚀损伤", "单脉冲烧蚀阈值", "强场超快", "强场超快光学", "莫尔探针", "莫尔超晶格", "非线性光学"]
 source_raw: "2021-2112.10743-ultrafast-multi-shot-ablation-and-defect-generation-in-monol.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -104,11 +104,13 @@ The work establishes practical operation windows for MoS2-based strong-field dev
 ## 关联概念
 
 - [[2112.10743]]
+- [[Han]]
 - [[MoS2]]
 - [[WS2]]
 - [[亚烧蚀损伤]]
 - [[单脉冲烧蚀阈值]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[莫尔探针]]
 - [[莫尔超晶格]]
 - [[非线性光学]]

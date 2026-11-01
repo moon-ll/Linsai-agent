@@ -2,9 +2,9 @@
 title: "2024-2412_08509-high-order-amr-in-two-dimensional-magnetic-monolayers-from-s"
 type: "papers"
 created: "2026-09-27T02:02:32Z"
-updated: "2026-10-26T10:56:57Z"
+updated: "2026-10-31T11:43:32Z"
 tags: []
-related: ["Berry 曲率", "Berry曲率", "强场超快", "强场驱动", "自旋劈裂", "贝里联络", "量子几何", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "Wang", "强场超快", "强场驱动", "自旋劈裂", "贝里联络", "量子几何", "高次谐波产生"]
 source_raw: "2024-2412.08509-high-order-amr-in-two-dimensional-magnetic-monolayers-from-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,8 +122,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Wang]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[自旋劈裂]]

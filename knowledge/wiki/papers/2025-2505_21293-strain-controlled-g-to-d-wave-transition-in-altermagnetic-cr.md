@@ -102,3 +102,21 @@ digest_level: "fulltext"
 - [[莫尔超晶格]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：应变调控 CrSb 交变磁 g→d 波转变（自旋弹电导张量 + 两能带模型 + Wannier 谱函数/输运）
+
+**原理**：以四阶自旋弹电导张量 Γ̂（σ̂_s = σ̂_s0 + ΣΓ_{ij,kl}u_{kl}，自旋电导 σ̂_s=(ħ/2e)(σ_↑−σ_↓)）为对称性出发点：SPG 2̄6/2m2m1m 下四种剪切应变组态诱导非零自旋电流；最小两能带模型 H₀(k)=t₀|k|²τ₀+tk_yk_z(3k_x²−k_y²)τ_z 经 k→(1+û)k 引入应变，一阶修正给出各应变组态的自旋点群（u_xx−yy/u_xy/u_zx 保 AM 均为 d 波，u_yz 转 FM）；DFT：VASP 5.4.4 共线 GGA-PBE 无 U，VASP2WANNIER90 构造 Wannier 模型，WannierTools 迭代格林函数算谱函数 A↑/↓ 追踪费米面，WannierBerri 算电荷/自旋电导；自旋劈裂角 θ_ij=arctan(2(2e/ħ)σ^s_ij/σ^c_ii) 在洁净极限与弛豫时间无关。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| DFT 设置 | VASP 5.4.4，共线 GGA-PBE 无 U；截断 400 eV（含 SOC 800 eV）；k 网格 15×15×10（含 SOC 15×15×12）；PAW 赝势 | §DFT |
+| 结构 | 弛豫 a=4.073 Å（偏差 <0.8%）、c=5.067 Å（小 7.2%）；Cr 磁矩 2.1 µB（含 SOC 2.2 µB，实验 ~2.7 µB） | §DFT |
+| 应变幅值 | 0.5% 与 1%（费米面图展示用增强 20%）；含 SOC 假定 Néel 矢平行 c 轴，SOC 作微扰 | §费米面 |
+
+**适用边界**：两能带模型限 Γ 点附近低能结构；SOC 微扰处理限 Néel 矢固定沿 c；弛豫 c 偏差 7.2% 与磁矩低估提示泛函敏感；WannierBerri 电导为输运本征极限（洁净极限 SSA）。
+**代表作**：本文（arXiv:2505.21293）；工具链：VASP + VASP2WANNIER90 + WannierTools + WannierBerri
+*方法卡回补 2026-09-27*

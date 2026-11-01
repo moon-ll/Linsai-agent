@@ -2,9 +2,9 @@
 title: "2026-2604_21121-double-circular-dichroism-high-harmonic-spectrosco"
 type: "papers"
 created: "2026-08-29T14:59:05Z"
-updated: "2026-10-26T04:58:28Z"
+updated: "2026-10-31T11:49:56Z"
 tags: []
-related: ["2604.21121", "Berry 曲率", "Double circular dichroism high harmonic spectroscopy: An ultrafast probe for topological photocurrents", "TDDFT", "TDSE", "arpes", "circular-dichroism", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "反常速度", "圆二色性", "强场驱动", "拓扑绝缘体", "拓扑表面态", "拓扑边缘态", "时间反演对称性破缺", "莫尔超晶格", "量子几何"]
+related: ["2604.21121", "Berry", "Berry 曲率", "Double circular dichroism high harmonic spectroscopy: An ultrafast probe for topological photocurrents", "Han", "Lange", "TDDFT", "TDSE", "arpes", "circular-dichroism", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "反常速度", "圆二色性", "强场驱动", "拓扑绝缘体", "拓扑表面态", "拓扑边缘态", "时间反演对称性破缺", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2604.21121-double-circular-dichroism-high-harmonic-spectrosco.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -228,8 +228,11 @@ This paper directly extends Lin Sai's HHG spectroscopy toolbox: DCD is a new dic
 ## 关联概念
 
 - [[2604.21121]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Double circular dichroism high harmonic spectroscopy: An ultrafast probe for topological photocurrents]]
+- [[Han]]
+- [[Lange]]
 - [[TDDFT]]
 - [[TDSE]]
 - [[arpes]]

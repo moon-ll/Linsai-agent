@@ -2,9 +2,9 @@
 title: "2026-2605_01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T10:05:01Z"
-updated: "2026-10-25T19:03:26Z"
+updated: "2026-10-31T11:50:05Z"
 tags: []
-related: ["2605.01388", "Berry 曲率", "Corkum", "dmft", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "固体超快高次谐波光谱学", "孤立阿秒脉冲", "带内/带间电流分解", "强关联体系", "强场超快", "强场驱动", "明亮压缩真空", "有限尺寸效应", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波光谱学"]
+related: ["2605.01388", "Berry", "Berry 曲率", "Corkum", "Ghimire", "Han", "Heide", "Lange", "Silva", "Vampa", "Vampa 等", "dmft", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "固体超快高次谐波光谱学", "孤立阿秒脉冲", "带内/带间电流分解", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "明亮压缩真空", "有限尺寸效应", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波光谱学"]
 source_raw: "2026-2605.01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -187,8 +187,16 @@ DOI：10.48550/arXiv.2605.01388 ; 10.1103/n4gk-jxpc
 ## 关联概念
 
 - [[2605.01388]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Corkum]]
+- [[Ghimire]]
+- [[Han]]
+- [[Heide]]
+- [[Lange]]
+- [[Silva]]
+- [[Vampa]]
+- [[Vampa 等]]
 - [[dmft]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[亮压缩真空]]
@@ -197,6 +205,7 @@ DOI：10.48550/arXiv.2605.01388 ; 10.1103/n4gk-jxpc
 - [[带内/带间电流分解]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[明亮压缩真空]]
 - [[有限尺寸效应]]

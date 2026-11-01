@@ -2,9 +2,9 @@
 title: "Extreme ultraviolet high-harmonic spectroscopy of solids"
 type: "papers"
 created: "2026-10-02T18:51:53Z"
-updated: "2026-10-03T04:53:50Z"
+updated: "2026-10-31T11:40:03Z"
 tags: ["HHG", "固体高次谐波", "EUV光谱", "少周期MIR", "带内电流", "能带重构", "NSFC-强场超快"]
-related: ["attosecond固态光谱", "固体高次谐波", "固体高次谐波产生", "多PHz电流", "少周期中红外驱动", "相位匹配", "能带HHG谱学", "高次谐波产生"]
+related: ["Ghimire", "Luu", "attosecond固态光谱", "固体高次谐波", "固体高次谐波产生", "多PHz电流", "少周期中红外驱动", "相位匹配", "能带HHG谱学", "高次谐波产生"]
 source_raw: "2015-1506.06567-extreme-ultraviolet-high-harmonic-spectroscopy-of-solids.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -67,6 +67,8 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Ghimire]]
+- [[Luu]]
 - [[attosecond固态光谱]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]

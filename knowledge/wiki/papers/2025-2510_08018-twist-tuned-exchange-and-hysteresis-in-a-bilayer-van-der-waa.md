@@ -2,9 +2,9 @@
 title: "2025-2510_08018-twist-tuned-exchange-and-hysteresis-in-a-bilayer-van-der-waa"
 type: "papers"
 created: "2026-09-25T19:58:06Z"
-updated: "2026-10-25T19:01:15Z"
+updated: "2026-10-31T11:46:38Z"
 tags: []
-related: ["CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
+related: ["Berry", "CrSb", "Han", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2510.08018-twist-tuned-exchange-and-hysteresis-in-a-bilayer-van-der-waa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,7 +98,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[CrSb]]
+- [[Han]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场超快]]

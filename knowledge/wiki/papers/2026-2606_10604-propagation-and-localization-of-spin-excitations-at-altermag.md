@@ -2,9 +2,9 @@
 title: "2026-2606_10604-propagation-and-localization-of-spin-excitations-at-altermag"
 type: "papers"
 created: "2026-08-29T02:15:43Z"
-updated: "2026-10-26T10:58:39Z"
+updated: "2026-10-31T12:58:00Z"
 tags: []
-related: ["反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快磁光", "量子几何"]
+related: ["反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快磁光", "量子几何"]
 source_raw: "2026-2606.10604-propagation-and-localization-of-spin-excitations-at-altermag.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -133,6 +133,7 @@ digest_level: "fulltext"
 
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[莫尔超晶格]]

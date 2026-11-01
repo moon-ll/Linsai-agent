@@ -2,9 +2,9 @@
 title: "2024-2407_05091-theory-of-rashba-splitting-in-quantum-well-states"
 type: "papers"
 created: "2026-09-26T10:50:56Z"
-updated: "2026-10-26T10:56:43Z"
+updated: "2026-10-31T11:42:33Z"
 tags: []
-related: ["Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场电离", "强场超快", "强场驱动", "自旋劈裂", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场电离", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "高次谐波产生"]
 source_raw: "2024-2407.05091-theory-of-rashba-splitting-in-quantum-well-states.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,12 +81,14 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[高次谐波产生]]

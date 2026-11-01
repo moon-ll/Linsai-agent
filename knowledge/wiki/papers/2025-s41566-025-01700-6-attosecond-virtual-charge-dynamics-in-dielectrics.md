@@ -2,9 +2,9 @@
 title: "2025-s41566-025-01700-6-attosecond-virtual-charge-dynamics-in-dielectrics"
 type: "papers"
 created: "2026-09-26T04:55:31Z"
-updated: "2026-10-24T10:59:10Z"
+updated: "2026-10-31T11:47:59Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "强场驱动", "瞬态量子相位", "阿秒科学"]
+related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位", "阿秒科学"]
 source_raw: "2025-s41566-025-01700-6-attosecond-virtual-charge-dynamics-in-dielectrics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,6 +84,7 @@ digest_level: "abstract"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[瞬态量子相位]]
 - [[阿秒科学]]

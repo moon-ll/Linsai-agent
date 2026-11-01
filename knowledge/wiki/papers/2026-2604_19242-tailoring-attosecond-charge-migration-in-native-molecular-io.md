@@ -2,9 +2,9 @@
 title: "2026-2604_19242-tailoring-attosecond-charge-migration-in-native-molecular-io"
 type: "papers"
 created: "2026-09-27T03:32:23Z"
-updated: "2026-10-24T11:00:08Z"
+updated: "2026-10-31T11:49:52Z"
 tags: []
-related: ["2604.19242", "强场驱动", "瞬态量子相位", "阿秒科学"]
+related: ["2604.19242", "Han", "强场驱动", "瞬态量子相位", "阿秒科学"]
 source_raw: "2026-2604.19242-tailoring-attosecond-charge-migration-in-native-molecular-io.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,6 +144,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2604.19242]]
+- [[Han]]
 - [[强场驱动]]
 - [[瞬态量子相位]]
 - [[阿秒科学]]

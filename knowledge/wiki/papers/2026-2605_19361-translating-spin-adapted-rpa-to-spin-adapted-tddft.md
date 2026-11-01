@@ -2,9 +2,9 @@
 title: "2026-2605_19361-translating-spin-adapted-rpa-to-spin-adapted-tddft"
 type: "papers"
 created: "2026-09-27T00:07:24Z"
-updated: "2026-10-25T19:03:31Z"
+updated: "2026-10-31T11:50:16Z"
 tags: []
-related: ["TDDFT", "key-transient-quantum-phase-optical-20260726", "强关联体系", "强场超快", "强场驱动", "瞬态量子相变"]
+related: ["Han", "TDDFT", "Wang", "key-transient-quantum-phase-optical-20260726", "强关联体系", "强场超快", "强场驱动", "瞬态量子相变"]
 source_raw: "2026-2605.19361-translating-spin-adapted-rpa-to-spin-adapted-tddft.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,7 +139,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[TDDFT]]
+- [[Wang]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强关联体系]]
 - [[强场超快]]

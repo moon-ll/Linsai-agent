@@ -55,6 +55,7 @@ ZCode worklist 双通道（v7.2.28 用户裁决："kb蒸馏加入zcode的worklis
 import argparse
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -87,6 +88,13 @@ AUTO_BATCH_TIERS = [
     (150, 15),   # v7.1.5: 积压 >150 → 15 篇/天（消化档，提速 50%）
 ]
 AUTO_BATCH_FLOOR = DEFAULT_BATCH  # 积压 ≤150 → 5 篇/天（维持档）
+# v7.2.75（BUG-36）：单批墙钟预算。hermes cron 对 no-agent 脚本作业的硬超时
+# 是 3600s，超时整条作业被判 error（last_status=error + 落 incident）。
+# 实测 2026-10-31 18:50 档：30 篇蒸馏（LLM 降级后每篇 60-110s）+ kb_linker
+# 补边（1478 条边 × 0.085s/条 + 758 次全量重写 growth-log）合计 >3600s →
+# 该档当日零产出（补边写了一半，下次从头再来）。
+# 预算留出余量给后置的 kb_linker，剩余篇目留待下一档消化。
+DEFAULT_TIME_BUDGET_S = 2400.0  # 40 分钟（cron 硬超时 60 分钟，留 20 分钟给补边）
 # 排除目录（相对 KNOWLEDGE_DIR 的 posix 前缀）：
 #   raw/pdfs/_text_cache/ 是 PDF 抽取中间缓存（纯数字命名、无语义），
 #   蒸馏它们只会产出无意义 wiki 页；kb_health 计数包含它们属上游口径
@@ -95,6 +103,29 @@ EXCLUDE_PREFIXES = ("raw/pdfs/_text_cache/",)
 # v6.9.20: 排除自动生成的索引/清单类文件（无原文语义，蒸馏无意义，
 # 实测 _pdf-library.md 为 PDF 汇总表，会永久占用 pending 计数）。
 EXCLUDE_FILES = ("raw/pdfs/_pdf-library.md",)
+# v7.2.75（BUG-35）：排除 raw/projects/ —— 课题库产物不是文献素材。
+#
+# 背景：raw/projects/{课题id}/ 下是课题的生命周期产物（申请书草稿、评审
+# 报告、方法手册、验收报告等），由 feedback_archive / proposal_kb_sync 写入，
+# 本就不该被当作「待蒸馏文献」消费。但 pending_distill_list 用
+# kb_index.list_raw_files() 全量扫描 raw/，projects/ 未被排除 →
+# 367/428（85.8%）的 pending 队列是课题产物。
+#
+# 三重危害：
+#   1. 队列毒化——raw/projects 文件 mtime 普遍更旧（最早 07-26），
+#      FIFO「最旧优先」下前 30 名 **100% 是 projects**，真正待蒸馏的
+#      raw/papers（61 篇）被永久饿死（实测 papers 最老一篇停在 10-22）。
+#   2. 知识污染——课题内部产物被蒸馏成 wiki/concepts/ 页（实测 50 页，
+#      含 README / PLAN / INDEX / 立项依据_v0_1 等泛用标题），泛用标题
+#      又被 kb_linker 当作「已有 wiki 标题」做全文提及匹配 → PLAN 被
+#      162 页正文提及，凭空造出 1478 条 related 边。
+#   3. 口径失真——kb_health 的 pending_distill 告警（阈值 300）与
+#      health_sensor 的蒸馏积压告警都复用本清单，367 项课题产物计入
+#      「文献蒸馏积压」，掩盖真实文献缺口。
+#
+# 处置：raw/projects/ 不进文献蒸馏队列。课题内容另有 wiki/projects/NSFC-强场超快/
+# 镜像与 kb-methods-pack 素材包通道消费（见 proposal_kb_sync.py / kb_methods_pack.py）。
+EXCLUDE_DIR_PREFIXES = ("raw/projects/",)
 # v7.2.28: ZCode 蒸馏工作清单（零 LLM 发射，ZCode 任务消费）
 DISTILL_WORKLIST_PATH = PROJECT_ROOT / "memory" / "distill-worklist.json"
 
@@ -102,7 +133,12 @@ DISTILL_WORKLIST_PATH = PROJECT_ROOT / "memory" / "distill-worklist.json"
 def _is_excluded(rel_path: str) -> bool:
     if rel_path in EXCLUDE_FILES:
         return True
-    return any(rel_path.startswith(p) for p in EXCLUDE_PREFIXES)
+    if any(rel_path.startswith(p) for p in EXCLUDE_PREFIXES):
+        return True
+    # v7.2.75（BUG-35）：课题产物不进文献蒸馏队列（详见常量处说明）
+    if any(rel_path.startswith(p) for p in EXCLUDE_DIR_PREFIXES):
+        return True
+    return False
 
 
 # ─────────────────────────────────────────────
@@ -164,6 +200,58 @@ def pending_distill_list(limit: Optional[int] = None) -> List[Path]:
 # 蒸馏执行
 # ─────────────────────────────────────────────
 
+def _unwrap_bulleted_frontmatter(llm_output: str) -> str:
+    """把被 bullet 包裹的整页文本还原为裸 markdown（v7.2.75）。
+
+    背景（BUG-34）：部分 LLM 把整页（含 YAML frontmatter）包进一个 bullet
+    列表项里输出，形如::
+
+        • ---
+          title: "X"
+          type: concepts
+          ---
+
+          # X
+          正文…
+
+    `_ensure_source_raw` 只认 `llm_output.lstrip().startswith("---")`，这类
+    输出会被判定为「无 frontmatter」→ 再补一块系统头 → 落盘后成为**双块
+    frontmatter**（外层系统头 + 正文里 bullet 包裹的真 frontmatter）。
+    后果：外层 `tags`/`related` 为空、真实标题/标签被埋进正文，
+    `parse_frontmatter` 只读外层 → 元数据全丢；正文开头残留 `• ---`
+    噪声；全库已积累 210 页此形态（39 页源自 raw/projects）。
+
+    修法：在补头之前把 bullet 形态还原——去掉行首 bullet 标记与随后的
+    统一缩进，**保留**其内层 frontmatter（真实 title/tags/related 都在
+    里面，剥掉反而丢元数据），交由 `_ensure_source_raw` 走「有 frontmatter
+    → 补 source_raw」正路。
+
+    仅在能明确识别该形态时改写，否则原样返回（fail-open）。
+    """
+    lines = llm_output.split("\n")
+    if not lines:
+        return llm_output
+    first = lines[0].strip()
+    if not re.fullmatch(r"[•\-*]\s*---", first):
+        return llm_output
+    # 缩进块 = bullet 项内整体缩进的行；取其公共缩进量
+    body_lines = lines[1:]
+    indents = [len(ln) - len(ln.lstrip()) for ln in body_lines
+               if ln.strip()]
+    block_indent = min(indents) if indents else 0
+    out = ["---"]
+    for ln in body_lines:
+        if not ln.strip():
+            out.append("")
+            continue
+        cur = len(ln) - len(ln.lstrip())
+        if cur >= block_indent:
+            out.append(ln[block_indent:])
+        else:
+            out.append(ln.lstrip())
+    return "\n".join(out)
+
+
 def _ensure_source_raw(llm_output: str, raw_rel: str, wiki_type: str,
                        wiki_name: str) -> str:
     """确保输出含 frontmatter 且带 source_raw（不减计数的关键）。
@@ -176,6 +264,9 @@ def _ensure_source_raw(llm_output: str, raw_rel: str, wiki_type: str,
     # 每日新蒸馏页的 created 全部冻结在同一天，污染 KB 新鲜度指标与
     # growth_engine 晋升时序判断。
     now = now_utc()
+    # v7.2.75（BUG-34）：先剥掉 bullet 包裹形态，否则会被判为「无 frontmatter」
+    # 而补出第二块头，落盘成为双 frontmatter（真实元数据被埋在正文里）。
+    llm_output = _unwrap_bulleted_frontmatter(llm_output)
     if llm_output.lstrip().startswith("---"):
         if re.search(rf"^{SOURCE_RAW_KEY}\s*:", llm_output, re.M):
             return llm_output
@@ -372,15 +463,22 @@ def auto_batch_size(pending_count: int) -> int:
     return AUTO_BATCH_FLOOR
 
 
-def run_batch(batch: int = DEFAULT_BATCH, dry_run: bool = False) -> Dict[str, Any]:
+def run_batch(batch: int = DEFAULT_BATCH, dry_run: bool = False,
+              time_budget_s: float = DEFAULT_TIME_BUDGET_S) -> Dict[str, Any]:
     """执行一批蒸馏。
 
     Args:
         batch: 本批篇数上限。
         dry_run: 仅预览不调用 LLM。
+        time_budget_s: 单批墙钟预算（秒）。超出即停止本批，剩余留待下一档。
+            v7.2.75 新增：hermes cron 对脚本的硬超时是 3600s，超时整条
+            作业被判 error（实测 2026-10-31 18:50 档：30 篇 LLM + 补边
+            共耗时 >3600s → last_status=error → 该档当日零产出且
+            补边写了一半，次日从头重来）。加预算后优雅降级为「少做几篇」
+            而非「整档失败」。
 
     Returns:
-        {total_pending, attempted, ok, failed, results}
+        {total_pending, attempted, ok, failed, results, stopped_reason?}
     """
     # v6.9.73: 进程级互斥锁——批量蒸馏与 cron 时段（12:50/18:50）可能并发，
     # 无锁时两边会取到同一 pending 重复蒸馏（浪费 LLM 调用）。抢不到锁
@@ -395,7 +493,18 @@ def run_batch(batch: int = DEFAULT_BATCH, dry_run: bool = False) -> Dict[str, An
     pending = pending_distill_list()
     todo = pending[:batch]
     results = []
+    stopped_reason = ""
+    started = time.monotonic()
     for f in todo:
+        # v7.2.75：预算检查放在每篇之前——已开始的篇跑完，未开始的留到下一档
+        if time_budget_s and (time.monotonic() - started) >= time_budget_s:
+            stopped_reason = ("time_budget_exhausted: 本批已耗时 %.0fs，"
+                              "已达预算 %.0fs，剩余 %d 篇留待下一档"
+                              % (time.monotonic() - started, time_budget_s,
+                                 len(todo) - len(results)))
+            if _log:
+                _log.warning("[kb_distill] %s", stopped_reason)
+            break
         try:
             results.append(distill_one(f, dry_run=dry_run))
         except Exception as exc:  # 单篇失败不中断批次
@@ -403,8 +512,11 @@ def run_batch(batch: int = DEFAULT_BATCH, dry_run: bool = False) -> Dict[str, An
                             "raw": f.relative_to(KNOWLEDGE_DIR).as_posix(),
                             "error": f"{type(exc).__name__}: {str(exc)[:60]}"})
     ok = sum(1 for r in results if r.get("success"))
-    return {"total_pending": len(pending), "attempted": len(results),
-            "ok": ok, "failed": len(results) - ok, "results": results}
+    out = {"total_pending": len(pending), "attempted": len(results),
+           "ok": ok, "failed": len(results) - ok, "results": results}
+    if stopped_reason:
+        out["stopped_reason"] = stopped_reason
+    return out
 
 
 # ─────────────────────────────────────────────
@@ -633,6 +745,10 @@ def main() -> int:
     ap.add_argument("--auto", action="store_true",
                     help="v6.9.38: 按积压量自适应批量（>300→20 篇，>150→10 篇，否则 5 篇）")
     ap.add_argument("--dry-run", action="store_true", help="仅预览不调用 LLM")
+    ap.add_argument("--time-budget", type=float, default=DEFAULT_TIME_BUDGET_S,
+                    metavar="SEC",
+                    help=f"v7.2.75: 单批墙钟预算秒数（默认 {DEFAULT_TIME_BUDGET_S:.0f}，"
+                         f"0 表示不限；超出即停批，剩余留待下一档）")
     ap.add_argument("--emit-worklist", type=int, default=None, metavar="N",
                     help="v7.2.28: 发射待蒸馏工作清单供 ZCode 消费（N=0 全量，零 LLM）")
     ap.add_argument("--self-check", action="store_true", help="模块自检")
@@ -653,9 +769,12 @@ def main() -> int:
         batch = auto_batch_size(pending_count)
         print(f"自适应批量: 积压 {pending_count} → 本批 {batch} 篇")
 
-    r = run_batch(batch=batch, dry_run=args.dry_run)
+    r = run_batch(batch=batch, dry_run=args.dry_run,
+                  time_budget_s=args.time_budget)
     print(f"待蒸馏总量: {r['total_pending']}（阈值 300）")
     print(f"本批: {r['attempted']} 篇，✓ {r['ok']}，✗ {r['failed']}")
+    if r.get("stopped_reason"):
+        print(f"⚠ {r['stopped_reason']}")
     for item in r["results"]:
         mark = "○ 预览" if item.get("skipped") else ("✓" if item["success"] else "✗")
         extra = f" → {item.get('wiki', '')}" if item.get("wiki") else \

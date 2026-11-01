@@ -2,9 +2,9 @@
 title: "Meylahn et al. (2026) — 色散对同步泵浦OPO压缩生成影响的实验研究"
 type: "papers"
 created: "2026-09-28T04:53:38Z"
-updated: "2026-10-26T10:58:15Z"
+updated: "2026-10-31T11:49:04Z"
 tags: ["SPOPO", "压缩态", "腔色散", "多模量子光学", "同步泵浦"]
-related: ["general-bsv-driven-hhg-quantum-20260726", "压缩态", "压缩态量子增强", "同步泵浦OPO", "多模压缩", "强场超快", "本振带宽", "相位匹配", "腔色散工程"]
+related: ["general-bsv-driven-hhg-quantum-20260726", "压缩态", "压缩态量子增强", "同步泵浦OPO", "多模压缩", "强场超快", "强场超快光学", "本振带宽", "相位匹配", "腔色散工程"]
 source_raw: "2026-2602.22806-experimental-investigation-of-the-effect-of-dispersion-on-sq.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,6 +68,7 @@ review_status: "pending"
 - [[同步泵浦OPO]]
 - [[多模压缩]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[本振带宽]]
 - [[相位匹配]]
 - [[腔色散工程]]

@@ -2,9 +2,9 @@
 title: "2024-PhysRevLett_133_156901-phonon-coupled-high-harmonic-generation-for-exploring-nonadi"
 type: "papers"
 created: "2026-09-26T12:03:19Z"
-updated: "2026-10-24T04:56:48Z"
+updated: "2026-10-31T11:43:41Z"
 tags: []
-related: ["general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强场超快", "相干声子", "高次谐波产生"]
+related: ["general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "相干声子", "高次谐波产生"]
 source_raw: "2024-PhysRevLett.133.156901-phonon-coupled-high-harmonic-generation-for-exploring-nonadi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,6 +86,7 @@ digest_level: "abstract"
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相干声子]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

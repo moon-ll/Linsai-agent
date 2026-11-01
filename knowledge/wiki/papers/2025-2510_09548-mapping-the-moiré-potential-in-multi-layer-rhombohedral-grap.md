@@ -2,9 +2,9 @@
 title: "2025-2510_09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap"
 type: "papers"
 created: "2026-09-27T01:06:47Z"
-updated: "2026-10-26T04:57:54Z"
+updated: "2026-10-31T11:46:39Z"
 tags: []
-related: ["Berry 曲率", "Mapping the moiré potential in multi-layer rhombohedral graphene", "Mott绝缘体", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量"]
+related: ["Berry", "Berry 曲率", "Mapping the moiré potential in multi-layer rhombohedral graphene", "Mott绝缘体", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量"]
 source_raw: "2025-2510.09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,6 +150,7 @@ merged_from: ["wiki/papers/2510.09548.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Mapping the moiré potential in multi-layer rhombohedral graphene]]
 - [[Mott绝缘体]]

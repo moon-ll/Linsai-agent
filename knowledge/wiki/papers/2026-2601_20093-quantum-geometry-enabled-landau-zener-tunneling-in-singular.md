@@ -2,9 +2,9 @@
 title: "量子几何赋能的奇异平带 Landau–Zener 隧穿"
 type: "papers"
 created: "2026-10-27T18:53:41Z"
-updated: "2026-10-28T04:56:21Z"
+updated: "2026-10-31T11:48:44Z"
 tags: ["奇异平带", "Landau-Zener隧穿", "量子几何", "强场超快光学"]
-related: ["Bloch电子量子几何", "MnPS3", "Wannier-Stark阶梯", "平带离域", "强场超快", "量子几何", "量子度规", "非绝热隧穿"]
+related: ["Berry", "Bloch电子量子几何", "MnPS3", "Wannier-Stark阶梯", "平带离域", "强场超快", "强场超快光学", "量子几何", "量子度规", "非绝热隧穿"]
 source_raw: "2026-2601.20093-quantum-geometry-enabled-landau-zener-tunneling-in-singular.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -128,11 +128,13 @@ Wannier–Stark 阶梯侧重描述局域化电子在直流场中的实空间能�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Bloch电子量子几何]]
 - [[MnPS3]]
 - [[Wannier-Stark阶梯]]
 - [[平带离域]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[量子几何]]
 - [[量子度规]]
 - [[非绝热隧穿]]

@@ -2,9 +2,9 @@
 title: "2020-PhysRevX_10_031048-quantifying-decoherence-in-attosecond-metrology"
 type: "papers"
 created: "2026-09-27T01:54:20Z"
-updated: "2026-10-24T04:55:28Z"
+updated: "2026-10-31T11:40:34Z"
 tags: []
-related: ["general-attosecond-streaking-20260822", "强场电离", "强场超快", "阿秒条纹相机"]
+related: ["Han", "general-attosecond-streaking-20260822", "强场电离", "强场超快", "阿秒条纹相机"]
 source_raw: "2020-PhysRevX.10.031048-quantifying-decoherence-in-attosecond-metrology.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,6 +81,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场电离]]
 - [[强场超快]]

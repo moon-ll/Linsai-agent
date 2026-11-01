@@ -2,9 +2,9 @@
 title: "含例外环的非线性霍尔效应（Nonlinear Hall effects with an exceptional ring）"
 type: "papers"
 created: "2026-08-15T22:53:42Z"
-updated: "2026-10-24T10:56:56Z"
+updated: "2026-10-31T11:43:23Z"
 tags: ["非线性霍尔效应", "非厄米拓扑", "例外环", "Berry曲率奇点", "高阶输运", "论文精读"]
-related: ["Berry 曲率", "Berry曲率", "Berry曲率偶极子", "Floquet工程", "key-transient-quantum-phase-optical-20260726", "太赫兹发射谱", "强场超快", "瞬态量子相光学", "非厄米能带拓扑", "非线性霍尔效应"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "Berry曲率偶极子", "Floquet工程", "key-transient-quantum-phase-optical-20260726", "太赫兹发射谱", "强场超快", "瞬态量子相光学", "非厄米能带拓扑", "非线性霍尔效应"]
 source_raw: "2024-2411.06509-nonlinear-hall-effects-with-an-exceptional-ring.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -53,6 +53,7 @@ has_fulltext: true
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率偶极子]]

@@ -2,9 +2,9 @@
 title: "First-principles approach to ultrafast pump-probe spectroscopy in solids — 论文精读笔记"
 type: "papers"
 created: "2026-10-16T10:50:19Z"
-updated: "2026-10-25T19:01:01Z"
+updated: "2026-10-31T11:46:18Z"
 tags: ["第一性原理", "泵浦-探测", "超快光谱", "固体", "WSe2", "CsPbBr3", "TiO2", "deepxiv", "NSFC-强场超快"]
-related: ["TDDFT", "attosecond streaking", "first-principles simulation", "pump-probe", "pump-probe spectroscopy", "strong-field ultrafast optics", "含时密度泛函", "强场电离", "强场超快", "强场驱动", "阿秒条纹"]
+related: ["TDDFT", "attosecond streaking", "first-principles simulation", "pump-probe", "pump-probe spectroscopy", "strong-field ultrafast optics", "含时密度泛函", "强场电离", "强场超快", "强场超快光学", "强场驱动", "阿秒条纹"]
 source_raw: "2025-2509.07612-first-principles-approach-to-ultrafast-pump-probe-spectrosco.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -89,6 +89,7 @@ review_status: "pending"
 - [[含时密度泛函]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[阿秒条纹]]
 <!-- /linsai-wikilinks -->

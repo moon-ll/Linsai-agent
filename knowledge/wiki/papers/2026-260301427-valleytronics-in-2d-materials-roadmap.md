@@ -2,9 +2,9 @@
 title: "Valleytronics in 2D Materials Roadmap（精读笔记）"
 type: "papers"
 created: "2026-09-28T04:52:45Z"
-updated: "2026-10-27T18:55:38Z"
+updated: "2026-10-31T11:49:06Z"
 tags: ["能谷电子学", "二维材料", "光波谷电子学", "强场超快", "路线图", "Berry曲率"]
-related: ["Berry curvature", "Berry 曲率", "Valleytronics in 2D Materials Roadmap", "arpes", "lightwave valleytronics", "平带谷电子学", "强场超快", "强场驱动", "纳米光子集成", "能谷电子学", "自旋-谷量子比特", "谷极化", "谷激子", "谷霍尔效应", "量子几何", "阿秒科学", "非线性光学"]
+related: ["Berry", "Berry curvature", "Berry 曲率", "Valleytronics in 2D Materials Roadmap", "arpes", "lightwave valleytronics", "平带谷电子学", "强场超快", "强场超快光学", "强场驱动", "纳米光子集成", "能谷电子学", "自旋-谷量子比特", "谷极化", "谷激子", "谷霍尔效应", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-260301427-valleytronics-in-2d-materials-roadmap.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -187,6 +187,7 @@ merged_from: ["wiki/papers/2603.01427.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry curvature]]
 - [[Berry 曲率]]
 - [[Valleytronics in 2D Materials Roadmap]]
@@ -194,6 +195,7 @@ merged_from: ["wiki/papers/2603.01427.md"]
 - [[lightwave valleytronics]]
 - [[平带谷电子学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[纳米光子集成]]
 - [[能谷电子学]]

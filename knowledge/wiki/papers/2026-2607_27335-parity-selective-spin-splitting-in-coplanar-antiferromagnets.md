@@ -2,9 +2,9 @@
 title: "双频驱动绕过共面反铁磁体自旋劈裂宇称限制"
 type: "papers"
 created: "2026-09-29T04:52:30Z"
-updated: "2026-10-26T10:58:58Z"
+updated: "2026-10-31T13:01:34Z"
 tags: ["Floquet工程", "反铁磁自旋电子学", "双频驱动", "Berry曲率", "MnPS3候选体系", "宇称选择定则"]
-related: ["Berry 曲率", "MnPS3", "Rashba型自旋劈裂", "arpes", "general-berry-mnps3-rashba-20260816", "共面反铁磁体自旋劈裂", "双色场Floquet调控", "宇称禁戒解除", "强场超快", "自旋劈裂", "自旋泵浦", "非线性光学"]
+related: ["Berry", "Berry 曲率", "MnPS3", "PLAN", "Rashba型自旋劈裂", "arpes", "general-berry-mnps3-rashba-20260816", "共面反铁磁体自旋劈裂", "双色场Floquet调控", "宇称禁戒解除", "强场超快", "强场超快光学", "自旋劈裂", "自旋泵浦", "非线性光学"]
 source_raw: "2026-2607.27335-parity-selective-spin-splitting-in-coplanar-antiferromagnets.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -128,8 +128,10 @@ Yarmohammadi 他们这一招关键在 **ω–nω 双频驱动打破了单频情�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
+- [[PLAN]]
 - [[Rashba型自旋劈裂]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
@@ -137,6 +139,7 @@ Yarmohammadi 他们这一招关键在 **ω–nω 双频驱动打破了单频情�
 - [[双色场Floquet调控]]
 - [[宇称禁戒解除]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋劈裂]]
 - [[自旋泵浦]]
 - [[非线性光学]]

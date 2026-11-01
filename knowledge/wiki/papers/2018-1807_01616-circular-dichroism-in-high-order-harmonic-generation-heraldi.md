@@ -2,9 +2,9 @@
 title: "Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators"
 type: "papers"
 created: "2026-10-10T18:52:07Z"
-updated: "2026-10-24T10:55:33Z"
+updated: "2026-10-31T11:40:13Z"
 tags: ["HHG", "circular-dichroism", "拓扑光子学", "Chern绝缘体", "Haldane模型", "强场超快"]
-related: ["1807.01616", "Berry 曲率", "Haldane模型", "arpes", "circular-dichroism", "general-mos2-20260905", "general-ssh-weyl-20260920", "圆二色性", "强场超快", "强场阿秒物理", "拓扑相变探测", "高次谐波产生"]
+related: ["1807.01616", "Baykusheva", "Berry", "Berry 曲率", "Ciappina", "Ghimire", "Haldane模型", "Han", "Lewenstein", "arpes", "circular-dichroism", "general-mos2-20260905", "general-ssh-weyl-20260920", "圆二色性", "强场超快", "强场阿秒物理", "拓扑相变探测", "高次谐波产生"]
 source_raw: "2018-1807.01616-circular-dichroism-in-high-order-harmonic-generation-heraldi.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -131,8 +131,14 @@ HM 中 Chern 数 C 可取 −1、0、+1，对应三个相区（M₀, φ₀ 参�
 ## 关联概念
 
 - [[1807.01616]]
+- [[Baykusheva]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Ciappina]]
+- [[Ghimire]]
 - [[Haldane模型]]
+- [[Han]]
+- [[Lewenstein]]
 - [[arpes]]
 - [[circular-dichroism]]
 - [[general-mos2-20260905]]

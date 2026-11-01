@@ -2,9 +2,9 @@
 title: "2024-2412_12703-optical-detection-of-the-sliding-ferroelectric-switching-in"
 type: "papers"
 created: "2026-08-29T14:01:39Z"
-updated: "2026-10-24T10:57:03Z"
+updated: "2026-10-31T11:43:33Z"
 tags: []
-related: ["Berry 曲率", "pump-probe", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
+related: ["Berry", "Berry 曲率", "pump-probe", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2412.12703-optical-detection-of-the-sliding-ferroelectric-switching-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -125,6 +125,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[pump-probe]]
 - [[强场超快]]

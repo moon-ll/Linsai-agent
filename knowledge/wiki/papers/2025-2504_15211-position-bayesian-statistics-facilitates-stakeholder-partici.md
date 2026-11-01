@@ -2,9 +2,9 @@
 title: "Position: Bayesian Statistics Facilitates Stakeholder Participation in Evaluation of Generative AI"
 type: "papers"
 created: "2026-10-19T10:52:55Z"
-updated: "2026-10-19T10:53:25Z"
+updated: "2026-10-31T11:45:01Z"
 tags: ["bayesian-statistics", "generative-ai", "uncertainty-quantification", "stakeholder-evaluation"]
-related: ["不确定性量化", "强场超快", "评估方法论", "贝叶斯推断", "高次谐波产生"]
+related: ["Holder", "不确定性量化", "强场超快", "强场超快光学", "评估方法论", "贝叶斯推断", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.15211-position-bayesian-statistics-facilitates-stakeholder-partici.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -43,15 +43,6 @@ review_status: "pending"
 - 原始材料：2025-2504.15211-position-bayesian-statistics-facilitates-stakeholder-partici.md
 - 蒸馏时间：2026-10-19T10:52:55Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[不确定性量化]]
-- [[强场超快]]
-- [[评估方法论]]
-- [[贝叶斯推断]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -62,3 +53,16 @@ review_status: "pending"
 **适用边界**：应用领域为生成式 AI 评估（非物理）；题录级（has_pdf=false、abstract 为空）；先验获取的具体协议（结构化访谈/小损失逆问题）、continual learning 是技术术语还是泛指、利益相关方先验冲突的调和、scalable inference 策略均未明；向强场实验数据贝叶斯 pipeline 的迁移为页面作者设想。
 **代表作**：arXiv:2504.15211（position paper）
 *方法卡回补 2026-10-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Holder]]
+- [[不确定性量化]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[评估方法论]]
+- [[贝叶斯推断]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

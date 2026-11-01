@@ -2,9 +2,9 @@
 title: "transient quantum phase"
 type: "concepts"
 created: "2026-10-24T20:01:39Z"
-updated: "2026-10-25T18:55:58Z"
+updated: "2026-10-31T11:38:59Z"
 tags: ["concept", "backfill"]
-related: ["Berry 曲率", "量子度规"]
+related: ["Berry", "Berry 曲率", "量子度规"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -27,6 +27,7 @@ transient quantum phase（瞬态量子相）指量子材料在超快外场激发
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

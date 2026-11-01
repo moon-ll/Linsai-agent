@@ -2,9 +2,9 @@
 title: "磁场诱导 WSe₂ 量子点中的限域：论文精读笔记"
 type: "papers"
 created: "2026-08-15T21:13:00Z"
-updated: "2026-10-22T18:56:41Z"
+updated: "2026-10-31T12:59:27Z"
 tags: ["论文精读", "能谷电子学", "WSe2", "TMD", "量子点", "磁限域", "Klein隧穿", "准束缚态"]
-related: ["固态高次谐波", "能谷电子学", "自旋-能谷耦合", "赝磁场", "超快瞬态吸收谱", "过渡金属硫族化合物", "量子输运"]
+related: ["Han", "固态高次谐波", "能谷电子学", "自旋-能谷耦合", "赝磁场", "超快瞬态吸收谱", "过渡金属硫族化合物", "量子输运"]
 source_raw: "2026-2607.01192-confinement-in-a-magnetically-induced-wse-_2-quant.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -46,6 +46,7 @@ has_fulltext: true
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[固态高次谐波]]
 - [[能谷电子学]]
 - [[自旋-能谷耦合]]

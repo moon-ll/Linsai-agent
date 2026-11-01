@@ -2,9 +2,9 @@
 title: "2023-2304_12547-high-harmonic-generation-in-solids-particle-and-wave-perspec"
 type: "papers"
 created: "2026-08-29T15:41:07Z"
-updated: "2026-10-24T10:56:00Z"
+updated: "2026-10-31T11:41:12Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "强场超快", "强场驱动", "阿秒科学"]
+related: ["三步模型", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "阿秒科学"]
 source_raw: "2023-2304.12547-high-harmonic-generation-in-solids-particle-and-wave-perspec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,6 +78,7 @@ digest_level: "abstract"
 - [[三步模型]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[阿秒科学]]
 <!-- /linsai-wikilinks -->

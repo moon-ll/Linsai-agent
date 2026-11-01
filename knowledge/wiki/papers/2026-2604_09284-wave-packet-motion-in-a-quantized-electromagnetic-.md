@@ -2,9 +2,9 @@
 title: "量子化电磁场中的波包运动：解析结果"
 type: "papers"
 created: "2026-08-15T19:21:57Z"
-updated: "2026-10-26T10:58:25Z"
+updated: "2026-10-31T11:49:41Z"
 tags: ["量子化光场", "电子波包动力学", "强场物理", "压缩真空", "量子涨落", "解析解", "deepxiv-论文库", "深度解析", "强场非平衡态动力学"]
-related: ["2410.15503", "2604.12838", "Wave packet motion in a quantized electromagnetic field: Analytic results", "bright squeezed vacuum", "三步模型", "亮压缩真空", "压缩态", "强场超快", "激光脉冲多模描述", "自由电子波包", "自由电子激光", "量子光学×强场物理", "高次谐波产生"]
+related: ["2410.15503", "2604.12838", "Stammer", "Wave packet motion in a quantized electromagnetic field: Analytic results", "bright squeezed vacuum", "三步模型", "亮压缩真空", "压缩态", "强场超快", "激光脉冲多模描述", "自由电子波包", "自由电子激光", "量子光学×强场物理", "高次谐波产生"]
 source_raw: "2026-2604.09284-wave-packet-motion-in-a-quantized-electromagnetic-.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -139,6 +139,7 @@ Gap: 强场物理的经典处理 (Lorentz 力 + 经典场) 忽略辐射场量子
 
 - [[2410.15503]]
 - [[2604.12838]]
+- [[Stammer]]
 - [[Wave packet motion in a quantized electromagnetic field: Analytic results]]
 - [[bright squeezed vacuum]]
 - [[三步模型]]

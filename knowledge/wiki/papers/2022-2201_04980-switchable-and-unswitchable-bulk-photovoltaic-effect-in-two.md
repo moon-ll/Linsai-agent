@@ -2,9 +2,9 @@
 title: "2022-2201_04980-switchable-and-unswitchable-bulk-photovoltaic-effect-in-two"
 type: "papers"
 created: "2026-08-29T12:12:07Z"
-updated: "2026-10-29T10:55:08Z"
+updated: "2026-10-31T11:40:51Z"
 tags: []
-related: ["A", "B", "Berry 曲率", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性霍尔效应"]
+related: ["A", "B", "Berry", "Berry 曲率", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性霍尔效应"]
 source_raw: "2022-2201.04980-switchable-and-unswitchable-bulk-photovoltaic-effect-in-two.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,8 +131,10 @@ digest_level: "fulltext"
 
 - [[A]]
 - [[B]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[量子几何]]

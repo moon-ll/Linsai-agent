@@ -2,9 +2,9 @@
 title: "应变石墨烯中的 Floquet 二阶拓扑绝缘体"
 type: "papers"
 created: "2026-10-18T12:05:01Z"
-updated: "2026-10-18T12:06:15Z"
+updated: "2026-10-31T11:50:11Z"
 tags: ["Floquet", "二阶拓扑绝缘体", "石墨烯", "应变", "圆偏振光", "Peierls耦合", "紧束缚模型", "corner-mode"]
-related: ["Floquet拓扑态", "arpes", "pump-probe", "二阶拓扑绝缘体", "光场调控拓扑", "应变石墨烯", "强场超快", "拓扑绝缘体"]
+related: ["Floquet拓扑态", "arpes", "general-ssh-weyl-20260920", "pump-probe", "二阶拓扑绝缘体", "光场调控拓扑", "应变石墨烯", "强场超快", "拓扑绝缘体"]
 source_raw: "2026-2605.07190-floquet-second-order-topological-insulator-in-strained-graph.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -55,18 +55,6 @@ review_status: "pending"
 - 原始材料：2026-2605.07190-floquet-second-order-topological-insulator-in-strained-graph.md
 - 蒸馏时间：2026-10-18T12:05:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet拓扑态]]
-- [[arpes]]
-- [[pump-probe]]
-- [[二阶拓扑绝缘体]]
-- [[光场调控拓扑]]
-- [[应变石墨烯]]
-- [[强场超快]]
-- [[拓扑绝缘体]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -77,3 +65,17 @@ review_status: "pending"
 **适用边界**：纯理论预言（无实验/STM 对应）；Floquet 展开阶数与实验可达光强未给出（页面作者经验估计需约 10 MV/cm 量级，非论文数据）；corner mode 对边界无序与热涨落的鲁棒性未评估；应变与光场对拓扑相图的主导边界未给参数扫描；corner mode 的 HHG 指纹为待验证方向。
 **代表作**：arXiv:2605.07190
 *方法卡回补 2026-10-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet拓扑态]]
+- [[arpes]]
+- [[general-ssh-weyl-20260920]]
+- [[pump-probe]]
+- [[二阶拓扑绝缘体]]
+- [[光场调控拓扑]]
+- [[应变石墨烯]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+<!-- /linsai-wikilinks -->

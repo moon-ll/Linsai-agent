@@ -2,9 +2,9 @@
 title: "2021-s41467-021-21345-7-unravelling-the-intertwined-atomic-and-bulk-nature-of-locali"
 type: "papers"
 created: "2026-09-27T00:27:38Z"
-updated: "2026-10-03T10:55:25Z"
+updated: "2026-10-31T11:40:50Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快"]
+related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "强场超快光学"]
 source_raw: "2021-s41467-021-21345-7-unravelling-the-intertwined-atomic-and-bulk-nature-of-locali.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -58,13 +58,6 @@ digest_level: "abstract"
   - 原始材料：2021-s41467-021-21345-7-unravelling-the-intertwined-atomic-and-bulk-nature-of-locali.md
   - 蒸馏时间：2026-09-27T00:27:12Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[key-transient-quantum-phase-optical-20260726]]
-- [[固体高次谐波]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -81,3 +74,12 @@ digest_level: "abstract"
 **适用边界**：摘要级信息未给具体泵浦-探测构型、反射率变化量级与定量时间常数（需读原文）；MgF₂ 为宽禁带绝缘体——'双重本质'判据对窄禁带半导体或 moiré 体系是否普适未知；阿秒反射信号与固体 HHG 产额间能否建立定量对应（同为强场-电子态耦合探针）未验证；has_pdf: false 深度精读前置信度 0.7。
 **代表作**：Lucchini 团队, 阿秒瞬态反射光谱揭示局域激子的原子-体相双重本质（MgF₂，Nature Communications, s41467-021-21345-7, 2021）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[key-transient-quantum-phase-optical-20260726]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

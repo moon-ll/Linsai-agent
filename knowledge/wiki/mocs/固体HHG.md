@@ -1,8 +1,8 @@
 ---
 title: "固体HHG·MOC"
 type: "mocs"
-created: "1970-01-01T00:00:00Z"
-updated: "1970-01-01T00:00:00Z"
+created: "2026-10-06T23:53:59Z"
+updated: "2026-10-06T23:53:59Z"
 tags: ["MOC", "固体HHG"]
 category: "固体HHG"
 ---

@@ -2,9 +2,9 @@
 title: "2026-2607_09901-bragg-interferometry-of-moiré-superlattices-from-geometric-p"
 type: "papers"
 created: "2026-09-26T10:54:58Z"
-updated: "2026-10-26T04:58:46Z"
+updated: "2026-10-31T12:59:27Z"
 tags: []
-related: ["TMD异质结", "强场超快", "莫尔超晶格"]
+related: ["TMD异质结", "强场超快", "强场超快光学", "莫尔超晶格"]
 source_raw: "2026-2607.09901-bragg-interferometry-of-moiré-superlattices-from-geometric-p.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,5 +80,6 @@ digest_level: "abstract"
 
 - [[TMD异质结]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

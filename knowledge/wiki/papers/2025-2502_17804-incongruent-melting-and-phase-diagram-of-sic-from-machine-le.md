@@ -2,9 +2,9 @@
 title: "SiC 的非一致熔化与相图：基于机器学习分子动力学"
 type: "papers"
 created: "2026-10-18T10:50:49Z"
-updated: "2026-10-24T10:57:28Z"
+updated: "2026-10-31T11:44:30Z"
 tags: ["SiC", "机器学习分子动力学", "FLARE-BFF", "高压相图", "非一致熔化", "强场超快"]
-related: ["FLARE 力场", "两相共存模拟", "宽禁带半导体动力学", "强场泵浦-探测", "强场超快", "强场驱动", "激光诱导相变", "相干声子", "瞬态量子相变"]
+related: ["FLARE 力场", "两相共存模拟", "宽禁带半导体动力学", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "激光诱导相变", "相干声子", "瞬态量子相变"]
 source_raw: "2025-2502.17804-incongruent-melting-and-phase-diagram-of-sic-from-machine-le.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -66,6 +66,7 @@ review_status: "pending"
 - [[宽禁带半导体动力学]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[激光诱导相变]]
 - [[相干声子]]

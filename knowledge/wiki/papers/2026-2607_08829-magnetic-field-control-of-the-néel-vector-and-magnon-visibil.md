@@ -2,9 +2,9 @@
 title: "2026-2607_08829-magnetic-field-control-of-the-néel-vector-and-magnon-visibil"
 type: "papers"
 created: "2026-09-26T12:26:30Z"
-updated: "2026-10-26T10:58:51Z"
+updated: "2026-10-31T12:59:27Z"
 tags: []
-related: ["2509.21481", "2607.08829", "Berry 曲率", "CrSb", "Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "强场驱动", "时间反演对称性破缺", "相位匹配", "自旋劈裂", "贝里相位", "量子几何"]
+related: ["2509.21481", "2607.08829", "Berry", "Berry 曲率", "CrSb", "Han", "Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "强场驱动", "时间反演对称性破缺", "相位匹配", "自旋劈裂", "贝里相位", "量子几何"]
 source_raw: "2026-2607.08829-magnetic-field-control-of-the-néel-vector-and-magnon-visibil.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -203,8 +203,10 @@ Memory is full; the workflow log is just session state and the prior entries alr
 
 - [[2509.21481]]
 - [[2607.08829]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
+- [[Han]]
 - [[Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe]]
 - [[arpes]]
 - [[general-new-idea-20260822]]

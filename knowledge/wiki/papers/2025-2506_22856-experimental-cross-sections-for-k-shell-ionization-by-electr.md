@@ -2,9 +2,9 @@
 title: "2025-2506_22856-experimental-cross-sections-for-k-shell-ionization-by-electr"
 type: "papers"
 created: "2026-08-29T05:35:12Z"
-updated: "2026-10-24T10:58:02Z"
+updated: "2026-10-31T11:45:38Z"
 tags: []
-related: ["2506.22856", "general-attosecond-streaking-20260822", "强场泵浦-探测", "强场电离", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
+related: ["2506.22856", "general-attosecond-streaking-20260822", "强场泵浦-探测", "强场电离", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2025-2506.22856-experimental-cross-sections-for-k-shell-ionization-by-electr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -272,6 +272,7 @@ K壳层电离截面σ_K是原子物理、等离子体物理和辐射物理中的
 - [[强场泵浦-探测]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[量子几何]]

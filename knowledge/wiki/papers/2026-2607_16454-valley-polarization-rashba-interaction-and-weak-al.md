@@ -2,9 +2,9 @@
 title: "MnPS₃|WS₂ 反演破缺范德华异质结中的能谷极化、Rashba 相互作用与弱变磁性：论文精读"
 type: "papers"
 created: "2026-08-15T21:25:40Z"
-updated: "2026-10-26T10:58:54Z"
+updated: "2026-10-31T13:01:34Z"
 tags: ["papers", "能谷电子学", "变磁性", "范德华异质结", "Rashba效应", "DFT", "自旋-能谷锁定", "反铁磁"]
-related: ["2607.16454", "Berry 曲率", "Berry曲率", "Floquet工程", "MnPS3", "Rashba效应", "WS2", "general-berry-mnps3-rashba-20260816", "general-quantum-geometry-inversion-20260726", "反铁磁超快调控", "圆二色性", "强场超快", "瞬态能谷动力学", "能谷极化", "能谷电子学", "自旋劈裂", "范德华异质结", "谷极化", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["2607.16454", "Berry", "Berry 曲率", "Berry曲率", "Floquet工程", "MnPS3", "Rashba效应", "WS2", "general-berry-mnps3-rashba-20260816", "general-quantum-geometry-inversion-20260726", "反铁磁超快调控", "圆二色性", "强场超快", "瞬态能谷动力学", "能谷极化", "能谷电子学", "自旋劈裂", "范德华异质结", "谷极化", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2607.16454-valley-polarization-rashba-interaction-and-weak-al.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -135,6 +135,7 @@ merged_from: ["wiki/papers/2607.16454.md"]
 ## 关联概念
 
 - [[2607.16454]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Floquet工程]]

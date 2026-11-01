@@ -2,9 +2,9 @@
 title: "2026-2607_17980-spin-phonon-interaction-in-a-symmetry-enforced-spin-polarize"
 type: "papers"
 created: "2026-10-29T18:54:44Z"
-updated: "2026-10-29T18:56:19Z"
+updated: "2026-10-31T13:01:34Z"
 tags: []
-related: ["MnPS3", "交变磁体", "强场超快", "拉曼光谱", "相干声子", "自旋-声子耦合", "自旋劈裂", "非线性光学"]
+related: ["Berry", "MnPS3", "交变磁体", "强场超快", "强场超快光学", "拉曼光谱", "相干声子", "自旋-声子耦合", "自旋劈裂", "非线性光学"]
 source_raw: "2026-2607.17980-spin-phonon-interaction-in-a-symmetry-enforced-spin-polarize.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -63,18 +63,6 @@ digest_level: "abstract"
   - 原始材料：2026-2607.17980-spin-phonon-interaction-in-a-symmetry-enforced-spin-polarize.md
   - 蒸馏时间：2026-10-29T18:53:30Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[拉曼光谱]]
-- [[相干声子]]
-- [[自旋-声子耦合]]
-- [[自旋劈裂]]
-- [[非线性光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +73,18 @@ digest_level: "abstract"
 **适用边界**：摘要级：具体重整化模式/幅度/温度演化未给；'对称性选择性'是严格定则还是弱响应未分辨；与 d 波自旋劈裂的定量对应未建立；arXiv 编号格式异常需回源核对（无 PDF）。
 **代表作**：Spin-phonon interaction in a symmetry-enforced spin-polarized state, arXiv:2607.17980 (2026)
 *方法卡回补 2026-10-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[MnPS3]]
+- [[交变磁体]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[拉曼光谱]]
+- [[相干声子]]
+- [[自旋-声子耦合]]
+- [[自旋劈裂]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

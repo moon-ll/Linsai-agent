@@ -2,9 +2,9 @@
 title: "2024-2410_11033-nonlinear-van-der-waals-metasurfaces-with-resonantly-enhance"
 type: "papers"
 created: "2026-09-27T00:58:08Z"
-updated: "2026-10-25T18:59:02Z"
+updated: "2026-10-31T11:43:13Z"
 tags: []
-related: ["Nonlinear van der Waals metasurfaces with resonantly enhanced light generation", "general-mos2-20260905", "二次谐波产生", "交变磁体", "强场驱动", "相位匹配", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["Berry", "Han", "Nonlinear van der Waals metasurfaces with resonantly enhanced light generation", "PLAN", "general-mos2-20260905", "二次谐波产生", "交变磁体", "强场驱动", "相位匹配", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2410.11033-nonlinear-van-der-waals-metasurfaces-with-resonantly-enhance.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -190,7 +190,10 @@ Now I have sufficient information to produce the structured notes. Let me note: 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
+- [[Han]]
 - [[Nonlinear van der Waals metasurfaces with resonantly enhanced light generation]]
+- [[PLAN]]
 - [[general-mos2-20260905]]
 - [[二次谐波产生]]
 - [[交变磁体]]

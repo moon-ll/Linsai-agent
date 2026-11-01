@@ -2,9 +2,9 @@
 title: "高次谐波生成的扭转之舞：魔角扭转双层石墨烯的全光学表征"
 type: "papers"
 created: "2026-10-01T05:00:26Z"
-updated: "2026-10-25T18:59:26Z"
+updated: "2026-10-31T11:43:44Z"
 tags: ["高次谐波", "扭转电子学", "魔角石墨烯", "强场超快", "关联电子态"]
-related: ["Berry 曲率", "HHG", "TDDFT", "arpes", "general-mos2-20260905", "全光学探测", "平带关联相", "强场超快", "扭转双层石墨烯", "扭转电子学", "范德华异质结", "莫尔超晶格", "非线性光学"]
+related: ["Berry", "Berry 曲率", "HHG", "TDDFT", "arpes", "general-mos2-20260905", "全光学探测", "平带关联相", "强场超快", "强场超快光学", "扭转双层石墨烯", "扭转电子学", "范德华异质结", "莫尔超晶格", "非线性光学"]
 source_raw: "2024-doi-10-1364-optica-510789-high-harmonic-generation-with-a-twist-all-optical-characteri.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,6 +68,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[HHG]]
 - [[TDDFT]]
@@ -76,6 +77,7 @@ review_status: "pending"
 - [[全光学探测]]
 - [[平带关联相]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[扭转双层石墨烯]]
 - [[扭转电子学]]
 - [[范德华异质结]]

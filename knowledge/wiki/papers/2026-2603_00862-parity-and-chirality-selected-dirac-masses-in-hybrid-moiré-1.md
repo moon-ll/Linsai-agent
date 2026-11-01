@@ -2,9 +2,9 @@
 title: "Parity- and Chirality-Selected Dirac Masses in Hybrid Moiré--1D Superlattices"
 type: "papers"
 created: "2026-09-13T12:01:19Z"
-updated: "2026-10-24T04:59:25Z"
+updated: "2026-10-31T11:49:08Z"
 tags: ["moiré", "Dirac-mass", "chirality", "strong-field-probe", "1D-superlattice"]
-related: ["general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "电荷中性Dirac点", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波宇称选择"]
+related: ["Han", "general-moire-strong-field-probe-20260726", "强场超快", "强场超快光学", "强场驱动", "电荷中性Dirac点", "莫尔超晶格", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波宇称选择"]
 source_raw: "2026-2603.00862-parity-and-chirality-selected-dirac-masses-in-hybrid-moiré-1.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -77,8 +77,10 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[电荷中性Dirac点]]
 - [[莫尔超晶格]]

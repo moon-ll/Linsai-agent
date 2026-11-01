@@ -2,9 +2,9 @@
 title: "2025-2501_06752-the-2025-roadmap-to-ultrafast-dynamics-frontiers-of-theoreti"
 type: "papers"
 created: "2026-08-29T17:28:43Z"
-updated: "2026-10-26T04:57:27Z"
+updated: "2026-10-31T11:44:07Z"
 tags: []
-related: ["Berry 曲率", "TDDFT", "arpes", "dmft", "含时密度泛函", "实时含时密度泛函理论", "强关联体系", "强场超快", "强场驱动", "拓扑绝缘体", "相干声子", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "Han", "TDDFT", "arpes", "dmft", "含时密度泛函", "实时含时密度泛函理论", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相干声子", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2501.06752-the-2025-roadmap-to-ultrafast-dynamics-frontiers-of-theoreti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,7 +151,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[TDDFT]]
 - [[arpes]]
 - [[dmft]]
@@ -159,6 +161,7 @@ digest_level: "fulltext"
 - [[实时含时密度泛函理论]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[相干声子]]

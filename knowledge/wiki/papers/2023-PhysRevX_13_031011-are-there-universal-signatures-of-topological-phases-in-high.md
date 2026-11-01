@@ -2,9 +2,9 @@
 title: "HHG中拓扑相是否存在通用光谱签名？——TDDFT系统研究的否定回答"
 type: "papers"
 created: "2026-09-29T10:51:27Z"
-updated: "2026-10-26T04:56:57Z"
+updated: "2026-10-31T11:41:29Z"
 tags: ["高次谐波产生", "拓扑相变", "TDDFT", "强场超快", "光谱诊断"]
-related: ["Berry 曲率", "TDDFT", "key-transient-quantum-phase-optical-20260726", "含时密度泛函", "圆二色性", "强关联体系", "强场超快", "强场超快探测", "拓扑物态", "拓扑绝缘体", "瞬态拓扑相干光谱", "瞬态量子相位", "高次谐波产生", "高次谐波产生 HHG"]
+related: ["Baykusheva", "Berry", "Berry 曲率", "TDDFT", "key-transient-quantum-phase-optical-20260726", "含时密度泛函", "圆二色性", "强关联体系", "强场超快", "强场超快探测", "拓扑物态", "拓扑绝缘体", "瞬态拓扑相干光谱", "瞬态量子相位", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2023-PhysRevX.13.031011-are-there-universal-signatures-of-topological-phases-in-high.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -71,6 +71,8 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Baykusheva]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[TDDFT]]
 - [[key-transient-quantum-phase-optical-20260726]]

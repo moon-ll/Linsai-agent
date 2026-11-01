@@ -2,9 +2,9 @@
 title: "谷分辨高次谐波：探测 Dirac 锥之外的对称性破缺"
 type: "papers"
 created: "2026-10-22T18:50:24Z"
-updated: "2026-10-25T19:05:33Z"
+updated: "2026-10-31T05:35:34Z"
 tags: ["固体HHG", "谷分辨高次谐波", "石墨烯", "强场超快光学"]
-related: ["2604.06707", "2607.16477", "2610.15251", "Berry 曲率", "Dirac锥", "Krausz", "Valley-resolved high harmonics probe symmetry breaking beyond the Dirac cone", "三角翘曲", "对称性破缺", "强场超快", "拓扑绝缘体", "能谷极化", "能谷电子学", "谷极化", "谷自由度", "高次谐波光谱"]
+related: ["2604.06707", "2607.16477", "2610.15251", "Berry 曲率", "Dirac锥", "Krausz", "PLAN", "Valley-resolved high harmonics probe symmetry breaking beyond the Dirac cone", "三角翘曲", "对称性破缺", "强场超快", "拓扑绝缘体", "能谷极化", "能谷电子学", "谷极化", "谷自由度", "高次谐波光谱"]
 source_raw: "2026-2610.15251-valley-resolved-high-harmonics-probe-symmetry-brea.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -130,6 +130,7 @@ Gap: Dirac 材料(以石墨烯为代表)低能呈现完美的旋转对称 Dirac 
 - [[Berry 曲率]]
 - [[Dirac锥]]
 - [[Krausz]]
+- [[PLAN]]
 - [[Valley-resolved high harmonics probe symmetry breaking beyond the Dirac cone]]
 - [[三角翘曲]]
 - [[对称性破缺]]

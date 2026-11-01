@@ -2,9 +2,9 @@
 title: "2024-2412_08204-diffraction-patterns-in-attosecond-photoionization-time-dela"
 type: "papers"
 created: "2026-08-29T05:31:08Z"
-updated: "2026-10-25T18:59:16Z"
+updated: "2026-10-31T11:43:31Z"
 tags: []
-related: ["2412.08204", "Berry 曲率", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何", "量子度规", "阿秒科学"]
+related: ["2412.08204", "Berry", "Berry 曲率", "PLAN", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "强场超快", "强场超快光学", "强场驱动", "量子几何", "量子度规", "阿秒科学"]
 source_raw: "2024-2412.08204-diffraction-patterns-in-attosecond-photoionization-time-dela.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -237,11 +237,14 @@ merged_from: ["wiki/papers/2412.08204.md"]
 ## 关联概念
 
 - [[2412.08204]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[PLAN]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 - [[量子度规]]

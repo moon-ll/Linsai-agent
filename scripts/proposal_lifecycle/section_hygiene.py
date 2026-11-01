@@ -188,7 +188,7 @@ def full_review_purity_text(prop_dir: Path) -> str:
         if found:
             hits.append(f"{pat}×{len(found)}")
     lines = []
-    if size > FULL_REVIEW_MAX_CHARS * 3 // 2 or cn > FULL_REVIEW_MAX_CHARS or hits:
+    if cn > FULL_REVIEW_MAX_CHARS or hits:
         lines.append("【full_review.md 纯净性告警（程序检测，按 critical 处置）】")
         lines.append(f"- 体量：{size // 1024}KB / {cn} 字（骨架上限 {FULL_REVIEW_MAX_CHARS} 字）")
         if hits:

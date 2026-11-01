@@ -2,9 +2,9 @@
 title: "2025-2501_16118-superlubric-sliding-ferroelectricity"
 type: "papers"
 created: "2026-08-29T09:39:37Z"
-updated: "2026-10-25T18:59:46Z"
+updated: "2026-10-31T11:44:14Z"
 tags: []
-related: ["Berry 曲率", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "非线性光学", "非线性霍尔效应"]
+related: ["Berry", "Berry 曲率", "交变磁性（altermagnetism）", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2501.16118-superlubric-sliding-ferroelectricity.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,7 +103,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[交变磁性（altermagnetism）]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[莫尔超晶格]]

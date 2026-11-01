@@ -2,9 +2,9 @@
 title: "2026-2602_09399-simulation-of-the-space-charge-limited-current-den"
 type: "papers"
 created: "2026-08-29T16:35:37Z"
-updated: "2026-10-24T10:59:40Z"
+updated: "2026-10-31T11:48:48Z"
 tags: []
-related: ["强场超快", "强场驱动", "量子几何"]
+related: ["强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2026-2602.09399-simulation-of-the-space-charge-limited-current-den.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -118,6 +118,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

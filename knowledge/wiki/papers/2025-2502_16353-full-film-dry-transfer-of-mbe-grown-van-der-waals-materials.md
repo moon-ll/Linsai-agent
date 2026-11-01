@@ -2,9 +2,9 @@
 title: "2025-2502_16353-full-film-dry-transfer-of-mbe-grown-van-der-waals-materials"
 type: "papers"
 created: "2026-09-27T03:16:42Z"
-updated: "2026-10-25T18:59:54Z"
+updated: "2026-10-31T11:44:28Z"
 tags: []
-related: ["Full-film dry transfer of MBE-grown van der Waals materials", "general-mos2-20260905", "pump-probe", "强场超快", "强场驱动", "拓扑绝缘体", "超快磁光", "量子几何", "非线性光学"]
+related: ["Full-film dry transfer of MBE-grown van der Waals materials", "Han", "general-mos2-20260905", "pump-probe", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "超快磁光", "量子几何", "非线性光学"]
 source_raw: "2025-2502.16353-full-film-dry-transfer-of-mbe-grown-van-der-waals-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -174,9 +174,11 @@ MBE能制备大面积、高晶体质量的2D vdW薄膜，但因膜-衬底强粘�
 ## 关联概念
 
 - [[Full-film dry transfer of MBE-grown van der Waals materials]]
+- [[Han]]
 - [[general-mos2-20260905]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[超快磁光]]

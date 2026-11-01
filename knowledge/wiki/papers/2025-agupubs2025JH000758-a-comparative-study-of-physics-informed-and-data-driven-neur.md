@@ -1,18 +1,16 @@
 ---
-
 title: "2025-agupubs2025JH000758-a-comparative-study-of-physics-informed-and-data-driven-neur"
 type: "papers"
 created: "2026-09-19T04:52:00Z"
-updated: "2026-09-26T04:59:20Z"
+updated: "2026-10-31T11:47:50Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "强场超快光学"]
 source_raw: "2025-agupubs2025JH000758-a-comparative-study-of-physics-informed-and-data-driven-neur.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -65,11 +63,6 @@ digest_level: "abstract"
   - 原始材料：2025-agupubs2025JH000758-a-comparative-study-of-physics-informed-and-data-driven-neur.md
   - 蒸馏时间：2026-09-19T04:51:29Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +79,10 @@ digest_level: "abstract"
 **适用边界**：摘要级页面且原文摘要为空（本页自注'具体数据集、任务、性能指标与定量结论均未知，笔记置信度低'），比较是否在数据量扫描（稀疏到充足全谱系）下进行——判断两类方法适用边界的关键设计未确认；FD-PINN 的精度-效率权衡及是否仅特定方程占优未知；是否覆盖强非线性/高维 regime（与谱反演更接近）未明；4D 相空间与含噪数据的鲁棒性对比缺失；任务域与谱反演的相近度需找回原文核实。
 **代表作**：A comparative study of physics-informed and data-driven neural networks（AGU JGR 系，agupubs2025JH000758，2025）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

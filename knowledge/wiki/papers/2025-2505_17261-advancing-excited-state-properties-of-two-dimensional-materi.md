@@ -2,9 +2,9 @@
 title: "TD-SE-DD-RSH 方法推进 2D 材料激发态性质计算"
 type: "papers"
 created: "2026-10-17T18:52:18Z"
-updated: "2026-10-25T19:00:22Z"
+updated: "2026-10-31T11:45:16Z"
 tags: ["TD-DFT", "二硫化钼", "激子", "混合泛函", "强场超快", "moiré"]
-related: ["BSE@G0W0", "MBPT", "MoS2激子动力学", "TD-SE-DD-RSH", "二维材料光学响应", "含时密度泛函", "强场超快"]
+related: ["BSE@G0W0", "Han", "MBPT", "MoS2激子动力学", "TD-SE-DD-RSH", "二维材料光学响应", "含时密度泛函", "强场超快", "强场超快光学"]
 source_raw: "2025-2505.17261-advancing-excited-state-properties-of-two-dimensional-materi.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -78,10 +78,12 @@ review_status: "pending"
 ## 关联概念
 
 - [[BSE@G0W0]]
+- [[Han]]
 - [[MBPT]]
 - [[MoS2激子动力学]]
 - [[TD-SE-DD-RSH]]
 - [[二维材料光学响应]]
 - [[含时密度泛函]]
 - [[强场超快]]
+- [[强场超快光学]]
 <!-- /linsai-wikilinks -->

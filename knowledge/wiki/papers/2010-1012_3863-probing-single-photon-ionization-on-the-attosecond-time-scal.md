@@ -2,9 +2,9 @@
 title: "2010-1012_3863-probing-single-photon-ionization-on-the-attosecond-time-scal"
 type: "papers"
 created: "2026-08-29T17:57:56Z"
-updated: "2026-10-25T18:57:00Z"
+updated: "2026-10-31T11:39:53Z"
 tags: []
-related: ["RABBIT", "RABBITT", "孤立阿秒脉冲", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生"]
+related: ["RABBIT", "RABBITT", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2010-1012.3863-probing-single-photon-ionization-on-the-attosecond-time-scal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,6 +104,7 @@ digest_level: "fulltext"
 - [[RABBITT]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[量子几何]]

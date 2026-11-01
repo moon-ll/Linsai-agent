@@ -2,9 +2,9 @@
 title: "Berry curvature dipole"
 type: "concepts"
 created: "2026-10-25T18:05:11Z"
-updated: "2026-10-25T18:55:47Z"
+updated: "2026-10-31T11:38:16Z"
 tags: ["concept", "backfill"]
-related: ["2025-2505_16999-nonlinear-thermal-and-thermoelectric-transpo", "2026-260929226-valley-berry-curvature-dipole-induced-nonline", "2505.16999", "Berry curvature", "Berry 曲率", "半经典输运理论", "反常速度", "反常霍尔效应", "谷极化", "谷电子学", "非线性热电输运", "非线性霍尔效应"]
+related: ["2025-2505_16999-nonlinear-thermal-and-thermoelectric-transpo", "2026-260929226-valley-berry-curvature-dipole-induced-nonline", "2505.16999", "Berry", "Berry curvature", "Berry 曲率", "Gao", "Han", "Sodemann", "半经典输运理论", "反常速度", "反常霍尔效应", "谷极化", "谷电子学", "非线性热电输运", "非线性霍尔效应"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -50,8 +50,12 @@ Berry curvature dipole（BCD，贝里曲率偶极子）是动量空间中贝里�
 - [[2025-2505_16999-nonlinear-thermal-and-thermoelectric-transpo]]
 - [[2026-260929226-valley-berry-curvature-dipole-induced-nonline]]
 - [[2505.16999]]
+- [[Berry]]
 - [[Berry curvature]]
 - [[Berry 曲率]]
+- [[Gao]]
+- [[Han]]
+- [[Sodemann]]
 - [[半经典输运理论]]
 - [[反常速度]]
 - [[反常霍尔效应]]

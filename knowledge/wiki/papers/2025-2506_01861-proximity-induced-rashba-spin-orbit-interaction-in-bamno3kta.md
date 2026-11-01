@@ -2,9 +2,9 @@
 title: "2025-2506_01861-proximity-induced-rashba-spin-orbit-interaction-in-bamno3kta"
 type: "papers"
 created: "2026-09-26T23:48:26Z"
-updated: "2026-10-26T10:57:21Z"
+updated: "2026-10-31T11:45:22Z"
 tags: []
-related: ["Berry 曲率", "反铁磁自旋电子学", "强场超快", "强场超快探测", "强场驱动", "有限尺寸效应", "自旋劈裂", "自旋泵浦", "贝里相位", "量子几何"]
+related: ["Berry", "Berry 曲率", "Han", "反铁磁自旋电子学", "强场超快", "强场超快探测", "强场驱动", "有限尺寸效应", "自旋劈裂", "自旋泵浦", "贝里相位", "量子几何"]
 source_raw: "2025-2506.01861-proximity-induced-rashba-spin-orbit-interaction-in-bamno3kta.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -126,10 +126,30 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2506.01861）
 *方法卡回补 2026-09-28*
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：极性|非极性氧化物超晶格近邻 Rashba 设计（BMO|KTO：静电模型 + LSDA+U + 蒙特卡洛参数提取链）
+
+**原理**：用极性|非极性异质结静电势发展控制 type-I 能带对齐与界面电荷转移；KTO 近邻把 Ta-5d 强 SOC 杂化渗透进 BMO 的 Mn-3d 能带，使磁性与 Rashba 共存于同一组费米面附近能带；结构设计：周期 (BaMnO₃)₂|(KTaO₃)₃ 超晶胞，面内晶格固定 3.988 Å（匹配 KTO，模拟 BMO 外延于厚 KTO 衬底），仅沿 c 优化；刻意选择反演不对称结构使 Rashba 无需结构畸变即出现；DFT：VASP LSDA+U（Dudarev），U_eff=1 eV（Ta-5d）、3 eV（Mn-3d），PAW 截断 450 eV，改进四面体法 11×11×1 Γ 中心，自洽 10⁻⁷ eV，力容差 10⁻² eV/Å；反铁磁排列用 2a×2b 面内扩胞模拟；Monte Carlo 步完成磁有序-温度相图参数提取。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 超晶胞 | (BaMnO₃)₂|(KTaO₃)₃；面内 3.988 Å 固定；反演不对称设计 | §体系 |
+| DFT 设置 | VASP LSDA+U（Dudarev）；U_eff：Ta-5d 1 eV、Mn-3d 3 eV；截断 450 eV；11×11×1 改进四面体；自洽 10⁻⁷ eV；力 10⁻² eV/Å | §计算设置 |
+
+**适用边界**：面内固定于 KTO 常数（BMO 假想应变态）；U_eff 取值经验性（未扫 U）；超晶胞周期限 2|3 单胞（尺寸效应未系统外推）；蒙特卡洛参数化依赖 DFT 交换参数映射。
+**代表作**：本文（arXiv:2506.01861）
+*方法卡回补 2026-09-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[反铁磁自旋电子学]]
 - [[强场超快]]
 - [[强场超快探测]]

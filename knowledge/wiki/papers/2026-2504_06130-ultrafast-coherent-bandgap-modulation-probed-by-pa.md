@@ -2,9 +2,9 @@
 title: "2026-2504_06130-ultrafast-coherent-bandgap-modulation-probed-by-pa"
 type: "papers"
 created: "2026-08-29T16:18:10Z"
-updated: "2026-10-30T04:55:36Z"
+updated: "2026-10-31T11:48:17Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["2504.06130", "2606.02238", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics", "光波电子学", "强场驱动", "相位匹配", "能谷电子学", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
+related: ["2504.06130", "2606.02238", "Berry", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics", "光波电子学", "强场驱动", "相位匹配", "能谷电子学", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2504.06130-ultrafast-coherent-bandgap-modulation-probed-by-pa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -145,6 +145,7 @@ Gap: 调制 (改带隙) 与探测 (无损光谱) 两个 regime 通常被认为�
 
 - [[2504.06130]]
 - [[2606.02238]]
+- [[Berry]]
 - [[Berry曲率]]
 - [[Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记]]
 - [[Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics]]

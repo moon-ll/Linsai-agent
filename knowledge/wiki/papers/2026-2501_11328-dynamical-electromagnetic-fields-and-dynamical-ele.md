@@ -2,9 +2,9 @@
 title: "论文精读：中等能量重离子碰撞中的动力学电磁场与电磁反常"
 type: "papers"
 created: "2026-08-15T20:40:38Z"
-updated: "2026-10-26T10:58:02Z"
+updated: "2026-10-31T11:48:13Z"
 tags: ["强场物理", "重离子碰撞", "动力学电磁场", "手征反常", "非微扰QED", "E·B不变量", "论文精读"]
-related: ["Maxwell方程数值求解", "Schwinger机制", "强场超快", "手征磁效应", "焦斑体积加权", "真空双折射", "自旋劈裂", "超强磁场", "量子几何", "量子几何反演"]
+related: ["Maxwell方程数值求解", "Schwinger机制", "强场超快", "强场超快光学", "手征磁效应", "焦斑体积加权", "真空双折射", "自旋劈裂", "超强磁场", "量子几何", "量子几何反演"]
 source_raw: "2026-2501.11328-dynamical-electromagnetic-fields-and-dynamical-ele.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -72,6 +72,7 @@ has_fulltext: true
 - [[Maxwell方程数值求解]]
 - [[Schwinger机制]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[手征磁效应]]
 - [[焦斑体积加权]]
 - [[真空双折射]]

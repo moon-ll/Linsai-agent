@@ -2,9 +2,9 @@
 title: "2026-2605_19184-floquet-engineered-odd-parity-altermagnetic-higher-order-top"
 type: "papers"
 created: "2026-08-29T05:32:14Z"
-updated: "2026-10-26T10:58:32Z"
+updated: "2026-10-31T11:50:16Z"
 tags: []
-related: ["Berry 曲率", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "非线性光学"]
+related: ["Berry", "Berry 曲率", "交变磁性（altermagnetism）", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "非线性光学"]
 source_raw: "2026-2605.19184-floquet-engineered-odd-parity-altermagnetic-higher-order-top.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,9 +114,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[交变磁性（altermagnetism）]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[自旋劈裂]]

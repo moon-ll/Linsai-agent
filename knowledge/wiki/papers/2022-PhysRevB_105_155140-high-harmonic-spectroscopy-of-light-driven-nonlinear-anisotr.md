@@ -2,9 +2,9 @@
 title: "高次谐波光谱学探测Weyl半金属中光致非线性各向异性反常Hall效应"
 type: "papers"
 created: "2026-10-01T04:51:07Z"
-updated: "2026-10-25T18:57:41Z"
+updated: "2026-10-31T11:41:03Z"
 tags: ["HHG", "Weyl半金属", "Berry曲率", "反常Hall效应", "拓扑", "强场超快"]
-related: ["Berry 曲率", "Berry曲率", "Berry曲率拓扑探测", "TDDFT", "Weyl半金属", "光致反常电流", "反常速度", "强场超快", "时间反演对称性破缺", "非线性光学", "高次谐波光谱学"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "Berry曲率拓扑探测", "TDDFT", "Weyl半金属", "光致反常电流", "反常速度", "强场超快", "强场超快光学", "时间反演对称性破缺", "非线性光学", "高次谐波光谱学"]
 source_raw: "2022-PhysRevB.105.155140-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -72,6 +72,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率拓扑探测]]
@@ -80,6 +81,7 @@ review_status: "pending"
 - [[光致反常电流]]
 - [[反常速度]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[时间反演对称性破缺]]
 - [[非线性光学]]
 - [[高次谐波光谱学]]

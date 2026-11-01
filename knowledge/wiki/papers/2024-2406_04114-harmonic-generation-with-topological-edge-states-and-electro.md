@@ -2,9 +2,9 @@
 title: "2024-2406_04114-harmonic-generation-with-topological-edge-states-and-electro"
 type: "papers"
 created: "2026-09-27T03:08:04Z"
-updated: "2026-10-26T04:57:08Z"
+updated: "2026-10-31T11:42:26Z"
 tags: []
-related: ["1902.04120", "2406.04114", "Harmonic generation with topological edge states and electron-electron interaction", "Mott绝缘体", "SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率", "TDDFT", "dmft", "general-ssh-weyl-20260920", "pump-probe", "强场驱动", "拓扑边缘态", "有限尺寸效应", "阿秒瞬态吸收", "高次谐波产生"]
+related: ["1902.04120", "2406.04114", "Ghimire", "Han", "Harmonic generation with topological edge states and electron-electron interaction", "Mott绝缘体", "SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率", "Schubert", "Silva", "TDDFT", "Vampa", "Yan", "dmft", "general-ssh-weyl-20260920", "pump-probe", "强场驱动", "拓扑边缘态", "有限尺寸效应", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2024-2406.04114-harmonic-generation-with-topological-edge-states-and-electro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -141,10 +141,16 @@ Bauer & Hansen (PRL 2018) 用TDDFT、Jürß & Bauer (PRB 2019, 即1902.04120) �
 
 - [[1902.04120]]
 - [[2406.04114]]
+- [[Ghimire]]
+- [[Han]]
 - [[Harmonic generation with topological edge states and electron-electron interaction]]
 - [[Mott绝缘体]]
 - [[SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率]]
+- [[Schubert]]
+- [[Silva]]
 - [[TDDFT]]
+- [[Vampa]]
+- [[Yan]]
 - [[dmft]]
 - [[general-ssh-weyl-20260920]]
 - [[pump-probe]]

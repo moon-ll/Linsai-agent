@@ -2,9 +2,9 @@
 title: "2024-2409_10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases"
 type: "papers"
 created: "2026-09-26T11:41:55Z"
-updated: "2026-10-26T18:54:46Z"
+updated: "2026-10-31T11:42:59Z"
 tags: []
-related: ["2409.10034", "5-11", "CrSb", "MnPS3", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子几何张量", "量子度规", "阿秒科学"]
+related: ["2409.10034", "5-11", "CrSb", "MnPS3", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子几何张量", "量子度规", "阿秒科学"]
 source_raw: "2024-2409.10034-altermagnets-and-beyond-nodal-magnetically-ordered-phases.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,6 +110,7 @@ digest_level: "fulltext"
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[自旋劈裂]]
 - [[莫尔超晶格]]

@@ -2,9 +2,9 @@
 title: "相干光的最短长度运动学与双色真空计时术提案"
 type: "papers"
 created: "2026-10-28T18:50:28Z"
-updated: "2026-10-28T18:54:31Z"
+updated: "2026-10-31T05:35:34Z"
 tags: ["HHG光谱学", "广义不确定性原理", "真空色散", "双色真空计时术", "强场超快光学"]
-related: ["Planck尺度运动学", "强场超快", "最小可测长度", "相干脉冲群速度", "真空计时术", "高次谐波产生"]
+related: ["PLAN", "Planck尺度运动学", "强场超快", "最小可测长度", "相干脉冲群速度", "真空计时术", "高次谐波产生"]
 source_raw: "2026-2610.26892-minimal-length-kinematics-of-coherent-light-and-a-.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -44,16 +44,6 @@ review_status: "pending"
    - 对按单模对易子处方处理的相干光，该问题不再出现。
    - 这一结论是处方
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Planck尺度运动学]]
-- [[强场超快]]
-- [[最小可测长度]]
-- [[相干脉冲群速度]]
-- [[真空计时术]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -79,3 +69,15 @@ review_status: "pending"
 **适用边界**：仅适用于QFT-natural处方下多模相干光的真空传播计时检验提案，不能外推到GUP直接作用于质心动量的复合宏观物体情形（该情形才出现足球问题），且目前尚属未经实验验证的理论提案。
 **代表作**：Wang Z.-W., Das S., Braunstein S. L., arXiv:2610.26892 (2026)
 *方法卡回补 2026-10-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[PLAN]]
+- [[Planck尺度运动学]]
+- [[强场超快]]
+- [[最小可测长度]]
+- [[相干脉冲群速度]]
+- [[真空计时术]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

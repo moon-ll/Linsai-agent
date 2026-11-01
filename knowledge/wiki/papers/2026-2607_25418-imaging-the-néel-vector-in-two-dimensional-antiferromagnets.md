@@ -2,9 +2,9 @@
 title: "反康普顿散射成像二维反铁磁Néel矢量"
 type: "papers"
 created: "2026-09-29T18:55:55Z"
-updated: "2026-10-24T05:00:43Z"
+updated: "2026-10-31T13:01:34Z"
 tags: ["反铁磁", "Néel矢量", "Compton散射", "二维磁体", "MnPS3", "磁序成像", "强场超快"]
-related: ["MnPS3", "pump-probe", "二维范德华磁体", "光-磁耦合", "反铁磁序参量超快读出", "强场超快", "强场驱动"]
+related: ["MnPS3", "pump-probe", "二维范德华磁体", "光-磁耦合", "反铁磁序参量超快读出", "强场超快", "强场超快光学", "强场驱动"]
 source_raw: "2026-2607.25418-imaging-the-néel-vector-in-two-dimensional-antiferromagnets.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -78,5 +78,6 @@ review_status: "pending"
 - [[光-磁耦合]]
 - [[反铁磁序参量超快读出]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 <!-- /linsai-wikilinks -->

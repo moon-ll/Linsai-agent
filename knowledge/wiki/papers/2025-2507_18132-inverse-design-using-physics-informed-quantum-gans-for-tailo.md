@@ -2,9 +2,9 @@
 title: "2025-2507_18132-inverse-design-using-physics-informed-quantum-gans-for-tailo"
 type: "papers"
 created: "2026-09-18T11:03:57Z"
-updated: "2026-10-25T19:00:46Z"
+updated: "2026-10-31T11:45:54Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "物理信息神经网络（PINN）", "量子几何", "非线性光学"]
+related: ["general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "物理信息神经网络（PINN）", "量子几何", "非线性光学"]
 source_raw: "2025-2507.18132-inverse-design-using-physics-informed-quantum-gans-for-tailo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,6 +87,7 @@ digest_level: "abstract"
 
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[物理信息神经网络（PINN）]]
 - [[量子几何]]
 - [[非线性光学]]

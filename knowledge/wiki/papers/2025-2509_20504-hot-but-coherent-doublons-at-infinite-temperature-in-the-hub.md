@@ -2,9 +2,9 @@
 title: "2025-2509_20504-hot-but-coherent-doublons-at-infinite-temperature-in-the-hub"
 type: "papers"
 created: "2026-09-27T00:14:14Z"
-updated: "2026-10-24T10:58:27Z"
+updated: "2026-10-31T11:46:29Z"
 tags: []
-related: ["强关联体系", "强场超快", "强场驱动", "量子几何"]
+related: ["Verma", "强关联体系", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2509.20504-hot-but-coherent-doublons-at-infinite-temperature-in-the-hub.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,6 +128,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Verma]]
 - [[强关联体系]]
 - [[强场超快]]
 - [[强场驱动]]

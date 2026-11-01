@@ -2,9 +2,9 @@
 title: "贝叶斯工作流在意外险风险证券化中的应用——一篇方法论文献的笔记"
 type: "papers"
 created: "2026-10-18T18:52:12Z"
-updated: "2026-10-26T18:54:46Z"
+updated: "2026-10-31T11:42:40Z"
 tags: ["贝叶斯工作流", "SBC校准", "方法论", "统计推断", "跨学科启发"]
-related: ["TDSE", "先验预测检验", "基于模拟的校准（SBC）", "强场实验的不确定性传播", "强场超快", "贝叶斯反演", "贝叶斯工作流（Gelman-Vehtari）"]
+related: ["TDSE", "先验预测检验", "基于模拟的校准（SBC）", "强场实验的不确定性传播", "强场超快", "强场超快光学", "贝叶斯反演", "贝叶斯工作流（Gelman-Vehtari）"]
 source_raw: "2024-2407.14666-a-bayesian-workflow-for-securitizing-casualty-insurance-risk.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -73,6 +73,7 @@ review_status: "pending"
 - [[基于模拟的校准（SBC）]]
 - [[强场实验的不确定性传播]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[贝叶斯反演]]
 - [[贝叶斯工作流（Gelman-Vehtari）]]
 <!-- /linsai-wikilinks -->

@@ -1,21 +1,17 @@
 ---
-
-
 title: "2024-s41467-024-53028-4-a-deep-equivariant-neural-network-approach-for-efficient-hyb"
 type: "papers"
 created: "2026-09-27T00:39:26Z"
-updated: "2026-09-27T04:58:14Z"
+updated: "2026-10-31T11:43:47Z"
 tags: []
-related: ["强场超快"]
+related: ["强场超快", "强场超快光学"]
 source_raw: "2024-s41467-024-53028-4-a-deep-equivariant-neural-network-approach-for-efficient-hyb.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 aliases: ["s41467-024-53028"]
 digest_level: "abstract"
-
-
 ---
 
 • ---
@@ -67,11 +63,6 @@ digest_level: "abstract"
   - 原始材料：2024-s41467-024-53028-4-a-deep-equivariant-neural-network-approach-for-efficient-hyb.md
   - 蒸馏时间：2026-09-27T00:39:07Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -88,3 +79,10 @@ digest_level: "abstract"
 **适用边界**：页面为摘要级题录（74 行），网络架构细节、训练数据构造与精度基准（相对精确对角化/实验）未给出。
 **代表作**：本文（Nature Communications，DOI 10.1038/s41467-024-53028-4）
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

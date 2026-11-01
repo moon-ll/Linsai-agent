@@ -2,9 +2,9 @@
 title: "Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）"
 type: "papers"
 created: "2026-10-12T18:58:41Z"
-updated: "2026-10-26T04:56:52Z"
+updated: "2026-10-31T11:40:42Z"
 tags: ["HHG", "半导体", "TDDFT", "中红外驱动", "强场超快", "固体高次谐波"]
-related: ["2109.07693", "2401.12929", "Kronig-Penney能带", "Landau-Zener带间耦合", "TDDFT", "Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids", "general-houston-kronig-penney-landau-zener-20261004", "中红外驱动HHG", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "强场超快", "脉宽依赖HHG", "近/中红外驱动HHG", "高次谐波产生"]
+related: ["2109.07693", "2401.12929", "Berry", "Ghimire", "Han", "Kronig-Penney能带", "Landau-Zener带间耦合", "TDDFT", "Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids", "general-houston-kronig-penney-landau-zener-20261004", "中红外驱动HHG", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "脉宽依赖HHG", "近/中红外驱动HHG", "高次谐波产生"]
 source_raw: "2021-2109.07693-high-order-harmonic-generation-in-semiconductors-driven-at-n.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -137,6 +137,9 @@ merged_from: ["wiki/papers/2109.07693.md"]
 
 - [[2109.07693]]
 - [[2401.12929]]
+- [[Berry]]
+- [[Ghimire]]
+- [[Han]]
 - [[Kronig-Penney能带]]
 - [[Landau-Zener带间耦合]]
 - [[TDDFT]]
@@ -147,6 +150,7 @@ merged_from: ["wiki/papers/2109.07693.md"]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[脉宽依赖HHG]]
 - [[近/中红外驱动HHG]]
 - [[高次谐波产生]]

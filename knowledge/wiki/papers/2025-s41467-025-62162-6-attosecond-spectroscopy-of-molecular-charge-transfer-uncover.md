@@ -2,9 +2,9 @@
 title: "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover"
 type: "papers"
 created: "2026-09-27T00:12:35Z"
-updated: "2026-10-24T04:58:50Z"
+updated: "2026-10-31T11:47:57Z"
 tags: []
-related: ["强场电离", "强场超快", "强场驱动", "瞬态吸收光谱", "阿秒瞬态吸收"]
+related: ["强场电离", "强场超快", "强场超快光学", "强场驱动", "瞬态吸收光谱", "阿秒瞬态吸收"]
 source_raw: "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,6 +79,7 @@ digest_level: "abstract"
 
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[瞬态吸收光谱]]
 - [[阿秒瞬态吸收]]

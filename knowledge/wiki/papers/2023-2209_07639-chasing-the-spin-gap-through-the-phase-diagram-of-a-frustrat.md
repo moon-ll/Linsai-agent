@@ -2,9 +2,9 @@
 title: "通过应变追踪挫败Mott绝缘体相图中的自旋能隙"
 type: "papers"
 created: "2026-10-05T10:52:34Z"
-updated: "2026-10-26T04:56:55Z"
+updated: "2026-10-31T11:41:06Z"
 tags: ["挫败磁体", "Mott绝缘体", "κ-BEDT-TTF", "价键固体", "自旋能隙", "应变调控", "强关联电子", "非常规超导"]
-related: ["Mott绝缘体", "Mott转变", "光致相变", "强关联体系", "强场电离", "强场超快", "强场超快光谱", "自旋液体", "非常规超导"]
+related: ["Mott绝缘体", "Mott转变", "光致相变", "强关联体系", "强场电离", "强场超快", "强场超快光学", "强场超快光谱", "自旋液体", "非常规超导"]
 source_raw: "2023-2209.07639-chasing-the-spin-gap-through-the-phase-diagram-of-a-frustrat.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -86,6 +86,7 @@ review_status: "pending"
 - [[强关联体系]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光谱]]
 - [[自旋液体]]
 - [[非常规超导]]

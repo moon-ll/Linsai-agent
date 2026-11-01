@@ -2,9 +2,9 @@
 title: "2026-2607_11300-twist-tunable-resonances-in-photonic-bilayer-for-second-harm"
 type: "papers"
 created: "2026-08-29T05:42:16Z"
-updated: "2026-10-24T11:00:59Z"
+updated: "2026-10-31T13:01:34Z"
 tags: []
-related: ["Twist tunable resonances in photonic bilayer for second harmonic generation", "二次谐波产生", "强场超快", "强场驱动", "相位匹配", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Twist tunable resonances in photonic bilayer for second harmonic generation", "二次谐波产生", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.11300-twist-tunable-resonances-in-photonic-bilayer-for-second-harm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,6 +110,7 @@ digest_level: "fulltext"
 - [[Twist tunable resonances in photonic bilayer for second harmonic generation]]
 - [[二次谐波产生]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[量子几何]]

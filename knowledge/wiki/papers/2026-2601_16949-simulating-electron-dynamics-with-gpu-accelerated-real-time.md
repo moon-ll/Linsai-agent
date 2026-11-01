@@ -2,9 +2,9 @@
 title: "2026-2601_16949-simulating-electron-dynamics-with-gpu-accelerated-real-time"
 type: "papers"
 created: "2026-09-26T12:47:01Z"
-updated: "2026-10-25T19:02:34Z"
+updated: "2026-10-31T11:48:42Z"
 tags: []
-related: ["Berry 曲率", "Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation", "TDDFT", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场电离", "强场驱动", "相位匹配", "相干控制", "量子几何", "量子几何反演", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Berry 曲率", "Han", "Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation", "TDDFT", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场电离", "强场驱动", "相位匹配", "相干控制", "量子几何", "量子几何反演", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.16949-simulating-electron-dynamics-with-gpu-accelerated-real-time.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -145,7 +145,9 @@ RT-TDA 在 GPU 加速的量子化学软件包 TeraChem 中实现，其核心是�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation]]
 - [[TDDFT]]
 - [[key-transient-quantum-phase-optical-20260726]]

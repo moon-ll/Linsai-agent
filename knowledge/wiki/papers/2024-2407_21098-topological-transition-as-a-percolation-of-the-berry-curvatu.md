@@ -2,9 +2,9 @@
 title: "拓扑相变作为Berry曲率的渗流——论文精读"
 type: "papers"
 created: "2026-10-12T10:51:26Z"
-updated: "2026-10-24T10:56:38Z"
+updated: "2026-10-31T11:42:45Z"
 tags: ["拓扑相变", "Berry曲率", "渗流理论", "Chern数", "二维双带模型"]
-related: ["2407.21098", "Berry 曲率", "Berry曲率", "Berry曲率空间分布", "Chern数", "arpes", "key-transient-quantum-phase-optical-20260726", "quantum metric", "强场泵浦-探测", "强场超快", "强场驱动", "拓扑绝缘体", "渗流阈值", "瞬时拓扑相变", "量子几何", "量子几何张量", "非线性霍尔效应", "高次谐波产生"]
+related: ["2407.21098", "Berry", "Berry 曲率", "Berry曲率", "Berry曲率空间分布", "Chern数", "Han", "arpes", "key-transient-quantum-phase-optical-20260726", "quantum metric", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "渗流阈值", "瞬时拓扑相变", "量子几何", "量子几何张量", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.21098-topological-transition-as-a-percolation-of-the-berry-curvatu.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -140,15 +140,18 @@ merged_from: ["wiki/papers/2407.21098.md"]
 ## 关联概念
 
 - [[2407.21098]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率空间分布]]
 - [[Chern数]]
+- [[Han]]
 - [[arpes]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[quantum metric]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[渗流阈值]]
@@ -157,4 +160,5 @@ merged_from: ["wiki/papers/2407.21098.md"]
 - [[量子几何张量]]
 - [[非线性霍尔效应]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

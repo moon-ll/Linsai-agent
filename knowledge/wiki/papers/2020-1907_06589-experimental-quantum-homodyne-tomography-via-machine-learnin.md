@@ -2,9 +2,9 @@
 title: "Experimental quantum homodyne tomography via machine learning"
 type: "papers"
 created: "2026-10-07T04:51:31Z"
-updated: "2026-10-25T18:57:18Z"
+updated: "2026-10-31T11:40:23Z"
 tags: ["papers", "量子态层析", "机器学习", "受限玻尔兹曼机", "零差探测", "光场量子态"]
-related: ["general-quantum-geometry-inversion-20260726", "光场量子态重构", "压缩真空态", "受限玻尔兹曼机", "强场超快", "机器学习量子光学", "量子几何", "量子几何反演", "量子态层析", "零差探测"]
+related: ["Lvovsky", "general-quantum-geometry-inversion-20260726", "光场量子态重构", "压缩真空态", "受限玻尔兹曼机", "强场超快", "强场超快光学", "机器学习量子光学", "量子几何", "量子几何反演", "量子态层析", "零差探测"]
 source_raw: "2020-1907.06589-experimental-quantum-homodyne-tomography-via-machine-learnin.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -75,11 +75,13 @@ Tiunova、Lvovsky 和 Fedorov（2020, arXiv:1907.06589）提出的思路是用**
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Lvovsky]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[光场量子态重构]]
 - [[压缩真空态]]
 - [[受限玻尔兹曼机]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[机器学习量子光学]]
 - [[量子几何]]
 - [[量子几何反演]]

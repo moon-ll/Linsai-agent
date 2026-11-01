@@ -2,9 +2,9 @@
 title: "2010-1006_3942-bright-coherent-ultrafast-soft-x-ray-harmonics-spanning-the-"
 type: "papers"
 created: "2026-08-29T17:41:13Z"
-updated: "2026-10-25T18:56:58Z"
+updated: "2026-10-31T11:39:52Z"
 tags: []
-related: ["Berry 曲率", "RABBIT", "RABBITT", "孤立阿秒脉冲", "强场驱动", "强场高次谐波", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Berry 曲率", "RABBIT", "RABBITT", "孤立阿秒脉冲", "强场驱动", "强场高次谐波", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2010-1006.3942-bright-coherent-ultrafast-soft-x-ray-harmonics-spanning-the-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,6 +150,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[RABBIT]]
 - [[RABBITT]]

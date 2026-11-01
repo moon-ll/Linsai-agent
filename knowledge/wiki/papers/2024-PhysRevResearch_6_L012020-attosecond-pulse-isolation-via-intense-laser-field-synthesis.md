@@ -2,9 +2,9 @@
 title: "2024-PhysRevResearch_6_L012020-attosecond-pulse-isolation-via-intense-laser-field-synthesis"
 type: "papers"
 created: "2026-09-27T02:42:20Z"
-updated: "2026-10-25T18:59:23Z"
+updated: "2026-10-31T11:43:41Z"
 tags: []
-related: ["RABBIT", "RABBITT", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快探测", "相位匹配", "载波包络相位", "阿秒科学", "阿秒脉冲串", "高次谐波产生"]
+related: ["RABBIT", "RABBITT", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场超快探测", "相位匹配", "载波包络相位", "阿秒科学", "阿秒脉冲串", "高次谐波产生"]
 source_raw: "2024-PhysRevResearch.6.L012020-attosecond-pulse-isolation-via-intense-laser-field-synthesis.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -75,6 +75,7 @@ digest_level: "abstract"
 - [[固体高次谐波]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快探测]]
 - [[相位匹配]]
 - [[载波包络相位]]

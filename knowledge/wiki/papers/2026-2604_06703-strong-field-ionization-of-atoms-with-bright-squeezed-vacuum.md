@@ -2,9 +2,9 @@
 title: "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-08-29T03:04:17Z"
-updated: "2026-10-26T10:58:24Z"
+updated: "2026-10-31T11:49:37Z"
 tags: []
-related: ["2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids", "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s", "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter", "2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2408.07577", "2502.11803", "2503.08052", "2509.20876", "2511.18362", "2604.06703", "COLTRIMS", "FROG", "TDSE", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "协方差矩阵", "压缩态", "压缩真空态", "强场电离", "强场驱动", "激发态原子HHG后压缩态光的产生", "相位匹配", "论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids", "2025-2509_20876-quantum-path-control-in-high-order-harmonic-generation-via-s", "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter", "2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2408.07577", "2502.11803", "2503.08052", "2509.20876", "2511.18362", "2604.06703", "COLTRIMS", "FROG", "Gorlach", "Rasputnyi", "Stammer", "TDSE", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "协方差矩阵", "压缩态", "压缩真空态", "强场电离", "强场驱动", "激发态原子HHG后压缩态光的产生", "相位匹配", "论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -284,6 +284,9 @@ I now have comprehensive information. Let me compile the structured notes.
 - [[2604.06703]]
 - [[COLTRIMS]]
 - [[FROG]]
+- [[Gorlach]]
+- [[Rasputnyi]]
+- [[Stammer]]
 - [[TDSE]]
 - [[bright squeezed vacuum]]
 - [[general-bsv-driven-hhg-quantum-20260726]]

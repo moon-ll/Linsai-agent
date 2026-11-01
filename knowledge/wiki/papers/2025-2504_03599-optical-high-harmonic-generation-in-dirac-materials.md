@@ -2,9 +2,9 @@
 title: "2025-2504_03599-optical-high-harmonic-generation-in-dirac-materials"
 type: "papers"
 created: "2026-08-29T12:40:26Z"
-updated: "2026-10-25T19:00:10Z"
+updated: "2026-10-31T11:44:55Z"
 tags: []
-related: ["强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学", "高次谐波产生"]
+related: ["强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2504.03599-optical-high-harmonic-generation-in-dirac-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,6 +127,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[莫尔超晶格]]
