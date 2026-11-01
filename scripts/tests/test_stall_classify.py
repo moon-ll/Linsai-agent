@@ -596,7 +596,12 @@ class StallClassifyTests(TestSuite):
         test_blocked_subtype()
         test_idle_subtype()
         test_short_window_no_alert()
+        # parser 场景测的是 _get_proposal_queue_position 的文件读取本身——
+        # 临时恢复原函数（场景自含注入/恢复），场景后重建 stub
+        lm._get_proposal_queue_position = self._orig_qpos
         test_queue_position_parser()
+        lm._get_proposal_queue_position = (
+            lambda pid, _q=self._qspec: _q.get(pid, (-1, 0)))
         test_berry_mnps3_real_case()
         test_serial_chain_not_blocked()
         test_truly_missing_dep_blocked()
@@ -607,5 +612,9 @@ class StallClassifyTests(TestSuite):
         test_rotation_stall_frozen_chain()
         test_nontail_active_chain_queue_tail()
         test_tail_frozen_still_warn()
+        # wip_window 场景同为文件读取型——同款恢复/重 patch
+        lm._get_proposal_queue_position = self._orig_qpos
         test_wip_window_candidate_not_blocked()
+        lm._get_proposal_queue_position = (
+            lambda pid, _q=self._qspec: _q.get(pid, (-1, 0)))
 

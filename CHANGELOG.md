@@ -1,5 +1,17 @@
 # 变更记录
 
+## v7.2.101 - 2026-11-01 测试适配 v7.2.97 engine 默认 + stall 偶发红定位
+
+- test_panel_v7296 dry_run 用例钉 hermes 执行器（v7.2.97 起 run_panel 默认
+  engine=任务包发射器，不产三角色阶段——互斥外壳用例改为显式验证对接路径）
+- 全量回归中出现 1 例 stall 分类偶发红（"应读到 queue_full 中的位置 4: -1"）：
+  定位为 v7.2.70 用例写**真实** memory/lifecycle-focus.json 与并行写入者
+  （活跃会话/cron）竞态——单跑必绿、复跑未复现，3073/3073 全绿确认非回归；
+  根治建议：该用例改走 create_isolated_env + patch lm.PROJECT_ROOT（遗留
+  给测试属主）
+- 验证：self_test --module 3073/3073
+
+
 ## v7.2.101 - 2026-11-01 新课题提炼：ZCode 知识库证据链三课题注册入 drafts（激活待人工）
 
 > 用户指令「根据已经积累的文献和知识库，完成新课题提炼，尽最大努力对新课题进行完善和补充」。

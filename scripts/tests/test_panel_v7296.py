@@ -169,11 +169,18 @@ class PanelV7296Tests(TestSuite):
         self.assert_true(cp.exists(), "跳过路径不清理异主声明")
 
         # 同主声明 → 正常进入 dry_run 流程，退出后声明清理
-        r = pr.run_panel(pid, dry_run=True, consumer="engine-review-session")
+        # v7.2.97 起 executor 默认 "engine"（任务包发射器，不产三角色阶段）——
+        # 本用例验证的是互斥外壳与三角色流程的对接，钉 hermes 路径
+        old_exec = pr._executor_config
+        pr._executor_config = lambda: "hermes"
+        try:
+            r = pr.run_panel(pid, dry_run=True, consumer="engine-review-session")
+        finally:
+            pr._executor_config = old_exec
         self.assert_true(r.get("success") is not False,
                          "同主声明时 run_panel 正常执行 dry_run 流程")
         self.assert_true(any("review_" in k for k in (r.get("stages") or {})),
-                         "dry_run 流程产出三角色阶段记录")
+                         "dry_run 流程产出三角色阶段记录（hermes 执行器）")
         self.assert_true(not cp.exists(),
                          "run_panel 退出后自动清理本消费者声明")
 
