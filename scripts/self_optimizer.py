@@ -111,7 +111,13 @@ def _worklist_items(digest: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def phase_worklist(digest: Dict[str, Any]) -> Dict[str, Any]:
-    """C 相：worklist 追加去重（按 source+action 签名）。"""
+    """C 相：worklist 追加去重（按 source+action 签名）。
+
+    v7.2.76: 7 天关闭抑制——同一签名工单 7 天内已 done 的不再重提
+    （实测：call_health 工单 10-31 关闭、11-01 因 7 天回溯窗含爆发期
+    又重开——指标是滞后窗口，修复已生效也会再触发；由 closed_at 判定）。
+    """
+    import re as _re
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     with file_lock("self-optimize-worklist"):
         data = load_json(WORKLIST_PATH, default={"items": []})
@@ -119,6 +125,20 @@ def phase_worklist(digest: Dict[str, Any]) -> Dict[str, Any]:
             f"{i.get('source')}|{i.get('action')}"
             for i in data.get("items", []) if i.get("status") == "pending"
         }
+        # 7 天内关闭的同签名 → 抑制重提
+        _now = now_utc()
+        for i in data.get("items", []):
+            if i.get("status") == "done" and i.get("closed_at"):
+                m = _re.match(r"(\d{4}-\d{2}-\d{2})", str(i["closed_at"]))
+                if m and (_now[:10] >= m.group(1)):
+                    _closed_date = m.group(1)
+                    try:
+                        from datetime import date, timedelta
+                        _cd = date(*map(int, _closed_date.split("-")))
+                        if date(*map(int, _now[:10].split("-"))) - _cd < timedelta(days=7):
+                            existing.add(f"{i.get('source')}|{i.get('action')}")
+                    except Exception:
+                        pass
         added = 0
         for item in _worklist_items(digest):
             sig = f"{item['source']}|{item['action']}"
