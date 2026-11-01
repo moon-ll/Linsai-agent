@@ -5,14 +5,23 @@
 "逃生阀晋级→reject_lean→人工退回"循环的主体，自动优化边际收益趋零，
 需要**脱离常规 writer-critic 循环**的多角色深度修改后才能定稿。
 
-双通道定位（v7.2.81 用户裁决，修正 v7.2.77）：评审团 = 执行者无关的
-流程契约（quality-review skill 第五~七节），评审员 = 发起评审的 agent
-本身（引擎亲审为正轨，不绑内置模型）。本脚本的 hermes 编排路径降为
-**无人值守托底执行器**（cron lc-panel-review 无会话 agent 在场时），
-产出属自动化预审性质——重要课题定谳仍须引擎亲审复核。五步流程与
-评审标准单一真相源见 skill 第五~七节——本脚本只做流程编排，三角色
-职责/findings 输出契约（六节）、writer 修改纪律/verify 判定格式
-（七节）均经 skill_loader 注入。
+执行者架构（v7.2.97 落地 v7.2.81 裁决）：评审团 = 执行者无关的流程
+契约，评审员 = 发起评审的 agent 本身（不绑内置模型）。执行器经
+memory/config/panel-executor.json 可插拔：
+    - "engine"（默认）：**任务包发射器**——不调任何 LLM、不改章节文件，
+      产出 06_panel/panel-task-package.md 自包含任务书；任何 agent 入口
+      （协作引擎/CLI agent/人工会话）按包 + quality-review skill 第五~七节
+      契约执行五步流程。cron --run-all 因此幂等零撞车、零 token 消耗。
+    - "hermes"（显式 opt-in）：无人值守托底执行器——hermes 三角色编排
+      （429 降级 llm_gateway panel 链），产出属自动化预审性质，重要
+      课题定谳仍须引擎亲审复核。
+执行者完成五步流程后用 --adopt-engine PID 走标准收尾（解析 verify
+核销表清账 → 锚集守卫 → optimizing 课题晋级 pending_review + 7 天
+否决窗口）。
+
+五步流程与评审标准单一真相源见 quality-review skill 第五~七节——本脚本
+只做流程编排，三角色职责/findings 输出契约（六节）、writer 修改纪律/
+verify 判定格式（七节）均经 skill_loader 注入。
 
 用法示例：
     python3 scripts/panel_review.py --status                    # 查看队列
@@ -68,6 +77,76 @@ ROLES = ["researcher", "critic", "reviewer"]
 PANEL_CLAIM_TTL_HOURS = 6.0
 """在场声明 TTL（小时）：手工会话/长跑消费者在 06_panel/claim.json 留下
 在场声明，TTL 到期自动失效（防会话崩溃后僵尸声明永久阻塞队列）。"""
+
+# ─────────────────────────────────────────────
+# v7.2.97 执行者插拔（落地 v7.2.81 裁决：评审员=发起评审的 agent 本身）
+# ─────────────────────────────────────────────
+EXECUTOR_CONFIG_PATH = PROJECT_ROOT / "memory" / "config" / "panel-executor.json"
+"""评审团执行器配置：{"executor": "engine" | "hermes"}。
+engine（默认）= 任务包发射器（不调 LLM，任何 agent 入口按包执行）；
+hermes = 显式 opt-in 的无人值守托底执行器。fail-open 默认 engine。"""
+
+
+def _executor_config() -> str:
+    """读取执行器配置（fail-open 默认 engine；非法值回退 engine）。"""
+    try:
+        from common import load_json
+        cfg = load_json(EXECUTOR_CONFIG_PATH, default={})
+        ex = str(cfg.get("executor", "engine")).strip().lower()
+        return ex if ex in ("engine", "hermes") else "engine"
+    except Exception:
+        return "engine"
+
+
+def _emit_task_package(proposal_id: str, prop_dir: Path, panel_dir: Path,
+                       status: str, issue_block: str) -> Path:
+    """v7.2.97: engine 执行器——产出自包含评审任务书（任何 agent 入口可执行）。
+
+    任务包 = 执行者无关契约的"交接物"：核查靶子 + 流程契约/输出契约/红线
+    指引 + 标准收尾命令。幂等：覆盖写（同日重发无害）。
+    """
+    from skill_loader import skill_path
+    pkg = panel_dir / "panel-task-package.md"
+    qr = skill_path("quality-review")
+    pkg.write_text(
+        f"# 评审团任务包（引擎亲审，v7.2.97）\n\n"
+        f"- **课题**：{proposal_id}\n"
+        f"- **状态**：{status}\n"
+        f"- **发射时间**：{now_utc()}\n"
+        f"- **执行者**：任意 agent 入口（协作引擎 / CLI agent / 人工评审会话）——\n"
+        f"  按本包与 quality-review skill 契约执行，**评审员 = 你本人**：\n"
+        f"  亲自读文、核查、修改、复核，不调用其它 LLM、不外包内置模型。\n\n"
+        f"## 核查靶子（历史遗留问题，逐条核对当前文本是否仍存在）\n\n{issue_block}\n\n"
+        f"## 课题文件\n"
+        f"- 章节：{prop_dir}/04_proposal/sections/ 下 rationale.md / content.md / "
+        f"scheme.md / full_review.md / references.md\n"
+        f"- 口径表：{prop_dir}/04_proposal/params.json（如存在 = 数值单一真相源，"
+        f"相关修改必须与 canonical 一致）\n"
+        f"- 待清项：{prop_dir}/05_review/params-conflicts.json（如有残留，一并核查）\n"
+        f"- 预审参考（非结论）：06_panel-preaudit-*/（如有）\n\n"
+        f"## 五步流程（契约全文见 {qr} 第五~七节）\n"
+        f"1. **定点核查**：通读 5 章节，靶子逐条判定（引用行号+原文），新发现 ≤5 条\n"
+        f"2. **深度修改**：critical/high 必修，直接编辑章节文件；数值/引用类修改\n"
+        f"   必须有据（口径表/检索池/联网核实），禁止凭记忆；拿不准标「待核实」\n"
+        f"3. **复核**：以修改后的磁盘文本为准逐条判定\n"
+        f"4. **判定**：任一 critical/high 未解决 → 需返工；否则通过\n"
+        f"5. **收尾**：运行下方标准收尾命令\n\n"
+        f"## 输出契约（skill 六/七节）\n"
+        f"- {panel_dir}/panel-findings.md（遗留核对表 + 新发现表）\n"
+        f"- {panel_dir}/panel-verify-report.md（核销表 | 条目号 | 级别 | "
+        f"已解决/部分/未解决/豁免 | 文本证据 | + 末行「复核结论: 通过/需返工」）\n\n"
+        f"## 红线（skill 七节，强制）\n"
+        f"- 引用三源对照零容忍（lit-gap-*.md / candidates-*.bib / reading-notes.md），\n"
+        f"  池中无记录的条目一律不得写入；违反按 critical 计\n"
+        f"- 口径表一致；跨章重复按「单一出处+指针」收敛；超长句仅拆句，\n"
+        f"  禁改技术内容/数值/公式/引用编号\n"
+        f"- 只改本课题 04_proposal/sections/ 下 5 文件 + 06_panel/ 产物\n\n"
+        f"## 执行完成后的标准收尾\n\n"
+        f"    python3 scripts/panel_review.py --adopt-engine {proposal_id}\n\n"
+        f"（解析核销表清账 → 锚集 pairwise 守卫 → optimizing 课题晋级 "
+        f"pending_review + 7 天否决窗口）\n",
+        encoding="utf-8")
+    return pkg
 
 # ─────────────────────────────────────────────
 # v7.2.0 评审团通过自动晋级 + 7 天否决窗口
@@ -171,6 +250,16 @@ def _proposal_dir(proposal_id: str) -> Optional[Path]:
         if d.exists():
             return d
     return None
+
+
+def _proposal_status(proposal_id: str) -> str:
+    """读课题状态（fail-open 返回空串）。"""
+    try:
+        data = json.loads((PROJECT_ROOT / "research_proposals" / "_lifecycle.json")
+                          .read_text(encoding="utf-8"))
+        return str(data.get("proposals", {}).get(proposal_id, {}).get("status", ""))
+    except Exception:
+        return ""
 
 
 # ─────────────────────────────────────────────
@@ -638,7 +727,23 @@ def _run_panel_impl(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
     if params_supp:
         result["params_injected"] = True
 
-    # ── 阶段 A：三角色独立评审 ──
+    # ── v7.2.97: engine 执行器（默认）——任务包发射器 ──
+    # 评审员 = 发起评审的 agent 本身（v7.2.81 裁决）：脚本不代跑、不调
+    # 任何 LLM、不改章节文件，只产出自包含任务书交任意 agent 入口执行；
+    # 执行者完成后经 --adopt-engine 走标准收尾。幂等：重发覆盖无害。
+    if _executor_config() == "engine":
+        pkg = _emit_task_package(proposal_id, prop_dir, panel_dir,
+                                 _proposal_status(proposal_id), issue_block)
+        result["action"] = "task_emitted"
+        result["executor"] = "engine"
+        result["task_package"] = str(pkg)
+        result["success"] = True
+        if _log:
+            _log.info(f"[{proposal_id}] 评审团任务包已发射（engine 执行器）: {pkg}")
+        return result
+    result["executor"] = "hermes"
+
+    # ── 阶段 A：三角色独立评审（hermes 托底执行器，显式 opt-in）──
     findings = {}
     for role in ROLES:
         out_file = panel_dir / f"panel-{role}-findings.md"
@@ -933,6 +1038,117 @@ def _run_panel_impl(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
     return result
 
 
+def adopt_engine_result(proposal_id: str, settle_all: bool = False) -> Dict[str, Any]:
+    """v7.2.97: 引擎亲审标准收尾——解析 verify 核销表清账 + 状态机流转。
+
+    执行者（任何 agent 入口）完成五步流程并产出 06_panel/panel-verify-report.md
+    后调用本命令：
+    1. 解析核销表（| L<n> | 级别 | 已解决/部分/未解决/豁免 | 证据 |）：
+       「已解决」条目清账（resolved_by=engine-panel-<date>）；「部分/未解决/
+       豁免」保留账本（豁免不阻断晋级，随常规轮消化）；settle_all=True 时
+       全部清账（靶子清单归并过账本条目时的人工兜底）。
+    2. verdict=通过 且 status=optimizing → 锚集 pairwise 守卫 →
+       clear/reset → transition pending_review → 决策包 → 7 天否决窗口。
+    3. verdict=需返工 → 只清「已解决」条目，保留 panel 标志待返工。
+    """
+    from common import save_json
+    prop_dir = _proposal_dir(proposal_id)
+    if not prop_dir:
+        return {"success": False, "error": f"课题目录不存在: {proposal_id}"}
+    verify_file = prop_dir / PANEL_DIRNAME / "panel-verify-report.md"
+    if not verify_file.exists():
+        return {"success": False, "error": "无 verify 报告（评审未完成，不能收尾）"}
+    text = verify_file.read_text(encoding="utf-8", errors="ignore")
+    verdict = "通过" if "复核结论: 通过" in text else "需返工"
+
+    # 解析核销表 → 已解决 L 编号集合（豁免/部分/未解决不清）
+    resolved_ids = set()
+    for m in _VERIFY_ROW_RX.finditer(text):
+        rid, _sev, status_word = m.group(1), m.group(2), m.group(3)
+        if rid.startswith("L") and status_word == "已解决":
+            resolved_ids.add(int(rid[1:]))
+
+    tag = f"engine-panel-{now_utc()[:10].replace('-', '')}"
+    lc_path = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
+    cleared = 0
+    kept = 0
+    with file_lock("lifecycle"):
+        data = json.loads(lc_path.read_text(encoding="utf-8"))
+        p = data.get("proposals", {}).get(proposal_id)
+        if not p:
+            return {"success": False, "error": "课题未注册"}
+        rounds = p.get("optimization_rounds", 0)
+        idx = 0
+        for e in (p.get("open_critical_issues") or []):
+            if not (isinstance(e, dict) and e.get("round_resolved") is None and not e.get("stale")):
+                continue
+            idx += 1  # 与任务包/靶子清单同序（1-based）
+            if settle_all or idx in resolved_ids:
+                e["round_resolved"] = rounds
+                e["resolved_by"] = tag
+                e["resolved_note"] = "引擎亲审轮核销，逐条明细见 06_panel/panel-verify-report.md"
+                cleared += 1
+            else:
+                kept += 1
+        p["panel_review_completed_for_round"] = rounds
+        if verdict == "通过":
+            p["panel_review_requested"] = False
+        data["updated_at"] = now_utc()
+        save_json(lc_path, data)
+
+    result: Dict[str, Any] = {"success": True, "proposal_id": proposal_id,
+                              "verdict": verdict, "cleared": cleared, "kept": kept,
+                              "settle_all": settle_all}
+    if verdict != "通过":
+        result["action"] = "kept_optimizing_pending_rework"
+        if _log:
+            _log.info(f"[{proposal_id}] 亲审收尾：需返工，清 {cleared} 条，标志保留")
+        return result
+
+    # 通过 → optimizing 课题走锚集守卫 + 晋级链
+    status = _proposal_status(proposal_id)
+    if status != "optimizing":
+        result["action"] = f"no_transition_status_{status or 'unknown'}"
+        return result
+    anchor_hold = _anchor_gate(proposal_id)
+    if anchor_hold:
+        result["action"] = "held_anchor_stronger"
+        result["anchor_reason"] = anchor_hold
+        try:
+            (prop_dir / PANEL_DIRNAME / "panel-anchor-verdict.md").write_text(
+                f"# 锚集守卫挂起自动晋级（v7.2.97 引擎收尾）\n\n{anchor_hold}\n",
+                encoding="utf-8")
+        except Exception:
+            pass
+        if _log:
+            _log.warning(f"[{proposal_id}] 亲审通过但锚集对比落败，挂起转人工: {anchor_hold}")
+        return result
+    try:
+        from proposal_lifecycle import ProposalLifecycle
+        lc = ProposalLifecycle()
+        lc.clear_panel_request(proposal_id, reason="引擎亲审通过（v7.2.97 标准收尾）")
+        lc.reset_panel_cycle(proposal_id, reason="引擎亲审完成，重置评审周期")
+        tr = lc.transition(proposal_id, "pending_review",
+                           reason="引擎亲审通过自动晋级（v7.2.0 否决窗口开启）")
+        if tr.get("success"):
+            from review_dossier import generate_review_dossier
+            generate_review_dossier(proposal_id)
+            fresh = lc._get_proposal_state(proposal_id) or {}
+            cfg = _panel_auto_adopt_config()
+            fresh["panel_auto_adopt_at"] = now_utc()
+            fresh["panel_auto_adopt_window_days"] = cfg.get("window_days", PANEL_AUTO_ADOPT_WINDOW_DAYS)
+            fresh.pop("panel_adopt_vetoed", None)
+            lc._set_proposal_state(proposal_id, fresh)
+            result["action"] = "promoted_pending_review"
+        else:
+            result["action"] = f"transition_failed: {str(tr.get('error', ''))[:80]}"
+    except Exception as e:
+        result["action"] = f"error: {str(e)[:100]}"
+    if _log:
+        _log.info(f"[{proposal_id}] 亲审收尾完成: {result['action']}（清 {cleared}/留 {kept}）")
+    return result
+
+
 def _has_unresolved_critical(prop_state: Dict[str, Any]) -> bool:
     """v7.2.0: 评审团通道晋级守卫——存在未解决 high/critical 问题即拦截。
 
@@ -1090,11 +1306,21 @@ def main() -> None:
                         help="v7.2.96 会话结束释放在场声明（配合 --consumer）")
     parser.add_argument("--consumer", default=None,
                         help="消费者标识（默认 manual-session）")
+    parser.add_argument("--adopt-engine", metavar="PID", dest="adopt_engine",
+                        help="v7.2.97 引擎亲审标准收尾：解析 verify 核销表清账 → "
+                             "锚集守卫 → optimizing 课题晋级 pending_review + 否决窗口")
+    parser.add_argument("--settle-all", action="store_true",
+                        help="v7.2.97 配合 --adopt-engine：全部未解决条目一律清账"
+                             "（靶子清单归并过账本条目时的人工兜底）")
     parser.add_argument("--self-check", action="store_true", help="自检")
     args = parser.parse_args()
 
     if args.self_check:
         _self_check()
+        return
+    if args.adopt_engine:
+        r = adopt_engine_result(args.adopt_engine, settle_all=args.settle_all)
+        print(json.dumps(r, ensure_ascii=False, indent=1))
         return
     if args.auto_adopt_scan:
         r = check_auto_adopt_windows()

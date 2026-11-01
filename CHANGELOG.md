@@ -1,5 +1,37 @@
 # 变更记录
 
+## v7.2.97 - 2026-11-01 评审团执行者插拔落地：任务包发射器（engine 默认）+ 引擎收尾命令
+
+> 用户裁决落地（v7.2.81「评审员=发起评审的 agent 本身，不绑内置模型」的代码化）：
+> v7.2.81 只改了 skill 宣告，panel_review.py 执行器仍硬绑 hermes——本条把执行者
+> 抽象、任务包交接、标准收尾做成代码契约。
+
+### 改动
+
+- **执行器可插拔**：`memory/config/panel-executor.json` 的 `"executor"` 字段——
+  `"engine"`（默认，fail-open）= **任务包发射器**：`run_panel` 不调任何 LLM、
+  不改章节文件，产出 `06_panel/panel-task-package.md` 自包含任务书（核查靶子 +
+  quality-review 五~七节契约指引 + 三源对照红线 + 标准收尾命令）；任何 agent
+  入口（协作引擎/CLI agent/人工会话）按包执行五步流程。cron `lc-panel-review`
+  的 `--run-all` 随配置自动变为发射语义——幂等零撞车、零 token 消耗
+  （v7.2.82 实跑发现的 cron 撞车问题在 engine 模式下天然消解）。
+  `"hermes"` = 显式 opt-in 的无人值守托底执行器（行为同 v7.2.96 前）。
+- **`--adopt-engine PID`（引擎收尾命令）**：解析 `panel-verify-report.md` 核销表
+  ——「已解决」清账（resolved_by=engine-panel-<date>）、「部分/未解决/豁免」保留
+  账本且豁免不阻断；verdict=通过 + optimizing → 锚集 pairwise 守卫 →
+  clear/reset → 晋级 pending_review → 决策包 → 7 天否决窗口。`--settle-all`
+  供靶子清单归并过账本条目时兜底（v7.2.82 实战踩过的序号错位坑产品化）。
+- skill 五节补任务包交接与 opt-in 托底表述；六/七节标题改「全执行者通用契约」；
+  cron wrapper 注释同步。
+
+### 验证
+
+- 新增 `scripts/tests/test_panel_v7297.py` 31/31（执行器配置 fail-open/非法值
+  回退、engine 模式必炸探针验证零 LLM 调用、任务包内容守卫、adopt 清账/豁免
+  保留/settle_all 兜底、docstring/skill/cron 定位守卫）。
+- 回归：panel 九套全绿（v7277/24 + v7278/23 + v7279/19 + request/41 + v718/33 +
+  auto_adopt/34 + skill_integration/80 + self-check）。
+
 ## v7.2.76 - 2026-11-01 ZCode 周日治理：worklist 7 天关闭抑制 + 深度审计（全库 8 课题进入待验收）
 
 - self_optimizer：同签名工单 7 天内已关闭不再重提（治滞后回溯窗重提刷屏，

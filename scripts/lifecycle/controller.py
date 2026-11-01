@@ -255,11 +255,15 @@ exit 0
 
         # v7.2.57 评审团宿主：消费 panel_review_requested 队列（P0-1 停摆
         # 根因残余——此前无 cron 宿主，标志积压时主链自动轮转冻结）。
+        # v7.2.97 起行为随执行器配置走（memory/config/panel-executor.json，
+        # 默认 engine）：engine = 任务包发射器（不调 LLM、不改文件、幂等，
+        # 任何 agent 入口按包 + skill 契约亲审，完成后 --adopt-engine 收尾）；
+        # hermes（显式 opt-in）= 无人值守托底执行器。
         # 不用 set -e：panel_review --run-all 逐课题容错（v7.2.57），
         # python 退出码不阻断收尾。
         panel_review = """#!/bin/bash
 cd {project}
-# v7.2.57 每天 10:00 评审团队列消费（队列空时零成本退出）
+# 每天 10:00 评审团队列消费（队列空时零成本退出；engine 模式=发射任务包）
 python3 scripts/panel_review.py --run-all
 exit 0
 """.format(project=project)

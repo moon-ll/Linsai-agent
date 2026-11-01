@@ -73,11 +73,16 @@ monitor 不复述 critic 结论，独立评估并检测 writer-critic 串通迹�
 - **引擎亲审（正轨，v7.2.81 用户裁决）**：协作引擎在会话内亲自执行
   五步流程，不调用其它 LLM、不外包给固定内置模型。用户明示"过一遍
   评审团"、验收前把关、硬骨头课题均走此通道。
-- **脚本 hermes 编排（无人值守托底执行器，非"评审团"本体）**：cron
-  `lc-panel-review` 无会话 agent 在场时的自动化选项——panel_review.py
-  经 hermes 三角色执行同一契约。其产出属**自动化预审**性质：重要课题
-  定谳仍须引擎亲审复核（预审 findings/verify 报告是亲审的输入之一，
-  不是结论）。
+- **任务包交接（v7.2.97，engine 执行器默认）**：panel_review.py 默认
+  为**任务包发射器**——不调 LLM、不改文件，产出
+  `06_panel/panel-task-package.md` 自包含任务书（核查靶子 + 本契约指引
+  + 标准收尾命令 `--adopt-engine`）；任何 agent 入口按包执行，cron
+  `lc-panel-review` 因此幂等零撞车。
+- **脚本 hermes 编排（无人值守托底执行器，显式 opt-in，非"评审团"本体）**：
+  memory/config/panel-executor.json 置 `"executor": "hermes"` 时——
+  panel_review.py 经 hermes 三角色执行同一契约。其产出属**自动化预审**
+  性质：重要课题定谳仍须引擎亲审复核（预审 findings/verify 报告是亲审
+  的输入之一，不是结论）。
 
 **触发**：pending_review 验收前，或 optimizing 平台期（连续 4 轮
 |Δ|<2%）/ 完成 r3，或用户明示"过一遍评审团"。
@@ -101,7 +106,7 @@ monitor 不复述 critic 结论，独立评估并检测 writer-critic 串通迹�
 **纪律**：不因"我是执行者"放松标准——复核必须以修改后的磁盘文本为准
 重新核对，不得凭修改时的记忆放行；每轮的返工清单是下一轮的精确靶子。
 
-## 六、评审团角色与findings契约（v7.2.77，脚本通道单一真相源）
+## 六、评审团角色与findings契约（v7.2.77/97，全执行者通用契约）
 
 panel_review.py 只做流程编排；三角色职责与本节 findings 输出契约
 注入各角色 prompt（与常规链路共用真相源，skill 改版即生效）。
@@ -125,7 +130,7 @@ panel_review.py 只做流程编排；三角色职责与本节 findings 输出契
 3. 问题必须具体到位置与原文摘录，禁止"建议进一步加强"式空话
    （四节纪律同样适用于评审团）。
 
-## 七、评审团修改与复核纪律（v7.2.77，脚本通道单一真相源）
+## 七、评审团修改与复核纪律（v7.2.77/97，全执行者通用契约）
 
 **writer 深度修改纪律**（一次性深度修改 → panel-writer-modification-report.md）：
 
