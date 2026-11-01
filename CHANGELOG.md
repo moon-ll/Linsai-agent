@@ -201,7 +201,7 @@ BSV 四通道 σ 结构/BSV 源 SPDC 参数等。
   + 复核结论）；runner 预审产物归档 06_panel-preaudit-20261101/、结果 JSON 在
   memory/panel-run-20261101/。
 - 收尾状态机：按 verify 核销表清账（resolved_by=engine-panel-20261101）、
-  optimizing 3 课题经锚集守卫后晋级 pending_review + 决策包 + 7 天否决窗口。
+  5 个 optimizing 课题（moire/order-parameter/key-transient/houston/bsv）经锚集 pairwise 守卫（5/5 通过无一落败）晋级 pending_review + 决策包 + 7 天否决窗口。
 
 ### 验证
 
