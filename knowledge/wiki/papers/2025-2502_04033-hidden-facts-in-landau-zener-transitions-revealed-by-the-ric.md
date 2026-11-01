@@ -68,3 +68,13 @@ review_status: "pending"
 - [[非绝热动力学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Riccati 方程重构 Landau-Zener 两能级动力学与 Markov 近似判据分析
+
+**原理**：将两能级非绝热耦合问题改写为 Riccati 型微分方程，揭示 Markov（无记忆）近似在 LZ 问题中通常成立的机理与失效起源，并给出跃迁概率的精确渐近表达式——把教科书指数公式 P_LZ = exp(-2πΓ) 背后的动力学结构性事实暴露出来。
+
+**适用边界**：摘要级：失效判据的显式形式（无量纲参数、扫速/耦合区间）未给，需读原文；渐近表达式与 Dykhne/Parabolic cylinder 精确解的关系（修正项还是等价改写）待核；多能级/多通道推广与含驱动场的 LZ-Stückelberg 干涉场景未覆盖。
+**代表作**：Ivakhnenko et al., Hidden facts in Landau-Zener transitions revealed by the Riccati Equation, arXiv:2502.04033 (2025)
+*方法卡回补 2026-11-01*

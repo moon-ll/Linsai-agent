@@ -19,6 +19,15 @@
     python3 scripts/panel_review.py --run PID                   # 跑一个课题
     python3 scripts/panel_review.py --run-all                   # 跑全部
     python3 scripts/panel_review.py --finalize PID              # 人工复核后收尾
+    python3 scripts/panel_review.py --claim PID                 # 手工会话声明在场（v7.2.96）
+    python3 scripts/panel_review.py --release PID               # 会话结束释放声明
+
+并发防护（v7.2.96，治理 v7.2.82 暴露的 cron 与长跑消费者撞车）：
+    1) per-proposal 非阻塞 flock（panel-<pid>）——所有经 run_panel 的
+       消费者零协作互斥，锁忙温和返回 skipped=lock_busy；
+    2) 06_panel/claim.json 在场声明——引擎亲审等手工会话经
+       --claim/--release 声明在场，脚本消费者读到新鲜异主声明即跳过
+       （TTL 防会话崩溃僵尸）。
 
 规范：仅标准库；中文 docstring；路径经 paths 推导。
 """
@@ -30,6 +39,7 @@ import json
 import re
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -54,6 +64,10 @@ PANEL_TIMEOUT = 600
 
 ROLES = ["researcher", "critic", "reviewer"]
 """评审团角色：科学内容 / 红线表达 / 整体一致性。"""
+
+PANEL_CLAIM_TTL_HOURS = 6.0
+"""在场声明 TTL（小时）：手工会话/长跑消费者在 06_panel/claim.json 留下
+在场声明，TTL 到期自动失效（防会话崩溃后僵尸声明永久阻塞队列）。"""
 
 # ─────────────────────────────────────────────
 # v7.2.0 评审团通过自动晋级 + 7 天否决窗口
@@ -491,7 +505,117 @@ def _anchor_gate(proposal_id: str) -> str:
     return ""
 
 
-def run_panel(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
+# ─────────────────────────────────────────────
+# v7.2.96 并发防护：在场声明 + per-proposal 非阻塞锁
+# （治理 v7.2.82 暴露的 cron lc-panel-review 与长跑消费者并发消费同一队列）
+# ─────────────────────────────────────────────
+
+def _claim_path(proposal_id: str) -> Optional[Path]:
+    prop_dir = _proposal_dir(proposal_id)
+    return prop_dir / PANEL_DIRNAME / "claim.json" if prop_dir else None
+
+
+def _read_fresh_claim(proposal_id: str) -> Optional[Dict[str, Any]]:
+    """读取未过期的在场声明；过期/损坏/缺失一律视作无声明（None）。"""
+    p = _claim_path(proposal_id)
+    if not p or not p.exists():
+        return None
+    try:
+        claim = json.loads(p.read_text(encoding="utf-8"))
+        t0 = datetime.strptime(claim.get("started_at", ""),
+                               "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        age_h = (datetime.now(timezone.utc) - t0).total_seconds() / 3600.0
+        if age_h > PANEL_CLAIM_TTL_HOURS:
+            return None
+        return claim
+    except Exception:
+        return None
+
+
+def claim_panel(proposal_id: str, consumer: str = "manual-session") -> Dict[str, Any]:
+    """手工会话/外部消费者声明在场（防 cron 并发消费同一课题）。
+
+    已有新鲜异主声明时不抢占（返回 claim_busy）——避免两个手工会话
+    互踩；同 consumer 重复 claim 视为续期。
+    """
+    p = _claim_path(proposal_id)
+    if not p:
+        return {"success": False, "error": f"课题目录不存在: {proposal_id}"}
+    foreign = _read_fresh_claim(proposal_id)
+    if foreign and foreign.get("consumer") != consumer:
+        return {"success": False, "proposal_id": proposal_id,
+                "skipped": "claim_busy",
+                "holder": foreign.get("consumer"),
+                "started_at": foreign.get("started_at")}
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"consumer": consumer[:80], "started_at": now_utc()},
+                            ensure_ascii=False, indent=2), encoding="utf-8")
+    return {"success": True, "proposal_id": proposal_id, "consumer": consumer}
+
+
+def release_panel_claim(proposal_id: str, consumer: str = "") -> Dict[str, Any]:
+    """释放在场声明；带 consumer 时校验归属（防误删他人声明）。"""
+    p = _claim_path(proposal_id)
+    if not p or not p.exists():
+        return {"success": True, "proposal_id": proposal_id, "released": False}
+    if consumer:
+        try:
+            cur = json.loads(p.read_text(encoding="utf-8")).get("consumer", "")
+            if cur and cur != consumer:
+                return {"success": False, "proposal_id": proposal_id,
+                        "error": f"声明归属 {cur}，非 {consumer}，拒绝释放"}
+        except Exception:
+            pass
+    p.unlink(missing_ok=True)
+    return {"success": True, "proposal_id": proposal_id, "released": True}
+
+
+def _lock_busy_result(proposal_id: str, why: str) -> Dict[str, Any]:
+    return {"success": False, "proposal_id": proposal_id,
+            "skipped": "lock_busy", "reason": why}
+
+
+def run_panel(proposal_id: str, dry_run: bool = False,
+              consumer: str = "panel-runner") -> Dict[str, Any]:
+    """对一个课题执行完整评审团流程（v7.2.96 互斥外壳）。
+
+    双层防护（详见模块 docstring）：
+    1. claim.json 新鲜异主在场声明 → 温和跳过（手工会话经 --claim 声明）；
+    2. per-proposal 非阻塞 flock → 锁忙返回 skipped=lock_busy
+       （与周末流水线 run_next「锁忙温和退出」同惯用法）。
+    锁内重查声明并写入本消费者声明，退出（含异常路径）时清理。
+    """
+    prop_dir = _proposal_dir(proposal_id)
+    if not prop_dir:
+        return {"success": False, "error": f"课题目录不存在: {proposal_id}"}
+    foreign = _read_fresh_claim(proposal_id)
+    if foreign and foreign.get("consumer") != consumer:
+        return _lock_busy_result(
+            proposal_id,
+            f"在场声明被 {foreign.get('consumer')} 持有"
+            f"（started {foreign.get('started_at')}）")
+    try:
+        with file_lock(f"panel-{proposal_id}", blocking=False):
+            # 锁内重查：抢锁间隙可能有手工会话刚写入声明
+            foreign = _read_fresh_claim(proposal_id)
+            if foreign and foreign.get("consumer") != consumer:
+                return _lock_busy_result(
+                    proposal_id,
+                    f"在场声明被 {foreign.get('consumer')} 持有"
+                    f"（started {foreign.get('started_at')}）")
+            claim_panel(proposal_id, consumer=consumer)
+            try:
+                return _run_panel_impl(proposal_id, dry_run=dry_run)
+            finally:
+                cur = _read_fresh_claim(proposal_id)
+                if cur is None or cur.get("consumer") == consumer:
+                    release_panel_claim(proposal_id)
+    except TimeoutError:
+        return _lock_busy_result(
+            proposal_id, "panel 锁被其它消费者持有（cron/runner 并发防护）")
+
+
+def _run_panel_impl(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
     """对一个课题执行完整评审团流程。"""
     prop_dir = _proposal_dir(proposal_id)
     if not prop_dir:
@@ -935,6 +1059,16 @@ def _self_check() -> None:
     assert isinstance(q, list)
     d = _proposal_dir("nonexistent-xyz")
     assert d is None
+    # v7.2.96 在场声明生命周期（在真实第一个队列课题上演练读写删，零副作用）
+    if q:
+        pid = q[0]["proposal_id"]
+        c = claim_panel(pid, consumer="self-check")
+        assert c.get("success"), f"claim 失败: {c}"
+        f = _read_fresh_claim(pid)
+        assert f and f.get("consumer") == "self-check"
+        r = release_panel_claim(pid, consumer="self-check")
+        assert r.get("released"), f"release 失败: {r}"
+        assert _read_fresh_claim(pid) is None
     print("✓ panel_review 自检通过")
 
 
@@ -950,6 +1084,12 @@ def main() -> None:
                         help="v7.2.0 扫描否决窗口期满课题自动归档（挂 lc-daily-orchestrate）")
     parser.add_argument("--veto", metavar="PID",
                         help="v7.2.0 人工否决评审团自动采纳（窗口期内阻止自动归档）")
+    parser.add_argument("--claim", metavar="PID",
+                        help="v7.2.96 手工会话声明在场（防 cron 并发消费，配合 --consumer）")
+    parser.add_argument("--release", metavar="PID",
+                        help="v7.2.96 会话结束释放在场声明（配合 --consumer）")
+    parser.add_argument("--consumer", default=None,
+                        help="消费者标识（默认 manual-session）")
     parser.add_argument("--self-check", action="store_true", help="自检")
     args = parser.parse_args()
 
@@ -964,13 +1104,23 @@ def main() -> None:
         r = veto_auto_adopt(args.veto, reason=args.reason)
         print(json.dumps(r, ensure_ascii=False))
         return
+    if args.claim:
+        r = claim_panel(args.claim, consumer=args.consumer or "manual-session")
+        print(json.dumps(r, ensure_ascii=False))
+        return
+    if args.release:
+        r = release_panel_claim(args.release, consumer=args.consumer or "")
+        print(json.dumps(r, ensure_ascii=False))
+        return
     if args.status:
         q = panel_queue()
         print(f"评审团队列 {len(q)} 个：")
         for e in q:
+            claim = _read_fresh_claim(e["proposal_id"])
+            claim_tag = f" [在场: {claim['consumer']}]" if claim else ""
             print(f"  {e['proposal_id'][:48]} score={e['last_score']} "
                   f"critical={e['critical']} high={e['high']} "
-                  f"panel_flag={e['panel_flag']}")
+                  f"panel_flag={e['panel_flag']}{claim_tag}")
         return
     if args.finalize:
         from proposal_lifecycle import ProposalLifecycle

@@ -58,3 +58,13 @@ review_status: "pending"
 - [[超快动力学]]
 - [[量子绝热定理]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Floquet 框架下的几何式量子绝热判据（Fubini-Study 长度 + 准能量间隔）
+
+**原理**：从 Floquet 理论严格导出周期驱动系统绝热演化的充分判据：以瞬时本征射线在射影 Hilbert 空间走过的 Fubini-Study 几何长度对照准能量（quasienergy）间隔刻画绝热失效边界，替代传统瞬时能隙式判据；作者声称该判据比传统判据更紧。
+
+**适用边界**：摘要级：'更紧'是普适结论还是限于特定模型类别待读正文对比例；几何长度与准能量间隔的定量权衡标度及与 Keldysh 参数的对应未建立；多体关联固体体系中 Fubini-Study 长度的可计算性未验证。
+**代表作**：Geometric Floquet condition for quantum adiabaticity, arXiv:2302.03918 (2023)
+*方法卡回补 2026-11-01*

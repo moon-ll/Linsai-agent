@@ -1,37 +1,61 @@
 ---
-title: "2024-2408.08835-altermagnetism-in-the-layered-intercalated-transition-metal"
+title: "Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8"
 type: "papers"
 created: "2026-11-01T04:54:23Z"
-updated: "2026-11-01T04:55:12Z"
-tags: []
-related: ["2408.08835"]
+updated: "2026-11-01T05:55:00Z"
+tags: ["topic/交错磁体", "topic/二维磁性", "topic/自旋电子学"]
+related: ["2408.08835", "CrSb", "MnPS3", "交变磁体", "强场超快"]
+arxiv_id: "2408.08835"
+authors: "Resham Babu Regmi, et al. (Ghimire 组, 含 Mazin)"
+year: "2024"
+published: "Nat. Commun., DOI 10.1038/s41467-025-58642-4"
 source_raw: "2024-2408.08835-altermagnetism-in-the-layered-intercalated-transition-metal.md"
 growth_stage: "seedling"
-confidence: 0.5
+confidence: 0.6
 digest_level: "abstract"
 ---
 
-• 我先读取原始论文和 skill 规范。
+# Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb₄Se₈
 
-• raw 摘要为空但提示有全文缓存，我先查 _text_cache。
+## 林赛的理解
 
-• 全文缓存里实际没有 2408.08835，raw 的 abstract 字段也为空。为忠实蒸馏，我从 arXiv 抓取真实摘要作为素材。
+交错磁体家族添了层状插层 TMD 成员：CoNb₄Se₈ 以 NbSe₂ 层间有序 Co 亚晶格实现 A 型反铁磁 + 自旋劈裂能带，168 K 以下易轴有序。对我们的价值在「层状 + 交错磁」组合——既有 TMD 的可剥离/可调moiré接口，又有时间反演破缺但净磁矩为零的自旋劈裂能带，是强场谷物理与 HHG 偏振响应的理想载体。
 
-• 发现同名 wiki 页已存在，先读一遍对齐口径，避免回退。
+## 研究问题
 
-• 已有 wiki 页是"深读笔记"结构，本任务要求五要素蒸馏契约，我将按 skill §二 重写正文并保留 frontmatter。
+层状插层过渡金属二硫属化物中能否实现并确证交错磁性（自旋劈裂但净磁矩为零的磁序）？
 
-• 蒸馏完成，已落盘 `knowledge/wiki/papers/2024-2408_08835-altermagnetism-in-the-layered-intercalated-transition-metal.md`。
+## 研究背景
 
-  关键情况说明：
+交错磁体兼具铁磁体与反铁磁体的自旋电子学优点（自旋劈裂能带 + 宏观零场），是新近兴起的材料类；在层状插层 TMD 中寻找可剥离的交错磁体是关键缺口。
 
-  - **全文缓存不存在**：任务提示 `digest_hint` 为 fulltext，但 `_text_cache/` 中无 2408.08835 的抽取文本（已核实），故按 **abstract 摘要级**蒸馏，`digest_level` 保持 `abstract`。
-  - **raw 摘要字段为空**：raw 笔记仅有一行中文概述。为不凭空编造，我从 arXiv 官方页抓取了真实英文摘要作为素材，文中数值仅 **168 K**（易轴 A 型反铁磁序相变温度）一项，原值保留。
-  - **结构对齐契约**：该页此前已是"深读笔记"结构（林赛的理解/核心要点），本次按 literature-reading skill §二 五要素契约重写正文——研究问题（Research Question）/ 背景（Background）/ 研究方法（Data & Method）/ 主要发现与核心结论（Main Results & Findings）/ 潜在研究方向（Limitations & Open Questions），原页面中有价值的课题关联内容（MnPS₃ 接口、HHG 桥接）并入对应小节保留。
-  - frontmatter 保留原 `source_raw`/`digest_level` 等字段，仅刷新 `updated`；wikilinks 6 条，正文远超 200 字质量门。
+## 研究方法
+
+CoNb₄Se₈ 单晶生长（NbSe₂ 层间有序 Co 插层亚晶格）；单晶 X 射线衍射 + STM 结构表征；磁测量定磁序与相变温度；DFT 能带计算 + 单晶中子衍射相互印证磁结构。
+
+## 主要发现与核心结论
+
+**168 K** 以下出现易轴 A 型反铁磁序；DFT 预测的 A 型反铁磁基态被单晶中子衍射证实；磁态下能带结构呈**自旋劈裂**——交错磁性的标志性证据；层状结构使其成为检验交错磁体理论预言的理想平台（已发表于 Nat. Commun., DOI 10.1038/s41467-025-58642-4）。
+
+## 潜在研究方向
+
+交错磁体中的谷物理与贝里曲率纹理；少层/单层的磁序存活与 moiré 调制；自旋劈裂能带的超快动力学（全光开关）。
+
+## 与林赛研究的关联
+
+- 交变磁体系是本组方向词核心：CoNb₄Se₈ 与 CrSb/MnPS₃ 构成层状交错磁材料族，HHG/强场探针方案的候选靶材。
+- 层状+可插层 = moiré 工程接口：交错磁序与 moiré 平带的组合是新课题方向素材。
+- 自旋劈裂能带的超快响应可对照 [[谷极化增强]] 的量子几何选择规则框架。
+
+## 来源
+
+- 蒸馏自摘要（abstract 级，arXiv 摘要补充，ZCode 消费；v7.2.96 修复 v7.2.94 消费轮元叙述污染页）
 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2408.08835]]
+- [[CrSb]]
+- [[MnPS3]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->
