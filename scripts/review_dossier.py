@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -174,6 +175,29 @@ def compute_pre_review(
         if (i.get("last_seen_round") or 0) >= rounds - 1
     ]
 
+    # v7.2.103 数据陈旧度闸门：monitor 末条 `at` 早于课题最近状态变更
+    # （updated_at——亲审收尾/评审团修复/adopt 等任何状态写均刷新它）时，
+    # 活口径锚描述的是修复前的文本。当日实测（2026-11-01）：houston 的
+    # reject_lean 基于 13 天前 monitor 数据、order-parameter 基于 26 天前，
+    # 而亲审修复均在其后。规则：陈旧时活口径驱动的 reject_lean 降为
+    # attention 并附数据代际说明（保守：永不因陈旧判定反向升级 verdict）。
+    data_vintage = None
+    mon_at = last_mon.get("at") if last_mon else None
+    upd_at = prop_state.get("updated_at")
+    if mon_at and upd_at:
+        try:
+            mon_dt = datetime.fromisoformat(str(mon_at).replace("Z", "+00:00"))
+            upd_dt = datetime.fromisoformat(str(upd_at).replace("Z", "+00:00"))
+            if upd_dt > mon_dt:
+                data_vintage = {
+                    "stale": True,
+                    "monitor_at": str(mon_at),
+                    "state_updated_at": str(upd_at),
+                    "lag_hours": round((upd_dt - mon_dt).total_seconds() / 3600.0, 1),
+                }
+        except ValueError:
+            pass
+
     metrics = {
         "passed_modules": passed_count,
         "total_modules": len(SECTION_ORDER),
@@ -189,6 +213,8 @@ def compute_pre_review(
         # v7.2.61: 活口径信号（供前端/审计区分账本口径与 monitor 口径）
         "live_high": live_high,
         "live_high_round": last_mon.get("round"),
+        # v7.2.103: 数据陈旧度信号（monitor 末条早于状态变更时标记）
+        "data_vintage": data_vintage,
         "monitor_executability": monitor_exec,
     }
 
@@ -210,7 +236,18 @@ def compute_pre_review(
 
     if live_high is not None:
         # v7.2.61 主路径：monitor 活口径优先
-        if live_high >= 3:
+        if data_vintage and data_vintage.get("stale") and live_high >= 1:
+            # v7.2.103 数据陈旧：高危计数描述修复前文本，reject_lean 降为
+            # attention（保守——陈旧永不反向升级 verdict）
+            verdict = VERDICT_ATTENTION
+            reasons.append(
+                f"monitor 活口径高危 {live_high}（R{last_mon.get('round', '?')}），"
+                f"但 monitor 末条（{str(mon_at)[:16]}）早于最近状态变更"
+                f"（{str(upd_at)[:16]}，滞后 {data_vintage['lag_hours']}h）——"
+                f"活口径锚陈旧，判定降级为人工裁量；建议 monitor 复测或对照"
+                f"引擎预判做文本级核验"
+            )
+        elif live_high >= 3:
             verdict = VERDICT_REJECT
             reasons.append(
                 f"monitor 活口径高危 {live_high}（R{last_mon.get('round', '?')}）"

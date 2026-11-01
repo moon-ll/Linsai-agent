@@ -210,6 +210,47 @@ class ReviewDossierTests(TestSuite):
         # ── 用例 10：diff 无备份 → None（不抛异常） ──
         self.assert_eq(summarize_draft_diff(None), None, "无目录应返回 None")
 
+        # ── 用例 11（v7.2.103）：数据陈旧度闸门 ──
+        # 场景（2026-11-01 实测）：monitor 末条 high=4 于 10-19，亲审修复
+        # 刷新 updated_at 于 11-01——活口径锚描述修复前文本，reject_lean
+        # 必须降为 attention 并附陈旧说明（永不反向升级）。
+        stale = dict(base)
+        stale["monitor_history"] = [
+            {"round": 2, "high_issues_after": 4, "executability_score": 0.78,
+             "at": "2026-10-19T19:25:00Z"}
+        ]
+        stale["updated_at"] = "2026-11-01T05:00:00Z"
+        pre = compute_pre_review(stale)
+        self.assert_eq(
+            pre["verdict"], VERDICT_ATTENTION,
+            "陈旧活口径高危应降级 attention（原为 reject_lean）",
+        )
+        self.assert_true(
+            (pre["metrics"].get("data_vintage") or {}).get("stale") is True,
+            "data_vintage 应标记 stale",
+        )
+        self.assert_true(
+            any("陈旧" in r for r in pre.get("reasons", [])),
+            "reasons 应含数据陈旧说明",
+        )
+
+        # 反例：updated_at 早于 monitor 末条（状态未变）→ 维持原判定
+        fresh = dict(base)
+        fresh["monitor_history"] = [
+            {"round": 2, "high_issues_after": 4, "executability_score": 0.78,
+             "at": "2026-11-01T06:00:00Z"}
+        ]
+        fresh["updated_at"] = "2026-11-01T05:00:00Z"
+        pre = compute_pre_review(fresh)
+        self.assert_eq(
+            pre["verdict"], VERDICT_REJECT,
+            "非陈旧时高危 ≥3 仍应 reject_lean（闸门不干扰原规则）",
+        )
+        self.assert_eq(
+            (pre["metrics"].get("data_vintage") or {}).get("stale") or False,
+            False, "非陈旧时 data_vintage 不标记",
+        )
+
 
 # ============================================================
 # R2: 负反馈自愈

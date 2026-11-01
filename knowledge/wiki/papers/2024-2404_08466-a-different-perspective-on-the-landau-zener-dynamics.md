@@ -10,11 +10,6 @@ growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 ---
-
-• 我先读取原始文献与 skill 规范。
-
-• 原始材料极薄：raw 文件仅有标题和一行摘要级描述（arxiv 2404.08466，Ivakhnenko et al. 2024），无全文。按 digest_hint=abstract 做摘要级四要素简写，不虚构数值。
-
   # A different perspective on the Landau-Zener dynamics
 
   ## 研究问题（Research Question）

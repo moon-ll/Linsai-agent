@@ -10,11 +10,6 @@ growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 ---
-
-• 我先读取原始材料和 skill 规范。
-
-• 全文缓存不存在（`grep 2606.07983` 无命中），raw 中摘要字段为空，只有标题与一行中文要点——按摘要级（abstract）蒸馏，不虚构全文级要素与数值。以下为蒸馏产物：
-
   # Equilibrium spin currents in altermagnet junctions: Josephson-like and anomalous transport
 
   ## 研究问题（Research Question）

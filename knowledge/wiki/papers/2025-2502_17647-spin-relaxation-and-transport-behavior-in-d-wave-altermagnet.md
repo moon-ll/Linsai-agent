@@ -10,11 +10,6 @@ growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 ---
-
-• 我先读取 raw 材料和相关 skill。
-
-• 蒸馏完成。raw 材料仅含标题与一行采集注记（abstract 字段为空、无全文），按摘要级纪律做四要素简写蒸馏，不虚构数值。
-
   ---
 
   # Spin relaxation and transport behavior in d-wave altermagnetic systems

@@ -9,7 +9,6 @@ source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
 ---
-
 # 基于曲率分析的光谱图像色散特征可视化方法（Richard 等，2011）
 
 ## 研究问题（Research Question）
