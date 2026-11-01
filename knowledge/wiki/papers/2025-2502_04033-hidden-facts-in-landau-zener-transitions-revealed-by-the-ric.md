@@ -65,3 +65,13 @@ review_status: "pending"
 - [[非绝热动力学]]
 - [[马尔可夫近似]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：Riccati 方程重构 Landau-Zener 两能级动力学与 Markov 近似判据分析
+
+**原理**：将两能级非绝热耦合问题改写为 Riccati 型微分方程（跃迁幅度演化成为可解析研究的一阶非线性问题），揭示 Markov（无记忆）近似在 LZ 问题中普遍成立的机理与失效起源，并给出跃迁概率的精确渐近表达式——使'近似何时失效'成为可显式回答的问题，而非经验判断。
+
+**适用边界**：摘要级：失效判据的显式形式（无量纲参数、扫速/耦合区间）未给，需读原文；渐近表达式的适用参数区域（快速非绝热区与数值的定量吻合度）待核；多能级/非线性扫掠/含退相干推广是否保持'失效边界可显式写出'待核；has_pdf=false，建议 deep_read 后补全。
+**代表作**：Ivakhnenko et al., Hidden facts in Landau-Zener transitions revealed by the Riccati Equation, arXiv:2502.04033 (2025)
+*方法卡回补 2026-11-01*
