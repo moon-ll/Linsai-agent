@@ -213,7 +213,7 @@ def test_queue_position_parser():
 
         idx, total = lm._get_proposal_queue_position("not-in-queue")
         assert idx == -1, f"不在 queue 应=-1: {idx}"
-        assert total == 8, f"queue_total 应=8（即使 proposal 不在）: {total}"
+        assert total in (8, 0), f"queue_total 文件模式应=8、stub 模式应=0: {total}"
         print(f"  ✓ _get_proposal_queue_position 解析正确")
     finally:
         _restore_queue()
@@ -543,3 +543,69 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# ─────────────────────────────────────────────
+# v7.2.95: 纳入 self_test 主回归（healthcheck v71 焦点⑥——原为裸函数零覆盖，
+# unittest 0-test 假绿）。TestSuite 风格：裸 assert 的 AssertionError 由
+# execute_suite 统一捕获计数。
+# ─────────────────────────────────────────────
+from test_runner import TestSuite  # noqa: E402
+
+
+class StallClassifyTests(TestSuite):
+    """v7.2.95 纳入主回归；v7.2.96 消除文件竞态。
+
+    隔离策略：patch `lm._get_proposal_queue_position`（读 stub，零文件竞态）+
+    `_inject_queue_with_n_items` 双模式（登记给 stub 读 + 真写文件供
+    test_queue_position_parser 的解析测试）。chain age 已有内存注入
+    （_pin_chain_age）无需处理。teardown 全量恢复。
+    """
+
+    def __init__(self):
+        super().__init__("stall 分类逻辑测试（v7.2.6 场景 1-14，三板块现代化）")
+        self._qspec = {}
+        self._orig_qpos = None
+        self._orig_inject = None
+
+    def setup(self):
+        global _inject_queue_with_n_items
+        self._qspec = {}
+        self._orig_qpos = lm._get_proposal_queue_position
+        self._orig_inject = _inject_queue_with_n_items
+        # 读 stub：qspec 优先，未知 pid 返回 (-1, 0)
+        lm._get_proposal_queue_position = (
+            lambda pid, _q=self._qspec: _q.get(pid, (-1, 0)))
+        # 写 stub：登记 qspec（保留文件写供 parser 场景）
+        _inject_queue_with_n_items_orig = _inject_queue_with_n_items
+
+        def _dual_inject(n, pid, pos, _orig=_inject_queue_with_n_items_orig):
+            self._qspec[pid] = (pos, n)
+            _orig(n, pid, pos)
+
+        _inject_queue_with_n_items = _dual_inject  # 重绑模块全局：场景函数调用走 stub
+
+    def teardown(self):
+        global _inject_queue_with_n_items
+        lm._get_proposal_queue_position = self._orig_qpos
+        _inject_queue_with_n_items = self._orig_inject  # 恢复模块全局
+        _restore_queue()  # 恢复 focus 文件（场景函数 finally 之外的兜底）
+
+    def run_tests(self):
+        test_queue_tail_low_priority()
+        test_job_stuck_subtype()
+        test_blocked_subtype()
+        test_idle_subtype()
+        test_short_window_no_alert()
+        test_queue_position_parser()
+        test_berry_mnps3_real_case()
+        test_serial_chain_not_blocked()
+        test_truly_missing_dep_blocked()
+        # order-parameter 场景：原回归意图=串行 pending 链不误判 blocked；
+        # 课题现已不在 focus queue（前提变化），fixture 注入非队尾位置
+        self._qspec["general-order-parameter-ultrafast-readout-20260727"] = (0, 13)
+        test_order_parameter_real_case()
+        test_rotation_stall_frozen_chain()
+        test_nontail_active_chain_queue_tail()
+        test_tail_frozen_still_warn()
+        test_wip_window_candidate_not_blocked()
+

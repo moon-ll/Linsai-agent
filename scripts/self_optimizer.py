@@ -247,6 +247,16 @@ def _self_check() -> None:
 if __name__ == "__main__":
     if "--self-check" in sys.argv:
         _self_check()
+    elif "--promote-pilot" in sys.argv:
+        # v7.2.95: 补 promote_pilot CLI 入口（healthcheck v71 焦点⑧——函数标注
+        # "CLI/外部入口" 却未暴露，试点晋升侧永远进不去）
+        import json
+        idx = sys.argv.index("--promote-pilot")
+        vals = sys.argv[idx + 1: idx + 5]
+        if len(vals) < 4:
+            print(json.dumps({"error": "用法: --promote-pilot SOURCE ACTION PROPOSAL_ID ROUND_START"}, ensure_ascii=False))
+        else:
+            print(json.dumps(promote_pilot(vals[0], vals[1], vals[2], int(vals[3])), ensure_ascii=False, indent=2, default=str))
     elif "--run" in sys.argv:
         import json
         print(json.dumps(run_daily(), ensure_ascii=False, indent=2, default=str))
