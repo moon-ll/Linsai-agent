@@ -2,9 +2,9 @@
 title: "常幅变相初等波构造（相位积分/类Dykhne-Davis-Pechukas方法）"
 type: "methods"
 created: "2026-10-24T03:23:22Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-01T10:54:42Z"
 tags: ["方法学", "#type/method"]
-related: ["强场电离"]
+related: ["2026-2603.09352-elementary-asymptotic-approach-to-the-landau-zener-problem", "2026-2606.31568-a-logarithmic-phase-singularity-at-the-heart-of-landau-zener", "强场电离"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -56,5 +56,7 @@ Pechukas 理论：非绝热跃迁的半经典严格表述——跃迁时刻由�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2026-2603.09352-elementary-asymptotic-approach-to-the-landau-zener-problem]]
+- [[2026-2606.31568-a-logarithmic-phase-singularity-at-the-heart-of-landau-zener]]
 - [[强场电离]]
 <!-- /linsai-wikilinks -->

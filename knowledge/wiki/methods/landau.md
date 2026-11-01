@@ -2,9 +2,9 @@
 title: "Landau-Zener 隧穿模型（非绝热近似）"
 type: "methods"
 created: "2026-10-23T20:00:53Z"
-updated: "2026-10-25T18:56:32Z"
+updated: "2026-11-01T10:54:42Z"
 tags: ["方法学", "#type/method"]
-related: ["2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin", "2404.08466", "2503.04431"]
+related: ["2024-2404.08466-a-different-perspective-on-the-landau-zener-dynamics", "2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin", "2404.08466", "2503.04431"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.6
@@ -48,6 +48,7 @@ Landau-Zener 隧穿以 P≈exp(−πΔ²/(2ħv)) 将回避交叉处的非绝热�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2024-2404.08466-a-different-perspective-on-the-landau-zener-dynamics]]
 - [[2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin]]
 - [[2404.08466]]
 - [[2503.04431]]

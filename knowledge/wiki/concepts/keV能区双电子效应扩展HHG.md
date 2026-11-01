@@ -2,9 +2,9 @@
 title: "keV能区双电子效应扩展HHG"
 type: "concepts"
 created: "2026-09-19T06:00:51Z"
-updated: "2026-11-01T05:30:00Z"
+updated: "2026-11-01T10:54:42Z"
 tags: ["type/concept", "topic/固体高次谐波", "topic/强场超快", "topic/阿秒科学"]
-related: ["2026-2606_24765-two-electron-effects-extend-high-harmonic-generati", "2606.24765", "三步模型", "Lewenstein模型", "阿秒科学", "XUV吸收光谱"]
+related: ["2026-2606_24765-two-electron-effects-extend-high-harmonic-generati", "2606.24765", "Lewenstein", "Lewenstein模型", "TDDFT", "Wang", "XUV吸收光谱", "三步模型", "量子几何", "量子度规", "阿秒科学"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.8
@@ -44,3 +44,19 @@ aliases: ["双电子同步复合", "NSDR", "TAE-SFA", "Two-Electron Effects Exte
 - [[Lewenstein模型]]
 - [[阿秒科学]]
 - [[2026-2606_24765-two-electron-effects-extend-high-harmonic-generati]]
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2026-2606_24765-two-electron-effects-extend-high-harmonic-generati]]
+- [[2606.24765]]
+- [[Lewenstein]]
+- [[Lewenstein模型]]
+- [[TDDFT]]
+- [[Wang]]
+- [[XUV吸收光谱]]
+- [[三步模型]]
+- [[量子几何]]
+- [[量子度规]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

@@ -2,16 +2,16 @@
 title: "First-principles electron-phonon scattering in real-time TDDFT"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-01T05:40:00Z"
+updated: "2026-11-01T10:54:42Z"
 tags: ["topic/TDDFT", "topic/电子声子耦合", "topic/计算方法"]
-related: ["2607.17265", "TDSE求解器", "固体高次谐波", "密度泛函微扰理论"]
+related: ["2607.17265", "TDDFT", "TDSE", "TDSE求解器", "固体高次谐波", "密度泛函微扰理论"]
+source_raw: "2026-2607.17265-first-principles-electron-phonon-scattering-in-real-time-tdd.md"
+growth_stage: "seedling"
+confidence: 0.6
 arxiv_id: "2607.17265"
 authors: "Zhengwei Nie, Subhojit Pal, Marti Lüders, Alexander Buccheri, Hannes Hübener, Shunsuke A. Sato, Umberto De Giovannini"
 year: "2026"
-growth_stage: "seedling"
-confidence: 0.6
 review_status: "pending"
-source_raw: "2026-2607.17265-first-principles-electron-phonon-scattering-in-real-time-tdd.md"
 digest_level: "abstract"
 ---
 
@@ -51,10 +51,23 @@ digest_level: "abstract"
 
 - 蒸馏自摘要（abstract 级，arXiv 摘要补充，ZCode 消费）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：耗散实时 TDDFT：自能碰撞积分（Born–Markov）嵌入实时传播的第一性原理电子-声子散射
+
+**原理**：在实时 TDDFT 中嵌入自能导出的碰撞积分（Born–Markov 近似），在保留量子相干电子传播的同时引入电子-声子散射通道——弛豫、退相干与时间分辨谱学在第一性原理层自洽出现，免除唯象展宽参数。
+
+**适用边界**：Born–Markov 近似适用区（超越记忆效应为开放方向）；e-ph 与 e-e 散射联合、强场非平衡声子动力学未覆盖；摘要级，fulltext 到位后补碰撞积分构造参数。
+**代表作**：Nie et al., First-principles electron-phonon scattering in real-time TDDFT, arXiv:2607.17265 (2026)
+*方法卡回补 2026-11-01*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2607.17265]]
+- [[TDDFT]]
+- [[TDSE]]
 - [[TDSE求解器]]
 - [[固体高次谐波]]
 - [[密度泛函微扰理论]]

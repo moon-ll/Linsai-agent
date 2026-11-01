@@ -2,16 +2,16 @@
 title: "Quantum simulations of ultrafast optical spectroscopy of semiconductors on digital quantum computers in the semi-classical approximation"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-01T05:40:00Z"
+updated: "2026-11-01T10:54:42Z"
 tags: ["topic/量子计算", "topic/计算方法", "topic/半导体光学"]
-related: ["2606.04295", "2607.17265", "半导体Bloch方程", "量子光学"]
+related: ["2606.04295", "2607.17265", "半导体Bloch方程", "强场驱动", "量子光学"]
+source_raw: "2026-2606.04295-quantum-simulations-of-ultrafast-optical-spectroscopy-of-sem.md"
+growth_stage: "seedling"
+confidence: 0.6
 arxiv_id: "2606.04295"
 authors: "Mykhailo Klymenko, Thong Hoang, Jared H. Cole, Muhammad Usman"
 year: "2026"
-growth_stage: "seedling"
-confidence: 0.6
 review_status: "pending"
-source_raw: "2026-2606.04295-quantum-simulations-of-ultrafast-optical-spectroscopy-of-sem.md"
 digest_level: "abstract"
 ---
 
@@ -50,11 +50,23 @@ digest_level: "abstract"
 
 - 蒸馏自摘要（abstract 级，arXiv 摘要补充，ZCode 消费）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：半导体超快光学响应的数字量子计算机模拟（半经典近似 + Hartree-Fock 耦合振子映射）
+
+**原理**：把含 Hartree-Fock 多体相互作用的线性光学响应映射为耦合经典振子系统，在布里渊区离散化的数字量子模拟框架中模拟半导体线性吸收与光学增益（含洛伦兹展宽、有限温度带填充与降维效应）；无噪声极限下与 GaAs 经典单粒子模拟定量一致。
+
+**适用边界**：半经典近似（经典场+量子电子）；NISQ 硬件噪声等效额外散射源（谱展宽增大）；超越 HF 后经典面临 hierarchy problem 而量子算法复杂度不变——优势论证依赖特定查询复杂度假设；摘要级。
+**代表作**：Klymenko et al., Quantum simulations of ultrafast optical spectroscopy of semiconductors on digital quantum computers in the semi-classical approximation, arXiv:2606.04295 (2026)
+*方法卡回补 2026-11-01*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2606.04295]]
 - [[2607.17265]]
 - [[半导体Bloch方程]]
+- [[强场驱动]]
 - [[量子光学]]
 <!-- /linsai-wikilinks -->

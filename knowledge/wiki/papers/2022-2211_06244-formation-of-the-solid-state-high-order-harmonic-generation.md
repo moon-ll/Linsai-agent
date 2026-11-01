@@ -2,17 +2,17 @@
 title: "Formation of the solid-state high-order harmonic generation cutoff"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-01T05:40:00Z"
+updated: "2026-11-01T10:54:42Z"
 tags: ["topic/固体高次谐波", "topic/截止定律", "topic/理论方法"]
-related: ["2007.13434", "2211.06244", "HHG选择定则", "SSH模型", "三步模型", "固体高次谐波"]
+related: ["2007.13434", "2211.06244", "HHG选择定则", "SSH模型", "三步模型", "固体高次谐波", "截止定律"]
+source_raw: "2022-2211.06244-formation-of-the-solid-state-high-order-harmonic-generation.md"
+growth_stage: "seedling"
+confidence: 0.6
 arxiv_id: "2211.06244"
 authors: "et al."
 year: "2022"
 published: "Phys. Rev. A 107, 033111 (2023)"
-growth_stage: "seedling"
-confidence: 0.6
 review_status: "pending"
-source_raw: "2022-2211.06244-formation-of-the-solid-state-high-order-harmonic-generation.md"
 digest_level: "abstract"
 ---
 
@@ -51,6 +51,17 @@ SSH 链双带系统（结论适用一般双带体系）；时频分析定位形�
 
 - 蒸馏自摘要（abstract 级，arXiv 摘要补充，ZCode 消费）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：双带固体 HHG 截止形成的时频分析 + 布里渊区采样收敛性检验
+
+**原理**：对 SSH 链双带体系做时频分析定位形成截止的电子轨迹，证明截止不是单电子动力学的固有限制，而是布里渊区不同初态电子发射的相消干涉——只有场强足够高（电子能探索全 BZ）截止才达最大带隙；采样足够细（等价于位置空间链足够长）相消干涉才完全。
+
+**适用边界**：结论适用一般双带体系（SSH 链为算例）；采样粗或链短时最小-最大带隙间所有谐波均发射——BZ 采样密度/链长收敛是截止标度论证必查项；多带体系与宏观传播耦合未覆盖。摘要级。
+**代表作**：Formation of the solid-state high-order harmonic generation cutoff, Phys. Rev. A 107, 033111 (2023), arXiv:2211.06244
+*方法卡回补 2026-11-01*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -60,4 +71,5 @@ SSH 链双带系统（结论适用一般双带体系）；时频分析定位形�
 - [[SSH模型]]
 - [[三步模型]]
 - [[固体高次谐波]]
+- [[截止定律]]
 <!-- /linsai-wikilinks -->

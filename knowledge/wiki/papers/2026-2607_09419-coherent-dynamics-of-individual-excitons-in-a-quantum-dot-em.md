@@ -58,3 +58,19 @@ digest_level: "abstract"
 - [[Rabi振荡]]
 - [[量子光学]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：GaAs 纳米柱波导-腔增强四波混频显微术读出单量子点激子相干动力学
+
+**原理**：单个 InAs 量子点嵌入兼具波导与腔效应的 GaAs 纳米柱，宽带增强光-物质耦合后以四波混频（FWM）显微术评估激子-双激子体系的相干耦合性质——「宽谱增强 × 相干光谱」组合突破单点信号量限制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 光-物质耦合增强带宽 | 宽谱 30 nm 范围 | 主要发现与核心结论 |
+
+**适用边界**：单量子点（少量固态量子体系）相干探测平台；多激子态相干地图、与 ARP 回波结合、纳米柱阵列并行化为开放方向；摘要级。
+**代表作**：Gaignard et al., Coherent dynamics of individual exciton complexes in a quantum dot embedded in a photonic nanopost, arXiv:2607.09419 (2026)
+*方法卡回补 2026-11-01*

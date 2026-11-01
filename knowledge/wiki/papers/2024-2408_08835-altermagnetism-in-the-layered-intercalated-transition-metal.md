@@ -2,16 +2,16 @@
 title: "Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8"
 type: "papers"
 created: "2026-11-01T04:54:23Z"
-updated: "2026-11-01T05:55:00Z"
+updated: "2026-11-01T10:54:42Z"
 tags: ["topic/交错磁体", "topic/二维磁性", "topic/自旋电子学"]
-related: ["2408.08835", "CrSb", "MnPS3", "交变磁体", "强场超快"]
+related: ["2408.08835", "CrSb", "MnPS3", "交变磁体", "强场超快", "自旋劈裂", "谷极化", "谷极化增强", "量子几何"]
+source_raw: "2024-2408.08835-altermagnetism-in-the-layered-intercalated-transition-metal.md"
+growth_stage: "seedling"
+confidence: 0.6
 arxiv_id: "2408.08835"
 authors: "Resham Babu Regmi, et al. (Ghimire 组, 含 Mazin)"
 year: "2024"
 published: "Nat. Commun., DOI 10.1038/s41467-025-58642-4"
-source_raw: "2024-2408.08835-altermagnetism-in-the-layered-intercalated-transition-metal.md"
-growth_stage: "seedling"
-confidence: 0.6
 digest_level: "abstract"
 ---
 
@@ -58,4 +58,9 @@ CoNb₄Se₈ 单晶生长（NbSe₂ 层间有序 Co 插层亚晶格）；单晶 
 - [[CrSb]]
 - [[MnPS3]]
 - [[交变磁体]]
+- [[强场超快]]
+- [[自旋劈裂]]
+- [[谷极化]]
+- [[谷极化增强]]
+- [[量子几何]]
 <!-- /linsai-wikilinks -->

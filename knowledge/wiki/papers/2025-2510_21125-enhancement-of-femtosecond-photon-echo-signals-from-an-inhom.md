@@ -2,16 +2,16 @@
 title: "Enhancement of femtosecond photon echo signals from an inhomogeneously broadened InAs quantum dot ensemble using chirped pulses"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-01T05:40:00Z"
+updated: "2026-11-01T10:54:42Z"
 tags: ["topic/量子点", "topic/相干控制", "topic/量子光学"]
-related: ["2510.21125", "2607.09419", "Rabi振荡", "量子光学"]
+related: ["2510.21125", "2607.09419", "Han", "Rabi振荡", "相干控制", "量子光学"]
+source_raw: "2025-2510.21125-enhancement-of-femtosecond-photon-echo-signals-from-an-inhom.md"
+growth_stage: "seedling"
+confidence: 0.6
 arxiv_id: "2510.21125"
 authors: "Yuta Kochi, et al."
 year: "2025"
-growth_stage: "seedling"
-confidence: 0.6
 review_status: "pending"
-source_raw: "2025-2510.21125-enhancement-of-femtosecond-photon-echo-signals-from-an-inhom.md"
 digest_level: "abstract"
 ---
 
@@ -50,11 +50,31 @@ THz 量级非均匀展宽的 InAs 量子点系综中，如何用啁啾控制脉�
 
 - 蒸馏自摘要（abstract 级，arXiv 摘要补充，ZCode 消费）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：啁啾脉冲绝热快速通过（ARP）增强量子点系综光子回波
+
+**原理**：电信波段密集自组装 InAs 量子点系综中，用满足绝热条件的啁啾控制飞秒脉冲实现 ARP 增强的光子回波，跨 THz 量级非均匀展宽实现宽带相位重聚；二能级模型数值模拟复现验证——「用脉冲整形换系综容忍度」。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 回波效率提升 | 3.2 倍 | 主要发现与核心结论 |
+| 系综非均匀展宽 | THz 量级（动力学亚皮秒、电信波长工作） | 主要发现与核心结论 |
+
+**适用边界**：InAs 自组装 QD 系综、二能级 ARP 图像；激子-双激子高维能级 ARP 回波、量子存储保真度标定与波导/腔集成效率上限为开放方向；摘要级。
+**代表作**：Kochi et al., Enhancement of femtosecond photon echo signals from an InAs quantum dot ensemble using chirped pulses, arXiv:2510.21125 (2025)
+*方法卡回补 2026-11-01*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2510.21125]]
 - [[2607.09419]]
+- [[Han]]
 - [[Rabi振荡]]
+- [[相干控制]]
 - [[量子光学]]
 <!-- /linsai-wikilinks -->

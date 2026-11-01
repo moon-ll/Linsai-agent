@@ -2,16 +2,16 @@
 title: "Linking High-Harmonic Generation and Strong-Field Ionization in Bulk Crystals"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-01T05:40:00Z"
+updated: "2026-11-01T10:54:42Z"
 tags: ["topic/固体高次谐波", "topic/强场超快", "topic/强场电离"]
-related: ["2303.10956", "三步模型", "半导体Bloch方程", "固体高次谐波"]
+related: ["2303.10956", "三步模型", "半导体Bloch方程", "固体高次谐波", "非线性光学"]
+source_raw: "2023-2303.10956-linking-high-harmonic-generation-and-strong-field-ionization.md"
+growth_stage: "seedling"
+confidence: 0.6
 arxiv_id: "2303.10956"
 authors: "Jürgens, Roscam Abbing, Mero, Brown, Vrakking, Mermillod-Blondin, Kraus, Husakou"
 year: "2023"
-growth_stage: "seedling"
-confidence: 0.6
 review_status: "pending"
-source_raw: "2023-2303.10956-linking-high-harmonic-generation-and-strong-field-ionization.md"
 digest_level: "abstract"
 ---
 
@@ -51,6 +51,17 @@ digest_level: "abstract"
 
 - 蒸馏自摘要（abstract 级，arXiv 摘要补充，ZCode 消费）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：取向依赖非线性吸收-谐波产率联合扫描判定电离相关 HHG 通道（SBE + MLWF 电离率）
+
+**原理**：以晶体取向为控制变量，联合扫描取向依赖的非线性吸收测量与谐波产生测量，配合半导体 Bloch 方程（SBE）模拟与基于最大局域化 Wannier 函数（MLWF）计算的取向依赖电离率——证明谐波发射与激光诱导电离之间存在无歧义关联：谐波产率取向依赖与电离率取向依赖一致。
+
+**适用边界**：体晶体（宽禁带体系）实验+模拟；在带内电流/带间再碰撞/电离相关三类机制归因中实证支持电离相关通道，通道两两定量分解留待后续；摘要级不可作定量依据。
+**代表作**：Jürgens et al., Linking High-Harmonic Generation and Strong-Field Ionization in Bulk Crystals, arXiv:2303.10956 (2023)
+*方法卡回补 2026-11-01*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -58,4 +69,5 @@ digest_level: "abstract"
 - [[三步模型]]
 - [[半导体Bloch方程]]
 - [[固体高次谐波]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

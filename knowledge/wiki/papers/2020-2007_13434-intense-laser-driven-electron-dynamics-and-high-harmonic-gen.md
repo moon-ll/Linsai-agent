@@ -2,17 +2,17 @@
 title: "Intense-laser driven electron dynamics and high-harmonic generation in solids including topological effects"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-01T05:40:00Z"
+updated: "2026-11-01T10:54:42Z"
 tags: ["topic/固体高次谐波", "topic/拓扑物理", "topic/理论方法"]
-related: ["2007.13434", "2211.06244", "SSH模型", "三步模型", "固体高次谐波"]
+related: ["2007.13434", "2211.06244", "SSH模型", "三步模型", "固体高次谐波", "强场驱动"]
+source_raw: "2020-2007.13434-intense-laser-driven-electron-dynamics-and-high-harmonic-gen.md"
+growth_stage: "seedling"
+confidence: 0.6
 arxiv_id: "2007.13434"
 authors: "et al."
 year: "2020"
 published: "Phys. Rev. A 102, 053112"
-growth_stage: "seedling"
-confidence: 0.6
 review_status: "pending"
-source_raw: "2020-2007.13434-intense-laser-driven-electron-dynamics-and-high-harmonic-gen.md"
 digest_level: "abstract"
 ---
 
@@ -51,6 +51,17 @@ digest_level: "abstract"
 
 - 蒸馏自摘要（abstract 级，arXiv 摘要补充，ZCode 消费）
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：两格点任意维度体固体统一 2×2 Bloch 哈密顿量强场动力学框架（含拓扑效应的固体 HHG）
+
+**原理**：把每元胞两格点、任意维度的体固体统一写成 2×2 Bloch 哈密顿量，电子速度具有显式解析表达式；近似仅限紧束缚、偶极近似与忽略价带耗尽，不做额外模型简化——因而完整保留强激光驱动 HHG 中的拓扑效应（几何相位）。
+
+**适用边界**：两能带（2×2）框架；近似限于紧束缚/偶极近似/忽略价带耗尽；四能带与含耗散体系为未覆盖推广方向；SSH 链与 Haldane 模型为验证算例。摘要级。
+**代表作**：Intense-laser driven electron dynamics and high-harmonic generation in solids including topological effects, Phys. Rev. A 102, 053112 (2020), arXiv:2007.13434
+*方法卡回补 2026-11-01*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -59,4 +70,5 @@ digest_level: "abstract"
 - [[SSH模型]]
 - [[三步模型]]
 - [[固体高次谐波]]
+- [[强场驱动]]
 <!-- /linsai-wikilinks -->

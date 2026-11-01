@@ -1,5 +1,42 @@
 # 变更记录
 
+## v7.2.98 - 2026-11-01 引擎验收预判轮：8 课题逐条落盘核验 + bsv 事实错误修复（5 处 Edit）
+
+> 用户指令「待验收项目，你先判断一轮」。方法：决策包三档结论 → 追溯数据源
+> （monitor_history 末条）→ 对亲审修复前挂账的高危条目**逐条落回当前磁盘文本
+> 核验**（skill 四-3）；存疑点联网三源核实（arXiv 页/HTML 正文/库内全文缓存）。
+> 记录：memory/engine-prejudge-20261101.md。
+
+### 核心发现：规则预审结论整体滞后于亲审修复
+
+- 8 课题 monitor 末跑（10-06~10-30）**全部早于 v7.2.82 亲审修复**——
+  houston reject_lean 基于 13 天前数据、order-parameter 基于 26 天前数据
+- 文本级核验推翻大部分旧账：houston 4/4 核销（[11]=Liu NJP 2020 挂钩一致/
+  ρ_def 公式已删/全作者体例 et al.=0/2024+ 占比 43%）、order-parameter
+  5/6（Tas 20fs 声明干净移除无改署残留、Korshunov [39] 实锚、孤儿已消）、
+  berry 算术链逐步验算自洽（0.4%<50%）、ssh-weyl 2 条=medium 豁免不阻塞
+- 治理建议：monitor_history 加 timestamp，决策包对比末次 closeout 与
+  monitor 末跑，滞后则降级活口径锚（未实现，记录于预判文档）
+
+### 逐课题判定（记录为准，此处摘要）
+
+- **approve_lean ×6**：key-transient / moire（时序差非实质）/ houston /
+  order-parameter（残留 1 medium：Singh [20] 缺版本注记）/ berry / ssh-weyl
+- **bsv 🔴→✅**：亲审 bsv 轮 2 靶未覆盖 monitor 高危项——本轮实锤修复：
+  [37]=arXiv 2511.18362 驱动介质为**氪气体**（HTML 正文 Kr nozzle），
+  原稿 §2.3/§3.5「固体体系先例/独立验证」为事实错误 → 改为气体先例+固体
+  空白=本课题增量；§1.2.2 方法对齐新文（主=Husimi Q 层析，反 Radon 仅
+  补编单光子通道）；[40] 实验波长 3 µm→**3.2 µm**（库内全文缓存
+  "central wavelength of 3.2 μm" L83，3 µm 为该文模拟参数）
+- **attosecond ⚠️**：[40] 孤儿已修；唯一硬阻塞=**引用 48 条 vs 标准 30-40
+  仍超 20%**（nsfc-standards.json 实证），裁并后即可过——留人工决策
+
+### 验证
+
+- bsv 修复后残留扫描：「固体」字样仅剩正确归属（[1] Rasputnyi 固体实验/
+  §2.3 增量句/§3.5 空白声明）；「3 µm 驱动」清零
+- 全部核验证据落盘 memory/engine-prejudge-20261101.md（含数据源时序表）
+
 ## v7.2.97 - 2026-11-01 评审团执行者插拔落地：任务包发射器（engine 默认）+ 引擎收尾命令
 
 > 用户裁决落地（v7.2.81「评审员=发起评审的 agent 本身，不绑内置模型」的代码化）：

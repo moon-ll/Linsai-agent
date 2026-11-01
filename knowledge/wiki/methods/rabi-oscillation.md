@@ -2,14 +2,14 @@
 title: "rabi-oscillation"
 type: "methods"
 created: "2026-10-17T10:27:02Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-01T10:30:19Z"
 tags: ["方法学", "#type/method"]
 related: ["2603.19875", "DFT计算", "sbe-bloch-equations", "库仑关联对单层TMDC高次谐波生成的影响", "量子拍读出", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: ""
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
-updated_at: "2026-10-17T10:27:02Z"
-settled_count: 1
+updated_at: "2026-11-01T10:30:19Z"
+settled_count: 2
 aliases: ["Rabi oscillation", "Rabi frequency", "Rabi", "拉比振荡", "喇比振荡", "拉比频率"]
 ---
 
@@ -17,33 +17,29 @@ aliases: ["Rabi oscillation", "Rabi frequency", "Rabi", "拉比振荡", "喇比�
 
 ## 原理
 
-拉比振荡指共振驱动下两耦合能级（如场-激子强耦合形成的缀饰态）间布居的相干周期性往返；在缀饰态图像中，该强耦合导致准能级劈裂与谱线展宽，可用来解释共振高次谐波产生（HHG）中的宽谱谐波结构。
+拉比振荡指近共振驱动下两能级/带间布居的相干周期性往返（Ω_R = |d_cv·E|/ℏ，缀饰态图像中表现为准能级劈裂与谱线展宽，用于解释共振 HHG 宽谱谐波结构）；新证据在时域检验了该缀饰态/Rabi 相干图像——Floquet-Bloch 带的成带时间对应缀饰态相干积累、失相由 T₂ 型退相干支配，从而为拉比/Floquet 相干操控设定了明确的时间窗口。
 
 ## 参数表
 
-**终极升级**（2026-11-01，canonical 要素，引用已核实/库内锚）：
-Rabi 振荡：二能级系统在近共振驱动下的布居相干振荡，Rabi 频率 Ω_R = |d·E|/ℏ——相干操控（π 脉冲/π/2 脉冲）与量子拍读出的物理基础；强场 HHG 语境下对应带间布居的拉比动力学（SBE 的无阻尼极限）。
-
-| Rabi 频率 | $Ω_R = |\mathbf{d}_{cv}·\mathbf{E}|/\hbar$ | [[sbe-bloch-equations]] |
-| 脉冲面积 | 翻转条件 ∫Ω_R dt = π（π 脉冲） | [[DFT计算]] |
-| 阻尼 | T₁/T₂ 进入后为阻尼拉比振荡 | [[sbe-bloch-equations]] |
-
-✅ 布居操控设计、相干时间测量（Ramsey/拉比条纹）。
-❌ 多能级体系需 avoided crossing 分析；强场非微扰区 Rabi 图像需 SBE 数值支撑。
-
-- 库内锚：[[sbe-bloch-equations]]（SBE 无阻尼极限即拉比动力学）；[[DFT计算]]（偶极矩阵元来源）
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Rabi 频率 | Ω_R = |d_cv·E|/ℏ | sbe-bloch-equations |
+| 脉冲面积（π 脉冲翻转条件） | ∫Ω_R dt = π | DFT计算 |
+| 退相干时间 T₁/T₂（阻尼拉比振荡；T₂ 型退相干同时设定 Floquet 带成带-失相时间窗口） | T₁/T₂ 进入后为阻尼拉比振荡 | sbe-bloch-equations; paper:2024-2501.03798-build-up-and-dephasing-of-floquet-bloch-bands-on-subcycle-ti |
 
 ## 适用边界
 
-仅在强共振耦合且相干性保持（退相干/耗散较弱）的条件下适用，依赖少能级缀饰态近似；当耦合进入微扰区或多体库仑关联与退相干主导时，简单拉比/缀饰态图像失效，且全时域含时模拟成本高。
+仅当强共振耦合且缀饰态相干积累能在 T₂ 型退相干发生前的有限时间窗口内完成时适用（该窗口同时约束 Floquet 工程的有效脉冲时长）；少能级缀饰态近似在微扰区、多体库仑关联或退相干主导时失效，且全时域含时模拟成本高。
 
 ## 代表作
 
 - 2026-2603.19875-influence-of-coulomb-correlations-on-high-harmonic-generatio
+- 2024-2501.03798-build-up-and-dephasing-of-floquet-bloch-bands-on-subcycle-ti
 
 ## 证据日志
 
 - 2026-10-17｜r77｜仅简报｜[paper:2026-2603.19875-influence-of-coulomb-correlations-on-high-harmonic-generatio] 共振驱动的缀饰态/拉比振荡谱分析：用dressed-state图像解释共振HHG的谱线展宽与劈裂，将宽谱谐波归因于场-激子强耦合。
+- 2026-11-01｜r112｜仅简报｜[paper:2024-2501.03798-build-up-and-dephasing-of-floquet-bloch-bands-on-subcycle-ti] 缀饰态/Rabi 相干图像的时域检验：把成带时间与缀饰态相干积累、失相与 T2 型退相干时间直接联系起来，给出 Floquet 工程的时间窗口约束。
 
 <!-- /methods-settle:v1 -->
 
