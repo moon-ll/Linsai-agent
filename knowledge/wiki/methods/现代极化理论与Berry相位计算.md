@@ -2,9 +2,9 @@
 title: "现代极化理论/Berry相位极化计算"
 type: "methods"
 created: "2026-09-19T14:00:57Z"
-updated: "2026-10-24T11:03:55Z"
+updated: "2026-11-01T10:00:00Z"
 tags: ["方法学", "type/method"]
-related: ["2503.17163", "2604.19661", "Berry 曲率", "Berry曲率", "量子几何", "量子几何张量", "量子度规"]
+related: ["2503.17163", "2604.19661", "Berry", "Berry 曲率", "Berry曲率", "量子几何", "量子几何张量", "量子度规"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -24,6 +24,19 @@ settled_count: 2
 | --- | --- | --- |
 | 量子度规-曲率逐点约束 det g_n^{μν}(k) | ≥ (Ω_n^{xy}/2)^2，无量纲 | paper:2025-2512.05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i |
 | 拓扑体系量子度规积分下界 (1/2π)∫dk Tr g_n^{μν}(k) | ≥ 1（无量纲，当陈数 C_n ≥ 1） | paper:2025-2512.05477-quantum-geometry-and-x-wave-magnets-with-xp-d-f-g-i |
+
+**联网检索升级**（2026-11-01，引用已核实）：现代极化理论（King-Smith & Vanderbilt 1993）——晶体极化定义为绝热过程中占据态 Bloch 函数沿 k 串累积的 Berry 相位，仅在**结构差值**意义下有定义（以量子 eR/Z 取模）——滑移铁电/铁磁电耦合的定量计算基础（库内层间滑移、磁电耦合页的应用母理论）。
+
+| 要素 | 内容 | 出处 |
+| --- | --- | --- |
+| 极化定义 | P = (2e/(2π)³)Σ∑∫dk A_n(k)（Berry 联络绝热积分） | [1] |
+| 量子化模 | 差值意义定义，模 eR/Z（R 为格矢） | [1] |
+| 滑移应用 | 层间滑移极化翻转路径按差值极化计算 | 库内 [[层间滑移势能面与极化路径计算]] |
+
+- [1] R. D. King-Smith, D. Vanderbilt, "Theory of polarization of crystalline solids under adiabatic changes," Phys. Rev. B 47, 1651 (1993). https://doi.org/10.1103/PhysRevB.47.1651
+
+✅ 铁电/滑移铁电极化、铁磁电耦合的定量计算。
+❌ 单值极化无定义（只差分）；金属不适用（需绝缘体占据态）。
 
 ## 适用边界
 
@@ -50,6 +63,7 @@ settled_count: 2
 
 - [[2503.17163]]
 - [[2604.19661]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[量子几何]]

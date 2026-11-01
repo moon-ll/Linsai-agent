@@ -2,7 +2,7 @@
 title: "FROG"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-10-26T04:56:35Z"
+updated: "2026-11-01T09:00:00Z"
 tags: ["表征方法", "阿秒", "频率分辨", "type/method", "topic/HHG", "status/mature"]
 related: ["2104.07687", "2312.14174", "2410.10189", "One decade of quantum optimal control in the chopped random basis：CRAB量子最优控制十年综述", "RABBIT", "RABBITT", "孤立阿秒脉冲"]
 source_raw: ""
@@ -18,6 +18,22 @@ settled_count: 6
 ## 原理
 
 FROG 通过测量频率分辨的门控痕迹（自相关迹或激光辅助光电子条纹谱）并以 FROG-CRAB/VTG-FROG 类迭代相位检索同时反演脉冲的时间包络与相位，可扩展至软X射线连续谱重建时域形状与啁啾并提取光电发射时延（能量分辨时延需 rainbow 类扩展，宽带/快变谱相位下迭代重构病态、仅给带宽平均延迟）；新证据进一步表明同名异义的 CRAB 最优控制算法以少量随机基函数构成变分随机基对控制场降维参数化，使无梯度优化在高维控制空间仍然可行，可直接移植到强场脉冲波形设计，Group-CRAB 多智能体并行共识搜索还显著增强对噪声、漂移与局部极值的鲁棒性，与 FROG 的表征端互补，可构成强场脉冲的设计—测量闭环。
+
+## 参数表
+
+**canonical 升级**（2026-11-01，教科书级方法要素，引用已核实）：
+FROG（频率分辨光学门）通过把待测脉冲与已知延迟门脉冲在非线性介质中混频，记录谱分辨的门控信号 FROG trace I(Ω,τ)，再用相位恢复算法（广义投影）同时反演脉冲强度与相位——是超短脉冲完整时域表征的基准方法。
+
+| 要素 | 内容 | 出处 |
+| --- | --- | --- |
+| 反演问题 | 二维相位恢复（trace 与脉冲谱的联合约束） | [1] |
+| 算法核心 | 广义投影 + 梯度下降，收敛到物理一致解 | [1] |
+| 变体 | PG-FROG / SHG-FROG / XFROG（门类型不同） | [1] |
+
+✅ 飞秒-亚皮秒脉冲完整表征；可校验 HHG 驱动脉宽/啁啾。
+❌ 阿秒区需改用条纹/RABBITT（电离门控太弱）；trace 采样不足时相位恢复存在多解风险。
+
+- R. Trebino, D. J. Kane, "Using phase retrieval to measure the intensity and phase of ultrashort pulses: frequency-resolved optical gating," IEEE J. Quantum Electron. 29, 571–579 (1993). https://doi.org/10.1109/3.199311
 
 ## 适用边界
 

@@ -283,6 +283,12 @@ def append_today_to_methods_worklist(targets: Optional[List[str]] = None) -> Dic
     result = append_to_worklist(targets, source="daily")
     result["emitted_at"] = now_utc()
     result["targets"] = targets
+    # v7.2.82: 方法专题同步（入库管线环节）——方法卡落盘后专题关联网络跟随更新
+    try:
+        from kb_method_topics_sync import sync as _topics_sync
+        result["method_topics_sync"] = _topics_sync(dry_run=False)
+    except Exception as exc:  # 不阻塞主流程
+        result["method_topics_sync"] = {"error": str(exc)}
     return result
 
 
@@ -324,6 +330,7 @@ def main() -> None:
     parser.add_argument("--request", metavar="ARXIV_ID", help="用户指定深度阅读")
     parser.add_argument("--note", metavar="NOTE", default="", help="--request 附注")
     parser.add_argument("--backfill", action="store_true", help="全库补 PDF（存量重构）")
+    parser.add_argument("--sync-topics", action="store_true", help="方法专题同步（v7.2.82 入库流程环节）")
     parser.add_argument("--list", action="store_true", help="查看分流队列")
     parser.add_argument("--dry-run", action="store_true", help="预览不落盘")
     parser.add_argument("--limit", type=int, default=None, help="本次最多处理条数")
@@ -346,6 +353,11 @@ def main() -> None:
         for e in sel["deep"][:20]:
             print(f"  {e['path'].name[:50]} [{e['reason']}]")
         print(f"摘要级 {len(sel['abstract_level'])} 篇")
+        return
+    if args.sync_topics:
+        from kb_method_topics_sync import sync as _ts
+        r = _ts(dry_run=args.dry_run)
+        print(f"○ 方法专题同步：分类 {r['classified']}，并入 {r['appended']}")
         return
     if args.backfill:
         r = backfill_pdfs(dry_run=args.dry_run, limit=args.limit)

@@ -47,6 +47,7 @@ except Exception:
 
 LIFECYCLE_PATH = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
 METHODS_DIR = PROJECT_ROOT / "knowledge" / "wiki" / "methods"
+METHOD_TOPICS_DIR = PROJECT_ROOT / "knowledge" / "wiki" / "method-topics"
 PAPERS_DIR = PROJECT_ROOT / "knowledge" / "wiki" / "papers"
 BACKFILL_MARKER = "<!-- methods-backfill:v1 -->"
 STAGES = ("optimizing", "pending_review", "drafts")
@@ -129,6 +130,43 @@ def _match_method_pages(kws: List[str], top: int = 8) -> List[Dict[str, str]]:
     return out
 
 
+def _match_method_topics(kws: List[str], top: int = 6) -> List[Dict[str, str]]:
+    """v7.2.77: 匹配方法专题页（method-topics，测量目标型谱系/选型层，零 LLM）。
+
+    计分口径同方法页（标题×3 + 头部×2）；digest 取专题定位行（blockquote 首段），
+    保证 writer 在素材包里直接看到该专题回答什么问题、服务哪些章节。
+    """
+    if not METHOD_TOPICS_DIR.exists():
+        return []
+    scored: Dict[str, int] = {}
+    for f in METHOD_TOPICS_DIR.glob("*.md"):
+        try:
+            t = f.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        score = 0
+        for kw in kws:
+            if kw.lower() in f.stem.lower():
+                score += 3
+            if kw.lower() in t[:1500].lower():
+                score += 2
+        if score:
+            scored[f.stem] = score
+    ranked = sorted(scored, key=lambda k: -scored[k])[:top]
+    out = []
+    for stem in ranked:
+        t = (METHOD_TOPICS_DIR / f"{stem}.md").read_text(encoding="utf-8")
+        title_m = re.search(r'^title:\s*"([^"]+)"', t, re.M)
+        body = re.sub(r"\A---\n.*?\n---\n", "", t, flags=re.S)
+        # 专题定位 = 正文 blockquote 首段（回答什么问题/服务哪些章节）
+        bm = re.search(r"^>\s*\*\*专题定位\*\*：(.{0,300})", body, re.M)
+        digest = (bm.group(1).strip() if bm else body[:300]).replace("\n", " ")[:400]
+        out.append({"stem": stem,
+                    "title": title_m.group(1) if title_m else stem,
+                    "digest": digest})
+    return out
+
+
 def _match_paper_cards(kws: List[str], top: int = 6) -> List[Dict[str, str]]:
     """匹配带方法卡的论文页（BACKFILL_MARKER 页优先，零 LLM）。"""
     out = []
@@ -174,6 +212,7 @@ def generate_pack(pid: str, dry_run: bool = False) -> Dict[str, Any]:
     if not kws:
         return {"pid": pid, "ok": False, "error": "未提取到方法关键词"}
     pages = _match_method_pages(kws)
+    topics = _match_method_topics(kws)
     cards = _match_paper_cards(kws)
 
     lines = [
@@ -188,9 +227,18 @@ def generate_pack(pid: str, dry_run: bool = False) -> Dict[str, Any]:
         "> writer 落盘后由 `kb_pack_wikilink_guard.py` 校验（≥3 引用为达标）。",
         "> 参数必须按参数溯源纪律标注来源；本包为 KB 索引摘要，取参数前读对应页原文。",
         "",
-        f"## 一、匹配的知识库方法页（{len(pages)}）",
-        "",
     ]
+    # v7.2.77: 方法专题节（测量目标型谱系/选型层）——立项依据与方案选型的骨架素材
+    if topics:
+        lines.append(f"## 〇、方法专题（{len(topics)}，谱系/选型层）")
+        lines.append("")
+        for tp in topics:
+            lines.append(f"### [[method-topics/{tp['stem']}|{tp['title']}]]")
+            lines.append(f"页：knowledge/wiki/method-topics/{tp['stem']}.md")
+            lines.append(f"专题定位：{tp['digest']}")
+            lines.append("")
+    lines.append(f"## 一、匹配的知识库方法页（{len(pages)}）")
+    lines.append("")
     # v7.2.30: 改 wikilink 节点格式——每条用 `[[slug]]` 显式引用
     for p in pages:
         lines.append(f"### [[methods/{p['stem']}|{p['title']}]]")

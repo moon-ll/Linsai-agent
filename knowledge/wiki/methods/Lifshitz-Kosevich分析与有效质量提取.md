@@ -2,9 +2,9 @@
 title: "Lifshitz–Kosevich 分析与有效质量提取"
 type: "methods"
 created: "2026-09-18T23:21:39Z"
-updated: "2026-10-26T10:59:44Z"
+updated: "2026-10-31T11:37:58Z"
 tags: ["方法学", "type/method"]
-related: ["2025-2509_21303-topological-nontrivial-berry-phase-in-altermagnet-crsb", "2026-2601_19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by", "2509.21303", "2601.19105", "CrSb", "Dingle温度", "自旋劈裂"]
+related: ["2025-2509_21303-topological-nontrivial-berry-phase-in-altermagnet-crsb", "2026-2601_19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by", "2509.21303", "2601.19105", "Berry", "CrSb", "Dingle温度", "自旋劈裂"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -56,6 +56,7 @@ Lifshitz–Kosevich 分析通过拟合量子振荡（SdH/dHvA）幅值随温度�
 - [[2026-2601_19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by]]
 - [[2509.21303]]
 - [[2601.19105]]
+- [[Berry]]
 - [[CrSb]]
 - [[Dingle温度]]
 - [[自旋劈裂]]

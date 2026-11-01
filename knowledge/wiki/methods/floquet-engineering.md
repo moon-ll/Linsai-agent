@@ -2,14 +2,14 @@
 title: "floquet-engineering"
 type: "methods"
 created: "2026-09-06T07:31:00Z"
-updated: "2026-10-30T04:55:12Z"
+updated: "2026-11-01T03:23:45Z"
 tags: ["方法学", "type/method"]
-related: ["2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin", "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula", "2302.00604", "2302.03918", "2311.13309", "2407.17917", "2502.11967", "2503.04431", "2503.21698", "2504.00122", "2505.19894", "2506.02238", "2507.03791", "2508.14212", "2510.02452", "2602.14875", "2602.20862", "2603.28725", "2603.29106", "2606.31867", "2607.02717", "2607.19483", "2607.19897", "2608.11192", "2609.06480", "2609.17500", "2609.28293", "Berry曲率", "Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）", "Chern数", "Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference", "Floquet能带工程", "Floquet边带", "Lewenstein模型", "MnPS3", "Observation of Floquet-induced gap in graphene", "arpes", "交变磁体", "光致反常霍尔效应", "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "拓扑表面态", "相位匹配", "自旋劈裂", "黑磷中赝自旋选择的Floquet能带工程"]
+related: ["2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin", "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula", "2302.00604", "2302.03918", "2311.13309", "2407.17917", "2502.11967", "2503.04431", "2503.21698", "2504.00122", "2504.06130", "2505.19894", "2506.02238", "2507.03791", "2508.14212", "2510.02452", "2602.14875", "2602.20862", "2603.28725", "2603.29106", "2606.31867", "2607.02717", "2607.19483", "2607.19897", "2608.11192", "2609.06480", "2609.17500", "2609.28293", "Berry", "Berry曲率", "Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）", "Chern数", "Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference", "Floquet能带工程", "Floquet边带", "Lewenstein", "Lewenstein模型", "MnPS3", "Observation of Floquet-induced gap in graphene", "arpes", "交变磁体", "光致反常霍尔效应", "半导体Bloch方程", "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "拓扑表面态", "相位匹配", "自旋劈裂", "黑磷中赝自旋选择的Floquet能带工程"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
-updated_at: "2026-10-25T00:41:21Z"
-settled_count: 31
+updated_at: "2026-11-01T03:23:45Z"
+settled_count: 34
 aliases: ["Floquet 工程化", "Floquet工程", "Floquet理论"]
 ---
 
@@ -17,7 +17,7 @@ aliases: ["Floquet 工程化", "Floquet工程", "Floquet理论"]
 
 ## 原理
 
-Floquet工程以周期光场将固体哈密顿量化为Floquet-Bloch准能级与边带，其严格基础是Sambe扩展希尔伯特空间中把时间作为坐标的 K = H(t) − i∂_t 本征问题（给出准能量谱与周期性本征射线，并作为绝热展开的严格基），将该Sambe扩展推进到BdG哈密顿量的光子扇区可精确加倍Cooper对关联流形（对称性加倍机制），并在Sigrist-Ueda/Balian-Werthamer自旋-宇称分类中新增Floquet频率宇称量子数、预言奇频-奇宇称-轨道单重态新配对通道及Floquet Majorana平带，高频非共振时Floquet-Magnus/van Vleck展开可将其约化为静态有效哈密顿量用于调控拓扑、Berry曲率、自旋轨道耦合、磁序、RKKY、频率转换与moiré能带，Floquet基下的绝热微扰展开以非绝热耦合⟨u_m|∂_t u_n⟩与准能隙之比给出跃迁幅上界（几何Floquet绝热性判据的核心中间量），Floquet-Keldysh非平衡格林函数可同时处理强场驱动和无序散射并逐谐波求得电流响应，Floquet准能级理论可给出任意时刻的谐波电流解析分量，强场下隧穿对象由裸带改为周期场修饰的准能带流形、回避交叉发生在Floquet边带之间并成为非绝热Landau-Zener隧穿通道（瞬时Floquet态理论可追踪非微扰区实时激发路径），而结合边带间距、出现时序与寿命的复制带分析能够区分激光直接驱动和泵浦激子内禀振荡场产生的Floquet物理。
+Floquet工程以周期光场将固体哈密顿量化为Floquet-Bloch准能级与边带，其严格基础是Sambe扩展希尔伯特空间中把时间作为坐标的 K = H(t) − i∂_t 本征问题（给出准能量谱与周期性本征射线并作为绝热展开的严格基），将该Sambe扩展推进到BdG哈密顿量的光子扇区可精确加倍Cooper对关联流形（对称性加倍机制）并在Sigrist-Ueda/Balian-Werthamer自旋-宇称分类中新增Floquet频率宇称量子数、预言奇频-奇宇称-轨道单重态新配对通道及Floquet Majorana平带，高频非共振时Floquet-Magnus/van Vleck展开可将其约化为静态有效哈密顿量用于调控拓扑、Berry曲率、自旋轨道耦合、磁序、RKKY、频率转换、moiré能带与磁激发谱（如将圆偏振光约化为时间反演奇的有效磁相互作用项，使奇宇称磁振子分裂具有对光强与螺旋度的明确依赖，并以非平衡手段破坏有效时间反演、打开拓扑磁振子能隙，构成光控磁振子拓扑的光学路径），Floquet基下的绝热微扰展开以非绝热耦合⟨u_m|∂_t u_n⟩与准能隙之比给出跃迁幅上界（几何Floquet绝热性判据的核心中间量），Floquet-Keldysh非平衡格林函数可同时处理强场驱动和无序散射并逐谐波求得电流响应，Floquet准能级理论可给出任意时刻的谐波电流解析分量，强场下隧穿对象由裸带改为周期场修饰的准能带流形、回避交叉发生在Floquet边带之间并成为非绝热Landau-Zener隧穿通道（瞬时Floquet态理论可追踪非微扰区实时激发路径），结合边带间距、出现时序与寿命的复制带分析能够区分激光直接驱动和泵浦激子内禀振荡场产生的Floquet物理，全对角化Floquet能带理论可解释边带折叠、回避交叉隙与带隙重整化的能带结构来源（如黑磷赝自旋选择能带工程），而纳入光学Stark与Bloch-Siegert位移的Floquet哈密顿量（与半导体Bloch方程微扰解联用，给出强度依赖二阶极化率 |χyyy|² = |χint(1+αI)|²）进一步把非微扰光致能带重整与微扰参量极化统一到同一框架，表明弱场相干光-物质相互作用亦能重整晶体能带结构（激子共振附近SHG偏离二次方功率标度即为其表现），据此界定光谱学中'调制区'与'探测区'的过渡。
 
 ## 参数表
 
@@ -38,7 +38,7 @@ Floquet工程以周期光场将固体哈密顿量化为Floquet-Bloch准能级与
 
 ## 适用边界
 
-Floquet-Magnus与van Vleck静态有效哈密顿量通常限于高频非共振区，低频或共振区、Berry曲率热点及强场非绝热区须采用完整Floquet、Floquet-Keldysh非平衡格林函数或非绝热处理；Floquet基下绝热演化成立的定量前提是各时刻非绝热耦合⟨u_m|∂_t u_n⟩与准能隙之比足够小，一旦准能隙变小（如缀饰态回避交叉处）或耦合过大，以该比值给出的跃迁幅上界判据被突破、发生非绝热Landau-Zener隧穿，绝热Floquet描述随之失效，低场下的微扰缀饰图像（如Autler-Townes劈裂）不再适用，须改用瞬时Floquet态等非绝热描述；且金属中负实部介电函数使光场与自由电子屏蔽响应纠缠、场增强呈非局域性；Floquet-Keldysh虽可纳入强场和无序散射但仍以周期驱动为前提，Floquet-BdG光子扇区扩展给出的对称性加倍与奇频配对分类同样以周期驱动的Sambe框架为前提，边带归属也须联合边带间距、出现时序和寿命判断，尤其泵浦激子体系中若复制带间距对应激子振荡频率而非激光频率，就不能解释为激光直接驱动的Floquet边带，而moiré远程带收敛性、磁性体系SOC条件及有限脉冲寿命仍构成额外限制。
+Floquet-Magnus与van Vleck静态有效哈密顿量（含圆偏振光约化出的时间反演奇有效磁相互作用项及其打开的拓扑磁振子能隙，其成立同样以高频非共振展开收敛为前提）通常限于高频非共振区，低频或共振区、Berry曲率热点及强场非绝热区须采用完整Floquet、Floquet-Keldysh非平衡格林函数或非绝热处理；Floquet基下绝热演化成立的定量前提是各时刻非绝热耦合⟨u_m|∂_t u_n⟩与准能隙之比足够小，一旦准能隙变小（如缀饰态回避交叉处）或耦合过大，以该比值给出的跃迁幅上界判据被突破、发生非绝热Landau-Zener隧穿，绝热Floquet描述随之失效，低场微扰缀饰图像（如Autler-Townes劈裂）不再适用而须改用瞬时Floquet态等非绝热描述；金属中负实部介电函数使光场与自由电子屏蔽响应纠缠、场增强呈非局域性；Floquet-Keldysh与Floquet-BdG光子扇区扩展均以周期驱动的Sambe框架为前提，边带归属须联合边带间距、出现时序和寿命判断（泵浦激子体系中复制带间距对应激子振荡频率而非激光频率时不能解释为激光直接驱动的Floquet边带），moiré远程带收敛性、磁性体系SOC条件及有限脉冲寿命构成额外限制；且以谐波功率标度ξ=n划分微扰/强场区并非绝对界标——激子共振附近相干光学Stark与Bloch-Siegert带隙调制可在弱场微扰区使SHG偏离ξ=2的二次方标度、'非侵入探测'假设随之失效，须以强度依赖极化率|χyyy|²=|χint(1+αI)|²描述调制区与探测区之间的过渡。
 
 ## 代表作
 
@@ -53,10 +53,6 @@ Floquet-Magnus与van Vleck静态有效哈密顿量通常限于高频非共振区
 
 ## 证据日志
 
-- 2026-09-27｜r44｜回原文｜[paper:2025-2503.21698-anisotropic-light-tailored-rkky-interaction-in-two-dimension] Floquet 高频展开（Floquet-Magnus）：将圆偏振光严格映射为有效 Rashba 自旋轨道耦合项，实现无加热的等效哈密顿量重构。
-- 2026-09-27｜r44｜回原文｜[paper:2026-2602.20862-efficient-two-color-floquet-control-of-the-rkky-interaction] Floquet 非微扰能带工程：将周期驱动映射为等效静态哈密顿量，给出 Floquet 准能带及其重构费米面，作为 RKKY 调控的载体。
-- 2026-10-03｜r50｜仅简报｜[paper:2026-2609.16758-floquet-spin-antiferroelectric-phase-in-collinear-antiferrom] Floquet有效哈密顿量理论（高频Magnus展开）：解析给出周期驱动诱导的自旋依赖极化项及该相出现的对称性判据
-- 2026-10-03｜r50｜仅简报｜[paper:2026-2609.16758-floquet-spin-antiferroelectric-phase-in-collinear-antiferrom] 第一性原理Floquet计算（Floquet-DFT）：在单层MnPS3上定量证实自旋分辨面内极化可实现，并界定实验可及的光场参数窗口
 - 2026-10-03｜r52｜仅简报｜[paper:2024-2501.03798-build-up-and-dephasing-of-floquet-bloch-bands-on-subcycle-ti] Floquet-Bloch / Volkov 缀饰态理论分析：用于区分固体内的真实 Floquet 副带与真空中的激光辅助光发射旁带，并提取瞬态能隙与失相时间。
 - 2026-10-03｜r53｜仅简报｜[paper:2026-2604.05244-edge-universality-in-floquet-sideband-spectra] Floquet边带谱学：边带占据序列是实验可测的量，构成检验关联核结构与边沿统计的直接窗口。
 - 2026-10-04｜r56｜仅简报｜[paper:2024-1906.12135-low-frequency-and-moiré-floquet-engineering-a-review] Floquet-Magnus高频展开：作为基准方法给出光修饰能带的高频近似，并界定其适用边界。
@@ -83,6 +79,10 @@ Floquet-Magnus与van Vleck静态有效哈密顿量通常限于高频非共振区
 - 2026-10-24｜r89｜仅简报｜[paper:2026-2302.03918-geometric-floquet-condition-for-quantum-adiabaticity] Floquet基下的绝热微扰展开：非绝热耦合 ⟨u_m|∂_t u_n⟩ 与准能隙之比给出跃迁幅上界，是判据推导的核心中间量。
 - 2026-10-25｜r95｜仅简报｜[paper:2026-2606.31550-floquet-majorana-flat-bands-and-emergent-cooper-pair-symmetr] Floquet/Sambe空间周期驱动扩展：把BdG哈密顿量扩展到光子扇区，揭示了周期驱动使Cooper对关联流形精确加倍这一'对称性加倍'机制。
 - 2026-10-25｜r95｜仅简报｜[paper:2026-2606.31550-floquet-majorana-flat-bands-and-emergent-cooper-pair-symmetr] Floquet推广的Cooper对自旋-宇称-频率分类：在Sigrist-Ueda/Balian-Werthamer分类中增加Floquet频率宇称量子数，预言奇频-奇宇称-轨道单重态新配对通道。
+- 2026-10-30｜r102｜回原文｜[paper:2026-2504.06130-ultrafast-coherent-bandgap-modulation-probed-by-pa] 强场缀饰/Floquet型能带图像与非线性极化率模型耦合：把非微扰的光致能带重整与微扰展开的参量极化统一到同一框架，界定'调制区'与'探测区'的过渡。
+- 2026-10-30｜r102｜仅简报｜[paper:2023-2302.00604-pseudospin-selective-floquet-band-engineering-in-black-phosp] Floquet能带理论（全对角化）：解释边带折叠、避免交叉能隙与带隙重整化的能带结构来源
+- 2026-10-31｜r104｜仅简报｜[paper:2025-2505.31411-odd-parity-magnons] Floquet 高频展开：将圆偏振光约化为时间反演奇的有效磁相互作用项，给出分裂对光强与螺旋度的明确依赖。
+- 2026-11-01｜r110｜仅简报｜[paper:2026-2605.31411-odd-parity-magnons] 圆偏振光 Floquet 调控：作为非平衡手段破坏有效时间反演、打开拓扑磁振子能隙，提示光控磁振子拓扑的光学路径。
 
 <!-- /methods-settle:v1 -->
 
@@ -100,6 +100,7 @@ Floquet-Magnus与van Vleck静态有效哈密顿量通常限于高频非共振区
 - [[2503.04431]]
 - [[2503.21698]]
 - [[2504.00122]]
+- [[2504.06130]]
 - [[2505.19894]]
 - [[2506.02238]]
 - [[2507.03791]]
@@ -117,18 +118,21 @@ Floquet-Magnus与van Vleck静态有效哈密顿量通常限于高频非共振区
 - [[2609.06480]]
 - [[2609.17500]]
 - [[2609.28293]]
+- [[Berry]]
 - [[Berry曲率]]
 - [[Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）]]
 - [[Chern数]]
 - [[Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference]]
 - [[Floquet能带工程]]
 - [[Floquet边带]]
+- [[Lewenstein]]
 - [[Lewenstein模型]]
 - [[MnPS3]]
 - [[Observation of Floquet-induced gap in graphene]]
 - [[arpes]]
 - [[交变磁体]]
 - [[光致反常霍尔效应]]
+- [[半导体Bloch方程]]
 - [[双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化]]
 - [[反常霍尔效应]]
 - [[强场驱动]]

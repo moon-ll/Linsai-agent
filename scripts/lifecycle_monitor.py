@@ -1031,6 +1031,11 @@ def _persist_alerts(anomalies: List[Dict[str, Any]]) -> None:
             if key in open_by_key:
                 open_by_key[key]["last_seen"] = now
                 open_by_key[key]["count"] = int(open_by_key[key].get("count", 1)) + 1
+                # v7.2.87 修复（healthcheck 焦点②）：存量告警 message 同步刷新，
+                # 否则文案永久停留在首次出现时（旧处置建议误导操作）
+                new_msg = a.get("message", "")
+                if new_msg and new_msg != open_by_key[key].get("message"):
+                    open_by_key[key]["message"] = new_msg
             else:
                 alerts.append({
                     "key": key,
