@@ -58,3 +58,20 @@ related: ["EUV", "MOKE", "coherent-diffractive-imaging", "ferromagnetic-resonanc
 - [[铁磁共振]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：桌面级 HHG-EUV 光源的元素选择性高带宽铁磁共振谱学（反射式几何）
+
+**原理**：桌面级超快 HHG 光源出射 EUV 光子能量跨越多数磁性元素 M 吸收边，以元素选择性吸收边共振实现逐元素分辨的磁信号探测；射频频率梳微波激励与 EUV 脉冲内禀同步；反射式几何直接测量不透明硅衬底上超薄磁性合金与多层膜的磁动力学——突破传统微波 FMR 连续波带宽与 MOKE 无元素选择性的双重限制。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 连续波带宽 | 62 GHz（有望扩展至 100 GHz 或更高） | 主要发现与核心结论 |
+| 微波-EUV 同步定时抖动 | 1.1 ps 或更优 | 方法（Data & Method） |
+
+**适用边界**：摘要级（数值来自摘要原句经 arXiv 核实）；62→100 GHz 扩展路径与代价待验证；器件环境信噪比与定量自旋输运表征待系统评估；与 CDI/ptychography/全息术结合的实空间动力学成像为拓展方向。
+**代表作**：Element-specific and high-bandwidth ferromagnetic resonance spectroscopy with a coherent EUV source, arXiv:2402.00783 (2024)
+*方法卡回补 2026-11-01*

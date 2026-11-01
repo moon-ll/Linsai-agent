@@ -5,7 +5,7 @@ created: "2026-08-15T20:01:58Z"
 updated: "2026-10-31T05:35:26Z"
 tags: ["论文精读", "高次谐波", "XUV光谱学", "平面光栅谱仪", "transient-absorption", "固体HHG"]
 related: ["Active Control of Extreme Ultraviolet Photon Flux and Resolution with a Plane Ruled Reflection Grating Spectrometer that Measures Diverging High-Harmonics", "Fe/Ti M边吸收", "PLAN", "SNR-分辨率权衡", "Si3N4膜窗样品", "XUV transient absorption", "高次谐波发散角调控"]
-source_raw: "2026-260807441-active-control-of-extreme-ultraviolet-photon.md"
+source_raw: "2026-2608.07441-active-control-of-extreme-ultraviolet-photon-flux-.md"
 growth_stage: "growing"
 confidence: 0.7
 auto_grown: true

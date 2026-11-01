@@ -156,6 +156,7 @@ drafts（初稿）→ optimizing（优化中）→ pending_review（待校验）
   - **v6.9.87 不间断轮转（用户裁决）**：工作日 19 小时连续派发（memory/config/schedules/focus-slots.json 可改，删除即回退 4 时段模式），每完成一轮强制切换课题，防止单课题饿死队列。
   - **v6.8.1 微调度器增强**：失败任务自动重试（attempts < MAX_JOB_ATTEMPTS）、跨周轮转内容感知（`last_proposal_id` 校准）、系统看板文件（`memory/system-kanban.json`）同步任务进展、每轮优化完成后自动生成优化报告（`05_review/optimization-report-round-N.md`）。
   - **v6.8.1 任务系统集成**：微调度器与 task_manager 打通，每次执行后自动同步生命周期状态到任务系统。每个 optimizing proposal 的当前轮次自动创建/更新 task，支持 `backlog → active → completed` 状态流转。提供 `--sync-lifecycle-tasks` / `--sync-lifecycle-history` CLI 命令和 `POST /api/lifecycle/sync-tasks` / `sync-task-history` Web API。看板（`system-kanban.json`）增强 `task_sync` 字段，包含全局统计和映射数量。
+  - **v7.2.96-103 验收机器与数据代际**：`run_panel` 双层并发互斥（per-proposal 非阻塞 flock + `06_panel/claim.json` 在场声明 TTL 6h）；执行器可插拔（`memory/config/panel-executor.json`，engine=任务包发射器/hermes=托底）；`--adopt-engine` 标准收尾；`06_panel/acceptance-fix-record-*.md` 修复记录；决策包数据陈旧度闸门（monitor 末条早于课题 updated_at → reject_lean 降级 attention）；quality-review skill 第八节验收预判（引擎会话把关，人工采纳仍为法定节点）。
 - **对抗评审奖惩与监察（v6.7.6）**：
   - 每轮 checkpoint 拆为 critic → writer → monitor 三步骤，monitor 作为独立第三方 reviewer 做 meta-review。
   - `memory/agent-scores.json` 维护 writer/critic 全局奖惩分数（初始 100，上限 150，下限 0）。

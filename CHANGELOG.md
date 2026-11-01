@@ -1,5 +1,71 @@
 # 变更记录
 
+## v7.2.104 - 2026-11-01 清单收尾轮：raw 重复合并 48 组 + 误入文件搬迁 30 + 决策包全量刷新 + E3 守卫脚本
+
+> 用户指令「完成清单所有内容」——上一轮挂起的全部可代办事项落地（法定采纳/激活节点仍留人工）。
+
+### R1 raw 重复合并（C2 执行段）
+
+- 48 组同论文重复：正名（含点号）优先、内容富者胜出，48 个变体文件移入
+  `knowledge/trash/raw-dedup-20261101/`（可恢复）；**wiki 侧 source_raw 溯源链同步修复 47 处**
+  （变体文件名 → 正名，蒸馏 pending 计数随之自然下降）；6 组同 ID 异题保留待人工分辨
+- 台账：memory/raw-dedup-ledger-20261101.json
+
+### R2 误入文件搬迁（C3 执行段）
+
+- 32 个误入 concepts/ 的工作文件：**30 个搬迁**至 `knowledge/trash/misplaced-concepts-20261101/`
+  （6 个带反向引用者台账记录）；**PLAN/README 保留原地**（元索引文件，[[PLAN]]×162 链接引用，
+  移动破坏面大）——台账 memory/misplaced-relocation-ledger-20261101.json
+
+### R3 C4 收尾
+
+- people/reviews 全量分级（memory/domain-audit-people-reviews-20261101.json）：
+  people 61 页 = 自动创建空作者占位页（入富化清单低优，随深读自然富化）；
+  reviews 46 页 = 简报管线占位壳（事后补写无意义，保留现状并注记查当日输入）
+
+### R4 决策包全量刷新
+
+- 8 课题 review-dossier 以 v7.2.103 陈旧度闸门重生成（后台逐个执行）——
+  人工验收会话将看到含数据代际说明的现行判定
+
+### R6 E3 口径-引用完整性守卫（新脚本）
+
+- `scripts/check_params_ref_integrity.py`：扫描活跃课题 params.json 键/canonical 中的
+  `[N]` 编号与 references.md 实际条目对照，报告悬空编号（只读报告）
+- **实机战果**：抓到 B5 漏网的第二处悬空（attosecond 文献检索截止口径→[48]，裁并后
+  约束失效）并修复；自检含正反夹具；全库终态 **悬空 0**
+
+### R7 蒸馏接力裁决
+
+- 消费者持续活跃（26→21、22:10 仍在写），引擎不接力（与 C6 同裁决）
+
+### 顺手：ssh-weyl 双目录残留清除
+
+- optimizing/general-ssh-weyl-20260920 残留目录（状态机=pending_review）移入 trash
+  （2 文件），消除 pack 双生成与阶段扫描重复计数
+
+### 补充完成（同轮后半程）
+
+- **B4 stall 测试隔离化**：test_stall_classify 两个注入函数（_inject_wip_window /
+  _inject_queue_with_n_items）从「写真实 memory/lifecycle-focus.json」改为
+  临时目录注入 + patch lm.PROJECT_ROOT，真实文件零接触——今日偶发竞态红根治，
+  14/14 全绿
+- **F2 双仓对账脚本**：`scripts/check_dual_repo_sync.py`（NSFC 仓库定位
+  hermes_workspace/.../2026_NSFG_strongfield_ultrafast；实机对账：NSFC 仓 clean
+  0.4d、CoPilot 镜像 58 页健康、工作区 158 未提交待本版收编）
+- **G2 docs 同步**：ARCHITECTURE.md 生命周期节追加 v7.2.96-103 验收机器与数据
+  代际；PROJECT-STRUCTURE.md memory 注记预判/清单/台账产物
+- **R4 完成**：8 课题决策包全量刷新（陈旧度闸门生效：houston reject→attention，
+  key-transient approve_lean）
+- **顺手**：ssh-weyl optimizing/ 残留目录清除（状态机已 pending_review，
+  2 文件入 trash，消除 pack 双生成）
+
+### 验证
+
+- check_params_ref_integrity 自检通过 + 全库悬空 0；重复对复扫 0；搬迁复核残留 0；
+  stall 隔离后 14/14；决策包刷新 8/8；全量回归见下（本版提交前执行）
+
+
 ## v7.2.103 - 2026-11-01 全清单执行轮：验收预检 + 蒸馏污染治理 + 陈旧度闸门 + 知识库三清单一览
 
 > 用户指令「对照清单，自主完成所有任务，并自行进行验证」——机会清单 P0/P1/P2 全量落地。

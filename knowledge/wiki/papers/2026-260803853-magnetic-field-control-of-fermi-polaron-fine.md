@@ -5,7 +5,7 @@ created: "2026-08-15T19:58:09Z"
 updated: "2026-10-27T18:56:02Z"
 tags: ["费米极化子", "能谷电子学", "二维半导体", "赝磁场", "塞曼分裂", "理论论文", "圆二色性"]
 related: ["Stokes参量", "trion", "单层TMD", "圆二色性", "应变工程", "强场超快", "磁场调控应变单层半导体中费米极化子精细结构与偏振——Iakovlev 2026 精读笔记", "能谷极化", "能谷电子学", "谷极化", "费米极化子", "赝磁场"]
-source_raw: "2026-260803853-magnetic-field-control-of-fermi-polaron-fine.md"
+source_raw: "2026-2608.03853-magnetic-field-control-of-fermi-polaron-fine-struc.md"
 growth_stage: "growing"
 confidence: 0.7
 auto_grown: true

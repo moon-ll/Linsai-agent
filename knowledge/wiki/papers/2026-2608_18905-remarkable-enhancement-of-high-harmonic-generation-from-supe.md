@@ -5,7 +5,7 @@ created: "2026-08-29T10:19:29Z"
 updated: "2026-11-01T04:55:12Z"
 tags: []
 related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "Han", "固体高次谐波", "固体高次谐波产生", "拓扑绝缘体", "瞬态吸收光谱", "高次谐波产生"]
-source_raw: "2026-2608.18905-remarkable-enhancement-of-high-harmonic-generation-from-supe.md"
+source_raw: "2026-2608.18905-remarkable-enhancement-of-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
 auto_grown: true

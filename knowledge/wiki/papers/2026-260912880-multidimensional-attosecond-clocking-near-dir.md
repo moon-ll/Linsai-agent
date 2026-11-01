@@ -5,7 +5,7 @@ created: "2026-09-26T10:51:33Z"
 updated: "2026-10-27T12:48:05Z"
 tags: []
 related: ["2026-2609_12880-multidimensional-attosecond-clocking-near-dirac-co", "Multidimensional attosecond clocking near Dirac cones in graphite", "亚周期电子动力学", "固体高次谐波", "强关联体系", "强场超快", "拓扑绝缘体"]
-source_raw: "2026-260912880-multidimensional-attosecond-clocking-near-dir.md"
+source_raw: "2026-2609.12880-multidimensional-attosecond-clocking-near-dirac-co.md"
 growth_stage: "seedling"
 confidence: 0.5
 auto_grown: true

@@ -5,7 +5,7 @@ created: "2026-08-29T14:15:52Z"
 updated: "2026-10-27T18:55:43Z"
 tags: []
 related: ["2026-2606_04219-breaking-the-width-scaling-limit-in-high-performan", "强场超快", "强场驱动", "拓扑边缘态", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "量子输运", "阿秒科学", "非线性光学"]
-source_raw: "2026-260604219-breaking-the-width-scaling-limit-in-high-perf.md"
+source_raw: "2026-2606.04219-breaking-the-width-scaling-limit-in-high-performan.md"
 growth_stage: "seedling"
 confidence: 0.5
 auto_grown: true

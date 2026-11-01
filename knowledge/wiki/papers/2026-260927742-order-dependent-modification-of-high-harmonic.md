@@ -5,7 +5,7 @@ created: "2026-10-04T10:52:53Z"
 updated: "2026-11-01T04:55:12Z"
 tags: ["固体HHG", "开放量子系统", "Lindblad主方程", "Lamb移位", "量子耗散", "阶数依赖效应", "阿秒光谱学", "Lindblad方程", "Lamb位移", "attosecond光谱", "环境耦合", "deepxiv-论文库", "深度解析"]
 related: ["Berry", "Berry 曲率", "Han", "Order-Dependent Modification of HHG by Quantum Dissipation and Lamb Shift", "Order-Dependent Modification of High-Harmonic Generation by Quantum Dissipation and Lamb Shift", "TDDFT", "Wang", "pump-probe", "固体高次谐波", "多体环境耦合", "强场超快", "强场超快光学", "相干控制", "量子耗散与退相干", "量子输运", "高次谐波产生"]
-source_raw: "2026-260927742-order-dependent-modification-of-high-harmonic.md"
+source_raw: "2026-2609.27742-order-dependent-modification-of-high-harmonic-gene.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"

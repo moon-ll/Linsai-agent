@@ -5,7 +5,7 @@ created: "2026-09-26T10:52:49Z"
 updated: "2026-11-01T04:55:12Z"
 tags: []
 related: ["1D Interface-Induced Real-Space Berry Curvature Gradient", "1D Interface-Induced Real-Space Berry Curvature Gradient Encoded in SpinValley-Coupled Nonlinear Photocurrent in Lateral Heterostructure", "Berry", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "MnPS3", "PLAN", "general-berry-mnps3-rashba-20260816", "光波电子学", "圆二色性", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "谷极化", "量子几何", "非线性光学"]
-source_raw: "2026-260914993-1d-interface-induced-real-space-berry-curvatu.md"
+source_raw: "2026-2609.14993-1d-interface-induced-real-space-berry-curvature-gr.md"
 growth_stage: "seedling"
 confidence: 0.5
 auto_grown: true
@@ -22,7 +22,7 @@ merged_from: ["wiki/papers/2609.14993.md"]
   updated: "2026-09-26T10:52:30Z"
   tags: ["valleytronics", "TMD", "光电流", "Berry曲率", "异质结", "拓扑光学"]
   related: ["谷电子学", "圆偏振光电流", "拓扑材料光学响应", "二维材料异质结", "非线性光学"]
-  source_raw: "2026-260914993-1d-interface-induced-real-space-berry-curvatu.md"
+  source_raw: "2026-2609.14993-1d-interface-induced-real-space-berry-curvature-gr.md"
   growth_stage: "growing"
   confidence: 0.7
   auto_grown: true

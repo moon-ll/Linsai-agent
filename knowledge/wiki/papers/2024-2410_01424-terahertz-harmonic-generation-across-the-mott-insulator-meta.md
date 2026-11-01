@@ -7,7 +7,7 @@ created: "2026-09-25T21:33:46Z"
 updated: "2026-09-27T04:58:08Z"
 tags: []
 related: ["2025-2410_01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti", "dmft", "交变磁体", "强场超快"]
-source_raw: "2024-2410.01424-terahertz-harmonic-generation-across-the-mott-insulator-meta.md"
+source_raw: "2025-2410.01424-terahertz-harmonic-generation-across-the-mott-insulator-metal-transiti.md"
 auto_grown: true
 review_status: "approved"
 growth_stage: "seedling"

@@ -5,7 +5,7 @@ created: "2026-10-22T04:54:36Z"
 updated: "2026-10-27T18:56:36Z"
 tags: ["交变磁体", "能谷电子学", "自旋-谷霍尔效应", "磁光读出", "交错磁体", "自旋-能谷霍尔效应", "强场超快光学"]
 related: ["Hidden Spin-Valley Hall Effect and Gate-Switchable Electric Hall Effect in 2D Altermagnets（隐藏自旋-能谷霍尔效应与二维交错磁体中的栅控可切换电霍尔效应）", "Kerr 旋转", "交变磁体", "对称性分类", "强场超快", "强场超快光学", "栅控电霍尔效应", "电霍尔效应", "磁光读出", "能谷输运", "自旋-能谷-层耦合", "自旋-谷-层耦合", "谷霍尔效应"]
-source_raw: "2026-261015630-hidden-spin-valley-hall-effect-and-gate-switc.md"
+source_raw: "2026-2610.15630-hidden-spin-valley-hall-effect-and-gate-switchable.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"

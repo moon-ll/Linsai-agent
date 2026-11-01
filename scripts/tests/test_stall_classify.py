@@ -329,6 +329,7 @@ def test_order_parameter_real_case():
 
 
 _QUEUE_BACKUP = None
+_FOCUS_TMPDIR = None
 
 
 def _pin_chain_age(hours):
@@ -425,22 +426,24 @@ def _inject_wip_window(n_window: int, n_full: int, pid, full_pos: int):
     解析必须以 `queue_full` 为准，否则窗口外候补课题会被判 blocked
     （真停滞）——见 v7.2.70 修复。
     """
-    global _QUEUE_BACKUP
-    from pathlib import Path as P
-    from common import load_json, save_json
+    global _QUEUE_BACKUP, _FOCUS_TMPDIR
+    import tempfile
+    from common import save_json
 
-    focus_path = P(__file__).resolve().parent.parent.parent / "memory" / "lifecycle-focus.json"
-    if not focus_path.exists():
-        return
-
-    focus = load_json(focus_path, default={})
-    _QUEUE_BACKUP = dict(focus)
+    # v7.2.104 隔离化：此前直接写真实 memory/lifecycle-focus.json（写-读窗口
+    # 与并行写入者竞态，全量回归偶发"应读到 queue_full 中的位置 4: -1"）。
+    # 改为临时目录注入 + patch lm.PROJECT_ROOT——真实文件零接触。
+    _FOCUS_TMPDIR = tempfile.mkdtemp(prefix="linsai_stall_focus_")
+    focus_dir = Path(_FOCUS_TMPDIR) / "memory"
+    focus_dir.mkdir(parents=True, exist_ok=True)
+    focus_path = focus_dir / "lifecycle-focus.json"
+    _QUEUE_BACKUP = lm.PROJECT_ROOT
     full = [f"filler-full-{i}" for i in range(n_full)]
     if 0 <= full_pos < n_full:
         full[full_pos] = pid
-    focus["queue_full"] = full
-    focus["queue"] = full[:n_window]
+    focus = {"queue_full": full, "queue": full[:n_window]}
     save_json(focus_path, focus)
+    lm.PROJECT_ROOT = Path(_FOCUS_TMPDIR)
 
 
 def test_wip_window_candidate_not_blocked():
@@ -493,33 +496,34 @@ def _inject_queue_with_n_items(n, pid, pos):
     `queue_full` 会让注入的 pid 查不到位置 → 误判 blocked。
     （与 v68 BUG-25 同族的「夹具未跟随生产形态漂移」。）
     """
-    global _QUEUE_BACKUP
-    from pathlib import Path as P
-    from common import load_json, save_json
+    global _QUEUE_BACKUP, _FOCUS_TMPDIR
+    import tempfile
+    from common import save_json
 
-    focus_path = P(__file__).resolve().parent.parent.parent / "memory" / "lifecycle-focus.json"
-    if not focus_path.exists():
-        return
-
-    focus = load_json(focus_path, default={})
-    _QUEUE_BACKUP = dict(focus)
+    # v7.2.104 隔离化（与 _inject_wip_window 同改）：临时目录 + patch lm.PROJECT_ROOT
+    _FOCUS_TMPDIR = tempfile.mkdtemp(prefix="linsai_stall_focus_")
+    focus_dir = Path(_FOCUS_TMPDIR) / "memory"
+    focus_dir.mkdir(parents=True, exist_ok=True)
+    focus_path = focus_dir / "lifecycle-focus.json"
+    _QUEUE_BACKUP = lm.PROJECT_ROOT
     new_queue = [f"filler-{i}" for i in range(n)]
     if 0 <= pos < n:
         new_queue[pos] = pid
-    focus["queue"] = new_queue
-    focus["queue_full"] = list(new_queue)
+    focus = {"queue": new_queue, "queue_full": list(new_queue)}
     save_json(focus_path, focus)
+    lm.PROJECT_ROOT = Path(_FOCUS_TMPDIR)
 
 
 def _restore_queue():
-    global _QUEUE_BACKUP
-    if _QUEUE_BACKUP is None:
-        return
-    from pathlib import Path as P
-    from common import save_json
-    focus_path = P(__file__).resolve().parent.parent.parent / "memory" / "lifecycle-focus.json"
-    save_json(focus_path, _QUEUE_BACKUP)
-    _QUEUE_BACKUP = None
+    global _QUEUE_BACKUP, _FOCUS_TMPDIR
+    # v7.2.104 隔离化：还原 lm.PROJECT_ROOT 并清理临时目录（真实文件零接触）
+    if _QUEUE_BACKUP is not None:
+        lm.PROJECT_ROOT = _QUEUE_BACKUP
+        _QUEUE_BACKUP = None
+    if _FOCUS_TMPDIR:
+        import shutil
+        shutil.rmtree(_FOCUS_TMPDIR, ignore_errors=True)
+        _FOCUS_TMPDIR = None
 
 
 def main():

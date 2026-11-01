@@ -5,7 +5,7 @@ created: "2026-10-04T12:02:39Z"
 updated: "2026-11-01T04:55:12Z"
 tags: ["阿秒科学", "自由电子激光", "X射线", "高峰值功率", "European XFEL", "强场超快", "阿秒脉冲"]
 related: ["FEL中产生10 TW阿秒X射线脉冲", "FROG", "X射线非线性光学", "attosecond pulse generation", "bunch compression", "free-electron laser", "nonlinear X-ray science", "peak current", "pump-probe", "pump-probe at attosecond resolution", "strong-field ultrafast optics", "强场物理", "强场超快", "强场超快光学", "波荡器", "相位匹配", "自由电子激光", "阿秒科学", "非线性光学", "高次谐波产生"]
-source_raw: "2026-260931534-generation-of-10-tw-attosecond-x-ray-pulses-i.md"
+source_raw: "2026-2609.31534-generation-of-10-tw-attosecond-x-ray-pulses-in-a-f.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"

@@ -5,7 +5,7 @@ created: "2026-09-26T04:51:31Z"
 updated: "2026-10-27T18:55:27Z"
 tags: []
 related: ["2026-2507_06805-wireless-energy-transfer-beamforming-optimization-", "强场驱动", "量子几何"]
-source_raw: "2025-250706805-wireless-energy-transfer-beamforming-optimiza.md"
+source_raw: "2026-2507.06805-wireless-energy-transfer-beamforming-optimization-.md"
 growth_stage: "seedling"
 confidence: 0.5
 auto_grown: true

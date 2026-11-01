@@ -26,6 +26,9 @@ LinSai-CoPilot/
 │   ├── human-queue.json       # 待人工队列（验收/立项/负反馈聚合）
 │   ├── prompt-suggestions.json # prompt 优化建议
 │   └── ...                    # 完整清单见 memory/README.md
+│   ├── engine-prejudge-*.md / acceptance-preflight-*.md   # 引擎验收预判与预检（v7.2.98+）
+│   ├── *-worklist.json / *-ledger-*.json                  # ZCode 消费清单与处置台账（raw 去重/误入搬迁/域审计）
+│   ├── fix-failure-patterns-*.md / retrospective-prep-*.md # prompt 优化与周复盘数据源
 │
 ├── tasks/                     # 工作项与项目管理（active/backlog/completed，gitignore）
 ├── references/                # 用户提供的参考资料（默认只读）

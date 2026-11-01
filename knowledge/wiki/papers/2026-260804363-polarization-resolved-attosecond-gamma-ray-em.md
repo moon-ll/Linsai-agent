@@ -5,7 +5,7 @@ created: "2026-08-29T18:12:41Z"
 updated: "2026-10-31T13:01:34Z"
 tags: []
 related: ["2026-2608_04363-polarization-resolved-attosecond-gamma-ray-emissio", "Han", "RABBIT", "RABBITT", "pump-probe", "强场电离", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学", "阿秒脉冲串", "高次谐波产生"]
-source_raw: "2026-260804363-polarization-resolved-attosecond-gamma-ray-em.md"
+source_raw: "2026-2608.04363-polarization-resolved-attosecond-gamma-ray-emissio.md"
 growth_stage: "seedling"
 confidence: 0.5
 auto_grown: true

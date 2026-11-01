@@ -5,7 +5,7 @@ created: "2026-09-26T10:52:20Z"
 updated: "2026-11-01T04:55:12Z"
 tags: []
 related: ["Berry", "Han", "MnPS3", "Momentum microscopy of ultrafast electron emission from a strongly driven optical nanoantenna", "general-berry-mnps3-rashba-20260816", "光波电子学", "强场超快", "强场驱动"]
-source_raw: "2026-260913354-momentum-microscopy-of-ultrafast-electron-emi.md"
+source_raw: "2026-2609.13354-momentum-microscopy-of-ultrafast-electron-emission.md"
 growth_stage: "seedling"
 confidence: 0.5
 auto_grown: true
@@ -22,7 +22,7 @@ merged_from: ["wiki/papers/2609.13354.md"]
   updated: "2026-09-26T10:51:44Z"
   tags: ["强场物理", "光电子发射", "纳米天线", "光波电子学", "超快光谱"]
   related: ["强场隧穿电离", "纳米局域场增强", "PEEM", "petahertz电子学", "少周期激光"]
-  source_raw: "2026-260913354-momentum-microscopy-of-ultrafast-electron-emi.md"
+  source_raw: "2026-2609.13354-momentum-microscopy-of-ultrafast-electron-emission.md"
   growth_stage: "growing"
   confidence: 0.7
   auto_grown: true
