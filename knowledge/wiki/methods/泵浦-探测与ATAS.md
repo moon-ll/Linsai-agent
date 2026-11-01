@@ -2,9 +2,9 @@
 title: "泵浦-探测与ATAS"
 type: "methods"
 created: "2026-10-31T11:38:10Z"
-updated: "2026-11-01T10:00:00Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["相干声子", "量子拍读出"]
+related: ["B-spline_TDDFT_计算场自由_EWS_时延", "TDDFT", "相干声子", "量子拍读出", "阿秒时钟", "阿秒瞬态吸收"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -39,6 +39,10 @@ source_type: "briefing"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[B-spline_TDDFT_计算场自由_EWS_时延]]
+- [[TDDFT]]
 - [[相干声子]]
 - [[量子拍读出]]
+- [[阿秒时钟]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

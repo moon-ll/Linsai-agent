@@ -2,9 +2,9 @@
 title: "2026-2608_24984-high-harmonic-fingerprints-of-sharp-spin-twists-in-a-chiral"
 type: "papers"
 created: "2026-08-29T10:50:59Z"
-updated: "2026-10-24T11:01:38Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["2608.24984", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "贝里相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.24984", "Berry", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "贝里相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.24984-high-harmonic-fingerprints-of-sharp-spin-twists-in-a-chiral.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -275,12 +275,14 @@ Skyrmion crystal 结合了 CSL 的 hopping 调制通道和标量手性态的 Ber
 ## 关联概念
 
 - [[2608.24984]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[贝里相位]]

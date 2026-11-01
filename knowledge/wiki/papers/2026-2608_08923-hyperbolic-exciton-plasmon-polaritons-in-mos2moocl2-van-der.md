@@ -2,9 +2,9 @@
 title: "Hyperbolic exciton-plasmon polaritons in MoS2/MoOCl2 van der Waals heterostructures"
 type: "papers"
 created: "2026-09-30T18:53:06Z"
-updated: "2026-10-25T19:04:43Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["极化子", "范德华异质结", "MoS2", "MoOCl2", "双曲色散", "强耦合"]
-related: ["arpes", "反交叉", "强场泵浦-探测", "强场超快", "强场驱动", "激子-等离子体强耦合", "范德华异质结", "面内波矢调控"]
+related: ["arpes", "反交叉", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "激子-等离子体强耦合", "范德华异质结", "面内波矢调控"]
 source_raw: "2026-2608.08923-hyperbolic-exciton-plasmon-polaritons-in-mos2moocl2-van-der.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -78,6 +78,7 @@ review_status: "pending"
 - [[反交叉]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[激子-等离子体强耦合]]
 - [[范德华异质结]]

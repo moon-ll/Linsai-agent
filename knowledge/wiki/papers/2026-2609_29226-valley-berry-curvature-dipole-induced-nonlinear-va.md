@@ -2,9 +2,9 @@
 title: "能谷贝里曲率偶极矩诱导的非线性能谷霍尔效应"
 type: "papers"
 created: "2026-10-05T04:53:07Z"
-updated: "2026-10-30T04:55:44Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["能谷电子学", "贝里曲率偶极矩", "非线性霍尔效应", "对称性分析", "第一性原理", "层状材料", "deepxiv-论文库", "深度解析", "Berry曲率偶极", "层群分类"]
-related: ["2504.06130", "2608.16020", "Berry curvature dipole", "Berry 曲率", "Floquet工程", "Valley Berry Curvature Dipole Induced Nonlinear Valley Hall Effect", "Valley Berry curvature dipole induced nonlinear valley Hall effect", "arpes", "pump-probe", "time-reversal symmetry", "valley Hall effect", "valley-HHG圆二色性", "交变磁体", "光致贝里曲率", "圆二色性", "强场超快", "强场超快光学", "时间反演不变能谷", "相干声子", "能谷分辨非线性响应", "能谷电子学", "能谷霍尔效应", "谷霍尔效应", "贝里曲率偶极矩(BCD)", "量子几何", "非线性光学", "非线性霍尔效应", "高次谐波产生"]
+related: ["2504.06130", "2608.16020", "Berry", "Berry curvature dipole", "Berry 曲率", "Floquet工程", "Han", "Valley Berry Curvature Dipole Induced Nonlinear Valley Hall Effect", "Valley Berry curvature dipole induced nonlinear valley Hall effect", "Yan", "arpes", "pump-probe", "time-reversal symmetry", "valley Hall effect", "valley-HHG圆二色性", "交变磁体", "光致贝里曲率", "圆二色性", "强场超快", "强场超快光学", "时间反演不变能谷", "相干声子", "能谷分辨非线性响应", "能谷电子学", "能谷霍尔效应", "谷霍尔效应", "贝里曲率偶极矩(BCD)", "量子几何", "非线性光学", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.29226-valley-berry-curvature-dipole-induced-nonlinear-va.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -201,11 +201,14 @@ agent 打 5 分的判断 (DC 输运, 无光场) 在字面上正确, 但低估了
 
 - [[2504.06130]]
 - [[2608.16020]]
+- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
 - [[Floquet工程]]
+- [[Han]]
 - [[Valley Berry Curvature Dipole Induced Nonlinear Valley Hall Effect]]
 - [[Valley Berry curvature dipole induced nonlinear valley Hall effect]]
+- [[Yan]]
 - [[arpes]]
 - [[pump-probe]]
 - [[time-reversal symmetry]]
@@ -227,4 +230,5 @@ agent 打 5 分的判断 (DC 输运, 无光场) 在字面上正确, 但低估了
 - [[非线性光学]]
 - [[非线性霍尔效应]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

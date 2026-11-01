@@ -2,9 +2,9 @@
 title: "2026-2608_16027-sub-cycle-metrology-of-bright-quantum-light"
 type: "papers"
 created: "2026-08-29T13:48:14Z"
-updated: "2026-10-26T10:59:08Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
-related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2410.15503", "Corkum", "Sub-cycle metrology of bright quantum light", "bright squeezed vacuum", "亮压缩真空", "压缩态", "压缩真空态", "固体高次谐波", "固体高次谐波产生", "强场电离", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "载波包络相位", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生"]
+related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2410.15503", "Berry", "Corkum", "Han", "Heide", "Stammer", "Sub-cycle metrology of bright quantum light", "Vampa", "bright squeezed vacuum", "亮压缩真空", "压缩态", "压缩真空态", "固体高次谐波", "固体高次谐波产生", "强场电离", "强场超快", "强场超快光学", "强场驱动", "明亮压缩真空", "相位匹配", "载波包络相位", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2608.16027-sub-cycle-metrology-of-bright-quantum-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,8 +128,13 @@ Gap: 量子光学的测量协议返回周期平均信息 — 场量子化发生�
 
 - [[2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon]]
 - [[2410.15503]]
+- [[Berry]]
 - [[Corkum]]
+- [[Han]]
+- [[Heide]]
+- [[Stammer]]
 - [[Sub-cycle metrology of bright quantum light]]
+- [[Vampa]]
 - [[bright squeezed vacuum]]
 - [[亮压缩真空]]
 - [[压缩态]]
@@ -138,6 +143,7 @@ Gap: 量子光学的测量协议返回周期平均信息 — 场量子化发生�
 - [[固体高次谐波产生]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[明亮压缩真空]]
 - [[相位匹配]]

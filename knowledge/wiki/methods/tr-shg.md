@@ -2,9 +2,9 @@
 title: "时间分辨二次谐波产生（TR-SHG）"
 type: "methods"
 created: "2026-10-09T16:48:26Z"
-updated: "2026-10-31T11:38:08Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: ["二次谐波产生", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2510_16546-high-harmonic-generation-light-source-with-polariz", "2608.13548", "arXivID", "二次谐波产生", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -54,6 +54,9 @@ TR-SHG 采用泵浦–探测构型，通过对称性敏感的二阶非线性光�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2026-2510_16546-high-harmonic-generation-light-source-with-polariz]]
+- [[2608.13548]]
+- [[arXivID]]
 - [[二次谐波产生]]
 - [[非线性光学]]
 - [[高次谐波产生]]

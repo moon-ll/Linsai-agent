@@ -2,9 +2,9 @@
 title: "2026-2608_13265-topological-superconductors-in-doubly-coupled-nanowires-with"
 type: "papers"
 created: "2026-08-29T12:34:30Z"
-updated: "2026-10-26T10:59:06Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["Berry 曲率", "强场超快", "强场驱动", "有限尺寸效应", "自旋劈裂", "量子几何", "量子度规", "非线性光学"]
+related: ["Berry", "Berry 曲率", "强场超快", "强场超快光学", "强场驱动", "有限尺寸效应", "自旋劈裂", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2608.13265-topological-superconductors-in-doubly-coupled-nanowires-with.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,8 +105,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[有限尺寸效应]]
 - [[自旋劈裂]]

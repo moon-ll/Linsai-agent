@@ -2,9 +2,9 @@
 title: "2026-2608_04151-valley-polarization-of-moiré-interlayer-exciton-co"
 type: "papers"
 created: "2026-08-29T13:35:37Z"
-updated: "2026-10-27T18:56:15Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学/摩尔超晶格多体物理"]
-related: ["2026-260804151-valley-polarization-of-moire-interlayer-excit", "Valley polarization of moire interlayer exciton complexes driven by many-body interactions", "pump-probe", "压缩态", "强场电离", "强场超快", "强场驱动", "时间反演对称性破缺", "能谷电子学", "谷极化", "量子几何", "阿秒瞬态吸收"]
+related: ["2026-260804151-valley-polarization-of-moire-interlayer-excit", "Berry", "Valley polarization of moire interlayer exciton complexes driven by many-body interactions", "pump-probe", "压缩态", "强场电离", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "能谷电子学", "谷极化", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2026-2608.04151-valley-polarization-of-moiré-interlayer-exciton-co.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -296,11 +296,13 @@ Gap: 此前时间积分测量报道关联电荷相中 IX 圆偏振度下降, 归
 ## 关联概念
 
 - [[2026-260804151-valley-polarization-of-moire-interlayer-excit]]
+- [[Berry]]
 - [[Valley polarization of moire interlayer exciton complexes driven by many-body interactions]]
 - [[pump-probe]]
 - [[压缩态]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[时间反演对称性破缺]]
 - [[能谷电子学]]

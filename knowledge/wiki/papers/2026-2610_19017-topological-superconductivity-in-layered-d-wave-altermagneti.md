@@ -2,9 +2,9 @@
 title: "多层 d 波交错磁金属中的拓扑超导"
 type: "papers"
 created: "2026-10-27T18:54:19Z"
-updated: "2026-10-29T10:55:25Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["拓扑超导", "交错磁体", "Majorana模式", "Rashba自旋轨道耦合", "强场超快光学"]
-related: ["2610.19017", "CrSb", "Floquet拓扑相", "MnPS3", "d波交错磁金属", "二阶拓扑角模", "奇宇称螺旋p波配对", "层间耦合", "强场超快", "有限尺寸效应", "混合阶拓扑超导", "自旋劈裂"]
+related: ["2610.19017", "Berry", "CrSb", "Floquet拓扑相", "MnPS3", "d波交错磁金属", "二阶拓扑角模", "奇宇称螺旋p波配对", "层间耦合", "强场超快", "强场超快光学", "有限尺寸效应", "混合阶拓扑超导", "自旋劈裂"]
 source_raw: "2026-2610.19017-topological-superconductivity-in-layered-d-wave-altermagneti.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -149,6 +149,7 @@ merged_from: ["wiki/papers/2610.19017.md"]
 ## 关联概念
 
 - [[2610.19017]]
+- [[Berry]]
 - [[CrSb]]
 - [[Floquet拓扑相]]
 - [[MnPS3]]
@@ -157,6 +158,7 @@ merged_from: ["wiki/papers/2610.19017.md"]
 - [[奇宇称螺旋p波配对]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[有限尺寸效应]]
 - [[混合阶拓扑超导]]
 - [[自旋劈裂]]

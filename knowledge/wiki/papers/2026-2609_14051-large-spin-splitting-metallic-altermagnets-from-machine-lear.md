@@ -2,9 +2,9 @@
 title: "大自旋分裂金属反铁磁体：机器学习设计规则的启示"
 type: "papers"
 created: "2026-10-17T04:54:31Z"
-updated: "2026-10-26T10:59:13Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["反铁磁体", "Heusler化合物", "高通量DFT", "可解释ML", "强场超快", "自旋电子学"]
-related: ["CrSb", "arpes", "d波反铁磁", "可解释梯度提升", "四方Heusler", "强场泵浦-探测", "强场自旋动力学", "强场超快", "时间分辨ARPES", "泵浦-探测光谱", "自旋劈裂"]
+related: ["CrSb", "arpes", "d波反铁磁", "可解释梯度提升", "四方Heusler", "强场泵浦-探测", "强场自旋动力学", "强场超快", "强场超快光学", "时间分辨ARPES", "泵浦-探测光谱", "自旋劈裂"]
 source_raw: "2026-2609.14051-large-spin-splitting-metallic-altermagnets-from-machine-lear.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,6 +75,7 @@ review_status: "pending"
 - [[强场泵浦-探测]]
 - [[强场自旋动力学]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[时间分辨ARPES]]
 - [[泵浦-探测光谱]]
 - [[自旋劈裂]]

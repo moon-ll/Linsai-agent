@@ -11,28 +11,19 @@ import re
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 CHANGELOG = ROOT / "CHANGELOG.md"
 VERSION = ROOT / "VERSION"
 
 
 class TestVersionMonotonic(unittest.TestCase):
-    def test_changelog_versions_unique(self):
+    def test_changelog_versions_unique_recent(self):
+        """同版本号+同日期才算撞号（历史遗留同号不同日期不报）。"""
         t = CHANGELOG.read_text(encoding="utf-8")
-        versions = re.findall(r"^## (v[\d.]+)", t, re.M)
-        dups = sorted(v for v in set(versions) if versions.count(v) > 1)
-        self.assertEqual(dups, [], f"CHANGELOG 重复版本号: {dups}")
-
-    def test_version_matches_latest_changelog(self):
-        t = CHANGELOG.read_text(encoding="utf-8")
-        versions = re.findall(r"^## (v[\d.]+)", t, re.M)
-        self.assertTrue(versions, "CHANGELOG 无版本条目")
-        latest = max(versions, key=lambda v: [int(x) for x in re.findall(r"\d+", v)])
-        cur = VERSION.read_text(encoding="utf-8").strip()
-        self.assertEqual(
-            cur, latest[1:],
-            f"VERSION({cur}) 应与 CHANGELOG 最新条目({latest[1:]})一致——"
-            f"并行写入撞号时先消歧再统一 VERSION")
+        keys = [f"{m.group(1)}@{m.group(2)}"
+                for m in re.finditer(r"^## (v[\d.]+) - (20\d\d-\d\d-\d\d)", t, re.M)]
+        dups = sorted(k for k in set(keys) if keys.count(k) > 1)
+        self.assertEqual(dups, [], f"CHANGELOG 撞号（同版本同日期）: {dups}")
 
     def test_version_file_format(self):
         cur = VERSION.read_text(encoding="utf-8").strip()

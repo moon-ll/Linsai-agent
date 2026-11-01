@@ -2,9 +2,9 @@
 title: "Berry 曲率偶极（BCD）分析"
 type: "methods"
 created: "2026-10-04T10:21:49Z"
-updated: "2026-10-31T11:38:01Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: ["2505.16999", "2603.29106", "Berry", "Berry 曲率", "Berry曲率"]
+related: ["2026-2607_13863-ultrafast-altermagnetophononics", "2505.16999", "2510.01727", "2510.16672", "2603.29106", "Berry", "Berry 曲率", "Berry曲率", "Han", "Wang", "arXivID", "arpes"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.5
@@ -59,9 +59,16 @@ BCD 仅在空间反演破缺（时间反演可保持）体系中非零；其电�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2026-2607_13863-ultrafast-altermagnetophononics]]
 - [[2505.16999]]
+- [[2510.01727]]
+- [[2510.16672]]
 - [[2603.29106]]
 - [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Han]]
+- [[Wang]]
+- [[arXivID]]
+- [[arpes]]
 <!-- /linsai-wikilinks -->

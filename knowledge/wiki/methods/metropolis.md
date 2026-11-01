@@ -2,9 +2,9 @@
 title: "Metropolis-Hastings within-model sampling"
 type: "methods"
 created: "2026-10-03T16:45:50Z"
-updated: "2026-11-01T09:00:00Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: ["2404.05671", "2506.18802", "Trans-dimensional Hamiltonian 模型选择与参数估计笔记", "bayesian-inference", "混合几何自适应MCMC在高阶Ising模型贝叶斯推断中的应用"]
+related: ["1804.09583", "2404.05671", "2506.18802", "HHG反演方法学", "TDSE", "Trans-dimensional Hamiltonian 模型选择与参数估计笔记", "arXivID", "bayesian-inference", "混合几何自适应MCMC在高阶Ising模型贝叶斯推断中的应用", "贝叶斯反演"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,9 +68,14 @@ Metropolis-Hastings 采样以接受概率 α = min(1, p(x′)/p(x)) 构造马尔
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1804.09583]]
 - [[2404.05671]]
 - [[2506.18802]]
+- [[HHG反演方法学]]
+- [[TDSE]]
 - [[Trans-dimensional Hamiltonian 模型选择与参数估计笔记]]
+- [[arXivID]]
 - [[bayesian-inference]]
 - [[混合几何自适应MCMC在高阶Ising模型贝叶斯推断中的应用]]
+- [[贝叶斯反演]]
 <!-- /linsai-wikilinks -->

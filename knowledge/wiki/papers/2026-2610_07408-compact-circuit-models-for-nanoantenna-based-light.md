@@ -2,9 +2,9 @@
 title: "Compact Circuit Models for Nanoantenna-Based Lightwave Electronics — 纳米天线光波电子学的紧凑电路模型"
 type: "papers"
 created: "2026-10-13T10:51:19Z"
-updated: "2026-10-27T18:56:37Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["光波电子学", "纳秒天线", "紧凑模型", "电路仿真", "PHz电子学", "Berggren组", "deepxiv-论文库", "深度解析", "光波电子学 / 拍赫兹电子学 / 纳米天线电路模型", "紧凑电路模型", "纳米天线", "拍赫兹电子学", "强场超快"]
-related: ["Compact Circuit Models for Nanoantenna-Based Lightwave Electronics", "Compact Circuit Models for Nanoantenna-Based Lightwave Electronics（精读笔记）", "FDTD/PIC的器件网络扩展", "LTspice器件级建模", "TDDFT", "TDSE", "circuit-level simulation", "nanoantenna arrays", "petahertz electronics", "petahertz switching", "pump-probe", "三步模型", "光波电子学", "强场光电子发射", "强场电离", "强场超快", "电荷转移动力学", "相位匹配", "纳米光子学", "纳米天线增强固体HHG", "载波包络相位", "阿秒条纹相机"]
+related: ["Berry", "Compact Circuit Models for Nanoantenna-Based Lightwave Electronics", "Compact Circuit Models for Nanoantenna-Based Lightwave Electronics（精读笔记）", "FDTD/PIC的器件网络扩展", "LTspice器件级建模", "TDDFT", "TDSE", "Yan", "circuit-level simulation", "nanoantenna arrays", "petahertz electronics", "petahertz switching", "pump-probe", "三步模型", "光波电子学", "强场光电子发射", "强场电离", "强场超快", "强场超快光学", "电荷转移动力学", "相位匹配", "纳米光子学", "纳米天线增强固体HHG", "载波包络相位", "阿秒条纹相机"]
 source_raw: "2026-2610.07408-compact-circuit-models-for-nanoantenna-based-light.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -199,12 +199,14 @@ Gap: lightwave electronics 领域此前在单结构层面的电磁响应 + 隧�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Compact Circuit Models for Nanoantenna-Based Lightwave Electronics]]
 - [[Compact Circuit Models for Nanoantenna-Based Lightwave Electronics（精读笔记）]]
 - [[FDTD/PIC的器件网络扩展]]
 - [[LTspice器件级建模]]
 - [[TDDFT]]
 - [[TDSE]]
+- [[Yan]]
 - [[circuit-level simulation]]
 - [[nanoantenna arrays]]
 - [[petahertz electronics]]
@@ -215,6 +217,7 @@ Gap: lightwave electronics 领域此前在单结构层面的电磁响应 + 隧�
 - [[强场光电子发射]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[电荷转移动力学]]
 - [[相位匹配]]
 - [[纳米光子学]]

@@ -2,9 +2,9 @@
 title: "2026-2608_09048-weak-measurement-in-strong-laser-field-physics"
 type: "papers"
 created: "2026-09-26T12:48:31Z"
-updated: "2026-10-24T11:01:24Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["强场驱动", "量子几何"]
+related: ["Chowdhury", "Han", "Wang", "强场驱动", "量子几何"]
 source_raw: "2026-2608.09048-weak-measurement-in-strong-laser-field-physics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,12 +81,6 @@ digest_level: "fulltext"
   - ⚠️ 元数据异常：frontmatter 标题（Weak measurement in strong laser field physics）与作者（Chen, Liu et al.）同实际全文（GeoAI 建筑物轮廓质量控制，Chowdhury et al., arXiv:2608.09048）不符，元数据未核实、保持原样；本笔记以实际全文内容为准。
   - 注：所供全文在 §3.4 中部截断，§3.4 后半及可能的讨论/结论未覆盖。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场驱动]]
-- [[量子几何]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -114,3 +108,13 @@ digest_level: "fulltext"
 **适用边界**：仅适用于具备参考标注训练集与空间独立测试场地的矢量化对象级错误二分类筛选（对象级质量判定），不适用于像素级分割精度评估、无标注场景，也不能保证跨传感器/跨地域直接外推。
 **代表作**：Chowdhury et al., arXiv:2608.09048（2026，孟加拉达卡专区 5 个 UAV 场地建筑物轮廓分割后质量验证）
 *方法卡回补 2026-10-24*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Chowdhury]]
+- [[Han]]
+- [[Wang]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

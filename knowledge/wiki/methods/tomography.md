@@ -2,9 +2,9 @@
 title: "平衡零差层析（homodyne tomography）"
 type: "methods"
 created: "2026-10-02T23:21:14Z"
-updated: "2026-10-02T23:21:14Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["1805.03806", "Wang", "arXivID"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -54,5 +54,7 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[1805.03806]]
+- [[Wang]]
+- [[arXivID]]
 <!-- /linsai-wikilinks -->

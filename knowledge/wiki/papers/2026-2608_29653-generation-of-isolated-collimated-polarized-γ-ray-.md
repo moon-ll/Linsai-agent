@@ -2,9 +2,9 @@
 title: "2026-2608_29653-generation-of-isolated-collimated-polarized-γ-ray-"
 type: "papers"
 created: "2026-09-04T10:52:18Z"
-updated: "2026-10-24T11:01:42Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["强场超快", "阿秒科学"]
+related: ["强场超快", "强场超快光学", "阿秒科学"]
 source_raw: "2026-2608.29653-generation-of-isolated-collimated-polarized-γ-ray-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,5 +89,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场超快光学]]
 - [[阿秒科学]]
 <!-- /linsai-wikilinks -->

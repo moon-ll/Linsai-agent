@@ -260,11 +260,16 @@ class AnchorCorpusTests(TestSuite):
             )
 
         # 4. ingest 端到端：docx 锚点应被入库且带模块索引
+        #    v7.2.75 起 ingest() 默认还会并入 references/nsfc-templates/ 真实
+        #    范本——测试环境必须把 TEMPLATES_DIR 一并隔离，否则真实库存在
+        #    3 份范本时锚数恒为 4，断言退化为环境依赖（v7.2.87 修复）。
         anchor_dir = self.tmp_root / "anchors"
         anchor_dir.mkdir(parents=True, exist_ok=True)
         old_dir, old_db = self.ac.ANCHOR_DIR, self.ac.ANCHOR_DB
+        old_tmpl = self.ac.TEMPLATES_DIR
         self.ac.ANCHOR_DIR = anchor_dir
         self.ac.ANCHOR_DB = anchor_dir / "anchor-db.json"
+        self.ac.TEMPLATES_DIR = self.tmp_root / "nsfc-templates"  # 不存在 → 跳过
         try:
             _make_docx(anchor_dir / "winner.docx", [
                 "立项依据", "锚点立项依据正文。",
@@ -290,6 +295,7 @@ class AnchorCorpusTests(TestSuite):
             )
         finally:
             self.ac.ANCHOR_DIR, self.ac.ANCHOR_DB = old_dir, old_db
+            self.ac.TEMPLATES_DIR = old_tmpl
 
 
 if __name__ == "__main__":

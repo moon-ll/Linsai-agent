@@ -2,9 +2,9 @@
 title: "2026-2609_04883-spin-point-group-classification-of-multipoles-for-nonrelativ"
 type: "papers"
 created: "2026-09-25T18:10:12Z"
-updated: "2026-10-31T05:35:32Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["Berry 曲率", "MnPS3", "PLAN", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规"]
+related: ["Berry", "Berry 曲率", "MnPS3", "PLAN", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2026-2609.04883-spin-point-group-classification-of-multipoles-for-nonrelativ.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,6 +119,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[PLAN]]

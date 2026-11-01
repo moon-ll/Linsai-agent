@@ -2,9 +2,9 @@
 title: "2026-2608_09127-inverse-problems-in-high-harmonic-generation-a-rank-deficien"
 type: "papers"
 created: "2026-08-29T04:54:02Z"
-updated: "2026-10-24T11:01:24Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["强场超快", "强场驱动", "量子几何"]
+related: ["Han", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2026-2608.09127-inverse-problems-in-high-harmonic-generation-a-rank-deficien.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -65,13 +65,6 @@ digest_level: "fulltext"
   - 蒸馏自全文（deep-read）
   - 说明：提供的 frontmatter 元数据（标题、作者、项目标签）与正文实际内容不一致；正文为 Lakshmipathy, King, Zuo 等 2026 年 arXiv:2608.09127 [cs.RO] 的机器人辅助沐浴论文。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场驱动]]
-- [[量子几何]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -94,3 +87,12 @@ digest_level: "fulltext"
 **适用边界**：适用于高次谐波条纹或层析反演中前向响应明显秩亏、弱奇异值会放大噪声且可借助最优秩规则确定截断范围的线性或局部线性逆问题。
 **代表作**：M. Ivanov, J. M. Dahlström, S. Patchkovskii, arXiv:2608.09127 (2026)
 *方法卡回补 2026-10-25*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Han]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "无对称性依赖的自旋分裂：近补偿亚铁磁体与交错铁磁性的起源"
 type: "papers"
 created: "2026-10-30T04:52:28Z"
-updated: "2026-10-30T04:55:43Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["自旋分裂", "反演对称性", "近补偿亚铁磁体", "交错铁磁性", "强场超快光学"]
-related: ["交错铁磁性", "对称性工程", "强场超快", "磁性轨道—配体各向异性", "自旋—轨道耦合", "超快对称性控制"]
+related: ["交错铁磁性", "对称性工程", "强场超快", "强场超快光学", "磁性轨道—配体各向异性", "自旋—轨道耦合", "超快对称性控制"]
 source_raw: "2026-2609.12931-spin-splitting-without-symmetry-a-nearly-compensated-ferrima.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -44,16 +44,6 @@ review_status: "pending"
 - **可用于区分结构轨道与磁性轨道贡献。** 若强场激发只改变部分磁性轨道或配体几何，而整体反演中心尚未明显恢复，那么分裂的时间响应可以检验各向异性排布是否确实是主导机制。
 - **对自旋—轨道耦合研究具有概念价值。** 该工作强调轨道、配体和自旋分裂之间的
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[交错铁磁性]]
-- [[对称性工程]]
-- [[强场超快]]
-- [[磁性轨道—配体各向异性]]
-- [[自旋—轨道耦合]]
-- [[超快对称性控制]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -70,3 +60,15 @@ review_status: "pending"
 **适用边界**：摘要级且正文截断：反演恢复的实现方式与干扰排除待核；自旋分辨测量/能带计算/温度依赖未给；'without symmetry'不应理解为无任何残余对称性（自旋空间/子晶格约束可能仍在）。
 **代表作**：Spin splitting without symmetry: a nearly compensated ferrimagnet and the origin of altermagnetism, arXiv:2609.12931 (2026)
 *方法卡回补 2026-10-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[交错铁磁性]]
+- [[对称性工程]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[磁性轨道—配体各向异性]]
+- [[自旋—轨道耦合]]
+- [[超快对称性控制]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "无手性等离激元尖端的近场手性实现纳米尺度能谷偏振测量"
 type: "papers"
 created: "2026-10-30T04:50:25Z"
-updated: "2026-10-30T04:55:46Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["能谷电子学", "光学手性", "近场光学", "能谷极化", "尖端增强光致发光"]
-related: ["Chiral near-fields at achiral plasmonic tips enable nanoscale valley polarimetry", "c-TEPL", "二维材料", "圆偏振光", "局域偏振测量", "强场超快", "强场超快光学", "强场驱动", "纳米光谱学", "能谷极化", "谷极化", "高次谐波产生"]
+related: ["Chiral near-fields at achiral plasmonic tips enable nanoscale valley polarimetry", "Wang", "c-TEPL", "二维材料", "圆偏振光", "局域偏振测量", "强场超快", "强场超快光学", "强场驱动", "纳米光谱学", "能谷极化", "谷极化", "高次谐波产生"]
 source_raw: "2026-2610.29972-chiral-near-fields-at-achiral-plasmonic-tips-enabl.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -82,10 +82,22 @@ review_status: "pending"
 - arXiv：[2610.29972](https://arxiv.org/abs/2610.29972)
 - 蒸馏时间：2026-10-30T04:50:25Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：无手性等离激元针尖的手性近场 c-TEPL 纳米尺度能谷偏振测量
+
+**原理**：圆偏振光斜入射使几何无手性的 Au 等离激元针尖产生强烈局域且手性保持的近场——局域手性可由激发几何主动调节而非依赖手性针尖结构；建立手性针尖增强光致发光（c-TEPL）方法，在单层 WSe₂ 直接读取并反转局域能谷偏振，在应变 MoS₂ 分辨衍射极限掩盖的纳米尺度偏振变化。
+
+**适用边界**：摘要级：局域峰值场强/偏振纯度/损伤阈值未标定（strongly localized ≠ 强场非线性）；反转机制（选择性激发 vs 谷间耦合）未明；'保持手性' vs '增强手性'待全文区分；Au 针尖淬灭/载流子转移混淆需排除。
+**代表作**：Chiral near-fields at achiral plasmonic tips enable nanoscale valley polarimetry, arXiv:2610.29972 (2026)
+*方法卡回补 2026-10-30*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Chiral near-fields at achiral plasmonic tips enable nanoscale valley polarimetry]]
+- [[Wang]]
 - [[c-TEPL]]
 - [[二维材料]]
 - [[圆偏振光]]
@@ -98,13 +110,3 @@ review_status: "pending"
 - [[谷极化]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
-
-## 研究方法（方法卡）
-<!-- methods-backfill:v1 -->
-**方法**：无手性等离激元针尖的手性近场 c-TEPL 纳米尺度能谷偏振测量
-
-**原理**：圆偏振光斜入射使几何无手性的 Au 等离激元针尖产生强烈局域且手性保持的近场——局域手性可由激发几何主动调节而非依赖手性针尖结构；建立手性针尖增强光致发光（c-TEPL）方法，在单层 WSe₂ 直接读取并反转局域能谷偏振，在应变 MoS₂ 分辨衍射极限掩盖的纳米尺度偏振变化。
-
-**适用边界**：摘要级：局域峰值场强/偏振纯度/损伤阈值未标定（strongly localized ≠ 强场非线性）；反转机制（选择性激发 vs 谷间耦合）未明；'保持手性' vs '增强手性'待全文区分；Au 针尖淬灭/载流子转移混淆需排除。
-**代表作**：Chiral near-fields at achiral plasmonic tips enable nanoscale valley polarimetry, arXiv:2610.29972 (2026)
-*方法卡回补 2026-10-30*

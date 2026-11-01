@@ -2,9 +2,9 @@
 title: "时间/角度分辨光电子能谱（trARPES）"
 type: "methods"
 created: "2026-10-30T23:24:31Z"
-updated: "2026-10-31T05:33:51Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: ["2302.00604", "Floquet边带", "arpes", "时间分辨ARPES"]
+related: ["1310.7563", "2026-2605_03663-enhanced-valley-polarization-via-nonlinear-cascade", "2302.00604", "Floquet边带", "Han", "arXivID", "arpes", "时间分辨ARPES"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -54,8 +54,12 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[1310.7563]]
+- [[2026-2605_03663-enhanced-valley-polarization-via-nonlinear-cascade]]
 - [[2302.00604]]
 - [[Floquet边带]]
+- [[Han]]
+- [[arXivID]]
 - [[arpes]]
 - [[时间分辨ARPES]]
 <!-- /linsai-wikilinks -->

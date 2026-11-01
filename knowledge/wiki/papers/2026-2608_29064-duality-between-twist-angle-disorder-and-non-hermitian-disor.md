@@ -2,9 +2,9 @@
 title: "2026-2608_29064-duality-between-twist-angle-disorder-and-non-hermitian-disor"
 type: "papers"
 created: "2026-09-25T20:43:50Z"
-updated: "2026-10-25T19:05:02Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["2512.02615", "Berry 曲率", "Duality Between Twist-Angle Disorder and Non-Hermitian Disorder", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "范德华异质结", "量子几何", "量子几何张量", "阿秒科学", "非线性光学"]
+related: ["2512.02615", "Berry", "Berry 曲率", "Duality Between Twist-Angle Disorder and Non-Hermitian Disorder", "Han", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "范德华异质结", "量子几何", "量子几何张量", "阿秒科学", "非线性光学"]
 source_raw: "2026-2608.29064-duality-between-twist-angle-disorder-and-non-hermitian-disor.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -214,8 +214,10 @@ $$H = -\frac{\hbar^2 \mathbf{k}^2}{2m^*} + V(\mathbf{r})$$
 ## 关联概念
 
 - [[2512.02615]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[Duality Between Twist-Angle Disorder and Non-Hermitian Disorder]]
+- [[Han]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
 - [[强场驱动]]

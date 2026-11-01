@@ -2,9 +2,9 @@
 title: "2026-2609_02429-rank-selective-optical-tomography-of-higher-wave-altermagnet"
 type: "papers"
 created: "2026-09-27T02:49:17Z"
-updated: "2026-10-26T10:59:12Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["2609.02429", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
+related: ["2609.02429", "Berry", "CrSb", "Jiang", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2609.02429-rank-selective-optical-tomography-of-higher-wave-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -134,7 +134,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2609.02429]]
+- [[Berry]]
 - [[CrSb]]
+- [[Jiang]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]

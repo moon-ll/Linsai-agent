@@ -2,9 +2,9 @@
 title: "1T-TaS2 一级 CDW 相变中相干性的热滞坍缩"
 type: "papers"
 created: "2026-10-12T18:55:03Z"
-updated: "2026-10-24T11:01:50Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["CDW", "1T-TaS2", "ARPES", "一级相变", "热滞", "强场超快", "量子几何反演"]
-related: ["2607.22316", "2608.02456", "2609.07923", "Berry 曲率", "NC-CDW到C-CDW转变", "Real-time dynamics of the two-step charge-density-wave transition in bulk 1T-TaS2 精读笔记", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "单层1T-TaS2中电荷密度波相变的通用机器学习分子动力学研究", "强场泵浦-探测", "强场泵浦-探测CDW", "强场超快", "电荷密度波", "相干性坍缩", "量子几何", "量子几何反演", "量子几何反演-20260726", "量子度规"]
+related: ["2607.22316", "2608.02456", "2609.07923", "Berry", "Berry 曲率", "NC-CDW到C-CDW转变", "Real-time dynamics of the two-step charge-density-wave transition in bulk 1T-TaS2 精读笔记", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "单层1T-TaS2中电荷密度波相变的通用机器学习分子动力学研究", "强场泵浦-探测", "强场泵浦-探测CDW", "强场超快", "强场超快光学", "电荷密度波", "相干性坍缩", "量子几何", "量子几何反演", "量子几何反演-20260726", "量子度规"]
 source_raw: "2026-2609.07923-hysteretic-coherence-collapse-across-the-first-order-cdw-tra.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -126,6 +126,7 @@ ARPES 实验测量：低温 C-CDW 相下采集能带；变光子能量测量用�
 - [[2607.22316]]
 - [[2608.02456]]
 - [[2609.07923]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[NC-CDW到C-CDW转变]]
 - [[Real-time dynamics of the two-step charge-density-wave transition in bulk 1T-TaS2 精读笔记]]
@@ -136,6 +137,7 @@ ARPES 实验测量：低温 C-CDW 相下采集能带；变光子能量测量用�
 - [[强场泵浦-探测]]
 - [[强场泵浦-探测CDW]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[电荷密度波]]
 - [[相干性坍缩]]
 - [[量子几何]]

@@ -2,9 +2,9 @@
 title: "离散时间 Runge-Kutta 神经网络步进器"
 type: "methods"
 created: "2026-10-31T20:02:01Z"
-updated: "2026-10-31T20:02:01Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har", "2411.02379", "arXivID"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -53,5 +53,7 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har]]
+- [[2411.02379]]
+- [[arXivID]]
 <!-- /linsai-wikilinks -->

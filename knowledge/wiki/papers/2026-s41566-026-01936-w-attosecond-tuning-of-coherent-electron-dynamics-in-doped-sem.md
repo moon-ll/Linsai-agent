@@ -2,9 +2,9 @@
 title: "2026-s41566-026-01936-w-attosecond-tuning-of-coherent-electron-dynamics-in-doped-sem"
 type: "papers"
 created: "2026-09-25T18:32:51Z"
-updated: "2026-10-24T11:02:08Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "强场驱动", "阿秒科学"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "强场驱动", "阿秒科学"]
 source_raw: "2026-s41566-026-01936-w-attosecond-tuning-of-coherent-electron-dynamics-in-doped-sem.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,6 +87,7 @@ digest_level: "abstract"
 
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[阿秒科学]]
 <!-- /linsai-wikilinks -->

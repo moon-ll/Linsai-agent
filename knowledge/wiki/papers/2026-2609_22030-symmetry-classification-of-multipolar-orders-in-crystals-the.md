@@ -2,9 +2,9 @@
 title: "Symmetry Classification of Multipolar Orders in Crystals — 精读笔记"
 type: "papers"
 created: "2026-10-02T04:50:01Z"
-updated: "2026-10-25T19:05:19Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["多极子对称性", "多极展开", "交变磁体", "Web工具", "对称响应张量", "强场超快关联"]
-related: ["MnPS3", "TDDFT", "general-berry-mnps3-rashba-20260816", "pump-probe", "related:altermagnet非线性响应", "related:toroidal dipole与HHG", "related:多极矩张量分解", "交变磁体", "强场超快", "强场超快探测", "相关:MagSymMultipoles工具", "非线性光学", "高次谐波产生"]
+related: ["Berry", "MnPS3", "TDDFT", "general-berry-mnps3-rashba-20260816", "pump-probe", "related:altermagnet非线性响应", "related:toroidal dipole与HHG", "related:多极矩张量分解", "交变磁体", "强场超快", "强场超快光学", "强场超快探测", "相关:MagSymMultipoles工具", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.22030-symmetry-classification-of-multipolar-orders-in-crystals-the.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -68,6 +68,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[MnPS3]]
 - [[TDDFT]]
 - [[general-berry-mnps3-rashba-20260816]]
@@ -77,8 +78,10 @@ review_status: "pending"
 - [[related:多极矩张量分解]]
 - [[交变磁体]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快探测]]
 - [[相关:MagSymMultipoles工具]]
 - [[非线性光学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

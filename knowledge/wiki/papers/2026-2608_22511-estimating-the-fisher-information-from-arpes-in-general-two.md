@@ -2,9 +2,9 @@
 title: "2026-2608_22511-estimating-the-fisher-information-from-arpes-in-general-two"
 type: "papers"
 created: "2026-09-26T12:31:40Z"
-updated: "2026-10-26T04:58:59Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["arpes", "general-quantum-geometry-inversion-20260726", "圆二色性", "强场超快", "强场驱动", "量子几何", "量子度规", "非线性光学"]
+related: ["Gao", "Han", "arpes", "general-quantum-geometry-inversion-20260726", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2608.22511-estimating-the-fisher-information-from-arpes-in-general-two.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,10 +97,13 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Gao]]
+- [[Han]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[圆二色性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[量子几何]]
 - [[量子度规]]

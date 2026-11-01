@@ -2,9 +2,9 @@
 title: "面外振荡电场在准二维 AgCrSe2 中解锁低温非平衡超离子态"
 type: "papers"
 created: "2026-10-12T18:56:47Z"
-updated: "2026-10-31T05:35:33Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["强场非平衡态动力学", "超离子导体", "振荡电场驱动", "准二维材料", "MLMD模拟"]
-related: ["AgCrSe2", "Floquet工程", "PLAN", "THz驱动离子动力学", "光致相变", "动态无序", "强场超快"]
+related: ["AgCrSe2", "Floquet工程", "PLAN", "THz驱动离子动力学", "Yan", "光致相变", "动态无序", "强场超快", "强场超快光学"]
 source_raw: "2026-2610.05941-out-of-plane-oscillating-electric-fields-unlock-lo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -94,7 +94,9 @@ review_status: "pending"
 - [[Floquet工程]]
 - [[PLAN]]
 - [[THz驱动离子动力学]]
+- [[Yan]]
 - [[光致相变]]
 - [[动态无序]]
 - [[强场超快]]
+- [[强场超快光学]]
 <!-- /linsai-wikilinks -->

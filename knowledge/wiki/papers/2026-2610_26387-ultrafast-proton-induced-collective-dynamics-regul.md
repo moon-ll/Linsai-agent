@@ -2,9 +2,9 @@
 title: "水介导氢键网络调控液体中超快质子诱导的集体动力学"
 type: "papers"
 created: "2026-10-27T04:53:19Z"
-updated: "2026-10-27T04:56:30Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["强场超快光学", "太赫兹光谱", "非平衡态动力学", "质子转移"]
-related: ["TDDFT", "光诱导质子转移", "准自由电子局域化", "含时密度泛函", "实时 TDDFT", "实时含时密度泛函理论", "强场电离", "强场超快", "氢键网络"]
+related: ["TDDFT", "光诱导质子转移", "准自由电子局域化", "含时密度泛函", "实时 TDDFT", "实时含时密度泛函理论", "强场电离", "强场超快", "强场超快光学", "氢键网络"]
 source_raw: "2026-2610.26387-ultrafast-proton-induced-collective-dynamics-regul.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -65,6 +65,17 @@ review_status: "pending"
 - 原始论文：[Ultrafast Proton-Induced Collective Dynamics Regulated by Water-Mediated Hydrogen-Bond Networks in Liquids](https://arxiv.org/abs/2610.26387)
 - 蒸馏时间：2026-10-27T04:53:19Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：光泵浦-太赫兹探测液体强场电离质子释放的集体动力学
+
+**原理**：强场电离触发烷基 C–H 键质子释放，数百 fs 尺度出现准自由电子局域化并在太赫兹吸收中表现为 V 形瞬态；乙醇-水混合物中氢键网络连通性促进质子向乙醇 O–H 位点转移并抑制吸收凹陷——以光泵浦-太赫兹探测 + 实时 TDDFT + 同位素/官能团对照把局域化学过程与液体集体电荷响应耦合起来。
+
+**适用边界**：摘要级：C–H 质子释放/电子局域化/THz 瞬态的因果一一对应未完全建立；水含量/氢键连通性/介电环境多机制未区分；TDDFT 对泛函与局域化判据敏感需交叉检验；同位素种类/含水量范围/场强普适性未给（无 PDF）。
+**代表作**：Ultrafast Proton-Induced Collective Dynamics Regulated by Water-Mediated Hydrogen-Bond Networks in Liquids, arXiv:2610.26387 (2026)
+*方法卡回补 2026-10-27*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -76,15 +87,6 @@ review_status: "pending"
 - [[实时含时密度泛函理论]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[氢键网络]]
 <!-- /linsai-wikilinks -->
-
-## 研究方法（方法卡）
-<!-- methods-backfill:v1 -->
-**方法**：光泵浦-太赫兹探测液体强场电离质子释放的集体动力学
-
-**原理**：强场电离触发烷基 C–H 键质子释放，数百 fs 尺度出现准自由电子局域化并在太赫兹吸收中表现为 V 形瞬态；乙醇-水混合物中氢键网络连通性促进质子向乙醇 O–H 位点转移并抑制吸收凹陷——以光泵浦-太赫兹探测 + 实时 TDDFT + 同位素/官能团对照把局域化学过程与液体集体电荷响应耦合起来。
-
-**适用边界**：摘要级：C–H 质子释放/电子局域化/THz 瞬态的因果一一对应未完全建立；水含量/氢键连通性/介电环境多机制未区分；TDDFT 对泛函与局域化判据敏感需交叉检验；同位素种类/含水量范围/场强普适性未给（无 PDF）。
-**代表作**：Ultrafast Proton-Induced Collective Dynamics Regulated by Water-Mediated Hydrogen-Bond Networks in Liquids, arXiv:2610.26387 (2026)
-*方法卡回补 2026-10-27*

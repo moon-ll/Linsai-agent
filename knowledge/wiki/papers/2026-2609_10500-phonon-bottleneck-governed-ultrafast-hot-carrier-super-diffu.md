@@ -2,9 +2,9 @@
 title: "Phonon-Bottleneck-Governed Ultrafast Hot-Carrier Super-Diffusion in Transition Metal Dichalcogenides"
 type: "papers"
 created: "2026-10-20T18:50:11Z"
-updated: "2026-10-25T19:05:13Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["论文精读", "过渡金属二硫族化合物", "太赫兹片上采样", "声子瓶颈", "热载流子", "强场超快光学"]
-related: ["MoS2/Au异质结构", "MoSe2/Ag异质结构", "声子瓶颈", "太赫兹片上采样", "强场超快", "欧姆接触", "热载流子超扩散", "非线性光学"]
+related: ["MoS2/Au异质结构", "MoSe2/Ag异质结构", "声子瓶颈", "太赫兹片上采样", "强场超快", "强场超快光学", "欧姆接触", "热载流子超扩散", "非线性光学"]
 source_raw: "2026-2609.10500-phonon-bottleneck-governed-ultrafast-hot-carrier-super-diffu.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -66,6 +66,7 @@ review_status: "pending"
 - [[声子瓶颈]]
 - [[太赫兹片上采样]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[欧姆接触]]
 - [[热载流子超扩散]]
 - [[非线性光学]]

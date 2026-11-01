@@ -2,9 +2,9 @@
 title: "Channel closing in strong-field photoemission from tip arrays — 论文精读"
 type: "concepts"
 created: "2026-10-05T04:50:49Z"
-updated: "2026-10-27T18:56:32Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["papers", "强场光电子发射", "channel-closing", "纳米尖端阵列", "近场增强", "光波电子学", "petahertz-electronics", "deepxiv-论文库", "深度解析", "纳米针尖强场光电发射 / 拍赫兹电子学 / 近场表征", "强场光电发射", "针尖阵列", "近场标定", "Hommelhoff组"]
-related: ["Channel closing in strong-field photoemission from tip arrays", "Channel closing in strong-field photoemission from tip arrays — 精读笔记", "Krausz", "TDSE", "亚周期光电流控制", "光学近场定量诊断", "光波电子学", "多光子发射", "局域场增强", "强场发射机制鉴别", "强场电离", "拍赫兹电子学", "纳米天线场增强", "纳米针尖光源", "隧穿发射"]
+related: ["Channel closing in strong-field photoemission from tip arrays", "Channel closing in strong-field photoemission from tip arrays — 精读笔记", "Han", "Krausz", "TDSE", "亚周期光电流控制", "光学近场定量诊断", "光波电子学", "多光子发射", "局域场增强", "强场发射机制鉴别", "强场电离", "拍赫兹电子学", "纳米天线场增强", "纳米针尖光源", "隧穿发射"]
 source_raw: "2026-2609.28056-channel-closing-in-strong-field-photoemission-from.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -198,6 +198,7 @@ Hommelhoff 组这篇工作让我眼前一亮——他们把原子物理里"chann
 
 - [[Channel closing in strong-field photoemission from tip arrays]]
 - [[Channel closing in strong-field photoemission from tip arrays — 精读笔记]]
+- [[Han]]
 - [[Krausz]]
 - [[TDSE]]
 - [[亚周期光电流控制]]

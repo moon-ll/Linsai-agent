@@ -2,9 +2,9 @@
 title: "用高次谐波光谱追踪液晶的多尺度有序性"
 type: "papers"
 created: "2026-10-28T10:54:35Z"
-updated: "2026-10-29T10:55:26Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["HHG光谱学", "液晶有序", "强场超快光学", "多尺度建模", "deepxiv-论文库", "深度解析", "软物质/液晶 HHG + 多尺度理论 + 高阶非线性相变探针"]
-related: ["Landau-de Gennes理论", "Tracking multiscale liquid-crystal order with high-harmonic spectroscopy", "偏振分辨角分布", "向列-各向同性相变", "强场超快", "强场超快光谱", "相位匹配", "相匹配", "谷极化", "非线性光学", "高次谐波产生"]
+related: ["Landau-de Gennes理论", "Tracking multiscale liquid-crystal order with high-harmonic spectroscopy", "Yan", "偏振分辨角分布", "向列-各向同性相变", "强场超快", "强场超快光学", "强场超快光谱", "相位匹配", "相匹配", "谷极化", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2610.28128-tracking-multiscale-liquid-crystal-order-with-high.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -149,9 +149,11 @@ Gap: 液体或无长程有序体系内的 HHG 谱学, 此前的研究集中在 (
 
 - [[Landau-de Gennes理论]]
 - [[Tracking multiscale liquid-crystal order with high-harmonic spectroscopy]]
+- [[Yan]]
 - [[偏振分辨角分布]]
 - [[向列-各向同性相变]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光谱]]
 - [[相位匹配]]
 - [[相匹配]]

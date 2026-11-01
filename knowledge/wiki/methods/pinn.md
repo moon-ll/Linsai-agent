@@ -2,9 +2,9 @@
 title: "PINN（物理信息神经网络）"
 type: "methods"
 created: "2026-10-02T23:21:23Z"
-updated: "2026-11-01T09:00:00Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: ["物理信息神经网络（PINN）"]
+related: ["2506.10379", "HHG反演方法学", "物理信息神经网络（PINN）"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.5
@@ -68,5 +68,7 @@ PINN 以神经网络连续逼近目标函数（PDE 解、波函数或未知传�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2506.10379]]
+- [[HHG反演方法学]]
 - [[物理信息神经网络（PINN）]]
 <!-- /linsai-wikilinks -->

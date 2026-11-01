@@ -2,9 +2,9 @@
 title: "Attosecond circular-dichroism spectroscopy of hole ring currents"
 type: "papers"
 created: "2026-10-08T04:53:12Z"
-updated: "2026-10-30T10:54:55Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["阿秒科学", "圆二色性", "瞬态吸收", "强场电离", "角动量", "量子相干性", "空穴电流", "deepxiv-论文库", "深度解析", "阿秒瞬态吸收 / 圆二色 / 空穴环电流自旋轨道动力学"]
-related: ["2609.37838", "Krausz", "Thole-Carra磁圆二色性求和规则", "Wigner-Eckart定理", "circular-dichroism", "圆二色性", "圆偏振少周期脉冲", "少周期脉冲整形", "强场电离", "强场超快", "瞬态吸收光谱", "能谷电子学", "载波包络相位", "阿秒瞬态吸收", "阿秒瞬态吸收光谱"]
+related: ["2609.37838", "Han", "Krausz", "Thole-Carra磁圆二色性求和规则", "Wigner-Eckart定理", "circular-dichroism", "圆二色性", "圆偏振少周期脉冲", "少周期脉冲整形", "强场电离", "强场超快", "强场超快光学", "瞬态吸收光谱", "能谷电子学", "载波包络相位", "阿秒瞬态吸收", "阿秒瞬态吸收光谱"]
 source_raw: "2026-2609.36621-attosecond-circular-dichroism-spectroscopy-of-hole.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -143,6 +143,7 @@ Gap: 圆偏光强场电离在离子中留下的空穴环电流 (hole ring curren
 ## 关联概念
 
 - [[2609.37838]]
+- [[Han]]
 - [[Krausz]]
 - [[Thole-Carra磁圆二色性求和规则]]
 - [[Wigner-Eckart定理]]
@@ -152,6 +153,7 @@ Gap: 圆偏光强场电离在离子中留下的空穴环电流 (hole ring curren
 - [[少周期脉冲整形]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[瞬态吸收光谱]]
 - [[能谷电子学]]
 - [[载波包络相位]]

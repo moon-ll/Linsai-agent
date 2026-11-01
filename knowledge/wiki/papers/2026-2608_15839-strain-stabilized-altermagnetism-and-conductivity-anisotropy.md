@@ -2,9 +2,9 @@
 title: "2026-2608_15839-strain-stabilized-altermagnetism-and-conductivity-anisotropy"
 type: "papers"
 created: "2026-08-29T12:52:38Z"
-updated: "2026-10-26T10:59:07Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["2608.15839", "Berry 曲率", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.15839", "Berry", "Berry 曲率", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.15839-strain-stabilized-altermagnetism-and-conductivity-anisotropy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -185,6 +185,7 @@ merged_from: ["wiki/papers/2608.15839.md"]
 ## 关联概念
 
 - [[2608.15839]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[dmft]]

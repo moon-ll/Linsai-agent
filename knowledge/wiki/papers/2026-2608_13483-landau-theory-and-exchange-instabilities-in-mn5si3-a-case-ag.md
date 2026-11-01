@@ -2,9 +2,9 @@
 title: "2026-2608_13483-landau-theory-and-exchange-instabilities-in-mn5si3-a-case-ag"
 type: "papers"
 created: "2026-08-29T13:09:26Z"
-updated: "2026-10-29T10:55:24Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["A", "B", "Berry 曲率", "general-order-parameter-ultrafast-readout-20260727", "反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
+related: ["A", "B", "Berry", "Berry 曲率", "Han", "general-order-parameter-ultrafast-readout-20260727", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2608.13483-landau-theory-and-exchange-instabilities-in-mn5si3-a-case-ag.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -99,10 +99,13 @@ digest_level: "fulltext"
 
 - [[A]]
 - [[B]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[反常霍尔效应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[量子几何]]

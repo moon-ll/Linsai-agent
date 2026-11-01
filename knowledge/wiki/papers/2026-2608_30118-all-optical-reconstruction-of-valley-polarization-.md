@@ -2,9 +2,9 @@
 title: "All-optical reconstruction of valley polarization through helicity-resolved HHG"
 type: "papers"
 created: "2026-09-04T04:51:00Z"
-updated: "2026-10-25T19:05:03Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["固体HHG", "谷极化", "手性谐波", "椭偏驱动", "MoS2", "石墨烯", "TDDFT", "密度矩阵", "deepxiv-论文库", "深度解析"]
-related: ["2026-2604_21121-double-circular-dichroism-high-harmonic-spectrosco", "2604.21121", "2608.30118", "All-optical reconstruction of valley polarization through helicity-resolved high-harmonic generation", "Pauli阻塞", "TDDFT", "arpes", "circular-dichroism", "pump-probe", "全光探测", "半导体Bloch方程", "固体高次谐波", "椭偏驱动HHG", "能谷电子学", "谷极化", "谷电子学", "阿秒科学"]
+related: ["2026-2604_21121-double-circular-dichroism-high-harmonic-spectrosco", "2604.21121", "2608.30118", "All-optical reconstruction of valley polarization through helicity-resolved high-harmonic generation", "Berry", "Luu", "Pauli阻塞", "TDDFT", "arpes", "circular-dichroism", "pump-probe", "全光探测", "半导体Bloch方程", "固体高次谐波", "椭偏驱动HHG", "能谷电子学", "谷极化", "谷电子学", "阿秒科学"]
 source_raw: "2026-2608.30118-all-optical-reconstruction-of-valley-polarization-.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -130,6 +130,8 @@ Gap: K1/K2 谷发射相反 helicity 的谐波（Mitra et al. Nature 2024 h-BN �
 - [[2604.21121]]
 - [[2608.30118]]
 - [[All-optical reconstruction of valley polarization through helicity-resolved high-harmonic generation]]
+- [[Berry]]
+- [[Luu]]
 - [[Pauli阻塞]]
 - [[TDDFT]]
 - [[arpes]]

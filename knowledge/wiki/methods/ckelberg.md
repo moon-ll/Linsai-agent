@@ -2,9 +2,9 @@
 title: "Landau-Zener-Stückelberg-Majorana (LZSM) 干涉"
 type: "methods"
 created: "2026-10-24T21:32:09Z"
-updated: "2026-10-24T21:32:09Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["2404.08466", "arXivID"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -53,5 +53,6 @@ LZSM 干涉指系统被周期驱动多次穿越能隙（免交叉）点时，相
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2404.08466]]
+- [[arXivID]]
 <!-- /linsai-wikilinks -->

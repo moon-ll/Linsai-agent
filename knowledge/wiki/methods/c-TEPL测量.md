@@ -2,9 +2,9 @@
 title: "c-TEPL测量"
 type: "methods"
 created: "2026-10-24T11:03:49Z"
-updated: "2026-10-24T11:03:49Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["c-TEPL"]
+related: ["Han", "c-TEPL", "量子几何", "量子几何量测量方法谱系"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -13,6 +13,7 @@ sources: ""
 - title: "briefing-2026-10-22.md"
 source_type: "briefing"
 ---
+
 ## 参数表
 
 **canonical 升级**（2026-11-01，引用已核实）：c-TEPL（低温针尖增强光致发光）——等离子体针尖
@@ -41,5 +42,8 @@ source_type: "briefing"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Han]]
 - [[c-TEPL]]
+- [[量子几何]]
+- [[量子几何量测量方法谱系]]
 <!-- /linsai-wikilinks -->

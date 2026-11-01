@@ -2,9 +2,9 @@
 title: "2026-260913354-momentum-microscopy-of-ultrafast-electron-emi"
 type: "papers"
 created: "2026-09-26T10:52:20Z"
-updated: "2026-10-27T18:56:23Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["MnPS3", "Momentum microscopy of ultrafast electron emission from a strongly driven optical nanoantenna", "general-berry-mnps3-rashba-20260816", "光波电子学", "强场超快", "强场驱动"]
+related: ["Berry", "Han", "MnPS3", "Momentum microscopy of ultrafast electron emission from a strongly driven optical nanoantenna", "general-berry-mnps3-rashba-20260816", "光波电子学", "强场超快", "强场驱动"]
 source_raw: "2026-260913354-momentum-microscopy-of-ultrafast-electron-emi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -207,6 +207,8 @@ Gap: 现有纳米结构强场光发射研究要么靠单纳米尖端的传统光
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
+- [[Han]]
 - [[MnPS3]]
 - [[Momentum microscopy of ultrafast electron emission from a strongly driven optical nanoantenna]]
 - [[general-berry-mnps3-rashba-20260816]]

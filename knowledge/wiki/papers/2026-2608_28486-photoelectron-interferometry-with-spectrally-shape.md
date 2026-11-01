@@ -2,9 +2,9 @@
 title: "光谱整形多色红外脉冲的光电子干涉计量"
 type: "papers"
 created: "2026-08-31T04:51:46Z"
-updated: "2026-10-30T04:55:43Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["阿秒科学", "光电子干涉", "RABBITT", "光谱整形", "多色探针", "强场超快光学", "deepxiv-论文库", "深度解析"]
-related: ["2408.03105", "2504.06130", "2606.20372", "Golomb尺频率梳", "Photoelectron interferometry with spectrally shaped polychromatic infrared pulses", "RABBIT", "RABBITT", "TDSE", "强场电离", "强场超快", "探针场光谱-时域工程", "激光辅助光电子干涉", "量子拍频", "阿秒科学", "阿秒脉冲列表征"]
+related: ["2408.03105", "2504.06130", "2606.20372", "Golomb尺频率梳", "Photoelectron interferometry with spectrally shaped polychromatic infrared pulses", "RABBIT", "RABBITT", "TDSE", "强场电离", "强场超快", "强场超快光学", "探针场光谱-时域工程", "激光辅助光电子干涉", "量子拍频", "阿秒科学", "阿秒脉冲列表征"]
 source_raw: "2026-2608.28486-photoelectron-interferometry-with-spectrally-shape.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -141,6 +141,7 @@ Gap: 激光辅助光电子干涉 (RABBIT 及其衍生) 是阿秒科学的基石�
 - [[TDSE]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[探针场光谱-时域工程]]
 - [[激光辅助光电子干涉]]
 - [[量子拍频]]

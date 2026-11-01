@@ -2,9 +2,9 @@
 title: "salmon-williams-lax"
 type: "methods"
 created: "2026-10-24T14:26:40Z"
-updated: "2026-10-29T10:55:33Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: ["2505.09387", "TDDFT", "时变密度泛函理论", "面向阿秒物理的时变密度泛函理论技术综述：从气相到固体"]
+related: ["2026-2607_17109-microscopic-origin-of-dephasing-in-solids-from-fir", "2505.09387", "2607.17109", "TDDFT", "arXivID", "时变密度泛函理论", "面向阿秒物理的时变密度泛函理论技术综述：从气相到固体"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -52,8 +52,11 @@ Williams–Lax 依赖抛物带、偶极近似与准静态均匀场假设，在�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2026-2607_17109-microscopic-origin-of-dephasing-in-solids-from-fir]]
 - [[2505.09387]]
+- [[2607.17109]]
 - [[TDDFT]]
+- [[arXivID]]
 - [[时变密度泛函理论]]
 - [[面向阿秒物理的时变密度泛函理论技术综述：从气相到固体]]
 <!-- /linsai-wikilinks -->

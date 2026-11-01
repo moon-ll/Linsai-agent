@@ -2,9 +2,9 @@
 title: "2026-2608_30882-local-phase-space-berry-curvature-and-hall-transport-in-text"
 type: "papers"
 created: "2026-09-26T10:55:47Z"
-updated: "2026-10-25T19:05:04Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["Berry curvature dipole", "Berry 曲率", "Berry曲率", "强场超快", "强场驱动"]
+related: ["Berry", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "强场超快", "强场超快光学", "强场驱动"]
 source_raw: "2026-2608.30882-local-phase-space-berry-curvature-and-hall-transport-in-text.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,9 +90,11 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 <!-- /linsai-wikilinks -->

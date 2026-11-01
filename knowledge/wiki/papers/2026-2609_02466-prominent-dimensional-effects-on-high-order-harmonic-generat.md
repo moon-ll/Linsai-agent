@@ -2,9 +2,9 @@
 title: "2026-2609_02466-prominent-dimensional-effects-on-high-order-harmonic-generat"
 type: "papers"
 created: "2026-09-25T20:14:32Z"
-updated: "2026-10-25T19:05:08Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["2609.02466", "Berry 曲率", "arpes", "dmft", "三步模型", "交变磁体", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2609.02466", "Berry", "Berry 曲率", "Uchida", "arpes", "dmft", "三步模型", "交变磁体", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.02466-prominent-dimensional-effects-on-high-order-harmonic-generat.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,7 +122,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2609.02466]]
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Uchida]]
 - [[arpes]]
 - [[dmft]]
 - [[三步模型]]

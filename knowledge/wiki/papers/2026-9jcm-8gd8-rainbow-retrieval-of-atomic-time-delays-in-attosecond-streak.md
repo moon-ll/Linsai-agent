@@ -2,9 +2,9 @@
 title: "Rainbow retrieval of atomic time delays in attosecond streaking"
 type: "papers"
 created: "2026-10-18T04:51:41Z"
-updated: "2026-10-25T19:05:38Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["阿秒条纹", "原子时间延迟", "电离相位", "rainbow retrieval", "Kheifets组"]
-related: ["Cooper minimum", "Coulomb phase", "RABBIT", "RABBITT", "atomic time delay", "attosecond streaking", "rainbow scattering analysis", "shape resonance", "强场电离", "强场超快"]
+related: ["Cooper minimum", "Coulomb phase", "Han", "RABBIT", "RABBITT", "atomic time delay", "attosecond streaking", "rainbow scattering analysis", "shape resonance", "强场电离", "强场超快"]
 source_raw: "2026-9jcm-8gd8-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,6 +68,7 @@ review_status: "pending"
 
 - [[Cooper minimum]]
 - [[Coulomb phase]]
+- [[Han]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[atomic time delay]]

@@ -2,9 +2,9 @@
 title: "Magnetically tunable symmetry-enforced nodal lines producing huge anomalous Hall conductivity in altermagnetic α-MnTe"
 type: "papers"
 created: "2026-10-10T04:51:33Z"
-updated: "2026-10-26T10:59:02Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["altermagnet", "nodal-line-semimetal", "anomalous-Hall", "topology", "α-MnTe", "symmetry-enforced", "spin-tilt-tuning", "ultrafast-magnetism-candidate"]
-related: ["CrSb", "Floquet-topology", "altermagnetism", "anomalous-Hall-conductivity", "light-driven-magnetic-order", "pump-probe", "symmetry-enforced-band-crossings", "二次谐波产生", "强场超快", "自旋劈裂", "超快磁光", "高次谐波产生"]
+related: ["CrSb", "Floquet-topology", "altermagnetism", "anomalous-Hall-conductivity", "light-driven-magnetic-order", "pump-probe", "symmetry-enforced-band-crossings", "二次谐波产生", "强场超快", "强场超快光学", "自旋劈裂", "超快磁光", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.02416-magnetically-tunable-symmetry-enforced-nodal-lines-producing.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -89,7 +89,9 @@ review_status: "pending"
 - [[symmetry-enforced-band-crossings]]
 - [[二次谐波产生]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[自旋劈裂]]
 - [[超快磁光]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

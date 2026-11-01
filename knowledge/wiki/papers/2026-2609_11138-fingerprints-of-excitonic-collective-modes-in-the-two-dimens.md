@@ -2,9 +2,9 @@
 title: "Fingerprints of Excitonic Collective Modes in the Two-Dimensional Electron Gas"
 type: "papers"
 created: "2026-09-27T12:01:45Z"
-updated: "2026-10-25T19:05:13Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["2DEG", "TDDFT", "collective-modes", "loss-function", "Friedel-oscillations", "exciton"]
-related: ["DFT计算", "TDDFT", "强场超快", "强场驱动", "等离激元", "超快光谱学", "集体激发"]
+related: ["DFT计算", "TDDFT", "强场超快", "强场超快光学", "强场驱动", "等离激元", "超快光谱学", "集体激发"]
 source_raw: "2026-2609.11138-fingerprints-of-excitonic-collective-modes-in-the-two-dimens.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -83,6 +83,7 @@ digest_level: "abstract"
 - [[DFT计算]]
 - [[TDDFT]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[等离激元]]
 - [[超快光谱学]]

@@ -2,9 +2,9 @@
 title: "Repulsion-Driven p-ip 超导：单能谷 Dirac 费米子的拓扑超导相（基于 DMRG）"
 type: "papers"
 created: "2026-10-05T04:51:29Z"
-updated: "2026-10-25T19:05:24Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["拓扑超导", "能谷电子学", "量子几何", "DMRG", "菱面体石墨烯", "p-ip超导", "反常霍尔金属", "配对密度波"]
-related: ["Floquet 拓扑态", "arpes", "quantum metric", "强场泵浦-探测", "强场超快", "强场超快光学", "强场高次谐波", "时间分辨 ARPES", "电荷密度波", "相干控制", "能谷极化", "菱面体石墨烯", "谷极化", "量子几何", "量子几何与超导"]
+related: ["Berry", "Floquet 拓扑态", "Han", "Yan", "arpes", "quantum metric", "强场泵浦-探测", "强场超快", "强场超快光学", "强场高次谐波", "时间分辨 ARPES", "电荷密度波", "相干控制", "能谷极化", "菱面体石墨烯", "谷极化", "量子几何", "量子几何与超导"]
 source_raw: "2026-2609.30365-repulsion-driven-p-i-p-superconductivity-in-a-sing.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -104,7 +104,10 @@ arXiv: 2609.30365 | 作者: Cesar A. Gallegos, Omid Tavakol, Christopher Yang | 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Floquet 拓扑态]]
+- [[Han]]
+- [[Yan]]
 - [[arpes]]
 - [[quantum metric]]
 - [[强场泵浦-探测]]

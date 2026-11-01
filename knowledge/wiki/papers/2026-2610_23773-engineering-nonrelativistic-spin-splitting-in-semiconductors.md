@@ -2,9 +2,9 @@
 title: "通过交错磁近邻工程实现半导体中的非相对论自旋劈裂"
 type: "papers"
 created: "2026-10-27T10:53:24Z"
-updated: "2026-10-27T10:56:43Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["交错磁性", "非相对论自旋劈裂", "近邻耦合", "Rashba劈裂", "强场超快光学"]
-related: ["Berry 曲率", "交错磁近邻", "半导体自旋劈裂", "强场超快", "能隙d波磁体", "自旋劈裂", "虚隧穿", "静电调控"]
+related: ["Berry", "Berry 曲率", "交错磁近邻", "半导体自旋劈裂", "强场超快", "强场超快光学", "能隙d波磁体", "自旋劈裂", "虚隧穿", "静电调控"]
 source_raw: "2026-2610.23773-engineering-nonrelativistic-spin-splitting-in-semiconductors.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -69,18 +69,6 @@ review_status: "pending"
 - 原始材料：2026-2610.23773-engineering-nonrelativistic-spin-splitting-in-semiconductors.md
 - 蒸馏时间：2026-10-27T10:53:24Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry 曲率]]
-- [[交错磁近邻]]
-- [[半导体自旋劈裂]]
-- [[强场超快]]
-- [[能隙d波磁体]]
-- [[自旋劈裂]]
-- [[虚隧穿]]
-- [[静电调控]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -91,3 +79,18 @@ review_status: "pending"
 **适用边界**：摘要级：材料组合/劈裂幅度/调控范围/时间尺度未给；'Rashba 消失 d 波保留'窗口宽度与可重复性未知；强场下载流子注入/界面重构耐受性未验证；静态能带劈裂与超快非平衡劈裂需区分（无 PDF）。
 **代表作**：Engineering nonrelativistic spin splitting in semiconductors via altermagnetic proximity, arXiv:2610.23773 (2026)
 *方法卡回补 2026-10-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[Berry 曲率]]
+- [[交错磁近邻]]
+- [[半导体自旋劈裂]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[能隙d波磁体]]
+- [[自旋劈裂]]
+- [[虚隧穿]]
+- [[静电调控]]
+<!-- /linsai-wikilinks -->

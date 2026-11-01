@@ -2,9 +2,9 @@
 title: "渐近库仑相/连续态-连续态（cc）延迟解析近似"
 type: "methods"
 created: "2026-10-24T10:45:59Z"
-updated: "2026-10-25T18:56:30Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: ["2024-2407_14160-angular-momentum-dependence-in-multiphoton-ionization-and-at", "2407.14160"]
+related: ["2024-2407_14160-angular-momentum-dependence-in-multiphoton-ionization-and-at", "2407.14160", "2610.15251", "arXivID"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.6
@@ -56,4 +56,6 @@ RABITT 边带延迟可分解为内禀 Wigner 延迟加红外缀饰场与剩余�
 
 - [[2024-2407_14160-angular-momentum-dependence-in-multiphoton-ionization-and-at]]
 - [[2407.14160]]
+- [[2610.15251]]
+- [[arXivID]]
 <!-- /linsai-wikilinks -->

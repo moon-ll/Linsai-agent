@@ -2,9 +2,9 @@
 title: "As/SnS2 范德华异质结的对称性工程增强红外 SHG 与位移电流"
 type: "papers"
 created: "2026-09-30T04:53:46Z"
-updated: "2026-10-25T19:05:42Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["vdW异质结", "二次谐波产生", "位移电流", "对称性工程", "强场超快", "SnS2", "砷烯"]
-related: ["Bulk photovoltaic effect / shift current", "Moiré强场探测", "二次谐波产生", "位移电流", "对称性破缺与非线性光学", "强场泵浦-探测", "强场超快", "强场驱动", "相位匹配", "红外波段非线性", "范德华异质结", "非线性光学", "高次谐波产生"]
+related: ["Bulk photovoltaic effect / shift current", "Han", "Moiré强场探测", "二次谐波产生", "位移电流", "对称性破缺与非线性光学", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "红外波段非线性", "范德华异质结", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-acs.jpclett.5c03998-enhanced-infrared-second-harmonic-generation-and-shift-curre.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -68,16 +68,19 @@ review_status: "pending"
 ## 关联概念
 
 - [[Bulk photovoltaic effect / shift current]]
+- [[Han]]
 - [[Moiré强场探测]]
 - [[二次谐波产生]]
 - [[位移电流]]
 - [[对称性破缺与非线性光学]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[红外波段非线性]]
 - [[范德华异质结]]
 - [[非线性光学]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

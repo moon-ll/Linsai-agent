@@ -2,9 +2,9 @@
 title: "Termination-dependent surface Fermiology in the intercalated altermagnet CoNb4Se8"
 type: "papers"
 created: "2026-10-30T04:51:25Z"
-updated: "2026-10-30T10:54:56Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["强场超快光学", "微区ARPES", "表面费米学", "交错磁性", "CoNb4Se8"]
-related: ["arpes", "交变磁体", "交错磁性", "体相—表面对应", "强场超快", "强场超快光谱", "相干控制", "表面态", "表面终止效应", "非线性光学"]
+related: ["arpes", "交变磁体", "交错磁性", "体相—表面对应", "强场超快", "强场超快光学", "强场超快光谱", "相干控制", "表面态", "表面终止效应", "非线性光学"]
 source_raw: "2026-2610.23375-termination-dependent-surface-fermiology-in-the-intercalated.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -125,6 +125,7 @@ review_status: "pending"
 - [[交错磁性]]
 - [[体相—表面对应]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快光谱]]
 - [[相干控制]]
 - [[表面态]]

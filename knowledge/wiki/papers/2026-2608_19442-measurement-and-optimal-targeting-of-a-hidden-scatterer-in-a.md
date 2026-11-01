@@ -2,9 +2,9 @@
 title: "2026-2608_19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a"
 type: "papers"
 created: "2026-09-26T15:18:56Z"
-updated: "2026-10-24T11:01:35Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "量子几何", "量子几何反演"]
+related: ["Heide", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2026-2608.19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,6 +103,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Heide]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[强场驱动]]

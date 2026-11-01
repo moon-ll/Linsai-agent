@@ -2,9 +2,9 @@
 title: "rabi-oscillation"
 type: "methods"
 created: "2026-10-17T10:27:02Z"
-updated: "2026-11-01T11:30:00Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: ["2603.19875", "库仑关联对单层TMDC高次谐波生成的影响", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2603.19875", "DFT计算", "sbe-bloch-equations", "库仑关联对单层TMDC高次谐波生成的影响", "量子拍读出", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -51,7 +51,10 @@ Rabi 振荡：二能级系统在近共振驱动下的布居相干振荡，Rabi �
 ## 关联概念
 
 - [[2603.19875]]
+- [[DFT计算]]
+- [[sbe-bloch-equations]]
 - [[库仑关联对单层TMDC高次谐波生成的影响]]
+- [[量子拍读出]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

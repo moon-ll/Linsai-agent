@@ -31,6 +31,9 @@ from paths import PROJECT_ROOT  # noqa: E402
 
 ANCHOR_DIR = PROJECT_ROOT / "references" / "anchors"
 ANCHOR_DB = ANCHOR_DIR / "anchor-db.json"
+# v7.2.75 并入的真实成功范本目录（模块级常量：测试可 patch 隔离，
+# 否则 ingest() 在测试环境会静默并入真实范本，破坏确定性）
+TEMPLATES_DIR = PROJECT_ROOT / "references" / "nsfc-templates"
 
 # 项目书模块标题模式（兼容常见写法）
 MODULE_PATTERNS = {
@@ -164,9 +167,8 @@ def ingest(source_dir: Optional[Path] = None) -> Dict[str, Any]:
     """
     sources = [source_dir] if source_dir else [ANCHOR_DIR]
     if not source_dir:
-        tmpl = PROJECT_ROOT / "references" / "nsfc-templates"
-        if tmpl.exists():
-            sources.append(tmpl)
+        if TEMPLATES_DIR.exists():
+            sources.append(TEMPLATES_DIR)
     db: Dict[str, Any] = {"anchors": [], "updated_at": now_utc()}
     seen = set()
     for src in sources:

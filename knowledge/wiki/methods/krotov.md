@@ -2,9 +2,9 @@
 title: "Krotov 方法"
 type: "methods"
 created: "2026-10-17T06:42:48Z"
-updated: "2026-11-01T09:00:00Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["2610.15251"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -53,5 +53,5 @@ Krotov 法是量子最优控制的另一族单调收敛算法：以迭代更新�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2610.15251]]
 <!-- /linsai-wikilinks -->

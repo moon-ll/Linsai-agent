@@ -2,9 +2,9 @@
 title: "High-harmonic generation in topological materials: a comprehensive review"
 type: "papers"
 created: "2026-10-24T18:53:31Z"
-updated: "2026-10-25T19:05:43Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["拓扑材料", "高次谐波产生", "强场超快光学", "CD与椭圆率依赖"]
-related: ["偏振与椭圆率控制", "强场超快", "强场超快光学", "拓扑特异性与拓扑敏感性", "相干控制", "高次谐波产生"]
+related: ["general-ssh-weyl-20260920", "偏振与椭圆率控制", "强场超快", "强场超快光学", "拓扑特异性与拓扑敏感性", "相干控制", "高次谐波产生"]
 source_raw: "2026-aea1b4-high-harmonic-generation-in-topological-materials-a-comprehe.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -84,6 +84,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[general-ssh-weyl-20260920]]
 - [[偏振与椭圆率控制]]
 - [[强场超快]]
 - [[强场超快光学]]

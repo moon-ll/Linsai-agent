@@ -2,9 +2,9 @@
 title: "对称性与量子干涉在阿秒尺度强场动力学中的作用"
 type: "papers"
 created: "2026-10-28T10:53:12Z"
-updated: "2026-10-29T10:55:25Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["阿秒物理", "强场电离", "量子干涉", "光电子全息", "非经典光", "deepxiv-论文库", "深度解析", "强场阿秒物理综述: 动力学对称性 x 量子轨道干涉 x 光电子全息 x NSDI"]
-related: ["2604.12646", "2605.31160", "Krausz", "Symmetry and Quantum Interference in the Attosecond Domain", "光电子动量分布", "再散射动力学", "双电离", "强场电离", "强场超快", "强场超快光学", "量子轨道", "阿秒科学"]
+related: ["2604.12646", "2605.31160", "Krausz", "Lange", "Symmetry and Quantum Interference in the Attosecond Domain", "Tyulnev", "光电子动量分布", "再散射动力学", "双电离", "强场电离", "强场超快", "强场超快光学", "量子轨道", "阿秒科学"]
 source_raw: "2026-2610.26901-symmetry-and-quantum-interference-in-the-attosecon.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -192,7 +192,9 @@ Gap: 强场与阿秒科学里对称性与量子干涉通常分散在不同子领
 - [[2604.12646]]
 - [[2605.31160]]
 - [[Krausz]]
+- [[Lange]]
 - [[Symmetry and Quantum Interference in the Attosecond Domain]]
+- [[Tyulnev]]
 - [[光电子动量分布]]
 - [[再散射动力学]]
 - [[双电离]]

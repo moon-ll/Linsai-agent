@@ -2,9 +2,9 @@
 title: "Ultrafast Magneto-Optical Fingerprints of Altermagnetism in MnTe"
 type: "papers"
 created: "2026-09-28T18:53:04Z"
-updated: "2026-10-26T10:59:17Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["altermagnetism", "ultrafast-magneto-optics", "pump-probe", "MnTe", "Kerr-effect", "Voigt-effect", "PRL"]
-related: ["Berry 曲率", "MnPS3", "MnTe时间分辨磁光", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "交变磁性", "强场超快", "强场超快磁光探测", "强场驱动", "瞬态磁光指纹", "自旋劈裂", "超快磁光", "非线性光学"]
+related: ["Berry", "Berry 曲率", "MnPS3", "MnTe时间分辨磁光", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁体", "交变磁性", "强场超快", "强场超快光学", "强场超快磁光探测", "强场驱动", "瞬态磁光指纹", "自旋劈裂", "超快磁光", "非线性光学"]
 source_raw: "2026-PhysRevLett.136.256702-ultrafast-magneto-optical-fingerprints-of-altermagnetism-in.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -71,6 +71,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[MnTe时间分辨磁光]]
@@ -79,6 +80,7 @@ review_status: "pending"
 - [[交变磁体]]
 - [[交变磁性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快磁光探测]]
 - [[强场驱动]]
 - [[瞬态磁光指纹]]

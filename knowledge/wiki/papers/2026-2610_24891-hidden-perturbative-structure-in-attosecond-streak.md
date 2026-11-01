@@ -2,9 +2,9 @@
 title: "阿秒 Streaking 中的隐藏微扰结构：连续体—连续体角动量倾向"
 type: "papers"
 created: "2026-10-27T04:52:29Z"
-updated: "2026-10-27T18:56:40Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["阿秒科学", "强场超快光学", "角动量分辨谱学", "电子关联"]
-related: ["2610.24891", "Fano 共振", "Krausz", "RABBIT", "RABBITT", "TDSE", "VMI", "XUV attochirp", "双电子 TDSE", "多光子响应", "孤立阿秒脉冲", "强场超快", "连续体—连续体跃迁", "阿秒 streaking", "阿秒科学"]
+related: ["2610.24891", "Fano 共振", "Gao", "Han", "Krausz", "RABBIT", "RABBITT", "TDSE", "VMI", "XUV attochirp", "双电子 TDSE", "多光子响应", "孤立阿秒脉冲", "强场超快", "强场超快光学", "连续体—连续体跃迁", "阿秒 streaking", "阿秒科学"]
 source_raw: "2026-2610.24891-hidden-perturbative-structure-in-attosecond-streak.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -166,6 +166,8 @@ Gap: 阿秒条纹术本质上是非微扰多光子过程, Fano 连续态-连续�
 
 - [[2610.24891]]
 - [[Fano 共振]]
+- [[Gao]]
+- [[Han]]
 - [[Krausz]]
 - [[RABBIT]]
 - [[RABBITT]]
@@ -176,6 +178,7 @@ Gap: 阿秒条纹术本质上是非微扰多光子过程, Fano 连续态-连续�
 - [[多光子响应]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[连续体—连续体跃迁]]
 - [[阿秒 streaking]]
 - [[阿秒科学]]

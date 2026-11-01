@@ -2,9 +2,9 @@
 title: "第一性原理DFT能带计算（含磁序薄膜体系）"
 type: "methods"
 created: "2026-10-09T23:42:33Z"
-updated: "2026-11-01T10:00:00Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: ["2408.08835", "2503.16670", "DFT计算", "arpes", "交变磁体", "自旋劈裂", "量子度规"]
+related: ["2024-2408.08835-altermagnetism-in-the-layered-intercalated-transition-metal", "2408.08835", "2503.16670", "DFT计算", "arpes", "dmft", "交变磁体", "自旋劈裂", "量子度规"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.5
@@ -64,10 +64,12 @@ settled_count: 3
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2024-2408.08835-altermagnetism-in-the-layered-intercalated-transition-metal]]
 - [[2408.08835]]
 - [[2503.16670]]
 - [[DFT计算]]
 - [[arpes]]
+- [[dmft]]
 - [[交变磁体]]
 - [[自旋劈裂]]
 - [[量子度规]]

@@ -2,9 +2,9 @@
 title: "Kubo公式/线性响应输运计算"
 type: "methods"
 created: "2026-09-25T23:22:46Z"
-updated: "2026-11-01T09:00:00Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: ["Berry", "Berry曲率", "Kubo公式", "量子几何"]
+related: ["Berry", "Berry曲率", "Han", "Kubo公式", "量子几何"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.6
@@ -55,6 +55,7 @@ Kubo 线性响应公式把输运系数写成微扰下电流-电流关联函数�
 
 - [[Berry]]
 - [[Berry曲率]]
+- [[Han]]
 - [[Kubo公式]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

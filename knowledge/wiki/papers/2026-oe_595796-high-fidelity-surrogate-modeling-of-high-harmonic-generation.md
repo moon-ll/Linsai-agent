@@ -2,9 +2,9 @@
 title: "2026-oe_595796-high-fidelity-surrogate-modeling-of-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T11:23:41Z"
-updated: "2026-10-25T19:05:47Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["TDSE", "general-quantum-geometry-inversion-20260726", "强场超快", "截止定律", "高次谐波产生"]
+related: ["TDSE", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "截止定律", "高次谐波产生"]
 source_raw: "2026-oe.595796-high-fidelity-surrogate-modeling-of-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,6 +88,7 @@ digest_level: "abstract"
 - [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[截止定律]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

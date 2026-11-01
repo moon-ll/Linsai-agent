@@ -2,9 +2,9 @@
 title: "分数陈绝缘体-超导体异质结中的 Parafermion：自旋极化的作用"
 type: "papers"
 created: "2026-10-10T18:51:37Z"
-updated: "2026-10-25T19:05:28Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["parafermion", "分数陈绝缘体", "分数量子反常霍尔", "MoTe2", "菱面体石墨烯", "拓扑序", "6π约瑟夫森效应", "能谷电子学"]
-related: ["Floquet拓扑态", "Halperin态", "Jain态", "circular-dichroism", "pump-probe", "分数量子霍尔", "强场超快", "强场驱动", "强场驱动相变", "扭转MoTe2", "能谷极化", "菱面体石墨烯", "谷极化"]
+related: ["Floquet拓扑态", "Halperin态", "Jain态", "circular-dichroism", "pump-probe", "分数量子霍尔", "强场超快", "强场超快光学", "强场驱动", "强场驱动相变", "扭转MoTe2", "能谷极化", "菱面体石墨烯", "谷极化"]
 source_raw: "2026-2610.01486-parafermions-in-fractional-chern-insulator-superco.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -87,6 +87,7 @@ review_status: "pending"
 - [[pump-probe]]
 - [[分数量子霍尔]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[强场驱动相变]]
 - [[扭转MoTe2]]

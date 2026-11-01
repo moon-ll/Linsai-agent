@@ -2,9 +2,9 @@
 title: "1T-TaS2 中亚稳相的光学调控：trARPES 视角的精读笔记"
 type: "papers"
 created: "2026-09-30T04:51:06Z"
-updated: "2026-09-30T04:58:32Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["1T-TaS2", "trARPES", "电荷密度波", "Mott 绝缘体", "亚稳相", "光致相变", "强场超快"]
-related: ["Hubbard 带", "Mott-CDW 耦合", "arpes", "光致相变", "周期性晶格畸变 PLD", "强场泵浦-探测", "强场超快", "电荷密度波"]
+related: ["Hubbard 带", "Mott-CDW 耦合", "arpes", "光致相变", "周期性晶格畸变 PLD", "强场泵浦-探测", "强场超快", "强场超快光学", "电荷密度波"]
 source_raw: "2026-PhysRevB.113.035113-optical-control-of-a-metastable-phase-in-the-charge-density.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,18 +51,6 @@ review_status: "pending"
 - 原始材料：2026-PhysRevB.113.035113-optical-control-of-a-metastable-phase-in-the-charge-density.md
 - 蒸馏时间：2026-09-30T04:51:06Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Hubbard 带]]
-- [[Mott-CDW 耦合]]
-- [[arpes]]
-- [[光致相变]]
-- [[周期性晶格畸变 PLD]]
-- [[强场泵浦-探测]]
-- [[强场超快]]
-- [[电荷密度波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +68,17 @@ review_status: "pending"
 **适用边界**：阈值本质（单/多光子非线性 vs CDW 序参量塌缩的合作性阈值）未明确；亚稳相寿命量级（ns/µs/热力学亚稳）未定；'连续可调'的物理量（载流子密度 vs CDW/PLD 序参量连续衰减）两种图像未区分；更强/更短脉冲能否跳过亚稳相直接进入 Floquet 态未探索。
 **代表作**：1T-TaS₂ 光控亚稳相 trARPES（Saha et al.，本文，PRB 113, 035113）；'阈值扫描 + 亚稳态表征'工作流可迁移到莫尔平带体系。
 *方法卡回补 2026-09-30*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Hubbard 带]]
+- [[Mott-CDW 耦合]]
+- [[arpes]]
+- [[光致相变]]
+- [[周期性晶格畸变 PLD]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[电荷密度波]]
+<!-- /linsai-wikilinks -->

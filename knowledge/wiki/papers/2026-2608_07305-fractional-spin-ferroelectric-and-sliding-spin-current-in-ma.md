@@ -2,9 +2,9 @@
 title: "2026-2608_07305-fractional-spin-ferroelectric-and-sliding-spin-current-in-ma"
 type: "papers"
 created: "2026-08-29T13:52:36Z"
-updated: "2026-10-26T10:59:03Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["Berry 曲率", "固体高次谐波", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "量子几何", "量子度规"]
+related: ["Berry", "Berry 曲率", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2608.07305-fractional-spin-ferroelectric-and-sliding-spin-current-in-ma.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,9 +130,11 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[自旋劈裂]]

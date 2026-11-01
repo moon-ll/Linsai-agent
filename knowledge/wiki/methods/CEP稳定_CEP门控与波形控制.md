@@ -2,9 +2,9 @@
 title: "CEP稳定、CEP门控与波形控制"
 type: "methods"
 created: "2026-10-31T11:37:57Z"
-updated: "2026-11-01T10:00:00Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["孤立阿秒脉冲"]
+related: ["孤立阿秒脉冲", "波形控制", "相对论等离子体镜面", "隧穿时间"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -41,4 +41,7 @@ source_type: "briefing"
 ## 关联概念
 
 - [[孤立阿秒脉冲]]
+- [[波形控制]]
+- [[相对论等离子体镜面]]
+- [[隧穿时间]]
 <!-- /linsai-wikilinks -->

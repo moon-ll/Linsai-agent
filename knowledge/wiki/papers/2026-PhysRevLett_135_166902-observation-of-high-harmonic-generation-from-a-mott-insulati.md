@@ -2,9 +2,9 @@
 title: "Mott绝缘铜氧化物中高次谐波产生的观测"
 type: "papers"
 created: "2026-09-28T04:55:43Z"
-updated: "2026-10-25T19:05:40Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["HHG", "Mott绝缘体", "强场超快", "Hubbard模型", "多体效应", "铜氧化物"]
-related: ["Berry曲率", "Hubbard模型精确对角化", "Mott绝缘体", "TDDFT", "半导体Bloch方程", "强关联体系", "强场moiré探测", "强场多体物理", "强场超快", "有限尺寸效应", "高次谐波产生"]
+related: ["Berry", "Berry曲率", "Ghimire", "Hubbard模型精确对角化", "Mott绝缘体", "TDDFT", "Vampa", "半导体Bloch方程", "强关联体系", "强场moiré探测", "强场多体物理", "强场超快", "有限尺寸效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-PhysRevLett.135.166902-observation-of-high-harmonic-generation-from-a-mott-insulati.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -68,10 +68,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry曲率]]
+- [[Ghimire]]
 - [[Hubbard模型精确对角化]]
 - [[Mott绝缘体]]
 - [[TDDFT]]
+- [[Vampa]]
 - [[半导体Bloch方程]]
 - [[强关联体系]]
 - [[强场moiré探测]]
@@ -79,4 +82,5 @@ review_status: "pending"
 - [[强场超快]]
 - [[有限尺寸效应]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

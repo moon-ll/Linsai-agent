@@ -2,9 +2,9 @@
 title: "Langevin Flow Maps：高效分子动力学与过渡路径采样"
 type: "papers"
 created: "2026-10-18T10:52:53Z"
-updated: "2026-10-24T05:01:26Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["papers", "molecular-dynamics", "machine-learning-force-field", "langevin-dynamics", "transition-path-sampling", "ultrafast-dynamics"]
-related: ["强场分子动力学", "强场电离", "强场超快", "强场驱动", "朗之万动力学", "机器学习力场", "瞬态量子相变", "过渡路径采样", "非绝热动力学"]
+related: ["Lange", "强场分子动力学", "强场电离", "强场超快", "强场驱动", "朗之万动力学", "机器学习力场", "瞬态量子相变", "过渡路径采样", "非绝热动力学"]
 source_raw: "2026-2610.05998-langevin-flow-maps-efficient-molecular-dynamics-and-transiti.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -69,6 +69,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Lange]]
 - [[强场分子动力学]]
 - [[强场电离]]
 - [[强场超快]]

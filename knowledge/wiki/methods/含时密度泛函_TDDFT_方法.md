@@ -2,9 +2,9 @@
 title: "含时密度泛函（TDDFT）方法"
 type: "methods"
 created: "2026-10-31T11:38:09Z"
-updated: "2026-11-01T09:00:00Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["TDDFT", "层间耦合"]
+related: ["DFT计算", "TDDFT", "固体HHG数值计算方法体系", "层间耦合"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -41,6 +41,8 @@ TDDFT 直接计算晶体在强场下的含时电流，可从头算给出谐波�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[DFT计算]]
 - [[TDDFT]]
+- [[固体HHG数值计算方法体系]]
 - [[层间耦合]]
 <!-- /linsai-wikilinks -->

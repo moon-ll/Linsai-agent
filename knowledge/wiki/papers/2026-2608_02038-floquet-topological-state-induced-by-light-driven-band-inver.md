@@ -2,9 +2,9 @@
 title: "2026-2608_02038-floquet-topological-state-induced-by-light-driven-band-inver"
 type: "papers"
 created: "2026-09-25T18:38:20Z"
-updated: "2026-10-25T19:04:34Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["Floquet topological state induced by light-driven band inversion in SnTe", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "强场驱动", "瞬态量子相位", "瞬态量子相位测量", "莫尔超晶格", "量子几何", "阿秒科学"]
+related: ["Floquet topological state induced by light-driven band inversion in SnTe", "Jiang", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位", "瞬态量子相位测量", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2026-2608.02038-floquet-topological-state-induced-by-light-driven-band-inver.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -176,9 +176,11 @@ I have the paper's abstract and metadata. Note: this paper is about quantum Gibb
 ## 关联概念
 
 - [[Floquet topological state induced by light-driven band inversion in SnTe]]
+- [[Jiang]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[瞬态量子相位]]
 - [[瞬态量子相位测量]]

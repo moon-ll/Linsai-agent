@@ -2,9 +2,9 @@
 title: "2026-2609_07796-temperature-dependent-nonlinear-optics-from-first-principles"
 type: "papers"
 created: "2026-09-27T03:43:43Z"
-updated: "2026-10-25T19:05:12Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["2609.07796", "二次谐波产生", "层间剪切模", "强场超快", "强场驱动", "相位匹配", "量子几何", "非线性光学"]
+related: ["2609.07796", "Berry", "二次谐波产生", "层间剪切模", "强场超快", "强场驱动", "相位匹配", "量子几何", "非线性光学"]
 source_raw: "2026-2609.07796-temperature-dependent-nonlinear-optics-from-first-principles.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,6 +124,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2609.07796]]
+- [[Berry]]
 - [[二次谐波产生]]
 - [[层间剪切模]]
 - [[强场超快]]

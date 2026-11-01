@@ -2,9 +2,9 @@
 title: "Full Minimal Coupling All-Electron Real-Time TDDFT for X-Ray-Matter Interactions"
 type: "papers"
 created: "2026-09-29T04:53:37Z"
-updated: "2026-10-25T19:05:16Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["RT-TDDFT", "minimal-coupling", "X-ray-matter-interaction", "FHI-aims", "all-electron", "non-perturbative", "vector-potential"]
-related: ["TDDFT", "X射线超快动力学", "全电子TDDFT", "强场超快", "强场非微扰光物质相互作用", "矢势空间结构", "高次谐波产生"]
+related: ["TDDFT", "X射线超快动力学", "全电子TDDFT", "强场超快", "强场超快光学", "强场非微扰光物质相互作用", "矢势空间结构", "高次谐波产生"]
 source_raw: "2026-2609.16441-full-minimal-coupling-all-electron-real-time-tddft-for-x-ray.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -74,6 +74,7 @@ review_status: "pending"
 - [[X射线超快动力学]]
 - [[全电子TDDFT]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场非微扰光物质相互作用]]
 - [[矢势空间结构]]
 - [[高次谐波产生]]

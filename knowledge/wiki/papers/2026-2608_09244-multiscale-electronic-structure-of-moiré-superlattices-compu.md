@@ -2,9 +2,9 @@
 title: "2026-2608_09244-multiscale-electronic-structure-of-moiré-superlattices-compu"
 type: "papers"
 created: "2026-08-29T09:43:18Z"
-updated: "2026-10-24T11:01:25Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
+related: ["强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2608.09244-multiscale-electronic-structure-of-moiré-superlattices-compu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -138,6 +138,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[量子几何]]

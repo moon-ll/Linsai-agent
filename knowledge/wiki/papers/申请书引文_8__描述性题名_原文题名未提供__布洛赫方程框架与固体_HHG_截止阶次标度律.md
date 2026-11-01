@@ -2,9 +2,9 @@
 title: "申请书引文[8]（描述性题名，原文题名未提供）：布洛赫方程框架与固体 HHG 截止阶次标度律"
 type: "papers"
 created: "2026-10-31T06:19:03Z"
-updated: "2026-10-31T06:19:03Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: []
+related: ["Vampa", "Vampa 等"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,6 @@ Vampa 等
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Vampa]]
+- [[Vampa 等]]
 <!-- /linsai-wikilinks -->

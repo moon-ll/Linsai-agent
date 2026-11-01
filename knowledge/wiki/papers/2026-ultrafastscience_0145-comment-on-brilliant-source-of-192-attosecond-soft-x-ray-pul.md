@@ -1,18 +1,16 @@
 ---
-
 title: "2026-ultrafastscience_0145-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul"
 type: "papers"
 created: "2026-09-25T18:50:01Z"
-updated: "2026-09-26T05:00:43Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["2510.17949", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
+related: ["2510.17949", "Han", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
 source_raw: "2026-ultrafastscience.0145-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -66,13 +64,6 @@ digest_level: "abstract"
   - 原始材料：2026-ultrafastscience.0145-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul.md
   - 蒸馏时间：2026-09-25T18:49:36Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2510.17949]]
-- [[general-attosecond-streaking-20260822]]
-- [[阿秒条纹相机]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +81,12 @@ digest_level: "abstract"
 **适用边界**：评论文章、摘要级信息：排除各通道后剩余脉宽、VTGPA 收敛问题是否系统性风险、双方共识边界均未给出；具体论证细节待读全文。
 **代表作**：Ultrafast Science 评论（Han/Liang/Liu/Lin，本文，与 arXiv:2510.17949 配套）。
 *方法卡回补 2026-09-28*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2510.17949]]
+- [[Han]]
+- [[general-attosecond-streaking-20260822]]
+- [[阿秒条纹相机]]
+<!-- /linsai-wikilinks -->

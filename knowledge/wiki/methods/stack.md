@@ -2,9 +2,9 @@
 title: "hBN封装双栅扭转双层石墨烯器件制备（tear-and-stack拣取转移）"
 type: "methods"
 created: "2026-10-17T23:41:46Z"
-updated: "2026-10-17T23:41:46Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["2026-2608_04151-valley-polarization-of-moiré-interlayer-exciton-co", "arXivID"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,5 +60,6 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2026-2608_04151-valley-polarization-of-moiré-interlayer-exciton-co]]
+- [[arXivID]]
 <!-- /linsai-wikilinks -->

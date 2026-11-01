@@ -2,9 +2,9 @@
 title: "Quantum tomography of bright squeezed vacuum via strong-field ionization"
 type: "papers"
 created: "2026-10-22T04:53:38Z"
-updated: "2026-10-30T10:54:56Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["强场超快光学", "量子光学", "压缩真空", "量子态层析", "光电子动力学", "deepxiv-论文库", "深度解析", "量子光学 × 强场物理 / 明亮压缩真空(BSV)/ subcycle 电子动力学 / 量子态层析"]
-related: ["2511.18362", "2604.06703", "2604.06707", "2604.13485", "2607.06395", "2610.16077", "BSV-driven HHG", "COLTRIMS", "Wigner函数", "bright squeezed vacuum", "三步模型", "亚周期电子动力学", "亮压缩真空", "光子数符合测量", "刘运全", "压缩态", "强场电离", "强场超快", "明亮压缩真空", "量子光场控制", "阿秒科学"]
+related: ["2511.18362", "2604.06703", "2604.06707", "2604.13485", "2607.06395", "2610.16077", "BSV-driven HHG", "COLTRIMS", "Lewenstein", "Stammer", "Wang", "Wigner函数", "bright squeezed vacuum", "三步模型", "亚周期电子动力学", "亮压缩真空", "光子数符合测量", "刘运全", "压缩态", "强场电离", "强场超快", "强场超快光学", "明亮压缩真空", "量子光场控制", "阿秒科学"]
 source_raw: "2026-2610.16077-quantum-tomography-of-bright-squeezed-vacuum-via-s.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -168,6 +168,9 @@ Gap: 强场电离与阿秒科学长期在半经典框架内工作(把相干态�
 - [[2610.16077]]
 - [[BSV-driven HHG]]
 - [[COLTRIMS]]
+- [[Lewenstein]]
+- [[Stammer]]
+- [[Wang]]
 - [[Wigner函数]]
 - [[bright squeezed vacuum]]
 - [[三步模型]]
@@ -178,6 +181,7 @@ Gap: 强场电离与阿秒科学长期在半经典框架内工作(把相干态�
 - [[压缩态]]
 - [[强场电离]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[明亮压缩真空]]
 - [[量子光场控制]]
 - [[阿秒科学]]

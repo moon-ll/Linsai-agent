@@ -2,9 +2,9 @@
 title: "Attoquants：阿秒脉冲的量子光学新范式——无需模式锁定的纠缠态方案"
 type: "papers"
 created: "2026-08-28T11:41:24Z"
-updated: "2026-10-26T10:59:09Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["阿秒科学", "高次谐波产生", "量子光学", "多模纠缠", "模式锁定"]
-related: ["2608.17854", "HHG", "RABBIT", "TDDFT", "TDSE", "Wigner function", "attosecond pulse train", "bright squeezed vacuum", "entangled coherent states", "mode-locking", "multi-atom HHG", "压缩态", "强场超快", "相位匹配", "阿秒科学", "阿秒脉冲串", "阿秒脉冲合成"]
+related: ["2608.17854", "HHG", "RABBIT", "Rasputnyi", "TDDFT", "TDSE", "Wigner function", "attosecond pulse train", "bright squeezed vacuum", "entangled coherent states", "mode-locking", "multi-atom HHG", "压缩态", "强场超快", "强场超快光学", "相位匹配", "阿秒科学", "阿秒脉冲串", "阿秒脉冲合成"]
 source_raw: "2026-2608.17854-a-quantum-optical-concept-of-attosecond-pulses-the.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -160,6 +160,7 @@ Gap: 阿秒脉冲串的经典图像要求高次谐波间相位锁定（mode-lock
 - [[2608.17854]]
 - [[HHG]]
 - [[RABBIT]]
+- [[Rasputnyi]]
 - [[TDDFT]]
 - [[TDSE]]
 - [[Wigner function]]
@@ -170,6 +171,7 @@ Gap: 阿秒脉冲串的经典图像要求高次谐波间相位锁定（mode-lock
 - [[multi-atom HHG]]
 - [[压缩态]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相位匹配]]
 - [[阿秒科学]]
 - [[阿秒脉冲串]]

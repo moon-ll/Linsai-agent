@@ -2,9 +2,9 @@
 title: "强场太赫兹与中红外辐射对量子材料的探测与操控（综述）"
 type: "papers"
 created: "2026-10-16T04:51:40Z"
-updated: "2026-10-26T04:59:10Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["强场超快光学", "太赫兹光谱", "中红外", "量子材料", "非线性电子动力学", "集体激发耦合", "综述", "deepxiv-论文库", "深度解析", "强场THz/MIR非线性谱学与量子材料调控 (综述)"]
-related: ["2610.12136", "Dynamical many-body control of high harmonic generation in a Mott insulator", "Mott绝缘体", "Probing and Manipulating Quantum Materials with Strong-field Terahertz and Mid-infrared Radiation", "SECUF大科学装置", "TDDFT", "arpes", "对称性敏感响应", "序参量场致调控", "强场THz/MIR驱动非平衡态", "强场THz驱动", "强场超快", "电荷密度波", "相干声子", "集体模式耦合", "非线性光学"]
+related: ["2610.12136", "Dynamical many-body control of high harmonic generation in a Mott insulator", "Han", "Mott绝缘体", "Probing and Manipulating Quantum Materials with Strong-field Terahertz and Mid-infrared Radiation", "SECUF大科学装置", "TDDFT", "arpes", "对称性敏感响应", "序参量场致调控", "强场THz/MIR驱动非平衡态", "强场THz驱动", "强场超快", "强场超快光学", "电荷密度波", "相干声子", "集体模式耦合", "非线性光学"]
 source_raw: "2026-2610.11126-probing-and-manipulating-quantum-materials-with-st.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -151,6 +151,7 @@ Gap: 量子材料中电荷/自旋/轨道/晶格多自由度相互作用难以在
 
 - [[2610.12136]]
 - [[Dynamical many-body control of high harmonic generation in a Mott insulator]]
+- [[Han]]
 - [[Mott绝缘体]]
 - [[Probing and Manipulating Quantum Materials with Strong-field Terahertz and Mid-infrared Radiation]]
 - [[SECUF大科学装置]]
@@ -161,6 +162,7 @@ Gap: 量子材料中电荷/自旋/轨道/晶格多自由度相互作用难以在
 - [[强场THz/MIR驱动非平衡态]]
 - [[强场THz驱动]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[电荷密度波]]
 - [[相干声子]]
 - [[集体模式耦合]]

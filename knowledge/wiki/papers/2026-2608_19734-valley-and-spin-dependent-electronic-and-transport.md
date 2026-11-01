@@ -2,9 +2,9 @@
 title: "2026-2608_19734-valley-and-spin-dependent-electronic-and-transport"
 type: "papers"
 created: "2026-08-29T12:53:59Z"
-updated: "2026-10-26T10:59:09Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["deepxiv-论文库", "深度解析", "反铁磁能谷电子学 (DFT 材料预测)"]
-related: ["Berry 曲率", "CrSb", "Valley- and Spin-Dependent Electronic and Transport Properties of Two-Dimensional Altermagnetic Titanium-Based Chalcogenide Halides", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "量子几何张量", "量子度规", "阿秒科学", "非线性光学"]
+related: ["Berry", "Berry 曲率", "CrSb", "Valley- and Spin-Dependent Electronic and Transport Properties of Two-Dimensional Altermagnetic Titanium-Based Chalcogenide Halides", "arpes", "交变磁体", "交变磁性（altermagnetism）", "反常霍尔效应", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "量子几何张量", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2608.19734-valley-and-spin-dependent-electronic-and-transport.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -173,11 +173,13 @@ Gap: 交磁体 (altermagnet) 兼具完全补偿的磁化与动量依赖的自旋
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[Valley- and Spin-Dependent Electronic and Transport Properties of Two-Dimensional Altermagnetic Titanium-Based Chalcogenide Halides]]
 - [[arpes]]
 - [[交变磁体]]
+- [[交变磁性（altermagnetism）]]
 - [[反常霍尔效应]]
 - [[强场超快]]
 - [[强场驱动]]

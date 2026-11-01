@@ -2,9 +2,9 @@
 title: "Few-Cycle Limit下的相干多维光谱学：泵浦光谱的校正方法"
 type: "papers"
 created: "2026-10-05T10:50:43Z"
-updated: "2026-10-27T18:56:29Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["阿秒科学", "少周期脉冲", "多维光谱学", "泵浦光谱校正", "强场超快光学", "相干多维光谱", "few-cycle 脉冲", "自相位调制", "去卷积", "阿秒光谱", "强场超快"]
-related: ["FROG", "Few-cycle 极限相干多维光谱中的 in-operando 泵浦谱修正方法", "HHG 驱动场表征", "三阶非线性响应", "少周期脉冲", "干涉式自相关", "强场超快", "相干多维光谱学", "自相位调制", "自相位调制 SPM", "载波包络相位", "阿秒光谱学", "阿秒瞬态吸收", "高次谐波产生"]
+related: ["FROG", "Few-cycle 极限相干多维光谱中的 in-operando 泵浦谱修正方法", "HHG 驱动场表征", "三阶非线性响应", "少周期脉冲", "干涉式自相关", "强场超快", "强场超快光学", "相干多维光谱学", "自相位调制", "自相位调制 SPM", "载波包络相位", "阿秒光谱学", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.27027-coherent-multidimensional-spectroscopy-at-the-few-.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -152,6 +152,7 @@ merged_from: ["wiki/papers/2026-260927027-coherent-multidimensional-spectroscopy
 - [[少周期脉冲]]
 - [[干涉式自相关]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[相干多维光谱学]]
 - [[自相位调制]]
 - [[自相位调制 SPM]]
@@ -159,4 +160,5 @@ merged_from: ["wiki/papers/2026-260927027-coherent-multidimensional-spectroscopy
 - [[阿秒光谱学]]
 - [[阿秒瞬态吸收]]
 - [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Soft mode origin of charge ordering in superconducting kagome CsV3Sb5 — 论文精读笔记"
 type: "papers"
 created: "2026-10-01T04:52:43Z"
-updated: "2026-10-24T11:02:08Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["CDW", "kagome", "CsV3Sb5", "软声子模", "电声耦合", "非简谐晶格", "强场超快可关联"]
-related: ["Weyl半金属", "Weyl半金属/CDW界面", "general-ssh-weyl-20260920", "pump-probe", "强场超快", "强场驱动", "电荷密度波", "电荷密度波动力学", "相干声子", "相干声子激发", "软模相变", "非平衡声子谱"]
+related: ["Weyl半金属", "Weyl半金属/CDW界面", "general-ssh-weyl-20260920", "pump-probe", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "电荷密度波动力学", "相干声子", "相干声子激发", "软模相变", "非平衡声子谱"]
 source_raw: "2026-s41467-026-73662-4-soft-mode-origin-of-charge-ordering-in-superconducting-kagom.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,6 +75,7 @@ review_status: "pending"
 - [[general-ssh-weyl-20260920]]
 - [[pump-probe]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[电荷密度波]]
 - [[电荷密度波动力学]]

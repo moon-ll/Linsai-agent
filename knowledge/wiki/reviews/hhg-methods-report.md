@@ -2,9 +2,9 @@
 title: "HHG 光谱学研究进展调研报告——方法维度"
 type: "reviews"
 created: "2026-06-23T02:42:19Z"
-updated: "2026-10-26T04:56:16Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["高次谐波", "综述", "方法", "表征", "type/report", "topic/HHG", "status/mature"]
-related: ["COLTRIMS", "Corkum", "FROG", "Krausz", "RABBIT", "RABBITT", "TDSE", "TDSE求解器", "VMI", "arpes", "pump-probe", "三步模型", "三阶非线性响应", "协方差映射", "圆二色性", "孤立阿秒脉冲", "强场超快", "截止定律", "拓扑绝缘体", "相位匹配", "相干控制", "瞬态吸收光谱", "阿秒科学", "高次谐波产生"]
+related: ["COLTRIMS", "Corkum", "FROG", "Ghimire", "Han", "Krausz", "Lewenstein", "RABBIT", "RABBITT", "TDSE", "TDSE求解器", "VMI", "Vampa", "arpes", "pump-probe", "三步模型", "三阶非线性响应", "协方差映射", "圆二色性", "孤立阿秒脉冲", "强场超快", "强场超快光学", "截止定律", "拓扑绝缘体", "相位匹配", "相干控制", "瞬态吸收光谱", "阿秒科学", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -735,12 +735,16 @@ Lewenstein 模型成功解释了 HHG 的平台结构、截止定律、空间对�
 - [[COLTRIMS]]
 - [[Corkum]]
 - [[FROG]]
+- [[Ghimire]]
+- [[Han]]
 - [[Krausz]]
+- [[Lewenstein]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDSE]]
 - [[TDSE求解器]]
 - [[VMI]]
+- [[Vampa]]
 - [[arpes]]
 - [[pump-probe]]
 - [[三步模型]]
@@ -749,6 +753,7 @@ Lewenstein 模型成功解释了 HHG 的平台结构、截止定律、空间对�
 - [[圆二色性]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[截止定律]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]

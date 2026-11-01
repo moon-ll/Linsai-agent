@@ -2,9 +2,9 @@
 title: "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals"
 type: "papers"
 created: "2026-09-16T10:51:22Z"
-updated: "2026-10-26T04:59:03Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["拓扑半金属", "高次谐波产生", "双圆极化泵浦-探测", "手性动力学", "光波电子学", "亚周期动力学"]
-related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2608.16226", "2608.20306", "2609.06119", "Berry 曲率", "TDSE", "Weyl 半金属", "arpes", "pump-probe", "structured light", "光波电子学", "双圆极化场（bicircular field）", "圆二色性", "强场超快", "强场驱动", "强场驱动 HHG", "手性量子动力学", "电子-空穴退相干", "能谷电子学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2608.16226", "2608.20306", "2609.06119", "Berry", "Berry 曲率", "TDSE", "Weyl 半金属", "arpes", "pump-probe", "structured light", "光波电子学", "双圆极化场（bicircular field）", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "强场驱动 HHG", "手性量子动力学", "电子-空穴退相干", "能谷电子学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.06119-helicity-engineered-nonlinear-optical-responses-in.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -130,6 +130,7 @@ Gap: 双色圆偏（bicircular）已在原子/气体/固体 HHG 中广泛用作�
 - [[2608.16226]]
 - [[2608.20306]]
 - [[2609.06119]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[TDSE]]
 - [[Weyl 半金属]]
@@ -140,6 +141,7 @@ Gap: 双色圆偏（bicircular）已在原子/气体/固体 HHG 中广泛用作�
 - [[双圆极化场（bicircular field）]]
 - [[圆二色性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[强场驱动 HHG]]
 - [[手性量子动力学]]

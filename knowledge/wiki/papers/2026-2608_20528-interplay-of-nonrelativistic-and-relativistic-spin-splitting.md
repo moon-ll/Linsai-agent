@@ -2,9 +2,9 @@
 title: "2026-2608_20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting"
 type: "papers"
 created: "2026-09-26T13:47:45Z"
-updated: "2026-10-26T10:59:09Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["2602.20862", "2606.21281", "2606.31867", "2608.20528", "Berry 曲率", "MnPS3", "arpes", "交变磁体", "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
+related: ["2602.20862", "2606.21281", "2606.31867", "2608.20528", "Berry", "Berry 曲率", "MnPS3", "arpes", "交变磁体", "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,6 +109,7 @@ digest_level: "fulltext"
 - [[2606.21281]]
 - [[2606.31867]]
 - [[2608.20528]]
+- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[arpes]]

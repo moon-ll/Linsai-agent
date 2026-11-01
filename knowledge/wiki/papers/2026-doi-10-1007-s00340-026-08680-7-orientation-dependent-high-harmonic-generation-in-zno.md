@@ -2,9 +2,9 @@
 title: "Orientation-dependent high harmonic generation in ZnO"
 type: "papers"
 created: "2026-10-11T04:51:14Z"
-updated: "2026-10-25T19:05:44Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["HHG", "ZnO", "晶体取向依赖", "中红外驱动", "多带各向异性", "ELI-ALPS"]
-related: ["Berry 曲率", "TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "中红外强场驱动", "固体高次谐波", "固体高次谐波产生", "多带效应", "强场驱动", "晶体取向依赖 HHG", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "中红外强场驱动", "固体高次谐波", "固体高次谐波产生", "多带效应", "强场驱动", "晶体取向依赖 HHG", "高次谐波产生"]
 source_raw: "2026-doi-10-1007-s00340-026-08680-7-orientation-dependent-high-harmonic-generation-in-zno.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -79,6 +79,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[TDDFT]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]

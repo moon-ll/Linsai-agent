@@ -2,9 +2,9 @@
 title: "2026-2608_22384-laughlin-quasihole-geometry-from-a-single-snapshot-ensemble"
 type: "papers"
 created: "2026-09-26T14:39:45Z"
-updated: "2026-10-24T11:01:37Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场驱动", "量子几何", "量子几何反演", "量子几何张量", "量子度规"]
+related: ["Berry", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场驱动", "量子几何", "量子几何反演", "量子几何张量", "量子度规"]
 source_raw: "2026-2608.22384-laughlin-quasihole-geometry-from-a-single-snapshot-ensemble.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,6 +122,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场驱动]]

@@ -2,9 +2,9 @@
 title: "高通量 DFT 计算流程"
 type: "methods"
 created: "2026-09-18T23:22:12Z"
-updated: "2026-10-26T10:59:50Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "type/method"]
-related: ["2411.10790", "2507.14890", "2603.25317", "强关联体系", "自旋劈裂"]
+related: ["2411.10790", "2507.14890", "2603.25317", "arXivID", "强关联体系", "电荷密度波", "自旋劈裂"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.5
@@ -56,6 +56,8 @@ settled_count: 2
 - [[2411.10790]]
 - [[2507.14890]]
 - [[2603.25317]]
+- [[arXivID]]
 - [[强关联体系]]
+- [[电荷密度波]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

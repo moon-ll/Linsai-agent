@@ -2,9 +2,9 @@
 title: "tight-binding-model"
 type: "methods"
 created: "2026-09-06T14:41:04Z"
-updated: "2026-10-31T23:43:18Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "type/method"]
-related: ["1807.01616", "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2024-2405_16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic", "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr", "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2111.10986", "2306.09575", "2310.17007", "2401.09884", "2405.16125", "2407.08420", "2408.04136", "2408.09364", "2410.11541", "2410.11542", "2412.13329", "2501.06885", "2503.13140", "2504.00122", "2506.05230", "2506.13493", "2508.14633", "2601.12098", "2602.14875", "2606.23806", "2608.11192", "2608.26099", "2609.28293", "2610.15251", "5-11", "Berry", "Berry 曲率", "Berry曲率", "Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators", "Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference", "R-WSe₂/MoSe₂ 异质双层中 1s–2p 层间激子超快跃迁的贝里曲率贡献", "TDSE", "TiSe₂高次谐波揭示电荷密度波各向异性序参量", "Wannier函数", "Weyl半金属", "arpes", "circular-dichroism", "floquet-engineering", "交变磁体", "位移电流", "层间耦合", "带内载流子动力学对二维材料光学性质的影响：I. 一般理论", "扭曲双层石墨烯中高次谐波产生的激光椭圆率依赖", "拓扑绝缘体", "电荷密度波", "自旋劈裂", "莫尔超晶格", "谷分辨高次谐波：探测 Dirac 锥之外的对称性破缺", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
+related: ["1807.01616", "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2024-2405_16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic", "2025-2506_13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr", "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2111.10986", "2306.09575", "2310.17007", "2401.09884", "2405.16125", "2407.08420", "2408.04136", "2408.09364", "2410.11541", "2410.11542", "2412.13329", "2501.06885", "2503.13140", "2504.00122", "2506.05230", "2506.13493", "2508.14633", "2512.15370", "2601.12098", "2602.14875", "2606.23806", "2608.11192", "2608.26099", "2609.28293", "2610.15251", "5-11", "Berry", "Berry 曲率", "Berry曲率", "Chern数", "Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators", "Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference", "R-WSe₂/MoSe₂ 异质双层中 1s–2p 层间激子超快跃迁的贝里曲率贡献", "TDSE", "TiSe₂高次谐波揭示电荷密度波各向异性序参量", "Wannier函数", "Weyl半金属", "arXivID", "arpes", "circular-dichroism", "floquet-engineering", "交变磁体", "位移电流", "层间耦合", "带内载流子动力学对二维材料光学性质的影响：I. 一般理论", "扭曲双层石墨烯中高次谐波产生的激光椭圆率依赖", "拓扑绝缘体", "电荷密度波", "自旋劈裂", "莫尔超晶格", "谷分辨高次谐波：探测 Dirac 锥之外的对称性破缺", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -118,6 +118,7 @@ aliases: ["tight-binding", "tight binding", "TB model", "TBM", "紧束缚"]
 - [[2506.05230]]
 - [[2506.13493]]
 - [[2508.14633]]
+- [[2512.15370]]
 - [[2601.12098]]
 - [[2602.14875]]
 - [[2606.23806]]
@@ -129,6 +130,7 @@ aliases: ["tight-binding", "tight binding", "TB model", "TBM", "紧束缚"]
 - [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Chern数]]
 - [[Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators]]
 - [[Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference]]
 - [[R-WSe₂/MoSe₂ 异质双层中 1s–2p 层间激子超快跃迁的贝里曲率贡献]]
@@ -136,6 +138,7 @@ aliases: ["tight-binding", "tight binding", "TB model", "TBM", "紧束缚"]
 - [[TiSe₂高次谐波揭示电荷密度波各向异性序参量]]
 - [[Wannier函数]]
 - [[Weyl半金属]]
+- [[arXivID]]
 - [[arpes]]
 - [[circular-dichroism]]
 - [[floquet-engineering]]

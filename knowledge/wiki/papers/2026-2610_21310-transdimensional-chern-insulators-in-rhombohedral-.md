@@ -2,9 +2,9 @@
 title: "菱方多层石墨烯超晶格中的跨维度 Chern 绝缘体"
 type: "papers"
 created: "2026-10-25T12:00:57Z"
-updated: "2026-10-25T19:05:37Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["能谷电子学", "莫尔超晶格", "Chern绝缘体", "强场超快光学", "Hartree-Fock理论"]
-related: ["分数量子Chern绝缘体", "反常霍尔效应", "密度波不稳定性", "强场超快", "莫尔超晶格", "菱方多层石墨烯", "谷极化", "轨道磁化"]
+related: ["分数量子Chern绝缘体", "反常霍尔效应", "密度波不稳定性", "强场超快", "强场超快光学", "莫尔超晶格", "菱方多层石墨烯", "谷极化", "轨道磁化"]
 source_raw: "2026-2610.21310-transdimensional-chern-insulators-in-rhombohedral-.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -94,6 +94,7 @@ review_status: "pending"
 - [[反常霍尔效应]]
 - [[密度波不稳定性]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[莫尔超晶格]]
 - [[菱方多层石墨烯]]
 - [[谷极化]]

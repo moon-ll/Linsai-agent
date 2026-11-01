@@ -2,9 +2,9 @@
 title: "2026-2609_09611-twist-and-strain-identification-in-moiré-heterostructures"
 type: "papers"
 created: "2026-09-25T18:23:59Z"
-updated: "2026-10-24T11:01:51Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["Berry 曲率", "Twist and strain identification in moiré heterostructures", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "强场高次谐波", "量子几何", "量子度规", "阿秒瞬态吸收"]
+related: ["Berry", "Berry 曲率", "Han", "Twist and strain identification in moiré heterostructures", "Wang", "general-moire-strong-field-probe-20260726", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2609.09611-twist-and-strain-identification-in-moiré-heterostructures.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -200,10 +200,14 @@ I now have comprehensive information. Let me compile the structured research not
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
+- [[Han]]
 - [[Twist and strain identification in moiré heterostructures]]
+- [[Wang]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[强场高次谐波]]
 - [[量子几何]]

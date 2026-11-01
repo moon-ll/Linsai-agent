@@ -2,9 +2,9 @@
 title: "Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference"
 type: "papers"
 created: "2026-10-15T18:58:39Z"
-updated: "2026-10-24T11:01:57Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["moiré", "Dirac材料", "Floquet", "强场超快", "多光束干涉", "拓扑调控"]
-related: ["2609.28293", "Floquet工程", "moiré平带", "圆偏振光场", "层间耦合", "强场探针", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态"]
+related: ["2609.28293", "Floquet工程", "moiré平带", "圆偏振光场", "层间耦合", "强场探针", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态"]
 source_raw: "2026-2609.28293-dynamic-moiré-like-band-modulation-in-dirac-materials-via-mu.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -131,6 +131,7 @@ merged_from: ["wiki/papers/2609.28293.md"]
 - [[层间耦合]]
 - [[强场探针]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[拓扑表面态]]

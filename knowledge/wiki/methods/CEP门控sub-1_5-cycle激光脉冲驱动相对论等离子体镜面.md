@@ -2,9 +2,9 @@
 title: "CEP门控sub-1.5-cycle激光脉冲驱动相对论等离子体镜面"
 type: "methods"
 created: "2026-10-03T10:55:22Z"
-updated: "2026-11-01T10:00:00Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: ["CEP门控", "相对论等离子体镜面"]
+related: ["CEP门控", "波形控制", "相对论等离子体镜面", "隧穿时间"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -41,5 +41,7 @@ source_type: "briefing"
 ## 关联概念
 
 - [[CEP门控]]
+- [[波形控制]]
 - [[相对论等离子体镜面]]
+- [[隧穿时间]]
 <!-- /linsai-wikilinks -->

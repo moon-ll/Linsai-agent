@@ -2,9 +2,9 @@
 title: "Physics-Informed Neural Networks (PINN)"
 type: "methods"
 created: "2026-10-02T23:20:55Z"
-updated: "2026-10-31T20:01:44Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["2502.00803", "arXivID"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.5
@@ -57,5 +57,6 @@ PINN 以自动微分计算的物理方程残差作为软约束损失，与观测
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[2502.00803]]
+- [[arXivID]]
 <!-- /linsai-wikilinks -->

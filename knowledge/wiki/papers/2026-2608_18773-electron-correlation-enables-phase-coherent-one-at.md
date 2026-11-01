@@ -2,9 +2,9 @@
 title: "电子关联实现相位相干的一阿秒脉冲列"
 type: "papers"
 created: "2026-08-28T11:40:16Z"
-updated: "2026-10-25T19:04:55Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["阿秒科学", "强场超快光学", "电子关联", "高次谐波"]
-related: ["2026-2606_24765-two-electron-effects-extend-high-harmonic-generati", "2606.24765", "2608.18773", "FROG", "Krausz", "RABBIT", "RABBITT", "pump-probe", "光谱相位相干", "孤立阿秒脉冲", "强场超快", "电子关联动力学", "相位匹配", "载波包络相位", "阿秒科学", "阿秒脉冲合成", "高次谐波", "高次谐波产生"]
+related: ["2026-2606_24765-two-electron-effects-extend-high-harmonic-generati", "2606.24765", "2608.18773", "Ciappina", "FROG", "Krausz", "Lewenstein", "RABBIT", "RABBITT", "pump-probe", "光谱相位相干", "孤立阿秒脉冲", "强场超快", "强场超快光学", "电子关联动力学", "相位匹配", "载波包络相位", "阿秒科学", "阿秒脉冲合成", "高次谐波", "高次谐波产生"]
 source_raw: "2026-2608.18773-electron-correlation-enables-phase-coherent-one-at.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -242,14 +242,17 @@ Gap: 单电子 HHG 截止律 Ecut=Ip+3.17Up 把 keV 阿秒脉冲合成逼到极�
 - [[2026-2606_24765-two-electron-effects-extend-high-harmonic-generati]]
 - [[2606.24765]]
 - [[2608.18773]]
+- [[Ciappina]]
 - [[FROG]]
 - [[Krausz]]
+- [[Lewenstein]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[pump-probe]]
 - [[光谱相位相干]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
+- [[强场超快光学]]
 - [[电子关联动力学]]
 - [[相位匹配]]
 - [[载波包络相位]]

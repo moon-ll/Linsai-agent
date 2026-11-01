@@ -2,9 +2,9 @@
 title: "空间色散光伏效应作为量子几何张量的探针"
 type: "papers"
 created: "2026-10-14T10:52:44Z"
-updated: "2026-10-26T18:55:20Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["光伏效应", "量子几何张量", "量子度规", "Berry曲率", "MoTe2", "非线性光学", "中心对称晶体", "空间色散"]
-related: ["Berry curvature", "Berry 曲率", "T'-MoTe2", "Weyl半金属", "photogalvanic effect", "pump-probe", "quantum geometric tensor", "quantum metric", "二阶非线性响应", "强场泵浦-探测", "强场超快", "强场超快探测", "强场驱动", "量子几何", "量子几何张量", "量子度规", "高次谐波产生", "高次谐波产生(HHG)"]
+related: ["Berry", "Berry curvature", "Berry 曲率", "T'-MoTe2", "Weyl半金属", "general-ssh-weyl-20260920", "photogalvanic effect", "pump-probe", "quantum geometric tensor", "quantum metric", "二阶非线性响应", "强场泵浦-探测", "强场超快", "强场超快探测", "强场驱动", "量子几何", "量子几何张量", "量子度规", "高次谐波产生", "高次谐波产生(HHG)"]
 source_raw: "2026-2609.38102-spatially-dispersive-photogalvanic-effects-as-a-probe-of-qua.md"
 growth_stage: "seedling"
 confidence: 0.55
@@ -83,10 +83,12 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry curvature]]
 - [[Berry 曲率]]
 - [[T'-MoTe2]]
 - [[Weyl半金属]]
+- [[general-ssh-weyl-20260920]]
 - [[photogalvanic effect]]
 - [[pump-probe]]
 - [[quantum geometric tensor]]

@@ -2,9 +2,9 @@
 title: "非均匀量子几何对无序电子带电导的量子干涉修正"
 type: "papers"
 created: "2026-10-26T04:54:32Z"
-updated: "2026-10-26T04:59:12Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["量子干涉", "量子几何", "弱局域化", "弱反局域化", "能谷电子学"]
-related: ["Cooperon 模式", "强场超快", "强场驱动", "涌现反幺正对称性", "能谷极化", "谷极化", "量子几何", "量子几何张量", "非线性光学", "高次谐波"]
+related: ["Cooperon 模式", "强场超快", "强场超快光学", "强场驱动", "涌现反幺正对称性", "能谷极化", "谷极化", "量子几何", "量子几何张量", "非线性光学", "高次谐波"]
 source_raw: "2026-2610.22500-quantum-interference-correction-to-conductivity-in.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -91,20 +91,6 @@ review_status: "pending"
 - 原始材料：`2026-2610.22500-quantum-interference-correction-to-conductivity-in.md`
 - 论文：Yip Chun Wong, Asimpunya Mitra, Yong Baek Kim, “Quantum-interference correction to conductivity
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Cooperon 模式]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[涌现反幺正对称性]]
-- [[能谷极化]]
-- [[谷极化]]
-- [[量子几何]]
-- [[量子几何张量]]
-- [[非线性光学]]
-- [[高次谐波]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +101,19 @@ review_status: "pending"
 **适用边界**：摘要级：'量子几何参数'具体对应量与非均匀的含义待全文定义；涌现反幺正对称性算符未给；无实验验证；静态输运理论，强场动态框架下的推广属待验证设想（以菱方石墨烯自旋/能谷极化为动机，无 PDF）。
 **代表作**：Yip Chun Wong, Asimpunya Mitra, Yong Baek Kim, Quantum-interference correction to conductivity, arXiv:2610.22500 (2026)
 *方法卡回补 2026-10-26*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Cooperon 模式]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[涌现反幺正对称性]]
+- [[能谷极化]]
+- [[谷极化]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[非线性光学]]
+- [[高次谐波]]
+<!-- /linsai-wikilinks -->

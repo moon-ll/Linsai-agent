@@ -2,9 +2,9 @@
 title: "电场可切换层间磁序与反常能谷霍尔效应：Janus VSSe 双层不同界面的第一性原理研究"
 type: "papers"
 created: "2026-10-04T12:03:39Z"
-updated: "2026-10-27T18:56:25Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["Janus材料", "能谷电子学", "层间磁序", "电场调控", "VSSe", "第一性原理", "电控磁", "反常能谷霍尔效应"]
-related: ["Berry 曲率", "CrSb", "arpes", "vdW磁体", "光致反常霍尔效应", "光致相变", "反常霍尔效应", "反演对称破缺", "强场超快", "强场超快光学", "强场超快磁光调控", "电场可切换层间磁序与反常能谷霍尔效应——Janus VSSe 双层体系（不同界面）", "能谷极化", "能谷电子学", "自旋劈裂", "谷极化", "谷霍尔效应", "超快磁光", "超快自旋动力学", "非线性光学", "高次谐波产生", "高次谐波产生HHG"]
+related: ["Berry", "Berry 曲率", "CrSb", "Han", "arpes", "vdW磁体", "光致反常霍尔效应", "光致相变", "反常霍尔效应", "反演对称破缺", "强场超快", "强场超快光学", "强场超快磁光调控", "电场可切换层间磁序与反常能谷霍尔效应——Janus VSSe 双层体系（不同界面）", "能谷极化", "能谷电子学", "自旋劈裂", "谷极化", "谷霍尔效应", "超快磁光", "超快自旋动力学", "非线性光学", "高次谐波产生", "高次谐波产生HHG"]
 source_raw: "2026-260927212-electric-field-switchable-interlayer-magnetic.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -133,8 +133,10 @@ merged_from: ["wiki/papers/2026-2609_27212-electric-field-switchable-interlayer-
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
+- [[Han]]
 - [[arpes]]
 - [[vdW磁体]]
 - [[光致反常霍尔效应]]

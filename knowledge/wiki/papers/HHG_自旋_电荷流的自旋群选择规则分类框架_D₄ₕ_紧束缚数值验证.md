@@ -2,9 +2,9 @@
 title: "HHG 自旋/电荷流的自旋群选择规则分类框架（D₄ₕ 紧束缚数值验证）"
 type: "papers"
 created: "2026-10-31T06:17:33Z"
-updated: "2026-10-31T06:17:33Z"
+updated: "2026-11-01T04:55:12Z"
 tags: []
-related: []
+related: ["Mizuno"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Mizuno
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Mizuno]]
 <!-- /linsai-wikilinks -->

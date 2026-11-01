@@ -2,9 +2,9 @@
 title: "Altermagnetic Kondo Logic via Floquet Symmetry Conversion"
 type: "papers"
 created: "2026-10-14T10:53:36Z"
-updated: "2026-10-14T10:54:31Z"
+updated: "2026-11-01T04:55:12Z"
 tags: ["altermagnet", "Kondo", "Floquet", "对称性转换", "量子逻辑", "NSFC-强场超快"]
-related: ["Berry曲率", "Floquet工程", "Kondo共振", "MnPS3", "arpes", "交变磁体", "交变磁性", "动量依赖自旋分裂", "强场超快"]
+related: ["Berry", "Berry曲率", "Floquet工程", "Kondo共振", "MnPS3", "Wang", "arpes", "交变磁体", "交变磁性", "动量依赖自旋分裂", "强场超快"]
 source_raw: "2026-2609.28680-altermagnetic-kondo-logic-via-floquet-symmetry-conversion.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -67,19 +67,6 @@ review_status: "pending"
 - 关联提案：general-berry-mnps3-rashba-20260816
 - arXiv: 2609.28680
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Floquet工程]]
-- [[Kondo共振]]
-- [[MnPS3]]
-- [[arpes]]
-- [[交变磁体]]
-- [[交变磁性]]
-- [[动量依赖自旋分裂]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +86,19 @@ review_status: "pending"
 **适用边界**：原始 abstract 为空，杂质类型/驱动频率与形式/对称类判定/逻辑门门集/Kondo 温度区间均未核实；Floquet 转换信号幅度与背景 Kondo 屏蔽压制能力未估；是否构成通用门集（含纠缠门/容错）仅凭摘要不可判；对无序/热涨落/强关联涨落的鲁棒性未知；MnPS₃ 磁对称类与 altermagnet d/g/i-wave 分裂不能简单等价（迁移需重核群表示）。
 **代表作**：Shen, Zhou, Wang & Wang, arXiv:2609.28680 (2026), Altermagnetic Kondo logic via Floquet symmetry conversion
 *方法卡回补 2026-10-14*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[Berry曲率]]
+- [[Floquet工程]]
+- [[Kondo共振]]
+- [[MnPS3]]
+- [[Wang]]
+- [[arpes]]
+- [[交变磁体]]
+- [[交变磁性]]
+- [[动量依赖自旋分裂]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->
