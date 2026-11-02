@@ -1,5 +1,94 @@
 # 变更记录
 
+## v7.2.107 - 2026-11-02 健康检查轮（v75）：周末流水线跨周重置 per-job 口径（BUG-36）+ 首版两个回归修复
+
+> 本轮为「全链路健康检查与设计实现诊断」v75 轮（2026-11-02 20h）产出。
+
+### 确认缺陷修复：BUG-36 —— 周末流水线跨周重置被「阶段级部分重跑」污染
+
+- **现象**：`WeekendPipeline._reset_stage_for_new_week` 取**阶段内全部 job 的
+  max(finished_at)** 作为唯一锚点比较——只要阶段内任意一个 job 在本周末内完成过，
+  整个阶段就判为「未跨周」→ 所有 job 保持 done → **阶段静默 no-op**。
+- **生产实测**（`memory/weekend-pipeline.json` reflection 阶段 11 个 job 的
+  `finished_at` 分两批）：
+  - 5 个主链 job（health_check / collect_state / analyze_patterns /
+    generate_report / recommend_actions）停在 `2026-10-25T01:00:23~25Z`
+  - 6 个维护链 job（kb_deep_health / kb_merge_duplicates /
+    proposal_calibration / link_deep_review / kb_taxonomy_apply / panel_plan）
+    在 `2026-10-30T16:21:03~18:00:14Z` 被手工重跑
+  - → `max(finished_at) = 2026-10-30T18:00:14Z` → 本地 10-31 02:00:14
+    ≥ 锚点 10-31 00:00(+08) → 判「未跨周」
+    → 11-01 09:00 的反思入口 cron（`lc-weekend-weekend-reflection`
+    last_run=2026-11-01T09:00:37+08:00 **ok**）触发但主链 5 job 从未重跑
+    → 唯一写 `health_updated_at` 的 `reflection_recommend_actions` 再未执行
+    → **KB 健康评分永久停在 2026-10-25T01:00:25Z**（当前 age 203.3h）
+- **修复**：跨周重置改为 **per-job 口径**——逐 job 判定，早于锚点的 job
+  重置为 pending，本周末内完成过的 job 保持原状。
+- **运行时实证**：`logs/linsai.log` `[2026-11-02 17:42:25] 检测到跨周
+  （最早待重置 job 距今 7 天），重置 reflection 阶段 6 个 job`。
+
+### 确认缺陷修复：BUG-36 首版引入的两个回归（R1 / R2）
+
+- **R1 —— 脏时间戳被保守重置 → 打破已提交契约**：首版把「finished_at 不可解析」
+  当作「未完成 → 需重置」，违反 v6.9.38 已提交契约
+  （`test_mechanism_hardening.py:486`「时间戳异常应安全返回 0」）→
+  `self_test --module` 修复前 **3128/3129**。基线核对：HEAD 隔离副本
+  **3097/3097 全绿**，确认为工作区改动引入的新失败，非预存族。
+- **R2 —— repair 重试后的 pending job 被误当跨周 → 修复上限守卫失效 +
+  input_round 误归 1**：`executor.reset_failed_job`（`executor.py:235-246`）
+  把 failed job 重置为 pending 时会**清空 `finished_at`** → 该 job 必然无
+  `finished_at` → 首版必判跨周 → 两条危害路径：
+  1. `repair_attempts` 被清零 → `repair_stale_and_failed` 的
+     `repair_attempts < MAX_JOB_ATTEMPTS` 守卫恒为真 → **job 无限重试**
+     （v7.2.46「单向计数器」缺陷复现）；
+  2. input 阶段 `input_round` 误归 1（实测 **round 113 → 1**，
+     `last_summaries_path` 被清）→ **本轮产物指针丢失 + 轮次计数错乱**。
+- **修复**：跨周重置改为**两层闸门**——
+  ① **阶段级真跨周闸门**：必须存在**可解析**且早于锚点的 `finished_at`
+     才认定跨周，否则 `return 0`（同时保住 v6.9.38 契约与 R2 的修复）；
+  ② **真跨周时的 per-job 重置**：早于锚点的 job 与无可解析完成时间的 job
+     一并重置（保留 v7.2.46 语义：跨周重置必须一并清 `repair_attempts`，
+     否则失败打满的 job 再次永久卡死）。
+  `input_round` 归 1 的前提从「本次重置数 > 0」改为「真跨周」。
+
+### 确认缺陷修复：R3 —— 新套件独立入口吞掉断言失败（假绿护栏）
+
+- **现象**：`scripts/tests/test_weekend_crossweek_perjob.py` 的 `__main__` 入口
+  用 `unittest.main()` + 空壳 `runTest` 跑，而 `assert_eq` 只记录结果不抛异常
+  → **8 条断言已红却报 `OK`**（实测：修复前单跑该套件 `Ran 1 test ... OK`）。
+- **修复**：改为与 `test_weekend_maintenance.py` 同款的 `print_report` +
+  `summary["failed"]` 退出码模式（失败时 exit=1）。
+
+### 验证
+
+- `self_test --module`：修复前 **3128/3129** → 修复后 **3138/3138 全绿**（120.619s）
+- `test_mechanism_hardening`：261/261 全绿
+- `test_weekend_crossweek_perjob`：40/40 全绿，exit=0
+- `test_version_monotonic`：Ran 3 tests — OK
+- 独立复现 5 场景全通过（主场景重置 5 个 / 脏时间戳 no-op / repair pending
+  不动 / input_round 保持 113 / 真跨周未完成 job 一并重置且 repair_attempts 归零）
+- **反向断言**（按改进项 o 精确构造「修复目标差异点」：仅移除 ① 层闸门，
+  其余逻辑一字不动）→ 新套件 **32/40（8 条红）** + 已提交套件 **1 条红**
+  → 确认修复真实有效、非套件自洽假绿
+
+### 流程性缺陷（仅报告，不自动修复）
+
+- **v74 轮 pointer 未更新 → 记账断裂**：v74 轮（2026-11-02 12h）已完整执行并落库
+  （commit `e2e2e4fe` v7.2.106 + 报告 427 行），但 pointer 文件 mtime 停留在
+  `2026-11-02 08:40:41`（11-02 08h 轮）→ v74 轮的 3 项抽查结论（#3/#5/#10）
+  **未进 history**。本轮已补写 v74 轮 history，并将本轮抽查改为 #9/#11/#15。
+  这是「健康检查轮次收尾自检」连续第 6 轮提出（v70 起）后**首次实证造成可观测
+  的记账断裂**。处置建议：新增 `test_pointer_round_consistency` 守门用例
+  （报告文件存在 ∧ pointer 含本轮 3 项编号 ∧ pointer mtime ≥ 报告 mtime）。
+
+### 报告与指针
+
+- 报告：`logs/healthchecks/healthcheck-2026-11-02-20h.md`
+- 指针：`logs/healthchecks/design-check-pointer.txt`（pointer_next / history /
+  green_streak / deep_scan_next 四项更新 + 补写 v74 轮遗漏条目）
+- 设计实现抽查：#9 正常（维持·第 20 轮）/ #11 偏离维持（第 N+6 轮，根因
+  BUG-36 已修待验）/ #15 正常（维持·第 N+4 轮）
+
 ## v7.2.106 - 2026-11-02 健康检查轮（v74）：补提交 BUG-34 生产代码，修复 HEAD 半提交状态
 
 > 本轮为「全链路健康检查与设计实现诊断」v74 轮（2026-11-02 12h）产出。

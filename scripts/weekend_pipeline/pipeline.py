@@ -135,11 +135,11 @@ class WeekendPipeline:
         }
 
     def _reset_stage_for_new_week(self, stage: str) -> int:
-        """检查是否跨周，若是则重置该阶段所有 job 为 pending。
+        """检查是否跨周，若是则重置该阶段跨周的 job 为 pending。
 
-        当该阶段自身最近一次 job 完成早于本周末锚点（最近过去的周六
-        00:00，本地时间）时，视为新一周开始，将该阶段所有 job 重置为
-        pending，清除执行记录。
+        跨周锚点：最近过去的周六 00:00（本地时间）。**逐 job 判定**——
+        仅当某个 job 自身 finished_at 早于锚点（或从未完成）才重置它；
+        本周末内完成过的 job 保持原状。
 
         v6.8.53: 跨周判定基准从全局 state.updated_at 改为"该阶段自身
         最近一次 job 完成时间"。旧实现读全局 updated_at——周六同一优先
@@ -156,44 +156,131 @@ class WeekendPipeline:
         新口径与 lifecycle.orchestrator._weekend_catchup_decisions 的
         锚点一致：last_fin 早于本周六 00:00 即跨周，入口 cron 即时生效。
 
+        v7.2.107（BUG-36）: 阶段级 max(finished_at) 口径改为 per-job 口径。
+        旧实现只要阶段内**任意一个** job 在本周末内完成过就判「未跨周」，
+        阶段内其余 job 全部保持 done → 阶段静默 no-op。生产实测
+        reflection 阶段 11 个 job 分两批（5 个主链停在 10-25，6 个维护链
+        10-30 手工重跑），max 值越过锚点 → 11-01 反思入口 cron 触发却
+        主链从未重跑 → KB 健康评分永久停在 2026-10-25T01:00:25Z。
+        per-job 口径下「部分重跑」不再遮蔽其余 job 的跨周重置。
+
         Returns: 重置的 job 数量
         """
         stage_jobs = [j for j in self.state.get("jobs", []) if j.get("stage") == stage]
         if not stage_jobs:
             return 0
-        finished_times = [
-            j.get("finished_at", "") for j in stage_jobs
-            if j.get("finished_at")
-        ]
-        if not finished_times:
-            # 该阶段从未有 job 完成过：job 本就是 pending，无需重置
-            return 0
 
         try:
-            last_fin = max(finished_times)
-            last_dt = datetime.fromisoformat(last_fin.replace("Z", "+00:00"))
             # 本周末锚点：最近过去的周六 00:00（本地时间）。
-            # last_dt 是 UTC 时间戳，先转到本地再取锚点比较。
             local_now = datetime.now().astimezone()
             days_since_sat = (local_now.weekday() - 5) % 7
             anchor = (local_now - timedelta(days=days_since_sat)).replace(
                 hour=0, minute=0, second=0, microsecond=0)
-            last_local = last_dt.astimezone()
-            if last_local >= anchor:
-                return 0
-            delta_days = (local_now.date() - last_local.date()).days
         except Exception:
             return 0
 
+        # v7.2.107（BUG-36）跨周判定改为 **per-job 口径**。
+        #
+        # 旧实现取阶段内全部 job 的 max(finished_at) 作为唯一锚点比较：
+        # 只要有**任意一个** job 在本周末内完成过，整个阶段就判为
+        # 「未跨周」→ 所有 job 保持 done → 阶段静默 no-op。
+        #
+        # 生产实测（2026-11-02 16h 健康检查 v75 轮）：
+        #   reflection 阶段 11 个 job 的 finished_at 分两批——
+        #     · 5 个主链 job（health_check / collect_state / analyze_patterns
+        #       / generate_report / recommend_actions）停留在 10-25 01:00Z
+        #     · 6 个维护链 job（kb_deep_health / kb_merge_duplicates /
+        #       proposal_calibration / link_deep_review / kb_taxonomy_apply
+        #       / panel_plan）在 10-30 16:21~18:00 被手工重跑
+        #   max(finished_at) = 2026-10-30T18:00:14Z → 本地 10-31 02:00:14
+        #   → ≥ 锚点 2026-10-31 00:00（+08:00）→ 判定「未跨周」
+        #   → 11-01 09:00 的 reflection 入口 cron（lc-weekend-weekend-reflection）
+        #     触发 ok 但主链 5 个 job 从未重跑
+        #   → 唯一写 health_updated_at 的 job（reflection_recommend_actions）
+        #     再未执行 → KB 健康评分永久停在 2026-10-25T01:00:25Z
+        #   → 阶段级「部分重跑」污染了整阶段的跨周判定，属数据流转异常。
+        #
+        # 修复分两层（v7.2.107，2026-11-02 20h 健康检查 v75 轮补正）：
+        #
+        #   ① **阶段级真跨周判定（前置闸门）**：必须存在**可解析**且早于
+        #      锚点的 finished_at，才认定「该阶段确实跨周了」。无此证据
+        #      → 一律 return 0，不做任何重置。这一层保住 v6.9.38 已提交
+        #      契约（test_mechanism_hardening「时间戳异常应安全返回 0」：
+        #      脏时间戳 / 全阶段无完成记录 → 安全 no-op），同时避免
+        #      「某 job 恰好无 finished_at」被误当成跨周。
+        #
+        #   ② **per-job 口径重置**：真跨周时，逐 job 判定——早于锚点的
+        #      job 与无可解析完成时间的 job 一并重置；本周末内完成过
+        #      的 job 保持原状。这样「部分 job 被手工重跑」不再遮蔽
+        #      其余 job 的跨周重置（BUG-36 主场景）。
+        #
+        # ⚠ v7.2.107 首版（未提交）把「无 finished_at」直接当作跨周证据，
+        #   引入两个回归，本轮已修：
+        #   R1 脏时间戳 → 被保守重置 → 违反 v6.9.38 已提交契约
+        #      （test_mechanism_hardening 1 条失败）；
+        #   R2 repair 重试后的 pending job（finished_at 被清空）→ 被当作
+        #      跨周重置 → repair_attempts 被清零 → 「修复上限」守卫失效
+        #      → job 无限重试；且 input 阶段误触发 input_round 归 1
+        #      （实测 round 113 → 1，last_summaries_path 被清）→ 本轮
+        #      产物指针丢失、轮次计数错乱。①② 两层闸门同时堵死 R1/R2。
+        to_reset_ids = set()
+        stale_dates = []
+        has_cross_week = False
+        for job in stage_jobs:
+            fin = job.get("finished_at") or ""
+            if not fin:
+                # 无完成记录 → 无跨周证据（repair 重试后的 pending job
+                # 属此类，绝不能被当作跨周重置，否则清零 repair_attempts）
+                continue
+            try:
+                fin_dt = datetime.fromisoformat(fin.replace("Z", "+00:00")).astimezone()
+            except Exception:
+                # 时间戳不可解析 → 无法判定跨周，跳过（v6.9.38 契约：
+                # 脏数据不得让整阶段跨周判定失效，也不得触发重置）
+                if _log:
+                    _log.warning(
+                        f"[weekend-pipeline] {stage} 阶段 job "
+                        f"{job.get('job_id')} finished_at 不可解析（{fin!r}），"
+                        f"跳过跨周判定"
+                    )
+                continue
+            if fin_dt < anchor:
+                has_cross_week = True
+                to_reset_ids.add(job.get("job_id"))
+                stale_dates.append(fin_dt.date())
+
+        if not has_cross_week:
+            # 阶段级闸门：无可解析的跨周证据 → 未跨周 → 不重置任何 job，
+            # 也不动 input_round（修复 R2 的关键：input_round 归 1 必须
+            # 以「真跨周」为前提，而非「本次重置数 > 0」）
+            return 0
+
+        # 真跨周：把「无可解析完成时间」的 job 一并纳入重置
+        # （从未完成的 job 在新一周需要重跑；v7.2.46 语义：跨周重置
+        #  必须一并清 repair_attempts，否则失败打满的 job 再次永久卡死）
+        for job in stage_jobs:
+            fin = job.get("finished_at") or ""
+            if not fin:
+                to_reset_ids.add(job.get("job_id"))
+                continue
+            try:
+                datetime.fromisoformat(fin.replace("Z", "+00:00")).astimezone()
+            except Exception:
+                to_reset_ids.add(job.get("job_id"))
+
+        delta_days = (
+            (local_now.date() - min(stale_dates)).days if stale_dates else 0
+        )
+
         if _log:
             _log.info(
-                f"[weekend-pipeline] 检测到跨周（上次更新距今 {delta_days} 天），"
-                f"重置 {stage} 阶段 job"
+                f"[weekend-pipeline] 检测到跨周（最早待重置 job 距今 {delta_days} 天），"
+                f"重置 {stage} 阶段 {len(to_reset_ids)} 个 job"
             )
 
         reset_count = 0
         for job in self.state.get("jobs", []):
-            if job.get("stage") == stage:
+            if job.get("stage") == stage and job.get("job_id") in to_reset_ids:
                 job["status"] = JOB_STATUS_PENDING
                 job["started_at"] = ""
                 job["finished_at"] = ""
