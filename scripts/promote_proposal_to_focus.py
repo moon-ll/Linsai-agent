@@ -45,16 +45,35 @@ def _short(pid: str) -> str:
     return pid
 
 
+def _known_proposal_ids():
+    """读真实课题 id 集合（轮转名单白名单），读不到返回 None。"""
+    try:
+        from common import load_json
+        path = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
+        data = load_json(path, default={})
+        props = data.get("proposals") or {}
+        if not props:
+            return None
+        return set(props.keys())
+    except Exception:
+        return None
+
+
 def cmd_dry_run() -> int:
     if not FOCUS_PATH.exists():
         print(f"✗ lifecycle-focus.json 不存在: {FOCUS_PATH}")
         return 1
     state = json.loads(FOCUS_PATH.read_text(encoding="utf-8"))
     # v7.2.71: 显示完整候补名单（queue_full），并标出 WIP 窗口成员
-    from rotation_queue import MAX_ROTATION_WIP, get_rotation_queue
+    # v7.2.105（BUG-34）：过滤非法成员后展示，避免污染态下人工看到
+    # 一整屏测试占位 id 而误以为生产数据已损坏。
+    from rotation_queue import MAX_ROTATION_WIP, get_rotation_queue, sanitize_rotation_queue
 
     queue = get_rotation_queue(state)
-    window = set(state.get("queue") or [])
+    queue, dropped = sanitize_rotation_queue(queue, _known_proposal_ids())
+    if dropped:
+        print(f"⚠ 轮转名单含 {len(dropped)} 个非法成员（疑似测试夹具污染），已剔除: {dropped[:5]}")
+    window = set(state.get("queue") or []) & set(queue)
     last_pid = state.get("last_proposal_id", "")
     print(f"=== 当前轮转名单（{len(queue)} 个，WIP 窗口 {MAX_ROTATION_WIP}）===")
     for i, pid in enumerate(queue):
@@ -70,9 +89,16 @@ def cmd_promote(proposal_id: str, reason: str) -> int:
         return 1
     state = json.loads(FOCUS_PATH.read_text(encoding="utf-8"))
     # v7.2.71: 读完整候补名单（含 WIP 窗口外候补），不再只读 `queue`
-    from rotation_queue import get_rotation_queue, set_rotation_queue
+    # v7.2.105（BUG-34）：剔除名单中的非法成员（测试夹具占位 id 等）——
+    # 污染期间名单整体被占位 id 顶替 → 真实课题「不在轮转名单中」→
+    # 人工干预唯一入口被彻底堵死。过滤后同时把污染项从落盘名单中
+    # 移除（写回前修复，等价于 _sync_queue 的自愈）。
+    from rotation_queue import get_rotation_queue, sanitize_rotation_queue, set_rotation_queue
 
     queue = get_rotation_queue(state)
+    queue, dropped = sanitize_rotation_queue(queue, _known_proposal_ids())
+    if dropped:
+        print(f"⚠ 轮转名单含 {len(dropped)} 个非法成员（疑似测试夹具污染），已剔除: {dropped[:5]}")
     if proposal_id not in queue:
         print(f"✗ proposal 不在轮转名单中: {proposal_id}")
         print(f"   当前名单: {[_short(p) for p in queue]}")

@@ -16,7 +16,7 @@ from __future__ import annotations
 import time
 from datetime import datetime, date, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from common import file_lock, load_json, now_utc, save_json
 from paths import PROJECT_ROOT
@@ -49,8 +49,10 @@ from .utils import _is_stale, _make_job_id
 # lifecycle 包时连带拉起 proposal_lifecycle 全链）
 from rotation_queue import (
     MAX_ROTATION_WIP,
+    ROTATION_QUEUE_FULL_KEY,
     ROTATION_QUEUE_KEY,
     get_rotation_queue,
+    sanitize_rotation_queue,
     set_rotation_queue,
 )
 
@@ -199,12 +201,32 @@ def _sync_queue(state: Dict[str, Any], optimizing: List[Dict[str, Any]]) -> List
     - 将 optimizing 中新增的 proposal 追加到 queue 末尾。
     - 保持 queue 中已有的顺序。
     - 若 queue 为空，用 optimizing 顺序初始化。
+
+    v7.2.105（BUG-34）：剔除轮转名单中的**非法成员**（测试夹具占位 id
+    等）。原实现只按「是否在 optimizing 名单中」过滤，而占位 id 永远不
+    在名单中——但夹具污染期间 optimizing 名单可能整体为空（无课题
+    在 optimizing 阶段），此时 `if not queue: queue = opt_ids` 分支不
+    触发，污染项永久留存 → 真实课题 queue_index 恒为 -1 →
+    monitor 误判 blocked（真停滞）+ promote 人工提升被拒。
     """
     opt_ids = [p["proposal_id"] for p in optimizing]
     # v7.2.66: 冻结过滤（定案 4）——scheduler_frozen 的课题不参与轮转
     # （pull-based：解冻只需清标志，_sync_queue 下个 tick 自动召回）
     frozen = {p["proposal_id"] for p in optimizing if p.get("scheduler_frozen")}
     queue = get_rotation_queue(state)
+
+    # v7.2.105（BUG-34）：先剔除非法成员（测试夹具占位 id 等）。
+    # 白名单 = 真实课题 id 集合（_lifecycle.json 的 proposals）∪ 当前
+    # optimizing 名单；读不到时 sanitize 退化为形态判定（fail-open）。
+    known = _known_proposal_ids()
+    if known is not None:
+        known = known | set(opt_ids)
+    queue, dropped = sanitize_rotation_queue(queue, known)
+    if dropped and _log:
+        _log.warning(
+            f"[scheduler] 轮转名单剔除 {len(dropped)} 个非法成员"
+            f"（疑似测试夹具污染）：{dropped[:5]}"
+        )
 
     # 移除已不在 optimizing 中（或已冻结）的 proposal
     queue = [pid for pid in queue if pid in opt_ids and pid not in frozen]
@@ -234,6 +256,71 @@ def _move_to_queue_end(state: Dict[str, Any], proposal_id: str) -> None:
             queue.remove(proposal_id)
             queue.append(proposal_id)
         state[key] = queue
+
+
+def _known_proposal_ids() -> Optional[set]:
+    """读真实课题 id 集合（白名单），读不到返回 None（退化为形态判定）。"""
+    try:
+        path = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
+        data = load_json(path, default={})
+        props = data.get("proposals") or {}
+        if not props:
+            return None
+        return set(props.keys())
+    except Exception:
+        return None
+
+
+def _repair_focus_queue(extra_ids: Optional[Iterable[str]] = None) -> Optional[List[str]]:
+    """修复轮转名单中的非法成员（v7.2.105 / BUG-34）。
+
+    为什么需要独立的修复入口：`_sync_queue` 的清理只发生在
+    `_focus_proposal_for_slot` / `_rebalance_index` 路径上，而这两处都在
+    `run_micro_scheduler` 的「optimizing 区为空」早退**之后**。当全部课题
+    都推进到 pending_review / archived（optimizing 为空）时，`_sync_queue`
+    永不执行 → 污染项永久留存 → ① 所有真实课题 queue_index 恒为 -1 →
+    monitor 误判 blocked（真停滞）误发 stalled 告警；② promote 人工提升
+    报「proposal 不在轮转名单中」→ 人工干预入口堵死。
+
+    本函数在每个 tick 的最早期无条件执行（不依赖 optimizing 是否为空），
+    只剔除非法成员（形态非法且不在真实课题白名单中），不改动真实课题的
+    相对顺序。返回被剔除的成员列表（无则 None）。
+
+    `extra_ids`（当前 optimizing 名单）并入白名单，堵住「课题已进轮转
+    名单但 `_lifecycle.json` 尚未同步」的时序窗口——自愈会**写回**过滤后
+    的名单，一旦误杀真实课题即等于把它永久移出轮转（静默饿死）。
+    白名单读不到时（known=None）不并入 extra_ids：那会退化为「只有
+    extra_ids 合法」的窄白名单，误杀面反而更大；此时走形态判定的
+    fail-open 路径即可（真实课题 id 形态必然合规）。
+    """
+    try:
+        state = _load_focus_state()
+        known = _known_proposal_ids()
+        if known is not None and extra_ids:
+            known = known | set(extra_ids)
+        changed = False
+        dropped_total: List[str] = []
+        for key in (ROTATION_QUEUE_KEY, ROTATION_QUEUE_FULL_KEY):
+            raw = state.get(key) or []
+            if not raw:
+                continue
+            kept, dropped = sanitize_rotation_queue(raw, known)
+            if dropped:
+                dropped_total.extend(dropped)
+                state[key] = kept
+                changed = True
+        if changed:
+            _save_focus_state(state)
+            if _log:
+                _log.warning(
+                    f"[scheduler] 轮转名单剔除 {len(dropped_total)} 个非法成员"
+                    f"（疑似测试夹具污染）：{dropped_total[:5]}"
+                )
+        return dropped_total or None
+    except Exception as e:
+        if _log:
+            _log.warning(f"[scheduler] 轮转名单修复失败: {e}")
+        return None
 
 
 def _continuous_rotate_after_round(state: Dict[str, Any], focus_pid: str,
@@ -1786,6 +1873,21 @@ def run_micro_scheduler(self, max_jobs: int = 1, time_limit_s: int = 240) -> Dic
             except Exception as e:
                 if _log:
                     _log.warning(f"[micro-scheduler] stale 清理 {pid} 失败: {e}")
+
+    # 2.1 轮转名单自愈（v7.2.105 / BUG-34）——无条件执行，位于
+    # 「optimizing 区为空」早退之前。轮转名单被测试夹具污染时，
+    # optimizing 为空就永远不会走到 _sync_queue → 污染永久留存 →
+    # 真实课题 queue_index 恒为 -1（monitor 误判真停滞）+
+    # promote 人工提升被拒。此处按真实课题白名单剔除非法成员。
+    # 并入当前 optimizing 名单：避免「课题已进轮转名单但 _lifecycle.json
+    # 尚未同步」的时序窗口内被误杀（自愈会写回名单，误杀即永久饿死）。
+    try:
+        _repair_focus_queue(
+            extra_ids=[p.get("proposal_id", "") for p in optimizing if p.get("proposal_id")]
+        )
+    except Exception as e:
+        if _log:
+            _log.warning(f"[micro-scheduler] 轮转名单自愈异常: {e}")
 
     # v7.1.8: r1 启动失败检测——新进 optimizing 课题 24h 内未完成首个
     # job 时告警（飞书/lifecycle_monitor 通路）。轻量、零 LLM，每个

@@ -603,6 +603,26 @@ def _classify_stall_kind(pid, jobs, pending_count):
     })
 
 
+def _known_proposal_ids():
+    """读真实课题 id 集合（轮转名单白名单），读不到返回 None。
+
+    v7.2.105（BUG-34）：轮转名单成员必然来自 `_lifecycle.json` 的
+    proposals 集合，以其为权威白名单可精确剔除测试夹具占位 id，
+    同时保证真实课题永不误杀。读不到时返回 None → 下游退化为形态判定
+    （fail-open）。
+    """
+    try:
+        from common import load_json
+        path = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
+        data = load_json(path, default={})
+        props = data.get("proposals") or {}
+        if not props:
+            return None
+        return set(props.keys())
+    except Exception:
+        return None
+
+
 def _get_proposal_queue_position(pid):
     """v7.2.6: 读 memory/lifecycle-focus.json，返回 (queue_index, queue_total)。
 
@@ -622,10 +642,18 @@ def _get_proposal_queue_position(pid):
     """
     try:
         from common import load_json
-        from rotation_queue import get_rotation_queue
+        from rotation_queue import get_rotation_queue, sanitize_rotation_queue
         focus = load_json(PROJECT_ROOT / "memory" / "lifecycle-focus.json", default={})
         # v7.2.71: 经共享 helper 取完整候补名单（无 queue_full 键时回退旧 queue 键）
         queue = get_rotation_queue(focus)
+        # v7.2.105（BUG-34）：剔除名单中的非法成员（测试夹具占位 id 等）。
+        # 污染期间真实课题的 queue_index 恒为 -1 → _classify_stall_kind
+        # 判 blocked（真停滞）→ 误发 stalled 告警。此处按与写入方
+        # （micro_scheduler._sync_queue）相同的口径过滤，读写两侧一致。
+        # 白名单取真实课题 id 集合；读不到时 sanitize 退化为形态判定
+        # （fail-open，不误杀真实课题）。
+        known = _known_proposal_ids()
+        queue, _dropped = sanitize_rotation_queue(queue, known)
         if pid in queue:
             return queue.index(pid), len(queue)
         return -1, len(queue)

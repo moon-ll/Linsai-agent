@@ -1,5 +1,65 @@
 # 变更记录
 
+## v7.2.106 - 2026-11-02 健康检查轮（v74）：补提交 BUG-34 生产代码，修复 HEAD 半提交状态
+
+> 本轮为「全链路健康检查与设计实现诊断」v74 轮（2026-11-02 12h）产出。
+
+### 确认缺陷修复：BUG-35 —— v7.2.105 提交了测试适配却没提交生产代码
+
+- **现象**：v7.2.105（commit `53cf99b6`）提交了 3 个测试文件的 BUG-34 白名单适配，
+  但 BUG-34 的**生产代码实现从未进入 git**。HEAD 处于「测试要求不存在的实现」的
+  半提交状态。
+- **代码证据**（隔离副本 `/tmp/head_clean`）：
+  - `grep -c "sanitize_rotation_queue" scripts/rotation_queue.py` → **0**
+  - `grep -c "_repair_focus_queue" scripts/lifecycle/micro_scheduler.py` → **0**
+  - `grep -c "_known_proposal_ids" scripts/lifecycle_monitor.py` → **0**
+  - `grep -c "sanitize_rotation_queue" scripts/promote_proposal_to_focus.py` → **0**
+  - `ls scripts/tests/test_rotation_queue_pollution.py` → **No such file**
+  - `git log --all --oneline -S "sanitize_rotation_queue" -- scripts/` → **无输出**
+    （该实现从未提交过）
+- **运行时证据**：隔离副本 `python3 scripts/tests/test_stall_classify.py` →
+  `AssertionError: 应=queue_tail 实得 blocked`（detail `queue_index: -1, queue_total: 0`）。
+- **基线核对**：隔离副本 `self_test --module` → **3077/3077 全绿**；工作区 →
+  **3098/3098 全绿**。两者相差 21 条断言 = BUG-34 新增套件（该套件在 HEAD 不存在）。
+  v73 轮的基线核对口径（HEAD 3077 vs 工作区 3098，两数皆绿）未识别出该差异。
+- **具体触发场景**：轮转名单被测试夹具污染 → optimizing 区为空时 `micro_scheduler.py:1937`
+  早退 → `_sync_queue` 清理逻辑（挂在 `_focus_proposal_for_slot` / `_rebalance_index`
+  之后）永不执行 → 污染永久留存 → HEAD 上 monitor 不过滤非法成员 → 真实课题
+  `queue_index` 恒为 -1 → `_classify_stall_kind` 分支 5（`lifecycle_monitor.py:566-573`）
+  判 `blocked` → **误发真停滞 stalled 告警**；`promote_proposal_to_focus.py apply`
+  报「✗ proposal 不在轮转名单中」→ 人工干预入口堵死。
+- **修复**：补提交 BUG-34 生产代码（4 文件）+ 新增回归套件（1 文件），使 HEAD 与
+  工作区一致。**未改动任何生产逻辑**——工作区实现已在 v73 轮复核通过。
+- **反向断言**（验证真实有效、非套件自洽假绿）：在隔离副本与工作树中分别移除
+  `test_stall_queue_window.py` 的白名单登记块 → 两处均复现 **8 条失败**（1/9 通过，
+  `期望 3，实际 -1` / `期望 'queue_tail'，实际 'blocked'` 等）→ 确认登记是真实依赖。
+- **独立复现**（本轮重做，不复用 v73 轮脚本）：污染态剔除 3 个占位 id 并保留真实课题 +
+  二次调用返回 None（幂等）+ 不误杀真实课题。
+- **验证**：`self_test --module` 3098/3098 全绿（115.883s）；`test_version_monotonic`
+  Ran 3 tests — OK。
+
+### BUG-34 修复有效性独立复核（本轮重做）
+
+- ✅ `_repair_focus_queue` 污染态自愈：剔除 3 个占位 id、保留真实课题
+- ✅ 二次调用返回 None = 幂等
+- ✅ 不误杀真实课题（白名单内课题保留）
+- ✅ `ROTATION_QUEUE_FULL_KEY` NameError 持续消解（`micro_scheduler.py:50-57` 导入完整）
+- ✅ 同族面扫无第二例：`get_rotation_queue` / `queue_full` 全库 6 个生产调用点全部经
+  `sanitize_rotation_queue` 过滤
+
+### 仅报告（不自动修复）
+
+- 🟡 **白名单读盘性能**：`_known_proposal_ids()` 在 5 个调用点各读一次全量 1.81 MB
+  `_lifecycle.json`（实测 JSON 解析 8.2 ms/次）。建议改轻量索引或进程内缓存
+  （涉及跨进程缓存一致性语义，需人工确认）。
+- 🟡 **`review_dossier` 摘要缺 `anchor_comparison`**：`review_dossier.py:770-782`
+  写回 `_lifecycle.json` 的字段集不含 `anchor_comparison`（实测 11 课题摘要仅 8 字段），
+  而 `:570` 生成的 dossier 对象含该字段 → 决策包 markdown 有锚点结论、state 摘要没有。
+  属摘要契约变更，需人工确认后统一改。
+- 🟡 **锚集链路端到端已跑通**（上轮焦点①完成）：`references/anchors/` 已有 3 个锚点
+  （2026-10-31T17:23:13Z 入库）；ssh-weyl 实测 `compare_proposal` rationale →
+  `anchor_stronger` / scheme → `ours_stronger`，决策包 markdown 含锚集对比段。
+
 ## v7.2.105 - 2026-11-02 健康检查轮（v73）：轮转名单白名单口径修复旧套件夹具 + BUG-34 修复有效性复核
 
 > 本轮为「全链路健康检查与设计实现诊断」v73 轮（2026-11-02 08h）产出。
