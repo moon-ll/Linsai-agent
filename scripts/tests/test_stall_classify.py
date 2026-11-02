@@ -418,6 +418,27 @@ def test_tail_frozen_still_warn():
         _restore_queue()
 
 
+def _write_fixture_whitelist(root, ids):
+    """把夹具 id 登记为「已知课题」（v7.2.105 BUG-34 白名单口径）。
+
+    monitor 读轮转名单时按 `_lifecycle.json` 的 proposals 集合过滤非法
+    成员（测试夹具占位 id 等）。本套件的夹具 id（filler-N / test-xxx）
+    不是真实课题 → 会被整体剔除 → queue_total 归零 → 队列位置解析
+    断言失真（"应=3: -1"）。登记后过滤对本套件是恒等变换，断言意图
+    （queue_full 为准 / 窗口外候补定位）完整保留。
+    """
+    import json as _json
+    lc_dir = Path(root) / "research_proposals"
+    lc_dir.mkdir(parents=True, exist_ok=True)
+    (lc_dir / "_lifecycle.json").write_text(
+        _json.dumps({
+            "proposals": {pid: {"status": "optimizing"} for pid in ids},
+            "updated_at": "2026-11-02T00:00:00Z",
+        }, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+
 def _inject_wip_window(n_window: int, n_full: int, pid, full_pos: int):
     """临时把 lifecycle-focus.json 改成 v7.2.66 的 WIP 硬窗口形态。
 
@@ -443,6 +464,8 @@ def _inject_wip_window(n_window: int, n_full: int, pid, full_pos: int):
         full[full_pos] = pid
     focus = {"queue_full": full, "queue": full[:n_window]}
     save_json(focus_path, focus)
+    # v7.2.105：夹具 id 登记为已知课题，避免被白名单过滤整体剔除
+    _write_fixture_whitelist(_FOCUS_TMPDIR, set(full))
     lm.PROJECT_ROOT = Path(_FOCUS_TMPDIR)
 
 
@@ -511,6 +534,8 @@ def _inject_queue_with_n_items(n, pid, pos):
         new_queue[pos] = pid
     focus = {"queue": new_queue, "queue_full": list(new_queue)}
     save_json(focus_path, focus)
+    # v7.2.105：夹具 id 登记为已知课题，避免被白名单过滤整体剔除
+    _write_fixture_whitelist(_FOCUS_TMPDIR, set(new_queue))
     lm.PROJECT_ROOT = Path(_FOCUS_TMPDIR)
 
 

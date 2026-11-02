@@ -28,6 +28,7 @@
 
 import sys
 import importlib
+import json
 import shutil
 import tempfile
 from datetime import datetime, timezone, timedelta
@@ -56,6 +57,20 @@ class StallQueueWindowTests(TestSuite):
 
     # ── 夹具 ──────────────────────────────────────────────
 
+    # v7.2.105（BUG-34）：monitor 读轮转名单时按「真实课题白名单」过滤
+    # 非法成员（测试夹具占位 id 等），白名单来源是 `_lifecycle.json` 的
+    # proposals 集合。本套件的夹具 id（filler-N / test-*-only）不是真实
+    # 课题 → 必须登记进隔离环境的 `_lifecycle.json`，否则 monitor 会把
+    # 它们全部剔除 → queue_total 归零 → 队列位置解析断言全部失真。
+    # 登记后过滤对本套件是恒等变换，断言意图（queue_full 为准 / 窗口外
+    # 候补定位 / 旧键回退）完整保留。
+    FIXTURE_IDS = (
+        [f"filler-{i}" for i in range(6)]
+        + ["test-wip-window-candidate"]
+        + [f"legacy-{i}" for i in range(5)]
+        + ["test-legacy-only"]
+    )
+
     def setup(self):
         self.tmp_root = Path(tempfile.mkdtemp(prefix="linsai_stall_window_"))
         for mod_name in list(sys.modules.keys()):
@@ -70,6 +85,17 @@ class StallQueueWindowTests(TestSuite):
         mem.mkdir(parents=True, exist_ok=True)
         self._focus_path = mem / "lifecycle-focus.json"
         self._backup = None
+
+        # 登记夹具 id 为「已知课题」（隔离环境，真实数据零接触）
+        lc_dir = self.tmp_root / "research_proposals"
+        lc_dir.mkdir(parents=True, exist_ok=True)
+        (lc_dir / "_lifecycle.json").write_text(
+            json.dumps({
+                "proposals": {pid: {"status": "optimizing"} for pid in self.FIXTURE_IDS},
+                "updated_at": "2026-11-02T00:00:00Z",
+            }, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
 
     def teardown(self):
         if self._focus_path and self._backup is not None:

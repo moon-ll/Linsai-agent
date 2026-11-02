@@ -46,6 +46,14 @@ PID_B = "general-beta-20260101"
 PID_C = "general-gamma-20260101"
 PID_D = "general-delta-20260101"
 
+# v7.2.105（BUG-34）：promote 与 monitor 读轮转名单时按「真实课题白名单」
+# 过滤非法成员，白名单来源是 `_lifecycle.json` 的 proposals 集合。本套件
+# 的夹具 id 不是真实课题 → 必须登记进隔离环境的 `_lifecycle.json`，
+# 否则 promote 会把它们全部剔除 → 「proposal 不在轮转名单中」→
+# 提升被拒，断言全部失真。登记后过滤对本套件是恒等变换，断言意图
+# （窗口外候补可提升 / 双键同步 / 旧形态回退）完整保留。
+FIXTURE_IDS = [PID_A, PID_B, PID_C, PID_D]
+
 
 class PromoteRotationWindowTests(TestSuite):
     def __init__(self):
@@ -66,6 +74,16 @@ class PromoteRotationWindowTests(TestSuite):
         mem.mkdir(parents=True, exist_ok=True)
         self._focus_path = mem / "lifecycle-focus.json"
 
+        # 登记夹具 id 为「已知课题」（隔离环境，真实数据零接触）——
+        # v7.2.105 白名单过滤需要，否则夹具 id 被判非法成员全部剔除。
+        (self.tmp_root / "research_proposals" / "_lifecycle.json").write_text(
+            json.dumps({
+                "proposals": {pid: {"status": "optimizing"} for pid in FIXTURE_IDS},
+                "updated_at": "2026-11-02T00:00:00Z",
+            }, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
         # rotation_queue 是零依赖独立模块，可直接导入
         for mod_name in ("rotation_queue",):
             sys.modules.pop(mod_name, None)
@@ -85,6 +103,10 @@ class PromoteRotationWindowTests(TestSuite):
         sys.modules.pop("promote_proposal_to_focus", None)
         self.promote_mod = importlib.import_module("promote_proposal_to_focus")
         self.promote_mod.FOCUS_PATH = self._focus_path
+        # v7.2.105：promote 模块自带 PROJECT_ROOT 常量（模块级绑定），
+        # `paths.PROJECT_ROOT = tmp_root` 改不到它 → 白名单仍会读真实
+        # `_lifecycle.json` → 隔离夹具 id 全被剔除。显式改绑本模块。
+        self.promote_mod.PROJECT_ROOT = self.tmp_root
 
     def teardown(self):
         for mod_name in ("promote_proposal_to_focus", "rotation_queue"):

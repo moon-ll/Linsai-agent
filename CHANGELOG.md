@@ -1,5 +1,49 @@
 # 变更记录
 
+## v7.2.105 - 2026-11-02 健康检查轮（v73）：轮转名单白名单口径修复旧套件夹具 + BUG-34 修复有效性复核
+
+> 本轮为「全链路健康检查与设计实现诊断」v73 轮（2026-11-02 08h）产出。
+> 工作区存在 04:19–04:52 落地的 BUG-34 改动（未提交），本轮完成其回归适配与有效性复核。
+
+### 确认缺陷修复：轮转名单白名单口径与旧套件夹具冲突（17 条回归失败）
+
+- **现象**：`self_test --module` 3081/3098（17 条失败），集中于 3 个套件——
+  `test_promote_rotation_window`（4/12）、`test_stall_classify`（0/1）、
+  `test_stall_queue_window`（1/9）。HEAD 基线（隔离副本实测）**3077/3077 全绿**，
+  确认失败由工作区 BUG-34 改动引入，非预存族。
+- **根因**：BUG-34 为「轮转名单成员合法性校验」引入**真实课题白名单口径**
+  （白名单 = `_lifecycle.json` 的 proposals 集合）。三个旧套件的夹具 id
+  （`filler-N` / `test-queue-parser` / `test-wip-window-candidate` / `legacy-N` /
+  `general-alpha-20260101` 等）**不是真实课题** → 被整体剔除 →
+  `queue_total` 归零 → 「不在 focus queue」分支 → 判 `blocked`（真停滞）→
+  队列位置解析断言全部失真（`应=3: -1`、`期望 6，实际 0`）。
+- **修复**：为三个套件的隔离环境**登记夹具 id 为「已知课题」**
+  （写隔离目录下的 `_lifecycle.json`，真实数据零接触），使白名单过滤对
+  夹具成为恒等变换，断言意图（`queue_full` 为准 / 窗口外候补定位 /
+  旧键回退 / 人工提升双键同步）完整保留：
+  - `test_stall_queue_window.py`：setup 写隔离 `_lifecycle.json`（新增 `json` 导入）
+  - `test_promote_rotation_window.py`：setup 写隔离 `_lifecycle.json`
+    + 显式改绑 `promote_mod.PROJECT_ROOT`（该模块自带模块级 PROJECT_ROOT
+    绑定，`paths.PROJECT_ROOT` 改不到它 → 白名单仍读真实文件）
+  - `test_stall_classify.py`：`_write_fixture_whitelist()` 辅助函数，
+    在 `_inject_wip_window` / `_inject_queue_with_n_items` 两处注入点登记
+- **反向断言**：移除 `test_stall_queue_window` 的白名单登记 → 恢复 **8 条失败**
+  （`期望 3，实际 -1` 等），恢复后 9/9 全绿 → 确认修复真实有效、非套件自洽假绿。
+- **验证**：self_test --module **3098/3098 全量通过**（HEAD 基线 3077 + BUG-34
+  新增套件 21 条断言），耗时 98.677s；`rotation_queue --self-check` 通过；
+  生产数据零改动（`_lifecycle.json` 14 课题 / `lifecycle-focus.json` 未变）。
+
+### BUG-34 修复有效性复核（工作区改动，仅报告未改其设计）
+
+- ✅ 轮转名单自愈 `_repair_focus_queue()` 实测有效：污染态（`filler-0` /
+  `filler-1` / `test-queue-parser` + 1 个真实课题）→ 剔除 3 个占位 id、
+  保留真实课题；**二次调用返回 None = 幂等**；不误杀真实课题。
+- ✅ `ROTATION_QUEUE_FULL_KEY` NameError 已消解：日志 `2026-11-02 04:18:30`
+  出现过一次 `轮转名单修复失败: name 'ROTATION_QUEUE_FULL_KEY' is not defined`
+  （改动中途态），当前导入完整（`micro_scheduler.py:50-57`）。
+- 🟡 **仍为工作区未提交状态**（`git status --short -- scripts/` 5 个文件），
+  本轮不代为提交他人改动，仅适配其口径。
+
 ## v7.2.104 - 2026-11-01 清单收尾轮：raw 重复合并 48 组 + 误入文件搬迁 30 + 决策包全量刷新 + E3 守卫脚本
 
 > 用户指令「完成清单所有内容」——上一轮挂起的全部可代办事项落地（法定采纳/激活节点仍留人工）。
