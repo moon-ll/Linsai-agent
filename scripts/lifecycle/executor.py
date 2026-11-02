@@ -2286,6 +2286,7 @@ def _run_manual_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict
         max_actions=6,
         skill_sections=("一、更新纪律", "四、手册就绪度标准"),
         plan_note="手册维护强制纪律 + 就绪度八要素标准",
+        plan_timeout=480,  # v7.3.0: 缺口块+双 skill 节较重，240s 早高峰三连超时
     )
     if not update.get("success"):
         return {"success": False, "error": update.get("error", "手册升级失败")}
@@ -2359,6 +2360,7 @@ def _manual_two_phase_update(
     max_actions: int = 4,
     skill_sections: tuple = ("一、更新纪律",),
     plan_note: str = "手册维护强制纪律",
+    plan_timeout: int = 240,
 ) -> Dict[str, Any]:
     """v7.3.0: 手册两阶段更新核心（规划→逐节执行），供两处复用：
     - derived 步 `_run_update_method_manual_step`（历史行为不变：无缺口注入）
@@ -2367,6 +2369,9 @@ def _manual_two_phase_update(
     两阶段机制沿用 v7.2.11：阶段1 只喂手册头部目录区 + 体积统计 + 方案
     节选，产出结构化更新计划 JSON；阶段2 每动作独立 hermes 会话，单动作
     失败跳过不拖垮整步。
+
+    plan_timeout：阶段1超时（legacy 240s；手册模块版带缺口块 + 双 skill
+    节，实测早高峰三连超时，v7.3.0 修复放宽到 480s）。
     """
     proposal_path = prop_dir / "04_proposal" / "proposal-draft.md"
 
@@ -2425,8 +2430,9 @@ def _manual_two_phase_update(
         f"3. 方案新引入的方法细节优先 add/revise；语义重复的用 merge；超上限用 compress\n"
         f"4. 可参考 knowledge/wiki/methods/ 文件名索引挑选 source_hint\n"
     )
-    # v7.2.11: 阶段1只做规划，输出小，240s 足够
-    plan_result = self._run_hermes("writer", plan_prompt, timeout=240)
+    # v7.2.11: 阶段1只做规划，输出小；超时经 plan_timeout 参数化
+    # （legacy 240s；v7.3.0 手册模块版 480s，见 docstring）
+    plan_result = self._run_hermes("writer", plan_prompt, timeout=plan_timeout)
     if not plan_result.get("success"):
         return {"success": False, "error": f"阶段1规划失败: {plan_result.get('error', '未知')}"}
 

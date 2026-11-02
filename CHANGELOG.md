@@ -1,6 +1,9 @@
 # 变更记录
 
-# 变更记录
+## v7.3.2 - 2026-11-03 手册 writer 阶段1超时修复（240s→480s）+ 全课题升级轮执行记录
+
+- **缺陷**：手册模块 writer 阶段1（规划）沿用 legacy derived 步的 240s 超时，但手册升级版计划 prompt 更重（critic 缺口块 + 双 skill 节注入），早高峰实测 bsv/houston 两课题三连超时（attempts=3 终态卡死 r1）。修复：`_manual_two_phase_update` 新增 `plan_timeout` 参数（legacy 240s 不变，test_derived_step_timeout 断言保持），手册模块 writer 步传 480s；两个终态 failed job 重派。
+- **升级轮执行（v7.3.0 退回 8 课题）**：4 车道并行驱动器（生产路径 `--worker-step` + per-proposal flock 协作）+ 微调度器 cron 完成课题 r1 闭环（每课题 26 job：三章节→full_review→references→手册 critic→手册缺口驱动升级→monitor→update_vision）。首轮手册就绪度基线：L2×5 / L3×1（order-parameter），均未过线（分 0.63-0.76 < 0.85）——首轮 critic 评的是升级前文本，r2 起缺口驱动继续爬坡直至 L≥3 且分达标。全部课题状态 optimizing，rounds=1，自动链路（lc-micro-scheduler 每 5 分钟）继续推进。
 
 ## v7.3.1 - 2026-11-03 ZCode 自主工作轮：四课题验收预检包 + papers.jsonl 1992 条 + 管线工单收口
 
