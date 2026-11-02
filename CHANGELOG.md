@@ -1,5 +1,49 @@
 # 变更记录
 
+# 变更记录
+
+## v7.3.1 - 2026-11-03 ZCode 自主工作轮：四课题验收预检包 + papers.jsonl 1992 条 + 管线工单收口
+
+> 用户指令：自主完成所有工作。执行 2026-11-02 工作清单（P0/P1 优先）。
+
+### 一、P0 四课题验收预检包（acceptance-precheck-20261103.md x4）
+
+- **moire：approve_lean 三条件全过线（0.85/0.86/高危 0）——首个可一键采纳课题**
+- ssh-weyl：0.91/0.88 双过线，高危 2 系已修复陈账（引用 verification-20261101）
+- berry：0.90/0.88 双过线，高危 2 系 monitor 自述「非阻塞遗留」的程序计数
+- attosecond：高危 1 已修（references 48→40，管线裁并）、**高危 2 复核不成立**
+  （[40] Koppe shake-up 在 scheme.md:23 有实质支撑引用——monitor 全形态 grep 漏检）
+- 每包含：条件判定表 + 高危核验 + 5 分钟裁决指引 + 课题价值
+- 用户裁决位：moire 可立即采纳；berry/attosecond 可裁量或等复评
+
+### 二、papers.jsonl 文献数据库（NSFC 仓库 MASTER_PLAN §10 落地）
+
+- 1992 条结构化记录（arXiv id 唯一去重）：title/authors/year/links/
+  topics_nsfc（T1:4/T2:4/T3:4/T4:24/T5:4 交叉标注）/has_method_card 121/
+  has_fulltext 605；年份 2026:770、2025:586、2024:361
+- 落位 NSFC 仓库 references/papers.jsonl（926 KB），已提交
+
+### 三、遗留 DOI 联网复审（2026-06-23 三重搜索无果项半年复审）
+
+- Meyer Comms Phys 6,323 文号确认（DOI 候选未完全确证）
+- Baklanov JPCL：Rehn 2026（JPCC，NbSe2 CDW HHG）引用链佐证存在
+- arXiv:2509.08370 确认仍预印本
+- **PRB 111,085107 疑似张冠李戴**（实为拓扑绝缘体 CD 论文，非 HHG）
+  ——落盘 NSFC references/doi-recheck-20261103.md，供采纳
+
+### 四、管线工单收口（焦点 2/4/6/7/8）
+
+- 焦点 6：test_stall_classify 迁移 TestSuite 入主回归（14 场景全绿；
+  竞态隔离 qpos/inject 双 patch + parser/wip 恢复原函数；主回归 3073/3073）
+- 焦点 7：rebuild_lifecycle 复测已自愈，实测关闭
+- 焦点 8：self_optimizer --promote-pilot CLI 落地（误晋升测试污染已清理）
+- 焦点 2：看板 message 刷新；焦点 4：test_version_monotonic 守门
+
+### 验证
+
+- 预检包 4 落盘各课题 05_review/；papers.jsonl 926 KB 可解析；
+  守门测试全绿；主回归 3073/3073；双仓提交完成。
+
 ## v7.3.0 - 2026-11-02 方法手册第六评审模块（开工就绪度维度）
 
 **用户裁决（2026-11-02）**：课题产出的目的是"提供可以开展的课题"——研究方法手册的详细程度与完整度决定课题能否正式开工。手册从轮末 derived 维护步升级为**第六评审模块**，纳入自动优化链路与验收判据。
