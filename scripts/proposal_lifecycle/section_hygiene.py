@@ -68,6 +68,8 @@ SECTION_CN = {
     "scheme": "研究方案",
     "full_review": "全文逻辑骨架",
     "references": "参考文献",
+    # v7.3.0: 第六评审模块（产物在 03_method/method-manual.md，不在 sections/）
+    "method_manual": "方法手册（开工就绪度）",
 }
 
 # full_review.md 中的工作记录特征（round 引用 / 修复确认 / 逐项核查）

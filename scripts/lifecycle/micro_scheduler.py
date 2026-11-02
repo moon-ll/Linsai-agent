@@ -390,6 +390,20 @@ def _current_round_done_count(jobs: List[Dict[str, Any]], round_num: int) -> int
     )
 
 
+
+def _manual_product_ok(prop_dir, round_jobs) -> bool:
+    """v7.3.0: 手册产物检查——本轮含手册模块 job 时，手册须超过占位体积。
+
+    prop_dir 为 proposal 的 04_proposal 目录（手册在其兄弟 03_method/）。
+    本轮无手册 job（旧格式轮次/跳过轮）时恒 True。
+    """
+    if not any(j.get("section_key") == "method_manual" for j in round_jobs):
+        return True
+    from .constants import MANUAL_MIN_BYTES
+    manual_path = prop_dir.parent / "03_method" / "method-manual.md"
+    return manual_path.exists() and manual_path.stat().st_size >= MANUAL_MIN_BYTES
+
+
 def _is_round_complete(jobs: List[Dict[str, Any]], proposal_id: str, round_num: int) -> bool:
     """检查 proposal 的指定 round 是否全部完成（含 derived）。
 
@@ -419,6 +433,9 @@ def _is_round_complete(jobs: List[Dict[str, Any]], proposal_id: str, round_num: 
             sec_path = prop_dir / "sections" / sec
             if not sec_path.exists() or sec_path.stat().st_size < 50:
                 return False
+        # v7.3.0: 本轮含手册模块 job 时，手册产物须超过占位体积
+        if not _manual_product_ok(prop_dir, round_jobs):
+            return False
     except Exception:
         # 产物检查出错时保守返回 False
         return False
@@ -488,6 +505,9 @@ def _is_core_round_complete(jobs: List[Dict[str, Any]], proposal_id: str, round_
             sec_path = prop_dir / "sections" / sec
             if not sec_path.exists() or sec_path.stat().st_size < 50:
                 return False
+        # v7.3.0: 本轮含手册模块 job 时，手册产物须超过占位体积
+        if not _manual_product_ok(prop_dir, round_jobs):
+            return False
     except Exception:
         # 产物检查出错时保守返回 False
         return False

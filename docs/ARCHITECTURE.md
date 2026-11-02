@@ -144,6 +144,7 @@ drafts（初稿）→ optimizing（优化中）→ pending_review（待校验）
 
 - **命名规则**：`{项目类型}-{课题名称}-{YYYYMMDD}[-序号]`，项目类型 `general`/`key`/`major`。
 - **对抗优化**：按章节（立项依据→研究内容→研究方案→整体审查）轮转，critic 4 维度评分（创新/可行/严谨/完整），writer 聚焦最弱维度修订；达标需全模块通过。
+- **v7.3.0 方法手册第六评审模块（用户裁决 2026-11-02）**：手册的详细程度与完整度决定课题能否正式开工。`method_manual` 从轮末 derived 维护步升级为正式评审模块——建轮链在 references 后插入 `method_manual{critic→writer}`（writer 为两阶段缺口驱动升级，继承 update_method_manual 机制；derived 链撤除该步只留 update_vision）；评审模块全集 `REVIEW_SECTION_KEYS`（proposal_sections.py）= 申请书正文 5 + 手册，手册产物在 `03_method/method-manual.md`（不进 sections/）；2 维口径 manual_2d（readiness/rigor）+ L0-L4 就绪度分级（八要素标准沉淀 `method-manual` skill 四节，`quality-review` skill 九节衔接锚点纪律）；过线 = 分 ≥0.85 且无 critical/high 缺口且 L≥3 且手册 ≥400B；手册未过线 → completion 不达标（REQUIRED_SECTIONS=6）、acceptance_line 不触发、逃生阀晋级带显式警告、决策包预审封顶 attention 且一键采纳禁用（can_adopt 加 manual_ready 防御纵深）。
 - **小型化 cron 框架（v6.7.5+）+ 微调度器（v6.8.0+）**：
   - 不再使用单一大型 `pipeline-runner` cron sweep；改为每个 optimizing proposal 一个独立 worker cron，每次只执行下一个 pending 小步骤。
   - 每日编排 cron（`lc-daily-orchestrate`）只生成 checkpoint、确保 worker 存在，自身不调用 LLM。

@@ -26,9 +26,10 @@ if str(_SCRIPTS) not in sys.path:
 from test_runner import TestSuite, create_isolated_env, patch_module_root
 
 
-def _base_score_history(rounds=5, score=0.88):
-    """构造 5 模块全通过的 score_history。"""
-    sections = ["rationale", "content", "scheme", "full_review", "references"]
+def _base_score_history(rounds=6, score=0.88):
+    """构造 6 模块全通过的 score_history（v7.3.0 起含 method_manual）。"""
+    sections = ["rationale", "content", "scheme", "full_review", "references",
+                "method_manual"]
     return [
         {"round": i + 1, "focus_section": s, "score": score, "section_passed": True}
         for i, s in enumerate(sections[:rounds])
@@ -74,8 +75,8 @@ class ReviewDossierTests(TestSuite):
 
         # ── 用例 1：全通过 + 高分 + 无问题 → approve_lean ──
         pre = compute_pre_review(base)
-        self.assert_eq(pre["verdict"], VERDICT_APPROVE, "5/5 通过且 0.88 应建议通过")
-        self.assert_eq(pre["metrics"]["passed_modules"], 5, "模块计数应为 5")
+        self.assert_eq(pre["verdict"], VERDICT_APPROVE, "6/6 通过且 0.88 应建议通过")
+        self.assert_eq(pre["metrics"]["passed_modules"], 6, "模块计数应为 6")
 
         # ── 用例 2：高危未解决 → reject_lean（优先级最高） ──
         bad = dict(base)
@@ -88,7 +89,7 @@ class ReviewDossierTests(TestSuite):
         few = dict(base)
         few["score_history"] = _base_score_history(rounds=2)
         self.assert_eq(
-            compute_pre_review(few)["verdict"], VERDICT_REJECT, "2/5 模块应建议退回"
+            compute_pre_review(few)["verdict"], VERDICT_REJECT, "2/6 模块应建议退回"
         )
 
         # ── 用例 4：逃生阀质量警告 → attention（人看警告后裁量） ──

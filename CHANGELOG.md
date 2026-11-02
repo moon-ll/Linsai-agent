@@ -1,5 +1,20 @@
 # 变更记录
 
+## v7.3.0 - 2026-11-02 方法手册第六评审模块（开工就绪度维度）
+
+**用户裁决（2026-11-02）**：课题产出的目的是"提供可以开展的课题"——研究方法手册的详细程度与完整度决定课题能否正式开工。手册从轮末 derived 维护步升级为**第六评审模块**，纳入自动优化链路与验收判据。
+
+- **模块与建轮链**：`proposal_sections.py` 新增 `MANUAL_SECTION_KEY`/`REVIEW_SECTION_KEYS`（评审模块 6 = 申请书正文 5 + 手册；PROPOSAL_SECTIONS 保持 5，手册不进 sections/ 文件机制）。`_build_full_round_jobs` 在 references 后插入 `method_manual{critic→writer}` 对抗链，monitor 改依赖手册 writer；derived `update_method_manual` job 撤除（两阶段机制由手册 writer 步继承），derived 链只剩 update_vision。过线手册与正文章节同规则跳过（强制复检轮 round%3==0 全量重建）。常规轮 25→26 job（含 idea_review 26→27）。
+- **手册 critic 专步**（`_run_manual_critic_step`）：八要素清单化就绪度评审（覆盖度/原理/参数可复算/实施协议/数据判据/失效模式/资源估算/溯源闭环），零 LLM 预检（占位检测/素材包/params 口径冲突），报告写 `05_review/critic-round-{n}-method_manual.md`，2 维口径 manual_2d（readiness/rigor）+ L0-L4 就绪度分级行。
+- **手册 writer 专步**（`_run_manual_writer_step`）：两阶段核心抽为 `_manual_two_phase_update` 共享（legacy derived 步行为不变，test_method_manual_two_phase 38/38 保持）；critic 缺口驱动升级（每条 critical/high 缺口必须有对应动作，上限 4→6 动作）；入史 score_history（caliber=manual_2d，含 manual_readiness_level/manual_bytes/manual_actions_applied，不覆盖整篇 last_score）+ section_passes 门控：**过线 = 分 ≥0.85 且无 critical/high 缺口 且两维无短板 且 L≥3 且手册 ≥400B**。
+- **口径**：`MANUAL_DIM_KEYS=("readiness","rigor")` 进 expected_dim_keys/judge_dims_partial；`_DIM_MAP` 加"就绪度"→readiness；completion 与 dossier 的连续性/整篇分口径均排除 method_manual（与 references 2 维同构）。
+- **晋级门**：completion `REQUIRED_SECTIONS=REVIEW_SECTION_KEYS`（6 模块全胜才达标）；验收线晋级（acceptance_line）加手册过线条件；三类逃生阀（max_rounds/no_improvement/quality_declining）晋级时手册未就绪 → quality_warning 显式标注"方法手册未达开工就绪（L<3），课题尚不可正式开始"。
+- **验收门**：review_dossier SECTION_ORDER 6 模块（模块表含 L 分级）；预审主路径 monitor/exec 双门达标但手册未过线 → verdict 封顶 attention（reasons 含手册原因），回退路径 approve 需 6/6；`can_adopt_pre_review` 加 manual_ready 防御纵深（一键采纳禁用）；决策包 md 增"手册未达开工就绪"显式提示与 metrics.manual_ready/manual_readiness_level。
+- **轮完成产物检查**：micro_scheduler `_manual_product_ok` helper——本轮含手册 job 时 03_method/method-manual.md 须 ≥400B（占位手册约 270B 不算完成）。
+- **skill 层**：`method-manual` SKILL.md v1.1.0 新增"四、手册就绪度标准"（八要素表 + L0-L4 分级 + manual_2d 评分契约，单一真相源）；`quality-review` SKILL.md 新增"九、方法手册就绪度评审"（锚点纪律沿用 + 验收预判第 5 步：手册未过线为不可豁免项）。超时档 LARGE_TIMEOUT_SECTIONS 加 method_manual。
+- **测试**：新增 `test_method_manual_module.py`（47 用例：模块清单/建轮链/跳过重接/口径/达标门/逃生阀警告/dossier 双路径/can_adopt/writer 入史门控/产物检查）；更新 test_lifecycle_cron（26→27 job + 手册链位置断言）、test_auto_acceptance（5→6 模块夹具）、test_cross_round_p0_memory（section_passes 6 键）、test_acceptance_line_promotion（夹具手册过线 + 新增第 16 例"手册未过线拦截通道 B"）、test_token_redundancy_fix（复检轮 25→26 job）。修复过程缺陷两处：completion 质量下降块缩进破坏（UnboundLocalError）、两阶段共享核心经 self 属性查找在 MagicMock 下被自动 mock 短路（改模块级直调）。**全量 `--module` 回归 3193/3193 通过**（v7.2.103 基线 3073/3073）。
+- **退回与升级轮（同日执行）**：8 个 pending_review 课题全部按 major_revision 退回 optimizing（pass_number+1、轮次归零），在新框架下由微调度器自动派发含手册链的升级轮（详见执行记录）。
+
 ## v7.2.107 - 2026-11-02 健康检查轮（v75）：周末流水线跨周重置 per-job 口径（BUG-36）+ 首版两个回归修复
 
 > 本轮为「全链路健康检查与设计实现诊断」v75 轮（2026-11-02 20h）产出。

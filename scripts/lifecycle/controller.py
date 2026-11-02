@@ -52,6 +52,9 @@ from .executor import (
     _run_monitor_step,
     _run_update_vision_step,
     _run_update_method_manual_step,
+    _manual_two_phase_update,
+    _run_manual_critic_step,
+    _run_manual_writer_step,
     _parse_manual_plan,
     _run_idea_review_step,
     execute_job,
@@ -307,10 +310,18 @@ exit 0
         proposal_id: str,
         round_num: int,
     ) -> List[Dict[str, Any]]:
-        """v6.8.0: 为下一轮生成完整申请书优化链（25 个 job）。
+        """v6.8.0: 为下一轮生成完整申请书优化链（v7.3.0 起 26 个常规 job）。
 
-        模块顺序：rationale → content → scheme → full_review → references → monitor → derived
+        模块顺序：rationale → content → scheme → full_review → references
+                  → method_manual → monitor → derived(update_vision)
         其中 rationale/content/scheme 各包含 critic + 4 个 researcher 子任务 + writer。
+
+        v7.3.0: 方法手册（method_manual）从轮末 derived 维护步升级为第六评审
+        模块——references 之后插入 manual critic → manual writer（两阶段升级）
+        对抗链，monitor 依赖 manual writer。手册未过线（section_passes 为
+        False 或无记录）时每轮必跑；过线后与正文章节同规则跳过、强制复检轮
+        （round_num % 3 == 0）全量重建。旧 derived update_method_manual job
+        撤除（其两阶段机制由 manual writer 步继承）。
 
         v6.10.41: 已通过章节跳过——section_passes 为 True 的正文章节不再
         无条件重跑完整对抗链（旧实现每轮固定 25 job / ~34 个 LLM 会话，
@@ -322,7 +333,7 @@ exit 0
         - 跳过的章节 section_passes 保持 True 不动，完成判定（completion）
           语义不变。
         """
-        from proposal_sections import PROPOSAL_SECTIONS
+        from proposal_sections import PROPOSAL_SECTIONS, MANUAL_SECTION_KEY
 
         def _job(section_key: str, step: str, depends_on: List[str]) -> Dict[str, Any]:
             return {
@@ -427,15 +438,33 @@ exit 0
         jobs.append(_job(ref_key, STEP_CRITIC, [full_writer_id]))
         jobs.append(_job(ref_key, STEP_WRITER, [ref_critic_id]))
 
-        # monitor（全局监察，独立 section_key）
-        monitor_id = _make_job_id(proposal_id, round_num, "monitor", STEP_MONITOR)
-        jobs.append(_job("monitor", STEP_MONITOR, [ref_writer_id]))
+        # v7.3.0: method_manual（方法手册第六评审模块）: critic → 两阶段升级 writer。
+        # 跳过规则与正文章节一致（过线后常规轮跳过，强制复检轮全量）；
+        # 跳过时依赖重接——monitor 依赖 references writer。
+        _manual_passed = bool(_section_passes.get(MANUAL_SECTION_KEY))
+        if _force_recheck or not _manual_passed:
+            manual_critic_id = _make_job_id(proposal_id, round_num, MANUAL_SECTION_KEY, STEP_CRITIC)
+            manual_writer_id = _make_job_id(proposal_id, round_num, MANUAL_SECTION_KEY, STEP_WRITER)
+            jobs.append(_job(MANUAL_SECTION_KEY, STEP_CRITIC, [ref_writer_id]))
+            jobs.append(_job(MANUAL_SECTION_KEY, STEP_WRITER, [manual_critic_id]))
+            monitor_dep_id = manual_writer_id
+        else:
+            if _log:
+                _next_recheck = (round_num // 3 + 1) * 3
+                _log.info(
+                    f"[{proposal_id}] r{round_num} 跳过已通过模块 {MANUAL_SECTION_KEY}"
+                    f"（下次强制复检轮 r{_next_recheck}）"
+                )
+            monitor_dep_id = ref_writer_id
 
-        # 衍生更新
+        # monitor（全局监察，独立 section_key；v7.3.0 起依赖手册 writer）
+        monitor_id = _make_job_id(proposal_id, round_num, "monitor", STEP_MONITOR)
+        jobs.append(_job("monitor", STEP_MONITOR, [monitor_dep_id]))
+
+        # 衍生更新（v7.3.0: update_method_manual 已升级为正式模块 writer 步，
+        # derived 链只剩 update_vision）
         vision_id = _make_job_id(proposal_id, round_num, "derived", STEP_UPDATE_VISION)
-        manual_id = _make_job_id(proposal_id, round_num, "derived", STEP_UPDATE_METHOD_MANUAL)
         jobs.append(_job("derived", STEP_UPDATE_VISION, [monitor_id]))
-        jobs.append(_job("derived", STEP_UPDATE_METHOD_MANUAL, [vision_id]))
 
         return jobs
 
@@ -463,6 +492,9 @@ exit 0
     _run_monitor_step = _run_monitor_step
     _run_update_vision_step = _run_update_vision_step
     _run_update_method_manual_step = _run_update_method_manual_step
+    _manual_two_phase_update = _manual_two_phase_update
+    _run_manual_critic_step = _run_manual_critic_step
+    _run_manual_writer_step = _run_manual_writer_step
     _parse_manual_plan = _parse_manual_plan
     _run_idea_review_step = _run_idea_review_step
     _mark_degradation = _mark_degradation

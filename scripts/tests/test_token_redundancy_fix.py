@@ -222,14 +222,17 @@ class TokenRedundancyFixTests(TestSuite):
             full_critic10.get("depends_on", []), [],
             "全跳过且无 idea_review 时 full_review critic 依赖应为空")
 
-        # 强制复检轮（9 % 3 == 0）：全量构建 25 job
+        # 强制复检轮（9 % 3 == 0）：全量构建（v7.3.0 起 26 job：手册链入列，
+        # derived update_method_manual 撤除——18+2+2+2+1+1）
         jobs_recheck = c._build_full_round_jobs(pid, 9)
         recheck_sections = {j["section_key"] for j in jobs_recheck}
         for sec in ("rationale", "content", "scheme"):
             self.assert_in(
                 sec, recheck_sections, f"r9 复检轮应全量构建 {sec}")
+        self.assert_in(
+            "method_manual", recheck_sections, "r9 复检轮应全量构建手册链（v7.3.0）")
         self.assert_eq(
-            len(jobs_recheck), 25, "复检轮应构建完整 25 job")
+            len(jobs_recheck), 26, "复检轮应构建完整 26 job（v7.3.0）")
 
     # ------------------------------------------------------------------
     # 4. lit_read 合并单会话

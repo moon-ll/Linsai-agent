@@ -80,9 +80,11 @@ class AcceptanceLinePromotionTests(TestSuite):
         comp = self._comp
         threshold = {"min_overall_score": 0.90}
         sections = ["rationale", "content", "scheme", "full_review", "references"]
+        # v7.3.0: 通道 B 加手册门——夹具默认手册过线（单独用例验证未过线拦截）
+        sections = sections + ["method_manual"]
 
         def _state(scores, monitor=0.0, focus=None, crit=None,
-                   dims=None, anchor=None, high_issues=2):
+                   dims=None, anchor=None, high_issues=2, manual_pass=True):
             """构造 prop_state。focus 为各轮 focus_section 列表（缺省全
             content 口径）；crit 为 open_critical_issues 覆盖。
 
@@ -114,7 +116,8 @@ class AcceptanceLinePromotionTests(TestSuite):
                 "status": "optimizing",
                 "score_history": hist,
                 "last_score": scores[-1],
-                "section_passes": {k: False for k in sections},
+                "section_passes": {**{k: False for k in sections[:-1]},
+                                   "method_manual": manual_pass},
                 "optimization_rounds": len(scores),
                 "monitor_history": (
                     [{"monitor_independent_score": monitor}] if monitor > 0 else []
@@ -275,6 +278,13 @@ class AcceptanceLinePromotionTests(TestSuite):
         _state([0.78, 0.79, 0.80], monitor=0.80, anchor="")
         res15 = comp._check_done("p1", threshold)
         self.assert_eq(res15["done"], True, "anchor 缺省时默认通过（兼容旧数据）")
+
+        # ---------- 16. v7.3.0 手册门：手册未过线 → 通道 B 不触发 ----------
+        # 用户裁决 2026-11-02：手册就绪度决定课题可否开工——稳定平台 +
+        # monitor 背书也不能在手册未过线时快速晋级
+        _state([0.78, 0.79, 0.80], monitor=0.84, manual_pass=False)
+        res16 = comp._check_done("p1", threshold)
+        self.assert_eq(res16["done"], False, "手册未过线应拦截通道 B（v7.3.0）")
 
 
 if __name__ == "__main__":

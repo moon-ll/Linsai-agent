@@ -46,20 +46,17 @@ from proposal_lifecycle.constants import PROPOSALS_ROOT  # noqa: E402
 
 from lifecycle.utils import find_proposal_dir  # noqa: E402
 
-# 五模块（与生命周期执行器一致）
-SECTION_ORDER: List[str] = [
-    "rationale",
-    "content",
-    "scheme",
-    "full_review",
-    "references",
-]
+# 评审模块全集（v7.3.0 起为 6 模块：申请书正文 5 + 方法手册）
+from proposal_sections import REVIEW_SECTION_KEYS  # noqa: E402
+
+SECTION_ORDER: List[str] = list(REVIEW_SECTION_KEYS)
 SECTION_NAMES: Dict[str, str] = {
     "rationale": "立项依据",
     "content": "研究内容",
     "scheme": "研究方案（含创新与成果）",
     "full_review": "整篇一致性",
     "references": "参考文献",
+    "method_manual": "方法手册（开工就绪度）",
 }
 
 APPROVE_SCORE_GATE = 0.85
@@ -102,6 +99,22 @@ def last_entry_per_section(score_history: List[Dict[str, Any]]) -> Dict[str, Dic
     return result
 
 
+def _manual_not_ready_reason(manual_entry: Optional[Dict]) -> str:
+    """v7.3.0: 手册未过线的可读原因（供预审 reasons 与人工队列展示）。"""
+    if not manual_entry:
+        return (
+            "方法手册从未评审（无 method_manual 轮次记录），"
+            "课题尚不可正式开工"
+        )
+    level = manual_entry.get("manual_readiness_level")
+    level_txt = f"L{level}" if isinstance(level, (int, float)) else "未知级"
+    return (
+        f"方法手册未达开工就绪（{level_txt}，分 "
+        f"{float(manual_entry.get('score', 0.0) or 0.0):.2f}），"
+        f"课题尚不可正式开工"
+    )
+
+
 def compute_pre_review(
     prop_state: Dict[str, Any],
     reject_gate: float = REJECT_SCORE_GATE,
@@ -139,6 +152,12 @@ def compute_pre_review(
     passed = {k for k, e in section_map.items() if e.get("section_passed")}
     passed_count = len(passed)
 
+    # v7.3.0: 方法手册开工就绪门——手册未过线（L<3 或 2 维分 <0.85 或有
+    # critical/high 缺口）的课题不可"建议通过"，一键采纳同步禁用。
+    # 用户裁决（2026-11-02）：手册的详细程度与完整度决定课题能否正式开工。
+    _manual_entry = section_map.get("method_manual")
+    manual_ready = bool(_manual_entry and _manual_entry.get("section_passed"))
+
     # 未解决问题（open_critical_issues 中未被标记 stale/已解决的）
     unresolved = [
         i
@@ -152,8 +171,9 @@ def compute_pre_review(
         # v6.10.27: 回退取最近一条章节 4 维口径分（排除 references 2 维
         # 收尾分），避免把引用审校分当整篇分做预审门槛（旧逻辑取
         # history[-1]，每轮 references 收尾时拿到 2 维分）。
+        # v7.3.0: method_manual 同为 2 维异口径，一并排除。
         for h in reversed(history):
-            if h.get("focus_section") != "references":
+            if h.get("focus_section") not in ("references", "method_manual"):
                 last_score = h.get("score")
                 break
 
@@ -216,6 +236,12 @@ def compute_pre_review(
         # v7.2.103: 数据陈旧度信号（monitor 末条早于状态变更时标记）
         "data_vintage": data_vintage,
         "monitor_executability": monitor_exec,
+        # v7.3.0: 手册就绪信号（未过线 → 课题不可开工，verdict 封顶 attention）
+        "manual_ready": manual_ready,
+        "manual_readiness_level": (
+            _manual_entry.get("manual_readiness_level")
+            if _manual_entry else None
+        ),
     }
 
     _PROMOTION_KIND_CN = {
@@ -271,12 +297,12 @@ def compute_pre_review(
         else:
             _mon_ok = last_score is not None and float(last_score) >= MONITOR_ADOPT_GATE
             _exec_ok = monitor_exec is not None and monitor_exec >= EXECUTABILITY_ADOPT_GATE
-            if _mon_ok and _exec_ok:
+            if _mon_ok and _exec_ok and manual_ready:
                 verdict = VERDICT_APPROVE
                 reasons.append(
                     f"活口径高危 0，monitor 独立分 {float(last_score):.2f} ≥ "
                     f"{MONITOR_ADOPT_GATE}，可执行性 {monitor_exec:.2f} ≥ "
-                    f"{EXECUTABILITY_ADOPT_GATE}"
+                    f"{EXECUTABILITY_ADOPT_GATE}，方法手册已过开工就绪门"
                 )
             else:
                 verdict = VERDICT_ATTENTION
@@ -293,6 +319,8 @@ def compute_pre_review(
                         if monitor_exec is not None
                         else "缺少可执行性评分"
                     )
+                if not manual_ready:
+                    _why.append(_manual_not_ready_reason(_manual_entry))
                 reasons.append("活口径高危 0，但" + "、".join(_why))
         if len(unresolved) > (live_high or 0) + 2:
             reasons.append(
@@ -355,10 +383,15 @@ def can_adopt_pre_review(dossier: Optional[Dict[str, Any]]) -> bool:
     （死代码），因 0.85+ 分被程序 cap 结构性锁死。
     新门：approve_lean 且 monitor 独立分 >= 0.80 且可执行性 >= 0.75
     （活口径双门，与 compute_pre_review 主路径一致）。
+    v7.3.0: 加手册门——manual_ready 为 False（手册未过开工就绪线）时
+    禁止一键采纳（与 compute_pre_review 主路径的手册封顶一致，防御纵深）。
     """
     if not dossier:
         return False
     if dossier.get("pre_review_verdict") != VERDICT_APPROVE:
+        return False
+    metrics = dossier.get("metrics") or {}
+    if dossier.get("manual_ready", metrics.get("manual_ready")) is False:
         return False
     monitor_score = dossier.get("monitor_score", dossier.get("last_score"))
     try:
@@ -568,11 +601,14 @@ def generate_review_dossier(
             "diff": diff,
             "references": refs_summary,
             "anchor_comparison": _cmp or None,
+            # v7.3.0: 手册就绪门字段（can_adopt_pre_review 消费）
+            "manual_ready": pre["metrics"].get("manual_ready", False),
             "can_adopt": can_adopt_pre_review({
                 "pre_review_verdict": pre["verdict"],
                 "last_score": pre["metrics"]["last_score"],
                 "monitor_score": pre["metrics"]["last_score"],
                 "executability_score": pre["metrics"].get("monitor_executability"),
+                "manual_ready": pre["metrics"].get("manual_ready", False),
             }),
         }
 
@@ -637,9 +673,14 @@ def _write_dossier_markdown(
         e = section_map.get(key)
         if e:
             mark = "✓" if e.get("section_passed") else "✗"
+            # v7.3.0: 手册行附就绪度分级（L0-L4）
+            extra = ""
+            if key == "method_manual":
+                _lv = e.get("manual_readiness_level")
+                extra = f"（L{_lv}）" if isinstance(_lv, (int, float)) else "（未分级）"
             lines.append(
                 f"| {SECTION_NAMES[key]} | R{e.get('round', '?')} | "
-                f"{float(e.get('score') or 0):.2f} | {mark} |"
+                f"{float(e.get('score') or 0):.2f} | {mark}{extra} |"
             )
         else:
             lines.append(f"| {SECTION_NAMES[key]} | - | - | ○ 未执行 |")
@@ -653,6 +694,13 @@ def _write_dossier_markdown(
             else ""
         )
     )
+    # v7.3.0: 手册开工就绪门——未过线时显式提示（课题能否正式开始由手册决定）
+    if not m.get("manual_ready"):
+        lines.append("")
+        lines.append(
+            f"> ⚠ 方法手册未达开工就绪：{_manual_not_ready_reason(section_map.get('method_manual'))}"
+            "。v7.3.0 起手册就绪度为验收硬门，未过线不可归档开工。"
+        )
     # v7.2.61: 未解决问题明细（此前只有计数无明细——用户无从判断"高危"
     # 是学术错误还是风格债，30 分钟决策不可能完成）
     detail = m.get("unresolved_detail") or []

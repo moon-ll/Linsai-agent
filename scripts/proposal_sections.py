@@ -47,6 +47,28 @@ PROPOSAL_SECTIONS = [
 SECTION_KEYS = [s["key"] for s in PROPOSAL_SECTIONS]
 SECTION_TITLES = [s["title"] for s in PROPOSAL_SECTIONS]
 
+# ---------------------------------------------------------------------------
+# v7.3.0: 方法手册（method_manual）——第六个**评审**模块。
+#
+# 用户裁决（2026-11-02）：课题产出的目的是"提供可以开展的课题"，研究方法
+# 手册的详细程度与完整度决定课题能否正式开工。故手册从轮末 derived 维护步
+# 升级为正式评审模块，进入对抗评审 / section_passes / 晋级 / 验收判据。
+#
+# 边界：手册**不是申请书正文**——产物在 03_method/method-manual.md（唯一
+# 真相源，update_method_manual 体系维护），不进 04_proposal/sections/，
+# 也不参与 proposal-draft 组装与 ProposalSections 文件机制。因此
+# PROPOSAL_SECTIONS（申请书正文 5 模块）保持不变，评审侧用 REVIEW_SECTION_KEYS。
+MANUAL_SECTION_KEY = "method_manual"
+MANUAL_SECTION_META = {
+    "key": MANUAL_SECTION_KEY,
+    "title": "研究方法手册（开工就绪度）",
+    "cn": "方法手册",
+    "desc": "八要素方法单元、参数可复算、协议可执行、溯源闭环（L0-L4 就绪度）",
+}
+
+# 评审模块全集 = 申请书正文 5 模块 + 方法手册（completion 达标门 / dossier 判据口径）
+REVIEW_SECTION_KEYS = SECTION_KEYS + [MANUAL_SECTION_KEY]
+
 # 幽灵写入防护阈值（v6.9.54）：拼接结果低于此字节数且将覆盖显著更大的
 # 已有草稿时拒绝写入（正常五模块占位重组约 450B，不受影响）
 MIN_ASSEMBLED_DRAFT_BYTES = 500

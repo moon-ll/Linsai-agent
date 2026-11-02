@@ -80,18 +80,26 @@ class LifecycleCronTests(TestSuite):
 
         result = c.sync_checkpoint(pid)
         self.assert_true(result.get("success"), "sync_checkpoint 成功", result)
-        # v6.8.26: round 1 生成 26 个 job（25 常规 + 1 idea_review）
-        self.assert_eq(result.get("added"), 26, "round 1 生成 26 个 job（含 idea_review）")
+        # v6.8.26: round 1 生成 26 个 job；v7.3.0 起为 27（手册 critic+writer 入链、
+        # derived update_method_manual 撤除：26 常规 + 1 idea_review）
+        self.assert_eq(result.get("added"), 27, "round 1 生成 27 个 job（含 idea_review + 手册链）")
 
         jobs = c._get_jobs(pid)
-        self.assert_eq(len(jobs), 26, "checkpoint 列表长度")
+        self.assert_eq(len(jobs), 27, "checkpoint 列表长度")
         # v6.8.26: 第一个 job 是 idea_review
         self.assert_eq(jobs[0]["step"], "idea_review", "第一个 job 是 idea_review")
         self.assert_eq(jobs[0]["section_key"], "idea_review", "idea_review section_key")
         # 第二个 job 是 rationale critic
         self.assert_eq(jobs[1]["step"], "critic", "第二个 job 是 critic")
         self.assert_eq(jobs[1]["section_key"], "rationale", "第二个模块是 rationale")
-        self.assert_eq(jobs[25]["step"], "update_method_manual", "最后一个 job 是 update_method_manual")
+        # v7.3.0: 手册链在 references 之后（jobs[23]/[24]），monitor 依赖手册 writer
+        self.assert_eq(jobs[23]["step"], "critic", "第 24 个 job 是手册 critic")
+        self.assert_eq(jobs[23]["section_key"], "method_manual", "手册 critic section_key")
+        self.assert_eq(jobs[24]["step"], "writer", "第 25 个 job 是手册 writer")
+        self.assert_eq(jobs[24]["section_key"], "method_manual", "手册 writer section_key")
+        self.assert_eq(jobs[25]["step"], "monitor", "倒数第二个 job 是 monitor")
+        self.assert_eq(jobs[25]["depends_on"], [jobs[24]["job_id"]], "monitor 依赖手册 writer")
+        self.assert_eq(jobs[26]["step"], "update_vision", "最后一个 job 是 update_vision")
 
     def _test_pick_next_job(self):
         c = self._make_controller()
@@ -111,8 +119,8 @@ class LifecycleCronTests(TestSuite):
         c.sync_checkpoint(pid)
         result = c.sync_checkpoint(pid)
         self.assert_eq(result.get("added"), 0, "重复 sync 不新增")
-        # v6.8.26: job 数量保持 26（含 idea_review）
-        self.assert_eq(len(c._get_jobs(pid)), 26, "job 数量保持 26")
+        # v6.8.26: job 数量保持不变；v7.3.0 起为 27（手册链）
+        self.assert_eq(len(c._get_jobs(pid)), 27, "job 数量保持 27")
 
     def _test_dependency_respected(self):
         c = self._make_controller()

@@ -2576,10 +2576,12 @@ class OptimizeMixin:
         "严谨性": "rigor", "rigor": "rigor",
         "表达质量": "expression", "expression": "expression", "表达": "expression",
         "完整性": "completeness", "completeness": "completeness",
+        # v7.3.0: 方法手册 2 维口径（manual_2d）——就绪度维度
+        "就绪度": "readiness", "readiness": "readiness",
     }
     # 各维度短板阈值（低于此值视为短板）
     # v6.8.3: 提升阈值，避免偏科通过（原 0.65/0.60 → 0.70/0.65）
-    DIMENSION_FLOOR = {"innovation": 0.70, "feasibility": 0.70, "rigor": 0.70, "expression": 0.70, "completeness": 0.65}
+    DIMENSION_FLOOR = {"innovation": 0.70, "feasibility": 0.70, "rigor": 0.70, "expression": 0.70, "completeness": 0.65, "readiness": 0.70}
 
     def _extract_dimension_scores(self, critic_result: Dict[str, Any],
                                   min_output_len: int = 0) -> Dict[str, float]:

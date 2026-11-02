@@ -215,7 +215,7 @@ class CrossRoundP0MemoryTests(TestSuite):
             "status": "optimizing",
             "score_history": [{"score": 0.9}],
             "last_score": 0.9,
-            "section_passes": {k: True for k in ["rationale", "content", "scheme", "full_review", "references"]},
+            "section_passes": {k: True for k in ["rationale", "content", "scheme", "full_review", "references", "method_manual"]},
             "optimization_rounds": 5,
             "monitor_history": [{"monitor_independent_score": 0.92}],
             "open_critical_issues": [

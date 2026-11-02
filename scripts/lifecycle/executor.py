@@ -29,6 +29,8 @@ from .constants import (
     JOB_STATUS_FAILED,
     JOB_STATUS_PENDING,
     JOB_STATUS_RUNNING,
+    MANUAL_MIN_BYTES,
+    MANUAL_READY_LEVEL,
     MAX_IDEA_REVIEW_ATTEMPTS,
     STALE_RUNNING_SECONDS,
     STEP_CRITIC,
@@ -72,6 +74,11 @@ except Exception:
 # （收敛/次优平台/验收晋级/评审团/质量下降）与看板 4 维全部封死。
 SECTION_DIM_KEYS = ("innovation", "feasibility", "rigor", "expression")
 REFERENCES_DIM_KEYS = ("rigor", "completeness")
+# v7.3.0: 方法手册模块 2 维专用口径——readiness（就绪度：八要素覆盖 +
+# L0-L4 分级）与 rigor（参数溯源真实/数值可复算/与口径表一致）。
+# 与 references 的 2 维口径同构：手册不是申请书正文，创新性/可行性/表达
+# 质量不适用，锚点语体对比也不适用（手册是操作文档）。
+MANUAL_DIM_KEYS = ("readiness", "rigor")
 
 
 def caliber_dim_key(section_key: str) -> str:
@@ -94,9 +101,13 @@ def expected_dim_keys(section_key: str) -> tuple:
     v7.2.41：口径自洽——章节轮与 full_review 轮走 4 维加权口径，
     references 轮走 2 维专用口径（rigor/completeness）。
     v7.2.42：入口先经 caliber_dim_key 归一，monitor 落到 references 口径。
+    v7.3.0：method_manual 轮走手册 2 维专用口径（readiness/rigor）。
     """
-    if caliber_dim_key(section_key) == "references":
+    _caliber = caliber_dim_key(section_key)
+    if _caliber == "references":
         return REFERENCES_DIM_KEYS
+    if _caliber == "method_manual":
+        return MANUAL_DIM_KEYS
     return SECTION_DIM_KEYS
 
 
@@ -464,8 +475,10 @@ def _run_critic_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
 
     # 解析报告，决定是否需要 researcher
     # v6.8.3-fix10: references 模块不插入 researcher 链（本身就是文献检验）
+    # v7.3.0: method_manual 模块同样不插入（手册素材来自 KB 方法页素材包，
+    # 走 update 阶段的 source_hint 机制，不是文献检索缺口）
     report = self._read_critic_report(prop_dir, round_num, section_key)
-    if section_key != "references":
+    if section_key not in ("references", "method_manual"):
         if report["dim_scores"].get("rigor", 1.0) < 0.70 or self._has_lit_gap({"output": report["output"]}):
             self._insert_researcher_pipeline(proposal_id, round_num, section["key"])
 
@@ -2092,26 +2105,270 @@ def _run_update_vision_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict
     return {"success": True, "brief_path": str(brief_path), "method": "agent_loop"}
 
 
-def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, Any]:
-    """v6.8.0: 根据申请书更新方法学手册，在方法层面补充细节。
+def _run_manual_critic_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, Any]:
+    """v7.3.0: 方法手册就绪度评审（第六模块 method_manual 的 critic 步）。
 
-    v7.2.11: 拆两阶段生成——旧实现单次 hermes 会话读全册（实测 60-186KB）
-    + 压缩合并 + 写回，qgi r1 与 attosecond r1 双双 600s 超时（手册读写
-    量远超单会话负载）。改法：
-      阶段1（规划）：只喂手册头部目录区 + 体积统计 + 方案节选，产出
-        结构化更新计划 JSON（每动作一个小节级操作），输出小、耗时短。
-      阶段2（逐节执行）：每个动作独立 hermes 会话，只按标题定位并改写
-        该小节（单动作 ≤300s），单动作失败降级跳过不拖垮整步。
-    两阶段共享 skill 纪律注入；v6.10.41 压缩任务（>60KB 软上限）改为
-    阶段1强制纳入 compress 动作；事后膨胀检测保留。
+    评审对象 03_method/method-manual.md（唯一真相源）；参照证据为方案章
+    节选 + kb-methods-pack 素材包 + params.json 口径校验（零 LLM 预检）。
+    2 维专用口径（readiness/rigor）+ L0-L4 就绪度分级（标准沉淀在
+    .hermes/skills/method-manual/SKILL.md 四节），报告写
+    05_review/critic-round-{n}-method_manual.md（与章节报告分文件，读盘
+    走 _read_critic_report 通用路径）。
     """
     prop_dir = self._find_proposal_dir(proposal_id)
     if not prop_dir:
         return {"success": False, "error": "proposal 目录不存在"}
 
+    prop_state = self._get_proposal_state(proposal_id)
+    project_type = prop_state.get("project_type", "general")
+    round_num = job["round"]
+
+    method_dir = prop_dir / "03_method"
+    manual_path = method_dir / "method-manual.md"
+    pack_path = method_dir / "kb-methods-pack.md"
+    scheme_path = prop_dir / "04_proposal" / "sections" / "scheme.md"
+    report_path = prop_dir / "05_review" / f"critic-round-{round_num}-method_manual.md"
+
+    # 零 LLM 预检：占位状态 / 体积 / 素材包 / 口径冲突
+    manual_size = manual_path.stat().st_size if manual_path.exists() else 0
+    _manual_head = ""
+    if manual_path.exists():
+        try:
+            _manual_head = manual_path.read_text(encoding="utf-8")[:400]
+        except Exception:
+            _manual_head = ""
+    is_placeholder = (
+        manual_size < MANUAL_MIN_BYTES or "待课题进入优化环节后" in _manual_head
+    )
+    preflight_lines = [
+        f"- 手册体积：{manual_size} 字节" + ("（占位/未实质开写）" if is_placeholder else ""),
+        f"- KB 方法素材包（kb-methods-pack.md）：{'存在' if pack_path.exists() else '缺失（方法页引用无从落地，按要素⑧缺陷计）'}",
+        f"- 研究方案章节：{'存在' if scheme_path.exists() else '缺失'}",
+    ]
+
+    # v7.2.13 同款：params.json 口径校验块（手册参数须与口径表一致）
+    _params_check_text = ""
+    try:
+        from .params_registry import load_params, check_consistency, format_params_block
+        _pdata = load_params(prop_dir)
+        if _pdata:
+            _pchk = check_consistency(prop_dir, _pdata)
+            _params_check_text = format_params_block(_pdata)
+            if _pchk["conflicts"]:
+                _params_check_text += (
+                    f"\n⚠️ 程序化口径校验发现 {len(_pchk['conflicts'])} 处旧值残留"
+                    f"（手册与申请书口径表互斥，每处按要素⑧计 [high]）：\n"
+                    + "\n".join(
+                        f"- {c['key']}：旧值 `{c['stale_pattern']}` 残留"
+                        for c in _pchk["conflicts"]
+                    ) + "\n"
+                )
+    except Exception:
+        _params_check_text = ""
+
+    # 就绪度标准注入（skill 四节：八要素清单 + L0-L4 分级 + 评分契约）
+    _mm_skill = ""
+    try:
+        from skill_loader import inject_block
+        _mm_skill = inject_block(
+            "method-manual", ["四、手册就绪度标准"], note="手册就绪度评审标准（八要素/L0-L4）"
+        )
+    except Exception:
+        _mm_skill = ""
+
+    prompt = (
+        f"请对以下研究课题的方法学手册做第 {round_num} 轮**开工就绪度**评审。\n\n"
+        f"【项目类型】{project_type}\n\n"
+        f"【评审对象（手册全文）】{manual_path}\n"
+        f"【参照证据】\n"
+        f"- 研究方案章节（手册须覆盖其全部技术路线）：{scheme_path}\n"
+        f"- KB 方法素材包（方法页参数溯源参照）：{pack_path}\n\n"
+        f"【程序化预检（零 LLM，直接采信）】\n"
+        + "\n".join(preflight_lines) + "\n"
+        f"{_params_check_text}\n"
+        f"{_mm_skill}\n"
+        f"请执行（八要素清单化核查，先数档再打分）：\n"
+        f"1. 读手册全文，按研究内容/技术路线逐项列出方法单元，核对要素①覆盖度——\n"
+        f"   每项研究内容（R1/R2/R3…）都必须有对应方法单元，缺一项即 [critical]\n"
+        f"2. 逐方法单元核对要素②-⑦：原理表述/参数表（数值+单位+出处，无来源须标\n"
+        f"   '待标定'）/实施协议（步骤·装置·软件设置）/数据判据（Go-No-Go 与判据\n"
+        f"   口径表一致）/失效模式与边界（No-Go·风险·替代方案）/资源估算（核时·机时）\n"
+        f"3. 要素⑧溯源闭环：手册↔申请书口径表双向索引、KB 方法页引用是否落地\n"
+        f"4. 对照 L0-L4 定义给出手册整体就绪度分级（先数过项数再定级，禁止印象式）\n\n"
+        f"【报告输出契约（硬性）】\n"
+        f"报告全文 ≤3000 字。问题清单每条一行：\n"
+        f"`[severity]｜要素编号①-⑧｜位置（小节标题）｜问题≤40字｜建议≤40字`\n"
+        f"报告末尾必须包含如下格式的评分块与就绪度行（纯文本行，数字不要加粗、\n"
+        f"不要放表格，否则程序解析误读）：\n"
+        f"```\n"
+        f"## 评分\n"
+        f"创新性：N/A\n"
+        f"可行性：N/A\n"
+        f"严谨性：0.75\n"
+        f"就绪度：0.80\n"
+        f"综合评分：0.78\n"
+        f"手册就绪度：L2\n"
+        f"```\n"
+        f"（严谨性=参数溯源真实/数值可复算/口径一致；就绪度=八要素覆盖与可开工\n"
+        f"程度；综合评分为两者均值。就绪度行格式必须是 `手册就绪度：L<数字>`。）\n"
+        f"将评审报告写入：{report_path}\n"
+    )
+    result = self._run_hermes("critic", prompt, critic_writer_timeout_s("method_manual"))
+    if not result.get("success"):
+        return {"success": False, "error": result.get("error", "手册评审失败")}
+
+    # 等待报告落盘并校验可解析（与章节 critic 步同款容错）
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    if not (report_path.exists() and report_path.stat().st_size > 100):
+        self._wait_for_critic_report(report_path, timeout=30)
+    report = self._read_critic_report(prop_dir, round_num, "method_manual")
+    if _log:
+        _log.info(
+            f"[{proposal_id}] 手册就绪度评审: score={report['score']}, "
+            f"dims={report['dim_scores']}, issues={len(report['issues'])}"
+        )
+    return {"success": True, "score": report["score"]}
+
+
+def _run_manual_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, Any]:
+    """v7.3.0: 方法手册两阶段升级（第六模块 method_manual 的 writer 步）。
+
+    继承 update_method_manual 的两阶段机制（v7.2.11：规划→逐节执行，
+    单会话小负载），并注入本轮手册 critic 的缺口清单——缺口驱动升级：
+    critic 的每条 [critical]/[high] 缺口必须有对应 add/revise 动作
+    （上限 6 动作，critical 优先）。
+
+    完成后按 2 维口径（readiness/rigor）入史 score_history（caliber=
+    manual_2d，不覆盖整篇 last_score——异口径不污染连续性判定），并写
+    section_passes["method_manual"]：
+      过线 = critic 分 ≥ min_overall_score（默认 0.85）
+             且无 critical/high 缺口 且 两维无短板（<0.70）
+             且就绪度 ≥ L3（MANUAL_READY_LEVEL，协议可执行=可开工）
+             且手册实质内容 ≥ MANUAL_MIN_BYTES（超过注册占位）
+    """
+    prop_dir = self._find_proposal_dir(proposal_id)
+    if not prop_dir:
+        return {"success": False, "error": "proposal 目录不存在"}
+
+    prop_state = self._get_proposal_state(proposal_id)
+    project_type = prop_state.get("project_type", "general")
+    round_num = job["round"]
+    threshold = self._get_quality_threshold(project_type)
+
+    # 读本轮手册 critic 报告（2 维口径 + 就绪度分级 + 缺口清单）
+    report = self._read_critic_report(prop_dir, round_num, "method_manual")
+    if not report.get("output"):
+        return {"success": False, "error": "手册评审报告缺失（critic 前置步未产出）"}
+    dim_scores = report.get("dim_scores") or {}
+    issues = report.get("issues") or []
+    score = float(report.get("score") or 0.0)
+
+    readiness_level = -1
+    _m = re.search(r"手册就绪度[：:]\s*L\s*([0-4])", report["output"])
+    if _m:
+        readiness_level = int(_m.group(1))
+
+    gaps = [i for i in issues if i.get("severity") in ("critical", "high")]
+    findings_block = ""
+    if gaps:
+        _lines = [f"- [{i['severity']}] {i.get('line', '')[:120]}" for i in gaps[:10]]
+        findings_block = (
+            f"■ 本轮手册评审缺口（缺口驱动升级——每条 [critical]/[high] 缺口"
+            f"必须有对应 add/revise 动作，critical 最优先）：\n"
+            + "\n".join(_lines) + "\n\n"
+        )
+
+    # 两阶段升级（critic 缺口驱动版；模块级直调防 mock 短路，与 legacy 步同款）
+    update = _manual_two_phase_update(
+        self,
+        proposal_id, prop_dir,
+        plan_extra=findings_block,
+        max_actions=6,
+        skill_sections=("一、更新纪律", "四、手册就绪度标准"),
+        plan_note="手册维护强制纪律 + 就绪度八要素标准",
+    )
+    if not update.get("success"):
+        return {"success": False, "error": update.get("error", "手册升级失败")}
+
+    manual_path = prop_dir / "03_method" / "method-manual.md"
+    manual_size_after = manual_path.stat().st_size if manual_path.exists() else 0
+
+    # v7.3.0 过线判定（口径见 docstring）
+    min_score = threshold.get("min_overall_score", 0.85)
+    weak_dims = [
+        k for k in MANUAL_DIM_KEYS
+        if k in dim_scores and float(dim_scores[k]) < 0.70
+    ]
+    dims_partial, dims_present, _dims_missing = judge_dims_partial(
+        "method_manual", dim_scores
+    )
+    section_passed = bool(
+        score >= min_score
+        and not gaps
+        and not weak_dims
+        and readiness_level >= MANUAL_READY_LEVEL
+        and manual_size_after >= MANUAL_MIN_BYTES
+    )
+
+    # 入史 + section_passes（不覆盖 last_score/last_dim_scores——2 维异口径）
+    prop_state = self._get_proposal_state(proposal_id)
+    prop_state.setdefault("score_history", []).append({
+        "round": round_num,
+        "score": score,
+        "dim_scores": dim_scores,
+        "weakest_dim": self._get_weakest_dimension(dim_scores),
+        "focus_section": "method_manual",
+        "section_passed": section_passed,
+        "issues_count": len(issues),
+        "high_issues": sum(1 for i in issues if i.get("severity") == "high"),
+        # v7.3.0 手册专属可观测字段：就绪度分级 / 升级动作数 / 手册体积
+        "manual_readiness_level": readiness_level,
+        "manual_bytes": manual_size_after,
+        "manual_actions_applied": update.get("applied", 0),
+        "caliber": "manual_2d",
+        "dims_partial": dims_partial,
+        "dims_present": dims_present,
+        "anchor_conclusion": "",  # 手册为操作文档，语体锚点不适用（同 references）
+        "at": now_utc(),
+    })
+    section_passes = prop_state.get("section_passes", {}) or {}
+    section_passes["method_manual"] = section_passed
+    prop_state["section_passes"] = section_passes
+    prop_state["updated_at"] = now_utc()
+    self._set_proposal_state(proposal_id, prop_state)
+
+    if _log:
+        _log.info(
+            f"[{proposal_id}] 手册升级: score={score:.2f}, L{readiness_level}, "
+            f"actions={update.get('applied', 0)}, passed={section_passed}"
+        )
+    return {
+        "success": True,
+        "score": score,
+        "section_passed": section_passed,
+        "readiness_level": readiness_level,
+        "applied": update.get("applied", 0),
+    }
+
+
+def _manual_two_phase_update(
+    self,
+    proposal_id: str,
+    prop_dir: Path,
+    plan_extra: str = "",
+    max_actions: int = 4,
+    skill_sections: tuple = ("一、更新纪律",),
+    plan_note: str = "手册维护强制纪律",
+) -> Dict[str, Any]:
+    """v7.3.0: 手册两阶段更新核心（规划→逐节执行），供两处复用：
+    - derived 步 `_run_update_method_manual_step`（历史行为不变：无缺口注入）
+    - 模块 writer 步 `_run_manual_writer_step`（critic 缺口驱动升级）
+
+    两阶段机制沿用 v7.2.11：阶段1 只喂手册头部目录区 + 体积统计 + 方案
+    节选，产出结构化更新计划 JSON；阶段2 每动作独立 hermes 会话，单动作
+    失败跳过不拖垮整步。
+    """
     proposal_path = prop_dir / "04_proposal" / "proposal-draft.md"
-    if not proposal_path.exists():
-        return {"success": False, "error": "申请书不存在"}
 
     method_dir = prop_dir / "03_method"
     method_dir.mkdir(parents=True, exist_ok=True)
@@ -2126,17 +2383,15 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
 
     _manual_size = manual_path.stat().st_size if manual_path.exists() else 0
     _MANUAL_SOFT_CAP = 60000
-    # v7.2.11: 手册头部目录区（阶段1唯一需要读的册内内容）
+    # 手册头部目录区（阶段1唯一需要读的册内内容）
     _manual_head = ""
     if manual_path.exists():
         _manual_head = manual_path.read_text(encoding="utf-8")[:4000]
 
-    # v7.0.0: 手册质量纪律收敛于 skill，两阶段均注入
+    # 手册质量纪律收敛于 skill，两阶段均注入
     try:
         from skill_loader import inject_block
-        _mm_skill = inject_block(
-            "method-manual", ["一、更新纪律"], note="手册维护强制纪律"
-        )
+        _mm_skill = inject_block("method-manual", list(skill_sections), note=plan_note)
     except Exception:
         _mm_skill = ""
 
@@ -2157,6 +2412,7 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
         f"- 目录区（头部节选）：\n{_manual_head or '（手册尚不存在，首轮创建）'}\n\n"
         f"【本轮方案内容（研究方案节选）】\n{method_source}\n\n"
         f"{_compress_req}"
+        f"{plan_extra}"
         f"{_mm_skill}\n"
         f"【输出格式】严格输出一个 JSON 对象（不要其它文字）：\n"
         f'{{"actions": [{{"action": "compress|merge|revise|add", '
@@ -2164,7 +2420,7 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
         f'"detail": "一句话说明改什么", '
         f'"source_hint": "相关知识库方法页名（可空）"}}]}}\n\n'
         f"要求：\n"
-        f"1. 最多 4 个动作，按优先级排序（超上限时 compress 最优先）\n"
+        f"1. 最多 {max_actions} 个动作，按优先级排序（超上限时 compress 最优先）\n"
         f"2. 每个动作只针对一个小节，粒度要小到单会话可完成\n"
         f"3. 方案新引入的方法细节优先 add/revise；语义重复的用 merge；超上限用 compress\n"
         f"4. 可参考 knowledge/wiki/methods/ 文件名索引挑选 source_hint\n"
@@ -2202,9 +2458,8 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
                 "plan_path": str(plan_path), "applied": 0, "skipped_reason": "empty_plan"}
 
     # ============ 阶段2：逐节执行（每动作独立小会话） ============
-    _MAX_ACTIONS = 4
     applied, failed_actions = 0, []
-    for a in actions[:_MAX_ACTIONS]:
+    for a in actions[:max_actions]:
         act = str(a.get("action", "revise"))
         section = str(a.get("section", "")).strip()
         if not section:
@@ -2258,7 +2513,7 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
         if _log:
             _log.info(
                 f"[{proposal_id}] method-manual 阶段2部分成功 "
-                f"{applied}/{len(actions[:_MAX_ACTIONS])}，失败: {failed_actions}"
+                f"{applied}/{len(actions[:max_actions])}，失败: {failed_actions}"
             )
     # v6.10.41: 事后膨胀检测（>10% 记 warning）
     try:
@@ -2274,6 +2529,36 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
         pass
     return {"success": True, "manual_path": str(manual_path),
             "plan_path": str(plan_path), "applied": applied}
+
+
+def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, Any]:
+    """v6.8.0: 根据申请书更新方法学手册，在方法层面补充细节。
+
+    v7.2.11: 拆两阶段生成——旧实现单次 hermes 会话读全册（实测 60-186KB）
+    + 压缩合并 + 写回，qgi r1 与 attosecond r1 双双 600s 超时（手册读写
+    量远超单会话负载）。
+    v7.3.0: 建轮链已撤除本 derived 步（手册由 method_manual 模块的
+    critic→writer 对抗链接管）。本入口保留给历史遗留 job 与手动 CLI
+    调用，行为与 v7.2.11 完全一致——两阶段核心已抽至
+    _manual_two_phase_update（与模块 writer 步共享；经模块级函数直调
+    而非 self 属性查找，MagicMock self 下不被自动 mock 短路）。
+    """
+    prop_dir = self._find_proposal_dir(proposal_id)
+    if not prop_dir:
+        return {"success": False, "error": "proposal 目录不存在"}
+
+    proposal_path = prop_dir / "04_proposal" / "proposal-draft.md"
+    if not proposal_path.exists():
+        return {"success": False, "error": "申请书不存在"}
+
+    return _manual_two_phase_update(
+        self,
+        proposal_id, prop_dir,
+        plan_extra="",
+        max_actions=4,
+        skill_sections=("一、更新纪律",),
+        plan_note="手册维护强制纪律",
+    )
 
 
 def _parse_manual_plan(self, plan_text: str) -> Optional[List[Dict[str, Any]]]:
@@ -2639,9 +2924,15 @@ def execute_job(self, job: Dict[str, Any]) -> Dict[str, Any]:
     self._update_job(proposal_id, job, JOB_STATUS_RUNNING)
 
     t0 = time.time()
+    # v7.3.0: method_manual 模块的 critic/writer 走专用步（手册产物在
+    # 03_method/，不在 04_proposal/sections/，通用章节步的文件机制不适用）
+    _manual_step = job.get("section_key") == "method_manual"
     try:
         if step == STEP_CRITIC:
-            result = self._run_critic_step(proposal_id, job)
+            result = (
+                self._run_manual_critic_step(proposal_id, job) if _manual_step
+                else self._run_critic_step(proposal_id, job)
+            )
         elif step == STEP_RESEARCHER:
             result = self._run_researcher_step(proposal_id, job)
         elif step == STEP_GAP_IDENTIFY:
@@ -2653,7 +2944,10 @@ def execute_job(self, job: Dict[str, Any]) -> Dict[str, Any]:
         elif step == STEP_LIT_NOTE:
             result = self._run_lit_note_step(proposal_id, job)
         elif step == STEP_WRITER:
-            result = self._run_writer_step(proposal_id, job)
+            result = (
+                self._run_manual_writer_step(proposal_id, job) if _manual_step
+                else self._run_writer_step(proposal_id, job)
+            )
         elif step == STEP_MONITOR:
             result = self._run_monitor_step(proposal_id, job)
         elif step == STEP_UPDATE_VISION:

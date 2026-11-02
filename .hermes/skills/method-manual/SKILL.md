@@ -1,18 +1,18 @@
 ---
 name: method-manual
-description: "Methodology manual maintenance discipline: single source of truth, no-append compression, judgment criteria tables, deduplication. Use when updating 03_method/method-manual.md or 04_proposal/methodology-manual.md."
-version: 1.0.0
+description: "Methodology manual maintenance discipline + readiness standard (v7.3.0): single source of truth, no-append compression, judgment criteria tables, deduplication, eight-element readiness review (L0-L4) as the gate for a topic to formally start. Use when updating or reviewing 03_method/method-manual.md."
+version: 1.1.0
 author: LinSai-CoPilot
 license: MIT
 platforms: [macos, linux]
 metadata:
   hermes:
-    tags: [methodology, manual, maintenance, 方法学手册, 手册纪律]
+    tags: [methodology, manual, maintenance, readiness, 方法学手册, 手册纪律, 开工就绪]
 ---
 
-# 方法学手册维护纪律（method-manual）
+# 方法学手册维护纪律与就绪度标准（method-manual）
 
-方法学手册是课题方法细节的单一真相源（03_method/method-manual.md），由轮末专职步骤统一维护，writer 不得直接写手册。
+方法学手册是课题方法细节的单一真相源（03_method/method-manual.md），由轮内专职步骤统一维护（v7.3.0 起为 method_manual 评审模块的 critic→writer 对抗链），writer 不得直接写手册。
 
 ## 一、更新纪律
 
@@ -30,3 +30,37 @@ metadata:
 ## 三、参数溯源
 
 手册中的每个关键参数注明来源：文献引用（作者+年份）、DFT 计算、或预研标定计划。无来源的参数标记"待标定"，不得伪装成有据。
+
+## 四、手册就绪度标准（v7.3.0 用户裁决 2026-11-02）
+
+课题产出的目的是**提供可以开展的课题**：研究方法手册的详细程度与完整度决定课题能否正式开工。手册是生命周期第六评审模块（method_manual），就绪度是验收硬门——L≥3 且 2 维口径分达标（见下）才允许"建议通过"与归档开工。
+
+### 八要素清单（每个"方法单元"逐项核查）
+
+手册按申请书研究内容/技术路线逐项组织**方法单元**（R1/R2/R3…每项研究内容对应至少一个方法单元），每个方法单元核对：
+
+| # | 要素 | 判定实质 |
+|---|---|---|
+| ① | 覆盖度 | 每项研究内容都有对应方法单元，无遗漏（缺一项即 critical） |
+| ② | 原理表述 | 物理/数学模型与核心机制两三句讲清"算什么/测什么、为什么成立" |
+| ③ | 参数表可复算 | 数值+单位+出处一行一参数；无来源标"待标定"；第三方可照表复算 |
+| ④ | 实施协议 | 步骤化流程：计算设置/实验序列/软件与装置，操作员可照做 |
+| ⑤ | 数据判据 | 输入输出与 Go/No-Go 判据明确，与判据口径表一致 |
+| ⑥ | 失效模式与边界 | 适用边界、No-Go 条件、风险与替代方案 |
+| ⑦ | 资源估算 | 核时/机时/装置需求量级（与申请书口径一致） |
+| ⑧ | 溯源闭环 | 手册↔申请书口径表双向索引；KB 方法页引用落地（wikilink） |
+
+### 就绪度分级（先数档再定级，禁止印象式）
+
+- **L0 占位/缺失**：手册为注册占位或未覆盖多数研究内容（要素①不过）。
+- **L1 提纲**：方法单元齐但多数仅列标题/一句话（②③④大面积缺）。
+- **L2 参数可复算**：多数方法单元的参数表齐（③过），但协议与判据不完整（④或⑤缺）。
+- **L3 协议可执行**：①-⑤全过——具备开工条件（就绪门槛）。
+- **L4 失效模式+溯源闭环**：L3 基础上⑥⑦⑧全过——可交付第三方复算（0.90+ 锚）。
+
+### 评分契约（手册 critic 专用，2 维口径 manual_2d）
+
+- **严谨性（rigor）**：参数溯源真实、数值可复算、与口径表/申请书一致（对应要素③⑤⑧）。
+- **就绪度（readiness）**：八要素覆盖与可开工程度（对应①-⑧整体 + L 分级）。
+- 创新性/可行性/表达质量标记 N/A；综合评分 = 两者均值；锚点纪律与 quality-review skill 一之二同款（先数过项数再打分，L4=0.90+ 锚，L3≈0.85，禁折中摇摆）。
+- 报告末尾评分块为纯文本行，且必须含独立一行 `手册就绪度：L<数字>`（0-4）。

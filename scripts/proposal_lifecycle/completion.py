@@ -9,7 +9,7 @@ from proposal_lifecycle.constants import (
     DEFAULT_SCORE_THRESHOLD,
 )
 
-from proposal_sections import SECTION_KEYS
+from proposal_sections import SECTION_KEYS, REVIEW_SECTION_KEYS
 
 
 class CompletionMixin:
@@ -18,7 +18,10 @@ class CompletionMixin:
     # ------------------------------------------------------------------
 
     # v6.8.0: 5 个申请书模块（含整体审查）全部通过才算达标
-    REQUIRED_SECTIONS = SECTION_KEYS
+    # v7.3.0: 升级为 6 评审模块——新增 method_manual（方法手册开工就绪度），
+    # 手册未过线（L<3 或 2 维分 <0.85 或有 critical/high 缺口）不算达标。
+    # 用户裁决（2026-11-02）：手册的详细程度与完整度决定课题能否正式开工。
+    REQUIRED_SECTIONS = REVIEW_SECTION_KEYS
 
     # v6.10.3 F1: 口径说明——references 步骤是 2 维专用口径（rigor/
     # completeness），且每轮步骤序固定 references 收尾，导致顶层
@@ -28,9 +31,13 @@ class CompletionMixin:
     # 造成"1/5 模块通过却以无警告达标观感进队"的误读。
     @staticmethod
     def _last_section_score(prop_state: Dict[str, Any]) -> float:
-        """取最近一条非 references（4 维章节口径）的历史分。"""
+        """取最近一条非 references/manual（4 维章节口径）的历史分。
+
+        v7.3.0: method_manual 同为 2 维异口径（readiness/rigor），与
+        references 一样排除出章节有效分序列。
+        """
         for h in reversed(prop_state.get("score_history") or []):
-            if h.get("focus_section") != "references":
+            if h.get("focus_section") not in ("references", "method_manual"):
                 try:
                     return float(h.get("score", 0.0))
                 except (TypeError, ValueError):
@@ -73,7 +80,12 @@ class CompletionMixin:
         # 0.75→0.67→0.66→0.50[refs] 被误判"连续3轮质量下降"暂停流转，
         # 其中 0.50 还是解析缺陷所致，真实分为 0.78）。与 v6.9.62 的
         # dims_partial 防线同构：异口径条目不参与连续性判定。
-        score_history = [h for h in score_history if h.get("focus_section") != "references"]
+        # v7.3.0: method_manual 轮同为 2 维专用口径（readiness/rigor 均值），
+        # 与 references 同理排除出连续性判定。
+        score_history = [
+            h for h in score_history
+            if h.get("focus_section") not in ("references", "method_manual")
+        ]
         section_passes = prop_state.get("section_passes", {})  # P1-3
         min_score = threshold.get("min_overall_score", DEFAULT_SCORE_THRESHOLD)
         rounds = prop_state.get("optimization_rounds", 0)
@@ -310,8 +322,11 @@ class CompletionMixin:
                     # 在 v7.2.18 评分改革后才有 anchor_conclusion 字段——
                     # 部分历史轮次可能缺；缺时保守不阻挡，让 monitor 与
                     # 4 维字典把关）
+                    # v7.3.0: 验收线晋级加手册门——手册未过线（未达开工
+                    # 就绪）不适用"稳定平台+monitor 背书"快速通道
+                    _manual_pass = bool(section_passes.get("method_manual"))
 
-                    if _dim_pass and _anchor_pass:
+                    if _dim_pass and _anchor_pass and _manual_pass:
                         # v6.8.22 同款防线：带未解决 critical P0 不予流转
                         # （防止"带着致命问题出厂"），落穿到后续路径继续优化
                         try:
@@ -332,12 +347,13 @@ class CompletionMixin:
                                 "reason": (
                                     f"验收线晋级（方案 C）：连续{ACCEPT_ROUNDS}轮"
                                     f"章节口径≥{ACCEPT_LINE:.2f}无下降（{_traj}），"
-                                    f"4维加权 innov={_innovation:.2f}/"
-                                    f"feas={_feasibility:.2f}/rigor={_rigor:.2f}"
-                                    f"全过门槛，anchor={_last_anchor or '缺'}，"
-                                    f"monitor独立分{monitor_score:.2f}≥"
-                                    f"{ACCEPT_MONITOR_FLOOR:.2f}，"
-                                    f"转人工验收（dossier 三档把关）"
+                                f"4维加权 innov={_innovation:.2f}/"
+                                f"feas={_feasibility:.2f}/rigor={_rigor:.2f}"
+                                f"全过门槛，anchor={_last_anchor or '缺'}，"
+                                f"手册就绪度已过线，"
+                                f"monitor独立分{monitor_score:.2f}≥"
+                                f"{ACCEPT_MONITOR_FLOOR:.2f}，"
+                                f"转人工验收（dossier 三档把关）"
                                 ),
                                 "promotion_kind": "acceptance_line",
                                 "quality_warning": None,
@@ -435,6 +451,9 @@ class CompletionMixin:
                         f"（{recent_scores[-DECLINE_ROUNDS-1]:.2f}→{recent_scores[-1]:.2f}）。"
                         f"建议人工干预检查优化方向。"
                     )
+                    # v7.3.0: 手册未就绪显式标注（开工前提，人工裁量必看）
+                    if not section_passes.get("method_manual"):
+                        quality_warning += " ⚠ 方法手册未达开工就绪（L<3），课题尚不可正式开始。"
                     return {
                         "done": True,
                         "reason": f"连续{DECLINE_ROUNDS}轮质量下降，暂停自动优化",
@@ -462,6 +481,11 @@ class CompletionMixin:
                         f"已通过{len(passed_sections)}/{len(self.REQUIRED_SECTIONS)}模块。"
                         f"monitor评分{monitor_score:.2f}。建议人工审核。"
                     )
+                # v7.3.0: 逃生阀晋级时手册未就绪显式标注（无论分高低）
+                if not section_passes.get("method_manual"):
+                    quality_warning += (
+                        " ⚠ 方法手册未达开工就绪（L<3），课题尚不可正式开始。"
+                    )
                 return {
                     "done": True,
                     "reason": f"连续{no_improve_limit}轮无显著提升{passed_str}",
@@ -481,6 +505,11 @@ class CompletionMixin:
                     f"{_eff['score']:.2f}（{_eff['caliber']}）低于达标线{min_score:.2f}。"
                     f"已通过{len(passed_sections)}/{len(self.REQUIRED_SECTIONS)}模块。"
                     f"monitor评分{monitor_score:.2f}。建议人工审核。"
+                )
+            # v7.3.0: 逃生阀晋级时手册未就绪显式标注（无论分高低）
+            if not section_passes.get("method_manual"):
+                quality_warning += (
+                    " ⚠ 方法手册未达开工就绪（L<3），课题尚不可正式开始。"
                 )
             return {
                 "done": True,

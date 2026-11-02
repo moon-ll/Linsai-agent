@@ -93,6 +93,15 @@ STEP_LIT_NOTE = "lit_note"
 STEP_UPDATE_VISION = "update_vision"
 STEP_UPDATE_METHOD_MANUAL = "update_method_manual"
 
+# v7.3.0: 方法手册第六评审模块（method_manual）的门槛常量。
+# 手册就绪度分级 L0-L4（见 .hermes/skills/method-manual/SKILL.md 四节）：
+# L0 占位/缺失、L1 提纲、L2 参数可复算、L3 协议可执行、L4 失效模式+溯源闭环。
+# MANUAL_READY_LEVEL=3：达到 L3（协议可执行）才算"可开工"，模块方可过线
+# （同时要求 critic 2 维口径分 ≥ 模块达标线且无 critical/high 缺口）。
+MANUAL_READY_LEVEL = 3
+# 手册实质内容下限（字节）：注册占位手册约 270B，低于此值视为占位未开工
+MANUAL_MIN_BYTES = 400
+
 # v6.8.26: 研究设想质量门槛——进入 optimizing 前的前置审核步骤
 STEP_IDEA_REVIEW = "idea_review"
 IDEA_REVIEW_THRESHOLD = 0.70       # 研究设想评审达标分数线
@@ -161,7 +170,9 @@ STALE_RUNNING_SECONDS = 1800
 # 1500s 仍 < STALE_RUNNING_SECONDS(1800s)，stale 僵死判定窗口安全。
 CRITIC_WRITER_TIMEOUT_DEFAULT_S = 1200
 CRITIC_WRITER_TIMEOUT_LARGE_S = 1500
-LARGE_TIMEOUT_SECTIONS = {"rationale", "scheme", "full_review"}
+# v7.3.0: method_manual critic 输入含手册头部 + 方案节选 + 素材包索引，
+# 按大模块档放宽（与 rationale/scheme/full_review 同档）
+LARGE_TIMEOUT_SECTIONS = {"rationale", "scheme", "full_review", "method_manual"}
 
 
 def critic_writer_timeout_s(section_key: str) -> int:
