@@ -2,7 +2,7 @@
 title: "高次谐波光谱探测扩展SSH链的拓扑相"
 type: "papers"
 created: "2026-09-30T04:55:47Z"
-updated: "2026-10-31T11:41:37Z"
+updated: "2026-11-03T22:10:42Z"
 tags: ["高次谐波", "拓扑相变", "扩展SSH模型", "强场超快", "边缘态", "光激发"]
 related: ["Berry", "SSH模型", "填充调控", "强关联体系", "强场超快", "强场阿秒物理", "拓扑边缘态", "高次谐波光谱学"]
 source_raw: "2024-2305.02025-topological-phase-detection-through-high-harmonic-spectrosco.md"
@@ -11,6 +11,8 @@ confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-ssh-weyl-20260920"]
+proposals_citations: "{'general-ssh-weyl-20260920': ['adversarial-review']}"
 ---
 
 # 高次谐波光谱探测扩展SSH链的拓扑相

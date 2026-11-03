@@ -2,7 +2,7 @@
 title: "2026-2505_02432-high-order-harmonic-generation-in-organic-molecula"
 type: "papers"
 created: "2026-08-29T18:16:20Z"
-updated: "2026-10-24T10:59:22Z"
+updated: "2026-11-03T20:45:17Z"
 tags: []
 related: ["强场驱动", "拓扑绝缘体", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2026-2505.02432-high-order-harmonic-generation-in-organic-molecula.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-houston-kronig-penney-landau-zener-20261004"]
+proposals_citations: "{'general-houston-kronig-penney-landau-zener-20261004': ['adversarial-review']}"
 ---
 
 # 有机分子晶体高次谐波产生
