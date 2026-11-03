@@ -299,11 +299,16 @@ _FINDING_ROW_RX = re.compile(
 """skill 六节 findings 输出契约：| P<序号> | severity | 位置 | 问题 | 建议 |"""
 
 _VERIFY_ROW_RX = re.compile(
-    r"^\|\s*([LC]\d+)\s*\|\s*(critical|high|medium|low)\s*\|"
+    r"^\|\s*([LC]\d+)[^|]*\|\s*(critical|high|medium|low)\s*\|"
     r"\s*(已解决|部分|未解决)\s*\|\s*([^|]*)\s*\|",
-    re.MULTILINE,
+    re.MULTILINE | re.IGNORECASE,
 )
-"""skill 七节 verify 核销表契约：| 条目号 | 级别 | 判定 | 证据 |"""
+"""skill 七节 verify 核销表契约：| 条目号 | 级别 | 判定 | 证据 |
+
+v7.2.98: 条目号列兼容执行者附加的括注（如 `L1（Ernotte "国内学界"）`），
+级别列大小写不敏感（首战实证执行者会写 `CRITICAL`）——首战两种格式偏差
+均导致清账落空（kept 误报），解析器对执行者输出的**语义格式**宽容、
+对**结构格式**（四列表格）严格。"""
 
 _SEV_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 

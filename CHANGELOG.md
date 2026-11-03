@@ -1,5 +1,63 @@
 # 变更记录
 
+## v7.2.98 - 2026-11-04 评审团完善轮：8 优化中课题引擎亲审 + adopt-engine 首战（v7.2.97 链路全通）
+
+> 用户指令「对现在优化中的课题执行一轮评审团模式的完善」——v7.2.97 执行者
+> 插拔架构的首次全量实战：置 flag → 发射 8 个任务包 → 引擎亲审（分 3 批）
+> → --adopt-engine 标准收尾。
+
+### 亲审轮（8/8 通过，共修 ~124 处）
+
+背景：8 课题于 11-03 被人工退回 optimizing（轮次归零）。亲审发现退回重写
+在多课题造成"改一崩二"级回归并全部就地修复：
+- bsv：重写系统性剥除正文角标（127→45 个，30 处钩挂成幻影）——恢复 51 处
+  + 4 篇内联书目入参考文献表（CrossRef/arXiv 逐条核验）
+- attosecond：重写引入判据互斥（失效边界可变 vs 固定）+ Köppe 作者首字母
+  被静默改错（CrossRef 核实改回 H. M.）
+- houston：预印本限定回潮×3、超长句回潮×7、refs 括注锚点漂移×13
+- ssh-weyl：[20] You 2017 样品 ZnO→MgO 全链改挂（联网证实原样品为 MgO）、
+  G1 样本协议统一 ≥200
+- 其余课题：口径零回潮、上轮修复存活率高（moire 4/4、key-transient 16/17）、
+  机时算术链自洽（berry 并修正上轮修复文本自身的折算误差）
+
+### adopt-engine 收尾（锚集守卫 6 过 2 挂）
+
+- **晋级 pending_review ×6**（7 天否决窗口开启）：berry/moire/bsv/
+  order-parameter/key-transient/houston；未解决问题全库清零。
+- **锚集挂起转人工 ×2**：ssh-weyl（两轮对比均落败）、attosecond——保守
+  取弱方向正确，留 optimizing 由常规轮/人工定夺。
+- 实战暴露并修复两处解析缺陷（见下）。
+
+### 修复（v7.2.98 代码）
+
+1. `_VERIFY_ROW_RX` 兼容执行者核销表格式偏差：条目号括注（`L1（主题）`）
+   + 级别大写（`CRITICAL`）——首战两种偏差均致清账落空（cleared=0 误报），
+   解析器对语义格式宽容、对四列结构严格。
+2. `anchor_corpus.pairwise_compare` gap_points 方向修复：双跑不一致保守
+   取弱时，旧版合并两跑差距点——反向跑描述的其实是「锚点的差距」，混入
+   挂起理由后产生"挂起却说锚点不及我方"的自相矛盾文本（首战 3 课题实证）；
+   现只取与最终 verdict 同方向跑的 gap_points。
+
+### 验证
+
+- test_panel_v7297 31/31、test_panel_v7279 19/19、test_anchor_corpus 通过；
+  py_compile 全过。
+
+## v7.3.12 - 2026-11-04 健康检查 v78 轮：BUG-38 论文页多命名代解析（989 篇不可达 + 重复页面）
+
+- **🔴 BUG-38 论文页多命名代解析缺口（确认缺陷，已修）**：`literature_service` 的论文页路径解析**只认裸 id 命名代**（`WIKI_PAPERS_DIR / f"{arxiv_id}.md"`），但 `knowledge/wiki/papers/` 实际存在 **4 代命名并存**——裸 id 代（`2407.15253.md`）、**下划线 slug 代**（`2024-2407_15253-<slug>.md`，采集侧 `safe_filename` 把 id 中的 `.` 替换为 `_`）、点号 slug 代（`2024-2407.15253-<slug>.md`）、裸 id+slug 代（`2407.15253-<slug>.md`）。旧实现命中不了下划线 slug 代 → 一律判「论文 wiki 页面不存在」。
+  - **生产实证（4h 窗口逐字）**：52 次「论文 wiki 页面不存在」warning，涉及 34 个不同 id。逐个核查 KB 实际状态——**5 个仅下划线 slug 代（误报）**：`2503.02469` / `2402.15375` / `2411.06509` / `2503.14360` / `1502.07183`；其余为 KB 与 raw 双侧均无该论文（真缺失，属正常）。
+  - **全库口径**：wiki 下划线 slug 代 arxiv token **1805** 个，其中 **989** 个无裸 id 对应页 → **989 篇已深读论文在 `literature_service` 视角下不可达**。
+  - **链路影响**：① `link_to_proposal` 返回 False → `used_by_proposals` / `proposals_citations` **永不落盘** → 论文与课题的引用关系在知识库中断链；② `_save_wiki_paper_note` 的「无既有页」分支固定写裸 id 路径 → 与 slug 代页并存 → **真重复页面**（裸 id 命名页中 30 篇 `title = "Paper: {arxiv_id}"`，其中 11 篇同时存在下划线 slug 对应页，内容不一致）；③ `read()` 缓存判定读不到 slug 代页的 `read_status` → 已深读论文被误判「未读」→ **重复派发深度阅读**（浪费 hermes 调用）。
+  - **修复**：新增模块级 `_wiki_paper_candidates(arxiv_id)` 覆盖 4 代命名（裸 id 代优先），并在 **4 个调用点**接线——`link_to_proposal`（回退 slug 代且**回写到实际存在的页**）、`_get_wiki_paper_note`（多命名代解析）、`_save_wiki_paper_note`（写回实际存在的页，消除重复页面）、`read()` 缓存命中分支（新增 `_link_to_existing_page()` 回写关联）。
+  - **验证**：正向 `test_literature_service` **85/85**（v77 轮 66 断言 → +19）；**反向断言**（按改进项 o 仅回退 4 个调用点、保留 helper 定义，差异点精确等于本次修复）→ **6 条断言精准转红**（"下划线 slug 代论文页应能关联成功" / "新课题应追加到 used_by_proposals" / "已深读页应命中缓存" / "缓存命中应返回既有正文" / "关联应回写到 slug 代页面" / "不得在裸 id 名下新建重复页面"），确认修复真实有效非套件自洽假绿；生产数据复验 5 个此前不可达论文全部解析成功；全量 `self_test --module` **3257/3257 全绿**（v77 轮 3238/3238 + 19）。
+- **🟡 R-1 手册软上限字节/字符口径错位（复测确认仍为活缺陷，仅报告）**：`executor.py:2389` 取 **字节**（`stat().st_size`）vs `:2405` `_MANUAL_SOFT_CAP = 60000`（注释与 `:2407` 提示语均称「字符」）。5 个 optimizing 课题实测 bytes/chars 比值 **1.69–1.98** → 按字节口径 **5/5 全部触发压缩**，按注释声明的字符口径应只有 **1/5** 触发，压缩动作被**系统性超发 4 次**（与 R-2 compress 长期超时 → 手册体积单调增长互为因果）。属设计口径缺失，**仅报告待人工确认**，本轮不自动修复。
+- **🟡 BUG-36 运行时有效性待验**：reflection 阶段 11 个 job 全 `status=done`，但 `kb-deep-health` 最新产物仍为 `kb-deep-health-2026-10-25.json`、`kb_metrics.health_updated_at` 仍停 `2026-10-25T01:00:25Z`（陈旧 9.8 天）→ 下个反思窗口（周日 11-08 09:00）后复查 reflection 主链 5 job 是否真重跑。
+- **🔴 pointer 收尾自检守门仍未落地（连续第 8 轮提出）**：`scripts/tests/` 无 pointer 相关测试。建议照 `test_version_monotonic` 模式新增 `test_pointer_round_consistency`：报告文件存在 ∧ pointer 含本轮 3 项编号 ∧ pointer mtime ≥ 报告 mtime。本轮为记账断裂第 2 次实证（v76 轮）后的首次完整 pointer 收尾。
+- **🟢 第一层运行时全绿**：cron **31/31 全 active 全 ok**（paused 0 error 0 非 ok last_run 0）+ manifest 24 条全命中 + `validate_cron_topology()` **[]** 零漂移 + 周末组 `lc-weekend-*` 14 条全在 + monitor **5 课题 0 异常 0 通知**（v77 轮 8 条 panel_request_new 已滑出 ≤2h 窗口，非故障）+ `_lifecycle.json` **0 stuck / 0 stalled / 0 单课题>100**（峰值 84）+ 全库 running job 1 个 / stale 0 + 4h 日志 1409 行 **ERROR 33**（全部 `Provider glm 错误`，供应商侧延迟，降级链接管 14 次 + glm 直连 102 次成功，无单次完全失败）/ **Traceback 0** + 看板 100 条告警**全部 resolved** + human_queue 11 项（escalate 全 False，最长等待 56.1h 未达 72h 催办线）+ `self_test --module` **3257/3257 全绿**。
+- **🟢 第三层三项抽查全绿**（轮换至最久未抽的 #6/#8/#14，自 2026-10-31 16h 起未抽，连续十五轮无重复）：#6 P0 跨轮持久化 → **正常（第 N+14 轮·偏离闭环维持）**（open=440 逐字持平，有效未解决=8 有效 critical=8 全部注入，单课题 critical 最大值 5 ≤ 12 阈值）；#8 停滞课题检测 → **正常（第 31 轮·偏离闭环维持）**（`_chain_last_activity_age_h()=0.1237 < 24.0`，v7.2.55 判据修正生效——houston queue_index=0 / ssh-weyl queue_index=1 非队尾但因链活跃判 queue_tail 未误升 rotation_stall，monitor 实报 0 异常与推演一致）；#14 微调度器 stale job 清理 → **正常（维持第 23 轮）**（`STALE_RUNNING_SECONDS=1800` 真值确认，双调用点 `:1840`/`:1892`，全库 running=1 / stale=0，4h 日志 0 条「运行超 1800s，标记失败」）。
+- **验证**：`self_test --module` **3257/3257 全量通过**（146.690s）；`test_literature_service` **85/85**；反向断言 **6 条精准转红**；`test_version_monotonic` 3/3；报告落库 `logs/healthchecks/healthcheck-2026-11-04-04h.md`；pointer 四项已更新。
+
 ## v7.3.11 - 2026-11-04 健康检查 v77 轮：补提交 BUG-37 修复（文献页 frontmatter 覆盖损坏链路阻塞）+ 手册阶段2 分级超时
 
 - **🔴 BUG-37 补提交（v7.3.6 修复从未落库，HEAD 仍带缺陷）**：11-03 20h 健康检查定位并修复的 `literature_service.link_to_proposal` 双重缺陷，工作区改动**从未提交**——本轮独立复现确认 HEAD 仍损坏（`git show HEAD:scripts/literature_service.py` 中 `existing.get("meta", {})` / `existing.get("content", "")` 原样存在，`_normalize_citations` 出现次数 = 0）。

@@ -287,12 +287,18 @@ def pairwise_compare(ours_text: str, anchor_text: str, module: str) -> Optional[
         verdict = min(verdicts, key=lambda v: order_rank[v])
     else:
         verdict = verdicts[0]
-    gaps = []
-    for _, g in results:
+    # v7.2.98: gap_points 只取与最终 verdict 同方向的跑——双跑不一致保守
+    # 取弱时，另一跑（方向相反）的 gap 描述的其实是「锚点的差距」，混入后
+    # 产生"挂起理由却说锚点不及我方"的自相矛盾文本（2026-11-04 adopt
+    # 首战实证：houston/ssh-weyl/attosecond 三课题挂起理由均混入反向描述）。
+    same_dir_gaps = []
+    for v, g in results:
+        if v != verdict:
+            continue
         for item in (g or [])[:3]:
-            if item and item not in gaps:
-                gaps.append(item)
-    return {"verdict": verdict, "gap_points": gaps[:5]}
+            if item and item not in same_dir_gaps:
+                same_dir_gaps.append(item)
+    return {"verdict": verdict, "gap_points": same_dir_gaps[:5]}
 
 
 def compare_proposal(proposal_id: str, module: str = "rationale") -> Optional[Dict[str, Any]]:
