@@ -144,6 +144,9 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
         "depends": [],
     },
     KB_DISTILL_SUNDAY_CRON_NAME: {
+        # v7.3.10 补注：与 lc-kb-distill-night 同批暂停（2026-10-30T23:57Z
+        # 治理减法第一档，积压 0，12:50 主档足够消化日增；恢复：
+        # hermes cron resume lc-kb-distill-sunday）
         "schedule": KB_DISTILL_SUNDAY_SCHEDULE,
         "category": "framework",
         "purpose": "周日 20:00 蒸馏小批：kb_distill --batch 8（周末额外消化）",

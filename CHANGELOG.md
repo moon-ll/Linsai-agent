@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.10 - 2026-11-03 三草案 hold 裁决写回 + 队列免催办 + 周日蒸馏暂停注记
+
+- **立项裁决（用户拍板）**：phonon-hhg / vortex-oam-hhg / chiral-hhg 三个 drafts 全部 `hold`，理由与重评门写入 `research_proposals/_lifecycle.json`（`activation_decision`）：重评门 = ①11-07/08 反思链 v7.2.107 per-job 重置验证通过；②至少 2 个课题 last_score ≥0.85 且 P0 未闭环=0，两者同时满足才重新提交激活（`recheck_after=2026-11-09T00:00:00Z`）。
+- **队列（`human_queue.py`）**：drafts 分支新增 hold 识别——类型从 `activate` 改为 `activate_hold`，`escalate` 恒 False（不再 72h 催办），保留裁决理由与重启条件可查；summary 新增 `activate_hold` 计数。实测重算后队列 11 项（3 activate_hold + 8 outline_review），催办 0 项。
+- **周日蒸馏暂停注记（`lifecycle/cron_manifest.py`）**：`lc-kb-distill-sunday` 补注释——与 night 同批于 2026-10-30T23:57Z 治理减法第一档暂停（积压 0，12:50 主档可消化），并给出恢复命令；属有意为之，非遗漏。
+- **备份纪律**：`.gitignore` 增 `/memory/backups/`（状态文件写前快照目录）；本次 `_lifecycle.json` / `human-queue.json` 写前均已快照。
+- **验证**：`test_activation_hold.py` 13/13 通过（hold 不催办 / 普通草案仍催办 / summary 分列计数）；`test_input_breaker.py` 回归通过；`py_compile` 三个改动文件通过。
+- **未改（证据不支持）**：① moire r2 writer 两次实际运行均 1200s 超时、零产出（同 job 11:27 曾 416s 成功；今日全局 83 次调用 35 失败，19 次超时 + 8 次 429）——判定为供应商侧延迟而非提示/注入体积，未改 writer 提示与超时；② collect 扩量 30–50% 按实测（0.15 阈值下成对通过率 0.68%、832 孤儿）估算仅 +18–30 次 LLM 调用/周末、期望新增 0–1 簇，未改代码。
+
 ## v7.3.8 - 2026-11-03 KB wikilink 守卫双脱节修复（扫错文件 + writer 纪律缺位）
 
 - **缺陷（全库 0/11 fail 实测溯源）**：v7.2.30 守卫两侧从未接通——① `_count_kb_refs` 扫描 `proposal-draft-r*.md`（writer 写前备份）与 `-merged.md`（旧架构残留），writer 实际落盘的 `sections/*.md` 与组装视图 `proposal-draft.md` 不在扫描集 → 引用永远计 0；② writer 证据协议（v7.2.67）只要求"[N] 引用标注出处"，从未要求产出 `[[methods/<slug>]]` wikilink 节点——守卫要求的语法 writer 被告知写。

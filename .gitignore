@@ -99,3 +99,6 @@ healthcheck-*.html
 knowledge/_quarantine-*/
 knowledge/_trash-*/
 knowledge/raw/pdfs/
+
+# === 数据手术备份（v7.3.10：写状态文件前的快照，不入库）===
+/memory/backups/

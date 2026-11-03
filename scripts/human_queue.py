@@ -146,21 +146,40 @@ def collect_human_queue(
             waiting = _hours_since(ps.get("created_at") or ps.get("updated_at"), now)
             idea = ps.get("idea_dossier") or {}
             rec = idea.get("recommendation")
-            action = (
-                f"激活进入优化（预审建议：{rec}）"
-                if rec
-                else "激活进入优化或保持搁置"
-            )
-            items.append(
-                {
-                    "type": "activate",
-                    "proposal_id": pid,
-                    "title": ps.get("title", pid),
-                    "waiting_hours": waiting,
-                    "suggested_action": action,
-                    "recommendation": rec,
-                }
-            )
+            # v7.3.10: 用户已裁决 hold 的草案不再计入"待激活"催办链——
+            # 保留队列可见性（记录裁决 + 重启条件），escalate 恒为 False。
+            decision = ps.get("activation_decision") or {}
+            if decision.get("decision") == "hold":
+                items.append(
+                    {
+                        "type": "activate_hold",
+                        "proposal_id": pid,
+                        "title": ps.get("title", pid),
+                        "waiting_hours": waiting,
+                        "suggested_action": "保持搁置（已裁决 hold），满足重评门后再提交激活",
+                        "recommendation": rec,
+                        "decision": "hold",
+                        "decision_reason": decision.get("reason", ""),
+                        "reactivation_gate": decision.get("reactivation_gate") or {},
+                        "hold": True,
+                    }
+                )
+            else:
+                action = (
+                    f"激活进入优化（预审建议：{rec}）"
+                    if rec
+                    else "激活进入优化或保持搁置"
+                )
+                items.append(
+                    {
+                        "type": "activate",
+                        "proposal_id": pid,
+                        "title": ps.get("title", pid),
+                        "waiting_hours": waiting,
+                        "suggested_action": action,
+                        "recommendation": rec,
+                    }
+                )
 
         elif status == "optimizing" and ps.get("panel_review_requested"):
             # v6.10.14 第六类：平台期课题转评审团——0.70-0.85 主平台带
@@ -218,6 +237,10 @@ def collect_human_queue(
     # v7.2.55: escalate 统一在全部类型并入后计算（此前 strategy /
     # cluster_stale 项缺少 escalate 键，CLI 打印 KeyError、催办链漏判）
     for item in items:
+        # v7.3.10: hold 裁决项不催办（用户裁决后不再提醒，直至重评门满足）
+        if item.get("hold"):
+            item["escalate"] = False
+            continue
         item["escalate"] = (
             item.get("waiting_hours") is not None
             and item.get("waiting_hours") >= escalate_after_h
@@ -231,6 +254,7 @@ def collect_human_queue(
             "total": len(items),
             "review": sum(1 for i in items if i["type"] == "review"),
             "activate": sum(1 for i in items if i["type"] == "activate"),
+            "activate_hold": sum(1 for i in items if i["type"] == "activate_hold"),
             "negative_feedback": sum(
                 1 for i in items if i["type"] == "negative_feedback"
             ),
