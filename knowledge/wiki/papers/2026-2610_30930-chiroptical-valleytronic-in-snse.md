@@ -2,10 +2,13 @@
 title: "2026-2610.30930-chiroptical-valleytronic-in-snse"
 type: "papers"
 created: "2026-11-01T14:05:42Z"
-growth_stage: "seedling"
+updated: "2026-11-03T12:42:50Z"
+tags: []
+related: ["C2v", "Chiroptical Valleytronic in SnSe", "IV族硫族化物", "Pmn21", "SnSe", "TDDFT", "arpes", "hidden valley", "k·p模型", "反演对称破缺", "圆二色性", "圆二色谱", "圆偏振光", "密度泛函理论", "层间耦合", "应变", "强场超快", "时间反演对称", "第一性原理计算", "紧束缚模型", "谷极化", "谷电子学", "谷自由度", "谷霍尔效应", "贝里曲率", "过渡金属硫族化物", "量子几何", "量子几何张量", "静电场"]
 source_raw: "2026-2610.30930-chiroptical-valleytronic-in-snse.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "fulltext"
-related: ["C2v", "IV族硫族化物", "Pmn21", "SnSe", "hidden valley", "k·p模型", "反演对称破缺", "圆二色谱", "圆偏振光", "密度泛函理论", "应变", "时间反演对称", "第一性原理计算", "紧束缚模型", "谷电子学", "谷自由度", "谷霍尔效应", "贝里曲率", "过渡金属硫族化物", "静电场"]
 ---
 
 # SnSe 中的手性光学谷电子学（Chiroptical Valleytronics in SnSe）
@@ -33,30 +36,6 @@ related: ["C2v", "IV族硫族化物", "Pmn21", "SnSe", "hidden valley", "k·p模
 1. **隐藏谷确证**：价带顶/导带底沿 Γ–X 方向劈裂为成对隐藏谷，两谷贝里曲率等值反号，构成干净的谷对比物理（contrast physics）。
 2. **手
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[C2v]]
-- [[IV族硫族化物]]
-- [[Pmn21]]
-- [[SnSe]]
-- [[hidden valley]]
-- [[k·p模型]]
-- [[反演对称破缺]]
-- [[圆二色谱]]
-- [[圆偏振光]]
-- [[密度泛函理论]]
-- [[应变]]
-- [[时间反演对称]]
-- [[第一性原理计算]]
-- [[紧束缚模型]]
-- [[谷电子学]]
-- [[谷自由度]]
-- [[谷霍尔效应]]
-- [[贝里曲率]]
-- [[过渡金属硫族化物]]
-- [[静电场]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -82,3 +61,37 @@ related: ["C2v", "IV族硫族化物", "Pmn21", "SnSe", "hidden valley", "k·p模
 **适用边界**：适用于反演破缺且保持时间反演对称、存在时间反演伴侣谷的低维材料（IV 族硫族化物、TMD 等）的谷选择性激发/读出，需亚皮秒时间分辨与可覆盖布里渊区的 XUV 探测光子能量；对中心对称体系或谷间散射过快（强缺陷、高温）致布居差被抹平的体系失效。
 **代表作**：Yiming Pan, Sotirios Fragkos, Umberto Dellasette 等，Chiroptical Valleytronic in SnSe，arXiv:2610.30930（2026）
 *方法卡回补 2026-11-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[C2v]]
+- [[Chiroptical Valleytronic in SnSe]]
+- [[IV族硫族化物]]
+- [[Pmn21]]
+- [[SnSe]]
+- [[TDDFT]]
+- [[arpes]]
+- [[hidden valley]]
+- [[k·p模型]]
+- [[反演对称破缺]]
+- [[圆二色性]]
+- [[圆二色谱]]
+- [[圆偏振光]]
+- [[密度泛函理论]]
+- [[层间耦合]]
+- [[应变]]
+- [[强场超快]]
+- [[时间反演对称]]
+- [[第一性原理计算]]
+- [[紧束缚模型]]
+- [[谷极化]]
+- [[谷电子学]]
+- [[谷自由度]]
+- [[谷霍尔效应]]
+- [[贝里曲率]]
+- [[过渡金属硫族化物]]
+- [[量子几何]]
+- [[量子几何张量]]
+- [[静电场]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "物理屏障对液相高次谐波产生的影响"
 type: "papers"
 created: "2026-10-27T04:51:42Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-03T12:42:49Z"
 tags: ["强场超快光学", "高次谐波产生", "液相HHG", "复杂吸收势", "电子限域", "deepxiv-论文库", "深度解析", "液体HHG/空间限域效应"]
-related: ["Effect of Physical Barriers on High-Harmonic Generation in Liquid-Phase", "Krausz", "TDSE", "三步模型", "固体HHG", "强场超快", "强场超快光学", "溶剂化壳层", "电子连续态轨迹", "相界面物理", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波截止"]
+related: ["2610.26045", "Effect of Physical Barriers on High-Harmonic Generation in Liquid-Phase", "Krausz", "TDSE", "三步模型", "固体HHG", "强场超快", "强场超快光学", "溶剂化壳层", "电子连续态轨迹", "相界面物理", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波截止"]
 source_raw: "2026-2610.26045-effect-of-physical-barriers-on-high-harmonic-gener.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -164,6 +164,7 @@ Gap: Mondal et al. (Nat. Phys. 2023, Nat. Photonics 2026) 实验发现液态水 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2610.26045]]
 - [[Effect of Physical Barriers on High-Harmonic Generation in Liquid-Phase]]
 - [[Krausz]]
 - [[TDSE]]

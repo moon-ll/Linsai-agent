@@ -2,9 +2,9 @@
 title: "thz-spectroscopy"
 type: "methods"
 created: "2026-09-26T10:20:49Z"
-updated: "2026-10-31T11:38:06Z"
+updated: "2026-11-03T04:55:38Z"
 tags: ["方法学", "#type/method"]
-related: ["Han"]
+related: ["2604.13429", "2610.11126", "Han", "arXivID"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.6
@@ -56,5 +56,8 @@ Coherent control requires the target mode to be infrared-active, minimally distu
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2604.13429]]
+- [[2610.11126]]
 - [[Han]]
+- [[arXivID]]
 <!-- /linsai-wikilinks -->

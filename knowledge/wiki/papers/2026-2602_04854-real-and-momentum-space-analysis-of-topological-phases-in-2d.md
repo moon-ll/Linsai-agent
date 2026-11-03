@@ -2,14 +2,15 @@
 title: "2026-2602.04854-real-and-momentum-space-analysis-of-topological-phases-in-2d"
 type: "papers"
 created: "2026-11-01T06:09:36Z"
-updated: "2026-11-01T13:40:00Z"
+updated: "2026-11-03T12:42:37Z"
 tags: []
-related: ["2602.04854", "Berry", "Berry 曲率", "Dirac 节点", "HHG", "MnPS3", "wikilinks", "交变磁体"]
+related: ["2602.04854", "Berry", "Berry 曲率", "Berry曲率", "CrSb", "Dirac 节点", "HHG", "MnPS3", "wikilinks", "交变磁体", "拓扑边缘态", "自旋劈裂"]
 source_raw: "2026-2602.04854-real-and-momentum-space-analysis-of-topological-phases-in-2d.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 ---
+
 ## 林赛的理解
 
 d 波交变磁体的拓扑「工具箱」这篇给全了：动量空间（Berry 曲率奇点、赝自旋绕数）与实空间（保真度磁化率、逆参与率 IPR 的信息论标记物）双轨并行，且信息论路线**不依赖平移对称性**——对交变磁纳米带这类边缘态体系是比 Chern 数更顺手的拓扑探针。对我们：交变磁体系的 HHG 偏振指纹若要做「拓扑相变邻近」的物理解读，这套实空间标记物是现成的交叉校验工具。
@@ -48,3 +49,20 @@ d 波交变磁体的拓扑「工具箱」这篇给全了：动量空间（Berry 
 - [[交变磁体]]
 - [[Berry曲率]]
 - [[拓扑边缘态]]
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2602.04854]]
+- [[Berry]]
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[CrSb]]
+- [[Dirac 节点]]
+- [[HHG]]
+- [[MnPS3]]
+- [[wikilinks]]
+- [[交变磁体]]
+- [[拓扑边缘态]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

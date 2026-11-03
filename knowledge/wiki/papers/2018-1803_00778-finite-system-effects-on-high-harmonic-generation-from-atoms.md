@@ -2,9 +2,9 @@
 title: "Finite-system effects on high-harmonic generation: from atoms to solids"
 type: "papers"
 created: "2026-11-01T10:52:06Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-03T12:42:22Z"
 tags: ["强场物理", "高次谐波产生", "TDDFT", "固体HHG", "有限尺寸效应"]
-related: ["Berry", "MnPS3", "TDDFT", "固体强场物理", "时间依赖密度泛函理论", "电子-空穴复合", "高次谐波产生"]
+related: ["Berry", "MnPS3", "TDDFT", "固体强场物理", "时间依赖密度泛函理论", "有限尺寸效应", "电子-空穴复合", "高次谐波产生"]
 source_raw: "2018-1803.00778-finite-system-effects-on-high-harmonic-generation-from-atoms.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,17 +47,6 @@ review_status: "pending"
 - 原始材料：2018-1803.00778-finite-system-effects-on-high-harmonic-generation-from-atoms.md
 - 蒸馏时间：2026-11-01T10:52:06Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry]]
-- [[MnPS3]]
-- [[TDDFT]]
-- [[固体强场物理]]
-- [[时间依赖密度泛函理论]]
-- [[电子-空穴复合]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +64,16 @@ review_status: "pending"
 **适用边界**：摘要级：60 核判据对所有晶格类型的普适性待全文核实（有效质量/屏蔽长度体系依赖）；xc 泛函选择未交代；收敛判据针对产额而非截止能（两者收敛速度可能不同）；2D 材料面内/层数两方向收敛是否同由传播长度主导待验证。
 **代表作**：Finite-system effects on high-harmonic generation: from atoms to solids, arXiv:1803.00778 (2018)
 *方法卡回补 2026-11-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[MnPS3]]
+- [[TDDFT]]
+- [[固体强场物理]]
+- [[时间依赖密度泛函理论]]
+- [[有限尺寸效应]]
+- [[电子-空穴复合]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Characterizing Anomalous High-Harmonic Generation in Solids"
 type: "papers"
 created: "2026-10-04T18:51:09Z"
-updated: "2026-10-31T11:40:57Z"
+updated: "2026-11-03T12:42:24Z"
 tags: ["HHG", "solid-state-HHG", "Berry-curvature", "MoS2", "anomalous-HHG", "Wörner-group"]
-related: ["Berry", "Berry 曲率", "Berry曲率", "Berry曲率与非线性响应", "Luu", "arpes", "general-ssh-weyl-20260920", "固态高次谐波", "固态高次谐波产生", "带内-带间谐波区分", "强场超快", "强场超快光学", "高次谐波产生"]
+related: ["2206.11935", "Berry", "Berry 曲率", "Berry曲率", "Berry曲率与非线性响应", "Luu", "arpes", "general-ssh-weyl-20260920", "固态高次谐波", "固态高次谐波产生", "带内-带间谐波区分", "强场超快", "强场超快光学", "高次谐波产生"]
 source_raw: "2022-2206.11935-characterizing-anomalous-high-harmonic-generation-in-solids.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -72,6 +72,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2206.11935]]
 - [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]

@@ -2,9 +2,9 @@
 title: "pump-probe"
 type: "methods"
 created: "2026-09-12T06:40:22Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-02T04:50:31Z"
 tags: ["方法学", "type/method"]
-related: ["1005.1253", "2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum", "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf", "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover", "2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte", "2402.12764", "2405.17673", "2408.04136", "2412.02991", "2501.05121", "2504.03999", "2504.06130", "2509.11722", "2511.14678", "2601.09608", "2607.18421", "2609.17500", "2609.20085", "2610.12136", "Berry", "Berry曲率", "Dynamical many-body control of high harmonic generation in a Mott insulator", "ELI ALPS SYLOS Compact 高强度阿秒光源：紧凑几何下的毫焦级 XUV 阿秒脉冲串", "Han", "Mott转变", "R-WSe₂/MoSe₂ 异质双层中 1s–2p 层间激子超快跃迁的贝里曲率贡献", "TDSE", "交变磁体", "光致相变", "固体超快高次谐波光谱学", "拓扑表面态", "相干声子", "相干控制", "超快自旋动力学", "阿秒脉冲串", "非线性光学", "高次谐波光谱学"]
+related: ["1005.1253", "2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum", "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf", "2024-2402.00783-element-specific-and-high-bandwidth-ferromagnetic-resonance", "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2025-2501.05121-improving-signal-to-noise-ratios-in-pump-probe-spectroscopy", "2025-2504.03999-automated-polarization-rotation-for-multi-axis-rotational-an", "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover", "2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte", "2026-2609.20085-transient-high-harmonic-generation-from-solids-fro", "2402.12764", "2405.17673", "2408.04136", "2412.02991", "2501.05121", "2504.03999", "2504.06130", "2509.11722", "2511.14678", "2601.09608", "2607.18421", "2609.17500", "2609.20085", "2610.12136", "Berry", "Berry曲率", "Dynamical many-body control of high harmonic generation in a Mott insulator", "ELI ALPS SYLOS Compact 高强度阿秒光源：紧凑几何下的毫焦级 XUV 阿秒脉冲串", "Han", "Mott转变", "R-WSe₂/MoSe₂ 异质双层中 1s–2p 层间激子超快跃迁的贝里曲率贡献", "TDSE", "交变磁体", "光致相变", "固体超快高次谐波光谱学", "拓扑表面态", "相干声子", "相干控制", "超快自旋动力学", "阿秒脉冲串", "非线性光学", "高次谐波光谱学"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -92,10 +92,14 @@ aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", 
 - [[1005.1253]]
 - [[2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum]]
 - [[2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf]]
+- [[2024-2402.00783-element-specific-and-high-bandwidth-ferromagnetic-resonance]]
 - [[2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop]]
 - [[2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids]]
+- [[2025-2501.05121-improving-signal-to-noise-ratios-in-pump-probe-spectroscopy]]
+- [[2025-2504.03999-automated-polarization-rotation-for-multi-axis-rotational-an]]
 - [[2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover]]
 - [[2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte]]
+- [[2026-2609.20085-transient-high-harmonic-generation-from-solids-fro]]
 - [[2402.12764]]
 - [[2405.17673]]
 - [[2408.04136]]

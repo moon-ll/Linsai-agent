@@ -2,10 +2,13 @@
 title: "2022-2203.07310-noncollinear-antiferromagnetic-textures-driven-high-harmonic"
 type: "papers"
 created: "2026-11-01T14:04:23Z"
-growth_stage: "seedling"
+updated: "2026-11-03T12:42:24Z"
+tags: []
+related: ["general-order-parameter-ultrafast-readout-20260727", "s-d交换耦合", "反铁磁", "强场超快", "自旋-轨道耦合", "高次谐波产生"]
 source_raw: "2022-2203.07310-noncollinear-antiferromagnetic-textures-driven-high-harmonic.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: ["general-order-parameter-ultrafast-readout-20260727", "s-d交换耦合", "反铁磁", "自旋-轨道耦合", "高次谐波产生"]
 ---
 
 • 我先读取 raw 摘要原文与 skill 规范，再产出蒸馏页。
@@ -42,15 +45,6 @@ related: ["general-order-parameter-ultrafast-readout-20260727", "s-d交换耦合
   - 五要素结构齐全，正文超 200 字，满足 v7.1.3 质量门。
   - wikilink 采用中文概念直链（[[高次谐波产生]] / [[反铁磁]] / [[s-d交换耦合]] 等）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[s-d交换耦合]]
-- [[反铁磁]]
-- [[自旋-轨道耦合]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -67,3 +61,14 @@ related: ["general-order-parameter-ultrafast-readout-20260727", "s-d交换耦合
 **适用边界**：摘要级：增强倍数/谐波阶数范围/所需驱动场条件需原文核对；具体反铁磁材料中的可观测性、与自旋-轨道通道的相对贡献对比、超快磁读出应用为开放方向。
 **代表作**：Ly, Noncollinear antiferromagnetic textures driven high harmonic generation in the absence of spin-orbit coupling, arXiv:2203.07310 (2022)
 *方法卡回补 2026-11-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[s-d交换耦合]]
+- [[反铁磁]]
+- [[强场超快]]
+- [[自旋-轨道耦合]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

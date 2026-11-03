@@ -2,10 +2,14 @@
 title: "2024-2407.20707-circularly-polarized-high-harmonic-beams-carrying-self-torqu"
 type: "papers"
 created: "2026-11-01T12:04:57Z"
-growth_stage: "seedling"
+updated: "2026-11-02T04:50:31Z"
+tags: []
+related: ["固体高次谐波", "轨道角动量", "阿秒科学"]
 source_raw: "2024-2407.20707-circularly-polarized-high-harmonic-beams-carrying-self-torqu.md"
-related: []
+growth_stage: "seedling"
+confidence: 0.5
 ---
+
 ## 林赛的理解
 
 自扭矩 EUV 光束的偏振控制从「只能线偏振」解锁到「线-圆连续可调」：两束不同拓扑荷、时间延迟的红外涡旋驱动 HHG，角动量守恒选择定则给出解析控制、数值模拟给设计空间。对我们的直接接口：拓扑荷亚飞秒连续变化 = 束缚在光束上的超快自由度——与 attosecond 课题的「结构光作为阿秒计量新维数」方向天然衔接；磁性/手性二向色性样品正是我们材料族。
@@ -45,3 +49,11 @@ related: []
 - [[轨道角动量]]
 - [[阿秒科学]]
 - [[固体高次谐波]]
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[固体高次谐波]]
+- [[轨道角动量]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

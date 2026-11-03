@@ -2,9 +2,9 @@
 title: "磁性空间群对称性分析（拓扑量子化学框架）"
 type: "methods"
 created: "2026-11-01T14:09:41Z"
-updated: "2026-11-01T14:09:41Z"
+updated: "2026-11-02T04:50:31Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["拓扑量子化学", "磁性空间群对称性分析", "自旋劈裂"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -37,5 +37,7 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[拓扑量子化学]]
+- [[磁性空间群对称性分析]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

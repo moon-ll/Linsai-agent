@@ -2,9 +2,12 @@
 title: "2026-2607.19242-time-resolved-arpes-in-pumped-excitonic-systems-floquet-phys"
 type: "papers"
 created: "2026-11-01T14:09:58Z"
-growth_stage: "seedling"
+updated: "2026-11-03T12:42:43Z"
+tags: []
+related: ["1T-TiSe₂", "Floquet 复制带", "Floquet 工程", "Floquet 物理", "Floquet-Bloch 态", "Ta₂NiSe₅", "arpes", "trARPES", "时间分辨 ARPES", "时间分辨光电子能谱", "泵浦探针", "激子凝聚", "激子序", "激子绝缘体", "激子融化"]
 source_raw: "2026-2607.19242-time-resolved-arpes-in-pumped-excitonic-systems-floquet-phys.md"
-related: ["1T-TiSe₂", "Floquet 复制带", "Floquet 工程", "Floquet 物理", "Floquet-Bloch 态", "Ta₂NiSe₅", "trARPES", "时间分辨 ARPES", "时间分辨光电子能谱", "泵浦探针", "激子凝聚", "激子序", "激子绝缘体", "激子融化"]
+growth_stage: "seedling"
+confidence: 0.5
 ---
 
 # 蒸馏笔记：[[时间分辨 ARPES]] 探测光泵浦激子体系中的 [[Floquet 物理]]（arXiv:2607.19242）
@@ -29,24 +32,6 @@ related: ["1T-TiSe₂", "Floquet 复制带", "Floquet 工程", "Floquet 物理",
 
 *digest_level: abstract | source_raw: raw/papers/2026-2607.19242-time-resolved-arpes-in-pumped-excitonic-systems-floquet-phys.md*
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[1T-TiSe₂]]
-- [[Floquet 复制带]]
-- [[Floquet 工程]]
-- [[Floquet 物理]]
-- [[Floquet-Bloch 态]]
-- [[Ta₂NiSe₅]]
-- [[trARPES]]
-- [[时间分辨 ARPES]]
-- [[时间分辨光电子能谱]]
-- [[泵浦探针]]
-- [[激子凝聚]]
-- [[激子序]]
-- [[激子绝缘体]]
-- [[激子融化]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -57,3 +42,23 @@ related: ["1T-TiSe₂", "Floquet 复制带", "Floquet 工程", "Floquet 物理",
 **适用边界**：摘要级：具体数值与材料参数未给；两种机制的区分判据（时间演化/色散特征）细节以全文为准。
 **代表作**：Time-resolved ARPES in pumped excitonic systems: Floquet physics vs exciton order dynamics, arXiv:2607.19242 (2026)
 *方法卡回补 2026-11-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[1T-TiSe₂]]
+- [[Floquet 复制带]]
+- [[Floquet 工程]]
+- [[Floquet 物理]]
+- [[Floquet-Bloch 态]]
+- [[Ta₂NiSe₅]]
+- [[arpes]]
+- [[trARPES]]
+- [[时间分辨 ARPES]]
+- [[时间分辨光电子能谱]]
+- [[泵浦探针]]
+- [[激子凝聚]]
+- [[激子序]]
+- [[激子绝缘体]]
+- [[激子融化]]
+<!-- /linsai-wikilinks -->

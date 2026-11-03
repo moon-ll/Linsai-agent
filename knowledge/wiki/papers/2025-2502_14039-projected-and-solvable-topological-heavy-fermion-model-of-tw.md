@@ -2,9 +2,9 @@
 title: "魔角石墨烯的投影可解拓扑重费米子模型"
 type: "papers"
 created: "2026-10-21T10:50:35Z"
-updated: "2026-10-24T10:57:27Z"
+updated: "2026-11-03T12:42:30Z"
 tags: ["魔角石墨烯", "重费米子模型", "拓扑能带", "Hubbard-I近似", "强关联平带", "moiré体系", "强场超快可探测"]
-related: ["Hubbard-I自能", "arpes", "moiré强场泵浦探测", "平带拓扑态", "强场超快", "强场驱动", "强场高次谐波", "重费米子类比", "阿秒瞬态吸收", "魔角石墨烯关联绝缘体"]
+related: ["2502.14039", "Hubbard-I自能", "arpes", "moiré强场泵浦探测", "平带拓扑态", "强场超快", "强场驱动", "强场高次谐波", "重费米子类比", "阿秒瞬态吸收", "魔角石墨烯关联绝缘体"]
 source_raw: "2025-2502.14039-projected-and-solvable-topological-heavy-fermion-model-of-tw.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -72,6 +72,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2502.14039]]
 - [[Hubbard-I自能]]
 - [[arpes]]
 - [[moiré强场泵浦探测]]
