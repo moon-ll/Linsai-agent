@@ -96,3 +96,15 @@ skill 层（单一真相源）      .hermes/skills/<name>/SKILL.md
 2. `scripts/skill_loader.py` 统一加载器
 3. optimize.py 改造（最重）→ executor.py → hermes_pipeline.py + idea_generator.py
 4. 测试（skill 加载测试 + 全量回归）→ 文档 → 提交
+
+---
+
+## 九、v7.3.x 手册就绪度扩展（as-built 补记 2026-11-03）
+
+**v7.3.0（用户裁决 2026-11-02）**：方法手册从轮末 derived 维护步升级为第六评审模块（method_manual）。skill 层落点：
+
+- `method-manual` SKILL.md v1.1.0 新增"四、手册就绪度标准"——八要素清单（覆盖度/原理/参数可复算/实施协议/数据判据/失效模式/资源估算/溯源闭环）+ L0-L4 分级（L3=协议可执行=开工门槛）+ manual_2d 评分契约（readiness/rigor 两维）。**该节是手册评审的单一真相源**：critic 步经 `inject_block("method-manual", ["四、手册就绪度标准"])` 注入。
+- `quality-review` SKILL.md 新增"九、方法手册就绪度评审"——锚点纪律沿用一之二（先数档再打分、L4=0.90+ 锚）、口径声明（2 维、语体锚点不适用）、验收预判第 5 步（手册未过线为不可豁免项）。
+- `skill_loader.PIPELINE_STAGE_SKILLS` 不变（手册 critic/writer 在管线 stage 4/5 内经 inject_block 按节注入，无新 stage）。
+- 消费方（v7.3.0 起）：`lifecycle/executor.py` 手册 critic 步（"四、手册就绪度标准"）与两阶段 writer（"一、更新纪律"+"四、手册就绪度标准"）；derived legacy 步保持"一、更新纪律"。
+- v7.3.3/7.3.4 工程加固：退回跨遍清理（quality_warning/负反馈/monitor 边界）、KB wikilink 守卫双脱节修复（扫描集含手册）、手册两阶段超时分级（compress/merge 480s）。
