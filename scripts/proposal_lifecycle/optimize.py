@@ -3167,6 +3167,18 @@ class OptimizeMixin:
                 )
             else:
                 extra = ""
+                # v7.3.3: KB wikilink 落地纪律（scheme 轮）——修复 v7.2.30
+                # 守卫与 writer 的两侧脱节：守卫要求正文有 [[methods/...]]
+                # 引用，writer 纪律却从未要求写该语法（全库 0/8 实测）。
+                if section_key == "scheme":
+                    extra = (
+                        "  ⑤ KB 方法页引用落地：凡方法参数/实施细节取材自"
+                        " kb-methods-pack.md 列出的方法页，须在正文相应位置"
+                        "以 [[methods/<slug>]] 节点标注来源（整轮 ≥3 个、"
+                        "slug 须与素材包中的 wikilink 一致）；取自论文方法"
+                        "卡的用 [[papers/<slug>]]。这是知识库溯源闭环的"
+                        "机器可校验形态，wikilink 守卫按此计数。\n"
+                    )
 
             return (
                 "\n\n【证据池协议（PaperQA2 式写作前置纪律，v7.2.67）】\n"

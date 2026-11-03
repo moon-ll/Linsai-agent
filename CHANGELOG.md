@@ -1,5 +1,12 @@
 # 变更记录
 
+## v7.3.4 - 2026-11-03 KB wikilink 守卫双脱节修复（扫错文件 + writer 纪律缺位）
+
+- **缺陷（全库 0/11 fail 实测溯源）**：v7.2.30 守卫两侧从未接通——① `_count_kb_refs` 扫描 `proposal-draft-r*.md`（writer 写前备份）与 `-merged.md`（旧架构残留），writer 实际落盘的 `sections/*.md` 与组装视图 `proposal-draft.md` 不在扫描集 → 引用永远计 0；② writer 证据协议（v7.2.67）只要求"[N] 引用标注出处"，从未要求产出 `[[methods/<slug>]]` wikilink 节点——守卫要求的语法 writer 被告知写。
+- **修复**：① 扫描集改为 sections/*.md + proposal-draft.md + 03_method/method-manual.md（手册溯源闭环，v7.3.0 要素⑧），历史文件兜底去重兼容；② writer 证据协议 scheme 轮新增纪律⑤（KB 方法页取材须以 [[methods/<slug>]] 标注，整轮 ≥3）；③ 手册两阶段执行纪律加第 5 条（同款 wikilink 落地）。
+- **验证**：bsv(5+1)/attosecond(4)/berry(2+1) 三课题立即转 pass（其手册升级时真实写过 wikilink，此前被扫错文件掩盖）；其余课题为真实内容缺口，由下轮 writer 纪律⑤与 ZCode 定向补齐消化。守卫自检 + 手册模块/退回清理套件全绿。
+
+
 ## v7.3.7 - 2026-11-03 ZCode 第六轮：T5 Q6 补建 + 三新课题文献地图 + 课题 A Step 0 交付
 
 ### 一、B2 修正与收口

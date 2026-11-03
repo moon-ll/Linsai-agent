@@ -72,7 +72,16 @@ def _proposal_dirs() -> List[Tuple[str, Path]]:
 
 
 def _count_kb_refs(proposal_dir: Path) -> Dict[str, int]:
-    """统计方案正文（04_proposal/）对 KB 方法页/论文卡的 wikilink 引用数。"""
+    """统计方案正文（04_proposal/）对 KB 方法页/论文卡的 wikilink 引用数。
+
+    v7.3.3 修复：扫描目标改为**当前正文**——sections/*.md（writer 落盘
+    的单一真相源）+ proposal-draft.md（组装视图）+ 03_method/method-manual.md
+    （手册溯源闭环，v7.3.0 要素⑧）。旧实现只扫 proposal-draft-r*.md
+    （writer 写前备份）与 proposal-draft-merged.md（旧架构残留），当前
+    正文中的 wikilink 从未入账 → 守卫恒 0/8 fail（2026-11-03 全库实测）。
+    历史文件保留在扫描集尾部（兼容，幂等——同一引用在多文件只按 slug
+    去重计数）。
+    """
     method_slugs = _known_method_slugs()
     paper_slugs = _known_paper_slugs()
 
@@ -80,14 +89,29 @@ def _count_kb_refs(proposal_dir: Path) -> Dict[str, int]:
     paper_refs: set = set()
     other_refs: set = set()
 
-    # 扫描所有方案正文
-    src_files = (
-        list((proposal_dir / "04_proposal").glob("proposal-draft-r*.md"))
-        + [proposal_dir / "04_proposal" / "proposal-draft-merged.md"]
-    )
+    # 扫描当前正文（v7.3.3）：sections/ + 组装视图 + 手册；历史文件兜底
+    p04 = proposal_dir / "04_proposal"
+    sec_dir = p04 / "sections"
+    src_files: List[Path] = []
+    if sec_dir.exists():
+        src_files.extend(sorted(sec_dir.glob("*.md")))
+    src_files.append(p04 / "proposal-draft.md")
+    manual = proposal_dir / "03_method" / "method-manual.md"
+    if manual.exists():
+        src_files.append(manual)
+    src_files.extend(sorted(p04.glob("proposal-draft-r*.md")))
+    src_files.append(p04 / "proposal-draft-merged.md")
+    seen_paths: set = set()
     for f in src_files:
         if not f.exists():
             continue
+        try:
+            rp = f.resolve()
+        except OSError:
+            rp = f
+        if rp in seen_paths:
+            continue
+        seen_paths.add(rp)
         text = f.read_text(encoding="utf-8", errors="ignore")
         for m in WIKILINK_RE.finditer(text):
             target = m.group(1).strip()
