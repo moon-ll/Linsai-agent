@@ -1,5 +1,40 @@
 # 变更记录
 
+## v3.3 - 2026-11-03 ZCode 第二轮：moire 三项一行修复落地 + 方法手册 critical 消除
+
+> monitor 11-02 复测给出精确靶子（「差距收敛为三个一行可修复项」），当日修复。
+
+### 一、moire 修复 1+2（角标回改 + 头注计数）
+
+- 三处张冠李戴角标回改（sections+proposal-draft 双份同步，6 处替换，错挂清零）：
+  [22,27]->[19,24]（Lian/Xiong 关联绝缘态）、[20,21]->[17,18]（Zhou/Tyulnev）、
+  [22,23]->[19,20]（Lian/Xiong 静态调控）——新编号指向经 references.md 逐条核验语义正确
+- 头注计数：29 条/72.5% -> **30 条/75%**、早年 11->10（40 总数复核自洽）
+
+### 二、moire 修复 3（方法手册 1 critical 消除）
+
+- methodology-manual.md 空模板（33 行）-> 初始化填充 **102 行**：
+  6 方法（M1 TDDFT 标定 / M2 莫尔TB+SBE / M3 张量网络 / M4 反演正则化 /
+  M5 flat-band 反演 / M6 Floquet 改写）x 七要素（适用模块/理论/实现/参数/
+  数据分析/局限/参考文献），全部溯源 scheme.md §3.1-3.4 实际结构，零编造
+- 修复后：moire 的「开工就绪硬门」满足，下轮 critic 复评恢复 0.85 档路径打开
+
+### 三、状态说明（诚实）
+
+- moire monitor 11-02 复测 0.85->0.81、高危 0->2（rigor 张冠李戴+编号失配为**本轮新回归**，
+  非此前陈账）——本日三项修复即 monitor 给出的精确靶子，修复后待下轮复评回升
+- ssh-weyl 复测 0.91->0.82（高危 6）：三靶子为 method_manual 2 critical + 算力预算 +
+  Delta I_gap 边界——与 moire 同型的手册空模板问题，列入下轮同款初始化队列
+
+### 四、蒸馏
+
+- 61 篇积压**全部消费清零**（ZCode 10 + 管线 9/9 批次 + 后续轮次）——「全库蒸馏一遍」达成
+
+### 验证
+
+- 错挂清零 grep 复验；头注计数自洽（30+10=40）；手册 6 方法 x 7 要素齐全；
+  新编号 [19][24][17][18][20] 在 references.md 逐条语义核验正确。
+
 ## v7.3.2 - 2026-11-03 手册 writer 阶段1超时修复（240s→480s）+ 全课题升级轮执行记录
 
 - **缺陷**：手册模块 writer 阶段1（规划）沿用 legacy derived 步的 240s 超时，但手册升级版计划 prompt 更重（critic 缺口块 + 双 skill 节注入），早高峰实测 bsv/houston 两课题三连超时（attempts=3 终态卡死 r1）。修复：`_manual_two_phase_update` 新增 `plan_timeout` 参数（legacy 240s 不变，test_derived_step_timeout 断言保持），手册模块 writer 步传 480s；两个终态 failed job 重派。
