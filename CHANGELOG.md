@@ -1,5 +1,28 @@
 # 变更记录
 
+## v7.3.7 - 2026-11-03 ZCode 第六轮：T5 Q6 补建 + 三新课题文献地图 + 课题 A Step 0 交付
+
+### 一、B2 修正与收口
+
+- 复测发现 T2-T4 Q6 实为完整（此前 grep 正则误判空表格）——B2 实际缺口仅为 T5
+- T5 反演方法学 Q6 补建（12 评分单元，全部用已核实锚：Bauer&Hansen/PNAS Hu/PRR Liu/Raissi）
+
+### 二、C1 三新课题文献地图（激活前强化）
+
+- chiral（奠基 EFT 空检验/SSG 框架；空白=场手性x材料手性甄别协议）
+- phonon（奠基 2610.19967 系综协议/2403.14906/2604.10304；空白=晶格自由度选择定则）
+- vortex（奠基 Tyulnev Nature 2024/Pisanty PRL/Pedersen PRR；空白=OAM 标度律时间破缺）
+- 落位 drafts/*/02_literature/literature-map-20261103.md
+
+### 三、D3 课题 A Step 0 交付物
+
+- 符号约定锁定表 v1.0（2607.20941_projectA_step0_notation_v1.md）：六节
+  （场与动量/能带矩阵元/相位分解核心对象/副驱动统计量/ZnO 锚点/失效方式登记）
+- 待人工核订两项：TDP 规范依赖表述、E_sub 统计记号
+
+### 验证
+
+- T5 Q6 与 T1 格式对齐；三地图全库锚点可点击；Step 0 表逐项溯源推导笔记锁定清单。
 ## v7.3.3 - 2026-11-03 退回跨遍残留清理（三类污染修复）+ 全课题状态存量修复
 
 - **缺陷（实测 2026-11-03，v7.3.0 全课题退回升级轮暴露）**：① transition 退回不清 quality_warning——7/8 课题残留上一遍逃生阀文案（旧 5 模块口径"达到最大轮数8…已通过0/5模块"），误导决策包与看板；② 负反馈告警跨遍存活——moire/bsv 携带退回前数天的旧原因进入新遍；③ check_negative_feedback 用 monitor_history[-3:] 判连续性，而退回不清 monitor_history——attosecond/ssh-weyl 退回后首个 monitor 步把旧遍尾部 2 条与新遍 1 条拼成"连续 3 轮下降"伪告警（负反馈会暂停流转 + 连带 idea_review 降级）。
