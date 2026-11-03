@@ -1,5 +1,22 @@
 # 变更记录
 
+## v7.%d.%d - 2026-11-03 ZCode 第五轮：DOI 待补全清账 + T3 Floquet 卡位情报（P1-2.2/2.3 完成）
+
+### 一、原「5 项仍待补」全部定案（NSFC references/doi-recheck-20261103.md）
+
+- 085107 / Nature 2026 Bi2Se3：幻影引用撤销（正文零引用；Bi2Se3 支撑改引 Fülop 2016 已核 DOI）
+- Werner 2025：定位正式版 arXiv:2606.31573（PRB accepted，自旋点群 HHG 选择定则）
+- Hübener 2021：期刊纠错二选一（PRL 127,126601 / Ann.Phys. 529,1700024 均已核）
+- CPL 2026：撤销（改引 CPL Altermagnets 专题内具体文章）
+- Baklanov/Meyer：维持候选 DOI + Rehn 2026 替代（上轮结论）
+
+### 二、T3 Floquet 定向补缺（时间敏感情报）
+
+- **2026-07 Nat.Phys. 双首发**：Chassot（Floquet 拓扑态首观测，光驱动带反转）+
+  Lesko（harmonic Floquet spectroscopy——谐波谱学×Floquet 首次合流）
+- T3「实验完全空白」论证已过时 → 改写为卡位论证（首观测验证路线可行性 +
+  HHG 反演 Floquet 准能带仍空白 + 1-2 年窗口正在收窄）——建议 v1.11 轮采纳
+- papers.jsonl +3（含 arXiv:2610.39695 石墨烯 HHG 臂组合实验）
 ## v7.3.6 - 2026-11-03 ZCode 第四轮：五课题手册批量初始化（8/8 开工就绪硬门全消）
 
 > A1 任务：5 课题空模板手册溯源填充（moire/ssh-weyl 模式复用）。
