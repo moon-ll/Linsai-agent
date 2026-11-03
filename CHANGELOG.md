@@ -1,6 +1,6 @@
 # 变更记录
 
-## v7.3.4 - 2026-11-03 KB wikilink 守卫双脱节修复（扫错文件 + writer 纪律缺位）
+## v7.3.8 - 2026-11-03 KB wikilink 守卫双脱节修复（扫错文件 + writer 纪律缺位）
 
 - **缺陷（全库 0/11 fail 实测溯源）**：v7.2.30 守卫两侧从未接通——① `_count_kb_refs` 扫描 `proposal-draft-r*.md`（writer 写前备份）与 `-merged.md`（旧架构残留），writer 实际落盘的 `sections/*.md` 与组装视图 `proposal-draft.md` 不在扫描集 → 引用永远计 0；② writer 证据协议（v7.2.67）只要求"[N] 引用标注出处"，从未要求产出 `[[methods/<slug>]]` wikilink 节点——守卫要求的语法 writer 被告知写。
 - **修复**：① 扫描集改为 sections/*.md + proposal-draft.md + 03_method/method-manual.md（手册溯源闭环，v7.3.0 要素⑧），历史文件兜底去重兼容；② writer 证据协议 scheme 轮新增纪律⑤（KB 方法页取材须以 [[methods/<slug>]] 标注，整轮 ≥3）；③ 手册两阶段执行纪律加第 5 条（同款 wikilink 落地）。
@@ -38,7 +38,7 @@
 - **测试**：新增 test_v733_retreat_cleanup.py（11 用例：边界切片/无起点兼容/本遍真连降仍触发/接线断言/语义参照）；相关套件抽查全绿。
 
 
-## v7.%d.%d - 2026-11-03 ZCode 第五轮：DOI 待补全清账 + T3 Floquet 卡位情报（P1-2.2/2.3 完成）
+## v7.3.6 - 2026-11-03 ZCode 第五轮：DOI 待补全清账 + T3 Floquet 卡位情报（P1-2.2/2.3 完成）
 
 ### 一、原「5 项仍待补」全部定案（NSFC references/doi-recheck-20261103.md）
 
