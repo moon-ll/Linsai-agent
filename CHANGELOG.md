@@ -1,5 +1,13 @@
 # 变更记录
 
+## v7.3.3 - 2026-11-03 退回跨遍残留清理（三类污染修复）+ 全课题状态存量修复
+
+- **缺陷（实测 2026-11-03，v7.3.0 全课题退回升级轮暴露）**：① transition 退回不清 quality_warning——7/8 课题残留上一遍逃生阀文案（旧 5 模块口径"达到最大轮数8…已通过0/5模块"），误导决策包与看板；② 负反馈告警跨遍存活——moire/bsv 携带退回前数天的旧原因进入新遍；③ check_negative_feedback 用 monitor_history[-3:] 判连续性，而退回不清 monitor_history——attosecond/ssh-weyl 退回后首个 monitor 步把旧遍尾部 2 条与新遍 1 条拼成"连续 3 轮下降"伪告警（负反馈会暂停流转 + 连带 idea_review 降级）。
+- **修复**：transition 退回路径（pass_history 归档后）新增清理块——quality_warning 只保留守卫类行（KB引用/6章节缺，writer 每轮刷新的当前状态）、negative_feedback_alert/reasons/at 清除（退回即人工干预，留 cleared_reason 审计）、monitor_history_pass_start 索引标记本遍起点；check_negative_feedback 按起点切片只判本遍条目（缺省回退 0，旧数据行为不变，不掩盖真实连降）。
+- **存量修复**：8 课题执行同口径数据修复（7 课题滤除旧警告行、4 课题负反馈清除、8 课题补 monitor 起点）。
+- **测试**：新增 test_v733_retreat_cleanup.py（11 用例：边界切片/无起点兼容/本遍真连降仍触发/接线断言/语义参照）；相关套件抽查全绿。
+
+
 ## v7.%d.%d - 2026-11-03 ZCode 第五轮：DOI 待补全清账 + T3 Floquet 卡位情报（P1-2.2/2.3 完成）
 
 ### 一、原「5 项仍待补」全部定案（NSFC references/doi-recheck-20261103.md）

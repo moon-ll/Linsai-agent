@@ -427,9 +427,24 @@ def check_negative_feedback(
     proposal_state: Dict[str, Any],
     agent_scores: Dict[str, Any],
 ) -> Tuple[bool, List[str]]:
-    """判断是否需要触发负反馈告警。"""
+    """判断是否需要触发负反馈告警。
+
+    v7.3.3: 连续性判定只看**本遍**monitor 条目——monitor_history 不随退回
+    清空（dossier 活口径依赖），退回时以 monitor_history_pass_start 索引
+    标记本遍起点；旧遍尾部条目不得与新遍拼接出"连续 3 轮下降"伪信号
+    （实测 attosecond/ssh-weyl 退回后首个 monitor 步即被跨遍污染触发）。
+    """
     reasons: List[str] = []
     monitor_history = proposal_state.get("monitor_history", [])
+    if not monitor_history:
+        return False, reasons
+    # v7.3.3: 遍次边界切片（退回时写入的起点索引；缺省/非法回退 0）
+    try:
+        _pass_start = int(proposal_state.get("monitor_history_pass_start") or 0)
+    except (TypeError, ValueError):
+        _pass_start = 0
+    _pass_start = max(0, min(_pass_start, len(monitor_history)))
+    monitor_history = monitor_history[_pass_start:]
     if not monitor_history:
         return False, reasons
 

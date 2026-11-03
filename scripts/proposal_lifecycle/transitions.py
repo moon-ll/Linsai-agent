@@ -125,6 +125,42 @@ class TransitionsMixin:
                 if _log:
                     _log.warning(f"[{proposal_id}] 遍次归档/对比报告失败（不阻断退回）: {e}")
 
+            # v7.3.3: 退回时清理跨遍残留状态（实测 2026-11-03 三类污染）：
+            # ① quality_warning 残留上一遍逃生阀文案（"达到最大轮数8…已通过
+            #    0/5模块"）——决策包/看板展示误导人工裁量；只保留守卫类
+            #    当前行（writer 每轮刷新的 KB引用/6章节缺）。
+            # ② negative_feedback_alert 带着旧遍原因进入新遍（moire/bsv：
+            #    at 早于退回数天）——退回本身即人工干预，负反馈目的已达成。
+            # ③ monitor_history 跨遍连续性污染（attosecond/ssh-weyl：退回后
+            #    首个 monitor 步把旧遍尾部 2 条与新遍 1 条拼成"连续 3 轮
+            #    下降"）——记录本遍起始索引，连续性判定（check_negative_
+            #    feedback 等）只看本遍条目；历史保留供 dossier 活口径。
+            _GUARD_PREFIXES = ("KB引用", "6章节缺")
+            _old_qw = prop_state.get("quality_warning") or ""
+            _kept_qw = [
+                ln for ln in _old_qw.splitlines()
+                if ln.strip() and ln.strip().startswith(_GUARD_PREFIXES)
+            ]
+            if _kept_qw != [ln for ln in _old_qw.splitlines() if ln.strip()]:
+                prop_state["quality_warning"] = "\n".join(_kept_qw)
+            if prop_state.get("negative_feedback_alert"):
+                prop_state["negative_feedback_alert"] = False
+                prop_state["negative_feedback_cleared"] = True
+                prop_state["negative_feedback_cleared_reason"] = (
+                    f"v7.3.3 退回自动清除（旧遍原因: "
+                    f"{';'.join(prop_state.get('negative_feedback_reasons') or [])[:120]}）"
+                )
+                prop_state["negative_feedback_reasons"] = []
+                prop_state["negative_feedback_at"] = None
+            prop_state["monitor_history_pass_start"] = len(
+                prop_state.get("monitor_history") or [])
+            if _log:
+                _log.info(
+                    f"[{proposal_id}] v7.3.3 退回清理: 旧遍警告已滤除，"
+                    f"负反馈已清，monitor 本遍起点 "
+                    f"{prop_state['monitor_history_pass_start']}"
+                )
+
         # v7.2.50（BUG-15）：退回路径显式改写 pipeline_jobs（上方已归档并
         # 清空旧轮次 job），必须声明 update_jobs=True 才会真正落盘；
         # 否则会被默认的「保留磁盘最新 pipeline_jobs」合并逻辑覆盖。
