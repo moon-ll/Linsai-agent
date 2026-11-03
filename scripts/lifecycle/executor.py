@@ -2501,7 +2501,10 @@ def _manual_two_phase_update(
             f"{_mm_skill}\n"
             f"【本轮方案依据（节选）】\n{method_source[:4000]}\n"
         )
-        exec_result = self._run_hermes("writer", exec_prompt, timeout=300)
+        # v7.3.3: 按动作类型分级超时——compress/merge 需通读并重写大段
+        # （bsv 66KB 全册压缩 300s 三连超时实录），add/revise 单小节 300s 足够
+        _exec_timeout = 480 if act in ("compress", "merge") else 300
+        exec_result = self._run_hermes("writer", exec_prompt, timeout=_exec_timeout)
         if exec_result.get("success"):
             applied += 1
         else:

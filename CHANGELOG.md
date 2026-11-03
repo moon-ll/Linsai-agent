@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.11 - 2026-11-04 健康检查 v77 轮：补提交 BUG-37 修复（文献页 frontmatter 覆盖损坏链路阻塞）+ 手册阶段2 分级超时
+
+- **🔴 BUG-37 补提交（v7.3.6 修复从未落库，HEAD 仍带缺陷）**：11-03 20h 健康检查定位并修复的 `literature_service.link_to_proposal` 双重缺陷，工作区改动**从未提交**——本轮独立复现确认 HEAD 仍损坏（`git show HEAD:scripts/literature_service.py` 中 `existing.get("meta", {})` / `existing.get("content", "")` 原样存在，`_normalize_citations` 出现次数 = 0）。
+  - 缺陷 A（取错键 → 静默数据损坏）：`kb_wiki.get_wiki_page` 返回键为 `frontmatter`/`body`，旧代码取 `meta`/`content` 恒为空 → 回写时 `kw_build` 用默认模板重建整页 → `created` 重置为当前时间、`source_raw` 清空、`tags`/`growth_stage`/`confidence`/`title` 退化为默认值、`used_by_proposals`/`related` 被替换。生产实测曾波及 166 页（13 页 `source_raw` 断链、93 页原课题引用丢失）。
+  - 缺陷 B（字符串态 citations → 链路阻塞）：`kb_text.build_frontmatter` 对 dict 值走 `else` 分支做 `str()` 序列化，`proposals_citations` 被写成 `"{'pid': [...]}"`；`parse_frontmatter` 不反解 → 旧代码只判 `isinstance(citations, list)` 不判 `str` → `citations.get(...)` 抛 `AttributeError: 'str' object has no attribute 'get'` → `lit_note` 步骤整体失败（实测 berry r2 `content-lit_note` attempts 打满 3 终态失败）。
+  - **修复**：新增 `_normalize_citations()`（`ast.literal_eval` 归一字符串态 → dict，dict 原样，list/None/其它 → 空 dict）；`link_to_proposal` 取键改 `frontmatter`/`body`；`read()` 缓存命中判据改读 `frontmatter.read_status`（旧实现取顶层键恒为 `"unread"` → 已深读论文被误判未读并重复派发深度阅读）。
+  - **数据修复工具落库**：`scripts/manual_ops/kb_repair_frontmatter_clobber.py`（逐字段保守修复 + 并集语义 + 幂等 + 不误伤，`--self-check` 通过；当前 `--dry-run` = 扫描 3201 页 / 需修复 0 页）。
+  - **反向断言（按改进项 o 精确构造差异点）**：仅把 `literature_service.py` 换回 HEAD 版、其余不动 → 新增 4 条用例共 20 条断言中 **9 条转红**（frontmatter 保留 5 失败 / 缓存判定 2 失败 / 字符串 citations 2 失败）+ `_normalize_citations_shapes` 抛 `AttributeError: module 'literature_service' has no attribute '_normalize_citations'` → 确认修复真实有效、非套件自洽假绿；工作区版同 4 用例 **20/20 全绿**。
+- **手册阶段2 分级超时（v7.3.3 补提交）**：`_manual_two_phase_update` 阶段2 按动作类型分级超时——`compress`/`merge` 480s（需通读并重写大段），`add`/`revise` 300s。实测依据：bsv 66KB 全册压缩 300s 三连超时实录；本轮 4h 窗口 houston `compress` 动作在 480s 下仍超时 1 次、order-parameter `compress` 超时 1 次（属供应商侧延迟，见 v7.3.10 记录，非提示体积问题）。
+- **验证**：`python3 scripts/self_test.py --module` → **3238/3238 全绿**（181.989s）；`test_version_monotonic` 3/3 OK；`kb_repair_frontmatter_clobber --self-check` 通过；`python3 -m py_compile scripts/*.py` 无语法错误。
+
 ## v7.3.10 - 2026-11-03 三草案 hold 裁决写回 + 队列免催办 + 周日蒸馏暂停注记
 
 - **立项裁决（用户拍板）**：phonon-hhg / vortex-oam-hhg / chiral-hhg 三个 drafts 全部 `hold`，理由与重评门写入 `research_proposals/_lifecycle.json`（`activation_decision`）：重评门 = ①11-07/08 反思链 v7.2.107 per-job 重置验证通过；②至少 2 个课题 last_score ≥0.85 且 P0 未闭环=0，两者同时满足才重新提交激活（`recheck_after=2026-11-09T00:00:00Z`）。

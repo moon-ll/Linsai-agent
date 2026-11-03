@@ -303,6 +303,202 @@ class LiteratureServiceParserTests(TestSuite):
             self.assert_true("10.1088/1674-1056/ae3474" in content,
                              f"DOI 值应写入文件（实际 {content[:300]!r}）")
 
+    def _test_link_to_proposal_preserves_frontmatter_and_body(self):
+        """v7.3.6 核心回归：link_to_proposal 不得清空 frontmatter 与正文。
+
+        触发场景（11-03 16h 健康检查实证）：executor 对抗评审路径调用
+        link_to_proposal() 关联论文到课题。旧实现取 existing.get("meta", {})
+        与 existing.get("content", "")，而 get_wiki_page 实际返回键为
+        "frontmatter"/"body" → 恒取空值。回写时 kw_build 用默认模板重建整页：
+        created 被重置为当前时间、source_raw 被清空、tags/growth_stage/
+        confidence 全部退化为默认值、正文被清空。
+
+        实测影响（11-03 12:55 批量）：wiki/papers 158 个页面 working tree
+        被改写，其中 13 页 source_raw 变空 → 蒸馏覆盖率 100%→95.4%、
+        missing_notes 0→98，溯源链断裂；且 created 重置使 #12 研究趋势雷达
+        的 mtime/created 双口径判据失效。
+        """
+        import kb_wiki
+        from kb_text import parse_frontmatter
+
+        # 隔离 wiki 目录（门面 save_wiki_page 走 KNOWLEDGE_DIR）
+        tmp_kb = self.tmp_root / "knowledge"
+        wiki_papers = tmp_kb / "wiki" / "papers"
+        wiki_papers.mkdir(parents=True, exist_ok=True)
+        page = wiki_papers / "2609.20990.md"
+        orig_fm = {
+            "title": "Singular high-harmonic transport above a quantum threshold",
+            "type": "papers",
+            "created": "2026-09-21T15:00:37Z",
+            "updated": "2026-11-01T04:55:12Z",
+            "tags": ["deepxiv-论文库", "深度解析"],
+            "source_raw": "papers/2026-2609.20990-x.md",
+            "growth_stage": "growing",
+            "confidence": 0.8,
+            "read_status": "deep-read",
+            "used_by_proposals": [],
+        }
+        orig_body = "# BODY 原文\n\n这是深读笔记正文，不应被清空。\n"
+        page.write_text(
+            "---\n" + "\n".join(f'{k}: {v!r}' for k, v in orig_fm.items()) + "\n---\n\n" + orig_body,
+            encoding="utf-8",
+        )
+
+        old_kd = kb_wiki.KNOWLEDGE_DIR
+        old_wd = kb_wiki.WIKI_DIR
+        old_wpc = self.lit_svc_mod.WIKI_PAPERS_DIR
+        try:
+            kb_wiki.KNOWLEDGE_DIR = tmp_kb
+            kb_wiki.WIKI_DIR = tmp_kb / "wiki"
+            self.lit_svc_mod.WIKI_PAPERS_DIR = wiki_papers
+
+            ok = self.svc.link_to_proposal(
+                "2609.20990", "general-ssh-weyl-20260920",
+                citation_location="adversarial-review",
+            )
+            self.assert_true(ok, "link_to_proposal 应返回 True")
+
+            after = page.read_text(encoding="utf-8")
+            fm, body = parse_frontmatter(after)
+
+            self.assert_eq(fm.get("created"), orig_fm["created"],
+                           f"created 不得被重置（实际 {fm.get('created')!r}）")
+            self.assert_eq(fm.get("source_raw"), orig_fm["source_raw"],
+                           f"source_raw 不得被清空（实际 {fm.get('source_raw')!r}）")
+            self.assert_eq(fm.get("tags"), orig_fm["tags"],
+                           f"tags 不得丢失（实际 {fm.get('tags')!r}）")
+            self.assert_eq(fm.get("growth_stage"), orig_fm["growth_stage"],
+                           f"growth_stage 不得退化（实际 {fm.get('growth_stage')!r}）")
+            self.assert_eq(fm.get("read_status"), "deep-read",
+                           f"read_status 不得丢失（实际 {fm.get('read_status')!r}）")
+            self.assert_eq(fm.get("title"), orig_fm["title"],
+                           f"title 不得退化为裸 arXiv ID（实际 {fm.get('title')!r}）")
+            self.assert_true(
+                "general-ssh-weyl-20260920" in (fm.get("used_by_proposals") or []),
+                f"used_by_proposals 应追加课题 ID（实际 {fm.get('used_by_proposals')!r}）",
+            )
+            self.assert_true("这是深读笔记正文，不应被清空。" in body,
+                             f"正文不得被清空（实际 body 长度 {len(body)}）")
+        finally:
+            kb_wiki.KNOWLEDGE_DIR = old_kd
+            kb_wiki.WIKI_DIR = old_wd
+            self.lit_svc_mod.WIKI_PAPERS_DIR = old_wpc
+
+    def _test_read_cache_hit_reads_frontmatter_read_status(self):
+        """v7.3.6 回归：read() 缓存命中判定须读 frontmatter.read_status。
+
+        旧实现取 existing_note.get("read_status")（顶层），实际该字段位于
+        frontmatter 内 → 恒为 "unread" → 已深读论文被误判未读并重复派发
+        深度阅读（浪费 hermes 调用 + 覆盖既有笔记）。
+        """
+        import kb_wiki
+
+        tmp_kb = self.tmp_root / "knowledge_read"
+        wiki_papers = tmp_kb / "wiki" / "papers"
+        wiki_papers.mkdir(parents=True, exist_ok=True)
+        (wiki_papers / "2506.14665.md").write_text(
+            '---\ntitle: "Deep read paper"\ntype: "papers"\n'
+            'read_status: "deep-read"\ncreated: "2026-09-01T00:00:00Z"\n---\n\n'
+            "# 已深读正文\n",
+            encoding="utf-8",
+        )
+
+        old_kd = kb_wiki.KNOWLEDGE_DIR
+        old_wd = kb_wiki.WIKI_DIR
+        old_wpc = self.lit_svc_mod.WIKI_PAPERS_DIR
+        try:
+            kb_wiki.KNOWLEDGE_DIR = tmp_kb
+            kb_wiki.WIKI_DIR = tmp_kb / "wiki"
+            self.lit_svc_mod.WIKI_PAPERS_DIR = wiki_papers
+
+            res = self.svc.read("2506.14665", proposal_id=None)
+            self.assert_eq(res.get("cached"), True,
+                           f"已深读论文应命中缓存（实际 {res.get('cached')!r}）")
+            self.assert_eq(res.get("read_status"), "deep-read",
+                           f"read_status 应为 deep-read（实际 {res.get('read_status')!r}）")
+            self.assert_true("已深读正文" in (res.get("content") or ""),
+                             f"缓存命中应返回既有正文（实际 {res.get('content')!r}）")
+        finally:
+            kb_wiki.KNOWLEDGE_DIR = old_kd
+            kb_wiki.WIKI_DIR = old_wd
+            self.lit_svc_mod.WIKI_PAPERS_DIR = old_wpc
+
+    def _test_link_to_proposal_normalizes_string_citations(self):
+        """v7.3.6 回归：proposals_citations 为字符串形态时不得抛 AttributeError。
+
+        触发场景（11-03 19:55 生产实证）：kb_text.build_frontmatter 对 dict 值
+        走 else 分支做 str() 序列化 → proposals_citations 被写成
+        "{'pid': ['adversarial-review']}"；parse_frontmatter 不反解 → 取回是 str。
+        link_to_proposal 旧实现只判 isinstance(citations, list) 不判 str →
+        citations.get(...) 抛 AttributeError: 'str' object has no attribute
+        'get' → lit_note 步骤整体失败，attempts 打满 3 终态卡死
+        （berry r2 content-lit_note 实测）。
+
+        修复：_normalize_citations 把 str 形态经 ast.literal_eval 归一为 dict。
+        """
+        import kb_wiki
+        from kb_text import parse_frontmatter
+
+        tmp_kb = self.tmp_root / "knowledge_cite"
+        wiki_papers = tmp_kb / "wiki" / "papers"
+        wiki_papers.mkdir(parents=True, exist_ok=True)
+        page = wiki_papers / "2605.20067.md"
+        # 复刻生产现场的字符串形态 frontmatter
+        page.write_text(
+            '---\ntitle: "2605.20067"\ntype: "papers"\n'
+            'created: "2026-10-05T12:30:59Z"\n'
+            'updated: "2026-10-05T18:55:02Z"\n'
+            'tags: []\nsource_raw: ""\ngrowth_stage: "seedling"\n'
+            'confidence: 0.5\narxiv_id: "2605.20067"\n'
+            'used_by_proposals: ["general-quantum-geometry-inversion-20260726"]\n'
+            'proposals_citations: "{\'general-quantum-geometry-inversion-20260726\': '
+            '[\'adversarial-review\']}"\n---\n\n# 正文\n',
+            encoding="utf-8",
+        )
+
+        old_kd = kb_wiki.KNOWLEDGE_DIR
+        old_wd = kb_wiki.WIKI_DIR
+        old_wpc = self.lit_svc_mod.WIKI_PAPERS_DIR
+        try:
+            kb_wiki.KNOWLEDGE_DIR = tmp_kb
+            kb_wiki.WIKI_DIR = tmp_kb / "wiki"
+            self.lit_svc_mod.WIKI_PAPERS_DIR = wiki_papers
+
+            ok = self.svc.link_to_proposal(
+                "2605.20067", "general-berry-mnps3-rashba-20260816",
+                citation_location="adversarial-review",
+            )
+            self.assert_true(ok, "字符串 citations 形态不得导致 link_to_proposal 失败")
+
+            fm, _body = parse_frontmatter(page.read_text(encoding="utf-8"))
+            used_by = fm.get("used_by_proposals") or []
+            self.assert_true("general-berry-mnps3-rashba-20260816" in used_by,
+                             f"新课题应追加到 used_by_proposals（实际 {used_by!r}）")
+            self.assert_true("general-quantum-geometry-inversion-20260726" in used_by,
+                             f"原课题引用不得丢失（实际 {used_by!r}）")
+            # 字符串形态归一后，两条课题的 citation 都应保留
+            cites = fm.get("proposals_citations")
+            self.assert_true(isinstance(cites, str),
+                             f"写回仍是字符串形态（frontmatter 序列化所致，实际 {cites!r}）")
+            self.assert_true("general-berry-mnps3-rashba-20260816" in cites,
+                             f"新课题 citation 应保留（实际 {cites!r}）")
+            self.assert_true("general-quantum-geometry-inversion-20260726" in cites,
+                             f"原课题 citation 不得丢失（实际 {cites!r}）")
+        finally:
+            kb_wiki.KNOWLEDGE_DIR = old_kd
+            kb_wiki.WIKI_DIR = old_wd
+            self.lit_svc_mod.WIKI_PAPERS_DIR = old_wpc
+
+    def _test_normalize_citations_shapes(self):
+        """v7.3.6 单元：_normalize_citations 对各形态的归一行为。"""
+        norm = self.lit_svc_mod._normalize_citations
+        self.assert_eq(norm({"a": ["x"]}), {"a": ["x"]}, "dict 原样返回")
+        self.assert_eq(norm("{'a': ['x']}"), {"a": ["x"]}, "str 经 literal_eval 还原")
+        self.assert_eq(norm("not a dict"), {}, "不可解析的 str 归为空 dict")
+        self.assert_eq(norm(None), {}, "None 归为空 dict")
+        self.assert_eq(norm(["a"]), {}, "list 归为空 dict")
+        self.assert_eq(norm(123), {}, "其它类型归为空 dict")
+
     def run_tests(self):
         self._test_json_array_clean()
         self._test_json_array_with_markdown_fence()
@@ -319,3 +515,7 @@ class LiteratureServiceParserTests(TestSuite):
         self._test_ingest_doi_paper_without_arxiv_id()
         self._test_ingest_paper_with_neither_id()
         self._test_ingest_doi_stuffed_in_arxiv_id_field()
+        self._test_link_to_proposal_preserves_frontmatter_and_body()
+        self._test_read_cache_hit_reads_frontmatter_read_status()
+        self._test_link_to_proposal_normalizes_string_citations()
+        self._test_normalize_citations_shapes()

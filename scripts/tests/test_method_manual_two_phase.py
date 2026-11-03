@@ -156,13 +156,17 @@ class MethodManualTwoPhaseTests(TestSuite):
         self.assert_eq(result.get("applied"), 4, "applied 应为 4")
 
     def test_timeouts_reduced(self):
-        """场景2: 阶段1=240s，阶段2=300s，全程无 600s。"""
+        """场景2: 阶段1=240s；阶段2 按动作分级（v7.3.3）——compress/merge=480s
+        （通读重写大段，bsv 66KB 全册压缩 300s 三连超时实录）、
+        add/revise=300s；全程无 600s。"""
         self._make_manual()
         self._patch_hermes()
         self.lc._run_update_method_manual_step(self.pid, {"round": 1})
         self.assert_eq(self.calls[0]["timeout"], 240, "阶段1 timeout 应为 240s")
-        for c in self.calls[1:]:
-            self.assert_eq(c["timeout"], 300, "阶段2 timeout 应为 300s")
+        # _PLAN_OK 动作序：add / revise / compress / merge
+        expected = [300, 300, 480, 480]
+        actual = [c["timeout"] for c in self.calls[1:]]
+        self.assert_eq(actual, expected, "阶段2 按动作分级超时")
         for c in self.calls:
             self.assert_true(
                 c["timeout"] != 600, "不应再出现 600s 单会话超时",

@@ -65,6 +65,36 @@ SOURCE_BRIEFING = "briefing"
 SOURCE_PIPELINE = "pipeline"
 
 
+def _normalize_citations(raw: Any) -> Dict[str, Any]:
+    """把 proposals_citations 归一为 dict。
+
+    v7.3.6 修复：kb_text.build_frontmatter 对 dict 值走 else 分支做 str()
+    序列化，proposals_citations 因此被写成 "{'pid': ['adversarial-review']}"
+    字符串；parse_frontmatter 不反解 dict 字符串 → 取回仍是 str。消费方若直接
+    .get() 会抛 AttributeError。此处做形态归一：
+
+    - dict → 原样返回
+    - str → ast.literal_eval 还原为 dict；解析失败返回空 dict
+    - list / None / 其它 → 空 dict
+
+    Args:
+        raw: frontmatter 中 proposals_citations 的原始值
+    Returns:
+        规范化后的 dict
+    """
+    if isinstance(raw, dict):
+        return dict(raw)
+    if isinstance(raw, str):
+        try:
+            import ast
+            parsed = ast.literal_eval(raw)
+        except Exception:
+            return {}
+        if isinstance(parsed, dict):
+            return parsed
+    return {}
+
+
 class LiteratureService:
     """统一文献服务。所有检索/阅读/入库操作通过此类。"""
 
@@ -282,7 +312,10 @@ class LiteratureService:
 
         # 2. 缓存命中
         if existing_note and not force:
-            read_status = existing_note.get("read_status", "unread")
+            # v7.3.6 修复：read_status / 正文位于 frontmatter / body 键内，
+            # 原实现取顶层键恒为默认值 → 已深读论文被误判为未读并重复派发深度阅读。
+            _note_fm = existing_note.get("frontmatter", {}) or {}
+            read_status = _note_fm.get("read_status", "unread")
             if read_status == READ_STATUS_DEEP_READ:
                 # 追加 proposal_id 到 used_by_proposals
                 if proposal_id:
@@ -291,7 +324,7 @@ class LiteratureService:
                     "arxiv_id": arxiv_id,
                     "read_status": read_status,
                     "note_path": str(wiki_path),
-                    "content": existing_note.get("content", ""),
+                    "content": existing_note.get("body", ""),
                     "cached": True,
                 }
 
@@ -421,7 +454,10 @@ class LiteratureService:
             return False
 
         # 2. 更新 used_by_proposals
-        meta = existing.get("meta", {})
+        # v7.3.6 修复：get_wiki_page 返回键为 "frontmatter"/"body"（非 "meta"/"content"），
+        # 原实现恒取空 dict → 回写时全部 frontmatter 丢失（created/source_raw/tags 等被重置为默认值），
+        # 且正文被清空。与 _save_wiki_paper_note v6.8.51 同源缺陷，此处一并修正。
+        meta = dict(existing.get("frontmatter", {}) or {})
         used_by = meta.get("used_by_proposals", [])
         if isinstance(used_by, str):
             used_by = [used_by]
@@ -432,9 +468,18 @@ class LiteratureService:
         # 3. 更新 citations
         if citation_location:
             citations = meta.get("proposals_citations", {})
-            if isinstance(citations, list):
-                citations = {}
+            # v7.3.6 修复：kb_text.build_frontmatter 对 dict 值一律
+            # str() 序列化（dict 落到 else 分支），proposals_citations 被写成
+            # 字符串 "{'pid': ['adversarial-review']}"；parse_frontmatter 不会
+            # 反解该字符串 → 取回仍是 str。旧实现只判 list 不判 str →
+            # citations.get(...) 抛 AttributeError: 'str' object has no
+            # attribute 'get' → lit_note 步骤整体失败（实测 11-03 19:55
+            # berry r2 content-lit_note attempts=3 终态失败）。
+            # 此处把 str 形态归一为 dict（用 ast.literal_eval，失败则重建）。
+            citations = _normalize_citations(citations)
             prop_cites = citations.get(proposal_id, [])
+            if not isinstance(prop_cites, list):
+                prop_cites = []
             if citation_location not in prop_cites:
                 prop_cites.append(citation_location)
             citations[proposal_id] = prop_cites
@@ -442,7 +487,7 @@ class LiteratureService:
 
         # 4. 回写
         meta["updated"] = now_utc()
-        content = existing.get("content", "")
+        content = existing.get("body", "")
         page = self.kw_build(
             title=meta.get("title", arxiv_id),
             wiki_type="papers",
