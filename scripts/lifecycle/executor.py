@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import difflib
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -2377,6 +2378,98 @@ def _run_manual_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict
     }
 
 
+# v7.3.32: 手册分节写入支撑（全部零 LLM、纯函数，可单测）。
+_MANUAL_SOFT_CAP = 60000
+_MANUAL_SECTION_CAP = 8000
+_MANUAL_HEAD_RE = re.compile(r"#{2,4} ")
+
+
+def _manual_toc(text: str) -> List[Dict[str, Any]]:
+    """解析手册目录：每节标题 + 行范围（1-based 含端点）+ 字符数。
+
+    v7.3.32: 阶段1 由「喂头部 4000 字符」改为「喂全量目录」——旧实现只让
+    planner 看到前 4000 字符，大册中后部小节（如 §4）对计划不可见。
+    """
+    lines = (text or "").split("\n")
+    heads = [i for i, l in enumerate(lines) if _MANUAL_HEAD_RE.match(l)]
+    toc: List[Dict[str, Any]] = []
+    for k, i in enumerate(heads):
+        end = heads[k + 1] if k + 1 < len(heads) else len(lines)
+        body = "\n".join(lines[i:end])
+        toc.append({
+            "title": lines[i].strip(),
+            "start": i + 1,
+            "end": end,
+            "chars": len(body),
+        })
+    return toc
+
+
+def _format_manual_toc(toc: List[Dict[str, Any]]) -> str:
+    """目录 → prompt 文本（标题 / 行范围 / 字符数）。"""
+    return "\n".join(
+        f"- L{t['start']}-L{t['end']}（{t['chars']} 字符）{t['title']}" for t in toc
+    )
+
+
+def _manual_section_slice(text: str, section: str) -> Optional[Dict[str, Any]]:
+    """按标题定位单节，返回 {start,end,body}（行号 1-based 含端点）；未命中 None。"""
+    if not section:
+        return None
+    lines = (text or "").split("\n")
+    idx = [i for i, l in enumerate(lines) if l.strip() == section.strip()]
+    if not idx:
+        # v7.3.32: 计划里的 section 常写成裸标题（"数据采集"），手册里是
+        # "### 数据采集"——按去掉 # 前缀后的标题再匹配一次
+        _target = re.sub(r"^#{2,4}\s*", "", section.strip())
+        idx = [
+            i for i, l in enumerate(lines)
+            if _MANUAL_HEAD_RE.match(l)
+            and re.sub(r"^#{2,4}\s*", "", l.strip()) == _target
+        ]
+    if not idx:
+        return None
+    i = idx[0]
+    end = len(lines)
+    for k in range(i + 1, len(lines)):
+        if _MANUAL_HEAD_RE.match(lines[k]):
+            end = k
+            break
+    return {"start": i + 1, "end": end, "body": "\n".join(lines[i:end])}
+
+
+def _manual_section_brief(body: str, cap: int = _MANUAL_SECTION_CAP) -> str:
+    """单节文本按上限裁剪：超限给首尾各半 + 省略提示（禁整册注入的兜底）。"""
+    if len(body) <= cap:
+        return body
+    half = cap // 2
+    return (
+        f"{body[:half]}\n\n…（本节约 {len(body)} 字符，中段已省略；"
+        f"只可在下述行范围内改写）…\n\n{body[-half:]}"
+    )
+
+
+def _manual_out_of_range(before: str, after: str, start: int, end: int) -> int:
+    """行级 diff：统计目标节 L{start}-L{end} 之外被改动的行数（近似口径）。
+
+    v7.3.32: 分节写入的可观测护栏——动作后比对前后全文，越界行数非零即
+    记入返回值（不自动回滚，避免误伤合法的跨节指针修正）。
+    """
+    b = (before or "").split("\n")
+    a = (after or "").split("\n")
+    lo, hi = start - 1, end  # 0-based，hi 为开区间
+    changed = 0
+    sm = difflib.SequenceMatcher(None, b, a, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            continue
+        if tag in ("replace", "delete"):
+            changed += sum(1 for i in range(i1, i2) if not (lo <= i < hi))
+        if tag in ("replace", "insert"):
+            changed += sum(1 for j in range(j1, j2) if not (lo <= j <= hi))
+    return changed
+
+
 def _manual_two_phase_update(
     self,
     proposal_id: str,
@@ -2425,9 +2518,9 @@ def _manual_two_phase_update(
     # "字符"与 60000 上限比较：中文手册 ~3 字节/字，houston 40475 字符被报成
     # 65054"字符"，每轮凭空多出一个 compress 动作（6 动作预算被挤占 1 个）。
     _manual_size = len(manual_text)
-    _MANUAL_SOFT_CAP = 60000
-    # 手册头部目录区（阶段1唯一需要读的册内内容）
-    _manual_head = manual_text[:4000]
+    # v7.3.32: 阶段1 注入全量目录（标题+行范围+字符数），替代旧「头部 4000 字符」
+    _toc = _manual_toc(manual_text)
+    _toc_text = _format_manual_toc(_toc)
 
     # v7.3.27: 手册写入侧接入口径表（与 critic 侧同源）——canonical 值 +
     # 全册禁用旧值命中（带行号）。此前手册是唯一不入口径校验的产品文档，
@@ -2457,12 +2550,17 @@ def _manual_two_phase_update(
         _mm_skill = ""
 
     # ============ 阶段1：更新计划（小输出、快会话） ============
+    # v7.3.32: 移除「超限必含 compress 整册压缩」口径——超限只提示按节瘦身，
+    # compress 仅用于该节内部跨节重复收口，禁止整册重写（用户裁决 2026-11-05）。
     _compress_req = ""
     if _manual_size > _MANUAL_SOFT_CAP:
         _compress_req = (
-            f"■ 压缩任务（当前手册 {_manual_size} 字符，超过 {_MANUAL_SOFT_CAP} 上限）：\n"
-            f"- actions 中必须包含至少一个 action=compress 的动作（目标全册 ≤40000 字符）。\n"
-            f"- 压缩定位只依据下方目录区与标题，不必通读全册。\n\n"
+            f"■ 体积提示（当前 {_manual_size} 字符 > {_MANUAL_SOFT_CAP} 上限）：\n"
+            f"- 计划按「单节瘦身」组织：只挑字符数最大的 1-2 个节各给一个 compress 动作，"
+            f"禁止产出整册重写的动作。\n"
+            f"- compress 仅用于该节内部的跨节重复收口（同一结论保留一处权威表述、"
+            f"其余改为指回章节），目标单节 ≤ 原节 70%；数值、判据条目、协议步骤、"
+            f"[[链接]] 与失效模式条数一条不得减少。\n\n"
         )
 
     plan_prompt = (
@@ -2470,7 +2568,8 @@ def _manual_two_phase_update(
         f"【手册现状】\n"
         f"- 路径：{manual_path}\n"
         f"- 体积：{_manual_size} 字符\n"
-        f"- 目录区（头部节选）：\n{_manual_head or '（手册尚不存在，首轮创建）'}\n\n"
+        f"- 目录（共 {len(_toc)} 节，标题 / 行范围 / 字符数）：\n"
+        f"{_toc_text or '（手册尚不存在，首轮创建）'}\n\n"
         f"【本轮方案内容（研究方案节选）】\n{method_source}\n\n"
         f"{_params_block}"
         f"{_manual_hits_block}"
@@ -2524,7 +2623,8 @@ def _manual_two_phase_update(
                 "plan_path": str(plan_path), "applied": 0, "skipped_reason": "empty_plan"}
 
     # ============ 阶段2：逐节执行（每动作独立小会话） ============
-    applied, failed_actions = 0, []
+    applied, failed_actions, out_of_range_total = 0, [], 0
+    _live_text = manual_text
     for a in actions[:max_actions]:
         act = str(a.get("action", "revise"))
         section = str(a.get("section", "")).strip()
@@ -2545,9 +2645,28 @@ def _manual_two_phase_update(
             "add": f"新增小节「{section}」：{detail}",
         }.get(act, f"处理小节「{section}」：{detail}")
 
+        # v7.3.32: 分节写入——注入目标节行范围与原文，明令只替换该范围
+        _sl = _manual_section_slice(_live_text, section)
+        if _sl:
+            _range_line = (
+                f"- 目标节行范围：L{_sl['start']}–L{_sl['end']}"
+                f"（{len(_sl['body'])} 字符）\n"
+            )
+            _body_block = (
+                f"【目标节现状（原文，仅此节）】\n{_manual_section_brief(_sl['body'])}\n\n"
+                f"【写入边界（强制）】\n"
+                f"- 只允许替换 L{_sl['start']}–L{_sl['end']} 这一节的内容；"
+                f"该范围以外的任何行必须原样保留。\n"
+                f"- 禁止整册重写、禁止重新排版全册、禁止改动其它小节。\n"
+                f"- 若需修正其它节的指针，改写为在本节内指回该节（不改对方正文）。\n\n"
+            )
+        else:
+            _range_line = f"- 目标节尚不存在（{act}）：追加到主题最相近小节之后\n"
+            _body_block = ""
+
         exec_prompt = (
             f"请对方法学手册执行一个小节级更新（只处理下述一个小节，不动其它部分）。\n\n"
-            f"手册路径：{manual_path}\n\n"
+            f"手册路径：{manual_path}\n{_range_line}\n"
             f"【任务】\n{_act_desc}\n"
             f"{_src_line}"
             f"\n【执行纪律】\n"
@@ -2557,7 +2676,10 @@ def _manual_two_phase_update(
             f"4. 方法细节含：算法/实验步骤、关键参数（带单位）、验证方式、风险与替代方案\n"
             f"5. KB 引用落地（v7.3.3）：本节取材自知识库方法页/论文方法卡的参数与细节，"
             f"须以 [[methods/<slug>]] / [[papers/<slug>]] 节点标注来源（slug 与素材包一致）——"
-            f"这是手册溯源闭环（八要素⑧）的机器可校验形态\n\n"
+            f"这是手册溯源闭环（八要素⑧）的机器可校验形态\n"
+            f"6. 瘦身不得减项（v7.3.32）：压缩时数值/单位、判据条目、协议步骤、[[链接]]、"
+            f"失效模式条数一律不得减少；删掉的叙述须在本节内保留权威表述并指回章节\n\n"
+            f"{_body_block}"
             f"{_mm_skill}\n"
             f"{_params_block}"
             f"{_manual_hits_block}"
@@ -2569,6 +2691,23 @@ def _manual_two_phase_update(
         exec_result = self._run_hermes("writer", exec_prompt, timeout=_exec_timeout)
         if exec_result.get("success"):
             applied += 1
+            # v7.3.32: 动作后行级 diff——越界改动计数（不自动回滚）
+            try:
+                _after_text = manual_path.read_text(encoding="utf-8") if manual_path.exists() else ""
+                if _sl and _after_text:
+                    _oor = _manual_out_of_range(
+                        _live_text, _after_text, _sl["start"], _sl["end"]
+                    )
+                    out_of_range_total += _oor
+                    if _oor and _log:
+                        _log.warning(
+                            f"[{proposal_id}] method-manual 动作越界改动 "
+                            f"{_oor} 行（{act}:{section[:30]}，"
+                            f"目标 L{_sl['start']}-L{_sl['end']}）"
+                        )
+                _live_text = _after_text or _live_text
+            except Exception:
+                pass
         else:
             failed_actions.append(f"{act}:{section}")
             if _log:
@@ -2620,7 +2759,8 @@ def _manual_two_phase_update(
         remaining_stale = 0
     return {"success": True, "manual_path": str(manual_path),
             "plan_path": str(plan_path), "applied": applied,
-            "remaining_stale": remaining_stale}
+            "remaining_stale": remaining_stale,
+            "out_of_range": out_of_range_total}
 
 
 def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, Any]:

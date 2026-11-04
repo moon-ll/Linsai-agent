@@ -236,23 +236,29 @@ class MethodManualTwoPhaseTests(TestSuite):
         self.assert_true("阶段2" in str(result.get("error", "")), f"错误应带阶段2标记: {result}")
 
     def test_overcap_manual_requires_compress(self):
-        """场景8: 手册超 60KB → 阶段1 prompt 含压缩任务要求。"""
+        """场景8: 手册超 60K 字符 → 阶段1 只提示按节瘦身，不再强制整册压缩。"""
         self._make_manual(size=70000)
         self._patch_hermes()
         self.lc._run_update_method_manual_step(self.pid, {"round": 1})
         first_prompt = self.calls[0]["prompt"]
         self.assert_true(
-            "压缩任务" in first_prompt and "compress" in first_prompt,
-            "超上限手册的阶段1 prompt 应含压缩要求",
+            "体积提示" in first_prompt and "单节瘦身" in first_prompt,
+            "超上限手册的阶段1 prompt 应含按节瘦身提示",
         )
-        # 未超上限时不应含压缩要求
+        # v7.3.32: 整册压缩口径已移除——不得再要求"必须包含 compress"
+        self.assert_true(
+            "必须包含至少一个 action=compress" not in first_prompt
+            and "整册重写" in first_prompt,
+            "阶段1 不应强制整册压缩动作",
+        )
+        # 未超上限时不应含体积提示
         self.calls.clear()
         self._make_manual(size=1000)
         self._patch_hermes()
         self.lc._run_update_method_manual_step(self.pid, {"round": 1})
         self.assert_true(
-            "压缩任务" not in self.calls[0]["prompt"],
-            "未超上限手册不应触发压缩要求",
+            "体积提示" not in self.calls[0]["prompt"],
+            "未超上限手册不应触发体积提示",
         )
 
     def test_plan_file_written(self):
@@ -321,16 +327,16 @@ class MethodManualTwoPhaseTests(TestSuite):
             )
 
     def test_compress_cap_uses_chars(self):
-        """场景12（v7.3.27）: 压缩阈值按字符数而非 UTF-8 字节——3 万中文字
-        （约 9 万字节）不应触发压缩；7 万字符可以。"""
+        """场景12（v7.3.27）: 体积阈值按字符数而非 UTF-8 字节——3 万中文字
+        （约 9 万字节）不应触发体积提示；7 万字符可以。"""
         manual = self.prop_dir / "03_method" / "method-manual.md"
         manual.parent.mkdir(parents=True, exist_ok=True)
         manual.write_text("# 方法学手册\n\n" + "研" * 30000, encoding="utf-8")
         self._patch_hermes()
         self.lc._run_update_method_manual_step(self.pid, {"round": 1})
         self.assert_true(
-            "压缩任务" not in self.calls[0]["prompt"],
-            "3 万中文字（9 万字节）不应触发压缩",
+            "体积提示" not in self.calls[0]["prompt"],
+            "3 万中文字（9 万字节）不应触发体积提示",
         )
         # 恢复 7 万字符场景
         self.calls.clear()
@@ -338,8 +344,8 @@ class MethodManualTwoPhaseTests(TestSuite):
         self._patch_hermes()
         self.lc._run_update_method_manual_step(self.pid, {"round": 1})
         self.assert_true(
-            "压缩任务" in self.calls[0]["prompt"],
-            "7 万字符应触发压缩",
+            "体积提示" in self.calls[0]["prompt"],
+            "7 万字符应触发体积提示",
         )
 
     def test_full_scheme_injected(self):
@@ -358,6 +364,74 @@ class MethodManualTwoPhaseTests(TestSuite):
             "方案 8000 字符之后的判据应进入计划 prompt",
         )
 
+    def test_toc_injected_in_plan_prompt(self):
+        """场景14（v7.3.32）: 阶段1 注入全量目录（标题+行范围+字符数）。"""
+        manual = self.prop_dir / "03_method" / "method-manual.md"
+        manual.parent.mkdir(parents=True, exist_ok=True)
+        manual.write_text(
+            "# 方法学手册\n\n"
+            "### 2.3 反常电流\n\n" + "甲" * 300 + "\n\n"
+            "### 2.4 缺陷耦合\n\n" + "乙" * 300 + "\n\n"
+            "### 4.1 平台基线\n\n" + "丙" * 1200 + "\n",
+            encoding="utf-8",
+        )
+        self._patch_hermes()
+        self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        prompt = self.calls[0]["prompt"]
+        self.assert_true("目录（共 3 节" in prompt, "阶段1 应注入全量目录")
+        self.assert_true("L" in prompt and "字符）" in prompt, "目录应含行范围与字符数")
+        for h in ("### 2.3 反常电流", "### 2.4 缺陷耦合", "### 4.1 平台基线"):
+            self.assert_true(h in prompt, f"目录应含小节标题 {h}")
+        self.assert_true("头部节选" not in prompt, "不应再只喂头部节选")
+
+    def test_section_range_injected_in_exec_prompt(self):
+        """场景15（v7.3.32）: 阶段2 注入目标节行范围与原文，强制单节边界。"""
+        manual = self.prop_dir / "03_method" / "method-manual.md"
+        manual.parent.mkdir(parents=True, exist_ok=True)
+        manual.write_text(
+            "# 方法学手册\n\n"
+            "### 泵浦探测序列\n\n" + "甲" * 200 + "\n\n"
+            "### 数据采集\n\n" + "乙" * 200 + "\n\n"
+            "### 理论模型对比\n\n" + "丙" * 200 + "\n\n"
+            "### 样品制备\n\n" + "丁" * 200 + "\n",
+            encoding="utf-8",
+        )
+        self._patch_hermes()
+        self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        prompts = [c["prompt"] for c in self.calls[1:]]
+        self.assert_true(prompts, "应有阶段2执行调用")
+        for p in prompts:
+            self.assert_true("目标节行范围" in p, "执行 prompt 应含行范围")
+            self.assert_true("写入边界（强制）" in p, "执行 prompt 应含写入边界")
+            self.assert_true("禁止整册重写" in p, "执行 prompt 应禁止整册重写")
+
+    def test_out_of_range_detected(self):
+        """场景16（v7.3.32）: 行级 diff 能识别目标节之外的改动。"""
+        executor_mod = importlib.import_module("lifecycle.executor")
+        before = "l1\nl2\nl3\nl4\nl5\nl6"
+        after_in = "l1\nl2\nX3\nl4\nl5\nl6"
+        after_out = "Y1\nl2\nl3\nl4\nl5\nl6"
+        self.assert_eq(
+            executor_mod._manual_out_of_range(before, after_in, 3, 4), 0,
+            "节内改动不应计为越界",
+        )
+        self.assert_true(
+            executor_mod._manual_out_of_range(before, after_out, 3, 4) > 0,
+            "节外改动应计为越界",
+        )
+
+    def test_section_brief_truncates(self):
+        """场景17（v7.3.32）: 单节超 8000 字符时只给首尾各半并标注省略。"""
+        executor_mod = importlib.import_module("lifecycle.executor")
+        body = "头" * 5000 + "尾" * 5000
+        brief = executor_mod._manual_section_brief(body, cap=8000)
+        self.assert_true(len(brief) < len(body), "超限单节应被裁剪")
+        self.assert_true("中段已省略" in brief, "裁剪结果应标注省略")
+        self.assert_true(brief.startswith("头"), "应保留节首")
+        self.assert_true(brief.endswith("尾"), "应保留节尾")
+        short = executor_mod._manual_section_brief("短节", cap=8000)
+        self.assert_eq(short, "短节", "未超限小节应原样返回")
+
     def run_tests(self):
         self.test_two_phase_call_sequence()
         self.test_timeouts_reduced()
@@ -372,6 +446,10 @@ class MethodManualTwoPhaseTests(TestSuite):
         self.test_params_stale_hits_injected()
         self.test_compress_cap_uses_chars()
         self.test_full_scheme_injected()
+        self.test_toc_injected_in_plan_prompt()
+        self.test_section_range_injected_in_exec_prompt()
+        self.test_out_of_range_detected()
+        self.test_section_brief_truncates()
 
 
 if __name__ == "__main__":
