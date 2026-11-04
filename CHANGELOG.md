@@ -1,5 +1,13 @@
 # 变更记录
 
+## v7.3.14 - 2026-11-04 ZCode 每日治理：基准门修复（六模块断言过期）
+
+- review_dossier 自检的 passed_modules 断言随 len(SECTION_ORDER) 自适应
+  ——v7.3.0 新增第六评审模块（method_manual）后硬编码 5 过期，属测试
+  漂移非语义回归；昨日基准门红的根因，今日修复后门恢复绿。
+- 遗留工单（明日）：引擎通道裁决落地处补判据校准采样——11-02 用户批量
+  退回 8 课题走引擎亲审通道，8 个校准样本未入账（audit 仍 0/5）。
+
 ## v7.3.13 - 2026-11-04 健康检查 v79 轮：BUG-38 修复补落库 + BUG-39 去点命名代补全 + 版本回退守门
 
 - **🔴 BUG-38 修复补落库（v78 轮定位的修复此前只落工作区，从未进入任何 commit）**：`git log --all -S"_wiki_paper_candidates" -- scripts/literature_service.py` 返回**空**——v78 轮（04h）报告声称「已修复落库 v7.3.12」并写入 CHANGELOG v7.3.12 条目，但**代码从未提交**；CHANGELOG 条目被 commit `58633c9d`（v7.2.98 评审团批次）夹带落库，与 v7.3.12 的实际代码状态不符。本轮补提交 `scripts/literature_service.py` + `scripts/tests/test_literature_service.py`（+348 行），使 BUG-38 修复真正进入版本历史。

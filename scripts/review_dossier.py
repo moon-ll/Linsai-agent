@@ -900,7 +900,8 @@ def _self_check() -> None:
     ]
     pre = compute_pre_review(live)
     assert pre["verdict"] == VERDICT_APPROVE, pre
-    assert pre["metrics"]["passed_modules"] == 5
+    # v7.3.14: 断言随模块数自适应（v7.3.0 六模块后硬编码 5 过期，测试漂移）
+    assert pre["metrics"]["passed_modules"] == len(SECTION_ORDER)
     assert pre["metrics"]["live_high"] == 0
 
     # 1b. 活口径高危 1-2 → attention（不再被陈账判 reject）
