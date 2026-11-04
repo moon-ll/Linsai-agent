@@ -134,10 +134,23 @@ def parse_frontmatter(text: str) -> Tuple[Dict[str, Any], str]:
         # 被类型推断成 int，消费方 kb_health_weekend._detect_duplicate_concepts
         # 的 `page.get("title","").lower()` 直接抛 AttributeError，整条周末
         # 反思链（kb_merge_duplicates → calibration → link_deep_review →
-        # taxonomy_apply）全部崩溃。仅对 title 字段收窄类型，其余数值字段
-        # （latest_round / settled_count 等）保持原推断不变。
-        if "title" in meta and not isinstance(meta["title"], str):
-            meta["title"] = str(meta["title"])
+        # taxonomy_apply）全部崩溃。
+        # v7.3.1 边界修复：同类“字符串语义字段”统一在解析边界收窄为 str
+        # （标量字段 title/name/source_raw/summary；列表字段 aliases/related/
+        # tags 逐元素收窄），避免 int 值流到任何 `.lower()` / 文本比较消费方。
+        # 数字类型推断只保留给显式数值键（latest_round / settled_count /
+        # confidence / year / round / score / version 等）。
+        for _str_key in ("title", "name", "source_raw", "summary"):
+            if _str_key in meta and not isinstance(meta[_str_key], str):
+                meta[_str_key] = str(meta[_str_key])
+        for _list_key in ("aliases", "related", "tags"):
+            _val = meta.get(_list_key)
+            if _val is None:
+                continue
+            if isinstance(_val, list):
+                meta[_list_key] = [str(_item) for _item in _val]
+            elif not isinstance(_val, str):
+                meta[_list_key] = str(_val)
     return meta, body
 
 

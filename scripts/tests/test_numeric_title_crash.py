@@ -106,6 +106,34 @@ class NumericTitleCrashTests(TestSuite):
                 isinstance(fm5.get("confidence"), float),
                 "confidence 应保持 float 推断")
 
+            # ---------- 3b. v7.3.1 边界：全部字符串语义键强制 str ----------
+            fm5b, _ = parse_frontmatter(
+                "---\nname: 42\nsource_raw: 2024\nsummary: 7\n"
+                "aliases: [46, ok]\nrelated: [123, wiki]\ntags: [2024, hhg]\n"
+                "---\n正文")
+            for _k in ("name", "source_raw", "summary"):
+                self.assert_true(
+                    isinstance(fm5b.get(_k), str),
+                    f"{_k} 应被收窄为 str（字符串语义键）")
+                self.assert_eq(fm5b.get(_k), str({"name": 42, "source_raw": 2024, "summary": 7}[_k]),
+                               f"{_k} 数值内容应保留为字符串")
+            for _k in ("aliases", "related", "tags"):
+                self.assert_true(
+                    isinstance(fm5b.get(_k), list)
+                    and all(isinstance(_x, str) for _x in fm5b.get(_k)),
+                    f"{_k} 列表元素应全部收窄为 str")
+            self.assert_eq(fm5b.get("aliases"), ["46", "ok"], "aliases 元素收窄")
+            self.assert_eq(fm5b.get("related"), ["123", "wiki"], "related 元素收窄")
+            self.assert_eq(fm5b.get("tags"), ["2024", "hhg"], "tags 元素收窄")
+
+            # ---------- 3c. 反向对照：显式数值键仍为数值 ----------
+            fm5c, _ = parse_frontmatter(
+                "---\nyear: 2024\nround: 7\nscore: 0.85\nversion: 3\n---\n正文")
+            self.assert_true(isinstance(fm5c.get("year"), int), "year 应保持 int")
+            self.assert_true(isinstance(fm5c.get("round"), int), "round 应保持 int")
+            self.assert_true(isinstance(fm5c.get("score"), float), "score 应保持 float")
+            self.assert_true(isinstance(fm5c.get("version"), int), "version 应保持 int")
+
             # ---------- 4. 往返：build → parse 后 title 仍是 str ----------
             # build_frontmatter 自带 --- 分隔符，直接拼正文
             fm6, _ = parse_frontmatter(

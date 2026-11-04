@@ -1,5 +1,12 @@
 # 变更记录
 
+## v7.3.16 - 2026-11-04 parse_frontmatter 字符串语义键边界收窄
+
+- **缺陷类**：frontmatter 类型推断把纯数字值一律转 int/float，字符串语义键（title/name/source_raw/summary/aliases/related/tags）随之变成 int，任一消费方调 `.lower()` / 文本比较即抛 `'int' object has no attribute 'lower'`（v7.2.45 只在 title 单点修补，同类键仍有复发面）。
+- **修复**：`kb_text.parse_frontmatter` 在解析边界统一收窄——标量键 `title` / `name` / `source_raw` / `summary` 强制 `str`；列表键 `aliases` / `related` / `tags` 逐元素 `str`；数值推断只保留给显式数值键（latest_round / settled_count / confidence / year / round / score / version 等），反向对照断言其类型不变。
+- **测试**：`test_numeric_title_crash` 扩至 3b/3c 两段——全部字符串语义键类型断言 + 显式数值键反向对照；`test_kb_merger_dedup` 28/28；`py_compile` 通过。
+- P1/P2（taxonomy/alias 守卫、纯数字概念拒绝）本轮不动，留待下一轮。
+
 ## v7.3.15 - 2026-11-04 激活裁决执行 + panel 通道手册门补缺 + 预演反哺
 
 - **激活裁决（用户「按建议推进」）**：phonon-hhg 与 chiral-hhg 激活进入 optimizing（各 27 job 含手册链，微调度器接管）；vortex-oam 保留 drafts（前置条件=设备能力确认，仅用户可答，已在尽调卡留痕）。phonon 激活前置闭环：**ZnO 2026 锚点核验**——原引 Zhang & Hong 2026 三源检索无法定位（疑与 Zhang-Wang-Hu APL 2023 混淆），撤销并替换为已核验全文锚点 arXiv:2603.09156（Li et al.，TDDFT+经典核运动，偶谐波感知相干声子）+ Hollinger EPJ 2019 + PNAS 2204219119；相应 KB 论文页降级标注。
