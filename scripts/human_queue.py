@@ -10,6 +10,8 @@
   - 评审团请求（panel_request，v6.10.14）/ 策略（strategy，v6.9.58）
     / 簇裁决（cluster_stale，v6.10.7）
   - 输入端熔断（input_broken，v7.2.55——补齐 monitor 告警的队列来源）
+  - 配额/重评门复核（quota_review，v7.3.28——持久源
+    memory/config/quota-reviews.json，不随快照重写丢失）
 
 用法：
     python3 scripts/human_queue.py            # 聚合并打印
@@ -44,6 +46,14 @@ HUMAN_QUEUE_PATH = MEMORY_DIR / "human-queue.json"
 
 WEEKEND_INPUT_DIR = MEMORY_DIR / "weekend-input"
 """输入端周末产物目录（input_broken 检测数据源，测试可注入覆盖）。"""
+
+QUOTA_REVIEWS_PATH = MEMORY_DIR / "config" / "quota-reviews.json"
+"""配额/重评门复核待办持久源（v7.3.28）。
+
+与 human-queue.json 派生快照的本质区别：本文件是人工登记的**真相源**，
+聚合器每次重写快照都从这里重新读取，因此条目不会因整文件覆盖而丢失。
+结构：{"items": [{id, title, criteria, decided_basis, due_date, status, notes}]}。
+status 取 pending / done / skipped，仅 pending 入队。"""
 
 ESCALATE_AFTER_H = 72.0
 """催办阈值：等待超过 72 小时标记 escalate，由 monitor 飞书通知。"""
@@ -234,6 +244,9 @@ def collect_human_queue(
     # 连续 13 轮健康检查「建议写入队列」因无派生路径而永不落地。
     items.extend(_pending_input_broken(now))
 
+    # v7.3.28 第八类：配额/重评门复核——持久源读取（非派生），聚合重写不丢
+    items.extend(_pending_quota_reviews(now))
+
     # v7.2.55: escalate 统一在全部类型并入后计算（此前 strategy /
     # cluster_stale 项缺少 escalate 键，CLI 打印 KeyError、催办链漏判）
     for item in items:
@@ -263,6 +276,7 @@ def collect_human_queue(
             "panel_request": sum(1 for i in items if i["type"] == "panel_request"),
             "outline_review": sum(1 for i in items if i["type"] == "outline_review"),
             "input_broken": sum(1 for i in items if i["type"] == "input_broken"),
+            "quota_review": sum(1 for i in items if i["type"] == "quota_review"),
             "escalated": len(escalated),
         },
     }
@@ -313,6 +327,56 @@ def _ideas_stem_to_iso(stem: str) -> Optional[str]:
     """ideas-YYYY-MM-DD → YYYY-MM-DDT00:00:00Z（等待时长起算锚点）。"""
     m = re.match(r"^ideas-(\d{4}-\d{2}-\d{2})$", stem)
     return f"{m.group(1)}T00:00:00Z" if m else None
+
+
+def _pending_quota_reviews(now: datetime) -> List[Dict[str, Any]]:
+    """v7.3.28: 配额/重评门复核事项入队（持久源 config/quota-reviews.json）。
+
+    只处理 status == "pending" 的条目；done / skipped 视为已裁决，自动退出
+    队列（无需人工改快照，改持久源即生效）。
+
+    waiting_hours 语义（以到期日 due_date 为可行动起算点）：
+      · 到期前恒为 0——未到点不计等待，按既有 escalate 口径不催办；
+      · 到期后为「超期小时数」，≥ ESCALATE_AFTER_H（72h）才催办。
+    另给 due_in_hours（正数=距到期还剩小时数，0=已到期）供展示。
+    """
+    items: List[Dict[str, Any]] = []
+    try:
+        data = load_json(QUOTA_REVIEWS_PATH, default={})
+    except Exception as exc:  # noqa: BLE001 —— 队列聚合不因单源失败而断
+        if _log:
+            _log.warning("配额复核持久源读取失败: %s", exc)
+        return items
+    entries = data.get("items") if isinstance(data, dict) else None
+    if not isinstance(entries, list):
+        return items
+
+    for e in entries:
+        if not isinstance(e, dict) or e.get("status", "pending") != "pending":
+            continue
+        qid = str(e.get("id") or e.get("title") or "").strip()
+        if not qid:
+            continue
+        due = e.get("due_date")
+        overdue = _hours_since(due, now)
+        waiting = 0.0 if overdue is None else max(0.0, overdue)
+        items.append({
+            "type": "quota_review",
+            "proposal_id": f"global:quota_review:{qid}",
+            "quota_review_id": qid,
+            "title": e.get("title", qid),
+            "criteria": e.get("criteria") or [],
+            "decided_basis": e.get("decided_basis", ""),
+            "due_date": due,
+            "status": "pending",
+            "waiting_hours": waiting,
+            "overdue_hours": None if overdue is None else max(0.0, overdue),
+            "due_in_hours": None if overdue is None else round(max(0.0, -overdue), 1),
+            "suggested_action": "到期日逐条核对 criteria，满足才改配置值，否则维持现状",
+            "notes": e.get("notes", ""),
+        })
+    return items
+
 
 
 def _pending_cluster_reviews(now: datetime) -> List[Dict[str, Any]]:
@@ -556,13 +620,18 @@ def main() -> None:
     s = result["summary"]
     print(
         f"待人工事项 {s['total']} 项：验收 {s['review']} / 激活 {s['activate']} / "
-        f"负反馈 {s['negative_feedback']}；催办 {s['escalated']} 项"
+        f"负反馈 {s['negative_feedback']} / 配额复核 {s.get('quota_review', 0)}；"
+        f"催办 {s['escalated']} 项"
     )
     for item in result["items"]:
         wait = item.get("waiting_hours")
-        wait_s = f"{wait:.0f}h" if wait is not None else "?"
+        due_in = item.get("due_in_hours")
+        if item["type"] == "quota_review" and due_in is not None and due_in > 0:
+            wait_s = f"距到期 {due_in:.0f}h"
+        else:
+            wait_s = f"等待 {wait:.0f}h" if wait is not None else "等待 ?"
         flag = " ⚠ 催办" if item["escalate"] else ""
-        print(f"  [{item['type']}] {item['title'][:30]} · 等待 {wait_s} · {item['suggested_action']}{flag}")
+        print(f"  [{item['type']}] {item['title'][:30]} · {wait_s} · {item['suggested_action']}{flag}")
 
 
 if __name__ == "__main__":

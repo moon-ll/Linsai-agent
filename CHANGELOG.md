@@ -1,5 +1,13 @@
 # 变更记录
 
+## v7.3.28 - 2026-11-05 人工队列新增 quota_review 持久源
+
+- **背景**：11-09 配额复核（`NEW_WEEKLY_QUOTA` 2→3）需进人工队列，但 `human_queue.py` 既有 9 类来源全是**派生聚合**——`memory/human-queue.json` 由 `run_human_queue()` 整文件重写，手工写入即幽灵（实测写入后跑一次 CLI 即从 3 项回到 2 项，且控制台走实时 `collect_human_queue()` 不读快照）。
+- **新增类型 `quota_review` + 持久源 `memory/config/quota-reviews.json`**：结构 `{"items":[{id, title, criteria, decided_basis, due_date, status, notes}]}`，仅 `status=pending` 入队（done / skipped 自动退队）；`_pending_quota_reviews()` 在 `collect_human_queue()` 内读取真相源，整文件重写不会丢。
+- **`waiting_hours` 语义**：以 `due_date` 为可行动起算点——到期前恒为 0（不催办），到期后为超期小时数，沿用 `ESCALATE_AFTER_H=72` 口径（超期 ≥72h 催办）；另给 `due_in_hours`（距到期剩余小时，已到期归 0）。CLI 汇总行新增「配额复核 N」，该类条目打印「距到期 Xh」。
+- **单测**：`scripts/tests/test_human_queue_quota.py` 四段（写入持久源 → 聚合入队与计数 → 两次 `run_human_queue()` 幂等不丢 → 到期催办 0/30h/100h 判定 + `status=done` 退队 + 无到期日不催办），**28/28**。
+- **数据**：`memory/config/quota-reviews.json` 登记 `quota_review_1109`（due `2026-11-09`，pending）；快照中的手工幽灵 `global:strategy:quota_review_1109` 已被聚合重写清除（只读审计：快照条目 2 条全部可复现、幽灵 **0** 条）。
+
 ## v7.3.27 - 2026-11-05 补非 0 起始索引回归用例
 
 - 补 2 条回归用例，堵住 v7.3.26 修复的「组内索引非 0 起始」分支：

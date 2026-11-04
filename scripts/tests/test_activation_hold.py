@@ -13,7 +13,7 @@
     3. summary 分别计数 activate / activate_hold，escalated 只含后者
     4. hold 项携带裁决理由与两项重评门条件
 
-注意：不读真实生命周期文件，proposals 注入；三类磁盘派生来源打空桩。
+注意：不读真实生命周期文件，proposals 注入；四类磁盘派生来源打空桩。
 """
 
 import sys
@@ -36,6 +36,8 @@ class ActivationHoldTests(TestSuite):
             "_pending_strategy_suggestions",
             "_pending_cluster_reviews",
             "_pending_input_broken",
+            # v7.3.28: quota_review 持久源同样读生产文件，测试须打桩隔离
+            "_pending_quota_reviews",
         ):
             self._orig[fn_name] = getattr(human_queue, fn_name)
             setattr(human_queue, fn_name, lambda now, *a, **k: [])
