@@ -499,6 +499,293 @@ class LiteratureServiceParserTests(TestSuite):
         self.assert_eq(norm(["a"]), {}, "list 归为空 dict")
         self.assert_eq(norm(123), {}, "其它类型归为空 dict")
 
+    def _test_normalize_citations_shapes(self):
+        """v7.3.6 单元：_normalize_citations 对各形态的归一行为。"""
+        norm = self.lit_svc_mod._normalize_citations
+        self.assert_eq(norm({"a": ["x"]}), {"a": ["x"]}, "dict 原样返回")
+        self.assert_eq(norm("{'a': ['x']}"), {"a": ["x"]}, "str 经 literal_eval 还原")
+        self.assert_eq(norm("not a dict"), {}, "不可解析的 str 归为空 dict")
+        self.assert_eq(norm(None), {}, "None 归为空 dict")
+        self.assert_eq(norm(["a"]), {}, "list 归为空 dict")
+        self.assert_eq(norm(123), {}, "其它类型归为空 dict")
+
+    def _test_wiki_paper_candidates_naming_generations(self):
+        """v7.3.12（BUG-38）单元：_wiki_paper_candidates 覆盖多代命名。
+
+        wiki/papers/ 实际存在 4 代命名并存（裸 id 代 / 下划线 slug 代 /
+        点号 slug 代 / 裸 id+slug 代）。旧实现只认裸 id 代 → 下划线 slug 代
+        的论文判「页面不存在」。
+        """
+        import kb_wiki
+
+        tmp_kb = self.tmp_root / "knowledge_cand"
+        wiki_papers = tmp_kb / "wiki" / "papers"
+        wiki_papers.mkdir(parents=True, exist_ok=True)
+        for name in [
+            "2407.15253.md",
+            "2024-2407_15253-keldysh-tuning.md",
+            "2024-2407.15253-dot-variant.md",
+            "2503.11432-attosecond-review.md",
+        ]:
+            (wiki_papers / name).write_text(
+                f'---\ntitle: "{name}"\ntype: "papers"\n---\n\n正文\n',
+                encoding="utf-8",
+            )
+
+        old_kd = kb_wiki.KNOWLEDGE_DIR
+        old_wd = kb_wiki.WIKI_DIR
+        old_wpc = self.lit_svc_mod.WIKI_PAPERS_DIR
+        try:
+            kb_wiki.KNOWLEDGE_DIR = tmp_kb
+            kb_wiki.WIKI_DIR = tmp_kb / "wiki"
+            self.lit_svc_mod.WIKI_PAPERS_DIR = wiki_papers
+
+            cands = self.lit_svc_mod._wiki_paper_candidates("2407.15253")
+            names = [p.name for p in cands]
+            self.assert_true("2407.15253.md" in names,
+                             f"裸 id 代应命中（实际 {names}）")
+            self.assert_true("2024-2407_15253-keldysh-tuning.md" in names,
+                             f"下划线 slug 代应命中（实际 {names}）")
+            self.assert_true("2024-2407.15253-dot-variant.md" in names,
+                             f"点号 slug 代应命中（实际 {names}）")
+            self.assert_eq(names[0], "2407.15253.md",
+                           "裸 id 代应排首位（link_to_proposal 的写回目标）")
+
+            cands2 = self.lit_svc_mod._wiki_paper_candidates("2503.11432")
+            self.assert_true(
+                "2503.11432-attosecond-review.md" in [p.name for p in cands2],
+                f"裸 id+slug 代应命中（实际 {[p.name for p in cands2]}）",
+            )
+
+            # 不存在的 id → 空列表
+            self.assert_eq(self.lit_svc_mod._wiki_paper_candidates("9999.99999"), [],
+                           "不存在的 id 应返回空列表")
+        finally:
+            kb_wiki.KNOWLEDGE_DIR = old_kd
+            kb_wiki.WIKI_DIR = old_wd
+            self.lit_svc_mod.WIKI_PAPERS_DIR = old_wpc
+
+    def _test_link_to_proposal_finds_underscore_slug_page(self):
+        """v7.3.12（BUG-38）回归：论文页仅以下划线 slug 代命名时须能关联。
+
+        触发场景（11-04 02:46 生产实证）：houston r2 lit_note 批量关联 34 篇，
+        其中 5 篇（2503.02469 / 2402.15375 / 2411.06509 / 2503.14360 /
+        1502.07183）在 KB 中确实存在（仅下划线 slug 代），却全部报
+        「论文 wiki 页面不存在」→ link_to_proposal 返回 False →
+        used_by_proposals / proposals_citations 永不落盘，论文与课题的
+        引用关系在知识库中断链。
+
+        旧实现只查 `WIKI_PAPERS_DIR / f"{arxiv_id}.md"`，命中不了 slug 代。
+        """
+        import kb_wiki
+        from kb_text import parse_frontmatter
+
+        tmp_kb = self.tmp_root / "knowledge_bug38"
+        wiki_papers = tmp_kb / "wiki" / "papers"
+        wiki_papers.mkdir(parents=True, exist_ok=True)
+        slug_page = wiki_papers / "2025-2503_02469-theory-of-photocurrent.md"
+        slug_page.write_text(
+            '---\ntitle: "Theory of Photocurrent and HHG"\ntype: "papers"\n'
+            'created: "2026-08-29T05:09:27Z"\nupdated: "2026-08-29T05:09:27Z"\n'
+            'tags: ["literature"]\nsource_raw: "2025-2503.02469-theory.md"\n'
+            'growth_stage: "mature"\nconfidence: 0.8\n'
+            'used_by_proposals: ["general-moire-strong-field-probe-20260726"]\n'
+            'arxiv_id: "2503.02469"\n---\n\n# 林赛的理解\n\n这是一段实质的深读笔记正文。\n',
+            encoding="utf-8",
+        )
+
+        old_kd = kb_wiki.KNOWLEDGE_DIR
+        old_wd = kb_wiki.WIKI_DIR
+        old_wpc = self.lit_svc_mod.WIKI_PAPERS_DIR
+        try:
+            kb_wiki.KNOWLEDGE_DIR = tmp_kb
+            kb_wiki.WIKI_DIR = tmp_kb / "wiki"
+            self.lit_svc_mod.WIKI_PAPERS_DIR = wiki_papers
+
+            ok = self.svc.link_to_proposal(
+                "2503.02469", "general-houston-kronig-penney-landau-zener-20261004",
+                citation_location="adversarial-review",
+            )
+            self.assert_true(ok, "下划线 slug 代论文页应能关联成功")
+
+            fm, body = parse_frontmatter(slug_page.read_text(encoding="utf-8"))
+            used_by = fm.get("used_by_proposals") or []
+            self.assert_true(
+                "general-houston-kronig-penney-landau-zener-20261004" in used_by,
+                f"新课题应追加到 used_by_proposals（实际 {used_by!r}）",
+            )
+            self.assert_true(
+                "general-moire-strong-field-probe-20260726" in used_by,
+                f"原课题引用不得丢失（实际 {used_by!r}）",
+            )
+            self.assert_eq(fm.get("created"), "2026-08-29T05:09:27Z",
+                           "created 不得被重置")
+            self.assert_eq(fm.get("source_raw"), "2025-2503.02469-theory.md",
+                           "source_raw 不得被清空")
+            self.assert_true("林赛的理解" in body,
+                             f"正文不得被清空（实际 body 长度 {len(body)}）")
+
+            # 关键：不得在裸 id 名下新建重复页
+            self.assert_true(not (wiki_papers / "2503.02469.md").exists(),
+                             "不得在裸 id 名下新建重复页面")
+        finally:
+            kb_wiki.KNOWLEDGE_DIR = old_kd
+            kb_wiki.WIKI_DIR = old_wd
+            self.lit_svc_mod.WIKI_PAPERS_DIR = old_wpc
+
+    def _test_read_cache_hit_resolves_underscore_slug_page(self):
+        """v7.3.12（BUG-38）回归：read() 缓存命中须解析 slug 代并回写关联。
+
+        下划线 slug 代页面的 read_status 位于 frontmatter 内；若解析不到，
+        已深读论文被误判为「未读」→ 重复派发深度阅读（浪费 hermes 调用）
+        且 used_by_proposals 永不落盘。
+        """
+        import kb_wiki
+        from kb_text import parse_frontmatter
+
+        tmp_kb = self.tmp_root / "knowledge_bug38_read"
+        wiki_papers = tmp_kb / "wiki" / "papers"
+        wiki_papers.mkdir(parents=True, exist_ok=True)
+        slug_page = wiki_papers / "2024-2407_15253-keldysh-tuning.md"
+        slug_page.write_text(
+            '---\ntitle: "Keldysh tuning"\ntype: "papers"\n'
+            'read_status: "deep-read"\ncreated: "2026-08-29T05:09:27Z"\n'
+            'arxiv_id: "2407.15253"\n---\n\n# 已深读正文\n\n实质内容。\n',
+            encoding="utf-8",
+        )
+
+        old_kd = kb_wiki.KNOWLEDGE_DIR
+        old_wd = kb_wiki.WIKI_DIR
+        old_wpc = self.lit_svc_mod.WIKI_PAPERS_DIR
+        try:
+            kb_wiki.KNOWLEDGE_DIR = tmp_kb
+            kb_wiki.WIKI_DIR = tmp_kb / "wiki"
+            self.lit_svc_mod.WIKI_PAPERS_DIR = wiki_papers
+
+            res = self.svc.read("2407.15253", proposal_id=None)
+            self.assert_eq(res.get("cached"), True,
+                           f"下划线 slug 代已深读页应命中缓存（实际 {res.get('cached')!r}）")
+            self.assert_eq(res.get("read_status"), "deep-read",
+                           f"read_status 应为 deep-read（实际 {res.get('read_status')!r}）")
+            self.assert_true("已深读正文" in (res.get("content") or ""),
+                             f"缓存命中应返回既有正文（实际 {res.get('content')!r}）")
+
+            # 带 proposal_id 时，关联须回写到 slug 代页面（而非新建裸 id 页）
+            res2 = self.svc.read(
+                "2407.15253", proposal_id="general-bsv-driven-hhg-quantum-20260726"
+            )
+            self.assert_eq(res2.get("cached"), True, "再次读应仍命中缓存")
+            fm, _ = parse_frontmatter(slug_page.read_text(encoding="utf-8"))
+            used_by = fm.get("used_by_proposals") or []
+            self.assert_true(
+                "general-bsv-driven-hhg-quantum-20260726" in used_by,
+                f"关联课题应回写到 slug 代页面（实际 {used_by!r}）",
+            )
+            self.assert_true(not (wiki_papers / "2407.15253.md").exists(),
+                             "不得在裸 id 名下新建重复页面")
+        finally:
+            kb_wiki.KNOWLEDGE_DIR = old_kd
+            kb_wiki.WIKI_DIR = old_wd
+            self.lit_svc_mod.WIKI_PAPERS_DIR = old_wpc
+
+    def _test_wiki_paper_candidates_flat_id_generation(self):
+        """v7.3.13（BUG-39）单元：_wiki_paper_candidates 覆盖「去点 slug 代」。
+
+        wiki/papers/ 存在第五代命名：id 的 `.` 被**整体删除**而非替换为 `_`
+        （`2407.03189` → `240703189`），文件名为 `2024-240703189-<slug>.md`。
+        v7.3.12 的 4 个 pattern（裸 id / 下划线 / 点号 / 裸 id 前缀）
+        全部匹配不到该形态 → 这 59 篇论文对 literature_service 依旧不可达。
+
+        实测全库：59 篇去点 slug 代中 25 篇无裸 id 对应页（无法靠回退裸 id
+        救回），其中 14 篇是真实主内容页。
+        """
+        import kb_wiki
+
+        tmp_kb = self.tmp_root / "knowledge_cand_flat"
+        wiki_papers = tmp_kb / "wiki" / "papers"
+        wiki_papers.mkdir(parents=True, exist_ok=True)
+        for name in [
+            "2024-240703189-origin-of-anomalous-magnetotransport.md",
+            "2025-251011666-leaky-wave-antennas.md",
+        ]:
+            (wiki_papers / name).write_text(
+                f'---\ntitle: "{name}"\ntype: "papers"\n---\n\n正文\n',
+                encoding="utf-8",
+            )
+
+        old_kd = kb_wiki.KNOWLEDGE_DIR
+        old_wd = kb_wiki.WIKI_DIR
+        old_wpc = self.lit_svc_mod.WIKI_PAPERS_DIR
+        try:
+            kb_wiki.KNOWLEDGE_DIR = tmp_kb
+            kb_wiki.WIKI_DIR = tmp_kb / "wiki"
+            self.lit_svc_mod.WIKI_PAPERS_DIR = wiki_papers
+
+            names = [
+                p.name for p in self.lit_svc_mod._wiki_paper_candidates("2407.03189")
+            ]
+            self.assert_true(
+                "2024-240703189-origin-of-anomalous-magnetotransport.md" in names,
+                f"去点 slug 代应命中（实际 {names}）",
+            )
+            names2 = [
+                p.name for p in self.lit_svc_mod._wiki_paper_candidates("2510.11666")
+            ]
+            self.assert_true(
+                "2025-251011666-leaky-wave-antennas.md" in names2,
+                f"去点 slug 代应命中（实际 {names2}）",
+            )
+        finally:
+            kb_wiki.KNOWLEDGE_DIR = old_kd
+            kb_wiki.WIKI_DIR = old_wd
+            self.lit_svc_mod.WIKI_PAPERS_DIR = old_wpc
+
+    def _test_link_to_proposal_finds_flat_id_slug_page(self):
+        """v7.3.13（BUG-39）回归：去点 slug 代论文页须能关联成功。
+
+        触发场景：论文页仅以「去点 slug 代」命名（`2024-240703189-*.md`），
+        `link_to_proposal("2407.03189", ...)` 旧实现 4 个 pattern 全落空
+        → 返回 False → used_by_proposals 永不落盘 → 引用关系断链。
+        """
+        import kb_wiki
+        from kb_text import parse_frontmatter
+
+        tmp_kb = self.tmp_root / "knowledge_bug39"
+        wiki_papers = tmp_kb / "wiki" / "papers"
+        wiki_papers.mkdir(parents=True, exist_ok=True)
+        slug_page = wiki_papers / "2024-240703189-origin-of-anomalous-magnetotransport.md"
+        slug_page.write_text(
+            '---\ntitle: "去点 slug 代论文"\ntype: "papers"\n'
+            'arxiv_id: "2407.03189"\nread_status: "deep-read"\n'
+            "used_by_proposals: []\n---\n\n已深读正文\n",
+            encoding="utf-8",
+        )
+
+        old_kd = kb_wiki.KNOWLEDGE_DIR
+        old_wd = kb_wiki.WIKI_DIR
+        old_wpc = self.lit_svc_mod.WIKI_PAPERS_DIR
+        try:
+            kb_wiki.KNOWLEDGE_DIR = tmp_kb
+            kb_wiki.WIKI_DIR = tmp_kb / "wiki"
+            self.lit_svc_mod.WIKI_PAPERS_DIR = wiki_papers
+
+            ok = self.svc.link_to_proposal(
+                "2407.03189", "general-bsv-driven-hhg-quantum-20260726"
+            )
+            self.assert_eq(ok, True, "去点 slug 代论文页应能关联成功")
+            fm, _ = parse_frontmatter(slug_page.read_text(encoding="utf-8"))
+            used_by = fm.get("used_by_proposals") or []
+            self.assert_true(
+                "general-bsv-driven-hhg-quantum-20260726" in used_by,
+                f"关联课题应回写到去点 slug 代页面（实际 {used_by!r}）",
+            )
+            self.assert_true(not (wiki_papers / "2407.03189.md").exists(),
+                             "不得在裸 id 名下新建重复页面")
+        finally:
+            kb_wiki.KNOWLEDGE_DIR = old_kd
+            kb_wiki.WIKI_DIR = old_wd
+            self.lit_svc_mod.WIKI_PAPERS_DIR = old_wpc
+
     def run_tests(self):
         self._test_json_array_clean()
         self._test_json_array_with_markdown_fence()
@@ -519,3 +806,8 @@ class LiteratureServiceParserTests(TestSuite):
         self._test_read_cache_hit_reads_frontmatter_read_status()
         self._test_link_to_proposal_normalizes_string_citations()
         self._test_normalize_citations_shapes()
+        self._test_wiki_paper_candidates_naming_generations()
+        self._test_link_to_proposal_finds_underscore_slug_page()
+        self._test_read_cache_hit_resolves_underscore_slug_page()
+        self._test_wiki_paper_candidates_flat_id_generation()
+        self._test_link_to_proposal_finds_flat_id_slug_page()

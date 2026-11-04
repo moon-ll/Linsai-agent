@@ -95,6 +95,65 @@ def _normalize_citations(raw: Any) -> Dict[str, Any]:
     return {}
 
 
+def _wiki_paper_candidates(arxiv_id: str) -> List[Path]:
+    """列出 wiki/papers/ 下同一篇论文的所有命名代候选路径。
+
+    v7.3.12（BUG-38）修复：`wiki/papers/` 存在多代命名并存的历史事实——
+      - 裸 id 代：  `2407.15253.md`
+      - 下划线 slug 代：`2024-2407_15253-<slug>.md`（id 中的 `.` 被
+        `safe_filename` 换成 `_`，是采集侧 `_safe_filename` 的产物）
+      - 点号 slug 代：`2024-2407.15253-<slug>.md`（少数未替换变体）
+      - 裸 id+slug 代：`2407.15253-<slug>.md`
+    旧实现只认裸 id 代（`WIKI_PAPERS_DIR / f"{arxiv_id}.md"`），
+    下划线 slug 代的论文一律判「页面不存在」→ link_to_proposal 静默
+    返回 False，used_by_proposals / proposals_citations 永不落盘。
+
+    实测生产证据：11-04 02:46 houston r2 lit_note 批量关联时，34 篇中
+    5 篇（如 2503.02469 / 2402.15375 / 2411.06509 / 2503.14360 /
+    1502.07183）在 KB 中确实存在（仅下划线 slug 代），却全部报
+    「论文 wiki 页面不存在」。全库口径：wiki 下划线 slug 代 1805 篇，
+    其中 989 篇无裸 id 对应页 → 全部不可达。
+
+    顺序约定：裸 id 代优先（它是 link_to_proposal 的写回目标），
+    其余按 slug 代补充；调用方须自行决定是否回退写入。
+
+    v7.3.13（BUG-39）补第五代命名：**id 被完全去点**的 slug 代
+    （`2024-240703189-<slug>.md`，即 `2407.03189` → `240703189`）。
+    该形态由采集侧把 id 的 `.` 整体删除（而非替换为 `_`）产生，
+    v7.3.12 的 4 个 pattern 全部匹配不到 → 这 59 篇论文对
+    `literature_service` 依旧不可达。实测：59 篇中 25 篇无裸 id
+    对应页（即无法靠"回退裸 id"救回），其中 14 篇是真实主内容页。
+
+    顺序约定：裸 id 代优先（它是 link_to_proposal 的写回目标），
+    其余按 slug 代补充；调用方须自行决定是否回退写入。
+
+    Args:
+        arxiv_id: 规范 arXiv id（如 "2407.15253"）
+    Returns: 候选路径列表（存在的优先，裸 id 代排首位）
+    """
+    base = WIKI_PAPERS_DIR
+    if not base.exists():
+        return []
+    ident = arxiv_id.replace(".", "_")
+    ident_flat = arxiv_id.replace(".", "")
+    patterns = [
+        f"{arxiv_id}.md",          # 裸 id 代
+        f"*-{ident}-*.md",         # 下划线 slug 代
+        f"*-{arxiv_id}-*.md",      # 点号 slug 代 / 裸 id+slug 代
+        f"{arxiv_id}-*.md",        # 裸 id 前缀 + slug（无年份段）
+        f"*-{ident_flat}-*.md",    # 去点 slug 代（v7.3.13 / BUG-39）
+    ]
+    found: List[Path] = []
+    seen = set()
+    for pat in patterns:
+        for p in sorted(base.glob(pat)):
+            if p in seen:
+                continue
+            seen.add(p)
+            found.append(p)
+    return found
+
+
 class LiteratureService:
     """统一文献服务。所有检索/阅读/入库操作通过此类。"""
 
@@ -320,6 +379,15 @@ class LiteratureService:
                 # 追加 proposal_id 到 used_by_proposals
                 if proposal_id:
                     self._mark_used_by_proposal(arxiv_id, proposal_id)
+                    # v7.3.12（BUG-38）：缓存命中页可能位于 slug 代命名下 →
+                    # 关联信息须回写到该页，否则 used_by_proposals 永不落盘。
+                    actual = WIKI_PAPERS_DIR / f"{arxiv_id}.md"
+                    if not actual.exists():
+                        candidates = _wiki_paper_candidates(arxiv_id)
+                        if candidates:
+                            self._link_to_existing_page(
+                                candidates[0], arxiv_id, proposal_id
+                            )
                 return {
                     "arxiv_id": arxiv_id,
                     "read_status": read_status,
@@ -443,13 +511,25 @@ class LiteratureService:
             _log.info(f"[LiteratureService] link_to_proposal arxiv_id={arxiv_id} proposal_id={proposal_id}")
 
         wiki_path = WIKI_PAPERS_DIR / f"{arxiv_id}.md"
+        # v7.3.12（BUG-38）：多命名代解析——裸 id 代不存在时回退到 slug 代
+        # （下划线 / 点号 / 裸 id+slug），避免「论文确实在 KB 里却判不存在」。
+        rel_path = f"wiki/papers/{arxiv_id}.md"
         if not wiki_path.exists():
+            candidates = _wiki_paper_candidates(arxiv_id)
+            if not candidates:
+                if _log:
+                    _log.warning(f"[LiteratureService] 论文 wiki 页面不存在: {arxiv_id}")
+                return False
+            actual = candidates[0]
+            rel_path = f"wiki/papers/{actual.name}"
+            wiki_path = actual
             if _log:
-                _log.warning(f"[LiteratureService] 论文 wiki 页面不存在: {arxiv_id}")
-            return False
+                _log.info(
+                    f"[LiteratureService] 论文页走命名代回退: {arxiv_id} -> {actual.name}"
+                )
 
         # 1. 读取现有 frontmatter
-        existing = self.kw_get(f"wiki/papers/{arxiv_id}.md")
+        existing = self.kw_get(rel_path)
         if not existing:
             return False
 
@@ -494,7 +574,9 @@ class LiteratureService:
             content=content,
             meta=meta,
         )
-        self.kw_save(f"wiki/papers/{arxiv_id}.md", page)
+        # v7.3.12（BUG-38）：回写到**实际存在的页**（可能是 slug 代），
+        # 否则会在裸 id 名下新建一页 → 同一篇论文出现两个页面（真重复）。
+        self.kw_save(rel_path, page)
         return True
 
     @staticmethod
@@ -1210,10 +1292,82 @@ class LiteratureService:
             return f
         return None
 
-    def _get_wiki_paper_note(self, arxiv_id: str) -> Optional[Dict[str, Any]]:
-        """获取 wiki/papers/ 页面。"""
+    def _link_to_existing_page(
+        self,
+        page_path: Path,
+        arxiv_id: str,
+        proposal_id: str,
+        citation_location: str = "",
+    ) -> bool:
+        """把课题关联信息回写到**已存在的**论文页（可能位于 slug 代命名下）。
+
+        v7.3.12（BUG-38）：link_to_proposal 的裸 id 路径不可达时（页面以
+        下划线 slug 代命名），关联信息无处落盘。本方法直接对既有页做
+        used_by_proposals / proposals_citations 增量更新，不新建页面。
+
+        Args:
+            page_path: 已存在的论文页路径
+            arxiv_id: 规范 arXiv id
+            proposal_id: 课题 id
+            citation_location: 引文位置标记（可空）
+        Returns: 是否成功写回
+        """
         try:
-            return self.kw_get(f"wiki/papers/{arxiv_id}.md")
+            rel_path = f"wiki/papers/{page_path.name}"
+            existing = self.kw_get(rel_path)
+            if not existing:
+                return False
+            meta = dict(existing.get("frontmatter", {}) or {})
+            used_by = meta.get("used_by_proposals", [])
+            if isinstance(used_by, str):
+                used_by = [used_by]
+            if proposal_id not in used_by:
+                used_by.append(proposal_id)
+            meta["used_by_proposals"] = used_by
+
+            if citation_location:
+                citations = _normalize_citations(meta.get("proposals_citations", {}))
+                prop_cites = citations.get(proposal_id, [])
+                if not isinstance(prop_cites, list):
+                    prop_cites = []
+                if citation_location not in prop_cites:
+                    prop_cites.append(citation_location)
+                citations[proposal_id] = prop_cites
+                meta["proposals_citations"] = citations
+
+            meta["updated"] = now_utc()
+            page = self.kw_build(
+                title=meta.get("title", arxiv_id),
+                wiki_type="papers",
+                content=existing.get("body", ""),
+                meta=meta,
+            )
+            self.kw_save(rel_path, page)
+            return True
+        except Exception as e:
+            if _log:
+                _log.warning(
+                    f"[LiteratureService] 关联回写失败 {page_path.name}: {e}"
+                )
+            return False
+
+    def _get_wiki_paper_note(self, arxiv_id: str) -> Optional[Dict[str, Any]]:
+        """获取 wiki/papers/ 页面。
+
+        v7.3.12（BUG-38）：多命名代解析——裸 id 代不存在时回退到 slug 代
+        （下划线 / 点号 / 裸 id+slug），否则下划线 slug 代的已深读论文会被
+        误判为「未读」并重复派发深度阅读（read() 缓存判定走本方法）。
+        """
+        try:
+            page = self.kw_get(f"wiki/papers/{arxiv_id}.md")
+            if page:
+                return page
+            candidates = _wiki_paper_candidates(arxiv_id)
+            for p in candidates:
+                got = self.kw_get(f"wiki/papers/{p.name}")
+                if got:
+                    return got
+            return None
         except Exception:
             return None
 
@@ -1238,6 +1392,14 @@ class LiteratureService:
             display_title = title or f"Paper: {arxiv_id}"
             existing = self._get_wiki_paper_note(arxiv_id)
             if existing:
+                # v7.3.12（BUG-38）：既有页可能位于 slug 代命名下——回写到
+                # 该页而非裸 id 名下，否则同一篇论文会多出一个重复页面
+                # （生产实证：30 篇真重复页 title="Paper: <id>" 由此产生）。
+                actual = WIKI_PAPERS_DIR / f"{arxiv_id}.md"
+                if not actual.exists():
+                    candidates = _wiki_paper_candidates(arxiv_id)
+                    if candidates:
+                        paper_rel = f"wiki/papers/{candidates[0].name}"
                 # 追加新的阅读笔记段落
                 old_content = existing.get("body", "")
                 meta = dict(existing.get("frontmatter", {}))

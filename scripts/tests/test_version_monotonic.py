@@ -53,6 +53,34 @@ class TestVersionMonotonic(unittest.TestCase):
             f"VERSION({cur}) 与 CHANGELOG 最新条目({latest})不一致"
             "——并行写入撞号或版本回退")
 
+    def test_version_not_below_max_changelog_version(self):
+        """VERSION 不得低于 CHANGELOG 中已出现的最大版本号（v7.3.13 补落地）。
+
+        `test_version_matches_latest_entry` 只比对「文件首条」——当 CHANGELOG
+        首条不是全库最大号时（并行会话把新条目追加到首条之下、或把大版本号
+        条目排在后面），该断言照样绿。
+
+        2026-11-04 实测：CHANGELOG 首条 v7.3.10，但第 3 条是 v7.3.12；
+        commit 58633c9d 的 VERSION 被回写 7.2.98（前一 commit 7c35527e
+        已是 7.3.11）→ 版本回退 11 个 patch 号，守门全绿未拦截。
+        本断言封堵该漏洞：VERSION 必须 >= 全库最大版本号。
+        """
+        cur = VERSION.read_text(encoding="utf-8").strip()
+        cur_tuple = tuple(int(x) for x in cur.split("."))
+        t = CHANGELOG.read_text(encoding="utf-8")
+        versions = [
+            tuple(int(x) for x in m.group(1)[1:].split("."))
+            for m in re.finditer(r"^## (v[\d.]+) - ", t, re.M)
+        ]
+        self.assertTrue(versions, "CHANGELOG 应存在至少一个版本条目")
+        max_v = max(versions)
+        self.assertGreaterEqual(
+            cur_tuple, max_v,
+            f"VERSION({cur}) 低于 CHANGELOG 中已出现的最大版本号 "
+            f"v{'.'.join(str(x) for x in max_v)}——版本回退"
+            "（并行写入把新条目排在首条之下时，"
+            "test_version_matches_latest_entry 无法拦截）")
+
 
 if __name__ == "__main__":
     unittest.main()
