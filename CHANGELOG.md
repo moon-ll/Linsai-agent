@@ -1,5 +1,10 @@
 # 变更记录
 
+## v7.3.24 - 2026-11-04 孤儿身份键防误并（匿名记录不互并）
+
+- `paper_keys()` 不再为无任何标识的记录返回公共兜底键 `sid:unknown`——旧实现会把全部匿名孤儿误并成同一篇（连通归并假阳性）；改为有 `source_id` 才返回 `sid:<id>`，否则返回空列表，由 `_paper_identity_groups()` 视各自为独立记录。`paper_key()` 同步加空键兜底（展示用，不参与归并）。
+- 单测 `test_cluster_paper_identity` 新增 `_test_anonymous_orphans_not_merged`（3 条无标识孤儿去重 0 条、原样保留），**50/50**；相关套件 `test_input_clustering` 151/151、`test_weekend_pipeline` 45/45。
+
 ## v7.3.23 - 2026-11-04 孤儿池身份去重（5b-1 实现）+ cross_domain 回填预览 + 豁免/走势量化
 
 - **决定 5b-1｜孤儿池身份去重（已实现）**：`clusters.py` 抽出 `_paper_identity_groups()`（DOI / arXiv / 归一标题「任一相同即同篇」连通归并），`_unique_papers()` 改复用它，新增 `dedup_orphans(registry)`——同篇多记录保留信息最丰代表（有路径 > 摘要长 > 关键词多，同分取最早 `first_seen`，再按 `source_id` 定序），代表缺失的 `title`/`summary`/`path`/`keywords` 从被并记录补齐；零 LLM、幂等。开关 `LINSAI_ORPHAN_DEDUP`（默认开，off 回到逐记录保留）。挂入 `run_input_cluster_assign`（`recycle_orphans` 之后、`prune_orphans` 之前），周报与返回值新增 `orphan_deduped`。

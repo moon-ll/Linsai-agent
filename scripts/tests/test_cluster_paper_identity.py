@@ -336,6 +336,14 @@ class ClusterPaperIdentityTests(TestSuite):
         self.assert_eq(C.dedup_orphans(reg), 0, "开关 off 时不去重")
         self.assert_eq(len(reg["orphans"]), 2, "开关 off 保留两条记录")
 
+    def _test_anonymous_orphans_not_merged(self):
+        a = {"source_id": "", "title": "", "keywords": [], "summary": "甲"}
+        b = {"source_id": "", "title": "", "keywords": [], "summary": "乙"}
+        c = {"source_id": "", "title": "", "keywords": [], "summary": "丙"}
+        reg = {"clusters": [], "orphans": [a, b, c]}
+        self.assert_eq(C.dedup_orphans(reg), 0, "无标识匿名记录不得互并（v7.3.24）")
+        self.assert_eq(len(reg["orphans"]), 3, "三条匿名孤儿原样保留")
+
     def run_tests(self):
         self._test_paper_key_arxiv_variants()
         self._test_paper_key_doi_priority()
@@ -354,6 +362,7 @@ class ClusterPaperIdentityTests(TestSuite):
         self._test_filtered_dedup_counts_unique()
         self._test_orphan_pool_dedup()
         self._test_orphan_dedup_switch_off()
+        self._test_anonymous_orphans_not_merged()
 
 
 if __name__ == "__main__":

@@ -837,14 +837,21 @@ def paper_keys(item: Dict[str, Any]) -> List[str]:
     if len(tkey) >= 8:
         keys.append("title:" + tkey)
     if not keys:
+        # v7.3.24: 无任何可识别标识时不生成公共兜底键——旧实现返回
+        # "sid:unknown"，会把所有匿名记录误并成同一篇（连通归并的假阳性）。
+        # 返回空列表让 _paper_identity_groups 视其为独立记录。
         sid = str(item.get("source_id", "") or "").strip().lower()
-        keys.append("sid:" + (sid or "unknown"))
+        if sid:
+            keys.append("sid:" + sid)
     return keys
 
 
 def paper_key(item: Dict[str, Any]) -> str:
     """论文主键（DOI > arXiv ID > 归一化标题，供展示/审计用，决定 2）。"""
-    return paper_keys(item)[0]
+    keys = paper_keys(item)
+    if keys:
+        return keys[0]
+    return "sid:" + (str(item.get("source_id", "") or "").strip().lower() or "unknown")
 
 
 def _paper_identity_groups(items: List[Dict[str, Any]]) -> List[List[int]]:
