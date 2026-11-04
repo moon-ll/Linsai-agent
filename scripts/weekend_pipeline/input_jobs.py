@@ -853,12 +853,18 @@ def _new_gates(
     # 关 1：成员独立性（v6.10.37 从"source_ids 计数"升级）——同标题双
     # 版本（arXiv 预印本 + 期刊发表版）不算两篇独立文献。09-21 退回的
     # 6 簇中 5 个的"3 篇成员"去重后仅 2 篇独立（凑数虚增满足门槛）。
-    titles = set()
-    for m in cluster.get("member_summaries") or []:
-        t = re.sub(r"\s+", " ", str(m.get("title", "")).strip().lower())[:80]
-        if t:
-            titles.add(t)
-    members = len(titles) or len(cluster.get("member_source_ids", []))
+    # v7.3.21（决定 2）：优先用成团时按 DOI/arXiv/归一化标题算好的唯一
+    # 论文数，注册与成团同一口径；老簇无该字段时回退标题去重口径。
+    up = cluster.get("unique_paper_count")
+    if isinstance(up, int) and up > 0:
+        members = up
+    else:
+        titles = set()
+        for m in cluster.get("member_summaries") or []:
+            t = re.sub(r"\s+", " ", str(m.get("title", "")).strip().lower())[:80]
+            if t:
+                titles.add(t)
+        members = len(titles) or len(cluster.get("member_source_ids", []))
     if members < NEW_MIN_MEMBERS:
         return False, f"独立成员 {members} < {NEW_MIN_MEMBERS}，继续积累"
     if cluster.get("distilled_by") != "llm":

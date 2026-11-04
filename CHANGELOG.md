@@ -1,5 +1,32 @@
 # 变更记录
 
+## v7.3.21 - 2026-11-04 输入端论文级去重 + 超大簇二级拆分 + 跨领域标记（用户裁决 决定 1-4）
+
+- **决策注记（用户裁决 决定 1，未改任何配置值）**：新簇周配额**维持 2**（`NEW_WEEKLY_QUOTA=2` 保持原值）。理由：现有 3 个 drafts 处于 hold（机时不够），放宽配额只会堆积待审草案；去重与拆分落地、**11-09 重评门复核**后再议。本轮未改配额配置。
+- **决定 2｜论文级去重（`scripts/weekend_pipeline/clusters.py` + `input_jobs.py`）**：
+  1. 新增 `paper_keys()` / `_unique_papers()`：按 DOI / arXiv ID（兼容 `2404_05830` 下划线写法）/ 归一化标题返回**全部**身份标识，再按「任一标识相同即同篇」做连通归并计数。真实语料把 DOI 写成 slug（`10-1103-84vm-tvzm`）无法解析，单一主键会漏配，因此改为多标识归并（arXiv 记录 + DOI slug 记录同名 → 1 篇）。
+  2. `form_new_clusters` 的成团门槛改为**唯一论文数** `< MIN_CLUSTER_MEMBERS` 即 defer；簇落盘新增 `unique_paper_count`、`paper_keys`、`duplicate_record_count`。
+  3. `topic_match` 的注册门槛 `_new_gates` 优先读 `unique_paper_count`，老簇无该字段时回退标题去重口径——成团与注册同一计数语义。
+  4. 开关 `LINSAI_CLUSTER_DEDUP_PAPERS`（默认 on，`off` 回退 v7.3.20 记录计数）。
+- **决定 3｜超大簇二级拆分（`clusters.py`）**：
+  1. 唯一论文数 > 20 的连通分量进入 `_split_large_group()`：标题权重 0.7 + 关键词 0.3、阈值 0.30 重算子连通分量；每片须 ≥3 篇唯一论文，<3 的碎片并回平均相似最高的片，拆不出第二个合格片则原样保留。
+  2. 新增 `cross_domain` 标记：唯一论文 ≥8 且核心范式命中率 <0.6 的簇**保留成团**、只打标记（`direction_hit_ratio` 一并落盘），交 `topic_match` LLM 仲裁，不自行删除。
+  3. 开关 `LINSAI_CLUSTER_SPLIT`（默认 on，`off` 回退不拆分口径）。
+- **端到端 dry-run（真实注册表深拷贝、不写生产、不动 lifecycle；`assign_summaries` 不启用 LLM 仲裁）**：已有 78 簇 / 832 孤儿，assign 归簇 0（r113 仅 10 条本轮已处理）、新挂孤儿 10。对照结果：
+
+  | 口径 | 候选簇 | 簇内计数 | 剩余孤儿（清理后） |
+  |------|--------|----------|--------------------|
+  | 去重开 + 拆分开（新默认） | **23** | **160 篇唯一** | **397** |
+  | 拆分关 | 22 | — | 397（39 成员簇不拆） |
+  | 去重关 | 26 | 174 条记录 | 397 |
+  | v1 通道（对照） | 2 | — | 430 |
+
+  - 去重效果：26 → 23，挡下 3 个「3 记录 / 2 唯一」的虚增簇；簇内 174 记录归并为 160 篇唯一（14 条重复记录不再重复计数）。
+  - 拆分效果：39 记录 / 38 唯一的大簇拆成 **16（量子几何张量）+ 22（莫尔/转角 TMD）**，两片均 ≥3 篇唯一且论文总数不丢；拆后片 1 全部为主题相关论文，片 2 以莫尔超晶格为主（仍含 3 篇插层 TMD 交变磁体，属原簇既有噪声，拆分未使其恶化）。拆后候选簇 22 → 23（净 +1），未见精度下降，故保留默认开启。
+  - 跨领域标记：23 个候选中 6 个 `cross_domain=True`（莫尔/平带 22、PINN 17、量子几何 16、MnTe 14、CDW 11、量子度规 8），全部保留，交 LLM 仲裁；≥8 篇且方向命中率 ≥0.6 的簇（如阿秒条纹 12、SHG 6、水窗软 X 射线 5）不标记。
+- **测试**：新增 `scripts/tests/test_cluster_paper_identity.py` **32/32**（arXiv 三种写法、DOI 优先、DOI slug 同名归并、同标题归一、3 记录 2 唯一不成团、3 篇唯一成团、去重开关回滚、注册门槛读唯一计数、24 篇拆 2 片且每片 ≥3 唯一、拆分开关 on/off、跨领域标记保留、强场簇不误标）；相关套件 `test_cluster_sim_channel` 15/15、`test_input_clustering` 151/151、`test_weekend_io_enhance` 18/18、`test_weekend_pipeline` 45/45、`test_weekend_pipeline_hardening` 35/35、`test_cluster_stale_protection` 25/25、`test_input_breaker` 15/15；`self_test --module` 见提交说明。
+- **回滚方式**：`LINSAI_CLUSTER_DEDUP_PAPERS=off`（回记录计数）/ `LINSAI_CLUSTER_SPLIT=off`（回不拆分）/ `LINSAI_CLUSTER_SIM=v1`（回 v7.2.56 相似度公式）；或 `git revert <本轮提交>`。
+
 ## v7.3.20 - 2026-11-04 输入端相似度通道 v2：泛词抑制 + 同义归一 + 字段加权（成团 0→25）
 
 - **诊断纠正（重要）**：用户假设「瓶颈 = 相似度命中率低」，离线实测证伪——0.15 阈值下 832 条孤儿在旧通道连成 **581 条巨型连通分量**（关键词单通道即 747/832 连通），`form_new_clusters` 邻接表整体被 `FORM_CLUSTER_DEDUP 0.45` 查重拒绝 → 3 成员成团数**恒为 0**，与命中率无关。真瓶颈是「领域泛词让 0.15 形同无门槛」，改造方向必须是**提区分度（拆散巨型分量）**而非提通过率。

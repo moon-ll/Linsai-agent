@@ -65,6 +65,20 @@ FORM_CLUSTER_DEDUP_THRESHOLD = 0.45
 SUMMARY_TEXT_LIMIT = 500
 MIN_CLUSTER_MEMBERS = 3           # 成新簇最少成员数（v6.9.18: 2→3，两篇
                                   # 凑数簇占 08-16 实测 143 簇的绝大多数）
+# v7.3.21（用户裁决 决定 2）：成员计数改按"唯一论文"——同一论文经不同
+# 来源入库会得到多个 source_id（arXiv 预印本/期刊版/不同检索源），按记录
+# 计数会把 2 篇伪装成 3 成员。开关置 off 回到 v7.3.20 的记录计数口径。
+PAPER_DEDUP_ENV = "LINSAI_CLUSTER_DEDUP_PAPERS"
+# v7.3.21（决定 3）：超大连通分量（唯一论文 > 20）二级拆分。用"标题为主"
+# 的更强特征重算子连通分量，每片须 ≥3 篇唯一论文；不足 3 篇的碎片并回
+# 最相近的一片，避免孤儿回灌。开关置 off 回到不拆分口径。
+LARGE_CLUSTER_SPLIT_ENV = "LINSAI_CLUSTER_SPLIT"
+LARGE_CLUSTER_SPLIT_THRESHOLD = 20   # 触发二级拆分的唯一论文数
+SPLIT_TITLE_WEIGHT = 0.7             # 拆分时标题权重（标题为主）
+SPLIT_SIM_THRESHOLD = 0.30           # 拆分子分量的强相似阈值
+# 跨领域簇标记（不删簇，交 topic_match LLM 仲裁判定）
+CROSS_DOMAIN_MIN_PAPERS = 8
+CROSS_DOMAIN_DIRECTION_RATIO = 0.6   # 命中核心范式（强场操控/HHG 超快测量）比例下限
 ORPHAN_MAX_AGE_DAYS = 42          # orphan 超龄丢弃（一直凑不成簇的散料）
 CLUSTER_STALE_WEEKS = 4           # open 簇 N 周无新成员且未链接 → closed
 # v6.10.7: 路由信号（topic_match defer 时回写，供 stale 清理判定）
@@ -756,6 +770,217 @@ def _absorb_member(cluster: Dict[str, Any], item: Dict[str, Any]) -> None:
 MAX_LEADER_SEARCH = 800
 
 
+# ---------------------------------------------------------------------------
+# 论文身份去重 + 超大簇二级拆分（v7.3.21，用户裁决 决定 2 / 决定 3）
+# ---------------------------------------------------------------------------
+
+
+def _flag_on(env_name: str, default: str = "on") -> bool:
+    """布尔开关读取：off/0/false/no/disabled/空 均视为关闭。"""
+    raw = os.environ.get(env_name, default)
+    return str(raw).strip().lower() not in {"off", "0", "false", "no", "disabled", ""}
+
+
+def paper_dedup_enabled() -> bool:
+    """论文级去重开关（LINSAI_CLUSTER_DEDUP_PAPERS，默认开）。"""
+    return _flag_on(PAPER_DEDUP_ENV)
+
+
+def large_split_enabled() -> bool:
+    """超大簇二级拆分开关（LINSAI_CLUSTER_SPLIT，默认开）。"""
+    return _flag_on(LARGE_CLUSTER_SPLIT_ENV)
+
+
+_RE_PAPER_DOI = re.compile(r"(?<![\d.])10\.\d{4,}/[^\s,;\"'）)]+", re.I)
+# arXiv ID：兼容 2310.17007 / 2404_05830（文件名把点写成下划线）
+_RE_PAPER_ARXIV = re.compile(r"(\d{4})[._](\d{4,5})(?:v\d+)?", re.I)
+_RE_TITLE_KEY = re.compile(r"[^a-z0-9\u4e00-\u9fff]+")
+
+
+def _norm_title_key(title: str) -> str:
+    """标题归一化身份键：小写、去 arXiv/年份、去标点空白。"""
+    s = _normalize_text(str(title or ""))
+    return _RE_TITLE_KEY.sub("", s.lower())[:120]
+
+
+def paper_keys(item: Dict[str, Any]) -> List[str]:
+    """论文的全部可用身份标识（DOI / arXiv ID / 归一化标题）。
+
+    同一论文经不同来源入库会得到多个 source_id（arXiv 预印本、期刊版、
+    不同检索源），按记录计数会把 2 篇伪装成 3 成员。真实语料里 DOI 常被
+    写成 slug（`10-1103-84vm-tvzm`）无法解析，所以不能只取单一主键——
+    改为返回全部可识别标识，由 `_unique_papers` 按「任一标识相同即同篇」
+    做连通归并，标题在 DOI/arXiv 缺失时兜底。
+    """
+    keys: List[str] = []
+    doi_blob = " ".join(
+        str(item.get(k, "") or "") for k in ("source_id", "path", "doi", "title")
+    )
+    for m in _RE_PAPER_DOI.finditer(doi_blob):
+        keys.append("doi:" + m.group(0).rstrip(".").lower())
+    ax_blob = " ".join(
+        str(item.get(k, "") or "") for k in ("source_id", "path", "arxiv_id", "doi")
+    )
+    for m in _RE_PAPER_ARXIV.finditer(ax_blob):
+        keys.append("arxiv:%s.%s" % (m.group(1), m.group(2)))
+    tkey = _norm_title_key(item.get("title", ""))
+    if len(tkey) >= 8:
+        keys.append("title:" + tkey)
+    if not keys:
+        sid = str(item.get("source_id", "") or "").strip().lower()
+        keys.append("sid:" + (sid or "unknown"))
+    return keys
+
+
+def paper_key(item: Dict[str, Any]) -> str:
+    """论文主键（DOI > arXiv ID > 归一化标题，供展示/审计用，决定 2）。"""
+    return paper_keys(item)[0]
+
+
+def _unique_papers(group: List[Dict[str, Any]]) -> List[str]:
+    """团内唯一论文数：按任一身份标识相同即同篇做连通归并（决定 2）。
+
+    返回每个唯一论文的主键（排序保证确定性）。同一论文的 arXiv 记录
+    （`arxiv:2310.17007`）与期刊记录（标题相同、DOI 为 slug 无法解析）
+    会经标题键合并成 1 篇，不会把 2 篇算成 3 成员。
+    """
+    n = len(group)
+    if n == 0:
+        return []
+    parent = list(range(n))
+
+    def _find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    owner: Dict[str, int] = {}
+    for i, g in enumerate(group):
+        for k in paper_keys(g):
+            if k in owner:
+                ra, rb = _find(i), _find(owner[k])
+                if ra != rb:
+                    parent[rb] = ra
+            else:
+                owner[k] = i
+    comps: Dict[int, List[int]] = {}
+    for i in range(n):
+        comps.setdefault(_find(i), []).append(i)
+    return sorted(paper_key(group[idx[0]]) for idx in comps.values())
+
+
+def _direction_ratio(group: List[Dict[str, Any]]) -> float:
+    """团内命中核心范式（强场操控 / HHG 超快测量）的唯一论文比例。
+
+    只用于 cross_domain 标记（决定 3）：跨领域大簇保留不删，交
+    topic_match 的 LLM 仲裁判定。sources 不可用或探测失败返回 -1.0
+    （调用方据此不打标记，fail-open）。
+    """
+    try:
+        from .sources import core_theme_hit
+    except Exception:
+        return -1.0
+    seen: set = set()
+    hits = 0
+    total = 0
+    try:
+        for g in group:
+            k = paper_key(g)
+            if k in seen:
+                continue
+            seen.add(k)
+            text = " ".join([
+                str(g.get("title", "") or ""),
+                " ".join(g.get("keywords") or []),
+                str(g.get("summary", "") or "")[:300],
+            ])
+            total += 1
+            if core_theme_hit(text) is not None:
+                hits += 1
+    except Exception:
+        return -1.0
+    return (hits / total) if total else -1.0
+
+
+def _split_similarity(fa: Tuple[set, set], fb: Tuple[set, set]) -> float:
+    """拆分类的强相似度：标题为主（0.7）+ 关键词（0.3），泛词抑制。
+
+    与归簇通道口径独立（拆分只在超大类内部使用，不再依赖 SIM 通道
+    开关）；分母同样取原始集合，防泛词抑制把分母剔小后虚高。
+    """
+    kw_a, kw_b = fa[0] - _SimGenericKeywords, fb[0] - _SimGenericKeywords
+    ti_a, ti_b = fa[1] - _SimGenericTitle, fb[1] - _SimGenericTitle
+    return (
+        SPLIT_TITLE_WEIGHT * _jaccard_specific(ti_a, ti_b, fa[1], fb[1])
+        + (1.0 - SPLIT_TITLE_WEIGHT) * _overlap_specific(kw_a, kw_b, fa[0], fb[0])
+    )
+
+
+def _split_large_group(group: List[Dict[str, Any]]) -> List[List[Dict[str, Any]]]:
+    """超大连通分量二级拆分（决定 3）。
+
+    触发条件：唯一论文数 > LARGE_CLUSTER_SPLIT_THRESHOLD（20）。用
+    "标题为主（0.7）+ 关键词（0.3）"的更强特征在 SPLIT_SIM_THRESHOLD
+    （0.30）重算子连通分量；唯一论文 <3 的碎片并回平均相似最高的
+    大片（避免孤儿回灌）。若拆完只剩 1 片（强特征也没能分开），原样
+    返回 [group]，不做无意义拆分。
+    """
+    if len(group) < MIN_CLUSTER_MEMBERS + 1:
+        return [group]
+    if len(_unique_papers(group)) <= LARGE_CLUSTER_SPLIT_THRESHOLD:
+        return [group]
+
+    feats = [
+        (_kw_tokens_v2(g.get("keywords")), _tokens_v2(g.get("title", "")))
+        for g in group
+    ]
+    n = len(group)
+    parent = list(range(n))
+
+    def _find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def _union(a: int, b: int) -> None:
+        ra, rb = _find(a), _find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            if _split_similarity(feats[i], feats[j]) >= SPLIT_SIM_THRESHOLD:
+                _union(i, j)
+
+    comps: Dict[int, List[int]] = {}
+    for i in range(n):
+        comps.setdefault(_find(i), []).append(i)
+    parts_idx = list(comps.values())
+
+    def _part_papers(idx: List[int]) -> List[str]:
+        return _unique_papers([group[i] for i in idx])
+
+    big = [p for p in parts_idx if len(_part_papers(p)) >= MIN_CLUSTER_MEMBERS]
+    small = [p for p in parts_idx if len(_part_papers(p)) < MIN_CLUSTER_MEMBERS]
+    if len(big) <= 1:
+        # 拆不出第二个合格片：要么本就一体，要么全部碎片（原样返回）
+        return [group]
+
+    for sp in small:
+        best, best_sim = None, -1.0
+        for bp in big:
+            vals = [_split_similarity(feats[i], feats[j]) for i in sp for j in bp]
+            sim = (sum(vals) / len(vals)) if vals else 0.0
+            if sim > best_sim:
+                best, best_sim = bp, sim
+        if best is not None:
+            best.extend(sp)
+
+    return [[group[i] for i in sorted(p)] for p in big]
+
+
 def form_new_clusters(
     registry: Dict[str, Any],
     threshold: float = FORM_CLUSTER_SIM_THRESHOLD,
@@ -828,53 +1053,73 @@ def form_new_clusters(
             frontier = nxt
         group = [orphans[i] for i in group_idx]
 
-        if len(group) < min_members:
-            # 单篇不成簇：本轮已试过 → deferred（不静默丢失）
-            deferred.extend(group)
-            continue
+        # v7.3.21（决定 3）：超大类（唯一论文 > 20）先二级拆分成若干候选片，
+        # 每片独立过"唯一论文 ≥3 + 换皮查重"两道关。
+        parts = _split_large_group(group) if large_split_enabled() else [group]
+        dedup_on = paper_dedup_enabled()
+        for part in parts:
+            if dedup_on:
+                puniq = _unique_papers(part)
+                pcount = len(puniq) if puniq else len(part)
+            else:
+                puniq, pcount = [], len(part)
+            if pcount < min_members:
+                # 唯一论文不足（含"3 条记录 2 篇唯一"）/ 单篇不成簇：
+                # 本轮已试过 → deferred（不静默丢失）
+                deferred.extend(part)
+                continue
 
-        # 与全部已有簇查重（防换皮重开；关键词 overlap 口径与归簇一致）。
-        # v6.10.28: 阈值独立为 FORM_CLUSTER_DEDUP_THRESHOLD（0.45）——原与
-        # 聚团共用 0.30，部分重叠但研究问题不同的团被误杀（超快光谱孤儿
-        # 团与 HHG 簇共享泛词即被挡），阈值提高后仅"主题高度重合"拒开。
-        candidate_title = "、".join(_top_group_keywords(group))
-        candidate_kw = kw_set([k for g in group for k in (g.get("keywords") or [])])
-        too_close = False
-        for c in all_clusters + formed:
-            kw_sim = _overlap(candidate_kw, kw_set(c.get("keywords")))
-            ti_sim = _jaccard(_tokenize(candidate_title), _tokenize(c.get("title", "")))
-            if 0.7 * kw_sim + 0.3 * ti_sim >= FORM_CLUSTER_DEDUP_THRESHOLD:
-                too_close = True
-                break
-        if too_close:
-            # 团员全部退回 deferred（防止同轮反复聚同一个不合格团）
-            deferred.extend(group)
-            continue
+            # 与全部已有簇查重（防换皮重开；关键词 overlap 口径与归簇一致）。
+            # v6.10.28: 阈值独立为 FORM_CLUSTER_DEDUP_THRESHOLD（0.45）——原与
+            # 聚团共用 0.30，部分重叠但研究问题不同的团被误杀（超快光谱孤儿
+            # 团与 HHG 簇共享泛词即被挡），阈值提高后仅"主题高度重合"拒开。
+            candidate_title = "、".join(_top_group_keywords(part))
+            candidate_kw = kw_set([k for g in part for k in (g.get("keywords") or [])])
+            too_close = False
+            for c in all_clusters + formed:
+                kw_sim = _overlap(candidate_kw, kw_set(c.get("keywords")))
+                ti_sim = _jaccard(_tokenize(candidate_title), _tokenize(c.get("title", "")))
+                if 0.7 * kw_sim + 0.3 * ti_sim >= FORM_CLUSTER_DEDUP_THRESHOLD:
+                    too_close = True
+                    break
+            if too_close:
+                # 团员全部退回 deferred（防止同轮反复聚同一个不合格团）
+                deferred.extend(part)
+                continue
 
-        cluster = {
-            "cluster_id": _new_cluster_id(existing_ids),
-            "title": candidate_title,
-            "keywords": sorted(candidate_kw)[:12],
-            "summary": "",  # 待 cluster_distill 提炼
-            "member_source_ids": [g.get("source_id", "") for g in group],
-            "member_summaries": [
-                {
-                    "source_id": g.get("source_id", ""),
-                    "title": g.get("title", ""),
-                    "summary": g.get("summary", ""),
-                    "keywords": g.get("keywords", []) or [],
-                    "path": g.get("path", ""),
-                }
-                for g in group
-            ],
-            "status": CLUSTER_OPEN,
-            "linked_proposal_id": None,
-            "created_at": now_utc(),
-            "updated_at": now_utc(),
-        }
-        existing_ids.add(cluster["cluster_id"])
-        all_clusters.append(cluster)
-        formed.append(cluster)
+            # 跨领域簇只打标记、不删簇——交 topic_match 的 LLM 仲裁判定
+            ratio = _direction_ratio(part)
+            cross_domain = bool(ratio >= 0 and pcount >= CROSS_DOMAIN_MIN_PAPERS
+                                and ratio < CROSS_DOMAIN_DIRECTION_RATIO)
+            cluster = {
+                "cluster_id": _new_cluster_id(existing_ids),
+                "title": candidate_title,
+                "keywords": sorted(candidate_kw)[:12],
+                "summary": "",  # 待 cluster_distill 提炼
+                "member_source_ids": [g.get("source_id", "") for g in part],
+                "member_summaries": [
+                    {
+                        "source_id": g.get("source_id", ""),
+                        "title": g.get("title", ""),
+                        "summary": g.get("summary", ""),
+                        "keywords": g.get("keywords", []) or [],
+                        "path": g.get("path", ""),
+                    }
+                    for g in part
+                ],
+                "unique_paper_count": pcount,
+                "paper_keys": puniq,
+                "duplicate_record_count": (len(part) - len(puniq)) if puniq else 0,
+                "cross_domain": cross_domain,
+                "direction_hit_ratio": round(ratio, 3) if ratio >= 0 else None,
+                "status": CLUSTER_OPEN,
+                "linked_proposal_id": None,
+                "created_at": now_utc(),
+                "updated_at": now_utc(),
+            }
+            existing_ids.add(cluster["cluster_id"])
+            all_clusters.append(cluster)
+            formed.append(cluster)
 
     # orphans 收敛为：剩余可聚项 + 本轮已试过种子的散料
     registry["orphans"] = [orphans[i] for i in sorted(remaining)] + deferred

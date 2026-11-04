@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""
+test_cluster_paper_identity.py — 论文级去重 + 超大簇二级拆分回归（v7.3.21）
+
+覆盖范围（对应用户裁决 决定 2 / 决定 3）：
+    ① 论文身份键：DOI > arXiv ID（含 `2404_05830` 下划线写法）> 归一化标题；
+    ② 3 条记录 / 2 篇唯一论文 → 不成团（门槛按唯一论文计数）；
+    ③ 3 篇唯一论文 → 正常成团，unique_paper_count=3；
+    ④ 去重开关 LINSAI_CLUSTER_DEDUP_PAPERS=off → 回退记录计数（可回滚）；
+    ⑤ 超大簇拆分：>20 唯一论文的连通分量切成 2 片，每片 ≥3 篇唯一；
+    ⑥ 拆分开关 LINSAI_CLUSTER_SPLIT=off → 不拆分（1 簇 24 篇）；
+    ⑦ 跨领域标记：方向命中率 <0.6 且 ≥8 篇 → cross_domain=True（保留不删）；
+    ⑧ 注册门槛 _new_gates 优先读 unique_paper_count。
+
+用法：
+    python3 scripts/self_test.py --module   # 随全量模块回归执行
+"""
+
+import os
+import sys
+import unittest
+
+_SCRIPTS_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+_TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _TESTS_DIR not in sys.path:
+    sys.path.insert(0, _TESTS_DIR)
+
+from test_runner import TestSuite  # noqa: E402
+
+from weekend_pipeline import clusters as C  # noqa: E402
+
+_SHARED_KW = [
+    "harmonic emission", "wannier interpolation", "interband coherence", "periodic gauge",
+]
+_SUM_BASE = (
+    "本文在周期性规范下采用 Wannier 插值构建带分辨的布洛赫态，系统比较了带间相干与晶体动量"
+    "选择对谐波发射的贡献，并定量分解了退相干时间对发射强度的影响，给出了可复现的数值流程。"
+)
+
+
+def _item(sid, title, keywords=None, summary=""):
+    return {
+        "source_id": sid,
+        "title": title,
+        "keywords": list(keywords or []),
+        "summary": summary,
+        "path": "",
+    }
+
+
+def _zno(i, sid=None):
+    return _item(
+        sid or f"paper:2023-a{i:02d}",
+        f"High harmonic generation and interband coherence in wurtzite ZnO valence band sample a{i}",
+        ["zno", "wurtzite", "valence band", "高次谐波"] + _SHARED_KW,
+        _SUM_BASE + f"研究对象为纤锌矿 ZnO 的价带样品 a{i}，取向为 c 轴，观测高次谐波发射。",
+    )
+
+
+def _weyl(i, sid=None):
+    return _item(
+        sid or f"paper:2024-b{i:02d}",
+        f"Chiral anomaly signatures in Weyl semimetal Berry curvature sample b{i}",
+        ["weyl", "chiral anomaly", "berry curvature"] + _SHARED_KW,
+        _SUM_BASE + f"研究对象为 Weyl 半金属的手征反常样品 b{i}，磁场沿 x 轴。",
+    )
+
+
+def _pinn(i):
+    return _item(
+        f"paper:2025-p{i:02d}",
+        f"Physics-informed neural networks for PDE inverse problems in finance sample p{i}",
+        [
+            "physics-informed neural networks", "inverse problems",
+            "partial differential equations", "financial derivative pricing",
+            "operator learning", "boundary conditions",
+        ],
+        "本文用物理信息神经网络求解偏微分方程反问题，并将其用于金融衍生品定价，"
+        "比较了算子学习与边界约束对收敛速度的影响。",
+    )
+
+
+class ClusterPaperIdentityTests(TestSuite):
+    def __init__(self):
+        super().__init__("论文级去重 + 超大簇拆分（v7.3.21）")
+
+    def setup(self):
+        self._saved = {
+            k: os.environ.get(k) for k in (
+                C.PAPER_DEDUP_ENV, C.LARGE_CLUSTER_SPLIT_ENV, C.SIM_CHANNEL_ENV,
+            )
+        }
+
+    def teardown(self):
+        for k, v in self._saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    # ── 论文身份键 ────────────────────────────────────────────────────
+    def _test_paper_key_arxiv_variants(self):
+        self.assert_eq(
+            C.paper_key(_item("paper:2023-2310.17007-high-harmonic", "x")),
+            "arxiv:2310.17007", "带日期前缀的 arXiv 写法归一")
+        self.assert_eq(
+            C.paper_key(_item("paper:2024-2404_05830-spin-high-harmonic", "x")),
+            "arxiv:2404.05830", "下划线 arXiv 写法归一为点号")
+        self.assert_eq(
+            C.paper_key(_item("paper:2506.22860", "x")),
+            "arxiv:2506.22860", "纯 arXiv ID 直接命中")
+
+    def _test_paper_key_doi_priority(self):
+        a = _item("paper:2023-2310.17007-publisher", "Harmonic emission in ZnO",
+                  [], "x")
+        a["doi"] = "10.1103/PhysRevLett.126.123456"
+        self.assert_eq(C.paper_key(a), "doi:10.1103/physrevlett.126.123456",
+                       "DOI 优先于 arXiv ID")
+        # 真实语料的 DOI slug（10-1103-…）无法解析，靠同名标题归并
+        arxiv_rec = _item("paper:2023-2310.17007-high-harmonic-zno",
+                          "High harmonic generation in wurtzite ZnO")
+        doi_rec = _item("paper:2026-doi-10-1103-84vm-tvzm-high-harmonic-zno",
+                        "High harmonic generation in wurtzite ZnO")
+        self.assert_eq(len(C._unique_papers([arxiv_rec, doi_rec])), 1,
+                       "arXiv 记录与 DOI slug 记录同名 → 归并为 1 篇")
+
+    def _test_paper_key_title_normalized(self):
+        a = _item("paper:x", "Harmonic Emission in Wurtzite ZnO: A Wannier Study")
+        b = _item("paper:y", "harmonic emission in wurtzite zno (2024): a wannier study")
+        self.assert_eq(len(C._unique_papers([a, b])), 1,
+                       "同标题仅标点/大小写/年份不同 → 同一论文")
+        c = _item("paper:z", "Chiral anomaly in Weyl semimetals")
+        self.assert_true(C.paper_key(a) != C.paper_key(c), "不同标题 → 不同论文键")
+        # 无标题无 ID → 退回 source_id，两条记录不被错并
+        self.assert_true(
+            C.paper_key(_item("paper:q", "")) != C.paper_key(_item("paper:r", "")),
+            "无信息记录按 source_id 区分")
+
+    # ── 决定 2：唯一论文计数 ──────────────────────────────────────────
+    def _test_three_records_two_unique_not_formed(self):
+        """3 条记录 / 2 篇唯一论文 → 不得成团（决定 2 核心用例）。"""
+        dup = [
+            _item("paper:2023-2310.17007-harmonic-emission-in-zno",
+                  "Harmonic emission and interband coherence in wurtzite ZnO valence band",
+                  ["zno", "wurtzite", "valence band"] + _SHARED_KW, _SUM_BASE),
+            _item("paper:2310.17007",
+                  "Harmonic emission in wurtzite ZnO: publisher version",
+                  ["zno", "wurtzite", "valence band"] + _SHARED_KW, _SUM_BASE),
+            _zno(2),
+        ]
+        self.assert_eq(len(C._unique_papers(dup)), 2, "三条记录只应算 2 篇唯一论文")
+        registry = {"clusters": [], "orphans": list(dup)}
+        formed = C.form_new_clusters(registry)
+        self.assert_eq(len(formed), 0, "2 篇唯一 < 3 成员门槛，不得成团")
+        self.assert_eq(len(registry["orphans"]), 3, "团员退回 orphans，不静默丢失")
+
+    def _test_three_unique_formed(self):
+        registry = {"clusters": [], "orphans": [_zno(0), _zno(1), _zno(2)]}
+        formed = C.form_new_clusters(registry)
+        self.assert_eq(len(formed), 1, "3 篇唯一论文应成团")
+        self.assert_eq(formed[0]["unique_paper_count"], 3, "unique_paper_count 应为 3")
+        self.assert_eq(formed[0]["duplicate_record_count"], 0, "无重复记录")
+
+    def _test_dedup_switch_off_record_counting(self):
+        dup = [
+            _item("paper:2023-2310.17007-harmonic-emission-in-zno",
+                  "Harmonic emission and interband coherence in wurtzite ZnO valence band",
+                  ["zno", "wurtzite", "valence band"] + _SHARED_KW, _SUM_BASE),
+            _item("paper:2310.17007",
+                  "Harmonic emission in wurtzite ZnO: publisher version",
+                  ["zno", "wurtzite", "valence band"] + _SHARED_KW, _SUM_BASE),
+            _zno(2),
+        ]
+        os.environ[C.PAPER_DEDUP_ENV] = "off"
+        try:
+            registry = {"clusters": [], "orphans": list(dup)}
+            formed = C.form_new_clusters(registry)
+            self.assert_eq(len(formed), 1, "开关 off 回退记录计数（3 记录成立）")
+            self.assert_eq(formed[0]["unique_paper_count"], 3,
+                           "off 口径下按记录数计")
+        finally:
+            os.environ.pop(C.PAPER_DEDUP_ENV, None)
+
+    def _test_new_gate_prefers_unique_paper_count(self):
+        from weekend_pipeline.input_jobs import _new_gates
+        cluster = {
+            "member_summaries": [{"title": "A paper"}, {"title": "B paper"},
+                                 {"title": "C paper"}],
+            "member_source_ids": ["s1", "s2", "s3"],
+            "unique_paper_count": 2,
+            "distilled_by": "llm",
+            "title": "强场 高次谐波", "keywords": ["强场物理"], "summary": "",
+            "research_gap": "存在缺口",
+        }
+        ok, reason = _new_gates(cluster, [], ["强场"], 2)
+        self.assert_eq(ok, False, "注册门槛应按唯一论文数拒绝 2 篇簇")
+        self.assert_true("独立成员 2" in reason, "理由应报唯一论文 2 < 3")
+        cluster["unique_paper_count"] = 3
+        ok2, reason2 = _new_gates(cluster, [], ["强场"], 2)
+        self.assert_true("独立成员" not in reason2, "3 篇唯一时成员关应通过")
+
+    # ── 决定 3：超大簇二级拆分 ────────────────────────────────────────
+    def _test_large_group_split(self):
+        group = [_zno(i) for i in range(12)] + [_weyl(i) for i in range(12)]
+        self.assert_eq(len(C._unique_papers(group)), 24, "构造 24 篇唯一论文")
+        parts = C._split_large_group(group)
+        self.assert_eq(len(parts), 2, "24 篇应拆成 2 片")
+        for p in parts:
+            self.assert_true(len(C._unique_papers(p)) >= C.MIN_CLUSTER_MEMBERS,
+                             "每片须 ≥3 篇唯一论文")
+
+    def _test_split_switch_on_off(self):
+        group = [_zno(i) for i in range(12)] + [_weyl(i) for i in range(12)]
+        os.environ.pop(C.LARGE_CLUSTER_SPLIT_ENV, None)
+        registry = {"clusters": [], "orphans": list(group)}
+        formed = C.form_new_clusters(registry)
+        self.assert_eq(len(formed), 2, "拆分开：1 个超大类切成 2 个候选簇")
+        self.assert_eq(sum(c["unique_paper_count"] for c in formed), 24, "论文不丢")
+
+        os.environ[C.LARGE_CLUSTER_SPLIT_ENV] = "off"
+        try:
+            registry2 = {"clusters": [], "orphans": list(group)}
+            formed2 = C.form_new_clusters(registry2)
+            self.assert_eq(len(formed2), 1, "拆分关：不拆分，仍为 1 个簇")
+            self.assert_eq(formed2[0]["unique_paper_count"], 24, "整簇 24 篇")
+        finally:
+            os.environ.pop(C.LARGE_CLUSTER_SPLIT_ENV, None)
+
+    def _test_cross_domain_marked_not_dropped(self):
+        """跨领域大簇保留并打 cross_domain 标记（交 LLM 仲裁，不删）。"""
+        registry = {"clusters": [], "orphans": [_pinn(i) for i in range(9)]}
+        formed = C.form_new_clusters(registry)
+        self.assert_eq(len(formed), 1, "跨领域簇应保留成团")
+        self.assert_eq(formed[0]["cross_domain"], True,
+                       "方向命中率低且 ≥8 篇 → cross_domain=True")
+        self.assert_true(formed[0]["direction_hit_ratio"] is not None,
+                         "方向命中率应落盘供仲裁参考")
+
+    def _test_strong_field_cluster_not_cross_domain(self):
+        registry = {"clusters": [], "orphans": [_zno(i) for i in range(12)]}
+        formed = C.form_new_clusters(registry)
+        self.assert_eq(len(formed), 1, "同主题簇正常成团")
+        self.assert_eq(formed[0]["cross_domain"], False,
+                       "方向命中率高 → 不打跨领域标记")
+
+    def run_tests(self):
+        self._test_paper_key_arxiv_variants()
+        self._test_paper_key_doi_priority()
+        self._test_paper_key_title_normalized()
+        self._test_three_records_two_unique_not_formed()
+        self._test_three_unique_formed()
+        self._test_dedup_switch_off_record_counting()
+        self._test_new_gate_prefers_unique_paper_count()
+        self._test_large_group_split()
+        self._test_split_switch_on_off()
+        self._test_cross_domain_marked_not_dropped()
+        self._test_strong_field_cluster_not_cross_domain()
+
+
+if __name__ == "__main__":
+    suite = ClusterPaperIdentityTests()
+    suite.setup()
+    try:
+        suite.run_tests()
+    finally:
+        suite.teardown()
+    failed = [r for r in suite.results if not r.passed]
+    for r in suite.results:
+        print(("✓" if r.passed else "✗"), r.name, r.msg)
+    sys.exit(1 if failed else 0)
+
