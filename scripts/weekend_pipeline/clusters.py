@@ -19,6 +19,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -161,6 +162,174 @@ def _overlap(a: set, b: set) -> float:
     return len(a & b) / min(len(a), len(b))
 
 
+# ---------------------------------------------------------------------------
+# 相似度通道 v2（v7.3.1，开关 LINSAI_CLUSTER_SIM=v1 可回滚）
+# ---------------------------------------------------------------------------
+# 背景：v7.2.56 的标定口径（关键词 overlap 0.5 + 标题 Jaccard 0.25 + 摘要
+# Jaccard 0.25）在真实孤儿池上存在两个结构性问题——
+#   ① 领域泛词（强场物理 / 非线性光学 / 固态高次谐波 等）在关键词集合里
+#      占比极高，单条泛词命中即可让 overlap 过 0.15（1/6≈0.17），
+#      832 条孤儿在 0.15 阈值下连成 581 条巨型连通分量，被
+#      FORM_CLUSTER_DEDUP 0.45 整体拒绝 → 3 成员成团恒为 0；
+#   ② 同义不同形（高次谐波产生 / 固态高次谐波 / HHG；MoS$_2$ / MoS₂）
+#      未被归一，真实同主题对被系统性低估。
+# v2 通道因此做三件事：文本归一（arXiv/年份/化学式/缩写与全称）+ 领域
+# 泛词表抑制（三类通道各一份，离线按 1302 文档语料 df 统计生成，
+# 方向特异性词已白名单保留）+ 字段加权（标题 0.35 > 摘要 0.20）。
+# 阈值 0.15 与 3 成员门槛不变；开关置 v1 即恢复 v7.2.56 原口径。
+
+SIM_CHANNEL_ENV = "LINSAI_CLUSTER_SIM"
+SIM_CHANNEL_V1 = "v1"
+SIM_CHANNEL_V2 = "v2"
+SIM_FIELD_WEIGHTS = (0.45, 0.35, 0.20)  # 关键词 / 标题 / 摘要
+
+_SUB_TRANS = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789")
+_RE_ARXIV = re.compile(r"(arxiv[:\s]*)?\b\d{4}\.\d{4,5}(v\d+)?\b", re.I)
+_RE_DOI = re.compile(r"\b10\.\d{4,}/[^\s,;]+", re.I)
+_RE_YEAR = re.compile(r"[（(](?:19|20)\d{2}[)）]")
+_RE_DATE = re.compile(r"(20\d{2}[-年]\d{1,2}[-月]\d{1,2}日?|20\d{2}\d{4})")
+_RE_LATEX_SUB = re.compile(r"_\{?(\d+)\}?")
+
+_SIM_PHRASE_MAP = [
+    # 英文全称 → 缩写（含高频同义写法）
+    (re.compile(r"high[- ]order harmonic generation|high[- ]harmonic generation|harmonic generation", re.I), " hhg "),
+    (re.compile(r"extreme[- ]ultraviolet|xuv", re.I), " xuv "),
+    (re.compile(r"terahertz|thz", re.I), " thz "),
+    (re.compile(r"time[- ]dependent density functional( theory)?|tddft", re.I), " tddft "),
+    (re.compile(r"quantum geometric tensor|quantum geometry", re.I), " 量子几何 "),
+    (re.compile(r"berry curvature", re.I), " 贝里曲率 "),
+    (re.compile(r"moire|moiré|twisted bilayer", re.I), " moire "),
+    # 中文同义族（长词优先，避免被短词截断）
+    (re.compile(r"贝里曲率|berry曲率"), " 贝里曲率 "),
+    (re.compile(r"量子几何张量|量子几何"), " 量子几何 "),
+    (re.compile(r"高次谐波产生|高次谐波发射|固态高次谐波|固体高次谐波|高次谐波|谐波产生"), " 高次谐波 "),
+    (re.compile(r"极紫外"), " xuv "),
+    (re.compile(r"太赫兹"), " thz "),
+    (re.compile(r"含时密度泛函(理论)?"), " tddft "),
+    (re.compile(r"阿秒科学|阿秒物理|阿秒动力学|阿秒"), " 阿秒 "),
+    (re.compile(r"摩尔纹|摩尔超晶格|莫尔超晶格|莫尔"), " moire "),
+    (re.compile(r"外尔"), " weyl "),
+    # 运维简报套话（不属于研究主题）
+    (re.compile(r"林赛每日简报|每日简报|林赛简报|研究简报|文献简报|daily briefing", re.I), " "),
+]
+
+_STOP_EN = frozenset({
+    "the", "and", "of", "in", "for", "with", "from", "by", "on", "to", "a", "an",
+    "using", "based", "via", "study", "studies", "new", "effect", "effects", "role",
+    "toward", "towards", "insight", "insights", "analysis", "approach", "investigation",
+    "observation", "theory", "model", "models", "measurement", "measurements",
+    "experiment", "experiments", "results", "review", "system", "systems", "method",
+    "methods", "mechanism", "mechanisms", "application", "applications", "probe",
+    "probing", "induced", "driven",
+})
+
+_STOP_ZH = frozenset({
+    "研究", "方法", "我们", "以及", "可以", "通过", "基于", "进行", "系统", "不同",
+    "影响", "作用", "本文", "该工", "工作", "提出", "实现", "体系", "问题", "结果",
+    "表明", "具有", "一种", "主要", "重要", "方面", "过程", "条件", "情况", "其一",
+    "其二", "两项", "共同", "发展", "提供", "利用", "导致", "使得", "采用", "获得",
+    "显示", "揭示", "讨论", "对比", "结合", "这一", "其中", "此外", "因此", "从而",
+    "需要", "能够", "来自", "相关", "证明", "观察到", "理论", "分析", "探讨", "阐释",
+    "给出", "同时", "进一步", "方法学", "实验", "数值",
+})
+
+# 领域泛词表（离线按 1302 文档语料 df 生成：关键词 df≥5%、标题 df≥5%、
+# 摘要 df≥10%；方向特异性词如 量子几何/贝里曲率/莫尔超晶格/moire/tddft
+# 已从关键词表白名单剔除）。可按新语料增删，命中即视为"无区分度证据"。
+_SimGenericKeywords = frozenset({
+    "一性", "二维", "二维材料", "互作", "交变", "依赖", "信息", "偏振", "偶极", "光场",
+    "光子", "光学", "光电", "光谱", "共振", "关联", "凝聚", "几何", "函数", "分子",
+    "分辨", "劈裂", "力学", "动力", "动量", "半导", "压缩", "原子", "原理", "双层",
+    "反常", "反演", "反铁", "变磁", "周期", "响应", "器学", "场物", "增强", "墨烯",
+    "声子", "子体", "子光", "子几", "子动", "子学", "学习", "密度", "对称", "导体",
+    "射线", "尔效", "层间", "工程", "带内", "带间", "干涉", "平衡", "强场", "强场物理",
+    "快光", "快动", "性光", "性原", "性材", "性破", "扑材", "拓扑", "拓扑材料", "探测",
+    "控制", "效应", "散射", "方程", "旋劈", "旋电", "时间", "晶体", "机器", "材料",
+    "极化", "模型", "模拟", "次谐", "泵浦", "流子", "测量", "演对", "激光", "物理",
+    "理计", "电子", "电流", "电离", "电荷", "相互", "相位", "相变", "相干", "瞬态",
+    "石墨", "破缺", "磁体", "磁性", "称性", "空间", "第一", "第一性原理计算", "红外",
+    "线性", "经典", "结构", "绝缘", "维材", "缘体", "耦合", "联电", "聚态", "能带",
+    "能谷", "能量", "脉冲", "自旋", "自旋电子学", "计算", "调控", "谐波", "谱学",
+    "谷电", "超快", "超快光学", "超快光谱学", "跃迁", "轨道", "载流", "输运", "过渡",
+    "近似", "连续", "里曲", "重构", "量子", "量子光学", "金属", "铁磁", "间分", "阿秒",
+    "隧穿", "霍尔", "非线", "非线性光学", "驱动", "高次", "高次谐波",
+})
+_SimGenericTitle = frozenset({
+    "attosecond", "electron", "field", "hhg", "high", "light", "nonlinear", "optical",
+    "phase", "quantum", "spectroscopy", "spin", "time", "ultrafast", "wave",
+})
+_SimGenericSummary = frozenset({
+    "hhg", "中的", "了新", "产生", "体中", "作为", "供了", "依赖", "偏振", "光场",
+    "光子", "光学", "光谱", "关联", "几何", "分辨", "力学", "动力", "动量", "原子",
+    "参数", "发现", "周期", "响应", "对称", "平台", "强场", "强度", "拓扑", "探测",
+    "效应", "文提", "方案", "时间", "显著", "机制", "材料", "极化", "核心", "框架",
+    "模型", "模拟", "次谐", "测量", "激光", "物理", "电子", "直接", "相位", "相干",
+    "磁体", "示了", "称性", "空间", "立了", "线性", "结构", "耦合", "能带", "能量",
+    "脉冲", "自旋", "观测", "计算", "诱导", "调控", "谐波", "超快", "轨道", "通道",
+    "量子", "铁磁", "阿秒", "非线", "驱动", "高次",
+})
+
+
+def sim_channel() -> str:
+    """当前相似度通道（默认 v2；LINSAI_CLUSTER_SIM=v1 回滚旧口径）。"""
+    return os.environ.get(SIM_CHANNEL_ENV, SIM_CHANNEL_V2).strip().lower()
+
+
+def _normalize_text(text: str) -> str:
+    """相似度通道 v2 文本归一：下标/LaTeX/arXiv/DOI/年份/同义词映射。"""
+    s = str(text or "").translate(_SUB_TRANS)
+    s = s.replace("$", "").replace("\\", " ")
+    s = _RE_LATEX_SUB.sub(r"\1", s)
+    s = s.replace("{", " ").replace("}", " ")
+    s = _RE_ARXIV.sub(" ", s)
+    s = _RE_DOI.sub(" ", s)
+    s = _RE_YEAR.sub(" ", s)
+    s = _RE_DATE.sub(" ", s)
+    for rx, rep in _SIM_PHRASE_MAP:
+        s = rx.sub(rep, s)
+    return s
+
+
+def _tokens_v2(text: str) -> set:
+    """v2 分词：英文词（去停用）+ 化学式（MoS2/WS2）+ 中文 2-gram（去停用）。"""
+    s = _normalize_text(text)
+    tokens = set()
+    for m in re.finditer(r"[a-zA-Z]{3,}", s.lower()):
+        w = m.group()
+        if w not in _STOP_EN:
+            tokens.add(w)
+    for m in re.finditer(r"\b[A-Z][a-z]?(?:[A-Z][a-z]?)?\d+\b", s):
+        tokens.add(m.group().lower())
+    for m in re.finditer(r"[\u4e00-\u9fff]{2,}", s):
+        w = m.group()
+        for i in range(len(w) - 1):
+            gram = w[i:i + 2]
+            if gram not in _STOP_ZH:
+                tokens.add(gram)
+    return tokens
+
+
+def _kw_tokens_v2(keywords) -> set:
+    """v2 关键词分词：归一化整词 + 中文 2-gram（同义族经归一后自然合并）。"""
+    tokens = set()
+    for kw in (keywords or []):
+        nk = norm_keyword(kw)
+        if not nk:
+            continue
+        nt = _normalize_text(nk).strip()
+        if not nt:
+            continue
+        tokens.add(nt.replace(" ", "_"))
+        if re.search(r"[\u4e00-\u9fff]", nt):
+            for m in re.finditer(r"[\u4e00-\u9fff]{2,}", nt):
+                w = m.group()
+                for i in range(len(w) - 1):
+                    gram = w[i:i + 2]
+                    if gram not in _STOP_ZH:
+                        tokens.add(gram)
+    return tokens
+
+
 def cluster_summary_text(cluster: Dict[str, Any], limit: int = 800) -> str:
     """簇侧文本：簇摘要 + 成员摘要拼接（相似度摘要通道用）。
 
@@ -176,38 +345,79 @@ def cluster_summary_text(cluster: Dict[str, Any], limit: int = 800) -> str:
     return " ".join(parts)[:limit]
 
 
-def summary_similarity(item: Dict[str, Any], cluster: Dict[str, Any]) -> float:
-    """摘要条目 vs 簇的相似度：关键词 overlap 0.5 + 标题 Jaccard 0.25 + 摘要正文 0.25。
-
-    v6.10.28: 新增摘要正文通道（原 0.7/0.3 双通道）。关键词仍是主题
-    最强信号，正文 2-gram 作关键词漏提时的兜底；标题权重下调以让位。
-    """
-    kw_a = kw_set(item.get("keywords"))
-    kw_b = kw_set(cluster.get("keywords"))
-    ti_a = _tokenize(item.get("title", ""))
-    ti_b = _tokenize(cluster.get("title", ""))
-    su_a = _tokenize((item.get("summary") or "")[:SUMMARY_TEXT_LIMIT])
-    su_b = _tokenize(cluster_summary_text(cluster))
-    return (
-        0.5 * _overlap(kw_a, kw_b)
-        + 0.25 * _jaccard(ti_a, ti_b)
-        + 0.25 * _jaccard(su_a, su_b)
+def _features(item: Dict[str, Any], cluster_side: bool = False) -> Tuple[set, set, set]:
+    """抽取三通道特征（关键词 / 标题 / 摘要正文），随通道开关切换口径。"""
+    if sim_channel() == SIM_CHANNEL_V1:
+        kw = kw_set(item.get("keywords"))
+        ti = _tokenize(item.get("title", ""))
+        su = _tokenize(
+            cluster_summary_text(item) if cluster_side
+            else (item.get("summary") or "")[:SUMMARY_TEXT_LIMIT]
+        )
+        return kw, ti, su
+    kw = _kw_tokens_v2(item.get("keywords"))
+    ti = _tokens_v2(item.get("title", ""))
+    su = _tokens_v2(
+        cluster_summary_text(item) if cluster_side
+        else (item.get("summary") or "")[:SUMMARY_TEXT_LIMIT]
     )
+    return kw, ti, su
+
+
+def _overlap_specific(spec_a: set, spec_b: set, raw_a: set, raw_b: set) -> float:
+    """v2 overlap：分子 = 具体词（抑制后）交集，分母 = 原始较小集合。
+
+    分母若也用抑制后集合，某条目的关键词被泛词表剔到只剩 1-2 个词时，
+    单点巧合即得 overlap=1.0（v7.3.18 实测使 5 条 borderline 夹具误判
+    为直接归簇）。分母取原始集合，泛词抑制只减分子不缩分母。
+    """
+    if not spec_a or not spec_b or not raw_a or not raw_b:
+        return 0.0
+    return len(spec_a & spec_b) / min(len(raw_a), len(raw_b))
+
+
+def _jaccard_specific(spec_a: set, spec_b: set, raw_a: set, raw_b: set) -> float:
+    """v2 Jaccard：分子 = 具体词交集，分母 = 原始并集（同上防分母缩水）。"""
+    if not spec_a or not spec_b:
+        return 0.0
+    den = len(raw_a | raw_b)
+    return len(spec_a & spec_b) / den if den else 0.0
+
+
+def _score_features(fa: Tuple[set, set, set], fb: Tuple[set, set, set],
+                    channel: Optional[str] = None) -> float:
+    """按通道口径组合三通道分（v1 旧口径 / v2 泛词抑制 + 字段加权）。"""
+    channel = channel or sim_channel()
+    if channel == SIM_CHANNEL_V1:
+        return (
+            0.5 * _overlap(fa[0], fb[0])
+            + 0.25 * _jaccard(fa[1], fb[1])
+            + 0.25 * _jaccard(fa[2], fb[2])
+        )
+    kw_a, kw_b = fa[0] - _SimGenericKeywords, fb[0] - _SimGenericKeywords
+    ti_a, ti_b = fa[1] - _SimGenericTitle, fb[1] - _SimGenericTitle
+    su_a, su_b = fa[2] - _SimGenericSummary, fb[2] - _SimGenericSummary
+    w_kw, w_ti, w_su = SIM_FIELD_WEIGHTS
+    return (
+        w_kw * _overlap_specific(kw_a, kw_b, fa[0], fb[0])
+        + w_ti * _jaccard_specific(ti_a, ti_b, fa[1], fb[1])
+        + w_su * _overlap_specific(su_a, su_b, fa[2], fb[2])
+    )
+
+
+def summary_similarity(item: Dict[str, Any], cluster: Dict[str, Any]) -> float:
+    """摘要条目 vs 簇的相似度（三通道：关键词 0.45 / 标题 0.35 / 摘要 0.20）。
+
+    v7.3.1: v2 通道对领域泛词做抑制、对同义不同形做归一，标题权重高于
+    摘要（标题是最具体的主题信号）；`LINSAI_CLUSTER_SIM=v1` 回滚旧口径
+    （0.5/0.25/0.25）。
+    """
+    return _score_features(_features(item), _features(cluster, cluster_side=True))
 
 
 def item_similarity(a: Dict[str, Any], b: Dict[str, Any]) -> float:
     """两条摘要之间的相似度（orphan 聚团用），三通道口径与归簇一致。"""
-    kw_a = kw_set(a.get("keywords"))
-    kw_b = kw_set(b.get("keywords"))
-    ti_a = _tokenize(a.get("title", ""))
-    ti_b = _tokenize(b.get("title", ""))
-    su_a = _tokenize((a.get("summary") or "")[:SUMMARY_TEXT_LIMIT])
-    su_b = _tokenize((b.get("summary") or "")[:SUMMARY_TEXT_LIMIT])
-    return (
-        0.5 * _overlap(kw_a, kw_b)
-        + 0.25 * _jaccard(ti_a, ti_b)
-        + 0.25 * _jaccard(su_a, su_b)
-    )
+    return _score_features(_features(a), _features(b))
 
 
 def cluster_similarity(a: Dict[str, Any], b: Dict[str, Any]) -> float:
@@ -575,11 +785,14 @@ def form_new_clusters(
         return formed
 
     # ── 邻接表一次预计算（v7.2.56）──
+    # v7.3.1: 特征（分词结果）逐条预计算一次，避免 O(n²) 内重复归一化
     n = len(orphans)
+    channel = sim_channel()
+    feats = [_features(o) for o in orphans]
     neighbors: List[set] = [set() for _ in range(n)]
     for i in range(n):
         for j in range(i + 1, n):
-            if item_similarity(orphans[i], orphans[j]) >= threshold:
+            if _score_features(feats[i], feats[j], channel) >= threshold:
                 neighbors[i].add(j)
                 neighbors[j].add(i)
 

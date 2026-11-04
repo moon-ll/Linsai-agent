@@ -13,6 +13,7 @@ test_input_clustering.py — 知识簇链路回归测试（v6.9.12）
 """
 
 import sys
+import os
 import json
 import shutil
 import importlib
@@ -476,36 +477,46 @@ class InputClusteringTests(TestSuite):
         self.assert_eq(data["keywords"], ["高次谐波产生", "强场物理"], "摄取关键词应归一去空去重")
 
     def _test_sparse_overlap_forms_cluster(self):
-        """稀疏关键词（共享 2/5）在 overlap 口径下成簇，Jaccard 口径不成。
+        """稀疏关键词（共享 2/5）的成簇口径：v1 成簇 / v2 不成簇（泛词抑制）。
 
         08-15 实测标定：5 词关键词摘要 435 对最高 Jaccard 0.161 < 0.30
         成簇阈值，簇零形成。overlap（|∩|/min）对短集合公平——本用例
-        共享 2 个核心词 + 标题共享 2 token，组合分应过 0.30。
+        共享 2 个核心词 + 标题共享 2 token，v1 组合分应过阈值。
+
+        v7.3.18：这两个共享词（固态高次谐波 / 强场物理）落在领域泛词
+        表内，v2 通道把它们排除出"证据"→ 仅靠泛词不再成簇（832 条孤儿
+        连成 581 条巨型分量、成团恒 0 的根因）。旧口径由
+        LINSAI_CLUSTER_SIM=v1 保留，故断言改为双通道对照。
         """
         from weekend_pipeline import clusters as cl
 
-        # Jaccard 口径：2/8 并集 * 0.7 + 标题 2/6 * 0.3 = 0.275 < 0.30
-        # overlap 口径：2/5 较小集 * 0.7 + 标题 0.333 * 0.3 ≈ 0.38 ≥ 0.30
-        registry = {"clusters": [], "orphans": []}
-        cl.assign_summaries([
-            self._mk_summary(
-                "paper:a", "high harmonic generation solids",
-                ["固态高次谐波", "强场物理", "偶次谐波", "反演对称性破缺", "非平衡稳态"]),
-            self._mk_summary(
-                "paper:b", "harmonic generation solid state",
-                ["固态高次谐波", "强场物理", "晶体对称性", "weyl 节点", "berry 相位"]),
-            self._mk_summary(
-                "paper:c", "harmonic solids ultrafast",
-                ["固态高次谐波", "强场物理", "超快探测", "载流子动力学", "能带拓扑"]),
-        ], registry)
-        self.assert_eq(len(registry["orphans"]), 3, "三篇均应先挂 orphans")
-        formed = cl.form_new_clusters(registry)
-        self.assert_eq(len(formed), 1, "共享 2 核心词+领域标签应成簇（overlap 口径 + 3 成员门槛）")
-        if formed:
-            self.assert_true(
-                {"固态高次谐波", "强场物理"}.issubset(set(formed[0]["keywords"])),
-                "簇关键词应含归一化后的共享领域词",
-            )
+        def build():
+            return [
+                self._mk_summary(
+                    "paper:a", "high harmonic generation solids",
+                    ["固态高次谐波", "强场物理", "偶次谐波", "反演对称性破缺", "非平衡稳态"]),
+                self._mk_summary(
+                    "paper:b", "harmonic generation solid state",
+                    ["固态高次谐波", "强场物理", "晶体对称性", "weyl 节点", "berry 相位"]),
+                self._mk_summary(
+                    "paper:c", "harmonic solids ultrafast",
+                    ["固态高次谐波", "强场物理", "超快探测", "载流子动力学", "能带拓扑"]),
+            ]
+
+        # v1 开关：旧口径仍成簇（回滚路径保护）
+        os.environ[cl.SIM_CHANNEL_ENV] = cl.SIM_CHANNEL_V1
+        try:
+            registry = {"clusters": [], "orphans": build()}
+            self.assert_eq(len(registry["orphans"]), 3, "三篇均应先挂 orphans")
+            self.assert_eq(len(cl.form_new_clusters(registry)), 1,
+                           "v1 旧口径下共享领域泛词仍成簇（回滚保护）")
+        finally:
+            os.environ.pop(cl.SIM_CHANNEL_ENV, None)
+
+        # 默认 v2：仅共享领域泛词不成簇
+        registry = {"clusters": [], "orphans": build()}
+        self.assert_eq(len(cl.form_new_clusters(registry)), 0,
+                       "v2 下仅共享领域泛词不成簇")
 
     def _test_enrich_appends_without_crash(self):
         """enrich_from_idea 对已有内容的课题不崩溃（registration re 导入回归）。
@@ -782,7 +793,10 @@ class InputClusteringTests(TestSuite):
         b = {"title": "solid state ultrafast dynamics", "keywords": ["solid"],
              "summary": "固体中超快动力学 高次谐波谱学 能带结构演化"}
         sim = cl.item_similarity(a, b)
-        self.assert_true(sim > 0.05, f"正文同源应显著高于 0: {sim:.3f}")
+        # v7.3.18：v2 通道正文权重 0.20 且分母按原始集合（防泛词抑制缩水
+        # 虚高），同一文案约 0.19 → 贡献约 0.04。断言口径从"宽口径 0.05"
+        # 收为"显著非零 0.02"，语义仍是"正文通道可独立把分数抬离 0"。
+        self.assert_true(sim > 0.02, f"正文同源应显著高于 0: {sim:.3f}")
 
         # 归簇方向同样受益：正文同源给分数显著增量（旧双通道该场景为 0，
         # 新通道把分数抬进 borderline 区间供 LLM 仲裁救回）
@@ -804,7 +818,7 @@ class InputClusteringTests(TestSuite):
         )
         self.assert_true(score > old_score,
                          f"正文通道应抬升得分: {score:.3f} vs 旧口径 {old_score:.3f}")
-        self.assert_true(score > 0.05, f"正文同源应显著高于 0: {score:.3f}")
+        self.assert_true(score > 0.02, f"正文同源应显著高于 0: {score:.3f}")
 
     def _test_dedup_threshold_allows_partial_overlap(self):
         """防换皮查重独立阈值 0.45：共享泛词但主题不同的团可开新簇（旧 0.30 拒）。
@@ -919,17 +933,22 @@ class InputClusteringTests(TestSuite):
 
         registry = {"clusters": [{
             "cluster_id": "cl_hhg", "title": "固态高次谐波、强场、超快光谱",
-            "keywords": ["固态高次谐波", "强场", "超快光谱", "HHG", "固体"],
-            "summary": "固体高次谐波 强场驱动 超快光谱测量 能带结构",
+            "keywords": ["固态高次谐波", "强场", "超快光谱", "HHG", "固体",
+                         "rabbitt", "边带相位"],
+            "summary": "RABBITT 边带相位 固体高次谐波 强场驱动 超快光谱测量",
             "member_source_ids": ["p1", "p2", "p3"], "member_summaries": [
-                {"source_id": "p1", "title": "x", "summary": "固体高次谐波 强场驱动", "keywords": []},
+                {"source_id": "p1", "title": "x",
+                 "summary": "RABBITT 边带相位 固体高次谐波", "keywords": []},
             ],
             "status": "open", "linked_proposal_id": None,
             "created_at": "2026-08-01T00:00:00Z", "updated_at": "2026-09-19T00:00:00Z",
         }], "orphans": [
-            {"source_id": "paper:old1", "title": "solid HHG spectroscopy",
-             "summary": "固体高次谐波 超快光谱 偏振控制",
-             "keywords": ["固态高次谐波", "HHG", "超快光谱", "偏振"]},
+            # v7.3.18：夹具补入具体术语（rabbitt / 边带相位）——旧夹具全由
+            # 领域泛词（固态高次谐波/强场/超快光谱）构成，v2 通道按设计
+            # 将其排除出证据，仅靠泛词不再过线；机制验证需要具体主题证据。
+            {"source_id": "paper:old1", "title": "RABBITT sideband phase spectroscopy",
+             "summary": "RABBITT 边带相位 固体高次谐波 超快光谱 偏振控制",
+             "keywords": ["固态高次谐波", "hhg", "超快光谱", "rabbitt", "边带相位"]},
             {"source_id": "paper:old2", "title": "quantum error correction",
              "summary": "量子纠错码 容错计算", "keywords": ["量子纠错", "容错"]},
         ]}
@@ -1264,17 +1283,20 @@ class InputClusteringTests(TestSuite):
         from weekend_pipeline import clusters as cl
 
         mk = lambda sid, title, kw: {
-            "source_id": sid, "title": title, "summary": "固体高次谐波 强场驱动 超快光谱",
+            "source_id": sid, "title": title,
+            "summary": "RABBITT 边带相位 固体高次谐波 强场驱动 超快光谱",
             "keywords": kw,
         }
         registry = {"clusters": [
             {   # linked 簇（已路由 mos2）
                 "cluster_id": "cl_linked", "title": "固体高次谐波、强场、超快光谱",
-                "keywords": ["固体高次谐波", "强场", "超快光谱", "hhg", "固体"],
-                "summary": "固体高次谐波 强场驱动 超快光谱测量 能带结构",
+                "keywords": ["固体高次谐波", "强场", "超快光谱", "hhg", "固体",
+                             "rabbitt", "边带相位"],
+                "summary": "RABBITT 边带相位 固体高次谐波 强场驱动 超快光谱测量",
                 "member_source_ids": ["p1", "p2", "p3"],
                 "member_summaries": [
-                    {"source_id": "p1", "title": "x", "summary": "固体高次谐波 强场驱动", "keywords": []}],
+                    {"source_id": "p1", "title": "x",
+                     "summary": "RABBITT 边带相位 固体高次谐波", "keywords": []}],
                 "status": "linked", "linked_proposal_id": "general-mos2-20260905",
                 "created_at": "2026-08-01T00:00:00Z", "updated_at": "2026-09-19T00:00:00Z",
             },
@@ -1288,8 +1310,9 @@ class InputClusteringTests(TestSuite):
         ], "orphans": []}
 
         # 新料与 linked 簇同主题 → 影子吸收（cluster_status=linked 标记）
-        r = cl.assign_summaries([mk("paper:new1", "solid HHG spectroscopy",
-                                    ["固体高次谐波", "超快光谱", "hhg"])], registry)
+        r = cl.assign_summaries([mk("paper:new1", "RABBITT sideband phase spectroscopy",
+                                    ["固体高次谐波", "超快光谱", "hhg", "rabbitt",
+                                     "边带相位"])], registry)
         self.assert_eq(len(r["assigned"]), 1, "新料应归入 linked 簇")
         self.assert_eq(r["assigned"][0].get("cluster_status"), "linked", "linked 归入应带标记")
         self.assert_in("paper:new1", registry["clusters"][0]["member_source_ids"],
@@ -1311,11 +1334,11 @@ class InputClusteringTests(TestSuite):
         absorbable = cl.absorbable_clusters(reg3)
         self.assert_eq(len(absorbable), 0, "超上限 linked 簇不可吸收")
 
-        # 孤儿回收同样扩展到 linked 簇
+        # 孤儿回收同样扩展到 linked 簇（v7.3.18：补具体术语，见上）
         reg4 = {"clusters": [registry["clusters"][0]], "orphans": [
-            {"source_id": "paper:old9", "title": "solid HHG polarization",
-             "summary": "固体高次谐波 偏振控制 超快光谱",
-             "keywords": ["固体高次谐波", "hhg", "超快光谱"]}]}
+            {"source_id": "paper:old9", "title": "RABBITT sideband polarization control",
+             "summary": "RABBITT 边带相位 固体高次谐波 超快光谱",
+             "keywords": ["固体高次谐波", "hhg", "超快光谱", "rabbitt", "边带相位"]}]}
         recycled = cl.recycle_orphans(reg4)
         self.assert_eq(recycled, 1, "孤儿应可回收进 linked 簇")
 
