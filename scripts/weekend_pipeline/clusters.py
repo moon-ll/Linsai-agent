@@ -69,6 +69,11 @@ MIN_CLUSTER_MEMBERS = 3           # 成新簇最少成员数（v6.9.18: 2→3，
 # 来源入库会得到多个 source_id（arXiv 预印本/期刊版/不同检索源），按记录
 # 计数会把 2 篇伪装成 3 成员。开关置 off 回到 v7.3.20 的记录计数口径。
 PAPER_DEDUP_ENV = "LINSAI_CLUSTER_DEDUP_PAPERS"
+# v7.3.23（用户裁决 5b-1）：孤儿池身份去重——同一论文经不同来源入库会在
+# 孤儿池留下多条记录（arXiv 页 + 期刊页 + 简报转述），按 DOI/arXiv/归一
+# 标题连通归并成 1 条，防止重复记录占用池容量与 42 天清理预算。
+# 开关置 off 回到逐记录保留口径。
+ORPHAN_DEDUP_ENV = "LINSAI_ORPHAN_DEDUP"
 # v7.3.21（决定 3）：超大连通分量（唯一论文 > 20）二级拆分。用"标题为主"
 # 的更强特征重算子连通分量，每片须 ≥3 篇唯一论文；不足 3 篇的碎片并回
 # 最相近的一片，避免孤儿回灌。开关置 off 回到不拆分口径。
@@ -791,6 +796,11 @@ def large_split_enabled() -> bool:
     return _flag_on(LARGE_CLUSTER_SPLIT_ENV)
 
 
+def orphan_dedup_enabled() -> bool:
+    """孤儿池身份去重开关（LINSAI_ORPHAN_DEDUP，默认开）。"""
+    return _flag_on(ORPHAN_DEDUP_ENV)
+
+
 _RE_PAPER_DOI = re.compile(r"(?<![\d.])10\.\d{4,}/[^\s,;\"'）)]+", re.I)
 # arXiv ID：兼容 2310.17007 / 2404_05830（文件名把点写成下划线）
 _RE_PAPER_ARXIV = re.compile(r"(\d{4})[._](\d{4,5})(?:v\d+)?", re.I)
@@ -837,14 +847,12 @@ def paper_key(item: Dict[str, Any]) -> str:
     return paper_keys(item)[0]
 
 
-def _unique_papers(group: List[Dict[str, Any]]) -> List[str]:
-    """团内唯一论文数：按任一身份标识相同即同篇做连通归并（决定 2）。
+def _paper_identity_groups(items: List[Dict[str, Any]]) -> List[List[int]]:
+    """按 DOI/arXiv/归一标题「任一标识相同即同篇」做连通归并。
 
-    返回每个唯一论文的主键（排序保证确定性）。同一论文的 arXiv 记录
-    （`arxiv:2310.17007`）与期刊记录（标题相同、DOI 为 slug 无法解析）
-    会经标题键合并成 1 篇，不会把 2 篇算成 3 成员。
+    返回每组的原始下标列表（组内下标升序，组间按首下标升序，确定性）。
     """
-    n = len(group)
+    n = len(items)
     if n == 0:
         return []
     parent = list(range(n))
@@ -856,8 +864,8 @@ def _unique_papers(group: List[Dict[str, Any]]) -> List[str]:
         return x
 
     owner: Dict[str, int] = {}
-    for i, g in enumerate(group):
-        for k in paper_keys(g):
+    for i, item in enumerate(items):
+        for k in paper_keys(item):
             if k in owner:
                 ra, rb = _find(i), _find(owner[k])
                 if ra != rb:
@@ -867,7 +875,73 @@ def _unique_papers(group: List[Dict[str, Any]]) -> List[str]:
     comps: Dict[int, List[int]] = {}
     for i in range(n):
         comps.setdefault(_find(i), []).append(i)
-    return sorted(paper_key(group[idx[0]]) for idx in comps.values())
+    return sorted((sorted(g) for g in comps.values()), key=lambda g: g[0])
+
+
+def _unique_papers(group: List[Dict[str, Any]]) -> List[str]:
+    """团内唯一论文数：按任一身份标识相同即同篇做连通归并（决定 2）。
+
+    返回每个唯一论文的主键（排序保证确定性）。同一论文的 arXiv 记录
+    （`arxiv:2310.17007`）与期刊记录（标题相同、DOI 为 slug 无法解析）
+    会经标题键合并成 1 篇，不会把 2 篇算成 3 成员。
+    """
+    return sorted(paper_key(group[g[0]]) for g in _paper_identity_groups(group))
+
+
+def _orphan_richness(item: Dict[str, Any]) -> Tuple[int, int, int]:
+    """去重代表选择的信息丰度：有路径 > 摘要长 > 关键词多。"""
+    return (
+        1 if str(item.get("path", "") or "") else 0,
+        len(str(item.get("summary", "") or "")),
+        len(item.get("keywords") or []),
+    )
+
+
+def dedup_orphans(registry: Dict[str, Any]) -> int:
+    """孤儿池身份去重（v7.3.23，用户裁决 5b-1）。
+
+    同一论文经不同来源入库会在孤儿池留下多条记录（arXiv 页 + 期刊页 +
+    简报转述），按 DOI/arXiv/归一标题连通归并成 1 条：保留信息最丰的
+    代表（有路径 > 摘要长 > 关键词多，同分取最早 first_seen，再按
+    source_id 定序），代表缺失的 title/summary/path/keywords 从被并记录
+    补齐。零 LLM、幂等；重复调用第二次返回 0。
+
+    Returns:
+        被移除的冗余记录数。
+    """
+    if not orphan_dedup_enabled():
+        return 0
+    orphans = registry.get("orphans") or []
+    if len(orphans) < 2:
+        return 0
+    groups = _paper_identity_groups(orphans)
+    drop: set = set()
+    for g in groups:
+        if len(g) < 2:
+            continue
+        rep = g[0]
+        for i in g[1:]:
+            if _orphan_richness(orphans[i]) > _orphan_richness(orphans[rep]):
+                rep = i
+            elif _orphan_richness(orphans[i]) == _orphan_richness(orphans[rep]):
+                fi, fr = str(orphans[i].get("first_seen", "")), str(orphans[rep].get("first_seen", ""))
+                if fi and (not fr or fi < fr):
+                    rep = i
+                elif fi == fr and str(orphans[i].get("source_id", "")) < str(orphans[rep].get("source_id", "")):
+                    rep = i
+        target = orphans[rep]
+        for i in g:
+            if i == rep:
+                continue
+            other = orphans[i]
+            for k in ("title", "summary", "path", "keywords"):
+                if not target.get(k) and other.get(k):
+                    target[k] = other[k]
+            drop.add(i)
+    if not drop:
+        return 0
+    registry["orphans"] = [o for i, o in enumerate(orphans) if i not in drop]
+    return len(drop)
 
 
 def core_theme_members(cluster: Dict[str, Any]) -> List[Dict[str, Any]]:

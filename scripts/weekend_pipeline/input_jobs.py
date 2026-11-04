@@ -523,6 +523,11 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
     # v6.10.29: 孤儿回收——聚团后剩余孤儿与（含新簇的）全部 open 簇
     # 二次匹配，旧孤儿获得沿已有类融入的机会（否则 42 天清理=知识流失）
     recycled = recycle_orphans(registry)
+    # v7.3.23（用户裁决 5b-1）：孤儿池身份去重——同一论文的 arXiv 页/
+    # 期刊页/简报转述会在孤儿池留下多条记录，按 DOI/arXiv/归一标题归并
+    # 成 1 条（保留信息最丰代表），避免重复记录占用池容量与清理预算。
+    from .clusters import dedup_orphans
+    deduped = dedup_orphans(registry)
     # v6.10.29: 强场相关孤儿豁免 42 天清理（keep_fn 真 → theme_protected）
     pruned = prune_orphans(registry, keep_fn=_is_core_theme_orphan)
     theme_protected = sum(
@@ -625,6 +630,7 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
             for c in formed
         ],
         "orphan_recycled": recycled,
+        "orphan_deduped": deduped,
         "linked_absorbed": len(linked_absorbed),
         "linked_mounted": linked_mounted,
         # v7.2.4: orphan 直连课题路由结果（candidates/routed/mounted/remaining）
@@ -643,6 +649,7 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         "orphaned": len(result["orphaned"]),
         "new_clusters": len(formed),
         "orphan_recycled": recycled,
+        "orphan_deduped": deduped,
         "linked_absorbed": len(linked_absorbed),
         "linked_mounted": linked_mounted,
         "orphan_routed": len(orphan_route.get("routed", [])),

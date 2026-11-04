@@ -90,6 +90,7 @@ class ClusterPaperIdentityTests(TestSuite):
         self._saved = {
             k: os.environ.get(k) for k in (
                 C.PAPER_DEDUP_ENV, C.LARGE_CLUSTER_SPLIT_ENV, C.SIM_CHANNEL_ENV,
+                C.ORPHAN_DEDUP_ENV,
             )
         }
 
@@ -308,6 +309,33 @@ class ClusterPaperIdentityTests(TestSuite):
         self.assert_eq(C.evidence_paper_count(cluster), 1,
                        "两条同文记录只算 1 篇，证据链不足 3 篇")
 
+    # ── 孤儿池身份去重（v7.3.23 决定 5b-1）───────────────────────────
+    def _test_orphan_pool_dedup(self):
+        thin = _item("paper:2508.16166", "High harmonic generation in wurtzite ZnO")
+        rich = _item("paper:2026-2508.16166-high-harmonic-zno",
+                     "High harmonic generation in wurtzite ZnO",
+                     ["zno", "高次谐波"], _SUM_BASE + "观测高次谐波发射。")
+        other = _item("paper:2604.12602", "Attosecond beamline for XUV pump probe",
+                      ["attosecond"], _SUM_BASE)
+        reg = {"clusters": [], "orphans": [thin, rich, other]}
+        removed = C.dedup_orphans(reg)
+        self.assert_eq(removed, 1, "两条同 arXiv 记录归并 1 条")
+        self.assert_eq(len(reg["orphans"]), 2, "孤儿池 3 → 2 条唯一")
+        kept = [o for o in reg["orphans"] if "2508.16166" in o["source_id"]][0]
+        self.assert_eq(kept["source_id"], rich["source_id"],
+                       "保留信息更丰的代表（有摘要/关键词）")
+        self.assert_eq(C.dedup_orphans(reg), 0, "重复调用幂等，第二次移除 0 条")
+
+    def _test_orphan_dedup_switch_off(self):
+        os.environ[C.ORPHAN_DEDUP_ENV] = "off"
+        thin = _item("paper:2508.16166", "High harmonic generation in wurtzite ZnO")
+        rich = _item("paper:2026-2508.16166-high-harmonic-zno",
+                     "High harmonic generation in wurtzite ZnO",
+                     ["zno"], _SUM_BASE)
+        reg = {"clusters": [], "orphans": [thin, rich]}
+        self.assert_eq(C.dedup_orphans(reg), 0, "开关 off 时不去重")
+        self.assert_eq(len(reg["orphans"]), 2, "开关 off 保留两条记录")
+
     def run_tests(self):
         self._test_paper_key_arxiv_variants()
         self._test_paper_key_doi_priority()
@@ -324,6 +352,8 @@ class ClusterPaperIdentityTests(TestSuite):
         self._test_filtered_below_three_not_new()
         self._test_normal_cluster_unfiltered()
         self._test_filtered_dedup_counts_unique()
+        self._test_orphan_pool_dedup()
+        self._test_orphan_dedup_switch_off()
 
 
 if __name__ == "__main__":
