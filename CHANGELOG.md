@@ -1,5 +1,17 @@
 # 变更记录
 
+## v7.3.19 - 2026-11-04 monitor 评分通道兜底（hermes 空输出 → 直连评审）+ ssh R2 刷新落盘 0.83
+
+- **根因定位**：`_run_monitor_step` 经 hermes reviewer profile 调用，实测 **rc=0 但 stdout 为空**（stderr 亦空）→ `_call_reviewer` 判 `success=True`/`output=""` → 下游 `monitor_independent_score=0`、`success=False` 不落盘，卡住晋级门条件②。order（210s/400s）、houston（210s）、ssh（约 16min）四轮均复现。**不是 prompt 过长**：monitor prompt ≈3.7KB，只传文件路径；真凶是 agent 通道静默失败 + 直连链上的推理型模型空输出。
+- **修复**（`scripts/adversarial/monitor.py`，小步可回滚）：
+  1. 新增 `_build_inline_context()`，把评审视图 + critic 摘要内联，直连通道零工具依赖；
+  2. hermes 空输出 / 非零退出 / TimeoutExpired / 异常四种失败统一降级 `_gateway_review()`（`llm_gateway.llm_complete` 单轮直连，内联上限 `GATEWAY_INLINE_LIMIT=120000`）；
+  3. 通道偏好改 `panel`（kimi→claude→glm）——账本实证 `governance` 链（glm→minimax）在 25k–32k prompt 下**双双 think-only**（`finish_reason=length`，4096 completion 预算全耗于推理、content 为空），kimi 是当时唯一能出正文的通道；
+  4. 返回值补 `channel`（hermes/gateway）+ `provider` + `elapsed_s`，便于账本追溯。
+- **验证（至少一课题刷新成功）**：`general-ssh-weyl-20260920` R2 monitor——hermes 空输出 → glm think-only（≈50s）→ minimax think-only（≈51s）→ **kimi 331.78s 出 2930 字评审**；`last_monitor_score 0.82→0.83`、`optimization_rounds 1→2`、`last_monitor_at=2026-11-04T14:20:17Z`、`last_monitor_assessment` 落盘；账本 4 条调用见 `memory/usage/step-usage-2026-11.jsonl`。全程未手写分数。
+- **测试**：新增 `scripts/tests/test_monitor_reviewer_fallback.py` **6/6**（空输出降级、hermes 有输出不走 gateway、双通道失败带 `gateway_error`、rc=1 降级、内联仅读存在的 .md、无内联不调 gateway）。
+- **已知限制**：kimi 单次 331s（视图 111KB），monitor 刷新总耗时约 6 分钟；后续可考虑视图裁剪或两段式评审。
+
 ## v7.3.17 - 2026-11-04 P0 清账 + 评审团核销回写 + 监视图刷新
 
 - **账本清账**：order / ssh / houston 三份 `06_panel/panel-verify-report.md` 复核结论（通过）回写 `_lifecycle.json`——`panel_review_completed_for_round` 置 1、`panel_review_requested=False`；6 条陈旧 P0 全部具备 `resolved_by` 与 `round_resolved`（4 条由 11-03 引擎核销已标注，houston 2 条补写 `engine-panel-20261104`）。写前备份 `memory/backups/_lifecycle.json.bak-20261104-*`，全程 `file_lock("lifecycle")` + 原子写。

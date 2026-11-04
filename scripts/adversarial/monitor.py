@@ -26,8 +26,74 @@ except Exception:
     _log = None
 
 
-def _call_reviewer(prompt: str, timeout: int = MONITOR_TIMEOUT) -> Dict[str, Any]:
-    """调用 reviewer profile 执行 monitor 任务。"""
+# v7.3.19：直连兜底通道——hermes agent 对长评审输入会以 0 退出码返回空 stdout
+# （provider 静默失败），此时改走 llm_gateway 单轮直连（评审对象内联，零工具依赖）。
+GATEWAY_INLINE_LIMIT = 120000
+
+
+def _gateway_review(prompt: str, inline_text: str, timeout: int) -> Dict[str, Any]:
+    """llm_gateway 直连评审（hermes 空输出时的兜底通道）。"""
+    t0 = time.time()
+    try:
+        from llm_gateway import llm_complete
+
+        user_prompt = (
+            prompt
+            + "\n\n## 待评审正文（直连通道已内联，无需工具读取文件）\n\n"
+            + inline_text[:GATEWAY_INLINE_LIMIT]
+        )
+        # v7.3.19 通道选择实证：governance 偏好（glm→minimax）在 11-04 实测
+        # 双双 think-only（finish_reason=length，4096 预算全耗于推理、content
+        # 为空），仅剩 kimi 降级可达；改用 panel 链（kimi→claude→glm）直接
+        # 命中可出正文的通道，省去两次必然失败的推理型 provider 等待。
+        ok, text, meta = llm_complete(
+            "", user_prompt, timeout=min(timeout, 300), prefer="panel"
+        )
+        elapsed = round(time.time() - t0, 2)
+        if ok and text.strip():
+            return {
+                "success": True,
+                "output": text.strip()[:50000],
+                "channel": "gateway",
+                "provider": meta.get("provider"),
+                "elapsed_s": elapsed,
+            }
+        return {
+            "success": False,
+            "output": "",
+            "error": f"gateway 空输出: {meta.get('error')}",
+            "channel": "gateway",
+            "elapsed_s": elapsed,
+        }
+    except Exception as e:  # pragma: no cover - 防御
+        return {
+            "success": False,
+            "output": "",
+            "error": f"gateway 异常: {e}",
+            "channel": "gateway",
+            "elapsed_s": round(time.time() - t0, 2),
+        }
+
+
+def _build_inline_context(*paths: Optional[Path]) -> str:
+    """把评审对象（正文视图 + critic 摘要）拼成直连通道的内联上下文。"""
+    parts = []
+    for path in paths:
+        if not path:
+            continue
+        try:
+            p = Path(path)
+            if p.suffix == ".md" and p.exists():
+                parts.append(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+    return "\n\n".join(parts)
+
+
+def _call_reviewer(
+    prompt: str, timeout: int = MONITOR_TIMEOUT, inline_text: Optional[str] = None
+) -> Dict[str, Any]:
+    """调用 reviewer profile 执行 monitor 任务；空输出时回退直连通道。"""
     import adversarial_governance
 
     # v6.7.7 修复：cron/无 shell 环境时自动读取 .env 并透传 ZAI_API_KEY
@@ -46,19 +112,49 @@ def _call_reviewer(prompt: str, timeout: int = MONITOR_TIMEOUT) -> Dict[str, Any
         elapsed = round(time.time() - t0, 2)
         if result.returncode == 0:
             output = result.stdout.strip()
-            if len(output) > 50000:
-                output = output[:50000] + f"\n... (截断，共{len(output)}字符)"
-            return {"success": True, "output": output, "elapsed_s": elapsed}
-        return {
-            "success": False,
-            "output": result.stdout[:2000],
-            "error": result.stderr[:500],
-            "elapsed_s": elapsed,
-        }
+            if output:
+                if len(output) > 50000:
+                    output = output[:50000] + f"\n... (截断，共{len(output)}字符)"
+                return {"success": True, "output": output, "channel": "hermes", "elapsed_s": elapsed}
+            # v7.3.19：0 退出码 + 空 stdout = hermes agent 通道静默失败
+            hermes_failure = {
+                "success": False,
+                "output": "",
+                "error": "hermes 0 退出码但空输出",
+                "channel": "hermes",
+                "elapsed_s": elapsed,
+            }
+        else:
+            hermes_failure = {
+                "success": False,
+                "output": result.stdout[:2000],
+                "error": result.stderr[:500],
+                "channel": "hermes",
+                "elapsed_s": elapsed,
+            }
     except subprocess.TimeoutExpired:
-        return {"success": False, "output": "", "error": f"超时({timeout}s)", "elapsed_s": timeout}
+        hermes_failure = {
+            "success": False,
+            "output": "",
+            "error": f"超时({timeout}s)",
+            "channel": "hermes",
+            "elapsed_s": timeout,
+        }
     except Exception as e:
-        return {"success": False, "output": "", "error": str(e), "elapsed_s": round(time.time() - t0, 2)}
+        hermes_failure = {
+            "success": False,
+            "output": "",
+            "error": str(e),
+            "channel": "hermes",
+            "elapsed_s": round(time.time() - t0, 2),
+        }
+
+    if inline_text:
+        gateway_result = _gateway_review(prompt, inline_text, timeout)
+        if gateway_result.get("success"):
+            return gateway_result
+        hermes_failure["gateway_error"] = gateway_result.get("error")
+    return hermes_failure
 
 
 def _build_monitor_review_view(prop_dir: Path, round_num: int) -> Optional[Path]:
@@ -280,7 +376,7 @@ def run_monitor_step(
         diff_summary_path=diff_path,
     )
 
-    result = _call_reviewer(prompt)
+    result = _call_reviewer(prompt, inline_text=_build_inline_context(prompt_current, prompt_critic))
     output = result.get("output", "")
 
     parsed = _extract_json_object(output) or {}
