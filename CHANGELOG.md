@@ -1,5 +1,12 @@
 # 变更记录
 
+## v7.3.27 - 2026-11-05 补非 0 起始索引回归用例
+
+- 补 2 条回归用例，堵住 v7.3.26 修复的「组内索引非 0 起始」分支：
+  1. `_test_confirmed_pair_nonzero_index`：孤儿池前置 2 条无关噪声，使确认对（2011.11079 / 1906.12135）在原索引列表中位于 2、3；断言归并 1 条、代表取自全局列表的较新版本（`paper_key` 与该全局项一致）、旧版进 `merged_source_ids`、`needs_review` 已打、噪声保留。修复前该表达式 `ids[i]`（组内位置表 vs 孤儿原索引）在此布局抛 `IndexError`，已用同构数据复现。
+  2. `_test_different_ids_nonzero_index_not_merged`：同样非 0 起始布局下，未入白名单的「编号不同」组（2307.14693 / 2104.07366）仍不归并、四条记录全保留、无 `needs_review`（该分支行为未被索引修复影响，用例锁住白名单边界）。
+- 仅新增测试，未扩大功能范围；`test_cluster_paper_identity` **84/84**，`self_test --module` **3377/3377 全量通过**。
+
 ## v7.3.26 - 2026-11-05 确认同篇多版本归并 + 两个小簇保持原状
 
 - **用户裁决｜`2011.11079` / `1906.12135` 按同一篇的不同版本归并**：二者同为 Rodriguez-Vega / Vogl / Fiete《Low-frequency and Moiré Floquet engineering: a review》。

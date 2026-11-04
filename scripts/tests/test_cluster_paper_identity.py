@@ -457,6 +457,47 @@ class ClusterPaperIdentityTests(TestSuite):
             "旧版本 source_id 留存可回溯",
         )
 
+    def _test_confirmed_pair_nonzero_index(self):
+        """回归：确认对所在组在原索引中不从 0 开始（旧实现在此路径 IndexError）。"""
+        noise = [
+            _item("paper:2024-9999.00001-unrelated-noise-one", "Unrelated noise paper one"),
+            _item("paper:2024-9999.00002-unrelated-noise-two", "Unrelated noise paper two"),
+        ]
+        old = _item("paper:2019-1906.12135-low-frequency-and-moire-floquet-engineering-a-review",
+                    "Low-frequency and Moiré Floquet engineering: a review",
+                    ["review"], "旧版摘要")
+        new = _item("paper:2020-2011.11079-low-frequency-and-moire-floquet-engineering-a-review",
+                    "Low-frequency and Moiré Floquet engineering: a review",
+                    ["floquet"], "新版摘要")
+        # 目标组原索引为 2、3（非 0 起始）——旧实现 ids[i] 会越界
+        reg = {"clusters": [], "orphans": noise + [old, new]}
+        self.assert_eq(C.dedup_orphans(reg), 1, "非 0 起始仍可归并确认对")
+        self.assert_eq(len(reg["orphans"]), 3, "仅移除被并旧版，噪声保留")
+        kept = next(o for o in reg["orphans"] if "2011.11079" in str(o.get("source_id")))
+        self.assert_eq(C.paper_key(kept), C.paper_key(new),
+                       "代表取自全局列表中的较新版本（非错位项）")
+        self.assert_eq(kept.get("needs_review"), True, "确认归并打 needs_review")
+        self.assert_true(
+            any("1906.12135" in s for s in kept.get("merged_source_ids") or []),
+            "旧版本进入 merged_source_ids",
+        )
+
+    def _test_different_ids_nonzero_index_not_merged(self):
+        """反向回归：同样的非 0 起始布局，未入白名单的编号不同组仍不归并。"""
+        noise = [
+            _item("paper:2024-9999.00001-unrelated-noise-one", "Unrelated noise paper one"),
+            _item("paper:2024-9999.00002-unrelated-noise-two", "Unrelated noise paper two"),
+        ]
+        a = _item("paper:2023-2307.14693-deep-learning-retrieval-of-hhg-spectra",
+                  "Deep learning retrieval of high harmonic spectra")
+        b = _item("paper:2021-2104.07366-deep-learning-retrieval-of-hhg-spectra",
+                  "Deep learning retrieval of high harmonic spectra")
+        reg = {"clusters": [], "orphans": noise + [a, b]}
+        self.assert_eq(C.dedup_orphans(reg), 0, "非白名单编号不同组不归并")
+        self.assert_eq(len(reg["orphans"]), 4, "四条记录全部保留")
+        self.assert_true(all(not o.get("needs_review") for o in reg["orphans"]),
+                         "未归并组不打 needs_review")
+
     def run_tests(self):
         self._test_paper_key_arxiv_variants()
         self._test_paper_key_doi_priority()
@@ -479,6 +520,8 @@ class ClusterPaperIdentityTests(TestSuite):
         self._test_year_typo_merge_with_review_mark()
         self._test_different_ids_not_merged()
         self._test_confirmed_pair_merged_newer_metadata()
+        self._test_confirmed_pair_nonzero_index()
+        self._test_different_ids_nonzero_index_not_merged()
         self._test_orphan_aging_downweight_not_excluded()
         self._test_orphan_archive_not_deleted()
         self._test_archived_pool_still_searchable()
