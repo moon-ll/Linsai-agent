@@ -858,6 +858,30 @@ MATERIAL_SYSTEM_TERMS = [
 ]
 
 
+def _gate_member_count(cluster: Dict[str, Any]) -> int:
+    """new 门槛的「独立成员数」口径（v7.3.29 抽出，供门控与 compose 共用）。
+
+    v7.3.21（决定 2）口径：优先用成团时按 DOI/arXiv/归一化标题算好的
+    唯一论文数（unique_paper_count），注册与成团同一口径；老簇无该
+    字段时回退标题去重口径（再退 source_ids 计数）。
+
+    v7.3.29：原先该口径只内联在 _new_gates 内，compose 的 new 分支另用
+    evidence_paper_count（_unique_papers 身份归并）二次判定，两套口径
+    不同 → 同一簇门控放行、compose 判不足而被静默丢弃（生产实测
+    cl_20260816_a21e61：门控 3 ≥ 3，compose 计 2 < 3）。抽出后两处
+    共用同一判定，杜绝结论相反。
+    """
+    up = cluster.get("unique_paper_count")
+    if isinstance(up, int) and up > 0:
+        return up
+    titles = set()
+    for m in cluster.get("member_summaries") or []:
+        t = re.sub(r"\s+", " ", str(m.get("title", "")).strip().lower())[:80]
+        if t:
+            titles.add(t)
+    return len(titles) or len(cluster.get("member_source_ids", []))
+
+
 def _new_gates(
     cluster: Dict[str, Any],
     proposals: List[Dict[str, Any]],
@@ -874,16 +898,9 @@ def _new_gates(
     # 6 簇中 5 个的"3 篇成员"去重后仅 2 篇独立（凑数虚增满足门槛）。
     # v7.3.21（决定 2）：优先用成团时按 DOI/arXiv/归一化标题算好的唯一
     # 论文数，注册与成团同一口径；老簇无该字段时回退标题去重口径。
-    up = cluster.get("unique_paper_count")
-    if isinstance(up, int) and up > 0:
-        members = up
-    else:
-        titles = set()
-        for m in cluster.get("member_summaries") or []:
-            t = re.sub(r"\s+", " ", str(m.get("title", "")).strip().lower())[:80]
-            if t:
-                titles.add(t)
-        members = len(titles) or len(cluster.get("member_source_ids", []))
+    # v7.3.29：口径抽成 _gate_member_count()，供 compose 复用同一判定，
+    # 避免门控/compose 两套口径导致同一簇在两处结论相反。
+    members = _gate_member_count(cluster)
     if members < NEW_MIN_MEMBERS:
         return False, f"独立成员 {members} < {NEW_MIN_MEMBERS}，继续积累"
     # v7.3.22（用户裁决 1）：跨领域簇在立题取料时按成员级核心范式过滤
@@ -942,9 +959,25 @@ def _defer_signal(reason: str) -> str:
     必须用成员数正则精确匹配。其余 defer（含配额尽/知识卡缺失/
     方向不相关）一律 off_topic 保守处理，不确定的不保护，避免
     僵尸簇借信号逃逸清理。
+
+    v7.3.29 修复（2026-11-05 00h 健康检查实测）：v7.3.22 新增的
+    跨领域降级理由「跨领域簇核心范式成员 N < 3，降级补充文献池
+    （不立题）」结构上同样是"成员 N < 3"，被原正则误判为
+    accumulate → 簇拿到 stale 清理保护 → 超期不被 close_stale_clusters
+    关闭、反而打 pending_human_review 进人工队列（cluster_stale），
+    与"降级补充文献池、不立题"的处置语义相反：这类簇本就不该
+    立题，攒成员也无意义（补的是跨领域成员，不是核心范式成员）。
+    生产实测 3 个 open 跨领域簇（cl_20261029_5cb557/f7b6a8/53498e）
+    过滤后核心范式唯一论文数 = 2/0/0，三者信号全部误标 accumulate。
+    修复 = 降级补充文献池语义优先判定，不落入 accumulate 保护。
     """
     import re as _re
-    if _re.search(r"成员\s*\d+\s*<\s*3", reason or ""):
+    text = reason or ""
+    # v7.3.29：跨领域簇降级补充文献池 = 方向明确不对齐，不享受
+    # accumulate 的 stale 保护（该语义优先级高于成员数正则）。
+    if "降级补充文献池" in text:
+        return "off_topic"
+    if _re.search(r"成员\s*\d+\s*<\s*3", text):
         return "accumulate"
     return "off_topic"
 
@@ -1523,16 +1556,39 @@ def run_input_compose(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool 
             # v7.3.22（用户裁决 1）：立题证据链按成员级核心范式过滤
             # （cross_domain 簇剔除金融/保险/量子算法/通用 ML 等成员；
             # 正常簇原样）。过滤后不足 3 篇唯一 → 降级补充文献池不立题。
+            #
+            # v7.3.29 修复（2026-11-05 00h 健康检查实测）：原实现对
+            # **所有**簇（不只 cross_domain）用 evidence_paper_count 判
+            # 降级，而该口径是 _unique_papers 身份归并（DOI/arXiv/归一标题
+            # 任一相同即同篇），门控 _new_gates 用的却是 unique_paper_count
+            # 或标题去重——两套口径不同 → 同一簇在门控判定"成员够"、
+            # 到 compose 却判"不足 3 篇"而被静默丢弃（success=False，
+            # 不注册、不可见）。生产实测 cl_20260816_a21e61（非跨领域，
+            # 3 条成员中 2 条同 arXiv 2403.02188）：门控 3 ≥ 3 放行，
+            # compose 计 2 < 3 → 静默丢弃，理由串还误写成"跨领域簇…
+            # 降级补充文献池"（该簇 cross_domain=None，语义与事实均错）。
+            # 修复 = compose 与门控同口径（先应用门控已判定的计数），
+            # 且降级语义只对 cross_domain 簇成立。
             from .clusters import evidence_paper_count, idea_evidence_members
             evidence_members = idea_evidence_members(cluster)
-            core_n = evidence_paper_count(cluster)
+            gate_members = _gate_member_count(cluster)
+            if cluster.get("cross_domain"):
+                core_n = evidence_paper_count(cluster)
+                gate_members = core_n
+            else:
+                # 正常簇：门控口径为准（成团时算好的 unique_paper_count，
+                # 或标题去重回退），不再用身份归并口径二次否决。
+                core_n = gate_members
             if core_n < NEW_MIN_MEMBERS:
                 cluster["supplementary_pool"] = True
                 cluster["supplementary_pool_at"] = now_utc()
+                msg = (f"跨领域簇核心范式成员 {core_n} < {NEW_MIN_MEMBERS}，"
+                       "降级补充文献池（不立题）") if cluster.get("cross_domain") else (
+                       f"簇成员 {core_n} < {NEW_MIN_MEMBERS}，"
+                       "成员唯一论文去重后不足，不立题")
                 result = {
                     "success": False, "action": "supplementary_pool",
-                    "message": (f"跨领域簇核心范式成员 {core_n} < {NEW_MIN_MEMBERS}，"
-                                "降级补充文献池（不立题）"),
+                    "message": msg,
                 }
             else:
                 enriched = cluster

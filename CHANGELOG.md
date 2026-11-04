@@ -1,5 +1,22 @@
 # 变更记录
 
+## v7.3.29 - 2026-11-05 跨领域降级簇信号误判 + 门控/compose 计数口径分歧
+
+- **背景**：2026-11-05 00h 全链路健康检查（`logs/healthchecks/healthcheck-2026-11-05-00h.md`）在 v7.3.22「跨领域簇立题取料成员级过滤」链路上实测出 2 个缺陷，均可构造具体触发场景。
+
+- **缺陷 1｜跨领域降级理由被误标 accumulate，簇反向获得 stale 保护**（`scripts/weekend_pipeline/input_jobs.py` `_defer_signal`）：
+  - **触发场景**：v7.3.22 新增的降级理由串「跨领域簇核心范式成员 N < 3，降级补充文献池（不立题）」在结构上同样是「成员 N < 3」，被原正则 `成员\s*\d+\s*<\s*3` 命中 → 判为 `accumulate`。而 `accumulate` 是 `close_stale_clusters` 的**保护信号**（超期不关闭、改打 `pending_human_review` 进人工队列 `cluster_stale`），与「降级补充文献池、不立题」的处置语义正好相反——这类簇本就不该立题，攒成员也无意义（补的是跨领域成员，不是核心范式成员）。
+  - **生产实测**：3 个 open 跨领域簇 `cl_20261029_5cb557`（过滤后核心范式唯一论文 2）/ `cl_20261029_f7b6a8`（0）/ `cl_20261029_53498e`（0），三者信号全部误标 accumulate。
+  - **修复**：降级补充文献池语义优先判定，不落入 accumulate 保护；独立成员不足（继续积累）语义不受影响。
+
+- **缺陷 2｜门控与 compose 两套成员计数口径，导致同一簇在两处结论相反**（同文件 `_new_gates` / `run_input_compose`）：
+  - **触发场景**：门控用 `unique_paper_count`（成团时算好的唯一论文数）或标题去重口径；compose 的 `new` 分支却对**所有**簇（不只 `cross_domain`）用 `evidence_paper_count`（`_unique_papers` 身份归并，DOI/arXiv/归一标题任一相同即同篇）二次判定。两套口径不同 → 门控判「成员够」放行，compose 判「不足 3 篇」→ 簇被**静默丢弃**（`success=False`、不注册、运行结果不可见），且理由串误写成「跨领域簇核心范式成员 N < 3，降级补充文献池」（该簇 `cross_domain=None`，语义与事实均错）。
+  - **生产实测**：`cl_20260816_a21e61`（非跨领域，3 条成员中 2 条同 arXiv 2403.02188）——门控计 3 ≥ 3 放行，compose 计 2 < 3 丢弃。全库 78 簇中门控/compose 计数分歧 **20** 簇。
+  - **修复**：抽出 `_gate_member_count()` 作为唯一口径定义，门控与 compose 共用；compose 侧降级语义只对 `cross_domain` 簇成立，正常簇不再被身份归并口径二次否决。
+
+- **测试**：`scripts/tests/test_cluster_stale_protection.py` 增补 3 段共 8 断言（跨领域降级理由两种计数下均须 off_topic + 独立成员不足仍须 accumulate 的反向断言 + off_topic 跨领域降级簇超期应关闭不受保护 + `_gate_member_count` 三级回退口径），该套件 **33/33**；反向断言验证：仅回退缺陷 1 修复 → **31/33 转红**，恢复后转绿。
+- **回归**：`self_test --module` **3424/3424 全量通过**（145.493s）；相关套件 `test_cluster_paper_identity`、`test_input_clustering`、`test_weekend_pipeline`、`test_weekend_pipeline_hardening`、`test_cluster_sim_channel`、`test_input_breaker` 全绿。
+
 ## v7.3.28 - 2026-11-05 人工队列新增 quota_review 持久源
 
 - **背景**：11-09 配额复核（`NEW_WEEKLY_QUOTA` 2→3）需进人工队列，但 `human_queue.py` 既有 9 类来源全是**派生聚合**——`memory/human-queue.json` 由 `run_human_queue()` 整文件重写，手工写入即幽灵（实测写入后跑一次 CLI 即从 3 项回到 2 项，且控制台走实时 `collect_human_queue()` 不读快照）。

@@ -147,6 +147,62 @@ class ClusterStaleProtectionTests(TestSuite):
         self.assert_eq(cl.ROUTE_SIGNAL_ACCUMULATE, "accumulate", "accumulate 常量")
         self.assert_eq(cl.ROUTE_SIGNAL_OFF_TOPIC, "off_topic", "off_topic 常量")
 
+        # ── 9. v7.3.29 跨领域降级理由不得误标 accumulate ───────
+        # 触发场景（2026-11-05 00h 健康检查生产实测）：v7.3.22 新增的
+        # 跨领域降级理由结构上同样是「成员 N < 3」，被原正则误判为
+        # accumulate → 簇拿到 stale 保护 → 超期不关闭反而进人工队列，
+        # 与「降级补充文献池、不立题」处置语义相反。
+        self.assert_eq(
+            _defer_signal("new 门槛未过：跨领域簇核心范式成员 2 < 3，"
+                          "降级补充文献池（不立题）"),
+            "off_topic",
+            "v7.3.29：跨领域降级补充文献池不得误标 accumulate（核心范式成员 2）",
+        )
+        self.assert_eq(
+            _defer_signal("new 门槛未过：跨领域簇核心范式成员 0 < 3，"
+                          "降级补充文献池（不立题）"),
+            "off_topic",
+            "v7.3.29：跨领域降级补充文献池不得误标 accumulate（核心范式成员 0）",
+        )
+        # 反向断言：独立成员不足仍须 accumulate（stale 保护不能被误伤）
+        self.assert_eq(
+            _defer_signal("new 门槛未过：独立成员 2 < 3，继续积累"),
+            "accumulate",
+            "v7.3.29：独立成员不足仍为 accumulate（保护语义未被误伤）",
+        )
+
+        # ── 10. v7.3.29 跨领域降级簇不得获得 stale 保护 ─────────
+        registry = {"clusters": [
+            _mk_cluster("cl_cross_degrade", signal="off_topic"),
+        ], "orphans": []}
+        res = cl.close_stale_clusters(registry)
+        self.assert_eq(res["closed"], 1,
+                       "v7.3.29：off_topic 跨领域降级簇超期应关闭，不受保护")
+        self.assert_eq(res["protected"], 0,
+                       "v7.3.29：跨领域降级簇不应进入人工裁决保护")
+
+        # ── 11. v7.3.29 门控/compose 成员数口径一致 ───────────
+        # 生产实测 cl_20260816_a21e61：3 条成员中 2 条同 arXiv，
+        # 门控按标题去重计 3（放行），compose 按身份归并计 2（丢弃）。
+        from weekend_pipeline.input_jobs import _gate_member_count
+        dup_members = [
+            {"title": "Strain-induced valley transport in CrBr3/WSe2 heterostructure",
+             "source_id": "paper:2026-2403.02188-strain-induced"},
+            {"title": "Strain-induced valley transport in CrBr$_3$/WSe$_2$ heterostructure",
+             "source_id": "paper:2403.02188"},
+            {"title": "Van der waals engineering of valley polarization in WSe2",
+             "source_id": "paper:2606.15666"},
+        ]
+        gate_n = _gate_member_count({"member_summaries": dup_members,
+                                     "member_source_ids": [m["source_id"] for m in dup_members]})
+        self.assert_eq(gate_n, 3, "v7.3.29：门控口径按标题去重计 3（unique_paper_count 缺失时）")
+        up_cluster = {"unique_paper_count": 5, "member_summaries": [],
+                      "member_source_ids": ["a"]}
+        self.assert_eq(_gate_member_count(up_cluster), 5,
+                       "v7.3.29：unique_paper_count 优先于标题去重")
+        self.assert_eq(_gate_member_count({"member_summaries": [], "member_source_ids": ["x", "y", "z"]}), 3,
+                       "v7.3.29：source_ids 为最后回退口径")
+
 
 def main() -> None:
     suite = ClusterStaleProtectionTests()
