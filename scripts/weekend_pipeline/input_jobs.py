@@ -867,6 +867,16 @@ def _new_gates(
         members = len(titles) or len(cluster.get("member_source_ids", []))
     if members < NEW_MIN_MEMBERS:
         return False, f"独立成员 {members} < {NEW_MIN_MEMBERS}，继续积累"
+    # v7.3.22（用户裁决 1）：跨领域簇在立题取料时按成员级核心范式过滤
+    # （core_theme_hit），金融/保险/量子计算算法/通用 ML 等成员不得进入
+    # 设想证据链；过滤后不足 3 篇唯一论文 → 降级补充文献池，不立题
+    # （成员仍可经 merge/expansion 挂载到已有课题）。
+    if cluster.get("cross_domain"):
+        from .clusters import evidence_paper_count
+        core_n = evidence_paper_count(cluster)
+        if core_n < NEW_MIN_MEMBERS:
+            return False, (f"跨领域簇核心范式成员 {core_n} < {NEW_MIN_MEMBERS}，"
+                           "降级补充文献池（不立题）")
     if cluster.get("distilled_by") != "llm":
         return False, "知识卡非 LLM 提炼（缺失或降级拼接）"
     if quota_left <= 0:
@@ -948,6 +958,7 @@ def run_input_topic_match(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
     quota_left = NEW_WEEKLY_QUOTA
     # 配额优先给成员最多的簇：先按成员数降序处理，先到先得
     open_c.sort(key=lambda c: len(c.get("member_source_ids", [])), reverse=True)
+    pool_marked = False
 
     routes = []
     for c in open_c:
@@ -1021,6 +1032,13 @@ def run_input_topic_match(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
                     else:
                         action, target_id = "defer", None
                         reason = f"new 门槛未过：{gate_reason}"
+                        # v7.3.22（用户裁决 1）：跨领域簇核心范式过滤后
+                        # 不足 3 篇唯一 → 标记补充文献池（不立题，保留簇与
+                        # 成员供 merge/expansion 使用）
+                        if "降级补充文献池" in gate_reason:
+                            c["supplementary_pool"] = True
+                            c["supplementary_pool_at"] = now_utc()
+                            pool_marked = True
 
         routes.append({
             "cluster_id": c["cluster_id"],
@@ -1043,7 +1061,7 @@ def run_input_topic_match(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
     # 是 stale 清理的保护依据（close_stale_clusters），不回写则保护分支
     # 永远拿不到信号，窄方向簇会在 4 周 stale 线被饿死（积累作废）。
     _signal_map = {r["cluster_id"]: r.get("signal") for r in routes if r.get("signal")}
-    if _signal_map:
+    if _signal_map or pool_marked:
         for c in registry.get("clusters", []):
             sig = _signal_map.get(c.get("cluster_id", ""))
             if sig:
@@ -1483,10 +1501,35 @@ def run_input_compose(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool 
         if dry_run:
             result = {"action": action, "target_id": target_id, "dry_run": True}
         elif action == "new":
-            # v6.10.34: new 落地前六模块补全——注册进人工立项队列的课题
-            # 带技术路线/验证方案/与参考工作的区别，dossier 新章节有内容
-            idea = _enrich_idea_six_modules(idea, cluster)
-            result = lc.register_from_idea(idea, project_type="general")
+            # v7.3.22（用户裁决 1）：立题证据链按成员级核心范式过滤
+            # （cross_domain 簇剔除金融/保险/量子算法/通用 ML 等成员；
+            # 正常簇原样）。过滤后不足 3 篇唯一 → 降级补充文献池不立题。
+            from .clusters import evidence_paper_count, idea_evidence_members
+            evidence_members = idea_evidence_members(cluster)
+            core_n = evidence_paper_count(cluster)
+            if core_n < NEW_MIN_MEMBERS:
+                cluster["supplementary_pool"] = True
+                cluster["supplementary_pool_at"] = now_utc()
+                result = {
+                    "success": False, "action": "supplementary_pool",
+                    "message": (f"跨领域簇核心范式成员 {core_n} < {NEW_MIN_MEMBERS}，"
+                                "降级补充文献池（不立题）"),
+                }
+            else:
+                enriched = cluster
+                if cluster.get("cross_domain"):
+                    # 仅 cross_domain 簇改写证据链；正常簇保持原 content/sources
+                    idea["content"] = [m.get("source_id", "") for m in evidence_members]
+                    idea["sources"] = [
+                        {"title": m.get("title", m.get("source_id", "")),
+                         "source_type": "weekend_cluster"}
+                        for m in evidence_members
+                    ]
+                    enriched = dict(cluster, member_summaries=evidence_members)
+                # v6.10.34: new 落地前六模块补全——注册进人工立项队列的课题
+                # 带技术路线/验证方案/与参考工作的区别，dossier 新章节有内容
+                idea = _enrich_idea_six_modules(idea, enriched)
+                result = lc.register_from_idea(idea, project_type="general")
         elif action == "merge" and target_id:
             result = lc.enrich_from_idea(target_id, idea)
             result = dict(result) if isinstance(result, dict) else {"success": False}

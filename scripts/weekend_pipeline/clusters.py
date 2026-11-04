@@ -870,6 +870,47 @@ def _unique_papers(group: List[Dict[str, Any]]) -> List[str]:
     return sorted(paper_key(group[idx[0]]) for idx in comps.values())
 
 
+def core_theme_members(cluster: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """立题取料：仅保留命中核心范式（强场操控 / HHG 超快测量）的成员。
+
+    v7.3.22（用户裁决 1）：跨领域簇保留不删（不合并、不删簇），但金融/
+    保险/量子计算算法/通用 ML 等跨领域成员不得进入设想证据链。核心范式
+    探测不可用或单条异常时 fail-open（保留该成员），避免链路因探测故障
+    整体丢料。
+    """
+    try:
+        from .sources import core_theme_hit
+    except Exception:
+        return list(cluster.get("member_summaries") or [])
+    kept: List[Dict[str, Any]] = []
+    for m in cluster.get("member_summaries") or []:
+        text = " ".join([
+            str(m.get("title", "") or ""),
+            " ".join(m.get("keywords") or []),
+            str(m.get("summary", "") or "")[:SUMMARY_TEXT_LIMIT],
+        ])
+        try:
+            hit = core_theme_hit(text) is not None
+        except Exception:
+            hit = True
+        if hit:
+            kept.append(m)
+    return kept
+
+
+def idea_evidence_members(cluster: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """立题证据链成员：cross_domain 簇按核心范式过滤，正常簇原样返回。"""
+    members = list(cluster.get("member_summaries") or [])
+    if not cluster.get("cross_domain"):
+        return members
+    return core_theme_members(cluster)
+
+
+def evidence_paper_count(cluster: Dict[str, Any]) -> int:
+    """立题证据链的唯一论文数（cross_domain 簇为过滤后口径）。"""
+    return len(_unique_papers(idea_evidence_members(cluster)))
+
+
 def _direction_ratio(group: List[Dict[str, Any]]) -> float:
     """团内命中核心范式（强场操控 / HHG 超快测量）的唯一论文比例。
 

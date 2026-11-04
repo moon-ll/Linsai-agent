@@ -1,5 +1,20 @@
 # 变更记录
 
+## v7.3.22 - 2026-11-04 跨领域簇立题取料成员级过滤 + 三项决策注记 + 超龄孤儿抽查表
+
+- **裁决 1｜`cross_domain` 立题取料按成员级过滤（`clusters.py` + `input_jobs.py`）**：不合并、不删除上一轮标记的 6 个跨领域簇，只改「立题取料」口径。
+  1. 新增 `core_theme_members()` / `idea_evidence_members()` / `evidence_paper_count()`（`clusters.py`）：`cross_domain=True` 的簇按成员标题/关键词/摘要过 `core_theme_hit()`，仅命中核心范式（强场操控 / HHG 超快测量）的成员进入设想证据链；金融、保险、量子计算算法、通用 ML 等跨领域成员剔除。`cross_domain=False` 的簇**原样返回**（正常簇不受影响）。探测不可用或单条异常时 fail-open 保留成员，避免链路整体丢料。
+  2. `_new_gates` 新增关卡：跨领域簇按过滤后唯一论文数判定，`< NEW_MIN_MEMBERS(3)` 返回 `降级补充文献池（不立题）`；`run_input_topic_match` 据此给簇落盘 `supplementary_pool=True` + `supplementary_pool_at`（簇与成员保留，仍可经 merge/expansion 挂载，只是不参与立题）。
+  3. `run_input_compose` 的 `new` 分支二次防御：过滤后 <3 篇唯一 → `action=supplementary_pool`、`success=False`、不注册课题；通过时按过滤后成员重建 `idea["content"]` / `idea["sources"]`，六模块补全只用过滤后的 `member_summaries`——设想证据链里不再混入跨领域文献。
+  4. 开关：无新增环境变量，行为由簇自身的 `cross_domain` 标记驱动；回滚按 `git revert <本轮提交>`（或把 `cross_domain` 字段置 False 即回到旧口径）。
+- **裁决 2｜量子几何两簇不合并（决策注记，未加任何合并/查重规则）**：簇 03（量子几何张量 / 度规测量方法学）与簇 07（量子度规非线性霍尔响应）**科学问题不同**，保持两簇、各自立题，允许共享同一批支撑文献。明确不引入两簇之间的查重合并规则——共享文献不等于同题，按查重合并会误杀其中一个科学问题。
+- **裁决 3｜配额维持 2，11-09 有条件提至 3（决策注记，未改配置值）**：`NEW_WEEKLY_QUOTA` 保持 **2**。11-09 复核时才考虑提至 3，须同时满足两个条件：① 当周候选簇 ≥10；② 方向过滤（本轮裁决 1）已上线并生效。满足才提，不一次性放开；不满足继续维持 2。本轮未改动任何配额配置。
+- **裁决 4｜超龄孤儿抽查表（只读导出，未改清理规则）**：在注册表深拷贝上复现 dry-run 流水线（`assign_summaries` → `form_new_clusters` → `recycle_orphans` → `prune_orphans(keep_fn=None)` 判定），按 42 天规则即将清理的 **268 条**中导出前 50 条（存活天数降序、其次方向命中优先）。
+  - 关键统计：方向命中（核心范式，生产豁免口径 = 标题+摘要）**268/268（100%）**；最老存活 **81 天**；前 50 条覆盖唯一论文 48 篇（含 2 条同 arXiv 重复记录）。
+  - 产物：`orphan-expiry-audit-2026-11-04.md`（Markdown 表）+ `orphan-expiry-audit-2026-11-04.csv`（同数据 CSV），均在工作区根目录，未纳入版本库。
+  - 注记：生产链路调用 `prune_orphans(keep_fn=_is_core_theme_orphan)` 会保留核心范式孤儿，因此这 268 条是「若无豁免才会被清理」的集合；本项仅导出供抽查，未提前、未推迟、未修改清理规则。
+- **测试**：`scripts/tests/test_cluster_paper_identity.py` 增补 4 个用例并接入 `run_tests()`，现 **42/42**——跨领域成员被排除（6 篇 PINN + 3 篇 ZnO → 证据链仅 3 篇且无金融）、过滤后 <3 篇唯一不立题（6 PINN + 2 ZnO → `_new_gates` 返回 False 且理由含「补充文献池」）、正常簇不受影响（`cross_domain=False` 9 条原样返回）、过滤后再按唯一论文去重（6 PINN + 2 条同 arXiv → 证据链唯一数 1）。相关套件 `test_cluster_sim_channel` 15/15、`test_input_clustering` 151/151、`test_weekend_io_enhance` 18/18、`test_weekend_pipeline` 45/45、`test_weekend_pipeline_hardening` 35/35、`test_cluster_stale_protection` 25/25、`test_input_breaker` 15/15；`self_test --module` **3335/3335 全量通过**。
+
 ## v7.3.21 - 2026-11-04 输入端论文级去重 + 超大簇二级拆分 + 跨领域标记（用户裁决 决定 1-4）
 
 - **决策注记（用户裁决 决定 1，未改任何配置值）**：新簇周配额**维持 2**（`NEW_WEEKLY_QUOTA=2` 保持原值）。理由：现有 3 个 drafts 处于 hold（机时不够），放宽配额只会堆积待审草案；去重与拆分落地、**11-09 重评门复核**后再议。本轮未改配额配置。

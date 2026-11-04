@@ -245,6 +245,69 @@ class ClusterPaperIdentityTests(TestSuite):
         self.assert_eq(formed[0]["cross_domain"], False,
                        "方向命中率高 → 不打跨领域标记")
 
+    # ── 裁决 1：跨领域簇立题取料按成员级过滤 ───────────────────────────
+    def _test_cross_domain_member_filter(self):
+        """跨领域成员（金融/PINN）不得进入设想证据链。"""
+        cluster = {
+            "cross_domain": True,
+            "unique_paper_count": 9,
+            "member_summaries": [_pinn(i) for i in range(6)] + [_zno(i) for i in range(3)],
+        }
+        kept = C.idea_evidence_members(cluster)
+        self.assert_eq(len(kept), 3, "只应保留 3 条核心范式成员")
+        self.assert_true(all("harmonic generation" in m["title"] for m in kept),
+                         "保留项应为强场/HHG 成员")
+        self.assert_true(all("finance" not in m["title"] for m in kept),
+                         "金融/PINN 成员应被排除")
+        self.assert_eq(C.evidence_paper_count(cluster), 3, "过滤后唯一论文数为 3")
+
+    def _test_filtered_below_three_not_new(self):
+        """过滤后 <3 篇唯一 → 不立题，降级补充文献池。"""
+        from weekend_pipeline.input_jobs import _new_gates
+        cluster = {
+            "cross_domain": True,
+            "unique_paper_count": 8,
+            "member_summaries": [_pinn(i) for i in range(6)] + [_zno(0), _zno(1)],
+            "distilled_by": "llm", "title": "强场 高次谐波",
+            "keywords": ["强场物理"], "summary": "", "research_gap": "存在缺口",
+        }
+        self.assert_eq(C.evidence_paper_count(cluster), 2, "过滤后仅 2 篇唯一")
+        ok, reason = _new_gates(cluster, [], ["强场"], 2)
+        self.assert_eq(ok, False, "过滤后 2 篇不得立题")
+        self.assert_true("补充文献池" in reason, "理由应报降级补充文献池")
+
+    def _test_normal_cluster_unfiltered(self):
+        """正常簇不受影响：不因个别成员未命中核心范式而丢料。"""
+        from weekend_pipeline.input_jobs import _new_gates
+        cluster = {
+            "cross_domain": False,
+            "unique_paper_count": 9,
+            "member_summaries": [_pinn(i) for i in range(6)] + [_zno(i) for i in range(3)],
+            "distilled_by": "llm", "title": "强场 高次谐波",
+            "keywords": ["强场物理"], "summary": "", "research_gap": "存在缺口",
+        }
+        self.assert_eq(len(C.idea_evidence_members(cluster)), 9,
+                       "正常簇成员原样保留")
+        ok, reason = _new_gates(cluster, [], ["强场"], 2)
+        self.assert_true("补充文献池" not in reason, "正常簇不应触发补充文献池降级")
+
+    def _test_filtered_dedup_counts_unique(self):
+        """过滤后的论文仍按唯一论文计数（同文双记录不凑数）。"""
+        dup_hhg = [
+            _item("paper:2023-2310.17007-hhg-zno",
+                  "High harmonic generation in bulk ZnO sample h0",
+                  ["高次谐波", "zno"], _SUM_BASE),
+            _item("paper:2310.17007",
+                  "High harmonic generation in bulk ZnO sample h0 publisher",
+                  ["高次谐波", "zno"], _SUM_BASE),
+        ]
+        cluster = {
+            "cross_domain": True, "unique_paper_count": 8,
+            "member_summaries": [_pinn(i) for i in range(6)] + dup_hhg,
+        }
+        self.assert_eq(C.evidence_paper_count(cluster), 1,
+                       "两条同文记录只算 1 篇，证据链不足 3 篇")
+
     def run_tests(self):
         self._test_paper_key_arxiv_variants()
         self._test_paper_key_doi_priority()
@@ -257,6 +320,10 @@ class ClusterPaperIdentityTests(TestSuite):
         self._test_split_switch_on_off()
         self._test_cross_domain_marked_not_dropped()
         self._test_strong_field_cluster_not_cross_domain()
+        self._test_cross_domain_member_filter()
+        self._test_filtered_below_three_not_new()
+        self._test_normal_cluster_unfiltered()
+        self._test_filtered_dedup_counts_unique()
 
 
 if __name__ == "__main__":
