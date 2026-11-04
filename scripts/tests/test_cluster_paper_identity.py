@@ -90,7 +90,7 @@ class ClusterPaperIdentityTests(TestSuite):
         self._saved = {
             k: os.environ.get(k) for k in (
                 C.PAPER_DEDUP_ENV, C.LARGE_CLUSTER_SPLIT_ENV, C.SIM_CHANNEL_ENV,
-                C.ORPHAN_DEDUP_ENV,
+                C.ORPHAN_DEDUP_ENV, C.ORPHAN_AGING_ENV,
             )
         }
 
@@ -328,13 +328,16 @@ class ClusterPaperIdentityTests(TestSuite):
 
     def _test_orphan_dedup_switch_off(self):
         os.environ[C.ORPHAN_DEDUP_ENV] = "off"
-        thin = _item("paper:2508.16166", "High harmonic generation in wurtzite ZnO")
-        rich = _item("paper:2026-2508.16166-high-harmonic-zno",
-                     "High harmonic generation in wurtzite ZnO",
-                     ["zno"], _SUM_BASE)
-        reg = {"clusters": [], "orphans": [thin, rich]}
-        self.assert_eq(C.dedup_orphans(reg), 0, "开关 off 时不去重")
-        self.assert_eq(len(reg["orphans"]), 2, "开关 off 保留两条记录")
+        try:
+            thin = _item("paper:2508.16166", "High harmonic generation in wurtzite ZnO")
+            rich = _item("paper:2026-2508.16166-high-harmonic-zno",
+                         "High harmonic generation in wurtzite ZnO",
+                         ["zno"], _SUM_BASE)
+            reg = {"clusters": [], "orphans": [thin, rich]}
+            self.assert_eq(C.dedup_orphans(reg), 0, "开关 off 时不去重")
+            self.assert_eq(len(reg["orphans"]), 2, "开关 off 保留两条记录")
+        finally:
+            os.environ.pop(C.ORPHAN_DEDUP_ENV, None)
 
     def _test_anonymous_orphans_not_merged(self):
         a = {"source_id": "", "title": "", "keywords": [], "summary": "甲"}
@@ -343,6 +346,98 @@ class ClusterPaperIdentityTests(TestSuite):
         reg = {"clusters": [], "orphans": [a, b, c]}
         self.assert_eq(C.dedup_orphans(reg), 0, "无标识匿名记录不得互并（v7.3.24）")
         self.assert_eq(len(reg["orphans"]), 3, "三条匿名孤儿原样保留")
+
+    # ── 决定 7：同标题不同 arXiv 分开处理（v7.3.25）───────────────────
+    def _test_year_typo_merge_with_review_mark(self):
+        """年份前缀笔误（编号相同）→ 归并并打 needs_review 便于回溯。"""
+        a = _item("paper:2508.16422", "High harmonic generation in wurtzite ZnO")
+        b = _item("paper:2608.16422", "High harmonic generation in wurtzite ZnO")
+        reg = {"clusters": [], "orphans": [a, b]}
+        self.assert_eq(C.dedup_orphans(reg), 1, "同编号仅年份不同 → 归并 1 条")
+        kept = reg["orphans"][0]
+        self.assert_eq(kept.get("needs_review"), True, "被并记录打 needs_review 回溯标记")
+        self.assert_true(
+            any("2608.16422" in s for s in kept.get("merged_source_ids") or []),
+            "merged_source_ids 留存被并原始编号",
+        )
+
+    def _test_different_ids_not_merged(self):
+        """标题相同但 arXiv 编号本身不同（非笔误）→ 不得自动归并。"""
+        a = _item("paper:2307.14693", "Deep learning retrieval of high harmonic spectra")
+        b = _item("paper:2104.07366", "Deep learning retrieval of high harmonic spectra")
+        reg = {"clusters": [], "orphans": [a, b]}
+        self.assert_eq(C.dedup_orphans(reg), 0, "编号不同且无共同 DOI → 不自动合并")
+        self.assert_eq(len(reg["orphans"]), 2, "两条记录保留供人工判断")
+
+    # ── 决定 8：孤儿老化三段式（v7.3.25）───────────────────────────────
+    @staticmethod
+    def _aged(item, days):
+        from datetime import datetime, timedelta, timezone
+        t = (datetime.now(timezone.utc) - timedelta(days=days)).strftime(
+            "%Y-%m-%dT%H:%M:%SZ")
+        return {**item, "first_seen": t}
+
+    def _test_orphan_aging_downweight_not_excluded(self):
+        """第一段：>60 天降权递减但不排除（高龄强相似仍能成团）。"""
+        self.assert_eq(C.orphan_weight(self._aged(_zno(0), 30)), 1.0,
+                       "≤60 天不降权")
+        mid = C.orphan_weight(self._aged(_zno(0), 120))
+        self.assert_true(C.ORPHAN_WEIGHT_FLOOR <= mid < 1.0,
+                         "60–180 天区间权重在 [0.85,1) 内线性递减")
+        self.assert_eq(C.orphan_weight(self._aged(_zno(0), 200)),
+                       C.ORPHAN_WEIGHT_FLOOR, ">180 天维持下限，不归零")
+        # 年龄回写可观测（先于聚团执行，聚团会消费孤儿）
+        age_reg = {"clusters": [], "orphans": [
+            self._aged(_zno(0), 100), self._aged(_zno(1), 100),
+            self._aged(_zno(2), 100),
+        ]}
+        self.assert_eq(C.stamp_orphan_ages(age_reg), 3,
+                       ">60 天记录数回写（downweighted）")
+        self.assert_true(all("orphan_age_days" in o for o in age_reg["orphans"]),
+                         "每条孤儿落 orphan_age_days")
+        # 降权≠排除：100 天高龄、相似度足够强的三篇仍正常成团
+        reg = {"clusters": [], "orphans": [
+            self._aged(_zno(0), 100), self._aged(_zno(1), 100),
+            self._aged(_zno(2), 100),
+        ]}
+        self.assert_eq(len(C.form_new_clusters(reg)), 1,
+                       "高龄孤儿强相似仍成团（未排除）")
+
+    def _test_orphan_archive_not_deleted(self):
+        """第二段：>180 天移出聚团池并归档，不删除。"""
+        old = self._aged(_item("paper:old-hhg", "Old orphan in strong field"), 200)
+        fresh = self._aged(_item("paper:fresh", "Fresh orphan"), 10)
+        reg = {"clusters": [], "orphans": [old, fresh]}
+        self.assert_eq(C.archive_aged_orphans(reg), 1, ">180 天归档 1 条")
+        self.assert_eq(len(reg["orphans"]), 1, "归档后不再占孤儿池")
+        pool = reg.get("supplementary_pool") or []
+        self.assert_eq(len(pool), 1, "归档不删除（移入补充池）")
+        self.assert_eq(pool[0].get("archive_reason"), "age>180d", "归档原因落盘")
+        self.assert_eq(pool[0].get("title"), "Old orphan in strong field",
+                       "记录内容完整保留")
+        self.assert_true("archived_at" in pool[0], "归档时间落盘")
+
+    def _test_archived_pool_still_searchable(self):
+        """归档后仍可被按需检索。"""
+        hhg = self._aged(_item("paper:argon-hhg",
+                               "Argon gas high harmonic generation spectroscopy"), 200)
+        fin = self._aged(_item("paper:finance",
+                               "Option pricing with implied volatility surface"), 200)
+        reg = {"clusters": [], "orphans": [], "supplementary_pool": [hhg, fin]}
+        hits = C.search_supplementary_pool(reg, "high harmonic generation argon")
+        self.assert_true(bool(hits), "归档条目可被检索命中")
+        self.assert_eq(hits[0]["source_id"], "paper:argon-hhg", "命中最相关归档条目")
+
+    def _test_orphan_aging_switch_off(self):
+        """开关 off 可回滚：不降权、不归档、不回写年龄。"""
+        os.environ[C.ORPHAN_AGING_ENV] = "off"
+        try:
+            reg = {"clusters": [], "orphans": [self._aged(_zno(0), 200)]}
+            self.assert_eq(C.orphan_weight(reg["orphans"][0]), 1.0, "off 不降权")
+            self.assert_eq(C.archive_aged_orphans(reg), 0, "off 不归档")
+            self.assert_eq(C.stamp_orphan_ages(reg), 0, "off 不回写年龄")
+        finally:
+            os.environ.pop(C.ORPHAN_AGING_ENV, None)
 
     def run_tests(self):
         self._test_paper_key_arxiv_variants()
@@ -363,6 +458,12 @@ class ClusterPaperIdentityTests(TestSuite):
         self._test_orphan_pool_dedup()
         self._test_orphan_dedup_switch_off()
         self._test_anonymous_orphans_not_merged()
+        self._test_year_typo_merge_with_review_mark()
+        self._test_different_ids_not_merged()
+        self._test_orphan_aging_downweight_not_excluded()
+        self._test_orphan_archive_not_deleted()
+        self._test_archived_pool_still_searchable()
+        self._test_orphan_aging_switch_off()
 
 
 if __name__ == "__main__":

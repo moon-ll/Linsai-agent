@@ -1,5 +1,27 @@
 # 变更记录
 
+## v7.3.25 - 2026-11-04 小簇跨领域标记放宽 + 同标题不同 arXiv 分治 + 孤儿老化三段式
+
+- **决定 6｜cross_domain 标记判据放宽（先预览后写，`clusters.py`）**：
+  - 判据 `CROSS_DOMAIN_MIN_PAPERS` 8 → **3**、`CROSS_DOMAIN_DIRECTION_RATIO` 0.6 → **0.5**（唯一论文 ≥3 且方向命中率 <0.5 才标记）；只写标记、不动成员/编号/结构/过滤语义。
+  - dry-run 预览（生产注册表 78 簇）：命中 **13 簇**，方向元数据缺失（unknown）**0 簇**。
+  - 写入流程：先备份 `memory/backups/clusters.json.bak-crossdomain-20261104-160412` → `file_lock("weekend-clusters")` 锁内 `save_json` 原子写 → 每簇只新增 4 个标记字段（`cross_domain` / `direction_hit_ratio` / `cross_domain_basis` / `cross_domain_measured_at`），无方向元数据时写 `cross_domain_status="unknown"`（本轮 0 条）。
+  - 零 diff 证据：剔除上述标记字段后新旧注册表**全等 True**；`updated_at` 保持 `2026-11-01T14:40:09Z`；簇数 78、孤儿数 832 均未变；写前确认流水线无 running job。
+  - 口径说明：用户点名的 6 个明显跨领域簇中 **4 个在列**（隐含波动率曲面 `cl_20261029_5cb557`、PSIS-LOO `cl_20261029_53498e`、扩散先验计算成像 `cl_20261029_f7b6a8`、机器学习力场 `cl_20261029_a9188b`）；「语义分割 CNN」唯一论文 **2**、「无线能量传输波束成形」唯一论文 **1**，均未达 unique≥3 门槛，按新判据不标记（如实记录差异）。
+- **决定 7｜同标题不同 arXiv 分治（`clusters.py` `dedup_orphans`）**：
+  - 新增「可否归并」判据：仅当 arXiv **编号相同**（年份前缀笔误，如 2508.16422 / 2608.16422）或两组存在**共同 DOI / 书写形态差异**时才自动合并；编号本身不同且无共同 DOI → **不合并**，留人工判断。
+  - 年份笔误组合并后给代表记录打 `needs_review=True` + `merged_source_ids`（留存被并原始编号），便于回溯。
+  - 实测孤儿池 8 组同标题多记录：**4 组**年份前缀笔误（2409.10745/2509.10745、2506.10701/2606.10701、2508.16422/2608.16422、2505.31411/2605.31411）→ 合并 + needs_review；**4 组**编号不同（2307.14693/2104.07366、2311.13309/2501.03798、2404.52774/2409.11167、2011.11079/1906.12135）→ 不并。用户口径「6 笔误 + 2 可疑」与实测「4 + 4」的差异如实记录。
+  - dry-run（生产池深拷贝）：孤儿 **832 → 785**（移除 47，较 v7.3.23 的 51 少 4 条——正是 4 组编号不同不再并），`needs_review` 4 条。
+  - 2 组指定的可疑对（标题同但作者/研究对象不同，确认不应合并）：2307.14693（Jensen / Madsen / Rubio / Tancogne-Dejean，2023，一维固体强场激子的从头算非线性响应）vs 2104.07366（A. T. Strand et al.，2024，摘要缺失）；2311.13309（2023，固体 Floquet-Bloch 能带亚周期建立与退相）vs 2501.03798（Moe Ferm et al.，2024，亚周期 tr-ARPES 成像拓扑绝缘体表面态 Floquet 副带）。
+  - 另 2 组编号不同亦按判据不并：2404.52774（Klemtsov et al.）vs 2409.11167（S.D.C. Roscam Abbing et al.）作者不同；2011.11079 vs 1906.12135 为**同题同作者**（Rodriguez-Vega / Vogl / Fiete 的低频与莫尔 Floquet 工程综述），疑似同一综述的两个 arXiv 编号，**建议人工确认合并**（规则不自动并）。
+- **决定 8｜孤儿老化三段式（不设 90 天硬上限；`LINSAI_ORPHAN_AGING` 默认开，置 off 回滚）**：
+  - 第一段：`stamp_orphan_ages()` 回写 `orphan_age_days`；`orphan_weight()` 存活 >60 天起线性降权至 **0.85** 下限；`form_new_clusters` 邻接表相似度乘 `wi*wj`——**降权不排除**（高龄孤儿强相似仍可成团）。
+  - 第二段：`archive_aged_orphans()` 把存活 >180 天记录移出聚团池 → `registry["supplementary_pool"]`（追加 `archived_at` / `archive_reason="age>180d"`，**不删除**）；`search_supplementary_pool()` 零 LLM 按查询词重合度检索，归档后仍可用。第三段（归档再激活）下轮议。
+  - 接线：`run_input_cluster_assign` 在聚团前 stamp、聚团前归档（归档段不再进入成团/回收/42 天清理），返回值与周报新增 `orphan_archived` / `orphan_downweighted`。
+  - dry-run 规模：当前孤儿 832 条中 >60 天 **208 条**（降权），>180 天 **0 条**（本轮归档 0 条）；最老 81 天 → **首次触发归档约 2027-02-11（约 99 天后）**；`supplementary_pool` 现有 0 条。
+- **测试**：`scripts/tests/test_cluster_paper_identity.py` 新增 6 例（年份笔误并 + needs_review、编号不同不并、降权不排除、180 天归档不删除、归档可检索、aging 开关回滚），**72/72**；相关套件 `test_cluster_sim_channel` 15/15、`test_input_clustering` 151/151、`test_weekend_pipeline` 45/45、`test_weekend_pipeline_hardening` 35/35、`test_weekend_io_enhance` 18/18、`test_cluster_stale_protection` 25/25、`test_input_breaker` 15/15；`self_test --module` **3365/3365 全量通过**。
+
 ## v7.3.24 - 2026-11-04 孤儿身份键防误并（匿名记录不互并）
 
 - `paper_keys()` 不再为无任何标识的记录返回公共兜底键 `sid:unknown`——旧实现会把全部匿名孤儿误并成同一篇（连通归并假阳性）；改为有 `source_id` 才返回 `sid:<id>`，否则返回空列表，由 `_paper_identity_groups()` 视各自为独立记录。`paper_key()` 同步加空键兜底（展示用，不参与归并）。

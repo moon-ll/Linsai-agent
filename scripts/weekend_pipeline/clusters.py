@@ -74,6 +74,14 @@ PAPER_DEDUP_ENV = "LINSAI_CLUSTER_DEDUP_PAPERS"
 # 标题连通归并成 1 条，防止重复记录占用池容量与 42 天清理预算。
 # 开关置 off 回到逐记录保留口径。
 ORPHAN_DEDUP_ENV = "LINSAI_ORPHAN_DEDUP"
+# v7.3.25（用户裁决 决定 8）：孤儿老化三段式（默认开，置 off 回滚）。
+# 第一段：存活 >60 天 → 全池聚团时降权（权重 1.0 → 0.85 线性递减，不排除）；
+# 第二段：存活 >180 天 → 移出全池聚团候选并归档到 registry.supplementary_pool
+# （不删除，仍可 search_supplementary_pool 按需检索）；第三段（归档再激活）下轮议。
+ORPHAN_AGING_ENV = "LINSAI_ORPHAN_AGING"
+ORPHAN_SOFT_AGE_DAYS = 60
+ORPHAN_ARCHIVE_AGE_DAYS = 180
+ORPHAN_WEIGHT_FLOOR = 0.85
 # v7.3.21（决定 3）：超大连通分量（唯一论文 > 20）二级拆分。用"标题为主"
 # 的更强特征重算子连通分量，每片须 ≥3 篇唯一论文；不足 3 篇的碎片并回
 # 最相近的一片，避免孤儿回灌。开关置 off 回到不拆分口径。
@@ -82,8 +90,11 @@ LARGE_CLUSTER_SPLIT_THRESHOLD = 20   # 触发二级拆分的唯一论文数
 SPLIT_TITLE_WEIGHT = 0.7             # 拆分时标题权重（标题为主）
 SPLIT_SIM_THRESHOLD = 0.30           # 拆分子分量的强相似阈值
 # 跨领域簇标记（不删簇，交 topic_match LLM 仲裁判定）
-CROSS_DOMAIN_MIN_PAPERS = 8
-CROSS_DOMAIN_DIRECTION_RATIO = 0.6   # 命中核心范式（强场操控/HHG 超快测量）比例下限
+# v7.3.25（用户裁决 决定 6）：判据放宽为「唯一论文 ≥3 且方向命中率 <0.5」——
+# 旧口径（≥8 / <0.6）漏标 6 个明显跨领域小簇（金融、PSIS-LOO、计算成像、
+# 机器学习力场、语义分割、无线能量传输）。
+CROSS_DOMAIN_MIN_PAPERS = 3
+CROSS_DOMAIN_DIRECTION_RATIO = 0.5   # 命中核心范式（强场操控/HHG 超快测量）比例下限
 ORPHAN_MAX_AGE_DAYS = 42          # orphan 超龄丢弃（一直凑不成簇的散料）
 CLUSTER_STALE_WEEKS = 4           # open 簇 N 周无新成员且未链接 → closed
 # v6.10.7: 路由信号（topic_match defer 时回写，供 stale 清理判定）
@@ -801,6 +812,11 @@ def orphan_dedup_enabled() -> bool:
     return _flag_on(ORPHAN_DEDUP_ENV)
 
 
+def orphan_aging_enabled() -> bool:
+    """孤儿老化三段式开关（LINSAI_ORPHAN_AGING，默认开）。"""
+    return _flag_on(ORPHAN_AGING_ENV)
+
+
 _RE_PAPER_DOI = re.compile(r"(?<![\d.])10\.\d{4,}/[^\s,;\"'）)]+", re.I)
 # arXiv ID：兼容 2310.17007 / 2404_05830（文件名把点写成下划线）
 _RE_PAPER_ARXIV = re.compile(r"(\d{4})[._](\d{4,5})(?:v\d+)?", re.I)
@@ -904,14 +920,36 @@ def _orphan_richness(item: Dict[str, Any]) -> Tuple[int, int, int]:
     )
 
 
+def _paper_arxiv_ids(item: Dict[str, Any]) -> List[Tuple[str, str]]:
+    """提取记录中的 arXiv ID 片段（年月, 编号），供「可否归并」判定。"""
+    blob = " ".join(
+        str(item.get(k, "") or "") for k in ("source_id", "path", "arxiv_id", "doi")
+    )
+    return [(m.group(1), m.group(2)) for m in _RE_PAPER_ARXIV.finditer(blob)]
+
+
+def _paper_dois(item: Dict[str, Any]) -> List[str]:
+    """提取记录中的 DOI 片段（小写），供「可否归并」判定。"""
+    blob = " ".join(
+        str(item.get(k, "") or "") for k in ("source_id", "path", "doi", "title")
+    )
+    return [m.group(0).rstrip(".").lower() for m in _RE_PAPER_DOI.finditer(blob)]
+
+
 def dedup_orphans(registry: Dict[str, Any]) -> int:
-    """孤儿池身份去重（v7.3.23，用户裁决 5b-1）。
+    """孤儿池身份去重（v7.3.23，用户裁决 5b-1 / 7）。
 
     同一论文经不同来源入库会在孤儿池留下多条记录（arXiv 页 + 期刊页 +
     简报转述），按 DOI/arXiv/归一标题连通归并成 1 条：保留信息最丰的
     代表（有路径 > 摘要长 > 关键词多，同分取最早 first_seen，再按
     source_id 定序），代表缺失的 title/summary/path/keywords 从被并记录
     补齐。零 LLM、幂等；重复调用第二次返回 0。
+
+    v7.3.25（决定 7）：标题相同但 arXiv 编号不同的组不自动合并——仅当
+    差异可归因为「年份前缀笔误」（编号相同、年份不同，如 2508.16422 与
+    2608.16422）时才并，且给代表记录打 `needs_review=True` +
+    `merged_source_ids` 便于回溯；编号本身不同（非书写/年份差异）的组
+    保持不动，留人工判断。
 
     Returns:
         被移除的冗余记录数。
@@ -926,6 +964,14 @@ def dedup_orphans(registry: Dict[str, Any]) -> int:
     for g in groups:
         if len(g) < 2:
             continue
+        ids = [_paper_arxiv_ids(orphans[i]) for i in g]
+        numbers = {n for xs in ids for (_y, n) in xs}
+        doils = [set(d) for d in (_paper_dois(orphans[i]) for i in g) if d]
+        common_doi = any(a & b for k, a in enumerate(doils) for b in doils[k + 1:])
+        if len(numbers) > 1 and not common_doi:
+            # 编号本身不同且无共同 DOI：不是年份/书写形态差异 → 不自动合并（决定 7）
+            continue
+        years = {y for xs in ids for (y, _n) in xs}
         rep = g[0]
         for i in g[1:]:
             if _orphan_richness(orphans[i]) > _orphan_richness(orphans[rep]):
@@ -945,10 +991,119 @@ def dedup_orphans(registry: Dict[str, Any]) -> int:
                 if not target.get(k) and other.get(k):
                     target[k] = other[k]
             drop.add(i)
+        if len(years) > 1:
+            # 年份前缀笔误合并：打回溯标记，原始 source_id 一并留存
+            target["needs_review"] = True
+            target["merged_source_ids"] = sorted(
+                str(orphans[i].get("source_id", "")) for i in g if i != rep
+            )
     if not drop:
         return 0
     registry["orphans"] = [o for i, o in enumerate(orphans) if i not in drop]
     return len(drop)
+
+
+def _parse_iso(ts: str) -> Optional[datetime]:
+    try:
+        return datetime.strptime(str(ts)[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def orphan_age_days(item: Dict[str, Any], now: Optional[datetime] = None) -> int:
+    """孤儿存活天数（first_seen 缺失/异常返回 0，按最年轻处理）。"""
+    t = _parse_iso(item.get("first_seen", ""))
+    if not t:
+        return 0
+    ref = now or datetime.now(timezone.utc)
+    return max(0, (ref - t).days)
+
+
+def orphan_weight(item: Dict[str, Any], now: Optional[datetime] = None) -> float:
+    """老化降权系数（决定 8 第一段）：>60 天起线性递减，下限 0.85。
+
+    只降低相似度乘子、不排除记录——高龄孤儿仍可凭强相似加入新簇。
+    """
+    if not orphan_aging_enabled():
+        return 1.0
+    age = orphan_age_days(item, now)
+    if age <= ORPHAN_SOFT_AGE_DAYS:
+        return 1.0
+    if age >= ORPHAN_ARCHIVE_AGE_DAYS:
+        return ORPHAN_WEIGHT_FLOOR
+    span = ORPHAN_ARCHIVE_AGE_DAYS - ORPHAN_SOFT_AGE_DAYS
+    drop = (1.0 - ORPHAN_WEIGHT_FLOOR) * (age - ORPHAN_SOFT_AGE_DAYS) / span
+    return 1.0 - drop
+
+
+def stamp_orphan_ages(registry: Dict[str, Any], now: Optional[datetime] = None) -> int:
+    """回写每个孤儿的 `orphan_age_days`（决定 8 第一段的可观测字段）。
+
+    Returns:
+        存活超过降权线（60 天）的记录数。
+    """
+    if not orphan_aging_enabled():
+        return 0
+    ref = now or datetime.now(timezone.utc)
+    aged = 0
+    for o in registry.get("orphans") or []:
+        age = orphan_age_days(o, ref)
+        o["orphan_age_days"] = age
+        if age > ORPHAN_SOFT_AGE_DAYS:
+            aged += 1
+    return aged
+
+
+def archive_aged_orphans(registry: Dict[str, Any], now: Optional[datetime] = None) -> int:
+    """存活 >180 天的孤儿移出聚团池、归档到补充池（决定 8 第二段）。
+
+    归档不删除：记录整体移入 `registry["supplementary_pool"]`，追加
+    `archived_at` / `archive_reason`，仍可由 `search_supplementary_pool()`
+    按需检索。归档段不再参与每周全池聚团与 42 天清理。
+
+    Returns:
+        本次归档条数。
+    """
+    if not orphan_aging_enabled():
+        return 0
+    ref = now or datetime.now(timezone.utc)
+    keep: List[Dict[str, Any]] = []
+    archived: List[Dict[str, Any]] = []
+    for o in registry.get("orphans") or []:
+        if orphan_age_days(o, ref) > ORPHAN_ARCHIVE_AGE_DAYS:
+            o["archived_at"] = ref.strftime("%Y-%m-%dT%H:%M:%SZ")
+            o["archive_reason"] = f"age>{ORPHAN_ARCHIVE_AGE_DAYS}d"
+            archived.append(o)
+        else:
+            keep.append(o)
+    if not archived:
+        return 0
+    registry["orphans"] = keep
+    pool = registry.setdefault("supplementary_pool", [])
+    pool.extend(archived)
+    return len(archived)
+
+
+def search_supplementary_pool(registry: Dict[str, Any], query: str, limit: int = 10) -> List[Dict[str, Any]]:
+    """归档补充池按需检索（决定 8 第二段：归档后仍可用）。
+
+    零 LLM：查询词元与条目标题/关键词/摘要的重合度排序，返回前 limit 条。
+    """
+    q = _tokenize(query or "")
+    if not q:
+        return []
+    scored: List[Tuple[float, Dict[str, Any]]] = []
+    for item in registry.get("supplementary_pool") or []:
+        text = " ".join([
+            str(item.get("title", "") or ""),
+            " ".join(item.get("keywords") or []),
+            str(item.get("summary", "") or "")[:SUMMARY_TEXT_LIMIT],
+        ])
+        hit = len(q & _tokenize(text))
+        if hit:
+            scored.append((hit / len(q), item))
+    scored.sort(key=lambda x: -x[0])
+    return [it for _s, it in scored[:limit]]
 
 
 def core_theme_members(cluster: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -1136,10 +1291,14 @@ def form_new_clusters(
     n = len(orphans)
     channel = sim_channel()
     feats = [_features(o) for o in orphans]
+    # v7.3.25（用户裁决 决定 8 第一段）：老化降权——相似度乘 wi*wj，
+    # 只降低高龄孤儿的成团优先级、不排除（开关 off 时全为 1.0）。
+    weights = [orphan_weight(o) for o in orphans]
     neighbors: List[set] = [set() for _ in range(n)]
     for i in range(n):
         for j in range(i + 1, n):
-            if _score_features(feats[i], feats[j], channel) >= threshold:
+            if (_score_features(feats[i], feats[j], channel) * weights[i] * weights[j]
+                    >= threshold):
                 neighbors[i].add(j)
                 neighbors[j].add(i)
 

@@ -519,6 +519,14 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
             except Exception as e:
                 if _log:
                     _log.warning(f"[cluster_assign] linked 簇挂载失败（{a.get('cluster_id')}）: {e}")
+    # v7.3.25（用户裁决 决定 8 第一段）：孤儿存活天数回写（orphan_age_days），
+    # >60 天在聚团中按权重递减降权（form_new_clusters 内部读取）。
+    from .clusters import archive_aged_orphans, stamp_orphan_ages
+    orphan_downweighted = stamp_orphan_ages(registry)
+    # v7.3.25（决定 8 第二段）：存活 >180 天先移出聚团候选、归档到
+    # registry.supplementary_pool（不删除，仍可 search_supplementary_pool
+    # 按需检索）；归档段不再进入成团/回收/42 天清理判定。
+    orphan_archived = archive_aged_orphans(registry)
     formed = form_new_clusters(registry)
     # v6.10.29: 孤儿回收——聚团后剩余孤儿与（含新簇的）全部 open 簇
     # 二次匹配，旧孤儿获得沿已有类融入的机会（否则 42 天清理=知识流失）
@@ -631,6 +639,8 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         ],
         "orphan_recycled": recycled,
         "orphan_deduped": deduped,
+        "orphan_archived": orphan_archived,
+        "orphan_downweighted": orphan_downweighted,
         "linked_absorbed": len(linked_absorbed),
         "linked_mounted": linked_mounted,
         # v7.2.4: orphan 直连课题路由结果（candidates/routed/mounted/remaining）
@@ -650,6 +660,8 @@ def run_input_cluster_assign(state: Dict[str, Any], job: Dict[str, Any], dry_run
         "new_clusters": len(formed),
         "orphan_recycled": recycled,
         "orphan_deduped": deduped,
+        "orphan_archived": orphan_archived,
+        "orphan_downweighted": orphan_downweighted,
         "linked_absorbed": len(linked_absorbed),
         "linked_mounted": linked_mounted,
         "orphan_routed": len(orphan_route.get("routed", [])),
