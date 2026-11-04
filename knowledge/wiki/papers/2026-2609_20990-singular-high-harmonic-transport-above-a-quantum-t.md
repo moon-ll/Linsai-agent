@@ -2,9 +2,9 @@
 title: "量子阈值以上的奇异高次谐波输运：固体 HHG 与 THz 频率倍增机制"
 type: "papers"
 created: "2026-11-03T04:50:44Z"
-updated: "2026-11-03T04:55:38Z"
+updated: "2026-11-04T04:55:02Z"
 tags: ["固体HHG", "Landau-Zener隧穿", "高次谐波产生", "THz频率倍增"]
-related: ["2609.20990", "Yan", "固态频率倍增", "固态高次谐波", "强场超快", "强场超快光学", "量子输运", "非线性电流-电压关系", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2609.20990", "Singular high-harmonic transport above a quantum threshold", "Yan", "固态频率倍增", "固态高次谐波", "强场超快", "强场超快光学", "量子输运", "非线性电流-电压关系", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.20990-singular-high-harmonic-transport-above-a-quantum-t.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -116,20 +116,6 @@ review_status: "pending"
 - 蒸馏时间：2026-11-03T04:50:44Z
 - 证据范围：当前笔记依据题录与摘要提炼，未包含全文、具体方程、数值结果或实验数据。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2609.20990]]
-- [[Yan]]
-- [[固态频率倍增]]
-- [[固态高次谐波]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[量子输运]]
-- [[非线性电流-电压关系]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -140,3 +126,19 @@ review_status: "pending"
 **适用边界**：摘要级：奇异性数学形式、量子阈值定义、标度律完整形式（幂次/前因子/适用阶数范围）均未给；绝对电流/功率/效率/辐射谱数据缺失，无法评估实用 THz 源潜力；普适性受无序/晶格效应/载流子复合/接触/热效应影响待检验；直流奇异与交流 HHG 的因果同一性需量化确认。
 **代表作**：Yugo Onishi, Su-Yang Xu & Liang Fu, Singular high-harmonic transport above a quantum threshold, arXiv:2609.20990 (2026)
 *方法卡回补 2026-11-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2609.20990]]
+- [[Singular high-harmonic transport above a quantum threshold]]
+- [[Yan]]
+- [[固态频率倍增]]
+- [[固态高次谐波]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[量子输运]]
+- [[非线性电流-电压关系]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

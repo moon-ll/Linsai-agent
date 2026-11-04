@@ -92,3 +92,6 @@ review_status: "pending"
 - [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
+
+> ⚠ v7.3.10 溯源核验：本页源自元数据级条目「Zhang & Hong 2026」，三源检索无法定位全文（疑与 Zhang-Wang-Hu APL 2023 缺陷态 ZnO HHG 或 arXiv:2603.09156 混淆）。已从 phonon-hhg 课题设想锚点撤销，本页降级待清理（不作为激活依据）。
+

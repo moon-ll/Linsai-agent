@@ -986,6 +986,18 @@ def _run_panel_impl(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
                                     f"[{proposal_id}] 评审团通过但存在未解决高危，"
                                     f"不自动晋级（留在 optimizing 继续改）"
                                 )
+                        elif _manual_not_ready(prop_state_now):
+                            # v7.3.10: 晋级前守卫 1.5——手册未过开工就绪线不晋级
+                            # （用户裁决 2026-11-02：手册决定课题能否正式开工；
+                            # 补 panel 通道实现缺口，与 completion/acceptance_line 同源）
+                            _mnr = _manual_not_ready(prop_state_now)
+                            result["auto_promote"] = "skipped_manual_not_ready"
+                            result["auto_promote_reason"] = _mnr
+                            if _log:
+                                _log.warning(
+                                    f"[{proposal_id}] 评审团通过但手册未过开工就绪线，"
+                                    f"不自动晋级: {_mnr}"
+                                )
                         else:
                             # 晋级前守卫 2（v7.2.78 B4）——锚集 pairwise
                             # 对比真实范本，落败（anchor_stronger）挂起转
@@ -1115,6 +1127,17 @@ def adopt_engine_result(proposal_id: str, settle_all: bool = False) -> Dict[str,
     if status != "optimizing":
         result["action"] = f"no_transition_status_{status or 'unknown'}"
         return result
+    # v7.3.10: 手册开工就绪门（收尾拒绝）——与 completion/acceptance_line
+    # /评审团自动晋级守卫 1.5 同源，堵住引擎亲审通道绕过手册门的缺口
+    _manual_state = {}
+    try:
+        _lc_data = json.loads((PROJECT_ROOT / "research_proposals" / "_lifecycle.json").read_text(encoding="utf-8"))
+        _manual_state = _lc_data.get("proposals", {}).get(proposal_id, {})
+    except Exception:
+        _manual_state = {}
+    _mnr = _manual_not_ready(_manual_state)
+    if _mnr:
+        return {"success": False, "error": f"手册未过开工就绪线，收尾拒绝（v7.3.10）: {_mnr}"}
     anchor_hold = _anchor_gate(proposal_id)
     if anchor_hold:
         result["action"] = "held_anchor_stronger"
@@ -1169,6 +1192,33 @@ def _has_unresolved_critical(prop_state: Dict[str, Any]) -> bool:
             if str(e.get("severity", "")).lower() in ("critical", "high"):
                 return True
     return False
+
+
+def _manual_not_ready(prop_state: Dict[str, Any]) -> str:
+    """v7.3.10: 评审团通道晋级守卫——方法手册未过开工就绪线即拦截。
+
+    用户裁决（2026-11-02）：手册的详细程度与完整度决定课题能否正式开工。
+    panel 晋级是自动晋级的第三通道（completion/acceptance_line 均已有
+    手册门，v7.3.0 实现遗漏本路径——11-03 实测 6 课题经引擎亲审绕门
+    晋级）。判据与 completion 同源：score_history 中 method_manual 末条
+    section_passed=True 才放行；无记录视为未过线（fail-closed）。
+    返回拦截原因字符串（空串=放行）。
+    """
+    manual = None
+    for h in reversed(prop_state.get("score_history") or []):
+        if h.get("focus_section") == "method_manual":
+            manual = h
+            break
+    if manual is None:
+        return "方法手册无评审记录（method_manual 未评）"
+    if not manual.get("section_passed"):
+        score = manual.get("score")
+        level = manual.get("manual_readiness_level")
+        return (
+            f"方法手册未达开工就绪（分 {score if score is not None else '?'}/"
+            f"L{level if level is not None else '?'}，过线要求 ≥0.85 且 L≥3）"
+        )
+    return ""
 
 
 def check_auto_adopt_windows(lifecycle=None) -> Dict[str, Any]:

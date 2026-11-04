@@ -1,5 +1,11 @@
 # 变更记录
 
+## v7.3.11 - 2026-11-04 激活裁决执行 + panel 通道手册门补缺 + 预演反哺
+
+- **激活裁决（用户「按建议推进」）**：phonon-hhg 与 chiral-hhg 激活进入 optimizing（各 27 job 含手册链，微调度器接管）；vortex-oam 保留 drafts（前置条件=设备能力确认，仅用户可答，已在尽调卡留痕）。phonon 激活前置闭环：**ZnO 2026 锚点核验**——原引 Zhang & Hong 2026 三源检索无法定位（疑与 Zhang-Wang-Hu APL 2023 混淆），撤销并替换为已核验全文锚点 arXiv:2603.09156（Li et al.，TDDFT+经典核运动，偶谐波感知相干声子）+ Hollinger EPJ 2019 + PNAS 2204219119；相应 KB 论文页降级标注。
+- **panel 通道手册门补缺（实现缺口修复）**：11-03 实测 6 课题经"引擎亲审通过自动晋级"绕过 v7.3.0 手册门（该门只加在 completion/acceptance_line/一键采纳，panel 两路径遗漏）。补齐：`_manual_not_ready()` 守卫（与 completion 同源判据，无记录=fail-closed）接入①评审团自动晋级守卫 1.5（skipped_manual_not_ready）②adopt_engine_result 收尾拒绝；否决窗口期满终检加同款终检。验收层验证：6 个已晋级课题决策包正确显示 attention + manual_ready=False + 不可一键采纳——晋级缺陷未造成可采纳漏洞，7 天否决窗口内人工可否决。test_panel_v7297 夹具更新（31/31）。
+- **预演反哺（skill + 注入）**：method-manual skill 四节增"预演判据"（执行者断链五类盲区 + 第 1 周推演表作为 L3+ 可选强化项）；手册 critic 步自动注入 execution-rehearsal 报告断链清单至评审报告附录（marker 防重），writer 缺口驱动升级直接消费。
+
 ## v7.3.14 - 2026-11-04 ZCode 每日治理：基准门修复（六模块断言过期）
 
 - review_dossier 自检的 passed_modules 断言随 len(SECTION_ORDER) 自适应

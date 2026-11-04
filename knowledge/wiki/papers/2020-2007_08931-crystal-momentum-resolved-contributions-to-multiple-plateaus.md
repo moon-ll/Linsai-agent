@@ -2,9 +2,9 @@
 title: "2020-2007_08931-crystal-momentum-resolved-contributions-to-multiple-plateaus"
 type: "papers"
 created: "2026-11-03T10:53:25Z"
-updated: "2026-11-03T10:56:20Z"
+updated: "2026-11-04T04:55:02Z"
 tags: []
-related: ["TDDFT", "固态高次谐波", "强场超快", "强场超快光学"]
+related: ["2007.08931", "TDDFT", "固态高次谐波", "强场超快", "强场超快光学"]
 source_raw: "2020-2007.08931-crystal-momentum-resolved-contributions-to-multiple-plateaus.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -44,14 +44,6 @@ digest_level: "abstract"
 3. **多导带半经典轨迹分析**  
    在 \(k
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDDFT]]
-- [[固态高次谐波]]
-- [[强场超快]]
-- [[强场超快光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -62,3 +54,13 @@ digest_level: "abstract"
 **适用边界**：摘要级薄卡（同论文 arXiv-ID 主页 2007.08931.md 已有全卡：带隙 0.239、δ_k≈0.016π、隧穿区判据等参数）；具体动量区间与导带贡献细节见主页。
 **代表作**：Yu, Iravani & Madsen, Crystal-momentum-resolved contributions to multiple plateaus of HHG from band-gap materials, arXiv:2007.08931
 *方法卡回补 2026-11-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2007.08931]]
+- [[TDDFT]]
+- [[固态高次谐波]]
+- [[强场超快]]
+- [[强场超快光学]]
+<!-- /linsai-wikilinks -->

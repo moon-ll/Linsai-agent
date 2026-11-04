@@ -481,6 +481,27 @@ def _run_critic_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
     if section_key not in ("references", "method_manual"):
         if report["dim_scores"].get("rigor", 1.0) < 0.70 or self._has_lit_gap({"output": report["output"]}):
             self._insert_researcher_pipeline(proposal_id, round_num, section["key"])
+    # v7.3.10: 执行预演断链核销跟踪——rehearsal 报告存在时，把断链清单写回
+    # 报告头部（供 writer 缺口驱动升级消费：_read_critic_report 读盘即得）
+    if section_key == "method_manual":
+        try:
+            _reh = sorted((prop_dir / "05_review").glob("execution-rehearsal*.md"))
+            if _reh and report_path.exists():
+                _rt = _reh[-1].read_text(encoding="utf-8")
+                _marker = "<!-- rehearsal-gaps-injected -->"
+                if _marker not in report_path.read_text(encoding="utf-8"):
+                    _inject = (
+                        f"\n{_marker}\n\n## 附录：执行预演断链清单（{_reh[-1].name}，v7.3.10 注入）\n\n"
+                        f"以下为第三方执行者按手册开工的推演断链——writer 逐条核销，"
+                        f"critic 下轮逐条复核「预演断链#N 已修」标注：\n\n{_rt[:2600]}\n"
+                    )
+                    with open(report_path, "a", encoding="utf-8") as _fh:
+                        _fh.write(_inject)
+                    if _log:
+                        _log.info(f"[{proposal_id}] 预演断链已注入手册评审报告（{_reh[-1].name}）")
+        except Exception as _e:
+            if _log:
+                _log.debug(f"[{proposal_id}] 预演断链注入失败（fail-open）: {_e}")
 
     return {"success": True, "score": report["score"]}
 

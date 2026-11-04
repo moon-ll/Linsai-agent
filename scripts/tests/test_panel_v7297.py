@@ -154,6 +154,11 @@ class PanelV7297Tests(TestSuite):
             lc.write_text(json.dumps({"proposals": {pid: {
                 "status": "optimizing", "optimization_rounds": 5,
                 "panel_review_requested": True,
+                # v7.3.10: 手册开工就绪门夹具——手册已过线（收尾放行路径）
+                "score_history": [
+                    {"round": 2, "focus_section": "method_manual", "score": 0.88,
+                     "section_passed": True, "manual_readiness_level": 3},
+                ],
                 "open_critical_issues": [
                     {"severity": "critical", "description": "靶1"},
                     {"severity": "high", "description": "靶2"},
