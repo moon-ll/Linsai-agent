@@ -82,6 +82,11 @@ ORPHAN_AGING_ENV = "LINSAI_ORPHAN_AGING"
 ORPHAN_SOFT_AGE_DAYS = 60
 ORPHAN_ARCHIVE_AGE_DAYS = 180
 ORPHAN_WEIGHT_FLOOR = 0.85
+# v7.3.26（用户裁决）：人工确认的「同篇不同 arXiv 版本」白名单。去重时允许
+# 归并，代表取较新版本（arXiv 年月大者），并打 needs_review 便于回溯。
+CONFIRMED_SAME_PAPER_ARXIV = (
+    frozenset({"2011.11079", "1906.12135"}),
+)
 # v7.3.21（决定 3）：超大连通分量（唯一论文 > 20）二级拆分。用"标题为主"
 # 的更强特征重算子连通分量，每片须 ≥3 篇唯一论文；不足 3 篇的碎片并回
 # 最相近的一片，避免孤儿回灌。开关置 off 回到不拆分口径。
@@ -965,23 +970,29 @@ def dedup_orphans(registry: Dict[str, Any]) -> int:
         if len(g) < 2:
             continue
         ids = [_paper_arxiv_ids(orphans[i]) for i in g]
+        id_set = {f"{y}.{n}" for xs in ids for (y, n) in xs}
         numbers = {n for xs in ids for (_y, n) in xs}
         doils = [set(d) for d in (_paper_dois(orphans[i]) for i in g) if d]
         common_doi = any(a & b for k, a in enumerate(doils) for b in doils[k + 1:])
-        if len(numbers) > 1 and not common_doi:
+        confirmed = any(pair <= id_set for pair in CONFIRMED_SAME_PAPER_ARXIV)
+        if len(numbers) > 1 and not common_doi and not confirmed:
             # 编号本身不同且无共同 DOI：不是年份/书写形态差异 → 不自动合并（决定 7）
             continue
         years = {y for xs in ids for (y, _n) in xs}
         rep = g[0]
-        for i in g[1:]:
-            if _orphan_richness(orphans[i]) > _orphan_richness(orphans[rep]):
-                rep = i
-            elif _orphan_richness(orphans[i]) == _orphan_richness(orphans[rep]):
-                fi, fr = str(orphans[i].get("first_seen", "")), str(orphans[rep].get("first_seen", ""))
-                if fi and (not fr or fi < fr):
+        if confirmed:
+            # 人工确认同篇多版本：代表固定为较新版本（arXiv 年月最大者）
+            rep = max(g, key=lambda i: max(_paper_arxiv_ids(orphans[i]) or [("0000", "00000")]))
+        else:
+            for i in g[1:]:
+                if _orphan_richness(orphans[i]) > _orphan_richness(orphans[rep]):
                     rep = i
-                elif fi == fr and str(orphans[i].get("source_id", "")) < str(orphans[rep].get("source_id", "")):
-                    rep = i
+                elif _orphan_richness(orphans[i]) == _orphan_richness(orphans[rep]):
+                    fi, fr = str(orphans[i].get("first_seen", "")), str(orphans[rep].get("first_seen", ""))
+                    if fi and (not fr or fi < fr):
+                        rep = i
+                    elif fi == fr and str(orphans[i].get("source_id", "")) < str(orphans[rep].get("source_id", "")):
+                        rep = i
         target = orphans[rep]
         for i in g:
             if i == rep:
@@ -991,8 +1002,8 @@ def dedup_orphans(registry: Dict[str, Any]) -> int:
                 if not target.get(k) and other.get(k):
                     target[k] = other[k]
             drop.add(i)
-        if len(years) > 1:
-            # 年份前缀笔误合并：打回溯标记，原始 source_id 一并留存
+        if len(years) > 1 or confirmed:
+            # 年份前缀笔误 / 人工确认多版本合并：打回溯标记，原始 source_id 一并留存
             target["needs_review"] = True
             target["merged_source_ids"] = sorted(
                 str(orphans[i].get("source_id", "")) for i in g if i != rep

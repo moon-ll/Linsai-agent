@@ -1,5 +1,13 @@
 # 变更记录
 
+## v7.3.26 - 2026-11-05 确认同篇多版本归并 + 两个小簇保持原状
+
+- **用户裁决｜`2011.11079` / `1906.12135` 按同一篇的不同版本归并**：二者同为 Rodriguez-Vega / Vogl / Fiete《Low-frequency and Moiré Floquet engineering: a review》。
+  - `clusters.py` 新增人工确认白名单 `CONFIRMED_SAME_PAPER_ARXIV`；`dedup_orphans` 在「编号不同且无共同 DOI」时仅白名单对放行；代表固定取**较新版本**（arXiv 年月最大者），并打 `needs_review` + `merged_source_ids` 便于回溯。
+  - 生产注册表执行（备份 `memory/backups/clusters.json.bak-confirmed-pair-20261104-161237`，`file_lock("weekend-clusters")` 锁内原子写）：孤儿 **832 → 784**（移除 48 = v7.3.25 规则 47 条 + 本次确认对 1 条；v7.3.25 只做过 dry-run 未落盘，故一次性生效）；保留代表 `paper:2020-2011.11079-…`（较新），被并 `paper:2024-1906.12135-…` 记入 `merged_source_ids`；`needs_review` 共 5 条（4 年份笔误 + 1 确认对）。`supplementary_pool` 仍 0。
+- **用户裁决｜两个小簇保持原状**：`cl_20260816_9a05b6`（语义分割 CNN，唯一 2）与 `cl_20260815_2fe492`（无线能量传输波束成形，唯一 1）**不标 cross_domain、不进白名单、不改门槛**；现状确认两簇均无 `cross_domain` / `cross_domain_status` 字段，后续若被吸收进正常簇由既有成员级过滤处理。
+- **测试**：`test_cluster_paper_identity` 新增 1 例（确认对归并 + 保留较新版本元数据 + needs_review），**76/76**；相关套件 `test_cluster_sim_channel` 15/15、`test_input_clustering` 151/151、`test_weekend_pipeline` 45/45、`test_weekend_pipeline_hardening` 35/35、`test_weekend_io_enhance` 18/18、`test_cluster_stale_protection` 25/25。
+
 ## v7.3.25 - 2026-11-04 小簇跨领域标记放宽 + 同标题不同 arXiv 分治 + 孤儿老化三段式
 
 - **决定 6｜cross_domain 标记判据放宽（先预览后写，`clusters.py`）**：

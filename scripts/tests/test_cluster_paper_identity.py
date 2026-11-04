@@ -439,6 +439,24 @@ class ClusterPaperIdentityTests(TestSuite):
         finally:
             os.environ.pop(C.ORPHAN_AGING_ENV, None)
 
+    def _test_confirmed_pair_merged_newer_metadata(self):
+        """人工确认同篇多版本（2011.11079 / 1906.12135）→ 并、保留较新版本、needs_review。"""
+        old = _item("paper:2019-1906.12135-low-frequency-and-moire-floquet-engineering-a-review",
+                    "Low-frequency and Moiré Floquet engineering: a review",
+                    ["review"], "旧版摘要")
+        new = _item("paper:2020-2011.11079-low-frequency-and-moire-floquet-engineering-a-review",
+                    "Low-frequency and Moiré Floquet engineering: a review",
+                    ["floquet"], "新版摘要")
+        reg = {"clusters": [], "orphans": [old, new]}
+        self.assert_eq(C.dedup_orphans(reg), 1, "确认白名单对允许跨编号归并")
+        kept = reg["orphans"][0]
+        self.assert_true("2011.11079" in kept["source_id"], "保留较新版本的元数据")
+        self.assert_eq(kept.get("needs_review"), True, "确认归并同样打 needs_review")
+        self.assert_true(
+            any("1906.12135" in s for s in kept.get("merged_source_ids") or []),
+            "旧版本 source_id 留存可回溯",
+        )
+
     def run_tests(self):
         self._test_paper_key_arxiv_variants()
         self._test_paper_key_doi_priority()
@@ -460,6 +478,7 @@ class ClusterPaperIdentityTests(TestSuite):
         self._test_anonymous_orphans_not_merged()
         self._test_year_typo_merge_with_review_mark()
         self._test_different_ids_not_merged()
+        self._test_confirmed_pair_merged_newer_metadata()
         self._test_orphan_aging_downweight_not_excluded()
         self._test_orphan_archive_not_deleted()
         self._test_archived_pool_still_searchable()
