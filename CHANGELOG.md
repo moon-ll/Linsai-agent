@@ -1,5 +1,12 @@
 # 变更记录
 
+## v7.3.17 - 2026-11-04 P0 清账 + 评审团核销回写 + 监视图刷新
+
+- **账本清账**：order / ssh / houston 三份 `06_panel/panel-verify-report.md` 复核结论（通过）回写 `_lifecycle.json`——`panel_review_completed_for_round` 置 1、`panel_review_requested=False`；6 条陈旧 P0 全部具备 `resolved_by` 与 `round_resolved`（4 条由 11-03 引擎核销已标注，houston 2 条补写 `engine-panel-20261104`）。写前备份 `memory/backups/_lifecycle.json.bak-20261104-*`，全程 `file_lock("lifecycle")` + 原子写。
+- **监视图刷新**（零 LLM）：order / houston / ssh 的 `05_review/.monitor-view-r2.md` 按 11-04 改稿重新渲染（houston diff 同步重建）。
+- **monitor 评分刷新未落地**：`_run_monitor_step` 的 reviewer 通道（hermes reviewer profile）对长 prompt 连续返回空输出（order 试 2 次、houston 试 1 次，均 ~200-400s 后空文本），monitor 独立分解析失败即不落盘；未手写任何分数，`last_score` / `last_monitor_score` 保持原值。`rebuild_lifecycle --proposal {order,ssh,houston} --dry-run` 校验现有分数与 critic 报告一致（order/houston 无漂移，ssh 走漂移守卫拒绝 0.80→0.00 的误写）。
+- **遗留**：`_lifecycle.json` 仍有 5 条未闭环 critical（ssh 2、attosecond 3），均不在这三份核销表覆盖范围，需下一轮或人工核验后处置。
+
 ## v7.3.16 - 2026-11-04 parse_frontmatter 字符串语义键边界收窄
 
 - **缺陷类**：frontmatter 类型推断把纯数字值一律转 int/float，字符串语义键（title/name/source_raw/summary/aliases/related/tags）随之变成 int，任一消费方调 `.lower()` / 文本比较即抛 `'int' object has no attribute 'lower'`（v7.2.45 只在 title 单点修补，同类键仍有复发面）。
