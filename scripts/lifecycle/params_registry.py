@@ -44,6 +44,12 @@ from common import now_utc, save_json  # noqa: E402
 
 SECTION_FILES = ["rationale.md", "content.md", "scheme.md",
                  "full_review.md", "references.md"]
+# v7.3.27: 方法学手册是衍生文档（03_method/method-manual.md），此前完全
+# 不入口径校验——houston r2 实证：params.json 明令禁用的 4.19 eV 在手册
+# §0.8/§1.1 两处滞留、1.7×10⁷ CPU·h 与 12–19 万双版本并存，而
+# check_consistency 只扫 5 个章节文件 → 返回 0 冲突，writer 既拿不到
+# canonical 值也拿不到全册命中位置，只能按 critic 点名的行逐处打补丁。
+MANUAL_FILE = Path("03_method") / "method-manual.md"
 
 
 def params_path(prop_dir: Path) -> Path:
@@ -88,6 +94,76 @@ def format_params_block(data: Dict[str, Any]) -> str:
             lines.append(f"  · 禁用旧值/旧表述模式：{sp}")
     lines.append("")
     return "\n".join(lines)
+
+
+def scan_text_conflicts(text: str, data: Dict[str, Any],
+                        label: str = "method-manual") -> List[Dict[str, Any]]:
+    """v7.3.27: 零 LLM 扫描任意文本中的 stale_patterns，返回带行号的命中。
+
+    与 check_consistency 的差异：后者按章节文件聚合（section×count），
+    本函数按命中点给出行号、命中原文与 canonical，供**写入侧**按小节归并
+    动作（一次改净）；不做自动替换（旧值可能出现在"已撤销"等历史表述里，
+    机械替换会改坏语义）。
+    """
+    hits: List[Dict[str, Any]] = []
+    if not text:
+        return hits
+    # 同一位置可能被多个 stale_patterns 命中（如 `4\.19 eV` 与 `4\.19`），
+    # 按 (key, 起始偏移) 去重取最长命中，避免注入块重复刷屏
+    seen: Dict[tuple, Dict[str, Any]] = {}
+    for e in data.get("entries", []):
+        for pat in e.get("stale_patterns", []):
+            try:
+                rx = re.compile(pat)
+            except re.error:
+                continue
+            for m in rx.finditer(text):
+                item = {
+                    "key": e.get("key", "?"),
+                    "stale_pattern": pat,
+                    "canonical": e.get("canonical", ""),
+                    "section": label,
+                    "line": text.count("\n", 0, m.start()) + 1,
+                    "found": m.group(0)[:60],
+                }
+                k = (item["key"], m.start())
+                old = seen.get(k)
+                if old is None or len(item["found"]) > len(old["found"]):
+                    seen[k] = item
+    hits = sorted(seen.values(), key=lambda h: h["line"])
+    return hits
+
+
+def scan_manual_conflicts(prop_dir: Path, data: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """扫描 03_method/method-manual.md 的口径旧值命中（不存在返回空列表）。"""
+    p = prop_dir / MANUAL_FILE
+    if not p.exists():
+        return []
+    try:
+        text = p.read_text(encoding="utf-8", errors="ignore")
+    except Exception:
+        return []
+    return scan_text_conflicts(text, data)
+
+
+def format_manual_conflicts_block(hits: List[Dict[str, Any]],
+                                  limit: int = 40) -> str:
+    """渲染手册写入侧注入块（空命中返回空串）。"""
+    if not hits:
+        return ""
+    lines = [
+        "【手册口径旧值命中（零 LLM 扫描，行号=当前手册）】",
+        "以下每处都是 params.json 明令禁用的旧值/旧表述，本轮必须改净为 canonical；",
+        "同一旧值跨多个小节时按小节归并为动作，禁止只改 critic 点名的行。",
+    ]
+    for h in hits[:limit]:
+        _canon = (h.get("canonical") or "").replace("\n", " ")[:120]
+        lines.append(
+            f"- L{h['line']}｜{h['key']}｜命中 `{h['found']}` → canonical：{_canon}"
+        )
+    if len(hits) > limit:
+        lines.append(f"- （另有 {len(hits) - limit} 处命中未列出，按同一纪律处理）")
+    return "\n".join(lines) + "\n\n"
 
 
 def check_consistency(prop_dir: Path, data: Dict[str, Any]) -> Dict[str, Any]:

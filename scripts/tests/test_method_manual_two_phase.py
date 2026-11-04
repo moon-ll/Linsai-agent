@@ -278,6 +278,86 @@ class MethodManualTwoPhaseTests(TestSuite):
             "手册不存在时阶段1应提示首轮创建",
         )
 
+    def _seed_params(self):
+        """v7.3.27: 播种口径表（4.19 eV 禁用旧值为例）。"""
+        params = self.prop_dir / "04_proposal" / "params.json"
+        params.write_text(json.dumps({
+            "entries": [{
+                "key": "MgO KP 模型带隙口径",
+                "canonical": "KP 两带模型带隙位于布里渊区边缘约 13.6 eV，非 Γ 点",
+                "stale_patterns": [r"4\.19 eV"],
+                "note": "",
+            }]
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def test_params_stale_hits_injected(self):
+        """场景11（v7.3.27）: 手册写入侧接入口径表——计划与逐节执行 prompt
+        都必须含 canonical 值与全册禁用旧值命中行号。"""
+        manual = self.prop_dir / "03_method" / "method-manual.md"
+        manual.parent.mkdir(parents=True, exist_ok=True)
+        manual.write_text(
+            "# 方法学手册\n\n| 0.8 | MgO 4.19 eV |\n" + "正文\n" * 200,
+            encoding="utf-8",
+        )
+        self._seed_params()
+        self._patch_hermes()
+        self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(len(self.calls) >= 2, "应有规划 + 执行调用")
+        plan_prompt = self.calls[0]["prompt"]
+        self.assert_true(
+            "手册口径旧值命中" in plan_prompt, "计划 prompt 应含零 LLM 命中块"
+        )
+        self.assert_true(
+            "13.6 eV" in plan_prompt, "计划 prompt 应含 canonical 值"
+        )
+        self.assert_true(
+            "- L3｜" in plan_prompt and "命中 `4.19 eV`" in plan_prompt,
+            "命中块应给出命中行号（本例 L3）与命中原文",
+        )
+        for c in self.calls[1:]:
+            self.assert_true(
+                "手册口径旧值命中" in c["prompt"],
+                "逐节执行 prompt 也应含命中块（避免只改点名行）",
+            )
+
+    def test_compress_cap_uses_chars(self):
+        """场景12（v7.3.27）: 压缩阈值按字符数而非 UTF-8 字节——3 万中文字
+        （约 9 万字节）不应触发压缩；7 万字符可以。"""
+        manual = self.prop_dir / "03_method" / "method-manual.md"
+        manual.parent.mkdir(parents=True, exist_ok=True)
+        manual.write_text("# 方法学手册\n\n" + "研" * 30000, encoding="utf-8")
+        self._patch_hermes()
+        self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(
+            "压缩任务" not in self.calls[0]["prompt"],
+            "3 万中文字（9 万字节）不应触发压缩",
+        )
+        # 恢复 7 万字符场景
+        self.calls.clear()
+        manual.write_text("# 方法学手册\n\n" + "研" * 70000, encoding="utf-8")
+        self._patch_hermes()
+        self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(
+            "压缩任务" in self.calls[0]["prompt"],
+            "7 万字符应触发压缩",
+        )
+
+    def test_full_scheme_injected(self):
+        """场景13（v7.3.27）: 方案输入不再截断 8000 字符——offset 9000 的
+        判据标记必须出现在计划 prompt 中。"""
+        sections = self.prop_dir / "04_proposal" / "sections"
+        sections.mkdir(parents=True, exist_ok=True)
+        marker = "▣末端判据标记▣"
+        (sections / "scheme.md").write_text(
+            "# 研究方案\n\n" + "甲" * 9000 + "\n" + marker, encoding="utf-8"
+        )
+        self._patch_hermes()
+        self.lc._run_update_method_manual_step(self.pid, {"round": 1})
+        self.assert_true(
+            marker in self.calls[0]["prompt"],
+            "方案 8000 字符之后的判据应进入计划 prompt",
+        )
+
     def run_tests(self):
         self.test_two_phase_call_sequence()
         self.test_timeouts_reduced()
@@ -289,6 +369,9 @@ class MethodManualTwoPhaseTests(TestSuite):
         self.test_overcap_manual_requires_compress()
         self.test_plan_file_written()
         self.test_first_round_no_manual()
+        self.test_params_stale_hits_injected()
+        self.test_compress_cap_uses_chars()
+        self.test_full_scheme_injected()
 
 
 if __name__ == "__main__":

@@ -2292,7 +2292,11 @@ def _run_manual_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict
     gaps = [i for i in issues if i.get("severity") in ("critical", "high")]
     findings_block = ""
     if gaps:
-        _lines = [f"- [{i['severity']}] {i.get('line', '')[:120]}" for i in gaps[:10]]
+        # v7.3.27: 缺口清单不再截断到 10 条/120 字——houston r2 实测 18 条
+        # （11 critical + 7 high），第 11 条 critical（§0.8 Up 窗口）恰被
+        # 截掉且从未进过计划；critic 的单行建议普遍 116–167 字，120 字会在
+        # 建议中段截断，writer 只看到"问题"看不到"怎么改"。
+        _lines = [f"- [{i['severity']}] {i.get('line', '')[:200]}" for i in gaps[:20]]
         findings_block = (
             f"■ 本轮手册评审缺口（缺口驱动升级——每条 [critical]/[high] 缺口"
             f"必须有对应 add/revise 动作，critical 最优先）：\n"
@@ -2401,18 +2405,49 @@ def _manual_two_phase_update(
     manual_path = method_dir / "method-manual.md"
 
     # 优先读取 scheme 模块的 writer 输出，若不存在则读完整 draft
+    # v7.3.27: 上游方案输入不再截断 8000 字符——houston 实证 scheme 20310
+    # 字符，Jessen/Andersen 等判据位于 offset 11580/11939，writer 从未见过，
+    # critic 却按全文核查 → 要素①"方案路线零落点"反复立案而 writer 无据可补。
+    _SCHEME_INPUT_CAP = 30000
     scheme_path = prop_dir / "04_proposal" / "sections" / "scheme.md"
     if scheme_path.exists():
-        method_source = scheme_path.read_text(encoding="utf-8")[:8000]
+        method_source = scheme_path.read_text(encoding="utf-8")[:_SCHEME_INPUT_CAP]
     else:
-        method_source = proposal_path.read_text(encoding="utf-8")[:8000]
+        method_source = proposal_path.read_text(encoding="utf-8")[:_SCHEME_INPUT_CAP]
 
-    _manual_size = manual_path.stat().st_size if manual_path.exists() else 0
+    manual_text = ""
+    if manual_path.exists():
+        try:
+            manual_text = manual_path.read_text(encoding="utf-8")
+        except Exception:
+            manual_text = ""
+    # v7.3.27: 体积口径修正——原实现用 stat().st_size（UTF-8 字节），却按
+    # "字符"与 60000 上限比较：中文手册 ~3 字节/字，houston 40475 字符被报成
+    # 65054"字符"，每轮凭空多出一个 compress 动作（6 动作预算被挤占 1 个）。
+    _manual_size = len(manual_text)
     _MANUAL_SOFT_CAP = 60000
     # 手册头部目录区（阶段1唯一需要读的册内内容）
-    _manual_head = ""
-    if manual_path.exists():
-        _manual_head = manual_path.read_text(encoding="utf-8")[:4000]
+    _manual_head = manual_text[:4000]
+
+    # v7.3.27: 手册写入侧接入口径表（与 critic 侧同源）——canonical 值 +
+    # 全册禁用旧值命中（带行号）。此前手册是唯一不入口径校验的产品文档，
+    # writer 只能按 critic 点名行逐处打补丁（4.19 eV / 1.7×10⁷ 双版本滞留）。
+    _params_block, _manual_hits_block = "", ""
+    try:
+        from .params_registry import (
+            load_params,
+            format_params_block,
+            scan_manual_conflicts,
+            format_manual_conflicts_block,
+        )
+        _pdata = load_params(prop_dir)
+        if _pdata:
+            _params_block = format_params_block(_pdata)
+            _manual_hits_block = format_manual_conflicts_block(
+                scan_manual_conflicts(prop_dir, _pdata)
+            )
+    except Exception:
+        _params_block, _manual_hits_block = "", ""
 
     # 手册质量纪律收敛于 skill，两阶段均注入
     try:
@@ -2437,6 +2472,8 @@ def _manual_two_phase_update(
         f"- 体积：{_manual_size} 字符\n"
         f"- 目录区（头部节选）：\n{_manual_head or '（手册尚不存在，首轮创建）'}\n\n"
         f"【本轮方案内容（研究方案节选）】\n{method_source}\n\n"
+        f"{_params_block}"
+        f"{_manual_hits_block}"
         f"{_compress_req}"
         f"{plan_extra}"
         f"{_mm_skill}\n"
@@ -2450,6 +2487,8 @@ def _manual_two_phase_update(
         f"2. 每个动作只针对一个小节，粒度要小到单会话可完成\n"
         f"3. 方案新引入的方法细节优先 add/revise；语义重复的用 merge；超上限用 compress\n"
         f"4. 可参考 knowledge/wiki/methods/ 文件名索引挑选 source_hint\n"
+        f"5. 口径旧值必须清零：上文「手册口径旧值命中」中的每一条都要有动作覆盖，\n"
+        f"   同一旧值落在多个小节时按小节归并（一个节一个 revise），不得只改点名行\n"
     )
     # v7.2.11: 阶段1只做规划，输出小；超时经 plan_timeout 参数化
     # （legacy 240s；v7.3.0 手册模块版 480s，见 docstring）
@@ -2520,7 +2559,9 @@ def _manual_two_phase_update(
             f"须以 [[methods/<slug>]] / [[papers/<slug>]] 节点标注来源（slug 与素材包一致）——"
             f"这是手册溯源闭环（八要素⑧）的机器可校验形态\n\n"
             f"{_mm_skill}\n"
-            f"【本轮方案依据（节选）】\n{method_source[:4000]}\n"
+            f"{_params_block}"
+            f"{_manual_hits_block}"
+            f"【本轮方案依据（节选）】\n{method_source[:8000]}\n"
         )
         # v7.3.3: 按动作类型分级超时——compress/merge 需通读并重写大段
         # （bsv 66KB 全册压缩 300s 三连超时实录），add/revise 单小节 300s 足够
@@ -2549,8 +2590,11 @@ def _manual_two_phase_update(
                 f"{applied}/{len(actions[:max_actions])}，失败: {failed_actions}"
             )
     # v6.10.41: 事后膨胀检测（>10% 记 warning）
+    # v7.3.27: 前后口径统一为字符数（原先 after 用字节 vs before 用字符，
+    # 中文手册必然触发假膨胀告警）
+    remaining_stale = 0
     try:
-        _after_size = manual_path.stat().st_size if manual_path.exists() else 0
+        _after_size = len(manual_path.read_text(encoding="utf-8")) if manual_path.exists() else 0
         if _manual_size and _after_size > _manual_size * 1.10:
             if _log:
                 _log.warning(
@@ -2560,8 +2604,23 @@ def _manual_two_phase_update(
                 )
     except Exception:
         pass
+    # v7.3.27: 动作后零 LLM 复检——口径旧值仍有残留则在返回值里显式计数，
+    # 供下一轮计划继续覆盖（不自动改写，避免改坏"已撤销"类历史表述语义）
+    try:
+        from .params_registry import load_params, scan_manual_conflicts
+        _pdata2 = load_params(prop_dir)
+        if _pdata2 and manual_path.exists():
+            remaining_stale = len(scan_manual_conflicts(prop_dir, _pdata2))
+            if remaining_stale and _log:
+                _log.info(
+                    f"[{proposal_id}] method-manual 动作后仍有 {remaining_stale} "
+                    f"处口径旧值命中（下一轮计划须继续覆盖）"
+                )
+    except Exception:
+        remaining_stale = 0
     return {"success": True, "manual_path": str(manual_path),
-            "plan_path": str(plan_path), "applied": applied}
+            "plan_path": str(plan_path), "applied": applied,
+            "remaining_stale": remaining_stale}
 
 
 def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, Any]:
