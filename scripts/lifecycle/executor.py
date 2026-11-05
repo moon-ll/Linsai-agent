@@ -3298,6 +3298,22 @@ def execute_job(self, job: Dict[str, Any]) -> Dict[str, Any]:
     step = job["step"]
     round_num = job.get("round", 0)
 
+    # v7.3.48: 派活前写作并发守卫——`.write-lock` 存在且持有者不是本 job 时
+    # 跳过并记录，不抢写（fail-open，锁模块异常不阻塞调度）。
+    _prop_dir_guard = self._find_proposal_dir(proposal_id)
+    if _prop_dir_guard:
+        try:
+            from lifecycle.write_guard import check_write_lock
+            _ok, _why = check_write_lock(_prop_dir_guard, f"job:{job['job_id']}")
+            if not _ok:
+                if _log:
+                    _log.warning(f"[{proposal_id}] 跳过 {step}: {_why}")
+                return {"success": False, "skipped": "write_lock_held",
+                        "error": _why, "executed": False}
+        except Exception as e:
+            if _log:
+                _log.warning(f"[{proposal_id}] 写锁检查异常（按无锁继续）: {e}")
+
     # v6.7.12: 保持与 optimize.py 相同的日志格式，供 profile_health 统计
     step_verb = {
         STEP_CRITIC: "评审",
@@ -3352,6 +3368,32 @@ def execute_job(self, job: Dict[str, Any]) -> Dict[str, Any]:
         result = {"success": False, "error": str(e)}
     elapsed = round(time.time() - t0, 2)
 
+    # v7.3.48: writer 落盘后写作并发守卫——登记写入、10 分钟内同章节 ≥2 写入者
+    # 自动冻结；并复核历史 round-N 报告存证哈希，不一致改名 stale（不覆盖）。
+    if result.get("success") and step == STEP_WRITER and _prop_dir_guard:
+        try:
+            from lifecycle.write_guard import record_section_write, mark_stale_reports
+            _skey = job.get("section_key") or ""
+            _rec = record_section_write(_prop_dir_guard, _skey, f"job:{job['job_id']}")
+            if _rec.get("conflict"):
+                _st = self._get_proposal_state(proposal_id) or {}
+                _st["scheduler_frozen"] = True
+                _st["scheduler_frozen_reason"] = f"写冲突自动冻结：{_rec['reason']}"
+                self._set_proposal_state(proposal_id, _st)
+                if _log:
+                    _log.warning(
+                        f"[{proposal_id}] 写冲突自动冻结（{_skey}）: {_rec['reason']}"
+                    )
+            _stale = mark_stale_reports(_prop_dir_guard, _skey, _rec.get("sha256"))
+            if _stale.get("stale") and _log:
+                _log.warning(
+                    f"[{proposal_id}] {_skey} 正文已变，{len(_stale['stale'])} 份旧报告"
+                    f"标记 stale: {', '.join(_stale['stale'])}"
+                )
+        except Exception as e:
+            if _log:
+                _log.warning(f"[{proposal_id}] 写后守卫异常（忽略）: {e}")
+
     if result.get("success"):
         self._update_job(proposal_id, job, JOB_STATUS_DONE)
         # monitor 是每轮完整闭环的收尾步骤；只有 monitor 成功后，
@@ -3395,7 +3437,7 @@ def execute_next_job(self, proposal_id: str) -> Dict[str, Any]:
         if not job:
             return {"success": True, "reason": "无待执行 job", "executed": False}
         result = self.execute_job(job)
-        result["executed"] = True
+        result["executed"] = not result.get("skipped")
         result["job_id"] = job["job_id"]
         # v6.9.82: worker 入口补熔断回报——与微调度器路径相同四元组。
         # 此前该路径执行后不回报 record_job_result，失败不计入分桶/

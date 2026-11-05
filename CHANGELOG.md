@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.48 - 2026-11-06 phonon L51 准入口径对齐 + round-4 同版本复评 + 写作并发守卫与解冻
+
+- **phonon content §5.5 准入语义对齐 scheme**：L51 尾句「两项准入判据成立且衍射偏差不超过 30%，反演环节才算通过」改为「两项准入判据成立即判定反演环节通过；超快电子衍射只作第三项核对记录，不作准入判据，偏差超过 30% 时作为差异项记录并说明来源」——消除与 scheme「项目内搭建、只核对不作准入」的语义互斥。
+- **round-4 同版本串行复评（新文件 `critic-round-4-*`，不覆盖 round-3）**：content 0.82（0 critical / 1 high：L71 优先权断言无句内支撑，第四次残留）；full_review 0.86（0 critical / 1 high：跨章近逐字复述 5 组）。两份报告头部写入被评文件 sha256（content `4d7a39f9…`、full_review `09768d1b…`），评后复核哈希一致；L51 互斥已在 content 报告中消失，剩余同源 medium 转为 scheme §5.3 枚举漂移（{形变势,关联斜率} vs §5.5 {形变势,不确定度}）。
+- **写作并发守卫 `scripts/lifecycle/write_guard.py`（新增，零 LLM）**：① `check_write_lock` 派活前读 `.write-lock`，锁存在且持有者非本 job 则跳过并记录（executor 返回 `skipped=write_lock_held`，micro-scheduler 不计执行名额、不改 job 状态）；② `record_section_write` 登记 writer 落盘，同一章节 600s 内 ≥2 个不同写入者 → 自动置 `scheduler_frozen=true` 并写 `05_review/.write-guard/conflicts.jsonl`；③ `mark_stale_reports` writer 落盘后复核 `critic-round-*` 报告存证哈希，不一致改名 `*.stale-<时间戳>.md` 并落审计，不静默覆盖。
+- **解冻执行**：两册 `scheduler_frozen` 置 false（保留解除说明与时间）；`.write-lock` 改名 `.write-lock.released-20261106-0632` 保留历史。并发压到 1 的结构依据：micro-scheduler 全程持 `lifecycle-micro-scheduler` 全局锁 + `proposal-<pid>` 单提案锁、`max_jobs=1`（仅短步在剩余窗口内串行续跑），且 hermes cron 中无 per-proposal worker 任务（仅 `lc-micro-scheduler` 每 5 分钟一 tick）。
+- **测试**：新增 `scripts/tests/test_write_guard.py`（写锁放行/拦截、10 分钟双写冲突、旧报告 stale 改名 4 用例）；`write_guard.py --self-check` 通过；调度相关回归 `test_micro_scheduler_rotation` / `test_core_round_complete` / `test_round_complete_break` / `test_controller_binding` 通过；`py_compile` 通过。
+- **未改动**：rubric、评分阈值、标准数值一字未动；台账 18 条 open 保持现状，未核销；未追分，round-4 新冒 high 如实立案后停手。
+
 ## v7.3.47 - 2026-11-06 chiral/phonon round-3 同版本复评 + chiral 2 critical 归零 + 台账逐条证据核销
 
 - chiral rationale 新增第四条判据（场手性幅值扫描：归一化残差幂律指数 0 判加法分解、2 判乘积耦合、1 按 χ·m/χ·m² 归档）；χ(t) 补高斯包络前提、|χ|≥3σ_χ 下限与周期求积恒零证据，非谐比 1:2.3:3.7 作备选并说明取值。

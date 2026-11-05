@@ -2115,6 +2115,22 @@ def run_micro_scheduler(self, max_jobs: int = 1, time_limit_s: int = 240) -> Dic
                     continue
 
                 result = self.execute_job(refreshed)
+                # v7.3.48: 写锁跳过不计入执行名额，也不改 job 状态
+                if result.get("skipped") == "write_lock_held":
+                    if _log:
+                        _log.warning(
+                            f"[micro-scheduler] 跳过 {proposal_id}/{refreshed.get('step')}: "
+                            f"{result.get('error', '')}"
+                        )
+                    executed.append({
+                        "proposal_id": proposal_id,
+                        "job_id": refreshed["job_id"],
+                        "step": refreshed.get("step"),
+                        "success": False,
+                        "skipped": "write_lock_held",
+                        "error": result.get("error", "")[:200],
+                    })
+                    break
                 # v7.2.66 分级计数：短步不占长步名额
                 jobs_done += 1
                 if (refreshed.get("step") or "") not in SHORT_SCHEDULER_STEPS:
