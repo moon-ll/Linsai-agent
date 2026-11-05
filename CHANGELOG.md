@@ -1,5 +1,18 @@
 # 变更记录
 
+## v7.3.39 - 2026-11-05 attosecond 手册补评：53K→55.6K 缺口补齐，17 项 16 闭环，复评 0.89/L3
+
+> 用户裁决「attosecond / ssh-weyl 按同一套五步账推进」。本册此前无 method_manual 评审（critic-round-1 首评 0.68/L2，17 项：3 critical + 6 high + 5 medium + 3 low）。rubric、标准数值、各级超时一律未动；无整册重写，只按缺陷清单定向修改。
+
+- **attosecond（`general-attosecond-streaking-20260822`）**：53,076→**55,637 字符**（105,115→109,895 字节，1,002→1,029 行；< 60K 字符闸，余量 4,363）。
+  - **critical 3 项**：① 伴峰 291.6 eV/0.9 eV 无依据值 → Köppe 1996 CH₄ C1s 实测口径（电离阈 290.7 eV、shake-up 303/311 eV）；② Pupeikis「覆盖 284–531 eV」→ 2020 年 2.2 μm/100 kHz/25 W，谱延伸 0.6 keV 以上覆盖水窗全段；③ 方法页 wikilink 零落地 → 11 个链接覆盖 4 个实存页（FROG×3 / 波形控制×3 / 阿秒条纹相机×3 / TDSE求解器×2）。
+  - **high 6 项**：Ar 3s 29.2→**29.24 eV**（3 处）；截面主源 NIST→**Verner–Yakovlev**；G3「5%–10% 过渡带」→ 三档 **<2% / 2%–5% / ≥5%**；M4 单值 100 eV → **100–140 eV 双端**并补折算式 `0.005 rad/eV × 200 eV ≈ 1 rad`；8 个错挂编号归位（Köppe[32]/Shi[15]/Zhu[8]/Peschel[6]/Ishii[12]/rACE[7]/Ardana-Lamas[21]/Pupeikis[28]），全文 30 个 `[n]` 全部命中 references；补 M1 分阶段 core·h（**10–28 万**）与头部资源口径段。
+  - **medium/low 8 项**：He「~0%」→ **≤5%**（3 处）；甲烷 **18%–24%**、氮气 **16%–26%** 设计估值落表；Cousin 集表述去伪（20% 标模拟端非引用值）；λ₁ 统一 `10⁻⁴–10⁰`（L-curve）；λ 表注补扫描区间；M6 束线**典型 6–8 周 / 最坏 8–14 周**（39 天采集 + 切换标定推算）；Pupeikis 年份统一 2020。
+  - 信息保留：新增 20 行「关键取值溯源与口径对照」台账（要素⑧）；步骤 42→42、判据/阈值 93→102、风险表述 33→34、core·h 6→9、表格行 195→216；`[n]` 净 -1（移除 9 个错挂 + 新增 8 个正确挂靠），无判据/阈值/步骤/备选链被删。
+  - 残余：⑬ Blöchl 2.1 μm/6.9 fs 因 references 仅 40 条无该条目，按纪律不造编号，转残余风险 R1；R2 Tarrant/Zimmermann/Meier/Reinhard 保留作者名去编号。
+  - 复评 `05_review/critic-round-2-method_manual.md`：八要素 **4/8→8/8 全过**（⑧ 由「缺台账」转过），严谨性 0.90 / 就绪度 0.88 / 综合 **0.89**，就绪度 **L3**；critical 0 / high 0。
+- **验证**：`python3 -m py_compile scripts/*.py` 通过；`python3 -m unittest scripts.tests.test_version_monotonic` 通过。
+
 ## v7.3.38 - 2026-11-05 bsv 手册第 5 册：46K→57.9K 六缺口补齐，30 项闭环，复评 0.89/L3
 
 > 用户裁决「后三册同一套账」的最后一册。bsv 原始体积 46.2K 已在 60K 闸内，本轮为**补全型增长**（+11,757 字符），新增全部为缺口方法单元；rubric、标准数值、超时未动。
