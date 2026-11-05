@@ -11,7 +11,11 @@ retrospective）提供同一份健康信号快照，消除"监控建立在 succe
 2. API 错误    —— 近 2h 内 last_error 以 api_error: 开头的 failed job
                  （v6.8.48 起 _run_hermes 对配额耗尽/限流打此标记）
 3. 分数骤降    —— score_history 末两条分差 ≥0.30（伪分数污染的典型特征：
-                 0.81→0.18）
+                 0.81→0.18）。v7.3.33（BUG-43）起仅比较**同口径**条目——
+                 references_2d / manual_2d 是两维专用口径，与章节 4 维加权分
+                 不可比，跨口径相减会制造伪骤降（实测 phonon 0.71→0.10、
+                 chiral 0.73→0.10 均为 references_2d→manual_2d 的口径切换，
+                 非伪分数污染）
 4. 监控心跳    —— system-kanban.json hourly_monitor.timestamp 的时滞
 5. 熔断状态    —— memory/circuit-state.json（circuit_breaker 维护）
 6. 知识库信号  —— v6.8.51 新增：索引新鲜度 / 生长日志断流 / 蒸馏积压 /
@@ -91,10 +95,18 @@ def _scan_proposal_jobs(jobs: List[Dict[str, Any]], now: datetime) -> Dict[str, 
 
 
 def _detect_score_drop(history: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
-    """检测 score_history 末两条的骤降（伪分数污染特征）。"""
+    """检测 score_history 末两条的骤降（伪分数污染特征）。
+
+    v7.3.33（BUG-43）：只在**同口径**条目间比较。references_2d / manual_2d
+    是两维专用口径，与章节 4 维加权分不可比——跨口径相减会把口径切换
+    误报成伪分数污染（实测 phonon 0.71→0.10、chiral 0.73→0.10 两条
+    告警全部来自 references_2d→manual_2d 切换，非污染）。旧实现无守卫。
+    """
     if len(history) < 2:
         return None
     prev, last = history[-2], history[-1]
+    if prev.get("caliber") != last.get("caliber"):
+        return None
     try:
         delta = float(prev.get("score", 1.0)) - float(last.get("score", 0.0))
     except (TypeError, ValueError):

@@ -149,6 +149,37 @@ class HealthSensorTests(TestSuite):
         self.assert_true(any(r["type"] == "circuit_open" for r in hs.evaluate_risks(snap)),
                          "风险评估: 熔断 open 产生 medium 告警")
 
+        # ── 用例 7（v7.3.33 / BUG-43）：跨口径分数不误报骤降 ──
+        # 生产实证：phonon 0.71→0.10、chiral 0.73→0.10 两条「伪分数污染」
+        # 告警，实际均为 references_2d → manual_2d 的口径切换——两维专用
+        # 口径与章节 4 维加权分不可比，跨口径相减是伪信号。
+        cross = [
+            {"round": 1, "score": 0.71, "caliber": "references_2d",
+             "focus_section": "references"},
+            {"round": 1, "score": 0.10, "caliber": "manual_2d",
+             "focus_section": "method_manual"},
+        ]
+        self.assert_true(hs._detect_score_drop(cross) is None,
+                         "跨口径: references_2d→manual_2d 不应判为骤降")
+        # 同口径真骤降仍须检出（守卫不能掩盖真信号）
+        same = [
+            {"round": 3, "score": 0.81, "caliber": "section_4d",
+             "focus_section": "rationale"},
+            {"round": 4, "score": 0.18, "caliber": "section_4d",
+             "focus_section": "rationale"},
+        ]
+        d = hs._detect_score_drop(same)
+        self.assert_true(d is not None, "同口径: 真骤降仍应检出")
+        self.assert_eq(d["delta"] if d else None, 0.63,
+                       "同口径: 分差 0.63")
+        # 缺 caliber 的历史条目：口径相同（None == None）不应被守卫误杀
+        legacy = [
+            {"round": 3, "score": 0.81, "focus_section": "rationale"},
+            {"round": 4, "score": 0.18, "focus_section": "rationale"},
+        ]
+        self.assert_true(hs._detect_score_drop(legacy) is not None,
+                         "缺 caliber: 双方均缺时应按同口径比较")
+
 
 if __name__ == "__main__":
     suite = HealthSensorTests()

@@ -2384,17 +2384,47 @@ _MANUAL_SECTION_CAP = 8000
 _MANUAL_HEAD_RE = re.compile(r"#{2,4} ")
 
 
+def _manual_head_level(line: str) -> int:
+    """返回标题层级（##=2 … ####=4）；非标题返回 0。"""
+    m = _MANUAL_HEAD_RE.match(line or "")
+    return len(m.group(0)) - 1 if m else 0
+
+
+def _manual_section_end(lines: List[str], start_idx: int) -> int:
+    """返回该标题所在小节的结束行下标（0-based 开区间）。
+
+    v7.3.33（BUG-42）修复：v7.3.32 的实现把「下一个任意级标题」当作节
+    边界，导致父节的正文被 #### 子节提前截断——例如
+    `### 2.11 目标一判据协议` 只拿到 L396-L403（333 字符），
+    而它实际含 4 个 #### 子节共 7163 字符。后果有二：
+      ① 目录里的字符数失真（§2.11 报 333 而实际 7163），planner
+         按失真体量排动作优先级；
+      ② 分节写入时 writer 只被授权改这 333 字符的父节标题+首段，
+         真正要改的判据正文（#### 2.11.1~2.11.4）全在授权范围外，
+         越界风险与"改了但没改到"的语义偏差同时出现。
+
+    正确语义：节边界 = 下一个**同级或更高级**的标题（子标题属于本节）。
+    """
+    level = _manual_head_level(lines[start_idx])
+    for k in range(start_idx + 1, len(lines)):
+        lj = _manual_head_level(lines[k])
+        if lj and lj <= level:
+            return k
+    return len(lines)
+
+
 def _manual_toc(text: str) -> List[Dict[str, Any]]:
     """解析手册目录：每节标题 + 行范围（1-based 含端点）+ 字符数。
 
     v7.3.32: 阶段1 由「喂头部 4000 字符」改为「喂全量目录」——旧实现只让
     planner 看到前 4000 字符，大册中后部小节（如 §4）对计划不可见。
+    v7.3.33（BUG-42）：节范围按「同级或更高级标题」切分，子节归属父节。
     """
     lines = (text or "").split("\n")
     heads = [i for i, l in enumerate(lines) if _MANUAL_HEAD_RE.match(l)]
     toc: List[Dict[str, Any]] = []
-    for k, i in enumerate(heads):
-        end = heads[k + 1] if k + 1 < len(heads) else len(lines)
+    for i in heads:
+        end = _manual_section_end(lines, i)
         body = "\n".join(lines[i:end])
         toc.append({
             "title": lines[i].strip(),
@@ -2430,11 +2460,7 @@ def _manual_section_slice(text: str, section: str) -> Optional[Dict[str, Any]]:
     if not idx:
         return None
     i = idx[0]
-    end = len(lines)
-    for k in range(i + 1, len(lines)):
-        if _MANUAL_HEAD_RE.match(lines[k]):
-            end = k
-            break
+    end = _manual_section_end(lines, i)
     return {"start": i + 1, "end": end, "body": "\n".join(lines[i:end])}
 
 

@@ -526,6 +526,51 @@ class AutoRollbackTests(TestSuite):
             plan6c["best_score"], 0.75,
             "历史最佳应在章节口径条目中选取（0.75），而非 references 0.95")
 
+        # ── 用例 6d（v7.3.33 / BUG-43）：method_manual 异口径条目不参与判定 ──
+        # 手册轮同为 2 维专用口径（readiness/rigor）。旧实现只排 references，
+        # 手册分被当章节分参与"连续下降/历史最佳"判定——实测 houston 3 条
+        # 手册分 0.66/0.75/0.82 全在视野内。
+        manual_mixed = [
+            {"round": 1, "focus_section": "rationale", "score": 0.75},
+            {"round": 1, "focus_section": "method_manual", "score": 0.95},
+            {"round": 1, "focus_section": "scheme", "score": 0.70},
+            {"round": 1, "focus_section": "full_review", "score": 0.62},
+        ]
+        plan6d = should_auto_rollback({"score_history": manual_mixed})
+        self.assert_eq(
+            plan6d is not None, True,
+            "混入 method_manual 高分（0.95）不应阻断章节口径回退判定")
+        self.assert_eq(
+            plan6d["best_score"], 0.75,
+            "历史最佳应在章节口径条目中选取（0.75），而非手册 0.95")
+        # 反向断言：手册低分不应制造"连续下降"（只有 2 条章节分时不足门槛）
+        manual_only_low = [
+            {"round": 1, "focus_section": "rationale", "score": 0.80},
+            {"round": 1, "focus_section": "method_manual", "score": 0.10},
+            {"round": 1, "focus_section": "content", "score": 0.70},
+        ]
+        self.assert_eq(
+            should_auto_rollback({"score_history": manual_only_low}),
+            None,
+            "手册低分（0.10）不应被当作章节分参与连续下降判定")
+        # caliber 字段优先于 focus_section（口径判定以 caliber 为准）
+        caliber_based = [
+            {"round": 1, "focus_section": "rationale", "score": 0.75,
+             "caliber": "section_4d"},
+            {"round": 1, "focus_section": "scheme", "score": 0.90,
+             "caliber": "manual_2d"},
+            {"round": 1, "focus_section": "content", "score": 0.70,
+             "caliber": "section_4d"},
+            {"round": 1, "focus_section": "full_review", "score": 0.62,
+             "caliber": "section_4d"},
+        ]
+        plan6e = should_auto_rollback({"score_history": caliber_based})
+        self.assert_eq(
+            plan6e is not None, True, "caliber 口径判定下回退仍可触发")
+        self.assert_eq(
+            plan6e["best_score"], 0.75,
+            "caliber=manual_2d 条目不应被选为历史最佳")
+
         # ── 用例 7：文件回退端到端（临时目录） ──
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

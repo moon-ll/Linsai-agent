@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import List, Tuple
+from typing import Any, Dict, List, Tuple
 
 from paths import PROJECT_ROOT
 
@@ -172,13 +172,63 @@ CRITIC_WRITER_TIMEOUT_DEFAULT_S = 1200
 CRITIC_WRITER_TIMEOUT_LARGE_S = 1500
 # v7.3.0: method_manual critic 输入含手册头部 + 方案节选 + 素材包索引，
 # 按大模块档放宽（与 rationale/scheme/full_review 同档）
-LARGE_TIMEOUT_SECTIONS = {"rationale", "scheme", "full_review", "method_manual"}
+# v7.3.14（BUG-40）：references 补入大模块档。optimize.py 的 references
+# 分支写的是「上限对齐 critic_writer_timeout_s 的 LARGE 档 1500s」
+# （v6.9.82/83 实测：references critic 成功案例 840–1140s，900s 基准
+# 随机砍掉本可完成的 job），但 references 从未进 LARGE_TIMEOUT_SECTIONS
+# → timeout 实为 1200s，min(1200, 1500) = 1200，该分支的「对齐 1500s」
+# 意图自 v6.9.83 起从未生效。生产实证：ssh-weyl / houston 的 r2
+# references-critic 连续触顶 1200s（elapsed 1200.96 / 1201.02 / 1201.13 /
+# 1201.15 / 1201.21 / 1201.30），attempts 烧尽后阻塞 references-writer
+# → method_manual-critic → method_manual-writer → monitor → update_vision
+# 整条 r2 链。references 输入（references.md 23KB + 预检表 842B）远小于
+# full_review（跨三章 106KB，同为 1500s 档且能成功），档位归属与实测
+# 输入体量不匹配是根因。
+LARGE_TIMEOUT_SECTIONS = {"rationale", "scheme", "full_review", "method_manual", "references"}
 
 
 def critic_writer_timeout_s(section_key: str) -> int:
     """按模块返回 critic/writer 的超时秒数（大模块放宽，其余保持默认）。"""
     return CRITIC_WRITER_TIMEOUT_LARGE_S if section_key in LARGE_TIMEOUT_SECTIONS \
         else CRITIC_WRITER_TIMEOUT_DEFAULT_S
+
+
+# ── 评分口径（caliber）唯一真相源 ──────────────────────────────────────
+# v7.3.33（BUG-43）：score_history 条目的 caliber 分三类——章节 4 维加权分
+# 与两维专用口径不可比，跨口径相减/取极值会制造伪信号。
+#   section_4d     —— rationale/content/scheme/full_review 的 4 维加权分
+#   references_2d  —— 引用审校（rigor/completeness 均值）
+#   manual_2d      —— 方法手册就绪度（readiness/rigor 均值）
+# 历史上三处消费点各写一份过滤口径且都漏了 manual_2d（v7.3.0 引入手册轮时
+# 未同步），导致：health_sensor 把 references_2d→manual_2d 的口径切换误报为
+# 「伪分数污染」、Web API 把手册分当章节分展示、should_auto_rollback 把
+# 手册分当章节分参与「连续下降/历史最佳」判定。现统一到本常量。
+CALIBER_SECTION_4D = "section_4d"
+CALIBER_REFERENCES_2D = "references_2d"
+CALIBER_MANUAL_2D = "manual_2d"
+
+# 两维专用口径集合——与章节 4 维口径不可比，不参与章节分连续性判定
+TWO_DIM_CALIBERS = frozenset({CALIBER_REFERENCES_2D, CALIBER_MANUAL_2D})
+
+# 章节口径标识（focus_section 侧）——与 caliber 同义的另一种表示
+TWO_DIM_SECTIONS = ("references", "method_manual")
+
+
+def is_two_dim_caliber(entry: Dict[str, Any]) -> bool:
+    """判定 score_history 条目是否为两维专用口径（不可与章节 4 维比较）。
+
+    优先读 caliber 字段；缺 caliber 的历史条目按 focus_section 兜底
+    （与 micro_scheduler._section_mean_score 同口径）。
+    """
+    cal = entry.get("caliber")
+    if cal:
+        return cal in TWO_DIM_CALIBERS
+    return entry.get("focus_section") in TWO_DIM_SECTIONS
+
+
+def filter_section_caliber(history: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """滤出章节 4 维口径条目（排除 references / method_manual 两维口径）。"""
+    return [e for e in (history or []) if not is_two_dim_caliber(e)]
 
 # 最大自动重试次数
 MAX_JOB_ATTEMPTS = 3

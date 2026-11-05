@@ -49,6 +49,13 @@ from web_base import (
 )
 from common import lazy_load, now_utc as _now_utc
 
+# v7.3.33（BUG-43）：评分口径判定复用 lifecycle.constants 的唯一真相源
+try:
+    from lifecycle.constants import is_two_dim_caliber as _is_two_dim_caliber
+except Exception:  # pragma: no cover - 口径判定不可用时退化为「不排除」
+    def _is_two_dim_caliber(entry):
+        return entry.get("focus_section") == "references"
+
 import proactive_engine as pe
 import llm_router as lr
 import usage_tracker as ut
@@ -620,9 +627,14 @@ class SystemRoutesMixin:
             # v6.10.27: 最新评分取最近一条章节 4 维口径分（排除 references
             # 2 维收尾分），与看板/周报/优化报告同口径；引用审校分在评分
             # 历史明细中单独标注口径。
+            # v7.3.33（BUG-43）：排除项补 method_manual——手册轮同为 2 维
+            # 专用口径（readiness/rigor），旧实现只排 references，导致审核
+            # 会话把手册分当章节分展示并标注为「章节评审口径」（实测
+            # phonon / chiral 显示 0.10，houston 显示 0.82，而顶层
+            # last_score 分别为 0.71 / 0.73 / 0.78）。
             _last_sec = None
             for h in reversed(score_history):
-                if h.get("focus_section") != "references":
+                if not _is_two_dim_caliber(h):
                     _last_sec = h
                     break
             last_score = _last_sec.get("score", 0.0) if _last_sec else prop_state.get("last_score", 0.0)
@@ -647,10 +659,12 @@ class SystemRoutesMixin:
                 for h in score_history[-3:]:
                     # v6.10.26: 口径标注——references 为 2 维专用口径，章节为
                     # 4 维口径，审核语境里异口径分不可混读
+                    # v7.3.33（BUG-43）：补 manual_2d 标签，避免手册分无标注
                     _cal = h.get("caliber", "")
                     _cal_tag = {
                         "references_2d": "[引用审校口径]",
                         "section_4d": "[章节评审口径]",
+                        "manual_2d": "[手册就绪度口径]",
                     }.get(_cal, "")
                     review_context += (
                         f"- 轮次 {h.get('round', '?')}：{h.get('score', 0):.2f} "
@@ -1471,9 +1485,11 @@ class SystemRoutesMixin:
                     stages[status]["count"] += 1
                     # v6.10.27: 总览分取章节 4 维口径（排除 references 2 维
                     # 收尾分），与看板/周报一致；引用审校分不作为整篇分展示
+                    # v7.3.33（BUG-43）：排除项补 method_manual（手册轮同为
+                    # 2 维专用口径），否则课题总览把手册分当整篇分展示
                     _sec_score = None
                     for h in reversed(pdata.get("score_history") or []):
-                        if h.get("focus_section") != "references":
+                        if not _is_two_dim_caliber(h):
                             _sec_score = h.get("score")
                             break
                     item = {

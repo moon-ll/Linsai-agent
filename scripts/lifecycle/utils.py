@@ -19,6 +19,7 @@ from .constants import (
     MAX_JOB_ATTEMPTS,
     STALE_RUNNING_SECONDS,
     WEEKEND_JOBS_PATH,
+    filter_section_caliber,
 )
 
 try:
@@ -243,7 +244,8 @@ def should_auto_rollback(
     """判断连续下降是否应自动回退最佳轮次草稿（v6.9.0 R3）。
 
     条件（全部满足才返回回退计划）：
-      0. 仅取章节口径条目（references 为 2 维专用口径，不参与，v6.9.78）
+      0. 仅取章节口径条目（references / method_manual 为 2 维专用口径，
+         不参与；v6.9.78 排除 references，v7.3.33 补 method_manual）
       1. score_history >= 3 且最近两轮连续下降（s[-1] < s[-2] <= s[-3]）
       2. 当前分距历史最佳超过 margin（排除天花板附近正常波动）
       3. 最佳条目不是最新条目（v6.9.78 起按条目位置判定而非 round 号——
@@ -257,7 +259,11 @@ def should_auto_rollback(
         # v6.9.78: references 轮为 2 维专用口径（rigor/completeness 均值），
         # 与章节 4 维加权分不可比——混入会同时污染"连续下降"与"历史最佳"
         # 判定（口径切换本身即产生伪下降/伪峰值）。回退以章节口径为准。
-        history = [e for e in history if e.get("focus_section") != "references"]
+        # v7.3.33（BUG-43）：补 method_manual（手册轮同为 2 维专用口径
+        # readiness/rigor）。旧实现只排 references → 手册分被当章节分参与
+        # 连续下降/历史最佳判定（实测 5 课题受影响，houston 3 条手册分
+        # 0.66/0.75/0.82 全在视野内）。
+        history = filter_section_caliber(history)
         if len(history) < 3:
             return None
         if int(prop_state.get("auto_rollback_count", 0)) >= 1:

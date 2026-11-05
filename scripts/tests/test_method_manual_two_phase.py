@@ -432,6 +432,68 @@ class MethodManualTwoPhaseTests(TestSuite):
         short = executor_mod._manual_section_brief("短节", cap=8000)
         self.assert_eq(short, "短节", "未超限小节应原样返回")
 
+    def test_subsection_belongs_to_parent_section(self):
+        """场景18（v7.3.33 / BUG-42）: #### 子节归属父节，不得提前截断。
+
+        生产实证（houston 手册）：`### 2.11 目标一判据协议` 下挂 4 个
+        #### 子节（2.11.1~2.11.4，判据正文），v7.3.32 的实现把「下一个
+        任意级标题」当节边界 → 父节只拿到 333 字符（标题+首段），
+        真正要改的判据正文全在授权范围外。正确语义：节边界 = 下一个
+        **同级或更高级**标题。
+        """
+        executor_mod = importlib.import_module("lifecycle.executor")
+        text = (
+            "# 方法学手册\n\n"
+            "### 2.11 目标一判据协议\n\n"
+            "父节导语。\n\n"
+            "#### 2.11.1 谱形一致性判据\n\n"
+            "子节正文甲。\n\n"
+            "#### 2.11.2 通道份额判据\n\n"
+            "子节正文乙。\n\n"
+            "### 2.12 下一节\n\n"
+            "下一节正文。\n"
+        )
+        sl = executor_mod._manual_section_slice(text, "### 2.11 目标一判据协议")
+        self.assert_true(sl is not None, "应命中父节")
+        self.assert_true("#### 2.11.1 谱形一致性判据" in sl["body"],
+                        "父节切片应包含 #### 子节标题")
+        self.assert_true("子节正文甲" in sl["body"],
+                        "父节切片应包含子节正文")
+        self.assert_true("子节正文乙" in sl["body"],
+                        "父节切片应包含第二个子节正文")
+        self.assert_true("下一节正文" not in sl["body"],
+                        "父节切片不应越过下一个同级标题")
+        # 范围核算：end 为「末行 1-based 序号」，下一个同级标题在 lines[end]
+        lines = text.split("\n")
+        next_heading = lines[sl["end"]]
+        self.assert_true(next_heading.startswith("### 2.12"),
+                        f"节边界应停在下一个同级标题前，实际为 {next_heading!r}")
+
+    def test_toc_char_count_includes_subsections(self):
+        """场景19（v7.3.33 / BUG-42）: 目录字符数含子节，planner 不被失真体量误导。"""
+        executor_mod = importlib.import_module("lifecycle.executor")
+        text = (
+            "# 方法学手册\n\n"
+            "## 2. 第二层\n\n"
+            "### 2.11 目标一判据协议\n\n"
+            "父节导语。\n\n"
+            "#### 2.11.1 子判据\n\n"
+            + "子节正文。" * 200 + "\n\n"
+            "### 2.12 下一节\n\n"
+            "下一节。\n"
+        )
+        toc = executor_mod._manual_toc(text)
+        by_title = {t["title"]: t for t in toc}
+        parent = by_title.get("### 2.11 目标一判据协议")
+        self.assert_true(parent is not None, "目录应含父节")
+        # 父节字符数必须覆盖子节正文（子节 800 字符 + 父节导语）
+        self.assert_true(parent["chars"] > 700,
+                        f"父节字符数应含子节正文，实际 {parent['chars']}")
+        top = by_title.get("## 2. 第二层")
+        self.assert_true(top is not None, "目录应含二级节")
+        self.assert_true(top["chars"] > parent["chars"],
+                        "二级节字符数应大于其子节（口径统一后的嵌套关系）")
+
     def run_tests(self):
         self.test_two_phase_call_sequence()
         self.test_timeouts_reduced()
@@ -450,6 +512,8 @@ class MethodManualTwoPhaseTests(TestSuite):
         self.test_section_range_injected_in_exec_prompt()
         self.test_out_of_range_detected()
         self.test_section_brief_truncates()
+        self.test_subsection_belongs_to_parent_section()
+        self.test_toc_char_count_includes_subsections()
 
 
 if __name__ == "__main__":
