@@ -1,5 +1,15 @@
 # 变更记录
 
+## v7.3.41 - 2026-11-05 A 通道收分口径解耦：判定用 cap 前原始四维加权分（开关可回退）
+
+> 用户裁决：ceiling 用表达质量（含"无 AI 写作痕迹"）封顶总分，等于文风一票否决科学质量（全库 409 份章节评审 39.1% 被压到 ≤0.85，A 通道实质不可达）。本版只做一件口径改动：判定分与展示分拆开，不改 0.90 门槛、不改权重、不改 rubric 档位文字、不删 `overall_ceiling`。
+
+- **新增 `scripts/proposal_lifecycle/a_gate.py`**：`calibers()` 拆 `display`（cap 后综合分，继续用于总评/看板）与 `gate`（cap 前 `score_raw`，仅用于 A 通道判定）；`gate_score()` / `section_gate_passed()` / `module_gate_score()` 纯函数；开关 `LINSAI_A_GATE_RAW_SCORE` 默认 on，置 `0/false/off` 一键回退旧口径（gate=display）；references 与 method_manual 为 2 维口径，`module_gate_score` 强制回落 display，不取四维 raw 占位值。
+- **`optimize.py`**：`section_passed` 由 `score_after`（cap 后）改为 `_a_gate_calibers(score_after, score_raw)["gate"]`；评分历史新增 `gate_score` / `gate_caliber` 留痕；`overall_ceiling` 计算与应用保持原样。
+- **`completion.py`**：`_check_done` 条件 1 在开关开启时用最近一条非残缺 `score_history` 的 `score_raw` 重算各模块判定（含维度短板检查）；无历史记录时回落既有 `section_passes`（兼容旧数据与测试夹具）；开关关闭时行为与旧版完全一致。
+- **新增 `scripts/tests/test_a_gate_raw_score.py`**（19 断言）：开关默认/关闭值；同一组四维分数 cap 前后 A 判定不同（0.90 过 / 0.85 不过）；开关回退复现旧结果；展示分仍受 ceiling 约束；缺 raw 回落；2 维口径不取 raw；取最近轮次。
+- **验证**：`python3 -m py_compile scripts/*.py` 通过；`python3 scripts/self_test.py --module` **3550/3550 全绿**（含新增 19 项）；`python3 -m unittest scripts.tests.test_version_monotonic` 通过。
+
 ## v7.3.40 - 2026-11-05 ssh-weyl 手册补评：63K→57.9K 压缩+16 项全闭环，复评 0.89/L3
 
 > 用户裁决「attosecond / ssh-weyl 按同一套五步账推进」。本册 critic-round-1 首评 0.70/L2（16 项：2 critical + 6 high + 7 medium + 1 low）。rubric、标准数值、阈值线未动；未整册重写，体积压缩只删过程记录与指针复述。

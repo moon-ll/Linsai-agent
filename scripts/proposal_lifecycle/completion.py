@@ -108,7 +108,31 @@ class CompletionMixin:
             monitor_score = last_monitor.get("monitor_independent_score", 0.0)
 
         # 条件1（P1-3）：所有模块对抗胜利 + monitor 复核通过
-        passed_sections = [s for s in self.REQUIRED_SECTIONS if section_passes.get(s)]
+        # v7.3.41: A 通道判定改用 cap 前原始四维加权分（开关默认 on）。
+        # 开关关闭时完全回退旧行为（只看 optimize 轮落盘的 section_passes）。
+        from proposal_lifecycle.a_gate import module_gate_score, raw_gate_enabled
+        if raw_gate_enabled():
+            _floor = getattr(self, "DIMENSION_FLOOR", {})
+            _raw_hist = prop_state.get("score_history", []) or []
+            passed_sections = []
+            for _s in self.REQUIRED_SECTIONS:
+                _mg = module_gate_score(_raw_hist, _s)
+                if not _mg["found"]:
+                    # 无历史记录时回落 optimize 落盘的布尔结果（兼容旧数据
+                    # 与测试夹具，不因缺 history 误判未通过）
+                    if section_passes.get(_s):
+                        passed_sections.append(_s)
+                    continue
+                if _mg["gate"] < min_score:
+                    continue
+                _weak = [
+                    k for k, _f in _floor.items()
+                    if k in (_mg["dim_scores"] or {}) and _mg["dim_scores"][k] < _f
+                ]
+                if not _weak:
+                    passed_sections.append(_s)
+        else:
+            passed_sections = [s for s in self.REQUIRED_SECTIONS if section_passes.get(s)]
         all_passed = len(passed_sections) == len(self.REQUIRED_SECTIONS)
         if all_passed:
             # v6.8.9: monitor 作为第三方监管者把关——即使 writer-critic 对抗全部胜利，

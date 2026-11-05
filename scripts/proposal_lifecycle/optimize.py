@@ -19,6 +19,10 @@ from proposal_lifecycle.constants import (
     DEFAULT_SCORE_THRESHOLD,
 )
 
+# v7.3.41: A 通道收分口径拆分——判定用 cap 前原始四维加权分，
+# 展示仍用 cap 后综合分（开关 LINSAI_A_GATE_RAW_SCORE 默认 on）
+from proposal_lifecycle.a_gate import calibers as _a_gate_calibers
+
 # v6.9.53: 章节卫生——体量参考 / full_review 纯净性预检 / 质量缺陷指令
 # v6.9.55: 质量核心——writer 指令从"净删 N 字"（字数是症状）改为
 # 具体缺陷位置（冗余句/无关段——病因），字数降为上下文信号。
@@ -627,9 +631,13 @@ class OptimizeMixin:
             k for k, floor in self.DIMENSION_FLOOR.items()
             if k in dim_scores and dim_scores[k] < floor
         ]
+        # v7.3.41: A 通道判定改用 cap 前原始四维加权分（score_raw），解除
+        # overall_ceiling 对科学质量的文风一票否决；score_after 仍为 cap 后
+        # 值，继续用于总评展示/看板/其它环节（不改阈值、权重与 rubric 档位）。
+        _gate_cal = _a_gate_calibers(score_after, score_raw)
         # v6.8.8: 评审报告不完整（缺锚点对比/写作风格评估）时强制不通过
         section_passed = (
-            score_after >= min_score
+            _gate_cal["gate"] >= min_score
             and len(weak_dims) == 0
             and not report_invalid_reason
         )
@@ -658,6 +666,9 @@ class OptimizeMixin:
             "weakest_dim": weakest_dim,  # P0-2
             "focus_section": section_key,  # P1-1
             "section_passed": section_passed,  # P1-3
+            # v7.3.41: A 通道判定口径留痕（display=cap 后分，gate=判定分）
+            "gate_score": round(_gate_cal["gate"], 4),
+            "gate_caliber": _gate_cal["caliber"],
             # v6.10.3 F1: 口径标记——references 为 2 维专用口径（rigor/
             # completeness），章节为 4 维加权口径。下游（看板/dossier/
             # 逃生阀警告）据此区分，防止异口径分被当整篇分读。
