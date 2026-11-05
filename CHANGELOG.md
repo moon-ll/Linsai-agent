@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.44 - 2026-11-05 健康检查发现即消化 + 执行历史轻量化归因
+
+> 用户裁决：健康检查应轻量化，且发现的问题应有机制即时消化，不能只告警刷屏等人。11-05 实证：ssh-weyl critic 双上限终态已满足 24h 解锁条件，但 lc-repair 12h 调度量化使上次扫描时 job 年龄 23.2h（差 50 分钟不够冷却），stuck 告警连刷 46 轮才等来解锁窗口；key-transient 在上次 repair 扫描后 30 分钟才失败，也要再等 12h。
+
+- **消化决策 `lifecycle/utils.py::digest_failed_job_action()`（新增纯函数）**：与 `run_repair` step 3 决策同构——retry 路径（`repair_attempts < MAX` 且失败过 `DIGEST_RETRY_COOLDOWN_H=2h` 冷却）/ auto_unlock 路径（复用 `should_auto_unlock`，含 24h 冷却与每 job 终生一次）。retry 加 2h 冷却防 429 限流窗口（实测 <2h）烧重试预算，最坏等待从 12h 收敛到 ~2h；`retry_cooldown_h=0` 可退化为 repair 原语义。
+- **消化执行 `lifecycle_monitor.py::_digest_failed_jobs()`（新增）**：`_check_proposals` 检出 failed job 先消化再统计——字段重置与 run_repair 逐字段一致（attempts=0 / repair_attempts+1 / auto_unlock 记账 + error_history 留痕），写回复用 `ctrl._save_jobs`（proposal-lifecycle 锁，v7.2.48 防丢更新）；dry_run 只决策不落盘；落盘失败 fail-open 返回空交下轮 repair 兜底。消化动作以 `[已消化]` 信息级异常留痕（对齐 cron 自愈 `[已自愈]` 先例），重置后不再计入 failed 统计与 stuck 告警。
+- **轻量化归因修复**：`_check_proposals` 原先在 11 课题循环内**每课题重复读整个 system-kanban.json**（同文件 11 次），且执行历史的全局错误未按 `proposal_id` 过滤——全局 429 错误被按课题重复放大报告（N 课题 × 同错误 = N 条告警）。改为循环外单次读取 + 预解析最近 2h 失败记录按 pid 分桶。
+- **测试污染修复（预存在）**：`test_monitor_lark_failure` / `test_monitor_quiet_hours` 的 `_check_proposals` 桩缺 `dry_run` 形参（本版签名变更暴露）；v7.1.8/v7.2.0 引入的 `_check_r1_start_failures` / `_check_new_panel_requests` 一直未补桩，读真实 memory 数据泄漏进单测（11-05 实测 5 个 r=0 课题排队超 24h 致 notified_count 期望 1 实际 6，且 r1 检查的去重写回污染真实 `memory/r1-start-alerts.json`）——补桩隔离，对齐 v6.9.68 先例。
+- **新增测试 `scripts/tests/test_monitor_digest.py`（30 断言）**：决策函数 7 路径（retry 过冷却/冷却未满/finished 缺失/非 failed/auto_unlock 达标/24h 未满/额度已用）+ 执行逻辑 5 组（retry 字段重置同构、auto_unlock 记账留痕、无可消化不落盘、dry_run 零写回、落盘失败 fail-open）+ 边界一致性（cooldown=0 退化语义、MAX 对齐）。
+- **验证**：`py_compile` 通过；monitor 相关 6 套件全绿；`python3 scripts/self_test.py --module` **3611/3611 全绿**（+30）；线上 dry-run 冒烟——moire 新失败 job（35 分钟前）按 2h 冷却正确未动，行为符合设计。
+
 ## v7.3.43 - 2026-11-05 人工队列分支掩蔽修复：a_gate/平台期/负反馈提醒永久不可达
 
 > BUG-45：v7.3.42 新增的「建议专家评审」提醒（`a_gate_panel_request`）在人工队列中**永远不出现**——不是逻辑写错，而是被同一条 if/elif 链上更早命中的 `outline_review` 分支吃掉。生产 14 课题中 7 个已完成首轮，而 `outline_checkpoint_sent` 全库为 `None`，该条件对所有已完成课题恒真。

@@ -77,7 +77,8 @@ class MonitorLarkFailureTests(TestSuite):
     def _stub_proposal_check(self, anomalies: list, stats: list):
         """桩化 _check_proposals 和 _check_cron_status / _check_zero_progress
         让 run_monitor 只走到"通知发送"路径。"""
-        self.monitor._check_proposals = lambda: (stats, anomalies)
+        # v7.3.44: _check_proposals 增加 dry_run 形参（发现即消化机制）
+        self.monitor._check_proposals = lambda dry_run=False: (stats, anomalies)
         self.monitor._check_cron_status = lambda: None
         self.monitor._check_zero_progress = lambda stats: None
         # v6.9.68 补桩：健康信号/负反馈自愈/人工队列同样读真实数据——
@@ -86,6 +87,12 @@ class MonitorLarkFailureTests(TestSuite):
         self.monitor._check_health_signals = lambda: None
         self.monitor._auto_heal_negative_feedback = lambda: []
         self.monitor._run_human_queue_step = lambda: None
+        # v7.3.44 补桩：r1 启动告警（v7.1.8）与评审团请求（v7.2.0）
+        # 同样读真实 memory 数据——11-05 实测 5 个 r=0 课题排队超 24h
+        # 泄漏进本测试致 notified_count 期望 1 实际 6，且 r1 检查的
+        # 去重写回会污染真实 memory/r1-start-alerts.json。
+        self.monitor._check_r1_start_failures = lambda: []
+        self.monitor._check_new_panel_requests = lambda: []
         # 桩化 _update_kanban 和 get_current_focus（避免依赖真实数据）
         self.monitor._update_kanban = lambda stats, focus: None
         self.monitor.get_current_focus = lambda: None

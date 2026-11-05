@@ -208,8 +208,91 @@ def _send_feishu(title: str, content: str) -> bool:
         return False
 
 
-def _check_proposals() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+def _digest_failed_jobs(
+    pid: str,
+    jobs: List[Dict[str, Any]],
+    ctrl: Any,
+    dry_run: bool = False,
+) -> List[Dict[str, Any]]:
+    """v7.3.44: 发现即消化——满足自动修复条件的 failed job 立即重置。
+
+    背景（11-05 实证）：ssh-weyl critic 双上限终态已满足 24h 解锁冷却，
+    但 lc-repair 每 12h 才扫描一次且上次扫描时 job 年龄 23.2h（差 50
+    分钟），告警连刷 46 轮才等来解锁窗口。监控此前对 cron 异常已有内联
+    自愈（_auto_repair_cron），对 job 级 failed 却只报告不处置——本函数
+    补齐后者：决策复用 lifecycle.utils.digest_failed_job_action（与
+    run_repair step 3 同构，retry 加 2h 冷却防 429 窗口烧重试预算），
+    写回复用 ctrl._save_jobs（proposal-lifecycle 锁，v7.2.48 防丢更新）。
+
+    Returns:
+        消化记录列表 [{"job_id", "action", "action_desc"}]，dry_run 只
+        返回决策不落盘。
+    """
+    from lifecycle.utils import digest_failed_job_action
+
+    digested: List[Dict[str, Any]] = []
+    dirty = False
+    now = datetime.now(timezone.utc)
+    for job in jobs:
+        if not isinstance(job, dict) or job.get("status") != "failed":
+            continue
+        action = digest_failed_job_action(job, now)
+        if not action:
+            continue
+        if action == "retry":
+            repair_attempts = int(job.get("repair_attempts", 0))
+            if not dry_run:
+                job.update({
+                    "status": "pending",
+                    "started_at": "",
+                    "finished_at": "",
+                    "last_error": "",
+                    "attempts": 0,
+                    "repair_attempts": repair_attempts + 1,
+                })
+                dirty = True
+            desc = f"失败已过冷却，retry 重置（repair_attempt {repair_attempts + 1}/{3}）"
+        else:  # auto_unlock
+            if not dry_run:
+                job["auto_unlock_count"] = int(job.get("auto_unlock_count", 0)) + 1
+                hist = job.get("error_history") or []
+                hist.append({
+                    "at": now_utc(),
+                    "error": "自动解锁(监控消化 v7.3.44): 双上限终态且失败超24h，"
+                             f"重置重跑（第{job['auto_unlock_count']}次/上限1）",
+                    "attempts": job.get("attempts", 0),
+                })
+                job.update({
+                    "status": "pending",
+                    "attempts": 0,
+                    "started_at": "",
+                    "finished_at": "",
+                    "last_error": "",
+                    "error_history": hist,
+                })
+                dirty = True
+            desc = "双上限终态自动解锁重跑"
+        digested.append({
+            "job_id": job.get("job_id", ""),
+            "action": action,
+            "action_desc": desc,
+        })
+    if dirty:
+        try:
+            ctrl._save_jobs(pid, jobs)
+        except Exception as e:
+            if _log:
+                _log.warning(f"[digest] {pid} job 重置落盘失败（下轮 lc-repair 兜底）: {e}")
+            return []
+    return digested
+
+
+def _check_proposals(dry_run: bool = False) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """检查所有 optimizing 课题状态。
+
+    v7.3.44: failed job 发现即消化（_digest_failed_jobs）+ kanban 执行
+    历史循环外单次读取并按 proposal_id 归因（原先每课题重复读同一文件，
+    且全局错误被按课题重复放大报告）。
 
     Returns:
         (proposal_stats, anomalies)
@@ -224,11 +307,41 @@ def _check_proposals() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     stats: List[Dict[str, Any]] = []
     anomalies: List[Dict[str, Any]] = []
 
+    # v7.3.44 轻量化：执行历史循环外读一次，预解析最近 2h 失败记录按 pid 分桶
+    recent_by_pid: Dict[str, List[Dict[str, Any]]] = {}
+    try:
+        kanban_data = load_json(KANBAN_PATH, default={})
+        history = kanban_data.get("execution_history", [])
+        from datetime import timezone as _tz
+        now_dt = datetime.now(_tz.utc)
+        for h in history:
+            try:
+                h_dt = datetime.fromisoformat(h.get("at", "").replace("Z", "+00:00"))
+                if (now_dt - h_dt).total_seconds() < 7200 and not h.get("success", True):
+                    recent_by_pid.setdefault(h.get("proposal_id", ""), []).append(h)
+            except Exception:
+                pass
+    except Exception:
+        pass
+
     for p in proposals:
         pid = p["proposal_id"]
         rounds = p.get("optimization_rounds", 0)
         score = p.get("last_score", 0)
         jobs = ctrl._get_jobs(pid)
+
+        # v7.3.44: 先消化满足自动修复条件的 failed job（重置后不再计入
+        # failed 统计与 stuck 告警，消化动作以 [已消化] 信息级异常留痕）
+        for d in _digest_failed_jobs(pid, jobs, ctrl, dry_run=dry_run):
+            anomalies.append({
+                "type": "digested_job",
+                "proposal_id": pid,
+                "job_id": d["job_id"],
+                "message": (
+                    f"[已消化] 课题 {pid[:30]} 的 {str(d['job_id']).split('-')[-1]} "
+                    f"{d['action_desc']}，已重置 pending 待微调度器重派"
+                ),
+            })
 
         done = sum(1 for j in jobs if j["status"] == "done")
         failed = sum(1 for j in jobs if j["status"] == "failed")
@@ -282,20 +395,10 @@ def _check_proposals() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
                 })
 
         # 3. 检测执行历史中的系统性错误（429 限流、权限错误等）
+        # v7.3.44: 改用循环外预解析的按 pid 分桶结果（原先每课题重复读
+        # 整个 kanban 文件且把全局错误按课题重复放大报告）
         try:
-            kanban_data = load_json(KANBAN_PATH, default={})
-            history = kanban_data.get("execution_history", [])
-            # 只看最近 2 小时的记录
-            from datetime import timezone
-            now_dt = datetime.now(timezone.utc)
-            recent = []
-            for h in history:
-                try:
-                    h_dt = datetime.fromisoformat(h.get("at", "").replace("Z", "+00:00"))
-                    if (now_dt - h_dt).total_seconds() < 7200 and not h.get("success", True):
-                        recent.append(h)
-                except Exception:
-                    pass
+            recent = recent_by_pid.get(pid, [])
 
             if recent:
                 # 检查是否有 429/限流/权限错误模式
@@ -1366,8 +1469,8 @@ def run_monitor(dry_run: bool = False) -> Dict[str, Any]:
     except Exception:
         pass
 
-    # 1. 检查课题状态
-    stats, anomalies = _check_proposals()
+    # 1. 检查课题状态（v7.3.44: dry_run 下消化只决策不落盘）
+    stats, anomalies = _check_proposals(dry_run=dry_run)
 
     # 2. 检查 cron 状态
     cron_issue = _check_cron_status()

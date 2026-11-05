@@ -122,6 +122,52 @@ def should_auto_unlock(job: Dict[str, Any], now: datetime, cooldown_hours: float
         return False
 
 
+DIGEST_RETRY_COOLDOWN_H = 2.0
+"""健康检查消化 retry 类 failed job 的冷却时长（v7.3.44）。
+
+retry 消化与 lc-repair 的重置语义完全一致（attempts=0 / repair_attempts+1），
+仅执行时机从 12h 调度量化提前到"满足条件即执行"。加冷却是因为 repair
+原节奏隐含 ~12h 重试间隔，monitor 每小时消化若不加节制，429 限流窗口期
+（实测 <2h）会把 3 次 repair_attempts 在数小时内烧完。2h 冷却让瞬时
+API 故障窗口先过去再重派，最坏等待从 12h 收敛到 ~2h。"""
+
+
+def digest_failed_job_action(
+    job: Dict[str, Any],
+    now: datetime,
+    retry_cooldown_h: float = DIGEST_RETRY_COOLDOWN_H,
+) -> Optional[str]:
+    """判断一个 failed job 是否可被健康检查即时消化（v7.3.44），返回动作名。
+
+    与 run_repair 的 step 3 决策同构（复用 should_auto_unlock，含其
+    24h 冷却与每 job 终生一次约束），仅新增 retry 路径的冷却门槛：
+
+    - "retry"      : failed 且 repair_attempts < MAX 且失败距今 ≥ retry_cooldown_h
+    - "auto_unlock": 双上限终态且满足 should_auto_unlock（24h 冷却）
+    - None         : 无自动消化路径（如 retry 冷却未满 / 解锁额度已用），
+                     维持原语义——等 lc-repair 或人工介入
+
+    纯决策函数不落盘；执行方负责写回（复用 controller._save_jobs 的
+    proposal-lifecycle 锁）。
+    """
+    try:
+        if job.get("status") != "failed":
+            return None
+        repair_attempts = int(job.get("repair_attempts", 0))
+        if repair_attempts < MAX_JOB_ATTEMPTS:
+            finished = str(job.get("finished_at") or "")
+            if not finished:
+                return "retry"
+            fin_dt = datetime.fromisoformat(finished.replace("Z", "+00:00"))
+            age_h = (now - fin_dt).total_seconds() / 3600.0
+            return "retry" if age_h >= retry_cooldown_h else None
+        if should_auto_unlock(job, now):
+            return "auto_unlock"
+        return None
+    except Exception:
+        return None
+
+
 NEG_FEEDBACK_CLEAR_COOLDOWN_H = 24.0
 """负反馈告警自动清除冷却时长（v6.9.0 R2）。
 

@@ -85,12 +85,16 @@ class MonitorQuietHoursTests(TestSuite):
         }]
         stats = [{"proposal_id": "test-prop", "done": 0, "failed": 0,
                   "pending": 25, "running": 0}]
-        self.monitor._check_proposals = lambda: (stats, anomalies)
+        # v7.3.44: _check_proposals 增加 dry_run 形参（发现即消化机制）；
+        # 同步补桩 r1 启动告警/评审团请求（读真实 memory 数据会泄漏进单测）
+        self.monitor._check_proposals = lambda dry_run=False: (stats, anomalies)
         self.monitor._check_cron_status = lambda: None
         self.monitor._check_zero_progress = lambda stats: None
         self.monitor._check_health_signals = lambda: None
         self.monitor._auto_heal_negative_feedback = lambda: []
         self.monitor._run_human_queue_step = lambda: None
+        self.monitor._check_r1_start_failures = lambda: []
+        self.monitor._check_new_panel_requests = lambda: []
         self.monitor._update_kanban = lambda stats, focus: None
         self.monitor.get_current_focus = lambda: None
 
