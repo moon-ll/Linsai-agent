@@ -229,28 +229,39 @@ class CrossRoundP0MemoryTests(TestSuite):
         self.assert_true("未解决" in res["reason"], "reason 说明存在未解决 critical P0")
 
         # 5.2 5 模块全胜 + 无 critical P0（只有 high）→ 达标
-        comp._state["open_critical_issues"] = [
-            {"severity": "high", "section": "content", "description": "高优问题",
-             "round_resolved": None, "stale": False},
-        ]
-        res2 = comp._check_done("p1", threshold)
-        self.assert_eq(res2["done"], True, "仅 high 未解决（非 critical）→ 达标")
+        # 本段只验证 P0 拦截语义，临时关闭 v7.3.42 的 A 提醒开关，
+        # 保留旧的"全胜即达标"路径作为观测口径。
+        import os
+        _old_panel = os.environ.get("LINSAI_A_GATE_PANEL_PROMPT")
+        os.environ["LINSAI_A_GATE_PANEL_PROMPT"] = "0"
+        try:
+            comp._state["open_critical_issues"] = [
+                {"severity": "high", "section": "content", "description": "高优问题",
+                 "round_resolved": None, "stale": False},
+            ]
+            res2 = comp._check_done("p1", threshold)
+            self.assert_eq(res2["done"], True, "仅 high 未解决（非 critical）→ 达标")
 
-        # 5.3 5 模块全胜 + critical 已解决 → 达标
-        comp._state["open_critical_issues"] = [
-            {"severity": "critical", "section": "scheme", "description": "已解决",
-             "round_resolved": 5, "stale": False},
-        ]
-        res3 = comp._check_done("p1", threshold)
-        self.assert_eq(res3["done"], True, "critical 已解决 → 达标")
+            # 5.3 5 模块全胜 + critical 已解决 → 达标
+            comp._state["open_critical_issues"] = [
+                {"severity": "critical", "section": "scheme", "description": "已解决",
+                 "round_resolved": 5, "stale": False},
+            ]
+            res3 = comp._check_done("p1", threshold)
+            self.assert_eq(res3["done"], True, "critical 已解决 → 达标")
 
-        # 5.4 5 模块全胜 + critical stale → 达标（stale 不再拦截）
-        comp._state["open_critical_issues"] = [
-            {"severity": "critical", "section": "scheme", "description": "陈旧",
-             "round_resolved": None, "stale": True},
-        ]
-        res4 = comp._check_done("p1", threshold)
-        self.assert_eq(res4["done"], True, "critical 已降级 stale → 不拦截达标")
+            # 5.4 5 模块全胜 + critical stale → 达标（stale 不再拦截）
+            comp._state["open_critical_issues"] = [
+                {"severity": "critical", "section": "scheme", "description": "陈旧",
+                 "round_resolved": None, "stale": True},
+            ]
+            res4 = comp._check_done("p1", threshold)
+            self.assert_eq(res4["done"], True, "critical 已降级 stale → 不拦截达标")
+        finally:
+            if _old_panel is None:
+                os.environ.pop("LINSAI_A_GATE_PANEL_PROMPT", None)
+            else:
+                os.environ["LINSAI_A_GATE_PANEL_PROMPT"] = _old_panel
 
         # ---------- 断裂点4：section_focus 放宽（通过 prompt 文本验证间接覆盖）----------
         self.assert_true(

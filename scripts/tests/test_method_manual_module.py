@@ -187,7 +187,7 @@ class MethodManualModuleTests(TestSuite):
         _ = MANUAL_DIM_KEYS
 
     def test_completion_requires_manual(self):
-        """场景4: REQUIRED_SECTIONS=6；5/6 全胜不达标。"""
+        """场景4: REQUIRED_SECTIONS=6；5/6 全胜不达标；6/6 全胜只提醒不晋级。"""
         from proposal_sections import REVIEW_SECTION_KEYS
         comp = self.lc  # CompletionMixin 已组合进控制器
         self.assert_eq(len(comp.REQUIRED_SECTIONS), 6, "达标门应为 6 模块")
@@ -212,8 +212,9 @@ class MethodManualModuleTests(TestSuite):
         base["section_passes"]["method_manual"] = True
         self._state_store[self.pid] = base
         r2 = comp._check_done(self.pid, {"min_overall_score": 0.85})
-        self.assert_true(r2["done"], "6/6 全胜应达标")
-        self.assert_eq(r2.get("promotion_kind"), "all_sections_passed", "晋级方式")
+        # v7.3.42 用户裁决：A 通道 6/6 全胜不再自动晋级，只写专家评审提醒
+        self.assert_true(not r2["done"], "6/6 全胜在提醒模式下不应自动晋级")
+        self.assert_eq(r2.get("promotion_kind"), None, "A 通道不再产出晋级标记")
 
     def test_escape_valve_manual_warning(self):
         """场景4b: 逃生阀晋级时手册未就绪 → 质量警告点名手册。"""

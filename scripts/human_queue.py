@@ -211,6 +211,33 @@ def collect_human_queue(
                 }
             )
 
+        elif status == "optimizing" and ps.get("a_gate_panel_request"):
+            # v7.3.42 用户裁决：A 通道析取提醒——任一模块 ≥0.85 且无
+            # critical/high 时登记一条"建议专家评审"。不晋级、不拦路，
+            # 与 panel_review_requested（平台期深度修改）语义区分。
+            hint = ps.get("a_gate_panel_request") or {}
+            try:
+                _hit = float(hint.get("score") or 0.0)
+            except (TypeError, ValueError):
+                _hit = 0.0
+            items.append(
+                {
+                    "type": "panel_request",
+                    "source": "a_gate",
+                    "proposal_id": pid,
+                    "title": ps.get("title", pid),
+                    "waiting_hours": _hours_since(
+                        hint.get("created_at") or ps.get("updated_at"), now),
+                    "suggested_action": (
+                        f"建议专家评审：{hint.get('module', '?')} 判定分 "
+                        f"{_hit:.2f}（≥0.85），评审报告 {hint.get('report_path', '?')}"
+                    ),
+                    "hit_module": hint.get("module"),
+                    "hit_score": round(_hit, 3),
+                    "report_path": hint.get("report_path"),
+                }
+            )
+
         elif status == "optimizing" and ps.get("negative_feedback_alert"):
             # R2 降噪：自动清除尚未用尽且冷却中的告警不进人工队列
             auto_used = int(ps.get("negative_feedback_auto_clear_count", 0)) >= 1

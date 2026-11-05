@@ -26,10 +26,92 @@
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, Iterable, Optional, Sequence
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 A_GATE_RAW_ENV = "LINSAI_A_GATE_RAW_SCORE"
+# v7.3.42: A 通道从"5 模块全过自动晋级"改为"任一模块达标 → 专家评审提醒"
+PANEL_PROMPT_ENV = "LINSAI_A_GATE_PANEL_PROMPT"
+PANEL_PROMPT_FLOOR = 0.85
 _OFF_VALUES = ("0", "false", "off", "no")
+
+
+def panel_prompt_enabled(env: Optional[Dict[str, str]] = None) -> bool:
+    """A 通道是否启用"达标即提醒专家评审"（默认开）。"""
+    environ = os.environ if env is None else env
+    return str(environ.get(PANEL_PROMPT_ENV, "1")).strip().lower() not in _OFF_VALUES
+
+
+def _unresolved_blocking(prop_state: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """未解决的 critical/high 问题（stale 与已闭环的排除）。"""
+    out = []
+    for e in prop_state.get("open_critical_issues") or []:
+        if not isinstance(e, dict):
+            continue
+        if e.get("round_resolved") is not None or e.get("stale"):
+            continue
+        if (e.get("severity") or "").lower() in ("critical", "high"):
+            out.append(e)
+    return out
+
+
+def _report_path(prop_state: Dict[str, Any], section: str, round_num: Any,
+                 proposal_id: Optional[str] = None) -> str:
+    """命中模块对应的评审报告路径（不存在时给目录级路径）。"""
+    pid = proposal_id or prop_state.get("proposal_id") or ""
+    status = prop_state.get("status") or "optimizing"
+    root = Path(__file__).resolve().parents[2] / "research_proposals"
+    pdir = root / status / pid
+    if not pdir.exists():
+        for sub in ("optimizing", "pending_review", "archived", "drafts"):
+            if (root / sub / pid).exists():
+                pdir = root / sub / pid
+                break
+    rev = pdir / "05_review"
+    try:
+        n = int(round_num)
+    except (TypeError, ValueError):
+        n = 0
+    if n > 0:
+        tagged = rev / f"critic-round-{n}-{section}.md"
+        if tagged.exists():
+            return str(tagged)
+        bare = rev / f"critic-round-{n}.md"
+        if bare.exists() and section == "full_review":
+            return str(bare)
+    return str(rev)
+
+
+def evaluate_panel_prompt(prop_state: Dict[str, Any],
+                          sections: Sequence[str],
+                          floor: float = PANEL_PROMPT_FLOOR,
+                          enabled: Optional[bool] = None,
+                          proposal_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """任一模块判定分 ≥ floor 且无 critical/high → 返回提醒条目；否则 None。
+
+    只做判定，不写状态——写入由调用方负责（便于开关关闭时零副作用）。
+    """
+    if enabled is None:
+        enabled = panel_prompt_enabled()
+    if not enabled:
+        return None
+    if _unresolved_blocking(prop_state):
+        return None
+    hist = prop_state.get("score_history") or []
+    best = None
+    for s in sections:
+        mg = module_gate_score(hist, s)
+        if not mg["found"] or mg["gate"] < floor:
+            continue
+        if best is None or mg["gate"] > best["score"]:
+            best = {"module": s, "score": round(mg["gate"], 3),
+                    "display": round(mg["display"], 3), "round": mg["round"]}
+    if not best:
+        return None
+    best["report_path"] = _report_path(prop_state, best["module"], best["round"],
+                                       proposal_id=proposal_id)
+    best["floor"] = floor
+    return best
 
 
 def raw_gate_enabled(env: Optional[Dict[str, str]] = None) -> bool:

@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.42 - 2026-11-05 A 通道改析取提醒 + score_raw 回填（不晋级、不拦路）
+
+> 用户裁决：A 不再要求"5 模块全高"。任一模块判定分 ≥0.85 且该册无未解决 critical/high → 写一条"建议专家评审"提醒；自动晋级只保留 B 通道与人工验收。0.90 仍留在 rubric，仅从晋级判据中摘出。
+
+- **数据修复 `scripts/backfill_score_raw.py`（新增）**：按每条 `score_history` 的 `(round, focus_section)` 定位 critic 报告，从报告取原始维度分重算 `score_raw`——四维章节按 0.30/0.25/0.25/0.20；references 按严谨/完整均值、method_manual 按严谨/就绪度均值；无来源（如 round=None 的旧条目）标记 `unknown`，不估算。新增 `score_raw_caliber`（four_dim/two_dim/unknown）；写入前备份、file_lock + 原子写；`--dry-run` 零落盘、`--self-check` 覆盖三种口径。实测 150 条：four_dim 82 / two_dim 25 / unknown 43；与存盘维度分交叉核对仅 1 条差 0.001。
+- **`a_gate.py` 新增析取判定**：`panel_prompt_enabled()`（开关 `LINSAI_A_GATE_PANEL_PROMPT` 默认 on）、`evaluate_panel_prompt()`（任一模块 ≥0.85 且无未解决 critical/high → 返回命中模块/分数/报告路径；只判定不写状态）。
+- **`completion.py`**：`_check_done` 开头按上述规则登记 `a_gate_panel_request`（按 module+round+score 去重）；6/6 全胜分支在开关开启时返回不晋级并附提醒，关闭开关则完全回退旧 "all_sections_passed" 语义。B 通道与逃生阀逻辑未动。
+- **`human_queue.py`**：新增 `a_gate_panel_request` 条目（type=`panel_request`、source=`a_gate`），写明命中模块、分数与评审报告路径；与平台期 `panel_review_requested` 语义区分，不触发深度修改。
+- **新增测试 `scripts/tests/test_a_gate_panel_prompt.py`（13 断言）**：命中写队列、critical 不提示、high 不提示、无模块过线不提示、开关关闭零写入、多模块取最高。
+- **验证**：`py_compile` 通过；`self_test --module` **3563/3563 全绿**；回填后 key/att/ssh 五模块判定分与手算表逐项一致（0.825/0.840/0.847/0.777/0.800、0.811/0.790/0.769/0.822/0.785、0.809/0.788/0.791/0.799/0.890）。
+
 ## v7.3.41 - 2026-11-05 A 通道收分口径解耦：判定用 cap 前原始四维加权分（开关可回退）
 
 > 用户裁决：ceiling 用表达质量（含"无 AI 写作痕迹"）封顶总分，等于文风一票否决科学质量（全库 409 份章节评审 39.1% 被压到 ≤0.85，A 通道实质不可达）。本版只做一件口径改动：判定分与展示分拆开，不改 0.90 门槛、不改权重、不改 rubric 档位文字、不删 `overall_ceiling`。

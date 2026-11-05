@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import Any, Dict
 
+from common import now_utc
+
 from proposal_lifecycle.constants import (
     _log,
     DEFAULT_MAX_ROUNDS,
@@ -71,6 +73,32 @@ class CompletionMixin:
         prop_state = self._get_proposal_state(proposal_id)
         if not prop_state:
             return {"done": False, "reason": "状态不存在"}
+
+        # v7.3.42 用户裁决：A 通道从"5 模块全高自动晋级"改为析取提醒——
+        # 任一模块判定分 ≥0.85 且该册无未解决 critical/high，即写一条
+        # "建议专家评审"到人工队列。不晋级、不改 lifecycle 状态、不拦 B 通道。
+        # 独立于 threshold（固定 0.85），关闭开关 LINSAI_A_GATE_PANEL_PROMPT=0
+        # 则完全不判定、不写状态（零副作用）。
+        from proposal_lifecycle.a_gate import (
+            evaluate_panel_prompt,
+            panel_prompt_enabled,
+        )
+        _panel_enabled = panel_prompt_enabled()
+        if _panel_enabled:
+            _panel = evaluate_panel_prompt(
+                prop_state, self.REQUIRED_SECTIONS, proposal_id=proposal_id)
+            if _panel:
+                _prev = prop_state.get("a_gate_panel_request") or {}
+                _same = (
+                    _prev.get("module") == _panel["module"]
+                    and _prev.get("round") == _panel["round"]
+                    and abs(float(_prev.get("score") or 0.0) - _panel["score"]) < 0.005
+                )
+                if not _same:
+                    _panel["proposal_id"] = proposal_id
+                    _panel["created_at"] = now_utc()
+                    prop_state["a_gate_panel_request"] = _panel
+                    self._set_proposal_state(proposal_id, prop_state)
 
         last_score = prop_state.get("last_score", 0.0)
         score_history = prop_state.get("score_history", [])
@@ -173,6 +201,18 @@ class CompletionMixin:
                     }
             except Exception:
                 pass  # 非关键路径，读取失败不阻断原有达标逻辑
+            # v7.3.42 用户裁决：A 通道不再自动晋级——全部模块达标仅代表
+            # "建议专家评审"已入队（见函数开头），晋级只保留 B 通道与人工验收。
+            if _panel_enabled:
+                return {
+                    "done": False,
+                    "reason": (
+                        f"全部{len(self.REQUIRED_SECTIONS)}个模块对抗胜利"
+                        f"（{','.join(passed_sections)}），A 通道已改为"
+                        f"'建议专家评审'提醒，不自动晋级；等待人工或评审团确认。"
+                    ),
+                    "panel_prompt": prop_state.get("a_gate_panel_request"),
+                }
             return {
                 "done": True,
                 "reason": f"全部{len(self.REQUIRED_SECTIONS)}个模块对抗胜利（{','.join(passed_sections)}）",
