@@ -2,9 +2,9 @@
 title: "Phonon-induced lattice modulation for HHG in bulk solids: ZnO"
 type: "papers"
 created: "2026-10-15T18:53:14Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-05T04:55:26Z"
 tags: ["HHG", "solid-state-HHG", "phonon-engineering", "Berry-curvature", "ZnO", "strong-field-ultrafast", "quantum-geometry"]
-related: ["Berry", "Berry 曲率", "Berry 曲率重塑", "Han", "TDDFT", "general-quantum-geometry-inversion-20260726", "quantum metric", "三步模型", "含时密度泛函", "固体高次谐波", "声子-电子耦合", "强场超快", "强场超快光学", "强场驱动", "晶格畸变", "相干声子", "量子几何", "量子几何反演", "高次谐波产生"]
+related: ["Berry", "Berry 曲率", "Berry 曲率重塑", "Han", "TDDFT", "Wang", "general-quantum-geometry-inversion-20260726", "quantum metric", "三步模型", "含时密度泛函", "固体高次谐波", "声子-电子耦合", "强场超快", "强场超快光学", "强场驱动", "晶格畸变", "相干声子", "量子几何", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-qnxw-xh8m-phonon-induced-lattice-modulation-for-high-order-harmonic-ge.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -69,6 +69,9 @@ review_status: "pending"
 **代表作**：deepxiv 库 qnxw-xh8m（Jie Zhang & Hong Zhang, 2026；标准 arXiv 号待补）
 *方法卡回补 2026-10-15*
 
+
+> ⚠ v7.3.10 溯源核验：本页源自元数据级条目「Zhang & Hong 2026」，三源检索无法定位全文（疑与 Zhang-Wang-Hu APL 2023 缺陷态 ZnO HHG 或 arXiv:2603.09156 混淆）。已从 phonon-hhg 课题设想锚点撤销，本页降级待清理（不作为激活依据）。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -77,6 +80,7 @@ review_status: "pending"
 - [[Berry 曲率重塑]]
 - [[Han]]
 - [[TDDFT]]
+- [[Wang]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[quantum metric]]
 - [[三步模型]]
@@ -92,6 +96,3 @@ review_status: "pending"
 - [[量子几何反演]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->
-
-> ⚠ v7.3.10 溯源核验：本页源自元数据级条目「Zhang & Hong 2026」，三源检索无法定位全文（疑与 Zhang-Wang-Hu APL 2023 缺陷态 ZnO HHG 或 arXiv:2603.09156 混淆）。已从 phonon-hhg 课题设想锚点撤销，本页降级待清理（不作为激活依据）。
-

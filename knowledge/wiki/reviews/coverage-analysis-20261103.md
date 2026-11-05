@@ -1,3 +1,15 @@
+---
+title: "coverage-analysis-20261103"
+type: "concepts"
+created: "2026-11-04T04:55:02Z"
+updated: "2026-11-04T04:55:02Z"
+tags: []
+related: ["Berry", "CrSb", "交变磁体", "量子几何"]
+source_raw: ""
+growth_stage: "seedling"
+confidence: 0.5
+---
+
 # 知识库 papers.jsonl 主题聚类与覆盖度分析报告
 
 > 生成: 2026-11-03 (ZCode) | 数据源: papers.jsonl 1995 条
@@ -31,3 +43,12 @@
 
 1. 盲区主题的定向深读排期（kb_methods_backfill --worklist 补充）
 2. NSFC topics 交叉命中的文献优先补全方法卡（T4 的 24 篇）
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[CrSb]]
+- [[交变磁体]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

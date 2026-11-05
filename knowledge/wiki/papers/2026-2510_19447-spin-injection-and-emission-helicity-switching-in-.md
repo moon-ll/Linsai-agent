@@ -2,9 +2,9 @@
 title: "2026-2510_19447-spin-injection-and-emission-helicity-switching-in-"
 type: "papers"
 created: "2026-08-29T17:32:47Z"
-updated: "2026-10-26T04:58:12Z"
+updated: "2026-11-05T04:55:26Z"
 tags: []
-related: ["圆二色性", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生"]
+related: ["Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure", "圆二色性", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2026-2510.19447-spin-injection-and-emission-helicity-switching-in-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,6 +114,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure]]
 - [[圆二色性]]
 - [[强场驱动]]
 - [[莫尔超晶格]]

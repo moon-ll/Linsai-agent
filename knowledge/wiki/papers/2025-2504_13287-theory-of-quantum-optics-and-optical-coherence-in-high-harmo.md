@@ -2,7 +2,7 @@
 title: "2025-2504_13287-theory-of-quantum-optics-and-optical-coherence-in-high-harmo"
 type: "papers"
 created: "2026-08-29T03:07:59Z"
-updated: "2026-10-31T11:44:58Z"
+updated: "2026-11-05T14:55:21Z"
 tags: []
 related: ["2504.13287", "Lewenstein", "Stammer", "交变磁体", "压缩态", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.13287-theory-of-quantum-optics-and-optical-coherence-in-high-harmo.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-bsv-driven-hhg-quantum-20260726"]
+proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-review']}"
 ---
 
 # 量子光学与高次谐波产生的光学相干性理论

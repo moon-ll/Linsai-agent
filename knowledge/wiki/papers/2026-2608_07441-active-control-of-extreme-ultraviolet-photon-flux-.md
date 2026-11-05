@@ -2,7 +2,7 @@
 title: "Active Control of Extreme Ultraviolet Photon Flux and Resolution with a Plane Ruled Reflection Grating Spectrometer that Measures Diverging High-Harmonics"
 type: "papers"
 created: "2026-09-04T04:51:30Z"
-updated: "2026-10-31T05:35:28Z"
+updated: "2026-11-04T21:50:28Z"
 tags: ["固体HHG", "XUV光谱", "高次谐波产生", "论文精读", "高次谐波", "XUV光谱学", "平面光栅谱仪", "transient-absorption"]
 related: ["Fe/Ti M边吸收", "PLAN", "SNR-分辨率权衡", "Si3N4膜窗样品", "XUV transient absorption", "XUV吸收光谱", "信噪比-分辨率权衡", "发散高次谐波", "固体高次谐波", "平面刻划反射光栅", "强场超快", "精读笔记：电动虹膜主动调控发散高次谐波的XUV光子通量与谱分辨率——平面刻线反射光栅谱仪", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波发散角调控"]
 source_raw: "2026-2608.07441-active-control-of-extreme-ultraviolet-photon-flux-.md"
@@ -14,6 +14,8 @@ has_fulltext: true
 digest_level: "abstract"
 updated_at: "2026-10-27T12:47:59Z"
 merged_from: ["wiki/papers/2026-260807441-active-control-of-extreme-ultraviolet-photon.md"]
+used_by_proposals: ["general-chiral-hhg-20261101"]
+proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
 ---
 
 # Active Control of Extreme Ultraviolet Photon Flux and Resolution with a Plane Ruled Reflection Grating Spectrometer that Measures Diverging High-Harmonics

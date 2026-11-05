@@ -2,9 +2,9 @@
 title: "2026-2505_08930-petahertz-bandwidth-spectral-combs-from-the-amplif"
 type: "papers"
 created: "2026-08-29T15:51:22Z"
-updated: "2026-10-24T10:59:22Z"
+updated: "2026-11-05T04:55:26Z"
 tags: []
-related: ["强场驱动", "量子几何"]
+related: ["Petahertz-bandwidth spectral combs from the amplified spontaneous emission of a collisional plasma-based x-ray laser", "强场驱动", "量子几何"]
 source_raw: "2026-2505.08930-petahertz-bandwidth-spectral-combs-from-the-amplif.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,6 +149,7 @@ Stark调制的常数分量使增益谱中心相对于未扰动跃迁频率发生
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Petahertz-bandwidth spectral combs from the amplified spontaneous emission of a collisional plasma-based x-ray laser]]
 - [[强场驱动]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

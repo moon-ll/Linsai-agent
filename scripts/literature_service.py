@@ -124,6 +124,16 @@ def _wiki_paper_candidates(arxiv_id: str) -> List[Path]:
     `literature_service` 依旧不可达。实测：59 篇中 25 篇无裸 id
     对应页（即无法靠"回退裸 id"救回），其中 14 篇是真实主内容页。
 
+    v7.3.14（BUG-41）补第六代命名：**题名以 `[id] ` 开头**的 slug 代
+    （`2609_38727__Metaphotonics_for_HHG.md`）。该形态由周末输出端
+    萃取简报里的 `- [2609.38727] Metaphotonics for HHG` 条目产生——
+    `common.safe_filename` 会把 `[]`、`.`、空格统一替成 `_`（并
+    `strip` 掉首尾 `_`），于是 id 与题名之间留下 `__`。前 5 个 pattern
+    全部匹配不到 → 这 12 篇论文对 `literature_service` 依旧不可达，
+    关联关系永不落盘、read() 缓存判定读不到 read_status → 已深读
+    误判未读、重复派发深度阅读。实测：12 篇全部带 `[NNNN.NNNNN]`
+    题名前缀，且 12 篇在 KB 中均另有裸 id 代或 slug 代主页。
+
     顺序约定：裸 id 代优先（它是 link_to_proposal 的写回目标），
     其余按 slug 代补充；调用方须自行决定是否回退写入。
 
@@ -142,6 +152,7 @@ def _wiki_paper_candidates(arxiv_id: str) -> List[Path]:
         f"*-{arxiv_id}-*.md",      # 点号 slug 代 / 裸 id+slug 代
         f"{arxiv_id}-*.md",        # 裸 id 前缀 + slug（无年份段）
         f"*-{ident_flat}-*.md",    # 去点 slug 代（v7.3.13 / BUG-39）
+        f"{ident}__*.md",          # 题名以 [id] 开头的 slug 代（v7.3.14 / BUG-41）
     ]
     found: List[Path] = []
     seen = set()

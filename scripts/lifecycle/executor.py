@@ -66,6 +66,25 @@ except Exception:
     _log = None
 
 
+def _step_hermes_timeout(job: Optional[Dict[str, Any]], base: int) -> int:
+    """v7.3.45: 按尝试次数梯度放宽 researcher 步骤超时。
+
+    11 月账本实测：researcher agent loop 成功时长 p50=144s / p90=284s /
+    p99=372s / max=531s，而 gap_identify(300s)/lit_search(360s)/
+    lit_read(600s) 基线正卡在成功分布尾部——5 天 67 次硬超时全部落在
+    300/360/600 整数线上，每次浪费整段超时时长后再整步重跑。
+
+    策略：基线抬到覆盖 p90，重试时每次 +120s（覆盖 p99-max 尾部）。
+    真僵死仍受 stale-running 守卫（1800s）与熔断器约束。attempts 语义
+    （_update_job 仅在失败时递增）：执行时 job 上即为"此前已失败次数"。
+    """
+    try:
+        prior_fails = int((job or {}).get("attempts", 0) or 0)
+    except (TypeError, ValueError):
+        prior_fails = 0
+    return min(base + max(prior_fails, 0) * 120, base + 240)
+
+
 # v7.2.41 BUG-8 修复：口径感知的维度完备性期望集。
 # 旧实现对正文章节轮用 DIMENSION_FLOOR 全集（含 completeness）作期望，
 # 而 completeness 是 references 专轮（2 维口径 rigor/completeness）的
@@ -669,7 +688,10 @@ def _run_gap_identify_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[
     if not raw_text:
         # 步骤2（兜底）：hermes researcher agent loop
         # v7.2.2: 引用模块级符号（v7.2.2 修复点）
-        agent_result = _run_hermes_agent("researcher", agent_prompt, timeout=300)
+        # v7.3.45: 超时梯度化（基线 300 覆盖 p90=284s，重试 +120 护尾部）
+        agent_result = _run_hermes_agent(
+            "researcher", agent_prompt, timeout=_step_hermes_timeout(job, 360)
+        )
         agent_success = agent_result.get("success", False)
         if direct_attempted:
             # v6.8.3: 记录降级事件到 proposal_state（口径对齐原
@@ -888,7 +910,10 @@ def _run_lit_search_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[st
     )
 
     try:
-        agent_result = _run_hermes_agent("researcher", agent_prompt, timeout=360)
+        # v7.3.45: 超时梯度化（基线 420 贴 p99=372s，重试 +120）
+        agent_result = _run_hermes_agent(
+            "researcher", agent_prompt, timeout=_step_hermes_timeout(job, 420)
+        )
         if agent_result.get("success"):
             agent_success = True
             output = agent_result.get("output", "")
@@ -1179,7 +1204,10 @@ def _run_lit_read_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str,
     )
 
     try:
-        agent_result = _run_hermes_agent("researcher", agent_prompt, timeout=600)
+        # v7.3.45: 超时梯度化（基线 660 覆盖 max 成功 531s，重试 +120）
+        agent_result = _run_hermes_agent(
+            "researcher", agent_prompt, timeout=_step_hermes_timeout(job, 660)
+        )
         if agent_result.get("success"):
             output = agent_result.get("output", "")
             # 解析 "## <aid>" 分节
@@ -2824,35 +2852,128 @@ def _parse_manual_plan(self, plan_text: str) -> Optional[List[Dict[str, Any]]]:
 
     容忍 markdown 代码块包裹与前后杂文；返回动作列表（可能为空列表），
     解析失败返回 None（与"合法空计划"区分）。
+
+    v7.3.45 容错强化（moire 实测：writer 输出前导推理 + JSON 串内含
+    换行/引号时旧解析器 3 连败卡死课题）：
+    1. 平衡扫描替代非贪婪正则——代码围栏内取「首个 { 到与之配平的 }」，
+       避免嵌套对象被 `\{.*?\}` 截断或尾围栏缺失时取到半截 JSON；
+    2. 修复通道——字符串字面量内的裸换行/制表符转义、尾逗号剔除；
+    3. 兜底打捞——逐字段正则提取 action/section/detail/source_hint
+       重组计划（JSON 完全不可解析但字段文本在场时仍可推进）。
     """
     import re as _re
     if not plan_text or not plan_text.strip():
         return None
     text = plan_text.strip()
-    # 剥离 ```json ... ``` 包裹
-    m = _re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, _re.DOTALL)
-    if m:
-        text = m.group(1)
-    else:
-        # 找第一个 { 到最后一个 }
-        s, e = text.find("{"), text.rfind("}")
-        if s == -1 or e == -1 or e <= s:
+
+    def _balanced_json(candidate: str) -> Optional[str]:
+        """从 candidate 中取首个配平的顶层 JSON 对象文本（容忍围栏/杂文）。"""
+        s = candidate.find("{")
+        if s == -1:
             return None
-        text = text[s:e + 1]
-    try:
-        obj = json.loads(text)
-    except Exception:
-        # 二次尝试：常见尾逗号修复
-        try:
-            fixed = _re.sub(r",\s*([}\]])", r"\1", text)
-            obj = json.loads(fixed)
-        except Exception:
-            return None
-    if not isinstance(obj, dict):
+        depth = 0
+        in_str = False
+        esc = False
+        for i in range(s, len(candidate)):
+            ch = candidate[i]
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return candidate[s:i + 1]
         return None
-    actions = obj.get("actions")
+
+    def _repair_json(fragment: str) -> str:
+        """常见 LLM JSON 修复：串内裸控制字符转义 + 尾逗号剔除。"""
+        out = []
+        in_str = False
+        esc = False
+        for ch in fragment:
+            if in_str:
+                if esc:
+                    esc = False
+                    out.append(ch)
+                    continue
+                if ch == "\\":
+                    esc = True
+                    out.append(ch)
+                    continue
+                if ch == '"':
+                    in_str = False
+                    out.append(ch)
+                    continue
+                if ch == "\n":
+                    out.append("\\n")
+                    continue
+                if ch == "\t":
+                    out.append("\\t")
+                    continue
+                if ch == "\r":
+                    continue
+                out.append(ch)
+                continue
+            if ch == '"':
+                in_str = True
+                out.append(ch)
+                continue
+            out.append(ch)
+        return _re.sub(r",\s*([}\]])", r"\1", "".join(out))
+
+    def _loads_any(fragment: str) -> Optional[dict]:
+        for candidate in (fragment, _repair_json(fragment)):
+            try:
+                obj = json.loads(candidate)
+                if isinstance(obj, dict):
+                    return obj
+            except Exception:
+                continue
+        return None
+
+    obj = None
+    # 优先：代码围栏内的 JSON（可能存在多个围栏块，取含 "actions" 的）
+    for m in _re.finditer(r"```(?:json)?\s*(.*?)```", text, _re.DOTALL):
+        frag = _balanced_json(m.group(1)) or ""
+        obj = _loads_any(frag) if frag else None
+        if obj and isinstance(obj.get("actions"), list):
+            break
+    # 次选：全文首个配平对象（无围栏或围栏未闭合）
+    if obj is None or not isinstance(obj.get("actions"), list):
+        frag = _balanced_json(text)
+        if frag:
+            obj = _loads_any(frag) or obj
+
+    actions = obj.get("actions") if isinstance(obj, dict) else None
+
+    # 兜底打捞：字段级正则重组（action 与 section 同对象邻接出现）
     if not isinstance(actions, list):
-        return None
+        actions = []
+        for am in _re.finditer(
+            r'"action"\s*:\s*"(add|revise|merge|compress)"[^{}]*?'
+            r'"section"\s*:\s*"([^"]+)"', text, _re.DOTALL
+        ):
+            chunk = am.group(0)
+            dm = _re.search(r'"detail"\s*:\s*"([^"]*)"', chunk)
+            sm = _re.search(r'"source_hint"\s*:\s*"([^"]*)"', text[am.start():am.start() + 600])
+            actions.append({
+                "action": am.group(1),
+                "section": am.group(2),
+                "detail": dm.group(1) if dm else "",
+                "source_hint": sm.group(1) if sm else "",
+            })
+        if not actions:
+            return None
+
     valid = []
     for a in actions:
         if isinstance(a, dict) and a.get("section"):

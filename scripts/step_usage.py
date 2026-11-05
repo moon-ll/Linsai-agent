@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -82,10 +83,22 @@ def _in_test_context() -> bool:
     python3 scripts/tests/test_x.py 两种入口覆盖）。历史测试套件
     （hermes 进程组/机制加固等）会走到被挂接的 _run_hermes_agent 与
     llm_router，不设守卫会把 "boom" 之类测试产物写进真实分片。
+
+    v7.3.45 补口：`python3 -m unittest ...` 入口 argv[0] 是 unittest 的
+    __main__.py，旧判据漏防——2026-11-01 实测 test_hermes_agent_process_group
+    经此入口写入 28 条 '错误信息XYZ' 假数据。补进程内信号：unittest /
+    pytest 已加载即视为测试上下文（生产脚本零依赖不导入二者）。
     """
     try:
         argv0 = Path(sys.argv[0] if sys.argv else "").name
-        return argv0.startswith(("test_", "self_test"))
+        if argv0.startswith(("test_", "self_test")):
+            return True
+        if "pytest" in sys.modules or "PYTEST_CURRENT_TEST" in os.environ:
+            return True
+        # -m unittest / unittest.main() 进程内必加载 unittest 模块
+        if "unittest" in sys.modules:
+            return True
+        return False
     except Exception:
         return False
 

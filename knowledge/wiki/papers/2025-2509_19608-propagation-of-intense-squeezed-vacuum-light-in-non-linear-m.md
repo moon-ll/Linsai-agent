@@ -2,7 +2,7 @@
 title: "2025-2509_19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m"
 type: "papers"
 created: "2026-09-25T21:03:54Z"
-updated: "2026-10-31T11:46:28Z"
+updated: "2026-11-05T14:55:20Z"
 tags: []
 related: ["Gorlach", "Lange", "Lewenstein", "TDSE", "Wang", "亮压缩真空", "压缩态", "强关联体系", "强场电离", "强场驱动", "量子几何", "阿秒科学", "阿秒脉冲合成", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2509.19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m.md"
@@ -13,6 +13,8 @@ review_status: "pending"
 has_fulltext: true
 aliases: ["Nat.Phys"]
 digest_level: "fulltext"
+used_by_proposals: ["general-bsv-driven-hhg-quantum-20260726"]
+proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-review']}"
 ---
 
 • # 传播中的强压缩真空光：非线性介质中的退相干与谐波产额

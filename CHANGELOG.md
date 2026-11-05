@@ -1,5 +1,15 @@
 # 变更记录
 
+## v7.3.45 - 2026-11-06 目标模式三链修复：手册计划解析容错 + researcher 超时梯度化 + 账本测试守卫补口
+
+> 目标模式（用户 2026-11-05「1 完善在优化课题对标锚点质量并晋级 / 2 优化自动化链路提效率」）首轮链路修复。三项均由完善过程中实测卡点反推：moire 手册 writer 3 连败卡死课题、researcher 步骤超时线砍在成功分布尾部、账本混入测试假数据污染失败率统计。
+
+- **手册计划解析容错强化 `lifecycle/executor.py::_parse_manual_plan()`**：moire 实测 writer 输出「前导推理 + JSON（串内裸换行/围栏缺失）」时旧解析器 3 连败（`阶段1计划解析失败`，attempts 耗尽 → 课题 stuck）。三层容错：① 平衡扫描（串感知配平）替代 `\{.*?\}` 非贪婪正则——嵌套对象不再被截断、围栏未闭合时全文兜底扫描；② 修复通道——字符串字面量内裸换行/制表符转义 + 尾逗号剔除；③ 兜底打捞——JSON 整体不可解析但 action/section 字段文本在场时逐字段重组。合法空计划（`actions: []`）语义保持区分于解析失败。
+- **researcher 步骤超时梯度化 `lifecycle/executor.py::_step_hermes_timeout()`（新增）**：11 月账本实测 researcher 成功时长 p50=144s / p90=284s / p99=372s / max=531s，而 gap_identify(300s)/lit_search(360s)/lit_read(600s) 基线正卡在成功分布尾部——5 天 67 次硬超时全部落在 300/360/600 整数线，整段时长白烧后整步重跑。改为基线抬升覆盖 p90（360/420/660）+ 重试每次 +120s（覆盖 p99-max 尾部，上限 base+240）；真僵死仍受 stale-running（1800s）与熔断器约束。
+- **账本测试守卫补口 `step_usage.py::_in_test_context()`**：`python3 -m unittest ...` 入口 argv[0] 是 unittest 的 `__main__.py`，旧判据漏防——11-01 实测 `test_hermes_agent_process_group` 经此入口写入 30 条 `错误信息XYZ` 假数据（11 月 14 + 10 月 16）。补进程内信号：unittest/pytest 已加载或 `PYTEST_CURRENT_TEST` 在场即拒绝记账；假数据已清洗（备份于 /tmp）。
+- **新增测试 `scripts/tests/test_manual_plan_parser.py`（9 用例）**：围栏 JSON / 前导推理+围栏 / 串内裸换行 / 尾逗号 / 围栏未闭合 / 嵌套花括号不截断 / 字段打捞 / 合法空计划 / 纯垃圾返回 None（moire 实测失败形态全覆盖）。
+- **验证**：`py_compile` 通过；`python3 scripts/self_test.py --module` **3611/3611 全绿**（+9）；repair 重置 moire writer（attempts 3→0）后由管线轮转自然重跑；`-m unittest` 入口运行新测试零落账（守卫同场验证）。
+
 ## v7.3.44 - 2026-11-05 健康检查发现即消化 + 执行历史轻量化归因
 
 > 用户裁决：健康检查应轻量化，且发现的问题应有机制即时消化，不能只告警刷屏等人。11-05 实证：ssh-weyl critic 双上限终态已满足 24h 解锁条件，但 lc-repair 12h 调度量化使上次扫描时 job 年龄 23.2h（差 50 分钟不够冷却），stuck 告警连刷 46 轮才等来解锁窗口；key-transient 在上次 repair 扫描后 30 分钟才失败，也要再等 12h。

@@ -2,7 +2,7 @@
 title: "非偶极贡献对阿秒手性光离子化不对称性的影响"
 type: "papers"
 created: "2026-10-29T04:51:44Z"
-updated: "2026-10-29T04:55:30Z"
+updated: "2026-11-04T20:10:14Z"
 tags: ["阿秒光离子化", "手性不对称", "非偶极效应", "双光子干涉"]
 related: ["光电子波包", "双光子干涉", "外消旋背景扣除", "强场超快", "强场超快光学", "强场驱动"]
 source_raw: "2026-2607.00598-nondipole-contributions-to-attosecond-chiral-photoionization.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-chiral-hhg-20261101"]
+proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
 ---
 
 # 非偶极贡献对阿秒手性光离子化不对称性的影响
@@ -66,16 +68,6 @@ review_status: "pending"
 - 原始材料：2026-2607.00598-nondipole-contributions-to-attosecond-chiral-photoionization.md
 - 蒸馏时间：2026-10-29T04:51:44Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[光电子波包]]
-- [[双光子干涉]]
-- [[外消旋背景扣除]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -100,3 +92,14 @@ review_status: "pending"
 **适用边界**：适用于微扰区（弱场双光子阶）阿秒手性光离子化不对称性的理论建模与偶极近似误差评估；强场非微扰、高阶多光子通道或分子体系/脉冲几何未知时，非偶极贡献的量级与符号需重新验证。
 **代表作**：Nondipole Contributions to Attosecond Chiral Photoionization Asymmetries, arXiv:2607.00598（2026）；原文未提供具体作者姓名与期刊信息
 *方法卡回补 2026-10-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[光电子波包]]
+- [[双光子干涉]]
+- [[外消旋背景扣除]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+<!-- /linsai-wikilinks -->

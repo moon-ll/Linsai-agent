@@ -2,7 +2,7 @@
 title: "Spin high-harmonic generation through terahertz laser-driven phonons"
 type: "papers"
 created: "2026-10-09T10:50:18Z"
-updated: "2026-10-31T11:42:07Z"
+updated: "2026-11-04T14:45:42Z"
 tags: ["HHG", "terahertz", "phonon", "spin", "quantum-magnet", "强场超快", "solid-HHG", "spin-phonon-coupling"]
 related: ["Berry", "TDDFT", "THz泵浦", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "固体HHG", "固体高次谐波", "强场超快", "强场驱动", "相干控制", "磁声子", "自旋-声子耦合", "量子几何", "量子几何反演", "量子磁体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2404.05830-spin-high-harmonic-generation-through-terahertz-laser-driven.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-phonon-hhg-20261101"]
+proposals_citations: "{'general-phonon-hhg-20261101': ['adversarial-review']}"
 ---
 
 # Spin high-harmonic generation through terahertz laser-driven phonons

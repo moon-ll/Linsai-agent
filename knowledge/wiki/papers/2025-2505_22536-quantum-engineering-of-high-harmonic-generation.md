@@ -2,7 +2,7 @@
 title: "2025-2505_22536-quantum-engineering-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T02:34:18Z"
-updated: "2026-10-31T11:45:18Z"
+updated: "2026-11-05T14:55:25Z"
 tags: []
 related: ["2505.22536", "Lewenstein", "Quantum engineering of high harmonic generation", "Vampa", "Wang", "三步模型", "亮压缩真空", "压缩态", "压缩真空态", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.22536-quantum-engineering-of-high-harmonic-generation.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-bsv-driven-hhg-quantum-20260726"]
+proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-review']}"
 ---
 
 # Quantum engineering of high harmonic generation
