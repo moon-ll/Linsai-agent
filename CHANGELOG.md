@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.43 - 2026-11-05 人工队列分支掩蔽修复：a_gate/平台期/负反馈提醒永久不可达
+
+> BUG-45：v7.3.42 新增的「建议专家评审」提醒（`a_gate_panel_request`）在人工队列中**永远不出现**——不是逻辑写错，而是被同一条 if/elif 链上更早命中的 `outline_review` 分支吃掉。生产 14 课题中 7 个已完成首轮，而 `outline_checkpoint_sent` 全库为 `None`，该条件对所有已完成课题恒真。
+
+- **根因**：`human_queue.collect_human_queue` 的 4 个 optimizing 分支（`outline_review` / `panel_review_requested` / `a_gate_panel_request` / `negative_feedback_alert`）共用同一条 `if/elif` 链，一个课题只能命中一个分支。`outline_review` 排在最前且其条件（`optimization_rounds>=1 and not outline_confirmed and not outline_checkpoint_sent`）对所有已完成课题恒真 → 恒优先命中 → 后三类分支永久不可达。
+- **恒真的原因**：`outline_checkpoint_sent` 唯一写入点在 `micro_scheduler.py:2012`，只在「本轮核心已完成」的**短路路径**触发；主 job 执行路径（`micro_scheduler.py:2187-2191` 递增 `optimization_rounds`）**不写**该标志 → 任何真正跑完首轮的课题其 `outline_checkpoint_sent` 恒为 `None`。`outline_confirmed` 则全库**无任何写入者**（仅 `human_queue.py:142` 读取）→ 两个抑制条件都不会生效。
+- **实测证据**：修复前仅置 `a_gate_panel_request` 时出队条目为 `outline_review` 而非 `panel_request`；`a_gate + panel_review_requested` / `a_gate + negative_feedback_alert` 同样被吃掉。生产侧 `mos2`（references 0.850）与 `ssh-weyl`（references 0.890）两个课题已满足 A 通道析取条件，但提醒无法送达人工队列。
+- **修复**：`outline_review` 移出 elif 链，改为循环末尾的**独立判定**（`human_queue.py:239-271`），四类提醒可并存。判据与措辞一字未改，不动阈值、不动其他分支逻辑。
+- **新增测试 `scripts/tests/test_human_queue_branch_masking.py`（18 断言）**：a_gate 不被掩蔽 / 平台期不被掩蔽 / 负反馈不被掩蔽 / outline_review 本身不丢失 / `outline_confirmed` 与 `outline_checkpoint_sent` 只抑制大纲条目 / `rounds=0` 不出大纲条目 / summary 计数一致 / drafts 分支不受影响。
+- **验证**：`python3 -m py_compile scripts/human_queue.py` 通过；`python3 scripts/self_test.py --module` **3581/3581 全绿**（+18）；反向断言——在 HEAD 旧实现上跑同一测试 **12/16**（4 项失败精确对应三类被掩蔽分支），修复后 18/18。
+
 ## v7.3.42 - 2026-11-05 A 通道改析取提醒 + score_raw 回填（不晋级、不拦路）
 
 > 用户裁决：A 不再要求"5 模块全高"。任一模块判定分 ≥0.85 且该册无未解决 critical/high → 写一条"建议专家评审"提醒；自动晋级只保留 B 通道与人工验收。0.90 仍留在 rubric，仅从晋级判据中摘出。

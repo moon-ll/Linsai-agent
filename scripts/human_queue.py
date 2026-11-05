@@ -133,25 +133,6 @@ def collect_human_queue(
                 }
             )
 
-        # v7.2.66 定案1 三检查点副驾制——大纲检查点（15 分钟级）：
-        # 首轮优化完成后课题的方向/大纲交用户过目（Agent Laboratory 实证
-        # 前端人工介入优于全自动 +0.58/10；本系统唯一非空转裁决=方向修正
-        # berry 案例）。非阻塞：课题继续轮转，用户反馈经 06_feedback 回注；
-        # outline_confirmed=True 后不再出现。
-        elif status == "optimizing" and ps.get("optimization_rounds", 0) >= 1 \
-                and not ps.get("outline_confirmed") \
-                and not ps.get("outline_checkpoint_sent"):
-            items.append(
-                {
-                    "type": "outline_review",
-                    "proposal_id": pid,
-                    "title": ps.get("title", pid),
-                    "waiting_hours": _hours_since(ps.get("updated_at"), now),
-                    "suggested_action": "15 分钟过目大纲与关键判据（方向纠偏成本最低的时刻），可回复意见或确认",
-                    "rounds": ps.get("optimization_rounds", 0),
-                }
-            )
-
         elif status == "drafts":
             waiting = _hours_since(ps.get("created_at") or ps.get("updated_at"), now)
             idea = ps.get("idea_dossier") or {}
@@ -254,6 +235,40 @@ def collect_human_queue(
                         "reasons": reasons[:3],
                     }
                 )
+
+        # v7.2.66 定案1 三检查点副驾制——大纲检查点（15 分钟级）：
+        # 首轮优化完成后课题的方向/大纲交用户过目（Agent Laboratory 实证
+        # 前端人工介入优于全自动 +0.58/10；本系统唯一非空转裁决=方向修正
+        # berry 案例）。非阻塞：课题继续轮转，用户反馈经 06_feedback 回注；
+        # outline_confirmed=True 后不再出现。
+        #
+        # v7.3.43（BUG-45）：本条**移出 elif 链**改为独立判定。
+        # 原位置（elif status=="optimizing" and optimization_rounds>=1
+        # and not outline_confirmed and not outline_checkpoint_sent）
+        # 排在 panel_review_requested / a_gate_panel_request /
+        # negative_feedback_alert 之前，且四个分支共用同一条 if/elif 链
+        # → 同一课题只能命中一个分支。生产实测 14 课题中 7 个
+        # optimization_rounds>=1，而 outline_checkpoint_sent 全库为
+        # None（写入点 micro_scheduler.py:2012 只在「本轮核心已完成」
+        # 短路路径触发，主 job 执行路径 micro_scheduler.py:2187-2191
+        # 不写）→ outline_review 条件对所有已完成课题恒真 → 恒优先
+        # 命中 → a_gate_panel_request（v7.3.42 新功能）与其余两类
+        # optimizing 提醒**永久不可达**（实测：仅 a_gate 时出队条目是
+        # outline_review 而非 panel_request）。
+        if (status == "optimizing"
+                and ps.get("optimization_rounds", 0) >= 1
+                and not ps.get("outline_confirmed")
+                and not ps.get("outline_checkpoint_sent")):
+            items.append(
+                {
+                    "type": "outline_review",
+                    "proposal_id": pid,
+                    "title": ps.get("title", pid),
+                    "waiting_hours": _hours_since(ps.get("updated_at"), now),
+                    "suggested_action": "15 分钟过目大纲与关键判据（方向纠偏成本最低的时刻），可回复意见或确认",
+                    "rounds": ps.get("optimization_rounds", 0),
+                }
+            )
 
     items.sort(key=lambda i: (i.get("waiting_hours") or -1), reverse=True)
 
