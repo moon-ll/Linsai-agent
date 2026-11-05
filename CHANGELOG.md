@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.47 - 2026-11-06 chiral/phonon round-3 同版本复评 + chiral 2 critical 归零 + 台账逐条证据核销
+
+- chiral rationale 新增第四条判据（场手性幅值扫描：归一化残差幂律指数 0 判加法分解、2 判乘积耦合、1 按 χ·m/χ·m² 归档）；χ(t) 补高斯包络前提、|χ|≥3σ_χ 下限与周期求积恒零证据，非谐比 1:2.3:3.7 作备选并说明取值。
+- chiral 四判据同步 content/scheme/full_review（消除“半迁移”：三判据残留 0 处）；scheme 修 κ∝sin2θ 非单调、θ∈(10°,70°)、奇部归一，删除无锚 counts/s 阈值与期刊篇数越界；[26]/[29] 由“实测”改“理论预言”。
+- phonon 收敛：rationale 位移电流型改“正比于 dQ/dt 与位移正交”；scheme 延迟线 1 fs 分辨率/最小 2 fs 取点、≥/> 口径统一为“不小于 60°”、反演准入改“两判据 + 衍射核对”；content 四项准入口径与 scheme 对齐、结构矛盾“一一对应”改为按承担方向；年度计划补场手性扫描与耦合类型结论。
+- 复评（严格串行、同版本哈希存证）：10 章全部 0 critical；chiral rationale 0.80 / content 0.79 / scheme 0.77 / full_review 0.82 / references 0.85；phonon rationale 0.84 / content 0.84 / scheme 0.81 / full_review 0.80 / references 0.89。每份报告头部写入被评文件 sha256，评后复核一致。
+- 台账 open_critical_issues 逐条核验：chiral 9 条、phonon 19 条写入 resolved_by（指向报告与段），其余保持 open（chiral 10、phonon 8），未批量核销。
+- 两册 scheduler_frozen 保持（解冻需另行裁决）。
+
 ## v7.3.46 - 2026-11-06 目标模式二批：逃生目标按主模型分流 + 动作超时梯度化 + flaky 真实回归守卫
 
 > 目标模式 G2 第二批（过程实测反推）：order-param full_review writer 3×1500s 全超时白烧 75 分钟，同时刻 llm_router 直调降级 kimi 数十秒即成功——逃生备用目标同源（minimax→minimax-cn）是根因；moire 手册 writer 重跑中 2/6 动作 300s 超时暴露动作级同款砍尾。
