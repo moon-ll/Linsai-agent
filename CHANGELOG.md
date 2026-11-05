@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.46 - 2026-11-06 目标模式二批：逃生目标按主模型分流 + 动作超时梯度化 + flaky 真实回归守卫
+
+> 目标模式 G2 第二批（过程实测反推）：order-param full_review writer 3×1500s 全超时白烧 75 分钟，同时刻 llm_router 直调降级 kimi 数十秒即成功——逃生备用目标同源（minimax→minimax-cn）是根因；moire 手册 writer 重跑中 2/6 动作 300s 超时暴露动作级同款砍尾。
+
+- **逃生目标按调用方主模型供应商分流 `circuit_breaker.py`**：原 `ESCAPE_TARGET` 固定 minimax-cn（v6.9.68 zai 挂起时代设计），writer/researcher/analyst 主模型即 minimax 系，危机源同源时注入无增益且有实害（注释自认"无害"，实测有害）。新增 `PROFILE_PRIMARY_PROVIDER`（critic/reviewer/monitor→zai，writer/researcher/analyst→minimax-cn）+ `ESCAPE_TARGET_BY_PRIMARY`（zai→minimax-cn/M3 原语义；minimax 系→zai/glm-5.2，hermes profile fallback 链既有 provider，纯仓内可修）；`escape_override_target(profile="")` 向后兼容可选参，未知 profile 回落默认。optimize.py `_run_hermes` 传入 profile。
+- **手册动作超时梯度化 `executor.py::_manual_two_phase_update()`**：v7.3.3 分级基线（add/revise 300s、compress/merge 480s）在逃生备用链路高延迟下连续砍尾（moire 实测 2 个 revise 300s 超时）。新增可选 `job` 形参，动作超时套用 `_step_hermes_timeout` 同款梯度（重试 +120s），两调用方（缺口驱动 writer 步 + legacy derived 步）透传。
+- **flaky 真实回归守卫 `tests/test_stall_classify.py`**：`order-parameter 真实分类` 用例前提「0 failed 纯串行链」被活数据自然打破（管线产生 failed job → blocked → 断言误报，00:09 绿 → 03:12 红的根因，与代码改动无关）。加前提守卫：failed 在场时跳过并说明（blocked 属预期），纯 fixture 场景由 test_serial_chain_not_blocked 覆盖，保留前提成立时的活数据冒烟价值。
+- **新增断言 9 项（test_circuit_breaker 用例 9）**：zai 系→minimax-cn、minimax 系→zai/glm-5.2、researcher 同分流、未知/非管线 profile 回落默认、激活态 override 按 profile 返回对应目标。
+- **验证**：`py_compile` 通过；`self_test --module` **3620/3620 全绿**（+9）；moire 手册 writer 经 repair 重置后重跑成功（阶段1 解析修复生产验证，success=True attempts=0），moire stuck 解除。
+- **定性更正（过程记录）**：方案 C 验收线此前疑似的「manual_2d dims 混排致结构性失效」经核实不成立——completion.py v6.9.78/v7.3.0 已有 focus_section 过滤，尾部 2 维记录不入窗口；零触发的历史原因是各课题轮次/手册条件此前未齐。ssh-weyl/attosecond 八条件现已在望。
+
 ## v7.3.45 - 2026-11-06 目标模式三链修复：手册计划解析容错 + researcher 超时梯度化 + 账本测试守卫补口
 
 > 目标模式（用户 2026-11-05「1 完善在优化课题对标锚点质量并晋级 / 2 优化自动化链路提效率」）首轮链路修复。三项均由完善过程中实测卡点反推：moire 手册 writer 3 连败卡死课题、researcher 步骤超时线砍在成功分布尾部、账本混入测试假数据污染失败率统计。

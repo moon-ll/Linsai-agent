@@ -2,7 +2,7 @@
 title: "Floquet 自旋-反铁电相：共线反铁磁体中光致多铁序的浮现"
 type: "papers"
 created: "2026-10-07T18:53:09Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-05T19:35:57Z"
 tags: ["Floquet工程", "反铁磁多铁性", "MnPS3", "非常规磁性", "第一性原理", "强场超快"]
 related: ["Berry", "Berry 曲率", "Berry曲率", "Floquet工程", "MnPS3", "Rashba效应", "arpes", "pump-probe", "多铁性", "强场超快", "强场驱动", "自旋分辨极化", "非线性霍尔效应"]
 source_raw: "2026-2609.16758-floquet-spin-antiferroelectric-phase-in-collinear-antiferrom.md"
@@ -11,6 +11,8 @@ confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-berry-mnps3-rashba-20260816"]
+proposals_citations: "{'general-berry-mnps3-rashba-20260816': ['adversarial-review']}"
 ---
 
 # Floquet 自旋-反铁电相：共线反铁磁体中光致多铁序的浮现

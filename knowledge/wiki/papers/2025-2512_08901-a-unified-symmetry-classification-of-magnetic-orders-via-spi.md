@@ -2,7 +2,7 @@
 title: "基于自旋空间群的磁性序统一对称性分类：共面偶波相的预言"
 type: "papers"
 created: "2026-10-01T04:57:03Z"
-updated: "2026-10-31T11:47:24Z"
+updated: "2026-11-05T19:35:55Z"
 tags: ["papers", "自旋空间群", "磁性对称性", "偶波磁相", "反铁磁", "MnPS3", "Berry曲率"]
 related: ["Berry", "Berry 曲率", "Berry曲率", "Berry曲率光学响应", "Jiang", "MnPS3", "PLAN", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "共面偶波磁相", "反常霍尔效应", "反铁磁自旋电子学", "强场超快", "强场超快光学", "强场超快磁相变", "自旋空间群 SSG", "非线性光学"]
 source_raw: "2025-2512.08901-a-unified-symmetry-classification-of-magnetic-orders-via-spi.md"
@@ -11,6 +11,8 @@ confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-berry-mnps3-rashba-20260816"]
+proposals_citations: "{'general-berry-mnps3-rashba-20260816': ['adversarial-review']}"
 ---
 
 # 基于自旋空间群的磁性序统一对称性分类：共面偶波相的预言

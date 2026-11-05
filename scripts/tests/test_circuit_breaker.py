@@ -100,6 +100,32 @@ class CircuitBreakerTests(TestSuite):
         self.assert_eq(r["state"], "closed", "人工复位为 closed")
         self.assert_true(cb.allow_dispatch(), "复位后允许派发")
 
+        # ── 用例 9（v7.3.46）：按调用方主模型供应商分流逃生目标 ──
+        # zai 系主模型（critic）→ minimax-cn（v6.9.68 原语义）
+        t = cb._escape_target_for("critic")
+        self.assert_eq(t["provider"], "minimax-cn", "critic（zai 主模型）→ minimax-cn")
+        # minimax 系主模型（writer）→ zai glm-5.2（同源盲区修复）
+        t = cb._escape_target_for("writer")
+        self.assert_eq(t["provider"], "zai", "writer（minimax 主模型）→ zai")
+        self.assert_eq(t["model"], "glm-5.2", "writer 逃生目标模型 glm-5.2")
+        t = cb._escape_target_for("researcher")
+        self.assert_eq(t["provider"], "zai", "researcher 同 writer 分流")
+        # 未知 profile 回落默认目标（兼容）
+        t = cb._escape_target_for("")
+        self.assert_eq(t["provider"], "minimax-cn", "未知 profile 回落默认目标")
+        t = cb._escape_target_for("linsai")
+        self.assert_eq(t["provider"], "minimax-cn", "非管线 profile 回落默认目标")
+
+        # 激活逃生后 override 按 profile 返回对应目标
+        for _ in range(cb.API_FAILURE_THRESHOLD):
+            cb.record_job_result(False, "api_error:HTTP 429")
+        self.assert_true(cb._load()["escape"]["active"], "逃生已激活")
+        t = cb.escape_override_target(profile="writer")
+        self.assert_eq(t["provider"], "zai", "激活态 override：writer → zai 目标")
+        t = cb.escape_override_target(profile="critic")
+        self.assert_eq(t["provider"], "minimax-cn", "激活态 override：critic → minimax-cn 目标")
+        cb.force_reset()
+
 
 if __name__ == "__main__":
     suite = CircuitBreakerTests()

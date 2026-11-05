@@ -2350,7 +2350,7 @@ class OptimizeMixin:
         # 注入是唯一出路。试探窗口内返回 None（本次走主模型试探）。
         try:
             from circuit_breaker import escape_override_target
-            _esc_target = escape_override_target()
+            _esc_target = escape_override_target(profile=profile)
         except Exception:
             _esc_target = None
         if _esc_target:

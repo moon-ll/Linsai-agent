@@ -305,6 +305,11 @@ def test_order_parameter_real_case():
 
     修复前实测被误标 blocked（missing_deps 含 r7-full_review-lit_read 等
     本身 pending 的正常上游）；修复后应归 queue_tail。
+
+    v7.3.46: 活数据前提守卫——本用例前提是「0 failed 纯串行链」；管线
+    自然运转会产生 failed job（2026-11-06 实测 full_review writer 3×1500s
+    耗尽 → blocked，断言误报）。前提不成立时跳过（纯 fixture 场景由
+    test_serial_chain_not_blocked 覆盖），保留前提成立时的活数据冒烟价值。
     """
     from pathlib import Path as P
     import json
@@ -317,6 +322,11 @@ def test_order_parameter_real_case():
         print(f"  ○ 跳过：{pid} 不在 lifecycle（可能已流转/归档）")
         return
     jobs = p_real.get("pipeline_jobs", [])
+    n_failed = sum(1 for j in jobs if j.get("status") == "failed")
+    if n_failed:
+        print(f"  ○ 跳过：活数据含 {n_failed} 个 failed job（0 failed 前提不成立，"
+              f"blocked 分支属预期；串行链场景由 test_serial_chain_not_blocked 覆盖）")
+        return
     pending_n = sum(1 for j in jobs if j.get("status") == "pending")
     _pin_chain_age(1.0)
     try:

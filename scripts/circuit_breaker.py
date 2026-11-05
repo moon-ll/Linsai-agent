@@ -89,6 +89,34 @@ ESCAPE_FAILURE_LIMIT = 3
 # 若危机源是 minimax 本身（writer 侧触发逃生），注入无增益但无害，
 # 连续失败达限后仍会走 open 停摆兜底。
 ESCAPE_TARGET = {"provider": "minimax-cn", "model": "MiniMax-M3"}
+# ── v7.3.46: 按调用方主模型供应商分流备用目标 ──
+# 固定 minimax-cn 的盲区：writer/researcher/analyst 主模型即 minimax 系，
+# 同源注入在 minimax 故障期（think-only/429）无增益且有实害——
+# 2026-11-06 实测 order-param full_review writer 3×1500s 全超时白烧 75 分钟。
+# 两个目标 provider 均为 hermes profile 已配置项（zai/minimax-cn），
+# 纯仓内可修，无需动 hermes 侧配置。
+PROFILE_PRIMARY_PROVIDER = {
+    "critic": "zai",
+    "reviewer": "zai",
+    "monitor": "zai",
+    "writer": "minimax-cn",
+    "researcher": "minimax-cn",
+    "analyst": "minimax-cn",
+}
+ESCAPE_TARGET_BY_PRIMARY = {
+    "zai": {"provider": "minimax-cn", "model": "MiniMax-M3"},
+    # minimax 危机 → zai glm-5.2（hermes profile fallback 链既有项）
+    "minimax-cn": {"provider": "zai", "model": "glm-5.2"},
+    "minimax": {"provider": "zai", "model": "glm-5.2"},
+}
+
+
+def _escape_target_for(profile: str) -> Dict[str, str]:
+    """按调用方 profile 主模型供应商返回逃生目标；未知回落默认。"""
+    primary = PROFILE_PRIMARY_PROVIDER.get(str(profile or "").strip().lower())
+    if not primary:
+        return dict(ESCAPE_TARGET)
+    return dict(ESCAPE_TARGET_BY_PRIMARY.get(primary, ESCAPE_TARGET))
 # ── v6.9.76 按步骤分桶触发 ──
 # 08-28 晚实证：zai 对"大上下文长输出"请求挂起（短请求 7.6s 正常），
 # critic/monitor（profile 主模型 glm-5.3@zai）连续 900s 触顶，但全局
@@ -140,7 +168,7 @@ def _activate_escape(st: Dict[str, Any], reason: str) -> None:
     st["consecutive_escape_step_timeouts"] = 0
 
 
-def escape_override_target() -> Optional[Dict[str, str]]:
+def escape_override_target(profile: str = "") -> Optional[Dict[str, str]]:
     """模型逃生激活时返回备用模型目标，否则 None。
 
     调用方（proposal_lifecycle/optimize.py 的 _run_hermes）据此给
@@ -151,6 +179,15 @@ def escape_override_target() -> Optional[Dict[str, str]]:
     归因说明：微调度器近似串行派发（每 tick 一个 job），probe 窗口
     占用期间的回报视为试探结果；极小概率的并发混报自愈无损
     （误解除→下次长超时重新激活；误停摆→冷却后 probing 自愈）。
+
+    v7.3.46: 按调用方 profile 主模型供应商分流备用目标——原实现固定
+    minimax-cn，当危机源本身是 minimax 系（writer/researcher 主模型）
+    时同源注入无增益且有实害：2026-11-06 凌晨实测 order-param
+    full_review writer 3×1500s 全超时（75 分钟白烧），而同时刻 llm_router
+    直调链路降级 kimi 数十秒即成功。改为：zai 系主模型（critic/reviewer/
+    monitor）→ minimax-cn（v6.9.68 原语义）；minimax 系主模型（writer/
+    researcher/analyst）→ zai glm-5.2（hermes profile fallback 链既有
+    provider，当晚实测健康）。未知 profile 回落原固定目标（兼容）。
     """
     with file_lock(LOCK_NAME):
         st = _load()
@@ -171,7 +208,7 @@ def escape_override_target() -> Optional[Dict[str, str]]:
         esc["escape_runs"] = int(esc.get("escape_runs", 0)) + 1
         st["escape"] = esc
         _save(st)
-        return dict(ESCAPE_TARGET)
+        return dict(_escape_target_for(profile))
 
 
 def _default_state() -> Dict[str, Any]:

@@ -2,7 +2,7 @@
 title: "交变磁体中的自旋进动与自旋晶体管"
 type: "papers"
 created: "2026-08-28T12:19:39Z"
-updated: "2026-10-31T11:47:01Z"
+updated: "2026-11-05T19:35:56Z"
 tags: ["交变磁体", "自旋动力学", "自旋晶体管", "d波自旋劈裂", "强场超快", "自旋电子学"]
 related: ["CrSb", "THz自旋电子学", "交变磁体", "交变磁性", "动量空间自旋劈裂", "反铁磁自旋电子学", "强场超快", "强场超快光学", "强场驱动", "时间分辨磁光克尔", "类霍尔电压", "自旋劈裂", "自旋进动", "超快自旋动力学", "载波包络相位", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2511.05208-altermagnetic-spin-precession-and-spin-transistor.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 aliases: ["PRB"]
+used_by_proposals: ["general-berry-mnps3-rashba-20260816"]
+proposals_citations: "{'general-berry-mnps3-rashba-20260816': ['adversarial-review']}"
 ---
 
 # 交变磁体中的自旋进动与自旋晶体管

@@ -2,7 +2,7 @@
 title: "Extreme Strain Controlled Correlated Metal-Insulator Transition in CrSb"
 type: "papers"
 created: "2026-09-27T10:53:28Z"
-updated: "2026-10-25T19:01:41Z"
+updated: "2026-11-05T18:10:41Z"
 tags: ["强场超快", "金属-绝缘体转变", "应变调控", "CrSb", "altern磁", "平带", "关联电子"]
 related: ["CrSb", "altern磁自旋织构", "arpes", "flat-band", "general-order-parameter-ultrafast-readout-20260727", "序参量超快读取", "强场超快", "强场超快光学", "强场驱动"]
 source_raw: "2025-2512.07683-extreme-strain-controlled-correlated-metal-insulator-transit.md"
@@ -11,6 +11,8 @@ confidence: 0.5
 auto_grown: true
 review_status: "pending"
 digest_level: "abstract"
+used_by_proposals: ["general-order-parameter-ultrafast-readout-20260727"]
+proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['adversarial-review']}"
 ---
 
 # Extreme Strain Controlled Correlated Metal-Insulator Transition in CrSb

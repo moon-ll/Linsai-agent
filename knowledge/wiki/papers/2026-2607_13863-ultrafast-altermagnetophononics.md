@@ -2,7 +2,7 @@
 title: "2026-2607_13863-ultrafast-altermagnetophononics"
 type: "papers"
 created: "2026-08-29T06:35:20Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-05T18:10:42Z"
 tags: []
 related: ["Berry", "Berry 曲率", "CrSb", "arpes", "强场超快", "强场超快光学", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒条纹相机", "阿秒瞬态吸收"]
 source_raw: "2026-2607.13863-ultrafast-altermagnetophononics.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-order-parameter-ultrafast-readout-20260727"]
+proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['adversarial-review']}"
 ---
 
 • # Ultrafast altermagnetophononics：相干声子驱动的交错磁超快相变

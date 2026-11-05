@@ -2341,6 +2341,7 @@ def _run_manual_writer_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict
         skill_sections=("一、更新纪律", "四、手册就绪度标准"),
         plan_note="手册维护强制纪律 + 就绪度八要素标准",
         plan_timeout=480,  # v7.3.0: 缺口块+双 skill 节较重，240s 早高峰三连超时
+        job=job,
     )
     if not update.get("success"):
         return {"success": False, "error": update.get("error", "手册升级失败")}
@@ -2533,6 +2534,7 @@ def _manual_two_phase_update(
     skill_sections: tuple = ("一、更新纪律",),
     plan_note: str = "手册维护强制纪律",
     plan_timeout: int = 240,
+    job: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """v7.3.0: 手册两阶段更新核心（规划→逐节执行），供两处复用：
     - derived 步 `_run_update_method_manual_step`（历史行为不变：无缺口注入）
@@ -2544,6 +2546,11 @@ def _manual_two_phase_update(
 
     plan_timeout：阶段1超时（legacy 240s；手册模块版带缺口块 + 双 skill
     节，实测早高峰三连超时，v7.3.0 修复放宽到 480s）。
+
+    v7.3.46: job 传入时阶段2 动作超时梯度化——v7.3.3 分级基线（add/revise
+    300s、compress/merge 480s）在模型逃生备用链路（minimax-cn 高延迟）下
+    连续砍尾（moire 实测 2 个 revise 300s 双超时），与
+    `_step_hermes_timeout` 同款按重试次数放宽。
     """
     proposal_path = prop_dir / "04_proposal" / "proposal-draft.md"
 
@@ -2741,7 +2748,10 @@ def _manual_two_phase_update(
         )
         # v7.3.3: 按动作类型分级超时——compress/merge 需通读并重写大段
         # （bsv 66KB 全册压缩 300s 三连超时实录），add/revise 单小节 300s 足够
-        _exec_timeout = 480 if act in ("compress", "merge") else 300
+        # v7.3.46: 重试时梯度放宽（备用模型高延迟尾部，moire 实测双超时）
+        _exec_timeout = _step_hermes_timeout(
+            job, 480 if act in ("compress", "merge") else 300
+        )
         exec_result = self._run_hermes("writer", exec_prompt, timeout=_exec_timeout)
         if exec_result.get("success"):
             applied += 1
@@ -2844,6 +2854,7 @@ def _run_update_method_manual_step(self, proposal_id: str, job: Dict[str, Any]) 
         max_actions=4,
         skill_sections=("一、更新纪律",),
         plan_note="手册维护强制纪律",
+        job=job,
     )
 
 
