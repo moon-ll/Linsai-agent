@@ -1595,6 +1595,17 @@ def run_retrospective(period_str: str = "7d", output_path: Optional[Path] = None
         weekend_analysis, live,
     )
 
+    # v7.3.61（批次 D·目标 3）：阶段级 WoW 回归检测节——per-step 失败率/
+    # 时延周环比 + 确定性回归告警，落盘 stage-weekly-<date>.json。
+    # fail-open：检测故障不影响复盘报告主体。
+    try:
+        from stage_weekly_report import run_and_persist as _stage_report
+        _rep, _md = _stage_report()
+        report_md = report_md.rstrip("\n") + "\n\n---\n\n" + _md + "\n"
+    except Exception as _exc:  # noqa: BLE001
+        report_md = report_md.rstrip("\n") + (
+            f"\n\n---\n\n## 阶段级 WoW 回归检测\n\n- ⚠ 检测故障（fail-open）：{_exc}\n")
+
     # 写入文件
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     output_path = output_path or (MEMORY_DIR / f"retrospective-{today}.md")

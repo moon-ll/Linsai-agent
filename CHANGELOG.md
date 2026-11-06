@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.61 - 2026-11-07 对标批次 D：阶段级 WoW 回归检测（per-step 失败率/时延周环比，目标 3）
+
+> 对标分析批次 D 落地——目标 3 监管智能及效率（对标 Langfuse/LangSmith 类 stage 聚合与 SLO 回归告警）。此前 step_usage 只有总量口径（调用健康），失败率恶化定位不到具体阶段（如 minimax 429 期 23.3% 只见总量）、阶段时延改动（researcher 超时梯度化 v7.3.45）无系统比对。
+
+- **新增 `scripts/stage_weekly_report.py`**（零 LLM 确定性）：双周窗口（本周 [now-7d,now) / 上周 [now-14d,now-7d)）流式聚合 step_usage 月分片（当月+上月，与 retrospective 同口径），per-step（kind:name 标签）产出 {total, failed, failure_rate, elapsed p50}；WoW delta + **两条确定性回归规则**——R1 失败率 ≥+5pp（本周样本 ≥5）、R2 p50 ≥+50%（上周 p50 ≥60s）；窗口样本 <3 的低频阶段不比对（噪声地板防误报）。落盘 `memory/self-optimize/stage-weekly-<date>.json` + markdown 节。
+- **retrospective 接线（fail-open）**：`run_retrospective` 尾部追加「阶段级 WoW 回归检测」节——复盘报告直接可见阶段级回归；检测故障降级为警告行，不影响复盘主体。
+- **CLI**：`--report`（生成+落盘，有回归时 exit 1 供 cron 级感知）/ `--self-check`。
+- **回归**：`test_stage_weekly_report.py` 新增 3 用例 9 断言全绿（R1/R2 触发与平稳不触发、低频不比对+畸形行跳过、落盘+run_retrospective 集成节真实调用）；合成账本注入临时目录 + now 注入固定时钟（无墙钟炸弹）。夹具教训：ts 月份硬编码单月会让"上周"条目落进未来——测试时钟口径必须逐字段对齐。
+- **全量**：`self_test --module` **3768/3768 全绿**（v7.3.60/61 两批新增 31 断言后新基线）。
+- 未改动：monitor 告警阈值、circuit_breaker、step_usage 记账口径。
+
 ## v7.3.60 - 2026-11-07 对标批次 C：评审团辩驳-仲裁子流程（contested 单点仲裁替代全轮重评）
 
 > 对标分析批次 C 落地——目标 2 评审-修改对抗智能化及效率（MAD Meta-Review 实证：辩论收益依赖结构/成本；争议点单点仲裁把"分歧项触发全轮重评"压缩为"一个复核 pass 扫 contested 子集"）。
