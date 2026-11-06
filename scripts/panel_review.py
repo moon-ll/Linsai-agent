@@ -106,6 +106,28 @@ def _emit_task_package(proposal_id: str, prop_dir: Path, panel_dir: Path,
     指引 + 标准收尾命令。幂等：覆盖写（同日重发无害）。
     """
     from skill_loader import skill_path
+    # v7.3.58: 零 LLM 术语扫描并入任务包（历史遗留靶子之外的自动发现层——
+    # chiral/phonon 交接单实证的记号四形/术语漂移多轮漏检缺口）
+    scan_block = ""
+    try:
+        from terminology_scanner import scan_proposal
+        scan = scan_proposal(prop_dir)
+        if scan.get("checked"):
+            s = scan.get("summary", {})
+            lines = []
+            for p in scan.get("cjk_variant_pairs", [])[:6]:
+                lines.append(f"- CJK 候选对: {p['a']}({p['freq_a']}) ↔ {p['b']}({p['freq_b']})"
+                             f" @ {','.join(p['sections_a'][:2])}")
+            for g in scan.get("token_variant_groups", [])[:6]:
+                forms = " / ".join(v["form"] for v in g["variants"])
+                lines.append(f"- 记号组 [{g['group_key']}]: {forms}")
+            if lines:
+                scan_block = (
+                    f"## 程序化术语扫描靶子（terminology_scanner 零 LLM 候选，非结论——"
+                    f"逐条人工/亲审核定真伪，真者入 findings 处置）\n\n" + "\n".join(lines) + "\n\n"
+                )
+    except Exception:
+        scan_block = ""  # 扫描故障不阻塞任务包发射（fail-open）
     pkg = panel_dir / "panel-task-package.md"
     qr = skill_path("quality-review")
     pkg.write_text(
@@ -117,6 +139,7 @@ def _emit_task_package(proposal_id: str, prop_dir: Path, panel_dir: Path,
         f"  按本包与 quality-review skill 契约执行，**评审员 = 你本人**：\n"
         f"  亲自读文、核查、修改、复核，不调用其它 LLM、不外包内置模型。\n\n"
         f"## 核查靶子（历史遗留问题，逐条核对当前文本是否仍存在）\n\n{issue_block}\n\n"
+        f"{scan_block}"
         f"## 课题文件\n"
         f"- 章节：{prop_dir}/04_proposal/sections/ 下 rationale.md / content.md / "
         f"scheme.md / full_review.md / references.md\n"

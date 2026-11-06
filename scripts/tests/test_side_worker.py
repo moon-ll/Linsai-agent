@@ -50,6 +50,12 @@ class SideWorkerTests(TestSuite):
         patch_module_root("lifecycle.side_worker", self.tmp_root)
         import paths
         paths.PROJECT_ROOT = self.tmp_root
+        # v7.3.58: 配置路径显式注入——PARALLEL_CONFIG_PATH 是导入期常量，全量
+        # 套件中其它套件可能先缓存过本模块（paths.PROJECT_ROOT 当时为真实
+        # 根），重导入后常量仍指向真实文件 → 门控测试读到生产配置。显式
+        # 重写为隔离路径，杜绝跨套件模块卫生问题。
+        self.sw.PARALLEL_CONFIG_PATH = \
+            self.tmp_root / "memory" / "config" / "schedules" / "parallel-workers.json"
 
         # file_lock 桩：默认全部走真实实现；ctrl.lock_busy_pids 命中的
         # proposal 锁抛 TimeoutError（模拟主 tick 正在执行该课题）

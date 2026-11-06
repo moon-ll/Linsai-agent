@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.58 - 2026-11-07 同类项目对标首批集成：跨章记号/术语一致性扫描器 + 两处测试修复
+
+> 用户目标"对标 GitHub 同类项目吸收优点，四方向升级"的对标分析（memory/goals/2026-11-07-benchmark-sota-analysis.md）与集成批次总表（A 术语扫描 / B 试点记分卡 / C 辩驳仲裁 / D 阶段周报）本轮落 A 批 + 顺手修 3 例测试失败。
+
+- **对标调研（四方向）**：AI Scientist v2（SakanaAI，评审 agent 自报 ~69% balanced accuracy vs 人类评审）/ Agent Laboratory（AMD，三阶段 human-in-loop）/ ChatEval + MAD 辩论评审（含 Meta-Review 批判：辩论收益依赖角色设计/结构/成本）/ SICA 自进化编码 agent（评估→改自身→重评变体谱系）/ Trinka 类科学写作术语一致性工具 + ConStory 类长文一致性基准。结论：本项目结构上已独立收敛 SOTA 多数机制，真缺口为三个自动发现/度量层。
+- **批次 A：`scripts/terminology_scanner.py`（目标 4 撰写质量 + 目标 2 评审靶子扩展）**——跨章记号/术语一致性扫描器，零 LLM 确定性、报告不改文：① CJK 变体候选对（滑窗 2-5 gram + LCS 比 ≥0.5 + 同前缀/后缀规则 + 共同词缀停用表 + 子串支配坍缩——同词相邻窗假阳性与 X手性 系同族命名过滤）；② 记号变体组（三形态归一同键：I₀/I_0→I_0、I_q⁽⁰⁾/I_q^(0)→I_q(0)，δ 前缀入键分组、大小写敏感、长英文散文词过滤）。**实战验证**：phonon 扫描直接命中专家交接单实证的"零泵浦产额记号四形"（I_0/I₀、δI_q、I_q 组）——该残留类（交接单 20 条中 8 条）从"多轮 critic 漏检"变为自动发现。
+- **panel 任务包接线**：`_emit_task_package` 内联扫描靶子节（"程序化术语扫描靶子（非结论——逐条亲审核定真伪）"），fail-open 扫描故障不阻塞发射；评审靶子从"台账+人工"扩到"台账+程序化扫描"。
+- **两处测试修复（全量套件暴露，均非本轮代码引入）**：① `test_side_worker` 2 例跨套件模块卫生——`PARALLEL_CONFIG_PATH` 为导入期常量，其它套件先缓存本模块时常量指向真实生产配置，门控测试失效；修 = setup 显式注入隔离路径。② `test_criteria_calibration_once` 1 例 v7.3.54 时代预存在缺陷——`calibration_recorded` 旗标在 web handler 响应的 `data` 层（handler 内部以该旗标做 BUG-50 去重闸后透传），测试断言错层级读外层；修 = 取值改 `data` 层（11/11 绿）。生产代码路径正确（case 4 计数断言通过佐证 handler 去重闸工作正常）。
+- **回归**：test_terminology_scanner 新增 6 用例 14 断言全绿（4 类正例检出/滑窗假阳性/词缀同族/记号三形态/散文词过滤/落盘+strict）；test_side_worker 6 用例 ✓；test_criteria_calibration_once 11/11 ✓；panel_review --self-check ✓；test_weekend_io_enhance 18/18 ✓；全量 self_test --module 3705/3705（后台确认）。
+- **对标分析落盘**：memory/goals/2026-11-07-benchmark-sota-analysis.md——四目标 × 现状 × SOTA × 缺口矩阵 + 集成批次总表（A✅ / B 试点记分卡 / C 辩驳仲裁 / D 阶段周报回归检测）。
+
 ## v7.3.57 - 2026-11-07 共享容错 JSON 提取器统一收敛（G2-C 后续批次）+ 周末链 7-job 文档对齐
 
 > 实测驱动：11-07 00:26/00:29 周末输入链 deep_digest 单批 8 篇败 2——LLM 返回围栏 JSON，中文值内含未转义 ASCII 引号（"Expecting ',' delimiter" 落在中文字符串中段），旧 brace 切片无法修复结构性错误。目标判据 G2-C 后续项（v7.3.45 记账"idea_generator ×2 / knowledge_output ×2 同款围栏解析待收敛"）本轮清偿。
