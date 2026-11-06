@@ -50,13 +50,13 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
-from common import file_lock, now_utc  # noqa: E402
+from common import file_lock, now_utc, save_json  # noqa: E402
 from paths import PROJECT_ROOT  # noqa: E402
 
 try:
@@ -150,7 +150,10 @@ def _emit_task_package(proposal_id: str, prop_dir: Path, panel_dir: Path,
         f"## 五步流程（契约全文见 {qr} 第五~七节）\n"
         f"1. **定点核查**：通读 5 章节，靶子逐条判定（引用行号+原文），新发现 ≤5 条\n"
         f"2. **深度修改**：critical/high 必修，直接编辑章节文件；数值/引用类修改\n"
-        f"   必须有据（口径表/检索池/联网核实），禁止凭记忆；拿不准标「待核实」\n"
+        f"   必须有据（口径表/检索池/联网核实），禁止凭记忆；拿不准标「待核实」。\n"
+        f"   对实质不同意的 finding 可走**辩驳-仲裁子流程**（v7.3.60）：\n"
+        f"   --rebuttal-scaffold 生成脚手架 → 填反驳行 → 单点仲裁 → --arbitrate 落账\n"
+        f"   （契约见 skill 七节；仲裁只扫 contested 子集，不触全轮重评）\n"
         f"3. **复核**：以修改后的磁盘文本为准逐条判定\n"
         f"4. **判定**：任一 critical/high 未解决 → 需返工；否则通过\n"
         f"5. **收尾**：运行下方标准收尾命令\n\n"
@@ -1078,6 +1081,137 @@ def _run_panel_impl(proposal_id: str, dry_run: bool = False) -> Dict[str, Any]:
     return result
 
 
+def _open_findings_enumerated(prop_state: Dict[str, Any]) -> List[Tuple[int, Dict[str, Any]]]:
+    """未解决 findings 的 1-based 枚举（与 adopt_engine/任务包靶子同序）。
+
+    v7.3.60 批次 C 抽取为公共 helper：辩驳-仲裁的条目号必须与核销/清账
+    同一序，否则裁决会记错账。
+    """
+    out: List[Tuple[int, Dict[str, Any]]] = []
+    idx = 0
+    for e in (prop_state.get("open_critical_issues") or []):
+        if not (isinstance(e, dict) and e.get("round_resolved") is None and not e.get("stale")):
+            continue
+        idx += 1
+        out.append((idx, e))
+    return out
+
+
+def rebuttal_scaffold(proposal_id: str) -> Dict[str, Any]:
+    """批次 C（v7.3.60）：生成辩驳书脚手架——writer 对 contested 子集逐条
+    填结构化反驳（条目号预填，与台账枚举同序）。零 LLM、不改台账。
+
+    用法：writer 深度修改阶段若对某 finding 不同意，不硬修也不裸退回，
+    而是填 06_panel/panel-rebuttal.md 的反驳行 → 仲裁单点复核
+    （--arbitrate）→ 裁决落账。替代"争议项触发全轮重评"的旧路径。
+    """
+    prop_dir = _proposal_dir(proposal_id)
+    if not prop_dir:
+        return {"success": False, "error": f"课题目录不存在: {proposal_id}"}
+    lc_path = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
+    data = json.loads(lc_path.read_text(encoding="utf-8"))
+    p = data.get("proposals", {}).get(proposal_id)
+    if not p:
+        return {"success": False, "error": "课题未注册"}
+    findings = _open_findings_enumerated(p)
+    rows = "\n".join(
+        f"| L{i} | {str(e.get('description', '') or e.get('issue', ''))[:60]} | "
+        f"（反驳主张） | （依据：口径表/检索池/正文行号） | （建议处置） |"
+        for i, e in findings
+    )
+    if not rows:
+        rows = "（当前无未解决 findings——无需辩驳）"
+    out = prop_dir / PANEL_DIRNAME / "panel-rebuttal.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        f"# 评审团辩驳书（writer → 仲裁，v7.3.60 批次 C）\n\n"
+        f"- 课题：{proposal_id}\n"
+        f"- 生成：{now_utc()}（脚手架，条目号与台账枚举同序）\n\n"
+        f"## 填写纪律（quality-review skill 七节·辩驳-仲裁）\n"
+        f"- 只对**实质不同意**的条目填行：反驳主张一句话 + 依据（口径表/"
+        f"检索池/正文行号，禁止凭记忆）+ 建议处置\n"
+        f"- 不填行的条目 = 默认接受 finding（按原建议修复）\n"
+        f"- 仲裁单点复核仅扫本表 contested 子集，不触全轮重评\n\n"
+        f"| 条目号 | finding 摘要 | 反驳主张 | 依据 | 建议处置 |\n"
+        f"|---|---|---|---|---|\n"
+        f"{rows}\n",
+        encoding="utf-8")
+    return {"success": True, "path": str(out), "open_findings": len(findings)}
+
+
+_RULING_ROW_RX = re.compile(
+    r"^\|\s*(?:\*\*)?([LC]\d+)(?:\*\*)?[^|]*\|\s*"
+    r"(uphold_finding|uphold_rebuttal|partial)\s*\|\s*([^|]*)\s*\|",
+    re.MULTILINE | re.IGNORECASE,
+)
+
+
+def apply_arbitration(proposal_id: str) -> Dict[str, Any]:
+    """批次 C（v7.3.60）：解析 panel-arbitration.md 裁决表并落账。
+
+    裁决语义：
+      - uphold_finding：维持 finding（writer 须修复）——条目保持 open，附注
+      - uphold_rebuttal：反驳成立，finding 撤销——条目清账
+        （resolved_by=panel-arbitration-<date>，与引擎亲审清账同口径）
+      - partial：部分成立——条目保持 open，附注仲裁理由供 writer 收窄
+    fail-open：文件缺失/无裁决行 → 不动台账，返回说明。
+    """
+    prop_dir = _proposal_dir(proposal_id)
+    if not prop_dir:
+        return {"success": False, "error": f"课题目录不存在: {proposal_id}"}
+    arb_file = prop_dir / PANEL_DIRNAME / "panel-arbitration.md"
+    if not arb_file.exists():
+        return {"success": False, "error": "无 panel-arbitration.md（仲裁未发生）"}
+    text = arb_file.read_text(encoding="utf-8", errors="ignore")
+    rulings: Dict[int, Tuple[str, str]] = {}
+    unknown: List[str] = []
+    for m in _RULING_ROW_RX.finditer(text):
+        rid_raw = m.group(1).upper()
+        verdict = m.group(2).lower()
+        reason = m.group(3).strip()[:150]
+        if not rid_raw.startswith("L"):
+            unknown.append(rid_raw)
+            continue
+        try:
+            n = int(rid_raw[1:])
+        except ValueError:
+            unknown.append(rid_raw)
+            continue
+        rulings[n] = (verdict, reason)
+    if not rulings:
+        return {"success": False, "error": "裁决表无可解析行（| L<n> | verdict | reason |）"}
+    tag = f"panel-arbitration-{now_utc()[:10].replace('-', '')}"
+    lc_path = PROJECT_ROOT / "research_proposals" / "_lifecycle.json"
+    withdrawn = held = 0
+    with file_lock("lifecycle"):
+        data = json.loads(lc_path.read_text(encoding="utf-8"))
+        p = data.get("proposals", {}).get(proposal_id)
+        if not p:
+            return {"success": False, "error": "课题未注册"}
+        rounds = p.get("optimization_rounds", 0)
+        findings = _open_findings_enumerated(p)
+        by_idx = {i: e for i, e in findings}
+        for n, (verdict, reason) in rulings.items():
+            e = by_idx.get(n)
+            if e is None:
+                unknown.append(f"L{n}")
+                continue
+            if verdict == "uphold_rebuttal":
+                e["round_resolved"] = rounds
+                e["resolved_by"] = tag
+                e["resolved_note"] = f"辩驳仲裁维持反驳：{reason}"[:180]
+                withdrawn += 1
+            else:  # uphold_finding / partial
+                e["arbitration_note"] = (
+                    f"{verdict}：{reason}"[:180])
+                held += 1
+        data["updated_at"] = now_utc()
+        save_json(lc_path, data)
+    return {"success": True, "rulings": len(rulings),
+            "withdrawn": withdrawn, "held": held,
+            "unknown_ids": unknown, "tag": tag}
+
+
 def adopt_engine_result(proposal_id: str, settle_all: bool = False) -> Dict[str, Any]:
     """v7.2.97: 引擎亲审标准收尾——解析 verify 核销表清账 + 状态机流转。
 
@@ -1387,6 +1521,11 @@ def main() -> None:
     parser.add_argument("--adopt-engine", metavar="PID", dest="adopt_engine",
                         help="v7.2.97 引擎亲审标准收尾：解析 verify 核销表清账 → "
                              "锚集守卫 → optimizing 课题晋级 pending_review + 否决窗口")
+    parser.add_argument("--rebuttal-scaffold", metavar="PID",
+                        help="v7.3.60 批次 C：生成辩驳书脚手架（writer 填 contested 子集反驳行）")
+    parser.add_argument("--arbitrate", metavar="PID",
+                        help="v7.3.60 批次 C：解析 panel-arbitration.md 裁决表并落账"
+                             "（uphold_rebuttal 撤销清账 / uphold_finding·partial 保持 open 附注）")
     parser.add_argument("--settle-all", action="store_true",
                         help="v7.2.97 配合 --adopt-engine：全部未解决条目一律清账"
                              "（靶子清单归并过账本条目时的人工兜底）")
@@ -1398,6 +1537,15 @@ def main() -> None:
         return
     if args.adopt_engine:
         r = adopt_engine_result(args.adopt_engine, settle_all=args.settle_all)
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return
+    # v7.3.60 批次 C：辩驳-仲裁子流程（writer 争议点结构化反驳 + 单点仲裁落账）
+    if args.rebuttal_scaffold:
+        r = rebuttal_scaffold(args.rebuttal_scaffold)
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return
+    if args.arbitrate:
+        r = apply_arbitration(args.arbitrate)
         print(json.dumps(r, ensure_ascii=False, indent=1))
         return
     if args.auto_adopt_scan:

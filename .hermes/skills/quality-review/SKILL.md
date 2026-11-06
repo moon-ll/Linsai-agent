@@ -149,8 +149,26 @@ panel_review.py 只做流程编排；三角色职责与本节 findings 输出契
    风险（评委放过自己的手笔）；降级链（kimi/claude/glm）天然异源于
    主模型，同源不可避免时以结构化契约 + 锚点纪律抑制。
 
-**verify 收尾判定**（panel-verify-report.md，critic 执行）：
+**辩驳-仲裁子流程（v7.3.60 批次 C，对标 MAD 争议点单点仲裁）**：
 
+1. writer 深度修改阶段对**实质不同意**的 finding，不硬修也不裸退回——产出
+   `06_panel/panel-rebuttal.md` 结构化反驳行（脚手架 `panel_review.py
+   --rebuttal-scaffold PID` 生成，条目号与台账枚举同序）：反驳主张 + 依据
+   （口径表/检索池/正文行号，禁止凭记忆）+ 建议处置；**未填行 = 默认接受
+   finding**（按原建议修复）。
+2. 仲裁 = 对 contested 子集的**单点复核**（不触全轮重评）：逐条裁决
+   uphold_finding（维持，writer 必修）/ uphold_rebuttal（反驳成立，finding
+   撤销）/ partial（部分成立，按仲裁理由收窄），落
+   `06_panel/panel-arbitration.md` 裁决表 `| 条目号 | 裁决 | 理由 |`。
+3. 落账：`panel_review.py --arbitrate PID`——uphold_rebuttal 与引擎亲审
+   清账同口径（resolved_by=panel-arbitration-<date>）；uphold_finding /
+   partial 保持 open 附仲裁注。verify 核销表对仲裁条目按裁决结果判定
+   （uphold_rebuttal 视同豁免口径，不阻断晋级）。
+4. 效率纪律：仲裁只扫 contested 子集、全程 ≤1 个复核 pass；辩驳率异常高
+   （>50% findings 被争议）视为 writer-critic 锚点失配信号，转判据校准
+   账本核查，不得以连续辩驳替代修复。
+
+**verify 收尾判定**（panel-verify-report.md，critic 执行）：
 1. 对照问题清单 + 修改报告，以修改后的磁盘文本为准逐条核销——核销表
    每条一行：`| <条目号> | <critical|high|medium|low> | 已解决/部分/未解决 | 文本证据 |`
    （条目号：历史问题 `L<序号>`、新发现聚合条目 `C<序号>`，级别沿用

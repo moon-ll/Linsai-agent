@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.60 - 2026-11-07 对标批次 C：评审团辩驳-仲裁子流程（contested 单点仲裁替代全轮重评）
+
+> 对标分析批次 C 落地——目标 2 评审-修改对抗智能化及效率（MAD Meta-Review 实证：辩论收益依赖结构/成本；争议点单点仲裁把"分歧项触发全轮重评"压缩为"一个复核 pass 扫 contested 子集"）。
+
+- **子流程契约（quality-review skill 七节增补）**：writer 对**实质不同意**的 finding 不硬修不裸退回——`--rebuttal-scaffold` 生成辩驳书脚手架（条目号与台账枚举同序预填），writer 填反驳行（主张+依据（口径表/检索池/正文行号，禁止凭记忆）+建议处置），**未填行 = 默认接受 finding**；仲裁 = contested 子集单点复核，逐条裁决 uphold_finding（维持必修）/ uphold_rebuttal（反驳成立撤销）/ partial（按理由收窄），落 `panel-arbitration.md` 裁决表；效率纪律——仲裁全程 ≤1 复核 pass，辩驳率 >50% 视为锚点失配信号转校准账本核查，不得以连续辩驳替代修复。
+- **panel_review.py 三件套**：`_open_findings_enumerated` 公共枚举 helper（与 adopt_engine/任务包同序，裁决不错账）；`rebuttal_scaffold()`（零 LLM 脚手架，空 findings 给"无需辩驳"提示）；`apply_arbitration()`（裁决表解析 `_RULING_ROW_RX` 宽容形态支持 **加粗条目号**，同条目重复裁决 last-wins；落账 uphold_rebuttal 与引擎亲审清账同口径 resolved_by=panel-arbitration-<date>，uphold_finding/partial 保持 open 附仲裁注；越界条目号报 unknown_ids；无文件/无可解析行 fail-open 不动台账）。
+- **CLI**：`--rebuttal-scaffold PID` / `--arbitrate PID`；任务包五步流程增补子流程指引。
+- **回归**：`test_panel_rebuttal_arbitration.py` 新增 5 用例 22 断言全绿（脚手架同序对齐/空表/三裁决落账/**加粗行**+无条目号行+越界 id/fail-open 双路径/枚举同序性）。
+
 ## v7.3.59 - 2026-11-07 对标批次 B：试点变体记分卡（SICA 变体谱系，自进化晋升决策量化）
 
 > 对标分析（memory/goals/2026-11-07-benchmark-sota-analysis.md）批次 B 落地——目标 1 自进化智能化：试点机制此前只有状态机（pending→piloting→adopted/rolled_back），晋升/回退决策无量化依据；对标 SICA 的"评估→改自身→重评"变体谱系，补记分卡层。
