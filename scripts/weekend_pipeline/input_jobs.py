@@ -62,39 +62,20 @@ def _llm_json(system: str, user: str, timeout: int = 120, prefer: str = "weekend
         if _log:
             _log.warning(f"LLM 调用失败: {meta.get('error', 'unknown')}")
         return None
-    try:
-        # v6.10.9: 先剥"开头围栏无闭合"形态——截断响应可能只剩 ```json
-        # 开头（尾部 ``` 被截掉），v6.10.1 的闭合围栏正则匹配不到，导致
-        # json.loads 直接吃 ```json 前缀必败（实测 09-13 06:24）。
-        stripped = re.sub(r"^\s*```(?:json)?\s*\n?", "", text.strip())
-        m = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", stripped)
-        json_str = m.group(1) if m else stripped
-        return json.loads(json_str)
-    except Exception as e:
-        # v6.10.1: 健壮降级提取——实测 r1/r2 深读各 5/10 篇败于
-        # "Expecting value: line 1 column 1"：LLM 在 JSON 外带前言/
-        # 尾注（"以下是分析结果：…"）或返回空。旧解析对这类输出直接
-        # 失败且不留原始响应，无法诊断。降级链：围栏 → 首尾大括号
-        # 子串 → 记录原始片段（前 200 字符）供定位。
-        try:
-            start = stripped.find("{")
-            end = stripped.rfind("}")
-            if start >= 0 and end > start:
-                return json.loads(stripped[start:end + 1])
-            if _log:
-                # v6.10.9: 有 { 无闭合 } → 截断特征，明确报因
-                _log.warning(
-                    f"解析 LLM 输出失败（响应疑似截断，max_tokens 已于 "
-                    f"v6.10.9 放宽）；原始响应前200字符: {repr(text[:200])}"
-                )
-                return None
-        except Exception:
-            pass
-        if _log:
-            _log.warning(
-                f"解析 LLM 输出失败: {e}；原始响应前200字符: {repr(text[:200])}"
-            )
-        return None
+    # v7.3.57: 共享容错提取器统一收敛（llm_json_lib）——围栏剥离/字符串态
+    # 平衡扫描/CJK 内引号修复链，取代本地 v6.10.1/v6.10.9 降级实现。
+    # 实测背景：11-07 00:26/00:29 deep_digest 单批 8 败 2，中文值内含未转义
+    # ASCII 引号（"Expecting ',' delimiter" 落在中文字符串中段），旧 brace
+    # 切片无法修复结构性错误，共享提取器的修复通道确定性覆盖该失败类。
+    from llm_json_lib import extract_json
+    value, reason = extract_json(text)
+    if value is not None:
+        return value
+    if _log:
+        _log.warning(
+            f"解析 LLM 输出失败（{reason}）；原始响应前200字符: {repr(text[:200])}"
+        )
+    return None
 
 
 def _tokenize(text: str) -> set:

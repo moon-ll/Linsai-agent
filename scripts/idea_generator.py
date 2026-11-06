@@ -393,20 +393,14 @@ def generate_research_ideas(materials: Dict[str, Any], gaps: List[Dict[str, Any]
         _log_warn(f"LLM 生成设想失败: {meta.get('error', 'unknown')}")
         return []
 
-    # 提取 JSON
-    try:
-        # 优先匹配 ```json ... ```
-        m = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", text)
-        if m:
-            json_str = m.group(1)
-        else:
-            json_str = text
-        ideas = json.loads(json_str)
-        if not isinstance(ideas, list):
-            ideas = [ideas]
-    except Exception as e:
-        _log_warn(f"解析 LLM 输出失败: {e}")
+    # 提取 JSON——v7.3.57: 共享容错提取器（llm_json_lib）统一收敛，取代
+    # 此前仅围栏正则无降级通道的实现（G2-C 后续批次债务清偿）
+    from llm_json_lib import extract_json
+    value, reason = extract_json(text)
+    if value is None:
+        _log_warn(f"解析 LLM 输出失败: {reason}")
         return []
+    ideas = value if isinstance(value, list) else [value]
 
     # 清洗和补充元信息
     cleaned = []

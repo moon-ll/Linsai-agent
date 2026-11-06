@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.57 - 2026-11-07 共享容错 JSON 提取器统一收敛（G2-C 后续批次）+ 周末链 7-job 文档对齐
+
+> 实测驱动：11-07 00:26/00:29 周末输入链 deep_digest 单批 8 篇败 2——LLM 返回围栏 JSON，中文值内含未转义 ASCII 引号（"Expecting ',' delimiter" 落在中文字符串中段），旧 brace 切片无法修复结构性错误。目标判据 G2-C 后续项（v7.3.45 记账"idea_generator ×2 / knowledge_output ×2 同款围栏解析待收敛"）本轮清偿。
+
+- **新增 `scripts/llm_json_lib.py`**（共享容错提取器，零依赖、零 LLM）：提取链 ① `<think>` 块剥离 → ② 围栏正则（含开头围栏无闭合截断形态）→ ③ **字符串态感知平衡扫描**取首个完整顶层 `{…}`/`[…]`（与旧"首 { 到末 }"切片的关键差异：尾注含 `}` 时旧切片必败，本扫描按栈深度精确闭合）→ ④ json.loads 直解 → ⑤ 修复通道（尾逗号删除 + **CJK 邻接内引号转义**：闭引号判定=后继非空字符 ∈ 结构字符集或下一开引号，否则视为值内引号补 `\` 转义）。内容完整性纪律：修复只动 JSON 结构字符，字符串内容零篡改（测试断言逐字一致）。
+- **四消费点统一接线**：`weekend_pipeline/input_jobs._llm_json`（取代本地 v6.10.1/v6.10.9 降级实现，保留日志形态）/ `idea_generator`（此前仅围栏正则无降级通道）/ `knowledge_output` ×2（同）。`weekend_pipeline/reflection_jobs` 无 LLM JSON 解析点不涉及。
+- **回归**：`test_llm_json_lib.py` 新增 11 用例 14 断言全绿（含今晚实测失败类确定性复现修复 + 内容完整性 + 尾注含 `}` 平衡扫描 + 截断/垃圾给因不抛）；既有回归全绿：test_idea_review 66/66、test_weekend_input_rounds 40/40、test_weekend_crossweek_perjob 40/40、test_weekend_io_enhance 18/18。
+- **AGENTS.md 周末链文档对齐（架构协调性）**：input 阶段 6 job → 7 job 描述更新（v6.9.98 deep_digest 取代旧 summarize 浅摘要、v6.10.0 methods_settle 方法学沉淀、孤儿直挂 supplementary），并注明簇成员字段 `member_source_ids` 与 `DEPRECATED_INPUT_JOBS` 含 `input_summarize_new_papers`——消除文档与 weekend_pipeline/constants.py 实装的漂移。
+- **判据文件更正**：attosecond 手册 r2 复评 0.71/L2 vs 补评 0.89/L3 的落差实证定性为**衍生文档滞后**（scheme r2 改版后手册五处未同步，critic-round-2-method_manual 逐处实测），非评分锚偏；quota_review_1109 判据①预检口径更正（簇成员字段为 `member_source_ids`，当周新簇 21 ≥10 可能达标，11-09 到期以实数为准）。
+- 未改动：rubric/评分阈值/调度判据/周末链 job 模板（仅文档与解析层）。
+
 ## v7.3.56 - 2026-11-07 moire 评审团深度修改引擎亲审轮：4 critical 全核销 + 手册门拦截晋级（预期）
 
 - **定点核查（v7.2.97 任务包契约，ZCode 会话亲审）**：任务包 4 条 critical 靶子逐条对当前磁盘文本核实——**全部已解决**（修复由 r1 writer 链与 v7.3.45 批次完成于 11-05/06 提交，台账未随清理，本轮为清账轮）：① self_conflict→rationale L113-115 已改强度分档表述（典型档 12.5–50 倍成立 / 上端 4.3 倍判不可达），旧冲突句全稿 0 命中；② citation_integrity→Molinero [6] 现文"数值模拟谱 + 尚无对应的实验测量"；③ I_c 上端→全稿统一 2.3×10¹¹ 且新增消歧行（包络上端 ≠ Floquet 调控档上限 2×10¹¹，"不得互相替代"）；④ 1.3 μm 三端点→正文/canonical 双侧统一 3.7×10¹⁰/4.3×10¹¹/1.2×10¹²，评审员独立复算 (3/1.3)²=5.325 全档吻合。本轮**零修改**（正文评前=评后哈希一致，五文件哈希存证入 findings/verify）。

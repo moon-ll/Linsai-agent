@@ -214,12 +214,12 @@ def extract_from_archived_proposal(proposal_id: str, prop_dir: Path, dry_run: bo
     if not ok:
         return {"success": False, "error": meta.get("error", "LLM 调用失败")}
 
-    try:
-        m = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", text)
-        json_str = m.group(1) if m else text
-        extracted = json.loads(json_str)
-    except Exception as e:
-        return {"success": False, "error": f"解析失败: {e}", "raw": text[:500]}
+    # v7.3.57: 共享容错提取器（llm_json_lib）统一收敛——围栏/平衡扫描/
+    # CJK 内引号修复链，取代此前仅围栏正则无降级通道的实现
+    from llm_json_lib import extract_json
+    extracted, reason = extract_json(text)
+    if extracted is None:
+        return {"success": False, "error": f"解析失败: {reason}", "raw": text[:500]}
 
     results = {"concepts": [], "methods": [], "people": [], "papers": []}
     source_meta = {"title": proposal_id, "source_type": "archived_proposal"}
@@ -366,12 +366,12 @@ def process_daily_sources(dry_run: bool = False, days: int = 7) -> Dict[str, Any
     if not ok:
         return {"success": False, "error": meta.get("error", "LLM 调用失败")}
 
-    try:
-        m = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", text)
-        json_str = m.group(1) if m else text
-        extracted = json.loads(json_str)
-    except Exception as e:
-        return {"success": False, "error": f"解析失败: {e}", "raw": text[:500]}
+    # v7.3.57: 共享容错提取器（llm_json_lib）统一收敛——围栏/平衡扫描/
+    # CJK 内引号修复链，取代此前仅围栏正则无降级通道的实现
+    from llm_json_lib import extract_json
+    extracted, reason = extract_json(text)
+    if extracted is None:
+        return {"success": False, "error": f"解析失败: {reason}", "raw": text[:500]}
 
     results = {"concepts": [], "methods": [], "people": [], "papers": []}
     skipped_invalid = 0
