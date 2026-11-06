@@ -1,5 +1,19 @@
 # 变更记录
 
+## v7.3.51 - 2026-11-06 round-7 剩余六项非文风项修复 + 单次复评 + 专家交接单（硬停机）
+
+- **A1｜chiral 对称性先行约束落点**：`scheme` §3 增「对称性先行分析」段（以 α-石英 P3₂21 与 Bi₂Se₃ 空间群枚举 χ–m 允许不变项，给最低阶次与允许符号组合；只约束形式与阶次、不约束幅值；判定形式为逐阶对照表：群论不允许的偏振组合按未识别通道计入闭合残差，允许而实测缺失按灵敏度预审未通过）；`content` L65 连带句改为「对称性只约束形式与阶次、不约束幅值，幅值由四判据给出，落地形式见方案第 3 节」。
+- **A2｜Bi₂Se₃ 角色统一**：`content` L9「非手性参照与 Berry 相载体两重角色」→「不含结构手性，与 Si、MgO 一同承担非手性对照角色」，与 scheme（仅作非手性基线）及 full_review 表述一致。
+- **A3｜phonon α-石英模记法标准化**：`rationale` L31 与 `full_review` L66–L67 的 A₁g/A₁b → A₁（207.8 cm⁻¹，SiO₄ 四面体旋转）/A₁（464.8 cm⁻¹，桥氧呼吸），与 chiral scheme 既有写法对齐；`reading-notes` 对应条目同步。
+- **A4｜phonon content 范围一致**：L37「三条判据在 ZnO 与 1T-TaS₂ 上交叉施用」→ 补 MoS₂。
+- **A5｜phonon scheme 谓语补全**：L209「这一关系在谐波域尚无实验检验的观测对象」→「这条标定关系在谐波域此前没有任何可供实验检验的观测量」。
+- **A6｜chiral 厚度判据指针**：`content` L27 补「量化判定形式（R_t 归一化与四步判定流程）见研究方案第 3 节，本节不重复式子」。
+- **critical 1｜chiral content「三判据」笔误**：L65 自撰「幅值仍由三判据给出」与全稿四判据互斥，首评即 critical；改「四判据」后二次复评 0.81 / **0C / 3H**，按裁决停机。
+- **critical 2｜phonon 跨章近逐字重复**：`full_review` 首评 critical（content L19/L47/L51/L63 与 scheme 近逐字 38 对/1019 字）；按「指代式」去重（观测定义、偏差定义两处、双准入判据、四组消融均改为指向方案 §3.2/§5.2/§5.5/§6）；二次复评仍判 1C（content L31/L61/L63 ↔ scheme L79/L179/L173，0.98/0.89 两对），按裁决**不再修、不再评**，如实进交接单。
+- **round-7 复评（各章一次，报告头带 sha256 存证）**：chiral content 0.81/0C/3H（首评 0.80/1C/3H 留 `.run1.md`）、chiral scheme 0.75/0C/4H、phonon rationale 0.84/0C/1H、phonon content 0.83/0C/3H（评于去重前版本）、phonon scheme 0.80/0C/2H（首跑 1600s 超时未落盘，2400s 重跑）、phonon full_review 0.78/1C/3H（首评留 `.run1.md`）。
+- **交接单**：`专家交接单-round7-20261106.md`（10 章分数/C/H/报告路径/哈希一致性、科学三维与表达分列、已知不改清单、状态声明、边界声明）。
+- **边界**：rubric、阈值、标准数值、台账 18 条 open 未动。
+
 ## v7.3.50 - 2026-11-06 round-6 六项硬伤修复 + 两条 1C 定向复核 + handover
 
 - **A｜两条 1C 定向复核（非重跑整章）**：向 `critic-round-5-full_review.md`（chiral）与 `critic-round-5-content.md`（phonon）各追加「定向复核」节，写明被核问题原文、当前位置与现文、grep/行号判定依据、`resolved_by` 路径；两处均判 `resolved`，并由两册 scheme 的 round-5 重评（0C）交叉印证。
