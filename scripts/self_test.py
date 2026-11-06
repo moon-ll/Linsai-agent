@@ -91,19 +91,24 @@ def _run_selected(filters: List[str]) -> List[TestSuite]:
             except Exception as e:
                 print(f"⚠ 无法加载 {mod_name}: {e}")
                 continue
-            for attr_name in dir(mod):
-                attr = getattr(mod, attr_name)
+            # v7.3.52（BUG-48）：iter_suite_factories 同时产出 TestSuite
+            # 子类与 unittest.TestCase 子类——后者此前永不被收集，断言数
+            # 恒 0 而报告显示全绿（生产实证：BUG-46/47 回归测试写成
+            # unittest.TestCase，--module 报 3620/3620 全绿但单跑 5 失败
+            # + 2 错误）。
+            from test_runner import execute_suite, iter_suite_factories, UnittestSuiteAdapter
+            for attr_name, attr in iter_suite_factories(mod, mod_name):
                 try:
-                    if (isinstance(attr, type) and issubclass(attr, TestSuite)
-                            and attr is not TestSuite):
+                    if issubclass(attr, TestSuite):
                         # v6.9.65（R3）：迁移到 execute_suite 调度——旧裸调
                         # （setup/run/teardown 无保护）在套件中途崩溃时
                         # teardown 被跳过 + 失败不计数，"--module 全绿"存在
                         # 假阳性面（12h 健康检查 R3；v6.9.56 的同类修复只
                         # 覆盖了全量路径）。execute_suite 统一提供 teardown
                         # finally 保护与失败计数。
-                        from test_runner import execute_suite
                         execute_suite(attr(), attr_name, suites)
+                    else:
+                        execute_suite(UnittestSuiteAdapter(attr), attr_name, suites)
                 except Exception as e:
                     print(f"⚠ 运行 {attr_name} 失败: {e}")
 
@@ -166,20 +171,21 @@ def run_tests(filters: Optional[List[str]] = None, web_ci: bool = False) -> Dict
             except Exception as e:  # noqa: BLE001 —— 隐式吞掉会让 14+ 套件永远不跑（v7.2.25）
                 print(f"⚠ 加载测试模块 {mod_name} 失败: {type(e).__name__}: {str(e)[:200]}")
                 continue
-            for attr_name in dir(mod):
-                attr = getattr(mod, attr_name)
+            # v7.3.52（BUG-48）：iter_suite_factories 同时产出 TestSuite
+            # 子类与 unittest.TestCase 子类（后者此前永不被收集）。
+            from test_runner import execute_suite, iter_suite_factories, UnittestSuiteAdapter
+            for attr_name, attr in iter_suite_factories(mod, mod_name):
                 try:
-                    if (isinstance(attr, type) and issubclass(attr, TestSuite)
-                            and attr is not TestSuite
-                            and attr.__module__ == mod_name):
+                    if issubclass(attr, TestSuite):
                         # v6.9.54：复用 execute_suite（teardown finally 保护 +
                         # 崩溃套件计入失败 + 套件间模块卫生；__module__ 过滤
                         # 防止 from-import 的套件类被重复执行）。此前这里是一
                         # 份复制调度且 except Exception: pass——WebApiSuite 因
                         # /api/heartbeat 超时崩溃后被静默吞掉：子进程泄漏 +
                         # 断言从未计数。
-                        from test_runner import execute_suite
                         execute_suite(attr(), attr_name, suites)
+                    else:
+                        execute_suite(UnittestSuiteAdapter(attr), attr_name, suites)
                 except Exception as e:
                     print(f"⚠ 实例化 {attr_name} 失败: {e}")
 

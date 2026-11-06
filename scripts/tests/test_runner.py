@@ -14,6 +14,7 @@ import os
 import sys
 import time
 import traceback
+import unittest
 from pathlib import Path
 from typing import List, Dict, Optional
 
@@ -88,6 +89,110 @@ class TestSuite:
 
     def summary(self) -> Dict:
         """返回套件统计"""
+        passed = sum(1 for r in self.results if r.passed)
+        total = len(self.results)
+        return {
+            "name": self.name,
+            "passed": passed,
+            "failed": total - passed,
+            "total": total,
+            "duration": round(self.duration, 3),
+            "results": self.results,
+        }
+
+
+class _CollectingResult(unittest.TestResult):
+    """unittest 结果收集器——逐用例记录成败（标准库 TestResult 子类）。
+
+    必须是 `unittest.TestResult` 的真子类：`TestSuite.run` 会读
+    `result.shouldStop` **属性**（不是方法），自建委托实现会把
+    `shouldStop` 变成绑定方法（恒真）→ 第一个用例后即 break → 0 断言。
+    """
+
+    def __init__(self):
+        super().__init__()
+        self.outcomes = []  # [(case_id, passed, msg)]
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        self.outcomes.append((self._case_id(test), True, ""))
+
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        self.outcomes.append((self._case_id(test), False, self._fmt(err)))
+
+    def addError(self, test, err):
+        super().addError(test, err)
+        self.outcomes.append((self._case_id(test), False, self._fmt(err)))
+
+    def addSkip(self, test, reason):
+        super().addSkip(test, reason)
+        self.outcomes.append((self._case_id(test), True, f"跳过：{reason}"))
+
+    def addExpectedFailure(self, test, err):
+        super().addExpectedFailure(test, err)
+        self.outcomes.append((self._case_id(test), True, "预期失败"))
+
+    def addUnexpectedSuccess(self, test):
+        super().addUnexpectedSuccess(test)
+        self.outcomes.append((self._case_id(test), False, "意外通过"))
+
+    @staticmethod
+    def _case_id(test) -> str:
+        return f"{type(test).__name__}.{test._testMethodName}"
+
+    @staticmethod
+    def _fmt(err) -> str:
+        import traceback as _tb
+        exc_type, exc, tb = err
+        return "".join(_tb.format_exception(exc_type, exc, tb)).strip()
+
+
+class UnittestSuiteAdapter:
+    """把标准库 `unittest.TestCase` 子类适配为本框架的套件接口。
+
+    v7.3.52（BUG-48）：回归框架只识别 `TestSuite` 子类，而
+    `unittest.TestCase` 与 `TestSuite` 无继承关系（两者都直接继承
+    `object`）→ 以 `unittest.TestCase` 写的测试文件**永不被收集**，
+    断言数恒为 0，却因"未收集即未失败"而显示全绿。
+
+    生产实证：BUG-46 / BUG-47 的回归测试写成 `unittest.TestCase`，
+    `self_test --module` 报 3620/3620 全绿，但这两个套件单独跑是
+    5 失败 + 2 错误——即"声称已测实则未测"。
+
+    本适配器用标准库 `unittest.TestLoader` 跑真实用例，把每个用例
+    的成败折算成本框架的 `TestResult`，从而让 unittest 风格测试
+    进入统一计数与报告。失败用例同样计入 failed，不会被静默吞掉。
+    """
+
+    def __init__(self, test_case_cls):
+        self._cls = test_case_cls
+        self.name = test_case_cls.__name__
+        self.results: List[TestResult] = []
+        self.errors: List[str] = []
+        self.duration: float = 0.0
+
+    def setup(self):
+        """unittest 用例自带 setUp，适配层无需额外初始化。"""
+        pass
+
+    def teardown(self):
+        """unittest 用例自带 tearDown，适配层无需额外清理。"""
+        pass
+
+    def run_tests(self) -> None:
+        """用标准库 TestLoader 跑该类的全部用例并折算结果。"""
+        import unittest as _unittest
+
+        loader = _unittest.TestLoader()
+        suite = loader.loadTestsFromTestCase(self._cls)
+        collector = _CollectingResult()
+        suite.run(collector)
+        for case_id, passed, msg in collector.outcomes:
+            self.results.append(TestResult(case_id, passed, 0.0, msg))
+
+    def summary(self) -> Dict:
+        """返回套件统计（与 TestSuite 同形）。"""
         passed = sum(1 for r in self.results if r.passed)
         total = len(self.results)
         return {
@@ -389,6 +494,33 @@ def execute_suite(instance: "TestSuite", name: str, suites: list) -> None:
             sys.modules.pop(mod_name, None)
 
 
+def iter_suite_factories(mod, mod_name: str):
+    """产出该测试模块中应运行的套件实例（生成器）。
+
+    v7.3.52（BUG-48）：此前只识别 `TestSuite` 子类，`unittest.TestCase`
+    子类（与 TestSuite 无继承关系）永不被收集 → 断言数恒 0 而报告显示
+    全绿。本函数同时产出两类：
+
+    1. `TestSuite` 子类 → 原生实例；
+    2. `unittest.TestCase` 子类 → `UnittestSuiteAdapter` 包装实例。
+
+    `__module__` 过滤保留（v6.9.54）：from 别的测试文件 import 进来的
+    套件类会被重复执行（叠加模块卫生弹出后 setup 假设失效）。
+    """
+    import unittest as _unittest
+
+    for attr_name in dir(mod):
+        attr = getattr(mod, attr_name)
+        if not isinstance(attr, type):
+            continue
+        if getattr(attr, "__module__", None) != mod_name:
+            continue
+        if issubclass(attr, TestSuite) and attr is not TestSuite:
+            yield attr_name, attr
+        elif issubclass(attr, _unittest.TestCase) and attr is not _unittest.TestCase:
+            yield attr_name, attr
+
+
 def run_all() -> int:
     """发现并运行所有测试套件，返回退出码（0=全过）"""
     import importlib
@@ -404,17 +536,13 @@ def run_all() -> int:
             print(f"⚠ 加载测试模块 {mod_name} 失败: {e}")
             continue
 
-        for attr_name in dir(mod):
-            attr = getattr(mod, attr_name)
+        for attr_name, attr in iter_suite_factories(mod, mod_name):
             try:
-                # v6.9.54：__module__ 过滤——from 别的测试文件 import 进来的
-                # 套件类会被重复执行（在本文件和来源文件各跑一次），叠加
-                # 模块卫生弹出后第二次运行的 setup 假设失效。只运行本文件
-                # 定义的类。
-                if (isinstance(attr, type) and issubclass(attr, TestSuite)
-                        and attr is not TestSuite
-                        and attr.__module__ == mod_name):
+                if issubclass(attr, TestSuite):
                     execute_suite(attr(), attr_name, suites)
+                else:
+                    # v7.3.52（BUG-48）：unittest 风格套件经适配器纳入统一计数
+                    execute_suite(UnittestSuiteAdapter(attr), attr_name, suites)
             except Exception as e:
                 print(f"⚠ 实例化 {attr_name} 失败: {e}")
 

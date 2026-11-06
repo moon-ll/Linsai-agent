@@ -3384,7 +3384,14 @@ def execute_job(self, job: Dict[str, Any]) -> Dict[str, Any]:
                     _log.warning(
                         f"[{proposal_id}] 写冲突自动冻结（{_skey}）: {_rec['reason']}"
                     )
-            _stale = mark_stale_reports(_prop_dir_guard, _skey, _rec.get("sha256"))
+            # v7.3.52 BUG-47a 修复：传入本轮轮次——本轮 critic 报告的存证
+            # 哈希本就应与「writer 改后的正文」不同，若一并改名，本轮报告
+            # 会被 executor._read_critic_report 按精确名读成空 → 该章节
+            # 后续 score/dim_scores 全失真。只对历史轮次做陈旧判定。
+            _stale = mark_stale_reports(
+                _prop_dir_guard, _skey, _rec.get("sha256"),
+                current_round=round_num,
+            )
             if _stale.get("stale") and _log:
                 _log.warning(
                     f"[{proposal_id}] {_skey} 正文已变，{len(_stale['stale'])} 份旧报告"

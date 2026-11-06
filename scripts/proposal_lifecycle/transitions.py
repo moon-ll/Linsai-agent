@@ -229,6 +229,12 @@ class TransitionsMixin:
                 "updated_at": data.get("updated_at", ""),
                 # v6.10.14: 平台期评审团标志——调度层据此跳过自动轮转
                 "panel_review_requested": data.get("panel_review_requested", False),
+                # v7.3.52（BUG-46）：冻结标志——调度层据此把课题剔出轮转窗口。
+                # 缺此键则 micro_scheduler._sync_queue 的
+                # `p.get("scheduler_frozen")` 恒为 None → 冻结集合恒空 →
+                # 过滤恒不命中（结构性死路径）。生产实证：berry 的
+                # scheduler_frozen=True 从未真正阻断其进入轮转名单。
+                "scheduler_frozen": bool(data.get("scheduler_frozen", False)),
             })
         return proposals
 
