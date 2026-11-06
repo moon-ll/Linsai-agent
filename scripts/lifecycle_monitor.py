@@ -213,6 +213,7 @@ def _digest_failed_jobs(
     jobs: List[Dict[str, Any]],
     ctrl: Any,
     dry_run: bool = False,
+    now: Optional[datetime] = None,
 ) -> List[Dict[str, Any]]:
     """v7.3.44: 发现即消化——满足自动修复条件的 failed job 立即重置。
 
@@ -224,6 +225,13 @@ def _digest_failed_jobs(
     run_repair step 3 同构，retry 加 2h 冷却防 429 窗口烧重试预算），
     写回复用 ctrl._save_jobs（proposal-lifecycle 锁，v7.2.48 防丢更新）。
 
+    v7.3.53（BUG-49）：新增 `now` 注入缝——原实现内部硬取
+    `datetime.now(timezone.utc)`，使「24h 冷却未满」这类**相对墙钟**
+    判据无法被测试固定，导致 test_monitor_digest 的用例随真实日期翻转
+    （2026-11-06T04:50:31Z 越过 24h 线后，断言「无可消化动作」必失败）。
+    注入缝让调用方（测试）传入固定 now；不传时保持原行为（真实墙钟），
+    **判据、阈值、决策逻辑一字未动**。
+
     Returns:
         消化记录列表 [{"job_id", "action", "action_desc"}]，dry_run 只
         返回决策不落盘。
@@ -232,7 +240,7 @@ def _digest_failed_jobs(
 
     digested: List[Dict[str, Any]] = []
     dirty = False
-    now = datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
     for job in jobs:
         if not isinstance(job, dict) or job.get("status") != "failed":
             continue

@@ -1,5 +1,15 @@
 # 变更记录
 
+## v7.3.53 - 2026-11-06 健康检查 v85 轮：修复回归框架墙钟定时炸弹（测试时间锚点相对化 + 监控消化 now 注入缝）
+
+> 本轮为 2026-11-06 16h 全链路健康检查（v85 轮）产出。本轮发现的缺陷是 **v84 轮自身引入的定时炸弹**——v84 轮认证「3657/3657 全绿」后 **7.5 分钟**即引爆，该基线发布即失效。
+
+- **🔴 BUG-49 回归框架墙钟定时炸弹（回归基线随日期推进必然失效）**：生产侧纯决策函数 `lifecycle/utils.digest_failed_job_action(job, now)` 本身**接受 now 注入**、判定完全正确；但执行函数 `lifecycle_monitor._digest_failed_jobs()` 内部**硬取** `datetime.now(timezone.utc)`（真实墙钟）且**无 now 注入缝**。而回归用例 `scripts/tests/test_monitor_digest.py` 的夹具用**绝对时间戳**（`finished_at="2026-11-05T04:50:31Z"`）配**固定 now**（`2026-11-05T13:00:00Z`）断言「24h 冷却未满 → 无可消化动作」——**断言与被测行为走了两个不同的时钟**，冷却线一过判定必然翻转。独立复现：纯决策函数 fixed-now 决策 `None`（正确），同一 job 在真实墙钟下年龄 **27.60h**（越过 24h 线 3.60h）决策变为 `auto_unlock`。**引爆时刻可精确计算**：job `finished_at` + 24h 冷却线 = `2026-11-06T04:50:31Z`（北京 12:50:31），而 v84 轮认证全绿于 **12:43**——距引爆仅 **7.5 分钟**。实测本轮 `self_test --module` **3654/3657**，3 个失败全部落在该文件，而 4h 内 2 个 commit **均未触及**该测试与其被测函数 → 纯日期推进所致，非回归亦非新增测试引入。影响 = 「3657/3657 全绿」这一基线发布即失效，**所有后续版本的回归基线不可信**，v84 轮据「全绿」判定的三项修复失去验证锚点。**运行时代码零风险**：`digest_failed_job_action` 判定正确，`_digest_failed_jobs` 不传 now 时行为不变。
+- **修复（最小化定向修复）**：① `scripts/lifecycle_monitor.py` 的 `_digest_failed_jobs` 新增 `now` 注入缝（`now = now or datetime.now(timezone.utc)`）——不传 now 时**行为逐字不变**，**判据、阈值、决策逻辑一字未动**；② `scripts/tests/test_monitor_digest.py` 夹具改**相对时间**（新增 `_NOW` 锚点 + `_ago(hours)` 偏移 helper，8 处绝对时间戳改相对量，6 处 `_digest_failed_jobs` 调用显式传 `now=now`）；③ 新增 **2 条断言**证明注入缝是承重结构而非装饰——`now=base` → job 失败 48h（越过冷却线）→ `auto_unlock`；`now=base-30h` → 同一 job 失败仅 18h（未满冷却线）→ `None`；两条均相对**同一基准时钟**构造，与墙钟无关，**永不翻转**。
+- **验证**：`py_compile` 2 文件通过；`python3 scripts/tests/test_monitor_digest.py` 全部通过；**反向断言**回退注入缝（`now = datetime.now(timezone.utc)`）→ **3 个用例转红**，恢复后全绿；`python3 scripts/self_test.py --module` **3659/3659 全绿**（基线 3657 + 本轮新增 2 条断言）。
+- **同族排查**：全库扫描「测试内绝对时间戳 + 真实墙钟 now + 否定式断言」组合，**未发现第二颗已爆或近边界炸弹**——`test_alert_circuits` / `test_weekend_pipeline_deadlock` 已用相对时间（同族正确范式）、`test_human_queue_branch_masking` 分支基于**状态标志**非年龄（实测模拟 0/30/90 天结果一致）、`test_human_queue_quota` 用相对时间、`test_v733_retreat_cleanup` 与 `test_weekend_crossweek_perjob` 用注入时钟。
+- **未改动**：rubric、评分阈值、标准数值、调度判据与阈值一字未动；监控消化的决策口径（`MAX_JOB_ATTEMPTS` / retry 2h 冷却 / auto_unlock 24h 冷却 / 终生一次额度）全部未改；工作区其它 WIP（BUG-41 `literature_service.py` / BUG-44 `proposal_structure_guard.py`）**未纳入本次提交**（设计侧待裁决）。
+
 ## v7.3.52 - 2026-11-06 健康检查 v84 轮：三项确认缺陷定向修复（冻结过滤死路径 + 写后守卫同轮误伤/手册路径错位 + 回归框架假绿）
 
 > 本轮为 2026-11-06 12h 全链路健康检查（v84 轮）产出。三项缺陷均为**代码变更轮**（工作区 WIP）追踪发现，全部经「代码 + 运行时」双证据确认后定向修复，逐项做反向断言（回退修复 → 测试转红 → 恢复转绿）。
