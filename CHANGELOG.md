@@ -1,5 +1,13 @@
 # 变更记录
 
+## v7.3.56 - 2026-11-07 moire 评审团深度修改引擎亲审轮：4 critical 全核销 + 手册门拦截晋级（预期）
+
+- **定点核查（v7.2.97 任务包契约，ZCode 会话亲审）**：任务包 4 条 critical 靶子逐条对当前磁盘文本核实——**全部已解决**（修复由 r1 writer 链与 v7.3.45 批次完成于 11-05/06 提交，台账未随清理，本轮为清账轮）：① self_conflict→rationale L113-115 已改强度分档表述（典型档 12.5–50 倍成立 / 上端 4.3 倍判不可达），旧冲突句全稿 0 命中；② citation_integrity→Molinero [6] 现文"数值模拟谱 + 尚无对应的实验测量"；③ I_c 上端→全稿统一 2.3×10¹¹ 且新增消歧行（包络上端 ≠ Floquet 调控档上限 2×10¹¹，"不得互相替代"）；④ 1.3 μm 三端点→正文/canonical 双侧统一 3.7×10¹⁰/4.3×10¹¹/1.2×10¹²，评审员独立复算 (3/1.3)²=5.325 全档吻合。本轮**零修改**（正文评前=评后哈希一致，五文件哈希存证入 findings/verify）。
+- **新发现扫描零 critical/high**：口径表对最新正文重跑 conflicts 0/24（上次核查早于最后一次正文提交，本次为最新复检）；`_detect_ai_patterns` ceiling=1.00/issues=0（模板句 0、超长句 3/9 配额、自引用 4/10）；引用表 40 条无跳号且正文角标双向一一对应；新增引文 [26] Ghimire 三源对照通过（池内有记录 + reading-notes 著录审计）。
+- **标准收尾 `--adopt-engine`**：清账 4 条（resolved_by=engine-panel-20261106，open_critical_issues 4→0）→ 清 panel_request 标志 → **手册门拦截晋级（v7.3.10 预期正确行为）**：moire 手册 manual_2d 0.77/L2 未达 ≥0.85 且 L≥3 线，收尾拒绝，课题留在 optimizing 继续缺口驱动的 r2 手册升级——不转 pending_review（与 v7.3.0 用户裁决"手册未过线不晋级"一致）。
+- 并发防护全程 v7.2.96 契约：`--claim`/`--release`（consumer=zcode-session-20261107）+ `.write-lock`（执行期间管线 job write_lock_held 跳过）；上轮（11-04）findings/verify 归档改名保留（panel-*-20261104.md）。
+- 回归：verify 核销表经 `_VERIFY_ROW_RX` 解析（L1-L4 ↔ 台账 [16]-[19] 同序清账，代码路径验证）；G2-C 第 5 项闭环（moire critical 4→0）。
+
 ## v7.3.55 - 2026-11-06 人工队列批量处置 + 并行试点 side-worker 上线
 
 > 本轮为用户「都处理一下」委托的队列清障批次。三个来源：本周巡检报告列出的 4 类待决事项、人工队列 9 项、专家交接单 round-7。
