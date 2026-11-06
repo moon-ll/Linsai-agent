@@ -93,6 +93,9 @@ from .micro_scheduler import (
     run_micro_scheduler,
     schedule_micro_scheduler,
 )
+
+# v7.3.55: 并行试点 side-worker（独立模块，与 micro_scheduler 解耦）
+from .side_worker import run_side_worker
 from .orchestrator import (
     _cleanup_old_round_jobs,
     _check_monitor_heartbeat,
@@ -547,6 +550,7 @@ exit 0
     _save_focus_state = _save_focus_state
     _update_kanban = _update_kanban
     run_micro_scheduler = run_micro_scheduler
+    run_side_worker = run_side_worker
     schedule_micro_scheduler = schedule_micro_scheduler
     remove_micro_scheduler = remove_micro_scheduler
     pause_old_worker_crons = pause_old_worker_crons

@@ -103,6 +103,7 @@ class MonitorCronStaleTests(TestSuite):
             )
             base = {
                 "lc-micro-scheduler": micro_sched,
+                "lc-side-worker": "2-59/5 * * * 1-5",  # v7.3.55 并行试点 side-worker 入册（防拓扑对账误报）
                 "lc-repair": "0 */12 * * *",
                 "lc-daily-orchestrate": "55 8 * * *",
                 "lc-hourly-monitor": "0 * * * *",

@@ -38,6 +38,7 @@ from .constants import (
     KB_SYNC_CRON_NAME,
     MICRO_SCHEDULER_SCHEDULE,  # v7.2.1: 启用 lc-micro-scheduler 漂移检测
     PANEL_REVIEW_CRON_NAME,  # v7.2.57: 评审团宿主
+    SIDE_WORKER_SCHEDULE,  # v7.3.55: 并行试点 side-worker
     WEEKEND_INPUT_ANCHOR_CRONS,
     WEEKEND_INPUT_CRON_NAME,
     WEEKEND_INPUT_NIGHT_CRONS,
@@ -165,6 +166,16 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
         "schedule": MICRO_SCHEDULER_SCHEDULE,
         "category": "scheduler",
         "purpose": "微调度器：时段内派发 job、清理 stale、维护看板",
+        "depends": ["lc-daily-orchestrate"],
+    },
+    # v7.3.55: 并行试点 side-worker（目标判据 G2-D 配套·用户裁决 2026-11-06）。
+    # 与主 tick 错相 2 分钟（2-59/5），互补消费非聚焦课题 ready job，实现 2 并发；
+    # 执行侧配置门控（memory/config/schedules/parallel-workers.json，默认禁用），
+    # cron 常驻但空转秒退——配额紧张时置 enabled=false 即回退单并发，无需撤 cron。
+    "lc-side-worker": {
+        "schedule": SIDE_WORKER_SCHEDULE,
+        "category": "scheduler",
+        "purpose": "并行试点 side-worker：互补消费非聚焦课题 ready job（单 job/次，配置门控）",
         "depends": ["lc-daily-orchestrate"],
     },
     PANEL_REVIEW_CRON_NAME: {

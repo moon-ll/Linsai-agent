@@ -1,5 +1,17 @@
 # 变更记录
 
+## v7.3.55 - 2026-11-06 人工队列批量处置 + 并行试点 side-worker 上线
+
+> 本轮为用户「都处理一下」委托的队列清障批次。三个来源：本周巡检报告列出的 4 类待决事项、人工队列 9 项、专家交接单 round-7。
+
+- **人工队列 9 → 3 项**：① outline_review ×6 销项——基于 `_outline-review-cards-20261103` 批量过目逐卡确认方向（phonon/chiral/ssh-weyl/attosecond/moire/houston），直接落 `outline_confirmed=True` + `outline_confirmed_note`（此前全库无任何写入点，队列项为纯派生只能直写课题状态；署名如实标注委托来源）；houston 卡片标注的「LZ 阈值错 10⁴ 倍待回改」经实读手册核实**已修复**（§0.2/0.3 现标注 5.8 TW/cm² 为换算参考点非阈值）。② ssh-weyl 经 `promote_proposal_to_focus.py apply` 提队首（monitor queue_tail_warn 48h 场景 A 处置）。③ moire panel_request 触发 `panel_review.py --run-all` 幂等发射任务包（4 靶子；深度修改执行留后续会话）。
+- **4 个暂停 cron 澄清（巡检结论修正）**：全部为**有据主动暂停**而非误关，维持暂停不恢复——lc-kb-distill-night/sunday（v7.2.66 治理减法，积压 0 且周审计确认无蒸馏积压告警）、lc-prompt-optimize（v6.9.68 有因停用：SOUL.md 污染事故 + PROMPT_OPTIMIZER_ENABLED 守卫）、lc-self-optimize（v7.2.67 用户裁决迁移 ZCode 每日治理会话，实测 runCount 7 在跑）。判据文件「自成长链全停」的担忧不成立。
+- **quota_review_1109 维持 pending**：11-09 到期复核门（NEW_WEEKLY_QUOTA 2→3 需「当周候选簇 ≥10 且方向过滤生效」双判据），预检判据①现值 open 簇 3/11 月零更新——但周末输入链 11-07/08 仍可能进料，不提前关闸。
+- **并行试点 side-worker 上线（目标判据 G2-D 配套·用户裁决 2026-11-06）**：新增 `lifecycle/side_worker.py`——与主 tick 互补消费**轮转名单非聚焦课题** ready job，实现 2 并发。安全性设计：不持 `lifecycle-micro-scheduler` 全局锁、轮转/focus 状态零写入、per-proposal 非阻塞 flock（锁忙跳过不堆积）+ `_list_ready_jobs_for_proposal` running 短路双保险、熔断器同口径拒派发、单 job/次、fail-soft 单候选异常落账不拖垮 tick。配置门控 `memory/config/schedules/parallel-workers.json`（缺失/损坏/false 一律禁用，fail-safe 默认关闭；回退 = enabled 置 false，cron 不撤）。接线：controller 绑定 + CLI `--side-worker` + `cron_manifest` 注册（`lc-side-worker`，`2-59/5 * * * 1-5` 与主 tick 错相 2 分钟）+ wrapper `~/.hermes/profiles/linsai/scripts/lc_side_worker.sh`。实弹冒烟通过：主 tick 抓 ssh-weyl 的同时 side-worker 取 attosecond 并行执行 critic（r2 已过章节跳过节省 6 job 生效），cron 二次触发被非阻塞锁温和拒绝零堆叠。
+- **chiral 交接单 §4.1 #4/#5 定向修复**：按交接单建议改法执行（#4 保留用途从句、仅移除断链章节指针；#5 失败模式混判措辞），评前 `55bb0a54`/评后 `b2996f55` 哈希存证 `05_review/round7-postfix-20261106.json`；交接单新增 §8 处置记录（#1 phonon critical 维持 round-7 裁决不触碰，#2/#3/#7-#10 留管线轮次走 writer/critic 契约，文风类维持不改）；chiral scheme 的 round-7 报告（0.75）改按「预期陈旧」理解（critical=0 结论不受影响，待管线 r2 重评）。
+- **回归**：`test_side_worker.py` 新增 6 用例 12 断言全绿（配置门控/正常路径/锁忙跳转/空名单/write_lock_held 不计入/fail-soft）；`test_monitor_cron_stale` `_full_set` 同步补 lc-side-worker 防拓扑对账误报（✓）；controller 绑定完整性守卫 2/2（✓）；`validate_cron_topology` 安装后实调 ✓ 一致。
+- **边界**：rubric/评分阈值/调度判据未动；panel 深度修改与 quota_review 到期复核为后续会话工作项；4 个有据暂停 cron 未触碰。
+
 ## v7.3.54 - 2026-11-06 ZCode 每日治理：引擎通道判据校准采样补口
 
 - submit_feedback（引擎亲审/批量退回入口，11-02 八课题实测通道）补

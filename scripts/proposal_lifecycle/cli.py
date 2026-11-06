@@ -102,6 +102,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="安装全局微调度器 cron（每 15 分钟）")
     parser.add_argument("--remove-micro-scheduler", action="store_true",
                         help="卸载全局微调度器 cron")
+    # v7.3.55: 并行试点 side-worker（配置门控，默认禁用）
+    parser.add_argument("--side-worker", action="store_true",
+                        help="手动运行一次并行试点 side-worker（memory/config/schedules/parallel-workers.json 门控）")
     # v6.8.1: 看板与故障恢复
     parser.add_argument("--kanban", action="store_true",
                         help="显示系统看板状态")
@@ -124,6 +127,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if any([args.worker_step, args.orchestrate, args.repair, args.setup_cron_v2, args.teardown_cron_v2,
             args.setup_weekend, args.teardown_weekend,
             args.micro_scheduler, args.setup_micro_scheduler, args.remove_micro_scheduler,
+            args.side_worker,
             args.kanban, args.reset_stuck,
             args.sync_lifecycle_tasks, args.sync_lifecycle_history,
             args.setup_monitor, args.teardown_monitor]):
@@ -201,6 +205,20 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.micro_scheduler:
             result = ctrl.run_micro_scheduler()
             print("=== 全局微调度器执行完成 ===")
+            print(f"executed_count: {result.get('executed_count', 0)}")
+            for item in result.get('executed', []):
+                print(f"  {item.get('proposal_id')} {item.get('job_id')} "
+                      f"step={item.get('step')} success={item.get('success')}")
+                if item.get('error'):
+                    print(f"    error: {item['error']}")
+            return 0 if result.get('success') else 1
+
+        # v7.3.55: 并行试点 side-worker（与主 tick 互补，单 job/次）
+        if args.side_worker:
+            result = ctrl.run_side_worker()
+            print("=== side-worker 执行完成 ===")
+            if result.get('skip_reason'):
+                print(f"skip: {result.get('skip_reason')} — {result.get('reason', '')}")
             print(f"executed_count: {result.get('executed_count', 0)}")
             for item in result.get('executed', []):
                 print(f"  {item.get('proposal_id')} {item.get('job_id')} "

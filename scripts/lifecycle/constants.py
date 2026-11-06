@@ -111,6 +111,9 @@ MAX_IDEA_REVIEW_ATTEMPTS = 3       # 最多迭代修复次数
 MICRO_SCHEDULER_NAME = "lc-micro-scheduler"
 MICRO_SCHEDULER_SCHEDULE = "*/5 * * * 1-5"  # v7.2.66: 15→5 分钟回频（短步分级后占空比回升，回补 v7.1.7 降频的吞吐损失）
 
+# v7.3.55: 并行试点 side-worker cron（与主 tick 错相 2 分钟；执行侧另有配置门控）
+SIDE_WORKER_SCHEDULE = "2-59/5 * * * 1-5"
+
 # prompt 自动优化与复盘 cron 表达式
 DEFAULT_PROMPT_OPTIMIZE_SCHEDULE = "0 14 * * *"  # 每天 14:00（工作日时段间隙）
 # v6.9.99（T2）撤除 DEFAULT_RETROSPECTIVE_SCHEDULE 与 lc-retrospective
