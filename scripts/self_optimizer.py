@@ -177,22 +177,48 @@ def phase_ledger(benchmark: Dict[str, Any], worklist: Dict[str, Any]) -> Dict[st
             if pilot.get("status") == "piloting" and not benchmark.get("gate"):
                 pilot["status"] = "rolled_back"
                 pilot["reason"] = "基准门转红，自动回滚试点"
+                # v7.3.59（批次 B）：同步关变体记分卡（outcome=reverted，
+                # variant 快照入卡）——基准门红的回滚也是一次带指标的
+                # 变体评估，不丢证据。fail-open。
+                _scid = pilot.get("scorecard_id")
+                if _scid:
+                    try:
+                        from pilot_scorecard import close_scorecard
+                        close_scorecard(_scid, "reverted",
+                                        reason="基准门转红，自动回滚试点")
+                    except Exception:
+                        pass
         ledger["updated_at"] = now_utc()
         save_json(LEDGER_PATH, ledger)
     return {"recorded": True}
 
 
 def promote_pilot(source: str, action: str, proposal_id: str, round_start: int) -> Dict[str, Any]:
-    """CLI/外部入口：把 worklist 提案晋升为试点（基准门守卫内建）。"""
+    """CLI/外部入口：把 worklist 提案晋升为试点（基准门守卫内建）。
+
+    v7.3.59（批次 B·SICA 变体谱系）：晋升时自动开变体记分卡——base 指标
+    快照 + 谱系（默认父 = 同源最近 adopted），scorecard_id 回写 ledger 试点
+    条目；裁决试点结局时用 scorecard.close 量化 base/variant 指标对。
+    fail-open：记分卡故障不阻断试点晋升。
+    """
     bench = phase_benchmark()
     if not bench.get("gate"):
         return {"success": False, "error": "基准门未过，禁止试点"}
+    scorecard_id = None
+    try:
+        from pilot_scorecard import open_scorecard
+        sc = open_scorecard(source, action, proposal_id, round_start)
+        if sc.get("success"):
+            scorecard_id = sc.get("scorecard_id")
+    except Exception:
+        pass  # fail-open：记分卡层故障不影响试点状态机
     with file_lock("self-optimize-ledger"):
         ledger = load_json(LEDGER_PATH, default={"sessions": [], "pilots": []})
         ledger.setdefault("pilots", []).append({
             "source": source, "action": action,
             "proposal_id": proposal_id, "round_start": round_start,
             "status": "piloting", "at": now_utc(),
+            "scorecard_id": scorecard_id,
         })
         save_json(LEDGER_PATH, ledger)
     with file_lock("self-optimize-worklist"):
@@ -202,7 +228,7 @@ def promote_pilot(source: str, action: str, proposal_id: str, round_start: int) 
                     and it.get("status") == "pending":
                 it["status"] = "piloting"
         save_json(WORKLIST_PATH, wl)
-    return {"success": True}
+    return {"success": True, "scorecard_id": scorecard_id}
 
 
 def run_daily() -> Dict[str, Any]:

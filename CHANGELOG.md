@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.59 - 2026-11-07 对标批次 B：试点变体记分卡（SICA 变体谱系，自进化晋升决策量化）
+
+> 对标分析（memory/goals/2026-11-07-benchmark-sota-analysis.md）批次 B 落地——目标 1 自进化智能化：试点机制此前只有状态机（pending→piloting→adopted/rolled_back），晋升/回退决策无量化依据；对标 SICA 的"评估→改自身→重评"变体谱系，补记分卡层。
+
+- **新增 `scripts/pilot_scorecard.py`**：变体记分卡（memory/self-optimize/pilot-scorecards.json）——每张卡 = {scorecard_id, parent, source/action, base 指标快照, variant 指标快照, delta, decision(outcome/reason)}。指标口径取 `retrospective._analyze_live_ledgers` 7 天窗五个标量（failure_rate / bug_velocity_per_day / whack_rate_pct / timeout_failures / daily_rounds），方向语义内建（前三者与超时越低越好、daily_rounds 越高越好），`_verdict_hint` 产出方向感知一句话解读（向好/恶化/混合/无有效 delta）。
+- **谱系语义（SICA parent 链）**：open 未显式给 parent 时自动取**同 source 最近一个 adopted** 记分卡为父——"v1 adopted → v2 以 v1 为父"演化链；reverted/fizzle **不入父链**（失败变体不作演化基线）。幂等防护：同 source+action 已有 open 卡拒绝重复开卡（先裁决再开新卡）。
+- **self_optimizer 双点接线（fail-open）**：① `promote_pilot` 晋升试点时自动开卡（base 快照）+ scorecard_id 回写 ledger 试点条目；② `phase_ledger` 基准门转红自动回滚试点时同步关卡（outcome=reverted）——基准门红的回滚也是一次带指标的变体评估，不丢证据。快照层异常双层降级（`_snapshot_metrics` 内层 try + open/close 外层 wrap），记分卡故障绝不阻断试点状态机。
+- **CLI**：`--open SOURCE ACTION PROPOSAL_ID ROUND [--parent ID]` / `--close ID adopted|reverted|fizzle [--reason R]` / `--report` / `--self-check`——ZCode 每日治理会话裁决试点结局时按此消费。
+- **回归**：`test_pilot_scorecard.py` 新增 6 用例 24 断言全绿（开卡幂等/谱系三态/关卡守卫/delta 方向提示/快照降级/promote_pilot+phase_ledger 全接线）；`self_optimizer --self-check` ✓。夹具教训入账：同源 open 卡泄漏会触发幂等防护拒绝（防护机制正确的佐证），计数型用例需显式重置。
+- 未改动：基准门判据、worklist 生成规则、试点三闸纪律（基准门→试点→台账）本身。
+
 ## v7.3.58 - 2026-11-07 同类项目对标首批集成：跨章记号/术语一致性扫描器 + 两处测试修复
 
 > 用户目标"对标 GitHub 同类项目吸收优点，四方向升级"的对标分析（memory/goals/2026-11-07-benchmark-sota-analysis.md）与集成批次总表（A 术语扫描 / B 试点记分卡 / C 辩驳仲裁 / D 阶段周报）本轮落 A 批 + 顺手修 3 例测试失败。
