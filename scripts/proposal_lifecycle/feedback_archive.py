@@ -57,6 +57,20 @@ class FeedbackArchiveMixin:
         if not prop_dir:
             return {"success": False, "error": "proposal 目录不存在"}
 
+        # v7.3.54 环④补口：引擎通道裁决也记判据校准样本——11-02 用户
+        # 批量退回 8 课题走本入口，record_criteria_calibration 未触发，
+        # 8 个 ground truth 样本漏账（audit 恒 0/5）。fail-open 不阻断。
+        try:
+            from review_dossier import get_dossier_summary, record_criteria_calibration
+            _dv = (get_dossier_summary(proposal_id) or {}).get("pre_review_verdict", "")
+            if _dv:
+                _ud = {"approve": "approve", "major_revision": "reject",
+                       "minor_revision": "reject", "reject": "reject",
+                       "redirect": "pause"}.get(verdict, "pause")
+                record_criteria_calibration(proposal_id, _dv, _ud)
+        except Exception:
+            pass
+
         # 保存原始反馈
         feedback_dir = prop_dir / "06_feedback"
         feedback_dir.mkdir(parents=True, exist_ok=True)

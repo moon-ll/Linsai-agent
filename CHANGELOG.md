@@ -1,5 +1,13 @@
 # 变更记录
 
+## v7.3.54 - 2026-11-06 ZCode 每日治理：引擎通道判据校准采样补口
+
+- submit_feedback（引擎亲审/批量退回入口，11-02 八课题实测通道）补
+  record_criteria_calibration 调用——verdict 映射 user_decision
+  （approve→approve，major/minor/reject→reject，redirect→pause），
+  fail-open 不阻断审核流程。此前引擎裁决不进校准账本（audit 恒 0/5）。
+- 回归：auto_acceptance ✓、采样链冒烟 ✓。
+
 ## v7.3.53 - 2026-11-06 健康检查 v85 轮：修复回归框架墙钟定时炸弹（测试时间锚点相对化 + 监控消化 now 注入缝）
 
 > 本轮为 2026-11-06 16h 全链路健康检查（v85 轮）产出。本轮发现的缺陷是 **v84 轮自身引入的定时炸弹**——v84 轮认证「3657/3657 全绿」后 **7.5 分钟**即引爆，该基线发布即失效。
