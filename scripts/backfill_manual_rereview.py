@@ -32,6 +32,7 @@ provenance：条目带 source="manual_rereview_backfill" + 报告相对路径，
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -52,6 +53,19 @@ PROPOSAL_ROOT = PROJECT_ROOT / "research_proposals"
 
 MANUAL_DIM_FLOOR = 0.70  # 与 executor._run_manual_writer_step 同口径
 SOURCE_TAG = "manual_rereview_backfill"
+
+# --sections 模式：章节终评报告 → 生命周期账本（不覆盖 last_score）
+SOURCE_TAG_SECTIONS = "section_rereview_backfill"
+SECTION_KEYS = ("rationale", "content", "scheme", "full_review", "references")
+_SHA_PAT = re.compile(r"评审时\s*sha256[：:]\s*`([0-9a-fA-F]{64})`")
+# 与 executor.expected_dim_keys 同口径的兜底（懒导入失败时用）
+_SECTION_DIMS = {
+    "rationale": ("innovation", "feasibility", "rigor", "expression"),
+    "content": ("innovation", "feasibility", "rigor", "expression"),
+    "scheme": ("innovation", "feasibility", "rigor", "expression"),
+    "full_review": ("innovation", "feasibility", "rigor", "expression"),
+    "references": ("rigor", "completeness"),
+}
 
 # 与 proposal_lifecycle.optimize._ISSUE_NOISE_PAT 同款噪声过滤
 _ISSUE_NOISE_PAT = re.compile(
@@ -238,6 +252,222 @@ def latest_manual_report(pdir: Path) -> Optional[Tuple[int, Path]]:
     return best
 
 
+def _sha256_of(path: Path) -> str:
+    """流式计算文件 sha256（与报告头“评审时 sha256”同口径）。"""
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def parse_report_sha(text: str) -> str:
+    """取报告头的评审时 sha256（缺失或格式不符返回空串）。"""
+    m = _SHA_PAT.search(text)
+    return m.group(1).lower() if m else ""
+
+
+def latest_section_report(pdir: Path, section: str) -> Optional[Path]:
+    """某章节最新一份终评报告（按修改时间；同世代 final/final2 取最新）。"""
+    rev = pdir / "05_review"
+    if not rev.exists():
+        return None
+    best: Optional[Path] = None
+    best_mtime = -1.0
+    for f in rev.glob(f"critic-*-{section}.md"):
+        try:
+            if f.stat().st_size <= 100:
+                continue
+            mt = f.stat().st_mtime
+        except OSError:
+            continue
+        if mt > best_mtime:
+            best_mtime = mt
+            best = f
+    return best
+
+
+def _dims_partial(section: str, dims: Dict[str, float]) -> bool:
+    """维度是否解析不全（优先复用 executor.judge_dims_partial）。"""
+    try:
+        # 懒导入：默认手册模式与 --self-check 不加载重量级执行器依赖
+        from lifecycle.executor import judge_dims_partial
+        partial, _present, _missing = judge_dims_partial(section, dims)
+        return bool(partial)
+    except Exception:  # pragma: no cover - 与 executor 口径的兜底
+        expected = set(_SECTION_DIMS.get(section, ()))
+        return bool(expected - set(dims or {}))
+
+
+def _current_round(ps: Dict[str, Any]) -> int:
+    """取当前轮次：显式 current_round → 管线 job 最大轮 → 历史最大轮。"""
+    cr = ps.get("current_round")
+    if isinstance(cr, int) and cr > 0:
+        return cr
+    rounds = [j.get("round") for j in (ps.get("pipeline_jobs") or [])
+              if isinstance(j, dict) and isinstance(j.get("round"), int)]
+    if rounds:
+        return max(rounds)
+    hist = [h.get("round") for h in (ps.get("score_history") or [])
+            if isinstance(h, dict) and isinstance(h.get("round"), int)]
+    return max(hist) if hist else 1
+
+
+def backfill_sections(lifecycle: Dict[str, Any], apply: bool,
+                      only_pid: Optional[str] = None) -> List[Dict[str, Any]]:
+    """章节终评报告 → 账本：sha256 闸门校验后写 score_history 与
+    section_scores_20261107；**不覆盖 last_score / section_passes**。"""
+    from proposal_lifecycle import ProposalLifecycle
+
+    lc = ProposalLifecycle()
+    results: List[Dict[str, Any]] = []
+    for pid, ps in (lifecycle.get("proposals") or {}).items():
+        if not isinstance(ps, dict) or ps.get("status") != "optimizing":
+            continue
+        if only_pid and pid != only_pid:
+            continue
+        pdir = PROPOSAL_ROOT / "optimizing" / pid
+        if not pdir.exists():
+            continue
+
+        history = ps.get("score_history") or []
+        known = {h.get("report") for h in history
+                 if isinstance(h, dict)
+                 and h.get("source") == SOURCE_TAG_SECTIONS}
+        rnd = _current_round(ps)
+        line = min_score_for(ps.get("project_type", "general"))
+        floor = getattr(lc, "DIMENSION_FLOOR", {}) or {}
+
+        entries: List[Dict[str, Any]] = []
+        sections: Dict[str, Any] = {}
+        problems: List[str] = []
+        skips: List[str] = []
+        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+        for sec in SECTION_KEYS:
+            report = latest_section_report(pdir, sec)
+            if report is None:
+                problems.append(f"{sec}：无对应终评报告")
+                continue
+            rel = str(report.relative_to(PROPOSAL_ROOT))
+            if rel in known:
+                skips.append(f"{sec}：{report.name} 已入史，幂等跳过")
+                continue
+            try:
+                text = report.read_text(encoding="utf-8", errors="ignore")
+            except OSError as e:
+                problems.append(f"{sec}：报告读取失败 {e}")
+                continue
+
+            body_path = pdir / "04_proposal" / "sections" / f"{sec}.md"
+            if not body_path.exists():
+                problems.append(f"{sec}：正文文件缺失 {body_path.name}")
+                continue
+            body_sha = _sha256_of(body_path)
+            head_sha = parse_report_sha(text)
+            if not head_sha:
+                problems.append(f"{sec}：{report.name} 报告头无评审时 sha256")
+                continue
+            if head_sha != body_sha:
+                problems.append(
+                    f"{sec}：sha256 不一致（报告 {head_sha[:12]}… / "
+                    f"正文 {body_sha[:12]}…）"
+                )
+                continue
+
+            score = lc._extract_score({"output": text})
+            dims = lc._extract_dimension_scores({"output": text})
+            issues = lc._extract_issues({"output": text})
+            blocking = count_blocking_issues(text)
+            if score <= 0 or not dims:
+                problems.append(
+                    f"{sec}：分数/维度解析失败（score={score}, dims={dims}）"
+                )
+                continue
+            partial = _dims_partial(sec, dims)
+            weak = [k for k, f in floor.items() if k in dims and dims[k] < f]
+            passed = (score >= line and not weak
+                      and blocking == 0 and not partial)
+            caliber = "references_2d" if sec == "references" else "section_4d"
+            entry = {
+                "round": rnd,
+                "score": score,
+                "score_raw": None if sec == "references" else score,
+                "dim_scores": dims,
+                "weakest_dim": min(dims, key=dims.get) if dims else None,
+                "focus_section": sec,
+                "section_passed": passed,
+                "issues_count": len(issues),
+                "high_issues": blocking,
+                "caliber": caliber,
+                "dims_partial": partial,
+                "dims_present": not partial,
+                "anchor_conclusion": "",
+                "source": SOURCE_TAG_SECTIONS,
+                "report": rel,
+                "backfilled_at": stamp,
+                "at": stamp,
+            }
+            entries.append(entry)
+            sections[sec] = {
+                "score": score,
+                "dims": dims,
+                "section_passed": passed,
+                "weak_dims": weak,
+                "blocking_issues": blocking,
+                "caliber": caliber,
+                "report": rel,
+                "sha256": body_sha,
+            }
+
+        if problems:
+            results.append({"pid": pid, "action": "abort",
+                            "problems": problems, "skipped": skips})
+            continue
+
+        if not entries:
+            results.append({"pid": pid, "action": "skip",
+                            "detail": "全部章节已入史（幂等）"
+                                      if skips else "无可用章节报告"})
+            continue
+
+        chapter_scores = [v["score"] for k, v in sections.items()
+                          if k != "references"]
+        aggregate = {
+            "min": round(min(chapter_scores), 4) if chapter_scores else 0.0,
+            "mean_section_4d": (round(sum(chapter_scores) / len(chapter_scores), 4)
+                                if chapter_scores else 0.0),
+            "critical": sum(1 for v in sections.values()
+                            if v["blocking_issues"] > 0),
+            "high": sum(1 for v in sections.values() if v["blocking_issues"] > 0),
+        }
+        block = {
+            "review_date": "2026-11-07",
+            "caliber": "章节 section_4d / 参考文献 references_2d",
+            "sections": sections,
+            "aggregate": aggregate,
+            "gate_note": ("section_passes 布尔未改动，保留至 11-09 人工判门；"
+                          "自动晋级仍被 monitor 0.81 < 0.85 阻断。"),
+        }
+        results.append({"pid": pid, "action": "backfill" if apply else "would",
+                        "round": rnd, "sections": sections,
+                        "aggregate": aggregate, "skipped": skips,
+                        "entries": entries})
+        if apply:
+            prev = ps.get("last_score")
+            history.extend(entries)
+            ps["score_history"] = history
+            ps["last_score_prev"] = prev
+            ps["last_score_caliber"] = (
+                f"{prev} 为轮次 {rnd} 单章节 writer 步写入的该章 critic 加权分"
+                "（scripts/lifecycle/executor.py:1832），非五章聚合、"
+                "不含 monitor 加权；与 section_scores_20261107 不可直接比较。"
+            )
+            ps["section_scores_20261107"] = block
+            ps["updated_at"] = stamp
+    return results
+
+
 def backfill(lifecycle: Dict[str, Any], apply: bool,
              only_pid: Optional[str] = None) -> List[Dict[str, Any]]:
     """扫描并（apply=True 时）回填；返回逐课题结果供 dry-run 预览。"""
@@ -316,6 +546,38 @@ def backfill(lifecycle: Dict[str, Any], apply: bool,
     return results
 
 
+def _print_sections(results: List[Dict[str, Any]], applied: bool) -> int:
+    """章节模式结果打印；返回码 0=无中止，1=有章节被中止。"""
+    n_ok = n_skip = n_abort = 0
+    for r in results:
+        action = r.get("action")
+        if action in ("backfill", "would"):
+            n_ok += 1
+            verb = "已回填" if action == "backfill" else "将回填"
+            print(f"✓ {r['pid']}  r{r.get('round')}  五章终评 → {verb}")
+            for sec, v in (r.get("sections") or {}).items():
+                icon = "✓" if v.get("section_passed") else "⚠"
+                print(f"  {icon} {sec:<12} score={v['score']:.2f} "
+                      f"dims={v['dims']} sha={v['sha256'][:12]}…")
+            agg = r.get("aggregate") or {}
+            print(f"  聚合：min={agg.get('min')} "
+                  f"mean_section_4d={agg.get('mean_section_4d')} "
+                  f"critical={agg.get('critical')} high={agg.get('high')}")
+            for s in r.get("skipped") or []:
+                print(f"  ○ {s}")
+        elif action == "abort":
+            n_abort += 1
+            print(f"✗ {r['pid']}  中止（不写盘）：")
+            for p in r.get("problems") or []:
+                print(f"  ✗ {p}")
+        else:
+            n_skip += 1
+            print(f"○ {r['pid']}  跳过：{r.get('detail')}")
+    mode = "已回填" if applied else "预演（--apply 生效）"
+    print(f"—— {mode}：回填 {n_ok} / 跳过 {n_skip} / 中止 {n_abort}")
+    return 0 if n_abort == 0 else 1
+
+
 def _self_check() -> bool:
     ok = True
     # 1) 契约纯文本格式
@@ -363,7 +625,32 @@ def _self_check() -> bool:
     n1 = count_blocking_issues("- [critical]｜要素①｜§2｜缺口说明文字足够长认证有效行\n")
     n2 = count_blocking_issues("| [high] | 表格行不收 |\n短行\n")
     ok8 = n1 == 1 and n2 == 0
-    for i, o in enumerate((ok1, ok2, ok3, ok4, ok5, ok6, ok7, ok8), 1):
+    # 9) 章节模式：sha 闸门 + 评分块解析（临时目录，零落盘）
+    import tempfile
+    ok9 = False
+    with tempfile.TemporaryDirectory() as td:
+        sp = Path(td) / "rationale.md"
+        sp.write_text("# 正文\n", encoding="utf-8")
+        sha = _sha256_of(sp)
+        rep = (f"# 终评\n\n- 评审时 sha256：`{sha}`\n\n## 评分\n"
+               "创新性：0.84\n可行性：0.85\n严谨性：0.90\n表达质量：0.79\n"
+               "综合评分：0.85\n")
+        ok9 = parse_report_sha(rep) == sha and parse_report_sha("无 sha 头") == ""
+        try:
+            from proposal_lifecycle import ProposalLifecycle
+            lc = ProposalLifecycle()
+            sc = lc._extract_score({"output": rep})
+            dm = lc._extract_dimension_scores({"output": rep})
+            ok9 = (ok9 and sc == 0.85 and len(dm) == 4
+                   and dm.get("innovation") == 0.84
+                   and dm.get("expression") == 0.79)
+        except Exception:
+            ok9 = False
+    # 10) 维度完整性：references 需 rigor+completeness 两维
+    ok10 = (_dims_partial("references",
+                          {"rigor": 0.90, "completeness": 0.90}) is False
+            and _dims_partial("references", {"rigor": 0.90}) is True)
+    for i, o in enumerate((ok1, ok2, ok3, ok4, ok5, ok6, ok7, ok8, ok9, ok10), 1):
         print(f"{'✓' if o else '✗'} 自检 {i}")
         ok = ok and o
     return ok
@@ -374,6 +661,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="只预览，不落盘")
     ap.add_argument("--apply", action="store_true", help="备份后写盘")
     ap.add_argument("--proposal", default=None, help="只处理指定课题")
+    ap.add_argument("--sections", action="store_true",
+                    help="章节终评回流：5 章 sha256 校验，不覆盖 last_score")
     ap.add_argument("--self-check", action="store_true", help="运行内置自检")
     args = ap.parse_args(argv)
     if args.self_check:
@@ -382,18 +671,23 @@ def main(argv: Optional[List[str]] = None) -> int:
         ap.print_help()
         return 2
 
+    runner = backfill_sections if args.sections else backfill
     data = load_json(LIFECYCLE, default={"proposals": {}})
     if args.dry_run:
-        results = backfill(json.loads(json.dumps(data)), apply=False,
-                           only_pid=args.proposal)
+        results = runner(json.loads(json.dumps(data)), apply=False,
+                         only_pid=args.proposal)
     else:
         ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
-        backup = LIFECYCLE.with_name(f"_lifecycle.json.bak-manual-{ts}")
+        suffix = "sections" if args.sections else "manual"
+        backup = LIFECYCLE.with_name(f"_lifecycle.json.bak-{suffix}-{ts}")
         shutil.copy2(LIFECYCLE, backup)
         with file_lock("proposal-lifecycle"):
-            results = backfill(data, apply=True, only_pid=args.proposal)
+            results = runner(data, apply=True, only_pid=args.proposal)
             save_json(LIFECYCLE, data)
         print(f"✓ 备份：{backup.name}")
+
+    if args.sections:
+        return _print_sections(results, args.apply)
 
     n_back = n_skip = 0
     for r in results:

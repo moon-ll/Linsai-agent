@@ -1,5 +1,15 @@
 # 变更记录
 
+## v7.3.63 - 2026-11-07 章节终评回流：backfill_manual_rereview 新增 --sections（sha256 闸门 + 不覆盖 last_score）
+
+> 收尾定稿：五章终评报告已对应当前正文，但账本 `last_score` 仍是旧口径单章分。按用户硬约束“不许悄悄覆盖”，新增只读终评报告的回流入口。
+
+- **新增 `--sections` 模式**：`scripts/backfill_manual_rereview.py` 对 rationale/content/scheme/full_review/references 各取 `05_review/critic-*-<section>.md` 最新一份，校验报告头“评审时 sha256”与 `04_proposal/sections/<section>.md` 现算值一致后才入账；解析复用 `ProposalLifecycle._extract_score/_extract_dimension_scores/_extract_issues`，维度完整性走 `lifecycle.executor.judge_dims_partial`（懒导入，失败回退本地口径表）。
+- **口径判断（不一致 → 不覆盖）**：`last_score` 由 `scripts/lifecycle/executor.py:1832` 在单章节 writer 步写入，是 round 1 scheme 章的 critic 加权分，非五章聚合、不含 monitor 加权。故 `last_score` 保持 0.82，新增 `last_score_prev=0.82`、`last_score_caliber`（写明不可比原因）与 `section_scores_20261107`（五章 score/dims/section_passed/report/sha256 + 聚合 min=0.85、mean_section_4d=0.855、C0/H0）。
+- **`section_passes` 不改**：布尔保留至 11-09 人工判门；自动晋级仍被 monitor 0.81 < 0.85 阻断。幂等键为报告相对路径，重复执行走“已入史”跳过。
+- **自检**：`--self-check` 扩至 10 项（新增 sha 闸门/评分块解析、references 2 维完整性）；`py_compile` 通过。
+- **实跑**：`--sections --proposal general-order-parameter-ultrafast-readout-20260727` dry-run 五章全部命中（0.85/0.85/0.86/0.86/0.90，C0/H0），apply 后 `score_history` 由 4 条增至 9 条，二次 dry-run 幂等跳过。
+
 ## v7.3.62 - 2026-11-07 输入端三处窄修：蒸馏饥饿标记 + 注记/DLTS 判前剥离（跨域审计裁决）
 
 > 11-07 跨域过滤审计结论为"守对了、词表偏松不偏严"；本轮只做用户裁决的三处窄修，第四处（光源类簇）按裁决保持现状并留档。
