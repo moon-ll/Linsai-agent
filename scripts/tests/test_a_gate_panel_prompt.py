@@ -75,6 +75,30 @@ class AGatePanelPromptTests(TestSuite):
         self._no_module_blocks()
         self._switch_off_zero_write()
         self._picks_highest_module()
+        self._stale_request_withdrawn()
+        self._valid_request_kept()
+
+    def _stale_request_withdrawn(self):
+        st = _state({"rationale": 0.80, "content": 0.78, "scheme": 0.77,
+                     "full_review": 0.79, "references": 0.78,
+                     "method_manual": 0.87})
+        # 该模块后续一轮评审回落到 0.75，旧 0.87 提醒已失效
+        st["score_history"].append({"round": 2, "focus_section": "method_manual",
+                                    "score": 0.75, "caliber": "manual_2d"})
+        st["a_gate_panel_request"] = {"module": "method_manual", "score": 0.87,
+                                      "round": 1, "proposal_id": "p1"}
+        _Stub(st)._check_done("p1", {"min_overall_score": 0.85})
+        self.assert_eq(st.get("a_gate_panel_request"), None,
+                       "条件失效（分数回落）应撤回陈旧提醒")
+
+    def _valid_request_kept(self):
+        st = _state({"rationale": 0.86, "content": 0.80, "scheme": 0.79,
+                     "full_review": 0.81, "references": 0.80,
+                     "method_manual": 0.78})
+        _Stub(st)._check_done("p1", {"min_overall_score": 0.85})
+        hint = st.get("a_gate_panel_request") or {}
+        self.assert_eq(hint.get("module"), "rationale", "条件仍满足应保留提醒")
+        self.assert_eq(hint.get("score"), 0.86, "提醒分数不应被改写")
 
     def _switch_default(self):
         self.assert_true(panel_prompt_enabled({}), "未设置开关应默认开启")

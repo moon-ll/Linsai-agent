@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.65 - 2026-11-07 A 通道提醒自愈：条件失效即撤回陈旧专家评审提醒
+
+> 巡检实例驱动：`general-houston-kronig-penney-landau-zener-20261004` 的 `a_gate_panel_request` 记录 method_manual 0.87（round 1，11-06 00:14），但同名模块 round 2 实评已回落 0.75 且存在 1 条未解决 critical/high；提醒既未更新也未撤回，人工队列 33.8h 持续指向被推翻的旧报告。
+
+- **修复（`scripts/proposal_lifecycle/completion.py`）**：`evaluate_panel_prompt` 返回 None 时，若该课题仍有 `a_gate_panel_request`，说明提醒条件已不再成立（模块判定分回落 <0.85，或新出现未解决 critical/high），撤回该提醒并落盘。仅在开关开启时生效；条件重新满足会照常重新生成。
+- **语义边界**：不改变评分口径、阈值与课题生命周期状态；只清理派生提醒，避免陈旧条目误导人工评审。
+- **测试**：`scripts/tests/test_a_gate_panel_prompt.py` 新增 2 用例（分数回落撤回、条件仍满足保留），套件 **16/16**。
+- **存量清理**：按新逻辑复核，唯一一条陈旧提醒（houston method_manual）已撤回；其余课题无 `a_gate_panel_request`。
+
 ## v7.3.64 - 2026-11-07 输出端窄修：归档提取 LLM 失败不再静默降级（假收敛根治）
 
 > 巡检实例驱动：11-07 16:16 与 17:20 两次全 Provider 失败（minimax 配额 429 + kimi/claude/glm 全超时，962s）后，`output_extract_archived_proposal_*` job 仍标 done 且萃取 0/0/0/0——`_llm_json(...) or {}` 把硬失败伪装成"来源无可萃取"。

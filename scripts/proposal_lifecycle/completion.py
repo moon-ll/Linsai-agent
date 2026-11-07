@@ -99,6 +99,13 @@ class CompletionMixin:
                     _panel["created_at"] = now_utc()
                     prop_state["a_gate_panel_request"] = _panel
                     self._set_proposal_state(proposal_id, prop_state)
+            elif prop_state.get("a_gate_panel_request"):
+                # v7.3.65: 提醒存活条件复核——后续评审若已不满足（模块判定分
+                # 回落 <0.85，或出现未解决 critical/high），撤回陈旧提醒，
+                # 否则人工队列会一直指向已被新报告推翻的旧分。
+                prop_state["a_gate_panel_request"] = None
+                prop_state["updated_at"] = now_utc()
+                self._set_proposal_state(proposal_id, prop_state)
 
         last_score = prop_state.get("last_score", 0.0)
         score_history = prop_state.get("score_history", [])
