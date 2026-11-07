@@ -68,6 +68,7 @@ class CalibrationOnceTests(TestSuite):
         super().__init__("判据校准样本单次记账")
         self.tmp_root = None
         self._orig = {}
+        self._orig_sync_kb = None
 
     # ------------------------------------------------------------------
     def setup(self):
@@ -82,6 +83,7 @@ class CalibrationOnceTests(TestSuite):
             "pl_root": pl.PROJECT_ROOT,
             "plc": plc.PROPOSALS_ROOT,
             "fa": fa.PROPOSALS_ROOT,
+            "fa_raw": fa.RAW_PROJECTS_DIR,
             "rd": rd.PROPOSALS_ROOT,
             "rd_cal": rd.CALIBRATION_PATH,
             "rd_record": rd.record_criteria_calibration,
@@ -102,6 +104,16 @@ class CalibrationOnceTests(TestSuite):
 
         self.tmp_root = Path(tempfile.mkdtemp(prefix="hc_bug50_"))
         root = self.tmp_root / "research_proposals"
+
+        # v7.3.69 巡检修复：approve 分支会把课题归档并同步知识库。
+        # 此前 feedback_archive 的 RAW_PROJECTS_DIR 与 micro_scheduler 的
+        # _sync_proposal_to_kb 都指向真实项目根，测试会把 t-approve 写进
+        # knowledge/raw/projects/ 并重刷真实 wiki 页面（违反零污染原则）。
+        fa.RAW_PROJECTS_DIR = self.tmp_root / "knowledge" / "raw" / "projects"
+        fa.RAW_PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
+        from lifecycle import micro_scheduler as ms
+        self._orig_sync_kb = ms._sync_proposal_to_kb
+        ms._sync_proposal_to_kb = lambda proposal_id: None
         for stage in ("drafts", "optimizing", "pending_review", "archived"):
             (root / stage).mkdir(parents=True, exist_ok=True)
         (root / "_lifecycle.json").write_text(
@@ -123,8 +135,11 @@ class CalibrationOnceTests(TestSuite):
         import shutil
 
         from proposal_lifecycle.optimize import OptimizeMixin
+        from lifecycle import micro_scheduler as ms
 
         OptimizeMixin._run_hermes = self._orig_run_hermes
+        if self._orig_sync_kb is not None:
+            ms._sync_proposal_to_kb = self._orig_sync_kb
 
         import proposal_lifecycle as pl
         import proposal_lifecycle.constants as plc
@@ -136,6 +151,7 @@ class CalibrationOnceTests(TestSuite):
         pl.PROJECT_ROOT = self._orig["pl_root"]
         plc.PROPOSALS_ROOT = self._orig["plc"]
         fa.PROPOSALS_ROOT = self._orig["fa"]
+        fa.RAW_PROJECTS_DIR = self._orig["fa_raw"]
         rd.PROPOSALS_ROOT = self._orig["rd"]
         rd.CALIBRATION_PATH = self._orig["rd_cal"]
         rd.record_criteria_calibration = self._orig["rd_record"]

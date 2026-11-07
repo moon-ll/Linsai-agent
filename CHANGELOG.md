@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.69 - 2026-11-08 测试零污染补口：校准套件的知识库写入改为临时目录
+
+> 巡检实例驱动：11-08 02:03 全量 `self_test --module` 结束后，`knowledge/raw/projects/` 下出现时间戳为 02:03 的 `t-approve/`（占位 brief + 空草稿，内容全为测试夹具），同时 `knowledge/wiki/projects/NSFC-强场超快/` 多个真实页面被重刷。根因：`test_criteria_calibration_once` 只 patch 了 `proposal_lifecycle.PROPOSALS_ROOT`/`PROJECT_ROOT`，但 `feedback_archive` 的 `RAW_PROJECTS_DIR` 与 `micro_scheduler._sync_proposal_to_kb` 仍指向真实项目根；approve 分支归档时把 `t-approve` 写进真实知识库，并触发真实 `kb_proposal_reorg` 子进程。
+
+- **修复（`scripts/tests/test_criteria_calibration_once.py`）**：setup 中把 `feedback_archive.RAW_PROJECTS_DIR` 指向临时根，并 stub `micro_scheduler._sync_proposal_to_kb`（本套件只断言校准样本单次记账，不校验 KB 同步）；teardown 恢复两处原值。
+- **语义边界**：仅测试隔离，不动 `feedback_archive`/`proposal_kb_sync`/`kb_proposal_reorg` 生产逻辑；不改评分口径、阈值与课题生命周期状态。
+- **验证**：该套件单跑 **11/11 通过**，运行后 `knowledge/raw/projects/` 与 `knowledge/wiki/projects/` 无新增写入；随后全量 `self_test --module` **3798/3798 全绿**（159.7s）。
+- **存量清理**：02:03 由旧测试写出的 `knowledge/raw/projects/t-approve/` 已删除（untracked、内容为测试占位），其余 `raw/projects/` 目录未动。
+
 ## v7.3.68 - 2026-11-08 校准套件去 LLM 依赖：供应商不可用时不再卡满超时
 
 > 巡检实例驱动：11-08 01:0x 全量 `self_test --module` 耗时由 11-07 记录的 333.3s 增至约 24min，期间 `test_criteria_calibration_once` 通过真实 handler 走到 `submit_feedback → _run_hermes("writer", timeout=480)`；hermes writer 侧供应商不可用时，reject/pause 两个 verdict 各卡满 480s 超时。该套件断言的是「同一次裁决只记一次校准样本」，与 writer 结构化产物无关。
