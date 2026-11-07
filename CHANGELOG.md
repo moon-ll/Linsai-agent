@@ -1,5 +1,25 @@
 # 变更记录
 
+## v7.3.71 - 2026-11-08 周末修复扫描不再误报缺失 cron（input 名映射对齐）
+
+> 巡检实例驱动：11-08 06:12 的 `--repair --dry-run` 每轮固定输出 `weekend_input: missing cron lc-weekend-weekend-input`，但实际安装的 cron 为 `lc-weekend-input`。根因：`orchestrator._run_weekend_repair` 仍用通用公式 `lc-weekend-{job_key.replace('_','-')}` 反推 cron 名，而 v6.9.98 已把 input 首轮 cron 统一改名为 `lc-weekend-input` 并登记进 `cron_manifest`；output/reflection 保持旧名，故只有 input 出现永久性误报。
+
+- **修复（`scripts/lifecycle/orchestrator.py`）**：`_run_weekend_repair` 按 `WEEKEND_INPUT_CRON_NAME` 对 `weekend_input` 单独映射，其余阶段仍用通用映射名；新增对 `WEEKEND_INPUT_CRON_NAME`/`WEEKEND_JOB_INPUT` 的导入。
+- **新增测试（`scripts/tests/test_cron_stale_weekend_grace.py`）**：cron 齐全时零 `missing cron`；cron 缺失时报 `lc-weekend-input` 且不再出现 double-weekend 名（3 断言）。
+- **语义边界**：仅修正 repair 的只读检查口径；不改 cron 安装逻辑、调度时刻、评分口径、阈值与课题生命周期状态。
+- **验证**：该套件单跑 22/22 通过；修复后 `--repair --dry-run` 三个周末阶段均为 `ok`；随后全量 `self_test --module` **3804/3804 全绿**（137.0s）。
+
+## v7.3.70 - 2026-11-08 测试隔离补口：KB reorg 子进程不再写穿真实知识库
+
+> 巡检实例驱动：11-08 05:08 全量 `self_test --module` 运行期间，`knowledge/wiki/projects/NSFC-强场超快/{versions,reports}` 下 30 个真实课题页被同步重写，`created`/`updated`/`同步时间` 全部改为 05:08:41Z。根因：`micro_scheduler._sync_proposal_to_kb` 除调用 `ProposalKbSync.sync_proposal` 外，还以**子进程**执行 `kb_proposal_reorg.py --apply`；子进程不继承 `patch_module_root` 的隔离根，因此前序套件未 patch 该函数时（如 `test_transition_reset_jobs` 的审核退回链路）会全量重排真实 `versions/reports`。v7.3.69 只堵住了 `test_criteria_calibration_once` 单点，未覆盖该通用链路。
+
+- **修复（`scripts/tests/test_runner.py`）**：模块导入时置 `LINSAI_TEST_MODE=1`，标记当前为测试进程。
+- **修复（`scripts/lifecycle/micro_scheduler.py`）**：`_sync_proposal_to_kb` 在测试模式下一律直接返回，不实例化 `ProposalKbSync`、不起 reorg 子进程；生产路径不变。
+- **新增测试（`scripts/tests/test_kb_sync_test_guard.py`）**：断言测试模式零调用、非测试模式恢复 `sync_proposal + reorg` 链路（3 断言）。
+- **语义边界**：仅测试隔离，不改评分口径、阈值、课题生命周期状态与 `kb_proposal_reorg` 生产逻辑。
+- **验证**：新套件 **3/3 通过**；随后全量 `self_test --module` **3801/3801 全绿**（129.5s）；对 `knowledge/wiki/projects` 119 个文件做运行前后 mtime 快照对比，**零变化**（修复前同口径为 30 页被改写）。
+- **存量说明**：05:08 已被改写的 30 页仅时间戳变化、正文未变，原始 `created` 值已不可考，故未回退；如需恢复语义时间，应人工确认后再操作。
+
 ## v7.3.69 - 2026-11-08 测试零污染补口：校准套件的知识库写入改为临时目录
 
 > 巡检实例驱动：11-08 02:03 全量 `self_test --module` 结束后，`knowledge/raw/projects/` 下出现时间戳为 02:03 的 `t-approve/`（占位 brief + 空草稿，内容全为测试夹具），同时 `knowledge/wiki/projects/NSFC-强场超快/` 多个真实页面被重刷。根因：`test_criteria_calibration_once` 只 patch 了 `proposal_lifecycle.PROPOSALS_ROOT`/`PROJECT_ROOT`，但 `feedback_archive` 的 `RAW_PROJECTS_DIR` 与 `micro_scheduler._sync_proposal_to_kb` 仍指向真实项目根；approve 分支归档时把 `t-approve` 写进真实知识库，并触发真实 `kb_proposal_reorg` 子进程。

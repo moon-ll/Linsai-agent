@@ -187,6 +187,29 @@ class CronStaleWeekendGraceTests(TestSuite):
                        [s.split(" ")[0] for s in result.get("stale", [])],
                        "告警含 micro-scheduler")
 
+    # ── 修复 2b：周末 repair 的 input cron 名映射 ──
+
+    def _test_weekend_repair_input_cron_name(self):
+        """weekend_input 应按 lc-weekend-input 对账，不得误报 double-weekend 名。"""
+        import lifecycle.orchestrator as orch
+        crons = [
+            {"name": "lc-weekend-input", "schedule": "30 9 * * 6", "status": "active"},
+            {"name": "lc-weekend-weekend-output", "schedule": "0 14 * * 6", "status": "active"},
+            {"name": "lc-weekend-weekend-reflection", "schedule": "30 9 * * 0", "status": "active"},
+        ]
+        res = orch._run_weekend_repair(None, dry_run=True, lifecycle_crons=crons)
+        actions = [a.strip() for item in res["repaired"] for a in item.get("actions", [])]
+        self.assert_eq([a for a in actions if a.startswith("missing cron")], [],
+                       "cron 齐全时不应有任何 missing cron")
+
+        res2 = orch._run_weekend_repair(None, dry_run=True, lifecycle_crons=[])
+        acts2 = [a.strip() for item in res2["repaired"] if item.get("job") == "weekend_input"
+                 for a in item.get("actions", [])]
+        self.assert_eq("missing cron lc-weekend-input" in acts2, True,
+                       "缺失时报 lc-weekend-input")
+        self.assert_eq(any("lc-weekend-weekend-input" in a for a in acts2), False,
+                       "不得再报 double-weekend 名")
+
     # ── 修复 2：首跑前"从未执行"宽限 ──
 
     def _test_fresh_daily_cron_before_first_run_not_flagged(self):
@@ -244,6 +267,7 @@ class CronStaleWeekendGraceTests(TestSuite):
         self._test_runs_today_wildcard_and_garbage()
         self._test_weekend_paused_cron_not_flagged()
         self._test_running_day_stale_still_flagged()
+        self._test_weekend_repair_input_cron_name()
         self._test_fresh_daily_cron_before_first_run_not_flagged()
         self._test_dead_cron_never_ran_still_flagged()
         self._test_repair_cron_grace_boundary()

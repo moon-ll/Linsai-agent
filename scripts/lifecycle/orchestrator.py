@@ -21,6 +21,8 @@ from .constants import (
     STEP_CRITIC,
     STEP_MONITOR,
     STEP_WRITER,
+    WEEKEND_INPUT_CRON_NAME,
+    WEEKEND_JOB_INPUT,
     WEEKEND_JOBS,
 )
 from .utils import (
@@ -619,7 +621,12 @@ def _run_weekend_repair(
             actions.append(f" {job_key} 超过重试次数，需人工介入")
 
         # 3. 确保对应 cron 存在（仅检查，不立即创建；setup_weekend_crontab 负责安装）
-        cron_name = f"lc-weekend-{job_key.replace('_', '-')}"
+        # input 自 v6.9.98 起统一为 lc-weekend-input，其余仍用通用映射名
+        cron_name = (
+            WEEKEND_INPUT_CRON_NAME
+            if job_key == WEEKEND_JOB_INPUT
+            else f"lc-weekend-{job_key.replace('_', '-')}"
+        )
         if cron_name not in active_names:
             actions.append(f" missing cron {cron_name}")
 

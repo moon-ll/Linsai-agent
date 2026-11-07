@@ -13,6 +13,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 from datetime import datetime, date, timezone
 from pathlib import Path
@@ -737,7 +738,14 @@ def _sync_proposal_to_kb(proposal_id: str) -> None:
     调用 proposal_kb_sync.sync_proposal() 刷新 proposals/ 页面，
     调用 kb_proposal_reorg 刷新 versions/ 和 reports/ 页面。
     同步失败不影响主流程，仅记录日志。
+
+    v7.3.70：测试模式下直接跳过。kb_proposal_reorg 以子进程执行，不继承
+    patch_module_root 的隔离根，会把真实 knowledge/wiki/projects 的
+    versions/reports 全量重写（实测 2026-11-08 全量回归把 30 个真实课题页
+    的 created/updated 改成测试时刻），故测试进程内一律零写入。
     """
+    if os.environ.get("LINSAI_TEST_MODE") == "1":
+        return
     try:
         import proposal_kb_sync as pks
         sync = pks.ProposalKbSync()

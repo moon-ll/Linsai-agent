@@ -25,6 +25,10 @@ if str(_SCRIPTS_DIR) not in sys.path:
 
 REAL_ROOT = _SCRIPTS_DIR.parent.resolve()
 
+# v7.3.70：测试模式标记——供生产侧识别"当前为测试进程"并跳过不可隔离的
+# 子进程写盘（如 micro_scheduler → kb_proposal_reorg 子进程绕过 patch_module_root）
+os.environ.setdefault("LINSAI_TEST_MODE", "1")
+
 
 class TestResult:
     """单个测试用例的结果"""
