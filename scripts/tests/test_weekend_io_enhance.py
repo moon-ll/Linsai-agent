@@ -129,6 +129,54 @@ class WeekendIoEnhanceTests(TestSuite):
             __import__("weekend_pipeline.output_jobs", fromlist=["x"])._extract_daily_knowledge)
         self.assert_true("sources[:8]" in src, "萃取来源应扩到 8 条")
 
+        # ── 10. v7.3.64: 归档萃取 LLM 失败不再静默降级 ──────────
+        # 背景：11-07 16:16/17:20 全 Provider 失败后 job 仍标 done 且
+        # 萃取 0/0/0/0（假收敛）。修复后 _llm_json 返回 None 应诚实
+        # 返回 success=False，交由 failed 重试通道自动重跑。
+        import shutil as _sh
+        from test_runner import create_isolated_env, patch_module_root, REAL_ROOT
+        tmp = create_isolated_env()
+        _orig_project_root = None
+        try:
+            for stage in ["drafts", "optimizing", "pending_review", "archived"]:
+                (tmp / "research_proposals" / stage).mkdir(parents=True, exist_ok=True)
+            prop = tmp / "research_proposals" / "optimizing" / "general-t-20260101"
+            (prop / "04_proposal").mkdir(parents=True)
+            (prop / "04_proposal" / "proposal-draft.md").write_text(
+                "# 测试申请书\n\nBerry 曲率萃取测试内容。", encoding="utf-8")
+            standards = REAL_ROOT / "memory" / "nsfc-standards.json"
+            if standards.exists():
+                _sh.copy(standards, tmp / "memory" / "nsfc-standards.json")
+            for m in list(sys.modules):
+                if m.startswith("weekend_pipeline") or m.startswith("proposal_lifecycle"):
+                    del sys.modules[m]
+            import paths
+            _orig_project_root = paths.PROJECT_ROOT
+            paths.PROJECT_ROOT = tmp
+            import proposal_lifecycle.constants as plc
+            plc.PROJECT_ROOT = tmp
+            plc.PROPOSALS_ROOT = tmp / "research_proposals"
+            patch_module_root("weekend_pipeline", tmp)
+            patch_module_root("proposal_lifecycle", tmp)
+            import weekend_pipeline.output_jobs as oj2
+            _orig_llm, _orig_avail = oj2._llm_json, oj2.is_llm_available
+            try:
+                oj2.is_llm_available = lambda: True
+                oj2._llm_json = lambda *a, **k: None
+                r = oj2._extract_archived_proposal("general-t-20260101")
+                self.assert_true(r.get("success") is False,
+                                 "LLM 失败应诚实返回 success=False（不再假收敛）")
+                self.assert_true("LLM" in r.get("error", ""),
+                                 "错误信息应标明 LLM 失败原因")
+                self.assert_true(r.get("archive_result", {}).get("success") is True,
+                                 "归档产物结果应保留在返回值中")
+            finally:
+                oj2._llm_json, oj2.is_llm_available = _orig_llm, _orig_avail
+        finally:
+            if _orig_project_root is not None:
+                paths.PROJECT_ROOT = _orig_project_root
+            _sh.rmtree(tmp, ignore_errors=True)
+
 
 def main() -> None:
     suite = WeekendIoEnhanceTests()

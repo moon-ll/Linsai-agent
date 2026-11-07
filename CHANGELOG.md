@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.64 - 2026-11-07 输出端窄修：归档提取 LLM 失败不再静默降级（假收敛根治）
+
+> 巡检实例驱动：11-07 16:16 与 17:20 两次全 Provider 失败（minimax 配额 429 + kimi/claude/glm 全超时，962s）后，`output_extract_archived_proposal_*` job 仍标 done 且萃取 0/0/0/0——`_llm_json(...) or {}` 把硬失败伪装成"来源无可萃取"。
+
+- **修复（`scripts/weekend_pipeline/output_jobs.py` 归档提取路径）**：`_llm_json` 返回 None（LLM 调用失败或解析失败）时显式返回 `success=False` + 错误说明，交由 failed 重试通道（v7.2.46）在 LLM 恢复后自动重跑；`archive_result` 保留在返回值中，归档产物不丢失。日常知识萃取路径（v6.10.12 已有全空告警）不受影响。
+- **语义边界**：LLM 成功但确实无可萃取条目（返回空类目）仍为 `success=True`——只根除"调用失败被伪装成空结果"，不引入无谓重试循环。
+- **测试**：`scripts/tests/test_weekend_io_enhance.py` 新增 3 断言（隔离环境 + `_llm_json`→None 注入）：诚实失败、错误信息可读、归档结果保留；套件 18→**21/21**。
+- **实跑验证**：11-07 16:00 轮 `general-quantum-geometry-inversion-20260726` 归档成功但萃取为空（假收敛实例），重跑两次均遇全 Provider 失败复现同型；修复后该类场景将进入 failed 状态待自动重试而非假 done。
+
 ## v7.3.63 - 2026-11-07 章节终评回流：backfill_manual_rereview 新增 --sections（sha256 闸门 + 不覆盖 last_score）
 
 > 收尾定稿：五章终评报告已对应当前正文，但账本 `last_score` 仍是旧口径单章分。按用户硬约束“不许悄悄覆盖”，新增只读终评报告的回流入口。

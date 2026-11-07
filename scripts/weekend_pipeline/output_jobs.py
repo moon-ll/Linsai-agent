@@ -253,7 +253,19 @@ def _extract_archived_proposal(proposal_id: str, dry_run: bool = False) -> Dict[
   "papers": [{{"title": "...", "authors": "...", "source_passage": "..."}}]
 }}
 """
-    extracted = _llm_json(system, user, timeout=120) or {}
+    # v7.3.64: LLM 调用/解析失败（加固版 _llm_json 返回 None）不得静默
+    # 降级为空结果——11-07 16:16 与 17:20 两次实例：全 Provider 失败后
+    # job 仍标 done 且萃取 0/0/0/0（假收敛，与"来源确实无可萃取"无法
+    # 区分）。改为诚实返回 success=False，交由 failed 重试通道（v7.2.46）
+    # 在 LLM 恢复后自动重跑；archive_result 保留在返回值中不丢失。
+    _raw_extracted = _llm_json(system, user, timeout=120)
+    if _raw_extracted is None:
+        return {
+            "success": False,
+            "error": "LLM 萃取调用/解析失败（原实现会静默降级为空结果）",
+            "archive_result": archive_result,
+        }
+    extracted = _raw_extracted
 
     results: Dict[str, List[Dict[str, Any]]] = {"concepts": [], "methods": [], "people": [], "papers": []}
     source_meta = {"title": proposal_id, "source_type": "archived_proposal"}
