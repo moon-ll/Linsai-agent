@@ -2,9 +2,9 @@
 title: "CoNb4Se8 层状交变磁性化合物的电子结构（ARPES+DFT）"
 type: "papers"
 created: "2026-11-01T04:52:22Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-07T10:57:50Z"
 tags: ["交变磁性", "ARPES", "DFT", "能带结构", "CoNb4Se8"]
-related: ["2503.16670", "Berry", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁性", "交变磁性（altermagnetism）", "层间耦合", "强场超快", "强场超快光学", "拓扑材料", "自旋分裂能带", "自旋劈裂", "自旋泵浦", "角分辨光电子能谱", "贝里相位", "超快自旋动力学", "非线性光学"]
+related: ["2503.16670", "Berry", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁性", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "层间耦合", "强场超快", "强场超快光学", "拓扑材料", "自旋分裂能带", "自旋劈裂", "自旋泵浦", "角分辨光电子能谱", "贝里相位", "超快自旋动力学", "非线性光学"]
 source_raw: "2025-2503.16670-electronic-structure-of-a-layered-altermagnetic-compound-con.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,6 +49,17 @@ review_status: "pending"
 - 原始材料：2025-2503.16670-electronic-structure-of-a-layered-altermagnetic-compound-con.md
 - 蒸馏时间：2026-11-01T04:52:22Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：ARPES + DFT 对照测定层状交变磁性化合物 CoNb₄Se₈ 电子结构
+
+**原理**：角分辨光电子能谱实测与第一性原理计算相互印证：在 M-Γ-M 高对称线上观测到交变磁性特征的自旋分裂能带，费米面形貌与计算一致——为交变磁性（倒空间动量依赖、非均匀自旋劈裂）提供直接能谱学证据。
+
+**适用边界**：摘要级：是否自旋分辨实测到劈裂两支的相反极化未确认；劈裂量级（meV/eV）、Néel 温度、磁结构与层间耦合强度均未给；元数据级蒸馏未读原文，不可作定量依据引用。
+**代表作**：Electronic structure of a layered altermagnetic compound CoNb₄Se₈, arXiv:2503.16670 (2025)
+*方法卡回补 2026-11-01*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -58,6 +69,7 @@ review_status: "pending"
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁性]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[层间耦合]]
 - [[强场超快]]
@@ -71,13 +83,3 @@ review_status: "pending"
 - [[超快自旋动力学]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->
-
-## 研究方法（方法卡）
-<!-- methods-backfill:v1 -->
-**方法**：ARPES + DFT 对照测定层状交变磁性化合物 CoNb₄Se₈ 电子结构
-
-**原理**：角分辨光电子能谱实测与第一性原理计算相互印证：在 M-Γ-M 高对称线上观测到交变磁性特征的自旋分裂能带，费米面形貌与计算一致——为交变磁性（倒空间动量依赖、非均匀自旋劈裂）提供直接能谱学证据。
-
-**适用边界**：摘要级：是否自旋分辨实测到劈裂两支的相反极化未确认；劈裂量级（meV/eV）、Néel 温度、磁结构与层间耦合强度均未给；元数据级蒸馏未读原文，不可作定量依据引用。
-**代表作**：Electronic structure of a layered altermagnetic compound CoNb₄Se₈, arXiv:2503.16670 (2025)
-*方法卡回补 2026-11-01*

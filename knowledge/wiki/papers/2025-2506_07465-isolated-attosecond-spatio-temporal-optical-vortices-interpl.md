@@ -2,7 +2,7 @@
 title: "2025-2506_07465-isolated-attosecond-spatio-temporal-optical-vortices-interpl"
 type: "papers"
 created: "2026-08-29T08:13:55Z"
-updated: "2026-10-31T11:45:26Z"
+updated: "2026-11-06T03:55:10Z"
 tags: []
 related: ["2506.07465", "FROG", "Sala", "孤立阿秒脉冲", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.07465-isolated-attosecond-spatio-temporal-optical-vortices-interpl.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-vortex-oam-hhg-20261101"]
+proposals_citations: "{'general-vortex-oam-hhg-20261101': ['adversarial-review']}"
 ---
 
 # 孤立阿秒时空光学涡旋：拓扑荷与频率的相互作用

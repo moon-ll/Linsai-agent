@@ -2,9 +2,9 @@
 title: "2026-2604_10304-probing-lattice-fluctuations-using-solid-state-high-harmonic"
 type: "papers"
 created: "2026-08-29T03:33:23Z"
-updated: "2026-10-31T11:49:43Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2604.10304", "Berry", "Ghimire", "Han", "Probing lattice fluctuations using solid-state high-harmonic spectroscopy", "TDDFT", "三步模型", "光波电子学", "固体高次谐波", "固体高次谐波产生", "密度泛函微扰理论", "强场超快", "强场驱动", "电荷密度波", "相干声子", "相干控制", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2604.10304", "Berry", "Ghimire", "Han", "Long", "Probing lattice fluctuations using solid-state high-harmonic spectroscopy", "TDDFT", "三步模型", "光波电子学", "固体高次谐波", "固体高次谐波产生", "密度泛函微扰理论", "强场超快", "强场驱动", "电荷密度波", "相干声子", "相干控制", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.10304-probing-lattice-fluctuations-using-solid-state-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -278,6 +278,7 @@ Hits both of your solid-HHG pillars. Conceptually the largest impact: 'T2 is no 
 - [[Berry]]
 - [[Ghimire]]
 - [[Han]]
+- [[Long]]
 - [[Probing lattice fluctuations using solid-state high-harmonic spectroscopy]]
 - [[TDDFT]]
 - [[三步模型]]

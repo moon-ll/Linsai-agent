@@ -2,9 +2,9 @@
 title: "2025-2508_18818-quantum-geometry-in-low-energy-linear-and-nonlinear-optical"
 type: "papers"
 created: "2026-08-29T02:56:12Z"
-updated: "2026-10-31T11:46:12Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2508.18818", "Berry", "Berry 曲率", "Berry曲率", "DFT计算", "Gao", "MnPS3", "Rashba自旋劈裂", "Wannier函数", "Weyl半金属", "Yan", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "quantum metric", "交变磁体", "反常霍尔效应", "强场驱动", "强场高次谐波", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
+related: ["2508.18818", "Berry", "Berry 曲率", "Berry曲率", "DFT计算", "Gao", "Krempaský", "MnPS3", "Rashba自旋劈裂", "Wannier函数", "Weyl半金属", "Yan", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "quantum metric", "交变磁体", "反常霍尔效应", "强场驱动", "强场高次谐波", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2508.18818-quantum-geometry-in-low-energy-linear-and-nonlinear-optical.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -188,6 +188,7 @@ merged_from: ["wiki/papers/2508.18818.md"]
 - [[Berry曲率]]
 - [[DFT计算]]
 - [[Gao]]
+- [[Krempaský]]
 - [[MnPS3]]
 - [[Rashba自旋劈裂]]
 - [[Wannier函数]]

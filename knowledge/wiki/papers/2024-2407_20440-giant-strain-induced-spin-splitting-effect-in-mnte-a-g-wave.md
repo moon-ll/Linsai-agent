@@ -2,9 +2,9 @@
 title: "2024-2407_20440-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave"
 type: "papers"
 created: "2026-09-26T12:30:33Z"
-updated: "2026-10-31T11:42:44Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2407.20440", "Berry", "Berry 曲率", "arpes", "quantum metric", "强场超快", "强场超快光学", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量"]
+related: ["2407.20440", "Berry", "Berry 曲率", "Osumi", "arpes", "quantum metric", "Šmejkal", "强场超快", "强场超快光学", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量"]
 source_raw: "2024-2407.20440-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,8 +98,10 @@ digest_level: "fulltext"
 - [[2407.20440]]
 - [[Berry]]
 - [[Berry 曲率]]
+- [[Osumi]]
 - [[arpes]]
 - [[quantum metric]]
+- [[Šmejkal]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

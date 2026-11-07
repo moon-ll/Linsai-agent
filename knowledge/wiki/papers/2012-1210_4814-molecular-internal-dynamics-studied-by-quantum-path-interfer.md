@@ -2,9 +2,9 @@
 title: "2012-1210_4814-molecular-internal-dynamics-studied-by-quantum-path-interfer"
 type: "papers"
 created: "2026-08-29T17:11:42Z"
-updated: "2026-10-25T18:57:02Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["TDSE", "pump-probe", "三步模型", "交变磁体", "强场电离", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生"]
+related: ["Long", "TDSE", "pump-probe", "三步模型", "交变磁体", "强场电离", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2012-1210.4814-molecular-internal-dynamics-studied-by-quantum-path-interfer.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -123,6 +123,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Long]]
 - [[TDSE]]
 - [[pump-probe]]
 - [[三步模型]]

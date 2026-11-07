@@ -2,9 +2,9 @@
 title: "V合金化MoTe2的应变/电场可调谷极化：面向谷电子学应用的第一性原理研究"
 type: "papers"
 created: "2026-09-22T10:54:19Z"
-updated: "2026-10-31T11:50:32Z"
+updated: "2026-11-07T10:57:51Z"
 tags: ["谷电子学", "TMD", "MoTe2", "磁性合金", "DFT", "强场调控", "HHG候选体系", "deepxiv-论文库", "深度解析", "valleytronics", "2D TMD", "ferrovalley", "alloy engineering"]
-related: ["Berry", "DFT计算", "Han", "Strain- and Electric-Field-Tunable Valley Polarization in Mo0.75V0.25Te2 (Mo3VTe8)", "arpes", "二维材料HHG", "光场调控", "强场超快", "强场超快光学", "强场驱动", "时间分辨ARPES", "时间反演对称破缺", "能谷极化", "自旋-轨道耦合", "自旋劈裂", "谷极化"]
+related: ["Berry", "DFT计算", "Han", "Long", "Strain- and Electric-Field-Tunable Valley Polarization in Mo0.75V0.25Te2 (Mo3VTe8)", "arpes", "二维材料HHG", "光场调控", "强场超快", "强场超快光学", "强场驱动", "时间分辨ARPES", "时间反演对称破缺", "能谷极化", "自旋-轨道耦合", "自旋劈裂", "谷极化"]
 source_raw: "2026-260619954-strain-and-electric-field-tunable-valley-pola.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -164,6 +164,7 @@ Plausible candidate for valley-HHG measurements and for time-domain valleytronic
 - [[Berry]]
 - [[DFT计算]]
 - [[Han]]
+- [[Long]]
 - [[Strain- and Electric-Field-Tunable Valley Polarization in Mo0.75V0.25Te2 (Mo3VTe8)]]
 - [[arpes]]
 - [[二维材料HHG]]

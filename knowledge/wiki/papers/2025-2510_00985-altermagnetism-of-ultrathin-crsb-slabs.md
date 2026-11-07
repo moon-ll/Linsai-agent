@@ -2,9 +2,9 @@
 title: "Altermagnetism of ultrathin CrSb slabs"
 type: "papers"
 created: "2026-08-28T11:17:28Z"
-updated: "2026-10-31T11:46:33Z"
+updated: "2026-11-07T10:57:50Z"
 tags: ["交变磁体", "CrSb", "ultrathin slabs", "first-principles", "strong-field-relevant", "ultrafast-readout-candidate"]
-related: ["2510.00985", "CrSb", "Han", "altermagnetic order parameter", "arpes", "exchange splitting", "general-order-parameter-ultrafast-readout-20260727", "strong-field induced spin dynamics", "ultrafast magneto-optical readout", "交变磁体", "强场超快", "强场驱动"]
+related: ["2510.00985", "CrSb", "Han", "Krempaský", "altermagnetic order parameter", "arpes", "exchange splitting", "general-order-parameter-ultrafast-readout-20260727", "strong-field induced spin dynamics", "ultrafast magneto-optical readout", "Šmejkal", "交变磁体", "强场超快", "强场驱动"]
 source_raw: "2025-2510.00985-altermagnetism-of-ultrathin-crsb-slabs.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -144,12 +144,14 @@ CrSb结晶为六方NiAs型结构（空间群P63/mmc），沿c轴呈反平行自�
 - [[2510.00985]]
 - [[CrSb]]
 - [[Han]]
+- [[Krempaský]]
 - [[altermagnetic order parameter]]
 - [[arpes]]
 - [[exchange splitting]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[strong-field induced spin dynamics]]
 - [[ultrafast magneto-optical readout]]
+- [[Šmejkal]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[强场驱动]]

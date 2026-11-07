@@ -2,9 +2,9 @@
 title: "Altermagnetic lifting of Kramers spin degeneracy"
 type: "papers"
 created: "2026-10-06T04:50:27Z"
-updated: "2026-10-31T11:41:45Z"
+updated: "2026-11-07T10:57:50Z"
 tags: ["altermagnetism", "Kramers-degeneracy", "ARPES", "MnTe", "ultrafast-spin", "strong-field-candidate"]
-related: ["CrSb", "Kramers-spin-degeneracy", "altermagnetic-order", "arpes", "general-new-idea-20260822", "spintronics", "strong-field-HHG", "ultrafast-magnetization-dynamics", "三步模型", "交变磁体", "强场超快", "强场超快光学", "强场驱动"]
+related: ["CrSb", "Kramers-spin-degeneracy", "Krempaský", "altermagnetic-order", "arpes", "general-new-idea-20260822", "spintronics", "strong-field-HHG", "ultrafast-magnetization-dynamics", "Šmejkal", "三步模型", "交变磁体", "强场超快", "强场超快光学", "强场驱动"]
 source_raw: "2024-2402.01613-altermagnetic-lifting-of-kramers-spin-degeneracy.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -83,12 +83,14 @@ review_status: "pending"
 
 - [[CrSb]]
 - [[Kramers-spin-degeneracy]]
+- [[Krempaský]]
 - [[altermagnetic-order]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[spintronics]]
 - [[strong-field-HHG]]
 - [[ultrafast-magnetization-dynamics]]
+- [[Šmejkal]]
 - [[三步模型]]
 - [[交变磁体]]
 - [[强场超快]]

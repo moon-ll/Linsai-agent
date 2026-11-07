@@ -2,9 +2,9 @@
 title: "Ubiquitous van der Waals altermagnetism with sliding/moire ferroelectricity"
 type: "papers"
 created: "2026-09-29T04:50:46Z"
-updated: "2026-10-31T11:47:54Z"
+updated: "2026-11-07T10:57:50Z"
 tags: ["交变磁性", "滑动铁电性", "范德华材料", "第一性原理", "反平行堆叠"]
-related: ["Berry", "Berry 曲率", "Han", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁性（altermagnetism）", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场超快", "强场超快光学", "摩尔铁电", "滑动铁电", "自旋劈裂", "超快磁光", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Berry 曲率", "Han", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场超快", "强场超快光学", "摩尔铁电", "滑动铁电", "自旋劈裂", "超快磁光", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-s11433-025-2698-5-ubiquitous-van-der-waals-altermagnetism-with-slidingmoire-fe.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -86,6 +86,7 @@ review_status: "pending"
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]

@@ -2,9 +2,9 @@
 title: "2026-2607_06395-attosecond-metrology-of-bright-quantum-light"
 type: "papers"
 created: "2026-08-29T14:48:28Z"
-updated: "2026-10-31T12:59:27Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2607.06395", "Attosecond metrology of bright quantum light", "Rasputnyi", "Stammer", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "压缩态", "固体高次谐波", "强关联体系", "强场驱动", "量子几何", "阿秒科学"]
+related: ["2607.06395", "Attosecond metrology of bright quantum light", "Long", "Rasputnyi", "Stammer", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "压缩态", "固体高次谐波", "强关联体系", "强场驱动", "量子几何", "阿秒科学"]
 source_raw: "2026-2607.06395-attosecond-metrology-of-bright-quantum-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -197,6 +197,7 @@ BSV 场的 streaking trace 显示：
 
 - [[2607.06395]]
 - [[Attosecond metrology of bright quantum light]]
+- [[Long]]
 - [[Rasputnyi]]
 - [[Stammer]]
 - [[bright squeezed vacuum]]

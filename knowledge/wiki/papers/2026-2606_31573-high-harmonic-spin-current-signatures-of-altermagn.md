@@ -2,9 +2,9 @@
 title: "高次谐波自旋流作为交变磁自旋群对称性的动力学探针"
 type: "papers"
 created: "2026-08-21T04:50:14Z"
-updated: "2026-10-31T12:59:12Z"
+updated: "2026-11-07T10:57:51Z"
 tags: ["高次谐波", "自旋流", "交变磁", "自旋群对称性", "HHG光谱学", "动力学选择定则"]
-related: ["2606.31573", "Berry", "CrSb", "Han", "Mizuno", "arpes", "quantum metric", "交变磁态(altermagnet)", "强场超快", "强场超快光学", "电荷流谐波vs自旋流谐波", "相干声子", "自旋劈裂", "自旋点群(SPG)", "自旋电子学动力学探测", "量子几何", "高次谐波选择定则"]
+related: ["2606.31573", "Berry", "CrSb", "Han", "Long", "Mizuno", "arpes", "quantum metric", "交变磁态(altermagnet)", "强场超快", "强场超快光学", "电荷流谐波vs自旋流谐波", "相干声子", "自旋劈裂", "自旋点群(SPG)", "自旋电子学动力学探测", "量子几何", "高次谐波选择定则"]
 source_raw: "2026-2606.31573-high-harmonic-spin-current-signatures-of-altermagn.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -178,6 +178,7 @@ This paper is directly relevant to Lin Sai's core interest in using HHG spectros
 - [[Berry]]
 - [[CrSb]]
 - [[Han]]
+- [[Long]]
 - [[Mizuno]]
 - [[arpes]]
 - [[quantum metric]]

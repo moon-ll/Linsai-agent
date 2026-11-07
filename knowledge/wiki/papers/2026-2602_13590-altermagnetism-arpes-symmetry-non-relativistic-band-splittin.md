@@ -2,9 +2,9 @@
 title: "2026-2602_13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin"
 type: "papers"
 created: "2026-08-29T03:01:53Z"
-updated: "2026-10-31T11:48:54Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2602.13590", "Berry", "Berry 曲率", "CrSb", "Han", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "Šmejkal 等人", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "时间反演对称性破缺", "自旋劈裂", "范德华异质结", "莫尔超晶格", "量子几何", "非线性光学", "非线性霍尔效应"]
+related: ["2602.13590", "Berry", "Berry 曲率", "CrSb", "Han", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "Šmejkal", "Šmejkal 等人", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "时间反演对称性破缺", "自旋劈裂", "范德华异质结", "莫尔超晶格", "量子几何", "非线性光学", "非线性霍尔效应"]
 source_raw: "2026-2602.13590-altermagnetism-arpes-symmetry-non-relativistic-band-splittin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -219,6 +219,7 @@ merged_from: ["wiki/papers/2602.13590.md"]
 - [[arpes]]
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[Šmejkal]]
 - [[Šmejkal 等人]]
 - [[交变磁体]]
 - [[反常霍尔效应]]

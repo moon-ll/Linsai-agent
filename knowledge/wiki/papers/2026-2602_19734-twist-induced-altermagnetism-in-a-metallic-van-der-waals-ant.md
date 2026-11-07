@@ -2,9 +2,9 @@
 title: "2026-2602_19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant"
 type: "papers"
 created: "2026-08-29T02:51:52Z"
-updated: "2026-10-31T11:49:00Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2602.19734", "Berry", "Berry 曲率", "CrSb", "MnPS3", "Wannier函数", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁性（altermagnetism）", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "扭转电子学", "自旋劈裂", "超快自旋动力学", "量子几何"]
+related: ["2602.19734", "Berry", "Berry 曲率", "CrSb", "MnPS3", "Wannier函数", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "Šmejkal", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "扭转电子学", "自旋劈裂", "超快自旋动力学", "量子几何"]
 source_raw: "2026-2602.19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -214,6 +214,8 @@ merged_from: ["wiki/papers/2602.19734.md"]
 - [[arpes]]
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[Šmejkal]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[反常霍尔效应]]
 - [[层间耦合]]

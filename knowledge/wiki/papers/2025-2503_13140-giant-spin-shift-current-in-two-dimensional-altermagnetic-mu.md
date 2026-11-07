@@ -2,9 +2,9 @@
 title: "2025-2503_13140-giant-spin-shift-current-in-two-dimensional-altermagnetic-mu"
 type: "papers"
 created: "2026-08-29T10:54:29Z"
-updated: "2026-10-31T11:44:45Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2503.13140", "Berry", "CrSb", "MnPS3", "Yan", "交变磁体", "位移电流", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "非线性光学", "非线性霍尔效应"]
+related: ["2503.13140", "Berry", "CrSb", "Long", "MnPS3", "Yan", "交变磁体", "位移电流", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2503.13140-giant-spin-shift-current-in-two-dimensional-altermagnetic-mu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,6 +129,7 @@ VOI₂ 单层在 altermagnetic 相保持零净磁化但动量空间呈现非零�
 - [[2503.13140]]
 - [[Berry]]
 - [[CrSb]]
+- [[Long]]
 - [[MnPS3]]
 - [[Yan]]
 - [[交变磁体]]

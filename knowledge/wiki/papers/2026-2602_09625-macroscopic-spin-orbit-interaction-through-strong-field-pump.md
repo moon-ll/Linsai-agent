@@ -2,9 +2,9 @@
 title: "宏观自旋-轨道耦合：通过强场泵浦非均匀对齐分子集合体"
 type: "papers"
 created: "2026-10-15T18:57:41Z"
-updated: "2026-10-31T11:48:49Z"
+updated: "2026-11-07T10:57:51Z"
 tags: ["强场物理", "高次谐波", "分子对齐", "轨道角动量", "自旋-轨道耦合", "deepxiv"]
-related: ["Berry", "HHG-OAM", "pump-probe", "光场自旋-轨道耦合", "分子系综强场响应", "强场分子对准", "强场超快", "莫尔超晶格"]
+related: ["Berry", "HHG-OAM", "Long", "pump-probe", "光场自旋-轨道耦合", "分子系综强场响应", "强场分子对准", "强场超快", "莫尔超晶格"]
 source_raw: "2026-2602.09625-macroscopic-spin-orbit-interaction-through-strong-field-pump.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -72,6 +72,7 @@ review_status: "pending"
 
 - [[Berry]]
 - [[HHG-OAM]]
+- [[Long]]
 - [[pump-probe]]
 - [[光场自旋-轨道耦合]]
 - [[分子系综强场响应]]

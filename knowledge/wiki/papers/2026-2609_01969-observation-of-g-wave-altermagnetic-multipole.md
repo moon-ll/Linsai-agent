@@ -2,9 +2,9 @@
 title: "2026-2609_01969-observation-of-g-wave-altermagnetic-multipole"
 type: "papers"
 created: "2026-09-26T12:50:25Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["Berry", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
+related: ["Berry", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2026-2609.01969-observation-of-g-wave-altermagnetic-multipole.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,6 +105,7 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[Šmejkal]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[自旋劈裂]]

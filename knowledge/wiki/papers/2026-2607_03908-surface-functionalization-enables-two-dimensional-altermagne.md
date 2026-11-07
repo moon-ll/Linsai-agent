@@ -2,9 +2,9 @@
 title: "2026-2607_03908-surface-functionalization-enables-two-dimensional-altermagne"
 type: "papers"
 created: "2026-08-29T05:21:03Z"
-updated: "2026-10-31T12:59:27Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "交变磁体", "交变磁性（altermagnetism）", "强场超快", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "量子几何", "量子度规", "量子输运", "阿秒科学"]
+related: ["Berry", "Berry 曲率", "CrSb", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场超快", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "量子几何", "量子度规", "量子输运", "阿秒科学"]
 source_raw: "2026-2607.03908-surface-functionalization-enables-two-dimensional-altermagne.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,6 +108,7 @@ digest_level: "fulltext"
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[交变磁体]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[强场超快]]
 - [[强场驱动]]

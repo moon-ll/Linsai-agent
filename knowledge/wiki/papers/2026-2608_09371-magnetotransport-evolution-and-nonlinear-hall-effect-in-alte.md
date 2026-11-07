@@ -2,9 +2,9 @@
 title: "MnTe 交变磁体中的磁输运演化与非线性霍尔效应"
 type: "papers"
 created: "2026-08-28T11:23:52Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-07T10:57:51Z"
 tags: ["交变磁体", "非线性霍尔效应", "磁输运", "MnTe", "强场超快", "反常霍尔"]
-related: ["2608.09371", "Berry", "Berry curvature dipole", "Berry 曲率", "CrSb", "Wang", "arpes", "general-new-idea-20260822", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal 等人", "交变磁体", "交变磁序 altermagnetism", "反常霍尔效应", "强场太赫兹", "强场超快", "强场超快光学", "时间反演对称性破缺", "磁光泵浦-探测", "自旋劈裂", "超快自旋动力学", "非线性霍尔效应", "高次谐波产生", "高次谐波产生 (HHG)", "高次谐波光谱学"]
+related: ["2608.09371", "Berry", "Berry curvature dipole", "Berry 曲率", "CrSb", "Krempaský", "Osumi", "Wang", "arpes", "general-new-idea-20260822", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "Šmejkal 等人", "交变磁体", "交变磁序 altermagnetism", "反常霍尔效应", "强场太赫兹", "强场超快", "强场超快光学", "时间反演对称性破缺", "磁光泵浦-探测", "自旋劈裂", "超快自旋动力学", "非线性霍尔效应", "高次谐波产生", "高次谐波产生 (HHG)", "高次谐波光谱学"]
 source_raw: "2026-2608.09371-magnetotransport-evolution-and-nonlinear-hall-effect-in-alte.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -195,10 +195,13 @@ HTML 版本不可用,但 PDF 内容已足够完整。现在我已收集到充分
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
 - [[CrSb]]
+- [[Krempaský]]
+- [[Osumi]]
 - [[Wang]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[Šmejkal]]
 - [[Šmejkal 等人]]
 - [[交变磁体]]
 - [[交变磁序 altermagnetism]]

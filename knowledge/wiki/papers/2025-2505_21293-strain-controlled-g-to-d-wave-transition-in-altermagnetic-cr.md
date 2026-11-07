@@ -2,9 +2,9 @@
 title: "2025-2505_21293-strain-controlled-g-to-d-wave-transition-in-altermagnetic-cr"
 type: "papers"
 created: "2026-09-26T10:58:09Z"
-updated: "2026-10-26T10:57:19Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2505.21293", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["2505.21293", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "交变磁体", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2505.21293-strain-controlled-g-to-d-wave-transition-in-altermagnetic-cr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,19 +89,6 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2505.21293）；工具链：VASP + VASP2WANNIER90 + WannierTools + WannierBerri
 *方法卡回补 2026-09-28*
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2505.21293]]
-- [[CrSb]]
-- [[arpes]]
-- [[general-order-parameter-ultrafast-readout-20260727]]
-- [[交变磁体]]
-- [[强场驱动]]
-- [[自旋劈裂]]
-- [[莫尔超晶格]]
-- [[量子几何]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -120,3 +107,18 @@ digest_level: "fulltext"
 **适用边界**：两能带模型限 Γ 点附近低能结构；SOC 微扰处理限 Néel 矢固定沿 c；弛豫 c 偏差 7.2% 与磁矩低估提示泛函敏感；WannierBerri 电导为输运本征极限（洁净极限 SSA）。
 **代表作**：本文（arXiv:2505.21293）；工具链：VASP + VASP2WANNIER90 + WannierTools + WannierBerri
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2505.21293]]
+- [[CrSb]]
+- [[arpes]]
+- [[general-order-parameter-ultrafast-readout-20260727]]
+- [[Šmejkal]]
+- [[交变磁体]]
+- [[强场驱动]]
+- [[自旋劈裂]]
+- [[莫尔超晶格]]
+- [[量子几何]]
+<!-- /linsai-wikilinks -->

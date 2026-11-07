@@ -2,9 +2,9 @@
 title: "2024-2402_04995-observation-of-giant-spin-splitting-and-d-wave-spin-texture"
 type: "papers"
 created: "2026-08-29T05:02:11Z"
-updated: "2026-10-31T11:41:47Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "arpes", "交变磁体", "交变磁性（altermagnetism）", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "量子几何", "量子度规"]
+related: ["Berry", "Berry 曲率", "CrSb", "arpes", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2024-2402.04995-observation-of-giant-spin-splitting-and-d-wave-spin-texture.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,6 +115,7 @@ digest_level: "fulltext"
 - [[CrSb]]
 - [[arpes]]
 - [[交变磁体]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[反常霍尔效应]]
 - [[强场超快]]

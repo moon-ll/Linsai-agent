@@ -2,9 +2,9 @@
 title: "2026-2602_24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d"
 type: "papers"
 created: "2026-09-26T11:22:55Z"
-updated: "2026-10-31T11:49:05Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2602.24033", "Berry", "CrSb", "Long 等人", "arpes", "交变磁体", "层间耦合", "强场驱动", "自旋劈裂"]
+related: ["2602.24033", "Berry", "CrSb", "Long", "Long 等人", "arpes", "交变磁体", "层间耦合", "强场驱动", "自旋劈裂"]
 source_raw: "2026-2602.24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,6 +119,7 @@ digest_level: "fulltext"
 - [[2602.24033]]
 - [[Berry]]
 - [[CrSb]]
+- [[Long]]
 - [[Long 等人]]
 - [[arpes]]
 - [[交变磁体]]

@@ -2,9 +2,9 @@
 title: "Band Geometry Induced Third-Harmonic Generation"
 type: "papers"
 created: "2026-10-15T04:51:20Z"
-updated: "2026-10-31T11:45:39Z"
+updated: "2026-11-07T10:57:50Z"
 tags: ["THG", "band-geometry", "nonlinear-optics", "magnetic-point-groups", "tensor-classification", "NSFC-强场超快"]
-related: ["Berry", "Berry curvature", "Berry 曲率", "Holder", "MnPS3", "Rashba", "magnetic symmetry", "pump-probe", "quantum metric", "third-order susceptibility", "强场超快", "强场超快光学", "自旋劈裂", "量子几何", "非线性光学", "非线性霍尔效应"]
+related: ["Berry", "Berry curvature", "Berry 曲率", "Holder", "MnPS3", "Rashba", "magnetic symmetry", "pump-probe", "quantum metric", "third-order susceptibility", "Šmejkal", "强场超快", "强场超快光学", "自旋劈裂", "量子几何", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2506.27548-band-geometry-induced-third-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -98,6 +98,7 @@ review_status: "pending"
 - [[pump-probe]]
 - [[quantum metric]]
 - [[third-order susceptibility]]
+- [[Šmejkal]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[自旋劈裂]]

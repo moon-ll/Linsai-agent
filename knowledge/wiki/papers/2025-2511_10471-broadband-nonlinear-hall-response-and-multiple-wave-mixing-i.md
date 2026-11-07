@@ -2,9 +2,9 @@
 title: "2025-2511_10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i"
 type: "papers"
 created: "2026-08-29T05:33:34Z"
-updated: "2026-10-31T11:47:06Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2511.10471", "5-11", "Berry", "Berry 曲率", "CrSb", "DFT计算", "Han", "arpes", "general-order-parameter-ultrafast-readout-20260727", "quantum metric", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
+related: ["2511.10471", "5-11", "Berry", "Berry 曲率", "CrSb", "DFT计算", "Han", "Long", "arpes", "general-order-parameter-ultrafast-readout-20260727", "quantum metric", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2511.10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -253,6 +253,7 @@ arXiv:2511.10471 | https://arxiv.org/abs/2511.10471
 - [[CrSb]]
 - [[DFT计算]]
 - [[Han]]
+- [[Long]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[quantum metric]]

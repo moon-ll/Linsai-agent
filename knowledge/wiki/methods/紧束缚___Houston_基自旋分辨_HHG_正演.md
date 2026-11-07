@@ -2,14 +2,14 @@
 title: "紧束缚 + Houston 基自旋分辨 HHG 正演"
 type: "methods"
 created: "2026-10-31T11:38:12Z"
-updated: "2026-11-01T11:30:00Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["arpes", "自旋劈裂"]
+related: ["Krempaský", "Osumi", "arpes", "houston", "材料体系HHG方法", "自旋劈裂"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
 source_reliability: "reliable"
-sources: ""
+sources: ["{"title": "general-new-idea-20260822", "source_type": "archived_proposal"}"]
 - title: "general-new-idea-20260822"
 source_type: "archived_proposal"
 ---
@@ -40,9 +40,19 @@ source_type: "archived_proposal"
 ✅ 交磁体 HHG 签名的最小正演引擎（对照 Werner 3ω~15%/5ω~30% 预言）。
 ❌ 单带近似；SOC 强体系需四带；退相干 T₂ 需外置。
 
+
+
+---
+
+8 带（4V+4C）紧束缚模型，k 点默认 20³、收敛 30³；能带参数取自 ARPES（Krempaský 2024、Osumi 2024）；g 波自旋劈裂项 H_alt(k) = Δ(k)·σ_z ⊗ f(k)，Δ(k) 取 0.3–0.8 eV，f(k) 为三重方位角依赖的六方对称解析函数（与 Y₄⁻³ 四组节点面一致）。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Krempaský]]
+- [[Osumi]]
 - [[arpes]]
+- [[houston]]
+- [[材料体系HHG方法]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

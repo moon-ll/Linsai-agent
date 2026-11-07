@@ -2,9 +2,9 @@
 title: "2025-2504_12298-projectively-implemented-altermagnetism-in-an-exactly-solvab"
 type: "papers"
 created: "2026-08-30T04:52:46Z"
-updated: "2026-10-31T11:44:58Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Šmejkal 等人", "交变磁体", "交变磁性（altermagnetism）", "强场驱动", "自旋劈裂", "量子几何"]
+related: ["Berry", "Berry 曲率", "Šmejkal", "Šmejkal 等人", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2025-2504.12298-projectively-implemented-altermagnetism-in-an-exactly-solvab.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -64,8 +64,10 @@ digest_level: "fulltext"
 
 - [[Berry]]
 - [[Berry 曲率]]
+- [[Šmejkal]]
 - [[Šmejkal 等人]]
 - [[交变磁体]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[强场驱动]]
 - [[自旋劈裂]]

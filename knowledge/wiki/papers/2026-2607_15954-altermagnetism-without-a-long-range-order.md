@@ -2,9 +2,9 @@
 title: "无长程序下的交变磁性：自旋劈裂的动量依赖织构"
 type: "papers"
 created: "2026-09-02T10:52:22Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-07T10:57:51Z"
 tags: ["交变磁性", "自旋-轨道耦合", "动量依赖织构", "无长程序", "理论"]
-related: ["Altermagnetism", "Berry", "Berry curvature", "Berry 曲率", "MnPS3", "Momentum-dependent spin splitting", "Spin-orbit coupling", "Ultrafast spin dynamics", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁性（altermagnetism）", "强场超快", "强场超快光学", "自旋劈裂"]
+related: ["Altermagnetism", "Berry", "Berry curvature", "Berry 曲率", "Long", "MnPS3", "Momentum-dependent spin splitting", "Spin-orbit coupling", "Ultrafast spin dynamics", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场超快", "强场超快光学", "自旋劈裂"]
 source_raw: "2026-2607.15954-altermagnetism-without-a-long-range-order.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -98,6 +98,7 @@ digest_level: "abstract"
 - [[Berry]]
 - [[Berry curvature]]
 - [[Berry 曲率]]
+- [[Long]]
 - [[MnPS3]]
 - [[Momentum-dependent spin splitting]]
 - [[Spin-orbit coupling]]
@@ -105,6 +106,7 @@ digest_level: "abstract"
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[强场超快]]
 - [[强场超快光学]]

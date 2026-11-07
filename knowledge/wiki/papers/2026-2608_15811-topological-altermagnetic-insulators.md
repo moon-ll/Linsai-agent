@@ -2,9 +2,9 @@
 title: "2026-2608_15811-topological-altermagnetic-insulators"
 type: "papers"
 created: "2026-08-29T12:26:52Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2608.15811", "Berry", "Berry 曲率", "Chern数", "CrSb", "Mott绝缘体", "PLAN", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性（altermagnetism）", "光致相变", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "电荷密度波", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
+related: ["2608.15811", "Berry", "Berry 曲率", "Chern数", "CrSb", "Mott绝缘体", "PLAN", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "光致相变", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "电荷密度波", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2608.15811-topological-altermagnetic-insulators.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -218,6 +218,7 @@ TAI相可进一步推广至三维，文献[14]已指出可存在Weyl nodal loop�
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[光致相变]]
 - [[反常霍尔效应]]

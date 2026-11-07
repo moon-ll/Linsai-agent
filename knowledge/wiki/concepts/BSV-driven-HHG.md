@@ -2,9 +2,9 @@
 title: "BSV-driven HHG"
 type: "concepts"
 created: "2026-10-23T13:07:18Z"
-updated: "2026-10-31T11:38:16Z"
+updated: "2026-11-07T10:57:50Z"
 tags: ["concept", "backfill"]
-related: ["Han", "bright squeezed vacuum", "亮压缩真空", "压缩光非线性光学", "压缩态", "强场电离", "强场驱动", "相位匹配", "相干态强场驱动", "非线性光学", "高次谐波产生", "高次谐波短轨迹与长轨迹干涉"]
+related: ["Han", "Long", "bright squeezed vacuum", "亮压缩真空", "压缩光非线性光学", "压缩态", "强场电离", "强场驱动", "相位匹配", "相干态强场驱动", "非线性光学", "高次谐波产生", "高次谐波短轨迹与长轨迹干涉"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -52,6 +52,7 @@ BSV 的光谱振幅与相位还会重塑经典半经典轨迹。短轨迹和长�
 ## 关联概念
 
 - [[Han]]
+- [[Long]]
 - [[bright squeezed vacuum]]
 - [[亮压缩真空]]
 - [[压缩光非线性光学]]

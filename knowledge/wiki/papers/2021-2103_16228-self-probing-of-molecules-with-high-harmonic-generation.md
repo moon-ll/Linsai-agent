@@ -2,9 +2,9 @@
 title: "2021-2103_16228-self-probing-of-molecules-with-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T16:23:51Z"
-updated: "2026-10-31T11:40:39Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["Berry", "Corkum", "Lewenstein", "Lewenstein模型", "TDSE", "三步模型", "强场电离", "强场超快", "强场超快光学", "强场驱动", "截止定律", "相位匹配", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Corkum", "Lewenstein", "Lewenstein模型", "Long", "TDSE", "三步模型", "强场电离", "强场超快", "强场超快光学", "强场驱动", "截止定律", "相位匹配", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2103.16228-self-probing-of-molecules-with-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -267,6 +267,7 @@ $$d(t) = -i \int_0^t dt_i \int d^3p \, d_{rec}[p + A(t)] \exp[i S(p, t_i, t)] \t
 - [[Corkum]]
 - [[Lewenstein]]
 - [[Lewenstein模型]]
+- [[Long]]
 - [[TDSE]]
 - [[三步模型]]
 - [[强场电离]]

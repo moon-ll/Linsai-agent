@@ -2,9 +2,9 @@
 title: "2025-2512_15370-orientation-dependent-high-harmonic-generation-in-zno"
 type: "papers"
 created: "2026-08-29T07:44:39Z"
-updated: "2026-10-31T11:47:28Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2512.15370", "Berry", "Ghimire", "Ghimire 等人", "Orientation-dependent high harmonic generation in ZnO", "general-mos2-20260905", "quantum metric", "交变磁体", "强场超快", "强场超快光学", "量子几何", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.15370", "Berry", "Ghimire", "Ghimire 等人", "Long", "Orientation-dependent high harmonic generation in ZnO", "general-mos2-20260905", "quantum metric", "交变磁体", "强场超快", "强场超快光学", "量子几何", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.15370-orientation-dependent-high-harmonic-generation-in-zno.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -242,6 +242,7 @@ ZnO 作为宽禁带半导体（带隙 3.37 eV）是固体 HHG 的经典基准材
 - [[Berry]]
 - [[Ghimire]]
 - [[Ghimire 等人]]
+- [[Long]]
 - [[Orientation-dependent high harmonic generation in ZnO]]
 - [[general-mos2-20260905]]
 - [[quantum metric]]

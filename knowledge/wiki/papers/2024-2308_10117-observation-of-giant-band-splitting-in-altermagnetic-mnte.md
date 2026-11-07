@@ -2,9 +2,9 @@
 title: "2024-2308_10117-observation-of-giant-band-splitting-in-altermagnetic-mnte"
 type: "papers"
 created: "2026-09-25T21:37:01Z"
-updated: "2026-10-31T11:41:39Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "arpes", "dmft", "general-new-idea-20260822", "pump-probe", "交变磁体", "交变磁性（altermagnetism）", "反常霍尔效应", "圆二色性", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "自旋泵浦", "量子几何", "阿秒瞬态吸收"]
+related: ["Berry", "Berry 曲率", "CrSb", "arpes", "dmft", "general-new-idea-20260822", "pump-probe", "Šmejkal", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "圆二色性", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "自旋泵浦", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2024-2308.10117-observation-of-giant-band-splitting-in-altermagnetic-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,7 +146,9 @@ digest_level: "fulltext"
 - [[dmft]]
 - [[general-new-idea-20260822]]
 - [[pump-probe]]
+- [[Šmejkal]]
 - [[交变磁体]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[反常霍尔效应]]
 - [[圆二色性]]

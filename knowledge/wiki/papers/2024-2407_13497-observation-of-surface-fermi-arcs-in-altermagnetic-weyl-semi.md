@@ -2,9 +2,9 @@
 title: "2024-2407_13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi"
 type: "papers"
 created: "2026-09-26T11:36:43Z"
-updated: "2026-10-31T11:42:39Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "Han", "Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb", "PLAN", "Wang", "Weyl semimetal", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场驱动", "拓扑表面态", "自旋劈裂", "量子几何"]
+related: ["Berry", "Berry 曲率", "CrSb", "Han", "Long", "Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb", "PLAN", "Wang", "Weyl semimetal", "arpes", "general-new-idea-20260822", "Šmejkal", "交变磁体", "反常霍尔效应", "强场驱动", "拓扑表面态", "自旋劈裂", "量子几何"]
 source_raw: "2024-2407.13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -213,12 +213,14 @@ I have all the information needed. Let me now compile the structured research no
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[Han]]
+- [[Long]]
 - [[Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb]]
 - [[PLAN]]
 - [[Wang]]
 - [[Weyl semimetal]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
+- [[Šmejkal]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场驱动]]

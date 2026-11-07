@@ -2,9 +2,9 @@
 title: "2026-2602_11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a"
 type: "papers"
 created: "2026-09-25T18:17:24Z"
-updated: "2026-10-31T11:48:52Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2511.02447", "2602.11645", "Berry", "Berry 曲率", "CrSb", "Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films", "Han", "Wang", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "谐波窗口（20-22 阶）"]
+related: ["2511.02447", "2602.11645", "Berry", "Berry 曲率", "CrSb", "Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films", "Han", "Krempaský", "Osumi", "Wang", "arpes", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "谐波窗口（20-22 阶）"]
 source_raw: "2026-2602.11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,9 +163,12 @@ merged_from: ["wiki/papers/2602.11645.md"]
 - [[CrSb]]
 - [[Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films]]
 - [[Han]]
+- [[Krempaský]]
+- [[Osumi]]
 - [[Wang]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[Šmejkal]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]

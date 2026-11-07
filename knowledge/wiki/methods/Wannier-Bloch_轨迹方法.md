@@ -2,14 +2,14 @@
 title: "Wannier-Bloch 轨迹方法"
 type: "methods"
 created: "2026-10-31T11:38:00Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-07T08:24:14Z"
 tags: []
 related: ["Berry", "Berry 曲率", "Han", "TDSE", "sbe-bloch-equations", "反常速度", "固体HHG数值计算方法体系", "带内_带间电流分解"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
 source_reliability: "reliable"
-sources: ""
+sources: ["{"title": "general-mos2-20260905", "source_type": "archived_proposal"}"]
 - title: "general-mos2-20260905"
 source_type: "archived_proposal"
 ---
@@ -39,6 +39,12 @@ Wannier–Bloch 轨迹方法：在倾斜/强场晶格中以 Wannier–Bloch 态�
 
 ✅ 通道归因、Berry 曲率反常速度的解析定位（[[固体HHG数值计算方法体系]] 轨迹视图）。
 ❌ 强场带间强耦合需全 TDSE；Wannier 基截断误差须收敛检查。
+
+
+
+---
+
+第三条路线：在轨迹中分别引入 Berry 连接与跃迁矩阵元的动量依赖，给出能带结构对谐波发射的调制机制；倒空间几何对选择定则的约束直接对应到谐波阶次与倒空间轨迹长度，适合 5—15 阶逐阶分析。
 
 <!-- linsai-wikilinks -->
 ## 关联概念

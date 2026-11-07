@@ -2,9 +2,9 @@
 title: "2026-2503_10797-atomic-altermagnetism"
 type: "papers"
 created: "2026-09-26T22:37:44Z"
-updated: "2026-10-26T10:58:02Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2503.10797", "CrSb", "交变磁体", "强场驱动", "自旋劈裂", "量子几何"]
+related: ["2503.10797", "CrSb", "Šmejkal", "交变磁体", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2026-2503.10797-atomic-altermagnetism.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -108,6 +108,7 @@ digest_level: "fulltext"
 
 - [[2503.10797]]
 - [[CrSb]]
+- [[Šmejkal]]
 - [[交变磁体]]
 - [[强场驱动]]
 - [[自旋劈裂]]

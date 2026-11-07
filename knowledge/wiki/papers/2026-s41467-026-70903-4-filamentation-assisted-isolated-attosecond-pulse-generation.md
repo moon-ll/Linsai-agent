@@ -2,9 +2,9 @@
 title: "Filamentation-assisted isolated attosecond pulse generation 精读"
 type: "papers"
 created: "2026-09-29T04:55:53Z"
-updated: "2026-10-25T19:05:48Z"
+updated: "2026-11-07T10:57:51Z"
 tags: ["attosecond", "filamentation", "Yb-1030nm", "high-harmonic-generation", "IAP", "semi-infinite-gas-cell", "NSFC-强场超快"]
-related: ["FROG", "RABBIT", "RABBITT", "attosecond-streaking", "general-attosecond-streaking-20260822", "isolated-attosecond-pulse", "long-wavelength-driver", "self-focusing", "孤立阿秒脉冲", "强场超快", "相位匹配", "高对比度阿秒"]
+related: ["FROG", "Long", "RABBIT", "RABBITT", "attosecond-streaking", "general-attosecond-streaking-20260822", "isolated-attosecond-pulse", "long-wavelength-driver", "self-focusing", "孤立阿秒脉冲", "强场超快", "相位匹配", "高对比度阿秒"]
 source_raw: "2026-s41467-026-70903-4-filamentation-assisted-isolated-attosecond-pulse-generation.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -81,6 +81,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[FROG]]
+- [[Long]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[attosecond-streaking]]

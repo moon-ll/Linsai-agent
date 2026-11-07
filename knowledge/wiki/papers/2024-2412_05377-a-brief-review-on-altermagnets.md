@@ -2,9 +2,9 @@
 title: "2024-2412_05377-a-brief-review-on-altermagnets"
 type: "papers"
 created: "2026-09-26T23:03:11Z"
-updated: "2026-10-31T11:43:31Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2409.10034", "2412.05377", "Berry", "Berry 曲率", "CrSb", "Han", "Yan", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "阿秒瞬态吸收"]
+related: ["2409.10034", "2412.05377", "Berry", "Berry 曲率", "CrSb", "Han", "Yan", "arpes", "Šmejkal", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "阿秒瞬态吸收"]
 source_raw: "2024-2412.05377-a-brief-review-on-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -152,6 +152,7 @@ digest_level: "fulltext"
 - [[Han]]
 - [[Yan]]
 - [[arpes]]
+- [[Šmejkal]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]

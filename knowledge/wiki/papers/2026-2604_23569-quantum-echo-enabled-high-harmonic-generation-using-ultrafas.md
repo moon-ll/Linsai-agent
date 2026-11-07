@@ -2,9 +2,9 @@
 title: "2026-2604_23569-quantum-echo-enabled-high-harmonic-generation-using-ultrafas"
 type: "papers"
 created: "2026-08-29T10:36:54Z"
-updated: "2026-10-31T11:49:59Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2604.23569", "Han", "Quantum echo-enabled high harmonic generation using ultrafast electrons", "Yan", "bright squeezed vacuum", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "强场超快", "强场驱动", "相位匹配", "相干控制", "自由电子激光", "量子几何", "阿秒瞬态吸收", "高次谐波产生"]
+related: ["2604.23569", "Han", "Long", "Quantum echo-enabled high harmonic generation using ultrafast electrons", "Yan", "bright squeezed vacuum", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "强场超快", "强场驱动", "相位匹配", "相干控制", "自由电子激光", "量子几何", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2026-2604.23569-quantum-echo-enabled-high-harmonic-generation-using-ultrafas.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -226,6 +226,7 @@ QEEHG的理论框架建立在**多光子PINEM散射**（multiphoton PINEM scatte
 
 - [[2604.23569]]
 - [[Han]]
+- [[Long]]
 - [[Quantum echo-enabled high harmonic generation using ultrafast electrons]]
 - [[Yan]]
 - [[bright squeezed vacuum]]

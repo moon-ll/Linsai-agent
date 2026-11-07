@@ -2,9 +2,9 @@
 title: "2024-2412_12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m"
 type: "papers"
 created: "2026-09-27T01:51:40Z"
-updated: "2026-10-31T11:43:33Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2412.12882", "Berry", "Berry 曲率", "CrSb", "Kubo公式", "Néel vector-dependent anomalous transport in altermagnetic metal CrSb", "PLAN", "TDDFT", "Yan", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "反常霍尔效应", "强场驱动", "自旋劈裂", "量子几何"]
+related: ["2412.12882", "Berry", "Berry 曲率", "CrSb", "Kubo公式", "Néel vector-dependent anomalous transport in altermagnetic metal CrSb", "PLAN", "TDDFT", "Yan", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "反常霍尔效应", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2024-2412.12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -188,6 +188,7 @@ merged_from: ["wiki/papers/2412.12882.md"]
 - [[arpes]]
 - [[dmft]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[Šmejkal]]
 - [[反常霍尔效应]]
 - [[强场驱动]]
 - [[自旋劈裂]]

@@ -2,9 +2,9 @@
 title: "KV2Se2O：金属性室温 d 波交替磁体的发现（论文精读）"
 type: "papers"
 created: "2026-08-28T10:35:12Z"
-updated: "2026-10-31T11:42:46Z"
+updated: "2026-11-07T10:57:50Z"
 tags: ["交替磁体", "d波对称性", "室温磁性", "金属性磁体", "V基氧化物"]
-related: ["2408.00320", "Berry", "Berry 曲率", "Berry曲率", "Berry曲率效应", "CrSb", "Jiang", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交替磁体序参量", "强关联体系", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "时间分辨磁光克尔", "时间反演对称性破缺", "电荷密度波", "自旋劈裂"]
+related: ["2408.00320", "Berry", "Berry 曲率", "Berry曲率", "Berry曲率效应", "CrSb", "Jiang", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "交变磁体", "交替磁体序参量", "强关联体系", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "时间分辨磁光克尔", "时间反演对称性破缺", "电荷密度波", "自旋劈裂"]
 source_raw: "2024-2408.00320-discovery-of-a-metallic-room-temperature-d-wave-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -181,6 +181,7 @@ merged_from: ["wiki/papers/2408.00320.md"]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[Šmejkal]]
 - [[交变磁体]]
 - [[交替磁体序参量]]
 - [[强关联体系]]

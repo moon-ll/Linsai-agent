@@ -2,9 +2,9 @@
 title: "HHG 多体指纹库与瞬态多体相的全光读写"
 type: "concepts"
 created: "2026-10-31T10:50:41Z"
-updated: "2026-10-31T11:38:47Z"
+updated: "2026-11-07T10:57:50Z"
 tags: ["高次谐波", "多体量子相", "全光控制", "双色场", "含时多体动力学"]
-related: ["Hubbard 模型", "Mott 绝缘体", "TDDFT", "arpes", "dmft", "光致超导", "双色场调控", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "电荷密度波", "相干控制", "载波包络相位"]
+related: ["Hubbard 模型", "Long", "Mott 绝缘体", "TDDFT", "arpes", "dmft", "光致超导", "双色场调控", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "电荷密度波", "相干控制", "载波包络相位"]
 source_raw: "nsfc_application_v0.1.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -174,6 +174,7 @@ M=\frac{\Delta I_{\mathrm{HH}}}{I_{\mathrm{HH}}^{(0)}},
 ## 关联概念
 
 - [[Hubbard 模型]]
+- [[Long]]
 - [[Mott 绝缘体]]
 - [[TDDFT]]
 - [[arpes]]

@@ -2,9 +2,9 @@
 title: "2026-2605_24991-hhk-a-hardware-oriented-cross-location-ppg-key-gen"
 type: "papers"
 created: "2026-08-29T16:49:56Z"
-updated: "2026-10-31T11:50:22Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["交变磁性（altermagnetism）", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.24991-hhk-a-hardware-oriented-cross-location-ppg-key-gen.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,6 +143,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[强场超快]]
 - [[强场超快光学]]

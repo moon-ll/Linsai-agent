@@ -2,9 +2,9 @@
 title: "2015-1502_07422-spectrally-resolved-spatiotemporal-features-of-quantum-paths"
 type: "papers"
 created: "2026-08-29T15:06:21Z"
-updated: "2026-10-31T11:40:02Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["Berry", "Han", "Wang", "quantum metric", "三步模型", "亚周期电子动力学", "孤立阿秒脉冲", "强场驱动", "相位匹配", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Han", "Long", "Wang", "quantum metric", "三步模型", "亚周期电子动力学", "孤立阿秒脉冲", "强场驱动", "相位匹配", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2015-1502.07422-spectrally-resolved-spatiotemporal-features-of-quantum-paths.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -216,6 +216,7 @@ $$\omega_q(t) = q\omega_0 + \alpha_j^q \frac{\partial I(t)}{\partial t}$$
 
 - [[Berry]]
 - [[Han]]
+- [[Long]]
 - [[Wang]]
 - [[quantum metric]]
 - [[三步模型]]

@@ -2,9 +2,9 @@
 title: "2026-2607_28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with"
 type: "papers"
 created: "2026-09-26T12:16:50Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2607.28441", "arpes", "交变磁性（altermagnetism）", "低阶谐波窗口（1-4 阶）", "反常霍尔效应", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "量子几何"]
+related: ["2607.28441", "Osumi", "arpes", "Šmejkal", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "低阶谐波窗口（1-4 阶）", "反常霍尔效应", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "量子几何"]
 source_raw: "2026-2607.28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,7 +113,10 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2607.28441]]
+- [[Osumi]]
 - [[arpes]]
+- [[Šmejkal]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[低阶谐波窗口（1-4 阶）]]
 - [[反常霍尔效应]]

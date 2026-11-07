@@ -2,9 +2,9 @@
 title: "2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har"
 type: "papers"
 created: "2026-08-29T17:10:45Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2607.16477", "Berry", "Berry 曲率", "Berry曲率", "Han", "Krausz", "Luu", "Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer", "Uchida", "Vampa", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "三步模型", "固体高次谐波", "孤立阿秒脉冲", "强场驱动", "相位匹配", "能谷电子学", "莫尔超晶格", "量子几何", "量子度规"]
+related: ["2607.16477", "Berry", "Berry 曲率", "Berry曲率", "Han", "Krausz", "Long", "Luu", "Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer", "Uchida", "Vampa", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "三步模型", "固体高次谐波", "孤立阿秒脉冲", "强场驱动", "相位匹配", "能谷电子学", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2607.16477-measuring-the-dipole-phase-of-bloch-trajectory-har.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -177,6 +177,7 @@ Gap: 固体 HHG 中偶极相位(dipole phase)的强度依赖性是连接微观�
 - [[Berry曲率]]
 - [[Han]]
 - [[Krausz]]
+- [[Long]]
 - [[Luu]]
 - [[Measuring the dipole phase of Bloch-trajectory harmonics using a monolithic interferometer]]
 - [[Uchida]]

@@ -2,9 +2,9 @@
 title: "2024-2402_14321-non-relativistic-spin-splitting-in-compensated-magnets-that"
 type: "papers"
 created: "2026-08-29T04:51:14Z"
-updated: "2026-10-31T11:41:52Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2402.14321", "Berry", "Berry 曲率", "Han", "arpes", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal 等人", "交变磁性（altermagnetism）", "反铁磁自旋电子学", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "非线性光学"]
+related: ["2402.14321", "Berry", "Berry 曲率", "Han", "arpes", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "Šmejkal 等人", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反铁磁自旋电子学", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "非线性光学"]
 source_raw: "2024-2402.14321-non-relativistic-spin-splitting-in-compensated-magnets-that.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -164,7 +164,9 @@ merged_from: ["wiki/papers/2402.14321.md"]
 - [[Han]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[Šmejkal]]
 - [[Šmejkal 等人]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[反铁磁自旋电子学]]
 - [[强场超快]]

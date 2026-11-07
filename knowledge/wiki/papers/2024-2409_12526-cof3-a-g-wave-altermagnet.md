@@ -2,9 +2,9 @@
 title: "2024-2409_12526-cof3-a-g-wave-altermagnet"
 type: "papers"
 created: "2026-09-26T23:35:52Z"
-updated: "2026-10-31T11:43:02Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "交变磁体", "交变磁性（altermagnetism）", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["Berry", "Berry 曲率", "CrSb", "Krempaský", "Šmejkal", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2409.12526-cof3-a-g-wave-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,7 +130,10 @@ digest_level: "fulltext"
 - [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
+- [[Krempaský]]
+- [[Šmejkal]]
 - [[交变磁体]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[反常霍尔效应]]
 - [[强场驱动]]

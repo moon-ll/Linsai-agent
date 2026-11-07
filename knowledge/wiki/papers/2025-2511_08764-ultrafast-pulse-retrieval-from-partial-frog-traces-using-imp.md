@@ -2,9 +2,9 @@
 title: "2025-2511_08764-ultrafast-pulse-retrieval-from-partial-frog-traces-using-imp"
 type: "papers"
 created: "2026-08-29T03:45:13Z"
-updated: "2026-10-26T18:55:00Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2511.08764", "5-11", "FROG", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "光致相变", "啁啾脉冲放大", "孤立阿秒脉冲", "强场超快", "强场驱动", "瞬态吸收光谱", "量子几何", "阿秒条纹相机"]
+related: ["2511.08764", "5-11", "FROG", "Long", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "光致相变", "啁啾脉冲放大", "孤立阿秒脉冲", "强场超快", "强场驱动", "瞬态吸收光谱", "量子几何", "阿秒条纹相机"]
 source_raw: "2025-2511.08764-ultrafast-pulse-retrieval-from-partial-frog-traces-using-imp.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -169,6 +169,7 @@ FROG（Kane & Trebino 1993, JOSA B）通过自参考方案——脉冲分裂为�
 - [[2511.08764]]
 - [[5-11]]
 - [[FROG]]
+- [[Long]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]

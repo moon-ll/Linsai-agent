@@ -2,9 +2,9 @@
 title: "Ultrafast laser-driven topological phase patterning（超快激光驱动的拓扑相图案化）"
 type: "papers"
 created: "2026-11-05T10:55:22Z"
-updated: "2026-11-05T10:56:42Z"
+updated: "2026-11-07T10:57:50Z"
 tags: ["强场超快光学", "拓扑相图案化", "飞秒脉冲干涉", "超快电子显微镜"]
-related: ["Gao", "WTe2拓扑相变", "光致相变", "强场超快", "强场超快光学", "拓扑量子相光刻", "相干控制", "瞬态光栅", "超快相界传播"]
+related: ["Gao", "Long", "WTe2拓扑相变", "光致相变", "强场超快", "强场超快光学", "拓扑量子相光刻", "相干控制", "瞬态光栅", "超快相界传播"]
 source_raw: "2026-2601.03881-ultrafast-laser-driven-topological-phase-patterning.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -104,19 +104,6 @@ review_status: "pending"
 - arXiv：2601.03881
 - 蒸馏时间：2026-11-05T10:55:22Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Gao]]
-- [[WTe2拓扑相变]]
-- [[光致相变]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[拓扑量子相光刻]]
-- [[相干控制]]
-- [[瞬态光栅]]
-- [[超快相界传播]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -133,3 +120,18 @@ review_status: "pending"
 **适用边界**：摘要级来源：Td/1T* 转变的电子/声子/结构路径未明，光致相变、热效应与相界前沿传播的因果未区分；拓扑性需独立性质验证（实时成像不能单独证明）；可逆性缺循环次数/写入选择性/相保持时间/区域串扰量化；脉冲参数、局域强度、非线性阶数未给出（强场属性待核验）；WTe₂ 相结构/界面/拓扑性质的材料特异性限制推广；写入精度 ≠ 成像分辨率（受光场稳定性/材料均匀性/判读方式影响）。
 **代表作**：Jianyu Wu, Arthur Niedermayr, Gaolong Cao, Oscar Grånäs et al., Ultrafast laser-driven topological phase patterning, arXiv:2601.03881 (2026)
 *方法卡回补 2026-11-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Gao]]
+- [[Long]]
+- [[WTe2拓扑相变]]
+- [[光致相变]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[拓扑量子相光刻]]
+- [[相干控制]]
+- [[瞬态光栅]]
+- [[超快相界传播]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "亚波长双各向异性共振器中的非对称高次谐波产生——Lindsay精读笔记"
 type: "papers"
 created: "2026-08-31T04:51:05Z"
-updated: "2026-11-03T12:42:41Z"
+updated: "2026-11-07T10:57:51Z"
 tags: ["固体HHG", "纳米光子学", "Mie共振", "方向选择性谐波", "双各向异性", "强场超快", "deepxiv-论文库", "深度解析", "nanostructured-solid-HHG"]
-related: ["2607.08715", "Asymmetric high-harmonic generation from subwavelength bianisotropic resonators", "Han", "INDEX", "Mie模式杂化", "ZnO晶向依赖HHG", "pump-probe", "亚波长模式体积", "几何不对称HHG调控", "固体HHG对称性选择定则", "强场超快", "高次谐波产生"]
+related: ["2607.08715", "Asymmetric high-harmonic generation from subwavelength bianisotropic resonators", "Han", "INDEX", "Long", "Mie模式杂化", "ZnO晶向依赖HHG", "pump-probe", "亚波长模式体积", "几何不对称HHG调控", "固体HHG对称性选择定则", "强场超快", "高次谐波产生"]
 source_raw: "2026-260708715-asymmetric-high-harmonic-generation-from-subw.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -158,6 +158,7 @@ Four concrete interfaces with LinSai work. (1) MECHANISM TRANSFER to bulk crysta
 - [[Asymmetric high-harmonic generation from subwavelength bianisotropic resonators]]
 - [[Han]]
 - [[INDEX]]
+- [[Long]]
 - [[Mie模式杂化]]
 - [[ZnO晶向依赖HHG]]
 - [[pump-probe]]

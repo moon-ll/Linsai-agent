@@ -2,9 +2,9 @@
 title: "2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be"
 type: "papers"
 created: "2026-09-25T21:07:51Z"
-updated: "2026-10-31T11:43:27Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2411.18761", "Berry", "Berry 曲率", "Ghimire", "MnPS3", "PLAN", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "时间反演对称性破缺", "自旋劈裂", "范德华异质结", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学"]
+related: ["2411.18761", "Berry", "Berry 曲率", "Ghimire", "MnPS3", "PLAN", "arpes", "Šmejkal", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "时间反演对称性破缺", "自旋劈裂", "范德华异质结", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2024-2411.18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -145,6 +145,7 @@ merged_from: ["wiki/papers/2411.18761.md"]
 - [[MnPS3]]
 - [[PLAN]]
 - [[arpes]]
+- [[Šmejkal]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[强场超快光学]]

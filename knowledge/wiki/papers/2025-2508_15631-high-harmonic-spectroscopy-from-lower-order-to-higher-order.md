@@ -2,9 +2,9 @@
 title: "2025-2508_15631-high-harmonic-spectroscopy-from-lower-order-to-higher-order"
 type: "papers"
 created: "2026-08-29T08:05:11Z"
-updated: "2026-10-31T11:46:08Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["2508.15631", "Baykusheva", "Berry", "Berry 曲率", "Gao", "Ghimire", "Han", "Heide", "High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators", "Silva", "TDDFT", "Yan", "arpes", "general-ssh-weyl-20260920", "pump-probe", "交变磁体", "含时密度泛函", "固体高次谐波", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "拓扑边缘态", "有限尺寸效应", "自旋劈裂", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.15631", "Baykusheva", "Berry", "Berry 曲率", "Gao", "Ghimire", "Han", "Heide", "High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators", "Long", "Silva", "TDDFT", "Yan", "arpes", "general-ssh-weyl-20260920", "pump-probe", "交变磁体", "含时密度泛函", "固体高次谐波", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "拓扑边缘态", "有限尺寸效应", "自旋劈裂", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.15631-high-harmonic-spectroscopy-from-lower-order-to-higher-order.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -343,6 +343,7 @@ Gap:此前关于 HHG 是否能普适地编码拓扑信息存在激烈争论—�
 - [[Han]]
 - [[Heide]]
 - [[High Harmonic Spectroscopy from Lower-Order to Higher-Order Topological Insulators]]
+- [[Long]]
 - [[Silva]]
 - [[TDDFT]]
 - [[Yan]]

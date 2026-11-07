@@ -2,9 +2,9 @@
 title: "2023-2309_13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl"
 type: "papers"
 created: "2026-08-29T13:55:53Z"
-updated: "2026-10-31T11:41:21Z"
+updated: "2026-11-07T10:57:50Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Han", "交变磁体", "交变磁性（altermagnetism）", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "莫尔超晶格", "谷极化", "量子几何", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Berry 曲率", "Han", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "莫尔超晶格", "谷极化", "量子几何", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -160,6 +160,7 @@ digest_level: "fulltext"
 - [[Berry 曲率]]
 - [[Han]]
 - [[交变磁体]]
+- [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[强场泵浦-探测]]
 - [[强场超快]]

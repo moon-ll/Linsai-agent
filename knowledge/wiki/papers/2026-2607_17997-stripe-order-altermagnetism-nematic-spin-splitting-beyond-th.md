@@ -2,9 +2,9 @@
 title: "2026-2607_17997-stripe-order-altermagnetism-nematic-spin-splitting-beyond-th"
 type: "papers"
 created: "2026-09-25T19:53:18Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-07T10:57:51Z"
 tags: []
-related: ["2607.17997", "Berry", "Berry 曲率", "CrSb", "arpes", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["2607.17997", "Berry", "Berry 曲率", "CrSb", "arpes", "Šmejkal", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2607.17997-stripe-order-altermagnetism-nematic-spin-splitting-beyond-th.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,6 +129,7 @@ digest_level: "fulltext"
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[arpes]]
+- [[Šmejkal]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

@@ -2,9 +2,9 @@
 title: "2026-2606_09622-evolution-of-terahertz-third-harmonic-response-acr"
 type: "papers"
 created: "2026-08-29T16:50:52Z"
-updated: "2026-10-31T12:57:59Z"
+updated: "2026-11-07T10:57:51Z"
 tags: ["deepxiv-论文库", "深度解析", "THz HHG / correlated materials (rare-earth nickelates)"]
-related: ["Berry", "Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram", "Gao", "Han", "PLAN", "arpes", "pump-probe", "强关联体系", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "能谷电子学", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
+related: ["Berry", "Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram", "Gao", "Han", "Long", "PLAN", "arpes", "pump-probe", "强关联体系", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "能谷电子学", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2606.09622-evolution-of-terahertz-third-harmonic-response-acr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -161,6 +161,7 @@ Gap: THz HHG studies so far concentrated on topological materials (graphene up t
 - [[Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram]]
 - [[Gao]]
 - [[Han]]
+- [[Long]]
 - [[PLAN]]
 - [[arpes]]
 - [[pump-probe]]
