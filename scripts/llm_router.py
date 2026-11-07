@@ -75,6 +75,22 @@ def _load_hermes_env_key(key: str) -> Optional[str]:
     return hermes_env.get(key)
 
 
+class RateLimitError(RuntimeError):
+    """v7.3.66: API 429 限流专用异常。
+
+    背景：`_call_api` 把 urllib 的 HTTPError 统一包成 RuntimeError，路由层
+    的 `except HTTPError` 分支实际取不到 429，只能落入通用异常分支并对同
+    provider 重试 retry 次——11-07 18:51 实测同一调用连发两条 429（不同
+    request_id）后才降级 kimi。429 是明确的退避信号，同 prompt 立即重试
+    不会成功，只会放大限流计数与失败账本。路由层捕获本类型后跳过同
+    provider 重试，直接切换下一 provider。
+    """
+
+    def __init__(self, message: str, code: int = 429):
+        super().__init__(message)
+        self.code = code
+
+
 class ThinkOnlyResponseError(RuntimeError):
     """v7.2.55: 剥离 think 标签后为空的专用异常（v7.2.54 修复的副作用治理）。
 
@@ -534,6 +550,9 @@ class LLMProvider:
                 return text, usage
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8")
+            # v7.3.66: 429 专用异常——路由层据此跳过同 provider 重试
+            if e.code == 429:
+                raise RateLimitError(f"API HTTP {e.code}: {body}", code=e.code)
             raise RuntimeError(f"API HTTP {e.code}: {body}")
         except urllib.error.URLError as e:
             # P3-7: SSL/网络错误明确提示
@@ -665,7 +684,7 @@ class LLMRouter:
                                 error=f"think-only: {e}")
                             raise RuntimeError(
                                 f"强制指定 Provider {provider.name} 失败: {e}")
-                        if attempt < retry:
+                        if attempt < retry and not isinstance(e, RateLimitError):
                             continue
                         raise RuntimeError(f"强制指定 Provider {provider.name} 失败: {e}")
             else:
@@ -742,6 +761,20 @@ class LLMRouter:
                                      success=False, error=last_error)
                 except Exception as e:
                     provider.failure_count += 1
+                    # v7.3.66: 429 限流同样不在同 provider 上重试——限流窗口内
+                    # 同 prompt 立即重试必然再次 429（11-07 实测每调用双发），
+                    # 直接切换下一 provider，减少失败账本噪声与限流计数。
+                    if isinstance(e, RateLimitError):
+                        last_error = f"⚠ {provider.name} 限流 (429)，跳过重试切下一 provider"
+                        if _log:
+                            _log.warning(
+                                f"Provider {provider.name} 限流 (429)，"
+                                f"跳过同 provider 重试")
+                        print(last_error, file=sys.stderr)
+                        _record_llm_call(
+                            provider.name, prefer=prefer or "",
+                            success=False, error=str(e))
+                        break
                     # v7.2.55（BUG-21 副作用治理）：think-only 失败不在同
                     # provider 上重试——同 prompt 同预算必然重演，重试只会
                     # 把单次调用放大为 N×(retry+1) 次空烧 token；直接切换

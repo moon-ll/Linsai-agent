@@ -883,16 +883,23 @@ class SystemRoutesMixin:
                 self._send_json({"status": "ok", "action": "paused", "message": "已暂停，保持待审核状态"})
             # v7.2.62 环④：用户裁决落地即记判据校准样本（fail-open，
             # 绝不阻断验收流程）——机器预审 vs 真实决定的一致率审计源
-            try:
-                from review_dossier import (
-                    get_dossier_summary,
-                    record_criteria_calibration,
-                )
-                _dv = (get_dossier_summary(proposal_id) or {}).get("pre_review_verdict", "")
-                if _dv:
-                    record_criteria_calibration(proposal_id, _dv, verdict)
-            except Exception:
-                pass
+            #
+            # v7.3.55（BUG-50）：reject 分支已由 submit_feedback（v7.3.54 补口）
+            # 记过一次样本，此处再记 → 同一次人工裁决被计两遍（硬错样本双倍
+            # 加权，一致率被人为压低，可能误报 recalibrate）。故仅在
+            # submit_feedback 未记录时才补记。
+            _calibration_recorded = bool(result.get("calibration_recorded")) if verdict == "reject" else False
+            if not _calibration_recorded:
+                try:
+                    from review_dossier import (
+                        get_dossier_summary,
+                        record_criteria_calibration,
+                    )
+                    _dv = (get_dossier_summary(proposal_id) or {}).get("pre_review_verdict", "")
+                    if _dv:
+                        record_criteria_calibration(proposal_id, _dv, verdict)
+                except Exception:
+                    pass
         except Exception as e:
             self._send_json({"error": str(e)}, 500)
 

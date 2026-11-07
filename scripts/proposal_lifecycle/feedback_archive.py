@@ -60,6 +60,12 @@ class FeedbackArchiveMixin:
         # v7.3.54 环④补口：引擎通道裁决也记判据校准样本——11-02 用户
         # 批量退回 8 课题走本入口，record_criteria_calibration 未触发，
         # 8 个 ground truth 样本漏账（audit 恒 0/5）。fail-open 不阻断。
+        #
+        # v7.3.55（BUG-50）：本入口被 web review-verdict(reject) 复用，
+        # 该 handler 尾部另有一次 record_criteria_calibration → 同一次人工
+        # 裁决被记两遍（硬错样本被双倍加权，一致率被人为压低）。
+        # 故本函数返回 calibration_recorded 标记，由调用方决定是否补记。
+        _calibration_recorded = False
         try:
             from review_dossier import get_dossier_summary, record_criteria_calibration
             _dv = (get_dossier_summary(proposal_id) or {}).get("pre_review_verdict", "")
@@ -68,6 +74,7 @@ class FeedbackArchiveMixin:
                        "minor_revision": "reject", "reject": "reject",
                        "redirect": "pause"}.get(verdict, "pause")
                 record_criteria_calibration(proposal_id, _dv, _ud)
+                _calibration_recorded = True
         except Exception:
             pass
 
@@ -90,6 +97,7 @@ class FeedbackArchiveMixin:
                 "verdict": "approve",
                 "archived": True,
                 "transition": archive_result,
+                "calibration_recorded": _calibration_recorded,
             }
 
         # 不通过 → writer 整理结构化意见 → 返回优化中
@@ -136,6 +144,7 @@ class FeedbackArchiveMixin:
             "archived": False,
             "structured_feedback": structured,
             "transition": transition_result,
+            "calibration_recorded": _calibration_recorded,
         }
 
     def _structure_feedback(

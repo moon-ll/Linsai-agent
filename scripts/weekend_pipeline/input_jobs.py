@@ -327,6 +327,8 @@ def run_input_deep_digest(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
         "确无关联给空数组 []，不要生造；\n"
         '  "keywords": 关键词数组。'
         f"{KW_SPEC}。"
+        "summary（即 core 摘要正文）只写论文本身的科学内容，不得包含编辑注、"
+        "相关性声明或审读意见（如“注意：…”“与某某主题无关联”“仅供内部参考”等）。"
     )
 
     digests = []

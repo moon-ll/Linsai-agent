@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.66 - 2026-11-07 429 限流不空转：同 provider 不再重试
+
+> 巡检实例驱动：11-07 18:51 与 19:05 日志中，同一次调用对 minimax 连发两条 429（request_id 不同）后才降级 kimi。根因：`_call_api` 把 urllib HTTPError 统一包成 RuntimeError，路由层 `except HTTPError` 分支实际取不到 429，只能落入通用异常分支并按 `retry` 重试同 provider；而配额耗尽的 429 在限流窗口内对同 prompt 立即重试必然再次失败，只会放大失败账本与限流计数。今日日志 429 共 280 条（minimax 154 / glm 106 / 两路 fallback 20），均为配额类。
+
+- **修复（`scripts/llm_router.py`）**：新增 `RateLimitError`（RuntimeError 子类，携带 code）；`_call_api` 遇 HTTP 429 抛该专用异常；自动降级链捕获后记 1 条失败账本即 `break` 切下一 provider；强制指定 provider 模式同样跳过同 provider 重试。
+- **语义边界**：非 429 错误（如 500/超时）保留原重试语义；不改 provider 优先级与降级顺序、不改评分口径/阈值、不触碰课题生命周期状态。
+- **测试**：新增 `scripts/tests/test_llm_router_429_no_retry.py` 10 项断言（429 专用异常、retry=1 时 429 provider 仅调 1 次且只记 1 条账本、成功降级、500 仍重试 2 次防回归）；全量 `--module` **3788/3788 全绿**（308.8s）。
+- **实跑证据**：19:05 周末输入链 minimax 双 429 复现旧行为；新版路由对 429 只记 1 次并直接切换下一 provider（19:00 已在跑的旧进程仍按旧代码，下次 cron 生效）。
+- **存量未提交改动同步入库（巡检）**：工作区另有 4 处已生效但未入库的改动，经全量套件验证后一并提交——`feedback_archive.py`/`web_routes_system.py` 的 BUG-50 判据校准双记去重闸（`calibration_recorded` 透传）、`test_side_worker.py` 的焦点时段桩隔离（下午空窗期不再误判回归）、`weekend_pipeline/input_jobs.py` 的 deep_digest 摘要纯净度提示（禁编注/相关性声明）。均为既有语义的窄修，不改评分口径与阈值。
+- **全量复核**：`self_test --module` **3798/3798 全绿**（266.2s，含新增 429 用例 10 断言）。
+
 ## v7.3.65 - 2026-11-07 A 通道提醒自愈：条件失效即撤回陈旧专家评审提醒
 
 > 巡检实例驱动：`general-houston-kronig-penney-landau-zener-20261004` 的 `a_gate_panel_request` 记录 method_manual 0.87（round 1，11-06 00:14），但同名模块 round 2 实评已回落 0.75 且存在 1 条未解决 critical/high；提醒既未更新也未撤回，人工队列 33.8h 持续指向被推翻的旧报告。

@@ -57,6 +57,15 @@ class SideWorkerTests(TestSuite):
         self.sw.PARALLEL_CONFIG_PATH = \
             self.tmp_root / "memory" / "config" / "schedules" / "parallel-workers.json"
 
+        # 巡检修复：固定工作时段桩。真实 focus-slots.json 在 13:00-18:00
+        # 为用户下午高峰空窗（不轮转），此时 _current_focus_slot() 恒返 None，
+        # side-worker 按设计走 out_of_slot 跳过，导致本套件在下午时段运行
+        # 时被误判为回归（实测 2026-11-07 13:18 复现 3/5）。
+        import lifecycle.micro_scheduler as _micro
+        self._micro = _micro
+        self._orig_focus_slot = _micro._current_focus_slot
+        _micro._current_focus_slot = lambda: (0, ("00:00", "23:59"))
+
         # file_lock 桩：默认全部走真实实现；ctrl.lock_busy_pids 命中的
         # proposal 锁抛 TimeoutError（模拟主 tick 正在执行该课题）
         from common import file_lock as real_file_lock
@@ -80,6 +89,9 @@ class SideWorkerTests(TestSuite):
     def teardown(self):
         if self._orig_file_lock is not None:
             self.sw.file_lock = self._orig_file_lock
+        if getattr(self, "_orig_focus_slot", None) is not None:
+            self._micro._current_focus_slot = self._orig_focus_slot
+        self._orig_focus_slot = None
         self.ctrl = None
         if self.tmp_root and self.tmp_root.exists():
             import shutil
