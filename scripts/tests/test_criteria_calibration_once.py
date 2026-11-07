@@ -87,6 +87,19 @@ class CalibrationOnceTests(TestSuite):
             "rd_record": rd.record_criteria_calibration,
         }
 
+        # v7.3.68 巡检修复：本套件只断言「同一次裁决只记一次校准样本」，
+        # 不校验 writer 的结构化产物；此前 submit_feedback 走真实 hermes，
+        # 供应商不可用时每个 verdict 卡满 480s 超时（2026-11-08 实测全量
+        # 由 333s 拖到 24min）。按 test_weekend_methods 既有口径 stub
+        # _run_hermes，使套件与 LLM 可用性解耦。
+        from proposal_lifecycle.optimize import OptimizeMixin
+        self._orig_run_hermes = OptimizeMixin._run_hermes
+        OptimizeMixin._run_hermes = (
+            lambda _self, profile, prompt, timeout: {
+                "success": False, "output": "", "error": "stubbed in unit test",
+            }
+        )
+
         self.tmp_root = Path(tempfile.mkdtemp(prefix="hc_bug50_"))
         root = self.tmp_root / "research_proposals"
         for stage in ("drafts", "optimizing", "pending_review", "archived"):
@@ -108,6 +121,10 @@ class CalibrationOnceTests(TestSuite):
 
     def teardown(self):
         import shutil
+
+        from proposal_lifecycle.optimize import OptimizeMixin
+
+        OptimizeMixin._run_hermes = self._orig_run_hermes
 
         import proposal_lifecycle as pl
         import proposal_lifecycle.constants as plc

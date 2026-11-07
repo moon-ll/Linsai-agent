@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.68 - 2026-11-08 校准套件去 LLM 依赖：供应商不可用时不再卡满超时
+
+> 巡检实例驱动：11-08 01:0x 全量 `self_test --module` 耗时由 11-07 记录的 333.3s 增至约 24min，期间 `test_criteria_calibration_once` 通过真实 handler 走到 `submit_feedback → _run_hermes("writer", timeout=480)`；hermes writer 侧供应商不可用时，reject/pause 两个 verdict 各卡满 480s 超时。该套件断言的是「同一次裁决只记一次校准样本」，与 writer 结构化产物无关。
+
+- **修复（`scripts/tests/test_criteria_calibration_once.py`）**：setup 中按 `test_weekend_methods` 既有口径 stub `OptimizeMixin._run_hermes`（返回 `success=False`、不落结构化文件），teardown 恢复原方法。校准样本在 `submit_feedback` 调用 hermes **之前**记录，断言路径不变。
+- **语义边界**：仅测试桩替换，不改 `feedback_archive`/`optimize` 生产逻辑，不改评分口径、阈值与课题生命周期状态。
+- **验证**：该套件单跑 **11/11 通过**、**1.79s**（修复前同一环境需等待 2×480s 超时）；随后全量 `self_test --module` **3798/3798 全绿**（324.4s，修复前同环境约 24min）。
+- **附带观察**：11-08 当日 429=0、ERROR=0，glm 调用在 00:50-00:54 连续成功；11-07 的配额类 429 已恢复。
+
 ## v7.3.67 - 2026-11-07 测试日志隔离复位：假超时告警不再写入生产日志
 
 > 巡检实例驱动：11-07 生产 `logs/linsai.log` 中 `agent loop 超时 profile=researcher timeout=30s` 与 `agent loop 成功 elapsed=0.0s` 成对出现 26 次（20:07、21:12、21:21、22:05 等），易被误判为 agent 异常增多。根因：`test_hermes_agent_process_group` 在 `create_isolated_env()` 之后清理 `logger` 等模块，重导入时 logger 以真实 `LOGS_DIR` 初始化，抵消了日志隔离；该套件模拟超时分支的 WARNING 因而落到生产日志。
