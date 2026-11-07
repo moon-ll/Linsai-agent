@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.62 - 2026-11-07 输入端三处窄修：蒸馏饥饿标记 + 注记/DLTS 判前剥离（跨域审计裁决）
+
+> 11-07 跨域过滤审计结论为"守对了、词表偏松不偏严"；本轮只做用户裁决的三处窄修，第四处（光源类簇）按裁决保持现状并留档。
+
+- **修 1｜蒸馏饥饿**：`clusters.py` 新增 `pending_first_distill` 持久标记 + `mark_pending_first_distill()`——open 且无 `distilled_at/distilled_by/pending_redistill` 的簇判为"从未尝试"，不受 `updated_at ≥ now-7d` 窗口限制；`open_clusters_needing_distill()` 改为三段排序（从未尝试 > 重提炼 > 本周新鲜，同组保持注册表顺序）；新簇创建时直接置标记，`run_input_cluster_distill` 本轮尝试后（成败均）清除，失败交 `pending_redistill` 接管。`CLUSTER_DISTILL_ROUND_CAP=3` 未动。
+- **修 2｜判前剥离编辑注**：`sources.core_theme_hit` 判定前调用 `_strip_editorial_notes`——仅剥离 `（注：…）` 括注与句首 `注：/注意：/编辑注：` 注记，正文物理括注不触碰。实测 5cb557 两篇金融论文的"与强场超快光学无物理内容上的关联"注记不再自命中（2→0）。
+- **修 3｜"瞬态"精度**：同一剥离器移除 `Deep-Level Transient Spectroscopy`/`DLTS`/`深能级瞬态谱` 固定短语（准静态电学瞬态），真实"瞬态吸收/transient absorption"保留。实测 8fe028 的 DLTS 论文不再命中（1→0）。
+- **不修 4｜决策留档**：`cl_20261106_191cbc`（OPCPA 水窗 HHG 光源/阿秒表征，5 篇）继续排除，不改 `MATERIAL_SYSTEM_TERMS`——项目定位"以 HHG 为探针研究材料量子性质"，自建光源选题相关度不足；已在 `_new_gates` 体系关旁写注释留档。
+- **回放（本周真实数据 100 簇全成员）**：判定变化恰好 3 条（5cb557 M1/M5、8fe028 M2），反向变化（无→有）**0** 条；簇级 core 计数仅 5cb557 2→0、8fe028 1→0；下周窗口回放队列命中被饿死的 `6d9868`、`8fe028`（mark=2）。
+- **回归**：`test_input_clustering.py` 新增 3 用例（饥饿标记三段队列+跨周不掉队、注记剥离+正文保护、DLTS 精度+真瞬态保留），套件 165/165 全绿。
+
 ## v7.3.61 - 2026-11-07 对标批次 D：阶段级 WoW 回归检测（per-step 失败率/时延周环比，目标 3）
 
 > 对标分析批次 D 落地——目标 3 监管智能及效率（对标 Langfuse/LangSmith 类 stage 聚合与 SLO 回归告警）。此前 step_usage 只有总量口径（调用健康），失败率恶化定位不到具体阶段（如 minimax 429 期 23.3% 只见总量）、阶段时延改动（researcher 超时梯度化 v7.3.45）无系统比对。

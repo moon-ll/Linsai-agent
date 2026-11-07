@@ -84,6 +84,39 @@ CORE_THEME_TERMS = [
 ]
 
 
+# v7.3.62：核心范式判定前的窄剥离——编辑注与准静态"瞬态"短语。
+# 背景（2026-11-07 跨域过滤审计实测）：
+#   ① 量化金融簇 M1/M5 的摘要末尾带编辑注"注意：本文为量化金融方向…
+#      与强场超快光学无物理内容上的关联"/"（注：…与强场超快光学主题
+#      无直接关联…）"，注记本身含"强场/超快/瞬态"，会把自己判成核心
+#      范式成员（误命中）；
+#   ② 半导体缺陷簇的 "Deep-Level Transient Spectroscopy"/"DLTS" 是
+#      准静态电学瞬态，被 '瞬态/transient' 词条误命中。
+# 剥离只认"注：/注意：/编辑注："前缀（括注或句首句），以及 DLTS 固定
+# 短语；正文里的物理括注（如"带隙约 1.1 eV"）不在剥离范围内。
+_EDITORIAL_NOTE_PAREN = re.compile(
+    r"[（(]\s*(?:编辑)?注\s*[：:][^）)]*[）)]"
+)
+_EDITORIAL_NOTE_SENT = re.compile(
+    r"(?:^|[。；\n])\s*(?:编辑注|注意|注)\s*[：:][^。\n]*。?"
+)
+_QUASI_STATIC_TRANSIENT = re.compile(
+    r"deep[-\s]*level\s+transient\s+spectroscop(?:y|ies)|dlts|"
+    r"深能级瞬态谱(?:学)?|深能级瞬态光谱",
+    re.I,
+)
+
+
+def _strip_editorial_notes(text: str) -> str:
+    """剥离编辑注与准静态瞬态短语（仅 core_theme_hit 判定前使用）。"""
+    if not text:
+        return text
+    cleaned = _EDITORIAL_NOTE_PAREN.sub(" ", text)
+    cleaned = _EDITORIAL_NOTE_SENT.sub("。", cleaned)
+    cleaned = _QUASI_STATIC_TRANSIENT.sub(" ", cleaned)
+    return cleaned
+
+
 def core_theme_hit(text: str) -> Optional[str]:
     """检查文本是否命中核心范式词（强场操控或 HHG/超快光谱测量）。
 
@@ -91,8 +124,11 @@ def core_theme_hit(text: str) -> Optional[str]:
     是 new 路由的硬门槛，仅命中材料/物态语境词（自旋/能谷/激子等）
     不算对齐核心主题。匹配归一化逻辑与 scope_hit 一致（连字符归一、
     左词界 + 后缀延展、中英子串）。
+
+    v7.3.62：判定前剥离编辑注与 DLTS 类准静态"瞬态"短语，防注记
+    自命中（详见 _strip_editorial_notes）。
     """
-    return scope_hit(text, CORE_THEME_TERMS)
+    return scope_hit(_strip_editorial_notes(text), CORE_THEME_TERMS)
 
 
 def load_scope_terms(persist: bool = True) -> List[str]:

@@ -674,7 +674,10 @@ def run_input_cluster_distill(state: Dict[str, Any], job: Dict[str, Any], dry_ru
     ② 质量校验：summary < 50 字或无 open_questions 判不合格重提炼；
     ③ 知识卡新增 research_gap（研究缺口）字段辅助 new 决策。
     """
-    from .clusters import load_clusters, open_clusters_needing_distill, save_clusters
+    from .clusters import (
+        load_clusters, mark_pending_first_distill,
+        open_clusters_needing_distill, save_clusters,
+    )
 
     if dry_run:
         return {"success": True, "distilled": 0, "dry_run": True, "message": "dry-run 跳过簇提炼"}
@@ -684,11 +687,17 @@ def run_input_cluster_distill(state: Dict[str, Any], job: Dict[str, Any], dry_ru
     week_start = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     registry = load_clusters()
+    # v7.3.62（修 1）：先给"从未尝试且仍 open"的簇打持久标记，再算队列。
+    # 标记不受 7 天新鲜度窗口限制，避免第 4 位以后的新簇永久饥饿。
+    marked = mark_pending_first_distill(registry)
     targets = open_clusters_needing_distill(registry, week_start)
     if not targets:
+        if marked:
+            save_clusters(registry)
         _ensure_input_dir()
         save_json(WEEKEND_INPUT_DIR / f"distilled-clusters-{now_utc()[:10]}.json", {"clusters": []})
-        return {"success": True, "distilled": 0, "message": "本周无待提炼簇"}
+        return {"success": True, "distilled": 0, "pending_first_distill_marked": marked,
+                "message": "本周无待提炼簇"}
 
     system = (
         "你是林赛，擅长综合多篇文献摘要提炼主题级知识卡。"
@@ -733,6 +742,9 @@ def run_input_cluster_distill(state: Dict[str, Any], job: Dict[str, Any], dry_ru
                 joined = "；".join(m.get("summary", "") for m in members[:6])
                 c["summary"] = joined[:500]
                 c.setdefault("distilled_by", "fallback")
+        # v7.3.62：本轮已尝试（不论成败），清除"从未尝试"标记；
+        # 失败路径由 pending_redistill 接管重试。
+        c.pop("pending_first_distill", None)
         c["distilled_at"] = now_utc()
         distilled_out.append({
             "cluster_id": c["cluster_id"],
@@ -916,6 +928,10 @@ def _new_gates(
     # 范式词只约束手段不约束对象，自由电子束/气体介质光源/激光技术
     # 类簇字面命中"阿秒/强场"但主线外（09-21 用户裁决 6 退 1 接受，
     # 2 个主线外簇均栽在此关）。
+    # v7.3.62 决策留档（2026-11-07 用户裁决）：cl_20261106_191cbc
+    # （OPCPA 水窗 HHG 光源/阿秒表征，5 篇）继续排除，不改本关白名单。
+    # 项目定位是"以 HHG 为探针研究材料量子性质"，自建光源选题相关度
+    # 不足，用户对课题相关度要求从严；如需转向光源方向须显式升级裁决。
     if scope_hit(cluster_text, MATERIAL_SYSTEM_TERMS) is None:
         return False, "研究对象非凝聚态/材料体系（光源/束流/激光技术类，主线外）"
     # v6.10.37 关 7：知识卡完整关——research_gap 为空说明知识卡缺字段

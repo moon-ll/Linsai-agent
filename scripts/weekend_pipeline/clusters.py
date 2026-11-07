@@ -1404,6 +1404,8 @@ def form_new_clusters(
                 "duplicate_record_count": (len(part) - len(puniq)) if puniq else 0,
                 "cross_domain": cross_domain,
                 "direction_hit_ratio": round(ratio, 3) if ratio >= 0 else None,
+                # v7.3.62: 新簇持久标记"从未尝试提炼"，不受 7 天新鲜度窗口限制
+                "pending_first_distill": True,
                 "status": CLUSTER_OPEN,
                 "linked_proposal_id": None,
                 "created_at": now_utc(),
@@ -1547,17 +1549,50 @@ def open_clusters_with_fresh_members(registry: Dict[str, Any], week_start_iso: s
     ]
 
 
+def mark_pending_first_distill(registry: Dict[str, Any]) -> int:
+    """给"从未尝试提炼且仍 open"的簇打 pending_first_distill 持久标记。
+
+    v7.3.62（用户裁决 修 1）：CLUSTER_DISTILL_ROUND_CAP=3 + 每周末只跑一次
+    + 队列只认 updated_at ≥ now-7d，导致排在第 4 位以后的新簇既没提炼到、
+    也没 pending_redistill（从未尝试过），下一周直接掉出 7 天窗口永久饥饿。
+    本标记与 pending_redistill 同机制、语义为"从未尝试"：不受新鲜度窗口
+    限制，且排位优先于重提炼，避免老簇反复挤占。只对 open 且无
+    distilled_at/distilled_by/pending_redistill 的簇打标。
+    """
+    marked = 0
+    for c in registry.get("clusters", []):
+        if c.get("status") != CLUSTER_OPEN:
+            continue
+        if c.get("pending_first_distill") or c.get("pending_redistill"):
+            continue
+        if c.get("distilled_at") or c.get("distilled_by"):
+            continue
+        c["pending_first_distill"] = True
+        marked += 1
+    return marked
+
+
 def open_clusters_needing_distill(registry: Dict[str, Any], week_start_iso: str) -> List[Dict[str, Any]]:
-    """待提炼 open 簇：本周有新成员 或 上次提炼不合格待重试（pending_redistill）。
+    """待提炼 open 簇：从未尝试（pending_first_distill）> 重试（pending_redistill）
+    > 本周有新成员（fresh）。
 
     v6.10.28: 提炼闭环——原 fallback 降级（distilled_by != llm）后知识卡
     永久定格，new 门槛（要求 LLM 知识卡）永不通过，簇只能等新成员
     才再进提炼队列。pending_redistill 标记让"LLM 提炼失败/质量不合格"
     的簇不受周窗口限制、下轮自动重试，直至提炼成功或簇被路由/关闭。
+
+    v7.3.62: 新增 pending_first_distill 通道并对队列排序——从未尝试的簇
+    优先于重试簇，后者优先于本周新成员簇；同组内保持注册表顺序。
     """
     fresh = {c.get("cluster_id") for c in open_clusters_with_fresh_members(registry, week_start_iso)}
-    return [
-        c for c in registry.get("clusters", [])
-        if c.get("status") == CLUSTER_OPEN
-        and (c.get("cluster_id") in fresh or c.get("pending_redistill"))
-    ]
+    first, retry, rest = [], [], []
+    for c in registry.get("clusters", []):
+        if c.get("status") != CLUSTER_OPEN:
+            continue
+        if c.get("pending_first_distill"):
+            first.append(c)
+        elif c.get("pending_redistill"):
+            retry.append(c)
+        elif c.get("cluster_id") in fresh:
+            rest.append(c)
+    return first + retry + rest

@@ -1342,6 +1342,101 @@ class InputClusteringTests(TestSuite):
         recycled = cl.recycle_orphans(reg4)
         self.assert_eq(recycled, 1, "孤儿应可回收进 linked 簇")
 
+    def _test_distill_starvation_marker(self):
+        """v7.3.62 修 1：从未提炼的 open 簇不受 7 天窗口限制且优先入队。
+
+        背景（11-07 审计）：cap=3 + 每周一次 + 只看 updated_at≥now-7d，
+        第 4 位以后的新簇从未尝试、无 pending_redistill，下周直接掉出窗口
+        永久饥饿。修复：pending_first_distill 持久标记 + 队列三段排序。
+        """
+        from weekend_pipeline import clusters as cl
+
+        reg = {"clusters": [
+            {"cluster_id": "cl_never", "status": "open", "title": "旧未提炼",
+             "member_summaries": [{"title": "x"}],
+             "created_at": "2026-09-01T00:00:00Z",
+             "updated_at": "2026-09-01T00:00:00Z"},
+            {"cluster_id": "cl_retry", "status": "open", "pending_redistill": True,
+             "distilled_by": "fallback",
+             "created_at": "2026-09-01T00:00:00Z",
+             "updated_at": "2026-09-01T00:00:00Z"},
+            {"cluster_id": "cl_fresh", "status": "open",
+             "distilled_by": "llm", "distilled_at": "2026-10-01T00:00:00Z",
+             "created_at": "2026-11-06T00:00:00Z",
+             "updated_at": "2026-11-06T00:00:00Z"},
+            {"cluster_id": "cl_linked", "status": "linked",
+             "created_at": "2026-09-01T00:00:00Z",
+             "updated_at": "2026-09-01T00:00:00Z"},
+        ], "orphans": []}
+
+        ws = "2026-11-01T00:00:00Z"
+        before = [c["cluster_id"] for c in cl.open_clusters_needing_distill(reg, ws)]
+        self.assert_eq(before, ["cl_retry", "cl_fresh"],
+                       "打标前：只有重试簇与新鲜簇入队")
+
+        marked = cl.mark_pending_first_distill(reg)
+        self.assert_eq(marked, 1, "只应标记 cl_never（重试/linked 不算从未尝试）")
+        self.assert_eq(reg["clusters"][0]["pending_first_distill"], True,
+                       "标记应持久写回注册表")
+
+        after = [c["cluster_id"] for c in cl.open_clusters_needing_distill(reg, ws)]
+        self.assert_eq(after, ["cl_never", "cl_retry", "cl_fresh"],
+                       "打标后：从未尝试 > 重试 > 新鲜")
+
+        # 下周回放：新鲜窗口已过，从未尝试簇仍应入队（饥饿修复的核心）
+        ws2 = "2026-11-20T00:00:00Z"
+        next_week = [c["cluster_id"] for c in cl.open_clusters_needing_distill(reg, ws2)]
+        self.assert_eq(next_week, ["cl_never", "cl_retry"],
+                       "一周后旧未提炼簇不应掉出队列")
+        self.assert_true("cl_linked" not in next_week, "linked 簇永不再提炼")
+
+    def _test_core_theme_strips_editorial_notes(self):
+        """v7.3.62 修 2：判前剥离编辑注，正文物理括注不误删。
+
+        11-07 实测：量化金融成员摘要末尾编辑注含"强场/超快"字样，
+        让 core_theme_hit 把自己判成核心范式成员（误命中）。
+        """
+        from weekend_pipeline import sources as src
+
+        self.assert_eq(
+            src.core_theme_hit(
+                "注意：本文为量化金融方向的机器学习论文，"
+                "与强场超快光学无物理内容上的关联。"),
+            None, "句首'注意：'注记应剥离，不得自命中")
+        self.assert_eq(
+            src.core_theme_hit(
+                "（注：本文属量化金融方向，与强场超快光学主题无直接关联，"
+                "疑为跨库混入文献。）"),
+            None, "括注'（注：…）'应剥离")
+
+        # 反向保护：正文物理括注与真实内容不得被剥掉
+        self.assert_true(
+            src.core_theme_hit("强场驱动固体高次谐波（带隙约 1.1 eV）超快光谱")
+            is not None, "正文物理括注不应触发剥离")
+        self.assert_true(
+            src.core_theme_hit(
+                "强场驱动固体高次谐波产生。注意：本文为量化金融方向，"
+                "与强场超快光学无物理内容上的关联。")
+            is not None, "注记+正文：正文命中应保留")
+
+    def _test_core_theme_dlts_precision(self):
+        """v7.3.62 修 3：DLTS 准静态瞬态短语不得命中核心范式。"""
+        from weekend_pipeline import sources as src
+
+        self.assert_eq(
+            src.core_theme_hit(
+                "Deep-Level Transient Spectroscopy of sulfur vacancies in MoS2"),
+            None, "DLTS 全称不应被 'transient' 误命中")
+        self.assert_eq(
+            src.core_theme_hit("Nonradiative multiphonon model of DLTS in MoS2"),
+            None, "DLTS 缩写不应误命中")
+        self.assert_true(
+            src.core_theme_hit("瞬态吸收光谱探测 MoS2 载流子动力学") is not None,
+            "真实超快瞬态吸收仍应命中")
+        self.assert_true(
+            src.core_theme_hit("Transient absorption spectroscopy of MoS2") is not None,
+            "英文 transient absorption 仍应命中")
+
     def run_tests(self):
         self._test_distilled_papers_excluded()
         self._test_source_tiers_assigned()
@@ -1382,3 +1477,7 @@ class InputClusteringTests(TestSuite):
         self._test_routes_cross_midnight_path()
         self._test_new_gates_mainline_guards()
         self._test_linked_cluster_shadow_absorb()
+        # v7.3.62 跨域过滤三处窄修回归
+        self._test_distill_starvation_marker()
+        self._test_core_theme_strips_editorial_notes()
+        self._test_core_theme_dlts_precision()
