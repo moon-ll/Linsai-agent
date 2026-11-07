@@ -29,7 +29,7 @@ import subprocess
 import sys
 from unittest.mock import MagicMock, patch
 
-from test_runner import TestSuite, create_isolated_env
+from test_runner import TestSuite, create_isolated_env, isolate_logger
 
 
 class HermesAgentProcessGroupTests(TestSuite):
@@ -44,6 +44,11 @@ class HermesAgentProcessGroupTests(TestSuite):
             if mod_name in ["hermes_memory", "paths", "common", "logger"]:
                 del sys.modules[mod_name]
         self.hm = importlib.import_module("hermes_memory")
+        # v7.3.67：上面的模块清理使 logger 以真实 LOGS_DIR 重新导入，抵消了
+        # create_isolated_env 的日志隔离。本套件会走到超时分支并打 WARNING，
+        # 于是生产 logs/linsai.log 留下 "agent loop 超时 timeout=30s" 假告警
+        # （巡检误判为异常增多）。重新隔离一次。
+        isolate_logger(self.tmp_root)
 
     def teardown(self):
         pass

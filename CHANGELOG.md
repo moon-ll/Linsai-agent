@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.67 - 2026-11-07 测试日志隔离复位：假超时告警不再写入生产日志
+
+> 巡检实例驱动：11-07 生产 `logs/linsai.log` 中 `agent loop 超时 profile=researcher timeout=30s` 与 `agent loop 成功 elapsed=0.0s` 成对出现 26 次（20:07、21:12、21:21、22:05 等），易被误判为 agent 异常增多。根因：`test_hermes_agent_process_group` 在 `create_isolated_env()` 之后清理 `logger` 等模块，重导入时 logger 以真实 `LOGS_DIR` 初始化，抵消了日志隔离；该套件模拟超时分支的 WARNING 因而落到生产日志。
+
+- **修复（`scripts/tests/test_hermes_agent_process_group.py`）**：模块清理与 `hermes_memory` 重导入之后再次调用 `isolate_logger(self.tmp_root)`，使该套件的成功/超时日志只写临时隔离目录。
+- **语义边界**：仅改测试隔离时序，不动 `hermes_memory` 的生产超时语义与日志级别；不改评分口径、阈值与课题生命周期状态。
+- **验证**：该套件单跑 **12/12 通过**；随后全量 `self_test --module` **3798/3798 全绿**（333.3s）。23:08 之后生产日志中假超时计数为 **0**，仅保留各套件无害的“日志系统初始化完成”INFO。
+- **附带观察**：今日 429 共 300 条（170 通用限流 + 110 周/月配额 1310），19:05 之后 16 条；v7.3.66 的“同 provider 不重试”已生效，无异常放大。
+
 ## v7.3.66 - 2026-11-07 429 限流不空转：同 provider 不再重试
 
 > 巡检实例驱动：11-07 18:51 与 19:05 日志中，同一次调用对 minimax 连发两条 429（request_id 不同）后才降级 kimi。根因：`_call_api` 把 urllib HTTPError 统一包成 RuntimeError，路由层 `except HTTPError` 分支实际取不到 429，只能落入通用异常分支并按 `retry` 重试同 provider；而配额耗尽的 429 在限流窗口内对同 prompt 立即重试必然再次失败，只会放大失败账本与限流计数。今日日志 429 共 280 条（minimax 154 / glm 106 / 两路 fallback 20），均为配额类。
