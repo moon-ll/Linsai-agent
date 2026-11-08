@@ -169,6 +169,32 @@ class WeekendMaintenanceTests(TestSuite):
             "sync job artifact 与 proposal_kb_sync 写盘路径一致",
         )
 
+    def _test_sync_refreshes_stale_artifact_declaration(self):
+        """旧 state 中的错误 artifact 应被模板刷新（v7.3.73）。
+
+        回归：合并原为"为空才补"，旧 state 已存有错误路径时永不覆盖，
+        _verify_artifacts 每轮误判产物缺失并级联重置 sync/extract。
+        """
+        p = self._make_pipeline()
+        p.sync_stage_jobs("output")
+        jid = "output_sync_proposals_to_kb"
+        jobs = {j["job_id"]: j for j in p.list_jobs(stage="output")}
+        self.assert_true(jid in jobs, "output sync job 已注册")
+        before_status = jobs[jid].get("status")
+        jobs[jid]["artifact"] = "knowledge/wiki/projects/NSFC-强场超快/proposals/proposals-index.md"
+        p._save_unlocked()
+
+        p.sync_stage_jobs("output")
+        after = {j["job_id"]: j for j in p.list_jobs(stage="output")}
+        from weekend_pipeline.jobs import output_stage_jobs
+        self.assert_eq(
+            after[jid]["artifact"],
+            output_stage_jobs([])[0]["artifact"],
+            "再次 sync 后旧 artifact 被模板刷新",
+        )
+        self.assert_eq(after[jid].get("status"), before_status,
+                       "刷新 artifact 不影响运行时状态")
+
     def _test_maintenance_jobs_do_not_block_recommend(self):
         """维护链挂在 kb_merge 分支，recommend 主链不被新依赖阻塞。"""
         p = self._make_pipeline()
@@ -563,6 +589,7 @@ class WeekendMaintenanceTests(TestSuite):
     def run_tests(self):
         self._test_reflection_tail_jobs_registered()
         self._test_output_sync_artifact_matches_producer()
+        self._test_sync_refreshes_stale_artifact_declaration()
         self._test_maintenance_jobs_do_not_block_recommend()
         self._test_math_interval_and_frontmatter_exempt()
         self._test_out_of_range_dead_entries_placeholder()

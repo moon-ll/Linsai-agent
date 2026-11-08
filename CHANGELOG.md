@@ -5,9 +5,11 @@
 > 巡检实例驱动：11-08 13:05 核对 `weekend-pipeline.json` 产物时发现 `output_sync_proposals_to_kb` 标 `done`，但声明产物 `knowledge/wiki/projects/NSFC-强场超快/proposals/proposals-index.md` 不存在；实际索引由 `proposal_kb_sync._update_index` 写在父目录 `proposals-index.md`。`_verify_artifacts` 因此每轮 output 阶段都会把该 job 判为"产物缺失"并级联重置其下游 extract 作业。
 
 - **修复（`scripts/weekend_pipeline/jobs.py`）**：`output_sync_proposals_to_kb` 的 `artifact` 改为 `knowledge/wiki/projects/NSFC-强场超快/proposals-index.md`，与生产者写盘路径一致。
-- **新增测试（`scripts/tests/test_weekend_maintenance.py`）**：断言 sync job 的 artifact 等于 `proposal_kb_sync.INDEX_FILENAME` 拼出的真实路径（1 断言；该套件 82/82）。
-- **语义边界**：仅修正声明路径；不改产物内容、不改评分口径、阈值、cron 调度与课题生命周期状态。
-- **验证**：`test_weekend_maintenance` 82/82、`test_weekend_orchestrator_dryrun` 23/23 通过。
+- **修复（`scripts/weekend_pipeline/pipeline.py`）**：模板合并由"仅缺失时补齐 artifact"改为"声明性字段随模板刷新"（记录 `旧 -> 新` 日志），确保旧 state 里的错误路径也能被纠正；不覆盖任何运行时状态字段。
+- **状态校正**：持 `weekend-pipeline` 锁修正真实 state 中该 job 的 artifact；复跑 `_verify_artifacts("output")` 返回 0（不再级联重置）。
+- **新增测试（`scripts/tests/test_weekend_maintenance.py`）**：① sync job artifact 等于 `proposal_kb_sync.INDEX_FILENAME` 拼出的真实路径；② 旧 state 错误 artifact 在再次 sync 时被模板刷新且运行时状态不变（2 断言；该套件 85/85）。
+- **语义边界**：仅修正声明路径与合并口径；不改产物内容、不改评分口径、阈值、cron 调度与课题生命周期状态。
+- **验证**：`test_weekend_maintenance` 85/85、`test_weekend_orchestrator_dryrun` 23/23 通过。
 
 ## v7.3.72 - 2026-11-08 周末兼容层时间戳对齐：done 阶段 finish 时间不再停留在旧轮次
 

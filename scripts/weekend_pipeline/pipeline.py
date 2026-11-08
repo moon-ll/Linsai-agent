@@ -445,10 +445,18 @@ class WeekendPipeline:
                     self.state.setdefault("jobs", []).append(t)
                     added.append(t["job_id"])
                 else:
-                    # 字段级合并：补齐模板新增的声明性字段（artifact），
-                    # 不覆盖任何运行时状态（status/attempts/finished_at 等）
+                    # 字段级合并：声明性字段（artifact）随模板刷新；不覆盖任何
+                    # 运行时状态（status/attempts/finished_at 等）。v7.3.73:
+                    # 仅"为空才补"会让模板路径修正永远进不了旧 state——错误
+                    # artifact 持续存在，_verify_artifacts 每轮误判产物缺失
+                    # 并级联重置 sync/extract。artifact 无运行时语义，可安全刷新。
                     for key in ("artifact",):
-                        if t.get(key) and not existing.get(key):
+                        if t.get(key) and existing.get(key) != t[key]:
+                            if existing.get(key) and _log:
+                                _log.info(
+                                    f"[weekend-pipeline] 产物声明刷新: {t['job_id']} "
+                                    f"{existing.get(key)} -> {t[key]}"
+                                )
                             existing[key] = t[key]
                     # v6.9.13: 依赖图随模板刷新。depends_on 是结构字段而非
                     # 运行时状态——v6.9.12 链路重构后旧 state 里 compose 仍
