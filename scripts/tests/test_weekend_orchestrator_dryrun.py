@@ -237,6 +237,7 @@ class WeekendOrchestratorDryRunTests(TestSuite):
         self._test_dry_run_skips_sync_and_status_writes()
         self._test_real_run_updates_status_normally()
         self._test_exception_path_semantics()
+        self._test_reconcile_aligns_finished_at_on_done_drift()
 
     def _test_dry_run_all_done_writes_nothing(self):
         """dry-run（全 done 阶段）：两个状态文件零写入，不触发 sync。"""
@@ -337,6 +338,35 @@ class WeekendOrchestratorDryRunTests(TestSuite):
                            "attempts 2→3（failed 计数 +1，原语义保持）")
         finally:
             weekend_pipeline.WeekendPipeline = self._saved_impl
+
+    def _test_reconcile_aligns_finished_at_on_done_drift(self):
+        """对齐层：done→done 时若末个 job 时间戳更新，finished_at 必须跟随。
+
+        陈旧场景（11-08 实证）：阶段在两轮之间被标 done，新一轮 job 继续
+        推进；旧实现只在状态变化时写回，finished_at 永久停在旧轮次。
+        """
+        self._seed_state()
+        jobs_data = self._read_json(self._jobs_path())
+        jobs_data["jobs"]["weekend_output"]["finished_at"] = "2026-09-12T06:00:00Z"
+        self._jobs_path().write_text(
+            json.dumps(jobs_data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        # dry-run 不改写
+        before = self._jobs_path().read_text(encoding="utf-8")
+        self.orch.reconcile_weekend_jobs(dry_run=True)
+        self.assert_eq(self._jobs_path().read_text(encoding="utf-8"), before,
+                       "dry-run 不得修正时间戳")
+
+        # 真实执行：finished_at 对齐到 output 末个 job 的 06:01:46Z，状态仍 done
+        result = self.orch.reconcile_weekend_jobs(dry_run=False)
+        jobs = self._read_json(self._jobs_path())
+        out = jobs.get("jobs", {}).get("weekend_output", {})
+        self.assert_eq(out.get("finished_at"), "2026-09-12T06:01:46Z",
+                       "done 阶段 finish 时间戳跟随后续 job 更新")
+        self.assert_eq(out.get("status"), "done", "状态仍为 done")
+        self.assert_eq(result.get("changed", {}).get("weekend_output", {})
+                       .get("finished_at", {}).get("to"), "2026-09-12T06:01:46Z",
+                       "变更记录标注 finished_at 修正")
 
 
 if __name__ == "__main__":

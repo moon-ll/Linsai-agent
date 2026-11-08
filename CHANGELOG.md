@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.72 - 2026-11-08 周末兼容层时间戳对齐：done 阶段 finish 时间不再停留在旧轮次
+
+> 巡检实例驱动：11-08 10:05 核对发现 `weekend-jobs.json` 的 `weekend_input` 标 `done@21:30:41Z` 且 `started_at == finished_at`，而权威 `weekend-pipeline.json` 的 input 末个 job（compose）实际于 `00:40:11Z` 才完成——正是"状态标 done 但子 job 时间戳没更新"的假收敛形态。根因：`reconcile_weekend_jobs` 仅在 `status` 变化时写回，阶段在两轮之间被标 done 后，新一轮 job 继续推进，`done→done` 不再触发写入，`finished_at` 永久停留在旧轮次。
+
+- **修复（`scripts/weekend_orchestrator.py`）**：对齐层新增 `fin_drift` 判定——目标状态为 done 且末个 job 的 `finished_at` 与兼容层记录不一致时，同样写入并把 `finished_at` 修正为末个 job 时间；变更记录中标注 `finished_at.from/to`。dry-run 仍零落盘。
+- **新增测试（`scripts/tests/test_weekend_orchestrator_dryrun.py`）**：done 阶段注入过期 `finished_at` 后，dry-run 不改写、真实对齐修正为 `06:01:46Z`、状态仍为 done、变更记录含 `finished_at.to`（3 断言；该套件 23/23）。
+- **语义边界**：仅修正状态对齐口径；不改评分口径、阈值、cron 调度与课题生命周期状态。
+- **验证**：该套件单跑 23/23 通过；全量 `self_test --module` **3808/3808 全绿**（155.9s）。
+
 ## v7.3.71 - 2026-11-08 周末修复扫描不再误报缺失 cron（input 名映射对齐）
 
 > 巡检实例驱动：11-08 06:12 的 `--repair --dry-run` 每轮固定输出 `weekend_input: missing cron lc-weekend-weekend-input`，但实际安装的 cron 为 `lc-weekend-input`。根因：`orchestrator._run_weekend_repair` 仍用通用公式 `lc-weekend-{job_key.replace('_','-')}` 反推 cron 名，而 v6.9.98 已把 input 首轮 cron 统一改名为 `lc-weekend-input` 并登记进 `cron_manifest`；output/reflection 保持旧名，故只有 input 出现永久性误报。

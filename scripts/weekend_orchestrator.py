@@ -271,12 +271,24 @@ def reconcile_weekend_jobs(dry_run: bool = False) -> Dict[str, Any]:
             else:
                 target, err = JOB_STATUS_PENDING, ""
             cur = data.get("jobs", {}).get(job_key, {})
-            if cur.get("status") != target and not dry_run:
-                changes[job_key] = {"from": cur.get("status", "?"), "to": target}
-                cur["status"] = target
-                cur["last_error"] = err
+            # 仅有状态变化才重写会漏掉时间戳漂移：阶段在两轮之间被标 done 后，
+            # 新一轮 job 继续推进，done→done 不再触发写入，finished_at 会永久
+            # 停留在旧轮次（11-08 实证：input 标 done@21:30Z，实际末个 job
+            # 00:40Z 才完成）。故 done 且末个 job 更新时也纳入变更。
+            fin_drift = (target == JOB_STATUS_DONE and last_fin
+                         and cur.get("finished_at") != last_fin)
+            if (cur.get("status") != target or fin_drift) and not dry_run:
+                if cur.get("status") != target:
+                    changes[job_key] = {"from": cur.get("status", "?"), "to": target}
+                    cur["status"] = target
+                    cur["last_error"] = err
                 if target == JOB_STATUS_DONE and last_fin:
-                    cur["finished_at"] = last_fin
+                    old_fin = cur.get("finished_at")
+                    if old_fin != last_fin:
+                        changes.setdefault(job_key, {
+                            "from": target, "to": target,
+                        })["finished_at"] = {"from": old_fin, "to": last_fin}
+                        cur["finished_at"] = last_fin
                 data.setdefault("jobs", {})[job_key] = cur
         if not dry_run and changes:
             _save_weekend_jobs(data)
