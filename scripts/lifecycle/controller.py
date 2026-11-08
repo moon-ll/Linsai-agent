@@ -41,6 +41,7 @@ from .executor import (
     pick_next_job,
     _update_job,
     _read_critic_report,
+    _salvage_critic_report,
     _run_critic_step,
     _insert_researcher_pipeline,
     _run_gap_identify_step,
@@ -484,6 +485,7 @@ exit 0
     pick_next_job = pick_next_job
     _update_job = _update_job
     _read_critic_report = _read_critic_report
+    _salvage_critic_report = _salvage_critic_report
     _run_critic_step = _run_critic_step
     _insert_researcher_pipeline = _insert_researcher_pipeline
     _run_gap_identify_step = _run_gap_identify_step

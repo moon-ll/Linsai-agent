@@ -2,7 +2,7 @@
 title: "Attosecond transient absorption spectroscopy in monolayer hexagonal boron nitride"
 type: "papers"
 created: "2026-10-16T04:54:33Z"
-updated: "2026-10-31T11:45:10Z"
+updated: "2026-11-08T19:13:13Z"
 tags: ["papers", "attosecond", "ATAS", "hBN", "2D-materials", "TDDFT", "Berry-connection", "strong-field-ultrafast"]
 related: ["2D-material-coherent-control", "Berry", "Berry 曲率", "Berry-phase-in-strong-field", "TDDFT", "TDDFT-simulation", "attosecond-transient-absorption", "强场电离", "强场超快", "强场超快光学", "阿秒瞬态吸收"]
 source_raw: "2025-2505.10813-attosecond-transient-absorption-spectroscopy-in-monolayer-he.md"
@@ -11,6 +11,8 @@ confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-phonon-hhg-20261101"]
+proposals_citations: "{'general-phonon-hhg-20261101': ['adversarial-review']}"
 ---
 
 # Attosecond transient absorption spectroscopy in monolayer hexagonal boron nitride（hBN 单层阿秒瞬态吸收谱研究）

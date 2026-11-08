@@ -322,6 +322,35 @@ class LifecycleCronTests(TestSuite):
         warning = done_result.get("quality_warning")
         self.assert_true(warning is not None and warning != "", "低分数逃生阀附加 quality_warning")
 
+    def _test_critic_timeout_report_salvage(self):
+        """v7.3.75: critic 超时但报告已完整落盘 → 按成功结算，避免整轮重跑。"""
+        c = self._make_controller()
+        pid = "general-salvage-20260101"
+        self._register_proposal(c, pid, "optimizing")
+        prop_dir = c.root / "optimizing" / pid
+        rp = prop_dir / "05_review" / "critic-round-1-method_manual.md"
+        rp.parent.mkdir(parents=True, exist_ok=True)
+        rp.write_text(
+            "# 对抗评审报告（第 1 轮 · method_manual 开工就绪度）\n\n"
+            "## 问题清单\n\n[critical]｜⑧｜G.1.2｜引文错挂｜全册反查改挂\n\n"
+            "## 对抗结论\n\n本轮 1 个问题（critical:1），不建议通过。\n\n"
+            "## 评分\n创新性：N/A\n严谨性：0.72\n就绪度：0.85\n综合评分：0.79\n",
+            encoding="utf-8",
+        )
+        self.assert_true(
+            c._salvage_critic_report(rp, {"_run_started_at": "2020-01-01T00:00:00Z"}),
+            "报告在本次开工后完整落盘 → 捞回成功",
+        )
+        self.assert_true(
+            not c._salvage_critic_report(rp, {"_run_started_at": "2030-01-01T00:00:00Z"}),
+            "报告早于本次开工 → 不捞回（避免旧报告冒充本轮）",
+        )
+        rp.write_text("x" * 200, encoding="utf-8")
+        self.assert_true(
+            not c._salvage_critic_report(rp, {"_run_started_at": "2020-01-01T00:00:00Z"}),
+            "无评分块 → 不捞回",
+        )
+
     def run_tests(self):
         self._test_checkpoint_generation()
         self._test_pick_next_job()
@@ -335,3 +364,4 @@ class LifecycleCronTests(TestSuite):
         self._test_worker_minute_stagger()
         self._test_mark_degradation_persists()
         self._test_quality_warning_persists()
+        self._test_critic_timeout_report_salvage()

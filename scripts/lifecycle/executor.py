@@ -7,6 +7,7 @@ import json
 import re
 import shutil
 import difflib
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -430,6 +431,30 @@ def _read_critic_report(self, prop_dir: Path, round_num: int,
         "issues": self._extract_issues(file_result),
     }
 
+def _salvage_critic_report(self, report_path: Path, job: Dict[str, Any]) -> bool:
+    """v7.3.75: 评审超时假失败捞回。
+
+    背景：critic 在墙钟上限被终止（key-transient 实测 elapsed=1501.27s），
+    但 agent 在超时前已把完整报告写盘（含 `## 评分` 块）。直接按
+    success=False 结算会触发整轮重跑（attempt 2/3），白烧约 25 分钟，
+    且下轮报告可能覆盖本轮有效结论。
+    只在「报告于本次开工之后写入」且「含可解析评分块」时捞回，
+    避免把上一次尝试的旧报告误当本轮产物。
+    """
+    try:
+        if not (report_path.exists() and report_path.stat().st_size > 100):
+            return False
+        started = job.get("_run_started_at") or job.get("started_at") or ""
+        if not started:
+            return False
+        mtime = datetime.fromtimestamp(report_path.stat().st_mtime, timezone.utc)
+        if mtime.strftime("%Y-%m-%dT%H:%M:%SZ") < started:
+            return False
+        text = report_path.read_text(encoding="utf-8", errors="ignore")
+        return "## 评分" in text and "综合评分" in text
+    except Exception:
+        return False
+
 def _run_critic_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, Any]:
     """执行 critic 步骤，并在需要时插入 researcher job。"""
     prop_dir = self._find_proposal_dir(proposal_id)
@@ -485,11 +510,19 @@ def _run_critic_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[str, A
         ai_check_result=ai_check,  # v6.8.7: 传入程序化检测结果
         params_check_text=_params_check_text,  # v7.2.13
     )
+    report_path = prop_dir / "05_review" / f"critic-round-{round_num}-{section_key}.md"
     if not result.get("success"):
-        return {"success": False, "error": result.get("error", "critic 失败")}
+        if self._salvage_critic_report(report_path, job):
+            if _log:
+                _log.warning(
+                    f"[{proposal_id}] {section_key} 评审失败（{result.get('error')}），"
+                    f"但报告已在本次开工后完整落盘，按成功结算（避免重跑）"
+                )
+            result = {"success": True, "salvaged": True}
+        else:
+            return {"success": False, "error": result.get("error", "critic 失败")}
 
     # 等待报告落盘（v6.10.26: section 感知路径——_run_critic 已按 section 分文件写盘）
-    report_path = prop_dir / "05_review" / f"critic-round-{round_num}-{section_key}.md"
     if not (report_path.exists() and report_path.stat().st_size > 100):
         self._wait_for_critic_report(report_path, timeout=30)
 
@@ -2265,7 +2298,14 @@ def _run_manual_critic_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict
     )
     result = self._run_hermes("critic", prompt, critic_writer_timeout_s("method_manual"))
     if not result.get("success"):
-        return {"success": False, "error": result.get("error", "手册评审失败")}
+        if self._salvage_critic_report(report_path, job):
+            if _log:
+                _log.warning(
+                    f"[{proposal_id}] 手册评审失败（{result.get('error')}），"
+                    f"但报告已在本次开工后完整落盘，按成功结算（避免重跑）"
+                )
+        else:
+            return {"success": False, "error": result.get("error", "手册评审失败")}
 
     # 等待报告落盘并校验可解析（与章节 critic 步同款容错）
     report_path.parent.mkdir(parents=True, exist_ok=True)
@@ -3328,6 +3368,7 @@ def execute_job(self, job: Dict[str, Any]) -> Dict[str, Any]:
         _log.info(f"[{proposal_id}] 对抗轮 {round_num}: {step} {step_verb}")
 
     self._update_job(proposal_id, job, JOB_STATUS_RUNNING)
+    job["_run_started_at"] = now_utc()
 
     t0 = time.time()
     # v7.3.0: method_manual 模块的 critic/writer 走专用步（手册产物在

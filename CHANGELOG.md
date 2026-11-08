@@ -1,5 +1,15 @@
 # 变更记录
 
+## v7.3.75 - 2026-11-09 critic 超时假失败捞回：报告已完整落盘则按成功结算，不再整轮重跑
+
+> 巡检实例驱动：11-09 02:00 微调度器记录 `key-transient-quantum-phase-optical-20260726` 的 `r1-method_manual-critic` 失败，`elapsed=1501.27s`（1500s 墙钟上限）；但该报告 `critic-round-1-method_manual.md` 实际写入时间为 02:00:17，比失败判定早 16 秒，且 6114 字节、含完整 `## 评分` 块。判定口径把"agent 已交稿、只是进程未在墙钟内退出"误判为失败，触发 attempt 2/3 整轮重跑（约 25 分钟/次）。
+
+- **修复（`scripts/lifecycle/executor.py`）**：新增 `_salvage_critic_report`——仅当报告①于本次 job 开工之后写入、②大于 100 字节、③含可解析评分块（`## 评分` + `综合评分`）时，critic 失败才按成功结算并记 WARNING；任一条件不满足仍维持失败。接入 `_run_critic_step`（rationale/content/scheme/full_review）与 `_run_manual_critic_step`（method_manual）两处。
+- **防旧报告冒充**：`_run_job` 在置 RUNNING 后写入本次内存态 `_run_started_at`，捞回时与报告 mtime 比对；不使用可能过期的持久化 `started_at`。
+- **新增测试（`scripts/tests/test_lifecycle_cron.py`）**：3 断言——本次开工后完整报告捞回、报告早于开工不捞回、无评分块不捞回（该套件 47/47）。
+- **语义边界**：仅修正"超时但产物完整"的结算口径；不改评分算法、阈值、超时预算、cron 调度与课题生命周期状态。
+- **验证**：`test_lifecycle_cron` 47/47 通过；全量 `self_test --module` **3818/3818 全绿**（130.1s）。
+
 ## v7.3.74 - 2026-11-08 周末兼容层时间戳口径对齐：dry-run 预览回显 + 阶段 done 不再用入口 tick 时间
 
 > 巡检实例驱动：①11-07 19:05 与 11-08 19:05 两次巡检记录同一工具缺陷——`--reconcile --dry-run` 的 `changed` 恒为空，无法预览将要发生的状态/时间戳漂移；②19:05 对齐后仅半小时，入口 cron 又把 `weekend_input.finished_at` 写成 tick 时刻（11:30:55Z），比子 job 真实末次完成（11:00:51Z）晚 30 分钟，与 reconcile 的校正来回互振。

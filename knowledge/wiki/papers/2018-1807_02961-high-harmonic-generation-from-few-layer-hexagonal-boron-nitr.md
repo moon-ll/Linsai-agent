@@ -2,7 +2,7 @@
 title: "2018-1807_02961-high-harmonic-generation-from-few-layer-hexagonal-boron-nitr"
 type: "papers"
 created: "2026-08-29T17:48:22Z"
-updated: "2026-10-31T11:40:13Z"
+updated: "2026-11-08T19:13:26Z"
 tags: []
 related: ["Berry", "Berry 曲率", "Berry曲率", "TDDFT", "三步模型", "含时密度泛函", "孤立阿秒脉冲", "层间耦合", "强场驱动", "截止定律", "时间反演对称性破缺", "有限尺寸效应", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2018-1807.02961-high-harmonic-generation-from-few-layer-hexagonal-boron-nitr.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-phonon-hhg-20261101"]
+proposals_citations: "{'general-phonon-hhg-20261101': ['adversarial-review']}"
 ---
 
 • # High-harmonic generation from few layer hexagonal boron nitride: evolution from the monolayer to the bulk response
