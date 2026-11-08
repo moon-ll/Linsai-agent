@@ -2,9 +2,9 @@
 title: "2026-2610.35646-plasma-and-light-shaping-high-harmonic-generation-"
 type: "papers"
 created: "2026-11-01T18:01:54Z"
-updated: "2026-11-08T01:07:08Z"
+updated: "2026-11-08T05:06:55Z"
 tags: ["deepxiv-论文库", "深度解析", "固体HHG"]
-related: ["2502.20564", "2504.06130", "2610.35646", "Berry", "三步模型", "强场驱动", "相位匹配", "相干控制"]
+related: ["2502.20564", "2504.06130", "2610.35646", "Berry", "Plasma and light: Shaping High Harmonic Generation in Time-Varying Media", "三步模型", "强场驱动", "相位匹配", "相干控制"]
 source_raw: "2026-2610.35646-plasma-and-light-shaping-high-harmonic-generation-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -111,6 +111,7 @@ Gap: 固体 HHG 的标准描述假设介质是定态的 (stationary medium) — 
 - [[2504.06130]]
 - [[2610.35646]]
 - [[Berry]]
+- [[Plasma and light: Shaping High Harmonic Generation in Time-Varying Media]]
 - [[三步模型]]
 - [[强场驱动]]
 - [[相位匹配]]

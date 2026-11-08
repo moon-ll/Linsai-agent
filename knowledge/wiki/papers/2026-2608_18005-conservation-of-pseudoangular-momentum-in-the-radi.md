@@ -2,9 +2,9 @@
 title: "伪角动量守恒与能谷极化表面晶格共振——Khorasani et al. (2026)"
 type: "papers"
 created: "2026-08-28T11:43:11Z"
-updated: "2026-11-08T01:04:28Z"
+updated: "2026-11-08T05:06:55Z"
 tags: ["能谷电子学", "表面晶格共振", "伪角动量", "纳米光子学", "手性光场", "元表面", "对称性破缺", "光物质相互作用", "deepxiv-论文库", "深度解析", "HHG光谱学"]
-related: ["2512.19412", "2609.38727", "Han", "pump-probe", "圆二色性", "对称性选择耦合", "强场超快", "强场驱动", "手性近场", "能谷极化", "能谷霍尔效应", "角动量守恒", "谷极化", "谷霍尔效应"]
+related: ["2512.19412", "2609.38727", "Conservation of Pseudoangular Momentum in the Radiative Emission and Optical Excitation of Surface Lattice Resonances", "Han", "pump-probe", "圆二色性", "对称性选择耦合", "强场超快", "强场驱动", "手性近场", "能谷极化", "能谷霍尔效应", "角动量守恒", "谷极化", "谷霍尔效应"]
 source_raw: "2026-2608.18005-conservation-of-pseudoangular-momentum-in-the-radi.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -139,6 +139,7 @@ Vortex-beam excitation experiments mapping the selection rule; extension to nonl
 
 - [[2512.19412]]
 - [[2609.38727]]
+- [[Conservation of Pseudoangular Momentum in the Radiative Emission and Optical Excitation of Surface Lattice Resonances]]
 - [[Han]]
 - [[pump-probe]]
 - [[圆二色性]]

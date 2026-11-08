@@ -2,9 +2,9 @@
 title: "2025-2508_13845-extraction-of-the-self-energy-and-eliashberg-function-from-arpes"
 type: "concepts"
 created: "2026-11-02T04:50:31Z"
-updated: "2026-11-08T01:10:30Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["2025-2508.13845-extraction-of-the-self-energy-and-eliashberg-function-from-a", "ARPES", "Eliashberg-函数", "SrTiO3", "arpes", "moire-强场探测", "强场超快", "最大熵法", "石墨烯", "贝叶斯推断", "超快"]
+related: ["2025-2508.13845-extraction-of-the-self-energy-and-eliashberg-function-from-a", "2508.13845", "ARPES", "Eliashberg-函数", "SrTiO3", "arpes", "moire-强场探测", "强场超快", "最大熵法", "石墨烯", "贝叶斯推断", "超快"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,21 +19,6 @@ updated_at: "2026-11-08T01:02:35Z"
 
 请前往主页面查看完整内容。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2025-2508.13845-extraction-of-the-self-energy-and-eliashberg-function-from-a]]
-- [[ARPES]]
-- [[Eliashberg-函数]]
-- [[SrTiO3]]
-- [[arpes]]
-- [[moire-强场探测]]
-- [[强场超快]]
-- [[最大熵法]]
-- [[石墨烯]]
-- [[贝叶斯推断]]
-- [[超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -46,3 +31,20 @@ updated_at: "2026-11-08T01:02:35Z"
 *方法卡回补 2026-11-01*
 
 <!-- linsai-wikilinks -->
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2025-2508.13845-extraction-of-the-self-energy-and-eliashberg-function-from-a]]
+- [[2508.13845]]
+- [[ARPES]]
+- [[Eliashberg-函数]]
+- [[SrTiO3]]
+- [[arpes]]
+- [[moire-强场探测]]
+- [[强场超快]]
+- [[最大熵法]]
+- [[石墨烯]]
+- [[贝叶斯推断]]
+- [[超快]]
+<!-- /linsai-wikilinks -->

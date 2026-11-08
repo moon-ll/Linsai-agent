@@ -2,9 +2,9 @@
 title: "2024-s41467-024-53028-4-a-deep-equivariant-neural-network-approach-for-efficient-hyb"
 type: "papers"
 created: "2026-09-27T00:39:26Z"
-updated: "2026-10-31T11:43:47Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["强场超快", "强场超快光学"]
+related: ["强场超快", "强场超快光学", "精确对角化"]
 source_raw: "2024-s41467-024-53028-4-a-deep-equivariant-neural-network-approach-for-efficient-hyb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,4 +85,5 @@ digest_level: "abstract"
 
 - [[强场超快]]
 - [[强场超快光学]]
+- [[精确对角化]]
 <!-- /linsai-wikilinks -->

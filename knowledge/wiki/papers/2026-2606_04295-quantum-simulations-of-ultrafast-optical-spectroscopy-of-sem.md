@@ -2,9 +2,9 @@
 title: "Quantum simulations of ultrafast optical spectroscopy of semiconductors on digital quantum computers in the semi-classical approximation"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-08T01:10:42Z"
+updated: "2026-11-08T05:06:54Z"
 tags: ["topic/量子计算", "topic/计算方法", "topic/半导体光学"]
-related: ["2606.04295", "First-principles electron-phonon scattering in real-time TDDFT", "半导体Bloch方程", "强场驱动", "量子光学"]
+related: ["2606.04295", "First-principles electron-phonon scattering in real-time TDDFT", "TDDFT", "半导体Bloch方程", "强场驱动", "量子光学"]
 source_raw: "2026-2606.04295-quantum-simulations-of-ultrafast-optical-spectroscopy-of-sem.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -66,6 +66,7 @@ digest_level: "abstract"
 
 - [[2606.04295]]
 - [[First-principles electron-phonon scattering in real-time TDDFT]]
+- [[TDDFT]]
 - [[半导体Bloch方程]]
 - [[强场驱动]]
 - [[量子光学]]

@@ -2,9 +2,9 @@
 title: "Cooper Instability of a Magnetic Wigner Crystal"
 type: "papers"
 created: "2026-10-16T04:50:55Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-08T05:06:55Z"
 tags: ["能谷电子学", "Wigner晶体", "菱方多层石墨烯", "非常规超导", "手性p波配对"]
-related: ["dmft", "准玻色子近似", "强场超快", "强场超快光学", "强场超快光谱", "强场超快光谱学", "时间反演对称性破缺", "电子晶体", "电荷密度波", "能谷极化", "能谷电子学", "自旋-能谷极化铁磁金属", "谷极化", "集体模式"]
+related: ["Floquet工程", "dmft", "准玻色子近似", "强场超快", "强场超快光学", "强场超快光谱", "强场超快光谱学", "时间反演对称性破缺", "电子晶体", "电荷密度波", "能谷极化", "能谷电子学", "自旋-能谷极化铁磁金属", "谷极化", "集体模式"]
 source_raw: "2026-2610.10710-cooper-instability-of-a-magnetic-wigner-crystal.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -84,6 +84,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Floquet工程]]
 - [[dmft]]
 - [[准玻色子近似]]
 - [[强场超快]]

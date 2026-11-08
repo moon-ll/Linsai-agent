@@ -2,9 +2,9 @@
 title: "Terahertz switching of antiferromagnetic order by Néel spin-orbit torques"
 type: "papers"
 created: "2026-11-05T10:51:13Z"
-updated: "2026-11-08T01:03:01Z"
+updated: "2026-11-08T05:06:54Z"
 tags: ["反铁磁", "太赫兹磁开关", "Néel矢量", "强场超快光学", "自旋轨道力矩"]
-related: ["Berry", "MnPS3", "Néel矢量开关", "反铁磁自旋轨道力矩", "太赫兹电流脉冲", "强场超快", "强场超快光学", "超快磁动力学", "非线性光学", "非线性光学读出"]
+related: ["2512.23397", "Berry", "MnPS3", "Néel矢量开关", "反铁磁自旋轨道力矩", "太赫兹电流脉冲", "强场超快", "强场超快光学", "超快磁动力学", "非线性光学", "非线性光学读出"]
 source_raw: "2025-2512.23397-terahertz-switching-of-antiferromagnetic-order-by-néel-spin.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -141,6 +141,7 @@ merged_from: ["wiki/papers/2512.23397.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.23397]]
 - [[Berry]]
 - [[MnPS3]]
 - [[Néel矢量开关]]

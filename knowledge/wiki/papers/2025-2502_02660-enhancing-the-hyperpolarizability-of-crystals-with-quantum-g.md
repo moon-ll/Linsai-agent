@@ -2,9 +2,9 @@
 title: "2025-2502_02660-enhancing-the-hyperpolarizability-of-crystals-with-quantum-g"
 type: "papers"
 created: "2026-08-29T08:25:32Z"
-updated: "2026-10-31T11:44:18Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["Berry", "Chern数", "Han", "SSH模型", "Wannier函数", "层间耦合", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "非线性光学"]
+related: ["Berry", "Chern数", "Floquet工程", "Han", "SSH模型", "Wannier函数", "层间耦合", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "非线性光学"]
 source_raw: "2025-2502.02660-enhancing-the-hyperpolarizability-of-crystals-with-quantum-g.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,6 +89,7 @@ digest_level: "fulltext"
 
 - [[Berry]]
 - [[Chern数]]
+- [[Floquet工程]]
 - [[Han]]
 - [[SSH模型]]
 - [[Wannier函数]]

@@ -2,9 +2,9 @@
 title: "2024-2407_15253-keldysh-tuning-of-photoluminescence-in-a-lead-halide-perovsk"
 type: "papers"
 created: "2026-08-29T08:11:44Z"
-updated: "2026-11-08T01:01:48Z"
+updated: "2026-11-08T05:06:54Z"
 tags: ["literature", "deep-read"]
-related: ["Berry", "Berry 曲率", "Han", "TDDFT", "arpes", "general-houston-kronig-penney-landau-zener-20261004", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何"]
+related: ["Berry", "Berry 曲率", "Han", "Paper: 2407.15253", "TDDFT", "arpes", "general-houston-kronig-penney-landau-zener-20261004", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2407.15253-keldysh-tuning-of-photoluminescence-in-a-lead-halide-perovsk.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -161,6 +161,7 @@ merged_from: ["wiki/papers/2407.15253.md"]
 - [[Berry]]
 - [[Berry 曲率]]
 - [[Han]]
+- [[Paper: 2407.15253]]
 - [[TDDFT]]
 - [[arpes]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]

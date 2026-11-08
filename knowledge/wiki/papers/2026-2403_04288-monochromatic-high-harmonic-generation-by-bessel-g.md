@@ -2,9 +2,9 @@
 title: "2026-2403_04288-monochromatic-high-harmonic-generation-by-bessel-g"
 type: "papers"
 created: "2026-08-29T15:03:39Z"
-updated: "2026-11-08T01:01:38Z"
+updated: "2026-11-08T05:06:54Z"
 tags: ["deepxiv-论文库", "深度解析", "HHG光谱学"]
-related: ["2502.20564", "2512.19412", "Han", "Long", "交变磁体", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "高次谐波产生"]
+related: ["2502.20564", "2512.19412", "Han", "Long", "Monochromatic high-harmonic generation by a Bessel-Gauss beam in periodically modulated media", "交变磁体", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2026-2403.04288-monochromatic-high-harmonic-generation-by-bessel-g.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -188,6 +188,7 @@ Experimental implementation (proposal paper); extension to solid targets or stru
 - [[2512.19412]]
 - [[Han]]
 - [[Long]]
+- [[Monochromatic high-harmonic generation by a Bessel-Gauss beam in periodically modulated media]]
 - [[交变磁体]]
 - [[强场驱动]]
 - [[相位匹配]]

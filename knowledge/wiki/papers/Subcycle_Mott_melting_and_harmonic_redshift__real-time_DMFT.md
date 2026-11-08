@@ -2,9 +2,9 @@
 title: "Subcycle Mott melting and harmonic redshift (real-time DMFT)"
 type: "papers"
 created: "2026-11-07T11:49:50Z"
-updated: "2026-11-07T11:49:50Z"
+updated: "2026-11-08T05:06:55Z"
 tags: []
-related: []
+related: ["Ikeda"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Ikeda et al.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Ikeda]]
 <!-- /linsai-wikilinks -->

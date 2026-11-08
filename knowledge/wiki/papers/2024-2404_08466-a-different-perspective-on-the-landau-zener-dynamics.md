@@ -2,9 +2,9 @@
 title: "2024-2404.08466-a-different-perspective-on-the-landau-zener-dynamics"
 type: "papers"
 created: "2026-11-01T10:11:45Z"
-updated: "2026-11-08T01:01:43Z"
+updated: "2026-11-08T05:06:53Z"
 tags: []
-related: ["Berry", "Berry 相位", "Landau-Zener 公式", "Landau-Zener 模型", "Landau-Zener 跃迁", "Landau-Zener-Stückelberg 干涉", "Markov 近似", "MnPS3", "Moiré 体系", "general-berry-mnps3-rashba-20260816", "量子输运"]
+related: ["2404.08466", "Berry", "Berry 相位", "Landau-Zener 公式", "Landau-Zener 模型", "Landau-Zener 跃迁", "Landau-Zener-Stückelberg 干涉", "Markov 近似", "MnPS3", "Moiré 体系", "general-berry-mnps3-rashba-20260816", "量子输运"]
 source_raw: "2024-2404.08466-a-different-perspective-on-the-landau-zener-dynamics.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,6 +96,7 @@ Landau-Zener 效应是量子干涉最清晰的体现之一，应用横跨核裂�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2404.08466]]
 - [[Berry]]
 - [[Berry 相位]]
 - [[Landau-Zener 公式]]

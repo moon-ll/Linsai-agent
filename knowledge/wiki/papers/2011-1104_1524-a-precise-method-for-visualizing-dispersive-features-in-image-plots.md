@@ -2,9 +2,9 @@
 title: "2011-1104_1524-a-precise-method-for-visualizing-dispersive-features-in-image-plots"
 type: "concepts"
 created: "2026-11-01T10:54:42Z"
-updated: "2026-11-08T01:01:10Z"
+updated: "2026-11-08T05:06:53Z"
 tags: []
-related: ["arpes"]
+related: ["2011-1104.1524-a-precise-method-for-visualizing-dispersive-features-in-imag", "arpes"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,5 +66,6 @@ merged_from: ["wiki/papers/2011-1104_1524-a-precise-method-for-visualizing-dispe
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2011-1104.1524-a-precise-method-for-visualizing-dispersive-features-in-imag]]
 - [[arpes]]
 <!-- /linsai-wikilinks -->

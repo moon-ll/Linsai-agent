@@ -2,9 +2,9 @@
 title: "2024-2405_15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T13:06:38Z"
-updated: "2026-10-31T11:42:21Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["2405.15022", "Gorlach", "Han", "Heide", "Lewenstein", "Lewenstein模型", "Stammer", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "亮压缩真空", "压缩态", "强场驱动", "明亮压缩真空", "量子几何", "量子度规", "阿秒瞬态吸收", "阿秒科学", "阿秒脉冲串", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2405.15022", "Gorlach", "Han", "Heide", "Lewenstein", "Lewenstein模型", "Stammer", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "亮压缩真空", "压缩态", "强场驱动", "明亮压缩真空", "明亮压缩真空（BSV）", "量子几何", "量子度规", "阿秒瞬态吸收", "阿秒科学", "阿秒脉冲串", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2405.15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -365,6 +365,7 @@ $$\hat{H}_I(t) \supset \cos\left(\frac{\pi\tilde{A}_L}{K_c}\right) \cdot \tilde{
 - [[压缩态]]
 - [[强场驱动]]
 - [[明亮压缩真空]]
+- [[明亮压缩真空（BSV）]]
 - [[量子几何]]
 - [[量子度规]]
 - [[阿秒瞬态吸收]]

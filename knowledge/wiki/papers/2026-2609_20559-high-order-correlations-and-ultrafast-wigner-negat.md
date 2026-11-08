@@ -2,9 +2,9 @@
 title: "Bright-squeezed-vacuum驱动的高次谐波产生：高阶关联与超快Wigner负性"
 type: "papers"
 created: "2026-09-29T10:50:01Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-08T05:06:55Z"
 tags: ["papers", "HHG", "量子电动力学", "压缩真空", "Wigner负性", "强场超快光学", "光波电子学"]
-related: ["2609.20559", "Berry", "Berry 曲率", "Ciappina", "Gorlach", "Heide", "Krausz", "Rasputnyi", "TDSE", "Wigner函数负性", "亮压缩真空", "光-物质反作用", "压缩态", "强场超快", "强场超快光学", "明亮压缩真空", "量子光场驱动的强场物理", "非微扰光-物质相互作用", "高次谐波产生", "高阶光子关联"]
+related: ["2609.20559", "Berry", "Berry 曲率", "Ciappina", "Gorlach", "Heide", "Krausz", "Rasputnyi", "TDSE", "Wigner函数负性", "亮压缩真空", "光-物质反作用", "压缩态", "强场超快", "强场超快光学", "明亮压缩真空", "明亮压缩真空（BSV）", "量子光场驱动的强场物理", "非微扰光-物质相互作用", "高次谐波产生", "高阶光子关联"]
 source_raw: "2026-2609.20559-high-order-correlations-and-ultrafast-wigner-negat.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -160,6 +160,7 @@ Gap: BSV 驱动 HHG 已有理论(Gorlach 2023, Tzur-Cohen 2024)和实验(Rasputn
 - [[强场超快]]
 - [[强场超快光学]]
 - [[明亮压缩真空]]
+- [[明亮压缩真空（BSV）]]
 - [[量子光场驱动的强场物理]]
 - [[非微扰光-物质相互作用]]
 - [[高次谐波产生]]

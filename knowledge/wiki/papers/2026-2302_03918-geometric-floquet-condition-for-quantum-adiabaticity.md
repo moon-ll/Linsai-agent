@@ -2,9 +2,9 @@
 title: "Geometric Floquet condition for quantum adiabaticity"
 type: "papers"
 created: "2026-11-01T04:53:20Z"
-updated: "2026-11-08T01:01:31Z"
+updated: "2026-11-08T05:06:54Z"
 tags: ["Floquet理论", "量子绝热", "周期性驱动", "强场物理", "几何相位"]
-related: ["Berry", "Berry 曲率", "Berry相位", "Floquet理论", "Han", "MnPS3", "Wang", "Yan", "强场超快", "强场超快光学", "强场近似", "超快动力学", "量子几何", "量子绝热定理"]
+related: ["2302.03918", "Berry", "Berry 曲率", "Berry相位", "Floquet理论", "Han", "MnPS3", "Wang", "Yan", "强场超快", "强场超快光学", "强场近似", "超快动力学", "量子几何", "量子绝热定理"]
 source_raw: "2026-2302.03918-geometric-floquet-condition-for-quantum-adiabaticity.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -159,6 +159,7 @@ Memory is full — that's fine, I'll skip the memory update and focus on deliver
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2302.03918]]
 - [[Berry]]
 - [[Berry 曲率]]
 - [[Berry相位]]

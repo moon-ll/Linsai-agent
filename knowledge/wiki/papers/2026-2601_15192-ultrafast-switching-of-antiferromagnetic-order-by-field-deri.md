@@ -2,9 +2,9 @@
 title: "Ultrafast switching of antiferromagnetic order by field-derivative torque"
 type: "papers"
 created: "2026-11-05T10:52:29Z"
-updated: "2026-11-08T01:10:38Z"
+updated: "2026-11-08T05:06:54Z"
 tags: ["反铁磁", "太赫兹", "场导数矩", "超快磁开关"]
-related: ["Berry", "MnPS3", "THz脉冲", "Terahertz switching of antiferromagnetic order by Néel spin-orbit torques", "反铁磁动力学", "强场超快", "强场超快光学", "自旋开关相图"]
+related: ["2512.23397", "2601.15192", "Berry", "MnPS3", "THz脉冲", "Terahertz switching of antiferromagnetic order by Néel spin-orbit torques", "反铁磁动力学", "强场超快", "强场超快光学", "自旋开关相图"]
 source_raw: "2026-2601.15192-ultrafast-switching-of-antiferromagnetic-order-by-field-deri.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -146,6 +146,8 @@ FDT 与奈尔矢量高效耦合，无需净自旋积累即可实现确定性翻�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.23397]]
+- [[2601.15192]]
 - [[Berry]]
 - [[MnPS3]]
 - [[THz脉冲]]

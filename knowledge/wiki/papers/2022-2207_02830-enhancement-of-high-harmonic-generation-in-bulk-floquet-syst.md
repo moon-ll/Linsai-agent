@@ -2,9 +2,9 @@
 title: "2022-2207_02830-enhancement-of-high-harmonic-generation-in-bulk-floquet-syst"
 type: "papers"
 created: "2026-09-27T03:19:45Z"
-updated: "2026-10-31T11:40:58Z"
+updated: "2026-11-08T05:06:53Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Han", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Berry 曲率", "Han", "强场驱动", "精确对角化", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2207.02830-enhancement-of-high-harmonic-generation-in-bulk-floquet-syst.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,6 +127,7 @@ digest_level: "fulltext"
 - [[Berry 曲率]]
 - [[Han]]
 - [[强场驱动]]
+- [[精确对角化]]
 - [[莫尔超晶格]]
 - [[量子几何]]
 - [[量子度规]]

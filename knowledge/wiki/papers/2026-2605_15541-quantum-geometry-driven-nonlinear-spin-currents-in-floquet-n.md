@@ -2,9 +2,9 @@
 title: "2026-2605_15541-quantum-geometry-driven-nonlinear-spin-currents-in-floquet-n"
 type: "papers"
 created: "2026-08-30T08:28:51Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["2605.15541", "Berry", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "quantum metric", "Šmejkal", "交变磁体", "位移电流", "反常速度", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "谷霍尔效应", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
+related: ["2605.15541", "Berry", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "Berry曲率偶极", "Floquet工程", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "quantum metric", "Šmejkal", "交变磁体", "位移电流", "反常速度", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "谷霍尔效应", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2026-2605.15541-quantum-geometry-driven-nonlinear-spin-currents-in-floquet-n.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -180,6 +180,8 @@ $$\sigma^{i\mu\nu}_\alpha=\int_k f_k\bigl(\Gamma^{i\mu\nu}_{\rm geom}+\Gamma^{i\
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Berry曲率偶极]]
+- [[Floquet工程]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]

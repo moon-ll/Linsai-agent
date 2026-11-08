@@ -2,9 +2,9 @@
 title: "Temperature-dependent band renormalization in Bi₂Te₃ valley scattering"
 type: "papers"
 created: "2026-11-07T11:49:54Z"
-updated: "2026-11-07T11:49:54Z"
+updated: "2026-11-08T05:06:55Z"
 tags: []
-related: []
+related: ["Jabed"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Jabed et al.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Jabed]]
 <!-- /linsai-wikilinks -->

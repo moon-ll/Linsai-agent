@@ -2,9 +2,9 @@
 title: "高次谐波产生（HHG）"
 type: "concepts"
 created: "2026-10-31T11:39:34Z"
-updated: "2026-11-07T11:49:42Z"
+updated: "2026-11-08T05:06:56Z"
 tags: []
-related: ["激光缀饰带极值分岔", "高次谐波产生"]
+related: ["激光缀饰带极值分岔", "量子几何", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -27,5 +27,6 @@ aliases: ["HHG", "high harmonic generation", "high-harmonic generation", "high-h
 ## 关联概念
 
 - [[激光缀饰带极值分岔]]
+- [[量子几何]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

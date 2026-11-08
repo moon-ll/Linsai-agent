@@ -2,9 +2,9 @@
 title: "第一性原理电子结构与声子计算（DFT/DFPT）"
 type: "methods"
 created: "2026-11-07T14:26:35Z"
-updated: "2026-11-07T14:26:35Z"
+updated: "2026-11-08T05:06:52Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["密度泛函微扰理论"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -37,5 +37,5 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[密度泛函微扰理论]]
 <!-- /linsai-wikilinks -->

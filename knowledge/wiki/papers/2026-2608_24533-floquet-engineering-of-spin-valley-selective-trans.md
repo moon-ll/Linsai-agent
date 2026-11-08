@@ -2,9 +2,9 @@
 title: "2026-2608_24533-floquet-engineering-of-spin-valley-selective-trans"
 type: "papers"
 created: "2026-08-30T08:33:35Z"
-updated: "2026-10-27T18:56:22Z"
+updated: "2026-11-08T05:06:55Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学", "Floquet工程", "valleytronics", "jacutingaite", "Dirac材料", "谷过滤", "散射理论", "圆偏光驱动"]
-related: ["Floquet engineering of spin-valley selective transport in jacutingaite", "Floquet工程实现jacutingaite中自旋-谷选择性输运", "Floquet理论", "Floquet边带", "Landauer输运", "arpes", "floquet-engineering", "光场调控能带", "光波电子学", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相干控制", "能谷极化", "能谷电子学", "谷极化", "谷电子学", "贝里相位", "贝里联络", "非共振驱动"]
+related: ["Floquet engineering of spin-valley selective transport in jacutingaite", "Floquet工程", "Floquet工程实现jacutingaite中自旋-谷选择性输运", "Floquet理论", "Floquet边带", "Landauer输运", "arpes", "floquet-engineering", "光场调控能带", "光波电子学", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相干控制", "能谷极化", "能谷电子学", "谷极化", "谷电子学", "贝里相位", "贝里联络", "非共振驱动"]
 source_raw: "2026-2608.24533-floquet-engineering-of-spin-valley-selective-trans.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -328,6 +328,7 @@ Gap: QSH (量子自旋霍尔) 平台长期存在带隙-稳定性-工艺性三难
 ## 关联概念
 
 - [[Floquet engineering of spin-valley selective transport in jacutingaite]]
+- [[Floquet工程]]
 - [[Floquet工程实现jacutingaite中自旋-谷选择性输运]]
 - [[Floquet理论]]
 - [[Floquet边带]]

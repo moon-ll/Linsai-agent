@@ -2,9 +2,9 @@
 title: "README"
 type: "concepts"
 created: "2026-10-31T04:59:01Z"
-updated: "2026-10-31T11:38:25Z"
+updated: "2026-11-08T05:06:55Z"
 tags: []
-related: ["Berry", "RABBIT", "RABBITT", "TDDFT", "arpes", "三步模型", "圆二色性", "强场超快", "强场超快光学", "电荷密度波", "能谷电子学", "贝叶斯反演", "载波包络相位", "量子几何", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Floquet工程", "RABBIT", "RABBITT", "TDDFT", "arpes", "三步模型", "圆二色性", "强场超快", "强场超快光学", "电荷密度波", "能谷电子学", "贝叶斯反演", "载波包络相位", "量子几何", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "README.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,6 +66,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[Berry]]
+- [[Floquet工程]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDDFT]]

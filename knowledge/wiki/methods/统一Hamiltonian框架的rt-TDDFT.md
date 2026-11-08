@@ -2,9 +2,9 @@
 title: "统一Hamiltonian框架的rt-TDDFT"
 type: "methods"
 created: "2026-08-22T06:00:35Z"
-updated: "2026-11-08T03:40:10Z"
+updated: "2026-11-08T05:06:52Z"
 tags: []
-related: ["1711.05783", "1809.06264", "2024）", "2025-2502.01258-magnetizing-altermagnets-by-ultrafast-asymmetric-spin-dynami", "2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr", "2025-2512_01712-effects-of-zero-point-motion-in-the-high-harmonic-generation", "2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma", "2109.07693", "2304.09459", "2307.14090", "2401.09884", "2401.12929", "2407.16350", "2407.17917", "2505.09387", "2505.19894", "2508.12563", "2510.15207", "2512.01712", "2603.05346", "2603.19875", "2604.25483", "2610.19967", "66", "Berry", "Berry曲率", "CrSb", "First-principles electron-phonon scattering in real-time TDDFT", "Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）", "HHG in solids with and without topological edge states — Bauer & Hansen (2018)", "Han", "Many-body enhancement of high-harmonic generation in monolayer MoS2", "Nature 626", "PLAN", "Probing Phonon Dynamics and Electron-Phonon Coupling by High Harmonic Generation in Solids", "TDDFT", "TDSE", "Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids", "dmft", "nonlinear-optics", "pump-probe", "含时密度泛函", "圆二色性", "实时含时密度泛函理论", "库仑关联对单层TMDC高次谐波生成的影响", "强场驱动", "拓扑绝缘体", "施主掺杂带隙材料中的高次谐波增强", "时变密度泛函理论", "液态水中的高次谐波生成探测核量子涨落", "激光驱动晶体中 interband Berry 相位的实验观测（Uzan-Narovlansky et al.", "相位匹配", "谷极化", "载波包络相位", "阿秒瞬态吸收", "非线性光学", "面向阿秒物理的时变密度泛函理论技术综述：从气相到固体", "高次谐波产生"]
+related: ["1711.05783", "1809.06264", "1906.10224", "2024）", "2025-2502.01258-magnetizing-altermagnets-by-ultrafast-asymmetric-spin-dynami", "2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr", "2025-2512_01712-effects-of-zero-point-motion-in-the-high-harmonic-generation", "2026-2604_25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma", "2109.07693", "2304.09459", "2307.14090", "2401.09884", "2401.12929", "2407.16350", "2407.17917", "2505.09387", "2505.19894", "2508.12563", "2510.15207", "2512.01712", "2603.05346", "2603.19875", "2604.25483", "2607.17265", "2610.19967", "66", "Berry", "Berry曲率", "CrSb", "First-principles electron-phonon scattering in real-time TDDFT", "Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）", "HHG in solids with and without topological edge states — Bauer & Hansen (2018)", "Han", "Many-body enhancement of high-harmonic generation in monolayer MoS2", "Nature 626", "PLAN", "Probing Phonon Dynamics and Electron-Phonon Coupling by High Harmonic Generation in Solids", "TDDFT", "TDSE", "Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids", "dmft", "nonlinear-optics", "pump-probe", "含时密度泛函", "圆二色性", "实时含时密度泛函理论", "层间剪切模", "库仑关联对单层TMDC高次谐波生成的影响", "强场驱动", "拓扑绝缘体", "施主掺杂带隙材料中的高次谐波增强", "时变密度泛函理论", "液态水中的高次谐波生成探测核量子涨落", "激光驱动晶体中 interband Berry 相位的实验观测（Uzan-Narovlansky et al.", "相位匹配", "自旋劈裂", "谷极化", "载波包络相位", "阿秒瞬态吸收", "非线性光学", "面向阿秒物理的时变密度泛函理论技术综述：从气相到固体", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -89,6 +89,7 @@ aliases: ["rt-TDDFT", "real-time TDDFT", "TDDFT", "time-dependent density functi
 
 - [[1711.05783]]
 - [[1809.06264]]
+- [[1906.10224]]
 - [[2024）]]
 - [[2025-2502.01258-magnetizing-altermagnets-by-ultrafast-asymmetric-spin-dynami]]
 - [[2025-2508_12563-enhancing-cutoff-energy-of-solid-high-harmonic-generation-fr]]
@@ -109,6 +110,7 @@ aliases: ["rt-TDDFT", "real-time TDDFT", "TDDFT", "time-dependent density functi
 - [[2603.05346]]
 - [[2603.19875]]
 - [[2604.25483]]
+- [[2607.17265]]
 - [[2610.19967]]
 - [[66]]
 - [[Berry]]
@@ -131,6 +133,7 @@ aliases: ["rt-TDDFT", "real-time TDDFT", "TDDFT", "time-dependent density functi
 - [[含时密度泛函]]
 - [[圆二色性]]
 - [[实时含时密度泛函理论]]
+- [[层间剪切模]]
 - [[库仑关联对单层TMDC高次谐波生成的影响]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
@@ -139,6 +142,7 @@ aliases: ["rt-TDDFT", "real-time TDDFT", "TDDFT", "time-dependent density functi
 - [[液态水中的高次谐波生成探测核量子涨落]]
 - [[激光驱动晶体中 interband Berry 相位的实验观测（Uzan-Narovlansky et al.]]
 - [[相位匹配]]
+- [[自旋劈裂]]
 - [[谷极化]]
 - [[载波包络相位]]
 - [[阿秒瞬态吸收]]

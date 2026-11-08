@@ -2,9 +2,9 @@
 title: "量子高次谐波的产生：相干光与明亮压缩真空联合驱动下的宏观传播效应"
 type: "papers"
 created: "2026-08-31T04:50:30Z"
-updated: "2026-10-31T12:59:27Z"
+updated: "2026-11-08T05:06:54Z"
 tags: ["量子HHG", "压缩真空光", "阿秒科学", "宏观传播", "相位匹配"]
-related: ["2511.18362", "2604.06707", "2607.20941", "BSV-driven HHG", "BSV驱动HHG", "Berry", "Generation of bright quantum high-order harmonic driven by combined coherent and bright squeezed vacuum light", "Han", "TDSE", "Wang", "action phase微扰", "bright squeezed vacuum", "亮压缩真空", "强场超快", "强场超快光学", "明亮压缩真空", "相位匹配", "阿秒脉冲串", "阿秒量子光谱学"]
+related: ["2511.18362", "2604.06707", "2607.20941", "BSV-driven HHG", "BSV驱动HHG", "Berry", "Generation of bright quantum high-order harmonic driven by combined coherent and bright squeezed vacuum light", "Han", "TDSE", "Wang", "action phase微扰", "bright squeezed vacuum", "亮压缩真空", "强场超快", "强场超快光学", "明亮压缩真空", "明亮压缩真空（BSV）", "相位匹配", "阿秒脉冲串", "阿秒量子光谱学"]
 source_raw: "2026-260720941-generation-of-bright-quantum-high-order-harmo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -153,6 +153,7 @@ This work is the macroscopic-propagation counterpart to the single-atom QHHG the
 - [[强场超快]]
 - [[强场超快光学]]
 - [[明亮压缩真空]]
+- [[明亮压缩真空（BSV）]]
 - [[相位匹配]]
 - [[阿秒脉冲串]]
 - [[阿秒量子光谱学]]

@@ -2,9 +2,9 @@
 title: "第一性原理DFT能带计算（含磁序薄膜体系）"
 type: "methods"
 created: "2026-10-09T23:42:33Z"
-updated: "2026-11-08T01:08:13Z"
+updated: "2026-11-08T05:06:52Z"
 tags: ["方法学", "#type/method"]
-related: ["2024-2408.08835-altermagnetism-in-the-layered-intercalated-transition-metal", "Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8", "CoNb4Se8 层状交变磁性化合物的电子结构（ARPES+DFT）", "DFT计算", "arpes", "dmft", "交变磁体", "自旋劈裂", "量子度规"]
+related: ["2024-2408.08835-altermagnetism-in-the-layered-intercalated-transition-metal", "2408.08835", "2503.16670", "Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8", "CoNb4Se8 层状交变磁性化合物的电子结构（ARPES+DFT）", "DFT计算", "arpes", "dmft", "交变磁体", "自旋劈裂", "量子度规"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.5
@@ -65,6 +65,8 @@ settled_count: 3
 ## 关联概念
 
 - [[2024-2408.08835-altermagnetism-in-the-layered-intercalated-transition-metal]]
+- [[2408.08835]]
+- [[2503.16670]]
 - [[Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8]]
 - [[CoNb4Se8 层状交变磁性化合物的电子结构（ARPES+DFT）]]
 - [[DFT计算]]

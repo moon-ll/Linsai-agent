@@ -2,9 +2,9 @@
 title: "Exciton effects in squeezed-light HHG of 1D Mott insulator"
 type: "papers"
 created: "2026-11-07T11:49:53Z"
-updated: "2026-11-07T11:49:53Z"
+updated: "2026-11-08T05:06:55Z"
 tags: []
-related: []
+related: ["Lange"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Lange et al.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Lange]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_04875-large-nonlinear-hall-effect-in-strained-moiré-structures-hos"
 type: "papers"
 created: "2026-09-27T04:50:32Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-08T05:06:55Z"
 tags: []
-related: ["Berry", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "TMD异质结", "pump-probe", "圆二色性", "强场超快", "强场超快光学", "强场超快探测", "强场驱动", "非线性霍尔效应"]
+related: ["Berry", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "Berry曲率偶极", "TMD异质结", "pump-probe", "圆二色性", "强场超快", "强场超快光学", "强场超快探测", "强场驱动", "非线性霍尔效应"]
 source_raw: "2026-2608.04875-large-nonlinear-hall-effect-in-strained-moiré-structures-hos.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,6 +85,7 @@ digest_level: "abstract"
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Berry曲率偶极]]
 - [[TMD异质结]]
 - [[pump-probe]]
 - [[圆二色性]]

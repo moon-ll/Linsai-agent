@@ -2,9 +2,9 @@
 title: "Altermagnetic Weyl半金属CrSb表面拓扑能带的ARPES证据"
 type: "papers"
 created: "2026-10-11T12:00:53Z"
-updated: "2026-10-31T11:44:00Z"
+updated: "2026-11-08T05:06:54Z"
 tags: ["altermagnetism", "Weyl半金属", "拓扑表面态", "ARPES", "CrSb", "强场超快", "deepxiv"]
-related: ["CrSb", "Weyl semimetal", "Weyl半金属", "arpes", "general-order-parameter-ultrafast-readout-20260727", "g波自旋劈裂", "交变磁", "交变磁体", "序参量超快读取", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "时间分辨ARPES", "自旋劈裂", "超快磁有序探测"]
+related: ["CrSb", "Floquet工程", "Weyl semimetal", "Weyl半金属", "arpes", "general-order-parameter-ultrafast-readout-20260727", "g波自旋劈裂", "交变磁", "交变磁体", "序参量超快读取", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "时间分辨ARPES", "自旋劈裂", "超快磁有序探测"]
 source_raw: "2025-2407.12603-signature-of-topological-surface-bands-in-altermagnetic-weyl.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -87,6 +87,7 @@ CrSb作为交变磁Weyl半金属被ARPES确认，这是把"交变磁"从理论�
 ## 关联概念
 
 - [[CrSb]]
+- [[Floquet工程]]
 - [[Weyl semimetal]]
 - [[Weyl半金属]]
 - [[arpes]]

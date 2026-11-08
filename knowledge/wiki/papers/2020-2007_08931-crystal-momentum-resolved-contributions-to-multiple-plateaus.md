@@ -2,9 +2,9 @@
 title: "2020-2007_08931-crystal-momentum-resolved-contributions-to-multiple-plateaus"
 type: "papers"
 created: "2026-11-03T10:53:25Z"
-updated: "2026-11-08T01:01:19Z"
+updated: "2026-11-08T05:06:53Z"
 tags: []
-related: ["TDDFT", "固态高次谐波", "强场超快", "强场超快光学", "拓扑边缘态"]
+related: ["2007.08931", "TDDFT", "固态高次谐波", "强场超快", "强场超快光学", "拓扑边缘态"]
 source_raw: "2020-2007.08931-crystal-momentum-resolved-contributions-to-multiple-plateaus.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,6 +109,7 @@ Chuan Yu, Hossein Iravani, Lars Bojer Madsen (Northeastern University) | arXiv:2
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2007.08931]]
 - [[TDDFT]]
 - [[固态高次谐波]]
 - [[强场超快]]

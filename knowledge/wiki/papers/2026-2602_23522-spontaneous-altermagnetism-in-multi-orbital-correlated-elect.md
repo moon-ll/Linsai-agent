@@ -2,9 +2,9 @@
 title: "2026-2602_23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect"
 type: "papers"
 created: "2026-09-26T11:29:35Z"
-updated: "2026-10-26T10:58:16Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["CrSb", "arpes", "强场超快", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快磁光", "阿秒瞬态吸收"]
+related: ["CrSb", "arpes", "强场超快", "强场驱动", "精确对角化", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快磁光", "阿秒瞬态吸收"]
 source_raw: "2026-2602.23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,6 +103,7 @@ digest_level: "fulltext"
 - [[arpes]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[精确对角化]]
 - [[自旋劈裂]]
 - [[范德华异质结]]
 - [[莫尔超晶格]]

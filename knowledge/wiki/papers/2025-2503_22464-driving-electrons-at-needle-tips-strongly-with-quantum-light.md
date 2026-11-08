@@ -2,9 +2,9 @@
 title: "2025-2503_22464-driving-electrons-at-needle-tips-strongly-with-quantum-light"
 type: "papers"
 created: "2026-08-29T04:21:44Z"
-updated: "2026-10-31T11:44:50Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["2503.22464", "Corkum", "Gorlach", "Han", "Heide", "Krausz", "Lange", "Rasputnyi", "Stammer", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亮压缩真空", "强场超快", "强场驱动", "明亮压缩真空", "载波包络相位", "量子几何", "阿秒科学"]
+related: ["2503.22464", "Corkum", "Gorlach", "Han", "Heide", "Krausz", "Lange", "Rasputnyi", "Stammer", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亮压缩真空", "强场超快", "强场驱动", "明亮压缩真空", "明亮压缩真空（BSV）", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2025-2503.22464-driving-electrons-at-needle-tips-strongly-with-quantum-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -171,6 +171,7 @@ merged_from: ["wiki/papers/2503.22464.md"]
 - [[强场超快]]
 - [[强场驱动]]
 - [[明亮压缩真空]]
+- [[明亮压缩真空（BSV）]]
 - [[载波包络相位]]
 - [[量子几何]]
 - [[阿秒科学]]

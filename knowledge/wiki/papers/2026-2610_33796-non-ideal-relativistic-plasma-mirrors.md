@@ -2,9 +2,9 @@
 title: "2026-2610.33796-non-ideal-relativistic-plasma-mirrors"
 type: "papers"
 created: "2026-11-01T18:05:38Z"
-updated: "2026-11-08T01:06:51Z"
+updated: "2026-11-08T05:06:55Z"
 tags: ["阿秒科学", "等离子体镜", "强场激光"]
-related: ["Silva", "wikilink", "激光尾波场", "相对论等离子体镜", "等离子体", "等离子体高次谐波", "粒子模拟", "阿秒", "阿秒脉冲"]
+related: ["Non-Ideal Relativistic Plasma Mirrors", "Silva", "wikilink", "激光尾波场", "相对论等离子体镜", "等离子体", "等离子体高次谐波", "粒子模拟", "阿秒", "阿秒脉冲"]
 source_raw: "2026-2610.33796-non-ideal-relativistic-plasma-mirrors.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,6 +100,7 @@ merged_from: ["wiki/papers/2610.33796.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Non-Ideal Relativistic Plasma Mirrors]]
 - [[Silva]]
 - [[wikilink]]
 - [[激光尾波场]]

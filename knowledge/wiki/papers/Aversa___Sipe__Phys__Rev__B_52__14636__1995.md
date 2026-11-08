@@ -2,9 +2,9 @@
 title: "Aversa & Sipe (Phys. Rev. B 52, 14636, 1995)"
 type: "papers"
 created: "2026-11-07T11:49:54Z"
-updated: "2026-11-07T11:49:54Z"
+updated: "2026-11-08T05:06:55Z"
 tags: []
-related: []
+related: ["Aversa", "Sipe"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,6 @@ Aversa & Sipe
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Aversa]]
+- [[Sipe]]
 <!-- /linsai-wikilinks -->

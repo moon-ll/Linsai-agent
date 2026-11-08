@@ -2,9 +2,9 @@
 title: "Characterizing Anomalous High-Harmonic Generation in Solids"
 type: "papers"
 created: "2026-10-04T18:51:09Z"
-updated: "2026-11-08T01:01:25Z"
+updated: "2026-11-08T05:06:53Z"
 tags: ["HHG", "solid-state-HHG", "Berry-curvature", "MoS2", "anomalous-HHG", "Wörner-group"]
-related: ["Aversa", "Berry", "Berry 曲率", "Berry曲率", "Berry曲率与非线性响应", "Han", "Luu", "Sipe", "arpes", "general-houston-kronig-penney-landau-zener-20261004", "general-ssh-weyl-20260920", "固态高次谐波", "固态高次谐波产生", "带内-带间谐波区分", "强场超快", "强场超快光学", "拓扑绝缘体", "高次谐波产生"]
+related: ["2206.11935", "Aversa", "Berry", "Berry 曲率", "Berry曲率", "Berry曲率与非线性响应", "Han", "Luu", "Sipe", "arpes", "general-houston-kronig-penney-landau-zener-20261004", "general-ssh-weyl-20260920", "固态高次谐波", "固态高次谐波产生", "带内-带间谐波区分", "强场超快", "强场超快光学", "拓扑绝缘体", "高次谐波产生"]
 source_raw: "2022-2206.11935-characterizing-anomalous-high-harmonic-generation-in-solids.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -123,6 +123,7 @@ E_h 阈值与极小值波长依赖 Berry 曲率的 Fourier 系数展开与 Besse
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2206.11935]]
 - [[Aversa]]
 - [[Berry]]
 - [[Berry 曲率]]

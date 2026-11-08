@@ -2,9 +2,9 @@
 title: "2026-2508_09364-the-interplay-between-high-harmonic-generation-and"
 type: "papers"
 created: "2026-08-29T18:01:22Z"
-updated: "2026-10-31T11:48:24Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["2508.09364", "A", "B", "Ghimire", "Heide", "Luu", "Uchida", "交变磁体", "啁啾脉冲放大", "固体高次谐波", "强场超快", "强场超快光学", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
+related: ["2508.09364", "A", "B", "Floquet工程", "Ghimire", "Heide", "Luu", "Uchida", "交变磁体", "啁啾脉冲放大", "固体高次谐波", "强场超快", "强场超快光学", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2508.09364-the-interplay-between-high-harmonic-generation-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -340,6 +340,7 @@ Gap: 固体 HHG 实验中普遍伴随的 ~390 nm 发射常被当作 bandgap fluo
 - [[2508.09364]]
 - [[A]]
 - [[B]]
+- [[Floquet工程]]
 - [[Ghimire]]
 - [[Heide]]
 - [[Luu]]

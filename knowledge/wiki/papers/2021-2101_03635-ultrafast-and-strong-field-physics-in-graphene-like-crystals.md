@@ -2,9 +2,9 @@
 title: "2021-2101_03635-ultrafast-and-strong-field-physics-in-graphene-like-crystals"
 type: "papers"
 created: "2026-08-29T07:17:40Z"
-updated: "2026-10-31T11:40:37Z"
+updated: "2026-11-08T05:06:53Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Berry曲率", "Han", "PLAN", "Weyl半金属", "反常速度", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "谷极化", "赝磁场", "载波包络相位", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "Floquet工程", "Han", "PLAN", "Weyl半金属", "反常速度", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "谷极化", "赝磁场", "载波包络相位", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2101.03635-ultrafast-and-strong-field-physics-in-graphene-like-crystals.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -128,6 +128,7 @@ $$H_0 = \begin{pmatrix} E_B & g(\mathbf{q}) \\ g^*(\mathbf{q}) & E_N \end{pmatri
 - [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
+- [[Floquet工程]]
 - [[Han]]
 - [[PLAN]]
 - [[Weyl半金属]]

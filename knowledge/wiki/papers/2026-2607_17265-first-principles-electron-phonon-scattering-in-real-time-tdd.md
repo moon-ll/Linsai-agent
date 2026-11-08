@@ -2,9 +2,9 @@
 title: "First-principles electron-phonon scattering in real-time TDDFT"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-08T01:04:06Z"
+updated: "2026-11-08T05:06:54Z"
 tags: ["topic/TDDFT", "topic/电子声子耦合", "topic/计算方法"]
-related: ["TDDFT", "TDSE", "TDSE求解器", "arpes", "general-ssh-weyl-20260920", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "实时含时密度泛函理论", "密度泛函微扰理论", "强场驱动", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2607.17265", "TDDFT", "TDSE", "TDSE求解器", "arpes", "general-ssh-weyl-20260920", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "实时含时密度泛函理论", "密度泛函微扰理论", "强场驱动", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.17265-first-principles-electron-phonon-scattering-in-real-time-tdd.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -115,6 +115,7 @@ rt-TDDFT 已成为研究强场驱动固体超快电子动力学的最成功第�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2607.17265]]
 - [[TDDFT]]
 - [[TDSE]]
 - [[TDSE求解器]]

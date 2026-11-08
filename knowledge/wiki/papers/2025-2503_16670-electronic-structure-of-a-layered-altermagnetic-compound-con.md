@@ -2,9 +2,9 @@
 title: "CoNb4Se8 层状交变磁性化合物的电子结构（ARPES+DFT）"
 type: "papers"
 created: "2026-11-01T04:52:22Z"
-updated: "2026-11-08T01:10:19Z"
+updated: "2026-11-08T05:06:54Z"
 tags: ["交变磁性", "ARPES", "DFT", "能带结构", "CoNb4Se8"]
-related: ["2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be", "2411.18761", "Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8", "Berry", "Ghimire", "Han", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁性", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "层间耦合", "强场超快", "强场超快光学", "拓扑材料", "自旋分裂能带", "自旋劈裂", "自旋泵浦", "角分辨光电子能谱", "贝里相位", "超快自旋动力学", "非线性光学"]
+related: ["2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be", "2408.08835", "2411.18761", "2503.16670", "Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8", "Berry", "Ghimire", "Han", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁性", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "层间耦合", "强场超快", "强场超快光学", "拓扑材料", "自旋分裂能带", "自旋劈裂", "自旋泵浦", "角分辨光电子能谱", "贝里相位", "超快自旋动力学", "非线性光学"]
 source_raw: "2025-2503.16670-electronic-structure-of-a-layered-altermagnetic-compound-con.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -112,7 +112,9 @@ CoNb₄Se₈ 是层状 NbSe₂ 中插层 Co 有序排列形成的化合物（见
 ## 关联概念
 
 - [[2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be]]
+- [[2408.08835]]
 - [[2411.18761]]
+- [[2503.16670]]
 - [[Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8]]
 - [[Berry]]
 - [[Ghimire]]

@@ -2,9 +2,9 @@
 title: "Temperature-dependent HHG in TiSe₂ with velocity-gauge density matrix"
 type: "papers"
 created: "2026-11-07T11:49:50Z"
-updated: "2026-11-07T11:49:50Z"
+updated: "2026-11-08T05:06:55Z"
 tags: []
-related: []
+related: ["Tyulnev"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Tyulnev et al.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Tyulnev]]
 <!-- /linsai-wikilinks -->

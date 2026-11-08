@@ -2,9 +2,9 @@
 title: "2026-2607_02717-correlation-induced-topological-reconstruction-in-a-periodic"
 type: "papers"
 created: "2026-09-25T21:06:57Z"
-updated: "2026-10-31T12:59:27Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator", "Han", "arpes", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何"]
+related: ["Berry", "Berry 曲率", "Correlation-Induced Topological Reconstruction in a Periodically Driven Kagome Mott Insulator", "Han", "arpes", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "精确对角化", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2607.02717-correlation-induced-topological-reconstruction-in-a-periodic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -175,6 +175,7 @@ Kagome Mott 绝缘体中周期驱动引起的关联诱导拓扑重构
 - [[强场超快光学]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[精确对角化]]
 - [[莫尔超晶格]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

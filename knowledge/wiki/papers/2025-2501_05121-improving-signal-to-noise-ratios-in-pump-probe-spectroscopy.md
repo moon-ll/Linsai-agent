@@ -2,9 +2,9 @@
 title: "2025-2501.05121-improving-signal-to-noise-ratios-in-pump-probe-spectroscopy"
 type: "papers"
 created: "2026-11-01T20:14:31Z"
-updated: "2026-11-08T01:02:00Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["Han", "pump-probe"]
+related: ["2501.05121", "Han", "pump-probe"]
 source_raw: "2025-2501.05121-improving-signal-to-noise-ratios-in-pump-probe-spectroscopy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,6 +83,7 @@ merged_from: ["wiki/papers/2501.05121.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2501.05121]]
 - [[Han]]
 - [[pump-probe]]
 <!-- /linsai-wikilinks -->

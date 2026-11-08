@@ -2,9 +2,9 @@
 title: "用于色散性时变超材料的 Floquet–Bloch 理论"
 type: "papers"
 created: "2026-11-03T10:53:41Z"
-updated: "2026-11-08T01:05:22Z"
+updated: "2026-11-08T05:06:55Z"
 tags: ["Floquet-Bloch理论", "时变超材料", "色散介质", "非绝热调制", "强场超快光学"]
-related: ["Floquet动量分解", "周期性驱动", "强场超快", "强场超快光学", "强场驱动", "时变超表面", "相干控制", "高次谐波产生"]
+related: ["2609.27109", "Floquet动量分解", "周期性驱动", "强场超快", "强场超快光学", "强场驱动", "时变超表面", "相干控制", "高次谐波产生"]
 source_raw: "2026-2609.27109-floquet-bloch-theory-for-dispersive-time-varying-metasurface.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -126,6 +126,7 @@ Mohammad Mojtaba Sadafi, Sandeep Inampudi, Hossein Mosallaei（Metamaterials Lab
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2609.27109]]
 - [[Floquet动量分解]]
 - [[周期性驱动]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "2024-2404_14411-high-harmonic-tracking-of-ultrafast-electron-dynamics-across"
 type: "papers"
 created: "2026-08-29T05:44:01Z"
-updated: "2026-10-31T11:42:10Z"
+updated: "2026-11-08T05:06:53Z"
 tags: []
-related: ["2404.14411", "Berry", "Berry 曲率", "Berry曲率", "Lewenstein", "TDSE", "general-quantum-geometry-inversion-20260726", "quantum metric", "三步模型", "光致相变", "固体高次谐波", "强关联体系", "强场驱动", "强场高次谐波", "有限尺寸效应", "电荷密度波", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2404.14411", "Berry", "Berry 曲率", "Berry曲率", "Lewenstein", "TDSE", "general-quantum-geometry-inversion-20260726", "quantum metric", "三步模型", "光致相变", "固体高次谐波", "强关联体系", "强场驱动", "强场高次谐波", "有限尺寸效应", "电荷密度波", "精确对角化", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2404.14411-high-harmonic-tracking-of-ultrafast-electron-dynamics-across.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -289,6 +289,7 @@ Dziurawiec, M. et al. "High Harmonic Tracking of Ultrafast Electron Dynamics acr
 - [[强场高次谐波]]
 - [[有限尺寸效应]]
 - [[电荷密度波]]
+- [[精确对角化]]
 - [[量子几何]]
 - [[量子几何张量]]
 - [[量子度规]]

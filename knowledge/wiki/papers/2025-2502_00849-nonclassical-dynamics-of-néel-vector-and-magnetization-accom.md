@@ -2,9 +2,9 @@
 title: "2025-2502_00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom"
 type: "papers"
 created: "2026-08-29T05:03:52Z"
-updated: "2026-10-31T11:44:17Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["2502.00849", "Berry", "Berry 曲率", "TDDFT", "dmft", "general-order-parameter-ultrafast-readout-20260727", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑磁体", "时变密度泛函理论", "有限尺寸效应", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
+related: ["2502.00849", "Berry", "Berry 曲率", "TDDFT", "dmft", "general-order-parameter-ultrafast-readout-20260727", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑磁体", "时变密度泛函理论", "有限尺寸效应", "精确对角化", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2025-2502.00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,6 +150,7 @@ NiO（Mott/电荷转移混合型绝缘体，隙约 4 eV）的超快泵浦-探测
 - [[拓扑磁体]]
 - [[时变密度泛函理论]]
 - [[有限尺寸效应]]
+- [[精确对角化]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
 - [[量子几何]]

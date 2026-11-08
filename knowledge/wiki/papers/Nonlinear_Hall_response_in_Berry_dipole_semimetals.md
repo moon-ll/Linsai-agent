@@ -2,9 +2,9 @@
 title: "Nonlinear Hall response in Berry dipole semimetals"
 type: "papers"
 created: "2026-11-07T11:49:52Z"
-updated: "2026-11-07T11:49:52Z"
+updated: "2026-11-08T05:06:55Z"
 tags: []
-related: []
+related: ["Chowdhury", "Narayan", "Yan"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,7 @@ Chowdhury & Narayan
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[Chowdhury]]
+- [[Narayan]]
+- [[Yan]]
 <!-- /linsai-wikilinks -->

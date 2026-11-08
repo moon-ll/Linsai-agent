@@ -2,9 +2,9 @@
 title: "2026-2605_21284-ligand-mediated-origin-of-altermagnetic-spin-splitting"
 type: "papers"
 created: "2026-08-29T05:51:59Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["Berry", "Berry曲率", "DFT计算", "Wannier函数", "arpes", "Šmejkal", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "自旋劈裂", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry", "Berry曲率", "Berry曲率偶极", "DFT计算", "Wannier函数", "arpes", "Šmejkal", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "自旋劈裂", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.21284-ligand-mediated-origin-of-altermagnetic-spin-splitting.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,6 +113,7 @@ digest_level: "fulltext"
 
 - [[Berry]]
 - [[Berry曲率]]
+- [[Berry曲率偶极]]
 - [[DFT计算]]
 - [[Wannier函数]]
 - [[arpes]]

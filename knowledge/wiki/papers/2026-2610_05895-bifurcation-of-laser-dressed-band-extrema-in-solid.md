@@ -2,9 +2,9 @@
 title: "2026-2610_05895-bifurcation-of-laser-dressed-band-extrema-in-solid"
 type: "papers"
 created: "2026-10-13T04:52:33Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-08T05:06:55Z"
 tags: ["deepxiv-论文库", "深度解析", "强场非平衡态动力学"]
-related: ["2610.35646", "Berry", "Bifurcation of laser-dressed band extrema in solids under intense low-frequency fields", "Han", "Long", "TDDFT", "TDSE", "arpes", "pump-probe", "quantum metric", "强场驱动", "量子几何", "阿秒瞬态吸收"]
+related: ["2610.35646", "Berry", "Bifurcation of laser-dressed band extrema in solids under intense low-frequency fields", "Han", "Long", "TDDFT", "TDSE", "arpes", "pump-probe", "quantum metric", "强场驱动", "精确对角化", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2026-2610.05895-bifurcation-of-laser-dressed-band-extrema-in-solid.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -257,6 +257,7 @@ Quantitative location of the bifurcation critical field for real materials (the 
 - [[pump-probe]]
 - [[quantum metric]]
 - [[强场驱动]]
+- [[精确对角化]]
 - [[量子几何]]
 - [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

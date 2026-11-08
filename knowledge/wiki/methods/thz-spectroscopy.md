@@ -2,9 +2,9 @@
 title: "thz-spectroscopy"
 type: "methods"
 created: "2026-09-26T10:20:49Z"
-updated: "2026-11-08T03:36:13Z"
+updated: "2026-11-08T05:06:52Z"
 tags: ["方法学", "#type/method"]
-related: ["2604.13429", "2610.11126", "Han", "arXivID"]
+related: ["2604.13429", "2607.08829", "2610.11126", "Han", "arXivID", "交变磁体"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.7
@@ -56,7 +56,9 @@ THz声子相干操控要求目标模式红外活性、可被整形的强场THz�
 ## 关联概念
 
 - [[2604.13429]]
+- [[2607.08829]]
 - [[2610.11126]]
 - [[Han]]
 - [[arXivID]]
+- [[交变磁体]]
 <!-- /linsai-wikilinks -->

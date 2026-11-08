@@ -2,9 +2,9 @@
 title: "2026-2602_04370-limitations-of-an-approximative-phase-space-description-in-s"
 type: "papers"
 created: "2026-09-26T22:13:25Z"
-updated: "2026-10-31T11:48:47Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["18", "19", "2602.04370", "Gothelf", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "亮压缩真空", "压缩态", "强场驱动", "量子几何", "量子几何反演"]
+related: ["18", "19", "2602.04370", "Gothelf", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "亮压缩真空", "压缩态", "强场驱动", "精确对角化", "量子几何", "量子几何反演"]
 source_raw: "2026-2602.04370-limitations-of-an-approximative-phase-space-description-in-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,6 +146,7 @@ digest_level: "fulltext"
 - [[亮压缩真空]]
 - [[压缩态]]
 - [[强场驱动]]
+- [[精确对角化]]
 - [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

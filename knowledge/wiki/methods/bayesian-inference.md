@@ -2,9 +2,9 @@
 title: "bayesian-inference"
 type: "methods"
 created: "2026-09-12T23:20:39Z"
-updated: "2026-11-08T01:08:01Z"
+updated: "2026-11-08T05:06:52Z"
 tags: ["方法学", "type/method"]
-related: ["2025-2508.13845-extraction-of-the-self-energy-and-eliashberg-function-from-a", "2026-2608_09378-parameter-dimension-aware-reconstruction-of-hhg-spectra-via", "2402.08151", "2404.05671", "2407.11288", "2506.18802", "2608.09378", "Holder", "Perturbative adaptive importance sampling for Bayesian LOO cross-validation", "Trans-dimensional Hamiltonian 模型选择与参数估计笔记", "arXivID", "协方差矩阵", "混合几何自适应MCMC在高阶Ising模型贝叶斯推断中的应用", "物理信息神经网络（PINN）"]
+related: ["2025-2508.13845-extraction-of-the-self-energy-and-eliashberg-function-from-a", "2026-2608_09378-parameter-dimension-aware-reconstruction-of-hhg-spectra-via", "2402.08151", "2404.05671", "2407.11288", "2506.18802", "2508.13845", "2608.09378", "Holder", "Perturbative adaptive importance sampling for Bayesian LOO cross-validation", "Trans-dimensional Hamiltonian 模型选择与参数估计笔记", "arXivID", "协方差矩阵", "混合几何自适应MCMC在高阶Ising模型贝叶斯推断中的应用", "物理信息神经网络（PINN）"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.8
@@ -90,6 +90,7 @@ aliases: ["Bayesian inference", "Bayesian", "MCMC", "贝叶斯推断", "贝叶�
 - [[2404.05671]]
 - [[2407.11288]]
 - [[2506.18802]]
+- [[2508.13845]]
 - [[2608.09378]]
 - [[Holder]]
 - [[Perturbative adaptive importance sampling for Bayesian LOO cross-validation]]

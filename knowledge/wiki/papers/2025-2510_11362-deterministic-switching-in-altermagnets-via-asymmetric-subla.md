@@ -2,9 +2,9 @@
 title: "2025-2510.11362-deterministic-switching-in-altermagnets-via-asymmetric-subla"
 type: "papers"
 created: "2026-11-01T08:01:48Z"
-updated: "2026-11-08T01:02:42Z"
+updated: "2026-11-08T05:06:54Z"
 tags: []
-related: ["Berry", "Berry 曲率", "FeSb2", "Han", "Krempaský", "Landau-Lifshitz-Gilbert 模拟", "Neel 矢量", "Wang", "Yan", "altermagnet", "arpes", "Šmejkal", "交变磁体", "反铁磁体", "反铁磁自旋电子学", "奈尔序", "奈尔矢量", "强场超快", "强场超快光学", "微磁模拟", "自旋劈裂", "超快自旋动力学"]
+related: ["2510.11362", "Berry", "Berry 曲率", "FeSb2", "Han", "Krempaský", "Landau-Lifshitz-Gilbert 模拟", "Neel 矢量", "Wang", "Yan", "altermagnet", "arpes", "Šmejkal", "交变磁体", "反铁磁体", "反铁磁自旋电子学", "奈尔序", "奈尔矢量", "强场超快", "强场超快光学", "微磁模拟", "自旋劈裂", "超快自旋动力学"]
 source_raw: "2025-2510.11362-deterministic-switching-in-altermagnets-via-asymmetric-subla.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,6 +142,7 @@ merged_from: ["wiki/papers/2510.11362.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2510.11362]]
 - [[Berry]]
 - [[Berry 曲率]]
 - [[FeSb2]]

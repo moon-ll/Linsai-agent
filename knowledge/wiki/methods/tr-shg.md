@@ -2,9 +2,9 @@
 title: "时间分辨二次谐波产生（TR-SHG）"
 type: "methods"
 created: "2026-10-09T16:48:26Z"
-updated: "2026-11-08T01:08:36Z"
+updated: "2026-11-08T05:06:52Z"
 tags: ["方法学", "#type/method"]
-related: ["2026-2510_16546-high-harmonic-generation-light-source-with-polariz", "All-optical switching of nonlinear structured light in crystal-engineered van der Waals materials", "arXivID", "二次谐波产生", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2510_16546-high-harmonic-generation-light-source-with-polariz", "2608.13548", "All-optical switching of nonlinear structured light in crystal-engineered van der Waals materials", "arXivID", "二次谐波产生", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -55,6 +55,7 @@ TR-SHG 采用泵浦–探测构型，通过对称性敏感的二阶非线性光�
 ## 关联概念
 
 - [[2026-2510_16546-high-harmonic-generation-light-source-with-polariz]]
+- [[2608.13548]]
 - [[All-optical switching of nonlinear structured light in crystal-engineered van der Waals materials]]
 - [[arXivID]]
 - [[二次谐波产生]]
