@@ -302,6 +302,10 @@ class WeekendOrchestratorDryRunTests(TestSuite):
         out = jobs.get("jobs", {}).get("weekend_output", {})
         self.assert_eq(out.get("status"), "done",
                        "真实执行后 weekend_output=done（阶段全 done → DONE 写入）")
+        self.assert_eq(out.get("started_at"), "2026-09-12T06:01:02Z",
+                       "阶段级 started_at 取子 job 最早开始时间（非入口 tick 的 now）")
+        self.assert_eq(out.get("finished_at"), "2026-09-12T06:01:46Z",
+                       "阶段级 finished_at 取子 job 最晚完成时间（非入口 tick 的 now）")
         self.assert_true(jobs.get("updated_at", "") > "2026-09-13T11:30:16Z",
                          "weekend-jobs.json 的 updated_at 已刷新")
 
@@ -351,11 +355,14 @@ class WeekendOrchestratorDryRunTests(TestSuite):
         self._jobs_path().write_text(
             json.dumps(jobs_data, ensure_ascii=False, indent=2), encoding="utf-8")
 
-        # dry-run 不改写
+        # dry-run 不改写，但变更预览必须非空（否则预览恒为空、看不出漂移）
         before = self._jobs_path().read_text(encoding="utf-8")
-        self.orch.reconcile_weekend_jobs(dry_run=True)
+        dry = self.orch.reconcile_weekend_jobs(dry_run=True)
         self.assert_eq(self._jobs_path().read_text(encoding="utf-8"), before,
                        "dry-run 不得修正时间戳")
+        self.assert_eq(dry.get("changed", {}).get("weekend_output", {})
+                       .get("finished_at", {}).get("to"), "2026-09-12T06:01:46Z",
+                       "dry-run 预览标注将要修正的 finished_at")
 
         # 真实执行：finished_at 对齐到 output 末个 job 的 06:01:46Z，状态仍 done
         result = self.orch.reconcile_weekend_jobs(dry_run=False)

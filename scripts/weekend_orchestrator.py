@@ -22,7 +22,7 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Tuple
 
 _SCRIPT_DIR = Path(__file__).parent.resolve()
 if str(_SCRIPT_DIR) not in sys.path:
@@ -77,7 +77,8 @@ def _save_weekend_jobs(data: Dict[str, Any]) -> None:
     save_json(WEEKEND_JOBS_PATH, data)
 
 
-def _update_job_status(job_key: str, status: str, error: str = "") -> None:
+def _update_job_status(job_key: str, status: str, error: str = "",
+                       started_at: str = "", finished_at: str = "") -> None:
     with file_lock("weekend-jobs"):
         data = _load_weekend_jobs()
         job = data.setdefault("jobs", {}).setdefault(job_key, {})
@@ -86,10 +87,24 @@ def _update_job_status(job_key: str, status: str, error: str = "") -> None:
         if status == JOB_STATUS_RUNNING:
             job["started_at"] = now_utc()
         if status in (JOB_STATUS_DONE, JOB_STATUS_FAILED):
-            job["finished_at"] = now_utc()
+            # 阶段级 done 以子 job 真实起止为准（11-08 实证：入口 tick 见阶段
+            # 已完成即用 now 落盘，导致 finished_at 比末个 job 晚半小时，
+            # 并与 reconcile 的时间戳校正来回互振）。
+            if started_at:
+                job["started_at"] = started_at
+            job["finished_at"] = finished_at or now_utc()
         if status == JOB_STATUS_FAILED:
             job["attempts"] = job.get("attempts", 0) + 1
         _save_weekend_jobs(data)
+
+
+def _stage_time_span(pipeline, stage: str) -> Tuple[str, str]:
+    """阶段内全部 done job 的真实起止时间（无可用值时返回空串）。"""
+    stage_jobs = [j for j in pipeline.list_jobs(stage=stage)
+                  if j.get("stage") == stage and j.get("status") == JOB_STATUS_DONE]
+    starts = [j.get("started_at") for j in stage_jobs if j.get("started_at")]
+    fins = [j.get("finished_at") for j in stage_jobs if j.get("finished_at")]
+    return (min(starts) if starts else "", max(fins) if fins else "")
 
 
 def _stage_actually_done(pipeline, stage: str) -> bool:
@@ -118,7 +133,9 @@ def run_input_task(dry_run: bool = False) -> Dict[str, Any]:
         result = pipeline.run_stage("input", dry_run=dry_run)
         if _stage_actually_done(pipeline, "input"):
             if not dry_run:
-                _update_job_status(WEEKEND_JOB_INPUT, JOB_STATUS_DONE)
+                st, fin = _stage_time_span(pipeline, "input")
+                _update_job_status(WEEKEND_JOB_INPUT, JOB_STATUS_DONE,
+                                   started_at=st, finished_at=fin)
         else:
             stage_status = pipeline.state.get("stage_status", {}).get("input", "unknown")
             if dry_run:
@@ -153,7 +170,9 @@ def run_output_task(dry_run: bool = False) -> Dict[str, Any]:
         result = pipeline.run_stage("output", dry_run=dry_run)
         if _stage_actually_done(pipeline, "output"):
             if not dry_run:
-                _update_job_status(WEEKEND_JOB_OUTPUT, JOB_STATUS_DONE)
+                st, fin = _stage_time_span(pipeline, "output")
+                _update_job_status(WEEKEND_JOB_OUTPUT, JOB_STATUS_DONE,
+                                   started_at=st, finished_at=fin)
         else:
             stage_status = pipeline.state.get("stage_status", {}).get("output", "unknown")
             if dry_run:
@@ -186,7 +205,9 @@ def run_reflection_task(dry_run: bool = False) -> Dict[str, Any]:
         result = pipeline.run_stage("reflection", dry_run=dry_run)
         if _stage_actually_done(pipeline, "reflection"):
             if not dry_run:
-                _update_job_status(WEEKEND_JOB_REFLECTION, JOB_STATUS_DONE)
+                st, fin = _stage_time_span(pipeline, "reflection")
+                _update_job_status(WEEKEND_JOB_REFLECTION, JOB_STATUS_DONE,
+                                   started_at=st, finished_at=fin)
         else:
             stage_status = pipeline.state.get("stage_status", {}).get("reflection", "unknown")
             if dry_run:
@@ -277,19 +298,23 @@ def reconcile_weekend_jobs(dry_run: bool = False) -> Dict[str, Any]:
             # 00:40Z 才完成）。故 done 且末个 job 更新时也纳入变更。
             fin_drift = (target == JOB_STATUS_DONE and last_fin
                          and cur.get("finished_at") != last_fin)
-            if (cur.get("status") != target or fin_drift) and not dry_run:
+            # 变更记录必须在 dry-run 下也生成，否则预览恒返回空
+            # （11-08 实证：--reconcile --dry-run 永远看不到将要发生的漂移）
+            if cur.get("status") != target or fin_drift:
                 if cur.get("status") != target:
                     changes[job_key] = {"from": cur.get("status", "?"), "to": target}
-                    cur["status"] = target
-                    cur["last_error"] = err
                 if target == JOB_STATUS_DONE and last_fin:
                     old_fin = cur.get("finished_at")
                     if old_fin != last_fin:
                         changes.setdefault(job_key, {
                             "from": target, "to": target,
                         })["finished_at"] = {"from": old_fin, "to": last_fin}
+                if not dry_run:
+                    cur["status"] = target
+                    cur["last_error"] = err
+                    if target == JOB_STATUS_DONE and last_fin:
                         cur["finished_at"] = last_fin
-                data.setdefault("jobs", {})[job_key] = cur
+                    data.setdefault("jobs", {})[job_key] = cur
         if not dry_run and changes:
             _save_weekend_jobs(data)
     return {"changed": changes, "dry_run": dry_run}

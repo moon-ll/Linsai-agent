@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.74 - 2026-11-08 周末兼容层时间戳口径对齐：dry-run 预览回显 + 阶段 done 不再用入口 tick 时间
+
+> 巡检实例驱动：①11-07 19:05 与 11-08 19:05 两次巡检记录同一工具缺陷——`--reconcile --dry-run` 的 `changed` 恒为空，无法预览将要发生的状态/时间戳漂移；②19:05 对齐后仅半小时，入口 cron 又把 `weekend_input.finished_at` 写成 tick 时刻（11:30:55Z），比子 job 真实末次完成（11:00:51Z）晚 30 分钟，与 reconcile 的校正来回互振。
+
+- **修复（`scripts/weekend_orchestrator.py`）**：① 变更收集与落盘拆开——dry-run 也返回完整的将要变更项（status 与 finished_at 的 from/to），但仍零落盘；② 新增 `_stage_time_span`，阶段级 done 的 `started_at`/`finished_at` 取子 job 真实最早开始/最晚完成时间，不再使用入口 tick 的 now。
+- **新增断言（`scripts/tests/test_weekend_orchestrator_dryrun.py`）**：dry-run 预览返回 `finished_at.to`；真实执行后阶段级起止等于子 job 跨度（06:01:02Z/06:01:46Z）而非 now（该套件 26/26）。
+- **语义边界**：仅修正状态时间戳口径与只读预览；不改对齐判定、评分口径、阈值、cron 调度与课题生命周期状态。
+- **验证**：该套件单跑 26/26 通过；全量 `self_test --module` **3813/3813 全绿**（150.1s，修复前基线）。
+
 ## v7.3.73 - 2026-11-08 周末 output sync 产物声明路径对齐：消除每轮级联误重置
 
 > 巡检实例驱动：11-08 13:05 核对 `weekend-pipeline.json` 产物时发现 `output_sync_proposals_to_kb` 标 `done`，但声明产物 `knowledge/wiki/projects/NSFC-强场超快/proposals/proposals-index.md` 不存在；实际索引由 `proposal_kb_sync._update_index` 写在父目录 `proposals-index.md`。`_verify_artifacts` 因此每轮 output 阶段都会把该 job 判为"产物缺失"并级联重置其下游 extract 作业。
