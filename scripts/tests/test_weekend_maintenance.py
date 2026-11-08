@@ -152,6 +152,23 @@ class WeekendMaintenanceTests(TestSuite):
         self.assert_in(("reflection", "kb_taxonomy_apply"), handlers,
                        "handler (reflection, kb_taxonomy_apply) 已注册")
 
+    def _test_output_sync_artifact_matches_producer(self):
+        """output sync job 的 artifact 必须指向 proposal_kb_sync 实际写盘路径。
+
+        回归 v7.3.73：声明为 proposals/proposals-index.md，实际索引写在
+        proposals-index.md（父目录），导致每轮 _verify_artifacts 误判产物
+        缺失并级联重置 sync 及其下游 extract 作业。
+        """
+        from weekend_pipeline.jobs import output_stage_jobs
+        from proposal_kb_sync import INDEX_FILENAME
+
+        job = output_stage_jobs([])[0]
+        self.assert_eq(
+            job.get("artifact"),
+            f"knowledge/wiki/projects/NSFC-强场超快/{INDEX_FILENAME}",
+            "sync job artifact 与 proposal_kb_sync 写盘路径一致",
+        )
+
     def _test_maintenance_jobs_do_not_block_recommend(self):
         """维护链挂在 kb_merge 分支，recommend 主链不被新依赖阻塞。"""
         p = self._make_pipeline()
@@ -545,6 +562,7 @@ class WeekendMaintenanceTests(TestSuite):
 
     def run_tests(self):
         self._test_reflection_tail_jobs_registered()
+        self._test_output_sync_artifact_matches_producer()
         self._test_maintenance_jobs_do_not_block_recommend()
         self._test_math_interval_and_frontmatter_exempt()
         self._test_out_of_range_dead_entries_placeholder()

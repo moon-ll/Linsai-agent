@@ -149,7 +149,7 @@ def output_stage_jobs(archived_proposal_ids: List[str]) -> List[Dict[str, Any]]:
     jobs = [
         _base_job(
             "output_sync_proposals_to_kb", STAGE_OUTPUT, STEP_SYNC, [],
-            artifact="knowledge/wiki/projects/NSFC-强场超快/proposals/proposals-index.md",
+            artifact="knowledge/wiki/projects/NSFC-强场超快/proposals-index.md",
         ),
     ]
 

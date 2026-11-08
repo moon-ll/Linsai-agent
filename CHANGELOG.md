@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.73 - 2026-11-08 周末 output sync 产物声明路径对齐：消除每轮级联误重置
+
+> 巡检实例驱动：11-08 13:05 核对 `weekend-pipeline.json` 产物时发现 `output_sync_proposals_to_kb` 标 `done`，但声明产物 `knowledge/wiki/projects/NSFC-强场超快/proposals/proposals-index.md` 不存在；实际索引由 `proposal_kb_sync._update_index` 写在父目录 `proposals-index.md`。`_verify_artifacts` 因此每轮 output 阶段都会把该 job 判为"产物缺失"并级联重置其下游 extract 作业。
+
+- **修复（`scripts/weekend_pipeline/jobs.py`）**：`output_sync_proposals_to_kb` 的 `artifact` 改为 `knowledge/wiki/projects/NSFC-强场超快/proposals-index.md`，与生产者写盘路径一致。
+- **新增测试（`scripts/tests/test_weekend_maintenance.py`）**：断言 sync job 的 artifact 等于 `proposal_kb_sync.INDEX_FILENAME` 拼出的真实路径（1 断言；该套件 82/82）。
+- **语义边界**：仅修正声明路径；不改产物内容、不改评分口径、阈值、cron 调度与课题生命周期状态。
+- **验证**：`test_weekend_maintenance` 82/82、`test_weekend_orchestrator_dryrun` 23/23 通过。
+
 ## v7.3.72 - 2026-11-08 周末兼容层时间戳对齐：done 阶段 finish 时间不再停留在旧轮次
 
 > 巡检实例驱动：11-08 10:05 核对发现 `weekend-jobs.json` 的 `weekend_input` 标 `done@21:30:41Z` 且 `started_at == finished_at`，而权威 `weekend-pipeline.json` 的 input 末个 job（compose）实际于 `00:40:11Z` 才完成——正是"状态标 done 但子 job 时间戳没更新"的假收敛形态。根因：`reconcile_weekend_jobs` 仅在 `status` 变化时写回，阶段在两轮之间被标 done 后，新一轮 job 继续推进，`done→done` 不再触发写入，`finished_at` 永久停留在旧轮次。
