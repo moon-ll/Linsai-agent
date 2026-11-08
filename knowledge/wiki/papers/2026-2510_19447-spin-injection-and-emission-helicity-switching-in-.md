@@ -2,9 +2,9 @@
 title: "2026-2510_19447-spin-injection-and-emission-helicity-switching-in-"
 type: "papers"
 created: "2026-08-29T17:32:47Z"
-updated: "2026-11-05T04:55:26Z"
-tags: []
-related: ["Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure", "圆二色性", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生"]
+updated: "2026-11-08T01:02:52Z"
+tags: ["deepxiv-论文库", "深度解析", "能谷电子学"]
+related: ["Han", "圆二色性", "强场驱动", "能谷电子学", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2510.19447-spin-injection-and-emission-helicity-switching-in-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-11-08T01:02:52Z"
+merged_from: ["wiki/papers/2510.19447.md"]
 ---
 
 • # Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure
@@ -111,14 +113,63 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2510.19447）
 *方法卡回补 2026-09-28*
 
+
+## 合并自「Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure」
+
+# Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure
+
+**arXiv**: [2510.19447](https://arxiv.org/abs/2510.19447) | **方向**: 能谷电子学
+
+## 深度解析
+
+### 研究问题（Research Question）
+
+Experimental demonstration of helicity switching of interlayer-exciton emission in a (BA)2PbI4/WSe2 monolayer heterostructure, controlled by tuning the excitation laser energy through the exciton resonance manifold. Establishes the chiral perovskite as a spin-injecting interface whose handedness selects the WSe2 valley that emits.
+
+### 研究背景（Background）
+
+Optically addressed valley control in a WSe2-based heterostructure - material platform overlaps with project D, and the mechanism (resonance-selective optical spin injection) is genuinely light-driven at the excitation stage, though the emission readout is spontaneous PL rather than coherent nonlinear optics. Marginal for the main line: the relevant notion it contributes is that excitation resonance is itself a helicity knob - a mild echo of valley-selective excitation physics that project D already treats with stronger tools (coherent sigma_solid readout). Seed-type entry.
+
+### 研究方法（Methods）
+
+Excitation-energy-tuned helicity control (resonance-manifold addressing of spin injection pathways)
+
+### 主要发现与核心结论（Main Results）
+
+- Circular polarization of interlayer exciton emission in the perovskite/WSe2 heterostructure is tunable via excitation energy - scanning the laser through the exciton resonance manifold switches the emission helicity
+- Chiral perovskite layer acts as spin-selective injection source into WSe2 valleys
+- Combines lead-halide perovskite spin physics with TMD valley optics in one vdW stack
+
+### 潜在研究方向（Future Directions）
+
+Temperature and magnetic-field dependence; ultrafast dynamics of the spin-injection transfer
+
+### 来源
+
+- [arXiv 2510.19447](https://arxiv.org/abs/2510.19447)
+- 导入自 hermes 深度分析（2026-11-04T15:00:41Z）
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：(BA)₂PbI₄/WSe₂ 异质结的自旋注入与发射螺旋度开关（激子共振流形激发能量调谐手性选择，摘要级薄卡）
+
+**原理**：二维钙钛矿/WSe₂ 单层异质结：扫描激发激光能量穿过激子共振流形可切换层间激子发射的圆偏振螺旋度——手性钙钛矿层作为向 WSe₂ 能谷自旋选择注入的界面（注入手性选择发射的谷）；激发共振本身是螺旋度旋钮（共振选择性光自旋注入）。
+
+**适用边界**：摘要级薄卡：发射读出为自发 PL 而非相干非线性光学（相对课题主线的贡献是「激发共振即螺旋度旋钮」的种子型概念）；温度/磁场依赖与自旋注入转移的超快动力学为后续方向。
+**代表作**：Spin injection and emission helicity switching in a 2D perovskite/WSe₂ heterostructure, arXiv:2510.19447 (2025)
+*方法卡回补 2026-11-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure]]
+- [[Han]]
 - [[圆二色性]]
 - [[强场驱动]]
+- [[能谷电子学]]
 - [[莫尔超晶格]]
 - [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

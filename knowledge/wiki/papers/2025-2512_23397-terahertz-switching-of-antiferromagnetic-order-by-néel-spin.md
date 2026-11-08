@@ -2,15 +2,17 @@
 title: "Terahertz switching of antiferromagnetic order by Néel spin-orbit torques"
 type: "papers"
 created: "2026-11-05T10:51:13Z"
-updated: "2026-11-06T04:55:00Z"
+updated: "2026-11-08T01:03:01Z"
 tags: ["反铁磁", "太赫兹磁开关", "Néel矢量", "强场超快光学", "自旋轨道力矩"]
-related: ["2512.23397", "Néel矢量开关", "反铁磁自旋轨道力矩", "太赫兹电流脉冲", "强场超快", "强场超快光学", "超快磁动力学", "非线性光学", "非线性光学读出"]
+related: ["Berry", "MnPS3", "Néel矢量开关", "反铁磁自旋轨道力矩", "太赫兹电流脉冲", "强场超快", "强场超快光学", "超快磁动力学", "非线性光学", "非线性光学读出"]
 source_raw: "2025-2512.23397-terahertz-switching-of-antiferromagnetic-order-by-néel-spin.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-11-08T01:03:01Z"
+merged_from: ["wiki/papers/2512.23397.md"]
 ---
 
 # Terahertz switching of antiferromagnetic order by Néel spin-orbit torques
@@ -90,10 +92,57 @@ review_status: "pending"
 **代表作**：Terahertz switching of antiferromagnetic order by Néel spin-orbit torques, arXiv:2512.23397 (2025)
 *方法卡回补 2026-11-05*
 
+
+## 合并自「2512.23397」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-berry-mnps3-rashba-20260816
+
+来源：[Terahertz switching of antiferromagnetic order by Néel spin-orbit torques](https://arxiv.org/abs/2512.23397)（Behovits, Chekhov, Ruge, Rouzegar, … Kampfrath 等 16 位作者；2025-12-29，cond-mat.mes-hall）
+
+### 研究问题
+能否在反铁磁体本征的超快时间尺度上，用太赫兹电流脉冲实现非热、方向可控的奈尔矢量 L 的确定性翻转。核心论点：Néel 自旋轨道矩（NSOT）可以脱离热辅助机制，单独驱动室温反铁磁序的相干超快旋转。
+
+### 研究背景
+金属反铁磁体中的 NSOT 理论上允许仅靠电流幅值与极性相干转动有序自旋，是太赫兹自旋电子学的关键概念。但此前实验中切换严重受竞争性热诱导效应干扰，且从未在反铁磁本征超快时标上实现，制约了太赫兹数据处理应用的发展。
+
+### 研究方法
+反铁磁体 Mn₂Au 样品上加锁相太赫兹电流脉冲，结合三种互补探测：非线性光学成像确定 L 的终态取向；瞬态光学双折射测量切换时间演化；原子级自旋动力学模拟重现观测动力学并评估热效应贡献。室温、无偏置场条件下进行。
+
+### 主要发现与核心结论
+实现 L 的 ±90° 非热、方向可控旋转：太赫兹电流方向决定 L 终态取向，无偏置场下稳定保持至少两个月；切换在小于 15 皮秒内完成（比同等耗散能下的铁磁体快一个数量级）；模拟证实热效应仅居次要地位，且预言还有再降一个数量级切换时间与能耗的路径。方案可推广至更多反铁磁体（含磁电绝缘体的电场驱动切换）。
+
+### 潜在研究方向
+自旋矩、共振频率与读出机制的工程化是通向片上太赫兹反铁磁自旋轨道器件的路径；热效应虽居次要但需在推广到其他材料体系时重新评估；两个月稳定性的更长时标验证及器件集成（读出、互连）尚未解决。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：锁相太赫兹电流脉冲 NSOT 驱动 Mn₂Au 反铁磁序确定性翻转（三探测组合：非线性光学成像 + 瞬态双折射 + 原子级模拟）
+
+**原理**：反铁磁体 Mn₂Au 上加锁相 THz 电流脉冲，Néel 自旋轨道矩（NSOT）非热驱动奈尔矢量 L 确定性翻转：THz 电流方向决定 L 终态取向；非线性光学成像定终态、瞬态光学双折射测切换演化、原子级自旋模拟重现动力学并证实热效应仅居次要——脱离热辅助机制在反铁磁本征超快时标实现相干切换。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 切换速度 | 小于 15 ps（比同等耗散能下的铁磁体快一个数量级） | 主要发现与核心结论 |
+| 旋转与稳定性 | L ±90° 非热方向可控旋转；室温无偏置场稳定保持至少两个月 | 主要发现与核心结论 |
+
+**适用边界**：推广其它材料体系时热效应贡献需重新评估；两个月稳定性的更长时标验证与器件集成（读出/互连）未解决；模拟预言再降一个数量级切换时间与能耗的路径待实现；可推广至磁电绝缘体电场驱动切换。
+**代表作**：Behovits et al., Terahertz switching of antiferromagnetic order by Néel spin-orbit torques, arXiv:2512.23397 (2025)
+*方法卡回补 2026-11-02*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2512.23397]]
+- [[Berry]]
+- [[MnPS3]]
 - [[Néel矢量开关]]
 - [[反铁磁自旋轨道力矩]]
 - [[太赫兹电流脉冲]]

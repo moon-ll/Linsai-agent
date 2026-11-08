@@ -2,9 +2,9 @@
 title: "Quantum simulations of ultrafast optical spectroscopy of semiconductors on digital quantum computers in the semi-classical approximation"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-08T01:10:42Z"
 tags: ["topic/量子计算", "topic/计算方法", "topic/半导体光学"]
-related: ["2606.04295", "2607.17265", "半导体Bloch方程", "强场驱动", "量子光学"]
+related: ["2606.04295", "First-principles electron-phonon scattering in real-time TDDFT", "半导体Bloch方程", "强场驱动", "量子光学"]
 source_raw: "2026-2606.04295-quantum-simulations-of-ultrafast-optical-spectroscopy-of-sem.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -44,7 +44,7 @@ digest_level: "abstract"
 ## 与林赛研究的关联
 
 - 强场 HHG 多体效应（双电子、激子通道）的长期计算路线图：层级问题论证直接对上我们 TAE-SFA/多体 HHG 方向。
-- 量子硬件噪声=额外散射的类比，对 SBE 退相干建模有概念启发（配合 [[2607.17265]] 的第一性原理散射）。
+- 量子硬件噪声=额外散射的类比，对 SBE 退相干建模有概念启发（配合 [[First-principles electron-phonon scattering in real-time TDDFT]] 的第一性原理散射）。
 
 ## 来源
 
@@ -65,7 +65,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[2606.04295]]
-- [[2607.17265]]
+- [[First-principles electron-phonon scattering in real-time TDDFT]]
 - [[半导体Bloch方程]]
 - [[强场驱动]]
 - [[量子光学]]

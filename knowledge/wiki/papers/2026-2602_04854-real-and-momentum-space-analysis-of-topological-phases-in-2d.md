@@ -2,13 +2,15 @@
 title: "2026-2602.04854-real-and-momentum-space-analysis-of-topological-phases-in-2d"
 type: "papers"
 created: "2026-11-01T06:09:36Z"
-updated: "2026-11-03T12:42:37Z"
+updated: "2026-11-08T01:03:12Z"
 tags: []
-related: ["2602.04854", "Berry", "Berry 曲率", "Berry曲率", "CrSb", "Dirac 节点", "HHG", "MnPS3", "wikilinks", "交变磁体", "拓扑边缘态", "自旋劈裂"]
+related: ["Berry", "Berry 曲率", "Berry曲率", "CrSb", "Dirac 节点", "HHG", "Han", "MnPS3", "wikilinks", "交变磁体", "反铁磁体", "拓扑边缘态", "自旋劈裂", "铁磁体"]
 source_raw: "2026-2602.04854-real-and-momentum-space-analysis-of-topological-phases-in-2d.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+updated_at: "2026-11-08T01:03:12Z"
+merged_from: ["wiki/papers/2602.04854.md"]
 ---
 
 ## 林赛的理解
@@ -50,19 +52,66 @@ d 波交变磁体的拓扑「工具箱」这篇给全了：动量空间（Berry 
 - [[Berry曲率]]
 - [[拓扑边缘态]]
 
+
+## 合并自「2602.04854」
+
+# Real and momentum space analysis of topological phases in 2D d-wave altermagnets
+
+## 研究问题（Research Question）
+
+二维 [[交变磁体]]（altermagnet）在动量空间与实空间中呈现怎样的拓扑相结构？本工作聚焦二维 d 波交变磁体，研究其在临界子晶格间跃迁强度处的拓扑相变行为，回答 [[Dirac 节点]]与 [[Berry 曲率]]奇点如何在相变点附近产生与演化、并如何影响可观测输运性质的问题。
+
+## 背景（Background）
+
+[[交变磁体]]是近年提出的第三类磁有序体系：相邻子晶格磁矩反平行排列，但因晶体对称性不同而不等价，表现为动量空间的 d 波（或更高角动量）自旋劈裂，兼具 [[反铁磁体]]无净磁矩与 [[铁磁体]]大自旋劈裂的优点。其动量空间劈裂的 sign-changing 结构预示着非常规拓扑物性，但 d 波交变磁体在跃迁强度临界值处的拓扑相变及实空间对应图像仍缺乏系统刻画，这正是本工作的动机。
+
+## 方法（Method）
+
+采用紧束缚模型（tight-binding model）对二维 d 波交变磁体进行建模，通过调节子晶格间跃迁强度（inter-sublattice hopping）穿越临界值，在动量空间追踪能带节点（Dirac 节点）与 [[Berry 曲率]]奇点的产生、移动与湮灭，并在实空间分析相应的局域结构特征；进一步计算自旋相关电导率与群速度分布，建立拓扑相变与输运/偏转效应之间的对应。（注：原始记录仅提供方法框架描述，未给出具体参数数值，故此处不列参数表。）
+
+## 发现（Findings）
+
+- 在子晶格间跃迁强度的临界值处，体系发生拓扑相变，动量空间出现 [[Dirac 节点]]与 [[Berry 曲率]]奇点。
+- 拓扑相变伴随自旋相关电导率与群速度分布的显著变化，导致可观测的偏转效应（deflection effect），为实验上识别交变磁体拓扑相提供了输运层面的判据。
+- 实空间与动量空间的联合分析给出了拓扑相的双重视角：动量空间节点图像与实空间结构特征相互印证。
+
+## 开放方向（Open Questions）
+
+- 原始记录为摘要级信息，相变的定量细节（临界跃迁强度数值、Dirac 节点的精确位置与色散、Berry 曲率分布数据）待阅读原文核实。
+- 偏转效应的实验可观测性（样品要求、温度窗口、与其它自旋劈裂体系的区分度）值得进一步评估。
+- d 波以外的高阶交变磁体（g 波等）是否呈现同构的拓扑相变图像，可作推广方向。
+- 与 [[HHG]] 等超快探针结合，用强场过程读取此类 d 波交变磁体的拓扑 signatures，是潜在的交叉应用点。
+
+## 来源
+
+- raw: `raw/papers/2026-2602.04854-real-and-momentum-space-analysis-of-topological-phases-in-2d.md`
+- arXiv: 2602.04854（2026）
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：二维 d 波交变磁体拓扑相的紧束缚建模与动量/实空间联合分析
+
+**原理**：紧束缚模型调节子晶格间跃迁强度穿越临界值，在动量空间追踪 Dirac 节点与 Berry 曲率奇点的产生、移动与湮灭，实空间分析对应局域结构；进一步计算自旋相关电导率与群速度分布，建立拓扑相变与输运偏转效应的对应——动量空间节点图像与实空间结构特征相互印证。
+
+**适用边界**：摘要级：临界跃迁强度数值、Dirac 节点精确色散与 Berry 曲率分布数据待原文核实；d 波体系，g 波等高阶交变磁体推广未覆盖；偏转效应实验可观测性（样品要求/温度窗口）待评估。
+**代表作**：Real and momentum space analysis of topological phases in 2D d-wave altermagnets, arXiv:2602.04854 (2026)
+*方法卡回补 2026-11-01*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2602.04854]]
 - [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[CrSb]]
 - [[Dirac 节点]]
 - [[HHG]]
+- [[Han]]
 - [[MnPS3]]
 - [[wikilinks]]
 - [[交变磁体]]
+- [[反铁磁体]]
 - [[拓扑边缘态]]
 - [[自旋劈裂]]
+- [[铁磁体]]
 <!-- /linsai-wikilinks -->

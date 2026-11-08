@@ -2,33 +2,49 @@
 title: "2026-2609.20085-transient-high-harmonic-generation-from-solids-fro"
 type: "papers"
 created: "2026-11-01T16:14:25Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-08T01:04:57Z"
 tags: []
 related: ["2609.20085", "High Harmonic Generation", "ZnO", "pump-probe", "再碰撞", "固体高次谐波", "带内电流", "带间极化", "强场超快", "强场驱动", "能带结构", "贝里曲率", "贝里相位", "超快电子动力学", "载流子动力学", "退相干", "阿秒科学", "非平衡态", "非平衡物理", "高次谐波", "高次谐波生成"]
 source_raw: "2026-2609.20085-transient-high-harmonic-generation-from-solids-fro.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
+merged_into: "wiki/papers/2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros.md"
+merged_at: "2026-11-08T01:04:57Z"
+updated_at: "2026-11-08T01:04:57Z"
 ---
 
-# 固体中的瞬态高次谐波生成（Transient High Harmonic Generation from Solids，arXiv 2609.20085）
+# 2026-2609.20085-transient-high-harmonic-generation-from-solids-fro（已合并）
 
-## 研究问题（Research Question）
+本页已合并至 **2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros**（`wiki/papers/2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros.md`）。
 
-强场激光将固体驱动至[[非平衡态]]时，其发射的[[高次谐波]]为何呈现显著的瞬态（transient）特征？谐波产率与光谱结构如何随激发与演化时间快速变化？这种瞬态谐波响应能否反过来充当窥视固体[[超快电子动力学]]的全光学探针？
+请前往主页面查看完整内容。
 
-## 背景（Background）
+<!-- linsai-wikilinks -->
+## 关联概念
 
-固体[[高次谐波生成]]（[[High Harmonic Generation]]）自 2011 年在 [[ZnO]] 中被报道以来，已发展出[[带内电流]]与[[带间极化]]（含[[再碰撞]]机制）两条主流解释通道，并被广泛用于探测[[能带结构]]、[[贝里曲率]]与[[阿秒科学]]尺度下的电子运动。然而既有研究多以平衡基态材料为对象，对材料处于瞬态激发、载流子布居急剧变化条件下的谐波生成与演化，仍缺乏系统刻画，这正是本文切入的空白。
-
-## 方法（Method）
-
-摘要级简述：采用时间分辨的[[强场驱动]]与谐波探测（[[pump-probe]]式思路），追踪固体谐波光谱随延时的演化，分析瞬态谐波强度、谱形与截止行为，并与载流子激发、[[退相干]]等超快过程建立关联（具体实验参数与理论方案属全文内容，摘要未给出数值细节）。
-
-## 发现（Findings）
-
-固体 HHG 的产率与光谱结构在激发后表现出快速变化的瞬态行为，说明谐波生成对材料的瞬时电子态——布居、屏蔽与带隙状态等——高度敏感；瞬态谐波信号因而可作为灵敏窗口，反演固体[[载流子动力学]]与[[非平衡物理]]的演化过程，为超快全光学表征非平衡材料提供了新途径。
-
+- [[2609.20085]]
+- [[High Harmonic Generation]]
+- [[ZnO]]
+- [[pump-probe]]
+- [[再碰撞]]
+- [[固体高次谐波]]
+- [[带内电流]]
+- [[带间极化]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[能带结构]]
+- [[贝里曲率]]
+- [[贝里相位]]
+- [[超快电子动力学]]
+- [[载流子动力学]]
+- [[退相干]]
+- [[阿秒科学]]
+- [[非平衡态]]
+- [[非平衡物理]]
+- [[高次谐波]]
+- [[高次谐波生成]]
+<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -56,27 +72,3 @@ digest_level: "abstract"
 *方法卡回补 2026-11-01*
 
 <!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2609.20085]]
-- [[High Harmonic Generation]]
-- [[ZnO]]
-- [[pump-probe]]
-- [[再碰撞]]
-- [[固体高次谐波]]
-- [[带内电流]]
-- [[带间极化]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[能带结构]]
-- [[贝里曲率]]
-- [[贝里相位]]
-- [[超快电子动力学]]
-- [[载流子动力学]]
-- [[退相干]]
-- [[阿秒科学]]
-- [[非平衡态]]
-- [[非平衡物理]]
-- [[高次谐波]]
-- [[高次谐波生成]]
-<!-- /linsai-wikilinks -->

@@ -2,15 +2,17 @@
 title: "用于色散性时变超材料的 Floquet–Bloch 理论"
 type: "papers"
 created: "2026-11-03T10:53:41Z"
-updated: "2026-11-03T10:56:20Z"
+updated: "2026-11-08T01:05:22Z"
 tags: ["Floquet-Bloch理论", "时变超材料", "色散介质", "非绝热调制", "强场超快光学"]
-related: ["2609.27109", "Floquet动量分解", "周期性驱动", "强场超快", "强场超快光学", "强场驱动", "时变超表面", "相干控制", "高次谐波产生"]
+related: ["Floquet动量分解", "周期性驱动", "强场超快", "强场超快光学", "强场驱动", "时变超表面", "相干控制", "高次谐波产生"]
 source_raw: "2026-2609.27109-floquet-bloch-theory-for-dispersive-time-varying-metasurface.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-11-08T01:05:22Z"
+merged_from: ["wiki/papers/2609.27109.md"]
 ---
 
 # 用于色散性时变超材料的 Floquet–Bloch 理论
@@ -63,19 +65,6 @@ review_status: "pending"
 - 原始材料：2026-2609.27109-floquet-bloch-theory-for-dispersive-time-varying-metasurface.md
 - 蒸馏时间：2026-11-03T10:53:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2609.27109]]
-- [[Floquet动量分解]]
-- [[周期性驱动]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[时变超表面]]
-- [[相干控制]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -86,3 +75,63 @@ review_status: "pending"
 **适用边界**：摘要级薄卡（同论文主页 2609.27109.md 已有全卡：TE/TM 动量带隙 10⁻³/10⁻⁵、WS₂ 激子超表面参数、谐波不对称 5-7 倍等）；准动量唯一性、强场非线性适用性等开放问题见主页 boundary。
 **代表作**：Sadafi, Inampudi & Mosallaei, Floquet–Bloch Theory for Dispersive Time-varying Metasurfaces, arXiv:2609.27109
 *方法卡回补 2026-11-03*
+
+## 合并自「2609.27109」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-bsv-driven-hhg-quantum-20260726
+
+**Floquet–Bloch Theory for Dispersive Time-varying Metasurfaces**
+Mohammad Mojtaba Sadafi, Sandeep Inampudi, Hossein Mosallaei（Metamaterials Laboratory, Northeastern University）| arXiv:2609.27109v1 [physics.optics]，2026-09-22 | License CC BY 4.0
+
+### 研究问题（Research Question）
+本文要建立一个自洽、完备的理论，用以描述色散性（dispersive）时变超表面的光-物质相互作用，特别是非绝热（nonadiabatic）调制条件下空间周期性、时间调制与材料色散三者如何统一处理，并能同时给出散射响应与超表面固有的模态（quasinormal mode）结构。核心主张是：现有做法要么假定绝热、要么假定无色散，在真实共振材料中物理不完整，必须在构成关系层面以因果（causal）方式引入色散。
+
+### 研究背景（Background）
+时间调制打破时间平移对称性，光频不再守恒，电磁场可在动量与频率两个自由度上被耦合，产生频率转换、非互易、参量放大、时间折射等现象；已应用于动态光偏转、无磁光隔离、无线能量传输、量子态工程、拓扑光控制与光子时间晶体（PTC）。现有动态超表面平台包括 ENZ 区 ITO、激子范德华材料（TMDC、碳纳米管）、非线性电光晶体（LN、BTO）。关键矛盾在于：要获得大调制幅度必须工作于材料共振/电子跃迁/带边附近，此处响应随频率剧烈变化而强色散；而此前多数工作依赖绝热或无色散描述，"瞬时材料响应"忽略了真实介质有限的时间记忆。近年的进展是亚波长散射体层面：非平稳因果的"时间极化率核"（temporal polarizability kernel）、Floquet–Mie 理论（矢量球谐 Floquet T 矩阵）、以及周期性时变散射体阵列的 T 矩阵 + 平移系数 + 格点求和扩展。作者指出剩余缺口是"空间周期性与时间调制在耦合的 Floquet–Bloch 描述中被一致处理"的完整框架。
+
+### 研究方法（Methods）
+理论上：起始于 Maxwell 方程，以偏振卷积积分写构成关系 P(r,t) = ε₀∫χ_e(r,t,t−τ)E(r,τ)dτ，其中 γ = t−τ 为介质时间记忆变量；因果性要求 χ_e(r,t,γ) = 0（γ<0），由此导出 Kramers–Kronig 关系；频域为 χ̃_e(r,ω−ω′,ω′) 对 Ẽ 的卷积算符。将场投影到 Floquet–Bloch 基，通过频率依赖的 susceptibility kernel 耦合时空谐波；每层展开为模态特征值问题，再以散射矩阵（scattering matrix）施加层间边界条件求多层结构的集体响应（与常规超表面的严格耦合波分析 RCWA 对偶）；并推导 Floquet–Bloch Poynting 定理以定义色散时变介质中的功率流；通过散射矩阵奇异值（最小奇异值 σ_min）定位 quasi-normal 模分支。材料模型用 Lorentz 振子，验证对标全波有限元（FEM）仿真。验证算例：自由悬空介质光栅，λ = 13Λ/7；弱色散情形 ω_0 = ω/3、γ_0 = ω_0/12、ω_p,0 = 4ω_0、Ω = 0.01ω_0；强色散情形 ω_0 = 1.1ω、γ_0 = 0.01ω_0、ω_p,0 = 1.1ω_0、Ω = 0.1ω_0。
+
+### 主要发现与核心结论（Main Results）
+弱色散情形下谐波谱由基频与一阶边带（n = 0, ±1）主导，遵循正弦调制的近邻选择定则，上下边带近似对称，无色散模型尚可近似；而强色散情形下完整色散 Floquet–Bloch 理论预言明显不对称的谐波分布，与 FEM 仿真高度吻合，而无色散模型给出近乎对称的结果——直接证明必须保留 susceptibility kernel 的频率依赖。激子超表面算例：TiO₂ 光栅 + 单层 WS₂（t_WS2 = 0.7 nm）+ SiO₂ 间隔层（150 nm）+ Ag 镜（120 nm）；TiO₂/SiO₂ 折射率 2.4 / 1.46，无色散；WS₂ 单 Lorentz 振子，ℏω_exc = 2.01 eV、ℏγ_exc = 30 meV、ℏω_p = 1.38 eV、χ∞ = 17；调制 f(t) = 1 + δcos(Ωt)，δ = 0.6；光栅周期 Λ = 400 nm、槽宽 w_g = 280 nm、厚度 t_g = 223 nm。蓝失谐（ω = ω_exc + 0.64γ_exc）时谐波比 |r_{−1}/r_{+1}| 在 Ω = 1.01γ_exc 处出现峰值，下转换谐波被选择性增强，|r_{−1}| 约为 |r_{+1}| 的五倍；红失谐（ω = ω_exc − γ_exc）时 |r_{+1}/r_{−1}| 在 Ω = 1.21γ_exc 处最大，上转换谐波主导，超出约七倍，且 n=+1 场强约为 n=−1 的一个数量级以上。PTC 算例：自由悬空光栅 w = t = 4Λ/7、χ₀ = 10.56、δ = 0.01、Ω = 0.2(2πc/Λ)；带隙内 ℜ(ω) 固定在 Ω/2，虚部在两个界边波矢处为零、在带隙中心最大，呈半圆形；相对动量带隙 TE模 Δk/K ≈ 10⁻³、TM 模 Δk/K ≈ 10⁻⁵，相差约两个数量级，原因是 TM 分支在 ω = Ω/2 附近近似线性（可空间均匀化），而 TE 分支色散更强、模态相互作用更强。
+
+### 潜在研究方向（Future Directions）
+作者定位该理论为"超越 RCWA"的框架：既能处理多层被动/主动时变结构，又能通过散射矩阵奇点解析时变超表面的 quasi-normal 模谱与色散，为 PTC 的模态工程提供设计准则。局限与注意事项：本文几何限制为二维（单方向空间周期、另一方向均匀），三维情形仅需"直接的数学推广"而未实现；PTC 算例为凸显模态机制而采用无色散材料模型；激子算例中的 δ = 0.6 正弦调制被明确声明为"理论调制轮廓"而非具体实验方案。其余开放方向包括在弱时间调制下利用 Floquet–Bloch 模色散调控动量带隙大小以实现 PTC，以及把该框架推广到超材料量子态工程与拓扑 Floquet 相等更复杂场景。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：色散时变超表面的 Floquet–Bloch 统一理论（因果 susceptibility kernel + 散射矩阵 + Poynting 定理）
+
+**原理**：以偏振卷积积分写构成关系（时间记忆变量 γ=t−τ，因果性导出 Kramers–Kronig），场投影到 Floquet–Bloch 基、经频率依赖 susceptibility kernel 耦合时空谐波；每层解模态特征值问题、散射矩阵施加层间边界（与 RCWA 对偶），并推导 Floquet–Bloch Poynting 定理、以散射矩阵最小奇异值定位 quasi-normal 模分支——强色散下完整理论给出与 FEM 高度吻合的谐波不对称分布，无色散模型则近乎对称（直接证明必须保留 kernel 频率依赖）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 激子超表面参数 | TiO₂ 光栅 + WS₂ 单层（t=0.7 nm，ℏω_exc=2.01 eV、ℏγ_exc=30 meV、ℏω_p=1.38 eV）+ SiO₂ 150 nm + Ag 120 nm；Λ=400 nm、δ=0.6 | 主要发现与核心结论 |
+| 谐波不对称比 | 蓝失谐 Ω=1.01γ_exc 时 |r₋₁/r₊₁| 峰值（下转换 ~5 倍）；红失谐 Ω=1.21γ_exc 时 |r₊₁/r₋₁| ~7 倍 | 主要发现与核心结论 |
+| PTC 动量带隙 | TE Δk/K ≈ 10⁻³ vs TM ≈ 10⁻⁵（约两个数量级；TM 近线性可空间均匀化） | 主要发现与核心结论 |
+
+**适用边界**：几何限于二维（单方向空间周期），三维仅为数学推广未实现；PTC 算例为凸显模态机制采用无色散材料模型；δ=0.6 正弦调制为理论轮廓非实验方案；Lorentz 振子材料模型验证对标 FEM。
+**代表作**：Sadafi, Inampudi & Mosallaei, Floquet–Bloch Theory for Dispersive Time-varying Metasurfaces, arXiv:2609.27109 (2026)
+*方法卡回补 2026-11-02*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet动量分解]]
+- [[周期性驱动]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[时变超表面]]
+- [[相干控制]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

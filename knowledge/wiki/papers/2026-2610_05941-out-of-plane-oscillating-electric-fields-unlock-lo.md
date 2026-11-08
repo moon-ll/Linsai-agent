@@ -2,15 +2,17 @@
 title: "面外振荡电场在准二维 AgCrSe2 中解锁低温非平衡超离子态"
 type: "papers"
 created: "2026-10-12T18:56:47Z"
-updated: "2026-11-01T04:55:12Z"
-tags: ["强场非平衡态动力学", "超离子导体", "振荡电场驱动", "准二维材料", "MLMD模拟"]
-related: ["AgCrSe2", "Floquet工程", "PLAN", "THz驱动离子动力学", "Yan", "光致相变", "动态无序", "强场超快", "强场超快光学"]
+updated: "2026-11-08T01:05:42Z"
+tags: ["强场非平衡态动力学", "超离子导体", "振荡电场驱动", "准二维材料", "MLMD模拟", "deepxiv-论文库", "深度解析"]
+related: ["AgCrSe2", "Floquet工程", "Han", "PLAN", "THz驱动离子动力学", "Yan", "光致相变", "动态无序", "强场超快", "强场超快光学"]
 source_raw: "2026-2610.05941-out-of-plane-oscillating-electric-fields-unlock-lo.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-11-08T01:05:42Z"
+merged_from: ["wiki/papers/2610.05941.md"]
 ---
 
 # 面外振荡电场在准二维 AgCrSe2 中解锁低温非平衡超离子态
@@ -87,11 +89,59 @@ review_status: "pending"
 **代表作**：Li, Yang & Meng, arXiv:2610.05941 (2026), Out-of-plane oscillating electric fields unlock low-temperature nonequilibrium superionic state in quasi-2D AgCrSe2
 *方法卡回补 2026-10-12*
 
+
+## 合并自「Out-of-Plane Oscillating Electric Fields Unlock Low-Temperature Nonequilibrium Superionicity in AgCrSe2」
+
+# Out-of-Plane Oscillating Electric Fields Unlock Low-Temperature Nonequilibrium Superionicity in AgCrSe2
+
+**arXiv**: [2610.05941](https://arxiv.org/abs/2610.05941) | **方向**: 强场非平衡态动力学
+
+## 深度解析
+
+### 研究问题（Research Question）
+
+Uses electric-field-responsive machine-learning molecular dynamics to show that an out-of-plane oscillating (AC) electric field drives AgCrSe2 into a nonequilibrium superionic state at temperatures far below the order-disorder transition of the mobile-ion sublattice. The field unlocks ion transport that is thermally inaccessible at low temperature - a nonequilibrium phase control by field waveform.
+
+### 研究背景（Background）
+
+Agent correctly flags the word-level overlap trap: 'oscillating E-field' here drives ion transport, not electronic strong-field nonlinearity. The transferable element for the program is methodological rather than physical: field-responsive MLMD is exactly the tool class a time-varying-media program (2610.35646 lineage) needs for the lattice side - if a pump drives both plasma evolution and lattice response, MLMD handles the latter where hydrodynamic-Maxwell handles the former. Seed-type entry: no light-matter physics core, one methodological borrowing.
+
+### 研究方法（Methods）
+
+Field-responsive MLMD for nonequilibrium ionic dynamics under strong AC fields
+
+### 主要发现与核心结论（Main Results）
+
+- Oscillating out-of-plane electric field induces nonequilibrium superionicity in AgCrSe2 well below the thermal order-disorder transition temperature
+- Mechanism studied via field-responsive MLMD: field couples to the mobile Ag sublattice and destabilizes the ordered configuration without bulk heating to the transition
+- Field waveform parameters (orientation relative to crystal axes, frequency, amplitude) determine the unlocking efficiency
+
+### 潜在研究方向（Future Directions）
+
+Experimental verification (THz gating of superionic transitions); mapping the field-frequency/amplitude phase diagram
+
+### 来源
+
+- [arXiv 2610.05941](https://arxiv.org/abs/2610.05941)
+- 导入自 hermes 深度分析（2026-11-04T15:00:43Z）
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：场响应机器学习分子动力学的 AgCrSe₂ 非平衡超离子态（面外振荡电场低温解锁离子输运，摘要级薄卡）
+
+**原理**：电场响应 MLMD 显示面外振荡（AC）电场把 AgCrSe₂ 驱入远低于移动离子亚晶格有序-无序转变温度的非平衡超离子态——场耦合到移动 Ag 亚晶格、在不整体加热至转变温度的情况下解除有序构型；场波形参数（相对晶轴取向/频率/幅度）决定解锁效率——场波形作非平衡相控制手段。
+
+**适用边界**：摘要级薄卡：方法学价值为主（场响应 MLMD 是时变介质程序晶格侧的工具类，与等离子体演化的流体力学-Maxwell 处理互补）；「振荡电场」驱动离子输运而非电子强场非线性（词级重叠陷阱已被 agent 正确标注）；实验验证（超离子转变的 THz 门控）与场-频率/幅度相图为方向。
+**代表作**：Out-of-plane oscillating electric fields unlock low-temperature nonequilibrium superionicity in AgCrSe₂, arXiv:2610.05941 (2026)
+*方法卡回补 2026-11-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[AgCrSe2]]
 - [[Floquet工程]]
+- [[Han]]
 - [[PLAN]]
 - [[THz驱动离子动力学]]
 - [[Yan]]

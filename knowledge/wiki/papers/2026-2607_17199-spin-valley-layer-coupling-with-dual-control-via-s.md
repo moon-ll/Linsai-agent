@@ -2,9 +2,9 @@
 title: "2026-2607_17199-spin-valley-layer-coupling-with-dual-control-via-s"
 type: "papers"
 created: "2026-08-29T14:56:11Z"
-updated: "2026-11-05T04:55:26Z"
-tags: []
-related: ["Berry", "Berry 曲率", "Spin-valley-layer coupling with dual control via stacking and electric field in antiferromagnetic bilayer Janus YIBr", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "超快自旋动力学", "量子几何", "量子度规", "量子输运"]
+updated: "2026-11-08T01:03:58Z"
+tags: ["deepxiv-论文库", "深度解析", "能谷电子学"]
+related: ["Berry", "Berry 曲率", "Han", "PLAN", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "超快自旋动力学", "量子几何", "量子度规", "量子输运"]
 source_raw: "2026-2607.17199-spin-valley-layer-coupling-with-dual-control-via-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+updated_at: "2026-11-08T01:03:58Z"
+merged_from: ["wiki/papers/2607.17199.md"]
 ---
 
 • # Spin-valley-layer coupling with dual control via stacking and electric field in antiferromagnetic bilayer Janus YIBr
@@ -77,12 +79,67 @@ digest_level: "fulltext"
 **代表作**：arXiv 2607.17199（双层 Janus YIBr 自旋-能谷-层三自由度）。强场接口：0.02 V/Å 即 80 meV 能谷极化 → 低功耗能谷电子学；少周期强场非平衡翻转自旋/能谷/层布居 + 阿秒分辨 K/K' 与上下层退相干为自然延伸。
 *方法卡回补 2026-09-28*
 
+
+## 合并自「Spin-valley-layer coupling with dual control via stacking and electric field in antiferromagnetic bilayer Janus YIBr」
+
+# Spin-valley-layer coupling with dual control via stacking and electric field in antiferromagnetic bilayer Janus YIBr
+
+**arXiv**: [2607.17199](https://arxiv.org/abs/2607.17199) | **方向**: 能谷电子学
+
+## 深度解析
+
+### 研究问题（Research Question）
+
+Single-author first-principles study of six antiferromagnetic bilayer Janus YIBr stacking variants. Maps stacking order onto magnetic easy-axis direction, which in turn gates spin-valley-layer physics: out-of-plane easy axis gives 64-98 meV spin splitting and 80-81 meV valley polarization at K/K prime, in-plane easy axis zeroes both. AA stackings host valley Hall effect, AB stackings host layer Hall effect. Electric field provides the second control knob (0.4 eV spin splitting at 0.05 V/Angstrom; valley polarization tunable between -80 and +80 meV).
+
+### 研究背景（Background）
+
+Static DFT design paper - no optical field participates; agent score of 4 is correctly calibrated, concept-seed type per the 10-10 division of labor. Transferable elements are thin: (1) the stacking-to-easy-axis-to-valley cascade is a clean example of a purely structural switch for valley polarization - relevant only as background for what a lightwave-valleytronics extension would replace with an optical knob; (2) the easy-axis direction acting as an on/off switch for spin splitting (in-plane axis zeroes it) is a symmetry statement that would survive into dynamical versions - if an optical field could tip the magnetization axis on sub-ps timescales, the same cascade becomes an ultrafast valley switch, but that extension is entirely outside this paper. Full deep read done because the user named it; no derivation-note integration warranted.
+
+### 研究方法（Methods）
+
+Stacking-configuration scan (six variants) linking MAE to spin-valley-layer response; relativistic sqrt-form effective Hamiltonian for the valence band
+
+### 主要发现与核心结论（Main Results）
+
+- Stacking-to-easy-axis-to-valley chain: magnetic anisotropy energy calculations show easy-axis direction varies across the six stacking configurations; valley polarization (80-81 meV) and spin splitting (64-98 meV) exist only when easy axis is out-of-plane, both vanish for in-plane easy axis - magnetization direction acts as a switch for spin-valley physics
+- Relativistic valence band: Dirac-like dispersion E(k) = -sqrt(alpha*k^2 + beta) fits both valence bands over at least 0.3 eV window; hole effective mass 0.41-0.46 me for the AA1 out-of-plane structure
+- Layer-resolved selectivity: AA stackings show valley Hall effect, AB stackings show layer Hall effect (Berry-curvature analysis) - stacking order routes the anomalous transverse response into different channels
+- Dual control: out-of-plane electric field induces/enhances spin splitting (~0.4 eV at 0.05 V/Angstrom) and switches valley polarization between -80 and +80 meV (80 meV at 0.02 V/Angstrom), realizing anomalous valley Hall control
+
+### 潜在研究方向（Future Directions）
+
+Experimental realization of Janus YIBr bilayers; dynamic/magneto-optical extensions (none in this work)
+
+### 来源
+
+- [arXiv 2607.17199](https://arxiv.org/abs/2607.17199)
+- 导入自 hermes 深度分析（2026-11-04T15:00:42Z）
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：反铁磁双层 Janus YIBr 的自旋-谷-层耦合双控研究（堆叠→易轴→能谷级联 + 电场第二旋钮，摘要级薄卡）
+
+**原理**：单作者第一性原理扫描六种反铁磁双层 Janus YIBr 堆叠构型：堆叠序映射到磁易轴方向进而门控自旋-谷-层物理——面外易轴给 64–98 meV 自旋劈裂与 80–81 meV 谷极化、面内易轴两者归零（磁化方向作自旋-谷物理开关）；AA 堆叠承载谷霍尔效应、AB 堆叠承载层霍尔效应（Berry 曲率路由横向响应通道）；面外电场提供第二控制旋钮（0.05 V/Å 自旋劈裂 0.4 eV、谷极化 -80~+80 meV 可调）。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 物理量 | 谷极化 80–81 meV、自旋劈裂 64–98 meV（面外易轴）；电场 0.05 V/Å → 0.4 eV 劈裂；价带相对论 E(k)=-√(αk²+β)、空穴有效质量 0.41–0.46 m_e | 主要发现与核心结论 |
+
+**适用边界**：静态 DFT 设计（无光学场参与；agent score 4 正确校准，概念种子型）；堆叠→易轴→能谷级联仅为光波能谷电子学将用光学旋钮替代的结构开关背景；若光场能在亚 ps 时标翻转磁化轴则同一级联变为超快能谷开关——该扩展完全在本文之外；Janus YIBr 双层实验实现待做。
+**代表作**：Bo-Wen Yu, Spin-valley-layer coupling with dual control via stacking and electric field in antiferromagnetic bilayer Janus YIBr, arXiv:2607.17199 (2026)
+*方法卡回补 2026-11-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Berry]]
 - [[Berry 曲率]]
-- [[Spin-valley-layer coupling with dual control via stacking and electric field in antiferromagnetic bilayer Janus YIBr]]
+- [[Han]]
+- [[PLAN]]
 - [[反常霍尔效应]]
 - [[层间耦合]]
 - [[强场超快]]

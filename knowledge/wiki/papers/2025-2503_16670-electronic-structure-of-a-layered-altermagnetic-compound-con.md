@@ -2,15 +2,17 @@
 title: "CoNb4Se8 层状交变磁性化合物的电子结构（ARPES+DFT）"
 type: "papers"
 created: "2026-11-01T04:52:22Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-08T01:10:19Z"
 tags: ["交变磁性", "ARPES", "DFT", "能带结构", "CoNb4Se8"]
-related: ["2503.16670", "Berry", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁性", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "层间耦合", "强场超快", "强场超快光学", "拓扑材料", "自旋分裂能带", "自旋劈裂", "自旋泵浦", "角分辨光电子能谱", "贝里相位", "超快自旋动力学", "非线性光学"]
+related: ["2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be", "2411.18761", "Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8", "Berry", "Ghimire", "Han", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁性", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "层间耦合", "强场超快", "强场超快光学", "拓扑材料", "自旋分裂能带", "自旋劈裂", "自旋泵浦", "角分辨光电子能谱", "贝里相位", "超快自旋动力学", "非线性光学"]
 source_raw: "2025-2503.16670-electronic-structure-of-a-layered-altermagnetic-compound-con.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-11-08T01:02:08Z"
+merged_from: ["wiki/papers/2503.16670.md"]
 ---
 
 # Electronic structure of a layered altermagnetic compound CoNb4Se8
@@ -60,14 +62,65 @@ review_status: "pending"
 **代表作**：Electronic structure of a layered altermagnetic compound CoNb₄Se₈, arXiv:2503.16670 (2025)
 *方法卡回补 2026-11-01*
 
+
+## 合并自「2503.16670」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-berry-mnps3-rashba-20260816
+
+**标题**：Electronic structure of a layered altermagnetic compound CoNb₄Se₈
+**作者**：Anup Pradhan Sakhya, Mazharul Islam Mondal, Milo Sprague, Resham Babu Regmi, Arun K Kumay, Himanshu Sheokand, Igor. I. Mazin, Nirmal J. Ghimire, Madhab Neupane（2025-03-20，7 页 4 图）
+
+### 研究问题
+交变磁虽被大量理论预言，但真实材料中这种"无净磁矩、无 SOC 也能自旋劈裂"的实验证据仍有限。论文直接问：候选交变磁体 CoNb₄Se₈ 的实验能带结构是否显现交变磁式自旋劈裂，以及该劈裂出现在哪个高对称方向。
+
+### 研究背景
+CoNb₄Se₈ 是层状 NbSe₂ 中插层 Co 有序排列形成的化合物（见 Regmi 等 2408.08835），理论上属 A 型交变磁序。此前工作已确立其 168 K 以下易轴反铁磁性及 A 型磁结构，但仅凭理论计算判断自旋劈裂，缺少光电子谱的直接能带证据。本工作即承接该材料，提供第一手 ARPES 能带数据。
+
+### 研究方法
+角分辨光电子能谱（ARPES）测量变温能带结构，结合第一性原理 DFT 计算进行对照；辅以磁化率与电阻率测量以确定反铁磁起始温度。
+
+### 主要发现与核心结论
+磁化与电阻率测量显示反铁磁性在 **168 K 以下**起始。变温 ARPES 数据结合 DFT 计算，发现沿 **M–G–M 高对称方向**存在自旋劈裂的能带。这一能谱证据把 CoNb₄Se₈ 的交变磁性从纯理论推断推进到实验观测层面，验证了该材料作为较高温度交变磁体的能带劈裂特征。
+
+### 潜在研究方向
+论文（7 页短文）篇幅有限，自旋分辨信息弱于同期 spin-ARPES/spin-ARRES 工作（见 2411.18761）：沿 M–G–M 方向的整体能带劈裂无法自动区分交变磁 NRSS 与相对论 RSS 的贡献，各贡献权重未分解；劈裂随温度在 Néel 温度附近的演化细节、劈裂幅度与费米能级的关系未作定量分析；与其它交变磁候选体的对比及该材料在自旋电子学器件中的可用性评估留待后续。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：变温 ARPES + DFT 验证层状交变磁体 CoNb₄Se₈ 能带自旋劈裂
+
+**原理**：变温角分辨光电子能谱测量能带结构，结合第一性原理 DFT 对照，辅以磁化率与电阻率确定反铁磁起始温度；沿 M–G–M 高对称方向观测到自旋劈裂能带，把交变磁性从纯理论推断推进到光电子谱实验观测层面。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 反铁磁起始温度 | 168 K 以下（磁化与电阻率测量） | 主要发现与核心结论 |
+
+**适用边界**：自旋积分 ARPES 无法区分交变磁 NRSS 与相对论 RSS 的贡献、各权重未分解；劈裂随温度在 T_N 附近的演化细节与幅度-费米能级关系未定量；7 页短文信息有限，自旋分辨依赖同期 spin-ARPES/spin-ARRES 工作。
+**代表作**：Sakhya et al., Electronic structure of a layered altermagnetic compound CoNb₄Se₈（arXiv:2503.16670, 2025）
+*方法卡回补 2026-10-22*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[2503.16670]]
+- [[2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be]]
+- [[2411.18761]]
+- [[Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8]]
 - [[Berry]]
+- [[Ghimire]]
+- [[Han]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[交变磁体]]
 - [[交变磁性]]
 - [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]

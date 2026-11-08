@@ -2,17 +2,17 @@
 title: "自由电子波函数的受激近场合成（PINEM 设计规则）"
 type: "papers"
 created: "2026-10-13T04:52:47Z"
-updated: "2026-11-07T10:57:51Z"
-tags: ["PINEM", "自由电子波函数合成", "阿秒电子脉冲", "近场光学", "强场超快", "电子-光耦合", "阿秒科学", "自由电子波函数工程", "电子脉冲压缩", "相干控制"]
-related: ["Echarri", "Polman", "Synthesizing free-electron wave functions by stimulated near-field interactions", "光子诱导近场电子显微镜", "固体高次谐波", "固体高次谐波多带整形", "强场电离", "强场超快", "强场超快光学", "强场驱动", "时-空相干控制", "用受激近场相互作用合成自由电子波函数（PINEM 作为自由电子波函数合成工具）", "电子波函数整形", "相干控制", "自由空间色散压缩", "阿秒电子脉冲", "阿秒科学", "阿秒脉冲串", "阿秒脉冲整形", "驱动场相位工程"]
+updated: "2026-11-08T01:05:51Z"
+tags: ["PINEM", "自由电子波函数合成", "阿秒电子脉冲", "近场光学", "强场超快", "电子-光耦合", "阿秒科学", "自由电子波函数工程", "电子脉冲压缩", "相干控制", "deepxiv-论文库", "深度解析"]
+related: ["Echarri", "Han", "PLAN", "Polman", "光子诱导近场电子显微镜", "固体高次谐波", "固体高次谐波多带整形", "强场电离", "强场超快", "强场超快光学", "强场驱动", "时-空相干控制", "用受激近场相互作用合成自由电子波函数（PINEM 作为自由电子波函数合成工具）", "电子波函数整形", "相干控制", "自由空间色散压缩", "阿秒电子脉冲", "阿秒科学", "阿秒脉冲串", "阿秒脉冲整形", "驱动场相位工程"]
 source_raw: "2026-2610.08325-synthesizing-free-electron-wave-functions-by-stimu.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-updated_at: "2026-10-27T12:48:17Z"
-merged_from: ["wiki/papers/2026-2610_08325-synthesizing-free-electron-wave-functions-by-stimu.md"]
+updated_at: "2026-11-08T01:05:51Z"
+merged_from: ["wiki/papers/2026-2610_08325-synthesizing-free-electron-wave-functions-by-stimu.md", "wiki/papers/2610.08325.md"]
 ---
 
 # 自由电子波函数的受激近场合成（PINEM 设计规则）
@@ -135,12 +135,70 @@ merged_from: ["wiki/papers/2026-2610_08325-synthesizing-free-electron-wave-funct
 - 原始材料：2026-2610.08325-synthesizing-free-electron-wave-functions-by-stimu.md
 - 蒸馏时间：2026-10-13T10:50:38Z
 
+
+## 合并自「Synthesizing free-electron wave functions by stimulated near-field interactions」
+
+# Synthesizing free-electron wave functions by stimulated near-field interactions
+
+**arXiv**: [2610.08325](https://arxiv.org/abs/2610.08325) | **方向**: 阿秒科学
+
+## 深度解析
+
+### 研究问题（Research Question）
+
+Positions PINEM (photon-induced near-field electron microscopy) as a quantitative synthesis tool for the free-electron wave function itself - not just a probe mechanism. Derives closed-form design rules in two stages: a single interaction (where the propagated density decomposes into temporal harmonics whose phases are propagation-invariant) and multiple parallel interactions (independent coupling strength and optical phase per path). The multi-path version is an electron-interferometric coherence machine: retaining or erasing which-path information changes both the density and the energy spectrum, and the spectrum becomes a measurement of the mutual coherence of the driving optical fields.
+
+### 研究背景（Background）
+
+Fills the write stage of the PHz electronics write-modify-read loop that the attosecond electron source line has been assembling: RIKEN 37 keV and USTC 7.7 MeV sources make the pulses (generation), this paper makes the pulses programmable (synthesis - timing, position, duration as independent optical knobs), and near-field attosecond metrology reads matter dynamics. Three specific hooks: (1) The 10 keV SEM regime is the low-energy end of attosecond electron pulse trains - the compression physics (dispersion-to-density conversion) is energy-scalable, and the 88-118 as durations at 10 keV sit exactly in the regime of the near-field 430 as experiments, inviting a direct comparison of compression vs near-field gating. (2) The multi-arm mutual-coherence measurement is an electron-based coherence witness - conceptually adjacent to the fieldoscopy quantum-limit work (876 yJ) and the attosecond metrology of bright quantum light: electrons as coherence meters for optical fields is a direction where the bsv program and the electron-synthesis program meet. (3) Per-path optical phase as an independent knob is waveform-driven electronics at the single-electron wavefunction level - the same design philosophy as lightwave valleytronics (optical waveform as control surface) transplanted from band electrons to free electrons.
+
+### 研究方法（Methods）
+
+Propagation-invariant harmonic decomposition of PINEM-modulated density; closed-form expressions for arrival time / formation distance / pulse duration; multi-arm parallel PINEM geometry with per-arm complex coupling g_n e^{i phi_n}; coherent-vs-incoherent path mixture as a coherence diagnostic
+
+### 主要发现与核心结论（Main Results）
+
+- Closed-form harmonic decomposition of the propagated electron density: all temporal harmonics come into phase at the same retarded time, giving three independent design parameters - arrival time (set by optical phase of the coupling), formation distance (set by classical-trajectory convergence/diffraction), and pulse duration (set by imprinted energy spread)
+- SEM configuration at 10 keV: compression to attosecond density peaks completes within tens of micrometers of the interaction region, 20% better than previous approaches - compatible with compact low-voltage electron microscopes rather than requiring MeV beamlines
+- Quantitative three-arm example (10 keV, 1064 nm drive, Talbot distance z_T = 7.332 mm, period T = 3.549 fs): arms with couplings g1=5, g2=6 e^{i pi/4}, g3=7 e^{i pi/2} focus at 77.5/63.0/53.0 um with durations 118.5/100.9/88.2 as - unequal couplings distribute foci in space, unequal phases distribute pulses in time
+- Which-path information control: coherent recombination produces inter-path interference that survives all the way to the Talbot revival; incoherent mixture erases it - two experimentally distinct signatures
+- Energy-spectrum signature of a structured beam is propagation-independent - the measurable telltale, and simultaneously a measurement of the mutual coherence of the driving near fields
+- Proposed endpoint: an optical metasurface acting on electrons (electron-optical counterpart of a spatial light modulator) with many independently addressed elements
+
+### 潜在研究方向（Future Directions）
+
+Experimental realization of the multi-arm geometry (nanofabricated near-field structures with independent optical phases); extension to the metasurface-on-electrons concept; quantum-optical generalization where the driving field is nonclassical (the paper stays classical - mutual coherence of classical fields is measured, but the electron spectrum as a coherence witness invites squeezed/entangled-light drivers)
+
+### 来源
+
+- [arXiv 2610.08325](https://arxiv.org/abs/2610.08325)
+- 导入自 hermes 深度分析（2026-11-02T04:40:12Z）
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：PINEM 受激近场相互作用合成自由电子波函数（传播不变谐波分解 + 多臂相干设计规则）
+
+**原理**：把 PINEM 从探测机制提升为自由电子波函数的定量合成工具：单次相互作用的传播密度作谐波分解（各谐波相位传播不变、在同一推迟时间同相），导出到达时间（光学相位设定）/形成距离（经典轨迹会聚-衍射设定）/脉冲时长（印入能散设定）三个独立设计参数的闭式表达；多臂平行 PINEM 各臂独立耦合 g_n·e^{iφ_n} 构成电子干涉相干机——保留/擦除 which-path 信息同时改变密度与能谱，能谱成为驱动近场互相干性的测量。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 10 keV SEM 压缩 | 阿秒密度峰在相互作用区数十 μm 内完成，较此前方案优 20% | 主要发现与核心结论 |
+| 三臂定量示例 | 10 keV / 1064 nm，z_T = 7.332 mm、T = 3.549 fs；g₁=5、g₂=6e^{iπ/4}、g₃=7e^{iπ/2} → 焦点 77.5/63.0/53.0 μm、脉宽 118.5/100.9/88.2 as | 主要发现与核心结论 |
+
+**适用边界**：驱动场限于经典光（互相干性测量对象为经典场，非经典 squeezed/纠缠光驱动为量子推广方向）；多臂几何需带独立光学相位的纳米加工近场结构，实验实现待做；作用于电子的光学超表面（空间光调制器的电子对应物）为概念端点。
+**代表作**：Rodriguez Echarri & Polman, Synthesizing free-electron wave functions by stimulated near-field interactions, arXiv:2610.08325 (2026)
+*方法卡回补 2026-11-02*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[Echarri]]
+- [[Han]]
+- [[PLAN]]
 - [[Polman]]
-- [[Synthesizing free-electron wave functions by stimulated near-field interactions]]
 - [[光子诱导近场电子显微镜]]
 - [[固体高次谐波]]
 - [[固体高次谐波多带整形]]

@@ -2,15 +2,17 @@
 title: "Ultrafast switching of antiferromagnetic order by field-derivative torque"
 type: "papers"
 created: "2026-11-05T10:52:29Z"
-updated: "2026-11-05T10:56:42Z"
+updated: "2026-11-08T01:10:38Z"
 tags: ["反铁磁", "太赫兹", "场导数矩", "超快磁开关"]
-related: ["2601.15192", "THz脉冲", "反铁磁动力学", "强场超快", "强场超快光学", "自旋开关相图"]
+related: ["Berry", "MnPS3", "THz脉冲", "Terahertz switching of antiferromagnetic order by Néel spin-orbit torques", "反铁磁动力学", "强场超快", "强场超快光学", "自旋开关相图"]
 source_raw: "2026-2601.15192-ultrafast-switching-of-antiferromagnetic-order-by-field-deri.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-11-08T01:03:06Z"
+merged_from: ["wiki/papers/2601.15192.md"]
 ---
 
 # 场导数矩驱动的反铁磁序超快切换
@@ -79,16 +81,6 @@ review_status: "pending"
 - arXiv：2601.15192
 - 蒸馏时间：2026-11-05T10:52:29Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2601.15192]]
-- [[THz脉冲]]
-- [[反铁磁动力学]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[自旋开关相图]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -105,3 +97,61 @@ review_status: "pending"
 **适用边界**：摘要级来源：纯理论/模拟工作（无实验验证）；「磁场减半」的比较基准与误差范围未给出；「55%」对应的参数空间/归一化方式/开关判据未定义；FDT 与 THz 加热、常规磁矩、瞬态电场效应的区分方案未提出；开关时间/脉冲宽度范围/阈值磁场/阻尼取值不可判断（实验可及性未知）；相干开关与亚稳态长期保持需区分；模型对温度/无序/磁各向异性/有限尺寸的处理未说明。
 **代表作**：Pratyay Mukherjee, Ritwik Mondal, Ultrafast switching of antiferromagnetic order by field-derivative torque, arXiv:2601.15192 (2026)
 *方法卡回补 2026-11-05*
+
+## 合并自「2601.15192」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-berry-mnps3-rashba-20260816
+
+来源：[Ultrafast switching of antiferromagnetic order by field-derivative torque](https://arxiv.org/abs/2601.15192)（Pratyay Mukherjee, Ritwik Mondal；2026-01-21，cond-mat.other，8 页 5 图，DOI 10.1103/x9m5-yp3c）
+
+### 研究问题
+提出并分析“场导数矩”（field-derivative torque, FDT）——源于太赫兹脉冲时间导数、作用于交错序参量的力矩——能否高效驱动反铁磁磁化的确定性超快翻转。
+
+### 研究背景
+反铁磁序的操控是下一代自旋电子器件的核心挑战；主流方案（自旋积累转移矩、光学脉冲等）需要净自旋积累或面临非确定性。FDT 提供了一种无需净自旋积累的替代路径，但其在参数空间中的切换相图此前未被系统绘制。
+
+### 研究方法
+原子级自旋动力学模拟（atomistic spin simulations）：以 THz 脉冲宽度、THz 磁场幅度、材料阻尼为变量，计算切换/非切换区域相图；对比线偏振与圆偏振 THz 脉冲下 FDT 的驱动效率。
+
+### 主要发现与核心结论
+FDT 与奈尔矢量高效耦合，无需净自旋积累即可实现确定性翻转，且切换/非切换区域完全确定（无非确定区）。计入 FDT 后切换区域增大约 55%；圆偏振 THz 脉冲可将所需 THz 磁场幅度降低两倍。
+
+### 潜在研究方向
+纯理论工作， awaiting 实验验证；切换相图对材料阻尼的依赖提示材料筛选空间；与 2512.23397 的电流 NSOT 方案互补（磁场驱动 vs 电流驱动），两者在绝缘性反铁磁体（如 MnPS₃ 类）上的对比与结合是开放方向。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：场导数矩（FDT）驱动反铁磁确定性翻转的原子级自旋模拟相图（THz 宽度/幅度/阻尼参数扫描）
+
+**原理**：提出源于 THz 脉冲时间导数、作用于交错序参量的场导数矩（FDT）：无需净自旋积累即与奈尔矢量高效耦合实现确定性翻转；原子级自旋动力学模拟扫描 THz 脉冲宽度、磁场幅度与材料阻尼绘制切换相图——切换/非切换区域完全确定（无非确定区）；圆偏振 THz 脉冲驱动效率更高。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 切换区域增益 | 计入 FDT 后切换区域增大约 55% | 主要发现与核心结论 |
+| 圆偏振增益 | 所需 THz 磁场幅度降低两倍 | 主要发现与核心结论 |
+
+**适用边界**：纯理论工作待实验验证；切换相图对材料阻尼的依赖提示材料筛选空间；与电流 NSOT 方案（arXiv:2512.23397）互补（磁场驱动 vs 电流驱动），两者在绝缘性反铁磁体（MnPS₃ 类）上的对比与结合为开放方向。
+**代表作**：Mukherjee & Mondal, Ultrafast switching of antiferromagnetic order by field-derivative torque, arXiv:2601.15192 (2026), DOI 10.1103/x9m5-yp3c
+*方法卡回补 2026-11-02*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry]]
+- [[MnPS3]]
+- [[THz脉冲]]
+- [[Terahertz switching of antiferromagnetic order by Néel spin-orbit torques]]
+- [[反铁磁动力学]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[自旋开关相图]]
+<!-- /linsai-wikilinks -->

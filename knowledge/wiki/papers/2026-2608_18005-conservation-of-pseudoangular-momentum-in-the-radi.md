@@ -2,15 +2,17 @@
 title: "伪角动量守恒与能谷极化表面晶格共振——Khorasani et al. (2026)"
 type: "papers"
 created: "2026-08-28T11:43:11Z"
-updated: "2026-10-26T04:58:57Z"
-tags: ["能谷电子学", "表面晶格共振", "伪角动量", "纳米光子学", "手性光场", "元表面", "对称性破缺", "光物质相互作用"]
-related: ["pump-probe", "圆二色性", "对称性选择耦合", "强场超快", "强场驱动", "手性近场", "能谷极化", "能谷霍尔效应", "角动量守恒", "谷极化", "谷霍尔效应"]
+updated: "2026-11-08T01:04:28Z"
+tags: ["能谷电子学", "表面晶格共振", "伪角动量", "纳米光子学", "手性光场", "元表面", "对称性破缺", "光物质相互作用", "deepxiv-论文库", "深度解析", "HHG光谱学"]
+related: ["2512.19412", "2609.38727", "Han", "pump-probe", "圆二色性", "对称性选择耦合", "强场超快", "强场驱动", "手性近场", "能谷极化", "能谷霍尔效应", "角动量守恒", "谷极化", "谷霍尔效应"]
 source_raw: "2026-2608.18005-conservation-of-pseudoangular-momentum-in-the-radi.md"
 growth_stage: "growing"
 confidence: 0.6
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
+updated_at: "2026-11-08T01:04:28Z"
+merged_from: ["wiki/papers/2608.18005.md"]
 ---
 
 # 伪角动量守恒与能谷极化表面晶格共振
@@ -84,9 +86,60 @@ has_fulltext: true
 **代表作**：arXiv:2608.18005（SLR 赝角动量守恒）。强场接口：强场下 SLR 集体等离激元进入非线性/强饱和 regime 时 PAM 守恒律是否仍成立；OAM 驱动 HHG + PAM 选择性耦合若移植到 XUV 可成'能谷-涡旋-阿秒'三轴联合新自由度；角动量工程化元表面可作强场靶（近场增强 + 对称性筛选双重作用）。
 *方法卡回补 2026-09-28*
 
+
+## 合并自「Conservation of Pseudoangular Momentum in the Radiative Emission and Optical Excitation of Surface Lattice Resonances」
+
+# Conservation of Pseudoangular Momentum in the Radiative Emission and Optical Excitation of Surface Lattice Resonances
+
+**arXiv**: [2608.18005](https://arxiv.org/abs/2608.18005) | **方向**: HHG光谱学
+
+## 深度解析
+
+### 研究问题（Research Question）
+
+Establishes pseudoangular momentum (PAM) conservation as a symmetry rule governing both radiative emission and optical excitation of valley-polarized surface lattice resonances (SLRs) in parity-broken hexagonal nanoparticle arrays (honeycomb and kagome). The integer PAM of the photonic lattice mode maps onto the optical vortex charge that can excite or be emitted by it - a selection rule coupling structured light to collective polaritonic states.
+
+### 研究背景（Background）
+
+Bridge paper between two program threads: structured-light HHG (2512.19412 - OAM conservation in harmonic up-conversion) and metasurface HHG (2609.38727 - resonant nanostructures as HHG platforms). The natural synthesis nobody has done: HHG from a valley-polarized SLR metasurface, where the PAM selection rule would fix the vortex charge of each harmonic order - combining the OAM up-scaling of vortex HHG with the resonance enhancement of metaphotonics into a single symmetry-engineered structured-EUV source. This paper supplies the linear-selection-rule half of that program; the nonlinear extension is open.
+
+### 研究方法（Methods）
+
+PAM selection-rule framework for designing which collective polariton modes couple to which structured-light channels
+
+### 主要发现与核心结论（Main Results）
+
+- Valley-polarized SLRs in parity-broken hexagonal arrays carry integer pseudoangular momentum inherited from the lattice point group
+- PAM conservation holds as a strict selection rule in both directions: optical excitation of a given valley-PAM SLR requires a driving field with matching PAM (structured/vortex light), and radiative emission from the SLR carries the same PAM
+- Demonstrated for honeycomb and kagome arrays - lattice-geometry-general
+- Positions SLR band-edge states as symmetry-controlled radiation interfaces (scattering, photoluminescence, conventional and polariton lasing, condensation)
+
+### 潜在研究方向（Future Directions）
+
+Vortex-beam excitation experiments mapping the selection rule; extension to nonlinear (harmonic) emission from SLRs where PAM conservation would impose order-dependent vortex charges
+
+### 来源
+
+- [arXiv 2608.18005](https://arxiv.org/abs/2608.18005)
+- 导入自 hermes 深度分析（2026-11-04T15:00:42Z）
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：表面晶格共振（SLR）辐射发射与光激发的赝角动量守恒选择规则（奇偶破缺六角阵列，摘要级薄卡）
+
+**原理**：奇偶破缺六角纳米粒子阵列（蜂窝/kagome）中谷极化 SLR 携带继承自晶格点群的整数赝角动量（PAM）：PAM 守恒在两个方向均成立为严格选择规则——给定谷-PAM SLR 的光激发需要 PAM 匹配的驱动场（结构化/涡旋光），SLR 的辐射发射携带相同 PAM——结构化光与集体极化激元态耦合的选择规则框架（蜂巢与 kagome 阵列均演示，晶格几何普适）。
+
+**适用边界**：摘要级薄卡：PAM 选择规则的涡旋光激发实验映射为方向；非线性（谐波）发射扩展开放——PAM 守恒将对每个谐波阶施加阶依赖涡旋电荷（结构化 EUV 源合成的线性选择规则半边，非线性扩展开放）；SLR 带边态定位为对称性控制辐射接口。
+**代表作**：Conservation of Pseudoangular Momentum in the Radiative Emission and Optical Excitation of Surface Lattice Resonances, arXiv:2608.18005 (2026)
+*方法卡回补 2026-11-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[2512.19412]]
+- [[2609.38727]]
+- [[Han]]
 - [[pump-probe]]
 - [[圆二色性]]
 - [[对称性选择耦合]]
