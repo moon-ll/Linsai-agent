@@ -799,7 +799,9 @@ def _load_all_stage_proposals() -> List[Dict[str, Any]]:
 
 # v6.9.18: new 动作周配额——08-16 实测 141 簇无差别路由产出 72 new
 # （54 个弱簇课题泛滥成灾，46 个 new-idea-NN 占位名）。宁缺毋滥。
-NEW_WEEKLY_QUOTA = 2
+# v7.3.22 裁决 3 + v7.3.76 quota_review_1109 执行：输入端去重/拆分/方向过滤
+# 落地且当周候选簇 27≥10，复核通过后由 2 提至 3（一次性有据放开，非默认放宽）。
+NEW_WEEKLY_QUOTA = 3
 # new 门槛成员数（与 clusters.MIN_CLUSTER_MEMBERS 对齐，弱簇只允许
 # merge/expansion 信息注入，不满足则 defer 继续积累）
 NEW_MIN_MEMBERS = 3

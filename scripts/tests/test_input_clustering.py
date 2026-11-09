@@ -703,7 +703,11 @@ class InputClusteringTests(TestSuite):
             "含 arXiv 条目的学术简报不应过滤")
 
     def _test_new_quota_caps_weekly_registrations(self):
-        """周配额：3 个达标簇仅 2 个 new，第 3 个 defer（08-16 泛滥根治）。"""
+        """周配额：quota+1 个达标簇仅 NEW_WEEKLY_QUOTA 个 new，超额 1 个 defer。
+
+        v7.3.76 前配额为 2（夹具固定 3 簇）；配额经 quota_review_1109 复核提至
+        3 后夹具改为 NEW_WEEKLY_QUOTA+1 簇，断言对任意配额值保持「超额必 defer」语义。
+        """
         from weekend_pipeline import input_jobs
 
         self._seed_lifecycle({
@@ -711,9 +715,11 @@ class InputClusteringTests(TestSuite):
                 "title": "twisted moiré high harmonic", "text": "moire HHG solids"},
         })
         clusters = []
-        # 三个主题均含 hhg（命中 setup 写入的方向词表），主题词互不重叠
+        # quota+1 个主题均含 hhg（命中 setup 写入的方向词表），主题词互不重叠
         # v6.10.37: 补体系词（solid/crystal/material）与 research_gap（新门槛）
-        for i, theme in enumerate(["squeezed hhg photon solid", "berry hhg curvature crystal", "floquet hhg engineering material"]):
+        themes = ["squeezed hhg photon solid", "berry hhg curvature crystal",
+                  "floquet hhg engineering material", "spin hhg magnetism lattice"]
+        for i, theme in enumerate(themes[: input_jobs.NEW_WEEKLY_QUOTA + 1]):
             clusters.append({
                 "cluster_id": f"cl_q{i}", "title": f"{theme} physics",
                 "keywords": theme.split() + [f"extra{i}"], "summary": f"{theme} summary",

@@ -1,5 +1,17 @@
 # 变更记录
 
+## v7.3.76 - 2026-11-09 quota_review_1109 复核通过：new 动作周配额 2→3（v7.3.22 裁决 3 到期执行）
+
+> `memory/config/quota-reviews.json` 中 `quota_review_1109` 于 2026-11-09 到期，按裁决 3「两项判据均满足才提，满足才改配置值，不满足维持 2」逐条核验后执行。
+
+- **判据核验（两项均满足）**：
+  - ① 当周候选簇 **27 ≥ 10**（`memory/weekend-input/clusters.json` 实数：11-06 批 21 簇 + 11-07/11-08 轮 6 簇；按 v7.3.57 更正口径以 `member_source_ids` 成员对象计）。
+  - ② 方向过滤（v7.3.22 裁决 1）已上线并生效：`clusters.py` `core_theme_members()` 在位（`test_cluster_paper_identity` 42/42 含降级分支用例）；生产侧 r124-r127 共 28 簇落盘 `cross_domain` 标记与 `direction_hit_ratio`，2 个 `new` 路由（11-06 berry 霍尔 / 11-08 CDW 序参量）均执行过滤闸、零故障；`supplementary_pool` 降级分支尚无生产触发案例（保险未触发，机制在效）。
+- **变更（`scripts/weekend_pipeline/input_jobs.py`）**：`NEW_WEEKLY_QUOTA = 2 → 3`，注释补记复核依据；不改 `NEW_MIN_MEMBERS`、路由门槛与其它任何调度/评分参数。
+- **测试夹具参数化（`scripts/tests/test_input_clustering.py`）**：`_test_new_quota_caps_weekly_registrations` 原固定 3 簇断言「2 new + 1 defer」，配额 3 后语义失效；改为 `NEW_WEEKLY_QUOTA+1` 簇、断言 `new == 配额 且 defer == 1`，对任意配额值保持「超额必 defer」语义。
+- **复核持久源**：`quota_review_1109` 状态 → `done`，`outcome`/证据写入条目（改持久源即自动退队，未手改 human-queue.json）。
+- **验证**：`test_human_queue_quota` 与 `test_input_clustering` 相关断言通过（见下）；`python3 -m unittest scripts.tests.test_version_monotonic` 守门通过。
+
 ## v7.3.75 - 2026-11-09 critic 超时假失败捞回：报告已完整落盘则按成功结算，不再整轮重跑
 
 > 巡检实例驱动：11-09 02:00 微调度器记录 `key-transient-quantum-phase-optical-20260726` 的 `r1-method_manual-critic` 失败，`elapsed=1501.27s`（1500s 墙钟上限）；但该报告 `critic-round-1-method_manual.md` 实际写入时间为 02:00:17，比失败判定早 16 秒，且 6114 字节、含完整 `## 评分` 块。判定口径把"agent 已交稿、只是进程未在墙钟内退出"误判为失败，触发 attempt 2/3 整轮重跑（约 25 分钟/次）。
