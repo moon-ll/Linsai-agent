@@ -539,6 +539,165 @@ def rewrite_references(mapping: Dict[str, str], dry_run: bool = False) -> Dict[s
 
 
 # ---------------------------------------------------------------------------
+# v7.3.77 methods 同命名空间确定性归并（零 LLM，--dedup-papers 的泛化）
+#
+# 2026-11-06 起巡检实证：wiki/methods 中「磁/自旋群对称性分析」家族沉淀了
+# 十余个近同名变体页（磁点群_/磁点群/磁群_/磁性群_/自旋空间群_磁性群 等
+# 组合命名，methods_settle 每轮按论文语境现起名）+ hash 命名散页
+# （m81064a58 等），同一方法家族的知识被切碎。既有两条去重通道对此均
+# 失明：detect_merge_pairs 要求 title 完全相等；论文双世代按 arxiv_id
+# 分组（methods 页无 id）。本节补齐两条通道：
+#   - detect_method_name_groups：按归一键自动聚组（强重复自动归并通道）
+#   - merge_name_family：显式家族清单合并通道（人工/ZCode 逐页实读内容
+#     后策展成员清单，机器零 LLM 执行：附录并置 + stub 重定向 +
+#     related/tags 边迁移 + 全库引用改写 + aliases 注册；幂等可重放）
+# ---------------------------------------------------------------------------
+
+ALIASES_PATH = PROJECT_ROOT / "knowledge" / "aliases.json"
+
+_PAREN_QUALIFIER_PAT = re.compile(r"（[^）]*）|\([^)]*\)")
+_NAME_SEP_PAT = re.compile(r"[\s_/\-—·、，,]+")
+
+
+def normalize_method_name(name: str) -> str:
+    """近同名归一键：剥离括号限定词与分隔符，拉丁字符转小写。
+
+    「磁点群/自旋群对称性分析」→「磁点群自旋群对称性分析」；
+    「磁性空间群对称性分析（拓扑量子化学框架）」→「磁性空间群对称性分析」。
+    语义近邻（磁群/磁性群/磁点群 等同义缩写）不在此归一——那类家族由
+    人工实读内容后走 merge_name_family 显式清单，机器不做语义猜测。
+    """
+    s = _PAREN_QUALIFIER_PAT.sub("", str(name))
+    s = _NAME_SEP_PAT.sub("", s)
+    return s.lower()
+
+
+def detect_method_name_groups(
+    namespace: str = "methods",
+    pages: Optional[List[Dict[str, Any]]] = None,
+) -> List[Dict[str, Any]]:
+    """按 title 归一键分组检测近同名重复页（仅存活性页面）。
+
+    Args:
+        pages: 可注入页面列表（{"path","title","merged_into"}），缺省扫描
+               指定命名空间。注入模式供自检/测试零 IO 使用。
+    Returns:
+        [{"name_key", "paths": [≥2 个存活页]}]，按 name_key 排序。
+    """
+    if pages is None:
+        from kb_wiki import list_wiki_pages
+        pages = [
+            {"path": p["path"],
+             "title": p.get("title") or Path(p["path"]).stem,
+             "merged_into": p.get("merged_into", "")}
+            for p in list_wiki_pages(namespace)
+        ]
+    groups: Dict[str, List[str]] = {}
+    for page in pages:
+        if page.get("merged_into"):
+            continue  # 已是 stub
+        key = normalize_method_name(page.get("title") or Path(page["path"]).stem)
+        if key:
+            groups.setdefault(key, []).append(page["path"])
+    return [
+        {"name_key": k, "paths": v} for k, v in sorted(groups.items()) if len(v) > 1
+    ]
+
+
+def _register_name_aliases(canonical: str, aliases: List[str]) -> int:
+    """aliases.json 注册（canonical title → [被并页 title…]），幂等。"""
+    import json
+
+    from common import save_json
+
+    data = {}
+    if ALIASES_PATH.exists():
+        try:
+            data = json.loads(ALIASES_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            data = {}
+    lst = data.get(canonical)
+    if isinstance(lst, str):
+        lst = [lst]
+    lst = list(lst or [])
+    added = 0
+    for a in aliases:
+        if a and a != canonical and a not in lst:
+            lst.append(a)
+            added += 1
+    if added or canonical not in data:
+        data[canonical] = lst
+        save_json(ALIASES_PATH, data)
+    return added
+
+
+def merge_name_family(
+    primary_path: str,
+    member_paths: List[str],
+    dry_run: bool = False,
+) -> Dict[str, Any]:
+    """把显式家族成员并入主页面（确定性附录并置，零 LLM）。
+
+    成员清单须由人工/ZCode 实读内容后策展（归一键无法可靠判定「磁群 vs
+    磁点群 vs 磁空间群」这类语义近邻，机器不猜）。返回结构与
+    merge_paper_generations 对齐，便于 CLI 摘要展示与留痕对账。
+    """
+    from kb_wiki import get_wiki_page
+
+    _ensure_wired()
+    done, failed, title_map = [], [], {}
+    pri_page = get_wiki_page(primary_path)
+    if not pri_page:
+        return {"success": False, "error": "主页面读取失败: %s" % primary_path}
+    pri_title = (pri_page.get("frontmatter") or {}).get("title") or Path(primary_path).stem
+
+    for p in member_paths:
+        if p == primary_path:
+            continue
+        try:
+            page = get_wiki_page(p)
+            if not page:
+                failed.append({"pair": [primary_path, p], "error": "页面读取失败"})
+                continue
+            oth_fm = page.get("frontmatter") or {}
+            if oth_fm.get("merged_into"):
+                done.append({"primary": primary_path, "merged": p,
+                             "mode": "skipped-stub"})  # 幂等：已并过跳过
+                continue
+            oth_title = oth_fm.get("title") or Path(p).stem
+            r = merge_pair(primary_path, p, dry_run=dry_run, use_llm=False)
+            if r.get("success"):
+                done.append({"primary": primary_path, "merged": p,
+                             "mode": r.get("mode")})
+                if oth_title != pri_title:
+                    title_map[oth_title] = pri_title
+            else:
+                failed.append({"pair": [primary_path, p], "error": r.get("error")})
+        except Exception as e:
+            failed.append({"pair": [primary_path, p], "error": str(e)})
+
+    refs_result = {"pages_changed": 0}
+    aliases_added = 0
+    if title_map and not dry_run:
+        refs_result = rewrite_references(title_map)
+        aliases_added = _register_name_aliases(pri_title, list(title_map.keys()))
+
+    return {
+        "success": True,
+        "primary": primary_path,
+        "members": len([p for p in member_paths if p != primary_path]),
+        "merged": len(done),
+        "failed": len(failed),
+        "refs_rewritten": refs_result.get("pages_changed", 0),
+        "aliases_added": aliases_added,
+        "title_map": title_map,
+        "detail": done,
+        "errors": failed,
+        "dry_run": dry_run,
+    }
+
+
+# ---------------------------------------------------------------------------
 # 自检（零 LLM、零写入）
 # ---------------------------------------------------------------------------
 
@@ -610,6 +769,32 @@ def _self_check() -> bool:
     else:
         print("✗ 双世代分组异常: %s" % ids); ok = False
 
+    # 7) v7.3.77：近同名归一键（分隔符/括号限定词剥离，组合方法页不误并）
+    if (normalize_method_name("磁点群/自旋群对称性分析")
+            == normalize_method_name("磁点群自旋群对称性分析")
+            and normalize_method_name("磁性空间群对称性分析（拓扑量子化学框架）")
+            == normalize_method_name("磁性空间群对称性分析")
+            and normalize_method_name("磁空间群对称性分析与线性自旋波建模")
+            != normalize_method_name("磁空间群对称性分析")):
+        print("✓ 近同名归一键：变体同键，MSG+LSWT 组合方法页不被误并")
+    else:
+        print("✗ 近同名归一键异常"); ok = False
+
+    # 8) v7.3.77：归一键分组检测（stub 排除、单页不成组）
+    fake_ns = [
+        {"path": "wiki/methods/a.md", "title": "磁点群/自旋群对称性分析", "merged_into": ""},
+        {"path": "wiki/methods/b.md", "title": "磁点群自旋群对称性分析", "merged_into": ""},
+        {"path": "wiki/methods/c.md", "title": "自旋空间群对称性分析",
+         "merged_into": "wiki/methods/b.md"},
+        {"path": "wiki/methods/d.md", "title": "磁点群对称性选择定则分析", "merged_into": ""},
+    ]
+    gs = detect_method_name_groups(pages=fake_ns)
+    if (len(gs) == 1
+            and sorted(gs[0]["paths"]) == ["wiki/methods/a.md", "wiki/methods/b.md"]):
+        print("✓ 归一键分组：变体聚组，stub 排除，单页不成组")
+    else:
+        print("✗ 归一键分组异常: %s" % gs); ok = False
+
     print("自检结果: %s" % ("通过" if ok else "失败"))
     return ok
 
@@ -621,6 +806,13 @@ def main() -> None:
     ap.add_argument("--self-check", action="store_true", help="模块自检")
     ap.add_argument("--dedup-papers", action="store_true",
                     help="论文页双世代去重（确定性附录并置，零 LLM）")
+    ap.add_argument("--dedup-methods", action="store_true",
+                    help="按 title 归一键自动归并近同名页（零 LLM，强重复通道）")
+    ap.add_argument("--namespace", default="methods",
+                    help="归一键自动通道扫描的命名空间（默认 methods）")
+    ap.add_argument("--families", metavar="JSON",
+                    help='显式家族清单 {"primary": 路径, "members": [路径…]}，'
+                         "策展成员零 LLM 归并（语义近邻通道）")
     ap.add_argument("--max-groups", type=int, default=None,
                     help="双世代去重本次最多处理组数")
     ap.add_argument("--rewrite-refs", metavar="MAPPING_JSON",
@@ -652,6 +844,43 @@ def main() -> None:
             print("  … 其余 %d 对省略" % (len(result["detail"]) - 20))
         for e in result["errors"][:10]:
             print("  ✗ %s | %s" % (e["pair"], e["error"]))
+        return
+    if args.dedup_methods or args.families:
+        import json
+        results = []
+        if args.families:
+            fam = json.loads(Path(args.families).read_text(encoding="utf-8"))
+            results.append(merge_name_family(
+                fam["primary"], fam["members"], dry_run=args.dry_run))
+        else:
+            from kb_wiki import get_wiki_page
+            for g in detect_method_name_groups(args.namespace):
+                primary = pick_primary(g["paths"], get_wiki_page)
+                results.append(merge_name_family(
+                    primary, [p for p in g["paths"] if p != primary],
+                    dry_run=args.dry_run))
+        if not args.dry_run and results:
+            log_path = _MERGE_LOG_DIR / ("dedup-methods-%s.json" % now_utc()[:10])
+            _MERGE_LOG_DIR.mkdir(parents=True, exist_ok=True)
+            slim = [{k: v for k, v in r.items() if k != "title_map"} for r in results]
+            log_path.write_text(
+                json.dumps(slim, ensure_ascii=False, indent=2), encoding="utf-8")
+            print("明细留痕: %s" % log_path)
+        for r in results:
+            skipped = sum(1 for d in r.get("detail", []) if d.get("mode") == "skipped-stub")
+            print("%s 主页 %s | 成员 %d | 本次处理 %d（其中 stub 跳过 %d）失败 %d | "
+                  "引用改写 %d 页 | aliases +%d%s"
+                  % ("◐" if r.get("dry_run") else "✓", r.get("primary"),
+                     r.get("members", 0), r.get("merged", 0), skipped,
+                     r.get("failed", 0), r.get("refs_rewritten", 0),
+                     r.get("aliases_added", 0),
+                     "（dry-run）" if r.get("dry_run") else ""))
+            for d in r.get("detail", []):
+                print("  · %s ← %s [%s]" % (d["primary"], d["merged"], d.get("mode")))
+            for e in r.get("errors", []):
+                print("  ✗ %s | %s" % (e["pair"], e["error"]))
+        if not results:
+            print("○ 归一键自动通道：无近同名重复组")
         return
     if args.rewrite_refs:
         import json

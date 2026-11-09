@@ -1,5 +1,21 @@
 # 变更记录
 
+## v7.3.77 - 2026-11-09 kb_merger methods 同命名空间确定性归并（决策包 C1）+ 等人队列 7 项处置
+
+> 决策包 C1 用户裁决落地：methods 命名空间「磁/自旋群对称性分析」家族 15+ 近同名变体页 + methods_settle 散产 hash 页，同一方法家族知识被切碎；既有两通道对此失明（detect_merge_pairs 要求 title 全等；论文双世代按 arxiv_id，methods 页无 id）。同会话按用户「完成剩余内容」委托处置等人队列 4 激活 + 3 大纲复核与 A2/B1/C2/C3 决策落账（详见 memory/goals/2026-11-09-决策包.md F 节）。
+
+- **新增（`scripts/kb_merger.py`）**：
+  - `normalize_method_name` 归一键（剥括号限定词/分隔符，拉丁转小写）——「磁点群/自旋群对称性分析」≡「磁点群自旋群对称性分析」；语义近邻（磁群/磁性群/磁点群）不做机器猜测，留显式通道。
+  - `detect_method_name_groups` 按归一键自动聚组（强重复通道，stub 排除、注入式零 IO）。
+  - `merge_name_family` 显式家族策展合并（语义近邻通道，成员清单由人工/ZCode 逐页实读后策展）：零 LLM 附录并置 + stub 重定向 + related/tags 边迁移 + `rewrite_references` 全库引用改写 + `aliases.json` 注册；已 stub 成员自动跳过，幂等可重放。
+  - CLI：`--dedup-methods`（自动通道）/ `--namespace` / `--families JSON`（策展通道），非 dry-run 明细留痕 `memory/weekend-reflection/dedup-methods-<date>.json`。
+- **生产执行**：家族 14 页（磁点群_自旋群/磁点群_对称性/磁点群对称性/磁性点群输运张量/磁群_自旋群/磁性群_自旋群/磁性空间群/磁空间群_晶体/meaf8ebec/m21c30a79/自旋空间群_磁性群/自旋群_磁空间群/m81064a58/m353a06b3）并入主页面 `wiki/methods/磁点群自旋群对称性分析.md`（附录 14 节，47.8K），引用改写 14 页、aliases +13；重放 14/14 skipped-stub、引用改写 0。**逐页实读后主动排除**：`磁空间群对称性分析与线性自旋波建模`（MSG+LSWT 组合方法卡）与 `moke.md`（TR-MOKE，无真重复）。策展清单与理由：`memory/methods-family-merge-20261109.json`。
+- **索引/图谱**：`kb_auto_sync` 重建——3332 节点 / 25930 边，merged_into stub 965 页不占节点，别名归一 582 条。
+- **等人队列（决策包 E）**：4 立项激活（berry-berry/floquet/tmd-bic/t-tise2）逐包实读后 `transition→optimizing` + `activation_decision` 落账（floquet「研究范式未识别」实读定案理论主导判据设计型；t-tise2 实验导向机时依赖按 D1 记方案层资源论证约束）；3 大纲复核（key-transient/bsv/vortex）逐份实读无方向性异议，`outline_confirmed` + 逐课题注记落账。决策：A=A2 零成本等待（充值窗口留用户）、B=B1 维持有条件执行、C2=不置换、C3=不回退。
+- **新增测试（`scripts/tests/test_kb_merger_methods.py`）**：27 断言——归一键等价/区分（MSG+LSWT 不误并）、聚组检测（stub 排除/单页不成组）、字典桩 kb_wiki 全链合并（附录/边迁移/引用改写/aliases 注册）、幂等重放零二次附录、dry-run 零写入。
+- **遗留挂账**：methods_settle 生成 hash/slug 命名页的源头治理（生成端改名属管线行为变更，待裁决另行立项）。
+- **验证**：`kb_merger --self-check` 8/8；新套件 27/27；全量 `self_test --module` 全绿（见下）；`python3 -m unittest scripts.tests.test_version_monotonic` 守门通过。
+
 ## v7.3.76 - 2026-11-09 quota_review_1109 复核通过：new 动作周配额 2→3（v7.3.22 裁决 3 到期执行）
 
 > `memory/config/quota-reviews.json` 中 `quota_review_1109` 于 2026-11-09 到期，按裁决 3「两项判据均满足才提，满足才改配置值，不满足维持 2」逐条核验后执行。
