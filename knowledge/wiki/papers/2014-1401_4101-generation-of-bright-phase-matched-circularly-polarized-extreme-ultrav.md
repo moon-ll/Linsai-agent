@@ -2,7 +2,7 @@
 title: "2014-1401_4101-generation-of-bright-phase-matched-circularly-polarized-extreme-ultrav"
 type: "papers"
 created: "2026-09-20T10:54:48Z"
-updated: "2026-11-04T21:10:22Z"
+updated: "2026-11-09T00:26:11Z"
 tags: []
 related: ["三步模型", "孤立阿秒脉冲", "强场电离", "强场超快", "相位匹配"]
 source_raw: "2014-1401.4101-generation-of-bright-phase-matched-circularly-polarized-extreme-ultrav.md"
@@ -12,8 +12,8 @@ auto_grown: true
 review_status: "pending"
 aliases: ["Nat.Photonics"]
 digest_level: "abstract"
-used_by_proposals: ["general-chiral-hhg-20261101"]
-proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
+used_by_proposals: ["general-chiral-hhg-20261101", "key-transient-quantum-phase-optical-20260726"]
+proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review'], 'key-transient-quantum-phase-optical-20260726': ['adversarial-review']}"
 ---
 
 • ---

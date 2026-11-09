@@ -2,7 +2,7 @@
 title: "亚毫米气体约束下高次谐波产生工程化——挑战少周期对截止能量扩展的必要性"
 type: "papers"
 created: "2026-10-14T04:56:19Z"
-updated: "2026-10-31T11:46:39Z"
+updated: "2026-11-08T22:37:45Z"
 tags: ["HHG", "气体约束", "截止能量", "少周期", "强场超快", "deepxiv"]
 related: ["general-ssh-weyl-20260920", "亚毫米尺度", "少周期驱动", "强场超快", "气体介质工程", "相位匹配", "高次谐波产生", "高次谐波截止能量扩展"]
 source_raw: "2025-2510.09496-engineering-high-order-harmonic-generation-through-gas-confi.md"
@@ -11,6 +11,8 @@ confidence: 0.65
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-chiral-hhg-20261101"]
+proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
 ---
 
 # 亚毫米气体约束下高次谐波产生工程化

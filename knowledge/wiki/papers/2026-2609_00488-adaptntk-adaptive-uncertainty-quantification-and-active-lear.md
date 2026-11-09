@@ -2,7 +2,7 @@
 title: "AdaptNTK：用于神经网络势的自适应不确定性量化与主动学习"
 type: "papers"
 created: "2026-11-06T10:51:05Z"
-updated: "2026-11-06T10:54:33Z"
+updated: "2026-11-08T21:10:11Z"
 tags: ["论文精读", "神经网络势", "不确定性量化", "主动学习", "NTK"]
 related: ["代理模型", "强场超快", "强场超快光学", "瞬态量子相干", "自适应采样"]
 source_raw: "2026-2609.00488-adaptntk-adaptive-uncertainty-quantification-and-active-lear.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["key-transient-quantum-phase-optical-20260726"]
+proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review']}"
 ---
 
 # AdaptNTK：用于神经网络势的自适应不确定性量化与主动学习
@@ -23,15 +25,6 @@ review_status: "pending"
 
 对强场和瞬态量子相干问题而言
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[代理模型]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[瞬态量子相干]]
-- [[自适应采样]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -48,3 +41,13 @@ review_status: "pending"
 **适用边界**：摘要级来源且阅读笔记正文截断（正文在「对强场和瞬态量子相干问题而言」处中断，页面仅 34 行）——具体算法细节、性能对比、强场场景验证均超出页面可见内容，卡按截断前现有内容写；NTK 路线的线性化近似的适用边界、与集成/贝叶斯方法的系统对比未核验。
 **代表作**：AdaptNTK: Adaptive Uncertainty Quantification and Active Learning for Neural Network Potentials, arXiv:2609.00488 (2026)
 *方法卡回补 2026-11-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[代理模型]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[瞬态量子相干]]
+- [[自适应采样]]
+<!-- /linsai-wikilinks -->

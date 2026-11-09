@@ -2,7 +2,7 @@
 title: "2021-2103_16228-self-probing-of-molecules-with-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T16:23:51Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-09T00:26:15Z"
 tags: []
 related: ["Berry", "Corkum", "Lewenstein", "Lewenstein模型", "Long", "TDSE", "三步模型", "强场电离", "强场超快", "强场超快光学", "强场驱动", "截止定律", "相位匹配", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2103.16228-self-probing-of-molecules-with-high-harmonic-generation.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["key-transient-quantum-phase-optical-20260726"]
+proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review']}"
 ---
 
 # 自探测分子高次谐波产生：自洽电子探针的物理与机遇
