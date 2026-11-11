@@ -170,7 +170,10 @@ class LlmRouterThinkOnlyTests(TestSuite):
 
         self.assert_eq(text, "降级后的正常正文", "think-only provider 应被跳过，返回下一个 provider 的正文")
         self.assert_eq(provider_name, "p-ok", "实际使用的 provider 应为 p-ok")
-        self.assert_eq(p1.failure_count, 1, "think-only provider 应记 1 次失败")
+        # v7.3.81: 首次 think-only 就地升预算重试一次（打桩恒返 think-only，
+        # 升预算后仍空）→ 切下一 provider；p1 共调 2 次、failure_count=2
+        self.assert_eq(p1.failure_count, 2,
+                       "think-only provider 应记 2 次失败（首次 + 升预算重试仍空）")
 
         # ── 4. 计量账本：失败 provider 记 success=False ───────
         failed_rec = [r for r in records
@@ -217,10 +220,12 @@ class LlmRouterThinkOnlyTests(TestSuite):
 
         self.assert_true(all_raised, "全部 provider think-only 时应整体失败而非返回空串")
 
-        # ── 7.（v7.2.55）think-only 不在同 provider 上重试 ────
-        # retry=1 时旧实现会对 think-only provider 调 2 次（同 prompt 同
-        # 预算必然重演，纯空烧 token）；新实现对 ThinkOnlyResponseError
-        # 直接 break 切下一 provider，单 provider 恰好 1 次调用。
+        # ── 7.（v7.3.81 修订）think-only 首次就地升预算重试一次 ────
+        # v7.2.55 语义（同预算直接 break）已被 v7.3.81 修订：账本全库
+        # 214 次回溯证明 think-only 全部是预算型（completion_tokens 恰
+        # 为 4096），首次失败就地升 max_tokens 重试一次（不消耗 retry
+        # 额度）；打桩恒返 think-only 时升预算重试仍空 → break 切下一
+        # provider。think provider 恰好 2 次调用（首次 + 升预算重试）。
         call_counts = {"think": 0, "ok": 0}
 
         def _fake_urlopen_count(req, timeout=None, context=None):
@@ -246,9 +251,10 @@ class LlmRouterThinkOnlyTests(TestSuite):
         finally:
             llm_router.urllib.request.urlopen = orig_urlopen
 
-        self.assert_eq(text3, "计数正常正文", "v7.2.55 场景下降级应成功")
-        self.assert_eq(call_counts["think"], 1,
-                       "think-only provider 应只被调 1 次（不重试），"
+        self.assert_eq(text3, "计数正常正文", "v7.3.81 场景下降级应成功")
+        self.assert_eq(call_counts["think"], 2,
+                       "think-only provider 应恰被调 2 次（首次 + 升预算重试，"
+                       "不消耗 retry 额度），"
                        f"实际 {call_counts['think']} 次")
         self.assert_eq(call_counts["ok"], 1,
                        f"成功 provider 应只被调 1 次，实际 {call_counts['ok']} 次")
@@ -266,6 +272,55 @@ class LlmRouterThinkOnlyTests(TestSuite):
 
         self.assert_eq(carried.get("completion_tokens"), 4096,
                        "专用异常应携带本次实际消耗的 usage（token 可见）")
+
+        # ── 9.（v7.3.81）升预算救活：同 provider 返回正文，不降级 ──
+        # 打桩按请求 payload 里的 max_tokens 区分行为：默认 4096 时返
+        # think-only（模拟思考 token 打满预算），升到 16384 后返正常正文
+        # （思考有了空间、正文放得下）。断言：c-think 自身救活成功，
+        # 降级候选 c-ok 零调用；第二次请求的 max_tokens 确为 16384。
+        rescue_counts = {"think": 0, "ok": 0}
+        bumped_tokens_seen = []
+
+        def _fake_urlopen_rescue(req, timeout=None, context=None):
+            if "/v1-ok" in getattr(req, "full_url", ""):
+                rescue_counts["ok"] += 1
+                content = "不应走到降级"
+            else:
+                rescue_counts["think"] += 1
+                payload = json.loads(req.data.decode("utf-8"))
+                bumped_tokens_seen.append(payload.get("max_tokens"))
+                if (payload.get("max_tokens") or 0) > 4096:
+                    content = "升预算后的正常正文"
+                else:
+                    content = THINK_ONLY
+            body = json.dumps({
+                "choices": [{"message": {"content": content}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 32},
+            }).encode("utf-8")
+            return _FakeResp(body)
+
+        r1 = _make_api_provider("c-think", "http://127.0.0.1:9/v1-think", priority=1)
+        r2 = _make_api_provider("c-ok", "http://127.0.0.1:9/v1-ok", priority=2)
+        router4 = _make_router([r1, r2], retry=1)
+        llm_router.urllib.request.urlopen = _fake_urlopen_rescue
+        try:
+            text4, _u4, used4 = router4.call_llm(
+                "sys", [{"role": "user", "content": "u"}], timeout=5)
+        finally:
+            llm_router.urllib.request.urlopen = orig_urlopen
+
+        self.assert_eq(text4, "升预算后的正常正文",
+                       "升预算重试应救活同 provider，返回其正文")
+        self.assert_eq(used4, "c-think",
+                       "救活后不应降级到下一 provider")
+        self.assert_eq(rescue_counts["ok"], 0,
+                       f"降级候选应零调用，实际 {rescue_counts['ok']} 次")
+        self.assert_eq(rescue_counts["think"], 2,
+                       "think provider 应恰被调 2 次（首次 4096 + 升预算重试），"
+                       f"实际 {rescue_counts['think']} 次")
+        self.assert_eq(bumped_tokens_seen[-1], 16384,
+                       f"升预算重试的 max_tokens 应为 16384 起步，"
+                       f"实际 {bumped_tokens_seen[-1]}")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,14 @@
 # 变更记录
 
+## v7.3.81 - 2026-11-12 token 浪费对策第二批：think-only 就地升预算重试 + literature_service 超时按 p99 锚定
+
+> 背景：v7.3.80 token 分析的剩余两项对策（② think-only 就地重试、③ researcher 超时阈值匹配）。落地前账本回溯获得关键修正证据：全库 214 次 llm_router think-only 失败的 completion_tokens **全部恰为 4096**——机制是推理模型思考 token 计入 max_tokens 预算、默认 4096 被思考打满致正文为空，属**预算型**而非 prompt 过长型，故「截短 prompt 重试」不对证，正确杠杆是**升预算**。
+
+- **think-only 就地升预算重试**（`llm_router.py` 模式 B）：首次 `ThinkOnlyResponseError` 时同 provider 以 `max(max(16384, 当前值×4), 上限 32768)` 重试一次（新常量 `THINK_ONLY_RETRY_MAX_TOKENS/CAP`），**不消耗 retry 额度**（for→while 改造）；升预算打破 v7.2.55「同预算必然重演」的确定性前提，救活即省去整链 fallback 重复全价 prompt；升预算后仍空才切下一 provider。失败记账带「升预算重试」标记保持可观测。模式 A（强制指定）不拦——显式点名不剥夺尝试权。
+- **literature_service 超时按 p99 锚定**：`_dispatch_researcher` 与 `deep_read` 两处 hermes 调用 300→480s。账本证据：researcher 全库成功分布 p99=441s/max=633s，300 只盖到 p90=232s，超时耗时直方图中 74 次恰卡 300s 档（可自然完成的近失杀）；对齐 executor v7.3.45 梯度化思路（360/420/660 已按 p90/p99 锚定，不在本次范围）。两处降级 LLM 直调仍 300 不变（单次调用与 agent loop 不同量级）。
+- **预期收益**：think-only 高发场景（governance 4 次 91k、kb_distill 7 次 35k、无标签直调 32 次 278k 白烧）在源头获一次救活机会；literature 检索/深读 300s 档近失超时（74 次）消除，每次省整轮 agent loop 已烧 token。
+- **测试**：`test_llm_router_think_only` 15→**20 断言**全绿——case 3/7 按 v7.3.81 语义更新（升预算重试仍空时 think provider 恰 2 次调用）、新增 case 9 升预算救活正向场景（同 provider 返回正文、降级候选零调用、二次请求 max_tokens=16384 断言）；429_no_retry 10/10、chain_order 12/12、nul_sanitize 7/7、max_tokens 4/4、input_clustering 165/165；全量 `--module` 回归见提交前记录。
+
 ## v7.3.80 - 2026-11-11 降级链治理三件套：多偏好提前修复 + kimi 摘出 panel 链 + M3 大 prompt think-only 守卫
 
 > 背景：token 消耗分析（近 7 天账本 6.03M tokens）发现失败重试白烧 1.28M（21%）——panel 每轮固定走「kimi 超时×2 → minimax think-only 白烧 ~30k → 降级再付一遍全价 prompt」链路，root cause 三处叠加。

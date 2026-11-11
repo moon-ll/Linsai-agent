@@ -218,6 +218,14 @@ TASK_PROVIDER_EXCLUDE: Dict[str, Tuple[str, ...]] = {
 THINK_ONLY_PRONE_PROVIDERS = ("minimax",)
 THINK_ONLY_PRONE_MIN_CHARS = 40000
 
+# v7.3.81: think-only 就地升预算重试——首次 think-only 后同 provider 以
+# 抬高后的 max_tokens 重试一次（不消耗 retry 额度）。全库证据：214 次
+# think-only 失败的 completion_tokens 全部恰为 4096（默认预算被思考
+# token 打满、正文为空）。升到 16384 起步（或当前值 ×4 取大者），给
+# 思考留出正文空间；上限 32768 防预算失控。
+THINK_ONLY_RETRY_MAX_TOKENS = 16384
+THINK_ONLY_RETRY_MAX_CAP = 32768
+
 
 def _record_llm_call(
     name: str,
@@ -783,16 +791,24 @@ class LLMRouter:
                                  success=False,
                                  error="skip: 大 prompt 防 think-only")
                 continue
-            for attempt in range(retry + 1):
+            # v7.3.81: for→while 改造——think-only 升预算重试不消耗 attempt
+            # 额度（预算变化打破了 v7.2.55「同预算必然重演」的前提，值得
+            # 一次就地机会，免得整链 fallback 重复全价 prompt）。
+            attempt = 0
+            effective_max_tokens = TASK_MAX_TOKENS.get(prefer or "")
+            think_only_bumped = False
+            while attempt < retry + 1:
                 try:
                     # v6.10.10: auto 分支补传任务级 max_tokens——v6.10.9 的
                     # TASK_MAX_TOKENS 放宽只接到了模式 A（强制指定）分支，
                     # 模式 B 漏传导致 weekend_input 的 16384 未生效，长摘要
                     # 在默认 4096 下照旧截断（实测 09-13 17:13 仍 5 次
                     # "疑似截断"，输出 800-1600 字符即断）。
+                    # v7.3.81: max_tokens 改经 effective_max_tokens——
+                    # think-only 升预算重试时就地抬高。
                     result, usage = provider.call(
                         system_prompt, messages, timeout,
-                        max_tokens=TASK_MAX_TOKENS.get(prefer or ""))
+                        max_tokens=effective_max_tokens)
                     provider.failure_count = 0
                     self._last_used = provider.name
                     if _log:
@@ -819,6 +835,7 @@ class LLMRouter:
                             _log.error(f"Provider {provider.name} HTTP {e.code}")
                     _record_llm_call(provider.name, prefer=prefer or "",
                                      success=False, error=last_error)
+                    attempt += 1  # v7.3.81: while 改造后需手动推进
                 except subprocess.TimeoutExpired:
                     provider.failure_count += 1
                     last_error = f"⚠ {provider.name} 超时，尝试下一个…"
@@ -853,12 +870,38 @@ class LLMRouter:
                     # 把单次调用放大为 N×(retry+1) 次空烧 token；直接切换
                     # 下一 provider（不同模型可能非推理型）。usage 随失败
                     # 记账入账本，token 消耗可见。
+                    # v7.3.81: 修订——账本全库 214 次回溯证明 think-only
+                    # 全部是预算型（completion_tokens 恰为 4096 默认上限，
+                    # 思考 token 计入预算打满、正文为空）。首次 think-only
+                    # 就地升 max_tokens 重试一次（不消耗 retry 额度）：预算
+                    # 变化打破确定性重演，思考有了空间即可能产出正文，省去
+                    # 整链 fallback 重复全价 prompt；升预算后仍空才认定
+                    # 非预算问题，切下一 provider。
                     if isinstance(e, ThinkOnlyResponseError):
-                        last_error = f"✗ {provider.name}: think-only（跳过重试切下一 provider）"
+                        if not think_only_bumped:
+                            think_only_bumped = True
+                            effective_max_tokens = min(
+                                max(THINK_ONLY_RETRY_MAX_TOKENS,
+                                    (effective_max_tokens or 4096) * 4),
+                                THINK_ONLY_RETRY_MAX_CAP)
+                            last_error = (
+                                f"⚠ {provider.name} think-only（生成预算耗尽），"
+                                f"就地升 max_tokens={effective_max_tokens} 重试")
+                            if _log:
+                                _log.warning(last_error)
+                            print(last_error, file=sys.stderr)
+                            _record_llm_call(
+                                provider.name, prefer=prefer or "",
+                                success=False, usage=e.usage,
+                                error=f"think-only: {e}（升预算重试）")
+                            continue
+                        last_error = (
+                            f"✗ {provider.name}: think-only（升预算重试仍空，"
+                            f"切下一 provider）")
                         if _log:
                             _log.warning(
-                                f"Provider {provider.name} think-only 响应，"
-                                f"跳过同 provider 重试")
+                                f"Provider {provider.name} 升预算重试仍 "
+                                f"think-only，切下一 provider")
                         print(last_error, file=sys.stderr)
                         _record_llm_call(
                             provider.name, prefer=prefer or "",
@@ -870,6 +913,7 @@ class LLMRouter:
                         _log.error(f"Provider {provider.name} 错误: {e}")
                     _record_llm_call(provider.name, prefer=prefer or "",
                                      success=False, error=last_error)
+                    attempt += 1  # v7.3.81: while 改造后需手动推进
 
         if _log:
             _log.error(f"所有 Provider 均失败。最后错误: {last_error}")

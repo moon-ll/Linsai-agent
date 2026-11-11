@@ -890,9 +890,13 @@ class LiteratureService:
         results: List[Dict[str, Any]] = []
 
         # 方案 A：通过 hermes CLI oneshot 模式（与简报工作流一致）
+        # v7.3.81: 超时 300→480——researcher 全库成功分布 p99=441s、
+        # max=633s，300 只盖到 p90=232s（账本 74 次超时恰卡在 300s 档，
+        # 属可自然完成的近失杀）；对齐 executor v7.3.45 梯度化思路按
+        # p99 锚定，联网检索 agent loop（多步 web_search）需要余量。
         try:
             from hermes_memory import _run_hermes_agent
-            agent_result = _run_hermes_agent("researcher", prompt, timeout=300)
+            agent_result = _run_hermes_agent("researcher", prompt, timeout=480)
             if agent_result.get("success"):
                 text = agent_result.get("output", "")
                 results = self._parse_researcher_output(text)
@@ -1484,7 +1488,10 @@ class LiteratureService:
         )
         try:
             from hermes_memory import _run_hermes_agent
-            agent_result = _run_hermes_agent("researcher", prompt, timeout=300)
+            # v7.3.81: 超时 300→480（同 _dispatch_researcher：深读五维
+            # 长结构化输出 + 联网检索，300s 档为近失杀，按成功 p99=441s
+            # 锚定；降级 LLM 直调仍 300 不变——单次调用与 agent loop 不同量级）
+            agent_result = _run_hermes_agent("researcher", prompt, timeout=480)
             if agent_result.get("success"):
                 return agent_result.get("output", f"# Paper: {arxiv_id}\n\n> 阅读完成，但未返回内容\n")
         except Exception as e:
