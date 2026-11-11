@@ -2,7 +2,7 @@
 title: "2026-2603_11483-optically-driven-orbital-hall-transport-in-floquet-odd-parit"
 type: "papers"
 created: "2026-09-26T23:01:25Z"
-updated: "2026-10-31T11:49:17Z"
+updated: "2026-11-11T04:11:07Z"
 tags: []
 related: ["Berry", "Berry 曲率", "arpes", "交变磁体", "光致拓扑相变", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何"]
 source_raw: "2026-2603.11483-optically-driven-orbital-hall-transport-in-floquet-odd-parit.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-floquet-20261107"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ---
 
 • # 光驱动 Floquet 奇宇称共线交变磁体中的轨道霍尔输运与高陈数量子反常霍尔效应

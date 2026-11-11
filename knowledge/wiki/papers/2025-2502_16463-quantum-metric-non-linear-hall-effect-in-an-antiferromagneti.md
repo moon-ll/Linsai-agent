@@ -2,7 +2,7 @@
 title: "量子度规非线性霍尔效应：反铁磁拓扑绝缘体 EuSn2As2 薄膜的理论预言"
 type: "papers"
 created: "2026-10-15T10:50:36Z"
-updated: "2026-10-31T11:44:29Z"
+updated: "2026-11-10T15:17:59Z"
 tags: ["量子度规", "非线性霍尔效应", "反铁磁拓扑绝缘体", "EuSn2As2", "表面Dirac态", "强场超快", "量子几何"]
 related: ["Floquet工程", "antiferromagnetic spintronics", "general-quantum-geometry-inversion-20260726", "nonlinear Hall effect", "quantum metric", "quantum metric dipole", "shift current", "二次谐波产生", "强场超快", "强场超快光学", "拓扑绝缘体", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2502.16463-quantum-metric-non-linear-hall-effect-in-an-antiferromagneti.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-berry-berry-20261107"]
+proposals_citations: "{'general-berry-berry-20261107': ['adversarial-review']}"
 ---
 
 # 量子度规非线性霍尔效应：反铁磁拓扑绝缘体 EuSn2As2 薄膜的理论预言

@@ -2,7 +2,7 @@
 title: "倾斜Weyl半金属中的高次谐波产生"
 type: "papers"
 created: "2026-10-14T04:59:52Z"
-updated: "2026-10-31T11:40:55Z"
+updated: "2026-11-09T19:52:49Z"
 tags: ["HHG", "Weyl半金属", "TDDFT", "拓扑材料", "强场超快"]
 related: ["Berry", "Berry 曲率", "DC电流响应", "DFT计算", "TDDFT", "Weyl semimetal", "Weyl半金属", "type-II Weyl半金属", "偶次谐波", "半导体Bloch方程", "双曲电子袋", "圆偏振选择性", "强场超快", "强场超快光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2205.06616-high-order-harmonic-generations-in-tilted-weyl-semimetals.md"
@@ -11,6 +11,8 @@ confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-ssh-weyl-20260920"]
+proposals_citations: "{'general-ssh-weyl-20260920': ['adversarial-review']}"
 ---
 
 # 倾斜Weyl半金属中的高次谐波产生

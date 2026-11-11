@@ -2,7 +2,7 @@
 title: "2022-2208_10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p"
 type: "papers"
 created: "2026-08-29T10:52:06Z"
-updated: "2026-10-31T11:41:00Z"
+updated: "2026-11-11T12:54:07Z"
 tags: []
 related: ["Wang", "交变磁体", "固体高次谐波", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2022-2208.10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-vortex-oam-hhg-20261101"]
+proposals_citations: "{'general-vortex-oam-hhg-20261101': ['adversarial-review']}"
 ---
 
 # Transition from multiphoton to tunneling ionization in the process of high harmonic generation in solids

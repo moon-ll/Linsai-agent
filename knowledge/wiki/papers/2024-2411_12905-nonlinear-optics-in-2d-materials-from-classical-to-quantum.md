@@ -2,7 +2,7 @@
 title: "2024-2411_12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum"
 type: "papers"
 created: "2026-09-26T21:15:51Z"
-updated: "2026-10-25T18:59:11Z"
+updated: "2026-11-09T18:27:14Z"
 tags: []
 related: ["强场超快", "强场驱动", "相位匹配", "谷极化", "贝里联络", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2024-2411.12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum.md"
@@ -12,6 +12,7 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-tmd-bic-mie-anapole-20261107"]
 ---
 
 • # 二维材料中的非线性光学：从经典到量子

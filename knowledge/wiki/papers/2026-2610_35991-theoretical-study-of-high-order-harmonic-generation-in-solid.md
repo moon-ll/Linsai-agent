@@ -2,15 +2,15 @@
 title: "2026-2610.35991-theoretical-study-of-high-order-harmonic-generation-in-solid"
 type: "papers"
 created: "2026-11-01T20:05:12Z"
-updated: "2026-11-08T19:12:56Z"
+updated: "2026-11-09T23:33:12Z"
 tags: []
 related: ["三维晶体结构", "半经典轨迹", "参数扫描", "受激电子回复", "受激电子运动", "含时量子动力学", "周期性晶格势", "回复过程", "固体", "固体高次谐波", "固体高次谐波产生", "固体高次谐波理论", "声子耦合", "复杂缺陷", "多体相干性", "带内与带间贡献", "带内贡献", "带间极化", "带间贡献", "强激光场", "晶体", "晶体周期性势场", "晶体能带结构", "有限温度效应", "气体原子", "气体回复模型", "气体高次谐波产生", "气体高次谐波理论", "激光驱动条件", "电子—电子关联", "电子—空穴复合", "电子动力学", "电子动力学机制", "相干光发射", "相干发射", "相干性衰减", "相干超短光源", "真实材料", "能带内加速", "能带内电流", "能带结构", "能带色散", "能带间跃迁", "谐波分量", "谐波发射谱", "谐波谱", "谐波谱特征", "超快实验", "阿秒光学", "阿秒脉冲", "频谱分析", "频谱包络", "高次谐波产生", "高次谐波产生理论", "高次谐波谱", "高能光子"]
 source_raw: "2026-2610.35991-theoretical-study-of-high-order-harmonic-generation-in-solid.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
-used_by_proposals: ["general-phonon-hhg-20261101"]
-proposals_citations: "{'general-phonon-hhg-20261101': ['adversarial-review']}"
+used_by_proposals: ["general-phonon-hhg-20261101", "general-attosecond-streaking-20260822"]
+proposals_citations: "{'general-phonon-hhg-20261101': ['adversarial-review'], 'general-attosecond-streaking-20260822': ['adversarial-review']}"
 ---
 
 # 固体中的高次谐波产生理论研究

@@ -2,7 +2,7 @@
 title: "Quantized Photocurrents in Gapless Topological Matter（2607.12420）精读笔记"
 type: "papers"
 created: "2026-10-14T10:51:45Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-09T01:21:01Z"
 tags: ["拓扑材料", "圆光电流效应CPGE", "Berry单极子", "Weyl半金属", "强场超快"]
 related: ["Berry", "Berry 曲率", "Berry曲率", "Berry曲率拓扑响应", "CPGE量子化", "RhSi家族", "general-ssh-weyl-20260920", "强场超快", "强场超快光学", "非中心对称立方相"]
 source_raw: "2026-2607.12420-quantized-photocurrents-in-gapless-topological-matter.md"
@@ -11,6 +11,8 @@ confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["key-transient-quantum-phase-optical-20260726"]
+proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review']}"
 ---
 
 # Quantized Photocurrents in Gapless Topological Matter

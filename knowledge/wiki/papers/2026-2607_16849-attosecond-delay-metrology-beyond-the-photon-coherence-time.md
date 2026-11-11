@@ -2,7 +2,7 @@
 title: "光谱分辨Hong-Ou-Mandel干涉实现超越光子相干时间的阿秒延迟计量"
 type: "papers"
 created: "2026-10-16T04:55:36Z"
-updated: "2026-11-05T02:05:13Z"
+updated: "2026-11-10T02:51:12Z"
 tags: ["阿秒计量", "Hong-Ou-Mandel干涉", "量子精密测量", "单次测量", "光谱分辨"]
 related: ["FROG", "HOM干涉", "Han", "RABBIT", "attosecond streaking", "pump-probe", "强场泵浦-探测", "强场电离", "强场电离时间延迟", "强场超快", "量子精度极限"]
 source_raw: "2026-2607.16849-attosecond-delay-metrology-beyond-the-photon-coherence-time.md"
@@ -11,8 +11,8 @@ confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-used_by_proposals: ["key-transient-quantum-phase-optical-20260726"]
-proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review']}"
+used_by_proposals: ["key-transient-quantum-phase-optical-20260726", "general-attosecond-streaking-20260822"]
+proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review'], 'general-attosecond-streaking-20260822': ['adversarial-review']}"
 ---
 
 # 光谱分辨Hong-Ou-Mandel干涉实现超越光子相干时间的阿秒延迟计量

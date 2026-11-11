@@ -2,7 +2,7 @@
 title: "Non-resonant Coherent Amplitude Transfer in Attosecond Four-Wave Mixing Spectroscopy of Argon Rydberg Wavepackets"
 type: "papers"
 created: "2026-10-11T10:51:16Z"
-updated: "2026-10-24T10:58:05Z"
+updated: "2026-11-10T02:51:31Z"
 tags: ["attosecond", "four-wave-mixing", "Rydberg-wavepacket", "autoionizing-states", "coherent-control", "argon", "dark-states"]
 related: ["Rydberg波包动力学", "attosecond-FWM", "general-attosecond-streaking-20260822", "强场超快", "暗态", "相干振幅转移", "相干控制", "自电离态", "量子拍频"]
 source_raw: "2025-2507.03845-non-resonant-coherent-amplitude-transfer-in-attosecond-four.md"
@@ -11,6 +11,8 @@ confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-attosecond-streaking-20260822"]
+proposals_citations: "{'general-attosecond-streaking-20260822': ['adversarial-review']}"
 ---
 
 # Non-resonant Coherent Amplitude Transfer in Attosecond Four-Wave Mixing Spectroscopy of Argon Rydberg Wavepackets

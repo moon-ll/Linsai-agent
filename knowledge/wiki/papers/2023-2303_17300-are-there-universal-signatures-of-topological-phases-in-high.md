@@ -2,7 +2,7 @@
 title: "HHG 中是否存在拓扑相的普适签名？Neufeld 等人的负面答案"
 type: "papers"
 created: "2026-10-09T18:52:40Z"
-updated: "2026-10-31T11:41:10Z"
+updated: "2026-11-09T18:22:28Z"
 tags: ["papers", "HHG", "拓扑相", "强场超快", "从头计算", "Kane-Mele"]
 related: ["Berry", "Kane-Mele 模型", "Silva", "TDDFT", "general-ssh-weyl-20260920", "helicity/ellipticity/dichroism 拓扑签名提案", "tdDFT", "含时密度泛函", "强场超快", "拓扑绝缘体", "非线性光学", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2023-2303.17300-are-there-universal-signatures-of-topological-phases-in-high.md"
@@ -11,6 +11,8 @@ confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-vortex-oam-hhg-20261101", "general-houston-kronig-penney-landau-zener-20261004"]
+proposals_citations: "{'general-vortex-oam-hhg-20261101': ['adversarial-review'], 'general-houston-kronig-penney-landau-zener-20261004': ['adversarial-review']}"
 ---
 
 # HHG 中是否存在拓扑相的普适签名？Neufeld 等人的负面答案

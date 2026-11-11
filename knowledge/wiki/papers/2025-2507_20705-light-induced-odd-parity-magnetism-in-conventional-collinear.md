@@ -2,7 +2,7 @@
 title: "2025-2507_20705-light-induced-odd-parity-magnetism-in-conventional-collinear"
 type: "papers"
 created: "2026-09-27T00:59:48Z"
-updated: "2026-10-31T11:45:55Z"
+updated: "2026-11-11T04:11:12Z"
 tags: []
 related: ["2507.22884", "Berry", "Han", "MnPS3", "Wang", "Yan", "arpes", "general-berry-mnps3-rashba-20260816", "强场驱动", "自旋劈裂", "贝里联络", "量子几何"]
 source_raw: "2025-2507.20705-light-induced-odd-parity-magnetism-in-conventional-collinear.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-floquet-20261107"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ---
 
 • # 光诱导常规共线反铁磁体中的奇宇称磁性（Floquet 工程实现 p 波/f 波自旋劈裂）

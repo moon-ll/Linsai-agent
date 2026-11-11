@@ -2,7 +2,7 @@
 title: "2024-2405_17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit"
 type: "papers"
 created: "2026-08-29T11:36:13Z"
-updated: "2026-11-06T02:10:54Z"
+updated: "2026-11-11T12:53:52Z"
 tags: []
 related: ["Ghimire", "Ghimire 等人", "RABBIT", "RABBITT", "Vampa", "强场驱动", "阿秒科学"]
 source_raw: "2024-2405.17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit.md"
@@ -13,8 +13,8 @@ review_status: "pending"
 has_fulltext: true
 aliases: ["10.48550/arXiv.2405.17949"]
 digest_level: "fulltext"
-used_by_proposals: ["general-houston-kronig-penney-landau-zener-20261004"]
-proposals_citations: "{'general-houston-kronig-penney-landau-zener-20261004': ['adversarial-review']}"
+used_by_proposals: ["general-houston-kronig-penney-landau-zener-20261004", "general-vortex-oam-hhg-20261101"]
+proposals_citations: "{'general-houston-kronig-penney-landau-zener-20261004': ['adversarial-review'], 'general-vortex-oam-hhg-20261101': ['adversarial-review']}"
 ---
 
 # 激光驱动半导体产生的VUV阿秒脉冲用于 Cs 原子超快电离动力学的追踪

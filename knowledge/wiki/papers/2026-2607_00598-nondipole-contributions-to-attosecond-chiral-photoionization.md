@@ -2,7 +2,7 @@
 title: "非偶极贡献对阿秒手性光离子化不对称性的影响"
 type: "papers"
 created: "2026-10-29T04:51:44Z"
-updated: "2026-11-04T20:10:14Z"
+updated: "2026-11-10T00:20:25Z"
 tags: ["阿秒光离子化", "手性不对称", "非偶极效应", "双光子干涉"]
 related: ["光电子波包", "双光子干涉", "外消旋背景扣除", "强场超快", "强场超快光学", "强场驱动"]
 source_raw: "2026-2607.00598-nondipole-contributions-to-attosecond-chiral-photoionization.md"
@@ -11,8 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-used_by_proposals: ["general-chiral-hhg-20261101"]
-proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
+used_by_proposals: ["general-chiral-hhg-20261101", "general-attosecond-streaking-20260822"]
+proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review'], 'general-attosecond-streaking-20260822': ['adversarial-review']}"
 ---
 
 # 非偶极贡献对阿秒手性光离子化不对称性的影响

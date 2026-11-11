@@ -2,7 +2,7 @@
 title: "2026-2606_26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y"
 type: "papers"
 created: "2026-08-30T08:31:08Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-10T19:37:30Z"
 tags: []
 related: ["Berry", "Berry 曲率", "Lewenstein", "PLAN", "Šmejkal", "Šmejkal 等人", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "阿秒瞬态吸收", "非共振驱动"]
 source_raw: "2026-2606.26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-floquet-20261107"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ---
 
 # Floquet-Engineered Chern Insulator in二维 d_{x^2-y^2}-波交变磁体中的圆偏振光非共振驱动

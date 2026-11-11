@@ -2,7 +2,7 @@
 title: "2026-2512_06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an"
 type: "papers"
 created: "2026-09-26T14:19:39Z"
-updated: "2026-10-31T11:48:31Z"
+updated: "2026-11-10T19:37:43Z"
 tags: []
 related: ["Berry", "Berry 曲率", "CrSb", "MnPS3", "交变磁体", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2512.06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-floquet-20261107"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ---
 
 • # Robust and tunable Floquet altermagnets in sliding A-type antiferromagnetic bilayers

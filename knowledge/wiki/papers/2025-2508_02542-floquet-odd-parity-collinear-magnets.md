@@ -2,7 +2,7 @@
 title: "2025-2508_02542-floquet-odd-parity-collinear-magnets"
 type: "papers"
 created: "2026-09-27T00:20:27Z"
-updated: "2026-10-31T11:45:59Z"
+updated: "2026-11-11T04:11:10Z"
 tags: []
 related: ["2507.22884", "Berry", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "光致反常霍尔效应", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2508.02542-floquet-odd-parity-collinear-magnets.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-floquet-20261107"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ---
 
 • # Floquet 奇宇称共线磁体（Floquet odd-parity collinear magnets）

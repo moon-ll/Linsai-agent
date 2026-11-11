@@ -2,12 +2,14 @@
 title: "2024-2407.20707-circularly-polarized-high-harmonic-beams-carrying-self-torqu"
 type: "papers"
 created: "2026-11-01T12:04:57Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-09T10:27:48Z"
 tags: []
 related: ["固体高次谐波", "轨道角动量", "阿秒科学"]
 source_raw: "2024-2407.20707-circularly-polarized-high-harmonic-beams-carrying-self-torqu.md"
 growth_stage: "seedling"
 confidence: 0.5
+used_by_proposals: ["general-vortex-oam-hhg-20261101"]
+proposals_citations: "{'general-vortex-oam-hhg-20261101': ['adversarial-review']}"
 ---
 
 ## 林赛的理解

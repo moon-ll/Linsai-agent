@@ -2,7 +2,7 @@
 title: "通过空间调制工程化 Kitaev 链中的谐波辐射"
 type: "papers"
 created: "2026-11-04T04:50:35Z"
-updated: "2026-11-04T04:55:02Z"
+updated: "2026-11-09T21:21:28Z"
 tags: ["高次谐波产生", "Kitaev链", "拓扑超导", "空间调制"]
 related: ["HHG谱学", "中隙态", "强场超快", "强场超快光学", "拓扑态诊断", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.05003-engineering-harmonic-emission-through-spatial-modulation-in.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-ssh-weyl-20260920"]
+proposals_citations: "{'general-ssh-weyl-20260920': ['adversarial-review']}"
 ---
 
 # 通过空间调制工程化 Kitaev 链中的谐波辐射
@@ -81,6 +83,17 @@ review_status: "pending"
 - 原始材料：2025-2506.05003-engineering-harmonic-emission-through-spatial-modulation-in.md
 - 蒸馏时间：2026-11-04T04:50:35Z
 
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：位点依赖势调制工程化 Kitaev 链 HHG（中隙态-体态杂化抑制增强，摘要级薄卡）
+
+**原理**：二聚化 Kitaev 链引入位点依赖势调制 → HHG 发射谱呈三段结构；中隙态与体态杂化时谐波增强受到抑制——谐波增强不只取决于中隙态存在与否，还取决于中隙态与体态之间的杂化；HHG 谱作为量子态结构（强场 dressed state、谱权重重组、拓扑相关中间态）的非线性探针。
+
+**适用边界**：摘要级：三段结构划分/驱动参数/调制形式未给；杂化抑制的因果链（杂化本身/谱权重重分布/跃迁通道减少/相干衰减）待确认；有限链长/Floquet 副作用未评估；Kitaev 链结果不能未经检验外推 SSH/Weyl 体系。
+**代表作**：Engineering harmonic emission through spatial modulation in a Kitaev chain, arXiv:2506.05003 (2025)
+*方法卡回补 2026-11-04*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
@@ -92,13 +105,3 @@ review_status: "pending"
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->
-
-## 研究方法（方法卡）
-<!-- methods-backfill:v1 -->
-**方法**：位点依赖势调制工程化 Kitaev 链 HHG（中隙态-体态杂化抑制增强，摘要级薄卡）
-
-**原理**：二聚化 Kitaev 链引入位点依赖势调制 → HHG 发射谱呈三段结构；中隙态与体态杂化时谐波增强受到抑制——谐波增强不只取决于中隙态存在与否，还取决于中隙态与体态之间的杂化；HHG 谱作为量子态结构（强场 dressed state、谱权重重组、拓扑相关中间态）的非线性探针。
-
-**适用边界**：摘要级：三段结构划分/驱动参数/调制形式未给；杂化抑制的因果链（杂化本身/谱权重重分布/跃迁通道减少/相干衰减）待确认；有限链长/Floquet 副作用未评估；Kitaev 链结果不能未经检验外推 SSH/Weyl 体系。
-**代表作**：Engineering harmonic emission through spatial modulation in a Kitaev chain, arXiv:2506.05003 (2025)
-*方法卡回补 2026-11-04*

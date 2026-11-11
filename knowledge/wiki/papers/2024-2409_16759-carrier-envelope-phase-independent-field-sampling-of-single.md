@@ -2,7 +2,7 @@
 title: "2024-2409_16759-carrier-envelope-phase-independent-field-sampling-of-single"
 type: "papers"
 created: "2026-08-29T07:29:51Z"
-updated: "2026-10-31T11:43:05Z"
+updated: "2026-11-10T00:42:50Z"
 tags: []
 related: ["CEP稳定", "Corkum", "Krausz", "Lewenstein", "强场超快", "强场超快光学", "强场驱动", "载波包络相位", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.16759-carrier-envelope-phase-independent-field-sampling-of-single.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["key-transient-quantum-phase-optical-20260726"]
+proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review']}"
 ---
 
 # 同色阿秒条纹实现CEP无关的单周期瞬态场采样

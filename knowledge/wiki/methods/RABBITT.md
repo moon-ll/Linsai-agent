@@ -2,9 +2,9 @@
 title: "RABBITT"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-11-08T14:10:27Z"
+updated: "2026-11-09T05:32:46Z"
 tags: ["表征方法", "阿秒", "干涉", "type/method", "topic/HHG", "status/mature"]
-related: ["2024-2407_14160-angular-momentum-dependence-in-multiphoton-ionization-and-at", "2025-2502_08811-continuous-rainbow-rabbitt-investigation-of-resonant-states", "2025-2506_07445-circular-rabbitt-goes-under-threshold", "2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time", "2403.13650", "2407.09662", "2407.14160", "2502.08811", "2503.09459", "2505.04837", "2506.07445", "2602.22137", "2609.37838", "Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji", "FROG", "Han", "Han & Wörner (2024)", "Lewenstein", "Lewenstein模型", "RABBIT", "TDSE", "Ueda", "rainbow-RABBITT", "三步模型", "光致电离时间延迟探测电子相关——Ar 3s Cooper 最小附近的阿秒干涉研究", "孤立阿秒脉冲", "相位匹配", "阿秒脉冲串", "高次谐波产生"]
+related: ["2024-2407_14160-angular-momentum-dependence-in-multiphoton-ionization-and-at", "2025-2502_08811-continuous-rainbow-rabbitt-investigation-of-resonant-states", "2025-2506_07445-circular-rabbitt-goes-under-threshold", "2026-2602_22137-spectral-phase-pulse-shaping-alters-photoionization-time", "2403.13650", "2407.09662", "2407.14160", "2502.08811", "2503.09459", "2505.04837", "2506.07445", "2602.22137", "2609.37838", "2610.31187", "Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji", "FROG", "Han", "Han & Wörner (2024)", "Lewenstein", "Lewenstein模型", "RABBIT", "TDSE", "Ueda", "rainbow-RABBITT", "三步模型", "光致电离时间延迟探测电子相关——Ar 3s Cooper 最小附近的阿秒干涉研究", "孤立阿秒脉冲", "相位匹配", "阿秒脉冲串", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -141,6 +141,7 @@ Reconstruction of Attosecond Beating by Interference of Two-Photon Transitions�
 - [[2506.07445]]
 - [[2602.22137]]
 - [[2609.37838]]
+- [[2610.31187]]
 - [[Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji]]
 - [[FROG]]
 - [[Han]]

@@ -2,7 +2,7 @@
 title: "奇宇称磁振子（Odd-Parity Magnons）"
 type: "papers"
 created: "2026-10-07T18:52:15Z"
-updated: "2026-10-31T11:50:31Z"
+updated: "2026-11-10T22:32:41Z"
 tags: ["奇宇称磁振子", "共线反铁磁", "MnPS3", "拓扑磁振子", "自旋点群分类", "圆偏振光驱动"]
 related: ["Berry", "Berry 曲率", "Berry相位", "Han", "MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "强场超快光学", "扭转电子学", "时间分辨磁光克尔", "热霍尔电导", "超快磁光", "超快磁光泵浦"]
 source_raw: "2026-2605.31411-odd-parity-magnons.md"
@@ -11,6 +11,8 @@ confidence: 0.5
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-floquet-20261107"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ---
 
 # 奇宇称磁振子（Odd-Parity Magnons）

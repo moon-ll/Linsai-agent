@@ -2,7 +2,7 @@
 title: "2024-2412_20128-multiferroic-collinear-antiferromagnet-with-hidden-altermagn"
 type: "papers"
 created: "2026-08-29T02:07:14Z"
-updated: "2026-10-31T11:43:36Z"
+updated: "2026-11-10T20:37:34Z"
 tags: []
 related: ["Berry", "Berry曲率", "MnPS3", "Wannier函数", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2024-2412.20128-multiferroic-collinear-antiferromagnet-with-hidden-altermagn.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-floquet-20261107"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ---
 
 • # 隐藏交变磁性劈裂的多铁共线反铁磁体：MnS₂ 作为 Q-magnet 的理论预言

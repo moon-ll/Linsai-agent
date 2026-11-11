@@ -2,7 +2,7 @@
 title: "2024-2412_01716-extreme-ultraviolet-spatiotemporal-vortices-via-high-harmoni"
 type: "papers"
 created: "2026-08-29T12:19:35Z"
-updated: "2026-10-31T11:43:29Z"
+updated: "2026-11-11T12:53:47Z"
 tags: []
 related: ["Berry", "RABBIT", "RABBITT", "强场驱动", "相位匹配", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2412.01716-extreme-ultraviolet-spatiotemporal-vortices-via-high-harmoni.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-vortex-oam-hhg-20261101"]
+proposals_citations: "{'general-vortex-oam-hhg-20261101': ['adversarial-review']}"
 ---
 
 # 极端紫外时空涡旋 via 高次谐波产生

@@ -2,7 +2,7 @@
 title: "Compact, intense attosecond sources driven by hollow Gaussian beams"
 type: "papers"
 created: "2026-08-29T17:09:18Z"
-updated: "2026-10-31T11:48:21Z"
+updated: "2026-11-10T16:03:40Z"
 tags: ["HGB", "高次谐波", "阿秒脉冲", "离轴泵浦", "色散补偿", "台式阿秒源"]
 related: ["光束整形", "强场物理", "强场超快", "强场超快光学", "汤姆逊散射", "相位匹配", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2507.04550-compact-intense-attosecond-sources-driven-by-hollo.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "abstract"
+used_by_proposals: ["general-bsv-driven-hhg-quantum-20260726"]
+proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-review']}"
 ---
 
 # Compact, intense attosecond sources driven by hollow Gaussian beams

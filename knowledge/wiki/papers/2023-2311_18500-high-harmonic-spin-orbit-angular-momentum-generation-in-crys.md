@@ -2,7 +2,7 @@
 title: "2023-2311_18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys"
 type: "papers"
 created: "2026-08-29T11:01:54Z"
-updated: "2026-10-26T10:56:32Z"
+updated: "2026-11-09T13:25:47Z"
 tags: []
 related: ["圆二色性", "强场驱动", "自旋劈裂", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-vortex-oam-hhg-20261101"]
+proposals_citations: "{'general-vortex-oam-hhg-20261101': ['adversarial-review']}"
 ---
 
 # High Harmonic Spin-Orbit Angular Momentum Generation in Crystalline Solids Preserving Multiscale Dynamical Symmetry

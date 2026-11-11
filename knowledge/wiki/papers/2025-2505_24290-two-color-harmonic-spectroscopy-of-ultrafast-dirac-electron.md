@@ -2,7 +2,7 @@
 title: "双色谐波光谱探测超快狄拉电子动力学"
 type: "papers"
 created: "2026-11-05T04:51:28Z"
-updated: "2026-11-05T04:55:26Z"
+updated: "2026-11-09T23:33:41Z"
 tags: ["双色谐波光谱", "高次谐波生成", "狄拉电子", "HOPG", "超快载流子动力学"]
 related: ["价带耗尽", "全光学动力学诊断", "双色泵浦探测", "固态高次谐波", "固态高次谐波生成", "层间耦合", "强场超快", "强场超快光学", "相位匹配", "相干控制", "非线性光学"]
 source_raw: "2025-2505.24290-two-color-harmonic-spectroscopy-of-ultrafast-dirac-electron.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-bsv-driven-hhg-quantum-20260726", "general-attosecond-streaking-20260822"]
+proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-review'], 'general-attosecond-streaking-20260822': ['adversarial-review']}"
 ---
 
 # 双色谐波光谱探测超快狄拉电子动力学
@@ -65,21 +67,6 @@ review_status: "pending"
 - arXiv：2505.24290
 - 蒸馏时间：2026-11-05T04:51:28Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[价带耗尽]]
-- [[全光学动力学诊断]]
-- [[双色泵浦探测]]
-- [[固态高次谐波]]
-- [[固态高次谐波生成]]
-- [[层间耦合]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[相位匹配]]
-- [[相干控制]]
-- [[非线性光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -96,3 +83,19 @@ review_status: "pending"
 **适用边界**：摘要级来源（digest_level=abstract），脉冲参数/谐波阶次/延迟扫描范围/理论模型未核验；价带耗尽→抑制+时移的因果链未经独立时间分辨测量或载流子布居诊断验证；时移可能含动力学相位、相干控制、传播与相位匹配综合效应；与强场加热、态填充、折射率变化及各向异性极化响应的区分未建立；HOPG 体态/表面态/层间耦合贡献待厘清；谐波抑制与时移到电子布居/弛豫时间的定量标定未完成。
 **代表作**：Zhaopin Chen et al., Two-color harmonic spectroscopy of ultrafast Dirac electron dynamics, arXiv:2505.24290 (2025)
 *方法卡回补 2026-11-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[价带耗尽]]
+- [[全光学动力学诊断]]
+- [[双色泵浦探测]]
+- [[固态高次谐波]]
+- [[固态高次谐波生成]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[相位匹配]]
+- [[相干控制]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

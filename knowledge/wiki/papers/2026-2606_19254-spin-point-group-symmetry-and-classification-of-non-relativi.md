@@ -2,7 +2,7 @@
 title: "Spin Point Group Symmetry and Classification of Non-Relativistic Spin Splitting in Non-Collinear Magnets: High-Order Types l=5,7,9"
 type: "papers"
 created: "2026-10-01T04:55:09Z"
-updated: "2026-10-31T12:59:12Z"
+updated: "2026-11-10T20:37:42Z"
 tags: ["spin-point-group", "non-collinear-magnet", "spin-splitting", "STENSOR", "symmetry-classification", "MnPS3", "Rashba"]
 related: ["Berry", "MnPS3", "Rashba-like splitting", "STENSOR", "arpes", "general-berry-mnps3-rashba-20260816", "non-collinear antiferromagnet", "non-relativistic spin splitting", "spin point group", "强场超快", "强场超快光学", "自旋劈裂"]
 source_raw: "2026-2606.19254-spin-point-group-symmetry-and-classification-of-non-relativi.md"
@@ -11,6 +11,8 @@ confidence: 0.6
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-floquet-20261107"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ---
 
 # Spin Point Group Symmetry and Classification of Non-Relativistic Spin Splitting in Non-Collinear Magnets

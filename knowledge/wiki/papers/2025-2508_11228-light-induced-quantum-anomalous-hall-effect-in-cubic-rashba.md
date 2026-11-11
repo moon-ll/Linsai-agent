@@ -2,7 +2,7 @@
 title: "2025-2508_11228-light-induced-quantum-anomalous-hall-effect-in-cubic-rashba"
 type: "papers"
 created: "2026-08-29T05:41:05Z"
-updated: "2026-10-31T11:46:05Z"
+updated: "2026-11-10T15:17:58Z"
 tags: []
 related: ["Berry", "Berry 曲率", "quantum metric", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "阿秒条纹相机"]
 source_raw: "2025-2508.11228-light-induced-quantum-anomalous-hall-effect-in-cubic-rashba.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-berry-berry-20261107"]
+proposals_citations: "{'general-berry-berry-20261107': ['adversarial-review']}"
 ---
 
 • # Light Induced Quantum Anomalous Hall Effect in Cubic Rashba Spin-Orbit Coupled Systems

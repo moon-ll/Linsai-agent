@@ -2,7 +2,7 @@
 title: "2026-2607_03717-nonlinear-hall-effect-in-floquet-driven-monolayer-1t-mos2"
 type: "papers"
 created: "2026-08-29T06:09:08Z"
-updated: "2026-10-31T12:59:27Z"
+updated: "2026-11-10T15:17:37Z"
 tags: []
 related: ["Berry", "Berry 曲率", "光致拓扑相变", "强场超快", "强场驱动", "拓扑绝缘体", "能谷极化", "莫尔超晶格", "谷极化", "贝里相位", "贝里联络", "量子几何", "量子输运", "非线性霍尔效应"]
 source_raw: "2026-2607.03717-nonlinear-hall-effect-in-floquet-driven-monolayer-1t-mos2.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-berry-berry-20261107"]
+proposals_citations: "{'general-berry-berry-20261107': ['adversarial-review']}"
 ---
 
 • # Floquet 驱动下单层 1T′-MoS₂ 的非线性霍尔效应：光控贝里曲率偶极与拓扑相变

@@ -2,7 +2,7 @@
 title: "Altermagnetic Kondo Logic via Floquet Symmetry Conversion"
 type: "papers"
 created: "2026-10-14T10:53:36Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-10T19:37:37Z"
 tags: ["altermagnet", "Kondo", "Floquet", "对称性转换", "量子逻辑", "NSFC-强场超快"]
 related: ["Berry", "Berry曲率", "Floquet工程", "Kondo共振", "MnPS3", "Wang", "arpes", "交变磁体", "交变磁性", "动量依赖自旋分裂", "强场超快"]
 source_raw: "2026-2609.28680-altermagnetic-kondo-logic-via-floquet-symmetry-conversion.md"
@@ -11,6 +11,8 @@ confidence: 0.55
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-floquet-20261107"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ---
 
 # Altermagnetic Kondo Logic via Floquet Symmetry Conversion
