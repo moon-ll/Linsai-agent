@@ -190,8 +190,33 @@ TASK_MAX_TOKENS = {
     "weekend_input": 16384,
     "weekend_output": 16384,
 }
-# 评审团（v6.10.46）：hermes MiniMax 每周配额 429 时的降级链，kimi 优先
-TASK_PROVIDER_PREFS["panel"] = ("kimi", "claude", "glm")
+# 评审团（v6.10.46）：hermes MiniMax 每周配额 429 时的降级链。
+# v7.3.80: 链序按近 7 天 step_usage 账本实证重排——kimi CLI 对 panel
+# 尺寸 prompt（50k+ 字符）14/15 次超时（每次成对白等 2×timeout），
+# 摘出 panel 链（见 TASK_PROVIDER_EXCLUDE）；claude 3/3 成功、唯一在
+# panel 尺寸稳定产出，提为首选；minimax-fallback（M2.7）3/6 居次；
+# glm 0/2（think-only）。minimax（M3）panel 尺寸 12/12 think-only，
+# 由 THINK_ONLY 大 prompt 守卫统一规避（见下），不再单独列序。
+TASK_PROVIDER_PREFS["panel"] = ("claude", "minimax-fallback", "glm")
+
+# v7.3.80: 任务级 provider 排除清单——对特定任务形态系统性失效（非瞬态
+# 故障）的 provider，重排救不了，直接摘出该任务的候选链。仅在自动策略
+# （模式 B）下生效；过滤后为空则放弃排除（防御）。
+TASK_PROVIDER_EXCLUDE: Dict[str, Tuple[str, ...]] = {
+    # kimi CLI（编码 agent）对 panel 尺寸 prompt 近乎必超时（近 7 天
+    # panel 14/15 超时，每轮白等 2×PANEL_TIMEOUT）；其它任务不受影响
+    # （kb_distill 27/27 成功）。
+    "panel": ("kimi",),
+}
+
+# v7.3.80: M3 大 prompt think-only 守卫——MiniMax-M3 把生成预算全部耗在
+# <think> 思考块、正文为空（ThinkOnlyResponseError）的概率随 prompt 尺寸
+# 陡增：近 7 天账本，成功调用 prompt 尺寸 p99=27k 字符、≥40k 字符仅 7 次
+# 成功，而 panel 尺寸（50k+ 字符）think-only 12/12。超阈值时在自动策略
+# 链中直接跳过下列 provider（仍有后续候选时），免得每次全价烧完 prompt
+# 再降级。强制指定（模式 A）不拦——用户显式点名时不剥夺尝试权。
+THINK_ONLY_PRONE_PROVIDERS = ("minimax",)
+THINK_ONLY_PRONE_MIN_CHARS = 40000
 
 
 def _record_llm_call(
@@ -223,7 +248,13 @@ def _record_llm_call(
 def _apply_task_preference(
     ordered: List["LLMProvider"], prefer: Optional[str]
 ) -> List["LLMProvider"]:
-    """按任务标签把偏好 provider 提到队首（稳定排序，其余顺序不变）。
+    """按任务标签把偏好 provider 按声明顺序全部提到队首（稳定，其余不变）。
+
+    v7.3.80 修复：旧实现循环内首次命中即 return，声明的第 2 个及以后
+    偏好永远不会生效（panel 声明 ("kimi","claude","glm")，实际链序是
+    kimi → 全局序，claude/glm 的提升被吞掉；账本实测 panel 链为
+    kimi → minimax → minimax-fallback → claude）。新语义：全部偏好按
+    声明顺序整体提前，其余 provider 保持全局相对顺序。
 
     Args:
         ordered: 已按全局策略排好序的可用 provider 列表。
@@ -235,13 +266,12 @@ def _apply_task_preference(
     pref_names = TASK_PROVIDER_PREFS.get(prefer or "")
     if not pref_names:
         return ordered
-    for name in pref_names:
-        idx = next((i for i, p in enumerate(ordered) if p.name == name), -1)
-        if idx > 0:
-            return [ordered[idx]] + ordered[:idx] + ordered[idx + 1:]
-        if idx == 0:
-            return ordered  # 已在队首
-    return ordered
+    pref_set = set(pref_names)
+    head = [p for name in pref_names for p in ordered if p.name == name]
+    if not head:
+        return ordered
+    tail = [p for p in ordered if p.name not in pref_set]
+    return head + tail
 
 
 def _build_config() -> Dict[str, Any]:
@@ -703,6 +733,21 @@ class LLMRouter:
             available = available[idx:] + available[:idx]
             self._round_robin_idx = (self._round_robin_idx + 1) % len(available)
 
+        # v7.3.80: 任务级排除——对特定任务形态系统性失效的 provider 直接
+        # 摘出候选链（如 kimi CLI 之于 panel 尺寸 prompt）。全被排除则
+        # 放弃过滤（防御：宁可让系统性失效的 provider 试一次也别断链）。
+        exclude_names = TASK_PROVIDER_EXCLUDE.get(prefer or "") if prefer else None
+        if exclude_names:
+            exclude_set = set(exclude_names)
+            filtered = [p for p in available if p.name not in exclude_set]
+            if filtered:
+                if _log and len(filtered) != len(available):
+                    dropped = [p.name for p in available if p.name in exclude_set]
+                    _log.info(
+                        f"LLM 路由: prefer={prefer} 排除系统性失效 provider "
+                        f"{dropped}（账本实证，见 TASK_PROVIDER_EXCLUDE）")
+                available = filtered
+
         # v6.9.4: 任务级偏好——治理/维护类标签优先 GLM，失败仍回落整链
         if prefer:
             available = _apply_task_preference(available, prefer)
@@ -712,9 +757,32 @@ class LLMRouter:
         if _log:
             _log.info(f"LLM 路由: 可用 providers=[{ordered_names}]，主模型={primary_name}")
 
+        # v7.3.80: 大 prompt think-only 守卫需要 prompt 尺寸（与 call_llm
+        # 包装层的记账口径一致：system + 全部 message 内容字符数）。
+        prompt_chars_total = len(system_prompt or "") + sum(
+            len(m.get("content") or "") for m in (messages or []))
+
         last_error = ""
         for idx, provider in enumerate(available):
             is_fallback = idx > 0
+            # v7.3.80: M3 大 prompt think-only 守卫——超阈值且仍有后续
+            # 候选时直接跳过，避免全价烧完 prompt 才降级（实测成功调用
+            # p99=27k 字符，panel 尺寸 50k+ think-only 12/12）。末位不跳
+            # （有尝试总比整体失败强）；强制指定（模式 A）不拦。
+            if (provider.name in THINK_ONLY_PRONE_PROVIDERS
+                    and prompt_chars_total >= THINK_ONLY_PRONE_MIN_CHARS
+                    and idx < len(available) - 1):
+                last_error = (
+                    f"⚠ {provider.name} prompt {prompt_chars_total} 字符 "
+                    f"≥{THINK_ONLY_PRONE_MIN_CHARS}，跳过（防 think-only），"
+                    f"尝试下一个…")
+                if _log:
+                    _log.warning(last_error)
+                print(last_error, file=sys.stderr)
+                _record_llm_call(provider.name, prefer=prefer or "",
+                                 success=False,
+                                 error="skip: 大 prompt 防 think-only")
+                continue
             for attempt in range(retry + 1):
                 try:
                     # v6.10.10: auto 分支补传任务级 max_tokens——v6.10.9 的
@@ -759,6 +827,11 @@ class LLMRouter:
                     print(last_error, file=sys.stderr)
                     _record_llm_call(provider.name, prefer=prefer or "",
                                      success=False, error=last_error)
+                    # v7.3.80: 超时不在同 provider 上重试——CLI 同命令同
+                    # prompt 重跑大概率重演（实测 kimi panel 超时全部成对
+                    # 出现，每对白等 2×timeout=20 分钟），直接切下一
+                    # provider（与 v7.2.55 think-only、v7.3.66 限流同纪律）。
+                    break
                 except Exception as e:
                     provider.failure_count += 1
                     # v7.3.66: 429 限流同样不在同 provider 上重试——限流窗口内

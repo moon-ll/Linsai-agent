@@ -393,7 +393,13 @@ class InputClusteringTests(TestSuite):
     # ------------------------------------------------------------------
 
     def _test_weekend_input_prefers_glm(self):
-        """weekend_input 标签应把 glm/glm-fallback 提到队首，其余顺序不变。"""
+        """weekend_input 标签应把 glm/glm-fallback 按声明顺序全部提前。
+
+        v7.3.80 语义修正：旧实现 `_apply_task_preference` 首个偏好命中即
+        return，glm-fallback 的提升被吞掉（断言旧链序 glm 后紧跟
+        minimax）；修复后多偏好按声明顺序整体提前，glm 失败直接落到
+        同族 glm-fallback 而非 minimax。
+        """
         import llm_router
 
         prefs = llm_router.TASK_PROVIDER_PREFS
@@ -416,8 +422,9 @@ class InputClusteringTests(TestSuite):
         ordered = llm_router._apply_task_preference(list(chain), "weekend_input")
         self.assert_eq(ordered[0].name, "glm", "weekend_input 主模型应为 glm")
         self.assert_eq(
-            [p.name for p in ordered], ["glm", "minimax", "minimax-fallback", "glm-fallback"],
-            "偏好重排应保持其余相对顺序（稳定排序）",
+            [p.name for p in ordered],
+            ["glm", "glm-fallback", "minimax", "minimax-fallback"],
+            "多偏好应按声明顺序全部提前，其余保持相对顺序（v7.3.80）",
         )
         # 未注册标签原样返回
         self.assert_eq(

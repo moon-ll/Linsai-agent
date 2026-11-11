@@ -1,5 +1,17 @@
 # 变更记录
 
+## v7.3.80 - 2026-11-11 降级链治理三件套：多偏好提前修复 + kimi 摘出 panel 链 + M3 大 prompt think-only 守卫
+
+> 背景：token 消耗分析（近 7 天账本 6.03M tokens）发现失败重试白烧 1.28M（21%）——panel 每轮固定走「kimi 超时×2 → minimax think-only 白烧 ~30k → 降级再付一遍全价 prompt」链路，root cause 三处叠加。
+
+- **`_apply_task_preference` 提前 return 缺陷修复**（`llm_router.py`）：旧实现循环内首个偏好命中即 return，声明的第 2 个及以后偏好永不生效——panel 声明 `("kimi","claude","glm")` 实际链序为 kimi → minimax → minimax-fallback → claude（账本实测），claude/glm 的提升被吞。新语义：全部偏好按声明顺序整体提前，其余保持全局相对顺序；`test_input_clustering` 断言同步更新（weekend_input 链序 glm → glm-fallback 相邻，GLM 同族优先语义真正落地）。
+- **panel 链序按账本实证重排**：`TASK_PROVIDER_PREFS["panel"] = ("claude", "minimax-fallback", "glm")`——claude 3/3 成功（panel 尺寸唯一稳定产出）、minimax-fallback（M2.7）3/6、glm 0/2、minimax 0/12（think-only）、kimi 0/14（超时）。新增 `TASK_PROVIDER_EXCLUDE` 任务级排除清单，kimi CLI 摘出 panel 候选链（93% 超时率、每轮白等 2×PANEL_TIMEOUT；kb_distill 等其它任务不受影响）。
+- **M3 大 prompt think-only 守卫**：新增 `THINK_ONLY_PRONE_PROVIDERS=("minimax",)` + `THINK_ONLY_PRONE_MIN_CHARS=40000`——超阈值且有后续候选时自动策略链直接跳过 minimax（实测成功调用 prompt 尺寸 p99=27k 字符、≥40k 字符仅 7 次成功 vs panel 尺寸 think-only 12/12），记账 `skip:` 前缀保持可观测；末位不跳、强制指定（模式 A）不拦。
+- **超时不再同 provider 重试**：`subprocess.TimeoutExpired` 后 break 切下一 provider（CLI 同命令同 prompt 重跑大概率重演，实测 kimi panel 超时全部成对出现，每对白等 2×timeout=20 分钟），与 v7.2.55 think-only、v7.3.66 限流同纪律。
+- **预期收益**：panel 每轮省 30-60k tokens 重试浪费 + 约 15 分钟等待；think-only 高发场景（panel/评审类大 prompt）不再全价烧一遍才降级。
+- **新增测试** `test_llm_router_chain_order.py`（12 断言）：多偏好提前语义、panel 排除 kimi 零调用、大 prompt 守卫生效/小 prompt 不受影响/末位不跳、超时单次调用即降级；零网络零子进程。
+- **验证**：新套件 12/12；受影响套件 test_input_clustering 165/165、test_llm_router_think_only 15/15、429_no_retry 10/10、nul_sanitize 7/7、max_tokens 4/4、step_usage_triage 46/46；全量 `--module` 回归见下。
+
 ## v7.3.79 - 2026-11-11 phonon 评审团引擎亲审：11 靶子核销 + 新发现 5 条修复（I_p 口径 critical 改带隙口径）+ verify 通过（晋级按设计被手册门拦截）
 
 > 用户指令「开评审团」：t-tise2 不进（r1 未产出实质稿、正文待填，无深改靶子），执行 phonon-hhg 任务包（critical=2 high=9）。执行者 = zcode-engine-session，按 quality-review skill 五~七节契约引擎亲审。
