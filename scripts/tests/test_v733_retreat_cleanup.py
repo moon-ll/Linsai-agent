@@ -132,6 +132,41 @@ class RetreatCleanupTests(TestSuite):
         self.assert_true(
             all("最大轮数" not in ln for ln in kept), "逃生阀行应滤除")
 
+    def test_cleared_field_list_typed(self):
+        """场景7（v7.3.78）: negative_feedback_cleared 规范类型 list——
+        v7.3.3 旧实现写 bool True 与 clear_negative_feedback 的 append
+        冲突（实测 2026-11-11 attosecond 人工清除 AttributeError 崩溃），
+        退回清理写入侧与清除入口两侧均须做非 list 归一。"""
+        trans_src = (_SCRIPTS / "proposal_lifecycle" / "transitions.py").read_text(
+            encoding="utf-8")
+        self.assert_true(
+            "isinstance(_cleared_history, list)" in trans_src,
+            "退回清理应将遗留 bool 归一为 list 再追加")
+        cron_src = (_SCRIPTS / "proposal_lifecycle" / "cron.py").read_text(
+            encoding="utf-8")
+        self.assert_true(
+            "isinstance(cleared_history, list)" in cron_src,
+            "clear_negative_feedback 应防御非 list 遗留类型")
+        self.assert_true(
+            "negative_feedback_cleared\"] = True" not in trans_src,
+            "退回清理不应再写入 bool 类型")
+
+    def test_cleared_legacy_bool_normalize(self):
+        """场景8（v7.3.78）: 遗留 bool True → 归一 list → 追加条目，
+        形状与 registration.py 注册口径一致（[-10:] 截断）。"""
+        legacy = True  # v7.3.3 旧实现写入的 bool 遗留态
+        history = legacy if isinstance(legacy, list) else []
+        history.append({
+            "cleared_at": "2026-11-11T00:00:00Z",
+            "previous_reasons": ["writer/critic 本地分数连续 3 轮双降"],
+            "reason": "v7.3.3 退回自动清除（跨遍状态清理）",
+        })
+        normalized = history[-10:]
+        self.assert_true(isinstance(normalized, list), "归一后应为 list")
+        self.assert_eq(len(normalized), 1, "bool 无历史条目，归一后恰 1 条")
+        self.assert_eq(normalized[0]["reason"][:7], "v7.3.3 ",
+                       "条目 reason 应标注退回清理来源")
+
     def run_tests(self):
         self.test_boundary_slices_pass_history()
         self.test_boundary_ignores_stale_boundary_index()
@@ -139,6 +174,8 @@ class RetreatCleanupTests(TestSuite):
         self.test_missing_boundary_backward_compatible()
         self.test_transition_cleanup_wired()
         self.test_cleanup_semantics_reference()
+        self.test_cleared_field_list_typed()
+        self.test_cleared_legacy_bool_normalize()
 
 
 if __name__ == "__main__":

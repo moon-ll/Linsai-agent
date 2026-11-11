@@ -145,7 +145,20 @@ class TransitionsMixin:
                 prop_state["quality_warning"] = "\n".join(_kept_qw)
             if prop_state.get("negative_feedback_alert"):
                 prop_state["negative_feedback_alert"] = False
-                prop_state["negative_feedback_cleared"] = True
+                # v7.3.78: negative_feedback_cleared 规范类型为 list
+                # （registration.py 注册口径）；v7.3.3 旧实现写 bool True，
+                # 与 cron.clear_negative_feedback 的 history.append 冲突
+                # （实测 2026-11-11 attosecond 人工清除 AttributeError）。
+                # 遗留 bool 视为无历史条目，归一为 list 后按条目追加。
+                _cleared_history = prop_state.get("negative_feedback_cleared")
+                if not isinstance(_cleared_history, list):
+                    _cleared_history = []
+                _cleared_history.append({
+                    "cleared_at": now_utc(),
+                    "previous_reasons": prop_state.get("negative_feedback_reasons", []),
+                    "reason": "v7.3.3 退回自动清除（跨遍状态清理）",
+                })
+                prop_state["negative_feedback_cleared"] = _cleared_history[-10:]
                 prop_state["negative_feedback_cleared_reason"] = (
                     f"v7.3.3 退回自动清除（旧遍原因: "
                     f"{';'.join(prop_state.get('negative_feedback_reasons') or [])[:120]}）"

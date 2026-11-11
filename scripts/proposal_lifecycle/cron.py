@@ -336,7 +336,11 @@ class CronMixin:
             "previous_reasons": prop_state.get("negative_feedback_reasons", []),
             "reason": reason,
         }
-        cleared_history = prop_state.get("negative_feedback_cleared", [])
+        cleared_history = prop_state.get("negative_feedback_cleared")
+        if not isinstance(cleared_history, list):
+            # v7.3.78: 遗留 bool（v7.3.3 退回清理旧实现写入 True）归一为
+            # list—— registration.py 注册口径为 list，bool 会使 append 崩溃
+            cleared_history = []
         cleared_history.append(cleared_entry)
 
         prop_state["negative_feedback_alert"] = False

@@ -1,5 +1,21 @@
 # 变更记录
 
+## v7.3.78 - 2026-11-11 negative_feedback_cleared 双类型 bug 修复 + 等人队列 10 项处置（5 大纲确认 / 1 负反馈清除 / 2 口径移交项同步 / 巡检快照入库）
+
+> 用户委托「你安排着处理一下」：巡检快照入库（1098 项积压产物，dee4423b）→ outline_review×5 逐份实读确认 → attosecond 负反馈实读清除 → panel 收尾（key/houston verify 已通过，引擎通道收尾）。负反馈清除时撞出 transitions.py 遗留 bool 与 cron.py append 的双类型冲突，顺巡检惯例窄修。
+
+- **修复（`scripts/proposal_lifecycle/transitions.py` 退回清理块）**：`negative_feedback_cleared` 规范类型为 list（`registration.py` 注册口径）；v7.3.3 旧实现写 bool `True`，与 `cron.clear_negative_feedback` 的 `history.append` 冲突——人工/自动清除在含 bool 遗留态的课题上必崩（实测 2026-11-11 attosecond `AttributeError: 'bool' object has no attribute 'append'`）。改为非 list 归一后按条目追加（`cleared_at`/`previous_reasons`/`reason` 三字段，与 cron 入口同构），不再丢历史形状。
+- **修复（`scripts/proposal_lifecycle/cron.py` `clear_negative_feedback`）**：入口侧同样加 `isinstance(cleared_history, list)` 防御，遗留 bool 归一为空 list（双侧防线）。
+- **数据清洗（`research_proposals/_lifecycle.json`，持 `proposal-lifecycle` 锁 + 原子写）**：4 课题遗留 bool `True` → `[]`（moire / bsv-driven-hhg / attosecond / ssh-weyl；审计线索保留在 `negative_feedback_cleared_reason` 字符串字段，无信息丢失）。
+- **新增测试（`scripts/tests/test_v733_retreat_cleanup.py` 场景 7/8）**：两侧源码级接线断言（transitions 归一 + cron 防御 + 退回路径不再写 bool）+ 遗留 bool 归一纯逻辑复演（bool→list→追加→[-10:] 截断）。该套件 17/17。
+- **等人队列处置（同会话，user-delegated:zcode-session 落账）**：
+  - outline_review×5 确认（`outline_confirmed` 四字段落 `_lifecycle.json`，持锁原子写）：order-parameter（G1-G3/Q0-Q2 判据化完整）、berry-berry（四机制统一框架+碲平台判据分级）、floquet（ω⁻¹/ω⁻³ 两通道分离判据+平台排除判据+负结果出口）、tmd-bic（三目标递进+判据量化）、t-tise2（方向基于立项包确认，注记正文四节待 writer 填充 + D1 机时约束）。实读期间发现 key 课题 verify 报告（11-04）所记引用编号 [19]/[22] 已被其后 r4 重写再位移——按当前磁盘文本重核为 [17]/[18] 后同步 params.json canonical（附注 A 落账），印证口径表必须以磁盘为准而非报告快照。
+  - negative_feedback×1 人工清除（attosecond）：实读 r3 分数序列后判定下降集中于 references(0.77)/method_manual(0.67) 为真实手册缺口而非评分污染，课题整体健康，恢复流转由 v7.3.0 手册门继续拦截，清除原因全文落 `negative_feedback_cleared` 历史。
+  - houston P4 口径移交项核实为已自愈（11-10 R3-scheme 轮已同步至 62 条，refs 头注/full_review 口径表/实物三方一致实测确认），无需改动。
+  - panel 收尾（key/houston）：两课题 verify 核销判定「通过」，`--adopt-engine` 引擎通道收尾——核销表清账 ✓（key 1 条、houston 3 条，resolved_by=engine-panel-20261111）、panel 标志清除 ✓（panel_review_completed_for_round=3）、**晋级被 v7.3.10 手册开工就绪门按设计拦截**（key 0.75/L2、houston 0.73/L2，过线要求 ≥0.85 且 L≥3）——课题留在 optimizing 走常规轮手册缺口升级，手册过线后由常规晋级守卫（同源 guard 1.5）放行；账本剩余 3 条非本轮靶子的在途条目（round=null）按「保留账本随常规轮消化」设计留置；phonon/t-tise2 任务包在位待执行者。
+- **语义边界**：不改评分口径、阈值、超时预算与 cron 调度；退回清理行为仅在数据形状上归一（bool→list 条目化），清理语义不变。
+- **验证**：`test_v733_retreat_cleanup` 17/17；全量 `self_test --module` 全绿（见下方提交前记录）；`python3 -m unittest scripts.tests.test_version_monotonic` 守门通过。
+
 ## v7.3.77 - 2026-11-09 kb_merger methods 同命名空间确定性归并（决策包 C1）+ 等人队列 7 项处置
 
 > 决策包 C1 用户裁决落地：methods 命名空间「磁/自旋群对称性分析」家族 15+ 近同名变体页 + methods_settle 散产 hash 页，同一方法家族知识被切碎；既有两通道对此失明（detect_merge_pairs 要求 title 全等；论文双世代按 arxiv_id，methods 页无 id）。同会话按用户「完成剩余内容」委托处置等人队列 4 激活 + 3 大纲复核与 A2/B1/C2/C3 决策落账（详见 memory/goals/2026-11-09-决策包.md F 节）。
