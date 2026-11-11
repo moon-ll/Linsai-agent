@@ -1,5 +1,22 @@
 # 变更记录
 
+## v7.3.79 - 2026-11-11 phonon 评审团引擎亲审：11 靶子核销 + 新发现 5 条修复（I_p 口径 critical 改带隙口径）+ verify 通过（晋级按设计被手册门拦截）
+
+> 用户指令「开评审团」：t-tise2 不进（r1 未产出实质稿、正文待填，无深改靶子），执行 phonon-hhg 任务包（critical=2 high=9）。执行者 = zcode-engine-session，按 quality-review skill 五~七节契约引擎亲审。
+
+- **定点核查**：11 条靶子逐条对当前磁盘文本判定——10 条已被 intervening 优化轮修复（具名-编号重绑 13 处、E₂/C₂ᵥ 统一、首现序零逆序、A₁(LO) 零/非零对照、郑文洋 30° 双锚、UED 同口径、检索限定语、Bionta 已删、refs 40 条+头注、40 条全池命中），靶子 7（I_p 同名两口径）的"真空电离能"分支修复被本轮升级（见 C1）。
+- **新发现与深度修改**（sections/ 四文件 12 行，零重排零脚本零 LLM API）：
+  - **C1（critical，physics_error）**：γ 的 I_p"真空电离能"口径数值错位且与 §4.4 机制自斥——ZnO 4.35 eV 实为电子亲和能（真电离能 ≈7.7 eV，WebSearch 多源核实）、MoS₂ 7.0 eV 高于实测体相值（≈5.3–5.5 eV）；且 γ 取真空电离能则 §4.4"瞬时带隙变化改变 Keldysh 参数"不成立（带隙不进入 γ）。修复：I_p 一律取带隙（Keldysh 体相带间隧穿标准取法：ZnO 3.37 / MoS₂ 约 1.2（体相间接隙，2.7 旧值一并更正）/ 1T-TaS₂ 约 0.7 eV），六点 γ 重算（3.1/2.0/1.1/0.64/0.37/0.42）、Ⅲ档改 γ≈0.37–0.64、比值改 0.60/0.46 倍并翻方向——**六组运行点档位成员不变**，份额表/反演判据零变动；§4.4 机制恢复自洽。
+  - **C2（high，引用字段）**：refs [22] 题名按池两条独立一致记录改正（"…via Electron-Phonon Coupling"）。
+  - **C3（high，引用真实性）**：refs [38] 误挂 arXiv:2412.07779 经池内深读实证属 cs.AI 论文（Evolution of Thought，元数据指纹完整）——删除错误附注，DOI+期刊页保留；池侧两处误挂列移交项。
+  - **C4（low）**：refs [40] Zhao 论文已刊出（J. Phys. D 59, 215104，DOI 经姊妹课题 key 的 CrossRef 核验记录在案）——按头注规则补刊版字段保留 arXiv 回溯。
+  - **C5（low）**：SNR 指标同量异名 2 处统一为"产额调制量"；n^{eff} 裸写 1 处加"各通道的"消歧；其余术语扫描候选全豁免（逐条依据留档 findings 第三节）。
+- **复核与核销**：16 项旧值模式残留复扫全零、16 项新值模式全在位；引用并集两次清点 40/40 零孤儿零悬空零逆序；超长句 >120 字散文句零残留；git diff 逐 hunk 复核 12 行均为预期字段。verify 判定：无未解决 critical/high，**复核结论: 通过**。核销表状态列首写带括注致 adopt-engine 解析 0 匹配，已归一为裸 token（解析器契约：`已解决|部分|未解决`），重跑后账本 11/11 清账（resolved_by=engine-panel-20261111）、panel 标志清除（completed_for_round=2）。
+- **收尾**：`--adopt-engine` 标准收尾——核销清账与标志清除完成，**晋级被 v7.3.10 手册开工就绪门按设计拦截**（手册 0.43/L1，过线要求 ≥0.85 且 L≥3），课题留在 optimizing 走常规轮手册缺口升级；03:00 与 10:00 cron 对该课题幂等。
+- **移交项**（findings 第五节）：① 池侧 2412.07779 误挂两处待修（02_literature/ 超出评审红线）；② 合并稿 proposal-draft.md 旧口径由 sections/ 重合并自愈；③ 本课题无 params.json 口径表，带隙 γ 阶梯建议后续沉淀口径表（writer 轮职责）。
+- **语义边界**：仅修章节文本与引用字段；不改评分口径、阈值、cron 调度与生命周期状态机；文献编号零重排。
+- **验证**：panel_review --status 队列 phonon 出清；`python3 -m unittest scripts.tests.test_version_monotonic` 守门通过。
+
 ## v7.3.78 - 2026-11-11 negative_feedback_cleared 双类型 bug 修复 + 等人队列 10 项处置（5 大纲确认 / 1 负反馈清除 / 2 口径移交项同步 / 巡检快照入库）
 
 > 用户委托「你安排着处理一下」：巡检快照入库（1098 项积压产物，dee4423b）→ outline_review×5 逐份实读确认 → attosecond 负反馈实读清除 → panel 收尾（key/houston verify 已通过，引擎通道收尾）。负反馈清除时撞出 transitions.py 遗留 bool 与 cron.py append 的双类型冲突，顺巡检惯例窄修。
