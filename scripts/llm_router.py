@@ -178,13 +178,15 @@ TASK_PROVIDER_PREFS: Dict[str, Tuple[str, ...]] = {
     # 最长 369s）再降级 glm，350 篇积压按此链路约 26 小时不可行；
     # glm 直连单篇 30-60s。蒸馏为治理类长文生成任务，与 governance
     # 同级。失败仍回落全局链，无新增失败面。
-    # v6.9.73: minimax 优先——glm 对蒸馏长 prompt 实测 104s 且返回失败
-    # （08-28 18:18 实证），minimax 1.8s 稳定；glm 降为备选
-    "kb_distill": ("minimax", "glm"),
+    # v7.3.83: glm-first——用户裁决 2026-11-15（MiniMax 额度掉得快，蒸馏
+    # 挪出 M3）。v6.9.73 minimax-first 的依据（glm 蒸馏长 prompt 104s 失败）
+    # 已被 glm-5.3 稳定性取代；且 ① 号改造后 glm 跑 kb_distill 请求级关思考
+    # （思考 token 不产生），单篇成本低于开推理的 M3。glm 故障仍回落 minimax。
+    "kb_distill": ("glm", "minimax"),
     # v7.3.83: 低价值源轻量蒸馏（简报 tier 2 / 剪藏笔记 tier 3）——降档
     # 口径与 kb_distill 一致（kb_distill._is_lite_source 判定），仅输出
     # 预算减半（见 TASK_MAX_TOKENS）。链序随 kb_distill。
-    "kb_distill_lite": ("minimax", "glm"),
+    "kb_distill_lite": ("glm", "minimax"),
 }
 
 # v6.9.75: 任务级输出预算——推理模型（reasoning tokens 计入 completion

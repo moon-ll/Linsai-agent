@@ -1,5 +1,13 @@
 # 变更记录
 
+## v7.3.84 - 2026-11-15 kb_distill 翻链 glm-first（用户裁决：MiniMax 额度掉得快，蒸馏挪出 M3）
+
+> 背景：近三周账本 MiniMax 系消耗 4.7M——hermes 优化轮 2.18M（46%，park 已止血）+ 直调 1.23M（26%，全天散布 worker 辅助，不可一刀切）+ kb_distill 0.92M（20%，**链路可动**）。经用户确认蒸馏翻链。
+
+- **`TASK_PROVIDER_PREFS`**：`kb_distill` / `kb_distill_lite` 链序 `("minimax","glm")` → **`("glm","minimax")`**。v6.9.73 minimax-first 的依据（glm 对蒸馏长 prompt 104s 失败，08-28 实证）已被 glm-5.3 稳定性取代；且 v7.3.83 ① 号改造后 glm 跑 kb_distill 请求级关思考（思考 token 不产生），单篇成本低于开推理的 M3——腾挪不是平移而是净省。glm 故障仍回落 minimax，无新增失败面。
+- **预期**：M3 每周省 ~0.3M（蒸馏日常完全不吃 M3），GLM 编码套餐增 ~0.2M/周（no-think 后单篇成本已降）。
+- **验证**：偏好声明断言 + chain_order 12/12、no_think 8/8、think_only 20/20。
+
 ## v7.3.83 - 2026-11-15 token 治理四件套：GLM 机械任务关思考 + deep_digest 周配额 + 低价值源蒸馏降档 + 平台课题 park
 
 > 背景：用户裁决 2026-11-15「找 token 大头并优化」。一周账本诊断（4.84M）：think-only 空烧 622k（13%，零产出）、weekend_input 深读 1.39M（周末 3 天 ~130 篇无上限）、kb_distill 820k（日均 23-30 篇 × 3.4k out）、hermes 优化轮 557k（账面低估，agent loop 内部调用不逐条入账）。四项对策经用户多选确认全部落地。
